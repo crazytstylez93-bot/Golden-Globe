@@ -54,22 +54,16 @@ Never silently delete a decided rule; supersede it with a dated line. Tags: [DEC
 - 2026-11-30: **Maps:** dynamic, with clickable districts showing the strongest power, its patron, Bone 17's share and later La Cattedrale's power. The style is the owner's vintage LA map, more Godfather, with its own legend. [DECIDED]
 - 2026-11-30: **Every building kind is buildable on the map.** Drill-down World → Country/State → City → Region shows where plantations, labs, warehouses etc. fit (for example Brazil → Manaus → Amazon outskirts). The same applies to the USA. [DECIDED]
 - 2026-11-30: Maps built by us as embedded SVG (public-domain outlines plus hand-drawn districts); AI images only for decoration. [PROPOSED, the owner agreed with the direction]
+- 2026-11-30: Owner: "defaults are okay". DECIDED: file `GOLDEN_GLOBE.html`; second pizzeria on Florence Ave east of Vermont; the pizzerias are the family's business (no profit to Luis at the start; making them fronts is an early story mission); start date 1 November 2025; about 2 s per day at x1; patrons Armenian Power + Vineland -> Bratva, Bloods/Crips/GD/Vice Lords/Latin Kings/King Kobras independent; data conflicts fixed as in DESIGN 17; no explicit sexual content, minors never in crime; Queen's Night unlocked by story; logistics placeholders OK. [DECIDED]
 - 2026-11-30: Hand-made detail for LA, California, the 21 US hub cities and the origin countries; template-generated regions elsewhere. [PROPOSED]
 
 ---
 
 ## 4. OPEN QUESTIONS (my default in brackets)
 
-1. Game file name [`GOLDEN_GLOBE.html` in the repo root].
-2. The second pizzeria's location [Florence Ave east of Vermont, South LA].
-3. Do the pizzerias' profits belong to Luis at the start [no: the family's business; making them laundering fronts is an early story mission].
-4. Start date [1 November 2025].
-5. Real time per in-game day at ×1 [about 2 seconds].
-6. Patrons for gangs the files leave unlinked [Armenian Power and Vineland → Bratva; Bloods, Crips, GD, Vice Lords, Latin Kings, King Kobras → independent].
-7. The data conflicts in DESIGN section 17 [fixes as proposed there].
-8. No explicit sexual content in game text; minors never in crime [yes].
-9. Queen's Night known from the start or unlocked by story [unlocked by a story chain].
-10. Placeholder logistics numbers in DESIGN section 10 [OK as starting balance].
+1. Main tabs and sub-tabs of the HTML [proposed to the owner 2026-11-30; waiting for OK].
+
+(Questions 1-10 of session 1 were answered "defaults OK" on 2026-11-30; see the DECISIONS LOG.)
 
 ---
 

@@ -348,7 +348,7 @@ Choose a target → choose a team → it travels on the map → the mission auto
 
 ## 16. Technical rules  [PROPOSED, adapted from the owner's other project]
 
-- One self-contained HTML file in the repo root. Name [MISSING]; default: `GOLDEN_GLOBE.html`. It works offline from `file://`, and the maps are embedded SVG.
+- One self-contained HTML file in the repo root. Name `GOLDEN_GLOBE.html` [DECIDED 2026-11-30]. It works offline from `file://`, and the maps are embedded SVG.
 - Saves: autosave to localStorage (try/catch) plus Export/Import JSON. Old saves must keep working as the file grows.
 - **Seeded randomness** (`frac(seed)`) for everything reproducible: loot, reports, events, region generation.
 - Numbers stay numbers; one money-formatting helper.
