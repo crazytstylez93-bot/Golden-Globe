@@ -1,0 +1,381 @@
+# GOLDEN GLOBE — Game Design Document
+
+Working title: **Golden Globe** (repo name) [PROPOSED]. Status tags used below:
+**[DECIDED]** the owner said so · **[PROPOSED]** my default, not confirmed yet · **[MISSING]** the owner still has to supply it.
+
+Version 0.1 — 30 November 2026. Source data: the Word files in this repo (see `HANDOVER.md` section 7 for the folder digest).
+
+---
+
+## 1. Pitch
+
+A single-file HTML crime-empire management game. You play **Luis Virelli**, a 22-year-old Sicilian-American from Florence Avenue, South Los Angeles, who starts with almost nothing and builds:
+
+- **Bone 17**: the street arm (corners, crews, safe houses, trap houses, district control).
+- **La Cattedrale**: the cartel above it (HQs, warehouses, labs, plantations, smuggling, global expansion).
+- **Virelli Cultural Holdings**: the legitimate face (fronts, real estate, investments, politics).
+
+You grow from two South LA pizzerias to a district, then a city, a state, the USA and the world, competing with the real-world gangs and crime syndicates from the source files. Bone 17 answers to La Cattedrale, but they are separate organisations. [DECIDED]
+
+Feel: **The Godfather** in muted vintage colours: family dinners, Catholic noir, quiet sit-downs, sudden violence, long memory.
+
+---
+
+## 2. Starting state  [DECIDED unless tagged]
+
+| Item | Value | Source |
+|---|---|---|
+| Owned buildings | **Two Virelli Pizzerias in South LA** and nothing else | owner |
+| Pizzeria #1 | Virelli Family Pizzeria, Florence & Hoover, South LA | LOS ANGELES.docx |
+| Pizzeria #2 | location [MISSING] — default: Florence Ave east of Vermont, South LA [PROPOSED] | — |
+| Luis cash | $400 on hand | LUIS VIRELLI FINANCIAL TAB |
+| Luis bank | $640 (South L.A. Credit Union) | same |
+| Vehicle | 2009 Honda Civic, faded silver ($3,200) | same |
+| Home | Rented 3BR house, Florence & Hoover (Luis, Marco, Sal) | RENTED TEMP |
+| Crew | **None.** Bone 17 does not exist yet. | owner |
+| La Cattedrale | Does not exist yet. All HQs, labs, warehouses and farms in the files are a **catalogue**, not owned. | owner |
+| Family | Known, warm, mostly **not** in the business. Members join one at a time through events and trust. | owner |
+| Start date | 1 November 2025 [PROPOSED] (the finance tabs use November 2025) | — |
+
+Pizzeria ownership [PROPOSED]: the pizzerias belong to the family (Uncle Paolo runs them). Luis uses them as home base. Turning them into laundering fronts is one of the first story missions, so the game does not start with free clean income.
+
+---
+
+## 3. Time and controls  [DECIDED]
+
+- **Lower left:** Pause / Play and speed buttons **×1, ×2, ×4, ×8**.
+- **Upper right:** the date, advancing **day by day** automatically while playing.
+- **Story pop-ups pause the game** (choices, sit-downs, family events, betrayals).
+- **Reports do not pause.** Raid reports, earnings, arrivals and seizures go into the **Log**, with a small toast. You can pause yourself at any time.
+- Tick model [PROPOSED]: **one tick = one in-game day**. Movement, missions and heat run daily. Crew profits, overhead, rent, bribes and the renta tax are paid **monthly** on the 1st (matching the source tables, which are monthly).
+- At ×1, one day takes about 2 seconds of real time [PROPOSED].
+
+---
+
+## 4. Map system
+
+### 4.1 Levels  [DECIDED]
+**World → Country (USA: State) → City → District / Region.** Every level is clickable:
+
+- **Hover** lights the border.
+- **Click** opens the info panel (who rules it, what can be built, your share).
+- **Double-click** zooms one level down.
+- Locked areas show a **LOCKED** pop-up with the unlock condition.
+
+Example: World → **Brazil** → **Manaus** → *Amazon outskirts* → "🌾 Plantation ✅ · ⚗️ Lab ✅ · 🏦 Warehouse ❌".
+
+### 4.2 Who draws the maps  [PROPOSED, owner agreed with the direction]
+- We build the maps ourselves as **embedded SVG**. Then every district is clickable, recolours with control, and vehicles can move along the roads and coasts.
+- World and US outlines come from **public-domain data** (Natural Earth, US Census), simplified and embedded so the game works offline from `file://`.
+- City districts (LA first) are **drawn by us** following the layout of the owner's reference map. It is a style and layout reference only; we do not trace it.
+- AI images (ChatGPT) are optional and **only for decoration**: skyline banners, parchment textures, the compass rose, the legend frame, district portrait cards.
+
+### 4.3 Look  [DECIDED: "the map is how I like it"]
+Reference: `docs/reference/la_map_style_reference.png`.
+- Night-time vintage map: a sunset sky banner with palms and the skyline at the top, and a dark sea.
+- Districts filled in **muted colour blocks** (olive, oxblood, ochre, teal, plum, slate) with a faint street grid inside.
+- **Cream/parchment borders** with a soft outer glow.
+- **Gold highways** with shield labels (405, 101, 5, 10, 110).
+- Large **serif labels** in parchment colour with a dark shadow.
+- **Our own crest** (La Cattedrale) in place of the city seal. **Our own legend** box (control colours, building icons, vehicle icons, heat).
+- Compass and scale bar bottom left, the decorative pier/ferris wheel corner, "Pacific Ocean" in italic script.
+- **Control overlay:** a district's fill stays its own colour. Control is shown by a coloured inner border plus the controller's sigil, and Bone 17's share is shown as a gold hatched band. [PROPOSED]
+
+### 4.4 Moving things on the map  [DECIDED, details PROPOSED]
+- Trucks along highways, planes on arcs between airstrips/airports, mother ships along sea lanes, speedboats from ship to cove, crews (small markers) moving to mission targets.
+- Rival convoys and police interceptions are visible too.
+- Animation uses only transform and opacity, and respects reduced motion.
+
+### 4.5 Region data (every region at the lowest level)  [PROPOSED]
+```
+id, name, parent, polygon
+type: one or more of  urban-poor | urban-mid | urban-rich | nightlife | commercial |
+      industrial | port | airport | rural-agri | tropical-jungle | mountain | desert | border | coast
+wealth: 1-5   (Low, Mid, High, Luxury, Extreme — the real-estate tables' five levels)
+population: 1-5
+slots: { safe, trap, front, hq, warehouse, lab, plantation, estate }   (max buildings per kind)
+heat: 0-100, lawTier (who is investigating)
+powers: [ { faction, ⚡, assets, leader, patron } ]   (ranked; the top one "controls")
+bone17Share: 0-100 %   ·   cattedrale⚡
+demand: kg per month per product (from the US DISTRIBUTION TAB tables)
+locked: true/false, unlockRule
+```
+
+### 4.6 Detail plan (scope)  [PROPOSED]
+- **Hand-made detail (layer 1):** LA's 24 districts; the 6 California cities (LA, San Diego, San Jose, San Bernardino, San Francisco, Fresno); the 21 US hub cities and their 13 states; origin and transit countries (Mexico, Colombia, Brazil, Dominican Republic, Cuba, Jamaica, Italy, Netherlands, Malaysia, Philippines).
+- **Generated regions (layer 2):** every other country and city gets 4–8 regions built from the region types above, with seeded names and stats. It is opened as the empire reaches that level.
+
+---
+
+## 5. Los Angeles — the first city map
+
+24 districts, as on the owner's map. **Powers** are taken from the gang council files (crowns and set leads per territory). *Italics* marks districts the files barely cover; these will be filled by the turf-tier rules. **Patron** = who the main power answers to (section 9.3).
+
+| # | District | Type / wealth [PROPOSED] | Known powers from the files (strongest first, my reading) | Notes |
+|---|---|---|---|---|
+| 1 | San Fernando Valley | urban-mid, industrial · 💰💰 | Sureños (Valley Crown, Julián "Taxas" Portíllo), F13 (Valley), Armenian Power (Varo V), Gangster Disciples | Fentanyl logistics, cold storage |
+| 2 | Sun Valley | industrial, urban-poor · 💰 | Vineland Boys (under AP protection), Sureños (Crescenta) | Logistics crew turf |
+| 3 | Burbank | urban-rich, commercial · 💰💰💰 | Armenian Power (Hovo BitShift) | Dark-web and laundering nodes |
+| 4 | Glendale | urban-mid/rich · 💰💰💰 | Armenian Power (Azat the Quiet), Toonerville Rifa, Sureños | AP heartland |
+| 5 | West Los Angeles | urban-rich · 💰💰💰💰 | F13 (Westside), Playboys, MS-13 (Westside), Bloods (Westside) | Contested, rich buyers |
+| 6 | Hollywood | nightlife, urban-mid · 💰💰💰 | 18th Street (Risueño), Bloods (Red Carpet Dre), Latin Kings (Rey Daga), AP (Arto the Wolf), King Kobras (clubs) | Club market |
+| 7 | Beverly Hills | urban-rich · 💰💰💰💰💰 | AP (Wilshire/Fairfax, Levon Blacktie), no street gangs | Luxury real estate, HQ site |
+| 8 | Downtown LA | commercial, urban-poor (Skid Row) · 💰–💰💰💰💰 | 10 gangs: F13 (Central+Downtown), 18th (Callejón), MS-13, Latin Kings (Rey Santo), White Fence (Toker), Bloods, Crips, Vice Lords, GD, AP (Sarkis Chrome) | Most contested district |
+| 9 | Koreatown | nightlife, urban-poor/mid · 💰💰 | 18th Street (Viejo Lince, Cenizo), MS-13 (Central), Latin Kings (Rey Sombra), Wah Ching, King Kobras | 18th heartland |
+| 10 | *Santa Monica* | urban-rich, coast · 💰💰💰💰 | none in the files → Playboys pocket [PROPOSED] | Beach, pier, rich demand |
+| 11 | Culver City | urban-mid · 💰💰💰 | Bloods (Westside), MS-13 (Westside), Playboys | |
+| 12 | Mid City | urban-poor/mid · 💰💰 | F13, Bloods (Central, Big Trigga G), Latin Kings (Rey León), Vice Lords (Crenshaw, Leimert) | |
+| 13 | East Los Angeles | urban-poor · 💰 | Sureños (Eastside, Knyfehand ⚡⚡⚡⚡), MS-13 (Eastside, most militarised), White Fence (Spook), 18th (Pelón 18), Latin Kings (Rey Sangre), Dogtown, Avenues | Sureño fortress |
+| 14 | Venice | coast, urban-rich · 💰💰💰💰 | Playboys (Westside), Bloods, Sureños | Beach drug tourism |
+| 15 | **South Los Angeles** | urban-poor · 💰 | F13 (Southside, Salvito ⚡⚡⚡⚡), Bloods (Southside, OG Tank Loc ⚡⚡⚡⚡), Crips (Crown deceased), 18th (Carbón), Latin Kings (Baby Ray — jailed), Vice Lords, MS-13, Warlocks MC | **Luis's home; both pizzerias here** |
+| 16 | *Marina del Rey* | coast, urban-rich · 💰💰💰💰💰 | none in the files | **Marina: speedboat landing site** |
+| 17 | *Inglewood* | urban-poor/mid · 💰💰 | Vice Lords (from the gangs-explained file) + Bloods [PROPOSED] | |
+| 18 | *LAX* | airport · — | none | **Air-cargo hub** (planes) |
+| 19 | Watts | urban-poor · 💰 | Bloods (Watts), Crips (Grape Street, Jordan Downs) | |
+| 20 | *El Segundo* | industrial · 💰💰💰 | none | Refineries, warehouses |
+| 21 | *Hawthorne* | industrial, urban-mid · 💰💰 | none → Crips/Bloods sets [PROPOSED] | |
+| 22 | *Gardena* | urban-mid · 💰💰 | none → Asian Boyz/TRG pocket [PROPOSED] | |
+| 23 | *Compton* | urban-poor · 💰 | Crips (Rollin' 60s front "Cut & Connect Barbers") | |
+| 24 | Carson / Harbor | port, industrial · 💰💰 | F13 (Harbor, ⚡⚡⚡), Sureños (Harbor), Latin Kings (Rey Frío), 18th, Warlocks MC (Long Beach) | **Port: ships, warehouses** |
+
+District info panel [DECIDED content]: who is strongest there, who they answer to (organised crime), how much Bone 17 holds and can still take (free slots), La Cattedrale's power there later, heat, demand, and free building slots.
+
+---
+
+## 6. Buildings — everything is buildable on the map  [DECIDED]
+
+Every building kind in the files can be built in any region that **suits** it and has a free **slot**. The named businesses in the files (Fedele Wines, Terra Gorda…) are **brand choices** when building, not owned assets.
+
+### 6.1 Suitability rules  [PROPOSED, from the files]
+| Building | Suitable region types | Notes from the files |
+|---|---|---|
+| 🏩 Safe house | any residential (urban-poor/mid/rich) | Apartment, row house, duplex; occupied by unaware elderly tenants or loyal family; property price from the real-estate tables |
+| 🕵️ Trap house | residential, poor–mid preferred | Bait-and-stash design; Mid-Level Protection |
+| 🕴️ Front (S/M/L) | commercial, nightlife, urban | Pizzeria, butcher, religious goods (S); funeral home (M); nightclub, lounge, hotel (L); type follows wealth |
+| 🧠 HQ (S/M/L) | urban-mid/rich, commercial | Atelier (S), law office (M), church with crypt council (L); Monarch Hotel [variant] |
+| 🏦 Warehouse (S/M/L, L customs-bonded) | industrial, port, airport | Wine distributor, cold storage, liquor distributor, linen supply |
+| ⚗️ Lab (S/M/L) | rural-agri (livestock-farm front), industrial (fallback, more heat) | Duck ponds, poultry (S); goats, pigs (M); cattle ranch (L) |
+| 🌾 Plantation (S/M/L) | tropical-jungle, humid rural; mountain (Italian terraces) | Caribbean, Italy, Brazilian Amazon, Colombian cloud forest, Malaysian highlands, Philippine lowlands, Florida Everglades; UAE bio-dome = expensive special build |
+| 🏠 Real estate (laundering) | by wealth: townhouse → villa, beach house, penthouse, ranch | 10 property types × 5 wealth levels, monthly clean rent |
+| 🛬 Airstrip / 🛥️ Marina berth / 🚇 Tunnel | rural/desert · coast · border | Logistics buildings [PROPOSED] (section 10) |
+
+### 6.2 Costs (from ⛪ LOCATION TABLES)  [DECIDED data]
+| Kind | Tier | Example brand | Property | Setup | Security needed | Overhead/mo | Revenue/mo (clean) |
+|---|---|---|---|---|---|---|---|
+| Front | S | Virelli Pizzerias | $200k | $75k | none | $22k | $55k |
+| Front | S | Nonna's Cuts | $250k | $90k | none | $18k | $60k |
+| Front | S | Saints & Statues | $190k | $80k | none | $20k | $40k |
+| Front | M | La Pace Eternal (funeral) | $700k | $260k | none | $52k | $120k |
+| Front | L | Club Santo Nero | $1.9M | $520k | Mid-Level | $72k | $240k |
+| HQ | S | Atelier di Giacomo e Figli | $600k | $250k | Mid-Level | $22k | $90k |
+| HQ | M | Studio Legale Meridiana | $1.2M | $500k | High-Security | $80k | $180k |
+| HQ | L | Chiesa dei Santi Sepolcri | $3.6M | $1.2M | Military-Grade | $145k | $340k |
+| Warehouse | S | Bianco Line / Truffo Nero | $450–650k | $90–110k | Basic Guard | $24–35k | $100k |
+| Warehouse | M | Oliva Blu / Formaggio Credente | $1.55–1.7M | $370–470k | Mid-Level | $85k | $180k |
+| Warehouse | L | Vino Fedele & Sons | $2.6M | $650k | High-Security | $110k | $290k |
+| Lab | S | Duck ponds / poultry | $380–590k | $85–125k | Mid-Level | $45k | $130k |
+| Lab | M | Goat co-op / pig feed yards | $1.28–1.78M | $320–650k | High-Security | $140k | $240k |
+| Lab | L | Terra Gorda Cattle Range | $3.5M | $1.64M | Military-Grade | $520k | $770k |
+| Plantation | S/M/L | location chosen on the map | $0.8 / 2.25 / 5.5M | $0.5 / 1.1 / 2.6M | Military-Grade | $140 / 310 / 720k | 80 / 270 / 630 kg resin |
+| Safe / Trap | — | apartment / row house / duplex | real-estate table | real-estate table | Basic / Mid-Level | real-estate | — |
+
+Security tiers (CREWS doc): Basic Guard ($21k staff + $6.5k overhead), Mid-Level ($42k + $15.75k), High-Security ($66k + $32k), Military-Grade ($132k + $48k) per month.
+
+---
+
+## 7. Products and economy
+
+### 7.1 Products  [DECIDED data: PRODUCTION INFO]
+Cocaine, heroin, meth, fentanyl (pills), crack, plus the fictional **Queen's Night** line: Queens Powder, Gold Rocks, Liquid Gold. Each has 4 purity tiers (25–50 / 50–75 / 75–90 / 90–100%) with wholesale price, street price and a cut multiplier. Crack has a single tier.
+
+### 7.2 The Queen's Night chain  [DECIDED data, verified 30 Nov 2026]
+1. **Plant:** *Cestrum nocturnum*, selectively bred for golden resin. 4–6 months to bloom, moonlight harvest, 6–8 months per full cycle, humidity boosts yield.
+2. **Plantation** (S/M/L ≈ 15/50/120 acres) → **80 / 270 / 630 kg resin per month**. Disguised as jasmine or herbal exporters (Caribbean) or old terraces, caves and monasteries (Italy).
+3. **Queens Powder** is made **at the plantation**: 1 kg resin → 1 kg pure powder. Cutting multiplies the amount: ×4 at 25%, ×3 at 50%, ×2 at 75%, ×1 pure.
+4. **Labs** cook powder into **Gold Rocks** (72 / 270 / 630 kg) or dissolve it into **Liquid Gold** (27 / 112.5 / 270 L), with a 1.0 volume factor (no weight loss). Lab staff: 1+2 / 4+8 / 12+24 scientists and assistants.
+5. **Concealment:** labs hide under livestock-farm fronts. Product leaves as butter packs, offal tubs, salt shakers and amber vials in probiotic crates, in beef haulers and dairy trucks. Plantations ship as herbal remedies, incense, bath salts and tea tins, and Italian farms use rock tunnels and pack animals.
+6. **Street prices:** Queens Powder up to $330/g, Gold Rocks up to $208/g, Liquid Gold up to $375/ml. California demand per city is in the CALIFORNIA table (for example LA 720 kg Queens Powder, 921.6 kg Golden Rocks, 480 L Liquid Gold).
+7. Name: use **Gold Rocks** everywhere ("Golden Rocks" in one table) [PROPOSED].
+8. [PROPOSED] New product discovery: Queen's Night is unknown at the start. It is unlocked by a story chain (an underground botanist, the first Caribbean contact).
+
+### 7.3 Money
+- **Dirty cash** (street profit, raids, deals) vs **clean cash** (fronts, rent, investments). Dirty money is laundered through fronts, real estate and later shell companies and crypto. Laundering capacity is limited per front (its monthly revenue) [PROPOSED].
+- **Street lines** (CREWS doc): Starter 💊 → Solid 💊💊 crews per product and purity. Startup cost, monthly output, street price, crew payout 45%, net profit. Lines have no extra staff cost.
+- **Production crews:** cooking, pill-press prepping, division (bagging) and security, each with staff and overhead costs.
+- **Bribes:** LAPD patrol duo $7.5k, Vice/Gang detective $22.5k, District Sergeant $35k, City Narcotics Liaison $65k, DEA field agent $95k per month. Border agents $15–30k (San Diego plan).
+- **Renta:** whoever is the patron of the district taxes your street business. The La Eme cut from the files is 20% of line profit and 50% of big deals. It can be negotiated, refused (war) or ended by taking the district [PROPOSED].
+- **Late game:** Project Serrano Vista ($4.4B, 5 phases, clean and dark money tiers).
+
+---
+
+## 8. Crew, family and characters
+
+- **Bone 17 street hierarchy:** City Crown → Set Commanders (safe houses / trap houses) → Lieutenants → hustlers, pushers and runners.
+- **La Cattedrale High Command:** Gino il Seduto (Luis, "the Pope"), Underboss, Consigliere, Flow Bishop, Watchfather, and later roles: Il Notaio, Il Vettore delle Origini, L'Alchimista, Il Corvo d'Oro, Stash Saint, Brick Saint, Sanctum Keeper.
+- **The crew does not exist yet** [DECIDED]. The Italian crew from the files (Adri, Vic, Silk, Lex, Red Jack, Dante, Ghost, Doni, Knives, Bricks) and the F13/Dominican contacts are a **pool of people you can meet**, each with a 🧷 trust score. The final crew can turn out completely different.
+- **Family:** the Virelli family tree (Nonna, Paolo, Sofia, Carmela, cousins…) is known from day 1 and appears in events. Members can be drawn in one by one when trust and story allow. The **Family Firewall** from Chapter 2 applies: no open crime talk in front of the family.
+- **Minors** (Gianna 17, Danny 14, Nina 13, Mateo 5) are family background only and never take part in crime [PROPOSED].
+- **Role perks (automation):** each filled High Command role automates a system (section 13, tip 1).
+- **Blood Rules I–VI** drive loyalty events: a betrayal must be answered by the sponsor; a fallen member is replaced within 7 days; debts are eternal (section 12).
+
+---
+
+## 9. Power, rankings and the link between gangs and syndicates
+
+### 9.1 Gang power, per city  [DECIDED data, GANG POWER TEMPLATE]
+- **Assets:** safe house 1⚡, trap house 0.5⚡, front 1⚡.
+- **Turf tiers:** T1 Foothold (1 safe, 1 trap) → T2 Block Hold (7 assets) → T3 District Edge (13) → T4 Power Play (21) → T5 Full City Lock (27).
+- **Leadership:** 20⚡ per city. District Crown 2⚡, Set Commander 1⚡, Lieutenant 0.33⚡ on kill.
+- Conflict to fix: the asset table sums to 22⚡ but is labelled 20⚡ [PROPOSED: keep the per-building values; the city total is simply 22⚡].
+
+### 9.2 Cartel / syndicate power, per state and world
+- **Assets (100⚡ per state):** HQ 5/7/10, Warehouse 3/5/6, Lab 2/4/6, Farm 3/4/6 for S/M/L. Tiers: T1 Plaza Scout 13⚡ → T2 Plaza Control 36 → T3 Regional Boss 56 → T4 City Kingpin 86 → T5 State Cartel 100.
+- **Enforcers (100⚡):** sicario cells 5⚡ ×10, smuggler escorts 3⚡ ×10, enforcement commanders 6⚡ ×5, port security 4⚡ ×5, rapid response 5⚡ ×4.
+- **Leadership "La Plana Mayor" (100⚡):** El Fundador 20 down to El Cardenal del Corte 5 (12 roles).
+- **Global ladder T6–T15:** Multi-State → National → Multi-National → Continental → Global → Hyper-Cartel → Shadow Empire → Phantom State → Cartel Dominion → Sovereign World Order. There is a cumulative asset count per tier and a resin-supply table (CALIFORNIA (⛪) doc).
+- **World rivals** on that same ladder: 'Ndrangheta T15, Sinaloa T14, CJNG T13, Bratva T12, Triads T11, Yakuza T10, Camorra T9, Albanian Mafia T8, Beltrán Leyva T7, PCC T6, Gulf Cartel T5, Serbian Mafia T4, Black Axe T3, Cosa Nostra T3.
+- Biker clubs: Hells Angels and Bandidos T5, Outlaws, Mongols and Pagans T4, Vagos and Sons of Silence T3, Warlocks and Highwaymen T2, Iron Horsemen T1, each with city presence.
+
+### 9.3 Linking gangs to syndicates (patrons)  [files + PROPOSED gaps]
+From the files:
+- **La Eme** (Mexican Mafia; prison-based) is the patron of all **Sureño** sets: Sureños, F13, 18th Street, White Fence, Avenues, Toonerville, Playboys, Dogtown. La Eme is tied to **Sinaloa**: F13 is "one of Sinaloa's top urban proxies", and they move loads for Sinaloa, CJNG and Beltrán-Leyva remnants.
+- **CJNG:** MS-13 (runs fentanyl and extortion for CJNG), Asian Boyz and Tiny Rascals (source from CJNG intermediaries).
+- **Triads:** Wah Ching.
+
+Gaps, my proposal:
+- **La Eme** is added as a US power broker (California, T5 equivalent) that sits between the Sureño gangs and Sinaloa.
+- **Armenian Power + Vineland Boys** → **Bratva** (AP's heritage includes Russian and Eastern European members).
+- **Bloods, Crips, Gangster Disciples, Vice Lords, Latin Kings, King Kobras** → **independent**. They buy wholesale from whoever supplies the city. These "free" gangs are the natural first clients and allies of Bone 17.
+- **Nuestra Familia / Norteños** (Northern California) are La Eme's rivals.
+
+### 9.4 How hits flow upward  [PROPOSED]
+- Taking a trap house removes its ⚡ from the gang (gang power in that city).
+- **Patron share:** each client gang pays tribute; a patron's "street power" in a state is 25% of the summed ⚡ of its client gangs there. Weakening a client gang therefore also lowers its patron.
+- Killing a patron's plaza figures (La Plana Mayor) or enforcers lowers the patron directly. When a patron's state power drops below T2, its client gangs lose protection: they can be flipped, taxed by you, or swallowed by rivals.
+- **Rankings tab:** live power lists per district, city, state, country and world, with arrows for daily change.
+- The AI rivals also expand, retaliate, form alliances and fight each other (a Sinaloa vs CJNG war creates openings).
+
+---
+
+## 10. Logistics — moving product  [DECIDED concept, numbers PROPOSED placeholders]
+
+| Vehicle | Size | Capacity | Needs | Speed | Base interception risk |
+|---|---|---|---|---|---|
+| Car with hidden compartment | S | 20 kg | — | road | low per run, many runs |
+| Box truck | M | 500 kg | warehouse | road | medium |
+| Semi (front-branded: wine, cold chain, liquor, linen) | L | 5,000 kg | warehouse + front brand | road | low with cover, high without |
+| Single-prop plane | S | 400 kg | airstrip | fast | medium |
+| Twin turboprop (King Air/Caravan class) | M | 1,500 kg | airstrip + bribes | fast | medium |
+| Cargo jet slot | L | 15,000 kg | airport (LAX) + customs bribes | fastest | high without inside people |
+| Go-fast speedboat | S | 1,000 kg | coast cove / marina | fast | medium |
+| Fishing trawler | M | 5,000 kg | port or marina | slow | low–medium |
+| Container ship (mother ship) | L | 50,000 kg | port + customs-bonded warehouse | slow | low per kg, huge loss if seized |
+| Border tunnel | — | unlimited per week | border region; $80k/month rent or own build | — | very low until discovered |
+
+- **Hidden compartments** are building and vehicle upgrades, taken from the warehouse files: wine crates and hollow bottles, meat pallets with cloned GPS, hydraulic truck compartments, linen drop-floors. Each upgrade lowers the risk.
+- **Routes** are drawn on the map. Each shipment is an animated unit; interceptions, ambushes and seizures happen live and go to the Log.
+- **Mother ship + speedboats:** a ship waits offshore and speedboats ferry loads to coves or marinas (Marina del Rey, Carson/Harbor).
+- **Escorts:** your own security, or hired biker clubs (section 11).
+
+---
+
+## 11. Deals, allies and reputation  [DECIDED concept, details PROPOSED]
+
+- **Hire biker clubs** as transport and escort: a fee per run; their reliability follows their tier and your relation with them.
+- **Franchise to gangs:** a gang sells your product on its corners and pays you a cut. Possible with independent gangs or flipped clients.
+- **Buy bulk** from the syndicate that rules the territory (wholesale price + their tax), or from your own farms and labs later.
+- **Renta and protection:** pay, negotiate or refuse.
+- **Sit-downs:** diplomacy meetings with dialogue choices, styled after the files' dialogue prompts (High Table, cartel table, gang sit-down, biker meeting).
+- **Reputation axes:** Fear, Respect, Honour (keeping your word) and Street Cred, plus a **relation of −100 to +100** with every faction, and a **public image** for Virelli Cultural Holdings, which unlocks politics and big investments.
+- **Trust** (0–100) per character, from the Character Tables.
+
+---
+
+## 12. Heat, law and the favour ledger  [PROPOSED]
+
+- **Heat** per district, city and state (0–100). The law escalates: LAPD patrol → Vice/Gang detectives → Sergeant → City Narcotics → DEA → FBI → RICO case. Each step brings raids on your buildings, arrests and seizures.
+- **Bribes** (section 7.3) lower heat and give warnings before raids.
+- **Family Firewall:** when heat reaches the family, story events trigger.
+- **The Ledger (favours and debts):** "Il Debito è Eterno". A judge, a dock foreman or a gang leader owes you, and you call it in at the right moment. Debts also pass to heirs.
+
+---
+
+## 13. Missions, raids and story
+
+### 13.1 Missions are sent, not played  [DECIDED]
+Choose a target → choose a team → it travels on the map → the mission auto-resolves → a report goes to the Log.
+
+- **Types:** Scout, Raid, Hit (leadership), Ambush (convoy/enforcers), Sit-down, Bribe, Recruit, Expand (claim a corner or district), Build, Escort shipment, Interrogation, Clean-up (lower heat), Family event.
+- **Scouting → intel → raid** uses the SCOUTING template: threat 🚨1–4, loot 💰1–5 ($25k → $15M+), and a post-loot report (entry, resistance, casualties, loot table).
+- **Loot update** [PROPOSED]: loot follows the target's real stock. A rival trap house holds the products of its city's drug profile and purity mix. Extra drops: **intel** (new targets), **prisoners** (→ Interrogation → more intel) and **ledgers** (rival money flows).
+- **Missions breed missions** [DECIDED]: every result can spawn follow-ups (retaliation, new leads, expansion offers, promotions, betrayals).
+- The 7 Latin Kings raids from the files (Reina's Wings → Hooper Villa "Crown Vault") form the opening mission chain [PROPOSED].
+
+### 13.2 Story system  [DECIDED, from INTERACTIVE STORY PATH SYSTEM]
+- Story pop-ups pause the game. Each offers choices: 🟩 **A** and 🟩 **B** (safe), 🟧 **C** (dangerous), 🟥 **D** (extreme).
+- Up to **10 persistent Story Paths** (🟦) carry earlier threads, people and promises forward with dates. They evolve over time and can be dismissed.
+- **Chapter 1** ("Home Is Where The Dough Rises") and **Chapter 2** ("The Italian Foundation") show the tone and serve as the backbone of the opening. In-game text is written fresh; we do not paste the RP chapters.
+- **City expansion playbook:** the San Diego 10-step plan (soft entry → first connections → safe, trap and front houses → claim corners → labs → border corruption → tunnels → cartel partnership → overland and air routes → political shield) becomes the generic mission chain for opening any new city.
+
+### 13.3 Tone  [DECIDED, what the owner likes]
+- Cinematic, layered and dark, but warm inside the family.
+- Italian flavour: Catholic noir, saints' candles, the crypt council, Italian mottos.
+- Crew banter and roasting, natural dialogue rather than speeches, parties and street life.
+- Consequences are remembered.
+- In the game: **no explicit sexual content** [PROPOSED]. Romance and parties are implied, not shown.
+
+---
+
+## 14. Progression and unlocks  [PROPOSED]
+
+1. **South LA**, with corners only: earn, recruit and form Bone 17.
+2. **District Tier 1–5** per district (turf-tier assets), and LA city control as districts fall.
+3. **LA city Tier 5**: the California map opens, and La Cattedrale is founded (first HQ).
+4. **State cartel Tiers 1–5**: California, then the neighbouring states (Nevada, Arizona) on the US map.
+5. **Cartel Tier 6+** (multi-state): the full USA, then the world map and the origin countries (plantations).
+6. **Tiers 10–15**: compete directly with Sinaloa and 'Ndrangheta for the world crown.
+
+---
+
+## 15. Screens  [PROPOSED]
+
+- **Top bar:** crest, dirty and clean cash, the empire tier, heat, and the date (right).
+- **Bottom left:** time controls. **Bottom right:** the Log feed (reports) with filters.
+- **Main tabs:** Map · Operations (buildings, crews, lines) · Logistics · Family & Crew (organigram, trust) · Rivals (rankings, relations) · Finances (dirty, clean, laundering, bribes) · Dossier (story paths, ledger of favours) · Codex (products, buildings, factions, people).
+- **Pop-ups:** a Godfather look, with a parchment card, a wax seal, typewriter reports and a candle flicker (light motion only).
+
+---
+
+## 16. Technical rules  [PROPOSED, adapted from the owner's other project]
+
+- One self-contained HTML file in the repo root. Name [MISSING]; default: `GOLDEN_GLOBE.html`. It works offline from `file://`, and the maps are embedded SVG.
+- Saves: autosave to localStorage (try/catch) plus Export/Import JSON. Old saves must keep working as the file grows.
+- **Seeded randomness** (`frac(seed)`) for everything reproducible: loot, reports, events, region generation.
+- Numbers stay numbers; one money-formatting helper.
+- Animate only transform and opacity; respect `prefers-reduced-motion`.
+- English only.
+
+---
+
+## 17. Data conflicts to settle  [PROPOSED fix in brackets]
+
+1. Crack street value: $30k/kg (Production Info, Financials) vs $55k/kg (CREWS) [use $30k].
+2. Crew startup costs differ between PRODUCTION INFO and CREWS STREET AND BLOCK COVERAGE [use the CREWS table: it is the newer street model].
+3. Gang tiers differ between the LA list and the US list (Latin Kings and MS-13 are T4 in LA but T5 nationally; Armenian Power T3 vs T4) [the LA list for city power, the US list for national presence].
+4. Cartel tier tables: three versions [the CALIFORNIA (⛪) 15-tier asset ladder for counting, the CARTEL POWER TEMPLATE ⚡ values for strength].
+5. Building names differ between files (Anatra Lago vs Laguna delle Anatre, Linea Bianca vs Bianco Line, Gallina vs Gallo, Capra Nera vs Nero) [use the Operation Structure names: they have the full descriptions].
+6. Gold Rocks lab output: 24 kg (cooking crew) vs 72 kg (small lab) [72 kg: a small lab runs 3 crews].
+7. Gang asset power is 22⚡ vs the label 20⚡ [22⚡].
+8. Luis's age: 22 (Character Tables) vs 23 (finance tab) [22 at the start].
+
+---
+
+## 18. Build phases  [PROPOSED]
+
+1. **Frame:** the HTML shell, Godfather theme, time controls, save/load, the LA map with 24 clickable districts and info panels, starting state.
+2. **Street economy:** recruit, street lines, safe and trap houses, monthly cycle, dirty and clean money, renta, heat, bribes.
+3. **Missions:** teams, scout, raid and hit, reports, power changes, rankings, follow-up missions, the opening LK chain.
+4. **Story engine:** A/B/C/D pop-ups, story paths, family events, the ledger.
+5. **California and the US:** state and city maps, the building catalogue with suitability, the cartel tiers, trucks.
+6. **Logistics and world:** planes, ships and boats, the world map, origin countries, plantations, Queen's Night, AI syndicates.
+7. **Late game:** politics, Serrano Vista, global tiers 10–15.
