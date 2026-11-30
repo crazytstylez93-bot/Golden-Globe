@@ -36,10 +36,21 @@ What it has:
 
 Tested in headless Chromium (desktop and Pixel 7): no page errors, no sideways scrolling on the phone.
 
-**Next (v2):**
-- recruiting a Bone 17 crew;
-- the first street lines, safe and trap houses built from the map;
-- dirty money and our own crew dots and cars (gold).
+**v2 (same day): targets and missions.** The map now shows only Bone 17 and La Cattedrale (our spots, our teams).
+- **Control panel:** clicking a district lists its gangs by control %, highest first. Clicking a gang opens its hierarchy (District Crown, Set Commanders, Lieutenants) and its locations, shown as ???? until uncovered.
+- **Targets:**
+  - a person: Meeting, Kidnap or Kill;
+  - a location: Scout, Raid, Burn down or Drive-by (hit spots are out of work for 10, 14 or 45 days).
+- **Mission planner:** pick the team and a leader, and a risk meter shows the breakdown (base, guards, gang strength, police heat, team skill, leader buff, intel).
+- **Missions on the map:** teams travel as gold dots on a gold dashed line.
+- **Results:** reports go to the Log and to Missions › Reports. Prisoners can be interrogated, ransomed, released or made to disappear. Product from raids goes to the stash, which can be sold to a fence. Gangs you hurt can retaliate.
+- **Recruiting:** Contacts can be met ($100) and recruited (trust 75+; the Italian crew needs Adri or Respect 3; Adri himself needs Respect 10). Each recruit has skills (combat, stealth, driving, talk) and maybe a leader buff.
+
+**Next:**
+- street lines and our own safe and trap houses built from the map, so we gain control %;
+- fronts and laundering;
+- a balance pass on risk.
+
 ---
 
 ## 2. WHAT THE OWNER LOVES (add to it, never remove)
@@ -81,6 +92,9 @@ Tested in headless Chromium (desktop and Pixel 7): no page errors, no sideways s
 - 2026-11-30: Transport is chosen in Logistics, and every capacity is calculated (a crew on a bike cannot move a plane's load). Small vehicles were added: runner on a bike (2 kg), moped (5 kg), stock car (10 kg). [DECIDED]
 - 2026-11-30: Bribes cover police, judges, prosecution, military and dock employees, and all of them become available through unlock conditions. Federal agents, airport, border and political contacts were added as well. [DECIDED]
 - 2026-11-30: An Italian mob style for the art (the owner's references: the Al Capone poster with red sky, black skyline and gold silhouettes; the crime-board wall with red strings), drawn as our own SVG. [DECIDED]
+- 2026-11-30: **No rival dots, crews, cars or lines on the map**; only Bone 17 and La Cattedrale. Rival info lives in the district panel. [DECIDED]
+- 2026-11-30: District panel: gangs by control %; a gang opens its hierarchy and locations (???? until unlocked). A person gives meeting, kidnap or kill; a location gives scout, raid, burn down or drive-by, which put it out of work for a while. The risk meter depends on the crew; leaders give buffs and intel lowers the risk. [DECIDED]
+- 2026-11-30: Control % = each gang's power in the district (working assets: safe 1, trap 0.5, front 1; living leaders: crown 2, commander 1, lieutenant 0.33; minus drive-by damage) divided by the total, Bone 17 included. A raid takes 40% of the cash as the crew cut. [PROPOSED]
 - 2026-11-30: Hand-made detail for LA, California, the 21 US hub cities and the origin countries; template-generated regions elsewhere. [PROPOSED]
 
 ---

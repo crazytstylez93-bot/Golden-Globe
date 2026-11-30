@@ -303,7 +303,9 @@ Gaps, my proposal:
 
 ## 13. Missions, raids and story
 
-### 13.1 Missions are sent, not played  [DECIDED]
+### 13.1 Missions are sent, not played  [DECIDED — built in v2, 2026-11-30]
+Only our own things are drawn on the map. Rivals are reached through the district panel: control % → gang → hierarchy and locations (???? until scouted or interrogated) → actions (person: meeting, kidnap, kill; location: scout, raid, burn down, drive-by). The planner picks a team and a leader and shows a risk meter; leader buffs and intel lower the risk.
+
 Choose a target → choose a team → it travels on the map → the mission auto-resolves → a report goes to the Log.
 
 - **Types:** Scout, Raid, Hit (leadership), Ambush (convoy/enforcers), Sit-down, Bribe, Recruit, Expand (claim a corner or district), Build, Escort shipment, Interrogation, Clean-up (lower heat), Family event.
