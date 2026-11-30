@@ -31,7 +31,7 @@ a{color:var(--gold2)}
 .stat span{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--dim)}
 .stat b{font-size:15px;font-variant-numeric:tabular-nums}
 .stat.dirty b{color:#d9746a}.stat.clean b{color:#9fc48a}.stat.heat b{color:#ff8a5c}.stat.tier b{color:var(--gold2)}
-#date{margin-left:auto;text-align:right;font-family:var(--type)}
+#date{text-align:right;font-family:var(--type);min-width:150px}
 #date b{display:block;font-size:16px;color:var(--gold2)}
 #date span{font-size:11px;color:var(--dim)}
 
@@ -82,18 +82,15 @@ table.t tr:hover td{background:#2a1d14}
 #v-map{display:none}
 #v-map.on{display:flex}
 #mapcol{flex:1;position:relative;min-width:0;display:flex;flex-direction:column}
-#mapbanner{position:relative;height:74px;flex:0 0 auto;overflow:hidden;border-bottom:1px solid #4a2a1c}
-#mapbanner svg{position:absolute;inset:0;width:100%;height:100%}
-#mapbanner .ttl{position:absolute;left:16px;top:8px;font-family:var(--serif);font-size:30px;letter-spacing:4px;color:#f1deb0;text-shadow:0 2px 0 #000,0 0 18px #000;font-weight:bold}
-#mapbanner .ttl small{display:block;font-size:11px;letter-spacing:6px;font-weight:normal;color:#d9c08a}
-#crumbs{position:absolute;right:12px;bottom:6px;font-size:12px;color:var(--ink2);background:#0009;padding:3px 8px;border-radius:3px}
+#crumbs{position:absolute;left:10px;bottom:10px;z-index:2;font-size:12px;color:var(--ink2);background:#0009;padding:3px 8px;border-radius:3px}
 #crumbs b{color:var(--gold2)}
 #crumbs .lk{opacity:.6}
 #mapbox{flex:1;position:relative;min-height:0;background:#101317}
 #map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
 #map .dist{cursor:pointer}
-#map .dist .bd{fill:none;stroke:#ead9b0;stroke-width:2.2;stroke-linejoin:round;pointer-events:none}
-#map .dist:hover .bd{stroke:#fff3cf;stroke-width:3.2}
+#map .dist .fill{fill:#000;fill-opacity:0;transition:fill-opacity .2s}
+#map .dist .bd{fill:none;stroke:transparent;stroke-width:3;stroke-linejoin:round;pointer-events:none}
+#map .dist:hover .bd{stroke:#fff3cf;stroke-width:3.5;filter:drop-shadow(0 0 4px #fff3cf)}
 #map .dist.sel .bd{stroke:#7fb6ff;stroke-width:4}
 #map .dist.sel .selfill{opacity:.22}
 #map .selfill{fill:#7fb6ff;opacity:0;pointer-events:none}
@@ -127,7 +124,7 @@ table.rk td{border-bottom:1px dotted #a88b5c;padding:3px 2px}table.rk td:last-ch
 #layers{position:absolute;left:10px;top:10px;z-index:2;display:flex;flex-wrap:wrap;gap:4px;max-width:calc(100% - 70px)}
 #layers button{background:#1b130ecc;border:1px solid #5a3f28;border-radius:3px;padding:4px 8px;font-size:12px;color:var(--ink2)}
 #layers button.on{border-color:var(--gold);color:var(--gold2);background:#3a2814cc}
-#legend{position:absolute;right:10px;bottom:56px;z-index:2;background:linear-gradient(#1d1510ee,#130d09ee);border:1px solid #8a6d2c;border-radius:4px;padding:8px 10px;font-size:12px;color:var(--ink2);max-width:230px;box-shadow:0 4px 14px #000a}
+#legend{position:absolute;right:10px;bottom:56px;max-height:calc(100% - 120px);overflow:auto;z-index:2;background:linear-gradient(#1d1510ee,#130d09ee);border:1px solid #8a6d2c;border-radius:4px;padding:8px 10px;font-size:12px;color:var(--ink2);max-width:230px;box-shadow:0 4px 14px #000a}
 #legend h4{margin:0 0 5px;font-family:var(--serif);font-size:13px;letter-spacing:2px;color:var(--gold2);text-transform:uppercase;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
 #legend.min .lg{display:none}
 #legend .row{display:flex;align-items:center;gap:7px;margin:2px 0}
@@ -135,6 +132,33 @@ table.rk td{border-bottom:1px dotted #a88b5c;padding:3px 2px}table.rk td:last-ch
 #tip{position:fixed;z-index:50;pointer-events:none;background:#140d09f2;border:1px solid #8a6d2c;border-radius:3px;padding:6px 9px;font-size:12px;color:var(--ink);max-width:260px;display:none;box-shadow:0 4px 14px #000c}
 #tip b{color:var(--gold2)}
 
+#filtpop{position:absolute;left:10px;top:48px;z-index:6;display:none;background:linear-gradient(#1d1510f6,#130d09f6);border:1px solid #8a6d2c;border-radius:4px;padding:8px 12px;font-size:13px;box-shadow:0 6px 18px #000c;min-width:220px}
+#filtpop.on{display:block}
+#filtpop h5{margin:6px 0 3px;font-size:12px;letter-spacing:2px;color:var(--gold2);text-transform:uppercase}
+#filtpop label{display:flex;gap:7px;align-items:center;padding:2px 0;color:var(--ink2);cursor:pointer}
+#filtpop .sub2{padding-left:18px}
+#alerts{position:absolute;left:50%;transform:translateX(-50%);top:50px;z-index:5;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:min(560px,calc(100% - 120px))}
+/* alert tiles: small square boxes on top of the map (Stellaris style) */
+.al{position:relative;width:40px;height:40px;border-radius:2px;background:linear-gradient(160deg,#3b2b19,#160e09);border:1px solid #8a6d2c;border-top:3px solid var(--ac,#c9a24a);
+	box-shadow:inset 0 0 0 1px #000a,inset 0 1px 0 #ffffff14,0 3px 8px #000c;display:flex;align-items:center;justify-content:center;font-size:19px;cursor:pointer;user-select:none;-webkit-user-select:none;transition:transform .15s,opacity .4s}
+.al:hover{transform:translateY(2px);border-color:#e6c46c}
+.al[data-c="money"]{--ac:#e6c46c}.al[data-c="law"]{--ac:#5a9be0}.al[data-c="ops"]{--ac:#c0392b}.al[data-c="ship"]{--ac:#5a9be0}.al[data-c="street"]{--ac:#9a8a6a}.al[data-c="story"]{--ac:#c77a1e}
+.al.imp{background:linear-gradient(160deg,#7a1d17,#2a0806);border-color:#c0473a;animation:alp 2.4s ease-in-out infinite}
+.al.imp::after{content:"";position:absolute;right:2px;bottom:2px;width:6px;height:6px;background:#ff6a50;transform:rotate(45deg)}
+@keyframes alp{0%,100%{box-shadow:inset 0 0 0 1px #000a,0 3px 8px #000c}50%{box-shadow:inset 0 0 0 1px #000a,0 0 10px #e0584b88}}
+#alerts{gap:4px}
+.alpop .head{display:flex;gap:12px;align-items:center;padding:16px 22px 4px}
+.alpop .head .ic{font-size:34px}
+.alpop .head h3{margin:0;font-family:var(--display);font-weight:normal;letter-spacing:2px;color:#6b1a14;font-size:24px;text-transform:uppercase}
+.alpop .lines{padding:4px 22px 6px;font-size:15px;line-height:1.5}
+.alpop .lines p{margin:0 0 8px}
+.alpop table{width:100%;border-collapse:collapse;font-size:14px}.alpop td{border-bottom:1px dotted #a88b5c;padding:4px}.alpop td:last-child{text-align:right;font-family:var(--type)}
+.tbtns{display:flex;gap:4px}
+.tbtn{background:#24190f;border:1px solid #6a4a2c;border-radius:3px;height:30px;padding:0 10px;color:var(--gold2);font-size:13px}
+.tbtn:hover{border-color:var(--gold)}
+.mapwin #tabs,.mapwin #bMapWin{display:none}
+#waitmap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:#0c0907;color:var(--gold2);font-size:22px;z-index:100;font-family:var(--serif)}
+#nomap{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);z-index:3;display:none;max-width:520px;background:#1b130ef2;border:1px solid #c0392b;border-radius:4px;padding:16px 20px;color:var(--ink);font-size:15px;text-align:center}
 /* district side panel */
 #dpanel{width:370px;flex:0 0 auto;background:linear-gradient(#1c140f,#120c09);border-left:1px solid #4a2a1c;display:flex;flex-direction:column;min-height:0}
 #dpanel .dh{padding:10px 14px 6px;border-bottom:1px solid var(--line);position:relative}
@@ -155,8 +179,8 @@ table.rk td{border-bottom:1px dotted #a88b5c;padding:3px 2px}table.rk td:last-ch
 .bld .why{grid-column:1/3;color:var(--dim);font-size:12px}
 
 /* ---------- time controls + log ---------- */
-#timectl{position:absolute;left:10px;bottom:10px;z-index:8;display:flex;gap:3px;background:#120b08ee;border:1px solid #8a6d2c;border-radius:4px;padding:4px;box-shadow:0 4px 14px #000b}
-#timectl button{min-width:38px;height:34px;background:#24190f;border:1px solid #4a3420;border-radius:3px;font-family:var(--type);font-weight:bold;color:var(--ink2);font-size:13px}
+#timectl{margin-left:auto;display:flex;gap:3px;background:#120b08;border:1px solid #8a6d2c;border-radius:4px;padding:3px}
+#timectl button{min-width:36px;height:30px;background:#24190f;border:1px solid #4a3420;border-radius:3px;font-family:var(--type);font-weight:bold;color:var(--ink2);font-size:13px}
 #timectl button.on{background:var(--ox);border-color:#c0473a;color:#fff1d2}
 #timectl #bplay{min-width:44px;font-size:16px}
 #logbtn{position:absolute;right:10px;bottom:10px;z-index:8;background:#120b08ee;border:1px solid #8a6d2c;border-radius:4px;padding:8px 12px;font-family:var(--type);color:var(--gold2);font-size:13px;box-shadow:0 4px 14px #000b}
@@ -170,7 +194,7 @@ table.rk td{border-bottom:1px dotted #a88b5c;padding:3px 2px}table.rk td:last-ch
 .le{padding:5px 2px;border-bottom:1px dotted #3a2a1e;color:var(--ink2)}
 .le em{font-style:normal;color:var(--dim);margin-right:6px}
 .le.money{color:#bcd7a8}.le.law{color:#e59a7d}.le.story{color:var(--gold2)}.le.street{color:#d8c7a2}.le.ship{color:#9cc6f0}
-#toast{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:30;display:flex;flex-direction:column;gap:6px;pointer-events:none;width:min(440px,90%)}
+#toast{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:30;display:flex;flex-direction:column;gap:6px;pointer-events:none;width:min(440px,90%)}
 .tst{background:#140d09f0;border:1px solid #8a6d2c;border-left:4px solid var(--red);padding:7px 10px;font-size:13px;border-radius:3px;font-family:var(--type);transition:opacity .6s,transform .6s}
 
 /* ---------- modal (story pop-ups) ---------- */
@@ -208,12 +232,23 @@ table.rk td{border-bottom:1px dotted #a88b5c;padding:3px 2px}table.rk td:last-ch
 	#layers{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:calc(100% - 58px)}
 	#layers::-webkit-scrollbar{display:none}
 	#layers button{flex:0 0 auto}
-	#mapbanner{height:58px}
-	#mapbanner .ttl{font-size:22px}
+	#timectl{order:5;margin-left:0}
+	#date{order:6;margin-left:auto;min-width:0}
+	#alerts{top:46px;max-width:calc(100% - 60px)}
 	.stat{min-width:0;padding:1px 7px}
 	.stat b{font-size:13px}
 	#top .brand small{display:none}
 	#crumbs{display:none}
+}
+/* two 2560×1440 monitors (owner 2026-11-30): scale the interface up on wide screens; the map itself is not zoomed */
+@media (min-width:1900px){
+	#top,#tabs{zoom:1.15}
+	.page{zoom:1.22}
+	#dpanel{width:480px}
+	#dpanel .dh,#dpanel .dsub,#dpanel .db{zoom:1.18}
+	#layers,#filtpop,#zoomctl,#legend,#alerts,#logpanel,#logbtn,#crumbs,#nomap{zoom:1.18}
+	.pop{zoom:1.2}
+	#toast{zoom:1.15}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -226,16 +261,21 @@ table.rk td{border-bottom:1px dotted #a88b5c;padding:3px 2px}table.rk td:last-ch
 		<div class="stat clean"><span>Clean</span><b id="sClean">$0</b></div>
 		<div class="stat tier"><span>Empire</span><b id="sTier">Nobody</b></div>
 		<div class="stat heat"><span>Heat</span><b id="sHeat">0</b></div>
+		<div id="timectl"><button id="bplay" title="Play / pause (space)">▶</button><button data-sp="1">×1</button><button data-sp="2">×2</button><button data-sp="4">×4</button><button data-sp="8">×8</button></div>
 		<div id="date"><b id="sDate">—</b><span id="sDay">Day 1</span></div>
+		<div class="tbtns"><button class="tbtn" id="bMapWin" title="Open the map in its own window (second screen)">⧉ Map window</button><button class="tbtn" id="bFull" title="Full screen">⛶</button></div>
 	</header>
 	<nav id="tabs"></nav>
 	<main id="main">
 		<section class="view" id="v-map">
 			<div id="mapcol">
-				<div id="mapbanner"><svg id="bannerArt" preserveAspectRatio="xMidYMid slice"></svg><div class="ttl" id="mapTitle">LOS ANGELES<small>CALIFORNIA · USA</small></div><div id="crumbs"></div></div>
 				<div id="mapbox">
 					<svg id="map" xmlns="http://www.w3.org/2000/svg"></svg>
 					<div id="layers"></div>
+					<div id="filtpop"></div>
+					<div id="alerts"></div>
+					<div id="crumbs"></div>
+					<div id="nomap"></div>
 					<div id="zoomctl"><button id="zIn" title="Zoom in">+</button><button id="zOut" title="Zoom out">−</button><button id="zHome" title="Whole city">⌂</button></div>
 					<div id="legend"></div>
 				</div>
@@ -251,7 +291,6 @@ table.rk td{border-bottom:1px dotted #a88b5c;padding:3px 2px}table.rk td:last-ch
 		<section class="view page" id="v-dossier"></section>
 		<section class="view page" id="v-codex"></section>
 		<section class="view page" id="v-menu"></section>
-		<div id="timectl"><button id="bplay" title="Play / pause (space)">▶</button><button data-sp="1">×1</button><button data-sp="2">×2</button><button data-sp="4">×4</button><button data-sp="8">×8</button></div>
 		<button id="logbtn">LOG<i id="logn">0</i></button>
 		<div id="logpanel"><div class="lh" id="logfilt"></div><div class="lb" id="logbody"></div></div>
 		<div id="toast"></div>
@@ -451,26 +490,10 @@ SYN.forEach(s=>{FAC[s[0]] = {n:s[1],c:"#8a1f1a",kind:"syn",tier:s[3],origin:s[2]
 const TIER_NAMES = ["","Plaza Scout","Plaza Control","Regional Boss","City Kingpin","State Cartel","Multi-State Cartel","National Cartel Leader","Multi-National Cartel Leader","Continental Cartel Leader","Global Cartel Leader","Hyper-Cartel Syndicate","Global Shadow Empire","Phantom State Entity","Cartel Dominion","Sovereign Cartel World Order"];
 const BIKERS = [["Hells Angels MC",5,"$1.5–3 B"],["Bandidos MC",5,"$1–2 B"],["Outlaws MC",4,"$0.8–1.2 B"],["Mongols MC",4,"$0.7–1 B"],["Pagans MC",4,"$0.5–0.8 B"],["Vagos MC",3,"$0.4–0.7 B"],["Sons of Silence MC",3,"$0.3–0.6 B"],["Warlocks MC",2,"$0.2–0.5 B"],["Highwaymen MC",2,"$0.15–0.4 B"],["Iron Horsemen MC",1,"$0.1–0.3 B"]];
 
-/* ---------- Los Angeles map geometry (own drawing after the owner's layout reference) ---------- */
-const V = {
-	a1:[60,330],a2:[150,230],a3:[290,175],a4:[380,150],a5:[440,210],a6:[600,240],a7:[690,300],
-	b1:[820,275],b2:[860,330],g1:[930,400],g2:[950,450],g8:[900,485],
-	s1:[650,360],sv1:[420,320],j1:[390,430],h1:[480,425],j2:[580,440],j3:[690,430],j4:[800,350],gb:[720,380],gh:[740,470],j5:[820,500],
-	w1:[40,470],w1b:[150,430],w1c:[300,415],
-	j7:[400,500],bh1:[470,520],j13:[560,560],j9:[700,540],d1:[950,560],j10:[960,620],j11:[840,640],j12:[720,630],
-	wl1:[350,540],j8:[330,600],wl2:[230,590],w2:[60,600],w3:[30,540],
-	j14:[550,640],j15:[430,650],j16:[300,700],j17:[210,730],sm1:[110,700],sm2:[30,650],
-	j18:[460,700],j19:[450,790],j20:[370,770],j21:[380,860],c1:[300,880],c2:[240,800],
-	e1:[990,690],e2:[980,780],j24:[880,810],j22:[830,730],j23:[560,760],
-	s2:[870,900],j25:[860,950],j26:[690,950],j27:[570,1010],j28:[480,930],
-	m1:[420,970],m2:[330,950],i1:[510,1040],i2:[440,1010],
-	l0:[330,1010],l1:[500,1090],l2:[350,1080],
-	h0:[690,1020],w4:[730,1075],hw1:[620,1110],wt1:[885,1010],w3x:[880,1075],
-	k0:[905,1130],k1:[890,1180],g5:[740,1170],g6:[700,1240],g7:[650,1300],es1:[600,1260],
-	es2:[540,1300],es3:[420,1220],es4:[360,1150],
-	cr1:[915,1240],cr2:[860,1290],cr3:[760,1300],cr4:[720,1340]
-};
-const COAST = ["w3","w2","sm2","sm1","j17","c2","c1","m2","l0","l2","es4","es3","es2","g7","cr4","cr3","cr2","cr1"];
+/* ---------- Los Angeles map: the owner's painting is the map (2026-11-30); district outlines are measured on it (MEASURED) ---------- */
+const MAP_W = 1122, MAP_H = 1402;
+const MAP_LA_IMG = "images/maps/los_angeles.webp"; /* the painting sits next to the game file (zip), like Project Zomboid */
+const PAINT_LABEL = {sfv:[310,335],sunv:[610,312],burb:[845,348],glen:[925,450],wla:[310,545],holly:[637,512],bev:[527,605],dtla:[870,617],ktown:[713,647],smon:[238,695],culver:[400,742],midc:[735,782],ela:[965,782],venice:[348,830],sla:[652,865],marina:[400,915],ingle:[482,987],lax:[485,1050],watts:[827,1040],elseg:[465,1152],hawth:[640,1124],gard:[683,1182],compton:[837,1136],carson:[805,1240]};
 /* pw: [faction, level 1-5, leader (from the council files) ] */
 const DISTRICTS = [
 	{id:"sfv",n:"San Fernando Valley",pts:"w1 a1 a2 a3 a4 a5 sv1 j1 w1c w1b",col:"#56602f",t:["urban-mid","industrial"],w:2,pop:5,
@@ -520,18 +543,10 @@ const DISTRICTS = [
 	{id:"carson",n:"Carson / Harbor",pts:"g5 k1 cr1 cr2 cr3 cr4 g7 g6",col:"#4a5058",t:["port","industrial"],w:2,pop:2,
 		pw:[["f13",3,"Eduardo “Eds” Morales"],["sur",2,"Julián “Taxas” Portíllo"],["lk",2,"Rey Frío"],["e18",1],["warlocks",1]],note:"The Port: container ships, cranes, bonded warehouses."}
 ];
-const HIGHWAYS = [
-	{n:"405",pts:[[330,165],[360,330],[385,440],[400,560],[430,700],[470,860],[500,1000],[560,1120],[610,1290]],sh:3},
-	{n:"101",us:1,pts:[[60,420],[300,425],[470,455],[620,470],[760,555],[900,600]],sh:2},
-	{n:"5",pts:[[700,300],[745,400],[800,470],[870,560],[925,640],[985,705]],sh:1},
-	{n:"10",pts:[[60,665],[300,680],[450,662],[700,650],[870,640],[985,650]],sh:3},
-	{n:"110",pts:[[830,600],[805,700],[775,850],[762,1000],[750,1150],[742,1320]],sh:2},
-	{n:"105",pts:[[380,1095],[700,1082],[882,1088]],sh:1}
-];
 const HOME_SPOTS = [
-	{id:"piz1",n:"Virelli Family Pizzeria",addr:"Florence & Hoover",x:610,y:858,kind:"front"},
-	{id:"piz2",n:"Virelli Pizzeria #2",addr:"Florence Ave, east of Vermont",x:682,y:842,kind:"front"},
-	{id:"house",n:"The Florence house (rented)",addr:"a few blocks off Florence",x:640,y:880,kind:"safe"}
+	{id:"piz1",n:"Virelli Family Pizzeria",addr:"Florence & Hoover",x:598,y:935,kind:"front",grp:"b17"},
+	{id:"piz2",n:"Virelli Pizzeria #2",addr:"Florence Ave, east of Vermont",x:700,y:928,kind:"front",grp:"b17"},
+	{id:"house",n:"The Florence house (rented)",addr:"a few blocks off Florence",x:645,y:962,kind:"safe",grp:"b17"}
 ];
 
 /* ---------- people (Character Tables) ---------- */
@@ -643,9 +658,10 @@ function newState(seed){
 		cash:400, bank:640, dirty:0,
 		rep:{fear:0,respect:0,honour:0,cred:0,image:0}, heatSelf:0, heat,
 		trust:{}, met:{"Salvatore “Sal” Bianchi":1}, family:{}, crew:["Luis Virelli"], crewState:{}, b17share:{}, b17power:{},
+		alerts:[], mstat:{}, own:[],
 		missions:[], reports:[], known:{}, intel:{}, locState:{}, ppl:{}, rel:{}, prisoners:[], stash:{}, dmg:{}, mseq:0,
 		paths:[], journal:[], ledger:[], log:[], unread:0, seenStory:{},
-		ui:{tab:"map",sub:{},sel:"sla",dsub:"ctl",pv:null,fill:"art",layers:{spots:1,crews:1,transport:1,hwy:1},legendMin:false,logFilter:"all"}
+		ui:{tab:"map",sub:{},sel:"sla",dsub:"ctl",pv:null,fill:"art",filt:{b17:1,safe:1,trap:1,front:1,catt:1,hq:1,wh:1,lab:1,farm:1,teams:1,transport:1},filtOpen:0,legendMin:false,logFilter:"all"}
 	};
 }
 function save(quiet){
@@ -679,39 +695,14 @@ function toast(text){
 }
 
 /* ================= MAP GEOMETRY ================= */
-const GEO = {dist:{}, edges:{}};
-function edgePts(a,b){
-	const lo=a<b?a:b, hi=a<b?b:a, key=lo+"-"+hi;
-	if(!GEO.edges[key]){
-		let pts=[V[lo],V[hi]]; const r=rng("edge|"+key);
-		for(let lvl=0;lvl<3;lvl++){
-			const out=[pts[0]];
-			for(let i=1;i<pts.length;i++){
-				const p=pts[i-1],q=pts[i],mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy)||1;
-				const amp=Math.min(10,L*.1)*[1,.5,.28][lvl], dd=(r()*2-1)*amp;
-				out.push([mx-dy/L*dd,my+dx/L*dd],q);
-			}
-			pts=out;
-		}
-		GEO.edges[key]=pts;
-	}
-	const p=GEO.edges[key]; return (a===lo?p:[...p].reverse()).slice(1);
-}
-function ringPts(names){
-	const out=[V[names[0]]];
-	for(let i=0;i<names.length;i++) out.push(...edgePts(names[i],names[(i+1)%names.length]));
-	out.pop(); return out;
-}
+const GEO = {dist:{}};
 function pathD(pts,close){return "M"+pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join("L")+(close?"Z":"");}
 function pip(x,y,poly){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c;}return c;}
 function centroid(poly){let a=0,cx=0,cy=0;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const f=poly[j][0]*poly[i][1]-poly[i][0]*poly[j][1];a+=f;cx+=(poly[j][0]+poly[i][0])*f;cy+=(poly[j][1]+poly[i][1])*f;}a*=.5;return [cx/(6*a),cy/(6*a),Math.abs(a)];}
 function distEdge(x,y,poly){let m=1e9;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[j],b=poly[i],dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy||1;let t=((x-a[0])*dx+(y-a[1])*dy)/L;t=clamp(t,0,1);m=Math.min(m,Math.hypot(x-(a[0]+t*dx),y-(a[1]+t*dy)));}return m;}
-const LABEL_FIX = {sfv:[230,320],holly:[600,488],elseg:[480,1170],carson:[815,1238],sla:[700,925],lax:[425,1045],marina:[408,895],dtla:[838,575],wla:[205,510],glen:[860,420],burb:[770,325],gard:[668,1185],compton:[818,1128],watts:[790,1010],hawth:[615,1065],ingle:[490,985],venice:[300,790],culver:[392,712],midc:[660,690],ela:[912,712],ktown:[632,592],bev:[455,585],smon:[155,660],sunv:[540,320]};
-const LABEL_LINES = {sfv:["San Fernando","Valley"],wla:["West","Los Angeles"],sla:["South","Los Angeles"],ela:["East","Los Angeles"],marina:["Marina","del Rey"],carson:["Carson","Harbor"],dtla:["Downtown","LA"],bev:["Beverly","Hills"],smon:["Santa","Monica"],culver:["Culver","City"],sunv:["Sun Valley"],midc:["Mid City"],elseg:["El Segundo"]};
 function buildGeo(){
 	DISTRICTS.forEach(d=>{
-		const names=d.pts.split(" "), poly=ringPts(names), c=centroid(poly);
-		const lp=LABEL_FIX[d.id]||[c[0],c[1]];
+		const poly=MEASURED[d.id].pts, c=centroid(poly), lp=PAINT_LABEL[d.id]||[c[0],c[1]];
 		GEO.dist[d.id]={poly,d:pathD(poly,true),cx:c[0],cy:c[1],area:c[2],lx:lp[0],ly:lp[1],
 			bb:poly.reduce((b,p)=>[Math.min(b[0],p[0]),Math.min(b[1],p[1]),Math.max(b[2],p[0]),Math.max(b[3],p[1])],[1e9,1e9,-1e9,-1e9])};
 	});
@@ -722,7 +713,7 @@ function randIn(id,r,margin){
 		const x=lerp(bb[0],bb[2],r()), y=lerp(bb[1],bb[3],r());
 		if(!pip(x,y,g.poly)) continue;
 		if(distEdge(x,y,g.poly)<(margin||12)) continue;
-		if(Math.abs(x-g.lx)<52&&Math.abs(y-g.ly)<22) continue;
+		if(Math.abs(x-g.lx)<90&&Math.abs(y-g.ly)<40) continue;
 		return [x,y];
 	}
 	return [g.cx,g.cy];
@@ -815,7 +806,7 @@ function along(pts,u){
 }
 
 /* ================= MAP RENDER ================= */
-const M = {svg:null, vb:{x:0,y:120,w:1000,h:1260}, full:{x:0,y:120,w:1000,h:1260}, layers:{}, nodes:{}};
+const M = {svg:null, vb:{x:0,y:0,w:1122,h:1402}, full:{x:0,y:0,w:1122,h:1402}, layers:{}, nodes:{}};
 function svgDefs(svg){
 	const defs=el("defs",{},svg);
 	defs.innerHTML=`
@@ -839,45 +830,20 @@ function buildMap(){
 	const svg=$("#map"); svg.innerHTML=""; M.svg=svg;
 	svg.setAttribute("preserveAspectRatio","xMidYMid meet");
 	svgDefs(svg);
-	el("rect",{x:-2000,y:-2000,width:5000,height:5000,fill:"#11100e"},svg);
-	/* sea */
-	const chain=[V[COAST[0]]]; for(let i=0;i<COAST.length-1;i++) chain.push(...edgePts(COAST[i],COAST[i+1]));
-	const sea=chain.concat([[960,1262],[1010,1300],[1100,1500],[-200,1500],[-200,470],[-40,505]]);
-	el("path",{d:pathD(sea,true),fill:"#0f1c25"},svg);
-	el("path",{d:pathD(sea,true),fill:"url(#pWave)"},svg);
-	/* coastal glow + outer land glow */
-	const glow=el("g",{opacity:.35,filter:"url(#fGlow)"},svg);
-	DISTRICTS.forEach(d=>el("path",{d:GEO.dist[d.id].d,fill:"none",stroke:"#f3dfa8","stroke-width":10},glow));
-	/* districts */
+	el("rect",{x:-3000,y:-3000,width:8000,height:8000,fill:"#0d1013"},svg);
+	const img=el("image",{href:MAP_LA_IMG,x:0,y:0,width:MAP_W,height:MAP_H,preserveAspectRatio:"none"},svg);
+	img.addEventListener("error",()=>{const n=$("#nomap");n.style.display="block";n.innerHTML="🗺️ The painted map was not found.<br><br>Keep the <b>images</b> folder from the zip next to <b>GOLDEN_GLOBE.html</b> (the painting is <b>images/maps/los_angeles.webp</b>) and reload.";});
+	/* our own crest over the painted city seal */
+	const cr=el("g",{transform:"translate(886,21) scale(2.56)","pointer-events":"none"},svg);
+	cr.innerHTML=`<circle cx="32" cy="32" r="31.6" fill="#120a07"/>`+crestSVG();
 	const gD=el("g",{id:"gDist"},svg); M.nodes.dist={};
 	DISTRICTS.forEach(d=>{
 		const g=el("g",{class:"dist","data-id":d.id},gD), dd=GEO.dist[d.id].d;
-		const f=el("path",{d:dd,fill:d.col,class:"fill"},g);
-		el("path",{d:dd,fill:"url(#pGrid)",opacity:.28},g);
-		el("path",{d:dd,fill:"url(#pGrid2)",opacity:.35},g);
+		const f=el("path",{d:dd,class:"fill"},g);
 		el("path",{d:dd,class:"selfill"},g);
 		el("path",{d:dd,class:"bd"},g);
 		M.nodes.dist[d.id]={g,f};
 	});
-	el("rect",{x:-2000,y:-2000,width:5000,height:5000,fill:"url(#gVig)","pointer-events":"none"},svg);
-	/* highways */
-	const gH=el("g",{id:"gHwy"},svg); M.layers.hwy=gH;
-	HIGHWAYS.forEach(h=>{
-		const d="M"+h.pts.map(p=>p.join(",")).join("L");
-		el("path",{d,class:"hwyu"},gH); el("path",{d,class:"hwy"},gH);
-		const p=h.pts[h.sh]; shield(gH,p[0],p[1],h.n,h.us);
-	});
-	/* labels */
-	const gL=el("g",{id:"gLbl"},svg);
-	DISTRICTS.forEach(d=>{
-		const g=GEO.dist[d.id], lines=LABEL_LINES[d.id]||[d.n];
-		const fs=clamp(Math.sqrt(g.area)/7.2,13,30);
-		const t=el("text",{x:g.lx,y:g.ly-(lines.length-1)*fs*.55,class:"lbl","font-size":fs.toFixed(1)},gL);
-		lines.forEach((ln,i)=>{const s=el("tspan",{x:g.lx,dy:i?fs*1.08:0},t);s.textContent=ln;});
-	});
-	/* decorations */
-	decoMap(svg);
-	/* dynamic layers */
 	M.layers.routes=el("g",{id:"gRoutes"},svg);
 	M.layers.spots=el("g",{id:"gSpots"},svg);
 	M.layers.crews=el("g",{id:"gCrews"},svg);
@@ -886,34 +852,6 @@ function buildMap(){
 	applyFill(); applyLayers(); setVB(M.vb);
 	bindMap();
 }
-function shield(g,x,y,n,us){
-	const s=el("g",{transform:`translate(${x},${y})`,"pointer-events":"none"},g);
-	if(us){el("path",{d:"M-11 -11H11V3Q11 11 0 13Q-11 11 -11 3Z",fill:"#f3ecd9",stroke:"#1b1b1b","stroke-width":1.4},s);
-		const t=el("text",{x:0,y:4,"text-anchor":"middle","font-size":10,"font-weight":"bold",fill:"#111","font-family":"Arial"},s);t.textContent=n;}
-	else{el("path",{d:"M-12 -10Q0 -14 12 -10L11 2Q9 10 0 13Q-9 10 -11 2Z",fill:"#1f3f8a",stroke:"#f3ecd9","stroke-width":1.6},s);
-		el("path",{d:"M-11.5 -9Q0 -13 11.5 -9L11.3 -5H-11.3Z",fill:"#b5281f"},s);
-		const t=el("text",{x:0,y:6,"text-anchor":"middle","font-size":n.length>2?9:11,"font-weight":"bold",fill:"#fff","font-family":"Arial"},s);t.textContent=n;}
-}
-function decoMap(svg){
-	const g=el("g",{"pointer-events":"none"},svg);
-	const t=el("text",{x:150,y:1180,"font-family":"Georgia,serif","font-style":"italic","font-size":30,fill:"#c9b88e",opacity:.8,"text-anchor":"middle"},g);
-	t.innerHTML='<tspan x="150">Pacific</tspan><tspan x="150" dy="34">Ocean</tspan>';
-	/* pier + ferris wheel off Santa Monica */
-	const p=el("g",{transform:"translate(70,770)",opacity:.9},g);
-	el("path",{d:"M0 40H70M0 44H70",stroke:"#8a6d4a","stroke-width":2},p);
-	for(let i=0;i<8;i++) el("line",{x1:4+i*9,y1:44,x2:4+i*9,y2:56,stroke:"#6a5038","stroke-width":1.4},p);
-	el("circle",{cx:22,cy:16,r:16,fill:"none",stroke:"#d9a441","stroke-width":1.6},p);
-	for(let i=0;i<12;i++){const a=i*Math.PI/6;el("line",{x1:22,y1:16,x2:22+Math.cos(a)*16,y2:16+Math.sin(a)*16,stroke:"#d9a441","stroke-width":.7},p);el("circle",{cx:22+Math.cos(a)*16,cy:16+Math.sin(a)*16,r:1.6,fill:"#ffcf6a"},p);}
-	el("path",{d:"M14 40L22 16L30 40",fill:"none",stroke:"#8a6d4a","stroke-width":1.5},p);
-	/* compass + scale */
-	const c=el("g",{transform:"translate(70,1300)"},g);
-	el("path",{d:"M0 -26L8 6L0 0L-8 6Z",fill:"#ecdfbd",stroke:"#2a1c12"},c);
-	const n=el("text",{x:0,y:-32,"text-anchor":"middle","font-size":15,"font-family":"Georgia,serif",fill:"#ecdfbd"},c);n.textContent="N";
-	const s=el("g",{transform:"translate(110,1300)"},g);
-	el("path",{d:"M0 0H120M0 -5V5M60 -5V5M120 -5V5",stroke:"#ecdfbd","stroke-width":1.5},s);
-	[["0",0],["5",60],["10 mi",120]].forEach(([tx,x])=>{const e=el("text",{x,y:-9,"text-anchor":"middle","font-size":11,fill:"#ecdfbd","font-family":"Georgia,serif"},s);e.textContent=tx;});
-}
-
 /* ---- spot markers (colour code: red buildings, gold labs, yellow farms, blue transport) ---- */
 function spotShape(g,kind,x,y,r,fill,stroke,sw){
 	if(kind==="safe") return el("circle",{cx:x,cy:y,r,fill,stroke,"stroke-width":sw},g);
@@ -927,7 +865,9 @@ function drawSpots(){
 	/* only Bone 17 / La Cattedrale on the map (owner 2026-11-30) */
 	const g=M.layers.spots; g.innerHTML="";
 	const z=zoomK(), r=clamp(5.2/Math.pow(z,.55),1.6,6);
-	HOME_SPOTS.forEach(H=>{
+	const F=G.ui.filt;
+	HOME_SPOTS.concat(G.own||[]).forEach(H=>{
+		if(!F[H.grp]||!F[H.kind]) return;
 		const k=el("g",{class:"loc","data-home":H.id},g);
 		el("circle",{cx:H.x,cy:H.y,r:r*2.1,fill:"none",stroke:"#e6c46c","stroke-width":r*.45},k);
 		spotShape(k,H.kind,H.x,H.y,r*1.15,BCOL[H.kind],"#e6c46c",r*.4);
@@ -938,24 +878,22 @@ function zoomK(){return M.full.w/M.vb.w;}
 function applyFill(){
 	const mode=G.ui.fill;
 	DISTRICTS.forEach(d=>{
-		let c=d.col;
+		let c=null;
 		if(mode==="control"){const top=control(d.id)[0]; c=top&&top.p>.1?shade(FAC[top.f].c,-.25):"#333";}
 		else if(mode==="heat"){c=mix("#2a2420","#c0281c",G.heat[d.id]/100);}
 		else if(mode==="wealth"){c=mix("#26231b","#d4aa4a",(d.w-1)/4);}
 		else if(mode==="b17"){c=mix("#1d1a17","#e6c46c",(G.b17share[d.id]||0)/100);}
-		M.nodes.dist[d.id].f.setAttribute("fill",c);
+		const f=M.nodes.dist[d.id].f; f.style.fill=c||"#000"; f.style.fillOpacity=c?.55:0;
 	});
 }
 function hex(c){c=c.replace("#","");if(c.length===3)c=c.split("").map(x=>x+x).join("");return [0,2,4].map(i=>parseInt(c.substr(i,2),16));}
 function mix(a,b,t){const A=hex(a),B=hex(b);return "rgb("+A.map((v,i)=>Math.round(lerp(v,B[i],clamp(t,0,1)))).join(",")+")";}
 function shade(c,t){return t<0?mix(c,"#000000",-t):mix(c,"#ffffff",t);}
 function applyLayers(){
-	const L=G.ui.layers;
-	M.layers.spots.style.display=L.spots?"":"none";
-	M.layers.crews.style.display=L.crews?"":"none";
-	M.layers.routes.style.display=L.transport?"":"none";
-	M.layers.veh.style.display=L.transport?"":"none";
-	M.layers.hwy.style.display=L.hwy?"":"none";
+	const F=G.ui.filt;
+	M.layers.crews.style.display=F.teams?"":"none";
+	M.layers.routes.style.display=F.transport?"":"none";
+	M.layers.veh.style.display=F.transport?"":"none";
 }
 function setVB(v){
 	const minW=110;
@@ -1028,7 +966,7 @@ function locHtml(node){
 function locInfo(node,e){const tip=$("#tip");tip.innerHTML=locHtml(node);tip.style.display="block";tip.style.left=Math.min(e.clientX+10,innerWidth-270)+"px";tip.style.top=Math.max(8,e.clientY-90)+"px";clearTimeout(M.tt);M.tt=setTimeout(()=>tip.style.display="none",3500);}
 
 /* ---------- per-frame animation (positions follow game time, so a paused game is frozen) ---------- */
-function animate(){ if(G.ui.layers.crews) animTeams(); }
+function animate(){ if(G.ui.filt.teams) animTeams(); }
 function drawShipments(t){
 	const R=M.layers.routes, VV=M.layers.veh, list=activeShipments(t), key=list.map(s=>s.day).join(",");
 	if(M.shipKey!==key){
@@ -1085,19 +1023,6 @@ function skyline(y0,h,seed,col){
 		x+=w+r()*6;}
 	return s;
 }
-function palm(x,y,h){
-	let s=`<path d="M${x} ${y}Q${x+6} ${y-h/2} ${x+2} ${y-h}" stroke="#000" stroke-width="4" fill="none"/>`;
-	for(let i=0;i<7;i++){const a=-Math.PI+i*Math.PI/6,len=h*.32;s+=`<path d="M${x+2} ${y-h}q${Math.cos(a)*len*.5} ${Math.sin(a)*len*.6-8} ${Math.cos(a)*len} ${Math.sin(a)*len*.3+6}" stroke="#000" stroke-width="3" fill="none"/>`;}
-	return s;
-}
-function bannerSVG(){
-	return `<svg viewBox="0 0 1200 120" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="bsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14070a"/><stop offset=".55" stop-color="#5a1a10"/><stop offset="1" stop-color="#c4561e"/></linearGradient></defs>
-	<rect width="1200" height="120" fill="url(#bsky)"/>
-	<path d="M0 95Q200 70 420 88T820 80T1200 90V120H0Z" fill="#2a120c" opacity=".8"/>
-	${skyline(120,70,"b2","#1a0d0a")}${skyline(120,46,"b1","#000")}
-	${palm(380,120,90)}${palm(430,120,70)}${palm(1010,120,95)}${palm(1060,120,72)}${palm(1140,120,88)}
-	<rect width="1200" height="120" fill="#000" opacity=".15"/></svg>`;
-}
 function figure(x,y,s,id){
 	return `<g fill="url(#${id})"><ellipse cx="${x}" cy="${y-60*s}" rx="${25*s}" ry="${5*s}"/>
 	<path d="M${x-14*s} ${y-62*s}Q${x-15*s} ${y-86*s} ${x} ${y-87*s}Q${x+15*s} ${y-86*s} ${x+14*s} ${y-62*s}Z"/>
@@ -1123,8 +1048,9 @@ function sealSVG(){return `<svg class="seal" viewBox="0 0 60 60"><circle cx="30"
 function renderTop(){
 	$("#sDirty").textContent=money(G.dirty); $("#sClean").textContent=money(clean());
 	$("#sHeat").textContent=Math.round(G.heatSelf); $("#sTier").textContent=empireTier();
-	$("#sDate").textContent=fmtDate(G.t); $("#sDay").textContent="Day "+(Math.floor(G.t)+1)+(G.playing?" · ×"+G.speed:" · paused");
+	$("#sDate").textContent=fmtDate(G.t); $("#sDay").textContent=clockOf(G.t)+" · Day "+(Math.floor(G.t)+1)+(G.playing?"":" · paused");
 }
+function clockOf(t){const m=Math.floor((t%1)*1440);return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");}
 function empireTier(){const n=Object.values(G.b17share).filter(v=>v>0).length;return n?"Street crew":"Nobody";}
 function renderTabs(){
 	$("#tabs").innerHTML=TABS.map(([id,l])=>`<button data-tab="${id}" class="${G.ui.tab===id?"on":""}">${l}</button>`).join("");
@@ -1343,25 +1269,74 @@ function renderCrumbs(){
 }
 /* ---------- layers + legend ---------- */
 function renderLayers(){
-	const fills=[["art","Districts"],["control","Control"],["heat","Heat"],["wealth","Wealth"],["b17","Bone 17"]];
-	const tog=[["spots","Our spots"],["crews","Our teams"],["transport","Transport"],["hwy","Highways"]];
-	$("#layers").innerHTML=fills.map(([k,l])=>`<button data-f="${k}" class="${G.ui.fill===k?"on":""}">${l}</button>`).join("")+`<span style="width:6px"></span>`+tog.map(([k,l])=>`<button data-l="${k}" class="${G.ui.layers[k]?"on":""}">${l}</button>`).join("");
+	const fills=[["art","Map"],["control","Control"],["heat","Heat"],["wealth","Wealth"],["b17","Bone 17 %"]], F=G.ui.filt;
+	$("#layers").innerHTML=fills.map(([k,l])=>`<button data-f="${k}" class="${G.ui.fill===k?"on":""}">${l}</button>`).join("")+`<span style="width:6px"></span>`
+		+`<button data-g="b17" class="${F.b17?"on":""}">🦴 Bone 17</button><button data-g="catt" class="${F.catt?"on":""}">⛪ La Cattedrale</button><button id="fbtn" class="${G.ui.filtOpen?"on":""}">Filters ▾</button>`;
 	$$("#layers [data-f]").forEach(b=>b.onclick=()=>{G.ui.fill=b.dataset.f;applyFill();renderLayers();});
-	$$("#layers [data-l]").forEach(b=>b.onclick=()=>{G.ui.layers[b.dataset.l]=G.ui.layers[b.dataset.l]?0:1;applyLayers();renderLayers();});
+	$$("#layers [data-g]").forEach(b=>b.onclick=()=>{const g=b.dataset.g;F[g]=F[g]?0:1;if(g==="catt"&&F.catt&&!(G.own||[]).some(o=>o.grp==="catt"))toast("La Cattedrale has no HQ, warehouse, lab or farm yet.");drawSpots();renderLayers();renderFilt();});
+	$("#fbtn").onclick=()=>{G.ui.filtOpen=G.ui.filtOpen?0:1;renderLayers();renderFilt();};
+	renderFilt();
+}
+/* filters follow the power templates: Bone 17 = gang template (safe, trap, front); La Cattedrale = cartel template (HQ, warehouse, lab, farm) */
+function renderFilt(){
+	const P=$("#filtpop"), F=G.ui.filt; P.classList.toggle("on",!!G.ui.filtOpen); if(!G.ui.filtOpen){P.innerHTML="";return;}
+	const cb=(k,l)=>`<label><input type="checkbox" data-k="${k}" ${F[k]?"checked":""}>${l}</label>`;
+	P.innerHTML=`<h5>🦴 Bone 17 — street</h5>${cb("b17","Show Bone 17")}<div class="sub2">${cb("safe","🏩 Safe houses")}${cb("trap","🕵️ Trap houses")}${cb("front","🕴️ Front businesses")}</div>
+	<h5>⛪ La Cattedrale — cartel</h5>${cb("catt","Show La Cattedrale")}<div class="sub2">${cb("hq","🧠 HQs")}${cb("wh","🏦 Warehouses")}${cb("lab","⚗️ Labs")}${cb("farm","🌾 Farms")}</div>
+	<h5>Moving</h5>${cb("teams","🦴 Teams on a job")}${cb("transport","🚚 Transport lines")}`;
+	$$("#filtpop input").forEach(x=>x.onchange=()=>{F[x.dataset.k]=x.checked?1:0;drawSpots();applyLayers();renderLayers();});
 }
 function renderLegend(){
 	const sh=(k,c,s)=>{const g=document.createElementNS(NS,"svg");g.setAttribute("viewBox","-8 -8 16 16");spotShape(g,k,0,0,4.6,c,s||"#000",1.4);return g.outerHTML;};
 	const L=$("#legend"); L.classList.toggle("min",!!G.ui.legendMin);
 	L.innerHTML=`<h4 id="lgT"><span>Legend</span><span>${G.ui.legendMin?"▸":"▾"}</span></h4><div class="lg">
-	<div class="row">${sh("safe","#c0392b")}Safe house</div><div class="row">${sh("trap","#c0392b")}Trap house</div>
-	<div class="row">${sh("front","#c0392b")}Front business</div><div class="row">${sh("hq","#c0392b")}HQ</div><div class="row">${sh("wh","#c0392b")}Warehouse</div>
-	<div class="row">${sh("safe","#d4a73a")}Lab</div><div class="row">${sh("safe","#f0d43a")}Plantation</div>
-	<div class="row"><svg viewBox="-8 -8 16 16"><circle r="6" fill="none" stroke="#e6c46c" stroke-width="2"/><rect x="-3" y="-3" width="6" height="6" fill="#c0392b"/></svg>Yours (gold ring)</div>
-	<div class="row"><svg viewBox="0 0 16 16"><path d="M1 8H15" stroke="#5a9be0" stroke-width="2" stroke-dasharray="4 3"/></svg>Transport route</div>
-	<div class="row"><svg viewBox="0 0 16 16"><path d="M1 12L15 4" stroke="#e6c46c" stroke-width="1.6" stroke-dasharray="3 2"/><circle cx="5" cy="10" r="2.2" fill="#e6c46c"/><circle cx="9" cy="8" r="2.2" fill="#e6c46c"/></svg>Your team on a job</div>
-	<div class="row"><svg viewBox="0 0 16 16"><path d="M1 8H15" stroke="#d6a43c" stroke-width="3"/></svg>Highway</div>
-	<div class="row small muted">Only Bone 17 and La Cattedrale show on the map. Rivals: click a district.</div></div>`;
+	<div class="row small" style="color:var(--gold2)">🦴 BONE 17</div>
+	<div class="row">${sh("safe","#c0392b","#e6c46c")}Safe house</div><div class="row">${sh("trap","#c0392b","#e6c46c")}Trap house</div><div class="row">${sh("front","#c0392b","#e6c46c")}Front business</div>
+	<div class="row small" style="color:var(--gold2)">⛪ LA CATTEDRALE</div>
+	<div class="row">${sh("hq","#c0392b","#e6c46c")}HQ</div><div class="row">${sh("wh","#c0392b","#e6c46c")}Warehouse</div>
+	<div class="row">${sh("safe","#d4a73a","#e6c46c")}Lab (gold)</div><div class="row">${sh("safe","#f0d43a","#e6c46c")}Farm (yellow)</div>
+	<div class="row"><svg viewBox="0 0 16 16"><path d="M1 8H15" stroke="#5a9be0" stroke-width="2" stroke-dasharray="4 3"/></svg>Transport (blue)</div>
+	<div class="row"><svg viewBox="0 0 16 16"><path d="M1 12L15 4" stroke="#e6c46c" stroke-width="1.6" stroke-dasharray="3 2"/><circle cx="5" cy="10" r="2.2" fill="#e6c46c"/><circle cx="9" cy="8" r="2.2" fill="#e6c46c"/></svg>Team on a job</div>
+	<div class="row small muted">Rivals are not drawn: click a district.</div></div>`;
 	$("#lgT").onclick=()=>{G.ui.legendMin=!G.ui.legendMin;G.ui.legendSet=1;renderLegend();};
+}
+
+/* ---------- alerts: small icons on top of the map. Left click = report, right click (or long press) = remove.
+   Normal ones fade by themselves; important ones (earnings, police, raids, kills …) stay and are red. ---------- */
+const AL_LIFE = 25000;
+function alert(o){
+	const a={id:"a"+Date.now().toString(36)+Math.floor(frac(G.seed,G.t,o.title)*1e6),ic:o.ic||"📰",title:o.title,lines:o.lines||[],table:o.table||null,imp:!!o.imp,born:Date.now(),d:Math.floor(G.t),c:o.cat||"street"};
+	G.alerts.push(a); if(G.alerts.length>30) G.alerts.splice(G.alerts.findIndex(x=>!x.imp),1);
+	log(o.cat||"street",o.title+(a.lines.length?" — "+a.lines[0]:""));
+	renderAlerts();
+}
+function renderAlerts(){
+	const box=$("#alerts"); if(!box) return;
+	box.innerHTML=G.alerts.map(a=>`<div class="al ${a.imp?"imp":""}" data-al="${a.id}" data-c="${a.c||"street"}">${a.ic}</div>`).join("");
+	$$("#alerts .al").forEach(n=>{
+		const id=n.dataset.al; let lp=null;
+		n.onclick=()=>{if(n.dataset.lp)return;$("#tip").style.display="none";openAlert(id);};
+		n.onmouseenter=e=>{const a=G.alerts.find(x=>x.id===id);if(!a)return;const t=$("#tip");t.innerHTML=`<b>${esc(a.title)}</b>${a.lines[0]?"<br>"+esc(a.lines[0]):""}<br><span class="muted">Left click: open · right click: remove</span>`;t.style.display="block";const r=n.getBoundingClientRect();t.style.left=Math.min(r.left,innerWidth-270)+"px";t.style.top=(r.bottom+8)+"px";};
+		n.onmouseleave=()=>{$("#tip").style.display="none";};
+		n.oncontextmenu=e=>{e.preventDefault();$("#tip").style.display="none";dropAlert(id);};
+		n.ontouchstart=()=>{lp=setTimeout(()=>{n.dataset.lp=1;dropAlert(id);},600);};
+		n.ontouchend=n.ontouchmove=()=>clearTimeout(lp);
+	});
+}
+function dropAlert(id){G.alerts=G.alerts.filter(a=>a.id!==id);renderAlerts();}
+function openAlert(id){
+	const a=G.alerts.find(x=>x.id===id); if(!a) return;
+	const m=$("#modal"); m.classList.add("on");
+	m.innerHTML=`<div class="pop alpop" style="width:min(560px,100%)"><div class="head"><span class="ic">${a.ic}</span><div><h3>${esc(a.title)}</h3><span class="small" style="font-family:var(--type);color:#6b5a44">${fmtDate(a.d)}</span></div></div>
+	<div class="lines">${a.lines.map(l=>`<p>${esc(l)}</p>`).join("")}${a.table?`<table>${a.table.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</table>`:""}</div>
+	<div class="foot"><button class="btn ghost" id="alDrop" style="color:#2a1c12;border-color:#6b4a26">Remove</button><button class="btn" id="alClose">Close</button></div></div>`;
+	$("#alDrop").onclick=()=>{dropAlert(id);m.classList.remove("on");};
+	$("#alClose").onclick=()=>m.classList.remove("on");
+}
+function expireAlerts(){
+	const now=Date.now(); let ch=false;
+	G.alerts.forEach(a=>{if(!a.imp&&now-a.born>AL_LIFE){a.dead=1;ch=true;}});
+	if(ch){G.alerts=G.alerts.filter(a=>!a.dead);renderAlerts();}
 }
 
 /* ---------- log ---------- */
@@ -1382,12 +1357,12 @@ function popup(o){
 	<div class="choices"><h4>CHOOSE HOW THE NIGHT GOES</h4>${o.choices.map((c,i)=>`<button class="ch ${c.k}" data-i="${i}"><b>${c.tag}</b>${esc(c.t)}<small>${esc(c.d)}</small></button>`).join("")}</div></div>
 	<div class="foot"><span>The game is paused while you decide.</span>${sealSVG()}</div></div>`;
 	$$("#modal .ch").forEach(b=>b.onclick=()=>{const c=o.choices[+b.dataset.i];m.classList.remove("on");c.fx();G.journal.push({day:Math.floor(G.t),title:o.title+" — "+c.t,text:c.d});G.seenStory[o.id]=1;
-		log("story","Story: "+c.t,true);renderTop();renderPanel();save(true);toast("Press ▶ (bottom left) to let time run");});
+		log("story","Story: "+c.t,true);renderTop();renderPanel();save(true);toast("Press ▶ (top right) to let time run");});
 }
 function addPath(title,text){G.paths.push({title,text,day:Math.floor(G.t)});}
 function bump(names,n){names.forEach(x=>{const base=(FAMILY.find(f=>f[0]===x)||CONTACTS.find(c=>c[0]===x)||[0,0,50])[2];G.trust[x]=clamp((G.trust[x]!=null?G.trust[x]:base)+n,0,100);});}
 function openingStory(){
-	popup({id:"open",title:"Home Is Where the Dough Rises",when:"Saturday 1 November 2025 · 11:40 PM",
+	popup({id:"open",title:"Home Is Where the Dough Rises",when:"Saturday night · 1 November 2025",
 	text:["The ovens at Virelli Family Pizzeria on Florence & Hoover are cooling like tired giants. Marco drags two tables together, Serena counts the tip jar twice, Angelo kills the neon sign, and little Mateo sleeps on Sal's shoulder with sauce on his cheek.",
 		"Uncle Paolo pours cheap red into mismatched glasses and watches you from the end of the table the way he watches dough: patient, proud, ready to slap it back into shape. Somebody tells the burnt-calzone story for the hundredth time and everyone still laughs.",
 		"Your phone buzzes on the checkered cloth. Destiny: a kickback on Hoover & 62nd, music already loud. Sal raises an eyebrow. Javi is outside with the Civic's keys.",
@@ -1411,16 +1386,22 @@ const STREET_EV = [
 function dayTick(day){
 	const r=rng(G.seed+"|day|"+day), dt=dateOf(day);
 	/* monthly cycle */
-	if(dt.d===1&&day>0){G.cash+=2600;log("money","Uncle Paolo paid your pizzeria shifts: +$2,600 (clean).");G.cash-=900;log("money","Your share of the Florence house rent: −$900.");G.cash-=250;log("money","Car, phone, food: −$250.");}
+	if(dt.d===1&&day>0){
+		G.cash+=2600-900-250; const ms=G.mstat||{}, prev=dateOf(day-1);
+		const rows=[["Pizzeria shifts (Uncle Paolo)","+$2,600"],["House rent share","−$900"],["Car, phone, food","−$250"],["Crew street lines (all crews)",ms.lines?"+"+money(ms.lines):"$0 — no lines yet"],["Raids (after crew cut)",money(ms.raids||0)],["Fence sales",money(ms.fence||0)],["Ransoms",money(ms.ransom||0)],["Crew cuts paid",money(-(ms.cuts||0))]];
+		alert({ic:"📒",imp:1,cat:"money",title:MON[prev.m]+" "+prev.y+" — monthly earnings",lines:[`Clean: +$1,450 after rent and costs. Dirty this month: ${money((ms.lines||0)+(ms.raids||0)+(ms.fence||0)+(ms.ransom||0))}.`],table:rows});
+		G.mstat={};
+	}
 	/* street talk */
 	if(r()<.45){const d=pick(r,DISTRICTS.filter(x=>x.pw.length)),f=pick(r,d.pw)[0],f2=pick(r,d.pw)[0],st=pick(r,STREETS[d.id]||STREETS._);log("street",pick(r,STREET_EV)(d,f,st,f2===f?pick(r,d.pw.filter(p=>p[0]!==f).concat([["bloods"]]))[0]:f2));}
 	/* law */
-	if(r()<.18){const d=pick(r,DISTRICTS.filter(x=>x.pw.length)),n=2+Math.floor(r()*9);G.heat[d.id]=clamp(G.heat[d.id]+4,0,100);log("law",`LAPD sweep in ${d.n}: ${n} arrests on the corners. Heat in ${d.n} rises.`);}
+	if(r()<.18){const d=pick(r,DISTRICTS.filter(x=>x.pw.length)),n=2+Math.floor(r()*9);G.heat[d.id]=clamp(G.heat[d.id]+4,0,100);const tx=`LAPD sweep in ${d.n}: ${n} arrests on the corners. Heat in ${d.n} rises.`;
+		if(d.id==="sla"||G.missions.some(m=>m.tgt.dist===d.id)) alert({ic:"🚓",imp:1,cat:"law",title:"LAPD sweep — "+d.n,lines:[tx,"Keep your crews off those corners for a few days."]}); else log("law",tx);}
 	DISTRICTS.forEach(d=>{const base=clamp(8+d.pw.reduce((s,p)=>s+p[1]*4,0)-d.w*3,5,85);G.heat[d.id]=clamp(G.heat[d.id]+(base-G.heat[d.id])*.06+(r()-.5)*2,0,100);});
 	G.heatSelf=Math.max(0,G.heatSelf-.15);
 	/* shipments seen */
 	const s=shipmentFor(day);
-	if(s){const nv=s.P.next==="box"?"box trucks":"vans";log("ship",`Street talk: a ${s.P.label} — about ${num(s.kg)} kg for ${FAC[s.P.syn].n}. ${s.nBoat?s.nBoat+" speedboats bring it ashore, then ":""}${s.nNext} ${nv} carry it to ${[...new Set(s.legs.filter(l=>l.to).map(l=>FAC[l.to.fac].n))].join(", ")}.`);}
+	if(s){const nv=s.P.next==="box"?"box trucks":"vans";alert({ic:s.P.id==="plane"?"✈️":"🚢",cat:"ship",title:"Shipment dropped — "+FAC[s.P.syn].n,lines:[`Street talk: a ${s.P.label} — about ${num(s.kg)} kg.`,`${s.nBoat?s.nBoat+" speedboats bring it ashore, then ":""}${s.nNext} ${nv} carry it to ${[...new Set(s.legs.filter(l=>l.to).map(l=>FAC[l.to.fac].n))].join(", ")}.`]});}
 	dailyV2(day);
 	if(day%7===6) save(true);
 	if(G.ui.fill==="heat") applyFill();
@@ -1430,33 +1411,39 @@ function dayTick(day){
 function play(){G.playing=true;syncTime();}
 function pause(){G.playing=false;syncTime();}
 function syncTime(){$("#bplay").textContent=G.playing?"❚❚":"▶";$("#bplay").classList.toggle("on",G.playing);$$("#timectl [data-sp]").forEach(b=>b.classList.toggle("on",+b.dataset.sp===G.speed));renderTop();}
-let lastTs=0;
+/* the clock runs on its own timer (also when a window is covered); drawing runs on animation frames */
+let lastClock=0, lastTop=0;
+function clockStep(){
+	const now=performance.now(), dt=lastClock?Math.min(2,(now-lastClock)/1000):0; lastClock=now;
+	if(!G||!G.playing||MAPWIN||$("#modal").classList.contains("on")) return;
+	const before=Math.floor(G.t);
+	G.t+=dt*G.speed/G.secPerDay;
+	const after=Math.floor(G.t);
+	for(let d=before+1;d<=after;d++) dayTick(d);
+	tickMissions();
+	if(after!==before){renderTop();if(G.ui.tab==="map")renderPanel();else if(["logistics","fin"].includes(G.ui.tab))renderPage(G.ui.tab);}
+}
 function frame(ts){
-	const dt=Math.min(.25,(ts-(lastTs||ts))/1000); lastTs=ts;
-	if(G&&G.playing&&!$("#modal").classList.contains("on")){
-		const before=Math.floor(G.t);
-		G.t+=dt*G.speed/G.secPerDay;
-		const after=Math.floor(G.t);
-		for(let d=before+1;d<=after;d++) dayTick(d);
-		tickMissions();
-		if(after!==before){renderTop();if(G.ui.tab==="map")renderPanel();else if(["logistics","fin"].includes(G.ui.tab))renderPage(G.ui.tab);}
-	}
+	clockStep();
 	if(G&&G.ui.tab==="map") animate();
-	requestAnimationFrame(frame);
+	if(G&&ts-lastTop>150){lastTop=ts;renderTop();expireAlerts();twoScreenFrame();}
+	requestAnimationFrame(frame); setInterval(()=>{clockStep();if(G)twoScreenFrame();},100);
 }
 
 /* ---------- start ---------- */
 function start(){
 	if(innerWidth<820&&!G.ui.legendSet){G.ui.legendMin=true;G.ui.legendSet=1;}
-	genWorld(); buildMap(); renderTabs(); renderLayers(); renderLegend(); renderTop(); renderLogBadge();
+	G.alerts=(G.alerts||[]).filter(a=>a.imp);
+	genWorld(); buildMap(); renderTabs(); renderLayers(); renderLegend(); renderTop(); renderLogBadge(); renderAlerts();
 	selectDistrict(G.ui.sel||"sla",false); showTab(G.ui.tab||"map"); syncTime();
 	M.shipKey=null;
 	if(G.t<.01&&G.ui.firstZoom!==1){G.ui.firstZoom=1;setTimeout(()=>zoomTo("sla"),300);}
 }
 function init(){
-	$("#crestTop").innerHTML=crestSVG(); $("#bannerArt").outerHTML=bannerSVG();
+	$("#crestTop").innerHTML=crestSVG();
 	buildGeo();
 	$("#bplay").onclick=()=>G.playing?pause():play();
+	$("#bMapWin").onclick=openMapWindow; $("#bFull").onclick=toggleFullscreen;
 	$$("#timectl [data-sp]").forEach(b=>b.onclick=()=>{G.speed=+b.dataset.sp;play();});
 	$("#logbtn").onclick=()=>{const p=$("#logpanel");p.classList.toggle("on");if(p.classList.contains("on")){G.unread=0;renderLogBadge();renderLog();}};
 	addEventListener("keydown",e=>{if(e.code==="Space"&&!["INPUT","SELECT","TEXTAREA"].includes(document.activeElement.tagName)&&!$("#modal").classList.contains("on")){e.preventDefault();G.playing?pause():play();}});
@@ -1520,7 +1507,7 @@ const ACTS = {
 	kill:{n:"Kill",ic:"🎯",base:55,min:2,max:4,sk:[0],dur:1.5,heat:15,v:"a hit on"}
 };
 const LOOT = {safe:[25000,75000],front:[25000,75000],trap:[75000,200000]};
-const HOME_XY = [640,880];
+const HOME_XY = [645,962];
 
 /* ---------- people of every gang per district (generated, seeded) ---------- */
 function genPeople(d,f,lvl,ldr,r){
@@ -1729,7 +1716,7 @@ function resolveMission(m){
 			const L=W.locs.find(x=>x.id===m.tgt.id), lt=LOOT[L.kind], ice=m.team.includes("Isandro “Ice” Mena")?1.15:1;
 			const val=lerp(lt[0],lt[1],r())*(1+L.lvl*.15)*ice, cash=Math.round(val*.4/100)*100, prodVal=val*.6;
 			const prod=pick(r,["coke","heroin","meth","fent"]), P=PRODUCTS.find(p=>p.id===prod), kg=Math.round(prodVal/P.tiers[1][0]*10)/10;
-			const cut=Math.round(cash*.4); G.dirty+=cash-cut; G.stash[prod]=(G.stash[prod]||0)+kg;
+			const cut=Math.round(cash*.4); G.dirty+=cash-cut; G.mstat.raids=(G.mstat.raids||0)+cash-cut; G.mstat.cuts=(G.mstat.cuts||0)+cut; G.stash[prod]=(G.stash[prod]||0)+kg;
 			G.locState[L.id]={out:G.t+14}; addRel(f,-20); G.rep.cred+=3; G.rep.fear+=2;
 			lines.push(`They hit ${L.name} and walked out with ${money(cash)} in cash (crew cut ${money(cut)}) and ${kg} kg of ${P.n.toLowerCase()} for the stash.`,`The spot is out of work until ${fmtDate(G.t+14)}.`);
 		}else if(m.act==="burn"){
@@ -1760,7 +1747,8 @@ function resolveMission(m){
 		else if((!ok&&x<.35)||(ok&&x<m.risk/400)){const days=7+Math.floor(r()*8);G.crewState[n]={st:"hurt",until:G.t+days};lines.push(`🩸 ${n} is hurt and out for ${days} days.`);}
 	});
 	G.reports.push(rep); if(G.reports.length>120) G.reports.shift();
-	log("ops",rep.title+" — "+lines.slice(1).join(" "),true);
+	const imp=["raid","burn","driveby","kidnap","kill"].includes(m.act)||lines.some(l=>/☠|🩸/.test(l));
+	alert({ic:ok?A.ic:"❌",imp,cat:"ops",title:rep.title,lines:lines});
 	save(true);
 }
 
@@ -1769,7 +1757,7 @@ function prisonerAct(i,a){
 	const pr=G.prisoners[i], P=W.people.find(x=>x.id===pr.id);
 	if(a==="int"){(W.peopleBy[P.dist+"|"+P.fac]||[]).forEach(x=>G.known[x.id]=1);locsOf(P.dist,P.fac).slice(0,3).forEach(L=>G.known[L.id]=1);addIntel(P.dist,P.fac,40);pr.int=1;log("ops",`${P.name} talked. You now know the ${FAC[P.fac].n} hierarchy in ${DISTRICTS.find(x=>x.id===P.dist).n} and some of their spots.`,true);}
 	else{G.prisoners.splice(i,1);
-		if(a==="ransom"){const v={crown:60000,cmd:25000,lt:10000}[P.rank];G.dirty+=v;G.ppl[P.id]="free";addRel(P.fac,5);log("money",`${FAC[P.fac].n} paid ${money(v)} to get ${P.name} back.`,true);}
+		if(a==="ransom"){const v={crown:60000,cmd:25000,lt:10000}[P.rank];G.dirty+=v;G.mstat.ransom=(G.mstat.ransom||0)+v;G.ppl[P.id]="free";addRel(P.fac,5);alert({ic:"💵",cat:"money",title:"Ransom paid",lines:[`${FAC[P.fac].n} paid ${money(v)} to get ${P.name} back.`]});}
 		else if(a==="free"){G.ppl[P.id]="free";addRel(P.fac,15);G.rep.honour+=2;log("ops",`You let ${P.name} go. ${FAC[P.fac].n} will remember the mercy.`,true);}
 		else{G.ppl[P.id]="dead";addRel(P.fac,-40);G.rep.fear+=3;G.heatSelf+=5;log("ops",`${P.name} will not be found.`,true);}}
 	renderAll();
@@ -1778,7 +1766,7 @@ function fenceAll(){
 	const dru=G.crew.includes("Daniel “Dru” Cabrera")?1.1:1; let v=0;
 	Object.entries(G.stash).forEach(([k,kg])=>{const P=PRODUCTS.find(p=>p.id===k);v+=kg*P.tiers[1][0]*.5*dru;});
 	if(!v){toast("The stash is empty.");return;}
-	G.stash={}; G.dirty+=Math.round(v); log("money",`A fence took the whole stash for ${money(v)} (dirty).`,true); renderAll();
+	G.stash={}; G.dirty+=Math.round(v); G.mstat.fence=(G.mstat.fence||0)+Math.round(v); log("money",`A fence took the whole stash for ${money(v)} (dirty).`,true); renderAll();
 }
 
 /* ---------- retaliation and reopening (daily) ---------- */
@@ -1789,14 +1777,14 @@ function dailyV2(day){
 		const idle=G.crew.filter(n=>crewStatus(n)==="idle"&&n!=="Luis Virelli");
 		let t=`${FAC[f].n} hit back: shots fired on Florence Ave near the Virelli pizzeria.`;
 		if(idle.length&&r()<.35){const n=pick(r,idle),dd=5+Math.floor(r()*6);G.crewState[n]={st:"hurt",until:G.t+dd};t+=` ${n} caught a bullet and is out for ${dd} days.`;}
-		log("law",t,true);}});
-	W.locs.forEach(L=>{const s=G.locState[L.id];if(s&&s.out>day-1&&s.out<=day&&G.known[L.id])log("street",`${L.name} (${FAC[L.fac].n}) is back in business.`);});
+		alert({ic:"🔫",imp:1,cat:"law",title:FAC[f].n+" hit back",lines:[t]});}});
+	W.locs.forEach(L=>{const s=G.locState[L.id];if(s&&s.out>day-1&&s.out<=day&&G.known[L.id])alert({ic:"🔁",cat:"street",title:L.name+" is back in business",lines:[`${FAC[L.fac].n} reopened the spot.`]});});
 	Object.keys(G.dmg).forEach(k=>G.dmg[k]=Math.max(0,G.dmg[k]-.02));
 }
 
 /* ---------- map: only our teams ---------- */
 function drawTeams(){
-	const R=M.layers.routes, g=M.layers.crews; R.innerHTML=""; g.innerHTML=""; M.teamNodes=[];
+	const g=M.layers.crews, R=g; g.innerHTML=""; M.teamNodes=[];
 	G.missions.forEach(m=>{
 		el("path",{d:`M${HOME_XY[0]},${HOME_XY[1]}L${m.x},${m.y}`,class:"route ours"},R);
 		el("circle",{cx:m.x,cy:m.y,r:7,fill:"none",stroke:"#e6c46c","stroke-width":1.5,"stroke-dasharray":"3 2"},R);
@@ -1847,7 +1835,7 @@ PAGES.crew=function(s){
 };
 PAGE_BIND.crew=function(){
 	$$("[data-meet]").forEach(b=>b.onclick=()=>{const n=b.dataset.meet;if(clean()<100&&G.dirty<100){toast("You don't have $100.");return;}if(G.cash>=100)G.cash-=100;else if(G.dirty>=100)G.dirty-=100;else G.bank-=100;G.met[n]=1;log("street",`You met ${n} over drinks.`,true);renderAll();});
-	$$("[data-rec]").forEach(b=>b.onclick=()=>{const n=b.dataset.rec;G.crew.push(n);log("ops",`🦴 ${n} joined Bone 17.`,true);renderAll();});
+	$$("[data-rec]").forEach(b=>b.onclick=()=>{const n=b.dataset.rec;G.crew.push(n);alert({ic:"🦴",cat:"ops",title:n+" joined Bone 17",lines:["Skills and leader buff: Family & Crew › Crew."]});renderAll();});
 };
 const _opsPage=PAGES.ops;
 PAGES.ops=function(s){
@@ -1858,6 +1846,92 @@ PAGES.ops=function(s){
 PAGE_BIND.ops=function(s){const b=$("#fence");if(b)b.onclick=fenceAll;};
 function renderAll(){renderTop();if(G.ui.tab==="map")renderPanel();else renderPage(G.ui.tab);}
 </script>
-<script>init();</script>
+<script>
+/* ================= GOLDEN GLOBE — TWO SCREENS (owner 2026-11-30) =================
+   The main window runs the game (clock, saves, story) and is the management screen.
+   "⧉ Map window" opens this same file with #map in a second window; that window only shows the map.
+   The two talk with postMessage (works from file://): the main window sends the whole state about once a second
+   and the clock 20 times a second; the map window sends its commands (time controls, missions, removing alerts) back. */
+"use strict";
+const MAPWIN = location.hash==="#map";
+let MAPREF = null, lastTickPost = 0, lastStatePost = 0, mapKey = "";
+function post(w,msg){try{if(w&&!w.closed)w.postMessage(msg,"*");}catch(e){}}
+function mapOpen(){return !!(MAPREF&&!MAPREF.closed);}
+function openMapWindow(){
+	if(mapOpen()){MAPREF.focus();return;}
+	MAPREF=window.open(location.href.split("#")[0]+"#map","goldenGlobeMap","popup=yes,width=1600,height=1000");
+	if(!MAPREF){toast("The browser blocked the window — allow pop-ups for this file.");return;}
+	if(G.ui.tab==="map") showTab("missions");
+	toast("Map window opened — drag it to your second screen and press ⛶ there.");
+}
+function toggleFullscreen(){
+	try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen();}catch(e){toast("Full screen is not available here.");}
+}
+function sendState(){if(!MAPWIN&&mapOpen()){post(MAPREF,{gg:"state",s:JSON.stringify(G)});lastStatePost=Date.now();}}
+function twoScreenFrame(){
+	if(MAPWIN||!mapOpen()) return;
+	const now=Date.now();
+	if(now-lastTickPost>50){post(MAPREF,{gg:"tick",t:G.t,playing:G.playing&&!$("#modal").classList.contains("on"),speed:G.speed});lastTickPost=now;}
+	if(now-lastStatePost>1000) sendState();
+}
+const CMDS = {
+	play(){play();}, pause(){pause();}, speed(n){G.speed=n;play();},
+	mission(act,tgt,team,leader,risk){startMission(act,tgt,team,leader,risk);},
+	drop(id){dropAlert(id);}
+};
+addEventListener("message",e=>{
+	const d=e.data; if(!d||!d.gg) return;
+	if(!MAPWIN){
+		if(d.gg==="hello"){MAPREF=e.source;sendState();}
+		else if(d.gg==="cmd"&&CMDS[d.c]){CMDS[d.c](...(d.a||[]));sendState();}
+		return;
+	}
+	if(d.gg==="state") adoptState(d.s);
+	else if(d.gg==="tick"&&G){G.t=d.t;G.playing=d.playing;G.speed=d.speed;renderTop();syncTimeButtons();}
+});
+function syncTimeButtons(){$("#bplay").textContent=G.playing?"❚❚":"▶";$("#bplay").classList.toggle("on",G.playing);$$("#timectl [data-sp]").forEach(b=>b.classList.toggle("on",+b.dataset.sp===G.speed));}
+
+/* ---------- the map window ---------- */
+function adoptState(s){
+	const keepUi=G&&G.ui, first=!G;
+	G=JSON.parse(s);
+	if(keepUi) G.ui=keepUi; else {G.ui.tab="map";}
+	if(first){start();$("#waitmap")&&$("#waitmap").remove();return;}
+	renderTop(); syncTimeButtons();
+	const ak=G.alerts.map(a=>a.id).join(); if(ak!==M.alertKey){M.alertKey=ak;renderAlerts();}
+	const k=G.log.length+"|"+Math.floor(G.t)+"|"+G.missions.length+"|"+(G.own||[]).length;
+	if(k!==mapKey){mapKey=k;if(!$("#modal").classList.contains("on"))renderPanel();drawSpots();renderLogBadge();}
+}
+if(MAPWIN){
+	document.title="Golden Globe — Map";
+	document.documentElement.classList.add("mapwin");
+	const send=(c,...a)=>post(window.opener,{gg:"cmd",c,a});
+	play=function(){send("play");};
+	pause=function(){send("pause");};
+	startMission=function(act,tgt,team,leader,risk){send("mission",act,tgt,team,leader,risk);toast("Team sent — "+ACTS[act].n.toLowerCase()+".");};
+	dropAlert=function(id){send("drop",id);G.alerts=G.alerts.filter(a=>a.id!==id);renderAlerts();};
+	save=function(){};
+}
+/* boot: the main window starts the game; the map window waits for the main window's state */
+function boot(){
+	if(!MAPWIN){init();return;}
+	$("#crestTop").innerHTML=crestSVG(); buildGeo();
+	const w=document.createElement("div"); w.id="waitmap";
+	w.innerHTML=window.opener?"Waiting for the game window…":"This is the map window. Open it from the game with the ⧉ Map window button.";
+	document.body.appendChild(w);
+	$("#bplay").onclick=()=>G&&(G.playing?pause():play());
+	$$("#timectl [data-sp]").forEach(b=>b.onclick=()=>post(window.opener,{gg:"cmd",c:"speed",a:[+b.dataset.sp]}));
+	$("#logbtn").onclick=()=>{const p=$("#logpanel");p.classList.toggle("on");if(p.classList.contains("on")){G.unread=0;renderLogBadge();renderLog();}};
+	$("#bFull").onclick=toggleFullscreen;
+	const hello=()=>{if(!G&&window.opener){post(window.opener,{gg:"hello"});setTimeout(hello,500);}};
+	hello();
+	requestAnimationFrame(frame);
+}
+</script>
+<script>
+/* the owner's painted LA map (images/maps/los_angeles.webp) and the district outlines measured on it (data/la_districts.json, tools/measure_districts.py) */
+const MEASURED = {"sfv":{"pts":[[489.0,461.5],[486.0,459.5],[467.0,459.5],[464.0,450.5],[450.0,449.5],[445.5,447.0],[444.5,405.0],[441.5,399.0],[444.5,396.0],[441.0,392.5],[419.0,405.5],[399.0,406.5],[380.0,405.5],[375.0,402.5],[365.0,403.5],[355.5,412.0],[354.5,418.0],[351.0,421.5],[325.0,432.5],[298.0,430.5],[284.0,418.5],[275.0,415.5],[220.0,416.5],[200.0,412.5],[190.0,416.5],[179.0,429.5],[161.0,433.5],[150.0,439.5],[148.5,435.0],[142.5,431.0],[145.5,421.0],[144.0,418.5],[140.0,416.5],[133.0,421.5],[121.5,418.0],[125.5,394.0],[101.5,362.0],[105.0,356.5],[114.0,356.5],[117.5,354.0],[119.5,327.0],[116.0,320.5],[103.0,320.5],[99.5,318.0],[101.5,298.0],[106.0,294.5],[116.0,293.5],[140.0,294.5],[151.0,287.5],[154.5,281.0],[147.5,259.0],[186.0,241.5],[200.0,242.5],[206.0,240.5],[207.5,220.0],[212.0,213.5],[241.0,214.5],[241.5,231.0],[245.0,234.5],[286.0,234.5],[310.5,191.0],[308.0,186.5],[297.5,180.0],[316.0,153.5],[336.0,160.5],[348.0,168.5],[358.0,169.5],[385.0,181.5],[391.0,180.5],[393.5,177.0],[392.5,157.0],[398.0,153.5],[416.0,155.5],[425.0,151.5],[441.0,152.5],[446.0,162.5],[452.0,163.5],[465.0,171.5],[471.0,169.5],[481.0,159.5],[484.0,159.5],[496.0,168.5],[507.0,169.5],[511.5,174.0],[507.5,189.0],[509.5,194.0],[504.5,201.0],[519.5,213.0],[520.5,220.0],[516.5,225.0],[516.0,232.5],[505.0,232.5],[501.5,236.0],[519.5,261.0],[521.5,270.0],[538.5,288.0],[538.0,291.5],[532.0,291.5],[526.5,295.0],[526.0,303.5],[506.0,303.5],[496.0,309.5],[495.0,322.5],[486.0,324.5],[479.0,317.5],[467.0,322.5],[463.5,327.0],[462.5,334.0],[455.5,344.0],[450.5,347.0],[449.5,353.0],[443.5,357.0],[439.5,366.0],[443.5,376.0],[453.0,379.5],[455.5,383.0],[456.5,392.0],[452.5,397.0],[457.5,403.0],[471.5,435.0],[480.0,439.5],[504.5,441.0],[504.5,459.0],[489.0,461.5]]},"sunv":{"pts":[[614.0,457.5],[604.0,457.5],[595.0,450.5],[584.0,450.5],[578.0,445.5],[568.0,445.5],[562.0,448.5],[529.0,439.5],[477.0,438.5],[469.5,432.0],[457.5,403.0],[451.0,397.5],[441.0,398.5],[419.0,412.5],[386.0,410.5],[381.5,407.0],[419.0,405.5],[438.0,393.5],[455.5,391.0],[454.5,381.0],[442.5,375.0],[439.5,365.0],[450.5,347.0],[455.5,344.0],[457.5,338.0],[462.5,334.0],[463.5,326.0],[479.0,316.5],[487.0,323.5],[495.0,321.5],[496.0,308.5],[502.0,307.5],[505.0,303.5],[522.0,304.5],[525.5,301.0],[525.5,295.0],[537.5,288.0],[521.5,270.0],[519.5,261.0],[502.5,238.0],[502.5,233.0],[516.0,231.5],[516.5,224.0],[521.0,219.5],[524.0,221.5],[575.0,219.5],[578.5,216.0],[580.5,206.0],[584.0,203.5],[596.0,208.5],[606.0,202.5],[609.0,203.5],[635.0,229.5],[665.0,219.5],[671.5,227.0],[661.5,243.0],[666.5,250.0],[664.5,253.0],[685.0,271.5],[694.0,263.5],[703.0,270.5],[730.0,270.5],[732.5,273.0],[731.5,283.0],[734.5,288.0],[748.5,294.0],[747.5,317.0],[756.5,343.0],[756.5,355.0],[748.0,361.5],[720.0,364.5],[708.0,372.5],[703.0,380.5],[692.0,377.5],[688.0,379.5],[684.0,387.5],[671.0,387.5],[667.0,392.5],[662.0,388.5],[655.5,389.0],[655.5,393.0],[664.0,394.5],[669.0,403.5],[684.5,406.0],[685.0,449.5],[662.0,455.5],[637.0,455.5],[617.0,452.5],[614.0,457.5]]},"burb":{"pts":[[819.0,501.5],[800.0,501.5],[786.0,492.5],[775.0,480.5],[769.0,479.5],[749.5,462.0],[749.5,454.0],[742.0,446.5],[731.0,455.5],[712.0,459.5],[700.0,459.5],[689.0,454.5],[664.0,460.5],[616.0,458.5],[614.0,452.5],[662.0,455.5],[684.5,448.0],[685.5,411.0],[681.0,405.5],[669.0,403.5],[659.0,393.5],[620.0,392.5],[612.0,395.5],[606.5,422.0],[599.0,432.5],[593.5,431.0],[602.5,417.0],[605.5,395.0],[612.0,388.5],[659.0,387.5],[666.0,390.5],[669.0,387.5],[683.0,387.5],[689.0,378.5],[701.0,380.5],[719.0,364.5],[743.0,363.5],[754.0,358.5],[757.5,352.0],[755.5,339.0],[747.5,317.0],[748.5,294.0],[769.0,291.5],[771.5,282.0],[775.0,278.5],[814.0,276.5],[844.0,258.5],[853.0,264.5],[859.0,273.5],[868.0,267.5],[890.0,276.5],[907.0,287.5],[908.5,290.0],[897.5,310.0],[898.5,312.0],[916.0,326.5],[922.0,327.5],[935.0,323.5],[945.0,325.5],[947.5,329.0],[946.5,344.0],[958.0,346.5],[961.5,350.0],[974.5,378.0],[970.0,382.5],[959.0,385.5],[956.0,389.5],[941.0,392.5],[927.0,386.5],[915.0,387.5],[913.5,396.0],[909.0,400.5],[891.0,408.5],[873.0,409.5],[864.5,416.0],[861.0,424.5],[856.0,427.5],[850.0,425.5],[844.5,429.0],[842.0,437.5],[828.0,440.5],[825.5,444.0],[826.0,454.5],[814.0,456.5],[811.0,453.5],[776.0,453.5],[773.0,455.5],[759.0,452.5],[754.5,454.0],[754.5,458.0],[761.0,460.5],[811.0,460.5],[814.0,458.5],[820.0,461.5],[828.5,500.0],[819.0,501.5]]},"glen":{"pts":[[900.0,537.5],[855.0,516.5],[837.5,502.0],[852.5,488.0],[847.5,472.0],[843.0,471.5],[837.5,465.0],[841.5,460.0],[840.5,457.0],[836.0,453.5],[827.0,454.5],[824.5,452.0],[827.0,440.5],[841.0,436.5],[849.0,425.5],[856.0,427.5],[861.0,424.5],[863.5,417.0],[873.0,409.5],[891.0,407.5],[912.0,398.5],[916.0,386.5],[927.0,386.5],[939.0,392.5],[957.0,389.5],[964.5,406.0],[974.0,410.5],[988.0,409.5],[994.0,411.5],[1017.0,408.5],[1019.5,411.0],[1022.0,424.5],[1033.0,425.5],[1037.5,429.0],[1022.5,462.0],[1018.0,466.5],[1004.0,468.5],[996.5,476.0],[999.5,484.0],[997.0,510.5],[973.0,510.5],[963.0,515.5],[936.0,517.5],[932.0,522.5],[912.0,522.5],[908.5,526.0],[909.5,530.0],[900.0,537.5]]},"wla":{"pts":[[449.0,675.5],[412.0,648.5],[398.0,633.5],[380.0,640.5],[353.0,632.5],[347.0,633.5],[300.0,623.5],[265.0,633.5],[256.0,638.5],[251.0,646.5],[244.0,649.5],[218.0,650.5],[214.0,647.5],[208.0,649.5],[190.0,656.5],[165.0,671.5],[157.0,666.5],[152.0,659.5],[142.0,654.5],[137.5,644.0],[129.0,637.5],[123.0,636.5],[111.0,639.5],[107.5,637.0],[104.5,607.0],[90.0,604.5],[84.5,594.0],[92.5,577.0],[91.0,572.5],[81.0,574.5],[50.0,592.5],[45.5,590.0],[43.5,585.0],[33.5,576.0],[46.5,554.0],[39.5,539.0],[44.0,535.5],[54.0,534.5],[62.5,528.0],[65.5,515.0],[77.0,500.5],[91.0,502.5],[97.5,498.0],[103.5,490.0],[96.5,480.0],[99.5,469.0],[115.0,451.5],[121.0,448.5],[139.0,456.5],[150.5,448.0],[150.0,439.5],[161.0,433.5],[179.0,429.5],[189.0,416.5],[196.0,413.5],[203.0,412.5],[221.0,416.5],[275.0,415.5],[284.0,418.5],[293.0,427.5],[301.0,431.5],[325.0,432.5],[351.0,421.5],[354.5,413.0],[365.0,403.5],[375.0,402.5],[386.0,410.5],[418.0,412.5],[441.0,398.5],[444.5,405.0],[444.5,444.0],[450.0,449.5],[464.0,449.5],[466.5,459.0],[466.5,497.0],[464.0,501.5],[447.0,503.5],[444.5,511.0],[450.5,515.0],[455.0,522.5],[464.0,519.5],[470.0,521.5],[486.0,520.5],[489.5,538.0],[486.0,543.5],[470.0,544.5],[458.0,551.5],[456.5,556.0],[441.0,572.5],[432.0,576.5],[422.5,586.0],[421.5,598.0],[429.5,609.0],[429.5,615.0],[422.5,620.0],[418.0,631.5],[412.0,631.5],[408.5,635.0],[454.5,673.0],[449.0,675.5]]},"holly":{"pts":[[696.0,615.5],[682.0,611.5],[677.0,606.5],[664.0,604.5],[659.0,598.5],[615.0,602.5],[598.0,600.5],[597.5,585.0],[592.5,579.0],[592.5,563.0],[587.0,558.5],[554.0,558.5],[553.5,543.0],[550.0,539.5],[536.0,541.5],[531.0,546.5],[517.0,552.5],[513.0,551.5],[507.0,556.5],[501.0,555.5],[496.5,552.0],[494.5,545.0],[488.5,542.0],[488.5,530.0],[485.0,521.5],[475.0,520.5],[472.0,522.5],[464.0,519.5],[455.0,522.5],[451.5,521.0],[450.0,515.5],[444.5,513.0],[446.0,502.5],[461.0,502.5],[466.5,497.0],[466.5,460.0],[503.0,459.5],[504.5,441.0],[507.0,439.5],[529.0,439.5],[562.0,448.5],[566.0,445.5],[578.0,445.5],[585.0,450.5],[595.0,450.5],[605.0,457.5],[632.0,460.5],[664.0,460.5],[689.0,453.5],[700.0,459.5],[712.0,459.5],[730.0,455.5],[741.0,445.5],[749.5,453.0],[751.0,463.5],[768.0,478.5],[774.0,479.5],[778.0,485.5],[798.0,500.5],[829.5,500.0],[831.5,505.0],[825.5,507.0],[823.0,520.5],[780.0,520.5],[776.5,524.0],[777.5,537.0],[775.0,539.5],[753.5,541.0],[753.5,556.0],[747.5,561.0],[747.5,571.0],[750.5,580.0],[754.5,583.0],[749.5,586.0],[749.5,597.0],[742.0,604.5],[719.0,601.5],[696.0,615.5]]},"bev":{"pts":[[530.0,694.5],[525.5,693.0],[524.0,688.5],[517.0,688.5],[509.5,683.0],[507.5,675.0],[501.5,673.0],[499.0,660.5],[482.5,657.0],[481.5,643.0],[466.0,639.5],[461.5,635.0],[457.0,620.5],[441.0,617.5],[428.0,624.5],[421.5,624.0],[421.5,619.0],[427.0,617.5],[429.5,614.0],[428.5,607.0],[421.5,599.0],[422.5,585.0],[431.0,576.5],[442.0,571.5],[444.5,566.0],[455.5,557.0],[457.0,551.5],[469.0,544.5],[494.0,542.5],[496.5,552.0],[506.0,556.5],[513.0,551.5],[516.0,552.5],[531.0,546.5],[535.0,541.5],[551.0,539.5],[553.5,541.0],[555.0,558.5],[588.0,558.5],[593.5,564.0],[592.5,579.0],[597.5,584.0],[596.5,655.0],[589.0,658.5],[586.0,656.5],[582.0,658.5],[579.0,656.5],[573.0,658.5],[556.0,657.5],[553.5,667.0],[554.5,674.0],[549.5,687.0],[542.0,690.5],[538.0,689.5],[530.0,694.5]]},"dtla":{"pts":[[937.0,728.5],[928.0,719.5],[912.0,719.5],[900.0,706.5],[880.0,703.5],[872.0,696.5],[858.0,690.5],[833.0,690.5],[813.0,694.5],[803.0,699.5],[799.5,698.0],[800.5,673.0],[797.0,669.5],[791.0,669.5],[787.5,664.0],[791.5,657.0],[799.5,651.0],[799.5,637.0],[796.0,633.5],[787.0,633.5],[784.0,629.5],[775.5,627.0],[774.5,599.0],[765.5,594.0],[760.0,583.5],[749.5,580.0],[747.5,560.0],[753.5,554.0],[754.0,539.5],[772.0,539.5],[776.5,537.0],[777.0,520.5],[821.0,520.5],[824.5,517.0],[824.5,507.0],[830.5,502.0],[824.5,489.0],[820.0,462.5],[816.0,460.5],[761.0,460.5],[751.0,457.5],[751.0,452.5],[822.0,455.5],[837.0,452.5],[842.5,458.0],[837.5,465.0],[848.5,473.0],[851.5,480.0],[849.5,483.0],[852.5,488.0],[851.0,492.5],[839.5,499.0],[842.0,506.5],[855.0,516.5],[898.0,537.5],[908.5,531.0],[909.0,521.5],[932.0,522.5],[940.5,545.0],[940.5,551.0],[928.5,574.0],[929.5,579.0],[934.0,581.5],[944.0,577.5],[948.0,578.5],[959.5,598.0],[965.0,602.5],[991.0,597.5],[1003.0,606.5],[1012.0,604.5],[1015.5,607.0],[1016.5,624.0],[1012.5,641.0],[1016.0,644.5],[1026.5,645.0],[1031.5,665.0],[1025.0,674.5],[1014.0,673.5],[1010.0,675.5],[1006.0,683.5],[993.0,683.5],[982.0,686.5],[974.0,699.5],[960.0,709.5],[948.0,712.5],[937.0,728.5]]},"ktown":{"pts":[[705.0,714.5],[694.0,710.5],[666.0,712.5],[662.5,691.0],[642.0,689.5],[639.5,687.0],[638.5,672.0],[626.0,670.5],[623.5,668.0],[623.5,643.0],[638.5,630.0],[639.5,620.0],[650.5,607.0],[650.0,599.5],[659.0,598.5],[666.0,604.5],[679.0,606.5],[681.0,610.5],[694.0,615.5],[719.0,601.5],[742.0,603.5],[749.5,596.0],[749.5,584.0],[758.0,582.5],[767.0,594.5],[774.5,596.0],[775.5,627.0],[785.0,628.5],[787.0,632.5],[799.5,636.0],[799.5,653.0],[794.0,655.5],[787.5,664.0],[790.0,668.5],[798.0,669.5],[800.5,673.0],[799.5,698.0],[791.0,703.5],[776.0,706.5],[716.0,705.5],[705.0,714.5]]},"smon":{"pts":[[249.0,803.5],[244.5,801.0],[238.5,790.0],[226.0,776.5],[202.0,763.5],[186.0,761.5],[177.0,765.5],[168.0,759.5],[156.0,771.5],[140.5,769.0],[139.5,763.0],[133.5,754.0],[138.0,749.5],[143.0,751.5],[149.5,747.0],[149.5,740.0],[154.5,734.0],[154.5,730.0],[144.0,721.5],[127.0,713.5],[117.0,712.5],[105.0,715.5],[96.0,705.5],[85.5,701.0],[96.5,686.0],[97.5,679.0],[101.0,675.5],[108.0,674.5],[115.5,666.0],[104.5,643.0],[108.0,638.5],[129.0,637.5],[137.5,644.0],[142.0,653.5],[153.0,659.5],[157.0,666.5],[167.0,671.5],[190.0,656.5],[208.0,649.5],[214.0,647.5],[219.0,650.5],[244.0,649.5],[252.0,645.5],[256.0,638.5],[265.0,633.5],[289.0,625.5],[297.5,625.0],[297.5,636.0],[294.5,642.0],[278.5,659.0],[292.0,667.5],[303.0,671.5],[309.0,670.5],[313.0,675.5],[321.5,677.0],[322.5,741.0],[278.0,767.5],[272.5,773.0],[269.5,782.0],[250.5,798.0],[249.0,803.5]]},"culver":{"pts":[[307.0,884.5],[303.0,884.5],[301.5,882.0],[279.5,828.0],[266.0,813.5],[249.5,804.0],[249.5,799.0],[268.5,783.0],[271.5,774.0],[278.0,767.5],[319.0,744.5],[322.5,740.0],[322.5,686.0],[320.5,678.0],[313.0,675.5],[309.0,670.5],[300.0,670.5],[277.5,659.0],[294.5,642.0],[297.5,636.0],[298.0,624.5],[325.0,627.5],[347.0,633.5],[353.0,632.5],[380.0,640.5],[400.0,631.5],[402.5,639.0],[412.0,648.5],[449.0,675.5],[452.5,672.0],[451.5,670.0],[414.0,642.5],[408.5,636.0],[407.5,630.0],[416.0,631.5],[420.0,625.5],[433.0,622.5],[441.0,617.5],[458.0,619.5],[458.5,625.0],[462.5,630.0],[461.5,633.0],[468.0,640.5],[482.5,643.0],[483.5,657.0],[498.0,659.5],[502.5,672.0],[508.5,674.0],[509.5,683.0],[517.0,687.5],[522.0,686.5],[530.0,694.5],[537.0,689.5],[542.0,690.5],[549.5,686.0],[554.5,673.0],[554.5,659.0],[557.0,656.5],[573.0,658.5],[576.0,656.5],[595.5,656.0],[598.0,600.5],[615.0,602.5],[649.5,600.0],[650.5,608.0],[640.5,620.0],[639.5,630.0],[624.5,644.0],[623.5,667.0],[627.0,670.5],[639.5,672.0],[641.0,688.5],[663.5,690.0],[663.5,706.0],[666.0,711.5],[695.0,710.5],[699.0,714.5],[696.0,716.5],[676.0,716.5],[645.0,723.5],[602.0,723.5],[596.0,721.5],[506.0,722.5],[484.0,717.5],[457.0,720.5],[454.5,732.0],[453.5,793.0],[450.5,797.0],[450.5,812.0],[465.0,843.5],[459.5,843.0],[449.0,826.5],[440.0,826.5],[424.0,818.5],[415.0,807.5],[404.0,808.5],[396.0,802.5],[390.0,803.5],[382.0,794.5],[377.0,794.5],[371.0,798.5],[352.0,793.5],[347.5,783.0],[351.5,773.0],[349.5,767.0],[344.0,764.5],[327.0,764.5],[324.5,752.0],[319.0,750.5],[287.0,768.5],[274.5,781.0],[275.5,792.0],[282.5,806.0],[279.5,812.0],[309.5,883.0],[307.0,884.5]]},"midc":{"pts":[[878.0,1014.5],[872.0,1013.5],[865.0,1008.5],[858.0,1008.5],[857.5,1002.0],[853.0,996.5],[843.5,995.0],[842.0,984.5],[828.0,986.5],[822.0,979.5],[813.5,976.0],[814.5,972.0],[810.0,966.5],[803.0,968.5],[801.0,971.5],[783.5,969.0],[795.5,929.0],[798.5,883.0],[811.5,848.0],[831.5,821.0],[832.5,799.0],[830.0,795.5],[804.0,799.5],[800.5,803.0],[800.0,809.5],[785.0,809.5],[782.0,807.5],[774.0,809.5],[768.0,814.5],[754.0,814.5],[750.5,818.0],[749.0,825.5],[719.0,825.5],[708.0,829.5],[666.0,826.5],[664.5,808.0],[646.0,806.5],[642.0,789.5],[625.0,787.5],[620.0,779.5],[614.0,786.5],[600.0,785.5],[596.5,783.0],[597.5,774.0],[593.5,765.0],[582.0,762.5],[577.5,759.0],[576.5,723.0],[596.0,721.5],[602.0,723.5],[645.0,723.5],[676.0,716.5],[705.0,714.5],[715.0,705.5],[783.0,705.5],[813.0,694.5],[841.0,689.5],[859.0,690.5],[881.0,703.5],[901.0,706.5],[903.5,712.0],[911.0,718.5],[930.0,719.5],[936.0,726.5],[941.5,723.0],[948.0,712.5],[957.0,710.5],[956.5,714.0],[936.0,737.5],[917.0,739.5],[906.0,733.5],[902.5,737.0],[899.5,748.0],[892.0,756.5],[858.0,767.5],[845.0,774.5],[838.5,782.0],[837.5,820.0],[833.5,830.0],[822.5,844.0],[827.0,848.5],[850.0,848.5],[853.5,852.0],[853.5,870.0],[856.5,875.0],[854.5,878.0],[856.5,944.0],[872.0,956.5],[887.5,975.0],[879.5,990.0],[887.5,1009.0],[885.0,1013.5],[878.0,1014.5]]},"ela":{"pts":[[877.0,874.5],[856.0,874.5],[853.5,870.0],[852.0,849.5],[822.5,847.0],[822.5,843.0],[833.5,830.0],[837.5,820.0],[837.5,786.0],[839.5,780.0],[853.0,769.5],[892.0,756.5],[897.5,751.0],[905.0,732.5],[917.0,739.5],[931.0,739.5],[939.0,735.5],[953.5,715.0],[976.5,697.0],[982.0,685.5],[1005.0,683.5],[1010.0,674.5],[1026.5,672.0],[1030.5,664.0],[1027.0,644.5],[1056.0,643.5],[1082.0,637.5],[1091.5,665.0],[1088.5,673.0],[1090.5,688.0],[1086.0,692.5],[1066.0,691.5],[1055.0,693.5],[1042.5,714.0],[1039.5,725.0],[1049.5,735.0],[1054.0,743.5],[1066.5,750.0],[1065.5,756.0],[1068.0,759.5],[1091.0,759.5],[1094.5,763.0],[1099.5,786.0],[1107.5,799.0],[1106.5,803.0],[1077.0,805.5],[1073.5,808.0],[1076.5,835.0],[1072.0,839.5],[1058.0,837.5],[1050.0,843.5],[1023.0,844.5],[1015.0,838.5],[1011.0,838.5],[999.0,843.5],[989.0,844.5],[977.0,857.5],[968.0,857.5],[958.0,864.5],[948.0,864.5],[941.0,860.5],[918.0,860.5],[908.0,872.5],[889.0,870.5],[877.0,874.5]]},"venice":{"pts":[[342.0,969.5],[332.5,968.0],[313.5,910.0],[303.5,887.0],[308.5,881.0],[279.5,812.0],[282.5,806.0],[274.5,791.0],[274.5,781.0],[280.0,773.5],[319.0,750.5],[324.5,752.0],[325.5,761.0],[329.0,764.5],[350.5,766.0],[351.5,773.0],[347.5,783.0],[353.0,793.5],[371.0,798.5],[376.0,794.5],[384.0,794.5],[388.0,802.5],[397.0,802.5],[404.0,808.5],[416.0,807.5],[423.0,817.5],[439.5,826.0],[435.0,832.5],[413.0,840.5],[407.0,846.5],[391.0,847.5],[382.5,851.0],[383.5,858.0],[390.0,863.5],[400.0,866.5],[400.0,869.5],[384.0,872.5],[375.0,869.5],[367.5,874.0],[362.0,885.5],[342.0,887.5],[334.0,883.5],[328.5,885.0],[327.5,891.0],[333.5,905.0],[333.5,917.0],[342.5,947.0],[346.0,949.5],[361.5,950.0],[361.5,968.0],[342.0,969.5]]},"sla":{"pts":[[577.0,1094.5],[569.5,1093.0],[567.5,1062.0],[562.5,1036.0],[551.5,1003.0],[544.5,1001.0],[544.5,996.0],[538.5,989.0],[543.5,977.0],[530.5,941.0],[495.5,885.0],[492.5,865.0],[487.0,860.5],[479.0,860.5],[469.5,852.0],[464.5,839.0],[454.5,825.0],[450.5,813.0],[456.0,719.5],[484.0,717.5],[506.0,722.5],[576.0,722.5],[577.5,757.0],[585.0,763.5],[594.5,765.0],[597.5,784.0],[611.0,786.5],[618.0,778.5],[623.0,777.5],[625.0,786.5],[629.0,788.5],[642.0,787.5],[647.0,805.5],[664.5,806.0],[665.5,823.0],[669.0,826.5],[683.0,825.5],[708.0,829.5],[716.0,825.5],[747.0,825.5],[750.5,822.0],[752.0,814.5],[766.0,814.5],[773.0,808.5],[797.0,809.5],[802.0,799.5],[818.0,798.5],[827.0,793.5],[832.5,798.0],[831.5,821.0],[807.5,856.0],[798.5,883.0],[798.5,905.0],[793.0,904.5],[789.5,908.0],[789.5,927.0],[777.5,966.0],[771.0,968.5],[762.0,963.5],[753.0,963.5],[748.0,967.5],[735.0,967.5],[733.5,958.0],[727.0,955.5],[723.5,959.0],[722.0,967.5],[707.0,964.5],[701.5,966.0],[701.5,986.0],[699.0,988.5],[682.0,988.5],[678.5,992.0],[678.5,996.0],[673.0,998.5],[669.5,998.0],[668.0,989.5],[654.0,988.5],[653.5,981.0],[649.0,976.5],[635.0,973.5],[624.0,975.5],[621.5,1032.0],[629.5,1039.0],[630.5,1044.0],[620.5,1054.0],[621.5,1075.0],[620.0,1076.5],[615.0,1073.5],[606.0,1073.5],[596.0,1069.5],[590.5,1076.0],[591.5,1090.0],[577.0,1094.5]]},"marina":{"pts":[[457.0,966.5],[442.0,964.5],[436.0,953.5],[392.0,953.5],[382.0,956.5],[362.0,956.5],[358.0,949.5],[345.0,949.5],[339.5,941.0],[327.5,884.0],[351.0,887.5],[362.0,884.5],[366.5,875.0],[374.0,869.5],[382.0,872.5],[391.0,870.5],[394.5,867.0],[382.5,858.0],[383.0,849.5],[406.0,846.5],[413.0,840.5],[435.0,832.5],[439.0,826.5],[448.0,825.5],[456.5,839.0],[465.0,843.5],[478.5,860.0],[474.5,866.0],[474.5,882.0],[468.5,884.0],[466.5,890.0],[465.5,956.0],[468.5,964.0],[457.0,966.5]]},"ingle":{"pts":[[452.0,1008.5],[413.0,1008.5],[407.0,1000.5],[392.0,1004.5],[355.0,1004.5],[351.0,1007.5],[346.0,1006.5],[333.5,971.0],[338.0,968.5],[358.0,968.5],[361.5,965.0],[362.0,956.5],[381.0,956.5],[385.0,953.5],[440.0,953.5],[439.5,961.0],[444.0,965.5],[466.0,964.5],[465.5,904.0],[467.5,901.0],[467.5,884.0],[474.5,879.0],[474.5,864.0],[479.0,860.5],[487.0,860.5],[493.5,866.0],[493.5,880.0],[496.5,886.0],[530.5,941.0],[539.5,963.0],[543.5,981.0],[537.0,989.5],[509.0,988.5],[501.0,985.5],[495.0,990.5],[491.0,987.5],[488.0,989.5],[483.0,983.5],[475.0,984.5],[470.5,989.0],[471.0,993.5],[463.0,993.5],[455.5,997.0],[455.5,1007.0],[452.0,1008.5]]},"lax":{"pts":[[547.0,1123.5],[535.0,1122.5],[524.0,1117.5],[447.0,1119.5],[422.0,1114.5],[404.0,1115.5],[393.0,1119.5],[373.0,1119.5],[374.5,1108.0],[371.5,1095.0],[344.5,1007.0],[355.0,1004.5],[392.0,1004.5],[408.0,1000.5],[414.0,1008.5],[451.0,1008.5],[454.5,1005.0],[456.0,995.5],[467.0,994.5],[474.0,984.5],[482.0,982.5],[486.0,986.5],[495.0,989.5],[500.0,983.5],[510.0,988.5],[538.0,988.5],[544.5,994.0],[544.5,1003.0],[558.5,1051.0],[562.5,1080.0],[563.5,1119.0],[559.0,1118.5],[547.0,1123.5]]},"watts":{"pts":[[666.0,1085.5],[623.0,1083.5],[620.5,1081.0],[620.5,1054.0],[630.5,1044.0],[629.5,1039.0],[621.5,1033.0],[623.5,974.0],[652.0,975.5],[654.5,987.0],[669.0,988.5],[669.5,995.0],[673.0,998.5],[677.5,996.0],[679.0,988.5],[700.0,987.5],[701.5,966.0],[707.0,964.5],[720.0,967.5],[723.5,964.0],[723.5,957.0],[727.0,955.5],[734.0,957.5],[735.5,965.0],[740.0,967.5],[747.0,967.5],[752.0,963.5],[764.0,963.5],[771.0,968.5],[775.0,967.5],[768.5,1003.0],[771.5,1006.0],[768.5,1009.0],[764.5,1031.0],[764.5,1048.0],[761.5,1055.0],[759.5,1081.0],[711.0,1078.5],[666.0,1085.5]]},"elseg":{"pts":[[579.0,1333.5],[572.5,1328.0],[574.5,1318.0],[570.0,1312.5],[562.0,1308.5],[550.0,1308.5],[547.5,1306.0],[546.5,1285.0],[543.0,1279.5],[511.0,1260.5],[497.5,1257.0],[497.5,1250.0],[501.5,1242.0],[500.0,1234.5],[491.0,1232.5],[483.0,1225.5],[469.0,1237.5],[455.0,1229.5],[444.0,1228.5],[440.5,1226.0],[434.5,1210.0],[421.0,1194.5],[403.0,1194.5],[380.5,1158.0],[371.5,1127.0],[390.0,1126.5],[410.0,1121.5],[470.0,1126.5],[525.0,1124.5],[536.0,1129.5],[549.0,1129.5],[565.0,1124.5],[565.5,1154.0],[568.5,1172.0],[591.5,1222.0],[592.5,1241.0],[584.5,1270.0],[584.5,1308.0],[580.5,1321.0],[584.5,1327.0],[579.0,1333.5]]},"hawth":{"pts":[[713.0,1344.5],[707.0,1344.5],[702.5,1341.0],[699.5,1329.0],[690.5,1315.0],[692.5,1305.0],[686.5,1299.0],[686.5,1295.0],[703.5,1293.0],[705.5,1255.0],[710.5,1246.0],[725.5,1230.0],[749.5,1181.0],[753.5,1166.0],[758.5,1099.0],[757.0,1088.5],[730.0,1084.5],[715.0,1084.5],[695.0,1088.5],[694.5,1122.0],[690.5,1126.0],[691.5,1130.0],[695.5,1132.0],[694.5,1154.0],[666.0,1153.5],[662.0,1158.5],[652.0,1160.5],[648.0,1164.5],[636.5,1168.0],[632.5,1177.0],[638.5,1182.0],[639.5,1186.0],[634.5,1191.0],[637.0,1196.5],[645.5,1198.0],[646.5,1207.0],[651.5,1209.0],[650.5,1225.0],[654.5,1230.0],[657.5,1243.0],[650.5,1249.0],[650.5,1259.0],[642.5,1267.0],[644.5,1272.0],[643.0,1281.5],[622.0,1279.5],[620.0,1259.5],[604.0,1255.5],[598.5,1258.0],[593.5,1278.0],[593.5,1315.0],[585.0,1325.5],[580.5,1324.0],[580.5,1319.0],[584.5,1308.0],[584.5,1269.0],[592.5,1240.0],[591.5,1222.0],[568.5,1172.0],[563.0,1126.5],[536.0,1129.5],[521.0,1124.5],[470.0,1126.5],[416.0,1121.5],[390.0,1126.5],[371.0,1126.5],[369.5,1124.0],[373.0,1119.5],[384.0,1117.5],[393.0,1119.5],[410.0,1114.5],[439.0,1116.5],[447.0,1119.5],[524.0,1117.5],[539.0,1123.5],[547.0,1123.5],[562.0,1118.5],[562.5,1080.0],[558.5,1051.0],[544.5,1003.0],[549.0,999.5],[553.5,1007.0],[562.5,1036.0],[567.5,1062.0],[569.5,1091.0],[573.0,1094.5],[590.5,1089.0],[590.5,1076.0],[593.0,1069.5],[602.0,1069.5],[606.0,1073.5],[616.0,1073.5],[625.0,1083.5],[641.0,1083.5],[644.0,1085.5],[666.0,1085.5],[711.0,1078.5],[759.0,1080.5],[772.5,980.0],[789.5,927.0],[789.5,908.0],[794.0,904.5],[795.5,929.0],[779.5,981.0],[771.5,1028.0],[767.5,1081.0],[772.0,1083.5],[851.0,1091.5],[886.0,1100.5],[902.0,1100.5],[912.0,1097.5],[913.5,1103.0],[886.0,1106.5],[844.0,1096.5],[773.0,1088.5],[765.5,1090.0],[758.5,1176.0],[729.5,1235.0],[715.5,1249.0],[710.5,1261.0],[710.5,1333.0],[713.0,1344.5]]},"gard":{"pts":[[686.0,1299.5],[668.0,1294.5],[661.0,1287.5],[648.0,1284.5],[643.5,1281.0],[642.5,1265.0],[649.5,1261.0],[649.5,1250.0],[655.5,1246.0],[657.5,1240.0],[650.5,1226.0],[651.5,1211.0],[645.5,1207.0],[644.5,1199.0],[635.5,1195.0],[633.5,1188.0],[637.5,1184.0],[632.5,1176.0],[638.0,1166.5],[660.0,1158.5],[665.0,1153.5],[694.5,1153.0],[695.5,1134.0],[690.5,1129.0],[695.5,1111.0],[694.0,1087.5],[715.0,1084.5],[757.0,1086.5],[759.5,1090.0],[756.5,1106.0],[753.5,1166.0],[749.5,1182.0],[726.5,1229.0],[710.5,1246.0],[705.5,1255.0],[704.5,1293.0],[690.0,1293.5],[686.0,1299.5]]},"compton":{"pts":[[847.0,1200.5],[836.0,1197.5],[801.0,1197.5],[798.0,1191.5],[792.0,1189.5],[766.0,1190.5],[753.5,1188.0],[759.5,1168.0],[761.5,1122.0],[766.0,1087.5],[851.0,1097.5],[886.0,1106.5],[908.0,1103.5],[913.5,1105.0],[913.5,1121.0],[907.5,1129.0],[911.5,1146.0],[910.5,1157.0],[900.5,1162.0],[899.5,1172.0],[889.0,1176.5],[885.0,1185.5],[850.0,1186.5],[847.0,1200.5]]},"carson":{"pts":[[734.0,1353.5],[725.0,1352.5],[715.0,1346.5],[711.5,1338.0],[710.5,1261.0],[715.5,1249.0],[729.5,1235.0],[753.0,1187.5],[766.0,1190.5],[794.0,1189.5],[799.0,1191.5],[803.0,1197.5],[836.0,1197.5],[847.0,1200.5],[850.0,1204.5],[864.0,1210.5],[880.5,1215.0],[877.5,1243.0],[881.0,1246.5],[899.0,1253.5],[901.5,1265.0],[901.5,1278.0],[896.5,1286.0],[896.5,1296.0],[890.5,1307.0],[888.5,1324.0],[885.0,1328.5],[869.0,1326.5],[859.0,1329.5],[854.5,1325.0],[853.5,1310.0],[843.5,1306.0],[839.0,1295.5],[808.0,1295.5],[802.0,1285.5],[792.0,1284.5],[779.0,1289.5],[776.5,1293.0],[776.5,1312.0],[779.5,1320.0],[773.5,1330.0],[771.5,1351.0],[769.0,1352.5],[760.0,1341.5],[756.0,1340.5],[734.0,1353.5]]}};
+</script>
+<script>boot();</script>
 </body>
 </html>

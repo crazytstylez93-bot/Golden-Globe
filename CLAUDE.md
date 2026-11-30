@@ -35,9 +35,19 @@ A single-file HTML management game: from a small-time hustler in South Los Angel
 - The owner writes quickly with typos ("hoover" = hover, "Chat GTP" = ChatGPT). Read for intent.
 - Tags in docs: **[DECIDED]** owner said so · **[PROPOSED]** my default · **[MISSING]** owner must supply.
 
+## Files
+
+- `GOLDEN_GLOBE.html`: the game (master file; edit it in place with exact-string patches).
+- `images/maps/los_angeles.webp`: the owner's painted LA map. **The painting is the map**: district outlines are measured on it.
+- `data/la_districts.json`: the measured outlines, embedded in the HTML as `const MEASURED` (one line near the end).
+- `tools/measure_districts.py`: re-measures the outlines (watershed from seed points per district; needs `pip install scipy scikit-image`). A new painted map needs this run again with new seeds.
+- `tools/pack.py`: builds `dist/GoldenGlobe.zip` (HTML + images + README) for the owner. Always send the zip after a change.
+- **Two windows:** `#map` in the URL makes a window the map screen. Only the main window runs the clock, saves and story; the map window mirrors the state through postMessage and sends commands back (`CMDS` in the TWO SCREENS block). New actions started from the map window must go through a command.
+- **Target screens:** two 2560×1440 monitors (desktop browser). No phone layout needed.
+
 ## Technical conventions
 
-- **One HTML file** in the repo root (name pending; default `GOLDEN_GLOBE.html`). No `_NEW`/`_FINAL` copies; history lives in Git. Self-contained, works offline from `file://`; maps are embedded SVG path data.
+- **One HTML file** in the repo root: `GOLDEN_GLOBE.html`. No `_NEW`/`_FINAL` copies; history lives in Git. Works offline from `file://`. Pictures are NOT embedded: they live in `images/` next to the HTML and ship in the zip.
 - **Saves keep up with the file:** the owner plays one long save while the game grows. A new feature must reach old saves by itself (upgrade on load); never ask for a new game.
 - **Seeded randomness** (`frac(seed)`) for anything reproducible (loot, reports, events, generated regions); never bare `Math.random()` there.
 - Keep numbers as numbers; format money with one helper (never parse `toLocaleString` output).

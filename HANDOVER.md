@@ -46,6 +46,23 @@ Tested in headless Chromium (desktop and Pixel 7): no page errors, no sideways s
 - **Results:** reports go to the Log and to Missions › Reports. Prisoners can be interrogated, ransomed, released or made to disappear. Product from raids goes to the stash, which can be sold to a fence. Gangs you hurt can retaliate.
 - **Recruiting:** Contacts can be met ($100) and recruited (trust 75+; the Italian crew needs Adri or Respect 3; Adri himself needs Respect 10). Each recruit has skills (combat, stealth, driving, talk) and maybe a leader buff.
 
+**v3 (same day): the painted map, two screens, alerts.**
+- **The map is the owner's painting** (`images/maps/los_angeles.webp`, 1122×1402). The 24 district outlines were measured on it (`tools/measure_districts.py` → `data/la_districts.json`, embedded in the HTML as `MEASURED`). Our crest is drawn over the painted city seal.
+- **Map filters from the templates:**
+  - 🦴 Bone 17 = gang template (safe, trap, front);
+  - ⛪ La Cattedrale = cartel template (HQ, warehouse, lab, farm);
+  - plus Teams and Transport.
+- **Top bar:** the speed buttons sit left of the date and time (the time of day is shown).
+- **Alert tiles:** Stellaris-style square tiles at the top of the map. Left click opens the report, right click (or a long press) removes it. Normal tiles fade after 25 s; important ones stay and are red: monthly earnings, police, raids, kills, kidnaps, retaliation, casualties.
+- **Two screens (2560×1440):**
+  - ⧉ Map window opens `GOLDEN_GLOBE.html#map` in its own window; the main window is the management screen. They talk with postMessage.
+  - The main window owns the game: clock, saves and story. It sends the whole state every second and the clock every 50 ms.
+  - The map window sends commands back: play, pause, speed, missions, removing alerts.
+  - ⛶ makes either window full screen.
+  - Wide screens (1900 px+) get a zoomed-up interface.
+- **The clock** runs on its own 100 ms timer, so it keeps going when a window is covered.
+- **Download:** `python3 tools/pack.py` → `dist/GoldenGlobe.zip` (GOLDEN_GLOBE.html, images/, README). `dist/` is git-ignored.
+
 **Next:**
 - street lines and our own safe and trap houses built from the map, so we gain control %;
 - fronts and laundering;
@@ -95,6 +112,11 @@ Tested in headless Chromium (desktop and Pixel 7): no page errors, no sideways s
 - 2026-11-30: **No rival dots, crews, cars or lines on the map**; only Bone 17 and La Cattedrale. Rival info lives in the district panel. [DECIDED]
 - 2026-11-30: District panel: gangs by control %; a gang opens its hierarchy and locations (???? until unlocked). A person gives meeting, kidnap or kill; a location gives scout, raid, burn down or drive-by, which put it out of work for a while. The risk meter depends on the crew; leaders give buffs and intel lowers the risk. [DECIDED]
 - 2026-11-30: Control % = each gang's power in the district (working assets: safe 1, trap 0.5, front 1; living leaders: crown 2, commander 1, lieutenant 0.33; minus drive-by damage) divided by the total, Bone 17 included. A raid takes 40% of the cash as the crew cut. [PROPOSED]
+- 2026-11-30: **Use the owner's painted LA map as the game map** and build over it like Project Zomboid: the painting sits in `images/` next to the HTML and ships in a zip. [DECIDED]
+- 2026-11-30: Map filters: a Bone 17 and a La Cattedrale filter, with their building types from the gang and cartel power templates. [DECIDED]
+- 2026-11-30: The speed buttons go left of the date and time in the top right. [DECIDED]
+- 2026-11-30: Alerts are small square tiles on top of the map (Stellaris style). Left click opens the report, right click removes it. They disappear by themselves, except the important ones (monthly crew earnings, police, raids, kills …), which stay and are red. [DECIDED]
+- 2026-11-30: **No phone layout needed.** Optimise for two 2560×1440 monitors: the map opens in its own linked window, both windows can go full screen, and the second screen is the management screen. [DECIDED]
 - 2026-11-30: Hand-made detail for LA, California, the 21 US hub cities and the origin countries; template-generated regions elsewhere. [PROPOSED]
 
 ---
