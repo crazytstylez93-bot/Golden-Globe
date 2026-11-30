@@ -89,10 +89,29 @@ Tested in headless Chromium (desktop and Pixel 7): no page errors, no sideways s
   - **States:** ★ marks the hub cities (`data/us_hubs.json`, gangs and bikers per city). Opening a state needs empire ⚡ (10, then +10 per extra state) plus $50,000.
 - **ⓘ icons** replace the page intro text; money changes float up from the top bar.
 
+**v5 (same day): the owner said "do all of these" to the nine tab ideas plus the tips.**
+- **Map**
+  - **Street lines:** 💊 on your own trap house: product, purity, starter or solid, and 2–3 crew on the corner. Net income per CREW_LINES is paid daily into dirty cash. 20% renta goes to La Eme when the strongest gang is Sureño. Lines add heat and 0.5⚡ of Bone 17 power. Gold hustlers sit at the corner and a gold car runs safe house → trap → corner.
+  - **District action bar:** 🔍 scout, 🏩 cheapest safe house, 💊 line, 📍 zoom, ⚙️ manage (opens the management screen).
+  - **🧭 Plan mode:** pauses the game; districts are tinted by risk, with labels for free slots, heat, risk and your ⚡.
+- **Operations**
+  - **Empire table:** sortable, net per month in green or red, 📍 per row, click opens the location file.
+  - **Production chain:** farms → labs → warehouses → trap houses → street lines, with the bottleneck in red. Warehouse storage of 500 / 2,000 / 10,000 kg is [PROPOSED].
+  - **Street Lines list:** close a line to free its crew.
+- **Finances › Laundering:** a slider per front, up to its monthly revenue, with a 10% fee and heat for big washes.
+- **Missions**
+  - **Crime wall:** the Intel tab pins known spots and people under their gang and district with red strings, showing raid risk and loot.
+  - **Opportunities:** about a 16% chance per day of a timed offer (an easy target with −20% risk, a name and a habit with −15%, or a buyer paying +30% for the stash). Shown under Missions › Offers and as an alert tile.
+  - **Crew levels:** XP per mission; each level adds +1 to the skill used (at most +3). From level 3 a crew member is a veteran: their leader buff is 5% stronger. Levels are shown as ⭐.
+- **Tips**
+  - Green or red numbers, 📍 show-on-map everywhere (with the map window open, it focuses that window).
+  - An ACQUIRED / LINE OPEN / SOLD / GOAL COMPLETE stamp.
+  - **🎯 Goal chip in the top bar:** 12 goals in a row (click for the list), each with a reputation reward.
+
 **Next:**
-- street lines on the corners, with crew dots and money runs;
-- labs and farms producing;
-- region maps for other continents;
+- labs and farms actually producing;
+- region maps abroad, so farms can be built on bought land;
+- the story engine (missions breed story paths);
 - a balance pass.
 
 ---
@@ -150,6 +169,7 @@ Tested in headless Chromium (desktop and Pixel 7): no page errors, no sideways s
 - 2026-11-30: Build tab layout: Bone 17 and La Cattedrale sections, every building with its icon, a fits/no tag, an ⓘ with the doc text, a description from OPERATION STRUCTURE, and a green/red BUY button. [DECIDED]
 - 2026-11-30: Small print becomes ⓘ info icons; gamey, dynamic, mafia-like. [DECIDED]
 - 2026-11-30: World map and state maps like Project Zomboid in the mob theme. States unlock with power; continents unlock by sending people to search for connections. Bulk deals and farms go through negotiation pop-ups (negotiator skill plus global and regional reputation), and we handle the transport. [DECIDED]
+- 2026-11-30: The owner said "Okay good do all of these" to the three ideas per tab (map, operations, missions) and the readability tips. Built in v5. [DECIDED]
 - 2026-11-30: Hand-made detail for LA, California, the 21 US hub cities and the origin countries; template-generated regions elsewhere. [PROPOSED]
 
 ---
@@ -225,3 +245,8 @@ Reading tip: convert with `pandoc -t gfm --wrap=none` into the scratchpad and gr
   - Committed and pushed the docs (repo setting asks for it).
   - The owner approved the defaults and the tab layout; added colour rules, moving transport, bribe categories and the mob art style.
   - Built version 1 of GOLDEN_GLOBE.html and tested it on desktop and phone.
+- **2026-11-30, session 1 (continued):**
+  - v3: the painted map, two screens, alert tiles, the zip.
+  - v4: re-measured borders, building and buying, location files, world and US maps, connections, negotiations and shipments. Merged into main with the owner's OK.
+  - v5: street lines, plan mode, action bar, empire table, production chain, laundering, crime wall, opportunities, crew levels, goals. On the work branch; merging into main waits for the owner's OK.
+  - Note: this session built the HTML from part files in the scratchpad. From now on, edit `GOLDEN_GLOBE.html` directly (exact-string patches); the data lines come from `data/*.json`.

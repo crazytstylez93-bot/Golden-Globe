@@ -189,6 +189,24 @@ table.rk td{border-bottom:1px dotted #a88b5c;padding:3px 2px}table.rk td:last-ch
 .mfloat{position:fixed;z-index:60;pointer-events:none;font-family:var(--type);font-weight:bold;font-size:14px;animation:mf 1.6s ease-out forwards}
 .mfloat.up{color:#9fe07f}.mfloat.dn{color:#ff7a66}
 @keyframes mf{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(-34px)}}
+.good{color:#8fd46f}.bad{color:#ff7a66}
+.lv{font-family:var(--type);font-size:11px;color:var(--gold2);background:#3a2814;border-radius:7px;padding:0 5px}
+.pop .lv{background:#e9d3a0;color:#6b2a1e}
+#goalchip{display:flex;flex-direction:column;gap:2px;min-width:240px;max-width:340px;padding:4px 10px;border:1px solid #8a6d2c;border-radius:3px;background:#1d140d;cursor:pointer;margin-left:10px}
+#goalchip span{font-size:12.5px;color:var(--gold2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#goalchip small{font-family:var(--type);font-size:10.5px;color:var(--dim)}
+.stamp{position:fixed;left:50%;top:42%;z-index:80;pointer-events:none;font-family:Impact,sans-serif;font-size:64px;letter-spacing:6px;color:#c0281c;border:8px double #c0281c;padding:6px 26px;border-radius:6px;background:#e9dcbbdd;transform:translate(-50%,-50%) rotate(-12deg);animation:stamp 1.5s ease-out forwards}
+@keyframes stamp{0%{opacity:0;transform:translate(-50%,-50%) rotate(-12deg) scale(2.4)}18%{opacity:1;transform:translate(-50%,-50%) rotate(-12deg) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) rotate(-12deg) scale(1)}}
+.abar{display:flex;gap:5px;margin-top:7px}
+.ab{width:38px;height:32px;font-size:17px;background:linear-gradient(#3a2814,#1d140d);border:1px solid #8a6d2c;border-radius:3px}
+.ab:hover{border-color:var(--gold2);transform:translateY(-1px)}
+.chain2{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;margin:10px 0}
+.cstep{flex:1;min-width:150px;background:linear-gradient(#21180f,#1a130d);border:1px solid var(--line);border-radius:4px;padding:10px;text-align:center}
+.cstep .ci{font-size:30px}.cstep .cv{font-family:var(--type);font-size:22px;color:var(--gold2);margin:4px 0}
+.cstep.neck{border-color:#c0281c;box-shadow:0 0 0 1px #c0281c inset}
+.carr{display:flex;align-items:center;font-size:22px;color:var(--gold)}
+.lw input[type=range]{width:min(420px,60%);vertical-align:middle}
+.card.opp{border-color:#8a6d2c;box-shadow:0 0 0 1px #8a6d2c55 inset,0 2px 8px #0008}
+table.sortable th{cursor:pointer}
 /* district side panel */
 #dpanel{width:370px;flex:0 0 auto;background:linear-gradient(#1c140f,#120c09);border-left:1px solid #4a2a1c;display:flex;flex-direction:column;min-height:0}
 #dpanel .dh{padding:10px 14px 6px;border-bottom:1px solid var(--line);position:relative}
@@ -1306,9 +1324,10 @@ function renderCrumbs(){
 function renderLayers(){
 	const fills=[["art","Map"],["control","Control"],["heat","Heat"],["wealth","Wealth"],["b17","Bone 17 %"]], F=G.ui.filt;
 	$("#layers").innerHTML=fills.map(([k,l])=>`<button data-f="${k}" class="${G.ui.fill===k?"on":""}">${l}</button>`).join("")+`<span style="width:6px"></span>`
-		+`<button data-g="b17" class="${F.b17?"on":""}">🦴 Bone 17</button><button data-g="catt" class="${F.catt?"on":""}">⛪ La Cattedrale</button><button id="fbtn" class="${G.ui.filtOpen?"on":""}">Filters ▾</button>`;
+		+`<button id="bPlan" class="${G.ui.plan?"on":""}" data-tip="Planning mode: pauses the game and shows risk, free slots, heat and your power per district">🧭 Plan</button><span style="width:6px"></span><button data-g="b17" class="${F.b17?"on":""}">🦴 Bone 17</button><button data-g="catt" class="${F.catt?"on":""}">⛪ La Cattedrale</button><button id="fbtn" class="${G.ui.filtOpen?"on":""}">Filters ▾</button>`;
 	$$("#layers [data-f]").forEach(b=>b.onclick=()=>{G.ui.fill=b.dataset.f;applyFill();renderLayers();});
 	$$("#layers [data-g]").forEach(b=>b.onclick=()=>{const g=b.dataset.g;F[g]=F[g]?0:1;if(g==="catt"&&F.catt&&!(G.own||[]).some(o=>o.grp==="catt"))toast("La Cattedrale has no HQ, warehouse, lab or farm yet.");drawSpots();renderLayers();renderFilt();});
+	$("#bPlan").onclick=togglePlan;
 	$("#fbtn").onclick=()=>{G.ui.filtOpen=G.ui.filtOpen?0:1;renderLayers();renderFilt();};
 	renderFilt();
 }
@@ -1438,7 +1457,7 @@ function dayTick(day){
 	/* shipments seen */
 	const s=shipmentFor(day);
 	if(s){const nv=s.P.next==="box"?"box trucks":"vans";alert({ic:s.P.id==="plane"?"✈️":"🚢",cat:"ship",title:"Shipment dropped — "+FAC[s.P.syn].n,lines:[`Street talk: a ${s.P.label} — about ${num(s.kg)} kg.`,`${s.nBoat?s.nBoat+" speedboats bring it ashore, then ":""}${s.nNext} ${nv} carry it to ${[...new Set(s.legs.filter(l=>l.to).map(l=>FAC[l.to.fac].n))].join(", ")}.`]});}
-	dailyV2(day);
+	dailyV2(day); dailyV3(day);
 	if(day%7===6) save(true);
 	if(G.ui.fill==="heat") applyFill();
 }
@@ -1603,9 +1622,9 @@ function riskOf(act,tgt,team,leader){
 	if(tgt.type==="person"){const P=W.people.find(x=>x.id===tgt.id),g={crown:20,cmd:10,lt:0}[P.rank];if(act!=="meet"){r+=g;lines.push(["Protection around a "+RANK[P.rank].n,g]);}}
 	const gl=lvl*3; r+=gl; lines.push([FAC[tgt.f].n+" strength here ("+"⚡".repeat(lvl)+")",gl]);
 	const h=Math.round(G.heat[tgt.dist]/10); r+=h; lines.push(["Police heat in "+d.n,h]);
-	const sk=team.reduce((s,n)=>s+A.sk.reduce((a,i)=>a+(CREWSTATS[n]?CREWSTATS[n][i]:1),0)/A.sk.length,0);
+	const sk=team.reduce((s,n)=>s+A.sk.reduce((a,i)=>a+cs(n)[i],0)/A.sk.length,0);
 	const ts=-Math.round(Math.min(25,sk*1.6)); r+=ts; lines.push(["Team skill",ts]);
-	if(leader&&CREWSTATS[leader]&&CREWSTATS[leader][4]){const b=CREWSTATS[leader][4];if(b[2]&&(b[1].includes("*")||b[1].includes(act))){r-=b[2];lines.push(["Leader: "+leader.split(" ")[0]+" — "+b[0].split(":")[0],-b[2]]);}}
+	if(leader&&cs(leader)[4]){const b=cs(leader)[4];if(b[2]&&(b[1].includes("*")||b[1].includes(act))){r-=b[2];lines.push(["Leader: "+leader.split(" ")[0]+" — "+b[0].split(":")[0],-b[2]]);}}
 	const it=-Math.round(intelOf(tgt.dist,tgt.f)*.3); if(it){r+=it;lines.push(["Intel gathered ("+intelOf(tgt.dist,tgt.f)+"%)",it]);}
 	if(team.length<A.min){r+=25;lines.push(["Team too small",25]);}
 	return {risk:clamp(Math.round(r),3,95),lines};
@@ -1649,7 +1668,7 @@ function renderPanel(){
 		<span>Heat</span><div><div class="bar"><i style="width:${G.heat[d.id]}%"></i></div></div><span>Bone 17</span><div>${(control(d.id).find(x=>x.f==="bone17").pct).toFixed(0)}%</div><span>La Cattedrale</span><div class="muted">Not founded yet</div>
 		<span>Demand</span><div>${dem.map(([k,v])=>`${esc(PRODUCTS.find(p=>p.id===k).n)} <b>${num(v)}</b> kg`).join("<br>")}</div></div>${d.note?`<p class="small muted">${esc(d.note)}</p>`:""}<p><button class="btn gold" id="pZoom">🔍 Zoom into ${esc(d.n)}</button></p>`;
 	}
-	P.innerHTML=`<div class="dh"><h2>${esc(d.n)}</h2><button class="x" id="pClose">✕</button><div class="tags">${d.home?`<span class="pill gold">🏠 Home</span>`:""}${d.t.map(x=>`<span class="pill">${RTYPE[x]}</span>`).join("")}</div></div>
+	P.innerHTML=`<div class="dh"><h2>${esc(d.n)}</h2><button class="x" id="pClose">✕</button><div class="tags">${d.home?`<span class="pill gold">🏠 Home</span>`:""}${d.t.map(x=>`<span class="pill">${RTYPE[x]}</span>`).join("")}</div>${actionBar(d)}</div>
 	<div class="dsub">${[["ctl","Control"],["bd","Build"],["info","Info"]].map(([k,l])=>`<button data-k="${k}" class="${tab===k?"on":""}">${l}</button>`).join("")}</div><div class="db">${b}</div>`;
 	$$("#dpanel .dsub button").forEach(x=>x.onclick=()=>{G.ui.dsub=x.dataset.k;if(x.dataset.k==="ctl")G.ui.pv={view:"dist",dist:d.id};renderPanel();});
 	$("#pClose").onclick=()=>P.classList.remove("open");
@@ -1662,6 +1681,7 @@ function renderPanel(){
 	$$("#dpanel [data-buy]").forEach(x=>x.onclick=()=>{if(x.classList.contains("r")){toast("Not enough money or no free slot.");return;}buyBuilding(x.dataset.buy,d.id);});
 	$$("#dpanel [data-desc]").forEach(x=>x.onclick=()=>openDesc(x.dataset.desc));
 	$$("#dpanel [data-file]").forEach(x=>x.onclick=()=>openLocation(x.dataset.file));
+	bindActionBar(d);
 }
 function statusPill(st){return {free:"",dead:`<span class="pill lock">☠ dead</span>`,held:`<span class="pill gold">🪢 your prisoner</span>`}[st]||"";}
 function gangView(d,f){
@@ -1719,7 +1739,7 @@ function renderPlanner(){
 	m.classList.add("on");
 	m.innerHTML=`<div class="pop plan"><div class="art">${posterSVG("plan"+PLAN.act)}<h3>${A.ic} ${esc(A.n)}</h3><span class="when">${esc(targetName(PLAN.tgt))}</span></div>
 	<div class="body"><div><h4 class="ph2">PICK THE TEAM (${A.min}–${A.max})</h4>
-	${idle.map(n=>{const s=CREWSTATS[n]||[1,1,1,1,null],on=PLAN.team.includes(n);return `<label class="crw ${on?"on":""}"><input type="checkbox" data-n="${esc(n)}" ${on?"checked":""}><span><b>${esc(n)}</b><br><span class="sk">⚔️${s[0]} 🥷${s[1]} 🚗${s[2]} 🗣️${s[3]}</span>${s[4]?`<br><i>${esc(s[4][0])}</i>`:""}</span>${on?`<button class="ldr ${PLAN.leader===n?"on":""}" data-l="${esc(n)}">${PLAN.leader===n?"★ Leader":"Make leader"}</button>`:""}</label>`;}).join("")}
+	${idle.map(n=>{const s=cs(n),on=PLAN.team.includes(n);return `<label class="crw ${on?"on":""}"><input type="checkbox" data-n="${esc(n)}" ${on?"checked":""}><span><b>${esc(n)}</b> <span class="lv">⭐${lvlOf(n)}</span><br><span class="sk">⚔️${s[0]} 🥷${s[1]} 🚗${s[2]} 🗣️${s[3]}</span>${s[4]?`<br><i>${esc(s[4][0])}</i>`:""}</span>${on?`<button class="ldr ${PLAN.leader===n?"on":""}" data-l="${esc(n)}">${PLAN.leader===n?"★ Leader":"Make leader"}</button>`:""}</label>`;}).join("")}
 	${G.crew.length>idle.length?`<p class="small" style="color:#6b5a44">${G.crew.length-idle.length} busy or hurt.</p>`:""}</div>
 	<div><h4 class="ph2">RISK</h4><div class="meter"><i style="width:${R.risk}%;background:${col}"></i><span>${R.risk}%</span></div>
 	<table class="rk">${R.lines.map(([t,v])=>`<tr><td>${esc(t)}</td><td>${v>0?"+":""}${v}</td></tr>`).join("")}</table>
@@ -1798,6 +1818,7 @@ function resolveMission(m){
 		if(!ok&&lethal&&x<.06&&n!=="Luis Virelli"){G.crewState[n]={st:"dead",until:1e9};G.crew=G.crew.filter(y=>y!==n);lines.push(`☠ ${n} did not make it back.`);}
 		else if((!ok&&x<.35)||(ok&&x<m.risk/400)){const days=7+Math.floor(r()*8);G.crewState[n]={st:"hurt",until:G.t+days};lines.push(`🩸 ${n} is hurt and out for ${days} days.`);}
 	});
+	giveXp(m,ok);
 	if(m.tgt.type==="loc") hist(m.tgt.id,(ok?"":"Failed: ")+A.n+" by "+(m.leader||m.team[0]).split(" ")[0]+"’s team. "+(lines[1]||""));
 	G.reports.push(rep); if(G.reports.length>120) G.reports.shift();
 	const imp=["raid","burn","driveby","kidnap","kill"].includes(m.act)||lines.some(l=>/☠|🩸/.test(l));
@@ -1876,7 +1897,7 @@ const _crewPage=PAGES.crew;
 PAGES.crew=function(s){
 	if(s==="Crew"){
 		let h=`<h2>Family & Crew</h2><p class="lead">Bone 17. Recruit people from Contacts; every one brings skills, and some bring a leader buff.</p>`+subBar("crew");
-		return h+T(["Name","⚔️ Combat","🥷 Stealth","🚗 Driving","🗣️ Talk","Leader buff","Status"],G.crew.map(n=>{const s=CREWSTATS[n]||[1,1,1,1,null],st=crewStatus(n);return [`<b>${esc(n)}</b>`,s[0],s[1],s[2],s[3],s[4]?esc(s[4][0]):"—",st==="idle"?`<span class="pill ok">free</span>`:`<span class="pill lock">${esc(st)} till ${fmtDate(G.crewState[n].until,1)}</span>`];}));
+		return h+T(["Name","⚔️ Combat","🥷 Stealth","🚗 Driving","🗣️ Talk","Leader buff","Status"],G.crew.map(n=>{const s=cs(n),st=crewStatus(n),x=(G.xp||{})[n];return [`<b>${esc(n)}</b> <span class="lv">⭐${lvlOf(n)}</span><div class="bar g" style="width:80px;display:inline-block;vertical-align:middle;margin-left:6px"><i style="width:${x?Math.round(x.xp/(x.lvl*60)*100):0}%"></i></div>`,s[0],s[1],s[2],s[3],s[4]?esc(s[4][0]):"—",st==="idle"?`<span class="pill ok">free</span>`:`<span class="pill lock">${esc(st)} till ${fmtDate(G.crewState[n].until,1)}</span>`];}));
 	}
 	if(s==="Contacts"){
 		let h=`<h2>Family & Crew</h2><p class="lead">The people around you. Meet them, earn their trust, bring them into Bone 17.</p>`+subBar("crew");
@@ -1996,7 +2017,7 @@ function buyBuilding(specId,dist){
 		name:(S.estate?(S.k==="safe"?"Safe house":"Trap house")+" — "+no+" "+st:S.n+" — "+st),addr:no+" "+st,day:Math.floor(G.t),cost};
 	G.own.push(o); hist(o.id,`Bought for ${money(cost)}${need>0?" (partly with dirty cash — "+money(need)+")":""}.`);
 	alert({ic:S.ic,cat:"ops",title:"Bought: "+o.name,lines:[`${d.n} · ${money(cost)}. Bone 17 / La Cattedrale gain ${o.pw}⚡ here.`,need>0?"Part was paid in dirty cash — heat went up.":"Paid in clean money."]});
-	drawSpots(); renderAll();
+	celebrate("ACQUIRED"); drawSpots(); renderAll();
 }
 function payClean(n){const a=Math.min(n,G.cash);G.cash-=a;n-=a;G.bank-=n;}
 /* monthly upkeep of owned buildings (called on the 1st) */
@@ -2061,8 +2082,11 @@ function openLocation(id){
 		<h5>🚗 Vehicles</h5><table>${I.veh.map(v=>row(v[0]+" "+esc(v[1]),esc(v[2])+" — "+esc(v[3]))).join("")}</table>
 		<h5>👥 People</h5><ul>${I.people.map(p=>`<li>${esc(p)}</li>`).join("")}</ul><h5>📜 History</h5><ul>${histHtml(I.hist.concat(G.hist[id]||[]))}</ul>`;}
 	else if(O){const S=SPECS.find(x=>x.id===O.spec),d=DISTRICTS.find(x=>x.id===O.dist),mm=specMonthly(S,d);title=O.name;ic=O.ic;
+		if(O.k==="trap") foot=`<button class="btn gold" id="lfLine">💊 Open a street line here</button>`;
+		foot+=` <button class="btn ghost" id="lfMap" style="color:#2a1c12;border-color:#6b4a26">📍 Show on map</button>`;
 		left=`<table>${row("Type",BICON[O.k]+" "+BKIND[O.k].n+(S.s?" ("+S.s+")":""))}${row("Business",esc(S.n))}${row("District",esc(d.n))}${row("Address",esc(O.addr))}${row("Owner",O.grp==="b17"?"🦴 Bone 17":"⛪ La Cattedrale")}${row("Bought",fmtDate(O.day))}${row("Value",money(O.cost))}${row("Security",esc(S.sec))}${row("Monthly",(mm.rev?"+"+money(mm.rev)+" / ":"")+"−"+money(mm.cost))}${row("Power",O.pw+"⚡")}</table><p><button class="lnk" data-desc="${S.id}">📜 Read the description</button></p>`;
-		right=`<h5>📦 Inventory</h5><table>${row("Product","none stored here yet")}</table><h5>🚗 Vehicles</h5><table>${row("—","none")}</table><h5>👥 Crew stationed</h5><ul><li>Nobody yet — assigning crews comes with street lines.</li></ul><h5>📜 History</h5><ul>${histHtml(G.hist[O.id]||[])}</ul>`;}
+		const myLines=(G.lines||[]).filter(l=>l.trap===O.id);
+		right=`<h5>📦 Inventory</h5><table>${row("Product","none stored here yet")}</table><h5>🚗 Vehicles</h5><table>${myLines.length?row("🚗 Runner car","money runs to the corner"):row("—","none")}</table><h5>👥 Crew stationed</h5><ul>${myLines.length?myLines.map(l=>`<li>💊 ${esc(PRODUCTS.find(p=>p.id===l.prod).n)} line — ${esc(l.crew.join(", "))} (earned ${money(l.earned)})</li>`).join(""):"<li>Nobody.</li>"}</ul><h5>📜 History</h5><ul>${histHtml(G.hist[O.id]||[])}</ul>`;}
 	else if(L){const k=G.known[L.id],d=DISTRICTS.find(x=>x.id===L.dist),lt=LOOT[L.kind],ppl=(W.peopleBy[L.dist+"|"+L.fac]||[]).filter(P=>G.known[P.id]);
 		title=k?L.name:"???? — unscouted "+BKIND[L.kind].n.toLowerCase();ic=BICON[L.kind];
 		left=`<table>${row("Type",BICON[L.kind]+" "+BKIND[L.kind].n)}${row("Gang",esc(FAC[L.fac].em+" "+FAC[L.fac].n))}${row("District",esc(d.n))}${row("Status",locOut(L)?(G.locState[L.id].burned?"Burned down":"Out of work")+" until "+fmtDate(G.locState[L.id].out,1):"Working")}${k?row("Guards","🚨".repeat(guardLevel(L))):row("Guards","????")}${k?row("Est. loot",money(lt[0]*(1+L.lvl*.15))+" – "+money(lt[1]*(1+L.lvl*.15))):row("Est. loot","????")}${row("Worth to them",(L.kind==="trap"?.5:1)+"⚡")}</table>`;
@@ -2076,6 +2100,8 @@ function openLocation(id){
 	$("#alClose").onclick=()=>m.classList.remove("on");
 	$$("#modal [data-desc]").forEach(b=>b.onclick=()=>openDesc(b.dataset.desc));
 	$$("#modal [data-act]").forEach(b=>b.onclick=()=>{m.classList.remove("on");openPlanner(b.dataset.act,JSON.parse(b.dataset.tgt));});
+	const lf=$("#lfLine"); if(lf) lf.onclick=()=>{m.classList.remove("on");openLineModal(id);};
+	const lm=$("#lfMap"); if(lm&&O) lm.onclick=()=>{m.classList.remove("on");showOnMap(O.dist);};
 }
 
 /* ---------- world and United States maps ---------- */
@@ -2183,13 +2209,13 @@ function unlockState(s){
 	if(G.ui.level==="usa") drawLevel(); renderAll();
 }
 /* ---------- connections: a team searches a continent ---------- */
-function connectChance(team){return clamp(Math.round(30+team.reduce((s,n)=>s+(CREWSTATS[n]?CREWSTATS[n][3]:1),0)*6+G.rep.respect*.5),5,95);}
+function connectChance(team){return clamp(Math.round(30+team.reduce((s,n)=>s+cs(n)[3],0)*6+G.rep.respect*.5),5,95);}
 function openConnect(c){
 	const I=CONT_INFO[c], idle=G.crew.filter(n=>crewStatus(n)==="idle"), m=$("#modal"); let team=[];
 	if(!idle.length){toast("Nobody is free to travel.");return;}
 	const draw=()=>{const ch=connectChance(team);
 		m.innerHTML=`<div class="pop plan"><div class="art">${posterSVG("conn"+c)}<h3>🔎 Connections — ${esc(GEO_WU.world.continents.find(x=>x.id===c).name)}</h3><span class="when">${money(I.cost)} · about ${I.days} days</span></div>
-		<div class="body"><div><h4 class="ph2">WHO TRAVELS (1–3)</h4>${idle.map(n=>{const s=CREWSTATS[n]||[1,1,1,1],on=team.includes(n);return `<label class="crw ${on?"on":""}"><input type="checkbox" data-n="${esc(n)}" ${on?"checked":""}><span><b>${esc(n)}</b><br><span class="sk">🗣️ talk ${s[3]}</span></span></label>`;}).join("")}</div>
+		<div class="body"><div><h4 class="ph2">WHO TRAVELS (1–3)</h4>${idle.map(n=>{const s=cs(n),on=team.includes(n);return `<label class="crw ${on?"on":""}"><input type="checkbox" data-n="${esc(n)}" ${on?"checked":""}><span><b>${esc(n)}</b> ⭐${lvlOf(n)}<br><span class="sk">🗣️ talk ${s[3]}</span></span></label>`;}).join("")}</div>
 		<div><h4 class="ph2">CHANCE TO FIND THE RIGHT PEOPLE</h4><div class="meter"><i style="width:${ch}%;background:${ch>60?"#5e9e4a":ch>35?"#d09a2a":"#c0281c"}"></i><span>${ch}%</span></div>
 		<p class="small" style="color:#4a3a2a">Talk skill of the team and your Respect (${G.rep.respect}) decide it. The money is spent either way.</p></div></div>
 		<div class="foot"><button class="btn ghost" id="plCancel" style="color:#2a1c12;border-color:#6b4a26">Cancel</button><button class="btn" id="plGo" ${team.length&&team.length<=3&&clean()+G.dirty>=I.cost?"":"disabled"}>Send them (${money(I.cost)})</button></div></div>`;
@@ -2212,21 +2238,22 @@ function resolveConnect(m){
 	if(ok){G.cont=G.cont||{};G.cont[c]={open:1,rep:15};G.rep.respect+=2;
 		alert({ic:"🌍",imp:1,cat:"ops",title:name+" — connections made",lines:[`${m.team.join(", ")} found people who will talk business. ${name} is open: see the offers on the world map.`]});}
 	else alert({ic:"🌍",imp:1,cat:"ops",title:name+" — nobody would talk",lines:[`${m.team.join(", ")} came back with nothing but a tan and a hotel bill. Try again with better talkers or more respect.`]});
+	giveXp(m,ok);
 	if(G.ui.level==="world") drawLevel();
 }
 /* ---------- negotiations: a pop-up, the negotiator and the approach decide ---------- */
 const APPROACH = [["resp","🤝 Respectful",15,5],["hard","💼 Hard bargain",0,15],["threat","🔫 Intimidate",-15,25]];
 function negChance(o,neg,ap){const c=Object.keys(CONT_INFO).find(k=>(CONT_INFO[k].offers||[]).some(x=>x.id===o.id)),A=APPROACH.find(a=>a[0]===ap);
-	return clamp(Math.round(40+(CREWSTATS[neg]?CREWSTATS[neg][3]:1)*7+G.rep.respect*.4+contState(c).rep*.5+A[2]),5,95);}
+	return clamp(Math.round(40+cs(neg)[3]*7+G.rep.respect*.4+contState(c).rep*.5+A[2]),5,95);}
 function openNegotiation(oid){
 	const o=Object.values(CONT_INFO).flatMap(c=>c.offers||[]).find(x=>x.id===oid), m=$("#modal");
-	const talkers=G.crew.filter(n=>crewStatus(n)==="idle").sort((a,b)=>(CREWSTATS[b]||[0,0,0,0])[3]-(CREWSTATS[a]||[0,0,0,0])[3]);
+	const talkers=G.crew.filter(n=>crewStatus(n)==="idle").sort((a,b)=>cs(b)[3]-cs(a)[3]);
 	if(!talkers.length){toast("Nobody is free to negotiate.");return;}
 	let neg=talkers[0], ap="resp";
 	const draw=()=>{const ch=negChance(o,neg,ap),A=APPROACH.find(a=>a[0]===ap);
 		m.innerHTML=`<div class="pop plan"><div class="art">${posterSVG("neg"+oid)}<h3>🤝 The sit-down</h3><span class="when">${esc(o.n)}</span></div>
 		<div class="body"><div><h4 class="ph2">THE OFFER</h4><p style="font-size:15px">${o.kind==="bulk"?`<b>${o.kg} kg</b> a month of ${esc(PRODUCTS.find(p=>p.id===o.prod).n.toLowerCase())} (${PURITY[o.pur]}) at <b>${money(o.price)}/kg</b>.`:`<b>${money(o.price)}</b> — ${esc(offerTip(o))}`}${o.partner?`<br>Across the table: <b>${esc(FAC[o.partner].n)}</b>.`:""}</p>
-		<h4 class="ph2">WHO TALKS</h4><select id="ngN" style="width:100%">${talkers.map(n=>`<option ${n===neg?"selected":""}>${esc(n)}</option>`).join("")}</select>
+		<h4 class="ph2">WHO TALKS</h4><select id="ngN" style="width:100%">${talkers.map(n=>`<option value="${esc(n)}" ${n===neg?"selected":""}>${esc(n)} — talk ${cs(n)[3]} ⭐${lvlOf(n)}</option>`).join("")}</select>
 		<h4 class="ph2" style="margin-top:10px">HOW</h4>${APPROACH.map(a=>`<label class="crw ${ap===a[0]?"on":""}"><input type="radio" name="ap" value="${a[0]}" ${ap===a[0]?"checked":""}><span><b>${a[1]}</b><br><span class="sk">aims for −${a[3]}%</span></span></label>`).join("")}</div>
 		<div><h4 class="ph2">CHANCE THEY AGREE</h4><div class="meter"><i style="width:${ch}%;background:${ch>60?"#5e9e4a":ch>35?"#d09a2a":"#c0281c"}"></i><span>${ch}%</span></div>
 		<p class="small" style="color:#4a3a2a">Negotiator's talk, your respect and your reputation in this part of the world decide it. Fail, and they will not sit down again for two weeks${ap==="threat"?" — and they will not forget the threat":""}.</p></div></div>
@@ -2305,6 +2332,319 @@ function moneyFloat(){
 }
 </script>
 <script>
+/* ================= GOLDEN GLOBE — v5: STREET LINES, PLANNING, EMPIRE, LAUNDERING, CRIME WALL, OPPORTUNITIES, CREW LEVELS, GOALS ================= */
+"use strict";
+/* ---------- crew levels: effective stats = base + level bonuses; veterans (level 3+) lead better ---------- */
+function cs(n){
+	const b=CREWSTATS[n]||[1,1,1,1,null], x=(G.xp||{})[n]; if(!x) return b;
+	const s=b.slice(0,4).map((v,i)=>v+(x.b[i]||0));
+	s[4]=b[4]&&x.lvl>=3?[b[4][0]+" · veteran +5%",b[4][1],b[4][2]+(b[4][2]?5:0)]:b[4];
+	return s;
+}
+function lvlOf(n){return ((G.xp||{})[n]||{lvl:1}).lvl;}
+const XP_ACT = {area:10,scout:10,meet:10,raid:25,burn:20,driveby:25,kidnap:30,kill:30,connect:20};
+function giveXp(m,ok){
+	G.xp=G.xp||{}; const A=ACTS[m.act], gain=Math.round((XP_ACT[m.act]||10)*(ok?1.5:.6));
+	m.team.forEach(n=>{if(!G.crew.includes(n))return;const x=G.xp[n]=G.xp[n]||{xp:0,lvl:1,b:[0,0,0,0]};x.xp+=gain;
+		while(x.xp>=x.lvl*60&&x.lvl<10){x.xp-=x.lvl*60;x.lvl++;const sk=(A&&A.sk?A.sk[0]:3),base=(CREWSTATS[n]||[1,1,1,1])[sk];if(x.b[sk]<3&&base+x.b[sk]<8)x.b[sk]++;
+			alert({ic:"⭐",cat:"ops",title:n.split(" ")[0]+" reached level "+x.lvl,lines:[`${["Combat","Stealth","Driving","Talk"][sk]} +1.${x.lvl===3&&CREWSTATS[n]&&CREWSTATS[n][4]?" Now a veteran: their leader buff is 5% stronger.":""}`]});}});
+}
+
+/* ---------- street lines: a crew on the corner of one of your trap houses ---------- */
+const LINE_PRODS = ["coke","heroin","meth","fent","crack"];
+function lineInfo(prod,pur,tier){const arr=CREW_LINES[prod],i=prod==="crack"?tier:pur*2+tier,a=arr[i];return {startup:a[0],out:a[1],net:a[2]};}
+function rentaRate(dist){const c=control(dist).filter(x=>x.f!=="bone17"),top=c[0];return top&&chain(top.f).includes("eme")?.2:0;}
+function linesIn(dist){return (G.lines||[]).filter(l=>l.dist===dist);}
+const _b17p=b17Power;
+b17Power=function(dist){return _b17p(dist)+linesIn(dist).length*.5;};
+function openLineModal(trapId){
+	const traps=(G.own||[]).filter(o=>o.k==="trap"&&(G.lines||[]).filter(l=>l.trap===o.id).length<2);
+	if(!traps.length){toast("You need your own trap house (max 2 lines each). Buy one in the Build tab.");return;}
+	let trap=trapId&&traps.find(t=>t.id===trapId)?trapId:traps[0].id, prod="meth", pur=0, tier=0, crew=[];
+	const m=$("#modal"), idle=()=>G.crew.filter(n=>crewStatus(n)==="idle"&&n!=="Luis Virelli");
+	const draw=()=>{const T=(G.own||[]).find(o=>o.id===trap),I=lineInfo(prod,pur,tier),rr=rentaRate(T.dist),need=tier?3:2,pay=clean()+G.dirty;
+		const net=Math.round(I.net*(1-rr));
+		m.innerHTML=`<div class="pop plan"><div class="art">${posterSVG("line"+trap)}<h3>💊 Open a street line</h3><span class="when">${esc(T.name)}</span></div>
+		<div class="body"><div><h4 class="ph2">TRAP HOUSE</h4><select id="lnT" style="width:100%">${traps.map(t=>`<option value="${t.id}" ${t.id===trap?"selected":""}>${esc(t.name)} (${esc(DISTRICTS.find(d=>d.id===t.dist).n)})</option>`).join("")}</select>
+		<h4 class="ph2" style="margin-top:8px">PRODUCT</h4><select id="lnP" style="width:100%">${LINE_PRODS.map(p=>`<option value="${p}" ${p===prod?"selected":""}>${esc(PRODUCTS.find(x=>x.id===p).n)}</option>`).join("")}</select>
+		${prod!=="crack"?`<h4 class="ph2" style="margin-top:8px">PURITY</h4><select id="lnQ" style="width:100%">${PURITY.map((q,i)=>`<option value="${i}" ${i===pur?"selected":""}>${q}</option>`).join("")}</select>`:""}
+		<h4 class="ph2" style="margin-top:8px">SIZE</h4>${["💊 Starter","💊💊 Solid"].map((t,i)=>`<label class="crw ${tier===i?"on":""}"><input type="radio" name="lt" value="${i}" ${tier===i?"checked":""}><span><b>${t}</b> — ${i?3:2} people</span></label>`).join("")}
+		<h4 class="ph2" style="margin-top:8px">WHO WORKS THE CORNER (${need})</h4>${idle().map(n=>`<label class="crw ${crew.includes(n)?"on":""}"><input type="checkbox" data-n="${esc(n)}" ${crew.includes(n)?"checked":""}><span><b>${esc(n)}</b> ⭐${lvlOf(n)}</span></label>`).join("")||"<p>Nobody is free.</p>"}</div>
+		<div><h4 class="ph2">THE NUMBERS</h4><table class="rk"><tr><td>Starting product</td><td>${money(I.startup)}</td></tr><tr><td>Moves a month</td><td>${prod==="fent"?num(I.out)+" pills":I.out+" kg"}</td></tr><tr><td>Net a month (after the crew's 45%)</td><td>${money(I.net)}</td></tr>
+		${rr?`<tr><td>Renta to La Eme (${rr*100}%) ${ii("The strongest gang here answers to La Eme. Every corner on Sureño turf pays.")}</td><td>−${money(I.net*rr)}</td></tr>`:""}<tr><td><b>You keep (dirty)</b></td><td><b class="good">${money(net)}</b></td></tr></table>
+		<p class="small" style="color:#4a3a2a">Paid daily into dirty cash. Adds heat in the district every day and 0.5⚡ of Bone 17 power. The crew stays on the corner until you close the line.</p></div></div>
+		<div class="foot"><button class="btn ghost" id="plCancel" style="color:#2a1c12;border-color:#6b4a26">Cancel</button><button class="btn" id="plGo" ${crew.length===need&&pay>=I.startup?"":"disabled"}>Open the line (${money(I.startup)})</button></div></div>`;
+		$("#lnT").onchange=e=>{trap=e.target.value;draw();}; $("#lnP").onchange=e=>{prod=e.target.value;pur=0;draw();};
+		const q=$("#lnQ"); if(q) q.onchange=e=>{pur=+e.target.value;draw();};
+		$$("#modal input[name=lt]").forEach(x=>x.onchange=()=>{tier=+x.value;crew=crew.slice(0,tier?3:2);draw();});
+		$$("#modal .crw input[data-n]").forEach(x=>x.onchange=()=>{const n=x.dataset.n;if(x.checked&&crew.length<need)crew.push(n);else crew=crew.filter(y=>y!==n);draw();});
+		$("#plCancel").onclick=()=>m.classList.remove("on");
+		$("#plGo").onclick=()=>{m.classList.remove("on");startLine(trap,prod,pur,tier,crew);};
+	};
+	m.classList.add("on"); draw();
+}
+function startLine(trap,prod,pur,tier,crew){
+	const T=(G.own||[]).find(o=>o.id===trap), I=lineInfo(prod,pur,tier); if(!T) return;
+	if(clean()+G.dirty<I.startup){toast("Not enough money.");return;}
+	let x=I.startup;const a=Math.min(x,G.dirty);G.dirty-=a;x-=a;payClean(x);
+	const r=rng(G.seed+"|line|"+trap+"|"+(G.lines||[]).length), ang=r()*6.283;
+	G.lines=G.lines||[]; G.lines.push({id:"l"+(G.lseq=(G.lseq||0)+1),trap,dist:T.dist,prod,pur,tier,crew:[...crew],day:Math.floor(G.t),earned:0,cx:T.x+Math.cos(ang)*18,cy:T.y+Math.sin(ang)*18});
+	crew.forEach(n=>G.crewState[n]={st:"on the corner",until:1e9});
+	hist(trap,`Opened a ${tier?"solid":"starter"} ${PRODUCTS.find(p=>p.id===prod).n.toLowerCase()} line.`);
+	alert({ic:"💊",cat:"ops",title:"Line open: "+T.name,lines:[`${crew.join(", ")} work the corner. Money comes in every day.`]});
+	celebrate("LINE OPEN"); renderAll();
+}
+function closeLine(id){const L=(G.lines||[]).find(l=>l.id===id);if(!L)return;L.crew.forEach(n=>G.crewState[n]={st:"idle",until:0});G.lines=G.lines.filter(l=>l.id!==id);hist(L.trap,"Line closed.");toast("Line closed — the crew is free.");renderAll();}
+function linesDaily(){
+	(G.lines||[]).forEach(l=>{const I=lineInfo(l.prod,l.pur,l.tier),rr=rentaRate(l.dist),hf=G.heat[l.dist]>70?.7:1,v=Math.round(I.net*(1-rr)*hf/30);
+		G.dirty+=v; l.earned+=v; G.mstat.lines=(G.mstat.lines||0)+v; G.heat[l.dist]=clamp(G.heat[l.dist]+.15*(l.tier+1),0,100);});
+}
+/* map: gold hustlers at the corner and a car doing money runs (safe house → trap → corner → safe house) */
+function animLines(){
+	if(!M.layers.lines||!M.layers.lines.isConnected){M.layers.lines=el("g",{id:"gLines"},M.layers.crews.parentNode);M.lineKey="";}
+	const g=M.layers.lines, key=(G.lines||[]).map(l=>l.id).join();
+	if(M.lineKey!==key){g.innerHTML="";M.lineNodes=[];M.lineKey=key;
+		(G.lines||[]).forEach(l=>{const T=(G.own||[]).find(o=>o.id===l.trap);if(!T)return;const S=(G.own||[]).find(o=>o.k==="safe"&&o.dist===l.dist)||HOME_SPOTS.find(h=>h.id==="house");
+			const dots=[];for(let i=0;i<l.crew.length*2;i++)dots.push(el("circle",{r:2,fill:"#e6c46c",stroke:"#2a1406","stroke-width":.6},g));
+			const car=el("use",{href:"#sCar",width:11,height:6.5,x:-5.5,y:-3.2,color:"#e6c46c"},g);
+			M.lineNodes.push({l,dots,car,path:[[S.x,S.y],[T.x,T.y],[l.cx,l.cy],[S.x,S.y]]});});}
+	g.style.display=G.ui.filt.teams?"":"none";
+	const t=G.t,sc=clamp(1.5/Math.sqrt(zoomK()),.6,1.5);
+	(M.lineNodes||[]).forEach(o=>{o.dots.forEach((c,i)=>{const a=i*2.4+t*6.283*(.8+i*.13),rr=(4+i%3*2.5)*sc;c.setAttribute("transform",`translate(${(o.l.cx+Math.cos(a)*rr).toFixed(1)},${(o.l.cy+Math.sin(a*1.3)*rr*.7).toFixed(1)}) scale(${sc.toFixed(2)})`);});
+		const p=along(o.path,(t*.7+o.l.day*.13)%1);o.car.setAttribute("transform",`translate(${p[0].toFixed(1)},${p[1].toFixed(1)}) rotate(${p[2].toFixed(0)}) scale(${sc.toFixed(2)})`);});
+}
+
+/* ---------- planning mode: pause + overlay with risk, free slots and your power per district ---------- */
+function togglePlan(){
+	G.ui.plan=!G.ui.plan;
+	if(G.ui.plan){pause();G.ui.fill="plan";}else if(G.ui.fill==="plan")G.ui.fill="art";
+	applyFill(); drawPlan(); renderLayers();
+}
+const _applyFill=applyFill;
+applyFill=function(){
+	_applyFill();
+	if(G.ui.fill!=="plan") return;
+	DISTRICTS.forEach(d=>{const r=planRisk(d),f=M.nodes.dist[d.id].f;f.style.fill=mix("#3e7a32","#a8261d",r/100);f.style.fillOpacity=.5;});
+};
+function planRisk(d){const top=control(d.id).filter(x=>x.f!=="bone17")[0];return clamp(Math.round(30+(top?top.p*4:0)+G.heat[d.id]*.35-b17Power(d.id)*4),5,95);}
+function drawPlan(){
+	if(!M.layers.plan||!M.layers.plan.isConnected) M.layers.plan=el("g",{id:"gPlan","pointer-events":"none"},M.svg);
+	const g=M.layers.plan; g.innerHTML=""; if(!G.ui.plan) return;
+	DISTRICTS.forEach(d=>{const c=GEO.dist[d.id],fr=["safe","trap","front"].reduce((s,k)=>s+freeSlots(d,k),0);
+		const t=el("text",{x:c.lx,y:c.ly+34,"text-anchor":"middle","font-size":15,"font-weight":"bold","font-family":"Courier New",fill:"#fff3cf",stroke:"#120c08","stroke-width":4,"paint-order":"stroke"},g);
+		t.textContent=`🏗${fr} · 🔥${Math.round(G.heat[d.id])} · ⚠${planRisk(d)}% · 🦴${b17Power(d.id).toFixed(1)}⚡`;});
+}
+
+/* ---------- laundering: each front cleans up to its monthly revenue, 10% fee ---------- */
+function launderCap(o){const S=SPECS.find(x=>x.id===o.spec);return S&&S.rev?S.rev:0;}
+function launderLeft(o){return Math.max(0,launderCap(o)-((G.laund||{})[o.id]||0));}
+function launder(id,amt){
+	const o=(G.own||[]).find(x=>x.id===id); amt=Math.min(Math.round(amt),launderLeft(o),G.dirty); if(!o||amt<=0) return;
+	G.laund=G.laund||{}; G.laund[id]=(G.laund[id]||0)+amt; G.dirty-=amt; G.bank+=Math.round(amt*.9); G.launderedTotal=(G.launderedTotal||0)+amt;
+	G.heatSelf+=amt/50000; hist(id,`Washed ${money(amt)} (fee ${money(amt*.1)}).`);
+	alert({ic:"🧼",cat:"money",title:`Washed ${money(amt)} through ${o.name.split(" — ")[0]}`,lines:[`${money(amt*.9)} landed clean in the bank.`]}); renderAll();
+}
+
+/* ---------- opportunities that come to you (timed) ---------- */
+const TIPPERS = ["Zancudo (18th Street)","Art","Emilio","Giulia at the courthouse","Dru at the club","a cousin of a cousin"];
+function oppsDaily(day){
+	G.opps=(G.opps||[]).filter(o=>o.exp>G.t);
+	const r=rng(G.seed+"|opp|"+day); if(r()>.16||G.opps.length>=4) return;
+	const kind=pick(r,["weak","weak","name",Object.values(G.stash).some(v=>v>0)?"buyer":"weak"]), who=pick(r,TIPPERS);
+	const near=["sla","watts","midc","ela","compton","ingle","ktown","dtla"];
+	let o=null;
+	if(kind==="weak"){const L=pick(r,W.locs.filter(L=>near.includes(L.dist)&&!locOut(L)&&L.kind!=="front"));if(L){G.known[L.id]=1;o={kind,loc:L.id,bonus:20,txt:`${who}: “${L.name} is understaffed tonight. Half the crew is at a funeral.”`};}}
+	else if(kind==="name"){const P=pick(r,W.people.filter(P=>near.includes(P.dist)&&!gone(P)&&P.rank!=="lt"));if(P){G.known[P.id]=1;o={kind,person:P.id,bonus:15,txt:`${who}: “${P.name} drives alone to his girlfriend's place on Thursdays.”`};}}
+	else {o={kind,mult:1.3,txt:`${who}: “A buyer from out of town wants everything in your stash — 30% over what a fence pays.”`};}
+	if(!o) return;
+	o.id="o"+day; o.exp=G.t+2+r()*2; G.opps.push(o);
+	alert({ic:"⏳",cat:"ops",title:"Opportunity — "+(kind==="weak"?"an easy target":kind==="name"?"a name and a habit":"a buyer"),lines:[o.txt,"It expires in about "+Math.round(o.exp-G.t)+" days (Missions › Offers)."]});
+}
+function takeOpp(id){
+	const o=(G.opps||[]).find(x=>x.id===id); if(!o) return;
+	if(o.kind==="weak"){const L=W.locs.find(x=>x.id===o.loc);openPlanner("raid",{type:"loc",dist:L.dist,f:L.fac,id:L.id},o.bonus);}
+	else if(o.kind==="name"){const P=W.people.find(x=>x.id===o.person);openPlanner("kidnap",{type:"person",dist:P.dist,f:P.fac,id:P.id},o.bonus);}
+	else sellToBuyer(id);
+}
+function sellToBuyer(id){
+	const o=(G.opps||[]).find(x=>x.id===id); if(!o) return; let v=0;
+	Object.entries(G.stash).forEach(([k,kg])=>{const P=PRODUCTS.find(p=>p.id===k);v+=kg*P.tiers[1][0]*.5*o.mult;});
+	if(!v){toast("The stash is empty.");return;}
+	G.stash={}; G.dirty+=Math.round(v); G.mstat.fence=(G.mstat.fence||0)+Math.round(v); G.opps=G.opps.filter(x=>x.id!==id);
+	alert({ic:"💵",cat:"money",title:"Sold to the buyer",lines:[`The whole stash went for ${money(v)} (dirty).`]}); celebrate("SOLD"); renderAll();
+}
+/* the planner takes an optional inside-tip bonus */
+const _openPlanner=openPlanner;
+openPlanner=function(act,tgt,bonus){_openPlanner(act,tgt);if(PLAN){PLAN.bonus=bonus||0;renderPlanner();}};
+const _riskOf=riskOf;
+riskOf=function(act,tgt,team,leader){const R=_riskOf(act,tgt,team,leader);if(PLAN&&PLAN.bonus&&PLAN.act===act){R.lines.push(["Inside tip",-PLAN.bonus]);R.risk=clamp(R.risk-PLAN.bonus,3,95);}return R;};
+
+/* ---------- goals: one main goal at a time, shown in the top bar ---------- */
+const GOALS = [
+	["Recruit 3 people into Bone 17",()=>[G.crew.length-1,3],{respect:1}],
+	["Scout a rival spot",()=>[W.locs.filter(L=>G.known[L.id]).length,1],{cred:1}],
+	["Raid a trap or safe house",()=>[G.reports.filter(r=>r.ok&&/Raid/.test(r.title)).length,1],{cred:2}],
+	["Buy your first safe house",()=>[(G.own||[]).filter(o=>o.k==="safe").length,1],{respect:1}],
+	["Buy a trap house",()=>[(G.own||[]).filter(o=>o.k==="trap").length,1],{respect:1}],
+	["Open your first street line",()=>[(G.lines||[]).length,1],{cred:2}],
+	["Reach 10% control of South Los Angeles",()=>[Math.round(control("sla").find(x=>x.f==="bone17").pct),10],{respect:2}],
+	["Buy a front business",()=>[(G.own||[]).filter(o=>o.k==="front").length,1],{image:3}],
+	["Launder $50,000",()=>[Math.round(G.launderedTotal||0),50000],{image:2}],
+	["Make connections on another continent",()=>[Object.values(G.cont||{}).filter(c=>c.open).length,1],{respect:3}],
+	["Found La Cattedrale: buy an HQ",()=>[(G.own||[]).filter(o=>o.k==="hq").length,1],{respect:5}],
+	["Open a second state",()=>[Object.keys(G.states||{}).length,1],{respect:5}]
+];
+function checkGoal(){
+	if(MAPWIN) return; G.goal=G.goal||0; const g=GOALS[G.goal]; if(!g) return;
+	const [v,need]=g[1]();
+	if(v>=need){Object.entries(g[2]).forEach(([k,n])=>G.rep[k]+=n);G.goal++;
+		alert({ic:"🎯",imp:1,cat:"story",title:"Goal complete: "+g[0],lines:["Reward: "+Object.entries(g[2]).map(([k,n])=>"+"+n+" "+k).join(", ")+".",GOALS[G.goal]?"Next: "+GOALS[G.goal][0]:"Every goal is done — the city is yours to take."]});
+		celebrate("GOAL COMPLETE");}
+}
+function renderGoal(){
+	let b=$("#goalchip"); if(!b){b=document.createElement("div");b.id="goalchip";$("#top").insertBefore(b,$("#timectl"));b.onclick=openGoals;}
+	const g=GOALS[G.goal||0]; if(!g){b.innerHTML="🎯 All goals done";return;}
+	const [v,need]=g[1](), p=clamp(v/need,0,1);
+	b.innerHTML=`<span>🎯 ${esc(g[0])}</span><div class="bar g"><i style="width:${(p*100).toFixed(0)}%"></i></div><small>${need>=1000?money(v)+" / "+money(need):Math.min(v,need)+" / "+need}</small>`;
+}
+function openGoals(){
+	const m=$("#modal"); m.classList.add("on");
+	m.innerHTML=`<div class="pop alpop" style="width:min(620px,100%)"><div class="head"><span class="ic">🎯</span><div><h3>The road up</h3></div></div><div class="lines">${GOALS.map((g,i)=>`<p>${i<(G.goal||0)?"✅":i===(G.goal||0)?"▶️":"▫️"} ${esc(g[0])}</p>`).join("")}</div><div class="foot"><span></span><button class="btn" id="alClose">Close</button></div></div>`;
+	$("#alClose").onclick=()=>m.classList.remove("on");
+}
+
+/* ---------- buying feels good: a stamp + a drop animation ---------- */
+function celebrate(word){
+	const s=document.createElement("div"); s.className="stamp"; s.textContent=word; document.body.appendChild(s); setTimeout(()=>s.remove(),1500);
+}
+
+/* ---------- map ⇄ management links ---------- */
+function showOnMap(dist,pv){
+	if(!MAPWIN&&mapOpen()){post(MAPREF,{gg:"focus",dist,pv});toast("Shown on the map screen.");return;}
+	if(!MAPWIN) showTab("map");
+	setLevel("city"); G.ui.dsub="ctl"; G.ui.pv=pv||{view:"dist",dist}; selectDistrict(dist,true); zoomTo(dist);
+}
+addEventListener("message",e=>{const d=e.data;if(MAPWIN&&d&&d.gg==="focus"&&G)showOnMap(d.dist,d.pv);});
+function manage(tab,sub){if(MAPWIN){post(window.opener,{gg:"cmd",c:"tab",a:[tab,sub]});toast("Opened on the management screen.");return;}if(sub)G.ui.sub[tab]=sub;showTab(tab);}
+
+/* ---------- district action bar ---------- */
+function actionBar(d){
+	const top=control(d.id).filter(x=>x.f!=="bone17"&&(locsOf(d.id,x.f).some(L=>!G.known[L.id])))[0];
+	const safe=SPECS.filter(S=>S.k==="safe"&&specFits(S,d)[0]).sort((a,b)=>specCost(a,d)-specCost(b,d))[0];
+	const myTrap=ownIn(d.id,"trap")[0];
+	return `<div class="abar">${top?`<button class="ab" data-ab="scout" data-f="${top.f}" data-tip="Scout ${esc(FAC[top.f].n)} turf here">🔍</button>`:""}${safe?`<button class="ab" data-ab="safe" data-s="${safe.id}" data-tip="Buy the cheapest safe house here (${money(specCost(safe,d))})">🏩</button>`:""}<button class="ab" data-ab="line" ${myTrap?`data-t="${myTrap.id}"`:""} data-tip="${myTrap?"Open a street line at your trap house":"Open a street line (needs your own trap house)"}">💊</button><button class="ab" data-ab="zoom" data-tip="Zoom in">📍</button><button class="ab" data-ab="manage" data-tip="Manage your buildings here on the management screen">⚙️</button></div>`;
+}
+function bindActionBar(d){
+	$$("#dpanel [data-ab]").forEach(b=>b.onclick=()=>{const a=b.dataset.ab;
+		if(a==="scout")openPlanner("area",{type:"area",dist:d.id,f:b.dataset.f});
+		else if(a==="safe")buyBuilding(b.dataset.s,d.id);
+		else if(a==="line")openLineModal(b.dataset.t);
+		else if(a==="zoom")zoomTo(d.id);
+		else manage("ops","Buildings");});
+}
+
+/* ---------- operations pages: empire table, production chain, street lines ---------- */
+function goodBad(v){return `<b class="${v>0?"good":v<0?"bad":""}">${v>0?"+":""}${money(v)}</b>`;}
+const _opsPage2=PAGES.ops;
+PAGES.ops=function(s){
+	const head=`<h2>Operations</h2><p class="lead">Everything Bone 17 and La Cattedrale own and run. Click 📍 to see it on the map.</p>`+subBar("ops");
+	if(s==="Buildings"){
+		const rows=(G.own||[]).map(o=>{const S=SPECS.find(x=>x.id===o.spec),d=DISTRICTS.find(x=>x.id===o.dist),m=specMonthly(S,d);return {o,S,d,inc:m.rev,cost:m.cost,net:m.rev-m.cost};});
+		const k=G.ui.sortKey||"net"; rows.sort((a,b)=>k==="name"?a.o.name.localeCompare(b.o.name):k==="dist"?a.d.n.localeCompare(b.d.n):b[k]-a[k]);
+		const tot=rows.reduce((s,r)=>s+r.net,0);
+		return head+`<div class="grid" style="margin-bottom:12px"><div class="card"><h3>🏛️ Your empire</h3><p>${rows.length} buildings · ${empirePower().toFixed(1)}⚡ · net a month ${goodBad(tot)}</p></div><div class="card"><h3>🍕 Family businesses</h3><p>Two Virelli pizzerias and the Florence house — not yours to run yet. ${ii("Turning the pizzerias into fronts comes through the story with Uncle Paolo.")}</p></div></div>`
+		+(rows.length?`<div class="tw"><table class="t sortable"><tr>${[["name","Building"],["dist","District"],["value","Value"],["inc","Income / mo"],["cost","Costs / mo"],["net","Net / mo"]].map(([kk,l])=>`<th data-sort="${kk}">${l}${k===kk?" ▾":""}</th>`).join("")}<th>Guards</th><th>⚡</th><th></th></tr>`
+		+rows.map(r=>`<tr><td>${r.o.ic} <a href="#" data-file="${r.o.id}">${esc(r.o.name)}</a></td><td>${esc(r.d.n)}</td><td>${money(r.o.cost)}</td><td>${r.inc?goodBad(r.inc):"—"}</td><td><b class="bad">−${money(r.cost)}</b></td><td>${goodBad(r.net)}</td><td>${esc(r.S.sec)}</td><td>${r.o.pw}</td><td><button class="lnk" data-map="${r.o.dist}">📍</button></td></tr>`).join("")+`</table></div>`:lockbox("You own nothing yet. Open a district on the map › Build."));
+	}
+	if(s==="Street Lines"){
+		const L=G.lines||[];
+		return head+(L.length?`<div class="tw"><table class="t"><tr><th>Line</th><th>District</th><th>Crew</th><th>Net / mo</th><th>Earned</th><th></th></tr>`+L.map(l=>{const I=lineInfo(l.prod,l.pur,l.tier),T=(G.own||[]).find(o=>o.id===l.trap);return `<tr><td>${l.tier?"💊💊":"💊"} ${esc(PRODUCTS.find(p=>p.id===l.prod).n)} ${l.prod!=="crack"?PURITY[l.pur]:""}<br><span class="small muted">${esc(T?T.name:"")}</span></td><td>${esc(DISTRICTS.find(d=>d.id===l.dist).n)}</td><td>${esc(l.crew.join(", "))}</td><td>${goodBad(Math.round(I.net*(1-rentaRate(l.dist))))}</td><td>${money(l.earned)}</td><td><button class="lnk" data-map="${l.dist}">📍</button> <button class="btn ghost" data-close="${l.id}">Close</button></td></tr>`;}).join("")+`</table></div>`:lockbox("No street lines yet. Buy a trap house, then 💊 Open a line (district action bar or the trap house file)."))
+		+`<p><button class="btn gold" id="newLine">💊 Open a street line</button></p>`;
+	}
+	if(s==="Production"){
+		const own=G.own||[], sum=(k,f)=>own.filter(o=>o.k===k).reduce((s,o)=>s+f(SPECS.find(x=>x.id===o.spec)),0);
+		const LABCAP={S:72,M:270,L:630}, WHCAP={S:500,M:2000,L:10000};
+		const resin=sum("farm",S=>S.yld||0), lab=sum("lab",S=>LABCAP[S.s]), wh=sum("wh",S=>WHCAP[S.s]), traps=own.filter(o=>o.k==="trap").length, lines=(G.lines||[]).length;
+		const street=(G.lines||[]).reduce((s,l)=>{const I=lineInfo(l.prod,l.pur,l.tier);return s+(l.prod==="fent"?I.out/120000:I.out);},0);
+		const steps=[["🌾","Farms","resin / month",resin,"kg"],["⚗️","Labs","can cook / month",lab,"kg"],["🏦","Warehouses","can store",wh,"kg"],["💣","Trap houses","lines possible",traps*2,""],["🛣️","Street lines","move / month",street,"kg"]];
+		const neck=steps.reduce((m,s,i)=>s[3]<steps[m][3]?i:m,0);
+		return head+`<div class="chain2">${steps.map((s,i)=>`<div class="cstep ${i===neck?"neck":""}"><div class="ci">${s[0]}</div><b>${s[1]}</b><div class="cv">${num(s[3])}${s[4]?" "+s[4]:""}</div><span class="small">${s[2]}</span>${i===neck?`<div class="small bad">◀ bottleneck</div>`:""}</div>${i<steps.length-1?`<div class="carr">➜</div>`:""}`).join("")}</div>
+		<p class="small muted">${resin?"":"No Queen's Night resin yet: labs need farms abroad (world map › connections › land). "}Street lines run on bought or raided product; their monthly kilos are shown here.${ii("Lab capacity: small 72 kg, medium 270 kg, large 630 kg a month (LAB OUTPUT doc). Warehouse storage is our proposal: 500 / 2,000 / 10,000 kg.")}</p>`;
+	}
+	return _opsPage2(s);
+};
+const _opsBind=PAGE_BIND.ops;
+PAGE_BIND.ops=function(s){
+	if(_opsBind)_opsBind(s);
+	$$("#v-ops [data-sort]").forEach(th=>th.onclick=()=>{G.ui.sortKey=th.dataset.sort;renderPage("ops");});
+	$$("#v-ops [data-file]").forEach(a=>a.onclick=e=>{e.preventDefault();openLocation(a.dataset.file);});
+	$$("#v-ops [data-map]").forEach(b=>b.onclick=()=>showOnMap(b.dataset.map));
+	$$("#v-ops [data-close]").forEach(b=>b.onclick=()=>closeLine(b.dataset.close));
+	const n=$("#newLine"); if(n) n.onclick=()=>openLineModal();
+};
+/* finances: laundering per front */
+const _finPage=PAGES.fin;
+PAGES.fin=function(s){
+	if(s!=="Laundering") return _finPage(s);
+	const fr=(G.own||[]).filter(o=>launderCap(o)>0);
+	return `<h2>Finances</h2><p class="lead">Each front washes up to its monthly revenue. The fee is 10%; big washes raise your heat.</p>`+subBar("fin")+
+	`<div class="card" style="margin-bottom:10px"><h3>🧼 Dirty cash: ${money(G.dirty)}</h3><p>Washed so far: ${money(G.launderedTotal||0)}</p></div>`+
+	(fr.length?fr.map(o=>{const left=launderLeft(o),mx=Math.min(left,G.dirty);return `<div class="card lw"><h3>${o.ic} ${esc(o.name)}</h3><p class="small">Left this month: <b>${money(left)}</b> of ${money(launderCap(o))}</p>
+	<input type="range" min="0" max="${Math.max(0,Math.floor(mx))}" step="500" value="${Math.floor(mx)}" data-lw="${o.id}" ${mx<=0?"disabled":""}> <span data-lwv="${o.id}">${money(mx)} → ${money(mx*.9)} clean · heat +${(mx/50000).toFixed(1)}</span>
+	<button class="btn gold" data-lgo="${o.id}" ${mx<=0?"disabled":""}>Wash it</button></div>`;}).join(""):lockbox("No front yet. Buy a front business (map › district › Build) to wash money."));
+};
+const _finBind=PAGE_BIND.fin;
+PAGE_BIND.fin=function(s){if(_finBind)_finBind(s);
+	$$("[data-lw]").forEach(r=>r.oninput=()=>{const v=+r.value;$(`[data-lwv="${r.dataset.lw}"]`).textContent=`${money(v)} → ${money(v*.9)} clean · heat +${(v/50000).toFixed(1)}`;});
+	$$("[data-lgo]").forEach(b=>b.onclick=()=>launder(b.dataset.lgo,+$(`[data-lw="${b.dataset.lgo}"]`).value));};
+
+/* ---------- missions: offers (opportunities) and the crime wall ---------- */
+const _misPage=PAGES.missions;
+PAGES.missions=function(s){
+	if(s==="Offers"){
+		const ops=(G.opps||[]).filter(o=>o.exp>G.t);
+		return `<h2>Missions</h2><p class="lead">Opportunities come to you and do not wait. Take them before the clock runs out.</p>`+subBar("missions")+
+		(ops.length?`<div class="grid">${ops.map(o=>`<div class="card opp"><h3>⏳ ${o.kind==="weak"?"An easy target":o.kind==="name"?"A name and a habit":"A buyer"}</h3><p>${esc(o.txt)}</p><p class="small">Expires in <b class="bad">${(o.exp-G.t).toFixed(1)} days</b>${o.bonus?` · inside tip: <b class="good">−${o.bonus}% risk</b>`:""}</p><p><button class="btn gold" data-opp="${o.id}">${o.kind==="buyer"?"Sell the stash":"Plan it"}</button>${o.loc||o.person?` <button class="lnk" data-map="${(W.locs.find(x=>x.id===o.loc)||W.people.find(x=>x.id===o.person)).dist}">📍</button>`:""}</p></div>`).join("")}</div>`:lockbox("No opportunity right now. Word on the street comes every few days."))+
+		(G.paths.length?`<h3 style="margin-top:14px">🟦 Story paths</h3><div class="grid">${G.paths.map(p=>`<div class="card"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div>`).join("")}</div>`:"");
+	}
+	if(s==="Intel") return `<h2>Missions</h2><p class="lead">The crime wall: everything you know, pinned and connected. Click a card to plan.</p>`+subBar("missions")+`<div class="board">${wallSVG()}</div>`+_misPage(s).split(subBar("missions"))[1];
+	return _misPage(s);
+};
+const _misBind=PAGE_BIND.missions;
+PAGE_BIND.missions=function(s){if(_misBind)_misBind(s);
+	$$("[data-opp]").forEach(b=>b.onclick=()=>takeOpp(b.dataset.opp));
+	$$("#v-missions [data-map]").forEach(b=>b.onclick=()=>showOnMap(b.dataset.map));
+	$$("#v-missions [data-wl]").forEach(g=>g.onclick=()=>{const L=W.locs.find(x=>x.id===g.dataset.wl);openLocation(L.id);});
+	$$("#v-missions [data-wp]").forEach(g=>g.onclick=()=>{const P=W.people.find(x=>x.id===g.dataset.wp);showOnMap(P.dist,{view:"person",dist:P.dist,f:P.fac,id:P.id});});};
+function wallSVG(){
+	const gangs=[...new Set(W.locs.filter(L=>G.known[L.id]).map(L=>L.dist+"|"+L.fac).concat(W.people.filter(P=>G.known[P.id]).map(P=>P.dist+"|"+P.fac)))];
+	if(!gangs.length) return `<svg viewBox="0 0 1000 160" width="100%"><rect width="1000" height="160" fill="#24180f"/><text x="500" y="85" text-anchor="middle" font-family="Courier New" font-size="18" fill="#c9a24a">Nothing pinned yet. Scout a district to fill the wall.</text></svg>`;
+	const team=G.crew.filter(n=>crewStatus(n)==="idle").sort((a,b)=>cs(b)[0]-cs(a)[0]).slice(0,4);
+	const colW=240, H=Math.max(...gangs.map(k=>{const [d,f]=k.split("|");return 70+(locsOf(d,f).filter(L=>G.known[L.id]).length+(W.peopleBy[k]||[]).filter(P=>G.known[P.id]).length)*58;}))+40, Wd=Math.max(1000,gangs.length*colW+40);
+	let s=`<svg viewBox="0 0 ${Wd} ${H}" width="100%" style="min-width:${Math.min(Wd,1400)}px"><defs><pattern id="cork2" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#3a2a1a"/></pattern></defs><rect width="${Wd}" height="${H}" fill="#24180f"/><rect width="${Wd}" height="${H}" fill="url(#cork2)"/>`;
+	gangs.forEach((k,i)=>{const [d,f]=k.split("|"),x=30+i*colW,D=DISTRICTS.find(z=>z.id===d);
+		const items=locsOf(d,f).filter(L=>G.known[L.id]).map(L=>({L})).concat((W.peopleBy[k]||[]).filter(P=>G.known[P.id]).map(P=>({P})));
+		let threads="",cards="";
+		items.forEach((it,j)=>{const y=90+j*58,rot=((frac("w",k,j)-.5)*4).toFixed(1);
+			threads+=`<path d="M${x+105} 52 Q ${x+70+frac("t",k,j)*60} ${(52+y)/2+20} ${x+105} ${y}" fill="none" stroke="#c0281c" stroke-width="1.4"/>`;
+			if(it.L){const L=it.L,R=riskOf("raid",{type:"loc",dist:d,f,id:L.id},team,team[0]).risk,lt=LOOT[L.kind];
+				cards+=`<g data-wl="${L.id}" style="cursor:pointer" transform="translate(${x},${y}) rotate(${rot})"><rect width="210" height="48" fill="${locOut(L)?"#bfb49a":"#e9dcbb"}" stroke="#6b4a26"/><text x="8" y="17" font-family="Courier New" font-size="11.5" fill="#2a1c12">${BICON[L.kind]} ${esc(L.name.slice(0,26))}</text><text x="8" y="36" font-family="Courier New" font-size="11" fill="${R<40?"#2f6a26":R<60?"#8a5a10":"#8e1f1a"}">raid ${R}% · ${money(lt[0]*(1+L.lvl*.15)).replace(",000","k")}+${locOut(L)?" · OUT":""}</text><circle cx="105" cy="0" r="4" fill="#b5281f"/></g>`;}
+			else{const P=it.P;cards+=`<g data-wp="${P.id}" style="cursor:pointer" transform="translate(${x},${y}) rotate(${rot})"><rect width="210" height="48" fill="${gone(P)?"#bfb49a":"#efe2c2"}" stroke="#6b4a26"/><text x="8" y="17" font-family="Courier New" font-size="11.5" fill="#2a1c12">${RANK[P.rank].ic} ${esc(P.name.slice(0,26))}</text><text x="8" y="36" font-family="Courier New" font-size="11" fill="#6b2a1e">${RANK[P.rank].n}${gone(P)?" · "+G.ppl[P.id]:""}</text><circle cx="105" cy="0" r="4" fill="#b5281f"/></g>`;}});
+		s+=threads+`<g transform="translate(${x},14)"><rect width="210" height="40" fill="#1b130e" stroke="${FAC[f].c}" stroke-width="2"/><text x="105" y="18" text-anchor="middle" font-family="Impact,sans-serif" font-size="13" letter-spacing="1" fill="#e6c46c">${esc(FAC[f].em+" "+FAC[f].n.toUpperCase())}</text><text x="105" y="33" text-anchor="middle" font-family="Courier New" font-size="10.5" fill="#c4b28c">${esc(D.n)}</text></g>`+cards;});
+	return s+`</svg>`;
+}
+
+/* ---------- hooks into the daily tick, the top bar and the map ---------- */
+function dailyV3(day){
+	linesDaily(); oppsDaily(day);
+	if(dateOf(day).d===1) G.laund={};
+}
+const _animate=animate;
+animate=function(){_animate();animLines();if(G.ui.plan&&M.layers.plan&&!M.layers.plan.childNodes.length)drawPlan();};
+const _renderTop=renderTop;
+renderTop=function(){_renderTop();if(G){checkGoal();renderGoal();}};
+</script>
+<script>
 /* ================= GOLDEN GLOBE — TWO SCREENS (owner 2026-11-30) =================
    The main window runs the game (clock, saves, story) and is the management screen.
    "⧉ Map window" opens this same file with #map in a second window; that window only shows the map.
@@ -2336,7 +2676,7 @@ const CMDS = {
 	play(){play();}, pause(){pause();}, speed(n){G.speed=n;play();},
 	mission(act,tgt,team,leader,risk){startMission(act,tgt,team,leader,risk);},
 	drop(id){dropAlert(id);},
-	buy(s,d){buyBuilding(s,d);}, unlock(s){unlockState(s);}, connect(c,t){startConnect(c,t);}, neg(o,n,a){negotiate(o,n,a);}, order(o,k,v){orderShipment(o,k,v);}
+	buy(s,d){buyBuilding(s,d);}, line(t,p,q,r,c){startLine(t,p,q,r,c);}, close(id){closeLine(id);}, wash(id,a){launder(id,a);}, sell(id){sellToBuyer(id);}, tab(t,s){if(s)G.ui.sub[t]=s;showTab(t);}, unlock(s){unlockState(s);}, connect(c,t){startConnect(c,t);}, neg(o,n,a){negotiate(o,n,a);}, order(o,k,v){orderShipment(o,k,v);}
 };
 addEventListener("message",e=>{
 	const d=e.data; if(!d||!d.gg) return;
@@ -2371,7 +2711,11 @@ if(MAPWIN){
 	startMission=function(act,tgt,team,leader,risk){send("mission",act,tgt,team,leader,risk);toast("Team sent — "+ACTS[act].n.toLowerCase()+".");};
 	dropAlert=function(id){send("drop",id);G.alerts=G.alerts.filter(a=>a.id!==id);renderAlerts();};
 	save=function(){};
-	buyBuilding=function(s,d){send("buy",s,d);toast("Buying…");};
+	buyBuilding=function(s,d){send("buy",s,d);celebrate("ACQUIRED");};
+	startLine=function(t,p,q,r,c){send("line",t,p,q,r,c);celebrate("LINE OPEN");};
+	closeLine=function(id){send("close",id);};
+	launder=function(id,a){send("wash",id,a);};
+	sellToBuyer=function(id){send("sell",id);celebrate("SOLD");};
 	unlockState=function(s){send("unlock",s);};
 	startConnect=function(c,t){send("connect",c,t);toast("Team sent abroad.");};
 	negotiate=function(o,n,a){send("neg",o,n,a);toast("At the table…");};
