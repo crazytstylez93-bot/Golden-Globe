@@ -19,12 +19,27 @@ Never silently delete a decided rule; supersede it with a dated line. Tags: [DEC
 
 ## 1. STATUS (rewrite every session)
 
-*30 November 2026, session 1.*
-- Read all 89 source Word files (7 folders).
-- Wrote `docs/DESIGN.md` v0.1, `CLAUDE.md` and this file, and saved the map style reference.
-- **No game code yet.**
-- **Next:** the owner reviews DESIGN.md and answers the open questions; then build phase 1 (the HTML frame, time controls, the LA map with 24 districts, the starting state).
+*30 November 2026, session 1 (end).*
+**Version 1 is built: `GOLDEN_GLOBE.html`** (repo root, about 130 KB, one file, works offline from `file://`).
 
+What it has:
+- Godfather theme with the top bar (dirty and clean cash, empire, heat, date) and all 10 tabs with their sub-tabs.
+- Time controls bottom left (▶, ×1, ×2, ×4, ×8; 2 s per day at ×1, adjustable in Menu); the Log bottom right (filters, does not pause).
+- The opening story pop-up (Capone-style poster art, A/B/C/D choices, pauses the game).
+- The LA map: 24 hand-drawn districts after the owner's style map, highways with shields, sea, pier, compass; zoom, pan and pinch; overlays (Districts, Control, Heat, Wealth, Bone 17); layers (Spots, Crews, Transport, Highways); a legend.
+- The district panel: Overview, Powers, Build (suitability, slots, costs; building itself opens in v2) and Missions (v3).
+- Rival spots placed by the game (red shapes, owner colour as the outline); hustler dots on the corners and cars running safe → trap → corner when zoomed in.
+- Rival shipments in blue: ship → port → box trucks; mother ship → speedboats → marina → vans; plane → LAX → vans. The number of vehicles is calculated from the load and the capacity.
+- The Logistics Transport Planner; the Finances bribe catalogue (police, federal, judges, prosecution, military, docks, airport, border, politics), all locked with unlock conditions.
+- The Underworld connections board with red threads from gang to patron.
+- Monthly wage and costs; daily street talk, law sweeps and shipment notes; autosave every week, plus export and import.
+
+Tested in headless Chromium (desktop and Pixel 7): no page errors, no sideways scrolling on the phone.
+
+**Next (v2):**
+- recruiting a Bone 17 crew;
+- the first street lines, safe and trap houses built from the map;
+- dirty money and our own crew dots and cars (gold).
 ---
 
 ## 2. WHAT THE OWNER LOVES (add to it, never remove)
@@ -55,13 +70,24 @@ Never silently delete a decided rule; supersede it with a dated line. Tags: [DEC
 - 2026-11-30: **Every building kind is buildable on the map.** Drill-down World → Country/State → City → Region shows where plantations, labs, warehouses etc. fit (for example Brazil → Manaus → Amazon outskirts). The same applies to the USA. [DECIDED]
 - 2026-11-30: Maps built by us as embedded SVG (public-domain outlines plus hand-drawn districts); AI images only for decoration. [PROPOSED, the owner agreed with the direction]
 - 2026-11-30: Owner: "defaults are okay". DECIDED: file `GOLDEN_GLOBE.html`; second pizzeria on Florence Ave east of Vermont; the pizzerias are the family's business (no profit to Luis at the start; making them fronts is an early story mission); start date 1 November 2025; about 2 s per day at x1; patrons Armenian Power + Vineland -> Bratva, Bloods/Crips/GD/Vice Lords/Latin Kings/King Kobras independent; data conflicts fixed as in DESIGN 17; no explicit sexual content, minors never in crime; Queen's Night unlocked by story; logistics placeholders OK. [DECIDED]
+- 2026-11-30: The tab layout is approved (10 main tabs with sub-tabs, DESIGN 15); the game opens on the Map, zoomed on South LA, with the opening story pop-up for a new game. [DECIDED]
+- 2026-11-30: Map colour code: **yellow** farms, **gold** labs, **blue** transport lines, **red** for most buildings. A gold ring marks our own buildings; the outline colour shows the owner. [DECIDED]
+- 2026-11-30: Moving things on the map:
+  - transport lines with the vehicle travelling along them as time progresses;
+  - location dots placed by the game per district;
+  - zoomed into a district: hustler dots on the corners and cars running between safe houses, trap houses and crews;
+  - ship or plane drops, then speedboats, trucks or vans take over to the warehouses and safe houses.
+  [DECIDED]
+- 2026-11-30: Transport is chosen in Logistics, and every capacity is calculated (a crew on a bike cannot move a plane's load). Small vehicles were added: runner on a bike (2 kg), moped (5 kg), stock car (10 kg). [DECIDED]
+- 2026-11-30: Bribes cover police, judges, prosecution, military and dock employees, and all of them become available through unlock conditions. Federal agents, airport, border and political contacts were added as well. [DECIDED]
+- 2026-11-30: An Italian mob style for the art (the owner's references: the Al Capone poster with red sky, black skyline and gold silhouettes; the crime-board wall with red strings), drawn as our own SVG. [DECIDED]
 - 2026-11-30: Hand-made detail for LA, California, the 21 US hub cities and the origin countries; template-generated regions elsewhere. [PROPOSED]
 
 ---
 
 ## 4. OPEN QUESTIONS (my default in brackets)
 
-1. Main tabs and sub-tabs of the HTML [proposed to the owner 2026-11-30; waiting for OK].
+1. Version 1 review: what to change before v2 [—].
 
 (Questions 1-10 of session 1 were answered "defaults OK" on 2026-11-30; see the DECISIONS LOG.)
 
@@ -127,4 +153,6 @@ Reading tip: convert with `pandoc -t gfm --wrap=none` into the scratchpad and gr
   - The owner clarified the start state, factions, time controls, map wishes and building drill-down.
   - Re-verified the Queen's Night chain, the gang → syndicate links (partial in the files) and the LA district coverage (16 of 24 districts have gang data).
   - Wrote DESIGN.md v0.1, CLAUDE.md and HANDOVER.md, and saved the map style reference.
-  - Nothing committed yet (waiting for the owner's OK).
+  - Committed and pushed the docs (repo setting asks for it).
+  - The owner approved the defaults and the tab layout; added colour rules, moving transport, bribe categories and the mob art style.
+  - Built version 1 of GOLDEN_GLOBE.html and tested it on desktop and phone.

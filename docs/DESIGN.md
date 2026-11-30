@@ -261,6 +261,7 @@ Gaps, my proposal:
 
 | Vehicle | Size | Capacity | Needs | Speed | Base interception risk |
 |---|---|---|---|---|---|
+| Runner on a bike / moped / stock car | XS | 2 / 5 / 10 kg | — | street | very low per run |
 | Car with hidden compartment | S | 20 kg | — | road | low per run, many runs |
 | Box truck | M | 500 kg | warehouse | road | medium |
 | Semi (front-branded: wine, cold chain, liquor, linen) | L | 5,000 kg | warehouse + front brand | road | low with cover, high without |
@@ -337,7 +338,26 @@ Choose a target → choose a team → it travels on the map → the mission auto
 
 ---
 
-## 15. Screens  [PROPOSED]
+## 15. Screens  [DECIDED 2026-11-30 — built in v1]
+
+The game opens on the **Map**, zoomed on South LA. A new game opens with the opening story pop-up.
+Main tabs → sub-tabs:
+- **Map** (district panel: Overview · Powers · Build · Missions)
+- **Operations:** Buildings · Street Lines · Production · Stash & Inventory · Security
+- **Missions:** Offers · Active · Intel · Reports · Prisoners
+- **Logistics:** Fleet · Transport Planner · Routes · Shipments · Contractors
+- **Family & Crew:** Organigram · Crew · Family · Contacts
+- **Underworld:** Rankings · Connections Board · Gangs · Syndicates · Biker Clubs · Diplomacy · Reputation
+- **Finances:** Monthly Overview · Dirty Cash · Laundering · Real Estate & Investments · Bribes & Law
+- **Dossier:** Story Paths · Journal · The Ledger · Blood Rules
+- **Codex:** Products · Buildings · Vehicles · Factions · People · How to Play
+- **Menu:** save, export and import, settings, new game
+
+**Map colour code [DECIDED]:** yellow farms, gold labs, blue transport, red for most buildings; a gold ring marks our own buildings.
+
+**Bribe categories [DECIDED]:** Police, Federal, Judges, Prosecution, Military, Ports & docks, Airport, Border, Politics. Each contact has an unlock condition (data in `BRIBES` in the HTML).
+
+Older screen notes:
 
 - **Top bar:** crest, dirty and clean cash, the empire tier, heat, and the date (right).
 - **Bottom left:** time controls. **Bottom right:** the Log feed (reports) with filters.
