@@ -1457,7 +1457,7 @@ function dayTick(day){
 	/* shipments seen */
 	const s=shipmentFor(day);
 	if(s){const nv=s.P.next==="box"?"box trucks":"vans";alert({ic:s.P.id==="plane"?"✈️":"🚢",cat:"ship",title:"Shipment dropped — "+FAC[s.P.syn].n,lines:[`Street talk: a ${s.P.label} — about ${num(s.kg)} kg.`,`${s.nBoat?s.nBoat+" speedboats bring it ashore, then ":""}${s.nNext} ${nv} carry it to ${[...new Set(s.legs.filter(l=>l.to).map(l=>FAC[l.to.fac].n))].join(", ")}.`]});}
-	dailyV2(day); dailyV3(day);
+	dailyV2(day); dailyV3(day); dailyV4(day);
 	if(day%7===6) save(true);
 	if(G.ui.fill==="heat") applyFill();
 }
@@ -2022,7 +2022,7 @@ function buyBuilding(specId,dist){
 function payClean(n){const a=Math.min(n,G.cash);G.cash-=a;n-=a;G.bank-=n;}
 /* monthly upkeep of owned buildings (called on the 1st) */
 function monthlyBuildings(){
-	let rev=0,cost=0; (G.own||[]).forEach(o=>{const S=SPECS.find(x=>x.id===o.spec),d=DISTRICTS.find(x=>x.id===o.dist),m=specMonthly(S,d);rev+=m.rev;cost+=m.cost;});
+	let rev=0,cost=0; (G.own||[]).forEach(o=>{const S=SPECS.find(x=>x.id===o.spec),d=findPlace(o.dist),m=specMonthly(S,d);rev+=m.rev;cost+=m.cost;});
 	G.cash+=rev; let c=cost; const a=Math.min(c,clean()); payClean(a); c-=a; if(c>0) G.dirty-=c;
 	return [rev,cost];
 }
@@ -2053,7 +2053,7 @@ function buildTab(d){
 	};
 	const mine=ownIn(d.id);
 	return `<div class="bsum">🦴 Bone 17 here: <b>${mine.filter(o=>o.grp==="b17").length}</b> buildings · <b>${b17Power(d.id).toFixed(1)}⚡</b> &nbsp; ⛪ La Cattedrale: <b>${mine.filter(o=>o.grp==="catt").length}</b> · <b>${mine.filter(o=>o.grp==="catt").reduce((s,o)=>s+o.pw,0)}⚡</b>${ii("Bone 17 buildings count in the district's control %. Clean money is used first; dirty money raises heat.")}</div>`
-		+sec("b17","🦴 BONE 17 — street",["safe","trap","front"])+sec("catt","⛪ LA CATTEDRALE — cartel",["hq","wh","lab","farm"]);
+		+(d.cont?"":sec("b17","🦴 BONE 17 — street",["safe","trap","front"]))+sec("catt","⛪ LA CATTEDRALE — cartel",["hq","wh","lab","farm"]);
 }
 function openDesc(specId){
 	const S=SPECS.find(x=>x.id===specId), tx=btext(S.tx||S.n)||{}, m=$("#modal");
@@ -2081,7 +2081,7 @@ function openLocation(id){
 		right=`<h5>📦 Inventory</h5><table>${I.stash?stashRows()+row("Cash on hand",money(G.cash))+row("Dirty cash",money(G.dirty)):row("Product","none")+row("Cash","the register only")}</table>
 		<h5>🚗 Vehicles</h5><table>${I.veh.map(v=>row(v[0]+" "+esc(v[1]),esc(v[2])+" — "+esc(v[3]))).join("")}</table>
 		<h5>👥 People</h5><ul>${I.people.map(p=>`<li>${esc(p)}</li>`).join("")}</ul><h5>📜 History</h5><ul>${histHtml(I.hist.concat(G.hist[id]||[]))}</ul>`;}
-	else if(O){const S=SPECS.find(x=>x.id===O.spec),d=DISTRICTS.find(x=>x.id===O.dist),mm=specMonthly(S,d);title=O.name;ic=O.ic;
+	else if(O){const S=SPECS.find(x=>x.id===O.spec),d=findPlace(O.dist),mm=specMonthly(S,d);title=O.name;ic=O.ic;
 		if(O.k==="trap") foot=`<button class="btn gold" id="lfLine">💊 Open a street line here</button>`;
 		foot+=` <button class="btn ghost" id="lfMap" style="color:#2a1c12;border-color:#6b4a26">📍 Show on map</button>`;
 		left=`<table>${row("Type",BICON[O.k]+" "+BKIND[O.k].n+(S.s?" ("+S.s+")":""))}${row("Business",esc(S.n))}${row("District",esc(d.n))}${row("Address",esc(O.addr))}${row("Owner",O.grp==="b17"?"🦴 Bone 17":"⛪ La Cattedrale")}${row("Bought",fmtDate(O.day))}${row("Value",money(O.cost))}${row("Security",esc(S.sec))}${row("Monthly",(mm.rev?"+"+money(mm.rev)+" / ":"")+"−"+money(mm.cost))}${row("Power",O.pw+"⚡")}</table><p><button class="lnk" data-desc="${S.id}">📜 Read the description</button></p>`;
@@ -2365,7 +2365,7 @@ function openLineModal(trapId){
 	const draw=()=>{const T=(G.own||[]).find(o=>o.id===trap),I=lineInfo(prod,pur,tier),rr=rentaRate(T.dist),need=tier?3:2,pay=clean()+G.dirty;
 		const net=Math.round(I.net*(1-rr));
 		m.innerHTML=`<div class="pop plan"><div class="art">${posterSVG("line"+trap)}<h3>💊 Open a street line</h3><span class="when">${esc(T.name)}</span></div>
-		<div class="body"><div><h4 class="ph2">TRAP HOUSE</h4><select id="lnT" style="width:100%">${traps.map(t=>`<option value="${t.id}" ${t.id===trap?"selected":""}>${esc(t.name)} (${esc(DISTRICTS.find(d=>d.id===t.dist).n)})</option>`).join("")}</select>
+		<div class="body"><div><h4 class="ph2">TRAP HOUSE</h4><select id="lnT" style="width:100%">${traps.map(t=>`<option value="${t.id}" ${t.id===trap?"selected":""}>${esc(t.name)} (${esc(findPlace(t.dist).n)})</option>`).join("")}</select>
 		<h4 class="ph2" style="margin-top:8px">PRODUCT</h4><select id="lnP" style="width:100%">${LINE_PRODS.map(p=>`<option value="${p}" ${p===prod?"selected":""}>${esc(PRODUCTS.find(x=>x.id===p).n)}</option>`).join("")}</select>
 		${prod!=="crack"?`<h4 class="ph2" style="margin-top:8px">PURITY</h4><select id="lnQ" style="width:100%">${PURITY.map((q,i)=>`<option value="${i}" ${i===pur?"selected":""}>${q}</option>`).join("")}</select>`:""}
 		<h4 class="ph2" style="margin-top:8px">SIZE</h4>${["💊 Starter","💊💊 Solid"].map((t,i)=>`<label class="crw ${tier===i?"on":""}"><input type="radio" name="lt" value="${i}" ${tier===i?"checked":""}><span><b>${t}</b> — ${i?3:2} people</span></label>`).join("")}
@@ -2515,6 +2515,7 @@ function openGoals(){
 
 /* ---------- buying feels good: a stamp + a drop animation ---------- */
 function celebrate(word){
+	document.querySelectorAll(".stamp").forEach(x=>x.style.display="none");
 	const s=document.createElement("div"); s.className="stamp"; s.textContent=word; document.body.appendChild(s); setTimeout(()=>s.remove(),1500);
 }
 
@@ -2524,7 +2525,7 @@ function showOnMap(dist,pv){
 	if(!MAPWIN) showTab("map");
 	setLevel("city"); G.ui.dsub="ctl"; G.ui.pv=pv||{view:"dist",dist}; selectDistrict(dist,true); zoomTo(dist);
 }
-addEventListener("message",e=>{const d=e.data;if(MAPWIN&&d&&d.gg==="focus"&&G)showOnMap(d.dist,d.pv);});
+addEventListener("message",e=>{const d=e.data;if(typeof MAPWIN!=="undefined"&&MAPWIN&&d&&d.gg==="focus"&&G)showOnMap(d.dist,d.pv);});
 function manage(tab,sub){if(MAPWIN){post(window.opener,{gg:"cmd",c:"tab",a:[tab,sub]});toast("Opened on the management screen.");return;}if(sub)G.ui.sub[tab]=sub;showTab(tab);}
 
 /* ---------- district action bar ---------- */
@@ -2549,7 +2550,7 @@ const _opsPage2=PAGES.ops;
 PAGES.ops=function(s){
 	const head=`<h2>Operations</h2><p class="lead">Everything Bone 17 and La Cattedrale own and run. Click 📍 to see it on the map.</p>`+subBar("ops");
 	if(s==="Buildings"){
-		const rows=(G.own||[]).map(o=>{const S=SPECS.find(x=>x.id===o.spec),d=DISTRICTS.find(x=>x.id===o.dist),m=specMonthly(S,d);return {o,S,d,inc:m.rev,cost:m.cost,net:m.rev-m.cost};});
+		const rows=(G.own||[]).map(o=>{const S=SPECS.find(x=>x.id===o.spec),d=findPlace(o.dist),m=specMonthly(S,d);return {o,S,d,inc:m.rev,cost:m.cost,net:m.rev-m.cost};});
 		const k=G.ui.sortKey||"net"; rows.sort((a,b)=>k==="name"?a.o.name.localeCompare(b.o.name):k==="dist"?a.d.n.localeCompare(b.d.n):b[k]-a[k]);
 		const tot=rows.reduce((s,r)=>s+r.net,0);
 		return head+`<div class="grid" style="margin-bottom:12px"><div class="card"><h3>🏛️ Your empire</h3><p>${rows.length} buildings · ${empirePower().toFixed(1)}⚡ · net a month ${goodBad(tot)}</p></div><div class="card"><h3>🍕 Family businesses</h3><p>Two Virelli pizzerias and the Florence house — not yours to run yet. ${ii("Turning the pizzerias into fronts comes through the story with Uncle Paolo.")}</p></div></div>`
@@ -2645,6 +2646,284 @@ const _renderTop=renderTop;
 renderTop=function(){_renderTop();if(G){checkGoal();renderGoal();}};
 </script>
 <script>
+/* ================= GOLDEN GLOBE — v6: REGION MAPS ABROAD, PRODUCTION, SELLING, BALANCE ================= */
+"use strict";
+/* world map projection (fitted on the continent outlines of GEO_WU) */
+function proj(lon,lat){return [2.596*lon+480.7,249.9-2.965*lat];}
+laWorldXY=function(){return proj(-118.24,34.05);};
+/* regions abroad: [id, name, country, continent, lon, lat, types, wealth, population, extra] */
+const REGIONS = [
+	["mx_sinaloa","Sierra of Sinaloa","Mexico","na",-107.4,25.8,["mountain","rural-agri"],1,1],
+	["mx_tijuana","Tijuana","Mexico","na",-117.0,32.5,["border","urban-poor","industrial"],2,4],
+	["mx_michoacan","Tierra Caliente","Mexico (Michoacán)","na",-101.9,19.0,["rural-agri","tropical-jungle"],1,2],
+	["mx_manzanillo","Port of Manzanillo","Mexico","na",-104.3,19.05,["port","industrial"],2,2],
+	["fl_glades","Florida Everglades","USA","na",-80.9,25.9,["tropical-jungle","coast"],2,1],
+	["cu_country","Cuban countryside","Cuba","na",-79.5,22.0,["tropical-jungle","rural-agri"],1,2],
+	["dr_hills","Cordillera Central","Dominican Republic","na",-70.7,19.0,["tropical-jungle","mountain"],1,2],
+	["jm_blue","Blue Mountains","Jamaica","na",-76.6,18.05,["mountain","tropical-jungle"],2,1],
+	["co_cloud","Cloud forest of Risaralda","Colombia","sa",-75.9,5.0,["tropical-jungle","mountain"],1,1],
+	["co_medellin","Medellín","Colombia","sa",-75.0,7.2,["urban-mid","commercial","industrial"],2,4],
+	["co_buenaventura","Port of Buenaventura","Colombia","sa",-77.6,3.6,["port","coast"],1,2],
+	["br_manaus","Amazon outskirts, Manaus","Brazil","sa",-60.0,-3.1,["tropical-jungle","rural-agri"],1,2],
+	["br_santos","Port of Santos","Brazil","sa",-46.3,-24.0,["port","industrial"],3,3],
+	["br_rio","Rio de Janeiro","Brazil","sa",-43.2,-22.9,["urban-mid","nightlife","port"],3,5],
+	["pe_andes","Andean highlands, Cusco","Peru","sa",-72.0,-13.5,["mountain","rural-agri"],1,1],
+	["bo_chapare","Chapare","Bolivia","sa",-65.5,-16.9,["tropical-jungle","rural-agri"],1,1],
+	["py_pjc","Pedro Juan Caballero","Paraguay","sa",-55.7,-22.5,["border","rural-agri"],1,2],
+	["it_calabria","Aspromonte & Gioia Tauro","Italy (Calabria)","eu",16.0,38.3,["mountain","port"],2,2],
+	["it_liguria","Ligurian valleys","Italy","eu",8.9,44.4,["mountain"],3,1],
+	["it_amiata","Monte Amiata","Italy (Tuscany)","eu",11.6,42.9,["mountain","rural-agri"],3,1],
+	["it_abruzzo","Abruzzo hills","Italy","eu",13.9,42.2,["mountain"],2,1],
+	["it_naples","Naples","Italy","eu",14.3,40.85,["urban-poor","port","nightlife"],2,5],
+	["nl_rdam","Port of Rotterdam","Netherlands","eu",4.5,51.9,["port","industrial"],4,3],
+	["be_antw","Port of Antwerp","Belgium","eu",4.4,51.0,["port","industrial"],4,3],
+	["es_galicia","Galician coast","Spain","eu",-8.5,42.9,["coast","port"],2,2],
+	["my_cameron","Cameron Highlands","Malaysia","as",101.4,4.5,["mountain","tropical-jungle"],2,1],
+	["ph_luzon","Luzon lowlands","Philippines","as",120.6,15.5,["tropical-jungle","rural-agri"],1,3],
+	["ph_mindanao","Mindanao","Philippines","as",125.0,7.5,["tropical-jungle","mountain"],1,2],
+	["hk","Hong Kong","China","as",114.2,22.3,["port","urban-rich","commercial"],5,5],
+	["cn_guangzhou","Guangzhou","China","as",113.3,23.6,["industrial","urban-mid"],3,5],
+	["mm_shan","Shan State (Golden Triangle)","Myanmar","as",97.7,21.0,["mountain","tropical-jungle"],1,1],
+	["ae_dubai","Dubai bio-domes","UAE","as",55.3,25.2,["desert","commercial","port"],5,3,{dome:1}],
+	["ng_lagos","Lagos","Nigeria","af",3.4,6.45,["port","urban-poor"],1,5],
+	["gw_bissau","Bissagos coast","Guinea-Bissau","af",-15.6,11.3,["coast","tropical-jungle"],1,1],
+	["za_cape","Cape Town","South Africa","af",18.4,-33.9,["port","urban-mid"],3,3],
+	["ke_mombasa","Mombasa","Kenya","af",39.7,-4.05,["port","coast"],2,3],
+	["au_sydney","Sydney","Australia","oc",151.2,-33.9,["urban-rich","port","nightlife"],5,5],
+	["au_qld","Queensland rainforest","Australia","oc",145.7,-16.9,["tropical-jungle"],2,1],
+	["pg_high","PNG highlands","Papua New Guinea","oc",145.3,-6.1,["tropical-jungle","mountain"],1,1],
+	["nz_akl","Auckland","New Zealand","oc",174.8,-36.85,["port","urban-mid"],4,3]
+].map(r=>({id:r[0],n:r[1],country:r[2],cont:r[3],lon:r[4],lat:r[5],t:r[6],w:r[7],pop:r[8],pw:[],...(r[9]||{})}));
+const REGION_VIEW = {na:[-122,8,-60,35],sa:[-85,-40,-30,14],eu:[-12,35,22,56],as:[50,-2,130,30],af:[-20,-36,45,14],oc:[110,-42,180,0]};
+function findPlace(id){return DISTRICTS.find(x=>x.id===id)||REGIONS.find(x=>x.id===id);}
+/* new offers: home continent and land in Africa and Oceania */
+CONT_INFO.na.offers=[{id:"na_coke",n:"Cocaine from the Culiacán plaza — Sinaloa",kind:"bulk",prod:"coke",pur:2,kg:300,price:12000,partner:"sinaloa"},{id:"na_land",n:"Plantation land — Cordillera Central (Dominican Republic)",kind:"land",price:180000,partner:null}];
+CONT_INFO.af.offers.push({id:"af_land",n:"Plantation land — Bissagos coast",kind:"land",price:160000,partner:"blackaxe"});
+CONT_INFO.oc.offers.push({id:"oc_land",n:"Plantation land — Queensland rainforest",kind:"land",price:350000,partner:null});
+function landRights(cont){return (CONT_INFO[cont].offers||[]).some(o=>o.kind==="land"&&G.deals&&G.deals[o.id]);}
+
+/* ---------- balance: street houses use local muscle (30% of the security tier) ---------- */
+const _specMonthly=specMonthly;
+specMonthly=function(S,d){const m=_specMonthly(S,d);if(S.grp==="b17"&&(S.k==="safe"||S.k==="trap")){const cut=Math.round(m.sec*.7);m.cost-=cut;m.sec-=cut;}return m;};
+const _specCost=specCost;
+specCost=function(S,d){const c=_specCost(S,d);return c!=null&&d.dome&&S.k==="farm"?Math.round(c*1.5):c;};
+const _specFits=specFits;
+specFits=function(S,d){
+	if(d.cont){
+		if(!contState(d.cont).open) return [0,"No connections on this continent yet"];
+		if(S.grp==="b17") return [0,"Bone 17 is LA's street arm — abroad, only La Cattedrale builds"];
+		if(S.k==="farm"){
+			if(!G.flags_qn) return [0,"You have never heard of a crop worth farming here"];
+			if(d.dome) return landRights(d.cont)?[1,"Bio-dome farm (+50% cost) in the desert"]:[0,"Needs plantation land rights on this continent (negotiate a land deal)"];
+			if(!landRights(d.cont)) return [0,"Needs plantation land rights on this continent (negotiate a land deal)"];
+		}
+	}
+	return _specFits(S,d);
+};
+const _suit=suit;
+suit=function(d,k){if(d.dome&&k==="farm")return [1,"Bio-dome plantation"];return _suit(d,k);};
+
+/* ---------- buying works in LA districts and in regions abroad ---------- */
+buyBuilding=function(specId,placeId){
+	const S=SPECS.find(x=>x.id===specId), d=findPlace(placeId); if(!S||!d) return;
+	const [ok,why]=specFits(S,d), cost=specCost(S,d);
+	if(!ok||cost==null){toast("It does not fit here: "+why);return;}
+	if(!freeSlots(d,S.k)){toast("No free "+BKIND[S.k].n.toLowerCase()+" slot left in "+d.n+".");return;}
+	if(clean()+G.dirty<cost){toast("Not enough money: "+money(cost)+" needed.");return;}
+	let need=cost; const fromClean=Math.min(need,clean()); payClean(fromClean); need-=fromClean;
+	if(need>0){G.dirty-=need;if(G.heat[placeId]!=null)G.heat[placeId]=clamp(G.heat[placeId]+6,0,100);G.heatSelf+=3;}
+	const r=rng(G.seed+"|own|"+G.own.length+"|"+placeId);
+	let x,y,addr;
+	if(GEO.dist[placeId]){const p=randIn(placeId,r,14);x=p[0];y=p[1];const st=pick(r,STREETS[placeId]||STREETS._);addr=(100+Math.floor(r()*8800))+" "+st;}
+	else{const p=proj(d.lon,d.lat);x=p[0];y=p[1];addr=d.n+", "+d.country;}
+	const o={id:"own"+(G.oseq=(G.oseq||0)+1),spec:S.id,k:S.k,grp:S.grp,dist:placeId,x,y,ic:S.ic,pw:specPower(S),
+		name:(S.estate?(S.k==="safe"?"Safe house":"Trap house")+" — "+addr:S.n+" — "+(GEO.dist[placeId]?addr.replace(/^\d+ /,""):d.n)),addr,day:Math.floor(G.t),cost};
+	if(S.k==="lab") o.make=G.flags_qn?"gr":"meth";
+	G.own.push(o); hist(o.id,`Bought for ${money(cost)}${need>0?" (partly with dirty cash — "+money(need)+")":""}.`);
+	alert({ic:S.ic,cat:"ops",title:"Bought: "+o.name,lines:[`${d.n} · ${money(cost)}. ${o.grp==="b17"?"Bone 17":"La Cattedrale"} gains ${o.pw}⚡.`,need>0?"Part was paid in dirty cash — heat went up.":"Paid in clean money."]});
+	celebrate("ACQUIRED"); drawSpots(); if(G.ui.level==="region") drawLevel(); renderAll();
+};
+monthlyBuildings=function(){
+	let rev=0,cost=0;(G.own||[]).forEach(o=>{const S=SPECS.find(x=>x.id===o.spec),d=findPlace(o.dist),m=specMonthly(S,d);rev+=m.rev;cost+=m.cost;});
+	G.cash+=rev; let c=cost; const a=Math.min(c,clean()); payClean(a); c-=a; if(c>0) G.dirty-=c;
+	return [rev,cost];
+};
+
+/* ---------- production: farms make resin → Queens Powder abroad; labs cook every month ---------- */
+const LABOUT = {meth:[80,240,600],crack:[36,110,300],fent:[28,95,250],gr:[72,270,630],lg:[27,112.5,270]};
+const PRECURSOR = {meth:1500,fent:6000};  /* $ per kg of output — our proposal */
+function stockOf(cont){G.stock=G.stock||{};return G.stock[cont]=G.stock[cont]||{};}
+function sourceOf(o){const d=findPlace(o.dist);return d&&d.cont?stockOf(d.cont):G.stash;}
+function monthlyProduction(){
+	const lines=[]; let pre=0;
+	(G.own||[]).filter(o=>o.k==="farm").forEach(o=>{const S=SPECS.find(x=>x.id===o.spec),st=sourceOf(o);st.qp=(st.qp||0)+S.yld;lines.push([o.ic+" "+o.name.split(" — ")[1],"+"+S.yld+" kg Queens Powder (stock abroad)"]);hist(o.id,`Harvest: ${S.yld} kg resin → ${S.yld} kg pure Queens Powder.`);});
+	(G.own||[]).filter(o=>o.k==="lab").forEach(o=>{const S=SPECS.find(x=>x.id===o.spec),mk=o.make||"meth",cap=LABOUT[mk]["SML".indexOf(S.s)],st=sourceOf(o);
+		let out=cap;
+		if(mk==="gr"||mk==="lg"){out=Math.min(cap,st.qp||0);st.qp=(st.qp||0)-out;}
+		else if(mk==="crack"){out=Math.min(cap,(st.coke||0)*.75);st.coke=(st.coke||0)-out/.75;}
+		else{const c=PRECURSOR[mk];out=Math.min(cap,Math.floor((clean()+G.dirty)/c));const pay=out*c;let x=Math.min(pay,G.dirty);G.dirty-=x;payClean(pay-x);pre+=pay;}
+		out=Math.round(out*10)/10; st[mk]=(st[mk]||0)+out;
+		lines.push([o.ic+" "+o.name.split(" — ")[0],out?`+${out} ${mk==="lg"?"L":"kg"} ${PRODUCTS.find(p=>p.id===mk).n}`:`idle — no ${mk==="gr"||mk==="lg"?"Queens Powder":mk==="crack"?"cocaine":"money for precursors"}`]);
+		hist(o.id,out?`Cooked ${out} ${mk==="lg"?"L":"kg"} of ${PRODUCTS.find(p=>p.id===mk).n}.`:"Stood idle: no input.");});
+	if(lines.length) alert({ic:"🏭",imp:1,cat:"ops",title:"Production report",lines:[pre?`Precursors bought: ${money(pre)}.`:"Every lab and farm reported in."],table:lines});
+}
+function setLabProduct(id,mk){const o=(G.own||[]).find(x=>x.id===id);if(!o)return;if((mk==="gr"||mk==="lg")&&!G.flags_qn){toast("You don't know that product yet.");return;}o.make=mk;hist(id,"Switched to "+PRODUCTS.find(p=>p.id===mk).n+".");renderAll();}
+
+/* ---------- shipping product home from abroad ---------- */
+function openShipHome(cont){
+	const st=stockOf(cont), prods=Object.keys(st).filter(k=>st[k]>0); if(!prods.length){toast("No stock on this continent.");return;}
+	let prod=prods[0], kg=Math.min(st[prod],100), vid="plane"; const m=$("#modal");
+	const hasWh=(G.own||[]).some(o=>o.k==="wh"&&GEO.dist[o.dist]), hasSafe=(G.own||[]).some(o=>(o.k==="safe"||o.k==="trap")&&GEO.dist[o.dist]);
+	const draw=()=>{const V=DELIVERY.find(v=>v.id===vid),trips=Math.ceil(kg/V.cap),cost=trips*V.cost,need=kg>500?"a warehouse":kg>20?"a safe or trap house":null,okRecv=!need||(kg>500?hasWh:(hasSafe||hasWh));
+		m.innerHTML=`<div class="pop plan"><div class="art">${posterSVG("home"+cont)}<h3>🚢 Ship it home</h3><span class="when">${esc(GEO_WU.world.continents.find(c=>c.id===cont).name)} → Los Angeles</span></div>
+		<div class="body"><div><h4 class="ph2">WHAT</h4><select id="shP" style="width:100%">${prods.map(p=>`<option value="${p}" ${p===prod?"selected":""}>${esc(PRODUCTS.find(x=>x.id===p).n)} — ${num(st[p],1)} in stock</option>`).join("")}</select>
+		<h4 class="ph2" style="margin-top:8px">HOW MUCH</h4><input id="shK" type="range" min="1" max="${Math.floor(st[prod])}" value="${Math.floor(kg)}" style="width:100%"><p><b>${num(kg)}</b> ${prod==="lg"?"L":"kg"}</p>
+		<h4 class="ph2">HOW IT TRAVELS</h4>${DELIVERY.map(v=>`<label class="crw ${vid===v.id?"on":""}"><input type="radio" name="dv" value="${v.id}" ${vid===v.id?"checked":""}><span><b>${v.ic} ${esc(v.n)}</b><br><span class="sk">${num(v.cap)} kg each · ${money(v.cost)} a trip · ${v.days} days · ${v.risk}% seizure risk</span></span></label>`).join("")}</div>
+		<div><h4 class="ph2">THE BILL</h4><table class="rk"><tr><td>${trips} × ${esc(V.n)}</td><td>${money(cost)}</td></tr></table><p class="small" style="color:#4a3a2a">${need?`A load this size needs ${need} in LA${okRecv?" ✔":" — you have none ✘"}.`:"Small enough to land at the Florence house."}</p></div></div>
+		<div class="foot"><button class="btn ghost" id="plCancel" style="color:#2a1c12;border-color:#6b4a26">Cancel</button><button class="btn" id="plGo" ${okRecv&&clean()+G.dirty>=cost?"":"disabled"}>Ship it (${money(cost)})</button></div></div>`;
+		$("#shP").onchange=e=>{prod=e.target.value;kg=Math.min(st[prod],kg);draw();}; $("#shK").oninput=e=>{kg=+e.target.value;draw();};
+		$$("#modal input[name=dv]").forEach(x=>x.onchange=()=>{vid=x.value;draw();});
+		$("#plCancel").onclick=()=>m.classList.remove("on"); $("#plGo").onclick=()=>{m.classList.remove("on");shipHome(cont,prod,kg,vid);};
+	};
+	m.classList.add("on"); draw();
+}
+function shipHome(cont,prod,kg,vid){
+	const st=stockOf(cont),V=DELIVERY.find(v=>v.id===vid),trips=Math.ceil(kg/V.cap),cost=trips*V.cost; kg=Math.min(kg,st[prod]||0);
+	if(kg<=0||clean()+G.dirty<cost){toast("Cannot ship that.");return;}
+	let x=Math.min(cost,G.dirty);G.dirty-=x;payClean(cost-x); st[prod]-=kg;
+	G.ships=G.ships||[]; G.ships.push({id:"s"+(G.sseq=(G.sseq||0)+1),cont,prod,kg,vid,t0:G.t,t1:G.t+V.days,trips,done:0,home:1});
+	alert({ic:V.ic,cat:"ship",title:`Shipping ${num(kg)} ${prod==="lg"?"L":"kg"} home`,lines:[`${trips} × ${V.n}, about ${V.days} days.`]}); renderAll();
+}
+
+/* ---------- selling: fence (50%) or wholesale buyer (80%, Respect 8); prices fall as you flood the market ---------- */
+const SALE_TIER = {qp:2,gr:2,lg:2};
+function salePrice(prod,ch){const P=PRODUCTS.find(p=>p.id===prod),base=P.tiers[Math.min(SALE_TIER[prod]||1,P.tiers.length-1)][0],sold=(G.sold||{})[prod]||0,dem=LA_DEMAND[prod]||100;
+	return Math.round(base*(ch==="whole"?.8:.5)*Math.max(.3,1-sold/dem));}
+function sellProduct(prod,kg,ch){
+	kg=Math.min(kg,G.stash[prod]||0); if(kg<=0) return;
+	if(ch==="whole"&&G.rep.respect<8){toast("Wholesale buyers only deal with you from Respect 8.");return;}
+	let v=0; for(let i=0;i<kg;i+=1){const k=Math.min(1,kg-i);v+=salePrice(prod,ch)*k;G.sold=G.sold||{};G.sold[prod]=(G.sold[prod]||0)+k;}
+	v=Math.round(v); G.stash[prod]-=kg; G.dirty+=v; G.mstat.fence=(G.mstat.fence||0)+v;
+	alert({ic:"💵",cat:"money",title:`Sold ${num(kg,1)} ${prod==="lg"?"L":"kg"} of ${PRODUCTS.find(p=>p.id===prod).n}`,lines:[`${ch==="whole"?"A wholesale buyer":"A fence"} paid ${money(v)} (dirty).`]}); celebrate("SOLD"); renderAll();
+}
+fenceAll=function(){Object.keys(G.stash).forEach(k=>{if(G.stash[k]>0)sellProduct(k,G.stash[k],"fence");});};
+sellToBuyer=function(id){const o=(G.opps||[]).find(x=>x.id===id);if(!o)return;let v=0;Object.entries(G.stash).forEach(([k,kg])=>{if(kg>0)v+=kg*salePrice(k,"fence")*o.mult;});
+	if(!v){toast("The stash is empty.");return;}Object.keys(G.stash).forEach(k=>{G.sold=G.sold||{};G.sold[k]=(G.sold[k]||0)+G.stash[k];});G.stash={};G.dirty+=Math.round(v);G.mstat.fence=(G.mstat.fence||0)+Math.round(v);G.opps=G.opps.filter(x=>x.id!==id);
+	alert({ic:"💵",cat:"money",title:"Sold to the buyer",lines:[`The whole stash went for ${money(v)} (dirty).`]});celebrate("SOLD");renderAll();};
+const _opsPage3=PAGES.ops;
+PAGES.ops=function(s){
+	if(s!=="Stash & Inventory") return _opsPage3(s);
+	const rows=Object.entries(G.stash).filter(([k,v])=>v>.05);
+	const abroad=Object.entries(G.stock||{}).flatMap(([c,st])=>Object.entries(st).filter(([k,v])=>v>.05).map(([k,v])=>[c,k,v]));
+	return `<h2>Operations</h2><p class="lead">Product in Los Angeles and in your stock abroad. Selling a lot in one month floods the market: the price falls until the 1st.</p>`+subBar("ops")+
+	`<h3>📦 In Los Angeles</h3>`+(rows.length?`<div class="tw"><table class="t"><tr><th>Product</th><th>Amount</th><th>Fence / kg</th><th>Wholesale / kg ${ii("Wholesale buyers deal with you from Respect 8 and pay 80% of the wholesale price.")}</th><th>Sell</th></tr>`+rows.map(([k,v])=>{const P=PRODUCTS.find(p=>p.id===k);return `<tr><td>${esc(P.n)}</td><td>${num(v,1)} ${k==="lg"?"L":"kg"}</td><td>${money(salePrice(k,"fence"))}</td><td>${G.rep.respect>=8?goodBad(salePrice(k,"whole")):`<span class="muted">Respect 8</span>`}</td><td><input type="range" min="1" max="${Math.max(1,Math.floor(v))}" value="${Math.floor(v)}" data-sk="${k}" style="width:120px"> <span data-skv="${k}">${num(Math.floor(v))}</span> <button class="btn ghost" data-sell="${k}" data-ch="fence">Fence</button> <button class="btn gold" data-sell="${k}" data-ch="whole" ${G.rep.respect>=8?"":"disabled"}>Wholesale</button></td></tr>`;}).join("")+`</table></div>`:lockbox("The LA stash is empty."))+
+	`<h3>🌍 Stock abroad</h3>`+(abroad.length?T(["Continent","Product","Amount",""],abroad.map(([c,k,v])=>[esc(GEO_WU.world.continents.find(x=>x.id===c).name),esc(PRODUCTS.find(p=>p.id===k).n),num(v,1)+(k==="lg"?" L":" kg"),`<button class="btn gold" data-shiphome="${c}">🚢 Ship home</button>`])):lockbox("Nothing stored abroad. Farms and labs abroad fill this."));
+};
+const _opsBind3=PAGE_BIND.ops;
+PAGE_BIND.ops=function(s){if(_opsBind3)_opsBind3(s);
+	$$("[data-sk]").forEach(r=>r.oninput=()=>{$(`[data-skv="${r.dataset.sk}"]`).textContent=num(+r.value);});
+	$$("[data-sell]").forEach(b=>b.onclick=()=>sellProduct(b.dataset.sell,+$(`[data-sk="${b.dataset.sell}"]`).value,b.dataset.ch));
+	$$("[data-shiphome]").forEach(b=>b.onclick=()=>openShipHome(b.dataset.shiphome));};
+
+/* ---------- Queen's Night: discovered with the first plantation land ---------- */
+function qnDiscover(){
+	G.flags_qn=1;
+	popup({id:"qn",title:"The Golden Resin",when:fmtDate(G.t)+" · far from Florence Ave",
+	text:["The land deal is signed under a tin roof, rain hammering like applause. The old grower who sold it does not count the money. He walks you past the decoy jasmine to a row of shrubs whose white flowers only open at night.",
+		"He calls it the Queen's Night. Bred for generations, the resin comes out gold and smells like expensive perfume. Ground, it is Queens Powder. Cooked, it becomes rocks the colour of honey. Dissolved, it becomes something the rich will inject in private clinics.",
+		"Nobody in Los Angeles sells this yet. Nobody in Los Angeles even knows it exists.",
+		"He looks at you the way Uncle Paolo looks at dough. Patient. Proud. Waiting to see what you will make of it."],
+	choices:[
+		{k:"a",tag:"🟩 A — SAFE",t:"Start small and quiet",d:"Grow on the new land first. Learn the crop before the world learns your name.",fx(){G.rep.honour+=2;}},
+		{k:"b",tag:"🟩 B — SAFE",t:"Bring the old grower into the family",d:"He keeps the strains alive. Loyalty bought with respect lasts longer than loyalty bought with cash.",fx(){G.rep.respect+=2;addPath("The Old Grower","The man who knows the Queen's Night is on your payroll — and in your debt.");}},
+		{k:"c",tag:"🟧 C — DANGEROUS",t:"Plan a Liquid Gold launch",d:"Aim for the rich first: private clinics, penthouse parties. Big money, big attention.",fx(){G.rep.cred+=3;G.heatSelf+=4;addPath("Liquid Gold","The first vials will go to people with lawyers on speed dial.");}},
+		{k:"d",tag:"🟥 D — EXTREME",t:"Buy his silence for good",d:"Nobody else will ever learn the strains from him.",fx(){G.rep.fear+=4;G.rep.honour-=3;addPath("Buried Roots","Only you hold the Queen's Night now. Some debts are paid in soil.");}}]});
+	alert({ic:"🌾",imp:1,cat:"story",title:"Queen's Night discovered",lines:["Plantations can now be built on your land abroad; labs can cook Gold Rocks and Liquid Gold. See Codex › Products."]});
+}
+const _negotiate=negotiate;
+negotiate=function(oid,neg,ap){_negotiate(oid,neg,ap);const o=Object.values(CONT_INFO).flatMap(c=>c.offers||[]).find(x=>x.id===oid);if(o&&o.kind==="land"&&G.deals&&G.deals[oid]&&!G.flags_qn)qnDiscover();};
+
+/* ---------- region maps abroad ---------- */
+const _drawLevel=drawLevel;
+drawLevel=function(){
+	if(G.ui.level!=="region") return _drawLevel();
+	const c=G.ui.selContR, v=REGION_VIEW[c], a=proj(v[0],v[3]), b=proj(v[2],v[1]), s=$("#map2");
+	s.setAttribute("viewBox",`${a[0]} ${a[1]} ${b[0]-a[0]} ${b[1]-a[1]}`);
+	const k=(b[0]-a[0])/400;
+	let h=`<rect x="-200" y="-100" width="1400" height="800" fill="#141a1f"/>`;
+	for(let x=-180;x<=180;x+=5){const p=proj(x,0);h+=`<path d="M${p[0]} -100V700" stroke="#232b31" stroke-width="${.4*k}"/>`;}
+	for(let y=-80;y<=80;y+=5){const p=proj(0,y);h+=`<path d="M-200 ${p[1]}H1200" stroke="#232b31" stroke-width="${.4*k}"/>`;}
+	GEO_WU.world.continents.forEach(cc=>{h+=`<path d="${cc.d}" fill="${cc.id===c?"#5e5230":"#2a2420"}" stroke="#0d1013" stroke-width="${.5*k}"/>`;});
+	const own=G.own||[];
+	REGIONS.filter(r=>r.cont===c).forEach(r=>{const p=proj(r.lon,r.lat),sel=G.ui.selRegion===r.id,mine=own.filter(o=>o.dist===r.id),ic=r.dome?"🏜️":r.t.includes("tropical-jungle")?"🌴":r.t.includes("mountain")?"⛰️":r.t.includes("port")?"⚓":r.t.includes("industrial")?"🏭":"🏙️";
+		h+=`<g class="rg" data-r="${r.id}" style="cursor:pointer"><circle cx="${p[0]}" cy="${p[1]}" r="${5.5*k}" fill="${mine.length?"#7a5a1a":"#3a1814"}" stroke="${sel?"#7fb6ff":"#e6c46c"}" stroke-width="${(sel?1.6:1)*k}"/>
+		<text x="${p[0]}" y="${p[1]+2.4*k}" font-size="${6.5*k}" text-anchor="middle">${ic}</text>
+		<text x="${p[0]+7.5*k}" y="${p[1]+2.2*k}" font-size="${5.2*k}" class="rgl" fill="#f1deb0" stroke="#0d0806" stroke-width="${1.6*k}" paint-order="stroke" font-family="Georgia,serif">${esc(r.n)}</text>
+		${mine.map((o,i)=>`<text x="${p[0]-6*k+i*5*k}" y="${p[1]-7.5*k}" font-size="${5*k}">${o.ic}</text>`).join("")}</g>`;});
+	const st=stockOf(c),tot=Object.values(st).reduce((x,y)=>x+y,0);
+	if(tot>0) h+=`<text x="${a[0]+6*k}" y="${b[1]-6*k}" font-size="${7*k}" fill="#e6c46c" font-family="Courier New" stroke="#0d0806" stroke-width="${1.5*k}" paint-order="stroke">📦 Stock here: ${num(tot,1)} kg</text>`;
+	s.innerHTML=h;
+	$$("#map2 .rg").forEach(g=>g.onclick=()=>{G.ui.selRegion=g.dataset.r;drawLevel();renderPanel();});
+};
+const _renderPanel=renderPanel;
+renderPanel=function(){
+	if(G.ui.level!=="region") return _renderPanel();
+	const P=$("#dpanel"), c=G.ui.selContR, C=GEO_WU.world.continents.find(x=>x.id===c), r=REGIONS.find(x=>x.id===G.ui.selRegion&&x.cont===c);
+	let b=`<p><a href="#" data-lv="world">← World</a></p>`;
+	if(!r){b+=`<h3 class="ph">${esc(C.name)}</h3><p>Pick a region. ${landRights(c)?"🌾 You hold plantation land rights here.":"🌾 No plantation land rights yet (negotiate a land deal on the world map)."}${ii("Abroad only La Cattedrale builds: HQs, warehouses, labs and — with land rights and the Queen's Night — farms.")}</p>`+REGIONS.filter(x=>x.cont===c).map(x=>`<div class="tg click" data-reg="${x.id}"><span>${esc(x.country)} · ${x.t.map(t=>RTYPE[t]).join(", ")}</span><b>${esc(x.n)}</b></div>`).join("");}
+	else{
+		const mine=(G.own||[]).filter(o=>o.dist===r.id),st=stockOf(c),tot=Object.values(st).reduce((x,y)=>x+y,0);
+		b+=`<h3 style="margin:2px 0;color:var(--gold2)">${esc(r.n)}</h3><p class="small">${esc(r.country)} · ${r.t.map(t=>RTYPE[t]).join(", ")} · ${"💰".repeat(r.w)}</p>`;
+		if(mine.length) b+=`<h4 class="ph">Yours here</h4>`+mine.map(o=>`<div class="tg click" data-file="${o.id}"><span>${BKIND[o.k].n}${o.k==="lab"?" · cooks "+PRODUCTS.find(p=>p.id===(o.make||"meth")).n:""}</span><b>${o.ic} ${esc(o.name.split(" — ")[0])}</b></div>`).join("");
+		if(tot>0) b+=`<p><button class="btn gold" data-shiphome="${c}">🚢 Ship stock home (${num(tot,1)} kg)</button></p>`;
+		b+=buildTab(r);
+	}
+	P.innerHTML=`<div class="dh"><h2>${r?"📍 "+esc(r.n):"🌍 "+esc(C.name)}</h2><button class="x" id="pClose">✕</button></div><div class="db">${b}</div>`;
+	$$("#dpanel [data-lv]").forEach(x=>x.onclick=e=>{e.preventDefault();G.ui.selRegion=null;setLevel("world");});
+	$$("#dpanel [data-reg]").forEach(x=>x.onclick=()=>{G.ui.selRegion=x.dataset.reg;drawLevel();renderPanel();});
+	$$("#dpanel [data-file]").forEach(x=>x.onclick=()=>openLocation(x.dataset.file));
+	$$("#dpanel [data-shiphome]").forEach(x=>x.onclick=()=>openShipHome(x.dataset.shiphome));
+	$$("#dpanel [data-buy]").forEach(x=>x.onclick=()=>{if(x.classList.contains("r")){toast("Not enough money or no free slot.");return;}buyBuilding(x.dataset.buy,r.id);});
+	$$("#dpanel [data-desc]").forEach(x=>x.onclick=()=>openDesc(x.dataset.desc));
+};
+const _renderCrumbs=renderCrumbs;
+renderCrumbs=function(){
+	if(G.ui.level!=="region") return _renderCrumbs();
+	const C=GEO_WU.world.continents.find(x=>x.id===G.ui.selContR), r=REGIONS.find(x=>x.id===G.ui.selRegion);
+	$("#crumbs").innerHTML=`<a data-lvl="world">🌍 World</a> › <a data-lvl="region"><b>${esc(C.name)}</b></a>${r?" › "+esc(r.n):""}`;
+	$$("#crumbs a").forEach(a=>a.onclick=()=>{if(a.dataset.lvl==="region")G.ui.selRegion=null;setLevel(a.dataset.lvl);});
+};
+function openRegionMap(c){G.ui.selContR=c;G.ui.selRegion=null;setLevel("region");}
+const _worldPanel=worldPanel;
+worldPanel=function(){
+	let h=_worldPanel(); const c=G.ui.selCont;
+	if(c&&contState(c).open&&REGION_VIEW[c]) h=h.replace('<h4 class="ph">Continents</h4>',`<p><button class="btn gold" data-rmap="${c}">🗺️ ${c==="na"?"Mexico & the Caribbean":"Open the region map"}</button>${ii("Regions where La Cattedrale can build: HQs, warehouses, labs and farms.")}</p><h4 class="ph">Continents</h4>`);
+	return h;
+};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-rmap]");if(b)openRegionMap(b.dataset.rmap);});
+/* the world map: double-click an open continent opens its region map */
+const _setLevel=setLevel;
+setLevel=function(l){_setLevel(l);if(l==="world")$$("#map2 .wc.open").forEach(p=>{if(p.dataset.c!=="na")p.ondblclick=()=>openRegionMap(p.dataset.c);});};
+
+/* ---------- location files: lab product choice and farm yield ---------- */
+const _openLocation=openLocation;
+openLocation=function(id){
+	_openLocation(id); const O=(G.own||[]).find(x=>x.id===id); if(!O||(O.k!=="lab"&&O.k!=="farm")) return;
+	const S=SPECS.find(x=>x.id===O.spec), box=$("#modal .body > div:last-child"); if(!box) return;
+	let h="";
+	if(O.k==="lab"){const opts=["meth","fent","crack"].concat(G.flags_qn?["gr","lg"]:[]);
+		h=`<h5>⚗️ Production</h5><table><tr><td>Cooks</td><td><select id="labMk">${opts.map(k=>`<option value="${k}" ${(O.make||"meth")===k?"selected":""}>${esc(PRODUCTS.find(p=>p.id===k).n)} — ${LABOUT[k]["SML".indexOf(S.s)]} ${k==="lg"?"L":"kg"}/mo</option>`).join("")}</select></td></tr><tr><td>Input</td><td>${{meth:"precursors $1,500/kg",fent:"precursors $6,000/kg",crack:"cocaine (÷0.75)",gr:"Queens Powder 1:1",lg:"Queens Powder 1:1"}[O.make||"meth"]}</td></tr></table>`;}
+	else h=`<h5>🌾 Harvest</h5><table><tr><td>Resin a month</td><td>${S.yld} kg → ${S.yld} kg pure Queens Powder</td></tr><tr><td>Stock on this continent</td><td>${num(Object.values(stockOf(findPlace(O.dist).cont)).reduce((a,b)=>a+b,0),1)} kg</td></tr></table>`;
+	box.insertAdjacentHTML("afterbegin",h);
+	const sel=$("#labMk"); if(sel) sel.onchange=()=>setLabProduct(id,sel.value);
+};
+
+/* ---------- hooks ---------- */
+function dailyV4(day){if(dateOf(day).d===1&&day>0){monthlyProduction();G.sold={};}}
+const _drawSpots=drawSpots;
+drawSpots=function(){const keep=G.own;G.own=(keep||[]).filter(o=>GEO.dist[o.dist]);try{_drawSpots();}finally{G.own=keep;}};
+</script>
+<script>
 /* ================= GOLDEN GLOBE — TWO SCREENS (owner 2026-11-30) =================
    The main window runs the game (clock, saves, story) and is the management screen.
    "⧉ Map window" opens this same file with #map in a second window; that window only shows the map.
@@ -2676,7 +2955,7 @@ const CMDS = {
 	play(){play();}, pause(){pause();}, speed(n){G.speed=n;play();},
 	mission(act,tgt,team,leader,risk){startMission(act,tgt,team,leader,risk);},
 	drop(id){dropAlert(id);},
-	buy(s,d){buyBuilding(s,d);}, line(t,p,q,r,c){startLine(t,p,q,r,c);}, close(id){closeLine(id);}, wash(id,a){launder(id,a);}, sell(id){sellToBuyer(id);}, tab(t,s){if(s)G.ui.sub[t]=s;showTab(t);}, unlock(s){unlockState(s);}, connect(c,t){startConnect(c,t);}, neg(o,n,a){negotiate(o,n,a);}, order(o,k,v){orderShipment(o,k,v);}
+	buy(s,d){buyBuilding(s,d);}, setlab(i,k){setLabProduct(i,k);}, shiphome(c,p,k,v){shipHome(c,p,k,v);}, sellp(p,k,c){sellProduct(p,k,c);}, line(t,p,q,r,c){startLine(t,p,q,r,c);}, close(id){closeLine(id);}, wash(id,a){launder(id,a);}, sell(id){sellToBuyer(id);}, tab(t,s){if(s)G.ui.sub[t]=s;showTab(t);}, unlock(s){unlockState(s);}, connect(c,t){startConnect(c,t);}, neg(o,n,a){negotiate(o,n,a);}, order(o,k,v){orderShipment(o,k,v);}
 };
 addEventListener("message",e=>{
 	const d=e.data; if(!d||!d.gg) return;
@@ -2714,6 +2993,9 @@ if(MAPWIN){
 	buyBuilding=function(s,d){send("buy",s,d);celebrate("ACQUIRED");};
 	startLine=function(t,p,q,r,c){send("line",t,p,q,r,c);celebrate("LINE OPEN");};
 	closeLine=function(id){send("close",id);};
+	setLabProduct=function(i,k){send("setlab",i,k);toast("Lab switched.");};
+	shipHome=function(c,p,k,v){send("shiphome",c,p,k,v);toast("Shipment sent.");};
+	sellProduct=function(p,k,c){send("sellp",p,k,c);celebrate("SOLD");};
 	launder=function(id,a){send("wash",id,a);};
 	sellToBuyer=function(id){send("sell",id);celebrate("SOLD");};
 	unlockState=function(s){send("unlock",s);};

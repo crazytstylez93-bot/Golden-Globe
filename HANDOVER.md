@@ -108,11 +108,36 @@ Tested in headless Chromium (desktop and Pixel 7): no page errors, no sideways s
   - An ACQUIRED / LINE OPEN / SOLD / GOAL COMPLETE stamp.
   - **🎯 Goal chip in the top bar:** 12 goals in a row (click for the list), each with a reputation reward.
 
+**v6 (same day): the owner said "do all the not built yet".**
+- **Region maps abroad.** The world map projection is fitted on the continent outlines: x = 2.596·lon + 480.7, y = 249.9 − 2.965·lat.
+  - 37 regions in total: Mexico & the Caribbean (incl. the Florida Everglades), South America, Europe (Calabria, Liguria, Tuscany, Abruzzo, Naples, Rotterdam, Antwerp, Galicia), Asia (incl. the Dubai bio-domes), Africa and Oceania.
+  - Opened from the world panel (🗺️) or by double-clicking an open continent. Breadcrumbs: World › Continent › Region.
+  - Region markers carry type icons and your buildings.
+- **Building abroad.** Only La Cattedrale builds abroad: HQ, warehouse, lab, farm. Farms need plantation land rights on that continent (a land deal) plus the Queen's Night. Dubai bio-dome farms cost +50%.
+- **New offers:** NA has Sinaloa cocaine and Dominican land; Africa and Oceania each get land.
+- **Queen's Night discovery:** the first land deal triggers the story pop-up "The Golden Resin" (A–D choices), which unlocks QN products, farms, and Gold Rocks / Liquid Gold in labs.
+- **Production (1st of the month):**
+  - Farms: resin → pure Queens Powder, stored on that continent (80 / 270 / 630 kg).
+  - Labs (LAB OUTPUT doc capacities) cook meth, fentanyl, crack, Gold Rocks or Liquid Gold; choose in the lab's location file.
+  - Inputs: precursors $1,500/kg meth and $6,000/kg fentanyl [PROPOSED]; crack uses cocaine ÷0.75; GR/LG use Queens Powder 1:1.
+  - Labs abroad use the continent's stock; LA labs use the LA stash.
+  - A 🏭 production report arrives as an alert.
+- **🚢 Ship home:** product goes from the continent's stock to LA. You pick the transport; trips are calculated, a receiving building is required, and there is a seizure risk.
+- **Selling (Operations › Stash):**
+  - Fence: 50% of wholesale.
+  - Wholesale buyer: 80%, needs Respect 8.
+  - Market saturation: the price falls as you sell more in a month, against LA monthly demand (minimum 30%), and resets on the 1st.
+  - Own product sells at the 75–90% price.
+- **Balance pass [PROPOSED]:**
+  - Bone 17 safe and trap houses pay 30% of their security tier (local muscle instead of hired firms); a safe house costs about $9–10k a month instead of $28k.
+  - Market saturation keeps farm money from exploding.
+  - Raid risk was eased earlier (base 45, guards ×4).
+  - Lines lose 30% above heat 70.
+
 **Next:**
-- labs and farms actually producing;
-- region maps abroad, so farms can be built on bought land;
-- the story engine (missions breed story paths);
-- a balance pass.
+- the story engine: missions breed story paths and events (A–D choices tied to what happened);
+- city maps for San Diego, San Francisco and the other hubs once states open;
+- a deeper balance pass after the owner has played.
 
 ---
 
@@ -170,6 +195,7 @@ Tested in headless Chromium (desktop and Pixel 7): no page errors, no sideways s
 - 2026-11-30: Small print becomes ⓘ info icons; gamey, dynamic, mafia-like. [DECIDED]
 - 2026-11-30: World map and state maps like Project Zomboid in the mob theme. States unlock with power; continents unlock by sending people to search for connections. Bulk deals and farms go through negotiation pop-ups (negotiator skill plus global and regional reputation), and we handle the transport. [DECIDED]
 - 2026-11-30: The owner said "Okay good do all of these" to the three ideas per tab (map, operations, missions) and the readability tips. Built in v5. [DECIDED]
+- 2026-11-30: The owner said "Do all the not build yet": production, region maps abroad and a balance pass. Built in v6. [DECIDED]
 - 2026-11-30: Hand-made detail for LA, California, the 21 US hub cities and the origin countries; template-generated regions elsewhere. [PROPOSED]
 
 ---
@@ -250,3 +276,4 @@ Reading tip: convert with `pandoc -t gfm --wrap=none` into the scratchpad and gr
   - v4: re-measured borders, building and buying, location files, world and US maps, connections, negotiations and shipments. Merged into main with the owner's OK.
   - v5: street lines, plan mode, action bar, empire table, production chain, laundering, crime wall, opportunities, crew levels, goals. On the work branch; merging into main waits for the owner's OK.
   - Note: this session built the HTML from part files in the scratchpad. From now on, edit `GOLDEN_GLOBE.html` directly (exact-string patches); the data lines come from `data/*.json`.
+  - v6: region maps abroad (37 regions), building abroad with land rights, the Queen's Night discovery, monthly production in labs and farms, ship home, selling with market saturation, the balance pass. On the work branch; merging into main waits for the owner's OK.
