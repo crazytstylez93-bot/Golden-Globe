@@ -63,10 +63,37 @@ Tested in headless Chromium (desktop and Pixel 7): no page errors, no sideways s
 - **The clock** runs on its own 100 ms timer, so it keeps going when a window is covered.
 - **Download:** `python3 tools/pack.py` → `dist/GoldenGlobe.zip` (GOLDEN_GLOBE.html, images/, README). `dist/` is git-ignored.
 
+**v4 (same day): correct borders, building, location files, world and states, connections.**
+- **District outlines re-measured (v2 method, `tools/measure_districts.py`).**
+  - The painting is split into patches by its cream borders (top-hat line filter) and the highways.
+  - Seeded patches belong to their district; every other patch (highway pieces, unnamed painted zones) joins the neighbour with the closest colour.
+  - 3 manual cut lines cover places where the painted border is too faint (Marina | Inglewood | LAX, Hawthorne | Gardena).
+  - No unnamed districts remain.
+- **Building icons from the templates:**
+  - 🏩 safe, 💣 trap, 🏪 front; 🧠 HQ, 🏦 warehouse, ⚗️ lab, 🌾 farm;
+  - specialisations: 🍕🥩✝️💀💋🎶🏨 / 🧵🖋🕊🏨 / 🧊🍄📦🫒🧀🍾🍷 / 🦆🐓🐐🐷🐄;
+  - shown on map markers and in the legend.
+- **Build tab:**
+  - Sections: 🦴 Bone 17 (safe and trap: apartment, row house or duplex priced by wealth; 7 fronts) and ⛪ La Cattedrale (4 HQs, 7 warehouses, 5 labs, 3 farms).
+  - Each row has its icon, a fits/no tag with ⓘ (the reason plus the doc text), 📜 for the full description, the price, the monthly figures, its ⚡, and BUY in green or red.
+  - Buying is real: clean money is spent first; dirty money raises heat.
+  - The monthly report adds building revenue minus overhead and security.
+  - Bone 17 buildings count in the control %.
+- **Descriptions:** `data/buildings_text.json`, extracted from the OPERATION STRUCTURE docs. Six buildings without doc text got our own short descriptions (marked). Prices for Silk Vice, Éclypse Hotels, Monarch Hotel, SuiteSupply and Notte Bianca are our proposal (marked).
+- **Location files (pop-up):** core data on the left; inventory, vehicles, people and history on the right. They open for our spots (map click) and for rival spots (📂 in the panel), with action buttons.
+- **World and USA maps:** continent and state shapes come from the owner's Project Zomboid map data (`data/geo_world_usa.json`). Breadcrumbs: World › United States › California › Los Angeles.
+  - **Continents:** North America is open. The others open with **🔎 Send people to search for connections** (team talk skill plus respect decide it; costs money and days).
+  - **Offers per continent:** bulk deals, plantation land, routes.
+  - **Negotiation pop-up:** pick the negotiator and the approach (respectful / hard bargain / intimidate). The chance depends on talk, respect and regional reputation.
+  - **ORDER shipments:** choose the amount and the transport. The number of trips is calculated, the receiving building is required, and there is a seizure risk. The shipment is animated on the world map.
+  - **States:** ★ marks the hub cities (`data/us_hubs.json`, gangs and bikers per city). Opening a state needs empire ⚡ (10, then +10 per extra state) plus $50,000.
+- **ⓘ icons** replace the page intro text; money changes float up from the top bar.
+
 **Next:**
-- street lines and our own safe and trap houses built from the map, so we gain control %;
-- fronts and laundering;
-- a balance pass on risk.
+- street lines on the corners, with crew dots and money runs;
+- labs and farms producing;
+- region maps for other continents;
+- a balance pass.
 
 ---
 
@@ -117,6 +144,12 @@ Tested in headless Chromium (desktop and Pixel 7): no page errors, no sideways s
 - 2026-11-30: The speed buttons go left of the date and time in the top right. [DECIDED]
 - 2026-11-30: Alerts are small square tiles on top of the map (Stellaris style). Left click opens the report, right click removes it. They disappear by themselves, except the important ones (monthly crew earnings, police, raids, kills …), which stay and are red. [DECIDED]
 - 2026-11-30: **No phone layout needed.** Optimise for two 2560×1440 monitors: the map opens in its own linked window, both windows can go full screen, and the second screen is the management screen. [DECIDED]
+- 2026-11-30: The owner said the borders were wrong in many places and that unnamed districts should not exist. Re-measured: every painted patch now belongs to one of the 24 named districts. [DECIDED]
+- 2026-11-30: Clicking a location opens a real pop-up with inventory, vehicles, crew, history and all important info. [DECIDED]
+- 2026-11-30: Use the icons from the Word files for each building type and specialisation (legend, build menu, map). [DECIDED]
+- 2026-11-30: Build tab layout: Bone 17 and La Cattedrale sections, every building with its icon, a fits/no tag, an ⓘ with the doc text, a description from OPERATION STRUCTURE, and a green/red BUY button. [DECIDED]
+- 2026-11-30: Small print becomes ⓘ info icons; gamey, dynamic, mafia-like. [DECIDED]
+- 2026-11-30: World map and state maps like Project Zomboid in the mob theme. States unlock with power; continents unlock by sending people to search for connections. Bulk deals and farms go through negotiation pop-ups (negotiator skill plus global and regional reputation), and we handle the transport. [DECIDED]
 - 2026-11-30: Hand-made detail for LA, California, the 21 US hub cities and the origin countries; template-generated regions elsewhere. [PROPOSED]
 
 ---
