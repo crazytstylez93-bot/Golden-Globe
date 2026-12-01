@@ -98,6 +98,12 @@ Tags: **[DECIDED]** owner said so · **[PROPOSED]** my default · **[MISSING]** 
 - 2026-12-01: Rival gangs play (weekly moves, wars, alliances, coalitions), framing with gang colours with a backlash pop-up, a news ticker with known facts only, a war overlay with district marks only. Built in v16. [DECIDED]
 - 2026-12-01: Fall guys and the prison system are v18; the earlier v17/v18 list moves to v19/v20. [DECIDED]
 - 2026-12-01: The owner said "merge": v13–v17 are merged into `main`. [DECIDED]
+- 2026-12-01: v18 fall guys and prisons and v19 quests, building upgrades, the home ladder and badges are built (owner: "do v18 and 19"). Numbers [PROPOSED]. [DECIDED]
+- 2026-12-01: The home is family only: no business, no prisoners, no bodies there (Family Firewall); the family pizzerias and Nonna's Cuts are never used for disposal. [DECIDED]
+- 2026-12-01: v20 built: stock market (16 companies + a Virelli IPO), weekly temptations (12 kinds), 41 achievements and a Hall of Fame, the epilogue (four endings), the Fleet diagram, chapter bars in the Dossier, every ⓘ opens Codex › Guide. [DECIDED]
+- 2026-12-01: Capos (owner's request): a made man runs a district on his own but only does business (lines, recruits, building crews, buildings on free ground). Against other gangs he only asks: approve / deny / another proposal for taking corners; a council meeting of the High Command for blood (drive-by, kidnap, hit, war, anything during a crackdown or against La Eme's sets). System lieutenants never touch other gangs either. Built in v20c. [DECIDED]
+- 2026-12-01: Fixed: warehouses (kind "wh") never counted for the "Own a warehouse" and "cartel buildings" goals or for cartel power, so the ladder could not pass Plaza Control. [DECIDED]
+- 2026-12-01: Balance from three 20-year autopilot runs (v20b), all [PROPOSED]: own and federal heat capped 0–100 with a faster own-heat cool-down; scares add Fear one time in four and +1 heat; crackdown meter — violence ×0.6, lines count by square root, the city forgets faster, −30 after a crackdown and 60 calm days; laundering adds a third of the own heat; cases can only reach a grand jury with 10+ buildings and RICO with an HQ; cheaper fall guys; quest steps 60 days; temptation checks cut the catch by 30% (not half) and laundering bonuses from deals cap at +30%; the save prunes old case people, closed cases, building histories and departed recruits. [DECIDED]
 
 ## 3. Story hooks (from the old chapters; used or left)
 

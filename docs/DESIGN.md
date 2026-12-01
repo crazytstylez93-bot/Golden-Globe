@@ -216,6 +216,7 @@ Cocaine, heroin, meth, fentanyl (pills), crack, plus the fictional **Queen's Nig
 - **Family:** the Virelli family tree (Nonna, Paolo, Sofia, Carmela, cousins…) is known from day 1 and appears in events. Members can be drawn in one by one when trust and story allow. The **Family Firewall** from Chapter 2 applies: no open crime talk in front of the family.
 - **Minors** (Gianna 17, Danny 14, Nina 13, Mateo 5) are family background only and never take part in crime [PROPOSED].
 - **Role perks (automation):** each filled High Command role automates a system (section 13, tip 1).
+- **Personal quests, building upgrades, the home ladder, badges** [DECIDED 2026-12-01, built in v19, numbers PROPOSED]: eight quest kinds for made men (three self-checking steps, a final choice, loyalty locked at 100); two branches × three tiers per building kind; five homes from the Florence house to Palos Verdes with family events; badges with loyalty rings and portraits. See SESSION_NOTES Session 5.
 - **Lieutenants** [DECIDED 2026-12-01, built in v13, numbers PROPOSED]: a made man runs one system with a standing order (Family & Crew › Lieutenants): 🧼 Laundering (wash dirty cash above a limit, daily), 💊 Street (a starter line at every empty trap house, daily, monthly budget), 👥 Crews (fill building crews, Mondays), 🔭 Scouting ($3,000 a run on the gang you know least, Mondays). Cut 2% of what he handles; he acts on 55% + loyalty × 0.45% of the days. Reports go to the Log and the page's Reports table.
 - **Monthly briefing** [DECIDED 2026-12-01, built in v13]: on the 1st a pop-up (optional) and a 📋 alert tile with last month's income/costs/net and 3–5 items with buttons: what needs you, what earned most, the biggest threat, what the lieutenants did.
 - **Recruits and crews** [DECIDED 2026-12-01, numbers PROPOSED, built in v9]:
@@ -310,7 +311,7 @@ Gaps, my proposal:
 - **Crackdown meter** [DECIDED 2026-12-01, built in v14, numbers PROPOSED]: the city's anger 0–100 (Finances › Bribes & Law); 50 Pressure, 75 a 21-day Crackdown with line busts. See SESSION_NOTES Session 4.
 - **Investigation ladder** [DECIDED 2026-12-01, built in v15, numbers PROPOSED]: detective → task force → grand jury → RICO; evidence pieces with bribe / scare / frame (Finances › Investigation). RICO is a four-choice pop-up and never ends the game.
 - **Cases** [DECIDED 2026-12-01, built in v17, supersedes the single ladder; numbers PROPOSED]: one file per crime (drug, murder, violent, robbery, money); patrol report → detective → task force → grand jury → RICO; people with profiles, ★ major witnesses, ???? until scouted; scout / bribe / scare / take an adult relative / kidnap → question (night, week, month) → release, turn or kill; 38 disposal methods tied to owned companies, vehicles and contacts, tracked on the map; guards rise after a miss; media posts and police briefings with 54 ways to play on them (Finances › Cases). Children of targets: words only, never acted on.
-- **Fall guys and prisons** [PROPOSED, v18]: someone takes the blame for monthly money, a release payout by years × prison security, lawyers; inmates become recruits; missed payments make them flip.
+- **Fall guys and prisons** [DECIDED 2026-12-01, built in v18, numbers PROPOSED — see SESSION_NOTES Session 5]: someone takes the blame for monthly money, a release payout by years × prison security, lawyers; inmates become recruits; missed payments make them flip.
 
 - **Heat** per district, city and state (0–100). The law escalates: LAPD patrol → Vice/Gang detectives → Sergeant → City Narcotics → DEA → FBI → RICO case. Each step brings raids on your buildings, arrests and seizures.
 - **Bribes** (section 7.3) lower heat and give warnings before raids.
@@ -386,6 +387,15 @@ The ladder: Bone 17 turf T1–T5 (GANG POWER template counts) → La Cattedrale 
 6. **Tiers 10–15**: compete directly with Sinaloa and 'Ndrangheta for the world crown.
 
 ---
+
+## 14b. Late game and automation  [DECIDED 2026-12-01, built in v20/v20c, numbers PROPOSED]
+
+- **Stock market** (Finances › Stock Market): 16 companies in 12 sectors, prices derived from the seed plus shocks from your actions (casino heist → gaming shares, crackdown → security); dividends quarterly; shorts up to 50,000 shares; insider trading can open a money case; Virelli Cultural Holdings IPO (Legal 40, City Kingpin, enough fronts) raises 30% of the companies' value in clean money.
+- **Weekly temptations**: one of 12 offers every Monday for 3 days; check it out ($2,000) to see and cut the catch; take it or walk away.
+- **Achievements**: 41 in bronze, silver and gold (Dossier › Hall of Fame) plus records.
+- **Epilogue**: at the Sovereign World Order, four endings by Legal and Underworld reputation (The Pope, The Senator, The King, The Ghost); the game goes on.
+- **Capos and the council**: see DECISIONS 2026-12-01.
+- **Tab tweaks**: Fleet diagram (garage → vehicle → job), chapter bars on every Dossier page, every ⓘ opens Codex › Guide on its entry.
 
 ## 15. Screens  [DECIDED 2026-11-30 — built in v1]
 
