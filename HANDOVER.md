@@ -1,4 +1,4 @@
-# Golden Globe — Handover (end of Session 3, v12)
+# Golden Globe — Handover (end of Session 3, v12 — merged into main)
 
 ## Files in the repo (main)
 
@@ -36,11 +36,33 @@ Work happens on the session's work branch; `main` is updated only when the owner
 - Fill the thin LA districts (Santa Monica, Marina del Rey, LAX, El Segundo, Hawthorne, Gardena, Inglewood, Compton) with gang data.
 - Delete the leftover Word lock files (`~$*.docx`, `~WRL*.tmp`) in the source folders (ask first).
 
-## Next (owner's list, in order)
+## Next (owner's list for the new chat — build in this order, ask before anything big)
 
-1. Lieutenants with standing orders that automate systems.
-2. A morning briefing card.
-3. Market prices that move; heists (organized crimes with roles); the police investigation ladder up to RICO; rival AI that expands and wars; achievements; Luis's home ladder.
+**A. Fun and automatic (from the genre research: Cartel Tycoon, Empire of Sin, Torn, Schedule I, Stellaris / Crusader Kings)**
+1. **Lieutenants automate.** A made man on a system with standing orders: keep lines stocked, re-buy when a building falls, wash all dirty cash over $X, scout new districts weekly. He works alone and reports in the Log. (Schedule I: employees run the work.)
+2. **Morning briefing.** Every in-game morning one card with 3–5 items: what needs you, what earned most, the biggest threat — each with a button. (Stellaris / CK: "what needs my attention".)
+3. **Cash moves physically.** Dirty cash travels by car from trap houses to fronts; a cash van can be robbed. A city-wide **crackdown meter** driven by citizens' anger. (Cartel Tycoon.)
+4. **Prices that move.** A street price chart per drug and city, reacting to your sales, rival busts and shipments — sell when prices peak.
+5. **Heists / organized crimes.** Multi-week jobs (armoured truck, port container, casino vault) with roles to fill (driver, hacker, muscle, inside man) and a planning board with photos and red strings. (Torn.)
+6. **The investigation ladder.** Detective → task force → grand jury → RICO; you see which evidence they hold and can bribe, scare or plant evidence at each step.
+7. **Rival AI that plays too.** Gangs expand, open lines, make alliances and war with each other; a news ticker reports it.
+8. **Personal quests and upgrade paths.** A short personal quest for every made man; every building gets its own upgrade path so no two feel the same. Missions keep auto-resolving. (Empire of Sin.)
+9. **Luis's home ladder.** Florence house → apartment → villa in the hills, with perks and family events. (Torn homes.)
+10. **A stock market** where the projects' companies trade. (Torn.)
+11. **Weekly temptations.** One timed offer a week that is too good to be true: a cheap tonne of cocaine, a judge for sale.
+12. **Achievements and a hall of fame.** "First $1M", "No arrests for a year", "A district with zero heat".
+13. **Endgame.** "Sovereign World Order" unlocks a short victory epilogue story.
+
+**B. Make each tab easier to read**
+- Map: a mini-overview corner ("3 alerts · 1 threat · 2 builds ready").
+- Operations: one "Empire health" card on top — net a month, the bottleneck, buildings that lose money.
+- Missions: a "Suggested targets" list ranked by loot ÷ risk.
+- Logistics: a mini distribution diagram on Fleet showing where each vehicle is used.
+- Family & Crew: portraits or initials badges for each person, loyalty as a coloured ring.
+- Underworld: a war-map overlay showing who fights whom.
+- Finances: one "where did my money go this month" bar chart.
+- Dossier: a story progress bar per chapter.
+- Codex: every ⓘ in the game links to its Codex entry.
 
 ## Text for the new chat
 

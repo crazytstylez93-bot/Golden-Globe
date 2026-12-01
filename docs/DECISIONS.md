@@ -86,6 +86,7 @@ Tags: **[DECIDED]** owner said so · **[PROPOSED]** my default · **[MISSING]** 
 - 2026-12-01: A ★ Reputation tab next to Underworld with a Legal and an Underworld bar from −100 to +100, each with what gives the number. Built in v12. [DECIDED]
 - 2026-12-01: Pictures are saved in the browser's picture store (IndexedDB) so the save is never blocked by the localStorage size limit; Export save carries them. [DECIDED]
 - 2026-12-01: The docs follow the owner's Vespara style: a short HANDOVER, session notes in `docs/SESSION_NOTES.md`, CLAUDE.md with architecture, invariants, verification and standing rules. [DECIDED]
+- 2026-12-01: The owner said "merge": v12 is merged into `main`. The genre-research ideas (A) and the per-tab tips (B) in HANDOVER › Next are the list for the next chat. [DECIDED]
 
 ## 3. Story hooks (from the old chapters; used or left)
 
