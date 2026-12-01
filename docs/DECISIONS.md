@@ -87,6 +87,17 @@ Tags: **[DECIDED]** owner said so · **[PROPOSED]** my default · **[MISSING]** 
 - 2026-12-01: Pictures are saved in the browser's picture store (IndexedDB) so the save is never blocked by the localStorage size limit; Export save carries them. [DECIDED]
 - 2026-12-01: The docs follow the owner's Vespara style: a short HANDOVER, session notes in `docs/SESSION_NOTES.md`, CLAUDE.md with architecture, invariants, verification and standing rules. [DECIDED]
 - 2026-12-01: The owner said "merge": v12 is merged into `main`. The genre-research ideas (A) and the per-tab tips (B) in HANDOVER › Next are the list for the next chat. [DECIDED]
+- 2026-12-01: The briefing is monthly, not daily: a pop-up on the 1st (can be turned off) plus a 📋 alert tile that stays. Built in v13. [DECIDED]
+- 2026-12-01: Lieutenants: a made man runs Laundering, Street, Crews or Scouting with a standing order and reports in the Log; 2% cut, loyalty sets reliability. Built in v13; numbers [PROPOSED]. [DECIDED]
+- 2026-12-01: v13 also adds the map overview corner and the Operations "Empire health" card (from list B). The rest of list A/B follows in v14–v18 in the order of HANDOVER › Next. [PROPOSED]
+- 2026-12-01: The owner asked for v14 and v15 before committing. v14: cash vans, the crackdown meter, moving street prices and the money chart. v15: heists with a planning board, the investigation ladder and suggested targets. All numbers [PROPOSED]. [DECIDED]
+- 2026-12-01: RICO never ends the game: it is a four-choice pop-up that drops the case back down the ladder. [PROPOSED]
+- 2026-12-01: Street prices outside LA are derived from the seed (never stored); only LA's index (which the player moves) is stored. [DECIDED]
+- 2026-12-01: Family Firewall refined by the owner: children of targets may be mentioned as an implied threat in text only; they never appear in the game and no action can target them. Adult relatives can be taken. [DECIDED]
+- 2026-12-01: Cases replace the single investigation ladder: one file per crime, people with profiles (★ major witnesses), scouting, bribes, threats, kidnap and questioning (night / week / month), turning, killing with 38 disposal methods tied to the player's companies, guards that rise after a miss, media posts with 54 ways to play on them, police briefings. Built in v17. [DECIDED]
+- 2026-12-01: Rival gangs play (weekly moves, wars, alliances, coalitions), framing with gang colours with a backlash pop-up, a news ticker with known facts only, a war overlay with district marks only. Built in v16. [DECIDED]
+- 2026-12-01: Fall guys and the prison system are v18; the earlier v17/v18 list moves to v19/v20. [DECIDED]
+- 2026-12-01: The owner said "merge": v13–v17 are merged into `main`. [DECIDED]
 
 ## 3. Story hooks (from the old chapters; used or left)
 

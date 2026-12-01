@@ -33,12 +33,13 @@ A single-file HTML management game: from a small-time hustler in South Los Angel
 - **Reputation (v12):** `repLegal()` and `repUnder()` (−100…+100, rows that give the number), stages `LEGAL_ST` / `UNDER_ST`; the five traits `G.rep` drive the locks.
 - **Pictures (v12):** `GGPics` (IndexedDB `gg-pictures-v1`, WebP ≤1,600 px), frames in `G.pics`, `picBox` / `picFill` / `picEditor`. Export save adds `__pics`; `upgrade` restores them.
 - **Story:** `STORY` events (`storyQueue`, `storyShowNow`, candles), `popup`, front pages `paper`.
+- **v13–v17:** lieutenants `G.lt` / `LT_DO`, monthly briefing `G.brief` (`makeBrief13`, `needs13`, `threat13`), map corner `ov13`, Empire health `health13`; spending `book14`, cash vans `G.cv14`, crackdown `G.cd14`, prices `pxIdx`; heists `G.hs15` / `HEISTS`; rival AI `G.ai16` (`turn16`, wars, `news16`, frames); cases `G.cs17` (`case17Add`, people `per(id)`, jobs `OP17`, disposal `DISP17`, media `media17` / `PLAY17`). `quiet13(fn)` runs game functions without pop-ups.
 
 ## Invariants
 
 - At the start Luis owns only the two family pizzerias (Hard rule 1). Old saves must always load and upgrade by themselves; never ask for a new game.
 - Only Bone 17 and La Cattedrale are drawn on the map (dots, lines, buildings); rivals live in the district panel.
-- Family Firewall: minors are family background only, never in crime; no explicit sexual content in game text.
+- Family Firewall: minors are family background only, never in crime (children of targets: threat words only, never acted on); no explicit sexual content in game text.
 - Projects are derived from the seed: never store a generated project list; store only the player's stakes (with a copy of their project in `stake.p`).
 - Pictures never go into `localStorage`.
 - Numbers not in the source files are marked [PROPOSED] in the docs and explained in an ⓘ in the game.

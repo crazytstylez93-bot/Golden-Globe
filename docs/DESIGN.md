@@ -216,6 +216,8 @@ Cocaine, heroin, meth, fentanyl (pills), crack, plus the fictional **Queen's Nig
 - **Family:** the Virelli family tree (Nonna, Paolo, Sofia, Carmela, cousins…) is known from day 1 and appears in events. Members can be drawn in one by one when trust and story allow. The **Family Firewall** from Chapter 2 applies: no open crime talk in front of the family.
 - **Minors** (Gianna 17, Danny 14, Nina 13, Mateo 5) are family background only and never take part in crime [PROPOSED].
 - **Role perks (automation):** each filled High Command role automates a system (section 13, tip 1).
+- **Lieutenants** [DECIDED 2026-12-01, built in v13, numbers PROPOSED]: a made man runs one system with a standing order (Family & Crew › Lieutenants): 🧼 Laundering (wash dirty cash above a limit, daily), 💊 Street (a starter line at every empty trap house, daily, monthly budget), 👥 Crews (fill building crews, Mondays), 🔭 Scouting ($3,000 a run on the gang you know least, Mondays). Cut 2% of what he handles; he acts on 55% + loyalty × 0.45% of the days. Reports go to the Log and the page's Reports table.
+- **Monthly briefing** [DECIDED 2026-12-01, built in v13]: on the 1st a pop-up (optional) and a 📋 alert tile with last month's income/costs/net and 3–5 items with buttons: what needs you, what earned most, the biggest threat, what the lieutenants did.
 - **Recruits and crews** [DECIDED 2026-12-01, numbers PROPOSED, built in v9]:
   - People come from 10 sources (streets, prison yard, Italian and Dominican connections, veterans, rival defectors, chemists, farmhands, biker prospects, parish). Each source has its own skills, loyalty, fee, wage, arrival time, locks and pros/cons.
   - Building crews follow the docs: division crews (baggers, weigher), cooking crews (lead cook, assistants), prepping crews (pill press), security crews (guards, surveillance), plantation day/night teams and sentries, plus front managers and a council overseer. A staffed building runs better (Family & Crew › Crews).
@@ -224,6 +226,8 @@ Cocaine, heroin, meth, fentanyl (pills), crack, plus the fictional **Queen's Nig
 ---
 
 ## 9. Power, rankings and the link between gangs and syndicates
+
+- **Rivals that play** [DECIDED 2026-12-01, built in v16, numbers PROPOSED]: weekly moves by character, wars over shared or neighbouring districts, alliances, patrons, successions, a coalition against you at 20% of LA; framing with gang colours and backlash; the wire (known facts only); ⚔️ war overlay (district marks only); Underworld › Street War.
 
 ### 9.1 Gang power, per city  [DECIDED data, GANG POWER TEMPLATE]
 - **Assets:** safe house 1⚡, trap house 0.5⚡, front 1⚡.
@@ -261,6 +265,9 @@ Gaps, my proposal:
 ---
 
 ## 10. Logistics — moving product  [DECIDED concept, numbers PROPOSED placeholders]
+
+- **Cash vans** [DECIDED 2026-12-01, built in v14]: line money waits at the trap house and is driven to a front / safe house; vans can be robbed or seized (Logistics › Cash Runs).
+- **Street prices** [DECIDED 2026-12-01, built in v14]: an index per drug and city; LA reacts to sales, busts, crackdowns and shipments and changes fence prices and half of line income (Operations › Street Prices).
 
 - **v10 fleet** [DECIDED 2026-12-01, numbers PROPOSED]: 57 buyable vehicles (cars/vans/SUVs, trucks, boats, planes) with crew seats (driver, trucker, captain, pilot), monthly cost, cargo, hidden compartment, heat ★1–5, speed and range. Garages per building size. Travel time = great-circle distance (×1.3 road, ×1.25 sea) ÷ speed + loading. Build timers per building kind and size; plantations 7 months. The table below is the older catalogue.
 
@@ -300,6 +307,11 @@ Gaps, my proposal:
 
 ## 12. Heat, law and the favour ledger  [PROPOSED]
 
+- **Crackdown meter** [DECIDED 2026-12-01, built in v14, numbers PROPOSED]: the city's anger 0–100 (Finances › Bribes & Law); 50 Pressure, 75 a 21-day Crackdown with line busts. See SESSION_NOTES Session 4.
+- **Investigation ladder** [DECIDED 2026-12-01, built in v15, numbers PROPOSED]: detective → task force → grand jury → RICO; evidence pieces with bribe / scare / frame (Finances › Investigation). RICO is a four-choice pop-up and never ends the game.
+- **Cases** [DECIDED 2026-12-01, built in v17, supersedes the single ladder; numbers PROPOSED]: one file per crime (drug, murder, violent, robbery, money); patrol report → detective → task force → grand jury → RICO; people with profiles, ★ major witnesses, ???? until scouted; scout / bribe / scare / take an adult relative / kidnap → question (night, week, month) → release, turn or kill; 38 disposal methods tied to owned companies, vehicles and contacts, tracked on the map; guards rise after a miss; media posts and police briefings with 54 ways to play on them (Finances › Cases). Children of targets: words only, never acted on.
+- **Fall guys and prisons** [PROPOSED, v18]: someone takes the blame for monthly money, a release payout by years × prison security, lawyers; inmates become recruits; missed payments make them flip.
+
 - **Heat** per district, city and state (0–100). The law escalates: LAPD patrol → Vice/Gang detectives → Sergeant → City Narcotics → DEA → FBI → RICO case. Each step brings raids on your buildings, arrests and seizures.
 - **Bribes** (section 7.3) lower heat and give warnings before raids.
 - **Family Firewall:** when heat reaches the family, story events trigger.
@@ -316,6 +328,8 @@ Gaps, my proposal:
 ## 13. Missions, raids and story
 
 ### 13.1 Missions are sent, not played  [DECIDED — built in v2, 2026-11-30]
+
+- **Heists** [DECIDED 2026-12-01, built in v15, numbers PROPOSED]: six kinds, three offers a month, roles (driver, muscle, hacker, inside man, lookout), three prep steps, a cork planning board with red strings; GO resolves on its own (Missions › Heists). **Suggested targets** on Missions › Now rank scouted spots by loot ÷ risk.
 Only our own things are drawn on the map. Rivals are reached through the district panel: control % → gang → hierarchy and locations (???? until scouted or interrogated) → actions (person: meeting, kidnap, kill; location: scout, raid, burn down, drive-by). The planner picks a team and a leader and shows a risk meter; leader buffs and intel lower the risk.
 
 Choose a target → choose a team → it travels on the map → the mission auto-resolves → a report goes to the Log.
