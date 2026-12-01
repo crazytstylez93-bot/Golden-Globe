@@ -120,6 +120,11 @@ Tags: **[DECIDED]** owner said so · **[PROPOSED]** my default · **[MISSING]** 
 - 2026-12-01 (Session 6, v23): The Queen's Night resin is a farm product with a price, never sold on the street; only La Cattedrale can refine it into Queens Powder, Gold Rocks and Liquid Gold; no street prices for them until the story discovers them. [DECIDED]
 - 2026-12-01 (Session 6, v23): Night is the last quarter of each in-game month (dusk over two days, dawn on the 1st). [DECIDED]
 - 2026-12-01 (Session 6, v23): Logistics opens on the world map with everything that moves and a logistics panel. [DECIDED]
+- 2026-12-01 (Session 6, v24): Luis's rented house is the first trap house (supersedes "only the two pizzerias" in Hard rule 1). [DECIDED]
+- 2026-12-01 (Session 6, v24): Deals start at 1–10 kg and grow with the Underworld name and payments; cartels only through the gangs that buy from them (buying direct costs relation with those gangs) or through met contacts; the boss of a cartel shows only at 80% intel and relation 70+; unpaid debts escalate hurt → taken → killed (own people in the business only). Offers leave the map panel. [DECIDED; numbers PROPOSED]
+- 2026-12-01 (Session 6, v24): Street crews of 4 dealers, a lookout and a hustler, a driver per five crews per district; three levels; lieutenants per district and commanders over a few; a monthly best earner; scouting and raid crews (max ten raid crews). [DECIDED; numbers PROPOSED]
+- 2026-12-01 (Session 6, for v25): A single deal is paid by the end of the next month; unpaid debts keep growing with interest and keep bringing threats, lost reputation, hurt, taken and killed men until paid. Strangers start with negative relations; gangs known through contacts supply first and later buy from us. Every background is 8 sentences; a large pre-made recruit supply from our connections, with a reminder to the owner when it runs low. Crews: leader picked, rest auto-filled; product required; start locations; four armament tiers; pickup crews. Labs need scientists (science skill → purity). [DECIDED; numbers PROPOSED]
+- 2026-12-01 (Session 6, v24): Every name opens a profile (the owner's sketch); titles pay a stipend and loyalty. Loans from banks (medium and large earmarked for the legal business) and gangs. [DECIDED; numbers PROPOSED]
 
 ## 3. Story hooks (from the old chapters; used or left)
 

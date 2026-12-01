@@ -1,4 +1,4 @@
-# Golden Globe — Handover (end of Session 6, v23 — on the work branch, not merged yet)
+# Golden Globe — Handover (end of Session 6, v24 — on the work branch, not merged yet)
 
 ## Files in the repo (main)
 
@@ -35,7 +35,39 @@ Work happens on the session's work branch; `main` is updated only when the owner
 ## Open points
 
 - **v23 to judge after playing (all [PROPOSED]):** first-contact cost, days and chance; reputation speed (1% of the gap a month, max ±8, event points max +25 a month with diminishing returns); old-age death rates (real life tables) and rival attacks on relatives (0.4% a month per gang at −60 or worse); the night quarter of each month.
+- **v24 to judge after playing (all [PROPOSED]):** corners per district and the rival share; the crew split (hustler 12%, dealers 6% each, lookout 4%, driver 5% of the gross inside the doc's 45%), lieutenant 5% / commander 3%; crew levels (8 / 26 weeks, +15% / +30%); deal sizes by name (10 / 25 / 100 / 300 kg) and trust; cartel −20% and bulk; middlemen +15%; pickup risk; 10% a week on overdue debt; loans (8 / 12 / 15% a year; Legal −300 / 150 / 400; earmarked within four months); gang loans 10% a month.
 - **Next (owner):** go over the tabs one by one, starting with a finished city (Los Angeles): tweak and optimise it.
+
+## v25 — the owner's list (Session 6, confirmed; build all of it)
+
+**Deals (bugs + rules)**
+- A single deal shows its cost up front; you can only take it with the cash. It happens once; it must be paid by the **end of the next month** (time to sell the product); paid → it disappears.
+- Not paid: interest grows, the row turns redder the more you miss, and they keep coming — threats, lost reputation, a man hurt, a man taken, a man killed — until it is paid (own people in the business only, never minors or family outside it).
+- Check every date (a drop was shown in "2053": a failed payment pushed `next` by 9999 days). Every deal gets CANCEL (relation penalty). A failed drop says why.
+- The gangs we already know through contacts (F13 via Diego "Little Saint", 18th Street via Emilio, the Dominicans, Adri's Italians …) offer product first; once we have reputation and our own product, they and new ones buy from us.
+
+**Relations** — strangers (gangs and cartels) start negative; gangs where we know people start where it fits.
+
+**Story** — pop-ups random but fitting (F13's "renta" every game must go); a buyer only comes with product, a name and the right contacts; every offer names its product.
+
+**Map** — favourites pins lower (they cover the zoom buttons top right); Build tab: hovering fits / no explains why.
+
+**Profiles** — exactly the owner's sketch: big picture + ADD PICTURE; beside it the rank / level box and the skill list; loyalty under the picture; background; a column of buttons (Gift, Appoint, Meet, Scout, Bribe if official); Abduct / Kill attempt → pop-up with team, how and location; Appoint → Bone 17 / La Cattedrale / Legal holding & asset boxes with vacant seats and YES. Every background a paragraph of **8 sentences**: hand-written for everyone in the files, built from details for generated people.
+
+**People supply** — the more we grow, the more people we need: fresh recruits every month from a large pre-made pool. Read the CONNECTIONS / GANGS / ORGANIZED CRIME files and add people from our closest connections (and where they fit the lines) into the recruit sources; **remind the owner when the pre-made pool runs low** so he can add more.
+
+**Crews**
+- Pick only the leader; the rest auto-fill from the recruit pool (best fits, highest loyalty first).
+- No product in the stash (or no running deal for it) → no street crew.
+- Pick the start location: street crews from a trap / stash house; pilots and ships from an airstrip, dock or port warehouse (our fronts).
+- No start-up fee for a plain crew; **4 armament tiers** cost money and add protection and heat: low (bats, brass knuckles, one hidden gun), medium (a 9mm each, an Uzi, some vests), heavy (several fast guns, a shotgun, a rifle, all in vests), very heavy (fully automatic, vests, hidden flash-bangs and grenades).
+- Pickup crews for deals: pick crews instead of a number of guns; risk by size and armament; driver and people by the car's seats.
+- Crew page: crew size, change the leader, fill empty seats, move people between crews. No 2-person starter lines any more: always full crews.
+
+**Buildings** — Assign lists best fits first (highest loyalty on top); auto-fill picks the best. Trap-house bagging crews: cheap undocumented workers (new recruit source; nationality follows our connections abroad, Mexican first); guards from the pool. Farms: local workers + one of ours flown over to oversee + guards (ours, local military or security). Labs need a **science skill**: 1–4 stars → 25–100% purity; scientists can be found and recruited.
+
+**Media** — bigger gazette and media pop-ups with a reporter's byline; a pool of named journalists who can be investigated later for intel.
+
 - **v22 to judge after playing (all [PROPOSED]):** recruit pool size and churn; family growth rates (births, weddings, Italy); holding owners' salaries, skills and the boss bonus; rental yields and estate managers; arrangement loyalty and walk-outs; biker route fees. Old people never die yet (Nonna would reach 100 in a long save) — decide if the family should also lose people.
 - **Master plans:** the owner's LA step lists add up to 13 safe houses, 30 trap houses and 28 fronts, the final tally says 6 / 10 / 11; titles say 15 and 12 steps, 14 and 10 are written. Tracked as written until the owner decides. Neighbourhoods outside the 24 districts use the nearest district (`NB22`).
 - California cities other than LA have a build list but no street map; the owner decides which city map comes next.
@@ -54,7 +86,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 ## Next (owner's list — build in this order, ask before anything big)
 
-**Version plan [DECIDED, Session 4]:** v13 lieutenants, monthly briefing, map corner, Empire health ✅ · v14 cash vans, crackdown, street prices, money chart ✅ · v15 heists, investigation, suggested targets ✅ · v16 rival AI, framing, the wire, war overlay ✅ · v17 cases, people, bodies, media ✅ · v18 fall guys and prisons ✅ · v19 personal quests, building upgrades, home ladder, badges ✅ · v20 stock market, temptations, achievements, epilogue, tab tweaks, capos and the council, balance from 3 × 20-year backtests ✅ · v21 the world first (world → continent → USA → state → LA with locks), bodies on the world map, 164 more news texts ✅ · v22 members and recruit pool, family tree with roles, Holdings and Estate, two master plans, arrangements, biker contracts, Queen's Night codex ✅ · v23 family deaths, reputation on a 1,000 scale, one drill-down for every country with provinces, back / forward, favourites, first-contact talks, the Logistics world map, the ten visual ideas ✅ A10 stock market, A11 temptations, A12 achievements, A13 epilogue, Fleet diagram, Dossier bars, Codex links.
+**Version plan [DECIDED, Session 4]:** v13 lieutenants, monthly briefing, map corner, Empire health ✅ · v14 cash vans, crackdown, street prices, money chart ✅ · v15 heists, investigation, suggested targets ✅ · v16 rival AI, framing, the wire, war overlay ✅ · v17 cases, people, bodies, media ✅ · v18 fall guys and prisons ✅ · v19 personal quests, building upgrades, home ladder, badges ✅ · v20 stock market, temptations, achievements, epilogue, tab tweaks, capos and the council, balance from 3 × 20-year backtests ✅ · v21 the world first (world → continent → USA → state → LA with locks), bodies on the world map, 164 more news texts ✅ · v22 members and recruit pool, family tree with roles, Holdings and Estate, two master plans, arrangements, biker contracts, Queen's Night codex ✅ · v23 family deaths, reputation on a 1,000 scale, one drill-down for every country with provinces, back / forward, favourites, first-contact talks, the Logistics world map, the ten visual ideas ✅ · v24 map fixes, profiles for every name, street crews (corners, levels, lieutenants, commanders, best earner, scouting and raid crews, seats), Luis's house as the first trap house, the Plug (small deals, cartel access, contacts, escalation, drop points, word on the street, the scale, debt clock, collector, ransom note), loans ✅ A10 stock market, A11 temptations, A12 achievements, A13 epilogue, Fleet diagram, Dossier bars, Codex links.
 
 **A. Fun and automatic (from the genre research: Cartel Tycoon, Empire of Sin, Torn, Schedule I, Stellaris / Crusader Kings)**
 1. ✅ v13 **Lieutenants automate** (as Laundering / Street / Crews / Scouting). A made man on a system with standing orders: keep lines stocked, re-buy when a building falls, wash all dirty cash over $X, scout new districts weekly. He works alone and reports in the Log. (Schedule I: employees run the work.)
@@ -84,4 +116,4 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 ## Text for the new chat
 
-> Read `GOLDEN_RULES.md`, `CLAUDE.md` and `HANDOVER.md` first (do not read `docs/SESSION_NOTES.md` unless you need a specific version; search it by "v12" or the system name). Repo `crazytstylez93-bot/Golden-Globe`, work on the session's branch; merge into `main` only when I say so. The game is `GOLDEN_GLOBE.html` (edit in place, never create other HTML). Follow the "After each request" checklist in `HANDOVER.md`, test in headless Chromium at 2560×1440 (main window and `#map`), send me the zip, and keep answers short — tell me when something is uncertain or a number is your proposal.
+> Golden Globe — next chat. Repo `crazytstylez93-bot/Golden-Globe`, work on the session's branch (v24 is on `claude/peaceful-clarke-xido87`, not merged into main). Read `GOLDEN_RULES.md` first (every request), then `CLAUDE.md` and `HANDOVER.md`; search `docs/SESSION_NOTES.md` and `docs/DECISIONS.md` by version or system ("v24", "Plug", "crews"), never read them whole; `docs/TABS_GUIDE.md` describes every tab. The game is `GOLDEN_GLOBE.html` (edit in place; each version is a new `<script>` block before the data block that wraps older functions; new state gets defaults in newState and upgrade so old saves load by themselves; every page follows the Bribes & Law pattern with a TUTOR ⓘ; new numbers are [PROPOSED]). Build **v25 — the owner's list in HANDOVER › "v25"** (deals and their dates, relations, story fit, profiles exactly like the sketch with 8-sentence backgrounds, a large pre-made recruit supply from our connections with a reminder when it runs low, crews with auto-fill, start locations, four armament tiers, pickup crews, building assignment by best fit, undocumented workers, farm overseers, lab scientists with a science skill, bigger gazettes with named journalists). First tell me in short what you understood and give me **ten ideas** in my style (simple, compact, dynamic, gamey mafia look: pulsing things, metallic shaders, things that move), then wait for my go. After the work: test in headless Chromium at 2560×1440 (every tab, the map window, a month run, an old save), update the docs, send me the zip, and commit and push only when I say so.

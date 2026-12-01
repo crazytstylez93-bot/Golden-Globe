@@ -18,6 +18,7 @@ Bone 17 and La Cattedrale are two separate organisations. The end goal is to com
 ## 2. Hard rules (never break these)
 
 1. **Start from zero.** At the start you own only the two pizzerias. Everything in the source files is a catalogue or a pool of options, not property.
+   - *(2026-12-01, Session 6)* Luis's small rented house on Florence Ave is the first trap house (rented, not bought).
 2. **Everything can be built on the map**, wherever the region suits it and has a free slot. The map drills down: World → continent / US state → city → district / region.
    - *(2026-12-01)* The game always opens on the world map: World → continent (countries) → United States (states) → state (cities) → Los Angeles (districts). What has no contacts yet stays locked.
    - *(2026-12-01, Session 6)* Every country drills down the same way: world → continent → country (provinces / states) → province or state (places, hub cities) → city. A locked country shows one lock in its middle; circles only where you have presence, an open hub or an active deal. A locked hub opens by sending a high-ranking man to meet the clans (first contact).
@@ -76,6 +77,11 @@ Bone 17 and La Cattedrale are two separate organisations. The end goal is to com
 - **The mafia look moves** *(Session 6)*: brass metallic headers with a slow shine, pulsing heat rings on hubs, moving routes that glow red when risky, gold ink spreading where you are (red where the syndicates are), wax seals when something opens, telegraph talks with a burning candle, chip bars, hover cards with a polaroid and one action, a monthly day and night (the last quarter of each month is night). Only transform and opacity animate; reduced motion is respected.
 - **Slow, earned reputation** *(Session 6)*: Legal and Underworld from −1,000 to +1,000; it takes many years of small and large deals, takeovers, kills, alliances and expansions to become a major power.
 - **A living family** *(Session 6)*: people age, are born, marry, arrive from Italy and die (old age, in action, or targeted by rivals — adults only).
+- **Start small, earn it** *(Session 6)*: deals start at 1–10 kg; cartels only through the gangs that buy from them or through contacts you send people to meet; missing a payment hurts, then takes, then kills one of your people.
+- **Every name is clickable** *(Session 6)* and opens a profile: picture, loyalty, background, skills, titles and the actions that fit (gift, appoint, bribe, meet, scout, abduct, kill attempt).
+- **No global clutter** *(Session 6)*: only what concerns you pops up; other people's business goes to the log and the wire.
+- **Tooltips and hover cards open to the top right of the cursor** *(Session 6)* — the owner uses a custom cursor.
+- **Fold-out lists are closed by default** *(Session 6)*.
 - **Fast.** The file opens in well under a second; a game day costs about 1 ms; the map runs at 60 fps. Check this after big changes (headless Chromium).
 - **English only** in the UI, game text, code and docs.
 

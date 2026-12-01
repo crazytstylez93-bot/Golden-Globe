@@ -1,6 +1,6 @@
-# Golden Globe — what every tab does (state at v23)
+# Golden Globe — what every tab does (state at v24)
 
-Taken from the running game: the real tabs and sub-tabs and each page's tutorial ⓘ. 12 main tabs, 78 sub-tabs. v22 added Holdings, Estate, Master Plans, Arrangements and Queen's Night, and rebuilt Family, Recruit, Organigram and Contractors.
+Taken from the running game: the real tabs and sub-tabs and each page's tutorial ⓘ. 12 main tabs, 81 sub-tabs. v22 added Holdings, Estate, Master Plans, Arrangements and Queen's Night, and rebuilt Family, Recruit, Organigram and Contractors.
 
 ---
 
@@ -65,6 +65,7 @@ Family & Crew is everyone around Luis, from blood family to soldiers. A members 
 | Capos | A made man runs a district's business; raids need your OK, blood goes to the council. |
 | Inside | Fall guys in prison: family money, visits, yard protection, appeals, inmate recruits, flips. |
 | Crew | Everyone who works for you with status chips, skills, levels, badges and loyalty rings. |
+| Street Crews | Corner crews as cards (hustler photo, level stars, members, shares), lieutenants and commanders, drivers, scouting crews, raid crews, transport crews. |
 | Recruit | The recruit pool as x of y (grows with the empire); new faces on the 1st, people who wait too long move on; Comings and goings log. |
 | Crews | Building crews (division, security, cooking, plantation, front staff, council); ⚡ Fill. |
 | Activities | 102 events, district to world size, that build ⭐ standing, relations and intel. |
@@ -83,6 +84,7 @@ Underworld is the other players on the board. Rankings shows who is strongest in
 | Syndicates | The 14 world syndicates by tier, where they work, what they move. |
 | Biker Clubs | The biker clubs and their story. |
 | Diplomacy | Relations, sit-downs and monthly buy/sell trade deals. |
+| The Plug | Deals from 1–10 kg upward, middlemen, cartel access and contacts, running deals, the scale, burned bridges. |
 
 ## ★ Reputation
 Reputation shows your two big names, each from −1,000 to +1,000, earned slowly over many years. ⚖️ Legal is how clean you look to banks, councils, judges and newspapers, and it opens bigger projects and better contacts. ☠ Underworld is how the street sees you. Under each bar sit the exact rows that add and cost points, each with an ⓘ on how it is counted. The two pull against each other: fear hurts the legal name, and looking too legal makes the street wonder. Standing by place shows your name in every district, city, state and continent, which lowers bribes, mission risk and project prices there.
@@ -100,6 +102,7 @@ Finances is the money and the law. The Monthly Overview gives income and costs a
 | Monthly Overview | Expected and actual income and costs, 6-month history, where the money went (20 categories). |
 | Dirty Cash | Cash that cannot be shown; buying with it raises heat. |
 | Laundering | Wash dirty cash through fronts up to their monthly revenue; Wash all. |
+| Loans | Bank loans (small, medium, large — the bigger ones for the legal business) and gang loans. |
 | Real Estate & Investments | Serrano Vista and other long investments that pay back clean. |
 | Stock Market | 16 companies, dividends, shorts, insider-trading risk, the Virelli IPO. |
 | Bribes & Law | The payroll (political, military, law, working class), local and federal heat, the crackdown meter. |
