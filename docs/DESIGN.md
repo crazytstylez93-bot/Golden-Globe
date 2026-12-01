@@ -48,7 +48,7 @@ Pizzeria ownership [PROPOSED]: the pizzerias belong to the family (Uncle Paolo r
 - **Story pop-ups pause the game** (choices, sit-downs, family events, betrayals).
 - **Reports do not pause.** Raid reports, earnings, arrivals and seizures go into the **Log**, with a small toast. You can pause yourself at any time.
 - Tick model [PROPOSED]: **one tick = one in-game day**. Movement, missions and heat run daily. Crew profits, overhead, rent, bribes and the renta tax are paid **monthly** on the 1st (matching the source tables, which are monthly).
-- At ×1, one day takes about 2 seconds of real time [PROPOSED].
+- At ×1, one day takes 4 seconds of real time [DECIDED 2026-12-01; was 2 s].
 
 ---
 
@@ -216,6 +216,9 @@ Cocaine, heroin, meth, fentanyl (pills), crack, plus the fictional **Queen's Nig
 - **Family:** the Virelli family tree (Nonna, Paolo, Sofia, Carmela, cousins…) is known from day 1 and appears in events. Members can be drawn in one by one when trust and story allow. The **Family Firewall** from Chapter 2 applies: no open crime talk in front of the family.
 - **Minors** (Gianna 17, Danny 14, Nina 13, Mateo 5) are family background only and never take part in crime [PROPOSED].
 - **Role perks (automation):** each filled High Command role automates a system (section 13, tip 1).
+- **Recruits and crews** [DECIDED 2026-12-01, numbers PROPOSED, built in v9]:
+  - People come from 10 sources (streets, prison yard, Italian and Dominican connections, veterans, rival defectors, chemists, farmhands, biker prospects, parish). Each source has its own skills, loyalty, fee, wage, arrival time, locks and pros/cons.
+  - Building crews follow the docs: division crews (baggers, weigher), cooking crews (lead cook, assistants), prepping crews (pill press), security crews (guards, surveillance), plantation day/night teams and sentries, plus front managers and a council overseer. A staffed building runs better (Family & Crew › Crews).
 - **Blood Rules I–VI** drive loyalty events: a betrayal must be answered by the sponsor; a fallen member is replaced within 7 days; debts are eternal (section 12).
 
 ---

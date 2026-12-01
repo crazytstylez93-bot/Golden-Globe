@@ -19,7 +19,7 @@ Never silently delete a decided rule; supersede it with a dated line. Tags: [DEC
 
 ## 1. STATUS (rewrite every session)
 
-*1 December 2026, session 1 (v8). v5–v8 are merged into `main`.*
+*1 December 2026, session 2 (v9). v5–v9 are merged into `main`.*
 **Version 1 is built: `GOLDEN_GLOBE.html`** (repo root, about 130 KB, one file, works offline from `file://`).
 
 What it has:
@@ -204,8 +204,46 @@ Tested in headless Chromium (desktop and Pixel 7): no page errors, no sideways s
   - The frame loop started a new 100 ms timer on every animation frame, so the game slowed down the longer it ran. The clock timer now starts once.
   - Fixed a v7 bug: counter-moves did not record the last hit (`tgt.f`).
 
+**v9 (1 December 2026, session 2): crews on the map, recruits, distribution, the layout pass.**
+- **Normal speed is 4 seconds a day** at ×1 (Menu: 2/3/4/6/8 s). Old saves on the old 2 s default move to 4 s once.
+- **Corner crews and the supply car (map).**
+  - Each street line shows its crew as gold dots that stay around their corner (a ring marks the corner), plus a dashed run route.
+  - A car dot does a two-day run: stash (safe house, else warehouse, else the Florence house) → trap house (📦 pick-up) → corner (🤝 hand-over; the crew walks up to the car) → back with the cash (💵).
+  - People on a building crew walk around that building as small dots. Hover any dot for the name.
+- **Family & Crew › Recruit** (10 sources, new faces every week, seeded).
+  - Sources: 🏚️ the streets, ⛓️ the prison yard, 🇮🇹 Italian connections, 🇩🇴 Dominican connections, 🎖️ military veterans, 🔄 rival defectors, 🧪 chemists & students, 🌾 local farmhands, 🏍️ biker prospects, ⛪ parish & community (adults only).
+  - Each source has its pros and cons in the game: skill ranges, loyalty, fee, monthly wage, arrival time, locks, and effects. Examples: prison gives Fear +1, federal heat +1 and −5 with one gang; Italians give Honour +1, start at level 2 and take 21 days; defectors reveal 2 spots but 1 in 5 is a plant; street recruits get −5% risk in their home district; parish people never do violence.
+  - Recruits join the crew, so they work lines, missions and building crews. Wages are paid on the 1st; missed wages cost loyalty and people leave. Low-loyalty corner workers can talk when district heat is over 60.
+- **Family & Crew › Crews:** building crews from the docs (CREWS STREET AND BLOCK COVERAGE, OPERATION STRUCTURE). Numbers are [PROPOSED].
+  - Division crew at a trap house: +10% line income.
+  - Security crew at a safe house: up to 60% chance to drive off a rival strike.
+  - Warehouse crew: −1% seizure per full crew (max −5%).
+  - Cooking crew in a lab: +15% output.
+  - Plantation teams: +15% harvest.
+  - Front manager: laundering fee 7%.
+  - Council overseer at an HQ: +5% on every crew.
+- **Logistics › Distribution:** the chain plantation → lab → stock abroad → in transit → warehouses/stash → trap houses → corners, with animated product flows.
+  - Filters: product, stage on/off, abroad/LA, district.
+  - Summary cards on top, and a "corner demand vs. supply" table.
+  - Logistics › Routes lists every leg.
+- **Layout pass (the 5 starred fixes):**
+  - Every long table has sticky headers and click-to-sort columns; a filter box appears above tables of 14+ rows.
+  - Crew and Contacts get status chips.
+  - Alert tiles are grouped by kind with a counter; a group opens as a list ("Remove all").
+  - Mission planner and line pop-up fit the screen, with the crew in a grid sorted by the skill the job uses.
+  - Activities is a board with one column per size, cheapest first.
+  - Finances › Monthly Overview is a dashboard: clean in, dirty in, costs, net, expected per month and this month so far.
+- **Bug fixes:**
+  - The "till NaN" crew status.
+  - Dirty Cash now shows the real amount and its sources.
+  - The monthly-earnings headline counts the buildings.
+  - Routes and Contractors show live status.
+  - Diplomacy shows the real relations (enemies first), with renta to La Eme.
+  - The "version 4/6" placeholders are gone; the Menu shows v9.
+  - The money float no longer covers the top bar.
+  - The world breadcrumb is right.
+
 **Next:**
-- a layout pass to make every tab easier to read (see the handover text the owner got for the next chat);
 - city maps for the hub cities;
 - a balance pass after the owner has played (activity prices and rewards, counter-move frequency, city-chain income).
 
@@ -277,6 +315,12 @@ Tested in headless Chromium (desktop and Pixel 7): no page errors, no sideways s
 - 2026-12-01: "VIP parties with escorts" is written as models and paid hostesses, implied and never shown (Hard rule 6). [DECIDED]
 - 2026-12-01: Text from the source files that breaks Hard rule 6 (explicit text, children in crime) is filtered out when it is extracted. [DECIDED]
 - 2026-11-30: Hand-made detail for LA, California, the 21 US hub cities and the origin countries; template-generated regions elsewhere. [PROPOSED]
+- 2026-12-01: The layout pass follows the Finances › Bribes & Law pattern: filters on top, summary cards, columns by category, sortable sticky tables, ⓘ instead of small print, green/red buttons. The owner asked for the 5 starred fixes plus bugs; built in v9. [DECIDED]
+- 2026-12-01: Normal speed is 4 s a day at ×1. This supersedes the 2 s of 2026-11-30. [DECIDED]
+- 2026-12-01: Crews and cars are dots on the map: corner crews stay around their corner, and a supply car runs stash → trap house → corner. [DECIDED]
+- 2026-12-01: Logistics gets a distribution map from plantation to the corner, with filters. [DECIDED]
+- 2026-12-01: Recruits come from sources (streets, prison, overseas Italian connections and more), each with pros and cons; crews are made from recruits, with crew types from the docs. [DECIDED] Sources, numbers and crew bonuses: [PROPOSED].
+- 2026-12-01: The owner said "push and merge": v9 is merged into `main`. [DECIDED]
 
 ---
 
@@ -302,7 +346,8 @@ Tested in headless Chromium (desktop and Pixel 7): no page errors, no sideways s
   9. The map opens as the empire tiers up.
   10. Godfather presentation: sit-downs, telegram reports, organigram, crest.
 - Fill the thin LA districts (Santa Monica, Marina del Rey, LAX, El Segundo, Hawthorne, Gardena, Inglewood, Compton) using the turf-tier rules.
-- Layout pass for readability on every tab (the next chat's task).
+- Next layout pass: the per-tab top fixes given to the owner at the end of session 2 (v9).
+- Recruit ideas not built yet: see the session-2 list (cousins who ask in, rehab/halfway houses, ex-cops, hackers, smugglers' families, loyalty events, crew traits, a training camp).
 - Delete the leftover Word lock files (`~$*.docx`, `~WRL*.tmp`) in the source folders (ask first).
 
 ---
@@ -360,3 +405,7 @@ Reading tip: convert with `pandoc -t gfm --wrap=none` into the scratchpad and gr
   - v6: region maps abroad (37 regions), building abroad with land rights, the Queen's Night discovery, monthly production in labs and farms, ship home, selling with market saturation, the balance pass. On the work branch; merging into main waits for the owner's OK.
   - v7 (1 Dec): the payroll of about 1,100 people with map filters, federal heat, named rival spots and lore, Activities, Luis's file, Serrano Vista, the story engine (21 events), the empire ladder T1–T15 and GOLDEN_RULES.md. On the work branch; merging into main waits for the owner's OK.
   - v8 (1 Dec): story candles, counter-moves, heat weather, front pages, city chains, 102 activities with standing, and the clock-timer fix. v5–v8 merged into main with the owner's OK.
+- **2026-12-01, session 2 (v9):**
+  - Layout and readability review of every tab: screenshots at 2560×1440, a list per tab, 5 starred fixes.
+  - Built v9: 4 s days, corner crews and the supply car, Recruit (10 sources) and Crews (building crews from the docs), Logistics › Distribution and Routes, the 5 starred layout fixes and the bugs from the review.
+  - Tested in headless Chromium (main and map window, old-save upgrade): no page errors. Pushed and merged into `main` with the owner's OK.

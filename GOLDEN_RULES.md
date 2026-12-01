@@ -20,7 +20,7 @@ Bone 17 and La Cattedrale are two separate organisations. The end goal is to com
 1. **Start from zero.** At the start you own only the two pizzerias. Everything in the source files is a catalogue or a pool of options, not property.
 2. **Everything can be built on the map**, wherever the region suits it and has a free slot. The map drills down: World → continent / US state → city → district / region.
 3. **Time**
-   - Play and ×1/×2/×4/×8 sit to the left of the date and time, top right.
+   - Play and ×1/×2/×4/×8 sit to the left of the date and time, top right. Normal speed (×1) is 4 seconds a day.
    - **Story pop-ups pause** the game. Reports (raids, earnings) go to the Log and the alert tiles, and do not pause.
 4. **Missions are sent, not played.** Pick a team and a leader, watch the risk meter, and the team travels on the map. The mission resolves on its own and a report arrives. Missions breed new missions and story.
 5. **Power is linked.** Gangs answer to patrons (La Eme, CJNG, Triads, Bratva…). Hitting a gang lowers its ⚡ and its patron's.
@@ -80,6 +80,8 @@ Bone 17 and La Cattedrale are two separate organisations. The end goal is to com
 | Story on the map | Events wait as a 🕯️ candle on the map: click it to zoom in and open the event. Rivals' counter-moves pulse red; helicopters circle hot districts; front pages follow big events; every new state starts a 10-step city chain. |
 | Activities | 102 events in three kinds (gang, cartel, extravagant) and five sizes, from a district to the world. They build ⭐ standing in that place, relations with invited powers, intel, contacts and opportunities. The price rises with repeats and guests. |
 | Payroll (bribes) | About 1,100 generated people, filtered World → continent → state → city → district, in 4 columns (political, military, law, working class). Low ranks cool a district; high ranks cool the federal heat; working-class people help cargo and intel. |
+| Crews | Recruits come from 10 sources with pros and cons. They work corners, missions and building crews (division, cooking, security, plantation, front, council); crews are dots on the map, and a supply car runs stash → trap → corner. |
+| Distribution | Logistics › Distribution shows plantation → lab → transport → warehouse → trap house → corner, filterable. |
 | Heat | 🔥 local heat (per district, plus your own) and 🦅 federal heat. Kills, drive-bys and seizures raise it; the payroll lowers it. |
 | Money | Dirty and clean cash. Fronts launder up to their revenue (10% fee). Prices follow the US DISTRIBUTION tables; market saturation is reset monthly. |
 | Randomness | Seeded (`frac(seed…)`, `rng(seed)`), so loot, events, people and regions can be reproduced. Never bare `Math.random()`. |
