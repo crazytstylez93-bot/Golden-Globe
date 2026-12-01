@@ -77,6 +77,8 @@ Bone 17 and La Cattedrale are two separate organisations. The end goal is to com
 |---|---|
 | Growth ladder | Bone 17 turf T1–T5 → La Cattedrale T1–T5 (13 / 36 / 56 / 86 / 100⚡) → global T6–T15, ending at the Sovereign World Order. Each tier is a set of goals, and every tier-up is a story beat. |
 | Story engine | Events with conditions, priority and follow-ups. At most one every 3 days (follow-ups can come sooner). They run on the main window only and pause the game. |
+| Story on the map | Events wait as a 🕯️ candle on the map: click it to zoom in and open the event. Rivals' counter-moves pulse red; helicopters circle hot districts; front pages follow big events; every new state starts a 10-step city chain. |
+| Activities | 102 events in three kinds (gang, cartel, extravagant) and five sizes, from a district to the world. They build ⭐ standing in that place, relations with invited powers, intel, contacts and opportunities. The price rises with repeats and guests. |
 | Payroll (bribes) | About 1,100 generated people, filtered World → continent → state → city → district, in 4 columns (political, military, law, working class). Low ranks cool a district; high ranks cool the federal heat; working-class people help cargo and intel. |
 | Heat | 🔥 local heat (per district, plus your own) and 🦅 federal heat. Kills, drive-bys and seizures raise it; the payroll lowers it. |
 | Money | Dirty and clean cash. Fronts launder up to their revenue (10% fee). Prices follow the US DISTRIBUTION tables; market saturation is reset monthly. |

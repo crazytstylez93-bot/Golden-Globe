@@ -19,7 +19,7 @@ Never silently delete a decided rule; supersede it with a dated line. Tags: [DEC
 
 ## 1. STATUS (rewrite every session)
 
-*1 December 2026, session 1 (v7).*
+*1 December 2026, session 1 (v8). v5–v8 are merged into `main`.*
 **Version 1 is built: `GOLDEN_GLOBE.html`** (repo root, about 130 KB, one file, works offline from `file://`).
 
 What it has:
@@ -173,10 +173,41 @@ Tested in headless Chromium (desktop and Pixel 7): no page errors, no sideways s
   - Old saves catch up quietly (no double rewards).
 - **`GOLDEN_RULES.md`** (new): the most important rules and how the owner likes the file. `CLAUDE.md` points to it first.
 
+**v8 (1 December 2026): the map tells the story, activities build standing.**
+- **Story candles.**
+  - A story event no longer opens at once: a 🕯️ candle appears on the district plus a red alert tile.
+  - Clicking either pauses the game, zooms the map in and opens the pop-up. It opens by itself after 2 days.
+  - With the map window open, the map window zooms and the main window shows the pop-up.
+  - City-chain events have a candle on the US map.
+- **Rival counter-moves.**
+  - After you hit a gang (35% a day for 12 days), or when a gang's relation is −20 or lower (10% a day), that gang plans a strike on one of your LA buildings in 4–7 days.
+  - The district pulses red with a ⚠️ marker (click it to open the district).
+  - A successful raid, drive-by, kidnap, kill or burn against that gang in that district stops it (Fear +1). Otherwise they take dirty cash and 20% of the stash, raise heat, and may hurt a crew member.
+- **Heat weather.** Helicopters with searchlights circle the 4 hottest districts (heat ≥ 60). Federal heat darkens the map edges (fog from 🦅 10 to 80).
+- **Front pages.**
+  - Big events drop a newspaper on screen ("Los Angeles Evening Herald"); click it to dismiss, or it fades after 9 s.
+  - Triggers: C and D story choices, tier-ups, kills, drive-bys, arson and kidnaps (60%), seized shipments, counter-move strikes, big activities and city-chain milestones.
+  - Archive: Dossier › Front Pages.
+- **City chains.**
+  - Opening a state starts the San Diego 10-step plan as a story chain in that state's first hub city: soft entry → connections → houses → corners → labs → border or port → routes → cartel partner → air and road → political shield.
+  - Each step costs $7.5k–$295k (A/B/C/D) and adds monthly dirty income and ⚡. Steps 6, 8 and 10 have extras (seizure −2%, Sinaloa +8, federal heat −10).
+  - Progress: Operations › Expansion.
+- **Activities (Family & Crew › Activities): 102 events.**
+  - 20 street activities and 30 Knock Knock activities from THINGS TO DO, plus 52 new ones: 15 gang, 21 cartel and 16 extravagant fun.
+  - Sizes: 📍 district, 🏙️ city, 🗺️ state, 🌍 continent, 👑 world. You pick the place; you can only pick places that are open.
+  - Focus events let you invite gangs or syndicates, for example "Villa Dinner with Cartel Leaders" with up to 6 syndicates.
+  - Price: +25% for every time the same event was held in the last 30 days, and +40% for every extra guest.
+  - Rewards (seeded random): ⭐ standing in that place; reputation (gang: cred, fear, respect; cartel: respect, image, honour; fun: image, cred, respect); crew trust; relation +6 to +17 with every guest (and intel on them in a district); 🔎 intel (reveals spots in LA, or −federal heat elsewhere); 📇 contacts (meet a contact, or a payroll person who is introduced: −25% and never refuses); ⏳ opportunities (a weak target or a stash buyer).
+  - Continent events also raise your reputation on that continent; world and continent events give +1 global respect.
+- **Standing** (`G.stand`, per place, 0–100) lowers bribe prices there (up to −30%; a city counts half for its districts, a state a quarter) and mission risk in LA (up to −10%).
+- **Bug fixes**
+  - The frame loop started a new 100 ms timer on every animation frame, so the game slowed down the longer it ran. The clock timer now starts once.
+  - Fixed a v7 bug: counter-moves did not record the last hit (`tgt.f`).
+
 **Next:**
-- city maps for San Diego, San Francisco and the other hubs once states open;
-- more story events per city (the San Diego 10-step plan as a story chain);
-- a deeper balance pass after the owner has played (payroll prices, federal heat speed).
+- a layout pass to make every tab easier to read (see the handover text the owner got for the next chat);
+- city maps for the hub cities;
+- a balance pass after the owner has played (activity prices and rewards, counter-move frequency, city-chain income).
 
 ---
 
@@ -239,6 +270,11 @@ Tested in headless Chromium (desktop and Pixel 7): no page errors, no sideways s
 - 2026-12-01: Prices, rank locks, the 12% honest share and the payroll-missed penalty. [PROPOSED]
 - 2026-12-01: The story engine and the empire ladder (gang T1–T5 → cartel T1–T5 → global T6–T15). This supersedes the 12 goals of v5. [DECIDED]
 - 2026-12-01: `GOLDEN_RULES.md` is the first file to read. [DECIDED]
+- 2026-12-01: The owner said "do the 5 ideas": story candles, rival counter-moves, heat weather, front pages and city chains. Built in v8. [DECIDED]
+- 2026-12-01: Activities are tied to reputation by place (district → city → state → continent → world), with invited powers, rising prices and gang/cartel/fun categories. There are 102 activities. Built in v8. [DECIDED]
+- 2026-12-01: Prices, reward sizes, standing effects and counter-move odds. [PROPOSED]
+- 2026-12-01: The owner said "push and merge": v5–v8 are merged into `main`. [DECIDED]
+- 2026-12-01: "VIP parties with escorts" is written as models and paid hostesses, implied and never shown (Hard rule 6). [DECIDED]
 - 2026-12-01: Text from the source files that breaks Hard rule 6 (explicit text, children in crime) is filtered out when it is extracted. [DECIDED]
 - 2026-11-30: Hand-made detail for LA, California, the 21 US hub cities and the origin countries; template-generated regions elsewhere. [PROPOSED]
 
@@ -266,12 +302,7 @@ Tested in headless Chromium (desktop and Pixel 7): no page errors, no sideways s
   9. The map opens as the empire tiers up.
   10. Godfather presentation: sit-downs, telegram reports, organigram, crest.
 - Fill the thin LA districts (Santa Monica, Marina del Rey, LAX, El Segundo, Hawthorne, Gardena, Inglewood, Compton) using the turf-tier rules.
-- Story ideas with the map (owner to pick):
-  - story markers on the map;
-  - a rival's counter-move shown as a red pulse on the district;
-  - 'heat weather' over districts;
-  - newspaper front pages after big events;
-  - city expansion chains when a state opens.
+- Layout pass for readability on every tab (the next chat's task).
 - Delete the leftover Word lock files (`~$*.docx`, `~WRL*.tmp`) in the source folders (ask first).
 
 ---
@@ -328,3 +359,4 @@ Reading tip: convert with `pandoc -t gfm --wrap=none` into the scratchpad and gr
   - Note: this session built the HTML from part files in the scratchpad. From now on, edit `GOLDEN_GLOBE.html` directly (exact-string patches); the data lines come from `data/*.json`.
   - v6: region maps abroad (37 regions), building abroad with land rights, the Queen's Night discovery, monthly production in labs and farms, ship home, selling with market saturation, the balance pass. On the work branch; merging into main waits for the owner's OK.
   - v7 (1 Dec): the payroll of about 1,100 people with map filters, federal heat, named rival spots and lore, Activities, Luis's file, Serrano Vista, the story engine (21 events), the empire ladder T1–T15 and GOLDEN_RULES.md. On the work branch; merging into main waits for the owner's OK.
+  - v8 (1 Dec): story candles, counter-moves, heat weather, front pages, city chains, 102 activities with standing, and the clock-timer fix. v5–v8 merged into main with the owner's OK.

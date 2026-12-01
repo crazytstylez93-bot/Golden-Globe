@@ -332,6 +332,19 @@ Choose a target → choose a team → it travels on the map → the mission auto
 - Triggers come from the game state: buildings owned, heat, federal heat, gang relations, tiers, states, continents, story paths.
 - To add an event: push an object into `STORY` with an `id`, `pri`, `cond`, `title`, `text` and `choices` (`A_`, `B_`, `C_`, `D_` helpers). Nothing else needs changing.
 
+### 13.2c The map tells the story  [DECIDED 2026-12-01, built in v8]
+- Story events wait as a 🕯️ candle on the district (or on the US map for city chains) plus a red alert tile. A click zooms in and opens the event; it opens by itself after 2 days.
+- Rival counter-moves: the district pulses red before a strike, and hitting that gang first in that district stops it.
+- Heat weather: helicopters over hot districts; federal heat darkens the map edges.
+- Front pages: a newspaper drops after big events. The archive is in Dossier › Front Pages.
+- City chains: the San Diego 10-step plan runs as a story chain in every new state's first hub city (Operations › Expansion).
+
+### 13.2d Activities and standing  [DECIDED 2026-12-01, numbers PROPOSED, built in v8]
+- 102 activities in three kinds (🔪 gang, ⛪ cartel, 🥂 extravagant) and five sizes (district, city, state, continent, world).
+- You choose the place, and for focus events the invited gangs or syndicates. The price rises with repeats (30 days) and with extra guests.
+- Rewards are seeded random: standing in the place, reputation, crew trust, relations with the guests, intel, contacts (including payroll introductions) and opportunities.
+- Standing lowers bribe prices and LA mission risk in that place.
+
 ### 13.3 Tone  [DECIDED, what the owner likes]
 - Cinematic, layered and dark, but warm inside the family.
 - Italian flavour: Catholic noir, saints' candles, the crypt council, Italian mottos.
