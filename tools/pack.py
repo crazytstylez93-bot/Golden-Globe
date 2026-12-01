@@ -12,6 +12,8 @@ README = """GOLDEN GLOBE
    and press ⛶ there for full screen. The first window is your management screen (press ⛶ too).
    Allow pop-ups for the file if the browser asks.
 4. The game saves itself every in-game week (Menu > Export save for a backup file).
+5. Normal speed (x1) is 4 seconds a day; change it in Menu > Settings.
+6. Every page has an (i) next to its title: hover it for a short how-to.
 """
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as z:

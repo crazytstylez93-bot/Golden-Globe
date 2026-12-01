@@ -412,6 +412,42 @@ Older screen notes:
 
 ---
 
+## 16b. Projects — dirty money into legal returns  [PROPOSED 2026-12-01, not built]
+
+The owner wants a way to spend illegal money on big legal projects that pay back clean money (the incentive to keep the empire growing). This builds on Project Serrano Vista (BUSINESS/INVESTMENTS) and the real-estate table (10 types × 5 wealth levels).
+
+**How a project works**
+1. Pick a project type and a size, then a place (an LA district, a hub city, a region abroad). Wealth, zoning and your ⭐ standing there change the price and the return.
+2. Fund it with a mix of clean and dirty money. Dirty money is cheaper (it is your only use for it) but every dirty dollar raises 🦅 federal heat and the chance of an audit. A Front manager, Il Notaio and hackers lower that risk.
+3. It is built in phases (permits → groundwork → construction → opening), each a few weeks to months. Each phase can trigger an event: a councilman wants a favour, a rival burns the site, a journalist digs, the union strikes. A–D choices, as in the story.
+4. When it opens it pays **clean** money every month and gives a perk: laundering capacity, Image, standing, garage or storage space, recruits, or heat cover.
+5. Projects can be sold later for a clean lump sum (a great late-game way to clean a fortune).
+
+**Project catalogue (sizes: medium / large / huge)**
+| Project | What it gives besides clean rent |
+|---|---|
+| 🏘️ Housing (townhouses → apartment blocks → a whole neighbourhood) | Safe-house slots in that district; standing; recruits from the residents |
+| 🏢 Multiple apartment buildings | Steady rent; launders through "tenants"; hiding places for people on the run |
+| 🛍️ Shopping (strip mall → mall → outlet city) | Big laundering capacity (cash businesses); Image |
+| 🏙️ Mixed zoning (shops below, flats above; a full mixed-use quarter) | Rent + laundering + Image; lowers district heat (police see "redevelopment") |
+| 🌳 Park areas and community centres | Standing and Image; Family Firewall friendly; lowers recruitment of rival gangs there |
+| 📦 Self-storage box parks (small → large → regional) | Hidden stash space (extra kg storage outside the warehouses); laundering |
+| 🅿️ Large parking structures | Garage space for fleets (cars and trucks); laundering through cash parking |
+| 🏗️ Construction company (your own builder) | Every later project −15% cost and −20% build time; hides money as "materials" |
+| 🚛 Logistics park near the port or LAX | Truck and container space; seizure risk −2% |
+| 🏨 Hotel and casino resort (huge) | Highest Image; very high laundering; events (Activities) there cost less |
+| ⛪ Church restoration / San Sepolcro | Honour; the crypt for blood oaths; nobody searches a church |
+| 🏥 Clinic or rehab centre | Recruits from the halfway-house source with better loyalty; Image |
+| 🍷 Vineyard / olive estate abroad | A legal export brand: shipments with that brand get −seizure risk |
+
+**Incentives that make it fun**
+- **Returns scale with the city's growth:** projects in districts you control and keep calm pay more (+10% per ⭐ standing tier). War in the district lowers rent.
+- **Synergy bonuses:** housing + park + shopping in one district = "Virelli Quarter" (+25% on all three and a story event).
+- **A city skyline that grows:** finished projects appear on the map as gold outlines; the empire title moves from "Corner Crew" to "Developer" to "Kingmaker".
+- **Milestones on the ladder:** "Wash $10M through projects", "Own a whole neighbourhood", "Open the resort" become goals.
+- **Risk you can see:** an audit meter per project (dirty share × federal heat). An audit can freeze a project's income for a month unless you pay a lawyer or a judge from the payroll.
+- **Prices (first proposal):** medium $2–5M, 6–9 months, 6–9% a year; large $10–25M, 12–18 months, 8–11%; huge $50–150M, 24–36 months, 10–14% plus the perk.
+
 ## 17. Data conflicts to settle  [PROPOSED fix in brackets]
 
 1. Crack street value: $30k/kg (Production Info, Financials) vs $55k/kg (CREWS) [use $30k].

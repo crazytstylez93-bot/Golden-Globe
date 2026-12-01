@@ -38,7 +38,7 @@ A single-file HTML management game: from a small-time hustler in South Los Angel
 
 ## Files
 
-- `GOLDEN_GLOBE.html`: the game (master file; edit it in place with exact-string patches).
+- `GOLDEN_GLOBE.html`: the game (master file; edit it in place with exact-string patches). Each version (v9, v10, v11 …) is its own `<script>` block before the data block; it wraps earlier functions instead of rewriting them (see GOLDEN_RULES section 3).
 - `images/maps/los_angeles.webp`: the owner's painted LA map. **The painting is the map**: district outlines are measured on it.
 - `data/*.json`: embedded in the HTML's data block at the end:
   - `la_districts.json` (`MEASURED`): the district outlines;

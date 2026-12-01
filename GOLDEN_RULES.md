@@ -40,6 +40,16 @@ Bone 17 and La Cattedrale are two separate organisations. The end goal is to com
 - **Two 2560×1440 monitors.**
   - One window is the management screen; the other is the map (⧉ Map window, or `#map` in the URL), full screen (⛶).
   - The two windows are linked live. No phone layout is needed.
+- **Every page follows the Bribes & Law pattern** (decided 2026-12-01):
+  - filters and chips at the top; summary cards with totals; columns by category; highest rank or best value first;
+  - long tables have sticky headers, click-to-sort columns and a filter box;
+  - reference tables fold away (▸ details) or move to the Codex.
+- **Tutorial ⓘ, not small print.** Every page has one ⓘ next to its title: what the page is, how to use it, one tip. Other ⓘ explain a number or a lock. Never leave a paragraph of grey small print on a page.
+- **The map and the management screens are one system.**
+  - Everything you own has 📍 (show on map) on the management screens, and the map's district panel and location files have buttons back to the management screens (Operations, Crews, Fleet, Distribution, Payroll).
+  - New actions started from the map window go through a command (`CMDS`), so they work in both windows.
+- **Things take time and people.** Buildings have a build timer; vehicles need drivers, truckers, captains or pilots; buildings run better with your own crew. Travel time is calculated from distance and speed.
+- **Numbers that are not in the files are marked [PROPOSED]** in the docs and explained in an ⓘ in the game, so the owner can change them.
 - **Gamey, dynamic and mafia-like.**
   - ⓘ info icons instead of small print.
   - Big green/red BUY buttons, with fits / does-not-fit hints.
@@ -55,6 +65,8 @@ Bone 17 and La Cattedrale are two separate organisations. The end goal is to com
   - Every pop-up has poster art and four choices: 🟩 A safe, 🟩 B smart, 🟧 C dangerous, 🟥 D extreme.
   - Choices have consequences that the game remembers (Story Paths).
 - **Old saves always keep working.** The owner plays one long save while the game grows; every new feature upgrades old saves by itself.
+- **How the file grows.** Each version is its own `<script>` block (v9, v10, v11 …) placed before the data block at the end. It wraps the earlier functions (`const _x=fn; fn=function(){…_x()…}`) instead of rewriting them, and adds its CSS to the `<style>` block. New state fields get a default in `newState` and in `upgrade`.
+- **Fast.** The file opens in well under a second; a game day costs about 1 ms; the map runs at 60 fps. Check this after big changes (headless Chromium).
 - **English only** in the UI, game text, code and docs.
 
 ## 4. How we work together

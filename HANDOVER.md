@@ -19,7 +19,7 @@ Never silently delete a decided rule; supersede it with a dated line. Tags: [DEC
 
 ## 1. STATUS (rewrite every session)
 
-*1 December 2026, session 2 (v10). v5–v10 are merged into `main`.*
+*1 December 2026, session 2 (v11). v5–v11 are merged into `main`.*
 **Version 1 is built: `GOLDEN_GLOBE.html`** (repo root, about 130 KB, one file, works offline from `file://`).
 
 What it has:
@@ -257,6 +257,23 @@ Tested in headless Chromium (desktop and Pixel 7): no page errors, no sideways s
 - **Recruit ideas built:** 6 new sources (halfway houses, ex-cops, hackers & accountants, smugglers' families, poached rivals, family through the story — "Frankie Asks", adults only), 8 traits, a training camp (30 days, $5,000, +1 skill, max +2), the blood oath ($10,000, loyalty +20) and 11 High Command posts with effects, loyalty events ("A word in private"), compare up to 3 candidates.
 - **Round-2 layout fixes:** Missions › Now (teams, offers, rival strikes) and report cards with chips; Luis profile card; ⚡ Fill crew buttons; Gangs one-line cards; Syndicates and Biker Clubs in tier columns; Laundering table with Wash all; Real Estate cards; 6-month income/cost chart; Journal timeline; Front Pages clippings; The Ledger; Codex search, Markets and a new How to Play; plan mode one badge per district; bigger crew/car dots; wider crime-wall notes; themed inputs.
 
+**v11 (1 December 2026, session 2): speed check, clutter pass, map ↔ management links.**
+- **Speed:** the file opens in about 0.15 s (also with a big save), a game day costs about 1 ms, the map runs at 60 fps. No slow spots found.
+- **Tutorial ⓘ on every page:** every sub-tab has one ⓘ next to its title with a short how-to (what it is, how to use it, a tip). The tooltip is wider for it.
+- **Clutter removed:**
+  - the line price reference folds away (▸);
+  - small print on Production and the Connections Board moved into ⓘ;
+  - story paths no longer repeat on Missions › Now;
+  - stale texts fixed (Codex › Buildings, How to Play counts).
+- **Transport Planner rebuilt:** load, vehicle (all 57) and from → to (your buildings, hub cities, continents). It shows distance, one-way time, trips, the whole move and heat, the fewest-trip vehicles in that class, and a range warning.
+- **Map ↔ management:**
+  - The district panel's Info tab lists what you own there (status, crew, vehicles, lines), with buttons to Operations, Crews, Fleet, Distribution and the district's payroll.
+  - Location files show the building crew, the garage and the link, with buttons to Crews, Fleet and Link.
+  - Buildings you link in LA are drawn on the map as blue transport lines with a moving van.
+  - Everything works from the map window through commands.
+- **Golden Rules updated:** the page pattern, tutorial ⓘ, map ↔ management, time and people, [PROPOSED] numbers, how the file grows, speed.
+- **Projects system:** written as a proposal in DESIGN section 16b (not built; waits for the owner's OK).
+
 **Next:**
 - city maps for the hub cities;
 - a balance pass after the owner has played (activity prices and rewards, counter-move frequency, city-chain income).
@@ -340,6 +357,10 @@ Tested in headless Chromium (desktop and Pixel 7): no page errors, no sideways s
 - 2026-12-01: Diplomacy holds monthly trade deals (buy or sell X kg at a price). [DECIDED]
 - 2026-12-01: Drug demand per city comes from the docs (CALIFORNIA file); other hub cities scaled by population [PROPOSED]. Queen's Night is always in the Codex. [DECIDED]
 - 2026-12-01: v10 merged into `main` with the owner's OK. [DECIDED]
+- 2026-12-01: Every page gets one tutorial ⓘ (what, how, tip); grey small print goes into ⓘ or folds away. [DECIDED]
+- 2026-12-01: Map and management screens link both ways (📍 on management, buttons back from the district panel and location files). [DECIDED]
+- 2026-12-01: A projects system (dirty money into legal projects with clean returns: housing, shopping, mixed zoning, apartments, parks, storage boxes, parking…) is wanted; design in DESIGN 16b. [PROPOSED, waits for the owner's OK]
+- 2026-12-01: v11 merged into `main` with the owner's OK. [DECIDED]
 
 ---
 
@@ -365,7 +386,8 @@ Tested in headless Chromium (desktop and Pixel 7): no page errors, no sideways s
   9. The map opens as the empire tiers up.
   10. Godfather presentation: sit-downs, telegram reports, organigram, crest.
 - Fill the thin LA districts (Santa Monica, Marina del Rey, LAX, El Segundo, Hawthorne, Gardena, Inglewood, Compton) using the turf-tier rules.
-- Next layout pass: the per-tab top fixes given to the owner at the end of session 2 (v9).
+- **Projects system** (DESIGN 16b): build it when the owner says OK.
+- The ideas list from the end of session 2 (research on Cartel Tycoon, Empire of Sin, Torn, Schedule I and others): automation by lieutenants, a daily briefing, market prices that move, heists, a police investigation ladder, rival AI moves, achievements.
 - Delete the leftover Word lock files (`~$*.docx`, `~WRL*.tmp`) in the source folders (ask first).
 
 ---
@@ -428,3 +450,4 @@ Reading tip: convert with `pandoc -t gfm --wrap=none` into the scratchpad and gr
   - Built v9: 4 s days, corner crews and the supply car, Recruit (10 sources) and Crews (building crews from the docs), Logistics › Distribution and Routes, the 5 starred layout fixes and the bugs from the review.
   - Tested in headless Chromium (main and map window, old-save upgrade): no page errors. Pushed and merged into `main` with the owner's OK.
   - v10 (same session): vehicles and fleet (57), garages, travel times, build timers, Farms/Labs/Warehouses tabs with links, trade deals, city demand, Queen's Night codex, the 10 recruit ideas and the round-2 per-tab fixes. Tested (main + map window, old save): no page errors. Merged into `main`.
+  - v11 (same session): speed check, tutorial ⓘ on every page, clutter pass, Transport Planner on the real fleet, map ↔ management links, blue link lines, Golden Rules updated, projects proposal (DESIGN 16b). Tested (main + map window): no page errors. Merged into `main`.

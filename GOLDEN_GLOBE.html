@@ -372,6 +372,12 @@ details.card summary{cursor:pointer;list-style:none}details.card summary::-webki
 .v10chart{width:100%;max-width:820px;height:auto}
 .v9edges .hit{pointer-events:stroke;cursor:pointer}
 #dpanel .small{font-size:13px}#dpanel .muted{color:#b9a68a}#dpanel .pw{padding:4px 0}
+
+/* ---------- v11: tutorial ⓘ, map ↔ management ---------- */
+#tip{max-width:380px;line-height:1.4}
+.ii.tut{width:19px;height:19px;font-size:12px;background:#3a2a14;box-shadow:0 0 0 2px #c9a24a44}
+.v11here{margin-top:12px;border-top:1px solid #3a2a1c;padding-top:6px}
+.v11btns{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.v11btns .btn{padding:4px 8px;font-size:12px}
 </style>
 </head>
 <body>
@@ -423,7 +429,7 @@ details.card summary{cursor:pointer;list-style:none}details.card summary::-webki
 <script>
 /* ================= GOLDEN GLOBE — DATA ================= */
 "use strict";
-const BUILD_ID = "v10 (2026-12-01)";
+const BUILD_ID = "v11 (2026-12-01)";
 
 /* ---------- products (US DISTRIBUTION TAB / PRODUCTION INFO) ---------- */
 const PRODUCTS = [
@@ -5227,6 +5233,132 @@ animLines=function(){_al10();const g=M.layers.lines;if(!g)return;const key=(G.ow
 /* stale sub-tabs from older versions (Offers, Active, Security) fall back to the first tab */
 const _rp10=renderPage;renderPage=function(id){if(SUBS[id]&&G.ui.sub[id]&&!SUBS[id].includes(G.ui.sub[id]))delete G.ui.sub[id];_rp10(id);};
 if(!MAPWIN){const _st10=start;start=function(){_st10();v10SyncDel();};}
+</script>
+<script>
+/* ================= GOLDEN GLOBE — v11: TUTORIAL ⓘ ON EVERY PAGE, CLUTTER PASS, MAP ↔ MANAGEMENT LINKS ================= */
+"use strict";
+/* ---------- one tutorial text per page (the ⓘ next to the page title). Line 1 = what it is, then how to use it, then a tip. ---------- */
+const TUTOR = {
+	"ops|Buildings":"Everything you own, split into Bone 17 (street) and La Cattedrale (cartel).\nClick a name for its file, 📍 to see it on the map. The crew column shows how full its building crew is.\nTip: green net = it pays for itself. A 🏗️ countdown means it is still being built and earns nothing yet.",
+	"ops|Farms":"Queen's Night plantations abroad.\nPick a region under 'Build a new one', press BUY, then wait 7 months for the first harvest. Link a farm to a lab so the resin goes straight to cooking.\nTip: a farm needs land rights on its continent — negotiate a land deal on the World map first.",
+	"ops|Labs":"Your cook houses.\nChoose what each lab cooks, then link it to a warehouse (or the LA stash) so the product flows on to your trap houses.\nTip: a cooking crew (Family & Crew › Crews) adds +15% output; meth and fentanyl need money for precursors every month.",
+	"ops|Warehouses":"Storage, garages and the hub of your chain.\nLink a warehouse to trap houses to feed their street lines. Bigger warehouses park more trucks — and boats on the coast.\nTip: a warehouse crew lowers seizure risk on every shipment.",
+	"ops|Street Lines":"Your corners: product, crew and money every day.\nOpen a line at a trap house you own. It pays dirty cash daily, adds heat and Bone 17 power.\nTip: above heat 70 a line earns 30% less — put a cop on the payroll in that district.",
+	"ops|Production":"The whole chain at a glance: farms → labs → warehouses → trap houses → corners.\nThe red step is your bottleneck — build or buy there first.\nTip: Logistics › Distribution shows every single link.",
+	"ops|Stash & Inventory":"What you hold, in LA and abroad.\nSell to a fence (50% of wholesale) or a wholesale buyer (80%, Respect 8). Ship stock from abroad home.\nTip: the more you sell in one month, the lower the price — LA only takes so many kilos.",
+	"ops|Expansion":"Cities outside LA, one 10-step story chain each.\nOpen a new state on the US map; its first hub city starts the chain.\nTip: every step adds monthly dirty income and ⚡.",
+	"missions|Now":"What is happening right now.\nTeams on the way, offers that expire soon, and rival strikes being planned against you.\nTip: hit the gang that plans a strike in its district first — that cancels the strike.",
+	"missions|Intel":"Your crime wall: everything you have scouted.\nClick a card to open the spot or the person on the map, then pick an action.\nTip: scout a district (🔍 on the map) to fill the wall.",
+	"missions|Reports":"Every job's result, newest first.\nFilter on what worked and what went wrong; ⓘ shows the full report.\nTip: failed jobs often mean the team was too small or the heat too high — check the risk meter next time.",
+	"missions|Prisoners":"People you have taken.\nInterrogate for intel, ransom for money, release for honour — or make them disappear.\nTip: interrogation reveals hidden spots and people of their gang.",
+	"logistics|Distribution":"Your product's whole road: plantation → lab → stock abroad → in transit → warehouse → trap house → corner.\nUse the filters to follow one product. Click a line for travel times and capacity, a box for its file.\nTip: dashed lines are links that still need a ship or plane — buy one in Fleet.",
+	"logistics|Fleet":"Buy the cars, trucks, boats and planes your people and product move in.\nEach vehicle needs its crew (driver, trucker, captain, pilot): hired automatically, or seat your own people to save the wage. It parks at a building with garage space.\nTip: heat ★ matters — a black SUV gets stopped, a florist van does not.",
+	"logistics|Transport Planner":"Work out a move before you make it.\nPick the load, the vehicle and from where to where: the planner counts trips, time and money.\nTip: two small vans can beat one big truck when time matters.",
+	"logistics|Routes":"Every link in your chain as a list, with distance and travel time.\nRoutes appear when you link buildings (Operations) or open lines.\nTip: long routes abroad need your own planes or boats.",
+	"logistics|Shipments":"Rival shipments seen this week, from street talk.\nThey show as blue lines on the map.\nTip: a big rival shipment landing near you is a raid opportunity.",
+	"logistics|Contractors":"Biker clubs that move and guard product for money.\nClub contracts come later; their prospects can already be recruited.\nTip: Family & Crew › Recruit › Biker prospects (Respect 10).",
+	"crew|Luis":"Luis Virelli — your character.\nHis reputation (fear, respect, honour, cred, image) opens doors everywhere in the game.\nTip: read the backstory — the story events build on it.",
+	"crew|Organigram":"La Cattedrale's High Command.\nSwear people in with the blood oath, then give them a post: every post has its own bonus.\nTip: start with the Underboss (−5% risk on every job) and the Flow Bishop (+5% lines).",
+	"crew|Crew":"Everyone who works for you.\nUse the chips to see who is free, on a job, on a corner or on a building crew. Click a column to sort.\nTip: people level up with every job; level 3 makes a veteran leader.",
+	"crew|Recruit":"Where new people come from — every source has its pros and cons.\nPick a source, compare up to three people (⚖️), press HIRE. New faces every week.\nTip: street kids are cheap and know their block; Italians are loyal but take 21 days; chemists cook but never fight.",
+	"crew|Crews":"Put your people on building crews.\nEvery building runs on hired locals; your own crew makes it better (+income, +output, guards that stop strikes). ⚡ Fill picks the best free people.\nTip: a training camp at a farm, warehouse or HQ raises one skill in 30 days.",
+	"crew|Activities":"Events that build your name in a place.\nPick a size (district → world), plan it, choose the guests. Standing lowers bribe prices and mission risk there.\nTip: the same event costs 25% more each time within 30 days — vary them.",
+	"crew|Family":"The Virelli family.\nThey are not in the business — the Family Firewall keeps it that way. Their trust moves with the story.\nTip: minors are family background only, never part of crime.",
+	"crew|Contacts":"People you can meet and recruit.\nMeet them ($100), build trust, recruit at trust 75+. Some need an introduction first.\nTip: the 'Not in Bone 17' chip hides everyone you already have.",
+	"under|Rankings":"Who is strongest in LA and in the world.\nPower comes from spots and living leaders; hitting a gang lowers it — and its patron's.\nTip: independent gangs are the easiest first clients and targets.",
+	"under|Connections Board":"Who answers to whom.\nRed threads link gangs to their patrons (La Eme, CJNG, Bratva…). A gang without a thread is independent.\nTip: hurting a gang also weakens its patron in LA.",
+	"under|Gangs":"Every LA gang on one card.\nⓘ shows its districts and history. Relation tells you how they feel about you.\nTip: open a gang from the map (district › gang) for its people and spots.",
+	"under|Syndicates":"The world's 14 crime syndicates by tier.\nⓘ shows where they work and what they move.\nTip: syndicates sell you product through trade deals in Diplomacy.",
+	"under|Biker Clubs":"The biker clubs that matter.\nⓘ for each club's story. Contracts come later.\nTip: their prospects make good truckers and escorts.",
+	"under|Diplomacy":"Relations and trade.\nSign monthly trade deals: syndicates sell to you, gangs buy from you. 🤝 Meet opens a sit-down.\nTip: two missed deliveries end a deal and cost relation — keep the stash full for your sale contracts.",
+	"under|Reputation":"Your five reputations.\nFear (violence), Respect (deals kept), Honour (your word), Street Cred (the corners), Image (Virelli Cultural Holdings).\nTip: most locks in the game ask for one of these.",
+	"fin|Monthly Overview":"Your money dashboard.\nExpected income and costs per month, what came in so far, and the last 6 months.\nTip: if costs beat income, close weak buildings or wash more money.",
+	"fin|Dirty Cash":"Money that cannot be shown.\nIt pays for street things; buying buildings with it raises heat. Wash it to make it clean.\nTip: Laundering › Wash all does every front at once.",
+	"fin|Laundering":"Turn dirty cash into clean money.\nEvery front washes up to its monthly revenue for a fee (10%; 7% with a front manager, less with hackers or Il Notaio).\nTip: big washes raise heat — spread them over the month.",
+	"fin|Real Estate & Investments":"What you own and what you invested.\nProject Serrano Vista locks money away for years and pays back clean.\nTip: the real-estate price table is in Codex › Buildings.",
+	"fin|Bribes & Law":"Your payroll of about 1,100 people.\nFilter by place, pick a column (political, military, law, working class), press the green button. They are paid on the 1st.\nTip: low ranks cool one district; high ranks cool federal heat.",
+	"dossier|Story Paths":"The paths your choices opened.\nEvery A/B/C/D answer can open a path the game remembers.\nTip: paths come back in later story events.",
+	"dossier|Journal":"Every choice you made, newest first.\nGreen = safe or smart, orange = dangerous, red = extreme.",
+	"dossier|The Ledger":"Who owes whom.\nWhat you pay every month, and what others owe you.\nTip: “Il Debito È Eterno” — every debt is remembered.",
+	"dossier|Blood Rules":"The six rules of La Cattedrale.\nBreaking them has consequences in the story.",
+	"dossier|Front Pages":"What the papers wrote about you.\nBig moves make the front page; repeats are stacked.",
+	"codex|Products":"Every drug: prices by purity and how much LA takes a month.\nQueen's Night is your own drug — locked until the story discovers it.",
+	"codex|Markets":"How much each hub city can take a month, per drug.\nCalifornia comes from the files; other cities are calculated.\nTip: sell where demand is high and your rivals are weak.",
+	"codex|Buildings":"Every building you can own: price, monthly figures, build time.\nTip: safe and trap house prices follow the neighbourhood's wealth (table below).",
+	"codex|Vehicles":"All vehicles with price, crew, cost, cargo, heat ★, speed and range.\nBuy them in Logistics › Fleet.",
+	"codex|Factions":"Every faction and who it answers to.",
+	"codex|People":"Everyone in the files: family, crews, contacts — with their trust.",
+	"codex|How to Play":"The short rules of every system.\nEvery page also has its own ⓘ like this one."
+};
+const _rp11=renderPage;
+renderPage=function(id){_rp11(id);const v=$("#v-"+id);if(!v)return;const s=G.ui.sub[id]||(SUBS[id]&&SUBS[id][0]),t=TUTOR[id+"|"+s];if(!t)return;const h=v.querySelector("h2");if(!h)return;
+	let i=h.querySelector(".ii");if(!i){h.insertAdjacentHTML("beforeend",ii(""));i=h.querySelector(".ii");}i.dataset.tip=t;i.classList.add("tut");};
+
+/* ---------- clutter: reference tables fold away, small print becomes ⓘ, stale text fixed ---------- */
+const _ops11=PAGES.ops;
+PAGES.ops=function(s){let h=_ops11(s);
+	if(s==="Street Lines") h=h.replace(/<h3 style="margin-top:16px">Crew line reference \(monthly, crew keeps 45%\)<\/h3>(<div class="tw">[\s\S]*?<\/table><\/div>)/,`<details class="card" style="margin-top:12px"><summary><b>📋 Line price reference</b> <span class="muted small">— startup, output and profit per product, purity and size (crew keeps 45%)</span></summary>$1</details>`);
+	if(s==="Production") h=h.replace(/<p class="small muted">([^<]*)(<span class="ii"[^>]*>i<\/span>)?<\/p>/,(m,a,b)=>b?b.replace(/data-tip="/,`data-tip="${esc(a)} `):"");
+	return h;};
+const _und11=PAGES.under;
+PAGES.under=function(s){let h=_und11(s);if(s==="Connections Board")h=h.replace(/<p class="muted small">Red threads:[\s\S]*?<\/p>/,"");return h;};
+const _mis11=PAGES.missions;
+PAGES.missions=function(s){let h=_mis11(s);if(s==="Now")h=h.replace(/<div class="grid"><div class="card"><h3>🟦[\s\S]*?<\/div><\/div>(?=<div class="card")/,"");return h;};
+const _cdx11=PAGES.codex;
+PAGES.codex=function(s){let h=_cdx11(s);if(s==="Buildings")h=h.replace("(Finances › Real Estate)","(table at the bottom)");if(s==="How to Play")h=h.replace(/Logistics › Fleet: \d+ vehicles\./,`Logistics › Fleet: ${V10V.filter(v=>!v.hidden).length} vehicles.`).replace(/from \d+ sources/,`from ${RSRC.length} sources`);return h;};
+
+/* ---------- Transport Planner on the real fleet: load, vehicle, from → to ---------- */
+function v11Spots(){const L=[["stash","🏠 LA stash (Florence house)"]];(G.own||[]).forEach(o=>L.push([o.id,o.ic+" "+o.name.split(" — ")[0]+" · "+((findPlace(o.dist)||{}).n||"")]));HUBS.forEach(h=>{if(h.city!=="Los Angeles")L.push(["c:"+h.city,"🏙️ "+h.city]);});GEO_WU.world.continents.filter(c=>c.id!=="na"&&c.id!=="an").forEach(c=>L.push(["k:"+c.id,"🌍 "+c.name]));return L;}
+function v11Pt(k){if(k==="stash")return "stash";if(k.startsWith("c:"))return CITY_LL[k.slice(2)];if(k.startsWith("k:"))return CONT_LL[k.slice(2)];return v10Own(k)||"stash";}
+const _log11=PAGES.logistics;
+PAGES.logistics=function(s){if(s!=="Transport Planner")return _log11(s);const P=G.ui.tp||(G.ui.tp={kg:500,v:"box16",a:"stash",b:"stash"}),S=v11Spots();
+	return `<h2>Logistics</h2>`+subBar("logistics")+`<div class="v9filt"><span class="muted small">LOAD</span><input id="tpKg" type="number" min="1" value="${P.kg}" style="width:110px"> kg <span class="muted small">VEHICLE</span><select id="tpV">${V10V.filter(v=>!v.hidden).map(v=>`<option value="${v.id}" ${P.v===v.id?"selected":""}>${v.ic} ${esc(v.n)} — ${num(v.cap+v.hc)} kg</option>`).join("")}</select>
+	<span class="muted small">FROM</span><select id="tpA">${S.map(([k,n])=>`<option value="${k}" ${P.a===k?"selected":""}>${esc(n)}</option>`).join("")}</select><span class="muted small">TO</span><select id="tpB">${S.map(([k,n])=>`<option value="${k}" ${P.b===k?"selected":""}>${esc(n)}</option>`).join("")}</select></div><div id="tpOut"></div>`;};
+const _logB11=PAGE_BIND.logistics;
+PAGE_BIND.logistics=function(s){if(s!=="Transport Planner"){if(_logB11)_logB11(s);return;}
+	const run=()=>{const P=G.ui.tp;P.kg=Math.max(1,+$("#tpKg").value||1);P.v=$("#tpV").value;P.a=$("#tpA").value;P.b=$("#tpB").value;
+		const V=VBY[P.v],own=(G.fleet||[]).filter(f=>f.v===P.v).length,n=Math.max(1,own),per=V.cap+V.hc,trips=Math.ceil(P.kg/per),t=v10Trip(v11Pt(P.a),v11Pt(P.b),V.c,V.spd),rounds=Math.ceil(trips/n),days=rounds*t.days*2,tooFar=t.km>V.rng*(V.c==="car"||V.c==="truck"?3:1);
+		const best=V10V.filter(v=>!v.hidden&&v.c===V.c).map(v=>({v,tr:Math.ceil(P.kg/(v.cap+v.hc))})).sort((a,b)=>a.tr-b.tr||a.v.stars-b.v.stars).slice(0,5);
+		$("#tpOut").innerHTML=`<div class="v9sum">${card10("🛣️","Distance",num(t.km)+" km")}${card10("⏱️","One way",v10Dur(t))}${card10("🔁","Trips",num(trips)+(own?` · ${own} owned`:" · you own none"))}${card10("📅","Whole move",days<1?v10Dur({hours:days*24,days}):days.toFixed(1)+" days")}${card10("🔥","Heat",stars10(V.stars))}</div>
+		${tooFar?`<p class="bad">⚠ ${esc(V.n)} has a range of ${num(V.rng)} km — too far for one leg. Pick a ${V.c==="car"||V.c==="truck"?"plane or a boat":"bigger plane or boat"}.</p>`:""}
+		<h3>Fewest trips in this class</h3>`+T(["Vehicle","Trips","Heat","Price","Per month"],best.map(x=>[`${x.v.ic} ${esc(x.v.n)}`,num(x.tr),stars10(x.v.stars),money(x.v.price),money(x.v.mo)]));};
+	["#tpKg","#tpV","#tpA","#tpB"].forEach(q=>{const e=$(q);if(e)e.oninput=e.onchange=run;});run();};
+
+/* ---------- map ↔ management ---------- */
+/* district panel › Info: what you own here, with buttons to the management screens */
+const _rpn11=renderPanel;
+renderPanel=function(){_rpn11();if(G.ui.level!=="city"||G.ui.dsub!=="info")return;const d=DISTRICTS.find(x=>x.id===G.ui.sel),db=$("#dpanel .db");if(!d||!db)return;
+	const own=(G.own||[]).filter(o=>o.dist===d.id),lines=(G.lines||[]).filter(l=>l.dist===d.id),veh=(G.fleet||[]).filter(f=>own.some(o=>o.id===f.g));
+	const box=document.createElement("div");box.className="v11here";
+	box.innerHTML=`<h4 class="ph">Yours in ${esc(d.n)}</h4>${own.length?own.map(o=>{const C=CREWT[o.k];return `<div class="tg click" data-o11="${o.id}"><span>${o.ic} ${esc(o.name.split(" — ")[0])}</span><b>${v10Ready(o)?"✅":"🏗️ "+Math.ceil(o.ready-G.t)+" d"}${C?" · 👥 "+v9Staff(o.id).length+"/"+Object.values(C.slots).reduce((a,b)=>a+b,0):""}${v10Cap(o).car+v10Cap(o).truck?" · 🚘 "+veh.filter(f=>f.g===o.id).length:""}</b></div>`;}).join(""):`<p class="small muted">Nothing yet — Build tab above.</p>`}
+	${lines.length?`<p class="small">💊 ${lines.length} street line${lines.length>1?"s":""} · ${money(lines.reduce((s,l)=>s+lineInfo(l.prod,l.pur,l.tier).net*(1-rentaRate(l.dist)),0))} a month</p>`:""}
+	<div class="v11btns"><button class="btn ghost" data-m11="ops|Buildings">🏛️ Operations</button><button class="btn ghost" data-m11="crew|Crews">👥 Crews</button><button class="btn ghost" data-m11="logistics|Fleet">🚘 Fleet</button><button class="btn ghost" data-m11="logistics|Distribution">🚚 Distribution</button><button class="btn ghost" data-m11="fin|Bribes & Law">💼 Payroll here</button></div>`;
+	db.appendChild(box);
+	box.querySelectorAll("[data-o11]").forEach(n=>n.onclick=()=>openLocation(n.dataset.o11));
+	box.querySelectorAll("[data-m11]").forEach(b=>b.onclick=()=>{const [t,s]=b.dataset.m11.split("|");if(t==="fin"){if(MAPWIN)post(window.opener,{gg:"cmd",c:"bfd",a:[d.id]});else G.ui.bf={lv:"dist",v:d.id};}manage(t,s);});};
+CMDS.bfd=function(d){G.ui.bf={lv:"dist",v:d};};
+/* location file: crew, garage, link — and buttons to the management screens */
+const _ol11=openLocation;
+openLocation=function(id){_ol11(id);const o=(G.own||[]).find(x=>x.id===id),m=$("#modal");if(!o||!m.classList.contains("on"))return;
+	const right=m.querySelectorAll(".body > div")[1],foot=m.querySelector(".foot > span");if(!right||!foot)return;
+	const C=CREWT[o.k],st=v9Staff(o.id),veh=(G.fleet||[]).filter(f=>f.g===o.id),cap=v10Cap(o),to=o.to?(o.to==="stash"?"the LA stash":v10GName(o.to)):null;
+	right.insertAdjacentHTML("afterbegin",`<h4 class="ph2">👥 Building crew</h4><p class="small">${C?`${esc(C.n)}: ${st.length}/${Object.values(C.slots).reduce((a,b)=>a+b,0)}${st.length?" — "+st.map(esc).join(", "):" — run by hired locals"}`:"—"}</p>
+		${cap.car+cap.truck+cap.boat+cap.plane?`<h4 class="ph2">🅿️ Garage</h4><p class="small">${veh.length?veh.map(f=>VBY[f.v].ic+" "+esc(VBY[f.v].n)).join(", "):"empty"} · space ${["car","truck","boat","plane"].filter(c=>cap[c]).map(c=>VCLS[c][0]+" "+v10Used(o.id,c)+"/"+cap[c]).join(" ")}</p>`:""}
+		${v10LinkTargets(o).length?`<h4 class="ph2">🔗 Sends to</h4><p class="small">${to?esc(to):"nothing linked yet"}</p>`:""}`);
+	foot.insertAdjacentHTML("beforeend",` <button class="btn ghost" data-m11="crew|Crews" style="color:#2a1c12;border-color:#6b4a26">👥 Crew</button>${cap.car+cap.truck+cap.boat+cap.plane?` <button class="btn ghost" data-m11="logistics|Fleet" style="color:#2a1c12;border-color:#6b4a26">🚘 Fleet</button>`:""}${["farm","lab","wh"].includes(o.k)?` <button class="btn ghost" data-m11="ops|${{farm:"Farms",lab:"Labs",wh:"Warehouses"}[o.k]}" style="color:#2a1c12;border-color:#6b4a26">🔗 Link</button>`:""}`);
+	m.querySelectorAll("[data-m11]").forEach(b=>b.onclick=()=>{m.classList.remove("on");const [t,s]=b.dataset.m11.split("|");manage(t,s);});};
+/* map: your linked buildings in LA as blue transport lines with a moving van (colour code: blue = transport) */
+const _al11=animLines;
+animLines=function(){_al11();const g=M.layers.lines;if(!g)return;
+	const L=(G.own||[]).filter(o=>o.to&&GEO.dist[o.dist]&&v10Ready(o)).map(o=>{const t=o.to==="stash"?HOME_SPOTS.find(h=>h.id==="house"):v10Own(o.to);return t&&t.x!=null&&(o.to==="stash"||GEO.dist[t.dist])?{o,a:[o.x,o.y],b:[t.x,t.y]}:null;}).filter(Boolean);
+	const key=L.map(x=>x.o.id+">"+x.o.to).join();
+	if(M.k11!==key||(L.length&&!g.querySelector(".l11"))){g.querySelectorAll(".l11").forEach(x=>x.remove());M.k11=key;M.n11=L.map(x=>{el("line",{x1:x.a[0],y1:x.a[1],x2:x.b[0],y2:x.b[1],stroke:"#4a90d9","stroke-width":1.4,"stroke-dasharray":"4 3",opacity:.75,class:"l11"},g);
+		const v=el("g",{class:"l11"},g);el("circle",{r:4.5,fill:"#0d1a2a",stroke:"#4a90d9","stroke-width":1.3},v);el("use",{href:"#sCar",width:6,height:3.6,x:-3,y:-1.8,color:"#9cc8f2"},v);el("title",{},v).textContent=x.o.name.split(" — ")[0]+" → "+(x.o.to==="stash"?"the LA stash":v10GName(x.o.to));return {...x,v};});}
+	const show=G.ui.filt.transport!==0;g.querySelectorAll(".l11").forEach(e=>e.style.display=show?"":"none");
+	const sc=clamp(2.4/Math.sqrt(zoomK()),.9,2.6);(M.n11||[]).forEach((x,i)=>{const u=V9_REDUCED?.5:((G.t*.5+i*.37)%1),k=u<.5?u*2:2-u*2;x.v.setAttribute("transform",`translate(${lerp(x.a[0],x.b[0],k).toFixed(1)},${lerp(x.a[1],x.b[1],k).toFixed(1)}) scale(${sc.toFixed(2)})`);});};
+/* management pages: building names on Crews and Fleet open the file */
+const _crewB11=PAGE_BIND.crew;
+PAGE_BIND.crew=function(s){if(_crewB11)_crewB11(s);if(s!=="Crews")return;$$("#v-crew .v9bc").forEach(c=>{const sel=c.querySelector("[data-st]"),id=sel?sel.dataset.st.split("|")[0]:null,b=c.querySelector(".v9bh b");if(id&&b){b.classList.add("lnk");b.style.cursor="pointer";b.onclick=()=>openLocation(id);}});};
 </script>
 <script>
 /* the owner's painted LA map (images/maps/los_angeles.webp) and the district outlines measured on it (data/la_districts.json, tools/measure_districts.py) */
