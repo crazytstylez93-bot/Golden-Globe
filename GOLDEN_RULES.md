@@ -1,0 +1,83 @@
+# GOLDEN GLOBE — THE GOLDEN RULES
+
+The short list of what matters most. If anything in another file disagrees with this one, ask the owner.
+Read it together with `CLAUDE.md` (how we work), `HANDOVER.md` (where we are) and `docs/DESIGN.md` (the full design).
+
+---
+
+## 1. The game in one breath
+
+You are **Luis Virelli**. You start with **nothing but the two family pizzerias in South Los Angeles**. Step by step, through goals, missions and story, you grow:
+
+1. **Bone 17**: the street arm. It wins corners, then districts, then the whole of LA.
+2. **La Cattedrale**: the cartel that Bone 17 answers to. It wins California, then the USA, then the world.
+3. **Virelli Cultural Holdings**: the legal face that washes the money.
+
+Bone 17 and La Cattedrale are two separate organisations. The end goal is to compete with Sinaloa and the 'Ndrangheta for the world crown. The look and feel is **The Godfather**: a vintage night map, a dark mafia mood, gold and blood red.
+
+## 2. Hard rules (never break these)
+
+1. **Start from zero.** At the start you own only the two pizzerias. Everything in the source files is a catalogue or a pool of options, not property.
+2. **Everything can be built on the map**, wherever the region suits it and has a free slot. The map drills down: World → continent / US state → city → district / region.
+3. **Time**
+   - Play and ×1/×2/×4/×8 sit to the left of the date and time, top right.
+   - **Story pop-ups pause** the game. Reports (raids, earnings) go to the Log and the alert tiles, and do not pause.
+4. **Missions are sent, not played.** Pick a team and a leader, watch the risk meter, and the team travels on the map. The mission resolves on its own and a report arrives. Missions breed new missions and story.
+5. **Power is linked.** Gangs answer to patrons (La Eme, CJNG, Triads, Bratva…). Hitting a gang lowers its ⚡ and its patron's.
+6. **Family Firewall**
+   - No open crime talk in front of family who are not in the business.
+   - **Minors are family background only, never part of crime.** Source text that puts children in crime is filtered out (`tools/extract_lore.py`).
+   - **No explicit sexual content** in game text. Romance and parties are implied, never shown.
+7. **The maps are our own.**
+   - The owner's painting `images/maps/los_angeles.webp` *is* the LA map, with district borders measured on it.
+   - World and USA maps are our own SVG.
+   - Never trace the reference picture. Never use the real city seal.
+8. **Only Bone 17 and La Cattedrale are drawn on the map** (dots, lines, buildings). Rivals are reached through the district panel: control % → gang → hierarchy and locations (`????` until scouted) → actions.
+
+## 3. How the owner likes the file
+
+- **One HTML file**, `GOLDEN_GLOBE.html`, which works offline from `file://`. Pictures live in `images/` next to it and ship in the zip (`tools/pack.py` → `dist/GoldenGlobe.zip`). **Always send the zip after a change.**
+- **Two 2560×1440 monitors.**
+  - One window is the management screen; the other is the map (⧉ Map window, or `#map` in the URL), full screen (⛶).
+  - The two windows are linked live. No phone layout is needed.
+- **Gamey, dynamic and mafia-like.**
+  - ⓘ info icons instead of small print.
+  - Big green/red BUY buttons, with fits / does-not-fit hints.
+  - Stamps ("ACQUIRED", "ON THE PAYROLL"), moving lines and money floats.
+- **Colour code**
+  - On the map: yellow = farms, gold = labs, blue = transport, red = other buildings.
+  - Each building type and specialisation has its own icon.
+- **Alerts are Stellaris-style square tiles** along the top.
+  - Left click opens one; right click removes it.
+  - Important tiles stay and are red.
+- **Map interaction on every level.** Hover lights the border, click opens the info panel, and a locked area shows a LOCKED pop-up.
+- **Story pop-ups**
+  - Every pop-up has poster art and four choices: 🟩 A safe, 🟩 B smart, 🟧 C dangerous, 🟥 D extreme.
+  - Choices have consequences that the game remembers (Story Paths).
+- **Old saves always keep working.** The owner plays one long save while the game grows; every new feature upgrades old saves by itself.
+- **English only** in the UI, game text, code and docs.
+
+## 4. How we work together
+
+- **Confirm before committing.** Say what was understood and changed. Commit and push only when asked, and only to the session's work branch. `main` needs the owner's explicit OK.
+- **Give a recommendation, not a list of options.** Ask before anything big or hard to undo.
+- **Keep it cheap**
+  - one chat per task;
+  - read only what the task needs (grep first);
+  - test what changed, in headless Chromium (page errors and screenshots);
+  - give short reports.
+  - If a tool fails twice, stop and say so.
+- **The owner writes fast, with typos.** Read for intent ("hoover" = hover, "Chat GTP" = ChatGPT).
+- **The source files are the truth for data.** The 7 folders of Word files hold prices, tiers, gangs, syndicates, buildings and people. `STORY/` is tone, not text to copy: in-game text is written fresh.
+- **Update `HANDOVER.md` at the end of every session.** Never silently delete a decided rule; supersede it with a dated line. Tags: **[DECIDED]**, **[PROPOSED]**, **[MISSING]**.
+
+## 5. The systems in one line each
+
+| System | The rule |
+|---|---|
+| Growth ladder | Bone 17 turf T1–T5 → La Cattedrale T1–T5 (13 / 36 / 56 / 86 / 100⚡) → global T6–T15, ending at the Sovereign World Order. Each tier is a set of goals, and every tier-up is a story beat. |
+| Story engine | Events with conditions, priority and follow-ups. At most one every 3 days (follow-ups can come sooner). They run on the main window only and pause the game. |
+| Payroll (bribes) | About 1,100 generated people, filtered World → continent → state → city → district, in 4 columns (political, military, law, working class). Low ranks cool a district; high ranks cool the federal heat; working-class people help cargo and intel. |
+| Heat | 🔥 local heat (per district, plus your own) and 🦅 federal heat. Kills, drive-bys and seizures raise it; the payroll lowers it. |
+| Money | Dirty and clean cash. Fronts launder up to their revenue (10% fee). Prices follow the US DISTRIBUTION tables; market saturation is reset monthly. |
+| Randomness | Seeded (`frac(seed…)`, `rng(seed)`), so loot, events, people and regions can be reproduced. Never bare `Math.random()`. |

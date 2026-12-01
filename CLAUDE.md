@@ -4,6 +4,7 @@ A single-file HTML management game: from a small-time hustler in South Los Angel
 
 ## First thing every session
 
+0. Read **`GOLDEN_RULES.md`** (repo root): the most important rules and how the owner likes the file.
 1. Read **`HANDOVER.md`** (repo root) completely. It is the memory between chats: status, decisions, open questions, session log.
 2. Read **`docs/DESIGN.md`** for the part of the game the task touches (grep first; do not read whole files you do not need).
 3. At the END of every session, update `HANDOVER.md`: the STATUS block, the DECISIONS LOG (dated lines), OPEN QUESTIONS, IDEAS TO DO and the SESSION LOG. Never silently delete a decided rule; supersede it with a dated line.
@@ -43,6 +44,7 @@ A single-file HTML management game: from a small-time hustler in South Los Angel
   - `la_districts.json` (`MEASURED`): the district outlines;
   - `buildings_text.json` (`BUILD_TEXT`): building descriptions from the OPERATION STRUCTURE docs;
   - `us_hubs.json` (`HUBS`): the 21 hub cities with gangs per city;
+  - `lore.json` (`LORE`): source text that v7 brought into the game (named gang spots, histories, activities, estate perks, Luis's file, Serrano Vista). Rebuild it with `python3 -I tools/extract_lore.py <pandoc-md folder> data/lore.json`; that script also filters out text that breaks Hard rule 6;
   - `geo_world_usa.json` (`GEO_WU`): continent and state shapes from the owner's Project Zomboid map data.
   After changing a json, replace its line in the HTML.
 - `tools/measure_districts.py`: re-measures the outlines (patches between painted borders + colour merge + manual cut lines; needs `pip install scipy scikit-image`). A new painted map needs this run again with new seeds.

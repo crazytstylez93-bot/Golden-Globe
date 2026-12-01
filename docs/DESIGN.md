@@ -301,6 +301,12 @@ Gaps, my proposal:
 
 ---
 
+### 12.1 The payroll  [DECIDED concept 2026-12-01, numbers PROPOSED, built in v7]
+- About 1,100 seeded people: per LA district (council member, patrol, detective, sergeant, bartender, concierge); per hub city (council, deputy mayor, mayor, captain, chief, deputy DA, DA, judges, clerk, National Guard sergeant, airport cargo, plus dock, crane and foreman in port cities); per state (assembly, senate, lt. governor, governor, base logistics officer, Coast Guard, air base commander, sheriff, attorney general, DEA, customs, weigh station, dispatchers, plus Border Patrol in border states); national (Congress, Senate, Navy captain, general, FBI, federal judges, US attorneys); per continent (parliament, port minister, interior minister, colonel, navy commander, police commander, prosecutor general, Interpol, port clerks, cargo pilots, customs chief).
+- Ranks R1–R6, each with its own unlock: Respect 0/3/6/10/15/22, plus public image, HQ and states.
+- Effects: local heat cut (district, or the whole city/state), federal heat cut, shipment seizure cut, mission risk cut (intel). Paid monthly.
+- Federal heat 🦅 is its own meter. It adds to mission risk and seizure risk.
+
 ## 13. Missions, raids and story
 
 ### 13.1 Missions are sent, not played  [DECIDED — built in v2, 2026-11-30]
@@ -320,6 +326,12 @@ Choose a target → choose a team → it travels on the map → the mission auto
 - **Chapter 1** ("Home Is Where The Dough Rises") and **Chapter 2** ("The Italian Foundation") show the tone and serve as the backbone of the opening. In-game text is written fresh; we do not paste the RP chapters.
 - **City expansion playbook:** the San Diego 10-step plan (soft entry → first connections → safe, trap and front houses → claim corners → labs → border corruption → tunnels → cartel partnership → overland and air routes → political shield) becomes the generic mission chain for opening any new city.
 
+### 13.2b Story engine  [DECIDED 2026-12-01, built in v7]
+- An event = condition + priority + text + four choices (fx + optional follow-up event after N days). `once` events fire one time; others (Street Talk, A New Name) repeat.
+- Daily check on the main window: queued follow-ups first, then the highest-priority event whose condition holds. At most one every 3 days.
+- Triggers come from the game state: buildings owned, heat, federal heat, gang relations, tiers, states, continents, story paths.
+- To add an event: push an object into `STORY` with an `id`, `pri`, `cond`, `title`, `text` and `choices` (`A_`, `B_`, `C_`, `D_` helpers). Nothing else needs changing.
+
 ### 13.3 Tone  [DECIDED, what the owner likes]
 - Cinematic, layered and dark, but warm inside the family.
 - Italian flavour: Catholic noir, saints' candles, the crypt council, Italian mottos.
@@ -329,7 +341,9 @@ Choose a target → choose a team → it travels on the map → the mission auto
 
 ---
 
-## 14. Progression and unlocks  [PROPOSED]
+## 14. Progression and unlocks  [PROPOSED; the v7 empire ladder implements it, 2026-12-01]
+
+The ladder: Bone 17 turf T1–T5 (GANG POWER template counts) → La Cattedrale T1–T5 (CARTEL POWER ⚡: 13/36/56/86/100) → global T6–T15. Each tier = 1–5 goals (missions, buildings, payroll, control, laundering); each tier-up = a story event.
 
 1. **South LA**, with corners only: earn, recruit and form Bone 17.
 2. **District Tier 1–5** per district (turf-tier assets), and LA city control as districts fall.

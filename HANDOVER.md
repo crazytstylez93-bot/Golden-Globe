@@ -19,7 +19,7 @@ Never silently delete a decided rule; supersede it with a dated line. Tags: [DEC
 
 ## 1. STATUS (rewrite every session)
 
-*30 November 2026, session 1 (end).*
+*1 December 2026, session 1 (v7).*
 **Version 1 is built: `GOLDEN_GLOBE.html`** (repo root, about 130 KB, one file, works offline from `file://`).
 
 What it has:
@@ -134,10 +134,49 @@ Tested in headless Chromium (desktop and Pixel 7): no page errors, no sideways s
   - Raid risk was eased earlier (base 45, guards ×4).
   - Lines lose 30% above heat 70.
 
+**v7 (1 December 2026): payroll, unused source material, the story engine, the empire ladder, the golden rules.**
+- **Payroll (Finances › Bribes & Law).**
+  - About 1,100 people are generated from the seed when a game starts (`genBribes`); only who is on the payroll is saved (`G.payroll`).
+  - Filter by World / continent / state / city / district, or "📍 use the map's district".
+  - Four columns, left to right: 🏛️ Political, 🎖️ Military, ⚖️ Law enforcement, ⚓ Working class. Highest rank is at the top.
+  - Every person shows a monthly price and effects: −local heat %, −federal heat %, −seizure %, −mission risk %.
+  - Locks by rank: R1 is free; R2 needs Respect 3; R3 Respect 6; R4 Respect 10 and Image 5; R5 an HQ and Respect 15; R6 Respect 22 and 2 states. Places abroad need connections; states need to be open.
+  - About 12% are honest. Approaching one raises heat and they stay "clean".
+  - The payroll is paid on the 1st. If you can't pay it, half the people quit and federal heat rises.
+- **🦅 Federal heat** (`G.heatFed`), shown next to heat in the top bar.
+  - Rises with: kills, drive-bys, kidnaps, seized shipments, story choices.
+  - Raises mission risk and shipment seizure.
+  - The federal payroll cools it every day.
+- **Unused source material now in the game** (`data/lore.json`, made by `tools/extract_lore.py`):
+  - 137 named rival spots from the gang councils, with "what the street says" in the location file;
+  - the 8 Latin Kings raid-file targets (higher loot);
+  - histories of the 20 LA gangs (ⓘ in Underworld › Gangs), the 14 syndicates and the 10 biker clubs;
+  - Family & Crew › **Luis** (backstory, look, personality);
+  - Family & Crew › **Activities**: 20 street activities and 30 Knock Knock Entertainment activities (these need a club, lounge or hotel front). They raise trust and cred or image, once a week each;
+  - estate perks in the files of your safe and trap houses;
+  - **Project Serrano Vista** in Finances › Real Estate & Investments: 5 phases, clean or dark money, a long lock-up and a clean payout.
+- **Hard rule 6 filter:** the "At a party" section of Luis's file (explicit) and two spot notes that put children in crime are filtered out by the extractor.
+- **Story engine** (`STORY` in the v7 script):
+  - Each event has a condition, a priority, follow-ups (`next: [id, days]`) and A–D choices with effects.
+  - One event at most every 3 days; follow-ups come first. It runs on the main window only, pauses the game and writes to the journal.
+  - 21 events:
+    - Chapter 1 chain: The Clip → Glass on the Floor → Adri's Warehouse → The Broker's Price → Wax and Bibles → War by Proxy;
+    - family: Nonna Notices, Angelo Wants In (kept out = Family Firewall), Paolo's Offer (pizzeria catering washes money monthly);
+    - street: The Renta Collector → Payback, Street Talk (repeats), Out of Chino (Machete), Destiny's Invitation;
+    - law: A Detective Sniffing, The Federal File;
+    - empire: The Crypt (choose the Underboss), Across the State Line, A Voice from Abroad, They Came to the Pizzeria (when a gang hates you), A New Name (each tier-up).
+- **The empire ladder** replaces the 12 goals: 20 tiers and 52 goals.
+  - Bone 17 turf: Corner Crew → Block Hold → District Edge → Power Play → Full City Lock (GANG POWER counts 1/1 → 2/3/2 → 3/6/4 → 4/8/7 → 6/10/11).
+  - La Cattedrale: Plaza Scout 13⚡ → Plaza Control 36 → Regional Boss 56 → City Kingpin 86 → State Cartel 100.
+  - Global T6–T15: Multi-State → … → Sovereign World Order.
+  - The empire title in the top bar is the last finished tier. Click the goal chip for the whole road.
+  - Old saves catch up quietly (no double rewards).
+- **`GOLDEN_RULES.md`** (new): the most important rules and how the owner likes the file. `CLAUDE.md` points to it first.
+
 **Next:**
-- the story engine: missions breed story paths and events (A–D choices tied to what happened);
 - city maps for San Diego, San Francisco and the other hubs once states open;
-- a deeper balance pass after the owner has played.
+- more story events per city (the San Diego 10-step plan as a story chain);
+- a deeper balance pass after the owner has played (payroll prices, federal heat speed).
 
 ---
 
@@ -196,6 +235,11 @@ Tested in headless Chromium (desktop and Pixel 7): no page errors, no sideways s
 - 2026-11-30: World map and state maps like Project Zomboid in the mob theme. States unlock with power; continents unlock by sending people to search for connections. Bulk deals and farms go through negotiation pop-ups (negotiator skill plus global and regional reputation), and we handle the transport. [DECIDED]
 - 2026-11-30: The owner said "Okay good do all of these" to the three ideas per tab (map, operations, missions) and the readability tips. Built in v5. [DECIDED]
 - 2026-11-30: The owner said "Do all the not build yet": production, region maps abroad and a balance pass. Built in v6. [DECIDED]
+- 2026-12-01: Bribery becomes a payroll of about 1,000 generated people, filtered by map level, in four columns (political, military, law, working class), each with a price and heat/federal/seizure/intel effects. Built in v7. [DECIDED]
+- 2026-12-01: Prices, rank locks, the 12% honest share and the payroll-missed penalty. [PROPOSED]
+- 2026-12-01: The story engine and the empire ladder (gang T1–T5 → cartel T1–T5 → global T6–T15). This supersedes the 12 goals of v5. [DECIDED]
+- 2026-12-01: `GOLDEN_RULES.md` is the first file to read. [DECIDED]
+- 2026-12-01: Text from the source files that breaks Hard rule 6 (explicit text, children in crime) is filtered out when it is extracted. [DECIDED]
 - 2026-11-30: Hand-made detail for LA, California, the 21 US hub cities and the origin countries; template-generated regions elsewhere. [PROPOSED]
 
 ---
@@ -222,13 +266,19 @@ Tested in headless Chromium (desktop and Pixel 7): no page errors, no sideways s
   9. The map opens as the empire tiers up.
   10. Godfather presentation: sit-downs, telegram reports, organigram, crest.
 - Fill the thin LA districts (Santa Monica, Marina del Rey, LAX, El Segundo, Hawthorne, Gardena, Inglewood, Compton) using the turf-tier rules.
+- Story ideas with the map (owner to pick):
+  - story markers on the map;
+  - a rival's counter-move shown as a red pulse on the district;
+  - 'heat weather' over districts;
+  - newspaper front pages after big events;
+  - city expansion chains when a state opens.
 - Delete the leftover Word lock files (`~$*.docx`, `~WRL*.tmp`) in the source folders (ask first).
 
 ---
 
 ## 6. STORY HOOKS (from the old chapters; used or left)
 
-- **Used:** none yet (no game yet).
+- **Used (v7):** the viral video (The Clip), the pizzeria hit (Glass on the Floor), Adri's warehouse, the broker's price, hidden compartments (Wax and Bibles), the war by proxy, the crypt council (The Crypt), the 9 Latin Kings raid targets (named spots with high loot).
 - **Left, from Chapter 1 and 2:**
   - the viral video with Valentina (Baby Ray's sister) → the Latin Kings war;
   - 18th Street jumps Sal at the pizzeria;
@@ -277,3 +327,4 @@ Reading tip: convert with `pandoc -t gfm --wrap=none` into the scratchpad and gr
   - v5: street lines, plan mode, action bar, empire table, production chain, laundering, crime wall, opportunities, crew levels, goals. On the work branch; merging into main waits for the owner's OK.
   - Note: this session built the HTML from part files in the scratchpad. From now on, edit `GOLDEN_GLOBE.html` directly (exact-string patches); the data lines come from `data/*.json`.
   - v6: region maps abroad (37 regions), building abroad with land rights, the Queen's Night discovery, monthly production in labs and farms, ship home, selling with market saturation, the balance pass. On the work branch; merging into main waits for the owner's OK.
+  - v7 (1 Dec): the payroll of about 1,100 people with map filters, federal heat, named rival spots and lore, Activities, Luis's file, Serrano Vista, the story engine (21 events), the empire ladder T1–T15 and GOLDEN_RULES.md. On the work branch; merging into main waits for the owner's OK.
