@@ -378,6 +378,42 @@ details.card summary{cursor:pointer;list-style:none}details.card summary::-webki
 .ii.tut{width:19px;height:19px;font-size:12px;background:#3a2a14;box-shadow:0 0 0 2px #c9a24a44}
 .v11here{margin-top:12px;border-top:1px solid #3a2a1c;padding-top:6px}
 .v11btns{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.v11btns .btn{padding:4px 8px;font-size:12px}
+
+/* ---------- v12: projects (Vespara style), pictures, reputation ---------- */
+.v12f{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:5px 0}.v12f .muted.small{letter-spacing:2px;min-width:52px}
+.v12map{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);gap:12px;margin-top:8px;align-items:start}
+.pmap12{width:100%;max-height:72vh;display:block;background:radial-gradient(#141c28,#0b1018)}
+.pmap12 path{stroke:#4a6a8a;stroke-width:2;cursor:pointer;transition:opacity .2s}.pmap12 path:hover{stroke:#e6c46c;stroke-width:4}.pmap12 path.on{stroke:#f2d38a;stroke-width:6}
+.pmap12 .lab12{fill:#e9dcbb;font:bold 15px Georgia,serif;text-anchor:middle;letter-spacing:1px;paint-order:stroke;stroke:#0b1018;stroke-width:4;pointer-events:none}
+.pmap12 .dot12{cursor:pointer}.pmap12 .dot12:hover circle{stroke:#fff}
+.leg12{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;margin:6px 0}.leg12 i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.v12panel{display:flex;flex-direction:column;gap:4px;border-color:#c9a24a}.v12panel h3{margin:2px 0;font-size:22px}.v12panel h5{margin:10px 0 2px;letter-spacing:2px;color:var(--gold);font-size:11px}
+.big12{font-family:var(--display);font-size:40px;color:#4ad6c0}.big12 .pill{vertical-align:middle;font-size:11px}
+.pb12{font-size:12px}.pb12 .bar{height:7px}.off12{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:4px 6px;border-bottom:1px solid #3a2a1c;cursor:pointer}.off12:hover{background:#2a1d14}.off12 b{font-size:11px;letter-spacing:1px}
+.v12places{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}.pl12{cursor:pointer;display:flex;flex-direction:column;gap:5px}.pl12:hover{border-color:var(--gold)}
+.chips12{display:flex;flex-wrap:wrap;gap:4px}.chip12{font:bold 10px var(--type);letter-spacing:1px;border:1px solid #5a3f28;border-radius:9px;padding:2px 7px;color:var(--ink2)}.chip12.rw{border-color:#c58bff;color:#c58bff}
+.v12grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:10px}
+.pcard12{display:grid;grid-template-columns:120px 1fr;gap:10px;cursor:pointer;background:#f4ead1;color:#2a1c12;border-color:#a88b5c}.pcard12 .muted{color:#6b5a44}.pcard12:hover{box-shadow:0 0 0 2px #8e1f1a}.pcard12.rw{box-shadow:inset 0 0 0 2px #c58bff}.pcard12.lk{opacity:.7}
+.page .pcard12{background:linear-gradient(#21180f,#1a130d);color:var(--ink)}.page .pcard12 .muted{color:var(--ink2)}
+.pic12{position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:3px;background:linear-gradient(135deg,#3a0b08,#1a0d08);border:1px solid #8a6d2c}
+.pic12 img.pv{position:absolute;inset:0;width:100%;height:100%;transform-origin:center;user-select:none;-webkit-user-drag:none}
+.pic12 .ph12{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:42px;color:#f2d38a}
+.pic12.thumb{width:120px}.pic12.wide{width:100%}.pic12.big{width:100%}.pic12.edit{cursor:grab;box-shadow:0 0 0 3px #c9a24a}
+.pic12 .phc{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:10px}.pic12 .phc span{font-size:64px}.pic12 .phc b{font-family:var(--display);font-size:20px;letter-spacing:2px}.pic12 .phc i{font-size:12px;color:#c9b48a}
+.pbar12{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:6px 0}.pbar12 .btn{padding:4px 8px;font-size:12px}.pbar12 .small{color:#6b5a44}
+.pop.pw12{width:min(1380px,100%)}.pwgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;padding:18px 22px 6px}
+.pleft{display:flex;flex-direction:column;gap:8px}.pright h3{font-family:var(--display);font-size:28px;letter-spacing:2px;margin:4px 0;color:#5a1511;font-weight:normal}
+.timeline12{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.timeline12 > div{border-top:4px solid #c9b48a;padding:4px;font-size:11px;display:flex;flex-direction:column;opacity:.6}.timeline12 > div.done{border-color:#5e9e4a;opacity:.9}.timeline12 > div.now{border-color:#8e1f1a;opacity:1;background:#f4ead1}
+.timeline12 span{font-size:18px}.timeline12 i{color:#6b5a44}
+.join12{background:#f4ead1;border:1px solid #a88b5c;padding:8px 10px;border-radius:3px;display:flex;flex-direction:column;gap:6px}.join12 input[type=number]{width:80px}
+.rep12 .rnum{font-family:var(--display);font-size:42px}
+.rbar12{position:relative;height:22px;background:linear-gradient(90deg,#4a1210,#2a1d14 50%,#1d2a14);border:1px solid #5a3f28;border-radius:3px;margin:20px 0 6px}
+.rbar12 i{position:absolute;top:0;bottom:0}.rbar12 i.pos{background:linear-gradient(90deg,#3e7a32,#9fd88a)}.rbar12 i.neg{background:linear-gradient(90deg,#ff7a66,#a8261b)}
+.rbar12 u{position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:#e6c46c}.rbar12 em{position:absolute;top:-17px;font:10px var(--type);color:var(--ink2);transform:translateX(-50%);font-style:normal}
+.rrows12{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rrows12 > div > div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #2c2018;padding:4px 0;font-size:13px}.rrows12 h5{margin:6px 0;letter-spacing:2px}
+.v12traits{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.pw12 .btn.ghost{color:#2a1c12;border-color:#6b4a26;background:#f4ead1}.pw12 .pill{color:#4a3a2a;border-color:#a88b5c}.pw12 .lockbox{background:#f4ead1;color:#6e2a22;border-color:#a8392d}
+.pmap12{max-height:none;height:66vh;width:100%}
 </style>
 </head>
 <body>
@@ -429,7 +465,7 @@ details.card summary{cursor:pointer;list-style:none}details.card summary::-webki
 <script>
 /* ================= GOLDEN GLOBE — DATA ================= */
 "use strict";
-const BUILD_ID = "v11 (2026-12-01)";
+const BUILD_ID = "v12 (2026-12-01)";
 
 /* ---------- products (US DISTRIBUTION TAB / PRODUCTION INFO) ---------- */
 const PRODUCTS = [
@@ -5359,6 +5395,453 @@ animLines=function(){_al11();const g=M.layers.lines;if(!g)return;
 /* management pages: building names on Crews and Fleet open the file */
 const _crewB11=PAGE_BIND.crew;
 PAGE_BIND.crew=function(s){if(_crewB11)_crewB11(s);if(s!=="Crews")return;$$("#v-crew .v9bc").forEach(c=>{const sel=c.querySelector("[data-st]"),id=sel?sel.dataset.st.split("|")[0]:null,b=c.querySelector(".v9bh b");if(id&&b){b.classList.add("lnk");b.style.cursor="pointer";b.onclick=()=>openLocation(id);}});};
+</script>
+<script>
+/* ================= GOLDEN GLOBE — v12a: PROJECTS ENGINE (legal money, real numbers), CONTACTS, LEGAL & UNDERWORLD REPUTATION =================
+   Modelled on the owner's Vespara "Planetary Projects" (Session 463): every project is DERIVED and seeded from its place and birth month,
+   never stored. It moves through five phases (Proposal → Planning & permits → Groundwork → Construction → Operating); the price of a
+   position rises with every phase while other backers take the free positions. Only YOUR stakes, contacts, rewards and log are stored
+   (G.proj). Numbers are real-world scale [PROPOSED]: $5M small projects of a year up to $12B mega projects of ten years. */
+"use strict";
+const _ns12=newState;
+newState=function(seed){const o=_ns12(seed);o.v12=1;o.proj={stakes:[],contacts:{},log:[],rewards:[],audits:[],missed:[],lvl:0,favours:{}};o.pics={};return o;};
+const _up12=upgrade;
+upgrade=function(o){o=_up12(o);o.v12=1;const p=o.proj=o.proj||{};["stakes","log","rewards","audits","missed"].forEach(k=>p[k]=p[k]||[]);["contacts","favours"].forEach(k=>p[k]=p[k]||{});p.lvl=p.lvl||0;o.pics=o.pics||{};return o;};
+
+/* ---------- sizes, phases, groups and 38 project types ---------- */
+const PSIZE = {
+	small:{lab:"SMALL",cap:[5e6,25e6],dur:[12,18],pos:[10,20],w:1,lvl:0,col:"#8fdbc0"},
+	medium:{lab:"MEDIUM",cap:[25e6,150e6],dur:[24,36],pos:[15,30],w:2,lvl:1,col:"#76d6e5"},
+	large:{lab:"LARGE",cap:[150e6,800e6],dur:[36,60],pos:[20,40],w:4,lvl:2,col:"#e8c554"},
+	huge:{lab:"HUGE",cap:[8e8,3e9],dur:[60,96],pos:[25,50],w:7,lvl:3,col:"#ff9f7a"},
+	mega:{lab:"MEGA PROJECT",cap:[3e9,12e9],dur:[96,120],pos:[30,60],w:12,lvl:4,col:"#ff6f91"}};
+const PSZ = ["small","medium","large","huge","mega"];
+const PPH = [
+	{n:"Proposal",ic:"🗒️",end:.10,mult:1,took:.15,val:.9},
+	{n:"Planning & permits",ic:"📐",end:.25,mult:1.15,took:.35,val:.95},
+	{n:"Groundwork",ic:"🚧",end:.45,mult:1.35,took:.55,val:1},
+	{n:"Construction",ic:"🏗️",end:1,mult:1.7,took:.8,val:1.1},
+	{n:"Operating",ic:"🏙️",end:9,mult:0,took:1,val:1.3}];
+const PGRP = {
+	home:["🏘️","Housing"],trade:["💰","Trade & Money"],store:["📦","Storage & Logistics"],
+	life:["🌳","Life & Community"],fun:["🎭","Leisure & Culture"],power:["🏛️","Power & Works"]};
+/* id, group, label, icon, sizes, growth level needed, yield % a year, perk, place need (""=any, coast, air, rural, city), nouns, what it is */
+const PKIND = [
+	["townhouses","home","Townhouse row","🏡",["small","medium"],0,7,"standing","",["Row","Terraces","Court","Mews"],"Two- and three-storey homes built street by street; the first ones are let while the last are still framed."],
+	["apartments","home","Apartment blocks","🏢",["small","medium","large"],0,8,"wash","",["Apartments","Residences","Lofts","Flats"],"Rental blocks with a laundromat and a corner store on the ground floor — and a cash rent book nobody checks."],
+	["senior","home","Senior living campus","🏥",["small","medium"],0,7.5,"image","",["Gardens","Haven","Villas"],"Quiet homes, a care centre and a chapel. Grandmothers vote, and they remember who built it."],
+	["mixed","home","Mixed-use quarter (shops below, flats above)","🏙️",["medium","large","huge"],1,8.5,"heatcool","city",["Quarter","Commons","Village","Crossing"],"Mixed zoning: shops and workshops at street level, homes above, a square in the middle. The police call it 'redevelopment' and patrol less."],
+	["estates","home","Private estates","🏛️",["medium","large"],1,6.5,"contacts","",["Estates","Hills","Manor Park","Reserve"],"Gated plots for the people who run the city. Buyers pay for privacy — and they become your neighbours."],
+	["tower","home","Residential tower","🌆",["large","huge"],2,9,"image","city",["Tower","Heights","Spire","Residences"],"A tower that changes the skyline and the rents around it; the first to finish sets the price for the next five."],
+	["neighbourhood","home","A whole new neighbourhood","🏘️",["huge","mega"],3,9,"standing","",["New Town","Park District","Gardens District"],"Homes, schools, shops, a park and a church — a neighbourhood planned from zero. Whoever builds it is thanked for a generation."],
+	["strip","trade","Strip mall","🛍️",["small"],0,9,"wash","",["Plaza","Center","Corners"],"A row of cash businesses around a parking lot: nail salon, liquor store, taquería, check cashing. Money moves through it every day."],
+	["markethall","trade","Covered market hall","🧺",["small","medium"],0,9.5,"wash","",["Market Hall","Mercado","Exchange"],"Hundreds of stalls under one roof, a rent for every stall and a fee on every sale."],
+	["mall","trade","Shopping centre","🏬",["medium","large"],1,10,"wash","",["Galleria","Shopping Center","Town Center"],"Department stores, a food court and a cinema. Washing money through retail is the oldest trick there is."],
+	["office","trade","Office tower","🏢",["large","huge"],2,8.5,"contacts","city",["Plaza Tower","Financial Center","One"],"Grade-A offices let to banks, law firms and lobbyists — the kind of tenants who become friends."],
+	["outlet","trade","Outlet city","🛒",["large","huge"],2,10,"wash","",["Outlets","Premium Outlets","Village"],"Brand outlets on cheap land by a freeway; busloads of shoppers every weekend, cash in every till."],
+	["privbank","trade","Private bank & trust","🏦",["medium","large"],3,7,"audit","city",["Trust","Private Bank","Capital"],"A small private bank with a trust company. Your money gets a respectable address — and auditors get a polite answer."],
+	["megamall","trade","Mega mall & entertainment centre","🎡",["mega"],4,11,"wash","",["Mega Mall","World","Galaxy Center"],"Three million square feet of shops, rides, an aquarium and a hotel. A city inside the city, open every day of the year."],
+	["boxes","store","Self-storage box park","📦",["small","medium","large"],0,9,"stash","",["Self Storage","Box Park","Lockers"],"Thousands of rented boxes, 24-hour access, no questions. Some of the boxes are yours."],
+	["parking","store","Parking structure","🅿️",["small","medium","large"],0,8,"garage","",["Parking","Garage","Park & Ride"],"Cash parking by the hour. Space for your own cars, trucks and vans among a thousand others."],
+	["cold","store","Cold-storage yards","🧊",["medium","large"],1,9,"seizure","",["Cold Storage","Freezer Yards","Cold Chain"],"Refrigerated warehouses for food importers. Inspectors open a few boxes in a thousand."],
+	["logipark","store","Logistics park","🚛",["large","huge"],2,9.5,"seizure","",["Logistics Park","Distribution Center","Freight Yards"],"Cross-dock halls by the freeway: trucks in, trucks out, all night. Your trucks look like everybody else's."],
+	["airterm","store","Air cargo terminal","✈️",["large","huge"],3,10,"seizure","air",["Air Cargo","Cargo Terminal","Freight Hub"],"Bonded halls on the airport fence. Pallets arrive with paperwork already stamped."],
+	["portterm","store","Port container terminal","🚢",["huge","mega"],3,10,"seizure","coast",["Container Terminal","Pier","Gateway Terminal"],"Cranes, stacks and a customs gate. Whoever owns the terminal decides which containers wait."],
+	["park","life","City park & sports fields","🌳",["small","medium"],0,3,"standing","",["Park","Fields","Commons"],"Grass, lights for the ball fields, a playground. Little money — a lot of goodwill."],
+	["community","life","Community centre","🤝",["small"],0,3,"image","",["Community Center","Youth Center","Hall"],"A gym, a kitchen and classrooms. Mothers bring their kids; the kids remember who paid."],
+	["clinic","life","Clinic & rehab centre","🩺",["small","medium"],0,6,"image","",["Clinic","Health Center","Recovery Center"],"Doctors, a pharmacy and a rehab wing. It treats the people your product hurts — and the papers notice."],
+	["church","life","Church restoration","⛪",["small","medium"],0,2,"honour","",["Restoration","Chapel","Basilica Fund"],"New roof, restored frescoes, a crypt cleaned out. The priest says your name in the Sunday prayers."],
+	["school","life","School campus","🎓",["medium","large"],1,5,"image","",["Academy","Campus","Prep School"],"A charter school campus with a gym and a library. Every graduation photo has your family's name on the wall."],
+	["hospital","life","Hospital","🏥",["large","huge"],2,6.5,"image","city",["Medical Center","General Hospital","Health Campus"],"Emergency rooms, surgery, a children's ward. The most respected name in any city is on its hospital."],
+	["cinema","fun","Cinema & theatre quarter","🎭",["medium"],1,8,"standing","city",["Theatre Quarter","Cinemas","Playhouse Row"],"Old theatres restored, a cinema multiplex and bars. Nights out fill the street."],
+	["hotel","fun","Hotel","🏨",["medium","large"],1,9,"activities","",["Hotel","Grand","Suites"],"Rooms, ballrooms and a rooftop bar. Your events here cost less — and nobody asks who booked the suite."],
+	["marina","fun","Marina & waterfront","⚓",["large","huge"],2,8.5,"seizure","coast",["Marina","Waterfront","Yacht Harbor"],"Berths, a promenade, seafood restaurants. Boats come and go at all hours."],
+	["stadium","fun","Stadium / arena","🏟️",["huge"],3,8,"standing","city",["Arena","Stadium","Coliseum"],"Fifty thousand seats, a home team and luxury boxes where mayors and senators watch the game."],
+	["casino","fun","Casino resort","🎰",["huge","mega"],4,12,"wash","",["Casino Resort","Palace","Grand Casino"],"Tables, slots, a hotel tower and shows. The best laundry machine ever built — if the gaming board approves you."],
+	["works","power","Water & power works","⚡",["medium","large","huge"],1,6.5,"contacts","",["Water Works","Power Works","Utility"],"Clean water and steady power on thirty-year contracts. Dull income, very safe, and quiet power over a city."],
+	["solar","power","Solar farm","☀️",["medium","large","huge"],1,7,"image","rural",["Solar Farm","Sun Fields","Energy Park"],"Panels to the horizon. Green money looks the cleanest of all."],
+	["datacentre","power","Data centre","🖥️",["large","huge"],2,9,"contacts","",["Data Center","Server Farm","Cloud Campus"],"Rows of servers rented to banks and the city. The people who run it hear things."],
+	["transit","power","Transit hub","🚉",["large","huge","mega"],3,6,"standing","city",["Transit Center","Union Station","Interchange"],"Metro, buses and trains under one roof. Built with public money — and public money has friends."],
+	["civic","power","Courthouse & civic centre (government contract)","⚖️",["large","huge"],3,6,"audit","city",["Civic Center","Justice Center","County Plaza"],"A courthouse, offices and a jail wing built for the county. The judges' new chambers carry your builders' name."],
+	["airport","power","Regional airport","🛫",["mega"],4,7,"seizure","air",["Regional Airport","International","Airfield"],"Runways, a terminal and private hangars. The control tower answers to whoever paid for it."],
+	["newcity","power","A planned city","🌇",["mega"],4,9,"standing","rural",["New City","City","Ciudad"],"A whole city on empty land: roads, homes, a centre, a stadium. Your name on the map."]
+].map(a=>({id:a[0],g:a[1],lab:a[2],ic:a[3],sizes:a[4],lvl:a[5],y:a[6],perk:a[7],need:a[8],nouns:a[9],what:a[10]}));
+const PKBY = Object.fromEntries(PKIND.map(k=>[k.id,k]));
+const PERK = {
+	wash:["🧼","Washes dirty cash every month (cash takings), 8% fee"],standing:["⭐","Standing in its place every month"],image:["📸","Public Image when it opens; Legal reputation"],
+	heatcool:["❄️","Lowers local heat in its LA district every month"],contacts:["📇","One extra high-rank contact; favours come back faster"],stash:["📦","Rival strikes take half as much of the stash"],
+	garage:["🅿️","Garage space for your cars and trucks"],seizure:["🛃","Lower seizure risk on every shipment"],activities:["🎉","Your events (Activities) cost less"],
+	audit:["⚖️","Audits on all your projects are half as likely"],honour:["🕊️","Honour when it opens"]};
+const ORG_T = {small:["Local developer","Credit-union director","Councilwoman's husband","Church building committee chair","Real-estate broker"],
+	medium:["Regional developer","Bank vice-president","City councilman","Union pension trustee","Planning commissioner"],
+	large:["Development firm CEO","State senator's brother-in-law","Investment bank partner","Deputy mayor","Port commissioner"],
+	huge:["Billionaire developer","Pension fund chairman","Mayor's chief of staff","State senator","Sovereign fund envoy"],
+	mega:["Governor's chief adviser","Congressional committee chair","Global investment house founder","Sovereign wealth fund director","Cabinet-level fixer"]};
+const CO_T = [["Bank manager","legal",2],["Real-estate lawyer","legal",2],["Architect","legal",1],["Construction company owner","legal",2],["Insurance broker","legal",1],["City councilman","political",3],["Planning commissioner","political",3],["Superior court judge","political",4],["County supervisor","political",4],["State assemblyman","political",4],["Deputy district attorney","political",3],["State senator","political",5],["Mayor","political",5],["Federal judge","political",6],["Congressman","political",6],["Hedge fund manager","legal",4],["Pension fund director","legal",4],["Media owner","legal",5],["Union boss","political",3],["Bishop of the diocese","legal",4]];
+
+/* ---------- places: LA districts, hub cities in open states, regions on open continents ---------- */
+let PLC={k:"",v:null,t:0};
+function prjPlaces(){const key=Object.keys(G.states||{}).join()+"|"+Object.entries(G.cont||{}).filter(([c,x])=>x.open).map(x=>x[0]).join();if(PLC.v&&PLC.k===key)return PLC.v;PLC={k:key,v:prjPlaces0()};return PLC.v;}
+function prjPlaces0(){
+	const L=DISTRICTS.map(d=>({key:"d:"+d.id,n:d.n,kind:"district",w:d.w,pop:d.pop,t:d.t,slots:2+(d.pop>=3?1:0)+(d.w>=3?1:0)+(d.t.includes("commercial")||d.t.includes("industrial")?1:0),stand:"d:"+d.id,dist:d.id}));
+	HUBS.filter(h=>h.city!=="Los Angeles"&&stateOpen(h.state)).forEach(h=>L.push({key:"c:"+h.city,n:h.city,kind:"city",w:3,pop:4,t:["commercial","urban-mid"].concat(PORT_CITIES.includes(h.city)?["port","coast"]:[]).concat(["airport"]),slots:5,stand:"c:"+h.city,state:h.state}));
+	REGIONS.filter(r=>r.cont!=="an"&&contState(r.cont).open).forEach(r=>L.push({key:"r:"+r.id,n:r.n,kind:"region",w:2,pop:2,t:r.t||[],slots:3,stand:"k:"+r.cont,cont:r.cont,country:r.country}));
+	return L;
+}
+function prjFits(k,P){if(!k.need)return true;const t=P.t||[];if(k.need==="coast")return t.includes("coast")||t.includes("port");if(k.need==="air")return t.includes("airport");if(k.need==="rural")return t.includes("rural-agri")||P.kind==="region";if(k.need==="city")return P.kind!=="region"||t.includes("urban-poor")||t.includes("urban-mid")||t.includes("commercial");return true;}
+const PMON = ()=>G.t/30.44;
+function bigMoney(n){const a=Math.abs(n),sg=n<0?"−":"";return a>=1e9?sg+"$"+(a/1e9).toFixed(a>=1e10?1:2).replace(/\.?0+$/,"")+"B":a>=1e6?sg+"$"+(a/1e6).toFixed(a>=1e8?0:1).replace(/\.0$/,"")+"M":money(n);}
+const ph12=s=>hstr("prj12|"+s)>>>0, fr12=s=>frac("prj12|"+s);
+const pk12=(a,s)=>a[ph12(s)%a.length];
+
+/* ---------- growth: the bigger the empire, the bigger the projects ---------- */
+const GROWTH = [
+	{n:"Neighbourhood name",why:"Start"},
+	{n:"City player",why:"10⚡ empire power or 5 buildings"},
+	{n:"Regional power",why:"35⚡ and Legal reputation 10"},
+	{n:"State power",why:"80⚡, 2 states open and Legal reputation 30"},
+	{n:"National power",why:"150⚡, 3 states, 2 continents and Legal reputation 55"}];
+let LVC={t:-1,at:0,v:0};
+function prjLevel(){const n=performance.now(),k=G.t+"|"+(G.own||[]).length+"|"+Object.keys(G.states||{}).length+"|"+(G.proj.stakes||[]).length+"|"+G.rep.image;if(LVC.t===k&&n-LVC.at<400)return LVC.v;LVC={t:k,at:n,v:prjLevel0()};return LVC.v;}
+function prjLevel0(){const p=empirePower(),st=Object.keys(G.states||{}).length+1,co=Object.values(G.cont||{}).filter(c=>c.open).length+1,lg=repLegal().total;let l=0;
+	if(p>=10||(G.own||[]).length>=5)l=1;if(l>=1&&p>=35&&lg>=10)l=2;if(l>=2&&p>=80&&st>=2&&lg>=30)l=3;if(l>=3&&p>=150&&st>=3&&co>=2&&lg>=55)l=4;return l;}
+
+/* ---------- the projects of a place (derived, seeded) ---------- */
+function prjGen(P,slot,cyc,rw){
+	const s=P.key+"|"+slot+"|"+cyc+(rw?"|R"+rw:""), kinds=PKIND.filter(k=>prjFits(k,P)), maxS=Math.min(4,P.kind==="district"?(P.w>=3?4:P.w>=2?3:2):P.kind==="city"?4:3);
+	let k=pk12(kinds,s+"|k"); let sizes=k.sizes.filter(z=>PSZ.indexOf(z)<=maxS); if(!sizes.length){k=PKBY.apartments;sizes=["small"];}
+	let size=rw?PSZ[Math.min(4,rw.lvl)]:sizes[Math.min(sizes.length-1,Math.floor(Math.pow(fr12(s+"|z"),1.6)*sizes.length))];
+	if(rw&&!k.sizes.includes(size)){const ok=PKIND.filter(x=>x.sizes.includes(size)&&prjFits(x,P));k=ok.length?pk12(ok,s+"|rk"):k;}
+	const Z=PSIZE[size], cap=Math.round((Z.cap[0]+(Z.cap[1]-Z.cap[0])*Math.pow(fr12(s+"|c"),1.4))*(.7+P.w*.15)/1e5)*1e5, D=Math.round(Z.dur[0]+(Z.dur[1]-Z.dur[0])*fr12(s+"|d")), N=Math.round(Z.pos[0]+(Z.pos[1]-Z.pos[0])*fr12(s+"|n"));
+	const cycLen=prjCycle(P,slot), off=Math.floor(fr12(P.key+"|"+slot+"|off")*cycLen), born=rw?rw.born:cyc*cycLen-off;
+	const street=P.dist?pick(rng(s+"|st"),STREETS[P.dist]||STREETS._).replace(/ (Ave|Blvd|St|Way|Dr|Rd)\.?$/,""):P.n.split(/[ ,(]/)[0];
+	const name=(fr12(s+"|nm")<.5?street:P.n.split(/[ ,(]/)[0])+" "+pk12(k.nouns,s+"|no");
+	const orgT=pk12(ORG_T[size],s+"|ot"), org={n:pk12(FIRST,s+"|of")+" "+pk12(LAST,s+"|ol"),title:orgT};
+	const co=[];const nc=1+Math.min(3,PSZ.indexOf(size)/1.5|0)+(fr12(s+"|nc")<.5?1:0);
+	for(let i=0;i<nc;i++){const t=CO_T.filter(x=>x[2]<=2+PSZ.indexOf(size))[ph12(s+"|ct"+i)%CO_T.filter(x=>x[2]<=2+PSZ.indexOf(size)).length];co.push({n:pk12(FIRST,s+"|cf"+i)+" "+pk12(LAST,s+"|cl"+i),title:t[0],cat:t[1],rk:t[2]});}
+	const y=Math.round((k.y+(fr12(s+"|y")-.5)*2+(P.w-2)*.3)*10)/10;
+	return {id:s,place:P.key,pn:P.n,slot,cyc,kind:k.id,g:k.g,size,cap,D,N,born,name,org,co,y:Math.max(1.5,y),rw:rw?rw.lvl:0,founder:rw?.15:0};
+}
+function prjCycle(P,slot){return 30+Math.floor(fr12(P.key+"|"+slot+"|cy")*60);}
+function prjPhase(p,mo){const f=(mo-p.born)/p.D;if(f<0)return -1;for(let i=0;i<4;i++)if(f<PPH[i].end)return i;return 4;}
+function prjProgress(p,mo){return clamp((mo-p.born)/p.D,0,1);}
+function prjOf(P){
+	const mo=PMON(),out=[];
+	for(let i=0;i<P.slots;i++){const L=prjCycle(P,i),off=Math.floor(fr12(P.key+"|"+i+"|off")*L),c=Math.floor((mo+off)/L);
+		[c-1,c].forEach(cy=>{const p=prjGen(P,i,cy),ph=prjPhase(p,mo);if(ph<0)return;if(ph===4&&mo>p.born+p.D+18&&!prjMine(p.id))return;out.push(p);});}
+	(G.proj.rewards||[]).filter(r=>r.place===P.key).forEach(r=>{const p=prjGen(P,9,0,r);if(prjPhase(p,mo)>=0)out.push(p);});
+	return out;
+}
+function prjAll(){return prjPlaces().flatMap(P=>prjOf(P).map(p=>({p,P})));}
+function prjMine(id){return (G.proj.stakes||[]).filter(s=>s.p.id===id&&s.st!=="sold");}
+function prjFree(p,ph){if(ph>=4)return 0;const took=Math.min(p.N-1,Math.round(p.N*PPH[ph].took*(.85+fr12(p.id+"|tk")*.3)));const mine=prjMine(p.id).reduce((s,x)=>s+x.qty,0);return Math.max(0,p.N-took-mine);}
+function prjPlace(key){return prjPlaces().find(P=>P.key===key);}
+/* locks: growth level for the size and the type, a Legal reputation floor */
+function prjLock(p){const l=prjLevel(),lg=repLegal().total,w=[];if(PSIZE[p.size].lvl>l)w.push(`${PSIZE[p.size].lab.toLowerCase()} projects open at growth level ${PSIZE[p.size].lvl} — ${GROWTH[PSIZE[p.size].lvl].n} (${GROWTH[PSIZE[p.size].lvl].why})`);
+	const K=PKBY[p.kind];if(K.lvl>l)w.push(`${K.lab.toLowerCase()} needs growth level ${K.lvl} — ${GROWTH[K.lvl].n}`);
+	if(lg<-30)w.push("nobody legitimate takes your money while your Legal reputation is below −30");
+	if(p.size==="huge"&&lg<40)w.push("Legal reputation 40 for a huge project");if(p.size==="mega"&&lg<65)w.push("Legal reputation 65 for a mega project");return w;}
+/* price: phase multiplier minus discounts from standing, contacts, finished work and founders' rewards */
+function prjDisc(p){const P=prjPlace(p.place)||{stand:""},here=Object.values(G.proj.contacts).filter(c=>c.place===p.place).length,else_=Object.keys(G.proj.contacts).length-here,fin=(G.proj.stakes||[]).filter(s=>s.p.place===p.place&&prjPhase(s.p,PMON())===4&&s.st!=="sold").length;
+	const parts=[["Your standing in "+p.pn+" ("+Math.round(standOf(P.stand))+")",Math.min(.06,standOf(P.stand)/1000*6)],["Contacts in "+p.pn+" ("+here+")",Math.min(.10,here*.02)],["Contacts elsewhere ("+Math.max(0,else_)+")",Math.min(.05,Math.max(0,else_)*.01)],["Finished projects here ("+fin+")",Math.min(.08,fin*.03)]].filter(x=>x[1]>0);
+	if(p.founder)parts.push(["★ Founders' offer — your reward for reaching "+GROWTH[p.rw].n,p.founder]);
+	return {parts,tot:Math.min(.35,parts.reduce((s,x)=>s+x[1],0))};}
+function prjPrice(p,ph,qty){const d=prjDisc(p);return {unit:Math.round(p.cap/p.N*PPH[Math.min(3,ph)].mult*(1-d.tot)),d};}
+
+/* ---------- joining, monthly calls, income, audits, selling ---------- */
+function prjAddContact(c,p,rel,role){const id="pc"+(hstr(c.n+"|"+c.title)>>>0);if(G.proj.contacts[id]){G.proj.contacts[id].rel=clamp(G.proj.contacts[id].rel+3,-100,100);return;}
+	G.proj.contacts[id]={id,n:c.n,title:c.title,cat:c.cat||"political",rk:c.rk||Math.max(2,PSZ.indexOf(p.size)+2),place:p.place,pn:p.pn,proj:p.name,pid:p.id,rel,role,met:Math.floor(G.t)};}
+function prjLog(t,amt){G.proj.log.unshift({d:Math.floor(G.t),t,amt:amt||0});if(G.proj.log.length>200)G.proj.log.length=200;}
+function prjJoin(id,qty,dirtyPct){
+	const A=prjAll().find(x=>x.p.id===id);if(!A)return;const p=A.p,mo=PMON(),ph=prjPhase(p,mo);
+	const lk=prjLock(p);if(lk.length){toast("Locked: "+lk[0]);return;}
+	if((G.proj.stakes||[]).some(s=>s.p.id===id&&s.st==="sold")){toast("You sold out of this project and cannot buy back in.");return;}
+	const free=prjFree(p,ph);qty=Math.max(1,Math.min(qty,free));if(!free){toast("Every position is taken.");return;}
+	const pr=prjPrice(p,ph,qty),total=pr.unit*qty,down=Math.round(total*.25),left=Math.max(1,Math.ceil(p.born+p.D-mo));
+	if(clean()+G.dirty<down){toast("The down payment is "+money(down)+".");return;}
+	const dp=clamp(dirtyPct||0,0,100)/100;let dd=Math.min(G.dirty,Math.round(down*dp));G.dirty-=dd;payClean(down-dd);
+	const st={id:"ps"+(G.proj.seq=(G.proj.seq||0)+1),p:{...p},qty,price:total,paid:down,dirtyPaid:dd,dp,calls:left,joined:Math.floor(G.t),st:"building",missed:0,inc:0,frozen:0,opened:0};
+	G.proj.stakes.push(st);
+	prjAddContact({...p.org,cat:/council|mayor|senator|commission|chief|governor|congress|cabinet|deputy/i.test(p.org.title)?"political":"legal",rk:2+PSZ.indexOf(p.size)},p,25,"organiser");
+	p.co.forEach(c=>prjAddContact(c,p,Math.floor(fr12(p.id+c.n)*10),"co-investor"));
+	if(PKBY[p.kind].perk==="contacts"){const t=CO_T[ph12(p.id+"|xc")%CO_T.length];prjAddContact({n:pk12(FIRST,p.id+"|xf")+" "+pk12(LAST,p.id+"|xl"),title:t[0],cat:t[1],rk:t[2]+1},p,5,"co-investor");}
+	const P=prjPlace(p.place);G.stand=G.stand||{};if(P)G.stand[P.stand]=Math.min(100,standOf(P.stand)+2*PSIZE[p.size].w);
+	prjLog(`Joined ${p.name} (${p.pn}) with ${qty} position${qty>1?"s":""}: ${money(total)}. Down payment ${money(down)}${dd?" ("+money(dd)+" dirty)":""}; the rest in ${left} monthly calls.`,-down);
+	alert({ic:PKBY[p.kind].ic,cat:"money",title:"You backed "+p.name,lines:[`${qty} of ${p.N} positions · ${money(total)} · ${p.org.n} (${p.org.title}) welcomes you aboard.`,`New contacts: ${[p.org.n,...p.co.map(c=>c.n)].join(", ")}.`]});
+	celebrate("BACKER"); renderAll();
+}
+function prjSell(sid){const s=G.proj.stakes.find(x=>x.id===sid);if(!s||s.st==="sold")return;const ph=prjPhase(s.p,PMON()),v=Math.round(s.paid*PPH[Math.max(0,ph)].val+(ph===4?s.price*.2:0));
+	s.st="sold";G.bank+=v;prjLog(`Sold the stake in ${s.p.name} for ${money(v)} (clean).`,v);const org=Object.values(G.proj.contacts).find(c=>c.pid===s.p.id&&c.role==="organiser");if(org&&ph<4)org.rel=clamp(org.rel-10,-100,100);
+	toast(`Stake sold: ${money(v)} clean.`);renderAll();}
+function prjJudges(){return W2.bribes.some(b=>onPay(b.id)&&["judge","fedjudge","da","usatty","ag"].includes(b.role));}
+function prjOperating(perk){return (G.proj.stakes||[]).filter(s=>s.st!=="sold"&&prjPhase(s.p,PMON())===4&&(!perk||PKBY[s.p.kind].perk===perk));}
+function prjMonthly(){
+	const mo=PMON(),rows=[];let calls=0,inc=0,wash=0;
+	(G.proj.stakes||[]).filter(s=>s.st!=="sold").forEach(s=>{const p=s.p,ph=prjPhase(p,mo),orgs=Object.values(G.proj.contacts).filter(c=>c.pid===p.id);
+		if(ph<4&&s.paid<s.price){const due=Math.min(s.price-s.paid,Math.ceil((s.price-s.paid)/Math.max(1,Math.ceil(p.born+p.D-mo))));
+			if(clean()+G.dirty>=due){const dd=Math.min(G.dirty,Math.round(due*s.dp));G.dirty-=dd;payClean(due-dd);s.paid+=due;s.dirtyPaid+=dd;calls+=due;orgs.forEach(c=>c.rel=clamp(c.rel+(c.role==="organiser"?2:1),-100,100));
+				const P=prjPlace(p.place);if(P)G.stand[P.stand]=Math.min(100,standOf(P.stand)+.2*PSIZE[p.size].w);}
+			else{s.missed++;G.proj.missed.push(Math.floor(G.t));orgs.forEach(c=>c.rel=clamp(c.rel-(c.role==="organiser"?10:4),-100,100));rows.push(["❌ "+p.name,"missed call "+money(due)]);
+				if(s.missed>=3){const keep=Math.max(0,Math.floor(s.qty*s.paid/s.price));prjLog(`${p.name}: three missed calls — your stake is cut to the ${keep} position(s) you paid for.`);s.qty=keep;s.price=Math.round(s.paid);if(!keep)s.st="sold";}}}
+		if(ph===4){if(!s.opened){s.opened=1;s.paid=Math.max(s.paid,s.paid);const W=PSIZE[p.size].w,P=prjPlace(p.place),K=PKBY[p.kind];G.rep.image+=Math.ceil(W/2);if(K.perk==="honour")G.rep.honour+=1+Math.floor(W/3);
+				if(P)G.stand[P.stand]=Math.min(100,standOf(P.stand)+5*W);orgs.forEach(c=>c.rel=clamp(c.rel+5,-100,100));
+				alert({ic:K.ic,imp:1,cat:"money",title:p.name+" is open",lines:[`${K.lab} in ${p.pn}. It pays ${p.y}% a year on what you put in — clean.`,PERK[K.perk][0]+" "+PERK[K.perk][1]+"."]});if(W>=4)paper(p.name.toUpperCase()+" OPENS",`Virelli Cultural Holdings among the backers of the ${bigMoney(p.cap)} ${K.lab.toLowerCase()}.`);}
+			if(s.frozen>0){s.frozen--;rows.push(["🧊 "+p.name,"income frozen (audit)"]);}
+			else{const v=Math.round(s.paid*p.y/100/12);G.bank+=v;s.inc+=v;inc+=v;}
+			if(PKBY[p.kind].perk==="wash"){const cap=Math.round(s.paid*.012),x=Math.min(cap,G.dirty);if(x>0){G.dirty-=x;G.bank+=Math.round(x*.92);G.launderedTotal=(G.launderedTotal||0)+x;wash+=x;}}}
+		/* audit: dirty share × federal heat */
+		if(s.dirtyPaid>0){const meter=s.dirtyPaid/Math.max(1,s.paid)*(.3+(G.heatFed||0)/100),ch=meter*.12*(prjOperating("audit").length?.5:1)*(prjJudges()?.3:1);
+			if(frac(G.seed,"audit",s.id,Math.floor(G.t))<ch){const fine=Math.round(s.dirtyPaid*.03);payClean(Math.min(fine,clean()));s.frozen=Math.max(s.frozen,1);G.proj.audits.push(Math.floor(G.t));
+				alert({ic:"🔍",imp:1,cat:"law",title:"Audit: "+p.name,lines:[`The state looked at where the money came from. Fine ${money(fine)}; income frozen for a month. Legal reputation −6 for a year.`,prjJudges()?"Your people in the courts kept it small.":"A judge or a DA on the payroll makes audits much rarer."]});}}});
+	/* perks that act every month */
+	prjOperating("standing").forEach(s=>{const P=prjPlace(s.p.place);if(P)G.stand[P.stand]=Math.min(100,standOf(P.stand)+PSIZE[s.p.size].w*.5);});
+	prjOperating("heatcool").forEach(s=>{const P=prjPlace(s.p.place);if(P&&P.dist)G.heat[P.dist]=clamp(G.heat[P.dist]-2*PSIZE[s.p.size].w,0,100);});
+	if(calls||inc||wash||rows.length)alert({ic:"🏗️",imp:1,cat:"money",title:"Projects this month",lines:[`Calls paid ${money(calls)} · income ${money(inc)} clean${wash?` · washed ${money(wash)}`:""}.`],table:rows.length?rows:null});
+	if(calls)prjLog(`Monthly calls paid: ${money(calls)}.`,-calls);if(inc)prjLog(`Income from operating projects: ${money(inc)} (clean).`,inc);if(wash)prjLog(`Cash takings washed ${money(wash)} of dirty money.`);
+	/* growth rewards: each new level brings one founders' project */
+	const l=prjLevel();if(l>(G.proj.lvl||0)){for(let x=(G.proj.lvl||0)+1;x<=l;x++){const best=Object.entries(G.stand||{}).filter(([k])=>k.startsWith("d:")).sort((a,b)=>b[1]-a[1])[0],place=best?best[0]:"d:sla";
+		G.proj.rewards.push({lvl:x,place,born:Math.floor(PMON())});alert({ic:"★",imp:1,cat:"money",title:"Growth: "+GROWTH[x].n,lines:[`Bigger projects open to you. A founders' project (−15%) waits for you in ${prjPlace(place).n} — Projects › Map, the purple ★.`]});}G.proj.lvl=l;}
+}
+const _dt12=dayTick;dayTick=function(day){_dt12(day);if(dateOf(day).d===1&&day>0)prjMonthly();};
+/* perks wired into older systems */
+const _sz12=seizePct;seizePct=function(){return Math.min(85,_sz12()+Math.min(6,prjOperating("seizure").reduce((s,x)=>s+Math.ceil(PSIZE[x.p.size].w/3),0)));};
+const _ap12=actPrice;actPrice=function(a,n){const h=prjOperating("activities").length;return Math.round(_ap12(a,n)*(h?.8:1)/100)*100;};
+const _sb12=strikeBack;strikeBack=function(t,day){const keep={...(G.stash||{})};_sb12(t,day);if(prjOperating("stash").some(s=>String(s.p.place).startsWith("d:")))Object.keys(keep).forEach(k=>{if(G.stash[k]<keep[k])G.stash[k]=Math.max(G.stash[k],Math.round(keep[k]*.9*10)/10);});};
+const _vg12=v10Garages;v10Garages=function(cls){const g=_vg12(cls);if(cls==="car"||cls==="truck")prjOperating("garage").forEach(s=>{const n=(cls==="car"?[10,25,60,120,200]:[2,6,15,30,50])[PSZ.indexOf(s.p.size)];g.push({o:null,id:"prj:"+s.id,cap:n,used:v10Used("prj:"+s.id,cls)});});return g;};
+const _vgn12=v10GName;v10GName=function(id){if(String(id).startsWith("prj:")){const s=G.proj.stakes.find(x=>"prj:"+x.id===id);return s?s.p.name+" (parking)":"Parking";}return _vgn12(id);};
+/* favours from contacts with relation 50+, once every 180 days */
+function prjFavour(cid,kind){const c=G.proj.contacts[cid];if(!c||c.rel<50)return;const last=G.proj.favours[cid]||-999;if(G.t-last<180){toast("They did you a favour not long ago.");return;}
+	if(kind==="fed"){if(c.cat!=="political"){toast("Only a political contact can lean on a federal file.");return;}G.heatFed=Math.max(0,(G.heatFed||0)-10-c.rk*2);toast("A call was made in Washington. Federal heat −"+(10+c.rk*2)+".");}
+	else if(kind==="fast"){const s=G.proj.stakes.find(x=>x.p.place===c.place&&x.st!=="sold"&&prjPhase(x.p,PMON())<4);if(!s){toast("You have no project under way in "+c.pn+".");return;}s.p.born-=3;toast(s.p.name+": permits fast-tracked — 3 months sooner.");}
+	else if(kind==="audit"){if(!G.proj.audits.length){toast("No audit on the books.");return;}G.proj.audits.pop();G.proj.stakes.forEach(s=>s.frozen=0);toast("The audit file went missing.");}
+	G.proj.favours[cid]=Math.floor(G.t);c.rel=clamp(c.rel-15,-100,100);prjLog(`${c.n} (${c.title}) did you a favour.`);renderAll();}
+
+/* =====================================================================
+   REPUTATION — Legal and Underworld, each −100 to +100, with what gives the number (after Vespara's Standing / Notoriety)
+   ===================================================================== */
+const LEGAL_ST = [[-100,"Public Enemy","Your name is on a federal whiteboard"],[-60,"Under Investigation","Banks close accounts; reporters call"],[-25,"Questionable","People smile and check their wallets"],[0,"Unknown","Nobody legitimate knows the name"],[25,"Respectable Businessman","Invitations to charity dinners"],[60,"Pillar of the Community","Mayors take your calls; your name is on a hospital wing"],[85,"Untouchable Philanthropist","Senators ask you for favours"]];
+const UNDER_ST = [[-100,"Marked Man","Every gang wants you dead"],[-60,"Nobody's Friend","Doors close on the street"],[-25,"Small Fish","Gangs laugh at your crew"],[0,"Unknown","A face from the pizzeria"],[25,"Made Name","Corners know who you are"],[60,"Feared Boss","Rivals pay to stay out of your way"],[85,"Legend of the Street","The underworld moves to your rhythm"]];
+const recent=(arr,days)=>(arr||[]).filter(d=>G.t-d<days).length;
+function repRows(rows){rows=rows.map(([l,v,how])=>({l,v:Math.round(v*10)/10,how}));const total=clamp(Math.round(rows.reduce((s,r)=>s+r.v,0)),-100,100);return {rows,total};}
+let RLC={t:-1,at:0,v:null};
+function repLegal(){const n=performance.now(),k=G.t+"|"+(G.own||[]).length+"|"+((G.proj&&G.proj.stakes)||[]).length+"|"+G.dirty+"|"+JSON.stringify(G.rep);if(RLC.v&&RLC.t===k&&n-RLC.at<400)return RLC.v;RLC={t:k,at:n,v:repLegal0()};return RLC.v;}
+function repLegal0(){const P=G.proj||{stakes:[]},act=(P.stakes||[]).filter(s=>s.st!=="sold"),mo=PMON?PMON():0,W=s=>PSIZE[s.p.size].w,op=act.filter(s=>prjPhase(s.p,mo)===4),bld=act.filter(s=>prjPhase(s.p,mo)<4);
+	const cons=Object.values(P.contacts||{}),fronts=(G.own||[]).filter(o=>o.k==="front").length,cl=clean(),tot=cl+Math.max(0,G.dirty),best=Object.values(G.stand||{}).sort((a,b)=>b-a).slice(0,5);
+	return repRows([["📸 Public image",Math.min(25,G.rep.image*1.5),"Public Image × 1.5 (max 25): charity, fronts, project openings"],
+		["🏗️ Projects you back",Math.min(40,bld.reduce((s,x)=>s+W(x)*3,0)+op.reduce((s,x)=>s+W(x)*5,0)),"3 per size point while building, 5 when open (max 40)"],
+		["📇 Legal & political contacts",Math.min(12,cons.length*.6+cons.filter(c=>c.rel>=50).length),"0.6 each, +1 for every friend at 50+ (max 12)"],
+		["🏪 Front businesses",Math.min(12,fronts*2),"2 per front (max 12)"],
+		["💵 Clean money",tot?cl/tot*10:0,"Share of your money that is clean × 10"],
+		["⭐ Standing",best.length?Math.min(10,best.reduce((a,b)=>a+b,0)/best.length/10):0,"Average of your 5 best places ÷ 10"],
+		["🌳 Community projects open",Math.min(12,op.filter(s=>s.p.g==="life").length*3),"3 each (max 12)"],
+		["🦅 Federal heat",-Math.min(40,(G.heatFed||0)*.5),"Federal heat × 0.5"],
+		["🔥 Your own heat",-Math.min(15,(G.heatSelf||0)*.2),"Heat × 0.2"],
+		["🔪 Known violence",-Math.min(25,G.rep.fear*.6),"Fear × 0.6 — people know what you are"],
+		["🔍 Audits (last year)",-recent(P.audits,365)*6,"−6 each"],
+		["📰 Bad press (90 days)",-Math.min(16,(G.papers||[]).filter(x=>G.t-x.d<90).length*2),"−2 per front page"],
+		["❌ Missed project calls (last year)",-recent(P.missed,365)*4,"−4 each"]]);}
+function repUnder(){const gangs=Object.entries(FAC).filter(([k,f])=>f.kind==="gang"),turf=DISTRICTS.reduce((s,d)=>{try{return s+(control(d.id).find(x=>x.f==="bone17")||{pct:0}).pct;}catch(e){return s;}},0),fails=(G.reports||[]).filter(r=>!r.ok&&G.t-r.d<60).length,lg=(G.proj&&G.proj.stakes)?repLegal().total:0;
+	return repRows([["😨 Fear",Math.min(25,G.rep.fear*1.2),"Fear × 1.2 (max 25)"],["🤝 Respect",Math.min(25,G.rep.respect*1.2),"Respect × 1.2 (max 25)"],["🧢 Street cred",Math.min(15,G.rep.cred),"Street cred (max 15)"],["🕊️ Honour",Math.min(10,G.rep.honour*.8),"Honour × 0.8 (max 10)"],
+		["🦴 Bone 17 turf",Math.min(15,turf/50),"Sum of your control % in LA ÷ 50 (max 15)"],["💊 Street lines",Math.min(12,(G.lines||[]).length*2),"2 per line (max 12)"],["🩸 Made men",Math.min(10,Object.keys(G.made||{}).length*2),"2 each (max 10)"],
+		["🤝 Friendly gangs",Math.min(10,gangs.filter(([k])=>relOf(k)>=10).length*2),"2 per gang at +10 (max 10)"],["📜 Trade deals",Math.min(8,(G.deals2||[]).length*2),"2 per deal (max 8)"],
+		["⚔️ Hostile gangs",-Math.min(24,gangs.filter(([k])=>relOf(k)<=-40).length*3),"−3 per gang at −40 or worse"],["❌ Failed jobs (60 days)",-Math.min(12,fails*2),"−2 each"],["📜 Deal strikes",-(G.deals2||[]).reduce((s,d)=>s+d.strikes,0)*4,"−4 per missed delivery"],
+		["👔 Looking too legal",lg>60?-(lg-60)/2:0,"Legal reputation above 60 makes the street wonder whose side you are on"]]);}
+function repStage(v,S){let st=S[0];S.forEach(s=>{if(v>=s[0])st=s;});const i=S.indexOf(st),nx=S[i+1];return {st,nx};}
+</script>
+<script>
+/* ================= GOLDEN GLOBE — v12b: PROJECTS & REPUTATION PAGES, PROJECT WINDOW WITH PICTURES (IndexedDB), SAVE / EXPORT WITH PICTURES ================= */
+"use strict";
+/* ---------- pictures: kept in IndexedDB (no 5 MB localStorage limit), compressed to WebP; the frame (fit/fill, move, zoom) lives in G.pics ---------- */
+const GGPics = (()=>{
+	let dbp=null; const urls={};
+	const db=()=>dbp||(dbp=new Promise((ok,no)=>{try{const r=indexedDB.open("gg-pictures-v1",1);r.onupgradeneeded=()=>r.result.createObjectStore("pics");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);}catch(e){no(e);}}));
+	const tx=(mode,fn)=>db().then(d=>new Promise((ok,no)=>{const t=d.transaction("pics",mode),st=t.objectStore("pics"),r=fn(st);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error);}));
+	async function shrink(file){try{const bm=await createImageBitmap(file),sc=Math.min(1,1600/Math.max(bm.width,bm.height)),c=document.createElement("canvas");c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);
+		return await new Promise(ok=>c.toBlob(b=>ok(b||file),"image/webp",.85));}catch(e){return file;}}
+	return {
+		async put(key,file){const b=await shrink(file);await tx("readwrite",st=>st.put(b,key));if(urls[key])URL.revokeObjectURL(urls[key]);urls[key]=URL.createObjectURL(b);return urls[key];},
+		async url(key){if(urls[key])return urls[key];try{const b=await tx("readonly",st=>st.get(key));if(!b)return null;urls[key]=URL.createObjectURL(b);return urls[key];}catch(e){return null;}},
+		async del(key){try{await tx("readwrite",st=>st.delete(key));}catch(e){}if(urls[key]){URL.revokeObjectURL(urls[key]);delete urls[key];}},
+		async keys(){try{return await tx("readonly",st=>st.getAllKeys())||[];}catch(e){return [];}},
+		async exportAll(){const out={};for(const k of await this.keys()){const b=await tx("readonly",st=>st.get(k));if(b)out[k]=await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(b);});}return out;},
+		async importAll(map){for(const [k,d] of Object.entries(map||{})){try{const b=await (await fetch(d)).blob();await tx("readwrite",st=>st.put(b,k));}catch(e){}}}
+	};
+})();
+function picFrame(key){G.pics=G.pics||{};return G.pics[key]||(G.pics[key]={mode:"fill",x:0,y:0,z:1});}
+function picApply(box,key){const img=box.querySelector("img.pv");if(!img)return;const f=picFrame(key);img.style.objectFit=f.mode==="fit"?"contain":"cover";img.style.transform=`translate(${f.x}%,${f.y}%) scale(${f.z})`;}
+function picFill(root){(root||document).querySelectorAll("[data-pic]").forEach(box=>{const key=box.dataset.pic;GGPics.url(key).then(u=>{const img=box.querySelector("img.pv"),ph=box.querySelector(".ph12");if(u){img.src=u;img.style.display="";if(ph)ph.style.display="none";picApply(box,key);}else{img.style.display="none";if(ph)ph.style.display="";}});});}
+function picBox(key,ph,cls){return `<div class="pic12 ${cls||""}" data-pic="${esc(key)}"><img class="pv" alt="" style="display:none"><div class="ph12">${ph||""}</div></div>`;}
+function picEditor(box,key,onDone){
+	const bar=document.createElement("div");bar.className="pbar12";bar.innerHTML=`<label class="btn gold">🖼 IMAGE<input type="file" accept="image/*" hidden></label><button class="btn ghost" data-pf="fit">FIT</button><button class="btn ghost" data-pf="fill">FILL</button><button class="btn ghost" data-pf="reset">RESET</button><button class="btn ghost" data-pf="remove">REMOVE</button><button class="btn" data-pf="done">DONE</button><span class="small">drag to move · wheel to zoom · drop a picture</span>`;
+	box.after(bar);box.classList.add("edit");const f=picFrame(key);
+	const load=file=>{if(!file||!/^image\//.test(file.type)){toast("That is not a picture.");return;}toast("Saving the picture…");GGPics.put(key,file).then(()=>{Object.assign(f,{x:0,y:0,z:1});picFill(box.parentNode);save(true);toast("Picture saved in the browser's picture store.");});};
+	bar.querySelector("input").onchange=e=>load(e.target.files[0]);
+	bar.querySelectorAll("[data-pf]").forEach(b=>b.onclick=()=>{const k=b.dataset.pf;if(k==="fit"||k==="fill")f.mode=k;if(k==="reset")Object.assign(f,{x:0,y:0,z:1,mode:"fill"});
+		if(k==="remove"){GGPics.del(key).then(()=>{delete G.pics[key];picFill(box.parentNode);});}if(k==="done"){bar.remove();box.classList.remove("edit");save(true);if(onDone)onDone();return;}picApply(box,key);});
+	let drag=null;box.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,fx:f.x,fy:f.y};box.setPointerCapture(e.pointerId);};
+	box.onpointermove=e=>{if(!drag)return;const r=box.getBoundingClientRect();f.x=clamp(drag.fx+(e.clientX-drag.x)/r.width*100/f.z,-60,60);f.y=clamp(drag.fy+(e.clientY-drag.y)/r.height*100/f.z,-60,60);picApply(box,key);};
+	box.onpointerup=()=>{drag=null;};box.onwheel=e=>{e.preventDefault();f.z=clamp(f.z*(e.deltaY<0?1.08:.93),.5,4);picApply(box,key);};
+	box.ondragover=e=>e.preventDefault();box.ondrop=e=>{e.preventDefault();load(e.dataTransfer.files[0]);};
+}
+
+/* ---------- tabs: ★ Reputation next to Underworld, 🏗️ Projects after Finances ---------- */
+(()=>{const add=(id,label,after)=>{if(TABS.some(t=>t[0]===id))return;const i=TABS.findIndex(t=>t[0]===after);TABS.splice(i+1,0,[id,label]);const s=document.createElement("section");s.className="view page";s.id="v-"+id;const a=document.getElementById("v-"+after);if(a)a.after(s);};
+	add("rep","★ Reputation","under");add("proj","🏗️ Projects","fin");})();
+SUBS.rep=["Overview","Standing by place"];
+SUBS.proj=["Map","Places","My stakes","Contacts","Log"];
+SUBS.under=SUBS.under.filter(x=>x!=="Reputation");
+Object.assign(TUTOR,{
+	"rep|Overview":"Two reputations, each from −100 to +100.\n⚖️ LEGAL: how clean you look to banks, councils, judges and newspapers. It opens bigger projects and better contacts.\n☠ UNDERWORLD: how the street sees you. Under each bar you see exactly what adds and what costs points.\nTip: they pull against each other — fear hurts your legal name, and looking too legal (60+) makes the street wonder.",
+	"rep|Standing by place":"Your name in every place: districts, cities, states, continents.\nActivities and projects raise it; it lowers bribe prices, mission risk and project prices there.",
+	"proj|Map":"Legal projects you can back with your money: housing, shopping, storage, parks, hotels, towers — from $5 million up to $12 billion, one to ten years.\nPick a district (or a place under the map), read the offer, open a project and JOIN. You pay 25% down and the rest in monthly calls; when it opens it pays clean money every month.\nTip: bigger sizes and types unlock as the empire grows (growth level) and as your Legal reputation rises.",
+	"proj|Places":"Every place where projects are offered: LA districts, the hub cities of the states you opened and the regions on continents where you have connections.\nThe chips show what is on offer; ★ marks a founders' reward.",
+	"proj|My stakes":"The projects you back.\nWatch the calls (paid on the 1st), the dirty share (audit risk) and the income once a project opens. Sell a stake to get clean money back.\nTip: missing three calls cuts your stake to what you paid.",
+	"proj|Contacts":"The legal and political people you met through projects: organisers, bankers, judges, senators.\nThey start neutral; the organiser grows fond of you as long as you pay your share. At 50+ they do you a favour every six months.",
+	"proj|Log":"Every payment, income and event of your projects, newest first."});
+const PHASE_TXT = [
+	"{org} is drawing up the plan for {name} and canvassing backers across {place}. Positions are at their cheapest now: nothing has been filed, nothing promised, and there is still time to ask hard questions.",
+	"Lawyers and clerks work through the permits for {name}. Every hearing that goes well makes the project safer — and the entry price higher.",
+	"Crews clear the site in {place} and lay the foundations for {name}. Backers are paying for real work now, half the positions are gone, and the project is hard to stop.",
+	"{name} rises over {place}. The last positions go to friends of the project, at a price that shows it.",
+	"{name} is open and earning. No new positions are sold; holders collect their share every month — or sell it to someone who wanted in."];
+const ORG_TALK = ["has won over most of the council","has a record of delivering on time","is owed favours by half the building trade","knows every landowner on the street","has the quiet backing of the port authority","keeps a small circle of backers who never talk","has built here twice before and never lost a backer a dollar","plays golf with the mayor on Sundays"];
+
+/* ---------- the projects page ---------- */
+const pcol=p=>{const m=prjMine(p.id).length,lk=prjLock(p).length;return m?"#e8c554":p.rw?"#c58bff":lk?"#777":"#4ad6c0";};
+function prjFilter(list){const F=G.ui.pf||(G.ui.pf={show:"open",size:"all",grp:"all"}),mo=PMON();
+	return list.filter(({p})=>{const ph=prjPhase(p,mo),mine=prjMine(p.id).length,lk=prjLock(p).length;
+		if(F.size!=="all"&&p.size!==F.size)return false;if(F.grp!=="all"&&p.g!==F.grp)return false;
+		if(F.show==="open")return ph<4&&!lk&&prjFree(p,ph)>0;if(F.show==="mine")return mine;if(F.show==="reward")return p.rw;if(F.show==="locked")return lk;return true;});}
+function prjHead(){const st=(G.proj.stakes||[]).filter(s=>s.st!=="sold"),op=st.filter(s=>prjPhase(s.p,PMON())===4),lv=prjLevel(),lg=repLegal().total;
+	return `<h2>Projects</h2>`+subBar("proj")+sum10([card10("🏗️","Your stakes",st.length),card10("💼","Committed",bigMoney(st.reduce((s,x)=>s+x.price,0))),card10("💵","Still to pay",bigMoney(st.reduce((s,x)=>s+Math.max(0,x.price-x.paid),0)),"bad"),card10("📈","Income a month (clean)",money(op.reduce((s,x)=>s+x.paid*x.p.y/1200,0)),"ok"),
+		card10("📶","Growth level "+ii(GROWTH.map((g,i)=>`${i}. ${g.n} — ${g.why}: ${PSZ.filter(z=>PSIZE[z].lvl===i).map(z=>PSIZE[z].lab.toLowerCase()).join(", ")||"—"} projects`).join("\n")),lv+" · "+GROWTH[lv].n),card10("⚖️","Legal reputation",(lg>0?"+":"")+lg,lg>=0?"ok":"bad")]);}
+function prjFilters(all){const F=G.ui.pf,c=(k,v,l,n)=>`<button class="btn ${F[k]===v?"gold":"ghost"}" data-pjf="${k}|${v}">${l}${n!=null?` <span class="muted small">${n}</span>`:""}</button>`;
+	return `<div class="v12f"><span class="muted small">SHOW</span>${[["open","🟢 Open to join"],["mine","📒 Mine"],["reward","★ Rewards"],["locked","🔒 Locked"],["all","☰ Everything"]].map(([v,l])=>c("show",v,l)).join("")}</div>
+	<div class="v12f"><span class="muted small">SIZE</span>${c("size","all","All sizes")}${PSZ.map(z=>c("size",z,PSIZE[z].lab+(PSIZE[z].lvl>prjLevel()?" 🔒":""))).join("")}</div>
+	<div class="v12f"><span class="muted small">GROUP</span>${c("grp","all","All groups",all.length)}${Object.entries(PGRP).map(([g,v])=>c("grp",g,v[0]+" "+v[1],all.filter(x=>x.p.g===g).length)).join("")}</div>`;}
+function prjPanel(P,list){const mo=PMON(),all=prjOf(P),open=all.filter(p=>prjPhase(p,mo)<4&&!prjLock(p).length&&prjFree(p,prjPhase(p,mo))>0).length,mine=all.filter(p=>prjMine(p.id).length).length,lock=all.filter(p=>prjLock(p).length).length;
+	const ctl=P.dist?(control(P.dist).filter(x=>x.f!=="bone17")[0]||{}).f:null,fam={};all.forEach(p=>fam[p.g]=(fam[p.g]||0)+1);
+	const bar=(v,m,c,l)=>`<div class="pb12"><span>${l}</span><div class="bar"><i style="width:${m?Math.round(v/m*100):0}%;background:${c}"></i></div></div>`;
+	return `<div class="card v12panel"><span class="muted small">${P.kind==="district"?"CONTROLLED BY":P.kind==="city"?"HUB CITY":"REGION ABROAD"}</span><b>${ctl?esc(FAC[ctl].em+" "+FAC[ctl].n):P.kind==="district"?"Open ground":esc(P.state||P.country||"")}</b>
+	<h3>${esc(P.n)}</h3><div class="big12">${all.length} <span class="pill">PROJECTS</span></div>
+	${bar(open,all.length,"#4ad6c0","🟢 OPEN TO JOIN · "+open)}${bar(mine,all.length,"#e8c554","📒 MINE · "+mine)}${bar(lock,all.length,"#777","🔒 LOCKED · "+lock)}
+	<h5>YOUR STANDING IN ${esc(P.n.toUpperCase())}</h5>${bar(standOf(P.stand),100,"#e6c46c",Math.round(standOf(P.stand))+" / 100")}
+	<h5>FAMILIES HERE</h5>${Object.entries(fam).sort((a,b)=>b[1]-a[1]).map(([g,n])=>bar(n,all.length,"#76d6e5",PGRP[g][0]+" "+PGRP[g][1]+" · "+n)).join("")||`<p class="small muted">Nothing on offer right now.</p>`}
+	<h5>WHAT IS ON OFFER</h5>${list.slice(0,8).map(({p})=>`<a class="off12" data-pj="${esc(p.id)}"><span>${PKBY[p.kind].ic} ${esc(p.name)}</span><b style="color:${PSIZE[p.size].col}">${PSIZE[p.size].lab}</b></a>`).join("")||`<p class="small muted">Nothing matches the filters here.</p>`}
+	${all.some(p=>p.rw)?`<p><span class="pill" style="border-color:#c58bff;color:#c58bff">★ founders' reward here</span></p>`:""}
+	<button class="btn gold" data-pjplace="${esc(P.key)}" style="width:100%;margin-top:8px">EVERYTHING BEHIND IT ▸</button></div>`;}
+function prjMapSVG(byPlace){const sel=G.ui.pjSel||"d:sla";let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;DISTRICTS.forEach(d=>((MEASURED[d.id]||{}).pts||[]).forEach(q=>{x0=Math.min(x0,q[0]);y0=Math.min(y0,q[1]);x1=Math.max(x1,q[0]);y1=Math.max(y1,q[1]);}));
+	let s=`<svg viewBox="${x0-20} ${y0-20} ${x1-x0+40} ${y1-y0+40}" class="pmap12">`;
+	DISTRICTS.forEach(d=>{const pts=(MEASURED[d.id]||{}).pts;if(!pts)return;const L=byPlace["d:"+d.id]||[],n=L.length,mine=L.some(x=>prjMine(x.p.id).length),k="d:"+d.id;
+		const ctl=(control(d.id).filter(x=>x.f!=="bone17")[0]||{}).f,fill=mine?"#6a5418":ctl&&FAC[ctl]?FAC[ctl].c:"#1b2330";
+		s+=`<path data-pjd="${k}" class="${sel===k?"on":""}" d="M${pts.map(p=>p[0].toFixed(0)+","+p[1].toFixed(0)).join("L")}Z" fill="${fill}" fill-opacity="${n?.55:.25}"><title>${esc(d.n)} — ${n} project${n===1?"":"s"}${ctl?" · "+FAC[ctl].n:""}</title></path>`;});
+	DISTRICTS.forEach(d=>{const pts=(MEASURED[d.id]||{}).pts;if(!pts)return;const cx=pts.reduce((a,p)=>a+p[0],0)/pts.length,cy=pts.reduce((a,p)=>a+p[1],0)/pts.length,L=(byPlace["d:"+d.id]||[]).slice(0,4);
+		s+=`<text x="${cx.toFixed(0)}" y="${(cy-14).toFixed(0)}" class="lab12">${esc(d.n.toUpperCase())}</text>`;
+		L.forEach(({p},i)=>{const x=cx+(i-(L.length-1)/2)*30,y=cy+14;s+=`<g class="dot12" data-pj="${esc(p.id)}"><circle cx="${x.toFixed(0)}" cy="${y}" r="12" fill="${pcol(p)}" stroke="#0b1018" stroke-width="3"/><text x="${x.toFixed(0)}" y="${y+5}" text-anchor="middle" font-size="13">${PKBY[p.kind].ic}</text><title>${esc(p.name)} — ${PSIZE[p.size].lab}</title></g>`;});});
+	return s+`</svg>`;}
+function prjCard(p,P){const mo=PMON(),ph=prjPhase(p,mo),lk=prjLock(p),mine=prjMine(p.id),pr=prjPrice(p,ph,1),K=PKBY[p.kind];
+	return `<div class="card pcard12 ${p.rw?"rw":""} ${lk.length?"lk":""}" data-pj="${esc(p.id)}">${picBox("proj:"+p.id,`<span>${K.ic}</span>`,"thumb")}<div><div class="v9bh"><b>${esc(p.name)}</b><b style="color:${PSIZE[p.size].col}">${PSIZE[p.size].lab}</b></div>
+	<span class="small muted">${K.lab} · ${esc(p.pn)} · ${PPH[ph].ic} ${PPH[ph].n}</span><div class="bar g"><i style="width:${Math.round(prjProgress(p,mo)*100)}%"></i></div>
+	<span class="small">${bigMoney(p.cap)} · ${(p.D/12).toFixed(1).replace(".0","")} yrs · ${p.y}%/yr · ${ph<4?`${prjFree(p,ph)} of ${p.N} positions free · ${bigMoney(pr.unit)} each`:"no positions sold"}</span>
+	${mine.length?`<span class="pill" style="border-color:#e8c554;color:#e8c554">📒 yours: ${mine.reduce((s,x)=>s+x.qty,0)} position(s)</span>`:lk.length?`<span class="pill lock">🔒 ${esc(lk[0])}</span>`:p.rw?`<span class="pill" style="border-color:#c58bff;color:#c58bff">★ founders' price −15%</span>`:""}</div></div>`;}
+function prjPage(s){
+	const all=prjAll(),list=prjFilter(all);let h=prjHead();
+	if(s==="Map"){const by={};list.forEach(x=>(by[x.P.key]=by[x.P.key]||[]).push(x));const P=prjPlace(G.ui.pjSel||"d:sla")||prjPlace("d:sla");
+		const beyond=prjPlaces().filter(x=>x.kind!=="district");
+		h+=prjFilters(all)+`<div class="v12map"><div class="card">${prjMapSVG(by)}<div class="leg12"><span><i style="background:#4ad6c0"></i>projects to join</span><span><i style="background:#e8c554"></i>you hold a stake</span><span><i style="background:#c58bff"></i>founders' reward</span><span><i style="background:#777"></i>locked</span></div>
+		<h5>BEYOND LOS ANGELES ${ii("Hub cities open when you open their state on the US map; regions abroad open with connections on their continent.")}</h5><div class="v12f">${beyond.length?beyond.map(x=>`<button class="btn ${G.ui.pjSel===x.key?"gold":"ghost"}" data-pjsel="${esc(x.key)}">${x.kind==="city"?"🏙️":"🌍"} ${esc(x.n)} <span class="muted small">${(by[x.key]||[]).length}</span></button>`).join(""):`<span class="small muted">Open a state or a continent to see projects beyond LA.</span>`}</div></div>
+		${prjPanel(P,by[P.key]||[])}</div>`;}
+	else if(s==="Places"){const groups=[["district","🌴 Los Angeles"],["city","🇺🇸 United States"],["region","🌍 Abroad"]];
+		h+=prjFilters(all)+groups.map(([k,l])=>{const Ps=prjPlaces().filter(P=>P.kind===k);if(!Ps.length)return "";return `<h3>${l}</h3><div class="v12places">${Ps.map(P=>{const L=all.filter(x=>x.P.key===P.key),f=list.filter(x=>x.P.key===P.key),st=(G.proj.stakes||[]).filter(x=>x.p.place===P.key&&x.st!=="sold").length,fam={};L.forEach(x=>fam[x.p.g]=(fam[x.p.g]||0)+1);
+			return `<div class="card pl12" data-pjplace="${esc(P.key)}"><b>${esc(P.n)}</b><span class="small muted">${P.dist?esc(((FAC[(control(P.dist).filter(x=>x.f!=="bone17")[0]||{}).f]||{}).n)||"Open ground"):esc(P.state||P.country||"")}</span>
+			<div class="chips12">${L.some(x=>x.p.rw)?`<span class="chip12 rw">★ REWARD</span>`:""}${Object.entries(fam).map(([g,n])=>`<span class="chip12">${PGRP[g][0]} ${PGRP[g][1].toUpperCase()} · ${n}</span>`).join("")}</div>
+			<span class="small"><b>${f.length}</b> match the filters · <b>${L.length}</b> projects · <b>${st}</b> stake${st===1?"":"s"} · ⭐ ${Math.round(standOf(P.stand))}</span></div>`;}).join("")}</div>`;}).join("");}
+	else if(s==="My stakes"){const L=(G.proj.stakes||[]).filter(x=>x.st!=="sold");
+		h+=L.length?`<div class="v10grid">${L.map(x=>{const p=x.p,ph=prjPhase(p,PMON()),meter=x.dirtyPaid/Math.max(1,x.paid)*(.3+(G.heatFed||0)/100),left=Math.max(0,x.price-x.paid),mleft=Math.max(1,Math.ceil(p.born+p.D-PMON()));
+			return `<div class="card v10b">${picBox("proj:"+p.id,`<span>${PKBY[p.kind].ic}</span>`,"wide")}<div class="v9bh"><a class="lnk" data-pj="${esc(p.id)}"><b>${esc(p.name)}</b></a><b style="color:${PSIZE[p.size].col}">${PSIZE[p.size].lab}</b></div>
+			<span class="small muted">${esc(p.pn)} · ${PPH[ph].ic} ${PPH[ph].n} · ${x.qty} of ${p.N} positions</span><div class="bar g"><i style="width:${Math.round(prjProgress(p,PMON())*100)}%"></i></div>
+			<p class="small">Paid ${bigMoney(x.paid)} of ${bigMoney(x.price)}${left>0?` · next call ≈ ${money(Math.ceil(left/mleft))}`:""} · dirty ${Math.round(x.dp*100)}% · ${ph===4?`<b class="ok">income ${money(x.paid*p.y/1200)}/mo</b>${x.frozen?" (frozen)":""}`:`opens ${fmtDate(Math.round((p.born+p.D)*30.44),1)}`}</p>
+			<p class="small">Audit risk ${meter>.35?`<b class="bad">high</b>`:meter>.15?"medium":"low"} ${ii("Dirty share of what you paid × (0.3 + federal heat). A judge or DA on the payroll, a Private bank or a Civic centre project make audits rarer.")}${x.missed?` · <span class="bad">${x.missed} missed call(s)</span>`:""}</p>
+			<p><button class="btn ghost" data-pjsell="${x.id}">Sell (${bigMoney(Math.round(x.paid*PPH[Math.max(0,ph)].val+(ph===4?x.price*.2:0)))} clean)</button></p></div>`;}).join("")}</div>`:lockbox("You back no project yet. Projects › Map shows what is on offer.");}
+	else if(s==="Contacts"){const F=G.ui.pcf||"all",C=Object.values(G.proj.contacts).filter(c=>F==="all"||(F==="friends"?c.rel>=50:c.cat===F)).sort((a,b)=>b.rk-a.rk||b.rel-a.rel);
+		h+=`<div class="v12f">${[["all","All"],["political","🏛️ Political"],["legal","💼 Legal"],["friends","🤝 Friends 50+"]].map(([k,l])=>`<button class="btn ${F===k?"gold":"ghost"}" data-pcf="${k}">${l}</button>`).join("")}</div>`+
+		(C.length?T(["Name","Title","Kind","Rank","Place","Met through","Relation","Favour"],C.map(c=>{const can=c.rel>=50&&G.t-(G.proj.favours[c.id]||-999)>=180;
+			return [`<b>${esc(c.n)}</b>${c.role==="organiser"?` <span class="pill">organiser</span>`:""}`,esc(c.title),c.cat==="political"?"🏛️ political":"💼 legal","★".repeat(c.rk),esc(c.pn),esc(c.proj),`<div class="bar ${c.rel>=0?"g":""}" style="width:90px;display:inline-block;vertical-align:middle"><i style="width:${Math.abs(c.rel)}%"></i></div> ${c.rel}`,
+			can?`${c.cat==="political"?`<button class="btn gold" data-fav="${c.id}|fed">🦅 Federal file</button> `:""}<button class="btn gold" data-fav="${c.id}|fast">⏩ Permits</button> <button class="btn gold" data-fav="${c.id}|audit">🗂 Audit</button>`:c.rel>=50?`<span class="small muted">again ${fmtDate(Math.round((G.proj.favours[c.id]||0)+180),1)}</span>`:`<span class="small muted">at 50</span>`];})):lockbox("No contacts yet. Every project you join brings its organiser and its co-investors."));}
+	else{h+=G.proj.log.length?T(["Date","What","Amount"],G.proj.log.map(l=>[fmtDate(l.d,1),esc(l.t),l.amt?`<b class="${l.amt>0?"ok":"bad"}">${money(l.amt)}</b>`:""])):lockbox("Nothing yet.");}
+	return h;
+}
+PAGES.proj=prjPage;
+PAGE_BIND.proj=function(s){
+	$$("[data-pjf]").forEach(b=>b.onclick=()=>{const [k,v]=b.dataset.pjf.split("|");G.ui.pf[k]=v;renderPage("proj");});
+	$$("#v-proj [data-pjd]").forEach(e=>e.onclick=()=>{G.ui.pjSel=e.dataset.pjd;renderPage("proj");});
+	$$("#v-proj [data-pjsel]").forEach(e=>e.onclick=()=>{G.ui.pjSel=e.dataset.pjsel;renderPage("proj");});
+	$$("#v-proj [data-pj]").forEach(e=>e.onclick=ev=>{ev.stopPropagation();prjWindow(e.dataset.pj);});
+	$$("#v-proj [data-pjplace]").forEach(e=>e.onclick=()=>prjPlaceWindow(e.dataset.pjplace));
+	$$("[data-pjsell]").forEach(b=>b.onclick=()=>{if(confirm("Sell this stake?"))prjSell(b.dataset.pjsell);});
+	$$("[data-pcf]").forEach(b=>b.onclick=()=>{G.ui.pcf=b.dataset.pcf;renderPage("proj");});
+	$$("[data-fav]").forEach(b=>b.onclick=()=>{const [c,k]=b.dataset.fav.split("|");prjFavour(c,k);});
+	picFill($("#v-proj"));
+};
+/* place window: every project behind a place */
+function prjPlaceWindow(key){const P=prjPlace(key);if(!P)return;const L=prjOf(P),m=$("#modal");m.classList.add("on");
+	m.innerHTML=`<div class="pop alpop" style="width:min(1250px,100%)"><div class="head"><span class="ic">${P.kind==="district"?"🌴":P.kind==="city"?"🏙️":"🌍"}</span><div><h3>${esc(P.n)}</h3><span class="small" style="font-family:var(--type);color:#6b5a44">${L.length} projects · standing ${Math.round(standOf(P.stand))}</span></div></div>
+	<div class="lines"><div class="v12grid">${L.map(p=>prjCard(p,P)).join("")||"<p>Nothing on offer here right now.</p>"}</div></div><div class="foot"><span></span><button class="btn" id="alClose">Close</button></div></div>`;
+	$("#alClose").onclick=()=>m.classList.remove("on");m.querySelectorAll("[data-pj]").forEach(e=>e.onclick=()=>prjWindow(e.dataset.pj));picFill(m);}
+/* the project window (Vespara-style pop-up) */
+function prjWindow(id){
+	const A=prjAll().find(x=>x.p.id===id)||((G.proj.stakes||[]).find(s=>s.p.id===id)?{p:G.proj.stakes.find(s=>s.p.id===id).p,P:prjPlace(G.proj.stakes.find(s=>s.p.id===id).p.place)}:null);if(!A)return;
+	const p=A.p,K=PKBY[p.kind],mo=PMON(),ph=prjPhase(p,mo),lk=prjLock(p),mine=prjMine(p.id),free=prjFree(p,ph),m=$("#modal");
+	const S=G.ui.pjj||(G.ui.pjj={qty:1,dp:0});S.qty=Math.max(1,Math.min(S.qty,Math.max(1,free)));
+	const draw=()=>{const pr=prjPrice(p,ph,1),tot=pr.unit*S.qty,left=Math.max(1,Math.ceil(p.born+p.D-mo)),txt=PHASE_TXT[Math.max(0,ph)].replace(/\{org\}/g,p.org.n).replace(/\{name\}/g,p.name).replace(/\{place\}/g,p.pn);
+		m.innerHTML=`<div class="pop pw12"><div class="pwgrid"><div class="pleft">${picBox("proj:"+p.id,`<div class="phc"><span>${K.ic}</span><b>${esc(p.name)}</b><i>No picture yet — ✎ ADD IMAGE</i></div>`,"big")}<button class="btn ghost" id="pjPic">✎ ADD / EDIT IMAGE</button>
+			<div class="timeline12">${PPH.map((x,i)=>`<div class="${i<ph?"done":i===ph?"now":""}"><span>${x.ic}</span><b>${x.n}</b><i>${i<4?fmtDate(Math.round((p.born+p.D*(i?PPH[i-1].end:0))*30.44),1):fmtDate(Math.round((p.born+p.D)*30.44),1)}</i></div>`).join("")}</div></div>
+		<div class="pright"><span class="muted small">${PGRP[p.g][0]} ${PGRP[p.g][1].toUpperCase()} · ${esc(K.lab.toUpperCase())}</span><h3>${esc(p.name)} <b style="color:${PSIZE[p.size].col};font-size:14px">${PSIZE[p.size].lab}</b>${p.rw?` <span class="pill" style="border-color:#c58bff;color:#8a4fd1">★ founders' reward</span>`:""}</h3>
+			<p class="small">${esc(p.pn)} · organised by <b>${esc(p.org.n)}</b>, ${esc(p.org.title.toLowerCase())}, who ${ORG_TALK[ph12(p.id+"|tk2")%ORG_TALK.length]}.</p>
+			<p>${esc(K.what)}</p><p class="small"><b>${PPH[Math.max(0,ph)].ic} ${PPH[Math.max(0,ph)].n}.</b> ${esc(txt)}</p>
+			<table class="rk"><tr><td>Total project</td><td>${bigMoney(p.cap)}</td></tr><tr><td>Takes</td><td>${p.D} months (${(p.D/12).toFixed(1).replace(".0","")} years)</td></tr><tr><td>Positions</td><td>${p.N} · ${ph<4?free+" free":"closed"}</td></tr>
+			<tr><td>Price of one position now ${ii(pr.d.parts.length?pr.d.parts.map(x=>"−"+Math.round(x[1]*100)+"% "+x[0]).join("\n"):"No discount yet: standing, contacts and finished projects here lower the price.")}</td><td>${ph<4?bigMoney(pr.unit):"—"}</td></tr>
+			<tr><td>Return when open</td><td>${p.y}% a year, clean</td></tr><tr><td>Perk</td><td>${PERK[K.perk][0]} ${esc(PERK[K.perk][1])}</td></tr>
+			<tr><td>You would meet</td><td>${[p.org,...p.co].map(c=>esc(c.n)+" ("+esc(c.title)+")").join(", ")}</td></tr></table>
+			${mine.length?`<p class="pill" style="border-color:#a88b5c">📒 You hold ${mine.reduce((s,x)=>s+x.qty,0)} position(s): paid ${bigMoney(mine.reduce((s,x)=>s+x.paid,0))} of ${bigMoney(mine.reduce((s,x)=>s+x.price,0))}</p>`:""}
+			${lk.length?`<div class="lockbox">🔒 ${lk.map(esc).join("<br>")}</div>`:ph>=4?`<p class="small">Finished — no positions are sold.</p>`:free<=0?`<p class="small">Every position is taken.</p>`:
+			`<div class="join12"><label>Positions <input type="number" id="pjQ" min="1" max="${free}" value="${S.qty}"></label><label>Dirty money ${ii("The share of every payment that comes from dirty cash. It is your way to spend illegal money — but it raises the audit risk (dirty share × federal heat).")} <input type="range" id="pjD" min="0" max="100" step="10" value="${S.dp}"> <b>${S.dp}%</b></label>
+			<table class="rk"><tr><td>Total</td><td><b>${money(tot)}</b></td></tr><tr><td>Down payment now (25%)</td><td>${money(tot*.25)}</td></tr><tr><td>Then every month</td><td>≈ ${money(tot*.75/left)} for ${left} months</td></tr><tr><td>Income once open</td><td>≈ ${money(tot*p.y/1200)} a month</td></tr></table></div>`}
+		</div></div><div class="foot"><span>${mine.length?`<button class="btn ghost" id="pjSell" style="color:#2a1c12;border-color:#6b4a26">Sell stake</button>`:""}</span><span><button class="btn ghost" id="alClose" style="color:#2a1c12;border-color:#6b4a26">Close</button> ${!lk.length&&ph<4&&free>0?`<button class="buy ${clean()+G.dirty>=tot*.25?"g":"r"}" id="pjGo">JOIN · ${money(tot*.25)} DOWN</button>`:""}</span></div></div>`;
+		picFill(m);
+		$("#alClose").onclick=()=>m.classList.remove("on");
+		const q=$("#pjQ");if(q)q.onchange=()=>{S.qty=+q.value||1;draw();};const d=$("#pjD");if(d)d.oninput=()=>{S.dp=+d.value;draw();};
+		const go=$("#pjGo");if(go)go.onclick=()=>{if(go.classList.contains("r")){toast("Not enough money for the down payment.");return;}m.classList.remove("on");prjJoin(p.id,S.qty,S.dp);};
+		const sl=$("#pjSell");if(sl)sl.onclick=()=>{if(confirm("Sell your stake?")){m.classList.remove("on");mine.forEach(x=>prjSell(x.id));}};
+		$("#pjPic").onclick=()=>{const box=m.querySelector(".pic12.big");if(!box.classList.contains("edit"))picEditor(box,"proj:"+p.id,()=>renderPage("proj"));};};
+	m.classList.add("on");draw();
+}
+
+/* ---------- the reputation page ---------- */
+function repBar(title,R,S,icon){const {st,nx}=repStage(R.total,S),pos=R.rows.filter(r=>r.v>0).sort((a,b)=>b.v-a.v),neg=R.rows.filter(r=>r.v<0).sort((a,b)=>a.v-b.v),w=Math.abs(R.total)/2;
+	return `<div class="card rep12"><div class="v9bh"><h3>${icon} ${title}</h3><b class="rnum ${R.total>=0?"ok":"bad"}">${R.total>0?"+":""}${R.total}</b></div>
+	<div class="rbar12"><i class="${R.total>=0?"pos":"neg"}" style="${R.total>=0?`left:50%;width:${w}%`:`left:${50-w}%;width:${w}%`}"></i><u></u>${S.map(s=>`<em style="left:${(s[0]+100)/2}%" title="${esc(s[1])}">${s[0]}</em>`).join("")}</div>
+	<p><b>${esc(st[1])}</b> — <span class="small">${esc(st[2])}</span>${nx?` <span class="small muted">· ${nx[0]-R.total} to ${esc(nx[1])}</span>`:` <span class="small muted">· the top</span>`}</p>
+	<div class="rrows12"><div><h5 class="ok">▲ WHAT ADDS</h5>${pos.map(r=>`<div><span>${esc(r.l)} ${ii(r.how)}</span><b class="ok">+${r.v}</b></div>`).join("")||`<p class="small muted">Nothing yet.</p>`}</div>
+	<div><h5 class="bad">▼ WHAT COSTS</h5>${neg.map(r=>`<div><span>${esc(r.l)} ${ii(r.how)}</span><b class="bad">${r.v}</b></div>`).join("")||`<p class="small muted">Nothing yet.</p>`}</div></div></div>`;}
+PAGES.rep=function(s){
+	let h=`<h2>Reputation</h2>`+subBar("rep");
+	if(s==="Standing by place"){const L=Object.entries(G.stand||{}).sort((a,b)=>b[1]-a[1]);return h+(L.length?T(["Place","Standing",""],L.map(([k,v])=>[esc(placeName(k)),`<div class="bar g" style="width:240px;display:inline-block;vertical-align:middle"><i style="width:${v}%"></i></div> ${Math.round(v)}`,k.startsWith("d:")?`<a class="lnk" data-dmap="${k.slice(2)}">📍</a>`:""])):lockbox("Nobody knows your name anywhere yet. Activities and projects build standing."));}
+	h+=`<div class="v10two">${repBar("Legal reputation",repLegal(),LEGAL_ST,"⚖️")}${repBar("Underworld reputation",repUnder(),UNDER_ST,"☠")}</div>`;
+	h+=`<h3 style="margin-top:12px">The five traits ${ii("The building blocks both reputations are made of. Many locks in the game ask for one of these (Respect for payroll ranks and wholesale, Image for veterans, Fear for defectors…).")}</h3><div class="v12traits">${[["fear","😨 Fear","Violence: kills, drive-bys, raids. Up on the street, down in the legal world."],["respect","🤝 Respect","Deals kept, goals reached, the people you command."],["honour","🕊️ Honour","Keeping your word, the Family Firewall, the Church."],["cred","🧢 Street cred","The corners, the lines, the nights out."],["image","📸 Public image","Virelli Cultural Holdings: fronts, charity, projects."]].map(([k,n,d])=>`<div class="card"><div class="v9bh"><b>${n} ${ii(d)}</b><b>${G.rep[k]}</b></div><div class="bar g"><i style="width:${clamp(G.rep[k],0,100)}%"></i></div></div>`).join("")}</div>`;
+	return h;
+};
+PAGE_BIND.rep=function(){v10Common("rep");};
+/* the old Underworld › Reputation link goes to the new tab */
+const _sh12=showTab;showTab=function(id){if(id==="under"&&G.ui.sub.under==="Reputation"){G.ui.sub.under="Rankings";}return _sh12(id);};
+
+/* ---------- Save now / Export / Import carry the pictures ---------- */
+const _menuB12=PAGE_BIND.menu;
+PAGE_BIND.menu=function(s){if(_menuB12)_menuB12(s);
+	const sv=$("#mSave");if(sv)sv.onclick=()=>{save(true);GGPics.keys().then(k=>toast(`💾 Game saved — ${k.length} picture${k.length===1?"":"s"} safe in the browser's picture store (IndexedDB, no size limit problem).`));};
+	const ex=$("#mExport");if(ex)ex.onclick=async()=>{toast("Packing the save and the pictures…");const pics=await GGPics.exportAll(),b=new Blob([JSON.stringify({...G,__pics:pics})],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="golden-globe-save-day"+(Math.floor(G.t)+1)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast(`Exported with ${Object.keys(pics).length} picture(s).`);};
+	const card=sv&&sv.closest(".card");if(card&&!card.querySelector(".pnote12"))card.insertAdjacentHTML("beforeend",`<p class="small pnote12">🖼 Pictures are kept in the browser's picture store, not in the save, so they never hit the 5 MB limit. Export save packs them into the file; Import save puts them back.</p>`);};
+const _up12b=upgrade;upgrade=function(o){if(o&&o.__pics){const p=o.__pics;delete o.__pics;GGPics.importAll(p).then(()=>{toast("Pictures restored: "+Object.keys(p).length);});}return _up12b(o);};
 </script>
 <script>
 /* the owner's painted LA map (images/maps/los_angeles.webp) and the district outlines measured on it (data/la_districts.json, tools/measure_districts.py) */

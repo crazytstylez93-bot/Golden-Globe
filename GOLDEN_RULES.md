@@ -1,7 +1,7 @@
 # GOLDEN GLOBE — THE GOLDEN RULES
 
 The short list of what matters most. If anything in another file disagrees with this one, ask the owner.
-Read it together with `CLAUDE.md` (how we work), `HANDOVER.md` (where we are) and `docs/DESIGN.md` (the full design).
+Read it together with `CLAUDE.md` (how the file is built), `HANDOVER.md` (files, the after-each-request checklist, where we are) and `docs/DESIGN.md` (the full design). Version notes live in `docs/SESSION_NOTES.md`, dated decisions in `docs/DECISIONS.md`.
 
 ---
 
@@ -36,7 +36,8 @@ Bone 17 and La Cattedrale are two separate organisations. The end goal is to com
 
 ## 3. How the owner likes the file
 
-- **One HTML file**, `GOLDEN_GLOBE.html`, which works offline from `file://`. Pictures live in `images/` next to it and ship in the zip (`tools/pack.py` → `dist/GoldenGlobe.zip`). **Always send the zip after a change.**
+- **Player pictures** (projects, later buildings and people) are kept in the browser's picture store (IndexedDB), never in the save, so the 5 MB browser limit never blocks a save. Save now confirms them; Export save carries them in the file; Import save restores them.
+- **One HTML file**, `GOLDEN_GLOBE.html`, which works offline from `file://`. The map paintings live in `images/` next to it and ship in the zip (`tools/pack.py` → `dist/GoldenGlobe.zip`). **Always send the zip after a change.**
 - **Two 2560×1440 monitors.**
   - One window is the management screen; the other is the map (⧉ Map window, or `#map` in the URL), full screen (⛶).
   - The two windows are linked live. No phone layout is needed.
@@ -81,7 +82,7 @@ Bone 17 and La Cattedrale are two separate organisations. The end goal is to com
   - If a tool fails twice, stop and say so.
 - **The owner writes fast, with typos.** Read for intent ("hoover" = hover, "Chat GTP" = ChatGPT).
 - **The source files are the truth for data.** The 7 folders of Word files hold prices, tiers, gangs, syndicates, buildings and people. `STORY/` is tone, not text to copy: in-game text is written fresh.
-- **Update `HANDOVER.md` at the end of every session.** Never silently delete a decided rule; supersede it with a dated line. Tags: **[DECIDED]**, **[PROPOSED]**, **[MISSING]**.
+- **After every request, follow the checklist in `HANDOVER.md`:** a `## Session N` note in `docs/SESSION_NOTES.md`, dated decisions in `docs/DECISIONS.md`, the zip, the push. Keep `HANDOVER.md` and `CLAUDE.md` short (the owner's Vespara style). Never silently delete a decided rule; supersede it with a dated line. Tags: **[DECIDED]**, **[PROPOSED]**, **[MISSING]**.
 
 ## 5. The systems in one line each
 
@@ -97,6 +98,8 @@ Bone 17 and La Cattedrale are two separate organisations. The end goal is to com
 | Vehicles | 57 vehicles with price, crew seats, monthly cost, cargo and heat ★; each needs its driver, trucker, captain or pilot; garages come from buildings. Travel time = distance ÷ speed. |
 | Building | Every building has a build timer before it works; Operations › Farms/Labs/Warehouses build and link the chain. |
 | Trade deals | Monthly buy/sell contracts with syndicates and gangs (Diplomacy). |
+| Projects | Legal projects backed with (dirty) money: 38 types in 6 groups, 5 sizes from $5M / 1 year to $12B / 10 years, unlocked by growth level and Legal reputation. 25% down, monthly calls, clean income and a perk when open. Each brings legal and political contacts; the organiser likes you as you pay. |
+| Reputation | ⚖️ Legal and ☠ Underworld reputation, each −100 to +100, with the rows that give the number (★ Reputation tab). They pull against each other. |
 | Heat | 🔥 local heat (per district, plus your own) and 🦅 federal heat. Kills, drive-bys and seizures raise it; the payroll lowers it. |
 | Money | Dirty and clean cash. Fronts launder up to their revenue (10% fee). Prices follow the US DISTRIBUTION tables; market saturation is reset monthly. |
 | Randomness | Seeded (`frac(seed…)`, `rng(seed)`), so loot, events, people and regions can be reproduced. Never bare `Math.random()`. |

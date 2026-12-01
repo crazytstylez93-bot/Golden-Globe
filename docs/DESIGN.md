@@ -412,7 +412,13 @@ Older screen notes:
 
 ---
 
-## 16b. Projects — dirty money into legal returns  [PROPOSED 2026-12-01, not built]
+## 16b. Projects — dirty money into legal returns  [DECIDED 2026-12-01, built in v12; numbers PROPOSED]
+
+**As built (v12, after the owner's Vespara Planetary Projects):** projects are derived and seeded per place and birth month; 38 types in 6 groups (Housing, Trade & Money, Storage & Logistics, Life & Community, Leisure & Culture, Power & Works); 5 sizes — small $5–25M / 12–18 months, medium $25–150M / 2–3 years, large $150–800M / 3–5 years, huge $0.8–3B / 5–8 years, mega $3–12B / 8–10 years; growth levels 0–4 unlock sizes and types; five phases with rising position prices; 25% down and monthly calls; clean yield and a perk when open; audits on the dirty share; legal and political contacts with favours at 50+; founders' reward projects at each growth level. The first proposal below is kept for reference.
+
+**Reputation (v12):** ⚖️ Legal and ☠ Underworld, each −100…+100, seven stages, built from rows (image, projects, contacts, fronts, clean money, standing, community projects vs. federal heat, heat, violence, audits, bad press, missed calls; and fear, respect, cred, honour, turf, lines, made men, friendly gangs, deals vs. hostile gangs, failed jobs, strikes, looking too legal). Weights [PROPOSED].
+
+### The first proposal (kept)
 
 The owner wants a way to spend illegal money on big legal projects that pay back clean money (the incentive to keep the empire growing). This builds on Project Serrano Vista (BUSINESS/INVESTMENTS) and the real-estate table (10 types × 5 wealth levels).
 

@@ -1,0 +1,118 @@
+# Golden Globe — decisions, what the owner loves, story hooks, sources
+
+Dated decisions are appended to section 2 (newest last). Never silently delete a decided rule: supersede it with a new dated line.
+Tags: **[DECIDED]** owner said so · **[PROPOSED]** my default · **[MISSING]** owner must supply.
+
+## 1. What the owner loves (add to it, never remove)
+
+- **The vintage dark LA district map** (`docs/reference/la_map_style_reference.png`): muted colour blocks, cream borders, gold highways, serif labels, sunset skyline. "The map is how I like it." (2026-11-30)
+- **The Godfather mood:** mafia style, less bright colours, its own legend and crest.
+- **Growing from small to huge:** street corners → districts → cities → huge chunks of the USA → competing with the world's major syndicates.
+- **Things moving on the map:** cargo planes (S/M/L), ships with speedboats offloading along coasts, trucks on the roads.
+- **Automatic play:** advance time with play and speed buttons; missions sent with teams; reports arrive on their own.
+- **Missions that lead to more missions,** expansion and story choices (A/B safe, C dangerous, D extreme, plus persistent story paths).
+- **Story tone** (from the old chapters): cinematic and dark, family warmth at the pizzeria, Catholic-noir Italian flavour, crew banter and roasting, consequences remembered.
+- **Deals with others:** hiring biker clubs, letting gangs work for us, buying bulk from the syndicates in our territory, reputation systems.
+- **The fictional drug Queen's Night** and its full chain: farm → powder → labs → hidden-compartment transport.
+
+## 2. Decisions log (append, newest last)
+
+- 2026-11-30: **La Cattedrale** is the cartel; **Bone 17** is the street arm, separate but under La Cattedrale. [DECIDED]
+- 2026-11-30: **Start from zero:** we own only **two pizzerias in South LA**. The La Cattedrale buildings in the files are examples or a catalogue. [DECIDED]
+- 2026-11-30: The crew does not exist yet and can turn out different from the files; the family is known but mostly not in the business. [DECIDED]
+- 2026-11-30: The US DISTRIBUTION TAB, BUSINESS, CONNECTIONS, GANGS (whole USA) and ORGANIZED CRIME (world players) are **core info** for the game. [DECIDED]
+- 2026-11-30: Gang and syndicate power must be ranked and linked; hitting them lowers their power. [DECIDED]
+- 2026-11-30: Raids and scouting run as **missions sent with teams** (automatic); the loot system may be updated. [DECIDED]
+- 2026-11-30: STORY files are tone reference: missions and advancement should give more missions, expansion and story prompts. [DECIDED]
+- 2026-11-30: **Time controls:** play and ×2/×4/×8 at the lower left; the date at the upper right advances day by day; story pop-ups pause, reports do not. [DECIDED]
+- 2026-11-30: **Maps:** dynamic, with clickable districts showing the strongest power, its patron, Bone 17's share and later La Cattedrale's power. The style is the owner's vintage LA map, more Godfather, with its own legend. [DECIDED]
+- 2026-11-30: **Every building kind is buildable on the map.** Drill-down World → Country/State → City → Region shows where plantations, labs, warehouses etc. fit (for example Brazil → Manaus → Amazon outskirts). The same applies to the USA. [DECIDED]
+- 2026-11-30: Maps built by us as embedded SVG (public-domain outlines plus hand-drawn districts); AI images only for decoration. [PROPOSED, the owner agreed with the direction]
+- 2026-11-30: Owner: "defaults are okay". DECIDED: file `GOLDEN_GLOBE.html`; second pizzeria on Florence Ave east of Vermont; the pizzerias are the family's business (no profit to Luis at the start; making them fronts is an early story mission); start date 1 November 2025; about 2 s per day at x1; patrons Armenian Power + Vineland -> Bratva, Bloods/Crips/GD/Vice Lords/Latin Kings/King Kobras independent; data conflicts fixed as in DESIGN 17; no explicit sexual content, minors never in crime; Queen's Night unlocked by story; logistics placeholders OK. [DECIDED]
+- 2026-11-30: The tab layout is approved (10 main tabs with sub-tabs, DESIGN 15); the game opens on the Map, zoomed on South LA, with the opening story pop-up for a new game. [DECIDED]
+- 2026-11-30: Map colour code: **yellow** farms, **gold** labs, **blue** transport lines, **red** for most buildings. A gold ring marks our own buildings; the outline colour shows the owner. [DECIDED]
+- 2026-11-30: Moving things on the map:
+  - transport lines with the vehicle travelling along them as time progresses;
+  - location dots placed by the game per district;
+  - zoomed into a district: hustler dots on the corners and cars running between safe houses, trap houses and crews;
+  - ship or plane drops, then speedboats, trucks or vans take over to the warehouses and safe houses.
+  [DECIDED]
+- 2026-11-30: Transport is chosen in Logistics, and every capacity is calculated (a crew on a bike cannot move a plane's load). Small vehicles were added: runner on a bike (2 kg), moped (5 kg), stock car (10 kg). [DECIDED]
+- 2026-11-30: Bribes cover police, judges, prosecution, military and dock employees, and all of them become available through unlock conditions. Federal agents, airport, border and political contacts were added as well. [DECIDED]
+- 2026-11-30: An Italian mob style for the art (the owner's references: the Al Capone poster with red sky, black skyline and gold silhouettes; the crime-board wall with red strings), drawn as our own SVG. [DECIDED]
+- 2026-11-30: **No rival dots, crews, cars or lines on the map**; only Bone 17 and La Cattedrale. Rival info lives in the district panel. [DECIDED]
+- 2026-11-30: District panel: gangs by control %; a gang opens its hierarchy and locations (???? until unlocked). A person gives meeting, kidnap or kill; a location gives scout, raid, burn down or drive-by, which put it out of work for a while. The risk meter depends on the crew; leaders give buffs and intel lowers the risk. [DECIDED]
+- 2026-11-30: Control % = each gang's power in the district (working assets: safe 1, trap 0.5, front 1; living leaders: crown 2, commander 1, lieutenant 0.33; minus drive-by damage) divided by the total, Bone 17 included. A raid takes 40% of the cash as the crew cut. [PROPOSED]
+- 2026-11-30: **Use the owner's painted LA map as the game map** and build over it like Project Zomboid: the painting sits in `images/` next to the HTML and ships in a zip. [DECIDED]
+- 2026-11-30: Map filters: a Bone 17 and a La Cattedrale filter, with their building types from the gang and cartel power templates. [DECIDED]
+- 2026-11-30: The speed buttons go left of the date and time in the top right. [DECIDED]
+- 2026-11-30: Alerts are small square tiles on top of the map (Stellaris style). Left click opens the report, right click removes it. They disappear by themselves, except the important ones (monthly crew earnings, police, raids, kills …), which stay and are red. [DECIDED]
+- 2026-11-30: **No phone layout needed.** Optimise for two 2560×1440 monitors: the map opens in its own linked window, both windows can go full screen, and the second screen is the management screen. [DECIDED]
+- 2026-11-30: The owner said the borders were wrong in many places and that unnamed districts should not exist. Re-measured: every painted patch now belongs to one of the 24 named districts. [DECIDED]
+- 2026-11-30: Clicking a location opens a real pop-up with inventory, vehicles, crew, history and all important info. [DECIDED]
+- 2026-11-30: Use the icons from the Word files for each building type and specialisation (legend, build menu, map). [DECIDED]
+- 2026-11-30: Build tab layout: Bone 17 and La Cattedrale sections, every building with its icon, a fits/no tag, an ⓘ with the doc text, a description from OPERATION STRUCTURE, and a green/red BUY button. [DECIDED]
+- 2026-11-30: Small print becomes ⓘ info icons; gamey, dynamic, mafia-like. [DECIDED]
+- 2026-11-30: World map and state maps like Project Zomboid in the mob theme. States unlock with power; continents unlock by sending people to search for connections. Bulk deals and farms go through negotiation pop-ups (negotiator skill plus global and regional reputation), and we handle the transport. [DECIDED]
+- 2026-11-30: The owner said "Okay good do all of these" to the three ideas per tab (map, operations, missions) and the readability tips. Built in v5. [DECIDED]
+- 2026-11-30: The owner said "Do all the not build yet": production, region maps abroad and a balance pass. Built in v6. [DECIDED]
+- 2026-12-01: Bribery becomes a payroll of about 1,000 generated people, filtered by map level, in four columns (political, military, law, working class), each with a price and heat/federal/seizure/intel effects. Built in v7. [DECIDED]
+- 2026-12-01: Prices, rank locks, the 12% honest share and the payroll-missed penalty. [PROPOSED]
+- 2026-12-01: The story engine and the empire ladder (gang T1–T5 → cartel T1–T5 → global T6–T15). This supersedes the 12 goals of v5. [DECIDED]
+- 2026-12-01: `GOLDEN_RULES.md` is the first file to read. [DECIDED]
+- 2026-12-01: The owner said "do the 5 ideas": story candles, rival counter-moves, heat weather, front pages and city chains. Built in v8. [DECIDED]
+- 2026-12-01: Activities are tied to reputation by place (district → city → state → continent → world), with invited powers, rising prices and gang/cartel/fun categories. There are 102 activities. Built in v8. [DECIDED]
+- 2026-12-01: Prices, reward sizes, standing effects and counter-move odds. [PROPOSED]
+- 2026-12-01: The owner said "push and merge": v5–v8 are merged into `main`. [DECIDED]
+- 2026-12-01: "VIP parties with escorts" is written as models and paid hostesses, implied and never shown (Hard rule 6). [DECIDED]
+- 2026-12-01: Text from the source files that breaks Hard rule 6 (explicit text, children in crime) is filtered out when it is extracted. [DECIDED]
+- 2026-11-30: Hand-made detail for LA, California, the 21 US hub cities and the origin countries; template-generated regions elsewhere. [PROPOSED]
+- 2026-12-01: The layout pass follows the Finances › Bribes & Law pattern: filters on top, summary cards, columns by category, sortable sticky tables, ⓘ instead of small print, green/red buttons. The owner asked for the 5 starred fixes plus bugs; built in v9. [DECIDED]
+- 2026-12-01: Normal speed is 4 s a day at ×1. This supersedes the 2 s of 2026-11-30. [DECIDED]
+- 2026-12-01: Crews and cars are dots on the map: corner crews stay around their corner, and a supply car runs stash → trap house → corner. [DECIDED]
+- 2026-12-01: Logistics gets a distribution map from plantation to the corner, with filters. [DECIDED]
+- 2026-12-01: Recruits come from sources (streets, prison, overseas Italian connections and more), each with pros and cons; crews are made from recruits, with crew types from the docs. [DECIDED] Sources, numbers and crew bonuses: [PROPOSED].
+- 2026-12-01: The owner said "push and merge": v9 is merged into `main`. [DECIDED]
+- 2026-12-01: Vehicles are bought (≥30 cars/vans/SUVs, 8 trucks, 8 boats, 8 planes), each with price, crew seats, monthly cost, cargo, heat ★1–5; trucks need truckers, planes pilots; garages scale with building size. Built in v10. [DECIDED] Numbers [PROPOSED].
+- 2026-12-01: Operations gets Farms, Labs and Warehouses tabs to build and link; buildings have a build timer; travel time is calculated. Build times [PROPOSED] (the files have none). [DECIDED]
+- 2026-12-01: Diplomacy holds monthly trade deals (buy or sell X kg at a price). [DECIDED]
+- 2026-12-01: Drug demand per city comes from the docs (CALIFORNIA file); other hub cities scaled by population [PROPOSED]. Queen's Night is always in the Codex. [DECIDED]
+- 2026-12-01: v10 merged into `main` with the owner's OK. [DECIDED]
+- 2026-12-01: Every page gets one tutorial ⓘ (what, how, tip); grey small print goes into ⓘ or folds away. [DECIDED]
+- 2026-12-01: Map and management screens link both ways (📍 on management, buttons back from the district panel and location files). [DECIDED]
+- 2026-12-01: A projects system (dirty money into legal projects with clean returns: housing, shopping, mixed zoning, apartments, parks, storage boxes, parking…) is wanted; design in DESIGN 16b. [PROPOSED, waits for the owner's OK]
+- 2026-12-01: v11 merged into `main` with the owner's OK. [DECIDED]
+- 2026-12-01: Projects follow the Vespara model: derived and seeded, five phases, positions, real-world numbers (millions to billions, 1–10 years), legal and political contacts, the organiser likes you as you pay your share, Legal reputation from projects; many types and sizes that unlock as the empire grows. Built in v12. [DECIDED] Numbers [PROPOSED].
+- 2026-12-01: A ★ Reputation tab next to Underworld with a Legal and an Underworld bar from −100 to +100, each with what gives the number. Built in v12. [DECIDED]
+- 2026-12-01: Pictures are saved in the browser's picture store (IndexedDB) so the save is never blocked by the localStorage size limit; Export save carries them. [DECIDED]
+- 2026-12-01: The docs follow the owner's Vespara style: a short HANDOVER, session notes in `docs/SESSION_NOTES.md`, CLAUDE.md with architecture, invariants, verification and standing rules. [DECIDED]
+
+## 3. Story hooks (from the old chapters; used or left)
+
+- **Used (v7):** the viral video (The Clip), the pizzeria hit (Glass on the Floor), Adri's warehouse, the broker's price, hidden compartments (Wax and Bibles), the war by proxy, the crypt council (The Crypt), the 9 Latin Kings raid targets (named spots with high loot).
+- **Left, from Chapter 1 and 2:**
+  - the viral video with Valentina (Baby Ray's sister) → the Latin Kings war;
+  - 18th Street jumps Sal at the pizzeria;
+  - Zancudo (18th lieutenant) as an intel broker;
+  - the liquor store hit, then Flaco's capture and interrogation;
+  - the war by proxy (Kings vs 18th);
+  - the burned Civic;
+  - the nine LK targets in the seven raid files (Reina's Wings, Clean Fade Laundry, FixRite Auto, Mariposa Garden Flats, Normandie Ink Spot, Silver Ivy Rooms, Eucalyptus Lane Cookhouse, Polvo Palace, Hooper Villa "Crown Vault");
+  - the blood oath in the crypt;
+  - the Villa Belardi legal meetings (Virelli Cultural Holdings equity);
+  - the San Diego 10-step expansion.
+
+## 4. Source material digest (folder → game system)
+
+| Folder | What is in it | Feeds |
+|---|---|---|
+| `US DISTRIBUTION TAB/` | California demand per city and drug; the Queen's Night designer drug (plant, powder, rocks, liquid); lab and farm monthly output; product prices by purity and profit per crew; the 21 top US hub cities (13 states) | Economy, products, US map data |
+| `BUSINESS/⛪️ LA CATTEDRAL/` | Crew tables (street, cooking, prepping, division, security); Blood Rules; the financials template; location generation template; gang turf tiers; cartel power (assets, enforcers, La Plana Mayor); gang power and leadership ⚡; the council (roles, Italian crew); location tables (costs); operation structure (labs, plantations, warehouses with hidden compartments, safe and trap houses, fronts, HQs); California tiers 1–15 and the resin table; LA safe and trap examples | Buildings catalogue, power system, crews, costs |
+| `BUSINESS/ESTATE/`, `INVESTMENTS/` | Real-estate table (10 types × 5 wealth levels); visitation templates; Luis's rented Florence house; Project Serrano Vista | Laundering, real estate, late game |
+| `CONNECTIONS/` | Character Tables (Virelli family, Mexican-American, Dominican and Italian crews, neutrals, trust scores); Character Tables 2.0 (High Command roles); Luis's sheet and finance tab ($400 cash, $640 bank, 2009 Civic) | Cast, trust, starting state |
+| `GANGS/` | LA gang power (20 gangs, tiers, allies, enemies, protection); US gang presence (~55 gangs × 21 cities); LA gangs explained; gang creator template; councils with district crowns and scouted locations: Bloods, Crips, GD, MS-13, Playboys, Vice Lords, White Fence, F13, Latin Kings, Sureños, 18th Street, Armenian Power | Rivals, LA district powers, rankings |
+| `ORGANIZED CRIME/` | Top 14 world syndicates on tiers T3–T15; their origin stories; top 10 US biker clubs with tiers and city presence; Warlocks MC California chapters | World map rivals, biker contracts |
+| `SCOUTING AND LOOTING/` | Intel report and post-loot template (threat 🚨1–4, loot 💰1–5); seven LA raids on Latin Kings spots | Mission and raid system, opening chain |
+| `STORY/` | Chapters 1–2 (RP prose); story compacted; the interactive choice system (A/B/C/D + 10 paths); the San Diego expansion plan; things-to-do activities; master story prompt; dialogue style guides (family, gang, cartel, biker, High Table, legal, interrogation, parties) | Tone, story engine, events, sit-downs |
+
+Reading tip: convert with `pandoc -t gfm --wrap=none` into the scratchpad and grep; most tables survive.
