@@ -1,11 +1,11 @@
-# Golden Globe — what every tab does (state at v22)
+# Golden Globe — what every tab does (state at v23)
 
-Taken from the running game: the real tabs and sub-tabs and each page's tutorial ⓘ. 12 main tabs, 77 sub-tabs. v22 added Holdings, Estate, Master Plans, Arrangements and Queen's Night, and rebuilt Family, Recruit, Organigram and Contractors.
+Taken from the running game: the real tabs and sub-tabs and each page's tutorial ⓘ. 12 main tabs, 78 sub-tabs. v22 added Holdings, Estate, Master Plans, Arrangements and Queen's Night, and rebuilt Family, Recruit, Organigram and Contractors.
 
 ---
 
 ## 🗺️ Map
-The Map is where the game opens and where you watch your empire move. It always starts on the world map and drills down: World → continent (its countries) → United States (its states) → a state (its hub cities) → Los Angeles (24 districts painted on your own map). Places you have no contacts in yet stay locked with 🔒, and clicking them explains what opens them. In Los Angeles you click a district for its panel (Control: the gangs there by control %, their bosses and spots; Build: what fits and what it costs; Info), and an action bar lets you scout, buy a safe house, open a line or jump to the management screens. Only Bone 17 and La Cattedrale are drawn: your buildings, corner crews, supply cars, cash vans, mission teams, links and shipments, with rivals reached only through the district panel. Story events wait as 🕯️ candles; the alert tiles sit along the top, the overview corner (alerts, threats, builds, idle people, briefing, crackdown) sits bottom left and the wire ticker along the bottom. Layers and overlays add control, heat, wealth, wars (⚔️) and Plan mode, and ⧉ Map window puts the map full screen on your second monitor, linked live.
+The Map is where the game opens and where you watch your empire move. It always starts on the world map and drills down the same way everywhere: World → continent (its countries) → a country (its provinces, or the US states) → a province or state (its places and hub cities) → Los Angeles (24 districts painted on your own map). ◀ ▶ top right go back and forward, and the ☆ on every map keeps it in your Favourites (brass pins along the map edge). Locked hubs open when you send a made man to meet the clans (first contact). Places you have no contacts in yet stay locked with 🔒, and clicking them explains what opens them. In Los Angeles you click a district for its panel (Control: the gangs there by control %, their bosses and spots; Build: what fits and what it costs; Info), and an action bar lets you scout, buy a safe house, open a line or jump to the management screens. Only Bone 17 and La Cattedrale are drawn: your buildings, corner crews, supply cars, cash vans, mission teams, links and shipments, with rivals reached only through the district panel. Story events wait as 🕯️ candles; the alert tiles sit along the top, the overview corner (alerts, threats, builds, idle people, briefing, crackdown) sits bottom left and the wire ticker along the bottom. Layers and overlays add control, heat, wealth, wars (⚔️) and Plan mode, and ⧉ Map window puts the map full screen on your second monitor, linked live.
 
 *No sub-tabs; the levels are World, Continent, Region, USA, State and City.*
 
@@ -43,6 +43,7 @@ Logistics is how product, cash and people move. The Distribution view draws the 
 
 | Sub-tab | What it is for |
 |---|---|
+| Map | The world map of everything that moves: buildings abroad, routes home, stock per continent, ships in transit, biker routes, with a logistics panel. |
 | Distribution | Plantation → lab → stock abroad → in transit → warehouse → trap house → corner, filterable per product. |
 | Fleet | Buy vehicles, seat crews (or hire), park them in garages; the mini diagram shows where each vehicle is used. |
 | Cash Runs | Cash waiting at trap houses, van runs to fronts, risk per run, escort, SEND NOW. |
@@ -84,7 +85,7 @@ Underworld is the other players on the board. Rankings shows who is strongest in
 | Diplomacy | Relations, sit-downs and monthly buy/sell trade deals. |
 
 ## ★ Reputation
-Reputation shows your two big names, each from −100 to +100. ⚖️ Legal is how clean you look to banks, councils, judges and newspapers, and it opens bigger projects and better contacts. ☠ Underworld is how the street sees you. Under each bar sit the exact rows that add and cost points, each with an ⓘ on how it is counted. The two pull against each other: fear hurts the legal name, and looking too legal makes the street wonder. Standing by place shows your name in every district, city, state and continent, which lowers bribes, mission risk and project prices there.
+Reputation shows your two big names, each from −1,000 to +1,000, earned slowly over many years. ⚖️ Legal is how clean you look to banks, councils, judges and newspapers, and it opens bigger projects and better contacts. ☠ Underworld is how the street sees you. Under each bar sit the exact rows that add and cost points, each with an ⓘ on how it is counted. The two pull against each other: fear hurts the legal name, and looking too legal makes the street wonder. Standing by place shows your name in every district, city, state and continent, which lowers bribes, mission risk and project prices there.
 
 | Sub-tab | What it is for |
 |---|---|

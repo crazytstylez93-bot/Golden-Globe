@@ -56,6 +56,8 @@ Pizzeria ownership [PROPOSED]: the pizzerias belong to the family (Uncle Paolo r
 
 ### 4.1 Levels  [DECIDED]
 
+*(2026-12-01, v23)* World → continent (countries) → country (provinces / US states) → province or state (places, hub cities) → city. One lock per locked country; circles only for presence, open hubs and active deals. Hubs open by first contact. ◀ ▶ history and ☆ favourites on every map. Night is the last quarter of each month.
+
 - **Since v21 (2026-12-01):** the game opens on the **world** map. World (countries, by continent) → **continent** (countries; regions abroad when open) → **United States** (states) → **state** (cities; ★ hub cities) → **Los Angeles** (districts). Everything without contacts is locked; countries have no regions yet; only Los Angeles has a city map. Borders: Natural Earth via `tools/build_world.js` → `GEO21`.
 **World → Country (USA: State) → City → District / Region.** Every level is clickable:
 

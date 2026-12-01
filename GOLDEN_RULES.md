@@ -20,6 +20,7 @@ Bone 17 and La Cattedrale are two separate organisations. The end goal is to com
 1. **Start from zero.** At the start you own only the two pizzerias. Everything in the source files is a catalogue or a pool of options, not property.
 2. **Everything can be built on the map**, wherever the region suits it and has a free slot. The map drills down: World → continent / US state → city → district / region.
    - *(2026-12-01)* The game always opens on the world map: World → continent (countries) → United States (states) → state (cities) → Los Angeles (districts). What has no contacts yet stays locked.
+   - *(2026-12-01, Session 6)* Every country drills down the same way: world → continent → country (provinces / states) → province or state (places, hub cities) → city. A locked country shows one lock in its middle; circles only where you have presence, an open hub or an active deal. A locked hub opens by sending a high-ranking man to meet the clans (first contact).
 3. **Time**
    - Play and ×1/×2/×4/×8 sit to the left of the date and time, top right. Normal speed (×1) is 4 seconds a day.
    - **Story pop-ups pause** the game. Reports (raids, earnings) go to the Log and the alert tiles, and do not pause.
@@ -70,11 +71,17 @@ Bone 17 and La Cattedrale are two separate organisations. The end goal is to com
   - Choices have consequences that the game remembers (Story Paths).
 - **Old saves always keep working.** The owner plays one long save while the game grows; every new feature upgrades old saves by itself.
 - **How the file grows.** Each version is its own `<script>` block (v9, v10, v11 …) placed before the data block at the end. It wraps the earlier functions (`const _x=fn; fn=function(){…_x()…}`) instead of rewriting them, and adds its CSS to the `<style>` block. New state fields get a default in `newState` and in `upgrade`.
+- **Navigation like a browser** *(2026-12-01, Session 6)*: ◀ ▶ back and forward top right; a ☆ on every map (top right) puts it in Favourites (the world panel and brass pins along the map edge).
+- **The map's right panel** *(Session 6)*: no "Status" rows; Legal and Underworld reputation bars under each other; "Who rules here" with two bars per name (power and money); lists (countries, provinces, cities, rulers) fold open and are closed by default; a state shows reputation, population, then every drug with the market and your share (x / y).
+- **The mafia look moves** *(Session 6)*: brass metallic headers with a slow shine, pulsing heat rings on hubs, moving routes that glow red when risky, gold ink spreading where you are (red where the syndicates are), wax seals when something opens, telegraph talks with a burning candle, chip bars, hover cards with a polaroid and one action, a monthly day and night (the last quarter of each month is night). Only transform and opacity animate; reduced motion is respected.
+- **Slow, earned reputation** *(Session 6)*: Legal and Underworld from −1,000 to +1,000; it takes many years of small and large deals, takeovers, kills, alliances and expansions to become a major power.
+- **A living family** *(Session 6)*: people age, are born, marry, arrive from Italy and die (old age, in action, or targeted by rivals — adults only).
 - **Fast.** The file opens in well under a second; a game day costs about 1 ms; the map runs at 60 fps. Check this after big changes (headless Chromium).
 - **English only** in the UI, game text, code and docs.
 
 ## 4. How we work together
 
+- **Read this file before every request** *(owner, Session 6)* — first, every time.
 - **Confirm before committing.** Say what was understood and changed. Commit and push only when asked, and only to the session's work branch. `main` needs the owner's explicit OK.
 - **Give a recommendation, not a list of options.** Ask before anything big or hard to undo.
 - **Keep it cheap**
