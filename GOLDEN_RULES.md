@@ -82,6 +82,9 @@ Bone 17 and La Cattedrale are two separate organisations. The end goal is to com
 | Payroll (bribes) | About 1,100 generated people, filtered World → continent → state → city → district, in 4 columns (political, military, law, working class). Low ranks cool a district; high ranks cool the federal heat; working-class people help cargo and intel. |
 | Crews | Recruits come from 10 sources with pros and cons. They work corners, missions and building crews (division, cooking, security, plantation, front, council); crews are dots on the map, and a supply car runs stash → trap → corner. |
 | Distribution | Logistics › Distribution shows plantation → lab → transport → warehouse → trap house → corner, filterable. |
+| Vehicles | 57 vehicles with price, crew seats, monthly cost, cargo and heat ★; each needs its driver, trucker, captain or pilot; garages come from buildings. Travel time = distance ÷ speed. |
+| Building | Every building has a build timer before it works; Operations › Farms/Labs/Warehouses build and link the chain. |
+| Trade deals | Monthly buy/sell contracts with syndicates and gangs (Diplomacy). |
 | Heat | 🔥 local heat (per district, plus your own) and 🦅 federal heat. Kills, drive-bys and seizures raise it; the payroll lowers it. |
 | Money | Dirty and clean cash. Fronts launder up to their revenue (10% fee). Prices follow the US DISTRIBUTION tables; market saturation is reset monthly. |
 | Randomness | Seeded (`frac(seed…)`, `rng(seed)`), so loot, events, people and regions can be reproduced. Never bare `Math.random()`. |

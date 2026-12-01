@@ -262,6 +262,9 @@ Gaps, my proposal:
 
 ## 10. Logistics — moving product  [DECIDED concept, numbers PROPOSED placeholders]
 
+- **v10 fleet** [DECIDED 2026-12-01, numbers PROPOSED]: 57 buyable vehicles (cars/vans/SUVs, trucks, boats, planes) with crew seats (driver, trucker, captain, pilot), monthly cost, cargo, hidden compartment, heat ★1–5, speed and range. Garages per building size. Travel time = great-circle distance (×1.3 road, ×1.25 sea) ÷ speed + loading. Build timers per building kind and size; plantations 7 months. The table below is the older catalogue.
+
+
 | Vehicle | Size | Capacity | Needs | Speed | Base interception risk |
 |---|---|---|---|---|---|
 | Runner on a bike / moped / stock car | XS | 2 / 5 / 10 kg | — | street | very low per run |

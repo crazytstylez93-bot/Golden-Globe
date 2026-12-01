@@ -347,6 +347,31 @@ table.t th.v9s[data-ar]:not([data-ar=""])::after{content:" " attr(data-ar);color
 .pop.plan .body{grid-template-columns:minmax(0,2.2fr) minmax(300px,1fr)}
 .pop .foot{position:sticky;bottom:0;background:#e9dcbb;z-index:4;box-shadow:0 -6px 12px #e9dcbb}
 @media (min-width:1900px){.pop{max-height:78vh}}
+
+/* ---------- v10: fleet, build tabs, trade deals, codex, dossier, themed inputs ---------- */
+.page input[type=number],.page input[type=text],.page select{background:#1a130d;color:var(--ink);border:1px solid #5a3f28;border-radius:3px;padding:5px 8px;font:inherit}
+.pop select,.pop input[type=number]{background:#f4ead1;color:#2a1c12;border:1px solid #a88b5c;border-radius:3px;padding:4px 7px;font:inherit}
+.stars{color:#ff8a3d;letter-spacing:1px}.stars i{font-style:normal;color:#4a3828}
+.v10grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px}
+.v10b{display:flex;flex-direction:column;gap:5px}.v10b p{margin:2px 0}.v10b.lk{opacity:.65}.v10b .buy{align-self:flex-start}
+.v10two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.v10build{background:#3a2a14;border:1px dashed #c9a24a;color:#f2d38a;padding:8px 10px;border-radius:3px;font-size:13px}
+a.lnk{cursor:pointer;color:var(--gold2);text-decoration:none}a.lnk:hover{text-decoration:underline}
+.v10luis{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center;margin-bottom:10px}.crest10 svg{width:100px;height:100px}
+.v10rep{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:6px 0}.v10rep b{font-family:var(--display);color:var(--gold2)}
+details.card summary{cursor:pointer;list-style:none}details.card summary::-webkit-details-marker{display:none}
+.v10gangs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}.v10g{display:flex;flex-direction:column;gap:2px;padding:8px 10px}
+.rep.good{border-left:4px solid #5e9e4a}.rep.badr{border-left:4px solid #b8402e}
+.v10tl{border-left:2px solid #5a3f28;margin-left:90px}.v10tl .tl{display:grid;grid-template-columns:90px 1fr;gap:12px;margin-left:-92px;padding:6px 0;position:relative}
+.v10tl .tl .d{font-family:var(--type);font-size:12px;color:var(--ink2);text-align:right}.v10tl .tl > div{border-left:4px solid #6b4a26;padding-left:10px}
+.v10tl .tl.a > div,.v10tl .tl.b > div{border-left-color:#5e9e4a}.v10tl .tl.c > div{border-left-color:#d09a2a}.v10tl .tl.d > div{border-left-color:#c0281c}
+.v10clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.clip{background:#efe4c6;color:#1c140c;padding:10px 12px;font-family:Georgia,serif;box-shadow:0 3px 10px #000a;display:flex;flex-direction:column;gap:4px;transform:rotate(-.6deg)}
+.clip:nth-child(2n){transform:rotate(.7deg)}.clip .paper{font-size:10px;letter-spacing:2px;border-bottom:1px solid #1c140c}.clip b{font-size:18px;line-height:1.1;text-transform:uppercase}.clip i{font-size:13px}.clip .cnt{color:#a8261b;font-weight:bold}
+.ladder{display:grid;grid-template-columns:130px 1fr;gap:2px 8px;align-items:center;font-size:12px;margin:3px 0}.ladder > span:last-child{grid-column:1/-1;color:var(--ink2)}.qnlock{border-color:#8a6d2c;box-shadow:inset 0 0 0 1px #8a6d2c55}
+.v10chart{width:100%;max-width:820px;height:auto}
+.v9edges .hit{pointer-events:stroke;cursor:pointer}
+#dpanel .small{font-size:13px}#dpanel .muted{color:#b9a68a}#dpanel .pw{padding:4px 0}
 </style>
 </head>
 <body>
@@ -398,7 +423,7 @@ table.t th.v9s[data-ar]:not([data-ar=""])::after{content:" " attr(data-ar);color
 <script>
 /* ================= GOLDEN GLOBE — DATA ================= */
 "use strict";
-const BUILD_ID = "v9 (2026-12-01)";
+const BUILD_ID = "v10 (2026-12-01)";
 
 /* ---------- products (US DISTRIBUTION TAB / PRODUCTION INFO) ---------- */
 const PRODUCTS = [
@@ -2673,17 +2698,17 @@ function wallSVG(){
 	const gangs=[...new Set(W.locs.filter(L=>G.known[L.id]).map(L=>L.dist+"|"+L.fac).concat(W.people.filter(P=>G.known[P.id]).map(P=>P.dist+"|"+P.fac)))];
 	if(!gangs.length) return `<svg viewBox="0 0 1000 160" width="100%"><rect width="1000" height="160" fill="#24180f"/><text x="500" y="85" text-anchor="middle" font-family="Courier New" font-size="18" fill="#c9a24a">Nothing pinned yet. Scout a district to fill the wall.</text></svg>`;
 	const team=G.crew.filter(n=>crewStatus(n)==="idle").sort((a,b)=>cs(b)[0]-cs(a)[0]).slice(0,4);
-	const colW=240, H=Math.max(...gangs.map(k=>{const [d,f]=k.split("|");return 70+(locsOf(d,f).filter(L=>G.known[L.id]).length+(W.peopleBy[k]||[]).filter(P=>G.known[P.id]).length)*58;}))+40, Wd=Math.max(1000,gangs.length*colW+40);
+	const colW=320, H=Math.max(...gangs.map(k=>{const [d,f]=k.split("|");return 70+(locsOf(d,f).filter(L=>G.known[L.id]).length+(W.peopleBy[k]||[]).filter(P=>G.known[P.id]).length)*58;}))+40, Wd=Math.max(1000,gangs.length*colW+40);
 	let s=`<svg viewBox="0 0 ${Wd} ${H}" width="100%" style="min-width:${Math.min(Wd,1400)}px"><defs><pattern id="cork2" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#3a2a1a"/></pattern></defs><rect width="${Wd}" height="${H}" fill="#24180f"/><rect width="${Wd}" height="${H}" fill="url(#cork2)"/>`;
 	gangs.forEach((k,i)=>{const [d,f]=k.split("|"),x=30+i*colW,D=DISTRICTS.find(z=>z.id===d);
 		const items=locsOf(d,f).filter(L=>G.known[L.id]).map(L=>({L})).concat((W.peopleBy[k]||[]).filter(P=>G.known[P.id]).map(P=>({P})));
 		let threads="",cards="";
 		items.forEach((it,j)=>{const y=90+j*58,rot=((frac("w",k,j)-.5)*4).toFixed(1);
-			threads+=`<path d="M${x+105} 52 Q ${x+70+frac("t",k,j)*60} ${(52+y)/2+20} ${x+105} ${y}" fill="none" stroke="#c0281c" stroke-width="1.4"/>`;
+			threads+=`<path d="M${x+145} 52 Q ${x+70+frac("t",k,j)*60} ${(52+y)/2+20} ${x+145} ${y}" fill="none" stroke="#c0281c" stroke-width="1.4"/>`;
 			if(it.L){const L=it.L,R=riskOf("raid",{type:"loc",dist:d,f,id:L.id},team,team[0]).risk,lt=LOOT[L.kind];
-				cards+=`<g data-wl="${L.id}" style="cursor:pointer" transform="translate(${x},${y}) rotate(${rot})"><rect width="210" height="48" fill="${locOut(L)?"#bfb49a":"#e9dcbb"}" stroke="#6b4a26"/><text x="8" y="17" font-family="Courier New" font-size="11.5" fill="#2a1c12">${BICON[L.kind]} ${esc(L.name.slice(0,26))}</text><text x="8" y="36" font-family="Courier New" font-size="11" fill="${R<40?"#2f6a26":R<60?"#8a5a10":"#8e1f1a"}">raid ${R}% · ${money(lt[0]*(1+L.lvl*.15)).replace(",000","k")}+${locOut(L)?" · OUT":""}</text><circle cx="105" cy="0" r="4" fill="#b5281f"/></g>`;}
-			else{const P=it.P;cards+=`<g data-wp="${P.id}" style="cursor:pointer" transform="translate(${x},${y}) rotate(${rot})"><rect width="210" height="48" fill="${gone(P)?"#bfb49a":"#efe2c2"}" stroke="#6b4a26"/><text x="8" y="17" font-family="Courier New" font-size="11.5" fill="#2a1c12">${RANK[P.rank].ic} ${esc(P.name.slice(0,26))}</text><text x="8" y="36" font-family="Courier New" font-size="11" fill="#6b2a1e">${RANK[P.rank].n}${gone(P)?" · "+G.ppl[P.id]:""}</text><circle cx="105" cy="0" r="4" fill="#b5281f"/></g>`;}});
-		s+=threads+`<g transform="translate(${x},14)"><rect width="210" height="40" fill="#1b130e" stroke="${FAC[f].c}" stroke-width="2"/><text x="105" y="18" text-anchor="middle" font-family="Impact,sans-serif" font-size="13" letter-spacing="1" fill="#e6c46c">${esc(FAC[f].em+" "+FAC[f].n.toUpperCase())}</text><text x="105" y="33" text-anchor="middle" font-family="Courier New" font-size="10.5" fill="#c4b28c">${esc(D.n)}</text></g>`+cards;});
+				cards+=`<g data-wl="${L.id}" style="cursor:pointer" transform="translate(${x},${y}) rotate(${rot})"><rect width="290" height="48" fill="${locOut(L)?"#bfb49a":"#e9dcbb"}" stroke="#6b4a26"/><text x="8" y="17" font-family="Courier New" font-size="11.5" fill="#2a1c12">${BICON[L.kind]} ${esc(L.name.slice(0,40))}</text><text x="8" y="36" font-family="Courier New" font-size="11" fill="${R<40?"#2f6a26":R<60?"#8a5a10":"#8e1f1a"}">raid ${R}% · ${money(lt[0]*(1+L.lvl*.15)).replace(",000","k")}+${locOut(L)?" · OUT":""}</text><circle cx="145" cy="0" r="4" fill="#b5281f"/></g>`;}
+			else{const P=it.P;cards+=`<g data-wp="${P.id}" style="cursor:pointer" transform="translate(${x},${y}) rotate(${rot})"><rect width="290" height="48" fill="${gone(P)?"#bfb49a":"#efe2c2"}" stroke="#6b4a26"/><text x="8" y="17" font-family="Courier New" font-size="11.5" fill="#2a1c12">${RANK[P.rank].ic} ${esc(P.name.slice(0,40))}</text><text x="8" y="36" font-family="Courier New" font-size="11" fill="#6b2a1e">${RANK[P.rank].n}${gone(P)?" · "+G.ppl[P.id]:""}</text><circle cx="145" cy="0" r="4" fill="#b5281f"/></g>`;}});
+		s+=threads+`<g transform="translate(${x},14)"><rect width="290" height="40" fill="#1b130e" stroke="${FAC[f].c}" stroke-width="2"/><text x="145" y="18" text-anchor="middle" font-family="Impact,sans-serif" font-size="13" letter-spacing="1" fill="#e6c46c">${esc(FAC[f].em+" "+FAC[f].n.toUpperCase())}</text><text x="145" y="33" text-anchor="middle" font-family="Courier New" font-size="10.5" fill="#c4b28c">${esc(D.n)}</text></g>`+cards;});
 	return s+`</svg>`;
 }
 
@@ -4230,7 +4255,7 @@ animLines=function(){
 			const dots=st.map(n=>{const c=el("g",{},g);el("circle",{r:2.2,fill:o.grp==="catt"?"#e6a82a":"#f2d38a",stroke:"#2a1406","stroke-width":.7},c);el("title",{},c).textContent=n+" — "+(ROLES[v9RoleOf(o.id,n)]||["","crew"])[1]+" at "+o.name.split(" — ")[0];return c;});
 			M.staffNodes.push({o,dots});});}
 	g.style.display=G.ui.filt.teams?"":"none";
-	const sc=clamp(1.5/Math.sqrt(zoomK()),.6,1.6), T=V9_REDUCED?0:G.t*6.283;
+	const sc=clamp(2.4/Math.sqrt(zoomK()),.9,2.6), T=V9_REDUCED?0:G.t*6.283;
 	(M.lineNodes||[]).forEach(o=>{
 		const f=((G.t/2+o.off)%1+1)%1; let pos=o.pts[0],stop="",near=0;
 		for(const s of V9RUN){if(f<s[0]||f>=s[1])continue;const u=(f-s[0])/(s[1]-s[0]);
@@ -4527,6 +4552,681 @@ new MutationObserver(()=>v9GridCrew()).observe(document.getElementById("modal"),
 /* ---------- small fixes ---------- */
 if(typeof start==="function"){const _st9=start;start=function(){v9Reg();_st9();};}
 if(typeof adoptState==="function"){const _ad9=adoptState;adoptState=function(s){_ad9(s);v9Reg();};}
+</script>
+<script>
+/* ================= GOLDEN GLOBE — v10a: VEHICLES & FLEET, TRAVEL TIMES, BUILD TIMERS, LINKS, TRADE DEALS, CITY DEMAND ================= */
+"use strict";
+const _ns10=newState;
+newState=function(seed){const o=_ns10(seed);o.v10=1;o.fleet=[{id:"f0",v:"civic",g:"house",crew:[],day:0}];o.deals2=[];o.mhist=[];o.made={};o.hc={};o.trainB={};o.train={};return o;};
+const _up10=upgrade;
+upgrade=function(o){o=_up10(o);if(!o.v10){o.v10=1;o.fleet=o.fleet||[{id:"f0",v:"civic",g:"house",crew:[],day:0}];}
+	["deals2","mhist"].forEach(k=>o[k]=o[k]||[]);["made","hc","trainB","train"].forEach(k=>o[k]=o[k]||{});return o;};
+
+/* =====================================================================
+   1. VEHICLES — 32 cars/vans/SUVs, 8 trucks, 8 boats, 8 planes. All numbers [PROPOSED].
+   price · crew seats · per month (upkeep + hired crew) · cargo kg · hidden compartment kg · heat ★1–5 · speed km/h · range km
+   ===================================================================== */
+const VCLS = {car:["🚗","Cars, vans & SUVs","runner"],truck:["🚚","Trucks","trucker"],boat:["🚤","Boats","captain"],plane:["🛩️","Planes","pilot"]};
+const VWAGE = {car:1500,truck:3000,boat:3500,plane:7000};
+const VFUEL = {car:150,truck:1500,boat:4000,plane:6000};
+const V10V = [
+	/* id, class, name, icon, price, crew, per month, cargo, compartment, heat, speed, range */
+	["civic","car","2009 Honda Civic (Luis's car)","🚗",3200,1,1600,10,0,1,55,600,1],
+	["bike","car","Runner on a bike","🚲",300,1,1500,2,0,1,15,40],
+	["moped","car","Moped","🛵",1800,1,1550,5,0,1,40,150],
+	["moto","car","Street motorcycle","🏍️",9000,1,1700,5,0,2,70,300],
+	["beater","car","Beater compact sedan","🚗",3500,1,1650,10,0,1,55,500],
+	["hatch","car","Compact hatchback","🚗",6000,1,1700,12,0,1,55,550],
+	["sedan","car","Family sedan","🚗",12000,1,1800,15,0,1,55,650],
+	["hybrid","car","Rideshare hybrid","🚕",18000,1,1800,15,0,1,55,800],
+	["taxi","car","Taxi-style sedan","🚕",14000,1,1900,15,0,1,55,600],
+	["wagon","car","Station wagon","🚙",9000,1,1750,25,0,1,55,600],
+	["hcsedan","car","Sedan with a hidden compartment","🚗",15000,1,1900,15,20,1,55,600],
+	["pickup","car","Light pickup truck","🛻",22000,1,2000,40,0,2,60,650],
+	["minivan","car","Minivan (school-run look)","🚐",20000,1,1950,60,0,1,55,650],
+	["lowrider","car","Classic lowrider","🚗",25000,1,2100,10,0,4,50,500],
+	["muscle","car","Muscle car","🏎️",38000,1,2300,10,0,4,70,500],
+	["sports","car","Sports coupe","🏎️",60000,1,2600,8,0,4,80,550],
+	["convert","car","Classic convertible","🚗",55000,1,2400,8,0,4,60,500],
+	["luxury","car","Luxury sedan","🚘",75000,1,2800,20,0,3,65,700],
+	["limo","car","Executive limousine","🚘",120000,1,4200,30,0,3,55,600],
+	["armsedan","car","Armored luxury sedan","🚘",260000,2,6500,25,0,3,55,600],
+	["csuv","car","Compact SUV","🚙",28000,1,2000,35,0,2,60,650],
+	["msuv","car","Mid-size SUV","🚙",42000,1,2200,50,0,2,60,700],
+	["blacksuv","car","Full-size SUV, blacked out","🚙",70000,1,2600,70,0,3,60,700],
+	["hcsuv","car","SUV with a hidden compartment","🚙",60000,1,2400,50,60,1,60,700],
+	["armsuv","car","Armored SUV","🚙",210000,2,6200,60,0,3,55,650],
+	["offroad","car","Off-road 4x4","🚙",48000,1,2300,45,0,2,55,700],
+	["panel","car","Panel van","🚐",30000,1,2100,150,0,2,55,600],
+	["highroof","car","High-roof cargo van","🚐",45000,1,2300,400,0,2,55,600],
+	["florist","car","Florist van (front livery)","🚐",36000,1,2100,200,0,1,55,600],
+	["plumber","car","Plumber's van (front livery)","🚐",34000,1,2100,250,0,1,55,600],
+	["icecream","car","Ice-cream van","🚐",40000,1,2200,120,0,2,45,400],
+	["ambulance","car","Decommissioned ambulance","🚑",85000,2,3800,300,0,3,70,600],
+	["hearse","car","Hearse (La Pace Eternal livery)","🚐",70000,1,2400,200,0,1,55,600],
+	["camper","car","Camper van","🚐",50000,1,2200,300,0,2,50,800],
+	["box12","truck","Box truck, 12 ft","🚚",45000,1,3500,1500,0,2,70,800],
+	["box16","truck","Box truck, 16 ft","🚚",65000,1,3800,3000,0,2,70,800],
+	["box26","truck","Box truck, 26 ft","🚚",95000,2,6500,6000,0,3,65,900],
+	["reefer","truck","Refrigerated truck (cold chain)","🚚",140000,2,7000,8000,400,2,65,1000],
+	["flatbed","truck","Flatbed with a container","🚛",120000,2,6800,10000,0,3,60,1100],
+	["tanker","truck","Food-grade tanker","🚛",180000,2,7500,12000,600,3,60,1200],
+	["semi","truck","Semi, front-branded (wine, linen)","🚛",220000,2,8000,20000,800,2,70,1400],
+	["double","truck","Semi with a double trailer","🚛",320000,3,11000,30000,0,4,65,1400],
+	["jetski","boat","Pair of jet skis","🚤",24000,2,3000,60,0,2,80,200],
+	["skiff","boat","Fishing skiff","🛶",35000,2,3500,300,0,1,40,300],
+	["panga","boat","Panga with outboards","🚤",60000,3,5000,1500,0,3,60,900],
+	["gofast","boat","Go-fast speedboat","🚤",220000,3,9000,1000,0,4,110,800],
+	["sportfish","boat","Sport-fishing yacht","🛥️",450000,3,12000,1500,200,2,50,1500],
+	["trawler","boat","Fishing trawler","🛥️",600000,5,18000,5000,800,2,20,8000],
+	["semisub","boat","Semi-submersible","🚢",1200000,4,20000,6000,0,1,20,5000],
+	["freighter","boat","Coastal freighter","🚢",2500000,8,45000,50000,2000,3,25,12000],
+	["ultralight","plane","Ultralight","🪂",40000,1,3000,100,0,1,110,400],
+	["prop","plane","Single-prop (Cessna class)","🛩️",350000,1,8000,400,0,2,230,1500],
+	["bush","plane","Bush plane (lands on dirt strips)","🛩️",600000,2,10000,800,0,2,250,1800],
+	["twinprop","plane","Light twin","🛩️",900000,2,14000,1000,0,2,320,2000],
+	["float","plane","Amphibious floatplane","🛩️",1400000,2,18000,1200,0,2,280,1800],
+	["kingair","plane","Twin turboprop (King Air class)","✈️",1800000,2,20000,1500,0,3,450,3000],
+	["caravan","plane","Cargo turboprop (Caravan class)","✈️",2400000,2,22000,1700,200,3,340,1700],
+	["lightjet","plane","Light private jet","🛫",6500000,3,45000,1000,0,4,800,4000]
+].map(a=>({id:a[0],c:a[1],n:a[2],ic:a[3],price:a[4],crew:a[5],mo:a[6],cap:a[7],hc:a[8],stars:a[9],spd:a[10],rng:a[11],hidden:!!a[12]}));
+const VBY = Object.fromEntries(V10V.map(v=>[v.id,v]));
+function v10Ready(o){return !o||o==="house"||!o.ready||G.t>=o.ready;}
+function v10Own(id){return id==="house"?"house":(G.own||[]).find(o=>o.id===id);}
+function v10GName(id){return id==="house"?"The Florence house":(v10Own(id)||{name:"?"}).name.split(" — ")[0];}
+function v10Cap(o){
+	const c={car:0,truck:0,boat:0,plane:0}; if(o==="house"){c.car=1;return c;}
+	if(!o||!v10Ready(o)) return c;
+	const S=SPECS.find(x=>x.id===o.spec)||{}, z=Math.max(0,"SML".indexOf(S.s||"S")), d=findPlace(o.dist)||{}, tg=d.t||[];
+	const coast=tg.includes("port")||tg.includes("coast"), air=tg.includes("airport"), abroad=!GEO.dist[o.dist];
+	if(o.k==="safe")c.car=2; if(o.k==="trap")c.car=1;
+	if(o.k==="front"){c.car=[2,3,4][z];c.truck=[0,1,2][z];}
+	if(o.k==="hq"){c.car=[4,6,10][z];c.truck=[0,1,2][z];}
+	if(o.k==="wh"){c.car=[4,8,12][z];c.truck=[2,5,10][z];if(coast)c.boat=[1,2,4][z];if(air||abroad)c.plane=[0,1,2][z];}
+	if(o.k==="lab"){c.car=2;c.truck=[1,2,3][z];if(abroad)c.plane=[0,1,1][z];}
+	if(o.k==="farm"){c.car=2;c.truck=[1,2,4][z];c.plane=[1,2,3][z];if(coast)c.boat=[1,1,2][z];}
+	return c;
+}
+function v10Used(gid,cls){return (G.fleet||[]).filter(f=>f.g===gid&&VBY[f.v]&&VBY[f.v].c===cls).length;}
+function v10Garages(cls){return ["house",...(G.own||[])].map(o=>({o,id:o==="house"?"house":o.id,cap:v10Cap(o)[cls],used:v10Used(o==="house"?"house":o.id,cls)})).filter(x=>x.cap>0);}
+function v10Space(cls){const g=v10Garages(cls);return {cap:g.reduce((s,x)=>s+x.cap,0),used:g.reduce((s,x)=>s+x.used,0),free:g.filter(x=>x.used<x.cap)};}
+const GARAGE_TXT = {car:"a safe house, trap house, front, HQ, warehouse, lab or farm",truck:"a warehouse, a lab, a farm, or a medium/large front",boat:"a warehouse on the coast (Venice, Santa Monica, Marina del Rey, Carson/Harbor or a coastal region abroad)",plane:"a farm (airstrip), a warehouse abroad, or a warehouse at LAX"};
+function v10Buy(vid,gid){
+	const V=VBY[vid]; if(!V||V.hidden) return;
+	const sp=v10Space(V.c), g=gid?sp.free.find(x=>x.id===gid):sp.free[0];
+	if(!g){toast(`No free ${VCLS[V.c][1].toLowerCase()} space. It needs ${GARAGE_TXT[V.c]}.`);return;}
+	if(clean()+G.dirty<V.price){toast("Not enough money: "+money(V.price)+" needed.");return;}
+	let need=V.price;const a=Math.min(need,clean());payClean(a);need-=a;if(need>0){G.dirty-=need;G.heatSelf+=V.stars*.3;}
+	G.fleet.push({id:"f"+(G.fseq=(G.fseq||0)+1),v:vid,g:g.id,crew:[],day:Math.floor(G.t)});
+	alert({ic:V.ic,cat:"ops",title:"Bought: "+V.n,lines:[`${money(V.price)} · parked at ${v10GName(g.id)}. Needs ${V.crew} ${VCLS[V.c][2]}${V.crew>1?"s":""}: hired automatically (in the monthly cost) until you put your own people in.`]});
+	celebrate("ACQUIRED"); v10SyncDel(); renderAll();
+}
+function v10Sell(fid){const f=(G.fleet||[]).find(x=>x.id===fid);if(!f)return;const V=VBY[f.v];f.crew.forEach(n=>{G.crewState[n]={st:"idle",until:0};});G.fleet=G.fleet.filter(x=>x!==f);G.bank+=Math.round(V.price*.5);toast(`${V.n} sold for ${money(V.price*.5)}.`);v10SyncDel();renderAll();}
+function v10Seat(fid,n){const f=(G.fleet||[]).find(x=>x.id===fid);if(!f||!n)return;const V=VBY[f.v];if(f.crew.length>=V.crew)return;if(crewStatus(n)!=="idle"){toast(n+" is busy.");return;}
+	f.crew.push(n);G.crewState[n]={st:"crewing the "+V.n.toLowerCase(),until:1e9};renderAll();}
+function v10Unseat(fid,n){const f=(G.fleet||[]).find(x=>x.id===fid);if(!f)return;f.crew=f.crew.filter(x=>x!==n);G.crewState[n]={st:"idle",until:0};renderAll();}
+function v10FleetMonthly(f){const V=VBY[f.v];if(!V)return 0;const up=Math.max(300,V.mo-V.crew*VWAGE[V.c]);return up+Math.max(0,V.crew-f.crew.length)*VWAGE[V.c];}
+function v10SeatFits(n,cls){const R=(G.recruits||{})[n];if(!R)return true;return R.roles.includes(VCLS[cls][2])||(cls==="car"&&R.roles.includes("runner"));}
+
+/* own boats, planes and trucks become shipping options next to the hired ones */
+const OWNDEL = {own_air:["plane","Your own planes","🛩️"],own_sea:["boat","Your own boats","🚤"],own_road:["truck","Your own trucks (overland, Americas)","🚚"]};
+const V10DEL = {};
+function v10SyncDel(){
+	for(let i=DELIVERY.length-1;i>=0;i--) if(DELIVERY[i].own) DELIVERY.splice(i,1);
+	Object.entries(OWNDEL).forEach(([id,[cls,n,ic]])=>{const L=(G.fleet||[]).filter(f=>VBY[f.v]&&VBY[f.v].c===cls&&v10Ready(v10Own(f.g)));
+		const cap=L.reduce((s,f)=>s+VBY[f.v].cap+VBY[f.v].hc,0), st=L.length?L.reduce((s,f)=>s+VBY[f.v].stars,0)/L.length:3, crewed=L.length?L.reduce((s,f)=>s+f.crew.length/VBY[f.v].crew,0)/L.length:0;
+		const sm=L.reduce((s,f)=>s+f.crew.filter(n=>((G.recruits||{})[n]||{}).src==="smuggle").length,0);
+		const E={id,n:`${n} (${L.length})`,ic,cap:Math.max(1,cap),cost:L.reduce((s,f)=>s+VFUEL[cls],0),days:7,risk:Math.max(1,Math.round(st*1.6-crewed*2-Math.min(4,sm))),own:1,cls};
+		V10DEL[id]=E; if(cap>0) DELIVERY.push(E);});
+}
+const _ts10=tickShips;
+tickShips=function(){const missing=Object.values(V10DEL).filter(E=>!DELIVERY.includes(E));missing.forEach(E=>DELIVERY.push(E));try{_ts10();}finally{missing.forEach(E=>{const i=DELIVERY.indexOf(E);if(i>=0)DELIVERY.splice(i,1);});}};
+function v10FixShip(cont,vid){if(!vid||!vid.startsWith("own_"))return;const s=(G.ships||[])[G.ships.length-1];if(!s||s.vid!==vid)return;const t=v10Trip(CONT_LL[cont]||CONT_LL.na,CITY_LL["Los Angeles"],OWNDEL[vid][0]);s.t1=s.t0+Math.max(.5,t.days);s.own=1;}
+const _sh10=shipHome;
+shipHome=function(cont,prod,kg,vid){if(vid==="own_road"&&cont!=="na"){toast("Trucks cannot cross an ocean. Use planes or boats.");return;}_sh10(cont,prod,kg,vid);v10FixShip(cont,vid);};
+const _os10=orderShipment;
+orderShipment=function(oid,kg,vid){const n=(G.ships||[]).length;_os10(oid,kg,vid);if((G.ships||[]).length>n){const s=G.ships[G.ships.length-1];v10FixShip(s.cont,vid);}};
+
+/* =====================================================================
+   2. TRAVEL TIME — calculated from real distances and the vehicle's speed
+   ===================================================================== */
+const CITY_LL = {"Los Angeles":[-118.24,34.05],"San Diego":[-117.16,32.72],"San Jose":[-121.89,37.34],"San Bernardino":[-117.29,34.11],"San Francisco":[-122.42,37.77],"Fresno":[-119.79,36.74],"Houston":[-95.37,29.76],"San Antonio":[-98.49,29.42],"Dallas":[-96.8,32.78],"Austin":[-97.74,30.27],"El Paso":[-106.49,31.76],"Miami":[-80.19,25.76],"New York City":[-74,40.71],"Philadelphia":[-75.17,39.95],"Chicago":[-87.63,41.88],"Cleveland":[-81.69,41.5],"Atlanta":[-84.39,33.75],"Charlotte":[-80.84,35.23],"Detroit":[-83.05,42.33],"Phoenix":[-112.07,33.45],"Las Vegas":[-115.14,36.17]};
+const CONT_LL = {na:[-102,23],sa:[-70,-12],eu:[12,42],af:[10,8],as:[110,22],oc:[140,-28],an:[0,-75]};
+function v10XY2LL(x,y){return [-118.70+x/1122*.66,34.42-y/1402*.75];}
+function v10LL(p){
+	if(Array.isArray(p)) return p;
+	if(p==="house"||p==="stash") return v10XY2LL(645,962);
+	if(p&&typeof p==="object"){if(GEO.dist[p.dist]) return v10XY2LL(p.x,p.y); p=p.dist;}
+	if(GEO.dist[p]){const m=(typeof MEASURED!=="undefined"&&MEASURED[p]&&MEASURED[p].pts)||[[561,800]];const x=m.reduce((s,q)=>s+q[0],0)/m.length,y=m.reduce((s,q)=>s+q[1],0)/m.length;return v10XY2LL(x,y);}
+	const r=REGIONS.find(x=>x.id===p); if(r) return [r.lon,r.lat];
+	if(CITY_LL[p]) return CITY_LL[p]; if(CONT_LL[p]) return CONT_LL[p];
+	return CITY_LL["Los Angeles"];
+}
+function v10Km(a,b){const A=v10LL(a),B=v10LL(b),R=6371,rad=Math.PI/180,dLat=(B[1]-A[1])*rad,dLon=(B[0]-A[0])*rad,h=Math.sin(dLat/2)**2+Math.cos(A[1]*rad)*Math.cos(B[1]*rad)*Math.sin(dLon/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
+const VSPD = {car:55,truck:70,boat:45,plane:320};
+function v10Trip(a,b,cls,spd){const km=v10Km(a,b)*(cls==="plane"?1:cls==="boat"?1.25:1.3),s=spd||VSPD[cls]||55,load={car:.5,truck:2,boat:4,plane:3}[cls]||1,h=km/s+load;return {km:Math.round(km),hours:h,days:h/24};}
+function v10Dur(t){return t.hours<24?(t.hours<1?Math.round(t.hours*60)+" min":t.hours.toFixed(1)+" h"):(t.days.toFixed(1)+" days");}
+function v10Mode(a,b){const ka=v10Km(a,b),A=v10LL(a),B=v10LL(b),la=x=>x[0]>-125&&x[0]<-66&&x[1]>14&&x[1]<50;return ka<60?"car":la(A)&&la(B)?"truck":"plane";}
+
+/* =====================================================================
+   3. BUILD TIMERS — a new building needs time before it works [PROPOSED; the files only give the 7-month plantation harvest]
+   ===================================================================== */
+const BUILD_DAYS = {safe:10,trap:10,front:{S:21,M:35,L:45},hq:{S:30,M:45,L:60},wh:{S:21,M:35,L:50},lab:{S:28,M:42,L:60},farm:210};
+function v10Days(S){const b=BUILD_DAYS[S.k];return typeof b==="number"?b:(b[S.s||"S"]||30);}
+const _bb10=buyBuilding;
+buyBuilding=function(specId,placeId){
+	const n0=(G.own||[]).length; _bb10(specId,placeId);
+	if(MAPWIN||(G.own||[]).length<=n0) return;
+	const o=G.own[G.own.length-1], S=SPECS.find(x=>x.id===o.spec), d=v10Days(S); o.ready=Math.floor(G.t)+d;
+	hist(o.id,S.k==="farm"?`Planted. First resin harvest in ${d} days (the 7-month harvest cycle).`:`Construction started: ${d} days to make it ready.`);
+	log("ops",`🏗️ ${o.name}: ${S.k==="farm"?"first harvest":"ready"} on ${fmtDate(o.ready)}.`); renderAll();
+};
+function v10WithReady(fn){const all=G.own;G.own=(all||[]).filter(v10Ready);try{return fn();}finally{G.own=all;}}
+const _mb10=monthlyBuildings; monthlyBuildings=function(){return v10WithReady(()=>_mb10());};
+const _mp10=monthlyProduction; monthlyProduction=function(){return v10WithReady(()=>_mp10());};
+const _lc10=launderCap; launderCap=function(o){return v10Ready(o)?_lc10(o):0;};
+const _b17p10=b17Power; b17Power=function(d){return v10WithReady(()=>_b17p10(d));};
+const _cp10=cattPower; cattPower=function(){return v10WithReady(()=>_cp10());};
+const _ep10=empirePower; empirePower=function(){return v10WithReady(()=>_ep10());};
+const _sl10=startLine; startLine=function(trap,prod,pur,tier,crew){const T=(G.own||[]).find(o=>o.id===trap);if(T&&!v10Ready(T)){toast("That trap house is still being fixed up — ready "+fmtDate(T.ready,1)+".");return;}_sl10(trap,prod,pur,tier,crew);};
+const _ol10=openLocation;
+openLocation=function(id){_ol10(id);const o=(G.own||[]).find(x=>x.id===id);if(!o||v10Ready(o))return;const b=document.querySelector("#modal .body");if(b){const d=document.createElement("div");d.className="v10build";d.style.gridColumn="1/-1";d.innerHTML=`🏗️ <b>${o.k==="farm"?"Growing":"Under construction"}</b> — ${o.k==="farm"?"first harvest":"ready"} on ${fmtDate(o.ready)} (${Math.ceil(o.ready-G.t)} days). No revenue, output or power until then.`;b.prepend(d);}};
+
+/* =====================================================================
+   4. LINKS — farm → lab → warehouse → trap house. Linked output abroad ships home on your own fleet every month.
+   ===================================================================== */
+function v10LinkTargets(o){
+	const own=(G.own||[]).filter(x=>x.id!==o.id), cont=x=>(findPlace(x.dist)||{}).cont||"la";
+	if(o.k==="farm") return own.filter(x=>x.k==="lab"&&(x.make==="gr"||x.make==="lg"||!x.make)).concat(own.filter(x=>x.k==="wh"));
+	if(o.k==="lab") return own.filter(x=>x.k==="wh").concat([{id:"stash",name:"The LA stash — safe houses"}]);
+	if(o.k==="wh") return own.filter(x=>x.k==="trap"||x.k==="wh"&&x.id!==o.id);
+	return [];
+}
+function v10Link(id,to){const o=(G.own||[]).find(x=>x.id===id);if(!o)return;o.to=to||null;hist(id,to?"Now sends to "+(to==="stash"?"the LA stash":v10GName(to))+".":"Link removed.");renderAll();}
+function v10AutoShip(){
+	(G.own||[]).filter(o=>(o.k==="lab"||o.k==="farm")&&o.to&&!GEO.dist[o.dist]&&v10Ready(o)).forEach(o=>{
+		const tgt=o.to==="stash"?"stash":v10Own(o.to); if(!tgt||tgt!=="stash"&&!GEO.dist[tgt.dist]) return;
+		const cont=(findPlace(o.dist)||{}).cont, st=stockOf(cont), prod=o.k==="farm"?"qp":(o.make||"meth"), have=st[prod]||0; if(have<1) return;
+		v10SyncDel(); const opt=["own_air","own_sea"].map(id=>DELIVERY.find(d=>d.id===id)).filter(Boolean).sort((a,b)=>b.cap-a.cap)[0];
+		if(!opt){log("ship",`${o.name.split(" — ")[0]}: ${num(have,1)} kg waits abroad — you own no planes or boats to bring it home.`);return;}
+		const kg=Math.min(have,opt.cap*2); if(clean()+G.dirty<opt.cost*Math.ceil(kg/opt.cap)) return;
+		shipHome(cont,prod,Math.floor(kg),opt.id); hist(o.id,`Sent ${Math.floor(kg)} kg home on your own fleet.`);});
+}
+
+/* =====================================================================
+   5. CITY DEMAND — monthly kg each city can take. California from the CALIFORNIA file; other hub cities [PROPOSED]:
+   California per-capita × population, ×1.6 for the city's major drugs (HUB CITIES file), ×0.8 for the rest, Queen's Night ×0.5 outside California.
+   ===================================================================== */
+const DRUGS8 = ["coke","qp","meth","gr","lg","heroin","crack","fent"];
+const CA_DEMAND = {"Los Angeles":[650,720,400,921.6,480,600,180,276.5],"San Diego":[270,320,300,614.4,320,110,70,184.3],"San Jose":[200,240,100,215.0,112,65,25,64.5],"San Bernardino":[90,140,220,460.8,240,130,38,138.2],"San Francisco":[220,300,90,245.8,128,95,45,73.7],"Fresno":[120,180,150,337.9,176,115,34,101.4]};
+function v10Pop(s){s=String(s).replace(/[~,]/g,"");const m=parseFloat(s);return /K/i.test(s)?m/1000:m;}
+let CITY_DEMAND_C=null;
+function cityDemand(){if(CITY_DEMAND_C)return CITY_DEMAND_C;CITY_DEMAND_C=(()=>{const out={},caPop=HUBS.filter(h=>h.state==="California").reduce((s,h)=>s+v10Pop(h.pop),0),tot=DRUGS8.map((k,i)=>Object.values(CA_DEMAND).reduce((s,a)=>s+a[i],0));
+	const map={cocaine:"coke",meth:"meth",fentanyl:"fent",heroin:"heroin",crack:"crack"};
+	HUBS.forEach(h=>{if(CA_DEMAND[h.city]){out[h.city]={st:h.state,src:"doc",d:Object.fromEntries(DRUGS8.map((k,i)=>[k,CA_DEMAND[h.city][i]]))};return;}
+		const major=String(h.drugs).toLowerCase().split(/,\s*/).map(x=>map[x.trim()]).filter(Boolean), p=v10Pop(h.pop);
+		out[h.city]={st:h.state,src:"proposed",d:Object.fromEntries(DRUGS8.map((k,i)=>[k,Math.round(tot[i]/caPop*p*(major.includes(k)?1.6:.8)*(["qp","gr","lg"].includes(k)?.5:1)*10)/10]))};});
+	return out;})();return CITY_DEMAND_C;}
+function v10Demand(city,prod){return ((cityDemand()[city]||{}).d||{})[prod]||0;}
+
+/* =====================================================================
+   6. TRADE DEALS — monthly contracts in Diplomacy: syndicates sell to you, gangs buy from you
+   ===================================================================== */
+function synGoods(f){const t=String((FAC[f]||{}).act||"").toLowerCase(),g=[["coke","cocaine"],["heroin","heroin"],["meth","meth"],["fent","fentanyl"]].filter(([k,w])=>t.includes(w)).map(x=>x[0]);return g.length?g:f==="eme"?["meth","heroin"]:["coke","heroin"];}
+function v10Whole(prod){const P=PRODUCTS.find(p=>p.id===prod);return P.tiers[Math.min(1,P.tiers.length-1)][0];}
+function v10Offers(){
+	const mi=Math.floor(G.t/30), r=rng(G.seed+"|deals|"+mi), out=[];
+	const syn=Object.entries(FAC).filter(([k,f])=>f.kind==="syn"||k==="eme").map(([k])=>k), gangs=Object.entries(FAC).filter(([k,f])=>f.kind==="gang").map(([k])=>k);
+	for(let i=0;i<5;i++){const f=pick(r,syn), goods=synGoods(f), prod=pick(r,goods.filter(p=>G.flags_qn||!PRODUCTS.find(x=>x.id===p).qn)),rel=relOf(f);
+		const kg=Math.max(5,Math.round(v10Demand("Los Angeles",prod)*(.02+r()*.08))), pr=Math.round(v10Whole(prod)*(.82+r()*.2-rel/1000)/100)*100;
+		out.push({id:"b"+mi+i,f,side:"buy",prod,kg,price:pr,months:3+Math.floor(r()*6)});}
+	for(let i=0;i<5;i++){const f=pick(r,gangs),prod=pick(r,["coke","meth","crack","heroin","fent"]),rel=relOf(f);
+		const kg=Math.max(2,Math.round(v10Demand("Los Angeles",prod)*(.01+r()*.05))), pr=Math.round(v10Whole(prod)*(1.02+r()*.25+rel/1000)/100)*100;
+		out.push({id:"s"+mi+i,f,side:"sell",prod,kg,price:pr,months:3+Math.floor(r()*6)});}
+	return out.filter(o=>!(G.deals2||[]).some(d=>d.oid===o.id));
+}
+function v10DealLock(o){const rel=relOf(o.f);if(rel<=-20)return "they will not deal with you (relation "+rel+")";if(o.side==="buy"&&FAC[o.f].kind==="syn"&&G.rep.respect<5)return "Respect 5";if(o.side==="sell"&&G.rep.cred<3)return "Street Cred 3";return null;}
+function v10Sign(id){const o=v10Offers().find(x=>x.id===id);if(!o)return;const lk=v10DealLock(o);if(lk){toast("Locked: "+lk);return;}
+	G.deals2.push({...o,oid:o.id,id:"d"+(G.dseq=(G.dseq||0)+1),left:o.months,strikes:0,day:Math.floor(G.t)});addRel(o.f,2);
+	alert({ic:"📜",cat:"ops",title:`Deal signed with ${FAC[o.f].n}`,lines:[`${o.side==="buy"?"You buy":"You sell"} ${o.kg} kg ${PRODUCTS.find(p=>p.id===o.prod).n.toLowerCase()} every month at ${money(o.price)}/kg for ${o.months} months. First delivery on the 1st.`]});celebrate("DEAL");renderAll();}
+function v10Cancel(id){const d=(G.deals2||[]).find(x=>x.id===id);if(!d)return;addRel(d.f,-8);G.deals2=G.deals2.filter(x=>x!==d);toast(`Deal cancelled. ${FAC[d.f].n} −8.`);renderAll();}
+function v10DealsMonthly(){
+	const rows=[];(G.deals2||[]).forEach(d=>{const P=PRODUCTS.find(p=>p.id===d.prod),tot=d.kg*d.price;
+		if(d.side==="buy"){if(clean()+G.dirty>=tot){let x=Math.min(tot,G.dirty);G.dirty-=x;payClean(tot-x);G.stash[d.prod]=(G.stash[d.prod]||0)+d.kg;addRel(d.f,1);rows.push([`🛒 ${FAC[d.f].n}: ${d.kg} kg ${P.n}`,money(-tot)]);}else{d.strikes++;addRel(d.f,-5);rows.push([`🛒 ${FAC[d.f].n}: could not pay`,"strike "+d.strikes]);}}
+		else{if((G.stash[d.prod]||0)>=d.kg){G.stash[d.prod]-=d.kg;G.dirty+=tot;G.mstat.deals=(G.mstat.deals||0)+tot;addRel(d.f,2);rows.push([`💰 ${FAC[d.f].n}: ${d.kg} kg ${P.n}`,"+"+money(tot)]);}else{d.strikes++;addRel(d.f,-5);rows.push([`💰 ${FAC[d.f].n}: not enough ${P.n.toLowerCase()} in the stash`,"strike "+d.strikes]);}}
+		d.left--;});
+	const gone=(G.deals2||[]).filter(d=>d.left<=0||d.strikes>=2);gone.forEach(d=>{if(d.strikes>=2)addRel(d.f,-10);});
+	G.deals2=(G.deals2||[]).filter(d=>d.left>0&&d.strikes<2);
+	if(rows.length) alert({ic:"📜",imp:1,cat:"money",title:"Trade deals this month",lines:[gone.length?`${gone.length} deal(s) ended${gone.some(d=>d.strikes>=2)?" — two strikes cost you relation":""}.`:"Every contract delivered."],table:rows});
+}
+
+/* =====================================================================
+   7. MONTHLY + DAILY: fleet costs, deals, ready buildings, history for the finance chart
+   ===================================================================== */
+const _dt10=dayTick;
+dayTick=function(day){
+	const first=dateOf(day).d===1&&day>0;
+	if(first){const ms=G.mstat||{},E=v9Month(),inc=E.bRev+2600+(ms.lines||0)+(ms.raids||0)+(ms.fence||0)+(ms.ransom||0)+(ms.cities||0)+(ms.deals||0),cost=E.bCost+1150+E.payroll+E.wages+(G.fleet||[]).reduce((s,f)=>s+v10FleetMonthly(f),0);
+		const p=dateOf(day-1);G.mhist=(G.mhist||[]).concat([{m:MON[p.m]+" "+String(p.y).slice(2),inc:Math.round(inc),cost:Math.round(cost)}]).slice(-12);}
+	_dt10(day);
+	(G.own||[]).forEach(o=>{if(o.ready===day)alert({ic:"✅",cat:"ops",title:(o.k==="farm"?"First harvest ready: ":"Ready: ")+o.name,lines:[o.k==="farm"?"The plantation produces every month from now on.":"The building works from today: revenue, output, garage space and power."]});});
+	if(first){const fl=(G.fleet||[]).filter(f=>f.v!=="civic"),tot=fl.reduce((s,f)=>s+v10FleetMonthly(f),0);
+		if(tot){let x=Math.min(tot,G.dirty);G.dirty-=x;payClean(tot-x);G.mstat.fleet=tot;log("money",`Fleet upkeep and hired drivers, pilots and captains: ${money(tot)}.`);}
+		v10DealsMonthly(); v10AutoShip();}
+};
+</script>
+<script>
+/* ================= GOLDEN GLOBE — v10b: PAGES (Operations, Fleet, Missions, Crew, Underworld, Finances, Dossier, Codex), RECRUIT IDEAS, MAP FIXES ================= */
+"use strict";
+const card10=(i,t,v,c)=>`<div class="card"><span class="muted small">${i} ${t}</span><b class="${c||""}">${v}</b></div>`;
+const sum10=a=>`<div class="v9sum">${a.join("")}</div>`;
+const head10=(tab,title,lead)=>`<h2>${title}</h2><p class="lead">${lead}</p>`+subBar(tab);
+const stars10=n=>`<span class="stars">${"★".repeat(n)}<i>${"★".repeat(5-n)}</i></span>`;
+
+/* =====================================================================
+   RECRUITS: new roles and sources, traits, hire effects
+   ===================================================================== */
+Object.assign(ROLES,{trucker:["🚚","Trucker","Drives the trucks"],pilot:["🛩️","Pilot","Flies the planes"],captain:["⚓","Captain","Runs the boats"],analyst:["💻","Books & screens","Laundering and dirt on officials"]});
+[["street","trucker"],["dom","captain"],["dom","trucker"],["biker","trucker"],["vets","pilot"],["prison","trucker"]].forEach(([s,r])=>{const S=RSRC.find(x=>x.id===s);if(S&&!S.roles.includes(r))S.roles.push(r);});
+RSRC.push(
+	{id:"halfway",ic:"♻️",n:"Halfway houses & rehab",nm:"usa",where:"People with a second chance and nobody else to give it",fee:[300,900],wage:1200,arrive:1,loy:[55,85],s:[[1,3],[1,3],[1,3],[1,3]],roles:["corner","bagger","runner","trucker"],buff:.1,buffs:[["Second chance: scouting −6% risk",["scout","area"],6]],
+		pros:["Cheap: $300–900 and $1,200 a month","Grateful: loyalty 55–85","Corner crews, baggers, drivers"],cons:["They can relapse and walk away","Raw skills (1–3)","Need Image 2 or Honour 3"],lock:()=>G.rep.image>=2||G.rep.honour>=3?null:"Image 2 or Honour 3"},
+	{id:"excop",ic:"👮",n:"Ex-cops",nm:"usa",where:"Fired, retired or bitter — LAPD and the Sheriff's department",fee:[15000,30000],wage:6000,arrive:2,loy:[40,70],s:[[3,4],[2,3],[3,3],[3,4]],roles:["guard","overseer","enforcer"],buff:.4,buffs:[["Knows procedure: raids −8% risk",["raid"],8],["Reads a room: meetings −8% risk",["meet"],8]],
+		pros:["Heat −15 in their old district on hire","Know the beat: −5% risk on jobs in their old district","Good guards and overseers"],cons:["Internal Affairs: federal heat +2 on hire","1 in 10 gets flagged by IA: he leaves and heat +8","Wage $6,000"],lock:()=>Object.keys(G.payroll||{}).length||G.rep.respect>=8?null:"a cop on the payroll, or Respect 8"},
+	{id:"hacker",ic:"💻",n:"Hackers & accountants",nm:"usa",where:"Forensic accountants, ex-bank IT, kids who got caught once",fee:[20000,40000],wage:10000,arrive:2,loy:[35,65],s:[[0,1],[2,4],[1,1],[2,3]],roles:["manager","analyst"],buff:0,buffs:[],
+		pros:["Each one cuts the laundering fee by 1% (max −3%)","Each one finds dirt: payroll prices −5% (max −15%)","Clean records"],cons:["Expensive: $10,000 a month","Nervous: they quit when federal heat passes 50","Useless in a fight"],lock:()=>(G.own||[]).some(o=>o.k==="front")?null:"Own a front business"},
+	{id:"smuggle",ic:"⚓",n:"Smugglers' families",nm:"lat",where:"Port families from Ensenada, Mazatlán and the Gulf",fee:[10000,25000],wage:5000,arrive:7,loy:[50,80],s:[[2,3],[3,4],[3,5],[1,3]],roles:["captain","pilot","runner"],buff:.25,buffs:[["Night water: drive-bys −6% risk",["driveby"],6]],
+		pros:["Captains and pilots by birth","Crewing your boats or planes: −1% seizure each (max −4%)","Know the coves and the dirt strips"],cons:["7 days on the way","The sea comes first: loyalty 50–80","Wage $5,000"],lock:()=>(G.own||[]).some(o=>o.k==="wh")||G.rep.respect>=5?null:"a warehouse, or Respect 5"},
+	{id:"poach",ic:"🦅",n:"Poached from rivals",nm:"lat",where:"Soldiers you buy away from a rival at a sit-down",fee:[20000,40000],wage:5000,arrive:1,loy:[45,70],s:[[3,5],[2,4],[2,4],[2,3]],roles:["enforcer","guard","corner"],buff:.4,buffs:[["Knows their routines: hits −10% risk",["kill"],10]],
+		pros:["Proven soldiers: skills 2–5","Their gang loses ⚡ in its strongest district","They bring one of their old spots (revealed)"],cons:["That gang hates it: relation −15","Fee $20–40k","Need Respect 8"],lock:()=>G.rep.respect>=8?null:"Respect 8"}
+);
+const TRAITS = {
+	hot:["🔥","Hothead","combat +1; meetings +5% risk, raids −3%",c=>{c.st[0]++;}],
+	ghost:["👻","Ghost","stealth +1; scouting −5% risk",c=>{c.st[1]++;}],
+	wheel:["🛞","Wheelman","driving +1; drive-bys −5% risk",c=>{c.st[2]++;}],
+	talker:["🗣️","Talker","loyalty −10",c=>{c.loy=Math.max(5,c.loy-10);}],
+	greedy:["💰","Greedy","wage +25%",c=>{c.wage=Math.round(c.wage*1.25);}],
+	loyal:["🐕","Loyal dog","loyalty +15",c=>{c.loy=Math.min(100,c.loy+15);}],
+	nose:["👃","Cook's nose","+5% lab output on a cooking crew",c=>{}],
+	family:["👨‍👧","Family man","never takes part in kidnaps or hits",c=>{}]
+};
+const _vp10=v9Pool;
+v9Pool=function(){const L=_vp10();L.forEach(c=>{if(c.tr)return;const r=rng(c.id+"|tr|"+G.seed),k=Object.keys(TRAITS),n=r()<.45?0:r()<.75?1:2;c.tr=[];
+	for(let i=0;i<n;i++){const t=pick(r,k.filter(x=>!c.tr.includes(x)));c.tr.push(t);TRAITS[t][3](c);}
+	if(c.src==="poach"&&!c.gang){const gs=Object.entries(FAC).filter(([k,f])=>f.kind==="gang"&&DISTRICTS.some(d=>d.pw.some(p=>p[0]===k))).map(([k])=>k);c.gang=pick(r,gs);}
+	c.st[0]=Math.min(6,c.st[0]);c.st[1]=Math.min(6,c.st[1]);c.st[2]=Math.min(6,c.st[2]);});return L;};
+function v10Tr(n){return ((G.recruits||{})[n]||{}).tr||[];}
+const _vh10=v9Hire;
+v9Hire=function(id){const before=new Set(G.crew);_vh10(id);const n=G.crew.find(x=>!before.has(x));if(!n)return;const c=v9Pool().find(x=>x.id===id),R=G.recruits[n];R.tr=c.tr||[];
+	if(R.src==="excop"){G.heat[R.home]=clamp(G.heat[R.home]-15,0,100);G.heatFed=(G.heatFed||0)+2;if(frac(G.seed,"ia",n)<.1)R.ia=Math.floor(G.t)+5+Math.floor(frac(G.seed,"iad",n)*25);}
+	if(R.src==="poach"&&c.gang){R.gang=c.gang;addRel(c.gang,-15);const ds=DISTRICTS.filter(d=>d.pw.some(p=>p[0]===c.gang)).sort((a,b)=>b.pw.find(p=>p[0]===c.gang)[1]-a.pw.find(p=>p[0]===c.gang)[1]);
+		if(ds[0]){G.dmg[ds[0].id+"|"+c.gang]=(G.dmg[ds[0].id+"|"+c.gang]||0)+1.5;revealIn(ds[0].id,c.gang);log("ops",`${FAC[c.gang].n} lost a soldier in ${ds[0].n}: their ⚡ drops there and one of their spots is on your wall.`);}}
+	renderAll();};
+function v10AddRecruit(n,src,st,roles,loy,wage){G.recruits[n]={src,st,roles,loy,wage,day:Math.floor(G.t),arrive:Math.floor(G.t),home:"sla",tr:["loyal"]};CREWSTATS[n]=st;if(!G.crew.includes(n))G.crew.push(n);G.met[n]=1;G.trust[n]=loy;}
+RSRC.push({id:"family",ic:"🏠",n:"Family (cousins who ask in)",nm:"ita",where:"Adults only — through the story",fee:[0,0],wage:2000,arrive:0,loy:[90,100],s:[[2,2],[2,2],[3,3],[3,3]],roles:["manager","runner","enforcer"],buff:0,buffs:[],pros:["Loyalty 90–100","Cheap: $2,000 a month"],cons:["If one gets hurt, the whole family trusts you less"],lock:()=>"only through the story (a cousin asks)",story:1});
+/* daily: IA flags, relapses, nervous hackers, training, family risk, loyalty events */
+function v10RecDaily(day){
+	const R=G.recruits||{};
+	Object.keys(R).filter(n=>G.crew.includes(n)).forEach(n=>{const x=R[n];
+		if(x.ia&&day>=x.ia){x.ia=0;v9Leave(n,"was flagged by Internal Affairs");G.heatSelf+=8;alert({ic:"👮",imp:1,cat:"law",title:"Internal Affairs flagged "+n,lines:["He is gone, and the questions point your way. Heat +8."]});return;}
+		if(x.src==="halfway"&&frac(G.seed,"relapse",n,day)<.002){v9Leave(n,"relapsed and walked away");alert({ic:"♻️",cat:"ops",title:n+" relapsed",lines:["Gone from the halfway house and from the crew."]});return;}
+		if(x.src==="hacker"&&(G.heatFed||0)>50){v9Leave(n,"quit: too much federal heat");alert({ic:"💻",imp:1,cat:"law",title:n+" quit",lines:["Federal heat is over 50. He wiped his laptop and left town."]});return;}
+		if(x.src==="family"){const h=G.crewState[n]&&G.crewState[n].st==="hurt";if(h&&!x.hurtSeen){x.hurtSeen=1;bump(FAMILY.map(f=>f[0]),-5);alert({ic:"🏠",imp:1,cat:"ops",title:n+" is hurt — the family knows",lines:["Nonna lit a candle. Everybody's trust in you −5."]});}if(!h)x.hurtSeen=0;}});
+	Object.entries(G.train||{}).forEach(([n,t])=>{if(day>=t.until){delete G.train[n];G.trainB[n]=G.trainB[n]||[0,0,0,0];G.trainB[n][t.k]=Math.min(2,G.trainB[n][t.k]+1);alert({ic:"🏋️",cat:"ops",title:n+" finished training",lines:[["Combat","Stealth","Driving","Talk"][t.k]+" +1."]});}});
+	if(day%10===4&&G.story&&!G.story.q.some(q=>q.id==="loyal")){const c=Object.keys(R).filter(n=>G.crew.includes(n)&&R[n].loy<75&&R[n].arrive<=day&&R[n].src!=="family");if(c.length&&frac(G.seed,"loyal",day)<.35)storyQueue("loyal",0,c[Math.floor(frac(G.seed,"lw",day)*c.length)]);}
+}
+const _dt10b=dayTick; dayTick=function(day){_dt10b(day);v10RecDaily(day);};
+const _cs10=cs; cs=function(n){const r=_cs10(n),t=(G.trainB||{})[n];if(!t)return r;const c=r.slice();for(let k=0;k<4;k++)c[k]=(c[k]||0)+t[k];return c;};
+function v10Train(n,k){const camp=(G.own||[]).find(o=>["farm","wh","hq"].includes(o.k)&&v10Ready(o));if(!camp){toast("A training camp needs a farm, a warehouse or an HQ.");return;}
+	if(crewStatus(n)!=="idle"){toast(n+" is busy.");return;}if(((G.trainB||{})[n]||[0,0,0,0])[k]>=2){toast("Already trained twice in that skill.");return;}if(clean()+G.dirty<5000){toast("$5,000 needed.");return;}
+	let x=Math.min(5000,G.dirty);G.dirty-=x;payClean(5000-x);G.train[n]={k,until:Math.floor(G.t)+30};G.crewState[n]={st:"in training at "+camp.name.split(" — ")[0].toLowerCase(),until:G.t+30};toast(n+" goes to the camp for 30 days.");renderAll();}
+/* story: a cousin asks in (adults only — the Family Firewall) and loyalty talks */
+STORY.push({id:"cousin",pri:50,cond:()=>G.rep.respect>=8&&G.t>45&&!G.crew.includes("Francesco “Frankie” Virelli"),title:"Frankie Asks",
+	text:["Frankie waits for you behind the pizzeria, cap in his hands like he is at a funeral. Twenty-eight, three jobs lost this year, a girlfriend who stopped answering.",
+		"\"I know what you do, Luis. I am not a kid. Let me earn — anything. I will not embarrass the name.\" Inside, Nonna is laughing at something Paolo said."],
+	choices:[A_("Keep him out","\"The family is the one thing I keep clean. Go home, Frankie.\"",()=>{G.rep.honour+=2;bump(["Francesco “Frankie” Virelli"],3);addPath("The Firewall Holds","Frankie stays out. He will ask again — or someone else will ask him.");}),
+		B_("A clean job","Front manager: legal pay, clean books, no product.",()=>{v10AddRecruit("Francesco “Frankie” Virelli","family",[1,2,2,3,null],["manager"],95,2000);G.rep.image+=1;}),
+		C_("Let him drive","Empty cars and errands. He thinks he is in.",()=>{v10AddRecruit("Francesco “Frankie” Virelli","family",[2,2,4,2,null],["runner","trucker"],92,2000);G.heatSelf+=1;}),
+		D_("Bring him all the way in","Blood oath, a gun and a corner. Paolo must never know.",()=>{v10AddRecruit("Francesco “Frankie” Virelli","family",[3,2,3,2,null],["enforcer","corner","runner"],98,2000);G.rep.fear+=1;bump(["Uncle Paolo Virelli"],-4);addPath("Blood in the Family","Frankie is in. If he bleeds, the whole family bleeds with him.");})]});
+STORY.push({id:"loyal",pri:45,once:false,cond:()=>false,title:n=>"A word in private — "+String(n).split(" ")[0],
+	text:n=>{const k=Math.floor(frac(G.seed,"lk",n,Math.floor(G.t/30))*3),R=(G.recruits||{})[n]||{};return [[`${n} catches you outside the safe house, out of earshot. "I have been doing the work of two men for ${money(R.wage||0)} a month. Everybody knows it."`,`${n} wants more than a corner. "Give me something that is mine. A post. People under me. Or I find someone who will."`,`${n} has a name: the man who cut his cousin last winter. "I want him. Your blessing, or I do it without."`][k],"Loyalty: "+(R.loy||0)+". Others are watching how you answer."];},
+	choices:n=>[A_("Give him the raise","+20% wage, loyalty +15.",()=>{const R=G.recruits[n];if(R){R.wage=Math.round(R.wage*1.2);R.loy=Math.min(100,R.loy+15);}}),
+		B_("Promise him a post","Loyalty +10, street cred +1. He will remember the promise.",()=>{const R=G.recruits[n];if(R)R.loy=Math.min(100,R.loy+10);G.rep.cred+=1;}),
+		C_("Talk him down","Honour +1. Works if you are respected (Respect 10+: loyalty +8, otherwise −5).",()=>{const R=G.recruits[n];G.rep.honour+=1;if(R)R.loy=clamp(R.loy+(G.rep.respect>=10?8:-5),0,100);}),
+		D_("Make an example","He is out. Fear +2; the others' loyalty −3.",()=>{v9Leave(n,"was thrown out");G.rep.fear+=2;Object.values(G.recruits||{}).forEach(R=>R.loy=Math.max(0,R.loy-3));})]});
+/* blood oath and High Command posts */
+const HC_FX = {"Underboss":"All missions −5% risk","Consigliere":"Meetings −10% risk","Flow Bishop":"Street lines +5% income","Watchfather":"Guards drive off strikes 25% more often","Il Notaio":"Laundering fee −1%","Il Vettore delle Origini":"Plantations +5% harvest","L'Alchimista":"Labs +5% output","Il Corvo d'Oro":"Seizure risk −2%","Stash Saint":"Rival strikes take 10% of the stash, not 20%","The Brick Saint":"Street lines +3% (better product)","Sanctum Keeper":"Safe-house guards 25% better"};
+function v10HC(post){const n=(G.hc||{})[post];return n&&G.crew.includes(n)&&G.crewState[n]?.st!=="dead"?n:null;}
+function v10LoyOf(n){const R=(G.recruits||{})[n];return R?R.loy:(G.trust[n]!=null?G.trust[n]:80);}
+function v10Oath(n){if(clean()+G.dirty<10000){toast("$10,000 needed for the ceremony.");return;}let x=Math.min(10000,G.dirty);G.dirty-=x;payClean(10000-x);G.made[n]=1;const R=(G.recruits||{})[n];if(R)R.loy=Math.min(100,R.loy+20);else G.trust[n]=Math.min(100,(G.trust[n]||80)+20);
+	G.rep.honour+=1;alert({ic:"🩸",cat:"ops",title:n+" took the blood oath",lines:["In the crypt under San Sepolcro, a saint's card burned in his hands. Loyalty +20. He can now hold a High Command post."]});celebrate("MADE");renderAll();}
+/* all the small effects of posts, traits, hackers, smugglers */
+const _rk10=riskOf;
+riskOf=function(act,tgt,team,leader){const R=_rk10(act,tgt,team,leader);let d=0;const add=(t,v)=>{if(v){R.lines.push([t,v]);d+=v;}};
+	if(v10HC("Underboss"))add("The Underboss plans it",-5);if(act==="meet"&&v10HC("Consigliere"))add("The Consigliere speaks first",-10);
+	let tr=0;(team||[]).forEach(n=>{const T=v10Tr(n);if(T.includes("hot"))tr+=act==="meet"?5:act==="raid"?-3:0;if(T.includes("ghost")&&["scout","area"].includes(act))tr-=5;if(T.includes("wheel")&&act==="driveby")tr-=5;const R=(G.recruits||{})[n];if(R&&R.src==="excop"&&R.home===tgt.dist)tr-=5;});
+	add("Crew traits",tr);R.risk=clamp(R.risk+d,1,99);return R;};
+const _ld10=linesDaily;
+linesDaily=function(){_ld10();const f=(v10HC("Flow Bishop")?.05:0)+(v10HC("The Brick Saint")?.03:0);
+	(G.lines||[]).forEach(l=>{const car=(G.fleet||[]).some(x=>{const g=v10Own(x.g);return VBY[x.v]&&VBY[x.v].c==="car"&&g&&g!=="house"&&g.dist===l.dist;}),k=f+(car?.05:0);if(!k)return;const I=lineInfo(l.prod,l.pur,l.tier),v=Math.round(I.net*(1-rentaRate(l.dist))*(G.heat[l.dist]>70?.7:1)/30*k);G.dirty+=v;l.earned+=v;G.mstat.lines=(G.mstat.lines||0)+v;});};
+function v10FeeCut(o){const hk=Math.min(3,Object.values(G.recruits||{}).filter((R,i)=>R.src==="hacker").length);return (v10HC("Il Notaio")?.01:0)+hk*.01;}
+const _la10=launder;
+launder=function(id,amt){const before=((G.laund||{})[id])||0;_la10(id,amt);const o=(G.own||[]).find(x=>x.id===id),d=(((G.laund||{})[id])||0)-before,c=o?v10FeeCut(o):0;if(d>0&&c){G.bank+=Math.round(d*c);renderTop();}};
+const _bp10=bprice; bprice=function(b){const hk=Math.min(3,Object.keys(G.recruits||{}).filter(n=>G.crew.includes(n)&&G.recruits[n].src==="hacker").length);return Math.round(_bp10(b)*(1-hk*.05)/100)*100;};
+const _sz10=seizePct; seizePct=function(){const sm=Math.min(4,(G.fleet||[]).reduce((s,f)=>s+f.crew.filter(n=>((G.recruits||{})[n]||{}).src==="smuggle").length,0));return Math.min(85,_sz10()+(v10HC("Il Corvo d'Oro")?2:0)+sm);};
+const _sb10=strikeBack;
+strikeBack=function(t,day){const keep={...(G.stash||{})};_sb10(t,day);if(v10HC("Stash Saint"))Object.keys(keep).forEach(k=>{if(G.stash[k]<keep[k])G.stash[k]=Math.round((keep[k]*.9)*10)/10;});};
+const _vf10=v9Fill; v9Fill=function(o){let f=_vf10(o);if(o&&o.k==="safe"&&v10HC("Sanctum Keeper"))f=Math.min(1.25,f*1.25);return f;};
+const _mp10b=monthlyProduction;
+monthlyProduction=function(){_mp10b();(G.own||[]).filter(v10Ready).forEach(o=>{const st=sourceOf(o);
+	if(o.k==="farm"&&v10HC("Il Vettore delle Origini")){const S=SPECS.find(x=>x.id===o.spec);st.qp=(st.qp||0)+Math.round(S.yld*.05*10)/10;}
+	if(o.k==="lab"){const noses=v9Staff(o.id).filter(n=>v9RoleOf(o.id,n)==="cook"&&v10Tr(n).includes("nose")).length,k=(v10HC("L'Alchimista")?.05:0)+noses*.05;const h=(G.hist[o.id]||[]).filter(x=>/Cooked ([\d.]+)/.test(x.t)).slice(-1)[0];
+		if(k&&h){const m=/Cooked ([\d.]+)/.exec(h.t),mk=o.make||"meth";st[mk]=(st[mk]||0)+Math.round(+m[1]*k*10)/10;}}});};
+const _g10=v9GridCrew; v9GridCrew=function(){_g10();const act=typeof PLAN!=="undefined"&&PLAN?PLAN.act:null;if(!act||!["kidnap","kill"].includes(act))return;
+	$$("#modal label.crw input[data-n]").forEach(i=>{if(v10Tr(i.dataset.n).includes("family")){i.disabled=true;i.closest("label").classList.add("off");i.closest("label").title="Family man: never on kidnaps or hits.";}});};
+const _wsb10=strikeBack; /* Watchfather: a second chance for the guards */
+strikeBack=function(t,day){const o=(G.own||[]).find(x=>x.id===t.own),g=o?v9Staff(o.id).filter(n=>v9RoleOf(o.id,n)==="guard").length:0;
+	if(g&&v10HC("Watchfather")&&frac(G.seed,"wf",t.id)<.25){G.rep.fear+=1;alert({ic:"🛡️",imp:1,cat:"ops",title:"The Watchfather's guards held "+o.name.split(" — ")[0],lines:[FAC[t.f].n+" were seen coming. Nobody got in."]});return;}_wsb10(t,day);};
+
+/* =====================================================================
+   OPERATIONS — Buildings (split), Farms, Labs, Warehouses (build + link), Stash cards. Security folds into Buildings.
+   ===================================================================== */
+SUBS.ops=["Buildings","Farms","Labs","Warehouses","Street Lines","Production","Stash & Inventory","Expansion"];
+const KIND10 = {farm:["🌾","Plantations","Queen's Night farms abroad. Each needs land rights on its continent; the first harvest comes after the 7-month cycle from the files."],lab:["⚗️","Labs","Cook meth, crack, fentanyl — or Gold Rocks and Liquid Gold once you know Queen's Night."],wh:["🏦","Warehouses","Storage, garages for trucks (and boats on the coast) and the hub between labs and trap houses."]};
+function v10Net(o){const S=SPECS.find(x=>x.id===o.spec),d=findPlace(o.dist);if(!S||!d)return 0;const m=specMonthly(S,d);return v10Ready(o)?m.rev-m.cost:0;}
+function v10Status(o){return v10Ready(o)?`<span class="pill ok">✅ working</span>`:`<span class="pill lock">🏗️ ${Math.ceil(o.ready-G.t)} d</span>`;}
+function v10Out(o){const S=SPECS.find(x=>x.id===o.spec),z=Math.max(0,"SML".indexOf(S.s||"S"));if(o.k==="farm")return S.yld+" kg resin / month";if(o.k==="lab"){const mk=o.make||"meth";return LABOUT[mk][z]+(mk==="lg"?" L ":" kg ")+PRODUCTS.find(p=>p.id===mk).n.toLowerCase()+" / month";}if(o.k==="wh")return num([500,2000,10000][z])+" kg storage";return "";}
+function v10Places(k){const la=DISTRICTS.map(d=>[d.id,"🌴 "+d.n]);const ab=REGIONS.filter(r=>contState(r.cont).open&&r.cont!=="an").map(r=>[r.id,"🌍 "+r.n+" ("+r.country+")"]);return k==="farm"?ab:la.concat(ab);}
+function v10KindPage(k){
+	const K=KIND10[k], L=(G.own||[]).filter(o=>o.k===k), ready=L.filter(v10Ready);
+	G.ui.bp=G.ui.bp||{}; const P=v10Places(k), place=G.ui.bp[k]&&P.some(p=>p[0]===G.ui.bp[k])?G.ui.bp[k]:(P[0]||[null])[0];
+	let h=head10("ops","Operations",K[2]);
+	h+=sum10([card10(K[0],"Owned",L.length),card10("🏗️","Under construction",L.length-ready.length),card10("📦","Output / capacity",k==="farm"?num(ready.reduce((s,o)=>s+SPECS.find(x=>x.id===o.spec).yld,0))+" kg/mo":k==="lab"?num(ready.reduce((s,o)=>s+LABOUT[o.make||"meth"]["SML".indexOf(SPECS.find(x=>x.id===o.spec).s)],0))+" kg/mo":num(ready.reduce((s,o)=>s+[500,2000,10000]["SML".indexOf(SPECS.find(x=>x.id===o.spec).s)],0))+" kg"),card10("🅿️","Garage space",["car","truck","boat","plane"].map(c=>{const n=ready.reduce((s,o)=>s+v10Cap(o)[c],0);return n?VCLS[c][0]+n:"";}).filter(Boolean).join(" ")||"—")]);
+	h+=`<h3>Your ${K[1].toLowerCase()}</h3>`+(L.length?`<div class="v10grid">${L.map(o=>{const T=v10LinkTargets(o),to=o.to,tgt=to?(to==="stash"?"stash":v10Own(to)):null,trip=tgt?v10Trip(o,tgt,v10Mode(o,tgt)):null,cap=v10Cap(o),st=v9Staff(o.id).length,C=CREWT[o.k];
+		return `<div class="card v10b"><div class="v9bh"><b>${o.ic} ${esc(o.name)}</b>${v10Status(o)}</div><p class="small muted">${esc((findPlace(o.dist)||{}).n||"")} · ${v10Out(o)}</p>
+		${o.k==="lab"?`<p class="small">Cooks: <select data-mk="${o.id}">${["meth","crack","fent"].concat(G.flags_qn?["gr","lg"]:[]).map(m=>`<option value="${m}" ${(o.make||"meth")===m?"selected":""}>${esc(PRODUCTS.find(p=>p.id===m).n)}</option>`).join("")}</select></p>`:""}
+		${T.length?`<p class="small">Sends to: <select data-link="${o.id}"><option value="">— nothing linked (pooled) —</option>${T.map(x=>`<option value="${x.id}" ${to===x.id?"selected":""}>${esc((x.name||"").split(" — ")[0])}${x.dist?" · "+esc((findPlace(x.dist)||{}).n||""):""}</option>`).join("")}</select>${trip?` <span class="pill">${{car:"🚗",truck:"🚚",plane:"🛩️",boat:"🚤"}[v10Mode(o,tgt)]} ${num(trip.km)} km · ${v10Dur(trip)}</span>`:""}</p>`:""}
+		<p class="small">🅿️ ${["car","truck","boat","plane"].filter(c=>cap[c]).map(c=>`${VCLS[c][0]} ${v10Used(o.id,c)}/${cap[c]}`).join(" · ")||"no garage"} · 👥 crew ${st}/${Object.values(C.slots).reduce((a,b)=>a+b,0)}</p>
+		<p><button class="btn ghost" data-oid="${o.id}">📂 File</button>${GEO.dist[o.dist]?` <button class="btn ghost" data-dmap="${o.dist}">📍 Map</button>`:""} <button class="btn ghost" data-go="crew|Crews">👥 Crew</button></p></div>`;}).join("")}</div>`:lockbox("None yet — build one below."));
+	h+=`<h3 style="margin-top:14px">Build a new one</h3><div class="v9filt"><span class="muted small">WHERE</span><select id="bpPlace">${P.map(([id,n])=>`<option value="${id}" ${id===place?"selected":""}>${esc(n)}</option>`).join("")}</select>${place?` <span class="muted small">${GEO.dist[place]?"Los Angeles district":"abroad — La Cattedrale only"}</span>`:""}</div>`;
+	const d=place?findPlace(place):null;
+	h+=d?`<div class="v10grid">${SPECS.filter(S=>S.k===k).map(S=>{const [ok,why]=specFits(S,d),cost=specCost(S,d),m=cost!=null?specMonthly(S,d):{rev:0,cost:0},fr=freeSlots(d,S.k),can=ok&&cost!=null&&fr>0&&clean()+G.dirty>=cost;
+		return `<div class="card v10b ${ok?"":"lk"}"><div class="v9bh"><b>${S.ic} ${esc(S.n)}</b><span class="pill">${S.s||""}</span></div>
+		<p class="small">${cost!=null?money(cost):"—"} · ${m.rev?"+"+money(m.rev)+" / ":""}${money(-m.cost)} a month · 🏗️ ${S.k==="farm"?"first harvest in "+v10Days(S)+" days":v10Days(S)+" days to build"}</p>
+		<p class="small">${ok?`<span class="ok">✔ ${esc(why)}</span>`:`<span class="bad">✘ ${esc(why)}</span>`} · free slots ${fr}</p>
+		<button class="buy ${can?"g":"r"}" data-bb="${S.id}|${place}">BUY ${cost!=null?money(cost):""}</button></div>`;}).join("")}</div>`:lockbox("No place open for this yet.");
+	return h;
+}
+function v10BuildingsPage(){
+	const own=G.own||[], ready=own.filter(v10Ready), net=own.reduce((s,o)=>s+v10Net(o),0);
+	let h=head10("ops","Operations","Everything Bone 17 and La Cattedrale own. Click a name for its file, 📍 for the map.");
+	h+=sum10([card10("🏛️","Buildings",own.length),card10("🏗️","Under construction",own.length-ready.length),card10("⚡","Power",empirePower().toFixed(1)+"⚡"),card10("💵","Net a month",money(net),net>=0?"ok":"bad"),card10("🛡️","Security tiers "+ii(SECURITY.map(s=>s.n+": "+money(s.staff)+" staff + "+money(s.oh)+" overhead").join(" · ")),"4 levels")]);
+	const tbl=g=>{const L=own.filter(o=>o.grp===g).sort((a,b)=>v10Net(b)-v10Net(a));return L.length?T(["Building","District","Net / mo","👥 Crew","Status",""],L.map(o=>{const C=CREWT[o.k],n=v10Net(o);return [`<a class="lnk" data-oid="${o.id}">${o.ic} ${esc(o.name)}</a>`,esc((findPlace(o.dist)||{}).n||""),`<b class="${n>=0?"ok":"bad"}">${money(n)}</b>`,C?v9Staff(o.id).length+"/"+Object.values(C.slots).reduce((a,b)=>a+b,0):"—",v10Status(o),GEO.dist[o.dist]?`<a class="lnk" data-dmap="${o.dist}">📍</a>`:""];})):lockbox("Nothing yet.");};
+	h+=`<div class="v10two"><div><h3>🦴 Bone 17</h3>${tbl("b17")}</div><div><h3>⛪ La Cattedrale</h3>${tbl("catt")}</div></div>`;
+	h+=`<div class="card" style="margin-top:10px"><h3>🍕 Family businesses ${ii("The two Virelli pizzerias and the Florence house belong to the family. They are not yours to run.")}</h3><p class="small">${HOME_SPOTS.map(H=>esc(H.n)).join(" · ")}</p></div>`;
+	return h;
+}
+function v10StashPage(){
+	const st=Object.keys(G.stash||{}).filter(k=>G.stash[k]>0);
+	let h=head10("ops","Operations","What you hold. Sell to a fence (50%) or a wholesale buyer (80%, Respect 8). Prices fall as you flood the LA market this month.");
+	h+=sum10([card10("📦","LA stash",num(st.reduce((s,k)=>s+G.stash[k],0),1)+" kg"),card10("💰","Fence value",money(st.reduce((s,k)=>s+salePrice(k,"fence")*G.stash[k],0))),card10("🤝","Wholesale value",money(st.reduce((s,k)=>s+salePrice(k,"whole")*G.stash[k],0)))]);
+	h+=st.length?`<div class="v10grid">${st.map(k=>{const P=PRODUCTS.find(p=>p.id===k),kg=G.stash[k],f=salePrice(k,"fence"),w=salePrice(k,"whole"),wok=G.rep.respect>=8;
+		return `<div class="card v10b"><div class="v9bh"><b><i class="sw" style="background:${PCOL[k]}"></i> ${esc(P.n)}</b><b>${num(kg,1)} ${k==="lg"?"L":"kg"}</b></div>
+		<p class="small">Fence ${money(f)}/kg · Wholesale ${money(w)}/kg · LA takes ${num(v10Demand("Los Angeles",k))} kg a month ${ii("From the CALIFORNIA file. Selling more than this in a month pushes the price down (minimum 30%).")}</p>
+		<p><button class="buy g" data-sell="${k}|${Math.min(10,kg)}|fence">FENCE ${num(Math.min(10,kg),1)} kg</button> <button class="buy g" data-sell="${k}|${kg}|fence">FENCE ALL ${money(f*kg)}</button> <button class="buy ${wok?"g":"r"}" data-sell="${k}|${kg}|whole" ${wok?"":`title="Respect 8 needed"`}>WHOLESALE ALL ${money(w*kg)}</button></p></div>`;}).join("")}</div>`:lockbox("The LA stash is empty.");
+	const ab=Object.entries(G.stock||{}).filter(([c,s])=>Object.values(s).some(v=>v>0));
+	h+=`<h3 style="margin-top:14px">🌍 Stock abroad</h3>`+(ab.length?`<div class="v10grid">${ab.map(([c,s])=>`<div class="card v10b"><b>${esc(GEO_WU.world.continents.find(x=>x.id===c).name)}</b><p class="small">${Object.entries(s).filter(([k,v])=>v>0).map(([k,v])=>`<i class="sw" style="background:${PCOL[k]}"></i>${num(v,1)} ${esc(PRODUCTS.find(p=>p.id===k).n)}`).join(" · ")}</p><button class="btn gold" data-shiphome="${c}">🚢 Ship home</button></div>`).join("")}</div>`:lockbox("Nothing stored abroad. Farms and labs abroad fill this."));
+	return h;
+}
+const _ops10=PAGES.ops;
+PAGES.ops=function(s){if(s==="Buildings")return v10BuildingsPage();if(s==="Farms")return v10KindPage("farm");if(s==="Labs")return v10KindPage("lab");if(s==="Warehouses")return v10KindPage("wh");if(s==="Stash & Inventory")return v10StashPage();return _ops10(s);};
+const _opsB10=PAGE_BIND.ops;
+PAGE_BIND.ops=function(s){if(_opsB10)_opsB10(s);v10Common("ops");
+	const bp=$("#bpPlace");if(bp)bp.onchange=()=>{G.ui.bp[{Farms:"farm",Labs:"lab",Warehouses:"wh"}[s]]=bp.value;renderPage("ops");};
+	$$("[data-bb]").forEach(b=>b.onclick=()=>{const [sp,pl]=b.dataset.bb.split("|");if(b.classList.contains("r")){const S=SPECS.find(x=>x.id===sp),d=findPlace(pl),[ok,why]=specFits(S,d);toast(!ok?"It does not fit here: "+why:!freeSlots(d,S.k)?"No free slot left here.":"Not enough money.");return;}buyBuilding(sp,pl);});
+	$$("[data-link]").forEach(x=>x.onchange=()=>v10Link(x.dataset.link,x.value));
+	$$("[data-mk]").forEach(x=>x.onchange=()=>setLabProduct(x.dataset.mk,x.value));
+	$$("[data-sell]").forEach(b=>b.onclick=()=>{const [k,kg,ch]=b.dataset.sell.split("|");if(b.classList.contains("r")){toast("Wholesale buyers deal with you from Respect 8.");return;}sellProduct(k,+kg,ch);});
+	$$("[data-shiphome]").forEach(b=>b.onclick=()=>{v10SyncDel();openShipHome(b.dataset.shiphome);});};
+/* shared bindings for links to files, the map and other tabs */
+function v10Common(tab){const v=$("#v-"+tab);if(!v)return;v.querySelectorAll("[data-oid]").forEach(n=>{if(!n.onclick)n.onclick=()=>openLocation(n.dataset.oid);});v.querySelectorAll("[data-dmap]").forEach(a=>{if(!a.onclick)a.onclick=e=>{e.stopPropagation();showOnMap(a.dataset.dmap);};});
+	v.querySelectorAll("[data-go]").forEach(b=>{if(!b.onclick)b.onclick=()=>{const [t,u]=b.dataset.go.split("|");G.ui.sub[t]=u;showTab(t);};});}
+
+/* =====================================================================
+   LOGISTICS — the Fleet shop, routes with travel times, clickable distribution lines
+   ===================================================================== */
+function v10FleetPage(){
+	const F=G.ui.fl||(G.ui.fl={c:"car"}), fleet=G.fleet||[], mo=fleet.filter(f=>f.v!=="civic").reduce((s,f)=>s+v10FleetMonthly(f),0);
+	let h=head10("logistics","Logistics","Buy the cars, trucks, boats and planes your crews and your product move in. Each one needs its own people (drivers, truckers, captains, pilots): hired with the vehicle and paid monthly, or your own crew in the seats. Garage space comes from your buildings.");
+	h+=sum10([card10("🚘","Vehicles",fleet.length),card10("💵","Upkeep + hired crew / month",money(mo),"bad"),...["car","truck","boat","plane"].map(c=>{const s=v10Space(c);return card10(VCLS[c][0],VCLS[c][1]+" — garage",s.used+" / "+s.cap+(s.cap?"":" "+ii("Needs "+GARAGE_TXT[c])));})]);
+	h+=`<div class="v9filt"><span class="muted small">MARKET</span>${Object.entries(VCLS).map(([c,v])=>`<button class="btn ${F.c===c?"gold":"ghost"}" data-flc="${c}">${v[0]} ${v[1]} <span class="muted small">${V10V.filter(x=>x.c===c&&!x.hidden).length}</span></button>`).join("")}</div>`;
+	const sp=v10Space(F.c);
+	h+=T(["Vehicle","Price","Crew","Per month","Cargo","Hidden comp.","Heat","Speed","Range",""],V10V.filter(v=>v.c===F.c&&!v.hidden).sort((a,b)=>a.price-b.price).map(v=>{const can=sp.free.length&&clean()+G.dirty>=v.price;
+		return [`${v.ic} <b>${esc(v.n)}</b>`,money(v.price),`${v.crew} ${ROLES[VCLS[v.c][2]][0]}`,money(v.mo),num(v.cap)+" kg",v.hc?num(v.hc)+" kg":"—",stars10(v.stars),v.spd+" km/h",num(v.rng)+" km",`<button class="buy ${can?"g":"r"}" data-vbuy="${v.id}" title="${!sp.free.length?"No free garage: needs "+GARAGE_TXT[v.c]:can?"":"Not enough money"}">BUY</button>`];}));
+	h+=`<h3 style="margin-top:14px">Your fleet</h3>`+(fleet.length?T(["Vehicle","Garage","Crew in the seats","Per month","Cargo","Heat",""],fleet.map(f=>{const V=VBY[f.v],role=VCLS[V.c][2],idle=G.crew.filter(n=>n!=="Luis Virelli"&&crewStatus(n)==="idle"&&v10SeatFits(n,V.c));
+		return [`${V.ic} ${esc(V.n)}`,esc(v10GName(f.g)),`${f.crew.map(n=>`<span class="pill ok">${esc(n)} <a data-unseat="${f.id}|${esc(n)}">✕</a></span>`).join("")}${V.crew-f.crew.length>0?`<span class="pill">${V.crew-f.crew.length} hired ${ROLES[role][1].toLowerCase()}${V.crew-f.crew.length>1?"s":""}</span> <select data-seat="${f.id}"><option value="">＋ own ${ROLES[role][1].toLowerCase()}…</option>${idle.map(n=>`<option>${esc(n)}</option>`).join("")}</select>`:""}`,money(f.v==="civic"?0:v10FleetMonthly(f)),num(V.cap+V.hc)+" kg",stars10(V.stars),f.v==="civic"?"":`<button class="btn ghost" data-vsell="${f.id}">Sell (${money(V.price*.5)})</button>`];})):lockbox("No vehicles yet."));
+	return h;
+}
+v9Routes=function(){
+	const {N,E}=v9Flow(), nd=id=>N.find(n=>n.id===id)||{}, pl=n=>n.o?n.o:n.st==="stash"?"stash":n.st==="abroad"?n.id.slice(3):n.st==="corner"?v10XY2LL(n.l.cx,n.l.cy):null;
+	return E.length?T(["From","To","Product","Distance","Travel","How","Status"],E.map((e,i)=>{const a=nd(e.a),b=nd(e.b),A=pl(a),B=pl(b),m=A&&B?v10Mode(A,B):null,t=m?v10Trip(A,B,m):null;
+		return [esc(a.t||e.a),esc(b.t||e.b),`<i class="sw" style="background:${PCOL[e.p]}"></i> ${esc(PRODUCTS.find(p=>p.id===e.p).n)}`,t?num(t.km)+" km":"—",t?v10Dur(t):"—",m?{car:"🚗 car",truck:"🚚 truck",plane:"🛩️ plane or 🚤 boat"}[m]:"🚢 at sea",e.dash?`<span class="pill">needs shipping</span>`:`<span class="pill ok">running</span>`];})):lockbox("No routes yet.");
+};
+const _vfl10=v9Flow;
+v9Flow=function(){const R=_vfl10();R.N.forEach(n=>{if(n.o&&!v10Ready(n.o))n.amt="🏗️ ready "+fmtDate(n.o.ready,1)+" · "+n.amt;});
+	(G.own||[]).filter(o=>o.to).forEach(o=>{const a=R.N.find(n=>n.id===o.id),b=R.N.find(n=>n.id===o.to);if(!a||!b)return;R.E=R.E.filter(e=>e.a!==o.id||o.k==="wh");
+		const abroad=!GEO.dist[o.dist]&&(o.to==="stash"||(v10Own(o.to)&&GEO.dist[v10Own(o.to).dist]));R.E.push({a:o.id,b:o.to,p:a.p[0],dash:abroad&&!DELIVERY.some(d=>d.own)});});return R;};
+v9DrawEdges=function(VE){
+	const box=$("#v9flow"),svg=$("#v9edges");if(!box||!svg)return;const W=box.scrollWidth,H=box.scrollHeight;svg.setAttribute("width",W);svg.setAttribute("height",H);svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+	const pos=id=>{const n=box.querySelector(`[data-nid="${CSS.escape(id)}"]`);if(!n)return null;let x=n.offsetLeft,y=n.offsetTop,q=n.offsetParent;while(q&&q!==box){x+=q.offsetLeft;y+=q.offsetTop;q=q.offsetParent;}return [x,y,n.offsetWidth,n.offsetHeight];};
+	let s="";VE.forEach((e,i)=>{const a=pos(e.a),b=pos(e.b);if(!a||!b)return;const x1=a[0]+a[2],y1=a[1]+a[3]/2,x2=b[0],y2=b[1]+b[3]/2,mx=(x1+x2)/2,d=`M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`,c=PCOL[e.p]||"#e6c46c";
+		s+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="2" opacity="${e.dash?.35:.55}" ${e.dash?'stroke-dasharray="5 5"':""}/><path class="hit" data-ei="${i}" d="${d}" fill="none" stroke="transparent" stroke-width="12"><title>Click for the route</title></path>`;
+		if(!e.dash&&!V9_REDUCED)s+=`<circle r="3.2" fill="${c}" pointer-events="none"><animateMotion dur="${(2.6+(i%4)*.4).toFixed(1)}s" repeatCount="indefinite" path="${d}"/></circle>`;});
+	svg.innerHTML=s;svg.querySelectorAll(".hit").forEach(p=>p.onclick=()=>v10RoutePop(VE[+p.dataset.ei]));
+};
+function v10RoutePop(e){
+	const {N}=v9Flow(),a=N.find(n=>n.id===e.a)||{},b=N.find(n=>n.id===e.b)||{},pl=n=>n.o?n.o:n.st==="stash"?"stash":n.st==="abroad"?n.id.slice(3):n.st==="corner"?v10XY2LL(n.l.cx,n.l.cy):null,A=pl(a),B=pl(b),P=PRODUCTS.find(p=>p.id===e.p);
+	const veh=(G.fleet||[]).filter(f=>a.o&&f.g===a.o.id), rows=A&&B?["car","truck","boat","plane"].map(c=>{const t=v10Trip(A,B,c),L=veh.filter(f=>VBY[f.v].c===c),cap=L.reduce((s,f)=>s+VBY[f.v].cap+VBY[f.v].hc,0),trips=Math.max(1,Math.floor(30/Math.max(.05,2*t.days)));return [VCLS[c][0]+" "+VCLS[c][1],num(t.km)+" km",v10Dur(t),L.length?`${L.length} here · ${num(cap)} kg a trip`:"—",L.length?num(cap*trips)+" kg / month":"—"];}):[];
+	const m=$("#modal");m.classList.add("on");
+	m.innerHTML=`<div class="pop alpop" style="width:min(760px,100%)"><div class="head"><span class="ic">🛣️</span><div><h3>${esc(a.t||"")} → ${esc(b.t||"")}</h3><span class="small" style="font-family:var(--type);color:#6b5a44">${esc(P.n)}${e.dash?" · needs shipping":""}</span></div></div>
+	<div class="lines">${rows.length?`<table><tr><td><b>How</b></td><td><b>Distance</b></td><td><b>Travel</b></td><td><b>Your vehicles at the start</b></td><td><b>Capacity</b></td></tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table><p class="small">Travel time = distance ÷ speed + loading. Capacity a month = cargo per trip × round trips in 30 days. Buy vehicles in Logistics › Fleet; they park at a building with garage space.</p>`:"<p>Ships at sea — see In transit.</p>"}</div>
+	<div class="foot"><span></span><button class="btn" id="alClose">Close</button></div></div>`;$("#alClose").onclick=()=>m.classList.remove("on");
+}
+const _log10=PAGES.logistics;
+PAGES.logistics=function(s){if(s==="Fleet")return v10FleetPage();return _log10(s);};
+const _logB10=PAGE_BIND.logistics;
+PAGE_BIND.logistics=function(s){if(_logB10)_logB10(s);v10Common("logistics");
+	$$("[data-flc]").forEach(b=>b.onclick=()=>{G.ui.fl.c=b.dataset.flc;renderPage("logistics");});
+	$$("[data-vbuy]").forEach(b=>b.onclick=()=>{if(b.classList.contains("r")){toast(b.title||"Cannot buy.");return;}v10Buy(b.dataset.vbuy);});
+	$$("[data-vsell]").forEach(b=>b.onclick=()=>v10Sell(b.dataset.vsell));
+	$$("[data-seat]").forEach(x=>x.onchange=()=>v10Seat(x.dataset.seat,x.value));
+	$$("[data-unseat]").forEach(a=>a.onclick=()=>{const i=a.dataset.unseat.indexOf("|");v10Unseat(a.dataset.unseat.slice(0,i),a.dataset.unseat.slice(i+1));});};
+
+/* =====================================================================
+   MISSIONS — "Now" (jobs, offers, threats), report cards with chips
+   ===================================================================== */
+SUBS.missions=["Now","Intel","Reports","Prisoners"];
+const _mis10=PAGES.missions, strip10=h=>h.replace(/^[\s\S]*?<div class="sub">[\s\S]*?<\/div>/,"");
+PAGES.missions=function(s){
+	if(s==="Now"){const thr=(G.threats||[]).filter(t=>!t.done);
+		let h=head10("missions","Missions","What is happening right now: teams on the way, offers that expire, rivals that plan a strike.");
+		h+=sum10([card10("🎯","Teams out",G.missions.length),card10("⏳","Offers",(G.opps||[]).filter(o=>o.exp>G.t).length),card10("⚠️","Rival strikes planned",thr.length,thr.length?"bad":"")]);
+		if(thr.length)h+=`<h3>⚠️ Strikes coming</h3><div class="v10grid">${thr.map(t=>{const o=(G.own||[]).find(x=>x.id===t.own);return `<div class="card v10b"><b>${esc(FAC[t.f].em+" "+FAC[t.f].n)}</b><p class="small">Planning to hit ${esc(o?o.name:"your spot")} in about <b class="bad">${Math.max(0,Math.ceil(t.strike-G.t))} days</b>. Hit them first in ${esc(DISTRICTS.find(d=>d.id===t.dist).n)} to stop it.</p><a class="lnk" data-dmap="${t.dist}">📍 Show</a></div>`;}).join("")}</div>`;
+		h+=`<h3>🎯 Teams on the way</h3>`+strip10(_mis10("Active"));
+		h+=`<h3 style="margin-top:12px">⏳ Offers</h3>`+strip10(_mis10("Offers")).replace(/<h3>🟦 Story paths[\s\S]*$/,"");
+		return h;}
+	if(s==="Reports"){const F=G.ui.rp||(G.ui.rp="all"), L=G.reports.slice().reverse().filter(r=>F==="all"||(F==="ok"?r.ok:!r.ok));
+		return head10("missions","Missions","Every job's report, newest first.")+`<div class="v9filt">${[["all","All",G.reports.length],["ok","✅ Worked",G.reports.filter(r=>r.ok).length],["bad","❌ Went wrong",G.reports.filter(r=>!r.ok).length]].map(([k,l,n])=>`<button class="btn ${F===k?"gold":"ghost"}" data-rp="${k}">${l} <span class="muted small">${n}</span></button>`).join("")}</div>`+
+		(L.length?`<div class="v10grid">${L.map(r=>`<div class="card v10b rep ${r.ok?"good":"badr"}"><b>${esc(r.title)}</b><span class="muted small">${fmtDate(r.d,1)}</span><p class="small">${esc(r.lines[r.lines.length>2?2:r.lines.length-1]||"")}</p>${r.lines.length>1?ii(r.lines.join(" ")):""}</div>`).join("")}</div>`:lockbox("No reports yet."));}
+	return _mis10(s);
+};
+const _misB10=PAGE_BIND.missions;PAGE_BIND.missions=function(s){if(_misB10)_misB10(s);v10Common("missions");$$("[data-rp]").forEach(b=>b.onclick=()=>{G.ui.rp=b.dataset.rp;renderPage("missions");});};
+
+/* =====================================================================
+   FAMILY & CREW — Luis card, Organigram with blood oath and posts, Fill buttons, training camp, compare, traits on candidates
+   ===================================================================== */
+const _crew10=PAGES.crew;
+PAGES.crew=function(s){
+	if(s==="Luis"){const L=(typeof LORE!=="undefined"&&LORE.luis)||{};
+		return head10("crew","Family & Crew","Luis Virelli — Gino il Seduto.")+`<div class="v10luis card"><div class="crest10"><svg viewBox="0 0 64 64">${crestSVG()}</svg></div><div><h3>Luis Virelli <span class="muted small">22 · South Los Angeles · ${esc(empireTitle?empireTitle():"")}</span></h3>
+		<div class="v10rep">${[["fear","Fear"],["respect","Respect"],["honour","Honour"],["cred","Street cred"],["image","Image"]].map(([k,n])=>`<div><span class="small muted">${n}</span><div class="bar g"><i style="width:${clamp(G.rep[k],0,100)}%"></i></div><b>${G.rep[k]}</b></div>`).join("")}</div>
+		<p class="small">💵 ${money(clean())} clean · ${money(G.dirty)} dirty · 🏛️ ${(G.own||[]).length} buildings · 👥 ${G.crew.length} in the crew · 🔥 ${Math.round(G.heatSelf)} heat · 🦅 ${Math.round(G.heatFed||0)} federal</p></div></div>
+		<div class="v10grid">${[["📜 Backstory","backstory"],["🧊 Look","appearance"],["🔮 Personality","personality"]].filter(([t,k])=>L[k]).map(([t,k])=>`<details class="card"><summary><b>${t}</b> <span class="muted small">— ${esc(L[k].slice(0,110))}… read more</span></summary><p class="small">${esc(L[k])}</p></details>`).join("")}</div>`;}
+	if(s==="Organigram"){const made=G.crew.filter(n=>G.made[n]),elig=G.crew.filter(n=>n!=="Luis Virelli"&&!G.made[n]&&v10LoyOf(n)>=70&&(!(G.recruits||{})[n]||G.t-G.recruits[n].day>=30));
+		let h=head10("crew","Family & Crew","La Cattedrale's High Command. Only made men — sworn by blood oath in the crypt — can hold a post. Every post does something.");
+		h+=`<div class="v10grid">${HIGH_COMMAND.map(([t,f,n])=>{const cur=t.startsWith("Gino")?"Luis Virelli":v10HC(t);
+			return `<div class="card v10b"><div class="v9bh"><b>${esc(t)}</b>${cur?`<span class="pill ok">${esc(cur)}</span>`:`<span class="pill lock">Vacant</span>`}</div><p class="small muted">${esc(f)}</p>${HC_FX[t]?`<p class="small ok">${esc(HC_FX[t])}</p>`:""}
+			${t.startsWith("Gino")?"":`<select data-hc="${esc(t)}"><option value="">— ${made.length?"choose a made man":"no made men yet"} —</option>${made.map(m=>`<option ${cur===m?"selected":""}>${esc(m)}</option>`).join("")}</select>`}</div>`;}).join("")}</div>`;
+		h+=`<h3 style="margin-top:14px">🩸 The blood oath ${ii("Loyalty 70+ and 30 days in the crew. $10,000 for the ceremony. Loyalty +20, Honour +1, and he can hold a post.")}</h3>`+(elig.length?`<div class="v10grid">${elig.map(n=>`<div class="card v10b"><b>${esc(n)}</b><span class="small">Loyalty ${v10LoyOf(n)}</span><button class="buy g" data-oath="${esc(n)}">TAKE THE OATH $10,000</button></div>`).join("")}</div>`:lockbox("Nobody is ready yet: loyalty 70+ and 30 days in the crew."));
+		const orig=_crew10("Organigram"),i=orig.indexOf("<h3 style=\"margin-top:18px\">🦴");return h+(i>0?orig.slice(i):"");}
+	if(s==="Crews"){let h=_crew10("Crews");const camp=(G.own||[]).find(o=>["farm","wh","hq"].includes(o.k)&&v10Ready(o)),idle=G.crew.filter(n=>n!=="Luis Virelli"&&crewStatus(n)==="idle");
+		h+=`<h3 style="margin-top:14px">🏋️ Training camp ${ii("30 days at a farm, warehouse or HQ for $5,000: +1 to one skill (at most +2 per skill per person).")}</h3>`+(camp?`<div class="v9filt"><select id="trN">${idle.map(n=>`<option>${esc(n)}</option>`).join("")}</select><select id="trK">${["⚔️ Combat","🥷 Stealth","🚗 Driving","🗣️ Talk"].map((x,i)=>`<option value="${i}">${x}</option>`).join("")}</select><button class="buy g" id="trGo">TRAIN · $5,000 · 30 days</button> <span class="muted small">at ${esc(camp.name)}</span></div>`+(Object.keys(G.train||{}).length?`<p class="small">${Object.entries(G.train).map(([n,t])=>`${esc(n)}: ${["combat","stealth","driving","talk"][t.k]} till ${fmtDate(t.until,1)}`).join(" · ")}</p>`:""):lockbox("Needs a working farm, warehouse or HQ."));
+		return h;}
+	return _crew10(s);
+};
+const _crewB10=PAGE_BIND.crew;
+PAGE_BIND.crew=function(s){if(_crewB10)_crewB10(s);v10Common("crew");
+	$$("[data-hc]").forEach(x=>x.onchange=()=>{const t=x.dataset.hc;Object.keys(G.hc).forEach(k=>{if(G.hc[k]===x.value)delete G.hc[k];});if(x.value)G.hc[t]=x.value;else delete G.hc[t];toast(x.value?x.value+" is now "+t+".":t+" is vacant.");renderPage("crew");});
+	$$("[data-oath]").forEach(b=>b.onclick=()=>v10Oath(b.dataset.oath));
+	const tg=$("#trGo");if(tg)tg.onclick=()=>v10Train($("#trN").value,+$("#trK").value);
+	if(s==="Crews") $$("#v-crew .v9bc").forEach(c=>{const sel=c.querySelector("[data-st]");const id=sel?sel.dataset.st.split("|")[0]:null;if(!id)return;const b=document.createElement("button");b.className="btn gold";b.textContent="⚡ Fill";b.style.marginLeft="auto";b.onclick=()=>v10FillCrew(id);c.querySelector(".v9bh").appendChild(b);});
+	if(s==="Recruit"){G.ui.cmp=G.ui.cmp||[];const pool=v9Pool();
+		$$("#v-crew .v9cand").forEach(el=>{const h=el.querySelector("[data-hire]");if(!h)return;const c=pool.find(x=>x.id===h.dataset.hire);if(!c)return;
+			const info=el.querySelector("div");if(c.tr&&c.tr.length)info.insertAdjacentHTML("beforeend",`<br>${c.tr.map(t=>`<span class="pill" title="${esc(TRAITS[t][2])}">${TRAITS[t][0]} ${TRAITS[t][1]}</span>`).join("")}`);
+			const on=G.ui.cmp.includes(c.id),b=document.createElement("button");b.className="btn "+(on?"gold":"ghost");b.textContent="⚖️";b.title="Compare";b.onclick=()=>{G.ui.cmp=on?G.ui.cmp.filter(x=>x!==c.id):G.ui.cmp.concat([c.id]).slice(-3);renderPage("crew");};h.before(b);});
+		const L=G.ui.cmp.map(id=>pool.find(x=>x.id===id)).filter(Boolean);
+		if(L.length){const box=document.createElement("div");box.className="card";box.style.margin="8px 0";const S=c=>RSRC.find(x=>x.id===c.src);
+			box.innerHTML=`<h3>⚖️ Compare <a class="lnk small" id="cmpClr">clear</a></h3><div class="tw"><table class="t"><tr><th></th>${L.map(c=>`<th>${esc(c.n)}</th>`).join("")}</tr>${[["From",c=>S(c).ic+" "+esc(S(c).n)],["⚔️ Combat",c=>c.st[0]],["🥷 Stealth",c=>c.st[1]],["🚗 Driving",c=>c.st[2]],["🗣️ Talk",c=>c.st[3]],["❤️ Loyalty",c=>c.loy],["Fee",c=>money(c.fee)],["Wage",c=>money(c.wage)+"/mo"],["Roles",c=>c.roles.map(r=>ROLES[r][0]).join(" ")],["Traits",c=>(c.tr||[]).map(t=>TRAITS[t][0]+" "+TRAITS[t][1]).join(", ")||"—"],["Leader buff",c=>c.st[4]?esc(c.st[4][0]):"—"]].map(([n,f])=>`<tr><td>${n}</td>${L.map(c=>`<td>${f(c)}</td>`).join("")}</tr>`).join("")}</table></div>`;
+			const at=$("#v-crew .v9filt");if(at)at.before(box);$("#cmpClr").onclick=()=>{G.ui.cmp=[];renderPage("crew");};}}
+};
+function v10FillCrew(id){const o=(G.own||[]).find(x=>x.id===id),C=CREWT[o.k];if(!C)return;const sk={guard:0,enforcer:0,bagger:3,cook:1,presser:1,harvester:1,manager:3,overseer:3,runner:2};let n=0;
+	Object.entries(C.slots).forEach(([r,max])=>{let have=v9Staff(id).filter(x=>v9RoleOf(id,x)===r).length;
+		const pool=G.crew.filter(x=>x!=="Luis Virelli"&&crewStatus(x)==="idle"&&v9Fits(x,r)).sort((a,b)=>((G.recruits[b]?1:0)-(G.recruits[a]?1:0))||(cs(b)[sk[r]||0]-cs(a)[sk[r]||0]));
+		while(have<max&&pool.length){const x=pool.shift();if((G.recruits[x]||{}).src==="farm"&&G.recruits[x].cont&&(findPlace(o.dist)||{}).cont!==G.recruits[x].cont)continue;v9Assign(id,x,r);have++;n++;}});
+	toast(n?n+" people put on the crew.":"Nobody free who fits.");}
+
+/* =====================================================================
+   UNDERWORLD — compact gangs, tier columns, Diplomacy with meetings and trade deals
+   ===================================================================== */
+function v10Meet(f){const P=W.people.find(p=>p.fac===f&&G.known[p.id]&&!gone(p));if(P){openPlanner("meet",{type:"person",dist:P.dist,f,id:P.id});return;}
+	const d=DISTRICTS.filter(x=>x.pw.some(p=>p[0]===f)).sort((a,b)=>b.pw.find(p=>p[0]===f)[1]-a.pw.find(p=>p[0]===f)[1])[0];toast("You don't know anyone in "+FAC[f].n+" yet — scout them first.");if(d)showOnMap(d.id,{view:"gang",dist:d.id,f});}
+const _und10=PAGES.under;
+PAGES.under=function(s){
+	if(s==="Gangs"){const L=Object.entries(FAC).filter(([k,f])=>f.kind==="gang"||f.kind==="biker").sort((a,b)=>b[1].tier-a[1].tier);
+		return head10("under","Underworld","Every gang in LA: power, patron, turf. ⓘ for the districts and the history.")+`<div class="v10gangs">${L.map(([k,f])=>{const ds=DISTRICTS.filter(d=>d.pw.some(p=>p[0]===k)).map(d=>d.n),pat=f.patron&&FAC[f.patron]?FAC[f.patron].n:"Independent",hl=(typeof LORE!=="undefined"&&LORE.gangLore&&LORE.gangLore[k])||"";
+			return `<div class="card v10g" style="border-left:4px solid ${f.c}"><b>${f.em} ${esc(f.n)}</b> <span class="small">${"⚡".repeat(f.tier)}</span><span class="small muted">${esc(pat)} · ${ds.length} district${ds.length===1?"":"s"} ${ii(ds.join(", "))}${hl?" 📜"+ii(typeof hl==="string"?hl:JSON.stringify(hl)):""} · relation ${relOf(k)}</span></div>`;}).join("")}</div>`;}
+	if(s==="Syndicates"){const bands=[[13,15,"T13–T15 · world powers"],[9,12,"T9–T12 · continental"],[5,8,"T5–T8 · national"],[3,4,"T3–T4 · regional"]];
+		return head10("under","Underworld","The 14 syndicates of the world by tier. ⓘ for where they work, what they do and their history.")+`<div class="card" style="margin-bottom:10px"><b>✋ La Eme (Mexican Mafia)</b> <span class="small">Prison-based power broker over every Sureño set; takes renta (20% of line profit in Sureño districts). Answers to the Sinaloa Cartel.</span></div><div class="bcols">${bands.map(([a,b,l])=>`<div class="bcol"><h3>${l}</h3>${SYN.map((x,i)=>[x,i]).filter(([x])=>x[3]>=a&&x[3]<=b).map(([x,i])=>`<div class="v9act"><div><b>🌐 ${esc(x[1])}</b> <span class="small">T${x[3]}</span><br><span class="small muted">${esc(x[2])} · ${esc(x[4])}</span></div>${ii(x[5]+" — "+x[6]+((LORE.synLore||[])[i]?" — "+LORE.synLore[i]:""))}</div>`).join("")}</div>`).join("")}</div>`;}
+	if(s==="Biker Clubs"){const bands=[[5,5],[4,4],[3,3],[1,2]];
+		return head10("under","Underworld","The ten biker clubs that matter. Prospects can be recruited (Family & Crew › Recruit, Respect 10); club contracts come later.")+`<div class="bcols">${bands.map(([a,b])=>`<div class="bcol"><h3>${"⚡".repeat(b)}${a!==b?" – "+"⚡".repeat(a):""}</h3>${BIKERS.map((x,i)=>[x,i]).filter(([x])=>x[1]>=a&&x[1]<=b).map(([x,i])=>`<div class="v9act"><div><b>🏍️ ${esc(x[0])}</b><br><span class="small muted">${esc(x[2])}</span></div>${(LORE.bikerLore||[])[i]?ii(LORE.bikerLore[i]):""}</div>`).join("")}</div>`).join("")}</div>`;}
+	if(s==="Diplomacy"){
+		const lab=v=>v<=-40?["Hostile","lock"]:v<=-10?["Cold","lock"]:v>=40?["Allied","ok"]:v>=10?["Friendly","ok"]:["Neutral",""];
+		const rows=Object.entries(FAC).filter(([k,f])=>f.kind==="gang"||f.kind==="broker").sort((a,b)=>relOf(a[0])-relOf(b[0]));
+		const renta=(G.lines||[]).filter(l=>rentaRate(l.dist)).reduce((s,l)=>s+lineInfo(l.prod,l.pur,l.tier).net*rentaRate(l.dist),0), D=G.deals2||[], off=v10Offers();
+		let h=head10("under","Underworld","Who likes you and who wants you dead — and the monthly trade contracts you hold with them.");
+		h+=sum10([card10("🔥","Hostile or cold",rows.filter(([k])=>relOf(k)<=-10).length),card10("🤝","Friendly or allied",rows.filter(([k])=>relOf(k)>=10).length),card10("✋","Renta to La Eme / month",money(renta)),card10("📜","Trade deals",D.length),card10("💵","Deals a month (net)",money(D.reduce((s,d)=>s+(d.side==="sell"?1:-1)*d.kg*d.price,0)))]);
+		h+=`<h3>📜 Your trade deals ${ii("Every 1st of the month: you buy or sell the agreed kilos at the agreed price. Selling needs the product in the LA stash. Two missed deliveries end a deal and cost relation.")}</h3>`+(D.length?T(["With","Deal","Per month","Price / kg","Months left","Strikes",""],D.map(d=>[esc(FAC[d.f].em+" "+FAC[d.f].n),d.side==="buy"?"🛒 you buy":"💰 you sell",`${d.kg} kg ${esc(PRODUCTS.find(p=>p.id===d.prod).n)}`,money(d.price),d.left,d.strikes?`<span class="bad">${d.strikes}</span>`:"0",`<button class="btn ghost" data-dcan="${d.id}">Cancel (−8)</button>`])):lockbox("No contracts yet."));
+		h+=`<h3 style="margin-top:12px">Offers this month <span class="muted small">new ones on the 1st</span></h3><div class="v10two">${[["buy","🛒 They sell to you (syndicates)"],["sell","💰 They buy from you (gangs)"]].map(([side,l])=>`<div class="bcol"><h3>${l}</h3>${off.filter(o=>o.side===side).map(o=>{const lk=v10DealLock(o),P=PRODUCTS.find(p=>p.id===o.prod);
+			return `<div class="v9act"><div><b>${esc(FAC[o.f].em+" "+FAC[o.f].n)}</b> <span class="small muted">relation ${relOf(o.f)}</span><br><span class="small"><i class="sw" style="background:${PCOL[o.prod]}"></i>${o.kg} kg ${esc(P.n)} a month · ${money(o.price)}/kg · ${o.months} months · ${money(o.kg*o.price)}/mo</span></div>${lk?`<span class="pill lock">🔒 ${esc(lk)}</span>`:`<button class="buy g" data-sign="${o.id}">SIGN</button>`}</div>`;}).join("")}</div>`).join("")}</div>`;
+		h+=`<h3 style="margin-top:12px">Relations</h3>`+T(["Faction","Answers to","Relation","Status","Renta",""],rows.map(([k,f])=>{const v=relOf(k),L=lab(v);return [esc(f.em+" "+f.n),f.patron&&FAC[f.patron]?esc(FAC[f.patron].n):`<span class="pill">Independent</span>`,`<b class="${v<0?"bad":v>0?"ok":""}">${v>0?"+":""}${v}</b>`,`<span class="pill ${L[1]}">${L[0]}</span>`,k==="eme"&&renta?money(renta)+" / mo":"—",k==="eme"?"":`<button class="btn gold" data-meet="${k}">🤝 Meet</button>`];}));
+		return h;}
+	return _und10(s);
+};
+const _undB10=PAGE_BIND.under;PAGE_BIND.under=function(s){if(_undB10)_undB10(s);v10Common("under");$$("[data-sign]").forEach(b=>b.onclick=()=>v10Sign(b.dataset.sign));$$("[data-dcan]").forEach(b=>b.onclick=()=>v10Cancel(b.dataset.dcan));$$("[data-meet]").forEach(b=>b.onclick=()=>v10Meet(b.dataset.meet));};
+
+/* =====================================================================
+   FINANCES — laundering table, real-estate cards, 6-month chart
+   ===================================================================== */
+const _fin10=PAGES.fin;
+PAGES.fin=function(s){
+	if(s==="Laundering"){const F=(G.own||[]).filter(o=>launderCap(o)>0||o.k==="front"), left=F.reduce((t,o)=>t+launderLeft(o),0);
+		let h=head10("fin","Finances","Fronts wash dirty cash up to their monthly revenue. Fee 10% — 7% with a front manager, less with Il Notaio and hackers.");
+		h+=sum10([card10("💰","Dirty cash",money(G.dirty),"bad"),card10("🧼","Can still wash this month",money(left)),card10("✅","Washed so far",money(G.launderedTotal||0)),card10("🏪","Fronts",F.length)]);
+		h+=`<p><button class="buy g" id="washAll">🧼 WASH ALL ${money(Math.min(left,G.dirty))}</button></p>`;
+		h+=F.length?T(["Front","District","Revenue / month","Left this month","Fee","Wash"],F.map(o=>{const fee=Math.max(0,10-(v9Fill(o)?3*v9Fill(o):0)-v10FeeCut(o)*100);return [`${o.ic} ${esc(o.name)}`,esc((findPlace(o.dist)||{}).n||""),money(launderCap(o)),money(launderLeft(o)),fee.toFixed(0)+"%",v10Ready(o)?`<input type="number" min="0" step="1000" value="${Math.min(launderLeft(o),Math.floor(G.dirty))}" data-wamt="${o.id}" style="width:120px"> <button class="btn gold" data-wash="${o.id}">Wash</button>`:v10Status(o)];})):lockbox("No front yet. Buy one from the map or Operations.");
+		return h;}
+	if(s==="Real Estate & Investments"){let h=_fin10(s).replace(/<h3>Apartment prices by neighbourhood wealth<\/h3><div class="tw">[\s\S]*?<\/table><\/div>/,"");const own=G.own||[];
+		const i=h.indexOf('<div class="tw">');const cards=sum10([card10("🏛️","Buildings owned",own.length),card10("💎","Paid for buildings",money(own.reduce((t,o)=>t+(o.cost||0),0))),card10("🚘","Fleet value",money((G.fleet||[]).reduce((t,f)=>t+VBY[f.v].price,0))),card10("📈","Laundered so far",money(G.launderedTotal||0))]);
+		return i>0?h.slice(0,i)+cards+h.slice(i):h+cards;}
+	let h=_fin10(s);
+	if(s==="Monthly Overview"){const L=(G.mhist||[]).slice(-6),mx=Math.max(1,...L.map(x=>Math.max(x.inc,x.cost)));
+		h+=`<div class="card" style="margin-top:12px"><h3>The last 6 months ${ii("Income (clean + dirty) against costs (buildings, payroll, wages, fleet). A month is recorded on the 1st.")}</h3>${L.length?`<svg viewBox="0 0 ${L.length*120+40} 190" class="v10chart">${L.map((x,i)=>{const hi=x.inc/mx*140,hc=x.cost/mx*140,X=30+i*120;return `<rect x="${X}" y="${160-hi}" width="38" height="${hi}" fill="#5e9e4a"><title>Income ${money(x.inc)}</title></rect><rect x="${X+42}" y="${160-hc}" width="38" height="${hc}" fill="#b8402e"><title>Costs ${money(x.cost)}</title></rect><text x="${X+40}" y="178" text-anchor="middle" font-size="12" fill="#c9b48a">${esc(x.m)}</text><text x="${X+40}" y="${160-Math.max(hi,hc)-6}" text-anchor="middle" font-size="11" fill="${x.inc>=x.cost?"#9fd88a":"#ff8f7a"}">${money(x.inc-x.cost)}</text>`;}).join("")}</svg>`:`<p class="muted">The history starts on the next 1st of the month.</p>`}</div>`;}
+	return h;
+};
+const _finB10=PAGE_BIND.fin;PAGE_BIND.fin=function(s){if(_finB10)_finB10(s);v10Common("fin");
+	const wa=$("#washAll");if(wa)wa.onclick=()=>{(G.own||[]).filter(o=>launderLeft(o)>0).forEach(o=>{if(G.dirty>0)launder(o.id,Math.min(launderLeft(o),G.dirty));});};
+	$$("[data-wash]").forEach(b=>b.onclick=()=>{const i=$(`[data-wamt="${b.dataset.wash}"]`);launder(b.dataset.wash,+(i&&i.value||0));});};
+
+/* =====================================================================
+   DOSSIER — journal timeline, front-page clippings, the ledger
+   ===================================================================== */
+const _pp10=popup;
+popup=function(o){const r=_pp10(o);$$("#modal .ch").forEach(b=>{const c=o.choices[+b.dataset.i],old=b.onclick;b.onclick=()=>{old&&old();const j=G.journal[G.journal.length-1];if(j&&!j.k&&c)j.k=c.k;};});return r;};
+function v10JK(j){if(j.k)return j.k;const [ev,ch]=String(j.title).split(" — ");const E=STORY.find(e=>(typeof e.title==="string"?e.title:"")===ev);if(!E)return null;try{const C=typeof E.choices==="function"?E.choices():E.choices;const c=C.find(x=>x.t===ch);return c?c.k:null;}catch(e){return null;}}
+const _dos10=PAGES.dossier;
+PAGES.dossier=function(s){
+	if(s==="Journal"){const L=G.journal.slice().reverse();return head10("dossier","Dossier","Every choice you made, newest first. 🟩 safe · 🟩 smart · 🟧 dangerous · 🟥 extreme.")+(L.length?`<div class="v10tl">${L.map(j=>{const k=v10JK(j);return `<div class="tl ${k||""}"><span class="d">${fmtDate(j.day,1)}</span><div><b>${esc(j.title)}</b><p class="small">${esc(j.text||"")}</p></div></div>`;}).join("")}</div>`:lockbox("Nothing written yet."));}
+	if(s==="Front Pages"){const g={};(G.papers||[]).forEach(p=>{(g[p.head]=g[p.head]||[]).push(p);});const L=Object.values(g).sort((a,b)=>b[b.length-1].d-a[a.length-1].d);
+		return head10("dossier","Dossier","The papers that wrote about you. Repeated headlines are stacked.")+(L.length?`<div class="v10clips">${L.map(a=>{const p=a[a.length-1];return `<div class="clip"><span class="paper">${esc((p.city||"Los Angeles").toUpperCase())} EVENING HERALD</span><b>${esc(p.head)}</b><i>${esc(p.sub||"")}</i><span class="small">${fmtDate(p.d,1)}${a.length>1?` · <span class="cnt">×${a.length}</span>`:""}</span></div>`;}).join("")}</div>`:lockbox("No front pages yet."));}
+	if(s==="The Ledger"){const pay=W2.bribes.filter(b=>onPay(b.id)),R=G.recruits||{},wages=Object.keys(R).filter(n=>G.crew.includes(n)).reduce((t,n)=>t+R[n].wage,0),fleet=(G.fleet||[]).filter(f=>f.v!=="civic").reduce((t,f)=>t+v10FleetMonthly(f),0),renta=(G.lines||[]).filter(l=>rentaRate(l.dist)).reduce((t,l)=>t+lineInfo(l.prod,l.pur,l.tier).net*rentaRate(l.dist),0),D=G.deals2||[],intro=Object.keys(G.bintro||{}).length;
+		const c=(i,t,v,d)=>`<div class="card v10b"><div class="v9bh"><b>${i} ${t}</b><b>${v}</b></div><p class="small muted">${d}</p></div>`;
+		return head10("dossier","Dossier","“Il Debito È Eterno.” Every favour, every cut, every cover — written down and never erased.")+`<h3>You owe</h3><div class="v10grid">${c("💼","The payroll",money(pay.reduce((t,b)=>t+bprice(b),0))+"/mo",pay.length+" people expect their envelope on the 1st.")}${c("✋","La Eme's renta",money(renta)+"/mo","Taken from lines in Sureño districts.")}${c("👥","Crew wages",money(wages)+"/mo",Object.keys(R).length+" recruits.")}${c("🚘","Fleet & hired crews",money(fleet)+"/mo",(G.fleet||[]).length+" vehicles.")}${c("🛒","Purchase contracts",money(D.filter(d=>d.side==="buy").reduce((t,d)=>t+d.kg*d.price,0))+"/mo",D.filter(d=>d.side==="buy").length+" syndicate deals.")}</div>
+		<h3 style="margin-top:12px">They owe you</h3><div class="v10grid">${c("💰","Sale contracts",money(D.filter(d=>d.side==="sell").reduce((t,d)=>t+d.kg*d.price,0))+"/mo",D.filter(d=>d.side==="sell").length+" gangs buy from you.")}${c("📇","Introductions",intro,"People introduced to you at events: −25% and they never refuse.")}${c("🩸","Made men",Object.keys(G.made||{}).length,"Sworn in the crypt. Their debt is their life.")}${c("🪢","Prisoners",G.prisoners.length,"Held, waiting for your word.")}</div>`;}
+	return _dos10(s);
+};
+
+/* =====================================================================
+   CODEX — product cards with purity ladders (Queen's Night always shown), Markets, How to Play, search, real-estate prices
+   ===================================================================== */
+SUBS.codex=["Products","Markets","Buildings","Vehicles","Factions","People","How to Play"];
+const _cdx10=PAGES.codex;
+PAGES.codex=function(s){
+	const top=`<h2>Codex</h2>`+subBar("codex")+`<div class="v9q"><input id="cdxQ" placeholder="🔍 Search the codex…" value="${esc(G.ui.cq||"")}"></div>`;
+	if(s==="Products"){const qn=!!G.flags_qn;
+		return top+`<div class="v10grid">${PRODUCTS.map(P=>{const mx=Math.max(...P.tiers.map(t=>t[1]));return `<div class="card v10b ${P.qn&&!qn?"qnlock":""}"><div class="v9bh"><b><i class="sw" style="background:${PCOL[P.id]}"></i> ${esc(P.n)}</b>${P.qn?`<span class="pill ${qn?"ok":"lock"}">👑 Queen's Night${qn?"":" — not discovered"}</span>`:""}</div>
+			${P.tiers.map((t,i)=>`<div class="ladder"><span class="small">${P.tiers.length>1?PURITY[i]:"Single tier"}${t[3]?" · "+esc(t[3]):""}</span><div class="bar g"><i style="width:${Math.round(t[1]/mx*100)}%"></i></div><span class="small">${money(t[0])} wholesale · ${money(t[1])} street per kg · ${P.unit==="pill"?money(t[2])+"/pill":money(t[2])+"/"+(P.unit==="ml"?"ml":"g")}</span></div>`).join("")}
+			<p class="small muted">LA takes ${num(v10Demand("Los Angeles",P.id))} ${P.id==="lg"?"L":"kg"} a month (CALIFORNIA file).</p></div>`;}).join("")}</div>`+
+		`<div class="card" style="margin-top:12px"><h3>👑 Queen's Night — the golden resin ${qn?"":`<span class="pill lock">not discovered — your first land deal abroad starts the story; until then you cannot farm, cook or sell it</span>`}</h3>
+		<p class="small">A night-blooming plant (Cestrum nocturnum) grown in hidden plantations in humid valleys and mountain terraces. Its resin is scraped by hand under moonlight, then dried, crushed and sifted into <b>Queens Powder</b>. Labs turn the powder 1:1 into <b>Gold Rocks</b> (smokable) and <b>Liquid Gold</b> (the purest, sold by the litre).</p>
+		<p class="small">Plantations yield 80 / 270 / 630 kg of resin a month (small / medium / large) after the 7-month harvest cycle. Labs cook up to ${LABOUT.gr.join(" / ")} kg Gold Rocks or ${LABOUT.lg.join(" / ")} L Liquid Gold a month. Prices by purity are in the cards above.</p></div>`;}
+	if(s==="Markets"){const rows=Object.entries(cityDemand()).sort((a,b)=>a[1].st.localeCompare(b[1].st)||b[1].d.coke-a[1].d.coke);
+		return top+`<p class="lead">How many kilos a month each hub city can take. ${ii("California comes from the CALIFORNIA file. Other cities are our proposal: California per head × population, ×1.6 for the city's major drugs (HUB CITIES file), Queen's Night at half strength outside California.")}</p>`+T(["City","State","Source",...DRUGS8.map(k=>`<i class="sw" style="background:${PCOL[k]}"></i>${esc(PRODUCTS.find(p=>p.id===k).n)}`)],rows.map(([c,x])=>[`<b>${esc(c)}</b>`,esc(x.st),x.src==="doc"?`<span class="pill ok">📄 file</span>`:`<span class="pill">✳️ proposed</span>`,...DRUGS8.map(k=>num(x.d[k],1))]));}
+	if(s==="How to Play"){const H=[["⏱️ Time","▶ starts the clock; ×1 is 4 seconds a day (Menu: 2–8 s), ×2–×8 go faster. Space bar = play/pause. Story pop-ups pause the game; reports go to the Log and the alert tiles."],
+		["🗺️ The map","Drag, scroll, double-click. Click a district for control %, gangs, Build and Info. Only Bone 17 and La Cattedrale are drawn: your buildings, your corner crews (gold dots), your supply cars and teams. ⧉ opens the map in a second window."],
+		["🏗️ Buildings","Buy from the map or Operations › Farms, Labs, Warehouses. Every building needs time before it works (🏗️ countdown); plantations give their first harvest after 7 months."],
+		["💊 Street lines","Open a line at a trap house: product, purity, size and the crew on the corner. A supply car runs stash → trap house → corner. Lines pay dirty cash every day."],
+		["🚚 Distribution","Logistics › Distribution shows plantation → lab → stock abroad → in transit → warehouse → trap house → corner. Link buildings in Operations; travel times are calculated."],
+		["🚘 Vehicles","Logistics › Fleet: 56 vehicles. Each needs drivers, truckers, captains or pilots (hired, or your own people) and garage space at a building. Own planes and boats ship product home."],
+		["👥 Crews","Family & Crew › Recruit from 16 sources, each with pros and cons. Crews staffs buildings; the blood oath makes men who can hold High Command posts."],
+		["🎯 Missions","Pick a target on the map, a team and a leader; watch the risk meter. Teams travel, the job resolves, a report arrives. Rivals you hurt strike back."],
+		["💰 Money","Dirty cash from the street, clean from fronts and buildings. Wash it through fronts (Finances › Laundering). Trade deals in Diplomacy buy or sell every month."],
+		["🔥 Heat","Local heat per district and 🦅 federal heat. The payroll (Finances › Bribes & Law) cools both."],
+		["📜 Story","Story events wait as a 🕯️ candle; choices A–D (safe, smart, dangerous, extreme) are remembered in the Journal and Story Paths."]];
+		return top+`<div class="v10grid">${H.map(([t,x])=>`<div class="card v10b"><b>${t}</b><p class="small">${esc(x)}</p></div>`).join("")}</div>`;}
+	let h=_cdx10(s); h=h.replace(/^[\s\S]*?<div class="sub">[\s\S]*?<\/div>/,top);
+	if(s==="Buildings"){const re=_fin10("Real Estate & Investments").match(/<h3>Apartment prices by neighbourhood wealth<\/h3><div class="tw">[\s\S]*?<\/table><\/div>/);if(re)h+=re[0];
+		h+=`<h3>Build times ${ii("Our proposal — the files only give the 7-month plantation harvest.")}</h3>`+T(["Kind","Small","Medium","Large"],Object.entries(BUILD_DAYS).map(([k,v])=>[(BKIND[k]?BKIND[k].ic+" "+BKIND[k].n:k),...(typeof v==="number"?[v+" days",v+" days",v+" days"]:["S","M","L"].map(z=>v[z]+" days"))]));}
+	if(s==="Vehicles") h=top+T(["Vehicle","Class","Price","Crew","Per month","Cargo","Heat","Speed","Range"],V10V.filter(v=>!v.hidden).map(v=>[`${v.ic} ${esc(v.n)}`,VCLS[v.c][1],money(v.price),v.crew,money(v.mo),num(v.cap)+" kg",stars10(v.stars),v.spd+" km/h",num(v.rng)+" km"]));
+	return h;
+};
+const _cdxB10=PAGE_BIND.codex;PAGE_BIND.codex=function(s){if(_cdxB10)_cdxB10(s);const q=$("#cdxQ");if(!q)return;const run=()=>{const t=(G.ui.cq||"").toLowerCase();$$("#v-codex .card, #v-codex table.t tr").forEach(e=>{if(e.querySelector&&e.querySelector("th"))return;e.style.display=!t||e.innerText.toLowerCase().includes(t)?"":"none";});};q.oninput=()=>{G.ui.cq=q.value;run();};run();};
+
+/* =====================================================================
+   MAP — one badge per district in plan mode; crews and cars visible from further out; build sites marked
+   ===================================================================== */
+drawPlan=function(){
+	if(!M.layers.plan||!M.layers.plan.isConnected) M.layers.plan=el("g",{id:"gPlan","pointer-events":"none"},M.svg);
+	const g=M.layers.plan; g.innerHTML=""; if(!G.ui.plan) return;
+	DISTRICTS.forEach(d=>{const c=GEO.dist[d.id],fr=["safe","trap","front"].reduce((s,k)=>s+freeSlots(d,k),0),rk=planRisk(d),col=rk<35?"#3e7a32":rk<60?"#b07a1a":"#a8261b";
+		const b=el("g",{transform:`translate(${c.lx},${c.ly+40})`},g);el("rect",{x:-46,y:-15,width:92,height:28,rx:14,fill:col,stroke:"#120c08","stroke-width":2,opacity:.92},b);
+		const t=el("text",{"text-anchor":"middle",y:6,"font-size":15,"font-weight":"bold","font-family":"Courier New",fill:"#fff3cf"},b);t.textContent=`⚠${rk}% 🏗${fr}`;});
+};
+const _al10=animLines;
+animLines=function(){_al10();const g=M.layers.lines;if(!g)return;const key=(G.own||[]).filter(o=>!v10Ready(o)&&GEO.dist[o.dist]).map(o=>o.id).join();
+	if(M.b10!==key||!g.querySelector(".b10")){g.querySelectorAll(".b10").forEach(x=>x.remove());M.b10=key;(G.own||[]).filter(o=>!v10Ready(o)&&GEO.dist[o.dist]).forEach(o=>{const t=el("text",{x:o.x+7,y:o.y-7,"font-size":11,class:"b10"},g);t.textContent="🏗️";el("title",{},t).textContent=o.name+" — ready "+fmtDate(o.ready,1);});}};
+/* stale sub-tabs from older versions (Offers, Active, Security) fall back to the first tab */
+const _rp10=renderPage;renderPage=function(id){if(SUBS[id]&&G.ui.sub[id]&&!SUBS[id].includes(G.ui.sub[id]))delete G.ui.sub[id];_rp10(id);};
+if(!MAPWIN){const _st10=start;start=function(){_st10();v10SyncDel();};}
 </script>
 <script>
 /* the owner's painted LA map (images/maps/los_angeles.webp) and the district outlines measured on it (data/la_districts.json, tools/measure_districts.py) */

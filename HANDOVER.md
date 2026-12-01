@@ -19,7 +19,7 @@ Never silently delete a decided rule; supersede it with a dated line. Tags: [DEC
 
 ## 1. STATUS (rewrite every session)
 
-*1 December 2026, session 2 (v9). v5–v9 are merged into `main`.*
+*1 December 2026, session 2 (v10). v5–v10 are merged into `main`.*
 **Version 1 is built: `GOLDEN_GLOBE.html`** (repo root, about 130 KB, one file, works offline from `file://`).
 
 What it has:
@@ -243,6 +243,20 @@ Tested in headless Chromium (desktop and Pixel 7): no page errors, no sideways s
   - The money float no longer covers the top bar.
   - The world breadcrumb is right.
 
+**v10 (1 December 2026, session 2): vehicles and fleet, build timers, links, trade deals, city demand, recruit ideas, round-2 layout fixes.**
+- **Vehicles (Logistics › Fleet):** 57 vehicles: 33 cars/vans/SUVs (incl. bike, moped, motorcycle), 8 trucks (12 ft box → double semi), 8 boats (jet skis → coastal freighter), 8 planes (ultralight → light jet; low-flying small planes). Each has price, crew seats, cost per month (upkeep + hired crew), cargo, hidden compartment, heat ★1–5, speed and range. All numbers [PROPOSED].
+  - Crew: every vehicle needs its people (runner/driver, trucker, captain, pilot). They are hired automatically and paid monthly; seat your own crew to save the wage. New recruit roles: trucker, pilot, captain.
+  - Garages are calculated from buildings: safe 2 cars; trap 1; front 2–4 cars + 0–2 trucks; HQ 4–10 cars + 0–2 trucks; warehouse S/M/L 4/8/12 cars + 2/5/10 trucks (+ boats on the coast, planes at LAX or abroad); lab 2 cars + 1–3 trucks; farm 2 cars + 1–4 trucks + 1–3 planes (airstrip).
+  - Your own planes, boats and trucks become shipping options next to the hired ones; trips and seizure risk follow the fleet (heat stars, crewed seats, smugglers).
+- **Travel time:** calculated from real distances (LA districts, US hub cities, regions abroad) ÷ the vehicle's speed + loading. Shown on links, Routes and a route pop-up (click a line on the distribution map).
+- **Build timers [PROPOSED; the files only give the 7-month harvest]:** safe/trap 10 days; fronts 21/35/45; HQ 30/45/60; warehouses 21/35/50; labs 28/42/60; plantations 210 days (the first harvest). No revenue, output, power or garage until ready; 🏗️ on the map and in the files. Old buildings count as ready.
+- **Operations › Farms, Labs, Warehouses:** build anywhere it fits (LA or abroad), choose what a lab cooks, link farm → lab → warehouse → trap house. Linked output abroad ships home on your own fleet on the 1st. Buildings is split Bone 17 | La Cattedrale with crew status; Security is an ⓘ; Stash is product cards with SELL buttons and stock abroad with Ship home.
+- **Trade deals (Underworld › Diplomacy):** 5 syndicate offers (they sell to you) and 5 gang offers (they buy from you) each month: kg, price, months. Paid/delivered on the 1st; two missed deliveries end a deal (−10). Cancel costs −8. 🤝 Meet buttons open a meeting.
+- **City demand:** California cities from the CALIFORNIA file; the other 15 hub cities [PROPOSED] (California per head × population, ×1.6 for the city's major drugs, Queen's Night half strength). Codex › Markets.
+- **Queen's Night in the Codex:** always shown (marked "not discovered" until the story); product cards with purity ladders.
+- **Recruit ideas built:** 6 new sources (halfway houses, ex-cops, hackers & accountants, smugglers' families, poached rivals, family through the story — "Frankie Asks", adults only), 8 traits, a training camp (30 days, $5,000, +1 skill, max +2), the blood oath ($10,000, loyalty +20) and 11 High Command posts with effects, loyalty events ("A word in private"), compare up to 3 candidates.
+- **Round-2 layout fixes:** Missions › Now (teams, offers, rival strikes) and report cards with chips; Luis profile card; ⚡ Fill crew buttons; Gangs one-line cards; Syndicates and Biker Clubs in tier columns; Laundering table with Wash all; Real Estate cards; 6-month income/cost chart; Journal timeline; Front Pages clippings; The Ledger; Codex search, Markets and a new How to Play; plan mode one badge per district; bigger crew/car dots; wider crime-wall notes; themed inputs.
+
 **Next:**
 - city maps for the hub cities;
 - a balance pass after the owner has played (activity prices and rewards, counter-move frequency, city-chain income).
@@ -321,6 +335,11 @@ Tested in headless Chromium (desktop and Pixel 7): no page errors, no sideways s
 - 2026-12-01: Logistics gets a distribution map from plantation to the corner, with filters. [DECIDED]
 - 2026-12-01: Recruits come from sources (streets, prison, overseas Italian connections and more), each with pros and cons; crews are made from recruits, with crew types from the docs. [DECIDED] Sources, numbers and crew bonuses: [PROPOSED].
 - 2026-12-01: The owner said "push and merge": v9 is merged into `main`. [DECIDED]
+- 2026-12-01: Vehicles are bought (≥30 cars/vans/SUVs, 8 trucks, 8 boats, 8 planes), each with price, crew seats, monthly cost, cargo, heat ★1–5; trucks need truckers, planes pilots; garages scale with building size. Built in v10. [DECIDED] Numbers [PROPOSED].
+- 2026-12-01: Operations gets Farms, Labs and Warehouses tabs to build and link; buildings have a build timer; travel time is calculated. Build times [PROPOSED] (the files have none). [DECIDED]
+- 2026-12-01: Diplomacy holds monthly trade deals (buy or sell X kg at a price). [DECIDED]
+- 2026-12-01: Drug demand per city comes from the docs (CALIFORNIA file); other hub cities scaled by population [PROPOSED]. Queen's Night is always in the Codex. [DECIDED]
+- 2026-12-01: v10 merged into `main` with the owner's OK. [DECIDED]
 
 ---
 
@@ -347,7 +366,6 @@ Tested in headless Chromium (desktop and Pixel 7): no page errors, no sideways s
   10. Godfather presentation: sit-downs, telegram reports, organigram, crest.
 - Fill the thin LA districts (Santa Monica, Marina del Rey, LAX, El Segundo, Hawthorne, Gardena, Inglewood, Compton) using the turf-tier rules.
 - Next layout pass: the per-tab top fixes given to the owner at the end of session 2 (v9).
-- Recruit ideas not built yet: see the session-2 list (cousins who ask in, rehab/halfway houses, ex-cops, hackers, smugglers' families, loyalty events, crew traits, a training camp).
 - Delete the leftover Word lock files (`~$*.docx`, `~WRL*.tmp`) in the source folders (ask first).
 
 ---
@@ -409,3 +427,4 @@ Reading tip: convert with `pandoc -t gfm --wrap=none` into the scratchpad and gr
   - Layout and readability review of every tab: screenshots at 2560×1440, a list per tab, 5 starred fixes.
   - Built v9: 4 s days, corner crews and the supply car, Recruit (10 sources) and Crews (building crews from the docs), Logistics › Distribution and Routes, the 5 starred layout fixes and the bugs from the review.
   - Tested in headless Chromium (main and map window, old-save upgrade): no page errors. Pushed and merged into `main` with the owner's OK.
+  - v10 (same session): vehicles and fleet (57), garages, travel times, build timers, Farms/Labs/Warehouses tabs with links, trade deals, city demand, Queen's Night codex, the 10 recruit ideas and the round-2 per-tab fixes. Tested (main + map window, old save): no page errors. Merged into `main`.
