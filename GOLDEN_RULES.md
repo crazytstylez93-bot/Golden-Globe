@@ -19,6 +19,7 @@ Bone 17 and La Cattedrale are two separate organisations. The end goal is to com
 
 1. **Start from zero.** At the start you own only the two pizzerias. Everything in the source files is a catalogue or a pool of options, not property.
 2. **Everything can be built on the map**, wherever the region suits it and has a free slot. The map drills down: World → continent / US state → city → district / region.
+   - *(2026-12-01)* The game always opens on the world map: World → continent (countries) → United States (states) → state (cities) → Los Angeles (districts). What has no contacts yet stays locked.
 3. **Time**
    - Play and ×1/×2/×4/×8 sit to the left of the date and time, top right. Normal speed (×1) is 4 seconds a day.
    - **Story pop-ups pause** the game. Reports (raids, earnings) go to the Log and the alert tiles, and do not pause.
