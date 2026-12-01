@@ -1,0 +1,153 @@
+# Golden Globe — what every tab does (state at v22)
+
+Taken from the running game: the real tabs and sub-tabs and each page's tutorial ⓘ. 12 main tabs, 77 sub-tabs. v22 added Holdings, Estate, Master Plans, Arrangements and Queen's Night, and rebuilt Family, Recruit, Organigram and Contractors.
+
+---
+
+## 🗺️ Map
+The Map is where the game opens and where you watch your empire move. It always starts on the world map and drills down: World → continent (its countries) → United States (its states) → a state (its hub cities) → Los Angeles (24 districts painted on your own map). Places you have no contacts in yet stay locked with 🔒, and clicking them explains what opens them. In Los Angeles you click a district for its panel (Control: the gangs there by control %, their bosses and spots; Build: what fits and what it costs; Info), and an action bar lets you scout, buy a safe house, open a line or jump to the management screens. Only Bone 17 and La Cattedrale are drawn: your buildings, corner crews, supply cars, cash vans, mission teams, links and shipments, with rivals reached only through the district panel. Story events wait as 🕯️ candles; the alert tiles sit along the top, the overview corner (alerts, threats, builds, idle people, briefing, crackdown) sits bottom left and the wire ticker along the bottom. Layers and overlays add control, heat, wealth, wars (⚔️) and Plan mode, and ⧉ Map window puts the map full screen on your second monitor, linked live.
+
+*No sub-tabs; the levels are World, Continent, Region, USA, State and City.*
+
+## 🏛️ Operations
+Operations is everything you own and produce. It lists your buildings, split between Bone 17 (safe houses, trap houses, fronts) and La Cattedrale (HQs, warehouses, labs, farms), each with its net a month, its crew and 📍. On top of every sub-page the Empire health card shows the net a month, the bottleneck and buildings that lose money. From here you build and link the production chain (farm → lab → warehouse → trap house → corner), open street lines and sell what is in the stash. Upgrades give every building one of two branches, each three tiers deep, and Street Prices tells you when to sell. Expansion follows the cities outside LA, each with its own 10-step story chain.
+
+| Sub-tab | What it is for |
+|---|---|
+| Holdings | Every legal business in a holding company of its branch, with an owner on paper (adult relative or made man, up to 30 companies in 2 branches), skills, and a boss per company. |
+| Estate | Safe and trap houses, rental properties from the property table (10 types × 5 wealth levels), estate managers; rent is clean on the 1st. |
+| Buildings | Everything you own (Bone 17 and La Cattedrale), crew fill, build countdown, net a month, file and 📍. |
+| Upgrades | Two branches × three tiers per building (e.g. trap: Fortified or Volume; front: Cash business or Respectable). |
+| Farms | Queen's Night plantations abroad: buy (needs land rights), first harvest after 7 months, link to a lab. |
+| Labs | Choose what each lab cooks, link it to a warehouse or the LA stash; precursors cost money monthly. |
+| Warehouses | Storage and garages, the hub of the chain; link them to trap houses; a crew lowers seizure risk. |
+| Street Lines | Your corners: product, purity, crew, daily dirty cash, heat and Bone 17 power; close a line to free its crew. |
+| Street Prices | Price index per drug and city; your sales, busts, the crackdown and shipments move LA's price. |
+| Production | The whole chain at a glance, with the bottleneck step in red. |
+| Stash & Inventory | What you hold in LA and abroad; sell to a fence (50%) or a wholesale buyer (80%), ship stock home. |
+| Expansion | Cities outside LA, one 10-step story chain each, adding monthly income and ⚡. |
+
+## 🎯 Missions
+Missions is where you send people to do the dirty work, and you never play the jobs yourself. You pick a team and a leader, watch the risk meter (guards, gang strength, heat, skill, intel) and the team travels on the map; the job resolves on its own and a report arrives. Targets are rival spots (scout, raid, burn, drive-by) and people (meet, kidnap, kill), and you can wear another gang's colours to frame them. Heists are bigger jobs with roles, prep steps and a cork planning board. Suggested targets rank scouted spots by loot ÷ risk, and timed offers appear when someone talks. Prisoners you take can be questioned, ransomed, freed or made to disappear.
+
+| Sub-tab | What it is for |
+|---|---|
+| Now | Teams on the way, expiring offers, rival strikes being planned, Suggested targets with PLAN RAID. |
+| Heists | Six heist kinds (armoured truck … casino vault): roles, prep steps, risk and loot on the planning board, then GO. |
+| Intel | The crime wall: every scouted spot and person under their gang and district, with red strings. |
+| Reports | Every job's result, newest first, with filters and the full report. |
+| Prisoners | People you hold: interrogate, ransom, release or make them disappear. |
+
+## 🚚 Logistics
+Logistics is how product, cash and people move. The Distribution view draws the whole road from plantation to corner and shows which links still need a ship or plane. The Fleet holds your 57 vehicle types: each needs its driver, trucker, captain or pilot and a garage, and heat ★ decides how often it is stopped. Cash Runs move street takings in bags from trap houses to fronts by van, and vans can be robbed or seized. The Transport Planner counts trips, time and cost before you commit, and Routes lists every link with distance and travel time. Shipments shows rival cargo seen this week (raid chances), and Contractors is where biker clubs will haul for you.
+
+| Sub-tab | What it is for |
+|---|---|
+| Distribution | Plantation → lab → stock abroad → in transit → warehouse → trap house → corner, filterable per product. |
+| Fleet | Buy vehicles, seat crews (or hire), park them in garages; the mini diagram shows where each vehicle is used. |
+| Cash Runs | Cash waiting at trap houses, van runs to fronts, risk per run, escort, SEND NOW. |
+| Transport Planner | Load × vehicle × from/to → trips, time and money. |
+| Routes | Every link with distance and travel time. |
+| Shipments | Rival shipments seen this week (blue lines on the map). |
+| Contractors | Biker clubs: open talks, then up to 4 routes each (monthly fee, less seizure risk). |
+
+## 👥 Family & Crew
+Family & Crew is everyone around Luis, from blood family to soldiers. A members card on every page counts the crew and the recruit pool. It starts with Luis himself (his five reputations and backstory) and his home, which climbs from the Florence house to the Palos Verdes estate. La Cattedrale's High Command is sworn in by blood oath on the Organigram, and made men get personal quests, can run a system as lieutenant or a district as capo, and ask the council before blood is spilled. Crew lists everyone who works for you, Recruit and Contacts bring new people in, and Crews puts them on building crews. Inside tracks everyone doing time for you, and Activities build your name in a place. The Family page shows the Virelli family, who stay out of the business under the Family Firewall.
+
+| Sub-tab | What it is for |
+|---|---|
+| Luis | Your character: fear, respect, honour, cred, image; look, backstory. |
+| Home | The home ladder (Florence house → Koreatown → Culver City → Beverly Hills → Palos Verdes) with perks and family events. |
+| Organigram | The High Command (blood oath, posts with bonuses) and the Bone 17 street ranks: City Crown, Set Commanders, Lieutenants. |
+| Quests | One personal quest per made man: three self-checking steps; finish = loyalty locked at 100 + a perk. |
+| Lieutenants | A made man runs Laundering, Street, Crews or Scouting with a standing order. |
+| Capos | A made man runs a district's business; raids need your OK, blood goes to the council. |
+| Inside | Fall guys in prison: family money, visits, yard protection, appeals, inmate recruits, flips. |
+| Crew | Everyone who works for you with status chips, skills, levels, badges and loyalty rings. |
+| Recruit | The recruit pool as x of y (grows with the empire); new faces on the 1st, people who wait too long move on; Comings and goings log. |
+| Crews | Building crews (division, security, cooking, plantation, front staff, council); ⚡ Fill. |
+| Activities | 102 events, district to world size, that build ⭐ standing, relations and intel. |
+| Family | The family tree from Nonna down: click an adult for a legal role (no trust cost) or the crew (splits the family, Nonna reacts); minors greyed until 18; births, weddings and relatives from Italy; send for family from Italy. |
+| Contacts | Named people to meet ($100), build trust, recruit at 75+. |
+
+## ⚔️ Underworld
+Underworld is the other players on the board. Rankings shows who is strongest in LA and the world, and the Connections Board draws the red threads from gangs to patrons such as La Eme, CJNG and the Bratva. The rival gangs play their own game: every week each makes a move by its character, starting wars, pushing into blocks, making alliances or coming for you. Street War lets you sell guns, broker truces, back a side for turf, or break a coalition that forms when you grow too fast. Gangs, Syndicates and Biker Clubs are the reference cards with history and relation. Diplomacy is where you sit down and sign monthly trade deals.
+
+| Sub-tab | What it is for |
+|---|---|
+| Rankings | Power in LA and the world; hitting a gang lowers it and its patron's. |
+| Street War | Wars, alliances, coalitions; sell guns, broker a truce, back a side, buy out a coalition member, the wire archive. |
+| Connections Board | Who answers to whom (gang → patron). |
+| Gangs | Every LA gang: districts, history, relation. |
+| Syndicates | The 14 world syndicates by tier, where they work, what they move. |
+| Biker Clubs | The biker clubs and their story. |
+| Diplomacy | Relations, sit-downs and monthly buy/sell trade deals. |
+
+## ★ Reputation
+Reputation shows your two big names, each from −100 to +100. ⚖️ Legal is how clean you look to banks, councils, judges and newspapers, and it opens bigger projects and better contacts. ☠ Underworld is how the street sees you. Under each bar sit the exact rows that add and cost points, each with an ⓘ on how it is counted. The two pull against each other: fear hurts the legal name, and looking too legal makes the street wonder. Standing by place shows your name in every district, city, state and continent, which lowers bribes, mission risk and project prices there.
+
+| Sub-tab | What it is for |
+|---|---|
+| Overview | ⚖️ Legal and ☠ Underworld bars with stages and the rows behind them; the five traits underneath. |
+| Standing by place | ⭐ standing per district, city, state and continent. |
+
+## 💰 Finances
+Finances is the money and the law. The Monthly Overview gives income and costs and a "where did my money go" bar chart, and Dirty Cash and Laundering turn street money into clean money through your fronts (fee 10%, less with a front manager). Real Estate & Investments holds Project Serrano Vista, and the Stock Market lets you trade shares, short and one day take Virelli Cultural Holdings public. Bribes & Law is the payroll of about 1,100 people in four columns, plus the city's crackdown meter. Cases is the law's side: a file per crime that climbs from patrol to RICO, with its witnesses, rats and media, and what you can do about each of them, from bribes to a fall guy.
+
+| Sub-tab | What it is for |
+|---|---|
+| Monthly Overview | Expected and actual income and costs, 6-month history, where the money went (20 categories). |
+| Dirty Cash | Cash that cannot be shown; buying with it raises heat. |
+| Laundering | Wash dirty cash through fronts up to their monthly revenue; Wash all. |
+| Real Estate & Investments | Serrano Vista and other long investments that pay back clean. |
+| Stock Market | 16 companies, dividends, shorts, insider-trading risk, the Virelli IPO. |
+| Bribes & Law | The payroll (political, military, law, working class), local and federal heat, the crackdown meter. |
+| Arrangements | The named officials (Watch Commander, Narcotics Liaison, Senator Function, Judicial Override, White Glove …) and the monthly flow: courier, dual ledger, perks, check-ins, insurance. |
+| Cases | Case files per crime: people (★ witnesses), scout/bribe/scare/kidnap/turn/kill, bodies, media, fall guys, RICO. |
+
+## 🏗️ Projects
+Projects are legal investments you back with your money, in the style of Vespara's Planetary Projects. They run from a $5M, one-year job to a $12B, ten-year mega project, in 38 types and 6 groups (housing, trade, storage, community, leisure, power). You pay 25% down and the rest in monthly calls, and any share may be dirty money, which raises the audit risk. When a project opens it pays clean money every month plus a perk. Bigger sizes unlock with your growth level and Legal reputation. Every project brings organisers and co-investors (bankers, judges, senators) who do favours once they like you.
+
+| Sub-tab | What it is for |
+|---|---|
+| Map | LA district map with project dots, filters and the place panel; open a project and JOIN. |
+| Places | Every place with projects on offer; ★ founders' rewards. |
+| My stakes | Your stakes: calls, dirty share, income, sell a stake. |
+| Contacts | Organisers and co-investors with relation and favours. |
+| Log | Every payment, income and project event. |
+
+## 📜 Dossier
+The Dossier is the story of your reign. Story Paths shows which roads your A/B/C/D choices opened, and the Journal lists every choice in colour. The Ledger keeps who owes whom, the Blood Rules hold La Cattedrale's six rules, and Front Pages collect what the papers wrote. The Hall of Fame shows your achievements and records, and the Epilogue opens at the Sovereign World Order with an ending set by your two reputations. Every Dossier page has a progress bar per story chapter.
+
+| Sub-tab | What it is for |
+|---|---|
+| Master Plans | The Los Angeles plan (14 steps) and La Cattedrale Ascends (10 steps), each line ticking itself off. |
+| Story Paths | The paths your choices opened. |
+| Journal | Every choice, newest first, colour-coded. |
+| The Ledger | Debts and monthly obligations both ways. |
+| Blood Rules | The six rules of La Cattedrale. |
+| Front Pages | Newspaper front pages about you. |
+| Hall of Fame | 41 achievements (bronze/silver/gold) and records. |
+| Epilogue | The four endings at the Sovereign World Order. |
+
+## 📖 Codex
+The Codex is the reference book, so the playing pages stay clean. It holds the prices and demand of every product and market, every building and vehicle with its numbers, every faction and who it answers to, and every named person in the files. How to Play has the short rules of each system. The Guide collects every page's ⓘ text, and every ⓘ in the game opens the Guide on its entry.
+
+| Sub-tab | What it is for |
+|---|---|
+| Products | Every drug: prices by purity, LA demand; Queen's Night locked until discovered. |
+| Queen's Night | The plant, the farms and Queens Powder, Gold Rocks and Liquid Gold. |
+| Markets | Monthly demand per hub city and drug. |
+| Buildings | Every building: price, monthly figures, build time, real-estate price table. |
+| Vehicles | All 57 vehicles with their numbers. |
+| Factions | Every faction and its patron. |
+| People | Everyone in the files with trust. |
+| How to Play | Short rules of every system. |
+| Guide | Every ⓘ text in one place. |
+
+## ⚙️ Menu
+The Menu is the housekeeping page. The game saves itself every in-game week, and here you can save now, export a save file (with your pictures) and import one. You set how many seconds a day lasts at ×1 (normal is 4 s). New game starts over on 1 November 2025, and About shows the version and the seed. The version line now says v22.
+
+---
+
+**Top bar (on every tab):** dirty and clean cash, empire title, local 🔥 and federal 🦅 heat, the current goal chip, play and ×1–×8 speed, date and time, ⧉ Map window and ⛶ full screen. **Bottom right:** the Log (filters, never pauses).

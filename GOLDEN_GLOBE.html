@@ -512,6 +512,44 @@ details.card summary{cursor:pointer;list-style:none}details.card summary::-webki
 #map2 .s21{fill:#1d1a16;stroke:#11161a;cursor:pointer}#map2 .s21.open{fill:#6a5a30;stroke:#e6c46c}#map2 .s21.lock{fill:#3a3226;stroke:#8a6d2c}#map2 .s21.oth:hover{fill:#3a3226}
 #map2 .ct21{cursor:pointer}#map2 .ct21 circle{fill:#3a1814;stroke:#e6c46c}#map2 .ct21.la circle{fill:#e6c46c;stroke:#2a1406}#map2 .ct21 text{fill:#f1deb0;stroke:#0d0806;paint-order:stroke;font-family:Georgia,serif}#map2 .ct21.lock text{fill:#a89a7a}
 #map2 .rg21{cursor:pointer}
+/* ---------- v22: members, family tree, holdings, estate, master plans, arrangements ---------- */
+.m22 .v9sum{grid-template-columns:repeat(9,minmax(120px,1fr))}
+.tw22{overflow-x:auto;padding:10px 0 16px;margin:6px 0;border:1px solid var(--line);background:radial-gradient(ellipse at top,#21180f,#120d09)}
+.tree22,.tree22 ul{list-style:none;margin:0;padding:0;display:flex;justify-content:center}
+.tree22 ul{padding-top:18px;position:relative}
+.tree22 li{position:relative;padding:18px 6px 0;display:flex;flex-direction:column;align-items:center}
+.tree22 li::before,.tree22 li::after{content:"";position:absolute;top:0;right:50%;width:50%;height:18px;border-top:2px solid var(--gold)}
+.tree22 li::after{right:auto;left:50%;border-left:2px solid var(--gold)}
+.tree22 li:only-child::before,.tree22 li:only-child::after{display:none}.tree22 li:only-child{padding-top:0}
+.tree22 li:first-child::before,.tree22 li:last-child::after{border:0 none}
+.tree22 li:last-child::before{border-right:2px solid var(--gold);border-radius:0 6px 0 0}.tree22 li:first-child::after{border-radius:6px 0 0 0}
+.tree22 ul ul::before{content:"";position:absolute;top:0;left:50%;height:18px;border-left:2px solid var(--gold)}
+.tree22>li{padding-top:0}.tree22>li::before,.tree22>li::after{display:none}
+.fc22{display:flex;align-items:center;gap:4px}
+.rt22{font-family:var(--display);letter-spacing:.06em;color:var(--gold2);border:1px solid var(--gold);padding:6px 12px;background:#2a1d12;white-space:nowrap}
+.pc22{width:118px;min-height:118px;padding:6px 4px;text-align:center;background:linear-gradient(#2a1f15,#1a130d);border:1px solid var(--line);border-radius:6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .15s,opacity .15s}
+.pc22:hover{transform:translateY(-2px);border-color:var(--gold2)}
+.pc22 b{font-size:13px;line-height:1.15}.pc22 .ag22{font-size:11px;color:var(--ink2)}.pc22 .rl22{font-size:13px;min-height:16px}.pc22 .tr22{font-size:11px;color:#e88}
+.pc22.mn22{opacity:.45;filter:grayscale(.7);cursor:default}.pc22.dim22{opacity:.25}.pc22.me22{border-color:var(--gold2);box-shadow:0 0 10px #c9a24a66}
+.ini22{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:3px solid var(--gold);background:#120d09;font-family:var(--display);font-size:16px;color:var(--gold2)}
+.amp22{font-size:15px}
+.lockline{color:#c9b98f;border-left:3px solid #777;padding-left:8px}
+.sk22{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-bottom:8px}
+.ow22{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-bottom:10px}
+.o22{display:flex;flex-direction:column;gap:5px;cursor:pointer}.o22.on{border-color:var(--gold2);box-shadow:0 0 10px #c9a24a55}
+.oh22{display:flex;align-items:center;gap:8px}.oh22 .small{color:var(--gold);letter-spacing:.08em}
+.next22{justify-content:center;align-items:center;border-style:dashed;cursor:default}
+.flow22 .card{cursor:default}
+.br22{border:1px solid #6b4fa3;background:#1a1426;padding:8px;margin:8px 0;border-radius:4px}
+.bh22{margin-bottom:6px;color:#d7c2ff}
+.cg22{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.co22{display:flex;flex-direction:column;gap:3px;border:1px solid var(--line);background:#20170f;padding:7px;border-radius:4px}.co22.nb22{border-color:#8e1f1a}
+.ci22{font-size:20px}
+.mp22{margin:6px 0}.mp22.done{opacity:.75}.mp22.now{border-color:var(--gold2)}.mp22 summary{cursor:pointer}
+.stamp22{display:inline-block;transform:rotate(-4deg);border:2px solid #5fd35f;color:#5fd35f;font-family:var(--display);padding:0 6px;letter-spacing:.08em}
+.qn22{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.qn22 p{line-height:1.55}
+.ca22{border-color:var(--gold)}
+@media (prefers-reduced-motion:reduce){.pc22{transition:none}.pc22:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -563,7 +601,7 @@ details.card summary{cursor:pointer;list-style:none}details.card summary::-webki
 <script>
 /* ================= GOLDEN GLOBE — DATA ================= */
 "use strict";
-const BUILD_ID = "v12 (2026-12-01)";
+const BUILD_ID = "v22 (2026-12-01)";
 
 /* ---------- products (US DISTRIBUTION TAB / PRODUCTION INFO) ---------- */
 const PRODUCTS = [
@@ -8014,6 +8052,640 @@ const MORE_NEWS = {
 Object.keys(MORE_NEWS).forEach(k=>{NEWS_T[k]=(NEWS_T[k]||[]).concat(MORE_NEWS[k]);});
 /* rival strikes on your buildings make the wire too (only what witnesses saw) */
 const _sb21=strikeBack; strikeBack=function(t,day){_sb21(t,day);try{newsT16("hit",{d:dn16(t.dist),c:pick(rng(G.seed+t.id),["two men in a dark sedan","men in hoodies","a car with no plates","\"three or four guys\""])},t.dist);}catch(e){}};
+</script>
+<script>
+/* ================= GOLDEN GLOBE — v22a: MEMBERS AND THE RECRUIT POOL; THE FAMILY TREE (roles, coming of age, births, weddings, family from Italy); BONE 17 STREET RANKS =================
+   Owner's request (Session 6): a members tracker; a recruit pool shown as "x of y" that grows with the empire, gets new faces on the 1st and loses people who move on;
+   a family tree from Nonna down, every adult clickable for a role. Legal roles (holding owner on paper, estate manager, company boss) cost no family trust.
+   Crew and Bone 17 ranks split the family: some like the life, some do not, and Nonna reacts. Minors stay greyed out until they turn 18. All numbers [PROPOSED]. */
+"use strict";
+/* ---------- state ---------- */
+function v22Fix(o){
+	o.pool22=o.pool22||{list:[],log:[],hist:[],m:-1,cap:0,arr:0,left:0,seq:0};
+	o.b17r22=o.b17r22||{crown:"",set:["","",""],lt:["","","","","",""]};
+	o.hold22=o.hold22||{owners:[],co:{},seq:0,init:0};
+	o.est22=o.est22||{mgr:[],props:[],seq:0};
+	o.mp22=o.mp22||{done:{},init:0,qpHome:0};
+	o.arr22=o.arr22||{p:{},courier:"",ledger:1,perks:"",checkin:""};
+	o.bk22=o.bk22||{};
+	o.ui=o.ui||{};
+	famInit22(o); holdInit22(o);
+	if(!o.fam22.dn){o.fam22.dn=1;const t=(o.trust||{})["Danny & Nina Virelli"];if(t!=null){o.trust["Daniel “Danny” Virelli"]=t;o.trust["Nina Virelli"]=t;}}
+	return o;
+}
+const _ns22=newState; newState=function(seed){return v22Fix(_ns22(seed));};
+const _up22=upgrade; upgrade=function(o){const had=!!(o&&o.fam22);o=_up22(o);if(!had){const t=(o.trust||{})["Danny & Nina Virelli"];if(t!=null){o.trust["Daniel “Danny” Virelli"]=t;o.trust["Nina Virelli"]=t;}}return v22Fix(o);};
+
+/* ================= the recruit pool ================= */
+const LEAVE22 = [g=>"joined the "+fn22(g),g=>"joined the "+fn22(g),g=>"went over to the "+fn22(g),()=>"moved to Fresno to work for an uncle",()=>"took a straight job at the port",
+	()=>"enrolled at community college",()=>"was picked up by the LAPD on an old warrant",()=>"went back to Mexico",()=>"signed on with a crew in Long Beach",()=>"settled down — a new baby, a new life",
+	()=>"joined the Army",()=>"stopped waiting when nobody called",()=>"found work on a fishing boat in San Pedro"];
+function fn22(g){return (FAC[g]||{n:"a rival gang"}).n;}
+function b17r22(){return G.b17r22||{crown:"",set:[],lt:[]};}
+/* pool size: 20 + Street Cred + Respect ÷ 2 + 2 per district with Bone 17 buildings + 5 per open state + 5 City Crown + 4 per Set Commander (max 150) [PROPOSED] */
+function poolCap22(){const own=G.own||[],R=b17r22(),b17d=DISTRICTS.filter(d=>own.some(o=>o.dist===d.id&&o.grp==="b17")).length;
+	return Math.min(150,20+Math.round(Math.max(0,G.rep.cred||0)+Math.max(0,G.rep.respect||0)*.5)+b17d*2+Object.keys(G.states||{}).length*5+(rk22ok(R.crown)?5:0)+R.set.filter(rk22ok).length*4);}
+function rk22ok(n){return !!n&&G.crew.includes(n)&&crewStatus(n)!=="dead";}
+function poolSrc22(){return RSRC.filter(S=>!S.story&&S.s&&S.loy);}
+function genCand22(key,used){
+	const r=rng(G.seed+"|rec22|"+key),srcs=poolSrc22(),S=srcs[Math.floor(r()*srcs.length)];
+	const gangs=Object.entries(FAC).filter(([k,f])=>f.kind==="gang"&&DISTRICTS.some(d=>d.pw.some(p=>p[0]===k))).map(([k])=>k);
+	const st=S.s.map(([a,b])=>a+Math.floor(r()*(b-a+1))),bf=(S.buffs||[]),buff=bf.length&&r()<(S.buff||0)?pick(r,bf):null;
+	const loy=S.loy[0]+Math.floor(r()*(S.loy[1]-S.loy[0]+1)),fe=S.fee||[500,1500],fee=Math.round((fe[0]+r()*(fe[1]-fe[0]))/100)*100;
+	const home=pick(r,DISTRICTS.filter(d=>d.pw.length)).id,gang=pick(r,gangs),cont=S.id==="farm"?((findPlace(((G.own||[]).find(o=>o.k==="farm")||{}).dist)||{}).cont||"na"):null;
+	const ro=S.roles||["runner"],roles=ro.slice(0,2+Math.floor(r()*Math.max(1,ro.length-1)));
+	const n=v9Name(r,S.id==="farm"&&cont==="eu"?"ita":(S.nm||"usa"),used,S.id==="church"||S.id==="chem"?0:.5);used.add(n);
+	return {id:"p22|"+key,src:S.id,n,st:[...st,buff],loy,fee,wage:S.wage,roles,home,gang:S.id==="defect"||S.id==="prison"?gang:null,cont,plant:S.id==="defect"&&r()<.2,day:Math.floor(G.t),g2:gang};
+}
+function pool22Ensure(){const P=G&&G.pool22;if(!P||MAPWIN||P.m!==-1)return;P.m=Math.floor(G.t/30);P.cap=poolCap22();
+	const used=new Set(G.crew),k=Math.round(P.cap*.6);for(let i=0;i<k;i++)P.list.push(genCand22(Math.floor(G.t)+"|"+(P.seq++),used));}
+/* the 1st of the month: people who waited 20+ days may move on (22%), then new faces arrive (30% of the pool size, at least 2, never above the size) */
+function pool22Monthly(day){
+	const P=G.pool22;pool22Ensure();P.cap=poolCap22();const used=new Set([...G.crew,...P.list.map(c=>c.n)]);let left=0,arr=0;
+	P.list=P.list.filter(c=>{if((G.hired||{})[c.id])return false;if(day-c.day<20)return true;
+		if(frac(G.seed,"lv22",c.id,day)<.22){left++;const i=Math.floor(frac(G.seed,"lvw22",c.id)*LEAVE22.length);P.log.push({d:day,n:c.n,src:c.src,k:"left",x:LEAVE22[i](c.g2||"e18")});return false;}return true;});
+	const extra=b17r22().lt.filter(rk22ok).length,want=Math.max(2,Math.round(P.cap*.3))+extra,room=Math.max(0,P.cap-P.list.length);
+	for(let i=0;i<Math.min(want,room);i++){const c=genCand22(day+"|"+(P.seq++),used);P.list.push(c);arr++;P.log.push({d:day,n:c.n,src:c.src,k:"new",x:"came looking for work"});}
+	P.hist.push({d:day,cap:P.cap,size:P.list.length,arr,left});if(P.hist.length>24)P.hist.shift();if(P.log.length>300)P.log.splice(0,P.log.length-300);P.arr=arr;P.left=left;
+	if(arr||left)log("ops",`📥 Recruit pool: ${arr} new face${arr===1?"":"s"}, ${left} moved on. ${P.list.length} of ${P.cap} available.`);
+}
+const _vp22=v9Pool; v9Pool=function(){if(!G||!G.pool22)return _vp22();pool22Ensure();V9P.wk=v9Week();V9P.seed=G.seed;V9P.list=G.pool22.list;return _vp22();};  /* the v9 cache now holds the monthly pool, so the v10 traits still apply */
+const _hire22=v9Hire; v9Hire=function(id){_hire22(id);const P=G.pool22;if(P&&(G.hired||{})[id]){const c=P.list.find(x=>x.id===id);if(c)P.log.push({d:Math.floor(G.t),n:c.n,src:c.src,k:"hired",x:"joined you"});P.list=P.list.filter(x=>x.id!==id);}};
+/* ---------- members ---------- */
+function members22(){const alive=G.crew.filter(n=>crewStatus(n)!=="dead"),R=G.recruits||{},M=G.made||{};
+	const catt=alive.filter(n=>n==="Luis Virelli"||M[n]||["farm","chem"].includes((R[n]||{}).src)).length;
+	return {all:alive.length,catt,b17:alive.length-catt,made:alive.filter(n=>M[n]).length,fam:alive.filter(n=>fam22Is(n)).length,inside:alive.filter(n=>["in prison","in custody"].includes(crewStatus(n))).length};}
+function membersCard22(){const M=members22(),P=G.pool22||{},av=v9Pool().filter(c=>!(G.hired||{})[c.id]).length,cap=P.cap||poolCap22();
+	return `<div class="m22">${sum10([card10("👥","Members",M.all),card10("🦴","Bone 17",M.b17),card10("⛪","La Cattedrale",M.catt),card10("🩸","Made men",M.made),card10("🏠","Family in the business",M.fam),card10("⛓️","Inside",M.inside,M.inside?"bad":""),card10("📥","Recruit pool",av+" / "+cap),card10("➕","New last month",P.arr||0),card10("➖","Left last month",P.left||0,(P.left||0)>(P.arr||0)?"bad":"")])}</div>`;}
+function poolSection22(){const P=G.pool22,F=G.ui.pf22||"all",L=P.log.filter(x=>F==="all"||x.k===F).slice().reverse().slice(0,120),src=id=>{const S=RSRC.find(s=>s.id===id);return S?S.ic+" "+S.n:id;};
+	let h=`<h3 style="margin-top:14px">📥 Comings and goings ${ii("The pool holds up to "+P.cap+" people. Size: 20 + Street Cred + half your Respect + 2 per district with a Bone 17 building + 5 per open state + 5 for a City Crown + 4 per Set Commander (max 150). On the 1st, people who waited 20 days or more may move on (22% each) and new faces arrive (30% of the size, +1 per Bone 17 lieutenant). [PROPOSED numbers]")}</h3>`;
+	h+=P.hist.length?T(["Month","Pool size","Available","New","Moved on"],P.hist.slice().reverse().map(x=>[fmtDate(x.d,1),x.cap,x.size,`<span class="ok">+${x.arr}</span>`,`<span class="bad">−${x.left}</span>`])):`<p class="muted">The first month has not turned yet.</p>`;
+	h+=`<div class="v12f" style="margin-top:8px">${[["all","☰ All"],["new","➕ New"],["left","➖ Moved on"],["hired","✅ Hired"]].map(([k,l])=>`<button class="btn ${F===k?"gold":"ghost"}" data-pf22="${k}">${l}</button>`).join("")}</div>`;
+	return h+(L.length?T(["Date","Name","Source","What happened"],L.map(x=>[fmtDate(x.d,1),`<b>${esc(x.n)}</b>`,esc(src(x.src)),x.k==="left"?`<span class="bad">${esc(x.x)}</span>`:x.k==="hired"?`<span class="ok">${esc(x.x)}</span>`:esc(x.x)])):`<p class="muted">Nothing yet.</p>`);}
+
+/* ================= the family ================= */
+const NONNA22="Nonna “Mamma Lupa” Virelli", PAOLO22="Uncle Paolo Virelli", ELENA22="Elena Virelli", SOFIA22="Aunt Sofia Virelli", ALE22="Alessandro Virelli", LUCIA22="Aunt Lucia Virelli", MEL22="Aunt Carmela “Mel” Virelli", VIN22="Vincent Virelli", SER22="Serena Virelli", ROSIE22="Rosetta “Rosie” Virelli";
+/* who is whose (CONNECTIONS/00. Character Tables.docx); att = how they feel about the life: −2 hates it … +2 likes it [PROPOSED] */
+const FAMREL22 = {
+	[NONNA22]:{g:0,att:0},[LUCIA22]:{g:0,att:-1},
+	[PAOLO22]:{g:1,par:[NONNA22],sp:ELENA22,att:-2},[ELENA22]:{g:1,sp:PAOLO22,inl:1,att:0},
+	[SOFIA22]:{g:1,par:[NONNA22],sp:ALE22,att:-1},[ALE22]:{g:1,sp:SOFIA22,inl:1,att:1},
+	[MEL22]:{g:1,par:[LUCIA22],sp:VIN22,att:-2},[VIN22]:{g:1,sp:MEL22,inl:1,att:1},
+	[SER22]:{g:2,par:[PAOLO22,ELENA22],att:0},"Marco Virelli":{g:2,par:[PAOLO22,ELENA22],att:1},"Angelo Virelli":{g:2,par:[PAOLO22,ELENA22],att:2},
+	[ROSIE22]:{g:2,par:[SOFIA22,ALE22],att:-1},"Lorenzo “Enzo” Virelli":{g:2,par:[SOFIA22,ALE22],att:2},
+	"Francesco “Frankie” Virelli":{g:2,par:[MEL22,VIN22],att:2},"Armando “Mando” Virelli":{g:2,par:[MEL22,VIN22],att:1},"Gianna Virelli":{g:2,par:[MEL22,VIN22],att:1},
+	"Luis Virelli":{g:2,par:[NONNA22],raised:1,att:2},"Mateo Virelli":{g:3,par:[SER22],att:0},
+	"Daniel “Danny” Virelli":{g:3,par:[ROSIE22],att:0},"Nina Virelli":{g:3,par:[ROSIE22],att:0}
+};
+function famInit22(o){if(o.fam22&&o.fam22.p)return;const P={},seed=o.seed||"";o.trust=o.trust||{};
+	const add=(n,age,tr,who,job)=>{const R=FAMREL22[n]||{g:2,att:0};P[n]={n,b:-Math.round(age*365.25+frac(seed,"bd22",n)*360),par:R.par||[],sp:R.sp||"",g:R.g,inl:R.inl||0,att:R.att,raised:R.raised||0,from:"orig",who,job,ad:age>=18?1:0};
+		if(o.trust[n]==null)o.trust[n]=tr;};
+	FAMILY.forEach(f=>{if(f[0]==="Danny & Nina Virelli"){const t=o.trust[f[0]];add("Daniel “Danny” Virelli",14,t!=null?t:90,"Rosie's son, Nina's twin. Sharp and athletic.","Student");add("Nina Virelli",13,t!=null?t:91,"Rosie's daughter, Danny's twin. Watches everything.","Student");return;}
+		add(f[0],f[1],f[2],String(f[3]).replace(/\s*\(Minors? — family only\.\)/,""),f[4]);});
+	o.fam22={p:P,log:[],seq:0,imp:[],cur:null};}
+function fam22Is(n){return !!(G&&G.fam22&&G.fam22.p[n])&&n!=="Luis Virelli"&&G.fam22.p[n].from!=="friend";}
+function age22(p){return Math.floor((G.t-p.b)/365.25);}
+function adult22(p){return age22(p)>=18;}
+function first22(n){n=String(n||"");if(n===NONNA22)return "Nonna";const m=n.match(/“([^”]+)”/);return m?m[1]:n.replace(/^(Uncle|Aunt) /,"").split(" ")[0];}
+function short22(n){const m=String(n).match(/“([^”]+)”/);return m?m[1]+" "+String(n).split(" ").slice(-1)[0]:String(n).replace(/^(Uncle|Aunt) /,"");}
+function att22(a){return a>=2?["😈","Likes the life","#ff5a46"]:a===1?["🙂","Curious about it","#e8a24a"]:a===0?["😐","Stays out of it","#bba77a"]:a===-1?["🙁","Disapproves","#7aa2d6"]:["😠","Hates it","#4a7ad6"];}
+function famLog22(x){const F=G.fam22;F.log.push({d:Math.floor(G.t),x});if(F.log.length>200)F.log.splice(0,F.log.length-200);}
+function trust22(n){return G.trust[n]!=null?G.trust[n]:80;}
+/* the roles a person holds */
+function roles22(n){const out=[],H=G.hold22,E=G.est22,R=b17r22();
+	if(H.owners.some(s=>s.n===n))out.push(["⚖️","Holding owner (on paper)",1]);
+	if(E.mgr.some(s=>s.n===n))out.push(["🏠","Estate manager",1]);
+	const bs=Object.values(H.co).filter(c=>c.boss===n).length;if(bs)out.push(["🏪","Boss of "+bs+" compan"+(bs===1?"y":"ies"),1]);
+	if(G.crew.includes(n)&&n!=="Luis Virelli"&&crewStatus(n)!=="dead")out.push(["🦴","In the crew",0]);
+	if(R.crown===n)out.push(["👑","Bone 17 City Crown",0]);if(R.set.includes(n))out.push(["🏅","Bone 17 Set Commander",0]);if(R.lt.includes(n))out.push(["🥈","Bone 17 Lieutenant",0]);
+	if((G.made||{})[n])out.push(["🩸","Made man",0]);const hc=Object.entries(G.hc||{}).find(([k,v])=>v===n);if(hc)out.push(["⛪",hc[0],0]);
+	return out;}
+function inBiz22(n){return roles22(n).some(r=>!r[2]);}
+function onPaper22(n){return roles22(n).some(r=>r[2]);}
+/* crew stats for a relative who joins: from the job [PROPOSED] */
+function famSt22(p){const j=(p.job+" "+p.who).toLowerCase();let st=[1,1,1,2];
+	if(/boxer|auto/.test(j))st=[3,1,3,2];else if(/butcher|blade|knives/.test(j))st=[3,1,2,1];else if(/runner|hustle|street/.test(j))st=[2,3,2,2];else if(/book|admin|numbers|paper/.test(j))st=[0,2,1,3];
+	else if(/cook|grill|waitress|orders/.test(j))st=[1,1,2,3];else if(/delivery|security|tire iron/.test(j))st=[2,2,3,1];
+	if(age22(p)>=60)st[0]=0;return [...st,null];}
+function famJoin22(n){const p=G.fam22.p[n];if(!p||!adult22(p)||G.crew.includes(n))return;
+	v10AddRecruit(n,"family",famSt22(p),["manager","runner","enforcer"],trust22(n),2000);p.joined=Math.floor(G.t);
+	famLog22(`${n} joined the crew.`);log("ops",`🦴 ${n} is in the crew now.`);famOpinion22(n,"crew");celebrate("IN THE FAMILY BUSINESS");}
+/* the family splits: those who like the life move up, those who hate it move down; parents and partners feel it twice */
+function famOpinion22(n,kind){const P=G.fam22.p,me=P[n];if(!me||me.from==="friend")return;const k=kind==="crew"?1:.5,ch=[];
+	Object.values(P).forEach(m=>{if(m.n===n||m.n==="Luis Virelli"||!adult22(m)||m.from==="friend")return;let d=m.att*2*k;
+		if((me.par||[]).includes(m.n)||me.sp===m.n||(m.par||[]).includes(n))d+=m.att<0?-4*k:m.att>0?2*k:-1*k;d=Math.round(d);if(d){bump([m.n],d);ch.push([m.n,d]);}});
+	ch.sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
+	alert({ic:"🏠",imp:1,cat:"story",title:`The family hears about ${first22(n)}`,lines:[kind==="crew"?`${short22(n)} is in the business now. Some at the table are proud; some will not look at you.`:`${short22(n)} has a Bone 17 rank. The street will know the Virelli name.`],
+		table:ch.slice(0,8).map(([m,d])=>[short22(m),(d>0?"+":"")+d+" trust"])});
+	if(P[NONNA22]&&(!G.fam22.cur||G.fam22.cur.n!==n))storyQueue("nonna22",0,{n,kind});}
+/* ---------- Nonna reacts ---------- */
+STORY.push({id:"nonna22",pri:72,once:false,cond:()=>false,
+	title:a=>{a=a||G.fam22.cur||{};return a.n===NONNA22?"Mamma Lupa Takes a Chair":"Nonna Knows — "+first22(a.n);},
+	text:a=>{a=a||{};G.fam22.cur=a;const nm=first22(a.n);
+		if(a.n===NONNA22)return [`Sunday. The table is set for fourteen. Nonna does not sit at the head of it; she sits at your right hand, and she puts her reading glasses on the table like a pistol.`,`"I ran the butcher shop for forty years. I know every cop's mother on Florence Avenue. You think I don't know what you do? Give me a chair, Luis. Not a gun. A chair."`];
+		return [`Sunday dinner. Nonna puts down the ladle before the sauce reaches the plates.`,`"${nm} comes home when the bakery opens. New shoes. A new phone. A new way of looking at the door." She does not raise her voice. She never has to. "I raised you, Luis. Don't lie to me at my own table."`,`Across the table, the cousins who like the life are trying not to smile. The others are looking at their plates.`];},
+	choices:a=>{a=a||{};const nn=()=>a.n||(G.fam22.cur||{}).n,dislike=()=>Object.values(G.fam22.p).filter(m=>m.att<0&&adult22(m)&&m.from!=="friend").map(m=>m.n),like=()=>Object.values(G.fam22.p).filter(m=>m.att>0&&adult22(m)&&m.from!=="friend").map(m=>m.n),all=()=>Object.values(G.fam22.p).filter(m=>adult22(m)&&m.from!=="friend").map(m=>m.n);
+		if(nn()===NONNA22)return [A_("Give her the chair — her word, never a gun","Honour +2. The whole family +2.",()=>{G.rep.honour+=2;bump(all(),2);G.fam22.cur=null;}),
+			B_("Let her keep the books of Nonna's Cuts","Respect +1. Elena and Paolo +3: the books stay in the family.",()=>{G.rep.respect+=1;bump([PAOLO22,ELENA22],3);G.fam22.cur=null;}),
+			C_("Let her choose the next made man","Respect +2. Paolo −5: his mother in this is too much.",()=>{G.rep.respect+=2;bump([PAOLO22],-5);G.fam22.cur=null;}),
+			D_("Make her the Godmother of the crypt","Fear +3, Respect +2. Everyone who hates the life −5.",()=>{G.rep.fear+=3;G.rep.respect+=2;bump(dislike(),-5);G.fam22.cur=null;})];
+		return [A_("Tell her the truth","Honour +1. Nonna −3, but the whole family +1: no lies at this table.",()=>{G.rep.honour+=1;bump([NONNA22],-3);bump(all(),1);G.fam22.cur=null;}),
+			B_("Give them a clean job on paper too","$5,000 for a real payslip. Nonna −1; their loyalty +5.",()=>{payAny(5000);bump([NONNA22],-1);const R=(G.recruits||{})[nn()];if(R)R.loy=Math.min(100,R.loy+5);G.fam22.cur=null;}),
+			C_("Say nothing — let her hear it from the cousins","Nonna −8. The cousins who like the life +2.",()=>{bump([NONNA22],-8);bump(like(),2);G.fam22.cur=null;}),
+			D_("Tell her the business is not her business anymore","Fear +2, Respect +1. Nonna −15; everyone who disapproves −3.",()=>{G.rep.fear+=2;G.rep.respect+=1;bump([NONNA22],-15);bump(dislike(),-3);G.fam22.cur=null;})];}});
+/* ---------- the family grows: coming of age, births, weddings, relatives from Italy ---------- */
+const ITOWN22 = ["Palermo","Corleone","Catania","Reggio Calabria","Gioia Tauro","Naples","Bari","Agrigento"];
+function famName22(r,last){const F=G.fam22.p;for(let i=0;i<30;i++){const n=pick(r,NM.ita[0])+" "+(last||"Virelli");if(!F[n]&&!G.crew.includes(n)&&!CREWSTATS[n])return n;}return pick(r,NM.ita[0])+" "+(last||"Virelli")+" II";}
+function famAdd22(p,tr){G.fam22.p[p.n]=Object.assign({par:[],sp:"",g:2,inl:0,att:0,raised:0,who:"",job:"",ad:0},p);G.trust[p.n]=tr;}
+function famMonthly22(day){const F=G.fam22,P=F.p,list=Object.values(P);
+	list.forEach(p=>{if(!p.ad&&adult22(p)){p.ad=1;famLog22(`${p.n} turned 18.`);alert({ic:"🎂",cat:"story",title:`${short22(p.n)} turned 18`,lines:["An adult now: no longer only family background. Whether they ever step into the business is their choice — and yours."]});}});
+	/* births: a couple where the younger partner is 20–44, fewer than 4 children: 1.2% a month */
+	list.filter(p=>!p.inl&&p.sp&&P[p.sp]).forEach(p=>{const y=Math.min(age22(p),age22(P[p.sp])),kids=list.filter(c=>(c.par||[]).includes(p.n)).length;
+		if(y<20||y>44||kids>=4||frac(G.seed,"birth22",p.n,day)>=.012)return;const r=rng(G.seed+"|baby22|"+p.n+"|"+day),n=famName22(r);
+		famAdd22({n,b:Math.floor(G.t),par:[p.n,p.sp],g:p.g+1,att:Math.floor(frac(G.seed,"att22",n)*5)-2,from:"born",who:`Child of ${short22(p.n)} and ${short22(p.sp)}.`,job:"—"},100);
+		famLog22(`${n} was born to ${short22(p.n)} and ${short22(p.sp)}.`);alert({ic:"👶",cat:"story",title:"A new Virelli: "+short22(n),lines:[`${short22(p.n)} and ${short22(p.sp)} have a baby. Nonna lights a candle at San Sepolcro.`]});bump([p.n,p.sp],2);});
+	/* weddings: an unmarried blood relative 21–40: 0.6% a month */
+	list.filter(p=>!p.inl&&!p.sp&&p.from!=="friend"&&age22(p)>=21&&age22(p)<=40).forEach(p=>{if(frac(G.seed,"wed22",p.n,day)>=.006)return;famWed22(p,rng(G.seed+"|wed22|"+p.n+"|"+day),"");});
+	/* family from Italy on their own: 2% a month, 4% once you have friends in Europe */
+	if(frac(G.seed,"ita22",day)<(contState("eu").open?.04:.02))famItaly22("rel",rng(G.seed+"|it22|"+day),"");
+}
+function famWed22(p,r,via){const it=/old country/.test(via),nmS=it?pick(r,NM.ita[0])+" "+pick(r,NM.ita[1]):pick(r,[...NM.ita[0],...NM.usa[0]])+" "+pick(r,[...NM.ita[1],...NM.usa[1],...NM.lat[1]]);if(G.fam22.p[nmS])return;
+	const ag=Math.max(18,age22(p)+Math.floor(r()*7)-3);famAdd22({n:nmS,b:Math.floor(G.t-ag*365.25-r()*300),sp:p.n,g:p.g,inl:1,att:Math.floor(r()*5)-2,from:"married",who:`Married ${short22(p.n)}${via?" — "+via:""}.`,job:pick(r,["Nurse","Teacher","Mechanic","Accountant","Chef","Real-estate agent","Bartender","Electrician"]),ad:1},70+Math.floor(r()*20));
+	p.sp=nmS;famLog22(`${p.n} married ${nmS}${via?" ("+via+")":""}.`);alert({ic:"💍",cat:"story",title:`A Virelli wedding: ${short22(p.n)} and ${nmS}`,lines:["Two hundred guests at San Sepolcro, a band from Glendale, and an envelope on every table. The family is bigger."]});bump([NONNA22],2);}
+function famItaly22(kind,r,via){const town=pick(r,ITOWN22),ag=kind==="friend"?22+Math.floor(r()*30):20+Math.floor(r()*36),n=kind==="friend"?famName22(r,pick(r,NM.ita[1])):famName22(r);
+	famAdd22({n,b:Math.floor(G.t-ag*365.25-r()*300),g:ag>40?1:2,att:Math.floor(r()*4)-1,from:kind==="friend"?"friend":"italy",who:kind==="friend"?`A friend of the family from ${town}.`:`A relative from ${town} — Nonna's side.`,job:pick(r,["Fisherman","Baker","Olive grower","Carpenter","Butcher","Seamstress","Mechanic","Waiter"]),ad:1},kind==="friend"?75:85+Math.floor(r()*10));
+	famLog22(`${n} arrived from ${town}${via?" ("+via+")":""}.`);alert({ic:"🇮🇹",cat:"story",title:(kind==="friend"?"A friend of the family arrives: ":"Family from the old country: ")+short22(n),lines:[`${short22(n)} lands at LAX from ${town} with one suitcase and a jar of Nonna's sister's sauce.`]});return n;}
+/* sending for family from Italy (a trip with an escort, or the slow way through the parish) */
+const IMP22 = {rel:["🇮🇹","A relative",12000,"A cousin or a nephew from Nonna's side. Adult, family."],friend:["🤝","A friend of the family",8000,"Not blood. Can be hired like any recruit; no family opinions."],wed:["💍","A spouse for a cousin",15000,"An arranged wedding: an unmarried adult cousin marries someone from the old country."]};
+function famImport22(k,esc_,to){const I=IMP22[k];if(!I)return;if(clean()+G.dirty<I[2]){toast("Not enough money: "+money(I[2])+" needed.");return;}
+	if(k==="wed"){const p=G.fam22.p[to];if(!p||p.sp||!adult22(p)){toast("Pick an unmarried adult cousin.");return;}}
+	payAny(I[2]);const days=esc_?21:45;if(esc_){G.crewState[esc_]={st:"in Italy",until:G.t+days};}
+	G.fam22.imp.push({k,to:to||"",esc:esc_||"",day:Math.floor(G.t)+days,seq:G.fam22.seq++});famLog22(`Sent for ${I[1].toLowerCase()} from Italy${esc_?" — "+esc_+" goes to fetch them":" — through the parish in Palermo"}.`);
+	toast(`${I[0]} On the way: ${days} days.`);renderPage("crew");}
+function famImpDaily22(day){const F=G.fam22;if(!F.imp.length)return;F.imp=F.imp.filter(x=>{if(day<x.day)return true;const r=rng(G.seed+"|imp22|"+x.seq);
+	if(x.k==="wed"){const p=F.p[x.to];if(p&&!p.sp)famWed22(p,r,"from the old country");}else famItaly22(x.k,r,x.esc?"brought by "+x.esc:"through the parish");return false;});}
+
+/* ---------- Bone 17 street ranks (they were placeholders) ---------- */
+const B17R22 = [["crown","👑 City Crown","Runs the city's turf","Recruit pool +5, Street Cred +1 a month",1],["set","🏅 Set Commander","Safe houses or trap houses","Recruit pool +4 each",3],["lt","🥈 Lieutenant","Crews and product flow","+1 new recruit a month each",6]];
+function b17Assign22(slot,i,n){const R=G.b17r22,prev=slot==="crown"?R.crown:R[slot][i];
+	if(n){if(R.crown===n)R.crown="";R.set=R.set.map(x=>x===n?"":x);R.lt=R.lt.map(x=>x===n?"":x);}
+	if(slot==="crown")R.crown=n;else R[slot][i]=n;if(n&&n!==prev){log("ops",`🦴 ${n} is now Bone 17 ${slot==="crown"?"City Crown":slot==="set"?"Set Commander":"Lieutenant"}.`);if(fam22Is(n))famOpinion22(n,"rank");}renderPage("crew");}
+function b17Section22(){const R=G.b17r22,cand=G.crew.filter(n=>n!=="Luis Virelli"&&crewStatus(n)!=="dead"),sel=(slot,i,cur)=>`<select data-b17r22="${slot}|${i}"><option value="">— vacant —</option>${cand.map(n=>`<option ${cur===n?"selected":""}>${esc(n)}</option>`).join("")}</select>`;
+	return `<h3 style="margin-top:18px">🦴 Bone 17 — street ranks ${ii("Anyone in the crew can hold a street rank; one rank per person. A relative in a rank splits the family (half as much as joining the crew). [PROPOSED effects]")}</h3>`+T(["Rank","Role","Effect","Holder"],B17R22.flatMap(([slot,t,role,fx,n])=>Array.from({length:n},(_,i)=>[t+(n>1?" "+(i+1):""),esc(role),`<span class="ok small">${esc(fx)}</span>`,sel(slot,i,slot==="crown"?R.crown:R[slot][i])])));}
+
+/* ---------- the family page: the tree ---------- */
+function famFilt22(p){const F=G.ui.ff22||"all",n=p.n;return F==="all"||(F==="adult"&&adult22(p))||(F==="minor"&&!adult22(p))||(F==="biz"&&inBiz22(n))||(F==="paper"&&onPaper22(n))||(F==="like"&&p.att>0)||(F==="dis"&&p.att<0)||(F==="italy"&&["italy","friend"].includes(p.from));}
+function pcard22(p){const ad=adult22(p),A=att22(p.att),rl=roles22(p.n),ini=short22(p.n).split(" ").map(w=>w[0]).slice(0,2).join("");
+	return `<div class="pc22 ${ad?"":"mn22"} ${famFilt22(p)?"":"dim22"} ${p.n==="Luis Virelli"?"me22":""}" data-fam22="${esc(p.n)}" title="${esc(p.n)}"><span class="ini22" style="border-color:${A[2]}">${esc(ini)}</span><b data-b19="1">${esc(short22(p.n))}</b><span class="ag22">${age22(p)}${ad?"":" · minor"}${p.from==="italy"?" · 🇮🇹":p.from==="friend"?" · 🤝 friend":p.from==="married"?" · 💍":p.from==="born"?" · 👶":""}</span><span class="rl22">${p.n==="Luis Virelli"?"👑 the head of the family":ad?(rl.map(r=>r[0]).join("")||A[0]):"🔒"}</span>${p.n==="Luis Virelli"?"":`<span class="tr22">♥ ${trust22(p.n)}</span>`}</div>`;}
+function node22(p){const P=G.fam22.p,kids=Object.values(P).filter(c=>(c.par||[])[0]===p.n).sort((a,b)=>a.b-b.b),sp=p.sp&&P[p.sp];
+	return `<li><div class="fc22">${pcard22(p)}${sp?`<span class="amp22">💍</span>${pcard22(sp)}`:""}</div>${kids.length?`<ul>${kids.map(node22).join("")}</ul>`:""}</li>`;}
+function famPage22(){const F=G.fam22,P=Object.values(F.p),ppl=P.filter(p=>p.n!=="Luis Virelli"),ad=ppl.filter(adult22),FF=G.ui.ff22||"all";
+	let h=head10("crew","Family & Crew","The Virelli family, from Nonna down. Click a grown-up to give them a place — on paper, at a company or in the crew.");
+	h+=sum10([card10("🏠","Family",ppl.length),card10("🧑","Adults",ad.length),card10("🧒","Minors (family only)",ppl.length-ad.length),card10("🦴","In the business",ppl.filter(p=>inBiz22(p.n)).length),card10("⚖️","On paper (legal)",ppl.filter(p=>onPaper22(p.n)).length),card10("♥","Average trust",ppl.length?Math.round(ppl.reduce((s,p)=>s+trust22(p.n),0)/ppl.length):0),card10("👶","Born since 2025",ppl.filter(p=>p.from==="born").length),card10("🇮🇹","From Italy",ppl.filter(p=>["italy","friend"].includes(p.from)).length)]);
+	h+=`<div class="v12f">${[["all","☰ Everyone"],["adult","🧑 Adults"],["minor","🧒 Minors"],["biz","🦴 In the business"],["paper","⚖️ On paper"],["like","😈 Like the life"],["dis","🙁 Disapprove"],["italy","🇮🇹 From Italy"]].map(([k,l])=>`<button class="btn ${FF===k?"gold":"ghost"}" data-ff22="${k}">${l}</button>`).join("")}
+		<button class="buy g" id="imp22" style="margin-left:auto">🇮🇹 SEND FOR FAMILY FROM ITALY</button></div>`;
+	const roots=P.filter(p=>p.g===0&&!p.inl&&p.from==="orig"),ita=P.filter(p=>["italy","friend"].includes(p.from)&&!p.inl&&!(p.par||[]).length);
+	h+=`<div class="tw22"><ul class="tree22"><li><div class="fc22"><div class="rt22">🏠 The Virelli family</div></div><ul>${roots.map(node22).join("")}${ita.length?`<li><div class="fc22"><div class="rt22">🇮🇹 From the old country</div></div><ul>${ita.map(node22).join("")}</ul></li>`:""}</ul></li></ul></div>`;
+	h+=`<p class="small">${["2","1","0","-1","-2"].map(a=>{const A=att22(+a);return `<span style="border-bottom:2px solid ${A[2]}">${A[0]} ${A[1]}</span>`;}).join(" · ")} — the ring colour. 🔒 = a minor: family background only (Family Firewall) until 18. ${ii("Legal roles — holding owner on paper, estate manager, boss of a company — cost no family trust: that is how the family gets high legal positions. Bringing someone into the crew or a Bone 17 rank splits the family: those who like the life go up (+2 to +4), those who hate it go down (−2 to −4), parents and partners feel it more, and Nonna has her say. The family grows on its own: births (1.2% a month per couple aged 20–44), weddings (0.6% a month per unmarried cousin 21–40), relatives from Italy (2% a month, 4% with friends in Europe). [PROPOSED numbers]")}</p>`;
+	if(F.imp.length)h+=`<h3>🛫 On the way from Italy</h3>`+T(["Who","Brought by","Arrives"],F.imp.map(x=>[IMP22[x.k][0]+" "+esc(IMP22[x.k][1])+(x.to?" for "+esc(short22(x.to)):""),x.esc?esc(x.esc):"the parish in Palermo",fmtDate(x.day,1)]));
+	h+=`<h3 style="margin-top:12px">📜 Family log</h3>`+(F.log.length?T(["Date","What happened"],F.log.slice().reverse().slice(0,80).map(x=>[fmtDate(x.d,1),esc(x.x)])):`<p class="muted">Nothing yet — the family grows month by month.</p>`);
+	h+=`<details class="card" style="margin-top:10px"><summary><b>▸ Everyone in a table</b></summary>`+T(["Name","Age","Trust","Who","Job","Feels about the life","Roles"],P.filter(p=>p.n!=="Luis Virelli").map(p=>[`<b>${esc(p.n)}</b>`,age22(p),trustBar(p.n,trust22(p.n)),esc(p.who||""),esc(p.job||""),att22(p.att).slice(0,2).join(" "),adult22(p)?(roles22(p.n).map(r=>r[0]+" "+r[1]).join(", ")||"—"):"🔒 minor"]))+`</details>`;
+	return h;}
+function famOpen22(n){const p=G.fam22.p[n];if(!p)return;const m=$("#modal"),ad=adult22(p),A=att22(p.att),rl=roles22(n),inCrew=G.crew.includes(n),cos=legal22();
+	const par=(p.par||[]).map(short22).join(" & "),rel=p.raised?"raised by Nonna":par?"child of "+par:p.inl?"married into the family":p.from==="italy"?"from the old country":p.from==="friend"?"a friend of the family":"";
+	let act="";
+	if(n==="Luis Virelli")act=`<p>You. The head of the family.</p>`;
+	else if(!ad)act=`<p class="lockline">🔒 A minor — family background only. No role, no errand, no knowledge of the business until 18 (in ${18-age22(p)} year${18-age22(p)===1?"":"s"}).</p>`;
+	else{const own=G.hold22.owners.some(s=>s.n===n),mgr=G.est22.mgr.some(s=>s.n===n);
+		act=`<h4 class="ph2">⚖️ LEGAL — NO FAMILY TRUST COST</h4>
+		<p><button class="buy ${own?"r":"g"}" data-fo22="owner" ${own?"disabled":""}>${own?"✔ HOLDING OWNER":"MAKE HOLDING OWNER (ON PAPER)"}</button> <button class="buy ${mgr?"r":"g"}" data-fo22="mgr" ${mgr?"disabled":""}>${mgr?"✔ ESTATE MANAGER":"MAKE ESTATE MANAGER"}</button></p>
+		<p>🏪 Boss of a company: <select id="fb22"><option value="">— choose a company —</option>${cos.map(c=>`<option value="${c.id}">${esc(c.ic+" "+c.n)}${(G.hold22.co[c.id]||{}).boss?" (boss: "+esc(short22(G.hold22.co[c.id].boss))+")":""}</option>`).join("")}</select> <button class="buy g" data-fo22="boss">MAKE BOSS</button></p>
+		<h4 class="ph2">🦴 THE BUSINESS — SPLITS THE FAMILY</h4>
+		${inCrew?`<p>In the crew. Ranks: Family & Crew › Organigram (Bone 17 street ranks; the blood oath for La Cattedrale).</p><button class="btn gold" data-fo22="org">→ ORGANIGRAM</button>`:p.from==="friend"?`<p>A friend of the family joins like any recruit — no family opinions.</p><button class="buy g" data-fo22="crew">BRING INTO THE CREW</button>`:`<p>${A[0]} ${A[1]}. Those who like the life will be proud; those who hate it will not forgive it easily — and Nonna will ask.</p><button class="buy r" data-fo22="crew">BRING INTO THE CREW</button>`}`;}
+	m.classList.add("on");
+	m.innerHTML=`<div class="pop alpop" style="width:min(720px,100%)"><div class="head"><span class="ic" style="border:3px solid ${A[2]};border-radius:50%;padding:4px 8px">${A[0]}</span><div><h3>${esc(p.n)}</h3><span class="small" style="font-family:var(--type);color:#6b5a44">${age22(p)} years · ${esc(rel)}${p.job&&p.job!=="—"?" · "+esc(p.job):""}</span></div></div>
+	<div class="lines"><p>${esc(p.who||"")}</p><p><b>${A[0]} ${A[1]}</b> · trust ${trust22(n)}</p>${rl.length?`<p>${rl.map(r=>`<span class="pill ${r[2]?"ok":""}">${r[0]} ${esc(r[1])}</span>`).join(" ")}</p>`:""}${act}</div>
+	<div class="foot"><span></span><button class="btn" id="alClose">Close</button></div></div>`;
+	$("#alClose").onclick=()=>m.classList.remove("on");
+	$$("#modal [data-fo22]").forEach(b=>b.onclick=()=>{const k=b.dataset.fo22;
+		if(k==="owner"){holdAddOwner22(n);m.classList.remove("on");manage("ops","Holdings");return;}
+		if(k==="mgr"){estAddMgr22(n);m.classList.remove("on");manage("ops","Estate");return;}
+		if(k==="boss"){const id=$("#fb22").value;if(!id){toast("Choose a company.");return;}holdBoss22(id,n);famOpen22(n);return;}
+		if(k==="org"){m.classList.remove("on");manage("crew","Organigram");return;}
+		if(k==="crew"){m.classList.remove("on");if(p.from==="friend"){v10AddRecruit(n,"family",famSt22(p),["runner","enforcer"],trust22(n),2000);famLog22(`${n} joined the crew.`);}else famJoin22(n);renderPage("crew");}});}
+function famImpOpen22(){const m=$("#modal");let k="rel",esc_="",to="";const idle=G.crew.filter(n=>n!=="Luis Virelli"&&crewStatus(n)==="idle"),single=Object.values(G.fam22.p).filter(p=>!p.inl&&!p.sp&&adult22(p)&&p.n!=="Luis Virelli"&&p.from!=="friend");
+	const draw=()=>{const I=IMP22[k];m.innerHTML=`<div class="pop alpop" style="width:min(640px,100%)"><div class="head"><span class="ic">🇮🇹</span><div><h3>Send for family from Italy</h3><span class="small" style="font-family:var(--type);color:#6b5a44">Papers, a ticket and a word with the right priest</span></div></div>
+		<div class="lines">${Object.entries(IMP22).map(([id,x])=>`<label class="crw ${k===id?"on":""}"><input type="radio" name="ik22" value="${id}" ${k===id?"checked":""}><span><b>${x[0]} ${esc(x[1])} — ${money(x[2])}</b><br><span class="sk">${esc(x[3])}</span></span></label>`).join("")}
+		${k==="wed"?`<p>Who marries? <select id="it22">${single.map(p=>`<option ${to===p.n?"selected":""}>${esc(p.n)}</option>`).join("")||"<option value=''>nobody is free</option>"}</select></p>`:""}
+		<p>Who goes to fetch them? <select id="ie22"><option value="">— nobody: through the parish (45 days) —</option>${idle.map(n=>`<option ${esc_===n?"selected":""}>${esc(n)}</option>`).join("")}</select> ${ii("Someone from the crew who goes is away 21 days. Without an escort it takes 45 days.")}</p></div>
+		<div class="foot"><button class="btn ghost" id="iCan" style="color:#2a1c12;border-color:#6b4a26">Cancel</button><button class="buy ${clean()+G.dirty>=I[2]?"g":"r"}" id="iGo">SEND · ${money(I[2])}</button></div></div>`;
+		$$("#modal input[name=ik22]").forEach(x=>x.onchange=()=>{k=x.value;draw();});const s=$("#it22");if(s){if(!to&&single[0])to=single[0].n;s.onchange=()=>to=s.value;}$("#ie22").onchange=e=>esc_=e.target.value;
+		$("#iCan").onclick=()=>m.classList.remove("on");$("#iGo").onclick=()=>{m.classList.remove("on");famImport22(k,esc_,k==="wed"?(to||(single[0]||{}).n):"");};};
+	m.classList.add("on");draw();}
+
+/* ---------- pages ---------- */
+SUBS.crew=SUBS.crew.slice();
+const _pc22=PAGES.crew; PAGES.crew=function(s){let h;
+	if(s==="Family")h=famPage22();else h=_pc22(s);
+	if(s==="Recruit")h+=poolSection22();
+	if(s==="Organigram"){const i=h.indexOf("🦴 Bone 17 — street ranks");if(i>0){const j=h.lastIndexOf("<h3",i);const k=h.indexOf("</table>",i);h=h.slice(0,j)+b17Section22()+(k>0?h.slice(h.indexOf("</div>",k)+6):"");}else h+=b17Section22();}
+	if(s==="Home")h+=`<div class="card" style="margin-top:10px"><b>🌳 The family tree</b> — Nonna, the uncles and aunts, the cousins and the little ones. <button class="btn gold" data-go22="Family">OPEN THE TREE</button></div>`;
+	const sb=subBar("crew");return h.includes(sb)?h.replace(sb,sb+membersCard22()):membersCard22()+h;};
+const _pb22=PAGE_BIND.crew; PAGE_BIND.crew=function(s){if(_pb22)_pb22(s);
+	$$("[data-pf22]").forEach(b=>b.onclick=()=>{G.ui.pf22=b.dataset.pf22;renderPage("crew");});
+	$$("[data-ff22]").forEach(b=>b.onclick=()=>{G.ui.ff22=b.dataset.ff22;renderPage("crew");});
+	$$("[data-fam22]").forEach(b=>b.onclick=()=>famOpen22(b.dataset.fam22));
+	$$("[data-go22]").forEach(b=>b.onclick=()=>manage("crew",b.dataset.go22));
+	$$("[data-b17r22]").forEach(x=>x.onchange=()=>{const [slot,i]=x.dataset.b17r22.split("|");b17Assign22(slot,+i,x.value);});
+	const im=$("#imp22");if(im)im.onclick=famImpOpen22;};
+Object.assign(TUTOR,{"crew|Family":"The Virelli family as a tree, from Nonna and Aunt Lucia down to the little ones. Click a grown-up for their file: make them a holding owner on paper, an estate manager or the boss of a company (legal — no family trust cost), or bring them into the crew (that splits the family, and Nonna has her say). Minors are greyed out with 🔒 until they turn 18. The family grows by itself — births, weddings, relatives from Italy — and you can send for more (🇮🇹). Tip: the ring colour shows who likes the life; put those in the crew and the others on paper.",
+	"crew|Recruit":"Where new people come from. The pool shows x of y: y grows with Street Cred, Respect, your Bone 17 districts, open states and the Bone 17 ranks. On the 1st new faces arrive and people who waited too long move on — to a rival gang, a straight job or a new life (Comings and goings below). Pick a source, compare up to three (⚖️), press HIRE. Tip: hire the good ones before the 1st — they do not wait forever."});
+</script>
+<script>
+/* ================= GOLDEN GLOBE — v22b: HOLDINGS AND ESTATE (Operations); WAREHOUSES AND LABS ALL OVER LOS ANGELES; SAN DIEGO, SAN JOSE, SAN FRANCISCO, SAN BERNARDINO, FRESNO AND ORANGE COUNTY AS BUILD PLACES =================
+   Holdings after the owner's Vespara Galaxy "Branches & Holdings" (Senior Legal Specialists → holding owners on paper): every legal business (front, HQ, warehouse, lab, plantation)
+   sits in a holding company of its branch; an owner on paper (an adult relative or a made man) holds up to 30 companies in at most 2 branches (the second after 5 in the first).
+   Every company can have a boss. The estate (safe and trap houses, rental properties) is separate, with estate managers. All numbers [PROPOSED] unless they come from the owner's tables. */
+"use strict";
+/* ---------- the branches and their holding companies ---------- */
+const HB22 = [
+	{id:"food",ic:"🍕",n:"Food & Provisions",mother:"Virelli Pizza Holding",specs:["piz","cuts"]},
+	{id:"faith",ic:"✝️",n:"Faith & Funeral",mother:"Santi & Pace Holding",specs:["saints","pace","church"]},
+	{id:"night",ic:"🎶",n:"Nightlife & Hospitality",mother:"Santo Nero Entertainment Holding",specs:["silk","club","hotel","monarch"]},
+	{id:"prof",ic:"🖋",n:"Professional Services",mother:"Meridiana Professional Holding",specs:["atel","merid"]},
+	{id:"log",ic:"📦",n:"Storage, Import & Logistics",mother:"Linea Bianca Logistics Holding",specs:["linea","truffo","suite","oliva","formag","notte","fedele"]},
+	{id:"agri",ic:"🐄",n:"Agriculture & Livestock",mother:"Terra Gorda Agricultural Holding",specs:["anatra","gallina","capra","porco","terra"]},
+	{id:"flora",ic:"🌺",n:"Ornamental Plants & Export",mother:"Regina della Notte Flora Export",specs:["farmS","farmM","farmL"]}];
+const SK22 = {books:["📒","Clean Books","−0.5% laundering fee per level on this owner's fronts"],off:["🏦","Offshore Man","+8% laundering capacity per level on this owner's fronts"],
+	name:["🍕","Old Name","+4% clean revenue per level on this owner's companies"],hall:["🤝","Friend at City Hall","−2 heat a month per level in the LA districts of this owner's companies"]};
+const HOLD_MAX22=30, HOLD_BR22=2, HOLD_NEXT22=5, HOLD_SEATS22=12, OWNER_PAY22=[5000,500], BOSS_FX22=.05;
+const HOMECO22 = [["home:piz1","🍕","Virelli Pizzeria — Florence Ave"],["home:piz2","🍕","Virelli Pizzeria — the second shop"]];
+function br22(spec){return HB22.find(b=>b.specs.includes(spec))||HB22[0];}
+function legal22(){const out=HOMECO22.map(([id,ic,n])=>({id,ic,n,dist:"sla",spec:"piz",k:"front",home:1}));
+	(G.own||[]).filter(o=>["front","hq","wh","lab","farm"].includes(o.k)).forEach(o=>out.push({id:o.id,ic:o.ic,n:o.name,dist:o.dist,spec:o.spec,k:o.k,o}));return out;}
+function holdInit22(o){const H=o.hold22;if(H.init)return;H.init=1;if(!H.owners.length){H.owners.push({id:"ho1",n:PAOLO22,day:0});H.seq=1;}
+	H.co["home:piz1"]=H.co["home:piz1"]||{h:"ho1",boss:PAOLO22};H.co["home:piz2"]=H.co["home:piz2"]||{h:"ho1",boss:ELENA22};}
+function seat22(id){return G.hold22.owners.find(s=>s.id===id);}
+function seatCos22(id){return legal22().filter(c=>(G.hold22.co[c.id]||{}).h===id);}
+function seatBr22(id){const m=new Map();seatCos22(id).forEach(c=>{const b=br22(c.spec).id;m.set(b,(m.get(b)||0)+1);});return m;}
+function canAdd22(id,c){const cos=seatCos22(id);if(cos.length>=HOLD_MAX22)return [0,"This owner already holds "+HOLD_MAX22+" companies"];const m=seatBr22(id),b=br22(c.spec).id;
+	if(m.has(b)||!m.size)return [1,""];if(m.size>=HOLD_BR22)return [0,"Two branches already"];return Math.max(...m.values())>=HOLD_NEXT22?[1,""]:[0,"A second branch opens after "+HOLD_NEXT22+" companies in the first"];}
+/* who can be an owner on paper: adult family (not friends) and made men */
+function ownerCand22(){const F=Object.values(G.fam22.p).filter(p=>adult22(p)&&p.from!=="friend"&&p.n!=="Luis Virelli").map(p=>p.n),M=Object.keys(G.made||{}).filter(n=>G.crew.includes(n)&&crewStatus(n)!=="dead");return [...new Set([...F,...M])];}
+function skills22(n){const s={books:0,off:0,name:0,hall:0};if(!n)return s;const p=G.fam22.p[n],j=((p&&p.job)||"")+" "+((p&&p.who)||""),J=j.toLowerCase();
+	if(/book|numbers|finance/.test(J))s.books+=2;if(/admin|clean on paper|paperwork/.test(J)){s.books+=1;s.hall+=1;}if(/owner|runs the|ran /.test(J))s.name+=2;if(/church|volunteer|pantry|school/.test(J))s.hall+=1;if(/pizz|butcher|cuts/.test(J))s.name+=1;
+	if(!p){const st=CREWSTATS[n]||[1,1,1,1];s.hall+=Math.min(2,Math.floor((st[3]||0)/2));if(((G.recruits||{})[n]||{}).src==="hacker")s.off+=2;}
+	s[["books","off","name","hall"][Math.floor(frac(G.seed,"sk22",n)*4)]]+=1;if(n===NONNA22)s.name=3;Object.keys(s).forEach(k=>s[k]=Math.min(3,s[k]));return s;}
+function holdAddOwner22(n){const H=G.hold22;if(n&&H.owners.some(s=>s.n===n)){toast(short22(n)+" already holds a seat.");return;}
+	const free=H.owners.find(s=>!s.n);if(free)free.n=n;else{if(H.owners.length>=HOLD_SEATS22){toast("All "+HOLD_SEATS22+" seats are open already.");return;}H.owners.push({id:"ho"+(++H.seq),n:n||"",day:Math.floor(G.t)});}
+	if(n){log("money",`⚖️ ${n} is a holding owner on paper.`);celebrate("ON PAPER");}renderAll();}
+function holdBoss22(id,n){const H=G.hold22;H.co[id]=Object.assign({h:""},H.co[id]||{},{boss:n});if(n)log("ops",`🏪 ${short22(n)} is the boss of ${(legal22().find(c=>c.id===id)||{n:"a company"}).n}.`);renderAll();}
+function holdPut22(cid,sid){const c=legal22().find(x=>x.id===cid);if(!c)return;if(sid){const [ok,why]=canAdd22(sid,c);if(!ok){toast(why+".");return;}}
+	G.hold22.co[cid]=Object.assign({boss:""},G.hold22.co[cid]||{},{h:sid||""});renderAll();}
+function owner22(cid){const m=G.hold22.co[cid];const s=m&&m.h&&seat22(m.h);return s&&s.n?s.n:"";}
+/* a new legal building goes into an owner's holding when one has room in that branch */
+const _bb22=buyBuilding; buyBuilding=function(specId,placeId){const n0=(G.own||[]).length;_bb22(specId,placeId);if(MAPWIN||(G.own||[]).length<=n0)return;const o=G.own[G.own.length-1];
+	if(!["front","hq","wh","lab","farm"].includes(o.k))return;const c={spec:o.spec},s=G.hold22.owners.find(x=>x.n&&seatBr22(x.id).has(br22(o.spec).id)&&canAdd22(x.id,c)[0]);
+	if(s){G.hold22.co[o.id]={h:s.id,boss:""};log("money",`⚖️ ${o.name.split(" — ")[0]} went into ${br22(o.spec).mother} (owner on paper: ${s.n}).`);}};
+/* effects: laundering capacity and fee, revenue, heat, salaries */
+const _lc22=launderCap; launderCap=function(o){const c=_lc22(o);if(!G||!G.hold22||!o)return c;const n=owner22(o.id);return n?Math.round(c*(1+.08*skills22(n).off)):c;};
+const _la22=launder; launder=function(id,amt){const before=((G.laund||{})[id])||0;_la22(id,amt);const d=(((G.laund||{})[id])||0)-before;if(d<=0||!G.hold22)return;
+	const n=owner22(id),m=G.hold22.co[id]||{},cut=(n?.005*skills22(n).books:0)+(m.boss?.01:0);if(cut){G.bank+=Math.round(d*cut);renderTop();}};
+function holdMonthly22(){const H=G.hold22,L=legal22();let bonus=0,pay=0;
+	L.forEach(c=>{const m=H.co[c.id];if(!m)return;const S=SPECS.find(x=>x.id===c.spec),rev=c.home?55000:((S&&S.rev)||0),n=owner22(c.id);if(c.o&&!v10Ready(c.o))return;
+		const f=(n?.04*skills22(n).name:0)+(m.boss?BOSS_FX22:0);bonus+=rev*f;
+		if(n){const h=skills22(n).hall;if(h&&G.heat[c.dist]!=null)G.heat[c.dist]=Math.max(0,G.heat[c.dist]-2*h);}});
+	H.owners.filter(s=>s.n).forEach(s=>pay+=OWNER_PAY22[0]+OWNER_PAY22[1]*seatCos22(s.id).length);
+	bonus=Math.round(bonus);G.cash+=bonus;if(pay)payAny(pay);H.last={bonus,pay};
+	if(bonus||pay)log("money",`⚖️ Holdings: +${money(bonus)} from owners' names and company bosses; owners' salaries −${money(pay)}.`);}
+
+/* ================= the estate ================= */
+/* the owner's property table (Session 6): [wealth tier, name, total price low, high (incl. renovation), renovation low, high (0 = turnkey), rent profit a month low, high] */
+const PROP22 = [
+	{id:"row",ic:"🏘️",n:"Townhouse / Rowhouse",rows:[[1,"Basic Townhouse",85000,145000,15000,25000,350,600],[2,"Urban Rowhouse",145000,225000,25000,35000,600,850],[3,"Premium Row Townhome",260000,410000,40000,60000,950,1400]]},
+	{id:"sfh",ic:"🏠",n:"Single-family house",rows:[[1,"Compact 2BR Home",140000,200000,20000,35000,450,750],[2,"Standard 3BR House",230000,320000,30000,50000,800,1200],[3,"Modern 4BR Home",400000,650000,60000,100000,1000,2000],[4,"Designer Smart Home",680000,1100000,0,0,2500,4500]]},
+	{id:"dup",ic:"🏚️",n:"Duplex (2 units)",rows:[[1,"Basic Duplex Unit",180000,240000,30000,45000,800,1000],[2,"Middle-Class Duplex",270000,430000,40000,60000,1200,1800],[3,"High-End Duplex",500000,750000,60000,80000,1800,3200],[4,"Executive Luxury Duplex",750000,1200000,0,0,3500,5000]]},
+	{id:"apt",ic:"🏢",n:"Apartment (single unit)",rows:[[1,"Basic 1BR Apartment",90000,140000,10000,20000,300,500],[2,"Mid-Tier Studio",160000,250000,15000,25000,500,800],[3,"Modern 1BR Condo",320000,500000,30000,50000,800,1400],[4,"Luxury Full-Floor Condo",650000,1250000,0,0,2000,3500],[5,"Presidential Sky Suite",2500000,6500000,0,0,6000,13000]]},
+	{id:"floor",ic:"🏬",n:"Apartment (full floor)",rows:[[1,"Budget Full-Floor Flat",350000,650000,30000,50000,1200,2000],[2,"Boutique Full-Floor Apt",950000,1600000,40000,65000,2500,4000],[3,"Upscale Full-Floor Loft",1800000,3200000,60000,90000,4000,7500],[4,"Designer Sky Loft Floor",3500000,7500000,0,0,8000,15000],[5,"Ultra Prestige Floor Suite",8000000,18000000,0,0,20000,45000]]},
+	{id:"cplx",ic:"🏙️",n:"Apartment (full complex)",rows:[[1,"Small 8-Unit Complex",620000,1200000,70000,100000,3500,6000],[2,"12-Unit Walk-Up",1400000,2700000,120000,180000,6000,10000],[3,"20+ Unit Midrise",3100000,6500000,200000,300000,9000,18000],[4,"Tiered Urban Complex",7000000,14000000,0,0,25000,40000],[5,"Private Tower",15000000,40000000,0,0,50000,120000]]},
+	{id:"villa",ic:"🏡",n:"Villa / estate",rows:[[1,"Starter Villa Home",550000,900000,60000,90000,1200,2000],[2,"Mid-Tier Estate Home",1000000,1700000,100000,150000,2500,4500],[3,"High-End Gated Estate",2000000,3500000,150000,250000,4000,8000],[4,"Architectural Trophy Estate",5500000,12000000,0,0,10000,25000],[5,"Royal Fortress Estate",15000000,40000000,0,0,30000,100000]]},
+	{id:"beach",ic:"🏖️",n:"Beach house",need:"coast",rows:[[2,"Midline Beach Bungalow",950000,1700000,90000,140000,2500,4000],[3,"Oceanview Luxury Home",2100000,5000000,160000,250000,5000,12000],[4,"Cliffside Infinity Compound",5500000,12000000,0,0,15000,35000],[5,"Oceanfront Mega-Compound",18000000,45000000,0,0,40000,100000]]},
+	{id:"pent",ic:"🌇",n:"Downtown penthouse",need:"city",rows:[[2,"Mid-City Penthouse",1200000,2800000,100000,150000,3000,6000],[3,"Elite Skyline Penthouse",3300000,6000000,180000,250000,7000,14000],[4,"Horizon Edge Penthouse",6500000,13000000,0,0,18000,35000],[5,"Celestial Crown Penthouse",15000000,35000000,0,0,40000,100000]]},
+	{id:"ranch",ic:"🐂",n:"Ranch estate",need:"ranch",rows:[[2,"Small Ranch Compound (2–3 acres)",800000,1350000,90000,130000,2000,3500],[3,"Operational Ranch HQ (5–10 acres)",2500000,5000000,160000,250000,5000,10000],[4,"Designer Equestrian Estate",6500000,13000000,0,0,12000,25000],[5,"Imperial Wildland Ranch",25000000,50000000,0,0,30000,90000]]}];
+const RANCH22=["sfv","sunv","burb","glen","wla","bev"], EST_MGR_MAX22=15, EST_PAY22=[3000,.02], EST_FX22={rent:.1,upkeep:.1}, EST_SELL22=.92;
+function propFits22(P,d){if(P.need==="coast")return d.t.includes("coast");if(P.need==="city")return d.t.some(t=>["commercial","nightlife","urban-rich"].includes(t));if(P.need==="ranch")return RANCH22.includes(d.id);return true;}
+function propOffer22(P,d){const row=P.rows.find(r=>r[0]===d.w);if(!row||!propFits22(P,d))return null;const q=frac(G.seed,"pr22",d.id,P.id,Math.floor(G.t/30));
+	return {P,row,d,price:Math.round((row[2]+q*(row[3]-row[2]))/1000)*1000,reno:row[5]?Math.round((row[4]+q*(row[5]-row[4]))/1000)*1000:0,rent:Math.round((row[6]+q*(row[7]-row[6]))/50)*50};}
+function estAddMgr22(n){const E=G.est22;if(n&&E.mgr.some(s=>s.n===n)){toast(short22(n)+" already manages the estate.");return;}const free=E.mgr.find(s=>!s.n);if(free)free.n=n;else E.mgr.push({id:"em"+(++E.seq),n:n||""});if(n)log("money",`🏠 ${n} manages the estate.`);renderAll();}
+function streetHouses22(){return (G.own||[]).filter(o=>o.k==="safe"||o.k==="trap");}
+function estCap22(){return G.est22.mgr.filter(s=>s.n).length*EST_MGR_MAX22;}
+/* the managers take the rentals first, then the street houses */
+function managed22(){const cap=estCap22(),P=G.est22.props,S=streetHouses22(),mp=new Set(P.slice(0,cap).map(x=>x.id)),ms=new Set(S.slice(0,Math.max(0,cap-P.length)).map(x=>x.id));return {mp,ms};}
+function propBuy22(did,pid){const d=DISTRICTS.find(x=>x.id===did),P=PROP22.find(x=>x.id===pid),O=d&&P&&propOffer22(P,d);if(!O){toast("Not on offer here.");return;}
+	if(clean()+G.dirty<O.price){toast("Not enough money: "+money(O.price)+" needed.");return;}let need=O.price;const a=Math.min(need,clean());payClean(a);need-=a;if(need>0){G.dirty-=need;G.heatSelf+=need/200000;}
+	const E=G.est22;E.props.push({id:"pr"+(++E.seq),t:pid,n:O.row[1],dist:did,price:O.price,reno:O.reno,rent:O.rent,day:Math.floor(G.t),dirty:need});
+	alert({ic:P.ic,cat:"money",title:"Bought: "+O.row[1]+" — "+d.n,lines:[`${money(O.price)}${O.reno?" incl. "+money(O.reno)+" renovation":" (turnkey)"} · ${money(O.rent)} rent a month after expenses.`,need>0?"Part was paid in dirty cash — heat went up.":"Paid in clean money."]});celebrate("ACQUIRED");renderAll();}
+function propSell22(id){const E=G.est22,x=E.props.find(p=>p.id===id);if(!x)return;const v=Math.round(x.price*EST_SELL22);G.bank+=v;E.props=E.props.filter(p=>p!==x);alert({ic:"🏷️",cat:"money",title:"Sold: "+x.n,lines:[`${money(v)} clean after fees (${Math.round((1-EST_SELL22)*100)}%).`]});renderAll();}
+function estMonthly22(){const E=G.est22,M=managed22();let rent=0,save=0,pay=0;
+	E.props.forEach(x=>{const r=x.rent*(M.mp.has(x.id)?1+EST_FX22.rent:1);rent+=r;});
+	streetHouses22().forEach(o=>{if(!M.ms.has(o.id))return;const S=SPECS.find(s=>s.id===o.spec),d=findPlace(o.dist);if(S&&d)save+=specMonthly(S,d).cost*EST_FX22.upkeep;});
+	const mgrs=E.mgr.filter(s=>s.n).length;pay=mgrs*EST_PAY22[0]+Math.round(rent*EST_PAY22[1]);
+	rent=Math.round(rent);save=Math.round(save);G.cash+=rent+save;if(pay)payAny(pay);E.last={rent,save,pay};
+	if(rent||save)log("money",`🏠 Estate: rent ${money(rent)}, upkeep saved ${money(save)}, managers −${money(pay)}.`);}
+
+/* ================= warehouses and labs all over Los Angeles (owner: "why would we not be able to place warehouses all over LA") ================= */
+function isLA22(d){return !!(d&&d.pts);}
+const _slots22=slotsFor; slotsFor=function(d){const s=_slots22(d);if(d&&d.slots22)return Object.assign({},s,d.slots22);if(!isLA22(d))return s;
+	const t=new Set(d.t),ind=t.has("industrial")||t.has("port")||t.has("airport");return Object.assign({},s,{wh:Math.max(s.wh,ind?s.wh:2),lab:Math.max(s.lab,ind?2:1)});};
+const _suit22=suit; suit=function(d,k){if(isLA22(d)&&(k==="wh"||k==="lab")){const ind=d.t.includes("industrial")||d.t.includes("port")||d.t.includes("airport");
+		if(k==="wh")return [1,ind?"All sizes — industrial land":"All sizes — a cold-storage, import or distribution unit behind a shopfront"];
+		return [1,ind?"Small to Large — hidden in an industrial unit":"Small and Medium — a back-room unit behind a legal business (Large needs industrial land)"];}
+	return _suit22(d,k);};
+const _sf22=specFits; specFits=function(S,d){
+	if(d&&d.ca22){if(S.grp==="b17"&&!(S.k==="safe"&&d.b17safe))return [0,"Bone 17 is LA's street arm — in "+d.n+" only La Cattedrale builds"+(d.b17safe?" (and a fallback safe house)":"")];}
+	if(isLA22(d)&&S.k==="lab"){const ind=d.t.includes("industrial")||d.t.includes("port")||d.t.includes("airport")||d.t.includes("rural-agri");if(S.s==="L"&&!ind)return [0,"A large lab needs industrial land (the Valley, Sun Valley, LAX, El Segundo, Hawthorne, Carson)"];return [1,"Hidden behind a legal business"];}
+	return _sf22(S,d);};
+/* ---------- the other California cities: no street map yet, but La Cattedrale can build there (master plan) ---------- */
+const CA22 = [
+	{id:"ca_sd",n:"San Diego",lon:-117.16,lat:32.72,t:["urban-mid","port","industrial","rural-agri","border","commercial"],w:3,pop:4,slots22:{safe:0,trap:0,front:0,hq:2,wh:3,lab:6,farm:0,strip:1,dock:2,tunnel:1}},
+	{id:"ca_sj",n:"San Jose",lon:-121.89,lat:37.34,t:["urban-rich","industrial","commercial"],w:4,pop:3,slots22:{safe:0,trap:0,front:0,hq:2,wh:4,lab:1,farm:0}},
+	{id:"ca_sf",n:"San Francisco",lon:-122.42,lat:37.77,t:["urban-rich","port","industrial","commercial","nightlife"],w:5,pop:3,slots22:{safe:0,trap:0,front:0,hq:2,wh:5,lab:1,farm:0,dock:3}},
+	{id:"ca_sb",n:"San Bernardino",lon:-117.29,lat:34.11,t:["urban-poor","urban-mid","industrial","rural-agri","desert"],w:1,pop:3,b17safe:1,slots22:{safe:2,trap:0,front:0,hq:1,wh:3,lab:3,farm:0,strip:1}},
+	{id:"ca_fr",n:"Fresno",lon:-119.79,lat:36.74,t:["urban-mid","rural-agri","industrial"],w:2,pop:2,slots22:{safe:0,trap:0,front:0,hq:1,wh:2,lab:3,farm:0,strip:1}},
+	{id:"ca_oc",n:"Santa Ana (Orange County)",lon:-117.87,lat:33.75,t:["urban-mid","urban-rich","commercial","industrial"],w:3,pop:3,b17safe:1,slots22:{safe:2,trap:0,front:0,hq:1,wh:2,lab:1,farm:0}}
+].map(c=>Object.assign(c,{country:"USA",state:"California",pw:[],ca22:1}));
+if(CITY21["California"]&&!CITY21["California"].some(c=>c[0]==="Santa Ana (Orange County)"))CITY21["California"].push(["Santa Ana (Orange County)",-117.87,33.75]);
+const _fp22=findPlace; findPlace=function(id){return _fp22(id)||CA22.find(x=>x.id===id);};
+/* Apulia and Campania (for the master plan's groves) */
+[["it_apulia","Gargano & the Apulian coast","Italy (Apulia)","eu",15.9,41.75,["mountain","coast","port"],2,2],["it_campania","Irpinia hills","Italy (Campania)","eu",15.1,41.0,["mountain","rural-agri"],2,1]].forEach(r=>{if(!REGIONS.some(x=>x.id===r[0]))REGIONS.push({id:r[0],n:r[1],country:r[2],cont:r[3],lon:r[4],lat:r[5],t:r[6],w:r[7],pop:r[8],pw:[]});});
+function caByName22(n){return CA22.find(c=>c.n===n);}
+/* the state map: open California cities show what you own; the panel gets a build list */
+const _ds22=drawState21; drawState21=function(s){_ds22(s);const st=G.ui.selState||"California";if(st!=="California"||!stateOpen(st))return;
+	$$("#map2 .ct21").forEach(g=>{const c=caByName22(g.dataset.city);if(!c)return;g.classList.remove("lock");g.classList.add("open");const t=g.querySelector("text"),k=(G.own||[]).filter(o=>o.dist===c.id).length;if(t)t.textContent=t.textContent.replace(/^🔒 /,"")+(k?" · "+k+"🏛️":"");});};
+function bt22(c){let bt=buildTab(c);if(!c.b17safe){const i=bt.indexOf('<h4 class="bh">🦴'),j=bt.indexOf('<h4 class="bh">⛪');if(i>=0&&j>i)bt=bt.slice(0,i)+bt.slice(j);}return bt;}
+const _rp22=renderPanel; renderPanel=function(){_rp22();if(G.ui.level!=="state")return;const st=G.ui.selState||"California",c=caByName22(G.ui.selCity21);if(st!=="California"||!c||!stateOpen(st))return;
+	const P=$("#dpanel"),db=P&&(P.querySelector(".db")||P);if(!db)return;const card=db.querySelector(".card");const mine=(G.own||[]).filter(o=>o.dist===c.id);
+	const h=`<div class="card ca22"><h3 style="margin:0">🏗️ ${esc(c.n)}</h3><p class="small">No street map yet — La Cattedrale builds here: HQs, warehouses and labs${c.b17safe?", plus a Bone 17 fallback safe house":""}. Labs here feed the LA stash by road.</p>${mine.length?`<p class="small">Yours: ${mine.map(o=>esc(o.ic+" "+o.name.split(" — ")[0])).join(" · ")}</p>`:""}${bt22(c)}</div>`;
+	if(card)card.outerHTML=h;else db.insertAdjacentHTML("afterbegin",h);
+	$$("#dpanel .ca22 [data-buy]").forEach(b=>b.onclick=()=>{buyBuilding(b.dataset.buy,c.id);setTimeout(renderPanel,50);});$$("#dpanel .ca22 [data-desc]").forEach(b=>b.onclick=()=>openDesc(b.dataset.desc));};
+
+/* ================= pages: Operations › Holdings and › Estate ================= */
+function holdPage22(){const H=G.hold22,L=legal22(),sel=G.ui.ho22&&seat22(G.ui.ho22)?G.ui.ho22:(H.owners[0]||{}).id,S=seat22(sel),cand=ownerCand22(),un=L.filter(c=>!(H.co[c.id]||{}).h),nob=L.filter(c=>!(H.co[c.id]||{}).boss);
+	let h=head10("ops","Operations","Holdings: every legal business on paper — who owns it, who runs it, what it washes.");
+	h+=sum10([card10("⚖️","Owners on paper",H.owners.filter(s=>s.n).length+" / "+H.owners.length),card10("🏢","Companies in holdings",(L.length-un.length)+" / "+L.length),card10("⚠️","Not in a holding",un.length,un.length?"bad":""),card10("🏪","Without a boss",nob.length,nob.length?"bad":""),
+		card10("💵","Owners' salaries a month",money(H.owners.filter(s=>s.n).reduce((t,s)=>t+OWNER_PAY22[0]+OWNER_PAY22[1]*seatCos22(s.id).length,0))),card10("🧼","Laundering capacity",money(L.filter(c=>c.o).reduce((t,c)=>t+launderCap(c.o),0))),card10("📈","Last month's bonus",money((H.last||{}).bonus||0))]);
+	h+=`<h3>Specialist skills ${ii("Every owner brings skills from who they are: the books, an offshore man, an old family name, friends at City Hall. Better-known people have higher levels (1–3). [PROPOSED effects]")}</h3><div class="sk22">${H.owners.filter(s=>s.n).map(s=>{const k=skills22(s.n);return `<div class="card"><b>${esc(short22(s.n))}</b>${Object.entries(k).filter(([x,v])=>v).map(([x,v])=>`<div class="small">${SK22[x][0]} ${SK22[x][1]} · level ${v}<br><span class="muted">${SK22[x][2]}</span></div>`).join("")||`<div class="small muted">no special skill</div>`}</div>`;}).join("")||`<p class="muted">No owners yet.</p>`}</div>`;
+	h+=`<h3>Holding owners on paper ${ii("An adult relative or a made man signs as the owner. Legal for the family: no trust cost. Each owner holds up to "+HOLD_MAX22+" companies in at most "+HOLD_BR22+" branches; the second branch opens after "+HOLD_NEXT22+" companies in the first. Salary "+money(OWNER_PAY22[0])+" + "+money(OWNER_PAY22[1])+" per company a month (clean). [PROPOSED]")}</h3><div class="ow22">`;
+	H.owners.forEach(s=>{const cos=seatCos22(s.id),m=seatBr22(s.id),ini=s.n?short22(s.n).split(" ").map(w=>w[0]).join("").slice(0,2):"?";
+		h+=`<div class="card o22 ${s.id===sel?"on":""}" data-ho22="${s.id}"><div class="oh22"><span class="ini22">${esc(ini)}</span><span class="small">HOLDING OWNER<br>ON PAPER</span></div><b>${s.n?esc(short22(s.n)):"VACANT"}</b>
+			<select data-hon22="${s.id}"><option value="">— vacant —</option>${cand.filter(n=>n===s.n||!H.owners.some(x=>x.n===n)).map(n=>`<option ${n===s.n?"selected":""}>${esc(n)}</option>`).join("")}</select>
+			<div class="small">${[...m.keys()].map(b=>{const B=HB22.find(x=>x.id===b);return B.ic+" "+esc(B.mother);}).join("<br>")||"no branch yet"}</div><div class="pill">🏢 ${cos.length} / ${HOLD_MAX22} · ${m.size} / ${HOLD_BR22} branches</div></div>`;});
+	h+=H.owners.length<HOLD_SEATS22?`<div class="card o22 next22"><b>NEXT OWNER SEAT</b><button class="buy g" id="hoAdd22">＋ OPEN SEAT</button></div>`:"";h+=`</div>`;
+	if(S){const cos=seatCos22(S.id),addable=un.filter(c=>canAdd22(S.id,c)[0]),others=H.owners.filter(x=>x.id!==S.id);
+		h+=`<h3>🏢 Holdings · ${S.n?esc(S.n):"vacant seat"}</h3>`;
+		const by=new Map();cos.forEach(c=>{const b=br22(c.spec);if(!by.has(b.id))by.set(b.id,[]);by.get(b.id).push(c);});
+		h+=by.size?[...by].map(([b,cs])=>{const B=HB22.find(x=>x.id===b);return `<div class="br22"><div class="bh22">${B.ic} <b>${esc(B.mother)}</b> <span class="small">· ${esc(B.n)} · ${cs.length} compan${cs.length===1?"y":"ies"}</span></div><div class="cg22">${cs.map(c=>{const m=H.co[c.id]||{},S2=SPECS.find(x=>x.id===c.spec),d=findPlace(c.dist);
+			return `<div class="co22 ${m.boss?"":"nb22"}"><span class="ci22">${c.ic}</span><b>${esc(c.n.split(" — ")[0])}</b><span class="small">${c.o?`<a class="lnk" data-dmap22="${c.dist}">📍 ${esc(d?d.n:c.dist)}</a>`:"📍 South Los Angeles"} · ${c.home?"family shop":money((S2&&S2.rev)||0)+" a month"}${c.o&&c.k==="front"?" · washes "+money(launderCap(c.o)):""}</span>
+				<span class="small">Boss: <select data-hb22="${c.id}"><option value="">— nobody —</option>${bossCand22(m.boss).map(n=>`<option ${n===m.boss?"selected":""}>${esc(n)}</option>`).join("")}</select></span>
+				${others.length?`<span class="small">⇄ <select data-hm22="${c.id}"><option value="">move to…</option>${others.map(x=>`<option value="${x.id}">${esc(x.n||"vacant seat")}</option>`).join("")}<option value="-">— out of the holding —</option></select></span>`:""}</div>`;}).join("")}</div></div>`;}).join(""):`<p class="muted">No companies yet.</p>`;
+		h+=`<div class="v12f"><select id="hadd22"><option value="">＋ ADD COMPANY — choose one of your businesses (${addable.length})</option>${addable.map(c=>`<option value="${c.id}">${esc(c.ic+" "+c.n)} · ${esc(br22(c.spec).n)}</option>`).join("")}</select><button class="buy g" id="haddGo22">＋ ADD COMPANY</button><button class="btn gold" data-go22m="1">🏗️ Build a new one on the map</button></div>`;}
+	h+=`<h3>All legal businesses</h3>`+T(["Company","Branch","Holding company","Owner on paper","Boss","Where","Revenue a month"],L.map(c=>{const m=H.co[c.id]||{},B=br22(c.spec),S2=SPECS.find(x=>x.id===c.spec),d=findPlace(c.dist);
+		return [`${c.ic} <b>${esc(c.n.split(" — ")[0])}</b>`,B.ic+" "+esc(B.n),m.h?esc(B.mother):`<span class="bad">— not in a holding —</span>`,owner22(c.id)?esc(short22(owner22(c.id))):m.h?"vacant":"—",m.boss?esc(short22(m.boss)):`<span class="bad">none</span>`,c.o?`<a class="lnk" data-dmap22="${c.dist}">📍 ${esc(d?d.n:c.dist)}</a>`:"📍 South Los Angeles",c.home?"family shop":money((S2&&S2.rev)||0)];}));
+	return h;}
+function bossCand22(cur){const F=Object.values(G.fam22.p).filter(p=>adult22(p)&&p.n!=="Luis Virelli").map(p=>p.n),C=G.crew.filter(n=>n!=="Luis Virelli"&&crewStatus(n)!=="dead");return [...new Set([...(cur?[cur]:[]),...F,...C])];}
+function estPage22(){const E=G.est22,M=managed22(),S=streetHouses22(),cand=bossCand22(""),did=G.ui.ed22||"sla",d=DISTRICTS.find(x=>x.id===did)||DISTRICTS[0],rent=E.props.reduce((t,x)=>t+x.rent,0);
+	let h=head10("ops","Operations","Estate: the houses Bone 17 lives and works in, and the properties that pay rent — separate from the holdings.");
+	h+=sum10([card10("🏩","Safe houses",S.filter(o=>o.k==="safe").length),card10("💣","Trap houses",S.filter(o=>o.k==="trap").length),card10("🏘️","Rental properties",E.props.length),card10("💵","Rent a month",money(rent)),card10("🏠","Estate managers",E.mgr.filter(s=>s.n).length),card10("📦","Managed",(M.mp.size+M.ms.size)+" / "+(E.props.length+S.length)),card10("🏷️","Property value",money(E.props.reduce((t,x)=>t+x.price,0)))]);
+	h+=`<h3>Estate managers ${ii("Each manager looks after up to "+EST_MGR_MAX22+" properties (rentals first, then the safe and trap houses): rent +10%, upkeep of street houses −10%. Pay "+money(EST_PAY22[0])+" a month + 2% of the rent they manage. An adult relative here is legal: no family trust cost. [PROPOSED]")}</h3><div class="ow22">`+E.mgr.map(s=>`<div class="card o22"><div class="oh22"><span class="ini22">${s.n?esc(short22(s.n).split(" ").map(w=>w[0]).join("").slice(0,2)):"?"}</span><span class="small">ESTATE<br>MANAGER</span></div><b>${s.n?esc(short22(s.n)):"VACANT"}</b><select data-em22="${s.id}"><option value="">— vacant —</option>${cand.filter(n=>n===s.n||!E.mgr.some(x=>x.n===n)).map(n=>`<option ${n===s.n?"selected":""}>${esc(n)}</option>`).join("")}</select></div>`).join("")+`<div class="card o22 next22"><b>NEXT MANAGER</b><button class="buy g" id="emAdd22">＋ OPEN SEAT</button></div></div>`;
+	h+=`<h3>🏩 Street houses</h3>`+(S.length?T(["House","Kind","Where","Upkeep a month","Managed"],S.map(o=>{const Sp=SPECS.find(s=>s.id===o.spec),dd=findPlace(o.dist);return [esc(o.name),o.k==="safe"?"🏩 Safe house":"💣 Trap house",`<a class="lnk" data-dmap22="${o.dist}">📍 ${esc(dd?dd.n:o.dist)}</a>`,money(Sp&&dd?specMonthly(Sp,dd).cost:0),M.ms.has(o.id)?`<span class="ok">✔</span>`:"—"];})):`<p class="muted">No safe or trap houses yet — buy them on the map.</p>`);
+	h+=`<h3>🏘️ Buy a rental property ${ii("The owner's property table: prices include renovation where it applies (luxury and extreme homes are turnkey). Each district sells the homes of its own wealth level; beach houses need the coast, penthouses a city centre, ranches the Valley and the hills. Prices move a little every month. Rent is clean money, paid on the 1st. Selling returns 92% (fees). [PROPOSED]")}</h3>
+		<div class="v12f"><select id="ed22">${DISTRICTS.map(x=>`<option value="${x.id}" ${x.id===d.id?"selected":""}>${esc(x.n)} · ${WEALTH[x.w]} wealth</option>`).join("")}</select></div>`;
+	const offers=PROP22.map(P=>propOffer22(P,d)).filter(Boolean);
+	h+=offers.length?T(["Property","Type","Price","Renovation","Rent a month","Yield a year",""],offers.map(O=>{const can=clean()+G.dirty>=O.price;return [`${O.P.ic} <b>${esc(O.row[1])}</b>`,esc(O.P.n),money(O.price),O.reno?money(O.reno)+" incl.":"turnkey",money(O.rent),(O.rent*12/O.price*100).toFixed(1)+"%",`<button class="buy ${can?"g":"r"}" data-pb22="${O.P.id}">BUY</button>`];})):`<p class="muted">Nothing for sale here.</p>`;
+	h+=`<h3>🔑 Your rental properties</h3>`+(E.props.length?T(["Property","Where","Bought","Price","Rent a month","Managed",""],E.props.map(x=>{const dd=findPlace(x.dist);return [esc(x.n),`<a class="lnk" data-dmap22="${x.dist}">📍 ${esc(dd?dd.n:x.dist)}</a>`,fmtDate(x.day,1),money(x.price),money(x.rent*(M.mp.has(x.id)?1+EST_FX22.rent:1)),M.mp.has(x.id)?`<span class="ok">✔ +10%</span>`:"—",`<button class="buy r" data-ps22="${x.id}">SELL ${money(x.price*EST_SELL22)}</button>`];})):`<p class="muted">None yet.</p>`);
+	return h;}
+SUBS.ops=SUBS.ops.filter(x=>x!=="Holdings"&&x!=="Estate");SUBS.ops.unshift("Holdings","Estate");
+const _po22=PAGES.ops; PAGES.ops=function(s){return s==="Holdings"?holdPage22():s==="Estate"?estPage22():_po22(s);};
+const _pob22=PAGE_BIND.ops; PAGE_BIND.ops=function(s){if(_pob22)_pob22(s);
+	$$("[data-dmap22]").forEach(a=>a.onclick=e=>{e.stopPropagation();const id=a.dataset.dmap22;if(GEO.dist[id])showOnMap(id);else toast("Outside the LA map.");});
+	if(s==="Holdings"){$$("[data-ho22]").forEach(c=>c.onclick=e=>{if(e.target.closest("select"))return;G.ui.ho22=c.dataset.ho22;renderPage("ops");});
+		$$("[data-hon22]").forEach(x=>x.onchange=()=>{const s2=seat22(x.dataset.hon22);s2.n=x.value;if(x.value)log("money",`⚖️ ${x.value} is a holding owner on paper.`);renderPage("ops");});
+		$$("[data-hb22]").forEach(x=>x.onchange=()=>holdBoss22(x.dataset.hb22,x.value));
+		$$("[data-hm22]").forEach(x=>x.onchange=()=>{if(!x.value)return;holdPut22(x.dataset.hm22,x.value==="-"?"":x.value);});
+		const a=$("#hoAdd22");if(a)a.onclick=()=>holdAddOwner22("");const g=$("#haddGo22");if(g)g.onclick=()=>{const v=$("#hadd22").value;if(!v){toast("Choose a business first.");return;}holdPut22(v,G.ui.ho22||(G.hold22.owners[0]||{}).id);};
+		$$("[data-go22m]").forEach(b=>b.onclick=()=>{showTab("map");if(G.ui.level!=="city")setLevel("city");});}
+	if(s==="Estate"){$$("[data-em22]").forEach(x=>x.onchange=()=>{const m=G.est22.mgr.find(y=>y.id===x.dataset.em22);m.n=x.value;renderPage("ops");});
+		const a=$("#emAdd22");if(a)a.onclick=()=>estAddMgr22("");const e=$("#ed22");if(e)e.onchange=()=>{G.ui.ed22=e.value;renderPage("ops");};
+		$$("[data-pb22]").forEach(b=>b.onclick=()=>propBuy22(G.ui.ed22||"sla",b.dataset.pb22));$$("[data-ps22]").forEach(b=>b.onclick=()=>propSell22(b.dataset.ps22));}};
+/* the rentals show up under Finances › Real Estate & Investments too */
+const _pf22=PAGES.fin; PAGES.fin=function(s){let h=_pf22(s);if(s==="Real Estate & Investments"){const E=G.est22;h+=`<div class="card" style="margin-top:10px"><b>🏘️ Rental properties</b> — ${E.props.length} owned, ${money(E.props.reduce((t,x)=>t+x.rent,0))} rent a month, worth ${money(E.props.reduce((t,x)=>t+x.price,0))}. <button class="btn gold" data-goest22="1">→ OPERATIONS › ESTATE</button></div>`;}return h;};
+const _pfb22=PAGE_BIND.fin; PAGE_BIND.fin=function(s){if(_pfb22)_pfb22(s);$$("[data-goest22]").forEach(b=>b.onclick=()=>manage("ops","Estate"));};
+Object.assign(TUTOR,{"ops|Holdings":"Every legal business — fronts, HQs, warehouses, labs and plantations, plus the two family pizzerias — sits on paper in a holding company of its branch (Virelli Pizza Holding, Linea Bianca Logistics Holding …). An owner on paper — an adult relative or a made man — signs for up to 30 companies in two branches. Click an owner card to see their holdings, add a company, move one or pick a boss for each. Owners bring skills (cleaner books, more laundering, an old name, friends at City Hall); a boss adds 5% revenue and 1% off the laundering fee. Tip: family on paper costs no trust — this is how the Virellis get high legal positions. [PROPOSED numbers]",
+	"ops|Estate":"The estate is separate from the holdings: the safe and trap houses Bone 17 uses, and rental properties bought as investments (the owner's property table: townhouses to private towers, ten types, five wealth levels). Pick a district to see what it sells, BUY, and collect clean rent on the 1st. Estate managers look after 15 properties each: +10% rent and −10% upkeep on street houses. Tip: rich districts sell the expensive homes; yields are similar, so start cheap. [PROPOSED numbers]"});
+</script>
+<script>
+/* ================= GOLDEN GLOBE — v22c: THE TWO MASTER PLANS (tracked by themselves), PERSONAL MONTHLY ARRANGEMENTS (payroll), BIKER CLUB CONTRACTS, THE QUEEN'S NIGHT IN THE CODEX =================
+   The owner's plans (Session 6): "Master Plan — 15 steps to dominate Los Angeles" (14 steps written) and "La Cattedrale Ascends — State Cartel" (10 steps written).
+   Every line is checked against the game; what was missing was added (California cities, Apulia and Campania, the named arrangements, biker contracts). */
+"use strict";
+/* ---------- helpers for the checks ---------- */
+function ownN22(f){return (G.own||[]).filter(f).length;}
+function has22(k,place,specs){return ownN22(o=>o.k===k&&(!place||(Array.isArray(place)?place.includes(o.dist):o.dist===place))&&(!specs||specs.includes(o.spec)));}
+function fleetN22(ids){return (G.fleet||[]).filter(f=>ids.includes(f.v)).length;}
+function payN22(roles){return W2.bribes.filter(b=>roles.includes(b.role)&&onPay(b.id)).length;}
+function tierDone22(name){const ti=LADDER.findIndex(T=>T.n===name),k=LSTEPS.findIndex(s=>s.ti===ti&&s.last);return ti>=0&&k>=0&&k<(G.lad||0);}
+function deal22(fs){return (G.deals2||[]).some(d=>fs.includes(d.f));}
+function intel22(g){return Math.max(0,...Object.entries(G.intel||{}).filter(([k])=>k.endsWith("|"+g)).map(([,v])=>v));}
+function gone22(g){return !W.locs.some(L=>L.fac===g&&!((G.locState||{})[L.id]||{}).taken);}
+function crewGrp22(grp){return G.crew.some(n=>{const c=CONTACTS.find(x=>x[0]===n);return c&&c[4]===grp;});}
+function famHC22(){return Object.values(G.hc||{}).some(n=>fam22Is(n));}
+function club22(c){return (G.bk22||{})[c]||{};}
+const FRONT22=["piz","cuts","saints","pace","club"];
+function fronts22(){return 2+has22("front",null,FRONT22);}
+const SPEED22=["gofast","panga"],SMALLAIR22=["prop","bush","ultralight","float"],MIDAIR22=["twinprop","kingair","caravan","lightjet"],SEA22=["freighter","trawler","semisub"];
+/* the LA neighbourhoods in the plan → the 24 districts on the painted map (and the two California places for the Inland Empire and Orange County) */
+const NB22 = {"East L.A.":"ela","Watts":"watts","West Adams":"midc","Compton":"compton","Highland Park":"glen","Lincoln Heights":"ela","Watts Outskirts":"watts","Jefferson Park":"midc","Koreatown":"ktown","Venice":"venice","Inglewood":"ingle","Echo Park":"dtla",
+	"Downtown":"dtla","Boyle Heights":"ela","Mid-City":"midc","South Central":"sla","Long Beach":"compton","East Hollywood":"holly","Hollywood Hills":"holly","El Sereno":"ela","Pasadena":"glen","South Gate":"watts","San Pedro":"gard","North Hollywood":"sfv",
+	"Commerce":"ela","San Fernando":"sfv","Pico Rivera":"ela","LAX corridor":"hawth","Watts Deep Zone":"watts","Burbank":"burb","Inland Empire":"ca_sb","Santa Monica":"smon","Baldwin Hills":"culver","Orange County":"ca_oc","Silver Lake":"holly","Vernon":"sla",
+	"East L.A. logistics base":"ela","Harbor City":"gard","Pacoima":"sunv"};
+function placeN22(id){const d=findPlace(id);return d?d.n:id;}
+/* item: [text, ()=>[have, need], go] — go = [tab, sub] or "map:dist" */
+const I22=(t,f,go)=>({t,f,go});
+const relI22=(g,n)=>I22(`${fn22(g)}: relation ${n}+`,()=>[Math.max(0,Math.round(relOf(g))),n],["under","Diplomacy"]);
+const tierI22=(n)=>I22(`Empire ladder: ${n}`,()=>[tierDone22(n)?1:0,1],["dossier","Story Paths"]);
+const linesI22=(n)=>I22(`${n} stable street lines`,()=>[(G.lines||[]).length,n],["ops","Street Lines"]);
+const payI22=(t,roles,n)=>I22(`On the payroll: ${t}`,()=>[payN22(roles),n||1],["fin",roles.some(r=>ARR22.some(a=>a.id===r))?"Arrangements":"Bribes & Law"]);
+const clubI22=(c,routes,t)=>I22(t||(`${c}: ${routes?routes+" route"+(routes>1?"s":""):"talks open"}`),()=>{const C=club22(c);return routes?[C.routes||0,routes]:[C.open?1:0,1];},["logistics","Contractors"]);
+/* LA plan: assets per step as [kind, neighbourhood]; counts add up step by step (two trap houses in Watts by step 3 means two in Watts) */
+const MPLA22 = [
+	{t:"Activate Trusted Networks — Friends First",o:"Open the city by reconnecting with trusted criminal crews.",a:[["safe","East L.A."],["trap","Watts"]],x:()=>[relI22("sur",30),relI22("f13",30),relI22("e18",30),I22("Dominican dealers in the crew (a Dominican contact recruited)",()=>[crewGrp22("Dominican crew")?1:0,1],["crew","Contacts"]),I22("Adri's ex-cons: Adri in the crew",()=>[G.crew.includes("Adriano “Adri” Romano")?1:0,1],["crew","Contacts"])]},
+	{t:"Establish Tier 1 Foothold — City Entry",o:"Ghost-enter the market and claim forgotten corners.",a:[["safe","West Adams"],["trap","Compton"],["trap","Highland Park"]],x:()=>[linesI22(3)]},
+	{t:"Forge La Cattedrale — High Command Rises",o:"La Cattedrale as a doctrine, not just a crew: rituals, oaths, titles, structure.",a:[["safe","Lincoln Heights"],["trap","Watts Outskirts"],["trap","Jefferson Park"]],x:()=>[I22("A man sworn by blood oath",()=>[Object.keys(G.made||{}).length,1],["crew","Organigram"]),I22("A High Command post filled",()=>[Object.keys(G.hc||{}).length,1],["crew","Organigram"]),I22("A Virelli in the High Command",()=>[famHC22()?1:0,1],["crew","Family"])]},
+	{t:"Build More Distribution Lines via Small Gangs",o:"Multiply volume through stealth expansion.",a:[["safe","Koreatown"],["trap","Venice"],["trap","Inglewood"],["trap","Echo Park"]],x:()=>[relI22("kk",30),relI22("pb",30),relI22("dt",30),relI22("tvr",30),relI22("wc",30),I22("Dealers flipped from the Vineland Boys (30% intel)",()=>[Math.round(intel22("vb")),30],["missions","Intel"]),I22("Dealers flipped from the Tiny Rascals (30% intel)",()=>[Math.round(intel22("trg")),30],["missions","Intel"]),linesI22(6)]},
+	{t:"Payroll Infiltration I — Street-Level Protection",o:"Corrupt patrol-level law enforcement for cover.",a:[["safe","Downtown"],["trap","Boyle Heights"],["trap","Mid-City"]],x:()=>[payI22("2 LAPD patrol officers",["patrol"],2),payI22("a Vice / Gang detective",["det"]),linesI22(10)]},
+	{t:"Tier 2 — Multiple Block Hold",o:"Establish real presence through block control.",a:[["safe","South Central"],["trap","Long Beach"],["trap","East Hollywood"]],x:()=>[tierI22("Block Hold"),linesI22(14)]},
+	{t:"Payroll Infiltration II — Municipal-Level Protection",o:"Buy silence at the city level.",a:[["safe","Hollywood Hills"],["trap","Koreatown"],["trap","El Sereno"]],x:()=>[payI22("an LAPD Watch Commander",["wcmd"]),payI22("the City Narcotics Liaison",["nlia"]),linesI22(22)]},
+	{t:"Tier 3 — District Edge Control",o:"Secure the edges of contested districts and install Cattedrale loyalists.",a:[["safe","Pasadena"],["trap","South Gate"],["trap","San Pedro"],["trap","North Hollywood"]],x:()=>[tierI22("District Edge"),I22("A capo running a district",()=>[Object.values(G.rl20||{}).filter(r=>r.n).length,1],["crew","Capos"]),linesI22(26)]},
+	{t:"Cartel Diplomacy — Phase I: Intelligence Recon",o:"Find the long-term cartel partner: product, protection, political immunity.",a:[["safe","Commerce"],["trap","San Fernando"],["trap","Pico Rivera"]],x:()=>[I22("A test deal with the Sinaloa Cartel (Diplomacy)",()=>[deal22(["sinaloa"])?1:0,1],["under","Diplomacy"]),linesI22(30)]},
+	{t:"Cartel Diplomacy — Phase II: First Connect",o:"A lasting bulk deal with a major cartel: Sinaloa, CJNG, the Gulf Cartel or the Beltrán Leyva.",a:[["safe","LAX corridor"],["trap","Watts Deep Zone"],["trap","Burbank"]],x:()=>[I22("A bulk deal with a major cartel",()=>[deal22(["sinaloa","cjng","gulf","blo"])?1:0,1],["under","Diplomacy"]),I22("A major cartel at relation 40+",()=>[Math.max(...["sinaloa","cjng","gulf","blo"].map(relOf)),40],["under","Diplomacy"]),linesI22(35)]},
+	{t:"Tier 4 — Multi-District Power Play",o:"Alliances with the highest-tier gangs while La Cattedrale product floods the zones.",a:[["safe","Inland Empire"],["trap","Santa Monica"],["trap","Baldwin Hills"]],x:()=>[tierI22("Power Play"),...["sur","f13","e18","ms13","crips","bloods"].map(g=>relI22(g,50)),linesI22(45)]},
+	{t:"Normalize and Diversify Revenue",o:"Turn illegal flows into laundering streams.",a:[["safe","Orange County"],["trap","Silver Lake"],["trap","Vernon"]],x:()=>[I22("$5,000,000 washed in total",()=>[Math.round(G.launderedTotal||0),5000000],["fin","Laundering"]),I22("Every front in a holding",()=>{const L=legal22().filter(c=>c.k==="front");return [L.filter(c=>(G.hold22.co[c.id]||{}).h).length,L.length];},["ops","Holdings"]),linesI22(50)]},
+	{t:"Global Export Test",o:"Experiment with international corridors.",a:[["safe","East L.A. logistics base"],["trap","Harbor City"],["trap","Pacoima"]],x:()=>[I22("Connections on 2 continents",()=>[nConts(),2],["map",""]),linesI22(60)]},
+	{t:"La Cattedrale Rises Eternal",o:"Final turf supremacy — the last threats gone.",a:[],fin:1,x:()=>[I22("6 safe houses",()=>[has22("safe"),6],["ops","Estate"]),I22("10 trap houses",()=>[has22("trap"),10],["ops","Estate"]),I22("11 fronts",()=>[has22("front")+2,11],["ops","Holdings"]),tierI22("Full City Lock"),
+		...["sur","ms13","f13","e18","bloods","crips","lk","ap"].map(g=>I22(`Allied or tributary: ${fn22(g)} (relation 50+)`,()=>[Math.max(0,Math.round(relOf(g))),50],["under","Diplomacy"])),
+		...["vl","gd","pb","kk","dt","vb","wc","wf"].map(g=>I22(`Destroyed or absorbed: ${fn22(g)} (no spots left, or relation 50+)`,()=>[gone22(g)||relOf(g)>=50?1:0,1],["under","Street War"])),
+		I22("Protected by La Eme (relation 40+)",()=>[Math.max(0,Math.round(relOf("eme"))),40],["under","Diplomacy"]),I22("Protected by the Sinaloa Cartel (relation 40+)",()=>[Math.max(0,Math.round(relOf("sinaloa"))),40],["under","Diplomacy"]),
+		I22("Paid LAPD: 5 law officers in LA on the payroll",()=>[W2.bribes.filter(b=>b.cat==="law"&&onPay(b.id)&&(b.scope.startsWith("d:")||b.scope==="c:Los Angeles")).length,5],["fin","Bribes & Law"]),I22("Paid city officials: 2 on the payroll",()=>[W2.bribes.filter(b=>b.cat==="pol"&&onPay(b.id)&&b.scope==="c:Los Angeles").length,2],["fin","Bribes & Law"])]}];
+/* turn the LA assets into cumulative checks */
+(function(){const run={},fr=[];MPLA22.forEach((S,i)=>{const items=[];S.a.forEach(([k,nb])=>{const id=NB22[nb]||"sla",key=k+"|"+id;run[key]=(run[key]||0)+1;const need=run[key];
+		items.push(I22(`${k==="safe"?"🏩 Safe house":"💣 Trap house"} — ${nb}${placeN22(id)!==nb?" ("+placeN22(id)+")":""}${need>1?" · "+need+" there in all":""}`,()=>[has22(k,id),need],id.startsWith("ca_")?["map:state",""]:["map:"+id,""]));});
+	if(!S.fin)items.push(I22(`🕴️ Fronts (pizzerias, Nonna's Cuts, Saints & Statues, La Pace Eternal, Club Santo Nero): ${2+2*(i+1)}`,()=>[fronts22(),2+2*(i+1)],["ops","Holdings"]));S.assets=items;});})();
+/* the California / world plan */
+const MPCA22 = [
+	{t:"Dominican Seed — Rumour of the Queen",o:"Investigate the origin of Queen's Powder in the Dominican Republic.",x:()=>[I22("🌾 Small plantation — Dominican Republic",()=>[has22("farm","dr_hills",["farmS"]),1],["map:region",""]),I22("🚤 A speedboat crew",()=>[fleetN22(SPEED22),1],["logistics","Fleet"]),I22("✈️ A small aircraft crew",()=>[fleetN22(SMALLAIR22),1],["logistics","Fleet"]),payI22("the Caribbean Customs Liaison",["ccar"]),I22("👥 Scouts in the hill villages: the Queen's Night discovered",()=>[G.flags_qn?1:0,1],["map:world",""])]},
+	{t:"Rooted in the Island — First Farm Built",o:"First active plantation, a route to San Diego, a warehouse for the trial bricks.",x:()=>[I22("🌾 Medium plantation — Dominican Republic",()=>[has22("farm","dr_hills",["farmM"]),1],["map:region",""]),I22("🏦 Small warehouse — San Jose",()=>[has22("wh","ca_sj",["linea","truffo","suite"]),1],["map:state",""]),I22("🚤 Two speedboat crews",()=>[fleetN22(SPEED22),2],["logistics","Fleet"]),I22("✈️ A medium aircraft crew",()=>[fleetN22(MIDAIR22),1],["logistics","Fleet"]),payI22("a Border Agent (Southern Division)",["bsouth"]),I22("👥 A pilot firm: 3 aircraft",()=>[fleetN22([...SMALLAIR22,...MIDAIR22]),3],["logistics","Fleet"]),I22("💼 First 60 kg of Queens Powder shipped home",()=>[Math.round(G.mp22.qpHome||0),60],["ops","Stash & Inventory"])]},
+	{t:"Black Resin to Gold — Experimental Rock Lab",o:"A Rock lab in San Diego to test the solid form.",x:()=>[I22("⚗️ Small lab — San Diego",()=>[has22("lab","ca_sd",["anatra","gallina"]),1],["map:state",""]),I22("🏦 Small warehouse — San Francisco",()=>[has22("wh","ca_sf",["linea","truffo","suite"]),1],["map:state",""]),I22("✈️ Two medium aircraft crews",()=>[fleetN22(MIDAIR22),2],["logistics","Fleet"]),payI22("the Harbor Customs Officer (Port of SF)",["hcsf"]),I22("🧪 A lab cooking Gold Rocks",()=>[ownN22(o=>o.k==="lab"&&o.make==="gr"),1],["ops","Labs"]),clubI22("Mongols MC",0,"🚛 Alliance talks with the Mongols MC")]},
+	{t:"Liquid Truth — Second Lab, Gold Form Tested",o:"A Liquid Gold lab and the drip packaging.",x:()=>[I22("⚗️ Two small labs — San Diego",()=>[has22("lab","ca_sd",["anatra","gallina"]),2],["map:state",""]),I22("🌾 Small plantation — Cuba",()=>[has22("farm","cu_country",["farmS"]),1],["map:region",""]),I22("🚤 Three speedboat crews",()=>[fleetN22(SPEED22),3],["logistics","Fleet"]),payI22("the Airstrip Patrol Chief (San Diego)",["astrip"]),I22("🧪 A lab cooking Liquid Gold",()=>[ownN22(o=>o.k==="lab"&&o.make==="lg"),1],["ops","Labs"]),clubI22("Mongols MC",1,"👥 Mongols MC: one crew driving loads from San Diego")]},
+	{t:"California Roots — First HQ, Biker Deployment",o:"Physical control and logistics in California; the biker alliances go live.",x:()=>[I22("🧠 Small HQ — Los Angeles (Atelier di Giacomo e Figli)",()=>[ownN22(o=>o.spec==="atel"&&!!GEO.dist[o.dist]),1],["map:city",""]),I22("🌾 Medium plantation — Cuba",()=>[has22("farm","cu_country",["farmM"]),1],["map:region",""]),I22("🏦 Medium warehouse — San Jose",()=>[has22("wh","ca_sj",["oliva","formag","notte"]),1],["map:state",""]),payI22("a DEA field agent",["dea"]),clubI22("Hells Angels MC",1,"👥 Hells Angels MC hired for statewide driving"),clubI22("Bandidos MC",0,"👥 Talks with the Bandidos MC (Bay Area)")]},
+	{t:"Cross-Sea Covenant — the Italian Mob Activated",o:"Dormant Italian channels open the plantation expansion in Italy.",x:()=>[I22("🌾 Small plantation — Calabria",()=>[has22("farm","it_calabria",["farmS"]),1],["map:region",""]),I22("🏦 Medium warehouse — San Francisco",()=>[has22("wh","ca_sf",["oliva","formag","notte"]),1],["map:state",""]),I22("⚗️ Medium lab — San Diego",()=>[has22("lab","ca_sd",["capra","porco"]),1],["map:state",""]),I22("🚤 A mid-sea freighter crew",()=>[fleetN22(SEA22),1],["logistics","Fleet"]),payI22("the Executive Branch Liaison (“White Glove”)",["wglove"]),I22("🤝 'Ndrangheta: relation 50+ (land and freight pact)",()=>[Math.max(0,Math.round(relOf("ndr"))),50],["under","Diplomacy"])]},
+	{t:"Tier 3 Ascent — Tested, Converted, Infused",o:"Large-scale processing and high-purity shipments to US ports.",x:()=>[I22("🧠 Medium HQ — San Diego",()=>[has22("hq","ca_sd",["merid"]),1],["map:state",""]),I22("⚗️ Two medium labs — San Diego",()=>[has22("lab","ca_sd",["capra","porco"]),2],["map:state",""]),I22("🌾 Medium plantation — Abruzzo",()=>[has22("farm","it_abruzzo",["farmM"]),1],["map:region",""]),I22("🏦 Large warehouse — San Jose",()=>[has22("wh","ca_sj",["fedele"]),1],["map:state",""]),payI22("a Federal Judge (“Judicial Override”)",["jover"]),I22("💼 Queens Powder in the LA stash",()=>[Math.round((G.stash||{}).qp||0)>0?1:0,1],["ops","Stash & Inventory"])]},
+	{t:"Interstate Shadow Routes — Freighters and Roads",o:"Freighter alliances and biker + freighter dual operations.",x:()=>[I22("🚤 Two mid-sea freighter crews",()=>[fleetN22(SEA22),2],["logistics","Fleet"]),I22("🌾 Large plantation — Apulia",()=>[has22("farm","it_apulia",["farmL"]),1],["map:region",""]),clubI22("Outlaws MC",1,"👥 Outlaws MC: NorCal freight"),payI22("a second-layer Harbor Customs Agent (SF)",["hcsf2"]),I22("🏦 Large warehouse — San Francisco",()=>[has22("wh","ca_sf",["fedele"]),1],["map:state",""]),I22("🧠 Large HQ — San Francisco",()=>[has22("hq","ca_sf",["church","monarch"]),1],["map:state",""])]},
+	{t:"Infrastructure Stranglehold",o:"Logistical superiority along the whole California coast.",x:()=>[I22("🧠 Medium HQ — San Jose (the ghost-company legal branch)",()=>[has22("hq","ca_sj",["merid"]),1],["map:state",""]),I22("🌾 Medium plantation — Campania",()=>[has22("farm","it_campania",["farmM"]),1],["map:region",""]),I22("⚗️ Large lab — San Diego",()=>[has22("lab","ca_sd",["terra"]),1],["map:state",""]),payI22("the Governor's Staffer (“State Sway”)",["gstaff"]),clubI22("Bandidos MC",4,"🚛 Bandidos MC: 4 routes"),I22("💨 Plantations: 1,710 kg a month",()=>[(G.own||[]).filter(o=>o.k==="farm").reduce((t,o)=>t+((SPECS.find(s=>s.id===o.spec)||{}).yld||0),0),1710],["ops","Farms"])]},
+	{t:"State Cartel Status — Final Assets Reached",o:"Tier 5 — California narco dominance.",x:()=>[I22("🌾 Large plantation — Campania (under the Camorra)",()=>[has22("farm","it_campania",["farmL"]),1],["map:region",""]),I22("🏦 Three warehouses — San Francisco",()=>[has22("wh","ca_sf"),3],["map:state",""]),I22("🧠 Two HQs — San Diego",()=>[has22("hq","ca_sd"),2],["map:state",""]),I22("🤝 Camorra: relation 50+",()=>[Math.max(0,Math.round(relOf("camorra"))),50],["under","Diplomacy"]),clubI22("Mongols MC",2,"🚛 Mongols MC on the I-5 (2 routes)"),clubI22("Outlaws MC",2,"🚛 Outlaws MC on the I-5 (2 routes)"),
+		I22("🛃 Corruption maxed: judge, governor, DEA, customs, border, White Glove",()=>[["jover","gstaff","dea","hcust","bsouth","wglove"].filter(r=>payN22([r])).length,6],["fin","Arrangements"]),I22("🧠 5 HQs, 🏦 5 warehouses, ⚗️ 5 labs, 🌾 7 plantations",()=>[Math.min(5,has22("hq"))+Math.min(5,has22("wh"))+Math.min(5,has22("lab"))+Math.min(7,has22("farm")),22],["ops","Buildings"]),tierI22("State Cartel")]}];
+MPCA22.forEach(S=>S.a=[]);
+const MP22 = {la:{ic:"⚜️",n:"Master Plan — Los Angeles",sub:"La Cattedrale Cartel — hustler expansion and strategic takeover protocol",steps:MPLA22},ca:{ic:"🌍",n:"La Cattedrale Ascends — State Cartel",sub:"From San Diego labs to Italian night plantations",steps:MPCA22}};
+function mpItems22(S){return [...(S.assets||[]),...S.x()];}
+function mpStep22(S){const it=mpItems22(S).map(I=>{let v=[0,1];try{v=I.f();}catch(e){}return {I,v,ok:v[0]>=v[1]};});return {it,done:it.filter(x=>x.ok).length,all:it.length};}
+function mpCheck22(quiet){if(MAPWIN||!G.mp22)return;const D=G.mp22.done;Object.entries(MP22).forEach(([k,P])=>P.steps.forEach((S,i)=>{const key=k+"|"+i;if(D[key])return;const r=mpStep22(S);if(r.done<r.all)return;D[key]=Math.floor(G.t);
+	if(!quiet){alert({ic:P.ic,imp:1,cat:"story",title:`${P.n}: step ${i+1} complete`,lines:[S.t,"Every line of this step is in place."]});celebrate("STEP COMPLETE");log("story",`${P.ic} ${P.n} — step ${i+1} complete: ${S.t}.`);}}));G.mp22.init=1;}
+function mpGo22(go){if(!go)return;const [a,b]=go;if(a.startsWith("map:")){const w=a.slice(4);showTab("map");if(w==="state"){G.ui.selState="California";setLevel("state");}else if(w==="region"||w==="world"){setLevel("world");}else if(w==="city"){setLevel("city");}else{setLevel("city");showOnMap(w);}return;}if(a==="map"){showTab("map");setLevel("world");return;}manage(a,b);}
+function mpPage22(){const K=G.ui.mp22||"la",P=MP22[K],R=P.steps.map(mpStep22),dn=P.steps.filter((S,i)=>G.mp22.done[K+"|"+i]).length,now=P.steps.findIndex((S,i)=>!G.mp22.done[K+"|"+i]),F=G.ui.mpf22||"all";
+	let h=head10("dossier","Dossier","The master plans: every step ticks itself off as the empire grows.");
+	h+=`<div class="v12f">${Object.entries(MP22).map(([k,p])=>`<button class="btn ${K===k?"gold":"ghost"}" data-mp22="${k}">${p.ic} ${esc(p.n)} (${P===p?dn:p.steps.filter((S,i)=>G.mp22.done[k+"|"+i]).length}/${p.steps.length})</button>`).join("")}
+		<span style="margin-left:auto"></span>${[["all","☰ All steps"],["open","⬜ Still open"],["done","✅ Done"]].map(([k,l])=>`<button class="btn ${F===k?"gold":"ghost"}" data-mpf22="${k}">${l}</button>`).join("")}</div>`;
+	h+=sum10([card10(P.ic,"Steps done",dn+" / "+P.steps.length),card10("☑️","Lines in place",R.reduce((t,r)=>t+r.done,0)+" / "+R.reduce((t,r)=>t+r.all,0)),card10("➡️","Next step",now<0?"— all done —":(now+1)+". "+P.steps[now].t)]);
+	h+=`<p class="lead"><b>${esc(P.n)}</b> — ${esc(P.sub)} ${ii(K==="la"?"Your 15-step plan has 14 steps written. Safe and trap houses count up step by step (a second trap house in Watts by step 3 means two there). Neighbourhoods outside the 24 painted districts use the nearest one; the Inland Empire and Orange County are San Bernardino and Santa Ana (Operations ▸ California). Relation 30+ counts as an opened alliance, 50+ as allied. [PROPOSED readings]":"Your plan's title says 12 steps; 10 are written. San Diego, San Jose and San Francisco can now be built in (the California state map). The Italian groves use Calabria, Abruzzo, Apulia and Campania. Biker clubs: Logistics › Contractors. The named officials: Finances › Arrangements. [PROPOSED readings]")}</p>`;
+	P.steps.forEach((S,i)=>{const r=R[i],d=G.mp22.done[K+"|"+i];if(F==="open"&&d!=null||F==="done"&&d==null)return;
+		h+=`<details class="card mp22 ${d!=null?"done":i===now?"now":""}" ${i===now?"open":""}><summary><b>STEP ${i+1}: ${esc(S.t)}</b> <span class="small">${r.done} / ${r.all}</span> <span class="bar g" style="width:120px;display:inline-block;vertical-align:middle"><i style="width:${Math.round(r.done/r.all*100)}%"></i></span>${d!=null?` <span class="stamp22">DONE ${fmtDate(d,1)}</span>`:""}</summary>
+			<p class="small"><i>${esc(S.o)}</i></p>${T(["","What","Have","Need",""],r.it.map((x,j)=>[x.ok?"✅":"⬜",esc(x.I.t),typeof x.v[0]==="number"&&x.v[1]>=1000?money(x.v[0]):x.v[0],typeof x.v[1]==="number"&&x.v[1]>=1000?money(x.v[1]):x.v[1],x.ok?"":`<button class="btn gold" data-mpgo22="${i}|${j}">GO</button>`]))}</details>`;});
+	return h;}
+SUBS.dossier=SUBS.dossier.filter(x=>x!=="Master Plans");SUBS.dossier.unshift("Master Plans");
+const _pd22=PAGES.dossier; PAGES.dossier=function(s){return s==="Master Plans"?mpPage22():_pd22(s);};
+const _pdb22=PAGE_BIND.dossier; PAGE_BIND.dossier=function(s){if(_pdb22)_pdb22(s);if(s!=="Master Plans")return;
+	$$("[data-mp22]").forEach(b=>b.onclick=()=>{G.ui.mp22=b.dataset.mp22;renderPage("dossier");});$$("[data-mpf22]").forEach(b=>b.onclick=()=>{G.ui.mpf22=b.dataset.mpf22;renderPage("dossier");});
+	$$("[data-mpgo22]").forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.mpgo22.split("|").map(Number),P=MP22[G.ui.mp22||"la"],x=mpItems22(P.steps[i])[j];if(x)mpGo22(x.go);});};
+const _sh22=shipHome; shipHome=function(cont,prod,kg,vid){const before=((stockOf(cont)||{})[prod])||0;_sh22(cont,prod,kg,vid);const after=((stockOf(cont)||{})[prod])||0;if(prod==="qp"&&after<before)G.mp22.qpHome=(G.mp22.qpHome||0)+(before-after);};
+
+/* ================= personal monthly arrangements (the owner's table) — named officials added to the payroll ================= */
+const ARR22 = [
+	{id:"wcmd",cat:"law",t:"LAPD Watch Commander",per:"d",rk:3,p:35000,L:20,F:1,I:4,what:"Redirects patrol routes, delays call responses, blacks out a six-block zone for an hour.",note:"Paid through a bagman. Timing is everything.",env:"$30,000 – $40,000"},
+	{id:"nlia",cat:"pol",t:"City Narcotics Liaison (Mayor's Office)",sc:"c:Los Angeles",pl:"Los Angeles",rk:4,p:62500,L:8,F:4,I:4,what:"Leaks partial DEA operations, warehouse audit flags and task-force shifts.",note:"Never paid direct: wired through a shell LLC as logistics and security reviews.",env:"$50,000 – $75,000"},
+	{id:"sfunc",cat:"pol",t:"U.S. Senator — “Senator Function”",sc:"n:usa",pl:"United States",rk:6,p:175000,F:12,S:2,what:"Committee intel, budget decisions that touch the operation, lobbying pressure turned away.",note:"Through Super PAC donations and think-tank endowments, framed as policy influence.",env:"$150,000 – $200,000"},
+	{id:"jover",cat:"law",t:"Federal Judge (Circuit) — “Judicial Override”",sc:"n:usa",pl:"United States",rk:6,p:200000,F:16,what:"Warrants suppressed, evidence tossed, sentencing windows delayed.",note:"Quiet trusts to extended family, corporate endowments — no cash. Used only when cartel cargo or key men are caught.",env:"$175,000 – $225,000"},
+	{id:"wglove",cat:"pol",t:"Executive Branch Liaison — “White Glove”",sc:"n:usa",pl:"United States",rk:6,p:86700,F:10,S:10,what:"Customs interference, international immunity, sanctions slow-walked.",note:"$260,000 a quarter (booked monthly) through art, antiques and political family funds. A fixer, one step removed.",env:"$250,000+ a quarter"},
+	{id:"gstaff",cat:"pol",t:"Governor's Staffer (West Coast Bloc) — “State Sway”",sc:"s:California",pl:"California",rk:5,p:100000,L:6,F:6,S:4,what:"Emergency orders, National Guard deployment around busts, highway choke points.",note:"Through infrastructure lobbying firms, dressed as redevelopment and transport grants.",env:"$85,000 – $130,000"},
+	{id:"bsouth",cat:"work",t:"Border Agent (Southern Division)",sc:"s:California",pl:"California",rk:4,p:60000,F:2,S:12,what:"Marked vehicles pass; shift logs and surveillance gaps.",note:"Monthly hand-offs at a dead drop. High rotation — insurance files are mandatory.",env:"$40,000 – $70,000"},
+	{id:"hcust",cat:"work",t:"Harbor Customs Officer (Port of LA)",sc:"c:Los Angeles",pl:"Los Angeles",rk:4,p:85000,S:12,what:"Manifest logs altered, inbound flags suppressed, container heat signatures overlooked.",note:"Paid through a maritime logistics front.",env:"$75,000 – $95,000"},
+	{id:"hcsf",cat:"work",t:"Harbor Customs Officer (Port of San Francisco)",sc:"c:San Francisco",pl:"San Francisco",rk:4,p:85000,S:10,what:"The same service at the Bay.",note:"Paid through a maritime logistics front.",env:"$75,000 – $95,000"},
+	{id:"hcsf2",cat:"work",t:"Harbor Customs Agent (San Francisco, second layer)",sc:"c:San Francisco",pl:"San Francisco",rk:3,p:70000,S:8,what:"A second pair of eyes that look away.",note:"A layer under the first.",env:"$70,000"},
+	{id:"astrip",cat:"work",t:"Airstrip Patrol Chief (private fields, San Diego)",sc:"c:San Diego",pl:"San Diego",rk:4,p:65000,S:8,what:"Drone sweeps redirected, night patrols off, “no-look” landings.",note:"A phantom hangar lease; on FAA filings as a private security subcontractor.",env:"$55,000 – $80,000"},
+	{id:"ccar",cat:"work",t:"Caribbean Customs Liaison",sc:"k:na",pl:"North America",rk:3,p:45000,S:8,what:"Caribbean customs look the other way on the island routes.",note:"Paid in the islands, in cash.",env:"$45,000"}];
+ARR22.forEach(A=>{if(!BROLES.some(r=>r.id===A.id))BROLES.push({id:A.id,cat:A.cat,t:"🕶 "+A.t,sc:A.per||A.sc[0],rk:A.rk,p:A.p,L:A.L||0,F:A.F||0,S:A.S||0,I:A.I||0});});
+const _gb22=genBribes; genBribes=function(){_gb22();const r=rng(G.seed+"|arr22");ARR22.forEach(A=>{const pl=A.per==="d"?DISTRICTS.map(d=>["d:"+d.id,d.n]):[[A.sc,A.pl]];
+	pl.forEach(([sc,place],i)=>W2.bribes.push({id:"x22"+A.id+i,role:A.id,cat:A.cat,t:"🕶 "+A.t,rk:A.rk,scope:sc,place,n:pick(r,FIRST)+" "+pick(r,LAST),p:A.p,L:A.L||0,F:A.F||0,S:A.S||0,I:A.I||0,honest:false,arr:A.id}));});};
+const PERK22 = {weekend:["🏝️","Concierge weekend (Vegas or Baja)",15000],rolex:["⌚","A $12K Rolex, boxed clean",12000],chips:["🎰","$10K in poker chips — Luis is the house",10000]};
+const VENUE22 = {steak:["🥩","Loud steakhouse drink (Glendale, back room)","pol"],club:["🎶","Club meet (table by the DJ booth)","work"],dive:["🍺","Cop-dive “coincidence” (Eastside)","law"]};
+const INS22 = {photo:["📸","Photo — the wrong face in the wrong hotel lobby",10000],text:["📱","Text thread — thought deleted, sitting cold",5000],favor:["💼","Favour — traceable, provable, quiet and ugly",20000]};
+function arrList22(){return W2.bribes.filter(b=>b.arr);}
+function arrP22(id){const A=G.arr22.p;return A[id]=A[id]||{loy:55,ins:""};}
+function arrMonthly22(day){const A=G.arr22,on=arrList22().filter(b=>onPay(b.id)),m=dateOf(day).m,q=[1,4,7,10].includes(m);if(!on.length)return;let refund=0,cost=0;const lines=[];
+	on.forEach(b=>{const p=arrP22(b.id);p.loy=Math.min(100,p.loy+1);
+		if(q&&A.perks&&PERK22[A.perks]){const c=PERK22[A.perks][2];if(bprice(b)>c){refund+=bprice(b)-c;}else cost+=c-bprice(b);p.loy=Math.min(100,p.loy+5);}
+		if(q&&A.checkin&&VENUE22[A.checkin]){cost+=3000;p.loy=Math.min(100,p.loy+4+(VENUE22[A.checkin][2]===b.cat?2:0));}
+		if(p.ins)p.loy=Math.max(60,p.loy);
+		if(p.loy<25&&frac(G.seed,"walk22",b.id,day)<.15){delete G.payroll[b.id];G.heatFed=(G.heatFed||0)+4;if(!A.ledger)G.heatSelf+=6;lines.push(`${b.n} (${b.t.replace("🕶 ","")}) got cold feet and walked.`);}});
+	if(!A.courier||!G.crew.includes(A.courier)||crewStatus(A.courier)==="dead"){if(frac(G.seed,"drop22",day)<.04){G.heatSelf+=3;lines.push("A payoff drop was seen — no Bone 17 courier ran it. Own heat +3.");}}
+	else{const R=(G.recruits||{})[A.courier];if(R)R.loy=Math.min(100,R.loy+1);}
+	if(A.ledger)cost+=2000;if(refund)G.bank+=refund;if(cost)payAny(cost);
+	if(q&&(A.perks||A.checkin))lines.push(`Quarter: ${A.perks?"perks instead of cash":""}${A.perks&&A.checkin?" and ":""}${A.checkin?"check-ins":""} — saved ${money(refund)}, spent ${money(cost)}.`);
+	if(lines.length)alert({ic:"🕶",cat:"law",title:"Personal arrangements",lines});}
+function arrPage22(){const A=G.arr22,L=arrList22(),on=L.filter(b=>onPay(b.id)),F=G.ui.af22||"all",idle=G.crew.filter(n=>n!=="Luis Virelli"&&crewStatus(n)!=="dead");
+	let h=head10("fin","Finances","Personal arrangements: “Everyone's got a price. You just gotta know how they like it wrapped.” — Luis Virelli");
+	h+=sum10([card10("🕶","On the payroll",on.length),card10("💵","Envelopes a month",money(on.reduce((t,b)=>t+bprice(b),0))),card10("♥","Average loyalty",on.length?Math.round(on.reduce((t,b)=>t+arrP22(b.id).loy,0)/on.length):0),card10("🗂","Insured",on.filter(b=>arrP22(b.id).ins).length+" / "+on.length),card10("⚠️","Under 25 loyalty",on.filter(b=>arrP22(b.id).loy<25&&!arrP22(b.id).ins).length,"bad")]);
+	h+=`<h3>🔄 The monthly flow ${ii("How the envelopes travel. Without a Bone 17 courier a drop can be seen (4% a month, own heat +3). The dual ledger costs $2,000 a month; without it, a man who walks leaves with numbers (own heat +6). Every third month (January, April, July, October) perks can replace the cash (+5 loyalty, cheaper than the big envelopes) and a check-in adds +4 loyalty (+2 more when the venue suits them) for $3,000 each. Insurance keeps loyalty at 60 or more: nobody walks. Loyalty +1 a month when paid; under 25 there is a 15% chance a month he walks (federal heat +4). [PROPOSED]")}</h3>
+	<div class="ow22 flow22"><div class="card"><b>🧃 Middleman drop</b><p class="small">Luis never appears. Drops in laundromats, bowling alleys, vending-machine swaps, backdoor pizza kitchens.</p><select id="ac22"><option value="">— no courier —</option>${idle.map(n=>`<option ${A.courier===n?"selected":""}>${esc(n)}</option>`).join("")}</select></div>
+	<div class="card"><b>📒 Dual ledger</b><p class="small">Symbols in the Bone 17 vault; an encrypted mirror rotated monthly. Names are never written.</p><button class="buy ${A.ledger?"g":"r"}" id="al22">${A.ledger?"ON · $2,000 a month":"OFF"}</button></div>
+	<div class="card"><b>🎁 Perks over pay (quarterly)</b><p class="small">People don't remember wire transfers. They remember who made them feel untouchable.</p><select id="ap22"><option value="">— cash as usual —</option>${Object.entries(PERK22).map(([k,x])=>`<option value="${k}" ${A.perks===k?"selected":""}>${x[0]} ${esc(x[1])} (${money(x[2])})</option>`).join("")}</select></div>
+	<div class="card"><b>🥃 Quarterly check-ins</b><p class="small">Bone 17 shot callers stand in for Luis. Be seen. Be casual. Be remembered.</p><select id="av22"><option value="">— no check-ins —</option>${Object.entries(VENUE22).map(([k,x])=>`<option value="${k}" ${A.checkin===k?"selected":""}>${x[0]} ${esc(x[1])}</option>`).join("")}</select></div></div>`;
+	h+=`<div class="v12f">${[["all","☰ All"],["on","🕶 On the payroll"],["off","➕ Not yet"]].map(([k,l])=>`<button class="btn ${F===k?"gold":"ghost"}" data-af22="${k}">${l}</button>`).join("")}</div>`;
+	const rows=L.filter(b=>F==="all"||(F==="on")===onPay(b.id)).filter(b=>!(b.role==="wcmd"&&!onPay(b.id)&&F!=="off"&&L.filter(x=>x.role==="wcmd"&&onPay(x.id)).length));
+	h+=T(["Official","Name","Where","Provides","Envelope","Price","Loyalty","Insurance",""],rows.map(b=>{const A2=ARR22.find(a=>a.id===b.role),p=arrP22(b.id),need=bribeNeed(b),op=onPay(b.id);
+		return [`<b>${esc(b.t.replace("🕶 ",""))}</b>${ii(A2.note)}`,esc(b.n),esc(b.place),`<span class="small">${esc(A2.what)}</span>`,esc(A2.env),money(bprice(b)),op?`<span class="${p.loy<25?"bad":p.loy>=60?"ok":""}">${p.loy}</span>`:"—",
+			op?(p.ins?INS22[p.ins][0]+" on file":`<select data-ai22="${b.id}"><option value="">— buy an anchor —</option>${Object.entries(INS22).map(([k,x])=>`<option value="${k}">${x[0]} ${esc(x[1])} (${money(x[2])})</option>`).join("")}</select>`):"—",
+			op?`<button class="buy r" data-ad22="${b.id}">DROP</button>`:need.length?`<span class="pill lock">needs ${esc(need.join(", "))}</span>`:`<button class="buy g" data-aa22="${b.id}">APPROACH · ${money(bprice(b))}</button>`];}));
+	return h;}
+SUBS.fin=SUBS.fin.filter(x=>x!=="Arrangements");SUBS.fin.splice(SUBS.fin.indexOf("Bribes & Law")+1,0,"Arrangements");
+const _pf22c=PAGES.fin; PAGES.fin=function(s){return s==="Arrangements"?arrPage22():_pf22c(s);};
+const _pfb22c=PAGE_BIND.fin; PAGE_BIND.fin=function(s){if(_pfb22c)_pfb22c(s);if(s!=="Arrangements")return;const A=G.arr22;
+	$("#ac22").onchange=e=>{A.courier=e.target.value;renderPage("fin");};$("#al22").onclick=()=>{A.ledger=A.ledger?0:1;renderPage("fin");};$("#ap22").onchange=e=>{A.perks=e.target.value;renderPage("fin");};$("#av22").onchange=e=>{A.checkin=e.target.value;renderPage("fin");};
+	$$("[data-af22]").forEach(b=>b.onclick=()=>{G.ui.af22=b.dataset.af22;renderPage("fin");});
+	$$("[data-aa22]").forEach(b=>b.onclick=()=>{approach(b.dataset.aa22);if(onPay(b.dataset.aa22))arrP22(b.dataset.aa22).loy=55;renderPage("fin");});
+	$$("[data-ad22]").forEach(b=>b.onclick=()=>{dropPay(b.dataset.ad22);renderPage("fin");});
+	$$("[data-ai22]").forEach(x=>x.onchange=()=>{const k=x.value;if(!k)return;const c=INS22[k][2];if(clean()+G.dirty<c){toast("Not enough money: "+money(c)+" needed.");return;}payAny(c);const p=arrP22(x.dataset.ai22);p.ins=k;p.loy=Math.max(60,p.loy);toast(INS22[k][0]+" On file. You don't have to threaten a drowning man.");renderPage("fin");});};
+
+/* ================= biker club contracts (Logistics › Contractors) ================= */
+const BKFEE22 = {5:40000,4:30000,3:20000};
+function bkFee22(t){return BKFEE22[t]||15000;}
+function bkTalk22(c){const B=BIKERS.find(b=>b[0]===c);if(!B)return;if(G.rep.respect<6){toast("Needs Respect 6.");return;}if(clean()+G.dirty<10000){toast("$10,000 needed.");return;}payAny(10000);G.bk22[c]={talk:Math.floor(G.t)+14,open:0,routes:0};log("ops",`🏍️ Talks opened with the ${c}: an answer in 14 days.`);renderPage("logistics");}
+function bkRoute22(c,d){const C=G.bk22[c];if(!C||!C.open)return;C.routes=clamp((C.routes||0)+d,0,4);log("ops",`🏍️ ${c}: ${C.routes} route${C.routes===1?"":"s"}.`);renderPage("logistics");}
+function bkDaily22(day){Object.entries(G.bk22).forEach(([c,C])=>{if(!C.open&&C.talk&&day>=C.talk){C.open=1;alert({ic:"🏍️",cat:"ops",title:`The ${c} will ride for you`,lines:["Sign routes in Logistics › Contractors: each route is a monthly fee and less seizure risk on the roads."]});}});
+	if(dateOf(day).d!==1||day<=0)return;let fee=0;Object.entries(G.bk22).forEach(([c,C])=>{const B=BIKERS.find(b=>b[0]===c);if(C.routes&&B)fee+=C.routes*bkFee22(B[1]);});
+	if(fee){if(clean()+G.dirty>=fee){payAny(fee);log("money",`🏍️ Biker routes: −${money(fee)}.`);}else{Object.values(G.bk22).forEach(C=>C.routes=Math.max(0,(C.routes||0)-1));alert({ic:"🏍️",imp:1,cat:"ops",title:"The bikers were not paid",lines:["Every club dropped a route."]});}}}
+const _sz22=seizePct; seizePct=function(){const r=Object.values((G&&G.bk22)||{}).reduce((t,C)=>t+(C.routes||0),0);return Math.min(90,_sz22()+Math.min(6,r*.5));};
+function bkPage22(){const L=BIKERS,on=Object.entries(G.bk22).filter(([c,C])=>C.routes);
+	let h=head10("logistics","Logistics","Contractors: biker clubs that move and guard product on the roads, for a monthly fee per route.");
+	h+=sum10([card10("🏍️","Clubs riding for you",on.length),card10("🛣️","Routes",on.reduce((t,[c,C])=>t+C.routes,0)),card10("💵","Fees a month",money(on.reduce((t,[c,C])=>t+C.routes*bkFee22((L.find(b=>b[0]===c)||[0,3])[1]),0))),card10("🛡️","Seizure risk",`−${Math.min(6,on.reduce((t,[c,C])=>t+C.routes,0)*.5)}%`)]);
+	h+=T(["Club","Tier","Worth","Talks","Routes","Fee per route a month",""],L.map(B=>{const c=B[0],C=G.bk22[c]||{};return [`<b>${esc(c)}</b>`,"T"+B[1],esc(B[2]||""),C.open?`<span class="ok">open</span>`:C.talk?`answer ${fmtDate(C.talk,1)}`:"—",C.routes||0,money(bkFee22(B[1])),
+		C.open?`<button class="buy g" data-bkr22="${c}|1" ${C.routes>=4?"disabled":""}>＋ ROUTE</button> <button class="buy r" data-bkr22="${c}|-1" ${!C.routes?"disabled":""}>− ROUTE</button>`:C.talk?"…":`<button class="buy ${G.rep.respect>=6?"g":"r"}" data-bkt22="${c}">OPEN TALKS · $10,000</button>`];}));
+	return h;}
+const _pl22=PAGES.logistics; PAGES.logistics=function(s){return s==="Contractors"?bkPage22():_pl22(s);};
+const _plb22=PAGE_BIND.logistics; PAGE_BIND.logistics=function(s){if(_plb22)_plb22(s);if(s!=="Contractors")return;$$("[data-bkt22]").forEach(b=>b.onclick=()=>bkTalk22(b.dataset.bkt22));$$("[data-bkr22]").forEach(b=>b.onclick=()=>{const [c,d]=b.dataset.bkr22.split("|");bkRoute22(c,+d);});};
+
+/* ================= the Queen's Night in the Codex (the owner's lore, written fresh for the game) ================= */
+const QN22 = [
+	["🌿 The plant and the plantation",[
+		"Cestrum nocturnum — the Queen's Night — is a plain tropical shrub with clusters of white, tubular flowers that open only after dark. Its scent has always been known to bring deep calm and vivid dreams. Underground botanists in the Caribbean bred it for its alkaloids until it gave a golden resin: a rush of euphoria wrapped in warm sedation. The street calls what comes out of it Queens Gold. Processed resin smells like expensive perfume, which makes it an easy crop to hide among ornamental flowers.",
+		"Native: Cuba, the Dominican Republic, Jamaica, Mexico, Florida, California. Future mega-farms: anywhere tropical, or underground and bio-dome farms (the Amazon, Colombian cloud forest, the Malaysian highlands, Philippine lowlands, the UAE).",
+		"The cycle: seed planting → 4–6 months of growth → harvest by moonlight → drying in shaded barns and resin extraction → first grinding into base powder. A full harvest takes 6–8 months; the rainy season raises the yield. The farms pose as jasmine exporters.",
+		"Farm security: camouflaged irrigation, moonlight-only harvesting, strains coded by flower colour, birdcall alarms and scent-masking flowers along the edges."]],
+	["💨 Queens Powder (snorted)",[
+		"Fresh resin is crushed with the dried flowers into a fine base dust in basement labs. Plant starches (banana root, cassava) stretch the cheap grades; the pure grades get nothing added and keep the resin's perfume. The pure powder is golden-white, tastes of sweet floral honey with a little spice, and comes on in about two minutes.",
+		"Purity: 25–50% basic and stretched (about 20 minutes of energy) · 50–75% twice the effect · 75–90% three times, refined · 90–100% four times, the elite blend — 60 to 90 minutes of anxiety-free confidence, music that seems to glow.",
+		"Who buys it: young adults at clubs and street corners take the cheap grades; professionals take the pure grades at home and in upscale lounges; the poor use it to escape the daily grind. Seen in Jamaican nightclubs, Florida house parties, Mexican street deals."]],
+	["🔥 Gold Rocks (smoked)",[
+		"Cooked from high-purity Queens Powder in village labs: heated with natural solvents (guava oil, passionflower seed), evaporated without losing mass (volume factor 1.0) and crystallised on ice-salt trays into honey-gold rocks. Vaporised it tastes of caramelised jasmine; the pure rock glows faintly against the light and snaps with a floral scent.",
+		"Purity: 25–50% mild · 50–75% club grade · 75–90% potent, a longer float · 90–100% Elite Honey-Gold, the slowest melt. 30–50 minutes of warm, floating bliss. Street names: Night Butter, Lick Flame.",
+		"Who buys it: street smokers in back alleys, party crowds in California and Mexican clubs, wealthy enthusiasts at private gatherings. Labs pose as artisanal workshops."]],
+	["💉 Liquid Gold (injected)",[
+		"Made in clean-room labs in border towns and Florida warehouses: pure powder dissolved in pharmaceutical-grade solvents, filtered in stages and stabilised into a clear golden oil (volume factor 1.0), bottled in amber vials with a batch code for black-market authentication.",
+		"Purity: 25–50% a short dreamy buzz · 50–75% a mellow rise · 75–90% strong warmth · 90–100% Pharma-Grade, maximum clarity and calm control. Onset about 20 seconds; about two hours; the pure grade has no crash.",
+		"Who buys it: thrill-seekers at underground parties, professionals in California, elite circles in private clinics. Labs mimic legitimate pharma."]]];
+SUBS.codex=SUBS.codex.filter(x=>x!=="Queen's Night");SUBS.codex.splice(SUBS.codex.indexOf("Products")+1,0,"Queen's Night");
+const _pcx22=PAGES.codex; PAGES.codex=function(s){if(s!=="Queen's Night")return _pcx22(s);
+	let h=head10("codex","Codex","The Queen's Night: the plant, the farms and the three products La Cattedrale makes from it.");
+	if(!G.flags_qn)return h+lockbox("Locked until the story discovers the golden resin (your first land deal abroad).");
+	return h+`<div class="qn22">${QN22.map(([t,ps])=>`<div class="card"><h3>${t}</h3>${ps.map(p=>`<p>${esc(p)}</p>`).join("")}</div>`).join("")}</div>`;};
+
+/* ================= the day ================= */
+const _dt22=dayTick; dayTick=function(day){_dt22(day);if(MAPWIN||!G.pool22)return;
+	famImpDaily22(day);bkDaily22(day);
+	if(dateOf(day).d===1&&day>0){pool22Monthly(day);famMonthly22(day);holdMonthly22();estMonthly22();arrMonthly22(day);const R=b17r22();if(rk22ok(R.crown))G.rep.cred=(G.rep.cred||0)+1;}
+	if(day%7===0)mpCheck22(!G.mp22.init);};
+Object.assign(TUTOR,{"dossier|Master Plans":"Your two master plans — Los Angeles (street to city) and La Cattedrale Ascends (California to the State Cartel). Every line checks itself against the game: buildings in the right places, alliances, payroll, fleet, biker routes. A step completes when all its lines are green, and you get a tile and a stamp. GO takes you to the place to do it. Tip: the plans run side by side — the LA plan feeds the money the California plan needs.",
+	"fin|Arrangements":"The named officials from your arrangements table — a Watch Commander per district, the City Narcotics Liaison, the Senator Function, the Judicial Override, the White Glove, the Governor's staffer, border, harbor and airstrip people. They are on the normal payroll (their heat and seizure effects count there) and here you run the flow: a courier, the dual ledger, quarterly perks and check-ins, and an insurance anchor on each. Tip: insure the expensive ones first — an insured man never walks. [PROPOSED numbers]",
+	"logistics|Contractors":"Biker clubs that ride for you. Open talks ($10,000, Respect 6, an answer in 14 days), then sign routes: each route is a monthly fee by the club's tier and −0.5% seizure risk on every shipment (max −6%). Miss a payment and every club drops a route. Tip: the master plans ask for the Mongols, Hells Angels, Bandidos and Outlaws. [PROPOSED numbers]",
+	"codex|Queen's Night":"The Queen's Night: where the plant grows, how the farms work, and the three products — Queens Powder, Gold Rocks, Liquid Gold — with their purity grades. Locked until the story discovers the golden resin."});
 </script>
 <script>
 /* the owner's painted LA map (images/maps/los_angeles.webp) and the district outlines measured on it (data/la_districts.json, tools/measure_districts.py) */

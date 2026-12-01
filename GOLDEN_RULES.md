@@ -30,6 +30,7 @@ Bone 17 and La Cattedrale are two separate organisations. The end goal is to com
    - **Minors are family background only, never part of crime.** Source text that puts children in crime is filtered out (`tools/extract_lore.py`).
    - *(2026-12-01)* Children of targets (witnesses, investigators) may be named only as an implied threat in text. They never appear and no action can target them.
    - **No explicit sexual content** in game text. Romance and parties are implied, never shown.
+   - *(2026-12-01, Session 6)* Adults in the family can be brought in by choice. Legal roles (holding owner on paper, estate manager, company boss — Nonna too) cost no family trust. The crew or a Bone 17 rank splits the family and Nonna reacts. Minors become adults at 18.
 7. **The maps are our own.**
    - The owner's painting `images/maps/los_angeles.webp` *is* the LA map, with district borders measured on it.
    - World and USA maps are our own SVG.
