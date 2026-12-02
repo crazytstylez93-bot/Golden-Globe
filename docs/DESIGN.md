@@ -382,6 +382,11 @@ Choose a target → choose a team → it travels on the map → the mission auto
 
 ---
 
+### 13.4 Goals, the robbery ladder and contracts  [DECIDED 2026-12-02, built in v27, numbers PROPOSED]
+- **Goals:** ladders by type — fronts per holding branch (2 in a district / 5 in a city / 10 in a state; earn $50k / $250k / $1M a month; they start when a CEO holds that branch; the two family pizzerias don't count towards earnings), labs (build, one per state, three on a continent, kg a month, staff), warehouses (build, import, ship abroad — products add up), farms (1/2/5/10, large ones, harvest a month), product (sell 10 → 5,000 kg a month, product types), crews (1 → 30, 3 in a district, 5/10 in a city, top hustlers in 1/3/5/10 districts, kg a month, crew levels), scouting crews (crews, reports), raid crews (crews, raids won), people (members, made men, loyalty). Rewards fit the type. "A month" goals pay every 1st you hold them.
+- **Robbery ladder:** ten tiers opened by the Underworld name earned: 0, 25, 75, 150, 250, 350, 450, 600, 750, 900. 102 robberies (tiers 1–10) and the six original heists (tiers 6–10). Monthly offers: three of your tier, one lower, one higher.
+- **Contracts:** milestone envelopes at a step; contracts on the 2nd (up to 3, from contacts, friendly gangs, capos); 20 job kinds; a team of 2–6, risk from the team's skills, the gang's strength and heat; win → the type's reward, lose → a man hurt (10 days) or arrested (20 days) and less goodwill.
+
 ## 14. Progression and unlocks  [PROPOSED; the v7 empire ladder implements it, 2026-12-01]
 
 The ladder: Bone 17 turf T1–T5 (GANG POWER template counts) → La Cattedrale T1–T5 (CARTEL POWER ⚡: 13/36/56/86/100) → global T6–T15. Each tier = 1–5 goals (missions, buildings, payroll, control, laundering); each tier-up = a story event.

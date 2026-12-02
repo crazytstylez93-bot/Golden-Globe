@@ -7,15 +7,15 @@ Taken from the running game: the real tabs and sub-tabs and each page's tutorial
 | Tab | Sub-tab → its sections |
 |---|---|
 | Operations | **Empire** (Board, Holdings, Estate, Buildings, Upgrades, Expansion, Conquest) · **Farms** (Farms, Farm Atlas) · **Labs** · **Street** (Street Lines, Street Prices) · **Stock** (Production, Stash & Inventory, Warehouses) — the product pipeline runs on top of every Operations page |
-| Missions | **Now** (Now, Heists) · **Intel** (Intel, Prisoners) · **Reports** |
+| Missions | **Board** (Now, Heists + the robbery ladder, Contracts) · **Goals** (Fronts, Labs, Warehouses, Farms, Product, Crews, Scouts, Raids, People) · **Intel** (Intel, Prisoners) · **Reports** |
 | Logistics | **Map** · **Fleet** (Fleet, Contractors) · **Routes** (Distribution, Transport Planner, Routes, Shipments, World Routes) · **Cash Runs** |
 | Family & Crew | **Luis & Family** (Dinner, Luis, Home, Family — the family tree on old paper) · **The Organisation** (Organigram — La Cattedrale's hierarchy tree, Lieutenants, Capos, Quests) · **People** (Wall, Crew, Contacts, Inside) · **Recruiting** (Recruit Well, Recruit) · **Crews** (Street Crews, Crews) |
-| Underworld | **Power** (Rankings, Street War, Connections Board) · **Who's Who** (Cards, Gangs, Syndicates, Biker Clubs) · **Connections** (Connections, Diplomacy) · **The Plug** |
+| Underworld | **Power** (Rankings, Street War, Connections Board) · **Who's Who** (Cards, Gangs, Syndicates, Biker Clubs) · **Connections** (The Table, Connections, Diplomacy) · **The Plug** |
 | Reputation | **Overview** · **Standing & Activities** (Standing by place, Activities) |
 | Finances | **Overview** (Monthly Overview, Dirty Cash) · **Laundering** · **Loans & Investments** (Loans, Real Estate & Investments, Stock Market) · **Bribes & Law** (+ Arrangements) · **Cases** |
 | Projects | **Map** · **Places** · **My Stakes** (My stakes, Contacts, Log) |
-| Dossier | **Master Plans** · **Story** (Story Paths, Journal, Blood Rules, Epilogue) · **The Ledger** · **Press** (Press Room, Front Pages) · **Hall of Fame** |
-| Codex | **Products** (Products, Queen's Night, Markets) · **World** (Buildings, Vehicles, Factions, People) · **How to Play** (+ Guide) |
+| Dossier | **Master Plans** · **Story** (Chapters, Story Paths, Journal, Blood Rules, Epilogue) · **The Ledger** · **Press** (Press Room, Front Pages) · **Hall of Fame** |
+| Codex | **Products** (Products, Queen's Night, Markets) · **World** (Buildings, Vehicles, Factions, People) · **How to Play** (Search, How to Play, Guide) |
 
 New sections in v26: **Board** (everything you own as boxes by place), **Conquest** (20 cities, 5 steps each), **Wall** (drag a face onto an empty seat), **Cards** (rival cards that flip), **Dinner** (the month on four plates at Nonna's), **World Routes** (20 corridors, four ways to secure each). The ticker in the tab bar scrolls deals due, drops, dry crews and the recruit supply.
 
@@ -51,7 +51,9 @@ Missions is where you send people to do the dirty work, and you never play the j
 | Sub-tab | What it is for |
 |---|---|
 | Now | Teams on the way, expiring offers, rival strikes being planned, Suggested targets with PLAN RAID. |
-| Heists | Six heist kinds (armoured truck … casino vault): roles, prep steps, risk and loot on the planning board, then GO. |
+| Heists | The robbery ladder: 102 robberies plus the six big heists in ten tiers, opened by your Underworld name; three offers a month of your tier, one easier, one harder. Roles, prep steps, risk and loot on the planning board, then GO. |
+| Contracts | Sealed envelopes when you reach a step (first package, first corner, first lab …) and contracts from contacts and friendly gangs on the 2nd: pick a team, see the risk, send it; the team walks across the map and brings a report card. |
+| Goals | 168 steps in ladders by type (fronts per holding branch, labs, warehouses, farms, product, crews, scouts, raids, people). Claim a reward when you reach a number; "a month" goals pay every 1st you hold them. |
 | Intel | The crime wall: every scouted spot and person under their gang and district, with red strings. |
 | Reports | Every job's result, newest first, with filters and the full report. |
 | Prisoners | People you hold: interrogate, ransom, release or make them disappear. |

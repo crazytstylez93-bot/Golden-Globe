@@ -86,3 +86,11 @@ function bStat(day){const own=G.own,la=DISTRICTS.filter(d=>GEO.dist[d.id]),share
 		wars:G.ai16.wars.filter(w=>!w.end).length,heists:G.hs15.done.map(h=>h.st[0]).join("").replace(/(.)\1*/g,m=>m[0]+m.length),ach:Object.keys(G.ach20).length,home:G.home19.lvl,rep:[G.rep.respect,G.rep.image,G.rep.fear].join("/"),legal:typeof repLegal==="function"?repLegal().total:0,under:typeof repUnder==="function"?repUnder().total:0};}
 window.botRun=function(days,seedTag){const t0=performance.now();for(let i=0;i<days;i++){G.t+=1;const day=Math.floor(G.t);try{dayTick(day);}catch(e){bE("dayTick",e);}try{G.t+=.6;tickMissions();tickShips&&tickShips();G.t-=.6;tickMissions();}catch(e){bE("tick",e);}try{checkGoal();}catch(e){bE("goal",e);}
 	try{botDay(day);}catch(e){bE("bot",e);}if(day%365===0){BOT.stats.push(bStat(day));}}return (performance.now()-t0)/days;};
+/* v25+ (Session 9): the Plug — buy product for the corner crews (they sell from the stash since v25d), pay every debt before it is late, sell a surplus */
+function bPlug(day){try{if(typeof dl24!=="function")return;const D=dl24();
+	D.deals.filter(d=>d.st==="on"&&d.owed>0&&(d.due-day<=3||bMoney()>d.owed*4)).forEach(d=>{if(bMoney()>=d.owed&&pay24(d))bEv("plug_pay");});
+	if(day%7!==0)return;const crews=(G.sc24&&G.sc24.crews)||[],need={};crews.forEach(c=>{need[c.prod]=(need[c.prod]||0)+needWk25(c);});const prods=Object.keys(need).length?Object.keys(need):["coke","meth"];
+	prods.forEach(p=>{if((G.stash[p]||0)>=(need[p]||1)*3)return;if(D.deals.some(d=>d.st==="on"&&d.side==="buy"&&d.prod===p&&d.left>0))return;
+		const o=offers24().filter(x=>x.side==="buy"&&x.prod===p&&!x.rec&&cost25(x)<=bMoney()*.4).sort((a,b)=>b.kg-a.kg)[0];if(o){accept24(o.id);bEv("plug_buy");}});
+	offers24().filter(x=>x.side==="sell"&&(G.stash[x.prod]||0)>=x.kg+(need[x.prod]||0)*3).slice(0,1).forEach(o=>{accept24(o.id);bEv("plug_sell");});}catch(e){bE("plug",e);}}
+const _bDay25=botDay; botDay=function(day){_bDay25(day);bPlug(day);};
