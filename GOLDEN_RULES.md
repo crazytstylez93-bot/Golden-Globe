@@ -84,6 +84,14 @@ Bone 17 and La Cattedrale are two separate organisations. The end goal is to com
 - **No global clutter** *(Session 6)*: only what concerns you pops up; other people's business goes to the log and the wire.
 - **Tooltips and hover cards open to the top right of the cursor** *(Session 6)* — the owner uses a custom cursor.
 - **Fold-out lists are closed by default** *(Session 6)*.
+- **Few sub-tabs, brass tiles** *(2026-12-02, Session 8)*: a tab has at most about five sub-tabs; a sub-tab holds several sections opened by a row of brass tiles with a live number (red and pulsing when it needs you), and the sub-tab buttons carry a red badge with the count. Never add a sub-tab when a section in an existing one will do.
+- **Trees only where they are trees** *(Session 8)*: La Cattedrale's hierarchy and the family are portrait trees on old paper (the player's pictures in the frames); nothing else is drawn as a tree.
+- **Every background is 8 sentences** *(Session 7)*: hand-written for the people in the files, pre-made for the recruit supply, built from details for everyone else.
+- **People come from our connections** *(Session 7–8)*: a large pre-made recruit supply (716 people, each with a connection and a background) feeds the pool every month; the game reminds the owner when fewer than 40 are left so he can ask for a new batch. Mexican undocumented workers are always there in the early game. Gangs and cartels can send men for a price, on the 1st.
+- **Who we know comes first** *(Session 7)*: the gangs and crews behind our contacts (Adri's Italians, the Dominicans, F13, White Fence, 18th Street) start warm and supply us first; strangers start cold; once we have a name and our own product they buy from us.
+- **Deals keep their word** *(Session 7)*: the cost is shown up front and the cash is needed; product is fronted and a single deal is paid by the end of next month; a late debt grows and the ladder (warned, shamed, hurt, taken, killed) keeps coming until it is paid — only our own people in the business, never family outside it, never children. Every deal can be cancelled; every failed drop says why.
+- **Crews need product and the right people** *(Session 7)*: pick only the leader, the seats fill from the pool (best fit, highest loyalty first); no product, no crew; corner crews sell from the stash every week, best earners first, leftovers to the weakest crew of that product unless there is more than two weeks' worth. Buildings list the best fit first.
+- **The street feels watched, not bombed** *(Session 8)*: the projects rest around 60 heat, the rest well below; police cars drive districts at 60+ heat — no helicopters.
 - **Fast.** The file opens in well under a second; a game day costs about 1 ms; the map runs at 60 fps. Check this after big changes (headless Chromium).
 - **English only** in the UI, game text, code and docs.
 
@@ -91,6 +99,8 @@ Bone 17 and La Cattedrale are two separate organisations. The end goal is to com
 
 - **Read this file before every request** *(owner, Session 6)* — first, every time.
 - **Confirm before committing.** Say what was understood and changed. Commit and push only when asked, and only to the session's work branch. `main` needs the owner's explicit OK.
+- **Ideas in the owner's style** *(Session 7)*: when asked for ideas, give ten — simple, compact, boxed, dynamic and gamey (pulsing, metal, things that move) — plus at least one long-term plan on a world scale; then wait for the owner's go.
+- **The build round** *(Session 7)*: after the work, test in headless Chromium at 2560×1440 (every tab and section, the map window, a month run, an old save), update the docs, send the zip and screenshots, and commit, push and merge only when the owner says so.
 - **Give a recommendation, not a list of options.** Ask before anything big or hard to undo.
 - **Keep it cheap**
   - one chat per task;
