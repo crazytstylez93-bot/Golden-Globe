@@ -507,3 +507,21 @@ The owner wants a way to spend illegal money on big legal projects that pay back
 5. **California and the US:** state and city maps, the building catalogue with suitability, the cartel tiers, trucks.
 6. **Logistics and world:** planes, ships and boats, the world map, origin countries, plantations, Queen's Night, AI syndicates.
 7. **Late game:** politics, Serrano Vista, global tiers 10–15.
+
+## 19. v25 — deals, people supply, crews, buildings, the atlas, the press  [DECIDED 2026-12-01, built in v25; numbers PROPOSED]
+- **Deals (the Plug):** cost up front; fronted product; single deals paid by the end of next month; late = +10% a week and the weekly ladder WARNED → SHAMED → HURT → TAKEN → KILLED, repeating until paid (own people in the business only); CANCEL (relation −8); every failed drop says why; pickup crews by the car's seats and armament. Known gangs supply first and later buy from us (Underworld 150 + own product; new gangs at 300).
+- **Relations:** strangers start cold (gangs −10…−30, cartels −20…−40); where we know people it starts warm (Adri's Italians 28, the Dominicans 22, F13 18, White Fence 10, 18th Street 6).
+- **People:** every background 8 sentences (hand-written for the file people, pre-made for the recruit supply, built from details for the rest). A large pre-made recruit supply from our connections with a reminder under 40 left; paid recruits from gangs and cartels on the 1st; undocumented workers (Mexican first) with a 3% monthly immigration-raid risk.
+- **Crews:** leader only; seats fill from the pool by fit and loyalty; a start house; no product → no crew; armament Plain / Low / Medium / Heavy / Very heavy ($0 / 2k / 8k / 25k / 60k; protection 15–90%; heat 0–0.2 a day).
+- **Buildings:** assign by best fit; farm overseer (+10%) and local guards; lab purity from science (×0.8…1.3); the Lab Bench headhunt; Holdings as a CEO → companies → file drill-down.
+- **Farm Atlas:** 22 places tied to cartels; front / partner (20% cut) / bribe / force; secured land −25% build cost, +10% harvest in that country.
+- **Press:** 20 named reporters, bylines on every front page, investigate / feed / payroll / watch.
+Details and every number: docs/SESSION_NOTES.md › Session 7.
+
+## 20. v26 — compact tabs, the ten ideas, two trees, heat  [DECIDED 2026-12-02, built in v26; numbers PROPOSED]
+- **Compact tabs:** 39 sub-tabs; each merged page shows brass section tiles (live number, red pulse) and the sub-tab buttons a red badge. The full map is in docs/TABS_GUIDE.md.
+- **New pages:** Board, Conquest (20 cities × 5 steps), Wall (drag to assign), Cards (flip), Dinner (four plates + a first-Sunday tile), World Routes (20 corridors, −1% seizure each, max −10%); the product pipeline on top of Operations; the ticker in the tab bar.
+- **Trees:** La Cattedrale (Pope → Underboss ⇄ Consigliere → divisions → posts; capos; Bone 17; made men and soldiers) and the family, on old paper with portrait frames.
+- **Heat:** resting heat — projects 55–62, other poor districts ≤ 45, the rest ≤ 35. Police cars patrol districts at 60+ (two from 80); helicopters removed (supersedes 13.2c).
+- **Recruits:** 716 pre-made; ≥ 3 undocumented workers in the pool every month.
+Details: docs/SESSION_NOTES.md › Session 8.

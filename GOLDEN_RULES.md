@@ -56,6 +56,8 @@ Bone 17 and La Cattedrale are two separate organisations. The end goal is to com
   - New actions started from the map window go through a command (`CMDS`), so they work in both windows.
 - **Things take time and people.** Buildings have a build timer; vehicles need drivers, truckers, captains or pilots; buildings run better with your own crew. Travel time is calculated from distance and speed.
 - **Numbers that are not in the files are marked [PROPOSED]** in the docs and explained in an ⓘ in the game, so the owner can change them.
+- **Compact, boxed drill-down** *(2026-12-01)*. Screens are small boxes you click through, not long pages. Example: Operations › Holdings → click a CEO → a box with his holdings plus the holdings you can add → click a holding → its full info, also in a compact box. Everything is one or two clicks away.
+- **Plan long-term, wide and concrete** *(2026-12-01)*. When the owner names a system ("let's make farms"), think it out on a world scale: about 20 candidate locations, which cartels have ties there, and the ways to get each one (contacts, partners, bribes, force), so it becomes a long build plan, not one feature.
 - **Gamey, dynamic and mafia-like.**
   - ⓘ info icons instead of small print.
   - Big green/red BUY buttons, with fits / does-not-fit hints.
@@ -106,7 +108,7 @@ Bone 17 and La Cattedrale are two separate organisations. The end goal is to com
 |---|---|
 | Growth ladder | Bone 17 turf T1–T5 → La Cattedrale T1–T5 (13 / 36 / 56 / 86 / 100⚡) → global T6–T15, ending at the Sovereign World Order. Each tier is a set of goals, and every tier-up is a story beat. |
 | Story engine | Events with conditions, priority and follow-ups. At most one every 3 days (follow-ups can come sooner). They run on the main window only and pause the game. |
-| Story on the map | Events wait as a 🕯️ candle on the map: click it to zoom in and open the event. Rivals' counter-moves pulse red; helicopters circle hot districts; front pages follow big events; every new state starts a 10-step city chain. |
+| Story on the map | Events wait as a 🕯️ candle on the map: click it to zoom in and open the event. Rivals' counter-moves pulse red; helicopters circle hot districts *(superseded 2026-12-02: police cars drive every district at 60+ heat; no helicopters)*; front pages follow big events; every new state starts a 10-step city chain. |
 | Activities | 102 events in three kinds (gang, cartel, extravagant) and five sizes, from a district to the world. They build ⭐ standing in that place, relations with invited powers, intel, contacts and opportunities. The price rises with repeats and guests. |
 | Payroll (bribes) | About 1,100 generated people, filtered World → continent → state → city → district, in 4 columns (political, military, law, working class). Low ranks cool a district; high ranks cool the federal heat; working-class people help cargo and intel. |
 | Crews | Recruits come from 10 sources with pros and cons. They work corners, missions and building crews (division, cooking, security, plantation, front, council); crews are dots on the map, and a supply car runs stash → trap → corner. |

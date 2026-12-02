@@ -1,4 +1,4 @@
-# Golden Globe — Handover (end of Session 6, v24 — on the work branch, not merged yet)
+# Golden Globe — Handover (end of Session 8, v26 — on the work branch, not merged yet)
 
 ## Files in the repo (main)
 
@@ -8,7 +8,7 @@
 | `GOLDEN_RULES.md` | The owner's most important rules and how he likes the file. | Read first. Adjust only when a rule is truly new or changed. |
 | `CLAUDE.md` | Short project rules: master file, architecture by name, invariants, verification, standing rules. | Keep short — it is re-read every step. |
 | `HANDOVER.md` | This file: where we are and what to do after each request. | Rewrite the header line, Open points and the text for the new chat. |
-| `docs/SESSION_NOTES.md` | Archive of every version's notes (v1–v22). | Append a `## Session N` entry (next free: **7**). Search it by version or system; never read it whole. |
+| `docs/SESSION_NOTES.md` | Archive of every version's notes (v1–v22). | Append a `## Session N` entry (next free: **9**). Search it by version or system; never read it whole. |
 | `docs/TABS_GUIDE.md` | Every tab and sub-tab in a paragraph and a table (for the owner). | Update when a tab or sub-tab is added or changes. |
 | `docs/DECISIONS.md` | Dated decisions, what the owner loves, story hooks, source-folder digest. | Append dated lines; never silently delete a decided rule. |
 | `docs/DESIGN.md` | The full design by system. | Update the section a change touches; tag [DECIDED] / [PROPOSED]. |
@@ -17,6 +17,8 @@
 | `tools/pack.py` | Builds `dist/GoldenGlobe.zip` (HTML + images + README). | Run after every change and send the zip. |
 | `tools/build_world.js`, `data/world21.json` | Country and US-state borders for the world → continent → state maps (Natural Earth, public domain). `GEO21` in the data block is this json. | Rebuild only to change the borders: `npm i world-atlas@2.0.2 us-atlas@3.0.1 topojson-client@3.1.0`, then `node tools/build_world.js node_modules` and replace the `GEO21` line. |
 | `tools/build_admin1.py`, `data/admin1_23.json` | Province / state borders of every country for the country maps (Natural Earth admin-1, public domain; very fine units merged into regions). `ADM23` in the data block is this json. | Rebuild only to change the borders (steps in the script's header), then replace the `ADM23` line. |
+| `data/recruits25.json`, `tools/build_recruits25.py` | The pre-made recruit supply (`PRE25`, 716 people with 8-sentence backgrounds; batch 2 = 500 more, 200 undocumented). | When the game says "The well runs dry": raise the counts or the seed in the script, run it, replace the `PRE25` line. |
+| `data/bios25.json`, `data/world25.json` | Hand-written 8-sentence backgrounds of the file people (`BIO25`); reporters, the Farm Atlas and the scientists (`W25`). | Edit the json, then replace its line in the data block. |
 | `tools/backtest.js`, `tools/autopilot.js` | The balance backtest: an autopilot plays N games of M years headless (`node tools/backtest.js 3 20`). | Rerun after balance changes; it is not part of the game or the zip. |
 | `tools/measure_districts.py`, `tools/extract_lore.py` | Re-measure district outlines; extract lore from the Word files (filters Hard rule 6). | Only when the map or the source text changes. |
 | `BUSINESS/`, `CONNECTIONS/`, `GANGS/`, `ORGANIZED CRIME/`, `SCOUTING AND LOOTING/`, `STORY/`, `US DISTRIBUTION TAB/` | The owner's Word files: the source of truth for data (`STORY/` is tone only). | Read with `pandoc -t gfm --wrap=none` into the scratchpad, then grep. Never edit. |
@@ -34,11 +36,15 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 ## Open points
 
+- **v26 to judge after playing (all [PROPOSED]):** the merged tabs (which sections belong together); the resting heat (projects 55–62, others ≤ 45 / ≤ 35); police cars from 60 (two from 80); route prices and odds; the first-Sunday dinner tile; the conquest steps per city.
+
+- **v25 to judge after playing (all [PROPOSED]):** the debt ladder pace (a step a week, +10% a week); who starts warm (Adri's Italians 28, Dominicans 22, F13 18, White Fence 10, 18th Street 6) and how cold strangers are; when known gangs start buying (Underworld 150 / 300); order prices; armament prices, protection and heat; the corner test (5% + control ÷ 10 a week); lab purity factors (×0.8–1.3); atlas prices and odds; press payroll prices; the reminder threshold (40 pre-made left).
+
 - **v23 to judge after playing (all [PROPOSED]):** first-contact cost, days and chance; reputation speed (1% of the gap a month, max ±8, event points max +25 a month with diminishing returns); old-age death rates (real life tables) and rival attacks on relatives (0.4% a month per gang at −60 or worse); the night quarter of each month.
 - **v24 to judge after playing (all [PROPOSED]):** corners per district and the rival share; the crew split (hustler 12%, dealers 6% each, lookout 4%, driver 5% of the gross inside the doc's 45%), lieutenant 5% / commander 3%; crew levels (8 / 26 weeks, +15% / +30%); deal sizes by name (10 / 25 / 100 / 300 kg) and trust; cartel −20% and bulk; middlemen +15%; pickup risk; 10% a week on overdue debt; loans (8 / 12 / 15% a year; Legal −300 / 150 / 400; earmarked within four months); gang loans 10% a month.
 - **Next (owner):** go over the tabs one by one, starting with a finished city (Los Angeles): tweak and optimise it.
 
-## v25 — the owner's list (Session 6, confirmed; build all of it)
+## v25 — the owner's list (Session 6) ✅ built in Session 7 (details: SESSION_NOTES › Session 7)
 
 **Deals (bugs + rules)**
 - A single deal shows its cost up front; you can only take it with the cash. It happens once; it must be paid by the **end of the next month** (time to sell the product); paid → it disappears.
@@ -116,4 +122,4 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 ## Text for the new chat
 
-> Golden Globe — next chat. Repo `crazytstylez93-bot/Golden-Globe`, work on the session's branch (v24 is on `claude/peaceful-clarke-xido87`, not merged into main). Read `GOLDEN_RULES.md` first (every request), then `CLAUDE.md` and `HANDOVER.md`; search `docs/SESSION_NOTES.md` and `docs/DECISIONS.md` by version or system ("v24", "Plug", "crews"), never read them whole; `docs/TABS_GUIDE.md` describes every tab. The game is `GOLDEN_GLOBE.html` (edit in place; each version is a new `<script>` block before the data block that wraps older functions; new state gets defaults in newState and upgrade so old saves load by themselves; every page follows the Bribes & Law pattern with a TUTOR ⓘ; new numbers are [PROPOSED]). Build **v25 — the owner's list in HANDOVER › "v25"** (deals and their dates, relations, story fit, profiles exactly like the sketch with 8-sentence backgrounds, a large pre-made recruit supply from our connections with a reminder when it runs low, crews with auto-fill, start locations, four armament tiers, pickup crews, building assignment by best fit, undocumented workers, farm overseers, lab scientists with a science skill, bigger gazettes with named journalists). First tell me in short what you understood and give me **ten ideas** in my style (simple, compact, dynamic, gamey mafia look: pulsing things, metallic shaders, things that move), then wait for my go. After the work: test in headless Chromium at 2560×1440 (every tab, the map window, a month run, an old save), update the docs, send me the zip, and commit and push only when I say so.
+> Golden Globe — next chat. Repo `crazytstylez93-bot/Golden-Globe`, work on the session's branch (v26 is on `claude/eloquent-archimedes-0fiwfv`, not merged into main). Read `GOLDEN_RULES.md` first (every request), then `CLAUDE.md` and `HANDOVER.md`; search `docs/SESSION_NOTES.md` and `docs/DECISIONS.md` by version or system ("v26", "MERGE26", "Plug", "Recruit Well"), never read them whole; `docs/TABS_GUIDE.md` describes every tab. The game is `GOLDEN_GLOBE.html` (edit in place; each version is a new `<script>` block before the data block that wraps older functions; new state gets defaults in newState and upgrade so old saves load by themselves; every page follows the Bribes & Law pattern with a TUTOR ⓘ; screens are compact boxes you click through; new numbers are [PROPOSED]). Next: the owner plays v26 (compact tabs) and goes over the tabs one by one, starting with Los Angeles — tweak and optimise. First tell me in short what you understood and give me ten ideas in my style (simple, compact, boxed, dynamic, gamey mafia look, and a long-term plan on a world scale), then wait for my go. After the work: test in headless Chromium at 2560×1440 (every tab, the map window, a month run, an old save), update the docs, send me the zip, and commit and push only when I say so.

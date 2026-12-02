@@ -1,6 +1,23 @@
 # Golden Globe — what every tab does (state at v24)
 
-Taken from the running game: the real tabs and sub-tabs and each page's tutorial ⓘ. 12 main tabs, 81 sub-tabs. v22 added Holdings, Estate, Master Plans, Arrangements and Queen's Night, and rebuilt Family, Recruit, Organigram and Contractors.
+Taken from the running game: the real tabs and sub-tabs and each page's tutorial ⓘ. 12 main tabs, 85 sub-tabs. v25 added Connections, Recruit Well, Farm Atlas and Press Room; v22 added Holdings, Estate, Master Plans, Arrangements and Queen's Night, and rebuilt Family, Recruit, Organigram and Contractors.
+
+**v26 (Session 8) — compact tabs:** the old sub-tabs below are now sections inside fewer sub-tabs (84 → 39). Each merged sub-tab opens with a row of brass tiles — one per section, with a live number; a red pulsing tile needs you — and the sub-tab buttons carry a red badge with the count. The tables below still describe every section.
+
+| Tab | Sub-tab → its sections |
+|---|---|
+| Operations | **Empire** (Board, Holdings, Estate, Buildings, Upgrades, Expansion, Conquest) · **Farms** (Farms, Farm Atlas) · **Labs** · **Street** (Street Lines, Street Prices) · **Stock** (Production, Stash & Inventory, Warehouses) — the product pipeline runs on top of every Operations page |
+| Missions | **Now** (Now, Heists) · **Intel** (Intel, Prisoners) · **Reports** |
+| Logistics | **Map** · **Fleet** (Fleet, Contractors) · **Routes** (Distribution, Transport Planner, Routes, Shipments, World Routes) · **Cash Runs** |
+| Family & Crew | **Luis & Family** (Dinner, Luis, Home, Family — the family tree on old paper) · **The Organisation** (Organigram — La Cattedrale's hierarchy tree, Lieutenants, Capos, Quests) · **People** (Wall, Crew, Contacts, Inside) · **Recruiting** (Recruit Well, Recruit) · **Crews** (Street Crews, Crews) |
+| Underworld | **Power** (Rankings, Street War, Connections Board) · **Who's Who** (Cards, Gangs, Syndicates, Biker Clubs) · **Connections** (Connections, Diplomacy) · **The Plug** |
+| Reputation | **Overview** · **Standing & Activities** (Standing by place, Activities) |
+| Finances | **Overview** (Monthly Overview, Dirty Cash) · **Laundering** · **Loans & Investments** (Loans, Real Estate & Investments, Stock Market) · **Bribes & Law** (+ Arrangements) · **Cases** |
+| Projects | **Map** · **Places** · **My Stakes** (My stakes, Contacts, Log) |
+| Dossier | **Master Plans** · **Story** (Story Paths, Journal, Blood Rules, Epilogue) · **The Ledger** · **Press** (Press Room, Front Pages) · **Hall of Fame** |
+| Codex | **Products** (Products, Queen's Night, Markets) · **World** (Buildings, Vehicles, Factions, People) · **How to Play** (+ Guide) |
+
+New sections in v26: **Board** (everything you own as boxes by place), **Conquest** (20 cities, 5 steps each), **Wall** (drag a face onto an empty seat), **Cards** (rival cards that flip), **Dinner** (the month on four plates at Nonna's), **World Routes** (20 corridors, four ways to secure each). The ticker in the tab bar scrolls deals due, drops, dry crews and the recruit supply.
 
 ---
 
@@ -14,12 +31,13 @@ Operations is everything you own and produce. It lists your buildings, split bet
 
 | Sub-tab | What it is for |
 |---|---|
-| Holdings | Every legal business in a holding company of its branch, with an owner on paper (adult relative or made man, up to 30 companies in 2 branches), skills, and a boss per company. |
+| Holdings | (v25) A boxed drill-down: click a CEO → his companies and the ones you can add → one company's file. Every legal business in a holding company of its branch, with an owner on paper (adult relative or made man, up to 30 companies in 2 branches), skills, and a boss per company. |
 | Estate | Safe and trap houses, rental properties from the property table (10 types × 5 wealth levels), estate managers; rent is clean on the 1st. |
 | Buildings | Everything you own (Bone 17 and La Cattedrale), crew fill, build countdown, net a month, file and 📍. |
 | Upgrades | Two branches × three tiers per building (e.g. trap: Fortified or Volume; front: Cash business or Respectable). |
 | Farms | Queen's Night plantations abroad: buy (needs land rights), first harvest after 7 months, link to a lab. |
-| Labs | Choose what each lab cooks, link it to a warehouse or the LA stash; precursors cost money monthly. |
+| Farm Atlas | (v25) 22 places in the world where a plantation fits, the cartel tied to each, four ways in (front, partner, bribe, force); secured land: −25% build cost, +10% harvest. |
+| Labs | Choose what each lab cooks, link it to a warehouse or the LA stash; precursors cost money monthly. (v25) The Lab Bench: a flask per lab (purity from the best scientist, 1–4★ → 25–100%) and scientists to headhunt. |
 | Warehouses | Storage and garages, the hub of the chain; link them to trap houses; a crew lowers seizure risk. |
 | Street Lines | Your corners: product, purity, crew, daily dirty cash, heat and Bone 17 power; close a line to free its crew. |
 | Street Prices | Price index per drug and city; your sales, busts, the crackdown and shipments move LA's price. |
@@ -65,9 +83,10 @@ Family & Crew is everyone around Luis, from blood family to soldiers. A members 
 | Capos | A made man runs a district's business; raids need your OK, blood goes to the council. |
 | Inside | Fall guys in prison: family money, visits, yard protection, appeals, inmate recruits, flips. |
 | Crew | Everyone who works for you with status chips, skills, levels, badges and loyalty rings. |
-| Street Crews | Corner crews as cards (hustler photo, level stars, members, shares), lieutenants and commanders, drivers, scouting crews, raid crews, transport crews. |
+| Street Crews | (v25) Pick only the leader: the seats fill from the pool; start house, product first, four armament tiers; change leader, fill seats, arm, move people. Corner crews as cards (hustler photo, level stars, members, shares), lieutenants and commanders, drivers, scouting crews, raid crews, transport crews. |
+| Recruit Well | (v25) The pre-made supply from our connections (belt gauge + reminder when low), one box per source, and men to order from gangs and cartels (paid per man, delivered on the 1st). |
 | Recruit | The recruit pool as x of y (grows with the empire); new faces on the 1st, people who wait too long move on; Comings and goings log. |
-| Crews | Building crews (division, security, cooking, plantation, front staff, council); ⚡ Fill. |
+| Crews | Building crews (division, security, cooking, plantation, front staff, council); ⚡ Fill. (v25) Assign lists the best fit first (★), farms get an overseer and local guards, labs show their purity. |
 | Activities | 102 events, district to world size, that build ⭐ standing, relations and intel. |
 | Family | The family tree from Nonna down: click an adult for a legal role (no trust cost) or the crew (splits the family, Nonna reacts); minors greyed until 18; births, weddings and relatives from Italy; send for family from Italy. |
 | Contacts | Named people to meet ($100), build trust, recruit at 75+. |
@@ -84,7 +103,8 @@ Underworld is the other players on the board. Rankings shows who is strongest in
 | Syndicates | The 14 world syndicates by tier, where they work, what they move. |
 | Biker Clubs | The biker clubs and their story. |
 | Diplomacy | Relations, sit-downs and monthly buy/sell trade deals. |
-| The Plug | Deals from 1–10 kg upward, middlemen, cartel access and contacts, running deals, the scale, burned bridges. |
+| Connections | (v25) The gangs and crews you know through your people as boxes with a relation needle; who supplies you and who buys from you. |
+| The Plug | (v25) The Ledger (running deals as cards: cost, due date, pickup crew, risk, PAY / CANCEL, why a drop failed) and telegrams (offers, known gangs first). Deals from 1–10 kg upward, middlemen, cartel access and contacts, the scale, burned bridges. |
 
 ## ★ Reputation
 Reputation shows your two big names, each from −1,000 to +1,000, earned slowly over many years. ⚖️ Legal is how clean you look to banks, councils, judges and newspapers, and it opens bigger projects and better contacts. ☠ Underworld is how the street sees you. Under each bar sit the exact rows that add and cost points, each with an ⓘ on how it is counted. The two pull against each other: fear hurts the legal name, and looking too legal makes the street wonder. Standing by place shows your name in every district, city, state and continent, which lowers bribes, mission risk and project prices there.
@@ -130,7 +150,8 @@ The Dossier is the story of your reign. Story Paths shows which roads your A/B/C
 | Journal | Every choice, newest first, colour-coded. |
 | The Ledger | Debts and monthly obligations both ways. |
 | Blood Rules | The six rules of La Cattedrale. |
-| Front Pages | Newspaper front pages about you. |
+| Press Room | (v25) Twenty named reporters: their stories, investigate them, feed them a story, put them on the payroll, watch them. |
+| Front Pages | Newspaper front pages about you, with the reporter's byline (v25). |
 | Hall of Fame | 41 achievements (bronze/silver/gold) and records. |
 | Epilogue | The four endings at the Sovereign World Order. |
 
