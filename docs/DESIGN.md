@@ -111,6 +111,18 @@ locked: true/false, unlockRule
 
 ---
 
+### 4.5 Map filters  [DECIDED 2026-12-02, built in v28; colours PROPOSED]
+- Seven boxes in the map panel on every level: Logistics, Operations, Empire, Street Crews, Missions, Heat, Problems. Click = layer on + a drop-down to the left; ON / OFF switches. Remembered per map level.
+- Above the city: one numbered seal per next level down (world → continent → country → province / state → city), a coloured ring per layer, a crown when a district's top earner is inside; click goes in. In LA: every item on its own.
+- Logistics: air gold dashed, ships blue dotted, trucks amber (warehouse → trap house), cars & vans ivory dashed (Plug pickup → trap house), trap house → corner blue; red after a seizure (60 days); at most 12 moving icons per map.
+- Operations colours: warehouses #4a8fe0, labs #4fae5a, farms #f0d43a. Empire: La Cattedrale gold, Bone 17 ivory.
+- Hover card top right of the cursor (basics + manage / open the file); click keeps it open. A live legend lists only what is on.
+
+### 4.6 Operations and Conquest (v29)  [DECIDED 2026-12-02; numbers PROPOSED]
+- Operations: Holdings (CEO $25,000 once → store managers → buildings) · Estate (Padroni, 15 properties each, $15,000 once; trap / safe / estates; continent › country › city › district, TBA where there is no detail) · Farms (built at Farm Atlas places) · Labs · Street (the flow source → house → crews, seats of 1.5 kg a week) · Stock (warehouses and houses with space / used / out, ＋ to buy).
+- Every building: one ⬆ button (upgrades) and one compact file.
+- Conquest in Missions: 46 cities, six continent sections, one HQ city per continent; five steps; US hubs carry their 10-step city story.
+
 ## 5. Los Angeles — the first city map
 
 24 districts, as on the owner's map. **Powers** are taken from the gang council files (crowns and set leads per territory). *Italics* marks districts the files barely cover; these will be filled by the turf-tier rules. **Patron** = who the main power answers to (section 9.3).
