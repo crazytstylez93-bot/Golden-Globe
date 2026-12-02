@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:1600,height:900}});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('file:///home/user/Golden-Globe/GOLDEN_GLOBE.html');await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(400);
+await p.evaluate(()=>{pause();storyShow=function(){};$('#modal').classList.remove('on');G.cash+=1e6;G.stash.coke=5;const n=hand24("dealer","sla");G.crewState[n]={st:"idle",until:0};window.__ld=n;v10Buy("beater");});
+const [mw]=await Promise.all([ctx.waitForEvent('page'),p.evaluate(()=>openMapWindow())]);mw.on('pageerror',e=>errs.push('MAP '+e.message));await mw.waitForFunction(()=>typeof G!=='undefined'&&G&&G.crew);await mw.waitForTimeout(800);
+const ld=await p.evaluate(()=>window.__ld);
+await mw.evaluate(n=>{newCrew25("sla",{hustler:n,house:houses25()[0].id,prod:"coke",pur:0,tier:0,arm:1,veh:(freeCars24()[0]||{}).id||""});profAct24("Arturo “Art” Velásquez","meet",who24("Arturo “Art” Velásquez"));},ld);
+await p.waitForTimeout(800);
+console.log(JSON.stringify(await p.evaluate(()=>({crews:G.sc24.crews.length,dealers:(G.sc24.crews[0]||{}).dealers,line:(G.lines||[]).map(l=>l.crew.length),metArt:!!G.met["Arturo “Art” Velásquez"],modal:$('#modal').classList.contains('on')}))));
+console.log(errs);await b.close();})();

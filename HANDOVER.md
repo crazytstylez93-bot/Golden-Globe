@@ -1,14 +1,56 @@
-# Golden Globe — Handover (end of Session 11, v30 — merged into main)
+# Golden Globe — Handover (end of Session 11, v30 — merged into main, 2 Dec 2026)
+
+**State:** v30 is on `main` (commit `b5b2cda` + this handover). The game opens in ~0.35 s; a test empire ran 20 years to 19,430 people without errors. Sessions 9–11 built v26f–v30: audit fixes, goals / robbery ladder / contracts (v27), the top bar and map filters (v28), compact Operations and Conquest in Missions (v29), speed for a big empire and gang sets that join us (v30).
+
+## Start here (new chat)
+
+1. Read `GOLDEN_RULES.md`, `CLAUDE.md`, then this file. Search `docs/SESSION_NOTES.md` and `docs/DECISIONS.md` by version ("v30", "Session 11"), never read them whole.
+2. **Check the open points below first, in order** — tell the owner in short what each one is and what you recommend, then wait for his go.
+3. Then the owner plays v28–v30 and goes over the tabs one by one, starting with Los Angeles.
+
+## Open points — check these first
+
+**1. To verify in the running game (things the tests cannot judge)**
+- [ ] **LA map feel:** everything that moves now sits on its own layer above the painting (`#mapFx30`) and every moving car is a green dot (owner, Session 11); police cars are still cars. Check that clicking police cars, crew medallions, envelopes and threats on the LA map still works for the owner, and that the green dots read well.
+- [ ] **The open page follows the game** (v30 `autoRef30`): it redraws each new day (every 2 s or more). Check it never jumps while the owner reads or drags (it skips while a menu, text box or pop-up is open).
+- [ ] **Long lists:** tables show 150 rows with "Show 150 more / Show all"; sorting and the status chips work on the rows shown. Decide if that is fine on the people pages.
+- [ ] **Trap-house space** (v29) is shown but not enforced (an over-full house only turns red). Decide: enforce it (crews sell less) or keep it as a guide.
+- [ ] **Hub-city affiliate sets** (v30) take product from the LA stash with no shipping. Decide if they should need product shipped to that city.
+
+**2. Scale and speed (Session 11 measurements)**
+- [ ] A game day costs ~13 ms at 12,000 people and ~40 ms at 19,000 people with 3,000 named crew (worst day ~0.13 s at a month end). At ×8 speed in such an empire the world map runs ~30 fps (paused: 60). Next speed step if needed: profile `dayTick` at that size (the named crew drives it).
+- [ ] The save is 3 MB at year 20; the browser limit is about 5 MB. A 35+ year empire with thousands of named people will need a slimmer save (compress, or drop old logs / recruits).
+- [ ] Heavy pages still at 0.1–0.25 s with 700+ people: Street Crews, Organigram, Warehouses, Recruit, Crews (the "Crew" buttons on Labs / Warehouses take ~0.2 s).
+- [ ] The balance autopilot (`tools/autopilot.js`) still stalls at a few buildings — needs a v25+ strategy before a balance backtest.
+
+**3. Numbers to judge after playing (all [PROPOSED])**
+- [ ] **v30 affiliates:** prices (20,000 × strength, hubs 30,000), chances, 0.08 kg a man a week, our 55% cut, 30% of the gang per flip / four sets, growth to twice the size, loyalty (+3 supplied, −6 starved, −3 while their gang is in a coalition against us; a starved set leaves after about five months).
+- [ ] **v29:** CEO $25,000 / Padrone $15,000 (15 properties); trap-house space 4.5 / 6 / 7.5 kg a week, safe house 3, seats of 1.5 kg; warehouses 500 / 2,000 / 10,000 kg; auto-route; the 46 conquest cities and their cartels; the price pins. TBA to fill: districts of cities outside Los Angeles, estates outside Los Angeles, Farm Atlas places without buildable land.
+- [ ] **v28:** which filters each map level opens with (world = Empire + Logistics, LA = Empire + Street Crews, others = Empire); layer colours; whether "idle" buildings are too noisy in Problems.
+- [ ] **v27:** goals (168 steps, + 11 from v30) and rewards; robbery tiers by Underworld name (25 … 900) and loot; contract odds and frequency (the 2nd, up to 3); temptations once a month; seizure glow 60 days.
+
+**4. Older open points (kept from earlier handovers)**
+
+- **Audit (Session 9):** ✔ Bribes & Law fixed in v30 (0.5 → 0.08 s; the hacker discount was O(n²)); ✔ Warehouses / Recruit fixed by lazy menus and 150-row tables (v30); the Upgrades page is gone (v29: a button on every box). ✔ Temptations are gated by stage since v27. Still open: The autopilot still stalls at a few buildings (it overuses fall guys: 475 in 12 years; the bank overdraws without interest) — needs a v25-era strategy before the next balance pass. the v24–v26 systems still have no story beat of their own (v27 envelopes cover some).
+
+- **v26 to judge after playing (all [PROPOSED]):** the merged tabs (which sections belong together); the resting heat (projects 55–62, others ≤ 45 / ≤ 35); police cars from 60 (two from 80); route prices and odds; the first-Sunday dinner tile; the conquest steps per city.
+
+- **v25 to judge after playing (all [PROPOSED]):** the debt ladder pace (a step a week, +10% a week); who starts warm (Adri's Italians 28, Dominicans 22, F13 18, White Fence 10, 18th Street 6) and how cold strangers are; when known gangs start buying (Underworld 150 / 300); order prices; armament prices, protection and heat; the corner test (5% + control ÷ 10 a week); lab purity factors (×0.8–1.3); atlas prices and odds; press payroll prices; the reminder threshold (40 pre-made left).
+
+- **v23 to judge after playing (all [PROPOSED]):** first-contact cost, days and chance; reputation speed (1% of the gap a month, max ±8, event points max +25 a month with diminishing returns); old-age death rates (real life tables) and rival attacks on relatives (0.4% a month per gang at −60 or worse); the night quarter of each month.
+- **v24 to judge after playing (all [PROPOSED]):** corners per district and the rival share; the crew split (hustler 12%, dealers 6% each, lookout 4%, driver 5% of the gross inside the doc's 45%), lieutenant 5% / commander 3%; crew levels (8 / 26 weeks, +15% / +30%); deal sizes by name (10 / 25 / 100 / 300 kg) and trust; cartel −20% and bulk; middlemen +15%; pickup risk; 10% a week on overdue debt; loans (8 / 12 / 15% a year; Legal −300 / 150 / 400; earmarked within four months); gang loans 10% a month.
+- **Next (owner):** go over the tabs one by one, starting with a finished city (Los Angeles): tweak and optimise it.
+
 
 ## Files in the repo (main)
 
 | File | What it is | Edit rule |
 |---|---|---|
-| `GOLDEN_GLOBE.html` | THE game (single master, ~1 MB). Name never changes. | Edit in place only (exact-string patches). Each version is a new `<script>` block before the data block. |
+| `GOLDEN_GLOBE.html` | THE game (single master, ~3.5 MB with its data). Name never changes. | Edit in place only (exact-string patches). Each version is a new `<script>` block before the data block. |
 | `GOLDEN_RULES.md` | The owner's most important rules and how he likes the file. | Read first. Adjust only when a rule is truly new or changed. |
 | `CLAUDE.md` | Short project rules: master file, architecture by name, invariants, verification, standing rules. | Keep short — it is re-read every step. |
 | `HANDOVER.md` | This file: where we are and what to do after each request. | Rewrite the header line, Open points and the text for the new chat. |
-| `docs/SESSION_NOTES.md` | Archive of every version's notes (v1–v22). | Append a `## Session N` entry (next free: **12**). Search it by version or system; never read it whole. |
+| `docs/SESSION_NOTES.md` | Archive of every version's notes (v1–v30). | Append a `## Session N` entry (next free: **12**). Search it by version or system; never read it whole. |
 | `docs/TABS_GUIDE.md` | Every tab and sub-tab in a paragraph and a table (for the owner). | Update when a tab or sub-tab is added or changes. |
 | `docs/DECISIONS.md` | Dated decisions, what the owner loves, story hooks, source-folder digest. | Append dated lines; never silently delete a decided rule. |
 | `docs/DESIGN.md` | The full design by system. | Update the section a change touches; tag [DECIDED] / [PROPOSED]. |
@@ -20,39 +62,30 @@
 | `data/recruits25.json`, `tools/build_recruits25.py` | The pre-made recruit supply (`PRE25`, 716 people with 8-sentence backgrounds; batch 2 = 500 more, 200 undocumented). | When the game says "The well runs dry": raise the counts or the seed in the script, run it, replace the `PRE25` line. |
 | `data/bios25.json`, `data/world25.json` | Hand-written 8-sentence backgrounds of the file people (`BIO25`); reporters, the Farm Atlas and the scientists (`W25`). | Edit the json, then replace its line in the data block. |
 | `tools/backtest.js`, `tools/autopilot.js` | The balance backtest: an autopilot plays N games of M years headless (`node tools/backtest.js 3 20`). | Rerun after balance changes; it is not part of the game or the zip. |
+| `tools/tests/*.js` | The Playwright test battery (Session 11): `tabs2` every page, `clickall` every button, `link30` 16 link checks, `audit30` heavy speed audit (pages + clicks + map fps), `sim30` the 20-year run, `aff30` affiliates, `v28` / `v29` features, `old` old save, `mapcmd` / `mw28` map window, `perf` / `fps` / `fps30e` speed, `align30` the moving layer. `scan_dead.py` + `dead_code.js` find and remove dead code. | Run from `tools/tests/` (`mkdir -p shots` first); they open `file:///home/user/Golden-Globe/GOLDEN_GLOBE.html`. Add a test for every new system. |
 | `tools/measure_districts.py`, `tools/extract_lore.py` | Re-measure district outlines; extract lore from the Word files (filters Hard rule 6). | Only when the map or the source text changes. |
 | `BUSINESS/`, `CONNECTIONS/`, `GANGS/`, `ORGANIZED CRIME/`, `SCOUTING AND LOOTING/`, `STORY/`, `US DISTRIBUTION TAB/` | The owner's Word files: the source of truth for data (`STORY/` is tone only). | Read with `pandoc -t gfm --wrap=none` into the scratchpad, then grep. Never edit. |
 
 Work happens on the session's work branch; `main` is updated only when the owner says "push and merge".
 
+
 ## After each request, update
 
-1. **Game change:** smallest safe change as a new or extended version block in `GOLDEN_GLOBE.html` (wrap older functions, never rewrite them). New state gets a default in `newState` and in `upgrade` (old saves must load by themselves).
-2. **Test** in headless Chromium from `file://` (main window and `#map` window): no page errors on any tab, the changed screens screenshotted, a month run (`dayTick` over 30+ days), an old-save load. Check speed after big changes (open < 1 s, a day ≈ 1 ms).
+1. **Game change:** smallest safe change as a new version block in `GOLDEN_GLOBE.html` (next: **v31**, a new `<script>` block placed after the v30b block and before the data block; wrap older functions, never rewrite them). The v25–v30 blocks were built from scratch files that are gone — edit the HTML directly from now on. New state gets a default in `newState` and in `upgrade` (old saves must load by themselves).
+2. **Test** in headless Chromium from `file://` (main window and `#map` window): no page errors on any tab, the changed screens screenshotted, a month run (`dayTick` over 30+ days), an old-save load. Check speed after big changes (open < 1 s; a day ≈ 3 ms early, < 40 ms at 19,000 people; maps 55–60 fps) with `tools/tests/audit30.js` for a heavy game.
 3. **Pages:** every new page follows the Bribes & Law pattern and has a TUTOR ⓘ entry (`TUTOR["tab|Sub"]`); new actions started in the map window go through `CMDS`.
 4. **Docs:** add a `## Session N` entry to `docs/SESSION_NOTES.md`; dated decisions to `docs/DECISIONS.md`; the touched section of `docs/DESIGN.md`; GOLDEN_RULES only for a new rule.
 5. **Zip:** `python3 tools/pack.py` and send `dist/GoldenGlobe.zip`.
 6. Commit with the trailer lines, push the work branch; merge into `main` only on the owner's OK.
 
-## Open points
 
-- **Scale (Session 11):** a game day costs ~40 ms at 19,000 people and 3,000 named crew; at ×8 speed the heavy world map runs ~30 fps (paused: 60). The save is 3 MB at year 20 — the browser limit is about 5 MB, so a 35+ year empire with thousands of named people may need a slimmer save. **v30 to judge after playing:** affiliate prices and chances, 0.08 kg a man a week, our 55% cut, growth to twice the size, loyalty and defection speed (a starved set leaves after about five months); whether hub-city sets should need product shipped to that city. Bribes & Law still takes ~0.1–0.2 s with a big payroll; the people pages show 150 rows at a time.
+## Text for the new chat
 
-- **v29 to judge after playing:** CEO $25,000 / Padrone $15,000; trap-house space (4.5 / 6 / 7.5 kg a week, seats of 1.5 kg) — space is shown but not enforced yet (an over-full house only turns red); auto-route; the 46 conquest cities and their cartels; the price pins. TBA to fill: districts of cities outside Los Angeles, estates outside Los Angeles, Farm Atlas places without buildable land.
+> Golden Globe — next chat. Repo `crazytstylez93-bot/Golden-Globe`; v30 is merged into main — work on the session's branch. Read `GOLDEN_RULES.md` first (every request), then `CLAUDE.md` and `HANDOVER.md`. **Start with HANDOVER › "Open points — check these first": go through them in order, tell me in short what each is and what you recommend, then wait for my go.** Search `docs/SESSION_NOTES.md` and `docs/DECISIONS.md` by version or system ("v30", "Session 11", "affiliates", "MERGE26"), never read them whole; `docs/TABS_GUIDE.md` describes every tab. The game is `GOLDEN_GLOBE.html` (edit in place; the next version is v31 — a new `<script>` block after v30b and before the data block that wraps older functions; new state gets defaults in newState and upgrade so old saves load by themselves; every page follows the Bribes & Law pattern with a TUTOR ⓘ; screens are compact boxes you click through; new numbers are [PROPOSED]; big empires must stay fast). Tests are in `tools/tests/` (run `tabs2`, `link30`, `clickall`, `old`, `mw28` and `audit30` after every change). After the work: update the docs, send me the zip, and commit and push only when I say so.
 
-- **v28 to judge after playing:** which filters each map level should open with (now: world = Empire + Logistics, LA = Empire + Street Crews, others = Empire); the layer colours; whether "idle" (an empty building) is too noisy in Problems; the 12 moving icons cap.
+---
 
-- **v27 to judge after playing (all [PROPOSED]):** goal numbers and rewards (168 steps — too easy or too slow?); robbery tiers by Underworld name (25 … 900) and loot; contract odds, how often contracts and envelopes arrive (the 2nd of the month, up to 3); temptations once a month; the Table's seat order; seizure glow 60 days.
-
-- **Audit (Session 9) — still open:** Bribes & Law prices are now cached per render and the Crews building list folds by place (v27c) — re-measure in a heavy game; Upgrades, Warehouses and Recruit lists still unfolded. The autopilot still stalls at a few buildings (it overuses fall guys: 475 in 12 years; the bank overdraws without interest) — needs a v25-era strategy before the next balance pass. Temptations are not gated by stage. No story beat or mission for the v24–v26 systems — see the ideas of Session 9.
-
-- **v26 to judge after playing (all [PROPOSED]):** the merged tabs (which sections belong together); the resting heat (projects 55–62, others ≤ 45 / ≤ 35); police cars from 60 (two from 80); route prices and odds; the first-Sunday dinner tile; the conquest steps per city.
-
-- **v25 to judge after playing (all [PROPOSED]):** the debt ladder pace (a step a week, +10% a week); who starts warm (Adri's Italians 28, Dominicans 22, F13 18, White Fence 10, 18th Street 6) and how cold strangers are; when known gangs start buying (Underworld 150 / 300); order prices; armament prices, protection and heat; the corner test (5% + control ÷ 10 a week); lab purity factors (×0.8–1.3); atlas prices and odds; press payroll prices; the reminder threshold (40 pre-made left).
-
-- **v23 to judge after playing (all [PROPOSED]):** first-contact cost, days and chance; reputation speed (1% of the gap a month, max ±8, event points max +25 a month with diminishing returns); old-age death rates (real life tables) and rival attacks on relatives (0.4% a month per gang at −60 or worse); the night quarter of each month.
-- **v24 to judge after playing (all [PROPOSED]):** corners per district and the rival share; the crew split (hustler 12%, dealers 6% each, lookout 4%, driver 5% of the gross inside the doc's 45%), lieutenant 5% / commander 3%; crew levels (8 / 26 weeks, +15% / +30%); deal sizes by name (10 / 25 / 100 / 300 kg) and trust; cartel −20% and bulk; middlemen +15%; pickup risk; 10% a week on overdue debt; loans (8 / 12 / 15% a year; Legal −300 / 150 / 400; earmarked within four months); gang loans 10% a month.
-- **Next (owner):** go over the tabs one by one, starting with a finished city (Los Angeles): tweak and optimise it.
+## History (built — kept for reference)
 
 ## v25 — the owner's list (Session 6) ✅ built in Session 7 (details: SESSION_NOTES › Session 7)
 
@@ -129,7 +162,3 @@ Work happens on the session's work branch; `main` is updated only when the owner
 - ✅ v14 Finances: one "where did my money go this month" bar chart.
 - ✅ v20 Dossier: a story progress bar per chapter.
 - ✅ v20 Codex: every ⓘ in the game links to its Codex entry.
-
-## Text for the new chat
-
-> Golden Globe — next chat. Repo `crazytstylez93-bot/Golden-Globe`, work on the session's branch (v30 is merged into main). Read `GOLDEN_RULES.md` first (every request), then `CLAUDE.md` and `HANDOVER.md`; search `docs/SESSION_NOTES.md` and `docs/DECISIONS.md` by version or system ("v27", "GOAL27", "MERGE26", "Plug", "Recruit Well"), never read them whole; `docs/TABS_GUIDE.md` describes every tab. The game is `GOLDEN_GLOBE.html` (edit in place; each version is a new `<script>` block before the data block that wraps older functions; new state gets defaults in newState and upgrade so old saves load by themselves; every page follows the Bribes & Law pattern with a TUTOR ⓘ; screens are compact boxes you click through; new numbers are [PROPOSED]). Next: the owner plays v30 (affiliates, speed for a big empire) on top of v28–v29 and goes over the tabs one by one, starting with Los Angeles — tweak and optimise. First tell me in short what you understood and give me ten ideas in my style (simple, compact, boxed, dynamic, gamey mafia look, and a long-term plan on a world scale), then wait for my go. After the work: test in headless Chromium at 2560×1440 (every tab, the map window, a month run, an old save), update the docs, send me the zip, and commit and push only when I say so.

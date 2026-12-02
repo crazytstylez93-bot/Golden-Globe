@@ -61,6 +61,7 @@ A single-file HTML management game: from a small-time hustler in South Los Angel
 - Test the map window: `openMapWindow()` → the new page (`ctx.waitForEvent('page')`).
 - Old saves: delete the newest version's fields from a saved `G`, put it in localStorage, reload.
 - `G` is a script-level `let`, not `window.G`: wait with `typeof G!=='undefined'`.
+- The test battery is in `tools/tests/` (run from that folder after `mkdir -p shots`): `tabs2`, `clickall`, `link30`, `old`, `mw28`, `audit30` (heavy game), `sim30` (20 years). Next version: **v31**, a new block after v30b in the HTML (the v25–v30 scratch sources are gone).
 
 ## Standing rules (details in docs/SESSION_NOTES.md and GOLDEN_RULES.md)
 

@@ -1,0 +1,14 @@
+const {chromium}=require('playwright');const fs=require('fs');
+(async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:2560,height:1440}})).newPage();
+await p.goto('file:///home/user/Golden-Globe/GOLDEN_GLOBE.html');await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(500);
+const src=fs.readFileSync('audit30.js','utf8');const setup=src.slice(src.indexOf("const r=await p.evaluate(()=>{")+"const r=await p.evaluate(()=>{".length,src.indexOf("return {own:G.own.length"));
+await p.evaluate(new Function(setup));
+const fps=async()=>p.evaluate(()=>new Promise(res=>{let n=0,st=performance.now();function fr(t){if(++n<90)requestAnimationFrame(fr);else res(+(n/((t-st)/1000)).toFixed(1));}requestAnimationFrame(fr);}));
+await p.evaluate(()=>{showTab('map');setLevel('city');const F=F28();Object.keys(F).forEach(k=>F[k].on=0);F.emp.on=1;F.crew.on=1;F.mis.on=1;changed28();});await p.waitForTimeout(900);
+const f3=async()=>{const r=[];for(let i=0;i<3;i++)r.push(await fps());return r.join("/");};
+console.log(await p.evaluate(()=>"gLines "+document.querySelectorAll("#gLines *").length+" gCrews "+document.querySelectorAll("#gCrews *").length+" moving cars "+[...document.querySelectorAll("#gLines use")].length+" lines "+(G.lines||[]).length+" missions "+(G.missions||[]).length+" gCash "+document.querySelectorAll("#gCash14 *").length+" gF28 "+document.querySelectorAll("#gF28 *").length+" anim "+document.querySelectorAll("#map animateMotion").length));
+console.log("as is",await f3());
+await p.evaluate(()=>{document.getElementById("gLines").style.display="none";});await p.waitForTimeout(300);console.log("gLines hidden",await f3());
+await p.evaluate(()=>{document.getElementById("gLines").style.display="";document.getElementById("gCrews").style.display="none";});await p.waitForTimeout(300);console.log("gCrews hidden",await f3());
+await p.evaluate(()=>{document.getElementById("gCrews").style.display="";const c=document.getElementById("gCash14");if(c)c.style.display="none";});await p.waitForTimeout(300);console.log("cash vans hidden",await f3());
+await b.close();})();

@@ -1,0 +1,14 @@
+const {chromium}=require('playwright');const fs=require('fs');
+(async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:2560,height:1440}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('file:///home/user/Golden-Globe/GOLDEN_GLOBE.html');await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(500);
+const src=fs.readFileSync('audit30.js','utf8');const setup=src.slice(src.indexOf("const r=await p.evaluate(()=>{")+"const r=await p.evaluate(()=>{".length,src.indexOf("return {own:G.own.length"));
+await p.evaluate(new Function(setup));
+await p.evaluate(()=>{showTab('map');setLevel('city');const F=F28();F.crew.on=1;F.emp.on=1;F.mis.on=1;F.log.on=1;changed28();for(let i=0;i<12;i++)G.heat[DISTRICTS[i].id]=90;drawWeather(1);});await p.waitForTimeout(800);
+const chk=async lab=>{const r=await p.evaluate(()=>{const a=M.svg.getScreenCTM(),f=document.getElementById("mapFx30").getScreenCTM();return [a.a,a.e,a.f,f.a,f.e,f.f].map(x=>+x.toFixed(2));});console.log(lab,"map vs layer matrix",JSON.stringify(r),r[0]===r[3]&&r[1]===r[4]&&r[2]===r[5]?"ALIGNED":"OFF");};
+await chk("start");await p.screenshot({path:'shots/v30_fx.png'});
+await p.evaluate(()=>{zoomTo(DISTRICTS.find(d=>GEO.dist[d.id]).id);});await p.waitForTimeout(900);await chk("zoomed");await p.screenshot({path:'shots/v30_fx_zoom.png'});
+await p.evaluate(()=>{setVB({x:M.vb.x+80,y:M.vb.y+60,w:M.vb.w,h:M.vb.h});});await p.waitForTimeout(300);await chk("panned");
+await p.evaluate(()=>{setLevel('world');});await p.waitForTimeout(300);console.log("world: layer hidden",await p.evaluate(()=>document.getElementById("mapFx30").style.display==="none"));
+await p.evaluate(()=>{setLevel('city');});await p.waitForTimeout(300);console.log("city: layer shown",await p.evaluate(()=>document.getElementById("mapFx30").style.display!=="none"));
+console.log("police in layer",await p.evaluate(()=>document.querySelectorAll("#mapFx30 .cp26").length),"dots",await p.evaluate(()=>document.querySelectorAll('#mapFx30 use[href="#sCar30"]').length));
+console.log(errs.join("\n")||"no errors");await b.close();})();
