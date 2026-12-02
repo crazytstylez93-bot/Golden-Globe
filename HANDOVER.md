@@ -1,4 +1,4 @@
-# Golden Globe — Handover (end of Session 10, v29 — pushed to the work branch, not merged into main yet)
+# Golden Globe — Handover (end of Session 11, v30 — merged into main)
 
 ## Files in the repo (main)
 
@@ -8,7 +8,7 @@
 | `GOLDEN_RULES.md` | The owner's most important rules and how he likes the file. | Read first. Adjust only when a rule is truly new or changed. |
 | `CLAUDE.md` | Short project rules: master file, architecture by name, invariants, verification, standing rules. | Keep short — it is re-read every step. |
 | `HANDOVER.md` | This file: where we are and what to do after each request. | Rewrite the header line, Open points and the text for the new chat. |
-| `docs/SESSION_NOTES.md` | Archive of every version's notes (v1–v22). | Append a `## Session N` entry (next free: **11**). Search it by version or system; never read it whole. |
+| `docs/SESSION_NOTES.md` | Archive of every version's notes (v1–v22). | Append a `## Session N` entry (next free: **12**). Search it by version or system; never read it whole. |
 | `docs/TABS_GUIDE.md` | Every tab and sub-tab in a paragraph and a table (for the owner). | Update when a tab or sub-tab is added or changes. |
 | `docs/DECISIONS.md` | Dated decisions, what the owner loves, story hooks, source-folder digest. | Append dated lines; never silently delete a decided rule. |
 | `docs/DESIGN.md` | The full design by system. | Update the section a change touches; tag [DECIDED] / [PROPOSED]. |
@@ -35,6 +35,8 @@ Work happens on the session's work branch; `main` is updated only when the owner
 6. Commit with the trailer lines, push the work branch; merge into `main` only on the owner's OK.
 
 ## Open points
+
+- **Scale (Session 11):** a game day costs ~40 ms at 19,000 people and 3,000 named crew; at ×8 speed the heavy world map runs ~30 fps (paused: 60). The save is 3 MB at year 20 — the browser limit is about 5 MB, so a 35+ year empire with thousands of named people may need a slimmer save. **v30 to judge after playing:** affiliate prices and chances, 0.08 kg a man a week, our 55% cut, growth to twice the size, loyalty and defection speed (a starved set leaves after about five months); whether hub-city sets should need product shipped to that city. Bribes & Law still takes ~0.1–0.2 s with a big payroll; the people pages show 150 rows at a time.
 
 - **v29 to judge after playing:** CEO $25,000 / Padrone $15,000; trap-house space (4.5 / 6 / 7.5 kg a week, seats of 1.5 kg) — space is shown but not enforced yet (an over-full house only turns red); auto-route; the 46 conquest cities and their cartels; the price pins. TBA to fill: districts of cities outside Los Angeles, estates outside Los Angeles, Farm Atlas places without buildable land.
 
@@ -130,4 +132,4 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 ## Text for the new chat
 
-> Golden Globe — next chat. Repo `crazytstylez93-bot/Golden-Globe`, work on the session's branch (v29 is on the work branch, not merged). Read `GOLDEN_RULES.md` first (every request), then `CLAUDE.md` and `HANDOVER.md`; search `docs/SESSION_NOTES.md` and `docs/DECISIONS.md` by version or system ("v27", "GOAL27", "MERGE26", "Plug", "Recruit Well"), never read them whole; `docs/TABS_GUIDE.md` describes every tab. The game is `GOLDEN_GLOBE.html` (edit in place; each version is a new `<script>` block before the data block that wraps older functions; new state gets defaults in newState and upgrade so old saves load by themselves; every page follows the Bribes & Law pattern with a TUTOR ⓘ; screens are compact boxes you click through; new numbers are [PROPOSED]). Next: the owner plays v29 (the top bar, the map filters, compact Operations, Conquest in Missions) and goes over the tabs one by one, starting with Los Angeles — tweak and optimise. First tell me in short what you understood and give me ten ideas in my style (simple, compact, boxed, dynamic, gamey mafia look, and a long-term plan on a world scale), then wait for my go. After the work: test in headless Chromium at 2560×1440 (every tab, the map window, a month run, an old save), update the docs, send me the zip, and commit and push only when I say so.
+> Golden Globe — next chat. Repo `crazytstylez93-bot/Golden-Globe`, work on the session's branch (v30 is merged into main). Read `GOLDEN_RULES.md` first (every request), then `CLAUDE.md` and `HANDOVER.md`; search `docs/SESSION_NOTES.md` and `docs/DECISIONS.md` by version or system ("v27", "GOAL27", "MERGE26", "Plug", "Recruit Well"), never read them whole; `docs/TABS_GUIDE.md` describes every tab. The game is `GOLDEN_GLOBE.html` (edit in place; each version is a new `<script>` block before the data block that wraps older functions; new state gets defaults in newState and upgrade so old saves load by themselves; every page follows the Bribes & Law pattern with a TUTOR ⓘ; screens are compact boxes you click through; new numbers are [PROPOSED]). Next: the owner plays v30 (affiliates, speed for a big empire) on top of v28–v29 and goes over the tabs one by one, starting with Los Angeles — tweak and optimise. First tell me in short what you understood and give me ten ideas in my style (simple, compact, boxed, dynamic, gamey mafia look, and a long-term plan on a world scale), then wait for my go. After the work: test in headless Chromium at 2560×1440 (every tab, the map window, a month run, an old save), update the docs, send me the zip, and commit and push only when I say so.

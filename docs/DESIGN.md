@@ -123,6 +123,12 @@ locked: true/false, unlockRule
 - Every building: one ⬆ button (upgrades) and one compact file.
 - Conquest in Missions: 46 cities, six continent sections, one HQ city per continent; five steps; US hubs carry their 10-step city story.
 
+### 4.7 Affiliates — gang sets that deal for us  [DECIDED 2026-12-02, built in v30; numbers PROPOSED]
+- Flip a set of a gang in an LA district or an opened US hub: buy (price 20,000 × their strength × (1 + 0.5 × sets already taken); hub 30,000 × strength) or lean (street power ≥ 60% of theirs or Fear 30). A no: one month before that set can be tried again.
+- A flip takes 30% of what the gang has left there (max four sets); that strength counts for Bone 17. Men: strength × 30% × 15 (hub: strength × 18).
+- Every week a set carries men × 0.08 kg (+20% a level, five levels) from the stash and pays us 55%; supplied sets grow up to twice their size. Crowned: the best set of each district each month.
+- Loyalty: +2 a month supplied, −6 starved, −3 while their gang is in a coalition against us; under 20 they go back and the gang regains the share.
+
 ## 5. Los Angeles — the first city map
 
 24 districts, as on the owner's map. **Powers** are taken from the gang council files (crowns and set leads per territory). *Italics* marks districts the files barely cover; these will be filled by the turf-tier rules. **Patron** = who the main power answers to (section 9.3).

@@ -97,6 +97,7 @@ Bone 17 and La Cattedrale are two separate organisations. The end goal is to com
 - **The map filters follow you down** *(2026-12-02, Session 10)*: the same seven filter boxes on every map level; above the city things are bundled in seals you click into, in the city every item stands on its own and the best earners stand out; hover anything for its basic card. Nothing on the map without a filter to hide it.
 - **The top bar is money and name** *(2026-12-02, Session 10)*: dirty and clean money with last month's result in brackets, and the Legal and Underworld names side by side — no heat, no goal chip.
 - **One chain of command, one file, one button** *(2026-12-02, Session 10)*: companies run CEO → store managers → buildings, estates run Padrone → properties; every building has one compact file and one ⬆ upgrade button on its box; every list that can grow ends with the same ＋ box. Where the map has no detail yet, say TBA.
+- **Big empires stay fast** *(2026-12-02, Session 11)*: long lists show 150 rows with "show more", long menus fill when opened, the open page follows the game by itself (throttled), and only light shapes move on the painted map. Test with a heavy game (hundreds of buildings, thousands of people) before calling a change done.
 - **Fast.** The file opens in well under a second; a game day costs about 1 ms; the map runs at 60 fps. Check this after big changes (headless Chromium).
 - **English only** in the UI, game text, code and docs.
 

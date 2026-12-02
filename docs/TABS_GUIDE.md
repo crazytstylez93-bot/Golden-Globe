@@ -10,7 +10,7 @@ Taken from the running game: the real tabs and sub-tabs and each page's tutorial
 | Missions | **Board** (Now, Heists + the robbery ladder, Contracts) · **Goals** (Fronts, Labs, Warehouses, Farms, Product, Crews, Scouts, Raids, People) · **Conquest** (46 cities by continent) · **Intel** (Intel, Prisoners) · **Reports** |
 | Logistics | **Map** · **Fleet** (Fleet, Contractors) · **Routes** (Distribution, Transport Planner, Routes, Shipments, World Routes) · **Cash Runs** |
 | Family & Crew | **Luis & Family** (Dinner, Luis, Home, Family — the family tree on old paper) · **The Organisation** (Organigram — La Cattedrale's hierarchy tree, Lieutenants, Capos, Quests) · **People** (Wall, Crew, Contacts, Inside) · **Recruiting** (Recruit Well, Recruit) · **Crews** (Street Crews, Crews) |
-| Underworld | **Power** (Rankings, Street War, Connections Board) · **Who's Who** (Cards, Gangs, Syndicates, Biker Clubs) · **Connections** (The Table, Connections, Diplomacy) · **The Plug** |
+| Underworld | **Power** (Affiliates — flipped gang sets that deal for us, Rankings, Street War, Connections Board) · **Who's Who** (Cards, Gangs, Syndicates, Biker Clubs) · **Connections** (The Table, Connections, Diplomacy) · **The Plug** |
 | Reputation | **Overview** · **Standing & Activities** (Standing by place, Activities) |
 | Finances | **Overview** (Monthly Overview, Dirty Cash) · **Laundering** · **Loans & Investments** (Loans, Real Estate & Investments, Stock Market) · **Bribes & Law** (+ Arrangements) · **Cases** |
 | Projects | **Map** · **Places** · **My Stakes** (My stakes, Contacts, Log) |
