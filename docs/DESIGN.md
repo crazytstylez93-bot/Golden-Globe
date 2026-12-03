@@ -128,6 +128,12 @@ locked: true/false, unlockRule
 - A flip takes 30% of what the gang has left there (max four sets); that strength counts for Bone 17. Men: strength × 30% × 15 (hub: strength × 18).
 - Every week a set carries men × 0.08 kg (+20% a level, five levels) from the stash and pays us 55%; supplied sets grow up to twice their size. Crowned: the best set of each district each month.
 - Loyalty: +2 a month supplied, −6 starved, −3 while their gang is in a coalition against us; under 20 they go back and the gang regains the share.
+- **Hub sets need shipping (v31, supersedes "from the LA stash"):** a set in a US hub city sells from that city's stock. Trucks from the LA stash: 900 km a day (road = straight line × 1.2), $60 a kg, 3% lost at highway stops. AUTO (on for a new hub set) tops the city up to 3 weeks of need every Sunday when it is half a week short, and always leaves the LA street 2 weeks. Manual: ship 1 / 2 / 4 weeks. Old saves: 30 days' grace from the LA stash. [DECIDED 2026-12-02; numbers PROPOSED]
+
+### 4.8 Trap-house space and the screens (v31)  [DECIDED 2026-12-02; numbers PROPOSED]
+- Trap-house space is enforced: a house passes on at most its space a week (trap 4.5 / 6 / 7.5 kg by estate, safe house 3, +1.5 per Volume tier). When its crews need more, each crew sells the same share (space ÷ need); the crew row says "▼ the trap house is full — sells X%", Street Lines "⚠ full — corners sell X%", and the 1st of the month lists full houses.
+- Screens: the open page redraws only while the owner is idle and keeps folds and scroll; long tables sort, filter and chip on every row before showing 150; the Wall shows 150 faces and the Organigram 60 oath cards (by loyalty) with "Show more / Show all".
+- The save is gzip-packed (~6.5×) with the plain save kept as the closing save; the quiet in-day autosave runs at most every 30 s.
 
 ## 5. Los Angeles — the first city map
 
@@ -548,3 +554,40 @@ Details and every number: docs/SESSION_NOTES.md › Session 7.
 - **Heat:** resting heat — projects 55–62, other poor districts ≤ 45, the rest ≤ 35. Police cars patrol districts at 60+ (two from 80); helicopters removed (supersedes 13.2c).
 - **Recruits:** 716 pre-made; ≥ 3 undocumented workers in the pool every month.
 Details: docs/SESSION_NOTES.md › Session 8.
+
+## 21. v32 — people  [DECIDED 2026-12-02, built in v32; numbers PROPOSED]
+
+- **Skills:** 13 skills 1–10 for every person (Charisma, Negotiation, Intimidation, Strength, Melee, Shooting, Sneaking, Lockpicking, Explosives, Driving, Hacking, Chemistry, Medicine). Base stats map onto them (combat → strength, melee, shooting, intimidation; stealth → sneaking, lockpicking; driving; talk → charisma, negotiation); chemistry from lab science; the role, job and background add what fits; randoms 2–4. Later versions (v33 activities, v34 framing and blackmail) read `sk32(n)`.
+- **People:** the dossier's 21 contacts and 12 family members (households and icons), with eight-sentence backgrounds.
+- **Contact card:** talk, dinner, favour, talk them into the business (Luis's charisma).
+- **Storylines:** goal / want / need / beef for the family's adults and the inner circle; the goal reads the real game; help once a month; chapters.
+- **Who We Know:** place → organisation → rank; ??? for the unmet.
+- **Popups stack:** a name inside a popup opens on top; Close returns to the previous one.
+
+## 22. v33 — social life  [DECIDED 2026-12-03, built in v33; numbers PROPOSED]
+
+- **Activities:** six price levels as folds with a count; 60 new nights out plus the 102 old events; solo / random company / chosen guests / party (open parties bring strangers); rewards grow with the level (Legal or Underworld name, or names, cooler streets, cash, standing, family trust), capped at 40 name points a month per side.
+- **Friends:** shared nights make a neutral friend easier to talk into the business.
+- **The dinner:** a monthly popup with rumours and small talk (expansion, contacts, Italy, the Italian cartels, the street), a useful slip now and then, and the family's to-do list. Backlog: `docs/DINNER_TODO.md`.
+- **Sunday Mass:** a small non-pausing card every Sunday; Luis can go too.
+
+## 23. v34 — the powers  [DECIDED 2026-12-03, built in v34; numbers PROPOSED]
+
+- **Organisation files:** every gang, syndicate, club and La Eme; allies, enemies, protection as chips; hierarchy rungs with how many and where; branches by district and hub city; buttons wired to meet, tribute, map, war, trade, The Plug, biker talks and routes, asking around.
+- **La Eme's renta:** a monthly tax line; refusing it starts a war (a weekly green light) until the arrears are paid; a cut to 10% can be bought.
+- **Officials:** 13 agencies as rank ladders on the payroll's price and effects; approach, blackmail, frame; every seat is filled again from below or from another state.
+
+## 24. v35 — business  [DECIDED 2026-12-03, built in v35; numbers PROPOSED]
+
+- **Catalogue:** the first Operations tab; types as folds of boxes; the buy window sets up place, crew, leader, security, link and shows missing transport.
+- **Holdings:** five holdings (80 / 10 / 10), the trust document with the dossier's clauses and signatures (📜), a Head of Board and a manager per branch (a branch opens only with a Head), 10 / 5 / 85 profit split, succession through the board.
+- **Board Feast:** monthly, a week before the family dinner: profits per holding and per branch, appointments sworn in, trust and Legal name.
+- **Leaders and security** on HQs, warehouses, labs and plantations; farms link to labs and warehouses.
+
+## 25. v36 — money and trade  [DECIDED 2026-12-03, built in v36; numbers PROPOSED]
+
+- **Accounts:** La Cattedrale offshore (dirty), the Holdings (clean), Luis (own). Transfers Holdings ⇄ Luis, Holdings → offshore; offshore → Holdings only by laundering; Luis's monthly draw.
+- **Books:** every month per account (income by kind, costs by kind, washing, transfers, "across accounts" for the rest); the monthly ledger popup on the 1st; Finances › Overview › The Books with pies, tables and the history.
+- **Deal Book:** self-filling offers (max 30, high → low, 90 days), the dossier's deal sheet, haggling, standing monthly orders that renew themselves, misses and cancelling.
+- **Distribution and Drug Prices** in Operations › Street: USA → state → city → district with totals and TBA; tiers, price gaps between cities, the profit matrix, the Crew Progression Tracker and the summary snapshot.
+

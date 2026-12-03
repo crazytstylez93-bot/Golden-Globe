@@ -1,9 +1,9 @@
 const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:2560,height:1440}});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.goto('file:///home/user/Golden-Globe/GOLDEN_GLOBE.html');await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(400);
-const old=await p.evaluate(()=>{for(let i=0;i<20;i++){G.t+=1;dayTick(Math.floor(G.t));}const o=JSON.parse(JSON.stringify(G));delete o.v25;delete o.v26;delete o.v27;delete o.v28;delete o.v29;if(o.ui){delete o.ui.f28;delete o.ui.lv28;}if(o.ui)delete o.ui.sec26;o.heat.sla=85;o.heat.watts=40;return JSON.stringify(o);});
-await p.evaluate(s=>localStorage.setItem(SAVE_KEY,s),old);await p.reload();await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(800);
-console.log(await p.evaluate(()=>({v25:!!G.v25,v26:!!G.v26,v27:!!G.v27,g27:G.v27&&Object.keys(G.v27).join(),sla:Math.round(G.heat.sla),watts:Math.round(G.heat.watts),bev:Math.round(G.heat.bev),sub:SUBS.ops})));
+const old=await p.evaluate(()=>{for(let i=0;i<20;i++){G.t+=1;dayTick(Math.floor(G.t));}const o=JSON.parse(JSON.stringify(G));delete o.v25;delete o.v26;delete o.v27;delete o.v28;delete o.v29;delete o.v30;delete o.v31;o.t=777.5;if(o.ui){delete o.ui.f28;delete o.ui.lv28;}if(o.ui)delete o.ui.sec26;o.heat.sla=85;o.heat.watts=40;return JSON.stringify(o);});
+await p.evaluate(async s=>{if(typeof SQ31!=="undefined")await SQ31;save=function(){};localStorage.setItem(SAVE_KEY,s);},old);   /* no save on closing: the old save must be the one that loads */await p.reload();await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(800);
+console.log(await p.evaluate(()=>({t:G.t,v30:!!G.v30,v31:!!G.v31,v25:!!G.v25,v26:!!G.v26,v27:!!G.v27,g27:G.v27&&Object.keys(G.v27).join(),sla:Math.round(G.heat.sla),watts:Math.round(G.heat.watts),bev:Math.round(G.heat.bev),sub:SUBS.ops})));
 const r=await p.evaluate(()=>{const out=[];G.ui.sec26=G.ui.sec26||{};for(const t of Object.keys(PAGES)){for(const s of (SUBS[t]||[null])){const m=merged26(t,s);for(const sec of (m?m[1]:[s])){try{G.ui.sub[t]=s;if(m)G.ui.sec26[t+"|"+s]=sec;showTab(t);renderPage(t);}catch(e){out.push(t+'|'+sec+': '+e.message);}}}}return out;});
 console.log('tab errors',r);
 const [mw]=await Promise.all([ctx.waitForEvent('page'),p.evaluate(()=>openMapWindow())]);mw.on('pageerror',e=>errs.push('MAPWIN '+e.message));await mw.waitForTimeout(2500);

@@ -1,4 +1,4 @@
-# Golden Globe — what every tab does (state at v30)
+# Golden Globe — what every tab does (state at v36)
 
 Taken from the running game: the real tabs and sub-tabs and each page's tutorial ⓘ. 12 main tabs, 85 sub-tabs. v25 added Connections, Recruit Well, Farm Atlas and Press Room; v22 added Holdings, Estate, Master Plans, Arrangements and Queen's Night, and rebuilt Family, Recruit, Organigram and Contractors.
 
@@ -6,18 +6,18 @@ Taken from the running game: the real tabs and sub-tabs and each page's tutorial
 
 | Tab | Sub-tab → its sections |
 |---|---|
-| Operations | **Holdings** (CEO → store managers → buildings) · **Estate** (Padroni; trap houses, safe houses, estates) · **Farms** (Farms, Farm Atlas) · **Labs** · **Street** (Street Lines as a flow, Street Prices) · **Stock** (Stash & Inventory, Production, Warehouses) |
+| Operations | **Catalogue** (v35: every building by type, the buy window) · **Holdings** (Holdings: the five holdings, Heads of Board, managers, the trust, the Board Feast; Companies: Head of Board → store managers → buildings) · **Estate** (Padroni; trap houses, safe houses, estates) · **Farms** (Farms, Farm Atlas) · **Labs** · **Street** (Street Lines as a flow, Street Prices, Distribution, Drug Prices) · **Stock** (Stash & Inventory, Production, Warehouses) |
 | Missions | **Board** (Now, Heists + the robbery ladder, Contracts) · **Goals** (Fronts, Labs, Warehouses, Farms, Product, Crews, Scouts, Raids, People) · **Conquest** (46 cities by continent) · **Intel** (Intel, Prisoners) · **Reports** |
 | Logistics | **Map** · **Fleet** (Fleet, Contractors) · **Routes** (Distribution, Transport Planner, Routes, Shipments, World Routes) · **Cash Runs** |
 | Family & Crew | **Luis & Family** (Dinner, Luis, Home, Family — the family tree on old paper) · **The Organisation** (Organigram — La Cattedrale's hierarchy tree, Lieutenants, Capos, Quests) · **People** (Wall, Crew, Contacts, Inside) · **Recruiting** (Recruit Well, Recruit) · **Crews** (Street Crews, Crews) |
-| Underworld | **Power** (Affiliates — flipped gang sets that deal for us, Rankings, Street War, Connections Board) · **Who's Who** (Cards, Gangs, Syndicates, Biker Clubs) · **Connections** (The Table, Connections, Diplomacy) · **The Plug** |
+| Underworld | **Power** (Affiliates — flipped gang sets that deal for us; under "Other cities" a supply box per city with trucks from LA and AUTO, Rankings, Street War, Connections Board) · **Who's Who** (Cards, Gangs, Syndicates, Biker Clubs) · **Connections** (The Table, Connections, Diplomacy) · **The Plug** |
 | Reputation | **Overview** · **Standing & Activities** (Standing by place, Activities) |
-| Finances | **Overview** (Monthly Overview, Dirty Cash) · **Laundering** · **Loans & Investments** (Loans, Real Estate & Investments, Stock Market) · **Bribes & Law** (+ Arrangements) · **Cases** |
+| Finances | **Overview** (The Books, Monthly Overview, Dirty Cash) · **Laundering** · **Loans & Investments** (Loans, Real Estate & Investments, Stock Market) · **Bribes & Law** (+ Arrangements) · **Cases** |
 | Projects | **Map** · **Places** · **My Stakes** (My stakes, Contacts, Log) |
 | Dossier | **Master Plans** · **Story** (Chapters, Story Paths, Journal, Blood Rules, Epilogue) · **The Ledger** · **Press** (Press Room, Front Pages) · **Hall of Fame** |
 | Codex | **Products** (Products, Queen's Night, Markets) · **World** (Buildings, Vehicles, Factions, People) · **How to Play** (Search, How to Play, Guide) |
 
-New sections in v26: **Board** (everything you own as boxes by place), **Conquest** (20 cities, 5 steps each), **Wall** (drag a face onto an empty seat), **Cards** (rival cards that flip), **Dinner** (the month on four plates at Nonna's), **World Routes** (20 corridors, four ways to secure each). The ticker in the tab bar scrolls deals due, drops, dry crews and the recruit supply.
+New sections in v26: **Board** (everything you own as boxes by place), **Conquest** (20 cities, 5 steps each), **Wall** (drag a face onto an empty seat; 150 faces at a time since v31), **Cards** (rival cards that flip), **Dinner** (the month on four plates at Nonna's), **World Routes** (20 corridors, four ways to secure each). The ticker in the tab bar scrolls deals due, drops, dry crews and the recruit supply.
 
 ---
 
@@ -33,7 +33,9 @@ Operations is everything you own and produce. It lists your buildings, split bet
 
 | Sub-tab | What it is for |
 |---|---|
-| Holdings | (v25) A boxed drill-down: click a CEO → his companies and the ones you can add → one company's file. Every legal business in a holding company of its branch, with an owner on paper (adult relative or made man, up to 30 companies in 2 branches), skills, and a boss per company. |
+| Catalogue | (v35) Every building by type in seven closed folds of boxes (price, overhead, revenue or yield, security, power, whether you can buy it). A box opens the full file and BUY: where, fill the crew, a leader, security, where it sends to, transport. Legal buildings need their branch's Head of Board first. |
+| Holdings | (v35) The five holdings as cards (📜 the trust document top right): Luis 80%, two co-founders 10%; click one to name co-founders, sign the trust, appoint a Head of Board and a manager per branch, and buy. Below: every branch (Head, manager, net last month, 10% / 5%), the leaders and security of HQs, warehouses, labs and plantations, the last Board Feast and the board's minutes. |
+| Companies | (v25, renamed in v35) A boxed drill-down: click a Head of Board → their companies and the ones you can add → one company's file. Every legal business in a holding company of its branch, with an owner on paper (adult relative or made man, up to 30 companies in 2 branches), skills, and a boss per company. |
 | Estate | Safe and trap houses, rental properties from the property table (10 types × 5 wealth levels), estate managers; rent is clean on the 1st. |
 | Buildings | Everything you own (Bone 17 and La Cattedrale), crew fill, build countdown, net a month, file and 📍. |
 | Upgrades | Two branches × three tiers per building (e.g. trap: Fortified or Volume; front: Cash business or Respectable). |
@@ -41,8 +43,10 @@ Operations is everything you own and produce. It lists your buildings, split bet
 | Farm Atlas | (v25) 22 places in the world where a plantation fits, the cartel tied to each, four ways in (front, partner, bribe, force); secured land: −25% build cost, +10% harvest. |
 | Labs | Choose what each lab cooks, link it to a warehouse or the LA stash; precursors cost money monthly. (v25) The Lab Bench: a flask per lab (purity from the best scientist, 1–4★ → 25–100%) and scientists to headhunt. |
 | Warehouses | Storage and garages, the hub of the chain; link them to trap houses; a crew lowers seizure risk. |
-| Street Lines | Your corners: product, purity, crew, daily dirty cash, heat and Bone 17 power; close a line to free its crew. |
+| Street Lines | Your corners: product, purity, crew, daily dirty cash, heat and Bone 17 power; close a line to free its crew. A trap house over its space says "⚠ full — corners sell X%" (v31: its crews really sell less). |
 | Street Prices | Price index per drug and city; your sales, busts, the crackdown and shipments move LA's price. |
+| Distribution | (v36) What every market takes a month: USA → state → hub city → Los Angeles districts (your corners x / y in green), TBA where the files have no numbers; the dossier's 2025 California report (projected totals, observations, city power rankings). |
+| Drug Prices | (v36) A fold per product: purity tiers (wholesale, street value, street price, multiplier, LA today), buy here / sell there between hub cities, the profit matrix of a crew line; the Crew Progression Tracker and the summary snapshot. |
 | Production | The whole chain at a glance, with the bottleneck step in red. |
 | Stash & Inventory | What you hold in LA and abroad; sell to a fence (50%) or a wholesale buyer (80%), ship stock home. |
 | Expansion | Cities outside LA, one 10-step story chain each, adding monthly income and ⚡. |
@@ -81,19 +85,21 @@ Family & Crew is everyone around Luis, from blood family to soldiers. A members 
 |---|---|
 | Luis | Your character: fear, respect, honour, cred, image; look, backstory. |
 | Home | The home ladder (Florence house → Koreatown → Culver City → Beverly Hills → Palos Verdes) with perks and family events. |
-| Organigram | The High Command (blood oath, posts with bonuses) and the Bone 17 street ranks: City Crown, Set Commanders, Lieutenants. |
+| Organigram | The High Command (blood oath, posts with bonuses) and the Bone 17 street ranks: City Crown, Set Commanders, Lieutenants. Oath candidates by loyalty, 60 at a time (v31). |
 | Quests | One personal quest per made man: three self-checking steps; finish = loyalty locked at 100 + a perk. |
 | Lieutenants | A made man runs Laundering, Street, Crews or Scouting with a standing order. |
 | Capos | A made man runs a district's business; raids need your OK, blood goes to the council. |
 | Inside | Fall guys in prison: family money, visits, yard protection, appeals, inmate recruits, flips. |
-| Crew | Everyone who works for you with status chips, skills, levels, badges and loyalty rings. |
+| Crew | Everyone who works for you with status chips, skills, levels, badges and loyalty rings. Over 200 people: sort, "Filter all N rows" and the chips work on everyone, 150 rows shown at a time (v31). |
 | Street Crews | (v25) Pick only the leader: the seats fill from the pool; start house, product first, four armament tiers; change leader, fill seats, arm, move people. Corner crews as cards (hustler photo, level stars, members, shares), lieutenants and commanders, drivers, scouting crews, raid crews, transport crews. |
 | Recruit Well | (v25) The pre-made supply from our connections (belt gauge + reminder when low), one box per source, and men to order from gangs and cartels (paid per man, delivered on the 1st). |
 | Recruit | The recruit pool as x of y (grows with the empire); new faces on the 1st, people who wait too long move on; Comings and goings log. |
 | Crews | Building crews (division, security, cooking, plantation, front staff, council); ⚡ Fill. (v25) Assign lists the best fit first (★), farms get an overseer and local guards, labs show their purity. |
-| Activities | 102 events, district to world size, that build ⭐ standing, relations and intel. |
-| Family | The family tree from Nonna down: click an adult for a legal role (no trust cost) or the crew (splits the family, Nonna reacts); minors greyed until 18; births, weddings and relatives from Italy; send for family from Italy. |
+| Activities | (v33) 162 nights out in six price levels (folds with a count, closed by default): 🧍 solo, 🎲 random company, 🎟️ chosen guests, 🎉 parties Luis hosts (an open party brings strangers). Rewards grow with the level: Legal or Underworld name (max 40 a month per side), names, cooler streets, cash, standing, trust. The 102 older events keep their PLAN window and still build ⭐ standing, relations and intel. |
+| Dinner | (v33) The first Sunday of the month the dinner opens as a popup: who is at the table, rumours and small talk, the four plates and the family's to-do list (1–2 asks per dinner). The section shows the list and the last dinner's talk. Every Sunday a small Mass card slides in (it never pauses). |
+| Family | (v32: icons 🩸 💍 ✝️ beside the names; new households — Rocco, Gio, Noah, Lina, Antonio) The family tree from Nonna down: click an adult for a legal role (no trust cost) or the crew (splits the family, Nonna reacts); minors greyed until 18; births, weddings and relatives from Italy; send for family from Italy. |
 | Contacts | Named people to meet ($100), build trust, recruit at 75+. |
+| Who We Know | (v32, under Luis & Family) Everyone Luis knows by place → organisation → rank; ??? for people not met yet; filters and search; a chip opens the card. A contact's card has TALK, DINNER, ASK A FAVOUR and TALK THEM IN; every card shows 13 skills, and the inner circle has a 📖 story with HELP. Any name inside a popup opens on top; Close returns to the previous card. |
 
 ## ⚔️ Underworld
 Underworld is the other players on the board. Rankings shows who is strongest in LA and the world, and the Connections Board draws the red threads from gangs to patrons such as La Eme, CJNG and the Bratva. The rival gangs play their own game: every week each makes a move by its character, starting wars, pushing into blocks, making alliances or coming for you. Street War lets you sell guns, broker truces, back a side for turf, or break a coalition that forms when you grow too fast. Gangs, Syndicates and Biker Clubs are the reference cards with history and relation. Diplomacy is where you sit down and sign monthly trade deals.
@@ -103,12 +109,14 @@ Underworld is the other players on the board. Rankings shows who is strongest in
 | Rankings | Power in LA and the world; hitting a gang lowers it and its patron's. |
 | Street War | Wars, alliances, coalitions; sell guns, broker a truce, back a side, buy out a coalition member, the wire archive. |
 | Connections Board | Who answers to whom (gang → patron). |
-| Gangs | Every LA gang: districts, history, relation. |
-| Syndicates | The 14 world syndicates by tier, where they work, what they move. |
-| Biker Clubs | The biker clubs and their story. |
+| Gangs | (v34) Every gang the dossier names: the 20 LA gangs and the sets in the other 20 hub cities. Filters (LA / outside, tier, city, name); answers to, districts, cities, allies, enemies, protection, relation; a fold with the presence matrix across the 21 hub cities. A name opens its file: hierarchy (click a rung: how many and where), branches, people, and buttons (meet, tribute, map, street war, trade). |
+| Syndicates | (v34) The 14 world syndicates by tier with the LA gangs under them, and La Eme's file with the renta (refuse it → a green light on Bone 17 until the arrears are paid; half renta from Respect 20). |
+| Biker Clubs | (v34) The ten clubs: origin, chapters, business, hub cities, your deal; the file opens talks and routes. |
+| Officials | (v34) Every official as rank ladders in 13 agencies (police, sheriff, courts, FBI, DEA, ATF, CIA, federal courts, politics, borders, military, abroad, ears in the city): seats, places, price, effects. Open a rank to approach, blackmail or frame; a seat is always filled again. |
 | Diplomacy | Relations, sit-downs and monthly buy/sell trade deals. |
 | Connections | (v25) The gangs and crews you know through your people as boxes with a relation needle; who supplies you and who buys from you. |
 | The Plug | (v25) The Ledger (running deals as cards: cost, due date, pickup crew, risk, PAY / CANCEL, why a drop failed) and telegrams (offers, known gangs first). Deals from 1–10 kg upward, middlemen, cartel access and contacts, the scale, burned bridges. |
+| Deal Book | (v36) Offers fill the book by themselves (30 at most, biggest first, gone after three months): buy from syndicates, sell to gangs and biker clubs, also in other states. OPEN shows the deal sheet (introducer, new contacts, places, minimum and scale, purity @ price, pricing rule, cash only), a kilo slider, HAGGLE (3 rounds), ACCEPT (a standing monthly order) or DECLINE. Standing orders renew every 1st; two missed months end them. |
 
 ## ★ Reputation
 Reputation shows your two big names, each from −1,000 to +1,000, earned slowly over many years. ⚖️ Legal is how clean you look to banks, councils, judges and newspapers, and it opens bigger projects and better contacts. ☠ Underworld is how the street sees you. Under each bar sit the exact rows that add and cost points, each with an ⓘ on how it is counted. The two pull against each other: fear hurts the legal name, and looking too legal makes the street wonder. Standing by place shows your name in every district, city, state and continent, which lowers bribes, mission risk and project prices there.
@@ -123,6 +131,7 @@ Finances is the money and the law. The Monthly Overview gives income and costs a
 
 | Sub-tab | What it is for |
 |---|---|
+| The Books | (v36) Three accounts kept apart — ⛪ La Cattedrale offshore (dirty), ⚖️ Holdings (clean), 👑 Luis (own): pies and tables of income and costs this month or last, the transfer bar (offshore → Holdings only through laundering), Luis's monthly draw, the ledger month by month. On the 1st the monthly ledger opens as a large popup with the same three tabs. |
 | Monthly Overview | Expected and actual income and costs, 6-month history, where the money went (20 categories). |
 | Dirty Cash | Cash that cannot be shown; buying with it raises heat. |
 | Laundering | Wash dirty cash through fronts up to their monthly revenue; Wash all. |

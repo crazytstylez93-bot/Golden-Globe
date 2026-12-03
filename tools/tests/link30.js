@@ -2,7 +2,7 @@ const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:2560,height:1440}});const p=await ctx.newPage();const errs=[];
 p.on('pageerror',e=>errs.push('PAGEERR '+e.message+' @'+(e.stack||'').split('\n')[1]));
 await p.goto('file:///home/user/Golden-Globe/GOLDEN_GLOBE.html');await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(500);
-await p.evaluate(()=>{pause();storyShow=function(){};$('#modal').classList.remove('on');G.cash+=5e7;G.dirty+=2e7;G.ui.sec26=G.ui.sec26||{};["Tony Russo","Sal Greco","Mike Dunn","Ray Ortiz"].forEach(n=>{if(!G.crew.includes(n))G.crew.push(n);});});
+await p.evaluate(()=>{pause();storyShow=function(){};if(typeof showDinner33!=='undefined')showDinner33=function(){};$('#modal').classList.remove('on');G.cash+=5e7;G.dirty+=2e7;G.ui.sec26=G.ui.sec26||{};["Tony Russo","Sal Greco","Mike Dunn","Ray Ortiz"].forEach(n=>{if(!G.crew.includes(n))G.crew.push(n);});});
 const [mw]=await Promise.all([ctx.waitForEvent('page'),p.evaluate(()=>openMapWindow())]);mw.on('pageerror',e=>errs.push('MAPWIN '+e.message));await mw.waitForFunction(()=>typeof G!=='undefined'&&G&&G.ui,null,{timeout:15000});await mw.waitForTimeout(1200);
 const chk=[];const ok=(n,c)=>chk.push((c?"✔ ":"✘ ")+n);
 const go=(t,s,sec)=>p.evaluate(([t,s,sec])=>{G.ui.sub[t]=s;if(sec)G.ui.sec26[t+"|"+s]=sec;showTab(t);renderPage(t);},[t,s,sec]);
