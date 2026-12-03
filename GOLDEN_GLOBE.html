@@ -17568,9 +17568,9 @@ function capoFrame43c(S,i){const c=cities43c();return frame26(S.n&&capoOk43c(S.n
 cattTree26=function(){const made=G.crew.filter(n=>G.made[n]),post=t=>frame26(v10HC(t),t,HC_FX[t]||"",hcSel26(t,made)),V=G.v43c,cap=V.capo,held=new Set([...Object.values(G.hc||{}),...cap.map(s=>s.n)]),soldiers=made.filter(n=>!held.has(n));
 	const li=(inner,kids)=>`<li>${inner}${kids&&kids.length?`<ul>${kids.join("")}</ul>`:""}</li>`;
 	const divs=DIV26.map(([ic,n,P])=>li(`<div class="dv26"><span>${ic}</span><b>${esc(n)}</b></div>`,P.map(t=>li(post(t)))));
-	const first=cap.slice(0,2).map((S,i)=>capoFrame43c(S,i)),rest=cap.slice(2).map((S,i)=>capoFrame43c(S,i+2));
-	const pair=`<div class="pair26">${post("Underboss")}${first[0]||""}<span class="tier26">TIER 1 ⇄ TIER 2<small>THE CAPOS SIT BETWEEN</small></span>${first[1]||""}${post("Consigliere")}</div>
-		<div class="cpr43c">${rest.join("")}<div class="hn26 add43c" data-cpadd43c="1"><div class="fr26 pl43c">＋</div><b>A new capo</b><span class="sb26">another seat at the table</span></div></div>`;
+	const caps=cap.map((S,i)=>capoFrame43c(S,i));
+	const pair=`<div class="pair26">${post("Underboss")}<span class="tier26">TIER 1 ⇄ TIER 2<small>THE CAPOS SIT BELOW</small></span>${post("Consigliere")}</div>
+		<div class="cpr43c">${caps.join("")}<div class="hn26 add43c" data-cpadd43c="1"><div class="fr26 pl43c">＋</div><b>A new capo</b><span class="sb26">another seat at the table</span></div></div>`;
 	const crowns=cities43c().map(c=>frame26(crown43c(c),"City Crown "+cshort43c(c),c+" · the street arm",lzSel43c("data-cr43c",c,crown43c(c),"crew")));
 	const b17=li(`<div class="dv26"><span>🦴</span><b>Bone 17</b></div>`,[li(`<div class="cg43c">${crowns.join("")}</div>`)]);
 	return `<div class="pa26"><div class="ttl26">LA CATTEDRALE<small>THE HIERARCHY</small></div><div class="tw26"><ul class="tree26">`+li(frame26("Luis Virelli","Gino il Seduto","The Pope — founder","",true),[li(pair,[...divs,b17])])+`</ul></div>

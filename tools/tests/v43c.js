@@ -27,13 +27,13 @@ r=await p.evaluate(()=>{const trap=SPECS.find(s=>s.k==="trap"),lab=SPECS.find(s=
 console.log(JSON.stringify(r));ok(r.added===2&&r.cities.includes("San Diego"),"a trap house in LA and a lab in San Diego — two cities");
 /* 3. the tree: crowns per city, capo seats, ＋ */
 await p.evaluate(()=>manage("crew","Organigram"));await p.waitForTimeout(400);
-r=await p.evaluate(()=>{const v=$("#v-crew");return {crowns:[...v.querySelectorAll(".cg43c .hn26 b")].map(x=>x.innerText),capos:v.querySelectorAll("[data-cp43c]").length,add:!!v.querySelector("[data-cpadd43c]"),pair:v.querySelectorAll(".pair26 .hn26").length,wide:document.documentElement.scrollWidth>window.innerWidth};});
-console.log(JSON.stringify(r));ok(r.crowns.length===2&&/CITY CROWN LA/i.test(r.crowns[0]),"a City Crown per city: "+r.crowns.join(", "));ok(r.capos===2&&r.pair===4&&r.add,"two capo seats between the Underboss and the Consigliere, and a ＋");ok(!r.wide,"no sideways scroll");
+r=await p.evaluate(()=>{const v=$("#v-crew");return {crowns:[...v.querySelectorAll(".cg43c .hn26 b")].map(x=>x.innerText),capos:v.querySelectorAll("[data-cp43c]").length,add:!!v.querySelector("[data-cpadd43c]"),pair:v.querySelectorAll(".pair26 .hn26").length,row:v.querySelectorAll(".cpr43c [data-cp43c]").length,wide:document.documentElement.scrollWidth>window.innerWidth};});
+console.log(JSON.stringify(r));ok(r.crowns.length===2&&/CITY CROWN LA/i.test(r.crowns[0]),"a City Crown per city: "+r.crowns.join(", "));ok(r.capos===2&&r.pair===2&&r.row===2&&r.add,"two capo seats on the row below the Underboss and the Consigliere, and a ＋");ok(!r.wide,"no sideways scroll");
 await p.screenshot({path:'shots/v43c_tree.png'});
 r=await p.evaluate(()=>{$("#v-crew").querySelector("[data-cpadd43c]").click();const n=G.v43c.capo.length;do43c("capo",0,"Tony Russo");do43c("capoCity",0,"San Diego");do43c("crown","San Diego","Mike Dunn");do43c("crown","Los Angeles","Ray Ortiz");
 	const lab=G.own.find(o=>o.dist==="ca_sd"),trap=G.own.find(o=>o.dist==="watts"&&o.k==="trap");const t=titles24("Tony Russo").map(x=>x[1]),cr=titles24("Mike Dunn").map(x=>x[1]);
 	return {n,cap:G.v43c.capo[0],boost:fx38(lab).out||0,laBoost:fx38(trap).out||0,t,cr,la:G.b17r22.crown,rest:$("#v-crew").querySelectorAll(".cpr43c [data-cp43c]").length,busy:ltBusy().includes("Tony Russo")};});
-console.log(JSON.stringify(r));ok(r.n===3&&r.rest===1,"＋ adds a third capo seat on the row below");ok(r.cap.n==="Tony Russo"&&r.cap.c==="San Diego"&&r.busy,"a made man takes the capo seat and looks after San Diego");
+console.log(JSON.stringify(r));ok(r.n===3&&r.rest===3,"＋ adds a third capo seat on the capo row");ok(r.cap.n==="Tony Russo"&&r.cap.c==="San Diego"&&r.busy,"a made man takes the capo seat and looks after San Diego");
 ok(r.boost>=0.05&&!r.laBoost,"the capo's city earns more (+5% in San Diego, nothing in LA)");ok(r.t.some(x=>/Capo of La Cattedrale/.test(x))&&r.cr.some(x=>/City Crown of San Diego/.test(x))&&r.la==="Ray Ortiz","titles: capo and City Crown of San Diego; Ray Ortiz is City Crown LA");
 r=await p.evaluate(()=>{const a=G.v43c.capo.length;do43c("capo",1,"Nick Moretti");return {same:G.v43c.capo[1].n};});ok(r.same!=="Nick Moretti","only made men take a capo seat");
 /* 4. the Wall's empty seats */
