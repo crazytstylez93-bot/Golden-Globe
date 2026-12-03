@@ -202,4 +202,4 @@ The Menu is the housekeeping page. The game saves itself every in-game week, and
 
 ---
 
-**Top bar (on every tab):** dirty and clean cash, empire title, local 🔥 and federal 🦅 heat, the current goal chip, play and ×1–×8 speed, date and time, ⧉ Map window and ⛶ full screen. **Bottom right:** the Log (filters, never pauses).
+**The main screen (v47, on every tab):** top left the La Cattedrale crest (→ Organigram) and the Bone 17 crest (→ Street Crews); next to them the important alerts and ＋ for every other alert; top right the info bar (dirty, clean, legal name, underworld name, people) and the news ticker. **Right edge:** every tab as a round icon on a see-through rail (its name on hover). **Bottom right, see-through:** ◄ ► map history, ▶ ×1–×8, date and time, ⚙️ options (Menu), ⧉ Map window, ⛶ full screen, the Log (filters, never pauses). On the map the panel drops open from an oval at the top left. Hover cards stick after 3 seconds; ✕ closes them. (Before v47: one top bar with the cash, heat, goal chip, speed and date, and the tabs as a row under it.)

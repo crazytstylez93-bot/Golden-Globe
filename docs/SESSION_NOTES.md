@@ -776,3 +776,13 @@ Built from the owner's list (new 1, 2) with the Session 19 answers (no wedding-d
 - **The Dirty Ledger** (Finances › Bribes & Law): who has blood on his hands (jobs, kills, kidnappings, bones, oath, the dirt we hold) and every job (victim, who did it, specialist, where, result, case). Each line is material on the doers and, at half weight, on their blood relatives and friends — used by the existing scare / grill / blackmail moves.
 - **Refusals reworked (owner, same day):** a refusal costs loyalty −12 and opens five ways to deal with him; the small-time job picks one of 52 jobs in the branches we have (pizzerias, Nonna's Cuts, the fronts, HQs, warehouses, farms, the estate, projects); loyalty grows back +2 a month and after six months at 60+ an alert says he wants back into the family business (Dirty Ledger › 🏪 Small-time jobs: WELCOME BACK / NOT YET).
 - Test `tools/tests/v46b.js` (25 checks).
+
+## Session 19, later (3 Dec 2026): v47 — the new main screen
+
+- **Frame:** the La Cattedrale crest (Organigram) and the smaller Bone 17 crest (Street Crews) top left; the important alerts next to them and ＋ for every other alert (with a count); the info bar top right (dirty, clean, legal, underworld, people); the news ticker under it.
+- **Right rail:** every tab as a round icon on a see-through bar that always stays on the right; the name shows on hover.
+- **Bottom right, see-through:** ◄ ► (map history), ▶ ×1 ×2 ×4 ×8, the date, ⚙️ options, ⧉ map window, ⛶ full screen, LOG.
+- **The map** fills the screen; its panel drops open from an oval at the top left (the oval shows where you are). Legend, layer buttons, ☆ and zoom moved clear of the frame — nothing on the map sits under it.
+- **Pages** open inside the frame (below the top bar, left of the rail, above the dock).
+- **Hover cards** stick after 3 seconds so the mouse can go into them; ✕ (or Esc, or a click elsewhere) closes them. Popups still layer (Close returns to the one below).
+- The second map window keeps its own layout. Test `tools/tests/v47.js` (26 checks).

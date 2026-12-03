@@ -1702,6 +1702,80 @@ table.ch46 td{color:#2a1d14!important;opacity:1!important}table.ch46 td:last-chi
 .pk46b input{grid-row:1/4}.pk46b span{color:#4a3626;font-size:11.5px}.pk46b em{font-style:normal;font-size:11px}.pk46b .fk46b{color:#7a1f26;font-weight:700}
 .pk46b.on{border-color:#5d6b3a;background:#eef0dc;box-shadow:0 0 0 2px #b08d3c inset}.pk46b.sp.on{border-color:#5a1a1f;background:#f4e1dc}
 .dl46b{border-color:#5d6b3a;background:#eef0dc}
+/* v47: the new main screen */
+body.v47 #app{display:block;height:100vh}
+body.v47 #main{position:fixed;inset:0;z-index:1}
+body.v47 #top{position:fixed;left:0;top:0;right:0;height:104px;z-index:40;display:block;padding:0;border:0;box-shadow:none;pointer-events:none;
+	background:linear-gradient(180deg,rgba(18,10,7,.92) 0%,rgba(18,10,7,.72) 62%,rgba(18,10,7,0) 100%)}
+body.v47 #top>*{pointer-events:auto}
+body.v47 #top>.brand,body.v47 #top>.stat,body.v47 #top>.tbtns{display:none}
+#crest47{position:absolute;left:12px;top:6px;display:flex;align-items:flex-start;gap:4px}
+#crest47 button{border:0;background:none;padding:0;cursor:pointer;border-radius:50%;filter:drop-shadow(0 3px 8px #000c);transition:transform .15s}
+#crest47 button:hover{transform:scale(1.05)}
+#crest47 svg{display:block}
+#cc47 svg{width:92px;height:92px}#cb47 svg{width:54px;height:54px}#cb47{margin-top:4px}
+#al47{position:absolute;left:184px;top:12px;display:flex;gap:6px;align-items:center;max-width:calc(100% - 184px - 820px)}
+body.v47 #alerts{position:static;transform:none;max-width:none;flex-wrap:nowrap;display:flex;gap:6px;left:auto;top:auto}
+body.v47 #alerts .al{width:44px;height:44px}
+body.v47 #alerts .al.off47{display:none}
+#plus47{position:relative;width:44px;height:44px;border-radius:2px;border:1px solid #8a6d2c;background:linear-gradient(160deg,#3f4a26,#1d220f);color:#efe4c6;font-size:24px;line-height:1;cursor:pointer}
+#plus47:hover{border-color:#e8cf86}
+#plus47 i{position:absolute;right:-6px;top:-7px;font-style:normal;font-size:11px;background:#7a1d22;color:#f3e6c8;border:1px solid #c9a24a;border-radius:9px;padding:0 5px;font-family:var(--type)}
+#info47{position:absolute;right:14px;top:8px;display:flex;align-items:stretch;gap:0;padding:4px 6px;border:1px solid #8a6d2c;border-radius:6px;
+	background:linear-gradient(180deg,rgba(40,26,16,.82),rgba(20,12,8,.82));box-shadow:0 4px 14px #0009, inset 0 0 0 1px rgba(201,162,74,.18)}
+#info47 .stat{border-left:1px solid #5a3f28;padding:2px 14px}#info47 .stat:first-child{border-left:0}
+#info47 .stat span{color:#c9b48a}#info47 .stat b{font-size:17px}
+#info47 .ppl47 b{color:#e8cf86}
+#tkw47{position:absolute;left:184px;right:14px;top:66px;height:28px;display:flex;justify-content:flex-end}
+body.v47 #tkw47 #tk26{flex:0 1 1100px;max-width:1100px;margin:0}
+/* the right rail */
+body.v47 #tabs{position:fixed;right:8px;top:112px;bottom:84px;width:84px;z-index:39;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;overflow:visible;padding:10px 0;
+	background:rgba(22,13,9,.42);border:1px solid rgba(201,162,74,.45);border-radius:42px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);box-shadow:0 6px 22px #0007}
+body.v47 #tabs button{position:relative;width:64px;height:64px;flex:0 0 64px;padding:0;border:2px solid rgba(201,162,74,.75);border-radius:50%;background:radial-gradient(circle at 50% 38%,rgba(70,40,26,.78),rgba(26,14,10,.78));
+	display:flex;align-items:center;justify-content:center;color:var(--ink)}
+body.v47 #tabs button i{font-style:normal;font-size:28px;line-height:1}
+body.v47 #tabs button span{position:absolute;right:76px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:14px;letter-spacing:.5px;color:#f3e6c8;background:#3d0f12;border:1px solid #c9a24a;border-radius:4px;padding:4px 10px;opacity:0;pointer-events:none;transition:opacity .12s}
+body.v47 #tabs button:hover span{opacity:1}
+body.v47 #tabs button:hover{border-color:#e8cf86}
+body.v47 #tabs button.on{background:radial-gradient(circle at 50% 38%,#8a2a2c,#4a1216);border-color:#e8cf86;box-shadow:0 0 0 3px rgba(232,207,134,.25)}
+body.v47 #tabs button.locked{opacity:.45}
+body.v47 #tabs::-webkit-scrollbar{display:none}
+/* bottom right */
+#dock47{position:fixed;right:8px;bottom:8px;height:60px;z-index:39;display:flex;align-items:center;gap:8px;padding:0 12px;border:1px solid rgba(201,162,74,.45);border-radius:30px;
+	background:rgba(22,13,9,.42);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);box-shadow:0 6px 22px #0007}
+#dock47 #timectl{margin:0;background:rgba(18,11,8,.6)}
+#dock47 #date{min-width:150px}
+#dock47 .tbtn{height:36px;min-width:36px;padding:0 10px;font-size:16px;background:rgba(36,25,15,.75)}
+#dock47 #logbtn{position:static;box-shadow:none;height:36px;padding:0 12px;background:rgba(36,25,15,.75)}
+body.v47 #logpanel{position:fixed;right:8px;bottom:76px;z-index:41}
+body.v47 #toast{bottom:84px;z-index:45}
+/* pages sit inside the frame */
+body.v47 .view.page{inset:auto;left:14px;top:108px;right:104px;bottom:76px;padding-bottom:40px}
+body.v47 #v-map.on{display:block}
+body.v47 #mapcol{position:absolute;inset:0}
+/* the map panel: an oval at the top left that drops open */
+#oval47{display:none}
+body.v47.map47 #oval47{display:block;position:fixed;left:14px;top:112px;z-index:38}
+#ov47{display:flex;align-items:center;gap:10px;min-width:300px;max-width:480px;height:44px;padding:0 22px;border-radius:22px;border:2px solid #c9a24a;cursor:pointer;
+	background:linear-gradient(180deg,rgba(74,22,26,.92),rgba(40,12,14,.92));color:#f3e6c8;font-family:var(--display);font-size:17px;letter-spacing:1px;box-shadow:0 6px 18px #000a}
+#ov47 span{flex:1;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ov47 i{font-style:normal;transition:transform .15s}#ov47.on i{transform:rotate(180deg)}
+body.v47 #dpanel{position:fixed;left:14px;top:164px;width:480px;max-height:calc(100vh - 480px);z-index:37;display:none;border:1px solid #8a6d2c;border-radius:10px;overflow:auto;box-shadow:0 10px 28px #000b}
+body.v47.dp47 #dpanel{display:flex}
+body.v47 #dpanel .dh{display:none}
+body.v47 #mstar23{top:112px;right:118px}
+body.v47 #layers{top:112px;left:512px}
+body.v47 #legend{right:104px;bottom:80px;max-height:calc(100% - 330px)}
+body.v47 #zoomctl{top:166px;right:110px}
+body.v47 #ink24{right:104px;bottom:80px}
+body.v47 #lg28.city{top:auto;bottom:44px}
+/* the royal organigram keeps its tree inside the narrower page */
+body.v47 .rg45b{grid-template-columns:minmax(0,1fr) 360px;gap:18px}
+/* hover cards that stick (golden rule 10) */
+.stk47{pointer-events:auto!important;box-shadow:0 0 0 2px #c9a24a,0 8px 22px #000c!important}
+#tip.stk47{padding-right:28px}
+.x47{position:absolute;right:4px;top:4px;width:22px;height:22px;border-radius:50%;border:1px solid #c9a24a;background:#3d0f12;color:#f3e6c8;font-size:12px;line-height:18px;cursor:pointer;z-index:2;padding:0}
+@media (prefers-reduced-motion:reduce){#crest47 button,#ov47 i,body.v47 #tabs button span{transition:none}}
 </style>
 </head>
 <body>
@@ -19273,6 +19347,105 @@ extPage26("fin","Dirty Ledger",dlPage46b,dlBind46b);
 Object.assign(ICON26,{"Dirty Ledger":"📒"});
 TUTOR["fin|Dirty Ledger"]="Every dirty job is written down by itself: kills, kidnappings, interrogations, beatings, Council death sentences and killings between our own. Each line is dirt we hold (🗂️, in the profile's material box) on the men who did it — and, at half weight, on their blood relatives and close friends (Hearts 50+). Use it when one of them turns rat or a witness must be scared. Our people earn loyalty for dirty work (+3, +2 more if it works); a first kill makes his bones (+15); a man may refuse the blood oath or his first kill — loyalty −12, and you choose one of five ways: 🏪 a small-time job in one of our branches (52 jobs across every branch, only the branches we have; with several places he goes where the fewest such men work; $1,500 a month, loyalty +2 a month — after six months at loyalty 60+ he asks to come back), 🕰️ give him time, 🗝️ keep him close (+3), ⚖️ the Council (disrespect) or 🚪 let him go (15% he talks). [PROPOSED]";
 TUTOR["crew|Specialists"]=(TUTOR["crew|Specialists"]||"")+" In the Blood popup our own people stand on the left and the specialists on the right.";
+</script>
+<script>
+/* ================= GOLDEN GLOBE — v47: THE NEW MAIN SCREEN =================
+   Owner (Session 19, sketches main_screen / map_panel_to_left / popup_rules, 2026-12-03): a Crusader Kings layout in mob style.
+   Top left the La Cattedrale crest with the smaller Bone 17 crest (both clickable); along the top the important alerts (they stay until handled)
+   and a ＋ for every other alert; top right the game-info bar (dirty, clean, legal name, underworld name, people). Right edge: every tab as an icon
+   on a see-through rail that always stays on the right; a tab opens its page inside this frame. On the map the district panel moves to the left
+   as an oval at the top that drops open. Bottom right, see-through: the date, ◄◄ ×1 ×2 ×4 ×8, options and full screen (+ the Log).
+   Golden rule 10: a hover card that stays open for 3 seconds sticks, so the mouse can move into it; ✕ closes it.
+   The second map window (#map) keeps its own layout. No new game state: the panel's fold lives in G.ui.dp47. */
+const V47={stick:3000,maxImp:12};
+const SVG47={catt:`<svg viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="g47a" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#7a1d22"/><stop offset="1" stop-color="#3d0f12"/></radialGradient></defs>
+	<circle cx="32" cy="32" r="30" fill="url(#g47a)" stroke="#c9a24a" stroke-width="2.4"/><circle cx="32" cy="32" r="25.5" fill="none" stroke="#c9a24a" stroke-width=".8" stroke-dasharray="1.6 2"/>
+	<path d="M32 9v7M29 12h6" stroke="#e8cf86" stroke-width="2" stroke-linecap="round"/><path d="M24 26l8-9 8 9z" fill="#e8cf86"/><rect x="24" y="26" width="16" height="22" fill="#e8cf86"/>
+	<path d="M15 48V33l7-5 2 3v17zM49 48V33l-7-5-2 3v17z" fill="#c9a24a"/><path d="M29 48v-8a3 3 0 0 1 6 0v8z" fill="#3d0f12"/><circle cx="32" cy="31.5" r="3" fill="#3d0f12"/><path d="M12 49h40" stroke="#c9a24a" stroke-width="2"/></svg>`,
+	b17:`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#3f4a26" stroke="#c9a24a" stroke-width="2.6"/>
+	<g stroke="#efe4c6" stroke-width="5" stroke-linecap="round"><path d="M17 17l30 30M47 17L17 47"/></g><g fill="#efe4c6"><circle cx="14.5" cy="18" r="4"/><circle cx="18" cy="14.5" r="4"/><circle cx="49.5" cy="18" r="4"/><circle cx="46" cy="14.5" r="4"/><circle cx="14.5" cy="46" r="4"/><circle cx="18" cy="49.5" r="4"/><circle cx="49.5" cy="46" r="4"/><circle cx="46" cy="49.5" r="4"/></g>
+	<circle cx="32" cy="32" r="11" fill="#3f4a26" stroke="#c9a24a" stroke-width="1.6"/><text x="32" y="36.6" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="13" fill="#e8cf86">17</text></svg>`};
+const MAP47=()=>!(typeof MAPWIN!=="undefined"&&MAPWIN);
+function people47(){let n=G.crew.length;try{(G.sc24&&G.sc24.crews||[]).forEach(c=>{n+=1+(c.dealers||[]).length+(c.lookout?1:0);});}catch(e){}return n;}
+function ppl47Tip(){let sc=0;try{sc=people47()-G.crew.length;}catch(e){}return `${G.crew.length} in La Cattedrale's crew · ${sc} on Bone 17's corners`;}
+/* the frame */
+function build47(){if(!MAP47()||$("#rail47m"))return;const top=$("#top"),tabs=$("#tabs"),main=$("#main");if(!top||!tabs||!main)return;document.body.classList.add("v47");
+	/* top left: the crests, and below them the map panel's oval */
+	top.insertAdjacentHTML("afterbegin",`<div id="crest47"><button id="cc47" data-tip47="La Cattedrale — the Organigram">${SVG47.catt}</button><button id="cb47" data-tip47="Bone 17 — the street crews">${SVG47.b17}</button></div>
+		<div id="al47"></div><div id="info47"></div><div id="tkw47"></div>`);
+	const al=$("#alerts");if(al)$("#al47").appendChild(al);$("#al47").insertAdjacentHTML("beforeend",`<button id="plus47" data-tip47="All other alerts">＋<i id="plusN47"></i></button>`);
+	const info=$("#info47");["#top .stat.dirty","#top .stat.clean"].forEach(s=>{const e=$(s);if(e)info.appendChild(e);});$$("#top .stat.rep28").forEach(e=>info.appendChild(e));
+	info.insertAdjacentHTML("beforeend",`<div class="stat ppl47" data-tip47="People"><span>People</span><b id="sPpl47">0</b></div>`);
+	const tk=$("#tk26");if(tk)$("#tkw47").appendChild(tk);
+	/* bottom right: date, speed, options, full screen, the Log */
+	main.insertAdjacentHTML("beforeend",`<div id="dock47"></div><div id="oval47"><button id="ov47"><span id="ovT47">🌍 The World</span><i>▾</i></button></div>`);
+	const dk=$("#dock47"),tb=$("#top .tbtns");
+	if(tb){const b=$("#nav23b"),f=$("#nav23f");if(b)dk.appendChild(b);if(f)dk.appendChild(f);}
+	["#timectl","#date"].forEach(s=>{const e=$(s);if(e)dk.appendChild(e);});
+	dk.insertAdjacentHTML("beforeend",`<button class="tbtn" id="opt47" data-tip47="Options — save, load, settings">⚙️</button>`);
+	if(tb){const w=$("#bMapWin"),fs=$("#bFull");if(w){w.textContent="⧉";w.dataset.tip47="Open the map in its own window (second screen)";dk.appendChild(w);}if(fs){fs.dataset.tip47="Full screen";dk.appendChild(fs);}}
+	const lb=$("#logbtn");if(lb)dk.appendChild(lb);
+	/* the right rail */
+	tabs.insertAdjacentHTML("beforebegin",`<div id="rail47m"></div>`);deco47();
+	$("#cc47").onclick=()=>manage("crew","Organigram");$("#cb47").onclick=()=>manage("crew","Street Crews");
+	$("#plus47").onclick=()=>{const ids=G.alerts.filter(a=>!a.imp).map(a=>a.id);if(ids.length)v9AlertList(ids);else toast("No other alerts.");};
+	$("#opt47").onclick=()=>showTab("menu");
+	$("#ov47").onclick=()=>{G.ui.dp47=G.ui.dp47===0?1:0;fold47();};
+	$("#mapbox")&&$("#mapbox").addEventListener("click",()=>{CLK47=Date.now();},true);
+	new MutationObserver(()=>deco47()).observe(tabs,{childList:true});
+	fold47();ppl47();oval47();renderAlerts();setTimeout(()=>window.dispatchEvent(new Event("resize")),0);}
+let CLK47=0;
+function deco47(){$$("#tabs button").forEach(b=>{if(b.dataset.d47)return;const t=TABS.find(x=>x[0]===b.dataset.tab),l=t?t[1]:b.textContent,i=l.indexOf(" ");b.dataset.d47=1;
+	b.innerHTML=`<i>${esc(i>0?l.slice(0,i):l)}</i><span>${esc(i>0?l.slice(i+1):l)}</span>`;b.setAttribute("aria-label",i>0?l.slice(i+1):l);});}
+function fold47(){document.body.classList.toggle("dp47",G.ui.dp47!==0);const o=$("#ov47");if(o)o.classList.toggle("on",G.ui.dp47!==0);}
+function oval47(){const h=$("#dpanel .dh h2")||$("#dpanel h2")||$("#dpanel h3"),t=$("#ovT47");if(h&&t)t.textContent=h.textContent.trim().slice(0,40);}
+function ppl47(){const e=$("#sPpl47");if(e){e.textContent=num(people47());e.parentNode.dataset.tip47=ppl47Tip();}}
+{const _rt47=renderTop;renderTop=function(){const r=_rt47.apply(this,arguments);try{if(document.body.classList.contains("v47"))ppl47();}catch(e){}return r;};}
+{const _rp47=renderPanel;renderPanel=function(){const r=_rp47.apply(this,arguments);try{if(document.body.classList.contains("v47")){oval47();if(Date.now()-CLK47<600&&G.ui.dp47===0){G.ui.dp47=1;fold47();}}}catch(e){}return r;};}
+{const _st47=showTab;showTab=function(id){const r=_st47.apply(this,arguments);try{document.body.classList.toggle("map47",id==="map");}catch(e){}return r;};}
+/* the alerts: the important ones along the top, the rest behind ＋ */
+{const _ra47=renderAlerts;renderAlerts=function(){const r=_ra47.apply(this,arguments);try{if(!document.body.classList.contains("v47"))return r;
+	let k=0;$$("#alerts .al").forEach(n=>{const imp=n.classList.contains("imp");n.classList.toggle("off47",!imp||++k>V47.maxImp);});
+	const o=G.alerts.filter(a=>!a.imp).length+Math.max(0,k-V47.maxImp),pn=$("#plusN47");if(pn){pn.textContent=o?(o>99?"99+":o):"";pn.style.display=o?"":"none";}}catch(e){console.warn("v47",e);}return r;};}
+/* golden rule 10: hover cards stick after 3 seconds; ✕ closes them */
+const TIP47={t:0,html:"",stick:0,pos:null,busy:0};
+function tipX47(){const t=$("#tip");TIP47.stick=0;TIP47.html="";if(t){t.classList.remove("stk47");TIP47.busy=1;t.style.display="none";TIP47.busy=0;}}
+function tipStick47(){const t=$("#tip");if(!t||t.style.display==="none"||!t.innerHTML)return;TIP47.busy=1;t.insertAdjacentHTML("afterbegin",`<button class="x47" title="Close">✕</button>`);t.classList.add("stk47");
+	TIP47.html=t.innerHTML;TIP47.pos=[t.style.left,t.style.top];TIP47.stick=1;t.querySelector(".x47").onclick=e=>{e.stopPropagation();tipX47();};TIP47.busy=0;}
+function tipWatch47(){const t=$("#tip");if(!t)return;new MutationObserver(()=>{if(TIP47.busy)return;const s=t.style;
+	if(TIP47.stick){if(t.innerHTML===TIP47.html){if(s.display==="none"||s.left!==TIP47.pos[0]||s.top!==TIP47.pos[1]){TIP47.busy=1;s.display="block";s.left=TIP47.pos[0];s.top=TIP47.pos[1];TIP47.busy=0;}return;}
+		TIP47.busy=1;t.innerHTML=TIP47.html;s.display="block";s.left=TIP47.pos[0];s.top=TIP47.pos[1];t.querySelector(".x47").onclick=e=>{e.stopPropagation();tipX47();};TIP47.busy=0;return;}
+	if(s.display==="none"||!t.innerHTML){clearTimeout(TIP47.t);TIP47.t=0;TIP47.html="";return;}
+	if(t.innerHTML!==TIP47.html){TIP47.html=t.innerHTML;clearTimeout(TIP47.t);TIP47.t=setTimeout(tipStick47,V47.stick);}}).observe(t,{attributes:true,attributeFilter:["style"],childList:true,subtree:true,characterData:true});
+	document.addEventListener("keydown",e=>{if(e.key==="Escape"&&TIP47.stick)tipX47();});document.addEventListener("mousedown",e=>{if(TIP47.stick&&!t.contains(e.target))tipX47();},true);}
+/* the other hover cards (map, organigram, hubs): pinned after 3 s, their hide waits for ✕ */
+const PIN47={};
+function pin47(id){const c=$("#"+id);if(!c||c.querySelector(".x47"))return;if(id==="hc45b"?!c.classList.contains("on"):c.style.opacity==="0")return;
+	PIN47[id]=1;c.classList.add("stk47");c.style.pointerEvents="auto";c.insertAdjacentHTML("afterbegin",`<button class="x47" title="Close">✕</button>`);
+	c.querySelector(".x47").onclick=e=>{e.stopPropagation();PIN47[id]=0;c.classList.remove("stk47");const x=c.querySelector(".x47");if(x)x.remove();if(id==="hc45b")c.classList.remove("on");else{c.style.opacity=0;c.style.pointerEvents="none";}};}
+/* names are script-level functions, so wrap them where they live */
+{let T28=0,T23=0,T45=0;
+	if(typeof hcShow28==="function"&&typeof hcHide28==="function"){const S=hcShow28,H=hcHide28;hcShow28=function(){PIN47.hc28=0;const r=S.apply(this,arguments);clearTimeout(T28);T28=setTimeout(()=>pin47("hc28"),V47.stick);return r;};hcHide28=function(){if(PIN47.hc28)return;clearTimeout(T28);return H.apply(this,arguments);};}
+	if(typeof hcShow23==="function"&&typeof hcHide23==="function"){const S=hcShow23,H=hcHide23;hcShow23=function(){PIN47.hc23=0;const r=S.apply(this,arguments);clearTimeout(T23);T23=setTimeout(()=>pin47("hc23"),V47.stick);return r;};hcHide23=function(){if(PIN47.hc23)return;clearTimeout(T23);return H.apply(this,arguments);};}
+	if(typeof show45b==="function"&&typeof hide45b==="function"){const S=show45b,H=hide45b;show45b=function(){PIN47.hc45b=0;const r=S.apply(this,arguments);clearTimeout(T45);T45=setTimeout(()=>pin47("hc45b"),V47.stick);return r;};hide45b=function(){if(PIN47.hc45b)return;clearTimeout(T45);return H.apply(this,arguments);};}}
+/* small labels for the frame's own buttons */
+function tips47(){document.addEventListener("mouseover",e=>{const b=e.target.closest&&e.target.closest("[data-tip47],#tabs button");if(!b||b.dataset.on47)return;b.dataset.on47=1;
+	setTimeout(()=>{const t=$("#tip");if(!t||TIP47.stick||!b.matches(":hover"))return;const txt=b.dataset.tip47||b.getAttribute("aria-label")||"";if(!txt)return;t.innerHTML=esc(txt);t.style.display="block";
+		const R=b.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight,rail=!!b.closest("#tabs");let x=rail?R.left-w-10:R.left+R.width/2-w/2,y=rail?R.top+R.height/2-h/2:(R.top>innerHeight/2?R.top-h-8:R.bottom+8);
+		x=Math.max(6,Math.min(innerWidth-w-6,x));y=Math.max(6,Math.min(innerHeight-h-6,y));t.style.left=x+"px";t.style.top=y+"px";},20);
+	const txt0=esc(b.dataset.tip47||b.getAttribute("aria-label")||"");let cur=b;
+	const under=()=>{const h=[...document.querySelectorAll(":hover")].pop(),nb=h&&h.closest&&h.closest("[data-tip47],#tabs button");return nb&&(nb===cur||nb.dataset.tab&&nb.dataset.tab===cur.dataset.tab||nb.id&&nb.id===cur.id)?nb:null;};
+	const out=()=>setTimeout(()=>{const nb=under();cur.removeEventListener("mouseleave",out);if(nb){cur=nb;nb.dataset.on47=1;nb.addEventListener("mouseleave",out);return;}delete cur.dataset.on47;const t=$("#tip");if(t&&!TIP47.stick&&t.innerHTML===txt0)t.style.display="none";},40);
+	b.addEventListener("mouseleave",out);});}
+/* the clock moved: words that still say "top right" */
+{const _to47=toast;toast=function(t){if(typeof t==="string"&&document.body.classList.contains("v47"))t=t.replace("▶ (top right)","▶ (bottom right)");return _to47.apply(this,[t].concat([].slice.call(arguments,1)));};}
+{const _rg47=renderPage;renderPage=function(id){const r=_rg47.apply(this,arguments);try{if(document.body.classList.contains("v47")){const v=$("#v-"+id);if(v)v.querySelectorAll("p").forEach(p=>{if(/the date runs day by day \(top right\)/.test(p.innerHTML))p.innerHTML=p.innerHTML.replace("(top right)","(bottom right, with ⚙️ options and ⛶ full screen)");});}}catch(e){}return r;};}
+/* start */
+let GO47=0;
+{const go47=()=>{try{if(GO47||typeof G==="undefined"||!G||!G.ui)return;GO47=1;build47();tipWatch47();if(MAP47())tips47();document.body.classList.toggle("map47",!G||!G.ui||G.ui.tab==="map");}catch(e){console.warn("v47",e);}};
+	if(typeof start==="function"){const _s47=start;start=function(){const r=_s47.apply(this,arguments);go47();return r;};}
+	if(typeof G!=="undefined"&&G)setTimeout(go47,0);}
+{const _ad47=typeof adoptState==="function"?adoptState:null;if(_ad47)adoptState=function(s){const r=_ad47.apply(this,arguments);try{fold47();ppl47();renderAlerts();}catch(e){}return r;};}
 </script>
 <script>
 /* the owner's painted LA map (images/maps/los_angeles.webp) and the district outlines measured on it (data/la_districts.json, tools/measure_districts.py) */
