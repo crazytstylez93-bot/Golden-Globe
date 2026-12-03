@@ -35,7 +35,7 @@ await p.evaluate(n=>prof24(n),TG);await p.waitForTimeout(400);
 r=await p.evaluate(()=>({acts:$$("#modal [data-s40], #modal [data-so40], #modal .sas40 button").map(b=>b.textContent.trim()).join("|")}));
 ok(/Blood/.test(r.acts)&&/Rough/.test(r.acts),"the gang profile has ⚔️ Blood and 👊 Rough up");
 await p.evaluate(n=>{$("#modal").classList.remove("on");blood46(n,"kill");},TG);await p.waitForTimeout(300);
-r=await p.evaluate(()=>({tp:$$("#modal .tp46").length,g:$$("#modal .tp46.g").length,who:$$("#bw46 option").length,go:!!$("#bgo46"),dis:$("#bgo46").disabled,tabs:$$("#modal [data-bt46]").length}));
+r=await p.evaluate(()=>({tp:$$("#modal .tp46").length,g:$$("#modal .tp46.g").length,who:$$("#bw46 option, #modal [data-pc46b], #modal [data-ps46b]").length,go:!!$("#bgo46"),dis:$("#bgo46").disabled,tabs:$$("#modal [data-bt46]").length}));
 ok(r.tp===8&&r.tabs===3&&r.g>=1&&r.who>=1&&!r.dis,"Kill: 8 types (green/red/grey), who, the chance, the order button");ok(await fits(),"the Blood popup fits the screen");
 await p.screenshot({path:'shots/v46_blood.png'});
 await p.evaluate(n=>blood46(n,"abduct"),TG);await p.waitForTimeout(200);

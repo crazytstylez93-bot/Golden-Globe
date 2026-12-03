@@ -1688,6 +1688,20 @@ table.ch46 td{color:#2a1d14!important;opacity:1!important}table.ch46 td:last-chi
 .bl46 td,.in46 td,.cl46 td,.sp46 td,.ck46 td{color:#2a1d14;border-color:#cdbb95}.bl46 .small,.in46 .small,.cl46 .small,.sp46 .small,.ck46 .small{color:#4a3626}
 .bl46 .btn.ghost,.in46 .btn.ghost,.sp46 .btn.ghost{color:#5a1a1f;border-color:#8a6a2c;background:#f3ead6}.bl46 .bad,.in46 .bad,.cl46 .bad{color:#7a1f26}.bl46 .ok,.cl46 .ok{color:#3f4a22}
 @media (prefers-reduced-motion: reduce){#cut46{transition:none}.wm46 .dt46.la,.chr46 .fl46,.chr46 .sm46{animation:none!important}.chr46.lit .fl46{opacity:1}}
+/* v46b: the dirty ledger */
+.jb46b{width:min(1600px,96vw)}
+.jbg46b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.jbb46b{border:1.5px solid #b9a27a;border-radius:10px;padding:8px;background:#f7f0e0;display:flex;flex-direction:column;gap:5px}
+.jbb46b h5{margin:0 0 2px;font-size:15px;color:#5a1a1f}
+.jbb46b h5 small{font-weight:400;color:#4a3626;font-size:12px}
+.jbb46b .ckb46{padding:5px 8px}
+.who46b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.who46b h5{margin:4px 0 6px;font:700 12px Georgia,serif;letter-spacing:.08em;color:#5a1a1f}
+.pkl46b{display:flex;flex-direction:column;gap:4px;max-height:300px;overflow:auto;padding-right:2px}
+.pk46b{display:grid;grid-template-columns:18px 1fr;column-gap:6px;align-items:center;padding:5px 7px;border:1.5px solid #b9a27a;border-radius:8px;background:#f7f0e0;cursor:pointer;color:#2a1d14;font-size:12.5px}
+.pk46b input{grid-row:1/4}.pk46b span{color:#4a3626;font-size:11.5px}.pk46b em{font-style:normal;font-size:11px}.pk46b .fk46b{color:#7a1f26;font-weight:700}
+.pk46b.on{border-color:#5d6b3a;background:#eef0dc;box-shadow:0 0 0 2px #b08d3c inset}.pk46b.sp.on{border-color:#5a1a1f;background:#f4e1dc}
+.dl46b{border-color:#5d6b3a;background:#eef0dc}
 </style>
 </head>
 <body>
@@ -19074,6 +19088,191 @@ Object.assign(TUTOR,{"crew|Specialists":"Sixty specialists from all over the wor
 	"missions|Cells":"Prisoners are kept in a trap house (+3 heat a day), a safe house (+2), a warehouse (+2.5), a farm (+1.5) or below deck on a boat (+1); officials +50%, every session hurt +10%. A hidden cell cuts it to 30% and opens the chapel method. At 100 somebody finds him: a kidnap case, heat +15. Ransom pays $20,000 × his rank; letting go may send him to the police (30%); a cleaner in town hides a body. [PROPOSED]",
 	"missions|The Council":"Blood Rule IV: only the Circle judges one of ours. Each of the eleven High Command chairs votes by the charge's weight, the evidence and what he thinks of the accused (Hearts); the Pope votes last and breaks a tie. Guilty: an apology, a one-off fine ($10,000), a monthly fine ($2,000 × 6), a beating, demotion, banishment or death (never for Luis's own blood). Charges also come by themselves (30% a month), and a man who kills one of ours is charged at once. [PROPOSED]",
 	"missions|Sit-downs":"One oval table per gang and per cartel. Pick four of ours for the gang tables and four for the cartel tables (at least two must sit). A sit-down costs $5,000 and can be held once every 30 days: their faces are revealed (one, two with charm 7+), relation +2 + charm ÷ 2, XP +15. 8% of the time it is a trap (5% with a Watchfather). [PROPOSED]"});
+</script>
+<script>
+/* ================= GOLDEN GLOBE — v46b: THE DIRTY LEDGER =================
+   Owner (Session 19, after v46): when we kill, abduct or torture, choose left our own people or right a specialist; our people gain loyalty for dirty work.
+   Every dirty job goes into a ledger (like the Bribe Ledger) and becomes dirt we hold on whoever did it — and on his family and friends — to use when he turns rat
+   or must be scared. The blood oath and the first kill (making your bones) give much loyalty; a man may refuse either: then he gains less, we know to keep him
+   out of the business, and we can make him a shop manager instead. Family Firewall: adults only. */
+"use strict";
+const V46B={jobLoy:3,okLoy:2,bonesLoy:15,refLoy:2,oathRef:2,intLoy:2,roughLoy:1,dirtW:{kill:4,abduct:3,int:3,rough:1,council:3,fight:4},kinW:.5,friend:50,maxTeam:3};
+function v46bFix(g){if(!g)return g;const V=g.v46b=g.v46b||{};["bones","ref","ban"].forEach(k=>{if(!V[k]||typeof V[k]!=="object"||Array.isArray(V[k]))V[k]={};});if(!Array.isArray(V.dl))V.dl=[];if(typeof V.seq!=="number")V.seq=0;return g;}
+const _ns46b=newState; newState=function(){return v46bFix(_ns46b.apply(this,arguments));};
+const _up46b=upgrade; upgrade=function(g){const r=_up46b.apply(this,arguments);v46bFix(r||g);return r;};
+const DK46B={kill:["🗡️","A kill"],abduct:["🚐","A kidnapping"],int:["🕯️","An interrogation"],rough:["👊","A beating"],council:["⚖️","A Council sentence"],fight:["🔪","Blood between our own"]};
+
+/* ---------- 1. the ledger: every dirty job, who did it, and the dirt it leaves ---------- */
+let CASE46B=null;
+const _c17_46b=case17Add; case17Add=function(){const c=_c17_46b.apply(this,arguments);if(CASE46B)CASE46B.push(c&&c.id);return c;};
+function kin46b(n){const out=[];try{if(G.fam22&&G.fam22.p[n])Object.keys(G.fam22.p).forEach(x=>{if(x!==n&&x!=="Luis Virelli"&&adult22(G.fam22.p[x])&&!G.fam22.p[x].dead&&blood44(n,x))out.push([x,"family"]);});}catch(e){}
+	try{G.crew.forEach(x=>{if(x!==n&&x!=="Luis Virelli"&&!out.some(o=>o[0]===x)&&crewStatus(x)!=="dead"&&rel44(n,x).v>=V46B.friend)out.push([x,"friend"]);});}catch(e){}return out.slice(0,12);}
+function dirt46b(e){const w=V46B.dirtW[e.k]||2,d=fmtDate(e.d,1),v=e.vict||"someone";(e.who||[]).forEach(n=>{if(!n||n==="Luis Virelli")return;try{addLev42(n,"crime",w,Math.min(4,w),`${DK46B[e.k][0]} ${e.t} — ${v}, ${d} (the Dirty Ledger)`,"ledger");}catch(x){}
+	kin46b(n).forEach(([x,how])=>{try{addLev42(x,"family",Math.max(1,Math.round(w*V46B.kinW)),1,`His ${how==="family"?"blood":"friend"} ${short22(n)}: ${e.t} — ${v}, ${d}`,"ledger");}catch(y){}});});}
+function ledAdd46b(k,t,vict,who,o){o=o||{};const V=G.v46b,e={id:"d"+(++V.seq),d:Math.floor(G.t),k,t,vict:vict||"",who:(who||[]).filter(Boolean),sp:o.sp||"",dist:o.dist||"",ok:o.ok!==false,cs:(o.cs||[]).filter(Boolean),first:o.first||[]};
+	V.dl.unshift(e);if(V.dl.length>600)V.dl.length=600;if(e.ok||e.k==="kill"||e.k==="abduct")dirt46b(e);return e;}
+function jobs46b(n){return G.v46b.dl.filter(e=>e.who.includes(n));}
+function loyAdd46b(n,v){if(n&&n!=="Luis Virelli"&&G.crew.includes(n)&&v)addTrust32(n,v);}
+
+/* ---------- 2. who does it: left our own people, right a specialist ---------- */
+function first46b(n){return !G.v46b.bones[n];}
+function refP46b(n,k){const l=v10LoyOf(n);if(k==="oath")return clamp(.25-(l-75)/100,.03,.3);const s=sk32(n)||{};return clamp(.3-(l-50)/200-((s.sho||5)-5)*.02,.05,.45);}
+const _who46b=who46; who46=function(k,T,pick_){if(arguments.length>2&&typeof pick_==="string"&&pick_.startsWith("crew:")&&T&&T[3].includes("crew")){const key=k==="kill"?"sho":"str",free=crewFree46(),names=pick_.slice(5).split("|").filter(n=>free.includes(n)).slice(0,V46B.maxTeam);
+		if(names.length)return {id:"crew:"+names.join("|"),l:"Our own — "+names.map(short22).join(" & "),team:names,sk:names.reduce((s,n)=>s+((sk32(n)||{})[key]||5),0)/names.length};}
+	return _who46b.apply(this,arguments);};
+function pickBox46b(n,k,T,w){const key=k==="kill"?"sho":"str",crewOk=T[3].includes("crew"),cur=w&&w.team?w.team:[],sps=T[3].filter(x=>x!=="crew").flatMap(x=>spFree46(x));
+	const left=crewOk?crewFree46().map(c=>[c,(sk32(c)||{})[key]||5]).sort((a,b)=>b[1]-a[1]).slice(0,24).map(([c,v])=>{const on=cur.includes(c),fk=k==="kill"&&first46b(c),rf=G.v46b.ref[c];
+		return `<label class="pk46b ${on?"on":""}"><input type="checkbox" data-pc46b="${esc(c)}" ${on?"checked":""}><b>${esc(short22(c))}</b><span>${k==="kill"?"🔫":"💪"} ${v} · ♥ ${Math.round(v10LoyOf(c))}</span>${fk?`<em class="fk46b" data-tip="${esc("His first kill: he makes his bones (loyalty +"+V46B.bonesLoy+") — or refuses ("+Math.round(refP46b(c,"bones")*100)+"%).")}">🦴 first kill</em>`:k==="kill"?`<em class="ok">🦴 made his bones</em>`:""}${rf?`<em class="bad">🚫 refused ${rf.k==="oath"?"the oath":"his first kill"}</em>`:""}</label>`;}).join("")||`<p class="small">Nobody of ours is free.</p>`:`<p class="small">This method needs a specialist.</p>`;
+	const right=sps.length?sps.map(s=>{const on=w&&w.s&&w.s.id===s.id;return `<label class="pk46b sp ${on?"on":""}"><input type="radio" name="ps46b" data-ps46b="${s.id}" ${on?"checked":""}><b>${SPKBY46[s.k][1]} ${esc(s.n)}</b><span>${stars46(s.st)} · fee ${money(s.fee)}</span></label>`;}).join("")
+		:`<p class="small">No specialist free for this. <a class="lnk" data-gosp46b="1">✈️ Fly one in (Recruiting › Specialists)</a></p>`;
+	return `<div class="who46b"><div><h5>👥 OUR PEOPLE ${ii("Two or three of ours. Dirty work earns loyalty: +"+V46B.jobLoy+" each, +"+V46B.okLoy+" more if it works. A first kill makes his bones (+"+V46B.bonesLoy+") — but a man may refuse. Every job goes into the Dirty Ledger, and the dirt stays on him.")}</h5><div class="pkl46b">${left}</div></div>
+		<div><h5>✈️ HIRE A SPECIALIST</h5><div class="pkl46b">${right}</div></div></div>`;}
+const _bl46b=blood46; blood46=function(n,tab){const r=_bl46b.apply(this,arguments);try{if(MAPWIN||BL46.tab==="torture")return r;const m=$("#modal"),pop=m.querySelector(".pop.bl46"),k=BL46.tab;if(!pop)return r;
+	const T=typ46(k,BL46.t[k]),w=who46(k,T,BL46.w[k]||""),box=pop.querySelector(".bl46g>div:first-child");if(!box||!T)return r;const h4=box.querySelector("h4");if(!h4)return r;const nx=h4.nextElementSibling;
+	const div=document.createElement("div");div.innerHTML=pickBox46b(n,k,T,w);h4.style.display="none";if(nx&&(nx.id==="bw46"||nx.matches("p.bad")))nx.replaceWith(div.firstElementChild);else h4.after(div.firstElementChild);
+	pop.querySelectorAll("[data-pc46b]").forEach(c=>c.onchange=()=>{let t=w&&w.team?w.team.slice():[];const x=c.dataset.pc46b;t=c.checked?t.concat(x).filter((v,i,a)=>a.indexOf(v)===i).slice(-V46B.maxTeam):t.filter(y=>y!==x);BL46.w[k]=t.length?"crew:"+t.join("|"):"";blood46(n);});
+	pop.querySelectorAll("[data-ps46b]").forEach(c=>c.onchange=()=>{BL46.w[k]="sp:"+c.dataset.ps46b;blood46(n);});const gs=pop.querySelector("[data-gosp46b]");if(gs)gs.onclick=()=>{m.classList.remove("on");manage("crew","Specialists");};}catch(e){console.warn(e);}return r;};
+
+/* the order: a first kill may be refused */Object.assign(V46B,{refDrop:12,jobGrow:2,jobPay:1500,backDays:180,backLoy:60,welcome:5,close:3,talk:.15});
+const _ord46b=ACT46.order; ACT46.order=(n,k,tid,wid,pl)=>{if(k==="kill"&&typeof wid==="string"&&(wid.startsWith("crew:")||wid==="crew")){const T=typ46(k,tid),w=T&&who46(k,T,wid);
+		if(w&&w.team){const no=w.team.filter(c=>first46b(c)&&rn46("bones46b",c,Math.floor(G.t))<refP46b(c,"bones"));
+			no.forEach(c=>refuse46b(c,"bones"));
+			if(no.length){const rest=w.team.filter(c=>!no.includes(c));if(!MAPWIN){alert({ic:"🚫",imp:1,cat:"ops",title:no.map(short22).join(" & ")+" would not do it",lines:[`${no.join(" and ")} refused ${no.length>1?"their":"his"} first kill. Loyalty −${V46B.refDrop}. Now we know who to keep out of the business.`,rest.length?`The job goes ahead with ${rest.map(short22).join(" & ")}.`:"Nobody else was picked: the order is called off."]});setTimeout(()=>refPop46b(no[0]),0);}
+				if(!rest.length)return;wid="crew:"+rest.join("|");}}}
+	return _ord46b(n,k,tid,wid,pl);};
+function refuse46b(n,k){G.v46b.ref[n]={k,d:Math.floor(G.t),t:k==="oath"?"refused the blood oath":"refused his first kill"};loyAdd46b(n,-V46B.refDrop);log46("🚫 "+n+" "+G.v46b.ref[n].t+".");}
+
+/* the result: the ledger, the loyalty, the bones */
+const _res46b=res46; res46=function(J){CASE46B=[];let r;try{r=_res46b.apply(this,arguments);}finally{const cs=CASE46B;CASE46B=null;try{const h=G.v46.hist[0],ok=!!(h&&h.n===J.n&&h.ok),T=typ46(J.k,J.t),team=J.team||[],first=[];
+	team.forEach(c=>{loyAdd46b(c,V46B.jobLoy+(ok?V46B.okLoy:0));try{xp40(c,ok?25:10);}catch(e){}
+		if(ok&&J.k==="kill"&&first46b(c)&&G.crew.includes(c)){G.v46b.bones[c]=Math.floor(G.t);delete G.v46b.ref[c];loyAdd46b(c,V46B.bonesLoy);first.push(c);log46("🦴 "+c+" made his bones.");}});
+	ledAdd46b(J.k,T?T[2]:J.t,J.n,team,{sp:J.who.startsWith("sp:")?J.who.slice(3):"",dist:J.dist,ok,cs,first});
+	if(first.length&&!MAPWIN)alert({ic:"🦴",imp:1,cat:"ops",title:first.map(short22).join(" & ")+" made "+(first.length>1?"their":"his")+" bones",lines:[`The first kill. ${first.join(" and ")} ${first.length>1?"are":"is"} one of us now in a way no ceremony can give — loyalty +${V46B.bonesLoy}.`,"It is in the Dirty Ledger, and so is he."]});}catch(e){console.warn(e);}}return r;};
+const _int46b=ACT46.int; ACT46.int=(pid,mid,kinds,wid)=>{const p=G.v46.pr.find(x=>x.id===pid),n=p&&p.n,M=TM46.find(x=>x[0]===mid);CASE46B=[];let res;try{res=_int46b(pid,mid,kinds,wid);}finally{const cs=CASE46B;CASE46B=null;
+	if(res){const who=typeof wid==="string"&&wid.startsWith("c:")?[wid.slice(2)]:[];who.forEach(c=>loyAdd46b(c,V46B.intLoy));ledAdd46b("int",M?M[2]:"An interrogation",n,who,{sp:typeof wid==="string"&&wid.startsWith("sp:")?wid.slice(3):"",dist:p.dist,cs});}}return res;};
+const _rou46b=ACT46.rough; ACT46.rough=n=>{const tm=crewTeam46("abduct").map(x=>x[0]),c0=G.v46.bc[n];CASE46B=[];try{_rou46b(n);}finally{const cs=CASE46B;CASE46B=null;if(G.v46.bc[n]!==c0){tm.forEach(c=>loyAdd46b(c,V46B.roughLoy));ledAdd46b("rough","A beating",n,tm,{dist:tg46(n).dist,cs});}}};
+const _ver46b=ACT46.verdict; ACT46.verdict=(id,v)=>{const ch=G.v46.ch.find(x=>x.id===id),was=ch&&ch.st;_ver46b(id,v);if(ch&&was==="open"&&ch.st==="done"&&v==="kill")ledAdd46b("council","Death by the Council",ch.n,[],{dist:"sla"});};
+const _dd46b=dead46; dead46=function(n,how){const r=_dd46b.apply(this,arguments);try{const m=/^🔪 by (.+)$/.exec(how||"");if(m)ledAdd46b("fight","Killed in a quarrel",n,[m[1]],{dist:"sla"});}catch(e){}return r;};
+
+/* ---------- 3. the blood oath can be refused ---------- */
+if(S40.oath){const go0=S40.oath.go;S40.oath.go=(n,W,K)=>{if(rn46("oath46b",n,Math.floor(G.t))<refP46b(n,"oath")){refuse46b(n,"oath");
+		if(!MAPWIN){alert({ic:"🚫",imp:1,cat:"ops",title:n+" refused the blood oath",lines:[`He thanked you, and said no. Loyalty −${V46B.refDrop}; the ceremony money stays in the safe.`,"Now we know. Decide what to do with him."]});try{prof24(n);}catch(e){}refPop46b(n);}return;}
+	return go0(n,W,K);};}
+
+/* ---------- 4. a man who refused: five ways — one of them a small-time job in one of our branches ---------- */
+const PZ46B=[{id:"pz46b_1",n:"Virelli Family Pizzeria — Florence Ave",dist:"sla",ic:"🍕"},{id:"pz46b_2",n:"Virelli Family Pizzeria — the second shop",dist:"sla",ic:"🍕"}];
+/* branch → [icon, name]; 52 small jobs [icon, job, the line] */
+const BRN46B={piz:["🍕","Virelli Pizzerias"],cuts:["💈","Nonna's Cuts"],saints:["🗿","Saints & Statues"],pace:["⚱️","La Pace Eternal"],silk:["🧵","Silk Vice"],club:["🍸","Club Santo Nero"],hotel:["🛎️","Éclypse Hotels"],
+	atel:["✂️","Atelier di Giacomo e Figli"],merid:["📂","Meridiana Law Offices"],church:["⛪","San Sepolcro Church"],monarch:["🏨","The Monarch Hotel"],linea:["🧊","Linea Bianca Cold Storage"],truffo:["🍄","Truffo Nero Imports"],
+	suite:["📦","SuiteSupply Co."],oliva:["🛢️","Oliva Blu Logistics"],formag:["🧀","Formaggio Credente Co."],notte:["🌙","Notte Bianca Distributors"],fedele:["🍷","Fedele Wines"],anatra:["🦆","Anatra Lago Ponds"],
+	gallina:["🐔","Gallina Interna Poultry"],capra:["🐐","Capra Nera Farms"],porco:["🐖","Porco Vero Feed Yards"],terra:["🐄","Terra Gorda Cattle Range"],estate:["🏘️","The Estate"],proj:["🏗️","Projects"]};
+const JOB46B={piz:[["🍕","Dough at dawn","Kneads the dough at five in the morning, before the ovens are hot."],["🛵","The delivery run","Drives the pizzas round the neighbourhood and brings back the empty boxes."],["🧾","Behind the counter","Takes the orders, minds the till and keeps his eyes down."]],
+	cuts:[["💈","Sweeps the floor","Sweeps the hair, folds the towels, makes the coffee for Nonna's regulars."],["📒","The appointment book","Answers the phone and keeps the book in neat pencil."]],
+	saints:[["🗿","Dusts the saints","Dusts the statues and wraps the plaster saints for the customers."],["📦","Packs the orders","Packs the crates of candles and rosaries for the churches."]],
+	pace:[["🪑","Sets out the chairs","Sets out the chairs for the wakes and walks the families to their cars."],["🌹","The flowers","Collects the wreaths from the florist every morning."]],
+	silk:[["🧵","Rolls the bolts","Rolls the silk and the linen in the back room."],["🛍️","The shop floor","Folds the ties and smiles at the customers."]],
+	club:[["🧥","The coat check","Hangs the coats and remembers every face."],["🍸","Barback","Carries the ice and the crates and keeps the bar stocked."]],
+	hotel:[["🛎️","Night porter","Sits at the desk from midnight to six and hears nothing."],["🚗","Valet","Parks the cars and keeps the keys in order."]],
+	atel:[["✂️","The cutting room","Sweeps the cutting room and carries the bolts for the tailors."],["📮","Errands","Runs the fittings and the alterations across town."]],
+	merid:[["📂","The mail room","Sorts the mail and the files for the lawyers."],["☕","The front desk","Makes the coffee and keeps the waiting room quiet."]],
+	church:[["🕯️","Lights the candles","Lights the candles before Mass and polishes the brass."],["🔔","The sexton's help","Rings the bell, sweeps the steps, counts the hymn books."]],
+	monarch:[["🛏️","Housekeeping","Changes the linen on the top floors."],["🧳","Bell boy","Carries the bags and keeps the elevator clean."]],
+	linea:[["🧊","Cold-room nights","Checks the thermometers on the night shift."],["📋","The clipboard","Counts the pallets in and out."]],
+	truffo:[["🍄","Sorts the crates","Sorts the imported crates by the label."],["🚚","The loading dock","Helps the drivers load and unload."]],
+	suite:[["📦","Picks the orders","Picks the orders from the shelves for the morning vans."],["🏷️","The labels","Prints and sticks the labels."]],
+	oliva:[["🛢️","The oil drums","Stacks the drums and sweeps the yard."],["🧭","Dispatch desk","Writes up the routes for the drivers."]],
+	formag:[["🧀","Turns the wheels","Turns the cheese wheels in the cellar every week."],["🧽","Washes the vats","Washes down the vats after the shift."]],
+	notte:[["🌙","Night inventory","Counts the stock when everyone has gone home."],["🔑","The gate keys","Opens and closes the gates for the trucks."]],
+	fedele:[["🍷","Racks the bottles","Racks the bottles and turns them in the cellar."],["🚛","The wine van","Drives the cases to the restaurants."]],
+	anatra:[["🦆","Feeds the ponds","Feeds the ducks at dawn and cleans the nets."],["🧯","Gate watch","Sits at the gate and writes down every plate."]],
+	gallina:[["🐔","The coops","Collects the eggs and cleans the coops."],["🧺","Packs the trays","Packs the egg trays for the trucks."]],
+	capra:[["🐐","Milks the goats","Milks the goats before the sun is up."],["🧹","The barn","Mucks out the barn and fixes the fences."]],
+	porco:[["🐖","The feed yard","Mixes the feed and fills the troughs."],["🚜","The tractor","Drives the tractor between the yards."]],
+	terra:[["🐄","Rides the fences","Rides the fence line and counts the cattle."],["🔧","The pumps","Keeps the water pumps running."]],
+	estate:[["🛠️","Handyman","Fixes the leaks and paints the stairwells in our houses."],["💵","The rent collector's driver","Drives the rent collector and stays in the car."],["🗝️","The keys","Keeps the keys to every door we own."]],
+	proj:[["🏗️","Site gofer","Fetches the coffee and the paperwork on the building sites."],["🔦","Night watch on site","Watches the cranes at night."]]};
+function jobsCount46b(){return Object.values(JOB46B).reduce((s,a)=>s+a.length,0);}
+/* the places of a branch we have (the family pizzerias always) */
+function sites46b(b){const own=(G.own||[]).filter(o=>v10Ready(o)),one=o=>({id:o.id,n:nm29(o),dist:o.dist,ic:o.ic||BRN46B[b][0]});
+	if(b==="piz")return PZ46B.concat(own.filter(o=>o.spec==="piz").map(one));if(b==="estate")return own.filter(o=>(o.k==="trap"||o.k==="safe")&&o.id!=="own_h24").map(one);
+	if(b==="proj"){const S=G.proj&&G.proj.stakes;return S&&Object.keys(S).length?[{id:"proj46b",n:"The project office",dist:"dtla",ic:"🏗️"}]:[];}return own.filter(o=>o.spec===b).map(one);}
+function siteOf46b(n){const b=G.v46b.ban[n];if(!b)return null;return (b.s?sites46b(b.s):PZ46B).find(o=>o.id===b.o)||PZ46B.find(o=>o.id===b.o)||null;}
+function shopOf46b(n){return siteOf46b(n);}
+function jobOf46b(n){const b=G.v46b.ban[n];return b&&b.s&&JOB46B[b.s]?JOB46B[b.s][b.j||0]:["🏪","Shop manager","Minds the shop."];}
+ACT46.job=(n,b,j)=>{const S=sites46b(b),J=JOB46B[b]&&JOB46B[b][j];if(!S.length||!J||!G.crew.includes(n)||n==="Luis Virelli")return;const cnt=id=>Object.values(G.v46b.ban).filter(x=>x.o===id).length,o=S.slice().sort((a,c)=>cnt(a.id)-cnt(c.id))[0];
+	unseat46(n);G.v46b.ban[n]={o:o.id,s:b,j,d:Math.floor(G.t),ask:0};G.crewState[n]={st:"small-time job",until:1e9};for(const k in G.staff||{})G.staff[k]=G.staff[k].filter(x=>x!==n);
+	log46(`🏪 ${n}: ${J[1]} at ${o.n}.`);toast(`${J[0]} ${short22(n)}: ${J[1]} — ${o.n}. Out of the business.`);};
+ACT46.shop=(n,oid)=>{const o=PZ46B.find(x=>x.id===oid);if(o)ACT46.job(n,"piz",2);};
+ACT46.back=n=>{const b=G.v46b.ban[n];if(!b)return;delete G.v46b.ban[n];if(G.crewState[n]&&["shop manager","small-time job"].includes(G.crewState[n].st))delete G.crewState[n];if(b.ask)loyAdd46b(n,V46B.welcome);log46("↩ "+n+" is back in the business.");toast("↩ Back in the business.");};
+ACT46.notyet=n=>{const b=G.v46b.ban[n];if(!b)return;b.ask=0;b.d=Math.floor(G.t)-V46B.backDays+90;loyAdd46b(n,-2);toast("⏳ Not yet. He will ask again in 90 days.");};
+ACT46.ro=(n,k)=>{if(!G.crew.includes(n)||n==="Luis Virelli")return;const R=G.v46b.ref[n]||(G.v46b.ref[n]={k:"none",d:Math.floor(G.t),t:"was set aside"});
+	if(k==="time"){R.time=Math.floor(G.t);toast("🕰️ He stays where he is. Time will tell.");}
+	else if(k==="close"){R.watch=1;loyAdd46b(n,V46B.close);toast("🗝️ Kept close: the Consigliere keeps an eye on him.");}
+	else if(k==="council"){const id=ACT46.charge(n,"disrespect");if(id&&!MAPWIN)setTimeout(()=>council46(id),0);}
+	else if(k==="go"){v9Leave(n,"left the business");delete G.v46b.ban[n];R.gone=1;if(rn46("talk46b",n)<V46B.talk)case17Add("general",`A man who left the Virelli business talks too much in a bar: ${n}.`,6,"sla",{});log46("🚪 "+n+" left the business.");toast("🚪 He walks away. He knows a few things.");}};
+const RO46B=[["job","🏪","A small-time job","Out of the business, into one of our branches: honest work, $1,500 a month, loyalty grows back +2 a month. After half a year he may ask to come back."],
+	["time","🕰️","Give him time","Nothing changes for now. He stays in the crew and keeps his seat."],["close","🗝️","Keep him close","Loyalty +3; the Consigliere keeps an eye on him."],
+	["council","⚖️","Before the Council","Charge him with disrespect — the Circle decides."],["go","🚪","Let him go","He leaves the family. He knows a few things — 15% he talks."]];
+function refPop46b(n){if(MAPWIN){toast("Open this on the management screen.");return;}const m=$("#modal"),rf=G.v46b.ref[n],b=G.v46b.ban[n];
+	const body=b?`<p class="bl46l">${jobOf46b(n)[0]} ${esc(jobOf46b(n)[1])} at ${esc((siteOf46b(n)||{n:"a shop"}).n)} since ${fmtDate(b.d,1)}. Loyalty ${Math.round(v10LoyOf(n))}.${b.ask?" He asks to come back into the family business.":""}</p>
+		<div class="cks46"><button class="ckb46 g" data-ro46b="back"><i>↩</i><b>Welcome him back</b><small>Back into the business${b.ask?", loyalty +"+V46B.welcome:""}.</small></button>${b.ask?`<button class="ckb46 g" data-ro46b="notyet"><i>⏳</i><b>Not yet</b><small>He asks again in 90 days. Loyalty −2.</small></button>`:""}<button class="ckb46 g" data-ro46b="job"><i>🏪</i><b>Another small job</b><small>Move him to another branch.</small></button></div>`
+		:`<div class="cks46">${RO46B.map(([k,ic,l,t])=>`<button class="ckb46 ${k==="job"&&!branches46b().length?"r":"g"}" data-ro46b="${k}"><i>${ic}</i><b>${esc(l)}</b><small>${esc(t)}</small></button>`).join("")}</div>`;
+	m.innerHTML=`<div class="pop alpop ck46"><div class="head"><span class="ic">🚫</span><div><h3>What to do with ${esc(n)}</h3><p>${rf?"He "+esc(rf.t)+" · "+fmtDate(rf.d,1):"Out of the business, or back in"} · loyalty ${Math.round(v10LoyOf(n))}</p></div></div><div class="lines">${body}</div>
+	<div class="foot"><span class="small">A small-time job brings the loyalty back slowly; after six months at loyalty ${V46B.backLoy}+ he may ask to come back.</span><span class="bt43"><button class="btn" id="alClose">Close</button></span></div></div>`;
+	m.classList.add("on");$("#alClose").onclick=()=>m.classList.remove("on");
+	m.querySelectorAll("[data-ro46b]").forEach(x=>x.onclick=()=>{const k=x.dataset.ro46b;if(k==="job"){jobPop46b(n);return;}if(k==="back"||k==="notyet")do46(k,n);else do46("ro",n,k);m.classList.remove("on");if(G.ui.tab==="fin")renderPage("fin");});}
+refPop46b=stack32(refPop46b,n=>"ro46b:"+n);
+const shopPop46b=n=>refPop46b(n);
+function branches46b(){return Object.keys(JOB46B).filter(b=>sites46b(b).length);}
+function jobPop46b(n){if(MAPWIN){toast("Open this on the management screen.");return;}const m=$("#modal"),B=branches46b();
+	m.innerHTML=`<div class="pop alpop ck46 jb46b"><div class="head"><span class="ic">🏪</span><div><h3>A small-time job for ${esc(n)}</h3><p>${B.length} of our branches have work · ${jobsCount46b()} small jobs across every branch — more open as the holdings grow.</p></div></div>
+	<div class="lines"><div class="jbg46b">${B.map(b=>{const S=sites46b(b);return `<div class="jbb46b"><h5>${BRN46B[b][0]} ${esc(BRN46B[b][1])} <small>${S.length} place${S.length>1?"s":""}</small></h5>${JOB46B[b].map((J,j)=>`<button class="ckb46 g" data-jb46b="${b}|${j}" data-tip="${esc(J[2])}"><i>${J[0]}</i><b>${esc(J[1])}</b><small>${esc(J[2])}</small></button>`).join("")}</div>`;}).join("")}</div></div>
+	<div class="foot"><span class="small">With several places in a branch he goes where the fewest of these men already work. ${money(V46B.jobPay)} a month; loyalty +${V46B.jobGrow} a month.</span><span class="bt43"><button class="btn" id="alClose">Close</button></span></div></div>`;
+	m.classList.add("on");$("#alClose").onclick=()=>m.classList.remove("on");m.querySelectorAll("[data-jb46b]").forEach(x=>x.onclick=()=>{const [b,j]=x.dataset.jb46b.split("|");do46("job",n,b,+j);m.classList.remove("on");if(G.ui.tab==="fin")renderPage("fin");});}
+jobPop46b=stack32(jobPop46b,n=>"jb46b:"+n);
+Object.assign(OUT14,{small46b:"🏪 Small-time jobs"});
+function jobMonthly46b(){Object.keys(G.v46b.ban).forEach(n=>{const b=G.v46b.ban[n];if(!G.crew.includes(n)){delete G.v46b.ban[n];return;}if(cash46(V46B.jobPay)){payAny(V46B.jobPay);book14("small46b",V46B.jobPay);}loyAdd46b(n,V46B.jobGrow);
+	if(!b.ask&&Math.floor(G.t)-b.d>=V46B.backDays&&v10LoyOf(n)>=V46B.backLoy){b.ask=Math.floor(G.t);log46("🙏 "+n+" asks to come back.");if(!MAPWIN)alert({ic:"🙏",imp:1,cat:"ops",title:`${n} wants back into the family business`,lines:[`Six months of ${jobOf46b(n)[1].toLowerCase()} at ${(siteOf46b(n)||{n:"the shop"}).n}. He asks for another chance.`,"Decide in Finances › Bribes & Law › Dirty Ledger or on his profile (🏪)."]});}});}
+{const _dt46b=dayTick;dayTick=function(day){const r=_dt46b.apply(this,arguments);try{if(!MAPWIN&&G&&G.v46b&&dateOf(day).d===1)jobMonthly46b();}catch(e){console.warn("v46b",e);}return r;};}
+Object.assign(S40,{shop46b:{ic:"🏪",l:"Out of the business",st:n=>{const b=G.v46b.ban[n];if(b)return ["g",(b.ask?"🙏 He asks to come back. ":"")+jobOf46b(n)[1]+" at "+((siteOf46b(n)||{}).n||"a shop")+"."];if(!ours46(n))return ["x","Only one of ours.",""];
+		return ["g",G.v46b.ref[n]?"He "+G.v46b.ref[n].t+": five ways to deal with him.":"A small-time job, time, the Council — or let him go."];},
+	go:n=>{keep40(n);refPop46b(n);}}});
+{const _s46b=set40;set40=function(n,W,K){let L=_s46b.apply(this,arguments).slice();if(K==="ours"&&n!=="Luis Virelli"&&(G.v46b.ref[n]||G.v46b.ban[n])&&!L.includes("shop46b"))L.push("shop46b");return L;};}
+{const _t46b=titles24;titles24=function(n){const out=_t46b.apply(this,arguments);try{const o=G.v46b&&G.v46b.ban[n]&&siteOf46b(n);if(o)out.push([jobOf46b(n)[0],jobOf46b(n)[1]+" — "+o.n,0]);if(G.v46b&&G.v46b.bones[n])out.push(["🦴","Made his bones",0]);}catch(e){}return out;};}
+
+const _pf46b=pf40; pf40=function(n){const r=_pf46b.apply(this,arguments);try{const bg=$("#modal .bg40"),J=G.v46b?jobs46b(n):[],rf=G.v46b&&G.v46b.ref[n],bn=G.v46b&&G.v46b.bones[n];if(bg&&(J.length||rf||bn)){
+	bg.insertAdjacentHTML("afterbegin",`<div class="pf46 dl46b">${bn!=null?`<span>🦴 Made his bones ${fmtDate(bn,1)}</span>`:""}${rf?`<span class="bad">🚫 ${esc(rf.t)} (${fmtDate(rf.d,1)})</span>`:""}${J.length?`<span>📒 ${J.length} dirty job${J.length>1?"s":""} in the ledger — ${J.slice(0,3).map(e=>DK46B[e.k][0]+" "+esc(e.vict||e.t)).join(" · ")}</span><a class="lnk" data-dl46b="${esc(n)}">open the Dirty Ledger</a>`:""}</div>`);
+	const a=bg.querySelector("[data-dl46b]");if(a)a.onclick=()=>{G.ui.f46b=Object.assign({},G.ui.f46b||{},{n:a.dataset.dl46b});$("#modal").classList.remove("on");manage("fin","Dirty Ledger");};}}catch(e){console.warn(e);}return r;};
+
+/* ---------- 5. Finances › Bribes & Law › Dirty Ledger ---------- */
+function dlPage46b(){const V=G.v46b,F=G.ui.f46b||{},yr=Math.floor(G.t)-365,L=V.dl,fit=e=>(!F.k||e.k===F.k)&&(!F.n||e.who.includes(F.n)||e.vict===F.n);
+	let h=head10("fin","Finances","The Dirty Ledger: every kill, kidnapping, interrogation, beating and Council sentence — who did it, to whom, and what case it left. Every line is dirt we hold on the men who did it, and on their family and friends.");
+	const ppl={};L.forEach(e=>e.who.forEach(n=>{const p=ppl[n]=ppl[n]||{n,j:0,k:0,ab:0,last:0};p.j++;if(e.k==="kill"&&e.ok)p.k++;if(e.k==="abduct"&&e.ok)p.ab++;p.last=Math.max(p.last,e.d);}));
+	Object.keys(V.bones).forEach(n=>{ppl[n]=ppl[n]||{n,j:0,k:0,ab:0,last:V.bones[n]};});Object.keys(V.ref).forEach(n=>{ppl[n]=ppl[n]||{n,j:0,k:0,ab:0,last:V.ref[n].d};});
+	h+=sum10([card10("📒","Dirty jobs",num(L.length)),card10("🗡️","Kills",L.filter(e=>e.k==="kill"&&e.ok).length,"bad"),card10("🚐","Kidnappings",L.filter(e=>e.k==="abduct"&&e.ok).length),card10("📅","This year",L.filter(e=>e.d>=yr).length),
+		card10("🦴","Made their bones",Object.keys(V.bones).length,"ok"),card10("🚫","Refused a rite",Object.keys(V.ref).length,Object.keys(V.ref).length?"bad":""),card10("📁","Left a case",L.filter(e=>e.cs.length).length,L.some(e=>e.cs.length)?"bad":"")]);
+	const names=Object.keys(ppl).sort();
+	h+=`<div class="v9filt">${[["","All"]].concat(Object.keys(DK46B).map(k=>[k,DK46B[k][0]+" "+DK46B[k][1]])).map(([k,l])=>`<button class="btn ${(F.k||"")===k?"gold":"ghost"}" data-fk46b="${k}">${esc(l)}</button>`).join("")}
+		<select data-fn46b="1"><option value="">👥 Everyone</option>${names.map(x=>`<option ${F.n===x?"selected":""}>${esc(x)}</option>`).join("")}</select>${F.k||F.n?`<button class="btn ghost" data-fx46b="1">✖ All</button>`:""}</div>`;
+	const P=Object.values(ppl).filter(p=>!F.n||p.n===F.n).sort((a,b)=>b.j-a.j||b.k-a.k);
+	h+=`<h3>👥 Who has blood on his hands ${ii(TUTOR["fin|Dirty Ledger"])}</h3>`+(P.length?T(["Who","Jobs","Kills","Kidnappings","Bones","Oath","Dirt we hold","Last",""],P.map(p=>{const rf=V.ref[p.n],lv=(()=>{try{return lev42(p.n).filter(f=>f.by==="ledger").reduce((s,f)=>s+f.w,0);}catch(e){return 0;}})();
+		return [`<b class="pn24" data-p24="${esc(p.n)}">${esc(p.n)}</b>`,p.j,p.k,p.ab,V.bones[p.n]!=null?`<span class="ok">🦴 ${fmtDate(V.bones[p.n],1)}</span>`:rf&&rf.k==="bones"?`<span class="bad">🚫 refused</span>`:"—",
+			(G.made||{})[p.n]?`<span class="ok">🩸 made</span>`:rf&&rf.k==="oath"?`<span class="bad">🚫 refused</span>`:"—",lv?`🗂️ ${lv}`:"—",p.last?fmtDate(p.last,1):"—",V.ban[p.n]?`<span class="pill">${jobOf46b(p.n)[0]} ${esc(jobOf46b(p.n)[1])}</span>`:rf&&G.crew.includes(p.n)?`<button class="buy r" data-sh46b="${esc(p.n)}">🚫 WHAT TO DO</button>`:""];})):`<p class="small">No blood yet. Kill, abduct or ask questions from anyone's profile (⚔️ Blood).</p>`);
+	const E=L.filter(fit);h+=`<h3>📒 Every job</h3>`+(E.length?T(["Day","Job","Victim","Who did it","Specialist","Where","Result","Case"],E.map(e=>{const sp=e.sp?spOf46(e.sp):null;return [fmtDate(e.d,1),DK46B[e.k][0]+" "+esc(e.t),e.vict?`<b class="pn24" data-p24="${esc(e.vict)}">${esc(e.vict)}</b>`:"—",
+		e.who.length?e.who.map(n=>`<b class="pn24" data-p24="${esc(n)}">${esc(short22(n))}</b>${e.first.includes(n)?" 🦴":""}`).join(", "):"—",sp?esc(sp.n):"—",e.dist?esc(dn46(e.dist)):"—",e.ok?`<span class="ok">✔ done</span>`:`<span class="bad">✘ went wrong</span>`,e.cs.length?`<span class="bad">📁 ${e.cs.length}</span>`:"—"];})):`<p class="small">Nothing here.</p>`);
+	const B=Object.keys(V.ban).filter(x=>G.crew.includes(x));
+	h+=`<h3>🏪 Small-time jobs — out of the business</h3>`+(B.length?T(["Who","Job","Branch","Where","Since","Loyalty","Asks back",""],B.map(x=>{const b=V.ban[x],J=jobOf46b(x),o=siteOf46b(x);
+		return [`<b class="pn24" data-p24="${esc(x)}">${esc(x)}</b>`,J[0]+" "+esc(J[1]),b.s&&BRN46B[b.s]?BRN46B[b.s][0]+" "+esc(BRN46B[b.s][1]):"—",o?"📍 "+esc(o.n):"—",fmtDate(b.d,1),Math.round(v10LoyOf(x)),b.ask?`<span class="ok">🙏 yes</span>`:`${Math.max(0,V46B.backDays-(Math.floor(G.t)-b.d))} days · loyalty ${V46B.backLoy}+`,
+			b.ask?`<button class="buy g" data-bk46b="${esc(x)}">↩ WELCOME BACK</button> <button class="buy r" data-ny46b="${esc(x)}">⏳ NOT YET</button>`:`<button class="buy g" data-sh46b="${esc(x)}">🏪 OPTIONS</button>`];})):`<p class="small">Nobody. A man who refuses the blood oath or his first kill can be given a small-time job in one of our branches.</p>`);
+	return h;}
+function dlBind46b(){v10Common("fin");const R=()=>renderPage("fin"),set=o=>{G.ui.f46b=Object.assign({},G.ui.f46b||{},o);R();};
+	$$("#v-fin [data-fk46b]").forEach(b=>b.onclick=()=>set({k:b.dataset.fk46b}));const s=$("#v-fin [data-fn46b]");if(s)s.onchange=()=>set({n:s.value});const x=$("#v-fin [data-fx46b]");if(x)x.onclick=()=>{G.ui.f46b={};R();};
+	$$("#v-fin [data-sh46b]").forEach(b=>b.onclick=()=>refPop46b(b.dataset.sh46b));$$("#v-fin [data-bk46b]").forEach(b=>b.onclick=()=>{do46("back",b.dataset.bk46b);R();});$$("#v-fin [data-ny46b]").forEach(b=>b.onclick=()=>{do46("notyet",b.dataset.ny46b);R();});}
+addSec26("fin","Bribes & Law","Dirty Ledger");
+extPage26("fin","Dirty Ledger",dlPage46b,dlBind46b);
+Object.assign(ICON26,{"Dirty Ledger":"📒"});
+TUTOR["fin|Dirty Ledger"]="Every dirty job is written down by itself: kills, kidnappings, interrogations, beatings, Council death sentences and killings between our own. Each line is dirt we hold (🗂️, in the profile's material box) on the men who did it — and, at half weight, on their blood relatives and close friends (Hearts 50+). Use it when one of them turns rat or a witness must be scared. Our people earn loyalty for dirty work (+3, +2 more if it works); a first kill makes his bones (+15); a man may refuse the blood oath or his first kill — loyalty −12, and you choose one of five ways: 🏪 a small-time job in one of our branches (52 jobs across every branch, only the branches we have; with several places he goes where the fewest such men work; $1,500 a month, loyalty +2 a month — after six months at loyalty 60+ he asks to come back), 🕰️ give him time, 🗝️ keep him close (+3), ⚖️ the Council (disrespect) or 🚪 let him go (15% he talks). [PROPOSED]";
+TUTOR["crew|Specialists"]=(TUTOR["crew|Specialists"]||"")+" In the Blood popup our own people stand on the left and the specialists on the right.";
 </script>
 <script>
 /* the owner's painted LA map (images/maps/los_angeles.webp) and the district outlines measured on it (data/la_districts.json, tools/measure_districts.py) */

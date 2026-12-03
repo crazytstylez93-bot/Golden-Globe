@@ -767,3 +767,12 @@ Built from the owner's list (new 1, 2) with the Session 19 answers (no wedding-d
 - **Missions › The Circle:** Cells; The Council (12 chairs around a bordeaux table, each vote lights or blows out a candle, the Pope votes last; seven sentences); Sit-downs (an oval table per gang and per cartel, their four leaders ???? until met; our four chosen by hand, one set for gangs and one for cartels).
 - **Asks:** 🎭 OTHER next to NO — eight Crusader Kings answers. **👊 Rough up** (an assault report 55%). Hate between our own can turn into fights and, rarely, a killing.
 - Test `tools/tests/v46.js` (44 checks).
+
+## Session 19, later (3 Dec 2026): v46b — the Dirty Ledger
+
+- **Who does it:** the Blood popup shows OUR PEOPLE on the left (tick up to three, with their shooting or muscle, loyalty and 🦴 first kill) and HIRE A SPECIALIST on the right.
+- **Loyalty for dirty work:** +3 each, +2 more when it works; a first kill makes his bones (+15, 🦴 in his titles).
+- **Refusals:** a man may refuse his first kill or the blood oath (+2 only); an alert says so, the profile shows 🚫 and offers 🏪 Shop manager — out of the business at one of the family pizzerias or a front, never sent on a job again (he can be brought back).
+- **The Dirty Ledger** (Finances › Bribes & Law): who has blood on his hands (jobs, kills, kidnappings, bones, oath, the dirt we hold) and every job (victim, who did it, specialist, where, result, case). Each line is material on the doers and, at half weight, on their blood relatives and friends — used by the existing scare / grill / blackmail moves.
+- **Refusals reworked (owner, same day):** a refusal costs loyalty −12 and opens five ways to deal with him; the small-time job picks one of 52 jobs in the branches we have (pizzerias, Nonna's Cuts, the fronts, HQs, warehouses, farms, the estate, projects); loyalty grows back +2 a month and after six months at 60+ an alert says he wants back into the family business (Dirty Ledger › 🏪 Small-time jobs: WELCOME BACK / NOT YET).
+- Test `tools/tests/v46b.js` (25 checks).
