@@ -1270,6 +1270,48 @@ details.lb33.dd36>summary,details.lb33.dp36>summary{grid-template-columns:44px 2
 @keyframes pulse40{0%,100%{opacity:.75}50%{opacity:1;transform:scale(1.04)}}
 @keyframes note40{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.pop.pf40,.pop.pf40 *{animation:none!important;transition:none!important}}
+/* v41: law & politics */
+.pop.bm41{width:min(1280px,100%)}
+.pop.sr41{width:min(1380px,100%)}
+.bm41 h4,.sr41 h4{margin:12px 0 6px;color:#8b2a14;letter-spacing:.06em;font-size:13px}
+.fb41 h4{margin:0 0 6px}
+.mt41{display:flex;flex-direction:column;gap:4px}
+.mf41{display:grid;grid-template-columns:28px 44px 1fr auto;align-items:center;gap:8px;padding:5px 10px;border-radius:6px;background:linear-gradient(90deg,color-mix(in srgb,var(--q) 28%,transparent),rgba(20,14,8,.35));border-left:4px solid var(--q)}
+.mf41 b{color:var(--q);font-size:15px}.mf41 em{font-style:normal}.mf41 small{opacity:.75}
+.ch41{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cc41{display:flex;flex-direction:column;gap:6px;padding:12px;border:1px solid #8b6a3a;border-radius:10px;background:linear-gradient(180deg,rgba(70,48,22,.6),rgba(20,14,8,.5));animation:in41 .35s ease both}
+.cc41 i{font-style:normal;font-size:34px}.cc41 b{font-size:16px;color:#f1dfb6}.cc41 p{margin:0;flex:1;font-size:13px}
+.cc41 em{font-style:normal;font-size:26px;font-weight:700;color:#7fd06f}
+.cc41.no{opacity:.6}.cc41.no em{font-size:14px;color:#e07a6a}
+.cc41 .buy{align-self:stretch}
+.nt41{margin:10px 0 0;padding:8px 12px;border-left:4px solid #b5281f;background:rgba(120,20,15,.25);border-radius:6px}
+.qb41{display:flex;height:26px;border-radius:6px;overflow:hidden;border:1px solid #6b4a26;margin:4px 0}
+.qb41 i{display:flex;align-items:center;justify-content:center;min-width:0;color:#111;font-style:normal}
+.qb41 i b{font-size:12px;white-space:nowrap;overflow:hidden}
+.q41{display:inline-block;padding:1px 8px;border-radius:10px;background:color-mix(in srgb,var(--q) 35%,transparent);border:1px solid var(--q);margin:0 2px}
+.ss41{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.s41{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 10px;border:1px solid #6b4a26;border-radius:8px;background:rgba(30,20,10,.55);color:inherit;text-align:left;cursor:pointer}
+.s41 i{font-style:normal;font-size:22px}.s41 b{font-size:13px}.s41 small{opacity:.8;font-size:11px}
+.s41.on{border-color:#e6c46c;box-shadow:0 0 0 2px rgba(230,196,108,.45) inset;background:rgba(90,64,24,.65)}
+.s41.no{opacity:.5}
+.tg41{padding:8px 10px;border:1px solid #6b4a26;border-radius:8px;background:rgba(20,14,8,.4)}
+.tg41>span{display:inline-block;margin-right:10px}
+.tl41{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;max-height:220px;overflow:auto}
+.tl41 .btn small{opacity:.75}
+.fb41{margin-top:10px;padding-top:8px;border-top:1px solid rgba(139,106,58,.6);display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.fb41 .mf41{padding:3px 8px}
+.fl41{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.fm41{display:flex;flex-direction:column;gap:3px}
+.fm41 span.mi{opacity:.7}.fm41 em{font-style:normal;color:#e07a6a}
+.bf41 .pf41{display:inline-flex;align-items:center;gap:4px;margin-right:6px}
+.bf41 .pf41.tba select{border-color:#b5281f;color:#e07a6a;background:rgba(120,20,15,.25)}
+.bf41 .pf41.tba{color:#e07a6a}
+.bl41 td .buy{padding:3px 8px;margin-right:3px}
+.lbar41{width:260px;height:10px;background:rgba(255,255,255,.08);border-radius:5px;overflow:hidden}
+.lbar41 i{display:block;height:100%;background:linear-gradient(90deg,#8a6a3a,#e6c46c);transform-origin:left}
+.st41{color:#e6c46c;letter-spacing:1px}
+@keyframes in41{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cc41{animation:none}}
 </style>
 </head>
 <body>
@@ -15352,6 +15394,382 @@ ICON26["Asks & Tasks"]="📋";
 TILE26["crew|Asks & Tasks"]=()=>{const A=(G.v40&&G.v40.asks)||[],o=A.filter(a=>a.st==="open").length;return [o+" open",o>0,A.filter(a=>a.st==="run").length+" running"];};
 TUTOR["crew|Asks & Tasks"]="The people in your seats ask for things. Every position (Head of Board, manager, co-founder; lieutenant, commander, hustler, driver; made man, High Command) can bring a task on the 1st of the month: accept, pay the cost, and after the days shown it succeeds by the person's skill. People who sit in a seat for six months, or who are the best earner of their district, ask to move up — say YES, LATER or NO. Ignored asks cost loyalty.";
 TUTOR["crew|Profile"]="The profile: picture with the ★ level (starts at 2; each level raises the three best skills and opens a boost slot), street rep and loyalty, skills with 'best used as', four boost slots, twelve social actions (green possible, red not ready — click for why, grey impossible) and the three boxes Holding · Bone 17 · La Cattedrale.";
+</script>
+<script>
+/* ================= GOLDEN GLOBE — v41: LAW & POLITICS — the owner's points 5, 12, 21, 22 (Session 18) and the prosecutors.
+   Not everyone can be bribed or blackmailed: each official takes envelopes or not, and has secrets or not (unknown until you try or dig).
+   Bribe first where possible; blackmail needs material (findings), not loyalty, also puts them on the payroll, and every finding lowers
+   the bribe price — findings stack. The Bribe Ledger (Finances › Bribes & Law) fills itself: every envelope, per person, per month and
+   in total; a long ledger is blackmail material too. 70 professionals (1–5 ★, day rate, loyalty, heat pull known or unknown, their own
+   success %) under Family & Crew › Recruiting › Professionals, and 10 searches with days, price, outcomes and a colour for the quality.
+   Blackmail and Frame popups with the choices and the % each. Bribes & Law rebuilt: place filters that turn red and TBA when there is
+   nothing below, every agency a block (Police Department, Courthouse, FBI, CIA …) ranked high → low; local heat numbers lower,
+   federal heat on low ranks none or 0.5–1%. Prosecutors have families: a word about the family, or take an adult relative (never a
+   child — the Family Firewall). Also fixes the two "sting at a drop" cases that froze. State in G.v41. Numbers [PROPOSED] in V41. */
+"use strict";
+function v41Fix(g){if(!g)return g;g.v41=Object.assign({kn:{},mat:{},led:{},mon:{},rec:[],srch:[],pro:{},pr:{},held:{},bm:{},cd:{},seq:0,log:[]},g.v41||{});
+	["kn","mat","led","mon","pro","pr","held","bm","cd"].forEach(k=>{const v=g.v41[k];if(!v||typeof v!=="object"||Array.isArray(v))g.v41[k]={};});
+	["rec","srch","log"].forEach(k=>{if(!Array.isArray(g.v41[k]))g.v41[k]=[];});
+	try{fixCases41(g);}catch(e){}return g;}
+/* the two Plug stings were filed with their words in the wrong order: the progress became NaN and the case froze for ever */
+function fixCases41(g){const C=g.cs17;if(!C||!C.cases)return;C.cases.forEach(c=>{(c.ev||[]).forEach(e=>{if(typeof e.w!=="number"||!isFinite(e.w)){const d=e.txt;e.txt="A sting at a drop"+(typeof GEO!=="undefined"&&GEO.dist[d]?" in "+dn16(d):"")+".";e.w=12;}});
+	if(typeof c.prog!=="number"||!isFinite(c.prog))c.prog=8;if(typeof c.att!=="number"||!isFinite(c.att))c.att=5;});}
+const _ns41=newState; newState=function(){return v41Fix(_ns41.apply(this,arguments));};
+const _up41=upgrade; upgrade=function(g){const r=_up41.apply(this,arguments);v41Fix(r||g);return r;};
+try{if(typeof G!=="undefined"&&G)v41Fix(G);}catch(e){}
+const _ca41=case17Add; case17Add=function(kind,txt,w,dist,opt){if(typeof w==="string"&&dist==null&&typeof txt==="string"&&GEO.dist[txt])return _ca41.call(this,kind,w.charAt(0).toUpperCase()+w.slice(1)+" in "+dn16(txt)+".",12,txt,opt);return _ca41.apply(this,arguments);};
+
+/* [PROPOSED] numbers */
+const V41 = {secH:.65,secC:.85,bmBase:25,bmW:12,bmRk:7,priceW:.05,priceMax:.4,ledMo:6,ledMax:4,cd:90,threat:5000,abd:20000,scared:120,held:60,maxSrch:8,mole:.06,moleCut:5,threatCut:15,abdCut:25};
+function log41(x){const V=G.v41;V.log.unshift([Math.floor(G.t),x]);if(V.log.length>80)V.log.length=80;}
+function do41(k,...a){if(MAPWIN){post(window.opener,{gg:"cmd",c:"act41",a:[k,...a]});toast("Sent to the management screen.");return;}const f=ACT41[k];if(f)return f(...a);}
+CMDS.act41=(k,...a)=>do41(k,...a);
+
+/* ---------- the numbers on the payroll: local heat lower, federal heat on low ranks none or 0.5–1% ---------- */
+BROLES.forEach(R=>{if(R.L>0)R.L=Math.max(1,Math.round(R.L*.6));if(R.rk===1)R.F=0;else if(R.rk===2&&R.F>0)R.F=.5;else if(R.rk===3&&R.F>1)R.F=1;});
+function adj41(){W2.bribes.forEach(b=>{const R=BROLES.find(x=>x.id===b.role);if(R){b.L=R.L;b.F=R.F;}});}
+const _gb41=genBribes; genBribes=function(){const r=_gb41.apply(this,arguments);try{adj41();}catch(e){}return r;};
+try{if(W2.bribes.length)adj41();}catch(e){}
+
+/* ---------- who can be bought, who has secrets ---------- */
+function k41(b){return b.id+"|"+b.n;}
+function bb41(id){return W2.bribes.find(x=>x.id===id);}
+function buy41(b){return !(b.honest||(G.honest||{})[b.id]);}
+function sec41(b){return frac(G.seed,"sec41",b.id,b.n)<(b.honest?V41.secH:V41.secC);}
+function kind41(b){const y=buy41(b),s=sec41(b);return y&&s?"both":y?"bribe":s?"bm":"none";}
+const K41 = {both:["💼🗂️","Takes envelopes · has secrets","ok"],bribe:["💼","Takes envelopes · nothing to find",""],bm:["🗂️","Will not take money · has secrets",""],none:["🚫","Untouchable: clean, and no secrets","bad"]};
+function kTxt41(b){if(G.v41.kn[k41(b)])return K41[kind41(b)];if((G.honest||{})[b.id])return ["🚫❔","Refused the envelope · secrets unknown — dig",""];
+	if(onPay(b.id))return ["💼❔","On your payroll · secrets unknown — dig",""];return ["❔","Unknown — approach, or dig for material",""];}
+/* material: the findings of the searches, plus the ledger (six months of envelopes = one point, at most four) */
+function mat41(b){const V=G.v41,L=(V.mat[k41(b)]||[]).filter(f=>!f.burned),l=V.led[k41(b)],mo=l?l.mo:0,lw=Math.min(V41.ledMax,Math.floor(mo/V41.ledMo)),out=L.slice();
+	if(lw>0)out.push({w:lw,s:"ledger",q:Math.min(4,lw),txt:`The Bribe Ledger: ${mo} months of envelopes`,t:l.first});return out;}
+function matW41(b){return mat41(b).reduce((s,f)=>s+f.w,0);}
+const _bp41=bprice; bprice=function(b){let v=_bp41(b);try{if(G&&G.v41){const V=G.v41,P=V.pr[b.id];if(P&&P.n===b.n&&P.until>G.t)return 0;const M=V.bm[b.id];if(M&&M.n===b.n)return M.k==="mole"?0:Math.round(v*.5/100)*100;
+	if(!(G.v34&&G.v34.bm[b.id])){const w=matW41(b);if(w>0)v=Math.round(v*(1-Math.min(V41.priceMax,V41.priceW*w))/100)*100;}}}catch(e){}return v;};
+
+/* ---------- the Bribe Ledger: fills itself ---------- */
+const MON41 = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+function ym41(t){const d=dateOf(Math.floor(t));return d.y*12+d.m;}
+function ymTxt41(m){return MON41[m%12]+" "+Math.floor(m/12);}
+function ledAdd41(b,amt,k){if(!amt)return;const V=G.v41,t=Math.floor(G.t),key=k41(b),L=V.led[key]||(V.led[key]={n:b.n,id:b.id,role:b.t,place:b.place,first:t,mo:0,tot:0,last:t});
+	L.mo++;L.tot+=amt;L.last=t;const m=ym41(t),M=V.mon[m]||(V.mon[m]={tot:0,n:0});M.tot+=amt;M.n++;
+	V.rec.unshift({d:t,id:b.id,n:b.n,a:amt,k});if(V.rec.length>800)V.rec.length=800;const ks=Object.keys(V.mon);if(ks.length>240)ks.map(Number).sort((a,b)=>a-b).slice(0,ks.length-240).forEach(x=>delete V.mon[x]);}
+const _ap41=approach; approach=function(id){const b=bb41(id),was=onPay(id);const r=_ap41.apply(this,arguments);try{if(b&&G.v41&&!was&&onPay(id))ledAdd41(b,bprice(b),"first month");}catch(e){}return r;};
+const _pd41=payrollDaily; payrollDaily=function(day){let list=null;try{if(G.v41&&dateOf(day).d===1&&day>0)list=W2.bribes.filter(b=>onPay(b.id)).map(b=>[b,bprice(b)]);}catch(e){}
+	const r=_pd41.apply(this,arguments);try{if(list&&list.length){const tot=list.reduce((s,x)=>s+x[1],0);if(G.mstat&&G.mstat.bribes===tot)list.forEach(([b,a])=>ledAdd41(b,a,"month"));}}catch(e){}return r;};
+
+/* ---------- 70 professionals and 10 searches ---------- */
+const PK41 = [["det","🕵️","Private detective"],["pho","📸","Photographer"],["hak","💻","Hacker"],["acc","🧾","Forensic accountant"],["tap","🎙️","Wiretap technician"],
+	["cop","👮","Ex-cop"],["jrn","📰","Journalist"],["ins","🗄️","Records insider"],["chm","🍸","The charmer"],["frg","✒️","Forger"]];
+const SR41 = [
+	["tail","🕵️","Tail them for two weeks","det",14,4000,[1,3],["a second phone","a standing Thursday at a motel off the 405","a gambling marker at a card room in Gardena","lunches with a lobbyist nobody declared"]],
+	["trash","🗑️","Go through the trash","det",5,1500,[1,2],["shredded bank statements, taped back together","a final notice from a loan shark","a receipt for a second apartment"]],
+	["lens","📸","Long-lens photographs","pho",10,6000,[2,4],["photographs outside a hotel that is not on the way home","photographs at a poker table with the wrong people","photographs taking an envelope in a parking garage"]],
+	["hack","💻","Phone and e-mail","hak",7,8000,[2,4],["deleted messages that were not deleted","a private e-mail account with the wrong friends","a search history that ends careers"]],
+	["money","🧾","Follow the money","acc",30,12000,[2,5],["an offshore account in a brother-in-law's name","a mortgage paid off in cash","campaign money that went to a boat"]],
+	["bug","🎙️","Bug the house","tap",21,15000,[3,5],["a kitchen conversation about a case that was 'handled'","a phone call promising a favour for a donor","an argument about money nobody earned"]],
+	["charm","🍸","The charmer at the hotel bar","chm",14,10000,[3,6],["an evening that should never have happened, on camera","a hotel room booked under a false name","letters nobody's spouse should read"]],
+	["old","📰","Old cases and old friends","jrn",21,7000,[1,4],["an old case that went away too quietly","a college friend who remembers a hit-and-run","a sealed settlement with a former employee"]],
+	["rec","🗄️","Medical and court records","ins",10,9000,[2,4],["a rehab stay under a false name","a sealed DUI","a pill prescription from three doctors"]],
+	["badge","👮","Ask the old partners","cop",14,5000,[1,4],["evidence that went missing on their watch","a beating written up as a fall","overtime paid for shifts nobody worked"]]
+].map(r=>({id:r[0],ic:r[1],n:r[2],k:r[3],d:r[4],c:r[5],w:r[6],f:r[7]}));
+const Q41 = [["Nothing","#6f6a62"],["Small","#4f8a46"],["Good","#3d7fc4"],["Strong","#9a5fd0"],["Jackpot","#e6c46c"]];
+const ORIG41 = [["usa","Los Angeles"],["usa","New York City"],["usa","Miami"],["usa","Chicago"],["usa","Las Vegas"],["na","Mexico City"],["na","Tijuana"],["sa","Bogotá"],["sa","São Paulo"],["sa","Buenos Aires"],
+	["eu","London"],["eu","Naples"],["eu","Marseille"],["eu","Amsterdam"],["eu","Berlin"],["eu","Belgrade"],["as","Hong Kong"],["as","Manila"],["as","Bangkok"],["af","Lagos"],["af","Johannesburg"],["oc","Sydney"]];
+let PRO41C=null;
+function pros41(){const sd=typeof G!=="undefined"&&G?G.seed:0;if(PRO41C&&PRO41C.s===sd)return PRO41C.L;const r=rng(sd+"|pro41"),L=[],used=new Set(W2.bribes.map(b=>b.n));
+	PK41.forEach(([k,ic,l])=>{for(let i=0;i<7;i++){const o=pick(r,ORIG41),pool=o[0]==="usa"?[FIRST,LAST]:ABROAD_N[o[0]];let n="",t=0;do{n=pick(r,pool[0])+" "+pick(r,pool[1]);}while(used.has(n)&&t++<20);used.add(n);
+		const st=Math.min(5,1+Math.floor(Math.pow(r(),1.25)*5));
+		L.push({id:"p41_"+L.length,k,ic,kl:l,n,from:o[1],st,rate:Math.round(200*Math.pow(st,1.7)*(.8+r()*.4)/50)*50,loy:clamp(Math.round(30+r()*55+st*3),25,98),hp:clamp(Math.round(r()*4-st*.4+1),0,4),sc:clamp(30+st*10+Math.round((r()-.5)*16),20,95)});}});
+	L.sort((a,b)=>b.st-a.st||b.sc-a.sc||a.rate-b.rate);PRO41C={s:sd,L};return L;}
+function pro41(id){return pros41().find(p=>p.id===id);}
+function busy41(pid){return G.v41.srch.some(x=>x.st==="run"&&x.p===pid);}
+function freePro41(k){return pros41().filter(p=>p.k===k&&!busy41(p.id));}
+function srchCost41(S,P){return S.c+P.rate*S.d;}
+function srchCh41(S,P,b){return clamp(P.sc+(P.st-3)*3-b.rk*3-(b.honest?5:0)+(S.k==="cop"&&b.cat==="law"?8:0),8,95);}
+function qW41(P){const s=P.st,w=[6-s,3,s,s>=4?s-2:.3],t=w.reduce((a,x)=>a+x,0);return w.map(x=>x/t);}
+function qBar41(S,P,b){const ch=b?srchCh41(S,P,b)/100:P.sc/100,pw=qW41(P),seg=[1-ch].concat(pw.map(x=>x*ch));
+	return `<div class="qb41">${seg.map((x,i)=>x>.005?`<i style="flex:${x.toFixed(3)};background:${Q41[i][1]}" data-tip="${Q41[i][0]}: ${Math.round(x*100)}%"><b>${Math.round(x*100)}%</b></i>`:"").join("")}</div>`;}
+function srchGo41(bid,sid,pid){const b=bb41(bid),S=SR41.find(x=>x.id===sid),P=pro41(pid),V=G.v41;if(!b||!S||!P)return;
+	if(P.k!==S.k){toast("That search needs a "+PK41.find(x=>x[0]===S.k)[2].toLowerCase()+".");return;}if(busy41(pid)){toast(P.n+" is on another job.");return;}
+	if(V.srch.filter(x=>x.st==="run").length>=V41.maxSrch){toast("Eight searches at once is the most the network can hide.");return;}
+	if(V.srch.some(x=>x.st==="run"&&x.b===bid&&x.s===sid)){toast("That search is already running on "+b.n+".");return;}
+	const c=srchCost41(S,P);if(clean()+G.dirty<c){toast(money(c)+" needed.");return;}payAny(c);const t=Math.floor(G.t);
+	V.srch.unshift({id:"s"+(++V.seq),b:bid,bn:b.n,s:sid,p:pid,t0:t,t1:t+S.d,cost:c,st:"run"});if(V.srch.length>200)V.srch.length=200;
+	log41(`${P.n} (${P.kl.toLowerCase()}) started "${S.n}" on ${b.n}, ${b.t}.`);toast(`${S.ic} ${P.n} is on it: ${S.d} days, ${money(c)}.`);renderAll();}
+function srchRes41(x){const V=G.v41,b=bb41(x.b),S=SR41.find(y=>y.id===x.s),P=pro41(x.p);x.st="done";
+	if(!b||!S||!P||b.n!==x.bn){x.q=0;x.res="The seat changed hands — the file is useless now.";return;}
+	const r=rng(G.seed+"|sr41|"+x.id),ch=srchCh41(S,P,b),PR=V.pro[P.id]||(V.pro[P.id]={kn:0,jobs:0,ok:0});PR.kn=1;PR.jobs++;V.kn[k41(b)]=1;
+	G.heatSelf=Math.min(100,(G.heatSelf||0)+P.hp);
+	if(r()*100<(100-P.loy)/8){x.leak=1;V.cd["n"+b.id]=Math.floor(G.t)+30;G.heatFed=(G.heatFed||0)+b.rk;}
+	if(r()*100>=ch){x.q=0;x.res="Nothing usable this time.";}
+	else if(!sec41(b)){x.q=0;x.res=`Clean as a whistle: there is nothing to find on ${b.n}.`;}
+	else{const pw=qW41(P);let u=r(),q=4;for(let i=0;i<4;i++){if(u<pw[i]){q=i+1;break;}u-=pw[i];}const w=Math.min(S.w[1]+(q===4?1:0),S.w[0]+q-1),txt=pick(r,S.f);
+		(V.mat[k41(b)]=V.mat[k41(b)]||[]).push({w,s:S.id,q,txt,t:Math.floor(G.t),p:P.id});x.q=q;x.w=w;x.res=txt;PR.ok++;}
+	log41(`${S.n} on ${b.n}: ${Q41[x.q||0][0]} — ${x.res}`);
+	alert({ic:S.ic,cat:"law",title:`${S.n}: ${Q41[x.q||0][0].toLowerCase()} on ${b.n}`,lines:[x.q?`${P.n} found ${x.res} (material +${x.w}).`:x.res,`The file also tells: ${K41[kind41(b)][1].toLowerCase()}.`,x.leak?`${P.n} talked in a bar — ${b.n} knows someone is digging (federal heat +${b.rk}, on guard 30 days).`:"Finances › Bribes & Law has the file."]});}
+function srchDaily41(){G.v41.srch.filter(x=>x.st==="run"&&x.t1<=G.t).forEach(x=>{try{srchRes41(x);}catch(e){console.warn(e);x.st="done";}});}
+
+/* ---------- blackmail and frame: the choices and the % each ---------- */
+function bmBase41(b,w){return clamp(V41.bmBase+V41.bmW*w-V41.bmRk*b.rk+hk34()*4,5,95);}
+const BMC41 = [
+	{id:"quiet",ic:"🤫",n:"A quiet word",txt:"Show them the smallest thing you have. From now on they take a half-price envelope.",ch:(b,w,w1)=>bmBase41(b,w1)+5,ok:b=>onPay(b.id)?"They are already on your payroll.":""},
+	{id:"env",ic:"🗂️",n:"The envelope",txt:"Everything you have, on their kitchen table. They work for a quarter of the price.",ch:(b,w)=>bmBase41(b,w),ok:b=>G.v34.bm[b.id]?"They already work for a quarter.":""},
+	{id:"resign",ic:"🚪",n:"Resign — or else",txt:"They step down 'for personal reasons'. Someone a rank below takes the seat (if he is yours, he stays yours).",ch:(b,w)=>bmBase41(b,w)+10,ok:()=>""},
+	{id:"mole",ic:"🐀",n:"The inside man",txt:"They work for nothing and tell you what crosses their desk: the cases in their area lose ground every month. Each month a 6% chance it comes out.",ch:(b,w)=>bmBase41(b,w)-10,ok:(b,w)=>w<6?"Needs material 6 or more.":""}];
+function chB41(C,b,w,w1){return clamp(C.ch(b,w,w1),5,95);}
+function bmSt41(b){const w=matW41(b),cd=cdOk34("b"+b.id)||(G.v41.cd["n"+b.id]>G.t?"on guard until "+fmtDate(G.v41.cd["n"+b.id],1):"");
+	if(cd)return ["r","Not now: "+cd+".","Wait — or dig quietly with someone more loyal."];
+	if(!w)return ["r","No material yet — blackmail needs findings, not loyalty.","🔎 Dig for material (a professional), or pay them for six months: the ledger is material too."];
+	return ["g",`Material ${w}: open the choices (from ${Math.max(...BMC41.map(c=>chB41(c,b,w,Math.min(...mat41(b).map(f=>f.w)))))}% at best).`];}
+function bmGo41(id,cid){const b=bb41(id),C=BMC41.find(x=>x.id===cid),V=G.v41,V34=G.v34;if(!b||!C)return;const M=mat41(b),w=matW41(b),st=bmSt41(b);if(st[0]!=="g"){toast(st[1]);return;}
+	const no=C.ok(b,w);if(no){toast(no);return;}const c=bmCost34(b);if(clean()+G.dirty<c){toast(money(c)+" needed.");return;}payAny(c);
+	const ch=chB41(C,b,w,Math.min(...M.map(f=>f.w))),r=rng(G.seed+"|bm41|"+id+"|"+(++V.seq))(),t=Math.floor(G.t);V.kn[k41(b)]=1;
+	if(r*100<ch){G.payroll=G.payroll||{};if(G.honest)delete G.honest[id];if(typeof BPD30!=="undefined"&&BPD30)BPD30.d=-1;
+		if(cid==="resign"){const s=seat34(id,"resigned");if(b.rk>=4)paper(`${b.t.toUpperCase()} RESIGNS`,`${s.old} (${b.place}) steps down "for personal reasons".`,pCity34(b));seatAlert34(s,"gone: resigned after a visit from your people");log41("Made "+s.old+" resign.");}
+		else{const was=onPay(id);if(!was)G.payroll[id]=t;if(cid==="env"){V34.bm[id]={t};delete V.bm[id];}else V.bm[id]={n:b.n,k:cid==="mole"?"mole":"half",t};
+			alert({ic:C.ic,cat:"law",title:`${b.n} works for you now`,lines:[`${C.n}: the ${b.t.toLowerCase()} (${b.place}) is on your payroll at ${money(bprice(b))} a month. ${effTxt(b)}.`,cid==="mole"?"The inside man: the cases in their area lose ground every month.":"Each month a small chance it comes out — then they resign and the seat is filled again."]});
+			celebrate("ON THE PAYROLL");log41(`${C.n}: ${b.n} works for you.`);}}
+	else{V34.cd["b"+id]=t+V41.cd;G.heatFed=(G.heatFed||0)+b.rk*2;G.honest=G.honest||{};G.honest[id]=1;(V.mat[k41(b)]||[]).forEach(f=>f.burned=1);
+		alert({ic:"🗂️",imp:1,cat:"law",title:b.n+" called your bluff",lines:[`${C.n} did not work: the material is burned (they know what you have). Federal heat +${b.rk*2}; they will not take an envelope from you now. Try again in ${V41.cd} days with new material.`]});log41(`${C.n} on ${b.n} failed.`);}
+	renderAll();}
+function stash41(){return Object.entries(G.stash||{}).filter(([k,v])=>v>=1).sort((a,b)=>b[1]-a[1])[0];}
+function sting41(b){const st=stOf34(b.scope);return W2.bribes.some(x=>x.id!==b.id&&x.cat==="law"&&onPay(x.id)&&(x.scope===b.scope||near34(x.scope,b.scope)||near34(b.scope,x.scope)||stOf34(x.scope)===st&&st));}
+const FRC41 = [
+	{id:"plant",ic:"💊",n:"Product in the car",txt:"A kilo under the spare tyre and an anonymous call. Prison.",need:b=>stash41()?"":"1 kg of product in the stash",ch:(b,w)=>frCh34(b)-5+w*2,cost:b=>frCost34(b),res:"prison"},
+	{id:"paper",ic:"✒️",n:"A paper trail",txt:"A forger builds a bribe they never took: transfers, a ledger page, a second account. Prison.",need:b=>freePro41("frg").length?"":"a free forger (Recruiting › Professionals)",ch:(b,w)=>frCh34(b)+w*2+2*((freePro41("frg")[0]||{st:0}).st),cost:b=>Math.round(frCost34(b)*1.3/500)*500+((freePro41("frg")[0]||{rate:0}).rate*7),res:"prison"},
+	{id:"scandal",ic:"📸",n:"A staged scandal",txt:"Photographs that look worse than they are reach a newsroom. They resign — no prison.",need:()=>"",ch:(b,w)=>frCh34(b)+12+w*2,cost:b=>Math.round(frCost34(b)*.6/500)*500,res:"resign"},
+	{id:"sting",ic:"🚔",n:"A sting by our own cops",txt:"Your officers on the payroll catch them taking an envelope you sent. Prison.",need:b=>sting41(b)?"":"a law officer on your payroll in the same area",ch:(b,w)=>frCh34(b)+15+w*2,cost:b=>Math.round(frCost34(b)*.8/500)*500,res:"prison"}];
+function frSt41(b){const n=frNeed34(b)||cdOk34("f"+b.id);if(n)return ["r","Not now: "+n+".",""];return ["g",`Open the four ways (from ${Math.max(...FRC41.map(c=>clamp(c.ch(b,matW41(b)),5,95)))}% at best).`];}
+function frGo41(id,cid){const b=bb41(id),C=FRC41.find(x=>x.id===cid),V34=G.v34;if(!b||!C)return;const st=frSt41(b);if(st[0]!=="g"){toast(st[1]);return;}const nd=C.need(b);if(nd){toast("Needs "+nd+".");return;}
+	const c=C.cost(b);if(clean()+G.dirty<c){toast(money(c)+" needed.");return;}payAny(c);if(cid==="plant"){const s=stash41();if(s)G.stash[s[0]]-=1;}
+	const ch=clamp(C.ch(b,matW41(b)),5,95),r=rng(G.seed+"|fr41|"+id+"|"+(++G.v41.seq))(),t=Math.floor(G.t);
+	if(r*100<ch){const s=seat34(id,C.res==="prison"?"framed":"resigned");if(G.rep23)G.rep23.U+=b.rk;
+		if(b.rk>=4)paper(C.res==="prison"?`${b.t.toUpperCase()} ARRESTED`:`${b.t.toUpperCase()} RESIGNS`,C.res==="prison"?`${s.old} (${b.place}) charged after evidence turned up. A lawyer calls it "planted".`:`${s.old} (${b.place}) steps down after photographs reach a newsroom.`,pCity34(b));
+		seatAlert34(s,C.res==="prison"?"framed and in prison":"gone: resigned after a scandal");log41(`${C.n}: ${s.old} is gone.`);}
+	else{V34.cd["f"+id]=t+V41.cd;G.heatFed=(G.heatFed||0)+b.rk*3;G.honest=G.honest||{};G.honest[id]=1;
+		alert({ic:"🎭",imp:1,cat:"law",title:"The frame fell apart",lines:[`${C.n}: ${b.n} (${b.t.toLowerCase()}, ${b.place}) saw it coming. Federal heat +${b.rk*3}; they will not take an envelope from you now. Try again in ${V41.cd} days.`]});log41(`${C.n} on ${b.n} failed.`);}
+	renderAll();}
+
+/* ---------- prosecutors and their families ---------- */
+const PROS41 = ["dda","da","ag","usatty","prosgen"];
+function isPros41(b){return !!b&&PROS41.includes(b.role);}
+function fam41(b){const r=rng(G.seed+"|fam41|"+b.id+"|"+b.n),last=b.n.split(" ").slice(-1)[0],cont=b.scope.startsWith("k:")?b.scope.slice(2):null,pool=cont?ABROAD_N[cont]:[FIRST,LAST],age=38+Math.floor(r()*24),out=[];
+	if(r()<.75)out.push({rel:"Spouse",n:pick(r,pool[0])+" "+last,age:age-3+Math.floor(r()*7),job:pick(r,["teacher","nurse","architect","real-estate agent","dentist","city planner","pharmacist"])});
+	const kids=Math.floor(r()*3.5);for(let i=0;i<kids;i++){const a=Math.max(2,age-24-Math.floor(r()*14)+i*2);out.push({rel:a>=18?"Adult child":"Child",n:pick(r,pool[0])+" "+last,age:a,job:a>=18?pick(r,["law student","sales","paramedic","barista","engineer","junior analyst"]):"at school"});}
+	if(r()<.55)out.push({rel:"Parent",n:pick(r,pool[0])+" "+last,age:age+24+Math.floor(r()*8),job:"retired"});
+	return out.map((x,i)=>Object.assign(x,{i,minor:x.age<18}));}
+function inScope41(b,d){return b.scope==="d:"+d||["c:Los Angeles","s:California","n:usa"].includes(b.scope);}
+function dist41(b){return b.scope.startsWith("d:")?b.scope.slice(2):"dtla";}
+function press41(b,v,why){let n=0;try{openCases().filter(c=>inScope41(b,c.dist)).forEach(c=>{c.prog=Math.max(0,(c.prog||0)-v);n++;clog17(c,`${b.t} ${b.n} ${why} (−${v}).`);});}catch(e){}return n;}
+function thrCh41(b){return clamp(30+(G.rep.fear||0)/2-6*b.rk+3*matW41(b),5,90);}
+function abdCh41(b){return clamp(60-6*b.rk+(G.rep.fear||0)/4,10,85);}
+function abdCost41(b){return V41.abd*b.rk;}
+function prSt41(b,k){const V=G.v41;if(V.held[b.id]&&V.held[b.id].n===b.n)return ["r","A relative is already with your people.","Let them go first (their file)."];
+	const cd=(V.cd[k+b.id]||0)>G.t?"on guard until "+fmtDate(V.cd[k+b.id],1):"";if(cd)return ["r","Not now: "+cd+".",""];
+	if(k==="t")return clean()+G.dirty<V41.threat?["r",money(V41.threat)+" needed.",""]:["g",`${thrCh41(b)}%: they look the other way for ${V41.scared} days (cases in their area −${V41.threatCut}).`];
+	const ad=fam41(b).filter(x=>!x.minor);if(!ad.length)return ["x","No adult relative to take — and children are never touched.",""];
+	return clean()+G.dirty<abdCost41(b)?["r",money(abdCost41(b))+" needed.",""]:["g",`${abdCh41(b)}%: pick an adult relative; while they are held the prosecutor works for you (cases −${V41.abdCut}).`];}
+function threat41(id){const b=bb41(id),V=G.v41;if(!b||!isPros41(b))return;const s=prSt41(b,"t");if(s[0]!=="g"){toast(s[1]);return;}payAny(V41.threat);const t=Math.floor(G.t);V.cd["t"+id]=t+60;
+	if(rng(G.seed+"|th41|"+id+"|"+(++V.seq))()*100<thrCh41(b)){V.pr[id]={k:"scared",n:b.n,until:t+V41.scared,was:onPay(id)?1:0};G.payroll=G.payroll||{};if(!onPay(id))G.payroll[id]=t;G.rep.fear=(G.rep.fear||0)+1;const n=press41(b,V41.threatCut,"looks the other way");
+		alert({ic:"😠",cat:"law",title:`${b.n} got the message`,lines:[`A word about the family. The ${b.t.toLowerCase()} (${b.place}) works for nothing for ${V41.scared} days.`,n?`${n} open case${n===1?"":"s"} in their area lose ${V41.threatCut}.`:"No open case in their area right now."]});log41("Threatened "+b.n+" through the family.");}
+	else{G.honest=G.honest||{};G.honest[id]=1;G.heatFed=(G.heatFed||0)+b.rk*3;try{case17Add("violent",`${b.t} ${b.n} reported threats against the family.`,12,dist41(b),{att:20});}catch(e){}
+		alert({ic:"😠",imp:1,cat:"law",title:`${b.n} went to the FBI`,lines:[`The threat was reported. Federal heat +${b.rk*3} and a new case file. They will not take an envelope from you now.`]});log41("Threat on "+b.n+" failed.");}
+	renderAll();}
+function abd41(id,i){const b=bb41(id),V=G.v41;if(!b||!isPros41(b))return;const s=prSt41(b,"a");if(s[0]!=="g"){toast(s[1]);return;}const x=fam41(b).find(y=>y.i===+i);if(!x||x.minor){toast("Never a child — the Family Firewall.");return;}
+	payAny(abdCost41(b));const t=Math.floor(G.t);V.cd["a"+id]=t+V41.cd;
+	if(rng(G.seed+"|ab41|"+id+"|"+(++V.seq))()*100<abdCh41(b)){V.held[id]={n:b.n,rel:x.n,relT:x.rel,t};V.pr[id]={k:"held",n:b.n,until:t+V41.held,was:onPay(id)?1:0};G.payroll=G.payroll||{};if(!onPay(id))G.payroll[id]=t;
+		G.heatFed=(G.heatFed||0)+b.rk;const d=dist41(b);if(G.heat[d]!=null)G.heat[d]=clamp(G.heat[d]+8,0,100);G.rep.fear=(G.rep.fear||0)+2;const n=press41(b,V41.abdCut,"drops the pressure");
+		alert({ic:"🚐",imp:1,cat:"law",title:`${x.n} is with your people`,lines:[`${b.n}'s ${x.rel.toLowerCase()} is held. The ${b.t.toLowerCase()} works for you for up to ${V41.held} days.`,n?`${n} open case${n===1?"":"s"} in their area lose ${V41.abdCut}.`:"No open case in their area right now.","Every day they are held the federal heat climbs a little. Let them go from the prosecutor's file."]});log41(`Took ${x.n} (${b.n}'s ${x.rel.toLowerCase()}).`);}
+	else{G.honest=G.honest||{};G.honest[id]=1;G.heatFed=(G.heatFed||0)+b.rk*5;try{case17Add("violent",`An attempt to take ${b.n}'s ${x.rel.toLowerCase()}.`,18,dist41(b),{att:30});}catch(e){}
+		alert({ic:"🚐",imp:1,cat:"law",title:"The snatch went wrong",lines:[`${x.n} got away and called the police. Federal heat +${b.rk*5}, a new case file, and ${b.n} will never take your money.`]});log41(`The attempt on ${x.n} failed.`);}
+	renderAll();}
+function release41(id,auto){const V=G.v41,H=V.held[id],b=bb41(id);if(!H)return;delete V.held[id];if(V.pr[id]&&V.pr[id].k==="held")V.pr[id].until=Math.min(V.pr[id].until,Math.floor(G.t)+(auto?0:7));
+	alert({ic:"🚪",cat:"law",title:`${H.rel} is home`,lines:[`${H.rel} (${H.relT.toLowerCase()}) is back with the family. ${b&&b.n===H.n?b.n+" will remember.":""}`]});log41(`Let ${H.rel} go.`);renderAll();}
+function prDaily41(){const V=G.v41,t=G.t;Object.entries(V.held).forEach(([id,H])=>{const b=bb41(id);if(!b||b.n!==H.n){delete V.held[id];return;}G.heatFed=(G.heatFed||0)+.05*b.rk;if(t-H.t>=V41.held)release41(id,1);});
+	Object.entries(V.pr).forEach(([id,P])=>{if(P.until>t)return;const b=bb41(id);delete V.pr[id];if(!b||b.n!==P.n)return;if(!P.was&&onPay(id)&&!G.v34.bm[id]&&!V.bm[id]){delete G.payroll[id];log41(b.n+" is no longer under pressure — off the payroll.");}});}
+function moleMonthly41(){const V=G.v41;Object.entries(V.bm).forEach(([id,M])=>{const b=bb41(id);if(!b||b.n!==M.n||!onPay(id)){delete V.bm[id];return;}
+	if(M.k==="mole")press41(b,V41.moleCut,"buries a page (the inside man)");
+	if(rng(G.seed+"|mole41|"+id+"|"+Math.floor(G.t))()<(M.k==="mole"?V41.mole:.03)){delete V.bm[id];G.heatFed=(G.heatFed||0)+b.rk*2;const s=seat34(id,"resigned");seatAlert34(s,"gone: the blackmail came out and they resigned");}});}
+const _dt41=dayTick; dayTick=function(day){const r=_dt41.apply(this,arguments);if(MAPWIN||!G||!G.v41)return r;try{srchDaily41();prDaily41();if(dateOf(day).d===1)moleMonthly41();}catch(e){console.warn(e);}return r;};
+
+/* ---------- the popups (all stacked: Close returns to what was open) ---------- */
+function who41(b){return `<b class="pn24" data-p24="${esc(b.n)}">${esc(b.n)}</b>`;}
+function matHtml41(b){const M=mat41(b);return M.length?`<div class="mt41">${M.map(f=>`<div class="mf41" style="--q:${Q41[f.q||1][1]}"><span>${f.s==="ledger"?"📒":(SR41.find(s=>s.id===f.s)||{ic:"📂"}).ic}</span><b>+${f.w}</b><em>${esc(f.txt)}</em><small>${fmtDate(f.t,1)}</small></div>`).join("")}</div>`:`<p class="small">No material yet.</p>`;}
+function bmPop41(id){const b=bb41(id);if(!b)return;const m=$("#modal"),w=matW41(b),M=mat41(b),w1=M.length?Math.min(...M.map(f=>f.w)):0,st=bmSt41(b),k=kTxt41(b),cost=bmCost34(b),cash=clean()+G.dirty;
+	m.innerHTML=`<div class="pop alpop bm41"><div class="head"><span class="ic">🗂️</span><div><h3>Blackmail — ${esc(b.n)}</h3><p>${esc(b.t)} · ${esc(b.place)} · ${RIC34(b.rk)} rank ${b.rk} · <span class="pill" data-tip="${esc(k[1])}">${k[0]} ${esc(k[1])}</span></p></div></div><div class="lines">
+		${sum10([card10("📂","Material",w,w?"ok":"bad"),card10("💵","Envelope now",money(bprice(b))+" / mo"),card10("🤝","The go-between",money(cost)),card10("💻","Hackers in the crew",hk34())])}
+		<h4>What you have on them ${ii("Material comes from the searches (Recruiting › Professionals) and from the ledger: six months of envelopes is one point. Every point lowers the bribe price 5% (at most 40%). Blackmail needs material — loyalty does not matter. A failure burns the material.")}</h4>${matHtml41(b)}
+		<h4>The choices ${ii("Chance = 25% + 12 × material − 7 × rank + 4 per hacker (5–95%). A quiet word uses only your smallest finding (+5). Resign +10. The inside man −10 and needs material 6.")}</h4>
+		<div class="ch41">${BMC41.map(C=>{const no=st[0]!=="g"?st[1]:C.ok(b,w),ch=w?chB41(C,b,w,w1):0;return `<div class="cc41 ${no?"no":""}"><i>${C.ic}</i><b>${esc(C.n)}</b><p>${esc(C.txt)}</p><em>${no?esc(no):ch+"%"}</em>
+			<button class="buy ${!no&&cash>=cost?"g":"r"}" data-bm41="${C.id}" ${no?"disabled":""}>${no?"—":"GO · "+money(cost)}</button></div>`;}).join("")}</div>
+		${st[0]!=="g"&&st[2]?`<p class="nt41">${esc(st[2])}</p>`:""}</div>
+		<div class="foot"><button class="btn ghost" id="dg41">🔎 Dig for more</button><button class="btn ghost" id="fr41">🎭 Frame instead</button><span style="flex:1"></span><button class="btn" id="alClose">Close</button></div></div>`;
+	m.classList.add("on");$("#alClose").onclick=()=>m.classList.remove("on");
+	m.querySelectorAll("[data-bm41]").forEach(x=>x.onclick=()=>{if(x.classList.contains("r")){toast("Not enough money.");return;}do41("bm",id,x.dataset.bm41);if(m.classList.contains("on")&&$("#modal .bm41"))bmPop41(id);});
+	$("#dg41").onclick=()=>srchPop41({b:id});$("#fr41").onclick=()=>frPop41(id);}
+bmPop41=stack32(bmPop41,id=>"bm41:"+id);
+function frPop41(id){const b=bb41(id);if(!b)return;const m=$("#modal"),w=matW41(b),st=frSt41(b),cash=clean()+G.dirty;
+	m.innerHTML=`<div class="pop alpop bm41 fr41"><div class="head"><span class="ic">🎭</span><div><h3>Frame — ${esc(b.n)}</h3><p>${esc(b.t)} · ${esc(b.place)} · ${RIC34(b.rk)} rank ${b.rk}</p></div></div><div class="lines">
+		${sum10([card10("📂","Material (+2% a point)",w),card10("💻","Hackers (+5% each)",hk34()),card10("🦅","If it fails","federal heat +"+b.rk*3,"bad"),card10("🪑","The seat","filled again by someone else")])}
+		<h4>Four ways ${ii("Base chance 62% − 7 × rank + 5 per hacker (12–75%), then each way adds its own: product −5, a paper trail +2 per ★ of the forger, a scandal +12 (resign, no prison), a sting by your own cops +15. Material adds 2% a point. From Respect 4 + 3 × rank.")}</h4>
+		<div class="ch41">${FRC41.map(C=>{const nd=st[0]!=="g"?st[1]:C.need(b)?"Needs "+C.need(b):"",ch=clamp(C.ch(b,w),5,95),c=C.cost(b);return `<div class="cc41 ${nd?"no":""}"><i>${C.ic}</i><b>${esc(C.n)}</b><p>${esc(C.txt)}</p><em>${nd?esc(nd):ch+"%"}</em>
+			<button class="buy ${!nd&&cash>=c?"g":"r"}" data-fr41="${C.id}" ${nd?"disabled":""}>${nd?"—":"GO · "+money(c)}</button></div>`;}).join("")}</div></div>
+		<div class="foot"><button class="btn ghost" id="bm41b">🗂️ Blackmail instead</button><span style="flex:1"></span><button class="btn" id="alClose">Close</button></div></div>`;
+	m.classList.add("on");$("#alClose").onclick=()=>m.classList.remove("on");
+	m.querySelectorAll("[data-fr41]").forEach(x=>x.onclick=()=>{if(x.classList.contains("r")){toast("Not enough money.");return;}do41("fr",id,x.dataset.fr41);if(m.classList.contains("on")&&$("#modal .fr41")&&bb41(id).n===b.n)frPop41(id);});
+	$("#bm41b").onclick=()=>bmPop41(id);}
+frPop41=stack32(frPop41,id=>"fr41:"+id);
+function srchPop41(o){o=Object.assign({},o);const m=$("#modal");let q="",tg=o.b||"",P0=o.p?pro41(o.p):null,sid=o.s||(P0?(SR41.find(s=>s.k===P0.k)||{}).id:"")||"",pid=o.p||"";
+	const draw=()=>{const b=tg?bb41(tg):null,S=SR41.find(s=>s.id===sid),cand=S?freePro41(S.k):[];if(S&&(!pid||!cand.some(p=>p.id===pid))&&!(P0&&P0.id===pid&&!busy41(pid)))pid=(cand[0]||{}).id||"";
+		const P=pid?pro41(pid):null,ok=b&&S&&P&&!busy41(P.id)&&P.k===S.k,c=ok?srchCost41(S,P):0,list=!tg?W2.bribes.filter(x=>!q||(x.n+" "+x.t+" "+x.place).toLowerCase().includes(q)).sort((a,b)=>b.rk-a.rk||a.n.localeCompare(b.n)).slice(0,40):[];
+		m.innerHTML=`<div class="pop alpop sr41"><div class="head"><span class="ic">🔎</span><div><h3>A search for material</h3><p>Pick who, how and the professional. The result arrives as an alert and lands in the file.</p></div></div><div class="lines">
+			<div class="tg41">${b?`<span>🎯 ${who41(b)} · ${esc(b.t)} · ${esc(b.place)} · ${RIC34(b.rk)} rank ${b.rk} · <span class="pill">${kTxt41(b)[0]} ${esc(kTxt41(b)[1])}</span> · material ${matW41(b)}</span>${o.b?"":`<button class="btn ghost" id="tgx41">✖ another</button>`}`:
+				`<input class="wq32" id="tq41" placeholder="Find an official by name, rank or place…" value="${esc(q)}"><div class="tl41">${list.map(x=>`<button class="btn ghost" data-tg41="${x.id}">${RIC34(x.rk)} ${esc(x.n)} <small>${esc(x.t)} · ${esc(x.place)}</small></button>`).join("")||"<p class='small'>Nobody by that name.</p>"}</div>`}</div>
+			<h4>The search ${ii("Each search needs one kind of professional. Days and a base price, plus the professional's day rate. The finding is worth 1–6 points of material by the quality.")}</h4>
+			<div class="ss41">${SR41.map(s=>{const f=freePro41(s.k).length,lock=P0&&P0.k!==s.k;return `<button class="s41 ${s.id===sid?"on":""} ${lock||!f?"no":""}" data-s41="${s.id}" ${lock?"disabled":""}><i>${s.ic}</i><b>${esc(s.n)}</b><small>${PK41.find(k=>k[0]===s.k)[1]} ${s.d} days · from ${money(s.c)} · +${s.w[0]}–${s.w[1]+1}${f?"":" · nobody free"}</small></button>`;}).join("")}</div>
+			${S?`<h4>The professional</h4><select id="sp41">${cand.concat(P0&&!cand.some(p=>p.id===P0.id)&&!busy41(P0.id)?[P0]:[]).map(p=>`<option value="${p.id}" ${p.id===pid?"selected":""}>${"★".repeat(p.st)} ${esc(p.n)} — ${esc(p.from)} · ${money(p.rate)}/day · ${p.sc}% · loyalty ${p.loy}</option>`).join("")||"<option value=''>Nobody free</option>"}</select>`:""}
+			${ok?`${sum10([card10("📅","Days",S.d),card10("💵","Cost",money(c),clean()+G.dirty>=c?"":"bad"),card10("🎯","Chance",srchCh41(S,P,b)+"%"),card10("🔥","Heat pull",(G.v41.pro[P.id]||{}).kn?"+"+P.hp:"❔ unknown"),card10("🤐","Talks in a bar",Math.round((100-P.loy)/8)+"%")])}
+				<h4>What it can bring</h4>${qBar41(S,P,b)}<p class="small">${Q41.map((x,i)=>`<span class="q41" style="--q:${x[1]}">${x[0]}${i?` +${Math.min(S.w[1]+(i===4?1:0),S.w[0]+i-1)}`:""}</span>`).join(" ")}</p>`:""}</div>
+			<div class="foot">${ok?`<button class="buy ${clean()+G.dirty>=c?"g":"r"}" id="go41">🔎 SEND ${esc(P.n.split(" ")[0].toUpperCase())} · ${money(c)}</button>`:""}<span style="flex:1"></span><button class="btn" id="alClose">Close</button></div></div>`;
+		mark32("sr41:"+(o.b||o.p||"x"));$("#alClose").onclick=()=>m.classList.remove("on");
+		m.querySelectorAll("[data-s41]").forEach(x=>x.onclick=()=>{sid=x.dataset.s41;draw();});m.querySelectorAll("[data-tg41]").forEach(x=>x.onclick=()=>{tg=x.dataset.tg41;draw();});
+		const sp=$("#sp41");if(sp)sp.onchange=()=>{pid=sp.value;draw();};const tx=$("#tgx41");if(tx)tx.onclick=()=>{tg="";draw();};
+		const tq=$("#tq41");if(tq)tq.oninput=()=>{q=tq.value.toLowerCase();const c0=tq.selectionStart;draw();const n=$("#tq41");if(n){n.focus();n.setSelectionRange(c0,c0);}};
+		const go=$("#go41");if(go)go.onclick=()=>{if(go.classList.contains("r")){toast("Not enough money.");return;}do41("srch",tg,sid,pid);CLOSE32=1;m.classList.remove("on");};};
+	push32("sr41:"+(o.b||o.p||"x"));m.classList.add("on");draw();}
+function relPop41(id){const b=bb41(id);if(!b)return;const m=$("#modal"),F=fam41(b),s=prSt41(b,"a"),cash=clean()+G.dirty,c=abdCost41(b);
+	m.innerHTML=`<div class="pop alpop bm41"><div class="head"><span class="ic">🚐</span><div><h3>Take a relative — ${esc(b.n)}</h3><p>${esc(b.t)} · ${esc(b.place)}. Adults only: children are never touched (the Family Firewall).</p></div></div><div class="lines">
+		${sum10([card10("🎯","Chance",abdCh41(b)+"%"),card10("💵","Cost",money(c),cash>=c?"":"bad"),card10("📅","Held for","up to "+V41.held+" days"),card10("🦅","Each day held","federal heat +"+(.05*b.rk).toFixed(2))])}
+		${T(["Who","Relation","Age","Life",""],F.map(x=>[esc(x.n),esc(x.rel),x.age,esc(x.job),x.minor?`<span class="pill lock">🛡️ never</span>`:s[0]!=="g"?`<span class="pill lock">${esc(s[1])}</span>`:`<button class="buy ${cash>=c?"g":"r"}" data-ab41="${x.i}">🚐 TAKE</button>`]))}</div>
+		<div class="foot"><span style="flex:1"></span><button class="btn" id="alClose">Close</button></div></div>`;
+	m.classList.add("on");$("#alClose").onclick=()=>m.classList.remove("on");
+	m.querySelectorAll("[data-ab41]").forEach(x=>x.onclick=()=>{if(x.classList.contains("r")){toast("Not enough money.");return;}do41("pabd",id,x.dataset.ab41);CLOSE32=1;m.classList.remove("on");});}
+relPop41=stack32(relPop41,id=>"rel41:"+id);
+const _do34_41=do34; do34=function(a,x){if(a==="bm"){setTimeout(()=>bmPop41(x),0);return;}if(a==="frame"){setTimeout(()=>frPop41(x),0);return;}return _do34_41.apply(this,arguments);};
+const ACT41 = {srch:srchGo41,bm:bmGo41,fr:frGo41,pthreat:threat41,pabd:abd41,rel:id=>release41(id)};
+
+/* ---------- the profile: the file on every official, the family of every prosecutor, and the actions ---------- */
+function fileBox41(b){const k=kTxt41(b),l=G.v41.led[k41(b)],P=G.v41.pr[b.id],H=G.v41.held[b.id];
+	let h=`<div class="fb41"><div><h4>⚖️ THE FILE ${ii("What you know about this official: can they be bought, do they have secrets, the material you hold, and the ledger.")}</h4>
+		<div class="fl41"><span class="pill" data-tip="${esc(k[1])}">${k[0]} ${esc(k[1])}</span>${l?`<span class="pill">📒 ${l.mo} months · ${money(l.tot)}</span>`:""}${P&&P.n===b.n?`<span class="pill gold">${P.k==="held"?"🚐 a relative is held":"😠 under pressure"} until ${fmtDate(P.until,1)}</span>`:""}</div>${matHtml41(b)}</div>`;
+	if(isPros41(b)){const F=fam41(b);h+=`<div><h4>👪 FAMILY ${ii("Prosecutors' families: a word about the family, or take an adult relative. Children are named only — they are never touched (the Family Firewall).")}</h4>
+		<div class="fm41">${F.map(x=>`<span class="${x.minor?"mi":""}">${x.minor?"🧸":x.rel==="Spouse"?"💍":x.rel==="Parent"?"👴":"🧑"} <b>${esc(x.n)}</b> ${esc(x.rel.toLowerCase())}, ${x.age} · ${esc(x.job)}${H&&H.n===b.n&&H.rel===x.n?` <em>🚐 with your people</em> <button class="btn ghost" data-rl41="${b.id}">let go</button>`:""}</span>`).join("")||"<span>No family on file.</span>"}</div></div>`;}
+	return h+`</div>`;}
+const _pf41=pf40; pf40=function(n){const r=_pf41.apply(this,arguments);try{const W=who24(n);if(W.off){const bg=$("#modal .bg40");if(bg){bg.insertAdjacentHTML("beforeend",fileBox41(W.off));bg.querySelectorAll("[data-rl41]").forEach(x=>x.onclick=()=>{do41("rel",x.dataset.rl41);prof24(n);});}}}catch(e){console.warn(e);}return r;};
+if(typeof S40!=="undefined"){
+	S40.bribe.st=(n,W)=>{if(!W.off)return ["x","Not an official — nobody to put on the payroll.",""];const b=W.off;if(onPay(b.id))return ["x","Already on your payroll.",""];
+		if((G.honest||{})[b.id])return ["x","They refused the envelope — they cannot be bought.","🗂️ Blackmail works with material."];const nd=bribeNeed(b);if(nd.length)return ["r","Not yet.","Needs "+nd.join(", ")+"."];
+		return cash40(bprice(b))?["g",`Put them on the payroll: ${money(bprice(b))} a month.${G.v41.kn[k41(b)]&&!buy41(b)?" The file says they will refuse.":""}`]:["r",money(bprice(b))+" needed.",""];};
+	S40.blackmail={ic:"🗂️",l:"Blackmail",st:(n,W)=>W.off?bmSt41(W.off):["x","Only officials can be turned this way.",""],go:(n,W)=>{keep40(n);bmPop41(W.off.id);}};
+	S40.frame41={ic:"🎭",l:"Frame",st:(n,W)=>W.off?frSt41(W.off):["x","Only officials can be framed.",""],go:(n,W)=>{keep40(n);frPop41(W.off.id);}};
+	S40.dig41={ic:"🔎",l:"Dig for material",st:(n,W)=>W.off?["g","Send a professional: a search for material."]:["x","Only officials.",""],go:(n,W)=>{keep40(n);srchPop41({b:W.off.id});}};
+	S40.pthreat={ic:"😠",l:"A word about the family",st:(n,W)=>isPros41(W.off)?prSt41(W.off,"t"):["x","Only prosecutors.",""],go:(n,W)=>{do41("pthreat",W.off.id);prof24(n);}};
+	S40.pabduct={ic:"🚐",l:"Take a relative",st:(n,W)=>isPros41(W.off)?prSt41(W.off,"a"):["x","Only prosecutors.",""],go:(n,W)=>{keep40(n);relPop41(W.off.id);}};}
+if(typeof set40==="function"){const _set41=set40;set40=function(n,W,K){let L=_set41.apply(this,arguments);if(W&&W.off&&K==="legal"){L=L.map(k=>k==="invite"?"frame41":k==="scout"||k==="press"?"dig41":k);if(isPros41(W.off))L=L.map(k=>k==="donate"?"pthreat":k==="convince"?"pabduct":k);}return L;};}
+
+/* ---------- the Officials rung popup uses the new buttons ---------- */
+function bmBtn41(b){const s=bmSt41(b),w=matW41(b);return `<button class="buy ${s[0]==="g"?"g":"r"}" data-a34="bm|${b.id}" data-tip="${esc(s[1])}">🗂️ ${w?"material "+w:"no material"}</button>`;}
+function frBtn41(b){const s=frSt41(b);return s[0]==="g"?`<button class="buy g" data-a34="frame|${b.id}">🎭 FRAME</button>`:`<span class="pill lock" data-tip="${esc(s[1])}">🔒 ${esc(s[1].replace(/^Not now: /,""))}</span>`;}
+offRow34=function(b){const need=bribeNeed(b),p=bprice(b),cash=clean()+G.dirty,k=kTxt41(b);
+	const ap=onPay(b.id)?`<button class="btn ghost" data-a34="drop|${b.id}">Drop</button>`:need.length?`<span class="pill lock">🔒 ${esc(need[0])}</span>`:(G.honest||{})[b.id]?"—":`<button class="buy ${cash>=p?"g":"r"}" data-a34="appr|${b.id}">💼 APPROACH</button>`;
+	return [who41(b),esc(b.place),money(p),offStat34(b)+` <span class="pill" data-tip="${esc(k[1])}">${k[0]}</span>`,ap,bmBtn41(b),frBtn41(b)];};
+
+/* ---------- Finances › Bribes & Law: places that turn red, agencies as blocks ---------- */
+const BL41 = {pd:"Police Department",so:"Sheriff's Department",ct:"Courthouse",fbi:"FBI",dea:"DEA",atf:"ATF",cia:"CIA",fc:"Federal Courts",pol:"City Hall & Politics",bd:"Ports, Borders & Roads",mil:"Military",ab:"Abroad",wk:"Ears in the City"};
+function uiB41(){return G.ui.bf41||(G.ui.bf41={c:"na",s:"California",ci:"Los Angeles",d:"",k:"all",q:""});}
+function scope41(F){return F.d?{lv:"dist",v:F.d}:F.ci?{lv:"city",v:F.ci}:F.s?{lv:"state",v:F.s}:F.c?{lv:"cont",v:F.c}:{lv:"world",v:""};}
+function opts41(F){const st=F.c==="na"?[...new Set(HUBS.map(h=>h.state))].sort():[],ci=F.s?HUBS.filter(h=>h.state===F.s).map(h=>h.city):[],di=F.ci==="Los Angeles"?DISTRICTS.map(d=>[d.id,d.n]):[];return {st,ci,di};}
+function kOk41(b,k){if(k==="all")return true;if(k==="pay")return onPay(b.id);if(k==="buy")return !onPay(b.id)&&!(G.honest||{})[b.id];if(k==="mat")return matW41(b)>0;
+	if(k==="none")return !!G.v41.kn[k41(b)]&&kind41(b)==="none";if(k==="unk")return !G.v41.kn[k41(b)]&&!onPay(b.id)&&!(G.honest||{})[b.id];return true;}
+function rbm41(b,w){const cd=cdOk34("b"+b.id)||((G.v41.cd["n"+b.id]||0)>G.t?"on guard":"");return cd?["r","Not now: "+cd+"."]:w?["g","Material "+w+": open the choices."]:["r","No material yet — 🔎 dig first."];}
+function rfr41(b){const n=frNeed34(b)||cdOk34("f"+b.id);return n?["r","Not now: "+n+"."]:["g","Open the four ways."];}
+function row41(b){const p=bprice(b),cash=clean()+G.dirty,need=bribeNeed(b),k=kTxt41(b),w=matW41(b),sb=rbm41(b,w),sf=rfr41(b);
+	const ap=onPay(b.id)?`<button class="btn ghost" data-b41="drop|${b.id}">Drop</button>`:need.length?`<span class="pill lock" data-tip="Needs ${esc(need.join(", "))}">🔒</span>`:(G.honest||{})[b.id]?`<span class="pill lock" data-tip="Refused the envelope">🚫</span>`:`<button class="buy ${cash>=p?"g":"r"}" data-b41="appr|${b.id}">💼 ${money(p)}</button>`;
+	return [who41(b),`${RIC34(b.rk)} ${b.rk}`,esc(b.t),esc(b.place),money(p),esc(effTxt(b)),`<span class="pill ${k[2]}" data-tip="${esc(k[1])}">${k[0]}</span>`,w?`<b class="ok" data-b41="bm|${b.id}">📂 ${w}</b>`:"—",
+		`${ap}<button class="buy ${sb[0]}" data-b41="bm|${b.id}" data-tip="${esc(sb[1])}">🗂️</button><button class="buy ${sf[0]}" data-b41="frame|${b.id}" data-tip="${esc(sf[1])}">🎭</button><button class="buy g" data-b41="dig|${b.id}" data-tip="Dig for material">🔎</button>`];}
+function blPage41(){const F=uiB41(),O=opts41(F),sc=scope41(F),q=(F.q||"").toLowerCase(),V=G.v41;
+	const here=W2.bribes.filter(b=>bribeScopeMatch(b,sc)),list=here.filter(b=>kOk41(b,F.k)&&(!q||(b.n+" "+b.t).toLowerCase().includes(q))),pay=here.filter(b=>onPay(b.id)),all=W2.bribes.filter(b=>onPay(b.id));
+	let h=head10("fin","Finances","Bribes & Law: everyone has a price — or a secret. Pick a place, open an agency, and buy, blackmail or frame the people in it.");
+	try{h+=cdCard14();}catch(e){}
+	h+=sum10([card10("💼","Payroll here",num(pay.length)+" · "+money(pay.reduce((s,b)=>s+bprice(b),0))+"/mo"),card10("📋","Payroll everywhere",num(all.length)+" · "+money(all.reduce((s,b)=>s+bprice(b),0))+"/mo"),
+		card10("🦅","Federal heat",Math.round(G.heatFed||0)+` (−${fedPct()}%)`,(G.heatFed||0)>=40?"bad":""),card10("🚢","Seizure risk","−"+seizePct()+"%"),card10("📂","Files with material",num(Object.keys(V.mat).filter(k=>V.mat[k].some(f=>!f.burned)).length)),card10("🔎","Searches running",V.srch.filter(x=>x.st==="run").length)]);
+	const sel=(k,arr,cur,lab,dis)=>`<label class="pf41 ${dis?"tba":""}">${lab}<select data-bf41="${k}" ${dis?"disabled":""}>${dis?`<option>TBA</option>`:`<option value="">— all —</option>${arr.map(o=>{const v=Array.isArray(o)?o[0]:o,l=Array.isArray(o)?o[1]:o;return `<option value="${esc(v)}" ${cur===v?"selected":""}>${esc(l)}</option>`;}).join("")}`}</select></label>`;
+	h+=`<div class="v9filt bf41"><button class="btn ${!F.c?"gold":"ghost"}" data-bw41="1">🌍 World</button>${sel("c",GEO_WU.world.continents.filter(c=>c.id!=="an").map(c=>[c.id,c.name]),F.c,"Continent",0)}
+		${sel("s",O.st,F.s,"State",!F.c||!O.st.length)}${sel("ci",O.ci,F.ci,"City",!F.s||!O.ci.length)}${sel("d",O.di,F.d,"District",!F.ci||!O.di.length)}<button class="lnk" data-bm41="1">📍 the map's district</button></div>
+		<div class="v9filt">${[["all","All"],["pay","💼 On your payroll"],["buy","💵 Can be approached"],["mat","📂 Material in the file"],["unk","❔ Unknown"],["none","🚫 Untouchable"]].map(([k,l])=>`<button class="btn ${F.k===k?"gold":"ghost"}" data-bk41="${k}">${l}</button>`).join("")}
+		<input class="wq32" id="bq41" placeholder="Find a name or a rank…" value="${esc(F.q||"")}"></div>`;
+	const head=["Name","Rank","Title","Where","$ / month","Each one cuts","Buy?","Material","Payroll · 🗂️ blackmail · 🎭 frame · 🔎 dig"],srt=(a,b)=>b.rk-a.rk||bprice(b)-bprice(a)||a.n.localeCompare(b.n),every=!!q||F.k!=="all",BO=G.ui.bo41||(G.ui.bo41={}),isO=id=>every||!!BO[id],body=(id,L)=>isO(id)?T(head,L.slice(0,150).map(row41))+(L.length>150?`<p class="small">${L.length-150} more — narrow the place or search by name.</p>`:""):"";
+	if(pay.length&&F.k==="all")h+=`<details class="lb33 bl41" data-bl41="pay" ${isO("pay")?"open":""}><summary><span class="li33">💼</span><b>Your payroll here</b><span>${money(pay.reduce((s,b)=>s+bprice(b),0))} a month</span><em>${pay.length}</em></summary>${body("pay",pay.slice().sort(srt))}</details>`;
+	const seen=new Set();h+=OFF34.map(a=>{const L=list.filter(b=>a.r.includes(b.role)).sort(srt);L.forEach(b=>seen.add(b.id));if(!L.length)return "";const py=L.filter(b=>onPay(b.id)).length,mt=L.filter(b=>matW41(b)>0).length;
+		return `<details class="lb33 bl41" data-bl41="${a.id}" ${isO(a.id)?"open":""}><summary><span class="li33">${a.ic}</span><b>${esc(BL41[a.id]||a.n)}</b><span>${a.r.length} ranks · top: ${esc(L[0].t)}${py?` · <b class="ok">${py} yours</b>`:""}${mt?` · 📂 ${mt}`:""}</span><em>${num(L.length)}</em></summary>${body(a.id,L)}</details>`;}).join("");
+	const rest=list.filter(b=>!seen.has(b.id)).sort(srt);if(rest.length)h+=`<details class="lb33 bl41" data-bl41="rest" ${isO("rest")?"open":""}><summary><span class="li33">🗃️</span><b>Others</b><span>arrangements and other seats</span><em>${rest.length}</em></summary>${body("rest",rest.sort(srt))}</details>`;
+	if(!list.length)h+=`<p class="small">Nobody here with that filter — TBA where the file has no seats yet.</p>`;
+	return h;}
+function blBind41(){const F=uiB41(),rp=()=>renderPage("fin");
+	$$("[data-bf41]").forEach(x=>x.onchange=()=>{const k=x.dataset.bf41,v=x.value;if(k==="c"){F.c=v;F.s="";F.ci="";F.d="";}if(k==="s"){F.s=v;F.ci="";F.d="";}if(k==="ci"){F.ci=v;F.d="";}if(k==="d")F.d=v;rp();});
+	$$("[data-bw41]").forEach(x=>x.onclick=()=>{Object.assign(F,{c:"",s:"",ci:"",d:""});rp();});
+	$$("[data-bm41]").forEach(x=>x.onclick=()=>{Object.assign(F,{c:"na",s:"California",ci:"Los Angeles",d:G.ui.sel&&GEO.dist[G.ui.sel]?G.ui.sel:"sla"});rp();});
+	$$("[data-bk41]").forEach(x=>x.onclick=()=>{F.k=x.dataset.bk41;rp();});
+	$$("details.bl41[data-bl41]>summary").forEach(sm=>sm.onclick=e=>{if(F.q||F.k!=="all")return;e.preventDefault();const BO=G.ui.bo41||(G.ui.bo41={}),id=sm.parentElement.dataset.bl41;if(BO[id])delete BO[id];else BO[id]=1;rp();});
+	const q=$("#bq41");if(q){let t=0;q.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{F.q=q.value;rp();const n=$("#bq41");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length);}},300);};}
+	$$("[data-b41]").forEach(x=>x.onclick=e=>{e.stopPropagation();const [a,id]=x.dataset.b41.split("|");if(a==="appr"){if(x.classList.contains("r")){toast("Not enough money.");return;}do34("appr",id);}else if(a==="drop")do34("drop",id);
+		else if(a==="bm")bmPop41(id);else if(a==="frame")frPop41(id);else if(a==="dig")srchPop41({b:id});});}
+extPage26("fin","Bribes & Law",blPage41,blBind41);
+
+/* ---------- Finances › Bribes & Law › Bribe Ledger ---------- */
+function uiL41(){return G.ui.l41||(G.ui.l41={v:"p",m:"",q:""});}
+function ledPage41(){const V=G.v41,F=uiL41(),q=(F.q||"").toLowerCase(),now=ym41(G.t),L=Object.values(V.led),M=Object.keys(V.mon).map(Number).sort((a,b)=>b-a);
+	let h=head10("fin","Finances","The Bribe Ledger: every envelope, written down by itself — per person, per month and in total. Six months of envelopes is blackmail material on the one who took them.");
+	const top=L.slice().sort((a,b)=>b.mo-a.mo)[0];
+	h+=sum10([card10("👥","People paid",num(L.length)),card10("💵","Paid in total",money(L.reduce((s,x)=>s+x.tot,0))),card10("📅","This month",money((V.mon[now]||{tot:0}).tot)),card10("📆","Last month",money((V.mon[now-1]||{tot:0}).tot)),
+		card10("📒","Longest ledger",top?`${esc(top.n)} · ${top.mo} mo`:"—"),card10("🗂️","Ledger is material on",num(L.filter(x=>x.mo>=V41.ledMo).length))]);
+	h+=`<div class="v9filt">${[["p","👥 Per person"],["m","📆 Per month"],["e","🧾 Every envelope"]].map(([k,l])=>`<button class="btn ${F.v===k?"gold":"ghost"}" data-lv41="${k}">${l}</button>`).join("")}
+		<select data-lm41><option value="">📅 Every month</option>${M.map(m=>`<option value="${m}" ${String(F.m)===String(m)?"selected":""}>${ymTxt41(m)}</option>`).join("")}</select>
+		<input class="wq32" id="lq41" placeholder="Filter by name…" value="${esc(F.q||"")}"></div>`;
+	const nm=(n,id)=>{const b=bb41(id);return b&&b.n===n?who41(b):`${esc(n)} <span class="pill">gone</span>`;};
+	if(F.v==="p"){const R=L.filter(x=>!q||x.n.toLowerCase().includes(q)).filter(x=>!F.m||V.rec.some(e=>e.n===x.n&&ym41(e.d)===+F.m)).sort((a,b)=>b.tot-a.tot);
+		h+=`<h3>👥 Per person ${ii("Everyone you ever paid: since when, how many months and how much. From six months the ledger counts as material: one point per six months, at most four.")}</h3>`+(R.length?T(["Name","Seat","Where","First","Last","Months","Paid in total","📒 Material",""],R.map(x=>{const lw=Math.min(V41.ledMax,Math.floor(x.mo/V41.ledMo)),b=bb41(x.id);
+			return [nm(x.n,x.id),esc(x.role),esc(x.place),fmtDate(x.first,1),fmtDate(x.last,1),x.mo,money(x.tot),lw?`<b class="ok">+${lw}</b>`:"—",b&&b.n===x.n&&lw?`<button class="buy g" data-lb41="${b.id}">🗂️ OPEN</button>`:""];})):`<p class="small">The ledger is empty: nobody has taken an envelope yet.</p>`);}
+	else if(F.v==="m"){const mx=Math.max(1,...M.map(m=>V.mon[m].tot));h+=`<h3>📆 Per month</h3>`+(M.length?T(["Month","People paid","Paid",""],M.filter(m=>!F.m||m===+F.m).map(m=>[ymTxt41(m),V.mon[m].n,money(V.mon[m].tot),`<div class="lbar41"><i style="transform:scaleX(${(V.mon[m].tot/mx).toFixed(3)})"></i></div>`])):`<p class="small">No month written down yet.</p>`);}
+	else{const E=V.rec.filter(e=>(!q||e.n.toLowerCase().includes(q))&&(!F.m||ym41(e.d)===+F.m)).slice(0,300);h+=`<h3>🧾 Every envelope ${ii("The last 800 envelopes. Older months stay in the totals per person and per month.")}</h3>`+(E.length?T(["Day","Name","Envelope","Why"],E.map(e=>[fmtDate(e.d,1),nm(e.n,e.id),money(e.a),esc(e.k)])):`<p class="small">No envelope yet.</p>`);}
+	return h;}
+function ledBind41(){const F=uiL41(),rp=()=>renderPage("fin");$$("[data-lv41]").forEach(x=>x.onclick=()=>{F.v=x.dataset.lv41;rp();});const s=$("[data-lm41]");if(s)s.onchange=()=>{F.m=s.value;rp();};
+	const q=$("#lq41");if(q){let t=0;q.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{F.q=q.value;rp();const n=$("#lq41");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length);}},300);};}
+	$$("[data-lb41]").forEach(x=>x.onclick=()=>bmPop41(x.dataset.lb41));}
+addSec26("fin","Bribes & Law","Bribe Ledger");extPage26("fin","Bribe Ledger",ledPage41,ledBind41);
+
+/* ---------- Family & Crew › Recruiting › Professionals ---------- */
+function uiP41(){return G.ui.p41||(G.ui.p41={k:"",s:0,q:""});}
+function proPage41(){const V=G.v41,F=uiP41(),q=(F.q||"").toLowerCase(),PL=pros41(),run=V.srch.filter(x=>x.st==="run"),done=V.srch.filter(x=>x.st==="done");
+	let h=head10("crew","Family & Crew","Professionals: seventy people from all over the world who find what officials hide. Hire one for a search — the material lowers the bribe price and opens blackmail.");
+	h+=sum10([card10("🕵️","Professionals",PL.length),card10("✅","Free now",PL.filter(p=>!busy41(p.id)).length,"ok"),card10("🔎","Searches running",run.length,run.length?"":""),card10("📂","Findings in the file",num(Object.values(V.mat).reduce((s,L)=>s+L.filter(f=>!f.burned).length,0))),
+		card10("⭐","Five stars",PL.filter(p=>p.st===5).length),card10("💵","Spent on searches",money(V.srch.reduce((s,x)=>s+x.cost,0)))]);
+	h+=`<div class="v9filt"><button class="btn ${!F.k?"gold":"ghost"}" data-pk41="">All</button>${PK41.map(([k,ic,l])=>`<button class="btn ${F.k===k?"gold":"ghost"}" data-pk41="${k}">${ic} ${esc(l)}</button>`).join("")}
+		<select data-ps41><option value="0">★ any</option>${[5,4,3,2].map(s=>`<option value="${s}" ${+F.s===s?"selected":""}>${"★".repeat(s)} and up</option>`).join("")}</select><input class="wq32" id="pq41" placeholder="Find a name or a city…" value="${esc(F.q||"")}"></div>`;
+	const nm=id=>{const P=pro41(id);return P?`<b class="pn24" data-p24="${esc(P.n)}">${esc(P.n)}</b>`:"—";},tb=id=>{const b=bb41(id);return b?who41(b):"—";};
+	if(run.length)h+=`<h3>🔎 Searches running</h3>`+T(["Target","Search","Professional","Started","Ends","Chance","Cost"],run.map(x=>{const S=SR41.find(s=>s.id===x.s),P=pro41(x.p),b=bb41(x.b);
+		return [tb(x.b),`${S.ic} ${esc(S.n)}`,nm(x.p),fmtDate(x.t0,1),fmtDate(x.t1,1),b&&P?srchCh41(S,P,b)+"%":"—",money(x.cost)];}));
+	const L=PL.filter(p=>(!F.k||p.k===F.k)&&p.st>=+F.s&&(!q||(p.n+" "+p.from).toLowerCase().includes(q)));
+	h+=`<h3>🕵️ The professionals ${ii("Ranked high → low. ★ quality (1–5), day rate, loyalty (low loyalty talks in bars: someone learns you are digging), heat pull (your own heat per job — unknown until you have used them once) and their own success %. Hire one for a search: the search's base price + the day rate × the days.")}</h3>`;
+	h+=T(["Name","Kind","★","From","Day rate","Loyalty","Heat pull","Success","Jobs","Status",""],L.map(p=>{const R=V.pro[p.id]||{},b=busy41(p.id),x=b?run.find(y=>y.p===p.id):null;
+		return [nm(p.id),`${p.ic} ${esc(p.kl)}`,`<span class="st41">${"★".repeat(p.st)}</span>`,esc(p.from),money(p.rate),`<span class="${p.loy<50?"bad":p.loy>=75?"ok":""}">${p.loy}</span>`,R.kn?"🔥 +"+p.hp:`<span data-tip="Unknown until you hire them once">❔</span>`,p.sc+"%",R.jobs?`${R.ok||0} / ${R.jobs}`:"—",
+			b?`<span class="pill">⏳ until ${fmtDate(x.t1,1)}</span>`:`<span class="pill ok">free</span>`,p.k==="frg"?`<span class="small" data-tip="Forgers build paper trails: 🎭 Frame">for framing</span>`:b?"":`<button class="buy g" data-ph41="${p.id}">🔎 HIRE</button>`];}));
+	const D=done.slice(0,40);if(D.length)h+=`<h3>📂 What they found</h3>`+T(["Day","Target","Search","Professional","Quality","Material","What"],D.map(x=>{const S=SR41.find(s=>s.id===x.s)||{ic:"",n:"?"};
+		return [fmtDate(x.t1,1),tb(x.b),`${S.ic} ${esc(S.n)}`,nm(x.p),`<span class="q41" style="--q:${Q41[x.q||0][1]}">${Q41[x.q||0][0]}</span>`,x.w?"+"+x.w:"—",esc(x.res||"")+(x.leak?" <span class='pill lock'>talked</span>":"")];}));
+	h+=`<details class="lb33"><summary><span class="li33">📋</span><b>The ten searches</b><span>who does them, how long, what they cost and what they can bring</span><em>10</em></summary>${T(["Search","Who","Days","Base price","Material","Can find"],SR41.map(s=>[`${s.ic} <b>${esc(s.n)}</b>`,PK41.find(k=>k[0]===s.k).slice(1).join(" "),s.d,money(s.c),`+${s.w[0]}–${s.w[1]+1}`,esc(s.f.join(" · "))]))}</details>`;
+	return h;}
+function proBind41(){const F=uiP41(),rp=()=>renderPage("crew");$$("[data-pk41]").forEach(x=>x.onclick=()=>{F.k=x.dataset.pk41;rp();});const s=$("[data-ps41]");if(s)s.onchange=()=>{F.s=+s.value;rp();};
+	const q=$("#pq41");if(q){let t=0;q.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{F.q=q.value;rp();const n=$("#pq41");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length);}},300);};}
+	$$("[data-ph41]").forEach(x=>x.onclick=()=>srchPop41({p:x.dataset.ph41}));}
+addSec26("crew","Recruiting","Professionals");extPage26("crew","Professionals",proPage41,proBind41);
+
+Object.assign(ICON26,{"Bribe Ledger":"📒",Professionals:"🕵️"});
+TILE26["fin|Bribe Ledger"]=()=>{const V=G.v41;return [money((V.mon[ym41(G.t)]||{tot:0}).tot)+" this month",false,"envelopes this month"];};
+TILE26["crew|Professionals"]=()=>{const r=G.v41.srch.filter(x=>x.st==="run").length;return [r?r+" searching":"70 for hire",false,r?"searches running":""];};
+TUTOR["fin|Bribes & Law"]="Everyone has a price — or a secret.\nPick a place (World → continent → state → city → district; red TBA means the file has nothing below yet), then open an agency block: ranked high → low. Chips: on your payroll, can be approached, material in the file, unknown, untouchable.\nEach row: 💼 approach (payroll), 🗂️ blackmail (needs material — findings, not loyalty), 🎭 frame (prison or a resignation), 🔎 dig (a professional searches for material).\nNot everyone can be bought, and not everyone has secrets: you learn which when you try or dig.\nTip: bribe first where you can — six months of envelopes is material too, and every point of material lowers the price.";
+TUTOR["fin|Bribe Ledger"]="The Bribe Ledger writes itself: every first month and every monthly envelope.\nViews: per person (since when, months, total, the ledger's material), per month, and every envelope; filter by month and by name.\nTip: from six months the ledger is blackmail material on the one who took the money — one point per six months.";
+TUTOR["crew|Professionals"]="Seventy professionals: detectives, photographers, hackers, accountants, wiretap technicians, ex-cops, journalists, records insiders, charmers and forgers, from all over the world.\nRanked high → low by ★. Hire one for a search (🔎 HIRE): pick the official and the search, see the days, the price, the chance and the colours of what it can bring (grey nothing, green small, blue good, purple strong, gold jackpot).\nTip: loyal professionals do not talk in bars; the heat they pull is unknown until you have used them once.";
 </script>
 <script>
 /* the owner's painted LA map (images/maps/los_angeles.webp) and the district outlines measured on it (data/la_districts.json, tools/measure_districts.py) */

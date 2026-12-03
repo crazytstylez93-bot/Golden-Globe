@@ -661,3 +661,11 @@ Five blocks, all state in `G.v26`. All numbers [PROPOSED].
 **Family portraits (3):** the `famOpen22` wrapper opens the profile; "🌳 Family card" opens the old family card (`FC40`).
 **Tests:** new `tools/tests/v40.js` (24 checks); `v32.js` runs its old-profile checks with `OLD40 = 1`.
 - v40 battery: v40 24 OK; v39b, v39, v38, tabs2, link30, old, mw28, v31–v36 no FAIL; v37 updated for the lieutenant's intimidation (v40) and passes; clickall and audit30 no errors (117 pages, 3,234 clicks); a day 18.8 ms at 401 buildings in audit30 — measured apart: v40 adds nothing measurable (13.6 ms with, 15.3 ms without on the same game; the cost grows with the game's months).
+
+### Session 18, continued: v41 — law & politics
+
+**Asked:** the owner's points 5, 12, 21, 22 and the prosecutors (cases point 8); then push and merge.
+**Built:** officials take envelopes or not and have secrets or not (unknown until approached or searched); material from 10 searches by 70 professionals (Family & Crew › Recruiting › Professionals) and from the ledger; the bribe price falls with material; Blackmail and Frame popups with four choices and their % each (also from the Officials rungs and the profile); the Bribe Ledger (Finances › Bribes & Law › Bribe Ledger); Bribes & Law rebuilt (place filters red TBA, agency blocks ranked high → low, the payroll's heat numbers lowered); prosecutors' families with a word about the family and taking an adult relative (children never); the frozen "sting at a drop" cases fixed (new ones and old saves).
+**Also:** the v41–v46 build order written into HANDOVER (owner, Session 18).
+**Tests:** new `tools/tests/v41.js` (24 checks); `v31.js` now checks that the open agency blocks of Bribes & Law survive the daily redraw (the page has no inner scroll boxes any more). Battery: every test clean; clickall 119 pages / 2,471 clicks and audit30 no errors. audit30 first showed Bribes & Law as the slowest page (0.46 s), so each agency block now draws its rows only when opened.
+

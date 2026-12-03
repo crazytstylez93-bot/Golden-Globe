@@ -23,12 +23,12 @@ await p.evaluate(()=>{Q31[$("#v-crew table[data-k31]").dataset.k31]="";renderPag
 r=await p.evaluate(()=>{const res={};const run=(t,s,sec,fn)=>{G.ui.sub[t]=s;G.ui.sec26[t+"|"+s]=sec;showTab(t);renderPage(t);G.playing=true;const v=$("#v-"+t);fn.set(v);
 	UI31.mv=0;UI31.wh=0;UI31.down=0;AR30.t=0;AR30.d=-1;AR30.cost=1;G.t+=1;const t0=AR30.t;autoRef30();const re=AR30.t!==t0;const out=fn.get($("#v-"+t));G.playing=false;return Object.assign({re},out);};
 	res.crews=run("crew","Crews","Crews",{set:v=>{const d=[...v.querySelectorAll("details")];d.forEach(x=>x.open=false);d[3].open=true;d[7].open=true;v.scrollTop=900;},get:v=>{const d=[...v.querySelectorAll("details")];return {open:d.map((x,i)=>x.open?i:-1).filter(i=>i>=0),scroll:v.scrollTop};}});
-	{G.ui.sub.fin="Bribes & Law";G.ui.sec26["fin|Bribes & Law"]="Bribes & Law";showTab("fin");renderPage("fin");const bx=()=>[...$("#v-fin").querySelectorAll(SCR31)].filter(x=>x.scrollHeight>x.clientHeight+20);bx().forEach((x,i)=>x.scrollTop=40+i*30);
-	 UI31.mv=0;UI31.wh=0;UI31.down=0;const before=$("#v-fin").firstElementChild;CLOCK30=1;LASTA30=0;renderPage("fin");CLOCK30=0;res.bribes={re:$("#v-fin").firstElementChild!==before,box:bx().map(x=>x.scrollTop)};}
+	{G.ui.sub.fin="Bribes & Law";G.ui.sec26["fin|Bribes & Law"]="Bribes & Law";showTab("fin");renderPage("fin");const bx=()=>[...$("#v-fin").querySelectorAll("details.bl41")];bx().forEach((x,i)=>x.open=i===1||i===3);   /* v41: the page is agency blocks now (no inner scroll boxes): the open blocks must stay open */
+	 UI31.mv=0;UI31.wh=0;UI31.down=0;const before=$("#v-fin").firstElementChild;CLOCK30=1;LASTA30=0;renderPage("fin");CLOCK30=0;res.bribes={re:$("#v-fin").firstElementChild!==before,box:bx().map((x,i)=>x.open?i:-1).filter(i=>i>=0)};}
 	G.playing=true;UI31.mv=performance.now();AR30.t=0;AR30.d=-1;G.t+=1;const t1=AR30.t;autoRef30();res.waited=AR30.t===t1;
 	UI31.mv=0;UI31.down=1;AR30.t=0;AR30.d=-1;G.t+=1;const t2=AR30.t;autoRef30();res.waitedDown=AR30.t===t2;UI31.down=0;G.playing=false;return res;});
 console.log(JSON.stringify(r));ok(r.crews.re&&r.bribes.re,"redraw ran");ok(JSON.stringify(r.crews.open)==="[3,7]","open folds stay open "+JSON.stringify(r.crews.open));ok(Math.abs(r.crews.scroll-900)<2,"page scroll kept ("+r.crews.scroll+")");
-ok(r.bribes.box.length&&r.bribes.box.every((x,i)=>Math.abs(x-(40+i*30))<2),"inner scroll boxes kept "+JSON.stringify(r.bribes.box));ok(r.waited&&r.waitedDown,"no redraw while the mouse moves or a button is held");
+ok(JSON.stringify(r.bribes.box)==="[1,3]","Bribes & Law: open agency blocks kept "+JSON.stringify(r.bribes.box));ok(r.waited&&r.waitedDown,"no redraw while the mouse moves or a button is held");
 /* 3. a full trap house */
 r=await p.evaluate(()=>{const H=houses25(),h=H[0];const cr=G.sc24.crews;cr.forEach(c=>c.trap=h.id);G.stash.coke=5000;G.stash.meth=5000;const before={coke:G.stash.coke,meth:G.stash.meth};
 	const need=cr.reduce((s,c)=>s+needWk25(c),0);supply25();const used=before.coke-G.stash.coke+before.meth-G.stash.meth;const C=cr[0];

@@ -625,3 +625,14 @@ Details: docs/SESSION_NOTES.md › Session 8.
 - **Social actions:** three sets of twelve (our own people, legal people, other gangs' people) and a family set for children; green possible, red not ready or unwilling (why + what makes them willing), grey impossible.
 - **Every skill is used:** mission risk, heist roles, street sales, cash runs, laundering, labs, haggling.
 - **Tasks and promotions:** every position can bring a task on the 1st (accept, pay, days, success by skill); people six months in a seat or the best earner of a district ask to move up (YES / LATER / NO); ignored asks cost loyalty. Family & Crew › The Organisation › Asks & Tasks.
+
+## 28. v41 — law & politics  [DECIDED 2026-12-03, built in v41; numbers PROPOSED]
+
+- **Who can be bought:** every official takes envelopes or not, and has secrets or not (four kinds: both, envelopes only, secrets only, untouchable). Unknown until you approach or dig; known per seat holder.
+- **Material:** findings from searches plus the ledger (six months of envelopes = one point, at most four). Blackmail needs material, not loyalty; every point lowers the bribe price 5% (at most 40%); findings stack. A failed blackmail burns the material.
+- **Blackmail (four choices):** a quiet word (half price), the envelope (a quarter), resign or else (the seat is filled again), the inside man (free; the cases in their area lose ground every month; 6% a month it comes out). **Frame (four ways):** product in the car, a paper trail (a forger), a staged scandal (resign), a sting by our own cops (prison).
+- **Professionals:** 70 in ten kinds (detective, photographer, hacker, forensic accountant, wiretap technician, ex-cop, journalist, records insider, the charmer, forger) from all over the world; 1–5 ★, day rate, loyalty (a disloyal one talks in a bar), heat pull (unknown until used), success %. **Ten searches** with days, price and a quality colour: grey nothing, green small, blue good, purple strong, gold jackpot.
+- **The Bribe Ledger:** fills itself on the first month and every 1st; per person, per month and every envelope.
+- **Bribes & Law:** place filters that turn red TBA where nothing is below; agencies as blocks ranked high → low; local heat ×0.6; federal heat 0 / 0.5 / 1% on ranks 1–3.
+- **Prosecutors:** a seeded family (spouse, children, a parent — derived, never stored). A word about the family (free work for 120 days, cases −15) or take an adult relative (free while held, up to 60 days, cases −25, federal heat each day). Children are named only and never touched (Family Firewall).
+- **Fix:** the Plug's "sting at a drop" cases were filed with their words swapped and froze; new ones file correctly and old saves are repaired.
