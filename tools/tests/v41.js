@@ -28,15 +28,15 @@ r=await p.evaluate(id=>{const b=bb41(id);let n=0;while(matW41(b)<6&&n<12){const 
 console.log(JSON.stringify(r));ok(r.w>0&&r.p1<r.p0,"findings stack and lower the bribe price ("+r.p0+" → "+r.p1+", material "+r.w+")");
 const BID=await p.evaluate(()=>{const b=W2.bribes.filter(x=>matW41(x)>0).sort((a,c)=>matW41(c)-matW41(a))[0];return b.id;});
 /* 5. the blackmail popup: four choices with % */
-r=await p.evaluate(id=>{bmPop41(id);const m=$("#modal");return {on:m.classList.contains("on"),ch:m.querySelectorAll(".cc41").length,pct:[...m.querySelectorAll(".cc41 em")].map(e=>e.textContent),mf:m.querySelectorAll(".mf41").length};},BID);
-console.log(JSON.stringify(r));ok(r.on&&r.ch===4&&r.mf>0,"blackmail popup: four choices and the material");await p.evaluate(()=>{$$('.stamp').forEach(s=>s.style.display='none');});await p.waitForTimeout(600);await p.screenshot({path:'shots/v41_blackmail.png'});
-r=await p.evaluate(id=>{const b=bb41(id);let tries=0;while(!onPay(id)&&tries<8){G.v34.cd["b"+id]=0;G.v41.cd["n"+id]=0;if(!matW41(b)){(G.v41.mat[k41(b)]=G.v41.mat[k41(b)]||[]).push({w:6,s:"bug",q:4,txt:"test",t:G.t});}bmGo41(id,"env");tries++;}
+r=await p.evaluate(id=>{bmPop41(id);const m=$("#modal");return {on:m.classList.contains("on"),ch:m.querySelectorAll(".cc41").length,pct:[...m.querySelectorAll(".cc41 em")].map(e=>e.textContent),mf:m.querySelectorAll(".lv42 .lc42").length};},BID);
+console.log(JSON.stringify(r));ok(r.on&&r.ch===4&&r.mf>0,"blackmail popup: four choices and the material to pick (v42)");await p.evaluate(()=>{$$('.stamp').forEach(s=>s.style.display='none');});await p.waitForTimeout(600);await p.screenshot({path:'shots/v41_blackmail.png'});
+r=await p.evaluate(id=>{const b=bb41(id);let tries=0;while(!onPay(id)&&tries<8){G.v34.cd["b"+id]=0;G.v41.cd["n"+id]=0;if(!matW41(b)){(G.v41.mat[k41(b)]=G.v41.mat[k41(b)]||[]).push({w:6,s:"bug",q:4,txt:"test",t:G.t});}SEL42={n:b.n,ids:lev42(b.n).map(f=>f.id)};G.t+=1;bmGo41(id,"env");tries++;}
 	$("#modal").classList.remove("on");return {pay:onPay(id),bm:!!G.v34.bm[id],tries,price:bprice(b),full:_bp34(b)};},BID);
 console.log(JSON.stringify(r));ok(r.pay&&r.bm&&r.price<r.full,"the envelope: on the payroll at a quarter ("+r.tries+" tries)");
 /* 6. frame popup */
 r=await p.evaluate(()=>{const b=W2.bribes.find(x=>x.role==="judge"&&!onPay(x.id));frPop41(b.id);const m=$("#modal");const o={ch:m.querySelectorAll(".fr41 .cc41").length,pct:[...m.querySelectorAll(".cc41 em")].map(e=>e.textContent)};
 	const n0=b.n;let t=0;while(b.n===n0&&t<10){G.v34.cd["f"+b.id]=0;frGo41(b.id,"scandal");t++;}o.changed=b.n!==n0;o.t=t;$("#modal").classList.remove("on");return o;});
-console.log(JSON.stringify(r));ok(r.ch===4&&r.changed,"frame popup: four ways; a staged scandal empties the seat ("+r.t+" tries)");await p.evaluate(()=>{const b=W2.bribes.find(x=>x.role==="judge");frPop41(b.id);});await p.waitForTimeout(600);await p.screenshot({path:'shots/v41_frame.png'});
+console.log(JSON.stringify(r));ok(r.ch===12&&r.changed,"frame popup: twelve ways; a staged scandal empties the seat ("+r.t+" tries)");await p.evaluate(()=>{const b=W2.bribes.find(x=>x.role==="judge");frPop41(b.id);});await p.waitForTimeout(600);await p.screenshot({path:'shots/v41_frame.png'});
 await p.evaluate(()=>$("#modal").classList.remove("on"));
 /* 7. the ledger fills itself */
 r=await p.evaluate(()=>{const L=W2.bribes.filter(b=>b.role==="patrol"&&b.scope==="d:sla");L.forEach(b=>{if(!onPay(b.id)){G.honest&&delete G.honest[b.id];b.honest=false;approach(b.id);}});$("#modal").classList.remove("on");
@@ -51,15 +51,15 @@ console.log(JSON.stringify(r));ok(r.t&&r.a>2&&r.m>2&&r.e>2&&r.tut,"Bribe Ledger 
 await p.evaluate(()=>{$$("#v-fin [data-lv41]")[0].click();});await p.screenshot({path:'shots/v41_ledger.png'});
 /* 8. Professionals: 70, ranked high → low */
 r=await p.evaluate(()=>{G.ui.sub.crew="Recruiting";G.ui.sec26["crew|Recruiting"]="Professionals";showTab("crew");renderPage("crew");const v=$("#v-crew");const P=pros41();
-	return {n:P.length,kinds:new Set(P.map(x=>x.k)).size,st:[1,2,3,4,5].map(s=>P.filter(x=>x.st===s).length),sorted:P.every((x,i)=>!i||P[i-1].st>=x.st),rows:v.querySelectorAll("[data-ph41]").length,t:/Professionals/.test(v.innerText),tut:!!TUTOR["crew|Professionals"],w:document.documentElement.scrollWidth};});
-console.log(JSON.stringify(r));ok(r.n===70&&r.kinds===10&&r.sorted&&r.rows>40&&r.tut,"70 professionals in 10 kinds, ranked ★ high → low");ok(r.w<=2560,"no sideways scroll ("+r.w+")");await p.screenshot({path:'shots/v41_pros.png'});
+	return {n:allPros41().length,known:P.length,kinds:new Set(P.map(x=>x.k)).size,st:[1,2,3,4,5].map(s=>P.filter(x=>x.st===s).length),sorted:P.every((x,i)=>!i||P[i-1].st>=x.st),rows:v.querySelectorAll("[data-ph41]").length,t:/Professionals/.test(v.innerText),tut:!!TUTOR["crew|Professionals"],w:document.documentElement.scrollWidth};});
+console.log(JSON.stringify(r));ok(r.n===100&&r.known>=10&&r.kinds===10&&r.sorted&&r.rows>=10&&r.tut,"100 professionals (v41b), "+r.known+" known, 10 kinds, ranked ★ high → low");ok(r.w<=2560,"no sideways scroll ("+r.w+")");await p.screenshot({path:'shots/v41_pros.png'});
 r=await p.evaluate(()=>{$("#v-crew [data-ph41]").click();const m=$("#modal");const o={on:m.classList.contains("on"),ss:m.querySelectorAll(".s41").length,dis:m.querySelectorAll(".s41[disabled]").length};
 	$("#tq41").value="mayor";$("#tq41").dispatchEvent(new Event("input"));const t=m.querySelector("[data-tg41]");if(t)t.click();o.qb=!!m.querySelector(".qb41");o.go=!!$("#go41");return o;});
 console.log(JSON.stringify(r));ok(r.on&&r.ss===10&&r.dis>=7&&r.qb&&r.go,"search popup: pick the official, the search and the pro; the quality colours");await p.screenshot({path:'shots/v41_search.png'});
 await p.evaluate(()=>$("#modal").classList.remove("on"));
 /* 9. prosecutors: family, threat, take a relative (adults only) */
-r=await p.evaluate(()=>{const b=W2.bribes.find(x=>x.role==="da"&&x.scope==="c:Los Angeles");const F=fam41(b);prof24(b.n);const m=$("#modal");
-	const o={fam:!!m.querySelector(".fm41"),file:!!m.querySelector(".fb41"),acts:[...m.querySelectorAll("[data-a40]")].map(x=>x.dataset.a40),F:F.map(x=>x.rel+":"+x.age)};return o;});
+r=await p.evaluate(()=>{W2.bribes.filter(x=>PROS41.includes(x.role)).forEach(x=>G.v41.fk[x.n]={t:G.t,by:"test"});const b=W2.bribes.find(x=>x.role==="da"&&x.scope==="c:Los Angeles");const F=fam41(b);prof24(b.n);const m=$("#modal");
+	const o={fam:!!m.querySelector(".fb41b .fx41")||!F.length,file:!!m.querySelector(".fb41"),acts:[...m.querySelectorAll("[data-a40]")].map(x=>x.dataset.a40),F:F.map(x=>x.rel+":"+x.age)};return o;});
 console.log(JSON.stringify(r));ok(r.fam&&r.file&&r.acts.includes("pthreat")&&r.acts.includes("pabduct")&&r.acts.includes("frame41")&&r.acts.includes("dig41"),"a prosecutor's profile: the file, the family and the new actions");
 await p.waitForTimeout(700);await p.screenshot({path:'shots/v41_prosecutor.png'});
 r=await p.evaluate(()=>{const L=W2.bribes.filter(x=>PROS41.includes(x.role));const b=L.find(x=>fam41(x).some(y=>y.minor)&&fam41(x).some(y=>!y.minor))||L[0];relPop41(b.id);const m=$("#modal");
