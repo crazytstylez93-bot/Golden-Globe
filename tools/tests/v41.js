@@ -58,7 +58,7 @@ r=await p.evaluate(()=>{$("#v-crew [data-ph41]").click();const m=$("#modal");con
 console.log(JSON.stringify(r));ok(r.on&&r.ss===10&&r.dis>=7&&r.qb&&r.go,"search popup: pick the official, the search and the pro; the quality colours");await p.screenshot({path:'shots/v41_search.png'});
 await p.evaluate(()=>$("#modal").classList.remove("on"));
 /* 9. prosecutors: family, threat, take a relative (adults only) */
-r=await p.evaluate(()=>{W2.bribes.filter(x=>PROS41.includes(x.role)).forEach(x=>G.v41.fk[x.n]={t:G.t,by:"test"});const b=W2.bribes.find(x=>x.role==="da"&&x.scope==="c:Los Angeles");const F=fam41(b);prof24(b.n);const m=$("#modal");
+r=await p.evaluate(()=>{W2.bribes.filter(x=>PROS41.includes(x.role)).forEach(x=>G.v41.fk[x.n]={t:G.t,by:"test"});const uq=x=>W2.bribes.filter(y=>y.n===x.n).length===1,b=W2.bribes.find(x=>x.role==="da"&&x.scope==="c:Los Angeles"&&uq(x))||W2.bribes.find(x=>PROS41.includes(x.role)&&uq(x));const F=fam41(b);prof24(b.n);const m=$("#modal");
 	const o={fam:!!m.querySelector(".fb41b .fx41")||!F.length,file:!!m.querySelector(".fb41"),acts:[...m.querySelectorAll("[data-a40]")].map(x=>x.dataset.a40),F:F.map(x=>x.rel+":"+x.age)};return o;});
 console.log(JSON.stringify(r));ok(r.fam&&r.file&&r.acts.includes("pthreat")&&r.acts.includes("pabduct")&&r.acts.includes("frame41")&&r.acts.includes("dig41"),"a prosecutor's profile: the file, the family and the new actions");
 await p.waitForTimeout(700);await p.screenshot({path:'shots/v41_prosecutor.png'});
