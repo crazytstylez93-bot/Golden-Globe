@@ -786,3 +786,10 @@ Built from the owner's list (new 1, 2) with the Session 19 answers (no wedding-d
 - **Pages** open inside the frame (below the top bar, left of the rail, above the dock).
 - **Hover cards** stick after 3 seconds so the mouse can go into them; ✕ (or Esc, or a click elsewhere) closes them. Popups still layer (Close returns to the one below).
 - The second map window keeps its own layout. Test `tools/tests/v47.js` (26 checks).
+
+## Session 19, later (3 Dec 2026): v48 — Old-World Heraldic in every tab, and the overlap check
+
+- **The look (golden rule 11):** every page is parchment in a thin gold frame; the page title is an engraved name on a bordeaux ribbon; section tabs are small ribbons; cards are cream with gold edges; tables have ink-dark text on parchment; green buttons are olive, red ones bordeaux; no bright colours anywhere.
+- **Each tab's touch:** Finances banknote engraving (olive ribbon), Operations ledger lines, Logistics grid paper and a typewriter face, Underworld black and blood red (the one dark page), Reputation a newspaper masthead, Missions manila folders, Family & Crew album corners, Projects a sepia architect's grid, Dossier a CONFIDENTIAL stamp, Codex a drop cap, Menu plain parchment.
+- **The owner's check ("nothing overlaps in any tab and sub tab"):** every tab and section (131 pages) was audited by script for overlapping text, text cut off at the edge, sideways scrolling, pages under the frame and low contrast, in a new game and in a richer one. Found and fixed: the Connections Board legend sat on the last gang card and its title was cut off (the board is taller now); the money float under the top bar ran over the news ticker (now a dark pill on top); toasts sat over the bottom of every page (now in the empty strip left of the dock, side by side, two lines at most). Contrast: 169 low-contrast spots brought down to two deliberate ones (the 👑 on a seal, the faint watermark numbers on the Organigram).
+- The map window keeps its own look. Test `tools/tests/v48.js` (runs the overlap and contrast audits too).
