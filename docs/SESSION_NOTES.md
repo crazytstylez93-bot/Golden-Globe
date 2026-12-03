@@ -739,3 +739,13 @@ Built from the owner's list (new 1, 2) with the Session 19 answers (no wedding-d
 - **Profile:** traits, who they like (top five green and red, hover for the breakdown, how related), a small family tree (or the derived family of an outsider).
 - **Page:** Family & Crew › Luis & Family › Hearts (cards, filters, weddings, couples, likes / dislikes, the dice, the trait table) with a tutorial.
 - Test `tools/tests/v44.js` (34 checks); battery green.
+
+## Session 19, later (3 Dec 2026): v45 — Holdings & assets (and the capo row)
+
+- **The capo row (owner's screenshot):** the capo seats sit on their own row under the Underboss and the Consigliere, ＋ at the end.
+- **Holdings drill-down:** five brass pillars, the holding's plates (Luis, two co-founders; VACANT pulses red with ACTIVATE), branch tabs with the Head of Board and manager plates and every building (manager, output, profit, laundered this month, 📍 ⬆ 📜) and a ＋ box. The family pizzerias and Nonna's Cuts show in their branch.
+- **RENT next to BUY** in the buy window for trap and safe houses (deposit now, rent on the 1st, no upkeep). END LEASE gives half the deposit back.
+- **Sell anything:** a three-day live sale (bids every day, ACCEPT early or WITHDRAW, SOLD on day three); upgrades add nothing. Warehouses, labs and HQs are stripped first (a bar, cost and days; the building is off meanwhile) — sold as is: heat +20 and a case against the owners on paper.
+- **The landlord:** after a robbery, a raid or a crackdown a notice to quit may come (50 letters, a wax seal, a 30-day stamp): A end the lease, B an envelope, C more rent, D lean on him (three ways); each once, with its %. When the days run out the locks are changed.
+- **Nonna's Cuts:** BUY THE OWNERS OUT opens a sit-down with Vincent (four offers: money against the family's trust); the shop joins Virelli Cultural Holdings with Vincent as manager.
+- Test `tools/tests/v45.js` (24 checks).
