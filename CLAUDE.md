@@ -63,6 +63,8 @@ A single-file HTML management game: from a small-time hustler in South Los Angel
 
 - **v39b:** the building file (no new state; week cache `INV39B`, seen weeks `SEEN39B`). `BF39B` per type (colour, accent, icon, movement, description), `bf39b(id)` (through `stack32`), `rowsFor39b` (rows of boxes per type), `inv39b` (weekly inventory), `stat39b` (the five stat popups `#bpo39b`), `month39b` / `value39b` / `level39b` / `crew39b` / `space39b`; the `openLocation` wrapper opens it for owned buildings, `OLD39B` = 1 for "📜 Full file" (the old file); actions `do39b` / `ACT39B` / `CMDS.act39b` (before ⬆ / ➕ the file pushes itself so Close redraws it). CSS `/* v39b: the building file */`.
 
+- **v40:** the profile (owner's sketch 2). State in `G.v40` (`v40Fix`: lv, xp, bs, cd, rp, since, pq, asks, hist, seq, log, msg); numbers `V40`. `prof24` wrapper → `pf40(n)` / `bind40` (`OLD40` = 1 for "📜 Old profile"; `famOpen22` wrapper sends family portraits to the profile, `FC40` for "🌳 Family card"; `appoint24` stacked with Back → Close). Kinds `kind40` (ours, legal, gang, minor, luis, dead), actions `S40` / `SET40` / `st40` (green / red / grey with why and fix), `keep40` (redraw on Close); level `lv40` / `xp40` (`G.xp` mission levels map in), `sk32` wrapper adds the level to the three best skills (`skBase40` = raw); `SKU40` (where each skill is used), `BEST40` / `best40`; boosts `BST40` / `hasB40` / `canB40`; positions `pos40` / `posPeople40`; skills and boosts in systems: `riskOf`, `hSkill`, `why24`, `cvRisk`, `launderCap`, `chance36`, `monthlyProduction`, `giveXp` wrappers; tasks `TK40` (`fill40`, `tasks40Count` ≥ 1,000), `mkTask40`, promotion wants `want40`, `asksMonthly40` (1st of the month) / `daily40` / `askGo40`; page `askPage40` (Family & Crew › The Organisation › Asks & Tasks); actions `do40` / `ACT40X` / `CMDS.act40`. CSS `/* v40: the profile */`.
+
 ## Invariants
 
 - At the start Luis owns only the two family pizzerias (Hard rule 1). Old saves must always load and upgrade by themselves; never ask for a new game.
@@ -79,7 +81,7 @@ A single-file HTML management game: from a small-time hustler in South Los Angel
 - Test the map window: `openMapWindow()` → the new page (`ctx.waitForEvent('page')`).
 - Old saves: delete the newest version's fields from a saved `G`, put it in localStorage, reload.
 - `G` is a script-level `let`, not `window.G`: wait with `typeof G!=='undefined'`.
-- The test battery is in `tools/tests/` (run from that folder after `mkdir -p shots`): `tabs2`, `clickall`, `link30`, `old`, `mw28`, `audit30` (heavy game), `sim30` (20 years), `v31`, `prof31` (profile a big save), `v32`, `v33`, `v34`, `v35`, `v36`, `v37`, `v38`, `v39`, `v39b`. Next version: **v40**, a new block after v39 in the HTML.
+- The test battery is in `tools/tests/` (run from that folder after `mkdir -p shots`): `tabs2`, `clickall`, `link30`, `old`, `mw28`, `audit30` (heavy game), `sim30` (20 years), `v31`, `prof31` (profile a big save), `v32`, `v33`, `v34`, `v35`, `v36`, `v37`, `v38`, `v39`, `v39b`, `v40`. Next version: **v41**, a new block after v40 in the HTML.
 
 ## Standing rules (details in docs/SESSION_NOTES.md and GOLDEN_RULES.md)
 

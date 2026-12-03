@@ -3,7 +3,7 @@ const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:2560,height:1440}});const p=await ctx.newPage();const errs=[];
 p.on('pageerror',e=>errs.push(e.message+' @'+(e.stack||'').split('\n')[1]));p.on('dialog',d=>d.dismiss().catch(()=>{}));
 await p.goto('file:///home/user/Golden-Globe/GOLDEN_GLOBE.html');await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(500);
-await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.remove("on");});
+await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.remove("on");if(typeof OLD40!=='undefined')OLD40=1;});   /* v40: these checks are about the old profile (📜 Old profile) */
 const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);let r;
 /* 1. the family */
 r=await p.evaluate(()=>{const P=G.fam22.p,a=n=>P[n]?age22(P[n]):null;return {luis:a("Luis Virelli"),nina:a("Nina Virelli"),danny:a("Daniel “Danny” Virelli"),rosie:a(ROSIE22),gianna:(P["Gianna Virelli"]||{}).job,

@@ -42,8 +42,8 @@ r=await p.evaluate(()=>{const s=$("#v-ops [data-f37='flow|cont']");s.value="eu";
 console.log(JSON.stringify(r));ok(r.a>=1&&r.tba,"Europe: the filters behind it turn red, TBA");ok(r.rows>=1&&r.cleared==="{}","North America › California › Los Angeles shows the sets; ☐ All clears");
 /* 6. ranks */
 r=await p.evaluate(()=>{const h=G.own.find(o=>o.id==="own_h24"),c=G.sc24.crews.find(x=>x.trap===h.id),d=DISTRICTS.find(x=>x.id===c.dist);const f0=why24(c,d)[0],w0=why24(c,d)[1];
-	const cand=G.crew.filter(n=>n!=="Luis Virelli"&&crewStatus(n)==="idle");do37("lt",[h.id,cand[0]]);do37("cmd",cand[1]);const f1=why24(c,d)[0];return {f0:+f0.toFixed(3),f1:+f1.toFixed(3),w0,lt:ltOf37(h),cmd:cmdOf37(),st:G.crewState[cand[0]].st,cmdD:(G.sc24.cmd[cand[1]]||[]).length};});
-console.log(JSON.stringify(r));ok(/no lieutenant/.test(r.w0)&&/no commander/.test(r.w0),"a set of 3+ without ranks says why it sells less");ok(r.lt&&r.cmd&&Math.abs(r.f1-r.f0-.2)<.001,"lieutenant + commander: −15% becomes +5% ("+r.f0+" → "+r.f1+")");
+	const cand=G.crew.filter(n=>n!=="Luis Virelli"&&crewStatus(n)==="idle");do37("lt",[h.id,cand[0]]);do37("cmd",cand[1]);const f1=why24(c,d)[0],g=typeof SKU40!=="undefined"?Math.round((sk32(ltOf37(h)).itm-5)*.01*1000)/1000:0;return {f0:+f0.toFixed(3),f1:+f1.toFixed(3),g:Math.abs(g)>=.005?g:0,w0,lt:ltOf37(h),cmd:cmdOf37(),st:G.crewState[cand[0]].st,cmdD:(G.sc24.cmd[cand[1]]||[]).length};});
+console.log(JSON.stringify(r));ok(/no lieutenant/.test(r.w0)&&/no commander/.test(r.w0),"a set of 3+ without ranks says why it sells less");ok(r.lt&&r.cmd&&Math.abs(r.f1-r.f0-.2-r.g)<.002,"lieutenant + commander: −15% becomes +5% ("+r.f0+" → "+r.f1+(r.g?", v40 the lieutenant's intimidation "+r.g:"")+")");
 ok(/^lieutenant/.test(r.st)&&r.cmdD>=20,"the lieutenant is busy with the set; the commander covers every LA district ("+r.cmdD+")");
 r=await p.evaluate(()=>{const h=G.own.find(o=>o.id==="own_h24");rankPop37(h.id,"lt");const n=$$("#modal [data-rk37]").length;$("#modal").classList.remove("on");return n;});ok(r>=2,"the lieutenant picker lists candidates best first ("+r+")");
 /* 7. a runner bought here */
