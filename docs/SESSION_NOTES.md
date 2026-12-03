@@ -757,3 +757,13 @@ Built from the owner's list (new 1, 2) with the Session 19 answers (no wedding-d
 - **Hover card:** tier, the holder (SEATED) or VACANT, four lines of flair, WHEN FILLED / WHEN LEFT EMPTY with the real effect (the one that applies is lit), who may sit.
 - **The Blood Rules** on the right: six numbered boxes (01–06) with an icon badge, the Italian rule, the English line and what it means at the table.
 - Test `tools/tests/v45b.js` (14 checks).
+
+## Session 19, later (3 Dec 2026): v46 — Blood & the Circle
+
+- **⚔️ Blood** on every adult target's profile (gangs, officials, legal people; ours go to the Council; children never — the Family Firewall): Kill (8 types: the street, a car bomb, poison at dinner, a rooftop, an accident, a boat trip, a forged suicide note, he never comes home), Abduct (6: a van, a stranger at the bar, a fake police stop, from his home, a driver at LAX, a sit-down that isn't), Torture. Each type green / red / grey with why and the fix; who does it (a specialist or two of ours), the chance table, price, days, heat, case weight.
+- **Specialists:** 60 from 28 cities (hitmen, snipers, poisoners, kidnappers, interrogators, cleaners, forgers), ★–★★★★★, retainer + a fee per job. Dossier: a bordeaux passport with the false name, an ADMITTED / DETAINED stamp at LAX, the flight line on a world map. Stopped at the border → the FBI holds him 14 days, then he talks unless a lawyer gets him out.
+- **Cells:** prisoners in a trap house, safe house, warehouse, farm or below deck; the heat bar climbs daily (a hidden cell cuts it to 30%); at 100 he is found (a kidnap case). Ransom, let go, move, finish (a cleaner hides the body).
+- **The interrogation board:** tick what to learn (names, places, dirt on an official, what the police have, routes, money — each with its %), pick one of 20 methods (the files' ten Catholic-noir ones and ten more: the soundproofed chapel, the villa's spa room, the storm drain, the photograph …), who asks; the camera cuts to black, then the results — false leads and deaths possible.
+- **Missions › The Circle:** Cells; The Council (12 chairs around a bordeaux table, each vote lights or blows out a candle, the Pope votes last; seven sentences); Sit-downs (an oval table per gang and per cartel, their four leaders ???? until met; our four chosen by hand, one set for gangs and one for cartels).
+- **Asks:** 🎭 OTHER next to NO — eight Crusader Kings answers. **👊 Rough up** (an assault report 55%). Hate between our own can turn into fights and, rarely, a killing.
+- Test `tools/tests/v46.js` (44 checks).
