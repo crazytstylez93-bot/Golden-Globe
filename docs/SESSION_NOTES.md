@@ -749,3 +749,11 @@ Built from the owner's list (new 1, 2) with the Session 19 answers (no wedding-d
 - **The landlord:** after a robbery, a raid or a crackdown a notice to quit may come (50 letters, a wax seal, a 30-day stamp): A end the lease, B an envelope, C more rent, D lean on him (three ways); each once, with its %. When the days run out the locks are changed.
 - **Nonna's Cuts:** BUY THE OWNERS OUT opens a sit-down with Vincent (four offers: money against the family's trust); the shop joins Virelli Cultural Holdings with Vincent as manager.
 - Test `tools/tests/v45.js` (24 checks).
+
+## Session 19, later (3 Dec 2026): v45b — the royal Organigram
+
+- **Look (owner's Godfather poster):** the Organigram sits on cream parchment with a double gold frame and corner brackets, a green crest with a crown, LA CATTEDRALE in bold serif with a green ribbon (THE HIERARCHY), two flickering candles and a count of seats filled / vacant.
+- **Boxes:** every seat is a cream card with gold corners, a round dark-green badge with a line icon on top, an arched gold portrait frame with a slow sheen, a green ribbon title; vacant seats are dashed with a pulsing red wax seal. Divisions are green medallions; the connectors are gold.
+- **Hover card:** tier, the holder (SEATED) or VACANT, four lines of flair, WHEN FILLED / WHEN LEFT EMPTY with the real effect (the one that applies is lit), who may sit.
+- **The Blood Rules** on the right: six numbered boxes (01–06) with an icon badge, the Italian rule, the English line and what it means at the table.
+- Test `tools/tests/v45b.js` (14 checks).
