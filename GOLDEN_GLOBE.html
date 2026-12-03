@@ -1355,6 +1355,106 @@ details.lb33.dd36>summary,details.lb33.dp36>summary{grid-template-columns:44px 2
 .ln42 path{fill:none;stroke-width:2.5}.ln42 path.k{stroke:#b5281f}.ln42 path.u{stroke:rgba(40,30,20,.5);stroke-dasharray:6 6}
 .cs42s{cursor:pointer}
 @media (prefers-reduced-motion:reduce){.lc42.on{transform:none}}
+/* v43: fleet, parking & places */
+.pop.fp43{width:min(1560px,96vw)}
+.g43{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.bx43{border:1px solid #a88b5c;border-radius:8px;padding:8px 10px;background:rgba(255,250,235,.45);min-width:0}
+.bx43 h4{margin:0 0 6px;color:#6b1a14;letter-spacing:.05em}
+.bx43 select{width:100%;max-width:100%}
+.bx43 table td:last-child{white-space:normal}
+.sp43{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin-top:8px}
+.sb43{display:flex;flex-direction:column;gap:2px;padding:6px;border:1px solid #a88b5c;border-radius:6px;background:#f4ead2;opacity:.62;font-size:12px;min-width:0}
+.sb43.fit{opacity:1;cursor:pointer;transition:transform .15s}.sb43.fit:hover{transform:translateY(-1px)}
+.sb43.on{border:2px solid #1f6b4a;box-shadow:0 0 0 2px rgba(31,107,74,.3)}.sb43.fit.full{border-color:#8e1f1a}
+.sb43 i{font-style:normal;font-size:20px}.sb43 .btn{font-size:11px;padding:1px 4px;margin-top:3px;color:#2a1c12;border-color:#6b4a26}
+.no43{color:#8e1f1a;font-weight:bold;margin:6px 0}
+.cw43{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.cw43 a{cursor:pointer}
+.ck43{display:block;margin:4px 0}
+.tot43{font-size:14px;color:#2a1c12}.bt43{display:flex;gap:8px;align-items:center}
+.gt43{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:12px 0}
+.gtb43{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:8px;align-items:center;text-align:left;padding:8px 10px;border:1px solid #8a6d2c;border-radius:8px;background:linear-gradient(180deg,#3a2a16,#22170c);color:#f3e2b5;cursor:pointer;min-width:0}
+.gtb43 i{grid-row:1/3;font-style:normal;font-size:24px}.gtb43 b{font-size:14px}.gtb43 span{grid-column:2;font-size:12px;color:#e6d4a8}
+.gtb43 em{grid-row:1/3;grid-column:3;font:700 22px/1 Georgia,serif;color:#e6c46c;font-style:normal}
+.gtb43.on{border-color:#e6c46c;box-shadow:0 0 0 2px #e6c46c inset;background:linear-gradient(180deg,#5a4020,#2e1f0e)}.gtb43.emp{opacity:.6}
+.vl43{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin:6px 0}
+.vc43{display:flex;gap:8px;align-items:center;padding:8px 10px;border:1px solid #6b4a26;border-radius:8px;background:rgba(30,20,10,.55);cursor:pointer;min-width:0;transition:transform .15s}
+.vc43:hover{transform:translateY(-1px);border-color:#e6c46c}.vc43.st{border-left:4px solid #c0281c}
+.vc43 i{font-style:normal;font-size:26px}.vc43 div{display:flex;flex-direction:column;min-width:0}
+.vc43 b,.vc43 span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vc43 span{font-size:12px}
+.vc43.add{border-style:dashed}
+.pop.pk43{width:min(1400px,96vw)}.pk43 .vc43{background:#f4ead2;color:#2a1c12}.pk43 h4{margin:10px 0 4px;color:#6b1a14}
+.pkb43{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}.pkb43 em{font-style:normal;font-weight:bold}
+.pop.cal43{width:min(1060px,96vw)}
+.cn43{display:flex;align-items:flex-start;gap:12px;justify-content:center}
+.mo43{flex:1;min-width:0}.mo43 h4{margin:0 0 6px;text-align:center;color:#6b1a14}
+.cg43{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cg43 b{font-size:12px;text-align:center}
+.cg43 span{text-align:center;padding:7px 0;border-radius:5px;border:1px solid #c8b28a;background:#f7efdb;cursor:pointer;font-family:var(--type)}
+.cg43 span.past{opacity:.35;cursor:default}.cg43 span.busy{background:#e6c46c}.cg43 span.today{background:#2e7d3a;color:#fff;border-color:#1f5a28}
+.cg43 span.sel{background:#2456a8;color:#fff;border-color:#163a75}.cg43 span.today.sel{box-shadow:0 0 0 3px #2e7d3a inset}
+.lg43 span{display:inline-block;margin-right:14px;font-weight:bold}.lg43 .today{color:#2e7d3a}.lg43 .sel{color:#2456a8}.lg43 .busy{color:#a8801a}
+#cal43c{position:fixed;left:50%;bottom:22px;z-index:35;display:flex;flex-direction:column;gap:2px;padding:10px 18px;background:linear-gradient(180deg,#3a2a16,#1d140b);border:2px solid #e6c46c;border-radius:10px;color:#f3e2b5;box-shadow:0 8px 30px #000a;opacity:0;transform:translate(-50%,20px);pointer-events:none;transition:opacity .4s,transform .4s}
+#cal43c.on{opacity:1;transform:translate(-50%,0);pointer-events:auto;cursor:pointer}
+.pop.nc43,.pop.fin43{width:min(1000px,96vw)}
+.qt43{font-style:italic;color:#5a3a1a}
+.ppl43{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0}
+.pc43{display:flex;flex-direction:column;gap:2px;padding:8px;border:1px solid #a88b5c;border-radius:8px;background:#f4ead2;cursor:pointer;min-width:0}
+.pc43 i{font-style:normal;font-size:26px}.pc43 span{color:#6b1a14;font-weight:bold;font-size:12px}.pc43 em{font-size:12px}.pc43.dead{opacity:.55}
+.s43{cursor:pointer}
+@media (prefers-reduced-motion:reduce){#cal43c,.vc43,.sb43.fit{transition:none}.vc43:hover,.sb43.fit:hover{transform:none}}
+/* v43b: vacations */
+.pop.vb43b{width:min(1800px,96vw)}.pop.rv43b{width:min(1500px,96vw)}.pop.bh43b{width:min(1100px,96vw)}
+.tg43b,.md43b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.md43b{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tr43b{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:6px 8px;border:1px solid #a88b5c;border-radius:7px;background:#f4ead2;color:#2a1c12;cursor:pointer;text-align:left;min-width:0;transition:transform .15s}
+.tr43b:hover{transform:translateY(-1px)}.tr43b i{font-style:normal;font-size:20px}.tr43b b{font-size:13px}.tr43b span{font-size:11px;color:#5a3a1a}
+.tr43b.on{border:2px solid #1f6b4a;background:#e3f0dc;box-shadow:0 0 0 2px rgba(31,107,74,.25)}.tr43b.lk{opacity:.5;cursor:default}.tr43b.lk:hover{transform:none}
+.ln43b{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0}.ln43b b{font-size:15px}
+.wl43b{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}
+.wc43b{display:inline-flex;flex-wrap:wrap;align-items:center;gap:3px 5px;padding:3px 7px;border:1px solid #a88b5c;border-radius:14px;background:#f7efdb;font-size:12px;max-width:100%}
+.wc43b a{cursor:pointer;font-weight:bold;color:#2a1c12}.wc43b a.x{color:#8e1f1a;font-weight:bold}.wc43b em{font-style:normal;font-size:11px;color:#6b4a26;flex-basis:100%}
+.wc43b.luis{border-color:#b8860b;background:#fbefc8}.wc43b.kid{border-style:dashed}.wc43b.out{opacity:.75}.wc43b.out a.x{color:#1f6b4a}
+.vb43b details.hm43b summary{cursor:pointer;font-weight:bold;margin-top:6px}
+.bl43b td:last-child{text-align:right;white-space:nowrap}.bl43b td{font-size:12px;padding:2px 4px}
+.tot43b{font-size:16px;margin:6px 0;color:#2a1c12;text-align:right}.tot43b b{font:700 22px/1 Georgia,serif;color:#6b1a14}.tot43b.big b{font-size:30px}
+.gn43b{display:flex;flex-wrap:wrap;gap:4px}.gn43b span{padding:2px 7px;border-radius:10px;background:#e8dcbc;font-size:12px;font-weight:bold;color:#2a1c12}.gn43b span.r{background:#f0c8bd;color:#8e1f1a}
+.pk43b tr[data-pk43b]{cursor:pointer}.pk43b tr.on td{background:#e3f0dc}.pk43b tr.lk td{opacity:.5}.pk43b td:first-child{font-size:16px;width:24px;text-align:center}
+.no43b{color:#8e1f1a;font-weight:bold;font-size:12px}
+.vb43b .pk43b td,.vb43b .pk43b td b{color:#2a1c12}.vb43b .pk43b td:last-child{font-family:inherit;font-size:12px;color:#5a3a1a}.vb43b .pk43b tr.lk td b{color:#6b4a26}
+.vb43b .v9filt .btn.ghost{color:#2a1c12;border-color:#8a6d2c;background:#f4ead2}.vb43b .v9filt .btn.gold{color:#2a1c12}
+.fx43b b.L{color:#1f4f8a}.fx43b b.U{color:#6b1a14}.fx43b b.r{color:#b3501a}
+.tk43b{display:flex;align-items:center;gap:16px;padding:14px 20px;border-bottom:2px dashed #a88b5c;background:linear-gradient(90deg,#f4e3b8,#f7efdb 60%,#ecd9a8)}
+.tk43b .ic{font-size:46px}.tk43b small{text-transform:uppercase;letter-spacing:.12em;color:#6b1a14;font-weight:bold}.tk43b h2{margin:2px 0;font:700 34px/1.05 Georgia,serif;color:#2a1c12;text-transform:uppercase;letter-spacing:.06em}.tk43b p{margin:0;color:#5a3a1a}
+.rv43b.sea .tk43b{background:linear-gradient(90deg,#cfe3ea,#eef5f2 60%,#bcd6df)}
+.sea43b{display:block;width:100%;height:120px;background:linear-gradient(180deg,#e9f2f1,#cfe3ea)}.sea43b .wv{fill:none;stroke:#6fa3b5;stroke-width:3;opacity:.6}.sea43b .rt{fill:none;stroke:#1f4f8a;stroke-width:3;stroke-dasharray:9 7}
+.sea43b circle{fill:#f7efdb;stroke:#1f4f8a;stroke-width:3}.sea43b text{font:700 14px Georgia,serif;fill:#1d2a3a}.sea43b .sh{font-size:22px}
+.rc43b{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px}.rc43b h4{margin:10px 0 4px;color:#6b1a14}
+.dl43b{display:flex;flex-direction:column;gap:5px}.dy43b{display:flex;flex-wrap:wrap;gap:3px 10px;padding:6px 10px;border-left:4px solid #b8860b;background:#f7efdb;border-radius:0 6px 6px 0}
+.rv43b.sea .dy43b{border-left-color:#1f4f8a}.dy43b b{flex-basis:100%;color:#2a1c12}.dy43b span{color:#5a3a1a;font-size:13px}.dy43b em{font-style:normal;font-size:13px}
+.pl43b{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px;margin:10px 0}
+.pc43b{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border:1px solid #8a6d2c;border-radius:9px;background:linear-gradient(180deg,#3a2a16,#22170c);color:#f3e2b5;cursor:pointer;min-width:0;transition:transform .15s}
+.pc43b:hover{transform:translateY(-2px);border-color:#e6c46c}.pc43b.vy{background:linear-gradient(180deg,#1f3346,#121e2a);border-color:#4f7a96}.pc43b.add{border-style:dashed;background:rgba(30,20,10,.5)}
+.pt43b{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.pt43b b{font:700 17px/1.15 Georgia,serif;color:#f6dc92;min-width:0}.pt43b em{font-style:normal;color:#e6c46c;font-weight:bold;white-space:nowrap}
+.sm43b{font-size:12px;color:#e6d4a8;overflow-wrap:anywhere}.ti43b{display:flex;gap:6px;font-size:18px}.nc43b{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:#e6d4a8}.fr43b{font-size:12px;color:#cdb98a}.fr43b b{color:#f6dc92}
+.pc43b .bt43{margin-top:4px}
+.vb43bp{border:1px solid #a88b5c;border-left:4px solid #1f4f8a;border-radius:6px;padding:6px 10px;margin:0 0 8px;background:#eef3f2}.vb43bp h4{margin:0 0 4px;color:#1f4f8a}.vb43bp p{margin:2px 0;font-size:13px}
+@media (prefers-reduced-motion:reduce){.tr43b,.pc43b{transition:none}.tr43b:hover,.pc43b:hover{transform:none}}
+/* v43c: the owner's fixes */
+.as43c{margin:8px 0}
+.cpr43c{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.add43c{opacity:.85}.add43c:hover{opacity:1}.add43c .pl43c{display:flex;align-items:center;justify-content:center;font:700 34px Georgia,serif;color:#6b4a26;border:2px dashed #6b4a26;width:92px;height:108px;background:#efe2c0}
+.cg43c{display:grid;grid-template-columns:repeat(3,auto);gap:10px 14px;justify-content:center}
+.tier26 small{display:block;font:9px Georgia,serif;letter-spacing:1px;text-align:center;opacity:.8}
+.af43b{margin:0 0 8px 6px;width:auto}#v-crew>.af43b,#v-crew .af43b[data-afall43c]{display:inline-block;width:auto}.af43r{padding:2px 7px;margin-left:4px}
+.ws26 .af43b{display:block;width:100%;margin:6px 0 10px}
+.af43c{width:min(1100px,92vw)}.af43c .t43c{width:100%;border-collapse:collapse}.af43c .t43c th,.af43c .t43c td{padding:4px 8px;border-bottom:1px solid #c9b28a;color:#2a1c12;text-align:left}
+.af43c .t43c tr.no td{opacity:.55}.af43c .tw{max-height:52vh;overflow:auto}
+.tot43c{display:flex;gap:24px;margin-top:10px;font:15px Georgia,serif;color:#2a1c12}
+.rw43c{cursor:help}
+.ch43c{width:min(1200px,94vw)}.cg43cp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cs43c{position:relative;border:1px solid #8a6a3a;border-radius:6px;padding:10px 10px 8px 40px;background:#efe2c0;color:#2a1c12}
+.cs43c b{font:700 15px Georgia,serif}.cs43c p{margin:4px 0 6px;font:13px Georgia,serif}
+.cs43c .cn43c{position:absolute;left:8px;top:8px;width:24px;height:24px;border-radius:50%;background:#6b1a14;color:#f3e3b8;display:flex;align-items:center;justify-content:center;font:700 13px Georgia,serif}
+.cs43c.done{background:#e3efd0;border-color:#4a7a2a}.cs43c.part{border-color:#b8860b}
+.cs43c .cqb26{height:6px}
 </style>
 </head>
 <body>
@@ -16474,6 +16574,1091 @@ const _dt42=dayTick; dayTick=function(day){const r=_dt42.apply(this,arguments);i
 	if(dateOf(day).d===1){Object.keys(G.v42.law).forEach(id=>{const x=law42(id);if(!x){delete G.v42.law[id];return;}if(clean()+G.dirty<x.ret){delete G.v42.law[id];openCases().forEach(c=>{if(c.law42===id)c.law42="";});alert({ic:"⚖️",cat:"law",title:`${x.n} walked`,lines:["The retainer was not paid."]});return;}pay17(x.ret);G.v42.law[id].paid+=x.ret;});
 		gen42(day);mergeMonthly42(day);ratMonthly42(day);abMonthly42();}}catch(e){console.warn("v42",e);}return r;};
 const _nd42=needs13; needs13=function(){const out=_nd42.apply(this,arguments);try{const R=G.v42.raid.filter(x=>x.st==="set"&&x.hu&&!x.cov.length);if(R.length){const o=own42(R[0].o);out.unshift({ic:"📣",k:"need",t:`A raid on ${nmB42(o)} on ${fmtDate(R[0].day,1)} — and no cover yet.`,b:["📣 Raids & Taps","tab","fin","Raids & Taps"]});}}catch(e){}return out;};
+</script>
+<script>
+/* ================= GOLDEN GLOBE — v43: FLEET, PARKING & PLACES (owner, Session 19).
+   Parking: every building has boxes — 🅿️ street (cars and bikes; free, but the police and thieves see them), 🏠 garage, 🚛 yard (trucks),
+   ⚓ dock (boats, on the coast), 🛫 airstrip (planes, out of the city, under the radar); chosen in the buy window or added later with ＋
+   (price and days). The Fleet BUY popup: the start building and its space, the receiver, buy and upkeep, travel time, trips and kg a month,
+   the automatic crew — and the same popup for a vehicle you own (move it, change the route, seats, sell). Fleet in provider groups (crew,
+   trap-house, warehouse, lab providers, raw cargo, shipping home, idle) with the place filter and a market in seven type tabs, bikes to
+   planes; a vehicle picker for every building (only the types that fit, your free vehicles first). Raw cargo: farm → warehouse → lab
+   overseas moves raw Queens Powder between continents on the 1st, by the vehicles on the route. Nonna's Cuts on the LA map with its file
+   (Vincent runs it, Mando manages, Frankie works the block; a holding buys the owners out in v45). Plan / Host opens a calendar (today
+   green, the chosen days blue), a card when it starts and a pausing popup with the reward when it ends; 🥂 on the map for 30 days.
+   State in G.v43 (pk, pend, cal, done, seq, log); per vehicle f.p43 (street) and f.to43 (receiver, or "crew"). Numbers [PROPOSED] in V43. */
+"use strict";
+const V43 = {street:{trap:2,safe:2,front:2,hq:2,wh:1,lab:1,farm:2,house:2},add:{gar:[15000,7],yard:[40000,14],dock:[120000,30],air:[250000,45]},maxAdd:4,
+	steal:.012,search:.03,searchHeat:2,rawLoss:.01,trips:60,actLen:[1,1,1,1,2,3],seal:30};
+function v43Fix(g){if(!g)return g;const V=g.v43=g.v43||{};if(!V.pk||typeof V.pk!=="object"||Array.isArray(V.pk))V.pk={};["pend","cal","done","log"].forEach(k=>{if(!Array.isArray(V[k]))V[k]=[];});V.seq=V.seq||0;return g;}
+const _ns43=newState; newState=function(){return v43Fix(_ns43.apply(this,arguments));};
+const _up43=upgrade; upgrade=function(g){const r=_up43.apply(this,arguments);v43Fix(r||g);return r;};
+try{if(typeof G!=="undefined"&&G)v43Fix(G);}catch(e){}
+function log43(x){const V=G.v43;V.log.unshift([Math.floor(G.t),x]);if(V.log.length>100)V.log.length=100;}
+const ACT43 = {};
+function do43(k,...a){if(MAPWIN){post(window.opener,{gg:"cmd",c:"act43",a:[k,...a]});toast("Sent to the management screen.");return;}const f=ACT43[k];if(f)return f(...a);}
+CMDS.act43=a=>do43(...a);
+
+/* =====================================================================
+   1. PARKING — street, garage, yard, dock, airstrip
+   ===================================================================== */
+const SPOT43 = {street:["🅿️","Street","cars and bikes · free, but the police and thieves see them"],gar:["🏠","Garage","cars, vans and SUVs · safe"],yard:["🚛","Yard","trucks · safe"],dock:["⚓","Dock","boats · only on the coast"],air:["🛫","Airstrip","planes · out of the city, under the radar"]};
+const CLS43 = {car:["gar","street"],truck:["yard"],boat:["dock"],plane:["air"]};
+const bld43=id=>id==="house"||id==="stash"?id:id==="crew"?null:(G.own||[]).find(o=>o.id===id)||null;
+const idOf43=o=>o==="house"||o==="stash"?o:o.id;
+const nmO43=o=>o==="house"?"The Florence house":o==="stash"?"The LA stash":o?String(o.name||"?").split(" — ")[0]:"—";
+const kd43=o=>o==="house"?"trap":o==="stash"?"stash":o?o.k:"";
+const dist43=o=>o==="house"||o==="stash"||!o?"sla":o.dist;
+const plN43=o=>o==="house"||o==="stash"?"South LA":((findPlace(o.dist)||{}).n||o.dist||"");
+function tags43(o){if(!o||typeof o!=="object")return [];const d=findPlace(o.dist)||{};return d.t||[];}
+const coast43=o=>{const t=tags43(o);return t.includes("coast")||t.includes("port");};
+const radar43=o=>!!o&&typeof o==="object"&&(o.k==="farm"||(["wh","lab"].includes(o.k)&&tags43(o).some(x=>["rural-agri","mountain","desert","tropical-jungle","border","airport"].includes(x))));
+function canAdd43(o,k){if(!o||typeof o!=="object")return false;if(k==="gar")return true;if(k==="yard")return ["wh","lab","farm","hq","front"].includes(o.k);if(k==="dock")return ["wh","farm"].includes(o.k)&&coast43(o);if(k==="air")return radar43(o);return false;}
+const extra43=o=>(o&&typeof o==="object"&&G&&G.v43&&G.v43.pk[o.id])||{};
+function street43(o){if(o==="house")return V43.street.house;if(!o||typeof o!=="object"||!v10Ready(o))return 0;return V43.street[o.k]||0;}
+const _cap43=v10Cap;
+v10Cap=function(o){const c=_cap43(o);try{if(!G||!G.v43||!o)return c;if(o!=="house"&&!v10Ready(o))return c;const x=extra43(o);c.car+=(x.gar||0)+street43(o);c.truck+=x.yard||0;c.boat+=x.dock||0;c.plane+=x.air||0;}catch(e){}return c;};
+function spotOf43(f){const V=VBY[f.v];if(!V)return "gar";if(V.c==="car")return f.p43==="street"?"street":"gar";return CLS43[V.c][0];}
+function spots43(o,skip){const c=_cap43(o),x=extra43(o),ready=o==="house"||v10Ready(o),id=idOf43(o);
+	const S={street:{cap:street43(o)},gar:{cap:c.car+(ready?x.gar||0:0)},yard:{cap:c.truck+(ready?x.yard||0:0)},dock:{cap:c.boat+(ready?x.dock||0:0)},air:{cap:c.plane+(ready?x.air||0:0)}};
+	Object.values(S).forEach(s=>s.used=0);(G.fleet||[]).forEach(f=>{if(f.g===id&&f.id!==skip&&VBY[f.v])S[spotOf43(f)].used++;});Object.values(S).forEach(s=>s.free=Math.max(0,s.cap-s.used));return S;}
+function free43(o,cls,skip){const S=spots43(o,skip);return CLS43[cls].reduce((s,k)=>s+S[k].free,0);}
+function hosts43(cls,skip){return ["house",...(G.own||[])].filter(o=>{const S=spots43(o,skip);return CLS43[cls].some(k=>S[k].cap>0);});}
+/* every purchase lands in the garage first, the street when the garage is full */
+let PREF43=null;
+const _vb43=v10Buy; v10Buy=function(vid,gid){const n=(G.fleet||[]).length;const r=_vb43.apply(this,arguments);
+	try{if((G.fleet||[]).length>n){const f=G.fleet[G.fleet.length-1],V=VBY[f.v];if(V&&V.c==="car"){const S=spots43(bld43(f.g)||"house",f.id),w=PREF43&&PREF43.sp;if((w==="street"&&S.street.free>0)||S.gar.free<=0)f.p43="street";else delete f.p43;}}}catch(e){}return r;};
+ACT43.pk=(oid,k)=>{const o=bld43(oid);if(!o||typeof o!=="object"||!canAdd43(o,k)){toast("This place cannot take that.");return;}const have=(extra43(o)[k]||0)+G.v43.pend.filter(p=>p.o===oid&&p.k===k).length;
+	if(have>=V43.maxAdd){toast("At most "+V43.maxAdd+" extra "+SPOT43[k][1].toLowerCase()+" spaces here.");return;}const [c,d]=V43.add[k];if(clean()+G.dirty<c){toast("Not enough money: "+money(c)+".");return;}
+	payAny(c);G.v43.pend.push({o:oid,k,ready:Math.max(Math.floor(G.t),Math.ceil(o.ready||0))+d});log43(`${SPOT43[k][0]} ${SPOT43[k][1]} ordered at ${nmO43(o)} (${money(c)}).`);toast(`${SPOT43[k][0]} ${SPOT43[k][1]} ordered at ${nmO43(o)} — ready in ${d} days.`);renderAll();};
+function pkDaily43(day){const V=G.v43;if(!V.pend.length)return;V.pend=V.pend.filter(p=>{if(day<p.ready)return true;const o=bld43(p.o);if(o&&typeof o==="object"){const x=V.pk[p.o]=V.pk[p.o]||{};x[p.k]=(x[p.k]||0)+1;
+	alert({ic:SPOT43[p.k][0],cat:"ops",title:`${SPOT43[p.k][1]} ready`,lines:[`${nmO43(o)}: one more ${SPOT43[p.k][1].toLowerCase()} space.`]});}return false;});}
+/* the street is watched: once a week a car there can be searched (heat) or stolen (never one a crew or a driver uses) */
+function streetWeek43(day){const U=used43();let gone=0;(G.fleet||[]).slice().forEach(f=>{const V=VBY[f.v];if(!V||V.c!=="car"||spotOf43(f)!=="street"||f.v==="civic")return;const A=bld43(f.g),r=rng(G.seed+"|st43|"+f.id+"|"+day)();
+	if(r<V43.steal&&!U.has(f.id)){f.crew.forEach(n=>{G.crewState[n]={st:"idle",until:0};});G.fleet=G.fleet.filter(x=>x!==f);gone++;alert({ic:"🚨",cat:"ops",title:`Stolen: ${V.n}`,lines:[`Parked on the street at ${nmO43(A)} — gone in the night. A garage would have kept it.`]});log43(`🚨 ${V.n} stolen from the street at ${nmO43(A)}.`);}
+	else if(r<V43.steal+V43.search){const d=dist43(A);if(G.heat&&d)G.heat[d]=clamp((G.heat[d]||0)+V43.searchHeat,0,100);log("ops",`👮 The police looked through the ${V.n} on the street at ${nmO43(A)}: heat +${V43.searchHeat}.`);}});
+	if(gone)v10SyncDel();}
+
+/* =====================================================================
+   2. ROUTES — start building → receiver, trips and kg a month, raw cargo overseas
+   ===================================================================== */
+function used43(){const s=new Set();try{const D=G.sc24||{};Object.values(D.drv||{}).forEach(L=>(L||[]).forEach(x=>x&&x.veh&&s.add(x.veh)));(D.scouts||[]).forEach(x=>x&&x.veh&&s.add(x.veh));(D.raids||[]).forEach(x=>x&&x.veh&&s.add(x.veh));
+	Object.values((G.v37&&G.v37.drv)||{}).forEach(d=>d&&d.veh&&s.add(d.veh));}catch(e){}return s;}
+const raw43ok=x=>x.k==="lab"&&(x.make==="gr"||x.make==="lg"||!x.make);
+function recv43(gid){const o=bld43(gid);if(!o||typeof o!=="object")return [];const own=(G.own||[]).filter(x=>x.id!==o.id);
+	if(o.k==="farm")return own.filter(x=>x.k==="wh"||raw43ok(x));
+	if(o.k==="lab")return [...own.filter(x=>x.k==="wh"),"stash"];
+	if(o.k==="wh")return own.filter(x=>x.k==="trap"||x.k==="wh"||raw43ok(x));
+	return [];}
+const pool43=o=>o==="house"||o==="stash"||!o?"la":((findPlace(o.dist)||{}).cont||"la");
+const poolN43=k=>k==="la"?"Los Angeles":(CNAME21[k]||k);
+function grp43(f,U){if(U&&U.has(f.id))return "crew";if(f.to43==="crew")return "crew";const V=VBY[f.v]||{},A=bld43(f.g),B=f.to43?bld43(f.to43):null;
+	if(B){const ka=kd43(A),kb=kd43(B);if(kb==="trap")return "trap";if(kb==="lab")return ka==="wh"?"raw":"lab";if(kb==="wh")return ka==="farm"?"raw":"wh";if(kb==="stash")return "wh";}
+	if(V.c==="boat"||V.c==="plane")return "ship";return "idle";}
+const GRP43 = [["crew","🛵","Crew providers","cars and bikes for street crews, runners, scouts and cash runs"],["trap","💣","Trap-house providers","warehouse → trap house"],["wh","🏦","Warehouse providers","lab → warehouse or the LA stash"],
+	["lab","⚗️","Lab providers","farm → lab"],["raw","🌿","Raw cargo","farm → warehouse → lab overseas"],["ship","🚢","Shipping home","boats and planes that bring stock home on the 1st"],["idle","💤","Idle","free vehicles — give them a job"]];
+function trip43(V,A,B){return v10Trip(A,B,V.c,V.spd);}
+function trips43(t){return clamp(Math.floor(30/Math.max(.05,2*t.days)),1,V43.trips);}
+function kgMo43(V,A,B){if(!V||!A||!B||B==="crew")return 0;return trips43(trip43(V,A,B))*(V.cap+(V.hc||0));}
+function why43(V,A,B){if(!V||!A||!B||B==="crew")return "";const km=v10Km(A,B);
+	if((V.c==="car"||V.c==="truck")&&v10Mode(A,B)==="plane")return "No road between them — it needs a boat or a plane.";
+	if(V.c==="boat"&&B!=="stash"&&!coast43(B))return "The receiver is not on the coast — a boat cannot land there.";
+	if(V.c==="plane"&&km>V.rng)return `Out of range: ${num(Math.round(km))} km, it flies ${num(V.rng)} km.`;
+	if(V.c==="car"&&km*1.3>V.rng)return `Too far for it: ${num(Math.round(km*1.3))} km by road, its range is ${num(V.rng)} km.`;
+	return "";}
+const kgOf43=f=>{if(!f.to43||f.to43==="crew"||!VBY[f.v])return 0;const A=bld43(f.g),B=bld43(f.to43);return A&&B&&!why43(VBY[f.v],A,B)?kgMo43(VBY[f.v],A,B):0;};
+function link43(A,to){try{if(!A||typeof A!=="object"||!to||to==="crew"||A.to)return;if(v10LinkTargets(A).some(x=>x.id===to))v10Link(A.id,to);}catch(e){}}
+/* raw cargo between continents moves on the 1st, before the labs cook: farm → warehouse first, then warehouse → warehouse, then → lab */
+function raw43(){const out=[],ord={farm:0,wh:1};
+	(G.fleet||[]).filter(f=>f.to43&&f.to43!=="crew"&&VBY[f.v]).map(f=>({f,A:bld43(f.g),B:bld43(f.to43)}))
+		.filter(x=>x.A&&x.B&&typeof x.A==="object"&&typeof x.B==="object"&&["farm","wh"].includes(x.A.k)&&["wh","lab"].includes(x.B.k)&&v10Ready(x.A)&&v10Ready(x.B)&&!why43(VBY[x.f.v],x.A,x.B))
+		.sort((a,b)=>ord[a.A.k]-ord[b.A.k]||(a.B.k==="lab")-(b.B.k==="lab")).forEach(({f,A,B})=>{const sa=sourceOf(A),sb=sourceOf(B);if(sa===sb)return;const have=sa.qp||0;if(have<.1)return;
+			const V=VBY[f.v],kg=Math.round(Math.min(have,kgMo43(V,A,B))*10)/10,loss=Math.round(kg*V43.rawLoss*V.stars*10)/10;sa.qp=have-kg;sb.qp=(sb.qp||0)+kg-loss;
+			out.push(`${V.ic} ${nmO43(A)} → ${nmO43(B)}: ${num(kg,1)} kg raw${loss?` (${num(loss,1)} kg lost on the way)`:""}`);});
+	if(out.length){log("ops","🌿 Raw cargo moved — "+out.join(" · "));log43("🌿 "+out.join(" · "));}return out;}
+const _mp43=monthlyProduction; monthlyProduction=function(){try{if(G&&G.v43)raw43();}catch(e){console.warn("v43 raw",e);}return _mp43.apply(this,arguments);};
+/* the crew: the best idle people who fit the seats, driving first */
+const drvSk43=n=>{try{return (sk32(n)||{}).drv||0;}catch(e){return 0;}};
+function cand43(V){const c=G.crew.filter(n=>n!=="Luis Virelli"&&crewStatus(n)==="idle"&&v10SeatFits(n,V.c));return c.sort((a,b)=>drvSk43(b)-drvSk43(a));}
+function autoCrew43(f){const V=VBY[f.v];if(!V)return [];const C=cand43(V),L=[];while(f.crew.length<V.crew&&C.length){const n=C.shift();f.crew.push(n);G.crewState[n]={st:"crewing the "+V.n.toLowerCase(),until:1e9};L.push(n);}return L;}
+function upk43(V,seated){const W=VWAGE[V.c]||0;return Math.max(300,V.mo-V.crew*W)+Math.max(0,V.crew-seated)*W;}
+function def43(grp,cls){const H=hosts43(cls).filter(o=>free43(o,cls)>0),kind={trap:"wh",wh:"lab",lab:"farm",raw:"farm"}[grp];
+	const A=(kind&&H.find(o=>kd43(o)===kind))||(grp==="raw"&&H.find(o=>kd43(o)==="wh"))||H[0]||null;let to="";
+	if(A){const R=recv43(idOf43(A)),want={trap:"trap",wh:"wh",lab:"lab"}[grp];const B=grp==="raw"?(R.find(x=>typeof x==="object"&&pool43(x)!==pool43(A))||R.find(x=>typeof x==="object"&&x.k==="wh")):want?R.find(x=>kd43(x)===want):null;
+		if(B)to=idOf43(B);if(grp==="crew"&&cls==="car")to="crew";}
+	return {g:A?idOf43(A):"",to};}
+ACT43.buy=(vid,g,sp,to,auto)=>{const V=VBY[vid];if(!V||V.hidden)return;const A=bld43(g);if(!A){toast("Pick where it is parked.");return;}const S=spots43(A);
+	if(!CLS43[V.c].includes(sp)||!(S[sp]&&S[sp].free>0)){toast("No free "+((SPOT43[sp]||[0,"space"])[1]).toLowerCase()+" space there.");return;}
+	const B=to?(to==="crew"?"crew":bld43(to)):null,w=B?why43(V,A,B):"";if(w){toast(w);return;}if(clean()+G.dirty<V.price){toast("Not enough money: "+money(V.price)+" needed.");return;}
+	const n=(G.fleet||[]).length;PREF43={sp};try{v10Buy(vid,g);}finally{PREF43=null;}if((G.fleet||[]).length<=n)return;const f=G.fleet[G.fleet.length-1];
+	if(to){f.to43=to;link43(A,to);}const L=auto?autoCrew43(f):[];log43(`${V.ic} ${V.n} bought at ${nmO43(A)}${to?" → "+(to==="crew"?"crew work":nmO43(B)):""}${L.length?" · "+L.map(short22).join(", ")+" in the seats":""}.`);v10SyncDel();renderAll();return f.id;};
+ACT43.set=(fid,g,sp,to)=>{const f=(G.fleet||[]).find(x=>x.id===fid);if(!f)return;const V=VBY[f.v],A=bld43(g);if(!A)return;const S=spots43(A,f.id);
+	if(!CLS43[V.c].includes(sp)||!(S[sp].free>0)){toast("No free space there.");return;}const B=to?(to==="crew"?"crew":bld43(to)):null,w=B?why43(V,A,B):"";if(w){toast(w);return;}
+	const moved=f.g!==g;f.g=g;if(V.c==="car"){if(sp==="street")f.p43="street";else delete f.p43;}if(to)f.to43=to;else delete f.to43;link43(A,to);
+	toast(`${V.ic} ${V.n}: ${moved?"parked at "+nmO43(A)+" · ":""}${to?"runs to "+(to==="crew"?"crew work":nmO43(B)):"no route"}.`);v10SyncDel();renderAll();};
+ACT43.sell=fid=>v10Sell(fid);
+ACT43.seat=(fid,n)=>v10Seat(fid,n);
+ACT43.unseat=(fid,n)=>v10Unseat(fid,n);
+ACT43.auto=fid=>{const f=(G.fleet||[]).find(x=>x.id===fid);if(!f)return;const L=autoCrew43(f);toast(L.length?L.map(short22).join(", ")+" in the seats.":"Nobody idle fits the seats.");renderAll();};
+
+/* =====================================================================
+   3. THE FLEET POPUP — buy one, or open one you own
+   ===================================================================== */
+const SUB43 = [["bike","🚲","Bikes"],["car","🚗","Cars"],["van","🚐","Vans"],["suv","🚙","SUVs"],["truck","🚚","Trucks"],["boat","🚤","Boats"],["plane","🛩️","Planes"]];
+const SUBN43 = Object.fromEntries(SUB43.map(x=>[x[0],x[1]+" "+x[2].replace(/s$/,"")]));
+function sub43(V){if(V.c!=="car")return V.c;if(/^(bike|moped|moto)$/.test(V.id))return "bike";if(/van|ambulance|hearse/i.test(V.n))return "van";if(/SUV|4x4/i.test(V.n))return "suv";return "car";}
+const clsOfSub43=s=>["bike","car","van","suv"].includes(s)?"car":s;
+const rcvN43=o=>o==="crew"?"🛵 Crew work — street crews, runners, cash runs":o==="stash"?"📦 The LA stash — safe houses":`${o.ic||""} ${nmO43(o)} · ${plN43(o)}`;
+function fleetPop43(key,pre){pre=pre||{};const own=key.startsWith("f:"),f=own?(G.fleet||[]).find(x=>x.id===key.slice(2)):null,V=VBY[own?(f&&f.v):key.slice(2)];if(!V)return;
+	const S={g:own?f.g:(pre.g||""),sp:own?spotOf43(f):"",to:own?(f.to43||""):(pre.to||""),auto:1};
+	if(own&&pre.g&&pre.g!==f.g&&free43(bld43(pre.g)||"house",V.c,f.id)>0){S.g=pre.g;S.sp="";}
+	if(!own&&(!S.g||!bld43(S.g)||!free43(bld43(S.g),V.c))){const d=def43(pre.grp,V.c);if(!S.g||!bld43(S.g)||!free43(bld43(S.g),V.c))S.g=d.g;if(!S.to)S.to=d.to;}
+	const CAND=own?null:cand43(V).slice(0,V.crew);let idle=null;const m=$("#modal"),role=ROLES[VCLS[V.c][2]]||["👷","Driver"];
+	const draw=()=>{if(own&&!(G.fleet||[]).includes(f)){m.classList.remove("on");return;}
+		const skip=own?f.id:null,H=hosts43(V.c,skip),A=S.g?bld43(S.g):null,Sp=A?spots43(A,skip):null;
+		if(A&&(!S.sp||!CLS43[V.c].includes(S.sp)||!(Sp[S.sp].free>0)))S.sp=CLS43[V.c].find(k=>Sp[k].free>0)||CLS43[V.c][0];
+		const R=A?recv43(S.g):[],opts=[...(V.c==="car"?["crew"]:[]),...R.map(idOf43)];if(S.to&&!opts.includes(S.to))S.to="";
+		const B=S.to?(S.to==="crew"?"crew":bld43(S.to)):null,w=A&&B?why43(V,A,B):"",t=A&&B&&B!=="crew"?trip43(V,A,B):null;
+		const seated=own?f.crew.length:(S.auto?CAND.length:0),up=upk43(V,seated),canPark=!!(A&&Sp&&Sp[S.sp]&&Sp[S.sp].free>0);
+		const why=!A?`No building can park it yet: it needs ${GARAGE_TXT[V.c]}.`:!canPark?"No free space there — add one with ＋ or pick another place.":w?w:(!own&&clean()+G.dirty<V.price)?"Not enough money: "+money(V.price)+" needed.":"";
+		let h=`<div class="pop alpop fp43"><div class="head"><span class="ic">${V.ic}</span><div><h3>${esc(V.n)}</h3><p>${SUBN43[sub43(V)]} · heat ${"★".repeat(V.stars)}${own?` · yours since ${fmtDate(f.day||0,1)}${used43().has(f.id)?" · used by a crew or a driver":""}`:" · on the market"}</p></div></div><div class="lines"><div class="g43">`;
+		h+=`<div class="bx43"><h4>🚘 The vehicle</h4><table>${[["Price",money(V.price)],["Upkeep + hired crew",money(up)+" a month"],["Cargo",num(V.cap)+" kg"+(V.hc?" + "+num(V.hc)+" kg hidden":"")],["Seats",`${V.crew} — driver${V.crew>1?" + "+(V.crew-1):""}`],["Heat","★".repeat(V.stars)+"☆".repeat(5-V.stars)],["Speed",V.spd+" km/h"],["Range",num(V.rng)+" km"]].map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join("")}</table></div>`;
+		h+=`<div class="bx43"><h4>🅿️ Start building ${ii("Where it is parked and where its trips start. A street space is free but watched: once a week a car there can be searched (heat +"+V43.searchHeat+", "+Math.round(V43.search*100)+"%) or stolen ("+(V43.steal*100).toFixed(1)+"%). Garages, yards, docks and airstrips are safe. ＋ adds a space: garage "+money(V43.add.gar[0])+" (7 days), yard "+money(V43.add.yard[0])+" (14), dock "+money(V43.add.dock[0])+" (30, coast only), airstrip "+money(V43.add.air[0])+" (45, out of the city). [PROPOSED]")}</h4>`;
+		h+=H.length?`<select id="g43">${H.map(o=>{const id=idOf43(o),fr=free43(o,V.c,skip);return `<option value="${esc(id)}" ${id===S.g?"selected":""} ${fr||id===S.g?"":"disabled"}>${esc(nmO43(o))} · ${esc(plN43(o))} · ${fr} free</option>`;}).join("")}</select>`:`<p class="no43">✘ No building can park it: it needs ${esc(GARAGE_TXT[V.c])}.</p>`;
+		if(A)h+=`<div class="sp43">${Object.keys(SPOT43).map(k=>{const s=Sp[k],fits=CLS43[V.c].includes(k),add=canAdd43(A,k),pd=G.v43.pend.filter(p=>p.o===S.g&&p.k===k).length;if(!s.cap&&!add&&!pd)return "";
+			return `<div class="sb43 ${fits?"fit":""} ${fits&&S.sp===k?"on":""} ${fits&&!s.free?"full":""}" ${fits?`data-sp43="${k}"`:""} title="${esc(SPOT43[k][2])}"><i>${SPOT43[k][0]}</i><b>${SPOT43[k][1]}</b><span>${s.used} / ${s.cap}${pd?` · ${pd} coming`:""}</span>${add?`<button class="btn ghost" data-pa43="${esc(S.g)}|${k}">＋ ${money(V43.add[k][0])}</button>`:""}</div>`;}).join("")}</div>`;
+		h+=`</div><div class="bx43"><h4>🎯 Receiver ${ii("Where it delivers. Farm → warehouse or lab (overseas too); warehouse → trap house, warehouse or a lab (raw cargo); lab → warehouse or the LA stash. Cars can do crew work instead: street crews, runners and cash runs take them. Trips a month = 30 days ÷ the round trip, at most 60 (two a day); kg a month = trips × cargo. Raw cargo crosses between continents on the 1st, before the labs cook (1% × heat ★ lost on the way). [PROPOSED]")}</h4>`;
+		h+=`<select id="to43"><option value="">— no route (${V.c==="boat"||V.c==="plane"?"ships stock home on the 1st":"idle"}) —</option>${opts.map(id=>`<option value="${esc(id)}" ${id===S.to?"selected":""}>${esc(rcvN43(id==="crew"||id==="stash"?id:bld43(id)))}</option>`).join("")}</select>`;
+		if(A&&!R.length)h+=`<p>${["farm","lab","wh"].includes(kd43(A))?"Nothing to deliver to from here yet — build the next link.":"From here it serves the street: crews, runners and cash runs."}</p>`;
+		if(t)h+=`<table><tr><td>Distance</td><td><b>${num(t.km)} km</b></td></tr><tr><td>Travel, one way</td><td><b>${v10Dur(t)}</b></td></tr><tr><td>Trips a month</td><td><b>${trips43(t)}</b></td></tr><tr><td>Moves a month</td><td><b>${num(kgMo43(V,A,B))} kg</b></td></tr>${pool43(A)!==pool43(B)?`<tr><td>Raw cargo</td><td><b>${esc(poolN43(pool43(A)))} → ${esc(poolN43(pool43(B)))}</b></td></tr>`:""}</table>`;
+		else if(B==="crew")h+=`<p>🛵 Free for the street: crews, runners, scouts and cash-run drivers pick it when they need a car.</p>`;
+		if(w)h+=`<p class="no43">✘ ${esc(w)}</p>`;
+		h+=`</div><div class="bx43"><h4>👷 Crew ${ii("Every seat needs a "+role[1].toLowerCase()+". Empty seats are hired by themselves and paid in the monthly cost ("+money(VWAGE[V.c])+" a seat); your own people are cheaper. The automatic crew seats the best idle people who fit, driving skill first. [PROPOSED]")}</h4>`;
+		if(own){h+=`<div class="cw43">${f.crew.map(n=>`<span class="pill ok"><b class="pn24" data-p24="${esc(n)}">${esc(short22(n))}</b> 🚗${drvSk43(n)} <a data-us43="${esc(n)}">✕</a></span>`).join("")}${V.crew-f.crew.length>0?`<span class="pill">${V.crew-f.crew.length} hired</span>`:""}</div>`;
+			if(f.crew.length<V.crew){idle=idle||cand43(V).slice(0,60);h+=`<p><select id="se43"><option value="">＋ one of ours…</option>${idle.map(n=>`<option value="${esc(n)}">${esc(short22(n))} · 🚗 ${drvSk43(n)}</option>`).join("")}</select></p><p><button class="btn" id="au43b">⚙️ Fill automatically</button></p>`;}}
+		else h+=`<label class="ck43"><input type="checkbox" id="au43" ${S.auto?"checked":""}> ⚙️ Automatic crew</label><div class="cw43">${S.auto?CAND.map(n=>`<span class="pill ok">${esc(short22(n))} 🚗${drvSk43(n)}</span>`).join(""):""}${V.crew-seated>0?`<span class="pill">${V.crew-seated} hired</span>`:""}</div>`;
+		h+=`</div></div>${why?`<p class="no43">✘ ${esc(why)}</p>`:""}</div><div class="foot"><span class="tot43">${own?"Upkeep "+money(up)+" a month":`${money(V.price)} now · then ${money(up)} a month`}</span><span class="bt43"><button class="btn" id="alClose">Close</button>${own?`<button class="buy r" id="sl43">SELL · ${money(V.price*.5)}</button>`:""}<button class="buy ${why?"r":"g"}" id="go43">${own?"✔ SAVE":"＋ BUY · "+money(V.price)}</button></span></div></div>`;
+		m.innerHTML=h;const q=s=>m.querySelector(s);
+		q("#alClose").onclick=()=>m.classList.remove("on");
+		const gs=q("#g43");if(gs)gs.onchange=()=>{S.g=gs.value;S.sp="";draw();};
+		m.querySelectorAll("[data-sp43]").forEach(b=>b.onclick=e=>{if(e.target.closest("button"))return;S.sp=b.dataset.sp43;draw();});
+		m.querySelectorAll("[data-pa43]").forEach(b=>b.onclick=e=>{e.stopPropagation();const [o,k]=b.dataset.pa43.split("|");do43("pk",o,k);draw();});
+		const ts=q("#to43");if(ts)ts.onchange=()=>{S.to=ts.value;draw();};
+		const au=q("#au43");if(au)au.onchange=()=>{S.auto=au.checked?1:0;draw();};
+		m.querySelectorAll("[data-us43]").forEach(a=>a.onclick=()=>{do43("unseat",f.id,a.dataset.us43);idle=null;draw();});
+		const se=q("#se43");if(se)se.onchange=()=>{if(se.value){do43("seat",f.id,se.value);idle=null;draw();}};
+		const fa=q("#au43b");if(fa)fa.onclick=()=>{do43("auto",f.id);idle=null;draw();};
+		const sl=q("#sl43");if(sl)sl.onclick=()=>{m.classList.remove("on");do43("sell",f.id);};
+		q("#go43").onclick=()=>{if(why){toast(why);return;}if(own){do43("set",f.id,S.g,S.sp,S.to);draw();}else{m.classList.remove("on");do43("buy",V.id,S.g,S.sp,S.to,S.auto);}};
+		if(typeof prof24Scan==="function")prof24Scan(m);};
+	m.classList.add("on");draw();}
+fleetPop43=stack32(fleetPop43,k=>"f43:"+k);
+/* the vehicle picker: only the types that fit the building, your free vehicles first, then the market */
+function card43(f){const V=VBY[f.v],A=bld43(f.g),kg=kgOf43(f),sp=spotOf43(f);
+	return `<div class="vc43 ${sp==="street"?"st":""}" data-f43="${esc(f.id)}"><i>${V.ic}</i><div><b>${esc(V.n)}</b><span>${SPOT43[sp][0]} ${esc(nmO43(A))}${f.to43?" → "+(f.to43==="crew"?"crew work":esc(nmO43(bld43(f.to43)))):""}</span><span>👷 ${f.crew.length}/${V.crew} · ${"★".repeat(V.stars)}${kg?" · "+num(kg)+" kg a month":""}</span></div></div>`;}
+function mkt43(tab,oid,grp,cls){const L=V10V.filter(v=>!v.hidden&&sub43(v)===tab).sort((a,b)=>a.price-b.price),A=oid?bld43(oid):null,money0=clean()+G.dirty;
+	return T(["Vehicle","Price","Upkeep a month","Cargo","Hidden","Seats","Heat","Speed","Range",""],L.map(v=>{const fr=A?free43(A,v.c):v10Space(v.c).free.length,ok=fr>0&&money0>=v.price;
+		return [`${v.ic} <b>${esc(v.n)}</b>`,money(v.price),money(upk43(v,0)),num(v.cap)+" kg",v.hc?num(v.hc)+" kg":"—",`driver${v.crew>1?" + "+(v.crew-1):""}`,"★".repeat(v.stars),v.spd+" km/h",num(v.rng)+" km",
+			`<button class="buy ${ok?"g":"r"}" data-vb43="${v.id}|${esc(oid||"")}|${esc(grp||"")}" title="${esc(!fr?"No free space — it needs "+GARAGE_TXT[v.c]:money0<v.price?"Not enough money":"")}">BUY</button>`];}),"mk43");}
+function pick43(oid,grp){const A=oid?bld43(oid):null;const cls=A?["car","truck","boat","plane"].filter(c=>{const S=spots43(A);return CLS43[c].some(k=>S[k].cap>0||canAdd43(A,k));}):["car","truck","boat","plane"];
+	const tabs=SUB43.filter(([s])=>cls.includes(clsOfSub43(s)));let tab=(tabs.find(x=>x[0]==="car")||tabs[0]||["car"])[0];const m=$("#modal"),G0=GRP43.find(x=>x[0]===grp);
+	const draw=()=>{const U=used43(),free=(G.fleet||[]).filter(f=>VBY[f.v]&&sub43(VBY[f.v])===tab&&!U.has(f.id)&&!f.to43&&f.g!==oid);
+		let h=`<div class="pop alpop pk43"><div class="head"><span class="ic">🛒</span><div><h3>${A?"Vehicles for "+esc(nmO43(A)):G0?G0[1]+" "+esc(G0[2]):"Buy a vehicle"}</h3><p>${A?"Only the types this building can park":G0?esc(G0[3]):"Every type"} · your free vehicles first · BUY opens the buy window</p></div></div><div class="lines">`;
+		h+=tabs.length?`<div class="v9filt">${tabs.map(([s,ic,n])=>`<button class="btn ${s===tab?"gold":"ghost"}" data-tb43="${s}">${ic} ${n}</button>`).join("")}</div>`:`<p class="no43">✘ This building has no parking.</p>`;
+		if(free.length)h+=`<h4>💤 Your free ${esc(SUB43.find(x=>x[0]===tab)[2].toLowerCase())}</h4><div class="vl43">${free.map(card43).join("")}</div>`;
+		if(tabs.length)h+=`<h4>🛒 The market</h4>`+mkt43(tab,oid,grp);
+		h+=`</div><div class="foot"><span></span><button class="btn" id="alClose">Close</button></div></div>`;
+		m.innerHTML=h;$("#alClose").onclick=()=>m.classList.remove("on");m.querySelectorAll("[data-tb43]").forEach(b=>b.onclick=()=>{tab=b.dataset.tb43;draw();});
+		m.querySelectorAll(".vl43 [data-f43]").forEach(c=>c.onclick=e=>{e.stopPropagation();fleetPop43("f:"+c.dataset.f43,{g:oid});});};
+	m.classList.add("on");draw();}
+pick43=stack32(pick43,(o,g)=>"pk43:"+(o||"")+"|"+(g||""));
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-f43],[data-vb43],[data-pick43],[data-pkb43o]");if(!t||typeof G==="undefined"||!G||!G.v43)return;
+	if(t.dataset.f43){e.stopPropagation();fleetPop43("f:"+t.dataset.f43,{});return;}
+	if(t.dataset.vb43){e.stopPropagation();const [v,o,g]=t.dataset.vb43.split("|");fleetPop43("v:"+v,{g:o||"",grp:g||""});return;}
+	if(t.dataset.pick43!=null){e.stopPropagation();const [o,g]=t.dataset.pick43.split("|");pick43(o||"",g||"");return;}
+	if(t.dataset.pkb43o){e.stopPropagation();const [o,k]=t.dataset.pkb43o.split("|");do43("pk",o,k);if($("#modal .bf39b")&&typeof bf39b==="function")bf39b(o);}});
+
+/* =====================================================================
+   4. THE FLEET PAGE — provider groups, the place filter, the market
+   ===================================================================== */
+function fleetPage43(){const U=used43(),FL=(G.fleet||[]).filter(f=>VBY[f.v]),loc=f=>({dist:dist43(bld43(f.g))}),L=FL.filter(f=>fPass37(f37("fleet43"),loc(f))),by={};GRP43.forEach(x=>by[x[0]]=[]);L.forEach(f=>by[grp43(f,U)].push(f));
+	const open=G.ui.g43&&by[G.ui.g43]?G.ui.g43:(GRP43.find(x=>by[x[0]].length)||GRP43[0])[0],G0=GRP43.find(x=>x[0]===open);
+	const mo=L.filter(f=>f.v!=="civic").reduce((s,f)=>s+v10FleetMonthly(f),0),st=L.filter(f=>spotOf43(f)==="street").length;
+	let h=head10("logistics","Logistics","Every vehicle by the job it does. Pick a group, click a vehicle to change it, ＋ to buy one for that job.");
+	h+=sum10([card10("🚘","Vehicles",L.length),card10("🛣️","On a route",L.filter(f=>f.to43&&f.to43!=="crew").length),card10("🛵","Crew work",by.crew.length),card10("💤","Idle",by.idle.length,by.idle.length?"bad":""),card10("🅿️","On the street",st,st?"bad":""),card10("💵","Upkeep + hired crew / month",money(mo),"bad"),card10("📦","Moved a month",num(L.reduce((s,f)=>s+kgOf43(f),0))+" kg")]);
+	h+=fBar37("fleet43",FL.map(loc)).replace("where the trap house stands","where the vehicle is parked").replace("how many houses stand there","how many vehicles are parked there");
+	h+=`<div class="gt43">${GRP43.map(([k,ic,n,d])=>`<button class="gtb43 ${k===open?"on":""} ${by[k].length?"":"emp"}" data-gt43="${k}"><i>${ic}</i><b>${n}</b><span>${d}</span><em>${by[k].length}</em></button>`).join("")}</div>`;
+	h+=`<div class="gl43"><h3>${G0[1]} ${G0[2]} · ${num(by[open].reduce((s,f)=>s+kgOf43(f),0))} kg a month</h3><div class="vl43">${by[open].map(card43).join("")}<div class="vc43 add" data-pick43="|${open}"><i>➕</i><div><b>Buy for this job</b><span>${esc(G0[3])}</span></div></div></div></div>`;
+	const tab=G.ui.mk43||"car";
+	h+=`<h3 style="margin-top:16px">🛒 The market</h3><div class="v9filt">${SUB43.map(([s,ic,n])=>`<button class="btn ${s===tab?"gold":"ghost"}" data-mk43="${s}">${ic} ${n} <span>${V10V.filter(v=>!v.hidden&&sub43(v)===s).length}</span></button>`).join("")}</div>`+mkt43(tab,"","");
+	return h;}
+function fleetBind43(){const v=$("#v-logistics");if(!v)return;fBind37("logistics");
+	v.querySelectorAll("[data-gt43]").forEach(b=>b.onclick=()=>{G.ui.g43=b.dataset.gt43;renderPage("logistics");});
+	v.querySelectorAll("[data-mk43]").forEach(b=>b.onclick=()=>{G.ui.mk43=b.dataset.mk43;renderPage("logistics");});}
+extPage26("logistics","Fleet",fleetPage43,fleetBind43);
+TUTOR["logistics|Fleet"]="Your vehicles grouped by the job they do: crew providers (street crews, runners, cash runs), trap-house providers (warehouse → trap), warehouse providers (lab → warehouse), lab providers (farm → lab), raw cargo (farm → warehouse → lab overseas), shipping home and idle.\nClick a vehicle for its window: where it is parked (street, garage, yard, dock or airstrip), where it delivers, travel time, trips and kg a month, the crew in its seats. ＋ buys one for that job; the market below has seven type tabs, bikes to planes.\nTip: cars on the street are searched and stolen now and then — a garage is cheap insurance.";
+/* the building file: one Parking row with every space, the vehicles in it and ＋ */
+function park43(o){const S=spots43(o),out=[];Object.keys(SPOT43).forEach(k=>{const s=S[k],add=canAdd43(o,k),pd=G.v43.pend.filter(p=>p.o===o.id&&p.k===k).length;if(!s.cap&&!add&&!pd)return;
+	(G.fleet||[]).filter(f=>f.g===o.id&&VBY[f.v]&&spotOf43(f)===k).forEach(f=>{const V=VBY[f.v];out.push(box39b(V.ic,V.n,SPOT43[k][1]+(f.to43?" → "+(f.to43==="crew"?"crew work":nmO43(bld43(f.to43))):""),`data-f43="${esc(f.id)}"`));});
+	for(let i=0;i<Math.min(s.free,3);i++)out.push(`<div class="bx39b add" data-pick43="${esc(o.id)}|" data-tip="${esc("A free "+SPOT43[k][1].toLowerCase()+" space — pick a vehicle")}"><i>${SPOT43[k][0]}</i><b>Free ${esc(SPOT43[k][1].toLowerCase())}</b></div>`);
+	if(pd)out.push(box39b("🔨",SPOT43[k][1],pd+" being built"));
+	if(add)out.push(`<div class="bx39b add" data-pkb43o="${esc(o.id)}|${k}" data-tip="${esc("Add a "+SPOT43[k][1].toLowerCase()+" space: "+money(V43.add[k][0])+", "+V43.add[k][1]+" days")}"><i>➕</i><b>${SPOT43[k][0]} ${esc(SPOT43[k][1])}</b><span>${money(V43.add[k][0])}</span></div>`);});
+	return out.join("")||`<span class="small">no parking here</span>`;}
+const _rf43=rowsFor39b; rowsFor39b=function(o){const R=_rf43.apply(this,arguments);try{const row=["🅿️","Parking",park43(o)],i=R.findIndex(r=>r[1]==="Garage"||r[1]==="Loading bays");if(i>=0)R.splice(i,1,row);else R.push(row);}catch(e){console.warn("v43 file",e);}return R;};
+/* the buy window: choose extra parking when you build */
+let PKB43={sp:"",sel:{}};
+function inject43(){const p=$("#modal .pop.by35");if(!p)return;const su=p.querySelector(".su35");if(!su||su.querySelector(".pkb43"))return;const sp=(p.dataset.who32||"").replace(/^b35:/,""),S=SPECS.find(x=>x.id===sp);if(!S)return;
+	if(PKB43.sp!==sp)PKB43={sp,sel:{}};const pl=(p.querySelector("#pl35")||{}).value||"",fake={k:S.k,dist:pl,id:"_",spec:sp};const ks=Object.keys(V43.add).filter(k=>canAdd43(fake,k));if(!ks.length)return;
+	const c=_cap43(fake),base=[[c.car,"🏠 garage"],[c.truck,"🚛 yard"],[c.boat,"⚓ dock"],[c.plane,"🛫 airstrip"],[V43.street[S.k]||0,"🅿️ street"]].filter(x=>x[0]>0).map(x=>x[0]+" "+x[1]).join(" · ");
+	const lab=document.createElement("label");lab.innerHTML=`🅿️ Parking ${ii("It comes with: "+(base||"no parking")+". Add more now and it is built with the house (paid when you BUY): garages for cars, a yard for trucks and vans, a dock only on the coast, an airstrip only out of the city — planes fly under the radar from there. [PROPOSED]")}`;
+	const sp_=document.createElement("span");sp_.className="pkb43";sp_.innerHTML=`<em>${esc(base||"no parking")}</em>`+ks.map(k=>`<label class="ck35"><input type="checkbox" data-pkb43="${k}" ${PKB43.sel[k]?"checked":""}> ＋ ${SPOT43[k][0]} ${SPOT43[k][1]} · ${money(V43.add[k][0])} · ${V43.add[k][1]} days</label>`).join("");
+	su.appendChild(lab);su.appendChild(sp_);sp_.querySelectorAll("[data-pkb43]").forEach(x=>x.onchange=()=>{PKB43.sel[x.dataset.pkb43]=x.checked?1:0;});}
+const _kp43=keep35; keep35=function(){const r=_kp43.apply(this,arguments);try{inject43();}catch(e){console.warn("v43 buy",e);}return r;};
+const _bn43=buyNow35; buyNow35=function(sp,pl,st){const o=_bn43.apply(this,arguments);try{if(o&&PKB43.sp===sp){Object.entries(PKB43.sel).filter(([k,v])=>v&&canAdd43(o,k)).forEach(([k])=>{const [c,d]=V43.add[k];if(clean()+G.dirty<c)return;payAny(c);G.v43.pend.push({o:o.id,k,ready:Math.max(Math.floor(G.t),Math.ceil(o.ready||0))+d});});PKB43={sp:"",sel:{}};}}catch(e){}return o;};
+const _lt43=v10LinkTargets; v10LinkTargets=function(o){const L=_lt43.apply(this,arguments);try{if(o&&o.k==="wh")(G.own||[]).filter(x=>raw43ok(x)&&!L.includes(x)).forEach(x=>L.push(x));}catch(e){}return L;};
+
+/* =====================================================================
+   5. NONNA'S CUTS — the family's butcher shop on Florence Ave
+   ===================================================================== */
+const NC43 = {x:566,y:952};
+const VIN43="Vincent Virelli",MAN43="Armando “Mando” Virelli",FRK43="Francesco “Frankie” Virelli";
+const alive43=n=>{const p=G.fam22&&G.fam22.p&&G.fam22.p[n];return !p||p.dd==null;};
+function ncFile43(){const m=$("#modal"),C=CATALOGUE.find(x=>/Nonna's Cuts/.test(x.n))||{prop:250000,oh:18000,rev:60000};
+	const P=[[NONNA22,"🧓","Owner on paper","Mamma Lupa ran the counter for forty years; the shop is still in her name."],[VIN43,"🔪","Runs it","A retired butcher who still opens the shutters before dawn."],[MAN43,"📋","Manager","The books, the suppliers and the restaurant orders."],[FRK43,"🥩","Head butcher","Works the block every day; the regulars ask for him by name."]];
+	m.innerHTML=`<div class="pop alpop nc43"><div class="head"><span class="ic">🥩</span><div><h3>Nonna's Cuts</h3><p>Butcher shop · Florence Ave, South Los Angeles · the family's, not the business</p></div></div><div class="lines">
+		<p class="qt43">“Sawdust on the floor, the good knives on the wall, and a ledger in Nonna's handwriting that nobody else is allowed to touch.”</p>
+		<div class="ppl43">${P.map(([n,ic,r,t])=>`<div class="pc43 ${alive43(n)?"":"dead"}" data-p24="${esc(n)}"><i>${ic}</i><b>${esc(short22(n))}${alive43(n)?"":" †"}</b><span>${r}</span><em>${esc(t)}</em></div>`).join("")}</div>
+		<table><tr><td>Property</td><td><b>${money(C.prop)}</b></td></tr><tr><td>Revenue a month</td><td><b>${money(C.rev)}</b></td></tr><tr><td>Overhead a month</td><td><b>${money(C.oh)}</b></td></tr><tr><td>Whose money</td><td><b>the family's — not in your accounts</b></td></tr></table>
+		<p>🛡️ Family Firewall: no product, no cash and no business ever goes through the shop or its cold room.</p></div>
+		<div class="foot"><span>📍 Florence Ave, two doors from the pizzeria</span><span class="bt43"><button class="buy r" id="bo43">💼 BUY THE OWNERS OUT</button><button class="btn" id="alClose">Close</button></span></div></div>`;
+	m.classList.add("on");$("#alClose").onclick=()=>m.classList.remove("on");$("#bo43").onclick=()=>toast("A holding buys the owners out — that comes with v45 (Holdings & assets).");if(typeof prof24Scan==="function")prof24Scan(m);}
+ncFile43=stack32(ncFile43,()=>"nc43");
+
+/* =====================================================================
+   6. THE CALENDAR — Plan / Host picks the days; a card when it starts, a popup with the reward when it ends
+   ===================================================================== */
+let RUN43=0;
+const len43=a=>V43.actLen[a.lv]||1;
+const first43=d=>d-(dateOf(d).d-1);
+function dim43(f){let n=28;while(dateOf(f+n).m===dateOf(f).m)n++;return n;}
+function busy43(skip){const B=new Map();G.v43.cal.filter(c=>(c.st==="set"||c.st==="on")&&c.id!==skip).forEach(c=>{for(let i=0;i<c.len;i++)B.set(c.day+i,c.n);});return B;}
+function dist4u43(id){const L=DISTRICTS.filter(d=>GEO.dist[d.id]);return L.length?L[hstr(id+"|43")%L.length].id:"sla";}
+function calPop43(job){const a=a33(job.id);if(!a)return;const m=$("#modal"),t0=Math.floor(G.t),L=len43(a);let sel=t0,off=0;
+	const month=f=>{const D=dim43(f),lead=(dateOf(f).w+6)%7,B=busy43(),x=dateOf(f);let c=["Mo","Tu","We","Th","Fr","Sa","Su"].map(d=>`<b>${d}</b>`).join("")+"<i></i>".repeat(lead);
+		for(let i=0;i<D;i++){const d=f+i,cl=[d<t0?"past":"",d===t0?"today":"",d>=sel&&d<sel+L?"sel":"",B.has(d)?"busy":""].join(" ");c+=`<span class="${cl}" ${d>=t0?`data-cd43="${d}"`:""} ${B.has(d)?`title="${esc(B.get(d))}"`:""}>${i+1}</span>`;}
+		return `<div class="mo43"><h4>${MON[x.m]} ${x.y}</h4><div class="cg43">${c}</div></div>`;};
+	const draw=()=>{let f=first43(t0);for(let i=0;i<off;i++)f+=dim43(f);const f2=f+dim43(f),price=price33(a,job.g.length,job.o),B=busy43();let clash="";for(let i=0;i<L;i++)if(B.has(sel+i))clash=B.get(sel+i);
+		const bk=G.v43.cal.filter(c=>c.st==="set"||c.st==="on");
+		m.innerHTML=`<div class="pop alpop cal43"><div class="head"><span class="ic">📅</span><div><h3>${esc(a.n)}</h3><p>${LV33[a.lv][0]} ${LV33[a.lv][1]} · ${MODE33[a.mode][1]} · ${L} day${L>1?"s":""}${job.g.length?" · "+job.g.length+" guest"+(job.g.length>1?"s":""):""}${job.o?" · open":""}</p></div></div>
+		<div class="lines"><div class="cn43"><button class="btn ghost" data-cm43="-1" ${off?"":"disabled"}>◀</button>${month(f)}${month(f2)}<button class="btn ghost" data-cm43="1" ${off<10?"":"disabled"}>▶</button></div>
+		<p class="lg43"><span class="today">■ today</span><span class="sel">■ your ${L>1?"days":"day"}</span><span class="busy">■ already booked</span> ${ii("Pick the day it starts; nights of the top levels last two or three days. The price is paid the day it starts; the reward comes in a popup when it ends, and the map shows it for "+V43.seal+" days. [PROPOSED]")}</p>
+		<table><tr><td>Starts</td><td><b>${fmtDate(sel)}</b></td></tr><tr><td>Ends</td><td><b>${fmtDate(sel+L-1)}</b></td></tr><tr><td>Price</td><td><b>${money(price)}</b> · paid the day it starts</td></tr></table>
+		${clash?`<p class="no43">✘ Those days are taken: ${esc(clash)}.</p>`:""}
+		${bk.length?`<h4>📅 Booked</h4><table>${bk.map(c=>`<tr><td>${esc(c.n)}</td><td>${fmtDate(c.day,1)}${c.len>1?" – "+fmtDate(c.day+c.len-1,1):""} · ${c.st==="on"?"<b>under way</b>":`<a class="lnk" data-cx43="${c.id}">✕ cancel</a>`}</td></tr>`).join("")}</table>`:""}</div>
+		<div class="foot"><span></span><span class="bt43"><button class="btn" id="alClose">Close</button><button class="buy ${clash?"r":"g"}" id="cf43">✔ CONFIRM · ${sel===t0?"TODAY":fmtDate(sel,1)}</button></span></div></div>`;
+		$("#alClose").onclick=()=>m.classList.remove("on");
+		m.querySelectorAll("[data-cd43]").forEach(x=>x.onclick=()=>{sel=+x.dataset.cd43;draw();});
+		m.querySelectorAll("[data-cm43]").forEach(x=>x.onclick=()=>{off=clamp(off+(+x.dataset.cm43),0,10);draw();});
+		m.querySelectorAll("[data-cx43]").forEach(x=>x.onclick=()=>{do43("cancel",x.dataset.cx43);draw();});
+		$("#cf43").onclick=()=>{if(clash){toast("Those days are taken: "+clash+".");return;}m.classList.remove("on");do43("book",job.id,job.g,job.o?1:0,sel);};};
+	m.classList.add("on");draw();}
+calPop43=stack32(calPop43,()=>"cal43");
+/* GO in the plan window now opens the calendar */
+const _h43=host33; host33=function(id,g,o){if(!RUN43&&!MAPWIN&&document.querySelector("#modal .plan33")){calPop43({id,g:(g||[]).slice(),o:!!o});return;}return _h43.apply(this,arguments);};
+ACT43.book=(id,g,o,day)=>{const a=a33(id);if(!a)return false;const t0=Math.floor(G.t);day=Math.max(t0,Math.floor(day));const L=len43(a),B=busy43();for(let i=0;i<L;i++)if(B.has(day+i)){toast("Those days are taken: "+B.get(day+i)+".");return false;}
+	const c={id:"c"+(++G.v43.seq),a:id,n:a.n,g:(g||[]).slice(0,a.max||0),o:o?1:0,day,len:L,st:"set",dist:dist4u43(id)};G.v43.cal.push(c);log43(`📅 ${a.n} booked for ${fmtDate(day,1)}.`);
+	if(day<=t0)start43(c,t0);else toast(`📅 ${a.n} — ${fmtDate(day,1)}.`);renderAll();return c.id;};
+ACT43.cancel=id=>{const c=G.v43.cal.find(x=>x.id===id&&x.st==="set");if(!c)return;c.st="off";log43(`📅 ${c.n} cancelled.`);renderAll();};
+function start43(c,day){const a=a33(c.a);const lk=a&&lock33(a),price=a?price33(a,c.g.length,c.o):0;
+	if(!a||lk||clean()+G.dirty<price){c.st="off";alert({ic:"📅",cat:"ops",title:`${c.n} — called off`,lines:[!a?"It no longer exists.":lk?"It needs "+lk+".":"Not enough money on the day: "+money(price)+"."]});return;}
+	payAny(price);c.paid=price;c.st="on";startCard43(c);if(c.len<=1)fin43(c,day);}
+function fin43(c,day){const a=a33(c.a);if(!a){c.st="off";return;}const back=price33(a,c.g.length,c.o);G.dirty+=back;let cap=null;const _al=alert;
+	alert=function(x){if(!cap&&x&&x.title===a.n){cap=x;return;}return _al.apply(this,arguments);};RUN43=1;try{host33(c.a,c.g,!!c.o);}catch(e){console.warn("v43 host",e);}finally{RUN43=0;alert=_al;}
+	if(!cap){G.dirty-=back;c.st="off";return;}c.st="done";c.lines=cap.lines||[];c.end=day;c.pend=1;const V=G.v43;V.done.unshift({id:c.id,a:c.a,n:c.n,day,dist:c.dist});if(V.done.length>40)V.done.length=40;showFin43(c);}
+function showFin43(c){const m=$("#modal");if(m.classList.contains("on"))return;c.pend=0;const was=!!G.playing;if(was)pause();
+	m.innerHTML=`<div class="pop alpop fin43"><div class="head"><span class="ic">🥂</span><div><h3>${esc(c.n)}</h3><p>${fmtDate(c.day,1)}${c.len>1?" – "+fmtDate(c.day+c.len-1,1):""} · ${money(c.paid||0)} · it's over</p></div></div><div class="lines">${(c.lines||[]).map(l=>`<p>${l}</p>`).join("")}</div>
+		<div class="foot"><span>🥂 on the map in ${esc((DISTRICTS.find(d=>d.id===c.dist)||{n:"Los Angeles"}).n)} for ${V43.seal} days</span><button class="btn" id="alClose">Close</button></div></div>`;
+	m.classList.add("on");$("#alClose").onclick=()=>{m.classList.remove("on");if(was)play();};if(typeof prof24Scan==="function")prof24Scan(m);}
+function startCard43(c){if(MAPWIN)return;let d=document.getElementById("cal43c");if(!d){d=document.createElement("div");d.id="cal43c";document.body.appendChild(d);d.onclick=()=>d.classList.remove("on");}
+	d.innerHTML=`<b>📅 ${esc(c.n)}</b><span>${c.len>1?"From today until "+fmtDate(c.day+c.len-1,1):"Tonight"}${c.g.length?" · "+c.g.length+" guest"+(c.g.length>1?"s":""):""} · ${money(c.paid||0)}</span>`;d.classList.add("on");clearTimeout(d._t);d._t=setTimeout(()=>d.classList.remove("on"),14000);}
+function calDaily43(day){const V=G.v43;V.cal.forEach(c=>{if(c.st==="set"&&day>=c.day)start43(c,day);else if(c.st==="on"&&day>=c.day+c.len-1)fin43(c,day);});
+	V.cal=V.cal.filter(c=>c.st==="set"||c.st==="on"||(c.st==="done"&&c.pend));const p=V.cal.find(c=>c.pend);if(p&&!$("#modal").classList.contains("on"))showFin43(p);
+	V.done=V.done.filter(x=>day-x.day<=V43.seal);}
+
+/* =====================================================================
+   7. THE MAP — 🥩 Nonna's Cuts and 🥂 the nights of the last 30 days (with the Empire filter)
+   ===================================================================== */
+const _ds43=drawSpots; drawSpots=function(){_ds43.apply(this,arguments);try{if(!G||!G.v43||!M.layers||!M.layers.spots)return;const F=typeof F28==="function"?F28():null;if(F&&F.emp&&!F.emp.on)return;
+	const g=M.layers.spots,z=zoomK(),r=clamp(7/Math.pow(z,.55),2,8);
+	const seal=(x,y,ic,fill,key,tip,go)=>{const k=el("g",{class:"s43","data-h28":key},g);el("circle",{cx:x,cy:y,r:r*1.25,fill,stroke:"#f2d38a","stroke-width":r*.18},k);const t=el("text",{x,y:y+r*.42,"font-size":r*1.15,"text-anchor":"middle"},k);t.textContent=ic;
+		const ti=el("title",{},k);ti.textContent=tip;k.addEventListener("click",e=>{e.stopPropagation();go();});};
+	seal(NC43.x,NC43.y,"🥩","#6b1a14","n:nc43","Nonna's Cuts — the family's butcher shop",()=>ncFile43());
+	const day=Math.floor(G.t),by={};G.v43.done.filter(x=>day-x.day<=V43.seal).forEach(x=>{(by[x.dist]=by[x.dist]||[]).push(x);});
+	Object.entries(by).forEach(([d,L])=>{const D=GEO.dist[d];if(!D)return;seal(D.cx-r*2.2,D.cy+r*2.2,"🥂","#3a2a5a","n:a43|"+d,L.map(x=>x.n).join(" · "),()=>manage("rep","Activities"));});}catch(e){}};
+const _if43=info28; info28=function(key){try{if(typeof key==="string"&&key.startsWith("n:")){const k=key.slice(2);
+	if(k==="nc43")return {ic:"🥩",t:"Nonna's Cuts",s:"Florence Ave, South Los Angeles",rows:[["Type","butcher shop — the family's"],["Runs it",short22(VIN43)],["Works there",short22(FRK43)]],btn:[["🥩 Open the file","x|nc43"]]};
+	if(k.startsWith("a43|")){const d=k.slice(4),L=G.v43.done.filter(x=>x.dist===d);return {ic:"🥂",t:"Nights out",s:(DISTRICTS.find(x=>x.id===d)||{n:d}).n,rows:L.slice(0,4).map(x=>[fmtDate(x.day,1),x.n]),btn:[["🥂 Activities","m|rep|Activities"]]};}}}catch(e){}return _if43.apply(this,arguments);};
+const _ac43=act28; act28=function(s){if(s==="x|nc43"){hcHide28(1);ncFile43();return;}return _ac43.apply(this,arguments);};
+
+/* =====================================================================
+   8. THE DAY · OLD SAVES
+   ===================================================================== */
+const _dt43=dayTick; dayTick=function(day){const r=_dt43.apply(this,arguments);if(MAPWIN||!G||!G.v43)return r;try{pkDaily43(day);calDaily43(day);if(day%7===0)streetWeek43(day);}catch(e){console.warn("v43",e);}return r;};
+</script>
+<script>
+/* ================= GOLDEN GLOBE — v43b: VACATIONS (owner, Session 19).
+   Reputation › Vacations, three tiles: ✈️ Trips (the 50 most popular places, each with its own wealth; six packages 🪙 cheap → 🏛️ extreme;
+   15–30 picks in each of seven groups per place: hotels · food & nights · parties · company for the evening (adults, implied) · adventure ·
+   luxury · family), 🛳️ Voyages (30 sea routes for families, couples or alone; a cruise cabin, a charter, a superyacht or our own boat; the
+   ship's own entertainment and picks at every port) and 🏡 Our Estates (homes abroad; the picks follow what the house has).
+   Build a package: the place → the package → the days on the calendar → the picks → who comes (it fills by itself: traits, age, loyalty,
+   couples, and the charm of those who already said yes), then a clean summary (land or sea) with the total and CONFIRM.
+   Everyone on a trip is away: their business runs, but they do no missions; their seat is held by a stand-in (🪑, a name boost for later
+   promotion) — never Luis's, the head of the cartel. Children only join the family picks; married people sit out the company for the evening.
+   State in G.v43b (trips, homes, sh, ang, done, seq, ver, log). Numbers [PROPOSED] in V43B. */
+"use strict";
+const V43B = {wealth:[0,.55,.75,1,1.45,2.1],len:[2,30],refund:.5,join:55,pull:3,pullCap:30,couple:35,anger:30,standXp:40,upk:.004,sell:.7,kidFly:.5,crewMax:150,riskEach:.04,riskCap:.6,introEach:.04,LA:[34.05,-118.24]};
+/* the six packages: icon, name, daily cost a person (meals, transfers, tips), flight $ a km a person (5–6: private jets for the group), most people, name points, concierge */
+const PT43B = [["🪙","Cheap",40,.05,4,1,0],["🧳","Comfort",110,.09,6,2,300],["🥂","First Class",300,.3,10,3,1500],["💎","Luxury",900,.9,14,5,6000],["👑","Royal",2500,22,20,8,25000],["🏛️","Extreme",8000,45,30,12,100000]];
+const GR43B = [["hot","🏨","Hotels"],["eat","🍽️","Food & nights"],["par","🎉","Parties"],["com","💃","Company for the evening"],["adv","🧗","Adventure"],["lux","🛥️","Luxury"],["fam","👪","Family"]];
+const CONT43B = {na:"North America",sa:"South America",eu:"Europe",af:"Africa",as:"Asia",oc:"Oceania"};
+const TAGIC43B = {beach:"🏖️",city:"🏙️",hist:"🏛️",ski:"⛷️",mount:"🏔️",island:"🏝️",party:"🎉",wine:"🍷",dive:"🤿",safari:"🦁",desert:"🐪",jungle:"🌴",lake:"🏞️",casino:"🎰",snow:"❄️",wild:"🌲",sea:"🌊",roots:"🇮🇹",golf:"⛳"};
+const VYK43B = {fam:["👪","Family"],cpl:["💑","Couples"],solo:["🧍","Solo"]};
+/* ---------- the 50 places: id, name, country, continent, lat, lon, wealth 1–5, tags, local food, the sight, three areas, four local names ---------- */
+const PL43B = [
+ ["paris","Paris","France","eu",48.86,2.35,4,"city hist wine","steak frites","the Eiffel Tower","Le Marais|Saint-Germain|Montmartre","Dubois|Laurent|Moreau|Girard"],
+ ["rome","Rome","Italy","eu",41.9,12.5,3,"city hist","cacio e pepe","the Colosseum","Trastevere|Monti|Prati","Russo|Esposito|Bianchi|Colombo"],
+ ["amalfi","Amalfi Coast","Italy","eu",40.63,14.6,4,"sea beach","lemon pasta","the cliffs of Positano","Positano|Ravello|Praiano","Cuomo|Amato|Ruocco|Pisani"],
+ ["como","Lake Como","Italy","eu",46.0,9.26,5,"lake mount wine","risotto with perch","the gardens of Bellagio","Bellagio|Cernobbio|Varenna","Gatti|Brambilla|Ferrari|Galli"],
+ ["sicily","Taormina, Sicily","Italy","eu",37.85,15.29,3,"sea beach hist wine roots","arancini","Mount Etna","Taormina|Giardini Naxos|Castelmola","Virelli|Lombardo|Messina|Greco"],
+ ["venice","Venice","Italy","eu",45.44,12.33,4,"city hist sea","cicchetti","the Grand Canal","San Marco|Dorsoduro|Cannaregio","Zanetti|Barbaro|Fontana|Rizzo"],
+ ["barcelona","Barcelona","Spain","eu",41.39,2.17,3,"city beach party sea","tapas","the Sagrada Família","El Born|Gràcia|Barceloneta","Puig|Ferrer|Soler|Vidal"],
+ ["ibiza","Ibiza","Spain","eu",38.91,1.43,4,"island beach party sea","bullit de peix","the old town walls","Sant Antoni|Playa d'en Bossa|Dalt Vila","Ribas|Torres|Marí|Planells"],
+ ["marbella","Marbella","Spain","eu",36.51,-4.88,4,"beach sea party golf","pescaíto frito","Puerto Banús","Puerto Banús|Golden Mile|Old Town","Ruiz|Moreno|Navarro|Castillo"],
+ ["london","London","United Kingdom","eu",51.5,-0.12,4,"city hist","Sunday roast","Tower Bridge","Mayfair|Soho|Chelsea","Hughes|Whitmore|Ashford|Clarke"],
+ ["monaco","Monte Carlo","Monaco","eu",43.74,7.42,5,"sea city party casino","barbajuan","the Casino square","Monte Carlo|La Condamine|Fontvieille","Grimaldi|Bellando|Médecin|Pastor"],
+ ["sttropez","Saint-Tropez","France","eu",43.27,6.64,5,"sea beach party","tarte tropézienne","the old harbour","Pampelonne|La Ponche|Les Salins","Roux|Fabre|Chevalier|Blanc"],
+ ["mykonos","Mykonos","Greece","eu",37.45,25.33,4,"island beach party sea","grilled octopus","the windmills","Little Venice|Paradise Beach|Ornos","Papadakis|Kouris|Mavros|Georgiou"],
+ ["santorini","Santorini","Greece","eu",36.39,25.46,4,"island sea hist wine","fava and tomato fritters","the caldera","Oia|Fira|Imerovigli","Nomikos|Sigalas|Alafouzos|Danezis"],
+ ["stmoritz","St. Moritz","Switzerland","eu",46.5,9.84,5,"ski mount snow lake","raclette","the frozen lake","St. Moritz Dorf|Celerina|Pontresina","Badrutt|Caprez|Zogg|Meuli"],
+ ["dubrovnik","Dubrovnik","Croatia","eu",42.65,18.09,3,"sea hist beach","black risotto","the city walls","Old Town|Lapad|Ploče","Kovač|Marić|Babić|Jurić"],
+ ["lisbon","Lisbon","Portugal","eu",38.72,-9.14,2,"city sea hist","pastéis de nata","the Belém tower","Alfama|Chiado|Bairro Alto","Silva|Santos|Ferreira|Pereira"],
+ ["istanbul","Istanbul","Turkey","eu",41.0,28.97,2,"city hist sea","kebab and baklava","the Blue Mosque","Sultanahmet|Beyoğlu|Bebek","Yılmaz|Kaya|Demir|Şahin"],
+ ["reykjavik","Reykjavík","Iceland","eu",64.15,-21.94,4,"snow wild mount","lamb soup","the Blue Lagoon","Miðborg|Vesturbær|Laugardalur","Jónsson|Sigurðsson|Guðmundsdóttir|Einarsson"],
+ ["queenstown","Queenstown","New Zealand","oc",-45.03,168.66,3,"mount ski wild lake","green-lipped mussels","Lake Wakatipu","Frankton|Arthurs Point|Kelvin Heights","Walker|Ngata|Thompson|McKenzie"],
+ ["newyork","New York","United States","na",40.71,-74.0,5,"city party","a pastrami sandwich","the Empire State Building","Tribeca|Little Italy|Upper East Side","Gallo|Bonanno|Kaplan|O'Brien"],
+ ["vegas","Las Vegas","United States","na",36.17,-115.14,3,"city desert party casino","the midnight buffet","the Strip","the Strip|Fremont Street|Summerlin","Lansky|Rosen|Carter|Delgado"],
+ ["miami","Miami","United States","na",25.76,-80.19,4,"city beach sea party","Cuban sandwiches","Ocean Drive","South Beach|Little Havana|Brickell","Navarro|Fuentes|Goldberg|Pérez"],
+ ["aspen","Aspen","United States","na",39.19,-106.82,5,"ski mount snow","elk chili","Aspen Mountain","Downtown Aspen|Snowmass|Red Mountain","Hayes|Larsen|Whitaker|Brooks"],
+ ["maui","Maui","United States","na",20.8,-156.33,4,"island beach sea dive","poke","Haleakalā","Lahaina|Wailea|Kaanapali","Kahananui|Akana|Silva|Nakamura"],
+ ["napa","Napa Valley","United States","na",38.3,-122.29,4,"wine","oysters and Cabernet","the vineyard hills","Yountville|St. Helena|Calistoga","Mondavi|Beringer|Martini|Hayes"],
+ ["cancun","Cancún & Tulum","Mexico","na",21.16,-86.85,2,"beach sea dive jungle party","cochinita pibil","the ruins of Tulum","Hotel Zone|Playa del Carmen|Tulum","Pech|Canul|Chan|Ramírez"],
+ ["cabo","Cabo San Lucas","Mexico","na",22.89,-109.91,3,"beach sea party","fish tacos","El Arco","the Marina|Médano Beach|Pedregal","Cota|Geraldo|Ortiz|Avilés"],
+ ["bora","Bora Bora","French Polynesia","oc",-16.5,-151.74,5,"island beach dive sea","poisson cru","Mount Otemanu","Matira|Vaitape|the lagoon motu","Teriitehau|Tetuanui|Brotherson|Flosse"],
+ ["havana","Havana","Cuba","na",23.11,-82.37,1,"city hist sea","ropa vieja","the Malecón","Old Havana|Vedado|Miramar","Castro|Pérez|Rodríguez|Valdés"],
+ ["bahamas","Nassau","Bahamas","na",25.05,-77.35,4,"island beach sea dive casino","conch fritters","Paradise Island","Paradise Island|Cable Beach|Downtown","Rolle|Knowles|Pinder|Bethel"],
+ ["banff","Banff","Canada","na",51.18,-115.57,3,"mount lake ski wild","bison burgers","Lake Louise","Banff Avenue|Lake Louise|Canmore","MacLeod|Tremblay|Fraser|Campbell"],
+ ["rio","Rio de Janeiro","Brazil","sa",-22.9,-43.2,2,"city beach party sea","feijoada","Christ the Redeemer","Copacabana|Ipanema|Santa Teresa","Souza|Oliveira|Costa|Almeida"],
+ ["patagonia","Patagonia","Argentina","sa",-50.34,-72.26,3,"mount wild snow","asado","the Perito Moreno glacier","El Calafate|El Chaltén|Torres del Paine","Fernández|Gómez|Sosa|Mansilla"],
+ ["cusco","Cusco & Machu Picchu","Peru","sa",-13.53,-71.97,2,"mount hist","ceviche","Machu Picchu","San Blas|the Sacred Valley|Aguas Calientes","Quispe|Mamani|Huamán|Condori"],
+ ["cartagena","Cartagena","Colombia","sa",10.39,-75.48,2,"sea hist beach party","arepas de huevo","the walled city","the Walled City|Getsemaní|Bocagrande","Herrera|Carrasquilla|Pombo|Martelo"],
+ ["medellin","Medellín","Colombia","sa",6.24,-75.58,1,"city party mount","bandeja paisa","the cable cars over the hills","El Poblado|Laureles|Envigado","Ochoa|Restrepo|Uribe|Arango"],
+ ["galapagos","Galápagos","Ecuador","sa",-0.95,-90.97,4,"island dive wild","encocado","the giant tortoises","Puerto Ayora|San Cristóbal|Isabela","Cruz|Andrade|Vera|Zambrano"],
+ ["marrakech","Marrakech","Morocco","af",31.63,-8.0,2,"desert hist city","tagine","the Jemaa el-Fnaa square","the Medina|Gueliz|the Palmeraie","Alaoui|Bennani|Tazi|El Idrissi"],
+ ["capetown","Cape Town","South Africa","af",-33.92,18.42,3,"sea mount wine","bobotie","Table Mountain","Camps Bay|the V&A Waterfront|Constantia","van der Merwe|Botha|Naidoo|Mokoena"],
+ ["serengeti","Serengeti","Tanzania","af",-2.33,34.83,4,"safari wild","nyama choma","the great migration","Seronera|the Grumeti|Ngorongoro","Mollel|Lyimo|Kimaro|Massawe"],
+ ["zanzibar","Zanzibar","Tanzania","af",-6.16,39.2,2,"island beach dive sea","octopus curry","Stone Town","Stone Town|Nungwi|Paje","Juma|Abdalla|Salim|Haji"],
+ ["seychelles","Seychelles","Seychelles","af",-4.68,55.49,5,"island beach dive sea","grilled red snapper","Anse Source d'Argent","Mahé|Praslin|La Digue","Payet|Hoareau|Michel|Dubignon"],
+ ["dubai","Dubai","United Arab Emirates","as",25.2,55.27,5,"city desert beach party","machboos","the Burj Khalifa","Downtown|the Palm|the Marina","Al Maktoum|Al Falasi|Al Nuaimi|Al Suwaidi"],
+ ["maldives","Maldives","Maldives","as",3.2,73.22,5,"island beach dive sea","garudhiya fish soup","the coral atolls","North Malé|Baa Atoll|Ari Atoll","Didi|Manik|Rasheed|Moosa"],
+ ["bali","Bali","Indonesia","as",-8.34,115.09,2,"island beach jungle dive party","babi guling","the rice terraces","Ubud|Seminyak|Uluwatu","Wayan|Made|Nyoman|Ketut"],
+ ["phuket","Phuket","Thailand","as",7.88,98.39,2,"beach island party dive sea","massaman curry","the Big Buddha","Patong|Kata|Old Phuket Town","Srisuk|Chaiyaporn|Wongsa|Boonmee"],
+ ["tokyo","Tokyo","Japan","as",35.68,139.69,4,"city","sushi at the counter","the Shibuya crossing","Ginza|Shinjuku|Roppongi","Tanaka|Yamamoto|Sato|Kobayashi"],
+ ["hongkong","Hong Kong","China","as",22.32,114.17,4,"city sea casino party","dim sum","Victoria Harbour","Central|Kowloon|Repulse Bay","Chan|Leung|Wong|Lau"],
+ ["sydney","Sydney","Australia","oc",-33.87,151.21,4,"city beach sea","barbecued prawns","the Opera House","Bondi|the Rocks|Darling Harbour","Murphy|Nguyen|Papadopoulos|Kelly"]];
+
+/* the ports a voyage stops at that are not among the 50 (name, country, lat, lon, tags, the sight, the place whose names and food it borrows) */
+const PO43B = {
+ sanpedro:["San Pedro","United States",33.74,-118.29,"sea city","the Port of Los Angeles","miami"],cozumel:["Cozumel","Mexico",20.42,-86.92,"sea beach dive","the reef walls","cancun"],
+ cayman:["Grand Cayman","Cayman Islands",19.3,-81.38,"sea beach dive","Seven Mile Beach","bahamas"],mazatlan:["Mazatlán","Mexico",23.25,-106.41,"sea beach party","the Malecón","cabo"],
+ vallarta:["Puerto Vallarta","Mexico",20.65,-105.23,"sea beach","the old town church","cabo"],manzanillo:["Manzanillo","Mexico",19.05,-104.31,"sea beach","the giant sailfish","cabo"],
+ honolulu:["Honolulu","United States",21.31,-157.86,"sea beach city","Diamond Head","maui"],kauai:["Kauai","United States",22.09,-159.53,"sea beach wild","the Na Pali coast","maui"],
+ bigisl:["Hawaii, the Big Island","United States",19.6,-155.5,"sea wild","the Kīlauea volcano","maui"],seattle:["Seattle","United States",47.61,-122.33,"sea city","the Space Needle","newyork"],
+ juneau:["Juneau","United States",58.3,-134.42,"sea wild snow","the Mendenhall glacier","banff"],skagway:["Skagway","United States",59.46,-135.31,"sea wild hist","the gold-rush railway","banff"],
+ glacier:["Glacier Bay","United States",58.67,-136.9,"sea wild snow","the calving glaciers","banff"],vancouver:["Vancouver","Canada",49.28,-123.12,"sea city","Stanley Park","banff"],
+ marseille:["Marseille","France",43.3,5.37,"sea city hist","the Old Port","sttropez"],naples:["Naples","Italy",40.85,14.27,"sea city hist","Vesuvius","amalfi"],
+ civita:["Civitavecchia (Rome)","Italy",42.09,11.8,"sea hist","the road to Rome","rome"],copen:["Copenhagen","Denmark",55.68,12.57,"sea city hist","the Nyhavn canal","london"],
+ bergen:["Bergen","Norway",60.39,5.32,"sea hist","the Bryggen wharf","reykjavik"],geiranger:["Geiranger","Norway",62.1,7.2,"sea wild mount","the Seven Sisters falls","reykjavik"],
+ athens:["Athens (Piraeus)","Greece",37.94,23.65,"sea city hist","the Acropolis","mykonos"],rhodes:["Rhodes","Greece",36.43,28.22,"sea beach hist","the Knights' old town","mykonos"],
+ cay:["a private cay","Bahamas",25.8,-77.9,"island beach dive","a beach that is all yours","bahamas"],madeira:["Madeira","Portugal",32.65,-16.91,"island sea wine","the cliff-top gardens","lisbon"],
+ tenerife:["Tenerife","Spain",28.29,-16.63,"island beach mount","the Teide volcano","barcelona"],lanzarote:["Lanzarote","Spain",29.04,-13.63,"island beach","the fire mountains","barcelona"],
+ panama:["the Panama Canal","Panama",9.08,-79.68,"sea hist","the Miraflores locks","cartagena"],capri:["Capri","Italy",40.55,14.24,"island sea beach","the Blue Grotto","amalfi"],
+ ischia:["Ischia","Italy",40.73,13.9,"island sea beach","the thermal gardens","amalfi"],nice:["Nice","France",43.7,7.27,"sea city beach","the Promenade des Anglais","sttropez"],
+ cannes:["Cannes","France",43.55,7.02,"sea beach party","the Croisette","sttropez"],split:["Split","Croatia",43.51,16.44,"sea hist beach","Diocletian's palace","dubrovnik"],
+ hvar:["Hvar","Croatia",43.17,16.44,"island sea party beach","the lavender fields","dubrovnik"],paros:["Paros","Greece",37.08,25.15,"island sea beach","the fishing village of Naoussa","mykonos"],
+ milos:["Milos","Greece",36.72,24.43,"island sea beach","the white rocks of Sarakiniko","santorini"],papeete:["Papeete, Tahiti","French Polynesia",-17.54,-149.57,"island sea","the black-sand beaches","bora"],
+ moorea:["Moorea","French Polynesia",-17.53,-149.83,"island sea dive","the bays of Cook and Opunohu","bora"],baa:["Baa Atoll","Maldives",5.1,73.0,"island dive","the manta bay","maldives"],
+ ari:["South Ari Atoll","Maldives",3.5,72.8,"island dive","the whale sharks","maldives"],praslin:["Praslin","Seychelles",-4.33,55.73,"island beach wild","the Vallée de Mai palms","seychelles"],
+ ladigue:["La Digue","Seychelles",-4.36,55.84,"island beach","the granite boulders","seychelles"],palermo:["Palermo","Italy",38.12,13.36,"sea city hist roots","the Quattro Canti","sicily"],
+ eolie:["the Aeolian Islands","Italy",38.48,14.95,"island sea wild","the Stromboli volcano","sicily"],syracuse:["Syracuse","Italy",37.07,15.29,"sea hist roots","the island of Ortigia","sicily"],
+ bodrum:["Bodrum","Turkey",37.03,27.43,"sea beach party","the castle of St. Peter","istanbul"],gocek:["Göcek","Turkey",36.75,28.94,"sea","the twelve islands","istanbul"],
+ fethiye:["Fethiye","Turkey",36.62,29.12,"sea beach adventure","the Blue Lagoon of Ölüdeniz","istanbul"],kas:["Kaş","Turkey",36.2,29.64,"sea dive hist","the sunken city of Kekova","istanbul"],
+ phiphi:["Koh Phi Phi","Thailand",7.74,98.77,"island beach party dive","Maya Bay","phuket"],krabi:["Krabi","Thailand",8.09,98.91,"beach wild","the limestone cliffs of Railay","phuket"],
+ phangnga:["Phang Nga Bay","Thailand",8.27,98.5,"sea wild","the islands of the bay","phuket"],kotor:["Kotor","Montenegro",42.42,18.77,"sea hist mount","the fjord walls","dubrovnik"],
+ corfu:["Corfu","Greece",39.62,19.92,"island sea beach hist","the Venetian fortress","mykonos"],southampton:["Southampton","United Kingdom",50.9,-1.4,"sea city","the docks of the great liners","london"],
+ stbarts:["St. Barts","France",17.9,-62.83,"island beach party","the harbour of Gustavia","bahamas"],bvi:["the Virgin Islands","British Virgin Islands",18.42,-64.62,"island beach dive","The Baths","bahamas"],
+ formentera:["Formentera","Spain",38.7,1.45,"island beach","the Ses Illetes beach","ibiza"],mallorca:["Mallorca","Spain",39.57,2.65,"island beach party","the Palma cathedral","barcelona"],
+ macau:["Macau","China",22.2,113.54,"city casino","the Cotai strip","hongkong"],halong:["Hạ Long Bay","Vietnam",20.91,107.18,"sea wild","the karst islands","phuket"],
+ singapore:["Singapore","Singapore",1.29,103.85,"city sea party","Marina Bay","hongkong"],durban:["Durban","South Africa",-29.86,31.02,"sea beach","the Golden Mile","capetown"],
+ bazaruto:["Bazaruto","Mozambique",-21.65,35.47,"island beach dive","the dune islands","zanzibar"],ushuaia:["Ushuaia","Argentina",-54.8,-68.3,"sea wild snow","the end of the world","patagonia"],
+ antarc:["the Antarctic Peninsula","Antarctica",-64.5,-62.0,"sea wild snow","the penguin colonies","patagonia"],cartaP:["Cartagena","Colombia",10.39,-75.48,"sea hist beach party","the walled city","cartagena"]};
+
+/* ---------- the 30 voyages: id, name, who it suits (fam / cpl / solo), days, the ports in order ---------- */
+const VY43B = [
+ ["carib","The Caribbean Classic","fam",7,"miami cozumel cayman bahamas miami"],["mexriv","The Mexican Riviera","fam",7,"sanpedro cabo mazatlan vallarta sanpedro"],
+ ["hawaii","Hawaii, island to island","fam",8,"honolulu maui kauai bigisl honolulu"],["alaska","Alaska's Inside Passage","fam",7,"seattle juneau skagway glacier vancouver"],
+ ["westmed","The Western Mediterranean","fam",8,"barcelona marseille civita naples barcelona"],["fjords","The Norwegian Fjords","fam",7,"copen bergen geiranger copen"],
+ ["greekfam","The Greek Islands","fam",7,"athens mykonos santorini rhodes athens"],["shortbah","A Bahamas short break","fam",4,"miami bahamas cay miami"],
+ ["canary","Madeira and the Canaries","fam",8,"lisbon madeira tenerife lanzarote lisbon"],["panama","Through the Panama Canal","fam",14,"sanpedro cabo panama cartaP miami"],
+ ["capri","Amalfi and Capri by yacht","cpl",5,"naples capri amalfi ischia naples"],["riviera","The French Riviera","cpl",6,"nice monaco sttropez cannes nice"],
+ ["croatia","The Dalmatian coast","cpl",7,"venice split hvar dubrovnik"],["aegean","An Aegean romance","cpl",6,"mykonos paros santorini milos"],
+ ["tahiti","Tahiti and Bora Bora","cpl",7,"papeete moorea bora papeete"],["atolls","The Maldives atolls","cpl",6,"maldives ari baa maldives"],
+ ["seych","The Seychelles islands","cpl",6,"seychelles praslin ladigue seychelles"],["sicilia","Round Sicily — the old country","cpl",6,"palermo eolie sicily syracuse"],
+ ["gulet","A gulet on the Turquoise Coast","cpl",6,"bodrum gocek fethiye kas"],["andaman","The Andaman Sea","cpl",5,"phuket phiphi krabi phangnga phuket"],
+ ["venath","Venice to Athens","cpl",9,"venice kotor corfu athens"],["transat","The Atlantic crossing","solo",7,"newyork southampton"],
+ ["caribp","The Caribbean party run","solo",6,"miami bahamas stbarts bvi"],["balear","Ibiza and the Balearics","solo",5,"barcelona ibiza formentera mallorca"],
+ ["pacific","The Pacific coast run","solo",6,"cabo mazatlan manzanillo vallarta"],["asia","Ports of the East","solo",10,"hongkong macau halong singapore"],
+ ["macau","The gamblers' crossing","solo",3,"hongkong macau hongkong"],["capezan","Cape Town to Zanzibar","solo",10,"capetown durban bazaruto zanzibar"],
+ ["antarc","To the ice — Antarctica","solo",11,"ushuaia antarc ushuaia"],["world","The Pacific grand voyage","solo",21,"sanpedro honolulu papeete sydney"]];
+
+/* ---------- picks: [tier 1–6, name, price, tags it needs (any of them; "" = anywhere), what it brings] ----------
+   price: hotels per room a night; the rest per person ("G" in what it brings = for the whole group). What it brings:
+   L legal name · U underworld name · y loyalty of those who come · f family trust · r risk · i chance to meet a professional (%) · K kids may come (family picks only) */
+const PK43B = {
+ hot:[[1,"Hostel in {area}",45,"","y1"],[1,"Pensione {nm}",70,"","y1"],[1,"Guesthouse of the {nm} family",85,"","y1 f1"],[1,"Budget inn near {sight}",95,"","y1"],[1,"Motel on the road into {area}",60,"","r1"],
+  [2,"Hotel {area}",180,"","y1"],[2,"The {sight} Inn",220,"","y1 L1"],[2,"Family B&B in {area}",160,"","f2"],[2,"Harbour hotel",210,"sea","y1"],[2,"Beach bungalows",240,"beach","y2"],[2,"Ski lodge",260,"ski","y2"],[2,"Desert camp under the stars",200,"desert","y2"],[2,"Eco lodge",230,"jungle wild","y2"],[2,"Apartment in {area}",190,"city","y1"],
+  [3,"Boutique hotel in {area}",480,"","L1 y2"],[3,"Grand Hotel {p}",620,"","L2 y2"],[3,"Sea-view resort",560,"sea beach","y3"],[3,"Chalet hotel",640,"ski mount","y3"],[3,"Vineyard inn",520,"wine","L1 y2"],[3,"Riad in {area}",450,"desert hist","y2"],[3,"Lakeside hotel",580,"lake","y3"],[3,"Tented safari camp",700,"safari","y3"],[3,"Old palazzo hotel",600,"hist","L2"],
+  [4,"The {p} Palace",1600,"","L3 y3"],[4,"Five-star tower over {sight}",1400,"city","L3"],[4,"Cliff-side resort",1800,"sea","L2 y3"],[4,"Overwater villas",2200,"island","y4"],[4,"Private chalet with a butler",2400,"ski","L2 y4"],[4,"Château guest wing",1900,"wine","L3"],[4,"Luxury lodge",2100,"safari wild","y4"],
+  [5,"The presidential suite at the {p} Palace",7500,"","L5 y4"],[5,"A private villa with staff in {area}",6000,"","L4 y5"],[5,"The royal suite above {sight}",9000,"city hist","L5"],[5,"A private island villa",11000,"island","y6"],
+  [6,"The whole top floor of the {p} Palace",32000,"","L7 y5 r1"],[6,"A palazzo rented whole in {area}",28000,"hist","L7 y5"],[6,"A private island — all of it",60000,"island","y8 r1"],[6,"A castle for the stay",40000,"hist mount","L8 y5"]],
+ eat:[[1,"Street-food walk through {area}",25,"","y1"],[1,"{food} at a family place in {area}",40,"","y1 f1"],[1,"Market morning in {area}",20,"","f1"],[1,"Beers at a dockside bar",30,"sea","y1 U1"],[1,"Late-night bakery run in {area}",15,"","y1"],
+  [2,"Dinner at Trattoria {nm}",80,"","y2"],[2,"Wine bar in {area}",60,"","y1"],[2,"A cooking class: {food}",120,"","f2"],[2,"Seafood on the harbour",90,"sea","y2"],[2,"Jazz club in {area}",70,"city","y1 i2"],[2,"Tapas crawl through {area}",65,"party","y2"],[2,"A night market",35,"","f1 y1"],
+  [3,"The chef's table at {nm}'s",250,"","L1 y2 i3"],[3,"Rooftop dinner over {sight}",300,"","L1 y2"],[3,"Wine tasting at the {nm} estate",200,"wine","L1 y2"],[3,"Sunset dinner on the beach",260,"beach","y3"],[3,"Supper club in {area}",220,"city","i4"],[3,"A long lunch in {area}",180,"","y2 f1"],
+  [4,"A Michelin-star dinner in {area}",650,"","L2 i5"],[4,"The private dining room at {nm}'s",900,"","L2 y3 i5"],[4,"A dinner cruise past {sight}",700,"sea lake","y3"],[4,"Cigars and old rum in a members' club",500,"city","U1 i6"],
+  [5,"The chef cooks only for you",2500,"","L3 y4"],[5,"Dinner at {sight} after it closes",4000,"hist city","L4 i6"],[5,"Caviar and vintage on a terrace in {area}",3200,"","L3 y3"],
+  [6,"A banquet for the whole of {area}",250000,"","L10 y5 G"],[6,"Three nights of flown-in master chefs",90000,"","L6 y6 G"]],
+ par:[[1,"Beach-bar night",30,"beach","y2 r1"],[1,"Dive-bar crawl in {area}",25,"","y2 r1"],[1,"Karaoke night",20,"","y2"],[1,"The street festival in {area}",15,"","y2 i1"],[1,"Pool party at the hotel",20,"","y2"],
+  [2,"A nightclub in {area}",90,"","y2 r1 U1"],[2,"Casino night at the small tables",150,"casino","U1 r1"],[2,"A salsa night in {area}",60,"","y2"],[2,"Bottle service at Club {nm}",180,"party city","y3 r1"],
+  [3,"The VIP table at Club {nm}",450,"","y3 U1 r1"],[3,"A boat party",350,"sea","y3 r2"],[3,"A rooftop party over {sight}",400,"","y3 i3"],[3,"The full-moon party",250,"beach island","y3 r2"],
+  [4,"A private party in a villa in {area}",1500,"","y4 U2 r2 i4"],[4,"The whole club for one night in {area}",80000,"","y5 U3 r2 G"],[4,"A yacht party",2400,"sea","y4 U2 r2"],[4,"A high-roller night at the casino",5000,"casino","U3 r2 i5"],
+  [5,"A famous DJ plays only for you",150000,"","y6 U3 r2 G"],[5,"Your own stage at the festival",220000,"party","y6 U4 r3 G"],
+  [6,"The whole club street of {area}, one night",900000,"","y8 U6 r3 G"]],
+ com:[[1,"A dance at a local cantina",25,"","y1 r1"],[1,"Drinks with new friends at the bar",30,"","y1 r1"],
+  [2,"Hostesses at the club table",200,"","y2 r2"],[2,"A dance hall with partners for hire",150,"","y2 r1"],[2,"A cabaret night in {area}",120,"city hist","y2 r1"],
+  [3,"Elegant company for dinner",600,"","y3 r2 i2"],[3,"A night at a gentlemen's club in {area}",500,"","y3 U1 r2"],[3,"A burlesque supper show",350,"city","y2 r1"],
+  [4,"Company from Madame {nm}'s house",2500,"","y4 U2 r3"],[4,"A private salon night in {area}",3500,"","y4 U2 r3 i4"],
+  [5,"The most discreet agency in {p}",9000,"","y5 U2 r3"],[5,"Models at the villa party",14000,"","y5 U3 r3 i4"],
+  [6,"An evening arranged by the best house in {p}",60000,"","y7 U4 r4 G"]],
+ adv:[[1,"A hike above {area}",20,"","y1"],[1,"A bike day along {area}",25,"","y1"],[1,"Kayaks on the water",40,"sea lake","y1"],[1,"Surf lessons",50,"beach","y2"],[1,"A canyon swim",30,"jungle mount","y2 r1"],
+  [2,"A horse ride in the hills",90,"","y2"],[2,"Quad bikes",110,"","y2 r1"],[2,"A shooting range day",120,"","y2 U1"],[2,"Rock climbing with a guide",130,"mount","y2 r1"],[2,"Snorkelling the reef",80,"dive beach","y2"],[2,"Jet skis",150,"sea","y2 r1"],[2,"A camel trek",100,"desert","y2"],[2,"Ziplining over the jungle",120,"jungle","y2 r1"],[2,"A glacier walk",160,"snow wild","y2 r1"],[2,"Ski school",140,"ski","y2"],
+  [3,"Paragliding over {area}",250,"","y3 r2"],[3,"A tandem skydive",400,"","y3 r2"],[3,"A hot-air balloon at dawn",350,"","y3"],[3,"A bungee jump",200,"mount","y3 r2"],[3,"Scuba diving",300,"dive","y3 r1"],[3,"Deep-sea fishing",450,"sea","y3"],[3,"A night in the desert",380,"desert","y3"],[3,"A game drive at dawn",500,"safari","y3"],[3,"A snowmobile run",300,"snow ski","y3 r1"],[3,"An off-road jeep tour",280,"mount wild desert","y3 r1"],
+  [4,"A wreck dive with sharks",900,"dive","y4 r3"],[4,"Heli-skiing",3500,"ski","y4 r3"],[4,"A walking safari with rangers",1200,"safari","y4 r2"],[4,"A summit climb with guides",2200,"mount","y4 r3"],[4,"Seaplane over the islands",1500,"island lake","y3"],[4,"Racing a car on a closed track",1800,"","y4 r2"],
+  [5,"An expedition to the wild",9000,"wild snow","y5 r3 L1"],[5,"A submarine dive",12000,"dive sea","y5 r2"],[5,"Big-game fishing from a sport boat",6000,"sea","y5 r1"],
+  [6,"Your own expedition with a film crew",250000,"","y7 r4 L3 G"]],
+ lux:[[1,"Shoe shine and a barber shave",30,"","y1"],[1,"A tailor in {area} for a shirt",80,"","y1"],[1,"Massage on the beach",60,"beach","y1"],
+  [2,"A spa day at the hotel",250,"","y2"],[2,"A private guide for {sight}",300,"","L1 f1"],[2,"A car with a driver for the stay",900,"","y2 G"],[2,"Golf at the best club",400,"golf city sea","L1 i3"],
+  [3,"A shopping day with a stylist in {area}",2000,"","y3 L1"],[3,"A helicopter over {sight}",1800,"","y3"],[3,"Bespoke suits from {nm}",4500,"","L2 y3"],[3,"A sailing boat for the day",4000,"sea lake","y3 G"],[3,"A supercar for the week",12000,"","y3 U1 G"],
+  [4,"Jewellery from the house of {nm}",15000,"","L2 y4"],[4,"A watch from the best shop in {area}",22000,"city","y4 L1"],[4,"A private museum tour after hours",25000,"hist city","L3 i5 G"],[4,"A yacht with crew for the day",35000,"sea","y4 U1 G"],[4,"A polo match in the VIP tent",8000,"","L3 i6"],[4,"A vintage wine auction",30000,"wine","L3 i5"],
+  [5,"A private jet hop to the next town",60000,"","y5 L2 G"],[5,"A superyacht with crew for the week",450000,"sea","y6 L3 U2 G"],[5,"A private ski instructor and a chalet chef",40000,"ski","y5 G"],[5,"The private salon of the casino",80000,"casino","U3 i6 G"],[5,"An art auction — and a painting",250000,"city","L5 i6 G"],
+  [6,"A jet, a yacht and a helicopter on call",1500000,"","y8 L5 U2 G"]],
+ fam:[[1,"A picnic in the park of {area}",15,"","f2 K"],[1,"An ice-cream tour of {area}",12,"","f2 K"],[1,"A beach day with umbrellas",20,"beach","f2 K"],[1,"A street magician's show",10,"","f1 K"],[1,"A bike ride for everyone",20,"","f2 K"],[1,"Sledging and snowmen",25,"snow ski","f3 K"],[1,"Feeding the ducks on the lake",5,"lake","f1 K"],
+  [2,"The zoo or the aquarium",45,"city","f2 K"],[2,"A theme park",90,"","f3 K"],[2,"A museum day at {sight}",40,"hist city","f2 L1 K"],[2,"A family photo at {sight}",120,"","f3 K"],[2,"A boat trip around the bay",70,"sea","f2 K"],[2,"Snorkelling for beginners",60,"dive","f2 K"],[2,"Ski school for the children",150,"ski","f3 K"],[2,"A horse-drawn carriage ride",80,"hist","f2 K"],[2,"Cooking {food} with a local grandmother",90,"","f3 K"],[2,"Mass at the old cathedral",0,"hist","f3 L1 K"],[2,"A water park",60,"beach","f2 K"],[2,"A circus under a big top",50,"","f2 K"],
+  [3,"A family safari",900,"safari","f4 K"],[3,"A private beach cabana for the family",600,"beach","f3 K"],[3,"A day on a catamaran",700,"sea","f3 K"],[3,"Dolphins at sunrise",450,"sea dive","f3 K"],[3,"A visit to the village of the Virellis",300,"roots","f6 L1 K"],
+  [4,"The theme park after hours, just for you",60000,"","f5 G K"],[4,"A family yacht day with a chef",45000,"sea","f5 G K"],[4,"A portrait of the family by a real painter",30000,"","f5 L1 G K"],
+  [5,"A family reunion dinner for a hundred",180000,"","f7 L2 G K"],[6,"A festival in the family's name in {area}",800000,"","f9 L4 G K"]]};
+/* on board: the ship's own entertainment, per kind of ship */
+const SHIP43B = {
+ cabin:[["🛳️","Cruise cabin","a cabin on a big cruise ship — the ship's shows and pools for everyone",420,1,0],["⛵","Charter yacht","a crewed yacht for your group (up to 12)",14000,3,12],["🛥️","Superyacht","a superyacht with its own crew, chef and toys (up to 30)",95000,5,30],["⚓","Our own boat","one of our boats with its captain — fuel and the crew's pay only",2500,1,0]],
+ board:{cabin:[[1,"The captain's welcome cocktail",0,"","y1"],[1,"Bingo in the grand lounge",10,"","f1 K"],[1,"The pool deck at noon",0,"","y1 K"],[1,"The kids' club",0,"","f2 K"],[2,"The Broadway-style show",40,"","y1 f1 K"],[2,"The comedy club",30,"","y2"],[2,"The casino at sea",150,"","U1 r1"],[2,"The formal night ball",60,"","L1 y2"],[2,"The spa deck",180,"","y2"],[3,"Dinner at the captain's table",300,"","L1 i3"],[3,"The midnight deck party",120,"","y3 r1"],[3,"Wine pairing in the ship's cellar",250,"","L1 y2"]],
+  charter:[[1,"Swimming off the stern",0,"","y1 K"],[2,"Water toys and a paddle board",200,"","y2 K"],[2,"Sunset cocktails on deck",150,"","y2"],[3,"A snorkel stop at a hidden cove",300,"","y3 K"],[3,"The chef's dinner on deck",600,"","y3 f1"],[3,"Fishing from the yacht",400,"","y2"],[4,"A party anchored off the beach",6000,"","y4 U1 r1 G"]],
+  super:[[3,"The cinema under the stars",0,"","y2 f1 K"],[4,"The helicopter from the helipad",15000,"","y4 G"],[4,"A private DJ on the sun deck",25000,"","y4 U1 r1 G"],[4,"The beach club off the stern",8000,"","y3 K G"],[5,"A dive in the yacht's submarine",40000,"","y5 r1 G"],[5,"A gala dinner with guests flown in",120000,"","L4 i6 G"]],
+  own:[[1,"Fishing over the side",0,"","y1"],[1,"Cards with the crew",0,"","U1 y1"],[2,"Night watch with the captain",0,"","y2"],[2,"A barbecue on deck",200,"","y2 f1 K"]]}};
+/* our estates abroad: the kinds of home, what they have, and the picks a home's features allow */
+const HK43B = [["villa","🏡","Villa","pool garden cellar staff","",1],["beach","🏖️","Beach house","beach pool dock","sea beach",2],["pent","🌇","Penthouse","view terrace bar","city",2],["ranch","🐂","Ranch","stables land barbecue","mount wild wine desert safari",2],["chalet","🏔️","Mountain chalet","fireplace sauna skiin","ski mount snow lake",2]];
+const HF43B = {pool:"🏊 Pool",garden:"🌳 Garden",cellar:"🍷 Wine cellar",staff:"🤵 Staff",cinema:"🎬 Home cinema",helipad:"🚁 Helipad",spa:"🧖 Spa",beach:"🏖️ Private beach",dock:"⚓ Boat dock",boat:"🚤 Speedboat",
+ view:"🌆 Skyline view",terrace:"🌇 Roof terrace",bar:"🍸 Private bar",lift:"🛗 Private lift",stables:"🐎 Stables",land:"🌾 Land",barbecue:"🔥 Barbecue pit",range:"🎯 Shooting range",lake:"🏞️ Own lake",
+ fireplace:"🔥 Fireplace",sauna:"🧖 Sauna",skiin:"⛷️ Ski-in, ski-out",vineyard:"🍇 Vineyard",gym:"🏋️ Gym"};
+const HX43B = {villa:[[3,"cinema"],[4,"helipad"],[4,"spa"],[3,"gym"]],beach:[[3,"boat"],[4,"helipad"],[4,"spa"]],pent:[[3,"lift"],[3,"gym"],[4,"helipad"],[4,"spa"]],ranch:[[2,"range"],[3,"lake"],[4,"helipad"],[3,"pool"]],chalet:[[3,"spa"],[3,"cellar"],[4,"helipad"],[3,"cinema"]]};
+/* home picks: [tier, name, price, the feature it needs, what it brings] (group from the key) */
+const HP43B = {
+ hot:[[1,"The guest rooms, made up",0,"","y1"],[2,"Fresh flowers and a cook for the stay",900,"","y2 G"],[3,"Open every wing of the house",4000,"staff","y3 L1 G"],[4,"Staff flown in from Los Angeles",15000,"","y4 G"]],
+ eat:[[1,"Pasta night in the kitchen",20,"","f2 y1 K"],[1,"Breakfast on the terrace",15,"terrace garden view","f1 y1 K"],[2,"A barbecue for everyone",40,"barbecue garden","f2 y2 K"],[2,"A wine night in the cellar",120,"cellar vineyard","y2 L1"],[2,"Fondue by the fireplace",60,"fireplace","f2 y2 K"],[3,"A private chef for a week",8000,"","y3 f2 G"],[3,"A long table in the garden for the neighbours",6000,"garden land","L2 i3 G"],[4,"A harvest feast in the vineyard",25000,"vineyard","L3 f3 G"]],
+ par:[[1,"Cards and cigars till dawn",0,"","y2 U1"],[2,"A pool party",80,"pool beach","y3 r1"],[2,"Drinks at the private bar",60,"bar","y2"],[3,"A rooftop party over the city",4000,"terrace view","y3 i3 G"],[3,"A beach bonfire",1500,"beach","y3 G"],[4,"A party with half the town invited",40000,"","y4 U2 i5 r2 G"]],
+ com:[[2,"Hostesses for the pool party",600,"pool","y2 r2"],[3,"Elegant company for the evening",1500,"","y3 r2"],[4,"A discreet house party with guests from {p}",12000,"staff","y4 U2 r3"]],
+ adv:[[1,"A morning swim",0,"pool beach lake","y1 K"],[1,"A walk on the land",0,"land garden","y1 K"],[2,"Horse rides",100,"stables","y2"],[2,"Target practice",80,"range","y2 U1"],[2,"Skiing from the door",150,"skiin","y3"],[3,"The speedboat out to sea",900,"boat dock","y3 r1"],[3,"Fishing on our own lake",200,"lake","y2"],[4,"A helicopter tour from the helipad",9000,"helipad","y4 G"]],
+ lux:[[1,"A massage at home",120,"","y1"],[2,"The sauna and a cold plunge",0,"sauna spa","y2"],[2,"Workouts with a trainer",200,"gym","y2"],[3,"A spa weekend at home",3000,"spa","y3 G"],[3,"A movie premiere in the home cinema",2500,"cinema","y3 f1 G"],[4,"A yacht picks you up at our dock",30000,"dock","y4 L1 G"]],
+ fam:[[1,"Board games and stories",0,"","f2 K"],[1,"Hide and seek in the garden",0,"garden land","f2 K"],[1,"A family swim",0,"pool beach","f2 K"],[2,"Pony rides for the children",80,"stables","f3 K"],[2,"Snowmen in the yard",0,"skiin fireplace","f3 K"],[2,"Movie night for the family",0,"cinema view","f2 K"],[3,"A family portrait on the terrace",6000,"terrace garden","f4 L1 G K"],[3,"Grandparents' day — everyone flown in",12000,"","f5 G K"]]};
+
+function v43bFix(g){if(!g)return g;const V=g.v43b=g.v43b||{};["trips","homes","done","log"].forEach(k=>{if(!Array.isArray(V[k]))V[k]=[];});["sh","ang"].forEach(k=>{if(!V[k]||typeof V[k]!=="object"||Array.isArray(V[k]))V[k]={};});V.seq=V.seq||0;V.ver=V.ver||0;return g;}
+const _ns43b=newState; newState=function(){return v43bFix(_ns43b.apply(this,arguments));};
+const _up43b=upgrade; upgrade=function(g){const r=_up43b.apply(this,arguments);v43bFix(r||g);return r;};
+if(typeof G!=="undefined"&&G)v43bFix(G);
+function log43b(x){const V=G.v43b;V.log.unshift([Math.floor(G.t),x]);if(V.log.length>100)V.log.length=100;}
+Object.assign(OUT14,{vac:"✈️ Vacations"});
+
+/* =====================================================================
+   1. PLACES AND PORTS
+   ===================================================================== */
+const PLM43B = new Map();
+PL43B.forEach(a=>PLM43B.set(a[0],{id:a[0],n:a[1],c:a[2],cont:a[3],lat:a[4],lon:a[5],w:a[6],tags:new Set(a[7].split(" ")),food:a[8],sight:a[9],areas:a[10].split("|"),nms:a[11].split("|"),main:1}));
+Object.entries(PO43B).forEach(([id,a])=>{const R=PLM43B.get(a[6])||PLM43B.get("rome");PLM43B.set(id,{id,n:a[0],c:a[1],cont:R.cont,lat:a[2],lon:a[3],w:R.w,tags:new Set(a[4].split(" ")),food:R.food,sight:a[5],areas:[a[0]],nms:R.nms,port:1});});
+const pl43b=id=>PLM43B.get(id)||null;
+function km43b(p){if(!p)return 0;const r=Math.PI/180,[a,b]=V43B.LA,dl=(p.lat-a)*r,dn=(p.lon-b)*r,x=Math.sin(dl/2)**2+Math.cos(a*r)*Math.cos(p.lat*r)*Math.sin(dn/2)**2;return Math.round(6371*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x)));}
+const flyH43b=km=>Math.max(1,Math.round(km/780+1));
+const wl43b=w=>"$".repeat(w);
+const tagIc43b=p=>[...p.tags].filter(t=>TAGIC43B[t]).slice(0,5).map(t=>`<span data-tip="${esc(t)}">${TAGIC43B[t]}</span>`).join("");
+
+/* =====================================================================
+   2. PICKS — 15–30 in each group per place, built from the place (seeded, never stored)
+   ===================================================================== */
+function fx43b(s){const o={L:0,U:0,y:0,f:0,r:0,i:0,G:0,K:0};String(s||"").split(" ").forEach(t=>{const m=t.match(/^([LUyfri])(\d+)$/);if(m)o[m[1]]=+m[2];else if(t==="G")o.G=1;else if(t==="K")o.K=1;});return o;}
+function fill43b(s,p,area,nm){return s.replace(/\{p\}/g,p.n.replace(/,.*$/,"")).replace(/\{area\}/g,area).replace(/\{nm\}/g,nm).replace(/\{sight\}/g,p.sight).replace(/\{food\}/g,p.food);}
+function fits43b(tags,need){if(!need)return true;return need.split(" ").some(t=>tags.has(t));}
+const PC43B = new Map();
+function picks43b(pid){if(PC43B.has(pid))return PC43B.get(pid);const p=pl43b(pid);if(!p)return null;const out={};
+	GR43B.forEach(([g])=>{if(p.port&&g==="hot"){out[g]=[];return;}const r=rng("v43b|"+pid+"|"+g),T=PK43B[g].filter(t=>fits43b(p.tags,t[3]));const want=clamp(15+Math.floor(r()*16),15,30);
+		const base=[],extra=[],ai=Math.floor(r()*p.areas.length),ni=Math.floor(r()*p.nms.length);
+		T.forEach((t,k)=>{const area=p.areas[(ai+k)%p.areas.length],nm=p.nms[(ni+k)%p.nms.length];base.push([t,area,nm]);
+			if(/\{area\}/.test(t[1]))p.areas.forEach(a=>{if(a!==area)extra.push([t,a,nm]);});else if(/\{nm\}/.test(t[1]))extra.push([t,area,p.nms[(ni+k+1)%p.nms.length]]);});
+		let L=base.slice();if(L.length>want){const keep=new Set();[1,2,3,4,5,6].forEach(tr=>{const i=L.findIndex(x=>x[0][0]===tr);if(i>=0)keep.add(i);});
+			const rest=L.map((x,i)=>i).filter(i=>!keep.has(i)).sort((a,b)=>hstr(pid+g+a)-hstr(pid+g+b));rest.slice(0,Math.max(0,want-keep.size)).forEach(i=>keep.add(i));L=L.filter((x,i)=>keep.has(i));}
+		else{extra.sort((a,b)=>hstr(pid+a[1]+a[0][1])-hstr(pid+b[1]+b[0][1]));while(L.length<want&&extra.length)L.push(extra.shift());}
+		const seen=new Set();out[g]=L.map(([t,area,nm])=>{const n=fill43b(t[1],p,area,nm);if(seen.has(n))return null;seen.add(n);return {g,t:t[0],n,pr:t[2],fx:fx43b(t[4])};}).filter(Boolean)
+			.sort((a,b)=>a.t-b.t||a.pr-b.pr).map((x,i)=>Object.assign(x,{id:pid+"|"+g+"|"+i}));});
+	PC43B.set(pid,out);return out;}
+/* on board a ship */
+function board43b(mode){const L=(SHIP43B.board[mode]||[]);return L.map((t,i)=>({g:"board",t:t[0],n:t[1],pr:t[2],fx:fx43b(t[4]),id:"ship:"+mode+"|board|"+i}));}
+/* a home abroad: its features and the picks they allow */
+function feat43b(h){const K=HK43B.find(k=>k[0]===h.k)||HK43B[0],p=pl43b(h.pid),f=new Set(K[3].split(" "));(HX43B[h.k]||[]).forEach(([t,x])=>{if(h.tier>=t)f.add(x);});
+	if(p){if(p.tags.has("sea")&&h.k!=="pent")f.add("dock");if(p.tags.has("wine"))f.add("vineyard");if((p.tags.has("ski"))&&h.k!=="beach")f.add("skiin");}return f;}
+function hpicks43b(h){const f=feat43b(h),p=pl43b(h.pid)||pl43b("rome"),out={};
+	GR43B.forEach(([g])=>{out[g]=(HP43B[g]||[]).filter(t=>t[0]<=Math.max(2,h.tier)&&(!t[3]||t[3].split(" ").some(x=>f.has(x)))).map((t,i)=>({g,t:t[0],n:fill43b(t[1],p,p.areas[0],p.nms[0]),pr:t[2],fx:fx43b(t[4]),id:"home:"+h.id+"|"+g+"|"+i,need:t[3]}));});return out;}
+/* every pick by id (place, port, ship or home) */
+function pick43b(id){const [a,g,i]=String(id).split("|");if(a.startsWith("ship:"))return board43b(a.slice(5))[+i]||null;
+	if(a.startsWith("home:")){const h=G.v43b.homes.find(x=>x.id===a.slice(5));return h?(hpicks43b(h)[g]||[])[+i]||null:null;}const P=picks43b(a);return P?(P[g]||[])[+i]||null:null;}
+const gic43b=g=>(GR43B.find(x=>x[0]===g)||["","🛳️"])[1];
+
+/* =====================================================================
+   3. WHAT A PLAN IS — a trip, a voyage or a stay at one of our homes
+   ===================================================================== */
+function src43b(P){if(P.k==="voy"){const R=VY43B.find(v=>v[0]===P.id);if(!R)return null;const ports=R[4].split(" "),p0=pl43b(ports[0]);
+		return {k:"voy",n:R[1],ic:VYK43B[R[2]][0],sub:VYK43B[R[2]][1]+" · "+ports.map(x=>(pl43b(x)||{n:x}).n).join(" → "),kind:R[2],len:R[3],ports,stops:ports.filter((x,i)=>!(i===ports.length-1&&x===ports[0])),w:p0?p0.w:3,km:km43b(p0),place:p0};}
+	if(P.k==="est"){const h=G.v43b.homes.find(x=>x.id===P.id);if(!h)return null;const p=pl43b(h.pid),K=HK43B.find(k=>k[0]===h.k)||HK43B[0];return {k:"est",n:h.n,ic:K[1],sub:K[2]+" in "+(p?p.n+", "+p.c:"?"),home:h,w:p?p.w:3,km:km43b(p),place:p};}
+	const p=pl43b(P.id);if(!p)return null;return {k:"trip",n:p.n,ic:"✈️",sub:p.c+" · "+CONT43B[p.cont],w:p.w,km:km43b(p),place:p};}
+/* the people who can go: Luis, the family (children too), our own people who are free */
+function pool43b(){const P=G.fam22?G.fam22.p:{},S=new Map();const add=(n,o)=>{if(n&&!S.has(n))S.set(n,o);};
+	add("Luis Virelli",{n:"Luis Virelli",luis:1,fam:P["Luis Virelli"]||null});
+	Object.values(P).forEach(p=>{if(p.dd!=null||p.from==="friend")return;add(p.n,{n:p.n,fam:p,kid:age22(p)<18});});
+	G.crew.filter(n=>n!=="Luis Virelli"&&!S.has(n)).sort((a,b)=>v10LoyOf(b)-v10LoyOf(a)).slice(0,V43B.crewMax).forEach(n=>add(n,{n,crew:1}));
+	return [...S.values()];}
+function spouse43b(o){const p=o.fam;if(!p||!p.sp)return "";const s=G.fam22.p[p.sp];return s&&s.dd==null?s.n:"";}
+function married43b(n){const p=G.fam22&&G.fam22.p[n];if(!p||!p.sp)return false;const s=G.fam22.p[p.sp];return !!(s&&s.dd==null);}
+function busy43b(n,day,len,skip){return G.v43b.trips.some(t=>t.id!==skip&&(t.st==="set"||t.st==="on")&&t.who.includes(n)&&t.day<day+len&&day<t.day+t.len);}
+function why43bBusy(n,day,len,skip){if(n!=="Luis Virelli"&&G.crew.includes(n)){const s=_cst43b(n);if(s!=="idle")return s;}if(busy43b(n,day,len,skip))return "on another trip those days";const p=G.fam22&&G.fam22.p[n];if(p&&p.dd!=null)return "dead";return "";}
+function mood43b(P){const ids=P.picks||[],c={hot:0,eat:0,par:0,com:0,adv:0,lux:0,fam:0,board:0};ids.forEach(id=>{const x=pick43b(id);if(x)c[x.g]=(c[x.g]||0)+1;});
+	const tot=Math.max(1,ids.length),A=(c.par+c.com+c.adv)/tot,F=c.fam/tot;return {c,A,F,lux:c.lux,tot:ids.length};}
+function heads43b(P){let m=PT43B[(P.tier||1)-1][4];if(P.k==="voy"){const M=mode43b(P.mode||"cabin");if(P.mode==="own")m=8;else if(M&&M[5])m=M[5];}return m;}
+const MODES43B=["cabin","charter","super","own"];
+function mode43b(k){const i=MODES43B.indexOf(k);return i>=0?SHIP43B.cabin[i]:null;}
+function ownBoat43b(){return (G.fleet||[]).find(f=>{const V=VBY[f.v];return V&&V.c==="boat";})||null;}
+/* who comes — it fills by itself */
+function who43b(P){const S=src43b(P);if(!S)return {go:[],home:[]};const M=mood43b(P),day=P.day,len=P.len,pool=pool43b(),add=new Set(P.add||[]),rm=new Set(P.rm||[]);
+	const kind=S.kind||"",max=heads43b(P),res=new Map();
+	const base=o=>{const why=[];let s=0;if(o.luis){why.push("👑 it's his trip");return [999,why];}
+		if(o.kid)return [0,why];
+		const loy=o.crew?v10LoyOf(o.n):(G.trust[o.n]!=null?G.trust[o.n]:80);
+		if(o.fam){s=35+(loy-50)/2+M.F*45-M.A*15;if(M.F>.2)why.push("👪 a family trip");if(age22(o.fam)>70){s-=M.c.adv?25:10;why.push("🧓 "+age22(o.fam)+" years old");}if(S.k==="est"){s+=10;why.push("🏡 our own home");}}
+		else{s=15+(loy-50)/2+M.A*40+M.lux*3-M.F*20+((G.made||{})[o.n]?10:0);if(M.A>.3)why.push("🥂 his kind of trip");if(M.F>.4)why.push("👪 too much family for him");
+			const R=(G.recruits||{})[o.n],tr=(R&&R.tr)||[];if(tr.includes("hot")&&M.A>.2){s+=10;why.push("🔥 Hothead — loves a party");}if(tr.includes("family")){s+=M.F*15-(M.c.com?25:0);why.push("👨‍👧 Family man");}
+			if(tr.includes("greedy")&&M.lux){s+=12;why.push("💰 Greedy — the luxury");}if(tr.includes("loyal")){s+=10;why.push("🐕 Loyal dog");}if(tr.includes("ghost")){s-=10;why.push("👻 Ghost — stays out of sight");}if(tr.includes("wheel")&&M.c.adv){s+=8;why.push("🛞 Wheelman — the adventure");}}
+		why.unshift((o.crew?"❤️ loyalty ":"🤝 trust ")+Math.round(loy));
+		if(kind==="cpl"){if(spouse43b(o)){s+=15;why.push("💑 a trip for couples");}else s-=10;}if(kind==="solo"&&!o.fam)s+=8;if(kind==="fam"&&o.fam)s+=10;return [s,why];};
+	pool.forEach(o=>{const b=why43bBusy(o.n,day,len,P.tid);const [s,why]=base(o);res.set(o.n,{o,n:o.n,s0:s,s,why,busy:b,go:false});});
+	/* three passes: couples follow each other, the charming pull the rest along, children follow a parent to the family picks */
+	for(let pass=0;pass<3;pass++){const going=[...res.values()].filter(x=>x.go&&!x.o.kid),pull=Math.min(V43B.pullCap,going.reduce((s,x)=>s+Math.max(0,((SKC32cha43b(x.n))||5)-5)*V43B.pull,0)),top=going.filter(x=>SKC32cha43b(x.n)>=7).map(x=>short22(x.n));
+		const L=[...res.values()];L.forEach(x=>{if(x.o.kid)return;let s=x.s0+pull;const sp=spouse43b(x.o);if(sp&&res.get(sp)&&res.get(sp).go){s+=V43B.couple;}x.s=s;x.pull=pull?top.slice(0,2):[];});
+		const ord=L.filter(x=>!x.o.kid).sort((a,b)=>b.s-a.s),kids=L.filter(x=>x.o.kid&&!x.busy&&!rm.has(x.n)&&(M.c.fam>0||add.has(x.n))),seat=new Set();let n=0;
+		/* a parent brings the seats of their children: a family goes as a unit or not at all */
+		ord.forEach(x=>{const forced=add.has(x.n),out=rm.has(x.n),want=!x.busy&&!out&&(forced||x.s>=V43B.join),ch=kids.filter(k=>!seat.has(k.n)&&(k.o.fam.par||[]).includes(x.n));const ok=want&&(forced||n+1+ch.length<=max||(x.o.luis&&n<max));
+			x.go=!!ok;if(ok){n++;ch.forEach(k=>{if(n<max||forced){seat.add(k.n);n++;}});}x.full=!ok&&want;});
+		L.filter(x=>x.o.kid).forEach(x=>{const par=(x.o.fam.par||[]).filter(p=>res.get(p)&&res.get(p).go);const ok=!x.busy&&!rm.has(x.n)&&par.length&&(M.c.fam>0||add.has(x.n))&&seat.has(x.n);x.go=!!ok;
+			x.why=[ok?"🧒 "+age22(x.o.fam)+" — with "+par.map(short22).join(" and ")+", family picks only":!par.length?"🧒 their parents stay home":!M.c.fam?"🧒 no family picks on this trip":"🧒 no room"];});}
+	const go=[],home=[];res.forEach(x=>{const sp=spouse43b(x.o);if(x.go&&!x.o.kid&&sp&&res.get(sp)&&res.get(sp).go)x.why.push("💑 with "+short22(sp));if(x.go&&!x.o.kid&&x.pull&&x.pull.length&&x.s0<V43B.join&&!x.o.luis)x.why.push("✨ pulled along by "+x.pull.join(" and "));
+		if(x.go)go.push(x);else{x.wh=x.busy?"⛔ "+x.busy:rm.has(x.n)?"✕ you left them home":x.full?"🚪 no room — the package takes "+max:x.o.kid?x.why[0]:"🏠 not for them ("+Math.round(x.s)+" of "+V43B.join+")";home.push(x);}});
+	go.sort((a,b)=>(b.o.luis?1:0)-(a.o.luis?1:0)||(a.o.kid?1:0)-(b.o.kid?1:0)||b.s-a.s);home.sort((a,b)=>(a.busy?1:0)-(b.busy?1:0)||b.s-a.s);return {go,home,max};}
+function SKC32cha43b(n){try{return (sk32(n)||{}).cha||5;}catch(e){return 5;}}
+
+/* =====================================================================
+   4. THE PRICE — travel, the stay, the hotel or the ship, the picks
+   ===================================================================== */
+function part43b(x,W){/* who takes part in a pick */const adults=W.filter(w=>!w.o.kid);if(x.g==="fam"||x.fx.K)return W;if(x.g==="com")return adults.filter(w=>!married43b(w.n));return adults;}
+function cost43b(P,W){const S=src43b(P);if(!S)return {lines:[],total:0};const T=PT43B[(P.tier||1)-1],wm=V43B.wealth[S.w]||1,lines=[];W=W||who43b(P).go;
+	const heads=W.length,kids=W.filter(w=>w.o.kid).length,adults=heads-kids,couples=W.filter(w=>!w.o.kid&&spouse43b(w.o)&&W.some(y=>y.n===spouse43b(w.o))).length/2,rooms=Math.max(1,Math.ceil(adults-couples)),len=P.len||S.len||1;
+	const km=S.km;if(km>0){const f=(P.tier||1)>=5?km*2*T[3]:km*2*T[3]*(adults+kids*V43B.kidFly);lines.push([(P.tier||1)>=5?"🛩️ Private jet, there and back":"✈️ Flights, there and back · "+num(km)+" km",f]);}
+	lines.push(["🧾 Meals, transfers and tips · "+heads+" × "+len+" days",T[2]*heads*len*wm*(S.k==="est"?.5:1)]);
+	if(S.k==="trip"){const H=pick43b(P.hotel)||bestHotel43b(P);if(H)lines.push(["🏨 "+H.n+" · "+rooms+" room"+(rooms>1?"s":"")+" × "+len+" nights",H.pr*rooms*len*wm]);}
+	if(S.k==="voy"){const M=mode43b(P.mode||"cabin"),i=MODES43B.indexOf(P.mode||"cabin"),tm=[1,1.6,2.6,4.5,8,14][(P.tier||1)-1];
+		if(i===0)lines.push(["🛳️ Cabins · "+rooms+" × "+len+" days",M[3]*tm*rooms*len*wm]);else if(i===3)lines.push(["⚓ Our own boat · fuel and the crew · "+len+" days",M[3]*len]);else lines.push([M[0]+" "+M[1]+" · "+len+" days",M[3]*len*wm]);}
+	if(T[6])lines.push(["🎩 The concierge",T[6]]);
+	(P.picks||[]).forEach(id=>{const x=pick43b(id);if(!x||(x.g==="hot"&&P.k==="trip"))return;const n=x.fx.G?1:part43b(x,W).length;if(!n)return;lines.push([gic43b(x.g)+" "+x.n+(x.fx.G?" · the group":" · "+n+" × "+money(x.pr*wm)),x.pr*wm*n]);});
+	lines.forEach(l=>l[1]=Math.round(l[1]));return {lines,total:lines.reduce((s,l)=>s+l[1],0),heads,kids,rooms};}
+function bestHotel43b(P){const L=((picks43b(P.id)||{}).hot||[]).filter(x=>x.t<=(P.tier||1));return L.filter(x=>x.t===Math.max(...L.map(y=>y.t))).sort((a,b)=>a.pr-b.pr)[0]||L[0]||null;}
+/* what it brings (shown before, paid out at the end) */
+function gain43b(P,W){const T=PT43B[(P.tier||1)-1],fx={L:0,U:0,y:0,f:0,r:0,i:0};(P.picks||[]).concat(P.hotel?[P.hotel]:[]).forEach(id=>{const x=pick43b(id);if(x)Object.keys(fx).forEach(k=>fx[k]+=x.fx[k]||0);});
+	const len=P.len||1,heads=(W||[]).length;return {L:Math.round((T[5]+fx.L)*(1+len/14)),U:fx.U,loy:clamp(Math.round(2+fx.y/3+(P.tier||1)),2,15),fam:clamp(Math.round(2+fx.f/2),2,12),risk:Math.min(V43B.riskCap,(fx.r+heads/4)*V43B.riskEach),intro:Math.min(.9,fx.i*V43B.introEach+(P.tier||1)*.04)};}
+
+/* =====================================================================
+   5. AWAY — the people on a trip; their seats and the stand-ins
+   ===================================================================== */
+const AW43B={g:null,v:-1,set:new Set(),si:new Map()};
+function aw43b(){if(!G||!G.v43b)return AW43B;const V=G.v43b;if(AW43B.g===G&&AW43B.v===V.ver)return AW43B;const s=new Set(),si=new Map();V.trips.forEach(t=>{if(t.st==="on"){t.who.forEach(n=>s.add(n));(t.si||[]).forEach(x=>si.set(x.s,x));}});
+	AW43B.g=G;AW43B.v=V.ver;AW43B.set=s;AW43B.si=si;return AW43B;}
+const away43b=n=>aw43b().set.has(n);
+const _cst43b=crewStatus; crewStatus=function(n){const s=_cst43b(n);if(s!=="idle")return s;return G&&G.v43b&&away43b(n)?"on vacation":s;};
+/* the seats people hold, and who holds them while they are away (one rung lower, or the most ambitious, best-named man) */
+function seats43b(n){try{return pos40(n).filter(p=>p.o!=="h"||/Head of Board|Manager/.test(p.t));}catch(e){return [];}}
+function stand43b(n,seat,taken){const R=G.b17r22||{},ok=x=>x&&x!==n&&x!=="Luis Virelli"&&G.crew.includes(x)&&_cst43b(x)==="idle"&&!taken.has(x)&&!away43b(x);
+	let L=[];if(R.crown===n)L=(R.set||[]).filter(ok);else if((R.set||[]).includes(n))L=(R.lt||[]).filter(ok);else if(Object.values(G.hc||{}).includes(n))L=Object.keys(G.made||{}).filter(x=>ok(x)&&!Object.values(G.hc||{}).includes(x));
+	if(!L.length){const side=seat.o;L=G.crew.filter(x=>ok(x)&&!(side==="c"&&!(G.made||{})[x])).slice(0,200);}
+	const sc=x=>lv40(x)*20+((G.v40&&G.v40.rp[x])||0)*3+v10LoyOf(x)/2+((G.made||{})[x]?10:0)+(pos40(x).length?-5:0)+((G.v43b.sh[x]||[]).length*4);
+	return L.sort((a,b)=>sc(b)-sc(a))[0]||"";}
+function standIns43b(t){const taken=new Set(t.who),out=[];t.who.forEach(n=>{if(n==="Luis Virelli")return;const S=seats43b(n);if(!S.length)return;const s=stand43b(n,S[0],taken);if(s){taken.add(s);out.push({n,s,t:S[0].t,ic:S[0].ic});}});return out;}
+const _tt43b=titles24; titles24=function(n){const r=_tt43b.apply(this,arguments);try{if(G&&G.v43b){const x=aw43b().si.get(n);if(x)r.push(["🪑","Standing in for "+short22(x.n)+" — "+x.t,0]);}}catch(e){}return r;};
+
+/* =====================================================================
+   6. BOOK · START · COME HOME — and the homes abroad
+   ===================================================================== */
+const ACT43B = {};
+function do43b(k,...a){if(MAPWIN){post(window.opener,{gg:"cmd",c:"act43b",a:[k,...a]});toast("Sent to the management screen.");return;}const f=ACT43B[k];if(f)return f(...a);}
+CMDS.act43b=(k,...a)=>do43b(k,...a);
+function plan43b(P){return {k:P.k,id:P.id,tier:clamp(+P.tier||1,1,6),day:Math.floor(+P.day||0),len:Math.max(1,Math.floor(+P.len||1)),picks:(P.picks||[]).slice(0,200),hotel:P.hotel||"",mode:P.mode||"",add:(P.add||[]).slice(),rm:(P.rm||[]).slice(),tid:P.tid||""};}
+function check43b(P,W,C){const S=src43b(P),t0=Math.floor(G.t);if(!S)return "That place is gone.";if(!W.length)return "Nobody is going.";if(P.day<t0)return "That day is gone.";
+	if(P.k==="voy"){const M=mode43b(P.mode||"cabin"),i=MODES43B.indexOf(P.mode||"cabin");if(M&&P.tier<M[4])return M[1]+" needs the "+PT43B[M[4]-1][1]+" package.";if(i===3&&!ownBoat43b())return "We own no boat — buy one in Logistics › Fleet.";}
+	const lk=(P.picks||[]).map(pick43b).find(x=>x&&x.t>P.tier);if(lk)return lk.n+" needs the "+PT43B[lk.t-1][1]+" package.";
+	if(clean()+G.dirty<C.total)return "Not enough money: "+money(C.total)+".";return "";}
+ACT43B.book=raw=>{const P=plan43b(raw),W=who43b(P).go,C=cost43b(P,W),bad=check43b(P,W,C);if(bad){toast("✘ "+bad);return false;}const S=src43b(P),V=G.v43b,t0=Math.floor(G.t);
+	payAny(C.total);book14("vac",C.total);const t={id:"v"+(++V.seq),k:P.k,pid:P.id,n:S.n,ic:S.ic,tier:P.tier,mode:P.mode,day:P.day,len:P.k==="voy"?S.len:P.len,picks:P.picks.filter(id=>{const x=pick43b(id);return x&&!(x.g==="hot"&&P.k==="trip");}),hotel:P.k==="trip"?(P.hotel||((bestHotel43b(P)||{}).id||"")):"",
+		who:W.map(x=>x.n),cost:C.total,st:"set",made:t0};V.trips.push(t);V.ver++;log43b(`${t.ic} ${t.n} booked for ${fmtDate(t.day,1)} — ${t.who.length} going, ${money(C.total)}.`);
+	if(t.day<=t0)start43b(t,t0);else toast(`${t.ic} ${t.n} — ${fmtDate(t.day,1)}.`);renderAll();return t.id;};
+ACT43B.cancel=id=>{const t=G.v43b.trips.find(x=>x.id===id&&x.st==="set");if(!t)return;const back=Math.round(t.cost*V43B.refund);G.dirty+=back;t.st="off";G.v43b.ver++;log43b(`${t.ic} ${t.n} cancelled — ${money(back)} back.`);toast(`✕ ${t.n} cancelled — ${money(back)} back.`);renderAll();};
+function wObj43b(n){const p=G.fam22&&G.fam22.p[n];return {n,o:{n,fam:p||null,kid:!!(p&&age22(p)<18),luis:n==="Luis Virelli",crew:!p}};}
+function start43b(t,day){t.who=t.who.filter(n=>{const p=G.fam22&&G.fam22.p[n];if(p&&p.dd!=null)return false;if(n!=="Luis Virelli"&&G.crew.includes(n)){const s=_cst43b(n);return s==="idle";}return true;});
+	if(!t.who.length){t.st="off";G.v43b.ver++;log43b(`${t.n} — nobody could go.`);return;}t.si=standIns43b(t);t.st="on";G.v43b.ver++;
+	log43b(`${t.ic} Off to ${t.n}: ${t.who.length} away until ${fmtDate(t.day+t.len-1,1)}.`+(t.si.length?" Stand-ins: "+t.si.map(x=>short22(x.s)+" for "+short22(x.n)).join(", ")+".":""));card43b(t);}
+function card43b(t){if(MAPWIN)return;let d=document.getElementById("cal43c");if(!d){d=document.createElement("div");d.id="cal43c";document.body.appendChild(d);d.onclick=()=>d.classList.remove("on");}
+	d.innerHTML=`<b>${t.ic} Off to ${esc(t.n)}</b><span>${t.who.length} away until ${fmtDate(t.day+t.len-1,1)}${(t.si||[]).length?" · 🪑 "+t.si.length+" stand-in"+(t.si.length>1?"s":""):""} · ${money(t.cost)}</span>`;d.classList.add("on");clearTimeout(d._t);d._t=setTimeout(()=>d.classList.remove("on"),14000);}
+const INC43B = [["📸","A photographer caught the party on the terrace. The pictures ran in a tabloid back home.",{L:-4}],["🥊","A local tough picked a fight at the bar and lost. The story went round — in the right circles.",{U:2,L:-1}],
+	["🚓","The local police took everyone's names at a checkpoint. Somebody in Washington will read them.",{fed:1}],["🧳","An airline lost two suitcases. Nobody died.",{}],["💸","A bill nobody remembered signing came to the hotel desk.",{cash:.06}],
+	["🕶️","A man from a rival family was in the same restaurant. Nods, nothing more — but they know where we holiday now.",{U:1}],["🤒","Half the group ate the wrong oysters and spent a day in bed.",{loy:-1}],["🎰","One of ours lost a fortune at the tables and borrowed from the wrong man.",{cash:.04,U:1}]];
+function fin43b(t,day){const V=G.v43b,W=t.who.map(wObj43b),P={k:t.k,id:t.pid,tier:t.tier,len:t.len,picks:t.picks,hotel:t.hotel,mode:t.mode},g=gain43b(P,W),r=rng(G.seed+"|fin43b|"+t.id),lines=[];
+	const L=repAdd33("L",g.L),U=g.U?repAdd33("U",g.U):0;lines.push(`⚖️ Legal name +${L}${L<g.L?" (the month's cap)":""}${U?" · ☠ Underworld name +"+U:""}.`);
+	const adults=W.filter(w=>!w.o.kid&&!w.o.luis),fam=W.filter(w=>w.o.fam&&!w.o.luis);adults.forEach(w=>addTrust32(w.n,g.loy));fam.forEach(w=>addTrust32(w.n,g.fam));
+	if(adults.length)lines.push(`❤️ Loyalty +${g.loy} for ${adults.length} who came${fam.length?` · 👪 family trust +${g.fam} for ${fam.length}`:""}.`);
+	const wild=(t.picks||[]).some(id=>{const x=pick43b(id);return x&&(x.g==="par"||x.g==="com");});
+	if(wild)W.forEach(w=>{if(w.o.kid)return;const sp=spouse43b(w.o);if(!sp||t.who.includes(sp))return;const ch=(G.trust[sp]!=null?G.trust[sp]:80)>=90?.25:.5;if(r()<ch){addTrust32(sp,-8);V.ang[sp]={until:day+V43B.anger,by:w.n};lines.push(`😠 ${short22(sp)} is angry for a while: ${short22(w.n)} went to ${esc(t.n)}'s nights without them. (trust −8)`);}});
+	if(r()<g.risk){const I=INC43B[Math.floor(r()*INC43B.length)],x=I[2];if(x.L&&G.rep23)G.rep23.L=clamp((G.rep23.L||0)+x.L,-1000,1000);if(x.U)repAdd33("U",x.U);if(x.fed)G.heatFed=(G.heatFed||0)+x.fed;if(x.cash){const c=Math.round(t.cost*x.cash);payAny(c);book14("vac",c);}if(x.loy)adults.forEach(w=>addTrust32(w.n,x.loy));
+		lines.push(`${I[0]} ${I[1]}`);}
+	(t.si||[]).forEach(x=>{if(!G.crew.includes(x.s))return;const xp=Math.round(V43B.standXp*(1+t.len/7));try{xp40(x.s,xp);}catch(e){}if(G.v40)G.v40.rp[x.s]=(G.v40.rp[x.s]||0)+2;addTrust32(x.s,3);(V.sh[x.s]=V.sh[x.s]||[]).unshift({f:x.n,t:x.t,d:day,p:t.n});V.sh[x.s].length=Math.min(V.sh[x.s].length,10);
+		lines.push(`🪑 ${short22(x.s)} held ${short22(x.n)}'s seat (${esc(x.t)}): +${xp} experience, a bigger name — remember him at the next promotion.`);});
+	if(t.who.includes("Luis Virelli"))tryIntro41(g.intro,"on the trip to "+t.n);
+	t.st="done";t.end=day;t.lines=lines;t.pend=1;V.ver++;V.done.unshift({id:t.id,n:t.n,ic:t.ic,k:t.k,day:t.day,len:t.len,who:t.who.length,cost:t.cost,tier:t.tier});if(V.done.length>60)V.done.length=60;
+	log43b(`${t.ic} Home from ${t.n}.`);show43b(t);}
+function show43b(t){if(MAPWIN)return;const m=$("#modal");if(m.classList.contains("on"))return;t.pend=0;const was=!!G.playing;if(was)pause();const T=PT43B[t.tier-1];
+	m.innerHTML=`<div class="pop alpop fin43 back43b"><div class="head"><span class="ic">${t.ic}</span><div><h3>Home from ${esc(t.n)}</h3><p>${fmtDate(t.day,1)} – ${fmtDate(t.day+t.len-1,1)} · ${T[0]} ${T[1]} · ${t.who.length} went · ${money(t.cost)}</p></div></div>
+	<div class="lines"><div class="wl43b">${t.who.map(n=>`<span class="wc43b ${n==="Luis Virelli"?"luis":""}"><a data-p24="${esc(n)}">${esc(short22(n))}</a></span>`).join("")}</div>${(t.lines||[]).map(l=>`<p>${l}</p>`).join("")}</div>
+	<div class="foot"><span>Reputation › Vacations</span><button class="btn" id="alClose">Close</button></div></div>`;
+	m.classList.add("on");$("#alClose").onclick=()=>{m.classList.remove("on");if(was)play();};if(typeof prof24Scan==="function")prof24Scan(m);}
+/* homes abroad */
+function hrow43b(k,tier){const id=k==="chalet"?"villa":k,P=PROP22.find(x=>x.id===id);if(!P)return null;return P.rows.find(r=>r[0]===tier)||null;}
+function hTiers43b(k){const id=k==="chalet"?"villa":k,P=PROP22.find(x=>x.id===id);return P?P.rows.map(r=>r[0]).filter(t=>k!=="chalet"||t>=2):[];}
+function hPrice43b(k,tier,pid){const r=hrow43b(k,tier),p=pl43b(pid);if(!r||!p)return null;const wm=V43B.wealth[p.w]||1;return {price:Math.round((r[2]+r[3])/2*wm/1000)*1000,upk:Math.round((r[6]+r[7])/2*wm),nm:r[1]};}
+function hFits43b(k,pid){const K=HK43B.find(x=>x[0]===k),p=pl43b(pid);if(!K||!p)return false;return !K[4]||K[4].split(" ").some(t=>p.tags.has(t));}
+ACT43B.buyHome=(pid,k,tier)=>{tier=+tier;if(!hFits43b(k,pid)){toast("That kind of home does not fit there.");return false;}const H=hPrice43b(k,tier,pid);if(!H)return false;if(clean()+G.dirty<H.price){toast("Not enough money: "+money(H.price)+".");return false;}
+	payAny(H.price);book14("vac",H.price);const V=G.v43b,p=pl43b(pid),K=HK43B.find(x=>x[0]===k),h={id:"h"+(++V.seq),pid,k,tier,n:`${K[2]} in ${p.n.replace(/,.*$/,"")}`,nm:H.nm,price:H.price,upk:H.upk,bought:Math.floor(G.t)};V.homes.push(h);
+	log43b(`${K[1]} Bought ${H.nm} — ${h.n} — for ${money(H.price)}.`);toast(`${K[1]} ${h.n} is ours.`);renderAll();return h.id;};
+ACT43B.sellHome=id=>{const V=G.v43b,h=V.homes.find(x=>x.id===id);if(!h)return;if(V.trips.some(t=>t.k==="est"&&t.pid===id&&(t.st==="set"||t.st==="on"))){toast("A stay is booked there.");return;}const back=Math.round(h.price*V43B.sell);G.dirty+=back;V.homes=V.homes.filter(x=>x!==h);log43b(`Sold ${h.n} for ${money(back)}.`);toast(`Sold ${h.n} — ${money(back)}.`);renderAll();};
+function daily43b(day){const V=G.v43b;V.trips.forEach(t=>{if(t.st==="set"&&day>=t.day)start43b(t,day);else if(t.st==="on"&&day>=t.day+t.len-1)fin43b(t,day);});
+	V.trips=V.trips.filter(t=>t.st==="set"||t.st==="on"||(t.st==="done"&&(t.pend||day-t.end<=60)));const p=V.trips.find(t=>t.pend);if(p&&!$("#modal").classList.contains("on"))show43b(p);
+	Object.keys(V.ang).forEach(n=>{if(V.ang[n].until<=day)delete V.ang[n];});
+	if(dateOf(day).d===1&&V.homes.length){const u=V.homes.reduce((s,h)=>s+(h.upk||0),0);if(u>0){payAny(u);book14("vac",u);}}}
+
+/* =====================================================================
+   7. THE PACKAGE WINDOW — package · days · who comes · the bill, and the picks below
+   ===================================================================== */
+let BLD43B=null;
+function newPlan43b(k,id){const t0=Math.floor(G.t),S=src43b({k,id});return {k,id,tier:k==="est"?2:2,day:t0+7,len:S&&S.len?S.len:k==="est"?5:7,picks:[],hotel:"",mode:"cabin",add:[],rm:[],g:k==="voy"?"stop:0":"hot",grp:"eat",off:0};}
+function fxChips43b(x){const f=x.fx,o=[];if(f.L)o.push(`<b class="L">⚖️+${f.L}</b>`);if(f.U)o.push(`<b class="U">☠+${f.U}</b>`);if(f.y)o.push(`❤️+${f.y}`);if(f.f)o.push(`👪+${f.f}`);if(f.i)o.push(`📇${f.i * 4}%`);if(f.r)o.push(`<b class="r">🎲${"!".repeat(f.r)}</b>`);return `<span class="fx43b">${o.join(" ")}</span>`;}
+function forWho43b(x){return x.g==="fam"||x.fx.K?"everyone, children too":x.g==="com"?"adults, not the married":x.g==="hot"?"a room each, couples share":"adults";}
+function pickRows43b(L,P,wm,hotel){const T=P.tier;return L.length?`<div class="tw"><table class="t pk43b"><tr><th></th><th>Package</th><th>Pick</th><th>Price</th><th>Brings</th><th>For</th></tr>${L.map(x=>{const lk=x.t>T,on=hotel?P.hotel===x.id||(!P.hotel&&(bestHotel43b(P)||{}).id===x.id):P.picks.includes(x.id);
+	return `<tr class="${lk?"lk":""} ${on?"on":""}" ${lk?"":`data-pk43b="${esc(x.id)}"`}><td>${lk?"🔒":on?(hotel?"◉":"☑"):(hotel?"○":"☐")}</td><td>${PT43B[x.t-1][0]}</td><td><b>${esc(x.n)}</b>${lk?` <span class="no43b">needs ${PT43B[x.t-1][0]} ${PT43B[x.t-1][1]}</span>`:""}</td><td>${x.pr?money(x.pr*wm):"free"}${x.pr?(hotel?" a night":x.fx.G?" the group":" a person"):""}</td><td>${fxChips43b(x)}</td><td>${forWho43b(x)}</td></tr>`;}).join("")}</table></div>`:`<p class="no43b">Nothing here for this place.</p>`;}
+function calBox43b(P,fixed){const t0=Math.floor(G.t);let f=first43(t0);for(let i=0;i<P.off;i++)f+=dim43(f);const D=dim43(f),x=dateOf(f),lead=(x.w+6)%7,B=new Map();
+	G.v43b.trips.filter(t=>(t.st==="set"||t.st==="on")&&t.id!==P.tid).forEach(t=>{for(let i=0;i<t.len;i++)B.set(t.day+i,t.n);});
+	let c=["Mo","Tu","We","Th","Fr","Sa","Su"].map(d=>`<b>${d}</b>`).join("")+"<i></i>".repeat(lead);
+	for(let i=0;i<D;i++){const d=f+i,cl=[d<t0?"past":"",d===t0?"today":"",d>=P.day&&d<P.day+P.len?"sel":"",B.has(d)?"busy":""].join(" ");c+=`<span class="${cl}" ${d>=t0?`data-cd43b="${d}"`:""} ${B.has(d)?`title="${esc(B.get(d))}"`:""}>${i+1}</span>`;}
+	return `<div class="cn43"><button class="btn ghost" data-cm43b="-1" ${P.off?"":"disabled"}>◀</button><div class="mo43"><h4>${MON[x.m]} ${x.y}</h4><div class="cg43">${c}</div></div><button class="btn ghost" data-cm43b="1" ${P.off<11?"":"disabled"}>▶</button></div>
+	<div class="ln43b">${fixed?`<span>⛴️ ${P.len} days at sea — the route sets the length</span>`:`<button class="btn ghost" data-ln43b="-1">−</button><b>${P.len} days</b><button class="btn ghost" data-ln43b="1">＋</button>`}</div>
+	<table><tr><td>Leaves</td><td><b>${fmtDate(P.day)}</b></td></tr><tr><td>Home</td><td><b>${fmtDate(P.day+P.len-1)}</b></td></tr></table>`;}
+function whoBox43b(R,P){const one=x=>`<span class="wc43b ${x.o.kid?"kid":""} ${x.o.luis?"luis":""}" data-tip="${esc(x.why.join(" · "))}"><a data-p24="${esc(x.n)}">${esc(short22(x.n))}</a>${x.o.luis?"":`<a class="x" data-rm43b="${esc(x.n)}" title="leave home">✕</a>`}<em>${esc(x.why.slice(-1)[0]||"")}</em></span>`;
+	const H=R.home.filter(x=>!x.o.kid||x.o.fam);return `<p class="small">${R.go.length} of ${R.max} places ${ii("Who comes fills by itself: loyalty and trust, traits, age, couples who go together, and the charm of those who already said yes (charisma 7+ pulls the rest along — risky, but nothing has to happen). Children only take the family picks; married people sit out the company for the evening. ✕ leaves someone home, ＋ asks someone along. Everyone on the trip is away: their business runs, they do no missions, and a stand-in holds their seat (never Luis's). [PROPOSED]")}</p>
+	<div class="wl43b">${R.go.map(one).join("")}</div><details class="hm43b"><summary>Staying home (${H.length})</summary><div class="wl43b">${H.slice(0,60).map(x=>`<span class="wc43b out" data-tip="${esc(x.why.join(" · "))}"><a data-p24="${esc(x.n)}">${esc(short22(x.n))}</a>${x.busy?"":`<a class="x" data-ad43b="${esc(x.n)}" title="ask along">＋</a>`}<em>${esc(x.wh||"")}</em></span>`).join("")}</div></details>`;}
+function gainChips43b(g){return `<div class="gn43b"><span>⚖️ Legal +${g.L}</span>${g.U?`<span>☠ Underworld +${g.U}</span>`:""}<span>❤️ Loyalty +${g.loy}</span><span>👪 Family +${g.fam}</span><span>📇 New name ${Math.round(g.intro*100)}%</span><span class="${g.risk>.25?"r":""}">🎲 Something happens ${Math.round(g.risk*100)}%</span></div>`;}
+function bld43b(k,id,tid){if(!G||!G.v43b)return;const S=src43b({k,id});if(!S){toast("That is gone.");return;}if(!BLD43B||BLD43B.k!==k||BLD43B.id!==id||tid)BLD43B=newPlan43b(k,id);if(tid)BLD43B.tid=tid;draw43b();}
+bld43b=stack32(bld43b,(k,id)=>"b43b:"+k+":"+id);
+function draw43b(){const P=BLD43B,S=src43b(P),m=$("#modal");if(!S)return;const wm=V43B.wealth[S.w]||1,R=who43b(P),C=cost43b(P,R.go),g=gain43b(P,R.go),bad=check43b(P,R.go,C),T=PT43B[P.tier-1];
+	const tiers=PT43B.map((t,i)=>`<button class="tr43b ${P.tier===i+1?"on":""}" data-tr43b="${i+1}"><i>${t[0]}</i><b>${t[1]}</b><span>up to ${t[4]} people</span></button>`).join("");
+	const modes=S.k==="voy"?`<h4>The ship</h4><div class="md43b">${SHIP43B.cabin.map((s,i)=>{const k=MODES43B[i],lk=P.tier<s[4]?"needs "+PT43B[s[4]-1][1]:k==="own"&&!ownBoat43b()?"we own no boat":"";return `<button class="tr43b ${P.mode===k?"on":""} ${lk?"lk":""}" data-md43b="${k}" data-tip="${esc(s[2]+(lk?" — "+lk:""))}"><i>${s[0]}</i><b>${s[1]}</b><span>${lk||(k==="cabin"?money(s[3]*wm)+" a cabin a day":k==="own"?"fuel and crew":money(s[3]*wm)+" a day")}</span></button>`;}).join("")}</div>`:"";
+	/* the picks: groups, or the stops of a voyage */
+	let tabs="",list="";
+	if(S.k==="voy"){const stops=S.stops,cur=P.g.startsWith("stop:")?+P.g.slice(5):-1;
+		tabs=`<button class="btn ${P.g==="board"?"gold":"ghost"}" data-g43b="board">🛳️ On board <span>${P.picks.filter(id=>id.startsWith("ship:")).length}</span></button>`+stops.map((s,i)=>`<button class="btn ${cur===i?"gold":"ghost"}" data-g43b="stop:${i}">⚓ ${esc((pl43b(s)||{n:s}).n)} <span>${P.picks.filter(id=>id.startsWith(s+"|")).length}</span></button>`).join("");
+		if(P.g==="board")list=pickRows43b(board43b(P.mode||"cabin"),P,P.mode==="own"?1:wm);else{const pid=stops[Math.max(0,cur)],PP=picks43b(pid)||{},pw=V43B.wealth[(pl43b(pid)||{}).w||3]||1;
+			list=`<div class="v9filt">${GR43B.filter(x=>x[0]!=="hot").map(([gk,ic,n])=>`<button class="btn ${P.grp===gk?"gold":"ghost"}" data-gp43b="${gk}">${ic} ${n} <span>${(PP[gk]||[]).length}</span></button>`).join("")}</div>`+pickRows43b(PP[P.grp]||[],P,pw);}}
+	else{const PP=S.k==="est"?hpicks43b(S.home):picks43b(P.id);tabs=GR43B.map(([gk,ic,n])=>(S.k==="est"&&gk==="hot"?[gk,"🤵","The house"]:[gk,ic,n])).map(([gk,ic,n])=>`<button class="btn ${P.g===gk?"gold":"ghost"}" data-g43b="${gk}">${ic} ${n} <span>${(PP[gk]||[]).length}${gk==="hot"?"":" · "+P.picks.filter(id=>(pick43b(id)||{}).g===gk).length+" ✔"}</span></button>`).join("");
+		list=pickRows43b(PP[P.g]||[],P,wm,S.k==="trip"&&P.g==="hot");}
+	const bill=C.lines.slice(0,7).map(l=>`<tr><td>${esc(l[0])}</td><td>${money(l[1])}</td></tr>`).join("")+(C.lines.length>7?`<tr><td>… and ${C.lines.length-7} more picks</td><td>${money(C.lines.slice(7).reduce((s,l)=>s+l[1],0))}</td></tr>`:"");
+	m.innerHTML=`<div class="pop alpop vb43b"><div class="head"><span class="ic">${S.ic}</span><div><h3>${esc(S.n)}</h3><p>${esc(S.sub)} · ${wl43b(S.w)} ${ii("Every place has its own wealth: "+wl43b(S.w)+" makes every pick ×"+wm+". [PROPOSED]")} · ${num(S.km)} km from Los Angeles · ${flyH43b(S.km)} h flying</p></div></div>
+	<div class="lines"><div class="g43">
+		<div class="bx43"><h4>🎟️ The package ${ii("Six packages, cheap to extreme: the flights (private jets from Royal), the daily costs, how many people can come and the name it brings. A pick above the package stays locked. [PROPOSED]")}</h4><div class="tg43b">${tiers}</div>${modes}</div>
+		<div class="bx43"><h4>📅 The days</h4>${calBox43b(P,S.k==="voy")}</div>
+		<div class="bx43"><h4>👥 Who comes</h4>${whoBox43b(R,P)}</div>
+		<div class="bx43"><h4>💵 The bill</h4><table class="bl43b">${bill}</table><p class="tot43b">Total <b>${money(C.total)}</b></p>${gainChips43b(g)}${bad?`<p class="no43">✘ ${esc(bad)}</p>`:""}</div></div>
+	<h4 style="margin:12px 0 6px">${S.k==="voy"?"⚓ Picks on board and at every port":S.k==="est"?"🏡 What the house allows — "+[...feat43b(S.home)].map(f=>HF43B[f]||f).join(" · "):"🗺️ The picks — "+T[0]+" "+T[1]+" opens tier "+P.tier+" and below"}</h4><div class="v9filt">${tabs}</div>${list}</div>
+	<div class="foot"><span>${R.go.length} going · ${P.picks.length} picks · ${money(C.total)}</span><span class="bt43"><button class="btn" id="alClose">Close</button><button class="buy ${bad&&!/money/.test(bad)?"r":"g"}" id="rv43b">🧾 REVIEW THE TRIP</button></span></div></div>`;
+	m.classList.add("on");const q=s=>m.querySelectorAll(s);$("#alClose").onclick=()=>m.classList.remove("on");
+	q("[data-tr43b]").forEach(b=>b.onclick=()=>{P.tier=+b.dataset.tr43b;draw43b();});
+	q("[data-md43b]").forEach(b=>b.onclick=()=>{P.mode=b.dataset.md43b;draw43b();});
+	q("[data-cd43b]").forEach(b=>b.onclick=()=>{P.day=+b.dataset.cd43b;draw43b();});
+	q("[data-cm43b]").forEach(b=>b.onclick=()=>{P.off=clamp(P.off+(+b.dataset.cm43b),0,11);draw43b();});
+	q("[data-ln43b]").forEach(b=>b.onclick=()=>{P.len=clamp(P.len+(+b.dataset.ln43b),V43B.len[0],V43B.len[1]);draw43b();});
+	q("[data-g43b]").forEach(b=>b.onclick=()=>{P.g=b.dataset.g43b;draw43b();});
+	q("[data-gp43b]").forEach(b=>b.onclick=()=>{P.grp=b.dataset.gp43b;draw43b();});
+	q("[data-pk43b]").forEach(r=>r.onclick=e=>{if(e.target.closest("[data-p24]"))return;const id=r.dataset.pk43b,x=pick43b(id);if(!x)return;if(x.g==="hot"&&P.k==="trip"){P.hotel=id;}else{const i=P.picks.indexOf(id);if(i>=0)P.picks.splice(i,1);else P.picks.push(id);}draw43b();});
+	q("[data-rm43b]").forEach(b=>b.onclick=e=>{e.stopPropagation();const n=b.dataset.rm43b;P.add=P.add.filter(x=>x!==n);if(!P.rm.includes(n))P.rm.push(n);draw43b();});
+	q("[data-ad43b]").forEach(b=>b.onclick=e=>{e.stopPropagation();const n=b.dataset.ad43b;P.rm=P.rm.filter(x=>x!==n);if(!P.add.includes(n))P.add.push(n);draw43b();});
+	$("#rv43b").onclick=()=>rev43b();if(typeof prof24Scan==="function")prof24Scan(m);}
+
+/* =====================================================================
+   8. THE SUMMARY — a clean land or sea layout with the total, then CONFIRM
+   ===================================================================== */
+function days43b(P,S){const out=[];const L=P.picks.map(pick43b).filter(Boolean);
+	if(S.k==="voy"){const st=S.ports,n=st.length;for(let i=0;i<n;i++){const d=n>1?Math.round(i*(S.len-1)/(n-1)):0,pid=st[i],here=L.filter(x=>x.id.startsWith(pid+"|")&&!(i===n-1&&pid===st[0]&&n>1));out.push({d,port:pl43b(pid),L:i===n-1&&pid===st[0]&&n>1?[]:here});}
+		const ob=L.filter(x=>x.g==="board");ob.forEach((x,i)=>{const s=out[Math.min(out.length-1,i%Math.max(1,out.length))];(s.ob=s.ob||[]).push(x);});return out;}
+	const len=P.len;for(let i=0;i<len;i++)out.push({d:i,L:[]});const order=L.slice().sort((a,b)=>(a.g==="fam"?0:1)-(b.g==="fam"?0:1));order.forEach((x,i)=>{const d=len>2?1+(i%(len-2)):i%len;out[d].L.push(x);});return out;}
+function sea43b(S){const st=S.ports,n=st.length,W=1000,H=120,x=i=>40+i*(W-80)/Math.max(1,n-1);let path=`M${x(0)},70`;for(let i=1;i<n;i++){const a=x(i-1),b=x(i);path+=` C${a+(b-a)/3},40 ${a+2*(b-a)/3},100 ${b},70`;}
+	return `<svg class="sea43b" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet"><path d="M0,110 Q125,98 250,110 T500,110 T750,110 T1000,110" class="wv"/><path d="${path}" class="rt"/>${st.map((p,i)=>`<g><circle cx="${x(i)}" cy="70" r="9"/><text x="${x(i)}" y="40" text-anchor="middle">${esc((pl43b(p)||{n:p}).n.replace(/ \(.*\)$/,""))}</text></g>`).join("")}<text x="${x(0)+18}" y="98" class="sh">🛳️</text></svg>`;}
+function rev43b(){const P=BLD43B,S=src43b(P);if(!S)return;const R=who43b(P),C=cost43b(P,R.go),g=gain43b(P,R.go),bad=check43b(P,R.go,C),T=PT43B[P.tier-1],m=$("#modal"),D=days43b(P,S),sea=S.k==="voy";
+	const H=S.k==="trip"?(pick43b(P.hotel)||bestHotel43b(P)):null,M=sea?mode43b(P.mode||"cabin"):null;
+	const si=standIns43b({who:R.go.map(x=>x.n)});
+	const day=(x,i)=>{const dd=P.day+x.d;if(sea)return `<div class="dy43b"><b>Day ${x.d+1} · ${fmtDate(dd,1)}</b><span>⚓ ${esc(x.port?x.port.n:"")}${x.port?", "+esc(x.port.c):""}</span>${(x.L||[]).map(y=>`<em>${gic43b(y.g)} ${esc(y.n)}</em>`).join("")}${(x.ob||[]).map(y=>`<em>🛳️ ${esc(y.n)}</em>`).join("")}</div>`;
+		return `<div class="dy43b"><b>Day ${i+1} · ${fmtDate(dd,1)}</b>${i===0&&S.k!=="est"?`<span>✈️ ${P.tier>=5?"Private jet":"Flight"} from Los Angeles · ${flyH43b(S.km)} h${H?" · 🏨 "+esc(H.n):""}</span>`:i===0?`<span>✈️ To the house · ${flyH43b(S.km)} h</span>`:""}${x.L.map(y=>`<em>${gic43b(y.g)} ${esc(y.n)}</em>`).join("")}${i===D.length-1&&i>0?`<span>✈️ Home to Los Angeles</span>`:""}</div>`;};
+	m.innerHTML=`<div class="pop alpop rv43b ${sea?"sea":"land"}"><div class="tk43b"><span class="ic">${S.ic}</span><div><small>${sea?"A voyage":S.k==="est"?"A stay at our home":"A trip"} · ${T[0]} ${T[1]}${M?" · "+M[0]+" "+M[1]:""}</small><h2>${esc(S.n)}</h2><p>${esc(S.sub)} · ${fmtDate(P.day,1)} – ${fmtDate(P.day+P.len-1,1)} · ${P.len} days · ${R.go.length} people</p></div></div>
+	${sea?sea43b(S):""}
+	<div class="lines"><div class="rc43b"><div><h4>🗓️ ${sea?"Port by port":"Day by day"}</h4><div class="dl43b">${D.map(day).join("")}</div></div>
+	<div><h4>👥 Who comes</h4><div class="wl43b">${R.go.map(x=>`<span class="wc43b ${x.o.kid?"kid":""} ${x.o.luis?"luis":""}"><a data-p24="${esc(x.n)}">${esc(short22(x.n))}</a></span>`).join("")}</div>
+		${si.length?`<h4>🪑 Who holds the seats</h4><table>${si.map(x=>`<tr><td>${x.ic} ${esc(x.t)}</td><td>${esc(short22(x.s))} for ${esc(short22(x.n))}</td></tr>`).join("")}</table>`:""}
+		${R.go.some(x=>x.o.luis)?`<p class="small">👑 Luis is away too: no missions for him — nobody holds the head of the cartel's chair.</p>`:""}
+		<h4>🎁 What it brings</h4>${gainChips43b(g)}
+		<h4>💵 The bill</h4><table class="bl43b">${C.lines.map(l=>`<tr><td>${esc(l[0])}</td><td>${money(l[1])}</td></tr>`).join("")}</table><p class="tot43b big">TOTAL <b>${money(C.total)}</b></p>
+		${bad?`<p class="no43">✘ ${esc(bad)}</p>`:`<p class="small">Paid now${P.day>Math.floor(G.t)?` · cancel before it starts for ${Math.round(V43B.refund*100)}% back`:""}.</p>`}</div></div></div>
+	<div class="foot"><span></span><span class="bt43"><button class="btn" id="alClose">◀ Change it</button><button class="buy ${bad?"r":"g"}" id="cf43b">✔ CONFIRM · ${money(C.total)}</button></span></div></div>`;
+	m.classList.add("on");$("#alClose").onclick=()=>m.classList.remove("on");
+	$("#cf43b").onclick=()=>{if(bad){toast("✘ "+bad);return;}const plan=plan43b(P);m.classList.remove("on");BLD43B=null;do43b("book",plan);};if(typeof prof24Scan==="function")prof24Scan(m);}
+rev43b=stack32(rev43b,()=>"r43b");
+
+/* =====================================================================
+   9. THE PAGES — Reputation › Vacations: ✈️ Trips · 🛳️ Voyages · 🏡 Our Estates
+   ===================================================================== */
+function ui43b(){G.ui.v43b=G.ui.v43b||{c:"",w:0,t:"",q:"",vk:""};return G.ui.v43b;}
+function top43b(){const V=G.v43b,A=aw43b(),set=V.trips.filter(t=>t.st==="set"),on=V.trips.filter(t=>t.st==="on"),y=dateOf(G.t).y,spent=V.done.filter(d=>dateOf(d.day).y===y).reduce((s,d)=>s+d.cost,0)+set.concat(on).filter(t=>dateOf(t.made||t.day).y===y).reduce((s,t)=>s+t.cost,0);
+	return sum10([card10("✈️","Trips taken",V.done.length),card10("🧳","Away now",A.set.size,A.set.size?"gold":""),card10("📅","Booked",set.length),card10("🪑","Stand-ins now",A.si.size),card10("🏡","Homes abroad",V.homes.length),card10("💵","Spent this year",money(spent),"bad")]);}
+function trips43b(k){const V=G.v43b,L=V.trips.filter(t=>(!k||t.k===k)&&t.st!=="off").sort((a,b)=>a.day-b.day);if(!L.length)return "";
+	return `<h3>📅 Booked, under way and just back</h3>`+T(["When","Where","Package","People","Cost","Status"],L.map(t=>[`${fmtDate(t.day,1)} – ${fmtDate(t.day+t.len-1,1)}`,`${t.ic} <b>${esc(t.n)}</b>`,PT43B[t.tier-1][0]+" "+PT43B[t.tier-1][1],`${t.who.length} · ${t.who.slice(0,4).map(n=>`<a data-p24="${esc(n)}">${esc(short22(n))}</a>`).join(", ")}${t.who.length>4?" …":""}`,money(t.cost),
+		t.st==="set"?`booked <a class="lnk" data-cx43b="${t.id}">✕ cancel</a>`:t.st==="on"?`<b class="gold">away</b>${(t.si||[]).length?" · 🪑 "+t.si.map(x=>short22(x.s)).join(", "):""}`:`home ${fmtDate(t.end||t.day,1)}`]));}
+function chips43b(key,opts,cur){return `<div class="v9filt">${opts.map(([v,l])=>`<button class="btn ${String(cur)===String(v)?"gold":"ghost"}" data-f43b="${key}|${v}">${l}</button>`).join("")}</div>`;}
+function from43b(pid){const p=pl43b(pid),P={k:"trip",id:pid,tier:1,len:7,picks:[]},W=[wObj43b("Luis Virelli")];return cost43b(P,W).total;}
+function tripsPage43b(){const U=ui43b(),q=(U.q||"").toLowerCase();let h=head10("rep","Reputation","The world's 50 favourite places. Pick one, build the package, see the bill — then go.");h+=top43b();
+	h+=chips43b("c",[["","🌍 All"]].concat(Object.entries(CONT43B).map(([k,n])=>[k,n])),U.c)+chips43b("w",[[0,"All wealth"],[1,"$"],[2,"$$"],[3,"$$$"],[4,"$$$$"],[5,"$$$$$"]],U.w)
+		+chips43b("t",[["","Any kind"],["beach","🏖️ Beach"],["city","🏙️ City"],["island","🏝️ Island"],["ski","⛷️ Snow"],["party","🎉 Party"],["hist","🏛️ History"],["wine","🍷 Wine"],["dive","🤿 Diving"],["safari","🦁 Safari"],["roots","🇮🇹 Our roots"]],U.t)
+		+`<div class="v9filt"><input id="q43b" placeholder="🔎 a place or a country" value="${esc(U.q||"")}"></div>`;
+	const L=PL43B.map(a=>pl43b(a[0])).filter(p=>(!U.c||p.cont===U.c)&&(!+U.w||p.w===+U.w)&&(!U.t||p.tags.has(U.t))&&(!q||(p.n+" "+p.c).toLowerCase().includes(q)));
+	h+=`<div class="pl43b">${L.map(p=>{const P=picks43b(p.id),n=GR43B.map(([g,ic])=>`<span>${ic}${(P[g]||[]).length}</span>`).join(""),km=km43b(p);
+		return `<div class="pc43b" data-pl43b="${p.id}"><div class="pt43b"><b>${esc(p.n)}</b><em>${wl43b(p.w)}</em></div><span class="sm43b">${esc(p.c)} · ${num(km)} km · ${flyH43b(km)} h</span><div class="ti43b">${tagIc43b(p)}</div><div class="nc43b">${n}</div><span class="fr43b">from <b>${money(from43b(p.id))}</b> a week, alone, 🪙</span></div>`;}).join("")||`<p class="no43b">No place fits the filters.</p>`}</div>`;
+	return h+trips43b("trip");}
+function voyPage43b(){const U=ui43b();let h=head10("rep","Reputation","Thirty routes by sea: for the family, for couples, or alone. The ship entertains between the ports.");h+=top43b();
+	h+=chips43b("vk",[["","All voyages"]].concat(Object.entries(VYK43B).map(([k,v])=>[k,v[0]+" "+v[1]])),U.vk);
+	const L=VY43B.filter(v=>!U.vk||v[2]===U.vk);
+	h+=`<div class="pl43b">${L.map(v=>{const st=v[4].split(" ");return `<div class="pc43b vy" data-vy43b="${v[0]}"><div class="pt43b"><b>${VYK43B[v[2]][0]} ${esc(v[1])}</b><em>${v[3]} days</em></div><span class="sm43b">${st.map(x=>esc((pl43b(x)||{n:x}).n)).join(" → ")}</span><div class="nc43b"><span>⚓ ${st.length} ports</span><span>${VYK43B[v[2]][1]}</span></div></div>`;}).join("")}</div>`;
+	return h+trips43b("voy");}
+function estPage43b(){const V=G.v43b;let h=head10("rep","Reputation","Our own homes abroad: no hotel to pay, and the picks follow what the house has.");h+=top43b();
+	h+=`<div class="pl43b">${V.homes.map(x=>{const K=HK43B.find(k=>k[0]===x.k)||HK43B[0],p=pl43b(x.pid);return `<div class="pc43b hm"><div class="pt43b"><b>${K[1]} ${esc(x.n)}</b><em>${p?wl43b(p.w):""}</em></div><span class="sm43b">${esc(x.nm)} · ${p?esc(p.c):""} · ${money(x.upk)} a month</span><div class="ti43b">${[...feat43b(x)].map(f=>`<span data-tip="${esc((HF43B[f]||f).replace(/^\S+ /,""))}">${(HF43B[f]||"▪").split(" ")[0]}</span>`).join("")}</div>
+		<div class="bt43"><button class="buy g" data-es43b="${x.id}">🧳 PLAN A STAY</button><button class="buy r" data-sh43b="${x.id}">SELL · ${money(Math.round(x.price*V43B.sell))}</button></div></div>`;}).join("")}
+		<div class="pc43b add" data-bh43b="1"><div class="pt43b"><b>➕ Buy a home abroad</b></div><span class="sm43b">A villa, a beach house, a penthouse, a ranch or a mountain chalet in any of the 50 places.</span></div></div>`;
+	if(!V.homes.length)h+=`<p class="small">We own no home outside Los Angeles yet. ➕ buys one — then every stay costs no hotel.</p>`;return h+trips43b("est");}
+function bind43b(){const v=$("#v-rep");if(!v)return;const U=ui43b();
+	v.querySelectorAll("[data-f43b]").forEach(b=>b.onclick=()=>{const [k,val]=b.dataset.f43b.split("|");U[k]=k==="w"?+val:val;renderPage("rep");});
+	const q=v.querySelector("#q43b");if(q)q.onchange=()=>{U.q=q.value;renderPage("rep");};
+	v.querySelectorAll("[data-pl43b]").forEach(b=>b.onclick=()=>bld43b("trip",b.dataset.pl43b));
+	v.querySelectorAll("[data-vy43b]").forEach(b=>b.onclick=()=>bld43b("voy",b.dataset.vy43b));
+	v.querySelectorAll("[data-es43b]").forEach(b=>b.onclick=e=>{e.stopPropagation();bld43b("est",b.dataset.es43b);});
+	v.querySelectorAll("[data-sh43b]").forEach(b=>b.onclick=e=>{e.stopPropagation();do43b("sellHome",b.dataset.sh43b);});
+	v.querySelectorAll("[data-bh43b]").forEach(b=>b.onclick=()=>buyHome43b());
+	v.querySelectorAll("[data-cx43b]").forEach(b=>b.onclick=()=>do43b("cancel",b.dataset.cx43b));}
+/* the buy window for a home abroad */
+let BH43B={pid:"",k:"villa",tier:2};
+function buyHome43b(){const m=$("#modal"),B=BH43B;if(!B.pid)B.pid=PL43B[0][0];const p=pl43b(B.pid),ks=HK43B.filter(k=>hFits43b(k[0],B.pid));if(!ks.some(k=>k[0]===B.k))B.k=(ks[0]||HK43B[0])[0];const ts=hTiers43b(B.k);if(!ts.includes(B.tier))B.tier=ts[0];
+	const H=hPrice43b(B.k,B.tier,B.pid),f=feat43b({k:B.k,tier:B.tier,pid:B.pid});
+	m.innerHTML=`<div class="pop alpop bh43b"><div class="head"><span class="ic">🏡</span><div><h3>A home abroad</h3><p>No hotel to pay when we stay there · the picks follow what the house has</p></div></div><div class="lines">
+	<table><tr><td>Where</td><td><select id="pl43bs">${PL43B.map(a=>`<option value="${a[0]}" ${a[0]===B.pid?"selected":""}>${esc(a[1])} — ${esc(a[2])} ${wl43b(a[6])}</option>`).join("")}</select></td></tr>
+	<tr><td>Kind</td><td><div class="tg43b">${HK43B.map(k=>{const ok=hFits43b(k[0],B.pid);return `<button class="tr43b ${B.k===k[0]?"on":""} ${ok?"":"lk"}" ${ok?`data-hk43b="${k[0]}"`:""} data-tip="${esc(ok?k[2]:"does not fit "+p.n)}"><i>${k[1]}</i><b>${k[2]}</b></button>`;}).join("")}</div></td></tr>
+	<tr><td>Size</td><td><div class="tg43b">${ts.map(t=>{const x=hPrice43b(B.k,t,B.pid);return `<button class="tr43b ${B.tier===t?"on":""}" data-ht43b="${t}"><i>${"★".repeat(t)}</i><b>${esc(x.nm)}</b><span>${money(x.price)}</span></button>`;}).join("")}</div></td></tr>
+	<tr><td>What it has</td><td>${[...f].map(x=>`<span class="chip">${HF43B[x]||x}</span>`).join(" ")}</td></tr><tr><td>Upkeep</td><td>${money(H.upk)} a month ${ii("Upkeep is paid on the 1st with the other bills. Sold at "+Math.round(V43B.sell*100)+"% of the price. [PROPOSED]")}</td></tr></table></div>
+	<div class="foot"><span>${clean()+G.dirty>=H.price?"":"<b class='bad'>Not enough money</b>"}</span><span class="bt43"><button class="btn" id="alClose">Close</button><button class="buy ${clean()+G.dirty>=H.price?"g":"r"}" id="bh43b">BUY · ${money(H.price)}</button></span></div></div>`;
+	m.classList.add("on");$("#alClose").onclick=()=>m.classList.remove("on");$("#pl43bs").onchange=e=>{B.pid=e.target.value;buyHome43b();};
+	m.querySelectorAll("[data-hk43b]").forEach(b=>b.onclick=()=>{B.k=b.dataset.hk43b;buyHome43b();});m.querySelectorAll("[data-ht43b]").forEach(b=>b.onclick=()=>{B.tier=+b.dataset.ht43b;buyHome43b();});
+	$("#bh43b").onclick=()=>{if(clean()+G.dirty<H.price){toast("Not enough money.");return;}m.classList.remove("on");do43b("buyHome",B.pid,B.k,B.tier);};}
+buyHome43b=stack32(buyHome43b,()=>"bh43b");
+/* the Vacations sub-tab with three tiles */
+(()=>{const M=MERGE26.rep;if(!M||M.some(m=>m[0]==="Vacations"))return;M.push(["Vacations",["Trips","Voyages","Our Estates"]]);SUBS.rep=M.map(m=>m[0]);M.forEach(m=>m[1].forEach(o=>OLDSUB26["rep|"+o]=m[0]));})();
+Object.assign(ICON26,{Trips:"✈️",Voyages:"🛳️","Our Estates":"🏡"});
+TILE26["rep|Trips"]=()=>{const V=G.v43b,n=V.trips.filter(t=>t.k==="trip"&&(t.st==="set"||t.st==="on")).length;return [n?n+" booked":V.done.filter(d=>d.k==="trip").length+" taken"];};
+TILE26["rep|Voyages"]=()=>{const V=G.v43b,n=V.trips.filter(t=>t.k==="voy"&&(t.st==="set"||t.st==="on")).length;return [n?n+" booked":VY43B.length+" routes"];};
+TILE26["rep|Our Estates"]=()=>[G.v43b.homes.length];
+extPage26("rep","Trips",tripsPage43b,bind43b);extPage26("rep","Voyages",voyPage43b,bind43b);extPage26("rep","Our Estates",estPage43b,bind43b);
+TUTOR["rep|Vacations"]=TUTOR["rep|Trips"]="Vacations: ✈️ Trips to the world's 50 favourite places, 🛳️ Voyages by sea, and stays at 🏡 Our Estates abroad.\nClick a place, pick a package (🪙 cheap to 🏛️ extreme), the days on the calendar and the picks (hotels, food & nights, parties, company for the evening, adventure, luxury, family). Who comes fills by itself; REVIEW shows the whole trip and the bill, CONFIRM pays.\nTip: everyone on a trip is away — no missions — and a stand-in 🪑 holds their seat. A good stand-in is your next promotion.";
+TUTOR["rep|Voyages"]="Thirty sea routes, start port to end port: 👪 for the family, 💑 for couples, 🧍 alone. Choose the ship — a cruise cabin, a charter yacht, a superyacht or one of our own boats — the ship's own nights on board, and picks at every port.\nThe days are set by the route; pick the day it leaves.\nTip: a family voyage with family picks brings the most family trust.";
+TUTOR["rep|Our Estates"]="Our homes outside Los Angeles. A stay costs no hotel; the picks follow what the house has (pool, cellar, stables, dock, helipad …).\n➕ buys a villa, a beach house, a penthouse, a ranch or a mountain chalet in any of the 50 places — the bigger, the more it has. Upkeep is paid on the 1st.\nTip: a chalet near the snow or a beach house by the sea opens the best picks.";
+
+/* =====================================================================
+   10. THE PROFILE · THE DAY
+   ===================================================================== */
+function prof43b(n){const V=G.v43b;if(!V)return "";const rows=[],t=V.trips.find(x=>x.st==="on"&&x.who.includes(n)),s=aw43b().si.get(n),H=V.sh[n]||[],A=V.ang[n],nb=V.done.length?V.trips.filter(x=>x.st==="done"&&x.who.includes(n)).length:0;
+	if(t)rows.push(`${t.ic} <b>On vacation</b> in ${esc(t.n)} until ${fmtDate(t.day+t.len-1,1)} — no missions until then.`);
+	if(s)rows.push(`🪑 <b>Standing in</b> for ${esc(short22(s.n))} — ${esc(s.t)}.`);
+	if(H.length)rows.push(`🪑 Stood in ${H.length}× — last for ${esc(short22(H[0].f))} (${esc(H[0].t)}), ${fmtDate(H[0].d,1)}. A man for the next promotion.`);
+	if(A)rows.push(`😠 Angry until ${fmtDate(A.until,1)}: ${esc(short22(A.by))} went on a trip's nights without them.`);
+	const bk=V.trips.find(x=>x.st==="set"&&x.who.includes(n));if(bk)rows.push(`📅 Booked: ${bk.ic} ${esc(bk.n)} from ${fmtDate(bk.day,1)}.`);
+	return rows.length?`<div class="vb43bp"><h4>✈️ Vacations</h4>${rows.map(r=>`<p>${r}</p>`).join("")}</div>`:"";}
+const _pf43b=pf40; pf40=function(n){const r=_pf43b.apply(this,arguments);try{const bg=$("#modal .bg40");if(bg&&G.v43b){const h=prof43b(n);if(h)bg.insertAdjacentHTML("afterbegin",h);}}catch(e){console.warn(e);}return r;};
+const _dt43b=dayTick; dayTick=function(day){const r=_dt43b.apply(this,arguments);if(MAPWIN||!G||!G.v43b)return r;try{daily43b(day);}catch(e){console.warn("v43b",e);}return r;};
+</script>
+<script>
+/* =====================================================================
+   GOLDEN GLOBE — v43c: THE OWNER'S FIXES (Session 19, five screenshots)
+   1. Finances › Loans & Investments = Loans + Stock Market; the assets and rentals live in Operations › Estate (🏘️ Real Estate, next to Safe houses).
+   2. AUTO-FILL on every low seat (Golden Rule): a popup with who is chosen, what each costs and the total — green PAY or red.
+   3. The Cattedrale tree: one 👑 City Crown per city (LA first, three a row); capos between the Underboss and the Consigliere and on the row below
+      (two open seats and a ＋); a capo assigned to a city boosts its buildings.
+   4. The Wall's empty seats: per city one City Crown and one Set Commander; lieutenants 1 per 4 dealing crews; the capo seats.
+   5. Master Plans in Missions next to Conquest; one plan per city we are in, tailored by combining focuses; rewards on every completed step (Golden Rule).
+   6. Luis & Family › Home without the family list (the tree has it). 7. Recruiting: every hire side by side. 8. Chapters: a click opens every step.
+   Numbers [PROPOSED].
+   ===================================================================== */
+"use strict";
+const V43C={capSeats:2,capoBoost:.05,crownPay:5000,capoPay:8000,ltPer:4,crownPool:5,steps:8};
+function v43cFix(g){if(!g)return g;const V=g.v43c=g.v43c||{};["crown","cmd","mpPaid"].forEach(k=>{if(!V[k]||typeof V[k]!=="object"||Array.isArray(V[k]))V[k]={};});
+	if(!Array.isArray(V.capo)){V.capo=[];const seen=new Set();Object.values(g.rl20||{}).forEach(r=>{if(r&&r.n&&!seen.has(r.n)){seen.add(r.n);V.capo.push({n:r.n,c:"Los Angeles"});}});}
+	while(V.capo.length<V43C.capSeats)V.capo.push({n:"",c:""});
+	if(!Array.isArray(V.log))V.log=[];V.seq=V.seq||0;return g;}
+const _ns43c=newState; newState=function(){return v43cFix(_ns43c.apply(this,arguments));};
+const _up43c=upgrade; upgrade=function(g){const had=!!(g&&g.v43c),r=_up43c.apply(this,arguments),o=r||g;v43cFix(o);
+	if(!had&&o)Object.keys((o.mp22&&o.mp22.done)||{}).forEach(k=>o.v43c.mpPaid[k]=1);return r;};   /* steps done before v43c were rewarded by the game they were played in */
+if(typeof G!=="undefined"&&G)v43cFix(G);
+function log43c(t){const V=G.v43c;V.log.unshift({d:Math.floor(G.t),t});V.log=V.log.slice(0,60);log("ops",t);}
+const ACT43C={};
+function do43c(k,...a){if(MAPWIN){post(window.opener,{gg:"cmd",c:"act43c",a:[k,...a]});toast("Sent to the management screen.");return;}const f=ACT43C[k];if(f)return f(...a);}
+CMDS.act43c=(k,...a)=>do43c(k,...a);
+
+/* ---------- 1. Finances: Loans & Investments without Real Estate; Operations › Estate › 🏘️ Real Estate ---------- */
+(()=>{const m=merged26("fin","Loans & Investments");if(m){m[1]=m[1].filter(x=>x!=="Real Estate & Investments");}OLDSUB26["fin|Real Estate & Investments"]="Loans & Investments";
+	EK29.estate=["🏘️","Real Estate"];})();
+const _man43c=manage; manage=function(tab,sub){if(tab==="fin"&&sub==="Real Estate & Investments"){G.ui.et29="estate";return _man43c("ops","Estate");}if(tab==="dossier"&&sub==="Master Plans")return _man43c("missions","Master Plans");return _man43c.apply(this,arguments);};
+function assets43c(){const own=G.own||[],E=G.est22;const fleet=(G.fleet||[]).reduce((t,f)=>t+((VBY[f.v]||{}).price||0),0);
+	return `<div class="as43c">${sum10([card10("🏘️","Rentals",E.props.length),card10("💵","Rent a month",money(E.props.reduce((t,x)=>t+x.rent,0))),card10("🏷️","Rentals worth",money(E.props.reduce((t,x)=>t+x.price,0))),
+		card10("🏛️","Buildings owned",own.length),card10("💎","Paid for buildings",money(own.reduce((t,o)=>t+(o.cost||0),0))),card10("🚘","Fleet value",money(fleet)),card10("🏡","Home",esc((HOMES19[(G.home19||{}).lvl||0]||{}).n||"—"))])}</div>`;}
+const _po43c=ORIG26.pages.ops; ORIG26.pages.ops=function(s){let h=_po43c(s);if(s!=="Estate"||(G.ui.et29||"trap")!=="estate")return h;const i=h.indexOf('<div class="et29">'),j=i<0?-1:h.indexOf("</div>",i);return j<0?h+assets43c():h.slice(0,j+6)+assets43c()+h.slice(j+6);};
+
+/* ---------- 7. Recruiting: every kind of hire side by side ---------- */
+(()=>{const m=merged26("crew","Recruiting");if(!m)return;const want=["Recruit Well","Recruit","Lawyers","Specialists","Professionals"];m[1].sort((a,b)=>{const x=want.indexOf(a),y=want.indexOf(b);return (x<0?99:x)-(y<0?99:y);});})();
+
+/* ---------- 3–4. cities, crowns, set commanders, lieutenants, capos ---------- */
+let CT43C=null;
+function cities43c(){const k=(G.own||[]).length+"|"+Math.floor(G.t);if(CT43C&&CT43C.k===k)return CT43C.l;const s=new Set(["Los Angeles"]);(G.own||[]).forEach(o=>{try{const u=unit28(o.dist);if(u&&u.city)s.add(u.city);}catch(e){}});return (CT43C={k,l:[...s]}).l;}
+function cshort43c(c){return c==="Los Angeles"?"LA":c==="San Francisco"?"SF":c==="New York City"?"NYC":c;}
+function crown43c(c){const n=c==="Los Angeles"?((G.b17r22||{}).crown||""):(G.v43c.crown[c]||"");return n&&rk22ok(n)?n:"";}
+function cmd43c(c){const n=c==="Los Angeles"?cmdOf37():(G.v43c.cmd[c]||"");return n&&rk22ok(n)?n:"";}
+function capoOk43c(n){return !!n&&G.crew.includes(n)&&!!(G.made||{})[n]&&!["dead","in prison"].includes(crewStatus(n));}
+function capos43c(){return (G.v43c.capo||[]).filter(s=>capoOk43c(s.n));}
+function ltNeed43c(){const crews=(G.sc24&&G.sc24.crews||[]).length;return {crews,need:Math.ceil(crews/V43C.ltPer)};}
+function ltHave43c(){const s=new Set();Object.values((G.v37&&G.v37.lt)||{}).forEach(n=>{if(rk22ok(n))s.add(n);});((G.b17r22||{}).lt||[]).forEach(n=>{if(rk22ok(n))s.add(n);});return s;}
+ACT43C.crown=(c,n)=>{const V=G.v43c,R=G.b17r22;if(n&&!G.crew.includes(n)){toast("Crew only.");return;}
+	if(n){if(R.crown===n&&c!=="Los Angeles")R.crown="";Object.keys(V.crown).forEach(k=>{if(V.crown[k]===n)delete V.crown[k];});}
+	if(c==="Los Angeles")quiet13(()=>b17Assign22("crown",0,n||""));else if(n)V.crown[c]=n;else delete V.crown[c];
+	V.seq++;if(n){log43c(`👑 ${n} is the City Crown of ${c}.`);if(fam22Is(n))famOpinion22(n,"rank");}renderAll();};
+ACT43C.cmd=(c,n)=>{const V=G.v43c;if(n&&!G.crew.includes(n)){toast("Crew only.");return;}
+	if(c==="Los Angeles"){quiet13(()=>setCmd37(n||""));}else{Object.keys(V.cmd).forEach(k=>{if(V.cmd[k]===n)delete V.cmd[k];});if(n)V.cmd[c]=n;else delete V.cmd[c];}
+	V.seq++;if(n)log43c(`🏅 ${n} is the Set Commander of ${c}.`);renderAll();};
+ACT43C.lt=(n)=>{if(!G.crew.includes(n)){toast("Crew only.");return;}const V=G.v37,cnt=setN37();
+	const o=(G.own||[]).filter(x=>x.k==="trap"&&!ltOf37(x)&&(cnt.get(x.id)||0)>0).sort((a,b)=>(cnt.get(b.id)||0)-(cnt.get(a.id)||0))[0];
+	if(o&&V){quiet13(()=>setLt37(o.id,n));log43c(`🥈 ${n}: lieutenant of the set at ${nm29(o)}.`);}
+	else{const R=G.b17r22,i=R.lt.findIndex(x=>!rk22ok(x));if(i>=0)quiet13(()=>b17Assign22("lt",i,n));else{R.lt.push("");quiet13(()=>b17Assign22("lt",R.lt.length-1,n));}log43c(`🥈 ${n} is a Bone 17 lieutenant.`);}
+	G.v43c.seq++;renderAll();};
+ACT43C.capo=(i,n)=>{const S=G.v43c.capo[i];if(!S)return;if(n&&!(G.made||{})[n]){toast("Made men only — take the blood oath first.");return;}
+	if(n)G.v43c.capo.forEach(x=>{if(x.n===n)x.n="";});S.n=n||"";G.v43c.seq++;if(n){log43c(`🎩 ${n} is a capo of La Cattedrale${S.c?" — "+S.c:""}.`);celebrate("CAPO");}renderAll();};
+ACT43C.capoCity=(i,c)=>{const S=G.v43c.capo[i];if(!S)return;S.c=c||"";G.v43c.seq++;if(S.n&&c)log43c(`🎩 ${short22(S.n)} now looks after ${c}: its buildings +${Math.round(V43C.capoBoost*100)}%.`);renderAll();};
+ACT43C.addCapo=()=>{G.v43c.capo.push({n:"",c:""});G.v43c.seq++;toast("A new capo seat at the table.");renderAll();};
+/* the capos are never put on corners or crews; the city they look after earns more */
+const _ltb43c=ltBusy; ltBusy=function(){const r=_ltb43c();try{if(G.v43c)return [...new Set(r.concat(G.v43c.capo.map(s=>s.n).filter(Boolean)))];}catch(e){}return r;};
+let CC43C=null;function capoCity43c(){const k=(G.v43c.seq||0)+"|"+Math.floor(G.t);if(CC43C&&CC43C.k===k)return CC43C.s;const s=new Set();capos43c().forEach(x=>{if(x.c)s.add(x.c);});return (CC43C={k,s}).s;}
+const _fx43c=fx38; fx38=function(o){const e=_fx43c(o);try{if(!o||!G.v43c)return e;const C=capoCity43c();if(!C.size)return e;const u=unit28(o.dist);if(!u||!C.has(u.city))return e;const b=V43C.capoBoost;
+	return Object.assign({},e,{out:(e.out||0)+b,take:(e.take||0)+b,rev:(e.rev||0)+b,yld:(e.yld||0)+b});}catch(x){return e;}};
+const _tt43c=titles24; titles24=function(n){const out=_tt43c(n);try{const V=G.v43c;if(!V)return out;Object.entries(V.crown).forEach(([c,m])=>{if(m===n)out.push(["👑","City Crown of "+c,V43C.crownPay]);});
+	Object.entries(V.cmd).forEach(([c,m])=>{if(m===n)out.push(["🏅","Set Commander of "+c,TITLEPAY24.set]);});V.capo.forEach(s=>{if(s.n===n)out.push(["🎩","Capo of La Cattedrale"+(s.c?" — "+s.c:""),V43C.capoPay]);});}catch(e){}return out;};
+const _pc43c=poolCap22; poolCap22=function(){const r=_pc43c();try{return Math.min(150,r+Object.values(G.v43c.crown).filter(rk22ok).length*V43C.crownPool);}catch(e){return r;}};
+
+/* the tree: capos between the Underboss and the Consigliere, crowns per city three a row */
+function lzSel43c(attr,val,cur,kind){return `<select ${attr}="${esc(val)}" data-lz43c="${kind}" onclick="event.stopPropagation()"><option value="">— ${cur?"vacant":kind==="made"?"a made man":"a man of the crew"} —</option>${cur?`<option selected>${esc(cur)}</option>`:""}</select>`;}
+function lzFill43c(sel){if(sel.dataset.f43c)return;sel.dataset.f43c=1;const cur=sel.value,kind=sel.dataset.lz43c,busy=new Set(ltBusy());
+	const L=kind==="made"?G.crew.filter(n=>(G.made||{})[n]&&n!=="Luis Virelli"&&crewStatus(n)!=="dead"):G.crew.filter(n=>n!=="Luis Virelli"&&crewStatus(n)!=="dead"&&(n===cur||!busy.has(n))).sort((a,b)=>lead37(b)-lead37(a));
+	sel.insertAdjacentHTML("beforeend",L.filter(n=>n!==cur).map(n=>`<option value="${esc(n)}">${esc(short22(n))}</option>`).join("")||`<option disabled>nobody yet</option>`);}
+document.addEventListener("pointerdown",e=>{const s=e.target.closest&&e.target.closest("select[data-lz43c]");if(s)lzFill43c(s);},true);
+function capoFrame43c(S,i){const c=cities43c();return frame26(S.n&&capoOk43c(S.n)?S.n:"","Capo "+(i+1),S.c?"looks after "+S.c:"no city yet",
+	lzSel43c("data-cp43c",i,capoOk43c(S.n)?S.n:"","made")+`<select data-cpc43c="${i}" onclick="event.stopPropagation()"><option value="">— a city —</option>${c.map(x=>`<option ${S.c===x?"selected":""}>${esc(x)}</option>`).join("")}</select>`);}
+cattTree26=function(){const made=G.crew.filter(n=>G.made[n]),post=t=>frame26(v10HC(t),t,HC_FX[t]||"",hcSel26(t,made)),V=G.v43c,cap=V.capo,held=new Set([...Object.values(G.hc||{}),...cap.map(s=>s.n)]),soldiers=made.filter(n=>!held.has(n));
+	const li=(inner,kids)=>`<li>${inner}${kids&&kids.length?`<ul>${kids.join("")}</ul>`:""}</li>`;
+	const divs=DIV26.map(([ic,n,P])=>li(`<div class="dv26"><span>${ic}</span><b>${esc(n)}</b></div>`,P.map(t=>li(post(t)))));
+	const first=cap.slice(0,2).map((S,i)=>capoFrame43c(S,i)),rest=cap.slice(2).map((S,i)=>capoFrame43c(S,i+2));
+	const pair=`<div class="pair26">${post("Underboss")}${first[0]||""}<span class="tier26">TIER 1 ⇄ TIER 2<small>THE CAPOS SIT BETWEEN</small></span>${first[1]||""}${post("Consigliere")}</div>
+		<div class="cpr43c">${rest.join("")}<div class="hn26 add43c" data-cpadd43c="1"><div class="fr26 pl43c">＋</div><b>A new capo</b><span class="sb26">another seat at the table</span></div></div>`;
+	const crowns=cities43c().map(c=>frame26(crown43c(c),"City Crown "+cshort43c(c),c+" · the street arm",lzSel43c("data-cr43c",c,crown43c(c),"crew")));
+	const b17=li(`<div class="dv26"><span>🦴</span><b>Bone 17</b></div>`,[li(`<div class="cg43c">${crowns.join("")}</div>`)]);
+	return `<div class="pa26"><div class="ttl26">LA CATTEDRALE<small>THE HIERARCHY</small></div><div class="tw26"><ul class="tree26">`+li(frame26("Luis Virelli","Gino il Seduto","The Pope — founder","",true),[li(pair,[...divs,b17])])+`</ul></div>
+		<div class="ops26"><div class="opl26">MADE MEN & SOLDIERS</div><div class="opr26">${soldiers.map(n=>frame26(n,"Made man","")).join("")}${G.crew.filter(n=>n!=="Luis Virelli"&&!G.made[n]&&crewStatus(n)!=="dead").slice(0,14).map(n=>`<div class="hn26 op" data-p24="${esc(n)}"><div class="fr26 sm">${sil26()}</div><span class="nm26">${esc(short22(n))}</span></div>`).join("")}</div></div></div>`;};
+const _pb43c=ORIG26.bind.crew; ORIG26.bind.crew=function(s){if(_pb43c)_pb43c(s);try{
+	if(s==="Organigram"){$$("[data-cp43c]").forEach(x=>x.onchange=()=>do43c("capo",+x.dataset.cp43c,x.value));$$("[data-cpc43c]").forEach(x=>x.onchange=()=>do43c("capoCity",+x.dataset.cpc43c,x.value));
+		$$("[data-cr43c]").forEach(x=>x.onchange=()=>do43c("crown",x.dataset.cr43c,x.value));$$("[data-cpadd43c]").forEach(x=>x.onclick=e=>{e.stopPropagation();do43c("addCapo");});}
+	if(s==="Crews")afButtons43c();if(s==="Wall")$$("[data-afall43c]").forEach(b=>b.onclick=()=>afPop43c("all"));}catch(e){console.warn("v43c",e);}};
+
+/* the Wall's empty seats: per city a City Crown and a Set Commander, lieutenants 1 per 4 dealing crews, the capo seats */
+const _st43c=seats26; seats26=function(){const out=_st43c().filter(x=>x.k!=="t");try{const V=G.v43c;
+	cities43c().forEach(c=>{if(!crown43c(c))out.push({k:"x",id:"crown|"+c,l:"👑 City Crown — "+c,s:"vacant · crew only"});if(!cmd43c(c))out.push({k:"x",id:"cmd|"+c,l:"🏅 Set Commander — "+c,s:"vacant · crew only"});});
+	const L=ltNeed43c(),have=ltHave43c().size;for(let i=have;i<L.need;i++)out.push({k:"x",id:"lt|"+i,l:"🥈 Lieutenant "+(i+1),s:`1 per ${V43C.ltPer} dealing crews (${L.crews} crews)`});
+	V.capo.forEach((S,i)=>{if(!capoOk43c(S.n))out.push({k:"x",id:"capo|"+i,l:"🎩 Capo "+(i+1)+(S.c?" — "+S.c:""),s:"made men only"});});}catch(e){console.warn("v43c",e);}return out;};
+const _dr43c=drop26; drop26=function(n,key){if(!key.startsWith("x|"))return _dr43c(n,key);if(crewStatus(n)!=="idle"){toast(short22(n)+" is busy.");return;}const [,k,id]=key.match(/^x\|([^|]+)\|(.*)$/)||[];
+	if(k==="crown")do43c("crown",id,n);else if(k==="cmd")do43c("cmd",id,n);else if(k==="lt")do43c("lt",n);else if(k==="capo")do43c("capo",+id,n);celebrate("SEATED");};
+const _wp43c=ORIG26.pages.crew; ORIG26.pages.crew=function(s){let h=_wp43c(s);if(s==="Wall")h=h.replace(/(<div class="ws26"><h3>🪑 Empty seats \([^)]*\))<\/h3>/,`$1 ${ii("Per city one City Crown and one Set Commander; one lieutenant for every "+V43C.ltPer+" dealing crews; the capo seats of La Cattedrale (made men). Leaders are chosen by hand — drag a face. Low seats fill with 🎲 AUTO-FILL.")}</h3><button class="buy g af43b" data-afall43c="1">🎲 AUTO-FILL EVERY LOW SEAT</button>`);
+	if(s==="Home"){const i=h.indexOf('<h3 style="margin-top:14px">The family');if(i>=0){const j=h.indexOf("</table>",i);if(j>0){const k=h.indexOf("</div>",j);h=h.slice(0,i)+h.slice(k>0&&k-j<20?k+6:j+8);}}}
+	return h;};
+
+/* ---------- 2. AUTO-FILL every low seat: who is chosen, what each costs, the total ---------- */
+function afSeats43c(t){const out=[],[k,id,role]=String(t).split(":");const B=k==="all"?(G.own||[]).filter(o=>CREWT[o.k]&&v10Ready(o)):[(G.own||[]).find(o=>o.id===id)].filter(o=>o&&CREWT[o.k]);
+	B.forEach(o=>Object.entries(CREWT[o.k].slots).forEach(([r,max])=>{if(role&&r!==role)return;const have=v9Staff(o.id).filter(n=>v9RoleOf(o.id,n)===r).length;for(let i=have;i<max;i++)out.push({o,r});}));return out;}
+function afFit43c(c,r){const s=c.st||[1,1,1,1],w={guard:s[0]*2+s[1],enforcer:s[0]*2+s[1],bagger:s[3]+s[1]*2,runner:s[2]*2+s[1],cook:s[3]+s[1],presser:s[3]+s[1],harvester:s[0]+s[1]*2,manager:s[3]*2,overseer:s[3]*2+s[0]}[r];return (w!=null?w:s[0]+s[1]+s[2]+s[3])+(c.roles&&c.roles.includes(r)?20:0)+(c.loy||0)/25;}
+function afPlan43c(t){const seats=afSeats43c(t),busy=new Set(ltBusy()),usedN=new Set(),usedC=new Set();
+	const idle=G.crew.filter(n=>n!=="Luis Virelli"&&crewStatus(n)==="idle"&&!busy.has(n));
+	const pool=(v9Pool()||[]).filter(c=>{if((G.hired||{})[c.id])return false;const S=RSRC.find(s=>s.id===c.src);if(!S||S.story)return false;try{if(S.lock&&S.lock())return false;}catch(e){}return true;});
+	return seats.map(({o,r})=>{const own=idle.filter(n=>!usedN.has(n)&&v9Fits(n,r)&&(G.recruits||{})[n]&&(G.recruits[n].roles||[]).includes(r)).sort((a,b)=>fit25(b,r)-fit25(a,r))[0];
+		if(own){usedN.add(own);return {o,r,n:own,from:"ours",fee:0,wage:((G.recruits||{})[own]||{}).wage||0};}
+		const c=pool.filter(x=>!usedC.has(x.id)).sort((a,b)=>afFit43c(b,r)-afFit43c(a,r))[0];if(!c)return {o,r,n:"",from:"none",fee:0,wage:0};usedC.add(c.id);
+		return {o,r,n:c.n,c,from:(RSRC.find(s=>s.id===c.src)||{}).n||c.src,fee:c.fee||0,wage:c.wage||0};});}
+function afPop43c(t){const m=$("#modal"),P=afPlan43c(t),fee=P.reduce((s,x)=>s+x.fee,0),wage=P.reduce((s,x)=>s+x.wage,0),ok=P.filter(x=>x.n),can=clean()+G.dirty>=fee;
+	const head=String(t)==="all"?"Every low seat":(()=>{const o=(G.own||[]).find(x=>x.id===String(t).split(":")[1]);return o?nm29(o):"Auto-fill";})();
+	m.innerHTML=`<div class="pop alpop af43c"><div class="head"><span class="ic">🎲</span><div><h3>AUTO-FILL — ${esc(head)}</h3><p>Our own free people who fit go first (no fee); the rest come from the recruit pool, best fit first. Leaders are never auto-filled.</p></div></div>
+	<div class="lines">${P.length?`<div class="tw"><table class="t43c"><thead><tr><th>Building</th><th>Seat</th><th>Who</th><th>From</th><th>Fee</th><th>Wage / mo</th></tr></thead><tbody>${P.map(x=>`<tr class="${x.n?"":"no"}"><td>${x.o.ic||""} ${esc(nm29(x.o))}</td><td>${(ROLES[x.r]||["",x.r])[0]} ${esc((ROLES[x.r]||["",x.r])[1])}</td><td>${x.n?`<span class="pn24" data-p24="${esc(x.n)}">${esc(short22(x.n))}</span>`:"— nobody fits —"}</td><td>${esc(x.from==="ours"?"🟢 already ours":x.from==="none"?"":x.from)}</td><td>${x.fee?money(x.fee):"—"}</td><td>${x.wage?money(x.wage):"—"}</td></tr>`).join("")}</tbody></table></div>`:`<p>Every low seat here is taken.</p>`}
+	<div class="tot43c"><span>Seats: <b>${ok.length} / ${P.length}</b></span><span>Fees now: <b>${money(fee)}</b></span><span>Wages: <b>${money(wage)}</b> a month</span></div></div>
+	<div class="foot"><span>${can?"":"<b class='bad'>Not enough money</b>"}</span><span class="bt43"><button class="btn" id="alClose">Close</button>${ok.length?`<button class="buy ${can?"g":"r"}" id="af43cGo">${can?"PAY · "+money(fee):"NOT ENOUGH MONEY · "+money(fee)}</button>`:""}</span></div></div>`;
+	m.classList.add("on");$("#alClose").onclick=()=>m.classList.remove("on");const g=$("#af43cGo");if(g)g.onclick=()=>{if(!can){toast("Not enough money: "+money(fee)+" needed.");return;}do43c("autofill",String(t));m.classList.remove("on");};}
+afPop43c=stack32(afPop43c,t=>"af43c:"+t);
+ACT43C.autofill=(t)=>{const P=afPlan43c(t).filter(x=>x.n),fee=P.reduce((s,x)=>s+x.fee,0);if(clean()+G.dirty<fee){toast("Not enough money: "+money(fee)+" needed.");return;}if(fee)payAny(fee);
+	try{book14("hire",fee);}catch(e){}let n=0;P.forEach(x=>{let who=x.n;if(x.c)who=poolTake25(x.c,x.r,x.wage);if(!who)return;v9Assign(x.o.id,who,x.r);n++;});
+	if(n){celebrate("SEATED");log43c(`🎲 Auto-fill: ${n} seat${n>1?"s":""} filled${fee?" for "+money(fee):""}.`);}renderAll();};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-af43c]");if(!b||!G)return;e.stopPropagation();afPop43c(b.dataset.af43c);},true);
+function afButtons43c(){$$("#v-crew .v9bc").forEach(c=>{const sel=c.querySelector("[data-st]");const id=sel?sel.dataset.st.split("|")[0]:null;if(!id||c.querySelector("[data-af43c]"))return;if(!afSeats43c("b:"+id).length)return;
+		const b=document.createElement("button");b.className="buy g af43b";b.dataset.af43c="b:"+id;b.textContent="🎲 AUTO-FILL";const h=c.querySelector(".v9bh");if(h)h.appendChild(b);
+		c.querySelectorAll("select[data-st]").forEach(s=>{const [oid,r]=s.dataset.st.split("|");if(!afSeats43c("b:"+oid+":"+r).length)return;const x=document.createElement("button");x.className="btn gold af43r";x.dataset.af43c="b:"+oid+":"+r;x.textContent="🎲";x.title="Auto-fill this seat from the recruits";s.after(x);});});
+	const top=$("#v-crew .v9bc");if(top&&!$("#v-crew [data-afall43c]")&&afSeats43c("all").length){const b=document.createElement("button");b.className="buy g af43b";b.dataset.afall43c="1";b.textContent="🎲 AUTO-FILL EVERY LOW SEAT";b.onclick=()=>afPop43c("all");const gr=top.parentNode;let at=gr;while(at.previousElementSibling&&at.previousElementSibling.tagName==="H3"&&at.previousElementSibling!==gr.parentNode.firstElementChild)at=at.previousElementSibling;at.parentNode.insertBefore(b,at);}}
+/* the building file: AUTO-FILL in the crew box */
+const _sb43c=stat39b; stat39b=function(o,k){const r=_sb43c(o,k);try{if(k==="crew"&&o&&CREWT[o.k]&&afSeats43c("b:"+o.id).length)r[3]=r[3].concat([["🎲 Empty seats",`<button class="buy g" data-af43c="b:${esc(o.id)}">AUTO-FILL · ${afSeats43c("b:"+o.id).length}</button>`]]);}catch(e){}return r;};
+
+/* ---------- 5. Master Plans: Missions next to Conquest, one plan per city, rewards on every step ---------- */
+(()=>{const D=MERGE26.dossier,i=D.findIndex(m=>m[0]==="Master Plans");if(i>=0)D.splice(i,1);SUBS.dossier=D.map(m=>m[0]);
+	const M=MERGE26.missions;if(!M.some(m=>m[0]==="Master Plans")){const j=M.findIndex(m=>m[0]==="Conquest");M.splice(j<0?M.length:j+1,0,["Master Plans",["Master Plans"]]);}SUBS.missions=M.map(m=>m[0]);
+	OLDSUB26["missions|Master Plans"]="Master Plans";delete OLDSUB26["dossier|Master Plans"];})();
+const _rp43c=renderPage; renderPage=function(id){if(id==="dossier"&&G&&G.ui&&G.ui.sub&&G.ui.sub.dossier==="Master Plans")G.ui.sub.dossier="Story";return _rp43c(id);};
+const FOC43C={farm:["🌾","Farms and farm expansion",["farm"]],fl:["🌾⚗️","Farms and labs",["farm","lab"]],fw:["🌾🏦","Farms and warehouses",["farm","wh"]],lab:["⚗️","Labs",["lab","wh"]],deal:["💊","Street dealing",["wh","hq"]]};
+const KN43C={farm:["🌾","plantation","plantations"],lab:["⚗️","lab","labs"],wh:["🏦","warehouse","warehouses"],hq:["🧠","HQ","HQs"],dock:["⚓","dock","docks"],strip:["🛬","airstrip","airstrips"]};
+function cityPlaces43c(c){const s=new Set();(G.own||[]).forEach(o=>{const u=unit28(o.dist);if(u&&u.city===c)s.add(o.dist);});try{(typeof CA22!=="undefined"?CA22:[]).forEach(p=>{if(p.n===c)s.add(p.id);});}catch(e){}return [...s];}
+function inCity43c(o,c){const u=unit28(o.dist);return !!u&&u.city===c;}
+function focus43c(c){const P=cityPlaces43c(c),t=new Set(),slots={};P.forEach(id=>{const d=findPlace(id);if(!d)return;(d.t||[]).forEach(x=>t.add(x));try{const s=slotsFor(d);Object.entries(s).forEach(([k,v])=>slots[k]=(slots[k]||0)+(+v||0));}catch(e){}});
+	const ownK=new Set((G.own||[]).filter(o=>inCity43c(o,c)).map(o=>o.k));let agri=t.has("rural-agri")||ownK.has("farm"),ind=t.has("industrial")||ownK.has("lab"),port=t.has("port")||ownK.has("wh");
+	const can=k=>slots[k]==null||slots[k]>0;if(!can("farm")&&!ownK.has("farm"))agri=false;if(!can("lab")&&!ownK.has("lab"))ind=false;if(!can("wh")&&!ownK.has("wh"))port=false;
+	let f=agri&&ind?"fl":agri&&port?"fw":agri?"farm":ind?"lab":["urban-mid","urban-rich","commercial","nightlife","urban-poor"].some(x=>t.has(x))?"deal":["farm","fl","fw","lab","deal"][Math.floor(frac(G.seed,"foc43c",c)*5)];
+	return {f,slots};}
+function mkPlan43c(c){const {f,slots}=focus43c(c),F=FOC43C[f],[A,B]=F[2],cap=k=>Math.max(1,slots[k]||(k==="hq"?1:3)),n=(k,x)=>Math.min(cap(k),x);
+	const bI=(k,x)=>{const K=KN43C[k]||["🏗️",k,k],need=n(k,x);return I22(`${K[0]} ${need} ${need>1?K[2]:K[1]} in ${c}`,()=>[(G.own||[]).filter(o=>o.k===k&&inCity43c(o,c)).length,need],["map","" ]);};
+	const payAv=()=>W2.bribes.filter(b=>b.scope==="c:"+c).length,pI=x=>I22(`${x} official${x>1?"s":""} of ${c} on the payroll`,()=>{const av=payAv();return [W2.bribes.filter(b=>b.scope==="c:"+c&&onPay(b.id)).length,Math.max(1,Math.min(x,av))];},["fin","Bribes & Law"]);
+	const pay=x=>payAv()?[pI(x)]:[],crI=I22(`👑 A City Crown named for ${c}`,()=>[crown43c(c)?1:0,1],["crew","Organigram"]),cmI=I22(`🏅 A Set Commander for ${c}`,()=>[cmd43c(c)?1:0,1],["crew","Wall"]),
+		capI=I22(`🎩 A capo who looks after ${c}`,()=>[capos43c().some(s=>s.c===c)?1:0,1],["crew","Organigram"]);
+	const two=B&&B!==A,steps=[
+		{t:`Boots on the Ground — ${c}`,o:`La Cattedrale arrives in ${c}: ${F[1].toLowerCase()}.`,x:()=>[bI(A,1)]},
+		{t:"First Friends",o:"Somebody in the city hall picks up when we call.",x:()=>[bI(A,2),...pay(1)]},
+		{t:"A Crown for the City",o:"One man answers for the street here.",x:()=>[crI,two?bI(B,1):bI(A,3)]},
+		{t:"The Capo Takes the Chair",o:"A capo of La Cattedrale looks after the city — its buildings earn more.",x:()=>[capI,bI(A,3)]},
+		{t:"The Pipeline",o:"The second leg of the plan carries the weight.",x:()=>[two?bI(B,2):bI(A,4),...pay(2)]},
+		{t:"Hold the Ground",o:"A commander for the sets, more buildings on our side.",x:()=>[cmI,bI(A,5),...(two?[bI(B,3)]:[])]},
+		{t:"Protection",o:"The city's officials learn our name — and forget it in public.",x:()=>[...pay(3),bI(f==="deal"?"hq":A,f==="deal"?1:6)]},
+		{t:`${c} Belongs to La Cattedrale`,o:"Every line of the plan is in place.",fin:1,x:()=>[bI(A,f==="deal"?4:7),...(two?[bI(B,4)]:[]),crI,cmI,capI,...pay(4)]}];
+	steps.forEach(S=>S.a=[]);return {ic:F[0],n:`Master Plan — ${c}`,sub:`${F[1]} · tailored to ${c}`,steps,city:c,foc:f};}
+let MPK43C="";
+function mpCities43c(){const L=cities43c().filter(c=>c!=="Los Angeles"),k=L.join("|");if(k===MPK43C)return;MPK43C=k;L.forEach(c=>{const key="c:"+c;if(!MP22[key])MP22[key]=mkPlan43c(c);});}
+function rew43c(key,i){const P=MP22[key],big=key==="la"||key==="ca",s=i+1,R=[];R.push(["💵",Math.round((big?40000:20000)*Math.pow(s,1.6)/1000)*1000]);R.push(["☠",2+s]);if(s%2===0)R.push(["⚖️",1+Math.floor(s/2)]);
+	if(P&&P.steps[i]&&P.steps[i].fin)R.push(["🦅",5],["🎩",1]);else if(s%3===0)R.push(["🦅",2]);return R;}
+function rewTxt43c(R){return R.map(([k,v])=>k==="💵"?"💵 "+money(v)+" clean":k==="☠"?"☠ Underworld name +"+v:k==="⚖️"?"⚖️ Legal name +"+v:k==="🦅"?"🦅 federal heat −"+v:k==="🎩"?"🎩 a new capo seat":"").filter(Boolean);}
+function give43c(R){R.forEach(([k,v])=>{if(k==="💵")G.bank+=v;else if(k==="☠")repAdd33("U",v);else if(k==="⚖️")repAdd33("L",v);else if(k==="🦅")G.heatFed=Math.max(0,(G.heatFed||0)-v);else if(k==="🎩")G.v43c.capo.push({n:"",c:""});});}
+const _mpc43c=mpCheck22; mpCheck22=function(quiet){if(MAPWIN||!G.mp22||!G.v43c)return _mpc43c.apply(this,arguments);try{mpCities43c();}catch(e){}const r=_mpc43c.apply(this,arguments);try{const D=G.mp22.done,V=G.v43c;
+	Object.keys(D).forEach(key=>{if(V.mpPaid[key])return;V.mpPaid[key]=1;const [pk,ix]=[key.slice(0,key.lastIndexOf("|")),+key.slice(key.lastIndexOf("|")+1)],P=MP22[pk];if(!P)return;const R=rew43c(pk,ix);give43c(R);
+		const T=rewTxt43c(R);log43c(`${P.ic} ${P.n} — step ${ix+1} reward: ${T.join(", ")}.`);if(!quiet)alert({ic:"🎁",cat:"money",title:`Reward — ${P.n}, step ${ix+1}`,lines:T});});}catch(e){console.warn("v43c",e);}return r;};
+function mpPage43c(){mpCities43c();const K=G.ui.mp22||"la";if(!MP22[K])G.ui.mp22="la";let h=mpPage22();
+	h=h.replace(head10("dossier","Dossier","The master plans: every step ticks itself off as the empire grows."),head10("missions","Missions","The master plans: one for Los Angeles, one for the state, and one for every city we enter — tailored to the city. Every step ticks itself off and pays a reward."));
+	const P=MP22[G.ui.mp22||"la"];h=h.replace(/<summary><b>STEP (\d+): /g,(m,s)=>`<summary><span class="rw43c" data-tip="${esc("Reward: "+rewTxt43c(rew43c(G.ui.mp22||"la",+s-1)).join(" · "))}">🎁</span> <b>STEP ${s}: `);
+	if(P&&P.city)h=h.replace(/<p class="lead"><b>[^<]*<\/b> — [\s\S]*?<\/p>/,`<p class="lead"><b>${esc(P.n)}</b> — ${esc(P.sub)} ${ii("A city plan is built for every city where La Cattedrale owns a building. Its focus combines what the city is good for — farms and farm expansion, farms + labs, farms + warehouses, labs, or street dealing like Los Angeles. Every step pays a reward (🎁 on the step). [PROPOSED]")}</p>`);
+	return h;}
+function mpBind43c(){$$("[data-mp22]").forEach(b=>b.onclick=()=>{G.ui.mp22=b.dataset.mp22;renderPage("missions");});$$("[data-mpf22]").forEach(b=>b.onclick=()=>{G.ui.mpf22=b.dataset.mpf22;renderPage("missions");});
+	$$("[data-mpgo22]").forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.mpgo22.split("|").map(Number),P=MP22[G.ui.mp22||"la"],x=P&&mpItems22(P.steps[i])[j];if(x)mpGo22(x.go);});}
+extPage26("missions","Master Plans",mpPage43c,mpBind43c);
+Object.assign(ICON26,{"Master Plans":"🗺️"});
+TILE26["missions|Master Plans"]=()=>{mpCities43c();const D=(G.mp22||{}).done||{};return [Object.keys(D).length+"/"+Object.values(MP22).reduce((t,p)=>t+p.steps.length,0)];};
+
+/* ---------- 8. Chapters: a click opens every step ---------- */
+const CHH43C={clip:["It comes on the third night.",()=>[Math.min(Math.floor(G.t),3),3]],window:["Follows The Clip, whatever you chose.",null],adri:["Follows the brick through the window.",null],price:["Follows Adri's warehouse: the broker names his price.",null],
+	wax:["Follows the broker's price.",null],proxy:["Follows Wax and Bibles: a war fought by somebody else.",null],
+	nonna:["$20,000 dirty or three buildings.",()=>[Math.max(Math.min(G.dirty/20000,1),Math.min((G.own||[]).length/3,1)),1]],angelo:["Two buildings that are not pizzerias, after day 20.",()=>[Math.min((G.own||[]).filter(o=>o.k!=="pizza").length,2),2]],
+	paolo:["Respect 8, $30,000 dirty and a story path with Paolo.",()=>[Math.min(G.rep.respect||0,8)/8*.5+Math.min(G.dirty/30000,1)*.5,1]],cousin:["Respect 8 after day 45.",()=>[Math.min(G.rep.respect||0,8),8]],
+	detective:["Your own heat reaches 20.",()=>[Math.min(Math.round(G.heatSelf||0),20),20]],feds:["Federal heat reaches 40.",()=>[Math.min(Math.round(G.heatFed||0),40),40]],crypt:["Your first HQ.",()=>[(G.own||[]).some(o=>o.k==="hq")?1:0,1]],
+	state1:["A second state opened.",()=>[Math.min(nStates(),2),2]],abroad:["Connections on another continent.",()=>[Math.min(nConts(),1),1]],renta:["A gang notices our corners.",()=>[Math.min(gangCount().t,1),1]],
+	payback:["Follows a strike against a gang.",null],tip:["Two buildings in Los Angeles — the street starts talking.",()=>[Math.min(LA_OWN().length,2),2]],machete:["Fear 3 after day 45.",()=>[Math.min(G.rep.fear||0,3),3]],
+	destiny:["Street Cred 8 after day 30.",()=>[Math.min(G.rep.cred||0,8),8]],war:["A gang at relation −50 or worse.",()=>{const v=Math.min(0,...Object.values(G.rel||{}));return [Math.min(-v,50),50];}]};
+function chapPop43c(i){const C=CH27[i];if(!C)return;const [no,n,ids,how]=C,D=(G.story&&G.story.done)||{},m=$("#modal"),k=ids.filter(id=>D[id]).length;
+	const box=(id,j)=>{const ev=STORY.find(e=>e.id===id),H=CHH43C[id]||["It comes when the story calls for it.",null],d=D[id];let p=d?1:0;if(!d&&H[1]){try{const v=H[1]();p=Math.max(0,Math.min(1,v[0]/v[1]));}catch(e){}}
+		let ttl=id;try{ttl=ev?(typeof ev.title==="function"?ev.title({}):ev.title):id;}catch(e){}
+		return `<div class="cs43c ${d?"done":p>0?"part":""}"><span class="cn43c">${j+1}</span><b>${esc(ttl)}</b><p>${esc(H[0])}</p><div class="cqb26"><i style="transform:scaleX(${p.toFixed(2)})"></i></div><span class="small">${d?"✅ read"+(typeof d==="number"&&d>1?" · "+fmtDate(d,1):""):H[1]?Math.round(p*100)+"%":"⏳ waits on the step before"}</span></div>`;};
+	m.innerHTML=`<div class="pop alpop ch43c"><div class="head"><span class="ic">📖</span><div><h3>Chapter ${no} — ${esc(n)}</h3><p>${esc(how)} · ${k} / ${ids.length} pages</p></div></div><div class="lines"><div class="cg43cp">${ids.map(box).join("")}</div></div>
+	<div class="foot"><span></span><button class="btn" id="alClose">Close</button></div></div>`;m.classList.add("on");$("#alClose").onclick=()=>m.classList.remove("on");}
+chapPop43c=stack32(chapPop43c,i=>"ch43c:"+i);
+const _bd43c=ORIG26.bind.dossier; ORIG26.bind.dossier=function(s){if(_bd43c)_bd43c(s);if(s!=="Chapters")return;$$("#v-dossier .ch27").forEach((el,i)=>{el.style.cursor="pointer";el.onclick=()=>chapPop43c(i);});};
+
+/* ---------- tutorials ---------- */
+Object.assign(TUTOR,{"missions|Master Plans":"The master plans: Los Angeles, the state, and one for every city where La Cattedrale owns a building — tailored to what the city is good for (farms, labs, warehouses, street dealing).\nEvery line ticks itself off; every finished step pays a reward (🎁).\nTip: a City Crown, a Set Commander and a capo for the city are steps of every city plan.",
+	"fin|Loans & Investments":"Loans and the stock market.\nWhat you own (rentals, buildings, the fleet) is in Operations › Estate › 🏘️ Real Estate; Project Serrano Vista is in Projects.\nTip: a loan buys time, not money — the interest comes every month."});
 </script>
 <script>
 /* the owner's painted LA map (images/maps/los_angeles.webp) and the district outlines measured on it (data/la_districts.json, tools/measure_districts.py) */

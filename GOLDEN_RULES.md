@@ -100,6 +100,9 @@ Bone 17 and La Cattedrale are two separate organisations. The end goal is to com
 - **Big empires stay fast** *(2026-12-02, Session 11)*: long lists show 150 rows with "show more", long menus fill when opened, the open page follows the game by itself (throttled), and only light shapes move on the painted map. Test with a heavy game (hundreds of buildings, thousands of people) before calling a change done.
 - **Fast.** The file opens in well under a second; a game day costs about 1 ms; the map runs at 60 fps. Check this after big changes (headless Chromium).
 - **Everything fits the screen** *(2026-12-03, Session 18)*: every tab, section and popup fits a 2560-wide monitor with no scrolling left to right; wide tables wrap or fold, they never push the page sideways.
+- **Auto-fill every low seat** *(2026-12-03, Session 19)*: every lower-level position (crew seats, baggers, guards, runners, drivers, building crews, workers) has an AUTO-FILL button that fills it from the recruits. Clicking it opens a popup with who is chosen, what each costs and the total, with a green PAY (or red "not enough money"). Leaders are always chosen by hand: lieutenants, set commanders, city crowns, capos, the Underboss and Consigliere, every La Cattedrale seat.
+- **A master plan for every city** *(Session 19)*: every new city we enter opens its own master plan in Missions › Master Plans (next to Conquest), tailored to that city by combining focuses (farms and farm expansion; farms + labs; farms + warehouses; labs; street dealing like LA). Every completed step gives rewards (one or more).
+- **All recruiting in one place** *(Session 19)*: Family & Crew › Recruiting holds every kind of hire side by side: the recruit pool, lawyers, specialists (hitmen and the rest, v46) and the professionals who dig, blackmail and frame.
 - **English only** in the UI, game text, code and docs.
 - **Every person has a full profile and skills** *(2026-12-02, Session 13)*: everyone in the file and everyone added later gets a full profile (picture frame, background, loyalty, trust) and the same skill set — charisma, strength, melee, shooting, sneaking, lockpicking, explosives and the other skills that fit the theme. Randoms (immigrants, ordinary people) get plain, ordinary skill values; known people get skills that fit their background.
 - **New contacts join the activities** *(Session 13)*: every connection added to the file is also added to the pool the activities draw their random guests, partners and gangs from.
@@ -110,8 +113,9 @@ Bone 17 and La Cattedrale are two separate organisations. The end goal is to com
 
 - **Read this file before every request** *(owner, Session 6)* — first, every time.
 - **Confirm before committing.** Say what was understood and changed. Commit and push only when asked, and only to the session's work branch. `main` needs the owner's explicit OK.
+  - *(2026-12-03, Session 19, supersedes the line above for the work branch)* **Commit and push when a version is finished** (tested, docs and zip done), to the session's work branch, without asking again. Merging into `main` still needs the owner's explicit OK.
 - **Ideas in the owner's style** *(Session 7)*: when asked for ideas, give ten — simple, compact, boxed, dynamic and gamey (pulsing, metal, things that move) — plus at least one long-term plan on a world scale; then wait for the owner's go.
-- **The build round** *(Session 7)*: after the work, test in headless Chromium at 2560×1440 (every tab and section, the map window, a month run, an old save), update the docs, send the zip and screenshots, and commit, push and merge only when the owner says so.
+- **The build round** *(Session 7)*: after the work, test in headless Chromium at 2560×1440 (every tab and section, the map window, a month run, an old save), update the docs, send the zip and screenshots, and commit, push and merge only when the owner says so. *(2026-12-03, Session 19: commit and push to the work branch when the version is finished; merge only with the owner's OK.)*
 - **Give a recommendation, not a list of options.** Ask before anything big or hard to undo.
 - **Keep it cheap**
   - one chat per task;

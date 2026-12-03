@@ -6,15 +6,15 @@ Taken from the running game: the real tabs and sub-tabs and each page's tutorial
 
 | Tab | Sub-tab → its sections |
 |---|---|
-| Operations | **Catalogue** (v35: every building by type, the buy window) · **Holdings** (Holdings: the five holdings, Heads of Board, managers, the trust, the Board Feast; Companies: Head of Board → store managers → buildings) · **Estate** (Padroni; trap houses, safe houses, estates; Upgrades) · **Farms** (Farms, Farm Atlas) · **Labs** · **Street** (The Flow, Street Prices, Distribution, Drug Prices) · **Stock** (Stash & Inventory, Production, Warehouses) |
-| Missions | **Board** (Now, Heists + the robbery ladder, Contracts) · **Goals** (Fronts, Labs, Warehouses, Farms, Product, Crews, Scouts, Raids, People) · **Conquest** (46 cities by continent) · **Intel** (Intel, Prisoners) · **Reports** |
+| Operations | **Catalogue** (v35: every building by type, the buy window) · **Holdings** (Holdings: the five holdings, Heads of Board, managers, the trust, the Board Feast; Companies: Head of Board → store managers → buildings) · **Estate** (Padroni; trap houses, safe houses, 🏘️ Real Estate — rentals and what we own; Upgrades) · **Farms** (Farms, Farm Atlas) · **Labs** · **Street** (The Flow, Street Prices, Distribution, Drug Prices) · **Stock** (Stash & Inventory, Production, Warehouses) |
+| Missions | **Board** (Now, Heists + the robbery ladder, Contracts) · **Goals** (Fronts, Labs, Warehouses, Farms, Product, Crews, Scouts, Raids, People) · **Conquest** (46 cities by continent) · **Master Plans** (v43c: Los Angeles, the state, one plan per city we are in; 🎁 a reward per step) · **Intel** (Intel, Prisoners) · **Reports** |
 | Logistics | **Map** · **Fleet** (Fleet, Contractors) · **Routes** (Distribution, Transport Planner, Routes, Shipments, World Routes) · **Cash Runs** |
-| Family & Crew | **Luis & Family** (Dinner, Luis, Home, Family — the family tree on old paper) · **The Organisation** (Organigram — La Cattedrale's hierarchy tree, Lieutenants, Capos, Quests, Asks & Tasks) · **People** (Wall, Crew, Contacts, Inside) · **Recruiting** (Recruit Well, Recruit, Professionals, Lawyers) · **Crews** (Street Crews, Crews) |
+| Family & Crew | **Luis & Family** (Dinner, Luis, Home — the homes, Family — the family tree on old paper) · **The Organisation** (Organigram — La Cattedrale's hierarchy tree, Lieutenants, Capos, Quests, Asks & Tasks) · **People** (Wall, Crew, Contacts, Inside) · **Recruiting** (Recruit Well, Recruit, Lawyers, Professionals — every hire side by side; Specialists come with v46) · **Crews** (Street Crews, Crews) |
 | Underworld | **Power** (Rankings; Affiliates — flipped gang sets that deal for us, in sets of four with a monthly retainer, sent to wars and hits; under "Other cities" a supply box per city with trucks from LA and AUTO; Street Crews — every rival crew per district, flip one into an open seat; Street War, Connections Board) · **Who's Who** (Cards, Gangs, Syndicates, Biker Clubs) · **Connections** (The Table, Connections, Diplomacy) · **The Plug** |
-| Reputation | **Overview** · **Standing & Activities** (Standing by place, Activities) |
-| Finances | **Overview** (The Books, Monthly Overview, Dirty Cash) · **Laundering** · **Loans & Investments** (Loans, Real Estate & Investments, Stock Market) · **Bribes & Law** (+ Arrangements, Bribe Ledger) · **Cases** (Cases, Evidence Board, Rats, Raids & Taps) |
+| Reputation | **Overview** · **Standing & Activities** (Standing by place, Activities) · **Vacations** (Trips, Voyages, Our Estates) |
+| Finances | **Overview** (The Books, Monthly Overview, Dirty Cash) · **Laundering** · **Loans & Investments** (Loans, Stock Market) · **Bribes & Law** (+ Arrangements, Bribe Ledger) · **Cases** (Cases, Evidence Board, Rats, Raids & Taps) |
 | Projects | **Map** · **Places** · **My Stakes** (My stakes, Contacts, Log) |
-| Dossier | **Master Plans** · **Story** (Chapters, Story Paths, Journal, Blood Rules, Epilogue) · **The Ledger** · **Press** (Press Room, Front Pages) · **Hall of Fame** |
+| Dossier | **Story** (Chapters, Story Paths, Journal, Blood Rules, Epilogue) · **The Ledger** · **Press** (Press Room, Front Pages) · **Hall of Fame** |
 | Codex | **Products** (Products, Queen's Night, Markets) · **World** (Buildings, Vehicles, Factions, People) · **How to Play** (Search, How to Play, Guide) |
 
 New sections in v26: **Board** (everything you own as boxes by place), **Conquest** (20 cities, 5 steps each), **Wall** (drag a face onto an empty seat; 150 faces at a time since v31), **Cards** (rival cards that flip), **Dinner** (the month on four plates at Nonna's), **World Routes** (20 corridors, four ways to secure each). The ticker in the tab bar scrolls deals due, drops, dry crews and the recruit supply.
@@ -72,7 +72,7 @@ Logistics is how product, cash and people move. The Distribution view draws the 
 |---|---|
 | Map | The world map of everything that moves: buildings abroad, routes home, stock per continent, ships in transit, biker routes, with a logistics panel. |
 | Distribution | Plantation → lab → stock abroad → in transit → warehouse → trap house → corner, filterable per product. |
-| Fleet | Buy vehicles, seat crews (or hire), park them in garages; the mini diagram shows where each vehicle is used. |
+| Fleet | Vehicles in seven provider groups (crew, trap-house, warehouse, lab providers, raw cargo, shipping home, idle) with the place filter; click one for its window (parking space, receiver, travel, trips and kg a month, crew, sell); ＋ buys for a job; the market in seven type tabs, bikes to planes (v43). |
 | Cash Runs | Cash waiting at trap houses, runs to fronts, risk per run, escort. (v37) Each house has ＋ ADD DRIVER: pick or buy a car, the driver is recruited by himself and empties the house by his rule (every 1 / 3 / 7 days, the 1st, $100k / $500k / $1M); the button then shows the driver. Houses without one: a borrowed car at most once a week at 1.5 × the risk. Same place filters as The Flow. |
 | Transport Planner | Load × vehicle × from/to → trips, time and money. |
 | Routes | Every link with distance and travel time. |
@@ -129,6 +129,9 @@ Reputation shows your two big names, each from −1,000 to +1,000, earned slowly
 |---|---|
 | Overview | ⚖️ Legal and ☠ Underworld bars with stages and the rows behind them; the five traits underneath. |
 | Standing by place | ⭐ standing per district, city, state and continent. |
+| Vacations › ✈️ Trips | The world's 50 favourite places (filters: continent, wealth, kind). Click one: pick a package (🪙 cheap → 🏛️ extreme), the days on the calendar, picks in seven groups (hotels, food & nights, parties, company for the evening, adventure, luxury, family); who comes fills by itself; 🧾 REVIEW shows the trip day by day with the bill, CONFIRM pays. Everyone on a trip is away — no missions — and a 🪑 stand-in holds their seat. |
+| Vacations › 🛳️ Voyages | 30 sea routes for families, couples or alone: the ship (cruise cabin, charter, superyacht, our own boat), its entertainment on board and picks at every port; the summary shows the route at sea. |
+| Vacations › 🏡 Our Estates | Homes abroad: ➕ buys a villa, beach house, penthouse, ranch or chalet in any of the 50 places; a stay costs no hotel and the picks follow what the house has; upkeep on the 1st, SELL at 70%. |
 
 ## 💰 Finances
 Finances is the money and the law. The Monthly Overview gives income and costs and a "where did my money go" bar chart, and Dirty Cash and Laundering turn street money into clean money through your fronts (fee 10%, less with a front manager). Real Estate & Investments holds Project Serrano Vista, and the Stock Market lets you trade shares, short and one day take Virelli Cultural Holdings public. Bribes & Law is the payroll of about 1,100 people in four columns, plus the city's crackdown meter. Cases is the law's side: a file per crime that climbs from patrol to RICO, with its witnesses, rats and media, and what you can do about each of them, from bribes to a fall guy.
@@ -168,7 +171,7 @@ The Dossier is the story of your reign. Story Paths shows which roads your A/B/C
 
 | Sub-tab | What it is for |
 |---|---|
-| Master Plans | The Los Angeles plan (14 steps) and La Cattedrale Ascends (10 steps), each line ticking itself off. |
+| Master Plans | (v43c: Missions › Master Plans) The Los Angeles plan (14 steps), La Cattedrale Ascends (10 steps) and one 8-step plan for every city where we own a building (focus from the city: farms, farms + labs, farms + warehouses, labs, street dealing); every finished step pays a reward (🎁). |
 | Story Paths | The paths your choices opened. |
 | Journal | Every choice, newest first, colour-coded. |
 | The Ledger | Debts and monthly obligations both ways. |
