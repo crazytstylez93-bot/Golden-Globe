@@ -59,7 +59,7 @@ await p.screenshot({path:'shots/v35_feast.png'});
 await p.evaluate(()=>$("#alClose").click());
 /* 9. the pages */
 t=await sec("Holdings");ok(/Every branch/.test(t)&&/Leaders/.test(t),"Holdings page renders");
-r=await p.evaluate(()=>({cards:$$("#v-ops .hc35").length,parch:$$("#v-ops .hc35 .parch35").length,lead:$$("#v-ops [data-ld35]").length}));ok(r.cards===5&&r.parch===5&&r.lead>=1,"5 holding cards with 📜, the leaders table");
+r=await p.evaluate(()=>({cards:$$("#v-ops .pl45").length,parch:$$("#v-ops [data-tr45]").length,lead:$$("#v-ops [data-ld35]").length}));ok(r.cards===5&&r.parch>=1&&r.lead>=1,"5 holdings (v45 pillars) with the 📜 trust, the leaders table");
 await p.screenshot({path:'shots/v35_holdings.png'});
 t=await sec("Companies");ok(/Head of Board/.test(t)&&!/\bCEO\b/.test(t),"Companies: the old page, CEO renamed Head of Board");
 /* 10. a dead Head leaves the seat to the board */

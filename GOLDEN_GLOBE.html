@@ -17790,8 +17790,12 @@ function trChips44(n,big){const t=tr44(n);return Object.entries(t).map(([k,l])=>
 	return `<span class="tr44 ${T[3]?"bad":""} ${big?"big":""}" data-tip="${esc(T[2]+" "+ROM44[l]+(T[4]>l?" (up to "+ROM44[T[4]]+")":"")+" — "+T[6]+(fx?" Skills: "+fx+".":""))}">${T[1]} ${esc(T[2])} ${ROM44[l]}</span>`;}).join("");}
 /* the traits feed the skills */
 const SKT44=new Map();
-const _sk44=sk32; sk32=function(n){const o=_sk44(n);try{if(!G||!G.v44)return o;const t=tr44(n),ks=Object.keys(t);if(!ks.length)return o;const sig=ks.map(k=>k+t[k]).join(",");const c=SKT44.get(o);if(c&&c.s===sig)return c.r;
-	const r=Object.assign({},o);ks.forEach(k=>{const T=TRM44.get(k);if(!T)return;Object.entries(T[5]).forEach(([s,v])=>{if(r[s]!=null)r[s]=Math.max(1,Math.min(10,r[s]+v*t[k]));});});SKT44.set(o,{s:sig,r});return r;}catch(e){return o;}};
+/* traits are innate: they go into the base (skBase40), and the level bonus (v40) then lifts the three best */
+function trAdd44(o,n){try{if(!G||!G.v44)return o;const t=tr44(n),ks=Object.keys(t);if(!ks.length)return o;const sig=ks.map(k=>k+t[k]).join(",");const c=SKT44.get(o);if(c&&c.s===sig)return c.r;
+	const r=Object.assign({},o);ks.forEach(k=>{const T=TRM44.get(k);if(!T)return;Object.entries(T[5]).forEach(([s,v])=>{if(r[s]!=null)r[s]=Math.max(1,Math.min(10,r[s]+v*t[k]));});});SKT44.set(o,{s:sig,r});return r;}catch(e){return o;}}
+const _skb44=skBase40; skBase40=function(n){return trAdd44(_skb44(n),n);};
+sk32=function(n){const o=skBase40(n);if(!G||!G.v40)return o;const L=lv40(n);if(L<=2)return o;const c=SKB40.get(o);if(c&&c.L===L)return c.r;
+	const r=Object.assign({},o);SK32.map(x=>x[0]).sort((a,b)=>o[b]-o[a]).slice(0,3).forEach(k=>r[k]=Math.min(10,r[k]+Math.min(3,L-2)));SKB40.set(o,{L,r});return r;};
 
 /* ---------- who is single, who is related, how related ---------- */
 function spouse44(n){const p=fp44(n);if(p&&p.sp&&alive44(p.sp))return p.sp;const s=G.v44.sp[n];if(s&&alive44(s))return s;if(!p&&G.crew.includes(n)===false){}return "";}

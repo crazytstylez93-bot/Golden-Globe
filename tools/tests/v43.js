@@ -55,9 +55,9 @@ r=await p.evaluate(B=>{const S=SPECS.find(x=>x.k==="wh"&&!need35(x))||SPECS.find
 	const n=G.v43.pend.length,o0=G.own.length;m.querySelector("#bxG").click();return {box:1,bought:G.own.length===o0+1,pend:G.v43.pend.length-n};},B);
 console.log(JSON.stringify(r));ok(r.skip||(r.box&&r.bought&&r.pend===1),"the buy window offers parking; a garage ordered with the warehouse");await close();
 /* 9. Nonna's Cuts on the map and its file */
-r=await p.evaluate(()=>{ncFile43();const m=$("#modal"),t=m.textContent;const o={file:/Nonna's Cuts/.test(t)&&/Vincent/.test(t)&&/Frankie/.test(t),buy:!!m.querySelector("#bo43.r")};$("#modal").classList.remove("on");
+r=await p.evaluate(()=>{ncFile43();const m=$("#modal"),t=m.textContent;const o={file:/Nonna's Cuts/.test(t)&&/Vincent/.test(t)&&/Frankie/.test(t),buy:!!m.querySelector("#bo43")&&/BUY THE OWNERS OUT|OURS/.test(m.querySelector("#bo43").textContent)};$("#modal").classList.remove("on");
 	G.ui.level="city";try{drawLevel();}catch(e){}drawSpots();o.seal=document.querySelectorAll(".s43").length;o.card=!!info28("n:nc43");return o;});
-console.log(JSON.stringify(r));ok(r.file&&r.buy,"Nonna's Cuts file: Vincent runs it, Frankie works there, BUY OUT red until v45");ok(r.seal>=1&&r.card,"🥩 on the LA map with a hover card");
+console.log(JSON.stringify(r));ok(r.file&&r.buy,"Nonna's Cuts file: Vincent runs it, Frankie works there, BUY THE OWNERS OUT (v45 makes it work)");ok(r.seal>=1&&r.card,"🥩 on the LA map with a hover card");
 await p.evaluate(()=>{showOnMap&&showOnMap("sla");});await p.waitForTimeout(700);await p.screenshot({path:'shots/v43_map.png'});
 /* 10. the calendar: Plan → GO opens it; a two-day night; start card; finish popup pauses */
 r=await p.evaluate(()=>{const row=ACT33.find(x=>x[2]===5&&x[3]==="solo")||ACT33.find(x=>x[2]===5);const a=a33(row[0]);plan33(row[0]);const m=$("#modal");m.querySelector("#go33").click();const cal=!!m.querySelector(".cal43");
