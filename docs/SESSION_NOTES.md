@@ -724,3 +724,18 @@ The owner's handwritten page (Session 19) is recorded as **v47** in HANDOVER: ou
 - **Home** no longer lists the family (the tree has it); the whole section goes with v48. **Recruiting**: Recruit Well · Recruit · Lawyers · Professionals (Specialists come with v46). **Chapters**: a click opens a popup with every step, how it opens and a bar each.
 - Golden Rules: auto-fill every low seat; a master plan for every city; all recruiting in one place; commit and push to the work branch when a version is finished (merge only with the owner's OK).
 - Tests: `tools/tests/v43c.js` (35 checks). The battery passes.
+
+## Session 19, later (3 Dec 2026): v44 — Family & hearts
+
+Built from the owner's list (new 1, 2) with the Session 19 answers (no wedding-day idea, no heart threads; Nonna the matchmaker with the eldest aunt after her; the bone dice; the affair event A–D).
+
+- **Traits:** 40 (`TR44`, 25 good, 15 bad), levels up to I, II or III; each adds to skills (`sk32` wrapper) and to who likes whom (matching traits, clashes `CL44`, likes `LK44`, a few everyone likes or dislikes). Stored for the family and every birth; seeded for everyone else.
+- **Households:** Nonna's house plus one per couple; tabs over the tree (a household shows its own small tree); ＋ moves single grown-ups in together, ✕ sends them back where they came from. A wedding makes a new household.
+- **Partner box:** ＋ PARTNER next to every single grown-up 18–65 (not Luis): candidates from the crew, family friends and this month's parish suitors, with fit %, traits and the why; LET THEM COURT, or pick a day on the calendar and BOOK THE WEDDING ($25,000). On the day they marry; the outsider joins the family (💍). Profiles of single outsiders get 💍 MARRY INTO OUR FAMILY.
+- **Hearts by themselves (the 1st):** 40 random meetings in the circle (family adults + crew), a singles mixer, family singles meeting outsiders, couples warming or cooling, break-ups (jealous people take it badly), proposals after six months → their own wedding.
+- **Bone dice:** every birth rolls one die per parent; a popup shows the dice (CSS pips), each trait, its level, where it came from and the chance.
+- **Affairs:** implied, adults only; a grey-bordered child after 270 days in 30% of them; the family finds out → "Whispers at the Table" (A cover up, B pay off, C confess, D send the other away).
+- **Nonna's card** on the Family and Hearts pages each month (ACCEPT → they court; NOT NOW); when Nonna dies the eldest living aunt takes it.
+- **Profile:** traits, who they like (top five green and red, hover for the breakdown, how related), a small family tree (or the derived family of an outsider).
+- **Page:** Family & Crew › Luis & Family › Hearts (cards, filters, weddings, couples, likes / dislikes, the dice, the trait table) with a tutorial.
+- Test `tools/tests/v44.js` (34 checks); battery green.
