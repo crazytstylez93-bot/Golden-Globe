@@ -657,3 +657,15 @@ Details: docs/SESSION_NOTES.md › Session 8.
 - **Rats:** how close (one of ours 🔴 / a partner's man 🟠 / a contact of a contact 🟡) and who told them; grill the one of ours at the end (plugs the leak, the rat's weight halves). Trade partners' men can start talking (4% a month each).
 - **Merge %:** 5 + 20 per shared suspect + 10 same district + 10 same kind − 4 per person inside (bribed, turned, scared; a lead on the payroll counts 2), at most 80; rolled monthly at half. People inside tell you what links them.
 - **The board, the map, the Books:** the evidence board (corkboard, red string for the links you know), 📁 seals on the LA map per district with open files, legal costs as ⚖️ Law & lawyers in The Books.
+
+## 30. v49 — the person page  [DECIDED 2026-12-03, built in v49]
+
+- One page per person on parchment (owner's sketch): picture (add, download, background; a click = every social action), name (social actions), title (the seat's page), ◀ ▶, spouse, skills with the traits column, Family / Relations, and seven buttons whose panels lay over the page (✕ / Esc close only the panel). The v40 card stays one click away.
+- **Traits:** round SVG icons (red bad, green good, green with gold maxed), a three-sentence hover text each; good traits make one boost a skill point easier, bad traits rule one boost out (`TB49`); the opinions are v44's. [DECIDED]
+
+## 31. v50 — made men, promotions, ambition  [DECIDED 2026-12-03, built in v50; numbers PROPOSED]
+
+- **Ladders:** Bone 17 Runner → Soldier → Hustler → Lieutenant → Set Commander → City Crown; La Cattedrale Associate → Made man → Capo → High Command; Holdings Staff → Manager → Head of Board → Co-founder. The rung comes from the seats; Soldier and Staff are stored. Needs: Soldier loyalty 50; Hustler ★2; Lieutenant ★3 + loyalty 55; Set Commander ★4 + 65; City Crown ★5 + 75; Made man the blood oath; Capo ★3; High Command ★4 + 70; Manager and up negotiation or charisma 4. [PROPOSED]
+- **Loyalty per organisation** = their loyalty + promotions (+8) − passed over (−4, the ambitious only) ± promises + 3 a rung (+8 for a made man in La Cattedrale). **Name per organisation** (0–100) from the Underworld name, crews, seats and made men. Bone 17's name ÷ 10 adds to talking people in; an average under 40 leaks (heat +2 on the 1st). [PROPOSED]
+- **Ambition** 0–5 from the seed and the traits (Natural leader, Greedy, Vain up; Lazy, Loyal down). Ambitious contacts (3+) come forward on the 1st (more as La Cattedrale's name grows, up to 3 open), with a gift, asking for a rung within 180 days: kept +10 loyalty; broken −20, Bone 17's name −3, he walks below 35. [PROPOSED]
+
