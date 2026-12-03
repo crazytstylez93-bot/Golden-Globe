@@ -24,6 +24,7 @@ Bone 17 and La Cattedrale are two separate organisations. The end goal is to com
    - *(2026-12-01, Session 6)* Every country drills down the same way: world → continent → country (provinces / states) → province or state (places, hub cities) → city. A locked country shows one lock in its middle; circles only where you have presence, an open hub or an active deal. A locked hub opens by sending a high-ranking man to meet the clans (first contact).
 3. **Time**
    - Play and ×1/×2/×4/×8 sit to the left of the date and time, top right. Normal speed (×1) is 4 seconds a day.
+   - *(2026-12-03, Session 19, owner — from v47)* The date, ◄◄ ×1 ×2 ×4 ×8, options and full screen move to the bottom right of the new main screen (rule 12).
    - **Story pop-ups pause** the game. Reports (raids, earnings) go to the Log and the alert tiles, and do not pause.
 4. **Missions are sent, not played.** Pick a team and a leader, watch the risk meter, and the team travels on the map. The mission resolves on its own and a report arrives. Missions breed new missions and story.
 5. **Power is linked.** Gangs answer to patrons (La Eme, CJNG, Triads, Bratva…). Hitting a gang lowers its ⚡ and its patron's.
@@ -38,6 +39,10 @@ Bone 17 and La Cattedrale are two separate organisations. The end goal is to com
    - World and USA maps are our own SVG.
    - Never trace the reference picture. Never use the real city seal.
 8. **Only Bone 17 and La Cattedrale are drawn on the map** (dots, lines, buildings). Rivals are reached through the district panel: control % → gang → hierarchy and locations (`????` until scouted) → actions.
+9. **Everything fits the screen — nothing overlaps.** *(2026-12-03, Session 19, owner: "very important golden rule")* The main screen layout always stays; every page, panel and popup fits inside the monitor (2560×1440) with nothing hidden behind something else and nothing scrolling sideways.
+10. **Popups layer, never replace.** *(2026-12-03, Session 19, owner's sketch `docs/reference/popup_rules_sketch_2026-12-03.jpg`)* A popup never removes the page or popup behind it: it lays over it, and its ✕ closes only that one. A hover card that stays open for 3 seconds sticks, so the mouse can move into it; ✕ closes it.
+11. **Colours: beige, bordeaux, olive.** *(2026-12-03, Session 19, owner)* The whole interface uses beige / parchment, bordeaux and olive (with gold for frames and ink-dark text); no bright colours anywhere. The house style is **Old-World Heraldic** (the Godfather poster: cream parchment, ribbons, gold frames, engraved serif), each tab with its own touch — Finances gold and banknote-engraved, Operations business-like, Logistics manifests and route maps, and so on. Traits are small round SVG icons: red = bad, green = good, green with gold = maxed (level III).
+12. **The main screen (Crusader Kings layout, mob style).** *(2026-12-03, Session 19, owner's sketch `docs/reference/main_screen_sketch_2026-12-03.jpg`)* Top left: the La Cattedrale crest with the smaller Bone 17 crest (both clickable); along the top the important alerts (they stay until handled) and a ＋ for all other alerts; a game-info bar (dirty, clean, legal name, underworld name, people). Right edge: a vertical bar with every tab as an icon — it always stays on the right and is see-through (translucent, the map shows through it), like the bottom-right bars; a tab opens its page inside this layout. The map opens inside the page; then the map panel (`docs/reference/map_panel_to_left_2026-12-03.png`) moves to the left as a clickable oval at the top that drops open. Bottom right: the date, ◄◄ ×1 ×2 ×4 ×8, options and full screen, see-through like the icon bar. The second map window stays as an option (two monitors).
 
 ## 3. How the owner likes the file
 
