@@ -55,6 +55,14 @@ A single-file HTML management game: from a small-time hustler in South Los Angel
 
 - **v36:** state in `G.v36` (`v36Fix`: luis, cur {k,d0,c0,x0,l0,w0,inc,tr}, led [monthly entries], off, ord, hist, seq, log, auto, draw, pend, f0; old saves open the month on their own balances). Accounts `ACC36` (catt = `G.dirty`, hold = `clean()`, luis), `xfer36` / `xferBox36`; books `entry36` / `now36` / `acc36` (income `IN36` → `INACC36`, costs `OUT14` → `OUTACC36`, new `OUT14.board` / `OUT14.renta`), `close36` on the 1st in the outermost dayTick wrapper before the month's bills, popup `ledger36` / `showLed36`, pies `pie36`; The Books `booksPage36` (fin, first Overview section); Deal Book `dealPage36` (under › The Plug): `gen36` / `fill36` / `offers36`, sheet `sheet36` (`stack32`), `haggle36` / `chance36`, `accept36`, `run36`, `monthly36`, `cancel36`; Distribution `distPage36` / `report36` and Drug Prices `pricePage36` (ops › Street).
 
+- **v37:** state in `G.v37` (`v37Fix`: lt, cmd, drv, seq, log, old). Hidden stock `hold37` / `stock37` (wraps `cap29`), bagging rooms `rooms37` / `baggers37` / `bagWk37` (replaces `wk31`), `hireBag37` / `fillBag37` / `freeBag37`, ranks `ltOf37` / `cmdOf37` / `setLt37` / `setCmd37` (effect via the `why24` wrapper), runners `runners37` / `addRunner37`, cars `carList37` / `car37` / `carPop37`, cash drivers `drv37` / `addDrv37` / `runs37` (wraps `cvSend`, `cvRisk`), place filter `fBar37` / `fPass37` (`G.ui.f37`), pages `flowPage37` (Operations › Street › The Flow, replaces Street Lines) and `cvPage37` (Logistics › Cash Runs); actions `do37` / `CMDS.act37`.
+
+- **v38:** state in `G.v38` (`v38Fix`: seq, spent, mrev, log); per building `o.up38` {lv, job} (`o.up19` = {t: grade} mirror). Upgrades `UPG38` (10 per type) / `BUP38` (6 per holding branch), effects `FX38` / `pfx38` / `fx38` / `glob38` / `CAP38`, `buy38` / `done38` / `daily38`, migration `mig38` / `MIG38`; `upgT` returns 0 (v38 carries every old effect); window `upg29` / `card38`, button `upBtn29`, page `upPage38` (Operations › Estate › Upgrades); actions `do38` / `CMDS.act38`.
+
+- **v39:** state in `G.v39` (`v39Fix`: fl, cd, ship, seq, log, paid); numbers `V39`. Power order (Rankings · Affiliates · Street Crews); Street Crews `streetCrews39` / `flipCrew39` / `scPage39` (`rivalCorners24` wrapper subtracts `G.v39.fl`; seats `seats39` / `houses39`); affiliate sets `sets39` / `fee39` / `busy39`, wars `warBox39` / `sendWar39` (`warTick16` wrapper), hits via the `renderPlanner` / `riskOf` / `startMission` / `resolveMission` wrappers (`PLAN.sets39`, `m.sets39`); Connections `cnPage39` (`rows39`, `supOf39`, `SUP39`); `boardSVG` redefined; Deal Book drop-off `where39` / `setDrop39` (`mark32` wrapper), `run36` wrapper, `daily39`; actions `do39` / `CMDS.act39`.
+
+- **v39b:** the building file (no new state; week cache `INV39B`, seen weeks `SEEN39B`). `BF39B` per type (colour, accent, icon, movement, description), `bf39b(id)` (through `stack32`), `rowsFor39b` (rows of boxes per type), `inv39b` (weekly inventory), `stat39b` (the five stat popups `#bpo39b`), `month39b` / `value39b` / `level39b` / `crew39b` / `space39b`; the `openLocation` wrapper opens it for owned buildings, `OLD39B` = 1 for "📜 Full file" (the old file); actions `do39b` / `ACT39B` / `CMDS.act39b` (before ⬆ / ➕ the file pushes itself so Close redraws it). CSS `/* v39b: the building file */`.
+
 ## Invariants
 
 - At the start Luis owns only the two family pizzerias (Hard rule 1). Old saves must always load and upgrade by themselves; never ask for a new game.
@@ -71,7 +79,7 @@ A single-file HTML management game: from a small-time hustler in South Los Angel
 - Test the map window: `openMapWindow()` → the new page (`ctx.waitForEvent('page')`).
 - Old saves: delete the newest version's fields from a saved `G`, put it in localStorage, reload.
 - `G` is a script-level `let`, not `window.G`: wait with `typeof G!=='undefined'`.
-- The test battery is in `tools/tests/` (run from that folder after `mkdir -p shots`): `tabs2`, `clickall`, `link30`, `old`, `mw28`, `audit30` (heavy game), `sim30` (20 years), `v31`, `prof31` (profile a big save), `v32`, `v33`, `v34`, `v35`, `v36`. Next version: **v37**, a new block after v36 in the HTML.
+- The test battery is in `tools/tests/` (run from that folder after `mkdir -p shots`): `tabs2`, `clickall`, `link30`, `old`, `mw28`, `audit30` (heavy game), `sim30` (20 years), `v31`, `prof31` (profile a big save), `v32`, `v33`, `v34`, `v35`, `v36`, `v37`, `v38`, `v39`, `v39b`. Next version: **v40**, a new block after v39 in the HTML.
 
 ## Standing rules (details in docs/SESSION_NOTES.md and GOLDEN_RULES.md)
 

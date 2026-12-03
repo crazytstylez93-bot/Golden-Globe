@@ -135,6 +135,27 @@ locked: true/false, unlockRule
 - Screens: the open page redraws only while the owner is idle and keeps folds and scroll; long tables sort, filter and chip on every row before showing 150; the Wall shows 150 faces and the Organigram 60 oath cards (by loyalty) with "Show more / Show all".
 - The save is gzip-packed (~6.5×) with the plain save kept as the closing save; the quiet in-day autosave runs at most every 30 s.
 
+### 4.9 Trap houses and The Flow (v37)  [DECIDED 2026-12-03, Session 18; numbers PROPOSED]
+- **A building is a building:** a trap house hides a fixed stock by its type — apartment 30 kg, row house 50 kg, duplex 80 kg; safe houses 60% of that; +25% per Volume tier. The stash is shared over the houses by what their corners sell, up to what each hides; every house lists its kilos per product.
+- **Bagging rooms:** one room (a duplex two; +1 per Volume tier, max 3 tiers), four hands a room. A bagger bags 1.5 kg a week × (0.7 + 0.15 × street skill, 0.85–1.6). Without baggers the hustlers bag 3 kg a week (safe house 1.5). What the baggers bag is what the corners can sell (supersedes the v31 weekly space by estate). HIRE = four cheap hands (undocumented workers first) for $500 each, $800 a month; FILL = your own free people; ✕ frees a room. Old saves: every trap house that already runs crews gets one bagging crew for free.
+- **Ranks:** one commander for the city (all crews, +3% cut) and one lieutenant per set (+5% cut). A set of 3+ crews sells 10% less without a lieutenant and 5% less without a commander; with both it sells 5% more.
+- **Runners:** one for every five crews of a district, bought in the row (a car + a driver from the pool).
+- **Cash runs:** a driver per house with his own car and rule (every 1 / 3 / 7 days, on the 1st, or at $100k / $500k / $1M); his driving skill turns the risk × 1.15 … × 0.6. Houses without a driver: a borrowed car at most once a week, × 1.5 risk.
+
+### 4.10 Upgrades (v38)  [DECIDED 2026-12-03, Session 18; numbers PROPOSED]
+- **Ten per type, six per branch:** trap house, safe house, front, lab, farm, warehouse and HQ each have ten upgrades; each of the 23 holding branches adds six of its own written from its description (the pizzeria's wood-fired ovens, the funeral home's heavy caskets, Fedele's hollow casks, Porco Vero's smell). Three levels each.
+- **Trap and safe houses (spacing):** Hidden walls +25% hidden stock a level; Back rooms +1 bagging room a level (needs Hidden walls); Scales & sealers +20% bagging a level; Cash hide 25% of the waiting cash survives a strike; Fortified −15% cash-run risk; Lookouts / Cameras drive off strikes; Quiet house −4 district heat; Volume / Night shift / Drop slot sell or take more.
+- **Others:** washing capacity and fee, revenue and upkeep, output, harvest, street price, storage, garage cars and trucks, seizure protection, mission risk, made-men loyalty, federal heat, Image and the legal / underworld name.
+- **Building:** cost = the building's price × the upgrade's weight (0.08–0.25) × 1 / 2 / 3.5; 7 / 14 / 30 days (small jobs 60%); two work crews per building. Grade ★ / ★★ / ★★★ at 1 / 8 / 20 levels (map stars, the achievement). Caps per effect (`CAP38`).
+- **Old saves:** the v19 tier (A or B, 0–3) becomes the level of the matching new upgrade; a trap or safe house's old B tier also becomes Hidden walls and Back rooms, so its v37 space is unchanged.
+
+### 4.11 The Underworld (v39)  [DECIDED 2026-12-03, Session 18; numbers PROPOSED]
+- **Order:** Underworld › Power opens on Rankings, then Affiliates, then Street Crews (Street War and the Board after).
+- **Street Crews:** one rival crew per rival corner in every LA district (a boss, four dealers, a lookout); level 1–3 by the gang's strength there. Flip it — BUY (money, chance by relation and Underworld name) or LEAN (street power at half theirs, or Fear 25) — and the boss leads a new corner crew of ours in an open seat of one of our trap or safe houses; the gang has one corner less (stored per district and gang, `G.v39.fl`). A no: 30 days.
+- **Affiliates:** a set's men count in sets of four (20 men = 5 sets); a retainer of $1,000 a set a month; the card shows its district. Free LA sets go to a war (for the side we back: score, losses, loyalty) or along on a hit (the mission planner: each set counts as one in the team and lowers the risk); a busy set carries half its load.
+- **Connections:** cartels, gangs and biker clubs in three tables of the same layout; "Buys from" is the patron, or for an independent the cartel that supplies it (proposed: Bloods, Latin Kings, Vineland Boys, Warlocks → Sinaloa; Crips, Gangster Disciples → CJNG; King Kobras → Triads), and Bone 17 once they buy from us. The Board is smaller and draws the same.
+- **Drop-off point:** a buy in the Deal Book can be delivered to the LA stash (at once) or to one of our buildings or a hub city's stock; the road takes 1 / 2 / 4 / 12 days (same city / state / US / abroad); 3% of long trips are stopped.
+
 ## 5. Los Angeles — the first city map
 
 24 districts, as on the owner's map. **Powers** are taken from the gang council files (crowns and set leads per territory). *Italics* marks districts the files barely cover; these will be filled by the turf-tier rules. **Patron** = who the main power answers to (section 9.3).
@@ -591,3 +612,8 @@ Details: docs/SESSION_NOTES.md › Session 8.
 - **Deal Book:** self-filling offers (max 30, high → low, 90 days), the dossier's deal sheet, haggling, standing monthly orders that renew themselves, misses and cancelling.
 - **Distribution and Drug Prices** in Operations › Street: USA → state → city → district with totals and TBA; tiers, price gaps between cities, the profit matrix, the Crew Progression Tracker and the summary snapshot.
 
+## 26. v39b — the building file  [DECIDED 2026-12-03, built in v39b]
+
+- **One popup per owned building** (the owner's sketch): header with the type's animated icon, name, grade stars and level; five stat buttons (Monthly, Value, Level, Crew, Space), each opening a small + / − popup; the ID card left (type, business, district / city, bought, power, head, an open case, description); rows of boxes right, each with ➕; the inventory at the bottom (product, stock, out, left), refreshed once a week.
+- **Per type:** trap house (red, flickering bulb): Upgrades · Crews · Bagging rooms · Street · Garage. Safe house (navy, a safe dial): Upgrades · Guests · Hidden (drawer compartments) · Street · Garage. Warehouse (olive with hazard stripes, a truck rolling in): Upgrades · Crew · Loading bays (pallet bar) · Links. Lab (green, bubbles): Upgrades · Chemists · Production (batch rings) · Garage. Farm (brown, swaying crops): Upgrades · Pickers · Fields (plots) · Garage. Fronts, HQs and the rest: Upgrades · Crew · Garage.
+- **Rules:** ⬆ and every ➕ open the existing windows; Close brings the file back. "📜 Full file" opens the old file. Movement uses only transform / opacity and stops under reduced motion.

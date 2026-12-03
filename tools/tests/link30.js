@@ -31,8 +31,8 @@ ok("Top bar shows last month",await p.evaluate(()=>/\/mo\)/.test($("#sDirty").te
 ok("Top earner crowned after the month",await p.evaluate(()=>topCrews28().size>0));
 // 5. CEO and Padrone show on the building file
 await p.evaluate(()=>{const s=G.hold22.owners[0];const f=G.own.find(o=>o.k==="front");if(f&&s)holdPut22(f.id,s.id);const id=padNew29("Sal Greco");const t=G.own.find(o=>o.k==="trap"&&o.id!=="own_h24");G.v29.pad[t.id]=id;openLocation(t.id);});
-ok("File shows the Padrone",/Padrone/.test(await p.evaluate(()=>$("#modal .lfs29").innerText)));
-await p.evaluate(()=>{$('#modal').classList.remove('on');const f=G.own.find(o=>o.k==="front");openLocation(f.id);});ok("File shows the CEO",/CEO/.test(await p.evaluate(()=>$("#modal .lfs29").innerText)));
+ok("File shows the Padrone",/Padrone/.test(await p.evaluate(()=>($("#modal .bfl39b")||$("#modal .lfs29")).innerText)));
+await p.evaluate(()=>{$('#modal').classList.remove('on');const f=G.own.find(o=>o.k==="front");openLocation(f.id);});ok("File shows the Head of Board",/CEO|Head of Board/.test(await p.evaluate(()=>($("#modal .bfl39b")||$("#modal .lfs29")).innerText)));
 // 6. an upgrade shows on the box and in the file
 await p.evaluate(()=>{$('#modal').classList.remove('on');const t=G.own.find(o=>o.k==="trap"&&o.id!=="own_h24");upgBuy(t.id,"B");for(let i=0;i<9;i++){G.t+=1;dayTick(Math.floor(G.t));}$("#modal").classList.remove("on");renderAll();});
 await go("ops","Estate");ok("Upgrade star on the Estate box",await p.evaluate(()=>[...$$("#v-ops .up29")].some(b=>/★/.test(b.textContent))));
