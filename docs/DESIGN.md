@@ -669,3 +669,15 @@ Details: docs/SESSION_NOTES.md › Session 8.
 - **Loyalty per organisation** = their loyalty + promotions (+8) − passed over (−4, the ambitious only) ± promises + 3 a rung (+8 for a made man in La Cattedrale). **Name per organisation** (0–100) from the Underworld name, crews, seats and made men. Bone 17's name ÷ 10 adds to talking people in; an average under 40 leaks (heat +2 on the 1st). [PROPOSED]
 - **Ambition** 0–5 from the seed and the traits (Natural leader, Greedy, Vain up; Lazy, Loyal down). Ambitious contacts (3+) come forward on the 1st (more as La Cattedrale's name grows, up to 3 open), with a gift, asking for a rung within 180 days: kept +10 loyalty; broken −20, Bone 17's name −3, he walks below 35. [PROPOSED]
 
+## 32. v51 — the bloodline and outcome popups  [DECIDED 2026-12-04, built in v51; numbers PROPOSED]
+
+- **Marriage:** the forbidden line is ancestors either way, a shared parent (half-siblings too) and Nonna's sister (`close51`); cousins, uncles / aunts and nieces / nephews may marry; adults only, implied. A wedding inside the line: Respect +1.
+- **Outcome popups:** blackmail, frame and an accepted bribe write six sentences — the opening (per way or per seat category), the reaction (ok / no; for a bribe low or high rank), the turn (per way), the result (half · quarter · mole · resign · prison · fail · bribe), the findings line (per kind: sex, money, vice, crime, work, family, quoting the finding) and the close. Without material the lines are random. Stamp, the findings used as chips, the effects; through `stack32`, Close goes back to the popup underneath.
+
+## 33. v52 — the estate market  [DECIDED 2026-12-04, built in v52; numbers PROPOSED]
+
+- **Market:** 36 listings from the owner's 43 rows, random places (LA 40%, the fifty v43b places), the tier from the place's wealth (±1), the price inside the total range, 1–3 months on the market; turnkey only. Filters Where / Wealth / Type, summary cards, four featured cards, a sortable table.
+- **Each listing (derived, never stored):** features (200), rooms with descriptions, areas inside / outside, beds / baths / units, staff and a head of staff, an 8-sentence description from the visitation templates (Low, Mid, High & Luxury, Ultra), textures, neighbours, terms.
+- **Owning:** BUY (clean first; cash = heat, money case from $250,000), Keep (wages + 0.12% a month) or Rent out (rent on the 1st), SELL 90% (upgrades add nothing), ✎ a picture per estate, PLAN A STAY for an estate abroad (v43b), 📍 on the map for LA.
+- **30 criminal upgrades:** price share 0.8–4% (minimum), days, minimum tier, some only on a beach house / ranch / villa; effects heat, risks, seizure, loyalty, trust, Fear / Respect once, a cell (The Circle); totals capped; let estates give nothing.
+- **Home:** only an LA estate, kept; the tier sets the old home level (perks, events, `homeLock`); BACK TO FLORENCE; old saves: the old home becomes an LA estate (Koreatown apartment, Culver City house, Beverly Hills villa, Palos Verdes villa).

@@ -68,8 +68,8 @@ r=await p.evaluate(()=>{const b0=G.bank;mpCheck22(true);return G.bank-b0;});ok(r
 await p.screenshot({path:'shots/v43c_plans.png'});
 /* 7. Home without the family list; 8. the chapter popup */
 await p.evaluate(()=>manage("crew","Home"));await p.waitForTimeout(300);
-r=await p.evaluate(()=>{const v=$("#v-crew");return {list:/>The family/.test(v.innerHTML)&&!!v.querySelector("table"),tree:/OPEN THE TREE/.test(v.innerHTML),homes:v.querySelectorAll(".home19 .card").length};});
-console.log(JSON.stringify(r));ok(!r.list&&r.tree&&r.homes===5,"Home: the homes and the tree card, no family list");
+r=await p.evaluate(()=>({tab:G.ui.tab,flo:/florence/i.test($("#v-ops").textContent),crew:(MERGE26.crew||[]).some(x=>x[1].includes("Home"))}));
+console.log(JSON.stringify(r));ok(r.tab==="ops"&&r.flo&&!r.crew,"Home moved (v52): Operations › Estate › Our Homes, no longer in Family & Crew");
 await p.evaluate(()=>manage("dossier","Chapters"));await p.waitForTimeout(300);
 r=await p.evaluate(()=>{const c=$("#v-dossier").querySelectorAll(".ch27");c[0].click();const m=$("#modal");const o={pop:!!m.querySelector(".ch43c"),boxes:m.querySelectorAll(".cs43c").length,bars:m.querySelectorAll(".cs43c .cqb26").length};
 	$("#alClose").click();c[1].click();o.b2=$("#modal").querySelectorAll(".cs43c").length;return o;});

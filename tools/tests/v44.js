@@ -28,7 +28,7 @@ r=await p.evaluate(()=>{const S=Object.values(G.fam22.p).filter(p=>p.dd==null&&a
 console.log(JSON.stringify(r));ok(r.inn&&r.tree,"＋ makes a household from single family members and shows its own tree");ok(r.back&&r.n,"✕ removes it and they go back where they came from");
 /* 2. the partner popup and a booked wedding */
 r=await p.evaluate(()=>{const el=[...$("#v-crew").querySelectorAll(".fc22 [data-pb44]")].find(x=>!G.fam22.p[x.dataset.pb44].inl);const a=el.dataset.pb44;el.click();const m=$("#modal");const L=m.querySelectorAll("[data-pk44]").length;
-	m.querySelector("[data-pk44]").click();const cal=m.querySelectorAll("[data-cd44]").length;const c=m.querySelector("[data-cd44]");c.click();const day=PT44.day;const b=PT44.pick;
+	([...m.querySelectorAll("[data-pk44]")].find(x=>!G.fam22.p[x.dataset.pk44])||m.querySelector("[data-pk44]")).click();const cal=m.querySelectorAll("[data-cd44]").length;const c=m.querySelector("[data-cd44]");c.click();const day=PT44.day;const b=PT44.pick;
 	const cash0=clean()+G.dirty;m.querySelector("#bk44").click();const w=G.v44.wed.find(x=>x.a===a||x.b===a);return {a,b,L,cal,day,w:!!w,paid:Math.round(cash0-(clean()+G.dirty)),open:m.classList.contains("on")};});
 console.log(JSON.stringify(r));ok(r.L>=3,"the partner popup lists who fits ("+r.L+")");ok(r.cal>=60,"a calendar of wedding days ("+r.cal+")");ok(r.w&&r.paid===25000,"BOOK THE WEDDING books the day and pays $25,000");
 await p.evaluate(()=>$("#modal").classList.remove("on"));

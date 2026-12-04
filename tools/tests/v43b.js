@@ -70,9 +70,10 @@ r=await p.evaluate(()=>{$("#cf43b").click();const t=G.v43b.trips[G.v43b.trips.le
 r=await p.evaluate(()=>{const t=G.v43b.trips[G.v43b.trips.length-1],d0=G.dirty;do43b("cancel",t.id);return {st:t.st,back:G.dirty-d0,half:Math.round(t.cost*.5)};});ok(r.st==="off"&&r.back===r.half,"cancel before it starts: "+r.back+" back");
 /* 9. a home abroad: buy, the features, a stay, upkeep */
 await p.evaluate(()=>manage("rep","Our Estates"));await p.waitForTimeout(300);
-r=await p.evaluate(()=>{$("#v-rep").querySelector("[data-bh43b]").click();const m=$("#modal");const s=m.querySelector("#pl43bs");s.value="maui";s.onchange({target:s});$("#modal").querySelector('[data-hk43b="beach"]').click();
-	const pent=$("#modal").querySelector('.tr43b.lk');const n0=G.v43b.homes.length;$("#bh43b").click();const h=G.v43b.homes[G.v43b.homes.length-1];return {bought:G.v43b.homes.length===n0+1,k:h&&h.k,f:h?[...feat43b(h)]:[],lk:!!pent,id:h&&h.id};});
-console.log(JSON.stringify(r));ok(r.bought&&r.k==="beach"&&r.f.includes("beach")&&r.f.includes("dock"),"a beach house on Maui: private beach and a dock");ok(r.lk,"kinds that do not fit the place are locked");const HID=r.id;
+r=await p.evaluate(()=>{$("#v-rep").querySelector("[data-bh43b]").click();const went=G.ui.tab==="ops"&&ui52().w==="abroad";$("#modal").classList.remove("on");
+	/* v52: the ＋ box opens the estate market abroad; the v43b purchase itself still works (the map window's command) */
+	const n0=G.v43b.homes.length;do43b("buyHome","maui","beach",3);const h=G.v43b.homes[G.v43b.homes.length-1];manage("rep","Our Estates");return {went,bought:G.v43b.homes.length===n0+1,k:h&&h.k,f:h?[...feat43b(h)]:[],id:h&&h.id};});
+console.log(JSON.stringify(r));ok(r.bought&&r.k==="beach"&&r.f.includes("beach")&&r.f.includes("dock"),"a beach house on Maui: private beach and a dock");ok(r.went,"＋ opens the estate market abroad (v52)");const HID=r.id;
 await p.evaluate(()=>renderPage("rep"));
 r=await p.evaluate(HID=>{const v=$("#v-rep");v.querySelector(`[data-es43b="${HID}"]`).click();const P=BLD43B,PP=hpicks43b(G.v43b.homes.find(h=>h.id===HID));const ad=PP.adv.map(x=>x.n);const stab=$("#modal").querySelectorAll("[data-g43b]").length;
 	const C=cost43b(P);return {k:P.k,hotel:C.lines.some(l=>/^🏨/.test(l[0])),boat:ad.some(n=>/speedboat|swim/i.test(n)),stables:ad.some(n=>/Horse/.test(n)),stab};},HID);

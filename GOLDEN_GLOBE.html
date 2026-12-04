@@ -5091,6 +5091,67 @@ drawSpots=function(){const keep=G.own;G.own=(keep||[]).filter(o=>GEO.dist[o.dist
 .ladder details{border:1px solid var(--line);margin:4px 0;padding:4px 8px}
 .ladder details.done{opacity:.6}.ladder details.now{border-color:var(--gold2)}
 .ladder summary{cursor:pointer}.ladder p{margin:3px 0 3px 18px}
+/* v51: outcome popups */
+.pop.o51{width:min(980px,70vw);max-height:calc(100vh - 80px);overflow:auto;color:#23180d;border:2px solid #b08d3c;border-radius:10px;
+	background:linear-gradient(180deg,#f3ead0,#e4d4ad);box-shadow:inset 0 0 0 5px rgba(243,234,208,.95),inset 0 0 0 6px rgba(176,141,60,.7),0 0 0 1px #000,0 18px 60px #000b}
+.o51 h3{color:#4a1014}.o51 .head p{color:#3a2a1a}
+.sl51{position:relative;padding:6px 4px}
+.st51{float:right;margin:0 0 10px 16px;padding:8px 14px;border:3px double currentColor;border-radius:6px;font:700 15px var(--serif,Georgia,serif);letter-spacing:.12em;transform:rotate(-4deg);background:rgba(251,244,226,.7)}
+.st51.ok{color:#4f5f1f}.st51.bad{color:#7a1a17}
+.tx51{font:italic 18px/1.65 var(--serif,Georgia,serif);color:#23180d;margin:4px 0 14px;text-align:justify}
+.tx51::first-letter{font:700 40px/1 var(--serif,Georgia,serif);color:#6e1a17;float:left;margin:4px 8px 0 0}
+.mu51{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;clear:both}.mu51 b{color:#4a1014;margin-right:6px}
+.mu51 .pill{white-space:normal;max-width:100%;color:#23180d;background:#fbf4e2;border-color:#b08d3c}
+.fx51{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.o51.bad{border-color:#7a1a17}
+/* v52: the estate market */
+.fl52{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}.fx52l{font:700 12px var(--type,monospace);letter-spacing:.1em;color:#6b4a26;min-width:70px}
+.fe52{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:12px 0}
+.lc52{display:flex;flex-direction:column;gap:3px;padding:10px;border:1px solid #b08d3c;border-radius:8px;background:linear-gradient(180deg,#fbf4e2,#ece0c0);box-shadow:inset 0 0 0 3px #fbf4e2;cursor:pointer;color:#23180d;transition:transform .15s}
+.lc52:hover{transform:translateY(-2px)}.lc52 b{font:700 17px var(--serif,Georgia,serif);color:#4a1014}.lc52 small{color:#3a2a1a}.lc52 em{font:700 20px var(--serif,Georgia,serif);color:#4f5f1f;font-style:normal}
+.lp52{position:relative}.lpp52{height:140px;border-radius:6px;border:2px solid #b08d3c;background:#3b2a1a;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.lpp52 img.pv{width:100%;height:100%;object-fit:cover}.lpp52 .ph12 i{font-size:56px;font-style:normal}
+.ls52{position:absolute;left:8px;bottom:6px;color:#e2c271;font-size:14px;letter-spacing:2px;text-shadow:0 1px 2px #000;background:#23180d;padding:1px 6px;border-radius:4px}
+.lc52.t5{border-color:#7a1a17;box-shadow:inset 0 0 0 3px #fbf4e2,inset 0 0 0 4px rgba(122,26,23,.5)}
+.hm52{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;margin:12px 0}
+.hmc52{position:relative;display:flex;flex-direction:column;gap:6px;padding:22px 14px 12px;border:1px solid #b08d3c;border-radius:8px;background:linear-gradient(180deg,#fbf4e2,#ece0c0);box-shadow:inset 0 0 0 3px #fbf4e2;color:#23180d}
+.hmc52 b{font:700 20px var(--serif,Georgia,serif);color:#4a1014}.hmc52 small{color:#3a2a1a}.hmc52.fx{flex-direction:row;flex-wrap:wrap;align-items:flex-start;align-content:flex-start}
+.bt52{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+/* the popup */
+.pop.es52{width:min(1500px,70vw);max-height:calc((100vh - 60px) / 1.2);display:flex;flex-direction:column;color:#23180d;border:2px solid #b08d3c;border-radius:10px;
+	background:radial-gradient(ellipse at 25% 0%,rgba(255,250,235,.6),rgba(255,250,235,0) 55%),linear-gradient(180deg,#f0e6ca,#e2d2ab);box-shadow:inset 0 0 0 5px rgba(240,230,202,.95),inset 0 0 0 6px rgba(176,141,60,.7),0 0 0 1px #000,0 18px 60px #000b}
+.es52 .bk32{margin:8px 18px 0}
+.hd52{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:12px;padding:14px 18px 0}
+.hd52>div{position:relative;display:flex;flex-direction:column;gap:2px;padding:17px 14px 8px;border:1px solid #b08d3c;border-radius:6px;background:linear-gradient(180deg,#fbf4e2,#efe2c2);box-shadow:inset 0 0 0 3px #fbf4e2,inset 0 0 0 4px rgba(176,141,60,.45)}
+.hd52 b{font:700 22px/1.2 var(--serif,Georgia,serif);color:#4a1014}.hd52 .tb52 b{color:#8a6a1c;letter-spacing:3px}.hd52 .pr52 b{color:#4f5f1f}.hd52 small{color:#3a2a1a}
+.pg52{display:grid;grid-template-columns:340px minmax(0,1fr);gap:14px;padding:12px 18px 8px;min-height:0;flex:1}
+.c1-52{display:flex;flex-direction:column;gap:8px;min-height:0}
+.pic52{height:300px;border:3px solid #b08d3c;border-radius:10px 10px 6px 6px;box-shadow:inset 0 0 0 4px #f0e6ca,inset 0 0 40px rgba(0,0,0,.35);background:#3b2a1a;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pic52 img.pv{width:100%;height:100%;object-fit:cover}.pi52{font-size:110px;font-style:normal}
+.es52 .ed52{align-self:flex-start;color:#4a1014!important;border-color:#b08d3c!important;background:#fbf4e2!important}
+.nm52{display:flex;flex-direction:column;border:1px solid #b08d3c;border-radius:6px;background:#fbf4e2}
+.nm52 div{display:flex;justify-content:space-between;gap:8px;padding:5px 10px;border-bottom:1px dotted rgba(176,141,60,.6);font-size:13px}.nm52 div:last-child{border-bottom:0}.nm52 span{color:#5e4c36}.nm52 b{color:#23180d;text-align:right}
+.c2-52{display:flex;flex-direction:column;min-height:0;min-width:0}
+.tbs52{display:flex;flex-wrap:wrap;gap:4px}.tbs52 button{font:700 13px var(--serif,Georgia,serif);padding:7px 12px;border:1px solid #b08d3c;border-bottom:0;border-radius:6px 6px 0 0;background:#e8d9b4;color:#4a1014;cursor:pointer}
+.tbs52 button.on{background:#fbf4e2;box-shadow:inset 0 3px 0 #6e1a17}
+.pn52{flex:1;min-height:0;overflow:auto;border:1px solid #b08d3c;border-radius:0 6px 6px 6px;background:rgba(251,244,226,.85);padding:12px 16px}
+.tx52{font:italic 17px/1.65 var(--serif,Georgia,serif);color:#23180d;margin:0 0 12px;text-align:justify}
+.tex52{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}.tex52 b{color:#4a1014;margin-right:4px}.tex52 .pill,.mu52 .pill{white-space:normal;color:#23180d;background:#fbf4e2;border-color:#b08d3c}
+.kv52{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}.kv52 div{display:flex;flex-direction:column;gap:3px;padding:8px 10px;border:1px solid rgba(176,141,60,.7);border-radius:6px;background:#fbf4e2}
+.kv52 b{color:#4a1014}.kv52 span{font-size:13px;color:#3a2a1a}
+.rm52{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}.rm52 div{display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 8px;padding:8px;border:1px solid rgba(176,141,60,.7);border-radius:6px;background:#fbf4e2}
+.rm52 i{grid-row:span 2;font-size:24px;font-style:normal;text-align:center}.rm52 b{color:#4a1014}.rm52 span{font-size:13px;color:#3a2a1a}
+.ft52{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}.ft52 div{display:grid;grid-template-columns:30px minmax(0,1fr);gap:2px 8px;padding:8px;border:1px solid rgba(176,141,60,.7);border-radius:6px;background:#fbf4e2;cursor:help}
+.ft52 i{grid-row:span 2;font-size:22px;font-style:normal;text-align:center}.ft52 b{color:#23180d}.ft52 span{font-size:12px;color:#3a2a1a}.ft52 .t4,.ft52 .t5{border-color:#b08d3c;box-shadow:inset 0 0 0 2px rgba(176,141,60,.35)}
+.hs52{position:relative;display:flex;flex-direction:column;gap:2px;padding:17px 12px 8px;margin-bottom:10px;border:1px solid #b08d3c;border-radius:6px;background:#fbf4e2;max-width:520px}.hs52 b{font:700 18px var(--serif,Georgia,serif)}
+.up52{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.up52>div{display:grid;grid-template-columns:34px minmax(0,1fr);gap:3px 8px;padding:9px;border:1px solid #7a1a17;border-radius:6px;background:#fbf4e2;color:#23180d}
+.up52 i{grid-row:span 4;font-size:24px;font-style:normal;text-align:center}.up52 b{color:#4a1014}.up52 span{font-size:12px;color:#3a2a1a}.up52 small{font-size:12px;color:#4f5f1f;font-weight:700}
+.up52 em{font-style:normal;font-size:12px}.up52 .buy{justify-self:start;font-size:12px}.up52 .done{border-color:#4f5f1f;background:rgba(107,122,42,.12)}.up52 .run{border-color:#b08d3c;background:#efe0b6}.up52 .no{opacity:.6;border-color:rgba(122,26,23,.4)}
+.es52 .foot .chip.on{background:#4f5f1f;color:#fbf4e2}
+.pop.alpop.es52{max-height:calc((100vh - 60px) / 1.2);overflow:hidden}.pg52{grid-template-rows:minmax(0,1fr);overflow:hidden}.c2-52{overflow:hidden}
+.up52 em{color:#3f4f17;font-weight:700}.up52 .no em{color:#7a1a17}
+@media (prefers-reduced-motion:reduce){.lc52{transition:none}}
 </style>
 <script>
 /* ================= GOLDEN GLOBE — v7: PAYROLL (BRIBES), FEDERAL HEAT, NAMED SPOTS, LORE, ACTIVITIES, SERRANO VISTA ================= */
@@ -20499,6 +20560,728 @@ if(typeof lay49==="function"){const _ly50=lay49;lay49=function(n){const r=_ly50.
 	const nb=pop.querySelector(".nb40");if(nb&&a>=3)nb.insertAdjacentHTML("beforeend",`<span class="ab50" data-tip="${esc(ambTxt50(a)+" — ambition "+a+" of 5: wants to climb; passing him over costs loyalty")}">${ambIc50(a)}</span>`);
 	const sb=(o)=>{const b=pop.querySelector(`.b2-49 [data-pan49="${o}"] small`),r2=rung50(n,o);if(b&&r2>=0)b.textContent=LAD50[o].r[r2][0]+" "+LAD50[o].r[r2][1]+(o!=="h"?" · loyalty "+loyO50(n,o):"");};sb("b");sb("c");sb("h");
 	const pm=pop.querySelector("[data-pr49] small");if(pm&&G.crew.includes(n)){const X=next50(n,"b"),Y=next50(n,"c"),ok=[X,Y].filter(x=>x&&x.ok).length;pm.textContent=ok?ok+" promotion"+(ok>1?"s":"")+" ready":"the next rungs and what they need";if(ok)pop.querySelector("[data-pr49]").insertAdjacentHTML("beforeend",`<em>${ok}</em>`);}}catch(e){console.warn("v50",e);}return r;};}
+</script>
+<script>
+/* ================= GOLDEN GLOBE — v51: MARRIAGES IN THE BLOODLINE, OUTCOME POPUPS =================
+   1. The owner's line on marriages inside the family (Session 18, decided in another chat): cousins and uncle / aunt with niece /
+      nephew may marry to keep the bloodline; never brother and sister (half too), parent and child, grandparent and grandchild.
+      Adults only, implied. `close51` is the forbidden line; `canWed44` follows it; `blood44` keeps meaning "related" for the dirt,
+      the affairs and the labels. The singles' mixer lets cousins meet; the partner box lists "🩸 the bloodline" candidates.
+   2. Outcome popups (the owner's handwritten page): once a blackmail or a frame is chosen, a popup tells the outcome in six
+      sentences — flavoured by the way chosen and the findings used (random lines when a frame has none) — and an official who
+      accepts an envelope gets one too. Sentences are drawn from hand-written pools (`OUT51`), seeded, never stored but the result.
+   State: G.v51 (v51Fix: out [last 40 outcomes], seq, log).
+   ================================================================================================= */
+const V51 = {keep:40, pure:1};
+function v51Fix(g){if(!g)return g;const V=g.v51=g.v51||{};V.out=V.out||[];V.seq=V.seq||0;V.log=V.log||[];return g;}
+const _ns51=newState; newState=function(){return v51Fix(_ns51.apply(this,arguments));};
+const _up51=upgrade; upgrade=function(g){const r=_up51.apply(this,arguments);v51Fix(r||g);return r;};
+try{if(typeof G!=="undefined"&&G)v51Fix(G);}catch(e){}
+function log51(s){try{const L=G.v51.log;L.unshift({t:Math.floor(G.t),s});if(L.length>60)L.length=60;log("law",s);}catch(e){}}
+
+/* ---------- 1. marriages inside the family ---------- */
+const SIB51 = [[NONNA22,LUCIA22]];   /* sisters whose parents are not in the tree */
+function close51(a,b){const P=G.fam22&&G.fam22.p;if(!P||!P[a]||!P[b]||a===b)return false;
+	const A=anc44(a,8),B=anc44(b,8);if(A.has(b)||B.has(a))return true;                        /* parent, grandparent and further up */
+	const pa=P[a].par||[],pb=P[b].par||[];if(pa.some(x=>pb.includes(x)))return true;            /* brother and sister, half too */
+	return SIB51.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a));}
+function line51(a,b){const P=G.fam22&&G.fam22.p;return !!(P&&P[a]&&P[b]&&!P[a].inl&&!P[b].inl&&blood44(a,b)&&!close51(a,b));}  /* cousins, uncle / niece … */
+canWed44=function(a,b){if(a===b||!single44(a)||!single44(b)||!romance44(a)||!romance44(b))return false;if(close51(a,b))return false;return Math.abs(age44(a)-age44(b))<=V44.ageGap+6;};
+/* the mixer: while the heart runs, only the forbidden line keeps two singles apart (affairs keep blood44 as before) */
+let H51=0;const _bl51=blood44;blood44=function(a,b){return H51?close51(a,b):_bl51(a,b);};
+const _hr51=hearts44;hearts44=function(){H51=1;try{return _hr51.apply(this,arguments);}finally{H51=0;}};
+/* the partner box: a family member also sees the cousins and the uncles / aunts / nieces / nephews who may marry */
+const _cd51=cands44;cands44=function(n){const out=_cd51.apply(this,arguments);try{const me=fp44(n);if(!me||me.inl)return out;const seen=new Set(out.map(x=>x.n));
+	Object.values(G.fam22.p).forEach(p=>{const x=p.n;if(seen.has(x)||p.dd!=null||!line51(n,x)||!canWed44(n,x)||(dating44(x)&&dating44(x)!==n))return;const r=rel44(n,x),gap=Math.abs(age44(n)-age44(x));
+		out.push({n:x,from:"🩸 the bloodline ("+(relLbl44(n,x)||"relative")+")",fit:Math.max(1,Math.min(99,Math.round(50+r.v*2-Math.max(0,gap-6)*3))),r});});
+	return out.sort((a,b)=>b.fit-a.fit).slice(0,16);}catch(e){return out;}};
+/* a wedding inside the bloodline: Respect +1, Nonna nods */
+const _mr51=marry44;marry44=function(a,b,how){const inLine=line51(a,b);const r=_mr51.apply(this,arguments);try{if(inLine){G.rep.respect=(G.rep.respect||0)+V51.pure;log44(`🩸 ${short22(a)} and ${short22(b)} keep the bloodline Virelli (Respect +${V51.pure}).`);}}catch(e){}return r;};
+
+/* ---------- 2. outcome popups ---------- */
+/* placeholders: {n} name · {s} surname · {t} title · {pl} place · {m} the strongest finding · {more} the rest · {who} who did it ·
+   {c} what it cost · {p} the monthly envelope · {nw} who takes the seat · {fx} what they do for us */
+const OUT51 = {
+ bm:{
+  open:{
+   quiet:["{who} found {n} alone in the parking structure under the {pl} offices and did not raise his voice once.",
+	"It was done over coffee at a diner on the edge of {pl}, two cups, one slip of paper slid across the counter.",
+	"{who} sat down next to {n} at a Little League game in {pl} and talked about the weather for ten minutes first.",
+	"The quiet word came on a Sunday, on the steps outside Mass in {pl}, with a handshake that lasted a moment too long.",
+	"{who} waited in the back booth of {n}'s favourite steakhouse and paid for their dinner before they sat down.",
+	"There was no meeting, only a plain envelope on the passenger seat of {n}'s car with a single photocopy inside."],
+   env:["{who} laid the whole file on {n}'s kitchen table in {pl}, page after page, while the coffee went cold.",
+	"The envelope was thick and it was not money: {who} put it in {n}'s hands at the door and waited for them to open it.",
+	"Late at night in {pl}, {who} spread everything we had across the desk of the {t} and switched on the lamp.",
+	"The file arrived by courier at the {t}'s office, marked personal, with a phone number written on the back.",
+	"{who} opened the folder one sheet at a time in a booth at a quiet bar in {pl}, watching {n}'s face with every page.",
+	"Everything we held on {n} came out of a leather briefcase on the back seat of a parked car with the engine running."],
+   resign:["{who} met {n} in an empty church in {pl} and said the word 'resign' before saying anything else.",
+	"The {t} got a call at home, a calm voice, and an invitation to a car waiting outside.",
+	"{who} found {n} at the club in {pl} and steered them to the terrace, away from the others, for a private word about their future.",
+	"It began with a letter of resignation already typed, unsigned, left on the {t}'s desk with a single paper clip.",
+	"{who} asked {n} for a walk along the water in {pl} and spoke about how good retirement would be for their health.",
+	"A photograph of the {t}'s own front door came first; the conversation about stepping down came after."],
+   mole:["{who} offered {n} a new arrangement in the back room of a restaurant in {pl}: no money, only conversation, every month.",
+	"The proposal was simple and it was made in a moving car circling {pl}: from now on the {t} would tell us what crossed the desk.",
+	"{who} gave {n} a phone with one number in it and explained, slowly, what the number was for.",
+	"In a hotel room in {pl} booked under a false name, {who} told the {t} they now worked for two employers.",
+	"{who} met {n} at a funeral in {pl} — nobody's funeral that mattered — and made them an offer that did not need an answer.",
+	"There was no envelope on the table this time, only the file, and {who} said they would be reading it together every month."]},
+  react:{
+   ok:["{n} read it twice, folded it carefully and asked only what we wanted.",
+	"The colour left their face, then came back, and they did not argue.",
+	"They laughed once, the way people laugh at a funeral, and then they nodded.",
+	"For a long time {n} said nothing at all, and that silence was the answer.",
+	"They asked for a glass of water and a minute; they got both, and then they agreed.",
+	"{n} tried a threat of their own, heard how weak it sounded, and stopped.",
+	"They did not ask how we knew, which told us they had been waiting for this day.",
+	"Their hands shook on the paper, but their voice, when it came, said yes."],
+   no:["{n} read it once, smiled and slid it back across the table.",
+	"They had a lawyer's card ready, as if they had expected this visit for months.",
+	"The {t} stood up, opened the door and told {who} to get out before they called it in.",
+	"They said, very calmly, that the people who mattered already knew — and that it was true.",
+	"{n} took out their phone and started recording before {who} had finished the first sentence.",
+	"They looked at the file, then at {who}, and asked whether that was the best we had.",
+	"Somebody had warned them; the answer was rehearsed and it was no.",
+	"The {t} pressed a button under the desk, and two officers were in the doorway within a minute."]},
+  turn:{
+   quiet:{ok:["No threat was ever spoken; it did not need to be.","{who} left the smallest thing we had on the table and took nothing back with him."],
+	no:["The smallest finding was too small, and {n} knew exactly how small it was.","A quiet word needs a little fear, and {n} had none left to give."]},
+   env:{ok:["By the time the last page was turned, the price of their loyalty had fallen to almost nothing.","Every page was a door closing behind them, and they could count the doors."],
+	no:["Page by page they found the gaps in the file, and they found them faster than {who} could cover them.","The whole file was on the table, and that was the mistake: now they knew all of it."]},
+   resign:{ok:["The press release was written that same night, with 'family reasons' in the second paragraph.","Within a week the nameplate on the door of the {t} was unscrewed."],
+	no:["They would not resign for a story they could tell better themselves.","They chose a press conference over a quiet exit, and the cameras were already outside."]},
+   mole:{ok:["The first call came three days later, a file number and a name, and it was good.","From that night on, whatever landed on their desk landed on ours an hour later."],
+	no:["An inside man needs a reason to stay inside, and {n} found a reason to walk out instead.","They went straight to Internal Affairs with the phone still in their pocket."]}},
+  res:{
+   half:["From now on {n} takes a half-price envelope of {p} a month and does not ask why.","The {t} is on the payroll at {p} a month — half of what an honest man would have cost."],
+   quarter:["The {t} works for a quarter of the price now: {p} a month, and grateful for it.","{p} a month buys {n} from today — the file did the rest of the haggling."],
+   mole:["{n} works for nothing; the cases in their area lose ground every month.","No envelope, no payroll line: just the file, and every case in {pl} a little weaker each month."],
+   resign:["{n} is gone; {nw} sits in the chair of the {t} now.","The seat is empty for a day, then {nw} takes it — and {nw} owes us nothing yet."],
+   fail:["The material is burned, the {t} will not take an envelope from us, and federal heat rises.","What we had is worthless now, and the federal file on us is a little thicker."]},
+  close:{
+   ok:["In this family we never threaten; we remind.","Everybody has a price, and the cheapest one is fear.","Paper weighs more than gold, if you know where to put it.",
+	"Nonna would say the Lord forgives; the file does not.","Another friend in {pl} — the kind who never sends a Christmas card.","{who} drove home with the radio off, which is how you know it went well."],
+   no:["Some doors stay shut; we will find a window.","A man who calls your bluff has shown you his hand — remember it.","Today they won; they will have to win every day after.",
+	"Bad news should be heard early — and from our own people, not the papers.","Next time we bring more than paper.","{who} came home quiet, and Luis did not ask him to talk."]}},
+ fr:{
+  open:{
+   plant:["A kilo wrapped in plastic went under the spare tyre of {n}'s car on a Tuesday night in {pl}.","{who} borrowed {n}'s car keys from a valet for twenty minutes and twenty dollars.","The anonymous call reached the narcotics desk at 6 a.m.: the {t}'s car, the trunk, the spare."],
+   paper:["{who} spent nine nights building a second life for {n} out of bank stamps and borrowed signatures.","A ledger page in the {t}'s own handwriting — or close enough — turned up in a filing cabinet in {pl}.","{who} opened an account in {n}'s name in a bank that asks no questions, and filled it slowly."],
+   scandal:["The photographs were taken at a charity gala in {pl} and cropped by {who} until they told a different story.","A photographer waited across the street from the {t}'s hotel for three nights.","{who} sent the pictures to two newsrooms at once, so neither could sit on them."],
+   sting:["Our own officers in {pl} were told a bribe would change hands in a car park at noon.","{who} sent the envelope; our cops on the payroll were already waiting with the cameras.","The sting was by the book, every form signed, every badge in its place — only the envelope was ours."],
+   escort:["A suite at the Biltmore, a companion with excellent manners and a photographer in the hallway.","{who} arranged a dinner, a late drink and a door that closed too slowly in front of a long lens.","The hotel bill was in the {t}'s name, and so was the reservation for two."],
+   affair:["{who} found the letters — or wrote them — and the second phone did the rest.","An envelope reached {n}'s spouse with a hotel receipt and a photograph from {pl}.","The affair was half real and half careful work, and nobody could tell which half was which."],
+   bribe:["Cash landed in {n}'s account the week before an audit, with a note in what looked like their handwriting.","{who} moved the money in three small steps, each one too small to notice and too clean to explain.","The auditors in {pl} found the deposit on their first morning, exactly where {who} had left it."],
+   gun:["A pistol from an old shooting was wrapped in {n}'s old jacket and left in their garage in {pl}.","{who} found the gun in a storm drain years ago and kept it for a day like this.","An anonymous tip told the detectives where to dig in the {t}'s garage, and what they would find."],
+   dui:["A spiked drink at a fundraiser in {pl} and a patrol car waiting on the corner.","{who} paid the bartender to pour the {t}'s glass a little heavier, three times over.","Our officers were parked under the streetlight at the end of the drive, engine off, lights ready."],
+   tax:["The IRS received a tip with the numbers already filled in and the pages already flagged.","{who} rebuilt five years of the {t}'s tax returns, the way a prosecutor would want to read them.","A letter with no return address reached the federal building in {pl}: three accounts, two names, one {t}."],
+   leak:["{who} handed the file to a journalist who had wanted this story for years.","The front page was written before the {t} knew there was a story.","A reporter in {pl} got a brown envelope and a phone call that said only: 'page three, the second account.'"],
+   witness:["A man nobody had heard of swore under oath he saw {n} take the money.","{who} found the witness, rehearsed the story with him for a week and bought him a new suit for court.","The witness remembered the time, the place in {pl}, the colour of the envelope — everything a jury likes."]},
+  react:{
+   ok:["{n} called it a set-up, and nobody listened, because everyone says that.","They swore they had never seen it before; the prosecutor smiled politely.",
+	"Their own party went quiet first, then their friends, then their phone.","By the evening news the {t} was a story, and stories do not get second chances.",
+	"They hired the best lawyer in {pl}, who read the file and asked for a bigger retainer.","Colleagues who owed them favours suddenly remembered they were busy.",
+	"{n} tried to explain on camera, and every sentence made it worse.","They looked for an enemy and found too many to choose from — none of them us."],
+   no:["{n} had an alibi with a timestamp, and the frame cracked down the middle.","Their lawyer found the seam in a day and pulled it until it came apart.",
+	"Somebody in {pl} had seen {who} where he should not have been.","The {t} went to the FBI first, before anyone could go to them.",
+	"They had expected an attack for years and kept a diary of every single day.","A detective with nothing to lose decided the story was too neat.",
+	"The press smelled the set-up before they smelled the scandal.","{n} smiled through the whole thing, because they knew who had done it."]},
+  turn:{
+   plant:{ok:["The kilo was found within the hour, and the photographs of it were on every desk by noon."],no:["The car had been searched the week before, and the kilo was not there then."]},
+   paper:{ok:["The paper trail held: every stamp matched, every date fell on a working day."],no:["One stamp was from a branch that had closed two years before."]},
+   scandal:{ok:["The pictures looked worse than anything that had happened, which is the only thing pictures need to do."],no:["The full, uncropped photograph turned up the next morning, and it was harmless."]},
+   sting:{ok:["Our officers made the arrest by the book, and the book is what the judge will read."],no:["The {t} never touched the envelope; the camera saw that too."]},
+   escort:{ok:["The photographs were enough; the press supplied the rest of the story themselves."],no:["The companion had a conscience and a lawyer, in that order."]},
+   affair:{ok:["The spouse did not wait for an explanation; the lawyers did the talking from then on."],no:["The spouse already knew, had forgiven, and said so in public."]},
+   bribe:{ok:["The auditors wrote it up in the dry language that ends careers."],no:["The bank had flagged the deposit itself and traced it two steps back — toward us."]},
+   gun:{ok:["Ballistics matched it to the old case, and the old case had been waiting for a name."],no:["The gun had been in an evidence locker when the jacket was bought; the dates did not fit."]},
+   dui:{ok:["The breath test did the rest, with the local news parked across the street."],no:["The {t} took a taxi that night, and our officers waited for nothing."]},
+   tax:{ok:["The audit took six weeks, and there was nothing they could prove they had not done."],no:["Their accountant was better than ours, and the numbers came out clean."]},
+   leak:{ok:["The story ran for nine days, and by the fifth nobody remembered it might not be true."],no:["The editor called the {t} for comment first, and the comment was proof."]},
+   witness:{ok:["The witness held up under cross-examination, word for word, and the jury believed him."],no:["The witness broke on the third question and looked at the back of the courtroom."]}},
+  res:{
+   prison:["{n} goes to prison; {nw} takes the chair of the {t}.","The cell door closes on {n}, and {nw} moves into the office in {pl}.","The {t} is in prison — {nw} has the seat now, and a clean slate with us.","A judge in {pl} hands down the sentence; the seat goes to {nw}."],
+   resign:["{n} resigns 'for personal reasons'; {nw} takes the seat.","The {t} steps down before the week is out, and {nw} takes over.","{n} leaves public life quietly; the chair goes to {nw}.","A short statement, no questions: {n} is out, {nw} is in."],
+   fail:["The frame fell apart, federal heat rises and the {t} will never take an envelope from us.","Nothing sticks to {n}, and the federal file on us grows by a page.","It cost {c} and it bought us an enemy with a long memory.","Federal heat climbs, and {n} now knows our name."]},
+  close:{
+   ok:["Justice is blind; that is why someone has to guide her hand.","An honest {t} is a dangerous thing to leave lying around.","We did not break the law today — we helped it along.","Some men fall; some are helped. The papers never know the difference.","Nobody in {pl} will ever say our name in the same breath as theirs.","The chair is warm, and the next one to sit in it will be more careful."],
+   no:["A frame that breaks leaves splinters — we will be picking them out for months.","Next time, a better carpenter.","In {pl} they will remember this, and so will we.","The Lord gives and the Lord takes, but mostly the Lord watches.","Luis lit a candle that night; he did not say for whom.","Patience — the {t} will make a mistake of their own one day."]},
+  none:["Without a single finding to build on, {who} worked from rumour and nerve.","There was nothing on {n} to begin with, so {who} built the story from nothing.",
+	"No file, no dirt — only a plan and the nerve to carry it out.","We had not one page on the {t}; everything had to be made up from scratch.",
+	"{who} had nothing on them, which meant everything had to look true the first time.","It was a frame with no picture inside: all invention, all risk.",
+	"Not a scrap of material on the {t} — only {who}'s imagination and a long night.","Nothing we held on {n} could carry it, so luck had to."]},
+ br:{
+  open:{
+   pol:["{who} met {n} at a fundraiser in {pl} and left a donation that never reached the campaign.","The envelope went into a coat pocket at a ribbon-cutting in {pl}, between two handshakes.",
+	"A lunch at the club, a long talk about schools and roads, and a folder left on the chair.","{who} asked the {t} what the district needed, listened, and then paid for it — privately.","It started with a campaign cheque and ended in a parking garage in {pl} with cash."],
+   law:["{who} met {n} at a diner near the station in {pl}, the kind of place cops eat for free.","The {t} found the envelope in the glovebox of their own car, and the car was locked.",
+	"A retirement party, a back room, a quiet toast — and a thick envelope under the napkin.","{who} told the {t} that a family in {pl} wanted to say thank you for keeping the streets calm.","It was offered as overtime that nobody would ever have to work."],
+   mil:["{who} met the {t} at a veterans' dinner in {pl} and spoke about loyalty for an hour before he spoke about money.","A supply manifest, a signature, and an envelope folded into the clipboard.",
+	"The {t} was offered consulting fees for advice they would never be asked for.","{who} found {n} at the officers' club and bought the bottle, then the officer.","The money came through a charity for military families that we fund in {pl}."],
+   work:["{who} found {n} at the end of a long shift in {pl} and bought the first round, and the next one.","A little extra every month, for a little looking the other way — that was the whole pitch.",
+	"The envelope was handed over at a union barbecue in {pl}, between the ribs and the beer.","{who} said the family looks after people who look after us, and {n} needed looking after.","It began with a favour for a cousin and ended with a name on our payroll."]},
+  how:["The cash was in used fifties, the way {n} asked for it.","{who} counted it out twice so there would be no misunderstanding.","Nothing was written down; nothing ever will be.",
+	"A first month in advance, as a sign of good faith.","The money came wrapped in a newspaper from the day before.","{who} said our name only once, and only at the end.",
+	"They took it without counting, which is how you know they will be back for more.","The envelope was thinner than they expected and heavier than they admitted.",
+	"{who} paid for the coffee too, because details matter.","They counted it under the table, the way they had done before for other people.",
+	"A handshake sealed it, and neither of them looked down.","The money went into a gym bag and the gym bag went into a locker.",
+	"{who} left before the bill came, and the envelope stayed behind.","It came with a phone number and the promise that the number would never call first.",
+	"The {t} wanted it every first of the month, on time, no excuses — fair enough.","They put the envelope in their jacket and buttoned the jacket."],
+  react:{
+   low:["{n} has a mortgage and two kids in Catholic school, and the math was easy.","They had been underpaid for years, and they said so twice.","For a {t}, it was more than a month's honest wages.",
+	"They grinned like a man who had been waiting to be asked.","{n} asked only one question: whether the money would keep coming.","They had taken money before — from worse people, they said, which was a compliment.",
+	"{n} looked around the room once, then put the envelope away like a paycheck.","They said they would think about it, and had thought about it before the sentence was finished.",
+	"The {t} asked if there was more work like this, and there was.","{n} wanted to know only one thing: that nobody would get hurt on their watch."],
+   high:["{n} named their price as if reading it from a menu.","The {t} spoke about public service for ten minutes, then about numbers for two.","They called it a consulting arrangement and smiled at their own joke.",
+	"A {t} in {pl} does not come cheap, and {n} reminded us of that politely.","They asked that the money never touch an account with their name on it.","The {t} shook hands like a man signing a treaty.",
+	"{n} said that in {pl} everyone has a friend, and now they had a better one.","They asked for a week to think and called back the same night.",
+	"The {t} did not touch the money; an aide did, which is the same thing with better manners.","{n} said yes the way the powerful do: by changing the subject to dinner."]},
+  svc:{
+   pol:["From now on the permits in {pl} move faster for our friends and slower for our rivals.","The {t} will vote the right way, or not vote at all, when it matters.","Zoning, contracts, inspections — the {t}'s office will remember who its friends are.","Questions in council about our businesses will be asked by someone else, and answered by them."],
+   law:["Patrols in {pl} will find other streets to watch when we ask.","Raid warnings will reach us before they reach the team.","Evidence has a way of getting lost on a {t}'s desk.","Our people stopped in {pl} will be let go with a warning — the kind that never gets written down."],
+   mil:["Shipments on the {t}'s watch will be counted generously.","Manifests will say what we need them to say.","The {t} will look at the sky, the sea or the paperwork — whichever we need them to look at.","Military crates can carry more than the army knows."],
+   work:["Cargo through {pl} will move through their hands without a second look.","Our containers will be the last ones opened and the first ones cleared.","They hear everything in {pl}, and now they repeat it only to us.","Doors, gates and schedules in {pl} will open for us when we knock."]},
+  res:["{n} is on the payroll at {p} a month: {fx}.","{p} a month, paid on the 1st — {fx}.","The {t} costs {p} a month and gives us {fx}.","From today: {p} a month for {fx}.",
+	"{n} takes {p} a month. In return: {fx}.","It costs {p} a month; it buys {fx}.","The ledger has a new line: {n}, {p} a month — {fx}.","Payroll: {p} a month. What it buys: {fx}."],
+  mat:["What we already knew about them kept the price down.","The file we hold on {n} sat on the table, unopened, and the price fell.","They knew we knew; it showed in the number.",
+	"A finding or two made the conversation shorter and the envelope thinner.","We never mentioned the file, and we never had to.","The price was lower because the alternative was clearer."],
+  close:["Every friend in {pl} is one less enemy.","A man on the payroll is a man with something to lose.","Money talks; in {pl} it now speaks our language.","The first envelope is the hardest — for them.",
+	"Nonna says you catch more flies with honey; Luis prefers cash.","The ledger grows a line, and the city grows a little quieter.","In this business, a good friend is worth more than a good gun.","They will sleep well tonight, until they remember why.",
+	"Loyalty is rented by the month; make sure the rent is paid.","{who} came back with the empty envelope folded in his pocket, as a souvenir.","The family has a new friend, and new friends need watching.","Every name on the payroll is a door that will open when we knock.",
+	"They are ours now, for as long as the envelopes keep coming.","Bought, not owned — never forget the difference.","Tomorrow the {t} goes to work like any other day; that is the point.","One more chair in {pl} where we never have to stand."]}};
+OUT51.mat = {
+	sex:["{m} — that was what made the difference.","Nobody can explain {m} to a spouse, and {n} knew it.","The photographs of {m} spoke louder than {who} ever could.","{m}: a few lines in the file, and the rest of their life in the balance.","Once {m} was on the table, the rest was conversation."],
+	money:["{m} was the thread, and {who} pulled it slowly.","The numbers told the story: {m}.","Money leaves footprints, and {m} led straight to their door.","{m} — a prosecutor's dream, and their nightmare.","Bank records do not forget, and {m} was in every one of them."],
+	vice:["{m} — the kind of thing a career does not survive.","Everyone in {pl} has a weakness; theirs was {m}.","{m} was meant to stay a secret, and that is why it was worth so much.","{who} only had to say the words: {m}.","Vice is a debt that someone always comes to collect, and {m} was theirs."],
+	crime:["{m} — an old sin that never made it to a court.","{who} brought up {m}, and the past came into the room.","The statute of limitations does not cover {m}, and they knew it.","{m}: a case file that was never opened, until today.","Old crimes have long shadows, and {m} reached all the way to {pl}."],
+	work:["{m} — the misconduct their superiors never saw.","{who} had the dates of {m}, and the dates were enough.","{m}, written down by someone who remembered.","Their record was clean on paper, except for {m}.","A career is a long list of small favours, and {m} was one too many."],
+	family:["{m} — the family secret nobody was supposed to find.","{who} mentioned {m} and nothing else needed to be said.","Families keep secrets, and {m} was theirs.","{m}: what they protected for years, now in someone else's hands.","There are things you do not want your children to read about, and {m} was one of them."]};
+
+function fill51(s,X){return s.replace(/\{(\w+)\}/g,(a,k)=>X[k]!=null?X[k]:a);}
+function sur51(n){const p=String(n||"").replace(/[“"].*?[”"]/g,"").trim().split(/\s+/);return p[p.length-1]||n;}
+function who51(r,P){if(P&&P.n)return P.n;const L=(G.crew||[]).filter(n=>n!=="Luis Virelli"&&crewStatus(n)!=="dead");return L.length?L[Math.floor(r()*L.length)]:"one of ours";}
+function cap51(s){return s?s.charAt(0).toUpperCase()+s.slice(1):s;}
+function matLine51(r,items,X){if(!items||!items.length)return null;const f=items.slice().sort((a,b)=>b.w-a.w)[0];const L=OUT51.mat[f.tg]||OUT51.mat.crime;
+	return fill51(pick(r,L),Object.assign({},X,{m:f.txt}));}
+/* the six sentences of one outcome */
+function text51(kind,way,ok,X,items,r){const O=OUT51[kind],out=[];
+	if(kind==="br"){out.push(pick(r,O.open[X.cat]||O.open.pol));out.push(X.mt?pick(r,O.mat):pick(r,O.how));out.push(pick(r,X.rk>=4?O.react.high:O.react.low));
+		out.push(pick(r,O.svc[X.cat]||O.svc.pol));out.push(pick(r,O.res));out.push(pick(r,O.close));}
+	else{out.push(pick(r,O.open[way]||Object.values(O.open)[0]));const ml=matLine51(r,items,X);out.push(ml||pick(r,OUT51.fr.none));
+		out.push(pick(r,O.react[ok?"ok":"no"]));const T=O.turn[way]||Object.values(O.turn)[0];out.push(pick(r,T[ok?"ok":"no"]));
+		out.push(pick(r,O.res[X.res]||O.res.fail));out.push(pick(r,O.close[ok?"ok":"no"]));}
+	return out.map(s=>cap51(fill51(s,X)));}
+const RES51 = {half:["🤫","ON THE PAYROLL — HALF PRICE","ok"],quarter:["🗂️","ON THE PAYROLL — A QUARTER","ok"],mole:["🐀","THE INSIDE MAN","ok"],resign:["🚪","RESIGNED","ok"],
+	prison:["⛓️","IN PRISON","ok"],fail:["🔥","IT FAILED","bad"],bribe:["💼","ON THE PAYROLL","ok"]};
+function show51(o){if(MAPWIN||!o||(typeof Q13!=="undefined"&&Q13))return;const m=$("#modal");if(!m)return;const R=RES51[o.res]||RES51.fail,K={bm:"Blackmail",fr:"Frame",br:"Bribe"}[o.k];
+	m.innerHTML=`<div class="pop alpop o51 ${R[2]}"><div class="head"><span class="ic">${o.ic||R[0]}</span><div><h3>${esc(K)} — ${esc(o.way)}</h3><p>${esc(o.n)} · ${esc(o.tt)} · ${esc(o.pl)} · ${fmtDate(o.t,1)}</p></div></div>
+		<div class="lines"><div class="sl51"><span class="st51 ${R[2]}">${R[0]} ${esc(R[1])}</span>
+		<p class="tx51">${o.s.map(x=>esc(x)).join(" ")}</p>
+		${o.m&&o.m.length?`<div class="mu51"><b>${o.k==="br"?"The file we hold":"What we used"} ${ii("The findings this move used. In a blackmail or a frame they are used up, win or lose (v42). The outcome above is written from the strongest one.")}</b>${o.m.map(f=>`<span class="pill">${(TAG42[f.tg]||["📄"])[0]} ${esc(f.txt)}</span>`).join("")}</div>`:o.k==="fr"?`<div class="mu51"><b>What we used</b><span class="pill">🎲 no findings — the story was made up from nothing</span></div>`:""}
+		<div class="fx51">${(o.fx||[]).map(x=>`<span class="pill ${R[2]==="bad"?"lock":"gold"}">${esc(x)}</span>`).join("")}</div></div></div>
+		<div class="foot"><span style="flex:1"></span><button class="btn" id="alClose">Close</button></div></div>`;
+	m.classList.add("on");$("#alClose").onclick=()=>m.classList.remove("on");}
+show51=stack32(show51,o=>"o51:"+(o&&o.id));
+function rec51(o){const V=G.v51;o.id=++V.seq;V.out.unshift(o);if(V.out.length>V51.keep)V.out.length=V51.keep;log51(`${{bm:"Blackmail",fr:"Frame",br:"Bribe"}[o.k]} — ${o.way} on ${o.n}: ${RES51[o.res][1].toLowerCase()}.`);return o;}
+/* the popup underneath (blackmail / frame) is redrawn when Close brings it back */
+function keepUnder51(kind,id){const p=$("#modal .pop");if(!p)return;const isFr=p.classList.contains("fr41"),isBm=p.classList.contains("bm41")&&!isFr;if(!isFr&&!isBm)return;
+	p._r35=()=>{if(isFr)frPop41(id);else bmPop41(id);};p._r35s=-1;}
+
+/* blackmail and frame: wrap the material-aware move (v42) */
+const _gl51=goLev42; goLev42=function(kind,id,cid,ids){const b0=bb41(id);if(!b0||MAPWIN)return _gl51.apply(this,arguments);
+	let items=[],P=null;const n0=b0.n,s0=G.v41.seq,C=(kind==="bm"?BMC41:FRC41).find(x=>x.id===cid);
+	try{const sel=Array.isArray(ids)?ids:selOf42(n0);items=lev42(n0,b0).filter(f=>sel.includes(f.id)).map(f=>({tg:tg42(f),txt:f.txt,w:f.w}));
+		if(kind==="fr"&&C&&C.pk&&C.pk.length)P=bestPro41b(C.pk);}catch(e){}
+	const c0=kind==="fr"&&C?C.cost(b0):bmCost34(b0),tt=b0.t,pl=b0.place,cat=b0.cat,rk=b0.rk;
+	const r=_gl51.apply(this,arguments);
+	try{if(G.v41.seq===s0||!C)return r;const b1=bb41(id),moved=b1&&b1.n!==n0,ok=moved||!(G.honest&&G.honest[id]);
+		const res=!ok?"fail":kind==="fr"?C.res:cid==="quiet"?"half":cid==="env"?"quarter":cid==="mole"?"mole":"resign";
+		const rr=rng(G.seed+"|o51|"+kind+"|"+id+"|"+G.v51.seq+"|"+Math.floor(G.t)),who=who51(rr,P);
+		const X={res,n:n0,s:sur51(n0),t:tt.toLowerCase(),pl,who,c:money(c0),p:money(b1?bprice(b1):0),nw:moved?b1.n:"someone new",fx:b1?effTxt(b1):""};
+		const fx=[];if(!ok)fx.push("Federal heat +"+rk*(kind==="bm"?2:3),"Won't take an envelope","Try again in "+V41.cd+" days");
+		else if(moved)fx.push("Seat: "+b1.n,res==="prison"?"Prison":"Resigned");else fx.push((res==="mole"?"Free · ":"")+money(bprice(b1))+" a month",effTxt(b1));
+		if(items.length)fx.push(items.length+" finding"+(items.length>1?"s":"")+" used up");
+		const o=rec51({k:kind,way:C.n,ic:C.ic,n:n0,tt,pl,t:Math.floor(G.t),res,s:text51(kind,cid,ok,X,items,rr),m:items,fx});
+		keepUnder51(kind,id);show51(o);}catch(e){console.warn(e);}
+	return r;};
+bmGo41=function(id,cid,ids){return goLev42("bm",id,cid,ids);};frGo41=function(id,cid,ids){return goLev42("fr",id,cid,ids);};
+ACT41.bm=bmGo41;ACT41.fr=frGo41;
+
+/* bribes: an official who accepts the envelope */
+const _ap51=approach; approach=function(id){const b=bb41(id),was=onPay(id);const r=_ap51.apply(this,arguments);
+	try{if(!b||was||!onPay(id)||MAPWIN||!G.v51)return r;const M=(typeof rawMat42==="function"?rawMat42(b):[]).filter(f=>!f.burned).map(f=>({tg:tg42(f),txt:f.txt,w:f.w}));
+		const rr=rng(G.seed+"|o51br|"+id+"|"+G.v51.seq+"|"+Math.floor(G.t)),who=who51(rr,null);
+		const X={n:b.n,s:sur51(b.n),t:b.t.toLowerCase(),pl:b.place,who,p:money(bprice(b)),fx:effTxt(b),cat:b.cat,rk:b.rk,mt:M.length>0};
+		const o=rec51({k:"br",way:"The envelope",ic:"💼",n:b.n,tt:b.t,pl:b.place,t:Math.floor(G.t),res:"bribe",s:text51("br","",true,X,M,rr),m:M.slice(0,4),fx:[money(bprice(b))+" a month",effTxt(b)]});
+		show51(o);}catch(e){console.warn(e);}
+	return r;};
+/* the map window sends approach through its own command; the main window shows the outcome */
+
+/* the count of hand-written lines per kind (≥ 100 each; the outcome is six of them) */
+function count51(){const n=x=>Array.isArray(x)?x.length:Object.values(x).reduce((s,y)=>s+n(y),0);
+	return {bm:n(OUT51.bm)+n(OUT51.mat),fr:n(OUT51.fr)+n(OUT51.mat),br:n(OUT51.br)};}
+</script>
+<script>
+/* ================= GOLDEN GLOBE — v52: THE ESTATE MARKET =================
+   Owner (Session 19): a world market of estates that refreshes itself on random places — the dearer, the likelier in rich areas;
+   listings only from the owner's estate list (BUSINESS/ESTATE: the 10 types and their 43 named rows, $85k–$50M, PROP22) written up
+   with the visitation templates (Low · Mid · High & Luxury · Ultra Wealthy: neighbours, terms, perks, textures, the walkthrough);
+   turnkey only — no renovations; ~200 features from normal to extravagant; staffing with a head of staff; an 8-sentence description,
+   every room with a description, the inside and outside areas. The estate popup follows the person page (picture left, name and
+   title on top, panels as tabs). Our estates get 30 criminal upgrades with bonuses that work in the mechanics. The Home section
+   moves here (Operations › Estate › Our Homes): Luis lives in one of our Los Angeles estates (or the Florence house).
+   🏡 Our Estates (v43b) reads from the estates we own abroad; its "buy a home abroad" box opens the market.
+   Listings are derived from the seed and the month, never stored; only what we buy is stored (with a copy of its listing).
+   State: G.v52 (v52Fix: own [{id,L,use,up,bought,price,home}], home, seq, log, mig).
+   ================================================================================================= */
+const V52 = {slots:36, life:[1,3], laShare:.4, mnt:.0012, rentDirty:0, sell:.9, caseAt:250000, heatPer:200000, upMin:.5,
+	caps:{fed:3,self:5,meet:10,risk:8,seize:8,loy:3,trust:2}, homeLv:[0,1,2,3,3,4]};
+const TIERN52 = ["","Low wealth","Mid wealth","High wealth","Luxury wealth","Extreme wealth"], TG52=t=>t<=1?"L":t===2?"M":t<=4?"H":"U";
+/* ---------- the places: Los Angeles districts (+ Palos Verdes) and the fifty places of the world ---------- */
+const PV52 = {id:"pv",n:"Palos Verdes",w:5,t:["coast","urban-rich"]};
+function places52(){if(places52.c)return places52.c;const out=[];
+	DISTRICTS.concat([PV52]).forEach(d=>{const t=new Set(d.t||[]);out.push({key:"la:"+d.id,dist:d.id,n:d.n,city:"Los Angeles",ctry:"USA",cont:"na",la:1,w:clamp(d.w||2,1,5),
+		coast:t.has("coast"),city2:["commercial","nightlife","urban-rich"].some(x=>t.has(x)),ranch:RANCH22.includes(d.id),areas:[d.n],nms:null});});
+	PL43B.forEach(a=>{const tg=new Set(a[7].split(" "));out.push({key:"w:"+a[0],pid:a[0],n:a[1],city:a[1],ctry:a[2],cont:a[3],la:0,w:clamp(a[6],1,5),coast:tg.has("sea")||tg.has("beach"),city2:tg.has("city"),
+		ranch:["mount","wild","wine","desert","safari"].some(x=>tg.has(x)),areas:a[10].split("|"),nms:a[11].split("|")});});
+	return places52.c=out;}
+function place52(key){return places52().find(p=>p.key===key)||null;}
+function fits52(P,pl){if(P.need==="coast")return pl.coast;if(P.need==="city")return pl.city2;if(P.need==="ranch")return pl.ranch;return true;}
+const STREETS52 = ["Florence Ave","Slauson Ave","Crenshaw Blvd","Sunset Blvd","Mulholland Dr","Wilshire Blvd","Olympic Blvd","Pico Blvd","Venice Blvd","Western Ave","Vermont Ave","Figueroa St",
+	"Hollywood Blvd","Laurel Canyon Blvd","Benedict Canyon Dr","Palos Verdes Dr","Ocean Ave","Sepulveda Blvd","Ventura Blvd","Riverside Dr","Los Feliz Blvd","Mar Vista Ave","Bundy Dr","Bel Air Rd","Stone Canyon Rd",
+	"Carolwood Dr","Malibu Rd","Pacific Coast Hwy","Chautauqua Blvd","Lomita Blvd","Avalon Blvd","Manchester Ave","Imperial Hwy","Normandie Ave","Hoover St","Cahuenga Blvd","Coldwater Canyon Ave","Beverly Glen Blvd"];
+const ROADW52 = ["Via","Strada","Rue","Calle","Road","Lane","Way","Avenue","Drive","Terrace"];
+
+/* ---------- the features: the owner's perks (template text) and the rest, normal → extravagant ---------- */
+/* [min tier, max tier, icon, name, v43b feature, types ("" = any), the owner's text if it came from a template] */
+const FEAT52 = [
+ [1,2,"🍳","Updated kitchen","","","Recently updated kitchen with modern cabinets and stainless appliances"],[1,3,"❄️","Efficient HVAC & windows","","","Energy-efficient HVAC and double-pane windows"],
+ [1,3,"🌻","Fenced backyard","garden","row sfh dup villa","Fenced backyard with space for gardening or pets"],[1,2,"🧺","In-unit laundry","","","In-unit laundry or laundry hookups"],
+ [1,2,"🅿️","Off-street parking","","","Off-street parking or assigned parking spot"],[1,2,"🪵","LVP flooring","","","Durable LVP flooring throughout main areas"],
+ [1,2,"🚿","Remodeled bathroom","","","Freshly remodeled bathroom with new tile and fixtures"],[1,3,"🪑","Patio or balcony","terrace","","Small patio or balcony for outdoor seating"],
+ [1,2,"📦","Storage shed","","row sfh dup villa","Storage shed / extra storage closet"],[1,3,"🛋️","Open-plan living","","","Open-concept living and dining area"],
+ [1,2,"🌡️","Smart thermostat","","","Updated lighting fixtures and smart thermostat"],[1,2,"🏠","New roof & wiring","","","New roof or updated plumbing/electrical systems"],
+ [1,2,"🌳","Park nearby","","","Community park or green space within walking distance"],[1,2,"🐕","Pet-friendly","","","Pet-friendly layout and sturdy yard fencing"],
+ [1,3,"🤫","Quiet street","","","Quiet street with minimal through-traffic"],
+ [1,1,"🌀","Ceiling fans","","",""],[1,2,"🔥","Gas range","","",""],[1,2,"🚪","Security screen doors","","row sfh dup",""],[1,1,"↔️","Alley access","","row sfh dup",""],[1,2,"📐","Corner lot","","sfh dup villa",""],
+ [1,1,"🚌","Bus stop at the corner","","",""],[1,2,"🍽️","Dishwasher","","",""],[1,2,"🏡","Front porch","","row sfh dup",""],[1,1,"🚗","Carport","","sfh dup",""],[1,2,"🧱","Basement storage","","row sfh dup",""],
+ [1,1,"🎨","Fresh paint inside and out","","",""],[1,2,"🪟","Bay window","","row sfh villa",""],[1,2,"📚","Built-in shelves","","",""],[1,2,"🍋","Lemon tree in the yard","garden","sfh dup villa",""],[1,2,"🌿","Herb garden","garden","sfh dup villa row",""],
+ [1,3,"🍖","Barbecue grill","barbecue","sfh dup villa ranch row",""],[1,2,"⛲","Shared courtyard","","apt cplx floor",""],[1,2,"🧼","Laundry room in the building","","apt cplx floor",""],[1,2,"🔔","Buzzer entry","","apt cplx floor",""],
+ [1,2,"🚲","Bike storage","","apt cplx floor",""],[1,1,"🌮","Walk to the taqueria","","",""],[1,2,"🚘","Two-car driveway","","sfh dup villa",""],[1,2,"🔧","Workbench in the garage","","sfh dup",""],[1,2,"💦","Above-ground pool","pool","sfh dup",""],[1,2,"📬","Locked mailroom","","apt cplx floor",""],
+ [2,3,"🍳","Quartz kitchen","","","Open-concept kitchen with quartz counters and stainless appliances"],[2,3,"🛁","Renovated primary bath","","","Renovated primary bathroom with walk-in shower and dual sinks"],
+ [2,3,"🚗","Attached garage","","row sfh dup villa beach ranch","Attached garage or two dedicated parking spaces"],[2,3,"🌇","Private patio & deck","terrace","","Private backyard, patio, or deck for entertaining"],
+ [2,3,"🔔","Smart doorbell & lights","","","Smart thermostat, Ring doorbell, and updated lighting"],[2,3,"🎨","Fresh exterior & landscaping","garden","row sfh dup villa beach ranch","Fresh exterior paint and low-maintenance landscaping"],
+ [2,3,"👔","Walk-in closets & pantry","","","Walk-in closets and well-organized pantry"],[2,3,"🧸","Loft or flex room","","","Loft space or flex room for office/playroom"],
+ [2,3,"🪟","Double-pane windows","","","Double-pane windows for improved insulation"],[2,3,"🪵","Hardwood floors","","","Hardwood or high-quality vinyl plank flooring"],
+ [2,3,"🧺","Laundry room","","","Laundry room with cabinets and folding counter"],[2,3,"⚡","Energy-efficient appliances","","","Energy-efficient appliances included"],
+ [2,3,"🏊","Community pool & gym","pool","apt cplx floor row","Community amenities like pool, gym, or clubhouse"],[2,3,"🔥","Tiled fireplace","fireplace","","Fireplace with modern tile surround"],
+ [2,3,"🥐","Breakfast bar","","","Breakfast bar, island seating, or dining nook"],[2,3,"🧱","Upgraded fencing","","row sfh dup villa ranch","Upgraded fencing and paved walkways"],
+ [2,3,"🏊","Backyard pool","pool","sfh villa beach ranch dup",""],[2,3,"🌴","Palm-lined garden","garden","sfh villa beach",""],[2,3,"🍷","Small wine rack room","cellar","",""],[2,3,"🏋️","Home gym corner","gym","",""],
+ [2,3,"🎮","Game room","","sfh villa dup",""],[2,3,"🛗","Elevator building","lift","apt floor cplx pent",""],[2,3,"🧑‍✈️","Doorman","staff","apt floor pent",""],[2,3,"🌆","City view","view","apt floor pent cplx",""],
+ [2,3,"🌊","Ocean glimpse","","beach villa",""],[2,3,"🔒","Gated community","","sfh villa row",""],[2,3,"♨️","Hot tub","spa","sfh villa beach ranch",""],[2,3,"🎹","Music room","","sfh villa",""],
+ [2,3,"🧑‍🍳","Outdoor kitchen","barbecue","sfh villa beach ranch",""],[2,3,"🌲","Mature oak trees","garden","sfh villa ranch",""],[2,3,"🚪","Separate guest suite","","sfh villa dup",""],[2,3,"🧯","Fire sprinklers","","",""],
+ [2,3,"🛰️","Fibre internet","","",""],[2,3,"🐎","Horse corral","stables","ranch",""],[2,3,"🌾","Two acres of pasture","land","ranch",""],[2,3,"🏚️","Old red barn","","ranch",""],[2,3,"🐄","Cattle pens","land","ranch",""],
+ [2,3,"🏄","Outdoor surf shower","beach","beach",""],[2,3,"🪜","Stairs down to the sand","beach","beach",""],[2,3,"🍸","Roof deck with a bar","bar","pent floor",""],[2,3,"🛎️","24-hour concierge","staff","pent floor apt",""],
+ [2,3,"🏢","On-site manager","","cplx",""],[2,3,"🅿️","Parking garage","","cplx floor",""],
+ [3,5,"🌊","Infinity pool","pool","villa beach pent ranch sfh","Negative-edge infinity pool with perimeter-overflow on all four sides, color-changing LED, and automated cover hidden under stone decking."],
+ [3,5,"🛗","Glass scenic elevator","lift","villa beach pent floor","Glass-walled scenic elevator with panoramic canyon/ocean/city views and custom Italian brass inlays."],
+ [3,5,"🧖","Wellness wing","spa","villa beach pent ranch","Full wellness wing: dry Finnish sauna, eucalyptus steam room, Himalayan salt wall, cold plunge, and 18-head rain shower with chromotherapy."],
+ [3,5,"🎬","Rooftop cinema terrace","cinema","villa beach pent floor","Outdoor rooftop cinema terrace with 150–200\" laser projector, retractable moonroof, fire pit, and heated daybeds."],
+ [3,5,"👨‍🍳","Double-island chef's kitchen","","","Double-island chef's kitchen featuring La Cornue Château 165, Sub-Zero/Wolf/Cove suite, brass pot-filler, and a full scullery behind pocket doors."],
+ [3,5,"🍷","Biometric wine wall","cellar","","Temperature- & humidity-controlled wine wall for 800–1,200 bottles with biometric glass doors and theatrical back-lighting."],
+ [3,5,"🏎️","Subterranean garage","","villa beach ranch pent","Subterranean garage for 6–10 cars with hydraulic lift stacks, epoxy flooring, EV fast chargers, and turntable for easy exit."],
+ [3,5,"🎛️","Whole-home automation","","","Crestron/Savant whole-home automation controlling lights, 32-zone audio, motorized shades, scent diffusion, and circadian rhythm lighting."],
+ [3,5,"👗","Two-story closet","","","Primary suite with two-story closet – his-and-hers islands, back-lit handbag displays, and a champagne bar."],
+ [3,5,"⛳","Rooftop putting green","terrace","pent floor villa","Zero-maintenance rooftop deck with putting green, pizza oven, sunken fire lounge, and 360° skyline views."],
+ [3,5,"🥃","Hidden speakeasy","bar","","Hidden speakeasy behind a pivoting bookcase with poker table, back-lit onyx bar, and cigar ventilation system."],
+ [3,5,"🏋️","Indoor/outdoor gym","gym","","Indoor/outdoor gym with mirrored walls, commercial-grade equipment, infrared sauna, and fold-away glass doors to pool."],
+ [3,5,"🛁","Spa bathroom","spa","","Spa bathroom with floating marble tub, steam shower for four, heated floors, and built-in TV in the mirror."],
+ [3,5,"🪟","Smart glass","","","Smart glass throughout – instantly switches from transparent to opaque with voice command or app."],
+ [3,5,"🎙️","Recording studio","","villa pent floor beach","Professional-grade recording studio / music room with isolated vocal booth and tuned acoustics."],
+ [4,5,"🚁","Rooftop helipad","helipad","villa beach pent ranch","Rooftop helipad or drone landing pad (legal in certain jurisdictions)."],
+ [3,5,"🔥","Summer kitchen","barbecue","villa beach ranch","Outdoor summer kitchen with twin Hestan grills, wood-fired pizza oven, ice maker, and TV hidden in stone."],
+ [3,5,"🖼️","Motorized art walls","","","Motorized art walls and hidden TV lifts that rise from millwork or drop from ceilings."],
+ [4,5,"🛡️","Ballistic panic room","","","Secure panic room with ballistic steel door, independent air filtration, satellite phone, and 72-hour supplies."],
+ [4,5,"📹","Biometric gates & FLIR","staff","villa beach ranch","Biometric + facial-recognition entry gates, bulletproof guard shack, perimeter beam sensors, and FLIR thermal cameras tied to private security response."],
+ [3,4,"🌹","Rose garden with a fountain","garden","villa ranch",""],[3,4,"🎾","Tennis court","","villa ranch",""],[3,5,"🏛️","Library with a ladder","","",""],[3,4,"🧘","Yoga pavilion","spa","villa beach",""],
+ [3,5,"🍕","Wood-fired pizza oven","barbecue","",""],[3,4,"🛥️","Private boat dock","dock","beach villa",""],[3,5,"🚤","Speedboat included","boat","beach",""],[3,4,"🎯","Private shooting range","range","ranch villa",""],
+ [3,5,"🐎","Stables for twelve horses","stables","ranch",""],[3,5,"🏇","Covered riding arena","stables","ranch",""],[3,4,"🌾","Forty acres of land","land","ranch",""],[3,5,"🍇","Private vineyard","vineyard","ranch villa",""],
+ [3,5,"🏞️","Stocked fishing lake","lake","ranch villa",""],[3,4,"🐂","Bunkhouse for the hands","","ranch",""],[3,4,"🌬️","Windmill and well","","ranch",""],[3,5,"🍑","Orchard","garden","ranch villa",""],
+ [3,5,"🏖️","Private beach","beach","beach",""],[3,4,"🛶","Boathouse","dock","beach",""],[3,5,"🌅","Wraparound ocean deck","terrace","beach",""],[3,5,"🌆","360° skyline view","view","pent floor",""],
+ [3,5,"🛗","Private lift lobby","lift","pent floor",""],[3,5,"🍸","Sky bar","bar","pent",""],[3,4,"🏊","Rooftop pool","pool","pent floor cplx",""],[3,5,"🧑‍💼","Concierge desk","staff","cplx floor pent apt",""],
+ [3,4,"🎱","Billiards room","","",""],[3,5,"♟️","Cigar lounge","bar","",""],[3,4,"🏠","Guest house","","villa ranch beach",""],[3,5,"🛏️","Staff quarters","staff","villa ranch beach",""],
+ [3,4,"🔑","Gated drive","","villa ranch beach sfh",""],[3,4,"🎄","Holiday lighting system","","",""],[3,5,"🌙","Observatory dome","","villa ranch",""],[3,4,"🌺","Orangery","garden","villa",""],
+ [4,5,"🎭","Private theatre","cinema","villa",""],[4,5,"⛪","Private chapel","","villa ranch",""],[4,5,"🏰","Turreted guard tower","","villa ranch",""],[4,5,"🌉","Glass bridge between wings","","villa pent",""],
+ [4,5,"🐟","Indoor koi pond","garden","villa pent",""],[4,5,"🛩️","Private airstrip rights","","ranch",""],[4,5,"🌊","Glass-bottom pool over the street","pool","pent floor",""],[4,5,"🎹","Ballroom with a grand piano","","villa beach",""],
+ [4,5,"🍾","Champagne vault","cellar","",""],[4,5,"🚗","Car gallery with a turntable","","villa pent ranch",""],[4,5,"🎳","Two-lane bowling alley","","villa ranch",""],[4,5,"🏟️","Squash court","gym","villa",""],
+ [4,5,"🧊","Cold-plunge grotto","spa","villa beach",""],[4,5,"🌿","Living green wall","garden","pent floor villa",""],[4,5,"🛎️","Butler's pantry","staff","",""],[4,5,"📽️","Screening room for twenty","cinema","",""],
+ [5,5,"🌊","Four-way infinity pool","pool","villa beach pent ranch","Negative-edge infinity pool with four-direction spillover, underwater speakers, and chromatic lighting"],
+ [5,5,"🚁","Dual helipads","helipad","villa beach ranch","Dual helipads with FAA clearance, foldaway wind baffles, and underground hangar access"],
+ [5,5,"♨️","Wellness compound","spa","villa beach ranch pent","Full estate wellness compound: Japanese onsen soaking pools, cryotherapy chamber, IV recovery suite, sensory deprivation tank"],
+ [5,5,"🏡","Private guest lodge","","villa beach ranch","Detached private guest lodge with independent utilities and biometric isolation from main estate"],
+ [5,5,"🖼️","Vault-grade art gallery","","","Vault-grade subterranean art gallery with humidity control, red spectrum lighting, and armored vault entrance"],
+ [5,5,"👨‍🍳","Twin Grand Palais kitchen","","","Chef's kitchen with twin La Cornue Grand Palais ranges, butcher block prep galley, and six-bay refrigeration corridor"],
+ [5,5,"🏎️","Garage for twenty cars","","villa beach ranch pent","Subterranean garage for 20+ vehicles with mirrored lift platform, EV superchargers, and heliport tunnel"],
+ [5,5,"🛰️","AI security & drone patrols","staff","","Integrated security: AI-driven facial recognition, silent drone patrols, panic room with EMP shielding, satellite comms"],
+ [5,5,"🌙","2,000 sq ft primary suite","","","Primary suite with 2,000 sq ft of private space, sky garden, multi-temperature soaking spa, and private elevator"],
+ [5,5,"🌅","Glass-floored surf terrace","beach","beach villa","Oceanfront infinity terrace with glass-floored spa hovering over surf-line rock shelf"],
+ [5,5,"🥃","Obsidian speakeasy","bar","","Concealed speakeasy lounge with obsidian liquor wall, ventilated cigar vault, and baccarat crystal service"],
+ [5,5,"🎬","Cinema bunker","cinema","","Theater-grade cinema bunker with Dolby Atmos sound, acoustic suspension seating, and 360° motion ceiling"],
+ [5,5,"🛩️","Airstrip or seaplane mooring","dock","ranch beach villa","Private airstrip rights or seaplane mooring (select regions)"],
+ [5,5,"🍷","Wine cave for 2,000 bottles","cellar","","Wine cave holding 2,000+ bottles in temperature-zoned archival niches"],
+ [5,5,"📡","Satellite command room","","","Command room with global satellite surveillance interface, server stack, and independent satellite uplink"],
+ [5,5,"🏝️","Private island jetty","dock","beach",""],[5,5,"🦚","Peacocks on the lawn","garden","villa ranch",""],[5,5,"🐆","Private game reserve","land","ranch",""],[5,5,"⛷️","Private ski lift","","ranch villa",""],
+ [5,5,"🛥️","Superyacht berth","dock","beach villa",""],[5,5,"🌌","Planetarium ceiling","","",""],[5,5,"🏛️","Roman bath hall","spa","villa",""],[5,5,"🎻","Concert hall for 120","","villa ranch",""],
+ [5,5,"🌲","A forest of its own","land","ranch villa",""],[5,5,"🍯","Apiary and herb farm","garden","ranch villa",""],[5,5,"🐴","Polo field","stables","ranch",""],[5,5,"🏯","Japanese tea house","garden","villa",""],
+ [5,5,"🚂","Its own rail siding","","ranch",""],[5,5,"🗼","Glass crown lantern","view","pent",""],[5,5,"🌐","Whole-floor sky garden","garden","pent floor",""],[5,5,"🎡","Private amusement pavilion","","villa ranch",""],
+ [5,5,"🏢","Private tower lobby","staff","cplx",""],[5,5,"🌊","Lagoon pool with a waterfall","pool","villa beach",""],[5,5,"🐬","Saltwater aquarium wall","","villa pent beach",""],[5,5,"🏹","Archery lawn","","villa ranch",""],
+ [1,2,"🪴","Window boxes with geraniums","","row sfh apt",""],[1,2,"🔐","Deadbolts on every door","","",""],[1,2,"🧊","New refrigerator","","",""],[2,3,"📺","Wired for a home theatre","","",""],[2,3,"🌞","Solar panels","","sfh villa ranch row",""],
+ [2,3,"🔋","EV charger","","sfh villa row dup",""],[2,3,"🎪","Covered pergola","terrace","sfh villa beach",""],[3,4,"🧑‍🌾","Kitchen garden with a greenhouse","garden","villa ranch",""],[3,4,"🏺","Wine-tasting terrace","cellar","villa ranch",""],[3,5,"🛎️","Valet forecourt","staff","villa pent floor",""],
+ [4,5,"🎨","Artist's studio with north light","","villa beach",""],[4,5,"🪞","Hall of mirrors","","villa",""],[4,5,"🚤","Two jet skis and a tender","boat","beach",""],[5,5,"🏔️","A mountain view no one else owns","view","ranch villa",""]];
+/* the textures (the owner's visitation templates, verbatim) */
+const TEX52 = {
+ L:["Soft morning light drifting through new blinds","Warm laminate floors that feel steady underfoot","A small porch where the world slows down","Clean, simple countertops ready for daily routines","Air scented with fresh paint and clean wood","Rugs that cushion footsteps across living spaces","Light that shifts gently as the day changes","Shelves filled with well-loved books or home décor","A kitchen that glows softly at night","Calm, neutral wall colors that make rooms feel open","Doors that close with a solid, reassuring click","Simple artwork chosen for comfort","Fresh air drifting through open windows","A cozy couch that invites relaxation","Rooms quiet enough to hear the refrigerator hum"],
+ M:["Morning sunlight stretching across polished flooring","Smooth quartz counters cool to the touch","Thick curtains that give every room privacy","Neutral tones that make spaces feel intentional","A sofa that anchors the living room in warmth","Soft carpet in bedrooms inviting barefoot steps","A kitchen that hums with modern simplicity","Closets that open smoothly and quietly","Subtle scents of clean linen and home cooking","Patio lights glowing softly in the evening","Doors that close with quiet confidence","Art and décor arranged in peaceful balance","A hallway that feels wider than expected","Rooms that keep their warmth on cold days","A sense of stillness in the moments before sunset"],
+ H:["Heated marble floors that warm the foot instantly","Velvet blackout drapes in deep espresso that swallow sunlight whole","Cashmere throws draped across cream linen sofas","Stone soaking tub carved from a single slab, heat-retentive and silent","Air scented lightly with santal, smoked cedar, and leather","Plush rugs with memory foam underlay, forgiving with every step","Ambient lighting that softens automatically as evening nears","Linen-bound books stacked beside beds in curated disorder","Cloud-soft sectional sofa that welcomes collapse rather than posture","Midnight kitchen with a chilled champagne compartment","Muted taupe, cream, and stone-gray palette with tactile depth","Natural wood grain doors that close with a soft, expensive thud","Curated modern art chosen for calm, not statement","Aromatic diffusers tucked invisibly into alcoves","Soundproof rooms where footsteps become whispers"],
+ U:["Foot-warming fossilized marble floors imported from extinct riverbeds","Walls finished in Italian suede and soft blackened plaster that absorb even breath","Cashmere-draped furnishings with thread counts measurable only by microscope","A stone tub cut from a boulder older than written language, perpetually warm to the touch","Air changed every hour, scented faintly with palo santo, wild cedar, and ghost orchid","Carpets layered in yak wool and silk, so plush they conceal movement","Lights that read your body clock and adjust before you realize you're tired","Books that appear hand-selected by a librarian who somehow knows your thoughts","Sofas that swallow intent and replace it with surrender","Champagne compartments beside every bedside—always chilled, always restocked","Textures of ash, bone-white, and basalt that seem to respond to moonlight","Doors that weigh more than some vehicles, but open with the gentlest whisper","Art curated not for attention, but for stability","Climate diffusers tuned to seasons, not thermostats","Rooms where silence arrives like velvet before you even notice"]};
+/* the walkthrough, in eight sentences: first impression 2 · architecture & layout 3 · features 2 · finishing 1 */
+const WALK52 = {
+ L:{first:["The {type} on {street} sits back from the sidewalk behind a low fence and a patch of green.","It is the kind of house a family grows into, plain on the outside and warm on the inside.","Kids ride bikes past the gate and someone two doors down is always watering a lawn.","From the street it looks modest; from the porch you can hear {area} breathing slowly.","The front door is new, the paint is fresh, and the place smells like a home that is ready."],
+	arch:["The front room opens straight into the kitchen, so nobody cooks alone.","The rooms are small but square, easy to furnish and easy to keep.","Light comes in from two sides, so the living room never feels dark.","A short hallway leads to the bedrooms, with the bathroom between them.","The ceilings are low enough to keep the warmth in on a cold night.","Everything is within a few steps, which is what you want when the house is full."],
+	feat:["The {f1} is the first thing the agent mentions, and for good reason.","There is a {f1}, and a {f2} out back that nobody expected at this price.","{tex}."],
+	fin:["It is a simple place, and that is exactly what makes it easy to love.","Nobody will look twice at this house, which is sometimes the point.","Move in tomorrow; nothing here needs a hammer.","It feels like Sunday dinner even when the table is empty."]},
+ M:{first:["The {type} on {street} has a tidy walk, a trimmed hedge and a porch light that works.","{area} is all school runs, dog walkers and friendly waves across driveways.","The house stands square and confident in a row of homes that all look cared for.","You can tell from the curb that the last owners took pride in the place."],
+	arch:["The main floor flows from the entry into an open kitchen and family room.","Wide windows pull the afternoon in and keep the rooms bright until dinner.","The bedrooms sit upstairs, away from the noise, the primary suite at the end of the hall.","Storage is everywhere: closets that close quietly, a pantry that holds a month of groceries.","Finishes are clean and modern without trying too hard.","A back door opens onto the yard, so the kitchen and the patio are one room in summer."],
+	feat:["The {f1} and the {f2} sold the last viewing before the coffee was poured.","The {f1} is the kind of detail that makes a weekday feel like a weekend.","{tex}."],
+	fin:["It is comfortable, well-balanced and ready to live in.","A house for people who want everything to work and nothing to show.","Turnkey, quiet and pleasant — exactly what the listing promised.","The kind of home where nobody asks questions about where the money came from."]},
+ H:{first:["The gates part like a curtain, revealing a performance of architecture.","The air on {street} smells of jasmine and warm stone.","You don't just arrive at this {type} — you are admitted.","The world beyond {area} fades the moment the drive curves out of sight.","Security nods once at the gatehouse and the drive does the rest."],
+	arch:["You enter into a double-height limestone foyer beneath iron balustrades.","A great room unfolds toward the view through walls of vanishing glass.","The kitchen is silent except for the gleam of brass and marble.","The primary suite waits at the top of a floating stair, untouched and unclaimed.","Guest rooms breathe scent and sound, each with its own terrace.","Doors open without being asked, and it feels like the house is watching."],
+	feat:["The {f1} and the {f2} are the kind of things you do not find in a brochure.","Below the {f1}, a door waits, invisible until summoned.","{tex}."],
+	fin:["As the gates close behind you, the silence stays with you like a memory.","This isn't a home — it's a controlled experience in time and power.","This estate doesn't sell. It selects.","Nothing needs doing; everything has been done for someone who never needs to ask."]},
+ U:{first:["The gates don't creak — they withdraw.","Beyond them the private road curves like it knows you.","Air here tastes like stone and moss, and the noise of {city} is already a rumour.","The world becomes smaller behind you, and wider ahead."],
+	arch:["The foyer rises like a cathedral, but speaks softer.","Walls of obsidian and fossil limestone stretch in fluid silence.","Light filters through ceilings carved with constellation patterns.","The great room opens like an invitation you hadn't realised was personal.","A corridor curves, revealing a glass-walled study over a view no one else can see.","Somewhere behind a wall, unseen doors await hands that know the code."],
+	feat:["The {f1} retracts into the stone when not in use, and the {f2} waits below.","The {f1} holds what no insurance policy could replace.","{tex}."],
+	fin:["When the final door seals behind you, it's not locked — it's protected.","This is not real estate. This is sovereignty.","It doesn't host guests. It appoints them.","You weren't shown everything. You were shown just enough."]}};
+const NB52 = {L:["Quiet families, early-rising commuters, school buses rolling through, porch conversations in the evening.","Long-time residents, a corner store that knows every name, dogs that bark at the mailman.","Working families, a church on the corner, Saturday car washes in the driveways.","Nurses on night shifts, retired machinists, kids playing ball in the street until dark.","A taqueria truck every Friday, and neighbours who mind their own business."],
+	M:["Young professionals walking dogs at sunrise, well-kept lawns, friendly waves across driveways.","Teachers, dentists and a fire captain; a book club that meets on Thursdays.","New families, minivans, a homeowners' association that likes its rules.","A quiet street of commuters who are home by six and asleep by eleven.","A park at the end of the road and a coffee shop that opens at five."],
+	H:["Discreet billionaires, private security teams, diplomatic vehicles, ambient silence punctuated by gentle fountains.","Film producers, a surgeon, a retired ambassador — and their drivers.","Gardeners at dawn, black cars at night, and nobody who asks what you do.","Hedges taller than the houses and neighbours you will never meet.","Private patrols twice an hour and a gate code that changes every week."],
+	U:["Helicopter arrivals. Former royalty. Billionaires who pay in offshore currencies.","Private fire crews, fences built to military specs, and silence thicker than air.","A sheikh's summer house, a tech founder's bunker and a valley between them.","Neighbours measured in miles, not houses, and every one of them guarded.","The kind of neighbourhood whose names never appear on a map."]};
+const TERMS52 = {L:["{price} — cash, FHA or a first-time buyer programme. Inspection any weekday.","{price} — cash or standard financing; the seller wants a quick close.","{price} — cash preferred; keys the same week."],
+	M:["{price} — conventional financing, VA or cash. Standard inspection access.","{price} — cash or conventional; the sellers have already moved.","{price} — financing welcome; a 21-day close."],
+	H:["{price} — cash or a corporate entity preferred. Viewings by appointment only.","{price} — cash; proof of funds before the gate opens.","{price} — corporate purchase welcome; limited inspection, pre-approval required."],
+	U:["{price} — cash or corporate trust only. Pre-screened credentials required for access.","{price} — viewing by encrypted NDA. No public records.","{price} — cash through a trust. The seller's name is never spoken."]};
+/* the rooms: [kind, icon, name] and what each says in plain (tier 1–2) · fine (3–4) · grand (5) houses */
+const ROOM52 = {
+ foyer:["🚪","Entrance",["A small entry with hooks for coats and a mat that says welcome.","An entry hall with a coat closet and a mirror for last looks."],["A double-height foyer with a stone floor and a staircase that floats.","An entrance gallery hung with art, lit from above."],["A cathedral foyer in fossil limestone, where voices soften by themselves.","An arrival hall with a vaulted ceiling and doors that weigh a ton and move with a whisper."]],
+ living:["🛋️","Living room",["A bright front room with space for a big sofa and the television.","A cosy living room with a window onto the street."],["A great room that opens to the terrace through a wall of glass.","A sunken lounge around a fireplace carved from one stone."],["A grand salon for sixty guests, with a gallery above it.","Two living rooms, one for show and one for the family, joined by a library."]],
+ kitchen:["🍳","Kitchen",["A tidy kitchen with new cabinets and a window over the sink.","A galley kitchen where everything is an arm's length away."],["A chef's kitchen with a marble island, two ovens and a scullery.","An open kitchen with brass fittings and a breakfast table in the sun."],["A kitchen for a hotel, with a pastry room and a cold room behind it.","Twin kitchens — one for the family, one for the staff and the banquets."]],
+ dining:["🍽️","Dining",["A dining corner that fits six on a Sunday, eight if they squeeze.","A dining nook by the kitchen window."],["A formal dining room for fourteen, with a wine wall at one end.","A dining room under a chandelier, doors open to the garden."],["A banquet hall for forty under a painted ceiling.","A dining room with a table cut from one tree, long enough for the whole family."]],
+ primary:["🛏️","Primary bedroom",["A primary bedroom with a double closet and morning light.","A quiet main bedroom at the back, away from the street."],["A primary suite with a sitting room, a dressing room and a terrace.","A primary suite with a fireplace and a bath that looks at the view."],["A primary wing with its own lift, a sky garden and two dressing rooms.","A primary suite the size of a house, with a private spa behind a hidden door."]],
+ bedroom:["🛌","Bedroom",["A simple bedroom with a closet and a window.","A small bedroom that fits a bunk bed or a desk."],["A guest bedroom with its own bathroom and a balcony.","A bedroom suite with a reading corner and a walk-in closet."],["A guest suite with a lounge, a bath and a butler's bell.","A bedroom wing for visiting family, with its own kitchenette."]],
+ bath:["🛁","Bathroom",["A remodelled bathroom with new tile and a good shower.","A clean bathroom with a tub and a bright window."],["A marble bathroom with a soaking tub and a steam shower.","A spa bathroom with heated floors and two sinks."],["A bath hall with a stone tub older than the city.","A bathroom with a view, a sauna and a cold plunge."]],
+ study:["📚","Study",["A spare room that works as an office.","A small study with a desk under the window."],["A panelled study with a desk that has seen deals made.","A library with a ladder and a hidden door behind the shelves."],["A glass-walled study over a view no one else can see.","A private office with a vault in the floor and a second way out."]],
+ garage:["🚗","Garage",["A one-car garage with a workbench.","A carport and a shed at the side."],["A three-car garage with an epoxy floor and chargers.","An underground garage with a car lift."],["A car gallery for twenty, lit like a museum.","A garage under the lawn with a tunnel to the road."]],
+ cinema:["🎬","Cinema",["A den with a big screen and a deep sofa.","A family room with a projector."],["A home cinema for twelve with velvet seats.","A screening room with a bar at the back."],["A cinema bunker with motion seats and its own sound engineer.","A private theatre with a balcony and a stage."]],
+ wine:["🍷","Wine room",["A rack under the stairs for a few good bottles.","A cool cupboard that keeps the wine for Sunday."],["A wine room behind glass for a thousand bottles.","A cellar with a tasting table and stone walls."],["A wine cave cut into the rock, two thousand bottles in archival niches.","A cellar with a vault for the bottles nobody drinks."]],
+ gym:["🏋️","Gym",["A corner with weights and a mat.","A garage corner turned into a gym."],["A gym with glass doors to the pool.","A training room with a boxing bag and a sauna."],["A sports wing with a court, a pool and a trainer's office.","A gym the size of a club, with a recovery suite."]],
+ spa:["🧖","Spa",["A hot tub on the patio.","A bathroom with a jet tub."],["A spa with a sauna, a steam room and a cold plunge.","A wellness room with a salt wall and a massage table."],["A wellness compound with onsen pools and a cryotherapy room.","A Roman bath hall under a glass roof."]],
+ staff:["🤵","Staff quarters",["—","—"],["Staff rooms behind the kitchen with their own entrance.","A small apartment over the garage for the housekeeper."],["A staff wing with its own kitchen and twelve rooms.","Quarters for the household, out of sight and out of hearing."]],
+ guest:["🏠","Guest house",["—","—"],["A two-room guest house by the pool.","A casita at the end of the garden."],["A guest lodge with its own utilities and its own gate.","A guest villa that would be the best house on any other street."]],
+ terrace:["🌇","Terrace",["A small balcony with room for two chairs.","A patio with a table and a grill."],["A roof terrace with a fire pit and a view.","A terrace that wraps around the house."],["A sky terrace with a pool that hangs over the city.","Terraces on three levels, each with its own view."]],
+ barn:["🐎","Barn & stables",["A small barn with two stalls.","A tack shed and a corral."],["Stables for twelve horses with a tack room.","A barn with a hayloft and a covered arena."],["A stable complex with a vet room and a polo field.","Stables in stone with a clock tower."]],
+ boat:["⚓","Boathouse",["A shed for kayaks by the water.","A rack for boards and a rinse shower."],["A boathouse with a slip and a lounge above.","A private dock with a lift for the speedboat."],["A boathouse with a berth for a yacht.","A marina of its own behind the breakwater."]],
+ units:["🏢","Units",["Units with a kitchen, a bath and a bedroom each.","Small units rented by the month."],["Modern units with balconies and in-unit laundry.","Units on every floor around a courtyard."],["Units with private lifts and concierge service.","A tower of units, each one a penthouse of its own."]],
+ laundry:["🧺","Laundry & storage",["A coin laundry in the basement and a cage of storage lockers, one per unit.","Two washers, two dryers and a notice board full of lost keys."],["A bright laundry room with card machines and a parcel room next to it.","Storage rooms on every floor and a parcel locker in the lobby."],["A valet laundry service and climate-controlled storage for every resident.","A parcel room with a clerk, and wine lockers in the cellar."]],
+ lot:["🅿️","Parking & courtyard",["An asphalt lot behind the building and a courtyard with two benches and a palm.","Carports along the alley and a courtyard where the kids play."],["An underground garage with a gate and a planted courtyard with a barbecue.","Two levels of parking and a courtyard pool."],["A valet garage, a roof garden and a courtyard with a fountain.","Parking for a hundred cars and a garden on the roof with the whole city below."]]};
+/* staffing: [role, icon, name, wage a month] */
+const STAFF52 = [["head","🎩","Head of staff",0],["house","🧹","Housekeeper",3200],["cook","👨‍🍳","Cook / chef",4500],["garden","🌳","Gardener",2800],["drive","🚘","Driver",3500],["sec","🛡️","Security",4200],
+	["butler","🤵","Butler",6000],["nanny","🧸","Nanny",3800],["maint","🔧","Maintenance",3600],["pool","🏊","Pool technician",2400],["stable","🐎","Stable hand",2600],["capt","⚓","Boat captain",6500],["conc","🛎️","Concierge",3000],["mgr","🏢","Building manager",4800]];
+/* the 30 criminal upgrades: [id, icon, name, what it is, share of the price, at least, days, min tier, effect {fed/self per month · meet/risk/seize % · loy/trust per month · fear/resp once · cell}] */
+const UP52 = [
+ ["tunnel","🕳️","Secret escape tunnel","A tunnel from the wine cellar to a neighbour's garage two streets away. The men watching the front gate watch an empty house.",.03,60000,30,2,{self:1,meet:1}],
+ ["arms","🔫","Weapons room","A steel room behind the gun-safe wall: rifles, vests, ammunition, and a man who keeps it clean.",.02,40000,14,1,{risk:2}],
+ ["secr","📹","Security room","Twenty cameras, a wall of screens and two men on shifts. Nobody reaches the door without being seen twice.",.015,30000,10,1,{meet:2,self:.5}],
+ ["panic","🛡️","Panic room","Ballistic steel, its own air and a satellite phone. When the doors break, Luis does not.",.02,50000,14,2,{meet:1,risk:1}],
+ ["sweep","📡","Bug-swept walls","Copper mesh in the walls, a jammer in the attic and a sweep every Monday. The feds hear only the dishwasher.",.015,35000,10,2,{fed:.5,meet:1}],
+ ["count","💵","Counting room","Bill counters, vacuum sealers and a scale that never lies. Cash comes in dirty and leaves in neat bricks.",.015,30000,7,1,{seize:1}],
+ ["vault","🏦","Floor vault","A vault under the kitchen floor, poured in one night. The money the feds cannot find, they cannot seize.",.025,60000,21,2,{seize:2}],
+ ["cell","⛓️","Soundproof basement cell","A room with no window, foam on the walls and a drain in the floor. A guest kept here makes no noise. (Holds a prisoner: Missions › The Circle.)",.02,45000,10,2,{cell:1}],
+ ["dock","🚤","Smuggler's dock","A boathouse with a false floor and a slip for a fast boat. Shipments land at night between the buoys.",.03,80000,30,2,{seize:1,risk:1},"beach"],
+ ["strip","🛬","Hidden airstrip","A dirt strip behind the orchard, lights that switch on for four minutes. A light plane lands and leaves before anyone wakes.",.04,150000,45,3,{seize:2},"ranch"],
+ ["heli","🚁","Unmarked helipad","A helipad under a lawn that rolls back. Luis leaves the city without a single car following.",.03,120000,30,3,{self:1,meet:1}],
+ ["chapel","⛪","Blood chapel","A small chapel with candles and a Bible on the altar. The oath is sworn here, and made men do not forget it.",.015,30000,14,2,{loy:1,resp:1}],
+ ["war","🗺️","War room","A long table, maps on the walls, phones that are not phones. Every job is planned twice before anyone leaves.",.02,40000,14,2,{risk:2}],
+ ["safeh","🛏️","Safe rooms for the men","Four rooms behind the staff wing for men who need to disappear for a while. The wanted sleep here, and the cases go quiet.",.02,40000,14,2,{self:1}],
+ ["doc","✒️","Document room","A forger's table, stamps from three countries and a passport printer. Names change here.",.02,50000,21,3,{fed:.5,risk:1}],
+ ["shred","🔥","Furnace & shredder","An incinerator in the boiler room that eats paper, hard drives and clothes. Evidence leaves as smoke.",.01,25000,7,1,{fed:.5}],
+ ["kennel","🐕","Guard-dog kennels","Six dogs that bark once and bite twice. Strangers do not climb this wall.",.008,15000,7,1,{meet:1,self:.5}],
+ ["gate","🚧","Ram-proof gates","Crash bollards, a steel gate and a guardhouse with bulletproof glass. Cars stop where we tell them to.",.015,30000,10,2,{meet:2}],
+ ["watch","🗼","Watchtower","A tower disguised as a chimney with a man and a rifle scope in it. We see the cars coming before they turn the corner.",.015,35000,14,3,{risk:1,meet:1}],
+ ["comms","☎️","Clean phone room","A room of burner phones, encrypted lines and a radio. Orders leave here without a trace.",.015,30000,7,2,{fed:.5,risk:1}],
+ ["lab","⚗️","Hidden cook room","A sealed room with its own air, behind the pool house. Small batches for friends — and a smell nobody outside can follow.",.025,60000,21,2,{fear:1,seize:1}],
+ ["stash","📦","Product stash wall","A false wall in the garage that holds a hundred kilos. The drug dogs walk past it.",.02,40000,10,1,{seize:1}],
+ ["meet","🍷","Sit-down room","A soundproof dining room for the families' meetings. Nobody brings a phone; nobody leaves angry.",.02,40000,14,2,{meet:2,resp:1}],
+ ["infirm","🩺","Private infirmary","A surgery behind the gym with a doctor on call. Bullets come out here, not at a hospital that calls the police.",.02,50000,14,2,{risk:1,loy:.5}],
+ ["fam","🧸","Family safe wing","A wing for the family with its own gate and guards. Nonna sleeps soundly; the business stays at the other end.",.015,30000,14,2,{trust:1}],
+ ["blind","🌳","Blind-spot gardens","Hedges and trees planted so that no lens from the road or the sky can see the yard.",.01,20000,10,1,{self:.5,fed:.25}],
+ ["decoy","🚗","Decoy garage","Three identical cars and a second exit. The tail always follows the wrong one.",.015,35000,10,2,{self:1}],
+ ["grave","⚰️","Quiet acre","A corner of the land nobody digs in but us. What goes in there stays.",.01,25000,7,3,{fear:2},"ranch villa"],
+ ["broad","📻","Police scanner room","Scanners, a man who knows the codes and a list of every unmarked car in the county.",.01,20000,7,1,{risk:1,self:.5}],
+ ["throne","👑","The Don's study","A study with a desk carved from Sicilian oak and a chair nobody else sits in. The men come here to kiss the ring.",.02,60000,21,3,{resp:2,loy:.5}]];
+</script>
+<script>
+/* ================= v52 (2): the market, our estates, the home, the 30 upgrades, the pages and the estate popup ================= */
+function v52Fix(g){if(!g)return g;const V=g.v52=g.v52||{};V.own=V.own||[];V.home=V.home||"";V.seq=V.seq||0;V.log=V.log||[];V.mig=V.mig||0;return g;}
+const _ns52=newState; newState=function(){return v52Fix(_ns52.apply(this,arguments));};
+const _up52=upgrade; upgrade=function(g){const r=_up52.apply(this,arguments);try{v52Fix(r||g);}catch(e){}return r;};
+try{if(typeof G!=="undefined"&&G)v52Fix(G);}catch(e){}
+function log52(s){try{const L=G.v52.log;L.unshift({t:Math.floor(G.t),s});if(L.length>80)L.length=80;log("money",s);}catch(e){}}
+OUT14.estate52="🏡 Estates (upkeep, staff, upgrades)";try{OUTACC36.estate52="hold";}catch(e){}
+
+/* ---------- the listings: derived from the seed and the month, never stored ---------- */
+const MK52 = {k:"",l:null};
+function life52(i){return V52.life[0]+Math.floor(frac(G.seed,"lf52",i)*(V52.life[1]-V52.life[0]+1));}
+function ep52(i){const lf=life52(i),off=Math.floor(frac(G.seed,"of52",i)*lf);return {ep:Math.floor((Math.floor((G.t||0)/30)+off)/lf),lf,off};}
+function listing52(i,ep){const r=rng(G.seed+"|l52|"+i+"|"+ep),PL=places52(),la=r()<V52.laShare,pool=PL.filter(p=>!!p.la===la),pl=pool[Math.floor(r()*pool.length)];
+	let tier=clamp(pl.w+[-1,0,0,0,1][Math.floor(r()*5)],1,5),C=[];while(tier>=1){C=PROP22.filter(P=>P.rows.some(x=>x[0]===tier)&&fits52(P,pl));if(C.length)break;tier--;}
+	if(!C.length)return null;const P=C[Math.floor(r()*C.length)],row=P.rows.find(x=>x[0]===tier),q=r();
+	const addr=pl.la?(1+Math.floor(r()*9800))+" "+pick(r,STREETS52):(1+Math.floor(r()*180))+" "+pick(r,ROADW52)+" "+pick(r,pl.nms||["Rossi"])+", "+pick(r,pl.areas);
+	return {id:"L"+i+"."+ep,key:pl.key,t:P.id,tier,n:row[1],price:Math.round((row[2]+q*(row[3]-row[2]))/1000)*1000,rent:Math.round((row[6]+q*(row[7]-row[6]))/50)*50,addr,q:Math.round(q*1000)/1000};}
+function market52(){ready52();const k=Math.floor((G.t||0)/30)+"|"+G.seed+"|"+G.v52.own.length;if(MK52.k===k)return MK52.l;const out=[],taken=new Set(G.v52.own.map(o=>o.L.id));
+	for(let i=0;i<V52.slots;i++){const e=ep52(i),L=listing52(i,e.ep);if(!L||taken.has(L.id))continue;L.end=((e.ep+1)*e.lf-e.off)*30;L.fresh=(e.ep*e.lf-e.off)*30>=Math.floor((G.t||0)/30)*30;out.push(L);}
+	out.sort((a,b)=>b.price-a.price);MK52.k=k;MK52.l=out;return out;}
+function findL52(id){return market52().find(x=>x.id===id)||null;}
+const P52=id=>PROP22.find(x=>x.id===id);
+const ri52=L=>{const P=P52(L.t);return Math.max(0,P.rows.findIndex(x=>x[0]===L.tier));};
+
+/* ---------- everything about one estate (derived from its id) ---------- */
+const BEDS52={row:[2,3,3],sfh:[2,3,4,5],dup:[4,5,6,6],apt:[1,0,1,2,3],floor:[3,4,4,5,6],cplx:[8,12,24,56,80],villa:[3,4,5,6,9],beach:[3,4,6,8],pent:[2,3,4,5],ranch:[3,4,5,8]};
+const IN52={row:[900,1300,1900],sfh:[950,1700,2700,4200],dup:[1700,2400,3300,4800],apt:[600,520,850,1600,4200],floor:[2600,3400,4800,7000,12500],cplx:[5200,8400,17000,42000,64000],villa:[3200,5200,8500,15000,32000],beach:[2200,4500,10000,22000],pent:[2200,3800,6800,12500],ranch:[2600,5200,9500,22000]};
+const OUT52={row:[["yard",450],["yard",650],["yard",900]],sfh:[["ac",.08],["ac",.15],["ac",.3],["ac",.6]],dup:[["ac",.1],["ac",.15],["ac",.25],["ac",.4]],apt:[["bal",40],["bal",0],["bal",80],["bal",300],["ter",1200]],
+	floor:[["bal",0],["ter",200],["ter",600],["ter",1500],["ter",4000]],cplx:[["ac",.3],["ac",.5],["ac",.9],["ac",1.6],["ac",2.5]],villa:[["ac",.5],["ac",1.2],["ac",3],["ac",8],["ac",25]],beach:[["ac",.3],["ac",.8],["ac",2],["ac",6]],
+	pent:[["ter",600],["ter",1500],["ter",3000],["ter",6000]],ranch:[["ac",2.5],["ac",7.5],["ac",60],["ac",1500]]};
+const DC52 = new Map();
+function det52(L){if(!L)return null;const c=DC52.get(L.id);if(c&&c.k===G.seed)return c.d;const r=rng(G.seed+"|d52|"+L.id),P=P52(L.t),ri=ri52(L),tier=L.tier,tg=TG52(tier),pl=place52(L.key)||{n:"?",city:"?",areas:["the area"],cont:"na",la:1,ctry:"USA"};
+	/* features */
+	const el=FEAT52.filter(f=>f[0]<=tier&&f[1]>=tier&&(!f[5]||f[5].split(" ").includes(P.id))),fe=[];const pool=el.slice();const nF=Math.min(pool.length,4+tier*2);
+	for(let i=0;i<nF;i++){const j=Math.floor(r()*pool.length);fe.push(pool.splice(j,1)[0]);}
+	fe.sort((a,b)=>b[0]-a[0]);const hf=new Set(fe.map(f=>f[4]).filter(Boolean));
+	/* the numbers */
+	const beds=(BEDS52[P.id]||[])[ri]!=null?BEDS52[P.id][ri]:3,apts=["apt","floor","pent","cplx"].includes(P.id);
+	const inside=Math.round((IN52[P.id]||[2000])[ri]*(.9+r()*.2)/10)*10,o=(OUT52[P.id]||[])[ri]||["ac",.2];
+	const out=o[0]==="ac"?{v:Math.round(o[1]*(.85+r()*.3)*100)/100,u:"acres"}:{v:Math.round(o[1]*(.85+r()*.3)/10)*10,u:o[0]==="yard"?"sq ft of yard":o[0]==="bal"?"sq ft of balcony":"sq ft of terrace"};
+	const baths=P.id==="cplx"?beds:Math.max(1,tier>=3?beds+(tier>=4?1:0):Math.ceil(beds/2)),units=P.id==="cplx"?beds:P.id==="dup"?2:P.id==="floor"?[4,2,1,1,1][ri]:0;
+	/* the rooms */
+	const g=tier<=2?0:tier<=4?1:2,R=[],room=(k,n,txt)=>{const D=ROOM52[k];if(!D)return;const t=D[2+g];const s=pick(r,t);if(s==="—")return;R.push({k,ic:D[0],n:n||D[1],d:s});};
+	room("foyer");if(P.id==="cplx"){room("units",units+" units");room("laundry");room("lot");}else{room("living");room("kitchen");if(beds>=2||tier>=2)room("dining");room("primary");if(beds>1)room("bedroom",(beds-1)+" more bedroom"+(beds>2?"s":""));}
+	if(P.id==="apt"&&beds===0)R.splice(R.findIndex(x=>x.k==="primary"),1,{k:"primary",ic:"🛏️",n:"Studio sleeping alcove",d:"A sleeping alcove behind a curtain, with the city at the window."});
+	room("bath",baths+" bathroom"+(baths>1?"s":""));if(tier>=2&&P.id!=="cplx")room("study");if(!apts||tier>=3)room("garage");
+	if(hf.has("cinema")||tier>=4)room("cinema");if(hf.has("cellar"))room("wine");if(hf.has("gym")||tier>=4)room("gym");if(hf.has("spa"))room("spa");
+	if(tier>=4&&!apts)room("staff");if(tier>=4&&["villa","ranch","beach"].includes(P.id))room("guest");if(hf.has("terrace")||hf.has("view")||["pent","floor","beach"].includes(P.id))room("terrace");
+	if(P.id==="ranch"||hf.has("stables"))room("barn");if(hf.has("dock")||hf.has("boat"))room("boat");
+	/* staff */
+	const S={},add=(k,n)=>{if(n>0)S[k]=(S[k]||0)+n;},house=!apts;
+	if(tier===2&&house)add("house",1);
+	if(tier===3){add("house",1);if(house)add("garden",1);if(hf.has("pool"))add("pool",1);}
+	if(tier===4){add("house",2);add("cook",1);if(house){add("garden",2);add("sec",2);add("maint",1);}add("drive",1);add("nanny",1);if(hf.has("pool"))add("pool",1);}
+	if(tier===5){add("butler",1);add("house",house?6:3);add("cook",2);if(house){add("garden",5);add("maint",2);}add("sec",house?8:4);add("drive",2);add("nanny",2);if(hf.has("pool"))add("pool",1);}
+	if(P.id==="ranch")add("stable",[1,2,4,8][ri]||2);if(hf.has("dock")||hf.has("boat"))add("capt",tier>=3?1:0);if(P.id==="cplx"){add("mgr",1);add("maint",ri>=2?2:1);if(tier>=3)add("conc",tier>=5?3:1);}
+	if(["floor","pent"].includes(P.id)&&tier>=2)add("conc",1);
+	const nS=Object.values(S).reduce((a,b)=>a+b,0);let head=null;
+	if(nS>=1){const NP=(pl.la||!ABROAD_N[pl.cont])?[FIRST,LAST]:ABROAD_N[pl.cont];head={n:pick(r,NP[0])+" "+pick(r,NP[1]),t:nS===1?(S.conc?"Concierge (the only staff)":"Housekeeper (the only staff)"):tier>=5?"Majordomo":tier>=4?"House manager":P.id==="cplx"?"Building manager":"Housekeeper and head of staff"};}
+	const wages=Object.entries(S).reduce((t,[k,n])=>t+n*((STAFF52.find(x=>x[0]===k)||[0,0,0,0])[3]),0);
+	/* the eight sentences */
+	const W=WALK52[tg],X={type:L.n,street:L.addr.replace(/^\d+\s*/,"").split(",")[0],area:pl.la?pl.n:(L.addr.split(", ")[1]||pl.n),city:pl.city,f1:(fe[0]||[0,0,0,"garden"])[3].toLowerCase(),f2:(fe[1]||fe[0]||[0,0,0,"terrace"])[3].toLowerCase(),tex:pick(r,TEX52[tg])};
+	const take=(arr,n)=>{const a=arr.slice(),o2=[];for(let i=0;i<n&&a.length;i++)o2.push(a.splice(Math.floor(r()*a.length),1)[0]);return o2;};
+	const fill=s=>{s=s.replace(/\{(\w+)\}/g,(m,k)=>X[k]!=null?X[k]:m);return s.charAt(0).toUpperCase()+s.slice(1);};
+	const desc=[...take(W.first,2),...take(W.arch,3),...take(W.feat,2),...take(W.fin,1)].map(fill).map(s=>/[.!?]$/.test(s)?s:s+".");
+	const tex=take(TEX52[tg],3),nb=pick(r,NB52[tg]),terms=pick(r,TERMS52[tg]).replace("{price}",money(L.price));
+	const d={P,pl,tier,tg,fe,hf,beds,baths,units,inside,out,rooms:R,staff:S,nS,head,wages,desc,tex,nb,terms};DC52.set(L.id,{k:G.seed,d});if(DC52.size>400)DC52.delete(DC52.keys().next().value);return d;}
+function keepCost52(o){const d=det52(o.L);return Math.round(d.wages+o.L.price*V52.mnt);}
+function value52(o){return Math.round(o.L.price*V52.sell/1000)*1000;}
+const own52=id=>G.v52.own.find(o=>o.id===id)||null;
+const isLA52=L=>(L.key||"").startsWith("la:");
+function placeTxt52(L){const p=place52(L.key);return p?(p.la?p.n+", Los Angeles":p.n+", "+p.ctry):"";}
+
+/* ---------- buying, using, selling ---------- */
+const ACT52 = {};
+function do52(k,...a){if(MAPWIN){post(window.opener,{gg:"cmd",c:"act52",a:[k,...a]});toast("Sent to the management screen.");return;}const f=ACT52[k];if(f)return f(...a);}
+CMDS.act52=(k,...a)=>do52(k,...a);
+function pay52(n,what,dist){let need=n;const a=Math.min(need,clean());payClean(a);need-=a;if(need>0){G.dirty-=need;G.heatSelf=(G.heatSelf||0)+need/V52.heatPer;
+	if(need>=V52.caseAt&&typeof case17Add==="function")try{case17Add("money",`A ${money(need)} cash share in the purchase of ${what}.`,need>1e6?12:6,dist||"sla",{});}catch(e){}}return need;}
+ACT52.buy=(lid)=>{const L=findL52(lid);if(!L){toast("That listing is gone.");return;}if(clean()+G.dirty<L.price){toast("Not enough money: "+money(L.price)+".");return;}
+	const pl=place52(L.key),dirty=pay52(L.price,L.n.toLowerCase(),pl&&pl.dist);book14("build",L.price);const V=G.v52,o={id:"e"+(++V.seq),L:Object.assign({},L),use:"keep",up:{},bought:Math.floor(G.t),price:L.price,dirty};delete o.L.end;delete o.L.fresh;V.own.push(o);MK52.k="";
+	log52(`🏡 Bought ${L.n} — ${placeTxt52(L)} — for ${money(L.price)}.`);alert({ic:P52(L.t).ic,cat:"money",title:"Bought: "+L.n,lines:[`${placeTxt52(L)} · ${money(L.price)}, turnkey.${dirty>0?" "+money(dirty)+" of it was cash — heat went up"+(dirty>=V52.caseAt?" and a money case noticed":"")+".":" Paid clean."}`,"Operations › Estate › Our Homes: keep it, rent it out, make it home, add the upgrades."]});
+	celebrate("ACQUIRED");sync52();renderAll();return o.id;};
+ACT52.use=(id,u)=>{const o=own52(id);if(!o||!["keep","rent"].includes(u))return;if(u==="rent"&&G.v52.home===id)ACT52.florence(1);o.use=u;log52(`${u==="rent"?"💵 Let":"🔑 Kept"}: ${o.L.n}.`);sync52();renderAll();};
+ACT52.sell=(id)=>{const o=own52(id);if(!o)return;const V43=G.v43b;if(V43&&V43.trips.some(t=>t.k==="est"&&(t.st==="set"||t.st==="on")&&(V43.homes.find(h=>h.id===t.pid)||{}).v52===id)){toast("A stay is booked there.");return;}
+	if(G.v52.home===id)ACT52.florence(1);const v=value52(o);G.bank+=v;G.v52.own=G.v52.own.filter(x=>x!==o);MK52.k="";log52(`🏷️ Sold ${o.L.n} for ${money(v)}.`);alert({ic:"🏷️",cat:"money",title:"Sold: "+o.L.n,lines:[`${money(v)} clean (${Math.round(V52.sell*100)}% of the price; the upgrades add nothing).`]});sync52();renderAll();};
+/* the home */
+function homeName52(){const o=own52(G.v52.home);return o?o.L.n+" — "+placeTxt52(o.L):(HOMES19[0]||{}).n;}
+function homeLv52(o){return V52.homeLv[o.L.tier]||1;}
+function homeWhy52(o){if(!o)return "Not ours.";if(!isLA52(o.L))return "The family lives in Los Angeles: only an estate in LA can be home.";if(o.use==="rent")return "It is let to tenants — keep it for us first.";if(G.v52.home===o.id)return "This is home.";
+	const lk=homeLock(homeLv52(o));return lk.length?"Needs "+lk.join(", ")+".":"";}
+ACT52.home=(id)=>{const o=own52(id),why=homeWhy52(o);if(why){toast(why);return;}const L0=G.home19.lvl,L=homeLv52(o);G.v52.home=id;G.home19.lvl=L;G.rep.image=(G.rep.image||0)+(HOMES19[L].img-HOMES19[L0].img);if(L>L0)G.rep.respect=(G.rep.respect||0)+1;
+	log52(`🏡 The family moves: ${o.L.n}.`);alert({ic:"🏡",imp:1,cat:"ops",title:"The family moves: "+o.L.n,lines:[placeTxt52(o.L)+". Image "+(HOMES19[L].img-HOMES19[L0].img>=0?"+":"")+(HOMES19[L].img-HOMES19[L0].img)+".","Family only — the business stays outside these walls."]});
+	try{homeEvent(L0===0?0:1);}catch(e){}renderAll();};
+ACT52.florence=(quiet)=>{const L0=G.home19.lvl;G.v52.home="";G.home19.lvl=0;G.rep.image=(G.rep.image||0)+(HOMES19[0].img-HOMES19[L0].img);if(!quiet){log52("🏠 Back to the Florence house.");toast("🏠 Back to the Florence house.");}renderAll();};
+/* the upgrades */
+function upCost52(o,U){return Math.max(U[5],Math.round(o.L.price*U[4]/1000)*1000);}
+function upFits52(o,U){if(o.L.tier<U[7])return "Needs "+TIERN52[U[7]].toLowerCase()+" or more.";if(U[9]&&!U[9].split(" ").includes(o.L.t))return "Only on a "+U[9].split(" ").map(t=>P52(t).n.toLowerCase()).join(" or ")+".";return "";}
+ACT52.up=(id,uid)=>{const o=own52(id),U=UP52.find(x=>x[0]===uid);if(!o||!U)return;if(o.up[uid]){toast("Already there.");return;}const no=upFits52(o,U);if(no){toast(no);return;}const c=upCost52(o,U);if(clean()+G.dirty<c){toast(money(c)+" needed.");return;}
+	payAny(c);book14("estate52",c);o.up[uid]={d0:Math.floor(G.t),d1:Math.floor(G.t)+U[6],done:0};log52(`${U[1]} ${U[2]} started at ${o.L.n} (${U[6]} days, ${money(c)}).`);toast(`${U[1]} ${U[2]}: ${U[6]} days.`);renderAll();};
+function fx52(){const T={fed:0,self:0,meet:0,risk:0,seize:0,loy:0,trust:0,cell:0};try{G.v52.own.forEach(o=>{if(o.use==="rent")return;Object.entries(o.up).forEach(([k,x])=>{if(!x.done)return;const U=UP52.find(u=>u[0]===k);if(!U)return;Object.entries(U[8]).forEach(([e,v])=>{if(T[e]!=null)T[e]+=v;});});});}catch(e){}
+	Object.keys(V52.caps).forEach(k=>T[k]=Math.min(V52.caps[k],T[k]));return T;}
+const FXN52={fed:["🦅","federal heat −{v} a month"],self:["🔥","own heat −{v} a month"],meet:["🤝","meeting risk −{v}%"],risk:["🎯","mission risk −{v}%"],seize:["📦","seizure risk −{v}%"],loy:["🩸","made men loyalty +{v} a month"],trust:["👪","family trust +{v} a month"],fear:["😨","Fear +{v} once"],resp:["⭐","Respect +{v} once"],cell:["⛓️","holds a prisoner"]};
+const fxTxt52=fx=>Object.entries(fx).map(([k,v])=>(FXN52[k]?FXN52[k][0]+" "+FXN52[k][1].replace("{v}",v):"")).join(" · ");
+
+/* ---------- the days and the 1st ---------- */
+let SY52=0;
+function ready52(){try{if(!G||!G.v52)return;if(!G.v52.mig)mig52();if(!SY52){SY52=1;sync52();}}catch(e){console.warn(e);}}
+function daily52(day){ready52();const V=G.v52;V.own.forEach(o=>Object.entries(o.up).forEach(([k,x])=>{if(x.done||day<x.d1)return;x.done=day;const U=UP52.find(u=>u[0]===k);if(!U)return;
+	if(U[8].fear)G.rep.fear=(G.rep.fear||0)+U[8].fear;if(U[8].resp)G.rep.respect=(G.rep.respect||0)+U[8].resp;log52(`${U[1]} ${U[2]} is ready at ${o.L.n}.`);
+	alert({ic:U[1],cat:"ops",title:U[2]+" — ready",lines:[o.L.n+" · "+placeTxt52(o.L),fxTxt52(U[8])]});}));
+	if(dateOf(day).d===1&&day>0){let rent=0,cost=0;V.own.forEach(o=>{if(o.use==="rent")rent+=o.L.rent;else if(!G.v43b||!G.v43b.homes.some(h=>h.v52===o.id))cost+=keepCost52(o);});
+		if(rent){G.bank+=rent;}if(cost){payAny(cost);book14("estate52",cost);}
+		const F=fx52();if(F.fed)G.heatFed=Math.max(0,(G.heatFed||0)-F.fed);if(F.self)G.heatSelf=Math.max(0,(G.heatSelf||0)-F.self);
+		if(F.loy)Object.keys(G.made||{}).forEach(n=>{const R=(G.recruits||{})[n];if(R)R.loy=Math.min(100,R.loy+F.loy);});if(F.trust)try{bump(FAMILY.map(f=>f[0]),F.trust);}catch(e){}
+		V.last={rent,cost,t:day};if(rent||cost)log52(`🏡 Estates: rent ${money(rent)} in, upkeep and staff ${money(cost)} out.`);}}
+const _dt52=dayTick; dayTick=function(day){const r=_dt52.apply(this,arguments);try{if(!MAPWIN&&G.v52)daily52(day);}catch(e){console.warn(e);}return r;};
+/* the bonuses in the mechanics */
+const _rk52=riskOf; riskOf=function(act,tgt,team,leader){const R=_rk52.apply(this,arguments);try{const F=fx52(),v=F.risk+(act==="meet"?F.meet:0);if(v>0&&R&&R.lines){R.lines.push(["🏡 Our estates (upgrades)",-v]);R.risk=clamp(R.risk-v,1,99);}}catch(e){}return R;};
+const _sz52=seizePct; seizePct=function(){let v=_sz52.apply(this,arguments);try{v=Math.min(92,v+fx52().seize);}catch(e){}return v;};
+if(typeof places46==="function"){const _pl52=places46;places46=function(){const out=_pl52.apply(this,arguments);try{G.v52.own.forEach(o=>{if(o.use==="rent"||!(o.up.cell&&o.up.cell.done))return;const pl=place52(o.L.key);
+	out.push({id:"e52:"+o.id,k:"safe",n:"🏡 "+o.L.n,dist:pl&&pl.dist?pl.dist:"sla",cell:true});});}catch(e){}return out;};}
+/* the old home ladder: the estate pays its own upkeep, and the events name the estate */
+const _hd52=homeDaily; homeDaily=function(day){const o=own52(G.v52&&G.v52.home),L=G.home19.lvl,H=HOMES19[L];if(!o||!H)return _hd52.apply(this,arguments);const mo=H.mo;H.mo=0;try{return _hd52.apply(this,arguments);}finally{H.mo=mo;}};
+const _he52=homeEvent; homeEvent=function(k){const o=own52(G.v52&&G.v52.home),H=HOMES19[G.home19.lvl];if(!o||!H)return _he52.apply(this,arguments);const n=H.n;H.n=o.L.n;try{return _he52.apply(this,arguments);}finally{H.n=n;}};
+
+/* ---------- old saves: the old home becomes one of our estates ---------- */
+const MIG52 = [null,["apt",3,"ktown"],["sfh",4,"culver"],["villa",4,"bev"],["villa",5,"pv"]];
+function mig52(){const V=G.v52;if(V.mig)return;V.mig=1;const L=(G.home19||{}).lvl||0;if(!L||V.home)return;const m=MIG52[L];if(!m)return;const H=HOMES19[L],P=P52(m[0]),row=P&&P.rows.find(x=>x[0]===m[1]);if(!row)return;
+	const key=place52("la:"+m[2])?"la:"+m[2]:(places52().filter(p=>p.la).sort((a,b)=>b.w-a.w)[0]||{}).key;
+	const o={id:"e"+(++V.seq),L:{id:"M"+L,key,t:m[0],tier:m[1],n:row[1],price:H.price,rent:Math.round((row[6]+row[7])/2/50)*50,addr:(100+L*37)+" "+STREETS52[(L*7)%STREETS52.length],q:.5},use:"keep",up:{},bought:Math.floor(G.t),price:H.price,dirty:0,mig:1};
+	V.own.push(o);V.home=o.id;log52(`🏡 ${H.n} is now on the books as ${o.L.n}.`);}
+
+/* ---------- 🏡 Our Estates (v43b) reads from the estates we own abroad ---------- */
+const K43_52={villa:"villa",beach:"beach",pent:"pent",ranch:"ranch",apt:"pent",floor:"pent",cplx:"pent",sfh:"villa",row:"villa",dup:"villa"};
+function sync52(){if(!G||!G.v43b||!G.v52)return;const V=G.v43b;const want=G.v52.own.filter(o=>!isLA52(o.L)&&o.use!=="rent"&&pl43b((o.L.key||"").slice(2)));
+	V.homes=V.homes.filter(h=>!h.v52||want.some(o=>o.id===h.v52));
+	want.forEach(o=>{let h=V.homes.find(x=>x.v52===o.id);const pid=o.L.key.slice(2),p=pl43b(pid);if(!h){h={id:"h52_"+o.id,pid,k:K43_52[o.L.t]||"villa",tier:o.L.tier,n:`${o.L.n} in ${p.n.replace(/,.*$/,"")}`,nm:o.L.n,price:o.L.price,upk:0,bought:o.bought,v52:o.id};V.homes.push(h);}h.upk=keepCost52(o);});}
+if(typeof feat43b==="function"){const _ft52=feat43b;feat43b=function(h){const f=_ft52.apply(this,arguments);try{if(h&&h.v52){const o=own52(h.v52);if(o)det52(o.L).hf.forEach(x=>f.add(x));}}catch(e){}return f;};}
+if(ACT43B&&ACT43B.sellHome){const _sh52=ACT43B.sellHome;ACT43B.sellHome=function(id){const h=(G.v43b.homes||[]).find(x=>x.id===id);if(h&&h.v52){ACT52.sell(h.v52);return;}return _sh52.apply(this,arguments);};}
+buyHome43b=function(){G.ui.f52=Object.assign(ui52(),{w:"abroad"});CLOSE32=0;$("#modal").classList.remove("on");manage("ops","Estate Market");};
+</script>
+<script>
+/* ================= v52 (3): the pages (Operations › Estate › Estate Market · Our Homes) and the estate popup ================= */
+function ui52(){G.ui.f52=G.ui.f52||{w:"all",t:0,k:""};return G.ui.f52;}
+const CONT52={na:"North America",sa:"South America",eu:"Europe",as:"Asia",af:"Africa",oc:"Oceania",me:"Middle East"};
+function pass52(L,U){const p=place52(L.key)||{};if(U.w==="la"&&!p.la)return false;if(U.w==="abroad"&&p.la)return false;if(CONT52[U.w]&&(p.la||p.cont!==U.w))return false;if(U.t&&L.tier!==U.t)return false;if(U.k&&L.t!==U.k)return false;return true;}
+const stars52=t=>"★".repeat(t)+"☆".repeat(5-t);
+function mkPage52(){const U=ui52(),all=market52(),L=all.filter(x=>pass52(x,U)),cash=clean()+G.dirty;
+	let h=head10("ops","Operations","The estate market: turnkey homes in Los Angeles and in the fifty places of the world. New listings every month; the dearer, the likelier in rich places.");
+	const conts=[...new Set(places52().filter(p=>!p.la).map(p=>p.cont))];
+	h+=`<div class="fl52"><span class="fx52l">Where</span>${[["all","🌍 All"],["la","🌴 Los Angeles"],["abroad","✈️ Abroad"],...conts.map(c=>[c,CONT52[c]||c])].map(([k,l])=>`<button class="chip ${U.w===k?"on":""}" data-w52="${k}">${l}</button>`).join("")}</div>
+		<div class="fl52"><span class="fx52l">Wealth</span><button class="chip ${!U.t?"on":""}" data-t52="0">All</button>${[1,2,3,4,5].map(t=>`<button class="chip ${U.t===t?"on":""}" data-t52="${t}">${"★".repeat(t)} ${TIERN52[t].replace(" wealth","")}</button>`).join("")}</div>
+		<div class="fl52"><span class="fx52l">Type</span><button class="chip ${!U.k?"on":""}" data-k52="">All</button>${PROP22.map(P=>`<button class="chip ${U.k===P.id?"on":""}" data-k52="${P.id}">${P.ic} ${esc(P.n)}</button>`).join("")}</div>`;
+	h+=sum10([card10("🏷️","Listings shown",L.length+" / "+all.length),card10("🆕","New this month",L.filter(x=>x.fresh).length),card10("💎","Dearest",L[0]?money(L[0].price):"—"),card10("🪙","Cheapest",L.length?money(L[L.length-1].price):"—"),card10("🏡","Ours",G.v52.own.length),card10("💵","To spend",money(cash),cash>=(L[L.length-1]||{price:0}).price?"ok":"bad")]);
+	if(!L.length)return h+`<p class="small">Nothing on the market with these filters this month — new listings come on the 1st.</p>`;
+	h+=`<div class="fe52">${L.slice(0,4).map(x=>{const P=P52(x.t),d=det52(x);return `<div class="lc52 t${x.tier}" data-e52="L:${x.id}"><div class="lp52">${picBox("estate52:"+x.id,`<i>${P.ic}</i>`,"lpp52")}<span class="ls52">${stars52(x.tier)}</span></div>
+		<b>${esc(x.n)}</b><small>📍 ${esc(placeTxt52(x))}</small><small>${num(d.inside)} sq ft · ${d.beds?d.beds+" bd · ":""}${d.nS?d.nS+" staff · ":""}${d.fe.length} features</small><em>${money(x.price)}</em></div>`;}).join("")}</div>`;
+	h+=`<h3>Every listing ${ii("Sorted dearest first; click a column to sort, the filter box searches every row. Listings stay one to three months; prices are the owner's estate table (turnkey totals). [DECIDED] The rent shown is what tenants would pay us a month after expenses.")}</h3>`;
+	h+=T(["Estate","Where","Wealth","Type","Price","Rent if let","Inside","Bedrooms","Staff","On the market",""],L.map(x=>{const P=P52(x.t),d=det52(x),days=Math.max(0,Math.ceil(x.end-G.t));
+		return [`<a class="lnk" data-e52="L:${x.id}">${P.ic} ${esc(x.n)}</a>${x.fresh?` <span class="pill gold">NEW</span>`:""}`,esc(placeTxt52(x)),`<span data-tip="${TIERN52[x.tier]}">${"★".repeat(x.tier)}</span>`,esc(P.n),money(x.price),money(x.rent)+"/mo",num(d.inside)+" sq ft",d.units&&x.t==="cplx"?d.units+" units":d.beds||"studio",d.nS||"—",days+" days",
+			`<button class="buy ${cash>=x.price?"g":"r"}" data-e52="L:${x.id}">VIEW</button>`];}));
+	return h;}
+function bindMk52(){const v=$("#v-ops");if(!v)return;const U=ui52();
+	v.querySelectorAll("[data-w52]").forEach(b=>b.onclick=()=>{U.w=b.dataset.w52;renderPage("ops");});v.querySelectorAll("[data-t52]").forEach(b=>b.onclick=()=>{U.t=+b.dataset.t52;renderPage("ops");});
+	v.querySelectorAll("[data-k52]").forEach(b=>b.onclick=()=>{U.k=b.dataset.k52;renderPage("ops");});picFill(v);}
+function ohPage52(){ready52();const V=G.v52,O=V.own,F=fx52(),home=own52(V.home),rent=O.filter(o=>o.use==="rent").reduce((t,o)=>t+o.L.rent,0),cost=O.filter(o=>o.use!=="rent").reduce((t,o)=>t+keepCost52(o),0);
+	let h=head10("ops","Operations","Our homes: where Luis and the family live, every estate we own, what it costs or brings, and the criminal upgrades inside.");
+	h+=sum10([card10("🏡","Home",esc(home?home.L.n:"The Florence house")),card10("🏘️","Estates",O.length),card10("💎","Worth (sale)",money(O.reduce((t,o)=>t+value52(o),0))),card10("💵","Rent in a month",money(rent),rent?"ok":""),card10("🧾","Upkeep & staff a month",money(cost),cost?"bad":""),card10("🗝️","Upgrades done",O.reduce((t,o)=>t+Object.values(o.up).filter(x=>x.done).length,0))]);
+	/* the home card (the Home section, moved here) */
+	const H=HOMES19[G.home19.lvl]||HOMES19[0];
+	h+=`<div class="hm52"><div class="hmc52"><span class="nl40">LUIS'S HOME</span><b>${home?P52(home.L.t).ic+" "+esc(home.L.n):"🏠 "+esc(HOMES19[0].n)}</b><small>${home?esc(home.L.addr+" · "+placeTxt52(home.L)):"Florence Ave, South LA — Nonna two blocks away, the pizzeria three."}</small>
+		<small>Home level ${G.home19.lvl} of 4 ${ii("The home level follows the estate's wealth: low 1, mid 2, high and luxury 3, extreme 4. It gives what the old Home ladder gave: Image, safer meetings (−2% a level), garage space, family trust +1 a month from level 2, made men loyalty +1 a month from level 3, and federal heat (+0.5, +1 at level 4) because wealth is noticed. Needs the Respect and Image of that level. [DECIDED: the Home section moves into the estate market]")} · Image ${G.rep.image||0} · Respect ${G.rep.respect||0}</small>
+		<span class="bt52">${home?`<button class="btn ghost" data-e52="o:${home.id}">📜 Open the estate</button><button class="buy r" data-fl52="1">🏠 BACK TO FLORENCE</button>`:`<button class="buy g" data-go52="mk">🏷️ FIND A HOME ON THE MARKET</button>`}</span></div>
+		<div class="hmc52 fx"><span class="nl40">WHAT OUR ESTATES GIVE ${ii("The criminal upgrades of every estate we keep (not the ones let to tenants), added up and capped: federal heat −"+V52.caps.fed+", own heat −"+V52.caps.self+", meetings −"+V52.caps.meet+"%, missions −"+V52.caps.risk+"%, seizure −"+V52.caps.seize+"%, loyalty +"+V52.caps.loy+", trust +"+V52.caps.trust+" a month. [PROPOSED]")}</span>
+		${Object.entries(F).filter(([k,v])=>v>0&&k!=="cell").map(([k,v])=>`<span class="pill gold">${FXN52[k][0]} ${FXN52[k][1].replace("{v}",Math.round(v*10)/10)}</span>`).join("")||`<small>No upgrades yet — open an estate › 🗝️ Upgrades.</small>`}${F.cell?`<span class="pill gold">⛓️ ${F.cell} cell${F.cell>1?"s":""} for prisoners</span>`:""}</div></div>`;
+	if(!O.length)return h+`<p class="small">We own no estate yet. 🏷️ The market lists homes in Los Angeles and abroad every month.</p><div class="bt52"><button class="buy g" data-go52="mk">🏷️ OPEN THE ESTATE MARKET</button></div>`;
+	h+=`<h3>Our estates ${ii("KEEP: for us — stays (abroad, Reputation › Vacations › Our Estates), the home (LA), the upgrades work; we pay the staff and the upkeep ("+(V52.mnt*100).toFixed(2)+"% of the price a month). RENT OUT: tenants pay us rent on the 1st and the staff; the upgrades rest. SELL: "+Math.round(V52.sell*100)+"% of the price, clean. [PROPOSED]")}</h3>`;
+	h+=T(["Estate","Where","Wealth","Use","A month","Upgrades","",""],O.map(o=>{const P=P52(o.L.t),pl=place52(o.L.key),nU=Object.values(o.up),done=nU.filter(x=>x.done).length;
+		return [`<a class="lnk" data-e52="o:${o.id}">${P.ic} ${esc(o.L.n)}</a>${V.home===o.id?` <span class="pill ok">🏡 HOME</span>`:""}`,esc(placeTxt52(o.L))+(pl&&pl.la&&pl.dist&&pl.dist!=="pv"?` <a class="lnk" data-map52="${pl.dist}">📍</a>`:""),"★".repeat(o.L.tier),
+			`<span class="bt52"><button class="chip ${o.use!=="rent"?"on":""}" data-u52="${o.id}|keep">🔑 Keep</button><button class="chip ${o.use==="rent"?"on":""}" data-u52="${o.id}|rent">💵 Rent out</button></span>`,
+			o.use==="rent"?`<span class="good">+${money(o.L.rent)}</span>`:`<span class="bad">−${money(keepCost52(o))}</span>`,done+" / "+UP52.length+(nU.length>done?` (${nU.length-done} building)`:""),`<button class="buy g" data-e52="o:${o.id}">📜 OPEN</button>`,`<button class="buy r" data-sl52="${o.id}">SELL · ${money(value52(o))}</button>`];}));
+	return h;}
+function bindOh52(){const v=$("#v-ops");if(!v)return;v.querySelectorAll("[data-u52]").forEach(b=>b.onclick=()=>{const [id,u]=b.dataset.u52.split("|");do52("use",id,u);});
+	v.querySelectorAll("[data-sl52]").forEach(b=>b.onclick=()=>{const o=own52(b.dataset.sl52);if(o&&confirm(`Sell ${o.L.n} for ${money(value52(o))}?`))do52("sell",o.id);});
+	v.querySelectorAll("[data-fl52]").forEach(b=>b.onclick=()=>do52("florence"));v.querySelectorAll("[data-go52]").forEach(b=>b.onclick=()=>manage("ops","Estate Market"));
+	v.querySelectorAll("[data-map52]").forEach(b=>b.onclick=()=>showOnMap(b.dataset.map52));}
+/* any data-e52 opens the estate popup (the market, our homes, the person page) */
+document.addEventListener("click",e=>{const x=e.target.closest&&e.target.closest("[data-e52]");if(!x)return;e.preventDefault();e.stopPropagation();est52(x.dataset.e52);},true);
+
+/* ---------- the estate popup — laid out like the person page ---------- */
+const TAB52=[["desc","📜 Description"],["rooms","🚪 Rooms"],["feat","✨ Features"],["staff","🤵 Staff"],["area","🌳 Areas & neighbours"],["up","🗝️ Upgrades"]];
+function est52(key){const own=key.startsWith("o:")?own52(key.slice(2)):null,L=own?own.L:findL52(key.slice(2));if(!L){toast("That listing has left the market.");return;}
+	const d=det52(L),P=d.P,m=$("#modal"),tab=G.ui.t52&&(G.ui.t52!=="up"||own)?G.ui.t52:"desc",cash=clean()+G.dirty,pl=d.pl,pk="estate52:"+L.id;
+	const nums=[["📐","Inside",num(d.inside)+" sq ft"],["🌳","Outside",(d.out.u==="acres"?d.out.v+" acres":num(d.out.v)+" "+d.out.u)],P.id==="cplx"?["🏢","Units",d.units]:["🛏️","Bedrooms",d.beds||"studio"],["🛁","Bathrooms",d.baths],
+		["🤵","Staff",d.nS?d.nS+(d.head?" · head: "+short22(d.head.n):""):"none"],["🧾","Kept a month",money(Math.round(d.wages+L.price*V52.mnt))],["💵","Rent if let",money(L.rent)+" a month"]];
+	let panel="";
+	if(tab==="desc")panel=`<p class="tx52">${d.desc.map(esc).join(" ")}</p><div class="tex52"><b>Textures ${ii("From the owner's visitation templates ("+({L:"Low",M:"Mid",H:"High & Luxury",U:"Ultra Wealthy"})[d.tg]+").")}</b>${d.tex.map(t=>`<span class="pill">${esc(t)}</span>`).join("")}</div>
+		<div class="kv52"><div><b>🔑 Turnkey</b><span>Move in the day the money clears — nothing to renovate.</span></div><div><b>🧑‍💼 Neighbours</b><span>${esc(d.nb)}</span></div><div><b>💰 Asking price & terms</b><span>${esc(own?"Bought "+fmtDate(own.bought,1)+" for "+money(own.price)+".":d.terms)}</span></div></div>`;
+	if(tab==="rooms")panel=`<div class="rm52">${d.rooms.map(r=>`<div><i>${r.ic}</i><b>${esc(r.n)}</b><span>${esc(r.d)}</span></div>`).join("")}</div>`;
+	if(tab==="feat")panel=`<div class="ft52">${d.fe.map(f=>`<div class="t${f[0]}" data-tip="${esc(f[6]||f[3])}${f[4]?esc(" — on a stay: "+(HF43B[f[4]]||f[4])):""}"><i>${f[2]}</i><b>${esc(f[3])}</b>${f[6]?`<span>${esc(f[6])}</span>`:""}</div>`).join("")}</div>`;
+	if(tab==="staff")panel=d.nS?`${d.head?`<div class="hs52"><span class="nl40">HEAD OF STAFF</span><b><a class="pn24" data-p24="${esc(d.head.n)}">${esc(d.head.n)}</a></b><small>${esc(d.head.t)} · runs the household, the keys and the silence</small></div>`:""}
+		${T(["Role","People","Wage a month","Together"],Object.entries(d.staff).map(([k,n])=>{const S=STAFF52.find(x=>x[0]===k);return [S[1]+" "+S[2],n,money(S[3]),money(S[3]*n)];}).concat([["<b>Total</b>",`<b>${d.nS}</b>`,"",`<b>${money(d.wages)}</b>`]]))}
+		<p class="small">${own&&own.use==="rent"?"Let: the tenants pay the staff.":"Paid with the upkeep on the 1st while we keep it. [PROPOSED wages]"}</p>`:`<p class="small">A ${TIERN52[L.tier].toLowerCase()} home keeps no staff — family and friends do the work.</p>`;
+	if(tab==="area")panel=`<div class="kv52"><div><b>📐 Inside</b><span>${num(d.inside)} sq ft over ${d.rooms.length} rooms.</span></div><div><b>🌳 Outside</b><span>${d.out.u==="acres"?d.out.v+" acres":num(d.out.v)+" "+d.out.u}${d.fe.filter(f=>["garden","land","pool","terrace","beach","stables","lake","vineyard"].includes(f[4])).map(f=>" · "+f[3].toLowerCase()).join("")}.</span></div>
+		<div><b>📍 Where</b><span>${esc(L.addr)} · ${esc(placeTxt52(L))} · ${TIERN52[L.tier].toLowerCase()} neighbourhood</span></div><div><b>🧑‍💼 Neighbours</b><span>${esc(d.nb)}</span></div></div>`;
+	if(tab==="up"&&own)panel=`<p class="small">Thirty criminal upgrades — what an estate is really for. They add nothing to the sale price and rest while the estate is let. ${ii("Cost: a share of the estate's price (at least the minimum), paid when the work starts; days to build. Bonuses are added up over every estate we keep and capped. [PROPOSED]")}</p>
+		<div class="up52">${UP52.map(U=>{const x=own.up[U[0]],no=upFits52(own,U),c=upCost52(own,U);return `<div class="${x?x.done?"done":"run":no?"no":""}"><i>${U[1]}</i><b>${esc(U[2])}</b><span>${esc(U[3])}</span><small>${esc(fxTxt52(U[8]))}</small>
+			${x?x.done?`<em class="good">✔ ready</em>`:`<em>🔨 until ${fmtDate(x.d1,1)}</em>`:no?`<em class="bad">${esc(no)}</em>`:`<button class="buy ${cash>=c?"g":"r"}" data-up52="${U[0]}">BUILD · ${money(c)} · ${U[6]}d</button>`}</div>`;}).join("")}</div>`;
+	const h43=own&&G.v43b&&G.v43b.homes.find(h=>h.v52===own.id),hw=own?homeWhy52(own):"";
+	const acts=own?`${isLA52(L)?(G.v52.home===own.id?`<button class="buy r" data-fl52b="1">🏠 BACK TO FLORENCE</button>`:`<button class="buy ${hw?"r":"g"}" data-hm52="1" ${hw?`data-tip="${esc(hw)}"`:""}>🏡 MAKE IT HOME</button>`):""}
+			${h43?`<button class="buy g" data-st52="${h43.id}">🧳 PLAN A STAY</button>`:""}<button class="chip ${own.use!=="rent"?"on":""}" data-us52="keep">🔑 Keep</button><button class="chip ${own.use==="rent"?"on":""}" data-us52="rent">💵 Rent out · ${money(L.rent)}</button>
+			<button class="buy r" data-sl52b="1">SELL · ${money(value52(own))}</button>`
+		:`<button class="buy ${cash>=L.price?"g":"r"}" id="by52">${cash>=L.price?"BUY · "+money(L.price):"Not enough money · "+money(L.price)}</button>`;
+	m.innerHTML=`<div class="pop alpop es52 t${L.tier}"><div class="hd52"><div class="nb52"><span class="nl40">${own?"OUR ESTATE":"FOR SALE"}</span><b>${P.ic} ${esc(L.n)}</b><small>${esc(L.addr)} · ${esc(placeTxt52(L))}</small></div>
+		<div class="tb52"><span class="nl40">WEALTH</span><b>${stars52(L.tier)}</b><small>${TIERN52[L.tier]} · ${esc(P.n)}</small></div>
+		<div class="pr52"><span class="nl40">${own?"WORTH (SALE)":"ASKING · TURNKEY"}</span><b>${money(own?value52(own):L.price)}</b><small>${own?(own.use==="rent"?"let · +"+money(L.rent)+" a month":"kept · −"+money(keepCost52(own))+" a month")+(G.v52.home===own.id?" · 🏡 home":""):Math.max(0,Math.ceil(L.end-G.t))+" days left on the market"}</small></div></div>
+		<div class="pg52"><div class="c1-52">${picBox(pk,`<i class="pi52">${P.ic}</i>`,"pic52")}<button class="btn ghost ed52" data-pe52="1">✎ ADD PICTURE</button>
+			<div class="nm52">${nums.map(([i,t,v])=>`<div><span>${i} ${t}</span><b>${esc(String(v))}</b></div>`).join("")}</div></div>
+		<div class="c2-52"><div class="tbs52">${TAB52.filter(t=>t[0]!=="up"||own).map(([k,l])=>`<button class="${tab===k?"on":""}" data-tb52="${k}">${l}${k==="up"&&own?" "+Object.values(own.up).filter(x=>x.done).length+"/"+UP52.length:""}</button>`).join("")}</div><div class="pn52">${panel}</div></div></div>
+		<div class="foot"><span class="bt52">${acts}</span><span style="flex:1"></span>${isLA52(L)&&pl.dist&&pl.dist!=="pv"?`<button class="btn ghost" data-mp52="1">📍 On the map</button>`:""}<button class="btn" id="alClose">Close</button></div></div>`;
+	m.classList.add("on");$("#alClose").onclick=()=>m.classList.remove("on");picFill(m);if(typeof prof24Scan==="function")try{prof24Scan(m);}catch(e){}
+	const re=()=>est52(own?"o:"+own.id:key);
+	m.querySelectorAll("[data-tb52]").forEach(b=>b.onclick=()=>{G.ui.t52=b.dataset.tb52;re();});
+	const pe=m.querySelector("[data-pe52]");if(pe)pe.onclick=()=>{const box=m.querySelector(".pic52");if(box)picEditor(box,pk,re);};
+	const by=$("#by52");if(by)by.onclick=()=>{if(cash<L.price){toast("Not enough money.");return;}if(MAPWIN){do52("buy",L.id);m.classList.remove("on");return;}const id=ACT52.buy(L.id);if(id){G.ui.t52="desc";est52("o:"+id);}};
+	m.querySelectorAll("[data-up52]").forEach(b=>b.onclick=()=>{do52("up",own.id,b.dataset.up52);if(!MAPWIN)re();});
+	m.querySelectorAll("[data-us52]").forEach(b=>b.onclick=()=>{do52("use",own.id,b.dataset.us52);if(!MAPWIN)re();});
+	const hm=m.querySelector("[data-hm52]");if(hm)hm.onclick=()=>{if(hw){toast(hw);return;}do52("home",own.id);if(!MAPWIN&&$("#modal .es52"))re();};
+	const fl=m.querySelector("[data-fl52b]");if(fl)fl.onclick=()=>{do52("florence");if(!MAPWIN)re();};
+	const sl=m.querySelector("[data-sl52b]");if(sl)sl.onclick=()=>{if(!confirm(`Sell ${L.n} for ${money(value52(own))}?`))return;do52("sell",own.id);CLOSE32=1;m.classList.remove("on");};
+	const st=m.querySelector("[data-st52]");if(st)st.onclick=()=>{try{bld43b("est",st.dataset.st52);}catch(e){toast("Reputation › Vacations › Our Estates.");}};
+	const mp=m.querySelector("[data-mp52]");if(mp)mp.onclick=()=>{m.classList.remove("on");showOnMap(pl.dist);};}
+est52=stack32(est52,k=>"e52:"+k);
+
+/* ---------- the sections: Operations › Estate › Estate Market · Our Homes; the Home section leaves Family & Crew ---------- */
+addSec26("ops","Estate","Estate Market");addSec26("ops","Estate","Our Homes");
+extPage26("ops","Estate Market",mkPage52,bindMk52);extPage26("ops","Our Homes",ohPage52,bindOh52);
+Object.assign(ICON26,{"Estate Market":"🏷️","Our Homes":"🏡"});
+TILE26["ops|Estate Market"]=()=>{try{const L=market52();return [L.length+" listed"];}catch(e){return [0];}};
+TILE26["ops|Our Homes"]=()=>[(G.v52||{own:[]}).own.length];
+(()=>{const M=MERGE26.crew&&MERGE26.crew.find(m=>m[0]==="Luis & Family");if(M){const i=M[1].indexOf("Home");if(i>=0)M[1].splice(i,1);}})();
+const _mg52=manage; manage=function(tab,sub){if(tab==="crew"&&sub==="Home")return _mg52.call(this,"ops","Our Homes");return _mg52.apply(this,arguments);};
+TUTOR["ops|Estate Market"]="The estate market: turnkey homes — the ten types and their rows from the estate table, low wealth to extreme — in Los Angeles and the fifty places of the world. Listings come and go every month (one to three months each); the dearer ones turn up in the richer places.\nClick a listing: the estate opens like a person's page — the picture (✎ add your own), the eight-sentence walkthrough, every room, the features, the staff with their head, the areas and the neighbours. BUY pays clean money first; cash above $250,000 opens a money case.\nTip: an estate in LA can become Luis's home (Our Homes); one abroad becomes a place to stay (Reputation › Vacations › Our Estates).";
+TUTOR["ops|Our Homes"]="Where Luis and the family live, and every estate we own. KEEP it for us (we pay the staff and the upkeep; the upgrades work; abroad it hosts our stays) or RENT it OUT (tenants pay rent on the 1st).\nThe home: MAKE IT HOME on a Los Angeles estate — the home level follows its wealth (Image, safer meetings, family trust, made men loyalty, a little federal heat). BACK TO FLORENCE returns to the old house.\nTip: open an estate › 🗝️ Upgrades — thirty criminal upgrades (escape tunnel, weapons room, security room, a cell for a prisoner …) that lower heat and risk.";
+
+/* the person page: Luis's home and his estates */
+if(typeof est49==="function"){const _e49=est49;est49=function(n){let h=_e49.apply(this,arguments);try{if(n!=="Luis Virelli"||!G.v52)return h;const o=own52(G.v52.home);
+	h=h.replace('data-go49="crew|Home"','data-go49="ops|Our Homes"');if(o){const H=HOMES19[G.home19.lvl];if(H)h=h.replace("🏠 "+esc(H.n),"🏡 "+esc(o.L.n));}
+	const la=G.v52.own.filter(x=>isLA52(x.L));if(la.length)h=h.replace('<div class="bxa40">',la.map(x=>`<div class="es49"><b>${P52(x.L.t).ic} ${esc(x.L.n)}</b><small>${esc(placeTxt52(x.L))} · ${x.use==="rent"?"let":"kept"}${G.v52.home===x.id?" · home":""}</small><button class="btn ghost" data-e52="o:${x.id}">📜 Estate</button></div>`).join("")+'<div class="bxa40">');}catch(e){}return h;};}
 </script>
 <script>
 /* the owner's painted LA map (images/maps/los_angeles.webp) and the district outlines measured on it (data/la_districts.json, tools/measure_districts.py) */
