@@ -5158,6 +5158,117 @@ body.v47 #lg28,body.v47 #lg28.city{bottom:66px}
 body.v47 #lg28,body.v47 #lg28.city{left:144px}
 body.v47.dp47 #ov13{left:508px!important}
 body.v47.dp47 #lg28,body.v47.dp47 #lg28.city{left:642px}
+/* v53: the map zooms through its levels, the world panel (owner's sketch), the number card, the family tree */
+body.v47.map47 #oval47{top:134px}body.v47 #dpanel{top:186px;max-height:calc(100vh - 500px)}
+#map2.in53,#map.in53{animation:in53 .42s ease-out}#map2.out53,#map.out53{animation:out53 .42s ease-out}
+@keyframes in53{from{opacity:.2;transform:scale(.94)}to{opacity:1;transform:none}}@keyframes out53{from{opacity:.2;transform:scale(1.06)}to{opacity:1;transform:none}}
+#map2 .zl53{opacity:0;transition:opacity .25s;pointer-events:none}#map2 .zl53.on53{opacity:1}#map2 .bg53{transition:opacity .25s}#map2 .bg53.of53{opacity:0}
+#map .dist.nz53 path,#map .dist.nz53 polygon{stroke:#f0d58a!important;stroke-width:2.6px!important;filter:drop-shadow(0 0 4px #e2c271)}
+#lad53{position:absolute;right:16px;top:160px;z-index:6;display:flex;flex-direction:column;gap:4px;padding:8px 8px 8px 26px;border:1px solid rgba(201,162,74,.55);border-radius:10px;background:rgba(22,13,9,.62);box-shadow:0 6px 18px #0008}
+body.v47 #lad53{right:112px;top:318px}
+#lad53 .rl53{position:absolute;left:11px;top:22px;bottom:22px;width:4px;border-radius:2px;background:linear-gradient(#e2c271,#8a6d2c)}
+#lad53 #ndl53{position:absolute;left:-5px;top:-7px;width:14px;height:14px;transform-origin:center;background:radial-gradient(circle at 35% 30%,#f6e2a0,#b08a35);border:1px solid #3a2a18;border-radius:2px;transform:rotate(45deg);transition:transform .2s ease-out;box-shadow:0 0 8px #e2c27188}
+#lad53 button{display:flex;align-items:center;gap:6px;width:118px;height:36px;padding:0 8px;border:1px solid #6a4a2c;border-radius:6px;background:linear-gradient(#2a1c10,#1a110a);color:#cdbf96;font:13px Georgia,serif;cursor:pointer;text-align:left}
+#lad53 button span{font-size:15px}#lad53 button.past{color:#e6d6a8;border-color:#8a6d2c}
+#lad53 button.on{background:linear-gradient(#6a1c20,#3a0e12);color:#fbf0cf;border-color:#e2c271;box-shadow:0 0 10px #e2c27155}
+#lad53 button:hover{border-color:#e2c271}
+#nm53{position:absolute;left:50%;top:150px;z-index:6;transform:translateX(-50%);text-align:center;pointer-events:none;opacity:0;padding:10px 46px 12px;border-top:2px solid #b08a35;border-bottom:2px solid #b08a35;background:radial-gradient(ellipse,rgba(20,12,8,.85),rgba(20,12,8,0) 75%)}
+#nm53 small{display:block;font:12px Georgia,serif;letter-spacing:6px;color:#c9b27a}#nm53 b{display:block;font:900 40px/1.1 "Didot","Bodoni MT","Times New Roman",Georgia,serif;letter-spacing:10px;color:#f3e2b0;text-shadow:0 2px 0 #000}
+#nm53.on{animation:nm53 1.7s ease-out forwards}
+@keyframes nm53{0%{opacity:0;transform:translateX(-50%) translateY(8px)}18%{opacity:1;transform:translateX(-50%)}75%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-6px)}}
+#seal53{position:absolute;z-index:8;width:300px;text-align:center;pointer-events:none;opacity:0;padding:12px 16px;border:1px solid #8a6d2c;border-radius:8px;background:linear-gradient(#f3e8cc,#e3d2a8);color:#23180d;box-shadow:0 10px 26px #000a}
+#seal53 .wx53{width:92px;height:92px;margin:-46px auto 6px;border-radius:50%;display:grid;place-items:center;font:900 15px Georgia,serif;letter-spacing:2px;color:#f6d8c8;background:radial-gradient(circle at 35% 30%,#c23a2a,#6e140c 70%);box-shadow:0 4px 10px #0008,inset 0 0 0 4px #9a2418,inset 0 0 0 7px #c23a2a}
+#seal53 b{font:700 18px Georgia,serif}#seal53 p{margin:4px 0 0;font:14px Georgia,serif;color:#3a2a18}
+#seal53.on{animation:sl53 2.6s ease-out forwards}
+@keyframes sl53{0%{opacity:0;transform:scale(1.6) rotate(-8deg)}12%{opacity:1;transform:scale(.96) rotate(2deg)}18%{transform:none}80%{opacity:1}100%{opacity:0}}
+#nt53{position:absolute;z-index:7;pointer-events:none;opacity:0;padding:4px 12px;border:1px solid #b08a35;border-radius:14px;background:rgba(22,13,9,.85);color:#f3e2b0;font:15px Georgia,serif;transition:opacity .25s}#nt53.on{opacity:1}
+/* the world panel: brass folds that open downwards */
+.fo53{margin:8px 0;border:1px solid #6a4a2c;border-radius:8px;background:rgba(18,11,8,.35)}
+.fh53{display:flex;align-items:center;gap:8px;padding:9px 12px;cursor:pointer;border-radius:7px;background:linear-gradient(#3a2814,#221608);color:#f1deb0;font:700 14px Georgia,serif;letter-spacing:2px;text-transform:uppercase}
+.fh53:hover{background:linear-gradient(#4a3418,#2a1c0c)}.fh53 b{flex:1}.fh53 .ar53{display:inline-block;color:#e2c271;transition:transform .15s}.fo53.on>.fh53 .ar53{transform:rotate(90deg)}
+.fh53 .n53{padding:1px 9px;border-radius:10px;background:#6a1c20;color:#fbf0cf;font:12px Georgia,serif;letter-spacing:0;text-transform:none}
+.fd53{display:none;padding:6px 10px 10px;transform-origin:top}.fo53.on>.fd53{display:block;animation:fd53 .18s ease-out}
+@keyframes fd53{from{opacity:0;transform:scaleY(.85)}to{opacity:1;transform:none}}
+.fo53 .rep23>h4,.fo53 .fb28>h4{display:none}.fo53 .rep23{margin:0}
+.fo53 .fbg28{grid-template-columns:1fr!important}
+.fo53 .fs28{min-width:54px;border-radius:12px;border:1px solid #8a6d2c;background:linear-gradient(#2a1c10,#140d08);color:#cdbf96;font:700 11px Georgia,serif}
+.fo53 .fs28.on{background:linear-gradient(#5a6a26,#3a4614);color:#fbf4dc;border-color:#b8c46a}
+.e53{margin:6px 2px;font:italic 14px Georgia,serif;color:#e6d6a8}
+.fv53 b{font-family:Georgia,serif}
+.cr53{display:grid;grid-template-columns:26px 1fr auto 96px;align-items:center;gap:8px;padding:7px 6px;border-bottom:1px solid #3a2a18;cursor:pointer;color:#e6d6a8}
+.cr53:hover{background:rgba(226,194,113,.08)}.cr53 b{font:15px Georgia,serif}.cr53.lk b{color:#bfa98a}
+.sl53{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font-style:normal;font-size:12px}
+.cr53.op .sl53{background:radial-gradient(circle at 35% 30%,#f0d58a,#9a7428);color:#3a2a18}.cr53.lk .sl53{background:radial-gradient(circle at 35% 30%,#c23a2a,#6e140c);color:#fbe}
+.bn53{font:13px Georgia,serif;color:#e2c271}
+.mb53{display:flex;flex-direction:column;gap:3px}.mb53>span{display:block}
+.mb53 i{position:relative;display:block;height:6px;border-radius:3px;background:#2a1c10;overflow:hidden}
+.mb53 i u{position:absolute;top:0;bottom:0;background:#b8c46a}.mb53 i.u u{background:#c0503a}.mb53 i.n u{background:#8a1c12}
+.mb53 i::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:#8a6d2c}
+.r53{cursor:pointer}.rb23.r53:hover,.stat.r53:hover{outline:1px dashed #e2c27199;outline-offset:2px}
+/* the number card */
+#hc53{position:fixed;z-index:9600;width:330px;padding:12px 14px;border:1px solid #b08a35;border-radius:8px;background:linear-gradient(#f8f0dc,#eadbb6);color:#23180d;box-shadow:0 0 0 3px #f6eed8,0 0 0 4px #b08a3599,0 12px 28px #000a;font:14px Georgia,serif;pointer-events:none;transition:opacity .12s}
+#hc53 .hh53{display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:2px solid #b08a35;padding-bottom:6px}#hc53 .hh53>b{font:700 15px Georgia,serif;color:#5a1a1a}
+#hc53 .big53{font:900 26px Georgia,serif}#hc53 .big53 small{font-size:12px;color:#5a4220}
+#hc53 .ok,.r53 .ok,.tb53 .ok{color:#3f5a1c}#hc53 .bad,.tb53 .bad{color:#8a1c12}
+#hc53 .kv53{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin:8px 0}#hc53 .kv53 span{color:#4a3420}
+#hc53 h5{margin:8px 0 3px;font:700 11px Georgia,serif;letter-spacing:2px;text-transform:uppercase;color:#5a1a1a}
+#hc53 .rw53{display:flex;justify-content:space-between;gap:8px;padding:2px 0;border-bottom:1px dotted #c9b27a}
+#hc53 .sp53{display:block;width:100%;height:40px}#hc53 .sp53 polyline{fill:none;stroke:#5a1a1a;stroke-width:2;vector-effect:non-scaling-stroke}#hc53 .sp53 .z{stroke:#b08a35;stroke-dasharray:3 3;vector-effect:non-scaling-stroke}
+#hc53 .sp53.e,#hc53 .e53{font:italic 13px Georgia,serif;color:#4a3420;height:auto}
+#hc53 .spl53{display:flex;justify-content:space-between;font:11px Georgia,serif;color:#5a4220}
+#hc53 .nx53{margin-top:8px;padding:6px 8px;border-radius:4px;background:#efe2c0;color:#3a2a18}
+#hc53 .fw53{display:flex;flex-direction:column;gap:2px;margin-top:6px}#hc53 .fw53 span{color:#3f4f17}
+#hc53 .ft53{margin-top:8px;text-align:right;font:italic 12px Georgia,serif;color:#5a1a1a}
+#hc53.stk47 .x47{float:right}
+.pop.r53{padding:18px 24px;box-sizing:border-box;width:min(1100px,60vw);max-height:calc((100vh - 60px) / 1.2);display:flex;flex-direction:column}
+.pop.r53 .bd53{overflow:auto;min-height:0;flex:1}.tbs53{display:flex;gap:6px;margin:8px 0}
+.tb53{width:100%;border-collapse:collapse;font:14px Georgia,serif}.tb53 th{position:sticky;top:0;cursor:pointer;text-align:left;padding:6px 8px;background:#5a1a1a;color:#fbf0cf;letter-spacing:1px}
+.tb53 th.up::after{content:" ▲"}.tb53 th.dn::after{content:" ▼"}.tb53 td{padding:5px 8px;border-bottom:1px solid #d8c59c}
+.ld53{margin:4px 0 10px;font:14px Georgia,serif}.pop.r53 .e53{color:#3a2a18}
+/* the family tree: the royal parchment, the tree crest, zoom */
+.pa26.ry45b.fy53{--gr:#5a1a1a}
+.fy53 .cr45b.tr53{background:radial-gradient(circle at 35% 30%,#6a7a2e,#3a4614);box-shadow:0 0 0 3px var(--gl),0 0 0 6px #3a4614,0 0 0 7px var(--gd),0 5px 12px #0006}
+body .pa26.fy53 .rb45b{background:linear-gradient(#6a1c20,#3a0e12)!important;color:#f1e3b8!important}
+.zb53{position:absolute;right:30px;top:30px;z-index:3;display:flex;align-items:center;gap:6px}
+.zb53 .btn{min-width:40px;font:700 15px Georgia,serif}.zp53{min-width:92px;text-align:center;font:700 14px Georgia,serif;color:#3a2a18}
+.zv53{position:relative;overflow:auto;max-height:calc(100vh - 360px);cursor:grab;padding:6px 0 10px}.zv53.pn53{cursor:grabbing;user-select:none}
+.zc53{width:max-content;margin:0 auto}
+.fy53 .tree22 li::before,.fy53 .tree22 li::after,.fy53 .tree22 ul::before{border-color:var(--gd)!important}
+.fy53 .pc22{position:relative;border:1px solid var(--gd)!important;border-radius:3px;
+	background:linear-gradient(var(--gd),var(--gd)) top left/14px 2px no-repeat,linear-gradient(var(--gd),var(--gd)) top left/2px 14px no-repeat,linear-gradient(var(--gd),var(--gd)) top right/14px 2px no-repeat,linear-gradient(var(--gd),var(--gd)) top right/2px 14px no-repeat,
+	linear-gradient(var(--gd),var(--gd)) bottom left/14px 2px no-repeat,linear-gradient(var(--gd),var(--gd)) bottom left/2px 14px no-repeat,linear-gradient(var(--gd),var(--gd)) bottom right/14px 2px no-repeat,linear-gradient(var(--gd),var(--gd)) bottom right/2px 14px no-repeat,linear-gradient(#faf3e1,#eadbb6)!important;
+	box-shadow:0 0 0 3px #f6eed8,0 0 0 4px #b08a3599,0 6px 14px #3a2a1840;transition:transform .2s ease,box-shadow .2s ease}
+.fy53 .pc22:hover{transform:translateY(-3px);box-shadow:0 0 0 3px #f6eed8,0 0 0 4px var(--gl),0 0 22px #e2c271aa}
+.fy53 .pc22 .fr26.fm{overflow:hidden;border-radius:40px 40px 3px 3px;background:linear-gradient(135deg,#7a561a,#f0d58a 42%,#9a7428 58%,#e9cf86);box-shadow:0 3px 8px #0005,inset 0 0 0 2px #5a3e12,inset 0 0 0 4px var(--rc,#c9a24a)}
+.fy53 .pc22 .fr26.fm .pt26{border-radius:36px 36px 2px 2px}
+.fy53 .pc22>b{font:700 15px "Didot","Bodoni MT","Playfair Display",Georgia,serif;color:var(--ink)}
+.fy53 .rt22{background:linear-gradient(#6a1c20,#3a0e12)!important;color:#f1e3b8!important;border:0!important;padding:7px 26px;font:700 14px Georgia,serif;letter-spacing:4px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 50%,100% 100%,0 100%,12px 50%)}
+@media (prefers-reduced-motion:reduce){#map2.in53,#map2.out53,#map.in53,#map.out53,#nm53.on,#seal53.on,.fo53.on>.fd53{animation:none}#nm53.on,#seal53.on{opacity:1}#lad53 #ndl53{transition:none}}
+/* v53b: the spouse picker, proposals, the twelve social actions */
+.pop.sp53p{width:min(1500px,80vw)}
+.sp53p .btn.ghost{color:#3a2a18!important;border-color:#b08d3c!important;background:#fbf4e2!important;opacity:1!important}.sp53p .btn.ghost:hover{background:#f0e2bc!important}
+.sp53p .head h3{display:flex;align-items:center;gap:8px}.sp53p .head p{margin:2px 0 0}
+.tp53b{display:flex;align-items:center;gap:8px;margin:10px 0 6px}.sp53b{flex:1}
+.fl53{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}.fl53 #q53{min-width:260px;padding:6px 10px;border:1px solid #b08d3c;border-radius:6px;background:#fbf4e2;color:#23180d;font:14px Georgia,serif}
+.sp53t td{vertical-align:middle}.sp53t td small{display:block;color:#6a5638;font-size:12px}
+.sp53t tr.no53 td{color:#6a5638}.sp53t tr:hover td{background:#f3e7c6}
+.nm53b{background:none;border:0;padding:0;cursor:pointer;font:inherit;color:#4a1014;text-align:left}.nm53b:hover b{text-decoration:underline}
+.ft53b{display:inline-block;min-width:54px;padding:2px 8px;border-radius:10px;font-weight:700;color:#fbf0cf;background:linear-gradient(90deg,#3f5a1c var(--f),#7a2a1e var(--f))}
+.tc53 .tr44,.tc53 span{font-size:12px}
+.ac53b{white-space:nowrap;text-align:right}.ac53b .buy{margin-left:4px}
+.mu53{padding:10px;color:#5e4c36;font-style:italic}.mr53{margin:8px auto;display:block}
+.pop.pr53{width:min(760px,50vw)}.pr53 .lines .ld53{font-size:16px;line-height:1.5}
+/* the spouse box opens who fits */
+.sp49.sp53{cursor:pointer}.sp49.sp53:hover{box-shadow:inset 0 0 0 3px #fbf4e2,inset 0 0 0 4px #b08d3c,0 4px 12px rgba(60,40,10,.25)}
+.sp49 .go53{text-decoration:none;font:700 13px Georgia,serif;letter-spacing:1px;color:#5a1a1a;border-bottom:1px solid #b08d3c;padding-bottom:1px}
+/* the social panel, divided */
+.gw53{display:flex;flex-direction:column;gap:10px}
+.gs53 h5{margin:0 0 6px;padding:5px 10px;border-radius:4px;font:700 13px Georgia,serif;letter-spacing:2px;color:#fbf0cf;display:flex;align-items:center;gap:6px}
+.gs53 h5 small{font-size:11px;opacity:.85;padding:0 6px;border-radius:8px;background:#0003}
+.gs53.hrt h5{background:linear-gradient(90deg,#8a5a12,#5a3a0a)}.gs53.good h5{background:linear-gradient(90deg,#3f5a1c,#26380f)}
+.gs53.bad h5{background:linear-gradient(90deg,#6a1c20,#3a0e12)}.gs53.biz h5{background:linear-gradient(90deg,#5a4a32,#3a2e1e)}
+.gs53.bad .sa40.g{background:linear-gradient(180deg,#7a2a1a,#4a160e);border-color:#d0805a}
+.gs53.hrt .sa40.g{background:linear-gradient(180deg,#9a6a18,#5e3e0a);border-color:#e2c271}
 </style>
 <script>
 /* ================= GOLDEN GLOBE — v7: PAYROLL (BRIBES), FEDERAL HEAT, NAMED SPOTS, LORE, ACTIVITIES, SERRANO VISTA ================= */
@@ -21288,6 +21399,450 @@ TUTOR["ops|Our Homes"]="Where Luis and the family live, and every estate we own.
 if(typeof est49==="function"){const _e49=est49;est49=function(n){let h=_e49.apply(this,arguments);try{if(n!=="Luis Virelli"||!G.v52)return h;const o=own52(G.v52.home);
 	h=h.replace('data-go49="crew|Home"','data-go49="ops|Our Homes"');if(o){const H=HOMES19[G.home19.lvl];if(H)h=h.replace("🏠 "+esc(H.n),"🏡 "+esc(o.L.n));}
 	const la=G.v52.own.filter(x=>isLA52(x.L));if(la.length)h=h.replace('<div class="bxa40">',la.map(x=>`<div class="es49"><b>${P52(x.L.t).ic} ${esc(x.L.n)}</b><small>${esc(placeTxt52(x.L))} · ${x.use==="rent"?"let":"kept"}${G.v52.home===x.id?" · home":""}</small><button class="btn ghost" data-e52="o:${x.id}">📜 Estate</button></div>`).join("")+'<div class="bxa40">');}catch(e){}return h;};}
+</script>
+<script>
+/* =================================================================================================
+   v53 — the map zooms through its levels, the world panel from the owner's sketch, the number card,
+   and the Virelli family tree in the royal look.
+   1. ZOOM: the wheel (and + − ⌂) zooms every map level; at V53.drill× it drops into what is under the cursor
+      (world → continent → country → state / province → city → the LA painting); zooming out at a level's widest
+      view goes up one level. A locked place stamps a red wax LOCKED seal and bounces back. A brass ladder on the
+      right (World · Continent · Country · State · City · District) shows where you are; an engraved name card
+      fades in on every new level; small names show only once you are close; on the LA painting the district under
+      the cursor lights up when you are near.
+   2. THE WORLD PANEL (owner's sketch): closed by default, a gap under the crests; Reputation · Favourites ·
+      Continents (closed) · Filters (closed) as brass folds that open downwards, remembered per map level.
+   3. THE NUMBER CARD (golden rule): every total has a hover card with the bulk and a click for the full breakdown.
+      First: reputation (top bar, the map panel, the Reputation page). A ledger records every change of the name.
+   4. THE FAMILY TREE: the La Cattedrale parchment look with a tree crest, and zoom buttons (− ＋ ⤢ FIT 1:1).
+   State: G.v53 (v53Fix: rl [day,ax,delta,label], mo {"y-m":{L:{label:sum},U:{}}}, seq, log); G.ui.fo53 (folds),
+   G.ui.fz53 (tree zoom, null = fit), G.ui.t53 (breakdown tab), G.ui.dp53 (the panel closed once).
+   ================================================================================================= */
+const V53={drill:2.5,cap:6,step:1.18,cool:450,near:.45,anim:320,minGap:35,ledger:600,months:12,bounce:2,big:1.7,bigPx:34}; /* [PROPOSED] */
+function v53Fix(g){if(!g)return g;const V=g.v53=g.v53||{};V.rl=V.rl||[];V.mo=V.mo||{};V.seq=V.seq||0;V.log=V.log||[];g.ui=g.ui||{};g.ui.fo53=g.ui.fo53||{};
+	if(!g.ui.dp53){g.ui.dp53=1;g.ui.dp47=0;}try{inst53(g);}catch(e){}return g;}
+const _ns53=newState; newState=function(){return v53Fix(_ns53.apply(this,arguments));};
+const _up53=upgrade; upgrade=function(g){const r=_up53.apply(this,arguments);try{v53Fix(r||g);}catch(e){}return r;};
+try{if(typeof G!=="undefined"&&G)v53Fix(G);}catch(e){}
+
+/* ================= 3a. the reputation ledger: every change of the name, with where it came from ================= */
+const RL53=[["rep23Monthly","📅 The month's record"],["loanMonthly24","🏦 Bank loans"],["ladder25","📜 Plug debts"],["claim27","🎯 Goals"],["host33","🥂 Activities"],["churchGo33","⛪ Sunday Mass"],
+	["dinner33","🍝 Sunday dinner"],["frame34","🖼️ Framing an official"],["ask34","👂 Asking around"],["feast35","🍷 Board Feast"],["daily38","⬆ Upgrades"],["glob38","⬆ Upgrades"],["askGo40","📋 Asks & tasks"],
+	["daily40","📋 Asks & tasks"],["do40","👤 Profile actions"],["set40","👤 Profile actions"],["frGo41","🖼️ Framing an official"],["goLev42","🗂️ Blackmail & leverage"],["fin43b","🏖️ Vacations"],["give43c","🗺️ Master plans"],
+	["res46","🗡️ Blood jobs"],["join50","🔥 Ambition"],["promMonthly50","🔥 Ambition"],["do53b","🤝 Social actions"],["resolveMission","🎯 Missions"],["storyShowNow","📖 Story choices"],["storyOpen","📖 Story choices"]];
+const RLM53=new Map(RL53);let MON53=0;
+function who53(){const old=Error.stackTraceLimit;Error.stackTraceLimit=40;const st=(new Error().stack||"").split("\n");Error.stackTraceLimit=old;
+	for(const l of st){const m=l.match(/at (?:new )?([\w$.<>]+) /);if(!m)continue;const nm=m[1].split(".").pop();if(RLM53.has(nm))return RLM53.get(nm);}return "📌 Other events";}
+function ym53(d){const x=dateOf(d==null?Math.floor(G.t):d);return x.y+"-"+String(x.m+1).padStart(2,"0");}
+function add53(ax,v,label){if(!G||!G.v53||!v||!isFinite(v))return;v=Math.round(v*10)/10;if(!v)return;const V=G.v53,d=Math.floor(G.t||0);V.rl.push([d,ax,v,label]);if(V.rl.length>V53.ledger)V.rl.splice(0,V.rl.length-V53.ledger);
+	const k=ym53(d),M=V.mo[k]=V.mo[k]||{L:{},U:{}};M[ax][label]=Math.round(((M[ax][label]||0)+v)*10)/10;const ks=Object.keys(V.mo).sort();while(ks.length>V53.months+1)delete V.mo[ks.shift()];}
+function inst53(g){g=g||G;const R=g&&g.rep23;if(!R||R.__i53)return;["L","U"].forEach(ax=>{let v=+R[ax]||0;Object.defineProperty(R,ax,{get(){return v;},set(x){const n=+x||0,d=n-v;v=n;if(d&&isFinite(d)&&!MON53&&g===G)add53(ax,d,who53());},enumerable:true,configurable:true});});
+	Object.defineProperty(R,"__i53",{value:1,enumerable:false,configurable:true});}
+if(typeof rep23Monthly==="function"){const _rm53=rep23Monthly;rep23Monthly=function(){const R=G.rep23;inst53();const b={L:R.L,U:R.U};MON53=1;let r;try{r=_rm53.apply(this,arguments);}finally{MON53=0;}
+	try{["L","U"].forEach(ax=>{const tot=R[ax]-b[ax],rows=((R.last||{})[ax]||[]);let s=0;rows.forEach(([t,v])=>{if(v){add53(ax,v,/^\p{Extended_Pictographic}/u.test(t)?t:"📅 "+t);s+=v;}});const rest=Math.round((tot-s)*10)/10;if(Math.abs(rest)>=.1)add53(ax,rest,"✂️ The month's cap");});}catch(e){console.warn("v53",e);}return r;};}
+{const _dt53=dayTick;dayTick=function(d){try{inst53();}catch(e){}return _dt53.apply(this,arguments);};}
+
+/* ================= 3b. the number card and the full breakdown ================= */
+const FAST53={L:[["🏗️","Back a project","proj",""],["🥂","Host a night out","rep","crew:Activities"],["🏪","Open a front business","ops",""]],
+	U:[["🎯","Run robberies and jobs","missions",""],["🦴","Take corners with the street crews","under",""],["🩸","Swear in made men","crew",""]]};
+const REG53={},REGI53=new Map();let REGN53=0,LK53=null;
+function reg53(keys){const s=keys.join(",");let id=REGI53.get(s);if(!id){id=++REGN53;REGI53.set(s,id);REG53[id]=keys.slice();}return id;}
+function keys53(sc){if(sc.startsWith("k:"))return REG53[+sc.slice(2)]||[];if(sc.startsWith("cont:")){const k=sc.slice(5);return [...allPlaces23().filter(r=>(r.cont||"na")===k).map(r=>"p:"+r.id),...(k==="na"?[...DISTRICTS.map(d=>"p:"+d.id),...Object.keys(G.hub23||{}).map(c=>"h:"+c)]:[])];}return null;}
+function plName53(k){const [a,b]=k.split(/:(.*)/s);if(a==="h")return "🏙️ "+b+" (hub)";const d=DISTRICTS.find(x=>x.id===b);if(d)return "📍 "+d.n;const r=(typeof allPlaces23==="function"?allPlaces23():[]).find(x=>x.id===b);if(r)return "📍 "+r.n;
+	const c=(typeof CA22!=="undefined"?CA22:[]).find(x=>x.id===b);return "📍 "+(c?c.n:b);}
+function axName53(ax){return ax==="L"?"⚖️ Legal name":"☠ Underworld name";}
+function spark53(ax){const L=((G.rep23&&G.rep23.log)||[]).slice(-V53.months);if(L.length<2)return `<div class="sp53 e">The line starts after the first month closes.</div>`;const v=L.map(x=>x[ax]),mn=Math.min(...v,0),mx=Math.max(...v,0),W=220,H=40,k=mx-mn||1;
+	const pts=v.map((y,i)=>`${(i*W/(v.length-1)).toFixed(1)},${(H-(y-mn)/k*H).toFixed(1)}`).join(" "),z=(H-(0-mn)/k*H).toFixed(1);
+	return `<svg class="sp53" viewBox="-2 -2 ${W+4} ${H+4}" preserveAspectRatio="none"><line x1="0" x2="${W}" y1="${z}" y2="${z}" class="z"/><polyline points="${pts}"/></svg><div class="spl53"><span>${L.length} months ago</span><span>now</span></div>`;}
+function rows53(ax,months){const M=G.v53.mo,ks=Object.keys(M).sort().slice(-(months||V53.months)),agg={};ks.forEach(k=>Object.entries(M[k][ax]||{}).forEach(([l,v])=>{agg[l]=(agg[l]||0)+v;}));
+	return Object.entries(agg).map(([l,v])=>({l,v:Math.round(v*10)/10})).filter(x=>x.v).sort((a,b)=>Math.abs(b.v)-Math.abs(a.v));}
+function stage53(ax,E){const S=ax==="L"?LEGAL23:UNDER23;return repStage(E,S);}
+function pm53(v,d){v=+v||0;return (v>0?"+":v<0?"−":"")+num(Math.abs(v),d||0);}
+function sg53(v){v=Math.round((+v||0)*10)/10;return `<b class="${v>0?"ok":v<0?"bad":""}">${pm53(v,Math.abs(v)<10&&v%1?1:0)}</b>`;}
+function card53(sc){const [s,ax]=sc.split("|");if(s==="name"){const R=ax==="L"?repLegal():repUnder(),E=R.earned,{st,nx}=stage53(ax,E),cur=ym53(),mo=((G.v53.mo[cur]||{})[ax])||{},ms=Object.values(mo).reduce((a,b)=>a+b,0);
+		let top=rows53(ax).slice(0,5),src="the last twelve months";if(!top.length){top=(((G.rep23.last||{})[ax])||[]).map(([l,v])=>({l,v})).filter(x=>x.v).sort((a,b)=>Math.abs(b.v)-Math.abs(a.v)).slice(0,5);src="last month";}
+		return `<div class="hh53"><b>${axName53(ax)}</b><span class="big53 ${E>=0?"ok":"bad"}">${pm53(E)}<small> / 1,000</small></span></div>
+		<div class="kv53"><span>Stage</span><b>${esc(st[1])}</b><span>This month so far</span>${sg53(ms)}<span>Heading to</span>${sg53(R.deserved)}</div>
+		<h5>What adds and what takes · ${src}</h5>${top.length?top.map(x=>`<div class="rw53"><span>${esc(x.l)}</span>${sg53(x.v)}</div>`).join(""):`<p class="e53">Nothing recorded yet.</p>`}
+		<h5>Twelve months</h5>${spark53(ax)}
+		<div class="nx53">${nx?`Next: <b>${esc(nx[1])}</b> at ${pm53(nx[0])} — <b>${num(nx[0]-E)}</b> to go`:"The top of the ladder."}</div>
+		${nx&&nx[0]>E?`<div class="fw53">${FAST53[ax].map(f=>`<span>${f[0]} ${f[1]}</span>`).join("")}</div>`:""}<div class="ft53">Click for the full breakdown</div>`;}
+	const keys=keys53(s)||[],A=repAgg23(keys),v=ax==="L"?A.l:A.u,f=ax==="L"?"l":"u",pl=keys.map(k=>({k,v:Math.round(((G.rep23.pl||{})[k]||{})[f]||0)})).filter(x=>x.v).sort((a,b)=>Math.abs(b.v)-Math.abs(a.v));
+	return `<div class="hh53"><b>${axName53(ax)} · here</b><span class="big53 ${v>=0?"ok":"bad"}">${pm53(v)}<small> / 1,000</small></span></div>
+		<div class="kv53"><span>Places that count</span><b>${keys.length}</b><span>With a name</span><b>${pl.length}</b></div>
+		<h5>The places that give the number</h5>${pl.length?pl.slice(0,5).map(x=>`<div class="rw53"><span>${esc(plName53(x.k))}</span>${sg53(x.v)}</div>`).join(""):`<p class="e53">No name here yet: buildings, hubs, standing and projects here build it.</p>`}
+		<div class="nx53">${ax==="L"?"Grows from standing and projects here":"Grows from your buildings (3 × √buildings a month, max 12) and hubs (+3)"}; every place fades 0.5% a month. [PROPOSED]</div><div class="ft53">Click for every place</div>`;}
+const HV53={el:null,t:0};
+function hc53(){let c=$("#hc53");if(!c){c=document.createElement("div");c.id="hc53";c.style.opacity=0;document.body.appendChild(c);}return c;}
+function show53(t,e){const c=hc53();try{c.innerHTML=card53(t.dataset.r53);}catch(er){console.warn("v53",er);return;}c.classList.remove("stk47");c.style.opacity=1;c.style.pointerEvents="none";
+	const w=c.offsetWidth,h=c.offsetHeight;let x=e.clientX+16,y=e.clientY-h-12;if(x+w>innerWidth-8)x=Math.max(8,e.clientX-w-16);if(y<8)y=Math.min(innerHeight-h-8,e.clientY+18);c.style.left=x+"px";c.style.top=y+"px";
+	clearTimeout(HV53.t);HV53.t=setTimeout(()=>{if(HV53.el===t&&typeof pin47==="function")pin47("hc53");},typeof V47!=="undefined"?V47.stick:3000);}
+function hide53(force){const c=$("#hc53");if(!c)return;if(typeof PIN47!=="undefined"&&PIN47.hc53&&!force)return;if(typeof PIN47!=="undefined")PIN47.hc53=0;clearTimeout(HV53.t);const x=c.querySelector(".x47");if(x)x.remove();c.classList.remove("stk47");c.style.opacity=0;c.style.pointerEvents="none";}
+document.addEventListener("mouseover",e=>{const t=e.target.closest&&e.target.closest("[data-r53]");if(!t||t===HV53.el||!G)return;if(typeof PIN47!=="undefined"&&PIN47.hc53)return;HV53.el=t;show53(t,e);});
+document.addEventListener("mouseout",e=>{const t=e.target.closest&&e.target.closest("[data-r53]");if(!t||(e.relatedTarget&&t.contains(e.relatedTarget)))return;if(HV53.el===t)HV53.el=null;hide53();});
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-r53]");if(!t||!G)return;e.preventDefault();e.stopPropagation();HV53.el=null;hide53(1);full53(t.dataset.r53);},true);
+document.addEventListener("mousedown",e=>{const c=$("#hc53");if(c&&typeof PIN47!=="undefined"&&PIN47.hc53&&!c.contains(e.target))hide53(1);},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")hide53(1);});
+/* the full breakdown: a stacked popup */
+function srt53(cols,rows,cls){return `<table class="tb53 ${cls||""}"><thead><tr>${cols.map((c,i)=>`<th data-s53="${i}">${c}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td data-v="${esc(String(c[1]!=null?c[1]:""))}">${c[0]}</td>`).join("")}</tr>`).join("")}</tbody></table>`;}
+function full53(sc){const [s,ax]=sc.split("|"),m=$("#modal"),nm=s==="name",tab=G.ui.t53&&(nm||G.ui.t53==="pl")?G.ui.t53:(nm?"kind":"pl");let body="",head="";
+	const tabs=nm?[["kind","By kind"],["all","Every entry"],["why","Where it is heading"],["pl","Places"]]:[["pl","Places here"]];
+	if(nm){const R=ax==="L"?repLegal():repUnder(),E=R.earned,{st,nx}=stage53(ax,E),ms=Object.values(((G.v53.mo[ym53()]||{})[ax])||{}).reduce((a,b)=>a+b,0);
+		head=sum10([card10(ax==="L"?"⚖️":"☠","Earned",pm53(E)),card10("🏅","Stage",st[1]),card10("📅","This month",pm53(Math.round(ms*10)/10,1)),card10("🧭","Heading to",pm53(R.deserved)),card10("⏭️","Next stage",nx?nx[1]+" · "+num(nx[0]-E)+" to go":"the top")]);
+		if(tab==="kind"){const r=rows53(ax);body=r.length?srt53(["What","Last 12 months","This month"],r.map(x=>[[esc(x.l),x.l],[sg53(x.v),x.v],[sg53(((G.v53.mo[ym53()]||{})[ax]||{})[x.l]||0),((G.v53.mo[ym53()]||{})[ax]||{})[x.l]||0]])):`<p class="e53">Nothing recorded yet: the ledger starts with this version.</p>`;}
+		else if(tab==="all"){const r=G.v53.rl.filter(x=>x[1]===ax).slice().reverse();body=r.length?srt53(["Date","What","Change"],r.map(x=>[[fmtDate(x[0],1),x[0]],[esc(x[3]),x[3]],[sg53(x[2]),x[2]]])):`<p class="e53">Nothing recorded yet.</p>`;}
+		else if(tab==="why")body=`<p class="ld53">Your name moves 1% of the way a month towards ten times this number (at most ±8), plus what you did that month. ${ii("This is the old −100…+100 reputation: each row is a part of your life the world looks at. The earned name follows it slowly. [PROPOSED drift]")}</p>`+srt53(["Row","Points","How it is counted"],R.rows.slice().sort((a,b)=>b.v-a.v).map(r=>[[esc(r.l),r.l],[sg53(r.v),r.v],[esc(r.how||""),r.how||""]]));
+		else body=pl53(ax,null);}
+	else{const keys=keys53(s)||[],A=repAgg23(keys),v=ax==="L"?A.l:A.u;head=sum10([card10(ax==="L"?"⚖️":"☠","Here",pm53(v)),card10("📍","Places that count",keys.length)]);body=pl53(ax,keys);}
+	m.innerHTML=`<div class="pop alpop r53"><h2>${axName53(ax)} — the breakdown ${ii("Every number like this has a card when you hover it and this breakdown when you click it (golden rule). Click a column to sort.")}</h2>${head}
+		<div class="tbs53">${tabs.map(([k,l])=>`<button class="btn ${tab===k?"gold":"ghost"}" data-tb53="${k}">${l}</button>`).join("")}</div><div class="bd53">${body}</div>
+		<div class="foot"><span></span><button class="btn" id="alClose">Close</button></div></div>`;m.classList.add("on");
+	m.querySelectorAll("[data-tb53]").forEach(b=>b.onclick=()=>{G.ui.t53=b.dataset.tb53;full53(sc);});$("#alClose").onclick=()=>m.classList.remove("on");sortBind53(m);}
+full53=stack32(full53,sc=>"r53:"+sc);
+function pl53(ax,keys){const f=ax==="L"?"l":"u",P=(G.rep23&&G.rep23.pl)||{},ks=keys||Object.keys(P),r=ks.map(k=>({k,v:Math.round((P[k]||{})[f]||0),o:Math.round((P[k]||{})[f==="l"?"u":"l"]||0)})).filter(x=>x.v||x.o).sort((a,b)=>b.v-a.v);
+	return r.length?srt53(["Place",axName53(ax),ax==="L"?"☠ Underworld":"⚖️ Legal"],r.map(x=>[[esc(plName53(x.k)),plName53(x.k)],[sg53(x.v),x.v],[sg53(x.o),x.o]])):`<p class="e53">No place has a name yet.</p>`;}
+function sortBind53(root){root.querySelectorAll(".tb53 th[data-s53]").forEach(th=>th.onclick=()=>{const tb=th.closest("table"),i=+th.dataset.s53,dir=th.classList.contains("up")?-1:1;tb.querySelectorAll("th").forEach(x=>x.classList.remove("up","dn"));th.classList.add(dir>0?"up":"dn");
+	const body=tb.tBodies[0],rows=[...body.rows];rows.sort((a,b)=>{const x=a.cells[i].dataset.v,y=b.cells[i].dataset.v,nx=parseFloat(x),ny=parseFloat(y);return (isNaN(nx)||isNaN(ny)?String(x).localeCompare(String(y)):nx-ny)*dir;});rows.forEach(r=>body.appendChild(r));});}
+/* where the numbers are */
+{const _ra53=repAgg23;repAgg23=function(keys){LK53=keys;return _ra53.apply(this,arguments);};}
+{const _b53=bars23;bars23=function(R,lbl){let h=_b53.apply(this,arguments);try{const sc=lbl==="— your name"?"name":LK53?"k:"+reg53(LK53):"";LK53=null;if(!sc)return h;let i=0;h=h.replace(/<div class="rb23">/g,()=>`<div class="rb23 r53" data-r53="${sc}|${i++===0?"L":"U"}">`);}catch(e){}return h;};}
+{const _rt53=renderTop;renderTop=function(){const r=_rt53.apply(this,arguments);try{[["#sLeg28","L"],["#sUnd28","U"]].forEach(([s,ax])=>{const b=$(s);if(!b)return;const st=b.closest(".stat")||b;if(st.dataset.r53)return;st.dataset.r53="name|"+ax;st.removeAttribute("title");st.classList.add("r53");});}catch(e){}return r;};}
+if(typeof repBar==="function"){const _rb53=repBar;repBar=function(title){const h=_rb53.apply(this,arguments);try{const ax=String(title).startsWith("Legal")?"L":"U";return h.replace('<b class="rnum',`<b data-r53="name|${ax}" class="r53 rnum`);}catch(e){return h;}};}
+
+/* ================= 2. the world panel (owner's sketch) ================= */
+const FINFO53="Seven filters for what the map shows. Click a row: its layer turns on and a list opens to the left to narrow it; ON / OFF switches it. Each map level remembers its own filters. Only Bone 17 and La Cattedrale are drawn.";
+function foOpen53(key,def){const k=((G&&G.ui.level)||"world")+"|"+key,v=G&&G.ui.fo53?G.ui.fo53[k]:null;return v==null?!!def:!!v;}
+function fold53(key,title,count,info,body,def){const on=foOpen53(key,def);return `<div class="fo53 ${on?"on":""}" data-fo53="${key}"><div class="fh53" data-fh53="${key}"><span class="ar53">▸</span><b>${title}</b>${count!=null?`<span class="n53">${count}</span>`:""}${info?ii(info):""}</div><div class="fd53">${body}</div></div>`;}
+document.addEventListener("click",e=>{const h=e.target.closest&&e.target.closest("[data-fh53]");if(!h||!G||e.target.closest(".ii"))return;const f=h.parentElement,on=!f.classList.contains("on");f.classList.toggle("on",on);G.ui.fo53=G.ui.fo53||{};G.ui.fo53[(G.ui.level||"world")+"|"+h.dataset.fh53]=on?1:0;});
+document.addEventListener("contextmenu",e=>{const r=e.target.closest&&e.target.closest("[data-fv53]");if(!r||!G)return;e.preventDefault();favToggle23(r.dataset.fv53,false);toast("Removed from the favourites.");});
+function ownBy53(){const pl={},m={};try{allPlaces23().forEach(r=>{pl[r.id]=r.cont||"na";});}catch(e){}(G.own||[]).forEach(o=>{const c=pl[o.dist]||"na";m[c]=(m[c]||0)+1;});return m;}
+function mini53(v,c){const w=Math.min(50,Math.abs(v)/20);return `<i class="${c} ${v<0?"n":""}"><u style="${v>=0?`left:50%`:`right:50%`};width:${w}%"></u></i>`;}
+worldPanel23=function(){const favs=G.fav23||[],L=repLegal(),U=repUnder(),by=ownBy53(),CS=GEO_WU.world.continents;
+	let h=fold53("rep","⚖️ Reputation — your name",null,"Your Legal and Underworld name, from −1,000 to +1,000. Hover a number: what adds and what takes. Click it: the full breakdown.",bars23({l:L.earned,u:U.earned},"— your name"),1);
+	h+=fold53("fav","★ Favourites",favs.length,"Click ☆ on any map (top right) to keep it here. Click a row to fly there; right-click a row to take it off.",favs.length?favs.map(k=>`<div class="tg click fv53" data-go23="${esc(k)}" data-fv53="${esc(k)}" title="Right-click to take it off"><b>${esc(favName23(k))}</b></div>`).join(""):`<p class="e53">☆ on any map keeps it here.</p>`,1);
+	h+=fold53("cont","🌍 Continents",CS.filter(c=>contState(c.id).open).length+" / "+CS.length,"North America is home; the others open when your people find connections there. Click a row to fly in — or roll the wheel on the map. Each row: your buildings there, and the Legal (top) and Underworld (bottom) name there; hover the bars for the card.",
+		CS.map(c=>{const st=contState(c.id),A=aggCont23(c.id);LK53=null;return `<div class="cr53 ${st.open?"op":"lk"}" data-zc53="${c.id}"><i class="sl53">${st.open?"✦":"🔒"}</i><b>${esc(c.name)}</b><span class="bn53" title="Your buildings there">🏛️ ${by[c.id]||0}</span><span class="mb53"><span data-r53="cont:${c.id}|L">${mini53(A.l,"l")}</span><span data-r53="cont:${c.id}|U">${mini53(A.u,"u")}</span></span></div>`;}).join(""),0);
+	h+=fold53("filt","🗺️ Filters",null,FINFO53,`<div class="fh28h53"></div>`,0);return h;};
+document.addEventListener("click",e=>{const r=e.target.closest&&e.target.closest("[data-zc53]");if(!r||!G||e.target.closest("[data-r53]"))return;fly53("cont:"+r.dataset.zc53,`.w21[data-c="${r.dataset.zc53}"]`);});
+function fbFold53(){const P=$("#dpanel");if(!P)return;const fb=P.querySelector(".fb28");if(!fb)return;let host=P.querySelector(".fh28h53");
+	if(!host){const t=document.createElement("div");t.innerHTML=fold53("filt","🗺️ Filters",null,FINFO53,`<div class="fh28h53"></div>`,0);const f=t.firstElementChild;fb.before(f);host=f.querySelector(".fh28h53");}
+	if(fb.parentElement!==host)host.appendChild(fb);cntF53();}
+function cntF53(){const n=$("#dpanel [data-fo53='filt'] .fh53");if(!n)return;try{const F=F28(),on=LAY28.filter(([k])=>F[k]&&F[k].on).length;let c=n.querySelector(".n53");if(!c){n.querySelector("b").insertAdjacentHTML("afterend",`<span class="n53"></span>`);c=n.querySelector(".n53");}c.textContent=on+" / "+LAY28.length+" on";}catch(e){}}
+{const _rp53=renderPanel;renderPanel=function(){LK53=null;const r=_rp53.apply(this,arguments);try{fbFold53();}catch(e){console.warn("v53",e);}return r;};}
+if(typeof boxRefresh28==="function"){const _bx53=boxRefresh28;boxRefresh28=function(){const r=_bx53.apply(this,arguments);try{cntF53();}catch(e){}return r;};}
+
+/* ================= 1. the zoom through the levels ================= */
+const Z53={key:"",base:null,cur:null,cool:0,busy:0,last:0,from:"",first:1,lvl:""};
+const RUNG53=[["🌍","World"],["🗺️","Continent"],["🏳️","Country"],["📜","State"],["🏙️","City"],["📍","District"]];
+const T53={world:[".w21"],cont:[".c21:not(.oth)",".lk23"],usa:[".us"],state:[".ct21"],ctry:[".pt23",".pv23:not(.oth)"],prov:[]};
+const UP53={cont:()=>"world",usa:()=>"cont:na",ctry:()=>{const C=GEO21.countries.find(c=>c.n===G.ui.selCtry23);return "cont:"+(C?C.c:"na");},state:()=>"usa",prov:()=>"ctry:"+G.ui.selCtry23,city:()=>"state:California",region:()=>"cont:"+(G.ui.selContR||G.ui.selCont||"na")};
+function key53(){const u=G.ui;return [u.level,u.selCont,u.selCtry23,u.selProv23,u.selState].join("|");}
+function vbGet53(){const s=$("#map2"),v=(s.getAttribute("viewBox")||"0 0 960 500").trim().split(/[\s,]+/).map(Number);return {x:v[0],y:v[1],w:v[2],h:v[3]};}
+function vbSet53(v){const s=$("#map2");if(!s)return;s.setAttribute("viewBox",`${v.x.toFixed(3)} ${v.y.toFixed(3)} ${v.w.toFixed(3)} ${v.h.toFixed(3)}`);Z53.cur={...v};lab53();lad53();}
+function z53(){return Z53.base&&Z53.cur?Z53.base.w/Z53.cur.w:1;}
+function sync53(){if(!Z53.base||key53()!==Z53.key){Z53.base=vbGet53();Z53.cur={...Z53.base};Z53.key=key53();}}
+function pt53(cx,cy){const s=$("#map2"),p=s.createSVGPoint();p.x=cx;p.y=cy;const m=s.getScreenCTM();return m?p.matrixTransform(m.inverse()):{x:Z53.cur.x+Z53.cur.w/2,y:Z53.cur.y+Z53.cur.h/2};}
+function clampVB53(v){const B=Z53.base;v.w=Math.min(v.w,B.w);v.h=Math.min(v.h,B.h);v.x=clamp(v.x,B.x,B.x+B.w-v.w);v.y=clamp(v.y,B.y,B.y+B.h-v.h);return v;}
+function animTo53(to,ms,done){const from={...Z53.cur};if(REDUCED||!ms){vbSet53(to);if(done)done();return;}const t0=performance.now();
+	(function st(n){const u=clamp((n-t0)/ms,0,1),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;vbSet53({x:lerp(from.x,to.x,e),y:lerp(from.y,to.y,e),w:lerp(from.w,to.w,e),h:lerp(from.h,to.h,e)});if(u<1)requestAnimationFrame(st);else if(done)done();})(t0);}
+function box53(els){let a=null;els.forEach(el=>{try{const b=el.getBBox();if(!b.width&&!b.height)return;a=a?{x:Math.min(a.x,b.x),y:Math.min(a.y,b.y),x2:Math.max(a.x2,b.x+b.width),y2:Math.max(a.y2,b.y+b.height)}:{x:b.x,y:b.y,x2:b.x+b.width,y2:b.y+b.height};}catch(e){}});return a&&{x:a.x,y:a.y,w:a.x2-a.x,h:a.y2-a.y};}
+function fit53(bb,maxZ){const B=Z53.base,r=B.w/B.h;let w=Math.max(bb.w,bb.h*r)*1.15;w=Math.max(w,B.w/(maxZ||V53.cap));const h=w/r;return clampVB53({x:bb.x+bb.w/2-w/2,y:bb.y+bb.h/2-h/2,w,h});}
+function target53(cx,cy){const L=T53[G.ui.level]||[];for(const el of document.elementsFromPoint(cx,cy)){if(!el.closest||!el.closest("#map2"))continue;for(const sel of L){const t=el.closest(sel);if(t)return t;}}return null;}
+function zoom53(cx,cy,dir){sync53();const v=Z53.cur,z=z53();if(dir<0&&z<=1.001){up53();return;}
+	let nz=clamp(z*(dir>0?V53.step:1/V53.step),1,V53.cap);if(dir>0&&nz>=V53.drill){const r=drill53(cx,cy);if(r)return;}
+	const p=pt53(cx,cy),nw=Z53.base.w/nz,nh=Z53.base.h/nz;vbSet53(clampVB53({x:p.x-(p.x-v.x)*(nw/v.w),y:p.y-(p.y-v.y)*(nh/v.h),w:nw,h:nh}));}
+function lockTxt53(t){const n=t.dataset.c?(CNAME21[t.dataset.c]||t.dataset.c):t.dataset.s||t.dataset.p||t.dataset.n||t.dataset.city||"";
+	if(t.classList.contains("w21"))return [n,"No connections on this continent yet. Click it and send your people to find connections."];
+	if(t.classList.contains("us"))return [n,"No contacts in this state yet. Click it to see what opens it."];
+	if(t.classList.contains("ct21"))return [n,"No first contact yet. Send a high-ranking man to meet the clans (click the city)."];
+	return [n,"No contacts here yet. Click it to see what opens it."];}
+function drill53(cx,cy){const t=target53(cx,cy);if(!t)return 0;
+	if(t.classList.contains("ct21")&&!t.classList.contains("la")){if(!t.classList.contains("lock"))return 0;}
+	if(t.classList.contains("lock")){const [n,how]=lockTxt53(t);seal53(cx,cy,n,how);sync53();const p=pt53(cx,cy),w=Z53.base.w/V53.bounce,h=Z53.base.h/V53.bounce;animTo53(clampVB53({x:p.x-w/2,y:p.y-h/2,w,h}),V53.anim);Z53.cool=performance.now()+V53.cool*2;return 2;}
+	const sel=t.classList.contains("w21")?`#map2 .w21[data-c="${t.dataset.c}"]`:null,bb=box53(sel?[...document.querySelectorAll(sel)]:[t]);
+	Z53.busy=1;const go=()=>{Z53.busy=0;Z53.cool=performance.now()+V53.cool;Z53.from="in";t.dispatchEvent(new MouseEvent("click",{bubbles:true}));};
+	if(bb)animTo53(fit53(bb,V53.cap),V53.anim,go);else go();return 1;}
+function child53(){const u=G.ui,q=s=>`"${String(s||"").replace(/"/g,'\\"')}"`;return {cont:`.w21[data-c=${q(u.selCont)}]`,usa:`.c21[data-n="United States of America"]`,ctry:`.c21[data-n=${q(u.selCtry23)}]`,state:`.us[data-s=${q(u.selState||"California")}]`,prov:`.pv23[data-p=${q(u.selProv23)}]`,city:`.ct21.la`}[u.level];}
+function up53(){const l=G.ui.level,f=UP53[l];if(!f)return;const ch=child53();Z53.cool=performance.now()+V53.cool;Z53.from="out";go23(f());
+	try{if(G.ui.level==="city")return;sync53();const bb=ch&&box53([...document.querySelectorAll("#map2 "+ch)]);if(bb){const B={...Z53.base};vbSet53(fit53(bb,V53.drill));animTo53(B,V53.anim*1.3);}}catch(e){console.warn("v53",e);}}
+function fly53(key,sel){if(G.ui.level!=="world"||REDUCED){go23(key);return;}sync53();const bb=box53([...document.querySelectorAll("#map2 "+sel)]);if(!bb){go23(key);return;}Z53.busy=1;
+	animTo53(fit53(bb,V53.cap),V53.anim,()=>{Z53.busy=0;Z53.from="in";go23(key);});}
+function wheel53(e){if(!G||G.ui.level==="city")return;e.preventDefault();const now=performance.now();if(Z53.busy||now<Z53.cool||now-Z53.last<V53.minGap)return;Z53.last=now;zoom53(e.clientX,e.clientY,e.deltaY<0?1:-1);}
+/* the LA painting: out past the whole city goes up to California; near a district it lights up */
+function cityWheel53(e){if(!G||G.ui.level!=="city"||!e.target.closest||!e.target.closest("#map"))return;const now=performance.now();if(now<Z53.cool||Z53.busy){e.preventDefault();e.stopPropagation();return;}
+	if(e.deltaY>0&&M.vb&&M.full&&M.vb.w>=M.full.w*1.15-1){e.preventDefault();e.stopPropagation();up53();return;}const x=e.clientX,y=e.clientY;requestAnimationFrame(()=>near53(x,y));}
+let NT53=0;
+function near53(cx,cy){if(!M.vb||!M.full)return;$$("#map .dist.nz53").forEach(d=>d.classList.remove("nz53"));lad53();if(M.vb.w>=M.full.w*V53.near)return;const el=document.elementFromPoint(cx,cy),dg=el&&el.closest&&el.closest("#map .dist");if(!dg)return;dg.classList.add("nz53");
+	const d=DISTRICTS.find(x=>x.id===dg.dataset.id),t=$("#nt53");if(!d||!t)return;t.textContent="📍 "+d.n;const R=$("#mapbox").getBoundingClientRect();t.style.left=(cx-R.left+18)+"px";t.style.top=(cy-R.top-34)+"px";t.classList.add("on");clearTimeout(NT53);NT53=setTimeout(()=>t.classList.remove("on"),1400);}
+/* the red wax seal on a locked place */
+let SL53=0;
+function seal53(cx,cy,n,how){const s=$("#seal53"),R=$("#mapbox").getBoundingClientRect();if(!s)return;s.innerHTML=`<div class="wx53">LOCKED</div><b>${esc(n)}</b><p>${esc(how)}</p>`;s.style.left=clamp(cx-R.left-150,10,R.width-320)+"px";s.style.top=clamp(cy-R.top-80,10,R.height-220)+"px";
+	s.classList.remove("on");void s.offsetWidth;s.classList.add("on");clearTimeout(SL53);SL53=setTimeout(()=>s.classList.remove("on"),2600);}
+/* the ladder */
+function rung53(){const l=G.ui.level;if(l==="city")return M.vb&&M.full&&M.vb.w<M.full.w*V53.near?5:4;return {world:0,cont:1,usa:2,ctry:2,region:2,state:3,prov:3}[l]||0;}
+function lad53(){const L=$("#lad53");if(!L||!G)return;const i=rung53();let f=0;if(G.ui.level==="city"){if(i===4&&M.vb&&M.full)f=clamp(Math.log(M.full.w/M.vb.w)/Math.log(1/V53.near),0,.95);}else f=clamp(Math.log(z53())/Math.log(V53.drill),0,.95);
+	L.querySelectorAll("[data-lr53]").forEach(b=>{const k=+b.dataset.lr53;b.classList.toggle("on",k===i);b.classList.toggle("past",k<i);});const n=$("#ndl53");if(n)n.style.transform=`translateY(${((i+f)*40).toFixed(1)}px) rotate(45deg)`;}
+function ladGo53(i){const u=G.ui,ab=u.level==="ctry"||u.level==="prov",C=ab?GEO21.countries.find(c=>c.n===u.selCtry23):null;Z53.from="";
+	if(i===0)go23("world");else if(i===1)go23("cont:"+(C?C.c:u.level==="usa"||u.level==="state"||u.level==="city"?"na":u.selCont||"na"));
+	else if(i===2)go23(ab?"ctry:"+u.selCtry23:"usa");else if(i===3)go23(ab&&u.selProv23?"prov:"+u.selCtry23+"|"+u.selProv23:"state:"+(u.level==="state"&&u.selState?u.selState:"California"));
+	else if(i===4){go23("city");try{setVB({...M.full});}catch(e){}}else{const own=(G.own||[]).find(o=>GEO.dist[o.dist]);go23("city:"+(u.sel&&GEO.dist[u.sel]?u.sel:own?own.dist:DISTRICTS[0].id));}lad53();}
+/* the engraved name card on a new level */
+let NM53=0;
+function name53(){const u=G.ui,l=u.level;return l==="world"?["","THE WORLD"]:l==="cont"?["CONTINENT",CNAME21[u.selCont]||""]:l==="usa"?["COUNTRY","UNITED STATES"]:l==="ctry"?["COUNTRY",u.selCtry23||""]:l==="state"?["STATE",u.selState||"California"]:l==="prov"?["PROVINCE",u.selProv23||""]:l==="city"?["CITY","LOS ANGELES"]:["",""];}
+function card53n(){const c=$("#nm53");if(!c)return;const [a,b]=name53();if(!b)return;c.innerHTML=`${a?`<small>${esc(a)}</small>`:""}<b>${esc(String(b).toUpperCase())}</b>`;c.classList.remove("on");void c.offsetWidth;c.classList.add("on");clearTimeout(NM53);NM53=setTimeout(()=>c.classList.remove("on"),1700);}
+/* small names show once you are close (the ones the drawing leaves out at the base view) */
+function zlAdd53(){const s=$("#map2"),l=G.ui.level;if(!s)return;let h="";try{
+	if(l==="cont"){const k=G.ui.selCont||"na",vb=viewBox21(k),K=vb[2]/1000;ctryOf(k).forEach(c=>{if(c.n===USA23)return;const b=bbox21(c.r),w=b[2]-b[0];if(w>45*K||w<=0)return;const p=ctr21(c);h+=`<text class="cl21 zl53" data-z53="${(45*K/w).toFixed(2)}" x="${p[0]}" y="${p[1]+6*K}" font-size="${7*K}" stroke-width="${1.6*K}" text-anchor="middle">${esc(c.n)}</text>`;});}
+	else if(l==="ctry"){const cn=G.ui.selCtry23,C=GEO21.countries.find(c=>c.n===cn);if(!C)return;const vb=vbOf23(C.r,.08),K=Math.max(vb[2],vb[3])/700;provs23(cn).forEach(p=>{const b=bbox21(p.r),w=b[2]-b[0];if(w>=38*K||placesIn23(cn,p.n).length||w<=0)return;const c=ctrOf23(p.r);h+=`<text class="pl23 zl53" data-z53="${(38*K/w).toFixed(2)}" x="${c[0]}" y="${c[1]}" font-size="${7*K}" stroke-width="${1.6*K}" text-anchor="middle">${esc(p.n)}</text>`;});}}catch(e){console.warn("v53",e);}
+	if(h){const n=s.querySelector(".night23");if(n)n.insertAdjacentHTML("beforebegin",h);else s.insertAdjacentHTML("beforeend",h);}lab53();}
+function lab53(){const z=z53();$$("#map2 .zl53").forEach(t=>t.classList.toggle("on53",z>=+t.dataset.z53));$$("#map2 .bg53").forEach(t=>t.classList.toggle("of53",z>=V53.big));}
+function big53(){$$("#map2 text").forEach(t=>{if(t.classList.contains("zl53"))return;const h=t.getBoundingClientRect().height;if(h>V53.bigPx)t.classList.add("bg53");});}
+/* the wrappers */
+{const _dl53=drawLevel;drawLevel=function(){const k=G?key53():"",was=k===Z53.key&&Z53.cur&&Z53.base?{...Z53.cur}:null;const r=_dl53.apply(this,arguments);
+	try{if(G&&G.ui.level!=="city"&&$("#map2")){Z53.base=vbGet53();Z53.key=key53();big53();zlAdd53();if(was&&k===Z53.key)vbSet53(was);else{Z53.cur={...Z53.base};lab53();lad53();}}}catch(e){console.warn("v53",e);}return r;};}
+{const _sl53=setLevel;setLevel=function(l){const prev=G&&G.ui.level,pk=G?key53():"";const r=_sl53.apply(this,arguments);try{init53();const zc=$("#zoomctl");if(zc)zc.style.display="";
+	const s=$("#map2"),k=key53();if(pk!==k&&!Z53.first){if(G.ui.level==="city"&&Z53.from==="in")try{setVB({...M.full});}catch(e){}
+		const el=G.ui.level==="city"?$("#map"):s;if(el&&!REDUCED&&Z53.from){el.classList.remove("in53","out53");void el.getBoundingClientRect();el.classList.add(Z53.from==="in"?"in53":"out53");}card53n();}
+	Z53.first=0;Z53.from="";lad53();}catch(e){console.warn("v53",e);}return r;};}
+if(typeof setVB==="function"){const _sv53=setVB;setVB=function(){const r=_sv53.apply(this,arguments);try{if(G&&G.ui.level==="city")lad53();}catch(e){}return r;};}
+function init53(){const box=$("#mapbox");if(!box||box.dataset.i53)return;box.dataset.i53=1;
+	box.insertAdjacentHTML("beforeend",`<div id="lad53" aria-label="Map levels"><div class="rl53"><i id="ndl53"></i></div>${RUNG53.map((r,i)=>`<button data-lr53="${i}" data-tip47="${r[1]}: click to go there; roll the wheel on the map to zoom through the levels"><span>${r[0]}</span><b>${r[1]}</b></button>`).join("")}</div><div id="nm53"></div><div id="seal53"></div><div id="nt53"></div>`);
+	box.querySelectorAll("[data-lr53]").forEach(b=>b.onclick=e=>{e.stopPropagation();ladGo53(+b.dataset.lr53);});
+	const s=$("#map2");if(s)s.addEventListener("wheel",wheel53,{passive:false});box.addEventListener("wheel",cityWheel53,{capture:true,passive:false});
+	["in53","out53"].forEach(c=>{[$("#map2"),$("#map")].forEach(el=>el&&el.addEventListener("animationend",()=>el.classList.remove("in53","out53")));});
+	const zi=$("#zIn"),zo=$("#zOut"),zh=$("#zHome");
+	if(zi){const o=zi.onclick;zi.onclick=e=>{if(G.ui.level==="city")return o&&o(e);const R=$("#map2").getBoundingClientRect();zoom53(R.left+R.width/2,R.top+R.height/2,1);};}
+	if(zo){const o=zo.onclick;zo.onclick=e=>{if(G.ui.level==="city"){if(M.vb&&M.full&&M.vb.w>=M.full.w*1.15-1){up53();return;}return o&&o(e);}const R=$("#map2").getBoundingClientRect();zoom53(R.left+R.width/2,R.top+R.height/2,-1);};}
+	if(zh){const o=zh.onclick;zh.onclick=e=>{if(G.ui.level==="city")return o&&o(e);sync53();animTo53({...Z53.base},V53.anim);};zh.title="The whole map";}
+	lad53();}
+setTimeout(function t53(){try{if(G&&$("#mapbox")&&M&&M.svg){init53();const zc=$("#zoomctl");if(zc&&G.ui.level!=="city")zc.style.display="";lad53();return;}}catch(e){}setTimeout(t53,300);},300);
+
+/* ================= 4. the Virelli family tree: the royal look and zoom buttons ================= */
+if(typeof SVG45B!=="undefined")SVG45B.tree="M12 22v-7M12 15l-3-2.5M12 13l3-2.5M9 22h6M12 2.5a5 5 0 0 0-4.6 3.2A4 4 0 0 0 4 9.6a3.8 3.8 0 0 0 1.4 6.4h13.2A3.8 3.8 0 0 0 20 9.6a4 4 0 0 0-3.4-3.9A5 5 0 0 0 12 2.5z";
+function head53(t,sub){const F=G.fam22,P=Object.values(F.p).filter(p=>p.dd==null),biz=P.filter(p=>p.n!=="Luis Virelli"&&typeof inBiz22==="function"&&inBiz22(p.n)).length;
+	return `<div class="hd45b hd53"><span class="cd45b l"><i></i></span><span class="cd45b r"><i></i></span><div class="cr45b tr53">${ic45b("tree")}</div><div class="tt45b">${esc(t)}</div>
+	<div class="rb45b"><span>${esc(sub)}</span></div><div class="mt45b">◆ La famiglia prima di tutto ◆</div><div class="cnt45b"><b>${P.length}</b> living · <b>${biz}</b> in the business ${ii("Click a face for the person's page. − and ＋ zoom the tree, ⤢ FIT makes the whole tree fit the page, 1:1 shows it full size; drag the parchment to move around when you are zoomed in.")}</div></div>`;}
+function zbar53(){return `<div class="zb53"><button class="btn ghost" data-z53="-" title="Zoom out">−</button><span class="zp53">100%</span><button class="btn ghost" data-z53="+" title="Zoom in">＋</button><button class="btn ghost" data-z53="fit" title="Fit the whole tree">⤢ FIT</button><button class="btn ghost" data-z53="1" title="Full size">1:1</button></div>`;}
+function fy53(){$$("#v-crew .tw22.pa26:not(.fy53)").forEach(w=>{const tt=w.querySelector(":scope>.ttl26"),ul=w.querySelector(":scope>ul.tree22");if(!ul)return;
+		const t=tt?tt.childNodes[0].textContent.trim():"THE VIRELLI FAMILY",sub=tt&&tt.querySelector("small")?tt.querySelector("small").textContent.trim():"FROM NONNA DOWN";
+		w.classList.add("ry45b","fy53");if(tt)tt.remove();w.insertAdjacentHTML("afterbegin",head53(t,sub)+zbar53());const zv=document.createElement("div");zv.className="zv53";const zc=document.createElement("div");zc.className="zc53";ul.before(zv);zv.appendChild(zc);zc.appendChild(ul);
+		zApply53(w);w.querySelectorAll("[data-z53]").forEach(b=>b.onclick=()=>{const k=b.dataset.z53,cur=zNow53(w);G.ui.fz53=k==="fit"?null:k==="1"?1:clamp(Math.round(cur*(k==="+"?1.2:1/1.2)*100)/100,.25,2);zApply53(w);});pan53(zv);});}
+function zFit53(w){const zv=w.querySelector(".zv53"),zc=w.querySelector(".zc53");if(!zv||!zc)return 1;const o=zc.style.zoom;zc.style.zoom=1;const sw=zc.scrollWidth||zc.offsetWidth,cw=zv.clientWidth-8;zc.style.zoom=o;return clamp(cw/Math.max(1,sw),.25,1);}
+function zNow53(w){return G.ui.fz53==null?zFit53(w):G.ui.fz53;}
+function zApply53(w){const z=zNow53(w),zc=w.querySelector(".zc53"),p=w.querySelector(".zp53");if(zc)zc.style.zoom=z;if(p)p.textContent=(G.ui.fz53==null?"FIT · ":"")+Math.round(z*100)+"%";}
+function pan53(zv){let d=null,mv=0;zv.addEventListener("pointerdown",e=>{if(e.button!==0)return;d={x:e.clientX,y:e.clientY,l:zv.scrollLeft,t:zv.scrollTop};mv=0;});
+	zv.addEventListener("pointermove",e=>{if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(Math.abs(dx)+Math.abs(dy)>6)mv=1;if(mv){zv.scrollLeft=d.l-dx;zv.scrollTop=d.t-dy;zv.classList.add("pn53");}});
+	const up=()=>{d=null;setTimeout(()=>{mv=0;zv.classList.remove("pn53");},0);};zv.addEventListener("pointerup",up);zv.addEventListener("pointerleave",up);zv.addEventListener("click",e=>{if(mv){e.stopPropagation();e.preventDefault();}},true);}
+{const _bc53=ORIG26.bind.crew;ORIG26.bind.crew=function(s){if(_bc53)_bc53.apply(this,arguments);try{fy53();}catch(e){console.warn("v53",e);}};}
+addEventListener("resize",()=>{try{if(G&&G.ui.fz53==null)$$(".fy53").forEach(zApply53);}catch(e){}});
+</script>
+<script>
+/* ===== v53b: the spouse picker, proposals, the twelve social actions (owner's request) =====
+   State: G.v53b (v53bFix: g {name:"m"|"f"} gender fixed by hand, pr {"a|b":day} a no until, log, seq); G.ui.sp53 (filters).
+   Gender gender53 (no gender is stored: titles, a list of women's names, the family's own words, the bio, then the name's ending);
+   canWed44 wrapper (a man and a woman), suitors44 wrapper (women introduced too); pool53 / rows53 / spPop53 (best | all), why53 / fit53 / chance53,
+   ACT53B.propose (yes → courting, then the wedding day), SOC53 = 7 good + 5 bad actions as S40 "s53_<k>", the panel grouped by group53. */
+const V53B={pBase:30,pRel:.8,pCha:4,pTrust:.25,pFit:.2,pMin:5,pMax:95,noCd:30,yesRel:5,noRel:-8,best:30,page:150,suitF:8}; /* [PROPOSED] */
+function v53bFix(g){if(!g)return g;const V=g.v53b=g.v53b&&typeof g.v53b==="object"?g.v53b:{};V.g=V.g&&typeof V.g==="object"?V.g:{};V.pr=V.pr&&typeof V.pr==="object"?V.pr:{};
+	if(!Array.isArray(V.log))V.log=[];V.seq=V.seq||0;g.ui=g.ui||{};if(!g.ui.sp53||typeof g.ui.sp53!=="object")g.ui.sp53={src:"all",age:"all",like:0,clean:0,q:"",sort:"fit",dir:-1,more:0};return g;}
+const _ns53b=newState; newState=function(){return v53bFix(_ns53b.apply(this,arguments));};
+const _up53b=upgrade; upgrade=function(g){const r=_up53b.apply(this,arguments);try{v53bFix(r||g);}catch(e){}return r;};
+try{if(typeof G!=="undefined"&&G)v53bFix(G);}catch(e){}
+const ACT53B={};
+function do53b(k,...a){if(MAPWIN){post(window.opener,{gg:"cmd",c:"act53b",a:[k,...a]});toast("Sent to the management screen.");return;}const f=ACT53B[k];if(f)return f(...a);}
+CMDS.act53b=(k,...a)=>do53b(k,...a);
+function log53b(t){const V=G.v53b;V.log.push([Math.floor(G.t),t]);if(V.log.length>80)V.log.splice(0,V.log.length-80);}
+let PR53={for:"Luis Virelli"};
+
+/* ---------- gender: guessed, never stored unless fixed by hand ---------- */
+const FEM53=new Set(("Amina Ana Angela Anna Brenda Camila Carla Carmela Carmen Chiara Chloe Claire Claudia Denise Diane Elena Fatou Gianna Gina Giulia Grace Helen Isabel Jennifer Karen Lina Linda Lisa Lucia Lucía Maria "+
+	"Marisol Mia Monica Nancy Ngozi Nina Nora Patricia Rosa Rosaria Rosetta Ruby Ruth Sandra Serena Silvana Siti Sofia Stella Talia Teresa Valentina Yolanda Mel Rosie Francesca Alessia Martina Beatrice Federica "+
+	"Ilaria Emily Sarah Jessica Megan Rachel Hannah Olivia Emma Lucy Daniela Valeria Gabriela Lorena Ximena Paola Adriana").split(" "));
+const MAS53=new Set("Luca Nicola Andrea Elia Mattia Joshua Juma Tama Rosario Michele Kwame Chukwu Battista Gianluca Santo".split(" "));
+const TF53=new Set(["aunt","nonna","mamma","mrs","miss","ms","sister","signora","madame","zia","mother","grandma","señora","sra","dott.ssa"]),TM53=new Set(["uncle","don","father","mr","brother","zio","padre","nonno","grandpa","papa","señor","sr"]);
+const PRE53=/^(dott\.?|dr\.?|big|lil|el|la|il|old|young|judge|det\.?|sgt\.?|capt\.?|chief|rev\.?|councilman|senator|mayor)$/i;
+const GC53=new Map();
+function words53(n){return String(n||"").replace(/[“"][^”"]*[”"]/g," ").trim().split(/\s+/).filter(Boolean);}
+function gName53(n){const w=words53(n);if(!w.length)return "";const t=w[0].toLowerCase().replace(/\.$/,"");if(TF53.has(t))return "f";if(TM53.has(t))return "m";
+	let i=0;while(i<w.length-1&&PRE53.test(w[i]))i++;const f=w[i]||"";if(FEM53.has(f))return "f";if(MAS53.has(f))return "m";return "";}
+function gender53(n){if(!n)return "m";if(n==="Luis Virelli")return "m";try{const V=G&&G.v53b;if(V&&V.g[n])return V.g[n];}catch(e){}if(GC53.has(n))return GC53.get(n);
+	let g=gName53(n);
+	try{const p=G.fam22&&G.fam22.p[n];
+		if(!g&&p&&p.sp){const o=gName53(p.sp);if(o)g=o==="f"?"m":"f";}
+		if(!g&&p&&p.who){const t=p.who.toLowerCase(),m=(t.match(/\b(son|brother|father|uncle|husband|nephew|grandson)\b/g)||[]).length,f=(t.match(/\b(daughter|sister|mother|aunt|wife|niece|granddaughter)\b/g)||[]).length;if(m!==f)g=m>f?"m":"f";}
+		if(!g){const b=(typeof BIO32==="object"&&BIO32[n])||"";if(b){const m=(b.match(/\b(he|his|him|himself)\b/gi)||[]).length,f=(b.match(/\b(she|her|hers|herself)\b/gi)||[]).length;if(m!==f&&Math.max(m,f)>=2)g=m>f?"m":"f";}}}catch(e){}
+	if(!g){const w=words53(n),f=(w.find(x=>!PRE53.test(x))||"");g=/a$/i.test(f)&&f.length>2?"f":"m";}
+	GC53.set(n,g);return g;}
+function he53(n){return gender53(n)==="f"?"she":"he";}function him53(n){return gender53(n)==="f"?"her":"him";}function his53(n){return gender53(n)==="f"?"her":"his";}
+ACT53B.sex=n=>{const V=G.v53b;V.g[n]=gender53(n)==="m"?"f":"m";GC53.delete(n);log53b("⚥ "+n+" set as "+(V.g[n]==="f"?"a woman":"a man")+".");save();};
+
+/* a man and a woman — pairs already courting or booked keep their plans */
+{const _cw53=canWed44;canWed44=function(a,b){if(!_cw53.apply(this,arguments))return false;try{if(gender53(a)!==gender53(b))return true;const D=G.v44;return !!(D&&(D.dt[key44(a,b)]||D.wed.some(w=>(w.a===a&&w.b===b)||(w.a===b&&w.b===a))));}catch(e){return true;}};}
+
+/* women are introduced too: the parish, the neighbours, the cousins' friends */
+const SUF53={ita:["Giulia","Chiara","Francesca","Sofia","Valentina","Alessia","Martina","Serena","Rosa","Carmela","Teresa","Lucia","Federica","Ilaria","Beatrice"],
+	usa:["Grace","Linda","Emily","Sarah","Jessica","Megan","Rachel","Hannah","Olivia","Claire","Emma","Lucy"],lat:["Camila","Marisol","Isabel","Daniela","Valeria","Gabriela","Lorena","Ximena","Paola","Adriana"]};
+const VIAF53=["a girl from the parish choir","a nurse from St. Francis","the baker's eldest daughter","a schoolteacher from Glendale","the florist on Slauson","a lawyer's daughter from Pasadena","a dentist from Burbank",
+	"a girl from Palermo visiting her aunt","a widow's daughter from Long Beach","the Ferraro girl back from Naples","a cousin of the Morettis","a friend of Serena's from college"];
+const JOBF53=["Nurse","Teacher","Florist","Accountant","Chef","Paralegal","Pharmacist","Baker","Architect","Dental hygienist","Bookkeeper","Seamstress"];
+let SU53C=null;
+{const _su53=suitors44;suitors44=function(){const out=_su53.apply(this,arguments);try{const m=Math.floor(G.t/30.44),key=G.seed+"|"+m;
+	if(!SU53C||SU53C.k!==key){const r=rng(G.seed+"|su53|"+m),L=[];for(let i=0;i<V53B.suitF;i++){const o=r(),k=o<.45?"ita":o<.75?"usa":"lat";
+		const n=pick(r,SUF53[k])+" "+pick(r,k==="ita"?NM.ita[1]:k==="lat"?NM.lat[1]:NM.usa[1]);L.push({n,age:20+Math.floor(r()*24),via:pick(r,VIAF53),ita:k==="ita",job:pick(r,JOBF53)});}SU53C={k:key,L};}
+	SU53C.L.forEach(s=>{if(fp44(s.n)||G.crew.includes(s.n)||out.some(x=>x.n===s.n))return;out.push(Object.assign({},s));});}catch(e){}return out;};}
+
+/* ---------- who can marry whom, the fit, the chance ---------- */
+const SRC53={fam:["🏠","The family"],circle:["🤝","Friends & in-laws"],crew:["🦴","The crew"],con:["🫂","Contacts"],su:["⛪","Introduced"],pro:["🎓","Professionals"],off:["🏛️","Officials"],st:["🔫","The street"]};
+function dead53(x){return !!(G.v46&&G.v46.dead&&G.v46.dead[x]);}
+function pool53(n){const out=new Map(),add=(x,src,sub)=>{if(!x||x===n||out.has(x)||x==="Luis Virelli"&&n==="Luis Virelli")return;out.set(x,{n:x,src,sub:sub||""});},P=(G.fam22&&G.fam22.p)||{};
+	if(n!=="Luis Virelli")add("Luis Virelli","fam","the head of the family");
+	Object.values(P).forEach(p=>{if(p.dd!=null)return;add(p.n,p.from==="friend"||p.inl?"circle":"fam",p.from==="friend"?"a friend of the family":p.inl?"family by marriage":"the family");});
+	G.crew.forEach(x=>{if(!P[x]&&crewStatus(x)!=="dead")add(x,"crew","the crew");});
+	CONTACTS.forEach(c=>add(c[0],"con",c[3]||"a contact"));
+	try{suitors44().forEach(s=>add(s.n,"su",s.via));Object.keys(G.v44.su||{}).forEach(x=>{if(!x.endsWith("~")&&G.v44.su[x])add(x,"su",G.v44.su[x].via);});}catch(e){}
+	try{allPros41().forEach(p=>{if(met41(p.id))add(p.n,"pro",p.kl);});}catch(e){}
+	try{W2.bribes.forEach(b=>{if(onPay(b.id)||G.met[b.n])add(b.n,"off",String(b.t||"").replace(/^🕶 /,""));});}catch(e){}
+	try{W.people.forEach(p=>{if(!gone(p)&&G.known[p.id])add(p.name,"st",(RANK[p.rank]||{n:""}).n+((FAC[p.fac]||{}).n?" · "+FAC[p.fac].n:""));});}catch(e){}
+	return [...out.values()];}
+function fitP53(a,b){const r=rel44(a,b).v,gap=Math.abs(age44(a)-age44(b));return clamp(Math.round(50+r*2-Math.max(0,gap-6)*3),1,99);}
+function trS53(x){let s=0,bad=0;Object.entries(tr44(x)).forEach(([k,l])=>{const T=TRM44.get(k);if(!T)return;if(T[3]){s-=l;bad=1;}else s+=l;});return {s,bad};}
+function chance53(a,b){const r=rel44(a,b).v,cha=((sk32(a)||{}).cha)||5,tr=G.crew.includes(b)?v10LoyOf(b):trustOf32(b);
+	return clamp(Math.round(V53B.pBase+r*V53B.pRel+(cha-5)*V53B.pCha+(tr-50)*V53B.pTrust+(fitP53(a,b)-50)*V53B.pFit),V53B.pMin,V53B.pMax);}
+function prCd53(a,b){const d=G.v53b.pr[key44(a,b)];return d&&d>G.t?Math.ceil(d-G.t):0;}
+function why53(a,b){if(a===b)return "Not themselves.";if(dead53(b)||!alive44(b))return "✝ Dead.";const ag=age44(b);if(ag<18)return "A child — Family Firewall.";
+	if(!single44(a))return short22(a)+" is married.";if(!single44(b))return "Married.";const da=dating44(a);if(da&&da!==b)return short22(a)+" is seeing "+short22(da)+".";
+	const d=dating44(b);if(d&&d!==a)return "Seeing "+short22(d)+".";if(!romance44(b))return ag+" — past the age for a wedding in our books (18–"+V44.maxAge+").";if(!romance44(a))return short22(a)+" is past the age for a wedding.";
+	try{if(close51(a,b))return "Close blood — never.";}catch(e){}if(gender53(a)===gender53(b)&&!canWed44(a,b))return "Not the match the family looks for.";
+	const gap=Math.abs(age44(a)-ag),mx=V44.ageGap+6;if(gap>mx)return gap+" years apart — at most "+mx+".";return canWed44(a,b)?"":"Not possible now.";}
+function cand53(n,mode){const g=gender53(n),L=[];
+	pool53(n).forEach(o=>{const x=o.n;if(gender53(x)===g||dead53(x)||!alive44(x))return;let ag;try{ag=age44(x);}catch(e){return;}if(!(ag>=18)||!adult44(x))return;
+		try{if(close51(n,x))return;}catch(e){}if(!single44(x))return;const ok=canWed44(n,x)&&!(dating44(x)&&dating44(x)!==n);if(mode==="best"&&!ok)return;
+		const r=rel44(n,x).v,t=trS53(x);L.push(Object.assign({},o,{ag,ok,why:ok?"":why53(n,x),r,fit:fitP53(n,x),ch:ok?chance53(n,x):0,ts:t.s,bad:t.bad,cd:prCd53(n,x),dt:dating44(n)===x}));});
+	return L;}
+const AGE53=[["all","All ages"],["18","18–25",18,25],["26","26–35",26,35],["36","36–45",36,45],["46","46–65",46,65],["66","66+",66,200]];
+function filt53(L,U,mode){const A=AGE53.find(a=>a[0]===U.age)||AGE53[0],q=(U.q||"").toLowerCase();
+	const R=L.filter(x=>(U.src==="all"||x.src===U.src)&&(A[0]==="all"||x.ag>=A[2]&&x.ag<=A[3])&&(!U.like||x.r>0)&&(!U.clean||!x.bad)&&(!q||x.n.toLowerCase().includes(q)||x.sub.toLowerCase().includes(q)));
+	const k=U.sort||"fit",d=U.dir||-1;R.sort((a,b)=>{const va=k==="n"?a.n:k==="src"?a.src:a[k],vb=k==="n"?b.n:k==="src"?b.src:b[k];return (va<vb?-1:va>vb?1:0)*d||b.fit-a.fit;});
+	if(mode==="best")R.sort((a,b)=>b.dt-a.dt);return R;}
+
+/* ---------- the popup: who fits (best) and look for a spouse (all) ---------- */
+function spPop53(n,mode){mode=mode==="all"?"all":"best";const m=$("#modal"),U=G.ui.sp53;PR53.for=n;
+	const g=gender53(n),want=g==="m"?"women":"men",one=g==="m"?"woman":"man",me=short22(n),sgl=single44(n);
+	const all=sgl?cand53(n,mode):[],R=filt53(all,U,mode),lim=mode==="best"?V53B.best:V53B.page*(1+(U.more||0)),show=R.slice(0,lim);
+	const cnt=k=>all.filter(x=>k==="all"||x.src===k).length,best=all.filter(x=>x.ok).sort((a,b)=>b.fit-a.fit)[0],bch=all.filter(x=>x.ok&&!x.cd).sort((a,b)=>b.ch-a.ch)[0];
+	const tip=`${mode==="best"?"The "+want+" who can marry "+me+" now, best fit first: the family where the blood allows it, then friends and in-laws, the crew, contacts, introductions, professionals and officials we know.":"Every single "+one+" we know, also the ones who cannot marry "+me+" yet (the red button says why)."} Fit = 50 + twice how much they like each other (traits that match or clash, what happened between them) − 3 for every year past 6 between them. Chance of a yes = 30 + 0.8 × that liking + 4 per Charisma point of ${me} over 5 + a quarter of their trust over 50 + a fifth of the fit over 50, between 5% and 95%. A no costs opinion −8 and they are not asked again for 30 days. A yes: they start courting; pick the wedding day after. [PROPOSED]`;
+	const H=[["n","Name"],["ag","Age"],["src","Where from"],["fit","Fit"],["r","♥ Opinion"],["ts","Traits"],["ch","Chance"]];
+	const rowH=x=>{const S=SRC53[x.src]||["",""],cd=x.cd,ok=x.ok&&!cd;let act;
+		if(x.dt)act=`<button class="buy g" data-wd53="${esc(x.n)}" data-tip="They are courting — pick the wedding day.">📅 WEDDING DAY</button>`;
+		else act=`<button class="buy ${ok?"g":"r"}" data-pp53="${esc(x.n)}" data-tip="${esc(ok?"Chance "+x.ch+"% — yes: they start courting; no: opinion −8 and 30 days.":cd?"They said no — again in "+cd+" days.":x.why)}">💍 PROPOSE</button>`;
+		return `<tr class="${x.ok?"":"no53"}"><td><button class="nm53b" data-pf53="${esc(x.n)}" data-tip="Open ${esc(x.n)}'s page">${gender53(x.n)==="f"?"♀":"♂"} <b>${esc(short22(x.n))}</b></button><small>${esc(x.n!==short22(x.n)?x.n:"")}</small></td>
+			<td>${x.ag}</td><td>${S[0]} ${esc(x.sub||S[1])}</td><td><span class="ft53b" style="--f:${x.fit}%">${x.fit}%</span></td><td class="${x.r>=20?"ok":x.r<=-10?"bad":""}">${x.r>0?"+":""}${x.r}</td>
+			<td class="tc53">${trChips44(x.n)}</td><td>${x.ok?(cd?"⏳ "+cd+"d":x.ch+"%"):"—"}</td><td class="ac53b"><button class="buy" data-pf53="${esc(x.n)}">👤 PROFILE</button>${act}</td></tr>`;};
+	const fb=(k,v,l,c)=>`<button class="btn ${U[k]===v||(v===1&&U[k])?"gold":"ghost"}" data-f53="${k}:${v}">${l}${c!=null?` <b>${num(c)}</b>`:""}</button>`;
+	let body;
+	if(!sgl)body=`<p class="ld53">💍 ${esc(me)} is married${spouse44(n)?" to "+esc(short22(spouse44(n))):""} — no proposals in this family.</p>`;
+	else body=sum10([card10("💍",mode==="best"?"Can marry now":"Single "+want,num(all.length)),card10("🎯","Best fit",best?best.fit+"% · "+esc(short22(best.n)):"—"),card10("🎲","Best chance",bch?bch.ch+"% · "+esc(short22(bch.n)):"—"),
+			card10("♥","Like "+him53(n),num(all.filter(x=>x.r>0).length)),card10("⏳","Said no lately",num(all.filter(x=>x.cd).length),"bad")])+
+		`<div class="v9filt fl53">${fb("src","all","All",cnt("all"))}${Object.keys(SRC53).filter(k=>cnt(k)).map(k=>fb("src",k,SRC53[k][0]+" "+SRC53[k][1],cnt(k))).join("")}</div>
+		<div class="v9filt fl53">${AGE53.filter(a=>mode==="all"||a[0]!=="66").map(a=>fb("age",a[0],a[1])).join("")}<span class="sp53b"></span>${fb("like",1,"♥ Likes "+him53(n))}${fb("clean",1,"✨ No bad traits")}
+			<input id="q53" type="search" placeholder="🔎 a name or where from" value="${esc(U.q||"")}"></div>
+		<div class="bd53"><table class="tb53 sp53t"><thead><tr>${H.map(([k,l])=>`<th data-s53="${k}" class="${U.sort===k?(U.dir<0?"dn":"up"):""}">${l}</th>`).join("")}<th></th></tr></thead>
+			<tbody>${show.map(rowH).join("")||`<tr><td colspan="8" class="mu53">Nobody ${U.src!=="all"||U.age!=="all"||U.like||U.clean||U.q?"with these filters":"fits right now — new faces are introduced every month (Sunday Mass, dinners, the parish)"}.</td></tr>`}</tbody></table>
+			${R.length>show.length&&mode==="all"?`<button class="btn ghost mr53" data-more53="1">Show ${num(Math.min(V53B.page,R.length-show.length))} more · ${num(R.length-show.length)} left</button>`:""}
+			${mode==="best"&&R.length>show.length?`<p class="mu53">The best ${show.length} of ${num(R.length)} — 🔎 Look for a spouse shows everyone.</p>`:""}</div>`;
+	m.innerHTML=`<div class="pop alpop r53 sp53p"><div class="head"><span class="ic">💍</span><div><h3>${mode==="best"?"Who fits "+esc(me):"Look for a spouse for "+esc(me)} ${ii(tip)}</h3>
+		<p>${esc(me)}, ${age44(n)} · ${trChips44(n)}</p></div></div>
+		<div class="tp53b">${mode==="best"?`<button class="buy g" data-look53="1">🔎 LOOK FOR A SPOUSE · every ${one} we know</button>`:`<button class="btn ghost" data-back53="1">◀ Who fits</button>`}
+			${dating44(n)?`<button class="btn ghost" data-pt53="1">💞 Seeing ${esc(short22(dating44(n)))} · 📅 the wedding day</button>`:""}<span class="sp53b"></span>
+			<button class="btn ghost" data-sx53="1" data-tip="The game reads it from the name, the family's words and the story; fix it here if it is wrong.">${g==="f"?"♀ "+esc(me)+" is a woman":"♂ "+esc(me)+" is a man"} · switch</button></div>
+		${body}<div class="foot"><span></span><button class="btn" id="alClose">Close</button></div></div>`;
+	m.classList.add("on");const rd=()=>spPop53(n,mode);
+	$("#alClose").onclick=()=>m.classList.remove("on");
+	m.querySelectorAll("[data-f53]").forEach(b=>b.onclick=()=>{const [k,v]=b.dataset.f53.split(":");if(k==="like"||k==="clean")U[k]=U[k]?0:1;else U[k]=v;U.more=0;rd();});
+	m.querySelectorAll("[data-s53]").forEach(b=>b.onclick=()=>{const k=b.dataset.s53;if(U.sort===k)U.dir=-(U.dir||-1);else{U.sort=k;U.dir=k==="n"||k==="src"||k==="ag"?1:-1;}rd();});
+	m.querySelectorAll("[data-pf53]").forEach(b=>b.onclick=()=>{PR53.for=n;prof24(b.dataset.pf53);});
+	m.querySelectorAll("[data-pp53]").forEach(b=>b.onclick=()=>{if(b.classList.contains("r")){toast(b.dataset.tip);return;}do53b("propose",n,b.dataset.pp53);});
+	m.querySelectorAll("[data-wd53]").forEach(b=>b.onclick=()=>wed53(n,b.dataset.wd53));
+	const lk=m.querySelector("[data-look53]");if(lk)lk.onclick=()=>spPop53(n,"all");const bk=m.querySelector("[data-back53]");if(bk)bk.onclick=()=>spPop53(n,"best");
+	const pt=m.querySelector("[data-pt53]");if(pt)pt.onclick=()=>wed53(n,dating44(n));
+	const sx=m.querySelector("[data-sx53]");if(sx)sx.onclick=()=>{do53b("sex",n);GC53.clear();rd();};
+	const mr=m.querySelector("[data-more53]");if(mr)mr.onclick=()=>{U.more=(U.more||0)+1;rd();};
+	const q=m.querySelector("#q53");if(q){let tm=0;q.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{U.q=q.value;U.more=0;rd();const q2=$("#modal #q53");if(q2){q2.focus();const L=q2.value.length;q2.setSelectionRange(L,L);}},300);};}}
+spPop53=stack32(spPop53,(n,mode)=>"sp53:"+(mode==="all"?"all":"best")+":"+n);
+function wed53(a,b){if(MAPWIN)return;const fa=!!fp44(a),fb=!!fp44(b),who=fa||!fb?a:b,oth=who===a?b:a;PT44.pick=oth;partnerPop44(who);}
+
+/* ---------- the proposal ---------- */
+ACT53B.propose=(a,b)=>{const w=why53(a,b);if(w){toast(w);return;}if(dating44(a)===b){wed53(a,b);return;}const cd=prCd53(a,b);if(cd){toast("They said no — ask again in "+cd+" days.");return;}
+	const ch=chance53(a,b),roll=rng(G.seed+"|pr53|"+a+"|"+b+"|"+Math.floor(G.t))()*100,yes=roll<ch,V=G.v53b,k=key44(a,b);
+	if(yes){ACT44.court(a,b);G.v44.rel[k]=(G.v44.rel[k]||0)+V53B.yesRel;delete V.pr[k];log53b("💍 "+a+" asked "+b+" — yes ("+ch+"%).");}
+	else{G.v44.rel[k]=(G.v44.rel[k]||0)+V53B.noRel;V.pr[k]=Math.floor(G.t)+V53B.noCd;log53b("💔 "+a+" asked "+b+" — no ("+ch+"%).");}
+	V.seq++;save();try{renderAll();}catch(e){}if(!MAPWIN&&!(typeof Q13!=="undefined"&&Q13))prRes53(a,b,yes,ch);};
+const PRY53=["took a long breath, looked at the ring and said yes before the waiter came back.","laughed, cried a little and said yes — then asked who would tell Nonna.","said yes, and the whole restaurant stood up to clap."];
+const PRN53=["looked at the table for a long time and said: not now, not like this.","said no — kindly, but it was a no.","said they needed time; the ring went back in the pocket."];
+function prRes53(a,b,yes,ch){const m=$("#modal"),r=rng(G.seed+"|prt53|"+a+b)(),t=(yes?PRY53:PRN53)[Math.floor(r*3)];
+	m.innerHTML=`<div class="pop alpop r53 pr53"><div class="head"><span class="ic">${yes?"💍":"💔"}</span><div><h3>${yes?esc(short22(b))+" said yes":esc(short22(b))+" said no"}</h3><p>${esc(short22(a))} asked · the chance was ${ch}%</p></div></div>
+		<div class="lines"><p class="ld53">${esc(short22(b))} ${esc(t)}</p><p class="ld53">${yes?"They are courting now (opinion +"+(5+V53B.yesRel)+"). The banns are read once you pick the wedding day: "+money(V44.wedCost)+", paid on booking.":"Opinion "+V53B.noRel+". Ask again in "+V53B.noCd+" days — or win "+him53(b)+" over first: a bottle, the opera, their advice."}</p></div>
+		<div class="foot"><button class="btn ghost" data-pf53="${esc(b)}">👤 ${esc(short22(b))}'s page</button><span style="flex:1"></span>${yes?`<button class="buy g" id="wd53">📅 PICK THE WEDDING DAY</button>`:""}<button class="btn" id="alClose">Close</button></div></div>`;
+	m.classList.add("on");$("#alClose").onclick=()=>m.classList.remove("on");const w=$("#wd53");if(w)w.onclick=()=>wed53(a,b);const p=m.querySelector("[data-pf53]");if(p)p.onclick=()=>prof24(b);}
+prRes53=stack32(prRes53,(a,b)=>"pr53:"+a+"|"+b);
+
+/* ---------- the twelve social actions: 7 to win them over, 5 to put them in their place ---------- */
+const SOC53={
+	bottle:{ic:"🍾",l:"Share a bottle · $300",g:1,cost:300,op:4,ly:2,cd:14,k:["ours","legal","gang"],t:"A bottle from the back room and an hour of stories."},
+	nameday:{ic:"🎂",l:"Name-day wishes",g:1,op:3,ly:1,cd:90,k:["ours","legal","gang"],t:"A card, a call and a box of Nonna's pastries."},
+	advice:{ic:"🧠",l:"Ask their advice",g:1,op:5,ly:2,cd:30,k:["ours","legal","gang"],t:"People love to be asked."},
+	praise:{ic:"📣",l:"Praise before the crew",g:1,op:3,ly:4,cd:30,k:["ours"],t:"In front of everybody, at the back table."},
+	opera:{ic:"🎭",l:"A night at the opera · $2,500",g:1,cost:2500,op:8,ly:4,cd:45,k:["ours","legal","gang"],t:"A box at the Dorothy Chandler, a late supper after."},
+	debt:{ic:"💳",l:"Clear a debt · $5,000",g:1,cost:5000,op:5,ly:7,cd:90,k:["ours","legal","gang"],t:"A debt paid quietly; they will know who paid it."},
+	candle:{ic:"🕯️",l:"A candle for their dead",g:1,op:6,ly:3,cd:180,k:["ours","legal","gang"],t:"At San Sepolcro, their name read with the family's."},
+	shame:{ic:"🗣️",l:"Humiliate in public",g:0,op:-10,ly:-6,cd:30,fear:1,U:3,k:["ours","legal","gang"],t:"Before witnesses, so the street hears of it."},
+	dock:{ic:"💸",l:"Dock their pay",g:0,op:-5,ly:-4,cd:30,cash:1000,crew:1,k:["ours"],t:"A thousand short in the envelope this week."},
+	slap:{ic:"✋",l:"A slap",g:0,op:-8,ly:-3,cd:14,fear:1,k:["ours","gang"],t:"One, open hand, in the back room."},
+	freeze:{ic:"🧊",l:"Freeze them out",g:0,op:-6,ly:-4,cd:30,respect:1,k:["ours","legal","gang"],t:"No calls returned, no seat at the table."},
+	rat:{ic:"🐀",l:"Call them a rat",g:0,op:-12,ly:-8,cd:90,fear:2,crew:1,others:1,k:["ours"],t:"Before the whole crew — the others close ranks behind Luis."}};
+function fx53(A){const p=[`opinion of Luis ${A.op>0?"+":""}${A.op}`,`loyalty ${A.ly>0?"+":""}${A.ly}`];if(A.fear)p.push("Fear +"+A.fear);if(A.respect)p.push("Respect +"+A.respect);if(A.U)p.push("Underworld name +"+A.U);
+	if(A.cash)p.push(money(A.cash)+" stays with us");if(A.others)p.push("the rest of the crew +1 loyalty");return A.t+" "+p.join(" · ")+" · again in "+A.cd+" days.";}
+function st53(k,n,W,K){const A=SOC53[k];if(!A.k.includes(K))return ["x","Not for this person.",""];
+	if(K==="gang"&&W.riv&&!W.con)return ["x","A rival soldier is not a contact.","Meet him through a sit-down first."];
+	if(K!=="ours"&&!G.met[n])return ["r","You have never met.","🤝 Meet first."];
+	if(!A.g&&W.fam&&!G.crew.includes(n))return ["x","Family outside the business is off limits.","Nonna would never forgive it."];
+	if(A.crew&&!G.crew.includes(n))return ["x","Only for people on our payroll.",""];
+	const w=wt40(n,"s53_"+k);if(w)return w;if(A.cost&&!cash40(A.cost))return ["r","You don't have "+money(A.cost)+".","Move money or earn it first."];
+	return ["g",fx53(A)];}
+ACT53B.soc=(n,k)=>{const A=SOC53[k];if(!A)return;const W=who24(n),K=kind40(n,W),s=st53(k,n,W,K);if(s[0]!=="g"){toast(s[1]);return;}
+	if(A.cost){payAny(A.cost);book14("acts",A.cost);}if(A.cash)G.dirty+=A.cash;
+	const L="Luis Virelli",key=key44(n,L);G.v44.rel[key]=clamp((G.v44.rel[key]||0)+A.op,-100,100);addTrust32(n,A.ly);
+	if(A.fear)G.rep.fear=(G.rep.fear||0)+A.fear;if(A.respect)G.rep.respect=(G.rep.respect||0)+A.respect;if(A.U)repAdd33("U",A.U);
+	if(A.others)G.crew.forEach(x=>{if(x!==n&&x!==L&&crewStatus(x)!=="dead")addTrust32(x,1);});
+	setCd40(n,"s53_"+k,A.cd);const msg=`${A.ic} ${A.l.split(" · ")[0]}: opinion ${A.op>0?"+":""}${A.op}, loyalty ${A.ly>0?"+":""}${A.ly}.`;say40(n,msg);log53b(A.ic+" "+n+" — "+A.l.split(" · ")[0]+".");
+	G.v53b.seq++;save();toast(msg);back53(n);};
+function back53(n){if(MAPWIN)return;const p=$("#modal .pop.pf40");if(!p||p.dataset.n40!==n||!$("#modal").classList.contains("on"))return;const o=p.dataset.o49;prof24(n);const q=$("#modal .pop.pf40");if(o&&q&&q._open49)q._open49(o);}
+Object.keys(SOC53).forEach(k=>{const A=SOC53[k];S40["s53_"+k]={ic:A.ic,l:A.l,st:(n,W,K)=>st53(k,n,W,K),go:n=>do53b("soc",n,k)};});
+S40.propose53={ic:"💍",get l(){const a=PR53.for||"Luis Virelli";return a==="Luis Virelli"?"Propose marriage":"Propose for "+short22(a);},
+	st:n=>{const a=PR53.for||"Luis Virelli";if(dating44(a)===n)return ["g","💞 Already courting — pick the wedding day."];const w=why53(a,n);if(w)return ["r",w,""];const cd=prCd53(a,n);if(cd)return ["r","Said no recently.","Ask again in "+cd+" days."];
+		return ["g","Chance "+chance53(a,n)+"% — yes: they start courting; no: opinion −8 and 30 days."];},
+	go:n=>{const a=PR53.for||"Luis Virelli";if(dating44(a)===n){wed53(a,n);return;}do53b("propose",a,n);}};
+function propOk53(n,K){if(!G.v44||["luis","minor","dead"].includes(K))return false;const a=PR53.for||"Luis Virelli";if(n===a||gender53(n)===gender53(a))return false;try{if(age44(n)<18||close51(a,n))return false;}catch(e){return false;}return single44(n)||dating44(a)===n;}
+{const _s53=set40;set40=function(n,W,K){let L=_s53.apply(this,arguments).slice();try{if(["ours","legal","gang"].includes(K)&&n!=="Luis Virelli"){
+	Object.keys(SOC53).forEach(k=>{if(SOC53[k].k.includes(K))L.push("s53_"+k);});}if(propOk53(n,K))L.push("propose53");}catch(e){console.warn("v53b",e);}return L;};}
+
+/* the panel, divided: the heart · win them over · put them in their place · business */
+function group53(){const box=$("#modal .pop.pf40 .sas40:not(.g53)");if(!box)return;const btns=[...box.querySelectorAll(":scope>[data-a40]")];if(!btns.length)return;
+	const H=[],G1=[],G2=[],G3=[];btns.forEach(b=>{const k=b.dataset.a40;if(k==="propose53")H.push(b);else if(k.startsWith("s53_")&&SOC53[k.slice(4)])(SOC53[k.slice(4)].g?G1:G2).push(b);else G3.push(b);});
+	if(!H.length&&!G1.length&&!G2.length)return;const wrap=document.createElement("div");wrap.className="gw53";
+	const sec=(cls,t,tip,L)=>{if(!L.length)return;const d=document.createElement("div");d.className="gs53 "+cls;d.innerHTML=`<h5>${t} <small>${L.length}</small> ${ii(tip)}</h5><div class="sas40 g53"></div>`;L.forEach((b,i)=>{b.style.setProperty("--i",i);d.lastElementChild.appendChild(b);});wrap.appendChild(d);};
+	sec("hrt","💍 THE HEART","Ask for their hand — for Luis, or for the person whose match you are looking for (💍 on their page). [PROPOSED]",H);
+	sec("good","🤝 WIN THEM OVER","Seven ways to raise their opinion of Luis and their loyalty. Each has its own wait; the paid ones are booked under Activities. [PROPOSED]",G1);
+	sec("bad","🗡️ PUT THEM IN THEIR PLACE","Five ways to lower them — for when someone needs reminding. Fear and Respect grow; family outside the business is off limits. [PROPOSED]",G2);
+	sec("biz","⚙️ BUSINESS & OTHER","The actions every profile had before: talk, dinner, favours, seats, deals.",G3);
+	box.replaceWith(wrap);}
+{const _pf53=pf40;pf40=function(n){const r=_pf53.apply(this,arguments);try{group53();}catch(e){console.warn("v53b",e);}return r;};}
+
+/* the spouse box: a single person's box opens who fits */
+{const _sp53=spouse49;spouse49=function(n,K){let h=_sp53.apply(this,arguments);try{if(G.v44&&K!=="minor"&&K!=="dead"&&h.startsWith('<div class="sp49 none"')&&single44(n)&&romance44(n)){
+	h=h.replace('class="sp49 none"',`class="sp49 none sp53" data-sp53="${esc(n)}" data-tip="${esc("Who fits "+short22(n)+": the best matches first, then 🔎 everyone")}"`).replace(/<\/div>$/,`<u class="go53">💍 WHO FITS →</u></div>`);}}catch(e){}return h;};}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-sp53]");if(!b)return;if(e.target.closest("[data-pb44],[data-p24],.pn24"))return;
+	e.stopPropagation();e.preventDefault();const n=b.dataset.sp53,p=$("#modal .pop.pf40");if(p&&p.dataset.n40)keep40(p.dataset.n40);spPop53(n,"best");},true);
 </script>
 <script>
 /* the owner's painted LA map (images/maps/los_angeles.webp) and the district outlines measured on it (data/la_districts.json, tools/measure_districts.py) */

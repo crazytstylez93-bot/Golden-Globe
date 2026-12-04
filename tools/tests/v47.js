@@ -32,7 +32,7 @@ const dk=await box("#dock47");r=await p.evaluate(()=>["#timectl","#date","#opt47
 ok(!r.length&&dk.r>2545&&dk.b>1425&&dk.t>rl.b&&da<0.6,"bottom right, see-through: date, ◄◄ ▶ ×1–×8, ⚙️ options, ⧉ map window, ⛶ full screen, the Log "+r.join(","));
 r=await p.evaluate(()=>{$('#dock47 [data-sp="2"]').click();const a=$('#dock47 [data-sp="2"]').classList.contains("on");$("#opt47").click();const m=G.ui.tab;showTab("map");$('#dock47 [data-sp="1"]').click();return {a,m};});ok(r.a&&r.m==="menu","the speed buttons work; ⚙️ opens the options");
 /* 6. the oval */
-await p.evaluate(()=>showTab("map"));await p.waitForTimeout(200);let ov=await box("#ov47"),dp=await box("#dpanel");
+await p.evaluate(()=>showTab("map"));await p.waitForTimeout(200);let ov=await box("#ov47"),dp=await box("#dpanel");ok(!dp.vis,"v53: the panel starts closed (owner's sketch)");await p.evaluate(()=>$("#ov47").click());await p.waitForTimeout(150);dp=await box("#dpanel");
 ok(ov&&ov.vis&&ov.l<30&&ov.t>cc.b-4&&dp.vis&&dp.l<30&&dp.t>=ov.b,"on the map the panel sits on the left, under its oval ("+await p.evaluate(()=>$("#ovT47").textContent)+")");
 await p.screenshot({path:'shots/v47_map.png'});
 await p.evaluate(()=>$("#ov47").click());await p.waitForTimeout(150);dp=await box("#dpanel");ok(!dp.vis,"the oval folds the panel up");

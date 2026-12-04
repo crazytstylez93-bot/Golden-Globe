@@ -113,6 +113,7 @@ Bone 17 and La Cattedrale are two separate organisations. The end goal is to com
 - **New contacts join the activities** *(Session 13)*: every connection added to the file is also added to the pool the activities draw their random guests, partners and gangs from.
 - **Popups stack, nothing is lost** *(Session 13)*: clicking any name (person, gang, cartel, biker club, organisation, official) opens its popup on top of the one already open; closing it shows the previous one again. This holds everywhere in the file.
 - **Three accounts, kept apart** *(2026-12-03, Session 13 point 12, built in v36)*: ⛪ La Cattedrale's offshore accounts hold every dirty dollar until it is laundered; laundered money lands in ⚖️ the Holdings' clean account, which pays for everything legal, assets and projects; 👑 Luis's own account stays separate. A large monthly ledger with pies (costs and income) per account, and transfers between them.
+- **Every total has a card and a breakdown** *(2026-12-04, Session 21)*: every total on screen (a name, a sum, a count) shows a hover card with the bulk — this month, the biggest parts, the trend, what comes next and the fastest ways there — and a click opens the full breakdown (stacked, sortable). First built for reputation everywhere (v53); every new total follows it.
 
 ## 4. How we work together
 

@@ -13,12 +13,13 @@ r=await p.evaluate(()=>{const P=G.fam22.p,M="Marco Virelli",A="Angelo Virelli",F
 	const o={sib:close51(M,A),cousin:close51(M,F),line:line51(M,F),aunt:close51(S,M),parent:close51(PA,M),gp:close51(NONNA22,M),sisters:close51(NONNA22,LUCIA22),cousinT:P[T]?close51(M,T):"no Toni"};
 	/* a half-sibling */const h="Half Test Virelli";famAdd22({n:h,b:Math.floor(G.t-25*365.25),par:[PA],g:2,att:0,from:"born",who:"test",job:"—"},70);o.half=close51(h,M);
 	/* two single adult cousins can wed */P[F].sp="";P[M].sp="";Object.keys(G.v44.sp).forEach(k=>{if(k===M||k===F)delete G.v44.sp[k];});
-	o.wed=canWed44(M,F);o.wedSib=canWed44(M,A);o.cand=cands44(M).some(x=>x.n===F&&/bloodline/.test(x.from));return o;});
+	/* v53b: only a man and a woman marry — take a female cousin */const W=Object.values(P).map(p=>p.n).find(n=>gender53(n)==="f"&&line51(M,n)&&romance44(n)&&Math.abs(age44(M)-age44(n))<=V44.ageGap+6)||F;P[W].sp="";window.W51=W;o.W=W;
+	o.wed=canWed44(M,W);o.wedSib=canWed44(M,A);o.cand=cands44(M).some(x=>x.n===W&&/bloodline/.test(x.from));return o;});
 console.log(JSON.stringify(r));
 ok(r.sib&&r.half&&r.parent&&r.gp&&r.sisters,"siblings, half-siblings, parents, grandparents and Nonna's sister are the forbidden line");
 ok(!r.cousin&&r.line&&!r.aunt,"cousins and aunt / nephew may marry");
 ok(r.wed===true&&r.wedSib===false,"canWed44: cousins yes, brothers no "+r.wed+"/"+r.wedSib);ok(r.cand,"the partner box lists a cousin as 🩸 the bloodline");
-r=await p.evaluate(()=>{const M="Marco Virelli",F="Francesco “Frankie” Virelli",R=G.rep.respect||0;marry44(M,F,"test");return [G.fam22.p[M].sp===F,(G.rep.respect||0)-R];});
+r=await p.evaluate(()=>{const M="Marco Virelli",F=window.W51,R=G.rep.respect||0;marry44(M,F,"test");return [G.fam22.p[M].sp===F,(G.rep.respect||0)-R];});
 ok(r[0]&&r[1]>=1,"a wedding inside the bloodline: married, Respect +1 "+JSON.stringify(r));
 /* 2. blackmail outcome */
 r=await p.evaluate(()=>{const b=W2.bribes.find(x=>x.cat==="pol"&&x.rk<=3&&!onPay(x.id));const K=k41(b);G.cash=1e8;G.dirty=1e8;b.honest=false;if(G.honest)delete G.honest[b.id];

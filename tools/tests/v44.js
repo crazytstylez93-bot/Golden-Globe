@@ -24,7 +24,7 @@ console.log(JSON.stringify(r));ok(r.tabs>=3&&r.add,"household tabs over the fami
 await p.screenshot({path:'shots/v44_family.png'});
 r=await p.evaluate(()=>{const S=Object.values(G.fam22.p).filter(p=>p.dd==null&&adult22(p)&&single44(p.n)&&romance44(p.n)&&p.n!=="Luis Virelli").slice(0,2).map(p=>p.n);const from=S.map(hhOf44);const n0=Object.keys(G.v44.hh).length;
 	do44("hhNew",S,"Test house");const id=Object.keys(G.v44.hh).find(k=>G.v44.hh[k].n==="Test house");const inn=S.every(n=>hhOf44(n)===id);
-	G.ui.hh44=id;renderPage("crew");const tree=!!$("#v-crew .tw22 .ttl26");do44("hhDel",id);const back=S.every((n,i)=>hhOf44(n)===from[i]);return {S,inn,tree,back,n:Object.keys(G.v44.hh).length===n0};});
+	G.ui.hh44=id;renderPage("crew");const tree=!!$("#v-crew .tw22 .ttl26,#v-crew .tw22.fy53 .hd45b");do44("hhDel",id);const back=S.every((n,i)=>hhOf44(n)===from[i]);return {S,inn,tree,back,n:Object.keys(G.v44.hh).length===n0};});
 console.log(JSON.stringify(r));ok(r.inn&&r.tree,"＋ makes a household from single family members and shows its own tree");ok(r.back&&r.n,"✕ removes it and they go back where they came from");
 /* 2. the partner popup and a booked wedding */
 r=await p.evaluate(()=>{const el=[...$("#v-crew").querySelectorAll(".fc22 [data-pb44]")].find(x=>!G.fam22.p[x.dataset.pb44].inl);const a=el.dataset.pb44;el.click();const m=$("#modal");const L=m.querySelectorAll("[data-pk44]").length;
