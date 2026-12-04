@@ -5269,6 +5269,28 @@ body .pa26.fy53 .rb45b{background:linear-gradient(#6a1c20,#3a0e12)!important;col
 .gs53.bad h5{background:linear-gradient(90deg,#6a1c20,#3a0e12)}.gs53.biz h5{background:linear-gradient(90deg,#5a4a32,#3a2e1e)}
 .gs53.bad .sa40.g{background:linear-gradient(180deg,#7a2a1a,#4a160e);border-color:#d0805a}
 .gs53.hrt .sa40.g{background:linear-gradient(180deg,#9a6a18,#5e3e0a);border-color:#e2c271}
+/* v54: the rail's hover menus, drag to pan */
+body.v54 #lad53{display:none}
+body.v47 #tabs button.fy54 span{opacity:0!important}
+#fly54{position:fixed;z-index:9700;min-width:230px;max-width:340px;max-height:calc(100vh - 16px);overflow:auto;padding:10px 10px 10px 12px;border:1px solid rgba(201,162,74,.7);border-radius:10px;
+	background:linear-gradient(180deg,rgba(34,20,13,.96),rgba(20,12,8,.96));box-shadow:0 10px 28px #000a,inset 0 0 0 1px #0006;color:#f3e6c8;opacity:0;transform:translateX(8px);pointer-events:none;transition:opacity .12s,transform .12s}
+#fly54.on{opacity:1;transform:none;pointer-events:auto}
+#fly54 h6{margin:0 0 8px;padding:0 2px 6px;border-bottom:1px solid rgba(201,162,74,.45);font:700 13px Georgia,serif;letter-spacing:3px;text-transform:uppercase;color:#e2c271}
+#fly54 .fr54{display:flex;flex-direction:column;gap:4px}
+#fly54 button{display:flex;align-items:center;gap:8px;width:100%;padding:6px 10px;border:1px solid rgba(201,162,74,.45);border-radius:5px;background:linear-gradient(180deg,#2a1a10,#1a100a);color:#f3e6c8;font:700 14px Georgia,serif;text-align:left;cursor:pointer}
+#fly54 button i{font-style:normal;font-size:16px;width:20px;text-align:center}
+#fly54 button:hover{border-color:#e8cf86;background:linear-gradient(180deg,#4a1a1c,#2e0e10)}
+#fly54 button.on{background:linear-gradient(180deg,#7a1e22,#4a1014);border-color:#e2c271;color:#fff4d6}
+#fly54 .ks54{display:flex;flex-direction:column;gap:3px;margin:3px 0 4px 18px;padding-left:8px;border-left:1px solid rgba(201,162,74,.4)}
+#fly54 .ks54 button{padding:4px 9px;font:13px Georgia,serif;border-color:rgba(201,162,74,.28);background:rgba(26,16,10,.85)}
+#fly54 .ks54 button i{font-size:14px}
+#fly54.lv54 .fr54{position:relative;padding-left:14px}
+#fly54.lv54 .fr54::before{content:"";position:absolute;left:4px;top:6px;bottom:6px;width:2px;background:linear-gradient(#e2c271,#8a6a2a)}
+#fly54.lv54 button.on::before{content:"";position:absolute;left:-15px;width:10px;height:10px;transform:rotate(45deg);background:#e2c271;box-shadow:0 0 6px #e2c271}
+#fly54.lv54 .it54{position:relative;display:flex;align-items:center}
+#fly54 .ft54{margin:8px 2px 0;font:italic 12px Georgia,serif;color:#d8c49a}
+#map2.dg54{cursor:grabbing!important}
+@media (prefers-reduced-motion:reduce){#fly54{transition:none}}
 </style>
 <script>
 /* ================= GOLDEN GLOBE — v7: PAYROLL (BRIBES), FEDERAL HEAT, NAMED SPOTS, LORE, ACTIVITIES, SERRANO VISTA ================= */
@@ -21843,6 +21865,54 @@ function group53(){const box=$("#modal .pop.pf40 .sas40:not(.g53)");if(!box)retu
 	h=h.replace('class="sp49 none"',`class="sp49 none sp53" data-sp53="${esc(n)}" data-tip="${esc("Who fits "+short22(n)+": the best matches first, then 🔎 everyone")}"`).replace(/<\/div>$/,`<u class="go53">💍 WHO FITS →</u></div>`);}}catch(e){}return h;};}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-sp53]");if(!b)return;if(e.target.closest("[data-pb44],[data-p24],.pn24"))return;
 	e.stopPropagation();e.preventDefault();const n=b.dataset.sp53,p=$("#modal .pop.pf40");if(p&&p.dataset.n40)keep40(p.dataset.n40);spPop53(n,"best");},true);
+</script>
+<script>
+/* ===== v54: the rail's hover menus, drag to pan the world map (owner's request) =====
+   No new state. Hover a tab icon on the right rail: a menu opens to its left with that tab's sub-tabs and their sections (the Map icon: the level
+   ladder World → District, which leaves the map itself); a click goes straight there, a click on the icon itself opens the page as before.
+   On the world, continent, country and state maps, click and drag pans the zoomed view (`drag54`; a drag never counts as a click). */
+const V54={hide:220,gap:12,drag:5};
+function lbl54(x){return String(x).replace(/^[a-z]+:/,"");}
+function cur54(t){const s=G.ui.sub[t]||(SUBS[t]||[])[0],sub=OLDSUB26[t+"|"+s]&&!(MERGE26[t]||[]).some(m=>m[0]===s)?OLDSUB26[t+"|"+s]:s;
+	const m=(MERGE26[t]||[]).find(x=>x[0]===sub),sec=(G.ui.sec26||{})[t+"|"+sub]||(OLDSUB26[t+"|"+s]?s:null)||(m&&m[1][0]);return {sub,sec};}
+function items54(t){if(t==="map"){let r=-1;try{r=rung53();}catch(e){}return RUNG53.map((x,i)=>({ic:x[0],l:x[1],g:"lv:"+i,on:G.ui.tab==="map"&&i===r}));}
+	const S=SUBS[t];if(!S||!S.length)return [];const here=G.ui.tab===t,c=cur54(t);
+	return S.map(s=>{const m=(MERGE26[t]||[]).find(x=>x[0]===s),secs=m&&m[1].length>1?m[1]:[];
+		return {ic:ICON26[s]||(m&&ICON26[m[1][0]])||"▸",l:s,g:"s:"+s,on:here&&c.sub===s,kids:secs.map(x=>({ic:ICON26[x]||"·",l:lbl54(x),g:"x:"+s+"|"+x,on:here&&c.sub===s&&c.sec===x}))};});}
+let FT54=0,FB54=null;
+function fly54(b){const t=b.dataset.tab,L=items54(t),F=$("#fly54");if(!F)return;clearTimeout(FT54);if(!L.length){hide54(1);return;}
+	const T=TABS.find(x=>x[0]===t)||[t,t];FB54=b;$$("#tabs button.fy54").forEach(x=>x!==b&&x.classList.remove("fy54"));b.classList.add("fy54");
+	const row=x=>`<button class="${x.on?"on":""}" data-g54="${esc(x.g)}" title="${esc(x.l)}"><i>${x.ic}</i><b>${esc(x.l)}</b></button>`;
+	F.className=t==="map"?"lv54":"";F.dataset.t=t;
+	F.innerHTML=`<h6>${esc(T[1])}</h6><div class="fr54">${L.map(x=>`<div class="it54">${row(x)}${x.kids&&x.kids.length?`<div class="ks54">${x.kids.map(row).join("")}</div>`:""}</div>`).join("")}</div>`+
+		(t==="map"?`<p class="ft54">roll the wheel on the map to zoom through the levels · drag to move</p>`:"");
+	F.classList.add("on");const r=b.getBoundingClientRect(),h=F.offsetHeight;F.style.right=(innerWidth-r.left+V54.gap)+"px";F.style.top=clamp(r.top+r.height/2-h/2,8,innerHeight-h-8)+"px";}
+function hide54(now){clearTimeout(FT54);const go=()=>{const F=$("#fly54");if(F)F.classList.remove("on");$$("#tabs button.fy54").forEach(x=>x.classList.remove("fy54"));FB54=null;};if(now)go();else FT54=setTimeout(go,V54.hide);}
+function go54(t,g){hide54(1);if(g.startsWith("lv:")){if(G.ui.tab!=="map")showTab("map");try{ladGo53(+g.slice(3));}catch(e){console.warn("v54",e);}return;}
+	if(g.startsWith("s:")){G.ui.sub[t]=g.slice(2);showTab(t);return;}
+	const [s,x]=g.slice(2).split("|");G.ui.sub[t]=s;G.ui.sec26=G.ui.sec26||{};G.ui.sec26[t+"|"+s]=x;showTab(t);}
+function init54(){if(MAPWIN||$("#fly54"))return;const tabs=$("#tabs");if(!tabs)return;document.body.insertAdjacentHTML("beforeend",`<div id="fly54" role="menu"></div>`);const F=$("#fly54");
+	document.body.classList.add("v54");
+	tabs.addEventListener("mouseover",e=>{const b=e.target.closest&&e.target.closest("#tabs button[data-tab]");if(b&&b!==FB54)fly54(b);else if(b)clearTimeout(FT54);});
+	tabs.addEventListener("mouseout",e=>{const to=e.relatedTarget;if(to&&(to.closest("#fly54")||to.closest("#tabs button[data-tab]")))return;hide54();});
+	tabs.addEventListener("click",()=>hide54(1));
+	F.addEventListener("mouseover",()=>clearTimeout(FT54));F.addEventListener("mouseout",e=>{const to=e.relatedTarget;if(to&&(to.closest("#fly54")||to.closest("#tabs button[data-tab]")))return;hide54();});
+	F.addEventListener("click",e=>{const b=e.target.closest("[data-g54]");if(!b)return;e.stopPropagation();go54(F.dataset.t,b.dataset.g54);});
+	addEventListener("keydown",e=>{if(e.key==="Escape")hide54(1);});addEventListener("resize",()=>hide54(1));}
+
+/* ---------- drag to pan the world, continent, country and state maps ---------- */
+const DR54={on:0,mv:0,x:0,y:0,v:null,k:0,id:0,t:0};
+function drag54(){const s=$("#map2");if(!s||s.dataset.d54)return;s.dataset.d54=1;
+	s.addEventListener("pointerdown",e=>{if(e.button!==0||!G||G.ui.level==="city"||Z53.busy)return;try{sync53();}catch(er){return;}if(z53()<=1.001)return;
+		const m=s.getScreenCTM();if(!m)return;Object.assign(DR54,{on:1,mv:0,x:e.clientX,y:e.clientY,v:{...Z53.cur},k:m.a||1,id:e.pointerId});});
+	s.addEventListener("pointermove",e=>{if(!DR54.on||e.pointerId!==DR54.id)return;const dx=e.clientX-DR54.x,dy=e.clientY-DR54.y;
+		if(!DR54.mv){if(Math.abs(dx)+Math.abs(dy)<V54.drag)return;DR54.mv=1;try{s.setPointerCapture(e.pointerId);}catch(er){}s.classList.add("dg54");}
+		const v=clampVB53({x:DR54.v.x-dx/DR54.k,y:DR54.v.y-dy/DR54.k,w:DR54.v.w,h:DR54.v.h});vbSet53(v);});
+	const up=e=>{if(!DR54.on)return;if(DR54.mv)DR54.t=performance.now();DR54.on=0;s.classList.remove("dg54");try{s.releasePointerCapture(e.pointerId);}catch(er){}};
+	s.addEventListener("pointerup",up);s.addEventListener("pointercancel",up);
+	/* a drag is not a click: stop the click that follows it */
+	s.addEventListener("click",e=>{if(DR54.mv&&performance.now()-DR54.t<400){DR54.mv=0;e.stopPropagation();e.preventDefault();}},true);}
+(function boot54(){const go=()=>{try{if(typeof G==="undefined"||!G||!$("#map2")||(!MAPWIN&&!$("#tabs button[data-tab]")))return setTimeout(go,300);drag54();init54();}catch(e){console.warn("v54",e);}};setTimeout(go,400);})();
 </script>
 <script>
 /* the owner's painted LA map (images/maps/los_angeles.webp) and the district outlines measured on it (data/la_districts.json, tools/measure_districts.py) */
