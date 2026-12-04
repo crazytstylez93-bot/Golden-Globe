@@ -833,3 +833,5 @@ Built from the owner's list (new 1, 2) with the Session 19 answers (no wedding-d
 - **Hover menus:** every icon on the right rail opens a menu to its left on hover: the tab's sub-tabs, each with its sections indented below (the current one lit). A click goes straight to that sub-tab or section; the icon itself still opens the page as before. The Map icon's menu is the level ladder (World · Continent · Country · State · City · District), which leaves the map. ⚙️ Menu has no sub-tabs, so it keeps its plain label.
 - **Drag to pan:** on the world, continent, country and state maps, click and drag moves the zoomed view (inside the level's frame); a drag never counts as a click on a country. LA already dragged.
 - Test `tools/tests/v54.js` (15 checks); v53, v47, tabs2, mw28 and clickall rerun clean.
+
+**v54 revised (owner, same session):** the map's ＋ / − / ⌂ buttons (`#zoomctl`) are hidden — the wheel and the Map icon's ladder replace them. The rail's hover menu now lists only the major sub-tabs (`items54` returns no `kids`; `n` = the number of sections, unused for now). `tools/tests/v54.js` checks both (17 checks, all OK).

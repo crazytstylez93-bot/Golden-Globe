@@ -5270,6 +5270,7 @@ body .pa26.fy53 .rb45b{background:linear-gradient(#6a1c20,#3a0e12)!important;col
 .gs53.bad .sa40.g{background:linear-gradient(180deg,#7a2a1a,#4a160e);border-color:#d0805a}
 .gs53.hrt .sa40.g{background:linear-gradient(180deg,#9a6a18,#5e3e0a);border-color:#e2c271}
 /* v54: the rail's hover menus, drag to pan */
+#zoomctl{display:none!important}
 body.v54 #lad53{display:none}
 body.v47 #tabs button.fy54 span{opacity:0!important}
 #fly54{position:fixed;z-index:9700;min-width:230px;max-width:340px;max-height:calc(100vh - 16px);overflow:auto;padding:10px 10px 10px 12px;border:1px solid rgba(201,162,74,.7);border-radius:10px;
@@ -21869,7 +21870,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 <script>
 /* ===== v54: the rail's hover menus, drag to pan the world map (owner's request) =====
    No new state. Hover a tab icon on the right rail: a menu opens to its left with that tab's sub-tabs and their sections (the Map icon: the level
-   ladder World → District, which leaves the map itself); a click goes straight there, a click on the icon itself opens the page as before.
+   ladder World → District, which leaves the map itself; owner: the sub-tabs only, not their sections); a click goes straight there, a click on the icon itself opens the page as before.
    On the world, continent, country and state maps, click and drag pans the zoomed view (`drag54`; a drag never counts as a click). */
 const V54={hide:220,gap:12,drag:5};
 function lbl54(x){return String(x).replace(/^[a-z]+:/,"");}
@@ -21878,7 +21879,7 @@ function cur54(t){const s=G.ui.sub[t]||(SUBS[t]||[])[0],sub=OLDSUB26[t+"|"+s]&&!
 function items54(t){if(t==="map"){let r=-1;try{r=rung53();}catch(e){}return RUNG53.map((x,i)=>({ic:x[0],l:x[1],g:"lv:"+i,on:G.ui.tab==="map"&&i===r}));}
 	const S=SUBS[t];if(!S||!S.length)return [];const here=G.ui.tab===t,c=cur54(t);
 	return S.map(s=>{const m=(MERGE26[t]||[]).find(x=>x[0]===s),secs=m&&m[1].length>1?m[1]:[];
-		return {ic:ICON26[s]||(m&&ICON26[m[1][0]])||"▸",l:s,g:"s:"+s,on:here&&c.sub===s,kids:secs.map(x=>({ic:ICON26[x]||"·",l:lbl54(x),g:"x:"+s+"|"+x,on:here&&c.sub===s&&c.sec===x}))};});}
+		return {ic:ICON26[s]||(m&&ICON26[m[1][0]])||"▸",l:s,g:"s:"+s,on:here&&c.sub===s,n:secs.length};});}
 let FT54=0,FB54=null;
 function fly54(b){const t=b.dataset.tab,L=items54(t),F=$("#fly54");if(!F)return;clearTimeout(FT54);if(!L.length){hide54(1);return;}
 	const T=TABS.find(x=>x[0]===t)||[t,t];FB54=b;$$("#tabs button.fy54").forEach(x=>x!==b&&x.classList.remove("fy54"));b.classList.add("fy54");

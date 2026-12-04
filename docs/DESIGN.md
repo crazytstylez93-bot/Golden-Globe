@@ -697,5 +697,5 @@ Details: docs/SESSION_NOTES.md › Session 8.
 
 ## 36. v54 — the rail's hover menus, drag to pan  [DECIDED 2026-12-04, built in v54]
 
-- **Hover menus:** `#fly54` beside each `#tabs` icon: sub-tabs (bold rows) and their sections (indented rows) from `SUBS` / `MERGE26`, the current one bordeaux. Click → `go54` (sets the sub-tab and section, then `showTab`). The Map icon lists the six map levels (`ladGo53`); the on-map ladder `#lad53` is hidden in the main window (the map window keeps it). The menu stays open while the mouse travels to it (220 ms grace), closes on a click, Esc or resize.
+- **Hover menus:** `#fly54` beside each `#tabs` icon: the major sub-tabs from `SUBS` only (owner, revised: no sections), the current one bordeaux. Click → `go54` (sets the sub-tab, then `showTab`). The ＋ − ⌂ zoom buttons `#zoomctl` are hidden. The Map icon lists the six map levels (`ladGo53`); the on-map ladder `#lad53` is hidden in the main window (the map window keeps it). The menu stays open while the mouse travels to it (220 ms grace), closes on a click, Esc or resize.
 - **Drag to pan:** `drag54` on `#map2` (world, continent, country, state, province) when zoomed past ×1: pointer drag moves the viewBox inside the level's base box; the following click is swallowed so a drag never opens a country.

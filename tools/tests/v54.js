@@ -1,4 +1,4 @@
-/* v54: the rail's hover menus (every tab: sub-tabs and sections; the map: the level ladder) go straight to the page; the icon still opens the page;
+/* v54: the rail's hover menus (every tab: its sub-tabs only; the map: the level ladder), the zoom buttons gone, go straight to the page; the icon still opens the page;
    drag pans the zoomed world / continent / country map and a drag is not a click; the map window; no errors. */
 const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:2560,height:1440}});const p=await ctx.newPage();const errs=[];
@@ -8,6 +8,7 @@ await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click(
 await p.waitForTimeout(300);const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);let r;
 const box=async s=>p.evaluate(s=>{const e=document.querySelector(s);if(!e)return null;const r=e.getBoundingClientRect();return {l:r.left,r:r.right,t:r.top,b:r.bottom,x:r.left+r.width/2,y:r.top+r.height/2};},s);
 ok(await p.evaluate(()=>!!$("#fly54")&&getComputedStyle($("#lad53")).display==="none"),"the hover menu is ready; the ladder left the map");
+ok(await p.evaluate(()=>{const z=$("#zoomctl");return !z||getComputedStyle(z).display==="none";}),"the zoom buttons (+ - home) are gone");
 /* 1. every tab icon */
 const tabs=await p.evaluate(()=>[...$$("#tabs button[data-tab]")].map(b=>b.dataset.tab));let bad=[],cnt=0;
 for(const t of tabs){const bb=await box(`#tabs button[data-tab="${t}"]`);await p.mouse.move(bb.x,bb.y);await p.waitForTimeout(220);
@@ -15,17 +16,18 @@ for(const t of tabs){const bb=await box(`#tabs button[data-tab="${t}"]`);await p
 	if(r.on){cnt++;if(!(r.r<=bb.l)||r.t<0||r.b>1440)bad.push(t);}await p.mouse.move(1200,700);await p.waitForTimeout(300);}
 ok(cnt>=tabs.length-1,"hovering a tab icon opens its menu ("+cnt+" of "+tabs.length+" tabs)");ok(!bad.length,"the menu sits left of the icon, on screen "+bad.join(","));
 await p.screenshot({path:'shots/v54_none.png',clip:{x:1900,y:0,width:660,height:1440}});
-/* 2. a section straight from the menu */
+/* 2. a sub-tab straight from the menu (sub-tabs only, no sections) */
 let bb=await box('#tabs button[data-tab="ops"]');await p.mouse.move(bb.x,bb.y);await p.waitForTimeout(250);await p.screenshot({path:'shots/v54_ops.png',clip:{x:1700,y:0,width:860,height:1440}});
-const g=await p.evaluate(()=>{const b=[...$$("#fly54 .ks54 [data-g54]")].find(x=>/Upgrades/.test(x.textContent))||$("#fly54 .ks54 [data-g54]");return b.dataset.g54;});
+ok(await p.evaluate(()=>!$$("#fly54 .ks54").length&&$$("#fly54 [data-g54]").length===SUBS.ops.length),"the menu lists the sub-tabs only");
+const g=await p.evaluate(()=>{const L=[...$$("#fly54 [data-g54]")];return (L.find(x=>/Estate/.test(x.textContent))||L[L.length-1]).dataset.g54;});
 const gb=await box(`#fly54 [data-g54="${g}"]`);await p.mouse.move(bb.x-60,bb.y,{steps:4});await p.mouse.move(gb.x,gb.y,{steps:6});await p.waitForTimeout(120);
 r=await p.evaluate(()=>!!$("#fly54.on"));ok(r,"the menu stays open on the way to it");
 await p.mouse.click(gb.x,gb.y);await p.waitForTimeout(400);
-r=await p.evaluate(g=>{const [s,x]=g.slice(2).split("|");const c=cur54("ops");return {tab:G.ui.tab,s,x,c,gone:!$("#fly54").classList.contains("on"),title:($("#v-ops .tiles26 .on,#v-ops .tl26.on")||{}).textContent||""};},g);
-console.log(JSON.stringify(r));ok(r.tab==="ops"&&r.c.sub===r.s&&r.c.sec===r.x,"a click on "+g+" opens that section straight away");ok(r.gone,"and closes the menu");
+r=await p.evaluate(g=>({tab:G.ui.tab,s:g.slice(2),c:cur54("ops"),gone:!$("#fly54").classList.contains("on")}),g);
+console.log(JSON.stringify(r));ok(r.tab==="ops"&&r.c.sub===r.s,"a click on "+g+" opens that sub-tab straight away");ok(r.gone,"and closes the menu");
 /* sub-tab rows for every tab */
-r=await p.evaluate(()=>{const out=[];[...$$("#tabs button[data-tab]")].map(b=>b.dataset.tab).filter(t=>t!=="map").forEach(t=>{items54(t).forEach(it=>{go54(t,it.g);const c=cur54(t);if(G.ui.tab!==t||c.sub!==it.l)out.push(t+"|"+it.l);(it.kids||[]).forEach(k=>{go54(t,k.g);const d=cur54(t);if(d.sub!==it.l||d.sec!==k.g.split("|")[1])out.push(k.g);});});});return out;});
-ok(!r.length,"every sub-tab and section in every menu opens its own page "+r.slice(0,6).join(", "));
+r=await p.evaluate(()=>{const out=[];[...$$("#tabs button[data-tab]")].map(b=>b.dataset.tab).filter(t=>t!=="map").forEach(t=>{items54(t).forEach(it=>{go54(t,it.g);const c=cur54(t);if(G.ui.tab!==t||c.sub!==it.l||it.kids)out.push(t+"|"+it.l);});});return out;});
+ok(!r.length,"every sub-tab in every menu opens its own page "+r.slice(0,6).join(", "));
 /* the icon itself still opens the page */
 bb=await box('#tabs button[data-tab="fin"]');await p.mouse.click(bb.x,bb.y);await p.waitForTimeout(300);ok(await p.evaluate(()=>G.ui.tab==="fin"),"a click on the icon opens the page");
 /* 3. the map menu: the levels */

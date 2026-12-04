@@ -1,6 +1,6 @@
 # Golden Globe — Handover (Session 21, v53 and v53b merged into main; v54 on the work branch, 4 Dec 2026)
 
-**State (Session 21, later — newest):** **v54 — the rail's hover menus** (hover a tab icon: its sub-tabs and sections to the left, a click goes straight there; the Map icon holds the level ladder) and **drag to pan** the zoomed world / continent / country / state maps. On the work branch.
+**State (Session 21, later — newest):** **v54 — the rail's hover menus** (hover a tab icon: its sub-tabs to the left (the major tabs only); the ＋ − ⌂ zoom buttons are gone, a click goes straight there; the Map icon holds the level ladder) and **drag to pan** the zoomed world / continent / country / state maps. On the work branch.
 
 **State (Session 21):** **v53 — the map zooms through its levels** (the wheel goes world → continent → country → state → LA → the districts and back; locked places show a wax seal; the level ladder), **the world panel** per the owner's sketch (closed at start; Reputation · Favourites · Continents · Filters as folds), **the number card** (new golden rule: every total has a hover card with the bulk and a click for the full breakdown — first on reputation, with a ledger of where every point came from) and **the family tree** with zoom buttons in the royal Virelli look; **v53b — the spouse picker** (who fits, 🔎 look for a spouse, propose → courting → the wedding day; gender read from the names) and **twelve social actions** (7 to win them over, 5 to put them in their place; the social panel divided). Merged into main.
 
@@ -17,7 +17,7 @@
 ## Open points — check these first
 
 **0. Built in Session 21 (check in the game)**
-- [ ] **v54 hover menus:** hover each icon on the right rail: do the sub-tabs and sections read well, is the menu easy to reach with the mouse, does every row go to the right page? The Map icon: the six levels. Drag the zoomed world and a continent.
+- [ ] **v54 hover menus:** hover each icon on the right rail: do the sub-tabs read well, is the menu easy to reach with the mouse, does every row go to the right page? The Map icon: the six levels. Drag the zoomed world and a continent.
 - [ ] **v53 zoom:** on the world map, wheel in over North America → the USA → California → LA → a district, then all the way out. Does the drill point (×2.5) feel right, or too early / late? Wheel over Europe (locked): the seal and the bounce. Click a rung on the ladder.
 - [ ] **v53 world panel:** open the oval: the four folds in the sketch's order, Continents and Filters closed; a continent row flies in; right-click a favourite to remove it.
 - [ ] **v53 number card:** hover Legal / Underworld in the top bar and a reputation bar in the panel — is the bulk right (this month, top 5, the line, the next stage, the fastest ways)? Click: the breakdown's four tabs. Which totals next (money, people, heat)?
