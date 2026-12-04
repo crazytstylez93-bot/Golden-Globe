@@ -25,7 +25,7 @@ r=await p.evaluate(()=>{const b=W2.bribes.find(x=>x.cat==="pol"&&x.rk>=3&&!onPay
 console.log(JSON.stringify(r));ok(n(r.c)>n(r.a)||/Needs/.test(r.a),"frame: an affair raises the escort ("+r.a+" → "+r.c+")");
 /* 2. dig for dirt on a gang member, the profile shows it, a witness uses it */
 r=await p.evaluate(()=>{G.known=G.known||{};const P=W.people[3];G.known[P.id]=1;const who=(digPros42()[0]||{}).id||(digCrew42()[0]||{}).n;digGo42(P.name,who);let t=0;while(!lev42(P.name).length&&t<6){for(let i=0;i<20;i++){G.t+=1;dayTick(Math.floor(G.t));}if(!lev42(P.name).length&&!G.v42.dig.some(j=>j.st==="run"))digGo42(P.name,(digPros42()[0]||{}).id||(digCrew42()[0]||{}).n);t++;}$("#modal").classList.remove("on");
-	prof24(P.name);const m=$("#modal");return {n:P.name,items:lev42(P.name).length,box:/WHAT YOU HAVE ON THEM/.test(m.innerText),chips:m.querySelectorAll(".lc42").length};});
+	prof24(P.name);const m=$("#modal");return {n:P.name,items:lev42(P.name).length,box:/WHAT YOU HAVE ON THEM/.test(m.textContent),chips:m.querySelectorAll(".lc42").length};});
 console.log(JSON.stringify(r));ok(r.items>0&&r.box&&r.chips>0,"dig for dirt: the finding shows in the profile");await p.waitForTimeout(400);await p.screenshot({path:'shots/v42_profile.png'});await p.evaluate(()=>$("#modal").classList.remove("on"));
 /* 3. cases: a source, suspects with links, finding links */
 r=await p.evaluate(()=>{const o=(G.own||[]).find(x=>x.k==="trap")||G.own[0];const c=case17Add("drug","An undercover buy at the corner.",10,o.dist,{o42:o.id});addWitnesses(c,2,"deal",o.dist);c.stage=1;c.team=["Tony Russo","Sal Greco"];c.sus42=null;const S=sus42(c);

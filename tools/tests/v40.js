@@ -5,6 +5,7 @@ const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:2560,height:1440}});const p=await ctx.newPage();const errs=[];
 p.on('pageerror',e=>errs.push(e.message+' @'+(e.stack||'').split('\n')[1]));p.on('dialog',d=>d.dismiss().catch(()=>{}));
 await p.goto('file:///home/user/Golden-Globe/GOLDEN_GLOBE.html');await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(500);
+await p.evaluate(()=>{OLD49=1;});/* v49: this test checks the v40 card ("🗂️ Full card") */
 await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.remove("on");pause();storyShow=function(){};if(typeof showDinner33!=='undefined')showDinner33=function(){};if(typeof showFeast35!=='undefined')showFeast35=function(){};if(typeof showLed36!=='undefined')showLed36=function(){};
 	G.cash+=50e6;G.dirty+=10e6;
 	v10AddRecruit("Tony Caruso","street",[4,3,4,4,null],["runner"],78,2000);v10AddRecruit("Marco Bellini","street",[3,4,3,5,null],["runner"],70,2000);v10AddRecruit("Sal Greco","street",[5,2,3,3,null],["runner"],85,2000);

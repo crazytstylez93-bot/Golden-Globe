@@ -44,6 +44,7 @@
 **2. Scale and speed (Session 11 measurements)**
 - [x] v31: a day at year 20 (20,504 people, 3,614 named crew) 56 → 17 ms (worst 43); Crews 1.9 s → 85 ms, Street Lines 0.15 s → 25 ms, Fill 0.5 s → 60 ms, Recruit ~0.13 s (the slowest page left); maps at ×8 world 60 fps, LA 52–57 fps (a day still costs a frame or two at ×8). Profile again with `node tools/tests/prof31.js <save.json>` (a save from `DUMP=… node sim30.js`).
 - [x] v31: the save is packed: 3.3 MB → 0.5 MB at year 20. The biggest parts are the case people (~1 MB plain) and the recruits (~0.7 MB) if it ever grows again.
+- [ ] **Two seed-dependent test flakes in `v40.js`** (not game bugs): "level 4: the three best skills +2" and "Luis's negotiation moves the haggle chance" fail on seeds where Luis's traits already push a skill to the cap of 10. Fix the test by pinning the seed or picking a skill below 8.
 - [ ] The balance autopilot (`tools/autopilot.js`) still stalls at a few buildings — needs a v25+ strategy before a balance backtest.
 
 **3. Numbers to judge after playing (all [PROPOSED])**

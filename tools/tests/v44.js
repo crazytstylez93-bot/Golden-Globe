@@ -78,7 +78,7 @@ await p.screenshot({path:'shots/v44_hearts.png'});
 for(const f of ["wed","date","cpl","like","dis","dice","tr"]){await p.evaluate(f=>{$(`[data-hf44='${f}']`).click();},f);await p.waitForTimeout(120);}
 r=await p.evaluate(()=>({f:G.ui.hf44,n:[...$("#v-crew").querySelectorAll("table tbody tr")].filter(x=>x.querySelector("td .good,td .bad")).length,t:$("#v-crew").querySelectorAll("table").length}));console.log(JSON.stringify(r));ok(r.n===40,"the traits table lists 40 traits");
 /* 7. the profile */
-r=await p.evaluate(([a])=>{prof24(a);const m=$("#modal");const box=m.querySelector(".vb44p");return {obj:/object Object/.test(m.innerHTML),box:!!box,tr:box?box.querySelectorAll(".tr44").length:0,lk:box?box.querySelectorAll(".lk44").length:0,tree:box?!!box.querySelector(".ftr44"):false};},[A]);
+r=await p.evaluate(([a])=>{OLD49=1;try{prof24(a);}finally{OLD49=0;}const m=$("#modal");const box=m.querySelector(".vb44p");return {obj:/object Object/.test(m.innerHTML),box:!!box,tr:box?box.querySelectorAll(".tr44").length:0,lk:box?box.querySelectorAll(".lk44").length:0,tree:box?!!box.querySelector(".ftr44"):false};},[A]);
 console.log(JSON.stringify(r));ok(r.box&&!r.obj&&r.tr>=1&&r.lk>=2&&r.tree,"the profile: traits, who they like, a small family tree");
 await p.waitForTimeout(900);await p.screenshot({path:'shots/v44_profile.png'});await p.evaluate(()=>$("#modal").classList.remove("on"));
 r=await p.evaluate(()=>{const n=G.crew.find(x=>!G.fam22.p[x]&&x!=="Luis Virelli"&&single44(x));if(!n)return {skip:1};prof24(n);const b=$("#modal").querySelector("[data-pb44]");const t=b&&b.innerText;if(b)b.click();const pt=!!$("#modal .pt44");$("#modal").classList.remove("on");return {n,t,pt};});
