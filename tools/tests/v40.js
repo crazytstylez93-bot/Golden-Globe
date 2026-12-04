@@ -33,8 +33,8 @@ r=await p.evaluate(()=>{prof24("Tony Caruso");const l0=v10LoyOf("Tony Caruso");$
 	return {l0,l1,xp:(G.v40.xp["Tony Caruso"]||0)-x0,note:$("#nt40").textContent,still:!!$("#modal .pf40")};});console.log(JSON.stringify(r));ok(r.l1===r.l0+3&&r.xp===80&&r.still,"Mass (loyalty +3) and Train (XP +80), the profile redraws with the note");
 /* 4. levels: better skills and a boost slot */
 r=await p.evaluate(()=>{const n="Tony Caruso",b=skBase40(n),s0=Object.assign({},sk32(n));xp40(n,400);const s1=sk32(n),top=SK32.map(x=>x[0]).sort((a,c)=>b[c]-b[a]).slice(0,3);prof24(n);
-	return {lv:lv40(n),up:top.map(k=>s1[k]-b[k]),slots:$$("#modal .bs40:not(.lock)").length,stars:$$("#modal .lv40 i.on").length};});console.log(JSON.stringify(r));
-ok(r.lv===4&&r.up.every(x=>x===2||x===0)&&r.up.some(x=>x===2)&&r.slots===3&&r.stars===4,"level 4: the three best skills +2, three boost slots, four stars");
+	return {lv:lv40(n),up:top.map(k=>s1[k]-b[k]),base:top.map(k=>b[k]),slots:$$("#modal .bs40:not(.lock)").length,stars:$$("#modal .lv40 i.on").length};});console.log(JSON.stringify(r));
+ok(r.lv===4&&r.up.every((x,i)=>x===Math.min(2,10-r.base[i]))&&r.slots===3&&r.stars===4,"level 4: the three best skills +2, three boost slots, four stars");
 /* 5. boosts */
 r=await p.evaluate(()=>{const n="Tony Caruso";$('#modal [data-bs40="0"]').click();const pop=$("#bp40").classList.contains("on"),g=$$("#bp40 .bo40.g").map(x=>x.dataset.bsp40),rr=$$("#bp40 .bo40.r").length;const pick=g.includes("st")?"st":g[0];$(`#bp40 [data-bsp40="${pick}"]`).click();
 	return {pop,g:g.length,rr,pick,has:hasB40(n,pick),on:!!$('#modal .bs40.on')};});console.log(JSON.stringify(r));ok(r.pop&&r.g>0&&r.rr>0&&r.has&&r.on,"a slot opens the boost list (green ready, red needs a skill) and the boost sits in the slot");
@@ -42,7 +42,7 @@ r=await p.evaluate(()=>{G.v40.bs["Luis Virelli"]=["lead"];const c={id:"x",hustle
 /* 6. every skill used by a system */
 r=await p.evaluate(()=>{const d=DISTRICTS[0],t={type:"area",dist:d.id,f:"crips"};const a=riskOf("raid",t,["Tony Caruso","Sal Greco","Marco Bellini"],"Tony Caruso"),s=riskOf("scout",t,["Marco Bellini"],null);
 	const h=hSkill("Tony Caruso","driver"),uses=SK32.every(([k])=>SKU40[k]&&SKU40[k].length>10);
-	const c0=chance36({org:"x",cities:["Los Angeles"],scale:10,h:0},5);G.v40.lv["Luis Virelli"]=5;const c1=chance36({org:"x",cities:["Los Angeles"],scale:10,h:0},5);
+	/* seed-proof: Luis's negotiation set to 3, then 9 (his traits can already hold it at the cap of 10) */const S0=sk32,neg=v=>{sk32=n=>n==="Luis Virelli"?Object.assign({},S0(n),{neg:v}):S0(n);};neg(3);const c0=chance36({org:"x",cities:["Los Angeles"],scale:1,h:0},5);neg(9);const c1=chance36({org:"x",cities:["Los Angeles"],scale:1,h:0},5);sk32=S0;
 	return {raid:a.lines.map(l=>l[0]).filter(x=>/skills|Boost|medic/.test(x)),scout:s.lines.map(l=>l[0]).filter(x=>/skills/.test(x)),h,uses,c0,c1};});console.log(JSON.stringify(r));
 ok(r.raid.length>0&&r.uses,"missions use the team's skills and boosts ("+r.raid.join(" · ")+")");ok(r.c1!==r.c0,"Luis's negotiation moves the Deal Book's haggle chance");
 /* 7. tasks and promotions */

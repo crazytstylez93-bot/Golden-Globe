@@ -5152,6 +5152,12 @@ drawSpots=function(){const keep=G.own;G.own=(keep||[]).filter(o=>GEO.dist[o.dist
 .pop.alpop.es52{max-height:calc((100vh - 60px) / 1.2);overflow:hidden}.pg52{grid-template-rows:minmax(0,1fr);overflow:hidden}.c2-52{overflow:hidden}
 .up52 em{color:#3f4f17;font-weight:700}.up52 .no em{color:#7a1a17}
 @media (prefers-reduced-motion:reduce){.lc52{transition:none}}
+/* v52b: the polish pass (LA): the map corner box and the transport legend sit side by side, right of the district panel when it is open */
+body.v47 #ov13{min-width:124px;max-width:124px;box-sizing:border-box;bottom:66px!important}body.v47 #ov13>i{display:none!important}
+body.v47 #lg28,body.v47 #lg28.city{bottom:66px}
+body.v47 #lg28,body.v47 #lg28.city{left:144px}
+body.v47.dp47 #ov13{left:508px!important}
+body.v47.dp47 #lg28,body.v47.dp47 #lg28.city{left:642px}
 </style>
 <script>
 /* ================= GOLDEN GLOBE — v7: PAYROLL (BRIBES), FEDERAL HEAT, NAMED SPOTS, LORE, ACTIVITIES, SERRANO VISTA ================= */
@@ -12125,7 +12131,7 @@ addSec26("crew","People","Wall",true);extPage26("crew","Wall",wallPage26,wallBin
 TILE26["crew|Wall"]=()=>{const n=seats26().length;return [n+" empty seats"];};
 TUTOR["crew|People"]="This page holds the Wall · Crew · Contacts · Inside — click a tile to open it. The Wall shows every face: drag a free one onto an empty seat on the right (a building crew, a corner crew, a Bone 17 rank, a High Command post). Double-click a face for the profile. Tip: filter on 🟢 Free to see who is waiting for work.";
 /* ================= the ticker ================= */
-let TK26="";
+let TK26=null;/* null: the first call always sets the display (an empty ticker hides) */
 function tick26(){if(!G||MAPWIN)return;const nav=$("#tabs");if(!nav)return;let t=$("#tk26");if(!t){t=document.createElement("div");t.id="tk26";nav.appendChild(t);t.onclick=e=>{const x=e.target.closest("[data-tk26]");if(!x)return;const [a,b]=x.dataset.tk26.split("|");manage(a,b);};}
 	const day=Math.floor(G.t),D=G.dl24?dl24():{deals:[],burned:{}},it=[];
 	D.deals.filter(d=>d.st==="on"&&d.owed>0).sort((a,b)=>a.due-b.due).slice(0,4).forEach(d=>it.push([d.due<day?"bad":"",`⏱ ${sup24(d.sup)}: ${money(d.owed)} ${d.due<day?(day-d.due)+" days late":"due in "+(d.due-day)+"d"}`,"under|The Plug"]));
@@ -16373,7 +16379,7 @@ const S40 = {
 	blackmail:{ic:"🕵️",l:"Blackmail",st:(n,W)=>{if(!W.off)return ["x","Only officials can be turned this way.",""];const V=G.v34||{bm:{}};if((V.bm||{})[W.off.id])return ["x","Already working for you.",""];if(onPay(W.off.id))return ["x","Already on your payroll.",""];
 		try{const nd=bmNeed34(W.off)||cdOk34("b"+W.off.id);if(nd)return ["r","Not now: "+nd+".",/Respect/.test(nd)?"Raise your Respect first.":"Wait it out."];const c=bmCost34(W.off);if(!cash40(c))return ["r",money(c)+" needed.",""];return ["g",`${money(c)} for the photographs — chance ${bmCh34(W.off)}%; a miss: federal heat and 90 days on guard.`];}catch(e){return ["g","Find something on them and turn them."];}},go:(n,W)=>{bm34(W.off.id);prof24(n);}},
 	donate:{ic:"🎗️",l:"Donate · $10,000",st:n=>wt40(n,"donate")||(!cash40(V40.donate)?["r","$10,000 needed.",""]:["g","To their cause: trust +6, legal name +6."]),go:n=>{payAny(V40.donate);setCd40(n,"donate",30);addTrust32(n,6);try{repAdd33("L",6);}catch(e){}say40(n,"🎗️ A cheque for their cause. Trust +6, the Virelli name +6.");prof24(n);}},
-	invite:{ic:"🎟️",l:"Invite to a night",st:n=>G.met[n]?["g","Plan an activity — every contact joins the guest pool."]:["r","You have never met.","🤝 Meet first."],go:()=>manage("crew","Activities")},
+	invite:{ic:"🎟️",l:"Invite to a night",st:n=>G.met[n]?["g","Plan an activity — every contact joins the guest pool."]:["r","You have never met.","🤝 Meet first."],go:()=>manage("rep","crew:Activities")},
 	seat:{ic:"⚖️",l:"Offer a seat",st:(n,W)=>{const t=Math.round(trustOf32(n));if(W.off)return ["x","An official can't sit on our boards.",""];return t<60?["r",`Not willing yet: trust ${t} of 60.`,"Dinners and gifts first."]:["g","Head of Board or manager in a holding (Holdings)."];},go:()=>manage("ops","Holdings")},
 	deal:{ic:"💊",l:"Offer a deal",st:()=>["g","Open the Deal Book."],go:()=>manage("under","Deal Book")},
 	flip:{ic:"🔄",l:"Flip his crew",st:(n,W)=>W.riv?["g","Street Crews: buy or lean on his crew."]:G.crew.includes(n)?["x","Already ours.",""]:["x","He runs no corner.",""],go:(n,W)=>{G.ui.f39={g:W.riv.fac,d:W.riv.dist};manage("under","Street Crews");}},
@@ -17969,7 +17975,7 @@ const _ds43=drawSpots; drawSpots=function(){_ds43.apply(this,arguments);try{if(!
 		const ti=el("title",{},k);ti.textContent=tip;k.addEventListener("click",e=>{e.stopPropagation();go();});};
 	seal(NC43.x,NC43.y,"🥩","#6b1a14","n:nc43","Nonna's Cuts — the family's butcher shop",()=>ncFile43());
 	const day=Math.floor(G.t),by={};G.v43.done.filter(x=>day-x.day<=V43.seal).forEach(x=>{(by[x.dist]=by[x.dist]||[]).push(x);});
-	Object.entries(by).forEach(([d,L])=>{const D=GEO.dist[d];if(!D)return;seal(D.cx-r*2.2,D.cy+r*2.2,"🥂","#3a2a5a","n:a43|"+d,L.map(x=>x.n).join(" · "),()=>manage("rep","Activities"));});}catch(e){}};
+	Object.entries(by).forEach(([d,L])=>{const D=GEO.dist[d];if(!D)return;seal(D.cx-r*2.2,D.cy+r*2.2,"🥂","#3a2a5a","n:a43|"+d,L.map(x=>x.n).join(" · "),()=>manage("rep","crew:Activities"));});}catch(e){}};
 const _if43=info28; info28=function(key){try{if(typeof key==="string"&&key.startsWith("n:")){const k=key.slice(2);
 	if(k==="nc43")return {ic:"🥩",t:"Nonna's Cuts",s:"Florence Ave, South Los Angeles",rows:[["Type","butcher shop — the family's"],["Runs it",short22(VIN43)],["Works there",short22(FRK43)]],btn:[["🥩 Open the file","x|nc43"]]};
 	if(k.startsWith("a43|")){const d=k.slice(4),L=G.v43.done.filter(x=>x.dist===d);return {ic:"🥂",t:"Nights out",s:(DISTRICTS.find(x=>x.id===d)||{n:d}).n,rows:L.slice(0,4).map(x=>[fmtDate(x.day,1),x.n]),btn:[["🥂 Activities","m|rep|Activities"]]};}}}catch(e){}return _if43.apply(this,arguments);};
@@ -19250,7 +19256,7 @@ function cards45(){const V=G.v45,own=G.own||[],rented=own.filter(o=>o.rented&&o.
 const _po45=ORIG26.pages.ops; ORIG26.pages.ops=function(s){let h=_po45(s);if(s!=="Holdings"||!G||!G.v45)return h;try{const i=h.indexOf('<div class="hg35">'),j=h.indexOf('<h3>🏢 Every branch');if(i>=0&&j>i)h=h.slice(0,i)+cards45()+drill45()+h.slice(j);}catch(e){console.warn("v45",e);}return h;};
 const _pbo45=ORIG26.bind.ops; ORIG26.bind.ops=function(s){if(_pbo45)_pbo45(s);if(s!=="Holdings")return;try{const v=$("#v-ops");if(!v)return;const on=(sel,f)=>v.querySelectorAll(sel).forEach(b=>b.onclick=e=>{e.stopPropagation();f(b,e);});
 	on("[data-h45]",b=>{G.ui.h45=b.dataset.h45;renderPage("ops");});on("[data-b45]",b=>{const [h,sp]=b.dataset.b45.split("|");G.ui.b45=G.ui.b45||{};G.ui.b45[h]=sp;renderPage("ops");});
-	on("[data-act45h]",b=>holding35(b.dataset.act45h));on("[data-tr45]",b=>trust35(b.dataset.tr45));on("[data-go45]",()=>manage("projects"));
+	on("[data-act45h]",b=>holding35(b.dataset.act45h));on("[data-tr45]",b=>trust35(b.dataset.tr45));on("[data-go45]",()=>manage("proj"));
 	on("[data-add45]",b=>{const sp=b.dataset.add45;if(sp==="estate"){G.ui.o35=G.ui.o35||{};G.ui.o35.trap=1;G.ui.o35.safe=1;manage("ops","Catalogue");}else buy35(sp);});
 	on("[data-map45]",b=>showOnMap(b.dataset.map45));on("[data-up45]",b=>upg29(b.dataset.up45));on("[data-bf45]",b=>bf39b(b.dataset.bf45));
 	on("[data-sell45]",b=>sellPop45(b.dataset.sell45));on("[data-strip45]",b=>do45("strip",b.dataset.strip45));on("[data-lease45]",b=>{if(confirm45("End the lease? Half the deposit comes back."))do45("endLease",b.dataset.lease45);});

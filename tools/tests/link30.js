@@ -36,5 +36,6 @@ await p.evaluate(()=>{$('#modal').classList.remove('on');const f=G.own.find(o=>o
 // 6. an upgrade shows on the box and in the file
 await p.evaluate(()=>{$('#modal').classList.remove('on');const t=G.own.find(o=>o.k==="trap"&&o.id!=="own_h24");upgBuy(t.id,"B");for(let i=0;i<9;i++){G.t+=1;dayTick(Math.floor(G.t));}$("#modal").classList.remove("on");renderAll();});
 await go("ops","Estate");ok("Upgrade star on the Estate box",await p.evaluate(()=>[...$$("#v-ops .up29")].some(b=>/★/.test(b.textContent))));
-ok("Bigger trap space after a Volume tier",await p.evaluate(()=>{const t=G.own.find(o=>o.k==="trap"&&o.id!=="own_h24");return cap29(t).wk>4;}));
+/* since v37 / v38 the trap house's limit is its hidden space, and the ⬆ Hidden walls upgrade raises it */
+ok("Bigger trap space after ⬆ Hidden walls",await p.evaluate(()=>{const t=G.own.find(o=>o.k==="trap"&&o.id!=="own_h24");G.cash+=1e7;const h0=cap29(t).space;buy38(t.id,"walls");for(let i=0;i<40;i++){G.t+=1;dayTick(Math.floor(G.t));}$("#modal").classList.remove("on");return cap29(t).space>h0;}));
 console.log(chk.join("\n"));console.log(errs.join("\n")||"no errors");await b.close();})();

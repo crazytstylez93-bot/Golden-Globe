@@ -94,3 +94,45 @@ function bPlug(day){try{if(typeof dl24!=="function")return;const D=dl24();
 		const o=offers24().filter(x=>x.side==="buy"&&x.prod===p&&!x.rec&&cost25(x)<=bMoney()*.4).sort((a,b)=>b.kg-a.kg)[0];if(o){accept24(o.id);bEv("plug_buy");}});
 	offers24().filter(x=>x.side==="sell"&&(G.stash[x.prod]||0)>=x.kg+(need[x.prod]||0)*3).slice(0,1).forEach(o=>{accept24(o.id);bEv("plug_sell");});}catch(e){bE("plug",e);}}
 const _bDay25=botDay; botDay=function(day){_bDay25(day);bPlug(day);};
+/* v25+ strategy (Session 20): since v24 the money comes from street crews that sell from the stash, the dirty money only gets clean through fronts,
+   cash vans get robbed without an escort, and baggers limit what a trap house passes on. The bot now: washes through every front each week,
+   pays for van escorts once it can, puts baggers in the trap houses, keeps a Deal Book standing order per product the crews sell, opens street crews
+   on free corners, and buys fronts, trap houses and safe houses by what the crews need (no longer by the old lines). */
+function bCheap(k,place){const D=findPlace(place);if(!D)return 1e12;return Math.min(1e12,...SPECS.filter(s=>s.k===k&&specFits(s,D)[0]).map(s=>specCost(s,D)||1e12));}
+function bV25(day){const m=bMoney(),own=G.own,cnt=k=>own.filter(o=>o.k===k).length,crews=(G.sc24&&G.sc24.crews)||[];
+	/* wash: every front, every week, as much as it takes */
+	try{if(day%7===3&&G.dirty>2000)quiet13(()=>own.filter(o=>v10Ready(o)&&launderLeft(o)>0).forEach(o=>{if(G.dirty>2000){launder(o.id,Math.min(launderLeft(o),G.dirty-1000));bEv("wash");}}));}catch(e){bE("wash25",e);}
+	/* cash vans: an escort once the money allows */
+	try{if(G.cv14&&G.cv14.cfg){const C=G.cv14.cfg;C.escort=m>CV_ESCORT*60?1:0;C.every=1;C.min=1000;}}catch(e){bE("escort",e);}
+	/* a cash driver for every ready trap house (since v37 the vans only run with one): a car first, then the driver, daily runs */
+	try{if(day%4===2&&typeof addDrv37==="function")own.filter(o=>(o.k==="trap"||o.k==="safe")&&v10Ready(o)&&GEO.dist[o.dist]&&!drv37(o.id)).slice(0,1).forEach(o=>{const used=new Set(Object.values(G.v37.drv||{}).map(d=>d.veh));
+		const car=freeCars24().find(f=>!used.has(f.id));if(!car){if(m>30000){v10Buy("beater");bEv("car");}return;}quiet13(()=>addDrv37(o.id,"f:"+car.id,RULE37[0][0]));if(drv37(o.id))bEv("cashdriver");});}catch(e){bE("drv",e);}
+	/* bagging crews in every ready trap house */
+	try{if(day%7===1&&typeof fillBag37==="function")own.filter(o=>o.k==="trap"&&v10Ready(o)).forEach(o=>{if(bagFree37(o)>0&&bIdle().length>3){quiet13(()=>fillBag37(o.id));bEv("bag");}});}catch(e){bE("bag",e);}
+	/* supply first from the Plug's telegrams (small lots fit a small empire): the cheapest a kilo for each product under three weeks of need */
+	try{if(day%3===0){const need={};crews.forEach(c=>{need[c.prod]=(need[c.prod]||0)+needWk25(c);});
+		Object.keys(need).sort((a,b)=>((G.stash[a]||0)/need[a])-((G.stash[b]||0)/need[b])).forEach(p=>{if((G.stash[p]||0)>=need[p]*3)return;
+			const o=offers24().filter(x=>x.side==="buy"&&x.prod===p&&!x.rec&&cost25(x)<=bMoney()*.5).sort((a,b)=>cost25(a)/a.kg-cost25(b)/b.kg)[0];if(o){quiet13(()=>accept24(o.id));bEv("tele_buy");}});}}catch(e){bE("tele",e);}
+	/* supply: a Deal Book standing order per product the crews sell */
+	try{if(day%5===0&&G.v36){const need={};crews.forEach(c=>{need[c.prod]=(need[c.prod]||0)+needWk25(c);});
+		Object.keys(need).forEach(p=>{if((G.stash[p]||0)>=need[p]*6)return;if(G.v36.ord.some(r=>r.side==="buy"&&r.prod===p))return;
+			const o=offers36().filter(x=>x.side==="buy"&&x.prod===p).sort((a,b)=>price36(a,a.min)-price36(b,b.min))[0];if(!o)return;const kg=clamp(Math.ceil(need[p]*4.3),o.min,o.scale);
+			if(price36(o,kg)*kg<m*.3){quiet13(()=>accept36(o.id,kg));bEv("deal_buy");}});}}catch(e){bE("deal",e);}
+	/* street crews on free corners near our trap houses */
+	try{if(day%6===0){const traps=own.filter(o=>o.k==="trap"&&v10Ready(o)&&GEO.dist[o.dist]);for(const t of traps){const d=DISTRICTS.find(x=>x.id===t.dist);if(!d||!freeCorners24(d))continue;
+		const h=bIdle().sort((a,b)=>cs(b)[0]+cs(b)[1]-cs(a)[0]-cs(a)[1])[0];if(!h)break;const prod=["coke","meth","heroin","crack"].sort((a,b)=>((G.stash[b]||0)-(G.stash[a]||0))||lineInfo(b,0,0).net-lineInfo(a,0,0).net)[0];
+		const I=lineInfo(prod,0,0);if(m<(I.startup+HANDFEE24*5)*3)break;const car=(G.fleet||[]).find(f=>VBY[f.v]&&VBY[f.v].c==="car"&&!crews.some(c=>c.veh===f.id));
+		const n=crews.length;quiet13(()=>newCrew24(t.dist,{hustler:h,prod,pur:0,tier:0,veh:car?car.id:undefined}));if(((G.sc24&&G.sc24.crews)||[]).length>n){bEv("crew25");break;}
+		else if(!car&&m>40000){v10Buy("beater");bEv("car");}}}}catch(e){bE("crew25",e);}
+	/* buildings by need: a front to wash with, a trap house when the corners near ours are full, a safe house for every two trap houses */
+	try{if(day%9===4){const wash=own.reduce((s,o)=>s+launderCap(o),0),dirtyIn=((G.mhist||[]).slice(-1)[0]||{inc:0}).inc,place=bLA();
+		const full=own.filter(o=>o.k==="trap"&&v10Ready(o)).every(o=>{const d=DISTRICTS.find(x=>x.id===o.dist);return !d||!freeCorners24(d);});
+		const want=[["front",wash<dirtyIn*.8||cnt("front")<1],["trap",full&&cnt("trap")<24],["safe",cnt("safe")<Math.ceil(cnt("trap")/2)]];
+		for(const [k,go] of want){if(!go)continue;const c=bCheap(k,place[0]||"sla"),share=k==="front"&&!cnt("front")?.95:.6;if(c<m*share&&bBuyKind(k,m*share,place)){bEv("buy25_"+k);break;}if(k==="front"&&!cnt("front"))break;}}}catch(e){bE("buy25",e);}}
+const _bDay52=botDay; botDay=function(day){_bDay52(day);bV25(day);};
+/* raids provoke strike-backs that take the cash waiting at our houses: a small empire raids every three weeks, not every week */
+const _bMis52=bMissions; bMissions=function(day){if(G.own.length<8&&day%21!==2){try{G.threats.filter(t=>!t.done&&t.strike-G.t<=3).length&&_bMis52(day);}catch(e){}return;}return _bMis52(day);};
+/* saving for the first front: no heists, hits or paid recruits until one is bought (dirty money has nowhere else to go) */
+function bSaving(){return !G.own.some(o=>o.k==="front")&&bMoney()<bCheap("front","sla")*1.05;}
+const _bHe52=bHeists; bHeists=function(day){if(bSaving())return;return _bHe52(day);};
+const _bHi52=bHits; bHits=function(day){if(bSaving())return;return _bHi52(day);};
