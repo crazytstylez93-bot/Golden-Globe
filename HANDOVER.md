@@ -1,6 +1,8 @@
-# Golden Globe — Handover (Session 30, v63–v75 on the work branch, 6 Dec 2026)
+# Golden Globe — Handover (Session 31, v63–v76 on the work branch, 6 Dec 2026)
 
-**State (Session 30 — newest):** **v74 and v75 are built and pushed on the work branch `ccr-28ae8aa6-s9ns9j`, not merged** (v63–v73 are there too). v74: Operations = Business · The Flow · Estate · Farms & Labs · Stock (Production and Stash removed), the Cargo chart, the three meeting rooms (The Table · Kingpins · Motor Clubs). v75: drawn portraits for everyone, the person page reworked (history ◀ ▶, personal family tree, fitted family box), ＋ / − on every tree, the map window with the main frame. Golden rules 13 and 14 added. Next: **v76** — what is left of the list (below, Session 30 open points).
+**State (Session 31 — newest):** **v76 is built and pushed on the work branch `ccr-28ae8aa6-s9ns9j`, not merged.** Portraits with more detail and scars only where earned; a six-sentence background for everyone behind 📜 BACKGROUND with clickable names and places; golden rules 15–17; the leftover list (Holdings folds, kilos on the map lines, storage runway, in / out on Cargo, job cards with a risk ring, the Council's chairs, portraits on the roster). The next version is **v77**.
+
+**State (Session 30):** **v74 and v75 are built and pushed on the work branch `ccr-28ae8aa6-s9ns9j`, not merged** (v63–v73 are there too). v74: Operations = Business · The Flow · Estate · Farms & Labs · Stock (Production and Stash removed), the Cargo chart, the three meeting rooms (The Table · Kingpins · Motor Clubs). v75: drawn portraits for everyone, the person page reworked (history ◀ ▶, personal family tree, fitted family box), ＋ / − on every tree, the map window with the main frame. Golden rules 13 and 14 added. Next: **v76** — what is left of the list (below, Session 30 open points).
 
 **State (Session 29 — newest):** **v71, v72 and v73 are built and pushed on the work branch `ccr-28ae8aa6-s9ns9j`, not merged** (v63–v70 are there too). v71: no page scrolls, 🔍 finds anything. v72: the deal sheet, rank meters, Rankings ladder, eye-catchers. v73: the Budget side by side, the product chain I → V, research as two chains. Next: **v74** Map and Logistics, **v75** people, Missions, Codex (list in DECISIONS, 6 Dec, Session 29).
 
@@ -144,12 +146,19 @@ Build new popups with the v62 helpers (`pop62`, `chip62`, `ring62`, `bar62`, `li
 
 ## Open points — check these first
 
+**0000000000. Session 31 (check in the game)**
+- [ ] **v76 portraits:** enough detail now? Are the right people scarred (gang, bikers, did time, cruel) and the family clean?
+- [ ] **v76 backgrounds:** six sentences, links. The generated ones (for people without a written story) — good enough, or should some groups get hand-written ones?
+- [ ] **v76 map:** kilos on the supply lines. Cash is only shown on corner lines (the only lines with a recorded take) — do you want cash vans drawn as lines too?
+- [ ] **v76 roster:** portraits and a rank badge. Is that the "rank card" you meant, or do you want the cards grouped by rank?
+- [ ] **Open Projects** already folds (▾ ▸); **Codex** already has coloured edges; a click already pins a map card. Tell me if you meant something else.
+
 **000000000. Session 30 (check in the game)**
 - [ ] **v74 Cargo:** is this the chart you meant? Is the "LA stash" box right as the place every trap house draws from?
 - [ ] **v74 rooms:** are the right organisations in each room (La Eme sits at The Table)? Are the actions enough, or do you want more deals started from the room?
 - [ ] **v75 portraits:** close enough to your picture? They are drawn by the game (flat cartoon, not painted). More detail is possible per job.
 - [ ] **v75 map window:** anything that still differs from the main map?
-- [ ] **Still to build:** fold buttons on Holdings and Open Projects; Map kilos and cash on supply lines + a pinned card at every level; Logistics "comes in from / goes out to" + storage runway; Missions job cards with a risk ring, the Council as twelve chairs; the roster as rank cards; Codex coloured edges.
+- [x] **Still to build:** done in v76 (Session 31) — see the Session 31 points above.
 
 **00000000. Session 29 (check in the game)**
 - [ ] **v73 the Budget side by side:** is this what you meant by "Costs and Earnings side by side"? Are the OK / LOW / HIGH chips (against the period before, 80% / 120% [PROPOSED]) the right measure?
@@ -380,11 +389,11 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 ## Text for the new chat
 
-> Golden Globe (Session 31). Repo `crazytstylez93-bot/Golden-Globe`. Everything through **v62** is merged into `main`; **v63 to v75 are on the work branch `ccr-28ae8aa6-s9ns9j`, not merged** — start from that branch (or merge it first if I say so).
+> Golden Globe (Session 32). Repo `crazytstylez93-bot/Golden-Globe`. Everything through **v62** is merged into `main`; **v63 to v76 are on the work branch `ccr-28ae8aa6-s9ns9j`, not merged** — start from that branch (or merge it first if I say so).
 >
 > **Read first, in this order:** `GOLDEN_RULES.md` (every request — rule 9: **nothing scrolls for information, every page fits one view**, and nothing new may add text to a page), `CLAUDE.md`, then `HANDOVER.md` (state, the Session 29 open points). Search `docs/SESSION_NOTES.md`, `docs/DECISIONS.md` and `docs/DESIGN.md` by version or name; never read them whole. The game is `GOLDEN_GLOBE.html` (5.5 MB with its data): search it, read only the parts you need.
 >
-> **This chat builds what is left** (HANDOVER › Session 30 open points, "Still to build"), one version at a time from **v76**, each committed and pushed before the next: fold buttons on Holdings and Open Projects; Map (kilos and cash on the supply lines, a pinned card at every level — in both map windows, golden rule 13); Logistics ("comes in from / goes out to", a storage-runway tile); Missions (job cards with a risk ring, the Council as twelve chairs); the roster as rank cards; Codex coloured edges.
+> **This chat starts at v77.** Nothing is waiting in the queue: begin with the owner's answers to the Session 31 open points in HANDOVER (portraits, backgrounds, cash on the map lines, the roster cards).
 >
 > **How the file is built:** edit in place with exact-string patches, never a new HTML file. Each version is a new block just before `boot();` at the end of the last game script, wrapping older functions (a page registered with `extPage26` must be re-registered after wrapping); its CSS goes at the end of the last `<style>`. New state gets defaults in `newState` and `upgrade`. Popups use the v62 helpers through `stack32`; money leaves through the deal sheet (`DEAL72`). v71's `fit71` fits every page by itself — a new strip above the content gets the class `top71`, a new drawing class goes into `DRAW71`. Every page has a TUTOR ⓘ; every total a hover card and a click breakdown; new numbers are [PROPOSED]; animate only transform / opacity.
 >

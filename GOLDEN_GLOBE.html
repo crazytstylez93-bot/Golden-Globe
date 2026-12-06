@@ -24160,6 +24160,262 @@ function ptree75raw(n){const P=G.fam22.p,me=P[n],card=(x,lab,big)=>{const p=P[x]
 const ptree75=stack32(ptree75raw,n=>"pt:"+n);
 /* ===== end v75 ===== */
 
+
+
+
+
+
+
+/* ===== v76: portraits in detail, the six-sentence background, links, what was left ===== */
+const V76={sent:6,scarGang:.6,scarBiker:.55,scarCartel:.25,scarStreet:.35};	/* [PROPOSED] */
+/* ---------- who carries a scar: the ruthless, the ones who did time, gang, bikers, some cartel men — never ordinary family ---------- */
+const PR76=new Map();let RV76=null;
+function riv76(n){if(!RV76||RV76.s!==G.seed){RV76={s:G.seed,m:new Map()};try{W.people.forEach(p=>RV76.m.set(p.name,p));}catch(e){}}return RV76.m.get(n)||null;}
+{const _r=role75;role75=function(n){const r=_r(n);try{const p=riv76(n);if(p&&!["biker","boss","kid"].includes(r))return /mc\b|angels|outlaw|mongol|vagos/i.test((FAC[p.fac]||{}).n||"")?"biker":"street";}catch(e){}return r;};
+ const _e=eth75;eth75=function(n){try{const p=riv76(n);if(p&&!(G.fam22&&G.fam22.p[n])){const org=(FAC[p.fac]||{}).n||p.fac,m=ETHF75.find(x=>x[0].test(org));if(m)return m[1];}}catch(e){}return _e(n);};}
+function prison76(n){if(PR76.has(n))return PR76.get(n);let t="";try{t=RAWBIO76(n);}catch(e){}const v=/prison|did (\w+ )?(years|time)|years inside|behind bars|\bjail|penitentiary|locked up|san quentin|folsom|pelican bay|a sentence|served (\w+ )?years/i.test(t);PR76.set(n,v);if(PR76.size>2500)PR76.clear();return v;}
+function scar76(n){try{if(n==="Luis Virelli")return 0;const W_=who24(n);if(W_.fam&&!adult22(W_.fam))return 0;let T={};try{T=tr44(n)||{};}catch(e){}
+	const ruth=T.cruel?1:0,hot=(T.hothead>=2||T.reckless>=2)?1:0,bones=G.v46b&&G.v46b.bones&&G.v46b.bones[n]!=null?1:0,f=k=>frac(G.seed,"scar76",k,n);
+	if(W_.fam)return ruth&&bones?1:0;
+	const pr=prison76(n)?1:0,role=role75(n);let ok="";try{const o=orgOf32(n);ok=o?orgKind32(o):"";}catch(e){}
+	if(["priest","cop","office","lab"].includes(role))return ruth&&pr?1:0;
+	let c=ruth+pr+bones;if(hot&&f("h")<.5)c++;
+	if(W_.riv||riv76(n)||ok==="gang"){if(f("g")<V76.scarGang)c++;}else if(role==="biker"||ok==="biker"){if(f("b")<V76.scarBiker)c++;}else if(ok==="cartel"||ok==="syn"){if(f("c")<V76.scarCartel)c++;}else if(role==="street"&&f("s")<V76.scarStreet)c++;
+	let g="m";try{g=gender53(n);}catch(e){}return Math.min(g==="f"?1:2,c);}catch(e){return 0;}}
+function scars76(SC,hw,hh,cy,top,R){let h="";for(let i=0;i<SC;i++){const sx=50+(R()<.5?-1:1)*(4+R()*(hw-9)),sy=i?top+5+R()*6:cy-9+R()*16,dx=(R()-.5)*7,ln=7+R()*7,q=(a,b)=>(+a).toFixed(1)+" "+(+b).toFixed(1);
+	h+=`<g class="sc76"><path d="M${q(sx,sy)} l${q(dx,ln)}" stroke="#5a211d" stroke-width="1.9" stroke-linecap="round" opacity=".55"/><path d="M${q(sx,sy)} l${q(dx,ln)}" stroke="#c9837a" stroke-width=".8" stroke-linecap="round"/><path d="M${q(sx+dx*.25-1.6,sy+ln*.25)} l3.2 -.8 M${q(sx+dx*.55-1.6,sy+ln*.55)} l3.2 -.8 M${q(sx+dx*.85-1.6,sy+ln*.85)} l3.2 -.8" stroke="#5a211d" stroke-width=".6"/></g>`;}return h;}
+/* ---------- the room behind them, by trade ---------- */
+function room76(role,R){let h="";const brick=role==="street"||role==="biker";
+	if(brick){for(let y=6;y<96;y+=9)h+=`<path d="M0 ${y} H100" stroke="#000" stroke-width=".7" opacity=".28"/>`;for(let y=6,k=0;y<96;y+=9,k++)for(let x=(k%2?6:15);x<100;x+=18)h+=`<path d="M${x} ${y} v9" stroke="#000" stroke-width=".7" opacity=".24"/>`;
+		if(role==="street")h+=`<path d="M6 30 q6 -8 10 0 q4 8 9 -2 M8 40 h14" fill="none" stroke="#b8202c" stroke-width="1.4" stroke-linecap="round" opacity=".4"/>`;
+		else h+=`<circle cx="16" cy="30" r="9" fill="none" stroke="#b9b3aa" stroke-width="1.6" opacity=".35"/><path d="M16 21 v18 M7 30 h18" stroke="#b9b3aa" stroke-width="1" opacity=".3"/>`;}
+	else{for(let x=6;x<100;x+=12)h+=`<path d="M${x} 0 V96" stroke="#000" stroke-width="3" opacity=".1"/>`;
+		h+=`<rect x="5" y="12" width="22" height="28" fill="#150c07" stroke="#b08a3e" stroke-width="1.4" opacity=".8"/>`;
+		if(role==="priest")h+=`<path d="M16 17 v18 M10 23 h12" stroke="#e2c271" stroke-width="1.8" opacity=".75"/>`;
+		else if(role==="cop")h+=`<path d="M16 17 l2.6 6 l6.4 .6 l-4.8 4.4 l1.4 6.4 l-5.6 -3.4 l-5.6 3.4 l1.4 -6.4 l-4.8 -4.4 l6.4 -.6Z" fill="#e2c271" opacity=".55"/>`;
+		else if(role==="lab")h+=`<path d="M8 26 h16 M8 36 h16" stroke="#b08a3e" stroke-width="1"/><path d="M10 20 h3 v6 h-3Z M15 18 h3 v8 h-3Z M20 21 h3 v5 h-3Z" fill="#5a9a8a" opacity=".7"/><path d="M10 30 h4 v6 h-4Z M17 31 h5 v5 h-5Z" fill="#a85a3a" opacity=".7"/>`;
+		else if(role==="boss")h+=`<path d="M7 38 q5 -14 9 -10 q5 -10 9 10Z" fill="#3a5a4a" opacity=".6"/><circle cx="21" cy="19" r="2.4" fill="#e2c271" opacity=".6"/><path d="M0 0 h4 q5 50 0 96 h-4Z" fill="#5a141c" opacity=".7"/><path d="M2 0 q3 50 0 96" stroke="#000" stroke-width=".8" opacity=".35" fill="none"/>`;
+		else if(role==="kid")h+=`<path d="M9 34 l5 -9 l4 6 l3 -4 l4 7Z" fill="#6a8a5a" opacity=".7"/><circle cx="21" cy="19" r="2.6" fill="#f0b45a" opacity=".8"/>`;
+		else h+=`<path d="M7 34 q9 -10 18 0 v4 h-18Z" fill="#4a5a6a" opacity=".55"/><path d="M7 30 q9 -6 18 0" fill="none" stroke="#e9dcc0" stroke-width=".7" opacity=".4"/>`;}
+	return h+`<path d="M0 96 H100" stroke="#3a2416" stroke-width="1.3"/><path d="M0 98.5 H100" stroke="#000" stroke-width=".6" opacity=".4"/><ellipse cx="88" cy="97" rx="5" ry="1.4" fill="#b08a3e" opacity=".7"/>`;}
+/* ---------- cloth: light from the candle, folds, and what the trade wears ---------- */
+function cloth76(role,fem,kid,cl,R){const gold="#e2c271",dk="#1c110b";let h=`<path d="M6 120 C8 98 26 90 40 87 L34 120Z" fill="#000" opacity=".16"/><path d="M62 88.5 C76 91.5 90 99 92.6 117" fill="none" stroke="#ffd08a" stroke-width="1.5" stroke-linecap="round" opacity=".32"/><path d="M22 106 q3 7 2 14 M79 107 q-3 6 -2 13 M30 99 q2 4 1 8" fill="none" stroke="#000" stroke-width=".8" opacity=".28"/>`;
+	if(kid)return h+`<path d="M14 104 q36 8 72 0 M11 112 q39 8 78 0" fill="none" stroke="#fff" stroke-width="2" opacity=".22"/>`;
+	if(fem){if(!["boss","suit","office"].includes(role)&&role!=="priest"&&R()<.7)h+=`<path d="M42 88 Q50 100 58 88" fill="none" stroke="${gold}" stroke-width=".8"/><path d="M50 97.6 l1.6 2.6 l-1.6 2.6 l-1.6 -2.6Z" fill="${R()<.5?"#b8202c":gold}" stroke="${dk}" stroke-width=".5"/>`;
+		if(role==="cop")h+=`<rect x="26" y="100" width="9" height="3" fill="${gold}" stroke="${dk}" stroke-width=".5"/>`;
+		return h;}
+	if(role==="boss")h+=`<path d="M27 111 q9 7 19 2" fill="none" stroke="${gold}" stroke-width="1.1" stroke-dasharray="1.6 1"/><circle cx="27" cy="111" r="1.5" fill="${gold}" stroke="${dk}" stroke-width=".5"/><path d="M40 88 L49 103" stroke="#fff" stroke-width=".6" opacity=".25"/><circle cx="50" cy="114" r="1.1" fill="${dk}" opacity=".8"/>`;
+	else if(role==="suit")h+=`<path d="M63 101 l6.5 -1.6 l.7 3.6 l-6.5 1.2Z" fill="#efe9dc" stroke="${dk}" stroke-width=".6"/><path d="M60 88 L51 103" stroke="#fff" stroke-width=".6" opacity=".2"/><circle cx="50" cy="114" r="1.1" fill="${dk}" opacity=".8"/>`;
+	else if(role==="office")h+=`<path d="M66 99 v7" stroke="#3a6ea5" stroke-width="1.4" stroke-linecap="round"/><path d="M68.6 99.5 v6" stroke="#b8202c" stroke-width="1.2" stroke-linecap="round"/><rect x="26" y="101" width="8" height="10" rx="1" fill="#efe9dc" stroke="${dk}" stroke-width=".6"/><path d="M28 104 h4 M28 107 h4" stroke="${dk}" stroke-width=".5"/>`;
+	else if(role==="street"){h+=`<path d="M41 89 Q50 109 59 89" fill="none" stroke="${gold}" stroke-width="1.5" stroke-dasharray="2 .8"/><circle cx="50" cy="100.5" r="2.4" fill="${gold}" stroke="${dk}" stroke-width=".6"/>`;if(R()<.5)h+=`<path d="M45 80 q2 -2 4 0 q-2 3 -4 0 M46 83.5 h4" fill="none" stroke="#1f3a4a" stroke-width=".8" opacity=".7"/>`;}
+	else if(role==="biker")h+=`<path d="M26 99 q5 -3 10 0" fill="none" stroke="#efe9dc" stroke-width="1.6" opacity=".8"/><path d="M27 111 q4 3 9 0" fill="none" stroke="#efe9dc" stroke-width="1.2" opacity=".6"/><circle cx="42" cy="92" r=".9" fill="#b9b3aa"/><circle cx="44" cy="96" r=".9" fill="#b9b3aa"/><circle cx="58" cy="92" r=".9" fill="#b9b3aa"/><circle cx="56" cy="96" r=".9" fill="#b9b3aa"/><path d="M60 112 q8 5 16 0" fill="none" stroke="#8f8a84" stroke-width="1.1" stroke-dasharray="1.6 1"/>`;
+	else if(role==="cop")h+=`<rect x="26" y="100" width="9" height="3" fill="${gold}" stroke="${dk}" stroke-width=".5"/><rect x="20" y="91" width="5" height="9" rx="1" fill="#0f1420" stroke="${dk}" stroke-width=".6"/><path d="M22.5 91 v-5" stroke="#0f1420" stroke-width="1"/><circle cx="50" cy="104" r="1" fill="${gold}"/><circle cx="50" cy="112" r="1" fill="${gold}"/><path d="M36 96 h10 v5 h-10Z M54 96 h10 v5 h-10Z" fill="none" stroke="#000" stroke-width=".6" opacity=".4"/>`;
+	else if(role==="lab")h+=`<circle cx="30" cy="108" r="1.6" fill="#5a9a8a" opacity=".7"/><circle cx="34" cy="113" r="1" fill="#a85a3a" opacity=".7"/><path d="M40 87 L50 103 L60 87" fill="none" stroke="#000" stroke-width=".7" opacity=".3"/><path d="M40 90 q-6 8 -4 18" fill="none" stroke="#3a3a3a" stroke-width="1"/><circle cx="36" cy="109" r="2.2" fill="none" stroke="#3a3a3a" stroke-width="1"/>`;
+	else if(role==="priest")h+=`<path d="M42 90 Q50 112 58 90" fill="none" stroke="#6a4a2a" stroke-width="1.3" stroke-dasharray=".6 1.8" stroke-linecap="round"/>`;
+	else{if(R()<.4)h+=`<path d="M37 99 h26 v21 h-26Z" fill="#e9e2d2" stroke="${dk}" stroke-width=".8" opacity=".92"/><path d="M40 99 L44 88 M60 99 L56 88" stroke="#e9e2d2" stroke-width="1.6"/><path d="M42 108 q8 3 16 0" fill="none" stroke="#000" stroke-width=".6" opacity=".3"/>`;else h+=`<rect x="60" y="100" width="9" height="8" fill="none" stroke="${dk}" stroke-width=".7" opacity=".6"/><circle cx="50" cy="103" r="1" fill="${dk}" opacity=".7"/><circle cx="50" cy="111" r="1" fill="${dk}" opacity=".7"/>`;}
+	return h;}
+/* ---------- the face: the warm edge, cheeks, the jaw ---------- */
+function shade76(hw,hh,cy,fem,kid,E,R){const q=x=>(+x).toFixed(1);let h=`<path d="M${q(50+hw*.6)} ${q(cy-hh*.78)} Q${q(50+hw+.4)} ${q(cy)} ${q(50+hw*.52)} ${q(cy+hh*.82)}" fill="none" stroke="#ffd08a" stroke-width="1.7" stroke-linecap="round" opacity=".4"/>`;
+	h+=`<ellipse cx="${q(50-hw*.52)}" cy="${q(cy+hh*.3)}" rx="${q(hw*.27)}" ry="${q(hh*.17)}" fill="${fem||kid?"#c8504a":"#7a3a2a"}" opacity="${fem||kid?.2:.12}"/><ellipse cx="${q(50+hw*.52)}" cy="${q(cy+hh*.3)}" rx="${q(hw*.27)}" ry="${q(hh*.17)}" fill="${fem||kid?"#c8504a":"#7a3a2a"}" opacity="${fem||kid?.2:.12}"/>`;
+	h+=`<path d="M${q(50-hw*.72)} ${q(cy+hh*.6)} Q50 ${q(cy+hh*1.1)} ${q(50+hw*.72)} ${q(cy+hh*.6)} Q50 ${q(cy+hh*.9)} ${q(50-hw*.72)} ${q(cy+hh*.6)}Z" fill="#000" opacity=".1"/><ellipse cx="50" cy="${q(cy-hh*.6)}" rx="${q(hw*.5)}" ry="${q(hh*.16)}" fill="#fff" opacity=".07"/>`;
+	if((E==="white"||E==="slav"||kid)&&R()<.28){for(let i=0;i<9;i++)h+=`<circle cx="${q(50+(R()-.5)*hw*1.3)}" cy="${q(cy+hh*.12+R()*hh*.22)}" r=".45" fill="#8a4a2a" opacity=".5"/>`;}
+	else if(R()<.16)h+=`<circle cx="${q(50+(R()<.5?-1:1)*hw*.5)}" cy="${q(cy+hh*.42)}" r=".8" fill="#3a2116"/>`;
+	return h;}
+/* ---------- eyes, nose and mouth: lids, the light in the eye, the lines of age ---------- */
+function eyes76(hw,hh,cy,ey,ex,my,fem,kid,age,R){const q=x=>(+x).toFixed(1),dk="#1c110b";let h="";
+	for(const s of [-1,1]){const x=50+s*ex;h+=`<path d="M${q(x-3.3)} ${q(ey-.5)} q3.3 -${kid?3.2:2.6} 6.6 0" fill="none" stroke="${dk}" stroke-width="${fem?1.1:.8}" stroke-linecap="round"/><circle cx="${q(x+1.1)}" cy="${q(ey-.7)}" r=".55" fill="#fff"/><path d="M${q(x-3.6)} ${q(ey-3)} q3.6 -1.6 7.2 0" fill="none" stroke="#000" stroke-width=".5" opacity=".22"/>`;
+		h+=`<path d="M${q(50+s*(hw+.4))} ${q(cy)} q${q(-s*1.6)} 2 0 4.4" fill="none" stroke="#000" stroke-width=".6" opacity=".35"/>`;
+		if(!kid&&age>=40)h+=`<path d="M${q(50+s*5.6)} ${q(ey+9)} q${q(s*2.6)} 4 ${q(s*1.4)} 8" fill="none" stroke="#000" stroke-width=".6" opacity=".26"/>`;
+		if(!kid&&age>=48)h+=`<path d="M${q(x+s*4.2)} ${q(ey-.6)} l${q(s*2.4)} -1.2 M${q(x+s*4.2)} ${q(ey+.6)} l${q(s*2.4)} .8" stroke="#000" stroke-width=".5" opacity=".3"/>`;}
+	h+=`<circle cx="48.4" cy="${q(ey+11.4)}" r=".6" fill="#000" opacity=".4"/><circle cx="52.6" cy="${q(ey+11.6)}" r=".6" fill="#000" opacity=".4"/><path d="M50.6 ${q(ey+3)} v5" stroke="#fff" stroke-width=".8" stroke-linecap="round" opacity=".16"/>`;
+	if(fem&&!kid)h+=`<path d="M47 ${q(my+1.6)} q3 1.2 6 0" fill="none" stroke="#fff" stroke-width=".7" stroke-linecap="round" opacity=".4"/>`;
+	else h+=`<path d="M47 ${q(my+3.6)} q3 1.4 6 0" fill="none" stroke="#000" stroke-width=".6" opacity=".2"/>`;
+	if(!kid&&age>=60)h+=`<path d="M45 80 q5 2 10 0 M46 83 q4 1.6 8 0" fill="none" stroke="#000" stroke-width=".5" opacity=".25"/>`;
+	return h;}
+face75=function(n){const SC=scar76(n),key=n+"|"+(G&&G.seed)+"|"+((G.made||{})[n]?1:0)+"|"+SC;if(FC75.has(key))return FC75.get(key);let R;try{R=rng((G.seed||"")+"|face75|"+n);}catch(e){let s=0;for(const c of n)s=(s*31+c.charCodeAt(0))>>>0;R=()=>(s=(s*1664525+1013904223)>>>0)/4294967296;}
+	let s2=7;for(const c of String(n))s2=(s2*33+c.charCodeAt(0))>>>0;const R2=()=>(s2=(s2*1664525+1013904223)>>>0)/4294967296,f1=x=>(+x).toFixed(1);const pk=a=>a[Math.floor(R()*a.length)],E=eth75(n),role=role75(n),kid=role==="kid";let g="m",age=22+Math.floor(R()*38);try{g=gender53(n);const p=G.fam22.p[n];if(p)age=age22(p);}catch(e){}
+	const fem=g==="f",skin=pk(SKIN75[E]||SKIN75.white),dk="#1c110b",hw=(kid?17:fem?18.5:20)+R()*2.5,hh=(kid?19:23)+R()*3,cy=kid?56:52,top=cy-hh,
+		grey=age>=58||(age>=46&&R()<.4),hc=grey?pk(["#b9b3aa","#8f8a84","#d8d4cc"]):E==="white"||E==="slav"?pk(["#3a2616","#6b4423","#b98a3e","#8a3a1c","#1f1611"]):E==="ital"?pk(["#1f1611","#2e1d12","#4a2f1a"]):pk(["#120d0a","#1a120d","#241710"]);
+	const OUT={boss:"#23232b",suit:pk(["#2b2f3a","#3a2f28","#1f2a2a"]),office:pk(["#3b3f4a","#4a4038"]),street:(()=>{try{const W_=who24(n);return (W_.riv&&FAC[W_.riv.fac]&&FAC[W_.riv.fac].c)||pk(["#3d4a2a","#2f3340","#4a2a2a","#3a3a3a"]);}catch(e){return "#3a3a3a";}})(),biker:"#17130f",cop:"#1c2a4a",lab:"#e9e6dc",priest:"#121212",work:pk(["#5a4a36","#3f4f5a","#6a3a2e","#4a5a3a"]),kid:pk(["#7a3b3b","#3b5a7a","#5a7a3b"])};
+	const cl=fem&&["suit","work","boss"].includes(role)?pk(["#6e1a24","#2a3a5a","#3a2a4a","#1f3a34","#5a3a1a"]):OUT[role],P=[];const S=`stroke="${dk}" stroke-width="1.1" stroke-linejoin="round"`;
+	/* the room: dark wood, a candle's glow */
+	P.push(`<rect width="100" height="120" fill="#24160e"/><ellipse cx="80" cy="34" rx="46" ry="40" fill="#c8873a" opacity=".26"/><ellipse cx="80" cy="34" rx="22" ry="20" fill="#f0b45a" opacity=".2"/><rect x="0" y="96" width="100" height="24" fill="#150c07" opacity=".55"/><rect x="86" y="78" width="4" height="18" fill="#e9dcc0"/><path d="M88 70 q3 5 0 8 q-3 -3 0 -8" fill="#ffc45a"/>`);
+	if(fem&&R()<.75&&!kid)P.push(`<path d="M${50-hw-5} ${cy-4} C${50-hw-8} ${top-12} ${50+hw+8} ${top-12} ${50+hw+5} ${cy-4} L${50+hw+7} ${cy+30} L${50-hw-7} ${cy+30}Z" fill="${hc}" ${S}/>`);
+	P.push(room76(role,R2));
+	/* shoulders and clothes */
+	P.push(`<path d="M6 120 C8 98 26 90 40 87 L60 87 C74 90 92 98 94 120Z" fill="${cl}" ${S}/>`);
+	P.push(`<path d="M43 76 h14 v14 q-7 6 -14 0Z" fill="${skin}" ${S}/><path d="M43 80 q7 6 14 0 v6 q-7 6 -14 0Z" fill="#000" opacity=".16"/>`);
+	if(role==="boss"||role==="suit"||role==="office"){if(!fem){P.push(`<path d="M42 88 L50 100 L58 88 L55 86 L50 90 L45 86Z" fill="#efe9dc" ${S}/><path d="M48.5 91 h3 l1.5 16 l-3 4 l-3 -4Z" fill="${role==="boss"?"#7a1420":pk(["#2a3a6a","#5a1a1a","#3a3a3a"])}" ${S}/><path d="M40 87 L50 104 L36 120 L22 120 Q26 96 40 87Z M60 87 L50 104 L64 120 L78 120 Q74 96 60 87Z" fill="${cl}" ${S}/>`);
+			if(role==="boss")for(let x=12;x<92;x+=6)if(x<40||x>60)P.push(`<path d="M${x} 120 L${x+(x<50?4:-4)} 96" stroke="#8d8d9a" stroke-width=".5" opacity=".6"/>`);
+			if(role==="boss")P.push(`<path d="M66 100 l5 -2 l1 4 l-5 2Z" fill="#b8202c" ${S}/>`);}
+		else P.push(`<path d="M40 88 Q50 104 60 88 L58 86 Q50 96 42 86Z" fill="#efe9dc" ${S}/><circle cx="50" cy="93" r="1.6" fill="#f3ead2"/><path d="M41 90 q9 12 18 0" fill="none" stroke="#f3ead2" stroke-width="1.6" stroke-dasharray="1 2.2" stroke-linecap="round"/>`);}
+	else if(role==="street")P.push(`<path d="M30 92 Q50 78 70 92 Q62 104 50 104 Q38 104 30 92Z" fill="${cl}" ${S}/><path d="M46 100 v12 M54 100 v12" stroke="#e8e0d0" stroke-width="1.2"/><path d="M34 93 Q50 84 66 93" fill="none" stroke="#000" stroke-width="1" opacity=".3"/>`);
+	else if(role==="biker")P.push(`<path d="M40 87 L50 102 L60 87 L64 120 L36 120Z" fill="#3a3a3a" ${S}/><path d="M40 87 L46 120 L22 120 Q26 96 40 87Z M60 87 L54 120 L78 120 Q74 96 60 87Z" fill="#17130f" ${S}/><circle cx="34" cy="106" r="3" fill="#b9b3aa" ${S}/><path d="M64 102 h8 v6 h-8Z" fill="#7a1420" ${S}/>`);
+	else if(role==="cop")P.push(`<path d="M42 88 L50 98 L58 88 L55 86 L50 91 L45 86Z" fill="#2a3a66" ${S}/><path d="M64 98 l4 -2 l4 2 l-1 5 l-3 2 l-3 -2Z" fill="#e2c271" ${S}/><path d="M16 100 h14 M70 100 h14" stroke="#e2c271" stroke-width="1.5"/>`);
+	else if(role==="lab")P.push(`<path d="M42 88 L50 102 L58 88 L55 86 L50 92 L45 86Z" fill="#5a7a8a" ${S}/><path d="M50 102 v18" stroke="${dk}" stroke-width="1"/><path d="M62 104 h8 v8 h-8Z" fill="#fff" ${S}/><path d="M64 104 v-4 M67 104 v-5" stroke="#3a6ea5" stroke-width="1.2"/>`);
+	else if(role==="priest")P.push(`<path d="M43 87 h14 v5 h-14Z" fill="#121212" ${S}/><rect x="47" y="87.5" width="6" height="4" fill="#fff"/><path d="M50 98 v12 M46 102 h8" stroke="#e2c271" stroke-width="1.4"/>`);
+	else P.push(`<path d="M42 88 L50 99 L58 88 L55 86 L50 91 L45 86Z" fill="${fem?"#f0e6d2":"#d8cfc0"}" ${S}/>${fem?"":`<path d="M30 96 l6 24 M70 96 l-6 24" stroke="${dk}" stroke-width="1" opacity=".5"/>`}`);
+	P.push(cloth76(role,fem,kid,cl,R2));
+	/* head */
+	P.push(`<ellipse cx="${50-hw}" cy="${cy+2}" rx="3.2" ry="5" fill="${skin}" ${S}/><ellipse cx="${50+hw}" cy="${cy+2}" rx="3.2" ry="5" fill="${skin}" ${S}/>`);
+	P.push(`<ellipse cx="50" cy="${cy}" rx="${hw}" ry="${hh}" fill="${skin}" ${S}/><path d="M50 ${top} A${hw} ${hh} 0 0 0 50 ${cy+hh} A${hw*.55} ${hh} 0 0 1 50 ${top}Z" fill="#000" opacity=".13"/><ellipse cx="${50+hw*.45}" cy="${cy-hh*.35}" rx="${hw*.3}" ry="${hh*.22}" fill="#fff" opacity=".1"/>`);
+	P.push(shade76(hw,hh,cy,fem,kid,E,R2));
+	if(age>=50&&!kid)P.push(`<path d="M${50-9} ${cy-hh*.52} q9 -2.5 18 0 M${50-7} ${cy-hh*.66} q7 -2 14 0" fill="none" stroke="#000" stroke-width=".6" opacity=".3"/><path d="M${50-hw*.5} ${cy+hh*.3} q-2 5 0 9 M${50+hw*.5} ${cy+hh*.3} q2 5 0 9" fill="none" stroke="#000" stroke-width=".6" opacity=".28"/>`);
+	/* hair */
+	const cap=(d,lift)=>`<path d="M${50-hw-1} ${cy-2} C${50-hw-3} ${top-9-(lift||0)} ${50+hw+3} ${top-9-(lift||0)} ${50+hw+1} ${cy-2} C${50+hw-3} ${top+d} ${50-hw+3} ${top+d} ${50-hw-1} ${cy-2}Z" fill="${hc}" ${S}/>`;
+	const hat=!fem&&!kid&&(role==="boss"?R()<.6:role==="cop"?R()<.7:role==="biker"?R()<.5:role==="work"?R()<.3:role==="street"?R()<.35:false);
+	let hs=fem?pk(["long","long","bob","bun","curl"]):kid?pk(["short","mop"]):(age>42&&R()<.3)?"bald":E==="black"?pk(["buzz","buzz","afro","short","bald"]):pk(["slick","slick","part","short","buzz","bald"]);
+	if(hs==="buzz")P.push(`<path d="M${50-hw} ${cy-6} C${50-hw} ${top-3} ${50+hw} ${top-3} ${50+hw} ${cy-6} C${50+hw-5} ${top+7} ${50-hw+5} ${top+7} ${50-hw} ${cy-6}Z" fill="${hc}" opacity=".75"/>`);
+	else if(hs==="short"||hs==="mop")P.push(cap(hs==="mop"?13:9));
+	else if(hs==="slick")P.push(cap(7,1)+`<path d="M${50-hw+4} ${top+3} q${hw} -7 ${hw*2-8} 0 M${50-hw+6} ${top} q${hw-4} -6 ${hw*2-12} 0" fill="none" stroke="#fff" stroke-width=".6" opacity=".22"/>`);
+	else if(hs==="part")P.push(cap(8)+`<path d="M${50-hw*.4} ${top-3} q2 7 -4 12" fill="none" stroke="${dk}" stroke-width=".9"/>`);
+	else if(hs==="afro"||hs==="curl"){let c="";for(let a=0;a<9;a++){const t=Math.PI*(1+a/8);c+=`<circle cx="${(50+Math.cos(t)*(hw+2)).toFixed(1)}" cy="${(cy-4+Math.sin(t)*(hh+1)).toFixed(1)}" r="${hs==="afro"?8.5:7}" fill="${hc}" ${S}/>`;}P.push(c+`<path d="M${50-hw} ${cy-6} C${50-hw} ${top-6} ${50+hw} ${top-6} ${50+hw} ${cy-6} C${50+hw-5} ${top+8} ${50-hw+5} ${top+8} ${50-hw} ${cy-6}Z" fill="${hc}"/>`);}
+	else if(hs==="long"||hs==="bob")P.push(cap(10,2)+`<path d="M${50-hw-1} ${cy-4} q-5 ${hs==="bob"?14:26} 1 ${hs==="bob"?22:40} l5 0 q-4 -20 -1 -${hs==="bob"?24:36}Z M${50+hw+1} ${cy-4} q5 ${hs==="bob"?14:26} -1 ${hs==="bob"?22:40} l-5 0 q4 -20 1 -${hs==="bob"?24:36}Z" fill="${hc}" ${S}/>`);
+	else if(hs==="bun")P.push(`<circle cx="50" cy="${top-7}" r="7.5" fill="${hc}" ${S}/>`+cap(9));
+	if(hs!=="bald"&&hs!=="buzz")P.push(`<path d="M${f1(50+hw*.15)} ${f1(top-5)} q${f1(hw*.62)} 1.5 ${f1(hw*.8)} ${f1(hh*.42)}" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".13"/><path d="M${f1(50-hw*.5)} ${f1(top-3)} q${f1(hw*.3)} -3 ${f1(hw*.7)} -2.5" fill="none" stroke="#fff" stroke-width=".7" stroke-linecap="round" opacity=".12"/>`);
+	/* face */
+	const ey=cy-1,ex=hw*.42,mood=R(),bw=fem?.9:1.7,bs=mood<.4?2.2:mood<.75?.6:-1;
+	P.push(`<path d="M${50-ex-4.5} ${ey-6+(bs>0?0:bs)} L${50-ex+4} ${ey-6+bs} M${50+ex+4.5} ${ey-6+(bs>0?0:bs)} L${50+ex-4} ${ey-6+bs}" stroke="${grey&&!fem?"#8f8a84":dk}" stroke-width="${bw}" stroke-linecap="round"/>`);
+	P.push(`<ellipse cx="${50-ex}" cy="${ey}" rx="3.1" ry="${kid?2.8:2}" fill="#f6efe2" ${S}/><ellipse cx="${50+ex}" cy="${ey}" rx="3.1" ry="${kid?2.8:2}" fill="#f6efe2" ${S}/><circle cx="${50-ex+.4}" cy="${ey}" r="1.5" fill="${pk(["#2a1a10","#3a2a14","#2a3a4a","#1c1c1c"])}"/><circle cx="${50+ex+.4}" cy="${ey}" r="1.5" fill="#241710"/>`);
+	if(fem&&!kid)P.push(`<path d="M${50-ex-3.4} ${ey-1.4} l-1.8 -1.6 M${50+ex+3.4} ${ey-1.4} l1.8 -1.6" stroke="${dk}" stroke-width=".9"/>`);
+	if(!kid&&age>35&&R()<.6)P.push(`<path d="M${50-ex-3} ${ey+3.4} q3 1.6 6 0 M${50+ex-3} ${ey+3.4} q3 1.6 6 0" fill="none" stroke="#000" stroke-width=".7" opacity=".35"/>`);
+	P.push(`<path d="M${50-1} ${ey+2} q-${fem?2:3.2} ${fem?7:9} 1 ${fem?8.5:10} q3 1 4.5 -1" fill="none" stroke="${dk}" stroke-width="1" stroke-linecap="round" opacity=".8"/>`);
+	const my=cy+hh*.56,mt=R();
+	if(fem&&!kid)P.push(`<path d="M${50-5} ${my} q5 -2.6 10 0 q-5 4.4 -10 0Z" fill="${pk(["#a8323a","#8a2a3a","#b8524a"])}" ${S}/>`);
+	else P.push(`<path d="M${50-6} ${my} q6 ${kid?4:mt<.35?-2.2:mt<.7?.4:2.6} 12 ${mt<.5?-1:0}" fill="none" stroke="${dk}" stroke-width="1.3" stroke-linecap="round"/>`);
+	P.push(eyes76(hw,hh,cy,ey,ex,my,fem,kid,age,R2));
+	/* beard, moustache, stubble */
+	if(!fem&&!kid){const fh=role==="biker"?(R()<.8?"beard":"mous"):role==="priest"||role==="cop"?(R()<.3?"mous":""):R()<.22?"beard":R()<.45?"mous":R()<.75?"stub":"";const fc=grey?"#9a958e":hc;
+		if(fh==="beard")P.push(`<path d="M${50-hw+1.5} ${cy+4} Q${50-hw+2} ${cy+hh+(role==="biker"?9:3)} 50 ${cy+hh+(role==="biker"?11:4)} Q${50+hw-2} ${cy+hh+(role==="biker"?9:3)} ${50+hw-1.5} ${cy+4} Q${50+hw-7} ${my-3} 50 ${my-4.5} Q${50-hw+7} ${my-3} ${50-hw+1.5} ${cy+4}Z" fill="${fc}" ${S}/><path d="M${50-5} ${my+.5} q5 2 10 0" fill="none" stroke="${dk}" stroke-width="1.1"/>`);
+		else if(fh==="mous")P.push(`<path d="M${50-8} ${my-1.2} q4 -4.6 8 -2.4 q4 -2.2 8 2.4 q-4 -1 -8 -.4 q-4 -.6 -8 .4Z" fill="${fc}" ${S}/>`);
+		else if(fh==="stub")P.push(`<path d="M${50-hw+2} ${cy+5} Q${50-hw+4} ${cy+hh-1} 50 ${cy+hh-.6} Q${50+hw-4} ${cy+hh-1} ${50+hw-2} ${cy+5} Q${50+hw-8} ${my-5} 50 ${my-6} Q${50-hw+8} ${my-5} ${50-hw+2} ${cy+5}Z" fill="#000" opacity=".16"/>`);}
+	/* scars: only the ruthless, the ones who did time, gang, bikers and some cartel men (v76) */
+	R();R();R();P.push(scars76(SC,hw,hh,cy,top,R2));
+	/* glasses, earrings, the cigarette */
+	if(!kid&&(role==="lab"?R()<.7:role==="office"||role==="suit"||role==="priest"?R()<.4:age>55&&R()<.35))P.push(`<circle cx="${50-ex}" cy="${ey}" r="5" fill="#cfe3ee" fill-opacity=".14" stroke="${role==="lab"?"#3a6ea5":"#c9a64a"}" stroke-width="1"/><circle cx="${50+ex}" cy="${ey}" r="5" fill="#cfe3ee" fill-opacity=".14" stroke="${role==="lab"?"#3a6ea5":"#c9a64a"}" stroke-width="1"/><path d="M${50-ex+5} ${ey} h${ex*2-10}" stroke="#c9a64a" stroke-width="1"/>`);
+	if(fem&&!kid&&R()<.7)P.push(`<circle cx="${50-hw}" cy="${cy+8}" r="1.7" fill="#e2c271" ${S}/><circle cx="${50+hw}" cy="${cy+8}" r="1.7" fill="#e2c271" ${S}/>`);
+	if(!fem&&!kid&&role!=="priest"&&role!=="cop"&&role!=="lab"&&R()<.3)P.push(`<path d="M${50+5} ${my+.6} l11 2.4" stroke="#efe9dc" stroke-width="1.8" stroke-linecap="round"/><circle cx="${50+16.6}" cy="${my+3.1}" r="1" fill="#ff7a3a"/><path d="M${50+17} ${my+1} q3 -5 0 -9 q-3 -4 1 -8" fill="none" stroke="#fff" stroke-width=".8" opacity=".3"/>`);
+	/* hats */
+	if(hat){const by=top+hh*.42;if(role==="boss")P.push(`<path d="M${50-hw-9} ${by} Q50 ${by+5} ${50+hw+9} ${by} Q50 ${by-5} ${50-hw-9} ${by}Z" fill="#17171c" ${S}/><path d="M${50-hw+1} ${by-1} Q${50-hw+2} ${top-13} 50 ${top-11} Q${50+hw-2} ${top-13} ${50+hw-1} ${by-1} Q50 ${by+3} ${50-hw+1} ${by-1}Z" fill="#1f1f26" ${S}/><path d="M${50-hw+1} ${by-4} Q50 ${by} ${50+hw-1} ${by-4} v3.4 Q50 ${by+3} ${50-hw+1} ${by-.6}Z" fill="#7a1420"/>`);
+		else if(role==="cop")P.push(`<path d="M${50-hw-2} ${by-2} Q50 ${top-16} ${50+hw+2} ${by-2} Q50 ${by+2} ${50-hw-2} ${by-2}Z" fill="#1c2a4a" ${S}/><path d="M${50-hw+2} ${by-1} Q50 ${by+7} ${50+hw-2} ${by-1} Q50 ${by+2} ${50-hw+2} ${by-1}Z" fill="#0f1420" ${S}/><circle cx="50" cy="${by-7}" r="2.6" fill="#e2c271" ${S}/>`);
+		else if(role==="biker")P.push(`<path d="M${50-hw-1} ${by+2} Q50 ${top-10} ${50+hw+1} ${by+2} Q50 ${by-3} ${50-hw-1} ${by+2}Z" fill="#7a1420" ${S}/><path d="M${50+hw} ${by} l6 5 l-2 -7Z" fill="#7a1420" ${S}/><circle cx="${50-6}" cy="${by-5}" r="1" fill="#fff"/><circle cx="${50+5}" cy="${by-6}" r="1" fill="#fff"/>`);
+		else P.push(`<path d="M${50-hw-1} ${by+1} Q50 ${top-12} ${50+hw+1} ${by+1} Q50 ${by-3} ${50-hw-1} ${by+1}Z" fill="${role==="street"?cl:"#4a4038"}" ${S}/><path d="M${50-hw+2} ${by} Q${50+hw*.2} ${by+8} ${50+hw+7} ${by+2} Q50 ${by-1} ${50-hw+2} ${by}Z" fill="${role==="street"?cl:"#3a3028"}" ${S}/>`);}
+	P.push(`<ellipse cx="50" cy="60" rx="78" ry="88" fill="none" stroke="#000" stroke-width="44" opacity=".2"/><ellipse cx="50" cy="60" rx="86" ry="96" fill="none" stroke="#000" stroke-width="44" opacity=".22"/><path d="M100 0 L100 70 Q70 40 60 0Z" fill="#ffb85a" opacity=".07"/>`);
+	const svg=`<svg class="fc75 d76" viewBox="0 0 100 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${P.join("")}</svg>`;FC75.set(key,svg);if(FC75.size>900)FC75.delete(FC75.keys().next().value);return svg;};
+/* ---------- the background: six sentences for everyone ---------- */
+const RAWBIO76=bio25,BG76C=new Map();
+const ROLE76={boss:"a made name in the organisation",street:"a soldier of the street",biker:"a patched rider",cop:"a badge",office:"an office holder",lab:"a trained hand with chemicals and medicine",priest:"a servant of the parish",suit:"a business face",work:"a working hand",kid:"a child of the family"};
+const ETH76={ital:"an Italian-American",latino:"a Latino",black:"an African-American",asian:"an Asian-American",slav:"an Eastern European",white:"a working American"};
+const HOME76=["the table was loud and the rent was always late","nobody asked where the money came from","church came first and questions came never","the eldest ate last","every cousin slept on the same floor","the radio was never off and the door was never locked"];
+const JOB76={boss:["{f} gives few orders and never repeats one.","{f} is the one the others look at before they answer.","{f} settles arguments with a nod and a price."],
+	street:["{f} learned the corners before the alphabet and still counts faster than a till.","{f} holds a corner the way other men hold a grudge.","{f} knows every car on the block and which ones do not belong."],
+	biker:["{f} has ridden every mile between the border and the desert, most of them at night.","{f} wears the patch like a wedding ring.","{f} fixes engines sober and problems drunk."],
+	cop:["{f} knows which reports get read and which get lost.","{f} has stood at more crime scenes than birthdays.","{f} keeps a clean desk and a full notebook."],
+	office:["{f} signs papers all day and reads perhaps half of them.","{f} knows that a stamp is worth more than a speech.","{f} remembers every favour and files it under a name."],
+	lab:["{f} measures twice, pours once and never tastes the work.","{f} could have taught chemistry and chose better pay.","{f} keeps steady hands and a locked notebook."],
+	priest:["{f} hears more secrets in a week than a detective hears in a year.","{f} blesses the pizzeria ovens every Easter.","{f} asks no questions about the envelope in the collection plate."],
+	suit:["{f} turns handshakes into contracts and contracts into silence.","{f} never raises a voice and never loses a file.","{f} bills by the hour and lies by the minute."],
+	work:["{f} is up before the bakers and home after the bars close.","{f} has worked with both hands since the age of fourteen.","{f} asks for little, notices everything and says none of it."]};
+function sents76(t){const s=String(t||"").replace(/“[^”]*”/g,m=>m.replace(/([.!?])(?=\s)/g,"$1§")).replace(/\b(Ave|St|Mr|Mrs|Ms|Dr|Jr|Sr|Blvd|No|Lt|Capt|Sgt)\./g,"$1§§");
+	return (s.match(/[^.!?]+[.!?]+[”"’']*(?!§)/g)||[]).map(x=>x.replace(/§§/g,".").replace(/§/g,"").trim()).filter(x=>x.length>3);}
+function gen76(n){const f=first25(n),r=rng((G?G.seed:"")+"|bg76|"+n),p=a=>a[Math.floor(r()*a.length)],role=role75(n),E=eth75(n),W_=who24(n),K=kind40(n,W_);
+	let age=22+Math.floor(r()*38);try{if(W_.fam)age=Math.floor(age22(W_.fam));}catch(e){}
+	let org="";try{if(W_.riv)org=(FAC[W_.riv.fac]||{}).n||"";else{const o=orgOf32(n);if(o)org=orgName32(o)||"";}}catch(e){}
+	let home=p(DISTRICTS).n;try{const rv=W_.riv||riv76(n);if(rv){const d=DISTRICTS.find(x=>x.id===rv.dist);if(d)home=d.n;}else if(W_.off&&W_.off.place)home=W_.off.place;}catch(e){}
+	let tr="";try{const T=tr44(n)||{},k=Object.keys(T).sort((a,b)=>T[b]-T[a])[0],t=k&&TR44.find(x=>x[0]===k);if(t)tr=`People who know ${f} say one thing first: ${t[2].toLowerCase()} — ${t[6].charAt(0).toLowerCase()+t[6].slice(1)}`;}catch(e){}
+	return [`${n} is ${age} and ${ROLE76[role]||"a face in the city"}${org?` with ${org}`:""}.`,
+		`${f} grew up in ${home}, in ${ETH76[E]||"a"} household where ${p(HOME76)}.`,
+		tr||`${f} says little about the past, and what is said changes with the listener.`,
+		p(JOB76[role]||JOB76.work).split("{f}").join(f),
+		p(BG25.habit),
+		K==="ours"||K==="luis"?`${f} answers to Luis Virelli and has not yet given him a reason to doubt it.`:K==="gang"?`To Bone 17, ${f} is a name worth knowing before the next move in ${home}.`:`${f} has never sat at the Virelli table — not yet.`];}
+function bg76(n){const key=n+"|"+(G&&G.seed)+"|"+Math.floor((G.t||0)/365);if(BG76C.has(key))return BG76C.get(key);let S=[];try{S=sents76(RAWBIO76(n));}catch(e){}
+	if(S.length>V76.sent)S=S.slice(0,V76.sent-1).concat(S[S.length-1]);
+	if(S.length<V76.sent){let g=[];try{g=gen76(n);}catch(e){g=[`${n} keeps to the shadows.`,"Nobody on the block knows where the story starts.","The few who ask are told to mind their own table.","There is a mother somewhere, and a debt.","The work gets done and the mouth stays shut.","That is all the street will say."];}
+		for(const x of (S.length?g.slice(1):g)){if(S.length>=V76.sent)break;if(!S.includes(x))S.push(x);}for(const x of g){if(S.length>=V76.sent)break;if(!S.includes(x))S.push(x);}}
+	const t=S.slice(0,V76.sent).join(" ");BG76C.set(key,t);if(BG76C.size>800)BG76C.delete(BG76C.keys().next().value);return t;}
+bio25=function(n){try{return bg76(n);}catch(e){return RAWBIO76(n);}};
+/* ---------- links: every person, organisation, district, city and state in a text opens what it names ---------- */
+let LX76=null;
+function idx76(){const d=Math.floor(G.t||0);if(LX76&&LX76.d===d&&LX76.s===G.seed)return LX76;const M=new Map(),add=(k,v)=>{k=String(k||"").trim();if(k.length>2&&!M.has(k))M.set(k,v);},T=(f)=>{try{f();}catch(e){}};
+	const P=[];T(()=>Object.keys(G.fam22.p).forEach(n=>P.push(n)));T(()=>CONTACTS.forEach(c=>P.push(c[0])));T(()=>G.crew.forEach(n=>P.push(n)));
+	const big=P.slice();T(()=>W.people.forEach(p=>big.push(p.name)));T(()=>W2.bribes.forEach(b=>big.push(b.n)));
+	big.forEach(n=>add(n,["p",n]));
+	T(()=>{for(const [id,o] of orgs34())add(o.n,["o",id]);});T(()=>{for(const k in FAC)add(FAC[k].n,["o",k]);});
+	T(()=>DISTRICTS.forEach(x=>add(x.n,["d",x.id])));T(()=>HUBS.forEach(h=>{add(h.city,["c",h.city+"|"+h.state]);add(h.state,["s",h.state]);}));
+	const cnt={},STOP=/^(Virelli|The|Don|Uncle|Aunt|Father|Sister|Little|Big|Old|Young)$/;T(()=>P.forEach(n=>{const f=first25(n);cnt[f]=(cnt[f]||[]).concat(n);}));
+	T(()=>big.forEach(n=>{const m=/“([^”]+)”/.exec(n);if(m)cnt[m[1]]=(cnt[m[1]]||[]).concat(n);}));
+	for(const f in cnt){const u=[...new Set(cnt[f])];if(u.length===1&&f.length>2&&!STOP.test(f))add(f,["p",u[0]]);}
+	T(()=>{const nn=Object.keys(G.fam22.p).find(x=>/^Nonna /.test(x));if(nn)add("Nonna",["p",nn]);});
+	const keys=[...M.keys()].sort((a,b)=>b.length-a.length).map(k=>esc(k).replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
+	let re=null;try{re=new RegExp("(?<![\\p{L}\\p{N}])("+keys.join("|")+")(?![\\p{L}\\p{N}])","gu");}catch(e){}
+	const E=new Map();for(const [k,v] of M)E.set(esc(k),v);return LX76={d,s:G.seed,E,re};}
+function link76(text,self){const h=esc(text);try{const X=idx76();if(!X.re)return h;const sf=self?first25(self):"";
+	return h.replace(X.re,m=>{const v=X.E.get(m);if(!v)return m;if(v[0]==="p"){if(v[1]===self||m===esc(sf))return m;return `<a class="lk76" data-p24="${esc(v[1])}">${m}</a>`;}
+		if(v[0]==="o")return `<a class="lk76 o" data-o34="${esc(v[1])}">${m}</a>`;return `<a class="lk76 pl" data-pl76="${v[0]}:${esc(v[1])}" title="Show on the map">📍${m}</a>`;});}catch(e){return h;}}
+function goPl76(k){const [a,b]=String(k).split(/:(.*)/s);try{$("#modal").classList.remove("on");}catch(e){}
+	try{if(a==="d")return showOnMap(b);const st=a==="c"?b.split("|")[1]:b,city=a==="c"?b.split("|")[0]:"";if(MAPWIN&&!window.PAR75)return;
+		if(city==="Los Angeles")return go23("city");if(city==="San Diego")return go23("sd:");go23("state:"+st);}catch(e){console.warn("v76 place",e);}}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-pl76]");if(t){e.preventDefault();e.stopPropagation();goPl76(t.dataset.pl76);return;}
+	const b=e.target.closest&&e.target.closest("[data-bg76]");if(b){e.preventDefault();e.stopPropagation();bgPop76(b.dataset.bg76);}});
+/* ---------- the popup behind the small 📜 on every person page ---------- */
+function bgPop76raw(n){let chips="";try{const E=eth75(n),role=role75(n),sc=scar76(n);chips=chip62("🎭 "+(ROLE76[role]||role).replace(/^an? /,""))+chip62("🌍 "+(ETH76[E]||E).replace(/^an? /,""))+(prison76(n)?chip62("⛓️ did time","r"):"")+(sc?chip62("🩹 scarred","r"):"");}catch(e){}
+	pop62("bg76:"+n,{ic:"📜",kick:"Background",title:esc(n),w:860,cls:"bgp76",body:`<div class="bg76"><span class="bp76">${face75(n)}</span><div class="bt76"><p>${link76(bg76(n),n)}</p><div class="bc76">${chips}</div></div></div>`,
+		foot:btn62("📂 What we hold on them","","bgF76")+btn62("Close","g","bgX76")},1);
+	const m=$("#modal"),x=m.querySelector("#bgX76");if(x)x.onclick=()=>m.querySelector("#alClose").click();
+	const f=m.querySelector("#bgF76");if(f)f.onclick=()=>{m.querySelector("#alClose").click();setTimeout(()=>{try{const p=$("#modal .pop");if(p&&p._open49)p._open49("bg");}catch(e){}},60);};}
+const bgPop76=stack32(bgPop76raw,n=>"bg76:"+n);
+{const _l=lay49;lay49=function(n){const r=_l.apply(this,arguments);try{const pop=$("#modal .pop");if(pop){const b=pop.querySelector(".bgb49");if(b)b.onclick=e=>{e.stopPropagation();bgPop76(n);};
+		const p=pop.querySelector('[data-pn49="bg"] > p');if(p)p.innerHTML=link76(bg76(n),n);}}catch(e){console.warn("v76 bg",e);}return r;};}
+/* ---------- what was left ---------- */
+/* the roster: portraits and the rank badge on every card */
+{const _c=card65;card65=function(r){let h=_c.apply(this,arguments);try{let rk="";try{const t=titles24(r.n)[0];if(t)rk=`<i class="rk76" title="${esc(t[1])}">${t[0]}</i>`;}catch(e){}
+	h=h.replace(/<span class="av62"[^>]*>[^<]*<\/span>/,`<span class="av62 fa76">${face75(r.n)}${rk}</span>`);}catch(e){}return h;};}
+/* the Council: twelve chairs round the table */
+function chairs76(){const seat=(s,i)=>{const a=(i/12)*Math.PI*2-Math.PI/2,x=50+44*Math.cos(a),y=50+38*Math.sin(a);let h="";try{h=i===0?"Luis Virelli":v10HC(s)||"";}catch(e){}
+	return `<button class="ch76${h?"":" vac"}${i===0?" pope":""}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%" ${h?`data-p24="${esc(h)}"`:`data-go71="crew|Organigram"`} data-tip="${esc(s+(h?" — "+h:" — empty: fill the seat on the Organigram"))}"><span class="cf76">${h?face75(h):"🕯️"}</span><b>${esc(s)}</b></button>`;};
+	let open=0;try{open=G.v46.ch.filter(c=>c.st==="open").length;}catch(e){}
+	return `<div class="cc76"><div class="tb76"><i>⚖️</i><b>${open}</b><small>waiting</small></div>${CHAIR46.map(seat).join("")}</div>`;}
+/* job tables with a risk column become cards with a risk ring */
+function jobCards76(v){let any=0;v.querySelectorAll("table").forEach(tb=>{if(tb.dataset.j76)return;const hd=[...tb.querySelectorAll("tr:first-child th")].map(x=>x.textContent.trim());const ri=hd.findIndex(x=>/risk/i.test(x));if(ri<0||hd.length<4)return;
+	const rows=[...tb.querySelectorAll("tr")].filter(r=>r.querySelector("td"));if(!rows.length||rows.length>24)return;tb.dataset.j76="1";const g=document.createElement("div");g.className="jg76";
+	rows.forEach(r=>{const td=[...r.children];if(td.length<hd.length-1)return;const p=parseFloat(td[ri].textContent)||0,c=p>=60?"#d0503c":p>=35?"#e0a03c":"#6fbf73",d=document.createElement("div");d.className="jc76";d.style.setProperty("--rc",c);
+		let mid="";td.forEach((x,i)=>{if(i===0||i===ri||!hd[i]||!x.textContent.trim())return;mid+=`<span><i>${esc(hd[i])}</i>${x.innerHTML}</span>`;});
+		d.innerHTML=ring62(p,Math.round(p)+"%","risk",c,84)+`<div class="jt76"><b>${td[0].innerHTML}</b><div class="jm76">${mid}</div></div><div class="jb76"></div>`;
+		const last=td[td.length-1];if(last&&!hd[td.length-1])[...last.childNodes].forEach(n=>d.querySelector(".jb76").appendChild(n));g.appendChild(d);});
+	const host=tb.closest(".tw")||tb;host.style.display="none";host.insertAdjacentElement("afterend",g);any=1;});return any;}
+/* Holdings: − / ＋ between the ladders (golden rule 14) */
+function holdFolds76(v){const hb=v.querySelector(".hb45");if(!hb||hb.querySelector(".hf76"))return 0;const F=G.ui.fd75=G.ui.fd75||{},mk=(key,ref,cls)=>{if(!ref)return;const off=!!F[key],b=document.createElement("button");b.className="fb75 hf76 "+cls+(off?" off":"");b.dataset.hf76=key;b.title=off?"Unfold":"Fold";b.textContent=off?"＋":"−";host.appendChild(b);hb.classList.toggle("off-"+cls,off);},host=hb.querySelector(".lcchair45");if(!host)return 0;host.classList.add("hc76");
+	mk("h|co",hb.querySelector(".lcco45"),"co");mk("h|br",hb.querySelector(".lcbranchline45"),"br");return 1;}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-hf76]");if(!b)return;e.preventDefault();e.stopPropagation();const F=G.ui.fd75=G.ui.fd75||{},k=b.dataset.hf76;if(F[k])delete F[k];else F[k]=1;try{save();}catch(x){}renderPage(G.ui.tab);});
+/* Cargo: how long the LA stash lasts, and where every box gets its goods from and sends them to */
+function cargo76(v){const g=v.querySelector(".cg74");if(!g||g.dataset.c76)return;g.dataset.c76="1";let C;try{C=cargo74();}catch(e){return;}
+	const wk=Object.values(C.sp||{}).reduce((a,s)=>a+s.kg,0),days=wk>0?Math.floor(C.stKg/(wk/7)):null;
+	const card=[...v.querySelectorAll(".v9sum .card")].find(c=>/LA stash/i.test(c.textContent));
+	if(card){const b=card.querySelector("b");if(b&&days!=null)b.insertAdjacentHTML("beforeend",` <em class="rw76 ${days<7?"bad":days<21?"mid":"ok"}">⏳ ${num(days)} d</em>`);card.dataset.tip=days==null?"The LA stash: the shared stock every trap house draws from. No crew is selling yet, so nothing drains it.":`Storage runway: ${num(Math.round(C.stKg))} kg in the LA stash ÷ ${num(Math.round(wk*10)/10)} kg the street sells a week = ${num(days)} days until it is empty if nothing new comes in.`;card.dataset.go71="ops|Warehouses";card.classList.add("ck76");}
+	const nm=id=>(C.N[id]||{}).t||id,E=C.E||[];g.querySelectorAll("[data-n74]").forEach(b=>{const id=b.dataset.n74,i=[...new Set(E.filter(e=>e.b===id).map(e=>nm(e.a)))],o=[...new Set(E.filter(e=>e.a===id).map(e=>nm(e.b)))];
+		if(i.length||o.length)b.dataset.tip=(i.length?"⬅ Comes in from: "+i.join(", "):"⬅ Nothing comes in")+"\n"+(o.length?"➡ Goes out to: "+o.join(", "):"➡ Nothing goes out");});}
+/* the map: kilos and cash written on the supply lines, at every level and in both windows */
+let CG76=null,CG76t=0;
+function lineTxt76(id){try{const [a,b]=id.split(/:(.*)/s);if(a==="l"){const now=performance.now();if(!CG76||now-CG76t>2000){CG76=cargo74();CG76t=now;}const kg=CG76.E.filter(e=>e.a===b).reduce((s,e)=>s+(e.kg||0),0);return kg>0?num(Math.round(kg*10)/10)+" kg/mo":"";}
+	if(a==="s"){const s=(G.ships||[]).find(x=>String(x.id)===b);return s?num(s.kg)+" kg":"";}
+	if(a==="k"){const l=(G.lines||[]).find(x=>x.id===b);return l&&l.earned>0?"💵 "+money(Math.round(l.earned)):"";}}catch(e){}return "";}
+function lab76(root){if(!root)return;root.querySelectorAll(".lb76").forEach(x=>x.remove());const NS="http://www.w3.org/2000/svg";root.querySelectorAll('path[data-h28^="l:"]').forEach(p=>{const t=lineTxt76(p.dataset.h28.slice(2));if(!t)return;let m;try{m=p.getPointAtLength(p.getTotalLength()/2);}catch(e){return;}
+	const fs=clamp((parseFloat(p.getAttribute("stroke-width"))||1)*5,1.2,26),x=document.createElementNS(NS,"text");x.setAttribute("class","lb76");x.setAttribute("x",m.x.toFixed(1));x.setAttribute("y",(m.y-fs*.45).toFixed(1));x.setAttribute("font-size",fs.toFixed(2));x.setAttribute("text-anchor","middle");x.setAttribute("stroke-width",(fs*.22).toFixed(2));x.textContent=t;p.parentNode.appendChild(x);});}
+function labC76(){const g=document.getElementById("gF28");if(!g||G.ui.level!=="city")return;g.querySelectorAll(".lb76").forEach(x=>x.remove());const F=F28(),L=data28()[1],r=clamp(5.2/Math.pow(zoomK(),.55),1.6,6),fs=r*2.4;let h="";
+	L.filter(x=>x.xy&&x.ua.la&&x.ub.la&&lvis28(x,F)).forEach(x=>{const t=lineTxt76(x.id);if(!t)return;const [a,b]=x.xy;h+=`<text class="lb76" x="${((a[0]+b[0])/2).toFixed(1)}" y="${((a[1]+b[1])/2-fs*.4).toFixed(1)}" font-size="${fs.toFixed(2)}" text-anchor="middle" stroke-width="${(fs*.22).toFixed(2)}">${esc(t)}</text>`;});
+	if(h)g.insertAdjacentHTML("beforeend",h);}
+{const _c=draw28c;draw28c=function(){const r=_c.apply(this,arguments);try{labC76();}catch(e){}return r;};
+ const _m=draw28m2;draw28m2=function(){const r=_m.apply(this,arguments);try{lab76(document.querySelector("#map2 #f28"));}catch(e){}return r;};}
+/* after every page: the pieces above find their page by what is on it */
+function post76(id){const v=$("#v-"+id);if(!v)return 0;let ch=0;
+	if(id==="missions"){const go=v.querySelector("#cn46go");if(go&&!v.querySelector(".cc76")){(go.closest(".v12f")||go).insertAdjacentHTML("afterend",chairs76());ch=1;}if(jobCards76(v))ch=1;}
+	if(id==="ops"){if(holdFolds76(v))ch=1;cargo76(v);}
+	return ch;}
+{const _rp=renderPage;renderPage=function(id){const r=_rp.apply(this,arguments);try{if(!MAPWIN&&post76(id))fit71(id,1);}catch(e){console.warn("v76",e);}return r;};}
+TUTOR["main|Backgrounds"]="Every person has a background of six sentences: click the small 📜 BACKGROUND under the picture on a person page. Names, organisations, districts, cities and states inside it are links: a name opens the person, an organisation its file, a place the map.";
+/* ===== end v76 ===== */
+
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -25071,6 +25327,49 @@ body.v47 #lad53{display:none}
 .pf49.v75 .fm49{height:430px}
 .tree26 .fb75{top:13px;height:15px;min-width:15px;font:700 11px/13px Georgia,serif;padding:0 3px}
 /* end v75 css */
+/* v76: portraits in detail, the six-sentence background, links, what was left */
+.lk76{color:#e2c271;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer;font-weight:600}
+.lk76:hover{color:#fff;text-decoration:underline}
+.lk76.o{color:#e39a8a}.lk76.pl{color:#9fd0b4}
+.bg76{display:flex;gap:22px;align-items:flex-start}
+.bg76 .bp76{flex:0 0 210px;height:252px;border:2px solid #b08a3e;border-radius:6px;overflow:hidden;box-shadow:0 6px 18px #000a}
+.bg76 .bp76 svg{width:100%;height:100%;display:block}
+.bg76 .bt76 p{font-size:18px;line-height:1.6;margin:0 0 14px;color:#efe6d2}
+.bg76 .bc76{display:flex;gap:8px;flex-wrap:wrap}
+.av62.fa76{flex:0 0 58px;padding:0;overflow:visible;position:relative;width:58px;height:66px;border-radius:8px}
+.av62.fa76 svg{width:100%;height:100%;display:block;border-radius:7px}
+.av62.fa76 .rk76{position:absolute;right:-7px;bottom:-6px;font-style:normal;font-size:15px;background:#1a0f0a;border:1px solid #b08a3e;border-radius:50%;width:24px;height:24px;display:grid;place-items:center}
+.cc76{position:relative;height:430px;margin:10px auto 6px;max-width:1500px}
+.cc76:before{content:"";position:absolute;left:17%;right:17%;top:24%;bottom:24%;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#5a2f1a,#2a140c 70%);border:3px solid #b08a3e;box-shadow:0 10px 40px #000c,inset 0 0 60px #0008}
+.cc76 .tb76{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#e2c271;display:grid;justify-items:center}
+.cc76 .tb76 i{font-style:normal;font-size:34px}.cc76 .tb76 b{font-size:30px;line-height:1}.cc76 .tb76 small{letter-spacing:.14em;text-transform:uppercase;font-size:11px}
+.ch76{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:3px;background:none;border:0;color:#efe6d2;cursor:pointer;width:130px;padding:0;transition:transform .15s}
+.ch76:hover{transform:translate(-50%,-50%) scale(1.08)}
+.ch76 .cf76{width:62px;height:74px;border:2px solid #b08a3e;border-radius:30px 30px 6px 6px;overflow:hidden;display:grid;place-items:center;background:#1a0f0a;font-size:26px;box-shadow:0 4px 12px #000a}
+.ch76 .cf76 svg{width:100%;height:100%}
+.ch76.pope .cf76{border-color:#ffd76a;box-shadow:0 0 0 3px #7a1420,0 4px 14px #000a}
+.ch76.vac .cf76{border-style:dashed;opacity:.65}
+.ch76 b{font-size:12px;line-height:1.15;text-align:center;max-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jg76{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:12px;margin:8px 0 14px}
+.jc76{display:flex;gap:16px;align-items:center;padding:12px 16px;border:1px solid #5a3a2a;border-left:5px solid var(--rc);border-radius:10px;background:linear-gradient(180deg,#2a1712,#1a0f0b);transition:transform .15s}
+.jc76:hover{transform:translateY(-2px)}
+.jc76 .r62{flex:0 0 auto}
+.jc76 .jt76{flex:1;min-width:0}.jc76 .jt76>b{font-size:18px;color:#f3e2b5}
+.jc76 .jm76{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-size:14px}
+.jc76 .jm76 i{font-style:normal;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#c9a64a;margin-right:6px}
+.hb45 .hc76{position:relative}
+.hb45 .lcchair45 button.hf76{position:absolute;z-index:3;margin:0;width:24px;min-width:24px;height:24px;padding:0;border-radius:50%;left:auto;top:auto;right:auto;bottom:auto;transform:none;font:700 14px/22px Georgia,serif;text-align:center}
+.hb45 .lcchair45 button.hf76.co{right:-12px;top:calc(50% - 12px)}
+.hb45 .lcchair45 button.hf76.br{left:28px;bottom:-32px}
+.hb45.off-co .lcco45{display:none}
+.hb45.off-br .lcbranchline45,.hb45.off-br .lcbranchline45~*{display:none}
+.rw76{font-style:normal;font-size:.62em;margin-left:8px;padding:2px 8px;border-radius:10px;border:1px solid currentColor;vertical-align:middle}
+.rw76.ok{color:#8fd08f}.rw76.mid{color:#e0a03c}.rw76.bad{color:#ff7a66}
+.ck76{cursor:pointer}
+.lb76{fill:#ffe9b0;stroke:#1a0f0a;paint-order:stroke;font-family:Georgia,serif;font-weight:700;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.ch76,.jc76{transition:none}}
+.pc65{grid-template-columns:58px 1fr auto}
+/* end v76 css */
 </style>
 </body>
 </html>

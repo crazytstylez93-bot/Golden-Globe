@@ -753,3 +753,10 @@ Four sub-tabs: Streets (one district at a time) · Who's Who (one roster) · Rel
 - **Portraits:** cartoon busts in a candle-lit room, dark outlines, flat colours with one shadow side: head shape, skin, hair style and colour, brows, mood, beard, scars with stitches, glasses, hats, a cigarette, clothes by job. Seeded by the name, so a person always looks the same.
 - **Person page:** the header is plain type on the dark ground (name 32 px ivory, title gold). Bottom row: the wide family box, Story and Family Tree, then five buttons under each other.
 - **Folds:** a small round gold-rimmed button on the line between two ladders; bordeaux with ＋n when folded.
+
+### v76 Portraits in detail, backgrounds, links (Session 31)
+- **Portrait:** one SVG (100 × 120), flat cartoon with light from the candle on the right: a warm edge on the face and shoulder, cheeks, jaw shadow, lids, a light in the eye, age lines from 40 / 48 / 60. The room and the clothes tell the job. Scars follow golden rule 17.
+- **Background:** exactly six sentences, in a popup with the portrait and four chips at most (job, origin, did time, scarred). Links: gold = person, rose = organisation, green with 📍 = place.
+- **Council:** an oval table, twelve arched chairs; the Pope's chair on top with a bordeaux ring; an empty chair is a dashed arch with a candle and leads to the Organigram.
+- **Job card:** risk ring left (green below 35%, amber below 60%, red above), name, the facts as small-caps pairs, the button right; the left edge takes the ring's colour.
+- **Map labels:** kilos a month in cream with a dark outline at the middle of a supply line.
