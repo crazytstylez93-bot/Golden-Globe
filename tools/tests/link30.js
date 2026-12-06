@@ -23,7 +23,7 @@ await go("ops","Street","Street Lines");ok("Street flow shows the crew",/Tony Ru
 ok("Map crews layer has it",await p.evaluate(()=>items28().some(x=>x.lay==="crew")));
 ok("Goals: crews ladder moves",await p.evaluate(()=>GOAL27.filter(g=>g.cat==="crews").some(g=>gVal27(g)>0)));
 // 3. the open page follows the days by itself
-await go("ops","Street","Street Lines");const d0=await p.evaluate(()=>{$("#modal").classList.remove("on");if(document.activeElement)document.activeElement.blur();G.playing=1;return AR30.d;});await p.evaluate(()=>{for(let i=0;i<2;i++){G.t+=1;dayTick(Math.floor(G.t));}AR30.t=0;renderTop();G.playing=0;});
+await go("ops","Street","Street Lines");const d0=await p.evaluate(()=>{$("#modal").classList.remove("on");if(document.activeElement)document.activeElement.blur();G.playing=1;return AR30.d;});await p.evaluate(()=>{for(let i=0;i<2;i++){G.t+=1;dayTick(Math.floor(G.t));}AR30.t=0;renderTop();if(document.querySelector("#modal.on")){document.querySelector("#modal").classList.remove("on");AR30.t=0;renderTop();}G.playing=0;});
 ok("Open page redrew on a new day",await p.evaluate(d0=>AR30.d!==d0,d0));
 // 4. month end: top bar brackets, top earners, monthly goals
 await p.evaluate(()=>{G.playing=0;const c=G.sc24.crews[0];if(c)c.earnM=5000;let k=0;while(dateOf(Math.floor(G.t)+1).d!==1&&k++<40){G.t+=1;dayTick(Math.floor(G.t));}G.t+=1;dayTick(Math.floor(G.t));renderTop();$('#modal').classList.remove('on');});

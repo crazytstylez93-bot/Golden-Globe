@@ -22021,6 +22021,346 @@ let SYN58=0;document.addEventListener("click",e=>{if(e.target&&e.target.closest&
 {const _rpn58=renderPanel;renderPanel=function(){const was=G&&G.ui?G.ui.dp47:null;const r=_rpn58.apply(this,arguments);try{if(was===0&&G.ui.dp47===1&&Date.now()-SYN58<600){G.ui.dp47=0;fold47();}}catch(e){}return r;};}
 
 
+
+</script>
+<script>
+/* ===== v59a: Open Projects — the Projects tab moves to Operations › Estate › Open Projects (Session 23) =====
+   No map: the open places grouped Continent › State › City (folds, at most 20 cards a city), small banner cards,
+   a moving sheen on huge and mega projects. No growth locks: a city's projects are known the day it opens.
+   The golden rule: every slot is a chain — when a project opens (Operating), the next one in that slot is proposed.
+   Templates (lore, names, special sites) make the chain feel like a real city. Numbers marked [PROPOSED] in V59A. */
+const V59A={max:20,fee:.02,sheen:["huge","mega"],siteY:.5,siteP:.12,chance:[40,.6],sweet:[[.1,15],[.25,30],[.5,45]],keep:18}; // [PROPOSED]
+
+/* ---------- places: hub cities opened by a talk join too ---------- */
+{const _p0=prjPlaces0;prjPlaces0=function(){const L=_p0.apply(this,arguments);try{HUBS.filter(h=>h.city!=="Los Angeles"&&!stateOpen(h.state)&&hubOpen23(h.city)&&!L.some(x=>x.key==="c:"+h.city)).forEach(h=>L.push({key:"c:"+h.city,n:h.city,kind:"city",w:3,pop:4,t:["commercial","urban-mid"].concat(PORT_CITIES.includes(h.city)?["port","coast"]:[]).concat(["airport"]),slots:5,stand:"c:"+h.city,state:h.state}));}catch(e){}return L;};}
+prjPlaces=function(){const key=Object.keys(G.states||{}).join()+"|"+Object.entries(G.cont||{}).filter(([c,x])=>x.open).map(x=>x[0]).join()+"|"+Object.keys(G.hub23||{}).join();if(PLC.v&&PLC.k===key)return PLC.v;PLC={k:key,v:prjPlaces0()};return PLC.v;};
+
+/* ---------- templates: lore per group, name patterns, special sites ---------- */
+const LORE59A={
+home:[["THE FIRST KEYS","The first families get their keys before the paint is dry, and {org} hands them over in person."],["THE RENT BOOK","Half the rent is paid in cash at a window on the ground floor; nobody counts it twice."],["THE CORNER STORE","A corner store goes in on the ground floor, and whoever runs it hears everything."],["THE OLD TENANTS","The old tenants were promised a flat in the new block; keeping that promise buys a street's loyalty."],["THE WAITING LIST","Four hundred names are on the waiting list, and every one of them knows who decides the order."],["THE BLESSING","The parish priest blesses the foundation stone, and the photograph runs in the Sunday paper."],["THE LAUNDRY ROOM","Every building gets a coin laundry in the basement; coins are the hardest money to trace."],["THE VIEW","The top floors look out over {place}; the people who rent them are people worth knowing."],["THE ZONING VOTE","The council voted five to four; one of the five owed the family a favour, and paid it."],["THE GARDEN COURT","A courtyard with lemon trees and benches, where the old men play cards in the evening."],["THE CARETAKER","Each block has a caretaker with a key to every door, chosen by the people behind the project."],["THE OPEN HOUSE","On opening day the whole street is invited for food and music; nobody forgets a free meal."]],
+trade:[["THE CASH TILL","Every till takes cash and every receipt is a story; the books balance because they are told to."],["THE ANCHOR TENANT","A big-name store signs first, and the smaller shops queue for the space beside it."],["THE STALL FEES","Each stall pays a fee every morning, in cash, to a man with a ledger and a smile."],["THE LOADING DOCK","Trucks unload at the back at all hours; nobody checks what comes off them."],["THE FOOD COURT","Twenty kitchens under one roof, and every one of them pays for the right to be there."],["THE GRAND OPENING","A ribbon, a brass band and the mayor's handshake on the front page."],["THE BANKERS' LUNCH","The deal was closed over a long lunch; three bankers left as friends of the family."],["THE FOOTFALL","Forty thousand people walk through each week; money moves faster where the crowd is."],["THE PARKING LOT","The lot is cash-only after six, and the night attendant answers to the right people."],["THE TENANT LIST","The list of tenants was written in a back room long before it was printed."],["THE SECOND SET","A second set of books stays in a safe upstairs; the first set is for the taxman."],["THE SALES","Twice a year the sales bring crowds from three counties, and every till runs hot."]],
+store:[["THE NIGHT GATE","The gate opens at night for trucks with the right paperwork, and the paperwork is ours."],["THE BLIND CORNER","One row of units has no camera; the plans call it a fire lane."],["THE BONDED HALL","Goods in the bonded hall wait for customs, and customs waits for a phone call."],["THE FORKLIFT MEN","The forklift crews are union men; the union remembers who paid the strike fund."],["THE MANIFEST","Every manifest is typed twice; only one copy goes to the inspectors."],["THE COLD ROOMS","The cold rooms keep a log every hour, and some rooms are never opened for inspection."],["THE ACCESS CARDS","Twenty-four-hour access on a card nobody registers; the clerk is paid not to ask."],["THE YARD DOGS","Dogs patrol the fence at night, and their handler takes orders from one man only."],["THE SCALE HOUSE","Every truck is weighed on the way in and out; the scale reads what it is told."],["THE RAIL SPUR","A rail spur runs to the back door, and night freight keeps no timetable."],["THE EMPTY UNIT","One unit has been rented for ten years, and nobody has ever seen it opened."],["THE TRUCK STOP","The diner by the gate feeds the drivers, and the drivers carry messages as well as freight."]],
+life:[["THE NAME ON THE WALL","A bronze plaque by the door carries the names of the people who paid; the family's name comes first."],["THE CHILDREN'S DAY","On opening day the children of the street get the first look, with ice cream and a band."],["THE MOTHERS' COMMITTEE","A committee of mothers chose the colours and the name; they will defend it like their own."],["THE PARISH LIST","The priest reads out the donors on Sunday, and the whole parish nods along."],["THE FREE DAY","Once a month the doors open free for anyone, and the queue goes round the block."],["THE COACHES","The coaches on the fields were corner boys once; now they answer to the people who hired them."],["THE QUIET DONOR","One donor gave twice as much and asked for nothing, which is how favours begin."],["THE NEWSPAPER","The local paper ran the story on page one; the editor's son got a summer job."],["THE OLD GROUND","The site was a vacant lot full of needles; now the grandmothers walk their dogs there."],["THE FEAST DAY","The saint's procession ends here every year, with music and fireworks."],["THE NIGHT CLASSES","Night classes teach English and bookkeeping; some of the bookkeepers end up working for us."],["THE FIRST STONE","{org} laid the first stone with a silver trowel, and the council clapped."]],
+fun:[["THE BACK ROOM","Behind the bar a door leads to a room with no windows, where the real deals are made."],["THE OPENING NIGHT","Opening night is black tie; the guest list is a who's who of {place}."],["THE HOUSE BAND","The house band plays every night, and the bandleader knows whose table gets the best song."],["THE BOX OFFICE","The box office takes cash until midnight; tickets sold and tickets printed rarely match."],["THE FILM STAR","A film star cut the ribbon, and the photographs sold the first season in a week."],["THE PRIVATE BOX","One private box is never sold; it is kept for friends of the house."],["THE CHEF","The chef came from Naples with three suitcases and one recipe that made the name."],["THE LATE LICENCE","The late licence came through in a week, when others wait a year."],["THE STAGE DOOR","Every star leaves by the stage door, and a car is always waiting there."],["THE COAT CHECK","The coat check keeps a book of who came with whom, and the book is worth more than the tips."],["THE QUEUE","On weekends the queue reaches the corner; the doormen choose who goes in."],["THE ROOFTOP","The rooftop bar looks out over {place}; in summer the councilmen drink there for free."]],
+power:[["THE THIRTY-YEAR CONTRACT","The contract runs thirty years and pays every month, whoever sits in city hall."],["THE PUBLIC MONEY","Half the money comes from the public purse, and the public purse has friends."],["THE CONTROL ROOM","The control room never sleeps; the men on the night shift were hired by us."],["THE SPEECH","The governor's office sent a speechwriter for the opening; the speech thanked the family twice."],["THE TENDER","Three firms bid; two withdrew after a quiet word, and the third won."],["THE INSPECTORS","The inspectors sign off every stage on time, because their pensions depend on it."],["THE SUBSTATION","A substation feeds four districts; whoever holds the switch holds the city's attention."],["THE ENGINEER","The chief engineer studied on a scholarship the family paid for thirty years ago."],["THE OVERRUN","The budget will run over, as budgets do, and the overrun goes to the right contractors."],["THE SURVEY","The land survey moved the boundary forty feet; the farmer was paid for the trouble."],["THE COMMISSION","A state commission approved it in one session, a record nobody can explain."],["THE MAP","The new roads are already drawn on the planners' maps, with our lots beside every exit."]]};
+const ADJ59A=["Golden","Crescent","Sunset","Cypress","Mission","Iron Gate","Olive Grove","Harbor Light","Royal","Union","Pacific","Laurel","Lantern","Stonebridge","Riverside","Old Mill","Cathedral","Vineyard","Palisade","Magnolia"];
+const SAINT59A=["St. Anthony","St. Rita","St. Joseph","Santa Lucia","St. Michael","Our Lady","San Gennaro","St. Francis"];
+const SITE59A=["THE OLD RAIL YARD","A FORMER CANNERY","A BURNED-OUT CINEMA LOT","AN OLD MISSION GARDEN","THE SHUTTERED BREWERY","A DRAINED RESERVOIR","THE OLD STOCKYARDS","A CLOSED STEEL MILL","THE FORMER NAVAL DEPOT","AN EMPTY RACETRACK"];
+function dress59a(p,P){if(p.lore)return p;const s=p.id+"|v59a",K=PKBY[p.kind],pn=(P&&P.n||p.pn).split(/[ ,(]/)[0];
+	const L=LORE59A[p.g]||LORE59A.home,lo=L[ph12(s+"|lo")%L.length];p.lore=[lo[0],lo[1].replace(/\{org\}/g,p.org.n).replace(/\{place\}/g,p.pn).replace(/\{name\}/g,p.name)];
+	const noun=pk12(K.nouns,p.id+"|no");
+	if(/\|n\d/.test(p.id)){const pat=ph12(s+"|nm")%(p.g==="life"?7:6),street=P&&P.dist?pick(rng(p.id+"|st"),STREETS[P.dist]||STREETS._).replace(/ (Ave|Blvd|St|Way|Dr|Rd)\.?$/,""):pn;
+		p.name=[p.name,pn+" "+noun,"The "+noun+" at "+street,"New "+pn+" "+noun,pk12(ADJ59A,s+"|ad")+" "+noun,pk12(LAST,s+"|sn")+" "+noun,pk12(SAINT59A,s+"|sa")+" "+noun][pat];}
+	const t=(P&&P.t)||[],nd=K.need;let site=null;
+	if(nd==="coast"&&(t.includes("coast")||t.includes("port")))site="ON THE WATER AT "+p.pn.toUpperCase();
+	else if(nd==="air"&&t.includes("airport"))site="BESIDE THE AIRPORT FENCE · "+p.pn.toUpperCase();
+	else if(nd==="rural")site="ON OPEN LAND OUTSIDE "+p.pn.toUpperCase();
+	else if(fr12(s+"|si")<V59A.siteP)site=pk12(SITE59A,s+"|sx")+" · "+p.pn.toUpperCase();
+	if(site&&/\|n\d/.test(p.id)){p.y=Math.round((p.y+V59A.siteY)*10)/10;}
+	p.site=site;return p;}
+
+/* ---------- the chain: one project per slot, the next is proposed when the last one opens ---------- */
+const CH59A={};
+function gen59a(P,i,k,prev){let p=prjGen(P,i,"n"+k);if(prev&&p.kind===prev.kind){const q=prjGen(P,i,"n"+k+"b");if(q.kind!==prev.kind)p=q;}
+	p.born=prev?prev.born+prev.D:-Math.round(fr12(P.key+"|"+i+"|c59a")*p.D*.85*10)/10;p.ch=k;return dress59a(p,P);}
+function chain59a(P,i,mo){const k=P.key+"|"+i;let c=CH59A[k];if(!c||c.w!==P.w)c=CH59A[k]={w:P.w,L:[]};const L=c.L;
+	if(!L.length)L.push(gen59a(P,i,0,null));
+	while(L.length<600&&L[L.length-1].born+L[L.length-1].D<=mo){const q=L[L.length-1];L.push(gen59a(P,i,L.length,q));}
+	return L;}
+prjOf=function(P){const mo=PMON(),out=[];
+	for(let i=0;i<P.slots;i++){const L=chain59a(P,i,mo);let n=L.length;while(n>1&&L[n-1].born>mo)n--;out.push(L[n-1]);
+		const pv=L[n-2];if(pv&&(mo<pv.born+pv.D+V59A.keep||prjMine(pv.id).length))out.push(pv);
+		for(let j=n-3;j>=0;j--)if(prjMine(L[j].id).length)out.push(L[j]);}
+	(G.proj.rewards||[]).filter(r=>r.place===P.key).forEach(r=>{const p=prjGen(P,9,0,r);if(prjPhase(p,mo)>=0)out.push(dress59a(p,P));});
+	return out;};
+/* no growth locks any more: only a Legal reputation below −30 shuts the door */
+prjLock=function(p){const w=[];if(repLegal().total<-30)w.push("nobody legitimate takes your money while your Legal reputation is below −30");return w;};
+/* shares your contacts took are off the market */
+{const _fr=prjFree;prjFree=function(p,ph){const f=_fr.apply(this,arguments);return Math.max(0,f-ask59aQ(p.id));};}
+function ask59aQ(id){return ((G.proj.ask59a||{})[id]||[]).reduce((s,x)=>s+x.q,0);}
+prjWindow=stack32(prjWindow,id=>"pj:"+id);
+
+/* ---------- grouping: continent › state › city ---------- */
+function where59a(P){const CN=Object.fromEntries(CONTS29);
+	if(P.kind==="district")return ["na",CN.na,"California","Los Angeles"];
+	if(P.kind==="city")return ["na",CN.na,P.state,P.n];
+	return [P.cont,CN[P.cont]||P.cont,P.country||"—",P.n];}
+function ui59a(){const u=G.ui.pj59a=G.ui.pj59a||{show:"all",g:"all",z:"all",d:"",fo:{"na":1,"na|California":1,"na|California|Los Angeles":1},hide:{}};u.fo=u.fo||{};u.hide=u.hide||{};return u;}
+function pass59a(x,u){const p=x.p,ph=prjPhase(p,PMON()),mine=prjMine(p.id).length;
+	if(u.hide[p.id]&&u.show!=="hidden")return false;if(u.show==="hidden")return !!u.hide[p.id];
+	if(u.g!=="all"&&p.g!==u.g)return false;if(u.z!=="all"&&p.size!==u.z)return false;
+	if(u.show==="open")return ph<4&&prjFree(p,ph)>0&&!prjLock(p).length;if(u.show==="mine")return mine>0;if(u.show==="site")return !!p.site;if(u.show==="big")return V59A.sheen.includes(p.size);
+	if(u.show==="all")return ph<4||mine>0;return true;}
+function rank59a(x){const p=x.p,ph=prjPhase(p,PMON());return (prjMine(p.id).length?0:1e6)+(p.rw?0:1e5)+(ph<4?ph*1e4:9e4)-Math.min(9999,p.cap/1e6);}
+function tree59a(list){const T={};list.forEach(x=>{const [ck,cn,st,city]=where59a(x.P);const C=T[ck]=T[ck]||{n:cn,s:{}};const S=C.s[st]=C.s[st]||{};(S[city]=S[city]||[]).push(x);});return T;}
+
+/* ---------- the card (picture 2, our colours) ---------- */
+const GC59A={home:"#7a2a30",trade:"#8a6a2a",store:"#5a6234",life:"#3f6a46",fun:"#5f3460",power:"#3d4a5c"};
+function yrs59a(m){const y=Math.floor(m/12),r=m%12;return (y?y+(y>1?" YEARS":" YEAR"):"")+(y&&r?" ":"")+(r?r+(r>1?" MONTHS":" MONTH"):"");}
+function card59a(p,P){dress59a(p,P);const K=PKBY[p.kind],GR=PGRP[p.g],Z=PSIZE[p.size],mo=PMON(),ph=prjPhase(p,mo),lk=prjLock(p),mine=prjMine(p.id),myQ=mine.reduce((s,x)=>s+x.qty,0),
+		free=ph<4?prjFree(p,ph):0,ask=ask59aQ(p.id),pr=ph<4?prjPrice(p,ph,1).unit:Math.round(p.cap/p.N),big=V59A.sheen.includes(p.size),
+		nxt=ph<4?p.born+p.D*PPH[ph].end:0,mN=Math.max(1,Math.ceil(nxt-mo)),open=p.born+p.D,mO=Math.max(0,Math.ceil(open-mo)),others=Math.max(0,p.N-free-myQ-ask),u=ui59a();
+	const seg=(n,c,t)=>n>0?`<i class="${c}" style="width:${(n/p.N*100).toFixed(1)}%" title="${t}: ${n}"></i>`:"";
+	const rise=ph<3?`⏳ Next phase in <b>${mN} month${mN>1?"s":""}</b>: ${bigMoney(pr)} → ${bigMoney(Math.round(pr*PPH[ph+1].mult/PPH[ph].mult))} (+${Math.round((PPH[ph+1].mult/PPH[ph].mult-1)*100)}%)`
+		:ph===3?`⏳ Last stage: the shares close when it opens in <b>${mO} month${mO===1?"":"s"}</b>`:`🏙️ Operating since ${fmtDate(Math.round(open*30.44),1)} · the next project in this slot is on offer`;
+	const perks=[`<span class="ck59a">${PERK[K.perk][0]} ${esc(PERK[K.perk][1].split(/[;(]/)[0])}</span>`,`<span class="ck59a">⭐ Standing +${2*Z.w}</span>`,p.rw?`<span class="ck59a rw">★ founders −15%</span>`:"",p.site?`<span class="ck59a">✦ +${V59A.siteY}%/yr site</span>`:""].join("");
+	return `<div class="pc59a g-${p.g}${big?" sheen":""}${myQ?" mine":""}${lk.length?" lk":""}" data-pc59a="${esc(p.id)}">
+	<div class="bn59a" style="--gc:${GC59A[p.g]}"><span>${GR[0]} ${esc(GR[1].toUpperCase())} · ${esc(K.lab.split(" (")[0])}</span><em>${K.ic}</em></div>
+	<div class="tt59a"><b data-pj59a="${esc(p.id)}">${esc(p.name)}</b><span class="sz59a" style="--zc:${Z.col}">${Z.lab}</span>${ii(K.what)}</div>
+	<div class="pl59a">📍 ${esc(p.pn)}${P&&P.kind==="district"?", Los Angeles":P&&P.state?", "+esc(P.state):P&&P.country?", "+esc(P.country):""}</div>
+	${p.site?`<div class="st59a">✦ SPECIAL SITE · ${esc(p.site)}</div>`:""}
+	<div class="lo59a"><h6>${esc(p.lore[0])}</h6><i>${esc(p.lore[1])}</i></div>
+	<div class="or59a">👤 <b>${esc(p.org.n)}</b> · ${esc(p.org.title)}</div>
+	<div class="ph59a">${PPH.map((x,i)=>`<span class="${i<ph?"d":i===ph?"n":""}" title="${esc(x.n)}"><i>${x.ic}</i><u>${i<4?Math.round(p.N*x.took):p.N}</u></span>`).join("")}</div>
+	<div class="pn59a"><b>PHASE ${Math.min(5,ph+1)} / 5 · ${esc(PPH[Math.max(0,ph)].n.toUpperCase())}</b><span>${ph<4?mN+" month"+(mN>1?"s":"")+" to the next phase":"open"}</span></div>
+	<div class="bt59a"><div><b>⏱ BUILD TIME</b> ${yrs59a(p.D)}<span>${ph<4?mO+" months to go · opens "+fmtDate(Math.round(open*30.44),1):"finished"}</span></div><div class="br59a"><i style="width:${Math.round(prjProgress(p,mo)*100)}%"></i></div></div>
+	<div class="sx59a"><div><span>JOIN FOR</span><b>${ph<4?bigMoney(pr):"—"}</b></div><div><span>INCOME / MONTH</span><b>${money(Math.round(pr*p.y/1200))}</b></div><div><span>PAYS BACK</span><b>${(100/p.y).toFixed(1).replace(".0","")} years</b></div></div>
+	<div class="rs59a">${rise}</div>
+	<div class="sh59a"><div class="sb59a">${seg(others,"o","Bought by others")}${seg(ask,"c","Your contacts")}${seg(myQ,"y","Yours")}${seg(free,"f","Free")}</div><span>${p.N} shares · ${others} others · ${ask?ask+" your contacts · ":""}${myQ?"<b>"+myQ+" yours</b> · ":""}${free} free</span></div>
+	<div class="pk59a">${perks}</div>
+	${lk.length?`<div class="lk59a">🔒 ${esc(lk[0])}</div>`:""}
+	<div class="bx59a">${ph<4&&free>0&&!lk.length?`<button class="btn ghost" data-ask59a="${esc(p.id)}">🤝 ASK A CONTACT TO BUY IN</button><button class="buy ${clean()+G.dirty>=pr*.25?"g":"r"}" data-pj59a="${esc(p.id)}">BUY IN · from ${bigMoney(pr)}</button>`:`<button class="btn ghost" data-pj59a="${esc(p.id)}">📜 OPEN THE FILE</button>`}${myQ?"":`<button class="btn ghost dz59a" data-dis59a="${esc(p.id)}">${u.hide[p.id]?"↩ BRING BACK":"✕ DISMISS"}</button>`}</div></div>`;}
+
+/* ---------- the page ---------- */
+function page59a(){const u=ui59a(),all=prjAll(),list=all.filter(x=>pass59a(x,u)),st=(G.proj.stakes||[]).filter(s=>s.st!=="sold"),op=st.filter(s=>prjPhase(s.p,PMON())===4),mo=PMON();
+	const openN=all.filter(x=>prjPhase(x.p,mo)<4).length,hid=Object.keys(u.hide).length,nC=Object.keys(G.proj.contacts||{}).length;
+	let h=head10("ops","Operations","Open projects in every city you have opened.");
+	h+=`<div class="v9sum">${[["🏗️","Open projects",openN,"Projects in their first four phases in every place you have opened. Click a city to see its cards.","",""],
+		["📒","Your stakes",st.length,"Your stakes, paid and still to pay. Click for the list.","stk",st.length?"":"empty"],
+		["💼","Committed",bigMoney(st.reduce((s,x)=>s+x.price,0)),"Everything your stakes cost in all.","stk",""],
+		["💵","Still to pay",bigMoney(st.reduce((s,x)=>s+Math.max(0,x.price-x.paid),0)),"The monthly calls still to come.","stk",st.length?"bad":""],
+		["📈","Income a month",money(op.reduce((s,x)=>s+x.paid*x.p.y/1200,0)),"Clean income from the projects that are open.","stk",op.length?"ok":""],
+		["📇","Project contacts",nC,"Organisers and co-investors you met. They can buy in beside you. Click for the list.","con",""]].map(([i,t,v,tip,k,c])=>`<div class="card${k?" ck":""}" ${k?`data-pop59a="${k}"`:""} data-tip="${esc(tip)}"><span class="muted small">${i} ${t}</span><b class="${c}">${v}</b></div>`).join("")}</div>`;
+	const sel=(k,opts)=>`<select data-f59a="${k}">${opts.map(([v,l])=>`<option value="${v}" ${u[k]===v?"selected":""}>${l}</option>`).join("")}</select>`;
+	h+=`<div class="fb59a"><span>SHOW</span>${sel("show",[["all","☰ Every running project"],["open","🟢 Open to join"],["mine","📒 Mine"],["site","✦ Special sites"],["big","🌟 Huge & mega"],["hidden","✕ Dismissed ("+hid+")"]])}<span>GROUP</span>${sel("g",[["all","All groups"]].concat(Object.entries(PGRP).map(([k,v])=>[k,v[0]+" "+v[1]])))}<span>SIZE</span>${sel("z",[["all","All sizes"]].concat(PSZ.map(z=>[z,PSIZE[z].lab])))}
+		<button class="btn ghost" data-fo59a="all">▾ Open all</button><button class="btn ghost" data-fo59a="none">▸ Close all</button><span class="sp59a"></span><button class="btn ghost" data-pop59a="stk">📒 My stakes</button><button class="btn ghost" data-pop59a="con">📇 Contacts</button><button class="btn ghost" data-pop59a="log">📜 Log</button></div>`;
+	const T=tree59a(list),CO=CONTS29.map(c=>c[0]).filter(c=>T[c]);
+	if(!CO.length)h+=`<div class="em59a">＋ <b>No project matches.</b> ${u.show==="mine"?"Join one with BUY IN: your stakes show here.":"Change the filters, or open a new state on the US map or a continent: its cities' projects are known the day they open."}</div>`;
+	h+=CO.map(ck=>{const C=T[ck],sts=Object.keys(C.s).sort((a,b)=>(b==="California")-(a==="California")||a.localeCompare(b)),cn=sts.reduce((s,k)=>s+Object.values(C.s[k]).reduce((a,l)=>a+l.length,0),0),cm=sts.reduce((s,k)=>s+Object.values(C.s[k]).flat().filter(x=>prjMine(x.p.id).length).length,0),oc=!!u.fo[ck];
+		return `<div class="f59a c"><div class="fh59a" data-fold59a="${esc(ck)}"><i>${oc?"▾":"▸"}</i><b>🌎 ${esc(C.n)}</b><span>${sts.length} ${ck==="na"?"state":"countr"}${ck==="na"?(sts.length>1?"s":""):(sts.length>1?"ies":"y")} · ${cn} project${cn>1?"s":""}${cm?` · <b class="ok">${cm} yours</b>`:""}</span></div>${oc?`<div class="fbd59a">${sts.map(sk=>{const S=C.s[sk],cities=Object.keys(S).sort((a,b)=>(b==="Los Angeles")-(a==="Los Angeles")||a.localeCompare(b)),k2=ck+"|"+sk,o2=!!u.fo[k2],n2=cities.reduce((s,c)=>s+S[c].length,0);
+			return `<div class="f59a s"><div class="fh59a" data-fold59a="${esc(k2)}"><i>${o2?"▾":"▸"}</i><b>${ck==="na"?"🏛️":"🚩"} ${esc(sk)}</b><span>${cities.length} ${ck==="na"?"cit":"region"}${ck==="na"?(cities.length>1?"ies":"y"):(cities.length>1?"s":"")} · ${n2} project${n2>1?"s":""}</span></div>${o2?cities.map(cy=>{let L=S[cy].slice().sort((a,b)=>rank59a(a)-rank59a(b));const k3=k2+"|"+cy,o3=!!u.fo[k3],tot=L.length,la=cy==="Los Angeles"&&ck==="na";
+				let dsel="";if(la){const ds=Array.from(new Set(L.map(x=>x.P.dist))).map(d=>DISTRICTS.find(z=>z.id===d)).filter(Boolean).sort((a,b)=>a.n.localeCompare(b.n));dsel=`<select data-d59a="1" title="District">${[["","All districts"]].concat(ds.map(d=>[d.id,d.n])).map(([v,l])=>`<option value="${v}" ${u.d===v?"selected":""}>${esc(l)}</option>`).join("")}</select>`;if(u.d)L=L.filter(x=>x.P.dist===u.d);}
+				const shown=L.slice(0,V59A.max),op3=L.filter(x=>prjPhase(x.p,mo)<4&&prjFree(x.p,prjPhase(x.p,mo))>0).length;
+				return `<div class="f59a y"><div class="fh59a" data-fold59a="${esc(k3)}"><i>${o3?"▾":"▸"}</i><b>🏙️ ${esc(cy)}</b><span>${tot} project${tot>1?"s":""} · ${op3} open to join${L.some(x=>prjMine(x.p.id).length)?` · <b class="ok">yours here</b>`:""}${L.length>V59A.max?` · showing the best ${V59A.max}`:""}</span>${o3?dsel:""}</div>${o3?`<div class="gr59a">${shown.map(x=>card59a(x.p,x.P)).join("")}</div>`:""}</div>`;}).join(""):""}</div>`;}).join("")}</div>`:""}</div>`;}).join("");
+	return h;}
+function bind59a(){const v=$("#v-ops");if(!v)return;const u=ui59a();
+	v.querySelectorAll("[data-f59a]").forEach(s=>s.onchange=()=>{u[s.dataset.f59a]=s.value;renderPage("ops");});
+	v.querySelectorAll("[data-d59a]").forEach(s=>{s.onclick=e=>e.stopPropagation();s.onchange=()=>{u.d=s.value;renderPage("ops");};});
+	v.querySelectorAll("[data-fold59a]").forEach(e=>e.onclick=()=>{const k=e.dataset.fold59a;if(u.fo[k])delete u.fo[k];else u.fo[k]=1;renderPage("ops");});
+	v.querySelectorAll("[data-fo59a]").forEach(b=>b.onclick=()=>{if(b.dataset.fo59a==="none")u.fo={};else{tree59aKeys().forEach(k=>u.fo[k]=1);}renderPage("ops");});
+	v.querySelectorAll("[data-pj59a]").forEach(e=>e.onclick=ev=>{ev.stopPropagation();prjWindow(e.dataset.pj59a);});
+	v.querySelectorAll("[data-ask59a]").forEach(e=>e.onclick=ev=>{ev.stopPropagation();askPop59a(e.dataset.ask59a);});
+	v.querySelectorAll("[data-dis59a]").forEach(e=>e.onclick=ev=>{ev.stopPropagation();const id=e.dataset.dis59a;if(u.hide[id])delete u.hide[id];else u.hide[id]=1;renderPage("ops");});
+	v.querySelectorAll("[data-pop59a]").forEach(e=>e.onclick=()=>listPop59a(e.dataset.pop59a));}
+function tree59aKeys(){const out=[];prjPlaces().forEach(P=>{const [ck,,st,cy]=where59a(P);out.push(ck,ck+"|"+st,ck+"|"+st+"|"+cy);});return Array.from(new Set(out));}
+
+/* ---------- popups: my stakes, contacts, log (the old Projects pages) ---------- */
+function win59a(id,ic,title,sub,body,wide){const m=$("#modal");push32(id);m.innerHTML=`<div class="pop alpop w59a" style="width:min(${wide||1200}px,100%)"><div class="head"><span class="ic">${ic}</span><div><h3>${title}</h3>${sub?`<span class="small">${sub}</span>`:""}</div></div><div class="lines">${body}</div><div class="foot"><span></span><button class="btn" id="alClose">Close</button></div></div>`;m.classList.add("on");mark32(id);$("#alClose").onclick=()=>m.classList.remove("on");return m;}
+function listPop59a(k){const s={stk:"My stakes",con:"Contacts",log:"Log"}[k]||"My stakes";let body="";try{body=prjPage(s).replace(prjHead(),"");}catch(e){body="";}
+	body=body.replace(/Projects › Map shows what is on offer\./,"Operations › Estate › Open Projects shows what is on offer.");
+	const m=win59a("pj59a:"+k,{stk:"📒",con:"📇",log:"📜"}[k]||"📒",{stk:"My stakes",con:"Project contacts",log:"Projects log"}[k],k==="con"?"Organisers and co-investors. At relation 50 they do a favour every six months; any of them can buy in beside you (🤝 on a card).":"",body);
+	m.querySelectorAll("[data-pj]").forEach(e=>e.onclick=ev=>{ev.stopPropagation();prjWindow(e.dataset.pj);});
+	m.querySelectorAll("[data-pjsell]").forEach(b=>b.onclick=()=>{if(confirm("Sell this stake?")){prjSell(b.dataset.pjsell);listPop59a(k);}});
+	m.querySelectorAll("[data-pcf]").forEach(b=>b.onclick=()=>{G.ui.pcf=b.dataset.pcf;listPop59a(k);});
+	m.querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>{const [c,kk]=b.dataset.fav.split("|");prjFavour(c,kk);});
+	try{picFill(m);prof24Scan&&prof24Scan(m);}catch(e){}}
+
+/* ---------- ask a contact to buy in (picture 3, our colours) ---------- */
+function chance59a(c){return clamp(Math.round(V59A.chance[0]+c.rel*V59A.chance[1]),5,95);}
+function askPop59a(pid){const A=prjAll().find(x=>x.p.id===pid);if(!A)return;const p=A.p,ph=prjPhase(p,PMON()),free=prjFree(p,ph),unit=ph<4?prjPrice(p,ph,1).unit:0,no=G.proj.no59a||{},inP=new Set(((G.proj.ask59a||{})[pid]||[]).map(x=>x.c));
+	const C=Object.values(G.proj.contacts||{}).filter(c=>c.pid!==pid&&!inP.has(c.id)&&!no[c.id+"|"+pid]).map(c=>({c,q:clamp((c.rk||2)-PSZ.indexOf(p.size),0,3),ch:chance59a(c)})),can=C.filter(x=>x.q>0).sort((a,b)=>b.ch-a.ch||b.c.rk-a.c.rk);
+	const ready=can.filter(x=>x.ch>=50),pers=can.filter(x=>x.ch<50&&x.c.rel>=0),cold=can.filter(x=>x.c.rel<0),poor=C.length-can.length;
+	const row=(x,mode)=>{const mq=Math.min(x.q,free);return `<div class="ar59a"><div><b>${esc(x.c.n)}</b><span>${esc(x.c.title)} · met through ${esc(x.c.proj)}</span></div><div class="${x.c.rel>=50?"ok":x.c.rel<0?"bad":""}"><b>${x.c.rel>=50?"FRIENDLY":x.c.rel>=10?"WARM":x.c.rel>=0?"NEUTRAL":"COLD"}</b><span>${x.c.rel>0?"+":""}${x.c.rel}</span></div><div><b>${"★".repeat(x.c.rk||1)}</b><span>up to ${x.q} share${x.q>1?"s":""}</span></div>
+		<div><select data-aq59a="${esc(x.c.id)}">${Array.from({length:Math.max(1,mq)},(_,i)=>`<option value="${i+1}">${i+1} share${i?"s":""} · ${bigMoney(unit*(i+1))}</option>`).join("")}</select></div>
+		<div>${mode==="ready"?`<span class="small ok">WILL JOIN · ${x.ch}%</span><button class="buy g" data-ago59a="${esc(x.c.id)}|0">ADD TO THE PROJECT</button>`:mode==="pers"?`<span class="small">NEEDS A SWEETENER · ${x.ch}%</span><select data-asw59a="${esc(x.c.id)}">${V59A.sweet.map(([f,b])=>`<option value="${f}">pay ${Math.round(f*100)}% of their price → ${Math.min(95,x.ch+b)}%</option>`).join("")}</select><button class="btn gold" data-ago59a="${esc(x.c.id)}|s">PERSUADE</button>`:`<span class="small bad">WON'T LISTEN · relation below 0</span>`}</div></div>`;};
+	const sec=(t,s,L,mode)=>L.length?`<div class="as59a"><h5>${t}</h5><span class="small">${s}</span></div>${L.map(x=>row(x,mode)).join("")}`:"";
+	const body=`<p><b>${esc(p.name)}</b> · ${PPH[Math.max(0,ph)].n} — <b>${free}</b> share${free===1?"":"s"} free at <b>${bigMoney(unit)}</b> each. Only people you know who can afford a share are listed. A yes takes their shares off the market: the project fills faster, you earn a finder's fee of ${Math.round(V59A.fee*100)}% (clean) ${ii("[PROPOSED] The organiser thanks you with 2% of what your contact puts in. Standing in the place +1 a share; the contact's relation +4. A no: relation −3 and they will not be asked about this project again.")}, your standing here grows and they owe you a little more.</p>`+
+		(can.length?sec("READY TO JOIN",ready.length+" contact"+(ready.length===1?"":"s")+" who will say yes as asked",ready,"ready")+sec("CAN BE PERSUADED",pers.length+" who need a sweetener: you pay part of their price (10 / 25 / 50%) only if they say yes",pers,"pers")+sec("COLD",cold.length+" who will not listen now",cold,"cold")
+		:`<div class="em59a">＋ <b>No contact can buy in yet.</b> Every project you join brings its organiser and co-investors; the richer ones (more ★) can join the bigger projects.${poor?" "+poor+" contact"+(poor>1?"s":"")+" cannot afford a share of this size.":""}</div>`);
+	const m=win59a("ask59a:"+pid,"🤝","Ask a contact to buy in · "+esc(p.name),"",body,1150);
+	m.querySelectorAll("[data-ago59a]").forEach(b=>b.onclick=()=>{const [cid,mode]=b.dataset.ago59a.split("|"),q=+((m.querySelector(`[data-aq59a="${cid}"]`)||{}).value||1),f=mode==="s"?+((m.querySelector(`[data-asw59a="${cid}"]`)||{}).value||.1):0;ask59a(pid,cid,q,f);});
+	try{prof24Scan&&prof24Scan(m);}catch(e){}}
+function ask59a(pid,cid,q,f){const A=prjAll().find(x=>x.p.id===pid);if(!A)return;const p=A.p,c=(G.proj.contacts||{})[cid];if(!c)return;const ph=prjPhase(p,PMON()),free=prjFree(p,ph);if(ph>=4||!free){toast("No shares left.");return;}
+	q=Math.max(1,Math.min(q,free));const unit=prjPrice(p,ph,1).unit,cost=Math.round(unit*q*f),bonus=f?((V59A.sweet.find(x=>x[0]===f)||[0,0])[1]):0;
+	if(cost&&clean()<cost){toast("The sweetener is "+money(cost)+" in clean money.");return;}
+	const ch=Math.min(95,chance59a(c)+bonus),ok=rng(G.seed+"|ask59a|"+pid+"|"+cid+"|"+Math.floor(G.t))()*100<ch;G.proj.ask59a=G.proj.ask59a||{};G.proj.no59a=G.proj.no59a||{};let lines;
+	if(ok){if(cost)payClean(cost);(G.proj.ask59a[pid]=G.proj.ask59a[pid]||[]).push({c:cid,q,d:Math.floor(G.t),pay:cost});c.rel=clamp(c.rel+4,-100,100);const fee=Math.round(unit*q*V59A.fee);G.bank+=fee;
+		const P=prjPlace(p.place);G.stand=G.stand||{};if(P)G.stand[P.stand]=Math.min(100,standOf(P.stand)+q);
+		prjLog(`${c.n} bought ${q} share${q>1?"s":""} of ${p.name} on your word${cost?" (sweetener "+money(cost)+")":""}; finder's fee ${money(fee)}.`,fee-cost);
+		lines=[`<h3>✔ ${esc(c.n)} joined ${esc(p.name)}</h3>`,`<p>${q} share${q>1?"s":""} at ${bigMoney(unit)} each, off the market. ${esc(p.org.n)} thanks you with a finder's fee of <b>${money(fee)}</b> (clean).</p>`,cost?`<p>The sweetener cost ${money(cost)}.</p>`:"",`<p class="small">${esc(c.n)}: relation +4 · standing in ${esc(p.pn)} +${q}.</p>`];}
+	else{G.proj.no59a[cid+"|"+pid]=Math.floor(G.t);c.rel=clamp(c.rel-3,-100,100);prjLog(`${c.n} said no to ${p.name}.`);
+		lines=[`<h3>✘ ${esc(c.n)} said no</h3>`,`<p>"Not this one, not now." The chance was ${ch}%. No money changed hands.</p>`,`<p class="small">Relation −3; they will not be asked about ${esc(p.name)} again.</p>`];}
+	const m=$("#modal");m.innerHTML=`<div class="pop alpop w59a r59a" style="width:min(760px,100%)"><div class="head"><span class="ic">${ok?"🤝":"🚪"}</span><div><h3>${ok?"Shares bought":"No deal"}</h3></div></div><div class="lines">${lines.join("")}</div><div class="foot"><span></span><button class="btn" id="alClose">Close</button></div></div>`;m.classList.add("on");
+	$("#alClose").onclick=()=>{m.classList.remove("on");};try{prof24Scan&&prof24Scan(m);}catch(e){}
+	if(G.ui.tab==="ops")renderPage("ops");}
+/* the "shares bought" receipt after BUY IN (picture 2) */
+{const _j=prjJoin;prjJoin=function(id,qty){const n0=(G.proj.stakes||[]).length,r=_j.apply(this,arguments);try{const st=G.proj.stakes||[];if(st.length>n0&&!MAPWIN&&!QUIET13()){const s=st[st.length-1],p=s.p,m=$("#modal");
+	m.innerHTML=`<div class="pop alpop w59a r59a" style="width:min(760px,100%)"><div class="head"><span class="ic">📒</span><div><h3>Shares bought</h3></div></div><div class="lines"><h3>✔ You joined ${esc(p.name)}</h3><p>${s.qty} share${s.qty>1?"s":""} of ${p.N} (${(s.qty/p.N*100).toFixed(1)}%) · ${money(s.price)} in all. Down payment <b>${money(s.paid)}</b> today.</p><p><b>New contacts:</b> ${[p.org,...p.co].map(c=>`<b>${esc(c.n)}</b>`).join(", ")}.</p><p>The rest, ${money(Math.max(0,s.price-s.paid))}, is called in monthly until it opens in ${fmtDate(Math.round((p.born+p.D)*30.44),1)}; then it pays about <b>${money(Math.round(s.price*p.y/1200))}</b> a month, clean.</p></div><div class="foot"><span></span><button class="btn" id="alClose">Close</button></div></div>`;
+	m.classList.add("on");$("#alClose").onclick=()=>m.classList.remove("on");if(G.ui.tab==="ops")renderPage("ops");}}catch(e){}return r;};}
+function QUIET13(){try{return Q13>0;}catch(e){return false;}}
+
+/* ---------- the section: Operations › Estate › Open Projects (right of Estate Market); the Projects tab leaves the rail ---------- */
+addSec26("ops","Estate","Open Projects");
+extPage26("ops","Open Projects",page59a,bind59a);
+ICON26["Open Projects"]="🏗️";
+TILE26["ops|Open Projects"]=()=>{try{return [prjAll().filter(x=>prjPhase(x.p,PMON())<4).length+" open"];}catch(e){return [0];}};
+TUTOR["ops|Open Projects"]="Open projects: the building schemes of every city you have opened — Los Angeles from the start, more cities as you open states on the US map or talk your way into a hub, regions abroad when a continent opens. Nothing is locked by level: a city's projects are known the day it opens (only a Legal reputation below −30 shuts the door).\nThey are grouped Continent › State › City; click a line to open or close it (at most 20 cards a city — Los Angeles has a district menu).\nEach card: the banner (group · type), the size, the place, a line of lore, the organiser, the five phases with the shares that exist in each, the build time, what one share costs, earns and pays back, when the price rises, and who holds the shares. Huge and mega projects shine.\nBUY IN opens the project file (shares, dirty money share, down payment). 🤝 ASK A CONTACT brings people you met into the project: their shares leave the market, you earn a finder's fee [PROPOSED 2%]. ✕ DISMISS hides a card (Show ▾ Dismissed brings it back).\nThe golden rule: when a project opens, the next one in its slot is proposed at once, so every city always has work on offer.";
+{const _sh=showTab;showTab=function(id){if(id==="proj"){G.ui.sub.ops="Estate";G.ui.sec26=G.ui.sec26||{};G.ui.sec26["ops|Estate"]="Open Projects";id="ops";}return _sh.call(this,id);};}
+{const _mg=manage;manage=function(tab,sub){if(tab==="proj"&&!MAPWIN){const r=_mg.call(this,"ops","Open Projects");if(/stake/i.test(sub||""))listPop59a("stk");else if(/contact/i.test(sub||""))listPop59a("con");else if(/log/i.test(sub||""))listPop59a("log");return r;}return _mg.apply(this,arguments);};}
+{const _nsA=newState;newState=function(seed){const o=_nsA(seed);o.proj.ask59a={};o.proj.no59a={};return o;};const _upA=upgrade;upgrade=function(o){o=_upA(o);if(o.proj){o.proj.ask59a=o.proj.ask59a||{};o.proj.no59a=o.proj.no59a||{};}return o;};}
+
+/* ===== v59: 🎯 The Path — the spine of purpose and rewards (Session 23) =====
+   The fifteen chapters of the ladder (Bone 17 T1–T5, La Cattedrale T1–T5, Global T6–T15) become The Path:
+   every step pays (money, name, the old trait reward), every chapter ends with a seal, a front page and a bigger purse.
+   The current step is pinned on the main screen (#path59) with GO → the page or map where it is done.
+   Page: Missions › The Path. State G.v59 {paid, log, seq}; old saves count the steps already done as paid. */
+const V59={cash:[3000,6000,12000,25000,50000,80000,150000,250000,400000,600000,1e6,1.6e6,2.5e6,4e6,6e6],seal:3,sealU:15,arc:{b:"#7a2a30",c:"#9a7744",g:"#3d4a5c"}}; // [PROPOSED]
+function v59Fix(o){const v=o.v59=o.v59||{};if(v.paid==null)v.paid=o.lad||0;v.log=v.log||[];v.seq=v.seq||0;return o;}
+{const _ns=newState;newState=function(seed){const o=_ns(seed);o.v59={paid:0,log:[],seq:0};o.ui=o.ui||{};o.ui.sub=o.ui.sub||{};o.ui.sub.missions="The Path";return o;};const _up=upgrade;upgrade=function(o){const had=!!(o&&o.v59);o=v59Fix(_up(o));if(!had)o.v59.paid=o.lad||0;return o;};}
+function arc59(ti){return ti<5?"b":ti<10?"c":"g";}
+function rew59(S){const ti=S.ti,cash=V59.cash[Math.min(ti,V59.cash.length-1)]*(S.last?V59.seal:1),u=(ti<10?4+ti*2:6+ti)+(S.last?V59.sealU:0),l=ti>=10?6+ti:0;return {cash,u,l,tr:S.g[2]||{}};}
+function rewTxt59(R){return [money(R.cash),"Underworld +"+R.u,R.l?"Legal +"+R.l:"",...Object.entries(R.tr).map(([k,n])=>"+"+n+" "+k)].filter(Boolean).join(" · ");}
+function cur59(){const i=G.lad||0,S=LSTEPS[i];if(!S)return null;let v=0,n=1;try{[v,n]=S.g[1]();}catch(e){}const T=LADDER[S.ti],first=LSTEPS.findIndex(x=>x.ti===S.ti);return {i,S,T,v,n,p:clamp(v/Math.max(1,n),0,1),si:S.si,ns:T.steps.length,first};}
+/* where each step is done */
+function go59(t){t=String(t||"");const M=[[/Recruit/i,()=>manage("crew","Recruiting")],[/Scout|control|Hold 15%/i,()=>showTab("map")],[/safe house|safe,/i,()=>manage("ops","Safe Houses")],[/trap house/i,()=>manage("ops","Trap Houses")],[/front/i,()=>manage("ops","Catalogue")],
+	[/Raid/i,()=>manage("missions","Board")],[/street line/i,()=>manage("ops","The Flow")],[/payroll|cop|captain|judge|official|governor|Congress|general|federal|Minister|sheriff|FBI/i,()=>manage("fin","Bribes & Law")],
+	[/Launder/i,()=>manage("fin","Laundering")],[/continent|Connections/i,()=>manage("under","Connections")],[/plantation/i,()=>manage("ops","Farms")],[/lab/i,()=>manage("ops","Labs")],[/HQ|warehouse|cartel buildings|Buildings on/i,()=>manage("ops","Catalogue")],
+	[/Cartel power/i,()=>manage("under","Rankings")],[/kg home/i,()=>manage("logistics","Routes")],[/state/i,()=>{G.ui.level="usa";showTab("map");try{setLevel("usa");}catch(e){}}]];
+	const f=M.find(x=>x[0].test(t));try{(f?f[1]:()=>manage("missions","The Path"))();}catch(e){manage("missions","The Path");}}
+/* pay a finished step */
+function pay59(S,quiet){const R=rew59(S),T=LADDER[S.ti];G.dirty+=R.cash;if(G.rep23){G.rep23.U=clamp((G.rep23.U||0)+R.u,-1000,1000);if(R.l)G.rep23.L=clamp((G.rep23.L||0)+R.l,-1000,1000);}
+	G.v59.log.unshift({d:Math.floor(G.t),t:S.g[0],ch:T.n,cash:R.cash,u:R.u,l:R.l,seal:S.last?1:0});if(G.v59.log.length>80)G.v59.log.length=80;
+	if(S.last){try{paper(`${T.n.toUpperCase()}: THE FAMILY MOVES UP`,`${T.arc} is sealed. Word on the street is that the Virelli name now means ${T.n.toLowerCase()}.`);}catch(e){}}
+	if(quiet||MAPWIN||Q13>0)return;
+	const nx=cur59(),m=$("#modal");push32("p59:"+S.ti+":"+S.si);
+	m.innerHTML=`<div class="pop alpop w59 ${S.last?"seal":""}"><div class="head"><span class="ic">${S.last?"🔴":"🎯"}</span><div><h3>${S.last?"Chapter sealed · "+esc(T.n):"Step done · "+esc(T.n)}</h3><span class="small">${esc(T.arc)}</span></div></div><div class="lines">
+		<div class="stp59"><span class="stamp59">${S.last?"SEALED":"DONE"}</span><b>✔ ${esc(S.g[0])}</b></div>
+		<div class="rw59"><h5>REWARD</h5><div>${[["💵",money(R.cash),"dirty cash from the Council"],["🗡️","+"+R.u,"Underworld name"],R.l?["⚖️","+"+R.l,"Legal name"]:null,...Object.entries(R.tr).map(([k,n])=>["⭐","+"+n,k])].filter(Boolean).map(x=>`<span><i>${x[0]}</i><b>${x[1]}</b><u>${esc(x[2])}</u></span>`).join("")}</div></div>
+		${S.last?`<p class="small">📰 The front page carries it tomorrow. The next chapter opens: <b>${esc((LADDER[S.ti+1]||{n:"—"}).n)}</b>.</p>`:""}
+		${nx?`<div class="nx59"><span>NEXT</span><b>${esc(nx.S.g[0])}</b><em>${esc(rewTxt59(rew59(nx.S)))}</em></div>`:`<p>Every step is done. The world answers to La Cattedrale.</p>`}
+	</div><div class="foot"><button class="btn ghost" id="pth59">🎯 The Path</button><span>${nx?`<button class="btn gold" id="go59">GO →</button> `:""}<button class="btn" id="alClose">Close</button></span></div></div>`;
+	m.classList.add("on");mark32("p59:"+S.ti+":"+S.si);$("#alClose").onclick=()=>m.classList.remove("on");
+	$("#pth59").onclick=()=>{m.classList.remove("on");manage("missions","The Path");};const g=$("#go59");if(g)g.onclick=()=>{m.classList.remove("on");go59(nx.S.g[0]);};}
+{const _cg=checkGoal;checkGoal=function(){if(MAPWIN)return _cg.apply(this,arguments);const old=G.ladV==null,r=_cg.apply(this,arguments);try{v59Fix(G);if(old){G.v59.paid=G.lad||0;}
+	let k=0;while(G.v59.paid<(G.lad||0)&&k<20){const S=LSTEPS[G.v59.paid];G.v59.paid++;k++;if(S)pay59(S,k>1);}}catch(e){console.warn("v59",e);}return r;};}
+
+/* ---------- the pinned card on the main screen ---------- */
+let PK59="";
+function pin59(){if(MAPWIN||!document.body.classList.contains("v47"))return;let b=$("#path59");if(!b){b=document.createElement("div");b.id="path59";document.body.appendChild(b);
+		b.onclick=e=>{const g=e.target.closest("[data-go59]");if(g){e.stopPropagation();const c=cur59();if(c)go59(c.S.g[0]);return;}manage("missions","The Path");};}
+	const c=cur59();const h=c?`<span class="ar59" style="--ac:${V59.arc[arc59(c.S.ti)]}">${c.S.ti+1}</span><div class="tx59"><span>THE PATH · ${esc(c.T.n.toUpperCase())} · STEP ${c.si+1}/${c.ns}</span><b>${esc(c.S.g[0])}</b><div class="pb59"><i style="width:${Math.round(c.p*100)}%"></i></div><em>${c.n>=1000?money(Math.min(c.v,c.n))+" / "+money(c.n):Math.min(c.v,c.n)+" / "+c.n} · reward ${esc(rewTxt59(rew59(c.S)))}</em></div><button class="btn gold" data-go59="1">GO →</button>`
+		:`<span class="ar59">★</span><div class="tx59"><span>THE PATH</span><b>Every chapter is sealed.</b></div>`;
+	if(h!==PK59){PK59=h;b.innerHTML=h;b.dataset.tip=c?"The Path: the next step of the empire. Click for every chapter; GO opens the place where it is done.":"";}}
+{const _rt=renderTop;renderTop=function(){const r=_rt.apply(this,arguments);try{pin59();}catch(e){}return r;};}
+
+/* ---------- the page: Missions › The Path ---------- */
+function road59(){const c=cur59(),cti=c?c.S.ti:LADDER.length;return `<div class="rd59">${LADDER.map((T,i)=>{const st=i<cti?"d":i===cti?"n":"";const done=LSTEPS.filter(x=>x.ti===i).length;return `<div class="sl59 ${st}" data-ch59="${i}" style="--ac:${V59.arc[arc59(i)]}" data-tip="${esc(T.arc+" · "+done+" steps · seal "+money(V59.cash[i]*V59.seal))}"><i>${st==="d"?"✔":i+1}</i><b>${esc(T.n)}</b><u>${esc(T.arc.split(" · ")[0])}</u></div>`;}).join(`<span class="ln59"></span>`)}</div>`;}
+function chap59(ti){const T=LADDER[ti],cur=G.lad||0;return T.steps.map((s,si)=>{const idx=LSTEPS.findIndex(x=>x.ti===ti&&x.si===si),S=LSTEPS[idx],R=rew59(S);let v=0,n=1;try{[v,n]=s[1]();}catch(e){}const st=idx<cur?"d":idx===cur?"n":"";
+	return `<div class="sr59 ${st}"><i>${st==="d"?"✔":st==="n"?"▶":"·"}</i><div><b>${esc(s[0])}</b><div class="pb59"><i style="width:${st==="d"?100:Math.round(clamp(v/Math.max(1,n),0,1)*100)}%"></i></div><span>${st==="d"?"done":(n>=1000?money(Math.min(v,n))+" / "+money(n):Math.min(v,n)+" / "+n)}</span></div><em>${esc(rewTxt59(R))}${S.last?" · 🔴 seal":""}</em>${st==="n"?`<button class="btn gold" data-g59="${esc(s[0])}">GO →</button>`:st==="d"?`<span class="ok small">paid</span>`:`<span class="small muted">later</span>`}</div>`;}).join("");}
+function page59(){const c=cur59(),done=G.lad||0,tot=LSTEPS.length,ready=GOAL27.filter(gReady27),gd=GOAL27.reduce((s,g)=>s+Math.min(gDone27(g),g.x.length),0),gt=GOAL27.reduce((s,g)=>s+g.x.length,0),earned=(G.v59.log||[]).reduce((s,x)=>s+x.cash,0);
+	let h=head10("missions","Missions","The Path: what to do next and what it pays.");
+	h+=sum10([card10("📖","Chapter",c?(c.S.ti+1)+" / "+LADDER.length+" · "+c.T.n:"all sealed"),card10("🪜","Steps done",done+" / "+tot),card10("🎁","Next reward",c?money(rew59(c.S).cash):"—","ok"),card10("💵","Paid by The Path",money(earned)),card10("🏅","Goals to claim",ready.length,ready.length?"ok":""),card10("🎯","Goals done",gd+" / "+gt)]);
+	h+=`<h3>🎯 The road ${ii("Fifteen chapters: Bone 17 takes the corners and Los Angeles (1–5), La Cattedrale takes California and the country (6–10), then the world (11–15). Every step pays dirty cash and Underworld name [PROPOSED amounts]; the last step of a chapter seals it (three times the cash, +15 name, a front page). Click a seal to see its steps.")}</h3>${road59()}`;
+	if(c)h+=`<div class="cc59" style="--ac:${V59.arc[arc59(c.S.ti)]}"><div class="ch59"><span>CHAPTER ${c.S.ti+1} · ${esc(c.T.arc.toUpperCase())}</span><b>${esc(c.T.n)}</b></div>${chap59(c.S.ti)}</div>`;
+	h+=`<div class="cols59"><div><h3>🏅 Ready to claim ${ii("Goals that are reached but not yet claimed. CLAIM pays their reward at once. Every goal is in Missions › Goals.")}</h3>${ready.length?ready.slice(0,10).map(g=>{const t=gDone27(g);return `<div class="gc59"><i>${g.ic||"🎯"}</i><b>${esc(gTitle27(g,t))}</b><button class="buy g" data-cl59="${esc(g.id)}">CLAIM</button></div>`;}).join("")+(ready.length>10?`<p class="small">+${ready.length-10} more in Goals.</p>`:""):`<div class="em59a">＋ Nothing to claim yet. Goals pay when they are reached: open a front, a lab, a crew — Missions › Goals shows the next ones.</div>`}</div>
+		<div><h3>📜 Paid so far</h3>${(G.v59.log||[]).length?T(["Date","Step","Reward"],G.v59.log.slice(0,12).map(x=>[fmtDate(x.d,1),(x.seal?"🔴 ":"")+esc(x.t),money(x.cash)+" · U +"+x.u+(x.l?" · L +"+x.l:"")])):`<div class="em59a">＋ The first step pays as soon as it is done: <b>${c?esc(c.S.g[0]):""}</b>.</div>`}</div></div>`;
+	h+=`<div class="tl59">${[["🎯","Goals","missions","Goals",gd+" / "+gt],["⚔️","Conquest","missions","Conquest",""],["🗺️","Master Plans","missions","Master Plans",""],["📖","Chapters","dossier","Story",""],["🏆","Hall of Fame","dossier","Hall of Fame",""]].map(x=>`<button class="btn ghost" data-t59="${x[2]}|${x[3]}">${x[0]} ${x[1]}${x[4]?` <span class="muted small">${x[4]}</span>`:""}</button>`).join("")}</div>`;
+	return h;}
+function bind59(){const v=$("#v-missions");if(!v)return;
+	v.querySelectorAll("[data-g59]").forEach(b=>b.onclick=()=>go59(b.dataset.g59));
+	v.querySelectorAll("[data-cl59]").forEach(b=>b.onclick=()=>{claim27(b.dataset.cl59);renderPage("missions");});
+	v.querySelectorAll("[data-t59]").forEach(b=>b.onclick=()=>{const [t,s]=b.dataset.t59.split("|");manage(t,s);});
+	v.querySelectorAll("[data-ch59]").forEach(e=>e.onclick=()=>chPop59(+e.dataset.ch59));}
+function chPop59(ti){const T=LADDER[ti];if(!T)return;const m=$("#modal");push32("ch59:"+ti);
+	m.innerHTML=`<div class="pop alpop w59" style="width:min(980px,100%)"><div class="head"><span class="ic">${ti<(cur59()||{S:{ti:99}}).S.ti?"✔":"🎯"}</span><div><h3>Chapter ${ti+1} · ${esc(T.n)}</h3><span class="small">${esc(T.arc)}</span></div></div><div class="lines"><div class="cc59" style="--ac:${V59.arc[arc59(ti)]}">${chap59(ti)}</div></div><div class="foot"><span></span><button class="btn" id="alClose">Close</button></div></div>`;
+	m.classList.add("on");mark32("ch59:"+ti);$("#alClose").onclick=()=>m.classList.remove("on");m.querySelectorAll("[data-g59]").forEach(b=>b.onclick=()=>{m.classList.remove("on");go59(b.dataset.g59);});}
+(()=>{const M=MERGE26.missions;if(!M.some(m=>m[0]==="The Path"))M.unshift(["The Path",["The Path"]]);SUBS.missions=M.map(m=>m[0]);OLDSUB26["missions|The Path"]="The Path";})();
+extPage26("missions","The Path",page59,bind59);
+ICON26["The Path"]="🎯";
+TILE26["missions|The Path"]=()=>{try{const c=cur59();return [c?"step "+(c.si+1)+"/"+c.ns:"done"];}catch(e){return [""];}};
+TUTOR["missions|The Path"]="The Path is the spine of the game: fifteen chapters from a corner crew to the Sovereign World Order.\nThe current step is pinned at the top of the main screen. GO opens the page or the map where it is done; the step pays the moment it is done (dirty cash from the Council, Underworld name, and from chapter 11 Legal name too) [PROPOSED amounts].\nThe last step of a chapter seals it: three times the cash, +15 Underworld name and a front page.\nBelow the road: the goals ready to claim (CLAIM pays at once) and what The Path has paid so far. The tiles open Goals, Conquest, Master Plans, the Chapters and the Hall of Fame.";
+
+/* ===== v60: the page frame (Session 23) — one card row, filters on one line, the main thing first =====
+   Shared helpers: row60 (every summary row of a page becomes one row of at most six cards; the rest sit behind
+   a "📊 All numbers" card with a hover list and a popup), bar60 (a slim line of drop-downs that drive the old
+   buttons, which stay hidden in the page so every old binding keeps working). Applied to the owner's examples:
+   Family & Crew › Luis & Family › Family (the tree) and Logistics › Map (the map full width, a floating panel). */
+const V60={max:6};
+function row60(root,keep){if(!root||root.querySelector(".r60"))return;const rows=[...root.querySelectorAll(":scope > .v9sum, :scope > .m22 > .v9sum")];if(!rows.length)return;
+	const cards=rows.flatMap(r=>[...r.children].filter(c=>c.classList.contains("card")));if(cards.length<=V60.max&&rows.length<2)return;
+	const lab=c=>(c.querySelector("span")||{}).textContent||"",nm=c=>lab(c).trim().replace(/^\S+\s+/,""),pick=keep?keep.map(k=>cards.find(c=>nm(c)===k)||cards.find(c=>nm(c).startsWith(k))).filter(Boolean):cards.slice(0,V60.max-1);
+	const rest=cards.filter(c=>!pick.includes(c)),R=document.createElement("div");R.className="v9sum r60";pick.slice(0,V60.max-1).forEach(c=>R.appendChild(c));
+	if(rest.length){const m=document.createElement("div");m.className="card ck60";const list=rest.map(c=>lab(c).trim()+": "+((c.querySelector("b")||{}).textContent||"").trim());
+		m.innerHTML=`<span class="muted small">📊 All numbers</span><b>${rest.length} more</b>`;m.dataset.tip=list.join("\n");m.onclick=()=>pop60("📊 All numbers",cards.map(c=>[lab(c).trim(),(c.querySelector("b")||{}).innerHTML||""]));R.appendChild(m);}
+	const a0=rows[0].parentNode.classList.contains("m22")?rows[0].parentNode:rows[0];a0.parentNode.insertBefore(R,a0);rows.forEach(r=>{(r.parentNode.classList.contains("m22")?r.parentNode:r).remove();});}
+function pop60(title,rows){const m=$("#modal");push32("p60");m.innerHTML=`<div class="pop alpop" style="width:min(720px,100%)"><div class="head"><span class="ic">📊</span><div><h3>${esc(title)}</h3></div></div><div class="lines">${T(["What","Now"],rows.map(r=>[esc(r[0]),`<b>${r[1]}</b>`]))}</div><div class="foot"><span></span><button class="btn" id="alClose">Close</button></div></div>`;m.classList.add("on");mark32("p60");$("#alClose").onclick=()=>m.classList.remove("on");}
+/* a select that clicks one of the hidden old buttons */
+function sel60(label,btns,attr,extra){const on=btns.find(b=>b.classList.contains("on")||b.classList.contains("gold"))||btns[0];
+	return `<span>${label}</span><select data-s60="${attr}">${btns.map(b=>`<option value="${esc(b.getAttribute(attr))}" ${b===on?"selected":""}>${esc(b.childNodes[0]?b.childNodes[0].textContent.trim():b.textContent.trim())}${b.querySelector("small")?" · "+esc(b.querySelector("small").textContent):""}</option>`).join("")}</select>${extra||""}`;}
+function bindSel60(bar,root){bar.querySelectorAll("[data-s60]").forEach(s=>s.onchange=()=>{const a=s.dataset.s60,b=[...root.querySelectorAll(`[${a}]`)].find(x=>x.getAttribute(a)===s.value&&x.tagName==="BUTTON");if(b)b.click();});}
+
+/* ---------- Family: one card row, Show ▾ and Household ▾ on one line ---------- */
+function fam60(v){if(!v||v.querySelector(".fb60"))return;const chips=v.querySelector(":scope > .v12f"),hb=v.querySelector(":scope > .hb44");if(!chips&&!hb)return;
+	row60(v,["Family","Adults","In the business","On paper","Average trust"]);
+	const bar=document.createElement("div");bar.className="fb59a fb60";const fb=chips?[...chips.querySelectorAll("[data-ff22]")]:[],hh=hb?[...hb.querySelectorAll("[data-hh44]")]:[],cur=hh.find(b=>b.classList.contains("on")),cid=cur&&cur.dataset.hh44;
+	bar.innerHTML=(fb.length?sel60("SHOW",fb,"data-ff22"):"")+(hh.length?sel60("HOUSEHOLD",hh,"data-hh44"):"")+(cid&&/^h_/.test(cid)?`<button class="btn ghost" data-x60="${esc(cid)}" title="Remove this household — its people go back where they came from">✕ Remove household</button>`:"")+(hb&&hb.querySelector("[data-hhadd44]")?`<button class="btn ghost" data-a60="1">＋ A new household</button>`:"")+`<span class="sp59a"></span>`;
+	const imp=chips&&chips.querySelector("#imp22");if(imp)bar.appendChild(imp);
+	(chips||hb).parentNode.insertBefore(bar,chips||hb);if(chips)chips.classList.add("h60");if(hb)hb.classList.add("h60");
+	bindSel60(bar,v);const x=bar.querySelector("[data-x60]");if(x)x.onclick=()=>{const i=hb.querySelector(`[data-hhx44="${x.dataset.x60}"]`);if(i)i.click();};const a=bar.querySelector("[data-a60]");if(a)a.onclick=()=>hb.querySelector("[data-hhadd44]").click();}
+
+/* ---------- Logistics › Map: cards on top, the map full width, the panel floats on the map ---------- */
+function lg60(v){const w=v&&v.querySelector(".lgw23");if(!w||w.classList.contains("v60"))return;const P=w.querySelector(".lgp23"),S=P&&P.querySelector(".v9sum"),top=v.querySelector(":scope > .v12f");w.classList.add("v60");
+	if(S){S.classList.add("r60");w.parentNode.insertBefore(S,top||w);}
+	const nav=P&&[...P.querySelectorAll(":scope > .v12f")].pop();if(nav&&top){const sp=document.createElement("span");sp.className="sp59a";top.appendChild(sp);[...nav.children].forEach(b=>{b.classList.remove("gold");b.classList.add("ghost");top.appendChild(b);});nav.remove();}
+	if(top)top.classList.add("fb59a","lgb60");
+	const closed=!!G.ui.lp60;P.classList.toggle("shut60",closed);const h=P.querySelector("h3");if(h&&!h.querySelector(".tg60")){const t=document.createElement("button");t.className="btn ghost tg60";t.textContent=closed?"▸":"▾";t.title="Fold the panel";t.onclick=e=>{e.stopPropagation();G.ui.lp60=G.ui.lp60?0:1;P.classList.toggle("shut60",!!G.ui.lp60);t.textContent=G.ui.lp60?"▸":"▾";};h.appendChild(t);}}
+
+{const _rp=renderPage;renderPage=function(t){const r=_rp.apply(this,arguments);try{if(MAPWIN)return r;
+	if(t==="crew"&&(G.ui.sec26||{})["crew|Luis & Family"]==="Family")fam60($("#v-crew"));
+	if(t==="logistics")lg60($("#v-logistics"));}catch(e){console.warn("v60",e);}return r;};}
+
+/* ===== v61: Missions and the Dossier merged (Session 23) =====
+   Missions = 🎯 The Path (The Path · Goals · Conquest · Master Plans · Chapters · Hall of Fame · The Ledger)
+            · 🗡️ Jobs (Now · Heists · Contracts · Intel · Reports) · ⚖️ The Circle (Cells · Prisoners · The Council · Sit-downs).
+   Goals and Conquest are one page each with a group drop-down (G.ui.g61 / G.ui.q61) instead of 15 tiles.
+   The Dossier tab leaves the rail: its Story pages go to Codex › Story, the Press Room to Finances › Bribes & Law;
+   manage("dossier", …) and the old section names still land in the new home. */
+const GS61=()=>Object.keys(GC27).map(k=>"Goals · "+(k==="crews"?"Crews":k==="scouts"?"Scouts":k==="raids"?"Raids":GC27[k][1]));
+const QS61=()=>Object.keys(CQC29).map(k=>"Conquest · "+CQC29[k]);
+(()=>{const M=MERGE26.missions;
+	const keep=[["The Path",["The Path","Goals","Conquest","Master Plans","dossier:Chapters","dossier:Hall of Fame","dossier:The Ledger"]],["Jobs",["Now","Heists","Contracts","Intel","Reports"]],["The Circle",["Cells","Prisoners","The Council","Sit-downs"]]];
+	M.splice(0,M.length,...keep);SUBS.missions=M.map(m=>m[0]);
+	Object.keys(OLDSUB26).forEach(k=>{if(k.startsWith("missions|"))delete OLDSUB26[k];});M.forEach(m=>m[1].forEach(o=>OLDSUB26["missions|"+o]=m[0]));
+	["Board","Now"].forEach(x=>OLDSUB26["missions|"+x]="Jobs");OLDSUB26["missions|Goals"]="The Path";OLDSUB26["missions|Conquest"]="The Path";OLDSUB26["missions|Master Plans"]="The Path";OLDSUB26["missions|Reports"]="Jobs";OLDSUB26["missions|Intel"]="Jobs";
+	const C=MERGE26.codex;if(!C.some(m=>m[0]==="Story"))C.unshift(["Story",["dossier:Story Paths","dossier:Journal","dossier:Front Pages","dossier:Epilogue","dossier:Blood Rules"]]);SUBS.codex=C.map(m=>m[0]);C[0][1].forEach(o=>OLDSUB26["codex|"+o]="Story");
+	const F=MERGE26.fin.find(m=>m[0]==="Bribes & Law");if(F&&!F[1].includes("dossier:Press Room"))F[1].push("dossier:Press Room");OLDSUB26["fin|dossier:Press Room"]="Bribes & Law";
+	["Chapters","Hall of Fame","The Ledger","Story Paths","Journal","Front Pages","Epilogue","Press Room","Blood Rules"].forEach(k=>ICON26["dossier:"+k]=ICON26[k]||"▪");
+	["Chapters","Hall of Fame","The Ledger"].forEach(k=>{if(TILE26["dossier|"+k])TILE26["missions|dossier:"+k]=TILE26["dossier|"+k];if(TUTOR["dossier|"+k])TUTOR["missions|dossier:"+k]=TUTOR["dossier|"+k];});
+	["Story Paths","Journal","Front Pages","Epilogue","Blood Rules"].forEach(k=>{if(TILE26["dossier|"+k])TILE26["codex|dossier:"+k]=TILE26["dossier|"+k];if(TUTOR["dossier|"+k])TUTOR["codex|dossier:"+k]=TUTOR["dossier|"+k];});
+	if(TUTOR["dossier|Press Room"])TUTOR["fin|dossier:Press Room"]=TUTOR["dossier|Press Room"];
+	Object.assign(ICON26,{"Goals":"🏅","Conquest":"⚔️","Jobs":"🗡️"});})();
+/* one page with a drop-down over several old sections */
+function multi61(key,list,lab,ic){const L=list(),cur=L.includes(G.ui[key])?G.ui[key]:L[0];let h=ORIG26.pages.missions(cur);
+	const bar=`<div class="fb59a sel61"><span>${lab}</span><select data-m61="${key}">${L.map(x=>`<option value="${esc(x)}" ${x===cur?"selected":""}>${esc(x.split(" · ")[1]||x)}${key==="g61"?" · "+GOAL27.filter(g=>("Goals · "+(g.cat==="crews"?"Crews":g.cat==="scouts"?"Scouts":g.cat==="raids"?"Raids":GC27[g.cat][1]))===x).filter(gReady27).length+" to claim":""}</option>`).join("")}</select></div>`;
+	const sb=subBar("missions");h=h.includes(sb)?h.replace(sb,sb+bar):bar+h;return h;}
+function mbind61(key,list){const L=list(),cur=L.includes(G.ui[key])?G.ui[key]:L[0];if(ORIG26.bind.missions)ORIG26.bind.missions(cur);
+	const s=document.querySelector(`#v-missions [data-m61="${key}"]`);if(s)s.onchange=()=>{G.ui[key]=s.value;renderPage("missions");};}
+extPage26("missions","Goals",()=>multi61("g61",GS61,"GROUP","🏅"),()=>mbind61("g61",GS61));
+extPage26("missions","Conquest",()=>multi61("q61",QS61,"REGION","⚔️"),()=>mbind61("q61",QS61));
+TILE26["missions|Goals"]=()=>{try{const n=GOAL27.filter(gReady27).length;return [n?n+" to claim":GOAL27.reduce((s,g)=>s+Math.min(gDone27(g),g.x.length),0)+" done"];}catch(e){return [""];}};
+TILE26["missions|Conquest"]=()=>[""];
+TUTOR["missions|Goals"]="Every goal in one list: pick the group in the drop-down (fronts, labs, warehouses, farms, product, crews, scouts, raids, people). A goal that is reached shows CLAIM; the reward is paid at once. The groups with something to claim say so in the drop-down.";
+TUTOR["missions|Conquest"]="The conquest of the world, city by city: pick the region in the drop-down. Each city has its steps; the map shows the rings.";
+/* old names land in the new home */
+{const _mg=manage;manage=function(tab,sub){if(!MAPWIN){
+	if(tab==="missions"&&/^Goals · /.test(sub||"")){G.ui.g61=sub;sub="Goals";}
+	else if(tab==="missions"&&/^Conquest · /.test(sub||"")){G.ui.q61=sub;sub="Conquest";}
+	else if(tab==="missions"&&sub==="Board")sub="Now";
+	else if(tab==="dossier"){const s=sub||"Chapters";if(["Chapters","Hall of Fame","The Ledger","Story"].includes(s))return _mg.call(this,"missions","dossier:"+(s==="Story"?"Chapters":s));if(s==="Press"||s==="Press Room")return _mg.call(this,"fin","dossier:Press Room");if(s==="Master Plans")return _mg.call(this,"missions","Master Plans");return _mg.call(this,"codex","dossier:"+s);}}
+	return _mg.apply(this,arguments);};}
+{const _sh=showTab;showTab=function(id){if(id==="dossier"&&!MAPWIN){G.ui.sub.missions="The Path";G.ui.sec26=G.ui.sec26||{};G.ui.sec26["missions|The Path"]="dossier:Chapters";id="missions";}return _sh.call(this,id);};}
+{const _up=upgrade;upgrade=function(o){o=_up(o);try{const u=o.ui||{};if(u.sub){const s=u.sub.missions;if(s&&!["The Path","Jobs","The Circle"].includes(s))u.sub.missions=/Board|Now|Intel|Reports/.test(s)?"Jobs":/Circle/.test(s)?"The Circle":"The Path";if(u.tab==="dossier"||u.tab==="proj")u.tab="map";}}catch(e){}return o;};}
+
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -22110,6 +22450,153 @@ body.v47 #tabs button[data-tab="map"]{position:relative!important;top:auto!impor
 #v-ops .v9sum.b58{margin:6px 0 10px}#v-ops .lcesthead.h58{margin:4px 0 6px}
 #v-ops .v9sum.b58 .card.empty b{opacity:.75}#v-ops .v9sum.b58 .card.negative b{color:#e0937f}#v-ops .v9sum.b58 .card.positive b{color:#a9cf8e}
 u.lk58{text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer;color:inherit}u.lk58:hover{color:var(--gold2)}
+/* v59a: open projects (Operations › Estate › Open Projects) */
+#tabs button[data-tab="proj"]{display:none!important}
+#v-ops .v9sum .card.ck{cursor:pointer}
+#v-ops .v9sum .card.ck:hover{border-color:#c9a24a!important}
+.fb59a{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 10px;padding:6px 10px;border:1px solid #5a3f32;border-radius:6px;background:#1a1210}
+.fb59a>span{font-size:11px;letter-spacing:1.5px;color:#c9a24a}
+.fb59a select{max-width:240px;padding:3px 6px}
+.fb59a .sp59a{flex:1}
+.f59a{border:1px solid #4a2c26;border-radius:6px;margin:6px 0;background:#160f0d}
+.f59a.s{margin:6px 0 6px 14px;background:#1a1210}
+.f59a.y{margin:6px 0 6px 14px;background:#1d1412}
+.fh59a{display:flex;align-items:center;gap:10px;padding:7px 12px;cursor:pointer;user-select:none}
+.fh59a:hover{background:#2a1512}
+.fh59a>i{font-style:normal;color:#c9a24a;width:14px}
+.fh59a>b{color:#efe2c8;font-size:16px;letter-spacing:.5px}
+.f59a.c>.fh59a>b{font-size:18px;color:#e2c271}
+.fh59a>span{color:#b3a08a;font-size:13px;flex:1}
+.fh59a select{max-width:220px;padding:2px 6px}
+.fbd59a{padding:0 8px 6px}
+.gr59a{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;padding:6px 12px 12px}
+.em59a{padding:14px 16px;border:1px dashed #80633e;border-radius:6px;color:#d6c4a2;background:#1a1210;margin:8px 0}
+.pc59a{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;padding:0 0 10px;border:1px solid #5a2a26;border-radius:8px;background:linear-gradient(#231714,#150e0c);box-shadow:0 2px 8px #0007;font-size:13px;color:#d6c4a2}
+.pc59a>*:not(.bn59a){margin:0 12px}
+.pc59a.mine{border-color:#c9a24a;box-shadow:0 0 0 1px #c9a24a55,0 2px 8px #0007}
+.pc59a.lk{opacity:.82}
+.pc59a.sheen{border-color:#b8913f}
+.pc59a.sheen::after{content:"";position:absolute;top:0;bottom:0;left:0;width:60%;background:linear-gradient(105deg,transparent 0,rgba(226,194,113,.0) 20%,rgba(226,194,113,.16) 50%,rgba(226,194,113,0) 80%,transparent 100%);transform:translateX(-120%);animation:sh59a 5.5s ease-in-out infinite;pointer-events:none}
+@keyframes sh59a{0%{transform:translateX(-120%)}55%{transform:translateX(260%)}100%{transform:translateX(260%)}}
+@media (prefers-reduced-motion:reduce){.pc59a.sheen::after{animation:none;opacity:0}}
+.bn59a{display:flex;align-items:center;justify-content:space-between;padding:6px 10px 6px 12px;background:linear-gradient(90deg,var(--gc),#1a110f);border-bottom:1px solid #00000066}
+.bn59a span{font-size:11px;letter-spacing:1.4px;color:#f3e6c8;background:#00000040;border:1px solid #ffffff22;border-radius:10px;padding:2px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:80%}
+.bn59a em{font-style:normal;font-size:24px;line-height:1;filter:drop-shadow(0 1px 2px #000a)}
+.tt59a{display:flex;align-items:flex-start;gap:8px}
+.tt59a>b{flex:1;font-size:16px;color:#efe2c8;cursor:pointer;line-height:1.25}
+.tt59a>b:hover{color:#e2c271}
+.sz59a{font-size:10px;letter-spacing:1.2px;border:1px solid var(--zc);color:var(--zc);border-radius:4px;padding:1px 6px;white-space:nowrap;margin-top:2px}
+.pl59a{font-size:12px;color:#b3a08a}
+.st59a{font-size:10.5px;letter-spacing:1.2px;color:#b4c68a;border:1px solid #5d6b3c;background:#1b2014;border-radius:5px;padding:5px 8px}
+.lo59a{border-left:2px solid #7a3030;padding:2px 0 2px 8px}
+.lo59a h6{margin:0 0 2px;font-size:10.5px;letter-spacing:1.5px;color:#e2a28a}
+.lo59a i{color:#d6c4a2;font-size:13px;line-height:1.35}
+.or59a{font-size:12.5px;color:#b3a08a}.or59a b{color:#efe2c8;font-weight:normal}
+.ph59a{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.ph59a span{display:flex;flex-direction:column;align-items:center;gap:1px}
+.ph59a span i{display:block;width:100%;text-align:center;font-style:normal;font-size:12px;padding:2px 0;border-radius:3px;background:#2a1d19;border:1px solid #4a3328;opacity:.6}
+.ph59a span.d i{background:#3f3420;border-color:#80633e;opacity:1}
+.ph59a span.n i{background:#5c2328;border-color:#e2c271;opacity:1;box-shadow:0 0 6px #e2c27155}
+.ph59a span u{text-decoration:none;font-size:11px;color:#b3a08a}
+.ph59a span.n u{color:#e2c271}
+.pn59a{display:flex;justify-content:space-between;font-size:11px;letter-spacing:1px}
+.pn59a b{color:#e2c271;font-weight:normal}.pn59a span{color:#b3a08a}
+.bt59a{border:1px solid #4a3328;border-radius:5px;padding:5px 8px;background:#1a1210}
+.bt59a>div:first-child{display:flex;align-items:baseline;gap:6px;font-size:12px;color:#efe2c8;flex-wrap:wrap}
+.bt59a>div:first-child b{font-weight:normal;letter-spacing:1.2px;color:#e2a28a;font-size:11px}
+.bt59a>div:first-child span{margin-left:auto;font-size:11px;color:#b3a08a}
+.br59a{height:5px;background:#2a1d19;border-radius:3px;margin-top:4px;overflow:hidden}
+.br59a i{display:block;height:100%;background:linear-gradient(90deg,#9a7744,#e2c271)}
+.sx59a{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sx59a div{border:1px solid #4a3328;border-radius:5px;padding:4px 7px;background:#1a1210}
+.sx59a span{display:block;font-size:9.5px;letter-spacing:1.3px;color:#b3a08a}
+.sx59a b{display:block;font-size:15px;color:#e2c271;font-weight:normal;white-space:nowrap}
+.rs59a{font-size:12px;color:#d6c4a2;background:#24130f;border:1px solid #5a2a26;border-radius:5px;padding:4px 8px}
+.rs59a b{color:#e2c271;font-weight:normal}
+.sh59a span{display:block;font-size:11px;color:#b3a08a;margin-top:3px}.sh59a span b{color:#e2c271;font-weight:normal}
+.sb59a{display:flex;height:7px;border-radius:4px;overflow:hidden;background:#2a1d19}
+.sb59a i{display:block;height:100%}
+.sb59a i.o{background:#6d5a48}.sb59a i.c{background:#7f9a5a}.sb59a i.y{background:#e2c271}.sb59a i.f{background:#2a1d19}
+.pk59a{display:flex;flex-wrap:wrap;gap:4px}
+.ck59a{font-size:11px;border:1px solid #5a3f32;border-radius:10px;padding:1px 7px;background:#211713;color:#d6c4a2;white-space:nowrap}
+.ck59a.rw{border-color:#9a7744;color:#e2c271}
+.lk59a{font-size:12px;color:#e8bcac;background:#251310;border:1px solid #7a3935;border-radius:5px;padding:4px 8px}
+.bx59a{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px!important}
+.bx59a button{font-size:11.5px;letter-spacing:.8px;padding:5px 8px}
+.bx59a .buy{flex:1}
+.bx59a .dz59a{margin-left:auto}
+.w59a .lines>p{margin:4px 0 10px}
+.as59a{margin:12px 0 4px;padding:6px 10px;border-left:3px solid #a8b878;background:#1d1714}
+.as59a h5{margin:0;letter-spacing:1.5px;color:#e2c271!important}
+.ar59a{display:grid;grid-template-columns:2.2fr .8fr .9fr 1.3fr 1.6fr;gap:12px;align-items:center;padding:8px 10px;border-bottom:1px solid #3a2420}
+.ar59a:hover{background:#221613}
+.ar59a span{display:block;font-size:12px;color:#b3a08a}
+.ar59a>div:nth-child(5){display:flex;flex-direction:column;gap:4px;align-items:stretch}
+.r59a .lines h3{color:#efe2c8!important;margin:2px 0 8px}
+/* v59: the path */
+body.v47 #al47{max-width:calc(50% - 540px);overflow:hidden}
+#path59{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:12px;width:min(700px,40vw);padding:6px 10px 6px 8px;border:1px solid #9a7744;border-radius:8px;background:linear-gradient(#241815ee,#140d0bee);box-shadow:0 4px 14px #0009,inset 0 0 0 1px #00000066;cursor:pointer;color:#d6c4a2;font-family:var(--serif)}
+#path59:hover{border-color:#e2c271}
+#path59 .ar59{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffffff22,transparent 55%),var(--ac,#7a2a30);border:2px solid #c9a24a;color:#f3e6c8;font-size:17px}
+#path59 .tx59{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+#path59 .tx59>span{font-size:10px;letter-spacing:1.6px;color:#c9a24a}
+#path59 .tx59>b{font-weight:normal;font-size:15px;color:#efe2c8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#path59 .tx59>em{font-style:normal;font-size:11px;color:#b3a08a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#path59 .btn{flex:none;padding:6px 12px;font-size:12px;letter-spacing:1px}
+.pb59{height:5px;background:#2a1d19;border-radius:3px;overflow:hidden;margin:2px 0}
+.pb59 i{display:block;height:100%;background:linear-gradient(90deg,#9a7744,#e2c271)}
+body:not(.v47) #path59{display:none}
+.rd59{display:flex;align-items:center;gap:0;overflow:hidden;padding:8px 4px 12px}
+.sl59{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;text-align:center}
+.sl59 i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:16px;color:#b3a08a;background:#1a1210;border:2px solid #4a3328}
+.sl59.d i{background:var(--ac);border-color:#c9a24a;color:#f3e6c8}
+.sl59.n i{background:var(--ac);border-color:#e2c271;color:#fff;box-shadow:0 0 0 4px #e2c27133,0 0 14px #e2c27166}
+.sl59 b{font-weight:normal;font-size:12px;color:#d6c4a2;line-height:1.15;max-width:120px}
+.sl59.n b{color:#e2c271}
+.sl59 u{text-decoration:none;font-size:10px;color:#8e7c68;letter-spacing:.5px}
+.sl59:hover i{border-color:#e2c271}
+.ln59{flex:0 0 14px;height:2px;background:#4a3328;margin-bottom:34px}
+.cc59{border:1px solid #5a2a26;border-left:4px solid var(--ac);border-radius:8px;background:linear-gradient(#211613,#150e0c);margin:6px 0 14px;padding:4px 0}
+.ch59{padding:8px 14px}.ch59 span{display:block;font-size:10.5px;letter-spacing:1.6px;color:#c9a24a}.ch59 b{font-weight:normal;font-size:20px;color:#efe2c8}
+.sr59{display:grid;grid-template-columns:28px 1.6fr 1.4fr 110px;gap:12px;align-items:center;padding:8px 14px;border-top:1px solid #3a2420}
+.sr59>i{font-style:normal;color:#8e7c68;text-align:center;font-size:15px}
+.sr59.d>i{color:#b4c68a}.sr59.n>i{color:#e2c271}
+.sr59 b{font-weight:normal;color:#efe2c8;font-size:14px}.sr59.d b{color:#b3a08a}
+.sr59 span{font-size:11px;color:#b3a08a}
+.sr59 em{font-style:normal;font-size:12px;color:#d6c4a2}
+.sr59.n{background:#2a1512}
+.cols59{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gc59{display:flex;align-items:center;gap:10px;padding:6px 10px;border-bottom:1px solid #3a2420}
+.gc59 i{font-style:normal;font-size:18px}.gc59 b{flex:1;font-weight:normal;color:#efe2c8}
+.tl59{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.w59 .stp59{position:relative;padding:14px 16px;border:1px solid #5a3f32;border-radius:6px;background:#1a1210;margin-bottom:10px}
+.w59 .stp59 b{font-weight:normal;font-size:17px;color:#efe2c8}
+.stamp59{position:absolute;right:14px;top:8px;transform:rotate(-8deg);border:3px double #b4c68a;color:#b4c68a;padding:2px 10px;font-size:13px;letter-spacing:3px;border-radius:4px}
+.w59.seal .stamp59{border-color:#d9534f;color:#e98b80}
+.rw59 h5{margin:0 0 6px;letter-spacing:1.5px}
+.rw59>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.rw59 span{display:flex;flex-direction:column;align-items:flex-start;padding:6px 10px;border:1px solid #4a3328;border-radius:5px;background:#1a1210}
+.rw59 span i{font-style:normal}.rw59 span b{font-weight:normal;font-size:18px;color:#e2c271}.rw59 span u{text-decoration:none;font-size:11px;color:#b3a08a}
+.nx59{margin-top:12px;padding:8px 12px;border-left:3px solid #c9a24a;background:#1d1714}
+.nx59 span{display:block;font-size:10.5px;letter-spacing:1.6px;color:#c9a24a}.nx59 b{font-weight:normal;color:#efe2c8;font-size:15px}.nx59 em{display:block;font-style:normal;font-size:12px;color:#b3a08a}
+/* v60: the page frame */
+.view.page .v9sum.r60{grid-template-columns:repeat(6,minmax(0,1fr))}
+.view.page .card.ck60{cursor:pointer}.view.page .card.ck60:hover{border-color:#c9a24a!important}
+.view.page .h60{display:none!important}
+.fb60 select{max-width:320px}
+#v-logistics .lgw23.v60{position:relative;display:block;height:calc(100vh - 440px);min-height:520px}
+#v-logistics .lgw23.v60 .lgm23{position:absolute;inset:0;border-radius:6px}
+#v-logistics .lgw23.v60 .lgp23{position:absolute;left:12px;top:12px;width:400px;max-height:calc(100% - 24px);overflow:auto;padding:8px 12px;border:1px solid #9a7744;border-left:4px solid #c9a24a;border-radius:8px;background:linear-gradient(#211613f2,#140d0bf2);box-shadow:0 6px 18px #000a;z-index:2}
+#v-logistics .lgw23.v60 .lgp23 h3{display:flex;align-items:center;gap:8px;margin:2px 0 6px}
+#v-logistics .lgw23.v60 .lgp23 .tg60{margin-left:auto;padding:1px 8px}
+#v-logistics .lgw23.v60 .lgp23.shut60>*:not(h3){display:none}
+#v-logistics .lgw23.v60 .lgp23.shut60{width:auto}
+#v-logistics .lgb60{margin-bottom:8px}
+#v-logistics .lgb60 button{padding:4px 10px}
+#v-crew .hd53{margin:0 0 6px}#v-crew .hd53 .cr45b{transform:scale(.6);margin:-10px auto -14px}#v-crew .hd53 .tt45b{font-size:36px!important;letter-spacing:6px!important;line-height:1.1}#v-crew .hd53 .mt45b{display:none}#v-crew .hd53 .rb45b{transform:scale(.8);margin:-2px auto}
+/* v61: missions and the dossier merged */
+#tabs button[data-tab="dossier"]{display:none!important}
+.sel61{margin:2px 0 10px}.sel61 select{min-width:280px}
 </style>
 </body>
 </html>

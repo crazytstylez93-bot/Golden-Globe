@@ -1,4 +1,6 @@
-# Golden Globe — Handover (Session 22, the ChatGPT update adopted + v58 on the work branch, 6 Dec 2026)
+# Golden Globe — Handover (Session 23, Open Projects + v59 The Path + v60 + v61, merged into main, 6 Dec 2026)
+
+**State (Session 23 — newest):** **v59a** Projects moved to Operations › Estate › 🏗️ Open Projects (no map; Continent › State › City folds, ≤20 banner cards a city, huge/mega shine, no level locks, the chain rule: a new project when one opens, ask a contact to buy in, the Shares bought receipt). **v59 🎯 The Path** (every ladder step pays; chapter seals; the next step pinned top centre with GO; Missions › The Path). **v60** the page frame (one card row, drop-downs on one line) on the Family tree and the Logistics map (map full width, floating panel). **v61** Missions = The Path · Jobs · The Circle; the Dossier tab gone (Story → Codex, Press Room → Finances). Merged into `main` on the owner's word. **Next: v62 — the look pass over every tab and the main screen** with the owner's Vespara references (see `docs/REORG_PLAN.md` step 4).
 
 **State (Session 22 — newest):** the owner's **ChatGPT update is the new base**: the Underworld dark look in every tab, San Diego as a second city (v55), Labs & Research (lc56), compact Estate / Farms (lc57). **v58** adds the owner's minor fixes: the Estate, Farms, Labs and Research boxes match The Flow's cards; the Map icon's ladder is back; names in reports are clickable; the wheel zoom reaches LA again. The **reorganisation plan** (`docs/REORG_PLAN.md`) waits for the owner's go. Pushed on the work branch; not merged.
 
@@ -14,9 +16,16 @@
 
 1. Read `GOLDEN_RULES.md`, `CLAUDE.md`, then this file. Search `docs/SESSION_NOTES.md` and `docs/DECISIONS.md` by version ("v30", "Session 11"), never read them whole.
 2. **Check the open points below first, in order** — tell the owner in short what each one is and what you recommend, then wait for his go.
-3. The owner's list (Session 18) is built through v52 and the Session 21 requests through v54; Session 22 adopted the ChatGPT update and built v58. **Next: v59 = step 1 of `docs/REORG_PLAN.md` (The Path)**, once the owner gives his go or changes the plan.
+3. Session 23 built v59a, v59, v60 and v61. **Next: v62 = the look pass** (`docs/REORG_PLAN.md` step 4: the owner's Vespara references in our colours — project popups, budget pie, ledger columns, power cards, logistics side panel, Codex A–Z, house popup, person file with the opinion bar), then v63 Family & Crew, v64 Underworld, v65 Finances.
 
 ## Open points — check these first
+
+**000. Session 23 (check in the game)**
+- [ ] **Open Projects:** Operations › Estate › Open Projects — the folds, ≤20 cards in LA (district menu), the card layout and the sheen; BUY IN → the receipt; 🤝 ask a contact (after joining one project); ✕ dismiss. Do the chain and the templates feel authentic? Are the finder's fee (2%) and the persuade chances right?
+- [ ] **The Path:** the pinned card at the top centre, GO, the step popup, Missions › The Path. Are the rewards right ($3,000 … $6M dirty, Underworld +4 … +25, seal ×3)?
+- [ ] **v60:** the Family tree and the Logistics map: is the top compact enough? Which page next for the frame?
+- [ ] **v61:** Missions in three sub-tabs; the Dossier pages in Codex › Story and the Press Room in Finances.
+- [ ] **Next — v62 the look pass** (REORG_PLAN step 4), including the owner's Budget page next to the Ledger (pie + drill-down rows, income / costs / profit, periods 1 m · 6 m · 1 y · 5 y · 10 y · all time).
 
 **00. Session 22 (check in the game)**
 - [ ] **The reorganisation plan** (`docs/REORG_PLAN.md`): the owner's go, or what to change. Start with v59 The Path.

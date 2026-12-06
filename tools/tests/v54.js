@@ -10,7 +10,7 @@ const box=async s=>p.evaluate(s=>{const e=document.querySelector(s);if(!e)return
 ok(await p.evaluate(()=>!!$("#fly54")&&getComputedStyle($("#lad53")).display==="none"),"the hover menu is ready; the ladder left the map");
 ok(await p.evaluate(()=>{const z=$("#zoomctl");return !z||getComputedStyle(z).display==="none";}),"the zoom buttons (+ - home) are gone");
 /* 1. every tab icon */
-const tabs=await p.evaluate(()=>[...$$("#tabs button[data-tab]")].map(b=>b.dataset.tab));let bad=[],cnt=0;
+const tabs=await p.evaluate(()=>[...$$("#tabs button[data-tab]")].filter(b=>b.offsetParent).map(b=>b.dataset.tab));let bad=[],cnt=0;
 for(const t of tabs){const bb=await box(`#tabs button[data-tab="${t}"]`);await p.mouse.move(bb.x,bb.y);await p.waitForTimeout(220);
 	r=await p.evaluate(()=>{const F=$("#fly54"),on=F.classList.contains("on"),fr=F.getBoundingClientRect();return {on,n:F.querySelectorAll("[data-g54]").length,r:fr.right,t:fr.top,b:fr.bottom};});
 	if(r.on){cnt++;if(!(r.r<=bb.l)||r.t<0||r.b>1440)bad.push(t);}await p.mouse.move(1200,700);await p.waitForTimeout(300);}
@@ -26,7 +26,7 @@ await p.mouse.click(gb.x,gb.y);await p.waitForTimeout(400);
 r=await p.evaluate(g=>({tab:G.ui.tab,s:g.slice(2),c:cur54("ops"),gone:!$("#fly54").classList.contains("on")}),g);
 console.log(JSON.stringify(r));ok(r.tab==="ops"&&r.c.sub===r.s,"a click on "+g+" opens that sub-tab straight away");ok(r.gone,"and closes the menu");
 /* sub-tab rows for every tab */
-r=await p.evaluate(()=>{const out=[];[...$$("#tabs button[data-tab]")].map(b=>b.dataset.tab).filter(t=>t!=="map").forEach(t=>{items54(t).forEach(it=>{go54(t,it.g);const c=cur54(t);if(G.ui.tab!==t||c.sub!==it.l||it.kids)out.push(t+"|"+it.l);});});return out;});
+r=await p.evaluate(()=>{const out=[];[...$$("#tabs button[data-tab]")].filter(b=>b.offsetParent).map(b=>b.dataset.tab).filter(t=>t!=="map").forEach(t=>{items54(t).forEach(it=>{go54(t,it.g);const c=cur54(t);if(G.ui.tab!==t||c.sub!==it.l||it.kids)out.push(t+"|"+it.l);});});return out;});
 ok(!r.length,"every sub-tab in every menu opens its own page "+r.slice(0,6).join(", "));
 /* the icon itself still opens the page */
 bb=await box('#tabs button[data-tab="fin"]');await p.mouse.click(bb.x,bb.y);await p.waitForTimeout(300);ok(await p.evaluate(()=>G.ui.tab==="fin"),"a click on the icon opens the page");

@@ -259,3 +259,11 @@ Reading tip: convert with `pandoc -t gfm --wrap=none` into the scratchpad and gr
 - 2026-12-06 (Session 22): version numbers v55 (San Diego), lc56 and lc57 were taken by the ChatGPT blocks; our next block was v58, the next is **v59**. [DECIDED]
 - 2026-12-06 (Session 22, owner): every summary box looks like The Flow's wide cards; names in reports are clickable. [DECIDED]
 - 2026-12-06 (Session 22): the reorganisation plan (`docs/REORG_PLAN.md`) — The Path, one card row, one-line filters, ＋ empty boxes, small pages as tile popups, 9 tabs. [PROPOSED]
+
+- 2026-12-06 (Session 23, owner): Projects move to Operations › Estate › Open Projects (no map; Continent › State › City folds; max 20 a city; banner cards; huge/mega shine). The Projects tab leaves the rail. [DECIDED]
+- 2026-12-06 (Session 23, owner): projects are not locked by growth level any more; a city's projects are known the day it opens (only Legal below −30 shuts the door). This supersedes the growth-level locks of v12. [DECIDED]
+- 2026-12-06 (Session 23, owner): the golden rule of projects — when a project opens, the next one in its slot is proposed (`chain59a`). [DECIDED]
+- 2026-12-06 (Session 23): ask a contact to buy in — chance 40 + relation × 0.6, sweeteners 10/25/50% → +15/30/45, finder's fee 2%. [PROPOSED]
+- 2026-12-06 (Session 23, owner's go on the plan): v59 The Path (step rewards by chapter $3,000 … $6M dirty, Underworld +4 … +25, chapter seal ×3 and +15) [PROPOSED amounts]; v60 page frame; v61 Missions = The Path · Jobs · The Circle, the Dossier tab removed. [DECIDED]
+- 2026-12-06 (Session 23, owner): next is a look pass over every tab and the main screen with the owner's Vespara ideas in our colours (v62), then Family & Crew, Underworld, Finances (v63–v65). [DECIDED]
+- 2026-12-06 (Session 23, owner): a Budget page next to the Ledger (income and costs split per pillar as a donut + rows, click to drill down: Holdings → branches, Crews → cities → crews, The Plug → running deals) and a period picker 1 month · 6 months · 1 year · 5 years · 10 years · all time on both — part of the v62 look pass (REORG_PLAN step 4). [DECIDED]

@@ -1,4 +1,4 @@
-# Golden Globe — the reorganisation plan (Session 22, 6 Dec 2026) [PROPOSED — waiting for the owner's go]
+# Golden Globe — the reorganisation plan (Session 22, 6 Dec 2026) [DECIDED — the owner's go, Session 23; v59–v61 built]
 
 **The owner:** "I feel like we have a good game but I feel lost and without a clear purpose that gives rewards while we build an empire … everything is so widely spread and hidden behind tab after tab … I need to scroll half a page down over a huge row of boxes and filters before I can even see what I want, and we fixed that in Operations."
 
@@ -41,13 +41,15 @@ The game has goals (168 steps in 9 groups), conquest steps (46 cities), city mas
 
 **Result:** 11 tabs → **9** (Map · Operations · Missions · Logistics · Family & Crew · Underworld · Finances · Projects · Codex, plus Menu), 46 sub-tabs → **about 27**, and the longest page goes from 6,000 px to one screen.
 
-## The order I would build it (one version at a time, old saves upgrade by themselves)
+## The order (status, Session 23)
 
-1. **v59 — The Path:** the spine, the pinned next step on the main screen, rewards and seals. This is the biggest fix for "lost, no purpose".
-2. **v60 — the page frame:** one card row, the one-line filter bar and the ＋ empty boxes as shared helpers. Applied to the owner's three examples first: the Family tree, the Logistics map and the Projects map.
-3. **v61 — Missions and Dossier merged** (The Path, Jobs, The Circle; the Story to the Codex).
-4. **v62 — Family & Crew** (Social life in from Reputation; People as one roster; Organisation in two tabs).
-5. **v63 — Underworld** (district-first Streets; Who's Who as one table; Relations).
-6. **v64 — Finances** (the Books with laundering; Law with Officials and the Press Room; Cases as one list) and the Reputation tab removed.
+1. **v59 — The Path:** built (the pinned step, rewards, seals, Missions › The Path). Before it, **v59a** moved Projects to Operations › Estate › Open Projects (the owner's request; the Projects row below is replaced by it).
+2. **v60 — the page frame:** built (`row60`, `sel60`); applied to the Family tree and the Logistics map.
+3. **v61 — Missions and Dossier merged:** built (The Path, Jobs, The Circle; the Story to the Codex; the Press Room to Finances).
+4. **v62 — the look pass (owner, Session 23):** every tab and the main screen, with the owner's references in our dark Underworld colours: the project popups (Join the project / Shares bought / Ask a contact), a budget pie for The Books, the monthly ledger in columns with folding rows, power cards (rank number, crest, war / alliance chips, stat boxes with bars), the logistics side panel on the map, the Codex as an A–Z list of cards with a search, the house (household) popup, the person file with the opinion bar. Compact, no extra text, colour that says something, and the Operations simplicity.
+   - **The Budget (owner, 2026-12-06, Vespara Budget picture):** a page next to the Ledger in Finances. Left a donut "THE SPLIT" of income per pillar (Holdings, Street Crews, The Plug bulk deals, Affiliates, Heists, Projects, …) with a legend; right one row per pillar (icon, %, money, a committed · spent · free style bar, a status chip). A click on a row drills down: Holdings → each branch with % and money; Crews → cities → crews; The Plug → the running deals. The same split for costs (a toggle Income · Costs · Profit). A period picker on both the Budget and the Ledger: 1 month · 6 months · 1 year · 5 years · 10 years · all time (needs the monthly book entries kept long enough: `G.v36.led` must keep every month, or yearly roll-ups for older ones).
+5. **v63 — Family & Crew** (Social life in from Reputation; People as one roster; Organisation in two tabs).
+6. **v64 — Underworld** (district-first Streets; Who's Who as one table; Relations).
+7. **v65 — Finances** (the Books with laundering; Law with Officials; Cases as one list) and the Reputation tab removed.
 
 The rail's hover menus (v54), `manage()` links and the map window commands follow every move, so every old link still lands on the new home.
