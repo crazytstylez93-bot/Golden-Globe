@@ -1,6 +1,8 @@
-# Golden Globe — Handover (Session 27, v63–v68 on the work branch, 6 Dec 2026)
+# Golden Globe — Handover (Session 28, v63–v69 on the work branch, 6 Dec 2026)
 
-**State (Session 27, later — newest):** chat 4 of 5 is done; **v67 Finances and v68 One choice a month + small rewards are built and pushed on the work branch `ccr-28ae8aa6-s9ns9j`, not merged** (v63–v66 are there too). v68: on the 12th of every month the Don's decision arrives — one popup, two to four answers with the price on each card, stamped and remembered, the Consigliere answers what is left; money counts up in the top bar, DEAL CLOSED / SOLD stamps, a gold flash on a Path step. Next: **v69 The look pass, round 2 + v70 Balance and the first hour** in a new chat.
+**State (Session 28 — newest):** **v69 The look pass, round 2 is built and pushed on the work branch `ccr-28ae8aa6-s9ns9j`, not merged** (v63–v68 are there too): every popup shares one frame, Operations has five sub-tabs, empty pages end with a ＋ box. Next: **v70 Balance and the first hour**.
+
+**State (Session 27, later):** chat 4 of 5 is done; **v67 Finances and v68 One choice a month + small rewards are built and pushed on the work branch `ccr-28ae8aa6-s9ns9j`, not merged** (v63–v66 are there too). v68: on the 12th of every month the Don's decision arrives — one popup, two to four answers with the price on each card, stamped and remembered, the Consigliere answers what is left; money counts up in the top bar, DEAL CLOSED / SOLD stamps, a gold flash on a Path step. Next: **v69 The look pass, round 2 + v70 Balance and the first hour** in a new chat.
 
 **State (Session 27 — newest):** **v67 Finances is built and pushed on the work branch `ccr-28ae8aa6-s9ns9j`, not merged** (v63–v66 are there too). Finances has four sub-tabs: The Books (with Laundering and Dirty Cash) · Loans & Stocks · Law (with the Officials and the Press Room) · Cases. The Reputation tab is gone: nine tabs on the rail; its pages are the ⚖️ / ☠ number cards, the map panel and Family & Crew › Social life › Our Estates. Every number in the top bar (Dirty, Clean, Legal, Underworld, Heat, People) has a hover card and a click breakdown. Next: **v68 One choice a month + small rewards**.
 
@@ -55,7 +57,7 @@ Build new popups with the v62 helpers (`pop62`, `chip62`, `ring62`, `bar62`, `li
 | 3 (26) | **v66 Underworld** ✅ built | REORG_PLAN step 6, plus the district card on the map and the officials map |
 | 4 (27) | **v67 Finances** ✅ built | REORG_PLAN step 7, number cards for money, heat and people, and the Reputation tab removed |
 | 4 (27) | **v68 One choice a month + small rewards** ✅ built | The Don's monthly decision; money that counts up, stamps, a gold flash |
-| 5 (29) | **v69 The look pass, round 2** | Old popups into the v62 frame; Operations, Logistics, Missions, Codex and Menu checked against the six rules |
+| 5 (29) | **v69 The look pass, round 2** ✅ built | Old popups into the v62 frame; Operations, Logistics, Missions, Codex and Menu checked against the six rules |
 | 5 (29) | **v70 Balance and the first hour** | Play the first two game years; tune the Path, prices and rewards; the new-player flow |
 
 **v63: Clean-up (chat 1, Session 25). ✅ Built — see SESSION_NOTES › Session 25.**
@@ -131,6 +133,11 @@ Build new popups with the v62 helpers (`pop62`, `chip62`, `ring62`, `bar62`, `li
 - **Done when:** the owner has played the first hour and agrees.
 
 ## Open points — check these first
+
+**0000000. Session 28 (check in the game)**
+- [ ] **v69 one frame:** open a few old popups (a building, an organisation, the ledger, a person). Is the frame right everywhere?
+- [ ] **v69 Operations in five:** Business · Estate · Farms & Labs · The Flow · Stock. Good names?
+- [ ] **v69 left:** Relations as one table, the Connections Board and the two ledgers as tile popups, Cases as one list. Still wanted?
 
 **000000. Session 27 (check in the game)**
 - [ ] **v68 The Don's decision:** is the 12th right, and one a month enough? Read a few questions: is the tone right (20 in the pool; more are easy to add)?
@@ -330,7 +337,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 ## After each request, update
 
-1. **Game change:** smallest safe change as a new version block in `GOLDEN_GLOBE.html` (next: **v69**, a new block placed just before `boot();` at the end of the last game script, after v58; wrap older functions, never rewrite them). The v25–v31 blocks were built from scratch files that are gone — edit the HTML directly from now on. New state gets a default in `newState` and in `upgrade` (old saves must load by themselves).
+1. **Game change:** smallest safe change as a new version block in `GOLDEN_GLOBE.html` (next: **v70**, a new block placed just before `boot();` at the end of the last game script, after v58; wrap older functions, never rewrite them). The v25–v31 blocks were built from scratch files that are gone — edit the HTML directly from now on. New state gets a default in `newState` and in `upgrade` (old saves must load by themselves).
 2. **Test** in headless Chromium from `file://` (main window and `#map` window): no page errors on any tab, the changed screens screenshotted, a month run (`dayTick` over 30+ days), an old-save load. Check speed after big changes (open < 1 s; a day ≈ 3 ms early, < 40 ms at 19,000 people; maps 55–60 fps) with `tools/tests/audit30.js` for a heavy game.
 3. **Pages:** every new page follows the Bribes & Law pattern and has a TUTOR ⓘ entry (`TUTOR["tab|Sub"]`); new actions started in the map window go through `CMDS`.
 4. **Docs:** add a `## Session N` entry to `docs/SESSION_NOTES.md`; dated decisions to `docs/DECISIONS.md`; the touched section of `docs/DESIGN.md`; GOLDEN_RULES only for a new rule.

@@ -719,3 +719,8 @@ Four sub-tabs: Streets (one district at a time) · Who's Who (one roster) · Rel
 - **Fitting:** six questions need a fact to be true the day they are drawn (heat ≥ watched, dirty money four times the clean, an open Council request, a rival with 30%+ of our hottest district, an open case, crew loyalty below 55); the rest are neighbourhood life (the feast, the widow, the church roof, a wedding, a reporter, the tax office…). Tone: The Godfather — duty, face, favours.
 - **Prices [PROPOSED]:** small ≈ 1% and big ≈ 4% of the money held, fixed when drawn. Effects stay small so a decision colours the month without deciding the game.
 - **Small rewards:** counting money, a red double-ruled stamp, a gold flash — each under 1.5 s, transform and opacity only, never in the way of a click.
+
+### v69 The look pass, round 2 (Session 28)
+- **One frame.** Dark panel, thin gold border, four gold corner marks, a bordeaux title bar, a foot bar with the buttons right, one ✕ top right. Old popups get it through the adapter; new popups are written with `pop62`. Story popups are the one exception (poster art, A–D).
+- **Empty pages.** The page's own sentence stays; below it a dashed gold box: a title, one line, one green button.
+- **Operations.** Business · Estate · Farms & Labs · The Flow · Stock.

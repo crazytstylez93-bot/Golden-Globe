@@ -23528,6 +23528,58 @@ const _sd=sold45;sold45=function(){let n=0;try{n=G.v45.sold.length;}catch(e){}co
 const _py=pay59;pay59=function(S,quiet){const r=_py.apply(this,arguments);try{if(!quiet)flash68();}catch(e){}return r;};}
 /* ===== end v68 ===== */
 
+
+
+
+/* ===== v69: the look pass, round 2 (Session 28) =====
+   1. One frame for every popup: any popup that is not built with pop62 gets the v62 frame when it opens (frame69: gold corners, the
+      dark red title bar, the sticky foot, one ✕ top right that does what the popup's own Close does). Story popups keep their poster
+      art and A–D choices. Nothing inside the old popups is rebuilt, so every button keeps working.
+   No new saved state. */
+const V69={};
+function frame69(){const m=$("#modal");if(!m)return;const p=m.querySelector(":scope > .pop");if(!p||p.dataset.f69)return;p.dataset.f69=1;
+	if(p.classList.contains("p62"))return;if(p.querySelector(":scope > .art")){p.classList.add("story69");return;}
+	p.classList.add("f69");["tl","tr","bl","br"].forEach(k=>{const i=document.createElement("i");i.className="cr62 "+k;p.appendChild(i);});
+	const hd=p.querySelector(":scope > .head")||p.querySelector(":scope > h2, :scope > h3");if(hd)hd.classList.add("hd69");
+	const ft=p.querySelector(":scope > .foot");if(ft)ft.classList.add("ft69");
+	/* one ✕: only where a title bar makes room for it and the popup has none of its own */
+	if(hd&&hd.classList.contains("head")&&!p.querySelector(".x62")&&![...p.querySelectorAll("button")].some(b=>/^[✕✖×]$/.test(b.textContent.trim()))){const x=document.createElement("button");x.className="x62 x69";x.title="Close";x.textContent="✕";
+		x.onclick=e=>{e.stopPropagation();const c=p.querySelector("#alClose")||[...p.querySelectorAll(":scope > .foot button, :scope > .foot .btn")].find(b=>/^(close|done|ok|back to the game)$/i.test(b.textContent.trim()));if(c)c.click();else m.classList.remove("on");};p.appendChild(x);}}
+(()=>{const m=$("#modal");if(!m)return;try{new MutationObserver(()=>{try{frame69();}catch(e){console.warn("v69",e);}}).observe(m,{childList:true});}catch(e){}})();
+
+/* ---------- Operations: five sub-tabs instead of seven (page rule 6) ---------- */
+const OPS69=[["Business",["Catalogue","Holdings"]],["Estate",null],["Farms & Labs",["Farms","Labs","Research"]],["The Flow",null],["Stock",null]];
+(()=>{const M=MERGE26.ops;if(!M)return;const old=n=>(M.find(m=>m[0]===n)||[n,[]])[1],all=[];M.forEach(m=>m[1].forEach(x=>all.push(x)));
+	const want=OPS69.map(([n,l])=>[n,(l||old(n)).filter(x=>all.includes(x))]).filter(m=>m[1].length);const got=[];want.forEach(m=>m[1].forEach(x=>got.push(x)));
+	if(all.some(x=>!got.includes(x)))return;/* never lose a page */
+	M.splice(0,M.length,...want);SUBS.ops=M.map(m=>m[0]);Object.keys(OLDSUB26).forEach(k=>{if(k.startsWith("ops|"))delete OLDSUB26[k];});M.forEach(m=>m[1].forEach(o=>OLDSUB26["ops|"+o]=m[0]));
+	Object.assign(OLDSUB26,{"ops|Street":"The Flow","ops|Street Lines":"The Flow","ops|The Street":"The Flow"});
+	TUTOR["ops|Business"]="This page holds Catalogue · Holdings — click a tile to open it. The Catalogue is where you buy: every company and building by holding. Holdings shows what you own, who sits on each board and what each branch earns. "+(TUTOR["ops|Catalogue"]||"");
+	TUTOR["ops|Farms & Labs"]="This page holds Farms · Labs · Research — click a tile to open it. Farms grow the raw product, labs turn it into what the street sells, research makes a lab better instead of producing. "+(TUTOR["ops|Farms"]||"");
+	if(!ICON26.Catalogue)ICON26.Catalogue="🛒";if(!ICON26.Research)ICON26.Research="🔬";})();
+{const _up=upgrade;upgrade=function(o){o=_up(o);try{const u=o.ui||{};if(u.sub&&u.sub.ops){const s=u.sub.ops,S=u.sec26=u.sec26||{};const to={Catalogue:"Business",Holdings:"Business",Farms:"Farms & Labs",Labs:"Farms & Labs"}[s];if(to){u.sub.ops=to;S["ops|"+to]=s;}}}catch(e){}return o;};}
+/* ---------- every page has its ⓘ ---------- */
+(()=>{const T={
+"missions|Jobs":"This page holds Now · Heists · Contracts · Intel · Reports — click a tile to open it. Now shows the teams that are out, the offers that came in and the rival spots worth hitting. Heists and Contracts are the jobs you can plan: pick the team, read the risk, send them. Intel is everything scouting has found; Reports keeps how each job ended.",
+"missions|The Circle":"This page holds Cells · Prisoners · The Council · Sit-downs — click a tile to open it. Cells are the places where someone can be held and who is in them. The Council judges our own people: bring a charge, twelve chairs vote, the Pope votes last. Sit-downs settle things with other tables without blood.",
+"codex|Encyclopedia":"This page holds A–Z · Search — click a tile to open it. A–Z lists every word the game uses with a short meaning and a link to its page. Search finds a person, a building, a place or a rule by name.",
+"codex|Story":"This page holds Story Paths · Journal · Front Pages · Epilogue · Blood Rules — click a tile to open it. Story Paths are the open storylines and how far each is. The Journal keeps what happened, Front Pages the newspapers you made, the Epilogue how it all ends. The Blood Rules are the six laws of La Cattedrale."};
+Object.keys(T).forEach(k=>{if(!TUTOR[k])TUTOR[k]=T[k];});})();
+/* ---------- an empty page ends with a ＋ box that leads somewhere (page rule 3) ---------- */
+const EMPTY69={
+"missions|Now":[/No scouted rival spots yet/,"Nothing to hit yet","Scout a district from the map and the targets appear here.","＋ Scout a district",()=>showTab("map")],
+"missions|Intel":[/Nothing scouted yet/,"The wall is empty","Open a district on the map and send someone to scout it.","＋ Scout a district",()=>showTab("map")],
+"missions|Reports":[/No reports yet/,"No job has come back yet","Plan a first job; its report lands here.","＋ Plan a job",()=>manage("missions","Heists")],
+"missions|Cells":[/No trap house, safe house, warehouse, farm or boat yet/,"No place to hold anyone","A trap house is the cheapest place with a back room.","＋ Get a trap house",()=>manage("ops","Trap Houses")],
+"codex|dossier:Story Paths":[/No open story paths yet/,"No storyline is open yet","They open as you walk the Path.","＋ Open the Path",()=>manage("missions","The Path")],
+"codex|dossier:Front Pages":[/No front pages yet/,"No newspaper has written about you yet","Big moments on the Path make the front page.","＋ Open the Path",()=>manage("missions","The Path")]};
+function sec69(t){const s=G.ui.sub[t],m=merged26(t,s);if(!m)return s;const k=(G.ui.sec26||{})[t+"|"+s];return m[1].includes(k)?k:m[1][0];}
+function empty69(t){try{if(MAPWIN||!MERGE26[t])return;const v=$("#v-"+t);if(!v||v.querySelector(".add69"))return;const k=t+"|"+sec69(t),E=EMPTY69[k];if(!E||!E[0].test(v.textContent))return;
+	const d=document.createElement("div");d.className="add69";d.innerHTML=`<b>${E[1]}</b><span>${E[2]}</span><button class="buy g" data-add69="${k}">${E[3]}</button>`;v.appendChild(d);
+	d.querySelector("button").onclick=()=>{try{E[4]();}catch(e){console.warn("v69",e);}};}catch(e){console.warn("v69",e);}}
+{const _rp=renderPage;renderPage=function(id){const r=_rp.apply(this,arguments);try{empty69(id);if(id==="logistics"&&!MAPWIN){const v=$("#v-logistics");if(v&&sec69("logistics")==="Fleet")row60(v);}}catch(e){console.warn("v69",e);}return r;};}
+/* ===== end v69 ===== */
+
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -24216,6 +24268,22 @@ body.v47 #path59{left:1236px;transform:none;width:400px}body.v47 #path59.off67{d
 @keyframes up68{0%{transform:scale(1)}30%{transform:scale(1.12)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.p62.d68 .stp68,#fx68 .st68,#fx68 .fl68,#info47 .stat.up68 b{animation:none}#fx68{display:none}}
 /* end v68 css */
+/* v69: the look pass, round 2 */
+#modal .pop.f69{position:relative;border-radius:14px!important;border:1px solid #9a7744!important;background:linear-gradient(180deg,#221512,#0f0908)!important;box-shadow:0 20px 70px #000d,inset 0 0 50px #8a1e1a14,inset 0 0 0 1px #c9a24a1a!important}
+#modal .pop.f69>.cr62{position:absolute;width:18px;height:18px;border:0 solid #e2c271;pointer-events:none;z-index:7;opacity:.85}
+#modal .pop.f69>.cr62.tl{left:5px;top:5px;border-width:2px 0 0 2px;border-top-left-radius:6px}
+#modal .pop.f69>.cr62.tr{right:5px;top:5px;border-width:2px 2px 0 0;border-top-right-radius:6px}
+#modal .pop.f69>.cr62.bl{left:5px;bottom:5px;border-width:0 0 2px 2px;border-bottom-left-radius:6px}
+#modal .pop.f69>.cr62.br{right:5px;bottom:5px;border-width:0 2px 2px 0;border-bottom-right-radius:6px}
+#modal .pop.f69>.head.hd69{background:repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 3px),linear-gradient(90deg,#3d0f12,#1d1210 55%,#150e0c)!important;border-bottom:1px solid #5a2a26!important;padding-right:58px!important}
+#modal .pop.f69>.head.hd69 :is(h2,h3,h4){color:#f3e6c8!important;letter-spacing:.02em}
+#modal .pop.f69>:is(h2,h3).hd69{color:#f3e6c8!important;padding-right:52px;padding-bottom:10px;border-bottom:1px solid #5a2a26}
+#modal .pop.f69>.foot.ft69{background:linear-gradient(180deg,#150d0b00,#150d0b 30%)!important;border-top:1px solid #5a2a2680!important}
+#modal .pop.f69>.x69{position:absolute;top:10px;right:12px;z-index:8;width:36px;height:36px;border-radius:9px;border:1px solid #80633e;background:#1a1210;color:#efe2c8;font-size:16px;cursor:pointer;margin:0;padding:0}
+#modal .pop.f69>.x69:hover{border-color:#e2c271;color:#fff}
+.add69{margin:22px auto 8px;max-width:560px;padding:20px 24px;border:1.5px dashed rgba(200,164,90,.55);border-radius:10px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center;background:rgba(200,164,90,.05)}
+.add69 b{font-size:17px;letter-spacing:.04em;color:#e8d5a3}.add69 span{font-size:14px;color:#cdbf9e}.add69 .buy{margin-top:6px}
+/* end v69 css */
 </style>
 </body>
 </html>

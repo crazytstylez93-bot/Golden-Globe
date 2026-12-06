@@ -957,3 +957,13 @@ Nothing new in the game. Every failing check was traced to "the game is wrong" o
 - **Remembered:** `answer68` pushes to `G.v68.hist`, the popup redraws in place with the DECIDED stamp; 📜 Past decisions (`hist68`) lists and reopens them. Unanswered, it is a Needs-you card (`needsAll64` / `go64` wrappers); when the month turns the Consigliere takes the last answer.
 - **Small rewards:** `count68` / `paint68` (the `renderTop` wrapper; the number's own text node counts up, class `up68`), `stamp68` (wrappers of `accept36` and `sold45`), `flash68` (the `pay59` wrapper), all in `#fx68` (no clicks, cleans up after itself); `fxOk68` turns everything off for reduced motion, the map window and quiet runs.
 - **Tests:** new `v68.js` (26 checks: the pool, the 12th, the popup, the price paid, twelve months = twelve different decisions, the Consigliere, the rewards, reduced motion, an old save). Whole battery green (50 of 50).
+
+## Session 28 (6 Dec 2026) — v69 and v70
+
+**v69 The look pass, round 2** (a block before `boot();`; no new state).
+- **One frame for every popup:** a MutationObserver on `#modal` calls `frame69()` for each new `.pop`. A `p62` popup is left alone; a popup with `.art` (story) gets `story69` and nothing else; every other popup gets class `f69`, the four `.cr62` corners, `.hd69` on its `.head` (or first heading), `.ft69` on its `.foot`, and a ✕ (`.x69`, clicks `#alClose` or the foot's Close) only when it has a title bar and no ✕ of its own. CSS `/* v69: the look pass, round 2 */`.
+- **Operations in five:** `OPS69` regroups `MERGE26.ops` (never drops a page: it backs out if a section would be lost), `OLDSUB26` rebuilt, `upgrade` wrapper for saves standing on Catalogue / Holdings / Farms / Labs, TUTOR for the two new sub-tabs.
+- **Page rules:** TUTOR for `missions|Jobs`, `missions|The Circle`, `codex|Encyclopedia`, `codex|Story`; `EMPTY69` + `empty69(tab)` (a `renderPage` wrapper) appends the `.add69` box when the page's own empty sentence is on it; `row60` on Logistics › Fleet. `sec69(tab)` = the open section.
+- **Checked:** Operations, Logistics, Missions, Codex (3–5 sub-tabs, an ⓘ, one row of ≤6 cards, no sideways scroll); Menu has no sub-tabs and passed as it is. Reference screenshots added to `docs/reference/v62/` (`v69_*.jpg`).
+- **Left:** Relations as one table, tile popups for the Connections Board and the ledgers, Cases as one list (see DECISIONS).
+- **Tests:** new `v69.js` (10 checks). Whole battery run.
