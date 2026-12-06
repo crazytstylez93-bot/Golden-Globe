@@ -6201,7 +6201,7 @@ function v9RecruitPage(){
 			return `<div class="v9cand ${hired?"done":""}"><div><b>${esc(c.n)}</b> ${c.st[4]?`<span class="pill ok" title="${esc(c.st[4][0])}">★ buff</span>`:""}<br><span class="small">⚔️${c.st[0]} 🥷${c.st[1]} 🚗${c.st[2]} 🗣️${c.st[3]} · ❤️ ${c.loy}</span><br><span class="small muted">${c.roles.map(r=>ROLES[r][0]+" "+ROLES[r][1]).join(" · ")}${c.gang?" · ex-"+esc(FAC[c.gang].n):""}</span>${c.st[4]?`<br><i class="small">${esc(c.st[4][0])}</i>`:""}</div>
 			${hired?`<span class="stampmini">HIRED</span>`:`<button class="buy ${can?"g":"r"}" data-hire="${esc(c.id)}">HIRE ${money(c.fee)}</button>`}</div>`;}).join("")}
 		</div>`;}).join("")}</div>`;
-	if(mine.length) h+=`<h3 style="margin-top:16px">Your recruits</h3>`+T(["Name","From","Skills","Loyalty","Wage","Roles","Status"],mine.map(n=>{const x=R[n],S=RSRC.find(s=>s.id===x.src),s=cs(n),st=crewStatus(n);return [`<b>${esc(n)}</b>`,S.ic+" "+esc(S.n),`⚔️${s[0]} 🥷${s[1]} 🚗${s[2]} 🗣️${s[3]}`,x.loy,money(x.wage),x.roles.map(r=>ROLES[r][0]).join(" "),st==="idle"?`<span class="pill ok">free</span>`:`<span class="pill lock">${esc(st)}${G.crewState[n]&&G.crewState[n].until<1e8?" till "+fmtDate(G.crewState[n].until,1):""}</span>`];}));
+	if(mine.length) h+=`<h3 style="margin-top:16px">Your recruits</h3>`+T(["Name","From","Skills","Loyalty","Wage","Roles","Status"],mine.map(n=>{const x=R[n],S=RSRC.find(s=>s.id===x.src)||{ic:"👤",n:"—"},s=cs(n),st=crewStatus(n);return [`<b>${esc(n)}</b>`,S.ic+" "+esc(S.n),`⚔️${s[0]} 🥷${s[1]} 🚗${s[2]} 🗣️${s[3]}`,x.loy,money(x.wage),(x.roles||[]).map(r=>(ROLES[r]||[r])[0]).join(" "),st==="idle"?`<span class="pill ok">free</span>`:`<span class="pill lock">${esc(st)}${G.crewState[n]&&G.crewState[n].until<1e8?" till "+fmtDate(G.crewState[n].until,1):""}</span>`];}));
 	return h;
 }
 function v9CrewsPage(){
@@ -25911,7 +25911,9 @@ const V82={rung:[15,30,60,120,250,500,1000,2000,5000],   /* a cartel's deal size
 	favRel:25,                  /* a favour can be asked from this relation up */
 	muscleDays:7,               /* days an affiliate set is busy after a dirty job */
 	gridMin:150};               /* the smallest card a ranking draws, in pixels of width */
-function v82Fix(o){o.v82=o.v82||{};const V=o.v82;V.done=V.done||{};V.tb=V.tb||{};V.fav=V.fav||{};V.rel=V.rel||{};V.ms=V.ms||{};V.seq=V.seq||0;V.log=V.log||[];return V;}
+function v82Fix(o){o.v82=o.v82||{};const V=o.v82;V.done=V.done||{};V.tb=V.tb||{};V.fav=V.fav||{};V.rel=V.rel||{};V.ms=V.ms||{};V.seq=V.seq||0;V.log=V.log||[];
+	/* old saves: a running deal had no end; it gets one two months out (the same rule monthly36 applies) */
+	try{((o.v36||{}).ord||[]).forEach(x=>{if(!x.end){x.term=x.term||3;x.end=firstAfter82(Math.floor(o.t||0),x.side==="sell"?1:2);}});}catch(e){}return V;}
 {const _ns=newState;newState=function(){const o=_ns.apply(this,arguments);try{v82Fix(o);}catch(e){}return o;};const _up=upgrade;upgrade=function(o){const r=_up.apply(this,arguments);try{v82Fix(r||o);}catch(e){}return r;};}
 function log82(t){const V=v82Fix(G);V.log.unshift({d:Math.floor(G.t),t});V.log=V.log.slice(0,80);}
 const ACT82={};
@@ -26455,12 +26457,13 @@ function muscleRaw82(aid,noPush){const a=G.v30.aff.find(x=>x.id===aid);if(!a)ret
 {const _rpl=renderPlanner;renderPlanner=function(){try{const id=G.ui.pre82;if(id&&typeof PLAN!=="undefined"&&PLAN&&HIT39.includes(PLAN.act)&&!PLAN.pre82){PLAN.pre82=1;const a=G.v30.aff.find(x=>x.id===id);if(a&&!busy39(a)&&a.mem>=V39.set)PLAN.sets39=[...new Set([...(PLAN.sets39||[]),id])];G.ui.pre82="";}}catch(e){}return _rpl.apply(this,arguments);};}
 /* a dirty job by a set: WHO = aff:<id> */
 function musFree82(){return G.v30.aff.filter(a=>!busy39(a)&&a.mem>=V39.set);}
-{const _w=who46;who46=function(k,T,pick_){if(arguments.length>2&&typeof pick_==="string"&&pick_.startsWith("aff:")&&T&&T[3].includes("crew")){const a=musFree82().find(x=>x.id===pick_.slice(4));if(a)return {id:"aff:"+a.id,l:"🤝 "+a.n+" (muscle)",team:[],sk:V82.musSk+a.lvl,aff:a.id};}return _w.apply(this,arguments);};
-const _pb=pickBox46b;pickBox46b=function(n,k,T,w){let h=_pb.apply(this,arguments);try{if(T[3].includes("crew")){const A=musFree82();const box=`<div class="mu82"><h5>🤝 AFFILIATES — MUSCLE ${ii("A set of your affiliates does it: nobody of ours touches it and the dirt stays theirs. They are no specialists (skill "+V82.musSk+" + their level), the set is out for "+V82.muscleDays+" days, and a job gone wrong costs their loyalty.")}</h5><div class="pkl46b">${A.length?A.slice(0,12).map(a=>{const on=w&&w.aff===a.id;return `<label class="pk46b sp ${on?"on":""}"><input type="radio" name="ps46b" data-pa82="${esc(a.id)}|${esc(k)}|${esc(n)}" ${on?"checked":""}><b>🤝 ${esc(a.n)}</b><span>${a.mem} men · lvl ${a.lvl} · ${k==="kill"?"🔫":"💪"} ${V82.musSk+a.lvl}</span></label>`;}).join(""):`<p class="small">No affiliate set is free. <a class="lnk" data-go82m="crew|Affiliates">🤝 Recruiting › Affiliates</a></p>`}</div></div>`;const i=h.lastIndexOf("</div></div>");h=h.slice(0,i)+box+h.slice(i);}}catch(e){console.warn("v82 pick",e);}return h;};
+{const _w=who46;who46=function(k,T,pick_){if(arguments.length>2&&typeof pick_==="string"&&pick_.startsWith("aff:")&&T&&T[3].includes("crew")){const a=musFree82().find(x=>x.id===pick_.slice(4));if(a)return {id:"aff:"+a.id,l:"🤝 "+a.n+" (muscle)",team:[],sk:V82.musSk+a.lvl,aff:a.id};}
+	const r=_w.apply(this,arguments);try{if(T&&T[3].includes("crew")){const mk=a=>({id:"aff:"+a.id,l:"🤝 "+a.n+" (muscle)",team:[],sk:V82.musSk+a.lvl,aff:a.id});if(arguments.length>2){if(!r){const a=musFree82()[0];if(a)return mk(a);}}else if(Array.isArray(r))return r.concat(musFree82().map(mk));}}catch(e){}return r;};
+const _pb=pickBox46b;pickBox46b=function(n,k,T,w){let h=_pb.apply(this,arguments);try{if(T[3].includes("crew")){const A=musFree82();const box=`<div class="mu82"><h5>🤝 AFFILIATES — MUSCLE ${ii("A set of your affiliates does it: nobody of ours touches it and the dirt stays theirs. They are no specialists (skill "+V82.musSk+" + their level), the set is out for "+V82.muscleDays+" days, and a job gone wrong costs their loyalty.")}</h5><div class="pkl46b">${A.length?A.slice(0,12).map(a=>{const on=w&&w.aff===a.id;return `<label class="pk46b sp ${on?"on":""}"><input type="radio" name="ps46b" data-pa82="${esc(a.id)}|${esc(k)}|${esc(n)}" ${on?"checked":""}><b>🤝 ${esc(a.n)}</b><span>${a.mem} men · lvl ${a.lvl} · ${k==="kill"?"🔫":"💪"} ${V82.musSk+a.lvl}</span></label>`;}).join(""):`<p class="small">No affiliate set is free. <a class="lnk" data-go82m="crew|Affiliates">🤝 Recruiting › Affiliates</a></p>`}</div></div>`;const i=h.lastIndexOf("</div>");h=h.slice(0,i)+box+h.slice(i);}}catch(e){console.warn("v82 pick",e);}return h;};
 document.addEventListener("change",e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.pa82)return;const [id,k,...rest]=t.dataset.pa82.split("|");try{BL46.w[k]="aff:"+id;blood46(rest.join("|"));}catch(er){console.warn(er);}});
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-go82m]");if(!t)return;$("#modal").classList.remove("on");const [a,b]=t.dataset.go82m.split("|");manage(a,b);});
 const _o=ACT46.order;ACT46.order=function(n,k,tid,wid,pl){const n0=G.v46.jobs.length,r=_o.apply(this,arguments);try{if(typeof wid==="string"&&wid.startsWith("aff:")&&G.v46.jobs.length>n0){const a=G.v30.aff.find(x=>x.id===wid.slice(4)),J=G.v46.jobs[G.v46.jobs.length-1];if(a&&J){a.busy39=Math.max(J.d1,G.t+V82.muscleDays);a.job82=1;}}}catch(e){}return r;};
-const _rs=res46;res46=function(J){const r=_rs.apply(this,arguments);try{if(J&&String(J.who).startsWith("aff:")){const a=G.v30.aff.find(x=>x.id===J.who.slice(4)),h=G.v46.hist[0],ok=!!(h&&h.n===J.n&&h.ok);if(a){a.loy=clamp(a.loy+(ok?V82.musOk:-V82.musFail),0,100);if(!ok&&a.mem>V39.set)a.mem--;if(a.busy39<=G.t){delete a.busy39;delete a.job82;}log82(`${ok?"✅":"❌"} ${a.n} did a dirty job (${J.n}).`);}}}catch(e){}return r;};}
+const _rs=res46;res46=function(J){const r=_rs.apply(this,arguments);try{if(J&&String(J.who).startsWith("aff:")){const a=G.v30.aff.find(x=>x.id===J.who.slice(4)),h=G.v46.hist[0],ok=!!(h&&h.n===J.n&&h.ok);if(a){a.loy=clamp(a.loy+(ok?V82.musOk:-V82.musFail),0,100);if(!ok&&a.mem>V39.set)a.mem--;delete a.job82;if(typeof a.busy39==="number"&&a.busy39<=G.t)delete a.busy39;log82(`${ok?"✅":"❌"} ${a.n} did a dirty job (${J.n}).`);}}}catch(e){}return r;};}
 /* the three-column panel: the middle grid picks its density, the lists their columns */
 FILL79.tri82=p=>{const g=p.querySelector(".tg82"),mid=p.querySelector(".tm82b");if(g&&mid){g.className="tg82";const N=g.children.length;if(N){const head=[...mid.children].filter(x=>x!==g).reduce((s,x)=>s+x.offsetHeight+6,0),H=mid.clientHeight-head-12,W=g.clientWidth,gap=8,D=[[240,128],[210,98],[180,64],[150,30]];let pick_=D.length-1,cols=1;
 	for(let i=0;i<D.length;i++){const c=Math.max(1,Math.floor((W+gap)/(D[i][0]+gap))),rows=Math.ceil(N/c);if(rows*D[i][1]+(rows-1)*gap<=H){pick_=i;cols=c;break;}cols=c;}
@@ -26472,8 +26475,8 @@ FILL79.tri82=p=>{const g=p.querySelector(".tg82"),mid=p.querySelector(".tm82b");
 const RG82=["law","pol","biz"];
 function role82(r){return String((r.r&&r.r.rk)||"").replace(/^\S+\s/,"");}
 function stars82(ro){return clamp(10-(ro||9),1,6);}
-function scope82(r){const pl=(r.r&&r.r.pl)||[];return /federal/.test(pl[2]||"")||(!pl[2]&&pl[1])?0:/statewide/.test(pl[3]||"")?1:2;}
-function roleSort82(a,b){return (a.r.ro||9)-(b.r.ro||9)||scope82(a)-scope82(b)||(b.r.pay?1:0)-(a.r.pay?1:0)||String(a.r.sub||"").localeCompare(String(b.r.sub||""))||a.n.localeCompare(b.n);}
+function reach82(r){const pl=(r.r&&r.r.pl)||[];return /federal/.test(pl[2]||"")||(!pl[2]&&pl[1])?0:/statewide/.test(pl[3]||"")?1:2;}
+function roleSort82(a,b){return (a.r.ro||9)-(b.r.ro||9)||reach82(a)-reach82(b)||(b.r.pay?1:0)-(a.r.pay?1:0)||String(a.r.sub||"").localeCompare(String(b.r.sub||""))||a.n.localeCompare(b.n);}
 function rolesDraw82(p,g0){const pm=p.querySelector(".pm81"),U=pp81(),W=pm.clientWidth,H=pm.clientHeight,g=PG81.find(x=>x[0]===g0);if(W<200||H<120||!g)return;
 	const M=PR81.filter(r=>r.g===g0&&inK81(r,U)&&qOk81(r,U)),by=new Map();M.forEach(r=>{const k=role82(r),x=by.get(k)||by.set(k,{k,ro:r.r.ro||9,L:[]}).get(k);x.L.push(r);});
 	const R=[...by.values()].sort((a,b)=>a.ro-b.ro||b.L.length-a.L.length||a.k.localeCompare(b.k));U.rb82=U.rb82||{};let sel=U.rb82[g0];if(sel!=="*"&&!by.has(sel))sel=U.rb82[g0]=(R[0]||{}).k||"*";
@@ -26495,7 +26498,7 @@ function rolesDraw82(p,g0){const pm=p.querySelector(".pm81"),U=pp81(),W=pm.clien
 	pm.querySelectorAll("[data-rk81]").forEach(b=>b.onclick=()=>{U.fo[b.dataset.rk81]=0;redo81();});
 	pm.querySelectorAll("[data-rb82]").forEach(b=>b.onclick=()=>{U.rb82[g0]=b.dataset.rb82;rolesDraw82(p,g0);});}
 /* in a rank's list the second line is the place; in ALL it is the rank */
-function pcard82(r,d,all){const h=pcard81(r,d),pl=String((r.r&&r.r.sub)||"");if(d>=3||all||!pl)return h;const sc=["Federal / international","Statewide","City"][scope82(r)];return h.replace(/<small>[^<]*<\/small>/,`<small>${d===0?sc:"📍 "+esc(pl)}</small>`);}
+function pcard82(r,d,all){const h=pcard81(r,d),pl=String((r.r&&r.r.sub)||"");if(d>=3||all||!pl)return h;const sc=["Federal / international","Statewide","City"][reach82(r)];return h.replace(/<small>[^<]*<\/small>/,`<small>${d===0?sc:"📍 "+esc(pl)}</small>`);}
 function leave82(U){if(U.fo0){U.fo=Object.assign({},U.fo0);delete U.fo0;}RG82.forEach(g=>{U.fo[g]=0;});U.rg82="";}
 {const _pd=ppDraw81;ppDraw81=function(p,force){try{const U=pp81(),has=g=>PR81.some(r=>r.g===g&&inK81(r,U)&&qOk81(r,U)),g0=U.rg82;
 	if(g0&&RG82.includes(g0)&&has(g0)&&open81(PG81.find(x=>x[0]===g0),U)){if(!U.fo0){U.fo0=Object.assign({},U.fo);RG82.forEach(g=>delete U.fo0[g]);}let ch=0;PG81.forEach(g=>{const want=g[0]===g0?1:0;if(open81(g,U)!==!!want)ch=1;U.fo[g[0]]=want;});
@@ -26516,13 +26519,13 @@ function recInfo82(L){const R=G.recruits||{},free=L.filter(n=>crewStatus(n)==="i
 function recPlace82(){const R=G.recruits||{},mine=Object.keys(R).filter(n=>G.crew.includes(n)&&crewStatus(n)!=="dead"),U=G.ui.yr82=G.ui.yr82||{s:"",c:""},LOC=new Map(mine.map(n=>[n,loc82(n)]));
 	const states=[...new Set(["California",...Object.keys(G.states||{}).filter(s=>G.states[s]),...mine.map(n=>LOC.get(n).st)])],inS=s=>mine.filter(n=>LOC.get(n).st===s);
 	if(U.s&&!states.includes(U.s)){U.s="";U.c="";}
-	const cities=U.s?[...new Set([...(U.s==="California"?["Los Angeles"]:[]),...HUBS.filter(h=>h.state===U.s&&hubOpen23(h.city)).map(h=>h.city),...inS(U.s).map(n=>LOC.get(n).city)])]:[];if(U.c&&!cities.includes(U.c))U.c="";
+	const S1=U.s||(states.length===1?states[0]:""),cities=S1?[...new Set([...(S1==="California"?["Los Angeles"]:[]),...HUBS.filter(h=>h.state===S1&&hubOpen23(h.city)).map(h=>h.city),...inS(S1).map(n=>LOC.get(n).city)])]:[];if(U.c&&!cities.includes(U.c))U.c="";
 	const sel=mine.filter(n=>(!U.s||LOC.get(n).st===U.s)&&(!U.c||LOC.get(n).city===U.c)).sort((a,b)=>a.localeCompare(b));
 	const box=(k,ic,t,L,on,lock)=>`<button class="yb82 ${on?"on":""}" data-yr82="${esc(k)}"><i>${ic}</i><span><b>${esc(t)}</b>${recInfo82(L)}</span></button>`;
 	let h=`<h3 style="margin-top:16px">Your recruits <span class="small">(${mine.length})</span> ${ii("Everyone you hired, by where they live: the country, then every state you opened (a new state gets its box by itself), then its cities. Click a box to see the recruits of that place; a name opens the person page.")}</h3><div class="yr82"><div class="yl82">`
 		+box("|","🇺🇸","United States",mine.filter(n=>LOC.get(n).usa),!U.s)+`<em>›</em>`
 		+states.map(s=>box(s+"|",mine.some(n=>LOC.get(n).st===s&&!LOC.get(n).usa)?"🌍":"🗺️",s,inS(s),U.s===s&&!U.c)).join("")
-		+(cities.length?`<em>›</em>`+cities.map(c=>box(U.s+"|"+c,"🏙️",c,inS(U.s).filter(n=>LOC.get(n).city===c),U.c===c)).join(""):"")+`</div>`;
+		+(cities.length?`<em>›</em>`+cities.map(c=>box(S1+"|"+c,"🏙️",c,inS(S1).filter(n=>LOC.get(n).city===c),U.c===c)).join(""):"")+`</div>`;
 	h+=sel.length?T(["Name","Lives in","From","Skills","Loyalty","Wage","Roles","Status"],sel.map(n=>{const x=R[n],S=RSRC.find(s=>s.id===x.src)||{ic:"👤",n:"—"},s=cs(n),st=crewStatus(n),l=LOC.get(n);return [`<b class="pn24" data-p24="${esc(n)}">${esc(n)}</b>`,`📍 ${esc(l.city)}`,S.ic+" "+esc(S.n),`⚔️${s[0]} 🥷${s[1]} 🚗${s[2]} 🗣️${s[3]}`,Math.round(x.loy),money(x.wage),(x.roles||[]).map(r=>(ROLES[r]||[r])[0]).join(" "),st==="idle"?`<span class="pill ok">free</span>`:`<span class="pill lock">${esc(st)}${G.crewState[n]&&G.crewState[n].until<1e8?" till "+fmtDate(G.crewState[n].until,1):""}</span>`];}))
 		:`<p class="em82p">Nobody lives there yet.</p>`;
 	return h+`</div>`;}
@@ -26571,6 +26574,10 @@ FILL79.ag82=p=>{const cs=[...p.querySelectorAll(".ac82")];p.className="ag82 fill
 	for(let i=0;i<D.length;i++){const c=Math.max(1,Math.floor((W+gap)/(D[i][0]+gap))),rows=Math.ceil(cs.length/c);cols=c;if(rows*D[i][1]+(rows-1)*gap<=H){d=i;break;}}
 	p.classList.add("d"+d);p.style.setProperty("--c82",cols);p.style.setProperty("--h82",D[d][1]+"px");};
 }
+
+/* ---------- 10. the tutorial lines for what moved ---------- */
+TUTOR["crew|Recruiting"]="Where new people come from. 📥 Recruit hires from the pool that fills by itself each month; below it your recruits stand by place — the country, every state you opened, its cities — and a click on a box shows who lives there. 🤝 Affiliates are sets of other gangs that came over: the smallest gangs come first, and a set is your MUSCLE — send it to a street war, take it on a hit, or let it do a dirty job (it stands under WHO in the Kill / Abduct window; skill "+V82.musSk+" + its level, out for "+V82.muscleDays+" days) [PROPOSED]. 🔄 Gang Crews are corner crews of other gangs, a Boss and his dealers: hired or leaned on, they sit in one of your trap houses like any crew (they count in The Flow, for the bagging and the runners), deal as much as your own with the same 1–3 product levels, and keep "+Math.round(V82.gcKeep*100)+"% of the gross where your own keep "+Math.round(V82.ownKeep*100)+"% — but they go home when their gang turns against you (relation "+V82.gcLeave+" or worse) [PROPOSED]. ⚖️ Lawyers, ✈️ Specialists and 🕵️ Professionals: 📋 Everyone or 💼 Hired at the title, and the small chips at the right of the title row open what used to be the long bars (who is still out there, the ten searches).";
+TUTOR["crew|People"]=(TUTOR["crew|People"]||"")+" 🚔 The law, 🏛️ Politics and 💼 Business & logistics open alone: on the left one box per rank or job, the highest first (★ = how high), on the right the people of the picked box, the highest first and by reach (federal, state, city). ALL · HIGH → LOW shows everyone in that order.";
 /* ===== end v82 ===== */
 
 boot();</script>
@@ -28285,7 +28292,7 @@ a.lnk[data-go82]{cursor:pointer;text-decoration:underline;color:#e6c65a}
 .bs82{font:700 9px/1 Georgia,serif;font-style:normal;letter-spacing:.1em;padding:2px 4px;border-radius:4px;background:#7a1f1f;color:#ffd9a0;margin-left:4px}
 .ms82g{grid-template-columns:repeat(6,1fr);margin-bottom:10px}.ms82p .bar82{margin-bottom:8px}
 .mw82{display:flex;align-items:center;gap:8px;padding:3px 0}.mw82>span{flex:1;min-width:0}.mw82 small{opacity:.85;margin-left:6px}
-.mu82{grid-column:1/-1;margin-top:8px}.mu82 .pkl46b{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.who46b>.mu82{grid-column:1/-1;margin-top:6px}.mu82 .pkl46b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;max-height:none}
 .gkh span.lv82,.ow82 span.lv82{display:block;flex:none}
 /* v82 People: rank boxes */
 .prg82{height:100%;min-height:0}
