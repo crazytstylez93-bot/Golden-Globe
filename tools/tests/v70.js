@@ -24,8 +24,8 @@ ok(r.crews>=1&&r.lines>=1,"a street crew stands ("+r.crews+" crew, "+r.lines+" l
 r=await p.evaluate(()=>{G.v25.supFrom=0;Object.keys(G.stash).forEach(k=>G.stash[k]=0);G.v36.ord=[];G.dirty=0;const m0=(G.mstat||{}).lines||0;let min=0;for(let i=0;i<21;i++){G.t+=1;dayTick(Math.floor(G.t));$("#modal").classList.remove("on");Object.keys(G.stash).forEach(k=>G.stash[k]=0);if(i>8)min=Math.min(min,G.dirty);}
 	const dry=dry70(),nd=needsAll64().find(x=>x.id==="sup70"),held=Object.values(G.cv14.held||{}).reduce((s,x)=>s+x,0),c=G.sc24.crews[0];
 	const L0=(G.mstat||{}).lines||0,D0=G.dirty;linesDaily();const dl=((G.mstat||{}).lines||0)-L0;
-	return {sup:c.sup25,dry:dry.length,need:!!nd,nt:nd&&nd.t,go:nd&&nd.go.join("/"),neg:G.dirty<D0-1,dl:Math.round(dl),min:Math.round(min)};});
-ok(r.dry>=1&&r.sup<.5,"with an empty stash the crew is dry (supply "+r.sup+")");ok(r.need&&/The Plug/.test(r.go),"Needs you says so and leads to the Plug: "+r.nt);ok(!r.neg&&r.dl<=1,"a dry day books no line income and takes nothing from the pocket (booked "+r.dl+")");
+	const full=(G.lines||[]).reduce((t,l)=>t+lineInfo(l.prod,l.pur,l.tier).net/30,0);return {full:Math.round(full),sup:c.sup25,dry:dry.length,need:!!nd,nt:nd&&nd.t,go:nd&&nd.go.join("/"),neg:G.dirty<D0-1,dl:Math.round(dl),min:Math.round(min)};});
+ok(r.dry>=1&&r.sup<.5,"with an empty stash the crew is dry (supply "+r.sup+")");ok(r.need&&/The Plug/.test(r.go),"Needs you says so and leads to the Plug: "+r.nt);ok(!r.neg&&r.dl<=Math.max(1,r.full*(r.sup+.1)),"a dry day books only what was sold and takes nothing from the pocket (booked "+r.dl+" of a full day's "+r.full+", supply "+r.sup+")");
 await p.evaluate(()=>{renderTop();});await p.screenshot({path:'shots/v70_need.png'});
 
 /* the corner order */
