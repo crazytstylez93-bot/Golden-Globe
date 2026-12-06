@@ -6814,9 +6814,9 @@ function v10FleetPage(){
 	h+=`<div class="v9filt"><span class="muted small">MARKET</span>${Object.entries(VCLS).map(([c,v])=>`<button class="btn ${F.c===c?"gold":"ghost"}" data-flc="${c}">${v[0]} ${v[1]} <span class="muted small">${V10V.filter(x=>x.c===c&&!x.hidden).length}</span></button>`).join("")}</div>`;
 	const sp=v10Space(F.c);
 	h+=T(["Vehicle","Price","Crew","Per month","Cargo","Hidden comp.","Heat","Speed","Range",""],V10V.filter(v=>v.c===F.c&&!v.hidden).sort((a,b)=>a.price-b.price).map(v=>{const can=sp.free.length&&clean()+G.dirty>=v.price;
-		return [`${v.ic} <b>${esc(v.n)}</b>`,money(v.price),`${v.crew} ${ROLES[VCLS[v.c][2]][0]}`,money(v.mo),num(v.cap)+" kg",v.hc?num(v.hc)+" kg":"—",stars10(v.stars),v.spd+" km/h",num(v.rng)+" km",`<button class="buy ${can?"g":"r"}" data-vbuy="${v.id}" title="${!sp.free.length?"No free garage: needs "+GARAGE_TXT[v.c]:can?"":"Not enough money"}">BUY</button>`];}));
+		return [`${v.ic} <b>${esc(v.n)}</b>`,money(v.price),`${v.crew} ${ROLES[VCLS[v.c][2]][0]}`,money(v.mo),num(v.cap)+" kg",v.hc?num(v.hc)+" kg":"—",fire80(v),v.spd+" km/h",num(v.rng)+" km",`<button class="buy ${can?"g":"r"}" data-vbuy="${v.id}" title="${!sp.free.length?"No free garage: needs "+GARAGE_TXT[v.c]:can?"":"Not enough money"}">BUY</button>`];}));
 	h+=`<h3 style="margin-top:14px">Your fleet</h3>`+(fleet.length?T(["Vehicle","Garage","Crew in the seats","Per month","Cargo","Heat",""],fleet.map(f=>{const V=VBY[f.v],role=VCLS[V.c][2],idle=G.crew.filter(n=>n!=="Luis Virelli"&&crewStatus(n)==="idle"&&v10SeatFits(n,V.c));
-		return [`${V.ic} ${esc(V.n)}`,esc(v10GName(f.g)),`${f.crew.map(n=>`<span class="pill ok">${esc(n)} <a data-unseat="${f.id}|${esc(n)}">✕</a></span>`).join("")}${V.crew-f.crew.length>0?`<span class="pill">${V.crew-f.crew.length} hired ${ROLES[role][1].toLowerCase()}${V.crew-f.crew.length>1?"s":""}</span> <select data-seat="${f.id}"><option value="">＋ own ${ROLES[role][1].toLowerCase()}…</option>${idle.map(n=>`<option>${esc(n)}</option>`).join("")}</select>`:""}`,money(f.v==="civic"?0:v10FleetMonthly(f)),num(V.cap+V.hc)+" kg",stars10(V.stars),f.v==="civic"?"":`<button class="btn ghost" data-vsell="${f.id}">Sell (${money(V.price*.5)})</button>`];})):lockbox("No vehicles yet."));
+		return [`${V.ic} ${esc(V.n)}`,esc(v10GName(f.g)),`${f.crew.map(n=>`<span class="pill ok">${esc(n)} <a data-unseat="${f.id}|${esc(n)}">✕</a></span>`).join("")}${V.crew-f.crew.length>0?`<span class="pill">${V.crew-f.crew.length} hired ${ROLES[role][1].toLowerCase()}${V.crew-f.crew.length>1?"s":""}</span> <select data-seat="${f.id}"><option value="">＋ own ${ROLES[role][1].toLowerCase()}…</option>${idle.map(n=>`<option>${esc(n)}</option>`).join("")}</select>`:""}`,money(f.v==="civic"?0:v10FleetMonthly(f)),num(V.cap+V.hc)+" kg",fire80(V),f.v==="civic"?"":`<button class="btn ghost" data-vsell="${f.id}">Sell (${money(V.price*.5)})</button>`];})):lockbox("No vehicles yet."));
 	return h;
 }
 v9Routes=function(){
@@ -7018,7 +7018,7 @@ PAGES.codex=function(s){
 	let h=_cdx10(s); h=h.replace(/^[\s\S]*?<div class="sub">[\s\S]*?<\/div>/,top);
 	if(s==="Buildings"){const re=_fin10("Real Estate & Investments").match(/<h3>Apartment prices by neighbourhood wealth<\/h3><div class="tw">[\s\S]*?<\/table><\/div>/);if(re)h+=re[0];
 		h+=`<h3>Build times ${ii("Our proposal — the files only give the 7-month plantation harvest.")}</h3>`+T(["Kind","Small","Medium","Large"],Object.entries(BUILD_DAYS).map(([k,v])=>[(BKIND[k]?BKIND[k].ic+" "+BKIND[k].n:k),...(typeof v==="number"?[v+" days",v+" days",v+" days"]:["S","M","L"].map(z=>v[z]+" days"))]));}
-	if(s==="Vehicles") h=top+T(["Vehicle","Class","Price","Crew","Per month","Cargo","Heat","Speed","Range"],V10V.filter(v=>!v.hidden).map(v=>[`${v.ic} ${esc(v.n)}`,VCLS[v.c][1],money(v.price),v.crew,money(v.mo),num(v.cap)+" kg",stars10(v.stars),v.spd+" km/h",num(v.rng)+" km"]));
+	if(s==="Vehicles") h=top+T(["Vehicle","Class","Price","Crew","Per month","Cargo","Heat","Speed","Range"],V10V.filter(v=>!v.hidden).map(v=>[`${v.ic} ${esc(v.n)}`,VCLS[v.c][1],money(v.price),v.crew,money(v.mo),num(v.cap)+" kg",fire80(v),v.spd+" km/h",num(v.rng)+" km"]));
 	return h;
 };
 const _cdxB10=PAGE_BIND.codex;PAGE_BIND.codex=function(s){if(_cdxB10)_cdxB10(s);const q=$("#cdxQ");if(!q)return;const run=()=>{const t=(G.ui.cq||"").toLowerCase();$$("#v-codex .card, #v-codex table.t tr").forEach(e=>{if(e.querySelector&&e.querySelector("th"))return;e.style.display=!t||e.innerText.toLowerCase().includes(t)?"":"none";});};q.oninput=()=>{G.ui.cq=q.value;run();};run();};
@@ -7125,9 +7125,9 @@ PAGE_BIND.logistics=function(s){if(s!=="Transport Planner"){if(_logB11)_logB11(s
 	const run=()=>{const P=G.ui.tp;P.kg=Math.max(1,+$("#tpKg").value||1);P.v=$("#tpV").value;P.a=$("#tpA").value;P.b=$("#tpB").value;
 		const V=VBY[P.v],own=(G.fleet||[]).filter(f=>f.v===P.v).length,n=Math.max(1,own),per=V.cap+V.hc,trips=Math.ceil(P.kg/per),t=v10Trip(v11Pt(P.a),v11Pt(P.b),V.c,V.spd),rounds=Math.ceil(trips/n),days=rounds*t.days*2,tooFar=t.km>V.rng*(V.c==="car"||V.c==="truck"?3:1);
 		const best=V10V.filter(v=>!v.hidden&&v.c===V.c).map(v=>({v,tr:Math.ceil(P.kg/(v.cap+v.hc))})).sort((a,b)=>a.tr-b.tr||a.v.stars-b.v.stars).slice(0,5);
-		$("#tpOut").innerHTML=`<div class="v9sum">${card10("🛣️","Distance",num(t.km)+" km")}${card10("⏱️","One way",v10Dur(t))}${card10("🔁","Trips",num(trips)+(own?` · ${own} owned`:" · you own none"))}${card10("📅","Whole move",days<1?v10Dur({hours:days*24,days}):days.toFixed(1)+" days")}${card10("🔥","Heat",stars10(V.stars))}</div>
+		$("#tpOut").innerHTML=`<div class="v9sum">${card10("🛣️","Distance",num(t.km)+" km")}${card10("⏱️","One way",v10Dur(t))}${card10("🔁","Trips",num(trips)+(own?` · ${own} owned`:" · you own none"))}${card10("📅","Whole move",days<1?v10Dur({hours:days*24,days}):days.toFixed(1)+" days")}${card10("🔥","Heat",fire80(V))}</div>
 		${tooFar?`<p class="bad">⚠ ${esc(V.n)} has a range of ${num(V.rng)} km — too far for one leg. Pick a ${V.c==="car"||V.c==="truck"?"plane or a boat":"bigger plane or boat"}.</p>`:""}
-		<h3>Fewest trips in this class</h3>`+T(["Vehicle","Trips","Heat","Price","Per month"],best.map(x=>[`${x.v.ic} ${esc(x.v.n)}`,num(x.tr),stars10(x.v.stars),money(x.v.price),money(x.v.mo)]));};
+		<h3>Fewest trips in this class</h3>`+T(["Vehicle","Trips","Heat","Price","Per month"],best.map(x=>[`${x.v.ic} ${esc(x.v.n)}`,num(x.tr),fire80(x.v),money(x.v.price),money(x.v.mo)]));};
 	["#tpKg","#tpV","#tpA","#tpB"].forEach(q=>{const e=$(q);if(e)e.oninput=e.onchange=run;});run();};
 
 /* ---------- map ↔ management ---------- */
@@ -10265,10 +10265,10 @@ const BKFEE22 = {5:40000,4:30000,3:20000};
 function bkFee22(t){return BKFEE22[t]||15000;}
 function bkTalk22(c){const B=BIKERS.find(b=>b[0]===c);if(!B)return;if(G.rep.respect<6){toast("Needs Respect 6.");return;}if(clean()+G.dirty<10000){toast("$10,000 needed.");return;}payAny(10000);G.bk22[c]={talk:Math.floor(G.t)+14,open:0,routes:0};log("ops",`🏍️ Talks opened with the ${c}: an answer in 14 days.`);renderPage("logistics");}
 function bkRoute22(c,d){const C=G.bk22[c];if(!C||!C.open)return;C.routes=clamp((C.routes||0)+d,0,4);log("ops",`🏍️ ${c}: ${C.routes} route${C.routes===1?"":"s"}.`);renderPage("logistics");}
-function bkDaily22(day){Object.entries(G.bk22).forEach(([c,C])=>{if(!C.open&&C.talk&&day>=C.talk){C.open=1;alert({ic:"🏍️",cat:"ops",title:`The ${c} will ride for you`,lines:["Sign routes in Logistics › Contractors: each route is a monthly fee and less seizure risk on the roads."]});}});
+function bkDaily22(day){Object.entries(G.bk22).forEach(([c,C])=>{if(!C.open&&C.talk&&day>=C.talk){C.open=1;alert({ic:"🏍️",cat:"ops",title:`The ${c} will ride for you`,lines:["Sign routes in Logistics › Cargo Runs › Contractors: the club carries your product to the other cities for a cut of its worth."]});}});
 	if(dateOf(day).d!==1||day<=0)return;let fee=0;Object.entries(G.bk22).forEach(([c,C])=>{const B=BIKERS.find(b=>b[0]===c);if(C.routes&&B)fee+=C.routes*bkFee22(B[1]);});
 	if(fee){if(clean()+G.dirty>=fee){payAny(fee);log("money",`🏍️ Biker routes: −${money(fee)}.`);}else{Object.values(G.bk22).forEach(C=>C.routes=Math.max(0,(C.routes||0)-1));alert({ic:"🏍️",imp:1,cat:"ops",title:"The bikers were not paid",lines:["Every club dropped a route."]});}}}
-const _sz22=seizePct; seizePct=function(){const r=Object.values((G&&G.bk22)||{}).reduce((t,C)=>t+(C.routes||0),0);return Math.min(90,_sz22()+Math.min(6,r*.5));};
+const _sz22=seizePct; seizePct=function(){return _sz22();};/* v80: a biker route no longer cuts the seizure risk at sea; the clubs carry by road for a cut (Logistics › Cargo Runs › Contractors) */
 function bkPage22(){const L=BIKERS,on=Object.entries(G.bk22).filter(([c,C])=>C.routes);
 	let h=head10("logistics","Logistics","Contractors: biker clubs that move and guard product on the roads, for a monthly fee per route.");
 	h+=sum10([card10("🏍️","Clubs riding for you",on.length),card10("🛣️","Routes",on.reduce((t,[c,C])=>t+C.routes,0)),card10("💵","Fees a month",money(on.reduce((t,[c,C])=>t+C.routes*bkFee22((L.find(b=>b[0]===c)||[0,3])[1]),0))),card10("🛡️","Seizure risk",`−${Math.min(6,on.reduce((t,[c,C])=>t+C.routes,0)*.5)}%`)]);
@@ -11165,7 +11165,7 @@ function ledgerCard25(d){const P=PRODUCTS.find(p=>p.id===d.prod)||{n:d.prod,tier
 		${d.left>0&&d.next?`<div class="small">📍 next drop ${fmtDate(d.next,1)} · ${esc(d.spot)} (${esc((DISTRICTS.find(x=>x.id===d.dist)||{}).n||"")}) · ${d.left} drop${d.left>1?"s":""} left</div>
 		<div class="lc25"><select data-pv24="${d.id}">${(G.fleet||[]).map(f=>`<option value="${f.id}" ${f.id===d.veh?"selected":""}>${esc(VBY[f.v].n)} (${seats24(f.v)} seats)</option>`).join("")||"<option value=''>no car</option>"}</select>
 			<select data-pc25="${d.id}"><option value="">— no pickup crew —</option>${crews.map(c=>`<option value="${c.id}" ${c.id===d.crew25?"selected":""}>${esc(crewName25(c))} · ${ARM25[G.v25.arm[c.id]||0].ic}</option>`).join("")}</select>
-			<span class="rk25 ${pickupRisk24(d)>20?"bad":"ok"}" data-tip="${esc(`Pickup risk: heat ${Math.round(G.heat[d.dist]||0)} in the district, the car's heat ★${(V||{}).stars||2}, the size of the deal, ${E.n} men riding along (seats ${V?seats24(V.id):5}) with ${ARM25[E.t].n.toLowerCase()} armament.`)}">⚠ ${pickupRisk24(d)}%</span></div>`:""}
+			<span class="rk25 ${pickupRisk24(d)>20?"bad":"ok"}" data-tip="${esc(`Pickup risk: heat ${Math.round(G.heat[d.dist]||0)} in the district, the car's heat ${(V||{}).stars||2} of 5, the size of the deal, ${E.n} men riding along (seats ${V?seats24(V.id):5}) with ${ARM25[E.t].n.toLowerCase()} armament.`)}">⚠ ${pickupRisk24(d)}%</span></div>`:""}
 		${d.why?`<div class="small why25">✖ ${esc(d.why)}</div>`:""}
 		<div class="lb25">${d.owed>0?`<button class="buy g" data-pp24="${d.id}">PAY ${money(d.owed)}</button>`:""}${d.left>0?`<button class="buy r" data-cx25="${d.id}" data-tip="Cancel the drops still to come: relation −8, trust −15. A debt stays until it is paid.">CANCEL</button>`:""}</div></div>`;}
 function telegram25(o,i){const P=PRODUCTS.find(p=>p.id===o.prod)||{n:o.prod,tiers:[0]},c=cost25(o),can=o.side==="buy"?(o.rec||clean()+G.dirty>=c):(G.stash[o.prod]||0)>=o.kg;
@@ -13423,7 +13423,7 @@ const _fl31=flip30; flip30=function(key,how){const n=G&&G.v30?G.v30.aff.length:0
 const _dt31=dayTick; dayTick=function(day){if(!MAPWIN&&G&&G.v31){try{hubDaily31(day);}catch(e){console.warn(e);}}_dt31(day);if(MAPWIN||!G||!G.v31)return;try{if(dateOf(day).d===1&&day>0)fullMonth31();}catch(e){console.warn(e);}};
 /* the page: Underworld › Power › Affiliates, "Other cities" gets a supply row; every set card says where its product comes from */
 function hubBox31(){const C=hubCities31();if(!C.length)return "";const day=Math.floor(G.t),grace=G.t<(G.v31.grace||0);
-	let h=`<h3>🚚 Supply to the other cities ${ii("Sets in other cities sell what is in their city, not the LA stash. A truck takes it from the LA stash: "+HUB31.kmDay+" km a day, "+money(HUB31.fee)+" a kg, "+Math.round(HUB31.lose*100)+"% of the trucks are stopped on the highway. AUTO keeps "+HUB31.weeks+" weeks of what the city's sets carry, checked every week, and leaves the street at home "+HUB31.home+" weeks first. [PROPOSED]")}</h3>${grace?`<p class="lead">Until ${fmtDate(G.v31.grace,1)} the sets still draw on the LA stash when their city runs dry — the first trucks are on the road.</p>`:""}<div class="eg29">`;
+	let h=`<h3>🚚 Supply to the other cities ${ii("Sets in other cities sell what is in their city, not the LA stash. A truck takes it from the LA stash: "+HUB31.kmDay+" km a day, "+money(HUB31.fee)+" a kg, "+Math.round(HUB31.lose*100)+"% of the trucks are stopped inside one state and more on a longer road (+"+V80.truckSt+" a state, less your payroll there) — a biker club can ride it for a cut (Logistics › Cargo Runs › Contractors). AUTO keeps "+HUB31.weeks+" weeks of what the city's sets carry, checked every week, and leaves the street at home "+HUB31.home+" weeks first. [PROPOSED]")}</h3>${grace?`<p class="lead">Until ${fmtDate(G.v31.grace,1)} the sets still draw on the LA stash when their city runs dry — the first trucks are on the road.</p>`:""}<div class="eg29">`;
 	h+=C.map(c=>{const N=hubNeed31(c),st=hs31(c),P=Object.keys(N),on=G.v31.auto[c]!==0,wk=P.reduce((s,p)=>s+N[p],0),have=P.reduce((s,p)=>s+(st[p]||0),0),rd=road31(c),cover=wk>0?have/wk:0,dry=wk>0&&have+rd<wk*.5;
 		return `<div class="eb29 hub31 ${dry?"dry":""}"><span class="ebi29">🏙️</span><b>${esc(c)}</b><span class="small">${num(km31(c))} km · ${days31(c)} day${days31(c)>1?"s":""} by road</span>
 			<div class="gg29"><i style="transform:scaleX(${Math.min(1,cover/HUB31.weeks).toFixed(3)})"></i></div><span class="small">in the city ${num(have,1)} kg · ${num(cover,1)} weeks${rd?` · 🚚 ${num(rd,1)} kg on the road`:""}</span>
@@ -14381,7 +14381,7 @@ function orgFoot34(o){const f=o.fac,F=f?FAC[f]:null,b=[],bt=(k,x,l,ok)=>b.push(`
 		else{if(!R.cut)bt("cut","","✂️ HALF RENTA · "+money(CUT34),G.rep.respect>=20&&relOf("eme")>=10);bt(R.ask?"refuse":"ask0","",R.ask?"🔥 YES, REFUSE":"✋ REFUSE THE RENTA",false);}
 		nav("under","Diplomacy","📜 Relations");}
 	else if(o.kind==="syn"){nav("under","The Plug","📒 The Plug");nav("under","Connections","🕸️ Connections");nav("under","Diplomacy","📜 Trade");}
-	else if(o.kind==="biker"){const B=(G.bk22||{})[o.n];if(!B)bt("talk",o.n,"🏍️ OPEN TALKS · $10,000",G.rep.respect>=6);else if(B.open){bt("route",o.n+"|1","➕ ROUTE · "+money(bkFee22(o.tier))+"/mo",(B.routes||0)<4);if(B.routes)bt("route",o.n+"|-1","➖ ROUTE");}
+	else if(o.kind==="biker"){const B=(G.bk22||{})[o.n];if(!B)bt("talk",o.n,"🏍️ OPEN TALKS · $10,000",G.rep.respect>=6);else if(B.open){bt("route",o.n+"|1","➕ ROUTE · "+club80(o.n).pct+"% of the cargo",(B.routes||0)<total80(o.n));if(B.routes)bt("route",o.n+"|-1","➖ ROUTE");}
 		nav("logistics","Contractors","🚚 Contractors");nav("crew","Recruit","🔰 Prospects");}
 	if(o.x||o.kind==="biker"){if(!G.v34.xk[o.id])bt("ask",o.id,"🔎 ASK AROUND · $2,500",clean()+G.dirty>=2500);}
 	return b.join("");}
@@ -14480,7 +14480,7 @@ function synPage34(){const F=uiF34(),O=[...orgs34().values()].filter(o=>o.kind==
 		return [i+1,`<b class="ol34" data-o34="${o.id}">🌐 ${esc(o.n)}</b>`,esc(S.origin),`T${o.tier} ${esc(TIER_NAMES[o.tier])}`,esc(S.profit),esc(S.regions),esc(S.act),u.map(k=>chip34(k)).join("")||"—",`${relTxt34(v)} <span class="pill ${relLab34(v)[1]}">${relLab34(v)[0]}</span>`,`<button class="buy g" data-o34="${o.id}">OPEN</button>`];}));
 	return h;}
 function bikerPage34(){const O=[...orgs34().values()].filter(o=>o.kind==="biker"&&o.bi!=null).sort((a,b)=>a.bi-b.bi),B=G.bk22||{};
-	let h=`<h3>🏍️ Biker Clubs ${ii("The ten outlaw motorcycle clubs that matter, with chapters, business and the hub cities they ride in. Open talks ($10,000, Respect 6) and the club rides your routes for a monthly fee (less seizure risk on the roads); prospects can be recruited (Family & Crew › Recruit).")}</h3>`;
+	let h=`<h3>🏍️ Biker Clubs ${ii("The ten outlaw motorcycle clubs that matter, with chapters, business and the hub cities they ride in. Open talks ($10,000, Respect 6) and the club carries your product to the other cities for a cut of its worth (Logistics › Cargo Runs › Contractors); prospects can be recruited (Family & Crew › Recruit).")}</h3>`;
 	h+=sum10([card10("🏍️","Clubs",O.length),card10("🤝","Talks open",Object.keys(B).length),card10("🛣️","Riding for you",Object.values(B).filter(x=>x.open).length,"ok"),card10("🚚","Routes",Object.values(B).reduce((s,x)=>s+(x.routes||0),0)),card10("📍","Chapters in hub cities",O.reduce((s,o)=>s+o.cities.length,0))]);
 	h+=T(["#","Club","Origin","Chapters","Tier","Profit / year","Business","Hub cities","Your deal",""],O.map(o=>{const K=BK34[o.bi],b=B[o.n];
 		return [o.bi+1,`<b class="ol34" data-o34="${o.id}">🏍️ ${esc(o.n)}</b>`,esc(K[0]),esc(K[1]),"⚡".repeat(o.tier),esc(o.profit),esc(K[2]),`${o.cities.length} ${o.cities.length?ii(o.cities.map(c=>c[0]).join(", ")):""}`,
@@ -17576,8 +17576,8 @@ function fleetPop43(key,pre){pre=pre||{};const own=key.startsWith("f:"),f=own?(G
 		const B=S.to?(S.to==="crew"?"crew":bld43(S.to)):null,w=A&&B?why43(V,A,B):"",t=A&&B&&B!=="crew"?trip43(V,A,B):null;
 		const seated=own?f.crew.length:(S.auto?CAND.length:0),up=upk43(V,seated),canPark=!!(A&&Sp&&Sp[S.sp]&&Sp[S.sp].free>0);
 		const why=!A?`No building can park it yet: it needs ${GARAGE_TXT[V.c]}.`:!canPark?"No free space there — add one with ＋ or pick another place.":w?w:(!own&&clean()+G.dirty<V.price)?"Not enough money: "+money(V.price)+" needed.":"";
-		let h=`<div class="pop alpop fp43"><div class="head"><span class="ic">${V.ic}</span><div><h3>${esc(V.n)}</h3><p>${SUBN43[sub43(V)]} · heat ${"★".repeat(V.stars)}${own?` · yours since ${fmtDate(f.day||0,1)}${used43().has(f.id)?" · used by a crew or a driver":""}`:" · on the market"}</p></div></div><div class="lines"><div class="g43">`;
-		h+=`<div class="bx43"><h4>🚘 The vehicle</h4><table>${[["Price",money(V.price)],["Upkeep + hired crew",money(up)+" a month"],["Cargo",num(V.cap)+" kg"+(V.hc?" + "+num(V.hc)+" kg hidden":"")],["Seats",`${V.crew} — driver${V.crew>1?" + "+(V.crew-1):""}`],["Heat","★".repeat(V.stars)+"☆".repeat(5-V.stars)],["Speed",V.spd+" km/h"],["Range",num(V.rng)+" km"]].map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join("")}</table></div>`;
+		let h=`<div class="pop alpop fp43"><div class="head"><span class="ic">${V.ic}</span><div><h3>${esc(V.n)}</h3><p>${SUBN43[sub43(V)]} · heat ${fire80(V,1)}${own?` · yours since ${fmtDate(f.day||0,1)}${used43().has(f.id)?" · used by a crew or a driver":""}`:" · on the market"}</p></div></div><div class="lines"><div class="g43">`;
+		h+=`<div class="bx43"><h4>🚘 The vehicle</h4><table>${[["Price",money(V.price)],["Upkeep + hired crew",money(up)+" a month"],["Cargo",num(V.cap)+" kg"+(V.hc?" + "+num(V.hc)+" kg hidden":"")],["Seats",`${V.crew} — driver${V.crew>1?" + "+(V.crew-1):""}`],["Heat",fire80(V)],["Speed",V.spd+" km/h"],["Range",num(V.rng)+" km"]].map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join("")}</table></div>`;
 		h+=`<div class="bx43"><h4>🅿️ Start building ${ii("Where it is parked and where its trips start. A street space is free but watched: once a week a car there can be searched (heat +"+V43.searchHeat+", "+Math.round(V43.search*100)+"%) or stolen ("+(V43.steal*100).toFixed(1)+"%). Garages, yards, docks and airstrips are safe. ＋ adds a space: garage "+money(V43.add.gar[0])+" (7 days), yard "+money(V43.add.yard[0])+" (14), dock "+money(V43.add.dock[0])+" (30, coast only), airstrip "+money(V43.add.air[0])+" (45, out of the city). [PROPOSED]")}</h4>`;
 		h+=H.length?`<select id="g43">${H.map(o=>{const id=idOf43(o),fr=free43(o,V.c,skip);return `<option value="${esc(id)}" ${id===S.g?"selected":""} ${fr||id===S.g?"":"disabled"}>${esc(nmO43(o))} · ${esc(plN43(o))} · ${fr} free</option>`;}).join("")}</select>`:`<p class="no43">✘ No building can park it: it needs ${esc(GARAGE_TXT[V.c])}.</p>`;
 		if(A)h+=`<div class="sp43">${Object.keys(SPOT43).map(k=>{const s=Sp[k],fits=CLS43[V.c].includes(k),add=canAdd43(A,k),pd=G.v43.pend.filter(p=>p.o===S.g&&p.k===k).length;if(!s.cap&&!add&&!pd)return "";
@@ -17610,7 +17610,7 @@ function fleetPop43(key,pre){pre=pre||{};const own=key.startsWith("f:"),f=own?(G
 fleetPop43=stack32(fleetPop43,k=>"f43:"+k);
 /* the vehicle picker: only the types that fit the building, your free vehicles first, then the market */
 function card43(f){const V=VBY[f.v],A=bld43(f.g),kg=kgOf43(f),sp=spotOf43(f);
-	return `<div class="vc43 ${sp==="street"?"st":""}" data-f43="${esc(f.id)}"><i>${V.ic}</i><div><b>${esc(V.n)}</b><span>${SPOT43[sp][0]} ${esc(nmO43(A))}${f.to43?" → "+(f.to43==="crew"?"crew work":esc(nmO43(bld43(f.to43)))):""}</span><span>👷 ${f.crew.length}/${V.crew} · ${"★".repeat(V.stars)}${kg?" · "+num(kg)+" kg a month":""}</span></div></div>`;}
+	return `<div class="vc43 ${sp==="street"?"st":""}" data-f43="${esc(f.id)}"><i>${V.ic}</i><div><b>${esc(V.n)}</b><span>${SPOT43[sp][0]} ${esc(nmO43(A))}${f.to43?" → "+(f.to43==="crew"?"crew work":esc(nmO43(bld43(f.to43)))):""}</span><span>👷 ${f.crew.length}/${V.crew} · ${fire80(V,1)}${kg?" · "+num(kg)+" kg a month":""}</span></div></div>`;}
 function mkt43(tab,oid,grp,cls){const L=V10V.filter(v=>!v.hidden&&sub43(v)===tab).sort((a,b)=>a.price-b.price),A=oid?bld43(oid):null,money0=clean()+G.dirty;
 	return T(["Vehicle","Price","Upkeep a month","Cargo","Hidden","Seats","Heat","Speed","Range",""],L.map(v=>{const fr=A?free43(A,v.c):v10Space(v.c).free.length,ok=fr>0&&money0>=v.price;
 		return [`${v.ic} <b>${esc(v.n)}</b>`,money(v.price),money(upk43(v,0)),num(v.cap)+" kg",v.hc?num(v.hc)+" kg":"—",`driver${v.crew>1?" + "+(v.crew-1):""}`,"★".repeat(v.stars),v.spd+" km/h",num(v.rng)+" km",
@@ -25007,6 +25007,298 @@ extPage26("missions","Now",nowPage79,nowBind79);}
 {const _t=tiles26;tiles26=function(t,m,cur){let h=_t.apply(this,arguments);if(t==="missions"&&h)h=h.replace("<b>Now</b>","<b>Board</b>");return h;};}
 /* ===== end v79 ===== */
 
+/* ===== v80: Logistics — the Fleet Shop, Cargo Runs, heat in fires, bikers for a cut, the Routes boxes (Session 33) =====
+   Owner: "in logistics the map remove these buttons because they just go to our tabs"; "behind vehicle I want a tab with the 1-5 fire for heat … heat should be pulled
+   from attraction of expensiveness and how extravagant cars are (and all other means)"; "contractors should not give how much in cash but in % and then routes should be
+   x/x total used … per route how much they can carry in KG … heat they pull in fires and how much chance per route to be pulled aside so we lose our cargo (the more
+   connected they are the more % they ask … but the less likely they lose cargo because they have cops in their pocket, also the more people we have on our payroll in
+   the route they need to take … the less chance … automatically tracked and adjusted here"; "transport planner is more like an info box to click open a pop up, then
+   routes, shipments … also a box on the distribution tab … world routes also a pop up box … when clicking on one you get another pop up … smaller and compacter";
+   "cash run should be to the right of fleet and next to cash run we should have cargo run … the Fleet should be Fleet Shop".
+   State G.v80 (v80Fix: rt {club:[{id,city,wk,used,kg,lost,runs,stops,d0}]}, mo {k,kg,fee,lost,runs,stops}, seq, log). Numbers V80 [PROPOSED]. */
+const V80={
+	cap:{1:2,2:3,3:4,4:5,5:6},            /* routes a club can ride at once, by its tier */
+	kg:{1:40,2:60,3:90,4:130,5:180},      /* kg a pack carries on one run (saddle bags and a chase van) */
+	pct:{1:2,2:3,3:4,4:5,5:6},            /* the club's cut: % of the cargo's worth, per run */
+	base:[4,12],                          /* the road's own luck, drawn once per club and city */
+	fire:1,tier:2,km:1000,kmMax:4,min:1,  /* +1 a fire, −2 a tier (cops in their pocket), +1 per 1,000 km (max 4) */
+	truck:3,truckSt:2.5,truckMax:18,      /* hired trucks: 3% in one state, +2.5 for every further state, at most 18 */
+	full:30,coverMax:.8,fed:4,            /* payroll points that cover a state fully (it then stops 80% of the stops); a federal seat counts F ÷ 4 everywhere */
+	fedHeat:2,log:60,
+	price:[[250000,2,"a quarter-million car"],[100000,1.5,"a six-figure car"],[50000,1,"an expensive car"],[20000,.5,"a newer car"]]
+};
+function v80Fix(o,old){const v=o.v80=o.v80||{};v.rt=v.rt||{};v.mo=v.mo||{k:"",kg:0,fee:0,lost:0,runs:0,stops:0};v.seq=v.seq||0;v.log=v.log||[];
+	/* old saves: signed routes had no road; they wait for one (nothing is lost, the monthly fee is gone) */
+	try{Object.entries(o.bk22||{}).forEach(([c,C])=>{const L=v.rt[c]=v.rt[c]||[];while(L.length<(C.routes||0))L.push({id:"r"+(++v.seq),city:"",wk:0,used:0,kg:0,lost:0,runs:0,stops:0,d0:Math.floor(o.t||0)});C.routes=L.length;});}catch(e){}
+	/* the old sub-tab names */
+	try{const U=o.ui&&o.ui.sub;if(U){if(U.logistics==="Fleet")U.logistics="Fleet Shop";}const S=o.ui&&o.ui.sec26;if(S){if(S["logistics|Fleet"]){if(S["logistics|Fleet"]==="Contractors")S["logistics|Cargo Runs"]="Contractors";delete S["logistics|Fleet"];}if(S["logistics|Routes"]&&S["logistics|Routes"]!=="Distribution")S["logistics|Routes"]="Distribution";}}catch(e){}
+	return o;}
+{const _ns=newState;newState=function(){return v80Fix(_ns.apply(this,arguments));};const _up=upgrade;upgrade=function(o){const old=!!(o&&!o.v80);o=_up.apply(this,arguments);return v80Fix(o,old);};}
+function log80(x){const V=G.v80;V.log.push({d:Math.floor(G.t),x});if(V.log.length>V80.log)V.log.splice(0,V.log.length-V80.log);}
+
+/* --------------------------------------------------------------------
+   1. HEAT IN FIRES — every vehicle, from what it costs and how it looks
+   -------------------------------------------------------------------- */
+function heat80(v){const R=[],add=(n,t)=>R.push([n,t]),n=v.n||"";
+	if(v.c==="car"){const p=V80.price.find(x=>v.price>=x[0]);if(p)add(p[1],p[2]+" ("+money(v.price)+")");}
+	if(v.c==="truck"){add(1,"a truck: every weigh station is a stop");if(v.cap>=20000)add(1,"a full-size rig");else if(v.cap>=6000)add(.5,"a big box");}
+	if(v.c==="boat"){add(1,"a boat: the Coast Guard watches the water");if(v.spd>=100)add(2,"built to outrun a cutter");else if(v.spd>=60)add(1,"fast for its size");if(v.price>=1e6)add(.5,"registered and tracked");}
+	if(v.c==="plane"){add(1,"a plane: every flight has a tail number");if(v.price>=1e6)add(.5,"registered and tracked");if(/jet/i.test(n))add(1.5,"a private jet turns heads at any strip");}
+	if(/lowrider|muscle|sports|convertible/i.test(n))add(2,"built to be looked at");
+	if(/limousine|luxury/i.test(n))add(1,"luxury: people ask who is inside");
+	if(/blacked out/i.test(n))add(1,"blacked-out windows");
+	if(/armou?red/i.test(n))add(1,"armour: nobody honest needs it");
+	if(/motorcycle/i.test(n))add(1,"loud");
+	if(/ambulance/i.test(n))add(1,"an ambulance without a hospital");
+	if(/ice-cream/i.test(n))add(.5,"everybody notices the ice-cream van");
+	if(/double trailer/i.test(n))add(1,"a double trailer");
+	if(/container/i.test(n))add(.5,"a loose container");
+	if(/yacht/i.test(n))add(.5,"a yacht in a working harbour");
+	if(/front livery|front-branded|La Pace/i.test(n))add(-1,"a working livery: nobody stops the florist");
+	if(v.hc>0)add(-.5,"the load rides out of sight");
+	if(/school-run|taxi|rideshare|family|station wagon|beater|hatchback/i.test(n))add(-.5,"nobody looks twice");
+	if(/fishing|trawler|skiff/i.test(n))add(-1,"a working boat");
+	if(/semi-submersible/i.test(n))add(-1.5,"rides under the waterline");
+	if(/ultralight/i.test(n))add(-1,"flies under the radar");
+	if(/bush plane/i.test(n))add(-.5,"lands where nobody watches");
+	const raw=1+R.reduce((s,x)=>s+x[0],0);return {n:clamp(Math.round(raw),1,5),raw,rows:R};}
+const HT80={};
+V10V.forEach(v=>{const H=heat80(v);HT80[v.id]=H;v.st0=v.stars;v.stars=H.n;});
+function fireTip80(V){const H=HT80[V.id]||heat80(V);return "Heat "+H.n+" of 5 — how hard a patrol car, a weigh station or a cutter looks at it.\nStarts at 1"+H.rows.map(r=>"\n"+(r[0]>0?"+":"−")+Math.abs(r[0])+" "+r[1]).join("")+"\nHeat counts on pickups, raw cargo, cash runs, shipping with your own fleet, and when you pay with dirty money. [PROPOSED]";}
+function fires80(n,tip){n=clamp(Math.round(n),0,5);return `<span class="fi80"${tip?` data-tip="${esc(tip)}"`:""} data-n80="${n}">${"🔥".repeat(n)}<i>${"🔥".repeat(5-n)}</i></span>`;}
+function fire80(V,short){if(!V)return "";const n=V.stars||1;return short?`<span class="fi80 s" data-tip="${esc(fireTip80(V))}">${"🔥".repeat(n)}</span>`:fires80(n,fireTip80(V));}
+/* the market: heat right behind the vehicle */
+mkt43=function(tab,oid,grp,cls){const L=V10V.filter(v=>!v.hidden&&sub43(v)===tab).sort((a,b)=>a.price-b.price),A=oid?bld43(oid):null,money0=clean()+G.dirty;
+	return T(["Vehicle","Heat","Price","Upkeep a month","Cargo","Hidden","Seats","Speed","Range",""],L.map(v=>{const fr=A?free43(A,v.c):v10Space(v.c).free.length,ok=fr>0&&money0>=v.price;
+		return [`${v.ic} <b>${esc(v.n)}</b>`,fire80(v),money(v.price),money(upk43(v,0)),num(v.cap)+" kg",v.hc?num(v.hc)+" kg":"—",`driver${v.crew>1?" + "+(v.crew-1):""}`,v.spd+" km/h",num(v.rng)+" km",
+			`<button class="buy ${ok?"g":"r"}" data-vb43="${v.id}|${esc(oid||"")}|${esc(grp||"")}" title="${esc(!fr?"No free space — it needs "+GARAGE_TXT[v.c]:money0<v.price?"Not enough money":"")}">BUY</button>`];}),"mk43");};
+/* cash runs: the driver's own car counts */
+{const _cr=cvRisk;cvRisk=function(o,amt,esc_){const R=_cr.apply(this,arguments);try{const d=((G.v37&&G.v37.drv)||{})[o.id],f=d&&d.veh&&(G.fleet||[]).find(x=>x.id===d.veh),V=f&&VBY[f.v];
+		if(V&&V.stars!==2){const x=V.stars-2;R.rows.push(["The driver's car: heat "+V.stars+" of 5 ("+V.n+")",x]);R.risk=clamp(R.risk+x,1,40);}}catch(e){}return R;};}
+
+/* --------------------------------------------------------------------
+   2. THE TABS — Map · Fleet Shop · Cash Runs · Cargo Runs · Routes
+   -------------------------------------------------------------------- */
+const P0_80=ORIG26.pages.logistics,B0_80=ORIG26.bind.logistics;     /* the old sections, as they were: the Routes popups draw them */
+const POPS80=["Transport Planner","Routes","Shipments","World Routes"];
+(()=>{const M=MERGE26.logistics,keep=[["Map",["Map"]],["Fleet Shop",["Fleet"]],["Cash Runs",["Cash Runs"]],["Cargo Runs",["Cargo Runs","Contractors"]],["Routes",["Distribution"]]];
+	M.splice(0,M.length,...keep);SUBS.logistics=M.map(m=>m[0]);
+	Object.keys(OLDSUB26).forEach(k=>{if(k.startsWith("logistics|"))delete OLDSUB26[k];});M.forEach(m=>m[1].forEach(o=>OLDSUB26["logistics|"+o]=m[0]));
+	OLDSUB26["logistics|Fleet"]="Fleet Shop";["Transport Planner","Shipments","World Routes"].forEach(x=>OLDSUB26["logistics|"+x]="Routes");
+	Object.assign(ICON26,{"Cargo Runs":"📦",Contractors:ICON26.Contractors||"🏍️"});})();
+TILE26["logistics|Cargo Runs"]=()=>[(G.fleet||[]).filter(f=>f.to43).length+" on a job"];
+TILE26["logistics|Contractors"]=()=>{const n=routes80().length,w=routes80().filter(x=>!x.r.city).length;return [n?n+" route"+(n===1?"":"s"):"",w>0,w+" route"+(w===1?"":"s")+" without a road"];};
+function go80(sec){try{$("#modal").classList.remove("on");STK32.length=0;}catch(e){}G.ui.sec26=G.ui.sec26||{};if(sec==="Cargo Runs"||sec==="Contractors")G.ui.sec26["logistics|Cargo Runs"]=sec;manage("logistics",sec==="Fleet"?"Fleet Shop":sec);}
+/* the old names: a popup section opens Distribution with its popup on top */
+{const _m=manage;manage=function(tab,sub){if(tab==="logistics"&&!MAPWIN&&sub!=="Routes"&&POPS80.includes(sub)){const r=_m.call(this,tab,"Distribution");try{pop80(sub);}catch(e){console.warn("v80",e);}return r;}return _m.apply(this,arguments);};}
+/* the same link from the map window arrives as the "tab" command */
+{const _t=CMDS.tab;CMDS.tab=function(t,s){if(t==="logistics"&&s!=="Routes"&&POPS80.includes(s))return manage(t,s);return _t.apply(this,arguments);};}
+/* Logistics › Map: the five link buttons are gone (they only led to the tabs above) */
+{const _lp=lgPanel23;lgPanel23=function(){return _lp.apply(this,arguments).replace(/<div class="v12f" style="margin-top:8px">(?:<button class="btn gold" data-lgs23="[^"]*">[^<]*<\/button>)+<\/div>$/,"");};}
+
+/* --------------------------------------------------------------------
+   3. THE FLEET SHOP — the market only
+   -------------------------------------------------------------------- */
+try{MULTI77["data-mk43"]=1;}catch(e){}
+function shopPage80(){const FL=(G.fleet||[]).filter(f=>VBY[f.v]),tab=G.ui.mk43||"car",sp=c=>{try{const S=v10Space(c);return Math.max(0,S.cap-S.used);}catch(e){return 0;}},S0=SUB43.find(x=>x[0]===tab)||SUB43[1];
+	let h=head10("logistics","Logistics","The Fleet Shop: every vehicle you can buy, type by type. What you own, and the job each one does, is in Cargo Runs.");
+	h+=sum10([card10("🚘","Vehicles you own",FL.length),card10("🅿️","Free car spaces",sp("car")),card10("🚚","Free truck yards",sp("truck")),card10("⚓","Free berths",sp("boat")),card10("🛩️","Free hangars",sp("plane")),card10("💵","Money for it",money(clean()+G.dirty))]);
+	h+=`<div class="v9filt">${SUB43.map(([s,ic,n])=>`<button class="btn ${s===tab?"gold":"ghost"}" data-mk43="${s}">${ic} ${n} <span>${V10V.filter(v=>!v.hidden&&sub43(v)===s).length}</span></button>`).join("")}<button class="btn ghost go80" data-go80="Cargo Runs" data-tip="Your own vehicles, by the job they do — the same buy window opens there with ＋ Buy for this job.">📦 Your vehicles → Cargo Runs</button></div>`;
+	h+=`<h3>🛒 ${S0[1]} ${esc(S0[2])} ${ii("Click BUY for the buy window: where it parks, who drives, what job it gets.\nHEAT in fires, 1 to 5: how hard the police look at it. It comes from what the vehicle costs and how it looks — a muscle car or an armoured limousine burns, a florist's van or a car with a hidden compartment does not; trucks answer to the weigh stations, boats to the Coast Guard, planes to their tail number. Hover the fires for the sum of each vehicle.\nHeat counts when a car picks up a package, on raw cargo runs, on cash runs (the driver's car), when your own fleet ships home, and when you pay for it with dirty money. [PROPOSED]")}</h3>`+mkt43(tab,"","");
+	return h;}
+function shopBind80(){const v=$("#v-logistics");if(!v)return;v.querySelectorAll("[data-mk43]").forEach(b=>b.onclick=()=>{G.ui.mk43=b.dataset.mk43;renderPage("logistics");});bindGo80(v);}
+function bindGo80(root){root.querySelectorAll("[data-go80]").forEach(b=>b.onclick=e=>{e.stopPropagation();go80(b.dataset.go80);});}
+extPage26("logistics","Fleet",shopPage80,shopBind80);
+
+/* --------------------------------------------------------------------
+   4. CARGO RUNS — the vehicles by the job they do, and the bikers
+   -------------------------------------------------------------------- */
+function cargoPage80(){const U=used43(),FL=(G.fleet||[]).filter(f=>VBY[f.v]),loc=f=>({dist:dist43(bld43(f.g))}),L=FL.filter(f=>fPass37(f37("fleet43"),loc(f))),by={};GRP43.forEach(x=>by[x[0]]=[]);L.forEach(f=>by[grp43(f,U)].push(f));
+	const RT=routes80(),road=((G.v31&&G.v31.ship)||[]).slice().sort((a,b)=>a.at-b.at);
+	const open=G.ui.g43==="bk"?"bk":G.ui.g43&&by[G.ui.g43]?G.ui.g43:(GRP43.find(x=>by[x[0]].length)||GRP43[0])[0],G0=GRP43.find(x=>x[0]===open);
+	const mo=L.filter(f=>f.v!=="civic").reduce((s,f)=>s+v10FleetMonthly(f),0),st=L.filter(f=>spotOf43(f)==="street").length;
+	let h=head10("logistics","Logistics","Cargo runs: every vehicle by the job it does, and the bikers who ride for you. Pick a group, click a vehicle to change it, ＋ to buy one for that job.");
+	h+=sum10([card10("🚘","Vehicles",L.length),card10("🛣️","On a route",L.filter(f=>f.to43&&f.to43!=="crew").length),card10("🛵","Crew work",by.crew.length),card10("💤","Idle",by.idle.length,by.idle.length?"bad":""),card10("🅿️","On the street",st,st?"bad":""),card10("💵","Upkeep + hired crew / month",money(mo),"bad"),card10("📦","Moved a month",num(L.reduce((s,f)=>s+kgOf43(f),0))+" kg"),card10("🏍️","Biker routes",RT.length)]);
+	h+=fBar37("fleet43",FL.map(loc)).replace("where the trap house stands","where the vehicle is parked").replace("how many houses stand there","how many vehicles are parked there");
+	h+=`<div class="gt43 gt80">${GRP43.map(([k,ic,n,d])=>`<button class="gtb43 ${k===open?"on":""} ${by[k].length?"":"emp"}" data-gt43="${k}"><i>${ic}</i><b>${n}</b><span>${d}</span><em>${by[k].length}</em></button>`).join("")}<button class="gtb43 ${open==="bk"?"on":""} ${RT.length?"":"emp"}" data-gt43="bk"><i>🏍️</i><b>Biker routes</b><span>LA → the other cities, for a cut</span><em>${RT.length}</em></button></div>`;
+	if(open==="bk"){h+=`<div class="gl43"><h3>🏍️ Biker routes · ${num(RT.reduce((s,x)=>s+(x.r.city?(club80(x.c)||{kg:0}).kg:0),0))} kg a week</h3><div class="vl43">${RT.map(x=>{const K=club80(x.c),R=x.r.city?chance80(x.c,x.r.city):null;
+			return `<div class="vc43 ${x.r.city?"":"st"}" data-go80="Contractors"><i>🏍️</i><div><b>${esc(x.c)}</b><span>${x.r.city?"Los Angeles → "+esc(x.r.city)+" · "+num(K.kg)+" kg a week":"no road yet — pick one"}</span><span>cut ${K.pct}% · ${"🔥".repeat(K.fire)}${R?" · pulled over "+R.p+"%":""}</span></div></div>`;}).join("")}<div class="vc43 add" data-go80="Contractors"><i>➕</i><div><b>Sign a route</b><span>the clubs, their cut and their roads</span></div></div></div></div>`;}
+	else h+=`<div class="gl43"><h3>${G0[1]} ${G0[2]} · ${num(by[open].reduce((s,f)=>s+kgOf43(f),0))} kg a month</h3><div class="vl43">${by[open].map(card43).join("")}<div class="vc43 add" data-pick43="|${open}"><i>➕</i><div><b>Buy for this job</b><span>${esc(G0[3])}</span></div></div></div></div>`;
+	if(road.length)h+=`<h3 style="margin-top:14px">🛣️ On the road to the other cities ${ii("Product on its way from the LA stash to the cities where your sets sell. 🚚 hired trucks ("+money(HUB31.fee)+" a kg) or 🏍️ a club that rides the road for a cut. The % is the chance this load is stopped: the states on the road, less your payroll in them. [PROPOSED]")}</h3><div class="vl43 rd80">${road.map(s=>{const R=s.bk?chance80(s.bk,s.city):truck80(s.city);
+		return `<div class="vc43"><i>${s.bk?"🏍️":"🚚"}</i><div><b>${num(s.kg,1)} kg ${esc(pn31(s.prod))}</b><span>→ ${esc(s.city)} · arrives ${fmtDate(s.at,1)}</span><span>${s.bk?esc(s.bk):"hired trucks"} · stopped ${R.p}%</span></div></div>`;}).join("")}</div>`;
+	return h;}
+function cargoBind80(){const v=$("#v-logistics");if(!v)return;fBind37("logistics");v.querySelectorAll("[data-gt43]").forEach(b=>b.onclick=()=>{G.ui.g43=b.dataset.gt43;renderPage("logistics");});bindGo80(v);}
+addSec26("logistics","Cargo Runs","Cargo Runs",true);
+extPage26("logistics","Cargo Runs",cargoPage80,cargoBind80);
+
+/* --------------------------------------------------------------------
+   5. CONTRACTORS — a club rides a road for a cut of the cargo
+   -------------------------------------------------------------------- */
+const AB80={Alabama:"AL",Alaska:"AK",Arizona:"AZ",Arkansas:"AR",California:"CA",Colorado:"CO",Connecticut:"CT",Delaware:"DE",Florida:"FL",Georgia:"GA",Hawaii:"HI",Idaho:"ID",Illinois:"IL",Indiana:"IN",Iowa:"IA",Kansas:"KS",Kentucky:"KY",Louisiana:"LA",Maine:"ME",Maryland:"MD",Massachusetts:"MA",Michigan:"MI",Minnesota:"MN",Mississippi:"MS",Missouri:"MO",Montana:"MT",Nebraska:"NE",Nevada:"NV","New Hampshire":"NH","New Jersey":"NJ","New Mexico":"NM","New York":"NY","North Carolina":"NC","North Dakota":"ND",Ohio:"OH",Oklahoma:"OK",Oregon:"OR",Pennsylvania:"PA","Rhode Island":"RI","South Carolina":"SC","South Dakota":"SD",Tennessee:"TN",Texas:"TX",Utah:"UT",Vermont:"VT",Virginia:"VA",Washington:"WA","West Virginia":"WV",Wisconsin:"WI",Wyoming:"WY","District of Columbia":"DC",Mexico:"MX",Canada:"CAN"};
+function club80(c){const B=BIKERS.find(b=>b[0]===c);if(!B)return null;const T=B[1],s=k=>frac(G.seed,"bk80",c,k);
+	return {c,tier:T,worth:B[2],cap:V80.cap[T]||2,kg:Math.round((V80.kg[T]||40)*(.85+.3*s("kg"))/5)*5,pct:Math.round(((V80.pct[T]||2)+s("pct")-.5)*2)/2,fire:clamp(Math.round(1.5+T*.5+(s("fire")-.5)*1.5),1,5)};}
+function rts80(c){const R=G.v80.rt;return R[c]=R[c]||[];}
+function routes80(){const out=[];Object.entries((G.v80&&G.v80.rt)||{}).forEach(([c,L])=>(L||[]).forEach(r=>out.push({c,r})));return out;}
+function sync80(c){const C=(G.bk22||{})[c];if(C)C.routes=rts80(c).length;}
+function total80(c){const K=club80(c);return Math.max(K?K.cap:0,rts80(c).length);}
+function week80(){return Math.floor(Math.floor(G.t)/7);}
+function free80(c,r){const K=club80(c);if(!K||!r.city)return 0;return Math.max(0,K.kg-(r.wk===week80()?(r.used||0):0));}
+function worth80(prod){const P=PRODUCTS.find(p=>p.id===prod);return P?P.tiers[0][0]:0;}
+function month80(){const V=G.v80,D=dateOf(Math.floor(G.t)),k=D.y+"-"+D.m;if(V.mo.k!==k)V.mo={k,kg:0,fee:0,lost:0,runs:0,stops:0};return V.mo;}
+/* the states a road crosses: the straight line from Los Angeles, state by state */
+const ST80={};
+function inPoly80(lon,lat,ring){let c=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const a=ring[i],b=ring[j];if((a[1]>lat)!==(b[1]>lat)&&lon<(b[0]-a[0])*(lat-a[1])/(b[1]-a[1])+a[0])c=!c;}return c;}
+function stateAt80(lon,lat){for(const S of GEO21.states){for(const r of S.r)if(inPoly80(lon,lat,r))return S.n;}return "";}
+function states80(city){if(ST80[city])return ST80[city];const q=q31(city),out=["California"];
+	if(q&&q.lon!=null){const [lo,la]=LA28;for(let i=1;i<=60;i++){const u=i/60,n=stateAt80(lo+(q.lon-lo)*u,la+(q.lat-la)*u);if(n&&!out.includes(n))out.push(n);}
+		const last=q.k==="United States of America"?q.st:q.k;if(last&&!out.includes(last))out.push(last);}
+	return ST80[city]=out;}
+/* your payroll, state by state — counted again every day and whenever somebody joins or leaves it */
+let CV80={k:"",m:{}};
+function cover80(){const k=Math.floor(G.t)+"|"+Object.keys(G.payroll||{}).length;if(CV80.k===k)return CV80.m;const m={},fed={n:0,p:0},cs={};HUBS.forEach(h=>cs[h.city]=h.state);
+	((W2&&W2.bribes)||[]).forEach(b=>{if(!onPay(b.id))return;const p=(b.S||0)+(b.L||0)/2+(b.F||0)/2,sc=b.scope||"";if(sc==="n:usa"){fed.n++;fed.p+=(b.F||0)/V80.fed;return;}
+		const st=sc.startsWith("s:")?sc.slice(2):sc.startsWith("c:")?cs[sc.slice(2)]:sc.startsWith("d:")?"California":"";if(!st)return;const e=m[st]=m[st]||{n:0,p:0};e.n++;e.p+=sc.startsWith("d:")?p/4:p;});
+	m["*"]=fed;CV80={k,m};return m;}
+function cov80(st){const m=cover80(),e=m[st]||{n:0,p:0},f=m["*"]||{n:0,p:0};return {n:e.n,fed:f.n,cut:Math.min(V80.coverMax,(e.p+f.p)/V80.full)};}
+function road80(raw,st,rows){const per=raw/st.length;let p=0;const S=st.map(n=>{const C=cov80(n),x=per*(1-C.cut);p+=x;return {n,ppl:C.n,cut:C.cut,p:x};});
+	const cov=raw-p,ppl=S.reduce((s,x)=>s+x.ppl,0);if(cov>.005)rows.push(["Your payroll on this road ("+ppl+" "+(ppl===1?"person":"people")+" in "+st.length+" state"+(st.length>1?"s":"")+((cover80()["*"]||{}).n?", and your federal friends":"")+")",-cov]);
+	p=Math.max(V80.min,p);return {p:Math.round(p*10)/10,raw,rows,st:S};}
+function chance80(c,city){const K=club80(c);if(!K||!city)return {p:0,raw:0,rows:[],st:[]};const km=km31(city),st=states80(city);
+	const rows=[["The road's own luck (drawn once for this club on this road)",V80.base[0]+(V80.base[1]-V80.base[0])*frac(G.seed,"bk80r",c,city)],["The pack's heat: "+K.fire+" of 5",K.fire*V80.fire],["The distance: "+num(km)+" km",Math.min(V80.kmMax,km/V80.km)],["Cops in the club's pocket (tier "+K.tier+")",-K.tier*V80.tier]];
+	return road80(Math.max(2,rows.reduce((s,r)=>s+r[1],0)),st,rows);}
+function truck80(city){const st=states80(city),raw=Math.min(V80.truckMax,V80.truck+V80.truckSt*(st.length-1));return road80(raw,st,[["Hired trucks: "+V80.truck+"% in one state, +"+V80.truckSt+" for every further state (max "+V80.truckMax+")",raw]]);}
+function chTip80(R,head){return head+"\n"+R.rows.map(r=>(r[1]>=0?"+":"−")+Math.abs(r[1]).toFixed(1)+"  "+r[0]).join("\n")+"\n= "+R.p+"% a run (never under "+V80.min+"%)\n"+R.st.map(s=>s.n+": "+(s.ppl?s.ppl+" on your payroll":"nobody on your payroll")+(s.cut>0?", −"+Math.round(s.cut*100)+"% there":"")).join("\n")+"\nPut people on the payroll in these states (Finances › Law › Bribes & Law) and the number falls by itself. [PROPOSED]";}
+function chHtml80(R,head){return `<b class="ch80 ${R.p>=8?"bad":R.p<=3?"good":""}" data-tip="${esc(chTip80(R,head))}">${R.p}%</b>`;}
+function stChips80(R){return `<span class="sts80">${R.st.map(s=>`<i class="st80 ${s.ppl?"on":""}" data-tip="${esc(s.n+": "+(s.ppl?s.ppl+" on your payroll — "+Math.round(s.cut*100)+"% fewer stops in this state":"nobody on your payroll here"))}">${esc(AB80[s.n]||s.n)}${s.ppl?" 👤"+s.ppl:""}</i>`).join("")}</span>`;}
+function fireBk80(K){return fires80(K.fire,"Heat "+K.fire+" of 5 — a pack in colours is seen from a mile away, and the bigger the patch, the more eyes follow it. Every fire adds "+V80.fire+"% to the chance of a stop. [PROPOSED]");}
+
+/* the old monthly fee and the flat seizure bonus are gone: a club is paid per run, with a cut of what it carried */
+bkFee22=function(){return 0;};
+const ACT80={
+	sign(c,city,rid){const C=(G.bk22||{})[c],K=club80(c);if(!C||!C.open||!K){toast("The club does not ride for you yet.");return;}if(!q31(city)){toast("No road there.");return;}
+		const L=rts80(c);let r=rid?L.find(x=>x.id===rid):null;if(!r){if(L.length>=total80(c)&&L.length>=K.cap){toast("The "+c+" have no pack left: "+L.length+" / "+total80(c)+" routes.");return;}r={id:"r"+(++G.v80.seq),city:"",wk:0,used:0,kg:0,lost:0,runs:0,stops:0,d0:Math.floor(G.t)};L.push(r);}
+		r.city=city;sync80(c);const R=chance80(c,city);log("ops",`🏍️ ${c}: Los Angeles → ${city}, ${K.kg} kg a week for ${K.pct}% of the cargo's worth.`);log80(`🤝 ${c} ride Los Angeles → ${city} (${R.p}% to be pulled over).`);toast(`🏍️ ${c} ride to ${city}.`);renderAll();},
+	drop(c,rid){const L=rts80(c),i=rid?L.findIndex(x=>x.id===rid):L.length-1;if(i<0)return;const r=L.splice(i,1)[0];sync80(c);log("ops",`🏍️ ${c}: the route${r.city?" to "+r.city:""} is dropped.`);renderAll();},
+	talk(c){bkTalk22(c);}
+};
+function do80(k,...a){if(MAPWIN){post(window.opener,{gg:"cmd",c:"act80",a:[k,...a]});toast("Sent.");return;}const f=ACT80[k];if(f)return f(...a);}
+CMDS.act80=(k,...a)=>{const f=ACT80[k];if(f)return f(...a);};
+bkRoute22=function(c,d){if(d>0){if(MAPWIN){go80("Contractors");return;}pickPop80(c,"");}else do80("drop",c,"");};
+/* the load: a club takes what its pack can carry, the rest goes by truck */
+{const _s=ship31;ship31=function(city,prod,kg,auto){if(MAPWIN||!G.v80)return _s.apply(this,arguments);let sent=0,left=kg;
+	try{const have=Math.max(0,G.stash[prod]||0),day=Math.floor(G.t),V=G.v31;left=Math.floor(Math.min(kg,have)*10)/10;
+		const R=routes80().filter(x=>x.r.city===city&&(G.bk22[x.c]||{}).open).map(x=>({c:x.c,r:x.r,p:chance80(x.c,city).p})).sort((a,b)=>a.p-b.p);
+		for(const x of R){if(left<=0)break;if(x.r.wk!==week80()){x.r.wk=week80();x.r.used=0;}const take=Math.floor(Math.min(left,free80(x.c,x.r))*10)/10;if(take<=0)continue;x.r.used+=take;
+			G.stash[prod]=Math.round(((G.stash[prod]||0)-take)*1000)/1000;V.ship.push({id:"s"+(++V.seq),city,prod,kg:take,day,at:day+days31(city),bk:x.c,rid:x.r.id});left=Math.round((left-take)*10)/10;sent+=take;
+			if(!auto)V.log.push({d:day,x:`🏍️ ${num(take,1)} kg ${pn31(prod).toLowerCase()} rides with the ${x.c} to ${city} (${days31(city)} days).`});}
+		if(sent>0&&!auto)toast(`🏍️ ${num(sent,1)} kg rides with the bikers to ${city}.`);
+	}catch(e){console.warn("v80 ship",e);sent=0;left=kg;}
+	if(!sent)return _s.apply(this,arguments);
+	if(left>.05)return sent+(_s.call(this,city,prod,left,auto)||0);
+	if(!auto)renderAll();return sent;};}
+/* the arrival: every load answers to its road (trucks too); the club is paid when it delivers */
+function arrive80(day){const V=G.v31;if(!V||!V.ship.length)return;const arr=V.ship.filter(s=>s.at<=day);if(!arr.length)return;V.ship=V.ship.filter(s=>s.at>day);const M=month80(),lostT=[],lostB=[];
+	arr.forEach(s=>{const K=s.bk?club80(s.bk):null,R=K?chance80(s.bk,s.city):truck80(s.city),lost=frac(G.seed,"road31",s.id)*100<R.p,r=K?rts80(s.bk).find(x=>x.id===s.rid):null,nm=pn31(s.prod).toLowerCase();
+		if(K){M.runs++;if(r)r.runs=(r.runs||0)+1;}
+		if(lost){if(K){M.stops++;M.lost=Math.round((M.lost+s.kg)*10)/10;if(r){r.stops=(r.stops||0)+1;r.lost=(r.lost||0)+s.kg;}lostB.push(`${num(s.kg,1)} kg ${nm} with the ${s.bk} to ${s.city}`);G.heatFed=(G.heatFed||0)+V80.fedHeat;
+				V.log.push({d:day,x:`🚔 The ${s.bk} were pulled over: ${num(s.kg,1)} kg ${nm} lost on the way to ${s.city}.`});log80(`🚔 ${s.bk} pulled over on the way to ${s.city}: ${num(s.kg,1)} kg ${nm} lost. No cut.`);}
+			else{lostT.push(`${num(s.kg,1)} kg to ${s.city}`);V.log.push({d:day,x:`🚔 Highway stop: ${num(s.kg,1)} kg ${nm} lost on the way to ${s.city}.`});}
+			return;}
+		const st=hs31(s.city);st[s.prod]=Math.round(((st[s.prod]||0)+s.kg)*1000)/1000;
+		if(K){const fee=Math.round(s.kg*worth80(s.prod)*K.pct/100),pay=Math.min(fee,Math.max(0,clean()+G.dirty));payAny(pay);book14("prod",pay);M.kg=Math.round((M.kg+s.kg)*10)/10;M.fee+=pay;if(r)r.kg=(r.kg||0)+s.kg;
+			log80(`🏍️ ${s.bk} delivered ${num(s.kg,1)} kg ${nm} in ${s.city}: their cut ${money(pay)}.`);
+			if(pay<fee&&r){const L=rts80(s.bk),i=L.indexOf(r);if(i>=0)L.splice(i,1);sync80(s.bk);alert({ic:"🏍️",imp:1,cat:"ops",title:"The "+s.bk+" were not paid in full",lines:[`Their cut was ${money(fee)}; you had ${money(pay)}. They dropped the route to ${s.city}.`]});}}});
+	if(lostT.length)alert({ic:"🚔",imp:0,cat:"law",title:"A truck was stopped on the highway",lines:[`Lost: ${lostT.join(", ")}. The driver kept his mouth shut.`]});
+	if(lostB.length)alert({ic:"🚔",imp:0,cat:"law",title:"The bikers were pulled over",lines:[`Lost: ${lostB.join(", ")}. A club pays no fine and takes no cut for a load it lost; the federal file grows a little.`]});
+	if(V.log.length>80)V.log.splice(0,V.log.length-80);}
+{const _h=hubDaily31;hubDaily31=function(day){try{if(G.v80)arrive80(day);}catch(e){console.warn("v80 road",e);}return _h.apply(this,arguments);};}
+
+/* the page */
+function orgId80(c){try{const o=[...orgs34().values()].find(o=>o.kind==="biker"&&o.n===c);return o?o.id:"";}catch(e){return "";}}
+function dests80(){return CQ29.filter(q=>q.cont==="na"&&q.c!=="Los Angeles"&&q.lon!=null);}
+function bkPage80(){const hubs=hubCities31(),M=month80(),RT=routes80(),on=Object.entries(G.bk22||{}).filter(([c,C])=>C.open),tot=on.reduce((s,[c])=>s+total80(c),0),D=dests80(),cv=cover80(),ppl=Object.keys(cv).filter(k=>k!=="*").reduce((s,k)=>s+cv[k].n,0);
+	let h=head10("logistics","Logistics","Contractors: biker clubs that carry your product from Los Angeles to the cities where your sets sell — for a cut of what they carry, not for a fee.");
+	h+=sum10([card10("🏍️","Clubs riding for you",on.length),card10("🛣️","Routes signed",RT.length+" / "+tot,RT.some(x=>!x.r.city)?"bad":""),card10("📦","Carried this month",num(M.kg,1)+" kg"),card10("💵","Their cut this month",money(M.fee),M.fee?"bad":""),card10("🚔","Lost on the road this month",num(M.lost,1)+" kg",M.lost?"bad":"ok"),card10("💼","Your payroll on the roads",ppl+" in "+Object.keys(cv).filter(k=>k!=="*"&&cv[k].n).length+" states")]);
+	h+=`<h3>🏍️ The clubs ${ii("OPEN TALKS ($10,000, Respect 6, an answer in 14 days), then sign routes.\nROUTES: used / all the packs the club can put on the road for you (a bigger club has more).\nCARRIES: what one pack carries on a run — one run a week per route. What does not fit goes by hired truck ("+money(HUB31.fee)+" a kg).\nCUT: the club's share of the cargo's worth (its wholesale price), paid when the load arrives. A stronger club asks more.\nHEAT: how much a pack in colours is looked at.\nPULLED OVER: the chance a run is stopped and the cargo is lost — here from the best to the worst road. A stronger club has more police in its pocket; your own payroll in the states on the road lowers it further, by itself. [PROPOSED]")}</h3>`;
+	h+=T(["Club","Power","Talks","Routes","Carries","Cut","Heat","Pulled over",""],BIKERS.map(B=>{const c=B[0],C=G.bk22[c]||{},K=club80(c),n=rts80(c).length,tt=total80(c),P=D.map(q=>chance80(c,q.c).p),lo=Math.min(...P),hi=Math.max(...P),id=orgId80(c);
+		return [`<b class="${id?"ol34":""}" ${id?`data-o34="${id}"`:""}>🏍️ ${esc(c)}</b>`,`<span data-tip="${esc("Tier "+K.tier+" · worth "+K.worth+" a year")}">${"⚡".repeat(K.tier)}</span>`,C.open?`<span class="ok">riding</span>`:C.talk?`answer ${fmtDate(C.talk,1)}`:"—",
+			`<b class="${n>=tt?"bad":""}">${n} / ${tt}</b>`,num(K.kg)+" kg a run",`<b>${K.pct}%</b> of the cargo`,fireBk80(K),`<span data-tip="${esc("From the club's best road to its worst, with your payroll as it is today. Each route shows its own number once it is signed.")}">${lo===hi?lo:lo+" – "+hi}%</span>`,
+			C.open?`<button class="buy ${n<tt?"g":"r"}" data-bk80="pick|${esc(c)}" ${n<tt?"":`disabled data-tip="Every pack of the club is on the road."`}>＋ ROUTE</button>`:C.talk?"…":`<button class="buy ${G.rep.respect>=6?"g":"r"}" data-bkt22="${esc(c)}">OPEN TALKS · $10,000</button>`];}),"bk80");
+	h+=`<h3 style="margin-top:14px">🛣️ The roads ${ii("Every signed route: the states it crosses with the people on your payroll in each (👤), what rode this week, the cut, and the chance a run is pulled over — hover it for the sum. It moves by itself when your payroll in those states changes.\nA route carries only to a city where your sets sell (Underworld › Streets › Affiliates). [PROPOSED]")}</h3>`;
+	h+=RT.length?T(["Club","Road","States on the road","This week","Cut","Heat","Pulled over","Carried · lost",""],RT.map(({c,r})=>{const K=club80(c);if(!r.city)return [`🏍️ ${esc(c)}`,`<span class="bad">no road yet</span>`,"—","—",K.pct+"%",fireBk80(K),"—","—",`<button class="buy g" data-bk80="road|${esc(c)}|${r.id}">PICK A ROAD</button> <button class="buy r" data-bk80="drop|${esc(c)}|${r.id}">DROP</button>`];
+		const R=chance80(c,r.city),used=r.wk===week80()?(r.used||0):0,has=hubs.includes(r.city);
+		return [`🏍️ ${esc(c)}`,`Los Angeles → <b>${esc(r.city)}</b> <span class="small">${num(km31(r.city))} km · ${days31(r.city)} day${days31(r.city)>1?"s":""}</span>${has?"":` <span class="pill" data-tip="No set of yours sells there yet, so there is nothing to carry. Underworld › Streets › Affiliates.">nothing to carry</span>`}`,stChips80(R),`${num(used,1)} / ${num(K.kg)} kg`,`<b>${K.pct}%</b>`,fireBk80(K),chHtml80(R,c+" → "+r.city+": the chance one run is pulled over"),
+			`${num(r.kg||0,1)} kg · <span class="${r.lost?"bad":""}">${num(r.lost||0,1)} kg</span>`,`<button class="buy r" data-bk80="drop|${esc(c)}|${r.id}">DROP</button>`];}),"rd80t"):lockbox("No route signed yet. Open talks with a club, then ＋ ROUTE: pick the city, see the states on the road and the chance to be pulled over, and sign.");
+	return h;}
+function bkBind80(){const v=$("#v-logistics");if(!v)return;v.querySelectorAll("[data-bkt22]").forEach(b=>b.onclick=()=>bkTalk22(b.dataset.bkt22));
+	v.querySelectorAll("[data-bk80]").forEach(b=>b.onclick=e=>{e.stopPropagation();const [k,c,id]=b.dataset.bk80.split("|");if(k==="pick")pickPop80(c,"");else if(k==="road")pickPop80(c,id);else if(k==="drop")do80("drop",c,id);});}
+extPage26("logistics","Contractors",bkPage80,bkBind80);
+/* the road picker */
+function pickRaw80(c,rid,noPush){const K=club80(c);if(!K)return;const hubs=hubCities31(),need=city=>Object.values(hubNeed31(city)).reduce((s,x)=>s+x,0),n=rts80(c).length,tt=total80(c),full=!rid&&n>=tt;
+	const L=dests80().map(q=>({q,R:chance80(c,q.c),T:truck80(q.c),has:hubs.includes(q.c),need:hubs.includes(q.c)?need(q.c):0,mine:rts80(c).some(r=>r.city===q.c)})).sort((a,b)=>(b.has-a.has)||km31(a.q.c)-km31(b.q.c));
+	const m=pop62("bk80:"+c,{ic:"🏍️",kick:"CONTRACTORS · "+"⚡".repeat(K.tier)+" · ROUTES "+n+" / "+tt,title:esc(c)+` <small class="sm79">${num(K.kg)} kg a run · cut ${K.pct}% · heat ${"🔥".repeat(K.fire)}</small>`,
+		body:`<p class="ex78p">Pick the road. One pack rides it once a week with up to <b>${num(K.kg)} kg</b>; the club keeps <b>${K.pct}%</b> of the cargo's worth when it arrives and nothing when it is lost. The chance to be pulled over is this club on this road with your payroll as it is today — the hired trucks' number stands next to it. Cities where your sets sell come first.</p>
+		<div class="pk80">${L.map(x=>`<div class="pc80 ${x.has?"has":""} ${x.mine?"mine":""}"><b>🏙️ ${esc(x.q.c)}</b><small>${esc(x.q.k==="United States of America"?x.q.st:x.q.k)} · ${num(km31(x.q.c))} km · ${days31(x.q.c)} day${days31(x.q.c)>1?"s":""}</small>${stChips80(x.R)}
+			<div class="kv80"><span>🏍️ pulled over</span>${chHtml80(x.R,c+" → "+x.q.c+": the chance one run is pulled over")}</div><div class="kv80"><span>🚚 hired trucks</span>${chHtml80(x.T,"Hired trucks → "+x.q.c+": the chance a load is stopped")}</div>
+			<span class="nd80">${x.has?"Your sets sell "+num(x.need,1)+" kg a week here":"No set of yours here yet — nothing to carry"}</span>
+			<button class="buy ${full?"r":"g"}" data-sg80="${esc(x.q.c)}" ${full?"disabled":""}>${x.mine?"ONE MORE PACK":"SIGN"}</button></div>`).join("")}</div>`,
+		w:1680,cls:"bk80p",foot:`<span class="small">${full?"Every pack of the club is on the road: "+n+" / "+tt+".":"A signed route costs nothing while it carries nothing."}</span><span></span>`+btn62("Close","","cl80")},noPush);
+	const cl=$("#cl80");if(cl)cl.onclick=()=>$("#alClose").click();
+	m.querySelectorAll("[data-sg80]").forEach(b=>b.onclick=()=>{do80("sign",c,b.dataset.sg80,rid||"");$("#alClose").click();});}
+const pickPop80=stack32(pickRaw80,c=>"bk80:"+c);
+TUTOR["logistics|Contractors"]="Biker clubs carry your product from Los Angeles to the cities where your sets sell.\nOpen talks ($10,000, Respect 6, an answer in 14 days), then ＋ ROUTE: pick the city and sign. A route costs nothing by itself — the club keeps a cut of the cargo's worth each time it delivers (a stronger club asks more) and nothing for a load it lost.\nRoutes used / total is how many packs the club can put on the road; each pack carries its kilos once a week, the rest goes by hired truck.\nPULLED OVER is the chance a run is stopped and the cargo lost: the road's own luck, the pack's heat and the distance, less the police in the club's pocket, less your own payroll in every state the road crosses. That last part is counted for you every day.\nTip: for a road through four or more states a strong club beats the hired trucks; next door the trucks are cheaper.";
+
+/* --------------------------------------------------------------------
+   6. ROUTES — Distribution is the page; the rest are boxes that open a popup
+   -------------------------------------------------------------------- */
+const SEC80={"Transport Planner":["🧭","Work out a move before you make it",1500],"Routes":["🛣️","Every link in your chain",1240],"Shipments":["🚢","Your cargo on the way, and what the street saw",1240],"World Routes":["🌐","The corridors from the farms to the cities",1700]};
+function boxes80(){let links=0,seen=0;try{links=v9Flow().E.length;}catch(e){}try{for(let d=Math.floor(G.t)-6;d<=Math.floor(G.t);d++)if(d>=0&&shipmentFor(d))seen++;}catch(e){}
+	const mine=((G.ships||[]).filter(s=>!s.done).length)+(((G.v31&&G.v31.ship)||[]).length),sec=Object.keys((G.v26&&G.v26.rt)||{}).length;
+	const V={"Transport Planner":"plan a move","Routes":links+" link"+(links===1?"":"s"),"Shipments":mine+" of yours · "+seen+" seen","World Routes":sec+" / "+RT26.length+" secured"};
+	return `<div class="bx80 top71">${POPS80.map(s=>`<button class="bb80" data-pop80="${esc(s)}"><i>${SEC80[s][0]}</i><span><b>${esc(s)}</b><small>${esc(SEC80[s][1])}</small></span><em>${esc(V[s])}</em><u>OPEN ▸</u></button>`).join("")}</div>`;}
+extPage26("logistics","Distribution",()=>{let h=P0_80("Distribution");const b=boxes80(),i=h.indexOf('<div class="v9flow"');return i>=0?h.slice(0,i)+b+h.slice(i):h+b;},
+	()=>{if(B0_80)B0_80("Distribution");$$("#v-logistics [data-pop80]").forEach(x=>x.onclick=()=>pop80(x.dataset.pop80));});
+function pop80(sec){if(MAPWIN)return;if(sec==="World Routes")return worldPop80();if(SEC80[sec])return secPop80(sec);}
+/* an old section inside a popup: its own page without the header, bound by its own binder */
+function mine80(){const day=Math.floor(G.t),rows=[];
+	(G.ships||[]).filter(s=>!s.done).forEach(s=>{const V=DELIVERY.find(v=>v.id===s.vid)||{ic:"🚢",n:"shipment"},P=PRODUCTS.find(p=>p.id===s.prod)||{n:s.prod},c=(GEO_WU.world.continents.find(c=>c.id===s.cont)||{}).name||"abroad";rows.push([`${V.ic} ${esc(V.n)}`,esc(c)+" → Los Angeles",num(s.kg)+" kg "+esc(P.n),fmtDate(Math.ceil(s.t1),1),"—"]);});
+	((G.v31&&G.v31.ship)||[]).slice().sort((a,b)=>a.at-b.at).forEach(s=>{const R=s.bk?chance80(s.bk,s.city):truck80(s.city);rows.push([s.bk?"🏍️ "+esc(s.bk):"🚚 Hired trucks","Los Angeles → "+esc(s.city),num(s.kg,1)+" kg "+esc(pn31(s.prod)),fmtDate(s.at,1),chHtml80(R,(s.bk||"Hired trucks")+" → "+s.city+": the chance this load is stopped")]);});
+	return `<h3>📦 Your cargo on the way</h3>`+(rows.length?T(["How","Road","Load","Arrives","Stopped"],rows):`<p class="muted">Nothing of yours is on the way.</p>`)+`<h3 style="margin-top:12px">👀 What the street saw</h3>`;}
+function secRaw80(sec,noPush){const D=SEC80[sec];if(!D)return;let h="";try{h=String(P0_80(sec)).replace(/^[\s\S]*?<div class="sub">[\s\S]*?<\/div>/,"");}catch(e){console.warn("v80 pop",e);h=`<p class="muted">Nothing to show.</p>`;}
+	if(sec==="Shipments")h=mine80()+h;
+	pop62("lg80:"+sec,{ic:D[0],kick:"LOGISTICS · ROUTES",title:esc(sec)+` <small class="sm79">${esc(D[1])}</small>`,body:`<div class="lg80b">${h}</div>`,w:D[2],cls:"lg80p",foot:`<span></span>`+btn62("Close","","cl80")},noPush);
+	const cl=$("#cl80");if(cl)cl.onclick=()=>$("#alClose").click();try{if(B0_80)B0_80(sec);}catch(e){console.warn("v80 pop bind",e);}}
+const secPop80=stack32(secRaw80,sec=>"lg80:"+sec);
+/* World Routes: the corridors in one popup; a corridor opens a small second one */
+function worldRaw80(noPush){const n=Object.keys(G.v26.rt).length;
+	const m=pop62("lg80:World Routes",{ic:"🌐",kick:"LOGISTICS · "+n+" / "+RT26.length+" SECURED · SEIZURE RISK −"+Math.min(10,n)+"%",title:"World Routes"+` <small class="sm79">farm → port → city, by sea, road or air</small>`,
+		body:DEFS25+`<p class="ex78p">Every port is held by a cartel. Secure a route with a shipping front, a customs bribe, a partnership or force: each secured route cuts the seizure risk of every shipment by 1% (at most 10%). Click a corridor for its four ways in. [PROPOSED]</p><div class="fag25 wr80">`+
+		RT26.map((R,i)=>{const S=G.v26.rt[i];return `<div class="fa25 ${S?"sec":""}" data-rt80="${i}"><div class="fah25"><b>${esc(R[0])}</b><span class="pill">${{sea:"🚢",road:"🚛",air:"✈️"}[R[1]]}</span></div><div class="fas25"><span class="small">${esc(FAC[R[5]].n)}</span>${needle25(relOf(R[5]))}</div>${S?`<span class="pill ok">🔒 SECURED</span>`:`<span class="pill">four ways in</span>`}</div>`;}).join("")+`</div>`,
+		w:SEC80["World Routes"][2],cls:"lg80p wr80p",foot:`<span></span>`+btn62("Close","","cl80")},noPush);
+	const cl=$("#cl80");if(cl)cl.onclick=()=>$("#alClose").click();keep35(()=>worldRaw80(1));
+	m.querySelectorAll("[data-rt80]").forEach(b=>b.onclick=()=>corrPop80(+b.dataset.rt80));}
+const worldPop80=stack32(worldRaw80,()=>"lg80:World Routes");
+function corrRaw80(i,noPush){const R=RT26[i];if(!R)return;const S=G.v26.rt[i],how={sea:"🚢 BY SEA",road:"🚛 BY ROAD",air:"✈️ BY AIR"}[R[1]];
+	const m=pop62("lg80:c"+i,{ic:"🌐",kick:"WORLD ROUTE · "+how,title:esc(R[0]),
+		body:`<div class="ch80h"><span>The port belongs to the <b>${esc(FAC[R[5]].n)}</b><small>relation ${relOf(R[5])}</small></span>${DEFS25}${needle25(relOf(R[5]))}</div>`+
+		(S?li62({ic:"🔒",t:"Secured on "+fmtDate(S.day,1),s:"Seizure risk on every shipment −1%.",lv:"green"}):`<div class="wy80">${RTW26.map(([k,ic,nm,t])=>{const [ok,why]=rtCan26(i,k),p=rtPrice26(i,k);
+			return `<div class="wr80r ${ok?"":"lk"}"><i>${ic}</i><span><b>${nm}</b><small>${esc(t)}</small></span><em>${p?money(p):"—"}</em><button class="buy ${ok?(k==="force"?"r":"g"):"r"}" data-rw80="${k}" ${ok?"":`data-tip="${esc("Not yet: "+why)}"`}>${k==="force"?"TAKE IT":"GO"}</button></div>`;}).join("")}</div>`),
+		w:640,cls:"lg80p cr80p",foot:`<span></span>`+btn62("Close","","cl80")},noPush);
+	const cl=$("#cl80");if(cl)cl.onclick=()=>$("#alClose").click();
+	m.querySelectorAll("[data-rw80]").forEach(b=>b.onclick=()=>{rtTry26(i,b.dataset.rw80);RV35++;const p=$("#modal .pop.cr80p");if(p&&$("#modal").classList.contains("on"))corrRaw80(i,1);});}
+const corrPop80=stack32(corrRaw80,i=>"lg80:c"+i);
+
+/* --------------------------------------------------------------------
+   7. THE TUTORIALS
+   -------------------------------------------------------------------- */
+Object.assign(TUTOR,{
+	"logistics|Fleet Shop":"The Fleet Shop: every vehicle you can buy, in seven types from bikes to planes.\nBUY opens the buy window: where it parks, who drives it and what job it gets.\nHEAT, right behind the name, is 1 to 5 fires: how hard the police look at that vehicle. It comes from its price and its looks — hover the fires for the sum.\nYour own vehicles are in Cargo Runs, by the job they do.\nTip: the cheapest quiet van carries more than the loudest sports car.",
+	"logistics|Fleet":"The Fleet Shop: every vehicle you can buy, in seven types from bikes to planes.\nBUY opens the buy window: where it parks, who drives it and what job it gets.\nHEAT, right behind the name, is 1 to 5 fires: how hard the police look at that vehicle — hover the fires for the sum.\nYour own vehicles are in Cargo Runs, by the job they do.",
+	"logistics|Cargo Runs":"Everything that carries product for you, by the job it does: crew providers, trap-house providers (warehouse → trap house), warehouse providers (lab → warehouse), lab providers (farm → lab), raw cargo, shipping home, idle — and the biker routes.\nPick a group; click a vehicle for its window (parking, receiver, trips and kg a month, the crew in its seats). ＋ Buy for this job opens the shop for that job.\nUnder it: what is on the road to your other cities right now, by truck or with a club.\nThe second tile, Contractors, is where you deal with the biker clubs.\nTip: an idle vehicle still costs its upkeep — give it a job or sell it.",
+	"logistics|Routes":"Distribution is your product's whole road, from plantation to corner.\nThe four boxes on top open a popup each: the Transport Planner (work out a move), Routes (every link as a list), Shipments (your cargo on the way and the rival loads the street saw) and World Routes (the twenty corridors — click one for its four ways in).\nTip: a stage that stays empty in Distribution is where your chain is broken."});
+TUTOR["logistics|Distribution"]=TUTOR["logistics|Routes"];
+/* ===== end v80 ===== */
+
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -26154,6 +26446,38 @@ body:not(.map47) #ms78{}
 .lctree45 .lcco45 .plt45 small{flex:1 1 auto;text-align:left}.lctree45 .lcco45 .plt45.vac .buy{margin-top:0;padding:2px 10px;font-size:11px}.lctree45 .lcco45 .plt45.vac b{letter-spacing:1px;font-size:12px}
 .lctree45{margin:6px 0}
 /* end v79 css */
+/* v80: Logistics — the Fleet Shop, Cargo Runs, heat in fires, bikers for a cut, the Routes boxes */
+.fi80{white-space:nowrap;letter-spacing:1px;font-size:14px;cursor:help}.fi80 i{font-style:normal;opacity:.16;filter:grayscale(1)}.fi80.s{font-size:11px;letter-spacing:0}
+.gt43.gt80{grid-template-columns:repeat(8,minmax(0,1fr))}
+.rd80 .vc43{cursor:default}
+.v9filt .go80,.tb77 .go80{margin-left:14px}
+.bx80{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0 12px}
+.bb80{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:12px;align-items:center;text-align:left;padding:9px 14px;border:1px solid #8a6d2c;border-radius:10px;background:linear-gradient(180deg,#3a2a16,#22170c);color:#f3e2b5;cursor:pointer;font:inherit;transition:transform .15s}
+.bb80:hover{transform:translateY(-2px);border-color:#e2c271}
+.bb80 i{grid-row:1/3;font-style:normal;font-size:26px}
+.bb80 span{grid-row:1/3;display:flex;flex-direction:column;min-width:0}.bb80 span b{font-size:15px;letter-spacing:.04em;color:#f3e2b5}.bb80 span small{color:#c9b99a;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bb80 em{font-style:normal;font-weight:700;color:#e2c271;font-size:14px;text-align:right;white-space:nowrap}
+.bb80 u{grid-column:3;text-decoration:none;font-size:10px;letter-spacing:.14em;color:#c9b99a;text-align:right}
+.ch80{font-variant-numeric:tabular-nums;cursor:help}.ch80.good{color:#8fd08a}.ch80.bad{color:#ff8a7a}
+.sts80{display:inline-flex;flex-wrap:wrap;gap:3px;vertical-align:middle}
+.st80{font-style:normal;font-size:11px;line-height:1.5;padding:0 6px;border:1px solid #6b4a26;border-radius:10px;color:#c9b99a;background:rgba(0,0,0,.25);white-space:nowrap;cursor:help}
+.st80.on{border-color:#5f9a5a;color:#bfe8ba;background:rgba(60,110,60,.28)}
+.pk80{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.pc80{display:flex;flex-direction:column;gap:4px;padding:8px 9px;border:1px solid #4a3a26;border-radius:8px;background:linear-gradient(#2a2412,#15110a);color:#e9d7bb;min-width:0}
+.pc80.has{border-color:#e2c271}.pc80.mine{box-shadow:inset 0 0 0 1px #5f9a5a}
+.pc80>b{font-size:14px;color:#f3e2b5}.pc80>small{color:#c9b99a;font-size:11.5px}
+.kv80{display:flex;justify-content:space-between;gap:6px;font-size:12.5px}.kv80 span{color:#c9b99a}
+.nd80{font-size:11.5px;color:#c9b99a;min-height:30px}.pc80.has .nd80{color:#e2c271}
+.pc80 .buy{margin-top:auto}
+.p62.lg80p .bd62,.p62.bk80p .bd62{max-height:calc(100vh - 230px);overflow:auto}
+.lg80b>h3:first-child{margin-top:0}.lg80b .v9filt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.wr80.fag25{grid-template-columns:repeat(5,minmax(0,1fr))}
+.ch80h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;color:#e9d7bb}.ch80h span{display:flex;flex-direction:column}.ch80h small{color:#c9b99a}.ch80h .nd25{width:92px;height:auto}
+.wy80{display:flex;flex-direction:column;gap:6px}
+.wr80r{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:7px 10px;border:1px solid #4a3a26;border-radius:8px;background:rgba(0,0,0,.25);color:#e9d7bb}
+.wr80r i{font-style:normal;font-size:20px}.wr80r span{display:flex;flex-direction:column;min-width:0}.wr80r small{color:#c9b99a;font-size:11.5px}.wr80r em{font-style:normal;color:#e2c271;font-weight:700}.wr80r.lk{opacity:.8}
+@media (prefers-reduced-motion:reduce){.bb80{transition:none}.bb80:hover{transform:none}}
+/* end v80 css */
 </style>
 </body>
 </html>

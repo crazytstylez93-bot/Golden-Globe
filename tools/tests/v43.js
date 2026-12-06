@@ -35,12 +35,12 @@ r=await p.evaluate(B=>{const id=ACT43.buy("kingair",B.farm,"air",B.lab,1);const 
 	return {f:!!f,to:f&&f.to43,why:f?why43(VBY[f.v],farm,lab):"",grp:f&&grp43(f,used43()),moved:(sb.qp||0)-b0,left:sa.qp,out};},B);
 console.log(JSON.stringify(r));ok(r.f&&r.to===B.lab&&!r.why,"a plane from the farm's airstrip to the lab in LA");ok(r.moved>0&&r.left<300,"raw cargo crossed to LA ("+r.moved+" kg)");ok(r.grp==="lab","it shows as a lab provider");
 r=await p.evaluate(B=>{const L=recv43(B.wh).map(idOf43);return {lab:L.includes(B.lab),trap:L.includes(B.trap),lt:v10LinkTargets(bld43(B.wh)).some(x=>x.id===B.lab)};},B);ok(r.lab&&r.trap&&r.lt,"a warehouse can now send raw cargo to a lab");
-/* 5. the Fleet page: provider groups, filter, market tabs */
-await p.evaluate(()=>{manage("logistics","Fleet");});await p.waitForTimeout(400);
-r=await p.evaluate(()=>{const v=$("#v-logistics");return {groups:v.querySelectorAll(".gtb43").length,tabs:v.querySelectorAll("[data-mk43]").length,filt:!!v.querySelector(".fl37"),cards:v.querySelectorAll(".vc43").length,rows:v.querySelectorAll("table tr").length,old:/where it goes/i.test(v.innerText),w:document.documentElement.scrollWidth};});
-console.log(JSON.stringify(r));ok(r.groups===7&&r.tabs===7&&r.filt,"Fleet: seven provider groups, seven market tabs (bikes → planes), the place filter");ok(!r.old,"the old 'where it goes' box is gone");ok(r.w<=2560,"nothing scrolls sideways ("+r.w+")");
+/* 5. the Fleet pages (v80: the groups and the filter are on Cargo Runs, the market is the Fleet Shop) */
+await p.evaluate(()=>{go80("Cargo Runs");});await p.waitForTimeout(400);
+r=await p.evaluate(()=>{const v=$("#v-logistics");const o={groups:v.querySelectorAll(".gtb43").length,filt:!!v.querySelector(".fl37"),cards:v.querySelectorAll(".vc43").length,old:/where it goes/i.test(v.innerText),w:document.documentElement.scrollWidth};manage("logistics","Fleet");o.tabs=$("#v-logistics").querySelectorAll("[data-mk43]").length;o.rows=$("#v-logistics").querySelectorAll("table tr").length;go80("Cargo Runs");return o;});
+console.log(JSON.stringify(r));ok(r.groups===8&&r.tabs===7&&r.filt,"Cargo Runs: seven provider groups and the biker routes, the place filter; Fleet Shop: seven market tabs (bikes → planes)");ok(!r.old,"the old 'where it goes' box is gone");ok(r.w<=2560,"nothing scrolls sideways ("+r.w+")");
 await p.screenshot({path:'shots/v43_fleet.png'});
-r=await p.evaluate(()=>{const b=[...$$("#v-logistics [data-gt43]")].find(x=>x.dataset.gt43==="trap");b.click();const v=$("#v-logistics");const c=v.querySelectorAll(".vc43[data-f43]").length;[...$$("#v-logistics [data-mk43]")].find(x=>x.dataset.mk43==="plane").click();
+r=await p.evaluate(()=>{const b=[...$$("#v-logistics [data-gt43]")].find(x=>x.dataset.gt43==="trap");b.click();const v=$("#v-logistics");const c=$("#v-logistics").querySelectorAll(".vc43[data-f43]").length;manage("logistics","Fleet");[...$$("#v-logistics [data-mk43]")].find(x=>x.dataset.mk43==="plane").click();
 	const rows=$("#v-logistics").querySelectorAll("[data-vb43]").length;$("#v-logistics [data-vb43]").click();const pop=!!$("#modal .fp43");$("#modal").classList.remove("on");return {c,rows,pop};});
 ok(r.c>=1&&r.rows===8&&r.pop,"a group lists its vehicles; the plane tab lists 8 planes; BUY opens the buy window");
 /* 6. the picker for a building: only what fits */

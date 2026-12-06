@@ -1,4 +1,4 @@
-# Golden Globe — what changed, piece by piece (v63 → v79)
+# Golden Globe — what changed, piece by piece (v63 → v80)
 
 For a new chat: one list per piece of the game, newest last. Details by version in `docs/SESSION_NOTES.md`, decisions in `docs/DECISIONS.md`, names of functions in `CLAUDE.md`. Everything here was merged into `main` on 6 Dec 2026 (Session 32, the owner's word); the work branch is `claude/loving-allen-inb1wy`.
 
@@ -27,6 +27,11 @@ For a new chat: one list per piece of the game, newest last. Details by version 
 - v76: Holdings ladder folds (− / ＋); the LA stash card shows the **storage runway** (⏳ days); every Cargo box says where goods come in from and go out to.
 - v78: Holdings on one view (the ＋ BUY box under the branch, no second page; with many buildings their names stand as boxes above the open rows).
 - v79: **Open Projects side by side** — the chosen project left, every project of the city as small boxes right, NEXT; a co-founder on Holdings is one line; the Cargo ＋ boxes are tested to give way by themselves.
+
+## Logistics
+- v69: `row60` on Fleet.
+- v80: **five sub-tabs** — Map · Fleet Shop · Cash Runs · Cargo Runs · Routes; the Map page lost its five link buttons; **heat in 🔥 (1–5) from price and looks**, right behind the vehicle; your vehicles by job moved to **Cargo Runs** (＋ Buy for this job, the same popup); **Contractors**: biker clubs ride a road for a **cut of the cargo** (routes used / total, kg a run, fires, the chance to be pulled over — lower for a strong club and for payroll in the states on the road); hired trucks answer to the same road; **Routes** = Distribution with four boxes that open popups (Transport Planner, Routes, Shipments, World Routes → a small corridor popup).
+- Open: the owner's answer on the [PROPOSED] numbers `V80`.
 
 ## Finances
 - v67: The Books · Loans & Stocks · Law · Cases; the Reputation tab removed (its pages moved).
@@ -64,4 +69,4 @@ For a new chat: one list per piece of the game, newest last. Details by version 
 9 (one view, v71; nothing floats over a button, v77; no page numbers and no inner scrollbar, v78) · rewards are collected and seen from the map (v78) · the page pattern: one toolbar line, never rows of boxes (v77) · 13 the map window is the same map · 14 every tree folds · 15 every person has a background · 16 names in a text are links · 17 scars are earned. Rule 10 (popups layer; a hover card sticks after 3 seconds) confirmed in Session 31.
 
 ## Tests
-One test per version in `tools/tests/` (`v63` … `v79`), plus the battery. `v79` checks that an idle page is not rebuilt, that slow clicks arrive and that no button lies under another element on any page. `v77` audits all 120 pages (no loose box rows, no chip runs, none scrolls); `v78` audits them for page numbers and inner scrollbars. Brought in line along the way: `v29`, `v47`, `v49`, `v54`, `v64`, `v69`, `v75`, `link30`; with v78: `v43c`, `v59`, `v62`, `v63`, `v64`, `v68`, `v71`, `v74`, `v77`.
+One test per version in `tools/tests/` (`v63` … `v80`), plus the battery. `v80` checks the Logistics tabs, every vehicle's heat, the biker cut and the chance to be pulled over (payroll included), and the Routes popups. `v79` checks that an idle page is not rebuilt, that slow clicks arrive and that no button lies under another element on any page. `v77` audits all 120 pages (no loose box rows, no chip runs, none scrolls); `v78` audits them for page numbers and inner scrollbars. Brought in line along the way: `v29`, `v47`, `v49`, `v54`, `v64`, `v69`, `v75`, `link30`; with v78: `v43c`, `v59`, `v62`, `v63`, `v64`, `v68`, `v71`, `v74`, `v77`.
