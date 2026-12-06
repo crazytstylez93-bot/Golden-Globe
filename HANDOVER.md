@@ -16,11 +16,18 @@
 
 1. Read `GOLDEN_RULES.md`, `CLAUDE.md`, then this file. Search `docs/SESSION_NOTES.md` and `docs/DECISIONS.md` by version ("v30", "Session 11"), never read them whole.
 2. **Check the open points below first, in order** — tell the owner in short what each one is and what you recommend, then wait for his go.
-3. Session 24 built v62 (the look pass: Budget, Risk & Heat, Codex A–Z, project popups, power cards, household file, ledger in columns, person-file ties, Vespara polish) and merged it into `main`. **Next: v63 Clean-up**; follow "The road ahead" below, one version per session. Look references: `docs/reference/v62/` (our screens) and `docs/reference/vespara/DESIGN_BRIEF.md`.
+3. Session 24 built v62 (the look pass: Budget, Risk & Heat, Codex A–Z, project popups, power cards, household file, ledger in columns, person-file ties, Vespara polish) and merged it into `main`. **Next: chat 1 = v63 Clean-up + v64 The calm main screen**; follow "The road ahead" below: five chats, two versions in the small ones (owner, 6 Dec 2026). Look references: `docs/reference/v62/` (our screens) and `docs/reference/vespara/DESIGN_BRIEF.md`.
 
-## The road ahead — one version per session (owner, Session 24) [DECIDED]
+## The road ahead — five chats (owner, Session 24; paired 6 Dec 2026) [DECIDED]
 
-Every session builds **one** version, as its own block placed just before `boot();` at the end of the last game script. Each session ends with the test, the docs, the zip, commit and push, and a merge only on the owner's word.
+*(2026-12-06, Session 24, owner — supersedes "one version per session")* The eight versions are built in **five chats**: the small versions go two to a chat, the big ones (v65, v66) get a chat of their own. Each version is still its own block placed just before `boot();` at the end of the last game script.
+
+**Inside a chat with two versions:**
+1. Build the first version, run its test and the battery, write its docs, then **commit and push it before starting the second**. The first version must be safe even if the chat runs out.
+2. Then build the second version the same way, with its own docs, commit and push.
+3. If the context window gets past about 70% before the second version starts, do not start it. Finish cleanly, rewrite "Text for the new chat" so the next chat starts with the second version, and tell the owner.
+
+Each chat ends with the test, the docs, the zip, commit and push, and a merge only on the owner's word.
 
 **Look references for every session:**
 - `docs/reference/v62/*.jpg`: our finished screens. This is the target look.
@@ -30,18 +37,18 @@ Every session builds **one** version, as its own block placed just before `boot(
 
 Build new popups with the v62 helpers (`pop62`, `chip62`, `ring62`, `bar62`, `li62`, `op62`, `st62`, `btn62`, `V62.lv`) and through `stack32`.
 
-| Session | Version | What |
+| Chat (session) | Version | What |
 |---|---|---|
-| 25 | **v63 Clean-up** | Fix the failing tests left by the ChatGPT update. Nothing new. |
-| 26 | **v64 The calm main screen** | The monthly briefing on the 1st, and "Needs you" instead of 20+ badges |
-| 27 | **v65 Family & Crew** | REORG_PLAN step 5, plus the page rules: cards, two-line text, empty page → next step |
-| 28 | **v66 Underworld** | REORG_PLAN step 6, plus the district card on the map and the officials map |
-| 29 | **v67 Finances** | REORG_PLAN step 7, number cards for money, heat and people, and the Reputation tab removed |
-| 30 | **v68 One choice a month + small rewards** | The Don's monthly decision; money that counts up, stamps, a gold flash |
-| 31 | **v69 The look pass, round 2** | Old popups into the v62 frame; Operations, Logistics, Missions, Codex and Menu checked against the six rules |
-| 32 | **v70 Balance and the first hour** | Play the first two game years; tune the Path, prices and rewards; the new-player flow |
+| 1 (25) | **v63 Clean-up** | Fix the failing tests left by the ChatGPT update. Nothing new. |
+| 1 (25) | **v64 The calm main screen** | The monthly briefing on the 1st, and "Needs you" instead of 20+ badges |
+| 2 (26) | **v65 Family & Crew** | REORG_PLAN step 5, plus the page rules: cards, two-line text, empty page → next step |
+| 3 (27) | **v66 Underworld** | REORG_PLAN step 6, plus the district card on the map and the officials map |
+| 4 (28) | **v67 Finances** | REORG_PLAN step 7, number cards for money, heat and people, and the Reputation tab removed |
+| 4 (28) | **v68 One choice a month + small rewards** | The Don's monthly decision; money that counts up, stamps, a gold flash |
+| 5 (29) | **v69 The look pass, round 2** | Old popups into the v62 frame; Operations, Logistics, Missions, Codex and Menu checked against the six rules |
+| 5 (29) | **v70 Balance and the first hour** | Play the first two game years; tune the Path, prices and rewards; the new-player flow |
 
-**v63: Clean-up (Session 25).**
+**v63: Clean-up (chat 1, Session 25).**
 - Make the old failing tests pass:
   - `link30`: the Estate page must list a new trap house, and the upgrade star must show on the Estate box;
   - `v35`: the five-holdings check;
@@ -52,7 +59,7 @@ Build new popups with the v62 helpers (`pop62`, `chip62`, `ring62`, `bar62`, `li
 - Also check how often the big "CORNER CREW" stamp shows (it appears on almost every screenshot of the heavy test game).
 - **Done when:** the whole battery in `tools/tests/` is green, and SESSION_NOTES lists each fix in one line.
 
-**v64: The calm main screen (Session 26).**
+**v64: The calm main screen (chat 1, Session 25).**
 - **The monthly briefing on the 1st**, a `pop62` popup laid out like Vespara's `.k131` month briefing:
   - head: the month as the kicker, the net result big on the right;
   - three number cards: profit, heat, name;
@@ -67,7 +74,7 @@ Build new popups with the v62 helpers (`pop62`, `chip62`, `ring62`, `bar62`, `li
   - the Log keeps the rest.
 - **Done when:** a heavy game's 1st shows one calm popup, the alert row never holds more than three cards plus ＋, and the test `tools/tests/v64.js` covers both.
 
-**v65: Family & Crew (Session 27; REORG_PLAN step 5).**
+**v65: Family & Crew (chat 2, Session 26; REORG_PLAN step 5).**
 - Social life moves in from Reputation; People becomes one roster; The Organisation splits into two tabs.
 - Apply the page rules everywhere in the tab:
   - one card row (`row60`), filters on one line (`sel60`);
@@ -76,7 +83,7 @@ Build new popups with the v62 helpers (`pop62`, `chip62`, `ring62`, `bar62`, `li
   - an empty list ends with the ＋ next-step box.
 - **Done when:** the tab has three to five sub-tabs, nothing lives in two places, and clickall and overlap48 are clean.
 
-**v66: Underworld (Session 28; REORG_PLAN step 6).**
+**v66: Underworld (chat 3, Session 27; REORG_PLAN step 6).**
 - Streets organised district by district; Who's Who as one table (or cards like the power cards); Relations on one page.
 - **The district card on the map**, after Vespara's `.k580-pn` floating panel:
   - hovering a district shows control (who and %), our income there, its HOT / WATCHED / QUIET / CALM chip from `risk62`, and the officials on our payroll;
@@ -84,12 +91,12 @@ Build new popups with the v62 helpers (`pop62`, `chip62`, `ring62`, `bar62`, `li
 - **The officials map:** the same panel over the LA map, from `offPop62`.
 - **Done when:** the map card works in both windows (through `CMDS`) and the tab follows the six rules.
 
-**v67: Finances (Session 29; REORG_PLAN step 7).**
+**v67: Finances (chat 4, Session 28; REORG_PLAN step 7).**
 - The Books together with Laundering; Law together with Officials; Cases as one list; the Reputation tab removed (its pages move to their homes).
 - **Number cards** (golden rule: every total has a hover card and a click) for dirty and clean money, heat and people, the way `card53` does it for reputation.
 - **Done when:** 11 tabs have become 9, and every number in the top bar has its hover card and its breakdown.
 
-**v68: One choice a month + small rewards (Session 30).**
+**v68: One choice a month + small rewards (chat 4, Session 28).**
 - **The Don's decision:** exactly one meaningful choice a month (two or four options, each with its price visible), drawn from what is happening (`STORY`, temptations `TST27`, council requests `G.req20`, rival moves).
   - It goes through a `pop62` popup with the answer stamped; the game remembers it.
   - At most one a month, so it never tires.
@@ -99,7 +106,7 @@ Build new popups with the v62 helpers (`pop62`, `chip62`, `ring62`, `bar62`, `li
   - a gold flash when a Path step is done.
 - **Done when:** twelve months of play give twelve decisions, each different and fitting, and no page error.
 
-**v69: The look pass, round 2 (Session 31).**
+**v69: The look pass, round 2 (chat 5, Session 29).**
 - Old popups into the v62 frame:
   - the building file (`bf39b`), the organisation file (`org34`), the ledger popup (`ledger36`), the alert popups and the officials popups;
   - story popups keep their poster art and A–D choices.
@@ -107,7 +114,7 @@ Build new popups with the v62 helpers (`pop62`, `chip62`, `ring62`, `bar62`, `li
 - Add screenshots of the results to `docs/reference/v62/`.
 - **Done when:** audit48 and overlap48 are clean and every popup shares one frame.
 
-**v70: Balance and the first hour (Session 32).**
+**v70: Balance and the first hour (chat 5, Session 29).**
 - Run `sim30` and the autopilot for two to twenty years.
 - Tune the Path rewards, prices, heat and the monthly costs so money never piles up uselessly and the next goal is always in reach.
 - Walk the first hour as a new player: the Path must always say what to do next.
@@ -122,7 +129,7 @@ Build new popups with the v62 helpers (`pop62`, `chip62`, `ring62`, `bar62`, `li
 - [ ] **v61:** Missions in three sub-tabs; the Dossier pages in Codex › Story and the Press Room in Finances.
 - [x] v62 part 1 (Session 24): design language, project popups, The Budget, Risk & Heat, Codex A–Z.
 - [x] v62 part 2 (Session 24): power cards, household file, ledger in columns, person file ties, Vespara polish.
-- [ ] **Next — v63 Clean-up**, then v64–v70 (see "The road ahead"). Earlier plan: **v62 the look pass** (REORG_PLAN step 4), including the owner's Budget page next to the Ledger (pie + drill-down rows, income / costs / profit, periods 1 m · 6 m · 1 y · 5 y · 10 y · all time) and Risk & Heat per place with the officials map (REORG_PLAN step 4).
+- [ ] **Next — chat 1: v63 Clean-up + v64 The calm main screen**, then chats 2–5 (see "The road ahead"; the owner gave the go on 6 Dec 2026, so the open points below are listed in short but do not block v63).
 
 **00. Session 22 (check in the game)**
 - [ ] **The reorganisation plan** (`docs/REORG_PLAN.md`): the owner's go, or what to change. Start with v59 The Path.
@@ -292,9 +299,23 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 ## Text for the new chat
 
-> Golden Globe, next chat. Repo `crazytstylez93-bot/Golden-Globe`. Everything through **v62** (the look pass) is merged into `main`. Read `GOLDEN_RULES.md` first (every request), then `CLAUDE.md` and `HANDOVER.md`. **Build the next version from "The road ahead" in `HANDOVER.md`: one version per session, starting with v63 Clean-up.** The look references are `docs/reference/v62/*.jpg` (our screens) and `docs/reference/vespara/DESIGN_BRIEF.md` (the owner's Vespara file: copy the look, never the content; search the HTML, never read it whole). Search `docs/SESSION_NOTES.md` and `docs/DECISIONS.md` by version or system; never read them whole. The game is `GOLDEN_GLOBE.html`. Edit it in place: each version is a new `<script>` block just before `boot();` that wraps older functions. New state gets defaults in `newState` and `upgrade`, so old saves load by themselves. New popups use the v62 helpers (`pop62` …) through `stack32`, every page gets a TUTOR ⓘ, nothing overlaps or scrolls sideways at 2560, new numbers are marked [PROPOSED], and big empires stay fast. The tests are in `tools/tests/` (`tabs2`, `clickall`, `link30`, `old`, `mw28`, `v31`–`v62`, `overlap48`, `audit30`). After the work: docs, the zip, then commit and push to the work branch without asking; merge into main only when I say so.
+Paste this as the first message of the next chat (made for Fable 5.2; it works on any model).
 
----
+> Golden Globe, chat 1 of 5 (Session 25). Repo `crazytstylez93-bot/Golden-Globe`; everything through **v62** is merged into `main`.
+>
+> **Read first, in this order:** `GOLDEN_RULES.md` (every request), `CLAUDE.md`, then `HANDOVER.md` — above all "The road ahead". Search `docs/SESSION_NOTES.md`, `docs/DECISIONS.md` and `docs/DESIGN.md` by version or name; never read them whole. The game is `GOLDEN_GLOBE.html` (3.5 MB): search it, read only the parts you need.
+>
+> **This chat builds two versions: v63 Clean-up, then v64 The calm main screen.** The "Done when" for each is in HANDOVER. I have given the go; list the open points in HANDOVER in a few lines, but they do not block v63.
+> 1. **v63:** fix the old failing tests (link30 ×2, v35, v36 / v37 TypeError, v41, v43 Nonna's Cuts) and check the "CORNER CREW" stamp that shows on most heavy-game screenshots. Nothing new.
+> 2. When v63 is green: docs, zip, **commit and push v63 before you start v64**.
+> 3. **v64:** the monthly briefing on the 1st (Vespara's `.k131` look, see `docs/reference/vespara/DESIGN_BRIEF.md`) and "Needs you" (at most three) instead of the many badges.
+> 4. If the context window is past about 70% before v64 starts, stop after v63, rewrite this text so the next chat starts with v64, and tell me.
+>
+> **How the file is built:** edit in place with exact-string patches, never a new HTML file. Each version is a new `<script>` block just before `boot();` at the end of the last game script, wrapping older functions; its CSS goes at the end of the last `<style>`. New state gets defaults in `newState` and `upgrade`, so old saves load by themselves. Popups use the v62 helpers (`pop62`, `chip62`, `ring62`, `bar62`, `li62`, `op62`) through `stack32`. Every page gets a TUTOR ⓘ; nothing overlaps or scrolls sideways at 2560×1440; new numbers are marked [PROPOSED]; big empires stay fast. Look target: `docs/reference/v62/*.jpg`.
+>
+> **Tests:** `tools/tests/` (run there after `mkdir -p shots`): the version's own test plus `tabs2`, `clickall`, `link30`, `old`, `mw28`, `v59`, `v62` and `overlap48`. Show me screenshots of the changed screens.
+>
+> **After each version:** the session note, decisions, `python3 tools/pack.py`, commit and push to the work branch without asking; merge into `main` only when I say so. English only, short reports, a recommendation instead of a list of options. If a tool fails twice, stop and tell me.
 
 ## History (built — kept for reference)
 

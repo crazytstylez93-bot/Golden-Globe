@@ -131,7 +131,7 @@ Bone 17 and La Cattedrale are two separate organisations. The end goal is to com
 - **Every empty page shows the next step** *(Session 24)*: what to do, what it costs and what it unlocks, with GO. The Path always says what to do next.
 - **Small rewards you can feel** *(Session 24)*: money that counts up, a stamp when something closes (PAID, YES, NO, ACQUIRED), a gold flash when a Path step is done. Short, and off with reduced motion.
 - **Budget and risk at a glance** *(Session 24, built in v62)*: The Budget shows income, costs or profit for 1 month · 6 months · 1 year · 5 years · 10 years · all time, split per pillar and clickable down to the branch or the crew. Risk & Heat shows every place as HOT · WATCHED · QUIET · CALM, with what draws the law and what keeps it off, and the officials there.
-- **One version per session** *(Session 24)*: the road ahead is in `HANDOVER.md` (v63 Clean-up → v70 balance and the first hour). Each session builds one version, tests it, writes the docs and the zip, then commits and pushes.
+- **One version per session** *(Session 24)*: the road ahead is in `HANDOVER.md` (v63 Clean-up → v70 balance and the first hour). Each session builds one version, tests it, writes the docs and the zip, then commits and pushes. *(2026-12-06, Session 24, owner — supersedes this)* **Five chats for v63–v70:** the small versions go two to a chat (v63 + v64, v67 + v68, v69 + v70), and v65 and v66 get a chat of their own. Each version stays its own block with its own test, docs and commit, and the first version of a chat is pushed before the second starts. If the chat is past about 70% of its context before the second version, stop and leave it for the next chat.
 
 ## 4. How we work together
 
