@@ -1,6 +1,8 @@
-# Golden Globe — Handover (Session 21, v53, v53b and v54 merged into main, 4 Dec 2026)
+# Golden Globe — Handover (Session 22, the ChatGPT update adopted + v58 on the work branch, 6 Dec 2026)
 
-**State (Session 21, later — newest):** **v54 — the rail's hover menus** (hover a tab icon: its major sub-tabs open to the left, a click goes straight there, the icon itself opens the page; the Map icon holds the level ladder), **drag to pan** the zoomed world / continent / country / state maps, and the map's unused ＋ − ⌂ zoom buttons removed (owner's revision). Merged into `main`.
+**State (Session 22 — newest):** the owner's **ChatGPT update is the new base**: the Underworld dark look in every tab, San Diego as a second city (v55), Labs & Research (lc56), compact Estate / Farms (lc57). **v58** adds the owner's minor fixes: the Estate, Farms, Labs and Research boxes match The Flow's cards; the Map icon's ladder is back; names in reports are clickable; the wheel zoom reaches LA again. The **reorganisation plan** (`docs/REORG_PLAN.md`) waits for the owner's go. Pushed on the work branch; not merged.
+
+**State (Session 21, later):** **v54 — the rail's hover menus** (hover a tab icon: its major sub-tabs open to the left, a click goes straight there, the icon itself opens the page; the Map icon holds the level ladder), **drag to pan** the zoomed world / continent / country / state maps, and the map's unused ＋ − ⌂ zoom buttons removed (owner's revision). Merged into `main`.
 
 **State (Session 21):** **v53 — the map zooms through its levels** (the wheel goes world → continent → country → state → LA → the districts and back; locked places show a wax seal; the level ladder), **the world panel** per the owner's sketch (closed at start; Reputation · Favourites · Continents · Filters as folds), **the number card** (new golden rule: every total has a hover card with the bulk and a click for the full breakdown — first on reputation, with a ledger of where every point came from) and **the family tree** with zoom buttons in the royal Virelli look; **v53b — the spouse picker** (who fits, 🔎 look for a spouse, propose → courting → the wedding day; gender read from the names) and **twelve social actions** (7 to win them over, 5 to put them in their place; the social panel divided). Merged into main.
 
@@ -12,9 +14,14 @@
 
 1. Read `GOLDEN_RULES.md`, `CLAUDE.md`, then this file. Search `docs/SESSION_NOTES.md` and `docs/DECISIONS.md` by version ("v30", "Session 11"), never read them whole.
 2. **Check the open points below first, in order** — tell the owner in short what each one is and what you recommend, then wait for his go.
-3. The owner's list (Session 18) is built through v52, and the Session 21 requests through v54. Ask the owner what comes next (v55).
+3. The owner's list (Session 18) is built through v52 and the Session 21 requests through v54; Session 22 adopted the ChatGPT update and built v58. **Next: v59 = step 1 of `docs/REORG_PLAN.md` (The Path)**, once the owner gives his go or changes the plan.
 
 ## Open points — check these first
+
+**00. Session 22 (check in the game)**
+- [ ] **The reorganisation plan** (`docs/REORG_PLAN.md`): the owner's go, or what to change. Start with v59 The Path.
+- [ ] **v58:** Operations › Estate / Farms / Labs / Research: are the boxes now the same as The Flow's? Open a mission report or a reward receipt and click a name. Hover the Map icon for the levels.
+- [ ] **ChatGPT changes to judge:** the rail is less see-through than golden rule 12 asks (alpha 0.42); the map oval no longer names the level; the compact Estate box shows no upgrade star; estates abroad can only be bought where the continent is opened.
 
 **0. Built in Session 21 (check in the game)**
 - [ ] **v54 hover menus:** hover each icon on the right rail: do the sub-tabs read well, is the menu easy to reach with the mouse, does every row go to the right page? The Map icon: the six levels. Drag the zoomed world and a continent.
@@ -150,6 +157,8 @@ Every version: no sideways scrolling at 2560 (Golden Rule, Session 18), old save
 | `docs/DESIGN.md` | The full design by system. | Update the section a change touches; tag [DECIDED] / [PROPOSED]. |
 | `data/*.json` | Data embedded in the HTML's data block (`MEASURED`, `BUILD_TEXT`, `HUBS`, `LORE`, `GEO_WU`). | After changing a json, replace its line in the HTML. |
 | `images/maps/los_angeles.webp` | The owner's painted LA map (the map IS the painting). | Never trace or replace without the owner. |
+| `images/maps/san_diego.webp` | San Diego's painted map (the ChatGPT update, v55). | Never trace or replace without the owner. |
+| `docs/REORG_PLAN.md` | The reorganisation plan per tab (Session 22). | [PROPOSED] until the owner's go. |
 | `tools/pack.py` | Builds `dist/GoldenGlobe.zip` (HTML + images + README). | Run after every change and send the zip. |
 | `tools/build_world.js`, `data/world21.json` | Country and US-state borders for the world → continent → state maps (Natural Earth, public domain). `GEO21` in the data block is this json. | Rebuild only to change the borders: `npm i world-atlas@2.0.2 us-atlas@3.0.1 topojson-client@3.1.0`, then `node tools/build_world.js node_modules` and replace the `GEO21` line. |
 | `tools/build_admin1.py`, `data/admin1_23.json` | Province / state borders of every country for the country maps (Natural Earth admin-1, public domain; very fine units merged into regions). `ADM23` in the data block is this json. | Rebuild only to change the borders (steps in the script's header), then replace the `ADM23` line. |
@@ -165,7 +174,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 ## After each request, update
 
-1. **Game change:** smallest safe change as a new version block in `GOLDEN_GLOBE.html` (next: **v55**, a new `<script>` block placed after the v54 block and before the data block; wrap older functions, never rewrite them). The v25–v31 blocks were built from scratch files that are gone — edit the HTML directly from now on. New state gets a default in `newState` and in `upgrade` (old saves must load by themselves).
+1. **Game change:** smallest safe change as a new version block in `GOLDEN_GLOBE.html` (next: **v59**, a new `<script>` block placed just before `boot();` at the end of the last game script, after v58; wrap older functions, never rewrite them). The v25–v31 blocks were built from scratch files that are gone — edit the HTML directly from now on. New state gets a default in `newState` and in `upgrade` (old saves must load by themselves).
 2. **Test** in headless Chromium from `file://` (main window and `#map` window): no page errors on any tab, the changed screens screenshotted, a month run (`dayTick` over 30+ days), an old-save load. Check speed after big changes (open < 1 s; a day ≈ 3 ms early, < 40 ms at 19,000 people; maps 55–60 fps) with `tools/tests/audit30.js` for a heavy game.
 3. **Pages:** every new page follows the Bribes & Law pattern and has a TUTOR ⓘ entry (`TUTOR["tab|Sub"]`); new actions started in the map window go through `CMDS`.
 4. **Docs:** add a `## Session N` entry to `docs/SESSION_NOTES.md`; dated decisions to `docs/DECISIONS.md`; the touched section of `docs/DESIGN.md`; GOLDEN_RULES only for a new rule.
@@ -175,7 +184,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 ## Text for the new chat
 
-> Golden Globe — next chat. Repo `crazytstylez93-bot/Golden-Globe`; v37–v50 are merged into `main` (Session 19); the bloodline rule, v51 (outcome popups), v52 (the estate market), the Session 20 fixes, v53 (map zoom, world panel, number card, family tree) v53b (spouse picker, social actions) and v54 (rail hover menus with the major sub-tabs, drag to pan, zoom buttons removed) are merged into `main` too. Read `GOLDEN_RULES.md` first (every request), then `CLAUDE.md` and `HANDOVER.md`. **Check the open points at the top of HANDOVER (v54, v53b, v53, v52, v51 to verify in the game); everything asked so far is built through v54 — ask me what v55 is, tell me in short what you will build, then wait for my go.** Search `docs/SESSION_NOTES.md` and `docs/DECISIONS.md` by version or system, never read them whole; `docs/TABS_GUIDE.md` describes every tab. The game is `GOLDEN_GLOBE.html` (edit in place; v55 is a new `<script>` block after v54 and before the data block that wraps older functions; new state gets defaults in newState and upgrade so old saves load by themselves; Bribes & Law pattern with a TUTOR ⓘ; popups through `stack32`; the parchment look of golden rule 11; nothing overlaps or scrolls sideways at 2560; new numbers [PROPOSED]; big empires stay fast). Tests in `tools/tests/` (`tabs2`, `clickall`, `link30`, `old`, `mw28`, `v31`–`v54`, `overlap48`, `audit30`). After the work: docs, the zip, then commit and push to the work branch (no need to ask); merge into main only when I say so.
+> Golden Globe — next chat. Repo `crazytstylez93-bot/Golden-Globe`; everything through v54 is merged into `main`; Session 22 adopted the owner's ChatGPT update (Underworld look everywhere, San Diego v55, Research lc56, compact Estate / Farms lc57) and built v58 (boxes like The Flow, the Map icon's ladder, clickable names in reports, the wheel zoom fixed) on the work branch. Read `GOLDEN_RULES.md` first (every request), then `CLAUDE.md` and `HANDOVER.md`. **The reorganisation plan `docs/REORG_PLAN.md` waits for my go — next is v59 The Path.** Search `docs/SESSION_NOTES.md` and `docs/DECISIONS.md` by version or system, never read them whole. The game is `GOLDEN_GLOBE.html` (edit in place; v59 is a new `<script>` block just before `boot();` that wraps older functions; new state gets defaults in newState and upgrade so old saves load by themselves; Bribes & Law pattern with a TUTOR ⓘ; popups through `stack32`; the Underworld look; nothing overlaps or scrolls sideways at 2560; new numbers [PROPOSED]; big empires stay fast). Tests in `tools/tests/` (`tabs2`, `clickall`, `link30`, `old`, `mw28`, `v31`–`v54`, `v58`, `overlap48`, `audit30`). After the work: docs, the zip, then commit and push to the work branch (no need to ask); merge into main only when I say so.
 
 ---
 

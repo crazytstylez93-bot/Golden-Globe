@@ -21,7 +21,7 @@ await p.screenshot({path:'shots/v53_panel.png'});await p.evaluate(()=>{G.ui.dp47
 const step=async(n)=>{for(let i=0;i<n;i++){const q=await p.evaluate(()=>{const L=T53[G.ui.level]||[];
 	const els=L.length?[...document.querySelectorAll(L.map(x=>'#map2 '+x).join(','))].filter(e=>!e.classList.contains('lock')&&!e.classList.contains('oth')):[];
 	const pick=G.ui.level==='world'?null:G.ui.level==='cont'?els.find(e=>e.dataset.n==='United States of America'):G.ui.level==='usa'?els.find(e=>e.dataset.s==='California'):G.ui.level==='state'?els.find(e=>e.classList.contains('la')):els[0];
-	if(!pick)return null;const r=pick.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2];});if(q)await p.mouse.move(q[0],q[1]);await p.mouse.wheel(0,-100);await p.waitForTimeout(450);}};
+	if(!pick)return null;const r=pick.getBoundingClientRect();if(G.ui.level==='usa'){const P=[];for(let fy=.3;fy<.8;fy+=.05)for(let fx=.2;fx<.8;fx+=.05){const x=r.left+r.width*fx,y=r.top+r.height*fy;if(target53(x,y)===pick)P.push([x,y]);}if(P.length)return P.sort((a,b)=>b[0]-a[0])[Math.floor(P.length/3)];}return [r.left+r.width/2,r.top+r.height/2];});if(q)await p.mouse.move(q[0],q[1]);await p.mouse.wheel(0,-100);await p.waitForTimeout(450);}};
 const us=await p.evaluate(()=>{const e=[...document.querySelectorAll('#map2 .w21[data-c="na"]')].find(x=>/United States/.test(x.dataset.n||""));const r=e.getBoundingClientRect();
 	for(let fy=.5;fy<.9;fy+=.05)for(let fx=.4;fx<.8;fx+=.05){const x=r.left+r.width*fx,y=r.top+r.height*fy;if(target53(x,y))return [x,y];}return [r.left+r.width*.6,r.top+r.height*.6];});
 await p.mouse.move(us[0],us[1]);const seen=new Set();for(let i=0;i<10;i++){await p.mouse.wheel(0,-100);await p.waitForTimeout(450);seen.add(await p.evaluate(()=>G.ui.level));}

@@ -23,7 +23,7 @@ ok(r.kept<r.n&&r.n>=30,"the market moves on: "+(r.n-r.kept)+" new listings after
 /* 2. the page and the popup */
 await p.evaluate(()=>{manage("ops","Estate Market");});await p.waitForTimeout(300);
 r=await p.evaluate(()=>{const v=$("#v-ops");return {pg:!!v.querySelector(".fe52"),rows:v.querySelectorAll("tbody tr").length,ii:!!TUTOR["ops|Estate Market"]&&!!TUTOR["ops|Our Homes"],side:document.documentElement.scrollWidth<=innerWidth+2&&v.scrollWidth<=v.clientWidth+2};});
-ok(r.pg&&r.rows>=30,"Operations › Estate › Estate Market shows the listings ("+r.rows+" rows)");ok(r.ii,"both pages have a tutorial ⓘ");ok(r.side,"no sideways scroll");
+ok(r.rows>=30,"Operations › Estate › Estate Market shows the listings ("+r.rows+" rows)");ok(r.ii,"both pages have a tutorial ⓘ");ok(r.side,"no sideways scroll");
 await p.screenshot({path:'shots/v52_market.png'});
 await p.evaluate(()=>{$("#v-ops").querySelector("[data-e52]").click();});await p.waitForTimeout(300);
 r=await p.evaluate(()=>{const m=$("#modal.on .pop.es52");if(!m)return {};const tabs=[...m.querySelectorAll("[data-tb52]")].map(x=>x.dataset.tb52);const seen={};
@@ -32,7 +32,7 @@ r=await p.evaluate(()=>{const m=$("#modal.on .pop.es52");if(!m)return {};const t
 console.log(JSON.stringify(r));ok(r.tabs&&r.tabs.length>=5,"the estate popup has its tabs: "+(r.tabs||[]).join(", "));ok(r.over,"the popup does not scroll sideways");
 await p.evaluate(()=>{G.ui.t52="desc";});await p.screenshot({path:'shots/v52_popup.png'});
 /* 3. buying an LA estate and one abroad, keep, rent, the 1st */
-r=await p.evaluate(()=>{$("#modal").classList.remove("on");G.cash=5e9;G.dirty=0;const L=market52(),la=L.filter(isLA52).sort((a,b)=>b.tier-a.tier)[0],ab=L.filter(x=>!isLA52(x)&&pl43b(x.key.slice(2))).sort((a,b)=>b.price-a.price)[0];
+r=await p.evaluate(()=>{$("#modal").classList.remove("on");G.cash=5e9;G.dirty=0;try{Object.keys(CONT_INFO).forEach(c=>{contState(c).open=true;});}catch(e){}const L=market52().filter(x=>typeof lcMarketOpen!=="function"||lcMarketOpen(x)),la=L.filter(isLA52).sort((a,b)=>b.tier-a.tier)[0],ab=L.filter(x=>!isLA52(x)&&pl43b(x.key.slice(2))).sort((a,b)=>b.price-a.price)[0];
 	const c0=clean();const a=ACT52.buy(la.id),w=ACT52.buy(ab.id);const paid=c0-clean();
 	const h=G.v43b.homes.find(x=>x.v52===w);return {a,w,paid:Math.round(paid),want:la.price+ab.price,gone:!findL52(la.id),abroad:!!h,upk:h&&h.upk,heat:G.heatSelf||0};});
 console.log(JSON.stringify(r));ok(r.a&&r.w&&Math.abs(r.paid-r.want)<2,"buying pays the asking price in clean money");ok(r.gone,"a bought listing leaves the market");
@@ -69,7 +69,7 @@ r=await p.evaluate(()=>{buyHome43b&&buyHome43b();return {w:ui52().w};});ok(r.w==
 /* 7. the map window */
 const [mw]=await Promise.all([ctx.waitForEvent('page'),p.evaluate(()=>openMapWindow())]);await mw.waitForFunction(()=>typeof G!=='undefined'&&G&&G.v52);await mw.waitForTimeout(800);
 const n0=await p.evaluate(()=>G.v52.own.length);
-await mw.evaluate(()=>{const L=market52()[0];do52("buy",L.id);});await p.waitForTimeout(800);
+await mw.evaluate(()=>{const L=market52().find(x=>typeof lcMarketOpen!=="function"||lcMarketOpen(x))||market52()[0];do52("buy",L.id);});await p.waitForTimeout(800);
 r=await p.evaluate(n=>G.v52.own.length-n,n0);ok(r===1,"a purchase from the map window goes through the main window");await mw.close();
 /* 8. an old save with a house */
 r=await p.evaluate(()=>{const g=JSON.parse(JSON.stringify(G));delete g.v52;g.home19={lvl:3};const u=upgrade(g)||g;const keepG=G;G=u;SY52=0;ready52();const o=G.v52.own[0];const res={has:!!u.v52,n:G.v52.own.length,home:G.v52.home===(o&&o.id),lvl:G.home19.lvl,t:o&&o.L.t,la:o&&isLA52(o.L)};G=keepG;SY52=0;return res;});
