@@ -23027,6 +23027,180 @@ Object.keys(TUTOR).forEach(k=>{if(typeof TUTOR[k]!=="string")return;TUTOR[k]=TUT
 ["crew|Family","crew|Dinner"].forEach(k=>{if(TUTOR[k])TUTOR[k]+=" The family dinner is on the first Sunday of every second month; what the family asks there is due after "+V65B.due+" days [PROPOSED].";});}
 /* ===== end v65 ===== */
 
+
+
+
+
+
+
+/* ===== v66: Underworld (Session 26, REORG_PLAN step 6) =====
+   Four sub-tabs, nothing in two places:
+     Streets   = Rankings · Street War · Street Crews · Affiliates · Connections Board; Street Crews and Affiliates show one district
+                 at a time (the DISTRICT drop-down, G.ui.d66; it starts on the district picked on the map or the first one we work in).
+     Who's Who = one roster of every organisation (gangs, prison brokers, syndicates, biker clubs): KIND, VIEW cards / table / album, search.
+     Relations = The Table · Connections · Diplomacy · Ambitious.
+     The Plug  = The Plug · Deal Book.
+   Officials moved to Finances › Bribes & Law (they are bought there). Old names and manage() links land in the new home.
+   On the LA map: the district card (hover = who holds it, our income, the risk chip, the officials we pay; a click pins it with
+   buttons) and the ⚖️ Officials layer (a badge per district: on the payroll / seats). Both windows; actions go through CMDS.act66.
+   Family & Crew › Recruiting: the Recruit Well is no longer a tile but the ＋ box at the end of the recruit pool.
+   No new saved state; choices in G.ui.d66 (district), G.ui.w66 (the organisations roster). */
+const V66={page:60,hover:180,offMax:8};
+const WK66={all:["🌐","Everyone"],gang:["🔫","Street gangs"],broker:["✋","Prison power brokers"],syn:["🌐","Syndicates"],biker:["🏍️","Biker clubs"]};
+const WT66={all:"Gangs",gang:"Gangs",broker:"Syndicates",syn:"Syndicates",biker:"Biker Clubs"};
+const WSEC66=["Organisations","Cards","Gangs","Syndicates","Biker Clubs"];
+const DSEC66=["Street Crews","Affiliates"];
+const LV66={hot:"HOT",wat:"WATCHED",qui:"QUIET",calm:"CALM"};
+(()=>{const M=MERGE26.under;
+	const keep=[["Streets",["Rankings","Affiliates","Street Crews","Street War","Connections Board"]],["Who's Who",WSEC66.slice()],["Relations",["The Table","Connections","Diplomacy","Ambitious"]],["The Plug",["The Plug","Deal Book"]]];
+	M.splice(0,M.length,...keep);SUBS.under=M.map(m=>m[0]);
+	Object.keys(OLDSUB26).forEach(k=>{if(k.startsWith("under|"))delete OLDSUB26[k];});M.forEach(m=>m[1].forEach(o=>OLDSUB26["under|"+o]=m[0]));
+	Object.assign(OLDSUB26,{"under|Power":"Streets","under|Board":"Streets"});
+	const F=MERGE26.fin.find(m=>m[0]==="Bribes & Law");if(F&&!F[1].includes("under:Officials")){F[1].splice(1,0,"under:Officials");OLDSUB26["fin|under:Officials"]="Bribes & Law";OLDSUB26["fin|Officials"]="Bribes & Law";}
+	ICON26["under:Officials"]=ICON26["Officials"]||"⚖️";if(TILE26["under|Officials"])TILE26["fin|under:Officials"]=TILE26["under|Officials"];
+	Object.assign(ICON26,{"Organisations":"📇"});})();
+TUTOR["under|Streets"]="The streets of Los Angeles. Rankings and the Street War show who is strong and who fights whom. Street Crews and Affiliates work district by district: pick the district in the DISTRICT drop-down (it starts on the one you picked on the map) and you see only its crews to flip and its sets to take. The Connections Board draws who supplies whom. A red tile needs you.";
+TUTOR["under|Who's Who"]="Every organisation in one roster: street gangs, the prison power brokers, the syndicates and the biker clubs. KIND picks who you see; VIEW switches between cards, the full table of that kind and the card album. The bar under a name is our relation with them. Click a card for the organisation's file (ladder, allies, enemies, what you can do). The officials moved to Finances › Bribes & Law.";
+TUTOR["under|Relations"]="How we stand with the others. The Table shows every relation at a glance; Connections lists the crews we deal with and their gifts; Diplomacy is where you make peace, pacts and war; Ambitious shows the contacts who want a place with us. A red tile means an offer waits for your answer.";
+TUTOR["under|The Plug"]=TUTOR["under|The Plug"]||"Where the product comes from: the telegrams and the ledger of the Plug, and the Deal Book with offers and standing orders.";
+if(TUTOR["under|Officials"])TUTOR["fin|under:Officials"]=TUTOR["under|Officials"];
+/* a tile is red only when it needs the player */
+TILE26["under|Ambitious"]=()=>{const o=Object.values((G.v50||{amb:{}}).amb).filter(x=>x.st==="open").length;return [o?o+" offer"+(o>1?"s":""):"none",o>0,o?"an offer waits for your answer":""];};
+TILE26["under|Organisations"]=()=>[""];
+
+function sec66(t){t=t||"under";const s=G.ui.sub[t],m=merged26(t,s);if(!m)return "";const k=(G.ui.sec26||{})[t+"|"+s];return m[1].includes(k)?k:m[1][0];}
+function offFin66(){return !MAPWIN&&G.ui.tab==="fin"&&sec66("fin")==="under:Officials";}
+
+/* ---- Streets: one district at a time ---- */
+function dists66(){return DISTRICTS.filter(d=>GEO.dist[d.id]);}
+function d66(){const L=dists66();if(G.ui.d66==="all")return "all";if(G.ui.d66&&L.some(d=>d.id===G.ui.d66))return G.ui.d66;
+	let id=G.ui.sel&&L.some(d=>d.id===G.ui.sel)?G.ui.sel:null;if(!id){const c=(G.sc24&&G.sc24.crews||[]).find(c=>L.some(d=>d.id===c.dist));id=c?c.dist:null;}
+	if(!id){const o=(G.own||[]).find(o=>L.some(d=>d.id===o.dist));id=o?o.dist:L[0].id;}return G.ui.d66=id;}
+let FILT66=null;
+{const _c=cands30;cands30=function(){const r=_c.apply(this,arguments);return FILT66?r.filter(c=>c.dist===FILT66||String(c.dist).startsWith("h:")):r;};}
+function dbar66(sec){const cur=d66(),L=dists66();let n={};try{if(sec==="Street Crews")streetCrews39().forEach(c=>n[c.dist]=(n[c.dist]||0)+1);else{const f=FILT66;FILT66=null;try{cands30().forEach(c=>n[c.dist]=(n[c.dist]||0)+1);}finally{FILT66=f;}}}catch(e){}
+	const D=L.find(d=>d.id===cur),me=D?ctrl(D.id):0;
+	return `<div class="fb59a db66"><span>DISTRICT</span><select id="d66">${L.map(d=>`<option value="${d.id}" ${d.id===cur?"selected":""}>📍 ${esc(d.n)} · ${n[d.id]||0} ${sec==="Street Crews"?"crews":"sets to take"}</option>`).join("")}<option value="all" ${cur==="all"?"selected":""}>🗺️ Every district (long)</option></select>${D?`<span class="dn66">Bone 17 holds <b>${me}%</b> here</span><span class="sp59a"></span>${btn62("📍 SHOW ON THE MAP","","dm66",`data-dmap66="${D.id}"`)}`:`<span class="sp59a"></span>`}</div>`;}
+
+/* ---- Who's Who: the organisations roster ---- */
+function wui66(){const U=G.ui.w66||(G.ui.w66={});if(!WK66[U.k])U.k="all";if(!(U.n>0))U.n=V66.page;if(U.q==null)U.q="";return U;}
+function cty66(o){return (o.cities||[]).map(c=>Array.isArray(c)?c[0]:c);}
+function wrows66(){const out=[];orgs34().forEach(o=>{let rel=null;try{if(o.fac&&FAC[o.fac])rel=relOf(o.fac);}catch(e){}
+	const la=o.fac?DISTRICTS.filter(d=>(d.pw||[]).some(p=>p[0]===o.fac)).length:0;out.push({o,rel,la});});
+	return out.sort((a,b)=>(b.o.tier||0)-(a.o.tier||0)||b.la-a.la||String(a.o.n).localeCompare(String(b.o.n)));}
+function wcard66(r){const o=r.o,K=KIND34[o.kind]||["▪",o.kind],F=o.fac&&FAC[o.fac]||{},c=F.c||"#c9a24a",wars=o.fac?((G.ai16&&G.ai16.wars)||[]).filter(w=>!w.end&&(w.a===o.fac||w.b===o.fac)).length:0;
+	const where=r.la?r.la+" LA district"+(r.la>1?"s":""):cty66(o).length?(cty66(o).slice(0,3).join(", ")+(cty66(o).length>3?" +"+(cty66(o).length-3):"")):"no ground in our cities";
+	const rel=r.rel==null?0:Math.round(r.rel),w=relW62(rel);
+	return `<div class="pc65 oc66" style="--kc:${c}" data-o34="${esc(o.id)}"><span class="av62 em66" style="--c:${c}">${o.em||K[0]}</span><div class="tx65"><b>${esc(o.n)}</b><small>${K[0]} ${esc(K[1])} · ${"⚡".repeat(clamp(o.tier||1,1,6))}</small><small>${esc(where)}${wars?" · ⚔️ at war":""}</small></div><span class="kd65">${r.rel==null?"NO DEALINGS":w[0]}</span>${op62(rel,r.rel==null?"We have no dealings with them yet":"Our relation "+pm53(rel))}</div>`;}
+function wbar66(){const U=wui66(),sec=sec66(),view=sec==="Organisations"?"cards":sec==="Cards"?"album":"table",k=view==="table"?(sec==="Gangs"?"gang":sec==="Biker Clubs"?"biker":U.k==="broker"?"broker":"syn"):U.k;
+	return `<div class="fb59a pb65"><span>KIND</span><select id="wk66">${Object.keys(WK66).map(x=>`<option value="${x}" ${x===k?"selected":""}>${WK66[x][0]} ${WK66[x][1]}</option>`).join("")}</select><span>VIEW</span><select id="wv66">${[["cards","🪪 Cards"],["table","📋 Table"],["album","🃏 Card album"]].map(x=>`<option value="${x[0]}" ${x[0]===view?"selected":""}>${x[1]}</option>`).join("")}</select>${view==="cards"?`<input id="wq66" type="search" placeholder="Search a name or a city…" value="${esc(U.q)}">`:""}<span class="sp59a"></span></div>`;}
+function whoPage66(){const U=wui66(),A=wrows66(),q=U.q.toLowerCase(),L=A.filter(r=>(U.k==="all"||r.o.kind===U.k)&&(!q||(r.o.n+" "+cty66(r.o).join(" ")).toLowerCase().includes(q))),cnt=k=>A.filter(r=>k==="all"||r.o.kind===k).length;
+	let h=head10("under","Underworld","Every organisation in one roster: pick a kind, search a name, click a card for the file.");
+	h+=`<div class="v9sum sm65">${Object.keys(WK66).map(k=>`<div class="card ${U.k===k?"on65":""}" data-wk66="${k}"><span class="muted small">${WK66[k][0]} ${WK66[k][1].toUpperCase()}</span><b>${num(cnt(k))}</b></div>`).join("")}<div class="card" data-go66="The Table"><span class="muted small">🗡️ HOSTILE TO US</span><b class="${A.some(r=>r.rel!=null&&r.rel<=-50)?"bad":""}">${A.filter(r=>r.rel!=null&&r.rel<=-50).length}</b></div></div>`;
+	const show=L.slice(0,U.n);
+	h+=`<div class="pg65">${show.map(wcard66).join("")}<div class="pc65 add65" data-go66="Diplomacy"><span class="av62">＋</span><div class="tx65"><b>Change how they see us</b><small>Peace, pacts and war are made in Relations › Diplomacy.</small><small>Opens Diplomacy.</small></div></div></div>`;
+	h+=`<div class="ft65"><span>${num(show.length)} of ${num(L.length)} shown</span>${L.length>show.length?btn62("Show "+Math.min(V66.page,L.length-show.length)+" more","gd62","wmore66"):""}</div>`;return h;}
+function whoBind66(){const v=$("#v-under");if(!v)return;const U=wui66();
+	v.querySelectorAll("[data-wk66]").forEach(c=>c.onclick=()=>{U.k=c.dataset.wk66;U.n=V66.page;renderPage("under");});
+	const q=v.querySelector("#wq66");if(q)q.onchange=()=>{U.q=q.value.trim();U.n=V66.page;renderPage("under");};
+	const m=v.querySelector("#wmore66");if(m)m.onclick=()=>{U.n+=V66.page;renderPage("under");};}
+extPage26("under","Organisations",whoPage66,whoBind66);
+
+/* ---- the page wrappers: the bars, and the clicks of the new parts ---- */
+{const _P=PAGES.under;PAGES.under=function(s){let pre=null;try{const [ms,sec]=resolve26("under",s);if(ms==="Streets"&&DSEC66.includes(sec)){const d=d66();if(sec==="Street Crews"){G.ui.f39=G.ui.f39||{};G.ui.f39.d=d==="all"?"":d;}else FILT66=d==="all"||(G.ui.af30||"la")!=="la"?null:d;pre=sec==="Affiliates"&&(G.ui.af30||"la")!=="la"?null:sec;}}catch(e){}
+	let h;try{h=_P.apply(this,arguments);}finally{FILT66=null;}
+	try{const sub=G.ui.sub.under,m=merged26("under",sub),sec=sec66();let bar="";if(sub==="Who's Who")bar=wbar66();else if(pre)bar=dbar66(pre);
+		if(bar&&m){const tl=sub==="Who's Who"?"":tiles26("under",m,sec),sb=subBar("under"),anchor=tl&&h.includes(tl)?tl:sb,i=h.indexOf(anchor);if(i>=0)h=h.slice(0,i+anchor.length)+bar+h.slice(i+anchor.length);}}catch(e){console.warn("v66 page",e);}return h;};
+const _B=PAGE_BIND.under;PAGE_BIND.under=function(s){if(_B)_B.apply(this,arguments);try{const v=$("#v-under");if(!v)return;const U=wui66(),go=sec=>{G.ui.sec26=G.ui.sec26||{};G.ui.sec26["under|Who's Who"]=sec;renderPage("under");};
+	const ks=v.querySelector("#wk66"),vs=v.querySelector("#wv66");
+	if(ks)ks.onchange=()=>{U.k=ks.value;U.n=V66.page;const cur=sec66();go(cur==="Organisations"||cur==="Cards"?"Organisations":WT66[U.k]);};
+	if(vs)vs.onchange=()=>go(vs.value==="cards"?"Organisations":vs.value==="album"?"Cards":WT66[U.k]);
+	const ds=v.querySelector("#d66");if(ds)ds.onchange=()=>{G.ui.d66=ds.value;renderPage("under");};
+	v.querySelectorAll("[data-dmap66]").forEach(b=>b.onclick=()=>showOnMap(b.dataset.dmap66));
+	v.querySelectorAll("[data-go66]").forEach(b=>b.onclick=()=>manage("under",b.dataset.go66));}catch(e){console.warn("v66 bind",e);}};
+const _t=tiles26;tiles26=function(t,m,cur){if(t==="under"&&m[0]==="Who's Who")return "";
+	if(t==="crew"&&m[0]==="Recruiting"){/* the Recruit Well is the pool's ＋ box, not a tile */const h=_t.call(this,t,[m[0],m[1].filter(o=>o!=="Recruit Well")],cur==="Recruit Well"?"Recruit":cur);return h;}
+	return _t.apply(this,arguments);};}
+
+/* ---- Officials are drawn by Underworld's code: let it find the page under Finances ---- */
+{const _b=ORIG26.bind.under;ORIG26.bind.under=function(s){if(!offFin66())return _b?_b.apply(this,arguments):undefined;const a=document.getElementById("v-under"),b=document.getElementById("v-fin");if(!a||!b||!_b)return;
+	a.id="v-under-x66";b.id="v-under";try{return _b.apply(this,arguments);}finally{b.id="v-fin";a.id="v-under";}};
+const _r=renderPage;renderPage=function(tab){if(tab==="under"&&offFin66())tab="fin";return _r.call(this,tab);};}
+
+/* ---- Recruiting: the Recruit Well as the pool's ＋ box ---- */
+{const _tr=TILE26["crew|Recruit"];TILE26["crew|Recruit"]=()=>{let v=[""];try{v=_tr()||[""];}catch(e){}let l=null;try{l=preLeft25();}catch(e){}const low=l!=null&&l<40;return [v[0],low,low?"the Recruit Well runs low: "+l+" left":"people you can hire now"];};
+const _P=PAGES.crew;PAGES.crew=function(s){let h=_P.apply(this,arguments);try{if(G.ui.sub.crew==="Recruiting"&&sec65()==="Recruit"){let l="";try{l=preLeft25();}catch(e){}
+	h+=`<div class="pg65 well66"><div class="pc65 add65" data-go65="Recruit Well"><span class="av62">＋</span><div class="tx65"><b>The Recruit Well${l!==""?" · "+num(l)+" left":""}</b><small>The pool fills from the Well on the 1st of each month.</small><small>Opens the Well: who is still to come, and how to bring more.</small></div></div></div>`;}
+	else if(G.ui.sub.crew==="Recruiting"&&sec65()==="Recruit Well"){const sb=subBar("crew"),m=merged26("crew","Recruiting"),tl=tiles26("crew",m,"Recruit Well"),a=h.includes(tl)?tl:sb,i=h.indexOf(a);if(i>=0)h=h.slice(0,i+a.length)+`<div class="fb59a">${btn62("← BACK TO THE RECRUIT POOL","","bk66",`data-go65="Recruit"`)}<span class="sp59a"></span></div>`+h.slice(i+a.length);}}catch(e){console.warn("v66 well",e);}return h;};}
+
+/* ---- the district card on the LA map ---- */
+let OM66=0,PIN66=null,HOV66=null,HT66=null,XY66=[0,0];
+function dinfo66(id){const d=(typeof findPlace==="function"&&findPlace(id))||DISTRICTS.find(x=>x.id===id);if(!d)return null;
+	let C=[];try{C=control(id).filter(x=>x.pct>0).sort((a,b)=>b.pct-a.pct);}catch(e){}
+	const me=Math.round((C.find(x=>x.f==="bone17")||{pct:0}).pct),top=C[0];
+	const crews=((G.sc24&&G.sc24.crews)||[]).filter(c=>c.dist===id),inc=crews.reduce((s,c)=>s+(c.lm28!=null?c.lm28:(c.earnM||0)),0);
+	const key="d:"+id,P={key,n:d.n,sub:"Los Angeles",dist:id,city:"Los Angeles",state:"California"};let R=null;try{R=risk62(P);}catch(e){}
+	const B=(W2.bribes||[]).filter(b=>b.scope===key),on=B.filter(b=>onPay(b.id));let foot=false;try{foot=rkPlaces62().some(x=>x.key===key);}catch(e){}
+	return {id,d,C,me,top,crews,inc,R,B,on,key,foot};}
+function dcard66(id,pin){const I=dinfo66(id);if(!I)return "";const fn=f=>(FAC[f]||{n:f}).n,fc=f=>(FAC[f]||{c:"#888"}).c||"#888",lv=I.R?I.R.lv:"calm";
+	const offs=(OM66?I.B.slice().sort((a,b)=>(onPay(a.id)?0:1)-(onPay(b.id)?0:1)||b.rk-a.rk):I.on).slice(0,OM66?V66.offMax:3);
+	let h=`<div class="dch66"><div>${k62(I.d.id&&GEO.dist[I.d.id]?"LOS ANGELES · DISTRICT":"DISTRICT")}<b>${esc(I.d.n)}</b></div>${chip62(LV66[lv]||"CALM",lv)}${pin?`<button class="dx66" data-dc66="x" aria-label="Close">✕</button>`:""}</div>`;
+	h+=bar62(I.C.map(x=>[x.pct,fc(x.f),fn(x.f)+" "+Math.round(x.pct)+"%"]),8);
+	h+=`<div class="dcr66">${k62("HELD BY")}<span>${I.top?`<b style="color:${fc(I.top.f)}">${esc(fn(I.top.f))}</b> ${Math.round(I.top.pct)}%`:"nobody"} · 🦴 Bone 17 <b>${I.me}%</b></span></div>`;
+	h+=`<div class="dcr66">${k62("OUR INCOME")}<span><b>${money(Math.round(I.inc))}</b> last month · ${I.crews.length} crew${I.crews.length===1?"":"s"}</span></div>`;
+	h+=`<div class="dcr66">${k62("RISK")}<span>${I.R?`<b>${pm53(Math.round(I.R.net))}</b> · ▲ ${I.R.pu} pressure · ▼ ${I.R.pd} relief`:"—"}</span></div>`;
+	h+=`<div class="dcr66">${k62("ON OUR PAYROLL")}<span><b>${I.on.length}</b> of ${I.B.length} officials</span></div>`;
+	if(offs.length)h+=`<div class="dco66">${offs.map(b=>`<div class="do66 ${onPay(b.id)?"on":""}">${av62(b.n,onPay(b.id)?V62.lv.calm:"#8a7a5a")}<div><b>${esc(b.n)}</b><small>${esc(String(b.t).replace(/^🕶 /,""))}</small></div>${onPay(b.id)?chip62("OURS","calm"):chip62("NOT OURS","dim")}</div>`).join("")}${OM66&&I.B.length>offs.length?`<small class="mo66">+ ${I.B.length-offs.length} more in the officials list</small>`:""}</div>`;
+	else if(!OM66&&I.B.length)h+=`<div class="dcn66">Nobody here takes our money yet.</div>`;
+	if(pin)h+=`<div class="dcf66">${btn62("⚖️ OFFICIALS","gd62","",`data-dc66="off"`)}${I.foot?btn62("🔥 RISK","","",`data-dc66="risk"`):""}${btn62("🏙️ STREETS","","",`data-dc66="streets"`)}</div>`;
+	else h+=`<div class="dch166">Click the district to pin this card.</div>`;return h;}
+function dEl66(){let c=document.getElementById("dc66");if(!c){const box=document.getElementById("mapbox");if(!box)return null;c=document.createElement("div");c.id="dc66";box.appendChild(c);
+	c.addEventListener("click",e=>{const b=e.target.closest("[data-dc66]");if(!b)return;e.stopPropagation();const k=b.dataset.dc66,id=PIN66;if(k==="x"){unpin66();return;}if(id)do66(k,id);});}return c;}
+function dPlace66(c){const box=document.getElementById("mapbox").getBoundingClientRect(),w=c.offsetWidth||340,h=c.offsetHeight||260;let x=XY66[0]-box.left+18,y=XY66[1]-box.top+14;
+	if(x+w>box.width-8)x=XY66[0]-box.left-w-18;if(y+h>box.height-8)y=box.height-h-8;c.style.left=Math.max(8,x)+"px";c.style.top=Math.max(8,y)+"px";}
+function dShow66(id,pin){const c=dEl66();if(!c)return;const h=dcard66(id,pin);if(!h){dHide66(true);return;}c.innerHTML=h;c.classList.toggle("pin",!!pin);c.classList.toggle("big",!!OM66);c.classList.add("on");dPlace66(c);HOV66=id;}
+function dHide66(force){if(PIN66&&!force)return;const c=document.getElementById("dc66");if(c)c.classList.remove("on","pin");HOV66=null;if(force)PIN66=null;}
+function pin66(id){PIN66=id;dShow66(id,true);}
+function unpin66(){PIN66=null;dHide66(true);}
+function onCity66(){const l=G.ui.level||"city";return (l==="city"||l==="sd")&&(MAPWIN||G.ui.tab==="map"||!G.ui.tab);}
+function dInit66(){try{const svg=M&&M.svg;if(!svg||svg.dataset.dc66)return;svg.dataset.dc66="1";
+	svg.addEventListener("mousemove",e=>{XY66=[e.clientX,e.clientY];if(PIN66)return;clearTimeout(HT66);if(e.buttons||!onCity66()){dHide66();return;}
+		const t=e.target,dg=t&&t.closest&&!t.closest(".loc")&&t.closest(".dist");if(!dg){dHide66();return;}const id=dg.dataset.id;
+		if(HOV66===id){const c=document.getElementById("dc66");if(c)dPlace66(c);return;}HT66=setTimeout(()=>{if(!PIN66&&onCity66())dShow66(id,false);},V66.hover);});
+	svg.addEventListener("mouseleave",()=>{clearTimeout(HT66);dHide66();});
+	document.addEventListener("keydown",e=>{if(e.key==="Escape"&&PIN66&&!$("#modal").classList.contains("on"))unpin66();});}catch(e){console.warn("v66 map",e);}}
+{const _sd=selectDistrict;selectDistrict=function(id,open){const r=_sd.apply(this,arguments);try{if(open&&onCity66()&&Date.now()-(typeof SYN58!=="undefined"?SYN58:0)>600){dInit66();pin66(id);}}catch(e){}return r;};
+const _sl=setLevel;setLevel=function(){const r=_sl.apply(this,arguments);try{if(!onCity66())unpin66();offDraw66();}catch(e){}return r;};
+const _st=showTab;showTab=function(id){if(id!=="map")try{unpin66();}catch(e){}return _st.apply(this,arguments);};}
+/* actions of the pinned card: in the map window they are sent to the management screen */
+const ACT66={off:id=>offPop62("d:"+id),risk:id=>riskPop62("d:"+id),streets:id=>{G.ui.d66=id;G.ui.sec26=G.ui.sec26||{};manage("under","Street Crews");}};
+function do66(k,...a){if(MAPWIN){post(window.opener,{gg:"cmd",c:"act66",a:[k,...a]});toast("Opened on the management screen.");return;}const f=ACT66[k];if(f)return f(...a);}
+CMDS.act66=(k,...a)=>{const f=ACT66[k];if(f)return f(...a);};
+
+/* ---- the ⚖️ Officials layer: a badge per district ---- */
+function offDraw66(){try{const svg=M&&M.svg;if(!svg)return;let g=svg.querySelector("#gOff66");if(!OM66||!onCity66()){if(g)g.remove();return;}
+	const by={};(W2.bribes||[]).forEach(b=>{if(!b.scope||!b.scope.startsWith("d:"))return;const k=b.scope.slice(2),x=by[k]||(by[k]=[0,0]);x[1]++;if(onPay(b.id))x[0]++;});
+	const key=JSON.stringify(by);if(g&&g.dataset.k===key)return;if(g)g.remove();g=document.createElementNS("http://www.w3.org/2000/svg","g");g.setAttribute("id","gOff66");g.dataset.k=key;g.setAttribute("pointer-events","none");
+	g.innerHTML=dists66().map(d=>{const G_=GEO.dist[d.id],x=by[d.id]||[0,0],c=x[0]?"#6fbf8a":"#b9a57a";return `<g transform="translate(${Math.round(G_.lx!=null?G_.lx:G_.cx)},${Math.round((G_.ly!=null?G_.ly:G_.cy)+66)})"><rect x="-44" y="-17" width="88" height="34" rx="17" fill="#120b0a" fill-opacity=".9" stroke="${c}" stroke-width="2.5"/><text text-anchor="middle" y="7" font-size="20" font-weight="700" fill="${c}" font-family="Georgia,serif">⚖ ${x[0]}/${x[1]}</text></g>`;}).join("");
+	svg.appendChild(g);}catch(e){console.warn("v66 off",e);}}
+{const _rl=renderLayers;renderLayers=function(){const r=_rl.apply(this,arguments);try{const L=$("#layers");if(L&&!L.querySelector("#bOff66")){const b=document.createElement("button");b.id="bOff66";b.className=OM66?"on":"";b.dataset.tip="Officials layer: every district shows how many of its officials are on our payroll. Hover a district for the names; click it to pin the card and open the full list.";b.textContent="⚖️ Officials";
+	b.onclick=()=>{OM66=OM66?0:1;b.classList.toggle("on",!!OM66);offDraw66();if(PIN66)dShow66(PIN66,true);};L.appendChild(b);}dInit66();}catch(e){console.warn("v66 layers",e);}return r;};
+const _ds=drawSpots;drawSpots=function(){const r=_ds.apply(this,arguments);if(OM66)offDraw66();return r;};}
+
+/* ---- old names land in the new home ---- */
+{const _mg=manage;manage=function(tab,sub){if(!MAPWIN){G.ui.sec26=G.ui.sec26||{};
+	if(tab==="under"&&sub==="Officials"){tab="fin";sub="under:Officials";}
+	else if(tab==="fin"&&sub==="Officials")sub="under:Officials";
+	else if(tab==="under"){
+		if(sub==="Who's Who")G.ui.sec26["under|Who's Who"]="Organisations";
+		else if(sub==="Power")sub="Rankings";
+		else if(sub==="The Plug")G.ui.sec26["under|The Plug"]="The Plug";
+		else if(sub==="Board")sub="Connections Board";
+		else if(sub==="Relations")sub="The Table";}}
+	return _mg.call(this,tab,sub);};}
+{const _up=upgrade;upgrade=function(o){o=_up(o);try{const u=o.ui||{};if(u.sub){const s=u.sub.under;if(s==="Power")u.sub.under="Streets";else if(s==="Connections")u.sub.under="Relations";}}catch(e){}return o;};}
+/* ===== end v66 ===== */
+
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -23637,6 +23811,39 @@ body.v47 #al47{overflow:visible;max-width:calc(50% - 200px)}
 .cal65 .li62:not([data-go65]){cursor:default}
 @media (prefers-reduced-motion:reduce){.pc65{transition:none}.pc65:hover{transform:none}}
 /* end v65 css */
+/* v66: underworld */
+#v-under select[data-f39="d"]{display:none}
+.db66 .dn66{color:#cdb991;font-size:13px}
+.db66 .dn66 b{color:#e2c271}
+.db66 select{max-width:420px}
+.oc66 .kd65{color:#e8d9b8;border-color:#8a7a5a}
+.oc66 .em66{font-size:20px;font-family:inherit}
+.well66{margin-top:12px;grid-template-columns:minmax(330px,520px)}
+#dc66{position:absolute;z-index:12;width:340px;padding:12px 14px;border:1px solid #5a3f32;border-radius:10px;background:linear-gradient(#231714,#120b0a);box-shadow:0 10px 28px #000c;color:#d6c4a2;font-size:13px;opacity:0;pointer-events:none;transition:opacity .12s}
+#dc66.on{opacity:1}
+#dc66.pin{pointer-events:auto;border:2px solid #e2c271;box-shadow:0 0 0 1px #0008,0 12px 32px #000d}
+#dc66.big{width:400px}
+#dc66 .dch66{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px}
+#dc66 .dch66>div{flex:1;min-width:0;display:flex;flex-direction:column}
+#dc66 .dch66 b{font:700 19px Georgia,serif;color:#f3e2b4}
+#dc66 .dx66{flex:none;width:26px;height:26px;border:1px solid #5a3f32;border-radius:50%;background:#150e0c;color:#e8d9b8;cursor:pointer;line-height:1}
+#dc66 .dx66:hover{border-color:#e2c271}
+#dc66 .b62{margin:2px 0 8px}
+#dc66 .dcr66{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:4px 0;border-top:1px solid #3a2a22}
+#dc66 .dcr66 span:last-child{text-align:right;color:#d6c4a2}
+#dc66 .dcr66 b{color:#f3e2b4}
+#dc66 .dco66{margin-top:6px;display:flex;flex-direction:column;gap:5px}
+#dc66 .do66{display:flex;align-items:center;gap:8px}
+#dc66 .do66 .av62{width:30px;height:30px;font-size:11px}
+#dc66 .do66>div{flex:1;min-width:0;display:flex;flex-direction:column}
+#dc66 .do66 b{font-size:13px;color:#f3e2b4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dc66 .do66 small{font-size:11.5px;color:#cdb991;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dc66 .do66:not(.on){opacity:.8}
+#dc66 .mo66,#dc66 .dcn66,#dc66 .dch166{display:block;margin-top:6px;color:#cdb991;font-size:12px}
+#dc66 .dch166{font-style:italic}
+#dc66 .dcf66{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+@media (prefers-reduced-motion:reduce){#dc66{transition:none}}
+/* end v66 css */
 </style>
 </body>
 </html>

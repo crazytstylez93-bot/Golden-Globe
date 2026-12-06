@@ -12,7 +12,8 @@ const page=(tab,s)=>p.evaluate(([tab,s])=>{G.ui.sub[tab]=OLDSUB26[tab+"|"+s]||s;
 const run=n=>p.evaluate(n=>{for(let i=0;i<n;i++){G.t+=1;dayTick(Math.floor(G.t));}},n);
 const shot=async(n,keep)=>{await p.evaluate(k=>{if(!k)$('#modal').classList.remove('on');window.scrollTo(0,0);},keep);await p.screenshot({path:'shots/v39_'+n+'.png'});};
 /* 1. the order of Power */
-r=await p.evaluate(()=>({sec:merged26("under","Power")[1],tut:/Street Crews/.test(TUTOR["under|Power"])&&!!TUTOR["under|Street Crews"],v:!!G.v39,cmd:typeof CMDS.act39}));
+/* v66: Power is Streets; the tests below look at every district */r=await p.evaluate(()=>{G.ui.d66="all";return 0;});
+r=await p.evaluate(()=>({sec:merged26("under","Streets")[1],tut:/Street Crews/.test(TUTOR["under|Streets"])&&!!TUTOR["under|Street Crews"],v:!!G.v39,cmd:typeof CMDS.act39}));
 console.log(JSON.stringify(r));ok(r.v&&r.sec.slice(0,3).join(",")==="Rankings,Affiliates,Street Crews","Power: Rankings · Affiliates · Street Crews first");ok(r.sec.includes("Street War")&&r.sec.includes("Connections Board"),"Street War and the Board kept");ok(r.tut&&r.cmd==="function","tutorials and the map-window command");
 /* 2. Street Crews: every gang's crews per district */
 let t=await page("under","Street Crews");

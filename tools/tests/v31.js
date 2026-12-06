@@ -40,7 +40,7 @@ r=await p.evaluate(()=>{const q=CQ29.find(x=>x.k==="United States of America"&&x
 	G.v31.grace=0;G.stash.coke=3000;const C=cands30().find(c=>c.dist==="h:"+q.c);G.rep.fear=90;G.dirty+=1e9;let tries=0;while(!G.v30.aff.some(a=>a.dist==="h:"+q.c)&&tries++<40){Object.keys(G.v30.cd).forEach(k=>delete G.v30.cd[k]);G.t+=1;flip30(C.key,"buy");}
 	const a=G.v30.aff.find(x=>x.dist==="h:"+q.c);if(!a)return {noflip:1};a.prod="coke";const ship0=G.v31.ship.length;autoCity31(q.c);const ship1=G.v31.ship.length,la0=G.stash.coke;
 	const out=[];for(let i=0;i<21;i++){G.t+=1;dayTick(Math.floor(G.t));$('#modal').classList.remove('on');out.push([Math.floor(G.t)%7,+(hs31(q.c).coke||0).toFixed(1),a.wk,a.from31]);}
-	G.ui.sub.under="Power";G.ui.sec26["under|Power"]="Affiliates";G.ui.af30="hub";showTab("under");renderPage("under");const pg=$("#v-under").innerText;
+	/* v66: Power is Streets */G.ui.sub.under="Streets";G.ui.sec26["under|Streets"]="Affiliates";G.ui.af30="hub";showTab("under");renderPage("under");const pg=$("#v-under").innerText;
 	return {city:q.c,days:days31(q.c),km:km31(q.c),shipped:ship1>ship0||G.v31.ship.length>0||(hs31(q.c).coke||0)>0,days21:out.filter(x=>x[0]===3),box:/Supply to the other cities/.test(pg),from:/from the city's stock|nothing in the city/.test(pg)};});
 console.log(JSON.stringify(r));ok(r.shipped,"a truck goes to "+r.city+" ("+r.km+" km, "+r.days+" days)");ok(r.days21&&r.days21.some(x=>x[3]==="city"&&x[2]>0),"the set sells from the city's stock");ok(r.box&&r.from,"Affiliates shows the supply row");
 await p.screenshot({path:'shots/v31_hub.png'});

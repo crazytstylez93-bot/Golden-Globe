@@ -5,13 +5,13 @@ p.on('pageerror',e=>errs.push(e.message+' @'+(e.stack||'').split('\n')[1]));p.on
 await p.goto('file:///home/user/Golden-Globe/GOLDEN_GLOBE.html');await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(500);
 await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.remove("on");G.cash+=5e8;G.rep.respect=40;storyShow=function(){};if(typeof showDinner33!=='undefined')showDinner33=function(){};});
 const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);let r;
-const sec=s=>p.evaluate(s=>{G.ui.sub.under="Who's Who";G.ui.sec26=G.ui.sec26||{};G.ui.sec26["under|Who's Who"]=s;showTab("under");renderPage("under");return $("#v-under").textContent;},s);
+const sec=s=>p.evaluate(s=>{if(s==="Officials"){/* v66: Officials live in Finances › Bribes & Law */manage("under","Officials");return $("#v-fin").textContent;}G.ui.sub.under="Who's Who";G.ui.sec26=G.ui.sec26||{};G.ui.sec26["under|Who's Who"]=s;showTab("under");renderPage("under");return $("#v-under").textContent;},s);
 /* 1. the organisations */
 r=await p.evaluate(()=>{const k={};orgs34().forEach(o=>k[o.kind]=(k[o.kind]||0)+1);return {k,wc:[org34o("wc").tier,org34o("wc").nt],eme:org34o("eme").cities.length,warl:org34o("mc7").fac,tut:["Gangs","Syndicates","Biker Clubs","Officials"].every(s=>TUTOR["under|"+s])};});
 console.log(JSON.stringify(r));ok(r.k.gang===51&&r.k.syn===14&&r.k.biker===10&&r.k.broker===1,"76 organisations: 51 gangs, 14 syndicates, 10 clubs, La Eme");ok(r.wc[0]===1&&r.wc[1]===2,"Wah Ching tier 1 in LA, tier 2 nationally");ok(r.warl==="warlocks","Warlocks MC tied to its FAC entry");ok(r.tut,"tutorial ⓘ on all four sections");
 /* 2. the pages */
 for(const s of ["Gangs","Syndicates","Biker Clubs","Officials"]){const t=await sec(s);ok(t.length>500,s+" page renders");await p.screenshot({path:'shots/v34_'+s.replace(/ /g,'')+'.png'});}
-r=await p.evaluate(()=>{G.ui.f34={g:"la",t:"all",c:"",q:"",ag:"all"};G.ui.sec26["under|Who's Who"]="Gangs";renderPage("under");const n1=$$("#v-under table.t:not(.cm34) tr").length-1;
+r=await p.evaluate(()=>{G.ui.f34={g:"la",t:"all",c:"",q:"",ag:"all"};G.ui.sub.under="Who's Who";G.ui.sec26["under|Who's Who"]="Gangs";showTab("under");renderPage("under");const n1=$$("#v-under table.t:not(.cm34) tr").length-1;
 	$$("#v-under [data-f34]").find(b=>b.dataset.f34==="g|out").click();const n2=$$("#v-under table.t:not(.cm34) tr").length-1;
 	const s=$("#v-under [data-fc34]");s.value="Houston";s.onchange();const n3=$$("#v-under table.t:not(.cm34) tr").length-1;const cols=$$("#v-under table.cm34 tr:first-child th").length;G.ui.f34.c="";G.ui.f34.g="la";renderPage("under");return {n1,n2,n3,cols};});
 console.log(JSON.stringify(r));ok(r.n1===20&&r.n2===31,"filters: 20 LA gangs, 31 outside LA");ok(r.n3>0&&r.n3<31,"city filter (Houston: "+r.n3+")");ok(r.cols===22,"presence matrix: 21 city columns");

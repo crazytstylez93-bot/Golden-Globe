@@ -1,4 +1,6 @@
-# Golden Globe — Handover (Session 26, v63 + v64 + v65 on the work branch, 6 Dec 2026)
+# Golden Globe — Handover (Session 26, v63–v66 on the work branch, 6 Dec 2026)
+
+**State (Session 26, later — newest):** chats 2 and 3 of 5 are done in one session; **v65 Family & Crew, v65b (dinner every second month, feast once a quarter) and v66 Underworld are built and pushed on the work branch `ccr-28ae8aa6-s9ns9j`, not merged** (v63 and v64 are there too). Underworld has four sub-tabs: Streets (one district at a time) · Who's Who (one roster of every organisation) · Relations · The Plug; Officials moved to Finances › Bribes & Law. The LA map has the district card (hover, click to pin) and the ⚖️ Officials layer. The Recruit Well is the ＋ box at the end of the recruit pool. Next: **v67 Finances + v68 One choice a month** in a new chat.
 
 **State (Session 26 — newest):** chat 2 of 5 is done; **v65 Family & Crew is built and pushed on the work branch `ccr-28ae8aa6-s9ns9j`, not merged** (v63 and v64 are there too). Family & Crew has five sub-tabs: Family (the tree, Hearts, Dinner, a tile to Luis's person page) · Organisation (two pills: La Cattedrale and Bone 17) · People (one roster: kind, view cards / faces / table, search) · Recruiting · Social life (a new Calendar; Activities, Trips and Voyages moved in from Reputation). Reputation keeps Overview · Standing by place · Our Estates until v67. The Session 25 open points are closed: Nonna's Cuts is in Hard rule 1; red tiles and badges mean "needs you" in this tab. Next: **v66 Underworld** in a new chat.
 
@@ -46,7 +48,7 @@ Build new popups with the v62 helpers (`pop62`, `chip62`, `ring62`, `bar62`, `li
 | 1 (25) | **v63 Clean-up** ✅ built | Fix the failing tests left by the ChatGPT update. Nothing new. |
 | 1 (25) | **v64 The calm main screen** ✅ built | The monthly briefing on the 1st, and "Needs you" instead of 20+ badges |
 | 2 (26) | **v65 Family & Crew** ✅ built | REORG_PLAN step 5, plus the page rules: cards, two-line text, empty page → next step |
-| 3 (27) | **v66 Underworld** | REORG_PLAN step 6, plus the district card on the map and the officials map |
+| 3 (26) | **v66 Underworld** ✅ built | REORG_PLAN step 6, plus the district card on the map and the officials map |
 | 4 (28) | **v67 Finances** | REORG_PLAN step 7, number cards for money, heat and people, and the Reputation tab removed |
 | 4 (28) | **v68 One choice a month + small rewards** | The Don's monthly decision; money that counts up, stamps, a gold flash |
 | 5 (29) | **v69 The look pass, round 2** | Old popups into the v62 frame; Operations, Logistics, Missions, Codex and Menu checked against the six rules |
@@ -127,12 +129,17 @@ Build new popups with the v62 helpers (`pop62`, `chip62`, `ring62`, `bar62`, `li
 ## Open points — check these first
 
 **00000. Session 26 (check in the game)**
+- [ ] **v66 Streets:** Street Crews and Affiliates show one district (the DISTRICT drop-down; it starts on the district picked on the map). Right default? "Every district" is still there.
+- [ ] **v66 Who's Who:** the organisations roster — the two lines on a card, the order (strongest first), 60 at a time.
+- [ ] **v66 the district card on the map:** hover a district, click to pin, the three buttons; the ⚖️ Officials layer in the layer bar. Is 180 ms right, and is the card in the way of the district panel?
+- [ ] **v66 Officials** now sit in Finances › Bribes & Law. Relations is still four tiles (not one merged table) and the Connections Board is still a tile — wanted before v69?
+- [ ] **Recruit Well:** the ＋ box at the end of the recruit pool, with Back.
 - [ ] **v65b rhythm:** the family dinner every second month, the Board Feast once a quarter, asks due after 65 days [PROPOSED] — enough time now?
 - [ ] **v65 People:** is the roster the right landing page, are the two lines on a card the right ones, and is 60 cards at a time right? VIEW › Table still shows the old pages as they were.
 - [ ] **v65 Organisation:** the two pills (La Cattedrale / Bone 17) sit in the tile row — clear enough, or do you want two real sub-tabs?
 - [ ] **v65 Social life › Calendar:** only the next Sunday Mass is listed (every Sunday would fill the page). Missing anything on it?
 - [ ] **v65 Family:** Luis's own section is gone (the 👤 tile opens his person page); the members card row now shows on Organisation and Recruiting only.
-- [ ] Recruit Well is still a tile in Recruiting (the plan said "the pool's ＋ box"); the old tables keep their layout until the look pass (v69).
+- [x] *(done in v66)* Recruit Well is the pool's ＋ box. The old tables keep their layout until the look pass (v69).
 
 **0000. Session 25 (check in the game)**
 - [ ] **v64 Needs you:** the top row — are three cards the right number, is the order right (debt · raid · La Eme · loan · story · council · the house needs · the Path), does GO land where you expect? Right click = later for 7 days: too long, too short? ＋ : the list and the reports fold.
@@ -309,7 +316,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 ## After each request, update
 
-1. **Game change:** smallest safe change as a new version block in `GOLDEN_GLOBE.html` (next: **v66**, a new block placed just before `boot();` at the end of the last game script, after v58; wrap older functions, never rewrite them). The v25–v31 blocks were built from scratch files that are gone — edit the HTML directly from now on. New state gets a default in `newState` and in `upgrade` (old saves must load by themselves).
+1. **Game change:** smallest safe change as a new version block in `GOLDEN_GLOBE.html` (next: **v67**, a new block placed just before `boot();` at the end of the last game script, after v58; wrap older functions, never rewrite them). The v25–v31 blocks were built from scratch files that are gone — edit the HTML directly from now on. New state gets a default in `newState` and in `upgrade` (old saves must load by themselves).
 2. **Test** in headless Chromium from `file://` (main window and `#map` window): no page errors on any tab, the changed screens screenshotted, a month run (`dayTick` over 30+ days), an old-save load. Check speed after big changes (open < 1 s; a day ≈ 3 ms early, < 40 ms at 19,000 people; maps 55–60 fps) with `tools/tests/audit30.js` for a heavy game.
 3. **Pages:** every new page follows the Bribes & Law pattern and has a TUTOR ⓘ entry (`TUTOR["tab|Sub"]`); new actions started in the map window go through `CMDS`.
 4. **Docs:** add a `## Session N` entry to `docs/SESSION_NOTES.md`; dated decisions to `docs/DECISIONS.md`; the touched section of `docs/DESIGN.md`; GOLDEN_RULES only for a new rule.
@@ -321,17 +328,17 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 Paste this as the first message of the next chat (made for Fable 5.2; it works on any model).
 
-> Golden Globe, chat 3 of 5 (Session 27). Repo `crazytstylez93-bot/Golden-Globe`. Everything through **v62** is merged into `main`; **v63, v64 and v65 are on the work branch `ccr-28ae8aa6-s9ns9j`, not merged** — start from that branch (or merge it first if I say so).
+> Golden Globe, chat 4 of 5 (Session 27). Repo `crazytstylez93-bot/Golden-Globe`. Everything through **v62** is merged into `main`; **v63, v64, v65, v65b and v66 are on the work branch `ccr-28ae8aa6-s9ns9j`, not merged** — start from that branch (or merge it first if I say so).
 >
 > **Read first, in this order:** `GOLDEN_RULES.md` (every request), `CLAUDE.md`, then `HANDOVER.md` — above all "The road ahead" and the Session 26 open points. Search `docs/SESSION_NOTES.md`, `docs/DECISIONS.md` and `docs/DESIGN.md` by version or name; never read them whole. The game is `GOLDEN_GLOBE.html` (5 MB with its data): search it, read only the parts you need.
 >
-> **This chat builds one version: v66 Underworld** (`docs/REORG_PLAN.md` step 6; the "Done when" is in HANDOVER), plus the district card on the map and the officials map. Follow the v65 pattern (SESSION_NOTES › Session 26): regroup `MERGE26.under`, keep every old name working through `OLDSUB26` and the `manage` / `upgrade` wrappers, red tiles and badges only for what needs the player, people as cards with `op62`, two-line descriptions, an empty list ends with the ＋ next-step box.
+> **This chat builds two versions, the first committed and pushed before the second starts:** **v67 Finances** (`docs/REORG_PLAN.md` step 7: The Books with Laundering, Loans & Stocks, Law — Officials are already there as `under:Officials` — and Cases as one list; the Reputation tab removed, its three pages moved home; number cards for dirty and clean money, heat and people like `card53`), then **v68 One choice a month + small rewards**. The "Done when" lines are in HANDOVER. Follow the v65 / v66 pattern (SESSION_NOTES › Session 26): regroup `MERGE26`, keep every old name working through `OLDSUB26` and the `manage` / `upgrade` wrappers, red tiles only for what needs the player. If the context is past about 70% before v68, stop after v67.
 >
 > **How the file is built:** edit in place with exact-string patches, never a new HTML file. Each version is a new block just before `boot();` at the end of the last game script, wrapping older functions; its CSS goes at the end of the last `<style>`. New state gets defaults in `newState` and `upgrade`, so old saves load by themselves. Popups use the v62 helpers (`pop62`, `chip62`, `ring62`, `bar62`, `li62`, `op62`) through `stack32`. Every page gets a TUTOR ⓘ; nothing overlaps or scrolls sideways at 2560×1440; new numbers are marked [PROPOSED]; big empires stay fast. Look target: `docs/reference/v62/*.jpg`.
 >
-> **Tests:** `tools/tests/` (run there after `mkdir -p shots`): the version's own test plus the whole battery (green since v63; `v40` and `v44` can fail one check on an unlucky seed — rerun). Tests that move pages must be updated in the same version. Show me screenshots of the changed screens.
+> **Tests:** `tools/tests/` (run there after `mkdir -p shots`): the version's own test plus the whole battery (green since v63; `v40`, `v44` and `v51` can fail one check on an unlucky seed or under load — rerun). Tests that move pages must be updated in the same version. Show me screenshots of the changed screens.
 >
-> **After the version:** the session note, decisions, `python3 tools/pack.py`, commit and push to the work branch without asking; merge into `main` only when I say so. English only, short reports, a recommendation instead of a list of options. If a tool fails twice, stop and tell me.
+> **After each version:** the session note, decisions, `python3 tools/pack.py`, commit and push to the work branch without asking; merge into `main` only when I say so. English only, short reports, a recommendation instead of a list of options. If a tool fails twice, stop and tell me.
 
 ## History (built — kept for reference)
 
