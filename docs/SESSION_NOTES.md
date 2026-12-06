@@ -995,3 +995,9 @@ Nothing new in the game. Every failing check was traced to "the game is wrong" o
 - **Rankings:** `rankPage72` (re-registered with `extPage26`) swaps `laPower` for a sorted copy while `rankPage62` draws, `RK72` keeps the power rank for the `pw62Card` wrapper; `ladder72` (class `top71`, so v71 never pages it).
 - **v71 touched again:** `TOP71` knows `.top71`; `free71(v)` measures the empty foot of a page (`scrollHeight` never goes below `clientHeight`, so the old "spare" was always 0); a card list that misses a second row by a little is drawn 8–22% smaller; going inside the tallest block needs it to keep 60% of its height (Drug Prices now shows one drug per page with ◀ ▶ in its header).
 - **Tests:** new `v72.js` (23 checks, real clicks). Whole battery run.
+
+**v73 The Budget side by side, the product chain** (same session; a block before `boot();`; no saved state: `G.ui.b62.m` = "both" once, flag `G.ui.b62.v73`).
+- **Budget:** `budgetPage73` draws `budgetPage62` (as Income) and replaces its last section with `.sb73` = `col73("inc")` + `col73("out")`; adds the ↔ Side by side chip and `bar73()` (from `month73()`) into the head card. Rows fold with `data-bo73="mode|pillar"` (the old `u.o` keys). Chips `chip73` against `prev73(period)` (the same number of months before, scaled when fewer are on the books). Re-registered with `extPage26`; the TUTOR text rewritten.
+- **Chain:** `chain73(on)` (class `top71`; links through v71's `data-go71`) is put before the page's first block by a wrapper of `lc57FarmPage`, `lc56Labs`, `lc56Research`; `tree73()` replaces `.lc56tree` and keeps `data-lc56node`, so `lc56Bind` still opens the old window.
+- **Tests:** new `v73.js` (16 checks). Whole battery run.
+- **Not built this session (next):** v74 Map / Logistics flows, v75 people, portraits, Missions cards, Codex edges — see DECISIONS.

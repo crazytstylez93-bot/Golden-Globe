@@ -1,4 +1,6 @@
-# Golden Globe — Handover (Session 29, v63–v72 on the work branch, 6 Dec 2026)
+# Golden Globe — Handover (Session 29, v63–v73 on the work branch, 6 Dec 2026)
+
+**State (Session 29 — newest):** **v71, v72 and v73 are built and pushed on the work branch `ccr-28ae8aa6-s9ns9j`, not merged** (v63–v70 are there too). v71: no page scrolls, 🔍 finds anything. v72: the deal sheet, rank meters, Rankings ladder, eye-catchers. v73: the Budget side by side, the product chain I → V, research as two chains. Next: **v74** Map and Logistics, **v75** people, Missions, Codex (list in DECISIONS, 6 Dec, Session 29).
 
 **State (Session 29, later):** **v72 is built and pushed** (deal sheet before money leaves, rank meters and live standing in the gang files, Rankings with a size ladder and sort chips, eye-catchers). Next: **v73**.
 
@@ -141,6 +143,9 @@ Build new popups with the v62 helpers (`pop62`, `chip62`, `ring62`, `bar62`, `li
 ## Open points — check these first
 
 **00000000. Session 29 (check in the game)**
+- [ ] **v73 the Budget side by side:** is this what you meant by "Costs and Earnings side by side"? Are the OK / LOW / HIGH chips (against the period before, 80% / 120% [PROPOSED]) the right measure?
+- [ ] **v73 this month's bar:** spent · still to pay · free. Useful?
+- [ ] **v73 the chain I → V** on Farms, Labs, Research, and research as two chains. Right?
 - [ ] **v72 deal sheet:** buy, rent, hire, an envelope, a Deal Book offer — one click more, but you see the price and what you keep. Good, or too much for small things (hiring)?
 - [ ] **v72 Rankings:** size ladder and sort chips; the three meters in a gang's file. Clear?
 - [ ] **v72 eye-catchers:** wax seal, ink line under titles, smoke over the skyline, candle on the crest. Too much, too little?
@@ -366,19 +371,17 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 ## Text for the new chat
 
-Paste this as the first message of the next chat (made for Fable 5.2; it works on any model).
-
-> Golden Globe (Session 29). Repo `crazytstylez93-bot/Golden-Globe`. Everything through **v62** is merged into `main`; **v63 to v70 are on the work branch `ccr-28ae8aa6-s9ns9j`, not merged** — start from that branch (or merge it first if I say so).
+> Golden Globe (Session 30). Repo `crazytstylez93-bot/Golden-Globe`. Everything through **v62** is merged into `main`; **v63 to v73 are on the work branch `ccr-28ae8aa6-s9ns9j`, not merged** — start from that branch (or merge it first if I say so).
 >
-> **Read first, in this order:** `GOLDEN_RULES.md` (every request), `CLAUDE.md`, then `HANDOVER.md` — above all the Session 26, 27 and 28 open points. Search `docs/SESSION_NOTES.md`, `docs/DECISIONS.md` and `docs/DESIGN.md` by version or name; never read them whole. The game is `GOLDEN_GLOBE.html` (5 MB with its data): search it, read only the parts you need.
+> **Read first, in this order:** `GOLDEN_RULES.md` (every request — rule 9: **nothing scrolls for information, every page fits one view**, and nothing new may add text to a page), `CLAUDE.md`, then `HANDOVER.md` (state, the Session 29 open points). Search `docs/SESSION_NOTES.md`, `docs/DECISIONS.md` and `docs/DESIGN.md` by version or name; never read them whole. The game is `GOLDEN_GLOBE.html` (5.5 MB with its data): search it, read only the parts you need.
 >
-> **Where we are:** the road ahead (v63–v70) is built. I have played (or will play) the first hour; this chat takes what I found: balance (heat, monthly costs, prices, years 2–20), and the look left-overs (Relations as one table, the Connections Board and the two ledgers as tile popups, Cases as one list). The next version is **v71**.
+> **This chat builds what is left of my Vespara list** (DECISIONS, 6 Dec 2026, Session 29), one version at a time, each committed and pushed before the next: **v74 Map and Logistics** (kilos and cash on the supply lines, a pinned card at every map level, "comes in from / goes out to" in the map panel, a storage-runway tile), then **v75 people and the rest** (gold arched portraits everywhere, the roster as rank cards, jobs as cards with a risk ring, the Council as a hall of twelve chairs, a coloured edge per kind in the Codex A–Z). Not wanted: an effects switch, a "what to do next" line on pages, numbered tabs.
 >
-> **How the file is built:** edit in place with exact-string patches, never a new HTML file. Each version is a new block just before `boot();` at the end of the last game script, wrapping older functions; its CSS goes at the end of the last `<style>`. New state gets defaults in `newState` and `upgrade`, so old saves load by themselves. Popups use the v62 helpers (`pop62`, `chip62`, `ring62`, `bar62`, `li62`, `op62`) through `stack32`; old popups get the same frame by themselves (`frame69`). Every page gets a TUTOR ⓘ; every total has a hover card and a click breakdown (`data-r53`, scopes like `n67|dirty`); nothing overlaps or scrolls sideways at 2560×1440; new numbers are marked [PROPOSED]; big empires stay fast. Look target: `docs/reference/v62/*.jpg`.
+> **How the file is built:** edit in place with exact-string patches, never a new HTML file. Each version is a new block just before `boot();` at the end of the last game script, wrapping older functions (a page registered with `extPage26` must be re-registered after wrapping); its CSS goes at the end of the last `<style>`. New state gets defaults in `newState` and `upgrade`. Popups use the v62 helpers through `stack32`; money leaves through the deal sheet (`DEAL72`). v71's `fit71` fits every page by itself — a new strip above the content gets the class `top71`, a new drawing class goes into `DRAW71`. Every page has a TUTOR ⓘ; every total a hover card and a click breakdown; new numbers are [PROPOSED]; animate only transform / opacity.
 >
-> **Tests:** `tools/tests/` (run there after `mkdir -p shots`): the version's own test plus the whole battery (`v40`, `v44`, `v51`, `v64` and `v68` can fail one check on an unlucky seed or under load — rerun). Balance: `node tools/backtest.js 1 6` from the repo root (the autopilot stalls at chapter 2; teach it before trusting it). Tests that move pages must be updated in the same version. Show me screenshots of the changed screens.
+> **Tests:** `tools/tests/` (run there after `mkdir -p shots`): the version's own test plus the whole battery (green; `v40`, `v41b`, `v44`, `v51`, `v64`, `v68` can fail one check on an unlucky seed or under load — rerun alone). `v71.js` walks every page and fails if one scrolls. Tests that move pages must be updated in the same version. Show me screenshots of the changed screens.
 >
-> **After each version:** the session note, decisions, `python3 tools/pack.py`, commit and push to the work branch without asking; merge into `main` only when I say so. English only, short reports, a recommendation instead of a list of options. If a tool fails twice, stop and tell me.
+> **After each version:** the session note, decisions, DESIGN, TABS_GUIDE, CLAUDE.md, HANDOVER, `python3 tools/pack.py`, commit and push to the work branch without asking, and send me the zip; merge into `main` only when I say so. English only, short reports, a recommendation instead of a list of options. If a tool fails twice, stop and tell me.
 
 ## History (built — kept for reference)
 

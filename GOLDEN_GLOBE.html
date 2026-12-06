@@ -23859,6 +23859,47 @@ document.addEventListener("keydown",e=>{const f=$("#deal72");if(!f||!f.classList
 TUTOR["main|The deal sheet"]="Before money leaves — buying or renting a building, hiring someone, a first envelope for an official, a standing order in the Deal Book — one sheet shows what you pay now, what it costs or brings every month, and what you hold before and after. The gold button carries the price; ✕, Esc or Not now leaves everything as it was.";
 /* ===== end v72 ===== */
 
+
+/* ===== v73: the Budget side by side, the product chain (Session 29) =====
+   Owner: Finances — rows with bars and OK / LOW chips, a click opens Costs and Earnings side by side, folding. Operations — labs and
+   research as an arrow chain, stage I → V. No saved state (G.ui.b62.m = "both", G.ui.b62.v73). Numbers V73 [PROPOSED]. */
+const V73={low:.8,high:1.2};
+function sum73(o){return Object.values(o||{}).reduce((s,v)=>s+(+v||0),0);}
+/* this month: spent so far · still to pay (last month's bills not yet met) · free */
+function month73(){let E=null;try{E=now36();}catch(e){}const L=(G.v36&&G.v36.led)||[],last=L[L.length-1],spent=Math.round(sum73(E&&E.out)),bills=last?Math.round(sum73(last.out)):0,todo=Math.max(0,bills-spent),have=Math.max(0,Math.round(clean()+G.dirty)),free=Math.max(0,have-todo);return {spent,todo,free,have,bills,ok:have>=todo};}
+function bar73(){const M=month73(),tot=Math.max(1,M.spent+M.todo+M.free),seg=(v,c,t)=>`<i style="flex:${Math.max(v/tot,v?0.012:0).toFixed(4)};background:${c}" data-tip="${t} · ${money(v)}"></i>`;
+	return `<div class="mb73"><div class="mh73">${k62("THIS MONTH")}${chip62(M.ok?"OK":"LOW",M.ok?"calm":"hot",M.ok?"What you hold covers the bills still to come this month.":"What you hold does not cover the bills still to come this month.")}</div><div class="mt73">${seg(M.spent,"#c0453c","Spent so far")}${seg(M.todo,"#d08a3a","Still to pay (last month's bills not yet met)")}${seg(M.free,"#6fbf8a","Free")}</div>
+		<div class="ml73"><span><i style="background:#c0453c"></i>Spent <b>${money(M.spent)}</b></span><span><i style="background:#d08a3a"></i>Still to pay <b>${money(M.todo)}</b></span><span><i style="background:#6fbf8a"></i>Free <b>${money(M.free)}</b></span></div></div>`;}
+/* the period before this one, to say OK / LOW / HIGH */
+function prev73(pk){try{const P=PER62.find(x=>x[0]===pk),n=P?P[2]:1,L=(G.v36&&G.v36.led)||[];if(n>36||L.length<n+1)return null;const M=L.slice(-2*n,-n);if(!M.length)return null;const inc={},out={};M.forEach(E=>{Object.entries(E.inc||{}).forEach(([k,v])=>inc[k]=(inc[k]||0)+v);Object.entries(E.out||{}).forEach(([k,v])=>out[k]=(out[k]||0)+v);});const f=n/M.length;
+	return {inc:rows62(inc,INP62,IN36).reduce((o,x)=>(o[x.id]=x.v*f,o),{}),out:rows62(out,OUTP62,OUT14).reduce((o,x)=>(o[x.id]=x.v*f,o),{})};}catch(e){return null;}}
+function chip73(mode,v,was){if(was==null||(!was&&!v))return "";if(mode==="inc")return v<was*V73.low?chip62("LOW","hot","Less than "+Math.round(V73.low*100)+"% of the period before ("+money(Math.round(was))+")."):chip62("OK","calm","As good as or better than the period before ("+money(Math.round(was))+").");
+	return v>was*V73.high?chip62("HIGH","hot","More than "+Math.round(V73.high*100)+"% of the period before ("+money(Math.round(was))+")."):chip62("OK","calm","No higher than the period before ("+money(Math.round(was))+").");}
+function col73(mode,rows,tot,prev,u){const max=Math.max(1,...rows.map(x=>x.v));
+	return `<section class="cd62 co73 ${mode}"><div class="ch73">${k62(mode==="inc"?"EARNINGS":"COSTS")}<b class="${mode==="inc"?"ok62":"bad62"}">${money(tot)}</b></div>${rows.map(x=>{const open=!!u.o[mode+"|"+x.id],was=prev?prev[mode][x.id]||0:null;
+		return `<div class="rw73 ${open?"op":""} ${x.v?"":"zero"}" style="--dc:${x.c}" data-bo73="${mode}|${x.id}"><span class="ic62b">${x.ic}</span><b class="nm73">${esc(x.n)}</b>${chip73(mode,x.v,was)}<span class="mn73">${money(x.v)}</span><div class="br73"><i style="transform:scaleX(${(x.v/max).toFixed(3)});background:${x.c}"></i></div></div>${open?`<div class="fo73">${x.lines.length?x.lines.slice(0,6).map(([n,v])=>`<div><span>${esc(n)}</span><b>${money(v)}</b></div>`).join(""):`<div><span>Nothing booked in this period.</span></div>`}</div>`:""}`;}).join("")}</section>`;}
+function budgetPage73(){const u=ui62();if(!u.v73){u.v73=1;u.m="both";}const both=u.m==="both";let h="";if(both)u.m="inc";try{h=budgetPage62();}finally{if(both)u.m="both";}
+	try{h=h.replace(/(<button class="sg62[^"]*" data-bm62="pro">[\s\S]*?<\/button>)/,`<button class="sg62 ${both?"on":""}" data-bm62="both">↔ Side by side</button>$1`);
+		const a=h.indexOf('<section class="cd62 tt62">'),b=a>=0?h.indexOf("</section>",a):-1;if(b>0)h=h.slice(0,b)+bar73()+h.slice(b);
+		if(both){h=h.replace(/class="sg62 on" data-bm62="inc"/,'class="sg62 " data-bm62="inc"');const D=per62(u.p),inc=rows62(D.inc,INP62,IN36),cost=rows62(D.out,OUTP62,OUT14),prev=prev73(u.p);
+			const i=h.lastIndexOf('<section class="cd62 rw62">'),j=i>=0?h.indexOf("</section>",i):-1;if(j>0)h=h.slice(0,i)+`<div class="sb73">${col73("inc",inc,inc.reduce((s,x)=>s+x.v,0),prev,u)}${col73("out",cost,cost.reduce((s,x)=>s+x.v,0),prev,u)}</div>`+h.slice(j+10);}}catch(e){console.warn("v73",e);}
+	return h;}
+function budgetBind73(){budgetBind62();const v=$("#v-fin");if(!v)return;const u=ui62();v.querySelectorAll("[data-bo73]").forEach(b=>b.onclick=()=>{const k=b.dataset.bo73;u.o[k]=!u.o[k];renderPage("fin");});}
+try{extPage26("fin","The Budget",budgetPage73,budgetBind73);TUTOR["fin|The Budget"]="The Budget shows the money by pillar. ↔ Side by side puts Earnings and Costs next to each other: a bar per pillar, a chip that says OK, LOW (earns clearly less than the period before) or HIGH (costs clearly more), and a click on a row opens its book lines. The bar on top is this month: spent so far, still to pay, and what is free. Income, Costs and Profit show one side with the donut; pick the period below it.";}catch(e){console.warn("v73",e);}
+
+/* ---------- the product chain: stage I → V on Farms, Labs and Research ---------- */
+function chain73(on){const own=k=>(G.own||[]).filter(o=>o.k===k),labs=own("lab"),res=labs.filter(o=>{try{return lc56Mode(o)==="research";}catch(e){return false;}}).length,done=LC56_PRODUCTS.reduce((a,[p])=>a+lc56Keys().filter(k=>lc56Project(p,k).done).length,0),crews=((G.sc24&&G.sc24.crews)||[]).length;
+	const S=[["I","🌿","Farms",own("farm").length+" owned","Farms"],["II","⚗️","Labs",(labs.length-res)+" producing","Labs"],["III","🔬","Research",done+" / 27 done","Research"],["IV","📦","Stash",(own("trap").length+own("wh").length)+" places","Stash & Inventory"],["V","💊","Street",crews+" crews","The Flow"]];
+	return `<div class="cn73 top71">${S.map(([r,ic,n,v,go],i)=>`${i?`<span class="ar73">➜</span>`:""}<button class="st73 ${go===on?"on":""}" data-go71="ops|${go}"><i>${r}</i><span>${ic} ${n}</span><b>${v}</b></button>`).join("")}</div>`;}
+function tree73(){const p=lc56State().product,RN=["I","II","III","IV","V"];
+	const node=(k,i)=>{const q=lc56Project(p,k),r=lc56Req(k),st=q.done?"done":q.running?"run":lc56Available(p,k)?"open":"lock",f=q.done?1:clamp((q.progress||0)/Math.max(1,r.rp),0,1);
+		return `<button class="nd73 ${st}" data-lc56node="${k}"><i>${RN[i]}</i><b>${esc(lc56Title(k))}</b>${chip62(st==="done"?"DONE":st==="run"?"RUNNING":st==="open"?"OPEN":"LOCKED",st==="done"?"calm":st==="run"?"gold":st==="open"?"dim":"dim")}<div class="pb73"><u style="transform:scaleX(${f.toFixed(3)})"></u></div><small>${q.done?"complete":num(q.progress||0,1)+" / "+r.rp+" RP"}</small></button>`;};
+	return `<div class="tr73">${["purity","expertise"].map(b=>`<div class="ln73">${k62(b==="purity"?"💎 PURITY":"🎓 EXPERTISE")}<div class="ch73b">${node("discovery",0)}${[1,2,3,4].map(n=>`<span class="ar73">➜</span>${node(b+n,n)}`).join("")}</div></div>`).join("")}</div>`;}
+{const wrap=(fn,on,tree)=>function(){let h=fn.apply(this,arguments);try{if(MAPWIN)return h;const i=h.indexOf('<div class="lcesthead">');if(i>=0)h=h.slice(0,i)+chain73(on)+h.slice(i);else{const j=h.indexOf('<div class="v9sum">');if(j>=0)h=h.slice(0,j)+chain73(on)+h.slice(j);}
+		if(tree){const a=h.indexOf('<div class="lc56tree">');if(a>=0)h=h.slice(0,a)+tree73();}}catch(e){console.warn("v73",e);}return h;};
+	try{extPage26("ops","Labs",wrap(lc56Labs,"Labs",0),lc56Bind);extPage26("ops","Research",wrap(lc56Research,"Research",1),lc56Bind);if(typeof lc57FarmPage==="function")extPage26("ops","Farms",wrap(lc57FarmPage,"Farms",0),lc57FarmBind);}catch(e){console.warn("v73",e);}}
+/* ===== end v73 ===== */
+
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -24673,6 +24714,30 @@ body.v47 #path59{left:1236px;transform:none;width:400px}body.v47 #path59.off67{d
 @keyframes candle72{0%,100%{opacity:.55}22%{opacity:.9}37%{opacity:.6}58%{opacity:1}81%{opacity:.7}}
 @media (prefers-reduced-motion:reduce){.sl72,.lc-header h2::after,.lc-header::after,.p62 .hd62 .k62,#deal72 .dk72,#crest47::after{animation:none!important}}
 /* end v72 css */
+/* v73: the Budget side by side, the product chain */
+.mb73{margin-top:10px}.mb73 .mh73{display:flex;align-items:center;gap:10px;margin-bottom:5px}
+.mb73 .mt73{display:flex;height:12px;border-radius:6px;overflow:hidden;background:#2c1f18}.mb73 .mt73 i{display:block;min-width:0}
+.mb73 .ml73{display:flex;gap:22px;margin-top:6px;font:13px Georgia,serif;color:#d9c9a8}.mb73 .ml73 i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.mb73 .ml73 b{color:#f6e7c1}
+.sb73{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.co73 .ch73{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:8px;border-bottom:1px solid #5a4226;margin-bottom:4px}.co73 .ch73 b{font:700 22px "Courier New",monospace}
+.rw73{display:grid;grid-template-columns:30px 1fr auto auto;align-items:center;gap:4px 10px;padding:7px 8px 7px 10px;border-left:3px solid var(--dc);border-radius:6px;cursor:pointer}
+.rw73:hover,.rw73.op{background:#2a1a1466}.rw73.zero{opacity:.6}
+.rw73 .nm73{font:600 15px Georgia,serif;color:#efe2c8}.rw73 .mn73{font:700 15px "Courier New",monospace;color:#f6e7c1;min-width:110px;text-align:right}
+.rw73 .br73{grid-column:2 / -1;height:6px;border-radius:3px;background:#2c1f18;overflow:hidden}.rw73 .br73 i{display:block;height:100%;transform-origin:left center}
+.fo73{margin:0 0 6px 43px;padding:4px 10px;border-left:1px dashed #6b4a26}.fo73>div{display:flex;justify-content:space-between;font:13.5px Georgia,serif;color:#d9c9a8;padding:2px 0}.fo73 b{font-family:"Courier New",monospace;color:#efe2c8}
+.cn73{display:flex;align-items:stretch;gap:8px;margin:6px 0 8px}
+.cn73 .st73{flex:1;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:8px 14px;border:1px solid #5a4226;border-radius:10px;background:#1a1210;color:#efe2c8;cursor:pointer;text-align:left}
+.cn73 .st73 i,.nd73>i{font:700 13px Georgia,serif;font-style:normal;color:#170f0c;background:#e2c271;border-radius:50%;width:26px;height:26px;display:grid;place-items:center}
+.cn73 .st73 span{font:600 15px Georgia,serif}.cn73 .st73 b{font:13px "Courier New",monospace;color:#cdbf9e}
+.cn73 .st73:hover{border-color:#e2c271}.cn73 .st73.on{background:linear-gradient(160deg,#6b1f27,#3d1217);border-color:#e2c271}
+.ar73{align-self:center;color:#e2c271;font-size:18px}
+.tr73{display:grid;gap:14px;margin-top:10px}.tr73 .ln73>.k62{display:block;margin-bottom:6px}
+.tr73 .ch73b{display:flex;align-items:stretch;gap:8px}
+.nd73{flex:1;display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;padding:12px 14px;border:1px solid #5a4226;border-radius:10px;background:#1a1210;color:#efe2c8;cursor:pointer;text-align:left}
+.nd73 b{font:600 15px Georgia,serif}.nd73 .pb73{grid-column:1 / -1;height:7px;border-radius:4px;background:#2c1f18;overflow:hidden}.nd73 .pb73 u{display:block;height:100%;background:#e2c271;transform-origin:left center}
+.nd73 small{grid-column:1 / -1;font:12px "Courier New",monospace;color:#cdbf9e}
+.nd73.lock{opacity:.55;border-style:dashed}.nd73.done{border-color:#6fbf8a}.nd73.done .pb73 u{background:#6fbf8a}.nd73.run{border-color:#e2c271}.nd73:hover{border-color:#e2c271}
+/* end v73 css */
 </style>
 </body>
 </html>

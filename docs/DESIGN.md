@@ -739,3 +739,8 @@ Four sub-tabs: Streets (one district at a time) · Who's Who (one roster) · Rel
 - **Deal sheet:** 640 px, gold corners; icon, typewriter kicker (BUY / RENT / HIRE / PAYROLL / STANDING ORDER), title, where; the price lines and YOU PAY NOW in big type; three tiles; "You hold X → Y"; Not now + the gold button with the price.
 - **Rank meter:** label in typewriter caps, "#2 of 9", one bar in the gang's colour (share of the biggest) with an ivory tick at the middle one, the value under it.
 - **Eye-catchers:** our own language — red wax with LV, ink, smoke, candle, typewriter. Short, never in the way of a click, off with reduced motion.
+
+### v73 The Budget side by side, the product chain (Session 29)
+- **Two columns:** EARNINGS (green total) | COSTS (red total); each row = icon, name, chip, amount, a thin bar in the pillar's colour (share of the column's biggest). A fold shows up to six book lines.
+- **This month:** one bar in three colours — red spent, amber still to pay, green free — with an OK / LOW chip.
+- **Chain:** five plates in a row joined by gold arrows, a roman numeral in a gold disc, the count on the right; the stage you are on is bordeaux.
