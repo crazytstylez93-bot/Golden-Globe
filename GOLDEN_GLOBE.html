@@ -23663,6 +23663,17 @@ const _pin=pin59;pin59=function(){const r=_pin.apply(this,arguments);try{const b
 
 
 
+
+
+
+
+
+
+
+
+
+
+
 /* ===== v71: one page, one view (Session 29) =====
    Owner: "NO MORE SCROLLING FOR INFO. Put every tab on one page to view."  Golden rule 9 now says so.
    fit71(tab) runs after every draw of a page. If the page is taller than its view:
@@ -23670,13 +23681,15 @@ const _pin=pin59;pin59=function(){const r=_pin.apply(this,arguments);try{const b
      2. a drawing (the Table, the Organigram, the board…) is scaled to fit; a canvas with its own pan keeps to the view's height;
      3. the longest list or table turns pages (◀ 2 / 7 ▶, the mouse wheel flips them) — nothing is cut, nothing scrolls.
    No game logic; state: G.ui.f71 (the open block per page), page numbers in memory. */
-const V71={find:10,minCard:.7,spare:230,small:.16,minZoom:.86,minDraw:.34,wheelMs:140};
-const TOP71=".lc-header,.v9sum,.r60,.v9filt,.v12f,.fb59a,.fl37,.v9q,.lctools45,.lcmarketfilter,.pp26,.tg26,.m22,.bar71,.pg71,.sgs62,.az62s,.az62k,.az62l,template,script,style";
+const V71={gap:90,find:10,minCard:.7,spare:230,small:.16,minZoom:.86,minDraw:.34,wheelMs:140};
+const TOP71=".lc-header,.v9sum,.r60,.v9filt,.v12f,.fb59a,.fl37,.v9q,.lctools45,.lcmarketfilter,.pp26,.tg26,.m22,.bar71,.pg71,.sgs62,.az62s,.az62k,.az62l,.top71,template,script,style";
 const DRAW71=".tb27,.pa26,.board,.rcg26,.rd59,.bg62,.pil45,.v10two,.ach20";   /* scaled */
 const PAN71=".tw22,.lgw23,.lv33";                                              /* their own canvas: take the height that is left */
 const HEAD71=".fh59a,summary,h3,h4,.pg71,.bar71,thead,caption";
 const P71={};let BUSY71=0,KEY71="";
 function over71(v){return v.scrollHeight-v.clientHeight;}
+function free71(v){/* the empty height left at the foot of a page that fits */
+	if(over71(v)>2)return -over71(v);const R=v.getBoundingClientRect();let b=R.top;for(const e of v.children){if(e.offsetHeight>0){const q=e.getBoundingClientRect().bottom;if(q>b)b=q;}}return R.bottom-(parseFloat(getComputedStyle(v).paddingBottom)||0)-b;}
 function shown71(e){return e.offsetHeight>0;}
 function list71(el,depth){/* the element whose children can turn pages */
 	if(!el||depth>5)return null;if(el.tagName==="TABLE"){const tb=el.tBodies[0];return tb&&tb.rows.length>1?tb:null;}
@@ -23700,6 +23713,8 @@ function pages71(v,K,C,items){/* the most items that fit; returns [fits, n, firs
 	let r=search();
 	/* one item alone is a little too tall: the whole list is drawn a little smaller, then counted again */
 	if(!r[0]&&r[1]===1&&r[2]&&C!==v&&C.tagName!=="TBODY"){const o=over71(v),h=r[2].offsetHeight,f=(h-o-6)/h;if(f>=V71.minCard&&f<1){C.style.zoom=f.toFixed(3);C.dataset.z71="z";r=search();}}
+	/* a row of cards misses by a little while the page stays half empty: draw the cards a little smaller and count again */
+	if(r[0]&&r[1]<items.length&&C!==v&&C.tagName!=="TBODY"&&!C.dataset.z71&&free71(v)>V71.gap&&items[0].offsetHeight>120){const n0=r[1];let won=0;for(const f of [.92,.85,.78]){C.style.zoom=f;C.dataset.z71="z";const q=search();if(q[0]&&q[1]>=n0*1.5){r=q;won=1;break;}}if(!won){C.style.zoom="";delete C.dataset.z71;r=search();}}
 	return r;}
 function fit71(t,keep){if(MAPWIN||BUSY71||!G)return;const v=$("#v-"+t);if(!v||!v.clientHeight||t==="map")return;BUSY71=1;try{
 	const K=t+"|"+sec69(t),U=(G.ui.f71=G.ui.f71||{});if(K!==KEY71&&!keep){KEY71=K;}
@@ -23733,8 +23748,8 @@ function fit71(t,keep){if(MAPWIN||BUSY71||!G)return;const v=$("#v-"+t);if(!v||!v
 	const B=body();let C=B.length>=2?v:list71(big,0),lv=0,lastIt=big;
 	while(C&&lv<7&&over71(v)>2){const items=C===v?B:[...C.children].filter(e=>shown71(e)&&!e.matches(HEAD71));if(!items.length)break;
 		const top=items.slice().sort((a,b)=>b.offsetHeight-a.offsetHeight)[0];let it=null;const inner=list71(top,0);
-		if(items.length===1)it=top;else{top.classList.add("h71");const spare=-over71(v);top.classList.remove("h71");
-			if(inner&&spare>=V71.spare)it=top;else{const r=pages71(v,K+"#"+lv,C,items);if(r[0])break;it=r[2];}}
+		if(items.length===1)it=top;else{top.classList.add("h71");const spare=free71(v);top.classList.remove("h71");
+			if(inner&&spare>=Math.max(V71.spare,Math.min(top.offsetHeight*.6,420)))it=top;else{const r=pages71(v,K+"#"+lv,C,items);if(r[0])break;it=r[2];}}
 		lastIt=it;const nx=it?list71(it,0):null;if(!nx||nx===C)break;C=nx;lv++;}
 	if(over71(v)>2&&lastIt){const oo=over71(v),hh=lastIt.offsetHeight,f=(hh-oo-4)/hh;if(f>=V71.minDraw&&f<1){lastIt.style.zoom=f.toFixed(3);lastIt.dataset.z71="z";}}
 	v.scrollTop=0;
@@ -23775,7 +23790,74 @@ function findBtn71(){if(MAPWIN||$("#find71b"))return;const d=$("#dock47"),o=$("#
 document.addEventListener("keydown",e=>{if(MAPWIN)return;const t=e.target,typing=t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable);if((e.key==="/"&&!typing&&!e.ctrlKey&&!e.metaKey)||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k")){e.preventDefault();find71();}});
 {const _rt=renderTop;renderTop=function(){const r=_rt.apply(this,arguments);try{findBtn71();}catch(e){}return r;};}
 TUTOR["main|Find anything"]="The 🔍 in the bottom right corner (or the / key) opens one search bar for the whole game. Type a few letters of a page, a person, a gang, a building, a car, a product or a place and press Enter: it opens that page or that file. No page scrolls any more: a long list turns pages with ◀ ▶ or the mouse wheel, a page with several blocks shows them as tabs.";
+/* the daily redraw puts folds and scroll back after the page is drawn: fit once more when it is done */
+{const _ar=autoRef30;autoRef30=function(){const r=_ar.apply(this,arguments);try{if(!MAPWIN&&G&&G.ui)fit71(G.ui.tab,1);}catch(e){}return r;};}
 /* ===== end v71 ===== */
+
+
+/* ===== v72: the deal sheet, rank meters, eye-catchers; Underworld Rankings with a size ladder (Session 29) =====
+   Owner (Vespara proposal): 4 one deal sheet — ok; 5 rank meters — ok, easy; 8 eye-catchers — ok; Underworld — ok.
+   No saved state (G.ui.pw72 = how the Rankings are sorted). Everything fits one view; nothing adds text to a page. */
+const V72={sealMs:900,gap:2.1};
+/* ---------- rank meter: "#2 of 9", a bar = share of the biggest, a tick = the middle one ---------- */
+function meter72(label,rank,total,share,mid,val,col){share=clamp(share||0,0,1);mid=clamp(mid||0,0,1);
+	return `<div class="mt72" style="--mc:${col||"#e2c271"}"><span class="ml72">${label}</span><b class="mr72">#${rank}<i> of ${total}</i></b><div class="mb72"><i style="transform:scaleX(${share.toFixed(3)})"></i><u style="left:${(mid*100).toFixed(1)}%"></u></div><span class="mv72">${val||""}</span></div>`;}
+function rankOf72(list,key,id){const s=list.slice().sort((a,b)=>b[key]-a[key]),i=s.findIndex(x=>x.id===id);if(i<0)return null;const top=Math.max(1e-9,s[0][key]),mid=s[Math.floor((s.length-1)/2)][key];return {rank:i+1,total:s.length,share:s[i][key]/top,mid:mid/top,v:s[i][key]};}
+/* ---------- live standing in the organisation file ---------- */
+function standing72(f){try{if(!f||!FAC[f])return "";const pw=laPower(),me=pw.find(x=>x.f===f);if(!me)return "";const L=pw.map(x=>({id:x.f,p:x.p,d:x.d,r:relOf(x.f)+100}));
+	const a=rankOf72(L,"p",f),b=rankOf72(L,"d",f),c=rankOf72(L,"r",f),col=FAC[f].c||"#e2c271",rel=relOf(f);
+	return `<div class="ls72">${meter72("Street power in LA",a.rank,a.total,a.share,a.mid,Math.round(a.v)+" power",col)}${meter72("Districts",b.rank,b.total,b.share,b.mid,b.v+" held",col)}${meter72("Warmest to us",c.rank,c.total,c.share,c.mid,(rel>0?"+":"")+rel,col)}</div>`;}catch(e){return "";}}
+function orgFill72(){try{if(MAPWIN)return;const P=$("#modal .pop.org34");if(!P||P.querySelector(".ls72")||!$("#modal").classList.contains("on"))return;const id=(P.dataset.who32||"").replace(/^[a-z0-9]+:/i,""),o=typeof org34o==="function"?org34o(id):null,h=o&&o.fac?standing72(o.fac):"";if(!h)return;
+	const at=P.querySelector(".lines .v9sum, .lines .sum10, .lines > div");if(at)at.insertAdjacentHTML("afterend",h);}catch(e){}}
+try{new MutationObserver(()=>{clearTimeout(orgFill72.t);orgFill72.t=setTimeout(orgFill72,20);}).observe($("#modal"),{childList:true,subtree:true});}catch(e){}
+/* ---------- Underworld › Rankings: a size ladder and sort chips ---------- */
+let RK72=null;
+{const _pc=pw62Card;pw62Card=function(x,i,max,tot){return _pc.call(this,x,RK72&&RK72[x.f]!=null?RK72[x.f]:i,max,tot);};}
+function ladder72(pw,b17){const max=Math.max(1,b17,...pw.map(x=>x.p)),L=pw.map(x=>{const F=FAC[x.f]||{};return {l:x.p/max*100,c:F.c||"#888",em:F.em||"🔫",n:F.n||x.f,p:x.p,o:`data-o34="${esc(x.f)}"`,us:0};});
+	L.push({l:b17/max*100,c:"#e2c271",em:"🦴",n:"Bone 17 — ours",p:b17,o:`data-go62="under|Street Crews"`,us:1});L.sort((a,b)=>a.l-b.l);
+	/* dots never sit on each other: keep the order, push neighbours apart */
+	const gap=Math.min(V72.gap,96/Math.max(1,L.length-1));for(let i=1;i<L.length;i++)L[i].l=Math.max(L[i].l,L[i-1].l+gap);const over=L[L.length-1].l-100;if(over>0){L[L.length-1].l=100;for(let i=L.length-2;i>=0;i--)L[i].l=Math.min(L[i].l,L[i+1].l-gap);}
+	return `<div class="ld72 top71"><span class="ld72k">SIZE LADDER</span><div class="ld72t"><u></u>${L.map(d=>`<button class="ld72d${d.us?" us":""}" ${d.o} style="left:${d.l.toFixed(2)}%;--fc:${d.c}" data-tip="${esc(d.n)} · ${Math.round(d.p)} power"><i>${d.em}</i></button>`).join("")}</div><span class="ld72e">small</span><span class="ld72e r">biggest</span></div>`;}
+function rankPage72(){const U=G.ui.pw72=G.ui.pw72||{s:"p"},_lp=laPower;let pw0=null,h="";
+	try{pw0=_lp();RK72={};pw0.forEach((x,i)=>RK72[x.f]=i);if(U.s!=="p"){const key=U.s==="d"?(x=>x.d):(x=>relOf(x.f)),sorted=pw0.slice().sort((a,b)=>key(b)-key(a));laPower=()=>sorted;}h=rankPage62();}finally{laPower=_lp;RK72=null;}
+	try{const b17=DISTRICTS.reduce((s,d)=>{try{return s+(b17Power(d.id)||0);}catch(e){return s;}},0);
+		const chips=`<span class="so72k">SORT</span>${[["p","⚡ Power"],["d","🗺️ Districts"],["r","🤝 Relation"]].map(([k,t])=>`<button class="sg62 ${U.s===k?"on":""}" data-so72="${k}">${t}</button>`).join("")}`;
+		h=h.replace(/(<div class="sgs62 pwf62">[\s\S]*?)<\/div>/,(m,a)=>a+chips+"</div>"+ladder72(pw0,b17));}catch(e){console.warn("v72",e);}
+	return h;}
+function rankBind72(){rankBind62();const v=$("#v-under");if(!v)return;v.querySelectorAll("[data-so72]").forEach(b=>b.onclick=()=>{G.ui.pw72.s=b.dataset.so72;renderPage("under");});}
+try{extPage26("under","Rankings",rankPage72,rankBind72);}catch(e){console.warn("v72",e);}
+
+/* ---------- the deal sheet: one window before money leaves — buy, rent, hire, bribe, order ----------
+   It lies over whatever is open (#deal72, above the popups). A real click on one of the pay buttons opens it; CONFIRM presses that
+   same button again, so every old rule still runs. Scripts and tests that call the functions directly are not asked. */
+let PASS72=0,BTN72=null;
+const DEAL72=[
+["#modal .by35 #bxG",b=>{const P=b.closest(".by35"),S=SPECS.find(x=>x.id===(P.dataset.who32||"").replace("b35:","")),pl=($("#pl35")||{}).value,d=pl&&findPlace(pl);if(!S||!d)return null;const c=specCost(S,d)||0,M=specMonthly(S,d)||{};
+	return {ic:S.ic||"🏛️",kick:"BUY",title:S.n+(S.tx&&S.tx!==S.n?" — "+S.tx:""),who:"in "+(d.n||pl),lines:[["Price",c]],pay:c,tiles:[["A month",M.cost?"−"+money(M.cost):"—"],["Earns a month",M.rev?"+"+money(M.rev):"—"],["Yours","for good"]],ok:"BUY"};}],
+["#modal .by35 #rn45",b=>{const P=b.closest(".by35"),S=SPECS.find(x=>x.id===(P.dataset.who32||"").replace("b35:","")),pl=($("#pl35")||{}).value,d=pl&&findPlace(pl),R=S&&d&&rentOf45(S,d);if(!R)return null;
+	return {ic:"🔑",kick:"RENT",title:S.n+(S.tx&&S.tx!==S.n?" — "+S.tx:""),who:"in "+(d.n||pl),lines:[["Deposit",R.dep]],pay:R.dep,tiles:[["Rent a month","−"+money(R.rent)],["To buy instead",money(R.price)],["Yours","never — the landlord's"]],ok:"RENT"};}],
+["[data-hire]",b=>{const c=v9Pool().find(x=>x.id===b.dataset.hire),S=c&&RSRC.find(s=>s.id===c.src);if(!c||!S||S.lock()||clean()+G.dirty<c.fee)return null;
+	return {ic:"🤝",kick:"HIRE",title:c.n,who:(c.roles||[]).join(" · "),lines:[["Signing fee",c.fee]],pay:c.fee,tiles:[["Wage a month","−"+money(c.wage)],["Loyalty",Math.round(c.loy)],["Arrives",S.arrive>1?"in "+S.arrive+" days":"today"]],ok:"HIRE"};}],
+["#modal .ds36 #ac36",b=>{const P=b.closest(".ds36"),o=G.v36.off.find(x=>x.id===(P.dataset.who32||"").replace("d36:",""));if(!o)return null;const k=$("#kg36"),kg=clamp(Math.round(+(k&&k.value)||o.min),o.min,o.scale),pr=price36(o,kg),tot=Math.round(kg*pr),buy=o.side==="buy";
+	return {ic:o.em||"📒",kick:buy?"STANDING ORDER — BUY":"STANDING ORDER — SELL",title:num(kg)+" "+un36(o.prod)+" "+pn36(o.prod)+" a month",who:(buy?"from ":"to ")+o.on,lines:[[num(kg)+" × "+money(pr),buy?tot:-tot]],pay:buy?tot:0,get:buy?0:tot,tiles:[["Every month",(buy?"−":"+")+money(tot)],["First delivery","today"],["Their rule",o.rule||"—"]],ok:"SHAKE ON IT"};}],
+["[data-bapp],[data-aa22],[data-ap27]",b=>{if(b.classList.contains("r"))return null;const id=b.dataset.bapp||b.dataset.aa22||b.dataset.ap27,x=W2.bribes.find(y=>y.id===id);if(!x||onPay(id)||bribeNeed(x).length)return null;const p=bprice(x);
+	return {ic:"💼",kick:"PAYROLL",title:x.n,who:x.t+(x.place?" · "+x.place:""),lines:[["The first envelope",p]],pay:p,tiles:[["Every month","−"+money(p)],["Covers",x.place||"—"],["Can say no","yes"]],ok:"SEND THE ENVELOPE"};}]];
+function deal72(D,btn){let f=$("#deal72");if(!f){f=document.createElement("div");f.id="deal72";document.body.appendChild(f);f.addEventListener("mousedown",e=>{if(e.target===f)dealClose72();});}
+	const have=clean()+G.dirty,can=have>=(D.pay||0),after=have-(D.pay||0)+(D.get||0);BTN72=btn||null;
+	f.innerHTML=`<div class="ds72" role="dialog"><i class="cr62 tl"></i><i class="cr62 tr"></i><i class="cr62 bl"></i><i class="cr62 br"></i><button class="dx72" data-d72="x">✕</button>
+		<div class="dh72"><span class="di72">${D.ic}</span><div><span class="dk72">${esc(D.kick)}</span><h3>${esc(D.title)}</h3><p>${esc(D.who||"")}</p></div></div>
+		<div class="dl72">${D.lines.map(([l,a])=>`<div><span>${esc(l)}</span><b>${a<0?"+"+money(-a):money(a)}</b></div>`).join("")}<div class="dt72"><span>${D.get?"YOU GET, EVERY MONTH":"YOU PAY NOW"}</span><b>${money(D.get||D.pay||0)}</b></div></div>
+		<div class="dg72">${(D.tiles||[]).map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(String(v))}</b></div>`).join("")}</div>
+		<div class="df72"><span class="dm72">You hold <b>${money(have)}</b> → <b class="${after<0?"bad":""}">${money(after)}</b></span><button class="buy" data-d72="x">Not now</button><button class="buy ${can?"g":"r"} dc72" data-d72="ok"${can?"":" disabled"}>${can?"✔ "+esc(D.ok)+(D.pay?" · "+money(D.pay):""):"Not enough money"}</button></div></div>`;
+	f.classList.add("on");f.querySelectorAll("[data-d72]").forEach(b=>b.onclick=()=>b.dataset.d72==="ok"?dealOk72():dealClose72());const c=f.querySelector(".dc72");if(c&&can)c.focus();return f;}
+function dealClose72(){const f=$("#deal72");if(f)f.classList.remove("on");BTN72=null;}
+function dealOk72(){const b=BTN72;dealClose72();if(!b||!document.contains(b))return;PASS72=1;try{b.click();}finally{PASS72=0;}seal72();}
+function seal72(){try{if(typeof fxOk68==="function"&&!fxOk68())return;const h=fx68();const s=document.createElement("div");s.className="sl72";s.innerHTML="<i>LV</i>";h.appendChild(s);setTimeout(()=>s.remove(),V72.sealMs+200);}catch(e){}}
+document.addEventListener("click",e=>{if(MAPWIN||PASS72||!e.isTrusted||!G)return;const t=e.target;if(!t||!t.closest)return;
+	for(const [sel,mk] of DEAL72){const b=t.closest(sel);if(!b)continue;let D=null;try{D=mk(b);}catch(x){console.warn("v72 deal",x);}if(!D)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();deal72(D,b);return;}},true);
+document.addEventListener("keydown",e=>{const f=$("#deal72");if(!f||!f.classList.contains("on"))return;if(e.key==="Escape"){e.preventDefault();e.stopPropagation();dealClose72();}},true);
+TUTOR["main|The deal sheet"]="Before money leaves — buying or renting a building, hiring someone, a first envelope for an official, a standing order in the Deal Book — one sheet shows what you pay now, what it costs or brings every month, and what you hold before and after. The gold button carries the price; ✕, Esc or Not now leaves everything as it was.";
+/* ===== end v72 ===== */
 
 boot();</script>
 <style id="lc-universal-theme">
@@ -24548,6 +24630,49 @@ body.v47 #path59{left:1236px;transform:none;width:400px}body.v47 #path59.off67{d
 #find71 .fo71 em{font:700 11px "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase;color:#e2c271;border:1px solid #6b4a26;border-radius:10px;padding:2px 9px}
 #find71 .fo71.on,#find71 .fo71:hover{background:linear-gradient(160deg,#6b1f27,#3d1217);border-color:#e2c271}
 /* end v71 css */
+/* v72: the deal sheet, rank meters, eye-catchers */
+.mt72{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline;padding:8px 12px;border:1px solid #5a4226;border-radius:10px;background:#1a1210}
+.mt72 .ml72{font:700 11px "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase;color:#cdbf9e}
+.mt72 .mr72{font:700 20px Georgia,serif;color:#f6e7c1}.mt72 .mr72 i{font:13px Georgia,serif;color:#bfae8c;font-style:normal}
+.mt72 .mb72{grid-column:1 / -1;position:relative;height:8px;border-radius:4px;background:#2c1f18;overflow:visible}
+.mt72 .mb72>i{position:absolute;inset:0;border-radius:4px;background:var(--mc);transform-origin:left center}
+.mt72 .mb72>u{position:absolute;top:-3px;width:2px;height:14px;background:#f6e7c1;opacity:.85}
+.mt72 .mv72{grid-column:1 / -1;font:13px Georgia,serif;color:#d9c9a8}
+.ls72{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}
+.ld72{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:14px;margin:6px 0 2px;padding:6px 26px 16px 12px;border:1px solid #5a4226;border-radius:10px;background:#1a1210}
+.ld72k,.so72k{font:700 11px "Courier New",monospace;letter-spacing:.16em;color:#cdbf9e}.so72k{margin:0 2px 0 18px;align-self:center}
+.ld72t{position:relative;height:34px}.ld72t>u{position:absolute;left:0;right:0;top:16px;height:2px;background:linear-gradient(90deg,#5a4226,#e2c271)}
+.ld72d{position:absolute;top:3px;width:28px;height:28px;margin-left:-14px;border-radius:50%;border:2px solid var(--fc);background:#170f0c;cursor:pointer;padding:0;transition:transform .15s}
+.ld72d i{font-style:normal;font-size:14px;line-height:1}.ld72d:hover{transform:scale(1.35);z-index:3}.ld72d.us{border-color:#e2c271;box-shadow:0 0 0 2px #170f0c,0 0 0 3px #e2c271;z-index:2}
+.ld72e{position:absolute;bottom:2px;left:124px;font:10px "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase;color:#a8977a}.ld72e.r{left:auto;right:14px}
+#deal72{position:fixed;inset:0;z-index:8000;display:none;background:rgba(8,5,4,.66)}#deal72.on{display:block}
+#deal72 .ds72{position:absolute;left:50%;top:50%;width:640px;transform:translate(-50%,-50%);background:linear-gradient(180deg,#2a1a14,#170f0c);border:1px solid #e2c271;border-radius:14px;box-shadow:0 0 0 4px #170f0c,0 0 0 5px #6b4a26,0 30px 80px #000c;padding:22px 26px 20px;color:#efe2c8}
+#deal72 .dx72{position:absolute;right:12px;top:10px;background:none;border:0;color:#cdbf9e;font-size:18px;cursor:pointer}
+#deal72 .dh72{display:flex;gap:16px;align-items:center;padding-bottom:14px;border-bottom:1px solid #6b4a26}
+#deal72 .di72{font-size:40px}#deal72 .dk72{font:700 12px "Courier New",monospace;letter-spacing:.2em;color:#e2c271}
+#deal72 h3{margin:2px 0;font:700 24px Georgia,serif;color:#f6e7c1}#deal72 .dh72 p{margin:0;font:italic 14px Georgia,serif;color:#cdbf9e}
+#deal72 .dl72{padding:12px 0}#deal72 .dl72>div{display:flex;justify-content:space-between;padding:5px 0;font:16px Georgia,serif}
+#deal72 .dl72 .dt72{margin-top:6px;padding-top:10px;border-top:1px dashed #6b4a26;font-weight:700}#deal72 .dt72 span{font:700 12px "Courier New",monospace;letter-spacing:.18em;color:#e2c271;align-self:center}#deal72 .dt72 b{font-size:26px;color:#f6e7c1}
+#deal72 .dg72{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#deal72 .dg72>div{border:1px solid #5a4226;border-radius:9px;padding:8px 10px;background:#1a1210}
+#deal72 .dg72 span{display:block;font:700 10.5px "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase;color:#cdbf9e}#deal72 .dg72 b{font:15px Georgia,serif;color:#f6e7c1}
+#deal72 .df72{display:flex;align-items:center;gap:10px;margin-top:16px}#deal72 .dm72{flex:1;font:14px Georgia,serif;color:#cdbf9e}#deal72 .dm72 b{color:#f6e7c1}#deal72 .dm72 b.bad{color:#e0705c}
+#deal72 .dc72{font-size:16px;padding:10px 18px}
+/* eye-catchers in our own language: a wax seal, an ink line, candle light, smoke, the typewriter. Transform and opacity only. */
+.sl72{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d04030,#7a1810 70%,#56100b);box-shadow:0 6px 18px #000a,inset 0 0 0 6px #a8281a,inset 0 0 0 9px #7a1810;display:grid;place-items:center;animation:sl72 .9s cubic-bezier(.2,1.4,.4,1) both}
+.sl72 i{font:700 54px Georgia,serif;font-style:normal;color:#f2c9b8;text-shadow:0 2px 0 #56100b}
+@keyframes sl72{0%{transform:scale(2.4) rotate(-18deg);opacity:0}35%{transform:scale(.92) rotate(-8deg);opacity:1}55%{transform:scale(1) rotate(-8deg);opacity:1}100%{transform:scale(1) rotate(-8deg);opacity:0}}
+.lc-header{position:relative}
+.lc-header h2{position:relative}
+.lc-header h2::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;background:linear-gradient(90deg,#e2c271,#e2c27100);transform-origin:left center;animation:ink72 .7s ease-out both}
+@keyframes ink72{from{transform:scaleX(0);opacity:.2}to{transform:scaleX(1);opacity:1}}
+.lc-header::after{content:"";position:absolute;right:6%;top:0;width:38%;height:100%;pointer-events:none;background:radial-gradient(ellipse at 30% 60%,#d9c9a81f,transparent 60%),radial-gradient(ellipse at 70% 40%,#d9c9a814,transparent 55%);animation:smoke72 26s ease-in-out infinite alternate}
+@keyframes smoke72{from{transform:translate3d(-40px,6px,0) scale(1);opacity:.35}to{transform:translate3d(50px,-10px,0) scale(1.15);opacity:.8}}
+.p62 .hd62 .k62,#deal72 .dk72{animation:type72 .5s steps(12) both;transform-origin:left center}
+@keyframes type72{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+#crest47::after{content:"";position:absolute;inset:-6px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#ffcf7a2e,transparent 65%);animation:candle72 3.4s ease-in-out infinite}
+@keyframes candle72{0%,100%{opacity:.55}22%{opacity:.9}37%{opacity:.6}58%{opacity:1}81%{opacity:.7}}
+@media (prefers-reduced-motion:reduce){.sl72,.lc-header h2::after,.lc-header::after,.p62 .hd62 .k62,#deal72 .dk72,#crest47::after{animation:none!important}}
+/* end v72 css */
 </style>
 </body>
 </html>

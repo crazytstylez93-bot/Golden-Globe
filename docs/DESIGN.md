@@ -734,3 +734,8 @@ Four sub-tabs: Streets (one district at a time) · Who's Who (one roster) · Rel
 - **The rule:** information never needs scrolling. Tabs for blocks, pages for lists, a smaller drawing for diagrams. New features must fit one view and must not add text: the player sees what to do without reading.
 - **The pager:** ◀ 2 / 7 ▶ and "8–14 of 46" in typewriter type above the list; a fold's pager sits in its header. The wheel turns pages.
 - **Find anything:** a dark bar with a gold rule in the upper third of the screen; ten results, each an icon, the name, where it lives, and a small gold kind chip.
+
+### v72 The deal sheet, rank meters, eye-catchers (Session 29)
+- **Deal sheet:** 640 px, gold corners; icon, typewriter kicker (BUY / RENT / HIRE / PAYROLL / STANDING ORDER), title, where; the price lines and YOU PAY NOW in big type; three tiles; "You hold X → Y"; Not now + the gold button with the price.
+- **Rank meter:** label in typewriter caps, "#2 of 9", one bar in the gang's colour (share of the biggest) with an ivory tick at the middle one, the value under it.
+- **Eye-catchers:** our own language — red wax with LV, ink, smoke, candle, typewriter. Short, never in the way of a click, off with reduced motion.

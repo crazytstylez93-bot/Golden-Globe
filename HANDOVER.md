@@ -1,4 +1,6 @@
-# Golden Globe — Handover (Session 29, v63–v71 on the work branch, 6 Dec 2026)
+# Golden Globe — Handover (Session 29, v63–v72 on the work branch, 6 Dec 2026)
+
+**State (Session 29, later):** **v72 is built and pushed** (deal sheet before money leaves, rank meters and live standing in the gang files, Rankings with a size ladder and sort chips, eye-catchers). Next: **v73**.
 
 **State (Session 29 — newest):** **v71 One page, one view is built and pushed on the work branch `ccr-28ae8aa6-s9ns9j`, not merged** (v63–v70 are there too): no tab or sub-tab scrolls any more (tabs for blocks, ◀ ▶ pages for lists, drawings fitted, the Organigram whole on one view) and 🔍 / the `/` key finds anything. Golden rules 9 and 11 updated. Next, same chat: **v72** (deal sheet, rank meters, eye-catchers, Underworld Rankings) and **v73** (Finances drill, Operations chains).
 
@@ -139,6 +141,9 @@ Build new popups with the v62 helpers (`pop62`, `chip62`, `ring62`, `bar62`, `li
 ## Open points — check these first
 
 **00000000. Session 29 (check in the game)**
+- [ ] **v72 deal sheet:** buy, rent, hire, an envelope, a Deal Book offer — one click more, but you see the price and what you keep. Good, or too much for small things (hiring)?
+- [ ] **v72 Rankings:** size ladder and sort chips; the three meters in a gang's file. Clear?
+- [ ] **v72 eye-catchers:** wax seal, ink line under titles, smoke over the skyline, candle on the crest. Too much, too little?
 - [ ] **v71 one view:** walk the tabs — is anything still scrolling, or drawn too small to read? (The fitting never goes below 34% for a drawing; tell me the page.)
 - [ ] **v71 pages and tabs:** ◀ ▶ / the wheel for long lists and tabs for blocks — good, or should some page be laid out by hand instead?
 - [ ] **v71 Organigram:** small seat plates, Blood Rules behind a link. Right?
