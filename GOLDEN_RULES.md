@@ -114,6 +114,24 @@ Bone 17 and La Cattedrale are two separate organisations. The end goal is to com
 - **Popups stack, nothing is lost** *(Session 13)*: clicking any name (person, gang, cartel, biker club, organisation, official) opens its popup on top of the one already open; closing it shows the previous one again. This holds everywhere in the file.
 - **Three accounts, kept apart** *(2026-12-03, Session 13 point 12, built in v36)*: ⛪ La Cattedrale's offshore accounts hold every dirty dollar until it is laundered; laundered money lands in ⚖️ the Holdings' clean account, which pays for everything legal, assets and projects; 👑 Luis's own account stays separate. A large monthly ledger with pies (costs and income) per account, and transfers between them.
 - **Every total has a card and a breakdown** *(2026-12-04, Session 21)*: every total on screen (a name, a sum, a count) shows a hover card with the bulk — this month, the biggest parts, the trend, what comes next and the fastest ways there — and a click opens the full breakdown (stacked, sortable). First built for reputation everywhere (v53); every new total follows it.
+- **One design language, the Vespara way, in our colours** *(2026-12-06, Session 24, owner: "compactness without extra clutter text and dynamic colouring but in our type of file … simple good info and very nice looking")*. The owner's Vespara file is the reference for layout and look, never for content (`docs/reference/vespara/`, `DESIGN_BRIEF.md`); our finished screens are in `docs/reference/v62/`. Every new screen uses it:
+  - **One popup frame:** a small typewriter kicker over a serif title, a ring or number on the right, ✕; a sticky head and foot (gold = go, bordeaux = danger, plain = close); gold corner brackets. Built with `pop62`, through `stack32`.
+  - **Typewriter labels, big numbers:** labels in small UPPERCASE typewriter, numbers big in one state colour. Exception: the top money bar stays serif.
+  - **One set of state colours:** HOT red, WATCHED amber, QUIET olive, CALM green, gold for ours, dim for the rest. Chips are outline pills in one colour.
+  - **Cards for things, tables for numbers:** people, gangs, places and buildings are cards that open their file; months and money run in columns.
+  - **The opinion bar** runs HOSTILE · COOL · NEUTRAL · WARM · FRIENDLY and fills up to its marker. **Ties** say how they are known: PUBLIC · RUMOURED · SECRET.
+  - **Show little, click for more:** at most two lines of description; the rest behind ⓘ or a click; quiet things fold away.
+  - **Movement:** a sheen and a 2 px lift on hover; transform and opacity only, off with reduced motion.
+- **A calm screen** *(2026-12-06, Session 24, owner)*:
+  - at most three "Needs you" cards on the main screen (the rest behind ＋);
+  - one monthly briefing on the 1st (three numbers, three things that need you with GO, one rival line);
+  - one meaningful choice a month with its price shown.
+
+  Everything else goes to the Log. When everything blinks, nothing stands out. *(Built in v64 and v68.)*
+- **Every empty page shows the next step** *(Session 24)*: what to do, what it costs and what it unlocks, with GO. The Path always says what to do next.
+- **Small rewards you can feel** *(Session 24)*: money that counts up, a stamp when something closes (PAID, YES, NO, ACQUIRED), a gold flash when a Path step is done. Short, and off with reduced motion.
+- **Budget and risk at a glance** *(Session 24, built in v62)*: The Budget shows income, costs or profit for 1 month · 6 months · 1 year · 5 years · 10 years · all time, split per pillar and clickable down to the branch or the crew. Risk & Heat shows every place as HOT · WATCHED · QUIET · CALM, with what draws the law and what keeps it off, and the officials there.
+- **One version per session** *(Session 24)*: the road ahead is in `HANDOVER.md` (v63 Clean-up → v70 balance and the first hour). Each session builds one version, tests it, writes the docs and the zip, then commits and pushes.
 
 ## 4. How we work together
 

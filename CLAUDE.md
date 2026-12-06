@@ -5,7 +5,7 @@ A single-file HTML management game: from a small-time hustler in South Los Angel
 ## First thing every request
 
 0. Read **`GOLDEN_RULES.md`** (the owner's most important rules and how he likes the file).
-1. Read **`HANDOVER.md`** (files table, the after-each-request checklist, open points, next steps).
+1. Read **`HANDOVER.md`** (files table, the after-each-request checklist, open points, and **The road ahead**: one version per session, v63 → v70). For any look work, open `docs/reference/v62/*.jpg` and `docs/reference/vespara/DESIGN_BRIEF.md`.
 2. Read only the part of **`docs/DESIGN.md`** the task touches (grep first). `docs/SESSION_NOTES.md` (all version notes) and `docs/DECISIONS.md` (dated decisions, source digest) are searched, never read whole.
 3. After the request: follow the checklist in `HANDOVER.md` (session note, decisions, zip, push). Never silently delete a decided rule; supersede it with a dated line.
 
@@ -13,6 +13,7 @@ A single-file HTML management game: from a small-time hustler in South Los Angel
 
 `GOLDEN_GLOBE.html` is the single game file. **The name never changes.**
 
+- `docs/reference/vespara/VESPARA_GALAXY_DATA.html` is the owner's other project, kept as a **look reference only**: it is not a game file. Never edit it, link it or count it as a second master; search it, never read it whole.
 - Every task modifies it **in place** with exact-string patches. Never create a new HTML file, renamed copy, backup or `_NEW` / `_FINAL` variant; history lives in Git. If a task truly needs another HTML file, stop and ask.
 - Each version (v9, v10, v11, v12 …) is its **own `<script>` block placed before the data block** at the end. It wraps earlier functions (`const _x=fn; fn=function(){…_x()…}`) instead of rewriting them, and adds its CSS at the end of the `<style>` block.
 - Works offline from `file://`. Pictures are never embedded: the map paintings live in `images/`; player pictures live in IndexedDB.
