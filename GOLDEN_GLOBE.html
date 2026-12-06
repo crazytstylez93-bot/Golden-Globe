@@ -19597,7 +19597,7 @@ function tables46(){const A=[...orgs34().values()];return {g:A.filter(o=>(o.kind
 function side46(k){return G.v46.side[k].filter(n=>n&&G.crew.includes(n)&&!["dead","in custody"].includes(crewStatus(n)));}
 function sitSt46(o,k){const d=G.v46.sd[o.id],S=side46(k);if(d!=null&&Math.floor(G.t)-d<V46.sitCd)return ["r","Again in "+(V46.sitCd-(Math.floor(G.t)-d))+" days."];if(S.length<2)return ["r","Seat at least two of ours at the table (above)."];
 	if(!cash46(V46.sitCost))return ["r",money(V46.sitCost)+" for the room and the wine."];const rl=o.fac?relOf(o.fac):0;if(rl<=-60)return ["r","At war — they would not come."];return ["g","Sit down — "+money(V46.sitCost)];}
-ACT46.sit=id=>{const o=org34o(id);if(!o)return;const k=o.kind==="syn"?"c":"g",s=sitSt46(o,k);if(s[0]!=="g"){toast(s[1]);return;}pay46(V46.sitCost);G.v46.sd[o.id]=Math.floor(G.t);const S=side46(k),r=rng(G.seed+"|sit46|"+o.id+"|"+Math.floor(G.t)),lines=[];
+ACT46.sit=id=>{const o=org34o(id);if(!o)return;const k=o.kind==="syn"?"c":o.kind==="biker"?"m":"g",/* v81: the motor clubs have their own four chairs */s=sitSt46(o,k);if(s[0]!=="g"){toast(s[1]);return;}pay46(V46.sitCost);G.v46.sd[o.id]=Math.floor(G.t);const S=side46(k),r=rng(G.seed+"|sit46|"+o.id+"|"+Math.floor(G.t)),lines=[];
 	const amb=V46.ambush-(v10HC("Watchfather")?.03:0);if(r()<amb){const n=pick(r,S);G.crewState[n]={st:"hurt",until:G.t+21};if(o.fac)addRel(o.fac,-10);lines.push(`🩸 It was a trap. Shots in the parking lot — ${n} is hurt for 21 days.`);}
 	else{const cha=S.reduce((a,n)=>a+((sk32(n)||{}).cha||5),0)/S.length,L=lead46(o).filter(x=>!known46(x)),nr=Math.min(L.length,1+(cha>=7?1:0));L.slice(0,nr).forEach(x=>{G.v46.met[x.n]=1;lines.push(`🤝 ${x.n} — ${x.r} — sat across from us.`);});
 		if(G.v34&&G.v34.xk)G.v34.xk[o.id]=1;const d=Math.round(2+cha/2);if(o.fac)addRel(o.fac,d);S.forEach(n=>xp40(n,15));lines.push(`Relation +${d}. Everyone at the table earned 15 XP.`);if(!nr)lines.push("Every face at the table was one we knew.");}
@@ -25299,6 +25299,592 @@ Object.assign(TUTOR,{
 TUTOR["logistics|Distribution"]=TUTOR["logistics|Routes"];
 /* ===== end v80 ===== */
 
+/* ===== v81: Family & Crew — sit-downs with the motor clubs, a main tab always opens on its first sub-tab, the family tree by generation and full screen,
+   Family · Dinner (the table) · Church Mass (the nave) · Hearts (lanes of pairs), La Cattedrale and Bone 17 as two sub-tabs, Quests & Asks in Missions,
+   People by rank, the calendar (the box by the crests, the month grid, COMING UP), the Organigram's made men, Street Crews as twelve crew types =====
+   Owner (Session 34), nine pictures. No saved state but G.v46.side.m (who sits for us at the club tables); everything else is G.ui.
+   Numbers [PROPOSED]: V81. */
+const V81={mcTalk:3,          /* days until a club answers after a good sit-down (the talks open without the $10,000 and Respect 6) */
+	soon:[30,91,182],         /* COMING UP: 1 month · 3 months · 6 months */
+	pew:14,                   /* people a bench row in the nave holds before the next row starts */
+	lane:14,                  /* pairs a Hearts lane shows before "＋ n" */
+	calW:76,                  /* the date box right of the crests, in pixels */
+	chips:9};                 /* crews a type row shows before "＋ n" on the Street Crews page */
+function ui81(k,d){G.ui[k]=G.ui[k]||d;return G.ui[k];}
+
+/* ---------- 1. the sub-tabs: Family · La Cattedrale · Bone 17 · People · Recruiting · Social life; Quests & Asks move to Missions ---------- */
+ORG65.catt.splice(0,ORG65.catt.length,"Organigram","Capos","Made Men");
+ORG65.b17.splice(0,ORG65.b17.length,"Lieutenants","Street Crews");
+{const rec=(merged26("crew","Recruiting")||[0,["Recruit Well","Recruit","Lawyers","Specialists","Professionals"]])[1],soc=(merged26("crew","Social life")||[0,["Calendar","Activities","rep:Trips","rep:Voyages","rep:Our Estates"]])[1];
+	MERGE26.crew=[["Family",["Family","Dinner","Church Mass","Hearts"]],["La Cattedrale",ORG65.catt.slice()],["Bone 17",ORG65.b17.slice()],["People",PSEC65],["Recruiting",rec],["Social life",soc]];
+	SUBS.crew=MERGE26.crew.map(m=>m[0]);MERGE26.crew.forEach(m=>m[1].forEach(s=>{OLDSUB26["crew|"+s]=m[0];}));
+	Object.assign(OLDSUB26,{"crew|Organisation":"La Cattedrale","crew|The Organisation":"La Cattedrale","crew|Crews":"Bone 17","crew|Luis & Family":"Family","crew|Luis":"Family","crew|Home":"Family","crew|Sunday Mass":"Family"});
+	delete OLDSUB26["crew|Quests"];delete OLDSUB26["crew|Asks & Tasks"];
+	const M=MERGE26.missions,i=M.findIndex(m=>m[0]==="Master Plans");M.splice(i<0?M.length:i+1,0,["Quests",["crew:Quests","crew:Asks & Tasks"]]);SUBS.missions=M.map(m=>m[0]);
+	Object.assign(OLDSUB26,{"missions|crew:Quests":"Quests","missions|crew:Asks & Tasks":"Quests","missions|Asks & Tasks":"Quests"});}
+Object.assign(ICON26,{"Church Mass":"⛪","crew:Quests":"📜","crew:Asks & Tasks":"📋","La Cattedrale":"⛪","Bone 17":"🦴"});
+TILE26["missions|crew:Quests"]=()=>{const Q=Object.values(G.q19||{}),o=Q.filter(q=>q.st==="open"||q.st==="deciding");return [o.length+" open",o.some(q=>q.due-G.t<10),"what your made men want"];};
+TILE26["missions|crew:Asks & Tasks"]=()=>{const A=((G.v40||{}).asks||[]).filter(a=>a.st==="open");return [A.length+" open",A.length>0,"asks, tasks and promotions"];};
+TILE26["crew|Church Mass"]=()=>{const c=(G.v33||{}).ch;return [c&&c.go?c.go.length+" went":"Sunday",false,"the family at Mass"];};
+/* no Luis tile on Family (his page opens from any portrait of him) */
+{const _t=tiles26;tiles26=function(t,m,cur){let h=_t.apply(this,arguments);if(t==="crew"&&m[0]==="Family")h=h.replace(/<button class="tl26" data-lu65="1"[\s\S]*?<\/button>/,"");return h;};}
+/* Quests and Asks & Tasks are drawn by Family & Crew's code: let it find the page under Missions */
+function q81(){return !MAPWIN&&G.ui.tab==="missions"&&G.ui.sub.missions==="Quests";}
+{const _b=ORIG26.bind.crew;ORIG26.bind.crew=function(s){if(!q81())return _b?_b.apply(this,arguments):undefined;return swap79("crew","missions",()=>_b.apply(this,arguments));};
+const _r=renderPage;renderPage=function(tab){if(tab==="crew"&&q81())tab="missions";return _r.call(this,tab);};}
+/* old names land in the new home (manage, alerts, the map window's commands, old saves) */
+function redir81(){const U=G.ui;U.sec26=U.sec26||{};const s=U.sub.crew;
+	if(s==="Quests"||s==="Asks & Tasks"){U.sub.crew=SUBS.crew[0];U.sub.missions="Quests";U.sec26["missions|Quests"]="crew:"+s;return "missions";}
+	if(s==="Crews"){U.sub.crew="Bone 17";U.sec26["crew|Bone 17"]="Street Crews";}
+	else if(s==="Organisation"||s==="The Organisation")U.sub.crew="La Cattedrale";
+	else if(s==="Sunday Mass"){U.sub.crew="Family";U.sec26["crew|Family"]="Church Mass";}
+	return "crew";}
+{const _st=showTab;showTab=function(id){if(id==="crew"&&G&&G.ui&&G.ui.sub){try{if(MAPWIN){const s=G.ui.sub.crew;if(s==="Quests"||s==="Asks & Tasks"){G.ui.sub.crew=SUBS.crew[0];manage("missions","crew:"+s);return;}}else id=redir81();}catch(e){console.warn("v81 tab",e);}}return _st.call(this,id);};
+const _mg=manage;manage=function(tab,sub){if(tab==="crew"&&(sub==="Quests"||sub==="Asks & Tasks")){tab="missions";sub="crew:"+sub;}else if(tab==="crew"&&sub==="Crews")sub="Street Crews";else if(tab==="crew"&&sub==="Sunday Mass")sub="Church Mass";return _mg.call(this,tab,sub);};
+const _up=upgrade;upgrade=function(o){o=_up(o);try{const u=o.ui||{};if(u.sub&&["Organisation","The Organisation","Crews","Quests","Asks & Tasks"].includes(u.sub.crew))u.sub.crew="Family";}catch(e){}return o;};}
+
+/* ---------- 2. a main tab always opens on its first sub-tab (owner): a click on the rail, and a newly opened file ---------- */
+function first81(t){if(!G||!G.ui||!SUBS[t]||!SUBS[t].length)return;G.ui.sub=G.ui.sub||{};G.ui.sub[t]=SUBS[t][0];const S=G.ui.sec26||{};Object.keys(S).forEach(k=>{if(k.indexOf(t+"|")===0)delete S[k];});}
+document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("#tabs button[data-tab]");if(!b||!G||!G.ui)return;const t=b.dataset.tab;if(t&&t!=="map"&&t!==G.ui.tab)first81(t);},true);
+{const _up=upgrade;upgrade=function(o){o=_up(o);try{if(!MAPWIN&&o&&o.ui){o.ui.sub={};o.ui.sec26={};}}catch(e){}return o;};}
+TUTOR["main|Tabs"]="A click on a tab of the right rail always opens it on its first sub-tab and first section, and so does a newly opened file. A link (📍, GO, a hover menu) still takes you straight to the page it names.";
+
+/* ---------- 3. The Circle › Sit-downs: the motor clubs get their tables too ---------- */
+{const _t=tables46;tables46=function(){const r=_t.apply(this,arguments);try{r.m=[...orgs34().values()].filter(o=>o.kind==="biker");}catch(e){r.m=[];}return r;};
+const fix=o=>{try{const S=o.v46&&o.v46.side;if(S&&!Array.isArray(S.m))S.m=["","","",""];}catch(e){}return o;};
+const _ns=newState;newState=function(seed){return fix(_ns.apply(this,arguments));};const _up=upgrade;upgrade=function(o){return fix(_up(o));};}
+const SIT81={g:["🔫","Gangs","gang"],c:["👑","Cartels","cartel"],m:["🏍️","Motor Clubs","club"]};
+function sitPage81(){const TB=tables46();let F=G.ui.f46t||"g";if(!SIT81[F])F=G.ui.f46t="g";if(!G.v46.side.m)G.v46.side.m=["","","",""];
+	const all=G.crew.filter(n=>n!=="Luis Virelli"&&crewStatus(n)!=="dead"&&kind40(n,who24(n))!=="minor").sort();
+	let h=head10("missions","Missions","Sit-downs: one oval table per gang, per cartel and per motor club. Their leaders stay ???? until we sit across from them (or a prisoner names them). Pick the four who sit for us — one set for each kind of table.");
+	const known=k=>TB[k].reduce((a,o)=>a+lead46(o).filter(known46).length,0),tot=k=>TB[k].length*4;
+	h+=sum10([card10("🔫","Gang tables",TB.g.length),card10("👑","Cartel tables",TB.c.length),card10("🏍️","Club tables",TB.m.length),card10("👁️","Gang leaders known",known("g")+" / "+tot("g")),card10("👁️","Cartel leaders known",known("c")+" / "+tot("c")),card10("👁️","Club leaders known",known("m")+" / "+tot("m")),card10("🍷","Sit-downs",Object.keys(G.v46.sd).length),card10("💵","Cost each",money(V46.sitCost))]);
+	h+=`<div class="v9filt">${Object.entries(SIT81).map(([k,x])=>`<button class="btn ${F===k?"gold":"ghost"}" data-sf46="${k}">${x[0]} ${x[1]}</button>`).join("")}</div>`;
+	h+=`<h3>🪑 Who sits for us at the ${SIT81[F][2]} tables ${ii(TUTOR["missions|Sit-downs"])}</h3><div class="sds46">${[0,1,2,3].map(i=>`<select data-ss46="${F}|${i}"><option value="">— chair ${i+1} —</option>${all.map(n=>`<option ${G.v46.side[F][i]===n?"selected":""}>${esc(n)}</option>`).join("")}</select>`).join("")}</div>`;
+	h+=`<div class="sdg46">${TB[F].map(o=>table46(o,F)).join("")||`<p class="small">No table.</p>`}</div>`;return h;}
+extPage26("missions","Sit-downs",sitPage81,sitBind46);
+/* a good sit-down with a club opens its talks: no fee, no Respect 6 — it answers in a few days and then rides for a cut (Logistics › Cargo Runs › Contractors) */
+{const _s=ACT46.sit;ACT46.sit=function(id){const o=org34o(id);if(!o||o.kind!=="biker"||!G.v34||!G.v34.xk)return _s.apply(this,arguments);
+	const X=G.v34.xk,x0=X[o.id];delete X[o.id];const r=_s.apply(this,arguments);const good=!!X[o.id];if(x0)X[o.id]=x0;   /* the table marks the organisation as known only when nobody shot */
+	try{if(good&&G.bk22&&!G.bk22[o.n]&&BIKERS.some(b=>b[0]===o.n)){G.bk22[o.n]={talk:Math.floor(G.t)+V81.mcTalk,open:0,routes:0};log("ops",`🏍️ After the sit-down the ${o.n} talk business: an answer in ${V81.mcTalk} days.`);
+		const a=G.alerts[G.alerts.length-1];if(a&&a.lines&&/sit-down/.test(a.title||""))a.lines.push(`🏍️ They will talk business: an answer in ${V81.mcTalk} days — then the club can ride your product for a cut (Logistics › Cargo Runs › Contractors).`);}}catch(e){console.warn("v81 sit",e);}return r;};}
+TUTOR["missions|Sit-downs"]=(TUTOR["missions|Sit-downs"]||"")+" Since v81 the motor clubs have tables too (🏍️ Motor Clubs): the same four chairs, their President, chapter presidents and officers across. A sit-down with a club that went well opens its talks without the fee and without Respect 6 — it answers in "+V81.mcTalk+" days [PROPOSED] and then rides your product for a cut.";
+TUTOR["circle|Sit-downs"]=TUTOR["missions|Sit-downs"];
+
+/* ---------- 4. the family tree: one row per generation, and full screen ----------
+   Every card gets the height of the tallest one, an only child keeps the same step as its cousins, and a branch whose head is a generation
+   (p.g) below where the tree would hang it is pushed down to its own row (Luis hangs under Nonna — his parents are gone — but stands with his
+   cousins). The side branch "From the old country" joins the main row. Faint bands with a name mark the rows. ⛶ FULL lays the tree over the
+   whole screen (Esc or the button leaves it). */
+const GEN81=["ELDERS","PARENTS","OUR GENERATION","CHILDREN","GRANDCHILDREN","GREAT-GRANDCHILDREN","THE NEXT ONES"],ROM81=["I","II","III","IV","V","VI","VII","VIII"];
+let FS81=0;
+function gen81(w){const zc=w.querySelector(".zc53"),tree=zc&&zc.querySelector("ul.tree22");if(!tree||!G.fam22)return;const P=G.fam22.p,kid=(e,f)=>[...e.children].find(f),isFc=c=>c.classList&&c.classList.contains("fc22"),isUl=c=>c.tagName==="UL";
+	const root=kid(tree,c=>c.tagName==="LI");if(!root)return;const rfc=kid(root,isFc),lab=!!(rfc&&rfc.querySelector(".rt22")),rootUl=kid(root,isUl);
+	if(lab&&rootUl)[...rootUl.children].forEach(li=>{const fc=kid(li,isFc);if(!fc||fc.querySelector(".pc22"))return;const ul=kid(li,isUl),t=(fc.textContent||"").trim();
+		if(ul)[...ul.children].forEach(c=>{c.dataset.lab81=t;const pc=c.querySelector(".pc22");if(pc&&!pc.querySelector(".fl81"))pc.insertAdjacentHTML("beforeend",`<i class="fl81" data-tip="${esc(t)}">🇮🇹</i>`);rootUl.insertBefore(c,li);});li.remove();});
+	const o=zc.style.zoom;zc.style.zoom=1;w.style.removeProperty("--h81");w.classList.add("gen81");const old=zc.querySelector(".gbs81");if(old)old.remove();
+	const cards=[...tree.querySelectorAll(".pc22")];if(!cards.length){zc.style.zoom=o;return;}const H=cards.reduce((m,c)=>Math.max(m,c.offsetHeight),0);w.style.setProperty("--h81",H+"px");
+	const step=H+36,tops=lab&&rootUl?[...rootUl.children]:[...tree.children].filter(c=>c.tagName==="LI"),gOf=li=>{const fc=kid(li,isFc),c=fc&&fc.querySelector(".pc22"),p=c&&P[c.dataset.fam22];return p&&p.g!=null?p.g:null;};
+	let minG=99,maxRow=0;tops.forEach(li=>{const g=gOf(li);if(g!=null)minG=Math.min(minG,g);});if(minG===99)minG=0;
+	const walk=(li,prev)=>{const g=gOf(li),row=Math.max(prev+1,g==null?prev+1:g-minG),off=row-prev-1;li.classList.toggle("gx81",off>0);if(off>0)li.style.setProperty("--gx81",off*step+"px");else li.style.removeProperty("--gx81");
+		li.dataset.row81=row;maxRow=Math.max(maxRow,row);const ul=kid(li,isUl);if(ul)[...ul.children].forEach(c=>walk(c,row));};
+	tops.forEach(li=>walk(li,-1));
+	const first=tree.querySelector('li[data-row81="0"] > .fc22');let y0=0;for(let e=first;e&&e!==zc;e=e.offsetParent)y0+=e.offsetTop;
+	const seen=new Set([...tree.querySelectorAll("li[data-row81]")].map(l=>+l.dataset.row81));let h="";
+	for(let r=0;r<=maxRow;r++)if(seen.has(r))h+=`<div class="gb81${r%2?" o":""}" style="top:${y0+r*step-12}px;height:${H+24}px"><b>${ROM81[r]||r+1}</b><span>${GEN81[Math.min(GEN81.length-1,r+minG)]}</span></div>`;
+	zc.insertAdjacentHTML("afterbegin",`<div class="gbs81">${h}</div>`);zc.style.zoom=o;}
+function full81(on){FS81=on?1:0;const w=$("#v-crew .tw22.fy53");document.body.classList.toggle("fs81b",!!(FS81&&w));if(!w){FS81=0;return;}w.classList.toggle("fs81",!!FS81);
+	const b=w.querySelector("[data-fs81]");if(b){b.textContent=FS81?"✕ LEAVE FULL SCREEN":"⛶ FULL SCREEN";b.title=FS81?"Back to the page (Esc)":"The tree over the whole screen";}
+	if(FS81)G.ui.fz53=null;const zv=w.querySelector(".zv53");if(zv&&!FS81)zv.style.maxHeight="";try{zApply53(w);if(!FS81)fit71("crew",1);}catch(e){console.warn("v81 full",e);}}
+{const _fy=fy53;fy53=function(){const pre=new Set($$("#v-crew .tw22.fy53"));const r=_fy.apply(this,arguments);
+	try{$$("#v-crew .tw22.fy53").forEach(w=>{if(pre.has(w))return;gen81(w);const zb=w.querySelector(".zb53");if(zb&&!zb.querySelector("[data-fs81]")){zb.insertAdjacentHTML("beforeend",`<button class="btn ghost" data-fs81="1" title="The tree over the whole screen">⛶ FULL SCREEN</button>`);zb.querySelector("[data-fs81]").onclick=()=>full81(!FS81);}
+		if(FS81)full81(1);else zApply53(w);});if(FS81&&!$("#v-crew .tw22.fy53"))full81(0);}catch(e){console.warn("v81 tree",e);}return r;};
+/* the fit: in full screen the tree has the whole window */
+const _zf=zFit53;zFit53=function(w){if(!w.classList.contains("fs81"))return _zf.apply(this,arguments);const zv=w.querySelector(".zv53"),zc=w.querySelector(".zc53");if(!zv||!zc)return 1;
+	const o=zc.style.zoom;zc.style.zoom=1;const sw=zc.scrollWidth||zc.offsetWidth,sh=zc.scrollHeight||zc.offsetHeight;zc.style.zoom=o;const ch=innerHeight-zv.getBoundingClientRect().top-26;zv.style.maxHeight=Math.floor(ch)+"px";
+	return clamp(Math.min((zv.clientWidth-8)/Math.max(1,sw),(ch-18)/Math.max(1,sh)),.25,1.6);};
+const _st=showTab;showTab=function(id){if(FS81&&id!=="crew")try{full81(0);}catch(e){}return _st.apply(this,arguments);};}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&FS81&&!$("#modal").classList.contains("on")){e.preventDefault();full81(0);}});
+TUTOR["crew|Family"]=(TUTOR["crew|Family"]||"")+" Since v81 every generation stands on its own row (the bands: elders, parents, our generation, children, grandchildren), whoever a branch hangs under; ⛶ FULL SCREEN lays the tree over the whole screen (Esc leaves).";
+/* Luis gets his ＋ PARTNER box in the tree like every other single adult (owner: "why is he treated differently?"); it opens the spouse picker of v53b */
+{const _pc=pcard22;pcard22=function(p){let h=_pc.apply(this,arguments);try{if(p&&p.n==="Luis Virelli"&&G.v44&&p.dd==null&&single44(p.n)&&romance44(p.n)&&typeof spPop53==="function"&&h.indexOf("pb44")<0){const d=dating44(p.n),w=G.v44.wed.find(x=>x.a===p.n||x.b===p.n);
+	h+=`<span class="pb44 lu81 ${d?"on":""}" data-sp53="Luis Virelli" data-tip="${esc(w?"💍 wedding on "+fmtDate(w.day,1)+" with "+short22(w.a===p.n?w.b:w.a):d?"💞 seeing "+short22(d)+" — who fits, and the proposal":"A wife for Luis: who fits, best matches first")}">${w?"📅":d?"💞":"＋"}<small>${w?"WEDDING":d?esc(first22(d)):"PARTNER"}</small></span>`;}}catch(e){}return h;};}
+
+/* ---------- 5. Bone 17 › Street Crews: twelve crew types on one compact page ----------
+   Each type is one row: the template box on the left (hover = its sheet: seats, what it does, levels, what it costs; a click pins it), ＋ ADD
+   (a popup that asks exactly what that crew needs and creates it with the game's own functions), then the crews as chips (a click opens one).
+   Two columns of six rows, top to bottom then left to right; the place filter (continent · state · city · district) narrows every row.
+   "Division crew" is called Bagging crew everywhere (owner: one universal name). The Crews tab is gone: its seats are the chip popups, its
+   templates are the hover sheets, its training camp is 🏋️ TRAIN. */
+CREWT.trap.n="Bagging crew";ROLES.bagger[2]="Bagging crew: cuts, weighs and bags at trap houses and warehouses";
+{const rn81=s=>typeof s==="string"?s.replace(/division crews/g,"bagging crews").replace(/Division crews/g,"Bagging crews").replace(/division crew/g,"bagging crew").replace(/Division crew/g,"Bagging crew"):s;Object.values(CREWT).forEach(c=>{c.d=rn81(c.d);c.fx=rn81(c.fx);c.n=rn81(c.n);});Object.keys(ROLES).forEach(r=>{ROLES[r]=ROLES[r].map(rn81);});try{Object.keys(SPECS).forEach(k=>{const S=SPECS[k];if(S&&typeof S==="object")Object.keys(S).forEach(f=>{if(typeof S[f]==="string")S[f]=rn81(S[f]);});});}catch(e){}}
+Object.keys(TUTOR).forEach(k=>{if(typeof TUTOR[k]==="string")TUTOR[k]=TUTOR[k].replace(/division crews/g,"bagging crews").replace(/Division crews/g,"Bagging crews").replace(/division crew/g,"bagging crew").replace(/Division crew/g,"Bagging crew");});
+const SCB81={bag:["trap"],farm:["farm"],lab:["lab"],wh:["wh"],sec:["safe","hq"],front:["front"]};
+const CT81=[
+	{k:"cmd",ic:"🏅",n:"Commanders",one:"Set Commander",d:"One for each city: he stands over the lieutenants and their sets.",
+		rows:()=>[["Seats","1 a city — "+cities43c().length+" cit"+(cities43c().length===1?"y":"ies")+" now"],["Who","Any crew member; a lieutenant or a hustler who earned it"],["What it does","A set with a lieutenant and a commander over it sells +"+Math.round(RANK37.both*100)+"%; a city of "+RANK37.min+"+ crews without a commander loses "+Math.round(-RANK37.cmd*100)+"%"],["Costs","Nothing to appoint; he leaves his corner"],["Next rung","👑 City Crown"]]},
+	{k:"lt",ic:"🥈",n:"Lieutenants",one:"Lieutenant",d:"One for each set: a trap house and the corner crews that sell from it.",
+		rows:()=>{const N=ltNeed43c();return [["Seats","1 a set — "+N.need+" needed for "+N.crews+" dealing crew"+(N.crews===1?"":"s")+" (1 per "+V43C.ltPer+")"],["Who","A hustler of the set, or any free crew member"],["What it does","A set of "+RANK37.min+"+ crews without a lieutenant sells "+Math.round(-RANK37.lt*100)+"% less; with him and a commander +"+Math.round(RANK37.both*100)+"%"],["Costs","Nothing to appoint; a hustler hands his corner to his best dealer"],["Next rung","🏅 Set Commander"]];}},
+	{k:"corner",ic:"💊",n:"Corner crews",one:"Corner crew",d:"A hustler, four dealers and a lookout on one corner, sold from a trap or stash house in the same city.",seats:[["🧃","Hustler",1],["💊","Dealer",4],["👁","Lookout",1],["🚗","Driver",".2"]],
+		rows:()=>[["Lives at","A free corner of a district — the house is its supply"],["What it does","Sells its week of product from the stash; best earners are served first"],["Leader","The hustler you pick; the rest fill themselves from the pool"],["Costs","The first package (or 1 kg from the stash) + the armament"],["Driver","One for every five crews of a district, with a car"]],
+		lv:()=>[["⭐","from the start","+0%"],["⭐⭐","after "+LVL24[1]+" good weeks","+"+Math.round(LVLB24[1]*100)+"%"],["⭐⭐⭐","after "+LVL24[2]+" good weeks","+"+Math.round(LVLB24[2]*100)+"%"]],lvNote:"A finished week is 1 point, a strong week 2. Pulling someone out costs the crew 30% of its points. Every month the best earner gets a bonus."},
+	{k:"bag",ic:"📦",n:"Bagging crews",one:"Bagging crew",b:"trap",d:"Cuts, weighs and bags at the table of a trap house: what they bag in a week is what reaches the street.",
+		rows:()=>[["Rooms","4 baggers a room; a ⬆ Back rooms upgrade adds a room"],["A bagger","About "+BAGKG37+" kg a week (more with a good hand); the house bags "+SELF37.trap+" kg by itself"],["Costs",money(BAGFEE37)+" to hire a hand, "+money(BAGWAGE37)+" a month"]]},
+	{k:"tr",ic:"🚚",n:"Transport crews",one:"Transport crew",d:"Drivers, truckers, captains and pilots: they sit in your vehicles and in the cars of the corner crews.",
+		rows:()=>[["Lives at","A vehicle of your fleet (Logistics › Fleet Shop)"],["Seats","As many as the vehicle carries — a pickup or a job takes them along"],["What it does","Cargo runs, pickups, cash runs; a corner driver serves five crews of his district"],["Costs","The vehicle; hired crews come with it"]]},
+	{k:"farm",ic:"🌾",n:"Plantation teams",one:"Plantation team",b:"farm"},
+	{k:"lab",ic:"⚗️",n:"Cooking crews",one:"Cooking crew",b:"lab"},
+	{k:"wh",ic:"🏦",n:"Warehouse crews",one:"Warehouse crew",b:"wh"},
+	{k:"sec",ic:"🏩",n:"Security crews",one:"Security crew",b:"safe",d:"Guards and a surveillance lead at a safe house; at the HQ the council staff keeps every crew sharp."},
+	{k:"front",ic:"🕴️",n:"Front staff",one:"Front staff",b:"front"},
+	{k:"raid",ic:"🔫",n:"Raiding teams",one:"Raiding team",d:"A leader, four guns and a driver with a car. A big target takes three teams together.",seats:[["🎯","Leader",1],["🔫","Gun",4],["🚗","Driver",1]],
+		rows:()=>[["Seats","Up to ten teams"],["What it does","Raids a scouted spot of a rival; an HQ or a level-3 spot needs three teams"],["Leader","A free crew member of yours — the guns and the driver are hired"],["Costs",money(HANDFEE24*5)+" + the armament ("+ARM25.slice(1).map(a=>a.n.toLowerCase()).join(", ")+")"],["Needs","A free car"]]},
+	{k:"scout",ic:"🔭",n:"Scouting teams",one:"Scouting team",d:"A leader, two scouts and a driver. Every week they scout the nearest district with spots you do not know.",seats:[["🎯","Leader",1],["🔭","Scout",2],["🚗","Driver",1]],
+		rows:()=>[["Lives at","A trap or safe house — they spread outward from it"],["What it does","One district a week, only where the risk is under 30%"],["Leader","A free crew member of yours"],["Costs",money(HANDFEE24*3)],["Needs","A free car"]]}];
+const CTM81=Object.fromEntries(CT81.map(x=>[x.k,x]));
+function seats81(T){if(T.seats)return T.seats;const C=T.b&&CREWT[T.b];return C?Object.entries(C.slots).map(([r,n])=>[ROLES[r][0],ROLES[r][1],n]):[];}
+function cityDist81(c){if(c==="Los Angeles")return "";const o=(G.own||[]).find(x=>{try{return unit28(x.dist).city===c;}catch(e){return false;}});return o?o.dist:"";}
+function scItems81(){const S=G.sc24,out=[],own=G.own||[],dn=id=>((findPlace(id)||{}).n)||(unit28(id)||{}).city||"";
+	cities43c().forEach(c=>{const n=cmd43c(c);out.push({t:"cmd",id:c,dist:cityDist81(c),ic:"🏅",n:n?short22(n):"vacant",sub:cshort43c(c),lv:n?"g":"e",p:n});});
+	const cnt=setN37(),seen=new Set();own.filter(o=>o.k==="trap").forEach(o=>{const n=ltOf37(o),k=cnt.get(o.id)||0;if(!n&&!k)return;if(n)seen.add(n);out.push({t:"lt",id:o.id,dist:o.dist,ic:"🥈",n:n?short22(n):"vacant",sub:nm29(o)+" · "+k+" crew"+(k===1?"":"s"),lv:n?"g":k>=RANK37.min?"a":"e",p:n});});
+	[...ltHave43c()].filter(n=>!seen.has(n)).forEach(n=>out.push({t:"lt",id:"n:"+n,dist:"",ic:"🥈",n:short22(n),sub:"no set yet",lv:"a",p:n}));
+	S.crews.forEach(c=>out.push({t:"corner",id:c.id,dist:c.dist,ic:"💊",n:short22(c.hustler),sub:dn(c.dist)+" "+"⭐".repeat(c.lvl||1),lv:c.sup25!=null&&c.sup25<.5?"a":"g"}));
+	Object.entries(SCB81).forEach(([t,ks])=>own.filter(o=>ks.includes(o.k)&&CREWT[o.k]).forEach(o=>{const need=Object.values(CREWT[o.k].slots).reduce((a,b)=>a+b,0),st=v9Staff(o.id).length;out.push({t,id:o.id,dist:o.dist,ic:o.ic||BKIND[o.k].ic,n:nm29(o),sub:st+" / "+need+(o.k==="hq"?" · council staff":""),lv:st>=need?"g":st?"a":"e"});}));
+	(G.fleet||[]).forEach(f=>{const V=VBY[f.v]||{},own_=(f.crew||[]).length;out.push({t:"tr",id:"f:"+f.id,dist:"",ic:V.ic||"🚗",n:V.n||f.v,sub:(own_?own_+" of ours":"hired")+" · "+seats24(f.v)+" seats",lv:"g"});});
+	Object.entries(S.drv||{}).forEach(([d,L])=>L.forEach(x=>out.push({t:"tr",id:"d:"+x.n,dist:d,ic:"🚗",n:short22(x.n),sub:"corner driver · "+dn(d),lv:"g",p:x.n})));
+	S.raids.forEach(r=>{const a=(G.v25&&G.v25.arm[r.id])||0;out.push({t:"raid",id:r.id,dist:"",ic:"🔫",n:short22(r.lead),sub:ARM25[a].ic+" "+ARM25[a].n+" · "+(1+r.members.length)+" guns",lv:"g"});});
+	S.scouts.forEach(s=>{const h=own.find(o=>o.id===s.home);out.push({t:"scout",id:s.id,dist:h?h.dist:"",ic:"🔭",n:short22(s.lead),sub:h?nm29(h):"",lv:"g"});});
+	return out;}
+function chip81(x){return `<button class="cp81 ${x.lv}" data-cp81="${esc(x.t+"|"+x.id)}" data-tip="${esc(x.n+" — "+x.sub)}"><i>${x.ic}</i><b>${esc(x.n)}</b><small>${esc(x.sub)}</small></button>`;}
+function scPage81(){adopt24();const all=scItems81(),F=f37("sc81"),L=all.filter(x=>fPass37(F,x)),by=k=>L.filter(x=>x.t===k),S=G.sc24,N=ltNeed43c();
+	let h=head10("crew","Family & Crew","Street Crews: every kind of crew Bone 17 runs — the box on the left is the template (hover it), ＋ adds one, a chip opens it.");
+	h+=sum10([card10("💊","Corner crews",S.crews.length),card10("🥈","Lieutenants",ltHave43c().size+" / "+N.need,ltHave43c().size<N.need?"bad":"ok"),card10("🏅","Commanders",cities43c().filter(c=>cmd43c(c)).length+" / "+cities43c().length),card10("📦","Building crews",all.filter(x=>SCB81[x.t]).length),card10("✅","Full crews",all.filter(x=>SCB81[x.t]&&x.lv==="g").length,"ok"),card10("🪑","Empty seats",afSeats43c("all").length,afSeats43c("all").length?"bad":"ok"),card10("🔫","Raiding teams",S.raids.length+" / 10"),card10("🔭","Scouting teams",S.scouts.length),card10("💵","Corners this month",money(S.crews.reduce((s,c)=>s+c.earnM,0))),card10("🏆","Best earner",(S.best.slice(-1)[0]||{}).n||"—")]);
+	h+=fBar37("sc81",all)+`<div class="act81"><button class="buy g" data-af43c="all" data-tip="Fill every empty low seat of every building crew: our own free people first, then the recruit pool.">🎲 AUTO-FILL ALL</button><button class="btn" data-train81="1" data-tip="30 days at a farm, warehouse or HQ for $5,000: +1 to one skill.">🏋️ TRAIN</button>${S.raids.length?`<button class="buy r" data-raid81="1" data-tip="Send raiding teams at a scouted spot of a rival.">🔫 RAID</button>`:""}</div>`;
+	h+=`<div class="sc81 fill79" data-fill79="sc81">${CT81.map(T=>{const R=by(T.k),need=T.k==="lt"&&N.need>ltHave43c().size;return `<div class="cr81${R.length?"":" no"}" data-t81="${T.k}"><button class="tp81" data-tp81="${T.k}"><i>${T.ic}</i><b>${esc(T.n)}</b><u>${R.filter(x=>x.lv!=="e"||!["cmd","lt"].includes(T.k)).length}</u>${need?`<em>needs ${N.need-ltHave43c().size}</em>`:""}</button><button class="ad81" data-ad81="${T.k}" data-tip="${esc("Add: "+T.one.toLowerCase())}"><b>＋</b><small>ADD</small></button><div class="ch81">${R.map(chip81).join("")||`<span class="em81">none yet${F.cont?" here":""}</span>`}<button class="mo81" data-mo81="${T.k}" hidden></button></div></div>`;}).join("")}</div>`;
+	return h;}
+/* the chips of a row that do not fit give way to "＋ n" (it opens them all) */
+FILL79.sc81=function(p){p.querySelectorAll(".ch81").forEach(ch=>{const cs=[...ch.querySelectorAll(".cp81")],mo=ch.querySelector(".mo81");if(!mo)return;cs.forEach(c=>c.hidden=false);mo.hidden=true;if(ch.scrollWidth<=ch.clientWidth+1&&ch.scrollHeight<=ch.clientHeight+1)return;
+	mo.hidden=false;let n=cs.length;const fits=()=>ch.scrollWidth<=ch.clientWidth+1&&ch.scrollHeight<=ch.clientHeight+1;while(n>0){mo.textContent="＋ "+(cs.length-n+1);cs[--n].hidden=true;if(fits())break;}});};
+/* the template sheet */
+function sheet81(k,foot){const T=CTM81[k],C=T.b&&CREWT[T.b],se=seats81(T),rows=(T.rows?T.rows():[]).slice(),n=scItems81().filter(x=>x.t===k).length;
+	if(C){rows.unshift(["Lives at",(BKIND[T.b]||{n:T.b}).n+(k==="sec"?" · the HQ":"")],["What it does",C.fx+(k==="sec"?" · HQ: "+CREWT.hq.fx:"")],["Leader",ROLES[C.main][1]+" — the bonus counts by how full that seat is"]);if(!T.rows)rows.push(["Costs","Our own free people cost nothing to seat; a recruit his fee and wage (🎲 AUTO-FILL shows both)"]);}
+	rows.push(["You have",n+" "+(n===1?T.one.toLowerCase():T.n.toLowerCase())]);
+	return `<div class="sh81"><div class="sh81h"><span class="sh81i">${T.ic}</span><div><small>CREW TEMPLATE</small><b>${esc(T.one)}</b></div></div><p class="sh81d">${esc(T.d||(C&&C.d)||"")}</p>
+		${se.length?`<div class="sh81s">${se.map(s=>`<span><i>${s[0]}</i><b>${typeof s[2]==="number"?"× "+s[2]:"1 per 5"}</b><small>${esc(s[1])}</small></span>`).join("")}</div>`:""}
+		<table class="sh81t"><tbody>${rows.map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join("")}</tbody></table>
+		${T.lv?`<table class="sh81t lv"><tbody><tr><th>Level</th><th>When</th><th>Sells</th></tr>${T.lv().map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td><b>${r[2]}</b></td></tr>`).join("")}</tbody></table><p class="sh81n">${esc(T.lvNote||"")}</p>`:""}${foot||""}</div>`;}
+let HC81=null;
+function hc81(){let c=$("#hc81");if(!c){c=document.createElement("div");c.id="hc81";document.body.appendChild(c);c.addEventListener("click",e=>{if(e.target.closest(".hx81")){HC81=null;c.classList.remove("on","pin");}});}return c;}
+function showHc81(b,pin){const c=hc81(),k=b.dataset.tp81;c.innerHTML=sheet81(k,`<div class="sh81f">${pin?`<button class="btn hx81">✕ Close</button>`:`<span>Click the box to keep this sheet open.</span>`}</div>`);c.classList.add("on");c.classList.toggle("pin",!!pin);
+	const r=b.getBoundingClientRect(),w=c.offsetWidth,hh=c.offsetHeight;let x=r.right+10,y=r.top;if(x+w>innerWidth-90)x=Math.max(8,r.left-w-10);if(y+hh>innerHeight-70)y=Math.max(8,innerHeight-70-hh);c.style.left=Math.round(x)+"px";c.style.top=Math.round(y)+"px";}
+function hideHc81(force){const c=$("#hc81");if(!c||(HC81&&!force))return;HC81=null;c.classList.remove("on","pin");}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&HC81)hideHc81(1);});
+document.addEventListener("click",e=>{if(HC81&&!(e.target.closest&&e.target.closest("#hc81,[data-tp81]")))hideHc81(1);});
+function scBind81(){const v=$("#v-crew");if(!v)return;try{v10Common("crew");}catch(e){}fBind37("crew");hideHc81(1);
+	v.querySelectorAll("[data-tp81]").forEach(b=>{b.onmouseenter=()=>{if(!HC81)showHc81(b,0);};b.onmouseleave=()=>hideHc81(0);b.onclick=e=>{e.stopPropagation();if(HC81===b.dataset.tp81){hideHc81(1);return;}HC81=b.dataset.tp81;showHc81(b,1);};});
+	v.querySelectorAll("[data-ad81]").forEach(b=>b.onclick=()=>add81(b.dataset.ad81));
+	v.querySelectorAll("[data-cp81]").forEach(b=>b.onclick=()=>{const i=b.dataset.cp81.indexOf("|");crew81(b.dataset.cp81.slice(0,i),b.dataset.cp81.slice(i+1));});
+	v.querySelectorAll("[data-mo81]").forEach(b=>b.onclick=()=>list81(b.dataset.mo81));
+	const t=v.querySelector("[data-train81]");if(t)t.onclick=()=>train81();const r=v.querySelector("[data-raid81]");if(r)r.onclick=()=>raid81();}
+extPage26("crew","Street Crews",scPage81,scBind81);
+TILE26["crew|Street Crews"]=()=>{const S=G.sc24||{crews:[]},N=ltNeed43c();return [S.crews.length+" corners",ltHave43c().size<N.need,"every crew type of Bone 17"];};
+
+/* ---- the popups: one crew, all of a type, add one ---- */
+const idle81=()=>G.crew.filter(n=>n!=="Luis Virelli"&&crewStatus(n)==="idle"&&!ltBusy().includes(n)).sort((a,b)=>v10LoyOf(b)-v10LoyOf(a));
+const opt81=(L,cur,f)=>L.map(x=>{const [v,l]=f?f(x):[x,x];return `<option value="${esc(v)}" ${cur===v?"selected":""}>${esc(l)}</option>`;}).join("");
+const who81=n=>n?`<b class="pn24" data-p24="${esc(n)}">${esc(n)}</b>`:"<i>vacant</i>";
+const row81=(l,v)=>`<div class="rw81"><span>${l}</span><div>${v}</div></div>`;
+const need81=(ok,t)=>`<p class="nd81 ${ok?"g":"r"}">${ok?"✔":"✘"} ${esc(t)}</p>`;
+function seatsHtml81(o){const C=CREWT[o.k],st=v9Staff(o.id),idle=idle81(),f=v9Fill(o);
+	return `<p class="sh81d">${esc(C.n)} · ${f>0?esc(C.fx)+" — "+Math.round(f*100)+"%":"no bonus yet"}</p>`+Object.entries(C.slots).map(([r,n])=>{const inR=st.filter(x=>v9RoleOf(o.id,x)===r),cand=idle.filter(x=>v9Fits(x,r));
+		return row81(`${ROLES[r][0]} ${esc(ROLES[r][1])} <u>${inR.length} / ${n}</u>`,inR.map(x=>`<span class="pl81">${who81(x)} <a data-un81="${esc(o.id+"|"+x)}" title="Take off the crew">✕</a></span>`).join("")+(inR.length<n?`<select data-st81="${esc(o.id+"|"+r)}"><option value="">＋ assign…</option>${opt81(cand)}</select>`:""));}).join("")
+		+(o.k==="trap"?row81("🚪 Rooms",rooms37(o)+" room"+(rooms37(o)===1?"":"s")+" · "+baggers37(o).length+" / "+rooms37(o)*4+" at the tables · "+num(bagWk37(o),1)+" kg a week"):"");}
+function bindSeats81(m,re){m.querySelectorAll("[data-st81]").forEach(s=>s.onchange=()=>{if(!s.value)return;const [id,r]=s.dataset.st81.split("|");v9Assign(id,s.value,r);renderAll();re();});
+	m.querySelectorAll("[data-un81]").forEach(a=>a.onclick=()=>{const i=a.dataset.un81.indexOf("|");v9Unassign(a.dataset.un81.slice(0,i),a.dataset.un81.slice(i+1));re();});}
+function crewRaw81(t,id,noPush){const T=CTM81[t],S=G.sc24,own=G.own||[];let title=T.one,body="",foot="",after=null;const close=btn62("Close","","cl81");
+	if(t==="cmd"){const n=cmd43c(id);title="Set Commander — "+id;body=row81("🏅 Commander",who81(n))+row81("Change",`<select id="cm81"><option value="">— nobody —</option>${opt81(G.crew.filter(x=>x!=="Luis Virelli"&&!["dead","in prison"].includes(crewStatus(x))).sort(),n)}</select>`)+`<p class="sh81d">${esc(CTM81.cmd.d)}</p>`;
+		after=m=>{m.querySelector("#cm81").onchange=e=>{do43c("cmd",id,e.target.value);crewRaw81(t,id,1);};};}
+	else if(t==="lt"){if(id.indexOf("n:")===0){$("#modal").classList.remove("on");prof24(id.slice(2));return;}const o=own.find(x=>x.id===id);if(!o)return;const n=ltOf37(o),cs=S.crews.filter(c=>c.trap===o.id),cand=[...new Set([...cs.map(c=>c.hustler),...idle81()])];title="Lieutenant — "+nm29(o);
+		body=row81("🥈 Lieutenant",who81(n))+row81("The set",cs.length+" corner crew"+(cs.length===1?"":"s")+" sell from this house")+row81("Change",`<select id="lt81"><option value="">— nobody —</option>${opt81(cand,n)}</select>`);
+		foot=btn62("📍 Map","","mp81");after=m=>{m.querySelector("#lt81").onchange=e=>{do37("lt",[o.id,e.target.value]);crewRaw81(t,id,1);};m.querySelector("#mp81").onclick=()=>{$("#modal").classList.remove("on");showOnMap(o.dist);};};}
+	else if(t==="corner"){const c=S.crews.find(x=>x.id===id);if(!c)return;title="Corner crew — "+((findPlace(c.dist)||{}).n||"");body=`<div class="cg24 one81">${crewCard24(c)}</div>`;foot=btn62("📍 Map","","mp81")+btn62("The Flow","","fl81");
+		after=m=>{try{bindCrews25();}catch(e){}picFill(m);m.querySelector("#mp81").onclick=()=>{$("#modal").classList.remove("on");showOnMap(c.dist);};m.querySelector("#fl81").onclick=()=>{$("#modal").classList.remove("on");manage("ops","The Flow");};};}
+	else if(SCB81[t]){const o=own.find(x=>x.id===id);if(!o)return;title=CREWT[o.k].n+" — "+nm29(o);body=seatsHtml81(o);const free=afSeats43c("b:"+o.id).length;
+		foot=(free?`<button class="btn62 gd62" data-af43c="b:${esc(o.id)}">🎲 AUTO-FILL · ${free}</button>`:"")+(o.k==="trap"&&bagFree37(o)?btn62("📦 Hire baggers","","hb81"):"")+btn62("📂 File","","fi81")+btn62("📍 Map","","mp81");
+		after=m=>{bindSeats81(m,()=>crewRaw81(t,id,1));const hb=m.querySelector("#hb81");if(hb)hb.onclick=()=>{do37("bagHire",o.id);crewRaw81(t,id,1);};m.querySelector("#fi81").onclick=()=>openLocation(o.id);m.querySelector("#mp81").onclick=()=>{$("#modal").classList.remove("on");showOnMap(o.dist);};};}
+	else if(t==="tr"){if(id.indexOf("f:")===0){fleetPop43(id);return;}$("#modal").classList.remove("on");prof24(id.slice(2));return;}
+	else if(t==="raid"){const r=S.raids.find(x=>x.id===id);if(!r)return;const a=(G.v25&&G.v25.arm[r.id])||0,f=(G.fleet||[]).find(x=>x.id===r.veh);title="Raiding team — "+short22(r.lead);
+		body=row81("🎯 Leader",who81(r.lead))+row81("🔫 Guns",r.members.map(who81).join(" · "))+row81("🚗 Driver",who81(r.driver)+" · "+esc(((VBY[(f||{}).v])||{n:"—"}).n))+row81("Armament",`${ARM25[a].ic} ${esc(ARM25[a].n)} <select data-ca25="${esc(r.id)}"><option value="">arm the team…</option>${ARM25.map((x,i)=>i>a?`<option value="${i}">${x.ic} ${esc(x.n)} · ${money(x.cost-ARM25[a].cost)}</option>`:"").join("")}</select>`);
+		foot=btn62("🔫 Raid","","rd81");after=m=>{try{bindCrews25();}catch(e){}const s=m.querySelector("[data-ca25]");if(s)s.addEventListener("change",()=>setTimeout(()=>crewRaw81(t,id,1),0));m.querySelector("#rd81").onclick=()=>raid81();};}
+	else if(t==="scout"){const s=S.scouts.find(x=>x.id===id);if(!s)return;const h=own.find(o=>o.id===s.home);title="Scouting team — "+short22(s.lead);
+		body=row81("🎯 Leader",who81(s.lead))+row81("🔭 Scouts",s.members.map(who81).join(" · "))+row81("🚗 Driver",who81(s.driver))+row81("🏠 House",esc(h?nm29(h):"—"))+row81("Last week",esc(s.last||"—"));}
+	const m=pop62("crew81",{ic:T.ic,kick:"BONE 17 · "+T.n.toUpperCase(),title:esc(title),body,foot:(foot||"<span></span>")+close,w:760,cls:"cw81"},noPush);const c=$("#cl81");if(c)c.onclick=()=>$("#alClose").click();if(after)try{after($("#modal"));}catch(e){console.warn("v81 crew",e);}}
+let crew81=stack32((t,id)=>crewRaw81(t,id),(t,id)=>"crew81|"+t+"|"+id);
+function listRaw81(k,noPush){const T=CTM81[k],L=scItems81().filter(x=>x.t===k&&fPass37(f37("sc81"),x));pop62("list81",{ic:T.ic,kick:"BONE 17",title:esc(T.n)+" · "+L.length,body:`<div class="ls81">${L.map(chip81).join("")}</div>`,foot:`<span></span>`+btn62("Close","","cl81"),w:900,cls:"cw81"},noPush);
+	$("#cl81").onclick=()=>$("#alClose").click();$("#modal").querySelectorAll("[data-cp81]").forEach(b=>b.onclick=()=>{const i=b.dataset.cp81.indexOf("|");crew81(b.dataset.cp81.slice(0,i),b.dataset.cp81.slice(i+1));});}
+let list81=stack32(k=>listRaw81(k),k=>"list81|"+k);
+/* ＋ ADD: the popup asks what this crew needs — the place, the leader, the car — and says in green or red whether it can start */
+const AD81={};
+function addRaw81(k,noPush){const T=CTM81[k],S=G.sc24,own=G.own||[],A=AD81[k]=AD81[k]||{},idle=idle81(),cars=freeCars24();let body="",ok=false,go=null,goL="ADD",extra="";const car=f=>[f.id,(VBY[f.v]||{n:f.v}).n];
+	if(k==="cmd"){const C=cities43c();if(!C.includes(A.c))A.c=C.find(c=>!cmd43c(c))||C[0];const P=G.crew.filter(x=>x!=="Luis Virelli"&&!["dead","in prison"].includes(crewStatus(x))).sort((a,b)=>rung50(b,"b")-rung50(a,"b")||a.localeCompare(b));if(!P.includes(A.n))A.n=P[0]||"";
+		body=row81("🏙️ City",`<select data-a81="c">${opt81(C,A.c,c=>[c,c+(cmd43c(c)?" — "+short22(cmd43c(c))+" commands":" — vacant")])}</select>`)+row81("🏅 Who",`<select data-a81="n">${opt81(P,A.n,n=>[n,n+" · "+(LAD50.b.r[Math.max(0,rung50(n,"b"))]||["",""])[1]])}</select>`)+need81(!!A.n,A.n?(cmd43c(A.c)?short22(cmd43c(A.c))+" steps down for him.":"The seat is free."):"Nobody in the crew yet.");
+		ok=!!A.n;goL="APPOINT";go=()=>do43c("cmd",A.c,A.n);}
+	else if(k==="lt"){const cnt=setN37(),H=own.filter(o=>o.k==="trap").sort((a,b)=>(!!ltOf37(a)-!!ltOf37(b))||((cnt.get(b.id)||0)-(cnt.get(a.id)||0)));if(!H.some(o=>o.id===A.o))A.o=(H[0]||{}).id||"";const o=H.find(x=>x.id===A.o),cand=o?[...new Set([...S.crews.filter(c=>c.trap===o.id).map(c=>c.hustler),...idle])]:[];if(!cand.includes(A.n))A.n=cand[0]||"";
+		body=row81("🏠 Set (trap house)",`<select data-a81="o">${opt81(H,A.o,o=>[o.id,nm29(o)+" · "+(cnt.get(o.id)||0)+" crews"+(ltOf37(o)?" · "+short22(ltOf37(o)):" · no lieutenant")])}</select>`)+row81("🥈 Who",`<select data-a81="n">${opt81(cand,A.n,n=>[n,n+(S.crews.some(c=>c.hustler===n)?" · hustler":" · free")])}</select>`)+need81(!!o,o?"A trap house is the heart of a set.":"No trap house yet — buy one first (Operations › Estate).")+need81(!!A.n,A.n?"A hustler hands his corner to his best dealer.":"Nobody is free.");
+		ok=!!(o&&A.n);goL="APPOINT";go=()=>do37("lt",[A.o,A.n]);}
+	else if(k==="corner"){const H=houses25(),cities=[...new Set(H.map(o=>unit28(o.dist).city))],D=[];cities.forEach(c=>{let L=[];try{L=c==="Los Angeles"?DISTRICTS.filter(d=>GEO.dist[d.id]):districts55(c);}catch(e){}if(!L.length)L=[...new Set(H.filter(o=>unit28(o.dist).city===c).map(o=>o.dist))].map(id=>findPlace(id)).filter(Boolean);
+			L.forEach(d=>{let fr=0;try{fr=freeCorners24(d);}catch(e){}D.push({id:d.id,n:d.n,c,fr});});});D.sort((a,b)=>(b.fr>0)-(a.fr>0)||a.c.localeCompare(b.c)||b.fr-a.fr);if(!D.some(d=>d.id===A.d))A.d=(D.find(d=>d.fr>0)||D[0]||{}).id||"";const d=D.find(x=>x.id===A.d),prod=LINE_PRODS.some(p=>productKnown56(p)&&prodOk25(p));
+		body=row81("📍 District",`<select data-a81="d">${opt81(D,A.d,d=>[d.id,d.n+" · "+d.c+" · "+d.fr+" free corner"+(d.fr===1?"":"s")])}</select>`)+need81(H.length>0,H.length?"A ready trap or stash house in the city supplies the corner.":"No ready trap or stash house yet.")+need81(!!(d&&d.fr>0),d&&d.fr>0?d.fr+" free corner"+(d.fr===1?"":"s")+" here.":"No free corner here — take one from a rival first.")+need81(idle.length>0,idle.length?idle.length+" of ours free to lead.":"Nobody is free to lead: recruit first.")+need81(prod,prod?"Product in the stash or on a running deal.":"No product: buy some first (The Plug).");
+		ok=!!(d&&d.fr>0&&H.length&&idle.length);goL="NEXT · THE CREW";go=()=>{$("#modal").classList.remove("on");crewOpen25(A.d);return 1;};}
+	else if(SCB81[k]){const B=own.filter(o=>SCB81[k].includes(o.k)&&CREWT[o.k]).sort((a,b)=>afSeats43c("b:"+b.id).length-afSeats43c("b:"+a.id).length);if(!B.some(o=>o.id===A.o))A.o=(B[0]||{}).id||"";const o=B.find(x=>x.id===A.o),free=o?afSeats43c("b:"+o.id).length:0;
+		body=B.length?row81("🏗️ Building",`<select data-a81="o">${opt81(B,A.o,o=>[o.id,nm29(o)+" · "+((findPlace(o.dist)||{}).n||unit28(o.dist).city)+" · "+afSeats43c("b:"+o.id).length+" free seat"+(afSeats43c("b:"+o.id).length===1?"":"s")])}</select>`)+seatsHtml81(o)+need81(v10Ready(o),v10Ready(o)?"The building is ready.":"Still being built — the crew can sit, the bonus starts when it opens."):need81(false,"You own no "+((BKIND[T.b]||{n:T.b}).n).toLowerCase()+" yet: a "+T.one.toLowerCase()+" lives in one.");
+		if(B.length){ok=free>0;goL=free?"🎲 AUTO-FILL · "+free:"FULL";go=()=>{afPop43c("b:"+A.o);return 1;};}else{ok=true;goL="🏗️ BUY ONE";go=()=>{$("#modal").classList.remove("on");manage("ops","Catalogue");return 1;};}}
+	else if(k==="tr"){const Fl=G.fleet||[];body=row81("🚚 Your fleet",Fl.length+" vehicle"+(Fl.length===1?"":"s")+" · "+Fl.filter(f=>(f.crew||[]).length).length+" with our own people")+`<div class="ls81">${Fl.slice(0,24).map(f=>chip81({t:"tr",id:"f:"+f.id,ic:(VBY[f.v]||{}).ic||"🚗",n:(VBY[f.v]||{n:f.v}).n,sub:((f.crew||[]).length?(f.crew||[]).length+" of ours":"hired")+" · "+seats24(f.v)+" seats",lv:"g"})).join("")}</div>`+need81(true,"A transport crew comes with its vehicle: buy one in the Fleet Shop, then give it a route in Cargo Runs.");
+		ok=true;goL="🛒 FLEET SHOP";go=()=>{$("#modal").classList.remove("on");manage("logistics","Fleet");return 1;};extra=btn62("Cargo Runs","","cr81");}
+	else if(k==="raid"){if(!idle.includes(A.n))A.n=idle[0]||"";if(!cars.some(f=>f.id===A.v))A.v=(cars[0]||{}).id||"";A.a=A.a||0;const cost=HANDFEE24*5+ARM25[A.a].cost,cash=clean()+G.dirty>=cost;
+		body=row81("🎯 Leader",`<select data-a81="n">${opt81(idle,A.n)}</select>`)+row81("🚗 Car",`<select data-a81="v">${opt81(cars,A.v,car)}</select>`)+row81("🛡️ Armament",`<select data-a81="a" id="ra25">${ARM25.map((a,i)=>`<option value="${i}" ${+A.a===i?"selected":""}>${a.ic} ${esc(a.n)}${a.cost?" · "+money(a.cost):""}</option>`).join("")}</select>`)+need81(S.raids.length<10,S.raids.length+" / 10 teams.")+need81(!!A.n,A.n?"Four guns and a driver are hired with him.":"Nobody is free to lead.")+need81(!!A.v,A.v?"A free car.":"No free car: buy one (Logistics › Fleet Shop).")+need81(cash,money(cost)+" for the hands"+(ARM25[A.a].cost?" and the armament":"")+".");
+		ok=!!(A.n&&A.v&&cash&&S.raids.length<10);goL="ADD · "+money(cost);go=()=>newRaid24(A.n,A.v);}
+	else if(k==="scout"){const H=own.filter(o=>(o.k==="safe"||o.k==="trap")&&GEO.dist[o.dist]);if(!H.some(o=>o.id===A.o))A.o=(H[0]||{}).id||"";if(!idle.includes(A.n))A.n=idle[0]||"";if(!cars.some(f=>f.id===A.v))A.v=(cars[0]||{}).id||"";const cost=HANDFEE24*3,cash=clean()+G.dirty>=cost;
+		body=row81("🏠 House",`<select data-a81="o">${opt81(H,A.o,o=>[o.id,nm29(o)+" · "+((findPlace(o.dist)||{}).n||"")])}</select>`)+row81("🎯 Leader",`<select data-a81="n">${opt81(idle,A.n)}</select>`)+row81("🚗 Car",`<select data-a81="v">${opt81(cars,A.v,car)}</select>`)+need81(!!A.o,A.o?"They spread outward from this house.":"No trap or safe house in Los Angeles yet.")+need81(!!A.n,A.n?"Two scouts and a driver are hired with him.":"Nobody is free to lead.")+need81(!!A.v,A.v?"A free car.":"No free car: buy one (Logistics › Fleet Shop).")+need81(cash,money(cost)+" for the hands.");
+		ok=!!(A.o&&A.n&&A.v&&cash);goL="ADD · "+money(cost);go=()=>newScouts24(A.o,A.n,A.v);}
+	pop62("add81",{ic:T.ic,kick:"BONE 17 · ADD A CREW",title:"A new "+esc(T.one.toLowerCase()),body:`<div class="ad81g"><div class="ad81l">${body}</div><div class="ad81r">${sheet81(k)}</div></div>`,foot:`<span></span>`+extra+btn62("Close","","cl81")+`<button class="btn62 ${ok?"gd62":"rd62"}" id="go81" ${ok?"":"disabled"}>${goL}</button>`,w:1120,cls:"cw81 ad81p"},noPush);
+	const m=$("#modal");$("#cl81").onclick=()=>$("#alClose").click();m.querySelectorAll("[data-a81]").forEach(s=>s.onchange=()=>{A[s.dataset.a81]=s.value;addRaw81(k,1);});const cr=m.querySelector("#cr81");if(cr)cr.onclick=()=>{m.classList.remove("on");go80("Cargo Runs");};
+	if(SCB81[k]&&A.o)bindSeats81(m,()=>addRaw81(k,1));m.querySelectorAll("[data-cp81]").forEach(b=>b.onclick=()=>fleetPop43(b.dataset.cp81.split("|")[1]));
+	const g=$("#go81");if(g)g.onclick=()=>{if(!ok||!go)return;const n0=JSON.stringify([S.raids.length,S.scouts.length]);let stay;try{stay=go();}catch(e){console.warn("v81 add",e);}if(stay)return;renderAll();if(k==="raid"||k==="scout"){if(JSON.stringify([S.raids.length,S.scouts.length])!==n0){$("#modal").classList.remove("on");celebrate&&celebrate("NEW CREW");}else addRaw81(k,1);}else $("#modal").classList.remove("on");};}
+let add81=stack32(k=>addRaw81(k),k=>"add81|"+k);
+function trainRaw81(noPush){const camp=(G.own||[]).find(o=>["farm","wh","hq"].includes(o.k)&&v10Ready(o)),idle=idle81(),A=AD81.train=AD81.train||{};if(!idle.includes(A.n))A.n=idle[0]||"";A.k=A.k||0;const SK=["⚔️ Combat","🥷 Stealth","🚗 Driving","🗣️ Talk"],run=Object.entries(G.train||{});
+	const body=row81("🏋️ Who",`<select data-a81="n">${opt81(idle,A.n)}</select>`)+row81("Skill",`<select data-a81="k">${SK.map((x,i)=>`<option value="${i}" ${+A.k===i?"selected":""}>${x}</option>`).join("")}</select>`)+need81(!!camp,camp?"At "+camp.name+".":"Needs a working farm, warehouse or HQ.")+need81(!!A.n,A.n?"30 days away, then +1 (at most +2 per skill per person).":"Nobody is free.")+(run.length?row81("In training",run.map(([n,t])=>who81(n)+" · "+["combat","stealth","driving","talk"][t.k]+" till "+fmtDate(t.until,1)).join("<br>")):"");
+	const ok=!!(camp&&A.n);pop62("train81",{ic:"🏋️",kick:"BONE 17",title:"Training camp",body,foot:`<span></span>`+btn62("Close","","cl81")+`<button class="btn62 ${ok?"gd62":"rd62"}" id="go81" ${ok?"":"disabled"}>TRAIN · $5,000 · 30 days</button>`,w:640,cls:"cw81"},noPush);
+	const m=$("#modal");$("#cl81").onclick=()=>$("#alClose").click();m.querySelectorAll("[data-a81]").forEach(s=>s.onchange=()=>{A[s.dataset.a81]=s.value;trainRaw81(1);});$("#go81").onclick=()=>{if(!ok)return;v10Train(A.n,+A.k);renderAll();trainRaw81(1);};}
+let train81=stack32(()=>trainRaw81(),()=>"train81");
+function raidRaw81(noPush){const S=G.sc24,known=W.locs.filter(L=>G.known[L.id]&&!locOut(L)&&!((G.locState||{})[L.id]||{}).taken),A=AD81.go=AD81.go||{ids:{}};if(!known.some(L=>L.id===A.t))A.t=(known[0]||{}).id||"";const L=known.find(x=>x.id===A.t),big=L&&(L.kind==="hq"||(L.lvl||1)>=3),ids=S.raids.filter(r=>A.ids[r.id]).map(r=>r.id);
+	const body=row81("🎯 Target",known.length?`<select data-a81="t">${opt81(known,A.t,L=>[L.id,FAC[L.fac].n+" · "+L.name+" · "+((DISTRICTS.find(d=>d.id===L.dist)||{}).n||"")])}</select>`:"<i>no scouted target</i>")+row81("🔫 Teams",S.raids.map(r=>`<label class="ck81"><input type="checkbox" data-rk81="${esc(r.id)}" ${A.ids[r.id]?"checked":""}> ${esc(short22(r.lead))} ${ARM25[(G.v25&&G.v25.arm[r.id])||0].ic}</label>`).join(""))+need81(!!L,L?"Scouted.":"Scout a rival's spot first (a scouting team does it by itself).")+need81(ids.length>=(big?3:1),big?"A big target: at least three teams together ("+ids.length+" chosen).":ids.length+" team"+(ids.length===1?"":"s")+" chosen.");
+	const ok=!!(L&&ids.length>=(big?3:1));pop62("raid81",{ic:"🔫",kick:"BONE 17",title:"Send the raiding teams",body,foot:`<span></span>`+btn62("Close","","cl81")+`<button class="btn62 ${ok?"gd62":"rd62"}" id="go81" ${ok?"":"disabled"}>🔫 RAID</button>`,w:720,cls:"cw81"},noPush);
+	const m=$("#modal");$("#cl81").onclick=()=>$("#alClose").click();m.querySelectorAll("[data-a81]").forEach(s=>s.onchange=()=>{A[s.dataset.a81]=s.value;raidRaw81(1);});m.querySelectorAll("[data-rk81]").forEach(c=>c.onchange=()=>{A.ids[c.dataset.rk81]=c.checked;raidRaw81(1);});
+	$("#go81").onclick=()=>{if(!ok)return;m.classList.remove("on");raidGo24(A.t,ids);};}
+let raid81=stack32(()=>raidRaw81(),()=>"raid81");
+TUTOR["crew|Street Crews"]="Every kind of crew Bone 17 runs, one row each: commanders (one a city), lieutenants (one a set), corner crews, bagging crews, transport crews, plantation teams, cooking crews, warehouse crews, security crews, front staff, raiding teams and scouting teams. The box on the left is the template: hover it for the sheet (seats, what the crew does, what it costs; corner crews show their three levels), click to keep it open. ＋ ADD asks what that crew needs — the place, the leader, the car — and says in green or red whether it can start. A chip is one crew: green is full, amber is thin, grey is empty; a click opens it (seats, 🎲 AUTO-FILL, the map). The filter narrows every row to a continent, state, city or district. 🎲 AUTO-FILL ALL seats our own free people first, then the recruit pool; 🏋️ TRAIN sends someone to the camp for a skill point.";
+TUTOR["crew|Bone 17"]="Bone 17, the street arm: the Lieutenants who run a system for you (laundering, the street, crews, scouting) and Street Crews — every crew type on one page.";
+TUTOR["crew|La Cattedrale"]="La Cattedrale, the cartel Bone 17 answers to: the Organigram (the seats and who fills them), the Capos (made men with their own seat and city) and the Made Men (the blood oath and the ladder).";
+
+/* ---------- 6. People: the kinds and the ranks on the left, the cards by rank on the right (owner: "like Recruit", "by rank, the ranks close and
+   openable"). A rank is a tile on the left (lit = open) and a bar on the right; the cards get smaller before anything is cut, and a rank that
+   still does not fit ends in "＋ n more", which opens it alone. Nothing scrolls and nothing has page numbers. ---------- */
+const PG81=[["hc","👑","High Command","c"],["capo","🎩","Capos","c"],["crown","🏙️","City Crowns","b"],["cmd","🏅","Set Commanders","b"],["lt","🥈","Lieutenants","b"],["made","🩸","Made men","c"],["hus","🧃","Hustlers","b"],["sol","🦴","Soldiers","b"],["run","👟","Runners","b"],["in","⛓️","Inside","i"],
+	["con","🫂","Contacts","o"],["conx","🫥","Contacts not met yet","o"],["gc","♛","Rival crowns","k"],["gm","🎖️","Rival commanders","k"],["gl","🎗️","Rival lieutenants","k"],["law","🚔","The law","k"],["pol","🏛️","Politics","k"],["biz","🕴️","Business & logistics","k"],["syn","🌐","Cartel contacts","k"]];
+const PD81=[[270,66],[222,50],[236,28],[152,24]];   /* card width and height by density */
+let PR81=[];
+function pp81(){const U=G.ui.pp81||(G.ui.pp81={});if(!PK65[U.k])U.k="all";if(U.q==null)U.q="";if(!U.fo)U.fo={};return U;}
+function rank81(r){if(r.k==="inside")return "in";
+	if(r.k==="crew"){let c=-1,b=-1;try{c=rung50(r.n,"c");b=rung50(r.n,"b");}catch(e){}return c>=3?"hc":c===2?"capo":b>=5?"crown":b===4?"cmd":b===3?"lt":c===1?"made":b===2?"hus":b===1?"sol":"run";}
+	if(r.k==="contact")return G.met[r.n]?"con":"conx";
+	const rk=(r.r&&r.r.rk)||"";if(rk.indexOf("🚔")===0)return "law";if(rk.indexOf("🏛")===0)return "pol";if(rk.indexOf("🕴")===0)return "biz";
+	try{if(rk===RANK.crown.ic+" "+RANK.crown.n+"s")return "gc";if(rk===RANK.cmd.ic+" "+RANK.cmd.n+"s")return "gm";if(rk===RANK.lt.ic+" "+RANK.lt.n+"s")return "gl";}catch(e){}return "syn";}
+function open81(g,U){const v=U.fo[g[0]];return v!=null?!!v:g[3]!=="k"&&g[0]!=="conx";}
+function inK81(r,U){return U.k==="all"||(U.k==="crew"?(r.k==="crew"||r.k==="inside"):r.k===U.k);}
+function qOk81(r,U){if(!U.q)return true;const q=U.q.toLowerCase(),tx=r.n+" "+(r.c?r.c[3]+" "+r.c[1]:"")+" "+(r.r?r.r.rk+" "+(r.r.sub||""):"");return tx.toLowerCase().includes(q);}
+function pcard81(r,d){const kc=KC65[r.k]||"#e2c271";
+	if(d>=2){const tip=r.k==="contact"?r.c[3]:r.r?r.r.rk+(r.r.sub?" · "+r.r.sub:""):r.st==="idle"?"free for work":r.st||"";
+		return `<button class="pk81" style="--kc:${kc}" data-p65="${esc(r.n)}" data-tip="${esc(tip)}"><b>${esc(r.n)}</b>${d===2&&tip?`<small>${esc(tip.replace(/^\S+ /,""))}</small>`:""}</button>`;}
+	const x=det65(r),p=clamp((x.v+100)/2,0,100),oc=x.v<=-50?"#e0574a":x.v<=-15?"#e2a54a":x.v<15?"#c9a64a":x.v<50?"#9aa45a":"#6fbf8a";
+	return `<button class="pk81" style="--kc:${kc}" data-p65="${esc(r.n)}"><span class="fa81">${face75(r.n)}</span><span class="tx81"><b>${esc(r.n)}</b><small>${esc(x.role)}</small>${d===0?`<small>${esc(x.sub)}</small>`:""}</span><i class="mt81" style="--p:${p}%;--oc:${oc}" data-tip="${esc(x.lab)}"></i></button>`;}
+function aside81(){const U=pp81(),A=PR81,cntK=k=>A.filter(r=>inK81(r,{k})).length,cg={};A.forEach(r=>{if(inK81(r,U)&&qOk81(r,U))cg[r.g]=(cg[r.g]||0)+1;});
+	let pool=0;try{pool=v9Pool().filter(c=>!(G.hired||{})[c.id]).length;}catch(e){}
+	return `<input id="q81" class="q81" type="search" placeholder="🔍 Search a name or a role…" value="${esc(U.q)}">`
+		+Object.keys(PK65).map(k=>`<button class="st77${k==="all"?" all":""}${U.k===k?" on":""}" data-k81="${k}"><i>${PK65[k][0]}</i><b>${PK65[k][1]}</b><u>${num(cntK(k))}</u></button>`).join("")
+		+`<div class="sp81"><b>RANKS</b><a data-all81="1">▾ open all</a><a data-all81="0">▸ close all</a></div>`
+		+(PG81.filter(g=>cg[g[0]]).map(g=>`<button class="st77 rk81${open81(g,U)?" on":""}" data-rk81="${g[0]}" data-tip="${esc(g[2]+" — "+(open81(g,U)?"open: click to close":"closed: click to open"))}"><i>${g[1]}</i><b>${g[2]}</b><u>${num(cg[g[0]])}</u></button>`).join("")||`<em class="no81">nobody matches</em>`)
+		+`<div class="sp81"><b>OTHER VIEWS</b></div>`
+		+[["Wall","🖼️","The Wall (drag to a seat)"],["Crew","📋","Crew table"],["Contacts","📋","Contacts table"],["Inside","📋","Inside table"],["Who We Know","📋","Who We Know table"],["Recruit","📥","Recruit pool · "+num(pool)]].map(x=>`<button class="st77" data-go81="${x[0]}"><i>${x[1]}</i><b>${esc(x[2])}</b><u>›</u></button>`).join("");}
+function peoplePage81(){const U=pp81();PR81=rows65().map(r=>{r.g=rank81(r);return r;});
+	PR81.sort((a,b)=>((a.r&&a.r.ro)||0)-((b.r&&b.r.ro)||0));
+	return head10("crew","Family & Crew","Everyone by rank: pick a kind and open or close the ranks on the left; a card opens the person page.")
+		+`<div class="pp81 fill79" data-fill79="pp81"><aside class="rs77 ps81">${aside81()}</aside><div class="pm81"></div></div>`;}
+function ppDraw81(p,force){const pm=p.querySelector(".pm81");if(!pm)return;const U=pp81(),W=pm.clientWidth,H=pm.clientHeight;if(W<200||H<120)return;
+	const key=[W,H,U.k,U.q,JSON.stringify(U.fo),PR81.length].join("|");if(!force&&pm.dataset.key===key)return;pm.dataset.key=key;
+	const L=PR81.filter(r=>inK81(r,U)&&qOk81(r,U)),by={};L.forEach(r=>(by[r.g]=by[r.g]||[]).push(r));
+	const O=PG81.filter(g=>by[g[0]]&&open81(g,U)),no=[],HH=34,GP=6;
+	p.querySelectorAll(".rk81").forEach(b=>b.classList.remove("nr"));
+	if(!L.length){pm.innerHTML=`<div class="em81b"><b>Nobody here yet.</b><span>${U.q?"No name or role matches the search.":"The Recruit Well fills each month; nights out and the Sunday Mass put new names in the book."}</span>${btn62("📥 RECRUIT","gd62","rec81")}</div>`;const b=pm.querySelector("#rec81");if(b)b.onclick=()=>manage("crew","Recruit");return;}
+	if(!O.length){pm.innerHTML=`<div class="em81b"><b>Every rank is closed.</b><span>Click a rank on the left to open it.</span></div>`;return;}
+	let d=-1,cols=1,alloc=null;
+	for(let i=0;i<PD81.length;i++){const c=Math.max(1,Math.floor((W+GP)/(PD81[i][0]+GP))),need=O.reduce((s,g)=>s+HH+GP+Math.ceil(by[g[0]].length/c)*(PD81[i][1]+GP),0);if(need<=H){d=i;cols=c;break;}}
+	if(d<0){d=PD81.length-1;cols=Math.max(1,Math.floor((W+GP)/(PD81[d][0]+GP)));const rh=PD81[d][1]+GP,rowsFor=()=>Math.floor((H-O.length*(HH+GP))/rh);
+		while(O.length>1&&rowsFor()<O.length)no.push(O.pop());let left=Math.max(O.length,rowsFor())-O.length;alloc={};O.forEach(g=>alloc[g[0]]=1);
+		for(let go=1;left>0&&go;){go=0;for(const g of O){if(left<=0)break;if(alloc[g[0]]<Math.ceil(by[g[0]].length/cols)){alloc[g[0]]++;left--;go=1;}}}}
+	pm.innerHTML=O.map(g=>{const M=by[g[0]];let show=M,more=0;if(alloc){const cap=alloc[g[0]]*cols;if(M.length>cap){show=M.slice(0,cap-1);more=M.length-show.length;}}
+		return `<section class="gr81"><button class="gh81" data-rk81="${g[0]}" data-tip="Click to close this rank"><i>${g[1]}</i><b>${g[2]}</b><u>${num(M.length)}</u><span>▾ close</span></button><div class="gc81 d${d}" style="grid-template-columns:repeat(${cols},minmax(0,1fr));grid-auto-rows:${PD81[d][1]}px">${show.map(r=>pcard81(r,d)).join("")}${more?`<button class="pk81 mo" data-solo81="${g[0]}" data-tip="${O.length>1?"Open this rank alone":"Too many for one view: search a name on the left"}">＋ ${num(more)} more${O.length>1?"":" · search a name"}</button>`:""}</div></section>`;}).join("");
+	no.forEach(g=>{const b=p.querySelector(`.rk81[data-rk81="${g[0]}"]`);if(b){b.classList.add("nr");b.dataset.tip=g[2]+" — open, but there is no room: close another rank";}});
+	pm.querySelectorAll("[data-p65]").forEach(c=>c.onclick=()=>prof24(c.dataset.p65));
+	pm.querySelectorAll("[data-rk81]").forEach(b=>b.onclick=()=>{U.fo[b.dataset.rk81]=0;redo81();});
+	pm.querySelectorAll("[data-solo81]").forEach(b=>b.onclick=()=>{PG81.forEach(g=>U.fo[g[0]]=g[0]===b.dataset.solo81?1:0);redo81();});}
+function redo81(){const p=$("#v-crew .pp81");if(!p)return;const as=p.querySelector(".ps81"),q=as.querySelector("#q81"),had=q&&document.activeElement===q,pos=had?q.selectionStart:0;as.innerHTML=aside81();peopleAside81(p);ppDraw81(p,1);
+	if(had){const n=as.querySelector("#q81");if(n){n.focus();try{n.setSelectionRange(pos,pos);}catch(e){}}}}
+function peopleAside81(p){const U=pp81(),as=p.querySelector(".ps81");
+	as.querySelectorAll("[data-k81]").forEach(b=>b.onclick=()=>{U.k=b.dataset.k81;redo81();});
+	as.querySelectorAll("[data-rk81]").forEach(b=>b.onclick=()=>{const g=PG81.find(x=>x[0]===b.dataset.rk81);U.fo[g[0]]=open81(g,U)?0:1;redo81();});
+	as.querySelectorAll("[data-all81]").forEach(b=>b.onclick=()=>{PG81.forEach(g=>U.fo[g[0]]=+b.dataset.all81);redo81();});
+	as.querySelectorAll("[data-go81]").forEach(b=>b.onclick=()=>manage("crew",b.dataset.go81));
+	const q=as.querySelector("#q81");if(q){q.onchange=()=>{U.q=q.value.trim();redo81();};q.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();q.blur();}};}}
+function peopleBind81(){const p=$("#v-crew .pp81");if(!p)return;peopleAside81(p);}
+FILL79.pp81=p=>ppDraw81(p);
+extPage26("crew","Roster",peoplePage81,peopleBind81);
+/* the old KIND / VIEW bar stays on the Wall and the tables (the way back); the roster has its own left column */
+{const _p=PAGES.crew;PAGES.crew=function(sub){let h=_p.apply(this,arguments);try{if(G.ui.sub.crew==="People"&&sec65()==="Roster")h=h.replace(/<div class="fb59a pb65">[\s\S]*?<span class="sp59a"><\/span><\/div>/,"");}catch(e){}return h;};}
+TUTOR["crew|People"]="Everyone we have and everyone we know, by rank. LEFT: the kind (everyone, our crew, contacts, inside, who we know), then the RANKS — a lit tile is open, a click closes or opens it, ▾ open all / ▸ close all do them together — and the other views (the Wall for dragging people onto seats, the old tables, the recruit pool). RIGHT: one bar per open rank with its people as cards; a click on a bar closes the rank, a click on a card opens the person page. The line under a card is loyalty (crew), trust (contacts) or the opinion of Luis (everyone else). When many ranks are open the cards get smaller; a rank that still does not fit ends in ＋ n more, which opens that rank alone. A man holds the rank of his highest seat: High Command and Capos first, then Bone 17's crowns, commanders and lieutenants, then the made men without a post, hustlers, soldiers and runners.";
+
+/* ---------- 7. the calendar: a date box right of the crests (both windows), a real month grid that moves with the clock, and COMING UP.
+   Events are derived, never stored: ev81(a,b) walks the days (Mass, dinner, Board Feast, the books, the Don's decision, birthdays) and adds
+   what is booked (nights, trips, weddings, quests due, buildings finishing). ---------- */
+const CK81={mass:["⛪","calm"],din:["🍝","gold"],feast:["🥂","gold"],books:["📒","wat"],dec:["🎩","wat"],bday:["🎂","gold"],night:["🎭","hot"],trip:["🧳","wat"],wed:["💒","gold"],quest:["📜","hot"],build:["🏗️","calm"]};
+const CAL81={y:null,m:null,sel:null,rng:0};let CE81=[];
+function dayOf81(y,m,d){return Math.round((Date.UTC(y,m,d)-START)/864e5);}
+function ev81(a,b){const E=[],t=Math.floor(G.t),add=(d,k,tt,s,go,low)=>{if(d>=a&&d<=b)E.push({d,k,ic:CK81[k][0],lv:CK81[k][1],t:tt,s,go,low:low?1:0});};
+	let bd=[];try{bd=Object.values(G.fam22.p).filter(p=>p.dd==null&&p.b!=null).map(p=>{const x=dateOf(p.b);return {n:p.n,m:x.m,d:x.d,b:p.b};});}catch(e){}
+	let feast=false;try{feast=typeof feastDay35==="function"&&G.v35&&Object.keys(G.v35.hd||{}).length>0;}catch(e){}
+	for(let d=a;d<=b;d++){const x=dateOf(d);
+		if(x.w===0){add(d,"mass","Sunday Mass","The family goes to church; Luis can go along (Family › Church Mass).","Church Mass",1);
+			try{if(x.d<=7&&dinMonth65b(d))add(d,"din","The family dinner","First Sunday of every second month at Nonna's table: the family talks, and asks.","Dinner");}catch(e){}}
+		if(feast){try{if(feastDay35(d))add(d,"feast","The Board Feast","Once a quarter: the heads of the holdings at one table.","");}catch(e){}}
+		if(x.d===1&&d>0)add(d,"books","The books close","The month's ledger, the payroll, the rents and the briefing.","fin:The Books",1);
+		if(x.d===12&&d>30)add(d,"dec","The Don's decision","One question a month; the Consigliere answers on the month's turn if you do not.","dec",1);
+		bd.forEach(p=>{if(p.m===x.m&&p.d===x.d&&d>p.b){const age=Math.round((d-p.b)/365.25);add(d,"bday",short22(p.n)+" turns "+age,"A birthday in the family.","p:"+p.n);}});}
+	try{(G.v43.cal||[]).forEach(c=>{if(c.st==="set"||c.st==="on")add(c.day,"night",c.n,(c.st==="on"?"Tonight — ":"Booked — ")+(c.g||[]).length+" guests"+(c.len>1?", "+c.len+" days":""),"Activities");});}catch(e){}
+	try{(G.v43b.trips||[]).forEach(x=>{if(x.st==="set"||x.st==="on")add(x.day,"trip",x.n,(x.st==="on"?"Away until "+fmtDate(x.day+x.len-1,1):"Booked, "+x.len+" days")+" — "+(x.who||[]).length+" going",x.k==="voy"?"rep:Voyages":"rep:Trips");});}catch(e){}
+	try{(G.v44.wed||[]).forEach(w=>add(w.day,"wed","Wedding: "+short22(w.a)+" & "+short22(w.b),"The family gathers; the two households become one.","Hearts"));}catch(e){}
+	try{Object.keys(G.q19||{}).forEach(n=>{const q=G.q19[n];if(q&&(q.st==="open"||q.st==="deciding")&&q.due!=null)add(Math.floor(q.due),"quest","Quest due: "+short22(n),"The last day to answer before it fails.","q");});}catch(e){}
+	try{(G.own||[]).forEach(o=>{if(o.ready&&o.ready>t)add(Math.ceil(o.ready),"build",(o.name||"A building")+" is ready","The build finishes and the place opens.","b:"+o.id);});}catch(e){}
+	return E.sort((p,q)=>p.d-q.d||p.low-q.low);}
+function evGo81(e){if(!e||!e.go)return;const g=e.go,cl=()=>{const m=$("#modal");if(m)m.classList.remove("on");};
+	if(g.indexOf("p:")===0)return prof24(g.slice(2));
+	if(g.indexOf("b:")===0){try{return bf39b(g.slice(2));}catch(x){return;}}
+	cl();if(g==="dec"){try{if(G.v68&&G.v68.cur)return dec68();}catch(x){}return toast("The next question comes on the 12th.");}
+	if(g==="q")return manage("missions","crew:Quests");if(g.indexOf("fin:")===0)return manage("fin",g.slice(4));manage("crew",g);}
+function calState81(){const x=dateOf(Math.floor(G.t));if(CAL81.y==null){CAL81.y=x.y;CAL81.m=x.m;}return CAL81;}
+function calBody81(){const S=calState81(),t=Math.floor(G.t),T=dateOf(t),y0=dayOf81(S.y,0,1),y1=dayOf81(S.y+1,0,1)-1,Y=ev81(y0,y1),cnt=new Array(12).fill(0);Y.forEach(e=>{if(!e.low)cnt[dateOf(e.d).m]++;});
+	const m0=dayOf81(S.y,S.m,1),m1=dayOf81(S.y,S.m+1,1)-1,lead=(dateOf(m0).w+6)%7,by={};Y.forEach(e=>{if(e.d>=m0&&e.d<=m1)(by[e.d]=by[e.d]||[]).push(e);});
+	const max=Math.max(1,...cnt);
+	let h=`<div class="cl81"><div class="cy81"><button class="cb81" data-cy81="-1" title="The year before">◀</button><b>${S.y}</b><button class="cb81" data-cy81="1" title="The year after">▶</button><button class="cb81 td" data-cy81="0">TODAY</button><span class="cn81">${DOW[T.w]} ${T.d} ${MON[T.m]} ${T.y} · day ${t+1}</span></div>`;
+	h+=`<div class="cm81">${MON.map((mn,i)=>`<button class="mt81c${i===S.m?" on":""}${S.y===T.y&&i===T.m?" now":""}" data-cm81="${i}"><small>${String(i+1).padStart(2,"0")}${S.y===T.y&&i===T.m?" · NOW":""}</small><b>${mn}</b><u>◆ ${cnt[i]}</u><i style="--w:${Math.round(cnt[i]/max*100)}%"></i></button>`).join("")}</div>`;
+	const nEv=Object.values(by).reduce((s,a)=>s+a.filter(e=>!e.low).length,0);
+	h+=`<div class="cg81"><div class="ch81c"><b>${MON[S.m]} ${S.y}</b>${S.y===T.y&&S.m===T.m?`<span class="pl81c g">THIS MONTH</span>`:""}<span class="pl81c">◆ ${nEv} event${nEv===1?"":"s"}</span><span class="pl81c">⛪ ${Object.values(by).reduce((s,a)=>s+a.filter(e=>e.k==="mass").length,0)} Sundays</span>${btn62("＋ PLAN A NIGHT","gd62","","data-cgo81=\"Activities\"")}${btn62("＋ BOOK A TRIP","","","data-cgo81=\"rep:Trips\"")}</div>`;
+	h+=`<div class="cw81c">${["MON","TUE","WED","THU","FRI","SAT","SUN"].map(d=>`<span>${d}</span>`).join("")}</div><div class="cd81">`;
+	for(let i=0;i<lead;i++)h+=`<span class="dy81 no"></span>`;
+	for(let d=m0;d<=m1;d++){const E=by[d]||[],x=dateOf(d),ic=E.slice(0,5).map(e=>`<i class="${e.lv}">${e.ic}</i>`).join("")+(E.length>5?`<i class="mo">+${E.length-5}</i>`:"");
+		h+=`<button class="dy81${d===t?" td":""}${d<t?" pa":""}${S.sel===d?" on":""}${E.length?" ev":""}${x.w===0?" su":""}" data-cd81="${d}" data-tip="${esc(fmtDate(d)+(E.length?": "+E.map(e=>e.ic+" "+e.t).join(" · "):" — nothing planned"))}"><b>${String(x.d).padStart(2,"0")}</b>${d===t?`<em>TODAY</em>`:""}<span>${ic}</span></button>`;}
+	h+=`</div></div>`;
+	/* the lower part */
+	const R=V81.soon,rng=R[S.rng]||R[0];let L,title;if(S.sel!=null){L=ev81(S.sel,S.sel);title=`<b>THAT DAY</b><span>${esc(fmtDate(S.sel))}${S.sel===t?" · today":S.sel>t?" · in "+(S.sel-t)+" days":" · "+(t-S.sel)+" days ago"}</span>${btn62("◂ COMING UP","","","data-cs81=\"x\"")}`;}
+	else{let mass=0;L=ev81(t,t+rng).filter(e=>e.k!=="mass"||(!mass&&(mass=1)));title=`<b>COMING UP</b><span>the next ${rng===R[0]?"month":rng===R[1]?"3 months":"6 months"} · ${L.length} on the calendar</span>${R.map((r,i)=>`<button class="pl81c b${S.rng===i?" g":""}" data-cr81="${i}">${i===0?"1 MONTH":i===1?"3 MONTHS":"6 MONTHS"}</button>`).join("")}`;}
+	CE81=L;
+	h+=`<div class="cu81"><div class="ch81c">${title}</div><div class="cc81">${L.length?L.map((e,i)=>`<button class="ce81 ${e.lv}" data-ce81="${i}"><i>${e.ic}</i><b>${esc(e.t)}</b><small>${esc(e.d===t?"today":e.d<t?fmtDate(e.d,1):fmtDate(e.d,1)+" · in "+(e.d-t)+" d")}</small><span>${esc(e.s)}</span></button>`).join(""):`<em class="no81c">Nothing on the calendar${S.sel!=null?" that day":""}. Plan a night or book a trip with the buttons above.</em>`}<button class="ce81 mo" hidden></button></div></div></div>`;
+	return h;}
+function calFit81(root){const cc=root.querySelector(".cc81");if(!cc)return;const cs=[...cc.querySelectorAll(".ce81:not(.mo)")],mo=cc.querySelector(".ce81.mo");if(!mo)return;cs.forEach(c=>c.hidden=false);mo.hidden=true;const fits=()=>cc.scrollHeight<=cc.clientHeight+2;if(fits())return;
+	mo.hidden=false;let n=cs.length;while(n>1){cs[--n].hidden=true;mo.innerHTML=`<i>＋</i><b>${cs.length-n} more</b><small>pick a month above, or a shorter range</small>`;if(fits())break;}}
+function calBind81(root,redraw){const S=calState81(),t=Math.floor(G.t);
+	root.querySelectorAll("[data-cy81]").forEach(b=>b.onclick=()=>{const v=+b.dataset.cy81;if(!v){const x=dateOf(t);S.y=x.y;S.m=x.m;S.sel=null;}else{S.y=clamp(S.y+v,dateOf(0).y,dateOf(t).y+30);S.sel=null;}redraw();});
+	root.querySelectorAll("[data-cm81]").forEach(b=>b.onclick=()=>{S.m=+b.dataset.cm81;S.sel=null;redraw();});
+	root.querySelectorAll("[data-cd81]").forEach(b=>b.onclick=()=>{const d=+b.dataset.cd81;S.sel=S.sel===d?null:d;redraw();});
+	root.querySelectorAll("[data-cr81]").forEach(b=>b.onclick=()=>{S.rng=+b.dataset.cr81;redraw();});
+	root.querySelectorAll("[data-cs81]").forEach(b=>b.onclick=()=>{S.sel=null;redraw();});
+	root.querySelectorAll("[data-cgo81]").forEach(b=>b.onclick=()=>{const m=$("#modal");if(m)m.classList.remove("on");manage("crew",b.dataset.cgo81);});
+	root.querySelectorAll("[data-ce81]").forEach(b=>b.onclick=()=>evGo81(CE81[+b.dataset.ce81]));
+	calFit81(root);}
+function calRaw81(noPush){const S=calState81();const m=pop62("cal81",{ic:"📅",kick:"La Cattedrale · the family calendar",title:"The Calendar",w:1640,cls:"cal81p",body:calBody81()},noPush);calBind81(m,()=>calRaw81(1));return m;}
+function cal81(){CAL81.y=null;CAL81.sel=null;calState81();if(MAPWIN&&!window.PAR75)return;calRaw81();}   /* pop62 pushes the popup under it (stack32) by itself */
+/* the page: the same calendar inside Social life */
+function calPage81(){return head10("crew","Family & Crew","The family's calendar: a real month that moves with the clock, and what is coming up.")+`<div class="cp81p fill79" data-fill79="cal81">${calBody81()}</div>`;}
+function calPgBind81(){const p=$("#v-crew .cp81p");if(!p)return;calBind81(p,()=>{p.innerHTML=calBody81();calPgBind81();});}
+FILL79.cal81=p=>calFit81(p);
+extPage26("crew","Calendar",calPage81,calPgBind81);
+/* the box by the crests */
+function calBox81(){if(MAPWIN&&!window.PAR75)return;const top=$("#top"),cr=$("#crest47"),al=$("#al47");if(!top||!cr||!al||!document.body.classList.contains("v47"))return;let b=$("#cal81");
+	if(!b){b=document.createElement("button");b.id="cal81";b.dataset.tip47="The calendar: click for the month, the year and what is coming up";b.onclick=()=>cal81();al.parentNode.insertBefore(b,al);}
+	const t=Math.floor(G.t);if(b.dataset.d!==String(t)){b.dataset.d=t;const x=dateOf(t);let hot=0,tip="";try{const E=ev81(t,t+7).filter(e=>!e.low||e.d===t);hot=E.filter(e=>e.d===t&&!e.low).length;tip=E.slice(0,4).map(e=>e.ic+" "+e.t+" — "+(e.d===t?"today":fmtDate(e.d,1))).join("\n");}catch(e){}
+		b.innerHTML=`<small>${DOW[x.w].slice(0,3).toUpperCase()}</small><b>${x.d}</b><u>${MON[x.m].toUpperCase()}</u><i>${x.y}</i>${hot?`<em>${hot}</em>`:""}`;b.dataset.tip=fmtDate(t)+(tip?"\n"+tip:"")+"\nClick: the calendar";}
+	const P=al.parentNode.getBoundingClientRect(),cb=$("#cb47"),lh=$("#lcHoldings"),C=cr.getBoundingClientRect(),z=(al.parentNode.offsetWidth?P.width/al.parentNode.offsetWidth:1)||1,/* the frame may be zoomed: screen pixels → its own */y0=((cb?cb.getBoundingClientRect().top:C.top)-P.top)/z,y1=((lh&&lh.offsetParent?lh.getBoundingClientRect().bottom:C.bottom)-P.top)/z,x=Math.round((C.right-P.left)/z+6),key=x+"|"+Math.round(y0)+"|"+Math.round(y1);
+	if(b.dataset.k!==key){b.dataset.k=key;b.style.left=x+"px";b.style.top=Math.round(y0)+"px";b.style.height=Math.round(Math.max(70,y1-y0))+"px";al.style.left=(x+V81.calW+8)+"px";}}
+{const _rt=renderTop;renderTop=function(){const r=_rt.apply(this,arguments);try{if(G)calBox81();}catch(e){}return r;};}
+TILE26["crew|Calendar"]=()=>{try{const t=Math.floor(G.t),k=ev81(t,t+7).filter(e=>!e.low).length;return [k+" this week",false,"the coming week"];}catch(e){return [""];}};
+TUTOR["crew|Social life"]=(TUTOR["crew|Social life"]||"")+" THE CALENDAR (v81) is a real calendar: the year with ◀ ▶ and TODAY, the twelve months with how many things each holds, and the month as a grid of days from Monday to Sunday — today is gold, past days are dim, and every day shows the icons of what happens on it (⛪ Mass every Sunday, 🍝 the family dinner, 🥂 the Board Feast, 📒 the books on the 1st, 🎩 the Don's decision on the 12th, 🎂 birthdays, 🎭 nights, 🧳 trips, 💒 weddings, 📜 quests that run out, 🏗️ buildings that open). A click on a day lists that day below. COMING UP lists the next 1, 3 or 6 months [PROPOSED]; a card opens the page it belongs to. The same calendar opens from the date box right of the two crests on the main screen and on the map screen.";
+TUTOR["main|The calendar"]="The box right of the Bone 17 crest shows today: weekday, day, month and year; a red number says how many things happen today. A click opens the calendar: the year, the twelve months, the month day by day, and what is coming up in the next 1, 3 or 6 months. Nothing in it is stored: it is read from what is booked and from the rhythm of the game (Mass on Sundays, the dinner on the first Sunday of every second month, the books on the 1st, the Don's decision on the 12th).";
+
+/* ---------- 8. Dinner: the whole family round Nonna's table (top view). Nonna sits at the head, Luis opposite, couples side by side, the
+   four plates of the month on the table; 💬 marks who spoke at the last dinner. The talk and the to-do list stand right of the table. ---------- */
+function tableOrder81(){const P=G.fam22.p,L=Object.values(P).filter(p=>p.dd==null&&p.n!==NONNA22&&p.n!=="Luis Virelli").sort((a,b)=>(a.g||0)-(b.g||0)||(a.b||0)-(b.b||0)),out=[],seen=new Set();
+	L.forEach(p=>{if(seen.has(p.n))return;seen.add(p.n);out.push(p);const s=p.sp&&P[p.sp];if(s&&s.dd==null&&!seen.has(s.n)&&s.n!==NONNA22&&s.n!=="Luis Virelli"){seen.add(s.n);out.push(s);}});return out;}
+function seat81(p,x,y,spoke,cls){const n=p.n,age=age22(p),t=spoke[n];
+	return `<button class="se81 ${cls||""}${t?" sp":""}" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%" data-p24="${esc(n)}" data-tip="${esc(n+" · "+age+(p.who?" — "+p.who:"")+(t?"\n💬 “"+t+"”":""))}"><span class="sf81">${face75(n)}</span>${t?`<i class="sb81">💬</i>`:""}<b>${esc(first22(n))}</b></button>`;}
+function dinnerPage81(){const V=G.v33,D=V.din,P=G.fam22.p,t=Math.floor(G.t),L=tableOrder81(),top=L.slice(0,Math.ceil(L.length/2)),bot=L.slice(Math.ceil(L.length/2)),spoke={};if(D)(D.lines||[]).forEach(([n,tp,tx])=>{spoke[n]=tx;});
+	let next=null;for(let d=t;d<t+140;d++){const x=dateOf(d);if(x.w===0&&x.d<=7&&dinMonth65b(d)&&(!D||D.d!==d)){next=d;break;}}
+	const per=Math.max(top.length,bot.length,1),xs=(i,n)=>n<=1?50:16+68*i/(n-1);
+	let seats="";top.forEach((p,i)=>seats+=seat81(p,xs(i,top.length),15,spoke,"t"));bot.forEach((p,i)=>seats+=seat81(p,xs(i,bot.length),85,spoke,"b"));
+	const nonna=P[NONNA22]&&P[NONNA22].dd==null?P[NONNA22]:null,luis=P["Luis Virelli"];if(nonna)seats+=seat81(nonna,5,50,spoke,"hd");if(luis)seats+=seat81(luis,95,50,spoke,"hd lu");
+	const TP={small:"🍝",expansion:"🗺️",contacts:"🫂",italy:"🇮🇹",cartel:"🌐",street:"🔫"};
+	let h=head10("crew","Family & Crew","Dinner at Nonna's: the whole family round one table, the month on four plates. Click a plate to go where it matters, a face for the person.");
+	h+=`<div class="dn81 fill79" data-fill79="dn81"><div class="dr81" style="--n:${per}"><div class="tb81"><div class="tc81"><i class="cd81f"></i><i class="cd81f"></i><i class="cd81f"></i></div><div class="tp81d">${plates26().map(p=>`<div class="pl26b ${p[5]?"hot":""}" data-dn26="${p[4]}" data-tip="${esc(p[1]+": "+p[2]+" — "+p[3])}"><div class="plt26"><span>${p[0]}</span></div><b>${p[1]}</b><span class="dnv26">${esc(p[2])}</span></div>`).join("")}</div>
+		<p class="tq81">“${esc(pick(rng(G.seed+"|dn26|"+Math.floor(G.t/30)),["Eat, Luis. You look thin.","Paolo says the books are fine. Elena says nothing — that worries me.","Nobody talks business at my table.","The cousins ask where you get your shoes.","Sit. Eat. Whatever it is can wait an hour."]))}” — Nonna</p></div>${seats}</div>
+		<aside class="da81"><div class="dh81"><span>🍝</span><div><small>NEXT DINNER</small><b>${next!=null?fmtDate(next):"—"}</b><u>${next!=null?(next===t?"today":"in "+(next-t)+" days"):""} · ${L.length+(nonna?1:0)+1} chairs</u></div></div>
+		<div class="dl81"><h4>🗣️ THE LAST DINNER${D?" · "+fmtDate(D.d,1):""}</h4>${D&&(D.lines||[]).length?D.lines.slice(0,7).map(([n,tp,tx])=>`<p><span>${TP[tp]||"💬"}</span><b data-p24="${esc(n)}" class="pn24">${esc(first22(n))}</b>: “${esc(tx)}”</p>`).join("")+(D.tip||[]).slice(0,2).map(x=>`<p class="tip33">${x}</p>`).join(""):`<p class="mu81">The family has not sat down yet. The first dinner is on ${next!=null?fmtDate(next,1):"the first Sunday"}.</p>`}${D?btn62("🍝 OPEN THE EVENING","","","data-dshow81=\"1\""):""}</div>
+		<div class="dt81">${todoHtml33(true)}</div></aside></div>`;
+	return h;}
+function dinnerBind81(){const v=$("#v-crew");if(!v)return;v.querySelectorAll("[data-dn26]").forEach(b=>b.onclick=()=>{const [a,s]=b.dataset.dn26.split("|");manage(a,s);});
+	v.querySelectorAll("[data-td33]").forEach(b=>b.onclick=()=>{todoAct33(b.dataset.td33);renderPage("crew");});v.querySelectorAll("[data-dshow81]").forEach(b=>b.onclick=()=>showDinner33());try{prof24Scan&&prof24Scan(v);}catch(e){}}
+extPage26("crew","Dinner",dinnerPage81,dinnerBind81);
+
+/* ---------- 9. Church Mass: the nave from above, door on the left, altar on the right. The family that went sits in the front benches
+   (Nonna by the aisle, Luis beside her when he goes), the parish fills the rest; candles flicker (opacity and transform only), the windows
+   throw colour on the floor, the fourteen stations hang on the two walls. ---------- */
+const NV81={pews:13,half:5};
+function nextSun81(t){for(let d=t;d<t+8;d++)if(dateOf(d).w===0&&d>t)return d;return t+7;}
+function churchPage81(){const V=G.v33,C=V.ch&&V.ch.c?V.ch:null,t=Math.floor(G.t),P=G.fam22.p,went=C?C.go.filter(n=>P[n]&&P[n].dd==null):[],R=rng(G.seed+"|nave81|"+(C?C.wk:0));
+	const fam=went.slice().sort((a,b)=>(a===NONNA22?-1:b===NONNA22?1:0)||((P[a].g||0)-(P[b].g||0)));if(C&&C.luis)fam.splice(Math.min(1,fam.length),0,"Luis Virelli");
+	/* seats: pew 0 is the front (right), each pew has two halves of NV81.half; the family fills front to back, aisle seats first */
+	const N=NV81.pews,Hf=NV81.half,seat=[];for(let p=0;p<N;p++)for(let s=0;s<Hf;s++){seat.push([p,0,s]);seat.push([p,1,s]);}
+	const at={};fam.forEach((n,i)=>{if(i<seat.length)at[seat[i].join("|")]=n;});
+	const head=(p,side,s)=>{const n=at[p+"|"+side+"|"+s];if(n)return `<button class="hd81 f${n==="Luis Virelli"?" lu":n===NONNA22?" no":""}" data-p24="${esc(n)}" data-tip="${esc(n)}">${face75(n)}</button>`;
+		const full=p<fam.length/(Hf*2)+1?0.9:0.62-p*0.02;return R()<full?`<i class="hd81 p${1+Math.floor(R()*5)}"></i>`:`<i class="hd81 e"></i>`;};
+	let pews="";for(let p=N-1;p>=0;p--){let a="",b="";for(let s=Hf-1;s>=0;s--)a+=head(p,0,s);for(let s=0;s<Hf;s++)b+=head(p,1,s);pews+=`<div class="pc81"><div class="bn81">${a}</div><div class="bn81">${b}</div></div>`;}
+	const ROM=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV"],wall=(k)=>{let h="";for(let i=0;i<7;i++){const st=k?13-i:i;h+=`<span class="pt81 c${(st%5)+1}" data-tip="Station ${ROM[st]} of the Way of the Cross"><i></i><b>${ROM[st]}</b></span>`;if(i===1||i===4)h+=`<span class="sg81 g${(i+k)%3+1}" data-tip="A stained-glass window: its colours fall on the floor"></span>`;if(i===2)h+=`<span class="sx81" data-tip="${k?"Saint Joseph":"Our Lady of Sorrows"}"><i>${k?"⚒":"✶"}</i></span>`;if(i===5)h+=`<span class="vr81" data-tip="Votive candles: one for each of ours who is gone">${"<i class=\"fl81c\"></i>".repeat(10)}</span>`;}return h;};
+	const sun=nextSun81(t);
+	let h=head10("crew","Family & Crew","Sunday Mass from above: the door on the left, the altar on the right, the family in the front benches.");
+	h+=`<div class="ch81w fill79" data-fill79="nave81"><div class="nvw81"><div class="nv81"><div class="wl81 t">${wall(0)}</div>
+		<div class="nb81"><div class="dz81"><span class="door81" data-tip="The doors">🚪</span><span class="font81" data-tip="The holy-water font"></span><span class="conf81" data-tip="The confessional">☩</span></div>
+		<div class="pw81"><div class="ai81"></div>${pews}</div>
+		<div class="az81"><div class="rail81"></div><span class="amb81" data-tip="The pulpit">📖</span><span class="pr81" data-tip="The priest${C?": “"+esc(C.s)+"”":""}"></span><span class="sv81 a"></span><span class="sv81 b"></span>
+			<div class="at81" data-tip="The altar"><i class="fl81c"></i><i class="fl81c"></i><i class="fl81c"></i><b>✝</b><i class="fl81c"></i><i class="fl81c"></i><i class="fl81c"></i></div>
+			<span class="tab81" data-tip="The tabernacle and the sanctuary lamp"><i class="fl81c r"></i></span><span class="flw81 a">💐</span><span class="flw81 b">💐</span><span class="crx81" data-tip="The crucifix above the altar">✝</span></div></div>
+		<div class="wl81 b">${wall(1)}</div><i class="lt81 a"></i><i class="lt81 b"></i><i class="lt81 c"></i><i class="lt81 d"></i></div></div>
+		<aside class="ca81"><div class="dh81"><span>⛪</span><div><small>${C?"THE LAST MASS · "+esc(fmtDate(C.day,1)).toUpperCase():"SUNDAY MASS"}</small><b>${C?esc(C.c):"The parish church"}</b><u>next Mass: ${fmtDate(sun)} · in ${sun-t} day${sun-t===1?"":"s"}</u></div></div>
+		${C?`<p class="sm81">“${esc(C.s)}”</p><div class="cn81b"><span><b>${went.length}</b> of the family went</span><span><b>${went.includes(NONNA22)?"Nonna":"—"}</b> in the front row</span><span><b>${(V.went||[]).filter(d=>d>t-365).length}</b> times Luis went this year</span></div>
+			${C.luis?`<p class="ok81">🙏 Luis was there, beside Nonna.</p>`:`<button class="buy g big81" data-chg81="1" data-tip="Legal name +1 (counts towards the monthly cap), Nonna trust +1, the family that went trust +1 (one in two); a chance to meet someone on the church steps">🙏 LUIS GOES TOO</button><p class="mu81">The bench beside Nonna is empty.</p>`}`
+			:`<p class="mu81">The family goes every Sunday; three out of four come along, Nonna always. The first Mass is on ${fmtDate(sun)}.</p>`}
+		${donHtml81()}</aside></div>`;
+	return h;}
+function churchBind81(){const v=$("#v-crew");if(!v)return;v.querySelectorAll("[data-don81]").forEach(b=>b.onclick=()=>do81("don",b.dataset.don81));const b=v.querySelector("[data-chg81]");if(b)b.onclick=()=>{churchGo33();renderPage("crew");};try{prof24Scan&&prof24Scan(v);}catch(e){}}
+FILL79.nave81=p=>{const w=p.querySelector(".nvw81"),n=p.querySelector(".nv81");if(!w||!n)return;n.style.zoom=1;const z=Math.min(w.clientWidth/n.offsetWidth,w.clientHeight/n.offsetHeight);n.style.zoom=clamp(z,.3,1.6).toFixed(3);};
+FILL79.dn81=p=>{};
+extPage26("crew","Church Mass",churchPage81,churchBind81);
+TILE26["crew|Church Mass"]=()=>{try{const C=G.v33.ch;return C&&C.c?[C.luis?"Luis went":C.go.length+" went",!C.luis&&Math.floor(G.t)-C.day<2,"the last Mass"]:["Sundays"];}catch(e){return [""];}};
+TUTOR["crew|Family"]=(TUTOR["crew|Family"]||"")+" DINNER (v81): the family sits round Nonna's table — Nonna at the head, Luis opposite, couples side by side. 💬 marks who spoke at the last dinner (hover for the words); the four plates on the table are the month (money, crews, heat, family) and open their page. Right of the table: the next dinner, what was said, and the family's to-do list. CHURCH MASS (v81): the church from above, the door on the left and the altar on the right. Whoever of the family went on Sunday sits in the front benches, Nonna by the aisle; the grey heads are the parish. 🙏 LUIS GOES TOO puts Luis beside her (Legal name +1 inside the monthly cap, Nonna trust +1, the family that went +1 one time in two, and a chance to meet someone on the steps). The candles and the coloured light move; with reduced motion switched on in your system they stand still.";
+
+/* ---------- 10. Hearts: "Everything" in lanes of small pair boxes — two faces, a line between them with the one fact that matters, and a
+   heart or a ring in the corner. A lane shows what fits and ends in ＋ n, which opens that lane's full table. ---------- */
+function pair81(a,b,mid,cor,cls,extra){let tip="";try{tip=relHint44(a,b);}catch(e){}
+	return `<div class="hb81 ${cls||""}" data-tip="${esc(short22(a)+" & "+short22(b)+(tip?" — "+tip:""))}"><button class="hf81" data-p24="${esc(a)}">${face75(a)}<b>${esc(first22(a))}</b></button><span class="hl81"><u>${mid}</u></span><button class="hf81" data-p24="${esc(b)}">${face75(b)}<b>${esc(first22(b))}</b></button><i class="hc81c">${cor}</i>${extra||""}</div>`;}
+function heartsPage81(){const F=G.ui.hf44||"all";if(F!=="all")return heartsPage44();
+	const V=G.v44,C=circle44();if(!V.hhInit)hhInit44();const couples=[],seen=new Set();C.concat(Object.keys(G.fam22.p)).forEach(n=>{const s=spouse44(n);if(s&&!seen.has(n)){seen.add(n);seen.add(s);couples.push([n,s]);}});
+	const dates=Object.values(V.dt),aff=V.aff.filter(x=>x.found&&!x.hid),pairs=[];Object.keys(V.rel).sort((a,b)=>Math.abs(V.rel[b])-Math.abs(V.rel[a])).slice(0,300).forEach(k=>{const [a,b]=k.split("|");if(!alive44(a)||!alive44(b))return;pairs.push([a,b,rel44(a,b).v]);});
+	const sg=v=>(v>0?"+":"")+v,cap=V81.lane*3,t=Math.floor(G.t);
+	let h=head10("crew","Family & Crew","Hearts: who likes whom, who is seeing whom, the weddings ahead and the children born under the bone dice.");
+	h+=sum10([card10("💍","Couples",couples.length),card10("💞","Seeing each other",dates.length),card10("📅","Weddings booked",V.wed.length),card10("🎲","Births rolled",V.dice.length),card10("🏡","Households",Object.keys(V.hh).length),card10("👵","Matchmaker",V.mmBy?short22(V.mmBy):"—"),card10("🩸","Whispers",aff.length,aff.length?"bad":"")]);
+	h+=mmCard44();
+	h+=`<div class="v12f">${[["all","☰ Everything"],["wed","📅 Weddings"],["date","💞 Seeing each other"],["cpl","💍 Couples"],["like","💚 Likes"],["dis","💢 Dislikes"],["dice","🎲 The bone dice"],["tr","🧬 Traits"]].map(([k,l])=>`<button class="btn ${F===k?"gold":"ghost"}" data-hf44="${k}">${l}</button>`).join("")}</div>`;
+	const lane=(k,ic,n,tip,items,empty)=>`<div class="ln81${items.length?"":" no"}"><button class="lh81" data-hf44="${k}" data-tip="${esc(tip+" — click for the full table")}"><i>${ic}</i><b>${n}</b><u>${items.length}</u></button><div class="lr81">${items.slice(0,cap).join("")||`<em class="em81">${empty}</em>`}<button class="mo81 hm81" data-hf44="${k}" hidden></button></div></div>`;
+	const likes=pairs.filter(x=>x[2]>0).sort((a,b)=>b[2]-a[2]),dis=pairs.filter(x=>x[2]<0).sort((a,b)=>a[2]-b[2]);
+	h+=`<div class="hr81 fill79" data-fill79="hr81">`
+		+lane("wed","📅","Weddings ahead","Booked from the ＋ PARTNER box on the tree or a profile; couples of six months who like each other a lot propose themselves",V.wed.slice().sort((a,b)=>a.day-b.day).map(w=>pair81(w.a,w.b,fmtDate(w.day,1)+(w.day>t?" · "+(w.day-t)+" d":""),"💍","wd",`<button class="hx81" data-cw44="${w.id}" data-tip="Cancel this wedding">✕</button>`)),"No weddings booked. Use ＋ PARTNER on the family tree.")
+		+lane("date","💞","Seeing each other","People who like each other may start seeing each other",dates.map(x=>pair81(x.a,x.b,"since "+fmtDate(x.since,1)+" · "+sg(rel44(x.a,x.b).v),"❤️","dt")),"Nobody yet.")
+		+lane("cpl","💍","Married","The couples of the family and the circle",couples.map(([a,b])=>pair81(a,b,sg(rel44(a,b).v),"💍","cp"+(rel44(a,b).v<0?" bad":""))),"No couples.")
+		+lane("like","💚","Like each other","Traits that match bring people closer every month",likes.map(([a,b,v])=>pair81(a,b,sg(v),"💚","lk")),"The first month brings the first feelings.")
+		+lane("dis","💢","Can't stand each other","Traits that clash push people apart; a hate may end in a fight",dis.map(([a,b,v])=>pair81(a,b,sg(v),"💢","ds bad")),"Nobody hates anybody. Yet.")
+		+lane("dice","🎲","Born under the dice","Every child of the family rolls the bone dice for its traits",V.dice.map(D=>`<div class="hb81 dc" data-tip="${esc(short22(D.n)+" — born "+fmtDate(D.day,1)+" to "+short22(D.a)+(D.b?" & "+short22(D.b):""))}"><button class="hf81" data-p24="${esc(D.n)}">${face75(D.n)}<b>${esc(first22(D.n))}</b></button><span class="hl81"><u>${fmtDate(D.day,1)}</u></span><button class="hd81b" data-dc44="${esc(D.n)}"><span class="die44">${die44(D.dA)}${die44(D.dB)}</span><b>THE ROLL</b></button><i class="hc81c">🎲</i></div>`),"The next child born in the family rolls the dice.")
+		+`</div>`;
+	return h;}
+FILL79.hr81=p=>{p.querySelectorAll(".lr81").forEach(ch=>{const cs=[...ch.querySelectorAll(".hb81")],mo=ch.querySelector(".hm81");if(!mo||!cs.length)return;cs.forEach(c=>c.hidden=false);mo.hidden=true;const tot=+(ch.parentNode.querySelector(".lh81 u")||{}).textContent||cs.length,fits=()=>ch.scrollWidth<=ch.clientWidth+1;
+	if(fits()&&tot<=cs.length)return;mo.hidden=false;let n=cs.length;mo.textContent="＋ "+(tot-n);while(!fits()&&n>0){cs[--n].hidden=true;mo.textContent="＋ "+(tot-n);}});};
+extPage26("crew","Hearts",heartsPage81,bind44);
+{const _b=ORIG26.bind.crew;ORIG26.bind.crew=function(s){const r=_b?_b.apply(this,arguments):undefined;try{if(s==="Hearts"){const v=$("#v-crew");prof24Scan&&prof24Scan(v);}}catch(e){}return r;};}
+TUTOR["crew|Family"]+=" HEARTS (v81): ☰ Everything shows six lanes — weddings ahead, seeing each other, married, like each other, can't stand each other, born under the dice. Every pair is one small box: two faces, between them the one fact that matters (the wedding day, since when, the feeling from −100 to +100), and a ring, heart or spark in the corner; red boxes are pairs that have turned sour. A lane shows what fits and ends in ＋ n; the lane's name or the ＋ opens its full table (the buttons above do the same).";
+
+/* ---------- 11. the collection plate (owner: "let us also choose how much we donate to the church every week … things that get rewarded
+   over time"). State G.v81.don {lv, tot, wk (Sundays in a row), n (Sundays paid), got {id: day}, miss}. Every Sunday the plate takes the chosen
+   amount in clean money; the level gives a standing effect each paid Sunday, the total given and the Sundays in a row unlock the parish's
+   thanks once each. A Sunday the money is not there breaks the row. All numbers [PROPOSED]. ---------- */
+const DON81=[["🚫","Nothing",0],["🪙","A few coins",50],["✉️","An envelope",250],["🕯️","A generous hand",1000],["⛪","A benefactor",5000],["👑","Patron of the parish",20000]];
+const DFX81=[{},{nonna:1},{nonna:1,L:1},{nonna:1,L:1,heat:1,fam:1},{nonna:1,L:2,heat:2,fam:1},{nonna:1,L:3,heat:3,fam:1}];   /* each paid Sunday */
+const MS81=[   /* [id, kind (t = total given, w = Sundays in a row), need, icon, name, reward text, effect] */
+	["t1","t",500,"🕯️","A candle with the family's name","Nonna trust +3",{nonna:3}],
+	["t2","t",5000,"🙏","The priest knows your name","Legal name +3 · the family trust +2",{L:3,fam:2}],
+	["t3","t",25000,"🪑","A brass plate on the front bench","Luis at Mass counts double from now on · the family trust +2",{fam:2,plate:1}],
+	["t4","t",100000,"🏗️","The new roof","Public Image +1 · Legal name +5",{image:1,L:5}],
+	["t5","t",500000,"⛪","The Virelli chapel","Honour +1 · heat −10 · the family trust +3",{honour:1,heat:10,fam:3}],
+	["t6","t",2000000,"🏫","The parish school wing","Public Image +2 · Legal name +10",{image:2,L:10}],
+	["w1","w",4,"📿","A month of Sundays","Nonna trust +2",{nonna:2}],
+	["w2","w",13,"🤝","A season of Sundays","Legal name +2 · the priest introduces someone",{L:2,intro:1}],
+	["w3","w",26,"🕊️","Half a year of Sundays","the family trust +2 · heat −5",{fam:2,heat:5}],
+	["w4","w",52,"👼","A year of Sundays","Honour +1 · Legal name +5 · the priest introduces someone",{honour:1,L:5,intro:1}]];
+function v81Fix(o){o.v81=o.v81||{};const V=o.v81;V.don=V.don||{};const D=V.don;if(!(D.lv>=0&&D.lv<DON81.length))D.lv=0;D.tot=D.tot||0;D.wk=D.wk||0;D.n=D.n||0;D.got=D.got||{};D.miss=D.miss||0;V.seq=V.seq||0;V.log=V.log||[];return V;}
+{const _ns=newState;newState=function(){const o=_ns.apply(this,arguments);try{v81Fix(o);}catch(e){}return o;};const _up=upgrade;upgrade=function(o){const r=_up.apply(this,arguments);try{v81Fix(r||o);}catch(e){}return r;};}
+function log81(t){const V=v81Fix(G);V.log.unshift({d:Math.floor(G.t),t});V.log=V.log.slice(0,60);}
+function fx81(E){const P=G.fam22.p,out=[];
+	if(E.nonna&&P[NONNA22]&&P[NONNA22].dd==null)G.trust[NONNA22]=clamp(trust22(NONNA22)+E.nonna,0,100);
+	if(E.fam>1||E.fam===1&&E.all)Object.values(P).forEach(p=>{if(p.dd==null&&p.n!=="Luis Virelli")G.trust[p.n]=clamp(trust22(p.n)+E.fam,0,100);});
+	if(E.L)repAdd33("L",E.L);if(E.heat)G.heatSelf=Math.max(0,(G.heatSelf||0)-E.heat);
+	if(E.image)G.rep.image=(G.rep.image||0)+E.image;if(E.honour)G.rep.honour=(G.rep.honour||0)+E.honour;
+	if(E.intro){try{intro41("the priest introduces a parishioner after Mass","L");}catch(e){}}return out;}
+function sunday81(day){const V=v81Fix(G),D=V.don,L=DON81[D.lv],amt=L[2];if(!amt){if(D.wk){D.wk=0;}return;}
+	if(clean()<amt){D.wk=0;D.miss++;log81("The plate passed Luis by: "+money(amt)+" was not there in clean money. The row of Sundays starts again.");
+		alert({ic:"⛪",cat:"money",title:"The collection plate passed us by",lines:["The "+money(amt)+" for the church was not there in clean money.","The row of Sundays starts again at zero.","Family & Crew › Family › Church Mass"]});return;}
+	payClean(amt);book14("church81",amt);D.tot+=amt;D.wk++;D.n++;const E=DFX81[D.lv];fx81(E);
+	if(E.fam===1){const C=G.v33.ch;((C&&C.go)||[]).forEach(n=>{if(G.fam22.p[n]&&frac(G.seed,"don81",day,n)<1/3)G.trust[n]=clamp(trust22(n)+1,0,100);});}
+	const won=MS81.filter(m=>!D.got[m[0]]&&(m[1]==="t"?D.tot>=m[2]:D.wk>=m[2]));
+	won.forEach(m=>{D.got[m[0]]=Math.floor(day);fx81(m[6]);log81(m[3]+" "+m[4]+" — "+m[5]);});
+	if(won.length){alert({ic:"⛪",cat:"story",title:"The parish remembers",lines:won.map(m=>m[3]+" "+m[4]+": "+m[5]).concat([money(D.tot)+" given so far · "+D.wk+" Sundays in a row","Family & Crew › Family › Church Mass"])});try{toast("⛪ "+won[0][4]);}catch(e){}}}
+try{RLM53.set("sunday81","⛪ The collection plate");RLM53.set("fx81","⛪ The collection plate");}catch(e){}
+OUT14.church81="⛪ The church (the collection plate)";try{OUTACC36.church81="hold";const p=OUTP62.find(x=>x[0]==="people");if(p&&!p[4].includes("church81"))p[4].push("church81");}catch(e){}
+{const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);try{if(!MAPWIN&&G&&dateOf(day).w===0){const V=v81Fix(G),wk=Math.floor(day/7);if(V.don.last!==wk){V.don.last=wk;sunday81(Math.floor(day));}}}catch(e){console.warn("v81 plate",e);}return r;};}
+/* the brass plate: Luis at Mass counts double */
+{const _cg=churchGo33;churchGo33=function(){const C=G.v33.ch,was=C&&C.luis;const r=_cg.apply(this,arguments);try{if(C&&!was&&C.luis&&v81Fix(G).don.got.t3)repAdd33("L",1);}catch(e){}return r;};}
+const ACT81={don(lv){lv=+lv;const D=v81Fix(G).don;if(!(lv>=0&&lv<DON81.length)||lv===D.lv)return;D.lv=lv;log81("The plate: "+DON81[lv][1]+(DON81[lv][2]?" — "+money(DON81[lv][2])+" every Sunday":"")+".");save();}};
+function do81(k,...a){if(MAPWIN){post(window.opener,{gg:"cmd",c:"act81",a:[k,...a]});toast("Sent.");return;}const f=ACT81[k];if(f){f(...a);if(G.ui.tab==="crew")renderPage("crew");}}
+if(typeof CMDS!=="undefined")CMDS.act81=(k,...a)=>{const f=ACT81[k];if(f)return f(...a);};
+function donFx81(lv){const E=DFX81[lv],a=[];if(E.nonna)a.push("Nonna trust +"+E.nonna);if(E.L)a.push("Legal name +"+E.L);if(E.heat)a.push("heat −"+E.heat);if(E.fam)a.push("the family that went +1 (one in three)");return a.join(" · ")||"nothing";}
+function donHtml81(){const D=v81Fix(G).don,L=DON81[D.lv],nt=MS81.find(m=>m[1]==="t"&&!D.got[m[0]]),nw=MS81.find(m=>m[1]==="w"&&!D.got[m[0]]),short=L[2]&&clean()<L[2];
+	const row=m=>{const got=D.got[m[0]],cur=m[1]==="t"?D.tot:D.wk,p=got?100:clamp(cur/m[2]*100,0,100),need=m[1]==="t"?bigMoney(m[2]):m[2]+" Sundays";
+		return `<div class="mr81${got?" ok":""}" data-tip="${esc(m[4]+" — "+(m[1]==="t"?money(m[2])+" given in all":m[2]+" Sundays in a row without a miss")+"\nReward: "+m[5]+(got?"\n✔ reached "+fmtDate(got,1):"\nNow: "+(m[1]==="t"?money(cur):cur+" in a row")))}"><i>${got?"✔":m[3]}</i><b>${esc(m[4])}</b><u>${need}</u><span style="--p:${p.toFixed(0)}%"></span></div>`;};
+	return `<div class="dp81"><h4>🧺 THE COLLECTION PLATE ${ii("Every Sunday the plate takes the amount you choose, in clean money. The level gives something each paid Sunday (the line under the buttons). What you have given in all, and the Sundays in a row you did not miss, unlock the parish's thanks once each (hover a line for the reward). A Sunday the clean money is not there breaks the row. All amounts and rewards are [PROPOSED].")}</h4>
+		<div class="db81">${DON81.map((x,i)=>`<button class="dv81${i===D.lv?" on":""}" data-don81="${i}" data-tip="${esc(x[1]+(x[2]?" — "+money(x[2])+" every Sunday ("+bigMoney(x[2]*52)+" a year)\nEach paid Sunday: "+donFx81(i):" — the plate passes"))}"><i>${x[0]}</i><b>${x[2]?bigMoney(x[2]):"—"}</b></button>`).join("")}</div>
+		<p class="de81${short?" bad":""}"><b>${esc(L[1])}</b>${L[2]?" · each paid Sunday: "+esc(donFx81(D.lv)):" · choose an amount to start the row"}${short?" · ✘ not enough clean money for next Sunday":""}</p>
+		<div class="ds81"><span><b>${bigMoney(D.tot)}</b> given in all</span><span><b>${D.wk}</b> Sundays in a row</span><span><b>${Object.keys(D.got).length} / ${MS81.length}</b> thanks</span></div>
+		<div class="ml81">${MS81.map(row).join("")}</div></div>`;}
+TUTOR["crew|Family"]+=" THE COLLECTION PLATE (v81): on the Church Mass page you choose what the family gives every Sunday — nothing, $50, $250, $1,000, $5,000 or $20,000, in clean money. Each paid Sunday the level gives its own small thing (from Nonna's trust +1 up to Legal name +3 and heat −3). The total you have given unlocks six thanks once each ($500 a candle with the family's name → $2,000,000 the parish school wing: trust, Legal name, Public Image, Honour, less heat, and a brass plate that makes Luis's own visits count double), and four more come for Sundays in a row without a miss (4, 13, 26, 52). A Sunday the money is not there breaks the row. All of it is [PROPOSED].";
+
+/* ---------- 12. the Organigram: MADE MEN only (owner: "no soldiers, just made men so I can promote them to capo when I want"; "the close
+   button … doesn't work"; "you have room to make the window larger below"). The row lists the sworn men without a seat, each with ⬆ CAPO
+   (the first empty capo seat, or a new one); only a sworn man can be a capo (ACT43C.capo refuses anyone else). The row has its own − / ＋,
+   and the parchment runs down to the bottom of the page. ---------- */
+function capo81(n){if(!(G.made||{})[n]){toast("Made men only — take the blood oath first.");return;}const S=G.v43c.capo;let i=S.findIndex(s=>!capoOk43c(s.n));
+	if(i<0){S.push({n:"",c:""});G.v43c.seq++;i=S.length-1;}do43c("capo",i,n);try{log81&&0;}catch(e){}renderPage("crew");}
+function orgRow81(v){const ops=v.querySelector(".pa26 .ops26");if(!ops||ops.dataset.v81)return;ops.dataset.v81=1;ops.querySelectorAll(".hn26.op").forEach(e=>e.remove());
+	const row=ops.querySelector(".opr26"),tl=ops.querySelector(".opl26");if(!row||!tl)return;const men=[...row.children],closed=!!G.ui.mm81;
+	men.forEach(f=>{const el=f.matches("[data-p24]")?f:f.querySelector("[data-p24]"),n=el&&el.dataset.p24;if(!n||!(G.made||{})[n])return;f.classList.add("mm81");
+		f.insertAdjacentHTML("beforeend",`<button class="cpo81" data-capo81="${esc(n)}" data-tip="${esc("Seat "+short22(n)+" as a capo: the first empty capo seat (or a new one). A capo is paid "+money(V43C.capoPay)+" a month and lifts his city by "+Math.round(V43C.capoBoost*100)+"% once you give him one on the Capos page.")}">⬆ CAPO</button>`);});
+	tl.innerHTML=`<button class="fb81" data-mm81="1" data-tip="${closed?"Open":"Close"} the made men">${closed?"＋":"−"}</button>MADE MEN<u>${men.length}</u><small>sworn in · free to be made capo</small>`;
+	if(!men.length)row.innerHTML=`<p class="em81o">Nobody is sworn in and free. Only a made man can become a capo: open a man's page and take 🩸 the blood oath ($10,000), then seat him from here.</p><button class="btn62 gd62" data-mmgo81="1">🩸 MADE MEN</button>`;
+	row.hidden=closed;
+	tl.querySelector("[data-mm81]").onclick=e=>{e.stopPropagation();G.ui.mm81=G.ui.mm81?0:1;renderPage("crew");};
+	row.querySelectorAll("[data-capo81]").forEach(b=>b.onclick=e=>{e.stopPropagation();e.preventDefault();capo81(b.dataset.capo81);});
+	const g=row.querySelector("[data-mmgo81]");if(g)g.onclick=()=>manage("crew","Made Men");}
+{const _b=ORIG26.bind.crew;ORIG26.bind.crew=function(s){const r=_b?_b.apply(this,arguments):undefined;try{if(s==="Organigram"){const v=$("#v-crew");if(v)orgRow81(v);}}catch(e){console.warn("v81 org",e);}return r;};
+/* the parchment takes the height the page has left */
+const _f=fit71;fit71=function(t){const r=_f.apply(this,arguments);try{if(t==="crew"&&!MAPWIN){const v=$("#v-crew"),pa=v&&v.querySelector(":scope > .pa26.ry45b");if(pa&&pa.offsetParent){pa.style.minHeight="";const z=parseFloat(pa.style.zoom)||1,pz=(v.offsetHeight?v.getBoundingClientRect().height/v.offsetHeight:1)||1,pb=parseFloat(getComputedStyle(v).paddingBottom)||0,
+		free=(v.getBoundingClientRect().bottom-pa.getBoundingClientRect().bottom)/pz-pb-4;if(free>6&&v.scrollHeight<=v.clientHeight+1){pa.style.minHeight=Math.floor(pa.offsetHeight+free/z)+"px";if(v.scrollHeight>v.clientHeight+1)pa.style.minHeight="";}}}}catch(e){}return r;};}
+TUTOR["crew|La Cattedrale"]=(TUTOR["crew|La Cattedrale"]||"")+" THE ORGANIGRAM (v81): the bottom row is MADE MEN — the sworn men who hold no seat yet. ⬆ CAPO under a man seats him as a capo at once (the first empty capo seat, or a new one); give him his city on the Capos page. Only a sworn man can be a capo: the blood oath ($10,000, on his person page) comes first. The − left of MADE MEN closes the row, ＋ opens it. Men who are not sworn are not on the tree: they are on People, by rank.";
+
+/* ---------- 13. Quests and Asks & Tasks live in Missions › Quests; the 🎯 MISSIONS chip counts them and its popup lists them on top ---------- */
+function quests81(){const L=[];try{Object.keys(G.q19||{}).forEach(n=>{const q=G.q19[n];if(!q||(q.st!=="open"&&q.st!=="deciding"))return;const A=QARCH[q.a]||{},st=(A.steps||[])[q.step];
+		L.push({ic:A.ic||"📜",t:(A.n||"A quest")+" — "+short22(n),s:(q.st==="deciding"?"Waits for your decision":"Step "+((q.step||0)+1)+" of "+((A.steps||[]).length||1))+(q.due!=null?" · until "+fmtDate(q.due,1):""),hot:q.st==="deciding",go:"crew:Quests"});});}catch(e){}
+	try{((G.v40||{}).asks||[]).forEach(a=>{if(a.st!=="open")return;L.push({ic:a.ic||"🙋",t:(a.k==="promo"?"Wants a promotion — ":"Asks — ")+short22(a.n||""),s:String(a.t||"").slice(0,120),hot:false,go:"crew:Asks & Tasks"});});}catch(e){}return L;}
+{const _m=ms78raw;ms78raw=function(noPush){const r=_m.apply(this,arguments);try{const bd=$("#modal .ms78p .bd62"),L=quests81();if(bd&&!bd.querySelector(".q81m")){
+		bd.insertAdjacentHTML("afterbegin",`<div class="q81m">${k62("Quests & asks · "+L.length)}${L.length?L.slice(0,6).map((x,i)=>li62({ic:x.ic,t:esc(x.t),s:esc(x.s),lv:x.hot?"hot":"gold",v:`<button class="btn62 gd62" data-q81go="${esc(x.go)}">OPEN</button>`})).join("")+(L.length>6?`<p class="e64">＋ ${L.length-6} more in Missions › Quests.</p>`:""):`<p class="e64">📜 No made man asks for anything right now. <a data-q81go="crew:Quests">Missions › Quests</a></p>`}</div>`);
+		bd.querySelectorAll("[data-q81go]").forEach(b=>b.onclick=()=>{$("#modal").classList.remove("on");manage("missions",b.dataset.q81go);});}}catch(e){console.warn("v81 ms",e);}return r;};
+	ms78=stack32(()=>ms78raw(),()=>"ms78");
+	const _c=chip78;chip78=function(){const b=_c.apply(this,arguments);try{if(b){const n=quests81().length;let u=b.querySelector(".q81b");if(n&&!u){b.insertAdjacentHTML("beforeend",`<u class="q81b"></u>`);u=b.querySelector(".q81b");}if(u){if(!n)u.remove();else if(u.textContent!=="📜"+n){u.textContent="📜"+n;u.dataset.tip=n+" open quest"+(n===1?"":"s")+" or ask"+(n===1?"":"s")+": click MISSIONS for the list";}}}}catch(e){}return b;};}
+TUTOR["main|Missions"]=(TUTOR["main|Missions"]||"")+" Since v81 the popup opens with QUESTS & ASKS on top: what your made men want and what your people ask of you, each with OPEN (they live in Missions › Quests now); the chip shows 📜 and their number.";
+TUTOR["missions|Quests"]="Quests and Asks & Tasks in one place (they moved here from Family & Crew). QUESTS: what your made men want — every sworn man gets one; finish it and his loyalty is locked for good. ASKS & TASKS: what your people ask of you (a promotion, a favour) and the small jobs you can hand out. The two tiles above switch between them. The 🎯 MISSIONS chip on the main screen lists the open ones on top.";
+/* ===== end v81 ===== */
+
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -26478,6 +27064,337 @@ body:not(.map47) #ms78{}
 .wr80r i{font-style:normal;font-size:20px}.wr80r span{display:flex;flex-direction:column;min-width:0}.wr80r small{color:#c9b99a;font-size:11.5px}.wr80r em{font-style:normal;color:#e2c271;font-weight:700}.wr80r.lk{opacity:.8}
 @media (prefers-reduced-motion:reduce){.bb80{transition:none}.bb80:hover{transform:none}}
 /* end v80 css */
+/* v81: Family & Crew — the tree by generation, the dinner table, the nave, Hearts in lanes, People by rank, the calendar, Street Crews by type */
+/* the family tree by generation */
+.fy53.gen81 .zc53{position:relative;padding:8px 30px 14px 230px}
+.fy53.gen81 ul.tree22{position:relative;z-index:1}
+.fy53.gen81 .tree22 .pc22{min-height:var(--h81,118px);box-sizing:border-box}
+.fy53.gen81 .tree22 .fc22{align-items:flex-start}
+.fy53.gen81 .tree22 .fc22 .amp22,.fy53.gen81 .tree22 .fc22 .pb44{align-self:center}
+.fy53.gen81 .tree22 ul > li:only-child{padding-top:18px}
+.fy53.gen81 .tree22 ul > li:only-child::after{display:block;border-top:0!important;border-radius:0;height:18px}
+.fy53.gen81 .tree22 li.gx81{padding-top:calc(18px + var(--gx81))}
+.fy53.gen81 .tree22 li.gx81::before,.fy53.gen81 .tree22 li.gx81::after{height:calc(18px + var(--gx81))}
+.fy53.gen81 .tree22 > li.gx81{padding-top:var(--gx81)}
+.gbs81{position:absolute;inset:0;pointer-events:none;z-index:0}
+.gb81{position:absolute;left:0;right:0;border-top:1px dashed #b08a3566;border-bottom:1px dashed #b08a3566;background:linear-gradient(90deg,#b08a3526,#b08a350d 30%,transparent 80%);display:flex;align-items:center;gap:14px;padding-left:14px;box-sizing:border-box}
+.gb81.o{background:linear-gradient(90deg,#6a1c2026,#6a1c200d 30%,transparent 80%)}
+.gb81 b{font:900 44px "Didot","Bodoni MT",Georgia,serif;color:var(--gd,#b08a35);opacity:.9;min-width:62px;text-align:center}
+.gb81 span{font:700 17px Georgia,serif;letter-spacing:3px;color:var(--gd,#b08a35);max-width:130px;line-height:1.25}
+.fl81{position:absolute;left:4px;top:4px;font-style:normal;font-size:16px;line-height:1;filter:drop-shadow(0 1px 2px #0008)}
+#v-crew .tw22.fy53.fs81{position:fixed!important;left:0;top:0;right:0;bottom:0;width:auto;height:auto!important;max-height:none!important;z-index:39;margin:0!important;border-radius:0;overflow:hidden!important;box-sizing:border-box}
+body.fs81b #top,body.fs81b #dock47,body.fs81b #tabs,body.fs81b #rail47m,body.fs81b #ms78,body.fs81b #path59,body.fs81b #cal81,body.fs81b #oval47,body.fs81b #ch33,body.fs81b #toast,body.fs81b #fly54{visibility:hidden!important}
+body.fs81b #v-crew.view.page{overflow:visible!important;z-index:39}
+.zb53 [data-fs81]{margin-left:6px}
+.fy53.gen81 .hd53{justify-content:flex-start!important;padding-left:236px!important}
+.fy53.gen81 .tree22 li::before,.fy53.gen81 .tree22 li::after,.fy53.gen81 .tree22 ul::before{border-color:#c9a24a!important}
+/* Street Crews: twelve type rows in two columns */
+.act81{display:inline-flex;gap:8px;align-items:center;margin:0 0 8px 12px;vertical-align:middle}
+.sc81{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(6,minmax(0,1fr));grid-auto-flow:column;gap:8px 14px;min-height:420px;margin-top:6px}
+.cr81{display:flex;align-items:stretch;gap:8px;min-height:0;min-width:0;padding:6px;border:1px solid #c9a24a33;border-radius:8px;background:linear-gradient(90deg,#2a1a14cc,#1a100ccc)}
+.cr81.no{opacity:.82}
+.tp81{flex:0 0 210px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:2px 10px;padding:6px 12px;border:1px solid #c9a24a;border-radius:6px;background:radial-gradient(120% 140% at 0 0,#4a2a1c,#22140e);color:#f1e3b8;cursor:help;text-align:left;font:700 16px Georgia,serif}
+.tp81:hover{box-shadow:0 0 0 2px #e2c27155,0 0 18px #e2c27133}
+.tp81 i{font-style:normal;font-size:30px;grid-row:1/3;line-height:1}
+.tp81 b{font:700 16px Georgia,serif;letter-spacing:.5px}
+.tp81 u{text-decoration:none;font:900 22px "Didot",Georgia,serif;color:#e2c271;grid-row:1/3;grid-column:3}
+.tp81 em{grid-column:2;font:italic 12px Georgia,serif;color:#ff9a8a}
+.ad81{flex:0 0 62px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px dashed #c9a24a;border-radius:6px;background:#1a120dcc;color:#e2c271;cursor:pointer}
+.ad81 b{font:700 24px Georgia,serif;line-height:1}.ad81 small{font:700 10px Georgia,serif;letter-spacing:2px}
+.ad81:hover{background:#3a4614;color:#f6eed8;border-style:solid}
+.ch81{flex:1;min-width:0;display:flex;flex-wrap:nowrap;gap:6px;align-items:stretch;overflow:hidden}
+.em81{align-self:center;font:italic 14px Georgia,serif;color:#b9a888;padding-left:6px}
+.cp81{flex:0 0 auto;max-width:190px;display:grid;grid-template-columns:auto 1fr;gap:0 7px;align-items:center;padding:4px 10px;border-radius:6px;border:1px solid #6b5a3a;border-left:4px solid #6b5a3a;background:#241812;color:#f1e3b8;cursor:pointer;text-align:left}
+.cp81 i{font-style:normal;font-size:20px;grid-row:1/3}
+.cp81 b{font:700 13.5px Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp81 small{font:12px Georgia,serif;color:#cdbb95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp81.g{border-left-color:#7fae4a}.cp81.a{border-left-color:#e0a13a}.cp81.e{border-left-color:#7a6a58;border-style:dashed;border-left-style:solid;opacity:.85}
+.cp81:hover{background:#3a2418;border-color:#e2c271}
+.mo81{flex:0 0 auto;align-self:center;padding:6px 10px;border-radius:14px;border:1px solid #c9a24a;background:#1a120d;color:#e2c271;font:700 13px Georgia,serif;cursor:pointer}
+.mo81[hidden],.cp81[hidden]{display:none}
+#hc81{position:fixed;z-index:60;width:440px;display:none;pointer-events:none;background:linear-gradient(#2c1b14,#1a100c);border:1px solid #c9a24a;border-radius:10px;box-shadow:0 0 0 3px #1a100c,0 0 0 4px #c9a24a66,0 18px 44px #000c;padding:14px 16px;color:#f1e3b8}
+#hc81.on{display:block}#hc81.pin{pointer-events:auto}
+.sh81h{display:flex;gap:12px;align-items:center;border-bottom:1px solid #c9a24a55;padding-bottom:8px;margin-bottom:8px}
+.sh81i{font-size:38px;line-height:1;width:58px;height:58px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6a1c20,#2a0d10);box-shadow:0 0 0 2px #c9a24a}
+.sh81h small{display:block;font:700 10.5px Georgia,serif;letter-spacing:3px;color:#e2c271}
+.sh81h b{font:700 23px "Didot","Bodoni MT",Georgia,serif;color:#f6eed8}
+.sh81d{font:italic 14px/1.4 Georgia,serif;color:#e4d6b4;margin:4px 0 8px}
+.sh81s{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.sh81s span{display:grid;grid-template-columns:auto auto;gap:0 6px;align-items:center;padding:4px 9px;border:1px solid #6b5a3a;border-radius:6px;background:#241812}
+.sh81s i{font-style:normal;font-size:20px;grid-row:1/3}.sh81s b{font:700 14px Georgia,serif;color:#e2c271}.sh81s small{font:11.5px Georgia,serif;color:#cdbb95}
+.sh81t{width:100%;border-collapse:collapse;font:13.5px/1.35 Georgia,serif}
+.sh81t th{text-align:left;vertical-align:top;white-space:nowrap;padding:4px 10px 4px 0;color:#e2c271;font-weight:700;border-top:1px solid #c9a24a22;width:1%}
+.sh81t td{padding:4px 0;border-top:1px solid #c9a24a22;color:#f1e3b8}
+.sh81t.lv{margin-top:8px}.sh81t.lv th,.sh81t.lv td{padding:3px 10px 3px 0;width:auto}
+.sh81n{font:italic 12.5px/1.35 Georgia,serif;color:#cdbb95;margin:6px 0 0}
+.sh81f{margin-top:8px;display:flex;justify-content:flex-end;font:italic 12px Georgia,serif;color:#b9a888}
+.cw81 .rw81{display:grid;grid-template-columns:230px 1fr;gap:10px;align-items:center;padding:7px 0;border-top:1px solid #c9a24a22;font:14.5px Georgia,serif}
+.cw81 .rw81>span{color:#e2c271;font-weight:700}.cw81 .rw81 u{text-decoration:none;color:#cdbb95;font-weight:400;margin-left:6px}
+.cw81 .rw81 select{max-width:100%;min-width:220px}
+.pl81{display:inline-flex;gap:6px;align-items:center;margin:2px 6px 2px 0;padding:2px 9px;border-radius:12px;border:1px solid #7fae4a88;background:#22301a}
+.pl81 a{cursor:pointer;color:#ff9a8a;text-decoration:none;font-weight:700}
+.nd81{margin:5px 0 0;font:14px Georgia,serif}.nd81.g{color:#a8d47a}.nd81.r{color:#ff9a8a}
+.ls81{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.ad81g{display:grid;grid-template-columns:1fr 440px;gap:18px;align-items:start}
+.ad81r{border-left:1px solid #c9a24a44;padding-left:16px}
+.ck81{display:inline-flex;gap:5px;align-items:center;margin:2px 12px 2px 0}
+.one81{display:block}.one81 .cc24{max-width:none}
+.btn62.rd62[disabled]{opacity:.75;cursor:not-allowed}
+/* People by rank */
+.pp81{display:grid;grid-template-columns:440px 1fr;gap:12px;min-height:420px;margin-top:2px}
+.pp81 .ps81{grid-auto-rows:32px;gap:4px}
+.pp81 .ps81 .st77{height:32px}
+.pp81 .q81{grid-column:1/-1;height:32px;box-sizing:border-box;padding:0 10px;border:1px solid #c9a24a;border-radius:6px;background:#0f0a08;color:#f3e2b4;font:14px Georgia,serif}
+.pp81 .sp81{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:0 4px;border-bottom:1px solid #c9a24a44;color:#e2c271}
+.pp81 .sp81 b{flex:1;font:700 11.5px Georgia,serif;letter-spacing:3px}
+.pp81 .sp81 a{cursor:pointer;font:13px Georgia,serif;color:#e4d6b4;text-decoration:none}.pp81 .sp81 a:hover{color:#fff;text-decoration:underline}
+.pp81 .rk81:not(.on){opacity:.8}.pp81 .rk81.on u::after{content:" ▾"}.pp81 .rk81:not(.on) u::after{content:" ▸"}
+.pp81 .rk81.nr{border-style:dashed;opacity:.7}
+.pp81 .no81{grid-column:1/-1;align-self:center;font:italic 13px Georgia,serif;color:#cdb991;padding-left:6px}
+.pm81{min-width:0;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:6px;padding:0}
+.gr81{display:flex;flex-direction:column;gap:6px;min-width:0}
+.gh81{display:flex;align-items:center;gap:10px;height:34px;flex:none;padding:0 12px;border:1px solid #c9a24a88;border-radius:6px;background:linear-gradient(90deg,#5a1a20,#2a1210 60%,#1a0f0c);color:#f6e7c1;cursor:pointer;text-align:left}
+.gh81 i{font-style:normal;font-size:19px}.gh81 b{font:700 15px Georgia,serif;letter-spacing:2px;text-transform:uppercase}
+.gh81 u{text-decoration:none;font:700 14px "Courier New",monospace;color:#e2c271;flex:1}
+.gh81 span{font:13px Georgia,serif;color:#e4d6b4}
+.gh81:hover{border-color:#e2c271}
+.gc81{display:grid;gap:6px;min-width:0}
+.pk81{--kc:#e2c271;position:relative;display:flex;align-items:center;gap:10px;min-width:0;padding:0 10px 0 8px;border:1px solid #5a2a26;border-left:4px solid var(--kc);border-radius:7px;background:linear-gradient(#231714,#150e0c);color:#d6c4a2;cursor:pointer;text-align:left;overflow:hidden}
+.pk81:hover{border-color:#e2c271;background:linear-gradient(#33211b,#1d1310)}
+.pk81 .fa81{flex:none;width:46px;height:52px;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px #b08a3e}
+.pk81 .fa81 svg{width:100%;height:100%;display:block}
+.pk81 .tx81{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.pk81 b{font:700 14.5px Georgia,serif;color:#f3e2b4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk81 small{font:12.5px Georgia,serif;color:#cdb991;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk81 .mt81{position:absolute;left:0;right:0;bottom:0;height:4px;background:#0008}
+.pk81 .mt81::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p);background:var(--oc)}
+.gc81.d1 .fa81{width:36px;height:40px}.gc81.d1 .pk81 b{font-size:13.5px}
+.gc81.d2 .pk81,.gc81.d3 .pk81{gap:8px;padding:0 8px 0 6px;border-radius:5px}
+.gc81.d2 .pk81 b{flex:none;max-width:60%;font-size:13px}.gc81.d2 .pk81 small{flex:1;min-width:0;font-size:12px}
+.gc81.d3 .pk81 b{font-size:12.5px;font-weight:400}
+.pk81.mo{justify-content:center;border-style:dashed;border-left-style:dashed;color:#e2c271;font:700 13px Georgia,serif}
+.em81b{margin:auto;display:flex;flex-direction:column;align-items:center;gap:8px;padding:30px;color:#e4d6b4;font:15px Georgia,serif}
+.em81b b{font:700 22px "Didot",Georgia,serif;color:#f3e2b4}
+/* the calendar */
+#cal81{position:absolute;z-index:2;width:76px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 2px;border:1px solid #c9a24a;border-radius:8px;background:linear-gradient(#3a1216,#1a0d0b 46%,#120a08);color:#f3e2b4;cursor:pointer;box-shadow:0 2px 8px #000a,inset 0 0 0 2px #1a0d0b,inset 0 0 0 3px #c9a24a44;overflow:visible}
+#cal81:hover{border-color:#f0d58a;box-shadow:0 0 14px #e2c27155,inset 0 0 0 2px #1a0d0b,inset 0 0 0 3px #c9a24a88}
+#cal81 small{font:700 11px Georgia,serif;letter-spacing:3px;color:#ffb3a3;margin-right:-3px}
+#cal81 b{font:900 34px/1 "Didot","Bodoni MT",Georgia,serif;color:#f6eed8}
+#cal81 u{text-decoration:none;font:700 12.5px Georgia,serif;letter-spacing:3px;color:#e2c271;margin-right:-3px}
+#cal81 i{font:13px "Courier New",monospace;font-style:normal;color:#e4d6b4}
+#cal81 em{position:absolute;right:-6px;top:-6px;min-width:20px;height:20px;border-radius:10px;background:#b3261e;color:#fff;font:700 12px/20px Georgia,serif;font-style:normal;text-align:center;box-shadow:0 0 0 1px #f0d58a}
+.cl81{display:grid;grid-template-rows:auto auto minmax(0,1.7fr) minmax(0,1fr);gap:10px;height:100%;min-height:0;color:#f1e3b8}
+.cal81p .cl81{height:min(860px,calc(100vh - 300px))}
+.cp81p{min-height:480px}
+.cy81{display:flex;align-items:center;gap:10px}
+.cy81>b{font:900 30px "Didot","Bodoni MT",Georgia,serif;color:#f6eed8;min-width:96px;text-align:center}
+.cb81{height:34px;min-width:38px;padding:0 10px;border:1px solid #c9a24a;border-radius:6px;background:#1a120d;color:#e2c271;font:700 14px Georgia,serif;cursor:pointer}
+.cb81:hover{background:#3a2418;color:#fff}.cb81.td{letter-spacing:2px}
+.cn81{margin-left:auto;font:italic 15px Georgia,serif;color:#e4d6b4}
+.cm81{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px}
+.mt81c{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 4px 9px;border:1px solid #5a3f32;border-radius:8px;background:linear-gradient(#241815,#170f0d);color:#d6c4a2;cursor:pointer;overflow:hidden}
+.mt81c small{font:11px "Courier New",monospace;letter-spacing:2px;color:#cdb991}
+.mt81c b{font:700 17px Georgia,serif;color:#f3e2b4}.mt81c u{text-decoration:none;font:700 12.5px "Courier New",monospace;color:#e2c271}
+.mt81c i{position:absolute;left:8px;right:8px;bottom:3px;height:3px;border-radius:2px;background:#0008}.mt81c i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);border-radius:2px;background:#7fae4a}
+.mt81c:hover{border-color:#e2c271}.mt81c.now{border-color:#c9a24a}
+.mt81c.on{background:linear-gradient(160deg,#6b4a14,#3a2710);border-color:#f0d58a;box-shadow:0 0 12px #e2c27144}
+.cg81{display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:6px;min-height:0;padding:10px 12px;border:1px solid #c9a24a44;border-radius:10px;background:#140d0acc}
+.ch81c{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;min-width:0}
+.ch81c>b{font:700 21px "Didot","Bodoni MT",Georgia,serif;color:#f6eed8;letter-spacing:1px}
+.ch81c>span:not(.pl81c){font:italic 14.5px Georgia,serif;color:#e4d6b4}
+.ch81c .btn62:first-of-type{margin-left:auto}
+.pl81c{padding:3px 11px;border:1px solid #6b5a3a;border-radius:12px;background:#1a120d;color:#e4d6b4;font:12.5px "Courier New",monospace;letter-spacing:1px;white-space:nowrap}
+.pl81c.g{border-color:#e2c271;color:#f6e7c1;background:#3a2710}
+button.pl81c{cursor:pointer}button.pl81c:hover{border-color:#e2c271}
+.cw81c{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cw81c span{text-align:center;font:700 11.5px Georgia,serif;letter-spacing:3px;color:#e2c271}
+.cd81{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:6px;min-height:0}
+.dy81{position:relative;min-height:0;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:5px 8px;border:1px solid #4a352a;border-radius:7px;background:#1b1310;color:#d6c4a2;cursor:pointer;overflow:hidden;text-align:left}
+.dy81.no{border:0;background:none;cursor:default}
+.dy81 b{font:700 14px "Courier New",monospace;color:#cdb991}
+.dy81.ev{border-color:#8a6d3a;background:linear-gradient(#2a1d17,#1b1310)}.dy81.ev b{color:#f3e2b4}
+.dy81.su b{color:#ffb3a3}
+.dy81.pa{opacity:.55}
+.dy81.td{border:2px solid #f0d58a;background:linear-gradient(160deg,#5a3f12,#2a1d10);box-shadow:0 0 14px #e2c27155;opacity:1}
+.dy81 em{position:absolute;right:7px;top:6px;font:700 10px Georgia,serif;font-style:normal;letter-spacing:2px;color:#f0d58a}
+.dy81.on{outline:2px solid #fff;outline-offset:-2px}
+.dy81:hover{border-color:#e2c271}
+.dy81 span{display:flex;gap:3px;align-items:center;min-height:20px}
+.dy81 span i{font-style:normal;font-size:17px;line-height:1}
+.dy81 span i.mo{font:700 11px Georgia,serif;color:#e2c271}
+.cu81{display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px;min-height:0;padding:10px 12px;border:1px solid #c9a24a88;border-radius:10px;background:linear-gradient(#2a1c12cc,#170f0bcc)}
+.cu81 .ch81c>b{font:700 15px Georgia,serif;letter-spacing:3px;color:#e2c271}
+.cc81{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));grid-auto-rows:66px;gap:8px;align-content:start;min-height:0;overflow:hidden}
+.ce81{display:grid;grid-template-columns:38px auto minmax(0,1fr);grid-template-rows:auto auto;gap:1px 8px;align-items:center;padding:6px 10px;border:1px solid #6b5a3a;border-left:4px solid #c9a24a;border-radius:7px;background:linear-gradient(#241815,#170f0d);color:#d6c4a2;cursor:pointer;text-align:left;min-width:0;height:66px;box-sizing:border-box}
+.ce81[hidden]{display:none}
+.ce81 i{grid-row:1/3;font-style:normal;font-size:26px;text-align:center}
+.ce81 b{grid-column:2/4;font:700 14.5px Georgia,serif;color:#f3e2b4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ce81 small{font:12.5px "Courier New",monospace;color:#e2c271;white-space:nowrap}
+.ce81 span{grid-column:3;font:12.5px Georgia,serif;color:#cdb991;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ce81.hot{border-left-color:#e0574a}.ce81.wat{border-left-color:#e0a13a}.ce81.calm{border-left-color:#7fae4a}
+.ce81:hover{border-color:#e2c271;background:linear-gradient(#33211b,#1d1310)}
+.ce81.mo{border-style:dashed;border-left-style:dashed}
+.no81c{grid-column:1/-1;align-self:center;font:italic 14.5px Georgia,serif;color:#e4d6b4}
+/* the dinner table */
+.dn81{display:grid;grid-template-columns:minmax(0,1fr) 470px;gap:14px;min-height:460px}
+.dr81{position:relative;container-type:size;min-height:0;border:2px solid #8a6d2c;border-radius:12px;background:radial-gradient(ellipse at center,#4a1e14 0,#2a120c 60%,#140a06 100%);overflow:hidden}
+.dr81::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(#0000 0 25%,#0003 0 50%) 0 0/72px 72px;opacity:.55}
+.tb81{position:absolute;left:11%;right:11%;top:27%;bottom:27%;border-radius:70px;background:linear-gradient(#6b3d1e,#4a2812);box-shadow:inset 0 0 0 7px #3a1e0e,inset 0 0 70px #000a,0 16px 34px #000c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqh}
+.tb81::before{content:"";position:absolute;left:5%;right:5%;top:14%;bottom:14%;border-radius:14px;background:repeating-linear-gradient(90deg,#b3261e22 0 2px,transparent 2px 26px),repeating-linear-gradient(0deg,#b3261e22 0 2px,transparent 2px 26px),#efe4cb;box-shadow:inset 0 0 0 3px #b3261e55,0 2px 8px #0008}
+.tc81{position:absolute;inset:0;pointer-events:none}
+.cd81f{position:absolute;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:radial-gradient(circle,#fff6c9 0 22%,#ffc94a 42%,#ff7a1a 64%,#c9a24a 66% 100%);box-shadow:0 0 18px 8px #ffb43a66;animation:flick81 1.9s ease-in-out infinite alternate}
+.cd81f:nth-child(1){left:8.5%}.cd81f:nth-child(2){left:91.5%;animation-delay:-.8s}.cd81f:nth-child(3){display:none}
+.tp81d{position:relative;z-index:1;display:flex;gap:2.2cqw;justify-content:center}
+.dr81 .pl26b{width:min(168px,24cqh);padding:8px;background:radial-gradient(circle,#fbf6ea 0 56%,#e9dcc0 57% 66%,#fbf6ea 67%);color:#2a160c;box-shadow:0 5px 12px #0009,inset 0 0 0 2px #c9a24a}
+.dr81 .pl26b b{font:700 min(15px,2.2cqh) Georgia,serif;color:#4a160f}.dr81 .pl26b .dnv26{font:700 min(15px,2.2cqh) Georgia,serif;color:#2a160c}
+.dr81 .pl26b .plt26 span{font-size:min(30px,4.4cqh)}
+.dr81 .pl26b.hot{box-shadow:0 0 0 4px #b5281f,0 5px 12px #0009}
+.tq81{position:relative;z-index:1;margin:0;font:italic min(16px,2.4cqh) Georgia,serif;color:#4a160f;background:#efe4cbdd;padding:2px 12px;border-radius:10px}
+.se81{position:absolute;transform:translate(-50%,-50%);width:min(88px,calc(60cqw / var(--n)),12cqh);display:flex;flex-direction:column;align-items:center;gap:3px;padding:0;background:none;border:0;cursor:pointer;color:#f3e2b4}
+.se81.t{flex-direction:column-reverse}
+.se81.hd{width:min(104px,14cqh)}
+.sf81{display:block;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#1a100c;box-shadow:0 0 0 2px #c9a24a,0 5px 12px #000b}
+.sf81 svg{width:100%;height:100%;display:block}
+.se81 b{font:700 12.5px Georgia,serif;white-space:nowrap;text-shadow:0 1px 3px #000,0 0 6px #000}
+.se81.hd b{font-size:14.5px;color:#f0d58a}
+.se81.sp .sf81{box-shadow:0 0 0 3px #7fae4a,0 0 14px #7fae4a88,0 5px 12px #000b}
+.se81:hover .sf81{box-shadow:0 0 0 3px #f0d58a,0 0 16px #e2c27188}
+.sb81{position:absolute;right:-8px;top:-6px;font-style:normal;font-size:19px;filter:drop-shadow(0 1px 2px #000)}
+.se81.t .sb81{top:auto;bottom:-6px}
+.da81,.ca81{display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0;overflow:hidden}
+.dh81{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1px solid #c9a24a;border-radius:8px;background:linear-gradient(90deg,#5a1a20,#2a1210)}
+.dh81>span{font-size:34px}.dh81 small{display:block;font:700 10.5px Georgia,serif;letter-spacing:3px;color:#e2c271}
+.dh81 b{display:block;font:700 19px "Didot","Bodoni MT",Georgia,serif;color:#f6eed8}.dh81 u{text-decoration:none;font:italic 13.5px Georgia,serif;color:#e4d6b4}
+.dl81{padding:10px 12px;border:1px solid #6b5a3a;border-radius:8px;background:#170f0dcc;min-height:0;overflow:hidden}
+.dl81 h4,.da81 .tdl33 h4{margin:0 0 6px;font:700 12.5px Georgia,serif;letter-spacing:2px;color:#e2c271}
+.dl81 p{margin:4px 0;font:14px/1.35 Georgia,serif;color:#f1e3b8}.dl81 p span{margin-right:6px}
+.dl81 .btn62{margin-top:6px}
+.mu81{font:italic 14px/1.4 Georgia,serif;color:#e4d6b4;margin:4px 0}
+.dt81{min-height:0;overflow:hidden}.dt81 .tdl33{margin:0}
+/* the nave */
+.ch81w{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:14px;min-height:440px}
+.nvw81{min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.nv81{position:relative;flex:none;width:1540px;height:640px;box-sizing:border-box;display:grid;grid-template-rows:72px minmax(0,1fr) 72px;border:10px solid #5d5148;border-radius:22px 240px 240px 22px / 22px 50% 50% 22px;background:repeating-conic-gradient(#3b2d23 0 25%,#32251c 0 50%) 0 0/52px 52px;box-shadow:inset 0 0 0 4px #2a211b,inset 0 0 110px #000d,0 10px 30px #000c;overflow:hidden}
+.wl81{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:0 300px 0 60px;background:linear-gradient(#4d423a,#3a302a)}
+.wl81.t{border-bottom:3px solid #6b5d50}.wl81.b{border-top:3px solid #6b5d50}
+.pt81{position:relative;width:60px;height:42px;border:3px solid #c9a24a;box-shadow:0 2px 6px #000a,inset 0 0 0 1px #6b4a12}
+.pt81 i{position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,#f1d9a8 0 11%,transparent 12%),radial-gradient(ellipse at 50% 100%,#2a160c 0 38%,transparent 40%),linear-gradient(#27406b,#6b2a2a)}
+.pt81.c2 i{background:radial-gradient(circle at 38% 36%,#f1d9a8 0 10%,transparent 11%),radial-gradient(circle at 64% 44%,#e8caa0 0 9%,transparent 10%),linear-gradient(#5a3a16,#2a3a1a)}
+.pt81.c3 i{background:radial-gradient(circle at 50% 40%,#ffe9a8 0 16%,#c9a24a55 17% 30%,transparent 31%),linear-gradient(#6b1c20,#2a0d10)}
+.pt81.c4 i{background:radial-gradient(circle at 50% 34%,#f1d9a8 0 10%,transparent 11%),linear-gradient(90deg,transparent 46%,#3a1e0e 46% 54%,transparent 54%),linear-gradient(#7a6a48,#3a3020)}
+.pt81.c5 i{background:radial-gradient(circle at 44% 40%,#f1d9a8 0 10%,transparent 11%),radial-gradient(ellipse at 50% 90%,#f6eed8 0 30%,transparent 32%),linear-gradient(#1c3a4a,#14202a)}
+.pt81 b{position:absolute;left:0;right:0;bottom:-16px;text-align:center;font:700 10px Georgia,serif;color:#e2c271}
+.wl81.b .pt81 b{bottom:auto;top:-16px}
+.sg81{width:36px;height:54px;border:3px solid #2a211b;border-radius:18px 18px 3px 3px;background:conic-gradient(from 20deg,#b3261e,#e0a13a,#2e7d5a,#2a5fa8,#7a3a9a,#b3261e);box-shadow:0 0 16px 4px #e0a13a55,inset 0 0 0 1px #000}
+.sg81.g2{background:conic-gradient(from 140deg,#2a5fa8,#7fae4a,#e0a13a,#b3261e,#2a5fa8);box-shadow:0 0 16px 4px #2a5fa855,inset 0 0 0 1px #000}
+.sg81.g3{background:conic-gradient(from 260deg,#7a3a9a,#b3261e,#e2c271,#2e7d5a,#7a3a9a);box-shadow:0 0 16px 4px #7a3a9a55,inset 0 0 0 1px #000}
+.sx81{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#f1ece2 0 34%,#b9b0a2 36% 58%,#6b6258 60%);box-shadow:0 0 0 2px #c9a24a,0 0 14px #f0d58a66,0 3px 8px #000a}
+.sx81 i{font-style:normal;font-size:15px;color:#6b4a12}
+.vr81{width:92px;display:grid;grid-template-columns:repeat(5,1fr);gap:7px 8px;justify-items:center;padding:8px 8px;border-radius:6px;background:linear-gradient(#1c1612,#0f0b09);box-shadow:0 0 0 2px #4a3a2a,0 0 22px 6px #ffb43a33}
+.fl81c{display:inline-block;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle,#fff6c9 0 25%,#ffc94a 45%,#ff7a1a 70%,transparent 72%);box-shadow:0 0 9px 3px #ffb43a99;animation:flick81 1.7s ease-in-out infinite alternate}
+.fl81c:nth-child(2n){animation-duration:1.3s;animation-delay:-.4s}.fl81c:nth-child(3n){animation-duration:2.1s;animation-delay:-1.1s}.fl81c:nth-child(5n){animation-duration:1.1s;animation-delay:-.7s}
+.fl81c.r{background:radial-gradient(circle,#ffd0c9 0 25%,#ff4a3a 50%,#a80f0f 72%,transparent 74%);box-shadow:0 0 10px 4px #ff3a2a88}
+@keyframes flick81{0%{opacity:.62;transform:scale(.82) translate(0,0)}35%{opacity:1;transform:scale(1.12) translate(.5px,-.5px)}70%{opacity:.8;transform:scale(.94) translate(-.5px,0)}100%{opacity:1;transform:scale(1.18) translate(0,-.6px)}}
+@keyframes glow81{0%{opacity:.16}100%{opacity:.42}}
+.lt81{position:absolute;z-index:1;width:230px;height:130px;border-radius:50%;filter:blur(22px);pointer-events:none;animation:glow81 7s ease-in-out infinite alternate}
+.lt81.a{left:300px;top:80px;background:radial-gradient(ellipse,#e0a13a,#b3261e 55%,transparent 72%)}
+.lt81.b{left:860px;top:80px;background:radial-gradient(ellipse,#2a5fa8,#7fae4a 55%,transparent 72%);animation-delay:-3s}
+.lt81.c{left:300px;bottom:80px;background:radial-gradient(ellipse,#7a3a9a,#b3261e 55%,transparent 72%);animation-delay:-5s}
+.lt81.d{left:860px;bottom:80px;background:radial-gradient(ellipse,#e2c271,#2e7d5a 55%,transparent 72%);animation-delay:-1.5s}
+.nb81{position:relative;display:grid;grid-template-columns:110px minmax(0,1fr) 360px;min-height:0}
+.dz81{position:relative;z-index:2}
+.door81{position:absolute;left:-6px;top:50%;margin-top:-34px;width:26px;height:68px;border-radius:0 8px 8px 0;background:linear-gradient(90deg,#3a1e0e,#6b3d1e);box-shadow:0 0 0 2px #c9a24a;font-size:0}
+.font81{position:absolute;left:58px;top:26px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,#8fc4e6 0 44%,#d9d2c4 46% 70%,#8a8072 72%);box-shadow:0 3px 8px #000a}
+.conf81{position:absolute;left:14px;bottom:18px;width:64px;height:44px;border-radius:5px;background:linear-gradient(#5a3418,#3a1e0e);box-shadow:0 0 0 2px #2a160a,0 3px 8px #000a;display:flex;align-items:center;justify-content:center;color:#c9a24a;font-size:20px}
+.pw81{position:relative;display:flex;gap:6px;align-items:stretch;padding:12px 6px;min-width:0}
+.ai81{position:absolute;left:-110px;right:-150px;top:50%;height:46px;margin-top:-23px;background:linear-gradient(#7a1418,#5a0d10);box-shadow:inset 0 3px 0 #c9a24a,inset 0 -3px 0 #c9a24a,0 0 14px #0008}
+.pc81{position:relative;z-index:2;flex:1;min-width:0;display:flex;flex-direction:column;gap:58px}
+.bn81{flex:1;width:26px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;border-radius:5px;background:linear-gradient(90deg,#4a2a12,#7a4a24 45%,#5a3418);box-shadow:3px 0 0 #2a160a,0 3px 8px #0009}
+.hd81{flex:none;display:block;width:36px;height:36px;border-radius:50%;box-sizing:border-box}
+.hd81.f{padding:0;border:0;overflow:hidden;background:#1a100c;box-shadow:0 0 0 2px #e2c271,0 2px 6px #000;cursor:pointer}
+.hd81.f svg{width:100%;height:100%;display:block}
+.hd81.f.lu{box-shadow:0 0 0 3px #7fae4a,0 0 12px #7fae4a99}.hd81.f.no{box-shadow:0 0 0 3px #fff,0 0 10px #fff8}
+.hd81.f:hover{box-shadow:0 0 0 3px #fff,0 0 12px #e2c271}
+.hd81.f.sw{display:inline-block;width:16px;height:16px;vertical-align:-3px;background:#3a2418}
+.hd81.p1,.hd81.p2,.hd81.p3,.hd81.p4,.hd81.p5{width:26px;height:26px;margin:5px;background:radial-gradient(circle at 60% 50%,#2a1c14 0 46%,#6b6258 48%);box-shadow:-6px 0 0 -1px #4a4038,0 2px 4px #000a;opacity:.9}
+.hd81.p2{background:radial-gradient(circle at 60% 50%,#8a8a8a 0 46%,#4a4a52 48%);box-shadow:-6px 0 0 -1px #33333a,0 2px 4px #000a}
+.hd81.p3{background:radial-gradient(circle at 60% 50%,#5a3a1c 0 46%,#7a5a48 48%);box-shadow:-6px 0 0 -1px #5a3a30,0 2px 4px #000a}
+.hd81.p4{background:radial-gradient(circle at 60% 50%,#1a1a1a 0 46%,#3a4a5a 48%);box-shadow:-6px 0 0 -1px #2a3642,0 2px 4px #000a}
+.hd81.p5{background:radial-gradient(circle at 60% 50%,#c9c2b4 0 46%,#5a4a52 48%);box-shadow:-6px 0 0 -1px #42363c,0 2px 4px #000a}
+.hd81.e{visibility:hidden}
+.lg81 .hd81{display:inline-block;margin:0 4px 0 0;vertical-align:-6px;width:18px;height:18px;box-shadow:none}
+.az81{position:relative;z-index:2;background:linear-gradient(90deg,transparent 0 34px,#ffffff0b 34px 70px,#ffffff16 70px)}
+.rail81{position:absolute;left:14px;top:26px;bottom:26px;width:7px;border-radius:3px;background:linear-gradient(#c9a24a,#c9a24a 38%,transparent 38% 62%,#c9a24a 62%)}
+.amb81{position:absolute;left:52px;top:64px;width:40px;height:40px;border-radius:8px 8px 20px 20px;background:linear-gradient(#5a3418,#3a1e0e);box-shadow:0 0 0 2px #c9a24a,0 3px 8px #000a;display:flex;align-items:center;justify-content:center;font-size:18px}
+.pr81{position:absolute;left:104px;top:50%;margin-top:-20px;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 62% 50%,#d9c9a8 0 24%,#2e7d5a 26% 62%,#f6eed8 64%);box-shadow:0 0 0 2px #c9a24a,0 3px 8px #000a}
+.sv81{position:absolute;left:112px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 62% 50%,#3a2418 0 30%,#f6eed8 32%);box-shadow:0 2px 5px #000a}
+.sv81.a{top:128px}.sv81.b{bottom:128px}
+.at81{position:absolute;left:166px;top:50%;margin-top:-108px;width:58px;height:216px;border-radius:5px;background:linear-gradient(90deg,#fbf6ea,#e9dcc0);box-shadow:0 0 0 3px #c9a24a,0 0 30px 6px #ffb43a33,0 5px 14px #000b;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}
+.at81 b{font:900 30px Georgia,serif;color:#b08a35}
+.tab81{position:absolute;left:252px;top:50%;margin-top:-24px;width:34px;height:48px;border-radius:17px 17px 4px 4px;background:linear-gradient(#f0d58a,#b08a35);box-shadow:0 0 0 2px #6b4a12,0 0 16px #f0d58a88;display:flex;align-items:flex-start;justify-content:center}
+.tab81 .fl81c{margin-top:-14px}
+.flw81{position:absolute;left:238px;font-size:24px}.flw81.a{top:120px}.flw81.b{bottom:120px}
+.crx81{position:absolute;right:2px;top:50%;margin-top:-44px;font:900 74px/88px Georgia,serif;color:#f0d58a;text-shadow:0 0 22px #ffb43a,0 3px 6px #000}
+.sm81{margin:0;padding:10px 14px;border-left:4px solid #c9a24a;background:#170f0dcc;font:italic 16px/1.45 Georgia,serif;color:#f6eed8}
+.cn81b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.cn81b span{padding:4px 6px;border:1px solid #6b5a3a;border-radius:6px;background:#140d0a;font:12px Georgia,serif;color:#cdb991;text-align:center}.cn81b b{display:block;font:700 17px "Didot",Georgia,serif;color:#f0d58a}
+.big81{font-size:17px!important;padding:12px 14px!important;letter-spacing:1px}
+.ok81{margin:0;padding:10px 12px;border:1px solid #7fae4a;border-radius:8px;background:#22301a;color:#d8f0b8;font:15px Georgia,serif}
+.lg81{margin-top:auto;display:grid;gap:6px;padding:10px 12px;border:1px solid #6b5a3a;border-radius:8px;background:#170f0dcc;font:13.5px Georgia,serif;color:#e4d6b4}
+/* Hearts in lanes */
+.hr81{display:grid;grid-template-rows:repeat(6,minmax(0,1fr));gap:7px;min-height:420px}
+.ln81{display:flex;gap:8px;align-items:stretch;min-height:0;min-width:0;padding:5px;border:1px solid #c9a24a33;border-radius:8px;background:linear-gradient(90deg,#2a1a14cc,#1a100ccc)}
+.lh81{flex:0 0 220px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:4px 12px;border:1px solid #c9a24a;border-radius:6px;background:radial-gradient(120% 140% at 0 0,#5a1a20,#22140e);color:#f1e3b8;cursor:pointer;text-align:left}
+.lh81 i{font-style:normal;font-size:26px}.lh81 b{font:700 15px Georgia,serif}.lh81 u{text-decoration:none;font:900 21px "Didot",Georgia,serif;color:#e2c271}
+.lh81:hover{box-shadow:0 0 0 2px #e2c27155}
+.lr81{flex:1;min-width:0;display:flex;gap:8px;align-items:center;overflow:hidden}
+.hb81{position:relative;flex:none;display:flex;align-items:center;box-sizing:border-box;height:100%;max-height:88px;padding:4px 26px 4px 8px;border:1px solid #6b5a3a;border-radius:8px;background:linear-gradient(#241815,#170f0d)}
+.hb81[hidden]{display:none}
+.hf81{display:flex;flex-direction:column;align-items:center;gap:2px;width:60px;padding:0;background:none;border:0;color:#f3e2b4;cursor:pointer}
+.hf81 svg{width:46px;height:46px;border-radius:6px;box-shadow:0 0 0 1px #b08a3e;display:block}
+.hf81:hover svg{box-shadow:0 0 0 2px #f0d58a}
+.hf81 b{max-width:62px;font:12px Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hl81{position:relative;min-width:64px;align-self:stretch;display:flex;align-items:center;justify-content:center;padding:0 2px}
+.hl81::before{content:"";position:absolute;left:-4px;right:-4px;top:calc(50% - 9px);border-top:2px solid #c9a24a}
+.hl81 u{position:relative;transform:translateY(-8px);text-decoration:none;padding:1px 7px;border:1px solid #c9a24a88;border-radius:10px;background:#1c1210;font:700 12px "Courier New",monospace;color:#f6e7c1;white-space:nowrap}
+.hc81c{position:absolute;right:4px;top:3px;font-style:normal;font-size:16px;line-height:1}
+.hb81.lk .hl81::before{border-color:#7fae4a}.hb81.dt .hl81::before{border-color:#e0574a}
+.hb81.bad{border-color:#b3261e;background:linear-gradient(#3a1512,#1d0d0b)}.hb81.bad .hl81::before{border-top-style:dashed;border-color:#e0574a}.hb81.bad .hl81 u{color:#ffb3a3;border-color:#e0574a88}
+.hx81{position:absolute;right:3px;bottom:3px;width:19px;height:19px;padding:0;border-radius:50%;border:1px solid #e0574a;background:#2a0d0b;color:#ff9a8a;font-size:10px;cursor:pointer}
+.hd81b{display:flex;flex-direction:column;align-items:center;gap:2px;padding:2px 6px;border:1px solid #c9a24a;border-radius:6px;background:#1a120d;color:#e2c271;cursor:pointer}
+.hd81b b{font:700 10px Georgia,serif;letter-spacing:1px}
+.hm81{flex:none}
+@media (prefers-reduced-motion:reduce){.fl81c,.cd81f,.lt81{animation:none!important}}
+/* the collection plate */
+.dp81{margin-top:auto;padding:10px 12px;border:1px solid #c9a24a;border-radius:8px;background:linear-gradient(#2a1c12,#170f0b);min-height:0}
+.dp81 h4{margin:0 0 7px;font:700 12.5px Georgia,serif;letter-spacing:2px;color:#e2c271}
+.db81{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.dv81{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 2px;border:1px solid #6b5a3a;border-radius:6px;background:#1a120d;color:#e4d6b4;cursor:pointer}
+.dv81 i{font-style:normal;font-size:19px}.dv81 b{font:700 12.5px "Courier New",monospace}
+.dv81:hover{border-color:#e2c271}.dv81.on{background:linear-gradient(160deg,#3a4614,#22301a);border-color:#a8d47a;color:#f6eed8;box-shadow:0 0 10px #7fae4a55}
+.de81{margin:7px 0 6px;font:13.5px/1.35 Georgia,serif;color:#e4d6b4}.de81 b{color:#f0d58a}.de81.bad{color:#ffb3a3}
+.ds81{display:flex;gap:6px;margin-bottom:6px}.ds81 span{flex:1;padding:4px 6px;border:1px solid #6b5a3a;border-radius:6px;background:#140d0a;font:12px Georgia,serif;color:#cdb991;text-align:center}
+.ds81 b{display:block;font:700 16px "Didot",Georgia,serif;color:#f6eed8}
+.ml81{display:grid;grid-template-columns:1fr 1fr;gap:3px 5px}
+.mr81{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:6px;align-items:center;padding:2px 8px 4px;border:1px solid #4a352a;border-radius:5px;background:#140d0a;overflow:hidden}
+.mr81 i{font-style:normal;font-size:14px;text-align:center}.mr81 b{font:13px Georgia,serif;color:#f1e3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mr81 u{text-decoration:none;font:700 11.5px "Courier New",monospace;color:#e2c271}
+.mr81 span{position:absolute;left:0;bottom:0;height:2px;width:var(--p);background:#c9a24a}
+.mr81.ok{border-color:#7fae4a88;background:#1c2616}.mr81.ok i{color:#a8d47a;font-weight:700}.mr81.ok span{background:#7fae4a}.mr81.ok u{color:#a8d47a}
+/* the Organigram's made men, quests in the MISSIONS popup */
+.pa26 .opl26{display:flex;align-items:center;justify-content:center;gap:12px}
+.pa26 .opl26 u{text-decoration:none;font:700 15px "Courier New",monospace;letter-spacing:0;padding:1px 9px;border:1px solid currentColor;border-radius:11px}
+.pa26 .opl26 small{font:italic 14px Georgia,serif;letter-spacing:0;opacity:.85}
+.fb81{width:26px;height:26px;border-radius:50%;border:1px solid #6b4a12;background:#1a1210;color:#f3e3b4;font:700 16px/22px Georgia,serif;cursor:pointer;padding:0}
+.fb81:hover{background:#6e1a17}
+.pa26 .opr26[hidden]{display:none!important}
+.pa26 .mm81{position:relative;padding-bottom:26px}
+.cpo81{position:absolute;left:50%;bottom:0;transform:translateX(-50%);white-space:nowrap;padding:2px 9px;border:1px solid #3a4614;border-radius:10px;background:#3a4614;color:#f6eed8;font:700 11.5px Georgia,serif;letter-spacing:1px;cursor:pointer}
+.cpo81:hover{background:#56681c}
+.em81o{margin:6px 0;max-width:900px;text-align:center;font:italic 15px Georgia,serif;color:inherit}
+.q81m{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #c9a24a44}
+.q81m a{cursor:pointer;color:#e2c271;text-decoration:underline}
+#ms78 .q81b{position:absolute;left:-6px;top:-7px;padding:0 6px;height:19px;border-radius:10px;background:#3a2710;border:1px solid #e2c271;color:#f6e7c1;font:700 11px/18px Georgia,serif;text-decoration:none}
+/* end v81 css */
 </style>
 </body>
 </html>
