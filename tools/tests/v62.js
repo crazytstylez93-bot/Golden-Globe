@@ -43,4 +43,15 @@ await p.evaluate(()=>{$("#modal #alClose").click();});await p.waitForTimeout(150
 r=await p.evaluate(()=>{$("#modal").classList.remove("on");STK32.length=0;manage("codex","A–Z");const v=$("#v-codex"),n=v.querySelectorAll(".az62x").length;v.querySelector('[data-azk62="org"]').click();const orgs=$$("#v-codex .az62x").length;
 	$('#v-codex [data-azl62="B"]').click();const b=$$("#v-codex .az62x b").every(x=>/^[^A-Za-z]*B/i.test(x.textContent));$("#v-codex .az62x")?.click();return {sub:SUBS.codex[0],n,orgs,b,file:$("#modal.on")!=null};});
 ok(r.sub==="Encyclopedia"&&r.n>100&&r.orgs>5&&r.b&&r.file,`A–Z: ${r.n} cards, ${r.orgs} organisations, the letter B filters, a card opens its file`);
+/* 6. part 2: power cards, the household file, the ledger in columns, the person file's ties */
+r=await p.evaluate(()=>{$("#modal").classList.remove("on");STK32.length=0;manage("under","Rankings");const v=$("#v-under"),cards=v.querySelectorAll(".pw62").length,ops=v.querySelectorAll(".pw62 .op62").length;
+	v.querySelector('[data-pw62="hos"]').click();const hos=$$("#v-under .pw62").every(c=>/HOSTILE|COLD/.test(c.textContent));$('#v-under [data-pw62="all"]').click();$("#v-under .pw62[data-o34]").click();return {cards,ops,hos,file:!!$("#modal.on")};});
+ok(r.cards>10&&r.ops===r.cards-1&&r.hos&&r.file,`power cards: ${r.cards} cards with the opinion bar, the hostile chip filters, a card opens the file`);
+r=await p.evaluate(()=>{$("#modal").classList.remove("on");STK32.length=0;manage("crew","Family");const b=$("#v-crew [data-hh62]");b&&b.click();return {btn:!!b,h:$("#modal.on .hd62 h3")?.textContent,boxes:$$("#modal.on .hm62").length,ties:$$("#modal.on .ti62").length};});
+ok(r.btn&&r.boxes>0,`🏡 Household file: ${r.h}, ${r.boxes} members, ${r.ties} ties`);
+r=await p.evaluate(()=>{$("#modal").classList.remove("on");STK32.length=0;G.ui.lc62={n:6,o:{}};manage("fin","The Books");const v=$("#v-fin"),cols=v.querySelectorAll(".lc62 thead th").length,r0=v.querySelectorAll(".lc62 tbody tr").length;v.querySelector('[data-lco62="catto"]').click();const r1=$$("#v-fin .lc62 tbody tr").length;
+	$('#v-fin [data-lcn62="12"]').click();const c12=$$("#v-fin .lc62 thead th").length;$("#v-fin .lc62 thead th[data-ol36]").click();return {cols,r0,r1,c12,led:G.v36.led.length,pop:!!$("#modal.on")};});
+ok(r.cols===Math.min(6,r.led)+2&&r.r1>r.r0&&r.c12===Math.min(12,r.led)+2&&r.pop,`ledger in columns: ${r.cols-2} months + so far, a fold adds ${r.r1-r.r0} rows, 12 months, a month's head opens its ledger`);
+r=await p.evaluate(()=>{$("#modal").classList.remove("on");STK32.length=0;prof24("Aunt Sofia Virelli");return {chips:$$("#modal.on .pc49 .cx62").length,bars:$$("#modal.on .pc49 .mo62").length};});
+ok(r.chips>0&&r.bars>0,`person file: ${r.chips} tie chips, ${r.bars} opinion bars`);
 console.log(errs.length?"FAIL errors "+errs.slice(0,5).join(" | "):"no errors");await b.close();})();

@@ -22659,6 +22659,108 @@ TILE26["codex|A–Z"]=()=>{try{return [az62().length+" entries"];}catch(e){retur
 TUTOR["codex|A–Z"]="The Encyclopedia lists everyone we know and everything in the game from A to Z: people (family, crew, contacts, project contacts), organisations, buildings, vehicles, products and places. Type to search, click a letter to jump, pick a kind; a card opens the real thing — the person page, the organisation file, the buy window, the vehicle, the officials of a place.";
 {const _up=upgrade;upgrade=function(o){o=_up(o);try{const u=o.ui||{};if(u.sub&&u.sub.codex==="Search")u.sub.codex="Encyclopedia";}catch(e){}return o;};}
 
+
+/* ---------- v62: the power cards (Underworld › Power › Rankings; owner's Vespara power cards) ----------
+   The old three lists become cards: Bone 17 first, then every gang of Los Angeles with its rank, emblem, share of the street (a ring),
+   districts, patron, wars and our relation as one bar from hostile to warm; the patrons as smaller cards; the world standings as rows.
+   Chips filter (all · warm · hostile · at war). A card opens the organisation's file (org34, through stack32). */
+function op62(v,lab){/* the opinion bar: −100 hostile … +100 warm, one marker */const p=clamp((v+100)/2,0,100);return `<div class="op62"${lab?` data-tip="${esc(lab)}"`:""}><div class="opb62"><i style="left:${p}%"></i></div><div class="opl62"><span>HOSTILE</span><span>COLD</span><span>NEUTRAL</span><span>WARM</span></div></div>`;}
+function relW62(v){return v<=-50?["HOSTILE","hot"]:v<=-15?["COLD","wat"]:v<15?["NEUTRAL","dim"]:v<50?["WARM","qui"]:["FRIENDLY","calm"];}
+function pw62Card(x,i,max,tot){const F=FAC[x.f]||{n:x.f,em:"🔫",c:"#888",tier:1},rel=relOf(x.f),[rw,rl]=relW62(rel),wars=(G.ai16&&G.ai16.wars||[]).filter(w=>!w.end&&(w.a===x.f||w.b===x.f)),pat=chain(x.f).slice(1),al=al34(x.f).filter(k=>FAC[k]),en=en34(x.f).filter(k=>FAC[k]);
+	const share=tot?x.p/tot*100:0;
+	return `<div class="pw62" data-o34="${esc(x.f)}" style="--fc:${F.c||"#888"}">
+		<div class="pwt62"><span class="rk62">#${i+1}</span><span class="em62">${F.em||"🔫"}</span><div class="tx62"><b>${esc(F.n)}</b><small>${"⚡".repeat(F.tier||1)} · ${x.d} district${x.d===1?"":"s"}</small></div>${ring62(share*2.5,share.toFixed(1)+"%","street",F.c,64)}</div>
+		${bar62([[max?x.p/max*100:0,F.c||V62.lv.gold,Math.round(x.p)+" power"]],6)}
+		<div class="pwr62"><span>${k62("Answers to")} ${pat.length?pat.map(p=>esc(FAC[p].n)).join(" → "):`<i class="ind62">Independent</i>`}</span></div>
+		<div class="pwr62">${chip62(rw,rl)}${wars.length?chip62("⚔️ AT WAR ×"+wars.length,"hot"):""}${al.length?chip62("🤝 "+al.length,"dim",al.map(k=>FAC[k].n).join(", ")):""}${en.length?chip62("🗡️ "+en.length,"dim",en.map(k=>FAC[k].n).join(", ")):""}</div>
+		${op62(rel,"Our relation "+(rel>0?"+":"")+rel)}</div>`;}
+function rankPage62(){const U=G.ui.pw62=G.ui.pw62||{f:"all"},pw=laPower(),tot=pw.reduce((s,x)=>s+x.p,0),b17=Object.values(G.b17power||{}).reduce((s,v)=>s+(+v||0),0),b17d=Object.values(G.b17power||{}).filter(v=>v>0).length,max=Math.max(1,b17,...pw.map(x=>x.p));
+	const W=(G.ai16&&G.ai16.wars||[]).filter(w=>!w.end),warm=pw.filter(x=>relOf(x.f)>=15).length,hos=pw.filter(x=>relOf(x.f)<=-15).length,atW=pw.filter(x=>W.some(w=>w.a===x.f||w.b===x.f)).length;
+	const rows=rivalRanks55(),me=rows.findIndex(r=>r.id==="catt"),top=Math.max(1,...rows.map(r=>r.p));
+	const keep=x=>U.f==="all"||(U.f==="warm"&&relOf(x.f)>=15)||(U.f==="hos"&&relOf(x.f)<=-15)||(U.f==="war"&&W.some(w=>w.a===x.f||w.b===x.f));
+	let h=head10("under","Underworld","Who rules the streets, who they answer to and how strong they are. Hitting a gang lowers its power — and its patron's.");
+	h+=`<div class="v9sum">${[["🌍","World rank","#"+(me+1)+" of "+rows.length],["🦴","Bone 17 power",Math.round(b17)+" · "+b17d+" districts"],["🔫","Gangs in LA",pw.length],["🤝","Warm to us",warm],["🗡️","Hostile",hos],["⚔️","At war",atW]].map(([ic,l,v])=>`<div class="card"><span>${ic} ${l}</span><b>${v}</b></div>`).join("")}</div>`;
+	h+=`<div class="sgs62 pwf62">${[["all","All",pw.length],["warm","🤝 Warm",warm],["hos","🗡️ Hostile",hos],["war","⚔️ At war",atW]].map(([k,t,n])=>`<button class="sg62 ${U.f===k?"on":""}" data-pw62="${k}">${t} <i>${n}</i></button>`).join("")}</div>`;
+	h+=`<h3 class="h62">🏙️ Los Angeles — street power ${ii("Each gang's power is the sum of its strength in every LA district. The ring is its share of all the street power in the city; the bar compares it with the strongest. Our relation runs from hostile (−100) to warm (+100). A card opens the gang's file.")}</h3><div class="pwg62">`;
+	if(U.f==="all")h+=`<div class="pw62 us62" data-go62="under|Street Crews" style="--fc:#e2c271"><div class="pwt62"><span class="rk62">★</span><span class="em62">🦴</span><div class="tx62"><b>Bone 17</b><small>our street arm · ${b17d} district${b17d===1?"":"s"}</small></div>${ring62(tot?b17/(tot+b17)*250:0,(tot+b17?b17/(tot+b17)*100:0).toFixed(1)+"%","street","#e2c271",64)}</div>${bar62([[b17/max*100,"#e2c271",Math.round(b17)+" power"]],6)}<div class="pwr62"><span>${k62("Answers to")} <b>La Cattedrale</b></span></div><div class="pwr62">${chip62("OURS","gold")}${(G.sc24&&G.sc24.crews||[]).length?chip62((G.sc24.crews.length)+" crews","dim"):""}</div><p class="dim62">Grow it with crews on corners and flipped sets.</p></div>`;
+	h+=pw.map((x,i)=>keep(x)?pw62Card(x,i,max,tot+b17):"").join("")+`</div>`;
+	const pp=patronPower(),pm=Math.max(1,...pp.map(x=>x.p));
+	h+=`<div class="cols62 pwb62"><div><h3 class="h62">👑 Patrons in Los Angeles ${ii("A patron's street power is 25% of its client gangs' power here (half again for the patron's own patron).")}</h3><div class="pwp62">${pp.map(x=>{const F=FAC[x.f];return `<div class="pp62x" data-o34="${esc(x.f)}" style="--fc:${F.c||"#a33"}"><span class="em62">${F.em||"👑"}</span><div class="tx62"><b>${esc(F.n)}</b>${bar62([[x.p/pm*100,F.c||V62.lv.red]],5)}</div><b class="n62">${x.p.toFixed(1)}⚡</b></div>`;}).join("")}</div></div>
+		<div><h3 class="h62">🌍 World standings ${ii("Campaign influence. Our score combines property power, earned Underworld name, open hubs and affiliate sets. Rivals use their tier, local influence and monthly fortunes.")}</h3><div class="ws62">${rows.slice(0,Math.max(12,me+3)).map((r,i)=>`<div class="wr62 ${r.id==="catt"?"me":""}" ${r.id!=="catt"&&FAC[r.id]?`data-o34="${esc(r.id)}"`:""}><span class="rk62">#${i+1}</span><b>${esc(r.n)}</b>${bar62([[r.p/top*100,r.id==="catt"?"#e2c271":V62.lv.red]],6)}<span class="n62">${r.p}</span></div>`).join("")}</div></div></div>`;
+	return h;}
+function rankBind62(){const v=$("#v-under");if(!v)return;v.querySelectorAll("[data-pw62]").forEach(b=>b.onclick=()=>{G.ui.pw62.f=b.dataset.pw62;renderPage("under");});
+	v.querySelectorAll("[data-go62]").forEach(b=>b.onclick=()=>{const [t,s]=b.dataset.go62.split("|");manage(t,s);});}
+extPage26("under","Rankings",rankPage62,rankBind62);
+TUTOR["under|Rankings"]="Power cards: Bone 17 first, then every gang in Los Angeles by street power — the ring is its share of the city, the bar compares it with the strongest, the line at the bottom is our relation from hostile to warm. Chips filter warm, hostile and at war. Patrons and the world standings sit below. Any card opens the organisation's file.";
+
+
+/* ---------- v62: the household file (owner's Vespara house popup, our colours) ----------
+   One household as a file: a strip of numbers, every living member as a box (picture or initials, age, job, how they are tied to Luis,
+   how they feel about the life, their opinion of Luis as one bar from hostile to warm, two traits), then the ties inside the house
+   (couples, parents and children, siblings) with what they feel for each other, and the departed. A box opens the person page. */
+const LUIS62="Luis Virelli";
+function hhMates62(id){const L=hhMembers44(id);return {live:L.filter(p=>p.dd==null),dead:L.filter(p=>p.dd!=null)};}
+function house62(id){try{hhInit44();}catch(e){}const H=(G.v44.hh||{})[id];if(!H)return;const {live,dead}=hhMates62(id),P=G.fam22.p;
+	const ad=live.filter(adult22),kids=live.filter(p=>!adult22(p)),biz=ad.filter(p=>G.crew.includes(p.n)||(p.att||0)>=1),
+		ops=ad.filter(p=>p.n!==LUIS62).map(p=>rel44(p.n,LUIS62).v),avg=ops.length?Math.round(ops.reduce((s,v)=>s+v,0)/ops.length):0,[aw,al]=relW62(avg);
+	const box=p=>{const a=age22(p),ch=adult22(p),me=p.n===LUIS62,r=me?null:rel44(p.n,LUIS62),t=Object.keys(tr44(p.n)||{}).slice(0,2).map(k=>{const T=TRM44.get(k);return T?chip62(T[1]+" "+T[2],"dim"):"";}).join(""),A=att22(p.att||0),tie=me?"you":(relLbl44(LUIS62,p.n)||(p.from==="married"?"in-law":"family")),inB=G.crew.includes(p.n);
+		return `<div class="hm62 ${ch?"":"kid"} ${me?"me":""}" data-p24="${esc(p.n)}"><div class="hmt62">${picBox("person:"+p.n,`<span class="bi19">${esc(ini62(p.n))}</span>`,"hmp62")}<div class="tx62"><b>${esc(short22(p.n))}</b><small>${a} years · ${esc(tie)}</small></div>${ch?`<span class="hmA62" data-tip="${esc(A[1])}">${A[0]}</span>`:chip62("CHILD","dim")}</div>
+			<p class="hmj62">${esc(p.job&&p.job!=="—"?p.job:(p.who||""))}</p>
+			<div class="pwr62">${inB?chip62("🦴 IN THE BUSINESS","gold"):""}${t}</div>
+			${r&&ch?op62(r.v,"Opinion of Luis "+(r.v>0?"+":"")+r.v+" · "+relHint44(p.n,LUIS62)):""}</div>`;};
+	const ties=[],S=new Set(live.map(p=>p.n)),seen=new Set(),tie=(a,b,ic,t)=>{const k=[a,b].sort().join("|");if(seen.has(k))return;seen.add(k);const r=rel44(a,b);ties.push({a,b,ic,t,v:r.v,why:relHint44(a,b)});};
+	live.forEach(p=>{if(p.sp&&S.has(p.sp))tie(p.n,p.sp,"💍","married");(p.par||[]).filter(x=>S.has(x)).forEach(x=>tie(x,p.n,"👪","parent and child"));});
+	live.forEach(p=>live.forEach(q=>{if(p.n<q.n&&(p.par||[]).length&&(q.par||[]).some(x=>(p.par||[]).includes(x)))tie(p.n,q.n,"🤝","siblings");}));
+	const tieRow=x=>{const [w,l]=relW62(x.v);return `<div class="ti62" style="--lc:${V62.lv[l]||V62.lv.dim}" data-tip="${esc(x.why)}"><span class="ico62">${x.ic}</span><div class="tx62"><b><span data-p24="${esc(x.a)}">${esc(short22(x.a))}</span> &amp; <span data-p24="${esc(x.b)}">${esc(short22(x.b))}</span></b><small>${x.t}</small></div>${chip62(w,l)}<span class="n62">${x.v>0?"+":""}${x.v}</span></div>`;};
+	const body=`<div class="st62 hs62">${st62("Members",live.length,dead.length?dead.length+" departed":"")}${st62("Grown-ups",ad.length)}${st62("Children",kids.length)}${st62("In the business",biz.length)}${st62("Opinion of Luis",(avg>0?"+":"")+avg,aw)}</div>
+		<h4 class="h62">👥 Who lives here</h4><div class="hmg62">${live.sort((a,b)=>a.b-b.b).map(box).join("")||`<p class="dim62">Nobody lives here any more.</p>`}</div>
+		${ties.length?`<h4 class="h62">🧵 The ties inside the house ${ii("What two people of this house feel for each other: −100 hostile … +100 warm. Hover a row for the reasons.")}</h4><div class="tig62">${ties.sort((a,b)=>a.v-b.v).map(tieRow).join("")}</div>`:""}
+		${dead.length?`<h4 class="h62">🕯️ Departed</h4><div class="pwr62">${dead.map(p=>`<span class="c62 dim" data-p24="${esc(p.n)}">✝ ${esc(short22(p.n))}</span>`).join("")}</div>`:""}`;
+	pop62("hh62:"+id,{ic:H.ic||"🏡",kick:"HOUSEHOLD",title:esc(H.n),right:ring62(clamp((avg+100)/2,0,100),(avg>0?"+":"")+avg,"opinion",V62.lv[al],76),w:1240,cls:"hh62",body,
+		foot:btn62("🌳 ON THE FAMILY TREE","gd62","hh62t")+btn62("CLOSE","","hh62c")},true);
+	const m=$("#modal");m.querySelector("#hh62t").onclick=()=>{m.classList.remove("on");G.ui.hh44=id;manage("crew","Family");};m.querySelector("#hh62c").onclick=()=>$("#alClose").click();
+	try{picFill&&picFill(m);}catch(e){}}
+house62=stack32(house62,id=>"hh62:"+id);
+{const _f60=fam60;fam60=function(v){_f60(v);try{const bar=v&&v.querySelector(".fb60");if(!bar||bar.querySelector("[data-hh62]"))return;const cur=G.ui.hh44&&G.ui.hh44!=="all"?G.ui.hh44:hhOf44(LUIS62);
+	const b=document.createElement("button");b.className="btn ghost";b.dataset.hh62=cur;b.textContent="🏡 Household file";b.onclick=()=>house62(cur);const sp=bar.querySelector(".sp59a");bar.insertBefore(b,sp||null);}catch(e){console.warn("v62 hh",e);}};}
+
+
+/* ---------- v62: the monthly ledger in columns (Finances › Overview › The Books; owner's Vespara ledger) ----------
+   The old month-by-month table (one row a month) becomes columns: the months run left to right (6 or 12, and this month so far),
+   the rows are the three accounts — In and Out fold open into every item, End is the balance — and the result at the bottom.
+   A month's head opens that month's ledger popup. */
+function ledCols62(){const V=G.v36,U=G.ui.lc62=G.ui.lc62||{n:6,o:{}},M=V.led.slice(-U.n).map((E,j,a)=>({E,i:V.led.length-a.length+j,A:acc36(E)}));
+	const nw=now36();M.push({E:nw,i:"now",A:acc36(nw),now:1});
+	const items=(acc,side)=>{const s=new Set();M.forEach(m=>(m.A[acc][side]||[]).forEach(r=>s.add(r[0])));return [...s];};
+	const val=(m,acc,side,lab)=>{const r=(m.A[acc][side]||[]).find(x=>x[0]===lab);return r?r[1]:0;};
+	const cell=(v,cls)=>`<td class="${cls||""}">${v?money(v):"<i>—</i>"}</td>`;
+	let h=`<div class="lc62h"><h3 class="h62">📚 The ledger, month by month ${ii("The months run left to right, the last column is this month so far. ▸ folds a row open into every item. A month's head opens that month's ledger.")}</h3><span class="sgs62">${[6,12].map(n=>`<button class="sg62 ${U.n===n?"on":""}" data-lcn62="${n}">${n} months</button>`).join("")}</span></div>`;
+	if(!V.led.length)h+=`<p class="dim62">The first month closes on the 1st — until then only this month so far.</p>`;
+	h+=`<div class="lc62w"><table class="lc62"><thead><tr><th></th>${M.map(m=>`<th ${m.now?"":`data-ol36="${m.i}"`} class="${m.now?"now":""}">${m.now?"SO FAR":esc(mon36(m.E.k))}</th>`).join("")}</tr></thead><tbody>`;
+	Object.keys(ACC36).forEach(acc=>{const A=ACC36[acc];h+=`<tr class="ac62"><td class="lb62" colspan="${M.length+1}">${A.ic} ${esc(A.n)} <small>${esc(A.sub)}</small></td></tr>`;
+		[["i","In","ti","ok62"],["o","Out","to","bad62"]].forEach(([side,lab,tk,cls])=>{const key=acc+side,open=!!U.o[key],L=items(acc,side);
+			h+=`<tr class="sm62"><td class="lb62"><button class="fo62b" data-lco62="${key}" ${L.length?"":"disabled"}>${L.length?(open?"▾":"▸"):"·"}</button> ${lab}</td>${M.map(m=>cell(side==="o"?-(m.A[acc][tk]||0):(m.A[acc][tk]||0),cls)).join("")}</tr>`;
+			if(open)L.forEach(l=>{h+=`<tr class="it62"><td class="lb62">${esc(l)}</td>${M.map(m=>{const v=val(m,acc,side,l);return cell(side==="o"?-v:v);}).join("")}</tr>`;});});
+		h+=`<tr class="en62"><td class="lb62">End of the month</td>${M.map(m=>cell(m.A[acc].e,"g62")).join("")}</tr>`;});
+	h+=`<tr class="rs62"><td class="lb62">Result, all three</td>${M.map(m=>{const r=Object.values(m.A).reduce((s,X)=>s+X.e-X.s,0);return `<td class="${r<0?"bad62":"ok62"}">${money(r)}</td>`;}).join("")}</tr></tbody></table></div>`;
+	return h;}
+{const _bp=booksPage36;booksPage36=function(){let h=_bp.apply(this,arguments);try{const a=h.indexOf("<h3>📚 The ledger, month by month</h3>");if(a<0)return h;let b=h.indexOf("<h3>📜 Transfers</h3>",a);if(b<0)b=h.length;h=h.slice(0,a)+ledCols62()+h.slice(b);}catch(e){console.warn("v62 ledger",e);}return h;};}
+extPage26("fin","The Books",booksPage36,booksBind36);
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-lco62],[data-lcn62]");if(!t||!G)return;const U=G.ui.lc62=G.ui.lc62||{n:6,o:{}};
+	if(t.dataset.lco62){const k=t.dataset.lco62;U.o[k]=!U.o[k];}else U.n=+t.dataset.lcn62;renderPage("fin");});
+
+
+/* ---------- v62: the person file's ties (owner: "the person file has nice coloring and the opinion one") ----------
+   Every portrait card on the person page (card49) gets how the tie is known — PUBLIC (blood, marriage, our crew), RUMOURED (seeing each
+   other, an affair that came out), SECRET (an affair nobody found) — and a thin opinion bar from hostile to warm under the name. */
+function tie62(n,x){try{const V=G.v44;if(V){const af=(V.aff||[]).find(a=>!a.end&&((a.a===n&&a.b===x)||(a.a===x&&a.b===n)));if(af)return af.found?["RUMOURED","wat","An affair — it came out"]:["SECRET","hot","An affair nobody knows about"];
+	if(dating44(n)===x)return ["RUMOURED","wat","Seeing each other — people talk"];}
+	if(spouse44(n)===x)return ["PUBLIC","calm","Married"];if(relLbl44(n,x))return ["PUBLIC","calm","Family — everybody knows"];
+	if(G.crew.includes(n)&&G.crew.includes(x))return ["PUBLIC","calm","Both in our crew"];}catch(e){}return null;}
+{const _c49=card49;card49=function(n,x,lab,o){let h=_c49.apply(this,arguments);try{if(o&&o.noop)return h;const r=op49(n,x),t=tie62(n,x);if(!r&&!t)return h;
+	const add=(t?`<span class="cx62 ${t[1]}" title="${esc(t[2])}">${t[0]}</span>`:"")+(r?`<span class="mo62"><i style="left:${clamp((r.v+100)/2,0,100)}%"></i></span>`:"");
+	const k=h.lastIndexOf("</button>");if(k>0)h=h.slice(0,k)+add+h.slice(k);}catch(e){}return h;};}
+
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -23087,6 +23189,88 @@ body:has(#modal.on) #path59{visibility:hidden}
 .az62x .tx62 small{display:block;color:#cdb895;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 :is(#modal,body) .az62x .tx62 em{display:block;font-style:normal;font-family:var(--m62)!important;color:var(--dim62);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .az62x .c62{flex:none}
+
+/* v62: the power cards (Underworld › Power › Rankings) and the opinion bar */
+.h62{margin:18px 0 8px;font-size:18px;color:#f1e3c4}
+.pwf62{margin:12px 0 2px}
+.pwg62{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pw62{--fc:#e2c271;position:relative;display:flex;flex-direction:column;gap:7px;padding:12px 14px 12px;border:1px solid var(--ln62);border-top:4px solid var(--fc);border-radius:12px;background:radial-gradient(120% 90% at 100% 0,color-mix(in srgb,var(--fc) 16%,transparent),transparent 60%),linear-gradient(160deg,#211513,#100908);cursor:pointer;min-width:0;overflow:hidden}
+.pw62:hover{border-color:var(--fc);box-shadow:0 0 0 1px color-mix(in srgb,var(--fc) 45%,transparent),0 14px 30px -18px var(--fc)}
+.pw62.us62{border-color:#7a5a2a;background:radial-gradient(120% 90% at 100% 0,#e2c27124,transparent 60%),linear-gradient(160deg,#2a1c12,#120b08)}
+.pwt62{display:flex;align-items:center;gap:10px;min-width:0}
+.pwt62 .tx62{flex:1;min-width:0}
+:is(#modal,body) .pwt62 .tx62 b{display:block;font-size:17px;color:#f6ead0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pwt62 .tx62 small{display:block;color:#cdb895;font-size:12.5px}
+.pwt62 .r62::before{inset:6px}
+:is(#modal,body) .pwt62 .r62 b{font-family:var(--m62)!important;font-size:13px;position:relative}
+:is(#modal,body) .pwt62 .r62 small{font-family:var(--m62)!important;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#a8937a;position:relative}
+:is(#modal,body) .rk62{font-family:var(--m62)!important;font-size:13px;font-weight:700;color:var(--g62);min-width:30px}
+.em62{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:21px;background:color-mix(in srgb,var(--fc,#e2c271) 20%,#140c0a);border:1px solid color-mix(in srgb,var(--fc,#e2c271) 60%,transparent);flex:none}
+.pwr62{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:13px;color:#e8d8b8;min-height:20px}
+.pwr62 .k62{margin-right:4px}.ind62{color:var(--g62);font-style:normal}
+.op62{margin-top:2px}
+.opb62{position:relative;height:7px;border-radius:99px;background:linear-gradient(90deg,#b8322a,#c9773a 30%,#7d6a52 50%,#9aa45a 72%,#5fb07a)}
+.opb62 i{position:absolute;top:50%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:#f6ead0;border:2px solid #120b08;box-shadow:0 0 0 1px #f6ead0aa,0 2px 6px #000}
+:is(#modal,body) .opl62{display:flex;justify-content:space-between;margin-top:3px;font-family:var(--m62)!important;font-size:9.5px;letter-spacing:.1em;color:#8f7a62}
+.pwb62{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:6px}
+.pwp62{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pp62x{--fc:#a33;display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--ln62);border-left:4px solid var(--fc);border-radius:10px;background:linear-gradient(100deg,#201412,#110a09);cursor:pointer;min-width:0}
+.pp62x:hover{border-color:var(--fc)}.pp62x .tx62{flex:1;min-width:0}.pp62x .tx62 b{display:block;color:#f6ead0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp62x .em62{width:34px;height:34px;font-size:17px}
+:is(#modal,body) .n62{font-family:var(--m62)!important;font-weight:700;color:var(--g62);white-space:nowrap}
+.ws62{display:flex;flex-direction:column;gap:5px}
+.wr62{display:grid;grid-template-columns:44px minmax(0,1.3fr) minmax(0,1fr) 70px;align-items:center;gap:10px;padding:7px 12px;border:1px solid var(--ln62);border-radius:9px;background:#170e0c}
+.wr62[data-o34]{cursor:pointer}.wr62[data-o34]:hover{border-color:#7a5a3a}
+.wr62 b{color:#f1e3c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wr62 .b62{margin:0}.wr62 .n62{text-align:right}
+.wr62.me{border-color:#9a7a3a;background:linear-gradient(90deg,#2e2012,#170e0c)}.wr62.me b{color:var(--g62)}
+@media (max-width:2000px){.pwg62{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* v62: the household file */
+.hs62{grid-template-columns:repeat(5,minmax(0,1fr))}
+.hmg62{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.hm62{display:flex;flex-direction:column;gap:6px;padding:11px 12px;border:1px solid var(--ln62);border-top:3px solid #9a3a2e;border-radius:11px;background:radial-gradient(110% 80% at 100% 0,#9a3a2e1c,transparent 60%),linear-gradient(160deg,#211513,#100908);cursor:pointer;min-width:0}
+.hm62:hover{border-color:#b8863a;box-shadow:0 12px 26px -16px #e2c271}
+.hm62.me{border-top-color:#e2c271;background:radial-gradient(110% 80% at 100% 0,#e2c27124,transparent 60%),linear-gradient(160deg,#2a1c12,#120b08)}
+.hm62.kid{border-top-color:#6a86a0;opacity:.92}
+.hmt62{display:flex;align-items:center;gap:10px;min-width:0}.hmt62 .tx62{flex:1;min-width:0}
+:is(#modal,body) .hmt62 .tx62 b{display:block;color:#f6ead0;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hmt62 .tx62 small{display:block;color:#cdb895;font-size:12px}
+.hmp62{width:46px;height:46px;border-radius:50%;overflow:hidden;flex:none;border:2px solid #7a5a2a;background:#2a1a14;display:grid;place-items:center}
+.hmp62 img{width:100%;height:100%;object-fit:cover}.hmp62 .bi19{font-family:var(--m62);font-weight:700;color:#e2c271}
+.hmA62{font-size:20px;flex:none}
+.hmj62{margin:0;color:#d9c7a4;font-size:12.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px}
+.tig62{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.ti62{--lc:#a8937a;display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--ln62);border-left:4px solid var(--lc);border-radius:10px;background:linear-gradient(100deg,#201412,#110a09);min-width:0}
+.ti62 .ico62{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:#ffffff0a;flex:none}
+.ti62 .tx62{flex:1;min-width:0}.ti62 .tx62 b{color:#f1e3c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}.ti62 .tx62 b span{cursor:pointer}.ti62 .tx62 b span:hover{color:#e2c271}
+.ti62 .tx62 small{color:#bfa987;font-size:12px}.ti62 .n62{min-width:38px;text-align:right;color:var(--lc)}
+
+/* v62: the monthly ledger in columns */
+.lc62h{display:flex;align-items:center;gap:14px;margin-top:16px}.lc62h .h62{margin:0}
+.lc62w{margin-top:8px;border:1px solid var(--ln62);border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#1c1210,#100908)}
+table.lc62{width:100%;border-collapse:collapse;table-layout:fixed}
+.lc62 th,.lc62 td{padding:7px 12px;border-bottom:1px solid #ffffff0d;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#modal,body) .lc62 td.lb62{text-align:left;font-family:var(--serif,Georgia)!important;font-size:14px;color:#e8d8b8;text-transform:none;letter-spacing:0}
+.lc62 thead th:first-child{width:300px}
+:is(#modal,body) .lc62 td:not(.lb62){font-family:var(--m62)!important;font-size:14px;color:#efe0c0}
+.lc62 td i{color:#5e4a3a;font-style:normal}
+:is(#modal,body) .lc62 thead th{font-family:var(--m62)!important;font-size:12px;letter-spacing:.12em;color:var(--g62);background:#2a1712;border-bottom:1px solid #6a4a30;position:sticky;top:0}
+.lc62 thead th[data-ol36]{cursor:pointer}.lc62 thead th[data-ol36]:hover{color:#fff;background:#3a1f18}
+.lc62 thead th.now,.lc62 td:last-child{background:#e2c27108}
+.lc62 tr.ac62 td.lb62{text-align:left;padding:9px 12px 5px;color:#f6ead0;font-size:15px;background:linear-gradient(90deg,#3a1a14,transparent);border-top:1px solid #6a3a2a}
+.lc62 tr.ac62 small{color:#bfa987;font-size:12px;margin-left:6px}
+.lc62 tr.it62 td.lb62{padding-left:44px;color:#cdb895;font-size:13px}.lc62 tr.it62 td{font-size:13px;color:#d9c7a4}
+.lc62 tr.en62 td.lb62{color:#f1e3c4}.lc62 tr.en62 td{font-weight:700}
+.lc62 tr.rs62 td.lb62,.lc62 tr.rs62 td{border-top:2px solid #6a4a30;background:#ffffff06;font-weight:700}
+.lc62 tr.sm62:hover,.lc62 tr.it62:hover{background:#ffffff06}
+.fo62b{width:22px;height:22px;border-radius:6px;border:1px solid #6a4a30;background:#ffffff08;color:var(--g62);cursor:pointer;padding:0;line-height:1}
+.fo62b:disabled{opacity:.35;cursor:default}
+
+/* v62: the person file's ties */
+.pc49 .mo62{display:block;position:relative;width:72px;height:4px;margin-top:3px;border-radius:99px;background:linear-gradient(90deg,#b8322a,#c9773a 30%,#7d6a52 50%,#9aa45a 72%,#5fb07a)}
+.pc49 .mo62 i{position:absolute;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#f6ead0;border:1px solid #120b08}
+:is(#modal,body) .pc49 .cx62{font-family:var(--m62)!important;font-size:8.5px;letter-spacing:.1em;padding:0 4px;border-radius:5px;border:1px solid currentColor;margin-top:2px;line-height:13px}
+.pc49 .cx62.calm{color:var(--calm62)}.pc49 .cx62.wat{color:var(--wat62)}.pc49 .cx62.hot{color:var(--hot62)}
 </style>
 </body>
 </html>
