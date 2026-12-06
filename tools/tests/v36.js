@@ -47,8 +47,8 @@ t=await page("under","Deal Book");r=await p.evaluate(()=>({rows:$$("#v-fin [data
 await p.screenshot({path:'shots/v36_dealbook.png'});
 /* a sell deal: open the sheet, haggle, accept */
 r=await p.evaluate(()=>{const o=G.v36.off.find(x=>x.side==="sell");G.stash[o.prod]=(G.stash[o.prod]||0)+o.scale*3;let bt=$(`#v-fin button[data-of36='${o.id}']`);if(!bt){G.ui.db82={s:"all",p:"all"};renderPage("fin");bt=$(`#v-fin button[data-of36='${o.id}']`);}if(bt)bt.click();else sheet36(o.id);const m=$("#modal");
-	return {id:o.id,w:who32(),rows:m.querySelectorAll(".dr36").length,txt:/Cash Only \(10's, 20's, 50's, 100's\)/.test(m.textContent)&&/Known contact introduces/.test(m.textContent)&&/Pricing rule/.test(m.textContent),btn:!!m.querySelector("#hg36")&&!!m.querySelector("#ac36")};});
-console.log(JSON.stringify(r));ok(r.w==="d36:"+r.id&&r.rows===8&&r.txt&&r.btn,"the deal sheet: 8 lines like the dossier, cash only, haggle / accept / decline");
+	return {id:o.id,w:who32(),rows:m.querySelectorAll(".dr36").length,txt:/Cash only/i.test(m.textContent)&&/Introduced by/.test(m.textContent)&&/Pricing rule/.test(m.textContent),bars:!!m.querySelector("#pp82")&&/END DATE/i.test(m.textContent)&&/THEY SAY YES/i.test(m.textContent),btn:!!m.querySelector("#hg36")&&!!m.querySelector("#ac36")};});
+console.log(JSON.stringify(r));ok(r.w==="d36:"+r.id&&r.rows>=6&&r.txt&&r.bars&&r.btn,"the deal sheet (v82): the dossier's lines ("+r.rows+"), cash only, the bars for price, kilos and end date, propose / take their price / decline");
 await p.screenshot({path:'shots/v36_sheet.png'});
 const id=r.id;r=await p.evaluate(id=>{const o=G.v36.off.find(x=>x.id===id),p0=o.ppk;/* v82: the price bar pushed all the way our side, then PROPOSE */const pp=$("#pp82");if(pp){pp.value=o.side==="sell"?pp.max:pp.min;pp.dispatchEvent(new Event("input",{bubbles:true}));}$("#hg36").click();const o2=G.v36.off.find(x=>x.id===id);return {p0,p1:o2?o2.ppk:null,h:o2?o2.h:-1,gone:!o2};},id);
 console.log(JSON.stringify(r));ok(r.gone||r.h===1&&(r.p1===r.p0||r.p1>r.p0),"a round at the table: they take the price or refuse (three rounds, v82)");

@@ -25891,8 +25891,8 @@ TUTOR["missions|Quests"]="Quests and Asks & Tasks in one place (they moved here 
 /* ===== v82: the underworld re-dealt — three rankings in one layout, the organisation file by kind, the Connections Board by cartel, meeting rooms with moves,
    The Plug (cartels) · Deal Book (gangs and clubs) · Trade Deals in Finances with fixed terms and the negotiation bar, Affiliates and Gang Crews in Recruiting,
    People by rank boxes, recruits by place, Hired tabs, the activity sheet =====
-   Owner (Session 35), thirteen pictures. State G.v82 (v82Fix): done {org: deals run to their end}, tb {org:{until,why}} tables closed, fav {org: favours they owe us},
-   asks [renewals that wait], ms {affiliate id: day busy until}, seq, log, mig. Numbers [PROPOSED]: V82. */
+   Owner (Session 35), thirteen pictures. State G.v82 (v82Fix): done {org: deals run to their end}, tb {org:{until,why}} tables closed, fav {org: favours and their cool-downs},
+   rel {org: the relation of an organisation that is no faction}, ms, seq, log. The deals themselves stay in G.v36 (off / ord) with term, end, mt, taste, ask. Numbers [PROPOSED]: V82. */
 const V82={rung:[15,30,60,120,250,500,1000,2000,5000],   /* a cartel's deal size in kg, rung by rung (15 kg → 5 tons) */
 	rungRep:[0,100,250,400,550,700,850,950,1000],            /* the Underworld name a rung needs (earned −1000…1000) */
 	plugRep:60,                 /* cartels do not answer below this Underworld name, unless a contact or a friendly gang opens the door */
@@ -26259,7 +26259,6 @@ function ordRow82(o){const u=un36(o.prod),left=Math.max(0,(o.end||0)-Math.floor(
 	return [`<span class="ln36" data-of36="${o.id}">${o.em} <b>${esc(o.on)}</b></span>`,o.side==="buy"?"🛒 we buy":"💰 we sell",`${PI74[o.prod]||""} ${esc(pn36(o.prod))}`,PURITY[o.tier]||"—",`<span data-n="${o.kg}">${num(o.kg)} ${u}</span>`,money(price36(o,o.kg)),`<span class="${o.side==="buy"?"bad":"ok"}" data-n="${(o.side==="buy"?-1:1)*o.kg*price36(o,o.kg)}">${money((o.side==="buy"?-1:1)*Math.round(o.kg*price36(o,o.kg)))}</span>`,
 		`<span data-n="${o.end||0}">${o.end?fmtDate(o.end,1):"—"}${o.end&&left<=10?` <span class="pill lock">${left} d</span>`:""}</span>`,`${o.m}${o.term?" / "+o.term:""}`,o.mt?`<span class="bad">${o.mt}</span>`:"0",drop82(o),`<button class="buy g" data-of36="${o.id}">OPEN</button><button class="buy r" data-oc36="${o.id}">CANCEL</button>`];}
 const ORDH82=["Partner","Side","Product","Purity","Kilos a month","Price / kg","A month","Ends","Deliveries","Missed","From → drop-off",""];
-function month82(L){return L.reduce((s,o)=>s+(o.side==="buy"?-1:1)*o.kg*price36(o,o.kg),0);}
 function plugPage82(){const D=dl24(),day=Math.floor(G.t),S=[...orgs34().values()].filter(plug82).sort((a,b)=>(b.tier||0)-(a.tier||0)),offs=offs82("plug"),ords=ords82("plug"),tel=offers24().filter(o=>isSyn82(o.sup)),led=D.deals.filter(d=>d.st==="on"&&isSyn82(d.sup));
 	const openN=S.filter(o=>ok82(o,"buy")).length,top=Math.max(0,...S.map(o=>ok82(o,"buy")?rung82(o.id):0)),owed=led.reduce((s,d)=>s+(d.owed||0),0),des=designer82();
 	let h=head10("fin","Finances","The Plug: your line to the cartels. Bulk only, rung by rung.");
@@ -26313,7 +26312,6 @@ function plain82(s){return String(s||"").replace(/<[^>]*>/g,"").replace(/^✝ /,
 seat74=function(s,attr){const n=plain82(s.n),un=!n||/^\?\?\?/.test(n);if(!un&&/data-rk74/.test(attr||""))attr=`data-p24="${esc(n)}" ${attr.replace("data-rk74","data-rk82")}`;
 	return `<button class="se74${un?" un":""}" ${attr}>${face74(un?"":n,un?"❔":s.ic)}<b>${esc(un?(n||"vacant"):n)}</b><small>${esc(s.t)}</small></button>`;};
 function tb82(id){const V=v82Fix(G);return V.tb[id]=V.tb[id]||{};}
-function roomK82(o){return o.kind==="gang"?"Kingpins":o.kind==="biker"?"Motor Clubs":"The Table";}
 function sideK82(o){return o.kind==="syn"||o.kind==="broker"?"c":o.kind==="biker"?"m":"g";}
 /* state of one move: [g|r, why] */
 function mv82(o,k){const t=tb82(o.id),day=Math.floor(G.t),v=rel82(o),sh=shut82(o),cd=(key,n)=>t[key]!=null&&day-t[key]<n?n-(day-t[key]):0;
