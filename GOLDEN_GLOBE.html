@@ -23531,6 +23531,7 @@ const _py=pay59;pay59=function(S,quiet){const r=_py.apply(this,arguments);try{if
 
 
 
+
 /* ===== v69: the look pass, round 2 (Session 28) =====
    1. One frame for every popup: any popup that is not built with pop62 gets the v62 frame when it opens (frame69: gold corners, the
       dark red title bar, the sticky foot, one ✕ top right that does what the popup's own Close does). Story popups keep their poster
@@ -23552,7 +23553,7 @@ const OPS69=[["Business",["Catalogue","Holdings"]],["Estate",null],["Farms & Lab
 (()=>{const M=MERGE26.ops;if(!M)return;const old=n=>(M.find(m=>m[0]===n)||[n,[]])[1],all=[];M.forEach(m=>m[1].forEach(x=>all.push(x)));
 	const want=OPS69.map(([n,l])=>[n,(l||old(n)).filter(x=>all.includes(x))]).filter(m=>m[1].length);const got=[];want.forEach(m=>m[1].forEach(x=>got.push(x)));
 	if(all.some(x=>!got.includes(x)))return;/* never lose a page */
-	M.splice(0,M.length,...want);SUBS.ops=M.map(m=>m[0]);Object.keys(OLDSUB26).forEach(k=>{if(k.startsWith("ops|"))delete OLDSUB26[k];});M.forEach(m=>m[1].forEach(o=>OLDSUB26["ops|"+o]=m[0]));
+	M.splice(0,M.length,...want);SUBS.ops=M.map(m=>m[0]);const RN={Catalogue:"Business",Holdings:"Business",Farms:"Farms & Labs",Labs:"Farms & Labs"};Object.keys(OLDSUB26).forEach(k=>{if(k.startsWith("ops|")&&RN[OLDSUB26[k]])OLDSUB26[k]=RN[OLDSUB26[k]];});M.forEach(m=>m[1].forEach(o=>OLDSUB26["ops|"+o]=m[0]));
 	Object.assign(OLDSUB26,{"ops|Street":"The Flow","ops|Street Lines":"The Flow","ops|The Street":"The Flow"});
 	TUTOR["ops|Business"]="This page holds Catalogue · Holdings — click a tile to open it. The Catalogue is where you buy: every company and building by holding. Holdings shows what you own, who sits on each board and what each branch earns. "+(TUTOR["ops|Catalogue"]||"");
 	TUTOR["ops|Farms & Labs"]="This page holds Farms · Labs · Research — click a tile to open it. Farms grow the raw product, labs turn it into what the street sells, research makes a lab better instead of producing. "+(TUTOR["ops|Farms"]||"");
