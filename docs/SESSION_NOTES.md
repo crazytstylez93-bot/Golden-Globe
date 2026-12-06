@@ -1001,3 +1001,18 @@ Nothing new in the game. Every failing check was traced to "the game is wrong" o
 - **Chain:** `chain73(on)` (class `top71`; links through v71's `data-go71`) is put before the page's first block by a wrapper of `lc57FarmPage`, `lc56Labs`, `lc56Research`; `tree73()` replaces `.lc56tree` and keeps `data-lc56node`, so `lc56Bind` still opens the old window.
 - **Tests:** new `v73.js` (16 checks). Whole battery run.
 - **Not built this session (next):** v74 Map / Logistics flows, v75 people, portraits, Missions cards, Codex edges — see DECISIONS.
+
+## Session 30 (6 Dec 2026) — v74 and v75, the owner's list with seven pictures
+
+**v74 Cargo chart, the meeting room** (a block before `boot();`; no saved state: `G.ui.t74` {room:{sel,pg}}).
+- **Operations:** `MERGE26.ops` reordered, Stock = [Cargo, Warehouses]; `OLDSUB26` sends Production / Stash & Inventory / Stash to Stock, `upgrade` wrapper fixes saved sections, `chain73` wrapped (stage IV → Cargo).
+- **Cargo:** `cargo74()` builds nodes `N`, five columns and edges `E` from `G.own`, `o.to`, fleet routes (`f.g` → `f.to43`), `G.stash`, `stock37()`, crews (`c.trap`, `c.prod`, `needWk25`); `cargoPage74` (HTML columns `.cl74`, boxes `.nd74`), `cargoDraw74` measures the boxes and draws the SVG lines `.ln74` (animateMotion dots, off with reduced motion) and the kilo labels `.el74`; `.cg74` is a v71 canvas (`PAN71`).
+- **Rooms:** `ROOM74`, `list74`, `ours74(side)`, `theirs74(o)` (from `ladder34`), `acts74` (`offers36` + `orgFoot34`), `roomPage74` / `roomBind74` (own list pages `lay`, wheel), registered with `extPage26` for the three names; `.rm74` is a v71 canvas.
+- **Tests:** new `v74.js` (28 checks); `v69`, `v29`, `link30` brought in line with the removed pages.
+
+**v75 Portraits, the person page, tree folds, the map window** (a block before `boot();`; no saved state: `G.ui.fd75` folds).
+- **Portraits:** `face75(n)` (cache `FC75`), `eth75`, `role75`, `SKIN75`; the `picBox` wrapper puts it wherever a `person:` picture is missing; `face74` uses it at the table.
+- **Folds:** `folds75(root)` on `ul.tree22 li, ul.tree26 li` (`TREES75`), key `fkey75`, state `G.ui.fd75`, `li.fd75`; run from a `renderPage` wrapper and a `#modal` observer; a capture click on `[data-f75]`.
+- **Person page:** `lay49` wrapper → `post75` (class `v75`): history `H75` / `hist75` / `go75` (`FRESH75` when the modal closes, `BACK75` on a Close), `spouse75`, `fitFam75` (＋n per row, zoom to fit), CSS grid with five columns; `ptree75` (stack32, `pop62` `.ptp75`).
+- **Map window:** two in-place edits, because a `const` cannot be wrapped: `MAP47` is now a `let`, and the guards of `draw64`, `pin59`, `top67`, `findBtn71`, `init54` read `MAPWIN&&!window.PAR75`. v75 sets both in the map window and wraps `showTab` there (a page opens on the main screen through `manage`). `#lad53` is hidden with the frame (the rail's Map icon carries the ladder).
+- **Tests:** new `v75.js` (25 checks, including the main map against the map window). Whole battery run.

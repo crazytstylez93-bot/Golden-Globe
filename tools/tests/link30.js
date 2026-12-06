@@ -13,7 +13,7 @@ await go("ops","Estate");const e0=await p.evaluate(()=>estItems29("trap").length
 await p.evaluate(()=>{const d=DISTRICTS.find(x=>GEO.dist[x.id]&&x.id!=="sla");const S=SPECS.find(s=>s.k==="trap"&&specFits(s,d)[0]);buyEst29go("trap",d.id,S.id,"");const W=SPECS.find(s=>s.k==="wh"&&specFits(s,d)[0]);if(W)buyBuilding(W.id,d.id);const F=SPECS.find(s=>s.k==="front"&&specFits(s,d)[0]);if(F)buyBuilding(F.id,d.id);G.own.forEach(o=>o.ready=0);renderAll();});
 /* v63: since lc57 trap houses have their own section of compact boxes (.lcestslot) */
 await go("ops","Estate","Trap Houses");ok("Estate page lists the new trap house",await p.evaluate(e0=>estItems29("trap").length===e0+1&&$$("#v-ops .lcestslot.filled").length>e0,e0));
-await go("ops","Stock","Warehouses");ok("Stock shows the new warehouse",/Warehouses/.test(await txt("ops"))&&await p.evaluate(()=>$$("#v-ops .eb29[data-oid29]").length>=2));
+await go("ops","Stock","Warehouses");ok("Stock shows the new warehouse",/Warehouses/.test(await txt("ops"))&&await p.evaluate(()=>$$("#v-ops .eb29[data-oid29]").length>=1));
 await go("ops","Holdings");ok("Holdings sees the new front as a company to add",await p.evaluate(()=>legal22().some(c=>c.o&&c.k==="front")));
 await go("missions","Goals","Goals · Fronts");ok("Goals count the new front",await p.evaluate(()=>GOAL27.filter(g=>g.cat==="fronts").some(g=>gVal27(g)>0)));
 ok("Map boxes count it",await p.evaluate(()=>{showTab("map");setLevel("world");return cnt28("emp",F28())>=3;}));

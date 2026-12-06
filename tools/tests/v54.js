@@ -55,5 +55,5 @@ r=await p.evaluate(()=>{G.ui.dp47=0;fold47();return 1;});
 /* 5. the map window: no menu there, drag works */
 const [mw]=await Promise.all([ctx.waitForEvent('page'),p.evaluate(()=>openMapWindow())]);const merr=[];mw.on('pageerror',e=>merr.push(e.message));await mw.waitForTimeout(2500);
 r=await mw.evaluate(()=>({fly:!!document.querySelector("#fly54"),d:!!(document.querySelector("#map2")||{}).dataset&&document.querySelector("#map2").dataset.d54})).catch(e=>({e:e.message}));
-ok(!merr.length&&!r.fly&&r.d,"the map window: drag ready, no rail menu "+JSON.stringify(r));await mw.close();
+ok(!merr.length&&r.fly&&r.d,"the map window: drag ready, the same rail menu (golden rule 13) "+JSON.stringify(r));await mw.close();
 ok(!errs.length,"no page errors"+(errs.length?": "+errs.slice(0,5).join(" | "):""));await b.close();})();

@@ -744,3 +744,12 @@ Four sub-tabs: Streets (one district at a time) · Who's Who (one roster) · Rel
 - **Two columns:** EARNINGS (green total) | COSTS (red total); each row = icon, name, chip, amount, a thin bar in the pillar's colour (share of the column's biggest). A fold shows up to six book lines.
 - **This month:** one bar in three colours — red spent, amber still to pay, green free — with an OK / LOW chip.
 - **Chain:** five plates in a row joined by gold arrows, a roman numeral in a gold disc, the count on the right; the stage you are on is bordeaux.
+
+### v74 Cargo and the meeting rooms (Session 30)
+- **Cargo:** five columns with a gold small-caps head; a box = icon, name, place, kilos, a left edge in the product's colour; lines are curves in the product's colour, thicker with more kilos, a dot runs along each; labels are small dark pills on the line. Dashed = the default route to the LA stash. Hover dims everything but the box's own lines.
+- **Rooms:** three panels. The list rows carry emoji, name, tier ⚡ and a thin hostile-to-warm bar with a marker. The table is a long wooden oval with a candle in the middle, their seats above, ours below; a seat is a round portrait, a name and a rank. Unknown names are dashed.
+
+### v75 Portraits, person page, folds (Session 30)
+- **Portraits:** cartoon busts in a candle-lit room, dark outlines, flat colours with one shadow side: head shape, skin, hair style and colour, brows, mood, beard, scars with stitches, glasses, hats, a cigarette, clothes by job. Seeded by the name, so a person always looks the same.
+- **Person page:** the header is plain type on the dark ground (name 32 px ivory, title gold). Bottom row: the wide family box, Story and Family Tree, then five buttons under each other.
+- **Folds:** a small round gold-rimmed button on the line between two ladders; bordeaux with ＋n when folded.

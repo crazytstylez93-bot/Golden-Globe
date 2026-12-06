@@ -56,5 +56,5 @@ console.log(JSON.stringify(r));ok(r.firsts>=12&&r.pops>=r.firsts-2&&r.other===0,
 /* 8. save, old save, the map window */
 r=await p.evaluate(async()=>{save();if(typeof savedNow31==="function")await savedNow31();const raw=JSON.parse(JSON.stringify(G));delete raw.v64;const o=upgrade(raw);return {v:!!o.v64&&Array.isArray(o.v64.hist)&&o.v64.hist.length===0};});ok(r.v,"an old save without v64 gets it by itself");
 const [mw]=await Promise.all([ctx.waitForEvent('page'),p.evaluate(()=>openMapWindow())]);const me=[];mw.on('pageerror',e=>me.push(e.message));await mw.waitForFunction(()=>typeof G!=='undefined'&&G&&G.ui,null,{timeout:15000});await mw.waitForTimeout(1200);
-r=await mw.evaluate(()=>({need:!!$("#need64"),al:!!$("#alerts")}));ok(!r.need&&me.length===0,"the map window keeps its own alert tiles, no errors "+me.join(" | "));await mw.close();
+r=await mw.evaluate(()=>({need:!!$("#need64"),al:!!$("#alerts")}));ok(r.need&&me.length===0,"the map window has the same Needs-you row (golden rule 13), no errors "+me.join(" | "));await mw.close();
 ok(errs.length===0,"no page errors "+errs.join(" | "));await b.close();})();

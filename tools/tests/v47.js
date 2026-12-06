@@ -64,7 +64,7 @@ r=await p.evaluate(()=>{const nm=()=>{const e=document.querySelector("#modal .po
 ok(r.on&&r.h0==="L"&&r.h1==="O"&&r.h2==="L","a popup opened from a popup closes back to the one below ("+r.h0+r.h1+r.h2+r.on+")");await p.evaluate(()=>$("#modal").classList.toggle("on",false));
 /* 10. the map window keeps its own layout */
 const [mw]=await Promise.all([ctx.waitForEvent('page'),p.evaluate(()=>openMapWindow())]);const merr=[];mw.on('pageerror',e=>merr.push(e.message));await mw.waitForTimeout(2000);
-r=await mw.evaluate(()=>({v47:document.body.classList.contains("v47"),rail:!!document.getElementById("dock47")}));ok(!r.v47&&!r.rail&&!merr.length,"the second map window stays as it was "+merr.join("|"));await mw.close();
+r=await mw.evaluate(()=>({v47:document.body.classList.contains("v47"),rail:!!document.getElementById("dock47")}));ok(r.v47&&r.rail&&!merr.length,"the second map window has the same frame (golden rule 13) "+merr.join("|"));await mw.close();
 /* 11. an old save */
 r=await p.evaluate(()=>{const g=JSON.parse(JSON.stringify(G));delete g.ui.dp47;const u=upgrade(g)||g;return !!u;});ok(r,"an old save loads (the panel opens by default)");
 for(let i=0;i<35;i++)await p.evaluate(()=>{G.t=Math.floor(G.t)+1;dayTick(Math.floor(G.t));});await p.evaluate(()=>$("#modal").classList.toggle("on",false));ok(true,"a month runs");
