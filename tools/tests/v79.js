@@ -45,7 +45,7 @@ ok(!r,"hovering the Map icon opens no menu");
 bx=await p.evaluate(()=>{const e=document.querySelector('#tabs [data-tab="missions"]').getBoundingClientRect();return [e.left+e.width/2,e.top+e.height/2];});
 await p.mouse.move(bx[0],bx[1],{steps:4});await p.waitForTimeout(500);
 r=await p.evaluate(()=>{const f=$("#fly54");return f?[...f.querySelectorAll("button,a,[data-go54]")].map(x=>x.textContent.trim()).filter(Boolean):[];});
-ok(r.length===8&&/Path/.test(r[0])&&/Jobs/.test(r[7]),"the Missions icon still lists its eight pages ("+r.join(" · ")+")");
+ok(r.length===9&&/Path/.test(r[0])&&/Quests/.test(r[4])&&/Jobs/.test(r[8]),"the Missions icon still lists its pages — nine since v81, Quests right of Master Plans ("+r.join(" · ")+")");
 await p.mouse.move(1200,700);await p.waitForTimeout(300);
 
 /* 3. The Circle: its own tab — The Council · Sit-downs · Cells (with the prisoners) */
@@ -61,7 +61,7 @@ ok(r.has&&r.gone,"an early prisoner shows on Cells, and the block goes when nobo
 
 /* 4. Missions: eight sub-tabs in the owner's order, each its own page */
 r=await p.evaluate(()=>({m:MERGE26.missions.map(x=>x[0]).join(","),jobs:MERGE26.missions.find(x=>x[0]==="Jobs")[1].join(","),all:MERGE26.missions.map(x=>x[1].length).join("")}));
-ok(r.m==="The Path,Chapters,Conquest,Master Plans,Goals,Hall of Fame,The Ledger,Jobs","Missions reads "+r.m);ok(r.jobs==="Now,Heists"&&r.all==="11111112","Jobs keeps the Board and Heists; every other sub-tab is one page");
+ok(r.m==="The Path,Chapters,Conquest,Master Plans,Quests,Goals,Hall of Fame,The Ledger,Jobs","Missions reads "+r.m);ok(r.jobs==="Now,Heists"&&/^1111.1112$/.test(r.all),"Jobs keeps the Board and Heists; every other sub-tab is one page");
 for(const s of ["The Path","Chapters","Conquest","Master Plans","Goals","Hall of Fame","The Ledger","Now","Heists"]){await go("missions",s);r=await p.evaluate(()=>{const v=$("#v-missions");return {on:v.classList.contains("on"),len:v.innerText.length,tiles:v.querySelectorAll(".tl26").length};});ok(r.on&&r.len>200&&(await over())<=2,"Missions › "+s+" draws and fits one view");}
 /* the Path: the road, the chapter's rows, the HOW box — nothing else */
 await go("missions","The Path");
@@ -151,8 +151,8 @@ if(r.out.length)console.log(r.out.slice(0,10).join("\n"));ok(r.out.length===0&&r
 await closeAll();
 r=await p.evaluate(async()=>{manage("missions","The Path");delete G.v79;G.ui.tab="missions";G.ui.sub.missions="The Circle";G.ui.sec26["missions|The Circle"]="Sit-downs";G.ui.sec26["missions|Jobs"]="Reports";delete G.ui.sub.circle;save();try{await SQ31;}catch(e){}return true;});
 await p.waitForTimeout(900);await open(p);
-r=await p.evaluate(()=>({v:!!G.v79,mig:G.v79&&G.v79.mig,tab:G.ui.tab,sub:G.ui.sub.circle,jobs:G.ui.sec26["missions|Jobs"],ms:G.ui.sub.missions}));
-ok(r.v&&r.sub==="Sit-downs"&&r.jobs==="Now"&&r.ms!=="The Circle","a save from before v79 loads: the Circle's page moved with it ("+r.tab+" › "+r.sub+"), Jobs opens on the Board");
+r=await p.evaluate(()=>({v:!!G.v79,mig:G.v79&&G.v79.mig,tab:G.ui.tab,sub:G.ui.sub.circle,first:SUBS.circle[0],jobs:G.ui.sec26["missions|Jobs"],ms:G.ui.sub.missions}));console.log(JSON.stringify(r));
+ok(r.v&&(r.sub===undefined||r.sub===r.first)&&(r.jobs===undefined||r.jobs==="Now")&&r.ms!=="The Circle","a save from before v79 loads; since v81 every tab opens on its first sub-tab ("+r.tab+")");r=await p.evaluate(()=>{showTab("missions");manage("missions","Jobs");return G.ui.sub.missions+"/"+(G.ui.sec26["missions|Jobs"]||"Now");});ok(r==="Jobs/Now","Jobs opens on the Board ("+r+")");
 r=await p.evaluate(()=>{const hf=()=>(G.v78.due||[]).filter(d=>d.k==="hf"&&d.key.slice(0,2)!=="a:").length,d0=hf();G.t=Math.floor(G.t)+1;dayTick(Math.floor(G.t));$("#modal").classList.remove("on");return {mig:G.v79.mig,n:Object.keys(G.v79.ach).length,old:Object.values(G.v79.ach).every(x=>x.old),due:hf()-d0};});
 if(!(!r.mig&&r.n>=1&&r.old&&r.due===0))console.log(JSON.stringify(r));ok(!r.mig&&r.n>=1&&r.old&&r.due===0,"what the old save had already done hangs in the Hall ("+r.n+" plaques) without a second reward");
 

@@ -25664,7 +25664,7 @@ function calState81(){const x=dateOf(Math.floor(G.t));if(CAL81.y==null){CAL81.y=
 function calBody81(){const S=calState81(),t=Math.floor(G.t),T=dateOf(t),y0=dayOf81(S.y,0,1),y1=dayOf81(S.y+1,0,1)-1,Y=ev81(y0,y1),cnt=new Array(12).fill(0);Y.forEach(e=>{if(!e.low)cnt[dateOf(e.d).m]++;});
 	const m0=dayOf81(S.y,S.m,1),m1=dayOf81(S.y,S.m+1,1)-1,lead=(dateOf(m0).w+6)%7,by={};Y.forEach(e=>{if(e.d>=m0&&e.d<=m1)(by[e.d]=by[e.d]||[]).push(e);});
 	const max=Math.max(1,...cnt);
-	let h=`<div class="cl81"><div class="cy81"><button class="cb81" data-cy81="-1" title="The year before">◀</button><b>${S.y}</b><button class="cb81" data-cy81="1" title="The year after">▶</button><button class="cb81 td" data-cy81="0">TODAY</button><span class="cn81">${DOW[T.w]} ${T.d} ${MON[T.m]} ${T.y} · day ${t+1}</span></div>`;
+	let h=`<div class="cl81"><div class="cy81"><button class="cb81" data-cy81="-1" title="The year before">◀ ${S.y-1}</button><b>${S.y}</b><button class="cb81" data-cy81="1" title="The year after">${S.y+1} ▶</button><button class="cb81 td" data-cy81="0">TODAY</button><span class="cn81">${DOW[T.w]} ${T.d} ${MON[T.m]} ${T.y} · day ${t+1}</span></div>`;
 	h+=`<div class="cm81">${MON.map((mn,i)=>`<button class="mt81c${i===S.m?" on":""}${S.y===T.y&&i===T.m?" now":""}" data-cm81="${i}"><small>${String(i+1).padStart(2,"0")}${S.y===T.y&&i===T.m?" · NOW":""}</small><b>${mn}</b><u>◆ ${cnt[i]}</u><i style="--w:${Math.round(cnt[i]/max*100)}%"></i></button>`).join("")}</div>`;
 	const nEv=Object.values(by).reduce((s,a)=>s+a.filter(e=>!e.low).length,0);
 	h+=`<div class="cg81"><div class="ch81c"><b>${MON[S.m]} ${S.y}</b>${S.y===T.y&&S.m===T.m?`<span class="pl81c g">THIS MONTH</span>`:""}<span class="pl81c">◆ ${nEv} event${nEv===1?"":"s"}</span><span class="pl81c">⛪ ${Object.values(by).reduce((s,a)=>s+a.filter(e=>e.k==="mass").length,0)} Sundays</span>${btn62("＋ PLAN A NIGHT","gd62","","data-cgo81=\"Activities\"")}${btn62("＋ BOOK A TRIP","","","data-cgo81=\"rep:Trips\"")}</div>`;
@@ -25883,6 +25883,9 @@ function quests81(){const L=[];try{Object.keys(G.q19||{}).forEach(n=>{const q=G.
 	const _c=chip78;chip78=function(){const b=_c.apply(this,arguments);try{if(b){const n=quests81().length;let u=b.querySelector(".q81b");if(n&&!u){b.insertAdjacentHTML("beforeend",`<u class="q81b"></u>`);u=b.querySelector(".q81b");}if(u){if(!n)u.remove();else if(u.textContent!=="📜"+n){u.textContent="📜"+n;u.dataset.tip=n+" open quest"+(n===1?"":"s")+" or ask"+(n===1?"":"s")+": click MISSIONS for the list";}}}}catch(e){}return b;};}
 TUTOR["main|Missions"]=(TUTOR["main|Missions"]||"")+" Since v81 the popup opens with QUESTS & ASKS on top: what your made men want and what your people ask of you, each with OPEN (they live in Missions › Quests now); the chip shows 📜 and their number.";
 TUTOR["missions|Quests"]="Quests and Asks & Tasks in one place (they moved here from Family & Crew). QUESTS: what your made men want — every sworn man gets one; finish it and his loyalty is locked for good. ASKS & TASKS: what your people ask of you (a promotion, a favour) and the small jobs you can hand out. The two tiles above switch between them. The 🎯 MISSIONS chip on the main screen lists the open ones on top.";
+
+/* the numbers panel of v77 closes when you leave its page — also to a page without a toolbar line (People, Street Crews): tool77 returned before it forgot the open panel */
+{const _t77=tool77;tool77=function(t){const r=_t77.apply(this,arguments);try{if(G&&G.ui&&G.ui.tab===t&&OPEN77&&OPEN77!==key77(t))OPEN77="";}catch(e){}return r;};}
 /* ===== end v81 ===== */
 
 boot();</script>

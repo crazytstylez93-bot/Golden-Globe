@@ -72,8 +72,8 @@ await p.evaluate(()=>{manage("crew","Family");});await p.waitForTimeout(300);
 r=await p.evaluate(()=>({grey:$("#v-crew").querySelectorAll(".pc22.af44").length}));ok(r.grey>=1,"the affair child has a grey card on the tree");
 /* 6. the Hearts page */
 await p.evaluate(()=>{G.ui.hf44="all";manage("crew","Hearts");});await p.waitForTimeout(400);
-r=await p.evaluate(()=>{const v=$("#v-crew");return {h:v.querySelector("h2")&&v.querySelector("h2").innerText,cards:v.querySelectorAll(".card").length,tables:v.querySelectorAll("table").length,f:v.querySelectorAll("[data-hf44]").length,tut:!!TUTOR["crew|Hearts"],sec:SUBS.crew.includes("Hearts")||MERGE26.crew.some(m=>m[1].includes("Hearts"))};});
-console.log(JSON.stringify(r));ok(r.sec&&r.tut,"Hearts in Family with a tutorial");ok(r.cards>=6&&r.tables>=2&&r.f===8,"filters, cards and tables");
+r=await p.evaluate(()=>{const v=$("#v-crew");return {h:v.querySelector("h2")&&v.querySelector("h2").innerText,lanes:v.querySelectorAll(".ln81").length,f:v.querySelectorAll("[data-hf44]").length,tut:!!TUTOR["crew|Hearts"],sec:SUBS.crew.includes("Hearts")||MERGE26.crew.some(m=>m[1].includes("Hearts"))};});
+console.log(JSON.stringify(r));ok(r.sec&&r.tut,"Hearts in Family with a tutorial");ok(r.lanes===6&&r.f>=8,"v81: six lanes of pair boxes, each lane opens its list ("+r.lanes+" lanes, "+r.f+" filters)");r=await p.evaluate(()=>{G.ui.hf44="cpl";renderPage("crew");const t=$("#v-crew").querySelectorAll("table").length;G.ui.hf44="all";renderPage("crew");return t;});ok(r>=1,"a filter still gives the full table");
 await p.screenshot({path:'shots/v44_hearts.png'});
 for(const f of ["wed","date","cpl","like","dis","dice","tr"]){await p.evaluate(f=>{$(`[data-hf44='${f}']`).click();},f);await p.waitForTimeout(120);}
 r=await p.evaluate(()=>({f:G.ui.hf44,n:[...$("#v-crew").querySelectorAll("table tbody tr")].filter(x=>x.querySelector("td .good,td .bad")).length,t:$("#v-crew").querySelectorAll("table").length}));console.log(JSON.stringify(r));ok(r.n===40,"the traits table lists 40 traits");

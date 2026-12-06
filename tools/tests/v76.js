@@ -38,7 +38,7 @@ ok(r.tab==="map"&&r.lv==="city","a district link shows it on the map");
 
 /* roster */
 await go("crew","People","Roster");
-r=await p.evaluate(()=>{const v=$("#v-crew"),c=[...v.querySelectorAll(".pc65:not(.add65)")];return {n:c.length,f:c.filter(x=>x.querySelector(".av62.fa76 svg")).length,over:c.slice(0,10).some(x=>{const a=x.querySelector(".av62").getBoundingClientRect(),t=x.querySelector(".tx65").getBoundingClientRect();return t.left<a.right-1;}),sc:v.scrollHeight<=v.clientHeight+2};});
+r=await p.evaluate(()=>{const v=$("#v-crew"),c=[...v.querySelectorAll(".pk81")].filter(x=>x.offsetHeight>0);/* v81: People by rank */return {n:c.length,f:c.filter(x=>x.querySelector(".fa81 svg")).length,over:c.slice(0,10).some(x=>{const a=x.querySelector(".fa81").getBoundingClientRect(),t=x.querySelector(".tx81").getBoundingClientRect();return t.left<a.right-1;}),sc:v.scrollHeight<=v.clientHeight+2};});
 ok(r.n>0&&r.f===r.n&&!r.over,"every roster card has a portrait, beside the name ("+r.n+")");ok(r.sc,"the roster still fits one view");
 await p.screenshot({path:'shots/v76_roster.png'});
 

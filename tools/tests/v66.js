@@ -80,7 +80,7 @@ await p.evaluate(()=>{$("#bOff66").click();unpin66();W2.bribes.filter(x=>x.scope
 /* old names and an old save */
 r=await p.evaluate(()=>{const o={};manage("under","Power");o.pw=G.ui.sub.under+"/"+G.ui.sec26["under|Streets"];manage("under","Connections");o.cn=G.ui.sub.under+"/"+G.ui.sec26["under|Relations"];manage("under","The Plug");o.pl=G.ui.sub.under+"/"+G.ui.sec26["under|The Plug"];manage("under","Deal Book");o.db=G.ui.sec26["under|The Plug"];
 	G.ui.sub.under="Power";renderPage("under");o.old=G.ui.sub.under;const s=JSON.parse(JSON.stringify(G));s.ui.sub.under="Connections";o.up=upgrade(s).ui.sub.under;return o;});
-ok(r.pw==="Streets/Rankings"&&r.cn==="Relations/Connections"&&r.pl==="The Plug/The Plug"&&r.db==="Deal Book"&&r.old==="Streets"&&r.up==="Relations","old names and an old save land in the new home "+JSON.stringify(r));
+ok(r.pw==="Streets/Rankings"&&r.cn==="Relations/Connections"&&r.pl==="The Plug/The Plug"&&r.db==="Deal Book"&&r.old==="Streets"&&r.up===undefined/* v81: a file opened anew starts every tab on its first sub-tab */,"old names and an old save land in the new home "+JSON.stringify(r));
 
 await p.evaluate(()=>{G.ui.d66="sla";manage("under","Street Crews");});await p.waitForTimeout(300);await p.screenshot({path:'shots/v66_streets.png'});
 await p.evaluate(()=>{G.ui.w66.k="all";manage("under","Who's Who");});await p.waitForTimeout(300);await p.screenshot({path:'shots/v66_who.png'});

@@ -106,8 +106,8 @@ ok(r.after>r.before&&r.sd&&r.again==="r","a sit-down with the "+r.n+" reveals a 
 await p.evaluate(()=>{G.ui.f46t="c";renderPage("missions");});await p.waitForTimeout(300);r=await p.evaluate(()=>$$("#v-circle .sd46").length);ok(r>=1,"cartel tables ("+r+")");
 /* 9. CK answers on asks */
 r=await p.evaluate(()=>{G.v40.asks.push({id:"t46a",k:"promo",n:"Mike Dunn",o:"c",seat:"Watchfather",ic:"🎖️",t:"A bigger seat",st:"open",ex:G.t+30,d0:Math.floor(G.t)});manage("crew","Asks & Tasks");return true;});await p.waitForTimeout(400);
-r=await p.evaluate(()=>!!$('#v-crew [data-ck46="t46a"]'));ok(r,"Asks & Tasks: a 🎭 OTHER button next to NO");
-await p.evaluate(()=>$('#v-crew [data-ck46="t46a"]').click());await p.waitForTimeout(300);
+r=await p.evaluate(()=>!!$('#v-missions [data-ck46="t46a"]'));ok(r,"Asks & Tasks: a 🎭 OTHER button next to NO");
+await p.evaluate(()=>$('#v-missions [data-ck46="t46a"]').click());await p.waitForTimeout(300);
 r=await p.evaluate(()=>({b:$$("#modal [data-ck46c]").length,g:$$("#modal .ckb46.g").length}));ok(r.b===8&&r.g>=5,"eight Crusader Kings answers, green or grey ("+r.g+" open)");ok(await fits(),"the answers fit the screen");
 await p.screenshot({path:'shots/v46_ck.png'});
 await p.evaluate(()=>$('#modal [data-ck46c="date"]').click());await p.waitForTimeout(200);

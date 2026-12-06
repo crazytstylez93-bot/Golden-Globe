@@ -20,9 +20,10 @@ r=await p.evaluate(()=>{const tb=$("#v-crew table[data-k31]"),rows=[...tb.rows].
 console.log(JSON.stringify(r));ok(r.all&&r.focus===r.far,"filter box filters all rows and keeps the cursor ("+r.found+")");
 await p.evaluate(()=>{Q31[$("#v-crew table[data-k31]").dataset.k31]="";renderPage("crew");});
 /* 2. the daily redraw keeps open folds and scroll boxes, and waits while the mouse moves */
-r=await p.evaluate(()=>{const res={};const run=(t,s,sec,fn)=>{G.ui.sub[t]=s;G.ui.sec26[t+"|"+s]=sec;showTab(t);renderPage(t);G.playing=true;const v=$("#v-"+t);fn.set(v);
+r=await p.evaluate(()=>{const res={};try{document.activeElement.blur();}catch(e){}   /* v81: the test moves to another tab in the same tick, so the filter box it typed in would still hold the cursor */
+	const run=(t,s,sec,fn)=>{G.ui.sub[t]=s;G.ui.sec26[t+"|"+s]=sec;showTab(t);renderPage(t);G.playing=true;const v=$("#v-"+t);fn.set(v);
 	UI31.mv=0;UI31.wh=0;UI31.down=0;AR30.t=0;AR30.d=-1;AR30.cost=1;G.t+=1;const t0=AR30.t;autoRef30();const re=AR30.t!==t0;const out=fn.get($("#v-"+t));G.playing=false;return Object.assign({re},out);};
-	res.crews=run("crew","Crews","Crews",{set:v=>{const d=[...v.querySelectorAll("details")];d.forEach(x=>x.open=false);d[3].open=true;d[7].open=true;v.scrollTop=900;},get:v=>{const d=[...v.querySelectorAll("details")];return {open:d.map((x,i)=>x.open?i:-1).filter(i=>i>=0),scroll:v.scrollTop};}});
+	res.crews=run("under","The Plug","The Plug",/* v81: the Crews tab is gone; the Plug has the folds now */{set:v=>{const d=[...v.querySelectorAll("details")];d.forEach(x=>x.open=false);d[3].open=true;d[7].open=true;v.scrollTop=900;},get:v=>{const d=[...v.querySelectorAll("details")];return {open:d.map((x,i)=>x.open?i:-1).filter(i=>i>=0),scroll:v.scrollTop};}});
 	{G.ui.sub.fin="Bribes & Law";G.ui.sec26["fin|Bribes & Law"]="Bribes & Law";showTab("fin");renderPage("fin");const bx=()=>[...$("#v-fin").querySelectorAll("details.bl41")];bx().forEach((x,i)=>x.open=i===1||i===3);   /* v41: the page is agency blocks now (no inner scroll boxes): the open blocks must stay open */
 	 UI31.mv=0;UI31.wh=0;UI31.down=0;const before=$("#v-fin").firstElementChild;CLOCK30=1;LASTA30=0;renderPage("fin");CLOCK30=0;res.bribes={re:$("#v-fin").firstElementChild!==before,box:bx().map((x,i)=>x.open?i:-1).filter(i=>i>=0)};}
 	G.playing=true;UI31.mv=performance.now();AR30.t=0;AR30.d=-1;G.t+=1;const t1=AR30.t;autoRef30();res.waited=AR30.t===t1;

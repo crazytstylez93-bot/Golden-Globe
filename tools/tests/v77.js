@@ -28,9 +28,9 @@ r=await p.evaluate(async()=>{$("#path59 [data-go59]").click();await new Promise(
 
 /* 2. the toolbar: numbers behind one drop-down */
 const go=async(t,s)=>{await p.evaluate(([t,s])=>{$("#modal").classList.remove("on");manage(t,s);},[t,s]);await p.waitForTimeout(300);};
-await go("crew","Street Crews");
+await go("crew","Lieutenants");   /* v81: Street Crews has no number row any more */
 r=await p.evaluate(()=>{const v=$("#v-crew"),tb=v.querySelector(":scope > .tb77"),np=tb&&tb.querySelector(".np77");return {tb:!!tb,hid:np&&np.hidden,cards:np?np.querySelectorAll(".card").length:0,loose:[...v.querySelectorAll(":scope > .v9sum, :scope > .m22")].filter(e=>e.offsetHeight>0).length,n:tb?tb.querySelector(".nb77 i").textContent:"",h:tb?tb.offsetHeight:0};});
-ok(r.tb&&r.hid&&r.cards>=15&&r.loose===0,"Bone 17 › Street Crews: no row of boxes on the page, "+r.cards+" numbers behind 📊 NUMBERS");ok(+r.n===r.cards&&r.h<=48,"the button shows the count; the toolbar is one line ("+r.h+" px)");
+ok(r.tb&&r.hid&&r.cards>=15&&r.loose===0,"Bone 17 › Lieutenants: no row of boxes on the page, "+r.cards+" numbers behind 📊 NUMBERS");ok(+r.n===r.cards&&r.h<=48,"the button shows the count; the toolbar is one line ("+r.h+" px)");
 await p.screenshot({path:'shots/v77_streetcrews.png'});
 x=await rect("#v-crew .nb77");await p.mouse.click(x.l+x.w/2,x.t+x.w/8);await p.waitForTimeout(200);
 r=await p.evaluate(()=>{const v=$("#v-crew"),np=v.querySelector(".np77"),R=np.getBoundingClientRect(),V=v.getBoundingClientRect();return {open:!np.hidden,vis:[...np.querySelectorAll(".card")].filter(c=>c.offsetHeight>0).length,in:R.bottom<=V.bottom&&R.right<=V.right+1,sc:v.scrollHeight-v.clientHeight};});
@@ -40,7 +40,7 @@ r=await p.evaluate(()=>{renderPage("crew");const np=$("#v-crew .np77");return np
 await p.keyboard.press("Escape");r=await p.evaluate(()=>$("#v-crew .np77").hidden);ok(r,"Esc closes it");
 await p.evaluate(()=>$("#v-crew .nb77").click());r=await p.evaluate(()=>{const o=!$("#v-crew .np77").hidden;$("#v-crew .nx77").click();return o&&$("#v-crew .np77").hidden;});ok(r,"✕ closes it");
 await p.evaluate(()=>$("#v-crew .nb77").click());await p.mouse.click(1200,900);r=await p.evaluate(()=>$("#v-crew .np77").hidden);ok(r,"a click elsewhere closes it");
-await p.evaluate(()=>$("#v-crew .nb77").click());await go("crew","Roster");await go("crew","Street Crews");r=await p.evaluate(()=>$("#v-crew .np77").hidden);ok(r,"it is closed again after leaving the page");
+await p.evaluate(()=>$("#v-crew .nb77").click());await go("crew","Roster");await go("crew","Lieutenants");r=await p.evaluate(()=>$("#v-crew .np77").hidden);ok(r,"it is closed again after leaving the page");
 
 /* every page: one toolbar line at most two, no loose rows of boxes at the top, nothing scrolls */
 const audit=p=>p.evaluate(async(src)=>{const PAGES=eval(src);const out={n:0,tb:0,tall:[],loose:[],chips:[],scroll:[]};for(const [t,sec] of PAGES()){$('#modal').classList.remove('on');try{manage(t,sec);}catch(e){out.scroll.push("ERR "+t+"/"+sec+" "+e.message);continue;}if(G.ui.tab!==t)continue;out.n++;const v=$("#v-"+t),tb=v.querySelector(":scope > .tb77");
@@ -100,7 +100,7 @@ ok(r.h3>=1&&(!r.bar||r.sc<=2),"Comings and goings is still there"+(r.bar?" behin
 
 /* 4. nothing floats over a page's buttons */
 await go("crew","Roster");
-r=await p.evaluate(async()=>{const v=$("#v-crew"),c=v.querySelector(".pc65");const q=c.getBoundingClientRect();const t=$("#tip");t.innerHTML="A hover card that stayed.";t.style.display="block";t.style.left=(q.left+10)+"px";t.style.top=(q.top+10)+"px";tipStick47();await new Promise(r=>setTimeout(r,50));const stuck=t.classList.contains("stk47"),R=t.getBoundingClientRect();return {stuck,x:R.left+R.width/2,y:R.top+R.height/2};});
+r=await p.evaluate(async()=>{const v=$("#v-crew"),c=v.querySelector(".pk81");const q=c.getBoundingClientRect();const t=$("#tip");t.innerHTML="A hover card that stayed.";t.style.display="block";t.style.left=(q.left+10)+"px";t.style.top=(q.top+10)+"px";tipStick47();await new Promise(r=>setTimeout(r,50));const stuck=t.classList.contains("stk47"),R=t.getBoundingClientRect();return {stuck,x:R.left+R.width/2,y:R.top+R.height/2};});
 await p.mouse.click(r.x,r.y);await p.waitForTimeout(400);
 x=await p.evaluate(()=>{const t=$("#tip"),on=$("#modal").classList.contains("on");$("#modal").classList.remove("on");STK32.length=0;return {gone:!t.classList.contains("stk47")&&t.style.display==="none",on};});
 ok(r.stuck&&x.gone&&x.on,"a click on a stuck hover card closes it and reaches the card under it (the person page opens)");

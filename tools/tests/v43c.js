@@ -46,10 +46,11 @@ ok(r.lt===Math.ceil(r.crews/4),"lieutenants: 1 per 4 dealing crews ("+r.lt+" for
 r=await p.evaluate(()=>{drop26("Carlo Ferri","x|crown|San Diego");return {c:crown43c("San Diego")};});ok(r.c==="Carlo Ferri","dropping a face on a city's crown seat names him");
 await p.screenshot({path:'shots/v43c_wall.png'});
 /* 5. AUTO-FILL on the Crews page and in the building file */
-await p.evaluate(()=>{manage("crew","Crews");G.ui.sec26["crew|Crews"]="Crews";renderPage("crew");});await p.waitForTimeout(400);
-r=await p.evaluate(()=>{const v=$("#v-crew");return {btn:v.querySelectorAll(".v9bc [data-af43c]").length,role:v.querySelectorAll(".af43r").length,all:!!v.querySelector("[data-afall43c]")};});
-console.log(JSON.stringify(r));ok(r.btn>=2&&r.role>=2&&r.all,"Crews: 🎲 AUTO-FILL per building, 🎲 per seat, and one for every seat");
-r=await p.evaluate(()=>{const trap=G.own.find(o=>o.dist==="watts"&&o.k==="trap");$("#v-crew").querySelector(`[data-af43c="b:${trap.id}"]`).click();const m=$("#modal");
+/* v81: the Crews page is gone — AUTO-FILL ALL stands on Bone 17 › Street Crews, the one for a building in the popup of its crew */
+await p.evaluate(()=>{manage("crew","Street Crews");});await p.waitForTimeout(400);
+r=await p.evaluate(()=>{const v=$("#v-crew"),trap=G.own.find(o=>o.dist==="watts"&&o.k==="trap");const all=!!v.querySelector('[data-af43c="all"]');const chip=[...v.querySelectorAll("[data-cp81]")].find(b=>b.dataset.cp81.endsWith("|"+trap.id));if(chip)chip.click();else crew81("bag",trap.id);return {all,chips:v.querySelectorAll("[data-cp81]").length,btn:$("#modal").querySelectorAll(`[data-af43c="b:${trap.id}"]`).length};});
+console.log(JSON.stringify(r));ok(r.btn===1&&r.chips>=2&&r.all,"Street Crews: 🎲 AUTO-FILL ALL on the page, 🎲 AUTO-FILL in the popup of a building's crew");
+r=await p.evaluate(()=>{const trap=G.own.find(o=>o.dist==="watts"&&o.k==="trap");$("#modal").querySelector(`[data-af43c="b:${trap.id}"]`).click();const m=$("#modal");
 	return {pop:!!m.querySelector(".af43c"),rows:m.querySelectorAll(".t43c tbody tr").length,tot:m.querySelector(".tot43c").innerText,go:(m.querySelector("#af43cGo")||{}).className||"",seats:afSeats43c("b:"+trap.id).length};});
 console.log(JSON.stringify(r));ok(r.pop&&r.rows===r.seats&&r.rows===5,"the popup: who, from where, fee and wage for each of the 5 seats");ok(/g/.test(r.go)&&/Fees now/.test(r.tot),"a green PAY with the total");
 await p.screenshot({path:'shots/v43c_autofill.png'});

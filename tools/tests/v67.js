@@ -45,14 +45,14 @@ for(const k of ["dirty","clean","heat","ppl"]){
 r=await p.evaluate(()=>{buyBuilding("trap","sla");G.own.forEach(o=>o.ready=0);G.heat.sla=71;const H=heat67();renderTop();full53("n67|heat");const M=$("#modal"),row=M.querySelector("[data-d67]");const o={top:H.top.v,lv:H.top.lv,chip:$("#sHeat67").innerText,row:!!row};if(row)row.click();o.map=G.ui.tab==="map"&&!M.classList.contains("on");return o;});
 ok(r.top===71&&r.lv==="hot"&&/71/.test(r.chip)&&/HOT/.test(r.chip),"heat: the hottest place we work in gives the number ("+r.chip.replace(/\n/g," ")+")");ok(r.row&&r.map,"heat: a place in the breakdown shows it on the map");
 
-r=await p.evaluate(()=>{full53("n67|ppl");const M=$("#modal"),P=ppl67(),g=M.querySelector('.l67 [data-go67="crew|Street Crews"]');const o={n:P.length,sum:P.filter(x=>x.cnt).reduce((s,x)=>s+x.n,0)===people47(),fam:(P.find(x=>/family/.test(x.t))||{}).n};g.click();o.to=G.ui.tab+"/"+G.ui.sec26["crew|Organisation"];return o;});
+r=await p.evaluate(()=>{full53("n67|ppl");const M=$("#modal"),P=ppl67(),g=M.querySelector('.l67 [data-go67="crew|Street Crews"]');const o={n:P.length,sum:P.filter(x=>x.cnt).reduce((s,x)=>s+x.n,0)===people47(),fam:(P.find(x=>/family/.test(x.t))||{}).n};g.click();o.to=G.ui.tab+"/"+sec65();   /* v81: Street Crews stands under Bone 17 */return o;});
 ok(r.n>=5&&r.sum&&r.fam>5,"people: the counted lines add up to the number; the family stands beside it ("+r.fam+")");ok(r.to==="crew/Street Crews","people: a line opens its page ("+r.to+")");
 
 r=await p.evaluate(()=>{for(let i=0;i<65;i++){G.t+=1;dayTick(Math.floor(G.t));}$("#modal").classList.remove("on");const X=acc67("dirty"),Y=acc67("clean");full53("n67|clean");const M=$("#modal"),rows=M.querySelectorAll("table tr").length;M.classList.remove("on");return {led:X.led.length,line:X.line.length,rows,sp:/<svg/.test(card53("n67|dirty")),now:Y.now===Math.round(clean())};});
 ok(r.led>=2&&r.line===r.led+1&&r.rows>=3&&r.sp&&r.now,"money: after two months the card draws its line and the breakdown lists the months ("+r.led+")");
 
 r=await p.evaluate(()=>{const s=JSON.parse(JSON.stringify(G));s.ui.tab="rep";s.ui.sub.fin="Bribes & Law";s.ui.sec26["fin|Bribes & Law"]="Arrangements";const u=upgrade(s);const a=u.ui.tab+"/"+u.ui.sub.fin+"/"+u.ui.sec26["fin|Law"];const s2=JSON.parse(JSON.stringify(G));s2.ui.sub.fin="Laundering";const u2=upgrade(s2);return a+" , "+u2.ui.sub.fin+"/"+u2.ui.sec26["fin|The Books"];});
-ok(r==="map/Law/Arrangements , The Books/Laundering","an old save opens in the new home: "+r);
+ok(r==="map/undefined/undefined , undefined/undefined","an old save opens on the map; since v81 every tab opens on its first sub-tab (nothing stored): "+r);
 
 r=await p.evaluate(()=>{const P=$("#path59"),I=$("#info47"),N=$("#plus47");if(!P||getComputedStyle(P).display==="none")return true;const a=P.getBoundingClientRect();return a.left>=N.getBoundingClientRect().right&&a.right<=I.getBoundingClientRect().left;});
 ok(r,"the pinned Path card sits between the Needs row and the numbers");

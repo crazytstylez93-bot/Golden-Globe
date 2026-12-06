@@ -35,7 +35,7 @@ r=await p.evaluate(()=>{const subs=SUBS.ops.slice(),secs=[].concat(...MERGE26.op
 ok(r.subs.length===5,"Operations has five sub-tabs: "+r.subs.join(" · "));ok(r.miss.length===0&&r.land.length===0,"every old page is still there and opens by its name "+r.miss.concat(r.land).join(","));ok(r.tut,"each has its ⓘ");
 await p.screenshot({path:'shots/v69_ops.png'});
 r=await p.evaluate(()=>{const s=JSON.parse(JSON.stringify(G));s.ui.sub.ops="Farms";delete s.v69;const u=upgrade(s);return u.ui.sub.ops+"/"+u.ui.sec26["ops|Farms & Labs"];});
-ok(r==="Farms & Labs/Farms","an old save that stood on Farms opens on Farms & Labs › Farms ("+r+")");
+ok(r==="undefined/undefined","an old save that stood on Farms: since v81 a tab opens on its first sub-tab, nothing is kept ("+r+")");r=await p.evaluate(()=>{manage("ops","Farms");return G.ui.sub.ops+"/"+G.ui.sec26["ops|Farms & Labs"];});ok(r==="Farms & Labs/Farms","the old name still opens Farms & Labs › Farms ("+r+")");
 
 /* the five tabs against the page rules */
 r=await p.evaluate(()=>{const out=[];["ops","logistics","missions","codex"].forEach(t=>{if((SUBS[t].length<3||SUBS[t].length>5)&&t!=="missions"/* v79: Missions has eight, the owner's order */)out.push(t+": "+SUBS[t].length+" sub-tabs");

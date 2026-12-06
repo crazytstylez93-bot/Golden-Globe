@@ -64,5 +64,5 @@ await p.evaluate(()=>manage("under","The Table"));await p.screenshot({path:'shot
 await p.evaluate(()=>manage("under","Motor Clubs"));await p.screenshot({path:'shots/v74_mc.png'});
 
 r=await p.evaluate(()=>{const s=JSON.parse(JSON.stringify(G));s.ui.sub.ops="Stock";s.ui.sec26["ops|Stock"]="Production";delete s.ui.t74;const u=upgrade(s);return u.ui.sec26["ops|Stock"];});
-ok(r==="Cargo","an old save that stood on Production opens on Cargo");
+ok(r===undefined,"an old save that stood on Production: since v81 a tab opens on its first sub-tab");r=await p.evaluate(()=>{manage("ops","Production");return G.ui.sub.ops+"/"+G.ui.sec26["ops|Stock"];});ok(r==="Stock/Cargo","the old name Production still opens Stock › Cargo ("+r+")");
 ok(errs.length===0,"no page errors "+errs.join(" | "));await b.close();})();

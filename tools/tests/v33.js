@@ -43,7 +43,7 @@ r=await p.evaluate(()=>{const V=G.v33,t={id:"tt1",k:"gift",who:PAOLO22,p:{who2:E
 	V.went.unshift(Math.floor(G.t));todoAct33("tt1");const tr0=trust22(PAOLO22);V.went.unshift(Math.floor(G.t));todoCheck33();
 	const m={id:"tt3",k:"visit",who:PAOLO22,p:{},txt:"x",t0:G.t-40,due:G.t-1};V.todo.unshift(m);todoCheck33();return {gift:!!t.done,church:!!c.done,miss:!!m.miss};});
 console.log(JSON.stringify(r));ok(r.gift&&r.church,"to-do items tick off (gift paid, Mass twice)");ok(r.miss,"a missed ask is crossed out");
-r=await p.evaluate(()=>{G.ui.sub.crew="Family";G.ui.sec26["crew|Family"]="Dinner";showTab("crew");renderPage("crew");const v=$("#v-crew");return {todo:!!v.querySelector(".tdl33"),talk:!!v.querySelector("details.lb33")};});
+r=await p.evaluate(()=>{G.ui.sub.crew="Family";G.ui.sec26["crew|Family"]="Dinner";showTab("crew");renderPage("crew");const v=$("#v-crew");return {todo:!!v.querySelector(".tdl33"),talk:!!v.querySelector(".dl81 p")/* v81: the talk stands beside the table */};});
 ok(r.todo&&r.talk,"the Dinner section shows the to-do list and the last dinner's talk");await p.screenshot({path:'shots/v33_dinnerpage.png'});
 /* 10. an old save */
 r=await p.evaluate(()=>{const o=JSON.parse(JSON.stringify(G));delete o.v33;const u=upgrade(o);return {v:!!u.v33&&Array.isArray(u.v33.todo)};});ok(r.v,"old save upgrades");
