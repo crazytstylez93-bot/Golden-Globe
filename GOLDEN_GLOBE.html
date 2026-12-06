@@ -22874,6 +22874,145 @@ function led64(){if(who32()==="brief64"&&!/stack32|push32/.test(String(ledger36)
 TUTOR["main|Needs you"]="The top row shows at most three things that need you, the most urgent first: a debt that is due, a raid warning, a story waiting for an answer, a council request, a house without a crew, and at last the next step of the Path. Click a card to go straight to it; right click to put it off for a week. ＋ holds everything else that needs you and every report (they are all in the Log too). On the 1st one briefing sums the month up: the result, the heat, your name, and what a rival did.";
 /* ===== end v64 ===== */
 
+
+
+
+/* ===== v65: Family & Crew (Session 26, REORG_PLAN step 5) =====
+   Five sub-tabs, nothing in two places:
+     Family       = Family (the tree) · Hearts · Dinner, plus a tile that opens Luis's own person page (his old section is gone).
+     Organisation = two tabs: ⛪ La Cattedrale (Organigram · Made Men · Capos · Asks & Tasks · Quests) and 🦴 Bone 17 (Street Crews · Crews · Lieutenants).
+     People       = one roster of everyone (crew, contacts, inside, who we know): KIND drop-down, VIEW cards / faces (the Wall) / table (the old page).
+     Recruiting   = Recruit Well · Recruit · Lawyers · Specialists · Professionals.
+     Social life  = Calendar (new) · Activities · Trips · Voyages (the last three came from Reputation).
+   Reputation keeps Overview · Standing by place · Our Estates. Old names and manage() links land in the new home.
+   No new saved state; the page's choices live in G.ui.p65 (roster) and G.ui.o65 (the Organisation tab). */
+const V65={page:60,days:60};
+const ORG65={catt:["Organigram","Made Men","Capos","Asks & Tasks","Quests"],b17:["Street Crews","Crews","Lieutenants"]};
+const ORGN65={catt:["⛪","La Cattedrale","the cartel: the High Command, the made men, the capos, what people ask of you"],b17:["🦴","Bone 17","the street arm: corner crews, building crews and their lieutenants"]};
+const PK65={all:["👥","Everyone"],crew:["🦴","Our crew"],contact:["🫂","Contacts"],inside:["⛓️","Inside"],know:["🕵️","Who we know"]};
+const PT65={all:"Crew",crew:"Crew",contact:"Contacts",inside:"Inside",know:"Who We Know"};
+const PSEC65=["Roster","Wall","Crew","Contacts","Inside","Who We Know"];
+(()=>{const M=MERGE26.crew;
+	const keep=[["Family",["Family","Hearts","Dinner"]],["Organisation",ORG65.catt.concat(ORG65.b17)],["People",PSEC65.slice()],["Recruiting",["Recruit Well","Recruit","Lawyers","Specialists","Professionals"]],["Social life",["Calendar","Activities","rep:Trips","rep:Voyages"]]];
+	M.splice(0,M.length,...keep);SUBS.crew=M.map(m=>m[0]);
+	Object.keys(OLDSUB26).forEach(k=>{if(k.startsWith("crew|"))delete OLDSUB26[k];});M.forEach(m=>m[1].forEach(o=>OLDSUB26["crew|"+o]=m[0]));
+	Object.assign(OLDSUB26,{"crew|Luis & Family":"Family","crew|Luis":"Family","crew|Home":"Family","crew|The Organisation":"Organisation","crew|Trips":"Social life","crew|Voyages":"Social life","crew|Vacations":"Social life"});
+	const R=MERGE26.rep;R.splice(0,R.length,["Overview",["Overview"]],["Standing by place",["Standing by place"]],["Our Estates",["Our Estates"]]);SUBS.rep=R.map(m=>m[0]);
+	Object.keys(OLDSUB26).forEach(k=>{if(k.startsWith("rep|"))delete OLDSUB26[k];});R.forEach(m=>OLDSUB26["rep|"+m[0]]=m[0]);OLDSUB26["rep|Standing & Activities"]="Standing by place";OLDSUB26["rep|Vacations"]="Our Estates";
+	["Trips","Voyages"].forEach(k=>{ICON26["rep:"+k]=ICON26[k]||(k==="Trips"?"🧳":"🚢");if(TILE26["rep|"+k])TILE26["crew|rep:"+k]=TILE26["rep|"+k];});
+	Object.assign(ICON26,{"Roster":"👥","Calendar":"📅","Activities":"🎭"});})();
+TUTOR["crew|Family"]="The Virelli family. The tree comes first: click a portrait for the person page. The tiles open Hearts (who courts whom, weddings, Nonna's matchmaking) and the Sunday Dinner (the family's asks). 👤 Luis opens your own person page — there is no separate Luis section any more. A red tile needs you.";
+TUTOR["crew|Organisation"]="The two organisations, never mixed. ⛪ La Cattedrale is the cartel: the Organigram (the High Command), the made men, the capos, what your people ask of you and the quests. 🦴 Bone 17 is the street arm: the corner crews, the building crews and their lieutenants. Pick the organisation with the two buttons, then a tile. A red tile needs you.";
+TUTOR["crew|People"]="Everyone in one roster. KIND picks who you see: our crew, the contacts, our people inside, or everyone we know (officials, rivals, the cartels). VIEW switches between cards, faces (the Wall: drag a face onto an empty seat) and the full sortable table. The bar under a name is the loyalty of our own people, the trust of a contact, or what the others think of Luis. Click a card for the person page.";
+TUTOR["crew|Recruiting"]="Where new people come from. The Recruit Well is the pool that fills by itself each month; Recruit hires from it. Lawyers, Specialists and Professionals are hired for one task or kept on a retainer. A red tile means the well runs low.";
+TUTOR["crew|Social life"]="What the family does when it is not working. The Calendar shows the coming "+V65.days+" days [PROPOSED]: Sunday Mass, the family dinner on the first Sunday, the Board Feast, booked nights, trips and weddings. Activities are the nights you host or attend (they build your name in a place); Trips and Voyages send people on vacation.";
+if(TUTOR["rep|Vacations"]||TUTOR["rep|Trips"]){TUTOR["rep|Our Estates"]=TUTOR["rep|Our Estates"]||TUTOR["rep|Vacations"]||TUTOR["rep|Trips"];}
+TUTOR["rep|Standing by place"]=TUTOR["rep|Standing by place"]||TUTOR["rep|Standing & Activities"]||"Your name place by place: what each district, city and state thinks of Luis.";
+TUTOR["rep|Our Estates"]=TUTOR["rep|Our Estates"]||"The homes we keep outside Los Angeles. A stay in your own house costs no hotel.";
+
+/* ---- where a crew section lives ---- */
+function sec65(){const s=G.ui.sub.crew,m=merged26("crew",s);if(!m)return "";const k=(G.ui.sec26||{})["crew|"+s];return m[1].includes(k)?k:m[1][0];}
+function soc65(){return !MAPWIN&&G.ui.tab==="crew"&&G.ui.sub.crew==="Social life"&&/^rep:/.test(sec65());}
+function grp65(sec){return ORG65.b17.includes(sec)?"b17":"catt";}
+function ui65(){const U=G.ui.p65||(G.ui.p65={});if(!PK65[U.k])U.k="all";if(!(U.n>0))U.n=V65.page;if(U.q==null)U.q="";return U;}
+
+/* ---- the tile row: Luis's tile, the Organisation's two tabs, no tiles on People ---- */
+{const _t=tiles26;tiles26=function(t,m,cur){if(t!=="crew")return _t.apply(this,arguments);
+	if(m[0]==="People")return "";
+	if(m[0]==="Organisation"){const g=grp65(cur);const sw=`${Object.keys(ORGN65).map(k=>{const hot=ORG65[k].reduce((s,o)=>s+(tile26("crew",o).hot?1:0),0);return `<button class="o65 ${k===g?"on":""}" data-o65="${k}" data-tip="${esc(ORGN65[k][2])}">${ORGN65[k][0]} ${ORGN65[k][1]}${hot?` <i class="n65">${hot}</i>`:""}</button>`;}).join("")}<i class="sp65"></i>`;const h=_t.call(this,t,[m[0],ORG65[g]],cur);return h.replace('<div class="tg26">','<div class="tg26">'+sw);}
+	let h=_t.apply(this,arguments);
+	if(m[0]==="Family"){const k=h.lastIndexOf("</div>");if(k>=0)h=h.slice(0,k)+`<button class="tl26" data-lu65="1" data-tip="Luis Virelli — your own person page: skills, traits, story, positions."><span class="ti26">👤</span><b>Luis</b><span class="tv26">person page</span></button>`+h.slice(k);}
+	return h;};}
+
+/* ---- the roster ---- */
+function rows65(){const out=[],seen=new Set();
+	G.crew.forEach(n=>{if(n==="Luis Virelli")return;const st=crewStatus(n);if(st==="dead")return;seen.add(n);out.push({n,k:/prison|custody/.test(st)?"inside":"crew",st});});
+	CONTACTS.forEach(c=>{const n=c[0];if(seen.has(n))return;seen.add(n);out.push({n,k:"contact",c});});
+	try{wkRows32().forEach(r=>{if(!r.known||!r.n||seen.has(r.n))return;seen.add(r.n);out.push({n:r.n,k:"know",r});});}catch(e){console.warn("v65 wk",e);}
+	return out;}
+function pass65(r,U){if(U.k==="crew"){if(r.k!=="crew"&&r.k!=="inside")return false;}else if(U.k!=="all"&&r.k!==U.k)return false;
+	if(U.q){const q=U.q.toLowerCase(),tx=r.n+" "+(r.c?r.c[3]+" "+r.c[1]:"")+" "+(r.r?r.r.rk+" "+(r.r.sub||""):"");if(!tx.toLowerCase().includes(q))return false;}return true;}
+function det65(r){/* the two lines and the bar of one card, worked out only for the cards on screen */
+	const n=r.n;let role="",sub="",v=0,lab="";
+	if(r.k==="crew"||r.k==="inside"){let tt=[];try{tt=titles24(n)||[];}catch(e){}role=tt.length?tt[0][0]+" "+tt[0][1]:(G.made||{})[n]?"🩸 Made man":"Soldier";
+		sub=r.st==="idle"?"free for work":r.st;const l=Math.round(v10LoyOf(n));v=l*2-100;lab="Loyalty "+l+" / 100";}
+	else if(r.k==="contact"){role=r.c[3];sub=r.c[1]+(G.met[n]?"":" · not met yet");const tr=Math.round(trustOf32(n));v=tr*2-100;lab="Trust "+tr+" / 100";}
+	else{role=r.r.rk;sub=r.r.sub||(r.r.pl||[]).filter(Boolean).slice(-1)[0]||"";if(r.r.pay)sub=(sub?sub+" · ":"")+"on the payroll";const o=op49(n,"Luis Virelli");v=o?Math.round(o.v):0;lab="Opinion of Luis "+pm53(v);}
+	return {role,sub,v,lab};}
+const KC65={crew:"#6fbf8a",inside:"#e0574a",contact:"#e2c271",know:"#9a8fbf"};
+function card65(r){const d=det65(r);return `<div class="pc65" style="--kc:${KC65[r.k]}" data-p65="${esc(r.n)}">${av62(r.n,KC65[r.k])}<div class="tx65"><b>${esc(r.n)}</b><small>${esc(d.role)}</small><small>${esc(d.sub)}</small></div><span class="kd65">${PK65[r.k][0]} ${PK65[r.k][1]}</span>${op62(d.v,d.lab)}</div>`;}
+function plus65(U){const P={all:["Recruit new people","The Recruit Well fills each month; Recruit hires from it.","Recruit"],crew:["Recruit new people","The Recruit Well fills each month; Recruit hires from it.","Recruit"],inside:["Nobody else is inside","A lawyer on retainer gets our people out sooner.","Lawyers"],contact:["Meet new people","Host or attend a night: the guests you talk to become contacts.","Activities"],know:["Get to know more names","Nights out and the Sunday Mass put new names in the book.","Activities"]}[U.k];
+	return `<div class="pc65 add65" data-go65="${P[2]}"><span class="av62">＋</span><div class="tx65"><b>${P[0]}</b><small>${P[1]}</small><small>Opens ${P[2]}.</small></div></div>`;}
+function bar65(){const U=ui65(),sec=sec65(),view=sec==="Roster"?"cards":sec==="Wall"?"faces":"table",k=view==="table"?(Object.keys(PT65).find(x=>x!=="all"&&PT65[x]===sec)||U.k):U.k;
+	return `<div class="fb59a pb65"><span>KIND</span><select id="k65">${Object.keys(PK65).map(x=>`<option value="${x}" ${x===k?"selected":""}>${PK65[x][0]} ${PK65[x][1]}</option>`).join("")}</select><span>VIEW</span><select id="vw65">${[["cards","🪪 Cards"],["faces","🖼️ Faces (the Wall)"],["table","📋 Table"]].map(x=>`<option value="${x[0]}" ${x[0]===view?"selected":""}>${x[1]}</option>`).join("")}</select>${view==="cards"?`<input id="q65" type="search" placeholder="Search a name or a role…" value="${esc(U.q)}">`:""}<span class="sp59a"></span></div>`;}
+function rosterPage65(){const U=ui65(),A=rows65(),L=A.filter(r=>pass65(r,U)),cnt=k=>A.filter(r=>k==="all"?true:k==="crew"?(r.k==="crew"||r.k==="inside"):r.k===k).length;
+	let pool="";try{pool=v9Pool().filter(c=>!(G.hired||{})[c.id]).length;}catch(e){}
+	let h=head10("crew","Family & Crew","Everyone in one roster: pick a kind, search a name, click a card for the person page.");
+	h+=`<div class="v9sum sm65">${Object.keys(PK65).map(k=>`<div class="card ${U.k===k?"on65":""}" data-k65="${k}"><span class="muted small">${PK65[k][0]} ${PK65[k][1].toUpperCase()}</span><b class="${k==="inside"&&cnt(k)?"bad":""}">${num(cnt(k))}</b></div>`).join("")}<div class="card" data-go65="Recruit"><span class="muted small">📥 RECRUIT POOL</span><b>${pool}</b></div></div>`;
+	const show=L.slice(0,U.n);
+	h+=`<div class="pg65">${show.map(card65).join("")}${plus65(U)}</div>`;
+	h+=`<div class="ft65"><span>${num(show.length)} of ${num(L.length)} shown</span>${L.length>show.length?btn62("Show "+Math.min(V65.page,L.length-show.length)+" more","gd62","more65"):""}</div>`;
+	return h;}
+function rosterBind65(){const v=$("#v-crew");if(!v)return;const U=ui65();
+	v.querySelectorAll("[data-p65]").forEach(c=>c.onclick=()=>prof24(c.dataset.p65));
+	v.querySelectorAll("[data-k65]").forEach(c=>c.onclick=()=>{U.k=c.dataset.k65;U.n=V65.page;renderPage("crew");});
+	const q=v.querySelector("#q65");if(q)q.onchange=()=>{U.q=q.value.trim();U.n=V65.page;renderPage("crew");};
+	const m=v.querySelector("#more65");if(m)m.onclick=()=>{U.n+=V65.page;renderPage("crew");};}
+extPage26("crew","Roster",rosterPage65,rosterBind65);
+TILE26["crew|Roster"]=()=>[""];
+/* a tile is red only when it needs the player: the made men count was read as "hot" */
+TILE26["crew|Made Men"]=()=>[Object.keys(G.made||{}).filter(n=>G.crew.includes(n)).length+" sworn"];
+
+/* ---- the social calendar ---- */
+function events65(){const t=Math.floor(G.t),E=[];let mass=0;
+	for(let d=t;d<t+V65.days;d++){const x=dateOf(d);
+		if(x.w===0){if(x.d<=7)E.push({d,ic:"🍝",t:"The family dinner",s:"First Sunday of the month at Nonna's table: the family talks, and asks.",lv:"gold",go:"Dinner"});
+			else if(!mass&&d>t){mass=1;E.push({d,ic:"⛪",t:"Sunday Mass",s:"The family goes to church; a card on the map lets Luis go along.",lv:"calm",go:""});}}
+		try{if(typeof feastDay35==="function"&&feastDay35(d)&&G.v35&&Object.keys(G.v35.hd||{}).length)E.push({d,ic:"🥂",t:"The Board Feast",s:"The heads of the holdings at one table.",lv:"gold",go:""});}catch(e){}}
+	try{(G.v43.cal||[]).forEach(c=>{if(c.st==="set"||c.st==="on")E.push({d:c.day,ic:"🎭",t:c.n,s:(c.st==="on"?"Tonight — ":"Booked — ")+(c.g||[]).length+" guests"+(c.len>1?", "+c.len+" days":""),lv:c.st==="on"?"hot":"wat",go:"Activities"});});}catch(e){}
+	try{(G.v43b.trips||[]).forEach(x=>{if(x.st==="set"||x.st==="on")E.push({d:x.day,ic:x.ic||"🧳",t:x.n,s:(x.st==="on"?"Away until "+fmtDate(x.day+x.len-1,1):"Booked")+" — "+(x.who||[]).length+" going",lv:x.st==="on"?"hot":"wat",go:x.k==="voy"?"rep:Voyages":"rep:Trips"});});}catch(e){}
+	try{(G.v44.wed||[]).forEach(w=>E.push({d:w.day,ic:"💒",t:"Wedding: "+short22(w.a)+" & "+short22(w.b),s:"The family gathers; the two households become one.",lv:"gold",go:"Hearts"}));}catch(e){}
+	return E.filter(e=>e.d>=t-30).sort((a,b)=>a.d-b.d);}
+function calPage65(){const E=events65(),t=Math.floor(G.t),n=k=>E.filter(e=>e.ic===k).length;
+	let h=head10("crew","Family & Crew","The family's calendar: what is booked and what comes by itself in the next "+V65.days+" days.");
+	h+=sum10([card10("📅","COMING UP",E.length),card10("🎭","NIGHTS BOOKED",n("🎭")),card10("🧳","TRIPS & VOYAGES",E.filter(e=>/^rep:/.test(e.go)).length),card10("💒","WEDDINGS",n("💒")),card10("🍝","NEXT DINNER",(E.find(e=>e.ic==="🍝")||{d:null}).d!=null?fmtDate(E.find(e=>e.ic==="🍝").d,1):"—")]);
+	h+=`<div class="cal65">${E.map(e=>li62({ic:e.ic,t:esc(e.t),s:esc(e.s),v:e.d<=t?"today":fmtDate(e.d,1)+" · in "+(e.d-t)+" d",lv:e.lv,attr:e.go?`data-go65="${esc(e.go)}"`:""})).join("")}`;
+	h+=li62({ic:"＋",t:"Plan a night",s:"Host or attend an activity: it builds your name in a place and brings new contacts.",lv:"gold",attr:`data-go65="Activities"`})+li62({ic:"＋",t:"Book a trip",s:"Send the family or the crew on vacation; loyalty and mood rise.",lv:"gold",attr:`data-go65="rep:Trips"`})+`</div>`;return h;}
+extPage26("crew","Calendar",calPage65,()=>{});
+TILE26["crew|Calendar"]=()=>{try{const E=events65(),t=Math.floor(G.t),k=E.filter(e=>e.d-t<=7).length;return [k+" this week",false,"the coming week"];}catch(e){return [""];}};
+
+/* ---- the page: the People bar, and every click of the new parts ---- */
+{const _P=PAGES.crew;PAGES.crew=function(s){let h=_P.apply(this,arguments);try{if(G.ui.sub.crew==="Social life")h=h.replace(/<div class="m22"><div class="v9sum">[\s\S]*?<\/div><\/div><\/div>/,"");/* Social life has its own numbers; on Family row60 folds the members row into one row */if(G.ui.sub.crew==="People"){const sb=subBar("crew"),i=h.indexOf(sb);if(i>=0)h=h.slice(0,i+sb.length)+bar65()+h.slice(i+sb.length);}}catch(e){console.warn("v65 page",e);}return h;};
+const _B=PAGE_BIND.crew;PAGE_BIND.crew=function(s){if(_B)_B.apply(this,arguments);try{const v=$("#v-crew");if(!v)return;const U=ui65(),go=(sec)=>{G.ui.sec26=G.ui.sec26||{};G.ui.sec26["crew|People"]=sec;renderPage("crew");};
+	const ks=v.querySelector("#k65"),vs=v.querySelector("#vw65");
+	if(ks)ks.onchange=()=>{U.k=ks.value;U.n=V65.page;const cur=sec65();go(cur==="Roster"?"Roster":cur==="Wall"?"Roster":PT65[U.k]);};
+	if(vs)vs.onchange=()=>go(vs.value==="cards"?"Roster":vs.value==="faces"?"Wall":PT65[U.k]);
+	v.querySelectorAll("[data-o65]").forEach(b=>b.onclick=()=>{const g=b.dataset.o65,O=G.ui.o65||(G.ui.o65={});O[grp65(sec65())]=sec65();G.ui.sec26["crew|Organisation"]=ORG65[g].includes(O[g])?O[g]:ORG65[g][0];renderPage("crew");});
+	v.querySelectorAll("[data-lu65]").forEach(b=>b.onclick=()=>prof24("Luis Virelli"));
+	v.querySelectorAll("[data-go65]").forEach(b=>b.onclick=()=>manage("crew",b.dataset.go65));}catch(e){console.warn("v65 bind",e);}};}
+
+/* ---- Trips and Voyages are drawn by Reputation's code: let it find the page under Family & Crew ---- */
+{const _b=ORIG26.bind.rep;ORIG26.bind.rep=function(s){if(!soc65())return _b?_b.apply(this,arguments):undefined;const a=document.getElementById("v-rep"),b=document.getElementById("v-crew");if(!a||!b||!_b)return;
+	a.id="v-rep-x65";b.id="v-rep";try{return _b.apply(this,arguments);}finally{b.id="v-crew";a.id="v-rep";}};
+const _r=renderPage;renderPage=function(tab){if(tab==="rep"&&soc65())tab="crew";const r=_r.call(this,tab);try{if(!MAPWIN&&tab==="crew"&&G.ui.sub.crew==="Family"&&sec65()==="Family")fam60(document.getElementById("v-crew"));}catch(e){console.warn("v65 fam",e);}return r;};}
+
+/* ---- old names land in the new home ---- */
+{const _mg=manage;manage=function(tab,sub){if(!MAPWIN){G.ui.sec26=G.ui.sec26||{};
+	if(tab==="rep"&&["Trips","Voyages","Vacations"].includes(sub)){tab="crew";sub=sub==="Voyages"?"rep:Voyages":"rep:Trips";}
+	else if(tab==="rep"&&(sub==="Activities"||sub==="crew:Activities")){tab="crew";sub="Activities";}
+	if(tab==="crew"){
+		if(sub==="Luis"){G.ui.sec26["crew|Family"]="Family";const r=_mg.call(this,"crew","Family");try{prof24("Luis Virelli");}catch(e){}return r;}
+		if(sub==="Family"||sub==="Luis & Family")G.ui.sec26["crew|Family"]="Family";
+		else if(sub==="People")G.ui.sec26["crew|People"]="Roster";
+		else if(sub==="La Cattedrale"){sub="Organigram";}
+		else if(sub==="Bone 17"){sub="Street Crews";}
+		else if(sub==="Trips"||sub==="Voyages")sub="rep:"+sub;
+		else if(sub==="Vacations")sub="rep:Trips";}}
+	return _mg.call(this,tab,sub);};}
+{const _up=upgrade;upgrade=function(o){o=_up(o);try{const u=o.ui||{};if(u.sub){const s=u.sub.crew,N={"Luis & Family":"Family","The Organisation":"Organisation","Crews":"Organisation"};if(N[s]){u.sub.crew=N[s];if(s==="Crews"){u.sec26=u.sec26||{};u.sec26["crew|Organisation"]="Street Crews";}}
+	const r=u.sub.rep;if(r==="Standing & Activities")u.sub.rep="Standing by place";else if(r==="Vacations")u.sub.rep="Our Estates";}}catch(e){}return o;};}
+/* ===== end v65 ===== */
+
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -23459,6 +23598,31 @@ body.v47 #al47{overflow:visible;max-width:calc(50% - 200px)}
 .b64 .ev64{font-family:var(--m62)!important;font-size:12px;color:#d6c4a2;display:flex;align-items:center;gap:7px;cursor:pointer}.b64 .fb64{display:flex;gap:10px}
 @media (prefers-reduced-motion:reduce){.nd64,.b64 .nc64{transition:none}.nd64:hover,.b64 .nc64:hover{transform:none}.nd64.hot .ni64{animation:none}}
 /* end v64 css */
+/* v65: family & crew */
+.tg26 .o65{padding:6px 14px;border:1px solid #5a3f32;border-radius:16px;background:#150e0c;color:#d6c4a2;font:700 13px var(--type,inherit);letter-spacing:.06em;cursor:pointer;opacity:.7;white-space:nowrap;align-self:center}
+.tg26 .o65:hover{opacity:1}
+.tg26 .o65.on{opacity:1;border-color:#e2c271;color:#f3e2b4;background:#2a1a12}
+.tg26 .o65 .n65{display:inline-grid;place-items:center;min-width:18px;height:18px;margin-left:5px;padding:0 4px;border-radius:9px;background:#b5281f;color:#fff1d8;font:700 11px/1 sans-serif;font-style:normal}
+.tg26 .sp65{display:inline-block;width:1px;align-self:stretch;margin:2px 6px;background:#5a3f32}
+.pb65 input{flex:0 1 320px;min-width:200px;padding:4px 8px;border:1px solid #5a3f32;border-radius:5px;background:#120b0a;color:#e8d9b8}
+.sm65 .card{cursor:pointer}
+.sm65 .card.on65{outline:2px solid #e2c271}
+.pg65{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px;margin-top:10px}
+.pc65{--kc:#e2c271;position:relative;display:grid;grid-template-columns:42px 1fr auto;grid-template-rows:auto auto;gap:6px 12px;align-items:center;padding:10px 12px;border:1px solid #5a2a26;border-left:4px solid var(--kc);border-radius:8px;background:linear-gradient(#231714,#150e0c);box-shadow:0 2px 8px #0007;color:#d6c4a2;cursor:pointer;min-width:0;transition:transform .12s}
+.pc65:hover{transform:translateY(-2px)}
+.pc65 .tx65{min-width:0;display:flex;flex-direction:column;gap:1px}
+.pc65 .tx65 b{font-size:15px;color:#f3e2b4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc65 .tx65 small{font-size:12.5px;color:#cdb991;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc65 .kd65{align-self:start;padding:2px 8px;border:1px solid var(--kc);border-radius:10px;font:700 11px var(--type,inherit);letter-spacing:.05em;color:var(--kc);white-space:nowrap}
+.pc65 .op62{grid-column:1 / -1;margin:0}
+.pc65.add65{border-style:dashed;border-left-style:dashed;grid-template-rows:auto;opacity:.9}
+.pc65.add65 .av62{font-size:22px;color:#e2c271}
+.ft65{display:flex;align-items:center;gap:14px;margin:12px 0 4px;color:#cdb991;font-size:13px}
+.cal65{max-width:1100px;margin-top:8px}
+.cal65 .li62[data-go65]{cursor:pointer}
+.cal65 .li62:not([data-go65]){cursor:default}
+@media (prefers-reduced-motion:reduce){.pc65{transition:none}.pc65:hover{transform:none}}
+/* end v65 css */
 </style>
 </body>
 </html>

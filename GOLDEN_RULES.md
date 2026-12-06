@@ -19,6 +19,7 @@ Bone 17 and La Cattedrale are two separate organisations. The end goal is to com
 
 1. **Start from zero.** At the start you own only the two pizzerias. Everything in the source files is a catalogue or a pool of options, not property.
    - *(2026-12-01, Session 6)* Luis's small rented house on Florence Ave is the first trap house (rented, not bought).
+   - *(2026-12-06, Session 26)* Nonna's Cuts, the family butcher, is family property from day one, like the two pizzerias (it came with the owner's ChatGPT update). It is family business: no crime there, no profit to Luis at the start.
 2. **Everything can be built on the map**, wherever the region suits it and has a free slot. The map drills down: World → continent / US state → city → district / region.
    - *(2026-12-01)* The game always opens on the world map: World → continent (countries) → United States (states) → state (cities) → Los Angeles (districts). What has no contacts yet stays locked.
    - *(2026-12-01, Session 6)* Every country drills down the same way: world → continent → country (provinces / states) → province or state (places, hub cities) → city. A locked country shows one lock in its middle; circles only where you have presence, an open hub or an active deal. A locked hub opens by sending a high-ranking man to meet the clans (first contact).

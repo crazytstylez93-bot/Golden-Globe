@@ -33,16 +33,16 @@ r=await p.evaluate(()=>{prof24(PAOLO22);const has=!!$("#modal .st32");const s=sl
 	$("#modal").classList.remove("on");prof24("Antonio Virelli");const kid=!!$("#modal .st32");$("#modal").classList.remove("on");return {has,p0,p1,kid,st:s.st};});
 console.log(JSON.stringify(r));ok(r.has&&!r.kid,"adults have a storyline, children do not");ok(r.p1>=Math.min(100,r.p0+15)||r.st>0,"help moves the story ("+r.p0+" → "+r.p1+")");
 /* 6. Who We Know */
-r=await p.evaluate(()=>{G.ui.sec26=G.ui.sec26||{};G.ui.sub.crew="Luis & Family";G.ui.sec26["crew|Luis & Family"]="Who We Know";showTab("crew");const a=performance.now();renderPage("crew");const ms=performance.now()-a;const v=$("#v-crew");
+r=await p.evaluate(()=>{G.ui.sec26=G.ui.sec26||{};/* v65: Who We Know is a table view of People */G.ui.sub.crew="People";G.ui.sec26["crew|People"]="Who We Know";showTab("crew");const a=performance.now();renderPage("crew");const ms=performance.now()-a;const v=$("#v-crew");
 	const ch=v.querySelectorAll(".ch32[data-p24]").length,unk=v.querySelectorAll(".ch32.unk").length;const sec=[...v.querySelectorAll(".sub button, [data-sec26]")].map(b=>b.textContent.trim()).filter(t=>/Who We Know/.test(t)).length;
 	[...v.querySelectorAll("[data-wk32]")].find(b=>b.dataset.wk32==="gang").click();const g=$("#v-crew").querySelectorAll("details.wo32").length;
 	return {ms:+ms.toFixed(0),ch,unk,sec,g,tut:!!TUTOR["crew|Who We Know"],txt:/Who We Know/.test(v.innerText)};});
 console.log(JSON.stringify(r));ok(r.txt&&r.ch>20&&r.unk>0,"Who We Know lists known names and ??? ("+r.ch+" names, "+r.unk+" ???)");ok(r.g>0,"gang filter");ok(r.tut,"tutorial ⓘ");ok(r.ms<300,"draws in "+r.ms+" ms");
 r=await p.evaluate(()=>{const c=$("#v-crew .ch32[data-p24]");c.click();return {on:$("#modal").classList.contains("on"),who:($("#modal .pop")||{dataset:{}}).dataset.who32};});
 console.log(JSON.stringify(r));ok(r.on&&/^p:/.test(r.who||""),"a chip opens the person's card");
-await p.evaluate(()=>{$("#modal").classList.remove("on");famInit22&&0;G.ui.sec26=G.ui.sec26||{};G.ui.sub.crew="Luis & Family";G.ui.sec26["crew|Luis & Family"]="Family";renderPage("crew");});
+await p.evaluate(()=>{$("#modal").classList.remove("on");famInit22&&0;G.ui.sec26=G.ui.sec26||{};G.ui.sub.crew="Family";G.ui.sec26["crew|Family"]="Family";renderPage("crew");});
 r=await p.evaluate(()=>({fi:$$("#v-crew .fi32").length}));ok(r.fi>5,"family tree shows the icons ("+r.fi+")");
-await p.evaluate(()=>{G.ui.wk32="all";G.ui.sec26["crew|Luis & Family"]="Who We Know";renderPage("crew");$$("#v-crew details.wp32").slice(0,4).forEach(d=>d.open=true);$$("#v-crew details.wo32").slice(0,6).forEach(d=>d.open=true);});await p.screenshot({path:'shots/v32_who.png'});
+await p.evaluate(()=>{G.ui.wk32="all";G.ui.sub.crew="People";G.ui.sec26["crew|People"]="Who We Know";renderPage("crew");$$("#v-crew details.wp32").slice(0,4).forEach(d=>d.open=true);$$("#v-crew details.wo32").slice(0,6).forEach(d=>d.open=true);});await p.screenshot({path:'shots/v32_who.png'});
 await p.evaluate(()=>{famOpen22(PAOLO22);prof24(PAOLO22);});await p.screenshot({path:'shots/v32_card.png'});
 /* 7. an old save gets the households */
 r=await p.evaluate(()=>{const o=JSON.parse(JSON.stringify(G));delete o.v32;["Uncle Rocco Virelli","Noah Virelli","Lina Virelli","Antonio Virelli","Uncle Gio Virelli","Carla Virelli"].forEach(n=>delete o.fam22.p[n]);o.fam22.p["Serena Virelli"].sp="";o.fam22.p["Daniel “Danny” Virelli"].b-=400;

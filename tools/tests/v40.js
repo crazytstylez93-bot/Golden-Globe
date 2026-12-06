@@ -53,7 +53,7 @@ r=await p.evaluate(()=>{const n=tasks40Count();const V=G.v40;Object.keys(V.since
 	$("#modal").classList.remove("on");return {n,asks:V.asks.map(a=>a.k+":"+a.n+":"+a.t)};});console.log(JSON.stringify(r));
 ok(r.n>=1000,"1,000+ task ideas ("+r.n+")");ok(r.asks.length>0,"people in seats ask for things on the 1st");
 r=await p.evaluate(()=>{const V=G.v40;let a=V.asks.find(x=>x.k==="task");if(!a){a={id:"tq",n:"Tony Caruso",k:"task",o:"b",seat:"Bone 17 Lieutenant",ic:"💰",t:"Collect a debt in Watts",sk:"itm",d:2,cost:0,rw:{d:5000},dist:"watts",day:Math.floor(G.t),ex:Math.floor(G.t)+30,st:"open"};V.asks.push(a);}
-	G.ui.sub.crew="The Organisation";G.ui.sec26=G.ui.sec26||{};G.ui.sec26["crew|The Organisation"]="Asks & Tasks";showTab("crew");renderPage("crew");const page=!!$("#v-crew [data-ak40]"),tbl=$$("#v-crew table").length;
+	G.ui.sub.crew="Organisation";G.ui.sec26=G.ui.sec26||{};G.ui.sec26["crew|Organisation"]="Asks & Tasks";showTab("crew");renderPage("crew");const page=!!$("#v-crew [data-ak40]"),tbl=$$("#v-crew table").length;
 	$(`#v-crew [data-ak40="${a.id}|yes"]`).click();const run=a.st;for(let i=0;i<a.d+1;i++){G.t+=1;dayTick(Math.floor(G.t));}$("#modal").classList.remove("on");return {page,tbl,run,end:a.st,h:V.hist.slice(0,2).map(x=>x.res)};});
 console.log(JSON.stringify(r));ok(r.page&&r.tbl>=1&&r.run==="run"&&/^(✅|❌)/.test(r.h[0]||""),"Asks & Tasks: ACCEPT runs the task, it ends done or failed");
 r=await p.evaluate(()=>{const V=G.v40,a={id:"pq",n:"Tony Caruso",k:"promo",o:"b",seat:"Bone 17 Lieutenant",ic:"⭐",t:"wants a commander's seat — 14 months in his seat",want:"a commander's seat",day:Math.floor(G.t),ex:Math.floor(G.t)+30,st:"open"};V.asks.push(a);

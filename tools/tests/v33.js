@@ -6,12 +6,12 @@ await p.goto('file:///home/user/Golden-Globe/GOLDEN_GLOBE.html');await p.waitFor
 await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.remove("on");G.cash+=5e7;G.rep.respect=30;});
 const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);let r;
 /* 1. the page */
-r=await p.evaluate(()=>{G.ui.sec26=G.ui.sec26||{};G.ui.sub.rep="Standing & Activities";G.ui.sec26["rep|Standing & Activities"]="crew:Activities";showTab("rep");renderPage("rep");const v=$("#v-rep");
+r=await p.evaluate(()=>{G.ui.sec26=G.ui.sec26||{};/* v65: Activities live in Family & Crew › Social life */G.ui.sub.crew="Social life";G.ui.sec26["crew|Social life"]="Activities";showTab("crew");renderPage("crew");const v=$("#v-crew");
 	const boxes=[...v.querySelectorAll("details.lb33[data-lv33]")],counts=boxes.map(d=>+d.querySelector("summary em").textContent);
 	return {boxes:boxes.length,counts,sum:counts.reduce((s,x)=>s+x,0),closed:boxes.every(d=>!d.open),title:/Activities/.test(v.innerText),tut:!!TUTOR["crew|Activities"]};});
 console.log(JSON.stringify(r));ok(r.boxes===6&&r.closed,"six level boxes, closed by default");ok(r.sum===162,"every activity sits in a level ("+r.sum+")");ok(r.counts.every(c=>c>0),"no empty level "+JSON.stringify(r.counts));ok(r.tut,"tutorial ⓘ");
-r=await p.evaluate(()=>{[...$$("#v-rep [data-af33]")].find(b=>b.dataset.af33==="m|party").click();const c=[...$$("#v-rep details.lb33[data-lv33] summary em")].map(e=>+e.textContent);return {c,s:c.reduce((a,b)=>a+b,0)};});
-ok(r.s>0&&r.s<162,"mode filter (parties: "+r.s+")");await p.evaluate(()=>{[...$$("#v-rep [data-af33]")].find(b=>b.dataset.af33==="m|all").click();});
+r=await p.evaluate(()=>{[...$$("#v-crew [data-af33]")].find(b=>b.dataset.af33==="m|party").click();const c=[...$$("#v-crew details.lb33[data-lv33] summary em")].map(e=>+e.textContent);return {c,s:c.reduce((a,b)=>a+b,0)};});
+ok(r.s>0&&r.s<162,"mode filter (parties: "+r.s+")");await p.evaluate(()=>{[...$$("#v-crew [data-af33]")].find(b=>b.dataset.af33==="m|all").click();});
 /* 2. a solo night */
 r=await p.evaluate(()=>{const c0=clean()+G.dirty,L0=G.rep23.L;host33("s1",[],false);return {paid:c0-(clean()+G.dirty),hosted:G.v33.hosted.length,dL:G.rep23.L-L0,al:G.alerts.slice(-1)[0].title};});
 console.log(JSON.stringify(r));ok(r.paid>0&&r.hosted===1,"a solo night costs and is logged ("+r.paid+")");
@@ -28,7 +28,7 @@ r=await p.evaluate(()=>{host33("s3",[],false);const h=G.v33.hosted[0];return {n:
 /* 6. the plan window */
 r=await p.evaluate(()=>{plan33("c3");const m=$("#modal");const gs=m.querySelectorAll("[data-g33]").length;m.querySelector("[data-g33]").click();const sel=m.querySelectorAll(".gc33.on").length;return {on:m.classList.contains("on"),gs,sel,open:!!m.querySelector("#op33")};});
 console.log(JSON.stringify(r));ok(r.on&&r.gs>3&&r.sel===1&&r.open,"plan window: guest picker and open-party switch");await p.screenshot({path:'shots/v33_plan.png'});
-await p.evaluate(()=>{$("#modal").classList.remove("on");renderPage("rep");$$("#v-rep details.lb33")[1].open=true;$$("#v-rep details.lb33")[3].open=true;});await p.screenshot({path:'shots/v33_acts.png'});
+await p.evaluate(()=>{$("#modal").classList.remove("on");renderPage("crew");$$("#v-crew details.lb33")[1].open=true;$$("#v-crew details.lb33")[3].open=true;});await p.screenshot({path:'shots/v33_acts.png'});
 /* 7. the dinner on the first Sunday */
 r=await p.evaluate(()=>{$("#modal").classList.remove("on");let i=0;while(i++<60){const x=dateOf(G.t+1);G.t+=1;if(x.w===0&&x.d<=7){G.playing=true;dayTick(Math.floor(G.t));break;}dayTick(Math.floor(G.t));if($("#modal").classList.contains("on"))$("#modal").classList.remove("on");}
 	const m=$("#modal");return {on:m.classList.contains("on"),din:!!m.querySelector(".din33"),lines:m.querySelectorAll(".rm33 p").length,paused:!G.playing,todo:G.v33.todo.length,ch:G.v33.ch.c,card:$("#ch33")&&$("#ch33").classList.contains("in33")};});
@@ -43,7 +43,7 @@ r=await p.evaluate(()=>{const V=G.v33,t={id:"tt1",k:"gift",who:PAOLO22,p:{who2:E
 	V.went.unshift(Math.floor(G.t));todoAct33("tt1");const tr0=trust22(PAOLO22);V.went.unshift(Math.floor(G.t));todoCheck33();
 	const m={id:"tt3",k:"visit",who:PAOLO22,p:{},txt:"x",t0:G.t-40,due:G.t-1};V.todo.unshift(m);todoCheck33();return {gift:!!t.done,church:!!c.done,miss:!!m.miss};});
 console.log(JSON.stringify(r));ok(r.gift&&r.church,"to-do items tick off (gift paid, Mass twice)");ok(r.miss,"a missed ask is crossed out");
-r=await p.evaluate(()=>{G.ui.sub.crew="Luis & Family";G.ui.sec26["crew|Luis & Family"]="Dinner";showTab("crew");renderPage("crew");const v=$("#v-crew");return {todo:!!v.querySelector(".tdl33"),talk:!!v.querySelector("details.lb33")};});
+r=await p.evaluate(()=>{G.ui.sub.crew="Family";G.ui.sec26["crew|Family"]="Dinner";showTab("crew");renderPage("crew");const v=$("#v-crew");return {todo:!!v.querySelector(".tdl33"),talk:!!v.querySelector("details.lb33")};});
 ok(r.todo&&r.talk,"the Dinner section shows the to-do list and the last dinner's talk");await p.screenshot({path:'shots/v33_dinnerpage.png'});
 /* 10. an old save */
 r=await p.evaluate(()=>{const o=JSON.parse(JSON.stringify(G));delete o.v33;const u=upgrade(o);return {v:!!u.v33&&Array.isArray(u.v33.todo)};});ok(r.v,"old save upgrades");

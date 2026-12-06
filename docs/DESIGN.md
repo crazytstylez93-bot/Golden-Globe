@@ -700,3 +700,6 @@ Details: docs/SESSION_NOTES.md › Session 8.
 
 - **Hover menus:** `#fly54` beside each `#tabs` icon: the major sub-tabs from `SUBS` only (owner, revised: no sections), the current one bordeaux. Click → `go54` (sets the sub-tab, then `showTab`). The ＋ − ⌂ zoom buttons `#zoomctl` are hidden. The Map icon lists the six map levels (`ladGo53`); the on-map ladder `#lad53` is hidden in the main window (the map window keeps it). The menu stays open while the mouse travels to it (220 ms grace), closes on a click, Esc or resize.
 - **Drag to pan:** `drag54` on `#map2` (world, continent, country, state, province) when zoomed past ×1: pointer drag moves the viewBox inside the level's base box; the following click is swallowed so a drag never opens a country.
+
+### v65 Family & Crew (Session 26)
+Five sub-tabs: Family · Organisation (La Cattedrale / Bone 17 pills) · People (one roster: KIND, VIEW cards / faces / table, search, 60 cards at a time [PROPOSED], the ＋ next-step box) · Recruiting · Social life (Calendar 60 days ahead [PROPOSED], Activities, Trips, Voyages). A card's bar is loyalty (our people), trust (contacts) or the opinion of Luis (everyone else). Red tiles and badges only for what needs the player. Details: SESSION_NOTES › Session 26.

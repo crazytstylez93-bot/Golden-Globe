@@ -11,17 +11,17 @@ const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);let r;
 const close=()=>p.evaluate(()=>{$("#modal").classList.remove("on");});
 /* 0. the data */
 r=await p.evaluate(()=>{let lo=99,hi=0;PL43B.forEach(a=>{const P=picks43b(a[0]);GR43B.forEach(([g])=>{lo=Math.min(lo,P[g].length);hi=Math.max(hi,P[g].length);});});
-	return {v:!!G.v43b,places:PL43B.length,voy:VY43B.length,groups:GR43B.length,tiers:PT43B.length,lo,hi,ports:VY43B.every(v=>v[4].split(" ").every(x=>pl43b(x))),sub:SUBS.rep.includes("Vacations"),secs:MERGE26.rep.find(m=>m[0]==="Vacations")[1]};});
+	return {v:!!G.v43b,places:PL43B.length,voy:VY43B.length,groups:GR43B.length,tiers:PT43B.length,lo,hi,ports:VY43B.every(v=>v[4].split(" ").every(x=>pl43b(x))),/* v65: Trips and Voyages moved to Family & Crew › Social life */sub:SUBS.crew.includes("Social life")&&SUBS.rep.includes("Our Estates"),secs:MERGE26.crew.find(m=>m[0]==="Social life")[1].filter(x=>/^rep:/.test(x)).map(x=>x.slice(4)).concat(MERGE26.rep.find(m=>m[0]==="Our Estates")[1])};});
 console.log(JSON.stringify(r));ok(r.v&&r.places===50&&r.voy===30&&r.groups===7&&r.tiers===6,"G.v43b · 50 places · 30 voyages · 7 groups · 6 packages");
-ok(r.lo>=15&&r.hi<=30,"every place has 15–30 picks in each group ("+r.lo+"–"+r.hi+")");ok(r.ports,"every voyage port is known");ok(r.sub&&r.secs.join()==="Trips,Voyages,Our Estates","Reputation › Vacations with Trips · Voyages · Our Estates in that order");
+ok(r.lo>=15&&r.hi<=30,"every place has 15–30 picks in each group ("+r.lo+"–"+r.hi+")");ok(r.ports,"every voyage port is known");ok(r.sub&&r.secs.join()==="Trips,Voyages,Our Estates","Trips · Voyages in Social life, Our Estates in Reputation");
 /* 1. the Trips page */
 await p.evaluate(()=>manage("rep","Trips"));await p.waitForTimeout(400);
-r=await p.evaluate(()=>{const v=$("#v-rep");const o={cards:v.querySelectorAll("[data-pl43b]").length,tiles:v.querySelectorAll(".tl26").length,sum:v.querySelectorAll(".v9sum .card").length,wide:document.documentElement.scrollWidth>window.innerWidth,ii:!!TUTOR["rep|Vacations"]};
-	v.querySelector('[data-f43b="c|eu"]').click();o.eu=$("#v-rep").querySelectorAll("[data-pl43b]").length;$("#v-rep").querySelector('[data-f43b="c|"]').click();return o;});
+r=await p.evaluate(()=>{const v=$("#v-crew");const o={cards:v.querySelectorAll("[data-pl43b]").length,tiles:v.querySelectorAll(".tl26").length,sum:v.querySelectorAll(".v9sum .card").length,wide:document.documentElement.scrollWidth>window.innerWidth,ii:!!TUTOR["crew|Social life"]};
+	v.querySelector('[data-f43b="c|eu"]').click();o.eu=$("#v-crew").querySelectorAll("[data-pl43b]").length;$("#v-crew").querySelector('[data-f43b="c|"]').click();return o;});
 console.log(JSON.stringify(r));ok(r.cards===50&&r.tiles>=3&&r.sum>=5,"Trips: 50 place cards, three tiles, summary cards");ok(r.eu>0&&r.eu<50,"the continent filter works ("+r.eu+" in Europe)");ok(!r.wide&&r.ii,"no sideways scroll; a tutorial ⓘ");
 await p.screenshot({path:'shots/v43b_trips.png'});
 /* 2. the package window */
-r=await p.evaluate(()=>{$("#v-rep").querySelector('[data-pl43b="ibiza"]').click();const m=$("#modal");return {box:m.querySelectorAll(".vb43b .bx43").length,tiers:m.querySelectorAll("[data-tr43b]").length,tabs:m.querySelectorAll("[data-g43b]").length,lock:m.querySelectorAll(".pk43b tr.lk").length,cal:m.querySelectorAll("[data-cd43b]").length};});
+r=await p.evaluate(()=>{$("#v-crew").querySelector('[data-pl43b="ibiza"]').click();const m=$("#modal");return {box:m.querySelectorAll(".vb43b .bx43").length,tiers:m.querySelectorAll("[data-tr43b]").length,tabs:m.querySelectorAll("[data-g43b]").length,lock:m.querySelectorAll(".pk43b tr.lk").length,cal:m.querySelectorAll("[data-cd43b]").length};});
 console.log(JSON.stringify(r));ok(r.box===4&&r.tiers===6&&r.tabs===7,"the package window: package · days · who comes · the bill, seven pick groups");ok(r.lock>0&&r.cal>20,"picks above the package are locked; the calendar");
 /* 3. who comes: a party pulls the crew, a family pick brings the children with their parents, married people sit out the company */
 r=await p.evaluate(()=>{const P=BLD43B;P.tier=4;const PP=picks43b("ibiza");const a=who43b(P).go.map(x=>x.n);P.picks=[PP.par[0].id,PP.par[1].id,PP.par[2].id,PP.com[0].id];const b=who43b(P).go.map(x=>x.n);
@@ -59,7 +59,7 @@ console.log(JSON.stringify(r));ok(r.done>=2&&r.pop,"both trips came home; the en
 await p.screenshot({path:'shots/v43b_home.png'});await close();await p.evaluate(()=>{for(let i=0;i<3;i++){G.t+=1;dayTick(Math.floor(G.t));$("#modal").classList.remove("on");}});
 /* 7. a voyage: the ship, the ports, the sea layout */
 await p.evaluate(()=>manage("rep","Voyages"));await p.waitForTimeout(300);
-r=await p.evaluate(()=>{const v=$("#v-rep");const n=v.querySelectorAll("[data-vy43b]").length;v.querySelector('[data-vy43b="capri"]').click();const P=BLD43B;P.tier=2;P.mode="charter";draw43b();const lk=!!check43b(P,who43b(P).go,cost43b(P));
+r=await p.evaluate(()=>{const v=$("#v-crew");const n=v.querySelectorAll("[data-vy43b]").length;v.querySelector('[data-vy43b="capri"]').click();const P=BLD43B;P.tier=2;P.mode="charter";draw43b();const lk=!!check43b(P,who43b(P).go,cost43b(P));
 	P.tier=4;draw43b();const m=$("#modal"),tabs=m.querySelectorAll("[data-g43b]").length;m.querySelector('[data-g43b="board"]').click();const brd=$("#modal").querySelectorAll("[data-pk43b]").length;
 	$("#modal").querySelector("[data-pk43b]").click();$("#modal").querySelector('[data-g43b="stop:1"]').click();$("#modal").querySelector("[data-pk43b]").click();$("#rv43b").click();
 	return {n,lk,tabs,brd,sea:!!$("#modal .rv43b.sea svg.sea43b"),picks:BLD43B.picks.length};});
@@ -86,6 +86,6 @@ r=await p.evaluate(n0=>({n:G.v43b.homes.length-n0,k:(G.v43b.homes[G.v43b.homes.l
 /* 11. old save */
 r=await p.evaluate(()=>{const g=JSON.parse(JSON.stringify(G));delete g.v43b;const u=upgrade(g)||g;return {v:!!u.v43b,t:Array.isArray(u.v43b&&u.v43b.trips)};});ok(r.v&&r.t,"an old save gets v43b by itself");
 /* 12. every Reputation section renders */
-r=await p.evaluate(()=>{const out=[];["Overview","Standing & Activities","Vacations"].forEach(s=>{manage("rep",s);out.push(!!$("#v-rep").innerHTML.length);});return out.every(Boolean);});ok(r,"every Reputation page draws");
+r=await p.evaluate(()=>{const out=[];["Overview","Standing by place","Our Estates"].forEach(s=>{manage("rep",s);out.push(G.ui.tab==="rep"&&!!$("#v-rep").innerHTML.length);});return out.every(Boolean);});ok(r,"every Reputation page draws");
 ok(errs.length===0,"no page errors"+(errs.length?": "+errs.slice(0,3).join(" | "):""));
 await b.close();})();
