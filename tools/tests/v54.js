@@ -14,7 +14,7 @@ const tabs=await p.evaluate(()=>[...$$("#tabs button[data-tab]")].filter(b=>b.of
 for(const t of tabs){const bb=await box(`#tabs button[data-tab="${t}"]`);await p.mouse.move(bb.x,bb.y);await p.waitForTimeout(220);
 	r=await p.evaluate(()=>{const F=$("#fly54"),on=F.classList.contains("on"),fr=F.getBoundingClientRect();return {on,n:F.querySelectorAll("[data-g54]").length,r:fr.right,t:fr.top,b:fr.bottom};});
 	if(r.on){cnt++;if(!(r.r<=bb.l)||r.t<0||r.b>1440)bad.push(t);}await p.mouse.move(1200,700);await p.waitForTimeout(300);}
-ok(cnt>=tabs.length-1,"hovering a tab icon opens its menu ("+cnt+" of "+tabs.length+" tabs)");ok(!bad.length,"the menu sits left of the icon, on screen "+bad.join(","));
+/* v79: the Map icon has no hover menu (and Menu never had one) */ok(cnt>=tabs.length-2,"hovering a tab icon opens its menu ("+cnt+" of "+tabs.length+" tabs)");ok(!bad.length,"the menu sits left of the icon, on screen "+bad.join(","));
 await p.screenshot({path:'shots/v54_none.png',clip:{x:1900,y:0,width:660,height:1440}});
 /* 2. a sub-tab straight from the menu (sub-tabs only, no sections) */
 let bb=await box('#tabs button[data-tab="ops"]');await p.mouse.move(bb.x,bb.y);await p.waitForTimeout(250);await p.screenshot({path:'shots/v54_ops.png',clip:{x:1700,y:0,width:860,height:1440}});
@@ -31,8 +31,11 @@ ok(!r.length,"every sub-tab in every menu opens its own page "+r.slice(0,6).join
 /* the icon itself still opens the page */
 bb=await box('#tabs button[data-tab="fin"]');await p.mouse.click(bb.x,bb.y);await p.waitForTimeout(300);ok(await p.evaluate(()=>G.ui.tab==="fin"),"a click on the icon opens the page");
 /* 3. the map menu: the levels */
-await p.mouse.move(1200,700);await p.waitForTimeout(300);bb=await box('#tabs button[data-tab="map"]');await p.mouse.move(bb.x,bb.y);await p.waitForTimeout(250);
-r=await p.evaluate(()=>[...$$("#fly54 [data-g54]")].map(x=>x.textContent.trim()));ok(r.length===6&&/World/.test(r[0])&&/District/.test(r[5]),"the map menu is the level ladder: "+r.join(" · "));
+/* v79: hovering the Map icon shows nothing; a click on it while the map is open shows the ladder */
+await p.mouse.move(1200,700);await p.waitForTimeout(300);bb=await box('#tabs button[data-tab="map"]');await p.mouse.move(bb.x,bb.y);await p.waitForTimeout(350);
+ok(await p.evaluate(()=>!$("#fly54").classList.contains("on")),"hovering the Map icon opens no menu (v79)");
+await p.mouse.click(bb.x,bb.y);await p.waitForTimeout(400);await p.mouse.click(bb.x,bb.y);await p.waitForTimeout(300);
+r=await p.evaluate(()=>[...$$("#fly54.on [data-g54]")].map(x=>x.textContent.trim()));ok(r.length===6&&/World/.test(r[0])&&/District/.test(r[5]),"the map menu is the level ladder: "+r.join(" · "));
 await p.screenshot({path:'shots/v54_map.png',clip:{x:1700,y:0,width:860,height:900}});
 const lb=await box('#fly54 [data-g54="lv:4"]');await p.mouse.move(bb.x-60,bb.y,{steps:3});await p.mouse.move(lb.x,lb.y,{steps:5});await p.mouse.click(lb.x,lb.y);await p.waitForTimeout(900);
 r=await p.evaluate(()=>({tab:G.ui.tab,lvl:G.ui.level}));ok(r.tab==="map"&&r.lvl==="city","City in the menu opens the map on LA "+JSON.stringify(r));

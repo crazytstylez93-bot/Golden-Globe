@@ -18,7 +18,9 @@ r=await p.evaluate(()=>{G.ui.sub.ops="The Flow";showTab("ops");renderPage("ops")
 ok(JSON.stringify(r[0])===JSON.stringify(r[1]),"Estate's cards look like The Flow's "+JSON.stringify(r));
 /* 2. map ladder */
 await p.mouse.move(1200,700);await p.waitForTimeout(300);let bb=await p.evaluate(()=>{const r=$('#tabs button[data-tab="map"]').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};});
-await p.mouse.move(bb.x,bb.y,{steps:3});await p.waitForTimeout(300);r=await p.evaluate(()=>[...$$("#fly54 [data-g54]")].map(x=>x.textContent.trim()));
+/* v79: no hover menu on the Map icon; a click on it while the map is open shows the ladder */
+await p.mouse.move(bb.x,bb.y,{steps:3});await p.waitForTimeout(350);ok(await p.evaluate(()=>!$("#fly54").classList.contains("on")),"hovering the Map icon opens no menu (v79)");
+await p.mouse.click(bb.x,bb.y);await p.waitForTimeout(400);await p.mouse.click(bb.x,bb.y);await p.waitForTimeout(300);r=await p.evaluate(()=>[...$$("#fly54.on [data-g54]")].map(x=>x.textContent.trim()));
 ok(r.length===6&&/World/.test(r[0])&&/District/.test(r[5]),"the Map icon gives the level ladder: "+r.join(" · "));
 const lb=await p.evaluate(()=>{const r=$('#fly54 [data-g54="lv:4"]').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};});
 await p.mouse.move(bb.x-40,bb.y,{steps:3});await p.mouse.move(lb.x,lb.y,{steps:5});await p.mouse.click(lb.x,lb.y);await p.waitForTimeout(900);

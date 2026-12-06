@@ -26,7 +26,7 @@ ok(r.n===5&&r.ids&&r.ppl>=1&&ib.r>2500&&ib.t<20,"top right: dirty, clean, legal 
 /* 4. the rail */
 const rl=await box("#tabs");r=await p.evaluate(()=>{const B=$$("#tabs button").filter(b=>b.offsetParent).map(b=>b.getBoundingClientRect());/* v63: Projects (v59a) and the Dossier (v61) are hidden tabs */return {n:B.length,col:B.every((x,i)=>!i||x.top>B[i-1].top&&Math.abs(x.left+x.width/2-B[0].left-B[0].width/2)<12),icons:$$("#tabs button i").length};});
 const ra=await alpha("#tabs");
-/* v67: nine tabs */ok(r.n===9&&r.col&&r.icons>=9&&rl.r>2545&&rl.w<100&&ra<0.6,"right edge: every tab as an icon on a see-through rail (alpha "+ra+")");
+/* v67: nine tabs; v79: ten, with the Circle */ok(r.n===10&&r.col&&r.icons>=10&&rl.r>2545&&rl.w<100&&ra<0.6,"right edge: every tab as an icon on a see-through rail (alpha "+ra+")");
 /* 5. the dock */
 const dk=await box("#dock47");r=await p.evaluate(()=>["#timectl","#date","#opt47","#bFull","#bMapWin","#logbtn","#bplay"].filter(s=>!$("#dock47 "+s)));const da=await alpha("#dock47");
 ok(!r.length&&dk.r>2545&&dk.b>1425&&dk.t>rl.b&&da<0.6,"bottom right, see-through: date, ◄◄ ▶ ×1–×8, ⚙️ options, ⧉ map window, ⛶ full screen, the Log "+r.join(","));

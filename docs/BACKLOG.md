@@ -1,6 +1,6 @@
-# Golden Globe — what changed, piece by piece (v63 → v78)
+# Golden Globe — what changed, piece by piece (v63 → v79)
 
-For a new chat: one list per piece of the game, newest last. Details by version in `docs/SESSION_NOTES.md`, decisions in `docs/DECISIONS.md`, names of functions in `CLAUDE.md`. Everything here is on the work branch `claude/loving-allen-inb1wy` (v63–v76 came over from `ccr-28ae8aa6-s9ns9j`), not merged into `main`.
+For a new chat: one list per piece of the game, newest last. Details by version in `docs/SESSION_NOTES.md`, decisions in `docs/DECISIONS.md`, names of functions in `CLAUDE.md`. Everything here was merged into `main` on 6 Dec 2026 (Session 32, the owner's word); the work branch is `claude/loving-allen-inb1wy`.
 
 ## Main screen and frame
 - v64: the row **Needs you** replaces the alert tiles; the monthly briefing opens on the 1st.
@@ -11,6 +11,7 @@ For a new chat: one list per piece of the game, newest last. Details by version 
 - v75: the **map window** has the same frame as the main map (golden rule 13).
 - v77: **one toolbar line on every page** (📊 NUMBERS drop-down panel, filters as drop-downs, search) instead of rows of boxes and chips; the **Path card** sits between the Needs-you row and the info bar, ✕ folds it to a seal; Sunday Mass sits in the bottom strip; a stuck hover card lets a click through.
 - v78: the **Path card in gold, directly left of DIRTY** (a click opens the current chapter: ✔ Completed · 🎁 REWARD · GO); the small **🎯 MISSIONS** tab with a number (every reward that waits, COLLECT ALL); the green ＋ carries a number; **no page numbers anywhere** — a long list becomes name boxes on the same view.
+- v79: **the lag and the lost clicks are gone** (the open page was rebuilt seven times a second; now only when it is drawn); the rail reads Map · Missions · **The Circle** · Operations …; no hover menu on the Map icon (a click on it while the map is open shows the levels).
 
 ## Map
 - v66: district card on hover, pinned on click; the Officials layer.
@@ -25,6 +26,7 @@ For a new chat: one list per piece of the game, newest last. Details by version 
 - v74: order = Business · The Flow · Estate · Farms & Labs · Stock; **Production and Stash removed**; Stock = **Cargo** (the left-to-right chart) · Warehouses.
 - v76: Holdings ladder folds (− / ＋); the LA stash card shows the **storage runway** (⏳ days); every Cargo box says where goods come in from and go out to.
 - v78: Holdings on one view (the ＋ BUY box under the branch, no second page; with many buildings their names stand as boxes above the open rows).
+- v79: **Open Projects side by side** — the chosen project left, every project of the city as small boxes right, NEXT; a co-founder on Holdings is one line; the Cargo ＋ boxes are tested to give way by themselves.
 
 ## Finances
 - v67: The Books · Loans & Stocks · Law · Cases; the Reputation tab removed (its pages moved).
@@ -52,6 +54,7 @@ For a new chat: one list per piece of the game, newest last. Details by version 
 - v70: Path rewards tuned.
 - v76: heists and job offers are **cards with a risk ring**; the Council shows its **twelve chairs**.
 - v78: **rewards are collected** (Path steps, plan steps and lines, chapters, goals; the Consigliere collects after 30 days); **Master Plans** with every step on one row and a reward on every line; **Chapters** explained, with progress per page and a reward per chapter.
+- v79: **eight sub-tabs** (The Path · Chapters · Conquest · Master Plans · Goals · Hall of Fame · The Ledger · Jobs); The Path and Chapters in one look; a Conquest city as a popup; Jobs = Board · Heists (Intel and Reports as popups); **the Hall of Fame by house** with plaques per city, holding and branch, people's plaques, rewards to collect; **The Circle** left Missions for its own tab (The Council · Sit-downs · Cells with the prisoners).
 
 ## Codex
 - v62: A–Z with coloured edges per kind (already there; nothing changed since).
@@ -61,4 +64,4 @@ For a new chat: one list per piece of the game, newest last. Details by version 
 9 (one view, v71; nothing floats over a button, v77; no page numbers and no inner scrollbar, v78) · rewards are collected and seen from the map (v78) · the page pattern: one toolbar line, never rows of boxes (v77) · 13 the map window is the same map · 14 every tree folds · 15 every person has a background · 16 names in a text are links · 17 scars are earned. Rule 10 (popups layer; a hover card sticks after 3 seconds) confirmed in Session 31.
 
 ## Tests
-One test per version in `tools/tests/` (`v63` … `v78`), plus the battery. `v77` audits all 120 pages (no loose box rows, no chip runs, none scrolls); `v78` audits them for page numbers and inner scrollbars. Brought in line along the way: `v29`, `v47`, `v49`, `v54`, `v64`, `v69`, `v75`, `link30`; with v78: `v43c`, `v59`, `v62`, `v63`, `v64`, `v68`, `v71`, `v74`, `v77`.
+One test per version in `tools/tests/` (`v63` … `v79`), plus the battery. `v79` checks that an idle page is not rebuilt, that slow clicks arrive and that no button lies under another element on any page. `v77` audits all 120 pages (no loose box rows, no chip runs, none scrolls); `v78` audits them for page numbers and inner scrollbars. Brought in line along the way: `v29`, `v47`, `v49`, `v54`, `v64`, `v69`, `v75`, `link30`; with v78: `v43c`, `v59`, `v62`, `v63`, `v64`, `v68`, `v71`, `v74`, `v77`.

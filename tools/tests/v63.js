@@ -22,7 +22,8 @@ r=await p.evaluate(()=>{const d=DISTRICTS.find(x=>GEO.dist[x.id]&&x.id!=="sla"),
 console.log(JSON.stringify(r));ok(r.before===0&&/🔨/.test(r.busy),"no star on a plain house; 🔨 while the work runs");ok(r.g>=1&&r.star.includes("★".repeat(r.g)),"the box shows the grade ("+r.star+")");ok(r.win,"a click on the star opens the upgrade window");ok(r.w<=2560,"no sideways scroll ("+r.w+")");
 await p.screenshot({path:'shots/v63_estate_star.png'});await p.evaluate(()=>$("#modal").classList.remove("on"));
 /* 3. the chapter popup from Missions › The Path */
-r=await p.evaluate(()=>{manage("dossier","Chapters");const c=$$(".view .ch27").filter(x=>x.offsetParent);if(!c.length)return {n:0};c[0].click();const m=$("#modal");return {n:c.length,tab:G.ui.tab,pop:m.classList.contains("on")&&!!m.querySelector(".ch78p"),boxes:m.querySelectorAll(".cs43c").length};});
+/* v79: Chapters is a sub-tab of Missions, a road of six seals; the chapter popup opens from the Path card and from code */
+r=await p.evaluate(()=>{manage("dossier","Chapters");const c=$$("#v-missions [data-ch79]").filter(x=>x.offsetParent);if(!c.length)return {n:0};chapPop43c(0);const m=$("#modal");return {n:c.length,tab:G.ui.tab,pop:m.classList.contains("on")&&!!m.querySelector(".ch78p"),boxes:m.querySelectorAll(".cs43c").length};});
 console.log(JSON.stringify(r));ok(r.n>=5&&r.tab==="missions"&&r.pop&&r.boxes>=3,"Chapters sit in Missions and a click opens the chapter popup ("+r.boxes+" steps)");
 await p.screenshot({path:'shots/v63_chapter.png'});await p.evaluate(()=>$("#modal").classList.remove("on"));
 /* 4. the old Street links still land on The Flow */

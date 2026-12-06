@@ -50,7 +50,7 @@ await days(5);
 r=await p.evaluate(n=>{const p=prOf46(n);return p?{o:p.o,ht:p.ht}:null;},TG);ok(r&&r.ht>0,"he is in our cell and the heat bar climbs ("+(r&&r.ht)+")");
 /* 3. the cells page + hidden cell */
 await p.evaluate(()=>manage("missions","Cells"));await p.waitForTimeout(400);
-r=await p.evaluate(()=>({rows:$$("#v-missions [data-in46]").length,hb:$$("#v-missions .hb46").length,cl:$$("#v-missions [data-cl46]").length,tiles:$$("[data-sec26]").map(x=>x.dataset.sec26).filter(x=>/Cells|Council|Sit-downs/.test(x)).length}));
+r=await p.evaluate(()=>({rows:$$("#v-circle [data-in46]").length,hb:$$("#v-circle .hb46").length,cl:$$("#v-circle [data-cl46]").length,tiles:/* v79: the Circle's three pages are sub-tabs of its own tab */SUBS.circle.filter(x=>/Cells|Council|Sit-downs/.test(x)).length}));
 ok(r.rows===1&&r.hb>=1&&r.cl>=1&&r.tiles===3,"Missions › The Circle › Cells: the prisoner with his heat bar, BUILD hidden cell");
 await p.screenshot({path:'shots/v46_cells.png'});
 r=await p.evaluate(id=>{const pl=places46().find(x=>x.id===id),a=prRate46(pl);do46("cell",id);const o=G.own.find(x=>x.id===id);o.cell46=G.t-1;const b=prRate46(places46().find(x=>x.id===id));return [a,b];},SH);
@@ -96,14 +96,14 @@ r=await p.evaluate(id=>{const d=G.dirty;$('#modal [data-vd46="fine1"]').click();
 await p.evaluate(()=>$("#modal").classList.remove("on"));
 r=await p.evaluate(()=>{const id=do46("charge","Carlo Fen","late");const c=G.v46.ch.find(x=>x.id===id);c.pope=1;ACT46.verdict(id,"fineM");const f=G.v46.fine["Carlo Fen"];const id2=do46("charge","Carlo Fen","talk");const c2=G.v46.ch.find(x=>x.id===id2);c2.pope=1;ACT46.verdict(id2,"banish");return {f:!!f,gone:!G.crew.includes("Carlo Fen")};});
 ok(r.f&&r.gone,"a monthly fine, then banishment");
-await p.evaluate(()=>manage("missions","The Council"));await p.waitForTimeout(300);r=await p.evaluate(()=>({done:$$("#v-missions table tbody tr").length,sel:!!$("#cn46n")}));ok(r.sel&&r.done>=2,"Missions › The Council: bring a charge, the judgements");
+await p.evaluate(()=>manage("missions","The Council"));await p.waitForTimeout(300);r=await p.evaluate(()=>({done:$$("#v-circle table tbody tr").length,sel:!!$("#cn46n")}));ok(r.sel&&r.done>=2,"Missions › The Council: bring a charge, the judgements");
 /* 8. sit-downs */
 await p.evaluate(()=>manage("missions","Sit-downs"));await p.waitForTimeout(400);
-r=await p.evaluate(()=>({t:$$("#v-missions .sd46").length,q:$$("#v-missions .st46s.q").length,sel:$$("#v-missions [data-ss46]").length}));ok(r.t>=3&&r.q>=4&&r.sel===4,"Sit-downs: an oval table per gang, ???? for unknown leaders, four chairs for us ("+r.t+" tables)");
+r=await p.evaluate(()=>({t:$$("#v-circle .sd46").length,q:$$("#v-circle .st46s.q").length,sel:$$("#v-circle [data-ss46]").length}));ok(r.t>=3&&r.q>=4&&r.sel===4,"Sit-downs: an oval table per gang, ???? for unknown leaders, four chairs for us ("+r.t+" tables)");
 await p.screenshot({path:'shots/v46_sitdowns.png'});
 r=await p.evaluate(()=>{["Tony Russo","Sal Greco"].forEach((n,i)=>do46("side","g",i,n));const o=tables46().g.find(x=>sitSt46(x,"g")[0]==="g"&&lead46(x).some(y=>!known46(y))),before=lead46(o).filter(known46).length;V46.ambush=0;do46("sit",o.id);$("#modal").classList.remove("on");return {before,after:lead46(o).filter(known46).length,sd:G.v46.sd[o.id]!=null,again:sitSt46(o,"g")[0],n:o.n};});
 ok(r.after>r.before&&r.sd&&r.again==="r","a sit-down with the "+r.n+" reveals a face and waits 30 days ("+r.before+" → "+r.after+")");
-await p.evaluate(()=>{G.ui.f46t="c";renderPage("missions");});await p.waitForTimeout(300);r=await p.evaluate(()=>$$("#v-missions .sd46").length);ok(r>=1,"cartel tables ("+r+")");
+await p.evaluate(()=>{G.ui.f46t="c";renderPage("missions");});await p.waitForTimeout(300);r=await p.evaluate(()=>$$("#v-circle .sd46").length);ok(r>=1,"cartel tables ("+r+")");
 /* 9. CK answers on asks */
 r=await p.evaluate(()=>{G.v40.asks.push({id:"t46a",k:"promo",n:"Mike Dunn",o:"c",seat:"Watchfather",ic:"🎖️",t:"A bigger seat",st:"open",ex:G.t+30,d0:Math.floor(G.t)});manage("crew","Asks & Tasks");return true;});await p.waitForTimeout(400);
 r=await p.evaluate(()=>!!$('#v-crew [data-ck46="t46a"]'));ok(r,"Asks & Tasks: a 🎭 OTHER button next to NO");

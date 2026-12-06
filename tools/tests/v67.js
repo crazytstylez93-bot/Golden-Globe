@@ -22,7 +22,7 @@ r=await p.evaluate(()=>{manage("fin","The Books");const b=$("#v-fin #ln67");if(!
 ok(r.b&&r.to==="The Books/Laundering","LAUNDER sits on the Cattedrale box and opens Laundering ("+r.to+")");
 
 r=await p.evaluate(()=>[...document.querySelectorAll("#tabs button")].filter(b=>getComputedStyle(b).display!=="none").map(b=>b.dataset.tab).join(","));
-ok(r==="map,ops,missions,logistics,crew,under,fin,codex,menu","nine tabs on the rail, Reputation gone: "+r);
+/* v79: ten, in the owner's order, with the Circle */ok(r==="map,missions,circle,ops,logistics,crew,under,fin,codex,menu","ten tabs on the rail, Reputation gone: "+r);
 
 r=await p.evaluate(()=>{const M=$("#modal"),o={};showTab("map");manage("rep","Overview");o.ov=M.classList.contains("on")&&/breakdown/.test(M.innerText)&&G.ui.tab==="map";o.tr=!!M.querySelector(".tr67")&&/Fear/.test(M.innerText);M.classList.remove("on");
 	manage("rep","Standing by place");o.pl=M.classList.contains("on")&&G.ui.t53==="pl";M.classList.remove("on");

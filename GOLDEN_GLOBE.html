@@ -2724,10 +2724,6 @@ function bindMap(){
 	$("#zOut").onclick=()=>{const r=svg.getBoundingClientRect();zoomAt(r.left+r.width/2,r.top+r.height/2,1/1.4);};
 	$("#zHome").onclick=()=>animVB({...M.full});
 }
-function locHtml(node){
-	if(node.dataset.home){const O=(G.own||[]).find(x=>x.id===node.dataset.home);if(O)return `<b>${esc(O.name)}</b><br>${O.grp==="b17"?"🦴 Bone 17":"⛪ La Cattedrale"} · ${O.pw}⚡<br><span class="muted">Click for the location file</span>`;const H=HOME_SPOTS.find(x=>x.id===node.dataset.home);return `<b>${esc(H.n)}</b><br>${esc(H.addr)}<br><span class="muted">${H.kind==="safe"?"Rented — Luis, Marco and Sal live here":"Family business (Uncle Paolo) — not a front yet"}</span>`;}
-	return "";
-}
 
 
 /* ---------- per-frame animation (positions follow game time, so a paused game is frozen) ---------- */
@@ -10347,7 +10343,6 @@ STORY.push({id:"mlupa23",pri:90,once:true,cond:()=>false,title:"The Last Sunday 
 		C_("Let Paolo lead the family table","Paolo +10, the cousins who like the life −3.",()=>{bump([PAOLO22],10);bump(Object.values(G.fam22.p).filter(m=>m.att>0).map(m=>m.n),-3);}),
 		D_("Take her chair yourself","Respect +3, Fear +1. Everyone who hates the life −5.",()=>{G.rep.respect+=3;G.rep.fear+=1;bump(Object.values(G.fam22.p).filter(m=>m.att<0).map(m=>m.n),-5);})]});
 /* rivals who hate you (relation −60 or less) may go after a grown-up relative who is not in the business: 0.4% a month per such gang; guards cut it by 70% */
-const TGT23 = {};
 function famTargets23(day){const hate=Object.entries(FAC).filter(([k,f])=>f.kind==="gang"&&relOf(k)<=-60).map(([k])=>k);if(!hate.length)return;
 	const civ=Object.values(G.fam22.p).filter(p=>adult22(p)&&p.from!=="friend"&&!G.crew.includes(p.n)&&p.away23==null);if(!civ.length)return;
 	hate.forEach(g=>{if(frac(G.seed,"tgt23",g,day)>=.004*(G.fam22.guard?.3:1))return;const p=civ[Math.floor(frac(G.seed,"tgtp23",g,day)*civ.length)],killed=frac(G.seed,"tgtk23",g,day)<.35;
@@ -11808,7 +11803,6 @@ function addSec26(t,mname,sec,first){const m=merged26(t,mname);if(!m||m[1].inclu
 function extPage26(t,sec,page,bind){const P=ORIG26.pages[t],B=ORIG26.bind[t];ORIG26.pages[t]=s=>s===sec?page():P(s);ORIG26.bind[t]=s=>{if(s===sec){if(bind)bind();return;}if(B)B(s);};}
 Object.assign(ICON26,{Board:"🧱",Wall:"🧩"});
 /* ================= the Empire board ================= */
-const KCOL26 = {farm:"#e6c42a",lab:"#c9a24a",wh:"#4a90d9",dock:"#4a90d9",air:"#4a90d9"};
 
 
 
@@ -11884,17 +11878,6 @@ const _ns26=newState; newState=function(seed){return v26Fix(_ns26(seed));};
 const _up26=upgrade; upgrade=function(o){return v26Fix(_up26(o));};
 Object.assign(ICON26,{Conquest:"🏴",Cards:"🃏",Dinner:"🍝","World Routes":"🌐"});
 /* ================= conquest plans ================= */
-const CQ26 = [
-	{c:"San Diego",k:"United States of America",g:"Logan Heights, Sherman, Barrio Logan sets",syn:"sinaloa"},{c:"Las Vegas",k:"United States of America",g:"Hells Angels, Sureño sets, Crips",syn:"sinaloa"},
-	{c:"Phoenix",k:"United States of America",g:"Westside City Crips, Wetback Power, Mexikanemi",syn:"sinaloa"},{c:"Houston",k:"United States of America",g:"Houstone Tango Blast, Southwest Cholos",syn:"gulf"},
-	{c:"Dallas",k:"United States of America",g:"Tango Blast, Latin Kings",syn:"cjng"},{c:"Chicago",k:"United States of America",g:"Gangster Disciples, Latin Kings, Vice Lords",syn:"sinaloa"},
-	{c:"Miami",k:"United States of America",g:"Zoe Pound, Latin Kings, Cuban crews",syn:"gulf"},{c:"New York City",k:"United States of America",g:"Trinitarios, DDP, the Five Families' heirs",syn:"ndr"},
-	{c:"Atlanta",k:"United States of America",g:"Black Mafia Family heirs, Bloods",syn:"cjng"},{c:"Detroit",k:"United States of America",g:"Young Boys Inc. heirs, Chaldean crews",syn:"bratva"},
-	{c:"Toronto",k:"Canada",g:"the Rizzuto heirs, Jamaican posses",syn:"ndr"},{c:"Mexico City",k:"Mexico",g:"La Unión Tepito, Fuerza Anti-Unión",syn:"cjng"},
-	{c:"Medellín",k:"Colombia",g:"La Oficina de Envigado, combos",syn:"sinaloa"},{c:"São Paulo",k:"Brazil",g:"PCC cells",syn:"pcc"},
-	{c:"London",k:"United Kingdom",g:"Albanian crews, the old firms",syn:"albanian"},{c:"Madrid",k:"Spain",g:"Galician clans, Moroccan crews",syn:"camorra"},
-	{c:"Naples",k:"Italy",g:"the Camorra clans of Secondigliano",syn:"camorra"},{c:"Amsterdam",k:"Netherlands",g:"the Mocro maffia",syn:"albanian"},
-	{c:"Hong Kong",k:"China",g:"14K, Sun Yee On",syn:"triads"},{c:"Sydney",k:"Australia",g:"bikie gangs, Lebanese crews",syn:"triads"}];
 function cqSteps26(Q){const own=(G.own||[]).some(o=>{return ["safe","trap"].includes(o.k)&&unit28(o.dist).city===Q.c;}),hub=typeof hubOpen23==="function"&&hubOf23(Q.c)?hubOpen23(Q.c):((G.dl24&&dl24().ci[Q.syn])||0)>=15;
 	return [["🤝","First contact",hub,hubOf23(Q.c)?"open the city by first-contact talks (map)":"meet one of the "+FAC[Q.syn].n+"'s people (The Plug)"],["📦","A plug",relOf(Q.syn)>0||!!access24(Q.syn),"positive relations with the "+FAC[Q.syn].n+", or a way in"],
 		["🏚️","A house of your own",own,"buy a safe or trap house there"],["💼","The payroll",W2.bribes.some(b=>onPay(b.id)&&(b.scope==="c:"+Q.c||b.place===Q.c)),"an official of "+Q.c+" on the payroll"],["⭐","A name",(typeof standOf==="function"?standOf("c:"+Q.c):0)>=20,"standing 20 in "+Q.c+" (Activities)"]];}
@@ -11922,8 +11905,7 @@ function plates26(){const crews=(G.sc24&&G.sc24.crews)||[],hurt=G.crew.filter(n=
 		["🌳","The family",`trust ${tr}`,last?last.x:"a quiet month at the table","crew|Luis & Family",tr<60]];}
 function dinnerPage26(){let h=head10("crew","Family & Crew","Sunday dinner at Nonna's: the month on four plates. Click a plate to go where it matters.");
 	h+=`<div class="dn26"><div class="dnt26">${plates26().map(p=>`<div class="pl26b ${p[5]?"hot":""}" data-dn26="${p[4]}"><div class="plt26"><span>${p[0]}</span></div><b>${p[1]}</b><span class="dnv26">${esc(p[2])}</span><span class="small">${esc(p[3])}</span></div>`).join("")}</div><p class="small" style="text-align:center">“${esc(pick(rng(G.seed+"|dn26|"+Math.floor(G.t/30)),["Eat, Luis. You look thin.","Paolo says the books are fine. Elena says nothing — that worries me.","Nobody talks business at my table.","The cousins ask where you get your shoes.","Sit. Eat. Whatever it is can wait an hour."]))}” — Nonna</p></div>`;return h;}
-addSec26("crew","Luis & Family","Dinner",true);extPage26("crew","Dinner",dinnerPage26,()=>{$$("[data-dn26]").forEach(b=>b.onclick=()=>{const [a,s]=b.dataset.dn26.split("|");manage(a,s);});});
-TILE26["crew|Dinner"]=()=>{const n=plates26().filter(p=>p[5]).length;return [n?n+" to look at":"all quiet",n>0,"plates that need you"];};
+addSec26("crew","Luis & Family","Dinner",true);TILE26["crew|Dinner"]=()=>{const n=plates26().filter(p=>p[5]).length;return [n?n+" to look at":"all quiet",n>0,"plates that need you"];};
 const _dt26=dayTick; dayTick=function(day){_dt26(day);if(MAPWIN||!G.v26)return;const x=dateOf(day);if(x.w===0&&x.d<=7&&G.v26.din!==Math.floor(day/7)){G.v26.din=Math.floor(day/7);
 	alert({ic:"🍝",cat:"ops",title:"Sunday dinner at Nonna's",lines:plates26().map(p=>`${p[0]} ${p[1]}: ${p[2]} — ${p[3]}`).concat(["Family & Crew › Luis & Family › Dinner"])});}};
 /* ================= world supply routes ================= */
@@ -12315,7 +12297,6 @@ hOffers=function(){const m=hMon(),T=myTier27(),out=[];const tierOf=k=>HEISTS[k].
 		const H=HEISTS[k],d=H.where[Math.floor(frac(G.seed,"hw27",m,k)*H.where.length)],f=frac(G.seed,"hl27",m,k),u=H.kind==="cash"?1000:1,loot=Math.max(u===1?1:100,Math.round((H.loot[0]+(H.loot[1]-H.loot[0])*f)/(u===1?1:100))*(u===1?1:100));
 		out.push({id:"h"+m+"-"+k,k,dist:d,loot,exp:Math.floor((m+1)*30.44)});}});return out;};
 /* the heist page: the ladder on top */
-const _hp27=typeof heistPage==="function"?heistPage:null;
 function ladder27(){const T=myTier27(),u=unName27();return `<div class="hl27"><h3>🪜 The robbery ladder ${ii("102 robberies in ten tiers, from a corner-store till to the central bank's gold. Your Underworld name opens each tier (Reputation › Overview): "+UNT27.map((x,i)=>"T"+(i+1)+" "+(i?x:"from the start")).join(", ")+". Every month the board offers three jobs of your tier, one easier and one harder to look at. Respect is one of your five traits (Family & Crew › Luis): story choices and hard jobs raise it; it no longer locks heists. [PROPOSED]")}</h3>
 	<div class="hlr27">${UNT27.map((x,i)=>`<div class="hlt27 ${i+1<T?"done":i+1===T?"on":""}" data-tip="${esc(`Tier ${i+1}: ${HKEYS.filter(k=>HEISTS[k].tier===i+1).map(k=>HEISTS[k].n).join(", ")}`)}"><b>T${i+1}</b><span>${i?x:"start"}</span></div>`).join("")}</div><p class="small">Your Underworld name: <b>${u}</b> — tier ${T}${T<10?` · next tier at ${UNT27[T]}`:""}.</p></div>`;}
 const _pm27=ORIG26.pages.missions; ORIG26.pages.missions=function(s){const h=_pm27(s);if(s!=="Heists")return h;const i=h.indexOf("<h3");return i>=0?h.slice(0,i)+ladder27()+h.slice(i):h+ladder27();};
@@ -12495,11 +12476,7 @@ const _al27=alert; alert=function(o){const r=_al27(o);try{if(o&&!MAPWIN&&o.cat==
 const CH27 = [["I","The Street",["clip","window","adri","price","wax","proxy"],"The opening: a clip, a brick through the window, Adri, the broker, Rook's tricks, a war by proxy."],["II","The Family",["nonna","angelo","paolo","cousin"],"Nonna notices, Angelo wants in, Paolo makes an offer, a cousin asks. Comes with money, buildings and respect."],
 	["III","The Law",["detective","feds"],"A detective sniffs, the feds open a file. Comes with heat (20) and federal heat (40)."],["IV","The Cathedral",["crypt"],"La Cattedrale is born in the crypt. Comes with your first HQ."],
 	["V","Beyond Los Angeles",["state1","abroad"],"A second state, a voice from abroad. Comes with expansion."],["VI","The Street Remembers",["renta","payback","tip","machete","destiny","war"],"Renta, payback, street talk, Machete, Destiny, a war at the pizzeria — they come when the street notices you."]];
-function chapPage27(){const D=(G.story&&G.story.done)||{};let h=head10("dossier","Dossier","The chapter book: your story so far, sealed chapter by chapter — and what opens the next one.");
-	const done=CH27.filter(c=>c[2].every(id=>D[id])).length;h+=sum10([card10("📖","Chapters",CH27.length),card10("🔴","Sealed",done),card10("✉️","Pages read",Object.keys(D).length)]);
-	h+=`<h3>📖 The chapters ${ii("A chapter is sealed when all its events have happened. The open pages show what opens them. The story waits on you: money, buildings, respect and heat call the next scene.")}</h3><div class="chg27">${CH27.map(([no,n,ids,how])=>{const k=ids.filter(id=>D[id]).length,full=k===ids.length;
-		return `<div class="ch27 ${full?"seal":k?"open":""}"><div class="chn27">${no}</div><b>${esc(n)}</b><div class="cqb26"><i style="transform:scaleX(${(k/ids.length).toFixed(2)})"></i></div><span class="small">${k}/${ids.length} · ${esc(how)}</span>${full?`<div class="chs27" title="Sealed">LC</div>`:""}</div>`;}).join("")}</div>`;return h;}
-addSec26("dossier","Story","Chapters",true);extPage26("dossier","Chapters",chapPage27,null);Object.assign(ICON26,{Chapters:"📖"});TILE26["dossier|Chapters"]=()=>[CH27.filter(c=>c[2].every(id=>((G.story&&G.story.done)||{})[id])).length+"/"+CH27.length];
+addSec26("dossier","Story","Chapters",true);Object.assign(ICON26,{Chapters:"📖"});TILE26["dossier|Chapters"]=()=>[CH27.filter(c=>c[2].every(id=>((G.story&&G.story.done)||{})[id])).length+"/"+CH27.length];
 /* ---------- Codex: one search over everything ---------- */
 let CX27=null;
 function cxIndex27(){if(CX27)return CX27;const out=[];Object.entries(TUTOR).forEach(([k,v])=>{const [t,s]=k.split("|");out.push({t,s,n:s,x:v});});
@@ -12957,8 +12934,6 @@ function estPage29(){const E=G.est22,type=G.ui.et29||"trap",P=pkState29("est"),M
 		<span class="small">${S?"🎩 "+esc(short22(S.n)):"— no Padrone —"}</span>${o?`<span class="small">${!v10Ready(o)?"🚧 ready "+fmtDate(o.ready,1):o.k==="trap"?"💊 "+((G.sc24.crews||[]).filter(c=>c.trap===o.id).length)+" crews":""}</span>`:`<span class="small">💵 ${money(x.est.rent)}/mo</span>`}</div>`;}).join("")}
 		<div class="eb29 add29" data-eadd29="${type}"><span class="ebi29">＋</span><b>Buy ${type==="estate"?"an estate":type==="trap"?"a trap house":"a safe house"}</b><span class="small">${pkPlace29(P)?"in "+esc((findPlace(pkPlace29(P))||{}).n||""):"pick a city above (and a district in Los Angeles)"}</span></div></div>`;
 	return h;}
-extPage26("ops","Estate",estPage29,()=>{$$("[data-et29]").forEach(b=>b.onclick=()=>{G.ui.et29=b.dataset.et29;renderPage("ops");});$$("[data-ep29]").forEach(b=>b.onclick=()=>{G.ui.ep29=G.ui.ep29===b.dataset.ep29?"":b.dataset.ep29;renderPage("ops");});
-	$$("[data-epn29]").forEach(b=>b.onclick=()=>padPick29(null));$$("[data-eadd29]").forEach(b=>b.onclick=()=>buyEst29(b.dataset.eadd29,pkPlace29(pkState29("est"))));});
 TILE26["ops|Estate"]=()=>[(G.own||[]).filter(o=>o.k==="trap"||o.k==="safe").length+G.est22.props.length];
 /* clicks on boxes open the file (and the estate file for rentals) */
 document.addEventListener("click",e=>{if(!G)return;const t=e.target;if(t.closest("[data-up29],[data-p24],select,button"))return;const a=t.closest("[data-oid29]");if(a){openLocation(a.dataset.oid29);return;}const b=t.closest("[data-es29]");if(b)estFile29(b.dataset.es29);});
@@ -13155,9 +13130,6 @@ function stockRow29(kind){const own=G.own||[],W=own.filter(o=>o.k==="wh"),T=own.
 const _ss29=ORIG26.pages.ops;ORIG26.pages.ops=function(s){if(s==="Stash & Inventory")return v10StashPage();if(s!=="Warehouses")return _ss29(s);const W=G.own.filter(o=>o.k==="wh"),ready=W.filter(v10Ready);return head10("ops","Operations","")+sum10([card10("🏦","Owned warehouses",W.length),card10("✅","Ready",ready.length),card10("🏗️","Construction",W.length-ready.length)])+stockRow29("wh")+v10ForeignStock();};
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-buy29]");if(!b||!G)return;buyAny29(b.dataset.buy29);});
 function buyAny29(kind){return lcEstBuy(kind);}
-function whPick29(pl){const d=findPlace(pl),m=$("#modal"),L=SPECS.filter(S=>S.k==="wh").map(S=>({S,ok:specFits(S,d)[0]&&specCost(S,d)!=null&&freeSlots(d,"wh")>0,c:specCost(S,d)}));m.classList.add("on");
-	m.innerHTML=`<div class="pop alpop"><div class="head"><span class="ic">🏦</span><div><h3>A warehouse in ${esc(d.n)}</h3><span class="small" style="font-family:var(--type);color:var(--ink2);">pick one, then its CEO</span></div></div><div class="lines"><div class="bo29">${L.map(x=>`<div class="bob29 ${x.ok?"":"lk"}" data-wp29="${x.S.id}"><span>${x.S.ic}</span><b>${esc(x.S.n)}</b><span class="small">${x.S.s||""} · ${x.c!=null?money(x.c):"—"}</span></div>`).join("")}</div></div><div class="foot"><button class="btn" id="alClose">Close</button></div></div>`;
-	$("#alClose").onclick=()=>m.classList.remove("on");$$("#modal [data-wp29]").forEach(b=>b.onclick=()=>{if(b.classList.contains("lk"))return;buyCo29(b.dataset.wp29,pl);});}
 /* ---------- tutorials for the reshaped pages ---------- */
 Object.assign(TUTOR,{"ops|Holdings":"Holdings: CEO → store managers → buildings. A CEO costs "+money(CEO_FEE29)+" to put on paper, then a salary; every company has a store manager. Click a CEO for his chain and the companies you can add. Tip: ⬆ on a box opens its upgrades.",
 	"ops|Estate":"Estate: trap houses, safe houses and estates, run by Padroni (up to "+PAD_MAX29+" each). Filter by continent › country › city › district; TBA where the map has no detail yet. ＋ buys one and asks which Padrone runs it.",
@@ -15171,7 +15143,7 @@ function priceBind36(){$$("[data-p36]").forEach(d=>d.addEventListener("toggle",(
    ================================================================================================= */
 addSec26("fin","Overview","The Books",true);addSec26("under","The Plug","Deal Book");addSec26("ops","Street","Distribution");addSec26("ops","Street","Drug Prices");
 Object.assign(ICON26,{"The Books":"📒","Deal Book":"📜","Drug Prices":"💲"});
-extPage26("fin","The Books",booksPage36,booksBind36);extPage26("under","Deal Book",dealPage36,dealBind36);extPage26("ops","Distribution",distPage36,distBind36);extPage26("ops","Drug Prices",pricePage36,priceBind36);
+extPage26("under","Deal Book",dealPage36,dealBind36);extPage26("ops","Distribution",distPage36,distBind36);extPage26("ops","Drug Prices",pricePage36,priceBind36);
 TILE26["fin|The Books"]=()=>[money(G.v36?G.v36.luis:0)+" Luis",false,"La Cattedrale, the Holdings and Luis — three accounts"];
 TILE26["under|Deal Book"]=()=>{const V=G.v36;if(!V)return [0];return [V.off.length+" offers · "+V.ord.length+" orders",V.ord.some(o=>o.miss>0),V.ord.some(o=>o.miss>0)?"a standing order missed a month":"offers and standing orders"];};
 TILE26["ops|Distribution"]=()=>[HUBS.length+" cities"];TILE26["ops|Drug Prices"]=()=>[PRODUCTS.length+" products"];
@@ -16789,8 +16761,7 @@ function proPage41(){const V=G.v41,F=uiP41(),q=(F.q||"").toLowerCase(),PL=pros41
 function proBind41(){const F=uiP41(),rp=()=>renderPage("crew");$$("[data-pk41]").forEach(x=>x.onclick=()=>{F.k=x.dataset.pk41;rp();});const s=$("[data-ps41]");if(s)s.onchange=()=>{F.s=+s.value;rp();};
 	const q=$("#pq41");if(q){let t=0;q.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{F.q=q.value;rp();const n=$("#pq41");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length);}},300);};}
 	$$("[data-ph41]").forEach(x=>x.onclick=()=>srchPop41({p:x.dataset.ph41}));}
-addSec26("crew","Recruiting","Professionals");extPage26("crew","Professionals",proPage41,proBind41);
-
+addSec26("crew","Recruiting","Professionals");
 Object.assign(ICON26,{"Bribe Ledger":"📒",Professionals:"🕵️"});
 TILE26["fin|Bribe Ledger"]=()=>{const V=G.v41;return [money((V.mon[ym41(G.t)]||{tot:0}).tot)+" this month",false,"envelopes this month"];};
 TILE26["crew|Professionals"]=()=>{const r=G.v41.srch.filter(x=>x.st==="run").length;return [r?r+" searching":"70 for hire",false,r?"searches running":""];};
@@ -18511,14 +18482,6 @@ function give43c(R){R.forEach(([k,v])=>{if(k==="💵")G.bank+=v;else if(k==="☠
 const _mpc43c=mpCheck22; mpCheck22=function(quiet){if(MAPWIN||!G.mp22||!G.v43c)return _mpc43c.apply(this,arguments);try{mpCities43c();}catch(e){}const r=_mpc43c.apply(this,arguments);try{const D=G.mp22.done,V=G.v43c;
 	Object.keys(D).forEach(key=>{if(V.mpPaid[key])return;V.mpPaid[key]=1;const [pk,ix]=[key.slice(0,key.lastIndexOf("|")),+key.slice(key.lastIndexOf("|")+1)],P=MP22[pk];if(!P)return;const R=rew43c(pk,ix);give43c(R);
 		const T=rewTxt43c(R);log43c(`${P.ic} ${P.n} — step ${ix+1} reward: ${T.join(", ")}.`);if(!quiet)alert({ic:"🎁",cat:"money",title:`Reward — ${P.n}, step ${ix+1}`,lines:T});});}catch(e){console.warn("v43c",e);}return r;};
-function mpPage43c(){mpCities43c();const K=G.ui.mp22||"la";if(!MP22[K])G.ui.mp22="la";let h=mpPage22();
-	h=h.replace(head10("dossier","Dossier","The master plans: every step ticks itself off as the empire grows."),head10("missions","Missions","The master plans: one for Los Angeles, one for the state, and one for every city we enter — tailored to the city. Every step ticks itself off and pays a reward."));
-	const P=MP22[G.ui.mp22||"la"];h=h.replace(/<summary><b>STEP (\d+): /g,(m,s)=>`<summary><span class="rw43c" data-tip="${esc("Reward: "+rewTxt43c(rew43c(G.ui.mp22||"la",+s-1)).join(" · "))}">🎁</span> <b>STEP ${s}: `);
-	if(P&&P.city)h=h.replace(/<p class="lead"><b>[^<]*<\/b> — [\s\S]*?<\/p>/,`<p class="lead"><b>${esc(P.n)}</b> — ${esc(P.sub)} ${ii("A city plan is built for every city where La Cattedrale owns a building. Its focus combines what the city is good for — farms and farm expansion, farms + labs, farms + warehouses, labs, or street dealing like Los Angeles. Every step pays a reward (🎁 on the step). [PROPOSED]")}</p>`);
-	return h;}
-function mpBind43c(){$$("[data-mp22]").forEach(b=>b.onclick=()=>{G.ui.mp22=b.dataset.mp22;renderPage("missions");});$$("[data-mpf22]").forEach(b=>b.onclick=()=>{G.ui.mpf22=b.dataset.mpf22;renderPage("missions");});
-	$$("[data-mpgo22]").forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.mpgo22.split("|").map(Number),P=MP22[G.ui.mp22||"la"],x=P&&mpItems22(P.steps[i])[j];if(x)mpGo22(x.go);});}
-extPage26("missions","Master Plans",mpPage43c,mpBind43c);
 Object.assign(ICON26,{"Master Plans":"🗺️"});
 TILE26["missions|Master Plans"]=()=>{mpCities43c();const D=(G.mp22||{}).done||{};return [Object.keys(D).length+"/"+Object.values(MP22).reduce((t,p)=>t+p.steps.length,0)];};
 
@@ -19065,8 +19028,6 @@ function drill45(){const V=G.v45,hid=H35.find(x=>x.id===G.ui.h45)?G.ui.h45:"vch"
 		T(["Building","Asking","Bids","Best bid","Ends",""],sales.map(([id,S])=>{const o=o45(id),t=S.bids[S.bids.length-1];return [`${o?o.ic:""} <b>${esc(nm45(o).split(" — ")[0])}</b>${S.un?` <span class="st45 nq">GEAR INSIDE</span>`:""}`,money(S.base),S.bids.map(x=>`<span class="bd45" data-tip="${esc(x.w+" · "+fmtDate(x.d,1))}">${money(x.a)}</span>`).join(" → "),`<b class="ok">${money(t.a)}</b> <span class="small">${esc(t.w)}</span>`,fmtDate(S.d0+V45.saleDays,1),`<button class="buy g" data-acc45="${esc(id)}">ACCEPT</button><button class="buy r" data-wd45="${esc(id)}">WITHDRAW</button>`];}));
 	if(V.sold.length)h+=`<details class="lb34"><summary>💰 Sold (${V.sold.length})</summary>`+T(["Day","Building","Buyer","Price",""],V.sold.slice(0,30).map(x=>[fmtDate(x.d,1),esc(x.n),esc(x.w),money(x.a),x.un?`<span class="bad">gear inside</span>`:""]))+`</details>`;
 	return h;}
-function cards45(){const V=G.v45,own=G.own||[],rented=own.filter(o=>o.rented&&o.rent45),vac=H35.reduce((t,H)=>t+[0,1].filter(i=>!(hd35(H.id).f[i]&&alive35(hd35(H.id).f[i]))).length+H.specs.filter(s=>!BRN35[s]&&brRows45(s).length&&!(br35(s).head&&alive35(br35(s).head))).length,0);
-	return sum10([card10("🔑","Rented houses",rented.length),card10("💵","Rent a month",money(rented.reduce((t,o)=>t+o.rent45,0))),card10("🏷️","On the market",Object.keys(V.sale).length),card10("📦","Being stripped",Object.keys(V.strip).length),card10("📨","Notices to quit",Object.keys(V.nq).length,Object.keys(V.nq).length?"bad":""),card10("🪑","Vacant plates",vac,vac?"bad":"")]);}
 function lcHoldPop45(key){const m=$("#modal"),tpl=document.querySelector('#v-ops template[data-lc-panel45="'+key+'"]');if(!m||!tpl)return;const title=key==="leaders"?"🎓 Leaders &amp; security":"🏢 Every branch";m.innerHTML=`<div class="pop alpop lcHoldPop45" role="dialog" aria-modal="true" aria-labelledby="lcHoldTitle45"><div class="head"><h3 id="lcHoldTitle45">${title}</h3><button class="btn ghost" id="lcHoldX45" aria-label="Close">✕</button></div><div class="lines lcHoldBody45">${tpl.innerHTML}</div><div class="foot"><button class="btn gold" id="lcHoldClose45">Close</button></div></div>`;m.classList.add("on");const info=m.querySelector(".lcHoldBody45>h3:first-child .ii");if(info)$("#lcHoldTitle45").appendChild(info);const close=()=>m.classList.remove("on");$("#lcHoldX45").onclick=close;$("#lcHoldClose45").onclick=close;holdBind35(m,()=>{if(m.classList.contains("on")&&m.querySelector(".lcHoldPop45"))lcHoldPop45(key);});if(typeof prof24Scan==="function")prof24Scan(m);}
 document.addEventListener("click",e=>{const m=$("#modal");if(e.target===m&&m.querySelector(".lcHoldPop45"))m.classList.remove("on");});
 document.addEventListener("keydown",e=>{const m=$("#modal");if(e.key==="Escape"&&m&&m.classList.contains("on")&&m.querySelector(".lcHoldPop45")){e.preventDefault();m.classList.remove("on");}});
@@ -19264,7 +19225,6 @@ function spOf46(id){return sp46().find(s=>s.id===id);}
 function spSt46(id){return G.v46.sp[id]||null;}
 function spHere46(k){return sp46().filter(s=>(!k||s.k===k)&&(spSt46(s.id)||{}).st==="here");}
 function spFree46(k){return spHere46(k).filter(s=>!G.v46.jobs.some(j=>j.who==="sp:"+s.id));}
-function spName46(s){return s?s.n:"";}
 function stars46(n){return "★".repeat(n)+"☆".repeat(5-n);}
 function spStatus46(s){const S=spSt46(s.id);if(!S)return ["","Not hired"];const left=Math.max(0,Math.ceil((S.d1||0)-G.t));
 	return {fly:["fly","✈️ Flying in — "+left+" day"+(left===1?"":"s")],here:["here",G.v46.jobs.some(j=>j.who==="sp:"+s.id)?"🩸 On a job":"✅ In Los Angeles"],held:["held","🚨 Held by the FBI — "+left+" days before he talks"],gone:["gone","🛫 Gone home"],dead:["dead","✝ Dead"]}[S.st]||["",S.st];}
@@ -19848,7 +19808,6 @@ function sites46b(b){const own=(G.own||[]).filter(o=>v10Ready(o)),one=o=>({id:o.
 	if(b==="piz")return PZ46B.concat(own.filter(o=>o.spec==="piz").map(one));if(b==="estate")return own.filter(o=>(o.k==="trap"||o.k==="safe")&&o.id!=="own_h24").map(one);
 	if(b==="proj"){const S=G.proj&&G.proj.stakes;return S&&Object.keys(S).length?[{id:"proj46b",n:"The project office",dist:"dtla",ic:"🏗️"}]:[];}return own.filter(o=>o.spec===b).map(one);}
 function siteOf46b(n){const b=G.v46b.ban[n];if(!b)return null;return (b.s?sites46b(b.s):PZ46B).find(o=>o.id===b.o)||PZ46B.find(o=>o.id===b.o)||null;}
-function shopOf46b(n){return siteOf46b(n);}
 function jobOf46b(n){const b=G.v46b.ban[n];return b&&b.s&&JOB46B[b.s]?JOB46B[b.s][b.j||0]:["🏪","Shop manager","Minds the shop."];}
 ACT46.job=(n,b,j)=>{const S=sites46b(b),J=JOB46B[b]&&JOB46B[b][j];if(!S.length||!J||!G.crew.includes(n)||n==="Luis Virelli")return;const cnt=id=>Object.values(G.v46b.ban).filter(x=>x.o===id).length,o=S.slice().sort((a,c)=>cnt(a.id)-cnt(c.id))[0];
 	unseat46(n);G.v46b.ban[n]={o:o.id,s:b,j,d:Math.floor(G.t),ask:0};G.crewState[n]={st:"small-time job",until:1e9};for(const k in G.staff||{})G.staff[k]=G.staff[k].filter(x=>x!==n);
@@ -19873,7 +19832,6 @@ function refPop46b(n){if(MAPWIN){toast("Open this on the management screen.");re
 	m.classList.add("on");$("#alClose").onclick=()=>m.classList.remove("on");
 	m.querySelectorAll("[data-ro46b]").forEach(x=>x.onclick=()=>{const k=x.dataset.ro46b;if(k==="job"){jobPop46b(n);return;}if(k==="back"||k==="notyet")do46(k,n);else do46("ro",n,k);m.classList.remove("on");if(G.ui.tab==="fin")renderPage("fin");});}
 refPop46b=stack32(refPop46b,n=>"ro46b:"+n);
-const shopPop46b=n=>refPop46b(n);
 function branches46b(){return Object.keys(JOB46B).filter(b=>sites46b(b).length);}
 function jobPop46b(n){if(MAPWIN){toast("Open this on the management screen.");return;}const m=$("#modal"),B=branches46b();
 	m.innerHTML=`<div class="pop alpop ck46 jb46b"><div class="head"><span class="ic">🏪</span><div><h3>A small-time job for ${esc(n)}</h3><p>${B.length} of our branches have work · ${jobsCount46b()} small jobs across every branch — more open as the holdings grow.</p></div></div>
@@ -20047,7 +20005,6 @@ let GO47=0;
    STORY and FAMILY TREE; PROMOTE, HOLDINGS, BONE 17, LA CATTEDRALE, ESTATE. Panels open on top of the page and ✕ closes only the panel.
    Traits are linked into the mechanics: skills (v44 base), opinions (v44 compat), and now boosts (a good trait makes one boost a point
    easier, a bad trait rules one out). Same-name officials: a name drawn from a payroll seat carries the seat id (data-b49). No new state. */
-const V49 = {nav:1};
 let OLD49=0,SEAT49=null;
 
 /* ---------- traits and boosts: each trait leans on one boost ---------- */
@@ -21086,7 +21043,7 @@ est52=stack32(est52,k=>"e52:"+k);
 
 /* ---------- the sections: Operations › Estate › Estate Market · Our Homes; the Home section leaves Family & Crew ---------- */
 addSec26("ops","Estate","Estate Market");addSec26("ops","Estate","Our Homes");
-extPage26("ops","Estate Market",mkPage52,bindMk52);extPage26("ops","Our Homes",ohPage52,bindOh52);
+extPage26("ops","Our Homes",ohPage52,bindOh52);
 Object.assign(ICON26,{"Estate Market":"🏷️","Our Homes":"🏡"});
 TILE26["ops|Estate Market"]=()=>{try{const L=market52();return [L.length+" listed"];}catch(e){return [0];}};
 TILE26["ops|Our Homes"]=()=>[(G.v52||{own:[]}).own.length];
@@ -21374,8 +21331,7 @@ function gender53(n){if(!n)return "m";if(n==="Luis Virelli")return "m";try{const
 		if(!g){const b=(typeof BIO32==="object"&&BIO32[n])||"";if(b){const m=(b.match(/\b(he|his|him|himself)\b/gi)||[]).length,f=(b.match(/\b(she|her|hers|herself)\b/gi)||[]).length;if(m!==f&&Math.max(m,f)>=2)g=m>f?"m":"f";}}}catch(e){}
 	if(!g){const w=words53(n),f=(w.find(x=>!PRE53.test(x))||"");g=/a$/i.test(f)&&f.length>2?"f":"m";}
 	GC53.set(n,g);return g;}
-function he53(n){return gender53(n)==="f"?"she":"he";}function him53(n){return gender53(n)==="f"?"her":"him";}function his53(n){return gender53(n)==="f"?"her":"his";}
-ACT53B.sex=n=>{const V=G.v53b;V.g[n]=gender53(n)==="m"?"f":"m";GC53.delete(n);log53b("⚥ "+n+" set as "+(V.g[n]==="f"?"a woman":"a man")+".");save();};
+function him53(n){return gender53(n)==="f"?"her":"him";}ACT53B.sex=n=>{const V=G.v53b;V.g[n]=gender53(n)==="m"?"f":"m";GC53.delete(n);log53b("⚥ "+n+" set as "+(V.g[n]==="f"?"a woman":"a man")+".");save();};
 
 /* a man and a woman — pairs already courting or booked keep their plans */
 {const _cw53=canWed44;canWed44=function(a,b){if(!_cw53.apply(this,arguments))return false;try{if(gender53(a)!==gender53(b))return true;const D=G.v44;return !!(D&&(D.dt[key44(a,b)]||D.wed.some(w=>(w.a===a&&w.b===b)||(w.a===b&&w.b===a))));}catch(e){return true;}};}
@@ -21551,7 +21507,6 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
    ladder World → District, which leaves the map itself; owner: the sub-tabs only, not their sections); a click goes straight there, a click on the icon itself opens the page as before.
    On the world, continent, country and state maps, click and drag pans the zoomed view (`drag54`; a drag never counts as a click). */
 const V54={hide:220,gap:12,drag:5};
-function lbl54(x){return String(x).replace(/^[a-z]+:/,"");}
 function cur54(t){const s=G.ui.sub[t]||(SUBS[t]||[])[0],sub=OLDSUB26[t+"|"+s]&&!(MERGE26[t]||[]).some(m=>m[0]===s)?OLDSUB26[t+"|"+s]:s;
 	const m=(MERGE26[t]||[]).find(x=>x[0]===sub),sec=(G.ui.sec26||{})[t+"|"+sub]||(OLDSUB26[t+"|"+s]?s:null)||(m&&m[1][0]);return {sub,sec};}
 function items54(t){if(t==="map")return [];
@@ -21900,7 +21855,7 @@ function lcBindMarket(){lcOldBindMk();$("#v-ops").querySelectorAll("[data-lcmfil
 Object.assign(ICON26,{"Estate":"🏘️","Trap Houses":"💣","Safe Houses":"🏩"});
 TILE26["ops|Estate"]=()=>[lcEstItems("estate").length];TILE26["ops|Trap Houses"]=()=>[lcEstItems("trap").length];TILE26["ops|Safe Houses"]=()=>[lcEstItems("safe").length];
 extPage26("ops","Estate",()=>G.ui.lcEstateExtra==="Our Homes"?ohPage52()+ '<button class="btn ghost" data-lcestback="1">Back to Real Estate</button>':G.ui.lcEstateExtra==="Upgrades"?upPage38()+'<button class="btn ghost" data-lcestback="1">Back to Real Estate</button>':lcEstPage("estate"),()=>{if(G.ui.lcEstateExtra==="Our Homes")bindOh52();else if(G.ui.lcEstateExtra==="Upgrades")upBind38();else lcEstBind();const b=$("#v-ops [data-lcestback]");if(b)b.onclick=()=>{G.ui.lcEstateExtra="";renderPage("ops");};});
-extPage26("ops","Trap Houses",()=>lcEstPage("trap"),lcEstBind);extPage26("ops","Safe Houses",()=>lcEstPage("safe"),lcEstBind);extPage26("ops","Estate Market",mkPage52,lcBindMarket);
+extPage26("ops","Estate Market",mkPage52,lcBindMarket);
 const lcEstateManage=manage;manage=function(tab,sub){if(tab==="crew"&&sub==="Home"){tab="ops";sub="Our Homes";}if(tab==="ops"){if(sub==="Our Homes"||sub==="Upgrades"){G.ui.lcEstateExtra=sub;G.ui.sec26=G.ui.sec26||{};G.ui.sec26["ops|Estate"]="Estate";return lcEstateManage("ops","Estate");}G.ui.lcEstateExtra="";if(sub==="Real Estate"){G.ui.sec26=G.ui.sec26||{};G.ui.sec26["ops|Estate"]="Estate";sub="Estate";}}return lcEstateManage(tab,sub);};
 document.addEventListener("click",e=>{const b=e.target.closest?.("#v-ops [data-sec26],#v-ops [data-s]");if(b&&G?.ui?.lcEstateExtra)G.ui.lcEstateExtra="";},true);
 
@@ -21954,16 +21909,13 @@ function lc56Node(k){const p=lc56State().product,q=lc56Project(p,k),r=lc56Req(k)
  const draw=()=>{const o=labs.find(x=>x.id===selected),m=lc56Modal(lc56Title(k),`<p>${k==="discovery"?"Choose owned stock for discovery tests. No recipe is required.":"Tests consume the selected research product from this lab’s existing supply stock."} ${r.kg} kg total, consumed as research advances. No stock means no progress. Previous completed research remains valid.</p><p><b>${num(q.progress,1)}/${r.rp} RP · ${num(q.kgUsed,3)}/${r.kg} kg used</b></p><p>${q.done?"Completed":available?"Available":"Locked — complete the previous project."}</p>${available&&!q.done?`<div class="su35"><label>Research lab</label><select id="lc56assign"><option value="">— Select research lab —</option>${labs.map(x=>`<option value="${esc(x.id)}" ${x.id===selected?"selected":""}>${esc(x.name)}</option>`).join("")}</select>${o&&k==="discovery"?'<label>Test inventory</label>'+lc56SampleSelect(o,o.lc56Sample,"lc56nodeSample"):o?'<label>Available stock</label><span>'+num(lc56Stock(o)[p]||0,3)+' kg '+esc(pn36(p))+'</span>':""}</div><button class="btn gold" id="lc56start">Assign / start</button>`:""}`);
  const sel=$("#lc56assign");if(sel)sel.onchange=()=>{selected=sel.value;draw();};const b=$("#lc56start");if(b&&available&&!q.done)b.onclick=()=>{const o=labs.find(x=>x.id===selected);if(!o){toast("Choose a research lab.");return;}const sample=$("#lc56nodeSample");if(k==="discovery"&&(!sample||!sample.value)){toast("Choose inventory for the discovery tests.");return;}o.lc56Product=p;o.lc56Project=k;if(sample)o.lc56Sample=sample.value;lc56Sync();m.classList.remove("on");renderPage("ops");};};draw();}
 function lc56Bind(){const v=$("#v-ops");for(const [attr,fn] of [["lab",lc56LabPop],["buy",lc56Buy],["node",lc56Node],["bench",lc56Bench],["product",p=>{lc56State().product=p;renderPage("ops");}]])v.querySelectorAll("[data-lc56"+attr+"]").forEach(b=>b.onclick=()=>fn(b.getAttribute("data-lc56"+attr)));v.querySelectorAll("[data-lc56filter]").forEach(b=>b.onchange=()=>{const i=+b.dataset.lc56filter,F=lc56State().filter;F[i]=b.value;for(let j=i+1;j<4;j++)F[j]="";renderPage("ops");});}
-MERGE26.ops.find(x=>x[0]==="Labs")[1]=["Labs","Research"];OLDSUB26["ops|Research"]="Labs";ICON26.Research="🔬";TILE26["ops|Research"]=()=>[LC56_PRODUCTS.reduce((a,[p])=>a+lc56Keys().filter(k=>lc56Project(p,k).done).length,0)+"/27"];extPage26("ops","Labs",lc56Labs,lc56Bind);extPage26("ops","Research",lc56Research,lc56Bind);
-
-
+MERGE26.ops.find(x=>x[0]==="Labs")[1]=["Labs","Research"];OLDSUB26["ops|Research"]="Labs";ICON26.Research="🔬";TILE26["ops|Research"]=()=>[LC56_PRODUCTS.reduce((a,[p])=>a+lc56Keys().filter(k=>lc56Project(p,k).done).length,0)+"/27"];
 /* Compact Farms: reuse the existing game views and controls in dismissible windows. */
 function lc57FarmPage(){const L=G.own.filter(o=>o.k==="farm"),R=L.filter(v10Ready),fleet=(G.fleet||[]).filter(f=>L.some(o=>o.id===f.g)),out=R.filter(o=>(G.hist[o.id]||[]).some(h=>/^Harvest/.test(h.t)&&mk36(h.d)===mk36(G.t)));const list=L.map(o=>o.name).join("\n")||"None";
  const card=o=>`<button class="lc56card ${v10Ready(o)?"active":"building"}" data-lc57farm="${esc(o.id)}" data-tip="${esc(o.name)}"><b>${o.ic||"🌾"} ${esc(o.name.split(" — ")[0])}</b><small>📍 ${esc((findPlace(o.dist)||{}).n||o.dist)}</small><small>${v10Ready(o)?"✅ Ready":"🏗️ Construction"}</small></button>`;
  return head10("ops","Operations","Manage your owned farms.")+`<div class="lcesthead"><h3 class="lcesttitle">🌾 Farms</h3><div class="lcestmetrics">${lc56Metric("🌾","Owned",L.length,list)}${lc56Metric("🏗️","Construction",L.length-R.length,list)}${lc56Metric("📦","Monthly reports",out.length,out.map(o=>o.name+" · "+(G.hist[o.id]||[]).filter(h=>/^Harvest/.test(h.t)&&mk36(h.d)===mk36(G.t)).at(-1)?.t).join("\n")||"No harvest recorded")}${lc56Metric("🚘","Fleet",fleet.length,"Assigned vehicles")}</div></div><div class="lc57farmgrid"><div><h3>My plantations</h3><div class="lc56cards">${L.map(card).join("")||'<p class="muted">No plantations yet.</p>'}</div></div><div class="lc57farmactions"><button class="lc56card add" data-lc57pop="build"><b>＋ Build new plantation</b><small>Open existing purchase view</small></button><button class="lc56card add" data-lc57pop="atlas"><b>🗺️ Farm Atlas</b><small>Open existing atlas</small></button></div></div>`;}
 function lc57FarmPop(k){const m=lc56Modal(k==="build"?"🌾 Build new plantation":"🗺️ Farm Atlas",k==="build"?farmBuild29():faPage25().replace(head10("ops","Operations","The Farm Atlas: the long plan for plantations — 22 places in the world, the cartel tied to each, and four ways to get the land."),""));m.querySelector(".pop")?.classList.add("lc57farmpop");if(k==="build"){m.querySelectorAll("[data-fb29]").forEach(b=>b.onclick=()=>{G.ui.fb29=G.ui.fb29===b.dataset.fb29?"":b.dataset.fb29;lc57FarmPop(k);});m.querySelectorAll("[data-bc29]").forEach(b=>b.onclick=()=>{const [sp,pl]=b.dataset.bc29.split("|");if(!b.classList.contains("r"))buy35(sp,pl);});}else{m.querySelectorAll("[data-fa25]").forEach(b=>b.onclick=()=>{G.ui.fa25=G.ui.fa25===b.dataset.fa25?"":b.dataset.fa25;lc57FarmPop(k);});m.querySelectorAll("[data-fw25]").forEach(b=>b.onclick=()=>{const [id,way]=b.dataset.fw25.split("|");const scroll=m.querySelector(".lines")?.scrollTop||0;faTry25(id,way);lc57FarmPop(k);const pane=m.querySelector(".lines");if(pane)pane.scrollTop=scroll;});m.querySelectorAll("[data-fago25]").forEach(b=>b.onclick=()=>{m.classList.remove("on");go23("ctry:"+b.dataset.fago25);});}}
 function lc57FarmBind(){const v=$("#v-ops");v.querySelectorAll("[data-lc57farm]").forEach(b=>b.onclick=()=>openLocation(b.dataset.lc57farm));v.querySelectorAll("[data-lc57pop]").forEach(b=>b.onclick=()=>lc57FarmPop(b.dataset.lc57pop));}
-extPage26("ops","Farms",lc57FarmPage,lc57FarmBind);
 MERGE26.ops.find(x=>x[0]==="Farms")[1]=["Farms"];
 MERGE26.ops.find(x=>x[0]==="Stock")[1]=["Stash & Inventory","Warehouses","Production"];
 const LC60_MARKETS=["The Flow","Street Prices","Distribution","Drug Prices"];
@@ -22122,27 +22074,6 @@ function card59a(p,P){dress59a(p,P);const K=PKBY[p.kind],GR=PGRP[p.g],Z=PSIZE[p.
 	<div class="bx59a">${ph<4&&free>0&&!lk.length?`<button class="btn ghost" data-ask59a="${esc(p.id)}">🤝 ASK A CONTACT TO BUY IN</button><button class="buy ${clean()+G.dirty>=pr*.25?"g":"r"}" data-pj59a="${esc(p.id)}">BUY IN · from ${bigMoney(pr)}</button>`:`<button class="btn ghost" data-pj59a="${esc(p.id)}">📜 OPEN THE FILE</button>`}${myQ?"":`<button class="btn ghost dz59a" data-dis59a="${esc(p.id)}">${u.hide[p.id]?"↩ BRING BACK":"✕ DISMISS"}</button>`}</div></div>`;}
 
 /* ---------- the page ---------- */
-function page59a(){const u=ui59a(),all=prjAll(),list=all.filter(x=>pass59a(x,u)),st=(G.proj.stakes||[]).filter(s=>s.st!=="sold"),op=st.filter(s=>prjPhase(s.p,PMON())===4),mo=PMON();
-	const openN=all.filter(x=>prjPhase(x.p,mo)<4).length,hid=Object.keys(u.hide).length,nC=Object.keys(G.proj.contacts||{}).length;
-	let h=head10("ops","Operations","Open projects in every city you have opened.");
-	h+=`<div class="v9sum">${[["🏗️","Open projects",openN,"Projects in their first four phases in every place you have opened. Click a city to see its cards.","",""],
-		["📒","Your stakes",st.length,"Your stakes, paid and still to pay. Click for the list.","stk",st.length?"":"empty"],
-		["💼","Committed",bigMoney(st.reduce((s,x)=>s+x.price,0)),"Everything your stakes cost in all.","stk",""],
-		["💵","Still to pay",bigMoney(st.reduce((s,x)=>s+Math.max(0,x.price-x.paid),0)),"The monthly calls still to come.","stk",st.length?"bad":""],
-		["📈","Income a month",money(op.reduce((s,x)=>s+x.paid*x.p.y/1200,0)),"Clean income from the projects that are open.","stk",op.length?"ok":""],
-		["📇","Project contacts",nC,"Organisers and co-investors you met. They can buy in beside you. Click for the list.","con",""]].map(([i,t,v,tip,k,c])=>`<div class="card${k?" ck":""}" ${k?`data-pop59a="${k}"`:""} data-tip="${esc(tip)}"><span class="muted small">${i} ${t}</span><b class="${c}">${v}</b></div>`).join("")}</div>`;
-	const sel=(k,opts)=>`<select data-f59a="${k}">${opts.map(([v,l])=>`<option value="${v}" ${u[k]===v?"selected":""}>${l}</option>`).join("")}</select>`;
-	h+=`<div class="fb59a"><span>SHOW</span>${sel("show",[["all","☰ Every running project"],["open","🟢 Open to join"],["mine","📒 Mine"],["site","✦ Special sites"],["big","🌟 Huge & mega"],["hidden","✕ Dismissed ("+hid+")"]])}<span>GROUP</span>${sel("g",[["all","All groups"]].concat(Object.entries(PGRP).map(([k,v])=>[k,v[0]+" "+v[1]])))}<span>SIZE</span>${sel("z",[["all","All sizes"]].concat(PSZ.map(z=>[z,PSIZE[z].lab])))}
-		<button class="btn ghost" data-fo59a="all">▾ Open all</button><button class="btn ghost" data-fo59a="none">▸ Close all</button><span class="sp59a"></span><button class="btn ghost" data-pop59a="stk">📒 My stakes</button><button class="btn ghost" data-pop59a="con">📇 Contacts</button><button class="btn ghost" data-pop59a="log">📜 Log</button></div>`;
-	const T=tree59a(list),CO=CONTS29.map(c=>c[0]).filter(c=>T[c]);
-	if(!CO.length)h+=`<div class="em59a">＋ <b>No project matches.</b> ${u.show==="mine"?"Join one with BUY IN: your stakes show here.":"Change the filters, or open a new state on the US map or a continent: its cities' projects are known the day they open."}</div>`;
-	h+=CO.map(ck=>{const C=T[ck],sts=Object.keys(C.s).sort((a,b)=>(b==="California")-(a==="California")||a.localeCompare(b)),cn=sts.reduce((s,k)=>s+Object.values(C.s[k]).reduce((a,l)=>a+l.length,0),0),cm=sts.reduce((s,k)=>s+Object.values(C.s[k]).flat().filter(x=>prjMine(x.p.id).length).length,0),oc=!!u.fo[ck];
-		return `<div class="f59a c"><div class="fh59a" data-fold59a="${esc(ck)}"><i>${oc?"▾":"▸"}</i><b>🌎 ${esc(C.n)}</b><span>${sts.length} ${ck==="na"?"state":"countr"}${ck==="na"?(sts.length>1?"s":""):(sts.length>1?"ies":"y")} · ${cn} project${cn>1?"s":""}${cm?` · <b class="ok">${cm} yours</b>`:""}</span></div>${oc?`<div class="fbd59a">${sts.map(sk=>{const S=C.s[sk],cities=Object.keys(S).sort((a,b)=>(b==="Los Angeles")-(a==="Los Angeles")||a.localeCompare(b)),k2=ck+"|"+sk,o2=!!u.fo[k2],n2=cities.reduce((s,c)=>s+S[c].length,0);
-			return `<div class="f59a s"><div class="fh59a" data-fold59a="${esc(k2)}"><i>${o2?"▾":"▸"}</i><b>${ck==="na"?"🏛️":"🚩"} ${esc(sk)}</b><span>${cities.length} ${ck==="na"?"cit":"region"}${ck==="na"?(cities.length>1?"ies":"y"):(cities.length>1?"s":"")} · ${n2} project${n2>1?"s":""}</span></div>${o2?cities.map(cy=>{let L=S[cy].slice().sort((a,b)=>rank59a(a)-rank59a(b));const k3=k2+"|"+cy,o3=!!u.fo[k3],tot=L.length,la=cy==="Los Angeles"&&ck==="na";
-				let dsel="";if(la){const ds=Array.from(new Set(L.map(x=>x.P.dist))).map(d=>DISTRICTS.find(z=>z.id===d)).filter(Boolean).sort((a,b)=>a.n.localeCompare(b.n));dsel=`<select data-d59a="1" title="District">${[["","All districts"]].concat(ds.map(d=>[d.id,d.n])).map(([v,l])=>`<option value="${v}" ${u.d===v?"selected":""}>${esc(l)}</option>`).join("")}</select>`;if(u.d)L=L.filter(x=>x.P.dist===u.d);}
-				const shown=L.slice(0,V59A.max),op3=L.filter(x=>prjPhase(x.p,mo)<4&&prjFree(x.p,prjPhase(x.p,mo))>0).length;
-				return `<div class="f59a y"><div class="fh59a" data-fold59a="${esc(k3)}"><i>${o3?"▾":"▸"}</i><b>🏙️ ${esc(cy)}</b><span>${tot} project${tot>1?"s":""} · ${op3} open to join${L.some(x=>prjMine(x.p.id).length)?` · <b class="ok">yours here</b>`:""}${L.length>V59A.max?` · showing the best ${V59A.max}`:""}</span>${o3?dsel:""}</div>${o3?`<div class="gr59a">${shown.map(x=>card59a(x.p,x.P)).join("")}</div>`:""}</div>`;}).join(""):""}</div>`;}).join("")}</div>`:""}</div>`;}).join("");
-	return h;}
 function bind59a(){const v=$("#v-ops");if(!v)return;const u=ui59a();
 	v.querySelectorAll("[data-f59a]").forEach(s=>s.onchange=()=>{u[s.dataset.f59a]=s.value;renderPage("ops");});
 	v.querySelectorAll("[data-d59a]").forEach(s=>{s.onclick=e=>e.stopPropagation();s.onchange=()=>{u.d=s.value;renderPage("ops");};});
@@ -22201,7 +22132,6 @@ function QUIET13(){try{return Q13>0;}catch(e){return false;}}
 
 /* ---------- the section: Operations › Estate › Open Projects (right of Estate Market); the Projects tab leaves the rail ---------- */
 addSec26("ops","Estate","Open Projects");
-extPage26("ops","Open Projects",page59a,bind59a);
 ICON26["Open Projects"]="🏗️";
 TILE26["ops|Open Projects"]=()=>{try{return [prjAll().filter(x=>prjPhase(x.p,PMON())<4).length+" open"];}catch(e){return [0];}};
 TUTOR["ops|Open Projects"]="Open projects: the building schemes of every city you have opened — Los Angeles from the start, more cities as you open states on the US map or talk your way into a hub, regions abroad when a continent opens. Nothing is locked by level: a city's projects are known the day it opens (only a Legal reputation below −30 shuts the door).\nThey are grouped Continent › State › City; click a line to open or close it (at most 20 cards a city — Los Angeles has a district menu).\nEach card: the banner (group · type), the size, the place, a line of lore, the organiser, the five phases with the shares that exist in each, the build time, what one share costs, earns and pays back, when the price rises, and who holds the shares. Huge and mega projects shine.\nBUY IN opens the project file (shares, dirty money share, down payment). 🤝 ASK A CONTACT brings people you met into the project: their shares leave the market, you earn a finder's fee [PROPOSED 2%]. ✕ DISMISS hides a card (Show ▾ Dismissed brings it back).\nThe golden rule: when a project opens, the next one in its slot is proposed at once, so every city always has work on offer.";
@@ -22280,7 +22210,6 @@ function chPop59(ti){const T=LADDER[ti];if(!T)return;const m=$("#modal");push32(
 	m.innerHTML=`<div class="pop alpop w59" style="width:min(980px,100%)"><div class="head"><span class="ic">${ti<(cur59()||{S:{ti:99}}).S.ti?"✔":"🎯"}</span><div><h3>Chapter ${ti+1} · ${esc(T.n)}</h3><span class="small">${esc(T.arc)}</span></div></div><div class="lines"><div class="cc59" style="--ac:${V59.arc[arc59(ti)]}">${chap59(ti)}</div></div><div class="foot"><span></span><button class="btn" id="alClose">Close</button></div></div>`;
 	m.classList.add("on");mark32("ch59:"+ti);$("#alClose").onclick=()=>m.classList.remove("on");m.querySelectorAll("[data-g59]").forEach(b=>b.onclick=()=>{m.classList.remove("on");go59(b.dataset.g59);});}
 (()=>{const M=MERGE26.missions;if(!M.some(m=>m[0]==="The Path"))M.unshift(["The Path",["The Path"]]);SUBS.missions=M.map(m=>m[0]);OLDSUB26["missions|The Path"]="The Path";})();
-extPage26("missions","The Path",page59,bind59);
 ICON26["The Path"]="🎯";
 TILE26["missions|The Path"]=()=>{try{const c=cur59();return [c?"step "+(c.si+1)+"/"+c.ns:"done"];}catch(e){return [""];}};
 TUTOR["missions|The Path"]="The Path is the spine of the game: fifteen chapters from a corner crew to the Sovereign World Order.\nThe current step is pinned at the top of the main screen. GO opens the page or the map where it is done; the step pays the moment it is done (dirty cash from the Council, Underworld name, and from chapter 11 Legal name too) [PROPOSED amounts].\nThe last step of a chapter seals it: three times the cash, +15 Underworld name and a front page.\nBelow the road: the goals ready to claim (CLAIM pays at once) and what The Path has paid so far. The tiles open Goals, Conquest, Master Plans, the Chapters and the Hall of Fame.";
@@ -22351,7 +22280,6 @@ function multi61(key,list,lab,ic){const L=list(),cur=L.includes(G.ui[key])?G.ui[
 function mbind61(key,list){const L=list(),cur=L.includes(G.ui[key])?G.ui[key]:L[0];if(ORIG26.bind.missions)ORIG26.bind.missions(cur);
 	const s=document.querySelector(`#v-missions [data-m61="${key}"]`);if(s)s.onchange=()=>{G.ui[key]=s.value;renderPage("missions");};}
 extPage26("missions","Goals",()=>multi61("g61",GS61,"GROUP","🏅"),()=>mbind61("g61",GS61));
-extPage26("missions","Conquest",()=>multi61("q61",QS61,"REGION","⚔️"),()=>mbind61("q61",QS61));
 TILE26["missions|Goals"]=()=>{try{const n=GOAL27.filter(gReady27).length;return [n?n+" to claim":GOAL27.reduce((s,g)=>s+Math.min(gDone27(g),g.x.length),0)+" done"];}catch(e){return [""];}};
 TILE26["missions|Conquest"]=()=>[""];
 TUTOR["missions|Goals"]="Every goal in one list: pick the group in the drop-down (fronts, labs, warehouses, farms, product, crews, scouts, raids, people). A goal that is reached shows CLAIM; the reward is paid at once. The groups with something to claim say so in the drop-down.";
@@ -22548,7 +22476,7 @@ function budgetBind62(){const v=$("#v-fin"),u=ui62();if(!v)return;const re=()=>r
 	v.querySelectorAll("[data-bo62]").forEach(b=>b.onclick=()=>{const k=u.m+"|"+b.dataset.bo62;u.o[k]=!u.o[k];re();});
 	v.querySelectorAll("[data-b62]").forEach(b=>{b.onclick=()=>{const id=b.dataset.b62;u.sel=u.sel===id?null:id;if(u.m!=="pro")u.o[u.m+"|"+id]=true;re();};});}
 (()=>{const m=merged26("fin","Overview");if(m&&!m[1].includes("The Budget")){const i=m[1].indexOf("The Books");m[1].splice(i>=0?i+1:m[1].length,0,"The Budget");}OLDSUB26["fin|The Budget"]="Overview";})();
-extPage26("fin","The Budget",budgetPage62,budgetBind62);ICON26["The Budget"]="🥧";
+ICON26["The Budget"]="🥧";
 TILE26["fin|The Budget"]=()=>{try{const D=per62("1m"),i=Object.values(D.inc).reduce((s,v)=>s+v,0),o=Object.values(D.out).reduce((s,v)=>s+v,0);return [(i-o>=0?"+":"")+bigMoney(i-o)+" last month"];}catch(e){return [""];}};
 TUTOR["fin|The Budget"]="The Budget splits the money by pillar. Pick a period (1 month up to all time) and Income, Costs or Profit. The donut and its legend show the shares; a click on a slice or a row opens it: Holdings per holding and branch, Street crews per city and crew, The Plug per standing order, the rest per book line. Months close on the 1st; years and all time are kept for ever.";
 
@@ -22654,7 +22582,7 @@ function azBind62(){const v=$("#v-codex"),U=G.ui.az62;if(!v)return;const re=()=>
 	const q=$("#az62q");if(q){let t=0;q.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{U.q=q.value;U.l="";re();const n=$("#az62q");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length);}},250);};}}
 (()=>{const C=MERGE26.codex;if(!C.some(m=>m[0]==="Encyclopedia"))C.unshift(["Encyclopedia",["A–Z","Search"]]);SUBS.codex=C.map(m=>m[0]);OLDSUB26["codex|A–Z"]="Encyclopedia";
 	C.forEach(m=>{if(m[0]!=="Encyclopedia"){const i=m[1].indexOf("Search");if(i>=0)m[1].splice(i,1);}});OLDSUB26["codex|Search"]="Encyclopedia";})();
-extPage26("codex","A–Z",azPage62,azBind62);ICON26["A–Z"]="🔤";ICON26["Encyclopedia"]="📚";
+ICON26["A–Z"]="🔤";ICON26["Encyclopedia"]="📚";
 TILE26["codex|A–Z"]=()=>{try{return [az62().length+" entries"];}catch(e){return [""];}};
 TUTOR["codex|A–Z"]="The Encyclopedia lists everyone we know and everything in the game from A to Z: people (family, crew, contacts, project contacts), organisations, buildings, vehicles, products and places. Type to search, click a letter to jump, pick a kind; a card opens the real thing — the person page, the organisation file, the buy window, the vehicle, the officials of a place.";
 {const _up=upgrade;upgrade=function(o){o=_up(o);try{const u=o.ui||{};if(u.sub&&u.sub.codex==="Search")u.sub.codex="Encyclopedia";}catch(e){}return o;};}
@@ -22690,7 +22618,6 @@ function rankPage62(){const U=G.ui.pw62=G.ui.pw62||{f:"all"},pw=laPower(),tot=pw
 	return h;}
 function rankBind62(){const v=$("#v-under");if(!v)return;v.querySelectorAll("[data-pw62]").forEach(b=>b.onclick=()=>{G.ui.pw62.f=b.dataset.pw62;renderPage("under");});
 	v.querySelectorAll("[data-go62]").forEach(b=>b.onclick=()=>{const [t,s]=b.dataset.go62.split("|");manage(t,s);});}
-extPage26("under","Rankings",rankPage62,rankBind62);
 TUTOR["under|Rankings"]="Power cards: Bone 17 first, then every gang in Los Angeles by street power — the ring is its share of the city, the bar compares it with the strongest, the line at the bottom is our relation from hostile to warm. Chips filter warm, hostile and at war. Patrons and the world standings sit below. Any card opens the organisation's file.";
 
 
@@ -23537,7 +23464,6 @@ const _py=pay59;pay59=function(S,quiet){const r=_py.apply(this,arguments);try{if
       dark red title bar, the sticky foot, one ✕ top right that does what the popup's own Close does). Story popups keep their poster
       art and A–D choices. Nothing inside the old popups is rebuilt, so every button keeps working.
    No new saved state. */
-const V69={};
 function frame69(){const m=$("#modal");if(!m)return;const p=m.querySelector(":scope > .pop");if(!p||p.dataset.f69)return;p.dataset.f69=1;
 	if(p.classList.contains("p62"))return;if(p.querySelector(":scope > .art")){p.classList.add("story69");return;}
 	p.classList.add("f69");["tl","tr","bl","br"].forEach(k=>{const i=document.createElement("i");i.className="cr62 "+k;p.appendChild(i);});
@@ -23689,7 +23615,7 @@ const _pin=pin59;pin59=function(){const r=_pin.apply(this,arguments);try{const b
 const V71={gap:90,find:10,minCard:.7,spare:230,small:.16,minZoom:.86,minDraw:.34,wheelMs:140};
 const TOP71=".lc-header,.v9sum,.r60,.v9filt,.v12f,.fb59a,.fl37,.v9q,.lctools45,.lcmarketfilter,.pp26,.tg26,.m22,.bar71,.pg71,.sgs62,.az62s,.az62k,.az62l,.top71,template,script,style";
 const DRAW71=".tb27,.pa26,.board,.rcg26,.rd59,.bg62,.pil45,.v10two,.ach20";   /* scaled */
-const PAN71=".tw22,.lgw23,.lv33,.cg74,.rm74,.rc77";                                              /* their own canvas: take the height that is left */
+const PAN71=".tw22,.lgw23,.lv33,.cg74,.rm74,.rc77,.md79";                                              /* their own canvas: take the height that is left */
 const HEAD71=".fh59a,summary,h3,h4,.pg71,.bar71,thead,caption";
 const P71={};let BUSY71=0,KEY71="";
 function over71(v){return v.scrollHeight-v.clientHeight;}
@@ -23796,7 +23722,7 @@ document.addEventListener("keydown",e=>{if(MAPWIN)return;const t=e.target,typing
 {const _rt=renderTop;renderTop=function(){const r=_rt.apply(this,arguments);try{findBtn71();}catch(e){}return r;};}
 TUTOR["main|Find anything"]="The 🔍 in the bottom right corner (or the / key) opens one search bar for the whole game. Type a few letters of a page, a person, a gang, a building, a car, a product or a place and press Enter: it opens that page or that file. No page scrolls any more: a long list turns pages with ◀ ▶ or the mouse wheel, a page with several blocks shows them as tabs.";
 /* the daily redraw puts folds and scroll back after the page is drawn: fit once more when it is done */
-{const _ar=autoRef30;autoRef30=function(){const r=_ar.apply(this,arguments);try{if(!MAPWIN&&G&&G.ui)fit71(G.ui.tab,1);}catch(e){}return r;};}
+{const _ar=autoRef30;autoRef30=function(){const t0=AR30.t,r=_ar.apply(this,arguments);try{if(!MAPWIN&&G&&G.ui&&AR30.t!==t0)fit71(G.ui.tab,1);}catch(e){}return r;};}   /* v79: only after a real redraw — it ran with every top-bar tick (7 times a second), which rebuilt the page under the mouse */
 /* ===== end v71 ===== */
 
 /* ===== v72: the deal sheet, rank meters, eye-catchers; Underworld Rankings with a size ladder (Session 29) =====
@@ -24634,15 +24560,6 @@ function pgT78(id){const ev=STORY.find(e=>e.id===id);let t=id;try{t=ev?(typeof e
 function pgP78(id){const D=(G.story&&G.story.done)||{},H=CHH43C[id]||["It comes when the story calls for it.",null];let p=D[id]?1:0;if(!D[id]&&H[1]){try{const v=H[1]();p=clamp(v[0]/v[1],0,1);}catch(e){}}return {d:D[id],h:H[0],has:!!H[1],p};}
 function chRw78(i,full){const V=G.v78,due=has78("ch:"+i);return `<div class="rw78c ${due?"du":V.ch[i]?"c":""}"><span>🎁 ${esc(chTxt78(i))}</span>${due?`<button class="btn g78b" data-c78="ch:${i}">🎁 COLLECT</button>`:V.ch[i]?`<span class="ok78">✔ ${V.ch[i]===2?"Sealed before rewards came":"Collected"}</span>`:`<em>pays when the chapter is sealed</em>`}</div>`;}
 const EX78="The story of Luis is told in scenes that pop up while you play: the pages. Six chapters hold them. A page opens by itself when the game reaches what it waits for — the line under every page says what that is and how far you are. When every page of a chapter is read, the chapter is sealed and pays its reward.";
-function chapPage78(){mig78();const D=(G.story&&G.story.done)||{};let h=head10("dossier","Dossier","The chapter book: your story so far, sealed chapter by chapter — and what opens the next page.");
-	const done=CH27.filter(c=>c[2].every(id=>D[id])).length,all=CH27.reduce((t,c)=>t+c[2].length,0),rd=CH27.reduce((t,c)=>t+c[2].filter(id=>D[id]).length,0);
-	h+=sum10([card10("📖","Chapters sealed",done+" / "+CH27.length),card10("✉️","Pages read",rd+" / "+all),card10("🎁","Rewards waiting",G.v78.due.filter(d=>d.k==="ch").length)]);
-	h+=`<p class="lead ex78"><b>How it works.</b> ${EX78} Collect it on the chapter's card or from 🎯 MISSIONS on the main screen. ${ii(TUTOR["missions|Chapters"])}</p>`;
-	h+=`<div class="chg78">${CH27.map(([no,n,ids,how],i)=>{const k=ids.filter(id=>D[id]).length,full=k===ids.length,nx=ids.findIndex(id=>!D[id]);
-		return `<div class="ch27 ch78 ${full?"sld78":k?"open":""}" data-tip="Click for the chapter's pages, one by one."><div class="hd78"><span class="chn27">${no}</span><div><b>${esc(n)}</b><span>${esc(how)}</span></div><em>${full?"SEALED":k+" / "+ids.length}</em></div><div class="cqb26"><i style="transform:scaleX(${(k/ids.length).toFixed(2)})"></i></div>
-			<div class="pl78">${ids.map((id,j)=>{const q=pgP78(id),st=q.d?"d":j===nx?"n":"";return `<div class="cp78 ${st}"><i>${q.d?"✔":j===nx?"▶":j+1}</i><b>${esc(pgT78(id))}</b><span>${q.d?"read"+(typeof q.d==="number"&&q.d>1?" · "+fmtDate(q.d,1):""):esc(q.h)+(q.has?" · "+Math.round(q.p*100)+"%":"")}</span>${!q.d&&q.has?`<u><s style="width:${Math.round(q.p*100)}%"></s></u>`:""}</div>`;}).join("")}</div>${chRw78(i)}</div>`;}).join("")}</div>`;
-	return h;}
-extPage26("dossier","Chapters",chapPage78,()=>{$$(".view .ch78").forEach((el,i)=>{el.onclick=()=>chapPop43c(i);});});
 TUTOR["missions|Chapters"]=TUTOR["dossier|Chapters"]=EX78+"\nA sealed chapter pays dirty money and respect: chapter I $20,000, each later chapter $20,000 more [PROPOSED]. ✔ is a page you have read, ▶ the page that comes next with how far it is, a number a page that waits behind it.";
 function chRaw78(i,noPush){const C=CH27[i];if(!C)return;const [no,n,ids,how]=C,D=(G.story&&G.story.done)||{},k=ids.filter(id=>D[id]).length,nx=ids.findIndex(id=>!D[id]);
 	const box=(id,j)=>{const q=pgP78(id);return `<div class="cs43c ${q.d?"done":j===nx?"part":""}"><span class="cn43c">${q.d?"✔":j+1}</span><b>${esc(pgT78(id))}</b><p>${esc(q.h)}</p><div class="cqb26"><i style="transform:scaleX(${q.p.toFixed(2)})"></i></div><span class="small">${q.d?"✅ read"+(typeof q.d==="number"&&q.d>1?" · "+fmtDate(q.d,1):""):j===nx?(q.has?"▶ next · "+Math.round(q.p*100)+"%":"▶ next"):"⏳ waits on the page before"}</span></div>`;};
@@ -24758,6 +24675,337 @@ function washAll78(){const L=(G.own||[]).filter(o=>launderLeft(o)>0);if(!L.lengt
 	renderAll();return w;}
 {const _pb=PAGE_BIND.fin;PAGE_BIND.fin=function(){const r=_pb.apply(this,arguments);try{const wa=$("#washAll");if(wa&&!MAPWIN)wa.onclick=()=>washAll78();}catch(e){console.warn("v78 wash",e);}return r;};}
 /* ===== end v78 ===== */
+
+/* ===== v79: the Circle on the rail, Missions page by page, the Hall of Fame by house, projects side by side, dead clicks and lag (Session 32) =====
+   Owner: "many buttons don't work when clicking … I can really feel the lag when hovering from box to box"; "I want the Circle to be a tab on the right main tab";
+   Missions = The Path · Chapters · Conquest · Master Plans · Goals · Hall of Fame · The Ledger (each its own tab) + Jobs; "a tab for La Cattedrale, for Bone 17 … a holding hall of fame …
+   achievements to our people should give small rewards to them in $ as bonus and give us connects or intel on the map or blackmail"; Open Projects: "the left should be the one selected and
+   the right small square boxes … next x amount".
+   State G.v79 (v79Fix: ach {id:{d,n,old}}, kg {city:kg sold}, seq, log, mig). Numbers V79 [PROPOSED].
+   The lag and the lost clicks were one bug in v71 (fixed in place there): the page was re-fitted with every top-bar tick. */
+/* ---------- 1. state, numbers ---------- */
+const V79={cash:[5000,20000,75000],name:[2,5,10],bonus:[1000,4000,12000],loy:[5,8,12],xp:[10,20,40],earn:[100000,300000,750000],head:[100000,500000],
+	kg:[100,1000],crewsCity:[3,8],mini:[188,92],auto:30};   /* [PROPOSED] */
+function v79Fix(o,old){const fresh=!o.v79,v=o.v79=o.v79||{};v.ach=v.ach||{};v.kg=v.kg||{};v.seq=v.seq||0;v.log=v.log||[];if(fresh)v.mig=1;
+	/* old saves: the three old sub-tabs of Missions become eight, the Circle is a tab of its own */
+	try{const U=o.ui&&o.ui.sub,S=(o.ui&&o.ui.sec26)||{};if(U&&old){const m=U.missions;
+		if(m==="The Circle"){const s=S["missions|The Circle"];U.circle=["The Council","Sit-downs","Cells"].includes(s)?s:s==="Prisoners"?"Cells":"The Council";U.missions="The Path";}
+		else if(m==="The Path"){const s=S["missions|The Path"]||"The Path",M={"Goals":"Goals","Conquest":"Conquest","Master Plans":"Master Plans","dossier:Chapters":"Chapters","dossier:Hall of Fame":"Hall of Fame","dossier:The Ledger":"The Ledger"};U.missions=M[s]||"The Path";}
+		if(o.ui.tab==="missions"&&m==="The Circle")o.ui.tab="circle";
+		if(["Contracts","Intel","Reports"].includes(S["missions|Jobs"]))S["missions|Jobs"]="Now";}}catch(e){}
+	return o;}
+{const _ns=newState;newState=function(seed){return v79Fix(_ns(seed),0);};const _up=upgrade;upgrade=function(o){return v79Fix(_up(o),1);};}
+const strip79=h=>String(h).replace(/^[\s\S]*?<div class="sub">[\s\S]*?<\/div>/,"");
+const lead79=h=>{const m=String(h).match(/<p class="lead">([\s\S]*?)<\/p>/);return m?m[1]:"";};
+
+/* ---------- 2. the rail: Map · Missions · The Circle · Operations · … ---------- */
+(()=>{if(TABS.some(t=>t[0]==="circle"))return;const all=TABS.slice();all.push(["circle","🕯️ The Circle"]);const out=[];
+	["map","missions","circle","ops","logistics","crew","under","fin","codex","menu"].forEach(id=>{const t=all.find(x=>x[0]===id);if(t)out.push(t);});all.forEach(t=>{if(!out.includes(t))out.push(t);});
+	TABS.splice(0,TABS.length,...out);
+	if(!document.getElementById("v-circle")){const s=document.createElement("section");s.className="view page";s.id="v-circle";const a=document.getElementById("v-missions");if(a&&a.parentNode)a.parentNode.insertBefore(s,a.nextSibling);}})();
+const CIRC79=["The Council","Sit-downs","Cells"];
+SUBS.circle=CIRC79.slice();MERGE26.circle=CIRC79.map(s=>[s,[s]]);CIRC79.forEach(s=>{OLDSUB26["circle|"+s]=s;});OLDSUB26["circle|Prisoners"]="Cells";OLDSUB26["circle|The Circle"]="The Council";
+CIRC79.forEach(s=>{if(TUTOR["missions|"+s])TUTOR["circle|"+s]=TUTOR["missions|"+s];if(TILE26["missions|"+s])TILE26["circle|"+s]=TILE26["missions|"+s];});
+TUTOR["circle|Cells"]=(TUTOR["missions|Cells"]||"")+"\nThe people taken in the early days (before the hidden cells) are listed on this page too, under the cells.";
+TUTOR["main|The Circle"]="🕯️ The Circle is its own icon on the right rail, right under Missions: The Council (charges, the twelve chairs, the vote), Sit-downs (the tables you can call) and Cells (everyone we hold, the old prisoners included).";
+PAGES.circle=function(s){if(!CIRC79.includes(s))s=CIRC79[0];G.ui.sub.circle=s;let h=ORIG26.pages.missions(s);const lead=lead79(h);h=strip79(h);
+	if(s==="Cells"&&(G.prisoners||[]).length){let p="";try{p=strip79(ORIG26.pages.missions("Prisoners"));}catch(e){}if(p)h+=`<h3>⛓️ Taken in the early days ${ii("People taken on a mission before the hidden cells existed. Same people, same choices: question, ransom, let go.")}</h3>`+p;}
+	return head10("circle","The Circle",lead)+h;};
+function swap79(a,b,fn){const A=document.getElementById("v-"+a),B=document.getElementById("v-"+b);if(!A||!B)return fn();A.id="v-x79";B.id="v-"+a;try{return fn();}finally{B.id="v-"+b;A.id="v-"+a;}}
+PAGE_BIND.circle=function(s){if(!CIRC79.includes(s))s=CIRC79[0];swap79("missions","circle",()=>{try{if(ORIG26.bind.missions)ORIG26.bind.missions(s);if(s==="Cells"&&(G.prisoners||[]).length&&ORIG26.bind.missions)ORIG26.bind.missions("Prisoners");}catch(e){console.warn("v79 circle",e);}});};
+ORIG26.pages.circle=PAGES.circle;ORIG26.bind.circle=PAGE_BIND.circle;
+
+/* ---------- 3. Missions: every page its own tab ---------- */
+(()=>{const M=MERGE26.missions,keep=[["The Path",["The Path"]],["Chapters",["dossier:Chapters"]],["Conquest",["Conquest"]],["Master Plans",["Master Plans"]],["Goals",["Goals"]],["Hall of Fame",["dossier:Hall of Fame"]],["The Ledger",["dossier:The Ledger"]],["Jobs",["Now","Heists"]]];
+	M.splice(0,M.length,...keep);SUBS.missions=M.map(m=>m[0]);
+	Object.keys(OLDSUB26).forEach(k=>{if(k.startsWith("missions|"))delete OLDSUB26[k];});M.forEach(m=>m[1].forEach(o=>OLDSUB26["missions|"+o]=m[0]));
+	["Board","Now","Heists","Contracts","Intel","Reports","Offers","Active"].forEach(x=>OLDSUB26["missions|"+x]="Jobs");
+	Object.assign(ICON26,{Chapters:"📖","Hall of Fame":"🏅","The Ledger":"📒",Now:"🗡️"});
+	TUTOR["missions|Jobs"]="Jobs: everything a team can be sent on. 🗡️ Jobs is the board — the rival spots you scouted (PLAN RAID), the teams on the way, the envelopes and contracts waiting for an answer; 🔎 INTEL and 📋 REPORTS open on top of it. 💰 Heists is the robbery ladder.";
+	["Chapters","Hall of Fame","The Ledger"].forEach(k=>{if(TUTOR["dossier|"+k]&&!TUTOR["missions|"+k])TUTOR["missions|"+k]=TUTOR["dossier|"+k];});})();
+/* the old names land in the new home */
+{const _mg=manage;manage=function(tab,sub){
+	if(tab==="missions"&&["Cells","Prisoners","The Council","Sit-downs","The Circle"].includes(sub))return _mg.call(this,"circle",sub==="Prisoners"?"Cells":sub==="The Circle"?(G.ui.sub.circle||"The Council"):sub);
+	if(tab==="circle"&&sub&&!CIRC79.includes(sub))sub=sub==="Prisoners"?"Cells":"The Council";
+	if(tab==="missions"&&!MAPWIN){if(sub==="Chapters")sub="dossier:Chapters";else if(sub==="Hall of Fame")sub="dossier:Hall of Fame";else if(sub==="The Ledger")sub="dossier:The Ledger";else if(["Contracts","Intel","Reports","Jobs"].includes(sub)){const w=sub;sub="Now";const r=_mg.call(this,tab,sub);if(w==="Intel"||w==="Reports")try{jobPop79(w==="Intel"?"intel":"rep");}catch(e){}return r;}}
+	return _mg.apply(this,arguments);};}
+{const _sh=showTab;showTab=function(id){if(id==="dossier"&&!MAPWIN){G.ui.sub.missions="Chapters";id="missions";}return _sh.call(this,id);};}
+/* a page of the Circle that redraws "missions" redraws itself */
+{const _rp=renderPage;renderPage=function(id){if(id==="missions"&&!MAPWIN&&G&&G.ui&&G.ui.tab==="circle")id="circle";return _rp.call(this,id);};}
+/* what v76 adds to the Council (the round table with the twelve chairs) is added under the new tab too — at the same moment of the draw */
+{const _p=post76;post76=function(id){if(id==="circle")return swap79("missions","circle",()=>_p("missions"));return _p.apply(this,arguments);};}
+
+/* ---------- 4. The Path: the road, the chapter's steps, HOW — nothing else ---------- */
+function pathPage79(){const c=cur59();let ti=G.ui.pt79;if(ti==null||!LADDER[ti])ti=c?c.S.ti:LADDER.length-1;const T=LADDER[ti],cur=c&&c.S.ti===ti;
+	let h=head10("missions","Missions","The Path: what to do next and what it pays.");
+	h+=`<h3>🎯 The road ${ii("Twenty chapters: Bone 17 takes the corners and Los Angeles, La Cattedrale takes California and the country, then the world. Every step pays dirty cash and Underworld name [PROPOSED amounts]; the last step of a chapter seals it. Click a chapter on the road to read its steps; the lit one is where you are.")}</h3>`;
+	h+=road59().replace(`data-ch59="${ti}"`,`data-ch59="${ti}" data-sel79="1"`);
+	h+=`<div class="cc59 pc79" data-ti="${ti}" style="--ac:${V59.arc[arc59(ti)]}"><div class="ch59"><span>CHAPTER ${ti+1} · ${esc(T.arc.toUpperCase())}${cur?" · YOU ARE HERE":c&&ti<c.S.ti?" · SEALED":""}</span><b>${esc(T.n)}</b></div>${chap59(ti)}</div>`;
+	if(cur){try{const w=how70();if(w)h+=`<div class="how70"><span>HOW · ${esc(w.t)}</span><p>${esc(w.how)}${w.cost?` <b>${esc(w.cost)}</b>`:""}</p><button class="buy g" data-how70="1">GO →</button></div>`;}catch(e){}}
+	else if(c)h+=`<div class="how70"><span>YOU ARE IN CHAPTER ${c.S.ti+1} · ${esc(c.T.n)}</span><p>Next: <b>${esc(c.S.g[0])}</b></p><button class="buy g" data-pt79="${c.S.ti}">BACK TO IT →</button></div>`;
+	return h;}
+function pathBind79(){const v=$("#v-missions");if(!v)return;
+	v.querySelectorAll("[data-g59]").forEach(b=>b.onclick=()=>go59(b.dataset.g59));
+	v.querySelectorAll("[data-ch59]").forEach(e=>e.onclick=()=>{G.ui.pt79=+e.dataset.ch59;renderPage("missions");});
+	v.querySelectorAll("[data-pt79]").forEach(e=>e.onclick=()=>{G.ui.pt79=null;renderPage("missions");});
+	const b=v.querySelector("[data-how70]");if(b)b.onclick=()=>{const c=cur59();if(c)go59(c.S.g[0]);};}
+extPage26("missions","The Path",pathPage79,pathBind79);
+TUTOR["missions|The Path"]="The Path is the one road of the game. The row of seals is the road: twenty chapters, the lit one is yours. Under it stand the steps of the chapter you clicked — ▶ is the step to do now (GO → takes you to the page where you do it), ✔ is done, 🎁 REWARD waits to be collected. The HOW box says in one sentence how the current step is done and what it costs.";
+
+/* ---------- 5. Chapters: the same page — a road of six, the chapter's pages as rows ---------- */
+const ROM79=["I","II","III","IV","V","VI","VII","VIII"];
+function chapPage79(){mig78();const D=(G.story&&G.story.done)||{};const full=i=>CH27[i][2].every(id=>D[id]);let cur=CH27.findIndex((c,i)=>!full(i));if(cur<0)cur=CH27.length;
+	let i=G.ui.ch79;if(i==null||!CH27[i])i=Math.min(cur,CH27.length-1);const [no,n,ids,how]=CH27[i],k=ids.filter(id=>D[id]).length,nx=ids.findIndex(id=>!D[id]);
+	let h=head10("dossier","Dossier","The chapter book: your story so far, sealed chapter by chapter — and what opens the next page.");
+	h+=`<h3>📖 The chapter book ${ii(TUTOR["missions|Chapters"])}</h3>`;
+	h+=`<div class="rd59 rd79">${CH27.map((C,j)=>{const kk=C[2].filter(id=>D[id]).length,st=full(j)?"d":j===cur?"n":"";return `<div class="sl59 ${st}" data-ch79="${j}" ${j===i?'data-sel79="1"':""} style="--ac:${V59.arc[Math.min(V59.arc.length-1,Math.floor(j/2))]}" data-tip="${esc(C[1]+" · "+kk+" / "+C[2].length+" pages · seals for "+chTxt78(j))}"><i>${st==="d"?"✔":ROM79[j]||j+1}</i><b>${esc(C[1])}</b><u>${kk} / ${C[2].length} pages${has78("ch:"+j)?" · 🎁":""}</u></div>`;}).join(`<span class="ln59"></span>`)}</div>`;
+	h+=`<div class="cc59 pc79" style="--ac:${V59.arc[Math.min(V59.arc.length-1,Math.floor(i/2))]}"><div class="ch59"><span>CHAPTER ${esc(String(no))} · ${k} / ${ids.length} PAGES${k===ids.length?" · SEALED":i===cur?" · YOU ARE HERE":""}</span><b>${esc(n)}</b><em class="hw79">${esc(how)}</em></div>${ids.map((id,j)=>{const q=pgP78(id),st=q.d?"d":j===nx?"n":"";
+		return `<div class="sr59 ${st}"><i>${q.d?"✔":j===nx?"▶":"·"}</i><div><b>${esc(pgT78(id))}</b><div class="pb59"><i style="width:${q.d?100:Math.round(q.p*100)}%"></i></div><span>${q.d?"read"+(typeof q.d==="number"&&q.d>1?" · "+fmtDate(q.d,1):""):esc(q.h)}</span></div><em>${q.d?"a page of your story":q.has?Math.round(q.p*100)+"% of the way":"comes when the story calls"}</em>${q.d?`<span class="ok78">✔ Read</span>`:j===nx?`<span class="nx79">▶ NEXT</span>`:`<span class="small muted">waits</span>`}</div>`;}).join("")}${chRw78(i)}</div>`;
+	h+=`<div class="how70"><span>HOW · THE CHAPTER BOOK</span><p>${esc(EX78)}</p></div>`;
+	return h;}
+function chapBind79(){const v=document.querySelector(".view.page.on")||document;v.querySelectorAll("[data-ch79]").forEach(e=>e.onclick=()=>{G.ui.ch79=+e.dataset.ch79;renderPage(G.ui.tab);});}
+extPage26("dossier","Chapters",chapPage79,chapBind79);
+
+/* ---------- 6. Conquest: a city opens as a popup ---------- */
+function cqRaw79(c,noPush){const q=CQ29.find(x=>x.c===c);if(!q)return;const S=cqSteps29(q),n=S.filter(s=>s[2]).length,nx=S.find(s=>!s[2]),story=cqStory29(q);
+	const m=pop62("cq79:"+c,{ic:q.hq?"🏛️":"🏴",kick:"CONQUEST · "+CQC29[q.cont].toUpperCase()+" · "+n+" / 5 STEPS"+(n===5?" · TAKEN":""),title:esc(q.c)+` <small class="sm79">${esc(q.k==="United States of America"?q.st:q.k)}</small>`,
+		body:`<p class="ex78p">The streets: ${esc(q.g)}. Behind them: the <b>${esc(FAC[q.syn].n)}</b> (relation ${relOf(q.syn)}).${q.hq?" The HQ city of "+esc(CQC29[q.cont])+": a La Cattedrale HQ belongs here.":""}</p>
+		<div class="wy25 wy79">${S.map(s=>`<div class="wyb25 ${s[2]?"dn79":"lk"}"><span class="wi25">${s[0]}</span><b>${s[1]}</b><span class="small">${s[2]?"✔ done":esc(s[3])}</span></div>`).join("")}</div>
+		${story!=null?li62({ic:"📜",t:"City story",s:"step "+story+" / 10"+(story<10?" — next: "+esc((CITY_STEPS[story]||{}).n||""):" — done"),w:story*10}):q.k==="United States of America"&&q.c!=="Los Angeles"?li62({ic:"📜",t:"City story",s:"starts when you open "+esc(q.st)+" on the US map"}):""}
+		${nx?li62({ic:"▶",t:"Next: "+esc(nx[1]),s:esc(nx[3]),lv:"gold"}):li62({ic:"✔",t:esc(q.c)+" is yours.",lv:"green"})}`,
+		w:1040,cls:"cq79p",foot:btn62("🗺️ ON THE MAP","","cqm79")+"<span></span>"+btn62("Close","","cl79")},noPush);
+	const cl=$("#cl79");if(cl)cl.onclick=()=>$("#alClose").click();const mp=$("#cqm79");if(mp)mp.onclick=()=>{m.classList.remove("on");try{STK32.length=0;}catch(e){}if(q.c==="Los Angeles")go23("city");else if(q.k==="United States of America")go23("state:"+q.st);else go23("ctry:"+q.k);};}
+const cqPop79=stack32(c=>cqRaw79(c),c=>"cq79:"+c);
+extPage26("missions","Conquest",()=>{const sv=G.ui.cq26;G.ui.cq26="";try{return multi61("q61",QS61,"REGION","⚔️");}finally{G.ui.cq26=sv;}},
+	()=>{mbind61("q61",QS61);$$("#v-missions [data-cq29]").forEach(b=>b.onclick=()=>cqPop79(b.dataset.cq29));});
+{const _a=act28;act28=function(s){const [a,b]=String(s).split("|");if(a==="cq"&&!MAPWIN){try{hcHide28(1);}catch(e){}return cqPop79(b);}return _a.apply(this,arguments);};}
+TUTOR["missions|Conquest"]="The conquest of the world, city by city: pick the region in the drop-down. Every box is a city with its five steps (first contact, a plug, a house of your own, the payroll, a name); click a city and its file opens on top — the steps, the city story, what comes next and 🗺️ ON THE MAP. The map shows the same cities as brass rings.";
+
+/* ---------- 7. Jobs: one board and the Heists ---------- */
+const _now79=ORIG26.pages.missions,_nowB79=ORIG26.bind.missions;
+function nowPage79(){let h=_now79("Now"),env="";try{const b=boardPage27(),i=b.indexOf("<h3>🏃 Teams out"),j=b.indexOf("<h3>📜 Report cards");if(i>=0)env=b.slice(i,j>i?j:b.length).replace("<h3>🏃 Teams out","<h3>🏃 Contract teams out");}catch(e){}
+	const kl=W.locs.filter(L=>G.known[L.id]).length,kp=W.people.filter(P=>G.known[P.id]).length,nr=(G.reports||[]).length+((G.v27&&G.v27.log)||[]).length;
+	const bar=`<div class="jl79"><button class="btn ghost" data-j79="intel" data-tip="Everything your scouts found: the board of rival spots and the people you know by name.">🔎 INTEL <b>${kl} spots · ${kp} people</b></button><button class="btn ghost" data-j79="rep" data-tip="Every job's report and the contract report cards, newest first.">📋 REPORTS <b>${nr}</b></button></div>`;
+	const k=h.indexOf("<h3");h=k>=0?h.slice(0,k)+bar+h.slice(k):h+bar;
+	return h.replace(/<h3[^>]*>🟦 Story paths[\s\S]*$/,"")+env;}
+function nowBind79(){if(_nowB79)_nowB79("Now");$$("#v-missions [data-jo27]").forEach(b=>b.onclick=e=>{if(e.target.closest("[data-p24]"))return;jPick27(b.dataset.jo27);});
+	$$("#v-missions [data-j79]").forEach(b=>b.onclick=()=>jobPop79(b.dataset.j79));}
+/* registered below, once the Board has its two columns */
+function jobRaw79(k,noPush){let body="",title="",kick="";
+	if(k==="intel"){title="Intel";kick="WHAT THE SCOUTS FOUND";try{body=strip79(_now79("Intel"));}catch(e){body="";}}
+	else{title="Reports";kick="EVERY JOB THAT CAME BACK";const R=(G.reports||[]).slice().reverse().slice(0,24),C=((G.v27&&G.v27.log)||[]).slice().reverse().slice(0,24);
+		body=(R.length?`<div class="rp79">${R.map(r=>li62({ic:r.ok?"✅":"❌",t:esc(r.title),s:esc(r.lines[r.lines.length>2?2:r.lines.length-1]||""),v:fmtDate(r.d,1),lv:r.ok?"green":"red",attr:`data-tip="${esc(r.lines.join(" "))}"`})).join("")}</div>`:`<div class="em59a">No job has come back yet. Plan a raid or a heist: its report lands here.</div>`)
+			+(C.length?k62("Contract report cards")+`<div class="rp79">${C.map(x=>li62({ic:"📜",t:esc(x.x),v:fmtDate(x.d,1)})).join("")}</div>`:"");}
+	pop62("jb79:"+k,{ic:k==="intel"?"🔎":"📋",kick,title,body:`<div class="jb79b">${body}</div>`,w:1500,cls:"jb79p",foot:"<span></span>"+btn62("Close","","cl79")},noPush);
+	const cl=$("#cl79");if(cl)cl.onclick=()=>$("#alClose").click();}
+const jobPop79=stack32(k=>jobRaw79(k),k=>"jb79:"+k);
+TILE26["missions|Now"]=()=>{const n=(G.missions||[]).length+((G.v27&&G.v27.jobs)||[]).length,w=((G.v27&&G.v27.off)||[]).length;return [n?n+" out":w?w+" waiting":"",w>0,w+" envelope"+(w===1?"":"s")+" or contract"+(w===1?"":"s")+" waiting"];};
+
+/* ---------- 8. no hover menu on the Map icon (owner: "when hovering over the map no more hover pop-up") ---------- */
+let LAD79=0,WAS79=0;
+{const _it=items54;items54=function(t){if(t==="map"&&!LAD79)return [];return _it.apply(this,arguments);};}
+/* the level ladder is still one click away: a click on the Map icon while the map is open shows it (a second click puts it away) */
+(()=>{const tabs=$("#tabs");if(!tabs)return;
+	tabs.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('#tabs button[data-tab="map"]');const F=$("#fly54");WAS79=b&&G&&G.ui.tab==="map"&&!(F&&F.classList.contains("on"))?1:0;},true);
+	tabs.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('#tabs button[data-tab="map"]');if(!b||!WAS79)return;WAS79=0;setTimeout(()=>{try{LAD79=1;fly54(b);}catch(er){console.warn("v79 ladder",er);}finally{LAD79=0;}},0);});})();
+/* the empty Cells page keeps its ＋ box under the new tab */
+try{EMPTY69["circle|Cells"]=EMPTY69["missions|Cells"];}catch(e){}
+/* ---------- 9. the Hall of Fame by house: La Cattedrale · Bone 17 · Holdings · Our People ---------- */
+const HG79={catt:["⛪","La Cattedrale","The cartel: made men, the table, labs, warehouses, cities, the law."],b17:["💀","Bone 17","The street arm: corners, crews, ranks, the cities it holds."],
+	hold:["🏛️","Holdings","The legal face: every holding, every branch, clean money."],ppl:["👤","Our People","Who did it first. The person gets a bonus; the family gets a favour back."],rec:["📜","Records","The numbers nobody else will beat."]};
+/* the 41 old achievements, each in its house */
+const OLD79={m1:"catt",m2:"catt",m3:"catt",m4:"catt",b1:"hold",b2:"hold",b3:"hold",l1:"b17",l2:"b17",c1:"b17",c2:"catt",c3:"catt",h1:"b17",h2:"b17",h3:"b17",w1:"hold",w2:"hold",p1:"catt",p2:"catt",s1:"catt",s2:"catt",
+	k1:"catt",k2:"catt",k3:"catt",k4:"catt",k5:"b17",f1:"b17",f2:"b17",f3:"b17",x1:"catt",x2:"catt",q1:"catt",u1:"hold",o1:"hold",o2:"hold",t1:"hold",t2:"hold",t3:"catt",e1:"b17",e2:"catt",e3:"catt"};
+const PERK79={contact:["🤝","a new name in the book"],intel:["🔎","a rival spot on the map"],dirt:["🧷","material on a rival's man"]};
+function city79(d){try{const u=unit28(d);return (u&&u.city)||"";}catch(e){return "";}}
+function crews79(c){return ((G.sc24&&G.sc24.crews)||[]).filter(x=>!c||city79(x.dist)===c);}
+function lts79(c){const s=new Set();(G.own||[]).forEach(o=>{if(o.k!=="trap"||(c&&city79(o.dist)!==c))return;try{const n=ltOf37(o);if(n)s.add(n);}catch(e){}});if(!c)try{ltHave43c().forEach(n=>s.add(n));}catch(e){}return [...s];}
+function ownK79(k){return (G.own||[]).filter(o=>o.k===k).length;}
+function ownS79(s){return (G.own||[]).filter(o=>o.spec===s).length;}
+function resDone79(){try{return Object.values(lc56State().projects).filter(q=>q.done).length;}catch(e){return 0;}}
+function taken79(){try{return CQ29.filter(q=>cqSteps29(q).every(x=>x[2])).length;}catch(e){return 0;}}
+function holdNet79(){try{const L=G.v36.led||[],E=L[L.length-1];return E&&E.hold?E.hold.reduce((s,h)=>s+(h.net||0),0):0;}catch(e){return 0;}}
+function bestHead79(min){try{const L=G.v36.led||[],E=L[L.length-1];if(!E||!E.hold)return "";let b=null;E.hold.forEach(h=>(h.rows||[]).forEach(r=>{const n=(G.v35.br[r.s]||{}).head;if(n&&r.net>=min&&(!b||r.net>b.net))b={n,net:r.net};}));return b?b.n:"";}catch(e){return "";}}
+function topCrew79(min){let b=null;crews79().forEach(c=>{const e=c.lm28||0;if(e>=min&&c.hustler&&(!b||e>b.e))b={n:c.hustler,e};});return b?b.n:"";}
+function maxCrew79(){return crews79().reduce((m,c)=>Math.max(m,c.lm28||0),0);}
+function expans79(n){const cnt={};crews79().forEach(c=>{const L=(G.lines||[]).find(l=>l.id===c.line),o=L&&(G.own||[]).find(x=>x.id===L.trap);if(!o)return;let lt="";try{lt=ltOf37(o);}catch(e){}if(lt)cnt[lt]=(cnt[lt]||0)+1;});const b=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];return b&&b[1]>=n?b[0]:"";}
+function monthStar79(n){const cnt={};((G.sc24&&G.sc24.best)||[]).forEach(x=>{if(x.n)cnt[x.n]=(cnt[x.n]||0)+1;});const b=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];return b&&b[1]>=n&&rk22ok(b[0])?b[0]:"";}
+function researcher79(){if(resDone79()<1)return "";try{const L=(G.own||[]).filter(o=>o.k==="lab");for(const o of L){const P=lc56People(o);if(P.length)return P[0];}}catch(e){}return "";}
+let AC79=null;
+function achs79(){const key=Math.floor(G.t)+"|"+(G.own||[]).length+"|"+crews79().length;if(AC79&&AC79.k===key)return AC79.L;const L=[];
+	const O=(id,g,ic,t,d,tier,p)=>L.push({id,g,ic,t,d,tier,p});const P=(id,ic,t,d,tier,perk,who)=>L.push({id,g:"ppl",ic,t,d,tier,perk,who});
+	/* the old ones */
+	ACH20.forEach(a=>L.push({id:"a:"+a[0],g:OLD79[a[0]]||"catt",ic:a[1],t:a[2],d:a[3]||a[2],tier:a[4],old:a[0],sec:a[6]}));
+	/* La Cattedrale */
+	O("c_made12","catt","🩸","Twelve at the altar","Twelve made men.",3,()=>[Object.keys(G.made||{}).length,12]);
+	O("c_hc3","catt","🪑","Three chairs","Three seats of the High Command filled.",1,()=>[Object.values(G.hc||{}).filter(Boolean).length,3]);
+	O("c_hc","catt","⛪","The whole table","Every seat of the High Command filled.",3,()=>[Object.values(G.hc||{}).filter(Boolean).length,HIGH_COMMAND.length-1]);
+	O("c_capo1","catt","🎩","The first Capo","A made man holds a Capo's seat.",1,()=>[capos43c().length,1]);
+	O("c_capo","catt","🎩","Every Capo's seat","All the Capo seats are taken.",2,()=>[capos43c().length,Math.max(2,(G.v43c.capo||[]).length)]);
+	O("c_lab1","catt","⚗️","The first lab","Own a lab.",1,()=>[ownK79("lab"),1]);O("c_lab5","catt","⚗️","Five labs","Five labs in total.",2,()=>[ownK79("lab"),5]);O("c_lab15","catt","⚗️","The chemistry of an empire","Fifteen labs in total.",3,()=>[ownK79("lab"),15]);
+	O("c_res1","catt","🔬","The first formula","Finish a research project.",1,()=>[resDone79(),1]);O("c_res5","catt","🔬","Five formulas","Finish five research projects.",2,()=>[resDone79(),5]);O("c_res15","catt","🔬","The whole cookbook","Finish fifteen research projects.",3,()=>[resDone79(),15]);
+	O("c_wh1","catt","🏦","The first warehouse","Own a warehouse.",1,()=>[ownK79("wh"),1]);O("c_wh5","catt","🏦","Five warehouses","Five warehouses.",2,()=>[ownK79("wh"),5]);
+	O("c_farm1","catt","🌾","The first farm","Own a farm.",1,()=>[ownK79("farm"),1]);O("c_farm5","catt","🌾","Five farms","Five farms.",2,()=>[ownK79("farm"),5]);
+	O("c_hq","catt","🏛️","A house for the Cathedral","Build a La Cattedrale HQ.",2,()=>[ownK79("hq"),1]);
+	O("c_city2","catt","🏙️","A second city","Own something in two cities.",1,()=>[cities43c().length,2]);O("c_city5","catt","🏙️","Five cities","Own something in five cities.",2,()=>[cities43c().length,5]);O("c_city12","catt","🌆","Twelve cities","Own something in twelve cities.",3,()=>[cities43c().length,12]);
+	O("c_hub1","catt","📡","The first hub","Open a hub city with a talk.",1,()=>[Object.keys(G.hub23||{}).length,1]);O("c_hub5","catt","📡","Five hubs","Five hub cities opened.",2,()=>[Object.keys(G.hub23||{}).length,5]);
+	O("c_cq1","catt","🏴","A city taken","All five conquest steps in one city.",2,()=>[taken79(),1]);O("c_cq5","catt","🏴","Five cities taken","Five cities with all five steps.",3,()=>[taken79(),5]);
+	O("c_cnc","catt","⚖️","The Council has spoken","The Council passes its first sentence.",1,()=>[((G.v46&&G.v46.ch)||[]).filter(c=>c.st==="done").length,1]);
+	/* Bone 17 */
+	O("b_cr1","b17","💊","The first corner crew","Start a corner crew.",1,()=>[crews79().length,1]);O("b_cr4","b17","💊","Four crews","Four corner crews at once.",1,()=>[crews79().length,4]);O("b_cr10","b17","💊","Ten crews","Ten corner crews at once.",2,()=>[crews79().length,10]);O("b_cr25","b17","💊","An army of corners","Twenty-five corner crews at once.",3,()=>[crews79().length,25]);
+	O("b_lt1","b17","🎖️","The first Lieutenant","A set gets its Lieutenant.",1,()=>[lts79().length,1]);O("b_lt3","b17","🎖️","Three Lieutenants","Three Lieutenants.",2,()=>[lts79().length,3]);O("b_lt6","b17","🎖️","Six Lieutenants","Six Lieutenants.",3,()=>[lts79().length,6]);
+	O("b_cmd3","b17","🗡️","Three Set Commanders","A Set Commander in three cities.",3,()=>[cities43c().filter(c=>cmd43c(c)).length,3]);
+	O("b_crn3","b17","👑","Three crowns","A City Crown in three cities.",3,()=>[cities43c().filter(c=>crown43c(c)).length,3]);
+	O("b_aff1","b17","🤝","The first set flips","A rival set works for Bone 17.",1,()=>[((G.v30&&G.v30.aff)||[]).length,1]);O("b_aff5","b17","🤝","Five sets","Five affiliated sets.",2,()=>[((G.v30&&G.v30.aff)||[]).length,5]);O("b_aff15","b17","🤝","Fifteen sets","Fifteen affiliated sets.",3,()=>[((G.v30&&G.v30.aff)||[]).length,15]);
+	O("b_fl1","b17","🔁","A corner changes hands","Flip a rival street crew.",1,()=>[Object.keys((G.v39&&G.v39.fl)||{}).length,1]);
+	O("b_m250","b17","💵","A quarter-million corner","One crew takes "+money(250000)+" in a month.",2,()=>[maxCrew79(),250000]);O("b_m750","b17","💰","The golden corner","One crew takes "+money(750000)+" in a month.",3,()=>[maxCrew79(),750000]);
+	cities43c().forEach(c=>{const s=c==="Los Angeles"?"LA":c;
+		O("bc3:"+c,"b17","💊",V79.crewsCity[0]+" crews in "+s,V79.crewsCity[0]+" corner crews in "+c+".",1,()=>[crews79(c).length,V79.crewsCity[0]]);
+		O("bc8:"+c,"b17","💊",V79.crewsCity[1]+" crews in "+s,V79.crewsCity[1]+" corner crews in "+c+".",2,()=>[crews79(c).length,V79.crewsCity[1]]);
+		O("bk1:"+c,"b17","📦",num(V79.kg[0])+" kg sold in "+s,"The crews of "+c+" sold "+num(V79.kg[0])+" kg in all (counted from the 1st of every month).",1,()=>[Math.floor((G.v79.kg[c]||0)),V79.kg[0]]);
+		O("bk2:"+c,"b17","📦",num(V79.kg[1])+" kg sold in "+s,"The crews of "+c+" sold "+num(V79.kg[1])+" kg in all.",3,()=>[Math.floor((G.v79.kg[c]||0)),V79.kg[1]]);
+		O("bl2:"+c,"b17","🎖️","Two Lieutenants in "+s,"Two sets of "+c+" have their Lieutenant.",2,()=>[lts79(c).length,2]);
+		O("bcm:"+c,"b17","🗡️","A Set Commander in "+s,c+" has its Set Commander.",2,()=>[cmd43c(c)?1:0,1]);
+		P("pk:"+c,"👑","King of "+s,"The first to wear the City Crown of "+c+".",3,"dirt",()=>crown43c(c));
+		P("pc:"+c,"🗡️","Commander of "+s,"The first Set Commander of "+c+".",2,"intel",()=>cmd43c(c));});
+	/* Holdings */
+	H35.forEach(h=>{O("h_open:"+h.id,"hold",h.ic,h.n+" founded",h.what+". Sign the holding (two co-founders) or run a first business under it.",1,()=>{let on=0;try{on=signed35(h.id)?1:0;}catch(e){}if(!on)on=h.specs.some(s=>ownS79(s)>0)?1:0;if(!on&&h.id==="vcn")on=(((G.v52&&G.v52.own)||[]).length||(G.proj.stakes||[]).length)?1:0;return [on,1];});
+		h.specs.forEach(s=>{const S=SPECS.find(x=>x.id===s);if(!S)return;O("h_br:"+s,"hold",S.ic||h.ic,S.n+" opens","Open a first "+S.n+" — a branch of "+h.n+".",1,()=>[ownS79(s),1]);});});
+	O("h_est","hold","🏡","An estate of our own","Buy a first estate on the market.",1,()=>[((G.v52&&G.v52.own)||[]).length,1]);O("h_est5","hold","🏘️","Five estates","Five estates.",2,()=>[((G.v52&&G.v52.own)||[]).length,5]);
+	O("h_prj","hold","🏗️","A stake in the city","Buy into a first project.",1,()=>[(G.proj.stakes||[]).filter(s=>s.st!=="sold").length,1]);O("h_prj5","hold","🏗️","Five stakes","Stakes in five projects.",2,()=>[(G.proj.stakes||[]).filter(s=>s.st!=="sold").length,5]);
+	O("h_head3","hold","🕴️","Three Heads of Board","Three branches have their Head of Board.",1,()=>[Object.values(G.v35.br||{}).filter(b=>b.head).length,3]);O("h_head10","hold","🕴️","Ten Heads of Board","Ten branches have their Head of Board.",2,()=>[Object.values(G.v35.br||{}).filter(b=>b.head).length,10]);
+	O("h_net1","hold","📈","A hundred thousand a month","The holdings net "+money(100000)+" in one month.",1,()=>[holdNet79(),100000]);O("h_net2","hold","📈","A million a month","The holdings net "+money(1e6)+" in one month.",2,()=>[holdNet79(),1e6]);O("h_net3","hold","📈","Ten million a month","The holdings net "+money(1e7)+" in one month.",3,()=>[holdNet79(),1e7]);
+	/* Our People */
+	P("p_earn1","💵","Earner","The first hustler whose corner takes "+money(V79.earn[0])+" in a month.",1,"contact",()=>topCrew79(V79.earn[0]));
+	P("p_earn2","💰","Big earner","The first hustler whose corner takes "+money(V79.earn[1])+" in a month.",2,"intel",()=>topCrew79(V79.earn[1]));
+	P("p_earn3","🤑","Best earner","The first hustler whose corner takes "+money(V79.earn[2])+" in a month.",3,"dirt",()=>topCrew79(V79.earn[2]));
+	P("p_star3","⭐","Crew of the month, three times","The first hustler named best crew of the month three times.",2,"contact",()=>monthStar79(3));
+	P("p_exp4","🗺️","The expansionist","The first Lieutenant with four corner crews under him.",2,"intel",()=>expans79(4));
+	P("p_exp8","🗺️","The builder of sets","The first Lieutenant with eight corner crews under him.",3,"dirt",()=>expans79(8));
+	P("p_lt","🎖️","The first Lieutenant","The first of ours to become a Lieutenant.",1,"contact",()=>lts79()[0]||"");
+	P("p_capo","🎩","The first Capo","The first made man to take a Capo's seat.",2,"dirt",()=>{const c=capos43c()[0];return c?c.n:"";});
+	P("p_made","🩸","The first oath","The first to be made.",1,"contact",()=>Object.keys(G.made||{}).find(n=>rk22ok(n))||"");
+	P("p_bones","🦴","Made his bones","The first to make his bones.",1,"intel",()=>Object.keys((G.v46b&&G.v46b.bones)||{}).find(n=>rk22ok(n))||"");
+	P("p_res","🔬","The first researcher","The scientist behind the first finished research project.",2,"contact",()=>researcher79());
+	P("p_lv5","🌟","A legend among us","The first of ours to reach level 5.",3,"dirt",()=>G.crew.find(n=>n!=="Luis Virelli"&&rk22ok(n)&&lv40(n)>=5)||"");
+	P("p_head1","🕴️","The rainmaker","The first Head of Board whose branch nets "+money(V79.head[0])+" in a month.",1,"contact",()=>bestHead79(V79.head[0]));
+	P("p_head2","🏦","The banker","The first Head of Board whose branch nets "+money(V79.head[1])+" in a month.",3,"dirt",()=>bestHead79(V79.head[1]));
+	AC79={k:key,L};return L;}
+function ach79(id){return achs79().find(a=>a.id===id)||null;}
+function got79(a){return a.old?(G.ach20[a.old]?{d:G.ach20[a.old]}:null):(G.v79.ach[a.id]||null);}
+function prog79(a){if(a.old||a.g==="ppl")return null;try{const r=a.p();return [Math.min(r[0],r[1]),r[1]];}catch(e){return [0,1];}}
+/* what it pays */
+function rewTxt79(a,n){const t=a.tier-1;if(a.g==="ppl")return [money(V79.bonus[t])+" bonus for "+(n?short22(n):"the one who does it")+" (the house pays it, not you) · loyalty +"+V79.loy[t],PERK79[a.perk][0]+" for the family: "+PERK79[a.perk][1]];
+	if(a.g==="hold")return [money(V79.cash[t])+" clean","Legal name +"+V79.name[t]];return [money(V79.cash[t])+" dirty","Underworld name +"+V79.name[t]];}
+function perk79(k,by){try{const r=rng(G.seed+"|hf79|"+by+"|"+k+"|"+Math.floor(G.t)+"|"+(++G.v79.seq));
+	if(k==="contact"){const p=intro41("a favour owed to "+short22(by));return p?"🤝 a new name in the book: "+p.n+" ("+p.kl.toLowerCase()+")":"🤝 every name worth knowing is in the book already";}
+	if(k==="intel"){const L=W.locs.filter(x=>!G.known[x.id]);if(!L.length)return "🔎 the scouts know every spot already";const x=L[Math.floor(r()*L.length)];G.known[x.id]=1;return "🔎 on the map: "+x.name+" ("+FAC[x.fac].n+", "+((DISTRICTS.find(d=>d.id===x.dist)||{}).n||"")+")";}
+	if(k==="dirt"){const L=W.people.filter(x=>(G.ppl[x.id]||"free")==="free");if(!L.length)return "🧷 nobody left to hold something over";const x=L[Math.floor(r()*L.length)];G.known[x.id]=1;addLev42(x.name,"crime",2,2,"what "+short22(by)+" saw him do — and can say under oath","hall of fame");return "🧷 material on "+x.name+" ("+FAC[x.fac].n+")";}}catch(e){console.warn("v79 perk",e);}return "";}
+function give79(a){const t=a.tier-1,E=got79(a)||{},out=[];
+	if(a.g==="ppl"){const n=E.n||"";if(n){try{addTrust32(n,V79.loy[t]);}catch(e){}try{xp40(n,V79.xp[t]);}catch(e){}}out.push(money(V79.bonus[t])+" bonus for "+(n?short22(n):"—")+" · loyalty +"+V79.loy[t]);const p=perk79(a.perk,n||"the family");if(p)out.push(p);}
+	else if(a.g==="hold"){G.bank+=V79.cash[t];if(G.rep23)G.rep23.L+=V79.name[t];out.push(money(V79.cash[t])+" clean","Legal name +"+V79.name[t]);}
+	else{G.dirty+=V79.cash[t];if(G.rep23)G.rep23.U+=V79.name[t];out.push(money(V79.cash[t])+" dirty","Underworld name +"+V79.name[t]);}
+	if(!a.old&&G.v79.ach[a.id])G.v79.ach[a.id].paid=1;G.v79.log.unshift({d:Math.floor(G.t),t:a.t,x:out.join(" · ")});if(G.v79.log.length>60)G.v79.log.length=60;return out;}
+try{RLM53.set("give79","🏅 Hall of Fame");}catch(e){}
+/* the daily look: who earned what */
+function ach79Daily(day){const V=G.v79;if(!V||MAPWIN)return;const mig=!!V.mig,news=[];
+	achs79().forEach(a=>{if(a.old||V.ach[a.id])return;let n="",ok=false;try{if(a.g==="ppl"){n=a.who()||"";ok=!!n;}else{const r=a.p();ok=r[0]>=r[1];}}catch(e){}
+		if(!ok)return;V.ach[a.id]={d:day,n};if(mig){V.ach[a.id].old=1;return;}due78({k:"hf",key:a.id});news.push(a);});
+	if(mig)delete V.mig;
+	if(news.length){AC79=null;MC78=null;news.slice(0,3).forEach(a=>{const E=V.ach[a.id];log("story","🏅 Hall of Fame — "+HG79[a.g][1]+": "+a.t+(E.n?" ("+E.n+")":""),true);});
+		try{alert({ic:"🏅",cat:"story",title:news.length===1?"Hall of Fame: "+news[0].t:news.length+" new plaques in the Hall of Fame",lines:news.slice(0,4).map(a=>HG79[a.g][0]+" "+a.t+(V.ach[a.id].n?" — "+V.ach[a.id].n:"")).concat(["The reward waits in 🎯 MISSIONS."])});}catch(e){}}}
+/* kilos sold per city: counted on the 1st from the crews that earned last month */
+function kgMonth79(){const V=G.v79;crews79().forEach(c=>{if(!(c.lm28>0))return;const L=(G.lines||[]).find(l=>l.id===c.line);if(!L)return;let o=0;try{o=lineInfo(L.prod,L.pur,L.tier).out;}catch(e){}if(o>=1000)o=o/10000;const cy=city79(c.dist);if(cy)V.kg[cy]=(V.kg[cy]||0)+o;});}
+{const _dt=dayTick;dayTick=function(day){const a0=G&&G.ach20?Object.keys(G.ach20).length:0,K0=G&&G.ach20?Object.assign({},G.ach20):{};const r=_dt.apply(this,arguments);if(MAPWIN||!G||!G.v79)return r;
+	try{if(dateOf(day).d===1&&day>0)kgMonth79();}catch(e){console.warn("v79 kg",e);}
+	try{if(Object.keys(G.ach20).length>a0&&!G.v79.mig)Object.keys(G.ach20).forEach(k=>{if(!K0[k]){due78({k:"hf",key:"a:"+k});MC78=null;}});}catch(e){console.warn("v79 old",e);}
+	try{ach79Daily(day);}catch(e){console.warn("v79 ach",e);}return r;};}
+/* the rewards wait in the same list as every other reward (v78) */
+{const _l=list78;list78=function(){const L=_l.apply(this,arguments);if(L&&!L._h79){L._h79=1;try{(G.v78.due||[]).forEach(d=>{if(d.k!=="hf")return;const a=ach79(d.key);if(!a)return;const E=got79(a)||{};L.push({id:d.id,ic:"🏅",t:"Hall of Fame · "+HG79[a.g][1]+" — "+a.t+(E.n?" ("+short22(E.n)+")":""),s:rewTxt79(a,E.n).join(" · ")});});}catch(e){console.warn("v79 list",e);}}return L;};
+const _c=ACT78.collect;ACT78.collect=function(id,quiet){if(String(id).slice(0,3)!=="hf:")return _c.apply(this,arguments);const V=G.v78,key=String(id).slice(3);if(!has78(id))return;V.due=V.due.filter(d=>d.id!==id);MC78=null;AC79=null;
+	const a=ach79(key);if(!a){if(!quiet)after78();return;}const T=give79(a);V.log.unshift({d:Math.floor(G.t),t:"Hall of Fame · "+a.t,x:T.join(", ")});if(V.log.length>80)V.log.length=80;
+	if(!quiet){$("#modal").classList.remove("on");rcpt78("Hall of Fame — "+a.t,T);after78();}};}
+/* the page */
+function fameCount79(g){const L=achs79().filter(a=>a.g===g);return [L.filter(a=>got79(a)).length,L.length,L.filter(a=>has78("hf:"+a.id)).length];}
+function tile79(a){const E=got79(a),due=has78("hf:"+a.id),sec=a.sec&&!E,pr=E?null:prog79(a),R=rewTxt79(a,E&&E.n);
+	const tip=sec?"Secret.":a.d+"\n🎁 "+R.join(" · ")+(E?"\n✔ "+fmtDate(E.d,1)+(E.n?" — "+E.n:"")+(E.old?" (from before the rewards)":""):pr?"\n"+(pr[1]>=1000?money(pr[0])+" / "+money(pr[1]):pr[0]+" / "+pr[1]):"");
+	return `<div class="a20 t${a.tier} ${E?"on":""} ${due?"du79":""} a79" data-a79="${esc(a.id)}" data-tip="${esc(tip)}"><span>${sec?"❔":a.ic}</span><b>${esc(sec?"????":a.t)}</b>${E&&E.n?`<u data-p24="${esc(E.n)}">${esc(short22(E.n))}</u>`:""}<em>${due?"🎁 COLLECT":E?fmtDate(E.d,1):pr?(pr[1]>=1000?bigMoney(pr[0])+" / "+bigMoney(pr[1]):pr[0]+" / "+pr[1]):"—"}</em>${!E&&pr?`<i class="pb79"><s style="width:${Math.round(clamp(pr[0]/Math.max(1,pr[1]),0,1)*100)}%"></s></i>`:""}</div>`;}
+function famePage79(){const A=G.ach20,R=G.rec20;let g=G.ui.hf79;if(!HG79[g])g=G.ui.hf79="catt";const all=achs79(),got=all.filter(a=>got79(a)).length,due=(G.v78.due||[]).filter(d=>d.k==="hf").length;
+	let h=head10("dossier","Dossier","The Hall of Fame: what each house did, who did it first, and what it paid.");
+	h+=sum10([card10("🏅","Plaques earned",got+" / "+all.length,"ok"),card10("🎁","Rewards waiting",due,due?"ok":""),...["catt","b17","hold","ppl"].map(k=>{const c=fameCount79(k);return card10(HG79[k][0],HG79[k][1],c[0]+" / "+c[1]);}),card10("🏡","Trophy room",G.home19.lvl>=2?"open":"from the Culver City house")]);
+	h+=`<div class="hf79t">${Object.keys(HG79).map(k=>{const c=k==="rec"?null:fameCount79(k);return `<button class="${k===g?"on":""}" data-hf79="${k}" data-tip="${esc(HG79[k][2]||HG79[k][1])}">${HG79[k][0]} ${esc(HG79[k][1])}${c?` <i>${c[0]} / ${c[1]}</i>`:""}${c&&c[2]?` <b class="n79">${c[2]}</b>`:""}</button>`;}).join("")}<span class="hl79">${esc(HG79[g][2])} ${ii(TUTOR["missions|Hall of Fame"])}</span></div>`;
+	if(g==="rec")h+=T(["Record","Value"],[["Biggest heist (after cuts)",money(R.heist||0)],["Best month (net)",money(R.month||0)],["Most clean money at once",money(R.clean||0)],["Highest empire power",(R.pow||0).toFixed(1)+"⚡"],["Cases closed",R.casesClosed||0],["Days since the last arrest",Math.floor(G.t-(R.lastArrest||0))],["Temptations won",R.tmWin||0],["Best corner crew last month",money(maxCrew79())],["Kilos sold by the crews",num(Math.floor(Object.values(G.v79.kg||{}).reduce((s,v)=>s+v,0)))+" kg"]]);
+	else{const L=all.filter(a=>a.g===g).sort((a,b)=>(has78("hf:"+b.id)?1:0)-(has78("hf:"+a.id)?1:0));h+=`<div class="ach20 hg79 g-${g}">${L.map(tile79).join("")}</div>`;}
+	return h;}
+function fameRaw79(id,noPush){const a=ach79(id);if(!a)return;const E=got79(a),due=has78("hf:"+a.id),pr=E?null:prog79(a),sec=a.sec&&!E,R=rewTxt79(a,E&&E.n);
+	pop62("hf79:"+id,{ic:sec?"❔":a.ic,kick:"HALL OF FAME · "+HG79[a.g][1].toUpperCase()+" · "+["BRONZE","SILVER","GOLD"][a.tier-1],title:esc(sec?"????":a.t),
+		body:`<p class="ex78p">${esc(sec?"A secret until it happens.":a.d)}</p>`+
+			(E?li62({ic:"✔",t:"Earned "+fmtDate(E.d,1)+(E.old?" — before the rewards came":""),s:E.n?`by <u data-p24="${esc(E.n)}">${esc(E.n)}</u>`:"",lv:"green"}):pr?li62({ic:"▶",t:"Progress",s:pr[1]>=1000?money(pr[0])+" of "+money(pr[1]):pr[0]+" of "+pr[1],w:Math.round(pr[0]/Math.max(1,pr[1])*100)}):li62({ic:"⏳",t:a.g==="ppl"?"Nobody yet":"Not yet",s:a.g==="ppl"?"The first of ours to do it gets the plaque.":""}))+
+			k62("The reward")+R.map(x=>li62({ic:"🎁",t:esc(x),lv:due?"gold":E&&!E.old?"green":"gold"})).join("")+(E&&E.old?`<p class="ex78p sm">Earned before the Hall paid rewards: the plaque hangs, the reward does not come twice.</p>`:""),
+		w:760,cls:"hf79p",foot:(due?btn62("🎁 COLLECT","gold","","data-c78=\"hf:"+esc(a.id)+"\""):"<span></span>")+btn62("Close","","cl79")},noPush);
+	const cl=$("#cl79");if(cl)cl.onclick=()=>$("#alClose").click();}
+const famePop79=stack32(id=>fameRaw79(id),id=>"hf79:"+id);
+function fameBind79(){const v=document.querySelector(".view.page.on")||document;v.querySelectorAll("[data-hf79]").forEach(b=>b.onclick=()=>{G.ui.hf79=b.dataset.hf79;renderPage(G.ui.tab);});
+	v.querySelectorAll("[data-a79]").forEach(e=>e.onclick=ev=>{if(ev.target.closest("[data-p24]"))return;const id=e.dataset.a79;if(has78("hf:"+id))do78("collect","hf:"+id);else famePop79(id);});}
+extPage26("dossier","Hall of Fame",famePage79,fameBind79);
+TUTOR["missions|Hall of Fame"]=TUTOR["dossier|Hall of Fame"]="The Hall of Fame hangs by house. ⛪ La Cattedrale: made men, the table, labs, warehouses, farms, cities, the law. 💀 Bone 17: corners, crews, ranks, and for every city you are in — crews there, kilos sold there, its Lieutenants, its Set Commander. 🏛️ Holdings: every holding opened, the first business of every branch, estates, project stakes, clean months. 👤 Our People: who did it first — the first Lieutenant, the first Capo, the best earner, the King of each city. A plaque pays once [PROPOSED]: bronze $5,000, silver $20,000, gold $75,000 (dirty for the two houses, clean for the Holdings) and name points; a person's plaque pays that person a bonus of $1,000 / $4,000 / $12,000 that the house carries (it costs you nothing, it lifts their loyalty) and brings the family a favour: 🤝 a new name in the book, 🔎 a rival spot on the map, or 🧷 material on a rival's man. A gold tile says 🎁 COLLECT; everything also waits under 🎯 MISSIONS on the main screen. What was already true before the Hall paid rewards hangs as a plaque without a reward.";
+/* ---------- 10. panels that take the height that is left (the page then fits by itself: nothing for fit71 to do) ---------- */
+const FILL79={};
+function fill79(t){const v=$("#v-"+t);if(!v||!v.clientHeight)return;v.querySelectorAll(".fill79").forEach(p=>{if(!p.offsetParent)return;const pb=parseFloat(getComputedStyle(v).paddingBottom)||0;p.style.height="";
+	const z=(v.offsetHeight?v.getBoundingClientRect().height/v.offsetHeight:1)||1;   /* the page may be zoomed (v71): screen pixels → the page's own */
+	const h=(v.getBoundingClientRect().bottom-p.getBoundingClientRect().top)/z-pb-6;if(h>220)p.style.height=Math.floor(h)+"px";const f=FILL79[p.dataset.fill79];if(f)try{f(p);}catch(e){console.warn("v79 fill",e);}});}
+{const _f=fit71;fit71=function(t){if(!BUSY71&&!MAPWIN&&G)try{fill79(t);}catch(e){}return _f.apply(this,arguments);};}
+
+/* ---------- 11. Open Projects: the place in three drop-downs, the chosen project left, every project of the city as a small box right ---------- */
+let OP79={L:[],sel:"",pg:0};
+function mini79(x,on){const p=x.p;dress59a(p,x.P);const K=PKBY[p.kind],Z=PSIZE[p.size],mo=PMON(),ph=prjPhase(p,mo),pr=ph<4?prjPrice(p,ph,1).unit:Math.round(p.cap/p.N),mine=prjMine(p.id).length,lk=prjLock(p).length,free=ph<4?prjFree(p,ph):0;
+	return `<button class="mb79 ${on?"on":""} ${mine?"mine":""} ${lk?"lk":""} ${ph>=4?"op":""}" data-mb79="${esc(p.id)}" style="--gc:${GC59A[p.g]}" data-tip="${esc(p.name+"\n"+K.lab.split(" (")[0]+" · "+Z.lab+" · 📍 "+p.pn+"\n"+(ph<4?"Join from "+bigMoney(pr)+" · ":"")+money(Math.round(pr*p.y/1200))+" a month per share · phase "+Math.min(5,ph+1)+" / 5"+(ph<4?" · "+free+" shares free":" · open")+(mine?"\n📒 You hold a stake here.":""))}"><i>${K.ic}</i><b>${esc(p.name)}</b><span><u style="--zc:${Z.col}">${esc(Z.lab)}</u> ${ph<4?"PHASE "+(ph+1)+" / 5":"OPEN"}${mine?" · 📒":""}</span><em>${ph<4?bigMoney(pr):"—"} · +${bigMoney(Math.round(pr*p.y/1200))}/mo</em></button>`;}
+function projPage79(){const u=ui59a(),all=prjAll(),list=all.filter(x=>pass59a(x,u)),st=(G.proj.stakes||[]).filter(s=>s.st!=="sold"),mo=PMON(),op=st.filter(s=>prjPhase(s.p,mo)===4);
+	const openN=all.filter(x=>prjPhase(x.p,mo)<4).length,hid=Object.keys(u.hide).length,nC=Object.keys(G.proj.contacts||{}).length;
+	let h=head10("ops","Operations","Open projects in every city you have opened.");
+	h+=`<div class="v9sum">${[["🏗️","Open projects",openN,"Projects in their first four phases in every place you have opened.","",""],
+		["📒","Your stakes",st.length,"Your stakes, paid and still to pay. Click for the list.","stk",st.length?"":"empty"],
+		["💼","Committed",bigMoney(st.reduce((s,x)=>s+x.price,0)),"Everything your stakes cost in all.","stk",""],
+		["💵","Still to pay",bigMoney(st.reduce((s,x)=>s+Math.max(0,x.price-x.paid),0)),"The monthly calls still to come.","stk",st.length?"bad":""],
+		["📈","Income a month",money(op.reduce((s,x)=>s+x.paid*x.p.y/1200,0)),"Clean income from the projects that are open.","stk",op.length?"ok":""],
+		["📇","Project contacts",nC,"Organisers and co-investors you met. They can buy in beside you. Click for the list.","con",""]].map(([i,t,v,tip,k,c])=>`<div class="card${k?" ck":""}" ${k?`data-pop59a="${k}"`:""} data-tip="${esc(tip)}"><span class="muted small">${i} ${t}</span><b class="${c}">${v}</b></div>`).join("")}</div>`;
+	const sel=(k,opts)=>`<select data-f59a="${k}">${opts.map(([v,l])=>`<option value="${v}" ${u[k]===v?"selected":""}>${l}</option>`).join("")}</select>`;
+	/* the place */
+	const T=tree59a(list),CO=CONTS29.map(c=>c[0]).filter(c=>T[c]),pl=u.pl79=u.pl79||{c:"na",s:"California",y:"Los Angeles"};
+	if(!T[pl.c])pl.c=CO[0]||"";const C=T[pl.c]||{s:{}},sts=Object.keys(C.s).sort((a,b)=>(b==="California")-(a==="California")||a.localeCompare(b));if(!C.s[pl.s])pl.s=sts[0]||"";
+	const S=C.s[pl.s]||{},cities=Object.keys(S).sort((a,b)=>(b==="Los Angeles")-(a==="Los Angeles")||a.localeCompare(b));if(!S[pl.y])pl.y=cities[0]||"";
+	const cnt=o=>Object.values(o).reduce((a,l)=>a+l.length,0),psel=(k,opts,cur)=>`<select data-pl79="${k}">${opts.map(([v,l])=>`<option value="${esc(v)}" ${cur===v?"selected":""}>${esc(l)}</option>`).join("")}</select>`;
+	let L=(S[pl.y]||[]).slice().sort((a,b)=>rank59a(a)-rank59a(b));const la=pl.y==="Los Angeles"&&pl.c==="na";let dsel="";
+	if(la){const ds=Array.from(new Set(L.map(x=>x.P.dist))).map(d=>DISTRICTS.find(z=>z.id===d)).filter(Boolean).sort((a,b)=>a.n.localeCompare(b.n));dsel=`<select data-d59a="1" title="District">${[["","All districts"]].concat(ds.map(d=>[d.id,d.n])).map(([v,l])=>`<option value="${v}" ${u.d===v?"selected":""}>${esc(l)}</option>`).join("")}</select>`;if(u.d)L=L.filter(x=>x.P.dist===u.d);}
+	h+=`<div class="fb59a"><span>PLACE</span>${CO.length?psel("c",CO.map(c=>[c,"🌎 "+T[c].n+" · "+Object.values(T[c].s).reduce((a,s)=>a+cnt(s),0)]),pl.c)+psel("s",sts.map(s=>[s,s+" · "+cnt(C.s[s])]),pl.s)+psel("y",cities.map(c=>[c,"🏙️ "+c+" · "+S[c].length]),pl.y)+dsel:""}
+		<span>SHOW</span>${sel("show",[["all","☰ Every running project"],["open","🟢 Open to join"],["mine","📒 Mine"],["site","✦ Special sites"],["big","🌟 Huge & mega"],["hidden","✕ Dismissed ("+hid+")"]])}<span>GROUP</span>${sel("g",[["all","All groups"]].concat(Object.entries(PGRP).map(([k,v])=>[k,v[0]+" "+v[1]])))}<span>SIZE</span>${sel("z",[["all","All sizes"]].concat(PSZ.map(z=>[z,PSIZE[z].lab])))}
+		<span class="sp59a"></span><button class="btn ghost" data-pop59a="stk">📒 My stakes</button><button class="btn ghost" data-pop59a="con">📇 Contacts</button><button class="btn ghost" data-pop59a="log">📜 Log</button></div>`;
+	if(!L.length){OP79={L:[],sel:"",pg:0};return h+`<div class="em59a">＋ <b>No project matches.</b> ${u.show==="mine"?"Join one with BUY IN: your stakes show here.":"Change the filters or the place, or open a new state on the US map or a continent: its cities' projects are known the day they open."}</div>`;}
+	const key=pl.c+"|"+pl.s+"|"+pl.y+"|"+u.d+"|"+u.show+"|"+u.g+"|"+u.z;let cur=L.find(x=>x.p.id===u.sel79);if(!cur){cur=L[0];u.sel79=cur.p.id;}
+	OP79={L,sel:cur.p.id,pg:OP79.key===key?OP79.pg:0,key};const op3=L.filter(x=>prjPhase(x.p,mo)<4&&prjFree(x.p,prjPhase(x.p,mo))>0).length;
+	h+=`<div class="md79 fill79" data-fill79="proj"><div class="ml79">${card59a(cur.p,cur.P)}</div><div class="mr79"><div class="mh79"><b>🏙️ ${esc(pl.y)}</b><span>${L.length} project${L.length>1?"s":""} · ${op3} open to join${L.some(x=>prjMine(x.p.id).length)?` · <b class="ok">yours here</b>`:""} · click a box: it opens on the left</span></div><div class="mg79"></div><div class="mn79"></div></div></div>`;
+	return h;}
+FILL79.proj=function(p){const g=p.querySelector(".mg79"),nav=p.querySelector(".mn79"),hd=p.querySelector(".mh79"),L=OP79.L,u=ui59a();if(!g||!L.length)return;
+	g.innerHTML="";const W=g.clientWidth,H=g.clientHeight||(p.clientHeight-(hd?hd.offsetHeight:0)-52),[bw,bh]=V79.mini,cols=Math.max(1,Math.floor((W+6)/(bw+6))),rows=Math.max(1,Math.floor((H+6)/(bh+6))),per=cols*rows,pages=Math.max(1,Math.ceil(L.length/per));
+	if(OP79.per!==per){const i=L.findIndex(x=>x.p.id===OP79.sel);OP79.pg=i>=0?Math.floor(i/per):0;OP79.per=per;}OP79.pg=clamp(OP79.pg,0,pages-1);const a=OP79.pg*per,b=Math.min(L.length,a+per);
+	g.style.gridTemplateColumns=`repeat(${cols},1fr)`;g.style.gridAutoRows=Math.max(bh,Math.floor((H-(rows-1)*6)/rows))+"px";   /* the rows share the height: no empty strip under the last one */g.innerHTML=L.slice(a,b).map(x=>mini79(x,x.p.id===OP79.sel)).join("");
+	nav.innerHTML=pages>1?`<button class="btn ghost" data-nx79="-1" ${OP79.pg?"":"disabled"}>◂ BACK${OP79.pg?" "+per:""}</button><span>${a+1} – ${b} of ${L.length}</span><button class="btn gold" data-nx79="1" ${b<L.length?"":"disabled"}>NEXT ${Math.min(per,L.length-b)||""} ▸</button>`:`<span>all ${L.length} project${L.length>1?"s":""} of ${esc((u.pl79||{}).y||"")}</span>`;
+	g.querySelectorAll("[data-mb79]").forEach(e=>e.onclick=()=>pick79(e.dataset.mb79));nav.querySelectorAll("[data-nx79]").forEach(e=>e.onclick=()=>{OP79.pg+=+e.dataset.nx79;$("#tip").style.display="none";FILL79.proj(p);});
+	const c=p.querySelector(".ml79 .pc59a");if(c){c.style.zoom="";const hh=p.clientHeight-4;if(c.offsetHeight>hh)c.style.zoom=Math.max(.6,hh/c.offsetHeight).toFixed(3);}};
+function pick79(id){const x=OP79.L.find(y=>y.p.id===id),p=$("#v-ops .md79");if(!x||!p)return;OP79.sel=id;ui59a().sel79=id;const ml=p.querySelector(".ml79");ml.innerHTML=card59a(x.p,x.P);
+	p.querySelectorAll("[data-mb79]").forEach(e=>e.classList.toggle("on",e.dataset.mb79===id));try{bind59a();}catch(e){}const c=ml.querySelector(".pc59a");if(c){const hh=p.clientHeight-4;if(c.offsetHeight>hh)c.style.zoom=Math.max(.6,hh/c.offsetHeight).toFixed(3);}}
+function projBind79(){bind59a();const v=$("#v-ops");if(!v)return;const u=ui59a();v.querySelectorAll("[data-pl79]").forEach(s=>s.onchange=()=>{const k=s.dataset.pl79;u.pl79[k]=s.value;if(k==="c"){u.pl79.s="";u.pl79.y="";}else if(k==="s")u.pl79.y="";u.d="";renderPage("ops");});}
+extPage26("ops","Open Projects",projPage79,projBind79);
+TUTOR["ops|Open Projects"]="Open Projects: every building project in the places you have opened. PLACE picks the continent, the state or country and the city (the number is how many projects it has); SHOW, GROUP and SIZE narrow the list. The chosen project stands on the left with everything about it — phases, build time, the price of a share, what it pays a month, the shares that are free — and its buttons (BUY IN, ASK A CONTACT, DISMISS). On the right every project of the city is a small box: its kind, name, size and phase, the price of a share and what it pays a month; a gold edge is one you hold a stake in. Click a box and it opens on the left. When the city has more projects than fit, NEXT ▸ shows the next ones.";
+
+/* ---------- 12. Jobs: the board in two columns, the tile is called Board ---------- */
+{const _np=nowPage79;nowPage79=function(){let h=_np.apply(this,arguments);try{const k=h.indexOf("<h3");if(k<0)return h;const d=document.createElement("div");d.innerHTML=h.slice(k);const gr=[];
+		[...d.childNodes].forEach(n=>{if(n.nodeType===1&&n.tagName==="H3")gr.push([n]);else if(gr.length)gr[gr.length-1].push(n);else gr.push([n]);});
+		const html=g=>g.map(n=>n.nodeType===1?n.outerHTML:n.textContent).join(""),isL=g=>g[0].nodeType===1&&/Suggested targets|Strikes coming/.test(g[0].textContent),Lf=gr.filter(isL),Rt=gr.filter(g=>!isL(g));
+		if(Lf.length&&Rt.length)h=h.slice(0,k)+`<div class="jg79"><div class="jc79">${Lf.map(html).join("")}</div><div class="jc79">${Rt.map(html).join("")}</div></div>`;}catch(e){console.warn("v79 jobs",e);}return h;};
+extPage26("missions","Now",nowPage79,nowBind79);}
+{const _t=tiles26;tiles26=function(t,m,cur){let h=_t.apply(this,arguments);if(t==="missions"&&h)h=h.replace("<b>Now</b>","<b>Board</b>");return h;};}
+/* ===== end v79 ===== */
 
 boot();</script>
 <style id="lc-universal-theme">
@@ -25864,6 +26112,48 @@ body:not(.map47) #ms78{}
 /* the family tree never shows a bar */
 .zv53{overflow:hidden!important}#v-crew .tw22.fy53{overflow:hidden!important}
 /* end v78 css */
+/* v79: the Circle on the rail, Missions page by page, the Hall of Fame by house, projects side by side */
+.sl59[data-sel79]{outline:2px solid var(--ac,#c9a24a);outline-offset:4px;border-radius:10px}
+.sl59[data-sel79] b{color:#f3dfa6}
+.rd79{justify-content:center;gap:0}.rd79 .sl59{min-width:150px}.rd79 .ln59{max-width:120px}
+.pc79 .ch59 .hw79{display:block;font-style:normal;font-size:12px;color:#c9b99a;margin-top:2px;letter-spacing:0;text-transform:none}
+.pc79 .nx79{font-weight:800;font-size:11px;letter-spacing:.08em;color:#e6c46c;white-space:nowrap}
+.pc79 .rw78c{margin:8px 10px 10px}
+.sm79{font-size:12px;font-weight:600;color:#c9b99a;letter-spacing:.04em;margin-left:8px}
+.cq79p .wy79{grid-template-columns:repeat(5,1fr);margin:10px 0}.cq79p .wyb25.dn79{border-color:#5d7a3a;background:#18200f}.cq79p .wyb25.lk{opacity:.75}
+.jl79{display:flex;gap:8px;margin:6px 0 8px}.jl79 button b{color:#e6c46c;margin-left:6px;font-weight:700}
+.jb79p .bd62{max-height:74vh;overflow:auto}.rp79{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:6px 0 10px}
+.hf79t{display:flex;gap:6px;align-items:center;margin:8px 0 10px;flex-wrap:nowrap}
+.hf79t button{padding:8px 14px;border:1px solid #5a4226;border-radius:8px;background:#1a110c;color:#e9dcc0;font:700 13px var(--serif,Georgia,serif);cursor:pointer;white-space:nowrap;transition:transform .15s}
+.hf79t button:hover{transform:translateY(-1px);border-color:#c9a24a}.hf79t button.on{background:linear-gradient(#5a1f1c,#3a1210);border-color:#c9a24a;color:#f6e7b8}
+.hf79t button i{font-style:normal;font-weight:600;font-size:11px;color:#c9b99a;margin-left:6px}.hf79t .n79{display:inline-block;min-width:18px;padding:1px 5px;margin-left:6px;border-radius:9px;background:#c9a24a;color:#1a110c;font-size:11px}
+.hf79t .hl79{margin-left:14px;font-size:13px;color:#d8c9a8}
+.ach20.hg79{grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:8px}
+.a20.a79{position:relative;cursor:pointer;padding:8px 8px 10px;min-height:104px;opacity:.62;filter:grayscale(.75);transition:transform .15s}.a20.a79.on{opacity:1;filter:none}
+.a20.a79:hover{transform:translateY(-2px)}.a20.a79 span{font-size:28px;line-height:1.1}.a20.a79 b{font-size:12.5px;line-height:1.2;color:#efe2c2}
+.a20.a79 u{text-decoration:none;font-size:11.5px;color:#e6c46c;cursor:pointer;border-bottom:1px dotted #8a6d2c}
+.a20.a79 em{font-size:11px;color:#cdbf9f}.a20.a79 .pb79{position:absolute;left:8px;right:8px;bottom:4px;height:3px;background:#2c2018;border-radius:2px;overflow:hidden}.a20.a79 .pb79 s{display:block;height:100%;background:#c9a24a}
+.a20.a79.du79{opacity:1;filter:none;border-color:#e8c554;background:linear-gradient(#3a2c10,#221808);box-shadow:0 0 12px #e8c55466}.a20.a79.du79 em{color:#f6e7b8;font-weight:800;letter-spacing:.06em}
+@media (prefers-reduced-motion:reduce){.a20.a79,.hf79t button{transition:none}.a20.a79:hover,.hf79t button:hover{transform:none}}
+.md79{display:grid;grid-template-columns:minmax(430px,26%) 1fr;gap:14px;margin-top:8px;overflow:hidden!important;min-height:300px}
+.md79 .ml79{min-width:0;overflow:hidden}.md79 .ml79 .pc59a{width:100%;max-width:none;margin:0}
+.md79 .mr79{min-width:0;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.mh79{display:flex;align-items:baseline;gap:12px;padding:2px 2px 4px;border-bottom:1px solid #4a3a26}.mh79 b{font:700 17px var(--serif,Georgia,serif);color:#f0dfb4}.mh79 span{font-size:12.5px;color:#d0c1a0}
+.mg79{display:grid;gap:6px;flex:1 1 auto;align-content:start;overflow:hidden}
+.mb79{position:relative;display:grid;grid-template-columns:30px 1fr;grid-template-rows:auto auto auto;column-gap:6px;align-content:center;text-align:left;padding:6px 8px 6px 10px;border:1px solid #4a3a26;border-left:4px solid var(--gc,#8a6a2a);border-radius:6px;background:#1b130d;color:#e9dcc0;cursor:pointer;overflow:hidden;transition:transform .12s}
+.mb79:hover{transform:translateY(-2px);border-color:#c9a24a}.mb79.on{background:linear-gradient(#4a2a14,#2a180c);border-color:#e6c46c;box-shadow:0 0 0 1px #e6c46c inset}
+.mb79.mine{border-right:3px solid #e6c46c}.mb79.lk{opacity:.6}.mb79.op em{color:#9fc27a}
+.mb79 i{grid-row:1 / span 3;font-style:normal;font-size:22px;align-self:center}.mb79 b{font:700 12.5px/1.15 var(--serif,Georgia,serif);color:#f3e6c4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mb79 span{font-size:10px;letter-spacing:.05em;color:#cdbf9f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mb79 span u{text-decoration:none;color:var(--zc,#c9a24a);font-weight:800}
+.mb79 em{font-style:normal;font-size:11.5px;font-weight:700;color:#e6c46c;white-space:nowrap}
+.mn79{display:flex;align-items:center;justify-content:flex-end;gap:12px;height:34px;flex:0 0 34px}.mn79 span{font-size:12.5px;color:#d0c1a0}.mn79 button{padding:5px 14px}
+@media (prefers-reduced-motion:reduce){.mb79{transition:none}.mb79:hover{transform:none}}
+.jg79{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:start}.jc79{min-width:0}.jc79 h3{margin-top:6px}
+/* Holdings: each co-founder on one line */
+.lctree45 .lcco45{gap:4px}.lctree45 .lcco45 .plt45{flex-direction:row;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding:3px 10px;border-width:1px}
+.lctree45 .lcco45 .plt45 small{flex:1 1 auto;text-align:left}.lctree45 .lcco45 .plt45.vac .buy{margin-top:0;padding:2px 10px;font-size:11px}.lctree45 .lcco45 .plt45.vac b{letter-spacing:1px;font-size:12px}
+.lctree45{margin:6px 0}
+/* end v79 css */
 </style>
 </body>
 </html>

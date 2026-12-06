@@ -43,11 +43,11 @@ ok(r.n>0&&r.f===r.n&&!r.over,"every roster card has a portrait, beside the name 
 await p.screenshot({path:'shots/v76_roster.png'});
 
 /* the Council */
-await go("missions","The Circle","The Council");
-r=await p.evaluate(()=>{const v=$("#v-missions"),c=[...v.querySelectorAll(".cc76 .ch76")];return {n:c.length,pope:!!v.querySelector(".ch76.pope svg"),vac:v.querySelectorAll(".ch76.vac[data-go71]").length,tip:c.every(x=>x.dataset.tip),sc:v.scrollHeight<=v.clientHeight+2,one:v.querySelectorAll(".cc76").length};});
+await p.evaluate(()=>{$("#modal").classList.remove("on");manage("circle","The Council");});await p.waitForTimeout(400);/* v79: the Circle is its own tab */
+r=await p.evaluate(()=>{const v=$("#v-circle"),c=[...v.querySelectorAll(".cc76 .ch76")];return {n:c.length,pope:!!v.querySelector(".ch76.pope svg"),vac:v.querySelectorAll(".ch76.vac[data-go71]").length,tip:c.every(x=>x.dataset.tip),sc:v.scrollHeight<=v.clientHeight+2,one:v.querySelectorAll(".cc76").length};});
 ok(r.n===12&&r.pope&&r.one===1,"twelve chairs round the table, the Pope's with his portrait");ok(r.vac>0&&r.tip,"an empty chair leads to the Organigram; every chair has a hover line");ok(r.sc,"the Council page fits one view");
 await p.screenshot({path:'shots/v76_council.png'});
-r=await p.evaluate(async()=>{document.querySelector("#v-missions .ch76.pope").click();await new Promise(r=>setTimeout(r,400));const on=$("#modal").classList.contains("on");$("#modal").classList.remove("on");return on;});
+r=await p.evaluate(async()=>{document.querySelector("#v-circle .ch76.pope").click();await new Promise(r=>setTimeout(r,400));const on=$("#modal").classList.contains("on");$("#modal").classList.remove("on");return on;});
 ok(r,"a filled chair opens the person page");
 
 /* job cards */
