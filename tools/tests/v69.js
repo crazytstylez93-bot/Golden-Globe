@@ -28,7 +28,7 @@ ok(r.had&&r.closed,"the ✕ of the frame closes the popup");
 await p.evaluate(()=>{ledger36(G.v36.led.length-1);});await p.waitForTimeout(100);await p.screenshot({path:'shots/v69_ledger.png'});await p.evaluate(()=>$("#modal").classList.remove("on"));
 
 /* Operations: five sub-tabs, nothing lost */
-r=await p.evaluate(()=>{const subs=SUBS.ops.slice(),secs=[].concat(...MERGE26.ops.map(m=>m[1])),need=["Catalogue","Holdings","Estate","Trap Houses","Safe Houses","Estate Market","Open Projects","Farms","Labs","Research","The Flow","Street Prices","Distribution","Drug Prices","Stash & Inventory","Warehouses","Production"];
+r=await p.evaluate(()=>{const subs=SUBS.ops.slice(),secs=[].concat(...MERGE26.ops.map(m=>m[1])),need=["Catalogue","Holdings","Estate","Trap Houses","Safe Houses","Estate Market","Open Projects","Farms","Labs","Research","The Flow","Street Prices","Distribution","Drug Prices","Cargo","Warehouses"];
 	const land=[];need.forEach(s=>{manage("ops",s);const sub=G.ui.sub.ops,sec=G.ui.sec26["ops|"+sub];if(G.ui.tab!=="ops"||sec!==s||$("#v-ops").innerHTML.length<400)land.push(s+"→"+sub+"/"+sec);});
 	manage("ops","Holdings");const tiles=$("#v-ops").querySelectorAll(".tl26, [data-sec26]").length;
 	return {subs,miss:need.filter(s=>!secs.includes(s)),land,tut:SUBS.ops.every(s=>!!TUTOR["ops|"+s]),tiles};});

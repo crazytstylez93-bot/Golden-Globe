@@ -35,7 +35,7 @@ await p.evaluate(()=>{G.ui.fb29=W25.atlas[0].id;renderPage("ops");});await shot(
 await page("ops","Labs");await shot("labs");
 await page("ops","Street","Street Lines");await shot("street");
 await page("ops","Street","Street Prices");await p.evaluate(()=>{G.ui.pr29="all";renderPage("ops");});await shot("prices");
-await page("ops","Stock","Stash & Inventory");await shot("stock");
+await page("ops","Stock","Cargo");await shot("stock");
 await page("missions","Conquest","Conquest · Europe");await p.evaluate(()=>{G.ui.cq26="Naples";renderPage("missions");});await shot("conquest");
 await p.evaluate(()=>{$("#modal").classList.remove("on");showTab("map");setLevel("world");const F=F28();F.atlas.on=1;F.mis.on=1;changed28();});await shot("world");
 await p.evaluate(()=>go23("usa"));await shot("usa");
