@@ -11,7 +11,7 @@ await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click(
 const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);let r;
 const close=()=>p.evaluate(()=>{$("#modal").classList.remove("on");});
 /* 0. state */
-r=await p.evaluate(()=>({v:!!G.v43c,capo:G.v43c.capo.length,fin:MERGE26.fin.find(m=>m[0]==="Loans & Investments")[1],rec:MERGE26.crew.find(m=>m[0]==="Recruiting")[1],
+r=await p.evaluate(()=>({v:!!G.v43c,capo:G.v43c.capo.length,fin:/* v67: Loans & Stocks */MERGE26.fin.find(m=>m[0]==="Loans & Stocks")[1],rec:MERGE26.crew.find(m=>m[0]==="Recruiting")[1],
 	mis:SUBS.missions,dos:SUBS.dossier}));
 console.log(JSON.stringify(r));ok(r.v&&r.capo===2,"G.v43c with two open capo seats");ok(r.fin.join()==="Loans,Stock Market","Loans & Investments = Loans · Stock Market");
 ok(r.rec.indexOf("Lawyers")<r.rec.indexOf("Professionals")&&r.rec[0]==="Recruit Well","Recruiting: Recruit Well · Recruit · Lawyers · Professionals ("+r.rec.join(" · ")+")");

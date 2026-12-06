@@ -11,8 +11,8 @@ Taken from the running game: the real tabs and sub-tabs and each page's tutorial
 | Logistics | **Map** · **Fleet** (Fleet, Contractors) · **Routes** (Distribution, Transport Planner, Routes, Shipments, World Routes) · **Cash Runs** |
 | Family & Crew | **Family** (Family — the tree, Hearts, Dinner; 👤 Luis opens his person page) · **Organisation** (⛪ La Cattedrale: Organigram, Made Men, Capos, Asks & Tasks, Quests · 🦴 Bone 17: Street Crews, Crews, Lieutenants) · **People** (one roster: kind — everyone, our crew, contacts, inside, who we know; view — cards, faces (the Wall), table) · **Recruiting** (Recruit Well, Recruit, Lawyers, Specialists, Professionals) · **Social life** (Calendar, Activities, Trips, Voyages) |
 | Underworld | **Streets** (Rankings, Affiliates, Street Crews, Street War, Connections Board — Street Crews and Affiliates show one district at a time, picked in the DISTRICT drop-down) · **Who's Who** (one roster of every organisation: kind — everyone, street gangs, prison power brokers, syndicates, biker clubs; view — cards, table, card album) · **Relations** (The Table, Connections, Diplomacy, Ambitious) · **The Plug** (The Plug, Deal Book). Officials moved to Finances › Bribes & Law in v66. |
-| Reputation | **Overview** · **Standing by place** · **Our Estates** (Activities, Trips and Voyages moved to Family & Crew › Social life in v65) |
-| Finances | **Overview** (The Books, Monthly Overview, Dirty Cash) · **Laundering** · **Loans & Investments** (Loans, Stock Market) · **Bribes & Law** (Officials — from Underworld since v66; + Arrangements, Bribe Ledger, Dirty Ledger — v46b: every dirty job, the dirt we hold, the men on small-time jobs) · **Cases** (Cases, Evidence Board, Rats, Raids & Taps) |
+| Reputation | *(the tab is gone since v67)* Overview = the ⚖️ / ☠ numbers in the top bar (hover card, click for the breakdown with the five traits) · Standing by place = that breakdown's Places tab and the map's world panel · Our Estates = Family & Crew › Social life |
+| Finances | **The Books** (The Books, The Budget, Monthly Overview, Laundering, Dirty Cash — LAUNDER on the Cattedrale box) · **Loans & Stocks** (Loans, Stock Market) · **Law** (Bribes & Law, Officials, Risk & Heat, Arrangements, Bribe Ledger, Dirty Ledger, Press Room) · **Cases** (Cases, Evidence Board, Rats, Raids & Taps) |
 | Projects | **Map** · **Places** · **My Stakes** (My stakes, Contacts, Log) |
 | Dossier | **Story** (Chapters, Story Paths, Journal, Blood Rules, Epilogue) · **The Ledger** · **Press** (Press Room, Front Pages) · **Hall of Fame** |
 | Codex | **Products** (Products, Queen's Night, Markets) · **World** (Buildings, Vehicles, Factions, People) · **How to Play** (Search, How to Play, Guide) |
@@ -132,6 +132,8 @@ Underworld is the other players on the board. Rankings shows who is strongest in
 | Deal Book | (v36) Offers fill the book by themselves (30 at most, biggest first, gone after three months): buy from syndicates, sell to gangs and biker clubs, also in other states. OPEN shows the deal sheet (introducer, new contacts, places, minimum and scale, purity @ price, pricing rule, cash only), a kilo slider, HAGGLE (3 rounds), ACCEPT (a standing monthly order) or DECLINE. Standing orders renew every 1st; two missed months end them. v39: a buy has a 📍 drop-off point (the LA stash at once, or one of our houses, warehouses or labs, or our sets' stock in another city) — the product travels there; tables "Drop-off points" and "On the way". |
 
 ## ★ Reputation
+*(v67: the tab left the rail. The two names are the ⚖️ and ☠ numbers in the top bar: hover for the card, click for the full breakdown, which ends with the five traits. Our Estates is in Family & Crew › Social life.)*
+
 Reputation shows your two big names, each from −1,000 to +1,000, earned slowly over many years. ⚖️ Legal is how clean you look to banks, councils, judges and newspapers, and it opens bigger projects and better contacts. ☠ Underworld is how the street sees you. Under each bar sit the exact rows that add and cost points, each with an ⓘ on how it is counted. The two pull against each other: fear hurts the legal name, and looking too legal makes the street wonder. Standing by place shows your name in every district, city, state and continent, which lowers bribes, mission risk and project prices there.
 
 | Sub-tab | What it is for |
@@ -143,6 +145,8 @@ Reputation shows your two big names, each from −1,000 to +1,000, earned slowly
 | Vacations › 🏡 Our Estates | Homes abroad (since v52 bought in Operations › Estate › Estate Market; kept estates abroad show here): a stay costs no hotel and the picks follow what the house has; upkeep on the 1st, SELL at 70%. |
 
 ## 💰 Finances
+*(v67: four sub-tabs — The Books, Loans & Stocks, Law, Cases. Every number in the top bar — Dirty, Clean, Legal, Underworld, Heat, People — has a hover card and opens its breakdown on a click.)*
+
 Finances is the money and the law. The Monthly Overview gives income and costs and a "where did my money go" bar chart, and Dirty Cash and Laundering turn street money into clean money through your fronts (fee 10%, less with a front manager). Real Estate & Investments holds Project Serrano Vista, and the Stock Market lets you trade shares, short and one day take Virelli Cultural Holdings public. Bribes & Law is the payroll of about 1,100 people in four columns, plus the city's crackdown meter. Cases is the law's side: a file per crime that climbs from patrol to RICO, with its witnesses, rats and media, and what you can do about each of them, from bribes to a fall guy.
 
 | Sub-tab | What it is for |

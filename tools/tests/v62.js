@@ -23,7 +23,7 @@ const src=fs.readFileSync('audit30.js','utf8');const setup=src.slice(src.indexOf
 await p.evaluate(()=>$("#modal").classList.remove("on"));await p.evaluate(new Function(setup));
 r=await p.evaluate(()=>{show59=function(){};const q=Q13;Q13=1;for(let i=0;i<70;i++){G.t+=1;dayTick(Math.floor(G.t));}Q13=q;$("#modal").classList.remove("on");
 	manage("fin","The Budget");const v=$("#v-fin"),pos=[...v.querySelectorAll(".tl26 b")].map(x=>x.textContent);
-	return {sec:G.ui.sec26["fin|Overview"],pos,rows:v.querySelectorAll(".br62").length,slices:v.querySelectorAll(".sl62").length,led:G.v36.led.length,all:G.v62.all.n,cr:!!G.v36.led[G.v36.led.length-1].cr62};});
+	return {/* v67 */sec:G.ui.sec26["fin|The Books"],pos,rows:v.querySelectorAll(".br62").length,slices:v.querySelectorAll(".sl62").length,led:G.v36.led.length,all:G.v62.all.n,cr:!!G.v36.led[G.v36.led.length-1].cr62};});
 ok(r.sec==="The Budget"&&r.pos.indexOf("The Budget")===r.pos.indexOf("The Books")+1,"The Budget sits right of The Books: "+r.pos.join(" · "));
 ok(r.rows>=5&&r.slices>0&&r.all===r.led&&r.cr,`rows ${r.rows}, slices ${r.slices}; ${r.led} months closed and rolled up (${r.all}); crews kept per month`);
 r=await p.evaluate(()=>{const v=()=>$("#v-fin");v().querySelector('[data-bo62="hold"]').click();const f1=v().querySelectorAll(".fo62 .dr62").length;v().querySelector('[data-bo62="street"]').click();const f2=v().querySelectorAll(".fo62 .dr62").length;
@@ -32,7 +32,7 @@ r=await p.evaluate(()=>{const v=()=>$("#v-fin");v().querySelector('[data-bo62="h
 ok(r.f1>=2&&r.f2>r.f1,`a click folds a row open: Holdings ${r.f1} boxes, + Street crews ${r.f2}`);ok(["1m","6m","1y","5y","10y","all"].every(k=>/\$/.test(r[k]))&&r.out>=8&&r.pro>=1&&!r.side,`six periods (1m ${r["1m"]} · all ${r.all}), costs ${r.out} rows, profit ${r.pro} rows, no sideways scroll`);
 r=await p.evaluate(()=>{const o=JSON.parse(JSON.stringify(G));delete o.v62;const u=upgrade(o);return {n:u.v62.all.n,led:u.v36.led.length,yrs:Object.keys(u.v62.yr).length};});ok(r.n===r.led&&r.yrs>=1,`old saves: the months still on the books fill the roll-up (${r.n} months, ${r.yrs} years)`);
 /* 4. Risk & Heat */
-r=await p.evaluate(()=>{manage("fin","Risk & Heat");const v=$("#v-fin");return {sec:G.ui.sec26["fin|Bribes & Law"],rows:v.querySelectorAll(".rr62").length,tiles:v.querySelectorAll(".rk62t>*").length,chips:v.querySelectorAll(".rr62 .c62").length};});
+r=await p.evaluate(()=>{manage("fin","Risk & Heat");const v=$("#v-fin");return {/* v67 */sec:G.ui.sec26["fin|Law"],rows:v.querySelectorAll(".rr62").length,tiles:v.querySelectorAll(".rk62t>*").length,chips:v.querySelectorAll(".rr62 .c62").length};});
 ok(r.sec==="Risk & Heat"&&r.rows>0&&r.tiles===7&&r.chips===r.rows,`Risk by place: ${r.rows} places, a chip each, 7 tiles`);
 r=await p.evaluate(()=>{const v=$("#v-fin");v.querySelector('.sgs62 [data-rk62="hot"]').click();const hot=$$("#v-fin .rr62").every(x=>/HOT/.test(x.querySelector(".c62").textContent));v.querySelector('.sgs62 [data-rk62="all"]').click();
 	$("#v-fin .rr62").click();const up=$$("#modal.on .ev62 .li62").length;const t=$("#modal.on .hd62 h3").textContent;const bf=$("#modal.on [data-bf62]");$("#rkOff").click();

@@ -23201,6 +23201,149 @@ const _ds=drawSpots;drawSpots=function(){const r=_ds.apply(this,arguments);if(OM
 {const _up=upgrade;upgrade=function(o){o=_up(o);try{const u=o.ui||{};if(u.sub){const s=u.sub.under;if(s==="Power")u.sub.under="Streets";else if(s==="Connections")u.sub.under="Relations";}}catch(e){}return o;};}
 /* ===== end v66 ===== */
 
+
+
+
+
+/* ===== v67: Finances (Session 28, REORG_PLAN step 7) =====
+   Four sub-tabs, nothing in two places:
+     The Books      = The Books · The Budget · Monthly Overview · Laundering · Dirty Cash (LAUNDER sits on the Cattedrale box)
+     Loans & Stocks = Loans · Stock Market
+     Law            = Bribes & Law · Officials · Risk & Heat · Arrangements · Bribe Ledger · Dirty Ledger · Press Room
+     Cases          = Cases · Evidence Board · Rats · Raids & Taps
+   The ★ Reputation tab is gone (ten tabs on the rail became nine): Overview is the ⚖️ / ☠ number card in the top bar (its click
+   opens the full breakdown, now with the five traits), Standing by place is the breakdown's Places tab and the map's world panel,
+   Our Estates sits with Trips and Voyages in Family & Crew › Social life. Old names and manage() links land in the new home.
+   Number cards (golden rule: every total has a hover card and a click): dirty money, clean money, heat (back in the top bar) and
+   people get the same card as the reputation numbers (scopes "n67|dirty" / clean / heat / ppl through card53 / full53).
+   No new saved state. */
+const V67={top:5,months:12};
+const HC67={hot:"#ff7a5c",wat:"#f0b24a",qui:"#e3c878",calm:"#9fd08a"};
+const HL67={hot:"HOT",wat:"WATCHED",qui:"QUIET",calm:"CALM"};
+(()=>{const M=MERGE26.fin,all=[];M.forEach(m=>m[1].forEach(s=>all.push(s)));
+	const want=[["The Books",["The Books","The Budget","Monthly Overview","Laundering","Dirty Cash"]],["Loans & Stocks",["Loans","Stock Market"]],
+		["Law",["Bribes & Law","under:Officials","Risk & Heat","Arrangements","Bribe Ledger","Dirty Ledger","dossier:Press Room"]],["Cases",["Cases","Evidence Board","Rats","Raids & Taps"]]];
+	const used=new Set();want.forEach(w=>{w[1]=w[1].filter(s=>all.includes(s));w[1].forEach(s=>used.add(s));});all.forEach(s=>{if(!used.has(s))want[0][1].push(s);});
+	M.splice(0,M.length,...want);SUBS.fin=M.map(m=>m[0]);
+	Object.keys(OLDSUB26).forEach(k=>{if(k.startsWith("fin|"))delete OLDSUB26[k];});M.forEach(m=>m[1].forEach(o=>OLDSUB26["fin|"+o]=m[0]));
+	Object.assign(OLDSUB26,{"fin|Overview":"The Books","fin|Loans & Investments":"Loans & Stocks","fin|Real Estate & Investments":"Loans & Stocks","fin|Officials":"Law","fin|Press Room":"Law","fin|Investigation":"Cases"});
+	/* Our Estates joins Trips and Voyages */
+	const S=MERGE26.crew.find(m=>m[0]==="Social life");if(S&&!S[1].includes("rep:Our Estates")){S[1].push("rep:Our Estates");OLDSUB26["crew|rep:Our Estates"]="Social life";}
+	ICON26["rep:Our Estates"]="🏡";TILE26["crew|rep:Our Estates"]=()=>{const n=((G.v43b||{}).homes||[]).length;return [n+" home"+(n===1?"":"s")];};
+	if(TUTOR["rep|Our Estates"])TUTOR["crew|rep:Our Estates"]=TUTOR["rep|Our Estates"];})();
+TUTOR["fin|The Books"]="The money, in one place. The Books keep three accounts apart: La Cattedrale's offshore money (dirty), the Holdings' clean money and Luis's own. LAUNDER on the Cattedrale box opens Laundering, where dirty money is washed into the Holdings through your fronts. The Budget shows a year in pillars, Monthly Overview the month line by line, Dirty Cash where the cash lies and what moves it.\nHover the Dirty or Clean number in the top bar for its card; click it for the full breakdown.";
+TUTOR["fin|Loans & Stocks"]="Borrowed money and invested money. Loans: what you owe, to whom, at what price, and what happens when a payment is missed. Stock Market: clean money put to work in shares. Real estate lives in Operations › Estate.";
+TUTOR["fin|Law"]="Everything that keeps the law off you. Bribes & Law is the payroll by agency and place; Officials lists every seat and who sits in it; Risk & Heat shows where the danger is; Arrangements are the standing deals; the Bribe Ledger and the Dirty Ledger are the two books nobody may ever find; the Press Room buys the headlines. A red tile needs you.";
+TUTOR["fin|Cases"]=TUTOR["fin|Cases"]||"The files the law keeps on you: the case list, the evidence board of suspects and links, the rats in open files, and the raids and taps you know about.";
+/* texts that still pointed at the Reputation tab */
+(()=>{const R=[["Reputation › Vacations › Our Estates","Family & Crew › Social life › Our Estates"],["Reputation › Vacations","Family & Crew › Social life"],["Reputation › Overview","the ⚖️ and ☠ numbers in the top bar"],["Reputation › Standing by place","the ⚖️ number's breakdown › Places"]];
+	Object.keys(TUTOR).forEach(k=>{let t=TUTOR[k];if(typeof t!=="string"||t.indexOf("Reputation ›")<0)return;R.forEach(([a,b])=>{t=t.split(a).join(b);});TUTOR[k]=t;});})();
+
+/* ---------- the number cards ---------- */
+function ms67(v){v=Math.round(+v||0);return `<b class="${v>0?"ok":v<0?"bad":""}">${v>0?"+":""}${money(v)}</b>`;}
+function spark67(v){if(v.length<2)return `<div class="sp53 e">The line starts after the first month closes.</div>`;const mn=Math.min(...v,0),mx=Math.max(...v,0),W=220,H=40,k=mx-mn||1;
+	const pts=v.map((y,i)=>`${(i*W/(v.length-1)).toFixed(1)},${(H-(y-mn)/k*H).toFixed(1)}`).join(" "),z=(H-(0-mn)/k*H).toFixed(1);
+	return `<svg class="sp53" viewBox="-2 -2 ${W+4} ${H+4}" preserveAspectRatio="none"><line x1="0" x2="${W}" y1="${z}" y2="${z}" class="z"/><polyline points="${pts}"/></svg><div class="spl53"><span>${v.length-1} month${v.length===2?"":"s"} ago</span><span>now</span></div>`;}
+function acc67(k){const a=k==="dirty"?"catt":"hold",E=now36(),A=acc36(E)[a],M=mo28(),srt=x=>x.slice().filter(r=>r[1]>0).sort((p,q)=>q[1]-p[1]);
+	const led=G.v36.led.slice(-V67.months),now=k==="dirty"?Math.round(G.dirty):Math.round(clean());
+	return {a,E,A,now,sofar:Math.round(A.e-A.s),last:k==="dirty"?M.dl:M.cl,inc:srt(A.i),out:srt(A.o),led,line:led.map(e=>e.e[a]).concat([now])};}
+function heat67(){const nb={},nl={};(G.own||[]).forEach(o=>{nb[o.dist]=(nb[o.dist]||0)+1;});(G.lines||[]).forEach(l=>{nl[l.dist]=(nl[l.dist]||0)+1;});
+	const rows=[...new Set(Object.keys(nb).concat(Object.keys(nl)))].filter(d=>G.heat&&G.heat[d]!=null).map(d=>{const p=findPlace(d),v=Math.round(G.heat[d]);return {d,n:p?p.n:d,v,lv:lv67(v),b:nb[d]||0,l:nl[d]||0};}).sort((a,b)=>b.v-a.v);
+	const top=rows[0]||{v:0,n:"—",lv:"calm"};return {rows,top,self:Math.round(G.heatSelf||0),fed:Math.round(G.heatFed||0)};}
+function lv67(v){return v>=V64.hot?"hot":v>=V64.wat?"wat":v>=V64.qui?"qui":"calm";}
+function ppl67(){const R=[],add=(ic,t,n,s,go,cnt)=>R.push({ic,t,n:Math.round(n)||0,s,go,cnt});let sc=0,cr=0;
+	try{(G.sc24.crews||[]).forEach(c=>{cr++;sc+=1+(c.dealers||[]).length+(c.lookout?1:0);});}catch(e){}
+	add("⛪","La Cattedrale's crew",G.crew.length,"made men, soldiers and associates on the books","crew|Crew",1);
+	add("🦴","Bone 17's corners",sc,cr+" street crew"+(cr===1?"":"s")+": leaders, dealers and lookouts","crew|Street Crews",1);
+	try{const A=G.v30.aff;add("🤝","Affiliates' men",A.reduce((s,a)=>s+(a.mem||0),0),A.length+" set"+(A.length===1?"":"s")+" flying our colours","under|Affiliates",0);}catch(e){}
+	try{const P=G.fam22.p,L=(Array.isArray(P)?P:Object.values(P)).filter(x=>x&&x.dd==null);add("🌳","The family",L.length,"living Virellis and in-laws — family, never soldiers","crew|Family",0);}catch(e){}
+	try{add("💼","Officials on the payroll",W2.bribes.filter(b=>onPay(b.id)).length,"seats that take our envelope","fin|under:Officials",0);}catch(e){}
+	try{const S=new Set();Object.values(G.staff||{}).forEach(a=>(Array.isArray(a)?a:Object.values(a||{})).forEach(n=>{if(typeof n==="string")S.add(n);}));add("🏛️","Posted in buildings",S.size,"of the crew, working a building right now","crew|Crews",0);}catch(e){}
+	return R;}
+function card67(k){const ft=`<div class="ft53">Click for the full breakdown</div>`,no=`<p class="e53">Nothing booked yet this month.</p>`;
+	if(k==="dirty"||k==="clean"){const X=acc67(k),row=(r,neg)=>`<div class="rw53"><span>${esc(r[0])}</span><b class="${neg?"bad":"ok"}">${money(neg?-r[1]:r[1])}</b></div>`;
+		return `<div class="hh53"><b>${k==="dirty"?"⛪ Dirty money":"⚖️ Clean money"}</b><span class="big53">${money(X.now)}</span></div>
+		<div class="kv53"><span>This month so far</span>${ms67(X.sofar)}<span>Last month</span>${X.last==null?"<b>—</b>":ms67(X.last)}${k==="dirty"?`<span>Washed this month</span><b>${money(X.E.wash||0)}</b>`:`<span>Luis's own account</span><b>${money(G.v36.luis||0)}</b>`}</div>
+		<h5>What brings it in · this month</h5>${X.inc.length?X.inc.slice(0,V67.top).map(r=>row(r)).join(""):no}
+		<h5>What takes it</h5>${X.out.length?X.out.slice(0,V67.top).map(r=>row(r,1)).join(""):no}
+		<h5>Twelve months</h5>${spark67(X.line)}
+		<div class="nx53">${k==="dirty"?"La Cattedrale's offshore money: it pays the street, the product and the envelopes. Wash it into the Holdings to build with it.":"The Holdings' money in the bank: it buys buildings, estates and shares, and it is the only money the law may see."}</div>${ft}`;}
+	if(k==="heat"){const H=heat67();
+		return `<div class="hh53"><b>🔥 Heat</b><span class="big53">${H.top.v}<small> / 100 · ${HL67[H.top.lv]}</small></span></div>
+		<div class="kv53"><span>Hottest place</span><b>${esc(H.top.n)}</b><span>On Luis himself</span><b>${H.self}</b><span>Federal</span><b>${H.fed}</b><span>Places we work in</span><b>${H.rows.length}</b></div>
+		<h5>Where it burns</h5>${H.rows.length?H.rows.slice(0,V67.top).map(r=>`<div class="rw53"><span>${esc(r.n)} · ${HL67[r.lv].toLowerCase()}</span><b>${r.v}</b></div>`).join(""):`<p class="e53">No buildings or lines yet: nobody is looking.</p>`}
+		<div class="nx53">Heat rises with open dealing, violence and raids; it cools with time, quiet months and officials on the payroll. From ${V64.hot} a place is HOT: raids and cases follow.</div>${ft}`;}
+	const P=ppl67(),tot=people47();
+	return `<div class="hh53"><b>👥 People</b><span class="big53">${num(tot)}</span></div>
+		<div class="kv53"><span>Counted in the number</span><b>crew + corners</b></div>
+		<h5>Who they are</h5>${P.map(r=>`<div class="rw53"><span>${r.ic} ${esc(r.t)}${r.cnt?"":" ·"}</span><b>${num(r.n)}</b></div>`).join("")}
+		<div class="nx53">The number counts the people who work for you every day: La Cattedrale's crew and Bone 17's corners. The lines marked · stand around them.</div>${ft}`;}
+function full67(k){let body="",foot="",o={};const go=(t,l,c)=>btn62(l,c||"","",`data-go67="${t}"`);
+	if(k==="dirty"||k==="clean"){const X=acc67(k),tot=a=>a.reduce((s,r)=>s+r[1],0),list=(a,neg)=>a.length?a.map(r=>li62({t:esc(r[0]),v:money(neg?-r[1]:r[1]),lv:neg?"hot":"calm",w:100*r[1]/(tot(a)||1)})).join(""):`<p class="e67">Nothing booked yet this month.</p>`;
+		o={ic:k==="dirty"?"⛪":"⚖️",kick:"THE NUMBER · "+mon36(X.E.k).toUpperCase()+" SO FAR",title:(k==="dirty"?"Dirty money":"Clean money")+" — the breakdown"};
+		body=`<div class="top67">${st67("ON HAND",money(X.now))}${st67("THIS MONTH SO FAR",ms67(X.sofar))}${st67("LAST MONTH",X.last==null?"—":ms67(X.last))}${k==="dirty"?st67("WASHED THIS MONTH",money(X.E.wash||0)):st67("LUIS'S OWN ACCOUNT",money(G.v36.luis||0))}</div>
+			<div class="g67"><div>${k62("WHAT BRINGS IT IN · "+money(tot(X.inc)))}${list(X.inc)}</div><div>${k62("WHAT TAKES IT · "+money(-tot(X.out)))}${list(X.out,1)}</div></div>
+			${k62("MONTH BY MONTH")}${X.led.length?T(["Month","In","Out","End of the month","Result"],X.led.slice().reverse().map(E=>{const A=acc36(E)[X.a],r=A.e-A.s;return [`<b>${mon36(E.k)}</b>`,money(A.ti),money(-A.to),money(A.e),ms67(r)];})):`<p class="e67">The first month closes on the 1st.</p>`}`;
+		foot=go("fin|The Books","📒 The Books","gold")+(k==="dirty"?go("fin|Laundering","🧼 Laundering")+go("fin|Dirty Cash","💰 Dirty Cash"):go("fin|The Budget","🥧 The Budget"));}
+	else if(k==="heat"){const H=heat67();o={ic:"🔥",kick:"THE NUMBER · "+HL67[H.top.lv],title:"Heat — the breakdown"};
+		body=`<div class="top67">${st67("HOTTEST PLACE",H.top.v+" · "+esc(H.top.n))}${st67("ON LUIS HIMSELF",H.self)}${st67("FEDERAL",H.fed)}${st67("PLACES WE WORK IN",H.rows.length)}</div>
+			${k62("EVERY PLACE · CLICK ONE TO SEE IT ON THE MAP")}<div class="l67">${H.rows.length?H.rows.map(r=>li62({ic:"📍",t:esc(r.n),s:`${HL67[r.lv]} · ${r.b} building${r.b===1?"":"s"} · ${r.l} line${r.l===1?"":"s"}`,v:r.v,lv:r.lv==="qui"?"gold":r.lv,w:r.v,attr:`data-d67="${esc(r.d)}"`})).join(""):`<p class="e67">No buildings or lines yet: nobody is looking.</p>`}</div>
+			<p class="n67">Heat rises with open dealing, violence and raids. It cools with time, quiet months and officials on the payroll. From ${V64.wat} a place is watched, from ${V64.hot} it is HOT: raids and cases follow.</p>`;
+		foot=go("fin|Risk & Heat","🌡️ Risk &amp; Heat","gold")+go("fin|Bribes & Law","💼 Bribes &amp; Law")+go("fin|Cases","📁 Cases");}
+	else{const P=ppl67();o={ic:"👥",kick:"THE NUMBER",title:"People — the breakdown"};
+		body=`<div class="top67">${st67("PEOPLE",num(people47()))}${P.slice(0,3).map(r=>st67(r.t.toUpperCase(),num(r.n))).join("")}</div>
+			${k62("WHO THEY ARE · CLICK A LINE TO OPEN ITS PAGE")}<div class="l67">${P.map(r=>li62({ic:r.ic,t:esc(r.t)+(r.cnt?" "+chip62("counted","gold"):""),s:esc(r.s),v:num(r.n),lv:r.cnt?"gold":"calm",attr:`data-go67="${r.go}"`})).join("")}</div>
+			<p class="n67">The number in the top bar counts the people who work for you every day: La Cattedrale's crew and Bone 17's corners.</p>`;
+		foot=go("crew|Roster","👥 The roster","gold")+go("crew|Recruit","＋ Recruit");}
+	const m=pop62("n67:"+k,Object.assign(o,{w:980,cls:"f67",body,foot:foot+btn62("Close","","cl67")}));
+	m.querySelector("#cl67").onclick=()=>m.classList.remove("on");
+	m.querySelectorAll("[data-go67]").forEach(b=>b.onclick=()=>{const [t,s]=b.dataset.go67.split("|");try{STK32.length=0;}catch(e){}m.classList.remove("on");manage(t,s);});
+	m.querySelectorAll("[data-d67]").forEach(b=>b.onclick=()=>{try{STK32.length=0;}catch(e){}m.classList.remove("on");showOnMap(b.dataset.d67);});}
+function st67(l,v){return `<div class="s67">${k62(l)}<b>${v}</b></div>`;}
+full67=stack32(full67,k=>"n67:"+k);
+{const _c=card53;card53=function(sc){return String(sc).indexOf("n67|")===0?card67(String(sc).slice(4)):_c.apply(this,arguments);};
+const _f=full53;full53=function(sc){if(String(sc).indexOf("n67|")===0)return full67(String(sc).slice(4));const r=_f.apply(this,arguments);
+	/* the five traits lived on Reputation › Overview: they close the name's breakdown */
+	try{if(String(sc).indexOf("name|")===0){const bd=$("#modal .bd53");if(bd&&!bd.querySelector(".tr67")){const h=ORIG26.pages.rep("Overview"),i=h.indexOf("The five traits");if(i>0){const j=h.lastIndexOf("<h3",i);if(j>0){const d=document.createElement("div");d.className="tr67";d.innerHTML=h.slice(j);bd.appendChild(d);}}}}}catch(e){}return r;};}
+/* the top bar: every number carries its card; heat is back */
+function top67(){if(MAPWIN)return;const I=$("#info47");if(!I)return;
+	const set=(sel,k)=>{const e=I.querySelector(sel);if(!e)return;if(e.dataset.r53!==k){e.dataset.r53=k;e.classList.add("r53");}if(e.title)e.removeAttribute("title");if(e.dataset.tip47!=null)delete e.dataset.tip47;};
+	set(".stat.dirty","n67|dirty");set(".stat.clean","n67|clean");
+	if(!I.querySelector(".stat.heat67")){const p=I.querySelector(".stat.ppl47"),h=document.createElement("div");h.className="stat heat67 r53";h.dataset.r53="n67|heat";h.innerHTML=`<span>🔥 Heat</span><b id="sHeat67"></b>`;if(p)I.insertBefore(h,p);else I.appendChild(h);}
+	set(".stat.ppl47","n67|ppl");
+	const b=$("#sHeat67");if(b){let H;try{H=heat67().top;}catch(e){H={v:0,lv:"calm"};}const t=H.v+"|"+H.lv;if(b.dataset.v!==t){b.dataset.v=t;b.innerHTML=`<span style="color:${HC67[H.lv]}">${H.v}</span> <small>${HL67[H.lv]}</small>`;}}}
+/* the pinned Path card sits between the Needs row and the numbers, and gives way when the numbers grow */
+let PW67="";function path67(){const P=$("#path59"),I=$("#info47");if(!P||!I)return;const k=I.textContent.length+"|"+innerWidth;if(k===PW67)return;PW67=k;const x0=($("#plus47")||{getBoundingClientRect:()=>({right:1220})}).getBoundingClientRect().right+16,w=Math.floor(I.getBoundingClientRect().left-x0-16);
+	P.style.left=x0+"px";P.style.width=Math.max(0,Math.min(w,520))+"px";P.classList.toggle("off67",w<240);}
+{const _rt=renderTop;renderTop=function(){const r=_rt.apply(this,arguments);try{top67();path67();}catch(e){console.warn("v67 top",e);}return r;};}
+
+/* ---------- Finances: LAUNDER on the Cattedrale box ---------- */
+function sec67(){const s=G.ui.sub.fin,m=merged26("fin",s);if(!m)return "";const k=(G.ui.sec26||{})["fin|"+s];return m[1].includes(k)?k:m[1][0];}
+{const _b=PAGE_BIND.fin;PAGE_BIND.fin=function(s){const r=_b?_b.apply(this,arguments):undefined;try{if(!MAPWIN&&G.ui.sub.fin==="The Books"&&sec67()==="The Books"){const v=$("#v-fin"),c=v&&v.querySelector(".v9sum > *");
+	if(c&&!c.querySelector("#ln67")){c.classList.add("lb67");c.insertAdjacentHTML("beforeend",`<button class="buy g" id="ln67" data-tip="Wash dirty money into the Holdings through your fronts.">🧼 LAUNDER</button>`);c.querySelector("#ln67").onclick=e=>{e.stopPropagation();manage("fin","Laundering");};}}}catch(e){console.warn("v67 books",e);}return r;};}
+
+/* ---------- the Reputation tab leaves the rail; old names land in the new home ---------- */
+function repHome67(sub){sub=sub||"Overview";if(sub==="Our Estates"||sub==="rep:Our Estates")return manage("crew","rep:Our Estates");
+	if(/^(Trips|Voyages|Vacations|Activities)/.test(sub))return manage("rep",sub);
+	G.ui.t53=/place/i.test(sub)?"pl":"kind";full53("name|L");}
+{const _mg=manage;manage=function(tab,sub){if(!MAPWIN){G.ui.sec26=G.ui.sec26||{};
+	if(tab==="rep"){if(!sub||/^(Overview|Standing)/.test(sub))return repHome67(sub);if(sub==="Our Estates"){tab="crew";sub="rep:Our Estates";}}
+	else if(tab==="crew"&&sub==="Our Estates")sub="rep:Our Estates";
+	else if(tab==="fin"){
+		if(sub==="Overview"||sub==="The Books"){sub="The Books";G.ui.sec26["fin|The Books"]="The Books";}
+		else if(sub==="Loans & Investments"||sub==="Loans & Stocks")sub="Loans";
+		else if(sub==="Law")sub="Bribes & Law";
+		else if(sub==="Press Room")sub="dossier:Press Room";
+		else if(sub==="Investigation"||sub==="Cases"){sub="Cases";G.ui.sec26["fin|Cases"]="Cases";}}}
+	return _mg.call(this,tab,sub);};
+const _sh=showTab;showTab=function(id){if(id==="rep"&&!MAPWIN){if(typeof soc65==="function"&&G.ui.sub.crew==="Social life"&&/^rep:/.test(sec65()))return _sh.call(this,"crew");return repHome67(G.ui.sub.rep==="Our Estates"?"Our Estates":"Overview");}return _sh.call(this,id);};}
+{const _up=upgrade;upgrade=function(o){o=_up(o);try{const u=o.ui||{};if(u.tab==="rep")u.tab="map";if(u.sub){const s=u.sub.fin,S=u.sec26=u.sec26||{};
+	if(s==="Overview"){u.sub.fin="The Books";if(S["fin|Overview"])S["fin|The Books"]=S["fin|Overview"];}
+	else if(s==="Laundering"){u.sub.fin="The Books";S["fin|The Books"]="Laundering";}
+	else if(s==="Loans & Investments"){u.sub.fin="Loans & Stocks";if(S["fin|Loans & Investments"])S["fin|Loans & Stocks"]=S["fin|Loans & Investments"];}
+	else if(s==="Bribes & Law"){u.sub.fin="Law";if(S["fin|Bribes & Law"])S["fin|Law"]=S["fin|Bribes & Law"];}}}catch(e){}return o;};}
+/* ===== end v67 ===== */
+
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -23844,6 +23987,25 @@ body.v47 #al47{overflow:visible;max-width:calc(50% - 200px)}
 #dc66 .dcf66{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 @media (prefers-reduced-motion:reduce){#dc66{transition:none}}
 /* end v66 css */
+/* v67: finances */
+#tabs button[data-tab="rep"]{display:none!important}
+#info47 .stat.r53{cursor:pointer}
+#info47 .stat.heat67 small{font-size:11px;letter-spacing:1px;opacity:.9}
+.p62.f67 .top67{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.p62.f67 .s67{padding:10px 12px;border:1px solid #6b5527;border-radius:6px;background:#0006;min-width:0}
+.p62.f67 .s67>b{display:block;margin-top:4px;font:700 22px "Courier New",monospace;color:#f1e3bd;overflow-wrap:anywhere}
+.p62.f67 .g67{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px}.p62.f67 .g67>div{min-width:0}
+.p62.f67 .l67 [data-d67],.p62.f67 .l67 [data-go67]{cursor:pointer}
+.p62.f67 .l67 [data-d67]:hover,.p62.f67 .l67 [data-go67]:hover{filter:brightness(1.25)}
+.p62.f67 .e67,.p62.f67 .n67{margin:8px 0;font:15px Georgia,serif;color:#e8d9b8}
+.p62.f67 table{width:100%}
+.lb67{position:relative}.lb67 #ln67{display:block;margin-top:6px}
+.tr67{margin-top:14px}
+@media (prefers-reduced-motion:reduce){#info47 .stat.heat67{transition:none}}
+body.v47 #info47 .stat.ppl47.r53{display:flex!important}
+body.v47 #path59{left:1236px;transform:none;width:400px}body.v47 #path59.off67{display:none!important}
+.r53 .tr67{padding-bottom:8px}
+/* end v67 css */
 </style>
 </body>
 </html>

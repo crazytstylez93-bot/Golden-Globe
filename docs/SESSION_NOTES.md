@@ -941,3 +941,13 @@ Nothing new in the game. Every failing check was traced to "the game is wrong" o
 - **Needs-only tiles:** the Ambitious tile was red for a plain count — fixed.
 - **Tests:** new `v66.js` (30 checks). Updated: `v31`, `v34`, `v39`. Whole battery green.
 - Not done (for v69): Relations is still four tiles, not one merged table; the Connections Board is a tile, not a popup; the cartel contacts are not a tile popup.
+
+## Session 27 (6 Dec 2026) — v67 Finances, v68 One choice a month (chat 4 of 5)
+
+**v67 Finances** (REORG_PLAN step 7; a block before `boot();`, no new saved state).
+- **Four sub-tabs:** The Books · Loans & Stocks · Law · Cases; all 18 sections kept, none in two places. Laundering and Dirty Cash joined The Books; a 🧼 LAUNDER button sits on the Cattedrale box. Old names (`Overview`, `Laundering`, `Loans & Investments`, `Bribes & Law`, `Officials`, `Press Room`) land in the new home; old saves are renamed in `upgrade`.
+- **The Reputation tab is gone** (CSS hides the button; `manage("rep",…)` and `showTab("rep")` are redirected by `repHome67`): Overview and Standing by place open the name's breakdown (`full53("name|L")`, Places tab for the second); the five traits from the old Overview are appended to that breakdown (`.tr67`); Our Estates is the cross section `rep:Our Estates` in Family & Crew › Social life. Tutorial texts that pointed at "Reputation › …" are rewritten at start-up.
+- **Number cards:** `card53` / `full53` wrapped for the scopes `n67|dirty`, `n67|clean`, `n67|heat`, `n67|ppl` (`card67`, `full67` through `stack32` in the `pop62` frame, `.f67`). Money: on hand, month so far, last month, what brings it in and what takes it (from `acc36(now36())`), a twelve-month line and a month table. Heat: `heat67()` (every place we work in, hottest first; a row shows it on the map). People: `ppl67()` (crew and corners counted; affiliates, family, officials, posted staff beside them; a row opens its page).
+- **Top bar:** `top67` (from the `renderTop` wrapper) puts `data-r53` on Dirty and Clean, adds 🔥 Heat (`#sHeat67`) and shows People again; `path67` keeps the pinned Path card between the Needs row and the numbers.
+- **Tests:** new `v67.js` (31 checks). Updated for the moved pages: `v36`, `v41`, `v43b`, `v43c`, `v47`, `v62`, `v65`, `v66`. Whole battery green.
+- Not done (for v69): Cases is still four tiles (the board, rats and raids do not open from a case yet); the two ledgers are tiles, not tile popups.

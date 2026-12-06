@@ -8,7 +8,7 @@ await p.goto('file:///home/user/Golden-Globe/GOLDEN_GLOBE.html');await p.waitFor
 await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.remove("on");pause();storyShow=function(){};celebrate=function(){};pay59=function(){};G.cash+=5e6;G.dirty+=2e6;});
 const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);let r;
 
-r=await p.evaluate(()=>{const all=[].concat(...MERGE26.under.map(m=>m[1]));return {subs:SUBS.under.join("|"),dup:all.length-new Set(all).size,off:all.includes("Officials"),fin:MERGE26.fin.find(m=>m[0]==="Bribes & Law")[1].includes("under:Officials"),tut:SUBS.under.every(s=>TUTOR["under|"+s])};});
+r=await p.evaluate(()=>{const all=[].concat(...MERGE26.under.map(m=>m[1]));return {subs:SUBS.under.join("|"),dup:all.length-new Set(all).size,off:all.includes("Officials"),fin:/* v67: Bribes & Law is a section of Law */MERGE26.fin.find(m=>m[0]==="Law")[1].includes("under:Officials"),tut:SUBS.under.every(s=>TUTOR["under|"+s])};});
 ok(r.subs==="Streets|Who's Who|Relations|The Plug","four sub-tabs: "+r.subs);ok(r.dup===0&&!r.off&&r.fin,"nothing in two places; Officials live in Finances › Bribes & Law");ok(r.tut,"every sub-tab has its tutorial text");
 
 r=await p.evaluate(()=>{const out=[];MERGE26.under.forEach(m=>m[1].forEach(o=>{manage("under",o);const v=$("#v-under");out.push({o,sub:G.ui.sub.under,want:m[0],sec:G.ui.sec26["under|"+m[0]],len:v.innerHTML.length,ii:!!v.querySelector("h2 .ii.tut"),wide:document.documentElement.scrollWidth>innerWidth});}));return out;});
@@ -42,7 +42,7 @@ ok(r.more===Math.min(120,r.total)&&r.biker===r.bk&&r.biker>0&&r.found>=1,"Show m
 ok(r.tbl==="Biker Clubs"&&r.alb==="Cards"&&r.cd==="Organisations"&&r.g==="gang/table"&&r.land==="Organisations"&&r.plus===1,"the view switch and old links; the list ends with the ＋ box");
 
 /* Officials under Finances */
-r=await p.evaluate(()=>{manage("under","Officials");const v=$("#v-fin");const o={tab:G.ui.tab,sec:G.ui.sec26["fin|Bribes & Law"],len:v.innerHTML.length,ii:!!v.querySelector("h2 .ii.tut")};const b=v.querySelector("[data-off34]");if(b){b.click();o.pop=$("#modal").classList.contains("on");$("#modal").classList.remove("on");}
+r=await p.evaluate(()=>{manage("under","Officials");const v=$("#v-fin");const o={tab:G.ui.tab,/* v67 */sec:G.ui.sec26["fin|Law"],len:v.innerHTML.length,ii:!!v.querySelector("h2 .ii.tut")};const b=v.querySelector("[data-off34]");if(b){b.click();o.pop=$("#modal").classList.contains("on");$("#modal").classList.remove("on");}
 	o.ids=!!document.getElementById("v-under")&&!!document.getElementById("v-fin")&&!document.getElementById("v-under-x66");renderPage("under");o.still=G.ui.tab;manage("fin","Bribes & Law");o.bl=G.ui.tab+"/"+G.ui.sub.fin;return o;});
 ok(r.tab==="fin"&&r.sec==="under:Officials"&&r.len>3000&&r.ii&&r.pop&&r.ids&&r.still==="fin","Officials open and work under Finances › Bribes & Law "+JSON.stringify(r));
 

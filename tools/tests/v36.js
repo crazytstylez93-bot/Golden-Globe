@@ -10,7 +10,7 @@ const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);let r;
 const page=(tab,s)=>p.evaluate(([tab,s])=>{G.ui.sub[tab]=OLDSUB26[tab+"|"+s]||s;G.ui.sec26=G.ui.sec26||{};G.ui.sec26[tab+"|"+G.ui.sub[tab]]=s;showTab(tab);renderPage(tab);return $("#v-"+tab).textContent;},[tab,s]);
 const run=n=>p.evaluate(n=>{for(let i=0;i<n;i++){G.t+=1;dayTick(Math.floor(G.t));}},n);
 /* 1. a new game: three accounts, the month open */
-r=await p.evaluate(()=>({v:!!G.v36,cur:G.v36.cur,luis:G.v36.luis,secs:[merged26("fin","Overview")[1][0],merged26("under","The Plug")[1],merged26("ops","The Flow")[1]],tut:["fin|The Books","under|Deal Book","ops|Distribution","ops|Drug Prices"].every(k=>TUTOR[k])}));
+r=await p.evaluate(()=>({v:!!G.v36,cur:G.v36.cur,luis:G.v36.luis,secs:[/* v67: Overview is The Books */merged26("fin","The Books")[1][0],merged26("under","The Plug")[1],merged26("ops","The Flow")[1]],tut:["fin|The Books","under|Deal Book","ops|Distribution","ops|Drug Prices"].every(k=>TUTOR[k])}));
 console.log(JSON.stringify(r.secs));ok(r.v&&r.cur&&r.cur.k===2025*12+10&&r.luis===0,"G.v36 with the month of November 2025 open, Luis at $0");
 ok(r.secs[0]==="The Books"&&r.secs[1].includes("Deal Book")&&r.secs[2].includes("Distribution")&&r.secs[2].includes("Drug Prices"),"sections: The Books first, Deal Book, Distribution, Drug Prices");ok(r.tut,"tutorial ⓘ on the four new sections");
 /* 2. transfers */

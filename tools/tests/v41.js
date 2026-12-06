@@ -13,7 +13,7 @@ console.log(JSON.stringify(r));ok(r.patrolL<8&&r.patrolF===0&&r.detF<=.5&&r.sgtF
 r=await p.evaluate(()=>{const c={both:0,bribe:0,bm:0,none:0};W2.bribes.forEach(b=>c[kind41(b)]++);return c;});
 console.log(JSON.stringify(r));ok(r.both>r.bribe&&r.bribe>0&&r.bm>0&&r.none>0,"not everyone can be bribed or blackmailed");
 /* 3. the Bribes & Law page in blocks, filters turn red TBA */
-r=await p.evaluate(()=>{G.ui.sub.fin="Bribes & Law";G.ui.sec26=G.ui.sec26||{};G.ui.sec26["fin|Bribes & Law"]="Bribes & Law";showTab("fin");renderPage("fin");const v=$("#v-fin");
+r=await p.evaluate(()=>{/* v67: the sub-tab is Law */G.ui.sub.fin="Law";G.ui.sec26=G.ui.sec26||{};G.ui.sec26["fin|Law"]="Bribes & Law";showTab("fin");renderPage("fin");const v=$("#v-fin");
 	const blocks=[...v.querySelectorAll("details.bl41 summary b")].map(x=>x.textContent);G.ui.bf41={c:"eu",s:"",ci:"",d:"",k:"all",q:""};renderPage("fin");const tba=$$("#v-fin .pf41.tba").length;
 	G.ui.bf41={c:"na",s:"California",ci:"Los Angeles",d:"",k:"all",q:""};renderPage("fin");return {blocks,tba,w:document.documentElement.scrollWidth,tut:!!TUTOR["fin|Bribes & Law"]};});
 console.log(JSON.stringify(r));ok(r.blocks.includes("Police Department")&&r.blocks.includes("Courthouse"),"agency blocks (Police Department, Courthouse …)");ok(r.tba===3,"Europe: state, city and district turn red TBA");ok(r.w<=2560,"no sideways scroll ("+r.w+")");
@@ -45,7 +45,7 @@ r=await p.evaluate(()=>{const L=W2.bribes.filter(b=>b.role==="patrol"&&b.scope==
 console.log(JSON.stringify(r));ok(r.d0>0&&r.mo>=2&&r.mon>=2&&r.rec>=r.n,"the Bribe Ledger: first month and every month ("+r.mo+" months)");
 r=await p.evaluate(()=>{const b=W2.bribes.find(x=>x.role==="patrol"&&x.scope==="d:sla"&&onPay(x.id));G.v41.led[k41(b)].mo=12;return {w:mat41(b).filter(f=>f.s==="ledger").map(f=>f.w)[0]};});
 ok(r.w===2,"twelve months of envelopes is material +2");
-r=await p.evaluate(()=>{G.ui.sec26["fin|Bribes & Law"]="Bribe Ledger";renderPage("fin");const v=$("#v-fin"),a=v.querySelectorAll("table tr").length;$$("#v-fin [data-lv41]")[1].click();const m=$$("#v-fin table tr").length;$$("#v-fin [data-lv41]")[2].click();const e=$$("#v-fin table tr").length;
+r=await p.evaluate(()=>{G.ui.sec26["fin|Law"]="Bribe Ledger";renderPage("fin");const v=$("#v-fin"),a=v.querySelectorAll("table tr").length;$$("#v-fin [data-lv41]")[1].click();const m=$$("#v-fin table tr").length;$$("#v-fin [data-lv41]")[2].click();const e=$$("#v-fin table tr").length;
 	return {a,m,e,t:/Bribe Ledger/.test(v.innerText),tut:!!TUTOR["fin|Bribe Ledger"]};});
 console.log(JSON.stringify(r));ok(r.t&&r.a>2&&r.m>2&&r.e>2&&r.tut,"Bribe Ledger page: per person, per month, every envelope");
 await p.evaluate(()=>{$$("#v-fin [data-lv41]")[0].click();});await p.screenshot({path:'shots/v41_ledger.png'});

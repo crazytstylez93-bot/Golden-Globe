@@ -1,4 +1,6 @@
-# Golden Globe — Handover (Session 26, v63–v66 on the work branch, 6 Dec 2026)
+# Golden Globe — Handover (Session 27, v63–v67 on the work branch, 6 Dec 2026)
+
+**State (Session 27 — newest):** **v67 Finances is built and pushed on the work branch `ccr-28ae8aa6-s9ns9j`, not merged** (v63–v66 are there too). Finances has four sub-tabs: The Books (with Laundering and Dirty Cash) · Loans & Stocks · Law (with the Officials and the Press Room) · Cases. The Reputation tab is gone: nine tabs on the rail; its pages are the ⚖️ / ☠ number cards, the map panel and Family & Crew › Social life › Our Estates. Every number in the top bar (Dirty, Clean, Legal, Underworld, Heat, People) has a hover card and a click breakdown. Next: **v68 One choice a month + small rewards**.
 
 **State (Session 26, later — newest):** chats 2 and 3 of 5 are done in one session; **v65 Family & Crew, v65b (dinner every second month, feast once a quarter) and v66 Underworld are built and pushed on the work branch `ccr-28ae8aa6-s9ns9j`, not merged** (v63 and v64 are there too). Underworld has four sub-tabs: Streets (one district at a time) · Who's Who (one roster of every organisation) · Relations · The Plug; Officials moved to Finances › Bribes & Law. The LA map has the district card (hover, click to pin) and the ⚖️ Officials layer. The Recruit Well is the ＋ box at the end of the recruit pool. Next: **v67 Finances + v68 One choice a month** in a new chat.
 
@@ -49,7 +51,7 @@ Build new popups with the v62 helpers (`pop62`, `chip62`, `ring62`, `bar62`, `li
 | 1 (25) | **v64 The calm main screen** ✅ built | The monthly briefing on the 1st, and "Needs you" instead of 20+ badges |
 | 2 (26) | **v65 Family & Crew** ✅ built | REORG_PLAN step 5, plus the page rules: cards, two-line text, empty page → next step |
 | 3 (26) | **v66 Underworld** ✅ built | REORG_PLAN step 6, plus the district card on the map and the officials map |
-| 4 (28) | **v67 Finances** | REORG_PLAN step 7, number cards for money, heat and people, and the Reputation tab removed |
+| 4 (27) | **v67 Finances** ✅ built | REORG_PLAN step 7, number cards for money, heat and people, and the Reputation tab removed |
 | 4 (28) | **v68 One choice a month + small rewards** | The Don's monthly decision; money that counts up, stamps, a gold flash |
 | 5 (29) | **v69 The look pass, round 2** | Old popups into the v62 frame; Operations, Logistics, Missions, Codex and Menu checked against the six rules |
 | 5 (29) | **v70 Balance and the first hour** | Play the first two game years; tune the Path, prices and rewards; the new-player flow |
@@ -127,6 +129,12 @@ Build new popups with the v62 helpers (`pop62`, `chip62`, `ring62`, `bar62`, `li
 - **Done when:** the owner has played the first hour and agrees.
 
 ## Open points — check these first
+
+**000000. Session 27 (check in the game)**
+- [ ] **v67 Finances:** four sub-tabs (The Books · Loans & Stocks · Law · Cases). Is LAUNDER on the Cattedrale box enough, or should Laundering be a popup?
+- [ ] **v67 the top bar:** Heat and People are back, each with a card. Is "the hottest place we work in" the right Heat number?
+- [ ] **v67 Reputation:** the tab is gone; the five traits now close the name's breakdown. Anything missed from the old Overview page?
+- [ ] **v67 not done:** Cases is still four tiles (board, rats and raids do not open from a case); the two ledgers are tiles, not popups — wanted in v69?
 
 **00000. Session 26 (check in the game)**
 - [ ] **v66 Streets:** Street Crews and Affiliates show one district (the DISTRICT drop-down; it starts on the district picked on the map). Right default? "Every district" is still there.
@@ -316,7 +324,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 ## After each request, update
 
-1. **Game change:** smallest safe change as a new version block in `GOLDEN_GLOBE.html` (next: **v67**, a new block placed just before `boot();` at the end of the last game script, after v58; wrap older functions, never rewrite them). The v25–v31 blocks were built from scratch files that are gone — edit the HTML directly from now on. New state gets a default in `newState` and in `upgrade` (old saves must load by themselves).
+1. **Game change:** smallest safe change as a new version block in `GOLDEN_GLOBE.html` (next: **v68**, a new block placed just before `boot();` at the end of the last game script, after v58; wrap older functions, never rewrite them). The v25–v31 blocks were built from scratch files that are gone — edit the HTML directly from now on. New state gets a default in `newState` and in `upgrade` (old saves must load by themselves).
 2. **Test** in headless Chromium from `file://` (main window and `#map` window): no page errors on any tab, the changed screens screenshotted, a month run (`dayTick` over 30+ days), an old-save load. Check speed after big changes (open < 1 s; a day ≈ 3 ms early, < 40 ms at 19,000 people; maps 55–60 fps) with `tools/tests/audit30.js` for a heavy game.
 3. **Pages:** every new page follows the Bribes & Law pattern and has a TUTOR ⓘ entry (`TUTOR["tab|Sub"]`); new actions started in the map window go through `CMDS`.
 4. **Docs:** add a `## Session N` entry to `docs/SESSION_NOTES.md`; dated decisions to `docs/DECISIONS.md`; the touched section of `docs/DESIGN.md`; GOLDEN_RULES only for a new rule.

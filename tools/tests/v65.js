@@ -9,7 +9,7 @@ await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click(
 const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);let r;
 
 r=await p.evaluate(()=>{const all=[].concat(...MERGE26.crew.map(m=>m[1])),rep=[].concat(...MERGE26.rep.map(m=>m[1]));
-	return {subs:SUBS.crew.join("|"),rep:SUBS.rep.join("|"),dup:all.length-new Set(all).size,both:all.filter(s=>rep.includes(s.replace(/^rep:/,""))).length,act:rep.some(s=>/Activities/.test(s)),luis:all.includes("Luis"),tut:SUBS.crew.every(s=>TUTOR["crew|"+s])&&SUBS.rep.every(s=>TUTOR["rep|"+s])};});
+	return {subs:SUBS.crew.join("|"),rep:SUBS.rep.join("|"),dup:all.length-new Set(all).size,/* v67: Our Estates is shown in Social life; the Reputation tab is hidden */both:all.filter(s=>s!=="rep:Our Estates"&&rep.includes(s.replace(/^rep:/,""))).length,act:rep.some(s=>/Activities/.test(s)),luis:all.includes("Luis"),tut:SUBS.crew.every(s=>TUTOR["crew|"+s])&&SUBS.rep.every(s=>TUTOR["rep|"+s])};});
 ok(r.subs==="Family|Organisation|People|Recruiting|Social life","five sub-tabs: "+r.subs);
 ok(r.rep==="Overview|Standing by place|Our Estates","Reputation keeps "+r.rep);
 ok(r.dup===0&&r.both===0&&!r.act&&!r.luis,"nothing in two places, no Luis section");ok(r.tut,"every sub-tab has its tutorial text");
@@ -55,12 +55,12 @@ r=await p.evaluate(()=>{manage("crew","Calendar");const v=()=>$("#v-crew");const
 	v().querySelector('.cal65 [data-go65="rep:Trips"]').click();o.trips=G.ui.sec26["crew|Social life"];o.pl=v().querySelectorAll("[data-pl43b]").length;
 	const f=v().querySelector("[data-f43b]");if(f)f.click();o.tab=G.ui.tab;o.pl2=v().querySelectorAll("[data-pl43b]").length;o.ids=!!document.getElementById("v-rep")&&!!document.getElementById("v-crew")&&!document.getElementById("v-rep-x65");
 	manage("rep","Voyages");o.voy=G.ui.tab+"/"+G.ui.sec26["crew|Social life"];manage("rep","Activities");o.act=G.ui.tab+"/"+G.ui.sec26["crew|Social life"];o.actp=v().innerHTML.length>5000;
-	manage("rep","Vacations");o.vac=G.ui.tab+"/"+G.ui.sec26["crew|Social life"];manage("rep","Standing & Activities");o.st=G.ui.tab+"/"+G.ui.sub.rep;manage("rep","Our Estates");o.est=G.ui.tab+"/"+G.ui.sub.rep+"/"+$("#v-rep").innerHTML.length;return o;});
+	manage("rep","Vacations");o.vac=G.ui.tab+"/"+G.ui.sec26["crew|Social life"];/* v67: the breakdown popup and Social life */$("#modal").classList.remove("on");manage("rep","Standing & Activities");o.st=$("#modal").classList.contains("on")&&/breakdown/.test($("#modal").innerText)?"popup":"none";$("#modal").classList.remove("on");manage("rep","Our Estates");o.est=G.ui.tab+"/"+G.ui.sec26["crew|Social life"]+"/"+$("#v-crew").innerHTML.length;return o;});
 console.log(JSON.stringify(r));
 ok(r.rows>=4&&r.sum===5&&r.din,"the calendar lists what is coming (Mass, the dinner, the ＋ rows)");
 ok(r.trips==="rep:Trips"&&r.pl===50&&r.tab==="crew"&&r.pl2>0&&r.ids,"Trips works under Social life (filters redraw the crew page, ids restored)");
 ok(r.voy==="crew/rep:Voyages"&&r.act==="crew/Activities"&&r.actp&&r.vac==="crew/rep:Trips","Reputation's old links land in Social life");
-ok(r.st==="rep/Standing by place"&&/^rep\/Our Estates\/\d{3,}/.test(r.est),"Reputation's own pages still open");
+ok(r.st==="popup"&&/^crew\/rep:Our Estates\/\d{3,}/.test(r.est),"Reputation's own pages open in their new home (v67)");
 
 /* a booked trip shows in the calendar */
 r=await p.evaluate(()=>{const t=Math.floor(G.t);G.v43b.trips.push({id:"tX",k:"trip",n:"Test in Rome",ic:"🧳",day:t+5,len:4,st:"set",who:["Luis Virelli"],si:[]});G.v44.wed.push({a:"Nico Virelli",b:"Anna Test",day:t+9,id:"w1"});manage("crew","Calendar");const tx=$("#v-crew .cal65").textContent;const tile=tile26("crew","Calendar");G.v43b.trips.pop();G.v44.wed.pop();return {trip:/Test in Rome/.test(tx),wed:/Wedding/.test(tx),tile:tile.v,hot:tile.hot};});

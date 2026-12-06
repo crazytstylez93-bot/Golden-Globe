@@ -11,9 +11,9 @@ const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);let r;
 const close=()=>p.evaluate(()=>{$("#modal").classList.remove("on");});
 /* 0. the data */
 r=await p.evaluate(()=>{let lo=99,hi=0;PL43B.forEach(a=>{const P=picks43b(a[0]);GR43B.forEach(([g])=>{lo=Math.min(lo,P[g].length);hi=Math.max(hi,P[g].length);});});
-	return {v:!!G.v43b,places:PL43B.length,voy:VY43B.length,groups:GR43B.length,tiers:PT43B.length,lo,hi,ports:VY43B.every(v=>v[4].split(" ").every(x=>pl43b(x))),/* v65: Trips and Voyages moved to Family & Crew › Social life */sub:SUBS.crew.includes("Social life")&&SUBS.rep.includes("Our Estates"),secs:MERGE26.crew.find(m=>m[0]==="Social life")[1].filter(x=>/^rep:/.test(x)).map(x=>x.slice(4)).concat(MERGE26.rep.find(m=>m[0]==="Our Estates")[1])};});
+	return {v:!!G.v43b,places:PL43B.length,voy:VY43B.length,groups:GR43B.length,tiers:PT43B.length,lo,hi,ports:VY43B.every(v=>v[4].split(" ").every(x=>pl43b(x))),/* v65: Trips and Voyages moved to Family & Crew › Social life */sub:SUBS.crew.includes("Social life")&&/* v67: Our Estates joined them; the Reputation tab is gone */!SUBS.crew.includes("Reputation"),secs:MERGE26.crew.find(m=>m[0]==="Social life")[1].filter(x=>/^rep:/.test(x)).map(x=>x.slice(4))};});
 console.log(JSON.stringify(r));ok(r.v&&r.places===50&&r.voy===30&&r.groups===7&&r.tiers===6,"G.v43b · 50 places · 30 voyages · 7 groups · 6 packages");
-ok(r.lo>=15&&r.hi<=30,"every place has 15–30 picks in each group ("+r.lo+"–"+r.hi+")");ok(r.ports,"every voyage port is known");ok(r.sub&&r.secs.join()==="Trips,Voyages,Our Estates","Trips · Voyages in Social life, Our Estates in Reputation");
+ok(r.lo>=15&&r.hi<=30,"every place has 15–30 picks in each group ("+r.lo+"–"+r.hi+")");ok(r.ports,"every voyage port is known");ok(r.sub&&r.secs.join()==="Trips,Voyages,Our Estates","Trips · Voyages · Our Estates in Social life");
 /* 1. the Trips page */
 await p.evaluate(()=>manage("rep","Trips"));await p.waitForTimeout(400);
 r=await p.evaluate(()=>{const v=$("#v-crew");const o={cards:v.querySelectorAll("[data-pl43b]").length,tiles:v.querySelectorAll(".tl26").length,sum:v.querySelectorAll(".v9sum .card").length,wide:document.documentElement.scrollWidth>window.innerWidth,ii:!!TUTOR["crew|Social life"]};
@@ -70,12 +70,12 @@ r=await p.evaluate(()=>{$("#cf43b").click();const t=G.v43b.trips[G.v43b.trips.le
 r=await p.evaluate(()=>{const t=G.v43b.trips[G.v43b.trips.length-1],d0=G.dirty;do43b("cancel",t.id);return {st:t.st,back:G.dirty-d0,half:Math.round(t.cost*.5)};});ok(r.st==="off"&&r.back===r.half,"cancel before it starts: "+r.back+" back");
 /* 9. a home abroad: buy, the features, a stay, upkeep */
 await p.evaluate(()=>manage("rep","Our Estates"));await p.waitForTimeout(300);
-r=await p.evaluate(()=>{$("#v-rep").querySelector("[data-bh43b]").click();const went=G.ui.tab==="ops"&&ui52().w==="abroad";$("#modal").classList.remove("on");
+r=await p.evaluate(()=>{$("#v-crew").querySelector("[data-bh43b]").click();const went=G.ui.tab==="ops"&&ui52().w==="abroad";$("#modal").classList.remove("on");
 	/* v52: the ＋ box opens the estate market abroad; the v43b purchase itself still works (the map window's command) */
 	const n0=G.v43b.homes.length;do43b("buyHome","maui","beach",3);const h=G.v43b.homes[G.v43b.homes.length-1];manage("rep","Our Estates");return {went,bought:G.v43b.homes.length===n0+1,k:h&&h.k,f:h?[...feat43b(h)]:[],id:h&&h.id};});
 console.log(JSON.stringify(r));ok(r.bought&&r.k==="beach"&&r.f.includes("beach")&&r.f.includes("dock"),"a beach house on Maui: private beach and a dock");ok(r.went,"＋ opens the estate market abroad (v52)");const HID=r.id;
 await p.evaluate(()=>renderPage("rep"));
-r=await p.evaluate(HID=>{const v=$("#v-rep");v.querySelector(`[data-es43b="${HID}"]`).click();const P=BLD43B,PP=hpicks43b(G.v43b.homes.find(h=>h.id===HID));const ad=PP.adv.map(x=>x.n);const stab=$("#modal").querySelectorAll("[data-g43b]").length;
+r=await p.evaluate(HID=>{const v=$("#v-crew");v.querySelector(`[data-es43b="${HID}"]`).click();const P=BLD43B,PP=hpicks43b(G.v43b.homes.find(h=>h.id===HID));const ad=PP.adv.map(x=>x.n);const stab=$("#modal").querySelectorAll("[data-g43b]").length;
 	const C=cost43b(P);return {k:P.k,hotel:C.lines.some(l=>/^🏨/.test(l[0])),boat:ad.some(n=>/speedboat|swim/i.test(n)),stables:ad.some(n=>/Horse/.test(n)),stab};},HID);
 console.log(JSON.stringify(r));ok(r.k==="est"&&!r.hotel,"a stay at our home costs no hotel");ok(r.boat&&!r.stables,"the picks follow the house (sea, no stables)");await p.screenshot({path:'shots/v43b_estate.png'});await close();
 r=await p.evaluate(()=>{const d0=G.dirty+clean();let t=Math.floor(G.t);while(dateOf(t).d!==1)t++;while(Math.floor(G.t)<t){G.t+=1;dayTick(Math.floor(G.t));$("#modal").classList.remove("on");}return {out:(G.out14||{}).vac||0};});ok(r.out>0,"vacations show in the month's costs");
@@ -86,6 +86,7 @@ r=await p.evaluate(n0=>({n:G.v43b.homes.length-n0,k:(G.v43b.homes[G.v43b.homes.l
 /* 11. old save */
 r=await p.evaluate(()=>{const g=JSON.parse(JSON.stringify(G));delete g.v43b;const u=upgrade(g)||g;return {v:!!u.v43b,t:Array.isArray(u.v43b&&u.v43b.trips)};});ok(r.v&&r.t,"an old save gets v43b by itself");
 /* 12. every Reputation section renders */
-r=await p.evaluate(()=>{const out=[];["Overview","Standing by place","Our Estates"].forEach(s=>{manage("rep",s);out.push(G.ui.tab==="rep"&&!!$("#v-rep").innerHTML.length);});return out.every(Boolean);});ok(r,"every Reputation page draws");
+/* v67: the tab is gone — Overview and Standing open the name's breakdown, Our Estates is in Social life */
+r=await p.evaluate(()=>{const out=[],M=$("#modal");["Overview","Standing by place"].forEach(s=>{M.classList.remove("on");manage("rep",s);out.push(M.classList.contains("on")&&/breakdown/.test(M.innerText));});M.classList.remove("on");manage("rep","Our Estates");out.push(G.ui.tab==="crew"&&$("#v-crew").innerHTML.length>1000);return out.every(Boolean);});ok(r,"every old Reputation page opens in its new home");
 ok(errs.length===0,"no page errors"+(errs.length?": "+errs.slice(0,3).join(" | "):""));
 await b.close();})();

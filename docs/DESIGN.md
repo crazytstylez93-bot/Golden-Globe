@@ -707,3 +707,9 @@ v65b: the family dinner every second month (first Sunday), the Board Feast once 
 
 ### v66 Underworld (Session 26)
 Four sub-tabs: Streets (one district at a time) · Who's Who (one roster) · Relations · The Plug; Officials in Finances › Bribes & Law. The LA map: the district card (hover after 180 ms [PROPOSED]; click pins; OFFICIALS · RISK · STREETS) and the ⚖️ Officials layer (a badge per district; the card lists up to 8 officials [PROPOSED]). The Recruit Well is the ＋ box at the end of the recruit pool. Details: SESSION_NOTES › Session 26.
+
+### v67 Finances (Session 27)
+- **Sub-tabs:** The Books · Loans & Stocks · Law · Cases. The Books holds the three accounts, the Budget, the Monthly Overview, Laundering and Dirty Cash; LAUNDER sits on the Cattedrale box. Law holds everything that keeps the law away, the Officials and the Press Room included.
+- **Nine tabs:** Map · Operations · Missions · Logistics · Family & Crew · Underworld · Finances · Codex · Menu. Reputation is not a tab: it is two numbers in the top bar with a card and a breakdown.
+- **Number cards (golden rule 10):** Dirty, Clean, Legal, Underworld, Heat and People each show a card on hover (the number, the month, the top five lines that make it, a twelve-month line where it applies) and a full breakdown on a click (four boxes, the lists, links to the pages).
+- **Heat in the top bar** = the hottest place we work in, with its level (CALM · QUIET · WATCHED · HOT from `V64`). **People** = La Cattedrale's crew + Bone 17's corners; affiliates, family, officials and posted staff are listed beside the number, not in it.
