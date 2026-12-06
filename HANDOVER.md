@@ -391,7 +391,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 > Golden Globe (Session 32). Repo `crazytstylez93-bot/Golden-Globe`. Everything through **v62** is merged into `main`; **v63 to v76 are on the work branch `ccr-28ae8aa6-s9ns9j`, not merged** — start from that branch (or merge it first if I say so).
 >
-> **Read first, in this order:** `GOLDEN_RULES.md` (every request — rule 9: **nothing scrolls for information, every page fits one view**, and nothing new may add text to a page), `CLAUDE.md`, then `HANDOVER.md` (state, the Session 29 open points). Search `docs/SESSION_NOTES.md`, `docs/DECISIONS.md` and `docs/DESIGN.md` by version or name; never read them whole. The game is `GOLDEN_GLOBE.html` (5.5 MB with its data): search it, read only the parts you need.
+> **Read first, in this order:** `GOLDEN_RULES.md` (every request — rule 9: **nothing scrolls for information, every page fits one view**, and nothing new may add text to a page), `CLAUDE.md`, then `HANDOVER.md` (state, the Session 31 open points) and `docs/BACKLOG.md` (what changed, piece by piece, v63–v76). Golden rules added last: 13 the map window is the same map, 14 every tree folds, 15 every person has a six-sentence background, 16 names in a text are links, 17 scars are earned. Search `docs/SESSION_NOTES.md`, `docs/DECISIONS.md` and `docs/DESIGN.md` by version or name; never read them whole. The game is `GOLDEN_GLOBE.html` (5.5 MB with its data): search it, read only the parts you need.
 >
 > **This chat starts at v77.** Nothing is waiting in the queue: begin with the owner's answers to the Session 31 open points in HANDOVER (portraits, backgrounds, cash on the map lines, the roster cards).
 >

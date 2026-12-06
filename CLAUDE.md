@@ -5,7 +5,7 @@ A single-file HTML management game: from a small-time hustler in South Los Angel
 ## First thing every request
 
 0. Read **`GOLDEN_RULES.md`** (the owner's most important rules and how he likes the file).
-1. Read **`HANDOVER.md`** (files table, the after-each-request checklist, open points, and **The road ahead**: five chats for v63 → v70, two versions in the small ones). For any look work, open `docs/reference/v62/*.jpg` and `docs/reference/vespara/DESIGN_BRIEF.md`.
+1. Read **`HANDOVER.md`** (files table, the after-each-request checklist, open points, and **The road ahead**: v63 → v76 are built) and **`docs/BACKLOG.md`** (what changed, piece by piece). For any look work, open `docs/reference/v62/*.jpg` and `docs/reference/vespara/DESIGN_BRIEF.md`.
 2. Read only the part of **`docs/DESIGN.md`** the task touches (grep first). `docs/SESSION_NOTES.md` (all version notes) and `docs/DECISIONS.md` (dated decisions, source digest) are searched, never read whole.
 3. After the request: follow the checklist in `HANDOVER.md` (session note, decisions, zip, push). Never silently delete a decided rule; supersede it with a dated line.
 
