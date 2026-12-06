@@ -22763,6 +22763,20 @@ function tie62(n,x){try{const V=G.v44;if(V){const af=(V.aff||[]).find(a=>!a.end&
 	const add=(t?`<span class="cx62 ${t[1]}" title="${esc(t[2])}">${t[0]}</span>`:"")+(r?`<span class="mo62"><i style="left:${clamp((r.v+100)/2,0,100)}%"></i></span>`:"");
 	const k=h.lastIndexOf("</button>");if(k>0)h=h.slice(0,k)+add+h.slice(k);}catch(e){}return h;};}
 
+/* ===== v63: clean-up (Session 25) — nothing new: what the ChatGPT update left open =====
+   1. The ladder stamp ("CORNER CREW", "GOAL COMPLETE"): checkGoal ran from every top-bar redraw and passed one step a time, so a game
+      that already met many steps stamped the screen on every redraw. Now every met step is passed in one go and one stamp shows.
+   2. The compact Estate / Trap Houses / Safe Houses boxes show the upgrade grade again (★, 🔨 while building); a click opens ⬆.
+   3. Chapters moved to Missions › The Path in v61, but a click still looked for them in the old Dossier view: the chapter popup opens again. */
+{const _bd63=ORIG26.bind.dossier;ORIG26.bind.dossier=function(s){if(_bd63)_bd63.apply(this,arguments);if(s!=="Chapters")return;$$(".view .ch27").forEach((el,i)=>{el.style.cursor="pointer";el.onclick=()=>chapPop43c(i);});};}
+{const _cg63=checkGoal;checkGoal=function(){if(MAPWIN)return _cg63.apply(this,arguments);const _c=celebrate;let last=null,k=0,l0;celebrate=function(w){last=w;};
+	try{do{l0=G.lad||0;_cg63.apply(this,arguments);}while((G.lad||0)>l0&&++k<60);}finally{celebrate=_c;}if(last)celebrate(last);};}
+function star63(o){if(!o||typeof UPG38==="undefined"||!UPG38[o.k])return "";const g=grade38(o),J=(o.up38&&o.up38.job)||[];if(!g&&!J.length)return "";
+	return `<span class="st63" data-st63="${esc(o.id)}" data-tip="${esc("Upgrades: "+levels38(o)+" of "+max38(o)+" levels"+(J.length?" · "+J.length+" being built":"")+" — click for ⬆")}">${"★".repeat(g)}${J.length?"🔨":""}</span>`;}
+{const _lb63=lcEstBind;lcEstBind=function(){const v=$("#v-ops");try{if(v)v.querySelectorAll("[data-lcestid]").forEach(b=>{if(b.querySelector(".st63"))return;const o=(G.own||[]).find(x=>x.id===b.dataset.lcestid),s=star63(o),t=b.querySelector(".lcestcardtop small");if(s&&t)t.insertAdjacentHTML("beforebegin",s);});}catch(e){console.warn("v63",e);}
+	const r=_lb63.apply(this,arguments);try{if(v)v.querySelectorAll("[data-st63]").forEach(s=>s.onclick=e=>{e.stopPropagation();upg29(s.dataset.st63);});}catch(e){}return r;};
+	extPage26("ops","Trap Houses",()=>lcEstPage("trap"),()=>lcEstBind());extPage26("ops","Safe Houses",()=>lcEstPage("safe"),()=>lcEstBind());}
+
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -23303,6 +23317,9 @@ table.lc62{width:100%;border-collapse:collapse;table-layout:fixed}
 /* v62: the main screen — typewriter labels, a soft glow on the money (the numbers stay serif: the mono face is too wide for the bar) */
 :is(#modal,body).v47 #info47 .stat.dirty>b{text-shadow:0 0 12px #e0574a40}:is(#modal,body).v47 #info47 .stat.clean>b{text-shadow:0 0 12px #6fbf8a40}
 :is(#modal,body).v47 #info47 .stat>span{font-family:var(--m62)!important;letter-spacing:.16em}
+
+/* v63: clean-up — the upgrade grade on the compact Estate boxes */
+.st63{flex:none;color:#e0b25a;font-size:11px;letter-spacing:1px;cursor:pointer;text-shadow:0 0 6px #e0b25a55}.st63:hover{color:#f3d48a}
 </style>
 </body>
 </html>

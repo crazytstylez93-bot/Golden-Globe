@@ -4,14 +4,14 @@ const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:2560,height:1440}});const p=await ctx.newPage();const errs=[];
 p.on('pageerror',e=>errs.push(e.message+' @'+(e.stack||'').split('\n')[1]));p.on('dialog',d=>d.dismiss().catch(()=>{}));
 await p.goto('file:///home/user/Golden-Globe/GOLDEN_GLOBE.html');await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(500);
-await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.remove("on");pause();storyShow=function(){};if(typeof showDinner33!=='undefined')showDinner33=function(){};if(typeof showFeast35!=='undefined')showFeast35=function(){};
+await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.remove("on");pause();storyShow=function(){};pay59=function(){};/* v63: the Path's step rewards (v59) would hide what a hire costs */if(typeof showDinner33!=='undefined')showDinner33=function(){};if(typeof showFeast35!=='undefined')showFeast35=function(){};
 	G.cash+=5e6;G.dirty+=2e6;["Tony Russo","Sal Greco","Mike Dunn","Ray Ortiz","Vic Moreno","Lou Bianco"].forEach(n=>{if(!G.crew.includes(n))G.crew.push(n);});});
 const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);let r;
 const page=(tab,s)=>p.evaluate(([tab,s])=>{G.ui.sub[tab]=OLDSUB26[tab+"|"+s]||s;G.ui.sec26=G.ui.sec26||{};G.ui.sec26[tab+"|"+G.ui.sub[tab]]=s;showTab(tab);renderPage(tab);return $("#v-"+tab).textContent;},[tab,s]);
 const run=n=>p.evaluate(n=>{for(let i=0;i<n;i++){G.t+=1;dayTick(Math.floor(G.t));}},n);
 const shot=async n=>{await p.evaluate(()=>{$('#modal').classList.remove('on');window.scrollTo(0,0);});await p.screenshot({path:'shots/v37_'+n+'.png'});};
 /* 1. a new game */
-r=await p.evaluate(()=>{const h=G.own.find(o=>o.id==="own_h24");return {v:!!G.v37,sec:merged26("ops","Street")[1],tut:!!TUTOR["ops|The Flow"]&&/ADD DRIVER/.test(TUTOR["logistics|Cash Runs"]),hold:hold37(h),rooms:rooms37(h),wk:wk31(h)};});
+r=await p.evaluate(()=>{const h=G.own.find(o=>o.id==="own_h24");return {v:!!G.v37,sec:merged26("ops","The Flow")[1],tut:!!TUTOR["ops|The Flow"]&&/ADD DRIVER/.test(TUTOR["logistics|Cash Runs"]),hold:hold37(h),rooms:rooms37(h),wk:wk31(h)};});
 console.log(JSON.stringify(r));ok(r.v&&r.sec[0]==="The Flow"&&!r.sec.includes("Street Lines"),"Operations › Street opens on The Flow (Street Lines replaced)");ok(r.tut,"tutorials for The Flow and Cash Runs");
 ok(r.hold===50&&r.rooms===1&&r.wk===3,"Luis's row house hides 50 kg, one room, the hustlers bag 3 kg a week");
 /* 2. crews on the house; the bag limit */
@@ -35,13 +35,13 @@ r=await p.evaluate(()=>{const h=G.own.find(o=>o.id==="own_h24");G.stash.coke=30;
 console.log(JSON.stringify(r));ok(r.coke>0&&r.space===50&&r.used===r.sum&&r.sum<=50,"the house lists its kilos per product, never more than it hides ("+r.used+" / "+r.space+")");
 /* 5. The Flow page */
 let t=await page("ops","Street Lines");r=await p.evaluate(()=>({rows:$$("#v-ops .fl37r").length,bag:$$("#v-ops .sfb29.bag").length,run:$$("#v-ops [data-rn37]").length,rk:$$("#v-ops .sfb29.rk").length,need:$$("#v-ops .sfb29.rk.need").length,flt:$$("#v-ops .fl37 select").length,w:document.documentElement.scrollWidth}));
-console.log(JSON.stringify(r));ok(r.rows>=1&&r.bag>=1&&r.run>=1&&r.rk===2*r.rows&&r.flt===4,"The Flow: a row per set with bagging rooms, runner, the two ranks and four filters");ok(/Tony Russo/.test(t)&&/kg hidden/.test(t),"the row shows the crew and the hidden kilos");
+console.log(JSON.stringify(r));ok(r.rows>=1&&r.bag>=1&&r.run>=1&&r.rk===2*r.rows&&r.flt===4,"The Flow: a row per set with bagging rooms, runner, the two ranks and four filters");ok(/Tony Russo/.test(t)&&/kg (hidden|estimated pool share)/.test(t),"the row shows the crew and the hidden kilos");
 ok(r.need>=2,"commander and lieutenant pulse red on a set of 3+ crews");ok(r.w<=2560,"no sideways scrolling ("+r.w+" px)");await shot("flow");
 r=await p.evaluate(()=>{const s=$("#v-ops [data-f37='flow|cont']");s.value="eu";s.onchange();const a=$$("#v-ops .fl37s.tba").length,txt=$("#v-ops").textContent;const s2=$("#v-ops [data-f37='flow|cont']");s2.value="na";s2.onchange();const s3=$("#v-ops [data-f37='flow|st']");s3.value="California";s3.onchange();const s4=$("#v-ops [data-f37='flow|city']");s4.value="Los Angeles";s4.onchange();
 	const rows=$$("#v-ops .fl37r").length;$("#v-ops [data-fa37='flow']").click();return {a,tba:/TBA/.test(txt),rows,cleared:JSON.stringify(G.ui.f37.flow)};});
 console.log(JSON.stringify(r));ok(r.a>=1&&r.tba,"Europe: the filters behind it turn red, TBA");ok(r.rows>=1&&r.cleared==="{}","North America › California › Los Angeles shows the sets; ☐ All clears");
 /* 6. ranks */
-r=await p.evaluate(()=>{const h=G.own.find(o=>o.id==="own_h24"),c=G.sc24.crews.find(x=>x.trap===h.id),d=DISTRICTS.find(x=>x.id===c.dist);const f0=why24(c,d)[0],w0=why24(c,d)[1];
+r=await p.evaluate(()=>{const h=G.own.find(o=>o.id==="own_h24"),c=G.sc24.crews.find(x=>x.trap===h.id),d=DISTRICTS.find(x=>x.id===c.dist);/* v63: a bad week (patrol, rain) pins the factor to its floor and hides the ranks' effect: take a week in the open range */let k63=0;while((why24(c,d)[0]<.5||why24(c,d)[0]>1.1)&&k63++<40)G.t+=7;const f0=why24(c,d)[0],w0=why24(c,d)[1];
 	const cand=G.crew.filter(n=>n!=="Luis Virelli"&&crewStatus(n)==="idle");do37("lt",[h.id,cand[0]]);do37("cmd",cand[1]);const f1=why24(c,d)[0],g=typeof SKU40!=="undefined"?Math.round((sk32(ltOf37(h)).itm-5)*.01*1000)/1000:0;return {f0:+f0.toFixed(3),f1:+f1.toFixed(3),g:Math.abs(g)>=.005?g:0,w0,lt:ltOf37(h),cmd:cmdOf37(),st:G.crewState[cand[0]].st,cmdD:(G.sc24.cmd[cand[1]]||[]).length};});
 console.log(JSON.stringify(r));ok(/no lieutenant/.test(r.w0)&&/no commander/.test(r.w0),"a set of 3+ without ranks says why it sells less");ok(r.lt&&r.cmd&&Math.abs(r.f1-r.f0-.2-r.g)<.002,"lieutenant + commander: −15% becomes +5% ("+r.f0+" → "+r.f1+(r.g?", v40 the lieutenant's intimidation "+r.g:"")+")");
 ok(/^lieutenant/.test(r.st)&&r.cmdD>=20,"the lieutenant is busy with the set; the commander covers every LA district ("+r.cmdD+")");

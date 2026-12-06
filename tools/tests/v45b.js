@@ -3,7 +3,7 @@ const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:2560,height:1440}});const p=await ctx.newPage();const errs=[];
 p.on('pageerror',e=>errs.push(e.message+' @'+(e.stack||'').split('\n')[1]));p.on('dialog',d=>d.dismiss().catch(()=>{}));
 await p.goto('file:///home/user/Golden-Globe/GOLDEN_GLOBE.html');await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(500);
-await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.remove("on");pause&&pause();storyShow=function(){};celebrate=function(){};paper=function(){};
+await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.remove("on");pause&&pause();storyShow=function(){};celebrate=function(){};paper=function(){};pay59=function(){};/* v63: the Path's step popup (v59) would cover the tree */
 	["Tony Russo","Sal Greco","Mike Dunn"].forEach(n=>{if(!G.crew.includes(n))G.crew.push(n);G.trust[n]=90;});G.made=G.made||{};G.made["Tony Russo"]=1;G.made["Sal Greco"]=1;G.hc=G.hc||{};G.hc["Underboss"]="Tony Russo";});
 const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);let r;
 await p.evaluate(()=>manage("crew","Organigram"));await p.waitForTimeout(500);

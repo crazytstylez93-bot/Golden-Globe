@@ -15,11 +15,12 @@ r=await p.evaluate(()=>({v:!!G.v43c,capo:G.v43c.capo.length,fin:MERGE26.fin.find
 	mis:SUBS.missions,dos:SUBS.dossier}));
 console.log(JSON.stringify(r));ok(r.v&&r.capo===2,"G.v43c with two open capo seats");ok(r.fin.join()==="Loans,Stock Market","Loans & Investments = Loans · Stock Market");
 ok(r.rec.indexOf("Lawyers")<r.rec.indexOf("Professionals")&&r.rec[0]==="Recruit Well","Recruiting: Recruit Well · Recruit · Lawyers · Professionals ("+r.rec.join(" · ")+")");
-ok(r.mis.indexOf("Master Plans")===r.mis.indexOf("Conquest")+1&&!r.dos.includes("Master Plans"),"Master Plans sit next to Conquest; gone from the Dossier");
+/* v63: since v61 both are sections of Missions › The Path */r.mis=await p.evaluate(()=>MERGE26.missions.find(m=>m[0]==="The Path")[1]);ok(r.mis.indexOf("Master Plans")===r.mis.indexOf("Conquest")+1&&!(r.dos||[]).includes("Master Plans"),"Master Plans sit next to Conquest; gone from the Dossier");
 /* 1. Real Estate in Operations › Estate */
 await p.evaluate(()=>manage("fin","Real Estate & Investments"));await p.waitForTimeout(300);
 r=await p.evaluate(()=>({tab:G.ui.tab,sub:G.ui.sub.ops,et:G.ui.et29,tile:[...$("#v-ops").querySelectorAll("[data-et29]")].map(b=>b.innerText.replace(/\s+/g," ").trim()),cards:$("#v-ops").querySelectorAll(".as43c .card").length}));
-console.log(JSON.stringify(r));ok(r.sub==="Estate"&&r.et==="estate"&&r.tile.some(t=>/Real Estate/.test(t))&&r.cards>=6,"the old link opens Operations › Estate › 🏘️ Real Estate with the asset cards");
+console.log(JSON.stringify(r));/* v63: since lc57 Estate is the compact page (head cards + Padroni rows), no kind tiles */
+ok(r.tab==="ops"&&r.sub==="Estate"&&await p.evaluate(()=>!!$("#v-ops .lcesthead")&&/Real Estate/.test($("#v-ops .lcesttitle").textContent)),"the old link opens Operations › Estate › 🏘️ Real Estate (the compact page)");
 await p.screenshot({path:'shots/v43c_estate.png'});
 /* 2. buildings: a trap house in LA and a lab in San Diego */
 r=await p.evaluate(()=>{const trap=SPECS.find(s=>s.k==="trap"),lab=SPECS.find(s=>s.id==="anatra");const n0=G.own.length;
@@ -71,7 +72,7 @@ await p.evaluate(()=>manage("crew","Home"));await p.waitForTimeout(300);
 r=await p.evaluate(()=>({tab:G.ui.tab,flo:/florence/i.test($("#v-ops").textContent),crew:(MERGE26.crew||[]).some(x=>x[1].includes("Home"))}));
 console.log(JSON.stringify(r));ok(r.tab==="ops"&&r.flo&&!r.crew,"Home moved (v52): Operations › Estate › Our Homes, no longer in Family & Crew");
 await p.evaluate(()=>manage("dossier","Chapters"));await p.waitForTimeout(300);
-r=await p.evaluate(()=>{const c=$("#v-dossier").querySelectorAll(".ch27");c[0].click();const m=$("#modal");const o={pop:!!m.querySelector(".ch43c"),boxes:m.querySelectorAll(".cs43c").length,bars:m.querySelectorAll(".cs43c .cqb26").length};
+r=await p.evaluate(()=>{const c=$$(".view .ch27").filter(x=>x.offsetParent);/* v63: since v61 the chapters open in Missions › The Path */c[0].click();const m=$("#modal");const o={pop:!!m.querySelector(".ch43c"),boxes:m.querySelectorAll(".cs43c").length,bars:m.querySelectorAll(".cs43c .cqb26").length};
 	$("#alClose").click();c[1].click();o.b2=$("#modal").querySelectorAll(".cs43c").length;return o;});
 console.log(JSON.stringify(r));ok(r.pop&&r.boxes===6&&r.bars===6&&r.b2===4,"a chapter opens a popup: every step, its description and a bar (6 and 4)");
 await p.screenshot({path:'shots/v43c_chapter.png'});await close();

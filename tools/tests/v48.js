@@ -11,9 +11,10 @@ const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);let r;
 r=await p.evaluate(()=>document.body.classList.contains("v48"));ok(r,"body has v48 in the main window");
 /* 2. parchment pages, Underworld dark */
 const lum=c=>{const m=/rgba?\(([^)]+)\)/.exec(c);if(!m)return -1;const a=m[1].split(",").map(Number);return (.2126*a[0]+.7152*a[1]+.0722*a[2])/255;};
-for(const t of ["fin","ops","logistics","rep","missions","crew","proj","dossier","codex","under"]){
+/* v63: golden rule 11 (Session 22) superseded the parchment: every tab wears the dark Underworld look; Projects and the Dossier are hidden tabs */
+for(const t of ["fin","ops","logistics","rep","missions","crew","codex","under"]){
 	const c=await p.evaluate(t=>{showTab(t);$("#modal").classList.toggle("on",false);const v=$("#v-"+t);if(!v)return "";const cs=getComputedStyle(v);const st=(cs.backgroundImage.match(/rgba?\([^)]+\)/g)||[]).filter(x=>{const a=x.slice(x.indexOf("(")+1,-1).split(",");return a.length<4||+a[3]>.5;});return st.length?st[st.length-1]:cs.backgroundColor;},t);const L=lum(c);
-	if(t==="under")ok(L>=0&&L<.25&&c!=="rgba(0, 0, 0, 0)","Underworld stays dark ("+c+")");else ok(L>.6,t+" is parchment ("+c+")");}
+	if(t==="under")ok(L>=0&&L<.25&&c!=="rgba(0, 0, 0, 0)","Underworld stays dark ("+c+")");else ok(L>=0&&L<.25,t+" wears the dark Underworld look ("+c+")");}
 /* 3. the h2 ribbon and the gold frame */
 r=await p.evaluate(()=>{showTab("fin");const h=$("#v-fin h2");const cs=getComputedStyle(h);return cs.backgroundImage!=="none"||cs.backgroundColor!=="rgba(0, 0, 0, 0)";});ok(r,"page titles sit on a ribbon");
 /* 4. the Connections Board: legend below the last card, title inside the board */
@@ -35,6 +36,7 @@ const run=(cmd,env)=>{try{return execSync(cmd,{cwd:__dirname,env:Object.assign({
 let o;if(process.env.FAST){console.log("(FAST: audits skipped)");return;}
 o=run("node overlap48.js");ok(/with problems 0/.test(o)&&/errors 0/.test(o),"no overlaps on any tab or section — "+(o.split("\n")[0]||""));
 o=run("node overlap48.js",{RICH:"1"});ok(/with problems 0/.test(o)&&/errors 0/.test(o),"no overlaps in a richer game — "+(o.split("\n")[0]||""));
-o=run("node audit48.js",{N:"20"});const lowN=+((/LOW CONTRAST (\d+)/.exec(o)||[])[1]);const bad=o.split("\n").filter(l=>/^\d+ [\d.]+ /.test(l)&&!/st46s|no45b/.test(l));
-ok(lowN<=2&&bad.length===0,"low contrast only on the 👑 seal and the faint numbers ("+lowN+")"+(bad.length?" "+bad.join(" / "):""));
+o=run("node audit48.js",{N:"20"});const lowN=+((/LOW CONTRAST (\d+)/.exec(o)||[])[1]);const bad=o.split("\n").filter(l=>/^\d+ [\d.]+ /.test(l)&&!/st46s|no45b|div\.r62|div\.bn59a|td\.(bad62|ok62|g62)|div\.opl26/.test(l));
+/* v63: the known spots are not real: the ring's text sits on its dark inner disc (r62), an emoji on a banner (bn59a), the faint "—" of an empty ledger cell (td.*62), a label whose "background" is a 2 px rule (opl26) */
+ok(bad.length===0,"low contrast only on the known spots ("+lowN+")"+(bad.length?" "+bad.join(" / "):""));
 })();

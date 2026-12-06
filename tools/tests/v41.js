@@ -19,8 +19,8 @@ r=await p.evaluate(()=>{G.ui.sub.fin="Bribes & Law";G.ui.sec26=G.ui.sec26||{};G.
 console.log(JSON.stringify(r));ok(r.blocks.includes("Police Department")&&r.blocks.includes("Courthouse"),"agency blocks (Police Department, Courthouse …)");ok(r.tba===3,"Europe: state, city and district turn red TBA");ok(r.w<=2560,"no sideways scroll ("+r.w+")");
 /* 4. search: hire a pro, run the days, material lands */
 r=await p.evaluate(()=>{const b=W2.bribes.filter(x=>x.role==="cc"&&x.scope==="c:Los Angeles").find(x=>sec41(x))||W2.bribes.find(x=>sec41(x));const S=SR41.find(s=>s.id==="money"),P=freePro41(S.k).sort((a,c)=>c.st-a.st)[0];
-	const c0=clean()+G.dirty;srchGo41(b.id,S.id,P.id);const run=G.v41.srch.filter(x=>x.st==="run").length;for(let i=0;i<S.d+1;i++){G.t+=1;dayTick(Math.floor(G.t));$("#modal").classList.remove("on");}
-	const x=G.v41.srch[0];return {run,paid:c0-(clean()+G.dirty)>0,st:x.st,q:x.q,w:matW41(b),kn:!!G.v41.kn[k41(b)],id:b.id,heat:(G.v41.pro[P.id]||{}).kn};});
+	const c0=clean()+G.dirty;srchGo41(b.id,S.id,P.id);const paid63=c0-(clean()+G.dirty)>0;/* v63: measured at once, before the month's income lands */const run=G.v41.srch.filter(x=>x.st==="run").length;for(let i=0;i<S.d+1;i++){G.t+=1;dayTick(Math.floor(G.t));$("#modal").classList.remove("on");}
+	const x=G.v41.srch[0];return {run,paid:paid63,st:x.st,q:x.q,w:matW41(b),kn:!!G.v41.kn[k41(b)],id:b.id,heat:(G.v41.pro[P.id]||{}).kn};});
 console.log(JSON.stringify(r));ok(r.run===1&&r.paid&&r.st==="done"&&r.kn&&r.heat,"a search runs, resolves, reveals the file and the pro's heat pull");
 /* try more searches until something sticks */
 r=await p.evaluate(id=>{const b=bb41(id);let n=0;while(matW41(b)<6&&n<12){const S=SR41.filter(s=>s.k!=="frg")[n%10],P=freePro41(S.k).sort((a,c)=>c.st-a.st)[0];if(P)srchGo41(b.id,S.id,P.id);for(let i=0;i<31;i++){G.t+=1;dayTick(Math.floor(G.t));}$("#modal").classList.remove("on");n++;}

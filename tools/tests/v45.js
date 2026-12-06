@@ -57,12 +57,13 @@ console.log(JSON.stringify(r));ok(r.gone&&r.un&&r.heat>0&&r.cases>=0,"sold unstr
 r=await p.evaluate(()=>{ncFile43();const b=$("#bo43"),t=b&&b.innerText;b.click();const pop=!!$("#modal .nc45"),n=$("#modal").querySelectorAll("[data-nc45]").length;
 	const H=hd35("vch");if(!H.sign)H.sign={d:0,cs:{}};br35("cuts").head="Luis Virelli";const tr0=G.trust[VIN43]||0;do45("nc","full");const o=G.own.find(x=>x.id==="own_nc45");
 	return {t,pop,n,own:!!o,k:o&&o.k,tr:(G.trust[VIN43]||0)-tr0,nc:!!G.v45.nc};});
-console.log(JSON.stringify(r));ok(/BUY THE OWNERS OUT/.test(r.t)&&r.pop&&r.n===4,"Nonna's Cuts: BUY THE OWNERS OUT opens the sit-down with four offers");ok(r.own&&r.k==="front"&&r.tr>0,"Nonna's price: the shop joins the holding, Vincent's trust goes up");
+console.log(JSON.stringify(r));/* v63: since lc57 Nonna's Cuts is a family company in the Holdings from the start: no buy-out, the button opens its branch */
+ok(/VIEW IN HOLDINGS/.test(r.t)&&!r.pop,"Nonna's Cuts: a family company (lc57) — the file's button opens it in the Holdings");
 await p.evaluate(()=>{$("#modal").classList.remove("on");G.ui.h45="vch";G.ui.b45={vch:"cuts"};manage("ops","Holdings");});await p.waitForTimeout(300);
 r=await p.evaluate(()=>/Nonna/.test($("#v-ops").innerText)&&!$("#v-ops").querySelector("[data-nc45o]"));ok(r,"the shop is listed in its branch");
 /* 7. map window, save and an old save */
 r=await p.evaluate(()=>{save();return true;});await p.reload();await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(600);
-r=await p.evaluate(()=>({v:!!G.v45,nc:!!G.v45.nc,sold:G.v45.sold.length}));ok(r.v&&r.nc&&r.sold>=2,"the save keeps the sales and the shop");
+r=await p.evaluate(()=>({v:!!G.v45,nc:!!G.v45.nc,sold:G.v45.sold.length}));ok(r.v&&r.sold>=2,"the save keeps the sales");
 r=await p.evaluate(()=>{const g=JSON.parse(JSON.stringify(G));delete g.v45;const u=upgrade(g);return {v:!!(u||g).v45};});ok(r.v,"an old save without v45 upgrades by itself");
 ok(errs.length===0,"no page errors"+(errs.length?": "+errs.slice(0,3).join(" | "):""));
 await b.close();})();

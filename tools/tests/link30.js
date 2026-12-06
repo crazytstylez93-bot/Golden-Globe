@@ -11,7 +11,8 @@ const mwEmp0=await mw.evaluate(()=>cnt28("emp",F28()));
 // 1. a building bought from the Estate page shows up in Estate, Stock, Holdings, the map boxes, Goals and the map window
 await go("ops","Estate");const e0=await p.evaluate(()=>estItems29("trap").length);
 await p.evaluate(()=>{const d=DISTRICTS.find(x=>GEO.dist[x.id]&&x.id!=="sla");const S=SPECS.find(s=>s.k==="trap"&&specFits(s,d)[0]);buyEst29go("trap",d.id,S.id,"");const W=SPECS.find(s=>s.k==="wh"&&specFits(s,d)[0]);if(W)buyBuilding(W.id,d.id);const F=SPECS.find(s=>s.k==="front"&&specFits(s,d)[0]);if(F)buyBuilding(F.id,d.id);G.own.forEach(o=>o.ready=0);renderAll();});
-ok("Estate page lists the new trap house",await p.evaluate(e0=>estItems29("trap").length===e0+1&&$$("#v-ops .eb29").length>e0,e0));
+/* v63: since lc57 trap houses have their own section of compact boxes (.lcestslot) */
+await go("ops","Estate","Trap Houses");ok("Estate page lists the new trap house",await p.evaluate(e0=>estItems29("trap").length===e0+1&&$$("#v-ops .lcestslot.filled").length>e0,e0));
 await go("ops","Stock","Stash & Inventory");ok("Stock shows the new warehouse",/Warehouses/.test(await txt("ops"))&&await p.evaluate(()=>$$("#v-ops .eb29[data-oid29]").length>=2));
 await go("ops","Holdings");ok("Holdings sees the new front as a company to add",await p.evaluate(()=>legal22().some(c=>c.o&&c.k==="front")));
 await go("missions","Goals","Goals · Fronts");ok("Goals count the new front",await p.evaluate(()=>GOAL27.filter(g=>g.cat==="fronts").some(g=>gVal27(g)>0)));
@@ -35,7 +36,7 @@ ok("File shows the Padrone",/Padrone/.test(await p.evaluate(()=>($("#modal .bfl3
 await p.evaluate(()=>{$('#modal').classList.remove('on');const f=G.own.find(o=>o.k==="front");openLocation(f.id);});ok("File shows the Head of Board",/CEO|Head of Board/.test(await p.evaluate(()=>($("#modal .bfl39b")||$("#modal .lfs29")).innerText)));
 // 6. an upgrade shows on the box and in the file
 await p.evaluate(()=>{$('#modal').classList.remove('on');const t=G.own.find(o=>o.k==="trap"&&o.id!=="own_h24");upgBuy(t.id,"B");for(let i=0;i<9;i++){G.t+=1;dayTick(Math.floor(G.t));}$("#modal").classList.remove("on");renderAll();});
-await go("ops","Estate");ok("Upgrade star on the Estate box",await p.evaluate(()=>[...$$("#v-ops .up29")].some(b=>/★/.test(b.textContent))));
+await go("ops","Estate","Trap Houses");ok("Upgrade star on the Estate box",await p.evaluate(()=>[...$$("#v-ops .lcestslot .st63")].some(b=>/★/.test(b.textContent))));
 /* since v37 / v38 the trap house's limit is its hidden space, and the ⬆ Hidden walls upgrade raises it */
 ok("Bigger trap space after ⬆ Hidden walls",await p.evaluate(()=>{const t=G.own.find(o=>o.k==="trap"&&o.id!=="own_h24");G.cash+=1e7;const h0=cap29(t).space;buy38(t.id,"walls");for(let i=0;i<40;i++){G.t+=1;dayTick(Math.floor(G.t));}$("#modal").classList.remove("on");return cap29(t).space>h0;}));
 console.log(chk.join("\n"));console.log(errs.join("\n")||"no errors");await b.close();})();

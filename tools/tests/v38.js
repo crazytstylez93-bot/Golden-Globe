@@ -17,7 +17,7 @@ r=await p.evaluate(()=>{const kinds=Object.keys(UPG38),bad=[];kinds.forEach(k=>U
 	return {kinds:kinds.join(","),ten:kinds.every(k=>UPG38[k].length===10&&new Set(UPG38[k].map(u=>u[0])).size===10),six:Object.values(BUP38).every(L=>L.length===6&&new Set(L.map(u=>u[0])).size===6),nb:Object.keys(BUP38).length,allBr:br.every(s=>BUP38[s]),bad,
 		sec:merged26("ops","Estate")[1],tut:/ten upgrades/.test(TUTOR["ops|Upgrades"]),v:!!G.v38};});
 console.log(JSON.stringify(r));ok(r.v&&r.ten&&r.kinds==="trap,safe,front,lab,farm,wh,hq","ten upgrades for each of the 7 building types (70)");ok(r.six&&r.nb===23&&r.allBr,"six of its own for each of the 23 holding branches (138)");
-ok(!r.bad.length,"every effect is wired ("+r.bad.join(",")+")");ok(r.sec.includes("Upgrades")&&r.tut,"Operations › Estate › Upgrades with its tutorial");
+ok(!r.bad.length,"every effect is wired ("+r.bad.join(",")+")");ok((r.sec.includes("Upgrades")||/* v63: since lc57 Upgrades opens from a button on Estate */await p.evaluate(()=>{manage("ops","Upgrades");return G.ui.lcEstateExtra==="Upgrades"&&/Upgrades/.test($("#v-ops").textContent);}))&&r.tut,"Operations › Estate › Upgrades with its tutorial");
 /* 2. buying: needs, two work crews, money */
 r=await p.evaluate(()=>{const h=G.own.find(o=>o.id==="own_h24"),c0=clean()+G.dirty;const a=buy38(h.id,"rooms"),b1=buy38(h.id,"walls"),b2=buy38(h.id,"scales"),b3=buy38(h.id,"stash");
 	return {a,b1,b2,b3,jobs:h.up38.job.length,paid:Math.round(c0-clean()-G.dirty),exp:cost38(h,up38(h,"walls"),1)+cost38(h,up38(h,"scales"),1),spent:G.v38.spent};});

@@ -10,7 +10,7 @@ const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);let r;
 const page=(tab,s)=>p.evaluate(([tab,s])=>{G.ui.sub[tab]=OLDSUB26[tab+"|"+s]||s;G.ui.sec26=G.ui.sec26||{};G.ui.sec26[tab+"|"+G.ui.sub[tab]]=s;showTab(tab);renderPage(tab);return $("#v-"+tab).textContent;},[tab,s]);
 const run=n=>p.evaluate(n=>{for(let i=0;i<n;i++){G.t+=1;dayTick(Math.floor(G.t));}},n);
 /* 1. a new game: three accounts, the month open */
-r=await p.evaluate(()=>({v:!!G.v36,cur:G.v36.cur,luis:G.v36.luis,secs:[merged26("fin","Overview")[1][0],merged26("under","The Plug")[1],merged26("ops","Street")[1]],tut:["fin|The Books","under|Deal Book","ops|Distribution","ops|Drug Prices"].every(k=>TUTOR[k])}));
+r=await p.evaluate(()=>({v:!!G.v36,cur:G.v36.cur,luis:G.v36.luis,secs:[merged26("fin","Overview")[1][0],merged26("under","The Plug")[1],merged26("ops","The Flow")[1]],tut:["fin|The Books","under|Deal Book","ops|Distribution","ops|Drug Prices"].every(k=>TUTOR[k])}));
 console.log(JSON.stringify(r.secs));ok(r.v&&r.cur&&r.cur.k===2025*12+10&&r.luis===0,"G.v36 with the month of November 2025 open, Luis at $0");
 ok(r.secs[0]==="The Books"&&r.secs[1].includes("Deal Book")&&r.secs[2].includes("Distribution")&&r.secs[2].includes("Drug Prices"),"sections: The Books first, Deal Book, Distribution, Drug Prices");ok(r.tut,"tutorial ⓘ on the four new sections");
 /* 2. transfers */
@@ -69,8 +69,9 @@ ok(r.folds>30&&r.usa&&r.tba&&r.rep,"Distribution: USA open, "+r.folds+" folds (s
 await p.evaluate(()=>{["s:California","c:Los Angeles"].forEach(k=>{G.ui.o36[k]=1;});renderPage("ops");});r=await p.evaluate(()=>$$("#v-ops [data-sm36]").length);ok(r>20,"Los Angeles opens into "+r+" districts");
 await p.screenshot({path:'shots/v36_distribution.png'});
 /* 7. Drug Prices */
-t=await page("ops","Drug Prices");r=await p.evaluate(()=>({folds:$$("#v-ops details.dp36").length,tr:/Crew Progression Tracker/.test($("#v-ops").textContent),sn:/Summary snapshot/.test($("#v-ops").textContent),gap:/Buy here, sell there/.test($("#v-ops").textContent),mx:/Profit matrix/.test($("#v-ops").textContent)}));
-ok(r.folds===5&&r.tr&&r.sn&&r.gap&&r.mx,"Drug Prices: 5 products before Queen's Night, tiers, buy here / sell there, profit matrix, tracker, snapshot");
+t=await page("ops","Drug Prices");r=await p.evaluate(()=>({folds:$$("#v-ops details.dp36").length,lock:[...$$("#v-ops details.dp36 em")].filter(e=>/Not discovered/.test(e.textContent)).length,tr:/Crew Progression Tracker/.test($("#v-ops").textContent),sn:/Summary snapshot/.test($("#v-ops").textContent),gap:/Buy here, sell there/.test($("#v-ops").textContent),mx:/Profit matrix/.test($("#v-ops").textContent)}));
+/* v63: since lc57 the three house products are listed as locked catalogue rows and the snapshot is gone */
+ok(r.folds-r.lock===5&&r.lock===3&&r.tr&&r.gap&&r.mx,"Drug Prices: 5 products + 3 not discovered before Queen's Night, tiers, buy here / sell there, profit matrix, tracker");
 await p.screenshot({path:'shots/v36_prices.png'});
 /* 8. tiles */
 r=await p.evaluate(()=>["fin|The Books","under|Deal Book","ops|Distribution","ops|Drug Prices"].map(k=>TILE26[k]()[0]));ok(r.every(x=>x!=null),"tiles: "+r.join(" · "));

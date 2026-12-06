@@ -879,3 +879,29 @@ Built from the owner's list (new 1, 2) with the Session 19 answers (no wedding-d
 - `tools/tests/v62.js` now 20 checks; clickall, tabs2, old, mw28, v59 and overlap48 clean.
 
 **Session 24, end:** the road ahead written into `HANDOVER.md` (v63–v70, one version per session, with what to do and when it is done); the owner's Vespara file, its notes and a design brief in `docs/reference/vespara/`; our v62 screens in `docs/reference/v62/`; GOLDEN_RULES extended (one design language, a calm screen, the next step on empty pages, small rewards, budget and risk at a glance, one version per session). Merged into `main` on the owner's word.
+
+## Session 25 (6 Dec 2026): v63 clean-up — the battery green again (chat 1 of 5)
+
+Nothing new in the game. Every failing check was traced to "the game is wrong" or "the test is outdated after the ChatGPT redesign (Session 22) or v59–v61".
+
+**The game was wrong (fixed in the v63 block, no new state):**
+- **The ladder stamp ("CORNER CREW", "GOAL COMPLETE").** `checkGoal` runs from every top-bar redraw and passed one ladder step a time. A game that already met many steps (the heavy test game, an old save) stamped the screen on every redraw until it had caught up — that is why the stamp sat on most heavy-game screenshots. Now every met step passes in one go (the Path still pays each) and one stamp shows. In a normal game it shows once per finished step, for 1.5 s.
+- **The upgrade grade on the compact Estate boxes** (Real Estate · Trap Houses · Safe Houses): ★ per grade, 🔨 while work runs; a click opens ⬆ (`star63`, `lcEstBind` wrapper, CSS `.st63`). ChatGPT's compact box had dropped it.
+- **The chapter popup:** Chapters moved to Missions › The Path in v61, but the click still looked in the old Dossier view. It opens again.
+
+**The test was outdated (test fixed, one line each):**
+- `link30` (2): trap houses have their own section and box class (`.lcestslot`); the star is `.st63`.
+- `v35`: the leaders table sits behind its 🎓 button (a `<template>`).
+- `v36` / `v37` TypeError: the sub-tab "Street" is "The Flow" (old links still redirect). `v36`: Drug Prices lists the 3 house products as locked rows, no snapshot. `v37`: the Path's $3,000 step reward hid the hire cost; "kg hidden" reads "kg estimated pool share"; a bad week (patrol, rain) pinned the sales factor to its floor.
+- `v38`: Upgrades opens from a button on Estate, not a section.
+- `v41`: the search cost is measured at once, before a month's income lands.
+- `v43` / `v45`: Nonna's Cuts is a family company in the Holdings from the start (lc57); the buy-out is gone.
+- `v43c`: Master Plans and Chapters sit in Missions › The Path (v61); Estate is the compact page.
+- `v45b`: the Path's step popup covered the tree (silenced in the test).
+- `v47`: 10 tabs on the rail (Projects and the Dossier are hidden); the icons are centred, not left-aligned; the oval shows the level's icon.
+- `v48`: every tab wears the dark Underworld look (golden rule 11, Session 22) instead of parchment; the four contrast "finds" are not real (ring text on its dark disc, an emoji, the faint "—" of an empty cell, a label over a 2 px rule).
+- `v44` failed once on the seed and passes on a rerun (not changed).
+
+**For the owner to judge (ChatGPT changes, unchanged):** Nonna's Cuts is owned from the start next to the two pizzerias (Hard rule 1 says only the pizzerias); the oval no longer names the map level; the rail is less see-through (alpha 0.42).
+
+- New test `tools/tests/v63.js` (10 checks). The whole battery green.
