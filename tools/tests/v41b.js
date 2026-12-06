@@ -19,8 +19,8 @@ console.log(JSON.stringify(r));ok(r.n1===r.n0+r.seen&&r.seen>0&&r.bad===0,"intro
 /* 3. events introduce: nights, dinner, Mass, the feast, word gets around */
 r=await p.evaluate(()=>{const n0=pros41().length;for(let i=0;i<40;i++){G.t+=1;tryIntro41(1,"test event "+i);}$("#modal").classList.remove("on");return {n0,n1:pros41().length};});
 ok(r.n1>r.n0,"events bring new names ("+r.n0+" → "+r.n1+")");
-r=await p.evaluate(()=>{G.ui.sub.crew="Recruiting";G.ui.sec26=G.ui.sec26||{};G.ui.sec26["crew|Recruiting"]="Professionals";showTab("crew");renderPage("crew");const v=$("#v-crew");return {lock:/Still out there/.test(v.innerText),w:document.documentElement.scrollWidth};});
-ok(r.lock&&r.w<=2560,"the Professionals page shows who is still out there");await p.screenshot({path:'shots/v41b_pros.png'});
+r=await p.evaluate(()=>{G.ui.sub.crew="Recruiting";G.ui.sec26=G.ui.sec26||{};G.ui.sec26["crew|Recruiting"]="Professionals";showTab("crew");renderPage("crew");const v=$("#v-crew");return {dbg:v.textContent.length,lock:/Still out there/.test(v.textContent)/* v71: it may stand behind a tab or a page of the list */,w:document.documentElement.scrollWidth};});
+ok(r.lock&&r.w<=2560,"the Professionals page shows who is still out there "+JSON.stringify(r));await p.screenshot({path:'shots/v41b_pros.png'});
 /* 4. twelve ways to frame */
 r=await p.evaluate(()=>{const b=W2.bribes.find(x=>x.cat==="pol"&&x.rk>=3&&!onPay(x.id))||W2.bribes.find(x=>x.cat==="pol");frPop41(b.id);const m=$("#modal");const ways=[...m.querySelectorAll(".fr41 .cc41 b")].map(x=>x.textContent);
 	const e=FRC41.find(c=>c.id==="escort"),pc=clamp(e.ch(b,0),5,95);const law=W2.bribes.find(x=>x.cat==="law"&&x.rk===b.rk);const lc=law?clamp(e.ch(law,0),5,95):0;

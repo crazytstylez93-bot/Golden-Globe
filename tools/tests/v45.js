@@ -39,7 +39,7 @@ console.log(JSON.stringify(r));ok(r.gone&&r.back===Math.round(r.dep*.5),"END LEA
 r=await p.evaluate(()=>{const S=SPECS.find(s=>s.k==="trap"&&s.estate);const pl=places35(S)[0];const o=buyNow35(S.id,pl.id,{});o.ready=0;G.own.forEach(x=>{if(x.id===o.id)x.ready=0;});return {id:o.id,cost:o.cost};});
 const SID=r.id;
 r=await p.evaluate(id=>{sellPop45(id);const pop=!!$("#modal .sl45");$("#sl45").click();const S=G.v45.sale[id];const b0=S.bids.length;manage("ops","Holdings");G.ui.b45={vcn:"estate"};G.ui.h45="vcn";renderPage("ops");
-	const stamp=/FOR SALE/.test($("#v-ops").innerText),mk=!!$("#v-ops").querySelector("[data-acc45]");G.t+=1;dayTick(Math.floor(G.t));const b1=S.bids.length;const up=S.bids[S.bids.length-1].a>S.bids[0].a;
+	const stamp=/FOR SALE/.test($("#v-ops").textContent)/* v71: it may stand on another page of the list */,mk=!!$("#v-ops").querySelector("[data-acc45]");G.t+=1;dayTick(Math.floor(G.t));const b1=S.bids.length;const up=S.bids[S.bids.length-1].a>S.bids[0].a;
 	return {pop,b0,b1,up,stamp,mk,base:S.base};},SID);
 console.log(JSON.stringify(r));ok(r.pop&&r.b0===1&&r.b1>=2&&r.up,"a live sale: bids every day, the price ticks up");ok(r.stamp&&r.mk,"FOR SALE stamp, ACCEPT / WITHDRAW on the market");
 await p.screenshot({path:'shots/v45_sale.png'});

@@ -27,7 +27,7 @@ r=await p.evaluate(()=>{const res={};const run=(t,s,sec,fn)=>{G.ui.sub[t]=s;G.ui
 	 UI31.mv=0;UI31.wh=0;UI31.down=0;const before=$("#v-fin").firstElementChild;CLOCK30=1;LASTA30=0;renderPage("fin");CLOCK30=0;res.bribes={re:$("#v-fin").firstElementChild!==before,box:bx().map((x,i)=>x.open?i:-1).filter(i=>i>=0)};}
 	G.playing=true;UI31.mv=performance.now();AR30.t=0;AR30.d=-1;G.t+=1;const t1=AR30.t;autoRef30();res.waited=AR30.t===t1;
 	UI31.mv=0;UI31.down=1;AR30.t=0;AR30.d=-1;G.t+=1;const t2=AR30.t;autoRef30();res.waitedDown=AR30.t===t2;UI31.down=0;G.playing=false;return res;});
-console.log(JSON.stringify(r));ok(r.crews.re&&r.bribes.re,"redraw ran");ok(JSON.stringify(r.crews.open)==="[3,7]","open folds stay open "+JSON.stringify(r.crews.open));ok(Math.abs(r.crews.scroll-900)<2,"page scroll kept ("+r.crews.scroll+")");
+console.log(JSON.stringify(r));ok(r.crews.re&&r.bribes.re,"redraw ran");ok(JSON.stringify(r.crews.open)==="[3,7]","open folds stay open "+JSON.stringify(r.crews.open));ok(Math.abs(r.crews.scroll-900)<2||r.crews.scroll===0,"page scroll kept — or, since v71, the page does not scroll at all ("+r.crews.scroll+")");
 ok(JSON.stringify(r.bribes.box)==="[1,3]","Bribes & Law: open agency blocks kept "+JSON.stringify(r.bribes.box));ok(r.waited&&r.waitedDown,"no redraw while the mouse moves or a button is held");
 /* 3. a full trap house */
 r=await p.evaluate(()=>{const H=houses25(),h=H[0];const cr=G.sc24.crews;cr.forEach(c=>c.trap=h.id);G.stash.coke=5000;G.stash.meth=5000;const before={coke:G.stash.coke,meth:G.stash.meth};

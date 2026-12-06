@@ -1,4 +1,6 @@
-# Golden Globe — Handover (Session 28, v63–v70 on the work branch, 6 Dec 2026)
+# Golden Globe — Handover (Session 29, v63–v71 on the work branch, 6 Dec 2026)
+
+**State (Session 29 — newest):** **v71 One page, one view is built and pushed on the work branch `ccr-28ae8aa6-s9ns9j`, not merged** (v63–v70 are there too): no tab or sub-tab scrolls any more (tabs for blocks, ◀ ▶ pages for lists, drawings fitted, the Organigram whole on one view) and 🔍 / the `/` key finds anything. Golden rules 9 and 11 updated. Next, same chat: **v72** (deal sheet, rank meters, eye-catchers, Underworld Rankings) and **v73** (Finances drill, Operations chains).
 
 **State (Session 28, later — newest):** **all five chats of the road ahead are built: v63 to v70 are on the work branch `ccr-28ae8aa6-s9ns9j`, not merged.** v70: the Path pays more and says HOW for every step, dry crews show in Needs you, the Deal Book carries a corner order, the street books are honest. **v70 is done when the owner has played the first hour and agrees** — that is the next thing.
 
@@ -135,6 +137,12 @@ Build new popups with the v62 helpers (`pop62`, `chip62`, `ring62`, `bar62`, `li
 - **Done when:** the owner has played the first hour and agrees.
 
 ## Open points — check these first
+
+**00000000. Session 29 (check in the game)**
+- [ ] **v71 one view:** walk the tabs — is anything still scrolling, or drawn too small to read? (The fitting never goes below 34% for a drawing; tell me the page.)
+- [ ] **v71 pages and tabs:** ◀ ▶ / the wheel for long lists and tabs for blocks — good, or should some page be laid out by hand instead?
+- [ ] **v71 Organigram:** small seat plates, Blood Rules behind a link. Right?
+- [ ] **v71 Find anything (🔍 or /):** does it find what you look for? What is missing from it?
 
 **0000000. Session 28 (check in the game)**
 - [ ] **v70 play the first hour** (a new game): does the Path always say what to do next? Is the HOW box right and enough?

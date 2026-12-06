@@ -976,3 +976,15 @@ Nothing new in the game. Every failing check was traced to "the game is wrong" o
 - **The Path:** `V59.cash` replaced by `V70.cash`; `HOW70` (regex → sentence, every step covered — the test checks), `BUY70` (steps that buy: cheapest price, rent deposit via `rentOf45`, money held), `how70()`, wrappers of `page59` (box `.how70`, re-registered with `extPage26`), `bind59`, `pin59` (tip).
 - **Autopilot:** `bDeal36` (buys through the Deal Book).
 - **Tests:** new `v70.js` (15 checks). Whole battery run.
+
+## Session 29 (6 Dec 2026) — v71 one page, one view; v72; v73
+
+**The owner's answer to the Vespara proposal** (19 screenshots + the file): angry that pages still scroll — "NO MORE SCROLLING FOR INFO. put every tab on one page to view… go through each tab and sub tab". Kit: effects switch no, same page head not understood (dropped), a what-to-do-next line NO (more text), deal sheet ok, rank meters ok but simple, numbered tabs no, universal search yes, eye-catchers ok; per tab all ok. "do v71 to 73 and adjust the golden rule."
+
+**v71 One page, one view** (a block before `boot();`; no saved state but `G.ui.f71`, the open block per page).
+- **Measured first:** `aud71.js` (scratchpad; now the first check of `tools/tests/v71.js`) walks all 120 sections: 50 scrolled in a near-empty game at 2560×1300. After v71: 0, at 1300 and 1440, new game and a bigger one.
+- **`fit71(tab)`** runs after every `renderPage` / `showTab`, on resize and after a click, a fold or typing inside a page. In order: (1) blocks under their own `h3` become tabs `.bar71` (what stands before the first heading is a block too); (1b) two or more big blocks without headings: tabs as well; (2) a canvas with its own pan (`PAN71`) takes the height that is left, a drawing (`DRAW71`) is scaled with CSS zoom; (3) lists turn pages (`pages71` / `pager71`, `.pg71`): at each level, if everything but the tallest item is small the small ones stay and the fitting goes inside the tall one (nested folds of Open Projects), otherwise that level turns pages; a pager of one fold sits inside the fold's header; a card that is a little too tall makes its list a little smaller (`V71.minCard`).
+- **Organigram:** CSS only (`#v-crew .pa26 …`): one-line head, seat plates 172×66, Blood Rules aside hidden, link `.lk71` (`data-go71`).
+- **Find anything:** `find71` / `index71` (pages from `MERGE26`, `az62()` entries, our people, owned buildings; cached per day) / `find71q` (all words must match; exact > starts-with > contains; pages first) / `pick71`; 🔍 `#find71b` in the dock (the `renderTop` wrapper), `/` and Ctrl+K.
+- **Pitfalls met:** an `<svg>` child has no `offsetHeight` (sorting by height broke — `shown71` now asks for `offsetHeight>0`); a placeholder pager call clamped and stored the page number (the wheel jumped back to page 2); `manage("codex","Blood Rules")` does not resolve — the section is `dossier:Blood Rules`.
+- **Tests:** new `v71.js` (18 checks). Whole battery run.

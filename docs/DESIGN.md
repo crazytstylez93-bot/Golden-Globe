@@ -729,3 +729,8 @@ Four sub-tabs: Streets (one district at a time) · Who's Who (one roster) · Rel
 - **The first hour:** day 1 Luis holds about $1,000; the Path's first two steps are free and pay $10,000 each, enough to rent a safe house ($2,800 down) before the pizzerias' first payday (about $170,000 on the 1st). Every step says HOW.
 - **Supply is the early bottleneck:** a crew sells only what is in the stash. The Plug's tastes start it; the corner order keeps it going; the ordinary Deal Book offers are for later.
 - **Books:** what is not sold is not booked.
+
+### v71 One page, one view (Session 29)
+- **The rule:** information never needs scrolling. Tabs for blocks, pages for lists, a smaller drawing for diagrams. New features must fit one view and must not add text: the player sees what to do without reading.
+- **The pager:** ◀ 2 / 7 ▶ and "8–14 of 46" in typewriter type above the list; a fold's pager sits in its header. The wheel turns pages.
+- **Find anything:** a dark bar with a gold rule in the upper third of the screen; ten results, each an icon, the name, where it lives, and a small gold kind chip.
