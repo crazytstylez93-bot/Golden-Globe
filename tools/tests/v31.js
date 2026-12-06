@@ -4,7 +4,7 @@ const {chromium}=require('playwright');const fs=require('fs');
 p.on('pageerror',e=>errs.push(e.message+' @'+(e.stack||'').split('\n')[1]));p.on('dialog',d=>d.dismiss().catch(()=>{}));
 await p.goto('file:///home/user/Golden-Globe/GOLDEN_GLOBE.html');await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(500);
 const src=fs.readFileSync('audit30.js','utf8');const setup=src.slice(src.indexOf("const r=await p.evaluate(()=>{")+"const r=await p.evaluate(()=>{".length,src.indexOf("return {own:G.own.length"));
-await p.evaluate(new Function(setup));const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);
+await p.evaluate(new Function(setup));await p.evaluate(()=>{try{show59=function(){};}catch(e){}$("#modal").classList.remove("on");});const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);
 /* 1. the crew list: sort, chips and filter on all rows */
 let r=await p.evaluate(()=>{G.ui.sub.crew="People";G.ui.sec26["crew|People"]="Crew";showTab("crew");renderPage("crew");const tb=$("#v-crew table[data-k31]");if(!tb)return {none:1};
 	const all=Object.keys(G.recruits).filter(n=>G.crew.includes(n));

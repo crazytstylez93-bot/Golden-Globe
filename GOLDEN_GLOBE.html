@@ -22228,10 +22228,15 @@ function go59(t){t=String(t||"");const M=[[/Recruit/i,()=>manage("crew","Recruit
 	[/Cartel power/i,()=>manage("under","Rankings")],[/kg home/i,()=>manage("logistics","Routes")],[/state/i,()=>{G.ui.level="usa";showTab("map");try{setLevel("usa");}catch(e){}}]];
 	const f=M.find(x=>x[0].test(t));try{(f?f[1]:()=>manage("missions","The Path"))();}catch(e){manage("missions","The Path");}}
 /* pay a finished step */
+const PQ59=[];   /* a step done while another popup is open waits for it to close */
+function pq59(){if(PQ59.length&&!$("#modal.on")&&!MAPWIN&&!(Q13>0))show59(PQ59.shift());}
 function pay59(S,quiet){const R=rew59(S),T=LADDER[S.ti];G.dirty+=R.cash;if(G.rep23){G.rep23.U=clamp((G.rep23.U||0)+R.u,-1000,1000);if(R.l)G.rep23.L=clamp((G.rep23.L||0)+R.l,-1000,1000);}
 	G.v59.log.unshift({d:Math.floor(G.t),t:S.g[0],ch:T.n,cash:R.cash,u:R.u,l:R.l,seal:S.last?1:0});if(G.v59.log.length>80)G.v59.log.length=80;
 	if(S.last){try{paper(`${T.n.toUpperCase()}: THE FAMILY MOVES UP`,`${T.arc} is sealed. Word on the street is that the Virelli name now means ${T.n.toLowerCase()}.`);}catch(e){}}
 	if(quiet||MAPWIN||Q13>0)return;
+	if($("#modal.on")){PQ59.push(S);return;}
+	show59(S);}
+function show59(S){const R=rew59(S),T=LADDER[S.ti];
 	const nx=cur59(),m=$("#modal");push32("p59:"+S.ti+":"+S.si);
 	m.innerHTML=`<div class="pop alpop w59 ${S.last?"seal":""}"><div class="head"><span class="ic">${S.last?"🔴":"🎯"}</span><div><h3>${S.last?"Chapter sealed · "+esc(T.n):"Step done · "+esc(T.n)}</h3><span class="small">${esc(T.arc)}</span></div></div><div class="lines">
 		<div class="stp59"><span class="stamp59">${S.last?"SEALED":"DONE"}</span><b>✔ ${esc(S.g[0])}</b></div>
@@ -22251,7 +22256,7 @@ function pin59(){if(MAPWIN||!document.body.classList.contains("v47"))return;let 
 	const c=cur59();const h=c?`<span class="ar59" style="--ac:${V59.arc[arc59(c.S.ti)]}">${c.S.ti+1}</span><div class="tx59"><span>THE PATH · ${esc(c.T.n.toUpperCase())} · STEP ${c.si+1}/${c.ns}</span><b>${esc(c.S.g[0])}</b><div class="pb59"><i style="width:${Math.round(c.p*100)}%"></i></div><em>${c.n>=1000?money(Math.min(c.v,c.n))+" / "+money(c.n):Math.min(c.v,c.n)+" / "+c.n} · reward ${esc(rewTxt59(rew59(c.S)))}</em></div><button class="btn gold" data-go59="1">GO →</button>`
 		:`<span class="ar59">★</span><div class="tx59"><span>THE PATH</span><b>Every chapter is sealed.</b></div>`;
 	if(h!==PK59){PK59=h;b.innerHTML=h;b.dataset.tip=c?"The Path: the next step of the empire. Click for every chapter; GO opens the place where it is done.":"";}}
-{const _rt=renderTop;renderTop=function(){const r=_rt.apply(this,arguments);try{pin59();}catch(e){}return r;};}
+{const _rt=renderTop;renderTop=function(){const r=_rt.apply(this,arguments);try{pin59();pq59();}catch(e){}return r;};}
 
 /* ---------- the page: Missions › The Path ---------- */
 function road59(){const c=cur59(),cti=c?c.S.ti:LADDER.length;return `<div class="rd59">${LADDER.map((T,i)=>{const st=i<cti?"d":i===cti?"n":"";const done=LSTEPS.filter(x=>x.ti===i).length;return `<div class="sl59 ${st}" data-ch59="${i}" style="--ac:${V59.arc[arc59(i)]}" data-tip="${esc(T.arc+" · "+done+" steps · seal "+money(V59.cash[i]*V59.seal))}"><i>${st==="d"?"✔":i+1}</i><b>${esc(T.n)}</b><u>${esc(T.arc.split(" · ")[0])}</u></div>`;}).join(`<span class="ln59"></span>`)}</div>`;}

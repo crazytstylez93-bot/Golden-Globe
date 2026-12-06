@@ -25,7 +25,7 @@
 - [ ] **The Path:** the pinned card at the top centre, GO, the step popup, Missions › The Path. Are the rewards right ($3,000 … $6M dirty, Underworld +4 … +25, seal ×3)?
 - [ ] **v60:** the Family tree and the Logistics map: is the top compact enough? Which page next for the frame?
 - [ ] **v61:** Missions in three sub-tabs; the Dossier pages in Codex › Story and the Press Room in Finances.
-- [ ] **Next — v62 the look pass** (REORG_PLAN step 4), including the owner's Budget page next to the Ledger (pie + drill-down rows, income / costs / profit, periods 1 m · 6 m · 1 y · 5 y · 10 y · all time).
+- [ ] **Next — v62 the look pass** (REORG_PLAN step 4), including the owner's Budget page next to the Ledger (pie + drill-down rows, income / costs / profit, periods 1 m · 6 m · 1 y · 5 y · 10 y · all time) and Risk & Heat per place with the officials map (REORG_PLAN step 4).
 
 **00. Session 22 (check in the game)**
 - [ ] **The reorganisation plan** (`docs/REORG_PLAN.md`): the owner's go, or what to change. Start with v59 The Path.
