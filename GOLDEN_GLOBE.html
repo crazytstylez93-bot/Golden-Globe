@@ -22384,7 +22384,7 @@ function st62(lab,val,sub,extra){return `<div>${k62(lab)}<b>${val}</b>${sub?`<i>
 function li62(o){/* {ic,t,s,v,lv,w (bar %),attr} */return `<div class="li62" style="--lc:${V62.lv[o.lv]||o.lv||V62.lv.gold}" ${o.attr||""}>${o.ic?`<span class="ico62">${o.ic}</span>`:""}<div class="tx62"><b>${o.t}</b>${o.s?`<small>${o.s}</small>`:""}</div>${o.v!=null?`<span class="v62">${o.v}</span>`:""}${o.w!=null?`<i class="bar62" style="width:${clamp(o.w,0,100)}%"></i>`:""}</div>`;}
 /* the popup frame: header (icon, small caps kicker, title, ✕), body, sticky foot. noPush redraws in place. */
 function pop62(id,o,noPush){const m=$("#modal");if(!noPush)push32(id);
-	m.innerHTML=`<div class="pop p62 ${o.cls||""}" style="width:min(${o.w||1100}px,100%)"><div class="hd62">${o.ic?`<span class="ic62">${o.ic}</span>`:""}<div class="ht62">${o.kick?k62(o.kick):""}<h3>${o.title}</h3></div>${o.right||""}<button class="x62" id="alClose" title="Close">✕</button></div><div class="bd62">${o.body}</div>${o.foot!=null?`<div class="ft62">${o.foot}</div>`:""}</div>`;
+	m.innerHTML=`<div class="pop p62 ${o.cls||""}" style="width:min(${o.w||1100}px,100%)"><i class="cr62 tl"></i><i class="cr62 tr"></i><i class="cr62 bl"></i><i class="cr62 br"></i><div class="hd62">${o.ic?`<span class="ic62">${o.ic}</span>`:""}<div class="ht62">${o.kick?k62(o.kick):""}<h3>${o.title}</h3></div>${o.right||""}<button class="x62" id="alClose" title="Close">✕</button></div><div class="bd62">${o.body}</div>${o.foot!=null?`<div class="ft62">${o.foot}</div>`:""}</div>`;
 	m.classList.add("on");mark32(id);$("#alClose").onclick=()=>m.classList.remove("on");try{prof24Scan&&prof24Scan(m);}catch(e){}return m;}
 function btn62(t,cls,id,attr){return `<button class="btn62 ${cls||""}"${id?` id="${id}"`:""} ${attr||""}>${t}</button>`;}
 
@@ -22664,8 +22664,8 @@ TUTOR["codex|A–Z"]="The Encyclopedia lists everyone we know and everything in 
    The old three lists become cards: Bone 17 first, then every gang of Los Angeles with its rank, emblem, share of the street (a ring),
    districts, patron, wars and our relation as one bar from hostile to warm; the patrons as smaller cards; the world standings as rows.
    Chips filter (all · warm · hostile · at war). A card opens the organisation's file (org34, through stack32). */
-function op62(v,lab){/* the opinion bar: −100 hostile … +100 warm, one marker */const p=clamp((v+100)/2,0,100);return `<div class="op62"${lab?` data-tip="${esc(lab)}"`:""}><div class="opb62"><i style="left:${p}%"></i></div><div class="opl62"><span>HOSTILE</span><span>COLD</span><span>NEUTRAL</span><span>WARM</span></div></div>`;}
-function relW62(v){return v<=-50?["HOSTILE","hot"]:v<=-15?["COLD","wat"]:v<15?["NEUTRAL","dim"]:v<50?["WARM","qui"]:["FRIENDLY","calm"];}
+function op62(v,lab){/* the opinion bar: −100 hostile … +100 warm, one marker */const p=clamp((v+100)/2,0,100);const oc=v<=-50?"#e0574a":v<=-15?"#e2a54a":v<15?"#c9a64a":v<50?"#9aa45a":"#6fbf8a";return `<div class="op62"${lab?` data-tip="${esc(lab)}"`:""}><div class="opb62" style="--p:${p}%;--oc:${oc}"><i style="left:${p}%"></i></div><div class="opl62"><span>HOSTILE</span><span>COOL</span><span>NEUTRAL</span><span>WARM</span><span>FRIENDLY</span></div></div>`;}
+function relW62(v){return v<=-50?["HOSTILE","hot"]:v<=-15?["COOL","wat"]:v<15?["NEUTRAL","dim"]:v<50?["WARM","qui"]:["FRIENDLY","calm"];}
 function pw62Card(x,i,max,tot){const F=FAC[x.f]||{n:x.f,em:"🔫",c:"#888",tier:1},rel=relOf(x.f),[rw,rl]=relW62(rel),wars=(G.ai16&&G.ai16.wars||[]).filter(w=>!w.end&&(w.a===x.f||w.b===x.f)),pat=chain(x.f).slice(1),al=al34(x.f).filter(k=>FAC[k]),en=en34(x.f).filter(k=>FAC[k]);
 	const share=tot?x.p/tot*100:0;
 	return `<div class="pw62" data-o34="${esc(x.f)}" style="--fc:${F.c||"#888"}">
@@ -22674,7 +22674,7 @@ function pw62Card(x,i,max,tot){const F=FAC[x.f]||{n:x.f,em:"🔫",c:"#888",tier:
 		<div class="pwr62"><span>${k62("Answers to")} ${pat.length?pat.map(p=>esc(FAC[p].n)).join(" → "):`<i class="ind62">Independent</i>`}</span></div>
 		<div class="pwr62">${chip62(rw,rl)}${wars.length?chip62("⚔️ AT WAR ×"+wars.length,"hot"):""}${al.length?chip62("🤝 "+al.length,"dim",al.map(k=>FAC[k].n).join(", ")):""}${en.length?chip62("🗡️ "+en.length,"dim",en.map(k=>FAC[k].n).join(", ")):""}</div>
 		${op62(rel,"Our relation "+(rel>0?"+":"")+rel)}</div>`;}
-function rankPage62(){const U=G.ui.pw62=G.ui.pw62||{f:"all"},pw=laPower(),tot=pw.reduce((s,x)=>s+x.p,0),b17=Object.values(G.b17power||{}).reduce((s,v)=>s+(+v||0),0),b17d=Object.values(G.b17power||{}).filter(v=>v>0).length,max=Math.max(1,b17,...pw.map(x=>x.p));
+function rankPage62(){const U=G.ui.pw62=G.ui.pw62||{f:"all"},pw=laPower(),tot=pw.reduce((s,x)=>s+x.p,0),BP62=DISTRICTS.map(d=>{try{return b17Power(d.id)||0;}catch(e){return 0;}}),b17=BP62.reduce((s,v)=>s+v,0),b17d=BP62.filter(v=>v>0).length,max=Math.max(1,b17,...pw.map(x=>x.p));
 	const W=(G.ai16&&G.ai16.wars||[]).filter(w=>!w.end),warm=pw.filter(x=>relOf(x.f)>=15).length,hos=pw.filter(x=>relOf(x.f)<=-15).length,atW=pw.filter(x=>W.some(w=>w.a===x.f||w.b===x.f)).length;
 	const rows=rivalRanks55(),me=rows.findIndex(r=>r.id==="catt"),top=Math.max(1,...rows.map(r=>r.p));
 	const keep=x=>U.f==="all"||(U.f==="warm"&&relOf(x.f)>=15)||(U.f==="hos"&&relOf(x.f)<=-15)||(U.f==="war"&&W.some(w=>w.a===x.f||w.b===x.f));
@@ -22700,6 +22700,8 @@ TUTOR["under|Rankings"]="Power cards: Bone 17 first, then every gang in Los Ange
    (couples, parents and children, siblings) with what they feel for each other, and the departed. A box opens the person page. */
 const LUIS62="Luis Virelli";
 function hhMates62(id){const L=hhMembers44(id);return {live:L.filter(p=>p.dd==null),dead:L.filter(p=>p.dd!=null)};}
+function gens62(live,box){const G2={};live.forEach(p=>{const g=p.g!=null?p.g:(adult22(p)?1:2);(G2[g]=G2[g]||[]).push(p);});const nm=["ELDERS","PARENTS","OUR GENERATION","CHILDREN","GRANDCHILDREN"];
+	return Object.keys(G2).sort((a,b)=>a-b).map(g=>`<div class="gen62"><div class="gl62">${nm[g]||"GENERATION "+(+g+1)}</div>${G2[g].sort((a,b)=>a.b-b.b).map(box).join("")}</div>`).join("");}
 function house62(id){try{hhInit44();}catch(e){}const H=(G.v44.hh||{})[id];if(!H)return;const {live,dead}=hhMates62(id),P=G.fam22.p;
 	const ad=live.filter(adult22),kids=live.filter(p=>!adult22(p)),biz=ad.filter(p=>G.crew.includes(p.n)||(p.att||0)>=1),
 		ops=ad.filter(p=>p.n!==LUIS62).map(p=>rel44(p.n,LUIS62).v),avg=ops.length?Math.round(ops.reduce((s,v)=>s+v,0)/ops.length):0,[aw,al]=relW62(avg);
@@ -22713,7 +22715,7 @@ function house62(id){try{hhInit44();}catch(e){}const H=(G.v44.hh||{})[id];if(!H)
 	live.forEach(p=>live.forEach(q=>{if(p.n<q.n&&(p.par||[]).length&&(q.par||[]).some(x=>(p.par||[]).includes(x)))tie(p.n,q.n,"🤝","siblings");}));
 	const tieRow=x=>{const [w,l]=relW62(x.v);return `<div class="ti62" style="--lc:${V62.lv[l]||V62.lv.dim}" data-tip="${esc(x.why)}"><span class="ico62">${x.ic}</span><div class="tx62"><b><span data-p24="${esc(x.a)}">${esc(short22(x.a))}</span> &amp; <span data-p24="${esc(x.b)}">${esc(short22(x.b))}</span></b><small>${x.t}</small></div>${chip62(w,l)}<span class="n62">${x.v>0?"+":""}${x.v}</span></div>`;};
 	const body=`<div class="st62 hs62">${st62("Members",live.length,dead.length?dead.length+" departed":"")}${st62("Grown-ups",ad.length)}${st62("Children",kids.length)}${st62("In the business",biz.length)}${st62("Opinion of Luis",(avg>0?"+":"")+avg,aw)}</div>
-		<h4 class="h62">👥 Who lives here</h4><div class="hmg62">${live.sort((a,b)=>a.b-b.b).map(box).join("")||`<p class="dim62">Nobody lives here any more.</p>`}</div>
+		<h4 class="h62">👥 Who lives here</h4>${gens62(live,box)||`<p class="dim62">Nobody lives here any more.</p>`}
 		${ties.length?`<h4 class="h62">🧵 The ties inside the house ${ii("What two people of this house feel for each other: −100 hostile … +100 warm. Hover a row for the reasons.")}</h4><div class="tig62">${ties.sort((a,b)=>a.v-b.v).map(tieRow).join("")}</div>`:""}
 		${dead.length?`<h4 class="h62">🕯️ Departed</h4><div class="pwr62">${dead.map(p=>`<span class="c62 dim" data-p24="${esc(p.n)}">✝ ${esc(short22(p.n))}</span>`).join("")}</div>`:""}`;
 	pop62("hh62:"+id,{ic:H.ic||"🏡",kick:"HOUSEHOLD",title:esc(H.n),right:ring62(clamp((avg+100)/2,0,100),(avg>0?"+":"")+avg,"opinion",V62.lv[al],76),w:1240,cls:"hh62",body,
@@ -23271,6 +23273,36 @@ table.lc62{width:100%;border-collapse:collapse;table-layout:fixed}
 .pc49 .mo62 i{position:absolute;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#f6ead0;border:1px solid #120b08}
 :is(#modal,body) .pc49 .cx62{font-family:var(--m62)!important;font-size:8.5px;letter-spacing:.1em;padding:0 4px;border-radius:5px;border:1px solid currentColor;margin-top:2px;line-height:13px}
 .pc49 .cx62.calm{color:var(--calm62)}.pc49 .cx62.wat{color:var(--wat62)}.pc49 .cx62.hot{color:var(--hot62)}
+
+/* v62: the Vespara polish in our colours — gold corner brackets, a fine grain on popup heads, sheen on hover, the filled opinion bar, A–Z letter badges */
+#modal .pop.p62{position:relative;box-shadow:0 20px 70px #000d,inset 0 0 50px #8a1e1a14,inset 0 0 0 1px #c9a24a1a!important}
+.p62>.cr62{position:absolute;width:18px;height:18px;border:0 solid #e2c271;pointer-events:none;z-index:7;opacity:.85}
+.p62>.cr62.tl{left:5px;top:5px;border-width:2px 0 0 2px;border-top-left-radius:6px}.p62>.cr62.tr{right:5px;top:5px;border-width:2px 2px 0 0;border-top-right-radius:6px}
+.p62>.cr62.bl{left:5px;bottom:5px;border-width:0 0 2px 2px;border-bottom-left-radius:6px}.p62>.cr62.br{right:5px;bottom:5px;border-width:0 2px 2px 0;border-bottom-right-radius:6px}
+.p62 .hd62{background:repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 3px),linear-gradient(90deg,#3d0f12,#1d1210 55%,#150e0c)!important}
+.p62 .ft62{background:linear-gradient(180deg,#150d0b00,#150d0b 30%)!important;border-top-color:#5a2a2680}
+.pw62::after,.az62x::after,.hm62::after,.li62::after,.rr62::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#ffe9b812 50%,transparent 65%);transform:translateX(-120%)}
+.pw62:hover::after,.az62x:hover::after,.hm62:hover::after,.li62:hover::after,.rr62:hover::after{transform:translateX(120%);transition:transform .7s}
+.hm62,.rr62{position:relative;overflow:hidden}
+.pw62,.az62x,.hm62{transition:transform .15s}.pw62:hover,.az62x:hover,.hm62:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){.pw62::after,.az62x::after,.hm62::after,.li62::after,.rr62::after{display:none}.pw62:hover,.az62x:hover,.hm62:hover{transform:none}}
+/* the opinion bar: the gradient shows up to the marker, the rest stays dark */
+.opb62{height:9px;background:#1a100d;box-shadow:inset 0 0 0 1px #ffffff10}
+.opb62::before{content:"";position:absolute;inset:0;border-radius:99px;background:linear-gradient(90deg,#c0392b,#d4782f 28%,#c9a64a 50%,#9aa45a 72%,#4fb07a);clip-path:inset(0 calc(100% - var(--p,50%)) 0 0)}
+.opb62 i{width:10px;height:17px;margin:-8.5px 0 0 -5px;border-radius:4px;background:#fff6e0;border:0;box-shadow:0 0 10px var(--oc,#e2c271),0 0 0 2px #120b08;z-index:1}
+/* A–Z: the letter as a gold badge with a fading rule */
+.az62h{border-bottom:0!important;align-items:center!important;margin:14px 0 10px!important}
+.az62h b{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;border:1px solid #e2c271;color:#fff1c8;font-size:24px;background:radial-gradient(circle at 35% 30%,#4a1a14,#1a0e0b);box-shadow:0 0 14px -4px #e2c271}
+.az62h::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,#e2c271,transparent)}
+/* the household by generation */
+.gen62{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;position:relative;margin-top:16px}
+.gen62>.hm62{width:calc(25% - 8px);min-width:230px}
+.gen62+.gen62::before{content:"";position:absolute;top:-14px;left:50%;height:12px;border-left:1px dashed #9a7744}
+:is(#modal,body) .gl62{width:100%;text-align:center;font-family:var(--m62)!important;font-size:10.5px;letter-spacing:.18em;color:#a8937a;margin-bottom:-2px}
+
+/* v62: the main screen — typewriter labels, a soft glow on the money (the numbers stay serif: the mono face is too wide for the bar) */
+:is(#modal,body).v47 #info47 .stat.dirty>b{text-shadow:0 0 12px #e0574a40}:is(#modal,body).v47 #info47 .stat.clean>b{text-shadow:0 0 12px #6fbf8a40}
+:is(#modal,body).v47 #info47 .stat>span{font-family:var(--m62)!important;letter-spacing:.16em}
 </style>
 </body>
 </html>

@@ -271,3 +271,5 @@ Reading tip: convert with `pandoc -t gfm --wrap=none` into the scratchpad and gr
 - 2026-12-06 (Session 24): v62 part 1 — one design language (typewriter labels, level colours, `pop62` frame) for every new popup; The Budget keeps a yearly roll-up `G.v62` so 5 / 10 years and all time outlive the 36-month ledger. [DECIDED]
 - 2026-12-06 (Session 24): Risk & Heat weights — building trap 3 · lab 4 · warehouse 3 · safe 2 · farm 2 · HQ 1, a street line 1.5, heat ÷ 10, an open case 2 (+0.5 per stage), name ÷ 400, front 1.5; relief payroll district 2 · city 1 · state 0.5, project stake 1; HOT ≥ 12, WATCHED ≥ 6, QUIET ≥ 2, else CALM. [PROPOSED]
 - 2026-12-06 (Session 24): the Codex opens on Encyclopedia (A–Z · Search); Search left How to Play. [DECIDED]
+- 2026-12-06 (Session 24, owner's Vespara files): we take Vespara's look and layout, not its content: one popup frame (kicker, title, sticky head and foot, corner brackets), outline chips in one colour, filled opinion bar hostile → friendly, PUBLIC / RUMOURED / SECRET tie chips, power cards, the household by generation, the ledger in columns; in our dark red, gold and serif headings. [DECIDED]
+
