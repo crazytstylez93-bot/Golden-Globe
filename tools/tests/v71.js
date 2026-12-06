@@ -15,7 +15,11 @@ await p.evaluate(()=>{for(let i=0;i<8;i++){const D=DISTRICTS.filter(d=>GEO.dist[
 r=await audit(p);ok(r.out.length===0,"after 70 days with buildings and people: still none scrolls "+r.out.slice(0,6).join(" | "));
 
 /* tabs for blocks */
-r=await p.evaluate(()=>{manage("under","Connections");const v=$("#v-under"),bar=v.querySelector(".bar71");if(!bar)return {bar:false};const bs=[...bar.querySelectorAll("button")],vis=()=>[...v.querySelectorAll("h3")].filter(h=>h.offsetHeight>0).length;const a=vis();bs[1].click();const v2=$("#v-under"),on=[...v2.querySelectorAll(".bar71 button")].findIndex(x=>x.classList.contains("on"));return {bar:true,n:bs.length,a,b:[...v2.querySelectorAll("h3")].filter(h=>h.offsetHeight>0).length,on,fit:v2.scrollHeight-v2.clientHeight<=2};});
+/* v82: the Connections tables became the rankings and no page of the game needs block tabs today — the rule itself is tested on a page given three long blocks */
+r=await p.evaluate(async()=>{manage("fin","Arrangements");const v=$("#v-fin");const rows=n=>Array.from({length:n},(_,i)=>"<tr><td>Row "+i+"</td><td>"+i+"</td></tr>").join("");
+	for(let i=1;i<=3;i++)v.insertAdjacentHTML("beforeend","<h3>Block "+i+"</h3><table class='t'><tr><th>Name</th><th>N</th></tr>"+rows(45)+"</table>");fit71("fin");await new Promise(r=>setTimeout(r,80));
+	const bar=v.querySelector(".bar71");if(!bar)return {bar:false};const bs=[...bar.querySelectorAll("button")],vis=()=>[...$("#v-fin").querySelectorAll("h3")].filter(h=>h.offsetHeight>0).length;const a=vis();bs[1].click();await new Promise(r=>setTimeout(r,80));const v2=$("#v-fin");
+	const o={bar:true,n:bs.length,a,b:vis(),on:[...v2.querySelectorAll(".bar71 button")].findIndex(x=>x.classList.contains("on")),fit:v2.scrollHeight-v2.clientHeight<=2};renderPage("fin");return o;});
 ok(r.bar&&r.n>=2&&r.a===1&&r.b===1&&r.on===1&&r.fit,"a page with several blocks shows them as tabs, one at a time "+JSON.stringify(r));
 /* a long list: every item is a box on the view, the list shows as many rows as fit from the clicked box on (v78: no pages) */
 r=await p.evaluate(async()=>{manage("crew","Contacts");let v=$("#v-crew");const g=v.querySelector(".bx78");if(!g)return {g:false};const B=()=>[...$("#v-crew").querySelectorAll(".bx78 [data-b78]")],rows=()=>[...$("#v-crew").querySelectorAll("tbody tr")].filter(x=>x.offsetHeight>0&&x.querySelector("td")),first=()=>rows()[0].cells[0].textContent.trim();

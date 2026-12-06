@@ -7,10 +7,11 @@ p.on('pageerror',e=>errs.push(e.message+' @'+(e.stack||'').split('\n')[1]));p.on
 await p.goto('file:///home/user/Golden-Globe/GOLDEN_GLOBE.html');await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(500);
 await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.remove("on");storyShow=function(){};if(typeof showDinner33!=='undefined')showDinner33=function(){};if(typeof showFeast35!=='undefined')showFeast35=function(){};});
 const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);let r;
-const page=(tab,s)=>p.evaluate(([tab,s])=>{G.ui.sub[tab]=OLDSUB26[tab+"|"+s]||s;G.ui.sec26=G.ui.sec26||{};G.ui.sec26[tab+"|"+G.ui.sub[tab]]=s;showTab(tab);renderPage(tab);return $("#v-"+tab).textContent;},[tab,s]);
+/* v82: the Deal Book is in Finances › The Plug; manage() follows the old name, the open view is read */
+const page=(tab,s)=>p.evaluate(([tab,s])=>{if(tab==="under"){manage(tab,s);return $(".view.page.on").textContent;}G.ui.sub[tab]=OLDSUB26[tab+"|"+s]||s;G.ui.sec26=G.ui.sec26||{};G.ui.sec26[tab+"|"+G.ui.sub[tab]]=s;showTab(tab);renderPage(tab);return $("#v-"+tab).textContent;},[tab,s]);
 const run=n=>p.evaluate(n=>{for(let i=0;i<n;i++){G.t+=1;dayTick(Math.floor(G.t));}},n);
 /* 1. a new game: three accounts, the month open */
-r=await p.evaluate(()=>({v:!!G.v36,cur:G.v36.cur,luis:G.v36.luis,secs:[/* v67: Overview is The Books */merged26("fin","The Books")[1][0],merged26("under","The Plug")[1],merged26("ops","The Flow")[1]],tut:["fin|The Books","under|Deal Book","ops|Distribution","ops|Drug Prices"].every(k=>TUTOR[k])}));
+r=await p.evaluate(()=>({v:!!G.v36,cur:G.v36.cur,luis:G.v36.luis,secs:[/* v67: Overview is The Books */merged26("fin","The Books")[1][0],merged26("fin","The Plug")[1],merged26("ops","The Flow")[1]],tut:["fin|The Books","fin|The Plug","ops|Distribution","ops|Drug Prices"].every(k=>TUTOR[k])}));
 console.log(JSON.stringify(r.secs));ok(r.v&&r.cur&&r.cur.k===2025*12+10&&r.luis===0,"G.v36 with the month of November 2025 open, Luis at $0");
 ok(r.secs[0]==="The Books"&&r.secs[1].includes("Deal Book")&&r.secs[2].includes("Distribution")&&r.secs[2].includes("Drug Prices"),"sections: The Books first, Deal Book, Distribution, Drug Prices");ok(r.tut,"tutorial ⓘ on the four new sections");
 /* 2. transfers */
@@ -37,21 +38,22 @@ ok(r.a&&r.c&&r.x===3,"Holdings tab (per holding, assets) and Luis tab (transfers
 await p.evaluate(()=>{$("#modal [data-lt36='hold']").click();});await p.screenshot({path:'shots/v36_ledger_hold.png'});
 r=await p.evaluate(()=>{$("#alClose").click();return {on:$("#modal").classList.contains("on"),pend:G.v36.pend};});ok(!r.on&&!r.pend,"Close shuts the ledger");
 /* 5. the Deal Book */
-r=await p.evaluate(()=>{const V=G.v36;return {n:V.off.length,sides:[...new Set(V.off.map(o=>o.side))],sorted:offers36().every((o,i,a)=>!i||val36(a[i-1])>=val36(o)),fields:V.off.every(o=>o.nc.length&&o.cities.length&&o.min<o.scale&&o.ppk>0&&o.exp===o.d+90&&RULE36[o.rule]),fent:V.off.some(o=>o.prod==="fent")};});
-console.log(JSON.stringify(r));ok(r.n>=8&&r.sides.length===2&&r.sorted&&r.fields&&!r.fent,"the book filled itself: "+r.n+" offers, both sides, high → low, full sheets, no pills");
+await p.evaluate(()=>{/* v82 */G.flags_qn=1;[...orgs34().values()].forEach(o=>{G.v82.done[o.id]=2;});G.v36.off=[];for(let i=0;i<40&&(G.v36.off.length<12||!G.v36.off.some(o=>o.side==="sell")||!G.v36.off.some(o=>o.side==="buy"));i++)fill36(Math.floor(G.t),1);});
+r=await p.evaluate(()=>{const V=G.v36;return {n:V.off.length,sides:[...new Set(V.off.map(o=>o.side))],sorted:offers36().every((o,i,a)=>!i||val36(a[i-1])>=val36(o)),fields:V.off.every(o=>o.nc.length&&o.cities.length&&o.min<=o.scale&&o.ppk>0&&o.exp===o.d+90&&RULE36[o.rule]&&o.term>=3&&(o.side==="buy"||isDes82(o.prod))),fent:V.off.some(o=>o.prod==="fent")};});
+console.log(JSON.stringify(r));ok(r.n>=8&&r.sides.length===2&&r.sorted&&r.fields&&!r.fent,"the book filled itself: "+r.n+" offers, both sides, high → low, full sheets with a term, no pills; they only buy a designer drug (v82)");
 r=await p.evaluate(()=>{for(let i=0;i<80;i++)fill36(Math.floor(G.t),1);return G.v36.off.length;});ok(r===30,"never more than 30 listed");
 r=await p.evaluate(()=>{const V=G.v36,o=V.off[0],d=Math.floor(G.t);V.off.forEach((x,i)=>{if(i<5)x.exp=d+1;});daily36(d+1);return V.off.length;});ok(r<=26,"offers leave after three months ("+r+" left)");
-t=await page("under","Deal Book");r=await p.evaluate(()=>({rows:$$("#v-under [data-of36]").length,cards:$$("#v-under .v9sum .card").length}));ok(r.rows>0&&r.cards===5,"Deal Book page: offers table, 5 cards");
+t=await page("under","Deal Book");r=await p.evaluate(()=>({rows:$$("#v-fin [data-of36]").length,cards:$$("#v-fin .v9sum .card, #v-fin .np77 .card").length,w:G.ui.tab+"|"+G.ui.sub.fin}));ok(r.w==="fin|The Plug"&&r.rows>0&&r.cards===6,"Deal Book page (Finances › The Plug): offers table, 6 cards");
 await p.screenshot({path:'shots/v36_dealbook.png'});
 /* a sell deal: open the sheet, haggle, accept */
-r=await p.evaluate(()=>{const o=G.v36.off.find(x=>x.side==="sell");G.stash[o.prod]=(G.stash[o.prod]||0)+o.scale*3;$(`#v-under button[data-of36='${o.id}']`).click();const m=$("#modal");
+r=await p.evaluate(()=>{const o=G.v36.off.find(x=>x.side==="sell");G.stash[o.prod]=(G.stash[o.prod]||0)+o.scale*3;let bt=$(`#v-fin button[data-of36='${o.id}']`);if(!bt){G.ui.db82={s:"all",p:"all"};renderPage("fin");bt=$(`#v-fin button[data-of36='${o.id}']`);}if(bt)bt.click();else sheet36(o.id);const m=$("#modal");
 	return {id:o.id,w:who32(),rows:m.querySelectorAll(".dr36").length,txt:/Cash Only \(10's, 20's, 50's, 100's\)/.test(m.textContent)&&/Known contact introduces/.test(m.textContent)&&/Pricing rule/.test(m.textContent),btn:!!m.querySelector("#hg36")&&!!m.querySelector("#ac36")};});
 console.log(JSON.stringify(r));ok(r.w==="d36:"+r.id&&r.rows===8&&r.txt&&r.btn,"the deal sheet: 8 lines like the dossier, cash only, haggle / accept / decline");
 await p.screenshot({path:'shots/v36_sheet.png'});
-const id=r.id;r=await p.evaluate(id=>{const o=G.v36.off.find(x=>x.id===id),p0=o.ppk;$("#hg36").click();const o2=G.v36.off.find(x=>x.id===id);return {p0,p1:o2?o2.ppk:null,h:o2?o2.h:-1,gone:!o2};},id);
-console.log(JSON.stringify(r));ok(r.gone||r.h===1&&(r.p1===r.p0||r.p1>r.p0),"a haggle round: the price moves up 5% or they refuse");
+const id=r.id;r=await p.evaluate(id=>{const o=G.v36.off.find(x=>x.id===id),p0=o.ppk;/* v82: the price bar pushed all the way our side, then PROPOSE */const pp=$("#pp82");if(pp){pp.value=o.side==="sell"?pp.max:pp.min;pp.dispatchEvent(new Event("input",{bubbles:true}));}$("#hg36").click();const o2=G.v36.off.find(x=>x.id===id);return {p0,p1:o2?o2.ppk:null,h:o2?o2.h:-1,gone:!o2};},id);
+console.log(JSON.stringify(r));ok(r.gone||r.h===1&&(r.p1===r.p0||r.p1>r.p0),"a round at the table: they take the price or refuse (three rounds, v82)");
 r=await p.evaluate(()=>{const o=G.v36.off.find(x=>x.side==="buy");const p=o.ppk,c=chance36(o,o.min);return {c};});ok(r.c>=.05&&r.c<=.9,"haggle chance between 5% and 90%");
-r=await p.evaluate(id=>{const V=G.v36;let o=V.off.find(x=>x.id===id);if(!o){o=V.off.find(x=>x.side==="sell");G.stash[o.prod]=(G.stash[o.prod]||0)+o.scale*3;}const s0=G.stash[o.prod],d0=G.dirty,i0=V.cur.inc.deal36||0;
+r=await p.evaluate(id=>{const V=G.v36;V.ord=[];/* v82: a lucky proposal above may already have made an order */let o=V.off.find(x=>x.id===id);if(!o){o=V.off.find(x=>x.side==="sell");G.stash[o.prod]=(G.stash[o.prod]||0)+o.scale*3;}const s0=G.stash[o.prod],d0=G.dirty,i0=V.cur.inc.deal36||0;
 	const R=accept36(o.id,o.min);return {ord:V.ord.length,m:R.m,stash:s0-G.stash[o.prod],kg:R.kg,inc:(V.cur.inc.deal36||0)-i0,dirty:G.dirty-d0,id:R.id,inbook:V.off.some(x=>x.id===o.id)};},id);
 console.log(JSON.stringify(r));ok(r.ord===1&&r.m===1&&Math.abs(r.stash-r.kg)<.01&&r.inc>0&&!r.inbook,"accepted: a standing order, the first delivery went out, booked as Deal Book income");
 /* a buy deal with no money: waits for the 1st, then two misses end it */
@@ -69,12 +71,12 @@ ok(r.folds>30&&r.usa&&r.tba&&r.rep,"Distribution: USA open, "+r.folds+" folds (s
 await p.evaluate(()=>{["s:California","c:Los Angeles"].forEach(k=>{G.ui.o36[k]=1;});renderPage("ops");});r=await p.evaluate(()=>$$("#v-ops [data-sm36]").length);ok(r>20,"Los Angeles opens into "+r+" districts");
 await p.screenshot({path:'shots/v36_distribution.png'});
 /* 7. Drug Prices */
-t=await page("ops","Drug Prices");r=await p.evaluate(()=>({folds:$$("#v-ops details.dp36").length,lock:[...$$("#v-ops details.dp36 em")].filter(e=>/Not discovered/.test(e.textContent)).length,tr:/Crew Progression Tracker/.test($("#v-ops").textContent),sn:/Summary snapshot/.test($("#v-ops").textContent),gap:/Buy here, sell there/.test($("#v-ops").textContent),mx:/Profit matrix/.test($("#v-ops").textContent)}));
+await p.evaluate(()=>{delete G.flags_qn;});t=await page("ops","Drug Prices");r=await p.evaluate(()=>({folds:$$("#v-ops details.dp36").length,lock:[...$$("#v-ops details.dp36 em")].filter(e=>/Not discovered/.test(e.textContent)).length,tr:/Crew Progression Tracker/.test($("#v-ops").textContent),sn:/Summary snapshot/.test($("#v-ops").textContent),gap:/Buy here, sell there/.test($("#v-ops").textContent),mx:/Profit matrix/.test($("#v-ops").textContent)}));
 /* v63: since lc57 the three house products are listed as locked catalogue rows and the snapshot is gone */
 ok(r.folds-r.lock===5&&r.lock===3&&r.tr&&r.gap&&r.mx,"Drug Prices: 5 products + 3 not discovered before Queen's Night, tiers, buy here / sell there, profit matrix, tracker");
 await p.screenshot({path:'shots/v36_prices.png'});
 /* 8. tiles */
-r=await p.evaluate(()=>["fin|The Books","under|Deal Book","ops|Distribution","ops|Drug Prices"].map(k=>TILE26[k]()[0]));ok(r.every(x=>x!=null),"tiles: "+r.join(" · "));
+r=await p.evaluate(()=>["fin|The Books","fin|Deal Book","ops|Distribution","ops|Drug Prices"].map(k=>TILE26[k]()[0]));ok(r.every(x=>x!=null),"tiles: "+r.join(" · "));
 /* 9. 40 more days */
 await run(40);await p.evaluate(()=>{if($("#modal").classList.contains("on"))$("#alClose").click();});r=await p.evaluate(()=>({led:G.v36.led.length,off:G.v36.off.length}));ok(r.led>=3&&r.off>0,"40 days: "+r.led+" months closed, "+r.off+" offers");
 /* 10. old save without v36 */

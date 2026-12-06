@@ -49,7 +49,7 @@ const audit=p=>p.evaluate(async(src)=>{const PAGES=eval(src);const out={n:0,tb:0
 	let zone=0;for(const e of v.children){if(!e.offsetHeight||e.matches(".lc-header,.tb77"))continue;if(e.matches(".v9sum,.m22,.pp26")){zone++;continue;}if(e.matches("h3,.cd14,.pg71,.bar71,.tg26"))continue;break;}if(zone)out.loose.push(t+"/"+sec);
 	const o=v.scrollHeight-v.clientHeight,w=v.scrollWidth-v.clientWidth;if(o>2||w>2)out.scroll.push(t+"/"+sec+" +"+o+"/"+w);}return out;},"("+PAGES.toString()+")");
 r=await audit(p);
-ok(r.n>=110&&r.tb>=80,r.tb+" of "+r.n+" pages carry the toolbar");ok(r.loose.length===0,"no page starts with a row of number boxes "+r.loose.slice(0,5).join(" | "));
+ok(r.n>=105/* v82: Who's Who and Relations are gone */&&r.tb>=80,r.tb+" of "+r.n+" pages carry the toolbar");ok(r.loose.length===0,"no page starts with a row of number boxes "+r.loose.slice(0,5).join(" | "));
 ok(r.tall.length===0,"the toolbar is never more than two lines "+r.tall.slice(0,5).join(" | "));ok(r.chips.length===0,"no row of three or more single-choice chips is left in a toolbar "+r.chips.slice(0,5).join(" | "));
 ok(r.scroll.length===0,"2560×1294: none of the "+r.n+" pages scrolls "+r.scroll.slice(0,6).join(" | "));
 

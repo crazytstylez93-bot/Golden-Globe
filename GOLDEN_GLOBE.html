@@ -25903,8 +25903,6 @@ const V82={rung:[15,30,60,120,250,500,1000,2000,5000],   /* a cartel's deal size
 	rounds:3,                   /* proposals at the table before they walk */
 	swing:.18,                  /* how far the price bar reaches either side of their price */
 	askUp:[1.25,1.5],           /* at renewal they ask for this much more (after a clean run) */
-	gcCut:.3,                   /* a gang crew keeps 30% of what it sells (our own crews keep the hustler's and dealers' wages, about 40%) */
-	gcMen:6,                    /* a gang crew: the Boss, four dealers, a lookout — the size of our own corner crew */
 	sitCd:30,                   /* days a table stays closed after a walk-out */
 	hurt:.25,                   /* chance somebody gets hurt when you insult the table */
 	warAt:-60,                  /* an insult at this relation or lower can start a war */
@@ -26254,10 +26252,13 @@ function offRow82(o){const u=un36(o.prod),org=org34o(o.org),kind=plug82(org)?"�
 	return [`<span class="ln36" data-of36="${o.id}">${o.em} <b>${esc(o.on)}</b></span>${o.ask?` <span class="pill lock">⏰ back at the table</span>`:o.taste?` <span class="pill ok">🧪 taste</span>`:o.want?` <span class="pill">📝 you asked</span>`:""}`,kind,o.side==="buy"?"🛒 we buy":"💰 we sell",`${PI74[o.prod]||""} ${esc(pn36(o.prod))}`,PURITY[o.tier]||"—",
 		`<span data-n="${o.min}">${o.min===o.scale?num(o.min):num(o.min)+" – "+num(o.scale)} ${u}</span>`,money(o.p0||o.ppk),money(val36(o)),esc(o.cities.join(", ")),`<span data-n="${o.term||3}">${o.taste?"once":(o.term||3)+" months"}</span>`,`<span data-n="${o.exp-Math.floor(G.t)}">${o.exp-Math.floor(G.t)} d</span>`,`<button class="buy g" data-of36="${o.id}">${o.ask?"NEGOTIATE":"OPEN"}</button>`];}
 const OFFH82=["Partner","Who","Side","Product","Purity","Kilos a month","Price / kg","A month (min)","Place","Term","Leaves in",""];
+/* v39's drop-off point and the road stay on the page: where a buy goes, and what is on the way */
+function drop82(o){if(o.side!=="buy")return esc(o.cities[0]);try{const W=where39(o.drop||"")||where39("");return esc(o.cities[0])+" → "+(W.bid?`<a class="lnk" data-oid="${esc(W.bid)}">📍 ${esc(W.n.replace(/^\S+ /,""))}</a>`:esc(W.n))+(o.drop?` · ${days39(o.cities[0],W)} d`:"");}catch(e){return esc(o.cities[0]);}}
+function road82(){const S=((G.v39||{}).ship||[]).slice().sort((a,b)=>a.at-b.at);if(!S.length)return "";return `<h3>🚚 On the way <span class="small">(${S.length})</span> ${ii("Deliveries on the road to the drop-off point you chose in the deal's sheet (OPEN). A load can be stopped on the road.")}</h3>`+T(["From","Product","Kg","To","Left","Arrives"],S.map(s=>{const W=where39(s.to)||where39("");return [esc(s.who)+" · "+esc(s.from),esc(pn36(s.prod)),num(s.kg),W.bid?`<a class="lnk" data-oid="${esc(W.bid)}">📍 ${esc(W.n.replace(/^\S+ /,""))}</a>`:esc(W.n),fmtDate(s.day,1),fmtDate(s.at,1)];}));}
 function ordRow82(o){const u=un36(o.prod),left=Math.max(0,(o.end||0)-Math.floor(G.t));
 	return [`<span class="ln36" data-of36="${o.id}">${o.em} <b>${esc(o.on)}</b></span>`,o.side==="buy"?"🛒 we buy":"💰 we sell",`${PI74[o.prod]||""} ${esc(pn36(o.prod))}`,PURITY[o.tier]||"—",`<span data-n="${o.kg}">${num(o.kg)} ${u}</span>`,money(price36(o,o.kg)),`<span class="${o.side==="buy"?"bad":"ok"}" data-n="${(o.side==="buy"?-1:1)*o.kg*price36(o,o.kg)}">${money((o.side==="buy"?-1:1)*Math.round(o.kg*price36(o,o.kg)))}</span>`,
-		`<span data-n="${o.end||0}">${o.end?fmtDate(o.end,1):"—"}${o.end&&left<=10?` <span class="pill lock">${left} d</span>`:""}</span>`,`${o.m}${o.term?" / "+o.term:""}`,o.mt?`<span class="bad">${o.mt}</span>`:"0",esc(o.cities[0]),`<button class="buy g" data-of36="${o.id}">OPEN</button><button class="buy r" data-oc36="${o.id}">CANCEL</button>`];}
-const ORDH82=["Partner","Side","Product","Purity","Kilos a month","Price / kg","A month","Ends","Deliveries","Missed","Place",""];
+		`<span data-n="${o.end||0}">${o.end?fmtDate(o.end,1):"—"}${o.end&&left<=10?` <span class="pill lock">${left} d</span>`:""}</span>`,`${o.m}${o.term?" / "+o.term:""}`,o.mt?`<span class="bad">${o.mt}</span>`:"0",drop82(o),`<button class="buy g" data-of36="${o.id}">OPEN</button><button class="buy r" data-oc36="${o.id}">CANCEL</button>`];}
+const ORDH82=["Partner","Side","Product","Purity","Kilos a month","Price / kg","A month","Ends","Deliveries","Missed","From → drop-off",""];
 function month82(L){return L.reduce((s,o)=>s+(o.side==="buy"?-1:1)*o.kg*price36(o,o.kg),0);}
 function plugPage82(){const D=dl24(),day=Math.floor(G.t),S=[...orgs34().values()].filter(plug82).sort((a,b)=>(b.tier||0)-(a.tier||0)),offs=offs82("plug"),ords=ords82("plug"),tel=offers24().filter(o=>isSyn82(o.sup)),led=D.deals.filter(d=>d.st==="on"&&isSyn82(d.sup));
 	const openN=S.filter(o=>ok82(o,"buy")).length,top=Math.max(0,...S.map(o=>ok82(o,"buy")?rung82(o.id):0)),owed=led.reduce((s,d)=>s+(d.owed||0),0),des=designer82();
@@ -26271,6 +26272,7 @@ function plugPage82(){const D=dl24(),day=Math.floor(G.t),S=[...orgs34().values()
 			<div class="rf82">${btn62("📝 ASK A DEAL",ok?"gd62":"rd62","",`data-ask82="${esc(o.id)}"`)}${btn62("🍷 TABLE","","",`data-rm82go="The Table|${esc(o.id)}"`)}</div></div>`;}).join("")}</div>`;
 	h+=`<h3>📨 On the table <span class="small">(${offs.length+tel.length})</span> ${ii("What the cartels put in front of you: their offers, the deals you asked for, and the deals that came back at their end date (⏰). OPEN shows the sheet with the price bar.")}</h3>`+(offs.length?T(OFFH82,offs.sort((a,b)=>(b.ask||0)-(a.ask||0)).map(offRow82)):`<p class="em82p">Nothing from the cartels yet${openN?" — ask one for a deal above, or wait: offers come by themselves.":": none of them answers you yet."}</p>`)+(tel.length?`<div class="tel25g">${tel.map(telegram25).join("")}</div>`:"");
 	h+=`<h3>🔁 Running <span class="small">(${ords.length+led.length})</span> ${ii("Every deal runs on the 1st until its end date. A buy needs the money, a sale needs the product in the stash; two missed months end it and the cartel remembers. A deal seen through counts for the ladder.")}</h3>`+(ords.length?T(ORDH82,ords.map(ordRow82)):"")+(led.length?`<div class="lg25g">${led.map(ledgerCard25).join("")}</div>`:"")+(!ords.length&&!led.length?`<p class="em82p">No deal runs with a cartel.</p>`:"");
+	h+=road82();
 	try{const full=P82("The Plug"),i=full.indexOf("<h3>🌐 Cartel contacts");if(i>=0)h+=full.slice(i).replace("<h3>🌐 Cartel contacts","<h3>🤝 Cartel contacts");}catch(e){console.warn("v82 plug",e);}
 	return h;}
 function dealPage82(){const V=G.v36,D=dl24(),U=G.ui.db82=G.ui.db82||{s:"all",p:"all"},des=designer82(),all=offs82("book"),ords=ords82("book"),tel0=offers24().filter(o=>!isSyn82(o.sup)),led=D.deals.filter(d=>d.st==="on"&&!isSyn82(d.sup));
@@ -26284,11 +26286,13 @@ function dealPage82(){const V=G.v36,D=dl24(),U=G.ui.db82=G.ui.db82||{s:"all",p:"
 	h+=`<h3>📒 Offers <span class="small">(${offs.length})</span> ${ii("Offers come in by themselves, the small gangs first. 🧪 A taste is 1 kg, once: do it clean and they come back with a real monthly deal — 3, then 6, 12, 25 and up to 50 kg a month as the deals done with them add up (more for the big gangs). ⏰ marks a deal that reached its end date and is back at the table. OPEN shows the sheet: bargain over the price with the bar, set the kilos and the end date. [PROPOSED]")}</h3>`+(offs.length?T(OFFH82,offs.sort((a,b)=>(b.ask||0)-(a.ask||0)||(a.taste||0)-(b.taste||0)).map(offRow82)):`<p class="em82p">${all.length?"No offer matches the filter.":"The book is empty for now — offers come in every few days."}</p>`);
 	if(tel.length)h+=`<h3>📨 Telegrams from people we know <span class="small">(${tel.length})</span> ${ii("The crews behind your own people (Adri's Italians, the Dominican crew, Florencia 13, White Fence, 18th Street) wire an offer every month. The product is fronted: you get it now and pay by the date on the card. Late, and the debt climbs their ladder.")}</h3><div class="tel25g">${tel.map(telegram25).join("")}</div>`;
 	h+=`<h3>🔁 Running <span class="small">(${ords.length+led.length})</span> ${ii("Every deal runs on the 1st until its end date; then its people come back to the table with a new ask. Two missed months end a deal and cost the relation.")}</h3>`+(ords.length?T(ORDH82,ords.map(ordRow82)):"")+(led.length?`<div class="lg25g">${led.map(ledgerCard25).join("")}</div>`:"")+(!ords.length&&!led.length?`<p class="em82p">No deal runs with a gang or a club.</p>`:"");
+	h+=road82();
 	const done=D.deals.filter(d=>d.st!=="on").slice(-12).reverse();
 	h+=`<h3>📜 Log ${ii("What happened at the tables, and the last fronted deals.")}</h3>`+(V.log.length||done.length?T(["Date","What happened"],V.log.slice(0,18).map(x=>[fmtDate(x.d,1),esc(x.t)]).concat(done.map(d=>[d.paid25?fmtDate(d.paid25,1):"—",`${d.side==="buy"?"📥":"📤"} ${esc(sup24(d.sup))}: ${d.kg} kg ${esc((PRODUCTS.find(p=>p.id===d.prod)||{}).n||d.prod)} — ${d.st==="done"?"settled":d.st==="cancelled"?"cancelled":"broken"}`]))):`<p class="em82p">Nothing yet.</p>`);
 	return h;}
 function dealBind82(){const v=$("#v-fin");if(!v)return;const re=()=>renderPage("fin");
 	try{swap79("under","fin",()=>B82("The Plug"));}catch(e){console.warn("v82 bind",e);}
+	try{v10Common("fin");}catch(e){}
 	v.querySelectorAll("[data-of36]").forEach(b=>b.onclick=e=>{if(e.target.closest("[data-p24]"))return;e.stopPropagation();sheet36(b.dataset.of36);});
 	v.querySelectorAll("[data-oc36]").forEach(b=>b.onclick=e=>{e.stopPropagation();cancel36(b.dataset.oc36);re();});
 	v.querySelectorAll("[data-f82]").forEach(b=>b.onclick=()=>{G.ui.db82.s=b.dataset.f82;re();});
@@ -26389,12 +26393,12 @@ function gcOurs82(){return ((G.sc24||{}).crews||[]).filter(c=>c.flip39);}
 function gangCrewPage82(){const all=streetCrews39(),Gs=gangs82(all),U=G.ui;if(!Gs.some(g=>g.f===U.gc82))U.gc82=(Gs[0]||{}).f||"";const g=Gs.find(x=>x.f===U.gc82),H=houses39(),open=H.reduce((s,h)=>s+h.free,0),ours=gcOurs82(),cash=clean()+G.dirty;
 	let h=head10("crew","Family & Crew","Gang Crews: crews of other gangs that will work your corners. Their Boss sits in one of your trap houses with our crew size (four dealers and a lookout); they deal like our own crews and keep less.");
 	h+=sum10([card10("🔫","Crews on offer",num(all.length)),card10("🏚️","Gangs",Gs.length),card10("🪑","Open seats in our houses",open,open?"ok":"bad"),card10("🔄","Gang crews with us",ours.length),card10("💊","Our own corner crews",G.sc24.crews.length-ours.length),card10("✂️","They keep",Math.round(V82.gcKeep*100)+"% (ours "+Math.round(V82.ownKeep*100)+"%)","ok")]);
-	const L=g?g.L.slice().sort((a,b)=>(a.cd?1:0)-(b.cd?1:0)||b.chB-a.chB||a.lvl-b.lvl):[];
+	const D=U.gd82||"",L=g?g.L.slice().sort((a,b)=>(a.dist===D?0:1)-(b.dist===D?0:1)||(a.cd?1:0)-(b.cd?1:0)||b.chB-a.chB||a.lvl-b.lvl):[];
 	h+=`<div class="tri82 fill79" data-fill79="tri82">${glist82(Gs,U.gc82,"data-gc82",`🔫 GANGS WITH CREWS TO SPARE ${ii("The smallest gangs come first: they give a crew up soonest. The number is how many of their crews stand on a corner in Los Angeles; the % is your best chance with them.")}`)}
-		<div class="tm82b"><div class="th82">${g?`${gem82(g.f)} <b data-o34="${esc(g.f)}" class="ch34">${esc(gName30(g.f))}</b> · ${L.length} crew${L.length===1?"":"s"} to put on a corner ${ii("HIRE: a one-off price; the chance rises with your relation to the gang and your Underworld name. LEAN: your street power there at half of theirs, or Fear 25. A yes seats their Boss as the hustler of a crew in the house you chose (or the nearest open seat), with four dealers and a lookout of ours; the corner is ours. They count as a crew of that house in The Flow: the same kilos, the same runner, the same experience and levels. A gang crew keeps "+Math.round(V82.gcKeep*100)+"% of the gross where our own keep "+Math.round(V82.ownKeep*100)+"% — but it goes back to its gang when your relation with that gang falls to "+V82.gcLeave+". A no: "+V39.cd+" days before that crew listens again. [PROPOSED]")}`:"No crew on offer."}
+		<div class="tm82b"><div class="th82">${g?`${gem82(g.f)} <b data-o34="${esc(g.f)}" class="ch34">${esc(gName30(g.f))}</b> · ${L.length} crew${L.length===1?"":"s"} to put on a corner${D&&L.some(c=>c.dist===D)?` · 📍 ${esc(dn37(D))} first`:""} ${ii("HIRE: a one-off price; the chance rises with your relation to the gang and your Underworld name. LEAN: your street power there at half of theirs, or Fear 25. A yes seats their Boss as the hustler of a crew in the house you chose (or the nearest open seat), with four dealers and a lookout of ours; the corner is ours. They count as a crew of that house in The Flow: the same kilos, the same runner, the same experience and levels. A gang crew keeps "+Math.round(V82.gcKeep*100)+"% of the gross where our own keep "+Math.round(V82.ownKeep*100)+"% — but it goes back to its gang when your relation with that gang falls to "+V82.gcLeave+". A no: "+V39.cd+" days before that crew listens again. [PROPOSED]")}`:"No crew on offer."}
 			<label class="sl77"><select data-h39="1"><option value="">🪑 Seat: the nearest open seat</option>${H.map(x=>`<option value="${esc(x.o.id)}" ${G.ui.h39===x.o.id?"selected":""}>🏠 ${esc(nm29(x.o))} — ${x.free} open</option>`).join("")}</select></label></div>
 			${!H.length?`<p class="mg36">🔒 No open seat in our trap houses — build one or give a house more room (⬆ Hidden walls / Back rooms).</p>`:""}
-			<div class="tg82">${L.map(c=>`<div class="gk82 ${c.cd?"cd":""}" data-tip="${esc(c.boss+" — "+c.dn+" · level "+c.lvl+" · "+num(c.kg,1)+" kg a week · "+money(c.price))}"><div class="gkh"><i>${gem82(c.f)}</i><span><b>${esc(short22(c.boss))}</b><small>Boss · 📍 ${esc(c.dn)}</small></span>${lvIc82(c.prod,c.lvl)}</div>
+			<div class="tg82">${L.map(c=>`<div class="gk82 ${c.cd?"cd":""} ${c.dist===D?"here":""}" data-tip="${esc(c.boss+" — "+c.dn+" · level "+c.lvl+" · "+num(c.kg,1)+" kg a week · "+money(c.price))}"><div class="gkh"><i>${gem82(c.f)}</i><span><b>${esc(short22(c.boss))}</b><small>Boss · 📍 ${esc(c.dn)}</small></span>${lvIc82(c.prod,c.lvl)}</div>
 				<div class="gkl"><span>👥 ${c.men} men</span><span>${PI74[c.prod]||"💊"} ${num(c.kg,1)} kg / wk</span><span>✂️ keeps ${Math.round(V82.gcKeep*100)}%</span><span>💵 ${money(c.price)}</span></div>
 				<div class="gkf">${c.cd?`<span class="pill lock">⏳ they said no — later</span>`:`<button class="buy ${H.length&&cash>=c.price?"g":"r"}" data-sc39="${esc(c.key)}|buy">HIRE · ${c.chB}%</button><button class="buy ${H.length&&c.canL?"g":"r"}" data-sc39="${esc(c.key)}|lean">LEAN · ${c.canL?c.chL+"%":"🔒"}</button>`}</div></div>`).join("")}</div></div>
 		<div class="tr82b"><div class="th82">🔄 WITH US <span class="small">(${ours.length})</span> ${ii("Gang crews that work your corners. Click one for the crew card. They sit among the crews of their trap house in The Flow.")}</div>
@@ -26402,7 +26406,7 @@ function gangCrewPage82(){const all=streetCrews39(),Gs=gangs82(all),U=G.ui;if(!G
 			<div class="tf82">${btn62("💊 The Flow","","",`data-go82="ops|The Flow"`)}${btn62("🦴 Street Crews","","",`data-go82="crew|Street Crews"`)}</div></div></div>`;
 	return h;}
 function gangCrewBind82(){const v=$("#v-crew");if(!v)return;const re=()=>renderPage("crew");
-	v.querySelectorAll("[data-gc82]").forEach(b=>b.onclick=()=>{G.ui.gc82=b.dataset.gc82;re();});
+	v.querySelectorAll("[data-gc82]").forEach(b=>b.onclick=()=>{G.ui.gc82=b.dataset.gc82;delete G.ui.gd82;re();});
 	v.querySelectorAll("[data-h39]").forEach(s=>s.onchange=()=>{G.ui.h39=s.value;});
 	v.querySelectorAll("[data-sc39]").forEach(b=>b.onclick=()=>{const [key,how]=[b.dataset.sc39.slice(0,b.dataset.sc39.lastIndexOf("|")),b.dataset.sc39.slice(b.dataset.sc39.lastIndexOf("|")+1)];do39("flip",key,how);});
 	v.querySelectorAll(".ow82[data-cp81]").forEach(b=>b.onclick=()=>{try{crewRaw81("corner",b.dataset.cp81.split("|")[1]);}catch(e){console.warn(e);}});
@@ -26431,19 +26435,28 @@ function affPage82(){const all=cands30(),Gs=gangs82(all),U=G.ui,A=G.v30.aff;if(!
 				<div class="gkl"><span>👥 ${c.men} men</span><span>💪 ${k} × ${V39.set} muscle</span><span>💵 ${money(k*V39.fee)} / mo</span><span>🏷️ ${money(c.price)}</span></div>
 				<div class="gkf">${c.cd?`<span class="pill lock">⏳ they said no — later</span>`:`<button class="buy ${cash>=c.price?"g":"r"}" data-fl30="${esc(c.key)}|buy">BUY · ${c.chB}%</button><button class="buy ${c.canL?"g":"r"}" data-fl30="${esc(c.key)}|lean">LEAN · ${c.canL?c.chL+"%":"🔒"}</button>`}</div></div>`;}).join("")}</div></div>
 		<div class="tr82b"><div class="th82">💪 OUR AFFILIATES — THE MUSCLE <span class="small">(${A.length})</span> ${ii("Click a set to use it: ⚔️ send it to a street war (it fights for the side you back), 🎯 take it on a hit (raid, fire, drive-by, kidnapping, kill: it stands ticked in the planner and lowers the risk), or 🩸 let it do a dirty job (in a person's Kill / Abduct window it stands under WHO: nobody of ours touches it, but they are no specialists). A set that is out carries half its load meanwhile. [PROPOSED]")}</div>
-			<div class="to82">${A.slice().sort((x,y)=>(affSt82(x)[1]==="g"?0:1)-(affSt82(y)[1]==="g"?0:1)||y.mem-x.mem).map(a=>{const s=affSt82(a);return `<button class="ow82 ${a.sup!=null&&a.sup<.2?"dry":""}" data-ms82="${esc(a.id)}"><i style="color:${gCol30(a.f)}">${a.top?"👑":"🤝"}</i><span><b>${esc(a.n)}</b><small>${a.mem} men · lvl ${a.lvl} · ♥ ${Math.round(a.loy)} · ${num(a.wk,1)}/${num(cap30(a),1)} kg wk</small></span><u class="st82 ${s[1]}">${s[0]}</u></button>`;}).join("")||`<p class="em82p">No affiliates yet. Pick a gang on the left and flip one of its sets.</p>`}</div>
-			<div class="tf82"><span class="pill ${wars.length?"lock":""}">⚔️ ${wars.length} street war${wars.length===1?"":"s"} on</span>${btn62("⚔️ Street War","","",`data-go82="under|Street War"`)}</div></div></div>`;
+			<div class="to82">${A.slice().sort((x,y)=>(affSt82(x)[1]==="g"?0:1)-(affSt82(y)[1]==="g"?0:1)||y.mem-x.mem).map(a=>{const s=affSt82(a);return `<button class="ow82 ${a.sup!=null&&a.sup<.2?"dry":""}" data-ms82="${esc(a.id)}" data-tip="${esc(a.n+" — 📍 "+place30(a.dist)+" · 🚚 "+src82(a))}"><i style="color:${gCol30(a.f)}">${a.top?"👑":"🤝"}</i><span><b>${esc(a.n)}</b><small>${a.mem} men · lvl ${a.lvl} · ♥ ${Math.round(a.loy)} · ${num(a.wk,1)}/${num(cap30(a),1)} kg wk</small></span><u class="st82 ${s[1]}">${s[0]}</u></button>`;}).join("")||`<p class="em82p">No affiliates yet. Pick a gang on the left and flip one of its sets.</p>`}</div>
+			<div class="tf82"><span class="pill ${wars.length?"lock":""}">⚔️ ${wars.length} street war${wars.length===1?"":"s"} on</span>${btn62("⚔️ Street War","","",`data-go82="under|Street War"`)}${hubCities31().length?btn62("🚚 City supply","gd62","",`data-hub82="1" data-tip="Sets in other cities sell what is in their city: the trucks from the LA stash, AUTO per city"`):""}</div></div></div>`;
 	return h;}
+/* the trucks to the other cities (v31's box): behind 🚚 City supply */
+function hubRaw82(noPush){const b=hubBox31();if(!b)return;pop62("hub82",{ic:"🚚",kick:"AFFILIATES · "+hubCities31().length+" CIT"+(hubCities31().length===1?"Y":"IES"),title:"The trucks to your other cities",body:b,w:1100,cls:"hub82p"},noPush);const m=$("#modal");
+	m.querySelectorAll("[data-au31]").forEach(x=>x.onclick=()=>{CMDS.auto31(x.dataset.au31);hubRaw82(1);});
+	m.querySelectorAll("[data-sh31]").forEach(x=>x.onclick=()=>{const [c,pr,k]=x.dataset.sh31.split("|");ship31(c,pr,+k);hubRaw82(1);});
+	keep35(()=>hubRaw82(1));}
 function affBind82(){const v=$("#v-crew");if(!v)return;const re=()=>renderPage("crew");
 	v.querySelectorAll("[data-af82]").forEach(b=>b.onclick=()=>{G.ui.af82=b.dataset.af82;re();});
 	v.querySelectorAll("[data-fl30]").forEach(b=>b.onclick=()=>{const x=b.dataset.fl30,i=x.lastIndexOf("|");flip30(x.slice(0,i),x.slice(i+1));});
 	v.querySelectorAll("[data-ms82]").forEach(b=>b.onclick=()=>muscleRaw82(b.dataset.ms82));
+	v.querySelectorAll("[data-hub82]").forEach(b=>b.onclick=()=>hubRaw82());
+	/* The Flow's "hub" links land here with the supply box open */
+	if(G.ui.af30==="hub"){G.ui.af30="la";if(hubCities31().length&&!$("#modal").classList.contains("on"))setTimeout(()=>{try{if(G.ui.tab==="crew"&&!$("#modal").classList.contains("on"))hubRaw82();}catch(e){}},0);}
 	v.querySelectorAll("[data-go82]").forEach(b=>b.onclick=()=>{const [t,s]=b.dataset.go82.split("|");manage(t,s);});}
 extPage26("crew","Affiliates",affPage82,affBind82);
 /* the set's card: its numbers, its product, and the three ways to use it */
+function src82(a){return !a.dist.startsWith("h:")?"the LA stash":a.from31==="la"?"from the LA stash (first month)":a.from31==="city"?"from the city's stock":a.from31==="none"?"⚠ nothing in the city":"the city's stock";}
 function muscleRaw82(aid,noPush){const a=G.v30.aff.find(x=>x.id===aid);if(!a)return;const s=affSt82(a),free=s[1]==="g",wars=((G.ai16||{}).wars||[]).filter(w=>!w.end),D=GEO.dist[a.dist];
 	const stat=(k,v)=>`<div><span>${k}</span><b>${v}</b></div>`;
-	let b=`<div class="or82 ms82g">${stat("MEN",a.mem)}${stat("MUSCLE",sets39(a)+" × "+V39.set)}${stat("LEVEL",a.lvl)}${stat("LOYALTY","♥ "+Math.round(a.loy))}${stat("CARRIED A WEEK",num(a.wk,1)+" / "+num(cap30(a),1)+" kg")}${stat("RETAINER",money(fee39(a))+" / mo")}</div>
+	let b=`<div class="or82 ms82g">${stat("MEN",a.mem)}${stat("MUSCLE",sets39(a)+" × "+V39.set)}${stat("LEVEL",a.lvl)}${stat("LOYALTY","♥ "+Math.round(a.loy))}${stat("🚚 DRAWS",esc(src82(a)))}${stat("CARRIED A WEEK",num(a.wk,1)+" / "+num(cap30(a),1)+" kg")}${stat("RETAINER",money(fee39(a))+" / mo")}</div>
 		<div class="bar82"><label>💊 THEY DEAL <b>${s[0]}</b></label><div class="tm82">${PRODUCTS.filter(p=>productKnown56(p.id)&&p.id!=="qp").map(p=>`<button class="sg62 ${p.id===a.prod?"on":""}" data-mp82="${p.id}">${PI74[p.id]||"💊"} ${esc(p.n)}</button>`).join("")}</div></div>
 		<div class="bar82"><label>⚔️ SEND TO A STREET WAR</label>${wars.length?wars.map(w=>{const pa=Math.round(50+w.score/2);return `<div class="mw82"><span>${FAC[w.a].em} <b>${esc(fn16(w.a))}</b> ${pa}% · ${100-pa}% <b>${esc(fn16(w.b))}</b> ${FAC[w.b].em} <small>📍 ${w.d.map(d=>esc(dn16(d))).join(", ")}</small></span>${(w.back?[w.back]:[w.a,w.b]).map(f=>`<button class="buy ${free?"g":"r"}" data-mw82="${esc(w.id)}|${esc(f)}">FIGHT FOR ${esc(fn16(f).split(" ")[0].toUpperCase())}</button>`).join("")}</div>`;}).join(""):`<p class="tt36">No war on the street right now.</p>`}</div>
 		<div class="bar82"><label>🎯 TAKE THEM ON A HIT</label><p class="tt36">Raid, fire, drive-by, kidnapping or kill: pick the target on the map; this set stands ticked in the planner (it counts as one in the team and lowers the risk by ${V39.hit}). One of ours still leads.</p><div class="tm82">${btn62(D?"📍 PICK A TARGET IN "+esc(place30(a.dist)).toUpperCase():"Los Angeles sets only",free&&D?"gd62":"rd62","mh82",free&&D?"":"disabled")}</div></div>
@@ -26470,6 +26483,9 @@ FILL79.tri82=p=>{const g=p.querySelector(".tg82"),mid=p.querySelector(".tm82b");
 	if(pick_===D.length-1){const rows=Math.max(1,Math.floor((H+4)/(D[3][1]+4)));cols=Math.max(cols,Math.ceil(N/rows));}
 	g.classList.add("d"+pick_);g.style.setProperty("--c82",cols);g.style.setProperty("--h82",D[pick_][1]+"px");}}
 	p.querySelectorAll(".tl82 .cs82,.to82").forEach(box=>{const rows=[...box.querySelectorAll(".cc82,.ow82")];if(!rows.length)return;box.classList.remove("c2","c3","lo");const fit=()=>box.scrollHeight<=box.clientHeight+1;if(fit())return;box.classList.add("lo");if(fit())return;box.classList.add("c2");if(fit())return;box.classList.remove("c2");box.classList.add("c3");});};
+
+/* the map's district card: 🏙️ STREETS opens Gang Crews on the gang with the most crews in that district, that district's crews first */
+{ACT66.streets=function(id){const n={};streetCrews39().forEach(c=>{if(c.dist===id)n[c.f]=(n[c.f]||0)+1;});const f=Object.keys(n).sort((a,b)=>n[b]-n[a])[0];if(f)G.ui.gc82=f;G.ui.gd82=id;G.ui.d66=id;manage("crew","Gang Crews");};}
 
 /* ---------- 8. People: The law · Politics · Business & logistics = rank boxes left to right (high → low), the people of the picked rank on the right ---------- */
 const RG82=["law","pol","biz"];
@@ -28290,7 +28306,7 @@ a.lnk[data-go82]{cursor:pointer;text-decoration:underline;color:#e6c65a}
 .to82.c2 .ow82,.to82.c3 .ow82{grid-template-columns:20px minmax(0,1fr);padding:2px 5px}.to82.c2 .ow82 small,.to82.c3 .ow82 small,.to82.c2 .ow82 .lv82,.to82.c3 .ow82 .lv82,.to82.c2 .ow82 em,.to82.c3 .ow82 em,.to82.c3 .ow82 .st82{display:none}
 .tf82{display:flex;gap:6px;align-items:center;flex:none}.tf82>*{flex:1;min-width:0}.tf82 .pill{flex:none}
 .bs82{font:700 9px/1 Georgia,serif;font-style:normal;letter-spacing:.1em;padding:2px 4px;border-radius:4px;background:#7a1f1f;color:#ffd9a0;margin-left:4px}
-.ms82g{grid-template-columns:repeat(6,1fr);margin-bottom:10px}.ms82p .bar82{margin-bottom:8px}
+.ms82g{grid-template-columns:repeat(7,1fr);margin-bottom:10px}.ms82p .bar82{margin-bottom:8px}
 .mw82{display:flex;align-items:center;gap:8px;padding:3px 0}.mw82>span{flex:1;min-width:0}.mw82 small{opacity:.85;margin-left:6px}
 .who46b>.mu82{grid-column:1/-1;margin-top:6px}.mu82 .pkl46b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;max-height:none}
 .gkh span.lv82,.ow82 span.lv82{display:block;flex:none}
@@ -28307,6 +28323,10 @@ a.lnk[data-go82]{cursor:pointer;text-decoration:underline;color:#e6c65a}
 .rp82{display:flex;flex-direction:column;gap:6px;min-width:0;min-height:0}
 .rt82{display:flex;align-items:baseline;gap:12px;height:28px;flex:none;border-bottom:1px solid #5a2a26}
 .rt82 b{font:700 17px "Playfair Display",Georgia,serif;color:#f3e2b4}.rt82 span{font:13px Georgia,serif;color:#cdb991}
+
+.gk82.here{border-color:var(--gold,#c9a45a);box-shadow:0 0 0 1px var(--gold,#c9a45a) inset}
+
+.hub82p .eg29{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));max-height:62vh;overflow:hidden}.hub82p h3{margin-top:0}
 
 /* v82 recruiting: your recruits by place, the Hired tabs and the info chips, Activities as cards */
 .yl82{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:6px 0 8px}

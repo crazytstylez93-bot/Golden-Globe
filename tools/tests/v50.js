@@ -32,7 +32,7 @@ ok(r[0]==="kept"&&r[1]>0,"a promise kept: loyalty up "+JSON.stringify(r));
 /* 5. the leak */
 r=await p.evaluate(()=>{G.crew.slice(1).forEach(n=>{G.v50.ly[n]={b:-60,c:-60};});const h=G.heatSelf||0;leakMonthly50();return (G.heatSelf||0)>h||members50("b").length<3;});ok(r,"low loyalty leaks (heat)");
 /* 6. pages */
-for(const [t,s,sel] of [["crew","Made Men",".ad50"],["under","Ambitious","h3"]]){r=await p.evaluate(([t,s,sel])=>{manage(t,s);const v=$("#v-"+t);return {el:!!v.querySelector(sel),ii:!!v.querySelector(".ii,.tut,[data-tut]")||v.innerHTML.includes("ⓘ")||v.innerHTML.includes("ii"),sw:document.documentElement.scrollWidth<=2560};},[t,s,sel]);
+for(const [t,s,sel] of [["crew","Made Men",".ad50"],["under","Ambitious","h3"]]){r=await p.evaluate(([t,s,sel])=>{manage(t,s);const v=/* v82: Ambitious is in Family & Crew › Family; the old link still opens it */$(".view.page.on");return {el:!!v.querySelector(sel),ii:!!v.querySelector(".ii,.tut,[data-tut]")||v.innerHTML.includes("ⓘ")||v.innerHTML.includes("ii"),sw:document.documentElement.scrollWidth<=2560};},[t,s,sel]);
 	ok(r.el&&r.sw,s+" page renders without sideways scroll");}
 await p.screenshot({path:'shots/v50_made.png'});
 /* 7. the person page → PROMOTE */

@@ -43,9 +43,9 @@ r=await p.evaluate(()=>{manage("ops","Farms");return [...$("#v-ops").querySelect
 ok(/ops\|Cargo/.test(r)&&!/Stash/.test(r),"the product chain's fourth stage opens Cargo");
 
 /* the meeting room */
-r=await p.evaluate(async()=>{const R=MERGE26.under.find(m=>m[0]==="Relations")[1],out={order:R.slice(0,3).join(" · "),n:{}};for(const k of Object.keys(ROOM74)){manage("under",k);await new Promise(r=>setTimeout(r,160));const v=$("#v-under"),rm=v.querySelector(".rm74");const vis=[...rm.querySelectorAll(".rw74")].filter(x=>x.offsetParent);
+r=await p.evaluate(async()=>{const R=MERGE26.under.find(m=>m[0]==="Meeting Rooms")[1],out={order:R.slice(0,3).join(" · "),n:{}};for(const k of Object.keys(ROOM74)){manage("under",k);await new Promise(r=>setTimeout(r,160));const v=$("#v-under"),rm=v.querySelector(".rm74");const vis=[...rm.querySelectorAll(".rw74")].filter(x=>x.offsetParent);
 	out.n[k]={all:rm.querySelectorAll(".rw74").length,vis:vis.length,kinds:[...new Set(list74(k).map(o=>o.kind))].join("+"),them:rm.querySelectorAll(".sd74.them .se74").length,us:rm.querySelectorAll(".sd74.us .se74").length,acts:rm.querySelectorAll(".ab74 button").length,fit:v.scrollHeight-v.clientHeight<=2&&v.scrollWidth<=v.clientWidth+1,in:vis.every(x=>x.getBoundingClientRect().bottom<=rm.querySelector(".ls74").getBoundingClientRect().bottom+1),tut:!!v.querySelector("h2 .ii.tut"),ic:ICON26[k]};}return out;});
-ok(r.order==="The Table · Kingpins · Motor Clubs","Relations opens with "+r.order);
+ok(r.order==="The Table · Kingpins · Motor Clubs","Meeting Rooms (v82: Relations before) opens with "+r.order);
 ok(r.n["The Table"].kinds==="syn+broker"||r.n["The Table"].kinds==="broker+syn","The Table lists the organised crime ("+r.n["The Table"].all+")");ok(r.n.Kingpins.kinds==="gang"&&r.n.Kingpins.ic==="👑","Kingpins lists the gangs under a crown ("+r.n.Kingpins.all+")");ok(r.n["Motor Clubs"].kinds==="biker"&&r.n["Motor Clubs"].all>=8,"Motor Clubs lists the clubs ("+r.n["Motor Clubs"].all+")");
 const bad=Object.keys(r.n).filter(k=>{const x=r.n[k];return !(x.them>=3&&x.us>=3&&x.acts>=1&&x.fit&&x.in&&x.tut);});
 ok(bad.length===0,"each room: their seats across, ours near, actions on the right, an ⓘ, one view "+JSON.stringify(bad.map(k=>r.n[k])));

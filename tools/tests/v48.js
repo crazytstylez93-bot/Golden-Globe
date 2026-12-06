@@ -18,7 +18,8 @@ for(const t of ["fin","ops","logistics","rep","missions","crew","codex","under"]
 /* 3. the h2 ribbon and the gold frame */
 r=await p.evaluate(()=>{showTab("fin");const h=$("#v-fin h2");const cs=getComputedStyle(h);return cs.backgroundImage!=="none"||cs.backgroundColor!=="rgba(0, 0, 0, 0)";});ok(r,"page titles sit on a ribbon");
 /* 4. the Connections Board: legend below the last card, title inside the board */
-r=await p.evaluate(()=>{manage("under","Connections Board");const s=$("#v-under .board svg");if(!s)return null;const tx=[...s.querySelectorAll("text")];const leg=tx.find(t=>/gold dashes/.test(t.textContent)),ttl=tx.find(t=>/WHO ANSWERS/.test(t.textContent));
+/* v82: the board of one cartel beside the cartel list; the legend is a line of its own under the drawing */
+r=await p.evaluate(()=>{manage("under","Connections Board");const s=$("#v-under .bd82 svg");if(!s)return null;const tx=[...s.querySelectorAll("text")];const leg=[...$("#v-under").querySelectorAll("*")].find(e=>!e.children.length&&/answers to/.test(e.textContent)),ttl=tx.find(t=>/WHO ANSWERS/.test(t.textContent));
 	const cards=[...s.querySelectorAll("g")].map(g=>g.getBoundingClientRect()).filter(R=>R.height>0);const low=Math.max(...cards.map(R=>R.bottom));const L=leg.getBoundingClientRect(),T=ttl.getBoundingClientRect(),S=s.getBoundingClientRect();
 	return {legTop:L.top,low,tBot:T.bottom,sBot:S.bottom};});
 ok(r&&r.legTop>=r.low-1,"the board legend sits below the last card "+JSON.stringify(r));ok(r&&r.tBot<=r.sBot+1,"the board title stays inside the board");
