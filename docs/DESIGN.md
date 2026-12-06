@@ -760,3 +760,9 @@ Four sub-tabs: Streets (one district at a time) · Who's Who (one roster) · Rel
 - **Council:** an oval table, twelve arched chairs; the Pope's chair on top with a bordeaux ring; an empty chair is a dashed arch with a candle and leads to the Organigram.
 - **Job card:** risk ring left (green below 35%, amber below 60%, red above), name, the facts as small-caps pairs, the button right; the left edge takes the ring's colour.
 - **Map labels:** kilos a month in cream with a dark outline at the middle of a supply line.
+
+### v77 The calm page (Session 32)
+- **The toolbar:** one line under a page's tabs, espresso with a gold hairline. Left 📊 NUMBERS with the count; it drops a panel of the page's number cards over the page (gold frame, ✕, Esc, a click outside). Then the filters as drop-downs with a small-caps label, then the search box. A row of chips stays only where several can be lit at once.
+- **The Path card:** between the Needs-you row and the info bar, 520 px at most; ✕ in its corner folds it to a round 54 px seal with 🎯; with too little room it is the seal by itself.
+- **Recruit:** left a 440 px column of source tiles two wide (icon, name, the number waiting; the lit one gold; a locked one dimmed with 🔒), the Recruit Well box under it; right the candidates as 96 px cards in as many columns as fit, HIRE on each, the pager top right.
+- **Sunday Mass:** a strip in the bottom line, left of the ticker; it never lies over a page.

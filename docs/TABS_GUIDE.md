@@ -19,6 +19,8 @@ Taken from the running game: the real tabs and sub-tabs and each page's tutorial
 
 New sections in v26: **Board** (everything you own as boxes by place), **Conquest** (20 cities, 5 steps each), **Wall** (drag a face onto an empty seat; 150 faces at a time since v31), **Cards** (rival cards that flip), **Dinner** (the month on four plates at Nonna's), **World Routes** (20 corridors, four ways to secure each). The ticker in the tab bar scrolls deals due, drops, dry crews and the recruit supply.
 
+**v77 (Session 32) — the toolbar:** every page keeps one line under its tabs: 📊 NUMBERS (the page's number cards in a drop-down panel), the filters as drop-downs, the search box. Rows of boxes and chips are gone from the top of the pages; the tables below still name each page's numbers and filters. Recruiting › Recruit: source tiles on the left, compact candidate cards on the right. Finances' sections sit in the header.
+
 ---
 
 ## 🗺️ Map

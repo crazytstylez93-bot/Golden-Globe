@@ -9,8 +9,8 @@ const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);let r;
 /* 1. boxes */
 for(const [sub,sec] of [["Estate","Estate"],["Estate","Trap Houses"],["Estate","Safe Houses"],["Farms","Farms"],["Labs","Labs"],["Labs","Research"]]){
 	r=await p.evaluate(([sub,sec])=>{G.ui.sub.ops=sub;G.ui.sec26=G.ui.sec26||{};G.ui.sec26["ops|"+sub]=sec;showTab("ops");renderPage("ops");const v=$("#v-ops");
-		const s=v.querySelector(".v9sum.b58"),fl=s&&s.getBoundingClientRect();return {old:v.querySelectorAll(".lcestat").length,cards:s?s.querySelectorAll(".card").length:0,w:fl?Math.round(fl.width):0,tip:s?!!s.querySelector(".card[data-tip]"):false,side:document.documentElement.scrollWidth>innerWidth};},[sub,sec]);
-	ok(!r.old&&r.cards>=3&&r.w>1500&&!r.side,`${sub} › ${sec}: ${r.cards} wide cards (${r.w} px), no small boxes left, hover text ${r.tip}`);
+		const s=v.querySelector(".v9sum.b58"),fl=s&&s.getBoundingClientRect();return {old:v.querySelectorAll(".lcestat").length,cards:s?s.querySelectorAll(".card").length:0,w:fl?Math.round(fl.width):0,np:!!(s&&s.closest(".np77")),tip:s?!!s.querySelector(".card[data-tip]"):false,side:document.documentElement.scrollWidth>innerWidth};},[sub,sec]);
+	ok(!r.old&&r.cards>=3&&r.np&&!r.side,`${sub} › ${sec}: ${r.cards} wide cards behind 📊 NUMBERS (v77), no small boxes left, hover text ${r.tip}`);
 	await p.screenshot({path:`shots/v58_${sec.replace(/ /g,"_")}.png`,clip:{x:0,y:0,width:2560,height:700}});}
 /* the same look as The Flow */
 r=await p.evaluate(()=>{G.ui.sub.ops="The Flow";showTab("ops");renderPage("ops");const a=$("#v-ops .v9sum .card");const cs=getComputedStyle(a);const A={pad:cs.padding,bg:cs.backgroundColor,bd:cs.borderTopColor};

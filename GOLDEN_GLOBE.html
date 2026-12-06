@@ -23689,7 +23689,7 @@ const _pin=pin59;pin59=function(){const r=_pin.apply(this,arguments);try{const b
 const V71={gap:90,find:10,minCard:.7,spare:230,small:.16,minZoom:.86,minDraw:.34,wheelMs:140};
 const TOP71=".lc-header,.v9sum,.r60,.v9filt,.v12f,.fb59a,.fl37,.v9q,.lctools45,.lcmarketfilter,.pp26,.tg26,.m22,.bar71,.pg71,.sgs62,.az62s,.az62k,.az62l,.top71,template,script,style";
 const DRAW71=".tb27,.pa26,.board,.rcg26,.rd59,.bg62,.pil45,.v10two,.ach20";   /* scaled */
-const PAN71=".tw22,.lgw23,.lv33,.cg74,.rm74";                                              /* their own canvas: take the height that is left */
+const PAN71=".tw22,.lgw23,.lv33,.cg74,.rm74,.rc77";                                              /* their own canvas: take the height that is left */
 const HEAD71=".fh59a,summary,h3,h4,.pg71,.bar71,thead,caption";
 const P71={};let BUSY71=0,KEY71="";
 function over71(v){return v.scrollHeight-v.clientHeight;}
@@ -24001,7 +24001,7 @@ function roomPage74(k){const R=ROOM74[k],L=list74(k),U=ui74(k);if(!L.some(o=>o.i
 function roomBind74(k){const v=$("#v-under"),rm=v&&v.querySelector(".rm74");if(!rm)return;const U=ui74(k),re=()=>renderPage("under");
 	const rows=[...rm.querySelectorAll(".rw74")],box=rm.querySelector(".lr74");let per=1,pages=1;
 	const show=()=>{rows.forEach((r,i)=>r.style.display=Math.floor(i/per)===U.pg?"":"none");rm.querySelector(".lp74 em").textContent=(U.pg+1)+" / "+pages;rm.querySelector(".lp74").style.visibility=pages>1?"":"hidden";};
-	const lay=()=>{if(!rm.isConnected)return;per=Math.max(3,Math.floor(box.clientHeight/V74.rowH));pages=Math.max(1,Math.ceil(rows.length/per));const si=rows.findIndex(r=>r.classList.contains("on"));if(U.pg==null||U.pg>=pages)U.pg=0;if(U.jump&&si>=0){U.pg=Math.floor(si/per);}show();};
+	const lay=()=>{if(!rm.isConnected)return;per=Math.max(3,Math.floor(box.clientHeight/rows.reduce((m,r)=>Math.max(m,r.offsetHeight),V74.rowH)));/* v77: the row as drawn (61 px), so the last row is never cut */pages=Math.max(1,Math.ceil(rows.length/per));const si=rows.findIndex(r=>r.classList.contains("on"));if(U.pg==null||U.pg>=pages)U.pg=0;if(U.jump&&si>=0){U.pg=Math.floor(si/per);}show();};
 	lay();setTimeout(()=>{lay();U.jump=0;},80);rm._lay74=lay;
 	rm.querySelectorAll("[data-p74]").forEach(b=>b.onclick=()=>{U.pg=(U.pg+ +b.dataset.p74+pages)%pages;show();});
 	let wt=0;rm.querySelector(".ls74").onwheel=e=>{e.preventDefault();const t=Date.now();if(t-wt<140||pages<2)return;wt=t;U.pg=clamp(U.pg+(e.deltaY>0?1:-1),0,pages-1);show();};
@@ -24415,6 +24415,107 @@ function post76(id){const v=$("#v-"+id);if(!v)return 0;let ch=0;
 {const _rp=renderPage;renderPage=function(id){const r=_rp.apply(this,arguments);try{if(!MAPWIN&&post76(id))fit71(id,1);}catch(e){console.warn("v76",e);}return r;};}
 TUTOR["main|Backgrounds"]="Every person has a background of six sentences: click the small 📜 BACKGROUND under the picture on a person page. Names, organisations, districts, cities and states inside it are links: a name opens the person, an organisation its file, a place the map.";
 /* ===== end v76 ===== */
+
+/* ===== v77: the calm page (Session 32) =====
+   Owner: "the path box is over other boxes and can't be clicked away … too many boxes with info … make them a simpler clickable
+   drop-down box or filter and do that everywhere."
+   1. The Path card follows the Needs-you row (it can never lie over it) and ✕ folds it to its round seal; a click on the seal opens it again.
+   2. calm77(tab) runs after every draw of a page, before fit71: the rows of number cards at the top of a page move into ONE
+      drop-down (📊 NUMBERS), every filter row joins one toolbar line, and a row of three or more chips becomes a drop-down
+      that clicks the hidden original chip. Finances gets its sections in the header like every other tab.
+   3. Family & Crew › Recruiting › Recruit is laid out by hand: the sources as small boxes on the left, the people of the picked source on the right.
+   No game logic. State: G.ui.pc77 (the Path card folded), the open drop-down and the recruit view in memory. */
+const V77={chips:3,seal:54,min:240,max:520,recW:300,candH:96};
+const ZONE77=".v9sum,.m22,.pp26,.v9filt,.v12f,.fl37,.fb59a,.lctools45,.lcmarketfilter,.v9q";
+const NUM77=".v9sum,.m22,.pp26";
+const PASS77="h3,.cd14,.pg71,.bar71,.tg26,.lead,.cn73,template,script,style";/* .cn73: the product chain stands above the line */
+const MULTI77={"data-pxd":1,"data-lgs23":1};
+let OPEN77="",DEP77=0,RO77=null;
+
+/* --- 1. the Path card --- */
+function place77(){const P=$("#path59"),I=$("#info47"),A=$("#al47");if(!P||!I||!A)return;let fold=!!(G&&G.ui&&G.ui.pc77);
+	if(!P.querySelector(".px77")&&P.firstChild){P.insertAdjacentHTML("beforeend",`<button class="px77" data-tip="Fold the Path card to its seal. A click on the seal opens it again.">✕</button>`);}
+	const x0=Math.round(A.getBoundingClientRect().right+14),w=Math.floor(I.getBoundingClientRect().left-x0-14);
+	const tight=w<V77.min;if(tight)fold=true;/* no room for the card: the seal alone, a click opens Missions › The Path */
+	P.classList.toggle("min77",fold);P.classList.toggle("auto77",tight);P.style.left=x0+"px";P.style.width=fold?V77.seal+"px":Math.min(w,V77.max)+"px";P.classList.toggle("off67",w<V77.seal);
+	if(!RO77&&typeof ResizeObserver==="function"){RO77=new ResizeObserver(()=>{try{place77();}catch(e){}});RO77.observe(A);RO77.observe(I);}}
+path67=place77;
+{const _pin=pin59;pin59=function(){const r=_pin.apply(this,arguments);try{place77();}catch(e){}return r;};
+ document.addEventListener("click",e=>{const x=e.target.closest&&e.target.closest("#path59 .px77");if(x){e.stopPropagation();e.preventDefault();G.ui.pc77=1;$("#tip").style.display="none";place77();return;}
+	const p=e.target.closest&&e.target.closest("#path59.min77:not(.auto77)");if(p){e.stopPropagation();e.preventDefault();G.ui.pc77=0;place77();}},true);
+ addEventListener("resize",()=>{try{place77();}catch(e){}});}
+
+/* --- 2. the toolbar --- */
+function key77(t){return t+"|"+sec69(t);}
+function head77(v){/* the sections of the open sub-tab sit in the header, in Finances too */
+	const hd=v.querySelector(":scope > .lc-header"),tiles=v.querySelector(":scope > .tg26");if(!hd||!tiles||!tiles.querySelector("button[data-sec26]"))return;
+	const sub=hd.querySelector(".sub"),act=sub&&[...sub.children].find(e=>e.matches("button[data-s].on"));if(!act)return;
+	const g=document.createElement("div");g.className="lc-active-group";sub.insertBefore(g,act);g.append(act,tiles);
+	tiles.querySelectorAll("button[data-sec26]").forEach(b=>{const c=b.querySelector(".tv26");if(c&&c.textContent.trim()&&!b.dataset.tip)b.dataset.tip=((b.querySelector("b")||b).textContent.trim()+" — "+c.textContent.trim());});}
+function sel77(row,run){const prev=run[0].previousElementSibling;let lab="";
+	if(prev&&prev.tagName==="SPAN"&&!prev.children.length&&prev.matches(".muted,.small")&&prev.textContent.trim().length<24){lab=prev.textContent.trim();prev.classList.add("h77");}
+	const w=document.createElement("label");w.className="sl77";const s=document.createElement("select");s.dataset.s77=run.length;
+	run.forEach((b,i)=>{const o=document.createElement("option");o.value=i;o.textContent=b.textContent.trim().replace(/\s+/g," ");o.disabled=!!b.disabled;if(b.classList.contains("gold"))o.selected=true;s.appendChild(o);b.classList.add("h77");});
+	s.onchange=()=>{const b=run[+s.value];if(b)b.click();};
+	if(lab){const sp=document.createElement("span");sp.textContent=lab.replace(/:$/,"").toUpperCase();w.appendChild(sp);}w.appendChild(s);row.insertBefore(w,run[0]);}
+function chips77(row){let run=[],key="";
+	const kOf=b=>{for(const a of b.attributes)if(a.name.startsWith("data-")&&a.name!=="data-tip")return a.name;return "";};
+	const flush=()=>{if(run.length>=V77.chips&&!MULTI77[key]&&run.filter(b=>b.classList.contains("gold")).length===1)sel77(row,run);run=[];key="";};
+	for(const k of [...row.children]){const chip=k.tagName==="BUTTON"&&k.classList.contains("btn")&&(k.classList.contains("gold")||k.classList.contains("ghost"))&&k.offsetHeight>0;
+		if(chip){const a=kOf(k);if(run.length&&a!==key)flush();key=a;run.push(k);}else flush();}
+	flush();}
+function open77(v,on){const tb=v.querySelector(":scope > .tb77"),np=tb&&tb.querySelector(".np77"),nb=tb&&tb.querySelector(".nb77");if(!np)return;np.hidden=!on;nb.classList.toggle("on",!!on);OPEN77=on?key77(G.ui.tab):"";}
+function tool77(t){const v=$("#v-"+t);if(!v||v.querySelector(":scope > .tb77"))return;head77(v);
+	const zone=[];for(const e of [...v.children]){if(!e.offsetHeight||e.matches(".lc-header"))continue;if(e.matches(ZONE77))zone.push(e);else if(e.matches(PASS77))continue;else break;}
+	if(!zone.length)return;const nums=zone.filter(e=>e.matches(NUM77)),filt=zone.filter(e=>!e.matches(NUM77));
+	const tb=document.createElement("div");tb.className="tb77 top71";v.insertBefore(tb,zone[0]);
+	if(nums.length){const n=nums.reduce((s,e)=>s+e.querySelectorAll(".card,.pn26").length,0);
+		tb.innerHTML=`<button class="nb77" data-tip="The numbers of this page. Click to open them; every number keeps its own card and breakdown."><span>📊</span><b>NUMBERS</b><i>${n}</i><u>▾</u></button><div class="np77" hidden><div class="nh77"><span>📊 THE NUMBERS OF THIS PAGE</span><button class="nx77">✕</button></div></div>`;
+		const np=tb.querySelector(".np77");nums.forEach(e=>np.appendChild(e));}
+	filt.forEach(e=>{try{chips77(e);}catch(er){}e.classList.add("in77");tb.appendChild(e);});
+	if(OPEN77&&OPEN77===key77(t))open77(v,1);else if(G.ui.tab===t)OPEN77="";}
+document.addEventListener("click",e=>{if(MAPWIN||!e.target.closest)return;const v=G&&G.ui&&$("#v-"+G.ui.tab);if(!v)return;const np=v.querySelector(":scope > .tb77 .np77");if(!np)return;
+	if(e.target.closest(".nb77")){open77(v,np.hidden);return;}if(e.target.closest(".nx77")){open77(v,0);return;}
+	if(!np.hidden&&!e.target.closest(".np77")&&!e.target.closest("#modal,#tip,#hc53"))open77(v,0);});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape"||!OPEN77||MAPWIN)return;const v=$("#v-"+G.ui.tab);if(v&&!$("#modal").classList.contains("on"))open77(v,0);});
+
+function calm77(t){if(MAPWIN||!G||t==="map")return;tool77(t);try{if(t==="crew")rec77($("#v-crew"));}catch(e){console.warn("v77 recruit",e);}}
+function foc77(){/* the box being typed in: which one of the toolbar's, so the cursor can go back after the redraw */
+	const a=document.activeElement,tb=a&&a.closest&&a.closest(".tb77");if(!tb||a.tagName!=="INPUT")return null;return {k:key77(G.ui.tab),i:[...tb.querySelectorAll("input")].indexOf(a)};}
+function refoc77(f){if(!f||f.i<0||f.k!==key77(G.ui.tab))return;const x=document.querySelectorAll("#v-"+G.ui.tab+" > .tb77 input")[f.i];if(!x||document.activeElement===x)return;x.focus();try{x.setSelectionRange(x.value.length,x.value.length);}catch(e){}}
+{const _rp=renderPage;renderPage=function(id){DEP77++;const b0=BUSY71;const f0=DEP77===1&&!MAPWIN&&G?foc77():null;if(DEP77===1)BUSY71=1;let r;try{r=_rp.apply(this,arguments);}finally{DEP77--;if(!DEP77)BUSY71=b0;}
+	if(!DEP77&&!MAPWIN){try{calm77(id);if(G.ui.tab!==id)calm77(G.ui.tab);/* a page that lives in another tab (rep:Trips in Family & Crew) */}catch(e){console.warn("v77",e);}try{fit71(G.ui.tab===id?id:G.ui.tab);}catch(e){}try{const rm=G.ui.tab==="under"&&$("#v-under .rm74");if(rm&&rm._lay74)rm._lay74();/* the meeting room counts its rows after the page is fitted */}catch(e){}try{refoc77(f0);}catch(e){}}return r;};}
+/* --- 3. the recruit page: sources as small boxes on the left, the people on the right --- */
+let RP77=0,RO77b=null;
+function recFill77(){const rc=$("#v-crew .rc77");if(!rc||!rc.offsetHeight)return;const g=rc.querySelector(".v9rec"),cs=[...g.querySelectorAll(".v9cand")];cs.forEach(c=>c.classList.remove("h77"));
+	const cols=Math.max(1,getComputedStyle(g).gridTemplateColumns.split(" ").filter(Boolean).length),gap=8;let head=0;[...g.querySelectorAll(".v9src > :not(.v9cand)")].forEach(e=>{if(e.offsetHeight)head+=e.offsetHeight+gap;});
+	const rows=Math.max(1,Math.floor((g.clientHeight-head+gap)/(V77.candH+gap))),n=cols*rows,pages=Math.max(1,Math.ceil(cs.length/n));RP77=clamp(RP77,0,pages-1);
+	cs.forEach((c,i)=>c.classList.toggle("h77",Math.floor(i/n)!==RP77));const pg=rc.querySelector(".pg77");if(!pg)return;
+	pg.hidden=pages<2;pg.innerHTML=`<button data-p77="-1"${RP77?"":" disabled"}>◀</button><b>${RP77+1} / ${pages}</b><button data-p77="1"${RP77<pages-1?"":" disabled"}>▶</button>`;
+	pg.querySelectorAll("[data-p77]").forEach(b=>b.onclick=()=>{RP77+=+b.dataset.p77;recFill77();});
+	rc.querySelector(".rm77").onwheel=e=>{if(pages<2||e.ctrlKey)return;e.preventDefault();const q=clamp(RP77+(e.deltaY>0?1:-1),0,pages-1);if(q!==RP77){RP77=q;recFill77();}};}
+function rec77(v){const g=v&&v.querySelector(":scope > .v9rec");if(!g||!v.offsetHeight||typeof RSRC==="undefined")return;
+	const F=G.ui.rf||(G.ui.rf={src:"all"}),pool=v9Pool().filter(c=>!(G.hired||{})[c.id]),cnt={};pool.forEach(c=>cnt[c.src]=(cnt[c.src]||0)+1);
+	const L=RSRC.map((S,i)=>({S,i,lk:S.lock(),n:cnt[S.id]||0})).sort((a,b)=>(!!a.lk-!!b.lk)||(b.n-a.n)||(a.i-b.i));
+	const tile=x=>{const S=x.S;return `<button class="st77${F.src===S.id?" on":""}${x.lk?" lk":""}" data-src77="${esc(S.id)}" data-tip="${esc(x.lk?"🔒 "+x.lk:S.where+" — fee "+money(S.fee[0])+"–"+money(S.fee[1])+", wage "+money(S.wage)+" a month, here in "+S.arrive+" day"+(S.arrive>1?"s":""))}"><i>${S.ic}</i><b>${esc(S.n)}</b><u>${x.lk?"🔒":x.n||""}</u></button>`;};
+	const rc=document.createElement("div");rc.className="rc77";
+	rc.innerHTML=`<aside class="rs77"><button class="st77 all${F.src==="all"?" on":""}" data-src77="all"><i>👥</i><b>Everyone waiting</b><u>${pool.length}</u></button>${L.map(tile).join("")}</aside><div class="rm77"><div class="pg77" hidden></div></div>`;
+	v.insertBefore(rc,g);rc.querySelector(".rm77").appendChild(g);
+	const well=v.querySelector(":scope > .well66");if(well){well.classList.add("wl77");rc.querySelector(".rs77").appendChild(well);}
+	const row=v.querySelector(":scope > .tb77 [data-rf]");if(row){const lab=row.closest(".sl77")||row.parentNode.querySelector(".sl77");if(lab)lab.classList.add("h77");}
+	if(F.src==="all")[...g.querySelectorAll(".v9src")].forEach(b=>{const S=RSRC.find(s=>b.querySelector("h3")&&b.querySelector("h3").textContent.indexOf(s.n)>=0);b.classList.add("all77");
+		b.querySelectorAll(".v9cand > div:first-child > b:first-child").forEach(n=>{if(S&&!n.previousElementSibling)n.insertAdjacentHTML("beforebegin",`<i class="si77" data-tip="${esc(S.n)}">${S.ic}</i> `);});});
+	rc.querySelectorAll("[data-src77]").forEach(b=>b.onclick=()=>{const id=b.dataset.src77,o=[...v.querySelectorAll("[data-rf]")].find(x=>x.dataset.rf===id);RP77=0;if(o)o.click();else{F.src=id;renderPage("crew");}});
+	const R=v.getBoundingClientRect(),top=rc.getBoundingClientRect().top-R.top+v.scrollTop,pad=parseFloat(getComputedStyle(v).paddingBottom)||0;rc.style.setProperty("--h77",Math.max(320,Math.floor(v.clientHeight-top-pad-4))+"px");
+	recFill77();if(typeof ResizeObserver==="function"){if(RO77b)RO77b.disconnect();RO77b=new ResizeObserver(()=>{try{recFill77();}catch(e){}});RO77b.observe(g);}}
+/* a page that redraws itself without renderPage gets its toolbar back before it is fitted */
+{const _f=fit71;fit71=function(t){if(!BUSY71&&!MAPWIN&&G&&!DEP77){try{calm77(t);}catch(e){}}return _f.apply(this,arguments);};}
+/* --- 4. nothing floats over a page's buttons --- */
+/* a stuck hover card (#tip) lies beside the cursor, over the neighbours: a click on its plain text closes it and reaches what is under it */
+document.addEventListener("click",e=>{const t=$("#tip");if(!t||!t.classList.contains("stk47")||!e.target.closest||!t.contains(e.target))return;if(e.target.closest("button,a,select,input,[data-p24],[data-o34],[data-pl76],[data-go71]"))return;
+	e.stopPropagation();tipX47();const u=document.elementFromPoint(e.clientX,e.clientY);if(u&&u!==document.body&&u!==document.documentElement)u.click();},true);
+TUTOR["main|The toolbar"]="Every page keeps one line under its tabs: 📊 NUMBERS opens the numbers of the page (each still has its hover card and its breakdown), the drop-downs are the page's filters. ✕ on the Path card folds it to its seal.";
+/* ===== end v77 ===== */
 
 boot();</script>
 <style id="lc-universal-theme">
@@ -25370,6 +25471,57 @@ body.v47 #lad53{display:none}
 @media (prefers-reduced-motion:reduce){.ch76,.jc76{transition:none}}
 .pc65{grid-template-columns:58px 1fr auto}
 /* end v76 css */
+/* v77: the calm page */
+#path59 .px77{position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;border:1px solid #9a7744;background:#1a110f;color:#d6c4a2;font:11px/1 Georgia,serif;cursor:pointer;opacity:0;transition:opacity .15s;padding:0}
+#path59:hover .px77{opacity:1}#path59 .px77:hover{color:#fff;border-color:#e2c271}
+#path59.min77{padding:6px;justify-content:center;gap:0}#path59.min77>:not(.ar59){display:none}
+.h77{display:none!important}
+.tb77{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:2px 0 8px;padding:5px 8px;min-height:40px;border:1px solid #5a3f32;border-radius:6px;background:linear-gradient(#1d1412,#150e0c)}
+.tb77>.in77{display:contents}
+.tb77 .sp59a,.tb77 .sp36{display:none}
+.tb77 .v9q{flex:0 1 280px;margin:0}.tb77 input[type=text],.tb77 input:not([type]),.tb77 input[type=search]{margin:0}
+.tb77 .in77>span:not(.ii):not(.h77){font-size:11px;letter-spacing:1.5px;color:#c9a24a}
+.nb77{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 10px;border:1px solid #9a7744;border-radius:6px;background:linear-gradient(#2c1d19,#1a110f);color:#e2c271;cursor:pointer}
+.nb77 b{font:700 11px/1 "Courier New",monospace!important;letter-spacing:2px}.nb77 i{font:normal 11px/1 "Courier New",monospace!important;padding:3px 6px;border-radius:9px;background:#3a2620;color:#efe2c8}.nb77 u{text-decoration:none;font-size:11px;transition:transform .15s}
+.nb77:hover{border-color:#e2c271;transform:translateY(-1px)}.nb77.on{background:linear-gradient(160deg,#6b1f27,#3d1217);border-color:#e2c271;color:#f6e7c1}.nb77.on u{transform:rotate(180deg)}
+.np77{position:absolute;left:-1px;right:-1px;top:calc(100% + 4px);z-index:30;padding:8px 12px 10px;border:1px solid #c9a24a;border-radius:8px;background:linear-gradient(#211614,#130c0a);box-shadow:0 14px 34px #000c,inset 0 0 0 1px #00000066}
+.np77[hidden]{display:none}
+.np77 .nh77{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font:11px/1 "Courier New",monospace;letter-spacing:2px;color:#c9a24a}
+.np77 .nh77 span{font:11px/1 "Courier New",monospace!important}
+.np77 .nx77{width:24px;height:24px;border-radius:50%;border:1px solid #80633e;background:#1a1210;color:#efe2c8;cursor:pointer;padding:0}.np77 .nx77:hover{border-color:#e2c271}
+.np77>.v9sum,.np77>.m22,.np77>.pp26{margin:6px 0 0}
+.sl77{display:inline-flex;align-items:center;gap:6px}
+.sl77>span{font:11px/1 "Courier New",monospace!important;letter-spacing:1.5px;color:#c9a24a}
+.sl77 select,.tb77 select{max-width:260px;height:28px;padding:2px 8px;border:1px solid #80633e;border-radius:6px;background:#120b0a;color:#efe2c8}
+.sl77 select:hover,.tb77 select:hover{border-color:#e2c271}
+.rc77{display:grid;grid-template-columns:440px 1fr;gap:12px;height:var(--h77,640px);margin-top:2px;min-height:0}
+.rs77{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:34px;gap:5px;align-content:start;min-height:0;overflow:hidden;padding:8px;border:1px solid #5a3f32;border-radius:8px;background:#170f0d}
+.st77{display:flex;align-items:center;gap:6px;min-width:0;height:34px;padding:0 8px;border:1px solid #5a3f32;border-radius:6px;background:linear-gradient(#241815,#170f0d);color:#d6c4a2;cursor:pointer;text-align:left}
+.st77 i{font-style:normal;flex:none;width:20px;text-align:center}.st77 b{flex:1;min-width:0;font-weight:normal;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st77 u{flex:none;text-decoration:none;font:700 12px/1 "Courier New",monospace!important;color:#e2c271}
+.st77:hover{border-color:#e2c271;transform:translateY(-1px)}.st77.on{background:linear-gradient(160deg,#6b1f27,#3d1217);border-color:#e2c271;color:#f6e7c1}
+.st77.lk{opacity:.55}.st77.lk u{font-size:11px}.st77.all{grid-column:1/-1}.st77.all b{letter-spacing:1px;text-transform:uppercase;font-size:12px}
+.rs77 .wl77{grid-column:1/-1;margin:4px 0 0!important;min-height:0!important;height:auto}
+.rm77{display:flex;flex-direction:column;min-width:0;min-height:0;position:relative}
+.rm77 .pg77{position:absolute;right:0;top:-34px;z-index:2;display:flex;align-items:center;gap:8px;font:13px "Courier New",monospace;color:#cdbf9e}.rm77 .pg77[hidden]{display:none}
+.pg77 button{width:34px;height:28px;border-radius:7px;border:1px solid #80633e;background:#1a1210;color:#efe2c8;cursor:pointer;font-size:13px}.pg77 button:hover:not(:disabled){border-color:#e2c271;color:#fff}.pg77 button:disabled{opacity:.35;cursor:default}
+.pg77 b{min-width:60px;text-align:center;color:#e2c271;letter-spacing:.08em;font:13px "Courier New",monospace!important}
+.rc77 .v9rec{flex:1;min-height:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));grid-auto-rows:min-content;gap:8px;align-content:start;overflow:hidden;margin:0}
+.rc77 .v9src{display:contents}
+.rc77 .v9src>:not(.v9cand){grid-column:1/-1;margin:0}
+.rc77 .v9src.all77>:not(.v9cand){display:none}
+.rc77 .v9src>h3{font-size:17px;padding-right:150px}.rc77 .v9src>.v9pc{max-width:900px;padding:6px 10px;border:1px solid #3d2a22;border-radius:6px;background:#170f0d}
+.rc77 .v9cand{height:96px;box-sizing:border-box;overflow:hidden;padding:7px 10px;border:1px solid #5a2a26;border-radius:7px;background:linear-gradient(#241815,#170f0d);align-items:center}
+.rc77 .v9cand:hover{border-color:#c9a24a}.rc77 .v9cand>div:first-child{min-width:0;flex:1;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc77 .v9cand .small{white-space:nowrap}.rc77 .v9cand .pill{font-size:11px;padding:0 6px}.rc77 .v9cand .buy{flex:none;white-space:nowrap}
+.rc77 .si77{font-style:normal}
+@media (prefers-reduced-motion:reduce){.st77:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.nb77:hover{transform:none}.nb77 u,#path59 .px77{transition:none}}
+/* the Sunday Mass card keeps to the strip under the page: it never covers a page's buttons */
+body.v47 #ch33{left:14px;bottom:6px;width:auto;max-width:min(780px,calc(100vw - 800px));max-height:86px;box-sizing:border-box;z-index:44;padding:5px 12px 6px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-items:center;overflow:hidden}
+body.v47 #ch33 .chh33{grid-column:1/-1;font-size:14px}body.v47 #ch33 p{margin:1px 0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.v47 #ch33>:nth-child(2){grid-column:1;grid-row:2}body.v47 #ch33>:nth-child(3){grid-column:1;grid-row:3}body.v47 #ch33>:nth-child(4){grid-column:2;grid-row:2/4}
+/* end v77 css */
 </style>
 </body>
 </html>

@@ -19,8 +19,8 @@ ok(r.every(x=>x.sub===x.want&&x.sec===x.o&&x.len>800&&x.ii&&!x.wide),"all "+r.le
 
 /* Family */
 r=await p.evaluate(()=>{manage("crew","Family");const v=$("#v-crew");const t=[...v.querySelectorAll(".tl26 b")].map(x=>x.textContent);v.querySelector("[data-lu65]").click();const pop=$("#modal").classList.contains("on")&&/Luis Virelli/.test($("#modal").textContent);$("#modal").classList.remove("on");
-	return {t:t.join("|"),pop,m22:[...v.querySelectorAll(".v9sum")].filter(x=>x.offsetParent).length-1,tree:!!v.querySelector(".fy53")};});
-ok(r.t==="Family|Hearts|Dinner|Luis"&&r.tree,"Family: the tree first, tiles "+r.t);ok(r.pop,"the Luis tile opens his person page");ok(r.m22===0,"Family has one card row");
+	return {t:t.join("|"),pop,m22:[...v.querySelectorAll(".v9sum")].filter(x=>x.offsetParent).length+v.querySelectorAll(".np77 .v9sum").length-1,tree:!!v.querySelector(".fy53")};});
+ok(r.t==="Family|Hearts|Dinner|Luis"&&r.tree,"Family: the tree first, tiles "+r.t);ok(r.pop,"the Luis tile opens his person page");ok(r.m22===0,"Family has one card row (behind NUMBERS since v77)");
 
 /* Organisation */
 r=await p.evaluate(()=>{manage("crew","Organigram");const v=()=>$("#v-crew"),T=()=>[...v().querySelectorAll(".tl26 b")].map(x=>x.textContent).join("|");const o={sw:v().querySelectorAll("[data-o65]").length,on:v().querySelector("[data-o65].on").dataset.o65,catt:T()};
