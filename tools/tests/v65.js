@@ -66,6 +66,15 @@ ok(r.st==="rep/Standing by place"&&/^rep\/Our Estates\/\d{3,}/.test(r.est),"Repu
 r=await p.evaluate(()=>{const t=Math.floor(G.t);G.v43b.trips.push({id:"tX",k:"trip",n:"Test in Rome",ic:"🧳",day:t+5,len:4,st:"set",who:["Luis Virelli"],si:[]});G.v44.wed.push({a:"Nico Virelli",b:"Anna Test",day:t+9,id:"w1"});manage("crew","Calendar");const tx=$("#v-crew .cal65").textContent;const tile=tile26("crew","Calendar");G.v43b.trips.pop();G.v44.wed.pop();return {trip:/Test in Rome/.test(tx),wed:/Wedding/.test(tx),tile:tile.v,hot:tile.hot};});
 ok(r.trip&&r.wed&&/this week/.test(r.tile)&&!r.hot,"a booked trip and a wedding appear in the calendar ("+r.tile+")");
 
+/* v65b: the dinner every second month, the feast once a quarter, 65 days for what the family asks */
+r=await p.evaluate(()=>{const day=Math.floor(G.t),D=[],F=[];for(let d=day;d<day+365;d++){const x=dateOf(d);if(x.w===0&&x.d<=7&&dinMonth65b(d))D.push(x.m);if(feastDay35(d))F.push(x.m);}
+	const sd=showDinner33;showDinner33=function(){};let fs=day;while(!(dateOf(fs).w===0&&dateOf(fs).d<=7&&dinMonth65b(fs)))fs++;const n0=G.v33.todo.length;dinner33(fs);const nw=G.v33.todo.slice(0,G.v33.todo.length-n0);
+	let off=fs+7;while(!(dateOf(off).w===0&&dateOf(off).d<=7))off++;const before=JSON.stringify(G.v33.din);dinner33(off);const skipped=JSON.stringify(G.v33.din)===before;showDinner33=sd;G.v33.dinPend=null;
+	return {D,F,due:nw.map(t=>Math.round(t.due-t.t0)),skipped,nf:nextFeast35()!=null};});
+ok(r.D.length===6&&r.D.every(m=>m%2===0),"the family dinner comes every second month ("+r.D.length+" a year)");
+ok(r.F.length===4&&r.F.every(m=>m%3===2)&&r.nf,"the Board Feast comes once a quarter ("+r.F.length+" a year)");
+ok(r.skipped&&r.due.every(d=>d===65),"no dinner in the months between; asks are due after 65 days "+JSON.stringify(r.due));
+
 /* old names */
 r=await p.evaluate(()=>{const o={};manage("crew","Luis");o.luis=G.ui.sub.crew+"/"+($("#modal").classList.contains("on")&&/Luis Virelli/.test($("#modal").textContent));$("#modal").classList.remove("on");
 	G.ui.sub.crew="Luis & Family";G.ui.sec26["crew|Luis & Family"]="Hearts";renderPage("crew");o.lf=G.ui.sub.crew;G.ui.sub.crew="The Organisation";renderPage("crew");o.org=G.ui.sub.crew;

@@ -127,6 +127,7 @@ Build new popups with the v62 helpers (`pop62`, `chip62`, `ring62`, `bar62`, `li
 ## Open points — check these first
 
 **00000. Session 26 (check in the game)**
+- [ ] **v65b rhythm:** the family dinner every second month, the Board Feast once a quarter, asks due after 65 days [PROPOSED] — enough time now?
 - [ ] **v65 People:** is the roster the right landing page, are the two lines on a card the right ones, and is 60 cards at a time right? VIEW › Table still shows the old pages as they were.
 - [ ] **v65 Organisation:** the two pills (La Cattedrale / Bone 17) sit in the tile row — clear enough, or do you want two real sub-tabs?
 - [ ] **v65 Social life › Calendar:** only the next Sunday Mass is listed (every Sunday would fill the page). Missing anything on it?

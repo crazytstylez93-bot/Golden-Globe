@@ -703,3 +703,4 @@ Details: docs/SESSION_NOTES.md › Session 8.
 
 ### v65 Family & Crew (Session 26)
 Five sub-tabs: Family · Organisation (La Cattedrale / Bone 17 pills) · People (one roster: KIND, VIEW cards / faces / table, search, 60 cards at a time [PROPOSED], the ＋ next-step box) · Recruiting · Social life (Calendar 60 days ahead [PROPOSED], Activities, Trips, Voyages). A card's bar is loyalty (our people), trust (contacts) or the opinion of Luis (everyone else). Red tiles and badges only for what needs the player. Details: SESSION_NOTES › Session 26.
+v65b: the family dinner every second month (first Sunday), the Board Feast once a quarter (last Sunday of the quarter), the family's asks due after 65 days [PROPOSED].

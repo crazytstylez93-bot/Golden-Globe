@@ -22877,6 +22877,7 @@ TUTOR["main|Needs you"]="The top row shows at most three things that need you, t
 
 
 
+
 /* ===== v65: Family & Crew (Session 26, REORG_PLAN step 5) =====
    Five sub-tabs, nothing in two places:
      Family       = Family (the tree) · Hearts · Dinner, plus a tile that opens Luis's own person page (his old section is gone).
@@ -22886,7 +22887,7 @@ TUTOR["main|Needs you"]="The top row shows at most three things that need you, t
      Social life  = Calendar (new) · Activities · Trips · Voyages (the last three came from Reputation).
    Reputation keeps Overview · Standing by place · Our Estates. Old names and manage() links land in the new home.
    No new saved state; the page's choices live in G.ui.p65 (roster) and G.ui.o65 (the Organisation tab). */
-const V65={page:60,days:60};
+const V65={page:60,days:95};
 const ORG65={catt:["Organigram","Made Men","Capos","Asks & Tasks","Quests"],b17:["Street Crews","Crews","Lieutenants"]};
 const ORGN65={catt:["⛪","La Cattedrale","the cartel: the High Command, the made men, the capos, what people ask of you"],b17:["🦴","Bone 17","the street arm: corner crews, building crews and their lieutenants"]};
 const PK65={all:["👥","Everyone"],crew:["🦴","Our crew"],contact:["🫂","Contacts"],inside:["⛓️","Inside"],know:["🕵️","Who we know"]};
@@ -22905,7 +22906,7 @@ TUTOR["crew|Family"]="The Virelli family. The tree comes first: click a portrait
 TUTOR["crew|Organisation"]="The two organisations, never mixed. ⛪ La Cattedrale is the cartel: the Organigram (the High Command), the made men, the capos, what your people ask of you and the quests. 🦴 Bone 17 is the street arm: the corner crews, the building crews and their lieutenants. Pick the organisation with the two buttons, then a tile. A red tile needs you.";
 TUTOR["crew|People"]="Everyone in one roster. KIND picks who you see: our crew, the contacts, our people inside, or everyone we know (officials, rivals, the cartels). VIEW switches between cards, faces (the Wall: drag a face onto an empty seat) and the full sortable table. The bar under a name is the loyalty of our own people, the trust of a contact, or what the others think of Luis. Click a card for the person page.";
 TUTOR["crew|Recruiting"]="Where new people come from. The Recruit Well is the pool that fills by itself each month; Recruit hires from it. Lawyers, Specialists and Professionals are hired for one task or kept on a retainer. A red tile means the well runs low.";
-TUTOR["crew|Social life"]="What the family does when it is not working. The Calendar shows the coming "+V65.days+" days [PROPOSED]: Sunday Mass, the family dinner on the first Sunday, the Board Feast, booked nights, trips and weddings. Activities are the nights you host or attend (they build your name in a place); Trips and Voyages send people on vacation.";
+TUTOR["crew|Social life"]="What the family does when it is not working. The Calendar shows the coming "+V65.days+" days [PROPOSED]: Sunday Mass, the family dinner on the first Sunday of every second month, the Board Feast once a quarter, booked nights, trips and weddings. Activities are the nights you host or attend (they build your name in a place); Trips and Voyages send people on vacation.";
 if(TUTOR["rep|Vacations"]||TUTOR["rep|Trips"]){TUTOR["rep|Our Estates"]=TUTOR["rep|Our Estates"]||TUTOR["rep|Vacations"]||TUTOR["rep|Trips"];}
 TUTOR["rep|Standing by place"]=TUTOR["rep|Standing by place"]||TUTOR["rep|Standing & Activities"]||"Your name place by place: what each district, city and state thinks of Luis.";
 TUTOR["rep|Our Estates"]=TUTOR["rep|Our Estates"]||"The homes we keep outside Los Angeles. A stay in your own house costs no hotel.";
@@ -22966,9 +22967,9 @@ TILE26["crew|Made Men"]=()=>[Object.keys(G.made||{}).filter(n=>G.crew.includes(n
 /* ---- the social calendar ---- */
 function events65(){const t=Math.floor(G.t),E=[];let mass=0;
 	for(let d=t;d<t+V65.days;d++){const x=dateOf(d);
-		if(x.w===0){if(x.d<=7)E.push({d,ic:"🍝",t:"The family dinner",s:"First Sunday of the month at Nonna's table: the family talks, and asks.",lv:"gold",go:"Dinner"});
+		if(x.w===0){if(x.d<=7&&dinMonth65b(d))E.push({d,ic:"🍝",t:"The family dinner",s:"First Sunday of every second month at Nonna's table: the family talks, and asks.",lv:"gold",go:"Dinner"});
 			else if(!mass&&d>t){mass=1;E.push({d,ic:"⛪",t:"Sunday Mass",s:"The family goes to church; a card on the map lets Luis go along.",lv:"calm",go:""});}}
-		try{if(typeof feastDay35==="function"&&feastDay35(d)&&G.v35&&Object.keys(G.v35.hd||{}).length)E.push({d,ic:"🥂",t:"The Board Feast",s:"The heads of the holdings at one table.",lv:"gold",go:""});}catch(e){}}
+		try{if(typeof feastDay35==="function"&&feastDay35(d)&&G.v35&&Object.keys(G.v35.hd||{}).length)E.push({d,ic:"🥂",t:"The Board Feast",s:"Once a quarter: the heads of the holdings at one table.",lv:"gold",go:""});}catch(e){}}
 	try{(G.v43.cal||[]).forEach(c=>{if(c.st==="set"||c.st==="on")E.push({d:c.day,ic:"🎭",t:c.n,s:(c.st==="on"?"Tonight — ":"Booked — ")+(c.g||[]).length+" guests"+(c.len>1?", "+c.len+" days":""),lv:c.st==="on"?"hot":"wat",go:"Activities"});});}catch(e){}
 	try{(G.v43b.trips||[]).forEach(x=>{if(x.st==="set"||x.st==="on")E.push({d:x.day,ic:x.ic||"🧳",t:x.n,s:(x.st==="on"?"Away until "+fmtDate(x.day+x.len-1,1):"Booked")+" — "+(x.who||[]).length+" going",lv:x.st==="on"?"hot":"wat",go:x.k==="voy"?"rep:Voyages":"rep:Trips"});});}catch(e){}
 	try{(G.v44.wed||[]).forEach(w=>E.push({d:w.day,ic:"💒",t:"Wedding: "+short22(w.a)+" & "+short22(w.b),s:"The family gathers; the two households become one.",lv:"gold",go:"Hearts"}));}catch(e){}
@@ -23011,6 +23012,19 @@ const _r=renderPage;renderPage=function(tab){if(tab==="rep"&&soc65())tab="crew";
 	return _mg.call(this,tab,sub);};}
 {const _up=upgrade;upgrade=function(o){o=_up(o);try{const u=o.ui||{};if(u.sub){const s=u.sub.crew,N={"Luis & Family":"Family","The Organisation":"Organisation","Crews":"Organisation"};if(N[s]){u.sub.crew=N[s];if(s==="Crews"){u.sec26=u.sec26||{};u.sec26["crew|Organisation"]="Street Crews";}}
 	const r=u.sub.rep;if(r==="Standing & Activities")u.sub.rep="Standing by place";else if(r==="Vacations")u.sub.rep="Our Estates";}}catch(e){}return o;};}
+
+/* ---- v65b (owner, Session 26): a slower rhythm, so there is time for what the family asks ----
+   The family dinner: every second month (January, March, May, July, September, November), still on the first Sunday;
+   what is asked at the table is due after 65 days instead of 35 [PROPOSED]. The Board Feast: once a quarter (the last Sunday
+   of March, June, September and December). The holdings' money still closes every month. */
+const V65B={din:2,feast:3,due:65};
+function dinMonth65b(day){return dateOf(day).m%V65B.din===0;}
+{const _d=dinner33;dinner33=function(day){if(!dinMonth65b(day))return;const V=G.v33,seen=new Set((V.todo||[]).map(t=>t.id));const r=_d.apply(this,arguments);
+	try{(V.todo||[]).forEach(t=>{if(!seen.has(t.id)&&!t.done&&!t.miss)t.due=t.t0+V65B.due;});}catch(e){}return r;};
+const _f=feastDay35;feastDay35=function(day){return _f(day)&&dateOf(day).m%V65B.feast===V65B.feast-1;};
+nextFeast35=function(){let d=Math.floor(G.t)+1;for(let i=0;i<110;i++,d++)if(feastDay35(d))return d;return null;};
+Object.keys(TUTOR).forEach(k=>{if(typeof TUTOR[k]!=="string")return;TUTOR[k]=TUTOR[k].replace("The Sunday a week before the family dinner the whole board eats together","Once a quarter (the last Sunday of March, June, September and December) the whole board eats together");});
+["crew|Family","crew|Dinner"].forEach(k=>{if(TUTOR[k])TUTOR[k]+=" The family dinner is on the first Sunday of every second month; what the family asks there is due after "+V65B.due+" days [PROPOSED].";});}
 /* ===== end v65 ===== */
 
 boot();</script>
