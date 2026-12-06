@@ -136,3 +136,10 @@ const _bMis52=bMissions; bMissions=function(day){if(G.own.length<8&&day%21!==2){
 function bSaving(){return !G.own.some(o=>o.k==="front")&&bMoney()<bCheap("front","sla")*1.05;}
 const _bHe52=bHeists; bHeists=function(day){if(bSaving())return;return _bHe52(day);};
 const _bHi52=bHits; bHits=function(day){if(bSaving())return;return _bHi52(day);};
+
+/* v70: the bot also buys product through the Deal Book (v36) — one standing buy order per product its crews sell */
+function bDeal36(){try{if(!G.v36||!G.sc24)return;const need={};G.sc24.crews.forEach(c=>{need[c.prod]=(need[c.prod]||0)+needWk25(c)*4.4;});
+	Object.keys(need).forEach(p=>{const have=G.v36.ord.filter(o=>o.side==="buy"&&o.prod===p).reduce((s,o)=>s+o.kg,0);if(have>=need[p]*.9)return;
+		const o=offers36().filter(x=>x.side==="buy"&&x.prod===p&&x.min<=Math.max(x.min,need[p]-have)*1.5).sort((a,b)=>a.ppk-b.ppk)[0];if(!o)return;
+		const kg=Math.max(o.min,Math.min(o.scale,Math.ceil(need[p]-have)));if(o.ppk*kg>bMoney()*.6)return;quiet13(()=>accept36(o.id,kg));bEv("deal36_buy");});}catch(e){bE("deal36",e);}}
+{const _be=bEcon;bEcon=function(day){const r=_be(day);if(day%5===0)bDeal36();return r;};}

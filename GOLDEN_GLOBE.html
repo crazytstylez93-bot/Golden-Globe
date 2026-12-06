@@ -23581,6 +23581,77 @@ function empty69(t){try{if(MAPWIN||!MERGE26[t])return;const v=$("#v-"+t);if(!v||
 {const _rp=renderPage;renderPage=function(id){const r=_rp.apply(this,arguments);try{empty69(id);if(id==="logistics"&&!MAPWIN){const v=$("#v-logistics");if(v&&sec69("logistics")==="Fleet")row60(v);}}catch(e){console.warn("v69",e);}return r;};}
 /* ===== end v69 ===== */
 
+
+
+/* ===== v70: balance and the first hour (Session 28) =====
+   Found with the autopilot (tools/backtest.js) and a walk through the first chapters:
+   1. a crew without product still booked its line income (and the correction could push dirty money below zero) → the books stay honest;
+   2. nothing in Needs you said "your crews have nothing to sell" → a card that leads to the Plug;
+   3. the smallest Deal Book buy order was 4–20 kg a month, out of reach for a corner crew → one corner order per product the crews are short of;
+   4. a Path step paid $3,000 while a month of pizzerias brings $170,000 → the Path pays more;
+   5. the Path named the step but not how → a HOW line on the Path page and on the pinned card, with what it costs and what you hold.
+   All numbers [PROPOSED]. */
+const V70={cash:[10000,20000,35000,60000,100000,150000,250000,400000,600000,900000,1.4e6,2e6,3e6,4.5e6,6.5e6],short:.5,cornerMin:1,cornerPad:1.2,cornerLife:45,needU:90};
+function v70Fix(o){const v=o.v70=o.v70||{};v.seq=v.seq||0;v.log=v.log||[];v.fix=v.fix||0;return o;}
+{const _ns=newState;newState=function(seed){return v70Fix(_ns(seed));};const _up=upgrade;upgrade=function(o){return v70Fix(_up(o));};}
+/* 4. the Path pays more */
+V59.cash.splice(0,V59.cash.length,...V70.cash);
+/* 1. honest books: what a crew does not sell never reaches the trap house, the ledger or below zero */
+{const _ld=linesDaily;linesDaily=function(){const D0=G.dirty;const r=_ld.apply(this,arguments);try{if(!MAPWIN&&G.cv14&&G.cv14.held&&G.dirty<D0-.5){const def=D0-G.dirty,H=G.cv14.held,ids=Object.keys(H).filter(k=>H[k]>0),tot=ids.reduce((s,k)=>s+H[k],0),take=Math.min(def,tot);
+	G.dirty=D0;if(take>0)ids.forEach(k=>{H[k]=Math.max(0,H[k]-take*H[k]/tot);});if(G.mstat)G.mstat.lines=Math.max(0,(G.mstat.lines||0)-Math.round(def));if(G.v70)G.v70.fix+=Math.round(def);}}catch(e){console.warn("v70",e);}return r;};}
+/* 2. crews with nothing to sell */
+function dry70(){try{if(!G.sc24||typeof supplyOn25!=="function"||!supplyOn25())return [];return G.sc24.crews.filter(c=>c.sup25!=null&&c.sup25<V70.short&&(G.lines||[]).some(l=>l.id===c.line));}catch(e){return [];}}
+function short70(){const need={};try{(G.sc24?G.sc24.crews:[]).forEach(c=>{if(!(G.lines||[]).some(l=>l.id===c.line))return;need[c.prod]=(need[c.prod]||0)+needWk25(c)*4.35;});
+	Object.keys(need).forEach(p=>{const cov=(G.stash[p]||0)+G.v36.ord.filter(o=>o.side==="buy"&&o.prod===p).reduce((s,o)=>s+o.kg,0);need[p]=Math.max(0,need[p]-cov);if(need[p]<.5)delete need[p];});}catch(e){}return need;}
+{const _na=needsAll64;needsAll64=function(){const out=_na.apply(this,arguments);try{const d=dry70();if(d.length){const ps=[...new Set(d.map(c=>(PRODUCTS.find(p=>p.id===c.prod)||{n:c.prod}).n))];
+	out.push({id:"sup70",ic:"📦",lv:"hot",u:V70.needU,t:d.length===1?"A crew has nothing to sell":d.length+" crews have nothing to sell",s:`They stand on the corner with empty hands (${ps.join(", ")}) and earn nothing. Buy product: the Plug's offer, or a corner order in the Deal Book.`,go:["tab","under","The Plug"]});out.sort((a,b)=>b.u-a.u);}}catch(e){}return out;};}
+/* 3. the corner order: a small standing buy offer for each product the crews are short of */
+function corner70(day){try{const V=G.v36;if(!V)return;const need=short70();Object.keys(need).forEach(p=>{if(V.off.some(o=>o.c70&&o.prod===p))return;const P=PRODUCTS.find(x=>x.id===p);if(!P)return;
+	let t=null;for(let i=0;i<40&&!t;i++){const o=gen36(day);if(o&&o.side==="buy")t=o;}if(!t)return;
+	Object.assign(t,{id:"o"+(++V.seq),prod:p,tier:0,min:V70.cornerMin,scale:Math.max(2,Math.ceil(need[p]*V70.cornerPad)),ppk:Math.round(P.tiers[0][0]/500)*500,rule:"none",c70:1,on:t.on+" · corner order",d:day,exp:day+V70.cornerLife,h:0,f:0});V.off.push(t);});}catch(e){console.warn("v70",e);}}
+{const _d=daily36;daily36=function(day){const r=_d.apply(this,arguments);if(!MAPWIN)corner70(day);return r;};}
+/* 5. how to do the step */
+const HOW70=[
+[/^Recruit/i,"Family & Crew › Recruiting lists people from the neighbourhood. The first ones cost little; three are enough for a crew."],
+[/Scout a rival/i,"Open the map, click a district next to yours and choose Scout in its panel. It costs a man a few days, no money."],
+[/first safe house/i,"A safe house keeps the cash your vans bring in. You do not need the full price: RENT one (the deposit is two months of rent)."],
+[/Buy a trap house/i,"A trap house is where a crew bags and sells. Luis's rented house is your first; RENT a second for the next crew."],
+[/^Raid/i,"Scouted rival spots show in Missions › Jobs › Now. Send three or more; the plan shows the risk before you say yes."],
+[/first street line/i,"Operations › The Flow: a trap house, a product, a crew. A crew sells only what is in the stash, so take the Plug's first taste (Underworld › The Plug)."],
+[/front business/i,"A front turns dirty money into clean. Buy or rent the cheapest one in Operations › Business › Catalogue."],
+[/cop on the payroll/i,"Finances › Law › Bribes & Law: pick a patrol officer in your own district and hand over the envelope."],
+[/^Own \d+ safe/i,"The card counts what you have. Rent the cheapest of each kind you miss; a rented house counts like a bought one."],
+[/control of|control in/i,"Control comes from crews on corners. Open street crews in the district and keep them in product; every week they hold, the share grows."],
+[/street lines at once/i,"Every line needs its own trap house and its own crew. Rent a house, recruit, open the line."],
+[/^Launder/i,"Finances › The Books › Laundering: every front washes up to its monthly cap. More fronts, more clean money."],
+[/people on the payroll|captain or a judge/i,"Finances › Law › Bribes & Law. Start low: patrol and desk officers are cheap; they open the way to the captain."],
+[/another continent/i,"Underworld › Relations: send a trusted man to make the first contact abroad. It takes weeks; keep him free."],
+[/buy an HQ/i,"The HQ founds La Cattedrale. It is the dearest building so far: save clean money or sell what you no longer need."],
+[/Cartel power/i,"Power is people, buildings and territory together. Underworld › Streets › Rankings shows what counts and what the next point costs."],
+[/Run a lab/i,"Operations › Farms & Labs: a lab turns raw product into what the street sells, cheaper than buying it finished."],
+[/warehouse/i,"A warehouse holds the stock a growing city needs. Buy it where your routes meet."],
+[/plantation/i,"The world map: a continent where you have a connection sells land rights. With the rights you can build a farm there (Operations › Farms & Labs)."],
+[/Bring \d+ kg home/i,"Product from your own farms and labs counts when it reaches a warehouse at home. Logistics › Routes shows what is on its way."],
+[/payroll|^Own a |Ministers/i,"Finances › Law › Bribes & Law, filtered to the level the step names. Material from a search (Family & Crew › Recruiting › Professionals) makes the big names cheaper."],
+[/Connections on|continents? abroad|Buildings on/i,"The world map shows which continents are open. A connection comes first (Underworld › Relations); buildings follow on land you hold rights to."],
+[/Open \d+ states|states$/i,"The map › United States: every state opens through a contact in one of its cities. Talk, then build."],
+[/cartel buildings/i,"Labs, warehouses, farms and the HQ are cartel buildings. Operations › Business › Catalogue lists what you can afford."],
+[/second state/i,"The map › United States: a state opens when you have a contact there. Talk first, build after."]];
+const BUY70=[[/safe house|safe,/i,"safe"],[/trap house/i,"trap"],[/front business/i,"front"],[/buy an HQ/i,"hq"],[/Run a lab/i,"lab"],[/warehouse/i,"wh"]];
+function how70(){const c=cur59();if(!c)return null;const t=c.S.g[0],H=HOW70.find(x=>x[0].test(t));let cost="";
+	try{const B=BUY70.find(x=>x[0].test(t));if(B){const home=(G.own||[]).find(o=>GEO.dist[o.dist]),D=findPlace(home?home.dist:"sla"),S=SPECS.filter(s=>s.k===B[1]&&specFits(s,D)[0]).sort((a,b)=>(specCost(a,D)||9e9)-(specCost(b,D)||9e9))[0];
+		if(S){const p=specCost(S,D),have=Math.round(clean()+G.dirty);let rent=null;try{rent=rentOf45(S,D);}catch(e){}
+			cost=`The cheapest in ${D.n} costs ${money(p)}`+(rent&&rent.dep?`, or ${money(rent.dep)} down and ${money(rent.rent)} a month to rent`:"")+`. You hold ${money(have)}`+(have<(rent&&rent.dep?rent.dep:p)?" — the pizzerias pay on the 1st.":".");}}}catch(e){}
+	if(!H&&!cost)return null;return {t,how:H?H[1]:"",cost};}
+{const _p=page59;page59=function(){let h=_p.apply(this,arguments);try{const w=how70();if(w){const box=`<div class="how70"><span>HOW · ${esc(w.t)}</span><p>${esc(w.how)}${w.cost?` <b>${esc(w.cost)}</b>`:""}</p><button class="buy g" data-how70="1">GO →</button></div>`;const k='<div class="cols59">';h=h.includes(k)?h.replace(k,box+k):h+box;}}catch(e){console.warn("v70",e);}return h;};
+const _b=bind59;bind59=function(){const r=_b.apply(this,arguments);try{const b=$("#v-missions [data-how70]");if(b)b.onclick=()=>{const c=cur59();if(c)go59(c.S.g[0]);};}catch(e){}return r;};
+extPage26("missions","The Path",page59,bind59);
+const _pin=pin59;pin59=function(){const r=_pin.apply(this,arguments);try{const b=$("#path59"),w=how70();if(b){if(w)b.dataset.tip="HOW: "+w.how+(w.cost?" "+w.cost:"");else delete b.dataset.tip;}}catch(e){}return r;};}
+(()=>{const add=(k,t)=>{if(typeof TUTOR[k]==="string"&&TUTOR[k].indexOf(t)<0)TUTOR[k]+=" "+t;};
+	add("missions|The Path","The HOW box under the road says how the current step is done, what it costs and what you hold. Steps pay from $10,000 in the first chapter to $6,500,000 in the last [PROPOSED]; a chapter's last step pays three times.");
+	add("under|The Plug","A corner order in the Deal Book is a small standing buy order (from 1 kg a month at list price) that appears whenever your crews are short of a product [PROPOSED].");})();
+/* ===== end v70 ===== */
+
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -24285,6 +24356,12 @@ body.v47 #path59{left:1236px;transform:none;width:400px}body.v47 #path59.off67{d
 .add69{margin:22px auto 8px;max-width:560px;padding:20px 24px;border:1.5px dashed rgba(200,164,90,.55);border-radius:10px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center;background:rgba(200,164,90,.05)}
 .add69 b{font-size:17px;letter-spacing:.04em;color:#e8d5a3}.add69 span{font-size:14px;color:#cdbf9e}.add69 .buy{margin-top:6px}
 /* end v69 css */
+/* v70: balance and the first hour */
+.how70{margin:14px 0 6px;padding:14px 18px;border:1px solid rgba(200,164,90,.55);border-left:5px solid #c8a45a;border-radius:8px;background:rgba(200,164,90,.07);display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:center}
+.how70 span{grid-column:1;font-size:12px;letter-spacing:.14em;color:#e2c271;text-transform:uppercase}
+.how70 p{grid-column:1;margin:0;font-size:15px;line-height:1.5;color:#efe2c8}.how70 p b{color:#fff;font-weight:600}
+.how70 .buy{grid-column:2;grid-row:1 / span 2}
+/* end v70 css */
 </style>
 </body>
 </html>

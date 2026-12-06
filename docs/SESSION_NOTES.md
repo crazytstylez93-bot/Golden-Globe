@@ -967,3 +967,12 @@ Nothing new in the game. Every failing check was traced to "the game is wrong" o
 - **Checked:** Operations, Logistics, Missions, Codex (3–5 sub-tabs, an ⓘ, one row of ≤6 cards, no sideways scroll); Menu has no sub-tabs and passed as it is. Reference screenshots added to `docs/reference/v62/` (`v69_*.jpg`).
 - **Left:** Relations as one table, tile popups for the Connections Board and the ledgers, Cases as one list (see DECISIONS).
 - **Tests:** new `v69.js` (10 checks). Whole battery run.
+
+**v70 Balance and the first hour** (same session; a block before `boot();`; state `G.v70` {seq, log, fix}).
+- **How it was looked at:** `node tools/backtest.js 1 6` (the autopilot) and a money trace per function. The bot earned "$1M a month" on the books and held nothing: every crew had `sup25` 0 (no product), the base line income went to the trap house and the same amount was taken straight from `G.dirty` by the v24 / v25d wrappers. The ledger showed income that never existed; dirty money went below zero.
+- **Honest books:** the outermost `linesDaily` wrapper puts `G.dirty` back when the day's corrections lowered it, takes the shortfall out of the cash held in the trap houses and out of `G.mstat.lines` (`G.v70.fix` counts it).
+- **Dry crews:** `dry70()` (crews with a line and `sup25` < 0.5), `short70()` (kg a month missing per product after stash and standing orders); the `needsAll64` wrapper adds the card `sup70`.
+- **Corner order:** `corner70(day)` (the `daily36` wrapper) clones a generated buy offer and sizes it (`c70:1`, tier 0, list price, min 1).
+- **The Path:** `V59.cash` replaced by `V70.cash`; `HOW70` (regex → sentence, every step covered — the test checks), `BUY70` (steps that buy: cheapest price, rent deposit via `rentOf45`, money held), `how70()`, wrappers of `page59` (box `.how70`, re-registered with `extPage26`), `bind59`, `pin59` (tip).
+- **Autopilot:** `bDeal36` (buys through the Deal Book).
+- **Tests:** new `v70.js` (15 checks). Whole battery run.

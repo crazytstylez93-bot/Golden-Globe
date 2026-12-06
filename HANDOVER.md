@@ -1,6 +1,8 @@
-# Golden Globe — Handover (Session 28, v63–v69 on the work branch, 6 Dec 2026)
+# Golden Globe — Handover (Session 28, v63–v70 on the work branch, 6 Dec 2026)
 
-**State (Session 28 — newest):** **v69 The look pass, round 2 is built and pushed on the work branch `ccr-28ae8aa6-s9ns9j`, not merged** (v63–v68 are there too): every popup shares one frame, Operations has five sub-tabs, empty pages end with a ＋ box. Next: **v70 Balance and the first hour**.
+**State (Session 28, later — newest):** **all five chats of the road ahead are built: v63 to v70 are on the work branch `ccr-28ae8aa6-s9ns9j`, not merged.** v70: the Path pays more and says HOW for every step, dry crews show in Needs you, the Deal Book carries a corner order, the street books are honest. **v70 is done when the owner has played the first hour and agrees** — that is the next thing.
+
+**State (Session 28):** **v69 The look pass, round 2 is built and pushed on the work branch `ccr-28ae8aa6-s9ns9j`, not merged** (v63–v68 are there too): every popup shares one frame, Operations has five sub-tabs, empty pages end with a ＋ box. Next: **v70 Balance and the first hour**.
 
 **State (Session 27, later):** chat 4 of 5 is done; **v67 Finances and v68 One choice a month + small rewards are built and pushed on the work branch `ccr-28ae8aa6-s9ns9j`, not merged** (v63–v66 are there too). v68: on the 12th of every month the Don's decision arrives — one popup, two to four answers with the price on each card, stamped and remembered, the Consigliere answers what is left; money counts up in the top bar, DEAL CLOSED / SOLD stamps, a gold flash on a Path step. Next: **v69 The look pass, round 2 + v70 Balance and the first hour** in a new chat.
 
@@ -58,7 +60,7 @@ Build new popups with the v62 helpers (`pop62`, `chip62`, `ring62`, `bar62`, `li
 | 4 (27) | **v67 Finances** ✅ built | REORG_PLAN step 7, number cards for money, heat and people, and the Reputation tab removed |
 | 4 (27) | **v68 One choice a month + small rewards** ✅ built | The Don's monthly decision; money that counts up, stamps, a gold flash |
 | 5 (29) | **v69 The look pass, round 2** ✅ built | Old popups into the v62 frame; Operations, Logistics, Missions, Codex and Menu checked against the six rules |
-| 5 (29) | **v70 Balance and the first hour** | Play the first two game years; tune the Path, prices and rewards; the new-player flow |
+| 5 (29) | **v70 Balance and the first hour** ✅ built, waits for the owner's first hour | Play the first two game years; tune the Path, prices and rewards; the new-player flow |
 
 **v63: Clean-up (chat 1, Session 25). ✅ Built — see SESSION_NOTES › Session 25.**
 - Make the old failing tests pass:
@@ -135,6 +137,10 @@ Build new popups with the v62 helpers (`pop62`, `chip62`, `ring62`, `bar62`, `li
 ## Open points — check these first
 
 **0000000. Session 28 (check in the game)**
+- [ ] **v70 play the first hour** (a new game): does the Path always say what to do next? Is the HOW box right and enough?
+- [ ] **v70 Path rewards [PROPOSED]:** $10,000 a step in chapter 1 up to $6.5M. Felt, too much?
+- [ ] **v70 corner order [PROPOSED]:** from 1 kg a month at list price whenever crews are short. Too easy?
+- [ ] **v70 not tuned:** heat, monthly costs, the decision prices; years 2–20 (the autopilot stalls at chapter 2). Tell what feels wrong after playing.
 - [ ] **v69 one frame:** open a few old popups (a building, an organisation, the ledger, a person). Is the frame right everywhere?
 - [ ] **v69 Operations in five:** Business · Estate · Farms & Labs · The Flow · Stock. Good names?
 - [ ] **v69 left:** Relations as one table, the Connections Board and the two ledgers as tile popups, Cases as one list. Still wanted?
@@ -337,7 +343,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 ## After each request, update
 
-1. **Game change:** smallest safe change as a new version block in `GOLDEN_GLOBE.html` (next: **v70**, a new block placed just before `boot();` at the end of the last game script, after v58; wrap older functions, never rewrite them). The v25–v31 blocks were built from scratch files that are gone — edit the HTML directly from now on. New state gets a default in `newState` and in `upgrade` (old saves must load by themselves).
+1. **Game change:** smallest safe change as a new version block in `GOLDEN_GLOBE.html` (next: **v71**, a new block placed just before `boot();` at the end of the last game script, after v58; wrap older functions, never rewrite them). The v25–v31 blocks were built from scratch files that are gone — edit the HTML directly from now on. New state gets a default in `newState` and in `upgrade` (old saves must load by themselves).
 2. **Test** in headless Chromium from `file://` (main window and `#map` window): no page errors on any tab, the changed screens screenshotted, a month run (`dayTick` over 30+ days), an old-save load. Check speed after big changes (open < 1 s; a day ≈ 3 ms early, < 40 ms at 19,000 people; maps 55–60 fps) with `tools/tests/audit30.js` for a heavy game.
 3. **Pages:** every new page follows the Bribes & Law pattern and has a TUTOR ⓘ entry (`TUTOR["tab|Sub"]`); new actions started in the map window go through `CMDS`.
 4. **Docs:** add a `## Session N` entry to `docs/SESSION_NOTES.md`; dated decisions to `docs/DECISIONS.md`; the touched section of `docs/DESIGN.md`; GOLDEN_RULES only for a new rule.
@@ -349,15 +355,15 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 Paste this as the first message of the next chat (made for Fable 5.2; it works on any model).
 
-> Golden Globe, chat 5 of 5 (Session 28). Repo `crazytstylez93-bot/Golden-Globe`. Everything through **v62** is merged into `main`; **v63 to v68 are on the work branch `ccr-28ae8aa6-s9ns9j`, not merged** — start from that branch (or merge it first if I say so).
+> Golden Globe (Session 29). Repo `crazytstylez93-bot/Golden-Globe`. Everything through **v62** is merged into `main`; **v63 to v70 are on the work branch `ccr-28ae8aa6-s9ns9j`, not merged** — start from that branch (or merge it first if I say so).
 >
-> **Read first, in this order:** `GOLDEN_RULES.md` (every request), `CLAUDE.md`, then `HANDOVER.md` — above all "The road ahead" and the Session 26 and 27 open points. Search `docs/SESSION_NOTES.md`, `docs/DECISIONS.md` and `docs/DESIGN.md` by version or name; never read them whole. The game is `GOLDEN_GLOBE.html` (5 MB with its data): search it, read only the parts you need.
+> **Read first, in this order:** `GOLDEN_RULES.md` (every request), `CLAUDE.md`, then `HANDOVER.md` — above all the Session 26, 27 and 28 open points. Search `docs/SESSION_NOTES.md`, `docs/DECISIONS.md` and `docs/DESIGN.md` by version or name; never read them whole. The game is `GOLDEN_GLOBE.html` (5 MB with its data): search it, read only the parts you need.
 >
-> **This chat builds the last two versions, the first committed and pushed before the second starts:** **v69 The look pass, round 2** (old popups into the v62 frame: the building file `bf39b`, the organisation file `org34`, the ledger popup `ledger36`, the alert and officials popups; Operations, Logistics, Missions, Codex and Menu checked against the six page rules; and the left-overs noted in SESSION_NOTES › Sessions 26 and 27: Relations as one table, the Connections Board and the two ledgers as tile popups, Cases as one list), then **v70 Balance and the first hour** (play the first two game years, tune the Path, prices and rewards — the v68 decision prices included — and the new-player flow). The "Done when" lines are in HANDOVER. If the context is past about 70% before v70, stop after v69.
+> **Where we are:** the road ahead (v63–v70) is built. I have played (or will play) the first hour; this chat takes what I found: balance (heat, monthly costs, prices, years 2–20), and the look left-overs (Relations as one table, the Connections Board and the two ledgers as tile popups, Cases as one list). The next version is **v71**.
 >
-> **How the file is built:** edit in place with exact-string patches, never a new HTML file. Each version is a new block just before `boot();` at the end of the last game script, wrapping older functions; its CSS goes at the end of the last `<style>`. New state gets defaults in `newState` and `upgrade`, so old saves load by themselves. Popups use the v62 helpers (`pop62`, `chip62`, `ring62`, `bar62`, `li62`, `op62`) through `stack32`. Every page gets a TUTOR ⓘ; every total has a hover card and a click breakdown (`data-r53`, scopes like `n67|dirty`); nothing overlaps or scrolls sideways at 2560×1440; new numbers are marked [PROPOSED]; big empires stay fast. Look target: `docs/reference/v62/*.jpg`.
+> **How the file is built:** edit in place with exact-string patches, never a new HTML file. Each version is a new block just before `boot();` at the end of the last game script, wrapping older functions; its CSS goes at the end of the last `<style>`. New state gets defaults in `newState` and `upgrade`, so old saves load by themselves. Popups use the v62 helpers (`pop62`, `chip62`, `ring62`, `bar62`, `li62`, `op62`) through `stack32`; old popups get the same frame by themselves (`frame69`). Every page gets a TUTOR ⓘ; every total has a hover card and a click breakdown (`data-r53`, scopes like `n67|dirty`); nothing overlaps or scrolls sideways at 2560×1440; new numbers are marked [PROPOSED]; big empires stay fast. Look target: `docs/reference/v62/*.jpg`.
 >
-> **Tests:** `tools/tests/` (run there after `mkdir -p shots`): the version's own test plus the whole battery (green since v63; `v40`, `v44`, `v51`, `v64` and `v68` can fail one check on an unlucky seed or under load — rerun). Tests that move pages must be updated in the same version. Show me screenshots of the changed screens.
+> **Tests:** `tools/tests/` (run there after `mkdir -p shots`): the version's own test plus the whole battery (`v40`, `v44`, `v51`, `v64` and `v68` can fail one check on an unlucky seed or under load — rerun). Balance: `node tools/backtest.js 1 6` from the repo root (the autopilot stalls at chapter 2; teach it before trusting it). Tests that move pages must be updated in the same version. Show me screenshots of the changed screens.
 >
 > **After each version:** the session note, decisions, `python3 tools/pack.py`, commit and push to the work branch without asking; merge into `main` only when I say so. English only, short reports, a recommendation instead of a list of options. If a tool fails twice, stop and tell me.
 

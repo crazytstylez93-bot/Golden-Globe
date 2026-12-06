@@ -724,3 +724,8 @@ Four sub-tabs: Streets (one district at a time) · Who's Who (one roster) · Rel
 - **One frame.** Dark panel, thin gold border, four gold corner marks, a bordeaux title bar, a foot bar with the buttons right, one ✕ top right. Old popups get it through the adapter; new popups are written with `pop62`. Story popups are the one exception (poster art, A–D).
 - **Empty pages.** The page's own sentence stays; below it a dashed gold box: a title, one line, one green button.
 - **Operations.** Business · Estate · Farms & Labs · The Flow · Stock.
+
+### v70 Balance and the first hour (Session 28)
+- **The first hour:** day 1 Luis holds about $1,000; the Path's first two steps are free and pay $10,000 each, enough to rent a safe house ($2,800 down) before the pizzerias' first payday (about $170,000 on the 1st). Every step says HOW.
+- **Supply is the early bottleneck:** a crew sells only what is in the stash. The Plug's tastes start it; the corner order keeps it going; the ordinary Deal Book offers are for later.
+- **Books:** what is not sold is not booked.
