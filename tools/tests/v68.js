@@ -14,7 +14,7 @@ r=await p.evaluate(()=>{const ids=Object.keys(DEC68),c=ctx68(),bad=[];Object.ass
 ok(r.n>=18&&r.sit>=5,"the pool: "+r.n+" decisions, "+r.sit+" of them answer what is happening");ok(r.bad.length===0,"every decision has 2–4 answers, a text, and a free last answer "+r.bad.join(","));ok(r.tut&&r.st,"state and tutorial text are there");ok(r.S>=1000&&r.M>r.S,"prices follow the money held ("+r.S+" / "+r.M+")");
 
 /* the 12th: one question, in a popup, the price on every card */
-r=await p.evaluate(()=>{let d=Math.floor(G.t);const seen=[];for(let i=0;i<45&&!G.v68.cur;i++){G.t+=1;dayTick(Math.floor(G.t));seen.push(dateOf(Math.floor(G.t)).d);}const M=$("#modal"),P=M.querySelector(".p62.d68"),c=G.v68.cur;
+r=await p.evaluate(()=>{let d=Math.floor(G.t);const seen=[];for(let i=0;i<75&&!G.v68.cur;i++){G.t+=1;dayTick(Math.floor(G.t));seen.push(dateOf(Math.floor(G.t)).d);}const M=$("#modal"),P=M.querySelector(".p62.d68"),c=G.v68.cur;
 	return {cur:!!c,day:c?dateOf(c.d).d:0,pop:M.classList.contains("on")&&!!P,opts:P?P.querySelectorAll(".o68").length:0,price:P?[...P.querySelectorAll(".o68")].every(o=>o.querySelectorAll(".ch68 .c62").length>=1):false,btn:P?P.querySelectorAll("[data-o68]").length:0,sw:P?P.scrollWidth<=P.clientWidth+1&&P.getBoundingClientRect().right<=innerWidth:false,need:needsAll64().some(x=>x.go&&x.go[0]==="dec68"),kick:P?P.querySelector(".hd62").innerText.slice(0,60).replace(/\n/g," "):""};});
 ok(r.cur&&r.day===12,"the decision is drawn on the 12th (day "+r.day+")");ok(r.pop&&r.opts>=2&&r.opts<=4&&r.price,"it opens as one popup with "+r.opts+" answers, each with its price ("+r.kick+")");ok(r.sw,"the popup fits the screen");ok(r.need,"it waits in Needs you until it is answered");
 await p.screenshot({path:'shots/v68_decision.png'});
@@ -28,7 +28,7 @@ r=await p.evaluate(()=>{const M=$("#modal");M.querySelector("#hs68").click();con
 ok(r.L===1&&r.back,"📜 Past decisions lists it and opens it again, stamped");ok(r.one,"never a second question in the same month");
 
 /* twelve more months: twelve different decisions; an unanswered one goes to the Consigliere */
-r=await p.evaluate(()=>{$("#modal").classList.remove("on");const start=G.v68.hist.length;let auto=0,guard=0;const fit=[];while(G.v68.hist.length<start+12&&guard++<420){G.t+=1;const d=Math.floor(G.t);if(d%200===0)G.heat.sla=80;dayTick(d);$("#modal").classList.remove("on");
+r=await p.evaluate(()=>{$("#modal").classList.remove("on");const start=G.v68.hist.length;let auto=0,guard=0;const fit=[];while(G.v68.hist.length<start+12&&guard++<420){G.t+=1;const d=Math.floor(G.t);if(G.v68.hist.length===start+2&&!G.v68.cur)G.dirty=clean()*5+60000;/* cash piles up: a decision about it must come */dayTick(d);$("#modal").classList.remove("on");
 		const c=G.v68.cur;if(c){const D=DEC68[c.id];if(D.s)fit.push(D.when(c.c));if(G.v68.hist.length%3===1){/* leave this one for the Consigliere */}else{const Q=q68(c);answer68(Q.o.findIndex(o=>!can68(o.fx)));}}}
 	const H=G.v68.hist.slice(start),ids=H.map(h=>h.id),ks=H.map(h=>h.k);auto=H.filter(h=>h.auto).length;return {n:H.length,uniq:new Set(ids).size,months:new Set(ks).size,auto,autoLast:H.filter(h=>h.auto).every(h=>h.o===DEC68[h.id].mk(h.c).o.length-1),fit:fit.every(Boolean),sit:fit.length,ids:ids.join(",")};});
 ok(r.n===12&&r.months===12,"twelve months, one decision each");ok(r.uniq===12,"twelve different decisions: "+r.ids);ok(r.sit>=1&&r.fit,"the ones about what is happening fit the moment ("+r.sit+")");ok(r.auto>=2&&r.autoLast,"left unanswered, the Consigliere takes the last answer ("+r.auto+")");

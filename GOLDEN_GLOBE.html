@@ -23344,6 +23344,190 @@ const _sh=showTab;showTab=function(id){if(id==="rep"&&!MAPWIN){if(typeof soc65==
 	else if(s==="Bribes & Law"){u.sub.fin="Law";if(S["fin|Bribes & Law"])S["fin|Law"]=S["fin|Bribes & Law"];}}}catch(e){}return o;};}
 /* ===== end v67 ===== */
 
+
+
+
+/* ===== v68: one choice a month + small rewards (Session 27) =====
+   The Don's decision: on the 12th of every month exactly one question reaches Luis — two to four answers, each with its full price
+   on the card. It is drawn from what is happening (a hot district, cash piling up, a capo waiting for his answer, a rival pushing,
+   an open case, grumbling in the ranks) and, when nothing presses, from the life of the neighbourhood. One popup (pop62, through
+   stack32), the answer stamped, the choice remembered (G.v68.hist) and never the same question twice within a year (the first month is left in peace). An unanswered
+   decision waits as a "Needs you" card; when the month turns the Consigliere answers it the careful way.
+   Small rewards (transform and opacity only, off with reduced motion): money counts up in the top bar when it arrives, a stamp
+   when a deal closes or a property is sold, a gold flash when a step of the Path is done.
+   State G.v68 (v68Fix: cur {id,k,d,c}, hist [{k,id,o,t,ot,d,auto}], seq). Numbers V68 [PROPOSED]. */
+const V68={day:12,again:12,sitAgain:12,keep:60,small:.01,big:.04,minS:1000,minM:4000,maxS:250000,maxM:2000000,up:700,upMin:500,upPct:.004};
+function v68Fix(o){o.v68=o.v68||{};const V=o.v68;V.hist=V.hist||[];V.seq=V.seq||0;if(V.cur===undefined)V.cur=null;return o;}
+{const _ns=newState;newState=function(){return v68Fix(_ns.apply(this,arguments));};const _up=upgrade;upgrade=function(){return v68Fix(_up.apply(this,arguments));};}
+try{RLM53.set("apply68","🎩 The Don's decision");}catch(e){}
+function nice68(v){const p=Math.pow(10,Math.max(2,Math.floor(Math.log10(Math.max(1,v)))-1));return Math.round(v/p)*p;}
+function calm68(){return typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches;}
+/* what an answer costs and gives: one object, shown and applied from the same numbers */
+const FX68={dirty:v=>[(v<0?"−":"+")+money(Math.abs(v))+" dirty",v>0],clean:v=>[(v<0?"−":"+")+money(Math.abs(v))+" clean",v>0],heat:(v,c)=>["Heat "+pm68(v)+" in "+(c.dn||"the district"),v<0],self:v=>["Heat on Luis "+pm68(v),v<0],
+	L:v=>["⚖️ Legal "+pm68(v),v>0],U:v=>["☠ Underworld "+pm68(v),v>0],loy:v=>["Crew loyalty "+pm68(v),v>0],rel:(v,c)=>["Relation with "+(c.rn||"them")+" "+pm68(v),v>0],
+	fear:v=>["😨 Fear "+pm68(v),v>0],respect:v=>["🤝 Respect "+pm68(v),v>0],honour:v=>["🕊️ Honour "+pm68(v),v>0],cred:v=>["🧢 Street cred "+pm68(v),v>0],image:v=>["📸 Public image "+pm68(v),v>0]};
+function pm68(v){return (v>0?"+":"−")+Math.abs(v);}
+function chips68(fx,c){const ks=Object.keys(fx).filter(k=>fx[k]&&FX68[k]);const free=!(fx.dirty<0)&&!(fx.clean<0);
+	return (free?chip62("FREE","gold"):"")+ks.map(k=>{const [t,good]=FX68[k](fx[k],c);return chip62(t,k==="dirty"||k==="clean"?(good?"calm":"hot"):good?"calm":"wat");}).join("");}
+function can68(fx){if(fx.dirty<0&&G.dirty<-fx.dirty)return "Not enough dirty money: you hold "+money(G.dirty)+".";if(fx.clean<0&&clean()<-fx.clean)return "Not enough clean money: you hold "+money(clean())+".";return "";}
+function apply68(fx,c){
+	if(fx.dirty){G.dirty=Math.max(0,G.dirty+fx.dirty);if(fx.dirty<0)try{book14("other",-fx.dirty);}catch(e){}}
+	if(fx.clean){if(fx.clean<0){payClean(-fx.clean);try{book14("acts",-fx.clean);}catch(e){}}else G.cash+=fx.clean;}
+	if(fx.heat&&c.d&&G.heat&&G.heat[c.d]!=null)G.heat[c.d]=clamp(G.heat[c.d]+fx.heat,0,100);
+	if(fx.self)G.heatSelf=clamp((G.heatSelf||0)+fx.self,0,100);
+	if(G.rep23){if(fx.L)G.rep23.L=clamp((G.rep23.L||0)+fx.L,-1000,1000);if(fx.U)G.rep23.U=clamp((G.rep23.U||0)+fx.U,-1000,1000);}
+	if(fx.loy)G.crew.forEach(n=>{if(n!=="Luis Virelli")try{addTrust32(n,fx.loy);}catch(e){}});
+	if(fx.rel&&c.rf)try{addRel(c.rf,fx.rel);}catch(e){}
+	["fear","respect","honour","cred","image"].forEach(k=>{if(fx[k]&&G.rep)G.rep[k]=(G.rep[k]||0)+fx[k];});}
+/* the questions: s = it answers something that is happening (when), else it is the life of the neighbourhood.
+   mk(c) gets the facts fixed on the day it was drawn: S / M (the two prices), d / dn (district), rf / rn (rival), n (a name). The last answer is always free. */
+const DEC68={
+	heat:{s:1,ic:"🔥",when:c=>c.hv>=V64.wat,mk:c=>({t:c.dn+" is burning",x:`The patrol cars do not leave ${c.dn} any more. Heat there stands at ${c.hv}. Father Anselmo says the old women count the sirens. What do we do?`,o:[
+		{t:"Pay the precinct",s:"An envelope for the watch commander. The cars find another street.",fx:{dirty:-c.M,heat:-14}},
+		{t:"Go quiet for a month",s:"Corners close early, nobody shows his face. The street notices that we hide.",fx:{heat:-7,U:-4}},
+		{t:"Point them at someone else",s:"A whisper in the right ear about another crew. It works, and it is not honourable.",fx:{dirty:-c.S,heat:-9,honour:-1}},
+		{t:"Let it burn",s:"We change nothing. They will know we are not afraid.",fx:{fear:1,self:2}}]})},
+	pile:{s:1,ic:"💰",when:c=>G.dirty>=40000&&G.dirty>clean()*4,mk:c=>({t:"Too much cash in the walls",x:`There is ${money(G.dirty)} in dirty money and not enough clean business to wash it. Money in a wall is money waiting for a thief or a warrant.`,o:[
+		{t:"A feast for the neighbourhood",s:"Tables in the street, the band, free food for everyone. Nobody forgets who paid.",fx:{dirty:-c.M,L:8,image:1}},
+		{t:"A bonus for every man",s:"An envelope for each of ours. They remember it the day somebody offers them more.",fx:{dirty:-c.M,loy:4}},
+		{t:"Leave it where it is",s:"The money stays in the walls.",fx:{self:1}}]})},
+	council:{s:1,ic:"⛪",when:c=>!!c.n,mk:c=>({t:c.n+" is waiting for his answer",x:`${c.n} brought a request to the Council and has heard nothing. The others watch how long a capo is left standing in the hallway.`,o:[
+		{t:"Sit down with the Council tonight",s:"Wine, a long table, every man heard. Then answer the request itself in Needs you.",fx:{dirty:-c.S,loy:3,respect:1}},
+		{t:"Let him wait",s:"A Don answers when he is ready. Some will call it strength.",fx:{loy:-2,fear:1}}]})},
+	rival:{s:1,ic:"⚔️",when:c=>!!c.rf&&c.rp>=30,mk:c=>({t:c.rn+" is pushing on "+c.dn,x:`${c.rn} holds ${c.rp}% of ${c.dn} and their men stand closer to our corners every week. Bone 17 asks what the Don wants.`,o:[
+		{t:"Send a message",s:"Windows, cars, nobody hurt. They will understand, and so will the police.",fx:{dirty:-c.S,U:8,fear:1,heat:4}},
+		{t:"Offer a sit-down",s:"A table on neutral ground and a gift. Peace is cheaper than a war.",fx:{dirty:-c.S,rel:6,respect:1}},
+		{t:"Wait and watch",s:"We do nothing this month. The street reads it as doubt.",fx:{U:-4}}]})},
+	file:{s:1,ic:"📁",when:c=>c.cases>0,mk:c=>({t:"A file on the District Attorney's desk",x:`${c.cases} case file${c.cases>1?"s are":" is"} open against the family. The lawyers say the next month decides how hard the DA pushes.`,o:[
+		{t:"The best lawyer in the city",s:"He costs a fortune and he lunches with judges.",fx:{clean:-c.M,self:-4}},
+		{t:"A gift for the clerk",s:"Papers go missing in every office. It is not a clean thing to do.",fx:{dirty:-c.S,self:-2,honour:-1}},
+		{t:"Let it run",s:"We keep our heads down and trust the people we already pay.",fx:{}}]})},
+	ranks:{s:1,ic:"🗣️",when:c=>c.crew>=3&&c.loy<55,mk:c=>({t:"Grumbling in the ranks",x:`The men talk when they think nobody listens. Loyalty in the crew stands at ${c.loy}. Somebody has to answer them before a rival does.`,o:[
+		{t:"A raise for everyone",s:"Money closes most mouths.",fx:{dirty:-c.M,loy:5}},
+		{t:"Dinner at Nonna's table",s:"She feeds them, she looks at each of them, and they go home ashamed.",fx:{clean:-c.S,loy:3,respect:1}},
+		{t:"Make an example",s:"One loud man loses his corner in front of the others.",fx:{fear:1,loy:-2,U:4}}]})},
+	feast:{ic:"🎺",mk:c=>({t:"The feast of the patron saint",x:"The parish committee stands in the pizzeria, hats in hand. The procession needs a band, flowers and fireworks, and the collection plate came back light.",o:[
+		{t:"Pay for the whole feast",s:"The Virelli name on the banner behind the saint.",fx:{clean:-c.M,L:10,image:1}},
+		{t:"A quiet envelope",s:"Enough for the band. No name on anything.",fx:{dirty:-c.S,L:4}},
+		{t:"Not this year",s:"The committee leaves politely. They will remember.",fx:{image:-1}}]})},
+	widow:{ic:"🕯️",mk:c=>({t:"A widow at the door",x:"Her husband drove for the family for eleven years and died in his bed owing two months of rent. She did not come to ask. Nonna sent her.",o:[
+		{t:"A pension, every month",s:"The family looks after its own, on paper, through the Holdings.",fx:{clean:-c.S,loy:3,honour:1}},
+		{t:"One envelope",s:"Enough for the rent and the funeral.",fx:{dirty:-c.S,loy:1}},
+		{t:"Condolences",s:"Kind words and a mass card.",fx:{honour:-1,loy:-2}}]})},
+	insult:{ic:"👊",mk:c=>({t:"A corner boy insulted a made man",x:"A young dealer from Bone 17 laughed at one of La Cattedrale's made men in front of the whole bar. The made man wants satisfaction. Bone 17 says the boy was drunk.",o:[
+		{t:"The boy apologises at Sunday dinner",s:"In front of everyone, on his feet, with his cap in his hand.",fx:{respect:1,loy:1}},
+		{t:"The boy loses his corner",s:"Rules are rules. Bone 17 will not like it.",fx:{fear:1,loy:-1}},
+		{t:"Pay the made man to forget",s:"Money instead of satisfaction.",fx:{dirty:-c.S,honour:-1}},
+		{t:"Stay out of it",s:"Let them sort it out between themselves.",fx:{respect:-1}}]})},
+	press:{ic:"📰",mk:c=>({t:"A reporter wants a portrait",x:"The Chronicle is writing about \"the businessmen who rebuild South Los Angeles\" and asks for an hour with Luis Virelli and a photograph in front of the pizzeria.",o:[
+		{t:"Give the interview",s:"A good suit, Nonna's recipes, nothing else. A face in the paper is also a face the police know.",fx:{L:8,image:1,self:2}},
+		{t:"Buy a kinder story about someone else",s:"The reporter finds a better subject and a new watch.",fx:{dirty:-c.S,self:-1}},
+		{t:"No comment",s:"The paper prints one line about a man who would not talk.",fx:{}}]})},
+	tip:{ic:"⚓",mk:c=>({t:"A foreman from the docks",x:"A shift foreman from San Pedro sits in the back room. He knows which containers customs will not open next month, and he has a price.",o:[
+		{t:"Buy what he knows",s:"The street hears that the docks talk to us now.",fx:{dirty:-c.M,U:8,cred:1}},
+		{t:"Buy him a drink",s:"A friend for later, nothing more.",fx:{dirty:-c.S,U:3}},
+		{t:"Send him home",s:"We do not buy from men who walk in off the street.",fx:{}}]})},
+	loan:{ic:"🤝",mk:c=>({t:"An old friend needs money",x:"He went to school with Luis and his bakery is three months from the bank's hands. He asks for a loan and looks at the floor while he does it.",o:[
+		{t:"Lend it, clean, on a handshake",s:"No interest. The whole street will know by Sunday.",fx:{clean:-c.M,respect:1,L:4}},
+		{t:"Lend it the street's way",s:"Our money, our terms. He will pay, one way or another.",fx:{dirty:-c.S,fear:1,U:4}},
+		{t:"Say no",s:"Friendship is one thing, business another.",fx:{respect:-1}}]})},
+	copson:{ic:"🚓",mk:c=>({t:"A sergeant's son in trouble",x:"The grown son of a patrol sergeant owes a bookmaker more than his father earns in a year. The sergeant has never taken our money. He is asking now.",o:[
+		{t:"Pay the debt and ask for nothing",s:"A decent man in our debt is worth more than a bought one.",fx:{dirty:-c.M,self:-3,honour:1}},
+		{t:"Pay it and keep the paper",s:"He will know exactly what he owes, and to whom.",fx:{dirty:-c.M,self:-4,fear:1,honour:-1}},
+		{t:"Stay out of it",s:"Not our debt, not our sergeant.",fx:{}}]})},
+	roof:{ic:"⛪",mk:c=>({t:"The church roof",x:"Rain came through over the side altar again. Father Anselmo has an estimate, a prayer and no money. Nonna has already promised him an answer by Sunday.",o:[
+		{t:"A new roof",s:"A brass plate by the door with the family's name.",fx:{clean:-c.M,L:12,respect:1}},
+		{t:"Patch it",s:"Enough to keep the saints dry this winter.",fx:{clean:-c.S,L:5}},
+		{t:"Next year",s:"Nonna will tell him herself. She will not enjoy it.",fx:{respect:-1}}]})},
+	corner:{ic:"🧱",mk:c=>({t:"Two crews, one corner",x:"Two of our own street crews claim the same corner. One earns more, the other has stood with the family longer. Bone 17 wants the Don to say whose it is.",o:[
+		{t:"To the crew that earns",s:"Money decides. The old crew swallows it.",fx:{U:4,loy:-1}},
+		{t:"To the crew that stayed loyal",s:"Loyalty decides. The street sees a softer Don.",fx:{loy:2,U:-2}},
+		{t:"They share it, and you set the hours",s:"Nobody is happy and nobody is shamed.",fx:{respect:1}}]})},
+	cards:{ic:"🃏",mk:c=>({t:"A card night for the bosses",x:"It is the family's turn to host the monthly game: the heads of four crews, one table, no guns in the room. A good night makes friends. A loud one brings cars with antennas.",o:[
+		{t:"Host it properly",s:"The back room, the good grappa, a cook and two men on the door.",fx:{dirty:-c.M,U:10,respect:1,heat:3}},
+		{t:"Send a man with a gift",s:"Luis is busy. The gift is generous.",fx:{dirty:-c.S,U:4}},
+		{t:"Skip it",s:"Nobody says anything. Everybody notices.",fx:{U:-3}}]})},
+	strike:{ic:"🪧",mk:c=>({t:"Trouble at one of the fronts",x:"The workers at one of the family's clean businesses want more money and stand outside with signs. A camera crew has been seen across the street.",o:[
+		{t:"Pay them what they ask",s:"A fair boss, on the evening news.",fx:{clean:-c.M,L:6,image:1}},
+		{t:"Break it",s:"Some men explain to the loudest ones why they should go home.",fx:{fear:1,L:-6,heat:3}},
+		{t:"Wait them out",s:"They get tired, and so does the camera crew.",fx:{L:-2}}]})},
+	defect:{ic:"🚪",mk:c=>({t:"A rival's man wants to come over",x:"A soldier from another crew sends word: he is finished with his people and wants to work for the Virellis. He may be honest. He may be sent.",o:[
+		{t:"Take him in",s:"A welcome present, a place at the table and two eyes on him.",fx:{dirty:-c.S,U:6,cred:1}},
+		{t:"Send him back with a warning",s:"His own people will hear that we do not buy traitors.",fx:{respect:1,honour:1}},
+		{t:"Ignore him",s:"No answer is also an answer.",fx:{}}]})},
+	audit:{ic:"🧾",mk:c=>({t:"A letter from the tax office",x:"A polite letter asks for three years of books from one of the Holdings. It may be routine. The accountant has stopped sleeping.",o:[
+		{t:"Hire the firm downtown",s:"Men in grey suits who make such letters go away, legally.",fx:{clean:-c.M,self:-4,L:3}},
+		{t:"Find the inspector a friend",s:"An envelope and a fishing trip.",fx:{dirty:-c.M,self:-3,honour:-1}},
+		{t:"Send the books as they are",s:"We trust the accountant. Mostly.",fx:{self:3}}]})},
+	wedding:{ic:"💒",mk:c=>({t:"A wedding in the neighbourhood",x:"The daughter of the butcher two doors down is getting married, and her father cannot pay for the hall. He has fed half the crew on credit for years.",o:[
+		{t:"The hall, the band and the wine",s:"The Don dances with the bride. Every family in the parish is there.",fx:{clean:-c.M,L:6,respect:1,loy:1}},
+		{t:"A generous envelope",s:"Left on the gift table with a card.",fx:{dirty:-c.S,respect:1}},
+		{t:"Best wishes",s:"A handshake after mass.",fx:{}}]})}
+};
+function ctx68(){const c={};const W=Math.max(0,G.dirty+clean());c.S=clamp(nice68(W*V68.small),V68.minS,V68.maxS);c.M=clamp(nice68(W*V68.big),V68.minM,V68.maxM);
+	try{const H=heat67().top;c.hv=H.v||0;c.d=H.d||"sla";c.dn=H.d?H.n:(findPlace("sla")||{n:"South Los Angeles"}).n;}catch(e){c.hv=0;c.d="sla";c.dn="South Los Angeles";}
+	try{const r=control(c.d).find(x=>x.f!=="bone17"&&FAC[x.f]);if(r){c.rf=r.f;c.rn=FAC[r.f].n;c.rp=Math.round(r.pct);}}catch(e){}
+	try{const q=(G.req20||[]).find(x=>x.st==="open");if(q&&q.n)c.n=q.n;}catch(e){}
+	try{c.cases=openCases().length;}catch(e){c.cases=0;}
+	try{const L=G.crew.filter(n=>n!=="Luis Virelli");c.crew=L.length;c.loy=L.length?Math.round(L.reduce((s,n)=>s+(((G.recruits||{})[n]||{}).loy!=null?G.recruits[n].loy:50),0)/L.length):100;}catch(e){c.crew=0;c.loy=100;}
+	return c;}
+function pick68(day,c){const V=G.v68,k=mk36(day),ago=id=>{const h=V.hist.slice().reverse().find(x=>x.id===id);return h?k-h.k:999;};
+	const ids=Object.keys(DEC68),sit=ids.filter(id=>DEC68[id].s&&DEC68[id].when(c)&&ago(id)>=V68.sitAgain),gen=ids.filter(id=>!DEC68[id].s&&ago(id)>=V68.again);
+	const r=frac(G.seed,"dec68",k),pool=sit.length&&r<.6?sit:gen.length?gen:sit.length?sit:ids.filter(id=>!DEC68[id].s);
+	return pool.slice().sort((a,b)=>ago(b)-ago(a)||frac(G.seed,"d68o",k,a)-frac(G.seed,"d68o",k,b))[Math.floor(frac(G.seed,"d68p",k)*Math.min(3,pool.length))];}
+function draw68(day){const V=G.v68,c=ctx68(),id=pick68(day,c);if(!id)return null;V.cur={id,k:mk36(day),d:day,c};try{NC64.k="";}catch(e){}return V.cur;}
+function q68(cur){return DEC68[cur.id].mk(cur.c);}
+function answer68(i,auto){const V=G.v68,cur=V.cur;if(!cur)return null;const Q=q68(cur),o=Q.o[i];if(!o)return null;if(!auto&&can68(o.fx))return null;
+	apply68(o.fx,cur.c);const h={k:cur.k,id:cur.id,o:i,t:Q.t,ot:o.t,d:Math.floor(G.t),c:cur.c};if(auto)h.auto=1;V.hist.push(h);if(V.hist.length>V68.keep)V.hist.splice(0,V.hist.length-V68.keep);V.cur=null;V.seq++;
+	try{log("story",`🎩 The Don's decision — ${Q.t}: ${o.t}${auto?" (the Consigliere answered)":""}.`);}catch(e){}
+	try{NC64.k="";renderAlerts();renderTop();}catch(e){}return h;}
+let WAS68=0;
+function body68(Q,c,done){return `<p class="x68">${esc(Q.x)}</p><div class="g68 n${Q.o.length}">${Q.o.map((o,i)=>{const no=done?"":can68(o.fx),me=done&&done.o===i;
+		return `<div class="o68 ${done?(me?"me":"no"):""}"><div class="oh68"><span class="on68">${"ABCD"[i]}</span><b>${esc(o.t)}</b></div><p>${esc(o.s)}</p><div class="pr68">${k62("THE PRICE")}<div class="ch68">${chips68(o.fx,c)||chip62("NOTHING CHANGES","gold")}</div></div>
+			${done?(me?`<div class="stp68${calm68()?" still":""}">${done.auto?"THE CONSIGLIERE<br>DECIDED":"DECIDED"}</div>`:""):no?`<button class="btn62 off68" disabled data-tip="${esc(no)}">CANNOT PAY</button><small class="why68">${esc(no)}</small>`:`<button class="btn62 gold" data-o68="${i}">CHOOSE ${"ABCD"[i]}</button>`}</div>`;}).join("")}</div>`;}
+function dec68raw(h,np){const V=G.v68,cur=h?null:V.cur;if(!h&&!cur){hist68();return;}const src=h||cur,Q=DEC68[src.id].mk(src.c);
+	const m=pop62("dec68",{ic:DEC68[src.id].ic,kick:"THE DON'S DECISION · "+mon36(src.k).toUpperCase(),title:esc(Q.t)+" "+ii(TUTOR["main|The Don's decision"]),w:Q.o.length===4?1500:Q.o.length===3?1240:980,cls:"d68",body:body68(Q,src.c,h),
+		foot:btn62("📜 Past decisions","","hs68")+(h?"":`<span class="nt68">One decision a month. Unanswered, the Consigliere takes the last answer when the month turns.</span>`)+btn62(h?"Close":"Later","","cl68")},np);
+	const back=()=>{if(WAS68){WAS68=0;try{play();}catch(e){}}};
+	m.querySelector("#cl68").onclick=()=>{m.classList.remove("on");back();};m.querySelector("#alClose").onclick=()=>{m.classList.remove("on");back();};m.querySelector("#hs68").onclick=()=>hist68();
+	m.querySelectorAll("[data-o68]").forEach(b=>b.onclick=()=>{const r=MAPWIN?null:answer68(+b.dataset.o68);if(r)dec68raw(r,1);});}
+function dec68(h){return dec68raw(h);}
+dec68=stack32(dec68,()=>"dec68");
+function hist68(){const V=G.v68,L=V.hist.slice().reverse();
+	const body=(V.cur?li62({ic:"🎩",t:"Waiting for your answer: "+esc(q68(V.cur).t),s:mon36(V.cur.k),lv:"hot",attr:`data-h68="cur"`}):"")+(L.length?L.map((h,i)=>li62({ic:(DEC68[h.id]||{ic:"🎩"}).ic,t:esc(h.t),s:mon36(h.k)+" · "+esc(h.ot)+(h.auto?" · the Consigliere answered":""),lv:h.auto?"wat":"gold",attr:`data-h68="${i}"`})).join(""):V.cur?"":`<p class="x68">No decision has reached you yet. The first one comes on the ${V68.day}th of your second month.</p>`);
+	const m=pop62("hist68",{ic:"📜",kick:"THE DON'S DECISIONS",title:"What you decided "+ii(TUTOR["main|The Don's decision"]),w:860,cls:"d68 h68",body:`<div class="l68">${body}</div>`,foot:"<span></span>"+btn62("Close","","cl68")});
+	m.querySelector("#cl68").onclick=()=>m.classList.remove("on");
+	m.querySelectorAll("[data-h68]").forEach(b=>b.onclick=()=>{const k=b.dataset.h68;if(k==="cur")dec68();else dec68(L[+k]);});}
+hist68=stack32(hist68,()=>"hist68");
+TUTOR["main|The Don's decision"]="The Don's decision: on the "+V68.day+"th of every month one question reaches you, never more. It comes from what is happening — a district that burns, cash piling up, a capo waiting, a rival pushing, a case, grumbling men — or from the life of the neighbourhood.\nEvery answer shows its whole price on the card before you choose: money (dirty or clean), heat, your two names, the crew's loyalty and the five traits. FREE means it costs no money. An answer you cannot pay is closed.\nYou may answer later: the question waits in Needs you. When the month turns unanswered, the Consigliere takes the last answer for you. 📜 Past decisions keeps everything you decided. The first month is left in peace. The same question does not come back within a year. Prices follow the size of your money: about 1% and 4% of what you hold [PROPOSED].";
+/* the month: draw on the 12th, the Consigliere answers what was left */
+{const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);if(MAPWIN||!G)return r;try{v68Fix(G);const V=G.v68,k=mk36(day);
+	if(V.cur&&V.cur.k!==k){const Q=q68(V.cur),h=answer68(Q.o.length-1,1);if(h&&!QUIET13())toast("🎩 The Consigliere answered for you: "+h.ot+".");}
+	if(!V.cur&&k>mk36(0)&&dateOf(day).d>=V68.day&&!V.hist.some(h=>h.k===k)){if(draw68(day)){try{renderAlerts();}catch(e){}if(!QUIET13()&&!$("#modal.on")){if(G.playing){WAS68=1;pause();}dec68();}}}}catch(e){console.warn("v68",e);}return r;};}
+/* Needs you carries it until it is answered */
+{const _na=needsAll64;needsAll64=function(){const out=_na.apply(this,arguments);try{const c=G.v68&&G.v68.cur;if(c){out.push({id:"dec68:"+c.k,ic:"🎩",lv:"wat",u:96,t:"The Don's decision",s:q68(c).t+". One answer, this month.",go:["dec68"]});out.sort((a,b)=>b.u-a.u);}}catch(e){}return out;};
+const _go=go64;go64=function(x){if(x&&x.go&&x.go[0]==="dec68"){$("#modal").classList.remove("on");return dec68();}return _go.apply(this,arguments);};}
+
+/* ---------- small rewards ---------- */
+function fx68(){let f=$("#fx68");if(!f){f=document.createElement("div");f.id="fx68";document.body.appendChild(f);}return f;}
+function fxOk68(){return !MAPWIN&&!calm68()&&!QUIET13();}
+function stamp68(t){if(!fxOk68())return;const e=document.createElement("div");e.className="st68";e.innerHTML=`<b>${esc(t)}</b>`;fx68().appendChild(e);const off=()=>e.remove();e.addEventListener("animationend",off);setTimeout(off,1800);}
+function flash68(){if(!fxOk68())return;const e=document.createElement("div");e.className="fl68";fx68().appendChild(e);const off=()=>e.remove();e.addEventListener("animationend",off);setTimeout(off,1400);}
+/* money counts up when it arrives */
+const CU68={dirty:{id:"sDirty",get:()=>G.dirty},clean:{id:"sClean",get:()=>clean()}};let RAF68=0;
+function ease68(x){return 1-Math.pow(1-x,3);}
+function paint68(){let live=0;const now=performance.now();Object.values(CU68).forEach(S=>{if(S.t0==null)return;const b=$("#"+S.id);if(!b){S.t0=null;return;}const x=Math.min(1,(now-S.t0)/V68.up),v=S.from+(S.to-S.from)*ease68(x),tn=b.firstChild;
+		if(tn&&tn.nodeType===3)tn.nodeValue=money(Math.round(v))+" ";if(x<1)live=1;else{S.t0=null;const st=b.closest(".stat");if(st)st.classList.remove("up68");}});
+	if(live&&!RAF68)RAF68=requestAnimationFrame(()=>{RAF68=0;paint68();});}
+function count68(){if(MAPWIN||!G)return;Object.values(CU68).forEach(S=>{const cur=Math.round(S.get());if(S.last==null||S.seed!==G.seed){S.last=cur;S.seed=G.seed;S.t0=null;return;}const d=cur-S.last;
+		if(d>=Math.max(V68.upMin,Math.abs(cur)*V68.upPct)&&fxOk68()){S.from=S.t0!=null?S.from+(S.to-S.from)*ease68(Math.min(1,(performance.now()-S.t0)/V68.up)):S.last;S.to=cur;S.t0=performance.now();const b=$("#"+S.id),st=b&&b.closest(".stat");if(st){st.classList.remove("up68");void st.offsetWidth;st.classList.add("up68");}}
+		else if(d&&S.t0!=null)S.to=cur;S.last=cur;});paint68();}
+{const _rt=renderTop;renderTop=function(){const r=_rt.apply(this,arguments);try{count68();}catch(e){}return r;};
+const _ac=accept36;accept36=function(){const r=_ac.apply(this,arguments);try{if(r)stamp68("DEAL CLOSED");}catch(e){}return r;};
+const _sd=sold45;sold45=function(){let n=0;try{n=G.v45.sold.length;}catch(e){}const r=_sd.apply(this,arguments);try{if(G.v45.sold.length>n)stamp68("SOLD");}catch(e){}return r;};
+const _py=pay59;pay59=function(S,quiet){const r=_py.apply(this,arguments);try{if(!quiet)flash68();}catch(e){}return r;};}
+/* ===== end v68 ===== */
+
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -24006,6 +24190,32 @@ body.v47 #info47 .stat.ppl47.r53{display:flex!important}
 body.v47 #path59{left:1236px;transform:none;width:400px}body.v47 #path59.off67{display:none!important}
 .r53 .tr67{padding-bottom:8px}
 /* end v67 css */
+/* v68: one choice a month + small rewards */
+.p62.d68 .x68{margin:0 0 16px;font:18px/1.5 Georgia,serif;color:#f1e3bd;max-width:1100px}
+.p62.d68 .g68{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}.p62.d68 .g68.n3{grid-template-columns:repeat(3,1fr)}.p62.d68 .g68.n4{grid-template-columns:repeat(4,1fr)}
+.p62.d68 .o68{position:relative;display:flex;flex-direction:column;gap:10px;min-width:0;padding:14px;border:1px solid #6b5527;border-radius:8px;background:linear-gradient(#2a1a16,#170f0d)}
+.p62.d68 .o68 .oh68{display:flex;align-items:center;gap:10px}.p62.d68 .o68 .oh68 b{font:700 19px Georgia,serif;color:#f6e7bf}
+.p62.d68 .o68 .on68{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid #c9a24a;display:flex;align-items:center;justify-content:center;font:700 16px "Courier New",monospace;color:#f1d78a;background:#0008}
+.p62.d68 .o68 p{margin:0;font:15px/1.45 Georgia,serif;color:#e8d9b8;flex:1}
+.p62.d68 .o68 .pr68{padding-top:8px;border-top:1px dashed #6b5527}.p62.d68 .o68 .ch68{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.p62.d68 .o68 .btn62{align-self:stretch;justify-content:center;text-align:center}
+.p62.d68 .o68 .off68{opacity:.55;cursor:not-allowed}.p62.d68 .o68 .why68{font:13px Georgia,serif;color:#ffb29c}
+.p62.d68 .o68.no{opacity:.45}.p62.d68 .o68.me{border-color:#e3c878;box-shadow:0 0 0 2px #c9a24a66}
+.p62.d68 .stp68{align-self:center;margin:4px 0;padding:6px 16px;border:3px double #ff8a6a;border-radius:6px;color:#ff8a6a;font:900 20px "Courier New",monospace;letter-spacing:3px;text-align:center;transform:rotate(-7deg);animation:stp68 .5s cubic-bezier(.2,1.6,.4,1) both}
+.p62.d68 .stp68.still{animation:none}
+.p62.d68 .nt68{flex:1;text-align:center;font:14px Georgia,serif;color:#e8d9b8}
+.p62.d68 .l68 [data-h68]{cursor:pointer}.p62.d68 .l68 [data-h68]:hover{filter:brightness(1.25)}
+@keyframes stp68{0%{opacity:0;transform:rotate(-7deg) scale(2.4)}100%{opacity:1;transform:rotate(-7deg) scale(1)}}
+#fx68{position:fixed;inset:0;z-index:9700;pointer-events:none;overflow:hidden}
+#fx68 .st68{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) rotate(-8deg);animation:st68 1.5s ease-out both}
+#fx68 .st68 b{display:block;padding:14px 34px;border:6px double #ff8a6a;border-radius:10px;color:#ff8a6a;background:#1a0d0bcc;font:900 54px "Courier New",monospace;letter-spacing:8px;white-space:nowrap}
+#fx68 .fl68{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#f6d98a 0%,#c9a24a88 35%,#c9a24a00 70%);opacity:0;animation:fl68 1.1s ease-out both}
+@keyframes st68{0%{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(2.6)}18%{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1)}75%{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(1.05)}}
+@keyframes fl68{0%{opacity:0}20%{opacity:.6}100%{opacity:0}}
+#info47 .stat.up68 b{animation:up68 .7s ease-out}
+@keyframes up68{0%{transform:scale(1)}30%{transform:scale(1.12)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.p62.d68 .stp68,#fx68 .st68,#fx68 .fl68,#info47 .stat.up68 b{animation:none}#fx68{display:none}}
+/* end v68 css */
 </style>
 </body>
 </html>

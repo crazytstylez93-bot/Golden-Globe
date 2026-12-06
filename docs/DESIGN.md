@@ -713,3 +713,9 @@ Four sub-tabs: Streets (one district at a time) · Who's Who (one roster) · Rel
 - **Nine tabs:** Map · Operations · Missions · Logistics · Family & Crew · Underworld · Finances · Codex · Menu. Reputation is not a tab: it is two numbers in the top bar with a card and a breakdown.
 - **Number cards (golden rule 10):** Dirty, Clean, Legal, Underworld, Heat and People each show a card on hover (the number, the month, the top five lines that make it, a twelve-month line where it applies) and a full breakdown on a click (four boxes, the lists, links to the pages).
 - **Heat in the top bar** = the hottest place we work in, with its level (CALM · QUIET · WATCHED · HOT from `V64`). **People** = La Cattedrale's crew + Bone 17's corners; affiliates, family, officials and posted staff are listed beside the number, not in it.
+
+### v68 The Don's decision and small rewards (Session 27)
+- **One choice a month.** The 12th; a single popup in the v62 frame: the month as kicker, the question as title, a short paragraph, then two to four answer cards side by side (letter, title, one line, THE PRICE as chips, CHOOSE). An answer that cannot be paid is closed and says why. After the choice the card is stamped DECIDED and the others fade.
+- **Fitting:** six questions need a fact to be true the day they are drawn (heat ≥ watched, dirty money four times the clean, an open Council request, a rival with 30%+ of our hottest district, an open case, crew loyalty below 55); the rest are neighbourhood life (the feast, the widow, the church roof, a wedding, a reporter, the tax office…). Tone: The Godfather — duty, face, favours.
+- **Prices [PROPOSED]:** small ≈ 1% and big ≈ 4% of the money held, fixed when drawn. Effects stay small so a decision colours the month without deciding the game.
+- **Small rewards:** counting money, a red double-ruled stamp, a gold flash — each under 1.5 s, transform and opacity only, never in the way of a click.
