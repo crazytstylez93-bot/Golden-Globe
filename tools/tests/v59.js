@@ -20,7 +20,7 @@ r=await p.evaluate(()=>{const n=new Set(prjAll().map(x=>x.p.name)).size,l=new Se
 ok(r.n>=r.all*.9&&r.l>=30,`templates: ${r.n} names for ${r.all} projects, ${r.l} lore headings`);
 r=await p.evaluate(()=>{G.cash+=1e9;const x=prjAll().find(x=>prjPhase(x.p,PMON())<3&&prjFree(x.p,prjPhase(x.p,PMON()))>2&&x.p.size==="small");prjJoin(x.p.id,1,0);const h=$("#modal.on h3")?.textContent||"";$("#modal").classList.remove("on");
 	const y=prjAll().find(z=>z.p.id!==x.p.id&&prjPhase(z.p,PMON())<3&&prjFree(z.p,prjPhase(z.p,PMON()))>2&&z.p.size==="small");const f0=prjFree(y.p,prjPhase(y.p,PMON()));Object.values(G.proj.contacts).forEach(c=>c.rel=95);
-	askPop59a(y.p.id);const rows=$$("#modal .ar59a").length;$("#modal [data-ago59a]")?.click();const res=$("#modal.on .lines h3")?.textContent||"";$("#modal").classList.remove("on");return {h,rows,res,f0,f1:prjFree(y.p,prjPhase(y.p,PMON())),log:G.proj.log[0]&&G.proj.log[0].t};});
+	askPop59a(y.p.id);const rows=$$("#modal .ar62").length;$("#modal [data-ago59a]")?.click();const res=($("#modal.on .hero62 h2")?.textContent||"");$("#modal").classList.remove("on");return {h,rows,res,f0,f1:prjFree(y.p,prjPhase(y.p,PMON())),log:G.proj.log[0]&&G.proj.log[0].t};});
 ok(/Shares bought/.test(r.h),"BUY IN ends with the receipt: "+r.h);ok(r.rows>0&&/joined/.test(r.res)&&r.f1<r.f0,`ask a contact: ${r.rows} listed, "${r.res}", free shares ${r.f0} → ${r.f1}`);
 r=await p.evaluate(()=>{manage("ops","Open Projects");const id=$("#v-ops [data-dis59a]").dataset.dis59a;$("#v-ops [data-dis59a]").click();const gone=!$(`#v-ops [data-pc59a="${id}"]`);manage("proj","My stakes");return {gone,tab:G.ui.tab,pop:!!$("#modal.on .w59a"),n:$$("#modal.on .v10b").length};});
 ok(r.gone,"DISMISS hides the card");ok(r.tab==="ops"&&r.pop&&r.n>0,"manage(proj, My stakes) lands on Open Projects with the stakes popup");await p.evaluate(()=>$("#modal").classList.remove("on"));
@@ -39,8 +39,8 @@ r=await p.evaluate(()=>{const s=$("#v-crew .fb60 select[data-s60='data-hh44']");
 r=await p.evaluate(()=>{manage("logistics","Map");const v=$("#v-logistics"),w=v.querySelector(".lgw23"),m=v.querySelector(".lgm23").getBoundingClientRect(),P=v.querySelector(".lgp23").getBoundingClientRect();return {v60:w.classList.contains("v60"),mw:Math.round(m.width),float:P.left>m.left&&P.right<m.right,scroll:v.scrollHeight<=v.clientHeight+4};});
 ok(r.v60&&r.mw>2000&&r.float,`Logistics map full width (${r.mw} px), the panel floats on it`);
 /* ---- v61: Missions + Dossier ---- */
-r=await p.evaluate(()=>({subs:SUBS.missions.join("|"),dos:getComputedStyle($('#tabs button[data-tab="dossier"]')).display,codex:SUBS.codex[0]}));
-ok(r.subs==="The Path|Jobs|The Circle"&&r.dos==="none"&&r.codex==="Story","Missions = The Path · Jobs · The Circle; Dossier off the rail; Codex › Story");
+r=await p.evaluate(()=>({subs:SUBS.missions.join("|"),dos:getComputedStyle($('#tabs button[data-tab="dossier"]')).display,codex:SUBS.codex[0],c2:SUBS.codex[1]}));
+ok(r.subs==="The Path|Jobs|The Circle"&&r.dos==="none"&&r.codex==="Encyclopedia"&&r.c2==="Story","Missions = The Path · Jobs · The Circle; Dossier off the rail; Codex › Encyclopedia · Story");
 for(const [t,s,want] of [["dossier","Hall of Fame","missions"],["dossier","Journal","codex"],["dossier","Press Room","fin"],["missions","Goals · Labs","missions"],["missions","Board","missions"],["missions","Conquest · Europe","missions"]]){
 	r=await p.evaluate(([t,s])=>{manage(t,s);const v=$("#v-"+G.ui.tab);return {tab:G.ui.tab,h:v.innerHTML.length,sel:!!v.querySelector(".sel61 select")};},[t,s]);ok(r.tab===want&&r.h>800,`manage(${t}, ${s}) → ${r.tab}${r.sel?" (drop-down)":""}`);}
 console.log(errs.length?"FAIL errors "+errs.slice(0,5).join(" | "):"no errors");await b.close();})();

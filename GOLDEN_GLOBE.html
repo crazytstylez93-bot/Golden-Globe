@@ -22366,6 +22366,299 @@ TUTOR["missions|Conquest"]="The conquest of the world, city by city: pick the re
 {const _sh=showTab;showTab=function(id){if(id==="dossier"&&!MAPWIN){G.ui.sub.missions="The Path";G.ui.sec26=G.ui.sec26||{};G.ui.sec26["missions|The Path"]="dossier:Chapters";id="missions";}return _sh.call(this,id);};}
 {const _up=upgrade;upgrade=function(o){o=_up(o);try{const u=o.ui||{};if(u.sub){const s=u.sub.missions;if(s&&!["The Path","Jobs","The Circle"].includes(s))u.sub.missions=/Board|Now|Intel|Reports/.test(s)?"Jobs":/Circle/.test(s)?"The Circle":"The Path";if(u.tab==="dossier"||u.tab==="proj")u.tab="map";}}catch(e){}return o;};}
 
+
+/* ===== v62: the look pass (Session 23, owner's Vespara references in our dark red and gold) =====
+   One design language for pages and popups: typewriter small caps over a serif title, big typewriter numbers,
+   one colour per state (HOT blood · WATCHED brass · QUIET olive · CALM green) on the left border, the chip and the number,
+   rings, thin bars, two coloured columns in a popup. Helpers: k62 (label), chip62, ring62, bar62, av62 (initials), pop62 (the frame),
+   st62 (stat box), li62 (a clickable line). Part 1 also rebuilds the project popups (join · shares bought · ask a contact · the answer). */
+const V62={lv:{hot:"#e0574a",wat:"#e2a54a",qui:"#bdb35c",calm:"#6fbf8a",gold:"#e2c271",dim:"#a8937a",red:"#e0574a",green:"#6fbf8a"}};
+function k62(t){return `<small class="k62">${t}</small>`;}
+function chip62(t,c,tip){return `<span class="c62 ${c||"gold"}"${tip?` data-tip="${esc(tip)}"`:""}>${t}</span>`;}
+function ring62(p,big,sm,c,sz){return `<div class="r62" style="--p:${clamp(Math.round(p)||0,0,100)};--c:${c||V62.lv.gold}${sz?`;width:${sz}px;height:${sz}px`:""}"><b>${big}</b><small>${sm||""}</small></div>`;}
+function bar62(segs,h){return `<div class="b62"${h?` style="height:${h}px"`:""}>${segs.map(([w,c,t])=>`<i style="width:${clamp(w,0,100)}%;background:${c}"${t?` data-tip="${esc(t)}"`:""}></i>`).join("")}</div>`;}
+function ini62(n){return String(n||"?").replace(/[“”"].*?[“”"]\s*/g,"").split(/\s+/).filter(Boolean).map(w=>w[0]).join("").slice(0,2).toUpperCase();}
+function av62(n,c){return `<span class="av62"${c?` style="--c:${c}"`:""}>${esc(ini62(n))}</span>`;}
+function ch62(t,lv,n){return `<div class="ch62" style="--lc:${V62.lv[lv]||lv||V62.lv.gold}">${t}${n!=null?` <i>· ${n}</i>`:""}</div>`;}
+function st62(lab,val,sub,extra){return `<div>${k62(lab)}<b>${val}</b>${sub?`<i>${sub}</i>`:""}${extra||""}</div>`;}
+function li62(o){/* {ic,t,s,v,lv,w (bar %),attr} */return `<div class="li62" style="--lc:${V62.lv[o.lv]||o.lv||V62.lv.gold}" ${o.attr||""}>${o.ic?`<span class="ico62">${o.ic}</span>`:""}<div class="tx62"><b>${o.t}</b>${o.s?`<small>${o.s}</small>`:""}</div>${o.v!=null?`<span class="v62">${o.v}</span>`:""}${o.w!=null?`<i class="bar62" style="width:${clamp(o.w,0,100)}%"></i>`:""}</div>`;}
+/* the popup frame: header (icon, small caps kicker, title, ✕), body, sticky foot. noPush redraws in place. */
+function pop62(id,o,noPush){const m=$("#modal");if(!noPush)push32(id);
+	m.innerHTML=`<div class="pop p62 ${o.cls||""}" style="width:min(${o.w||1100}px,100%)"><div class="hd62">${o.ic?`<span class="ic62">${o.ic}</span>`:""}<div class="ht62">${o.kick?k62(o.kick):""}<h3>${o.title}</h3></div>${o.right||""}<button class="x62" id="alClose" title="Close">✕</button></div><div class="bd62">${o.body}</div>${o.foot!=null?`<div class="ft62">${o.foot}</div>`:""}</div>`;
+	m.classList.add("on");mark32(id);$("#alClose").onclick=()=>m.classList.remove("on");try{prof24Scan&&prof24Scan(m);}catch(e){}return m;}
+function btn62(t,cls,id,attr){return `<button class="btn62 ${cls||""}"${id?` id="${id}"`:""} ${attr||""}>${t}</button>`;}
+
+/* ---------- the project popups ---------- */
+function pjFind62(id){const A=prjAll().find(x=>x.p.id===id);if(A)return A;const s=(G.proj.stakes||[]).find(s=>s.p.id===id);return s?{p:s.p,P:prjPlace(s.p.place)}:null;}
+function pjLv62(ph){return ph>=4?"calm":ph>=3?"gold":ph>=2?"wat":"qui";}
+function prjWindow62(id){const A=pjFind62(id);if(!A)return;const p=A.p,K=PKBY[p.kind],mo=PMON(),ph=prjPhase(p,mo),phx=Math.max(0,ph),lk=prjLock(p),mine=prjMine(p.id),free=prjFree(p,ph),Z=PSIZE[p.size];
+	const S=G.ui.pjj||(G.ui.pjj={qty:1,dp:0});S.qty=Math.max(1,Math.min(S.qty,Math.max(1,free)));let first=true;
+	const draw=()=>{const pr=prjPrice(p,ph,1),tot=pr.unit*S.qty,left=Math.max(1,Math.ceil(p.born+p.D-mo)),txt=PHASE_TXT[phx].replace(/\{org\}/g,p.org.n).replace(/\{name\}/g,p.name).replace(/\{place\}/g,p.pn),
+			prog=clamp((mo-p.born)/p.D*100,0,100),myQ=mine.reduce((s,x)=>s+x.qty,0),canJoin=!lk.length&&ph<4&&free>0,afford=clean()+G.dirty>=tot*.25,
+			dt=i=>fmtDate(Math.round((p.born+p.D*(i?PPH[i-1].end:0))*30.44),1),hasC=Object.keys(G.proj.contacts||{}).length>0;
+		const join=canJoin?`<div class="acct62">
+			<div class="q62">${k62("POSITIONS")}<button class="btn62" data-q62="-1">−</button><b>${S.qty}</b><button class="btn62" data-q62="1">＋</button><button class="btn62" data-q62="max">MAX</button><em>of ${free} free</em></div>
+			<label class="dp62">${k62("DIRTY MONEY")} ${ii("The share of every payment that comes from dirty cash. It is your way to spend illegal money — but it raises the audit risk (dirty share × federal heat).")}<input type="range" id="pjD" min="0" max="100" step="10" value="${S.dp}"><b>${S.dp}%</b></label>
+			<div class="ln62"><span>Total</span><b>${money(tot)}</b></div><div class="ln62"><span>Down payment today · 25%</span><b class="g62">${money(tot*.25)}</b></div>
+			<div class="ln62"><span>Then every month</span><b>≈ ${money(tot*.75/left)} <em>× ${left}</em></b></div><div class="ln62"><span>Income once it opens</span><b class="ok62">≈ ${money(tot*p.y/1200)} a month</b></div>
+			<div class="ln62"><span>Your share of the project</span><b>${(S.qty/p.N*100).toFixed(1)}%</b></div></div>`
+			:lk.length?`<div class="lock62">🔒 ${lk.map(esc).join("<br>")}</div>`:`<div class="lock62 dim">${ph>=4?"Finished and operating — no positions are sold.":"Every position is taken."}</div>`;
+		const body=`<div class="hero62 pj62"><div class="pic62">${picBox("proj:"+p.id,`<div class="phc"><span>${K.ic}</span><b>${esc(p.name)}</b><i>✎ ADD IMAGE</i></div>`,"big")}<button class="btn62" id="pjPic">✎ IMAGE</button></div>
+				${ring62(prog,Math.round(prog)+"%",ph>=4?"OPEN":"BUILT",Z.col,118)}
+				<div class="hx62">${k62(`${PGRP[p.g][0]} ${esc(PGRP[p.g][1])} · ${esc(K.lab)}`)}<h2>${esc(p.name)}</h2>
+				<div class="hc62">${chip62(Z.lab,"gold")} ${chip62(PPH[phx].ic+" "+PPH[phx].n,pjLv62(ph))}${p.rw?" "+chip62("★ founders' reward","gold"):""}${myQ?" "+chip62("📒 you hold "+myQ,"calm"):""}</div>
+				<p>${esc(K.what)}</p><p class="dim62">📍 ${esc(p.pn)} · organised by <b data-p24="${esc(p.org.n)}">${esc(p.org.n)}</b>, ${esc(p.org.title.toLowerCase())}</p></div></div>
+			<div class="tl62">${PPH.map((x,i)=>`<div class="${i<ph?"d":i===ph?"n":""}"><span>${x.ic}</span><b>${x.n}</b><i>${dt(i)}</i></div>`).join("")}</div>
+			<p class="ph62"><b>${PPH[phx].ic} ${PPH[phx].n}.</b> ${esc(txt)}</p>
+			<div class="cols62"><div>${ch62("THE PROJECT","gold")}
+				<div class="st62">${st62("TOTAL",bigMoney(p.cap))}${st62("TAKES",p.D+" months",(p.D/12).toFixed(1).replace(".0","")+" years")}
+				${st62("POSITIONS",(ph<4?free:0)+" / "+p.N,ph<4?"free":"closed",bar62([[(p.N-(ph<4?free:0))/p.N*100,Z.col]],5))}
+				${st62("PRICE NOW",ph<4?bigMoney(pr.unit):"—",pr.d.parts.length?pr.d.parts.map(x=>"−"+Math.round(x[1]*100)+"% "+x[0]).join(" · "):"no discount yet")}
+				${st62("RETURN",p.y+"%","a year, clean")}${st62("PERK",PERK[K.perk][0],esc(PERK[K.perk][1]))}</div>
+				${ch62("YOU WOULD MEET","dim",1+p.co.length)}<div class="pp62">${[p.org,...p.co].map(c=>`<div data-p24="${esc(c.n)}">${av62(c.n)}<span><b>${esc(c.n)}</b><small>${esc(c.title)}</small></span></div>`).join("")}</div></div>
+			<div>${ch62(canJoin?"JOIN THE PROJECT":lk.length?"LOCKED":ph>=4?"FINISHED":"FULL",canJoin?"calm":lk.length?"hot":"dim")}${join}
+				${myQ?`${ch62("YOUR STAKE","calm")}<div class="acct62 mine62"><div class="ln62"><span>Positions</span><b>${myQ} of ${p.N}</b></div><div class="ln62"><span>Paid so far</span><b>${bigMoney(mine.reduce((s,x)=>s+x.paid,0))} <em>of ${bigMoney(mine.reduce((s,x)=>s+x.price,0))}</em></b></div></div>`:""}
+				${hasC&&ph<4&&free>0?`<button class="btn62 gd62 ask62" data-ask62="${esc(p.id)}">🤝 ASK A CONTACT TO BUY IN</button>`:""}</div></div>`;
+		const foot=`<span>${mine.length?btn62("SELL STAKE","rd62","pjSell"):""}</span><span>${btn62("CLOSE","","pjCl")} ${canJoin?btn62(`JOIN · ${money(tot*.25)} DOWN`,afford?"go62":"rd62","pjGo"):""}</span>`;
+		const m=pop62("pj:"+p.id,{ic:K.ic,kick:"PROJECT · "+esc(p.pn),title:"Join the project",body,foot,w:1240,cls:"pjw62"},true);first=false;
+		picFill(m);
+		$("#pjCl").onclick=()=>m.classList.remove("on");
+		m.querySelectorAll("[data-q62]").forEach(b=>b.onclick=()=>{const v=b.dataset.q62;S.qty=v==="max"?free:clamp(S.qty+(+v),1,Math.max(1,free));draw();});
+		const d=$("#pjD");if(d)d.oninput=()=>{S.dp=+d.value;draw();};
+		const go=$("#pjGo");if(go)go.onclick=()=>{if(go.classList.contains("rd62")){toast("Not enough money for the down payment.");return;}m.classList.remove("on");prjJoin(p.id,S.qty,S.dp);};
+		const sl=$("#pjSell");if(sl)sl.onclick=()=>{if(confirm("Sell your stake?")){m.classList.remove("on");mine.forEach(x=>prjSell(x.id));}};
+		const ak=m.querySelector("[data-ask62]");if(ak)ak.onclick=()=>askPop59a(ak.dataset.ask62);
+		$("#pjPic").onclick=()=>{const box=m.querySelector(".pic12.big");if(box&&!box.classList.contains("edit"))picEditor(box,"proj:"+p.id,()=>{});};};
+	draw();}
+prjWindow=stack32(prjWindow62,id=>"pj:"+id);
+
+/* ask a contact to buy in: one row per contact (initials, name, relation bar, wealth stars, shares, the chance chip, the button) */
+askPop59a=function(pid){const A=prjAll().find(x=>x.p.id===pid);if(!A)return;const p=A.p,ph=prjPhase(p,PMON()),free=prjFree(p,ph),unit=ph<4?prjPrice(p,ph,1).unit:0,no=G.proj.no59a||{},inP=new Set(((G.proj.ask59a||{})[pid]||[]).map(x=>x.c));
+	const C=Object.values(G.proj.contacts||{}).filter(c=>c.pid!==pid&&!inP.has(c.id)&&!no[c.id+"|"+pid]).map(c=>({c,q:clamp((c.rk||2)-PSZ.indexOf(p.size),0,3),ch:chance59a(c)})),can=C.filter(x=>x.q>0).sort((a,b)=>b.ch-a.ch||b.c.rk-a.c.rk);
+	const ready=can.filter(x=>x.ch>=50),pers=can.filter(x=>x.ch<50&&x.c.rel>=0),cold=can.filter(x=>x.c.rel<0),poor=C.length-can.length;
+	const relLv=r=>r>=50?"calm":r>=10?"qui":r>=0?"wat":"hot",relT=r=>r>=50?"FRIENDLY":r>=10?"WARM":r>=0?"NEUTRAL":"COLD";
+	const row=(x,mode)=>{const mq=Math.min(x.q,free),lv=mode==="ready"?"calm":mode==="pers"?"wat":"hot";return `<div class="ar62" style="--lc:${V62.lv[lv]}">${av62(x.c.n)}
+		<div class="who62"><b data-p24="${esc(x.c.n)}">${esc(x.c.n)}</b><small>${esc(x.c.title)} · met through ${esc(x.c.proj)}</small></div>
+		<div class="rel62">${k62(relT(x.c.rel)+" · "+(x.c.rel>0?"+":"")+x.c.rel)}${bar62([[(x.c.rel+100)/2,V62.lv[relLv(x.c.rel)]]],6)}</div>
+		<div class="wl62">${k62("MEANS")}<b>${"★".repeat(x.c.rk||1)}<u>${"★".repeat(Math.max(0,5-(x.c.rk||1)))}</u></b></div>
+		<div>${mode==="cold"?`<span class="dim62">up to ${x.q}</span>`:`<select data-aq59a="${esc(x.c.id)}">${Array.from({length:Math.max(1,mq)},(_,i)=>`<option value="${i+1}">${i+1} share${i?"s":""} · ${bigMoney(unit*(i+1))}</option>`).join("")}</select>`}</div>
+		<div class="go62w">${mode==="ready"?`${chip62("WILL JOIN · "+x.ch+"%","calm")}${btn62("ADD TO THE PROJECT","go62","",`data-ago59a="${esc(x.c.id)}|0"`)}`
+			:mode==="pers"?`<select data-asw59a="${esc(x.c.id)}">${V59A.sweet.map(([f,b])=>`<option value="${f}">pay ${Math.round(f*100)}% → ${Math.min(95,x.ch+b)}%</option>`).join("")}</select>${btn62("PERSUADE","gd62","",`data-ago59a="${esc(x.c.id)}|s"`)}`
+			:chip62("WON'T LISTEN","hot","Relation below 0")}</div></div>`;};
+	const sec=(t,lv,s,L,mode)=>L.length?`${ch62(t,lv,L.length)}<p class="dim62 sx62">${s}</p>${L.map(x=>row(x,mode)).join("")}`:"";
+	const body=`<div class="hero62 sm62">${ring62(free/Math.max(1,p.N)*100,free,"FREE",V62.lv.gold,92)}<div class="hx62">${k62(esc(PPH[Math.max(0,ph)].n)+" · "+esc(p.pn))}<h2>${esc(p.name)}</h2>
+			<p><b>${free}</b> share${free===1?"":"s"} free at <b>${bigMoney(unit)}</b> each. A yes takes their shares off the market: the project fills faster, you earn a finder's fee of <b>${Math.round(V59A.fee*100)}%</b> (clean) ${ii("[PROPOSED] The organiser thanks you with 2% of what your contact puts in. Standing in the place +1 a share; the contact's relation +4. A no: relation −3 and they will not be asked about this project again.")} and they owe you a little more.</p></div>
+			<div class="hs62">${st62("READY",ready.length)}${st62("PERSUADE",pers.length)}${st62("COLD",cold.length)}</div></div>`+
+		(can.length?sec("READY TO JOIN","calm","They say yes as asked.",ready,"ready")+sec("CAN BE PERSUADED","wat","You pay part of their price (10 / 25 / 50%) — only if they say yes.",pers,"pers")+sec("COLD","hot","They will not listen now.",cold,"cold")
+		:`<div class="lock62 dim">＋ <b>No contact can buy in yet.</b> Every project you join brings its organiser and co-investors; the richer ones (more ★) can join the bigger projects.${poor?" "+poor+" contact"+(poor>1?"s":"")+" cannot afford a share of this size.":""}</div>`);
+	const m=pop62("ask59a:"+pid,{ic:"🤝",kick:"PROJECT CONTACTS",title:"Ask a contact to buy in",body,foot:`<span class="dim62">Only people you know who can afford a share are listed.</span>${btn62("CLOSE")}`,w:1240});
+	m.querySelectorAll("[data-ago59a]").forEach(b=>b.onclick=()=>{const [cid,mode]=b.dataset.ago59a.split("|"),q=+((m.querySelector(`[data-aq59a="${cid}"]`)||{}).value||1),f=mode==="s"?+((m.querySelector(`[data-asw59a="${cid}"]`)||{}).value||.1):0;ask59a(pid,cid,q,f);});
+	m.querySelectorAll(".ft62 .btn62").forEach(b=>b.onclick=()=>m.classList.remove("on"));};
+/* the answer and the receipt use the same frame: a stamp, the lines, what happens next */
+function rcpt62(id,o){/* {ok,ic,kick,title,stamp,lines:[[label,value,cls]],note,next} */
+	const body=`<div class="hero62 rc62 ${o.ok?"":"no62"}"><span class="stp62">${o.stamp}</span><div class="hx62">${k62(o.kick)}<h2>${o.title}</h2>${o.note?`<p>${o.note}</p>`:""}</div></div>
+		<div class="acct62 rl62">${o.lines.map(l=>`<div class="ln62"><span>${l[0]}</span><b class="${l[2]||""}">${l[1]}</b></div>`).join("")}</div>${o.people?`${ch62("NEW CONTACTS","gold",o.people.length)}<div class="pp62">${o.people.map(c=>`<div data-p24="${esc(c.n)}">${av62(c.n)}<span><b>${esc(c.n)}</b><small>${esc(c.title)}</small></span></div>`).join("")}</div>`:""}`;
+	const m=pop62(id,{ic:o.ic,kick:o.kick,title:o.ok?o.okT||"Done":o.noT||"No deal",body,foot:`<span>${o.next||""}</span>${btn62("CLOSE","","rcCl")}`,w:820,cls:"rcw62"},true);
+	$("#rcCl").onclick=()=>m.classList.remove("on");return m;}
+{const _ask=ask59a;ask59a=function(pid,cid,q,f){const A=prjAll().find(x=>x.p.id===pid),c=(G.proj.contacts||{})[cid],n0=((G.proj.ask59a||{})[pid]||[]).length,no0=Object.keys(G.proj.no59a||{}).length,ch0=c?chance59a(c):0;
+	const r=_ask.apply(this,arguments);if(!A||!c||MAPWIN)return r;const p=A.p,got=((G.proj.ask59a||{})[pid]||[]).length>n0,said=Object.keys(G.proj.no59a||{}).length>no0;if(!got&&!said)return r;
+	if(got){const x=G.proj.ask59a[pid][G.proj.ask59a[pid].length-1],unit=prjPrice(p,Math.max(0,prjPhase(p,PMON())),1).unit,fee=Math.round(unit*x.q*V59A.fee);
+		rcpt62("ans59a:"+pid,{ok:1,ic:"🤝",kick:"ASK A CONTACT · "+esc(p.name),okT:"Shares bought",stamp:"YES",title:`${esc(c.n)} joined ${esc(p.name)}`,note:`${esc(p.org.n)} thanks you for the introduction.`,
+			lines:[["Shares off the market",x.q+" × "+bigMoney(unit)],["Finder's fee (clean)",money(fee),"ok62"],x.pay?["Sweetener paid",money(x.pay),"bad62"]:null,["Relation with "+esc(c.n),"+4","ok62"],["Standing in "+esc(p.pn),"+"+x.q,"ok62"]].filter(Boolean),
+			next:btn62("🤝 ASK ANOTHER","gd62","rcAsk")});}
+	else rcpt62("ans59a:"+pid,{ok:0,ic:"🚪",kick:"ASK A CONTACT · "+esc(p.name),noT:"No deal",stamp:"NO",title:`${esc(c.n)} said no`,note:"“Not this one, not now.” No money changed hands.",
+			lines:[["The chance was",Math.min(95,ch0+(f?((V59A.sweet.find(x=>x[0]===f)||[0,0])[1]):0))+"%"],["Relation with "+esc(c.n),"−3","bad62"],["Asked again about "+esc(p.name),"never","bad62"]],next:btn62("🤝 ASK ANOTHER","gd62","rcAsk")});
+	const a=$("#rcAsk");if(a)a.onclick=()=>askPop59a(pid);return r;};}
+{const _j=prjJoin;prjJoin=function(id,qty){const n0=(G.proj.stakes||[]).length,r=_j.apply(this,arguments);try{const st=G.proj.stakes||[];if(st.length>n0&&!MAPWIN&&!QUIET13()){const s=st[st.length-1],p=s.p;
+	rcpt62("bought59a:"+p.id,{ok:1,ic:"📒",kick:"PROJECT · "+esc(p.pn),okT:"Shares bought",stamp:"PAID",title:`You joined ${esc(p.name)}`,note:`${esc(p.org.n)} shakes your hand. The rest is called in every month until it opens.`,
+		lines:[["Positions",`${s.qty} of ${p.N} · ${(s.qty/p.N*100).toFixed(1)}%`],["In all",money(s.price)],["Down payment today",money(s.paid),"g62"],["Called in monthly",money(Math.max(0,s.price-s.paid))],["Opens",fmtDate(Math.round((p.born+p.D)*30.44),1)],["Then about",money(Math.round(s.price*p.y/1200))+" a month, clean","ok62"]],
+		people:[p.org,...p.co],next:`${btn62("📒 MY STAKES","","rcStk")} ${Object.keys(G.proj.contacts||{}).length?btn62("🤝 ASK A CONTACT","gd62","rcAsk"):""}`});
+	const a=$("#rcAsk");if(a)a.onclick=()=>askPop59a(p.id);const k=$("#rcStk");if(k)k.onclick=()=>listPop59a("stk");}}catch(e){console.warn("v62",e);}return r;};}
+
+/* ---------- v62: The Budget (Finances › Overview › The Budget, next to The Books; owner's Vespara Budget picture) ----------
+   Where the money comes from and where it goes, per pillar, over 1 month · 6 months · 1 year · 5 years · 10 years · all time.
+   A donut and a legend on the left; on the right the total and one row per pillar (icon, %, money, a bar, a chip); a click folds the row open:
+   Holdings → holding → branch, Street crews → city → crew, The Plug → the standing orders, the rest → its book lines.
+   State G.v62 = {yr:{"2027":{inc,out,n}}, all:{inc,out,n,d0}, seq}: the monthly book (G.v36.led, 36 months) rolled up by year and all time
+   on every close (close36 wrapper); old saves fill it from the months they still have. Crews per month in E.cr62 {city:{crew:amount}}. */
+function v62Fix(o){o.v62=o.v62||{};const V=o.v62;V.yr=V.yr||{};V.all=V.all||{inc:{},out:{},n:0,d0:null};V.seq=V.seq||0;return o;}
+function roll62(V,E){const y=String(dateOf(E.d0).y),Y=V.yr[y]=V.yr[y]||{inc:{},out:{},n:0},add=(T,src)=>Object.entries(src||{}).forEach(([k,v])=>{T[k]=(T[k]||0)+(+v||0);});
+	add(Y.inc,E.inc);add(Y.out,E.out);Y.n++;add(V.all.inc,E.inc);add(V.all.out,E.out);V.all.n++;if(V.all.d0==null||E.d0<V.all.d0)V.all.d0=E.d0;}
+{const _ns=newState;newState=function(){const o=_ns.apply(this,arguments);return v62Fix(o);};}
+{const _up=upgrade;upgrade=function(o){const had=!!(o&&o.v62);o=v62Fix(_up(o));if(!had)try{((o.v36||{}).led||[]).forEach(E=>roll62(o.v62,E));}catch(e){}return o;};}
+{const _c36=close36;close36=function(day){const crew={};try{((G.sc24&&G.sc24.crews)||[]).forEach(c=>{const v=Math.round(c.earnM||0);if(v<=0)return;const ci=city62(c.dist);(crew[ci]=crew[ci]||{})[crew62(c)]=v;});}catch(e){}
+	const E=_c36.apply(this,arguments);try{if(E){E.cr62=crew;v62Fix(G);roll62(G.v62,E);}}catch(e){console.warn("v62",e);}return E;};}
+function city62(d){try{if(GEO.dist[d])return "Los Angeles";const r=plm28().get(d);return (r&&(r.city||r.n))||"Elsewhere";}catch(e){return "Elsewhere";}}
+function crew62(c){const P=(typeof findPlace==="function"&&findPlace(c.dist))||{};return (c.hustler?c.hustler.split(" ")[0]+"'s crew":"A crew")+(P.n?" · "+P.n:"");}
+/* the pillars */
+const INP62=[["hold","⚖️","Holdings","#e2c271",["rent22","rent52","holdbonus","estateSave","sale","bld","shift"]],["street","💊","Street crews","#c0453c",["lines"]],["plug","📒","The Plug · bulk deals","#d08a3a",["deal36","deals"]],
+	["jobs","🗡️","Jobs & heists","#9a5a8a",["raids","fence","ransom"]],["cities","🌎","Other cities","#6a86a0",["cities"]]];
+const OUTP62=[["bld","🏛️","Buildings & estate","#e2c271",["build","upkeep","estate52","estateMgmt","rent45","proj"]],["people","👥","People & pay","#6a86a0",["wages","hire","lt","holdSalary","board","small46b"]],
+	["law","⚖️","Law, bribes & renta","#c0453c",["payroll","law","renta"]],["log","🚚","Logistics & product","#d08a3a",["fleet","veh","esc","prod"]],["street","💊","Street","#9aa45a",["lines","cuts","lost"]],
+	["blood","🩸","Blood, heists & expansion","#8a2a30",["blood","heist","exp"]],["life","🎉","Family & the good life","#9a5a8a",["acts","vac","family"]],["wash","🧼","Laundering fees","#6fbf8a",["wash"]]];
+const PER62=[["1m","1 month",1],["6m","6 months",6],["1y","1 year",12],["5y","5 years",60],["10y","10 years",120],["all","All time",1e9]];
+function ui62(){const u=G.ui.b62=G.ui.b62||{};u.p=u.p||"1m";u.m=u.m||"inc";u.o=u.o||{};return u;}
+/* the money of a period: closed months from the book (≤ 36), years from the roll-up beyond that; 1 month before the first close = the month so far */
+function per62(pk){const V=G.v36||{},L=(V.led||[]).slice(),P=PER62.find(x=>x[0]===pk)||PER62[0],n=P[2],R=G.v62||{yr:{},all:{inc:{},out:{},n:0}};
+	const sum=(list)=>{const inc={},out={};list.forEach(E=>{Object.entries(E.inc||{}).forEach(([k,v])=>inc[k]=(inc[k]||0)+v);Object.entries(E.out||{}).forEach(([k,v])=>out[k]=(out[k]||0)+v);});return {inc,out};};
+	if(!L.length){let E=null;try{E=now36();}catch(e){}return Object.assign(sum(E?[E]:[]),{months:E?1:0,led:E?[E]:[],note:"this month so far — no month closed yet",live:1});}
+	if(n<=36){const M=L.slice(-n);return Object.assign(sum(M),{months:M.length,led:M,note:M.length<n?`${M.length} closed month${M.length>1?"s":""} so far`:""});}
+	if(pk==="all")return {inc:Object.assign({},R.all.inc),out:Object.assign({},R.all.out),months:R.all.n,led:L,note:R.all.n?`since ${fmtDate(R.all.d0,1)} · details for the last ${L.length} months`:""};
+	const yrs=Object.keys(R.yr).map(Number).sort((a,b)=>b-a).slice(0,n/12),inc={},out={};let m=0;yrs.forEach(y=>{const Y=R.yr[y];m+=Y.n;Object.entries(Y.inc).forEach(([k,v])=>inc[k]=(inc[k]||0)+v);Object.entries(Y.out).forEach(([k,v])=>out[k]=(out[k]||0)+v);});
+	return {inc,out,months:m,led:L,note:`${yrs.length} year${yrs.length===1?"":"s"} on the books · details for the last ${L.length} months`};}
+function rows62(T,PIL,lab){const seen=new Set(),rows=PIL.map(([id,ic,n,c,keys])=>{keys.forEach(k=>seen.add(k));const lines=keys.filter(k=>T[k]).map(k=>[lab[k]||k,T[k],k]).sort((a,b)=>b[1]-a[1]);return {id,ic,n,c,v:lines.reduce((s,l)=>s+l[1],0),lines};});
+	const rest=Object.keys(T).filter(k=>!seen.has(k)&&T[k]>0).map(k=>[lab[k]||k,T[k],k]).sort((a,b)=>b[1]-a[1]);if(rest.length)rows.push({id:"other",ic:"▪️",n:"Other",c:"#8a7a6a",v:rest.reduce((s,l)=>s+l[1],0),lines:rest});
+	return rows;}
+function donut62(rows,tot,big,sm,sel){const R=96,r=60,cx=120,cy=120;let a=-Math.PI/2,h="";const live=rows.filter(x=>x.v>0);
+	if(!tot||!live.length)h=`<circle cx="${cx}" cy="${cy}" r="${(R+r)/2}" fill="none" stroke="#3a2420" stroke-width="${R-r}"/>`;
+	else live.forEach(x=>{const f=x.v/tot,b=a+f*Math.PI*2*.9999,lg=b-a>Math.PI?1:0,p=(rr,t)=>[cx+rr*Math.cos(t),cy+rr*Math.sin(t)].map(v=>v.toFixed(2)).join(" ");
+		h+=`<path class="sl62 ${sel===x.id?"on":""}" data-b62="${x.id}" fill="${x.c}" d="M${p(R,a)} A${R} ${R} 0 ${lg} 1 ${p(R,b)} L${p(r,b)} A${r} ${r} 0 ${lg} 0 ${p(r,a)} Z"><title>${esc(x.n)} · ${Math.round(f*100)}% · ${money(x.v)}</title></path>`;a=b;});
+	return `<svg class="dn62" viewBox="0 0 240 240">${h}<text x="120" y="102" class="t1">${sm}</text><text x="120" y="128" class="t2">${big}</text><text x="120" y="146" class="t3">${tot?"100%":"—"}</text></svg>`;}
+/* the folds under a row */
+function drill62(id,mode,D){const L=D.led||[],out=[];const box=(t,list,tot)=>`<div class="dr62"><div class="k62">${t}</div>${list.length?list.map(([n,v,sub])=>`<div class="dl62"><span>${n}${sub?` <em>${sub}</em>`:""}</span>${bar62([[tot?v/tot*100:0,"#c9a24a"]],5)}<b>${money(v)}</b><i>${tot?Math.round(v/tot*100):0}%</i></div>`).join(""):`<p class="dim62">Nothing in this period.</p>`}</div>`;
+	if(mode==="inc"&&id==="hold"){const H={};L.forEach(E=>(E.hold||[]).forEach(h=>{const X=H[h.id]=H[h.id]||{n:(h.ic||"")+" "+h.n,v:0,b:{}};h.rows.forEach(r=>{X.v+=r.rev;const S=SPECS.find(s=>s.id===r.s);const bn=r.s==="estate"?"🏘️ Estate":S?(S.ic||"")+" "+S.n:r.s;X.b[bn]=(X.b[bn]||0)+r.rev;});}));
+		const tot=Object.values(H).reduce((s,x)=>s+x.v,0);out.push(box("PER HOLDING · REVENUE OF ITS BRANCHES",Object.values(H).sort((a,b)=>b.v-a.v).map(x=>[esc(x.n),x.v]),tot));
+		Object.values(H).sort((a,b)=>b.v-a.v).slice(0,5).forEach(x=>{const t=Object.values(x.b).reduce((s,v)=>s+v,0);out.push(box(esc(x.n.toUpperCase())+" · PER BRANCH",Object.entries(x.b).sort((a,b)=>b[1]-a[1]).map(([n,v])=>[esc(n),v]),t));});}
+	else if(mode==="inc"&&id==="street"){const C={};let any=0;L.forEach(E=>{if(E.cr62){any=1;Object.entries(E.cr62).forEach(([ci,cr])=>{const X=C[ci]=C[ci]||{v:0,c:{}};Object.entries(cr).forEach(([n,v])=>{X.v+=v;X.c[n]=(X.c[n]||0)+v;});});}});
+		if(!any)((G.sc24&&G.sc24.crews)||[]).forEach(c=>{const v=Math.round(c.lm28||c.earnM||0);if(v<=0)return;const ci=city62(c.dist),X=C[ci]=C[ci]||{v:0,c:{}};X.v+=v;X.c[crew62(c)]=(X.c[crew62(c)]||0)+v;});
+		const tot=Object.values(C).reduce((s,x)=>s+x.v,0);out.push(box("PER CITY"+(any?"":" · LAST MONTH (kept per month from now on)"),Object.entries(C).sort((a,b)=>b[1].v-a[1].v).map(([n,x])=>["📍 "+esc(n),x.v,Object.keys(x.c).length+" crews"]),tot));
+		Object.entries(C).sort((a,b)=>b[1].v-a[1].v).slice(0,4).forEach(([n,x])=>out.push(box(esc(n.toUpperCase())+" · PER CREW",Object.entries(x.c).sort((a,b)=>b[1]-a[1]).slice(0,25).map(([k,v])=>["💊 "+esc(k),v]),x.v)));}
+	else if(id==="plug"&&mode==="inc"){const O={};L.forEach(E=>(E.ord||[]).forEach(o=>{const k=(o.side==="sell"?"📤 Selling ":"📥 Buying ")+o.prod;O[k]=O[k]||{v:0,kg:0};O[k].v+=o.tot;O[k].kg+=o.kg;}));
+		const tot=Object.values(O).reduce((s,x)=>s+x.v,0);out.push(box("STANDING ORDERS IN THE DEAL BOOK",Object.entries(O).sort((a,b)=>b[1].v-a[1].v).map(([n,x])=>[esc(n),x.v,x.kg+" kg"]),tot));
+		const live=((G.v36||{}).ord||[]).filter(o=>o.on);if(live.length)out.push(`<div class="dr62"><div class="k62">RUNNING NOW · ${live.length}</div>${live.map(o=>`<div class="dl62"><span>${o.side==="sell"?"📤":"📥"} ${esc(o.prod)} · ${o.kg} kg a month</span><b>${money(Math.round(o.kg*price36(o,o.kg)))}</b></div>`).join("")}</div>`);}
+	return out.join("");}
+function budgetPage62(){const u=ui62(),D=per62(u.p),mode=u.m,inc=rows62(D.inc,INP62,IN36),cost=rows62(D.out,OUTP62,OUT14),ti=inc.reduce((s,x)=>s+x.v,0),tc=cost.reduce((s,x)=>s+x.v,0),pr=ti-tc;
+	const rows=mode==="out"?cost:inc,tot=mode==="out"?tc:ti,P=PER62.find(x=>x[0]===u.p),per=D.months?Math.max(1,D.months):1;
+	const pick=`<div class="pk62">${k62("PERIOD")}<div class="sgs62">${PER62.map(x=>`<button class="sg62 ${u.p===x[0]?"on":""}" data-bp62="${x[0]}">${x[1]}</button>`).join("")}</div>${k62("SHOW")}<div class="sgs62">${[["inc","💵 Income"],["out","🧾 Costs"],["pro","⚖️ Profit"]].map(x=>`<button class="sg62 ${mode===x[0]?"on":""}" data-bm62="${x[0]}">${x[1]}</button>`).join("")}</div></div>`;
+	const pro=[{id:"pc",n:"Costs",c:"#c0453c",v:tc},{id:"pp",n:pr>=0?"Profit":"Loss",c:pr>=0?"#6fbf8a":"#5a1a1c",v:Math.abs(pr)}],pt=tc+Math.abs(pr);
+	const left=`<section class="cd62 lf62">${k62("THE SPLIT · "+(mode==="out"?"COSTS":mode==="pro"?"INCOME = COSTS + PROFIT":"INCOME")+" · "+esc(P[1]))}${donut62(mode==="pro"?pro:rows,mode==="pro"?pt:tot,bigMoney(mode==="pro"?pr:tot),mode==="pro"?"PROFIT":mode==="out"?"SPENT":"EARNED",u.sel)}
+		<div class="lg62">${(mode==="pro"?pro:rows).filter(x=>x.v>0).map(x=>`<span data-b62="${x.id}" class="${u.sel===x.id?"on":""}"><i style="background:${x.c}"></i>${esc(x.n)} ${Math.round(x.v/Math.max(1,mode==="pro"?pt:tot)*100)}%</span>`).join("")||`<span class="dim62">Nothing booked in this period.</span>`}</div>${pick}</section>`;
+	const head=`<section class="cd62 tt62">${k62((mode==="out"?"SPENT":mode==="pro"?"PROFIT":"EARNED")+" · "+esc(P[1].toUpperCase())+(D.note?" · "+esc(D.note.toUpperCase()):""))}<b class="${mode==="pro"?(pr>=0?"ok62":"bad62"):""}">${money(mode==="out"?tc:mode==="pro"?pr:ti)}</b>
+		<span>Income <b class="ok62">${money(ti)}</b> · costs <b class="bad62">${money(tc)}</b> · profit <b class="${pr>=0?"ok62":"bad62"}">${money(pr)}</b> · a month on average <b>${money(Math.round(pr/per))}</b></span></section>`;
+	let body;
+	if(mode==="pro"){const L=D.led||[],yr=G.v62&&G.v62.yr||{},long=P[2]>36,list=long?Object.keys(yr).sort().map(y=>({n:y,i:Object.values(yr[y].inc).reduce((s,v)=>s+v,0),o:Object.values(yr[y].out).reduce((s,v)=>s+v,0)})):L.map(E=>({n:fmtDate(E.d0,1).replace(/^\d+ /,""),i:Object.values(E.inc||{}).reduce((s,v)=>s+v,0),o:Object.values(E.out||{}).reduce((s,v)=>s+v,0)}));
+		const mx=Math.max(1,...list.map(x=>Math.max(x.i,x.o)));
+		body=`<section class="cd62 rw62">${k62((long?"PER YEAR":"PER MONTH")+" · INCOME OVER COSTS")}${list.length?list.slice().reverse().map(x=>`<div class="pr62"><span>${esc(x.n)}</span><div class="tb62"><i class="p" style="width:${x.i/mx*100}%"></i><i class="r" style="width:${x.o/mx*100}%"></i></div><b class="${x.i-x.o>=0?"ok62":"bad62"}">${(x.i-x.o>=0?"+":"−")+money(Math.abs(Math.round(x.i-x.o)))}</b>${chip62(x.i-x.o>=0?"PROFIT":"LOSS",x.i-x.o>=0?"calm":"hot")}</div>`).join(""):`<p class="dim62">No month closed yet: the first of next month closes the books.</p>`}</section>`;}
+	else body=`<section class="cd62 rw62"><div class="rh62">${["",mode==="out"?"WHERE IT GOES":"WHERE IT COMES FROM","%",esc(P[1].toUpperCase()),"SHARE","A MONTH"].map(x=>`<span>${x}</span>`).join("")}</div>
+		${rows.map(x=>{const pc=tot?x.v/tot*100:0,open=!!u.o[mode+"|"+x.id];return `<div class="br62 ${open?"op":""} ${x.v?"":"zero"}" style="--dc:${x.c}" data-bo62="${x.id}"><span class="ic62b">${x.ic}</span><b class="nm62">${esc(x.n)} <em>${open?"▾":"▸"}</em></b><span class="pc62">${pc<1&&pc>0?"<1":Math.round(pc)}%</span><span class="mn62">${money(x.v)}</span>${bar62([[pc,x.c]],9)}<span class="am62">${money(Math.round(x.v/per))}</span></div>
+			${open?`<div class="fo62">${x.lines.length?`<div class="dr62"><div class="k62">THE BOOK LINES</div>${x.lines.map(([n,v])=>`<div class="dl62"><span>${esc(n)}</span>${bar62([[x.v?v/x.v*100:0,x.c]],5)}<b>${money(v)}</b><i>${x.v?Math.round(v/x.v*100):0}%</i></div>`).join("")}</div>`:""}${drill62(x.id,mode,D)}</div>`:""}`;}).join("")}</section>`;
+	return head10("fin","Finances",`The Budget: where the money comes from and where it goes, per pillar, over the period you pick. A click on a row opens what is inside.`)+`<div class="bg62">${left}<div>${head}${body}</div></div>`;}
+function budgetBind62(){const v=$("#v-fin"),u=ui62();if(!v)return;const re=()=>renderPage("fin");
+	v.querySelectorAll("[data-bp62]").forEach(b=>b.onclick=()=>{u.p=b.dataset.bp62;re();});v.querySelectorAll("[data-bm62]").forEach(b=>b.onclick=()=>{u.m=b.dataset.bm62;re();});
+	v.querySelectorAll("[data-bo62]").forEach(b=>b.onclick=()=>{const k=u.m+"|"+b.dataset.bo62;u.o[k]=!u.o[k];re();});
+	v.querySelectorAll("[data-b62]").forEach(b=>{b.onclick=()=>{const id=b.dataset.b62;u.sel=u.sel===id?null:id;if(u.m!=="pro")u.o[u.m+"|"+id]=true;re();};});}
+(()=>{const m=merged26("fin","Overview");if(m&&!m[1].includes("The Budget")){const i=m[1].indexOf("The Books");m[1].splice(i>=0?i+1:m[1].length,0,"The Budget");}OLDSUB26["fin|The Budget"]="Overview";})();
+extPage26("fin","The Budget",budgetPage62,budgetBind62);ICON26["The Budget"]="🥧";
+TILE26["fin|The Budget"]=()=>{try{const D=per62("1m"),i=Object.values(D.inc).reduce((s,v)=>s+v,0),o=Object.values(D.out).reduce((s,v)=>s+v,0);return [(i-o>=0?"+":"")+bigMoney(i-o)+" last month"];}catch(e){return [""];}};
+TUTOR["fin|The Budget"]="The Budget splits the money by pillar. Pick a period (1 month up to all time) and Income, Costs or Profit. The donut and its legend show the shares; a click on a slice or a row opens it: Holdings per holding and branch, Street crews per city and crew, The Plug per standing order, the rest per book line. Months close on the 1st; years and all time are kept for ever.";
+
+/* ---------- v62: Risk & Heat (Finances › Bribes & Law › Risk & Heat; owner's Vespara Risk & Audits pictures) ----------
+   Every place where we have a footprint (LA districts; other cities) gets a reading: PRESSURE ▲ (product in our buildings, corner crews,
+   street heat above normal, open cases, our name in the underworld) against RELIEF ▼ (clean fronts, officials on the payroll, project stakes,
+   our legal name). HOT · WATCHED · QUIET · CALM. A click opens the place: the ring, the two columns (every line opens the thing behind it)
+   and ⚖️ the officials here per agency. A reading only: it changes nothing in the game. Weights [PROPOSED] in V62R. */
+const V62R={bld:{trap:3,lab:4,warehouse:3,safe:2,farm:2,hq:1},line:1.5,heat:10,cas:2,stage:.5,name:400,front:1.5,payD:2,payC:1,payS:.5,stake:1,lv:[12,6,2]};
+const AGC62={pd:"#6a86a0",so:"#c9a24a",ct:"#9a7744",fbi:"#c0453c",dea:"#d08a3a",atf:"#b8683a",cia:"#7a7a8a",fc:"#8a5a8a",pol:"#e2c271",bd:"#6a9a8a",mil:"#9aa45a",ab:"#5a86a0",wk:"#9a5a8a"};
+function lvOf62(v){const L=V62R.lv;return v>=L[0]?"hot":v>=L[1]?"wat":v>=L[2]?"qui":"calm";}
+const LVN62={hot:"HOT",wat:"WATCHED",qui:"QUIET",calm:"CALM"};
+function rkPlaces62(){const out=new Map(),add=(key,n,sub,dist,city,state)=>{if(!out.has(key))out.set(key,{key,n,sub,dist,city,state});};
+	(G.own||[]).forEach(o=>{if(!o||!o.dist)return;if(GEO.dist[o.dist]){const d=DISTRICTS.find(x=>x.id===o.dist);if(d)add("d:"+d.id,d.n,"Los Angeles",d.id,"Los Angeles","California");}
+		else{const ci=city62(o.dist);if(ci==="Los Angeles")return;const H=HUBS.find(h=>h.city===ci)||{};add("c:"+ci,ci,H.state||"abroad",null,ci,H.state||"");}});
+	(G.lines||[]).forEach(l=>{const d=DISTRICTS.find(x=>x.id===l.dist);if(d)add("d:"+d.id,d.n,"Los Angeles",d.id,"Los Angeles","California");});
+	Object.keys(G.payroll||{}).forEach(id=>{const b=(W2.bribes||[]).find(x=>x.id===id);if(b&&b.scope.startsWith("d:")){const d=DISTRICTS.find(x=>x.id===b.scope.slice(2));if(d)add("d:"+d.id,d.n,"Los Angeles",d.id,"Los Angeles","California");}});
+	return [...out.values()];}
+function bName62(o){try{return (typeof nm29==="function"&&nm29(o))||o.name||((SPECS.find(s=>s.id===o.spec)||{}).n)||o.k;}catch(e){return o.name||o.k;}}
+function risk62(P){const up=[],dn=[],own=(G.own||[]).filter(o=>P.dist?o.dist===P.dist:(!GEO.dist[o.dist]&&city62(o.dist)===P.city));
+	own.forEach(o=>{const S=SPECS.find(s=>s.id===o.spec)||{},w=V62R.bld[o.k];if(w)up.push({ic:S.ic||"🏚️",t:esc(bName62(o)),s:o.k==="trap"||o.k==="safe"?"holds product":o.k==="lab"?"cooks product":o.k==="warehouse"?"stores goods":o.k==="farm"?"grows the leaf":"runs the business",v:w,a:`data-bf62="${esc(o.id)}"`});
+		else if(o.k==="front")dn.push({ic:S.ic||"🏬",t:esc(bName62(o)),s:"a clean front",v:V62R.front,a:`data-bf62="${esc(o.id)}"`});});
+	if(P.dist){const L=(G.lines||[]).filter(l=>l.dist===P.dist);if(L.length)up.push({ic:"💊",t:L.length+" corner line"+(L.length>1?"s":""),s:"crews sell on the street here",v:L.length*V62R.line,a:`data-go62="ops|The Flow"`});
+		const d=DISTRICTS.find(x=>x.id===P.dist),h=(G.heat||{})[P.dist]||0;let b=0;try{b=base26(d);}catch(e){b=40;}const ex=Math.max(0,h-b);if(ex>=1)up.push({ic:"🔥",t:"Street heat "+Math.round(h),s:"normal here is "+Math.round(b),v:Math.round(ex/V62R.heat*10)/10,a:`data-go62="fin|Bribes & Law"`});}
+	try{C17().cases.filter(c=>!c.closed&&(P.dist?c.dist===P.dist:city62(c.dist)===P.city)).forEach(c=>up.push({ic:"📁",t:esc(c.title),s:"an open case · stage "+(c.stage||0),v:V62R.cas+(c.stage||0)*V62R.stage,a:`data-go62="fin|Cases"`}));}catch(e){}
+	const U=repUnder().earned||0,Lg=repLegal().earned||0;if(U>0)up.push({ic:"🗡️",t:"Our name in the underworld",s:"the street talks about us",v:Math.round(U/V62R.name*10)/10,a:`data-go62="rep|Reputation"`});
+	Object.keys(G.payroll||{}).forEach(id=>{const b=(W2.bribes||[]).find(x=>x.id===id);if(!b)return;let w=0;if(P.dist&&b.scope==="d:"+P.dist)w=V62R.payD;else if(b.scope==="c:"+P.city)w=V62R.payC;else if(P.state&&b.scope==="s:"+P.state)w=V62R.payS;
+		if(w)dn.push({ic:(agOf34(b.role)||{}).ic||"💼",t:`<span data-b49="${esc(b.id)}" data-p24="${esc(b.n)}">${esc(b.n)}</span>`,s:esc(b.t)+" · on the payroll",v:w});});
+	((G.proj||{}).stakes||[]).forEach(s=>{const pl=s.p&&s.p.place||"";if(P.dist?pl==="d:"+P.dist:(s.p.pn===P.city))dn.push({ic:"🏗️",t:esc(s.p.name),s:"a project partner here",v:V62R.stake,a:`data-pj62="${esc(s.p.id)}"`});});
+	if(Lg>0)dn.push({ic:"⚖️",t:"Our legal name",s:"a respected family",v:Math.round(Lg/V62R.name*10)/10,a:`data-go62="rep|Reputation"`});
+	up.sort((a,b)=>b.v-a.v);dn.sort((a,b)=>b.v-a.v);const pu=up.reduce((s,x)=>s+x.v,0),pd=dn.reduce((s,x)=>s+x.v,0),net=Math.round((pu-pd)*10)/10;return {up,dn,pu:Math.round(pu*10)/10,pd:Math.round(pd*10)/10,net,lv:lvOf62(net)};}
+function fx62(v){return (Math.round(v*10)/10).toString();}
+function rkAll62(){return rkPlaces62().map(P=>Object.assign({P},risk62(P))).sort((a,b)=>b.net-a.net||b.pu-a.pu);}
+function riskPage62(){const f=G.ui.rk62||"all",A=rkAll62(),cnt=k=>A.filter(x=>x.lv===k).length,L=A.filter(x=>f==="all"||x.lv===f),mx=Math.max(1,...A.map(x=>Math.max(x.pu,x.pd)));
+	let h=head10("fin","Finances","Risk & Heat: how closely the law looks at each place where we work — what pushes the risk up and what keeps it down. A click opens the place.");
+	h+=`<div class="rk62t">${["hot","wat","qui","calm"].map(k=>`<button class="${k} ${f===k?"on":""}" data-rk62="${f===k?"all":k}">${k62(LVN62[k])}<b>${cnt(k)}</b></button>`).join("")}
+		${["💼 On the payroll",Object.keys(G.payroll||{}).length,"🦅 Federal heat",Math.round(G.heatFed||0),"🚨 The city's anger",Math.round((G.cd14&&G.cd14.v)||0)].reduce((s,x,i,a)=>i%2?s:s+`<div>${k62(a[i])}<b>${a[i+1]}</b></div>`,"")}</div>`;
+	h+=`<section class="cd62">${`<div class="rk62h"><div>${k62("EVERY PLACE WHERE WE HAVE A FOOTPRINT")}<h3>Risk by place ${ii("[PROPOSED] A reading, it changes nothing: ▲ trap house 3, lab 4, warehouse 3, safe house 2, farm 2, HQ 1, a corner line 1.5, street heat above normal ÷ 10, an open case 2 + 0.5 a stage, the underworld name ÷ 400. ▼ a front 1.5, an official on the payroll 2 (district) / 1 (city) / 0.5 (state), a project stake 1, the legal name ÷ 400. HOT 12+, WATCHED 6+, QUIET 2+, CALM below.")}</h3></div><div class="sgs62">${[["all","ALL"],["hot","HOT"],["wat","WATCHED"],["qui","QUIET"],["calm","CALM"]].map(x=>`<button class="sg62 ${f===x[0]?"on":""}" data-rk62="${x[0]}">${x[1]}</button>`).join("")}</div></div>`}
+		${L.map(x=>`<div class="rr62" style="--lc:${V62.lv[x.lv]}" data-rp62="${esc(x.P.key)}"><div class="nm"><b>${esc(x.P.n)}</b><small>${esc(x.P.sub)}</small><em>${x.up[0]?"▲ "+x.up[0].t.replace(/<[^>]+>/g,""):""}${x.up[0]&&x.dn[0]?" · ":""}${x.dn[0]?"▼ "+x.dn[0].t.replace(/<[^>]+>/g,""):""}</em></div>
+			<div class="tb62"><i class="r" style="width:${x.pu/mx*100}%"></i><i class="p" style="width:${x.pd/mx*100}%"></i></div><div class="num"><b>${fx62(x.net)}</b><small>▲ ${fx62(x.pu)} · ▼ ${fx62(x.pd)}</small></div>${chip62(LVN62[x.lv],x.lv)}</div>`).join("")||`<p class="dim62">${A.length?"Nothing in this filter.":"No footprint yet: buy a building or start a corner and the place shows up here."}</p>`}</section>`;
+	return h;}
+function riskBind62(){const v=$("#v-fin");if(!v)return;v.querySelectorAll("[data-rk62]").forEach(b=>b.onclick=()=>{G.ui.rk62=b.dataset.rk62;renderPage("fin");});v.querySelectorAll("[data-rp62]").forEach(b=>b.onclick=()=>riskPop62(b.dataset.rp62));}
+function riskPop62(key){const P=rkPlaces62().find(x=>x.key===key);if(!P)return;const R=risk62(P),col=V62.lv[R.lv];
+	const body=`<div class="hero62">${ring62(clamp(R.net/12*100,4,100),fx62(R.net),"RISK",col,112)}<div class="hx62">${k62(esc(P.sub))}<h2>${esc(P.n)}</h2><div class="hc62">${chip62(LVN62[R.lv],R.lv)}</div>
+			<p>Pressure <b class="bad62">▲ ${fx62(R.pu)}</b> against relief <b class="ok62">▼ ${fx62(R.pd)}</b>. Every line below opens the thing behind it.</p></div>${btn62("⚖️ THE OFFICIALS HERE","gd62","rkOff")}</div>
+		<div class="cols62 ev62"><div>${ch62("▲ PRESSURE","hot",R.up.length)}${R.up.map(x=>li62({ic:x.ic,t:x.t,s:x.s,v:"+"+fx62(x.v),lv:"hot",w:x.v/Math.max(1,R.up[0].v)*100,attr:x.a||""})).join("")||`<p class="dim62">Nothing pushes the risk up here.</p>`}</div>
+		<div>${ch62("▼ RELIEF","calm",R.dn.length)}${R.dn.map(x=>li62({ic:x.ic,t:x.t,s:x.s,v:"−"+fx62(x.v),lv:"calm",w:x.v/Math.max(1,R.dn[0].v)*100,attr:x.a||""})).join("")||`<p class="dim62">Nothing keeps the law away yet: a front, an official on the payroll or a project stake here would.</p>`}</div></div>`;
+	const m=pop62("rk62:"+key,{ic:"🚨",kick:"RISK & HEAT · "+esc(P.sub),title:esc(P.n)+" · risk",body,w:1240});
+	m.querySelectorAll("[data-bf62]").forEach(e=>e.onclick=()=>{try{bf39b(e.dataset.bf62);}catch(x){openLocation(e.dataset.bf62);}});
+	m.querySelectorAll("[data-go62]").forEach(e=>e.onclick=()=>{const [t,s]=e.dataset.go62.split("|");m.classList.remove("on");manage(t,s);});
+	m.querySelectorAll("[data-pj62]").forEach(e=>e.onclick=()=>prjWindow(e.dataset.pj62));
+	$("#rkOff").onclick=()=>offPop62(key);}
+riskPop62=stack32(riskPop62,k=>"rk62:"+k);
+/* the officials of a place, per agency in its own colour (picture 4/5) */
+function offPop62(key){const P=rkPlaces62().find(x=>x.key===key)||{key,n:key.slice(2),dist:key.startsWith("d:")?key.slice(2):null,city:key.startsWith("c:")?key.slice(2):"Los Angeles",state:"California",sub:""};
+	const L=(W2.bribes||[]).filter(b=>(P.dist&&b.scope==="d:"+P.dist)||b.scope==="c:"+P.city||(P.state&&b.scope==="s:"+P.state));
+	const st=b=>onPay(b.id)?chip62("ON THE PAYROLL","calm"):(G.honest||{})[b.id]?chip62("REFUSES","hot"):bribeNeed(b).length?chip62("🔒 "+bribeNeed(b)[0],"dim"):chip62("FROM "+money(bprice(b))+"/MO","gold");
+	const sc=b=>b.scope.startsWith("d:")?"district":b.scope.startsWith("c:")?"city":"state";
+	const blocks=OFF34.map(a=>{const X=L.filter(b=>a.r.includes(b.role)).sort((x,y)=>y.rk-x.rk||x.n.localeCompare(y.n));if(!X.length)return "";const c=AGC62[a.id]||"#c9a24a";
+		return `<div class="ag62" style="--ac:${c}"><div class="agh62"><span>${a.ic}</span><b>${esc(BL41[a.id]||a.n)}</b><em>${X.filter(b=>onPay(b.id)).length} of ${X.length} on the payroll</em></div>${X.map(b=>`<div class="of62" data-b49="${esc(b.id)}" data-p24="${esc(b.n)}">${av62(b.n,c)}<div class="who62"><b>${esc(b.n)}</b><small>${esc(b.t)} · ${sc(b)} official</small></div><span class="rk62s">${"★".repeat(Math.min(6,b.rk))}<u>${"★".repeat(Math.max(0,6-b.rk))}</u></span><span class="pl62">📍 ${esc(b.place)}</span>${st(b)}<span class="gt62">›</span></div>`).join("")}</div>`;}).join("");
+	const pay=L.filter(b=>onPay(b.id)).length;
+	const body=`<div class="hero62 sm62">${ring62(L.length?pay/L.length*100:0,pay,"OURS",V62.lv.calm,92)}<div class="hx62">${k62(esc(P.sub||P.city))}<h2>${esc(P.n)}</h2><p>${L.length} officials reach this place: the district's own, the city's and the state's. A click on a name opens the person; buy, blackmail or frame from there or from Bribes &amp; Law.</p></div>${btn62("💼 BRIBES & LAW","","ofBL")}</div>${blocks||`<p class="dim62">No officials on file here.</p>`}`;
+	const m=pop62("of62:"+key,{ic:"⚖️",kick:"OFFICIALS",title:esc(P.n)+" · officials",body,w:1240});
+	const b=$("#ofBL");if(b)b.onclick=()=>{m.classList.remove("on");const F=uiB41();if(P.dist)Object.assign(F,{c:"na",s:"California",ci:"Los Angeles",d:P.dist});else Object.assign(F,{c:"na",s:P.state||"",ci:P.city,d:""});manage("fin","Bribes & Law");};}
+offPop62=stack32(offPop62,k=>"of62:"+k);
+(()=>{const m=merged26("fin","Bribes & Law");if(m&&!m[1].includes("Risk & Heat"))m[1].splice(1,0,"Risk & Heat");OLDSUB26["fin|Risk & Heat"]="Bribes & Law";})();
+extPage26("fin","Risk & Heat",riskPage62,riskBind62);ICON26["Risk & Heat"]="🚨";
+TILE26["fin|Risk & Heat"]=()=>{try{const A=rkAll62(),h=A.filter(x=>x.lv==="hot").length;return [h?h+" hot":A.length+" places"];}catch(e){return [""];}};
+TUTOR["fin|Risk & Heat"]="Risk & Heat reads every place where we work: what draws the law (product in our buildings, corner crews, street heat above normal, open cases, our underworld name) against what keeps it away (fronts, officials on the payroll, project stakes, our legal name). HOT · WATCHED · QUIET · CALM. A click opens the place: every line opens its building, person or page, and ⚖️ lists the officials who reach it, per agency.";
+
+/* ---------- v62: the Codex as an encyclopedia (Codex › Encyclopedia › A–Z; owner's Vespara Codex picture) ----------
+   Every person we know, organisation, building, vehicle, product and place as one A–Z list of small cards: a search box, the letters as
+   buttons that filter (empty letters dim), kind chips with counts, cards in three columns grouped by letter. A click on a card opens the
+   real thing (the person page, the organisation file, the buy window, the vehicle, the products page, the officials of a place). */
+const AZK62={person:["👤","People","#e2c271"],org:["⚔️","Organisations","#c0453c"],bld:["🏛️","Buildings","#d08a3a"],veh:["🚗","Vehicles","#6a86a0"],prod:["💊","Products","#9aa45a"],place:["📍","Places","#9a5a8a"]};
+let AZ62=null,AZD62=-1;
+function az62(){const day=Math.floor(G.t||0);if(AZ62&&AZD62===day)return AZ62;const out=[],seen=new Set(),add=(k,n,ic,sub,facts,go)=>{if(!n||seen.has(k+"|"+n))return;seen.add(k+"|"+n);out.push({k,n,ic,sub,facts,go});};
+	try{Object.entries((G.fam22&&G.fam22.p)||{}).forEach(([n,P])=>add("person",n,"🌳",P.who||"family",[P.alive===false||P.dead?"✝ dead":"family",P.age!=null?P.age+" years":""],"p:"+n));}catch(e){}
+	(G.crew||[]).forEach(n=>{const R=(G.recruits||{})[n]||{};add("person",n,"🦴","Bone 17"+(R.role?" · "+R.role:""),["crew",R.loy!=null?"loyalty "+Math.round(R.loy):""],"p:"+n);});
+	CONTACTS.forEach(c=>add("person",c[0],"🤝",c[3]||c[1],[c[1],c[4]||""],"p:"+c[0]));
+	try{Object.values((G.proj&&G.proj.contacts)||{}).forEach(c=>add("person",c.n,"🏗️",c.title,["project contact","relation "+(c.rel>0?"+":"")+c.rel],"p:"+c.n));}catch(e){}
+	try{orgs34().forEach(o=>add("org",o.n,o.em||"⚔️",o.kind==="biker"?"biker club":o.kind==="syn"?"syndicate":o.kind==="broker"?"power broker":"street gang",["tier "+(o.tier||1),o.cities&&o.cities.length?o.cities.length+" cities":""],"o:"+o.id));}catch(e){}
+	SPECS.forEach(S=>add("bld",S.n,S.ic||"🏛️",S.tx||S.k,[S.k,(G.own||[]).filter(o=>o.spec===S.id).length+" owned"],"b:"+S.id));
+	V10V.filter(v=>!v.hidden).forEach(v=>add("veh",v.n,v.ic,v.c,[money(v.price),v.cap?v.cap+" kg":""],"v:"+v.id));
+	PRODUCTS.forEach(p=>add("prod",p.n,"💊","product",[(p.tiers||[]).length+" grades",(p.tiers||[]).map(t=>t[3]).filter(Boolean)[0]||""],"x:"+p.id));
+	DISTRICTS.forEach(d=>add("place",d.n,"📍","Los Angeles district",[(G.own||[]).filter(o=>o.dist===d.id).length+" buildings",""],"d:"+d.id));
+	(typeof HUBS!=="undefined"?HUBS:[]).forEach(h=>add("place",h.city,"🏙️",h.state+" · city",[h.gangs.length+" gangs",hubOpen23&&hubOpen23(h.city)?"open":"closed"],"c:"+h.city));
+	out.sort((a,b)=>a.n.replace(/^[^A-Za-z]+/,"").localeCompare(b.n.replace(/^[^A-Za-z]+/,"")));AZD62=day;return AZ62=out;}
+function letter62(n){const c=n.replace(/^[^A-Za-z]+/,"").charAt(0).toUpperCase();return /[A-Z]/.test(c)?c:"#";}
+function azPage62(){const U=G.ui.az62=G.ui.az62||{k:"all",l:"",q:""},A=az62(),q=(U.q||"").toLowerCase().trim(),byK=A.filter(x=>U.k==="all"||x.k===U.k),byQ=byK.filter(x=>!q||(x.n+" "+x.sub+" "+x.facts.join(" ")).toLowerCase().includes(q)),L=byQ.filter(x=>!U.l||letter62(x.n)===U.l);
+	const has=new Set(byQ.map(x=>letter62(x.n))),letters="ABCDEFGHIJKLMNOPQRSTUVWXYZ#".split("");
+	let h=head10("codex","Codex","The Encyclopedia: everyone and everything in one A–Z list. Search, pick a letter or a kind; a click opens the real thing.");
+	h+=`<div class="az62s"><input id="az62q" placeholder="🔍 Search people, organisations, buildings, vehicles, products, places…" value="${esc(U.q||"")}"><span class="dim62">${L.length} of ${A.length}</span></div>
+		<div class="az62k">${[["all","✳️","All","#e2c271"],...Object.entries(AZK62).map(([k,v])=>[k,...v])].map(([k,ic,n,c])=>`<button class="sg62 ${U.k===k?"on":""}" data-azk62="${k}" style="--kc:${c}">${ic} ${n} <i>${k==="all"?A.length:A.filter(x=>x.k===k).length}</i></button>`).join("")}</div>
+		<div class="az62l">${letters.map(l=>`<button class="${U.l===l?"on":""} ${has.has(l)?"":"empty"}" data-azl62="${l}">${l}</button>`).join("")}<button class="${U.l?"":"on"}" data-azl62="">ALL</button></div>`;
+	const groups={};L.forEach(x=>(groups[letter62(x.n)]=groups[letter62(x.n)]||[]).push(x));
+	h+=Object.keys(groups).sort().map(l=>`<div class="az62g"><div class="az62h"><b>${l}</b><i>${groups[l].length}</i></div><div class="az62c">${groups[l].slice(0,300).map(x=>{const K=AZK62[x.k];return `<div class="az62x" style="--kc:${K[2]}" data-az62="${esc(x.go)}"><span class="ico62">${x.ic}</span><div class="tx62"><b>${esc(x.n)}</b><small>${esc(x.sub||"")}</small><em>${x.facts.filter(Boolean).map(esc).join(" · ")}</em></div>${chip62(K[1].replace(/s$/,""),"dim")}</div>`;}).join("")}${groups[l].length>300?`<p class="dim62">${groups[l].length-300} more — search to narrow.</p>`:""}</div></div>`).join("")||`<p class="dim62">Nothing found.</p>`;
+	return h;}
+function azGo62(go){const [k,v]=[go.slice(0,1),go.slice(2)];try{if(k==="p")prof24(v);else if(k==="o")org34(v);else if(k==="b")buy35(v);else if(k==="v")fleetPop43("v:"+v);else if(k==="x")manage("codex","Products");else if(k==="d"||k==="c")offPop62(go);}catch(e){console.warn("v62 az",e);}}
+function azBind62(){const v=$("#v-codex"),U=G.ui.az62;if(!v)return;const re=()=>renderPage("codex");
+	v.querySelectorAll("[data-azk62]").forEach(b=>b.onclick=()=>{U.k=b.dataset.azk62;U.l="";re();});v.querySelectorAll("[data-azl62]").forEach(b=>b.onclick=()=>{U.l=b.dataset.azl62;re();});
+	v.querySelectorAll("[data-az62]").forEach(b=>b.onclick=()=>azGo62(b.dataset.az62));
+	const q=$("#az62q");if(q){let t=0;q.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{U.q=q.value;U.l="";re();const n=$("#az62q");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length);}},250);};}}
+(()=>{const C=MERGE26.codex;if(!C.some(m=>m[0]==="Encyclopedia"))C.unshift(["Encyclopedia",["A–Z","Search"]]);SUBS.codex=C.map(m=>m[0]);OLDSUB26["codex|A–Z"]="Encyclopedia";
+	C.forEach(m=>{if(m[0]!=="Encyclopedia"){const i=m[1].indexOf("Search");if(i>=0)m[1].splice(i,1);}});OLDSUB26["codex|Search"]="Encyclopedia";})();
+extPage26("codex","A–Z",azPage62,azBind62);ICON26["A–Z"]="🔤";ICON26["Encyclopedia"]="📚";
+TILE26["codex|A–Z"]=()=>{try{return [az62().length+" entries"];}catch(e){return [""];}};
+TUTOR["codex|A–Z"]="The Encyclopedia lists everyone we know and everything in the game from A to Z: people (family, crew, contacts, project contacts), organisations, buildings, vehicles, products and places. Type to search, click a letter to jump, pick a kind; a card opens the real thing — the person page, the organisation file, the buy window, the vehicle, the officials of a place.";
+{const _up=upgrade;upgrade=function(o){o=_up(o);try{const u=o.ui||{};if(u.sub&&u.sub.codex==="Search")u.sub.codex="Encyclopedia";}catch(e){}return o;};}
+
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -22602,6 +22895,198 @@ body:not(.v47) #path59{display:none}
 /* v61: missions and the dossier merged */
 #tabs button[data-tab="dossier"]{display:none!important}
 .sel61{margin:2px 0 10px}.sel61 select{min-width:280px}
+
+/* v62: the look pass — one design language (owner's Vespara references in our dark red and gold) */
+:root{--m62:"Courier New",Courier,"Liberation Mono","Nimbus Mono PS",monospace;--hot62:#e0574a;--wat62:#e2a54a;--qui62:#bdb35c;--calm62:#6fbf8a;--g62:#e2c271;--dim62:#a8937a;--ln62:#4a2a24}
+/* 1. the lettering on every page: summary cards and table heads */
+:is(#modal,body).v47 .view.page .v9sum .card{border:1px solid #5a2a26!important;border-top:2px solid #8a6a3a!important;border-radius:10px!important;background:linear-gradient(165deg,#261714,#110a09)!important}
+:is(#modal,body).v47 .view.page .v9sum .card>span:first-child{font-family:var(--m62)!important;font-size:11px!important;font-weight:700!important;letter-spacing:.12em;text-transform:uppercase;color:var(--dim62)!important}
+:is(#modal,body).v47 .view.page .v9sum .card>b{font-family:var(--m62)!important;font-weight:700!important;letter-spacing:-.01em}
+:is(#modal,body).v47 .view.page .v9sum .card>b:not(.ok):not(.bad):not(.warn){color:#f0d68a!important}
+:is(#modal,body).v47 .view.page :is(table.t,table) th{font-family:var(--m62)!important;font-size:11px!important;font-weight:700!important;letter-spacing:.06em;text-transform:uppercase}
+/* 2. the parts */
+:is(#modal,body) .k62{display:block;font-family:var(--m62)!important;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--dim62);line-height:1.35}
+:is(#modal,body) .c62{display:inline-block;font-family:var(--m62)!important;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border:1px solid currentColor;border-radius:99px;padding:2px 12px;white-space:nowrap;line-height:1.5;vertical-align:middle}
+.c62.hot{color:var(--hot62);background:#e0574a14}.c62.wat{color:var(--wat62);background:#e2a54a12}.c62.qui{color:var(--qui62);background:#bdb35c12}.c62.calm{color:var(--calm62);background:#6fbf8a14}.c62.gold{color:var(--g62);background:#e2c27112}.c62.dim{color:var(--dim62)}
+.r62{--p:0;--c:#e2c271;width:104px;height:104px;border-radius:50%;display:grid;place-content:center;text-align:center;background:conic-gradient(var(--c) calc(var(--p)*1%),#2e1d19 0);position:relative;flex:none;box-shadow:0 0 18px #0008}
+.r62::before{content:"";position:absolute;inset:9px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#2a1914,#0e0807)}
+:is(#modal,body) .r62 b{position:relative;font-family:var(--m62)!important;font-size:26px;font-weight:700;color:var(--c);line-height:1}
+:is(#modal,body) .r62 small{position:relative;font-family:var(--m62)!important;font-size:9px;font-weight:700;letter-spacing:.2em;color:var(--dim62);margin-top:3px}
+.b62{display:flex;height:8px;border-radius:99px;background:#ffffff12;overflow:hidden;margin-top:4px}.b62 i{display:block;height:100%}
+.av62{--c:#c9a24a;display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;flex:none;background:radial-gradient(circle at 30% 25%,#5a2a26,#1a0e0c);border:2px solid var(--c);box-shadow:0 0 0 2px #0006}
+:is(#modal,body) .av62{font-family:var(--m62)!important;font-weight:700;font-size:14px;color:#f3e6c8;letter-spacing:.04em}
+:is(#modal,body) .ch62{--lc:#e2c271;display:flex;align-items:center;gap:6px;margin:14px 0 8px;padding:7px 12px;border-radius:8px;border-left:4px solid var(--lc);background:linear-gradient(90deg,color-mix(in srgb,var(--lc) 26%,transparent),transparent 80%);font-family:var(--m62)!important;font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--lc)}
+:is(#modal,body) .ch62 i{font-style:normal;opacity:.8}
+.st62{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.st62>div{background:#ffffff07;border:1px solid #ffffff12;border-radius:9px;padding:9px 11px;min-width:0}
+:is(#modal,body) .st62>div>b{display:block;font-family:var(--m62)!important;font-size:18px;font-weight:700;color:#f3e6c8;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:is(#modal,body) .st62>div>i{display:block;font-style:normal;font-size:12px;color:var(--dim62);line-height:1.35}
+.li62{--lc:#e2c271;position:relative;display:flex;align-items:center;gap:12px;padding:10px 14px;margin-top:7px;border:1px solid var(--ln62);border-left:4px solid var(--lc);border-radius:10px;background:linear-gradient(100deg,#201412,#120b0a);cursor:pointer;overflow:hidden}
+.li62:hover{background:linear-gradient(100deg,#2e1b17,#170e0c);border-color:#7a5a3a}
+.li62 .ico62{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:20px;background:#ffffff0a;border:1px solid #ffffff14;flex:none}
+.li62 .tx62{min-width:0;flex:1}
+:is(#modal,body) .li62 .tx62 b{display:block;font-size:15px;color:#f1e4c9;text-decoration:underline dotted #ffffff40;text-underline-offset:3px}
+:is(#modal,body) .li62 .tx62 small{display:block;color:var(--dim62);font-size:12.5px}
+:is(#modal,body) .li62 .v62{margin-left:auto;font-family:var(--m62)!important;font-size:18px;font-weight:700;color:var(--lc);white-space:nowrap}
+.li62 .bar62{position:absolute;left:0;bottom:0;height:3px;background:var(--lc);opacity:.85}
+.dim62{color:var(--dim62)!important}.ok62{color:var(--calm62)!important}.bad62{color:var(--hot62)!important}.g62{color:var(--g62)!important}
+:is(#modal,body) .btn62{font-family:var(--m62)!important;font-size:12px;font-weight:700;letter-spacing:.1em;padding:9px 16px;border-radius:9px;border:1px solid #80633e;background:linear-gradient(#2a1d19,#160f0d);color:#e8dcc0;cursor:pointer;white-space:nowrap}
+:is(#modal,body) .btn62:hover:not(:disabled){border-color:#e2c271;color:#fff}
+:is(#modal,body) .btn62.go62{border-color:#6fbf8a;background:linear-gradient(#2c5e3e,#163522);color:#eafff0}
+:is(#modal,body) .btn62.gd62{border-color:#e2c271;background:linear-gradient(#7a5a1e,#4a3410);color:#fff1c8}
+:is(#modal,body) .btn62.rd62{border-color:#b85a52;background:linear-gradient(#6a2226,#3a1114);color:#ffd9d2}
+:is(#modal,body) .btn62:disabled{opacity:.45;cursor:default}
+/* 3. the popup frame */
+#modal .pop.p62{padding:0!important;border-radius:14px!important;border:1px solid #9a7744!important;background:linear-gradient(180deg,#221512,#0f0908)!important;box-shadow:0 18px 60px #000d,inset 0 0 0 1px #c9a24a1a!important}
+.p62 .hd62{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid #5a2a26;background:linear-gradient(90deg,#3d0f12,#1d1210 55%,#150e0c);position:sticky;top:0;z-index:5}
+.p62 .ic62{font-size:28px;filter:drop-shadow(0 0 8px #c9a24a55)}
+:is(#modal) .p62 .hd62 h3{margin:2px 0 0;font-size:22px;color:#f3e6c8!important;letter-spacing:.02em}
+:is(#modal) .p62 .x62{margin-left:auto;width:36px;height:36px;border-radius:9px;border:1px solid #80633e;background:#1a1210;color:#efe2c8;font-size:16px;cursor:pointer;flex:none}
+.p62 .x62:hover{border-color:#e2c271;color:#fff}
+.p62 .bd62{padding:16px 20px 18px}
+.p62 .ft62{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:12px 20px;border-top:1px solid #5a2a26;position:sticky;bottom:0;background:#150d0b;z-index:5}
+.p62 .ft62>span{display:flex;gap:8px;align-items:center}
+.p62 .bk32{margin:8px 20px 0}
+.hero62{display:flex;gap:20px;align-items:center;padding:16px 18px;border:1px solid #6a4a30;border-radius:12px;background:radial-gradient(ellipse at 0% 0%,#4a1518aa,transparent 60%),linear-gradient(160deg,#221512,#110a09)}
+.hero62 .hx62{flex:1;min-width:0}
+:is(#modal,body) .hero62 h2{margin:3px 0 8px;font-size:28px;line-height:1.1;color:#f6ead0!important;background:none!important;border:0!important;padding:0!important;clip-path:none!important}
+.hero62 p{margin:6px 0 0;line-height:1.5;color:#dccbaa}
+.hero62 .hc62{display:flex;flex-wrap:wrap;gap:6px}
+.hero62 .hs62{display:grid;grid-template-columns:repeat(3,90px);gap:6px}
+.hero62.sm62 h2{font-size:24px}
+.cols62{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;margin-top:6px}
+.acct62{padding:12px 14px;border:1px solid #c9a24a59;border-radius:10px;background:linear-gradient(160deg,#3a280e55,#110a09)}
+.ln62{display:grid;grid-template-columns:1fr auto;gap:10px;padding:6px 0;border-top:1px dashed #ffffff1c;font-size:15px;color:#dccbaa}
+.ln62:first-child{border-top:0}
+:is(#modal,body) .ln62 b{font-family:var(--m62)!important;font-weight:700;color:#f3e6c8;text-align:right}
+.ln62 em{font-style:normal;color:var(--dim62);font-size:13px}
+.lock62{padding:14px;border:1px dashed #9b5051;border-radius:10px;background:#3a111433;line-height:1.5}
+.lock62.dim{border-color:#6a4a30;background:#ffffff06}
+.pp62{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px}
+.pp62>div{display:flex;gap:10px;align-items:center;padding:6px 8px;border:1px solid #ffffff10;border-radius:9px;background:#ffffff05;cursor:pointer;min-width:0}
+.pp62>div:hover{border-color:#7a5a3a}
+.pp62 span{min-width:0}.pp62 b{display:block;color:#f1e4c9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pp62 small{display:block;color:var(--dim62);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* the project popup */
+.pj62 .pic62{display:flex;flex-direction:column;gap:6px;width:250px;flex:none}
+.pj62 .pic62 .pic12.big{width:250px;height:160px;min-height:0;border-radius:10px;overflow:hidden}
+.tl62{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0 4px}
+.tl62>div{position:relative;padding:8px 10px;border:1px solid #ffffff12;border-radius:9px;background:#ffffff05;opacity:.6}
+.tl62>div.d{opacity:.9;border-color:#6fbf8a55}.tl62>div.d b::after{content:" ✔";color:var(--calm62)}
+.tl62>div.n{opacity:1;border-color:#e2c271;background:linear-gradient(160deg,#3a280e,#140c0a);box-shadow:0 0 14px #c9a24a33}
+.tl62 span{font-size:18px}.tl62 b{display:block;color:#f1e4c9;font-size:14px}
+:is(#modal,body) .tl62 i{display:block;font-style:normal;font-family:var(--m62)!important;font-size:11px;color:var(--dim62);letter-spacing:.06em}
+.ph62{margin:8px 0 0;color:#dccbaa;line-height:1.5}
+.q62{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.q62 .k62{margin-right:auto}
+:is(#modal,body) .q62 b{font-family:var(--m62)!important;font-size:22px;min-width:40px;text-align:center;color:#f3e6c8}
+.q62 .btn62{padding:5px 12px}
+.q62 em{font-style:normal;color:var(--dim62);font-size:13px}
+.dp62{display:flex;align-items:center;gap:10px;margin:4px 0 8px}
+.dp62 .k62{margin-right:auto}.dp62 input{width:180px;accent-color:#c9a24a}
+:is(#modal,body) .dp62 b{font-family:var(--m62)!important;min-width:42px;text-align:right}
+.mine62{border-color:#6fbf8a66;background:linear-gradient(160deg,#16301f55,#110a09)}
+.ask62{width:100%;margin-top:12px}
+/* ask a contact */
+.ar62{--lc:#e2c271;display:grid;grid-template-columns:44px minmax(220px,1.6fr) minmax(150px,1fr) 110px minmax(180px,1fr) minmax(300px,1.4fr);gap:12px;align-items:center;padding:9px 12px;margin-top:6px;border:1px solid var(--ln62);border-left:4px solid var(--lc);border-radius:10px;background:linear-gradient(100deg,#201412,#120b0a)}
+.ar62 .who62 b{display:block;color:#f1e4c9;cursor:pointer}.ar62 .who62 small{display:block;color:var(--dim62);font-size:12px}
+:is(#modal,body) .ar62 .wl62 b{font-size:14px;color:var(--g62);letter-spacing:.05em}.ar62 .wl62 u{text-decoration:none;color:#ffffff22}
+.ar62 select{width:100%}
+.ar62 .go62w{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.ar62 .go62w select{width:auto;max-width:160px}
+.sx62{margin:-4px 0 4px;font-size:13px}
+/* the receipt and the answer */
+.rc62{position:relative}
+:is(#modal,body) .rc62 .stp62{font-family:var(--m62)!important;font-weight:700;font-size:22px;letter-spacing:.2em;color:var(--calm62);border:3px double var(--calm62);border-radius:8px;padding:8px 14px;transform:rotate(-8deg);flex:none;opacity:.9}
+:is(#modal,body) .rc62.no62 .stp62{color:var(--hot62);border-color:var(--hot62)}
+.rl62{margin-top:12px}
+.rcw62 .pp62{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+@media (prefers-reduced-motion:reduce){.li62,.btn62{transition:none}}
+/* the Budget */
+.bg62{display:grid;grid-template-columns:minmax(420px,.55fr) minmax(0,1.45fr);gap:16px;align-items:start}
+.cd62{border:1px solid #6a4a30;border-radius:12px;padding:14px 16px;background:linear-gradient(180deg,#221512f2,#110a09f2);box-shadow:inset 0 0 0 1px #c9a24a14;margin-bottom:12px}
+.dn62{width:100%;max-width:330px;display:block;margin:6px auto}
+.sl62{cursor:pointer;stroke:#120b0a;stroke-width:1.5;transition:transform .15s,filter .15s;transform-origin:120px 120px}
+.sl62:hover,.sl62.on{filter:brightness(1.25) drop-shadow(0 0 6px #fff5);transform:scale(1.035)}
+.dn62 text{text-anchor:middle;font-family:var(--m62)}.dn62 .t1{font-size:8px;letter-spacing:.18em;fill:#a8937a;font-weight:700}.dn62 .t2{font-size:20px;fill:#f0d68a;font-weight:700}.dn62 .t3{font-size:9px;fill:#a8937a}
+.lg62{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;margin:8px 0 4px;font-size:13.5px;color:#dccbaa}
+.lg62 span{display:flex;align-items:center;gap:7px;cursor:pointer;padding:3px 7px;border-radius:6px}.lg62 span.on,.lg62 span:hover{background:#ffffff10}
+.lg62 i{width:12px;height:12px;border-radius:3px;flex:none}
+.pk62{margin-top:12px;display:grid;gap:6px}
+.sgs62{display:flex;flex-wrap:wrap;gap:5px}
+:is(#modal,body) .sg62{font-family:var(--m62)!important;font-size:11.5px;font-weight:700;letter-spacing:.08em;padding:6px 11px;border-radius:99px;border:1px solid #6a4a30;background:#1a1110;color:#cdb895;cursor:pointer}
+:is(#modal,body) .sg62.on{border-color:#e2c271;background:linear-gradient(#4a3410,#2a1d0a);color:#fff1c8;box-shadow:0 0 12px #c9a24a33}
+.tt62>b{display:block}
+:is(#modal,body) .tt62>b{font-family:var(--m62)!important;font-size:38px;font-weight:700;color:#f0d68a;line-height:1.1;margin:4px 0}
+.tt62>span{color:#cdb895;font-size:14.5px}:is(#modal,body) .tt62>span b{font-family:var(--m62)!important;color:#f3e6c8}
+.rh62,.br62{display:grid;grid-template-columns:34px minmax(200px,1.3fr) 56px minmax(130px,.8fr) minmax(180px,1.4fr) minmax(110px,.7fr);gap:10px;align-items:center;padding:8px 10px}
+:is(#modal,body) .rh62 span{font-family:var(--m62)!important;font-size:11px;font-weight:700;letter-spacing:.12em;color:#8a7660}
+.rh62{border-bottom:1px solid #ffffff14}
+.br62{--dc:#e2c271;cursor:pointer;border-radius:10px;border-left:4px solid var(--dc);margin:4px 0;background:#ffffff05}
+.br62:hover,.br62.op{background:#ffffff10}.br62.zero{opacity:.5}
+.br62 .ic62b{font-size:20px;text-align:center}
+:is(#modal,body) .br62 .nm62{font-size:16px;color:#f1e4c9}.br62 .nm62 em{font-style:normal;color:#8a7660;font-size:12px}
+:is(#modal,body) .br62 :is(.pc62,.mn62,.am62){font-family:var(--m62)!important;font-weight:700;text-align:right}
+:is(#modal,body) .br62 .pc62{color:#f0d68a}:is(#modal,body) .br62 .am62{color:#a8937a;font-size:13px}
+.br62 .b62{margin:0}
+.fo62{margin:0 0 8px 46px;display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:10px}
+.dr62{border:1px solid #ffffff12;border-radius:10px;padding:10px 12px;background:#0c0706}
+.dr62 .k62{margin-bottom:6px}
+.dl62{display:grid;grid-template-columns:minmax(150px,1.2fr) minmax(80px,1fr) auto 40px;gap:8px;align-items:center;padding:3px 0;font-size:13.5px;color:#dccbaa}
+.dl62 em{font-style:normal;color:#8a7660;font-size:12px}.dl62 .b62{margin:0}
+:is(#modal,body) .dl62 b{font-family:var(--m62)!important;color:#f3e6c8;text-align:right}:is(#modal,body) .dl62 i{font-style:normal;font-family:var(--m62)!important;color:#a8937a;font-size:12px;text-align:right}
+.pr62{display:grid;grid-template-columns:110px minmax(200px,1fr) 160px 90px;gap:12px;align-items:center;padding:6px 4px;border-bottom:1px dashed #ffffff12}
+:is(#modal,body) .pr62>span{font-family:var(--m62)!important;font-size:13px;color:#cdb895}:is(#modal,body) .pr62>b{font-family:var(--m62)!important;text-align:right}
+.tb62{display:flex;flex-direction:column;gap:3px}.tb62 i{display:block;height:6px;border-radius:99px;min-width:2px}
+.tb62 .p{background:linear-gradient(90deg,#2a7a50,#6fbf8a)}.tb62 .r{background:linear-gradient(90deg,#8a2a26,#e0574a)}
+/* Risk & Heat */
+body:has(#modal.on) #path59{visibility:hidden}
+.rk62t{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 12px}
+.rk62t>*{border:1px solid #5a3a2a;border-radius:10px;padding:9px 12px;background:linear-gradient(165deg,#221512,#110a09);text-align:left;cursor:default}
+.rk62t>button{cursor:pointer}.rk62t>button.on{box-shadow:0 0 0 2px currentColor}
+:is(#modal,body) .rk62t b{display:block;font-family:var(--m62)!important;font-size:26px;font-weight:700;color:#f3e6c8}
+.rk62t .hot b{color:var(--hot62)!important}.rk62t .wat b{color:var(--wat62)!important}.rk62t .qui b{color:var(--qui62)!important}.rk62t .calm b{color:var(--calm62)!important}
+.rk62t button.hot{color:var(--hot62)}.rk62t button.wat{color:var(--wat62)}.rk62t button.qui{color:var(--qui62)}.rk62t button.calm{color:var(--calm62)}
+.rk62h{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:8px}
+:is(#modal,body) .rk62h h3{margin:2px 0 0;font-size:21px;color:#f3e6c8!important}
+.rr62{--lc:#e2c271;display:grid;grid-template-columns:minmax(260px,1.2fr) minmax(220px,1.4fr) 140px 120px;gap:6px 16px;align-items:center;cursor:pointer;margin-top:7px;padding:10px 14px;border:1px solid var(--ln62);border-left:5px solid var(--lc);border-radius:10px;background:linear-gradient(100deg,#201412,#110a09)}
+.rr62:hover{background:linear-gradient(100deg,#2e1b17,#160e0c)}
+:is(#modal,body) .rr62 .nm b{display:block;font-size:16px;color:#f1e4c9}.rr62 .nm small{display:block;color:var(--dim62);font-size:12.5px}.rr62 .nm em{display:block;font-style:normal;color:#cdb895;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rr62 .num{text-align:right}:is(#modal,body) .rr62 .num b{display:block;font-family:var(--m62)!important;font-size:22px;font-weight:700;color:var(--lc)}
+:is(#modal,body) .rr62 .num small{font-family:var(--m62)!important;font-size:11px;color:var(--dim62)}
+.rr62 .c62{justify-self:end}
+.ev62 .li62 [data-p24]{cursor:pointer}
+/* the officials popup */
+.ag62{--ac:#c9a24a;margin-top:12px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--ac) 55%,transparent);border-radius:12px;background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 10%,#120b0a),#0f0908)}
+.agh62{display:flex;align-items:center;gap:10px;margin-bottom:6px}.agh62 span{font-size:20px}
+:is(#modal,body) .agh62 b{font-size:18px;color:var(--ac)}.agh62 em{margin-left:auto;font-style:normal;color:var(--dim62);font-size:13px}
+.of62{display:grid;grid-template-columns:44px minmax(240px,1.6fr) 110px minmax(130px,.8fr) minmax(170px,auto) 20px;gap:12px;align-items:center;padding:7px 10px;margin-top:5px;border:1px solid #ffffff12;border-radius:10px;background:#ffffff05;cursor:pointer}
+.of62:hover{border-color:var(--ac);background:#ffffff0b}
+.of62 .who62 b{display:block;color:#f1e4c9}.of62 .who62 small{display:block;color:var(--dim62);font-size:12px}
+:is(#modal,body) .of62 .rk62s{color:var(--g62);font-size:12px;letter-spacing:.06em}.of62 .rk62s u{text-decoration:none;color:#ffffff1f}
+.of62 .pl62{color:#cdb895;font-size:13px}.of62 .c62{justify-self:end}.of62 .gt62{color:var(--dim62);font-size:18px}
+/* the Codex A–Z */
+.az62s{display:flex;align-items:center;gap:12px;margin:4px 0 8px}
+.az62s input{flex:1;max-width:900px;padding:10px 14px;font-size:16px;border-radius:10px;border:1px solid #80633e;background:#120b0a;color:#efe2c8}
+.az62k{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+:is(#modal,body) .az62k .sg62 i{font-style:normal;opacity:.7;margin-left:4px}
+:is(#modal,body) .az62k .sg62.on{border-color:var(--kc);box-shadow:0 0 12px color-mix(in srgb,var(--kc) 30%,transparent)}
+.az62l{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px;padding:8px;border:1px solid #5a3a2a;border-radius:10px;background:#120b0a}
+:is(#modal,body) .az62l button{font-family:var(--m62)!important;font-weight:700;font-size:14px;min-width:36px;height:34px;border-radius:8px;border:1px solid #5a3a2a;background:#1a1110;color:#e2c271;cursor:pointer}
+:is(#modal,body) .az62l button.on{border-color:#e2c271;background:linear-gradient(#4a3410,#2a1d0a);color:#fff1c8}
+.az62l button.empty{opacity:.28;pointer-events:none;filter:grayscale(1)}
+.az62g{margin-bottom:14px}
+.az62h{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid #6a4a30;margin-bottom:8px;padding-bottom:2px}
+:is(#modal,body) .az62h b{font-size:34px;color:#e2c271;line-height:1;font-family:var(--serif)!important}
+:is(#modal,body) .az62h i{font-style:normal;font-family:var(--m62)!important;color:var(--dim62);font-size:12px}
+.az62c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.az62x{--kc:#e2c271;position:relative;display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--ln62);border-left:4px solid var(--kc);border-radius:10px;background:linear-gradient(100deg,#201412,#110a09);cursor:pointer;min-width:0}
+.az62x:hover{border-color:var(--kc);box-shadow:0 0 0 1px color-mix(in srgb,var(--kc) 50%,transparent),0 10px 24px -14px var(--kc)}
+.az62x .ico62{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:20px;background:#ffffff0a;border:1px solid #ffffff14;flex:none}
+.az62x .tx62{flex:1;min-width:0}
+:is(#modal,body) .az62x .tx62 b{display:block;color:#f1e4c9;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.az62x .tx62 small{display:block;color:#cdb895;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#modal,body) .az62x .tx62 em{display:block;font-style:normal;font-family:var(--m62)!important;color:var(--dim62);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.az62x .c62{flex:none}
 </style>
 </body>
 </html>
