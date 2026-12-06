@@ -25,7 +25,7 @@ await p.evaluate(()=>{$("#v-fin [data-bk36='hold']").click();});r=await p.evalua
 /* 4. run to the 1st of December: the month closes, the ledger popup opens */
 r=await p.evaluate(()=>{G.cash+=1e6;G.stash.coke=(G.stash.coke||0)+5;sellProduct("coke",2,"fence");return dateOf(Math.floor(G.t));});
 const left=await p.evaluate(()=>{let d=Math.floor(G.t),n=0;while(dateOf(d+n+1).d!==1)n++;return n+1;});await run(left);
-r=await p.evaluate(()=>{const m=$("#modal"),h=m.classList.contains("on")&&who32()!=="led36"?(m.querySelector("h3")||{}).textContent:"";if(h){m.classList.remove("on");STK32.length=0;showLed36();}return h;});console.log("other popup first: "+r);
+r=await p.evaluate(()=>{const m=$("#modal"),h=m.classList.contains("on")&&who32()!=="led36"?(m.querySelector("h3")||{}).textContent:"";if(h){m.classList.remove("on");STK32.length=0;/* v64: on the 1st the briefing opens instead; the ledger is opened by hand */ledger36(G.v36.led.length-1,"catt");}return h;});console.log("other popup first: "+r);
 r=await p.evaluate(()=>({led:G.v36.led.length,k:G.v36.led[0]&&G.v36.led[0].k,cur:G.v36.cur.k,on:$("#modal").classList.contains("on"),w:who32(),pies:$$("#modal .pie36").length,tabs:$$("#modal [data-lt36]").length,inc:G.v36.led[0]&&G.v36.led[0].inc,out:G.v36.led[0]&&Object.keys(G.v36.led[0].out)}));
 console.log(JSON.stringify(r));ok(r.led===1&&r.k===2025*12+10&&r.cur===2025*12+11,"1 Dec: November closed, December open");ok(r.on&&r.w==="led36"&&r.pies===2&&r.tabs===3,"the monthly ledger popup: 3 tabs, 2 pies");
 ok(r.inc&&r.inc.fence>0,"the fence sale is booked on La Cattedrale");

@@ -26,6 +26,8 @@ The Map is where the game opens and where you watch your empire move. It always 
 
 *No sub-tabs; the levels are World, Continent, Region, USA, State and City.*
 
+**The main screen's top row (v64):** "Needs you" — at most three cards, the most urgent first (a debt due, a raid warning, a story waiting, a council request, a house without a crew … and last the next step of the Path). Click = GO, right click = later (7 days). ＋ holds the other needs, the 📋 monthly briefing and every report. On the 1st one briefing opens: the net result, profit · heat · name, three needs with GO, what another family did, and a fold with the ledger's columns.
+
 **On the map (v28):** the map panel holds seven filter boxes — 🚚 Logistics (air, ships, trucks, cars & vans, trap house → corner), 🏭 Operations (warehouses blue, labs green, farms yellow; working / idle / being built), 👑 Empire (La Cattedrale: HQs, warehouses, labs, farms · Bone 17: trap houses, safe houses, estates, holdings), 💊 Street Crews (every crew, the best earner of each district crowned), 🎯 Missions (running only), 🔥 Heat and ⚠️ Problems. A box opens a drop-down to its left. Above the city everything is bundled in numbered seals (click to go in); in Los Angeles every item stands on its own. Hover for a card with the basics; each map level remembers its filters.
 
 ## 🏛️ Operations

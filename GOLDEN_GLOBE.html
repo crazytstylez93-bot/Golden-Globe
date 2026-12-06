@@ -22777,6 +22777,103 @@ function star63(o){if(!o||typeof UPG38==="undefined"||!UPG38[o.k])return "";cons
 	const r=_lb63.apply(this,arguments);try{if(v)v.querySelectorAll("[data-st63]").forEach(s=>s.onclick=e=>{e.stopPropagation();upg29(s.dataset.st63);});}catch(e){}return r;};
 	extPage26("ops","Trap Houses",()=>lcEstPage("trap"),()=>lcEstBind());extPage26("ops","Safe Houses",()=>lcEstPage("safe"),()=>lcEstBind());}
 
+
+
+
+
+
+
+/* ===== v64: the calm main screen (Session 25; golden rule "A calm screen") =====
+   1. "Needs you": the alert row shows at most three action cards (urgent first: a debt due, a raid warning, a story waiting, a council
+      request, what the old briefing called needs, then the Path step) and ＋ for the rest. The ＋ badge counts only what needs the
+      player; every report stays in the Log and behind ＋. Right click on a card: later (V64.snooze days).
+   2. The monthly briefing on the 1st: one pop62 popup (Vespara's month briefing): the month as the kicker, the net result big on the
+      right, three number cards (profit, heat, name), "Needs you" (three at most, each with GO), one line on what a rival did, and a
+      fold with the ledger's cost and profit columns. It replaces the v13 briefing popup and the ledger popup on the 1st.
+   State G.v64 (v64Fix: snz {needId: day}, hist [last 12 months {k,m,d,net,inc,out,heat,du,dl}], seq, log). Numbers V64 [PROPOSED]. */
+const V64={max:3,snooze:7,debtDays:5,hot:60,wat:40,qui:20,hist:12};
+function v64Fix(o){o.v64=o.v64||{};const V=o.v64;V.snz=V.snz||{};V.hist=V.hist||[];V.seq=V.seq||0;V.log=V.log||[];return o;}
+{const _ns=newState;newState=function(){return v64Fix(_ns.apply(this,arguments));};const _up=upgrade;upgrade=function(){return v64Fix(_up.apply(this,arguments));};}
+const N13T64={"👥":"Buildings without a full crew","🧼":"Dirty cash is waiting","🎖️":"A system has no lieutenant","🩸":"Ready for the blood oath","💊":"A trap house without a line","🗳️":"A council request waits","🏙️":"San Diego needs you"};
+let NC64={k:"",L:[]},AUTO64=0;
+function needsAll64(){const day=Math.floor(G.t),out=[],add=x=>out.push(x),both=()=>clean()+G.dirty;
+	try{(dl24().deals||[]).forEach(d=>{if(!(d.owed>0)||d.due==null)return;const left=Math.round(d.due-day);if(left>V64.debtDays&&!(d.miss>0))return;
+		add({id:"debt:"+(d.id||d.sup),ic:"💸",lv:"hot",u:100-Math.max(0,left)*3+(d.miss||0)*10,t:"Debt due: "+money(d.owed),s:`${sup24(d.sup)} wants ${money(d.owed)} ${left>0?"in "+left+" day"+(left>1?"s":""):"now"}${d.miss>0?" — "+d.miss+" payment"+(d.miss>1?"s":"")+" missed, the ladder is climbing":""}. You hold ${money(both())}.`,go:["tab","under","The Plug"]});});}catch(e){}
+	try{((G.ln24||{}).loans||[]).forEach(x=>{const pay=x.k==="gang"?Math.round(x.p*x.rate+(x.left<=1?x.p:0)):x.pay||0;if(!(x.miss>0)&&both()>=pay)return;
+		add({id:"loan:"+x.id,ic:"🏦",lv:x.miss>0?"hot":"wat",u:x.miss>0?88:78,t:x.miss>0?"A loan payment was missed":"The next loan payment is short",s:`${money(pay)} is due on the 1st${x.k==="gang"?" to "+sup24(x.gang):""}. You hold ${money(both())}.`,go:["tab","fin","Loans"]});});}catch(e){}
+	try{if(G.v34&&G.v34.renta&&G.v34.renta.st==="war")add({id:"renta",ic:"🩸",lv:"hot",u:92,t:"La Eme's green light is on you",s:`Pay the arrears (${money(arrears34())}) or the hits keep coming.`,go:["tab","under","Who's Who"]});}catch(e){}
+	try{(G.threats||[]).filter(t=>!t.done).forEach(t=>{const left=Math.max(0,Math.round(t.strike-G.t)),o=(G.own||[]).find(x=>x.id===t.own),d=DISTRICTS.find(x=>x.id===t.dist);
+		add({id:"thr:"+t.id,ic:"⚠️",lv:left<=7?"hot":"wat",u:96-Math.min(30,left)*1.2,t:`Raid warning: ${d?d.n:"LA"}`,s:`${FAC[t.f]?FAC[t.f].n:"A rival"} plans to hit ${o?sn13(o):"your spot"} in ${left} day${left===1?"":"s"}. Hit them first or put guards on it.`,go:["map",t.dist]});});}catch(e){}
+	try{(G.alerts||[]).filter(a=>a.story).forEach(a=>add({id:"st:"+a.id,ic:a.ic||"🕯️",lv:"gold",u:80,t:a.title,s:(a.lines&&a.lines[0])||"A story is waiting for your answer.",go:["alert",a.id]}));}catch(e){}
+	try{(G.req20||[]).filter(q=>q.st==="open").forEach(q=>{const left=Math.round((q.exp||day)-day);add({id:"rq:"+q.id,ic:"🏛️",lv:left<=3?"hot":"wat",u:70+(left<=3?16:0),t:"The council asks: "+(q.n||"a request"),s:`${left>0?left+" day"+(left>1?"s":"")+" to answer":"The answer is due today"}. Open the sit-down to hear it.`,go:["rq",q.id]});});}catch(e){}
+	try{quiet13(()=>needs13()).forEach((x,i)=>{if(x.k==="threat"||(x.ic==="🗳️"&&out.some(y=>y.id.startsWith("rq:"))))return;add({id:"n13:"+x.ic,ic:x.ic,lv:"wat",u:50-i*3,t:N13T64[x.ic]||"Needs you",s:x.t,go:x.b?["b13",x.b]:null});});}catch(e){}
+	try{const B=G.brief;if(B&&B.items)B.items.filter(x=>x.ic==="🏙️"&&x.k==="need").forEach(x=>add({id:"n13:🏙️",ic:"🏙️",lv:"wat",u:44,t:N13T64["🏙️"],s:x.t,go:["b13",x.b]}));}catch(e){}
+	try{const c=cur59();if(c)add({id:"path:"+c.i,ic:"🎯",lv:"gold",u:10,path:1,t:c.S.g[0],s:`The Path · ${c.T.n} · step ${c.si+1} of ${c.ns}${c.n>1?" · "+(c.n>=1000?money(c.v)+" / "+money(c.n):Math.min(c.v,c.n)+" / "+c.n):""}. Reward: ${rewTxt59(rew59(c.S))}.`,go:["path",c.S.g[0]]});}catch(e){}
+	return out.sort((a,b)=>b.u-a.u);}
+function needs64(){const day=Math.floor(G.t),k=day+"|"+Math.floor(Date.now()/2500)+"|"+(G.alerts||[]).length;if(NC64.k!==k){const S=(G.v64||{}).snz||{};NC64={k,L:needsAll64().filter(x=>!(S[x.id]>day))};}return NC64.L;}
+function go64(x){if(!x||!x.go)return;const g=x.go,m=$("#modal");if(g[0]!=="alert"&&g[0]!=="rq")m.classList.remove("on");
+	try{if(g[0]==="tab")manage(g[1],g[2]);else if(g[0]==="map")showOnMap(g[1]);else if(g[0]==="alert")openAlert(g[1]);else if(g[0]==="rq")rqMeeting(g[1]);else if(g[0]==="b13")briefBtn13(g[1]);else if(g[0]==="path")go59(g[1]);}catch(e){console.warn("v64",e);}}
+function later64(id){v64Fix(G);G.v64.snz[id]=Math.floor(G.t)+V64.snooze;NC64.k="";Object.keys(G.v64.snz).forEach(k=>{if(G.v64.snz[k]<=Math.floor(G.t))delete G.v64.snz[k];});renderAlerts();toast("Later: it comes back in "+V64.snooze+" days if it still needs you.");}
+function card64(x,i){return `<button class="nd64 ${x.lv}" data-n64="${i}" data-tip="${esc(x.s+" — Click: GO · right click: later ("+V64.snooze+" days)")}"><span class="ni64">${x.ic}</span><span class="nt64"><small>NEEDS YOU</small><b>${esc(x.t)}</b></span><em>GO</em></button>`;}
+function draw64(){if(MAPWIN||!document.body.classList.contains("v47"))return;const al=$("#al47");if(!al)return;let box=$("#need64");if(!box){box=document.createElement("div");box.id="need64";al.insertBefore(box,al.firstChild);}
+	$$("#alerts .al").forEach(n=>n.classList.add("off47"));
+	const L=needs64(),top=L.slice(0,V64.max),key=top.map(x=>x.id+x.t+x.lv).join("|")+"#"+L.length;
+	if(box.dataset.k!==key){box.dataset.k=key;box.innerHTML=top.length?top.map(card64).join(""):`<span class="nq64" data-tip="Nothing needs you right now. Reports are in the Log and behind ＋.">🕊️ Nothing needs you</span>`;
+		box.querySelectorAll("[data-n64]").forEach(b=>{const x=top[+b.dataset.n64];b.onclick=()=>{$("#tip").style.display="none";go64(x);};b.oncontextmenu=e=>{e.preventDefault();$("#tip").style.display="none";later64(x.id);};});}
+	const more=Math.max(0,L.length-V64.max),pn=$("#plusN47"),pl=$("#plus47");if(pn){pn.textContent=more?more:"";pn.style.display=more?"":"none";}
+	if(pl){pl.onclick=()=>more64();pl.dataset.tip47=more?more+" more need"+(more>1?"":"s")+" you · every report":"Everything else: the reports";}}
+{const _ra64=renderAlerts;renderAlerts=function(){const r=_ra64.apply(this,arguments);try{draw64();}catch(e){console.warn("v64",e);}return r;};}
+{const _rt64=renderTop;renderTop=function(){const r=_rt64.apply(this,arguments);try{draw64();}catch(e){}return r;};}
+/* ＋ : everything that needs you, then the reports */
+function more64(){const L=needs64(),A=(G.alerts||[]).filter(a=>!a.story).slice().reverse(),B=G.brief;
+	const body=`${k62("Needs you · "+L.length)}${L.length?L.map((x,i)=>li62({ic:x.ic,t:esc(x.t),s:esc(x.s),lv:x.lv,v:x.go?btn62("GO","gd62","",`data-g64="${i}"`):"",attr:`data-g64="${i}"`})).join(""):`<p class="e64">🕊️ Nothing needs you right now.</p>`}
+		${B?`<div class="mb64">${btn62("📋 Monthly briefing · "+esc(B.m),"","mb64")}</div>`:""}
+		<details class="rp64"${L.length?"":" open"}><summary>${k62("Reports · "+A.length+" (all of them are in the Log)")}</summary>${A.length?A.map(a=>li62({ic:a.ic,t:esc(a.title),s:esc((a.lines&&a.lines[0])||"")+" · "+fmtDate(a.d,1),lv:a.imp?"red":"dim",attr:`data-a64="${esc(a.id)}"`})).join(""):`<p class="e64">No reports.</p>`}</details>`;
+	const m=pop62("more64",{ic:"＋",kick:"THE MAIN SCREEN",title:"Needs you &amp; reports "+ii(TUTOR["main|Needs you"]),body,w:860,cls:"m64",foot:(A.length?btn62("Remove all reports","rd62","rm64"):"<span></span>")+btn62("Close","","cl64")});
+	m.querySelectorAll("[data-g64]").forEach(b=>b.onclick=e=>{e.stopPropagation();go64(L[+b.dataset.g64]);});
+	m.querySelectorAll("[data-a64]").forEach(b=>b.onclick=()=>stack32(openAlert,id=>"al:"+id)(b.dataset.a64));
+	const mb=$("#mb64");if(mb)mb.onclick=()=>brief64();const rm=$("#rm64");if(rm)rm.onclick=()=>{G.alerts=G.alerts.filter(a=>a.story||a.brief);renderAlerts();$("#alClose").click();};$("#cl64").onclick=()=>$("#alClose").click();}
+more64=stack32(more64,()=>"more64");
+/* ---------- the monthly briefing ---------- */
+function sm64(v){v=Math.round(+v||0);return (v>0?"+":v<0?"−":"")+money(Math.abs(v));}
+function heat64(){const mine=[...new Set((G.own||[]).map(o=>o.dist).concat((G.lines||[]).map(l=>l.dist)))].filter(d=>G.heat&&G.heat[d]!=null).sort((a,b)=>G.heat[b]-G.heat[a]),top=mine[0],v=top?Math.round(G.heat[top]):0,p=top?findPlace(top):null;
+	return {v,n:p?p.n:"—",dist:top||"",self:Math.round(G.heatSelf||0),fed:Math.round(G.heatFed||0),lv:v>=V64.hot?"hot":v>=V64.wat?"wat":v>=V64.qui?"qui":"calm"};}
+function month64(day){/* the month that closed on `day` (the 1st): the ledger's last entry, the reputation ledger, the heat now */
+	const E=(G.v36&&G.v36.led.length)?G.v36.led[G.v36.led.length-1]:null,sum=o=>Object.values(o||{}).reduce((a,b)=>a+b,0),H=(G.mhist||[]).slice(-1)[0]||{inc:0,cost:0};
+	let inc=H.inc||0,out=H.cost||0;if(E){/* as the ledger's columns count it: every account's in and out, without the money that only moved between our own accounts */const A=acc36(E),T=E.tr||{},mv=(E.wash||0)+(T.h2l||0)+(T.l2h||0),tot=k=>Object.values(A).reduce((s,a)=>s+a[k].reduce((x,y)=>x+y[1],0),0);inc=tot("i")-mv;out=tot("o")-mv;}
+	const mo=((G.v53||{}).mo||{})[ym53(day-1)]||{},p=dateOf(day-1),h=heat64();
+	return {k:ym53(day-1),m:MON[p.m]+" "+p.y,d:day,inc,out,net:inc-out,heat:h.v,hn:h.n,du:Math.round(sum(mo.U)),dl:Math.round(sum(mo.L))};}
+function rival64(d0,d1){const N=((G.ai16||{}).news||[]).filter(x=>x.d>=d0&&x.d<=d1);if(!N.length)return null;return N.filter(x=>x.k!=="police").pop()||N[N.length-1];}
+function cols64(E){if(!E)return `<p class="e64">The first month is not closed yet.</p>`;const A=acc36(E),row=([n,v],c)=>`<div class="cr64"><span>${esc(n)}</span><b class="${c}">${money(v)}</b></div>`,top=(L,c)=>{const S=L.slice().sort((a,b)=>b[1]-a[1]),r=S.slice(6).reduce((s,x)=>s+x[1],0);return S.slice(0,6).map(x=>row(x,c)).join("")+(r?row(["… the rest",r],c):"")||`<div class="cr64"><span>—</span></div>`;};
+	return `<div class="cg64">${Object.keys(ACC36).map(k=>{const a=A[k],i=a.i.reduce((s,x)=>s+x[1],0),o=a.o.reduce((s,x)=>s+x[1],0);return `<div class="cc64">${k62(ACC36[k].ic+" "+ACC36[k].n)}<b class="${i-o>=0?"ok62":"bad62"}">${sm64(i-o)}</b><em>PROFIT · IN ${money(i)}</em>${top(a.i,"ok62")}<em>COST · OUT ${money(o)}</em>${top(a.o,"bad62")}</div>`;}).join("")}</div>`;}
+function brief64(){v64Fix(G);const V=G.v64,H=V.hist[V.hist.length-1]||month64(Math.floor(G.t)),P=V.hist[V.hist.length-2],E=(G.v36&&G.v36.led.length)?G.v36.led[G.v36.led.length-1]:null,h=heat64(),L=needs64().slice(0,V64.max);
+	const U=repUnder(),Lg=repLegal(),us=stageOf27(UNDER_ST,U.earned||0)[1],ls=stageOf27(LEGAL_ST,Lg.earned||0)[1],rv=rival64(H.d-32,H.d),tr=P?H.net-P.net:null,sg=v=>(v>0?"+":"")+num(v);
+	const card=(id,lab,big,cls,sub,tip)=>`<button class="nc64" data-c64="${id}" data-tip="${esc(tip)}">${k62(lab)}<b class="${cls}">${big}</b><i>${sub}</i></button>`;
+	const body=`<div class="n3x64">
+		${card("profit","Profit",sm64(H.net),H.net>=0?"ok62":"bad62",`in ${money(H.inc)} · out ${money(H.out)}${tr!=null?` · ${tr>=0?"▲":"▼"} ${money(Math.abs(tr))} on the month before`:""}`,"Everything that came in minus everything that went out last month, over the three accounts. Click: the full ledger.")}
+		${card("heat","Heat",h.v+" <small>"+({hot:"HOT",wat:"WATCHED",qui:"QUIET",calm:"CALM"})[h.lv]+"</small>","h64 "+h.lv,`${esc(h.n)} is your hottest place · own heat ${h.self} · federal ${h.fed}`,"The hottest district you work in, now. From "+V64.hot+" police cars drive there. Click: Risk & Heat.")}
+		${card("name","Name",`☠ ${sg(H.du)} <small>·</small> ⚖️ ${sg(H.dl)}`,"g62",`${esc(us)} (${num(Math.round(U.earned||0))}) · ${esc(ls)} (${num(Math.round(Lg.earned||0))})`,"What the month added to the Underworld and the Legal name. Click: the breakdown.")}</div>
+		<div class="sec64">${k62("Needs you")}${L.length?L.map((x,i)=>li62({ic:x.ic,t:esc(x.t),s:esc(x.s),lv:x.lv,v:x.go?btn62("GO","gd62","",`data-g64="${i}"`):"",attr:`data-g64="${i}"`})).join(""):`<p class="e64">🕊️ Nothing needs you. A quiet month is a good month.</p>`}</div>
+		<div class="sec64">${k62("The other families")}<p class="rv64">${rv?`<span>${rv.ic||"🗣️"}</span> ${esc(rv.txt)} <small>${fmtDate(rv.d,1)}</small>`:`<span>🕊️</span> The other families kept quiet this month.`}</p></div>
+		<details class="fd64"><summary>${k62("Cost and profit · the ledger's columns")}</summary>${cols64(E)}</details>`;
+	const m=pop62("brief64",{ic:"📋",kick:"MONTHLY BRIEFING · "+esc(H.m),title:"The month in brief",w:980,cls:"b64",body,
+		right:`<div class="net64">${k62("Net result")}<b class="${H.net>=0?"ok62":"bad62"}">${sm64(H.net)}</b></div>`,
+		foot:`<label class="ev64"><input type="checkbox" id="ev64" ${G.ui.briefOff?"":"checked"}> Show it every 1st</label><span class="fb64">${btn62("📒 The full ledger","","led64")}${btn62("Close","gd62","cl64")}</span>`});
+	m.querySelectorAll("[data-g64]").forEach(b=>b.onclick=e=>{e.stopPropagation();go64(L[+b.dataset.g64]);});
+	m.querySelectorAll("[data-c64]").forEach(b=>b.onclick=()=>{const c=b.dataset.c64;if(c==="profit")led64();else if(c==="heat"){m.classList.remove("on");manage("fin","Risk & Heat");}else{try{full53("name|U");}catch(e){m.classList.remove("on");showTab("rep");}}});
+	$("#led64").onclick=()=>led64();$("#cl64").onclick=()=>$("#alClose").click();
+	$("#ev64").onchange=e=>{G.ui.briefOff=!e.target.checked;toast(G.ui.briefOff?"The briefing now waits behind ＋.":"The briefing pops up on the 1st of every month.");};}
+brief64=stack32(brief64,()=>"brief64");
+function led64(){if(who32()==="brief64"&&!/stack32|push32/.test(String(ledger36)))return stack32(ledger36,()=>"led36")();return ledger36();}
+/* the 1st: one calm popup. The v13 popup and the ledger's own popup step aside (the ledger is one click away). */
+{const _bo64=briefOpen13;briefOpen13=function(){if(MAPWIN)return _bo64.apply(this,arguments);if(AUTO64)return;/* the 1st: v64 opens it itself, after the month has closed */return brief64();};
+	showLed36=function(){if(G.v36)G.v36.pend=0;};
+	const _dt64=dayTick;dayTick=function(day){const first=dateOf(day).d===1&&day>0;AUTO64=first?1:0;let r;try{r=_dt64.apply(this,arguments);}finally{AUTO64=0;}
+		if(first&&!MAPWIN)try{v64Fix(G);const H=month64(day),V=G.v64;if(!V.hist.some(h=>h.k===H.k)){V.hist.push(H);if(V.hist.length>V64.hist)V.hist.splice(0,V.hist.length-V64.hist);}NC64.k="";
+			if(!G.ui.briefOff&&!Q13&&!$("#modal").classList.contains("on"))brief64();}catch(e){console.warn("v64",e);}return r;};}
+TUTOR["main|Needs you"]="The top row shows at most three things that need you, the most urgent first: a debt that is due, a raid warning, a story waiting for an answer, a council request, a house without a crew, and at last the next step of the Path. Click a card to go straight to it; right click to put it off for a week. ＋ holds everything else that needs you and every report (they are all in the Log too). On the 1st one briefing sums the month up: the result, the heat, your name, and what a rival did.";
+/* ===== end v64 ===== */
+
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -23320,6 +23417,48 @@ table.lc62{width:100%;border-collapse:collapse;table-layout:fixed}
 
 /* v63: clean-up — the upgrade grade on the compact Estate boxes */
 .st63{flex:none;color:#e0b25a;font-size:11px;letter-spacing:1px;cursor:pointer;text-shadow:0 0 6px #e0b25a55}.st63:hover{color:#f3d48a}
+/* v64: the calm main screen */
+#need64{display:flex;gap:8px;align-items:stretch;min-width:0}
+#al47 #alerts{display:none}
+.nd64{--lc:#e2c271;display:flex;align-items:center;gap:9px;height:46px;width:270px;flex:none;padding:4px 8px 4px 9px;border:1px solid #6a4a2c;border-left:4px solid var(--lc);border-radius:8px;background:linear-gradient(100deg,#2a1815ee,#140d0bee);color:#f3e6c8;cursor:pointer;text-align:left;font-family:var(--serif);box-shadow:0 3px 10px #0008;transition:transform .15s,border-color .15s}
+.nd64.hot{--lc:#e0574a}.nd64.wat{--lc:#e2a54a}.nd64.gold{--lc:#e2c271}
+.nd64:hover{transform:translateY(-2px);border-color:var(--lc)}
+.nd64 .ni64{font-size:21px;flex:none;line-height:1}
+.nd64 .nt64{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.nd64 .nt64 small{font-family:var(--m62)!important;font-size:9px;font-weight:700;letter-spacing:.18em;color:var(--lc);line-height:1.2}
+.nd64 .nt64 b{font-size:13px;font-weight:700;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nd64 em{flex:none;font-style:normal;font-family:var(--m62)!important;font-size:11px;font-weight:700;letter-spacing:.1em;padding:3px 7px;border:1px solid #e2c271;border-radius:6px;background:linear-gradient(#7a5a1e,#4a3410);color:#fff1c8}
+.nd64.hot .ni64{animation:pulse64 1.6s ease-in-out infinite}
+@keyframes pulse64{0%,100%{opacity:1}50%{opacity:.45}}
+.nq64{display:flex;align-items:center;height:46px;padding:0 14px;border:1px dashed #5a4a36;border-radius:8px;color:#a8937a;font-family:var(--m62)!important;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:#140d0bcc}
+body.v47 #al47{overflow:visible;max-width:calc(50% - 200px)}
+.e64{color:#a8937a;margin:8px 0 0;font-size:14px}
+.m64 .rp64,.b64 .fd64{margin-top:14px;border-top:1px solid #5a2a26;padding-top:10px}
+.m64 .rp64>summary,.b64 .fd64>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px}.m64 .rp64>summary .k62,.b64 .fd64>summary .k62{display:inline-block}
+.m64 .rp64>summary::before,.b64 .fd64>summary::before{content:"▸ ";color:#e2c271}.m64 .rp64[open]>summary::before,.b64 .fd64[open]>summary::before{content:"▾ "}
+.m64 .mb64{margin-top:12px}
+.m64 .li62 .tx62 small,.b64 .li62 .tx62 small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.b64 .net64{margin-left:auto;text-align:right;padding-right:6px}.b64 .net64 .k62{margin:0}
+.b64 .net64 b{display:block;font-family:var(--m62)!important;font-size:34px;font-weight:700;line-height:1.05;white-space:nowrap}
+.b64 .n3x64{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.b64 .nc64{text-align:left;background:#ffffff07;border:1px solid #ffffff14;border-radius:10px;padding:11px 13px;min-width:0;cursor:pointer;color:#e8dcc0;font-family:var(--serif);transition:transform .15s,border-color .15s}
+.b64 .nc64:hover{transform:translateY(-2px);border-color:#e2c271}
+.b64 .nc64>b{display:block;font-family:var(--m62)!important;font-size:26px;font-weight:700;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.b64 .nc64>b small{font-size:12px;letter-spacing:.14em;vertical-align:middle}
+.b64 .nc64>i{display:block;font-style:normal;font-size:12.5px;color:#a8937a;line-height:1.35;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.b64 .h64.hot{color:#e0574a}.b64 .h64.wat{color:#e2a54a}.b64 .h64.qui{color:#bdb35c}.b64 .h64.calm{color:#6fbf8a}
+.b64 .ok62{color:#6fbf8a!important}.b64 .bad62{color:#e0574a!important}
+.b64 .sec64{margin-top:16px}
+.b64 .rv64{margin:7px 0 0;padding:10px 14px;border:1px solid #3a2420;border-left:4px solid #a8937a;border-radius:10px;background:linear-gradient(100deg,#201412,#120b0a);font-size:15px;color:#e8dcc0}
+.b64 .rv64 span{margin-right:6px}.b64 .rv64 small{color:#a8937a;font-family:var(--m62)!important;font-size:11px;margin-left:6px}
+.b64 .cg64{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.b64 .cc64{background:#ffffff05;border:1px solid #ffffff12;border-radius:10px;padding:10px 12px;min-width:0}
+.b64 .cc64>b{display:block;font-family:var(--m62)!important;font-size:20px;font-weight:700;margin:2px 0 4px}
+.b64 .cc64>em{display:block;font-style:normal;font-family:var(--m62)!important;font-size:10px;font-weight:700;letter-spacing:.14em;color:#a8937a;margin-top:8px;padding-bottom:3px;border-bottom:1px solid #3a2420}
+.b64 .cr64{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:2px 0;color:#d6c4a2}.b64 .cr64 span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.b64 .cr64 b{font-family:var(--m62)!important;font-size:12.5px;white-space:nowrap}
+.b64 .ev64{font-family:var(--m62)!important;font-size:12px;color:#d6c4a2;display:flex;align-items:center;gap:7px;cursor:pointer}.b64 .fb64{display:flex;gap:10px}
+@media (prefers-reduced-motion:reduce){.nd64,.b64 .nc64{transition:none}.nd64:hover,.b64 .nc64:hover{transform:none}.nd64.hot .ni64{animation:none}}
+/* end v64 css */
 </style>
 </body>
 </html>

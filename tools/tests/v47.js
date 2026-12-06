@@ -16,10 +16,10 @@ await p.evaluate(()=>$("#cb47").click());await p.waitForTimeout(300);r=await p.e
 await p.evaluate(()=>showTab("map"));await p.waitForTimeout(200);
 /* 2. alerts: the important ones on top, the rest behind ＋ */
 r=await p.evaluate(()=>{G.alerts=[];alert({ic:"🚨",imp:1,cat:"law",title:"A raid on the corner",lines:["x"]});alert({ic:"💰",cat:"money",title:"Earnings",lines:["y"]});alert({ic:"📰",cat:"street",title:"News",lines:["z"]});
-	const vis=$$("#al47 .al").filter(n=>getComputedStyle(n).display!=="none");return {imp:vis.length,impOk:vis.every(n=>n.classList.contains("imp")),n:($("#plusN47")||{}).textContent};});
+	const vis=$$("#al47 .al").filter(n=>getComputedStyle(n).display!=="none");/* v64: the row is "Needs you" (three cards at most); reports sit behind ＋ */return {imp:vis.length,cards:$$("#need64 .nd64").length,n:($("#plusN47")||{}).textContent};});
 const al=await box("#al47"),pl=await box("#plus47");
-ok(r.imp===1&&r.impOk&&r.n==="2"&&al.t<30&&pl.vis,"along the top: the important alert; ＋ holds the 2 others");
-await p.evaluate(()=>$("#plus47").click());await p.waitForTimeout(200);r=await p.evaluate(()=>$$("#modal [data-alo]").length);ok(r===2,"＋ opens the other alerts");await p.evaluate(()=>$("#modal").classList.toggle("on",false));
+ok(r.imp===0&&r.cards>=1&&r.cards<=3&&al.t<30&&pl.vis,"along the top: Needs you ("+r.cards+" cards, no tiles) and ＋");
+await p.evaluate(()=>$("#plus47").click());await p.waitForTimeout(200);r=await p.evaluate(()=>$$("#modal [data-a64]").length);ok(r===3,"＋ opens the needs and the 3 reports");await p.evaluate(()=>$("#modal").classList.toggle("on",false));
 /* 3. the info bar */
 r=await p.evaluate(()=>({n:$$("#info47 .stat").length,ids:["sDirty","sClean","sLeg28","sUnd28","sPpl47"].every(i=>$("#info47 #"+i)),ppl:+$("#sPpl47").textContent}));const ib=await box("#info47");
 ok(r.n===5&&r.ids&&r.ppl>=1&&ib.r>2500&&ib.t<20,"top right: dirty, clean, legal name, underworld name, people ("+r.ppl+")");
