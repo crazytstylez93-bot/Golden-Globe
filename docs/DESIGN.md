@@ -766,3 +766,11 @@ Four sub-tabs: Streets (one district at a time) · Who's Who (one roster) · Rel
 - **The Path card:** between the Needs-you row and the info bar, 520 px at most; ✕ in its corner folds it to a round 54 px seal with 🎯; with too little room it is the seal by itself.
 - **Recruit:** left a 440 px column of source tiles two wide (icon, name, the number waiting; the lit one gold; a locked one dimmed with 🔒), the Recruit Well box under it; right the candidates as 96 px cards in as many columns as fit, HIRE on each, the pager top right.
 - **Sunday Mass:** a strip in the bottom line, left of the ticker; it never lies over a page.
+
+### v78 Rewards you collect, one view without page numbers (Session 32)
+- **The top row:** left the Needs-you cards and the green ＋ with its number; right, directly left of DIRTY, the **Path card in gold** (gold frame and a warm gold ground, as high as the money bar); left of it the small **🎯 MISSIONS** tab with a round number — dark and quiet at 0, green with a slow pulse when a reward waits.
+- **Reward buttons:** one green button everywhere, "🎁 REWARD"; what is finished reads "✔ Completed" in green; what is still to do carries the gold "GO →".
+- **Master Plans:** the plan chips, then one row of step tiles (the number in a circle, ✔ green when done, 🎁 when a reward waits, the gold one is the step you are on; a thin bar and "3 / 8" under the name); below it the open step: title left, the step's reward in a gold-framed box right, then its lines in columns — icon, what, have / need, the small reward, the button.
+- **Chapters:** a short explanation on top, then six cards three by two: roman number, name, "2 / 4" or SEALED, a bar, every page on its own line with what it waits for and a small bar, and the reward line at the foot.
+- **Name boxes instead of pages:** when a list is too long for the view, its names stand as a grid of small dark boxes with a gold hairline above the list; the ones on show are lit; a click shows that one. No ◀ ▶, no "1 / 2".
+- **Family tree:** the whole tree inside its parchment, no scrollbars.

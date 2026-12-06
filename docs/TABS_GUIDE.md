@@ -21,6 +21,8 @@ New sections in v26: **Board** (everything you own as boxes by place), **Conques
 
 **v77 (Session 32) — the toolbar:** every page keeps one line under its tabs: 📊 NUMBERS (the page's number cards in a drop-down panel), the filters as drop-downs, the search box. Rows of boxes and chips are gone from the top of the pages; the tables below still name each page's numbers and filters. Recruiting › Recruit: source tiles on the left, compact candidate cards on the right. Finances' sections sit in the header.
 
+**v78 (Session 32) — rewards and lists:** the main screen has the gold Path card directly left of DIRTY (a click opens the current chapter) and the small 🎯 MISSIONS tab left of it (the rewards that wait, with a number). Missions › The Path › Master Plans: every step on one row, the open step below with a reward on every line. Missions › The Path › Chapters: what a chapter is, every page with its progress, the chapter's reward. No page has page numbers any more: a list too long for the view shows its names as boxes above it.
+
 ---
 
 ## 🗺️ Map

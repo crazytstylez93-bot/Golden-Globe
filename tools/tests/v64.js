@@ -19,7 +19,7 @@ r=await p.evaluate(()=>{const d=DISTRICTS.find(x=>GEO.dist[x.id]&&x.id!=="sla"),
 	dl24().deals.push({id:"dX",sup:f,owed:12000,due:Math.floor(G.t)+2,miss:0,st:"x64"});G.req20=G.req20||[];G.req20.push({id:"rqX",d:"x",k:Object.keys(RQ_KIND)[0],n:"A favour for the parish",day:Math.floor(G.t),exp:Math.floor(G.t)+10,st:"open"});
 	for(let i=0;i<40;i++)alert({ic:"📰",imp:i%2,cat:"ops",title:"Report "+i,lines:["line"]});NC64.k="";return needs64().map(x=>x.id);});
 ok(r[0]==="debt:dX"&&r[1]==="thr:t999"&&r[2]==="loan:lnX"&&r.includes("rq:rqX"),"urgent first: debt, raid warning, missed loan … council request ("+r.slice(0,5).join(", ")+")");
-r=await row();console.log(JSON.stringify(r));ok(r.cards===3&&r.tiles===0,"a heavy alert load (40 reports, 20 red): still three cards and no tiles");ok(+r.plus===r.needs-3,"＋ counts only the other needs ("+r.plus+"), not the reports");ok(!r.cut&&r.right<r.info,"the row fits: cards whole, clear of the money bar ("+r.right+" < "+r.info+")");
+r=await row();console.log(JSON.stringify(r));ok(r.cards===3&&r.tiles===0,"a heavy alert load (40 reports, 20 red): still three cards and no tiles");{const rep=await p.evaluate(()=>G.alerts.filter(a=>!a.story).length),n=r.needs-3+rep;ok(String(r.plus)===(n>99?"99+":String(n)),"＋ counts the other needs and the reports behind it (v78): "+r.plus+" = "+(r.needs-3)+" + "+rep);}ok(!r.cut&&r.right<r.info,"the row fits: cards whole, clear of the money bar ("+r.right+" < "+r.info+")");
 await p.screenshot({path:'shots/v64_row.png',clip:{x:0,y:0,width:2560,height:260}});
 /* 3. GO and later */
 r=await p.evaluate(()=>{showTab("fin");$$("#need64 .nd64")[1].click();const a={tab:G.ui.tab,lvl:G.ui.level};$$("#need64 .nd64")[2].click();a.t2=G.ui.tab;a.s2=G.ui.sub.fin;

@@ -42,7 +42,7 @@ await p.evaluate(()=>{$("#modal #alClose").click();});await p.waitForTimeout(150
 /* 5. Codex › Encyclopedia › A–Z */
 r=await p.evaluate(()=>{$("#modal").classList.remove("on");STK32.length=0;manage("codex","A–Z");const v=$("#v-codex"),n=v.querySelectorAll(".az62x").length;v.querySelector('[data-azk62="org"]').click();const orgs=$$("#v-codex .az62x").length;
 	$('#v-codex [data-azl62="B"]').click();const b=$$("#v-codex .az62x b").every(x=>/^[^A-Za-z]*B/i.test(x.textContent));$("#v-codex .az62x")?.click();return {sub:SUBS.codex[0],n,orgs,b,file:$("#modal.on")!=null};});
-ok(r.sub==="Encyclopedia"&&r.n>100&&r.orgs>5&&r.b&&r.file,`A–Z: ${r.n} cards, ${r.orgs} organisations, the letter B filters, a card opens its file`);
+ok(r.sub==="Encyclopedia"&&r.n>20&&r.orgs>=1&&r.b&&r.file,`A–Z (v78: a long list opens on its first letter): ${r.n} cards, ${r.orgs} organisations, the letter B filters, a card opens its file`);
 /* 6. part 2: power cards, the household file, the ledger in columns, the person file's ties */
 r=await p.evaluate(()=>{$("#modal").classList.remove("on");STK32.length=0;manage("under","Rankings");const v=$("#v-under"),cards=v.querySelectorAll(".pw62").length,ops=v.querySelectorAll(".pw62 .op62").length;
 	v.querySelector('[data-pw62="hos"]').click();const hos=$$("#v-under .pw62").every(c=>/HOSTILE|COLD/.test(c.textContent));$('#v-under [data-pw62="all"]').click();$("#v-under .pw62[data-o34]").click();return {cards,ops,hos,file:!!$("#modal.on")};});

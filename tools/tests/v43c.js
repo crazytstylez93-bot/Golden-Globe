@@ -61,10 +61,10 @@ r=await p.evaluate(()=>{const keep=[G.cash,G.bank,G.dirty];G.cash=0;G.bank=0;G.d
 ok(/\br\b/.test(r.cls)&&r.same,"without the money: a red button and nothing happens");
 /* 6. Master Plans in Missions, a San Diego plan, rewards */
 await p.evaluate(()=>manage("missions","Master Plans"));await p.waitForTimeout(400);
-r=await p.evaluate(()=>{const v=$("#v-missions");return {btns:[...v.querySelectorAll("[data-mp22]")].map(b=>b.innerText),sd:!!MP22["c:San Diego"],foc:(MP22["c:San Diego"]||{}).foc,gift:v.querySelectorAll(".rw43c").length,ii:!!v.querySelector("h2 + p, .lead")};});
-console.log(JSON.stringify(r));ok(r.sd&&r.btns.some(t=>/San Diego/.test(t)),"a master plan for San Diego ("+r.foc+")");ok(r.gift>=10,"🎁 rewards shown on every step");
-r=await p.evaluate(()=>{G.ui.mp22="c:San Diego";renderPage("missions");const b0=G.bank;const step0=G.mp22.done["c:San Diego|0"];mpCheck22(true);return {done:G.mp22.done["c:San Diego|0"]!=null,was:!!step0,paid:G.bank-b0,steps:MP22["c:San Diego"].steps.length,rows:$("#v-missions").querySelectorAll("details.mp22").length};});
-console.log(JSON.stringify(r));ok(r.steps===8&&r.rows===8,"the city plan has 8 steps");ok(r.done&&r.paid>0,"step 1 done (the lab) → a reward is paid ("+r.paid+")");
+r=await p.evaluate(()=>{const v=$("#v-missions");return {btns:[...v.querySelectorAll("[data-mp22]")].map(b=>b.innerText),sd:!!MP22["c:San Diego"],foc:(MP22["c:San Diego"]||{}).foc,gift:v.querySelectorAll(".stp78[data-tip*=Reward]").length,ii:!!v.querySelector("h2 + p, .lead")};});
+console.log(JSON.stringify(r));ok(r.sd&&r.btns.some(t=>/San Diego/.test(t)),"a master plan for San Diego ("+r.foc+")");ok(r.gift>=10,"🎁 the reward is on every step of the row (v78)");
+r=await p.evaluate(()=>{G.ui.mp22="c:San Diego";renderPage("missions");const b0=G.bank;const step0=G.mp22.done["c:San Diego|0"];mpCheck22(true);/* v78: the reward waits in 🎯 MISSIONS until it is collected */const due=has78("mp:c:San Diego|0");ACT78.collect("mp:c:San Diego|0",true);return {done:G.mp22.done["c:San Diego|0"]!=null,was:!!step0,due,paid:G.bank-b0,steps:MP22["c:San Diego"].steps.length,rows:$("#v-missions").querySelectorAll(".stp78").length};});
+console.log(JSON.stringify(r));ok(r.steps===8&&r.rows===8,"the city plan has 8 steps");ok(r.done&&r.paid>0,"step 1 done (the lab) → its reward waits and is paid when collected ("+r.paid+")");
 r=await p.evaluate(()=>{const b0=G.bank;mpCheck22(true);return G.bank-b0;});ok(r===0,"a reward is paid once");
 await p.screenshot({path:'shots/v43c_plans.png'});
 /* 7. Home without the family list; 8. the chapter popup */
@@ -72,7 +72,7 @@ await p.evaluate(()=>manage("crew","Home"));await p.waitForTimeout(300);
 r=await p.evaluate(()=>({tab:G.ui.tab,flo:/florence/i.test($("#v-ops").textContent),crew:(MERGE26.crew||[]).some(x=>x[1].includes("Home"))}));
 console.log(JSON.stringify(r));ok(r.tab==="ops"&&r.flo&&!r.crew,"Home moved (v52): Operations › Estate › Our Homes, no longer in Family & Crew");
 await p.evaluate(()=>manage("dossier","Chapters"));await p.waitForTimeout(300);
-r=await p.evaluate(()=>{const c=$$(".view .ch27").filter(x=>x.offsetParent);/* v63: since v61 the chapters open in Missions › The Path */c[0].click();const m=$("#modal");const o={pop:!!m.querySelector(".ch43c"),boxes:m.querySelectorAll(".cs43c").length,bars:m.querySelectorAll(".cs43c .cqb26").length};
+r=await p.evaluate(()=>{const c=$$(".view .ch27").filter(x=>x.offsetParent);/* v63: since v61 the chapters open in Missions › The Path */c[0].click();const m=$("#modal");const o={pop:!!m.querySelector(".ch78p"),boxes:m.querySelectorAll(".cs43c").length,bars:m.querySelectorAll(".cs43c .cqb26").length};
 	$("#alClose").click();c[1].click();o.b2=$("#modal").querySelectorAll(".cs43c").length;return o;});
 console.log(JSON.stringify(r));ok(r.pop&&r.boxes===6&&r.bars===6&&r.b2===4,"a chapter opens a popup: every step, its description and a bar (6 and 4)");
 await p.screenshot({path:'shots/v43c_chapter.png'});await close();

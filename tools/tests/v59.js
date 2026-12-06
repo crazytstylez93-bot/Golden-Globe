@@ -26,8 +26,9 @@ r=await p.evaluate(()=>{manage("ops","Open Projects");const id=$("#v-ops [data-d
 ok(r.gone,"DISMISS hides the card");ok(r.tab==="ops"&&r.pop&&r.n>0,"manage(proj, My stakes) lands on Open Projects with the stakes popup");await p.evaluate(()=>$("#modal").classList.remove("on"));
 /* ---- v59: The Path ---- */
 r=await p.evaluate(()=>{renderTop();const b=$("#path59"),rc=b.getBoundingClientRect();const d0=G.dirty,u0=G.rep23.U,l0=G.lad;while(G.crew.length<5)G.crew.push("Test Man "+G.crew.length);renderTop();
-	return {pin:!!b,top:rc.top,txt:b.textContent,l0,l1:G.lad,paid:G.v59.paid,cash:G.dirty-d0,u:G.rep23.U-u0,pop:$("#modal.on h3")?.textContent||""};});
-ok(r.pin&&r.top<20,"the next step is pinned at the top of the main screen");ok(r.l1===r.l0+1&&r.paid===r.l1&&r.cash>0&&r.u>0,`a finished step pays: +${r.cash} dirty, Underworld +${r.u}, popup "${r.pop}"`);
+	/* v78: the step waits in 🎯 MISSIONS; collecting pays it and shows the popup */const held=G.dirty-d0,due=has78("path:"+l0);ACT78.collect("path:"+l0,false);
+	return {pin:!!b,top:rc.top,txt:b.textContent,l0,l1:G.lad,held,due,paid:G.v59.paid,cash:G.dirty-d0,u:G.rep23.U-u0,pop:$("#modal.on h3")?.textContent||""};});
+ok(r.pin&&r.top<20,"the next step is pinned at the top of the main screen");ok(r.due&&r.held===0,"a finished step waits to be collected (v78): nothing paid yet");ok(r.l1===r.l0+1&&r.paid===r.l1&&r.cash>0&&r.u>0,`a collected step pays: +${r.cash} dirty, Underworld +${r.u}, popup "${r.pop}"`);
 r=await p.evaluate(()=>{$("#modal").classList.remove("on");manage("missions","The Path");return {sub:G.ui.sub.missions,seals:$$("#v-missions .sl59").length,rows:$$("#v-missions .sr59").length,go:!!$("#v-missions [data-g59]")};});
 ok(r.sub==="The Path"&&r.seals>=15&&r.rows>0&&r.go,`Missions › The Path: ${r.seals} seals, ${r.rows} steps, GO`) ;
 r=await p.evaluate(()=>{$("#path59 [data-go59]").click();return G.ui.tab;});ok(r==="map","GO on the pinned card opens the place of the step ("+r+")");

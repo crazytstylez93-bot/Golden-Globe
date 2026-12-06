@@ -24517,6 +24517,248 @@ document.addEventListener("click",e=>{const t=$("#tip");if(!t||!t.classList.cont
 TUTOR["main|The toolbar"]="Every page keeps one line under its tabs: 📊 NUMBERS opens the numbers of the page (each still has its hover card and its breakdown), the drop-downs are the page's filters. ✕ on the Path card folds it to its seal.";
 /* ===== end v77 ===== */
 
+/* ===== v78: rewards you collect, the gold Path card, one view without pages (Session 32) =====
+   Owner (eight pictures): the ＋ shows how many reports wait; the Path card sits left of the money, as high as that row, in gold;
+   a click opens the current chapter (done in green, 🎁 to collect, GO for what is open); left of it a small Missions chip with
+   the number of finished goals whose reward waits; Master Plans: every step in one row, a reward per line; Chapters explained;
+   no more "1 / 2" pages anywhere — a list that does not fit becomes compact boxes on one view; the family tree never scrolls.
+   State: G.v78 {due [{id,k,i|key,d}], pp {step:1}, row {"plan|step|line":1}, ch {chapter:1}, seq, log, mig}; G.ui.mp78; numbers V78 [PROPOSED]. */
+const V78={auto:30,pw:430,row:.25,rowMin:500,chCash:20000,chResp:1,boxW:[520,400,300,230,180,150],sq:.74,sqT:.8,az:40,treePad:30,min:200};
+function v78Fix(o,old){const fresh=!o.v78,v=o.v78=o.v78||{};v.due=v.due||[];v.pp=v.pp||{};v.row=v.row||{};v.ch=v.ch||{};v.seq=v.seq||0;v.log=v.log||[];if(fresh)v.mig=1;return o;}
+{const _ns=newState;newState=function(seed){return v78Fix(_ns(seed),0);};const _up=upgrade;upgrade=function(o){return v78Fix(_up(o),1);};}
+let MC78=null,H78=0;
+function due78(x){const V=G.v78;x.id=x.k+":"+(x.k==="path"?x.i:x.key);if(V.due.some(d=>d.id===x.id))return;x.d=Math.floor(G.t);V.due.push(x);MC78=null;}
+function has78(id){return !!(G.v78&&G.v78.due.some(d=>d.id===id));}
+function rowRew78(K,i,n){let c=0;try{c=rew43c(K,i)[0][1];}catch(e){}return Math.max(V78.rowMin,Math.round(c*V78.row/Math.max(1,n)/500)*500);}
+function chRew78(i){return {cash:V78.chCash*(i+1),r:V78.chResp};}
+function chTxt78(i){const R=chRew78(i);return money(R.cash)+" dirty · +"+R.r+" respect";}
+/* everything finished whose reward waits */
+function mig78(){const V=G.v78;if(!V||!V.mig||MAPWIN)return;delete V.mig;const D=(G.story&&G.story.done)||{};CH27.forEach((c,i)=>{if(c[2].every(id=>D[id]))V.ch[i]=2;});try{Object.entries(MP22).forEach(([K,P])=>P.steps.forEach((S,i)=>mpStep22(S).it.forEach((x,j)=>{if(x.ok)V.row[K+"|"+i+"|"+j]=2;})));}catch(e){}}
+const GI78={money:"💵",drug:"📦",legal:"⚖️",under:"☠",trait:"✦",contact:"🏛️",hostage:"🔗",kill:"⚰️",intel:"🔎",recruit:"👥",car:"🚗",loyal:"♥",arm:"🔫",sci:"🔬",ci:"🌐"};
+function list78(){const day=Math.floor(G.t);if(MC78&&MC78.d===day)return MC78.L;mig78();const L=[],V=G.v78;
+	V.due.forEach(d=>{try{if(d.k==="path"){const S=LSTEPS[d.i];if(S)L.push({id:d.id,ic:S.last?"🔴":"🎯",t:"The Path · "+LADDER[S.ti].n+" — "+S.g[0],s:rewTxt59(rew59(S))});}
+		else if(d.k==="mp"){const pk=d.key.slice(0,d.key.lastIndexOf("|")),ix=+d.key.slice(d.key.lastIndexOf("|")+1),P=MP22[pk];if(P)L.push({id:d.id,ic:P.ic,t:P.n+" · step "+(ix+1)+" — "+P.steps[ix].t,s:rewTxt43c(rew43c(pk,ix)).join(" · ")});}
+		else if(d.k==="ch"){const C=CH27[d.key];if(C)L.push({id:d.id,ic:"📖",t:"Chapter "+C[0]+" — "+C[1]+" sealed",s:chTxt78(+d.key)});}}catch(e){}});
+	try{GOAL27.filter(gReady27).forEach(g=>L.push({id:"goal:"+g.id,ic:g.ic||"🥇",t:"Goal — "+gTitle27(g,gDone27(g)),s:"reward "+(((g.rw(Math.min(gDone27(g),g.x.length-1))||[]).map(r=>GI78[r[0]]||"•").join(" "))||"🎁")}));}catch(e){}
+	try{if(G.mp22)Object.entries(MP22).forEach(([K,P])=>P.steps.forEach((S,i)=>{const r=mpStep22(S);r.it.forEach((x,j)=>{const key=K+"|"+i+"|"+j;if(x.ok&&!V.row[key])L.push({id:"row:"+key,ic:"☑️",t:P.n+" · step "+(i+1)+" — "+(x.I.t||x.I.n||"line "+(j+1)),s:money(rowRew78(K,i,r.all))+" clean",small:1});});}));}catch(e){}
+	MC78={d:day,L};return L;}
+/* collecting */
+let PY78=null,GV78=null;
+function rcpt78(title,lines){if(MAPWIN||Q13>0)return;pop62("rc78",{ic:"🎁",kick:"REWARD COLLECTED",title:esc(title),body:`<div class="rc78"><span class="st78">PAID</span>${lines.map(l=>li62({ic:"✔",t:esc(l),lv:"green"})).join("")}</div>`,w:620,cls:"rcp78",foot:"<span></span>"+btn62("Close","","cl78")});const c=$("#cl78");if(c)c.onclick=()=>$("#alClose").click();try{flash68();}catch(e){}}
+const ACT78={
+	collect(id,quiet){const V=G.v78,k=id.slice(0,id.indexOf(":")),key=id.slice(id.indexOf(":")+1),drop=()=>{V.due=V.due.filter(d=>d.id!==id);MC78=null;};
+		if(k==="path"){const i=+key,S=LSTEPS[i];drop();if(!S||V.pp[i]){if(!quiet)after78();return;}V.pp[i]=1;PY78(S,true);if(!quiet){after78();try{show59(S);flash68();}catch(e){console.warn("v78",e);}return;}}
+		else if(k==="mp"){const pk=key.slice(0,key.lastIndexOf("|")),ix=+key.slice(key.lastIndexOf("|")+1),P=MP22[pk];if(!has78(id))return;drop();if(!P)return;const R=rew43c(pk,ix);GV78(R);const T=rewTxt43c(R);V.log.unshift({d:Math.floor(G.t),t:P.n+" step "+(ix+1),x:T.join(", ")});if(!quiet)rcpt78(P.n+" · step "+(ix+1),T);}
+		else if(k==="ch"){if(!has78(id))return;drop();const R=chRew78(+key),C=CH27[+key];G.dirty+=R.cash;G.rep.respect=(G.rep.respect||0)+R.r;V.log.unshift({d:Math.floor(G.t),t:"Chapter "+(C?C[0]:key),x:chTxt78(+key)});if(!quiet)rcpt78("Chapter "+(C?C[0]+" — "+C[1]:key)+" sealed",[money(R.cash)+" dirty cash",'+'+R.r+" respect"]);}
+		else if(k==="goal"){MC78=null;try{claim27(key);}catch(e){console.warn("v78 goal",e);}}
+		else if(k==="row"){const [K,i,j]=key.split("|"),P=MP22[K],S=P&&P.steps[+i];if(!S||V.row[key])return;const r=mpStep22(S);if(!r.it[+j]||!r.it[+j].ok)return;V.row[key]=1;const c=rowRew78(K,+i,r.all);G.bank+=c;MC78=null;if(!quiet)toast("🎁 "+money(c)+" clean — "+(r.it[+j].I.t||"line done"));}
+		if(V.log.length>80)V.log.length=80;if(!quiet)after78();},
+	all(){let n=0;for(let k=0;k<6;k++){MC78=null;const L=list78().slice();if(!L.length)break;L.forEach(x=>{try{ACT78.collect(x.id,true);n++;}catch(e){console.warn("v78",e);}});}MC78=null;try{$("#modal").classList.remove("on");}catch(e){}toast("🎁 "+n+" reward"+(n===1?"":"s")+" collected.");after78();}};
+function after78(){MC78=null;try{renderTop();}catch(e){}try{if(G.ui.tab==="missions")renderPage("missions");}catch(e){}const p=$("#modal.on .ms78p");if(p)try{ms78raw(1);}catch(e){}const c=$("#modal.on .ch78p");if(c)try{chRaw78(+c.dataset.i,1);}catch(e){}const w=$("#modal.on .w59 .cc59");if(w&&w.dataset.ti!=null)try{w.innerHTML=chap59(+w.dataset.ti);w.querySelectorAll("[data-g59]").forEach(b=>b.onclick=()=>{$("#modal").classList.remove("on");go59(b.dataset.g59);});}catch(e){}}
+function do78(k,...a){if(MAPWIN){post(window.opener,{gg:"cmd",c:"act78",a:[k,...a]});toast("Collected on the management screen.");return;}const f=ACT78[k];if(f)return f(...a);}
+CMDS.act78=(k,...a)=>{const f=ACT78[k];if(f)return f(...a);};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-c78]");if(!b)return;e.preventDefault();e.stopPropagation();const id=b.dataset.c78;if(id==="all")do78("all");else do78("collect",id);},true);
+/* the Path: a finished step waits to be collected (main window; sims in quiet13 pay at once) */
+{const _py=pay59;PY78=_py;pay59=function(S,quiet){if(MAPWIN||!G.v78||Q13>0)return _py.apply(this,arguments);const i=LSTEPS.indexOf(S);if(i<0)return _py.apply(this,arguments);if(G.v78.pp[i])return;due78({k:"path",i});try{renderTop();}catch(e){}};}
+/* the master plans: a finished step waits as well */
+{const _g=give43c;GV78=_g;give43c=function(R){if(H78)return;return _g.apply(this,arguments);};
+ const _al=alert;alert=function(a){if(H78&&a&&/^Reward — /.test(a.title||""))return;return _al.apply(this,arguments);};
+ const _mc=mpCheck22;mpCheck22=function(quiet){if(MAPWIN||!G.mp22||!G.v43c||!G.v78||Q13>0)return _mc.apply(this,arguments);const b0=Object.assign({},G.v43c.mpPaid);H78=1;let r;try{r=_mc.apply(this,arguments);}finally{H78=0;}
+	Object.keys(G.v43c.mpPaid).forEach(k=>{if(!b0[k])due78({k:"mp",key:k});});return r;};}
+/* the story chapters; old saves start with what is already done counted as collected */
+function scan78(){const V=G.v78;if(!V||MAPWIN)return;const D=(G.story&&G.story.done)||{};
+	mig78();
+	CH27.forEach((c,i)=>{if(!V.ch[i]&&c[2].every(id=>D[id])){V.ch[i]=1;due78({k:"ch",key:i});}});
+	const day=Math.floor(G.t);V.due.filter(d=>day-d.d>=V78.auto).forEach(d=>{try{ACT78.collect(d.id,true);V.log.unshift({d:day,t:"collected by the Consigliere",x:d.id});}catch(e){}});MC78=null;}
+{const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);try{scan78();}catch(e){console.warn("v78",e);}return r;};}
+
+/* ---------- the top row: ＋ with its count, the Missions chip, the gold Path card ---------- */
+function chip78(){if((MAPWIN&&!window.PAR75)||!document.body.classList.contains("v47"))return null;let b=$("#ms78");if(!b){b=document.createElement("button");b.id="ms78";document.body.appendChild(b);b.onclick=()=>{$("#tip").style.display="none";ms78();};}
+	let n=0;try{n=list78().length;}catch(e){}const k=String(n);if(b.dataset.k!==k){b.dataset.k=k;b.innerHTML=`<span>🎯</span><b>MISSIONS</b>${n?`<i>${n>99?"99+":n}</i>`:""}`;b.classList.toggle("has",n>0);b.dataset.tip=n?n+" finished goal"+(n===1?"":"s")+": the reward waits. Click to collect.":"Missions: nothing waits to be collected. Click for the list.";}return b;}
+function place78(){const P=$("#path59"),I=$("#info47"),A=$("#al47");if(!P||!I||!A)return;const M=chip78();let fold=!!(G&&G.ui&&G.ui.pc77);
+	if(!P.querySelector(".px77")&&P.firstChild)P.insertAdjacentHTML("beforeend",`<button class="px77" data-tip="Fold the Path card to its seal. A click on the seal opens it again.">✕</button>`);
+	const ir=I.getBoundingClientRect(),ar=A.getBoundingClientRect();if(M)M.classList.remove("sm");let mw=M?M.offsetWidth+8:0,room=Math.floor(ir.left-10-(ar.right+10)-mw);
+	/* little room: first the chip loses its word, then the card its small lines, and only then it folds to the seal */
+	if(M&&room<V78.min){M.classList.add("sm");mw=M.offsetWidth+8;room=Math.floor(ir.left-10-(ar.right+10)-mw);}
+	const tight=room<V78.min;if(tight)fold=true;const w=fold?V77.seal:Math.min(room,V78.pw);P.classList.toggle("nar78",!fold&&w<330);
+	P.classList.toggle("min77",fold);P.classList.toggle("auto77",tight);P.classList.toggle("off67",room<V77.seal);P.classList.add("g78");
+	const x=Math.round(ir.left-10-w),top=Math.round(ir.top),h=Math.round(ir.height);P.style.left=x+"px";P.style.width=w+"px";P.style.top=top+"px";P.style.height=h+"px";
+	if(M){M.style.left=Math.round(x-8-M.offsetWidth)+"px";M.style.top=top+"px";M.style.height=h+"px";M.style.visibility=x-8-M.offsetWidth<ar.right+4?"hidden":"";}
+	if(!RO77&&typeof ResizeObserver==="function"){RO77=new ResizeObserver(()=>{try{place77();}catch(e){}});RO77.observe(A);RO77.observe(I);}}
+place77=place78;path67=place78;
+{const _d=draw64;draw64=function(){const r=_d.apply(this,arguments);try{const L=needs64(),more=Math.max(0,L.length-V64.max),rep=(G.alerts||[]).filter(a=>!a.story).length,n=more+rep,pn=$("#plusN47"),pl=$("#plus47");
+		if(pn){pn.textContent=n?(n>99?"99+":n):"";pn.style.display=n?"":"none";}if(pl)pl.dataset.tip47=(more?more+" more need"+(more>1?"":"s")+" you · ":"")+rep+" report"+(rep===1?"":"s")+" behind ＋";}catch(e){}return r;};}
+/* a click on the card opens the current chapter */
+document.addEventListener("click",e=>{const p=e.target.closest&&e.target.closest("#path59");if(!p||e.defaultPrevented||e.target.closest("[data-go59],.px77")||p.classList.contains("min77"))return;e.stopPropagation();e.preventDefault();$("#tip").style.display="none";const c=cur59();if(MAPWIN){manage("missions","The Path");return;}if(c)chPop59(c.S.ti);else manage("missions","The Path");},true);
+{const _cp=chPop59;chPop59=function(ti){const r=_cp.apply(this,arguments);try{const w=$("#modal .w59 .cc59");if(w)w.dataset.ti=ti;}catch(e){}return r;};}
+/* the chapter popup: done in green, 🎁 to collect, GO for everything still open */
+chap59=function(ti){const T=LADDER[ti],cur=G.lad||0;return T.steps.map((s,si)=>{const idx=LSTEPS.findIndex(x=>x.ti===ti&&x.si===si),S=LSTEPS[idx],R=rew59(S);let v=0,n=1;try{[v,n]=s[1]();}catch(e){}const due=has78("path:"+idx),st=idx<cur?"d":idx===cur?"n":v>=n?"m":"";
+	const end=st==="d"?(due?`<button class="btn g78b" data-c78="path:${idx}">🎁 REWARD</button>`:`<span class="ok78">✔ Completed</span>`):st==="m"?`<span class="ok78" data-tip="Done already. It pays when the steps before it are done.">✔ Done</span>`:`<button class="btn gold" data-g59="${esc(s[0])}">GO →</button>`;
+	return `<div class="sr59 ${st==="m"?"d":st} ${due?"du78":""}"><i>${st==="d"||st==="m"?"✔":st==="n"?"▶":"·"}</i><div><b>${esc(s[0])}</b><div class="pb59"><i style="width:${st==="d"?100:Math.round(clamp(v/Math.max(1,n),0,1)*100)}%"></i></div><span>${st==="d"?"done":(n>=1000?money(Math.min(v,n))+" / "+money(n):Math.min(v,n)+" / "+n)}</span></div><em>${esc(rewTxt59(R))}${S.last?" · 🔴 seal":""}</em>${end}</div>`;}).join("");};
+/* the Missions chip: what is finished and waits */
+function ms78raw(noPush){const L=list78(),c=cur59(),big=L.filter(x=>!x.small),sm=L.filter(x=>x.small);
+	const row=x=>li62({ic:x.ic,t:esc(x.t),s:esc(x.s),lv:"green",v:`<button class="btn g78b" data-c78="${esc(x.id)}">🎁 COLLECT</button>`});
+	const body=`${k62("Finished · the reward waits · "+L.length)}${L.length?big.map(row).join("")+(sm.length?`<div class="sm78">${sm.slice(0,12).map(row).join("")}${sm.length>12?`<p class="e64">＋ ${sm.length-12} more plan lines — "Collect all" takes them too.</p>`:""}</div>`:""):`<p class="e64">🕊️ Nothing waits. Finished goals show here with their reward.</p>`}
+		${c?k62("Now")+li62({ic:"🎯",t:esc(c.S.g[0]),s:"The Path · "+esc(c.T.n)+" · step "+(c.si+1)+"/"+c.ns+" · "+esc(rewTxt59(rew59(c.S))),lv:"gold",v:btn62("Chapter","gd62","ch78")}):""}`;
+	const m=pop62("ms78",{ic:"🎯",kick:"THE MAIN SCREEN",title:"Missions "+ii(TUTOR["main|Missions"]),body,w:900,cls:"ms78p",foot:(L.length>1?`<button class="btn62 gd62" data-c78="all">🎁 Collect all · ${L.length}</button>`:"<span></span>")+btn62("Goals","","go78g")+btn62("Master Plans","","go78m")+btn62("Close","","cl78")},noPush);
+	const on=(id,f)=>{const b=$("#"+id);if(b)b.onclick=f;};on("cl78",()=>$("#alClose").click());on("ch78",()=>{if(c)chPop59(c.S.ti);});on("go78g",()=>{$("#modal").classList.remove("on");manage("missions","Goals");});on("go78m",()=>{$("#modal").classList.remove("on");manage("missions","Master Plans");});}
+let ms78=stack32(()=>ms78raw(),()=>"ms78");
+{const _rt=renderTop;renderTop=function(){const r=_rt.apply(this,arguments);try{place78();}catch(e){}return r;};}
+TUTOR["main|Missions"]="Whatever you finish waits here with its reward: a step of the Path, a step or a line of a master plan, a goal, a sealed chapter of the story. The number on the chip is how many wait. COLLECT pays it; what you leave for 30 days the Consigliere collects for you [PROPOSED].";
+
+/* ---------- Master Plans: every step on one row, the open step below with a reward on every line ---------- */
+function val78(x){const f=(a)=>typeof a==="number"&&x.v[1]>=1000?money(a):a;return f(x.v[0])+" / "+f(x.v[1]);}
+function mpPage78(){mpCities43c();mig78();let K=G.ui.mp22||"la";if(!MP22[K])K=G.ui.mp22="la";const P=MP22[K],V=G.v78,U=(G.ui.mp78=G.ui.mp78||{}),R=P.steps.map(mpStep22),D=G.mp22.done,N=P.steps.length,
+		dn=P.steps.filter((S,i)=>D[K+"|"+i]!=null).length,now=P.steps.findIndex((S,i)=>D[K+"|"+i]==null);
+	let sel=U[K];if(sel==null||sel<0||sel>=N)sel=now<0?N-1:now;
+	let h=head10("missions","Missions","The master plans: one for Los Angeles, one for the state, and one for every city we enter. Every line pays when it is in place, every step pays when all its lines are.");
+	h+=`<div class="v12f">${Object.entries(MP22).map(([k,p])=>`<button class="btn ${K===k?"gold":"ghost"}" data-mp22="${esc(k)}">${p.ic} ${esc(p.n)} (${p.steps.filter((S,i)=>D[k+"|"+i]!=null).length}/${p.steps.length})</button>`).join("")}</div>`;
+	h+=sum10([card10(P.ic,"Steps done",dn+" / "+N),card10("☑️","Lines in place",R.reduce((t,r)=>t+r.done,0)+" / "+R.reduce((t,r)=>t+r.all,0)),card10("➡️","Next step",now<0?"— all done —":(now+1)+". "+esc(P.steps[now].t)),card10("🎁","Rewards waiting",list78().filter(x=>/^(mp|row):/.test(x.id)).length)]);
+	h+=`<p class="lead"><b>${esc(P.n)}</b> — ${esc(P.sub)} ${ii(TUTOR["missions|Master Plans"])}</p>`;
+	h+=`<div class="sr78" style="--n:${N}">${P.steps.map((S,i)=>{const r=R[i],d=D[K+"|"+i]!=null,due=has78("mp:"+K+"|"+i),rw=r.it.filter((x,j)=>x.ok&&!V.row[K+"|"+i+"|"+j]).length;
+		return `<button class="stp78 ${d?"d":i===now?"n":""} ${i===sel?"on":""} ${due||rw?"du":""}" data-st78="${i}" data-tip="${esc("Step "+(i+1)+": "+S.t+" — "+r.done+" of "+r.all+" lines in place. Reward: "+rewTxt43c(rew43c(K,i)).join(" · ")+(due?" — waits to be collected.":""))}"><i>${due?"🎁":d?"✔":i+1}</i><b>${esc(S.t)}</b><span class="pb78"><u style="width:${Math.round(r.done/Math.max(1,r.all)*100)}%"></u></span><em>${r.done} / ${r.all}${rw?" · 🎁 "+rw:""}</em></button>`;}).join("")}</div>`;
+	const S=P.steps[sel],r=R[sel],d=D[K+"|"+sel]!=null,due=has78("mp:"+K+"|"+sel),rr=rowRew78(K,sel,r.all),cols=Math.max(1,Math.ceil(r.all/12)),per=Math.ceil(r.all/cols);
+	const line=(x,j)=>{const key=K+"|"+sel+"|"+j,got=!!V.row[key];return `<div class="rl78 ${x.ok?(got?"c":"r"):""}"><i>${x.ok?"✅":"⬜"}</i><b>${esc(x.I.t)}</b><span>${val78(x)}</span><em>${money(rr)}</em>${x.ok?(got?`<span class="ok78">✔ Completed</span>`:`<button class="btn g78b" data-c78="row:${esc(key)}">🎁 REWARD</button>`):`<button class="btn gold" data-mpgo22="${sel}|${j}">GO →</button>`}</div>`;};
+	h+=`<div class="sp78 ${d?"d":""}"><div class="sh78"><div><span class="k78">STEP ${sel+1} OF ${N}${d?" · DONE "+fmtDate(D[K+"|"+sel],1):sel===now?" · THE STEP YOU ARE ON":""}</span><b>${esc(S.t)}</b><i>${esc(S.o||"")}</i></div>
+		<div class="rwb78"><span class="k78">REWARD FOR THE WHOLE STEP</span><b>${rewTxt43c(rew43c(K,sel)).join(" · ")}</b>${due?`<button class="btn g78b" data-c78="mp:${esc(K+"|"+sel)}">🎁 COLLECT THE REWARD</button>`:d?`<span class="ok78">✔ Completed · collected</span>`:`<span class="wt78">pays when all ${r.all} lines are in place (${r.done} now)</span>`}</div></div>
+		<div class="ln78" style="--c:${cols}">${Array.from({length:cols},(_,c)=>`<div class="lc78"><div class="rl78 hd"><i></i><b>WHAT</b><span>HAVE / NEED</span><em>REWARD</em><u></u></div>${r.it.slice(c*per,(c+1)*per).map((x,j)=>line(x,c*per+j)).join("")}</div>`).join("")}</div></div>`;
+	return h;}
+function mpBind78(){$$("[data-mp22]").forEach(b=>b.onclick=()=>{G.ui.mp22=b.dataset.mp22;renderPage("missions");});
+	$$("[data-st78]").forEach(b=>b.onclick=()=>{(G.ui.mp78=G.ui.mp78||{})[G.ui.mp22||"la"]=+b.dataset.st78;$("#tip").style.display="none";renderPage("missions");});
+	$$("[data-mpgo22]").forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.mpgo22.split("|").map(Number),P=MP22[G.ui.mp22||"la"],x=P&&mpItems22(P.steps[i])[j];if(x)mpGo22(x.go);});}
+extPage26("missions","Master Plans",mpPage78,mpBind78);
+TUTOR["missions|Master Plans"]="A master plan is a road of steps; a step is a list of lines (own this, hold that, know him).\nThe row on top holds every step of the plan: ✔ done, the gold one is the step you are on, 🎁 a reward waits. Click a step to see its lines.\nEvery line pays a small sum the moment it is in place (🎁 REWARD on the line) [PROPOSED: a quarter of the step's money, shared over its lines]. The whole step pays the big reward when all its lines are in place.\nGO opens the place where the line is done. Whatever waits is also behind 🎯 MISSIONS on the main screen.";
+
+/* ---------- Chapters: what a chapter is, how far each page is, what it pays ---------- */
+function pgT78(id){const ev=STORY.find(e=>e.id===id);let t=id;try{t=ev?(typeof ev.title==="function"?ev.title({}):ev.title):id;}catch(e){}return t||id;}
+function pgP78(id){const D=(G.story&&G.story.done)||{},H=CHH43C[id]||["It comes when the story calls for it.",null];let p=D[id]?1:0;if(!D[id]&&H[1]){try{const v=H[1]();p=clamp(v[0]/v[1],0,1);}catch(e){}}return {d:D[id],h:H[0],has:!!H[1],p};}
+function chRw78(i,full){const V=G.v78,due=has78("ch:"+i);return `<div class="rw78c ${due?"du":V.ch[i]?"c":""}"><span>🎁 ${esc(chTxt78(i))}</span>${due?`<button class="btn g78b" data-c78="ch:${i}">🎁 COLLECT</button>`:V.ch[i]?`<span class="ok78">✔ ${V.ch[i]===2?"Sealed before rewards came":"Collected"}</span>`:`<em>pays when the chapter is sealed</em>`}</div>`;}
+const EX78="The story of Luis is told in scenes that pop up while you play: the pages. Six chapters hold them. A page opens by itself when the game reaches what it waits for — the line under every page says what that is and how far you are. When every page of a chapter is read, the chapter is sealed and pays its reward.";
+function chapPage78(){mig78();const D=(G.story&&G.story.done)||{};let h=head10("dossier","Dossier","The chapter book: your story so far, sealed chapter by chapter — and what opens the next page.");
+	const done=CH27.filter(c=>c[2].every(id=>D[id])).length,all=CH27.reduce((t,c)=>t+c[2].length,0),rd=CH27.reduce((t,c)=>t+c[2].filter(id=>D[id]).length,0);
+	h+=sum10([card10("📖","Chapters sealed",done+" / "+CH27.length),card10("✉️","Pages read",rd+" / "+all),card10("🎁","Rewards waiting",G.v78.due.filter(d=>d.k==="ch").length)]);
+	h+=`<p class="lead ex78"><b>How it works.</b> ${EX78} Collect it on the chapter's card or from 🎯 MISSIONS on the main screen. ${ii(TUTOR["missions|Chapters"])}</p>`;
+	h+=`<div class="chg78">${CH27.map(([no,n,ids,how],i)=>{const k=ids.filter(id=>D[id]).length,full=k===ids.length,nx=ids.findIndex(id=>!D[id]);
+		return `<div class="ch27 ch78 ${full?"sld78":k?"open":""}" data-tip="Click for the chapter's pages, one by one."><div class="hd78"><span class="chn27">${no}</span><div><b>${esc(n)}</b><span>${esc(how)}</span></div><em>${full?"SEALED":k+" / "+ids.length}</em></div><div class="cqb26"><i style="transform:scaleX(${(k/ids.length).toFixed(2)})"></i></div>
+			<div class="pl78">${ids.map((id,j)=>{const q=pgP78(id),st=q.d?"d":j===nx?"n":"";return `<div class="cp78 ${st}"><i>${q.d?"✔":j===nx?"▶":j+1}</i><b>${esc(pgT78(id))}</b><span>${q.d?"read"+(typeof q.d==="number"&&q.d>1?" · "+fmtDate(q.d,1):""):esc(q.h)+(q.has?" · "+Math.round(q.p*100)+"%":"")}</span>${!q.d&&q.has?`<u><s style="width:${Math.round(q.p*100)}%"></s></u>`:""}</div>`;}).join("")}</div>${chRw78(i)}</div>`;}).join("")}</div>`;
+	return h;}
+extPage26("dossier","Chapters",chapPage78,()=>{$$(".view .ch78").forEach((el,i)=>{el.onclick=()=>chapPop43c(i);});});
+TUTOR["missions|Chapters"]=TUTOR["dossier|Chapters"]=EX78+"\nA sealed chapter pays dirty money and respect: chapter I $20,000, each later chapter $20,000 more [PROPOSED]. ✔ is a page you have read, ▶ the page that comes next with how far it is, a number a page that waits behind it.";
+function chRaw78(i,noPush){const C=CH27[i];if(!C)return;const [no,n,ids,how]=C,D=(G.story&&G.story.done)||{},k=ids.filter(id=>D[id]).length,nx=ids.findIndex(id=>!D[id]);
+	const box=(id,j)=>{const q=pgP78(id);return `<div class="cs43c ${q.d?"done":j===nx?"part":""}"><span class="cn43c">${q.d?"✔":j+1}</span><b>${esc(pgT78(id))}</b><p>${esc(q.h)}</p><div class="cqb26"><i style="transform:scaleX(${q.p.toFixed(2)})"></i></div><span class="small">${q.d?"✅ read"+(typeof q.d==="number"&&q.d>1?" · "+fmtDate(q.d,1):""):j===nx?(q.has?"▶ next · "+Math.round(q.p*100)+"%":"▶ next"):"⏳ waits on the page before"}</span></div>`;};
+	const m=pop62("ch78:"+i,{ic:"📖",kick:"CHAPTER "+no+" · "+k+" / "+ids.length+" PAGES"+(k===ids.length?" · SEALED":""),title:esc(n),body:`<p class="ex78p">${esc(how)}</p><div class="cg43cp">${ids.map(box).join("")}</div>${k62("The reward")}${chRw78(i)}<p class="ex78p sm">${esc(EX78)}</p>`,w:1100,cls:"ch78p",foot:"<span></span>"+btn62("Close","","cl78")},noPush);
+	const p=m.querySelector(".ch78p");if(p)p.dataset.i=i;const c=$("#cl78");if(c)c.onclick=()=>$("#alClose").click();}
+chapPop43c=stack32(i=>chRaw78(i),i=>"ch78:"+i);
+
+/* ---------- no more pages: a list that does not fit is drawn smaller, or becomes boxes on one view ----------
+   Owner: "stop using 1/2 page or 1/3 … find a way to place it on one page".  pages71 (v71) turned pages with ◀ 2 / 7 ▶.
+   Now: 1. the list is drawn a little smaller if that is enough (V78.sq);  2. otherwise every item gets a small box above the list
+   (name + one or two values, the whole row in the hover card) and the list itself shows the items from the clicked box on, as many as fit.
+   Every item is on the view; a click on a box brings its full row. The wheel moves the window. Nothing has a page number. */
+function txt78(c){if(!c)return "";let k=c;if(c.querySelector&&c.querySelector("button,select,input,textarea,.ii,svg,script,style")){k=c.cloneNode(true);k.querySelectorAll("button,select,input,textarea,.ii,svg,script,style").forEach(x=>x.remove());}return (k.textContent||"").replace(/\s+/g," ").trim();}
+function lab78(e){if(e._l78)return e._l78;let t="",x="",tip="",ic="";
+	if(e.tagName==="TR"){const T=[...e.cells].map(txt78);let ni=T.findIndex(s=>/[A-Za-zÀ-ÿ]{3}/.test(s));if(ni<0)ni=T.findIndex(s=>s);if(ni<0)ni=0;t=T[ni]||"";
+		for(let i=0;i<ni;i++)if(T[i]&&T[i].length<=3&&!/^\d+$/.test(T[i])){ic=T[i];break;}
+		const X=[];for(let i=ni+1;i<T.length&&X.length<2;i++)if(T[i]&&T[i].length<=16)X.push(T[i]);x=X.join(" · ");
+		const tb=e.closest("table"),H=tb&&tb.tHead&&tb.tHead.rows.length?(tb._h78=tb._h78||[...tb.tHead.rows[tb.tHead.rows.length-1].cells].map(txt78)):[];
+		tip=T.map((s,i)=>s?(H[i]&&H[i]!==s?H[i]+": ":"")+s:"").filter(Boolean).join(" · ");}
+	else if(e.matches("table,.tw")&&!(e.previousElementSibling&&e.previousElementSibling.matches("h3,h4,h5,.h62,.k62"))){const th=[...e.querySelectorAll("thead th")].map(txt78).filter(Boolean);t=th.slice(0,3).join(" · ")||"Table";tip=th.join(" · ");}
+	else if(e.previousElementSibling&&e.previousElementSibling.matches("h3,h4,h5,.h62,.k62")&&!e.matches("details")){t=txt78(e.previousElementSibling);tip=t;}
+	else{let h=e.matches("summary,h3,h4")?e:null;if(!h)for(const q of [":scope > summary b",":scope > .fh59a b",":scope > summary",":scope > .fh59a","h3","h4","h5",".az62h b","b","strong"]){h=e.querySelector(q);if(h)break;}t=txt78(h)||txt78(e);const p=e.querySelector(".pill,.c62");x=p&&p!==h?txt78(p):"";if(x.length>18||x===t)x="";tip=txt78(e);}
+	if(t.length>46)t=t.slice(0,45)+"…";if(tip.length>300)tip=tip.slice(0,299)+"…";
+	const c=" "+(e.className||"")+" ",st=/ (done|seal|ok) /.test(c)?"d":/ (now|rdy|warn) /.test(c)?"n":/ (lk|dead|off|lock) /.test(c)?"k":"";
+	return e._l78={t:(ic?ic+" ":"")+(t||"—"),x,tip,st};}
+function box78(v,K,C,items){if(C.tagName==="TBODY"){items.forEach(e=>e.classList.remove("h71"));items=items.filter(e=>!(e.querySelector("th")&&!e.querySelector("td")));if(!items.length)return [false,1,null];}
+	const tb=C.tagName==="TBODY",host=tb?(C.closest(".tw")||C.closest("table")):C===v?items[0]:C,N=items.length,t=K.split("|")[0],H=v.clientHeight;
+	let g=[...v.querySelectorAll(".bx78")].find(x=>x.dataset.k===K);if(g)g.remove();g=document.createElement("div");g.className="pg71 bx78";g.dataset.k=K;host.parentNode.insertBefore(g,host);
+	let first=clamp(P71[K]||0,0,N-1);P71[K]=first;
+	g.innerHTML=items.map((e,i)=>{const l=lab78(e);return `<button data-b78="${i}" class="${l.st}" data-tip="${esc(l.tip)}"><b>${esc(l.t)}</b>${l.x?`<span>${esc(l.x)}</span>`:""}</button>`;}).join("")+`<em class="mo78" hidden></em>`;
+	const B=[...g.querySelectorAll("[data-b78]")],show=(a,n)=>items.forEach((e,i)=>e.classList.toggle("h71",i<a||i>=a+n)),fits=()=>over71(v)<=2,W=V78.boxW;
+	let ok=false;show(first,1);
+	/* the box is as wide as the names need (the 85th longest), the values join when there is room; narrower when the boxes would take over the view */
+	const LN=items.map(e=>lab78(e).t.length).sort((p,q)=>p-q),XN=items.map(e=>lab78(e).x.length).sort((p,q)=>p-q),nn=LN[Math.floor((N-1)*.85)]*7.3+26,xn=XN[Math.floor((N-1)*.85)]*6.2+12;
+	const cand=W.filter(w=>w>=nn),w0=cand.length?cand[cand.length-1]:W[0],start=W.filter(w=>w>=nn+xn).length?W.filter(w=>w>=nn+xn).pop():w0;
+	for(const lim of [.36,.5,2]){for(const w of W.filter(w=>w<=start)){g.style.setProperty("--w",w+"px");g.classList.toggle("nx",w<nn+xn-20);if(fits()&&g.offsetHeight<=H*lim){ok=true;break;}}if(ok)break;}
+	if(!ok){g.style.setProperty("--w",W[W.length-1]+"px");
+		if(g.offsetHeight>H*.6){/* more boxes than a view holds: as many as fit, and the count of the rest */
+			const mo=g.querySelector(".mo78");mo.hidden=false;const cut=n=>{B.forEach((b,i)=>b.hidden=i>=n);mo.textContent="＋ "+(N-n)+" more — narrow the list with the search or a filter";};
+			let lo=1,hi=N;while(lo<hi){const m=Math.ceil((lo+hi)/2);cut(m);if(g.offsetHeight<=H*.5)lo=m;else hi=m-1;}cut(lo);if(first>=lo){first=0;P71[K]=0;show(0,1);}}
+		else for(const w of W.filter(w=>w<=w0)){g.style.setProperty("--w",w+"px");g.classList.add("nx");if(g.offsetHeight<=H*.22)break;}
+		ok=fits();}
+	if(!ok&&C!==v&&!tb&&items[first]){show(first,1);const iw=items[first].offsetWidth,hw=host.parentNode.clientWidth;if(iw&&iw<=hw*.42){g.classList.add("sd78");g.style.width=Math.floor(hw-iw-28)+"px";if(getComputedStyle(C).display==="block")C.classList.add("bfc78");for(const w of W.filter(w=>w<=w0)){g.style.setProperty("--w",w+"px");if(g.offsetHeight<=Math.max(items[first].offsetHeight,H*.3))break;}ok=fits();}}
+	if(!ok&&C!==v&&!tb&&!C.dataset.z71&&items[first]){show(first,1);const o=over71(v),h=items[first].offsetHeight,f=(h-o-6)/h;if(f>=V78.sq&&f<1){for(const q of [f,f-.04]){C.style.zoom=q.toFixed(3);C.dataset.z71="z";if(fits()){ok=true;break;}}if(!ok){C.style.zoom="";delete C.dataset.z71;}}}
+	let a=first,n=1;
+	if(ok){let lo=1,hi=N-first;while(lo<hi){const m=Math.ceil((lo+hi)/2);show(first,m);if(fits())lo=m;else hi=m-1;}n=lo;
+		if(first+n>=N&&first>0){let l2=0,h2=first;while(l2<h2){const m=Math.floor((l2+h2)/2);show(m,N-m);if(fits())h2=m;else l2=m+1;}a=l2;n=N-a;}
+		show(a,n);}
+	if(n===1&&N>1){const it=items[a],hd=it&&it.querySelector(":scope > .fh59a, :scope > summary");if(hd&&!hd.querySelector("select,input,button:not(.ii)")&&(!it.matches("details")||it.open)){hd.classList.add("h71");ok=fits();}}
+	const go=i=>{i=clamp(i,0,N-1);const it=items[i],fh=it&&it.querySelector(":scope > .fh59a"),ar=fh&&fh.querySelector("i");if(i===P71[K]&&!(it&&it.matches("details:not([open])")))return;P71[K]=i;if(it&&it.matches("details:not([open])"))it.open=true;const x=K.lastIndexOf("#"),base=K.slice(0,x+1),lv=+K.slice(x+1);Object.keys(P71).forEach(k=>{if(k.startsWith(base)&&+k.slice(x+1)>lv)delete P71[k];});if(ar&&ar.textContent.trim()==="▸"){fh.click();return;}fit71(t,1);};
+	B.forEach((b,i)=>{b.classList.toggle("on",i>=a&&i<a+n);b.classList.toggle("cur",i===first);b.onclick=ev=>{ev.stopPropagation();const tp=$("#tip");if(tp)tp.style.display="none";go(i);};});
+	let last=0;const Wh=C===v?v:host;Wh.dataset.w71=1;Wh.onwheel=e=>{if(e.ctrlKey)return;e.stopPropagation();e.preventDefault();const q=performance.now();if(q-last<V71.wheelMs)return;last=q;go(e.deltaY>0?Math.min(N-1,a+n):Math.max(0,a-n));};
+	return [ok&&fits(),n,items[first]];}
+const LEAF78=".cc59,.pc59a,.v9cand,.li62,.gl27,.cd65,.cs43c,.ch27,.stp78,.rl78,.pw62,.az62x,.wc66,.card65";
+pages71=function(v,K,C,items){items.forEach(e=>e.classList.remove("h71"));if(over71(v)<=2)return [true,items.length,items[0]];
+	/* never inside a single card: its lines are not a list */
+	if(C!==v&&C.tagName!=="TBODY"&&(C.closest(LEAF78)||(C.offsetHeight<=300&&items.every(e=>e.offsetHeight<56))))return [true,items.length,items[0]];
+	const tb=C.tagName==="TBODY",Z=tb?C.closest("table"):C===v?null:C;
+	if(Z&&!Z.dataset.z71){const o=over71(v),H=Z.offsetHeight,f=(H-o-8)/H,min=tb?V78.sqT:V78.sq;
+		if(f>=min&&f<1){for(const q of [f,f-.03,f-.06]){if(q<min)break;Z.style.zoom=q.toFixed(3);Z.dataset.z71="z";if(over71(v)<=2)return [true,items.length,items[0]];}Z.style.zoom="";delete Z.dataset.z71;}}
+	/* a block of different parts (a head, a drawing, one table, a button under it) is not a list — its table is:
+	   the rows become the boxes and the parts around them stay where they are (Holdings: ＋ BUY stays under the branch) */
+	if(C!==v&&C.tagName!=="TBODY"&&items.length>1){const a0=items[0],alike=items.every(e=>e.tagName===a0.tagName&&(e.classList[0]||"")===(a0.classList[0]||""));
+		if(!alike){const T=[];items.forEach(e=>{(e.tagName==="TABLE"?[e]:[...e.querySelectorAll("table")]).forEach(t=>{if(t.offsetHeight>0&&t.tBodies[0]&&[...t.tBodies[0].rows].filter(r=>r.offsetHeight>0&&r.querySelector("td")).length>1)T.push(t);});});
+			if(T.length===1){const tb=T[0].tBodies[0],rows=[...tb.rows].filter(r=>r.offsetHeight>0);let r=[false];try{r=pages71(v,K,tb,rows);}catch(e){console.warn("v78 rows",e);}
+				if(r[0])return [true,items.length,items[0]];
+				/* the rows as boxes are not enough: draw the block a little smaller as well, then show as many rows as fit */
+				if(!C.dataset.z71){const o=over71(v),H=C.offsetHeight,f=(H-o-8)/H;if(f>=V78.sq&&f<1){for(const q of [f,f-.03]){if(q<V78.sq)break;C.style.zoom=q.toFixed(3);C.dataset.z71="z";if(over71(v)<=2){try{r=pages71(v,K,tb,rows);}catch(e){}if(over71(v)<=2)return [true,items.length,items[0]];}}C.style.zoom="";delete C.dataset.z71;}}
+				rows.forEach(e=>e.classList.remove("h71"));const g=[...v.querySelectorAll(".bx78")].find(x=>x.dataset.k===K);if(g)g.remove();T[0].style.zoom="";delete T[0].dataset.z71;}}}
+	return box78(v,K,C,items);};
+
+/* Recruit: every candidate on the view — the cards get smaller in three steps instead of turning pages */
+recFill77=function(){const rc=$("#v-crew .rc77");if(!rc||!rc.offsetHeight)return;const g=rc.querySelector(".v9rec"),cs=[...g.querySelectorAll(".v9cand")],pg=rc.querySelector(".pg77");if(pg)pg.hidden=true;rc.querySelector(".rm77").onwheel=null;
+	const old=g.querySelector(".mo78");if(old)old.remove();cs.forEach(c=>c.classList.remove("h77"));const fits=()=>g.scrollHeight<=g.clientHeight+2;
+	for(const d of ["","d1","d2","d3"]){g.classList.remove("d1","d2","d3");if(d)g.classList.add(d);if(fits())return;}
+	g.insertAdjacentHTML("beforeend",`<em class="mo78"></em>`);const mo=g.querySelector(".mo78"),cut=n=>{cs.forEach((c,i)=>c.classList.toggle("h77",i>=n));mo.textContent="＋ "+(cs.length-n)+" more wait — pick a source on the left";};
+	let lo=1,hi=cs.length;while(lo<hi){const m=Math.ceil((lo+hi)/2);cut(m);if(fits())lo=m;else hi=m-1;}cut(lo);};
+
+/* the meeting rooms: the whole list stands in its column (rows get lower, then two columns) */
+function room78(){const rm=$("#v-under .rm74");if(!rm)return;const box=rm.querySelector(".lr74"),rows=[...rm.querySelectorAll(".rw74")],lp=rm.querySelector(".lp74");if(!box||!rows.length)return;
+	const lay=()=>{if(!rm.isConnected)return;rows.forEach(r=>r.style.display="");if(lp)lp.style.display="none";rm.classList.add("all78");const H=box.clientHeight,N=rows.length;let cols=1,h=Math.floor((H-(N-1)*3)/N);
+		if(h<30){cols=2;h=Math.floor((H-(Math.ceil(N/2)-1)*3)/Math.ceil(N/2));}if(h<24){cols=3;h=Math.floor((H-(Math.ceil(N/3)-1)*3)/Math.ceil(N/3));}
+		box.style.setProperty("--rh",clamp(h,22,61)+"px");box.style.setProperty("--rc",cols);box.dataset.c=cols;box.classList.toggle("lo78",h<46);};
+	lay();rm._lay74=lay;setTimeout(lay,120);const ls=rm.querySelector(".ls74");if(ls)ls.onwheel=null;}
+{const reg=k=>{const _b=()=>roomBind74(k);extPage26("under",k,()=>roomPage74(k),()=>{_b();try{room78();}catch(e){console.warn("v78",e);}});};Object.keys(ROOM74).forEach(reg);}
+
+/* the Encyclopedia: ALL on a long list opens the first letter (the letter row is the index) */
+{const _az=azPage62;const az78=function(){const U=G.ui.az62=G.ui.az62||{k:"all",l:"",q:""};if(!U.l&&!(U.q||"").trim()){try{const A=az62().filter(x=>U.k==="all"||x.k===U.k);if(A.length>V78.az){const L=A.map(x=>letter62(x.n)).sort();U.l=L[0]||"";}}catch(e){}}return _az.apply(this,arguments);};
+ azPage62=az78;extPage26("codex","A–Z",az78,azBind62);}
+
+let TP78=0,NOH78=0;
+/* the family tree: FIT is the whole tree, in width and in height; no bars — a zoomed tree is dragged */
+zFit53=function(w){const zv=w.querySelector(".zv53"),zc=w.querySelector(".zc53");if(!zv||!zc)return 1;const o=zc.style.zoom;zc.style.zoom=1;const sw=zc.scrollWidth||zc.offsetWidth,sh=zc.scrollHeight||zc.offsetHeight,cw=zv.clientWidth-8;zc.style.zoom=o;
+	let ch=1e9;const v=w.closest(".view.page");if(NOH78)zv.style.maxHeight="none";else if(v&&v.clientHeight){const R=v.getBoundingClientRect(),pb=parseFloat(getComputedStyle(v).paddingBottom)||0;let below=0;if(w.parentNode===v)for(let e=w.nextElementSibling;e;e=e.nextElementSibling)if(e.offsetHeight&&!e.classList.contains("h71"))below+=e.offsetHeight+8;
+		ch=R.bottom-pb-zv.getBoundingClientRect().top-below-V78.treePad-TP78;if(ch>160)zv.style.maxHeight=Math.floor(ch)+"px";else ch=1e9;}
+	return clamp(Math.min(cw/Math.max(1,sw),(ch-18)/Math.max(1,sh)),.25,1);};
+{const _f=fit71;fit71=function(t){const top=!BUSY71&&!MAPWIN&&G;if(top){try{$$("#v-"+t+" .lv33").forEach(e=>{if(e.querySelector(":scope > details"))e.classList.replace("lv33","lv78");});}catch(e){}}
+	if(top&&t==="crew"){try{NOH78=1;$$("#v-crew .fy53").forEach(w=>{if(w.offsetHeight){w.style.height="";zFit53(w);zApply53(w);}});}catch(e){}NOH78=0;}
+	const r=_f.apply(this,arguments);
+	/* the gentle pass left the page too tall: once more, and now every level shows one item at a time */
+	if(top){try{const v=$("#v-"+t);if(v&&v.clientHeight&&t!=="map"&&(over71(v)>2||v.querySelectorAll(".bx78").length>1)){const sp=V71.spare;V71.spare=1e9;try{_f.call(this,t,1);}finally{V71.spare=sp;}}}catch(e){console.warn("v78",e);}}
+	if(top&&t==="crew"){try{const v=$("#v-crew");$$("#v-crew .fy53").forEach(w=>{if(!w.offsetHeight)return;w.style.height="";delete w.dataset.z71;TP78=0;for(let k=0;k<5;k++){zFit53(w);zApply53(w);const o=over71(v);if(o<=2)break;TP78+=o+2;}});}catch(e){}}
+	return r;};}
+
+/* ---------- WASH ALL: one wash, one report, one redraw (it used to redraw the whole page and raise a report after every single front:
+   a minute and a half with 300 fronts) ---------- */
+function washAll78(){const L=(G.own||[]).filter(o=>launderLeft(o)>0);if(!L.length||G.dirty<=0)return 0;
+	const d0=G.dirty,b0=G.bank,RA=renderAll,RT=renderTop,AL=alert;let n=0;
+	renderAll=function(){};renderTop=function(){};alert=function(){};
+	try{L.forEach(o=>{if(G.dirty>0){const a=Math.min(launderLeft(o),G.dirty);if(a>0){const x=G.dirty;launder(o.id,a);if(G.dirty<x)n++;}}});}catch(e){console.warn("v78 wash",e);}
+	renderAll=RA;renderTop=RT;alert=AL;
+	const w=d0-G.dirty;if(w>0)alert({ic:"🧼",cat:"money",title:`Washed ${money(w)} through ${n} front${n===1?"":"s"}`,lines:[`${money(G.bank-b0)} landed clean in the bank.`]});
+	renderAll();return w;}
+{const _pb=PAGE_BIND.fin;PAGE_BIND.fin=function(){const r=_pb.apply(this,arguments);try{const wa=$("#washAll");if(wa&&!MAPWIN)wa.onclick=()=>washAll78();}catch(e){console.warn("v78 wash",e);}return r;};}
+/* ===== end v78 ===== */
+
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -25522,6 +25764,106 @@ body.v47 #ch33{left:14px;bottom:6px;width:auto;max-width:min(780px,calc(100vw - 
 body.v47 #ch33 .chh33{grid-column:1/-1;font-size:14px}body.v47 #ch33 p{margin:1px 0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.v47 #ch33>:nth-child(2){grid-column:1;grid-row:2}body.v47 #ch33>:nth-child(3){grid-column:1;grid-row:3}body.v47 #ch33>:nth-child(4){grid-column:2;grid-row:2/4}
 /* end v77 css */
+/* v78: rewards you collect, the gold Path card, one view without pages */
+#path59.g78{box-sizing:border-box;padding:3px 10px 3px 6px;gap:10px;border:1px solid #f6e3a6;border-radius:6px;background:linear-gradient(175deg,#f1d98f 0%,#d7b25c 46%,#b08632 100%);box-shadow:0 0 0 1px #5a3c10,0 4px 14px #000a,inset 0 1px 0 #fff6;color:#2a1a0a;overflow:visible}
+#path59.g78:hover{border-color:#fff3c8;filter:brightness(1.06)}
+#path59.g78 .ar59{width:34px;height:34px;font-size:15px;border-color:#3a2408;box-shadow:0 1px 3px #0008}
+#path59.g78 .tx59>span{color:#5a3a0c;font-size:9.5px;letter-spacing:1.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:bold}
+#path59.g78 .tx59>b{color:#1c1006;font-size:14px;font-weight:bold;line-height:1.15}
+#path59.g78 .tx59>em{color:#3d2a10;font-size:10.5px;line-height:1.1}
+#path59.g78 .pb59{height:3px;background:#5a3c1055;border-radius:2px;overflow:hidden;margin:1px 0}#path59.g78 .pb59 i{display:block;height:100%;background:#3f5a1e}
+#path59.g78 .btn{background:linear-gradient(#2a1a10,#150c08);color:#f1d98f;border:1px solid #3a2408;padding:5px 10px;font-size:11.5px;box-shadow:none}
+#path59.g78 .btn:hover{color:#fff}
+#path59.g78.min77{padding:2px;background:linear-gradient(175deg,#f1d98f,#b08632)}
+#path59.g78.nar78 .tx59>em,#path59.g78.nar78 .tx59>span{display:none}#path59.g78.nar78 .tx59>b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:13px}#path59.g78.nar78 .btn{padding:5px 7px}
+#ms78.sm b{display:none}#ms78.sm{padding:0 8px}
+#ms78{position:fixed;z-index:40;box-sizing:border-box;display:flex;align-items:center;gap:7px;padding:0 12px 0 9px;border:1px solid #9a7744;border-radius:6px;background:linear-gradient(#241815ee,#140d0bee);color:#d6c4a2;font-family:var(--serif);cursor:pointer;box-shadow:0 4px 14px #0009}
+#ms78 span{font-size:17px}#ms78 b{font-weight:normal;font-size:11px;letter-spacing:1.5px}
+#ms78 i{font-style:normal;min-width:20px;height:20px;line-height:20px;border-radius:10px;padding:0 5px;box-sizing:border-box;text-align:center;font-size:12px;background:#3f6a2a;color:#f3f0d8;border:1px solid #9fd07a;font-family:var(--type)}
+#ms78:hover{border-color:#e2c271;color:#fff}
+#ms78.has{border-color:#9fd07a;box-shadow:0 0 0 1px #24401a,0 0 14px #7fc25a55,0 4px 14px #0009}
+#ms78.has i{animation:ms78 2.4s ease-in-out infinite}
+@keyframes ms78{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+body:not(.map47) #ms78{}
+.sr59 .ok78{color:#b4d68a;font-size:13px;letter-spacing:.5px;text-align:center;white-space:nowrap}
+.btn.g78b,.btn62.g78b{letter-spacing:1px;cursor:pointer;white-space:nowrap}
+.btn.g78b:hover{filter:brightness(1.15)}
+.sr59.du78{background:#1c2a14;box-shadow:inset 3px 0 0 #9fd07a}
+.sr59.d .pb59 i{background:#7fae55}
+.sr59 .btn{padding:6px 10px;font-size:12px;justify-self:stretch}
+.rc78{position:relative;padding:6px 0}.rc78 .st78{position:absolute;right:18px;top:6px;transform:rotate(-8deg);border:3px double #9fd07a;color:#9fd07a;padding:3px 12px;font:bold 18px/1.2 var(--type);letter-spacing:3px;opacity:.85;z-index:2}
+.ms78p .sm78{margin-top:6px;padding-top:4px;border-top:1px dashed #5a3f32}
+.ms78p .li62 .btn{padding:6px 12px;font-size:12px}
+@media (prefers-reduced-motion:reduce){#ms78.has i{animation:none}}
+.btn.g78b,.btn62.g78b,#modal .btn.g78b,.view.page .btn.g78b{background:linear-gradient(#56852f,#2c4a18)!important;border:1px solid #a6d67e!important;color:#f4f8e4!important;text-shadow:none}
+/* Master Plans */
+.sr78{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;margin:6px 0 10px}
+.stp78{position:relative;display:flex;flex-direction:column;gap:3px;align-items:stretch;text-align:left;padding:7px 8px 6px;min-height:86px;border:1px solid #5a3f32;border-radius:6px;background:linear-gradient(#211613,#150e0c);color:#d6c4a2;font-family:var(--serif);cursor:pointer;overflow:hidden}
+.stp78>i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:#3a2420;border:1px solid #7a5a3a;color:#efe2c8}
+.stp78>b{font-weight:normal;font-size:12.5px;line-height:1.2;color:#efe2c8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+.stp78>em{font-style:normal;font-size:11px;color:#b3a08a}
+.stp78 .pb78{display:block;height:4px;border-radius:2px;background:#0c0806;overflow:hidden}.stp78 .pb78 u{display:block;height:100%;background:#c9a24a}
+.stp78.d{border-color:#4a6a34}.stp78.d>i{background:#35542a;border-color:#9fd07a;color:#eaf6d8}.stp78.d .pb78 u{background:#7fae55}.stp78.d>b{color:#b8c9a4}
+.stp78.n{border-color:#c9a24a}.stp78.n>i{background:#7a5a1a;border-color:#f1d98f}
+.stp78.du{box-shadow:inset 0 0 0 1px #9fd07a}.stp78.du>em{color:#b4d68a}
+.stp78.on{background:linear-gradient(#3a2618,#22150e);border-color:#f1d98f;box-shadow:0 0 0 1px #f1d98f,0 4px 10px #0008}
+.stp78.on::after{content:"";position:absolute;left:50%;bottom:-1px;width:14px;height:6px;margin-left:-7px;background:#f1d98f;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.stp78:hover{border-color:#e2c271}
+.sp78{border:1px solid #6b4a26;border-radius:8px;background:linear-gradient(#1e1411,#140d0b);padding:10px 14px 12px}
+.sp78.d{border-color:#4a6a34}
+.sh78{display:flex;gap:18px;align-items:stretch;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid #3a2420;margin-bottom:6px}
+.sh78>div:first-child{display:flex;flex-direction:column;gap:2px;min-width:0}.sh78 b{font-weight:normal;font-size:19px;color:#efe2c8}.sh78 i{font-size:13px;color:#b3a08a}
+.k78{font-size:10px;letter-spacing:1.6px;color:#c9a24a;font-style:normal}
+.rwb78{flex:none;display:flex;flex-direction:column;gap:3px;align-items:flex-end;text-align:right;padding-left:18px;border-left:1px solid #3a2420;max-width:46%}.rwb78 b{font-size:14px!important;color:#e9d9a8!important}
+.rwb78 .wt78{font-size:12px;color:#b3a08a}.rwb78 .btn{padding:6px 14px;font-size:12px}.rwb78 .ok78,.rl78 .ok78,.rw78c .ok78{color:#b4d68a;font-size:13px;white-space:nowrap}
+.ln78{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:0 22px}
+.rl78{display:grid;grid-template-columns:24px minmax(0,1fr) 150px 84px 118px;gap:10px;align-items:center;padding:4px 6px;min-height:34px;box-sizing:border-box;border-top:1px solid #33201c;font-size:13.5px;color:#d6c4a2}
+.rl78>i{font-style:normal;text-align:center}.rl78>b{font-weight:normal;color:#efe2c8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rl78>span{font-family:var(--type);font-size:12.5px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rl78>em{font-style:normal;color:#e2c271;text-align:right;font-size:12.5px}
+.rl78 .btn{padding:4px 8px;font-size:11.5px;letter-spacing:.8px}.rl78 .ok78{text-align:center}
+.rl78.hd{border-top:0;min-height:22px;font-size:10px;letter-spacing:1.5px;color:#c9a24a}.rl78.hd>b,.rl78.hd>span,.rl78.hd>em{color:#c9a24a;font-family:var(--serif);font-size:10px}
+.rl78.c>b{color:#a9b89a}.rl78.c>em{color:#8e9a7c;text-decoration:line-through}.rl78.r{background:#1c2a14;box-shadow:inset 3px 0 0 #9fd07a}
+/* Chapters */
+.ex78 b{color:#e9d9a8}
+.chg78{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 4px}
+.ch78{opacity:1!important;gap:7px!important;padding:12px 14px!important;cursor:pointer}
+.ch78 .hd78{display:flex;gap:12px;align-items:center}.ch78 .hd78>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.ch78 .hd78 b{font:700 17px Georgia,serif}.ch78 .hd78 span{font-size:12px;line-height:1.25;opacity:.9}
+.ch78 .hd78>em{flex:none;font-style:normal;font:700 13px var(--type);letter-spacing:1px;padding:3px 8px;border:1px solid currentColor;border-radius:4px}
+.ch27.ch78.sld78{opacity:1;border-color:rgba(150,190,110,.55)}.ch78.sld78 .hd78>em{color:#b4d68a}.ch78 .chn27{flex:none;width:44px;text-align:center}
+.pl78{display:flex;flex-direction:column}
+.cp78{position:relative;display:grid;grid-template-columns:22px minmax(0,auto) minmax(0,1fr);gap:8px;align-items:baseline;padding:4px 2px;border-top:1px solid #ffffff14;font-size:13px}
+.cp78>i{font-style:normal;text-align:center;font-size:12px;opacity:.7}.cp78>b{font:700 13.5px Georgia,serif!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cp78>span{font-size:12px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.cp78.d>i{color:#9fd07a;opacity:1}.cp78.d>b{opacity:.75}.cp78.n{background:#c9a24a1c}.cp78.n>i{color:#e2c271;opacity:1}
+.cp78>u{position:absolute;left:30px;right:2px;bottom:0;height:2px;background:#0006}.cp78>u>s{display:block;height:100%;background:#c9a24a}
+.rw78c{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:auto;padding:7px 10px;border:1px dashed #8a6a3a;border-radius:6px;font-size:13px}
+.rw78c em{font-style:normal;font-size:12px;opacity:.8}.rw78c.du{border:1px solid #9fd07a;background:#1c2a14;color:#eaf6d8}.rw78c .btn{padding:5px 12px;font-size:12px}
+.ch78p .ex78p{margin:0 0 10px;color:#d6c4a2;font-size:14px}.ch78p .ex78p.sm{margin:12px 0 0;font-size:12.5px;color:#b3a08a}.ch78p .rw78c{color:#d6c4a2;margin-top:4px}
+/* boxes instead of pages */
+.pg71.bx78{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--w,230px),1fr));gap:4px;margin:4px 0 8px;font:13px var(--serif);letter-spacing:0}
+.pg71.bx78 button{display:flex;gap:8px;align-items:center;justify-content:space-between;width:auto;height:28px;min-width:0;padding:0 8px;border:1px solid #4a332a;border-radius:4px;background:#17100e;color:#cdbf9e;font:13px var(--serif);cursor:pointer;text-align:left}
+.pg71.bx78 button[hidden]{display:none}
+.pg71.bx78 button b{min-width:0;flex:1;font-weight:normal;color:inherit;letter-spacing:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg71.bx78 button span{flex:none;max-width:48%;font:11px var(--type);color:#9c8a70;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pg71.bx78 button:hover{border-color:#e2c271;color:#fff}
+.pg71.bx78 button.d{border-left:3px solid #7fae55}.pg71.bx78 button.n{border-left:3px solid #e2c271}.pg71.bx78 button.k{opacity:.6}
+.pg71.bx78 button.on{background:#2c1d14;border-color:#8a6a3a;color:#efe2c8}
+.pg71.bx78 button.cur{background:#3a2618;border-color:#f1d98f;color:#fff;box-shadow:0 0 0 1px #f1d98f55}
+.pg71.bx78.nx button span{display:none}
+.mo78{grid-column:1/-1;font-style:normal;font-size:13px;color:#e2c271;padding:4px 2px}.mo78[hidden]{display:none}
+#v-missions .cc59 .sr59{padding:5px 14px}#v-missions .cc59{margin:4px 0 8px}#v-missions .rd59{margin-bottom:2px}
+/* Recruit: three denser steps */
+.rc77 .v9rec.d1{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}.rc77 .v9rec.d1 .v9cand{height:78px}.rc77 .v9rec.d1 .v9cand .pill{display:none}
+.rc77 .v9rec.d2{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px}.rc77 .v9rec.d2 .v9cand{height:58px;padding:4px 8px}.rc77 .v9rec.d2 .v9cand .pill{display:none}
+.rc77 .v9rec.d3{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px}.rc77 .v9rec.d3 .v9cand{height:38px;padding:2px 8px}.rc77 .v9rec.d3 .v9cand .pill{display:none}.rc77 .v9rec.d3 .v9cand .buy{padding:3px 6px;font-size:11px}
+/* meeting rooms: the whole list */
+.rm74.all78 .lr74{display:grid;grid-template-columns:repeat(var(--rc,1),minmax(0,1fr));grid-auto-rows:var(--rh,50px);gap:3px 0;align-content:start}
+.rm74.all78 .rw74{height:var(--rh,50px);box-sizing:border-box}
+.rm74.all78 .lr74.lo78 .rw74{padding:2px 10px 6px;grid-template-columns:22px 1fr auto}.rm74.all78 .lr74.lo78 .rw74 i{font-size:15px}.rm74.all78 .lr74.lo78 .rw74 b{font-size:13px}.rm74.all78 .lr74.lo78 .rw74 u{bottom:2px;height:2px}
+.rm74.all78 .lr74[data-c="2"] .rw74 small,.rm74.all78 .lr74[data-c="3"] .rw74 small{display:none}
+.lv78{display:block}
+.pg71.bx78.sd78{float:right;margin:0 0 8px 12px;align-content:start}.bfc78{display:flow-root}
+/* the family tree never shows a bar */
+.zv53{overflow:hidden!important}#v-crew .tw22.fy53{overflow:hidden!important}
+/* end v78 css */
 </style>
 </body>
 </html>

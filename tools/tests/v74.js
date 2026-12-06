@@ -50,8 +50,8 @@ ok(r.n["The Table"].kinds==="syn+broker"||r.n["The Table"].kinds==="broker+syn",
 const bad=Object.keys(r.n).filter(k=>{const x=r.n[k];return !(x.them>=3&&x.us>=3&&x.acts>=1&&x.fit&&x.in&&x.tut);});
 ok(bad.length===0,"each room: their seats across, ours near, actions on the right, an ⓘ, one view "+JSON.stringify(bad.map(k=>r.n[k])));
 r=await p.evaluate(()=>{manage("under","Kingpins");const rm=$("#v-under .rm74"),a=rm.querySelector(".tt74 b").textContent,vis=[...rm.querySelectorAll(".rw74")].filter(x=>x.offsetParent&&!x.classList.contains("on"));vis[1].click();const rm2=$("#v-under .rm74"),b=rm2.querySelector(".tt74 b").textContent;
-	const pg0=rm2.querySelector(".lp74 em").textContent;rm2.querySelector('[data-p74="1"]').click();const pg1=rm2.querySelector(".lp74 em").textContent,v2=[...rm2.querySelectorAll(".rw74")].filter(x=>x.offsetParent).length;return {a,b,pg0,pg1,v2};});
-ok(r.a!==r.b,"a click in the list seats another organisation ("+r.a+" → "+r.b+")");ok(r.pg0!==r.pg1&&r.v2>=4,"the list turns pages instead of scrolling ("+r.pg0+" → "+r.pg1+")");
+	/* v78: no pages — every organisation of the room stands in the list */const all=rm2.querySelectorAll(".rw74").length,v2=[...rm2.querySelectorAll(".rw74")].filter(x=>x.offsetParent).length,lp=rm2.querySelector(".lp74"),box=rm2.querySelector(".lr74");return {a,b,all,v2,lp:!!(lp&&lp.offsetParent),cut:box.scrollHeight-box.clientHeight};});
+ok(r.a!==r.b,"a click in the list seats another organisation ("+r.a+" → "+r.b+")");ok(r.v2===r.all&&!r.lp&&r.cut<=2,"the whole list stands in its column: "+r.v2+" of "+r.all+", no pages, nothing cut");
 await p.evaluate(()=>{manage("under","Kingpins");});await p.waitForTimeout(150);await p.screenshot({path:'shots/v74_kingpins.png'});
 await p.click('#v-under .tt74');await p.waitForTimeout(150);
 r=await p.evaluate(()=>{const M=$("#modal"),P=M.querySelector(".pop");const o=M.classList.contains("on")&&!!P&&/org34/.test(P.className),tab=G.ui.tab+"/"+sec69("under");M.classList.remove("on");return {o,tab};});
