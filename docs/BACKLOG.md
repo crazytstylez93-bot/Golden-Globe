@@ -1,4 +1,4 @@
-# Golden Globe — what changed, piece by piece (v63 → v80)
+# Golden Globe — what changed, piece by piece (v63 → v81)
 
 For a new chat: one list per piece of the game, newest last. Details by version in `docs/SESSION_NOTES.md`, decisions in `docs/DECISIONS.md`, names of functions in `CLAUDE.md`. Everything here was merged into `main` on 6 Dec 2026 (Session 32, the owner's word); the work branch is `claude/loving-allen-inb1wy`.
 
@@ -12,6 +12,7 @@ For a new chat: one list per piece of the game, newest last. Details by version 
 - v77: **one toolbar line on every page** (📊 NUMBERS drop-down panel, filters as drop-downs, search) instead of rows of boxes and chips; the **Path card** sits between the Needs-you row and the info bar, ✕ folds it to a seal; Sunday Mass sits in the bottom strip; a stuck hover card lets a click through.
 - v78: the **Path card in gold, directly left of DIRTY** (a click opens the current chapter: ✔ Completed · 🎁 REWARD · GO); the small **🎯 MISSIONS** tab with a number (every reward that waits, COLLECT ALL); the green ＋ carries a number; **no page numbers anywhere** — a long list becomes name boxes on the same view.
 - v79: **the lag and the lost clicks are gone** (the open page was rebuilt seven times a second; now only when it is drawn); the rail reads Map · Missions · **The Circle** · Operations …; no hover menu on the Map icon (a click on it while the map is open shows the levels).
+- v81: the **date box** right of the crests (weekday, day, month, year) opens **the calendar** as a popup; **a main tab always opens on its first sub-tab**; the 🎯 MISSIONS popup opens with QUESTS & ASKS on top and its chip counts them (📜 n); the open sub-tab's red count stands beside its title.
 
 ## Map
 - v66: district card on hover, pinned on click; the Officials layer.
@@ -45,7 +46,8 @@ For a new chat: one list per piece of the game, newest last. Details by version 
 - v76: portraits with more detail; **scars only where earned** (golden rule 17); a **six-sentence background** for everyone behind 📜 BACKGROUND (rule 15) with **clickable names, organisations and places** (rule 16); portraits and a rank badge on the roster cards.
 - v77: **Recruit** = source tiles left (open first, locked dimmed), compact candidate cards right, pages with ◀ ▶.
 - v78: Recruit without pages (the cards get denser); the **family tree** whole in its box, no scrollbar.
-- Open: hand-written backgrounds for chosen groups; roster grouped by rank if the owner wants it.
+- v81: **six sub-tabs** — Family · La Cattedrale · Bone 17 · People · Recruiting · Social life. The **tree by generation** with ⛶ FULL SCREEN, Luis with his ＋ PARTNER box; **Dinner** as a table with the whole family around it; **Church Mass** as the nave from above (benches, people, candles that flicker, statues, stations, windows) with the **collection plate** (six amounts a Sunday, effects every paid Sunday, ten thanks by total given and by Sundays in a row); **Hearts** in six lanes of pair boxes; the **Organigram** to the bottom of the page, MADE MEN only with − / ＋ and ⬆ CAPO; **Street Crews** as twelve rows by crew type with a hover sheet, chips and ＋ ADD (the Crews page is gone; "Bagging crew" is the one name); **People by rank** (tiles left, cards right, ranks close and open); **the calendar** as a real month grid with COMING UP for 1 / 3 / 6 months.
+- Open: hand-written backgrounds for chosen groups. (The roster by rank is built: v81.)
 
 ## Underworld
 - v66: Streets · Who's Who · Relations · The Plug; streets by district; the roster of organisations.
@@ -60,6 +62,7 @@ For a new chat: one list per piece of the game, newest last. Details by version 
 - v76: heists and job offers are **cards with a risk ring**; the Council shows its **twelve chairs**.
 - v78: **rewards are collected** (Path steps, plan steps and lines, chapters, goals; the Consigliere collects after 30 days); **Master Plans** with every step on one row and a reward on every line; **Chapters** explained, with progress per page and a reward per chapter.
 - v79: **eight sub-tabs** (The Path · Chapters · Conquest · Master Plans · Goals · Hall of Fame · The Ledger · Jobs); The Path and Chapters in one look; a Conquest city as a popup; Jobs = Board · Heists (Intel and Reports as popups); **the Hall of Fame by house** with plaques per city, holding and branch, people's plaques, rewards to collect; **The Circle** left Missions for its own tab (The Council · Sit-downs · Cells with the prisoners).
+- v81: **Quests** is the fifth sub-tab, right of Master Plans (the capos' quests and Asks & Tasks on one tab); The Circle › **Sit-downs** has a third table, Motor Clubs — a good sit-down opens that club's talks three days later without the $10,000.
 
 ## Codex
 - v62: A–Z with coloured edges per kind (already there; nothing changed since).
@@ -69,4 +72,4 @@ For a new chat: one list per piece of the game, newest last. Details by version 
 9 (one view, v71; nothing floats over a button, v77; no page numbers and no inner scrollbar, v78) · rewards are collected and seen from the map (v78) · the page pattern: one toolbar line, never rows of boxes (v77) · 13 the map window is the same map · 14 every tree folds · 15 every person has a background · 16 names in a text are links · 17 scars are earned. Rule 10 (popups layer; a hover card sticks after 3 seconds) confirmed in Session 31.
 
 ## Tests
-One test per version in `tools/tests/` (`v63` … `v80`), plus the battery. `v80` checks the Logistics tabs, every vehicle's heat, the biker cut and the chance to be pulled over (payroll included), and the Routes popups. `v79` checks that an idle page is not rebuilt, that slow clicks arrive and that no button lies under another element on any page. `v77` audits all 120 pages (no loose box rows, no chip runs, none scrolls); `v78` audits them for page numbers and inner scrollbars. Brought in line along the way: `v29`, `v47`, `v49`, `v54`, `v64`, `v69`, `v75`, `link30`; with v78: `v43c`, `v59`, `v62`, `v63`, `v64`, `v68`, `v71`, `v74`, `v77`.
+One test per version in `tools/tests/` (`v63` … `v81`), plus the battery. `v81` checks the new sub-tabs, the first-sub-tab rule, club sit-downs, the tree, the dinner table, the nave and the plate, the lanes, People by rank, the calendar (box, popup, page), the made-men row, Street Crews, the quests in the MISSIONS popup, that every Family & Crew and Missions page fits one view, an old save and the map window. `v80` checks the Logistics tabs, every vehicle's heat, the biker cut and the chance to be pulled over (payroll included), and the Routes popups. `v79` checks that an idle page is not rebuilt, that slow clicks arrive and that no button lies under another element on any page. `v77` audits all 120 pages (no loose box rows, no chip runs, none scrolls); `v78` audits them for page numbers and inner scrollbars. Brought in line along the way: `v29`, `v47`, `v49`, `v54`, `v64`, `v69`, `v75`, `link30`; with v78: `v43c`, `v59`, `v62`, `v63`, `v64`, `v68`, `v71`, `v74`, `v77`.
