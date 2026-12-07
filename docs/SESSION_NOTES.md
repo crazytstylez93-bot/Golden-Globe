@@ -1311,3 +1311,4 @@ The owner answered the nine open points of Session 35: **yes to all** — the ga
 - **Fixed in place:** v90's city page counted no projects (it read the wrong rows).
 - **Tests:** `v91.js` (all pass), `place.js` 0, `dup.js` 0; the battery (see the close-out line).
 - **Left for later** (in GENERATION.md): kilo triggers, gangs' deals, the rival gang's arrival, ring colours, more cities per country.
+- Session 42, battery for v91: 72 tests, four at a time. v40, v84, v86 failed only under the load and pass alone; v80 counted 24 road destinations, but v90 made Santa Ana a conquest city (25): the test now counts `dests80()`. Everything else passes.

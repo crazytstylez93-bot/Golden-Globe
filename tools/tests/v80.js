@@ -76,8 +76,8 @@ ok(r.paid===10000&&r.talk&&r.open===1,"OPEN TALKS still costs $10,000 and the cl
 await go("logistics","Contractors");
 r=await p.evaluate(async()=>{const c="Mongols MC";$('#v-logistics [data-bk80="pick|'+c+'"]').click();await new Promise(z=>setTimeout(z,300));const m=$("#modal"),pop=m.querySelector(".bk80p"),cards=pop?pop.querySelectorAll(".pc80").length:0,first=pop?pop.querySelector(".pc80"):null;
 	const o={pop:!!pop,cards,chips:first?first.querySelectorAll(".st80").length:0,two:first?first.querySelectorAll(".ch80").length:0,tip:first?first.querySelector(".ch80").dataset.tip:""};
-	const b=pop&&pop.querySelector('[data-sg80="Houston"]');if(b)b.click();await new Promise(z=>setTimeout(z,300));o.closed=!m.classList.contains("on");o.rt=rts80(c).map(x=>x.city).join(",");o.sync=G.bk22[c].routes;return o;});
-ok(r.pop&&r.cards===24&&r.chips>=1&&r.two===2,"＋ ROUTE opens the road picker: "+r.cards+" cities, each with its states and the club's chance next to the hired trucks'");
+	const b=pop&&pop.querySelector('[data-sg80="Houston"]');if(b)b.click();await new Promise(z=>setTimeout(z,300));o.d=dests80().length;o.closed=!m.classList.contains("on");o.rt=rts80(c).map(x=>x.city).join(",");o.sync=G.bk22[c].routes;return o;});
+ok(r.pop&&r.cards===r.d&&r.d>=24&&r.chips>=1&&r.two===2,"＋ ROUTE opens the road picker: "+r.cards+" cities, each with its states and the club's chance next to the hired trucks'");
 ok(/road's own luck/.test(r.tip)&&/pack's heat/.test(r.tip)&&/Cops in the club's pocket/.test(r.tip)&&/California:/.test(r.tip),"the chance explains itself: the road's luck, the pack's heat, the distance, the cops in the club's pocket, state by state");
 ok(r.closed&&r.rt==="Houston"&&r.sync===1,"SIGN puts the club on the road to Houston");
 await p.waitForTimeout(300);
