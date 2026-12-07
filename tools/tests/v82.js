@@ -138,7 +138,7 @@ r=await p.evaluate(()=>{const v=$("#v-crew"),b=[...v.querySelectorAll(".lvb82")]
 ok(r.ch&&r.same,"another level shows its own nights, each once");
 r=await p.evaluate(()=>{G.ui.lv82=0;renderPage("crew");const c=document.querySelector("#v-crew .ac82:not(.lk)");c.click();const on=$("#modal").classList.contains("on"),t=($("#modal .pop")||{}).textContent||"",n=c.querySelector("b").textContent;const pops=document.querySelectorAll("#modal .pop").length;$("#modal").classList.remove("on");STK32.length=0;return {on,has:t.toLowerCase().includes(n.toLowerCase().slice(0,12)),pops};});
 ok(r.on&&r.has&&r.pops===1,"a click on a night opens one window for it");
-r=await p.evaluate(()=>{const c=document.querySelector("#v-crew .ac82.lk");if(!c){G.ui.lv82=5;renderPage("crew");}const k=document.querySelector("#v-crew .ac82.lk");if(!k)return {skip:1};k.click();return {on:$("#modal").classList.contains("on")};});ok(r.skip||!r.on,"a locked night says what it needs instead of opening");
+r=await p.evaluate(()=>{const c=document.querySelector("#v-crew .ac82.lk");if(!c){G.ui.lv82=5;renderPage("crew");}const k=document.querySelector("#v-crew .ac82.lk");if(!k)return {skip:1};k.click();const m=$("#modal"),on=m.classList.contains("on"),needs=/NEEDS/.test(m.textContent),plan=!!m.querySelector("#pl83");m.classList.remove("on");return {on,needs,plan};});ok(r.skip||(r.on&&r.needs&&!r.plan),"a locked night says what it needs (v83: its popup, no PLAN)");
 await closeAll();
 
 /* 12. Ambitious in Family; every v82 page in one view; a main tab on its first sub-tab */

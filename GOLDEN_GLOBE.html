@@ -26777,6 +26777,194 @@ TUTOR["ops|Labs"]="Your labs in two columns. ⚗️ A production lab shows its p
 TUTOR["ops|Research"]="One line per research of the chosen product, each phase a box. Discovery first; then Expertise, Better cut, Yield, Cheaper ingredients, Packing, Smell-proof packing, Brand stamp and Lab safety, in one go or up to three phases; the Signature drug when all the rest is done. A research lab works on the one you pick in its popup (Operations › Labs). Tip: Yield and Better cut pay from the first month.";
 TUTOR["crew|Activities"]="Nights out in six price levels. Pick a level at the top; its nights stand below as cards. The ⓘ on a card tells its flavour; a click opens the night: six lines about it, what it brings, the price, and 📋 PLAN (choose the guests, the day) or GO (tonight, for a night you go to alone or with whoever turns up). Tip: take a neutral friend out a few times before you try to talk them into the business.";
 /* ===== end v83 ===== */
+/* ===== v84: Vacations — one window for Trips, Voyages and Our Estates (the owner's sketch, Session 36) =====
+   The package window is rebuilt: top left the name and an info line; left THE PACKAGE (six boxes, a six-sentence hover each)
+   and THE DAYS; middle WHO COMES (Family · Friends · Contacts, chosen / possible, ＋ opens who wants to come in green and who
+   could be convinced in yellow); right THE BILL; at the bottom THE PICKS — the first box is how you travel (the flight, or the
+   boat and its cabin), then one box per group; every box opens a popup inside the window where several picks are clicked.
+   Every small box carries its flair behind an ⓘ at its right. A new plan starts with Luis alone.
+   No new saved state: the plan carries v84, fly84, cab84, gift84, don84, ok84 (plan43b wrapper) and the trip keeps fly84 / cab84.
+   Numbers [PROPOSED] in V84. */
+const V84={gift:3000,don:3,yellow:30,talk:[30,8,1.5,10,90],showG:36,showY:24,bill:12};
+/* the six packages, six sentences each — on land (trip, a stay at our home) and at sea */
+const TD84={trip:[
+ "The Cheap package is the trip of a man who still counts his change. Economy seats, a hostel or a family guesthouse, and dinners where the menu is chalked on a board. Up to four people come, and nobody back home will hear about it. It is honest and it is quiet, which has its own value for a family in our line. The picks stay small: street food, a market morning, a walk to the sights. It is the right package for a few days to clear the head, not to make a name.",
+ "Comfort is the package of a respectable family on its summer holiday. Premium economy seats, a decent hotel with a breakfast room, and a concierge who knows a good trattoria. Up to six people come along, so the partner and the children fit with a friend or two. The Legal name moves a little, the way a neighbour notices a new car. Most of the middle picks open: a cooking class, a jazz club, a boat for the afternoon. It is good value for loyalty without anyone asking where the money came from.",
+ "First Class is where the Virelli name starts to be seen. Business seats, a boutique hotel or a grand old one, and a concierge who calls ahead. Up to ten people travel together, enough for the family and the men closest to Luis. Officials and businessmen notice a family that travels like this, and the clean name grows. The good restaurants, the private guides and the better parties open up. It is the first package where a trip is also a quiet piece of business.",
+ "Luxury is the package of a family that no longer looks at the bill. First-class seats, a palace hotel or a villa with staff, and a concierge on call day and night. Up to fourteen people come, the inner circle with their partners. People who matter meet people who matter on a trip like this, and new names come home in the pocket. The yachts, the private dinners and the long nights open up. The price is high, but so is what the men feel about the Don who paid it.",
+ "Royal means private jets for the whole group and no queue anywhere. The suites are the ones with names, the cars wait at the foot of the stairs, and the concierge has a staff of his own. Up to twenty people come, which turns a holiday into a court on the move. The name it brings is large on both sides of the law, and so is the attention. Every pick but the most extreme is open. Take it when the family needs to be seen at its strongest.",
+ "Extreme is the trip people talk about for years. A long-range jet, a whole palace floor or a private island, and a concierge who can arrange almost anything with one call. Up to thirty people come: the family, the council and the guests that matter. The Legal name jumps, and in the right circles the Underworld name too. Every pick in the place opens, including the ones that need their own security. It costs a fortune and it is meant to: this is how a family says it has arrived."],
+voy:[
+ "The Cheap package at sea is an inside cabin on a crowded cruise ship. No window, a narrow bunk and the buffet at fixed hours, but the sea is the same for everyone. Up to four people come, and they share the pools and the shows with three thousand strangers. Nobody notices the Virellis here, which can be a blessing. The picks on board are the free ones: the welcome cocktail, the pool deck, the kids' club. It is a cheap way to give the family days at sea and Luis a week without phone calls.",
+ "Comfort at sea means an ocean-view cabin and a seat at the second sitting. The cabin has a window, the steward learns your name, and the ports come with an organised tour. Up to six people come, a family with room for a friend. The shows, the spa and the formal night open up on board. It brings a little loyalty and a little name, nothing that makes the papers. It is the package for a family that wants the sea without the fuss.",
+ "First Class at sea means a balcony cabin, or a crewed charter yacht for a small group. The captain's table becomes possible, and the ports are seen from a tender instead of a coach. Up to ten people come, the family and the closest men. A charter yacht anchors where the cruise ships cannot, and the group has the deck to itself. Officials on holiday notice who sits at the captain's table. It is the first package at sea that works for business as well as rest.",
+ "Luxury at sea means a suite with a butler, or a charter yacht with a chef and every water toy. The deck parties, the hidden coves and the dinners on the water open up. Up to fourteen people come, the inner circle and their partners. The days are slow and the nights are long, and the men come home loyal. The right guests are easy to invite on a boat, and hard to overhear. It is the package for rewarding people who matter, far from any listening ear.",
+ "Royal at sea means a superyacht with its own crew, a helipad and a chef for every taste. The group is flown to the port by private jet and never waits for anything. Up to twenty people come aboard, a floating court with the Don at the head of the table. The helicopter, the private DJ and the beach club off the stern open up. The name it brings is large, and so is the talk in every port the yacht calls at. Take it when the family must be seen far from Los Angeles.",
+ "Extreme at sea is the voyage of a family with no limits left. The largest superyacht for charter, the owner's deck, a submarine for the dives and guests flown in for the gala dinner. Up to thirty people come: the family, the council and the guests that open doors. Every pick on board and at every port is open, the most dangerous included. The Legal name jumps, the Underworld hears about it, and the federal men take note. It costs as much as a building, and it is remembered for longer."]};
+/* how you travel: six flights (rate a km a person, or the whole jet), six cabins on a cruise ship, and the boats' texts */
+const FL84=[["💺","Economy",1,.05,0,"A seat in the back with the families and the students. The food comes on a tray and the knees touch the seat in front. Nobody looks twice at a man in economy, which some of ours prefer. It is the cheapest way there, priced per person, children at half."],
+ ["🛋️","Premium economy",2,.09,0,"A wider seat in a smaller cabin just behind business. A real meal, a blanket and a quiet hour to sleep. It is the sensible choice for a family that wants to arrive rested. Priced per person, children at half."],
+ ["🥂","Business class",3,.3,0,"A seat that becomes a bed, a lounge before the flight and champagne after take-off. Businessmen fly like this, and some of them will remember the Virellis. The group boards first and lands fresh. Priced per person, children at half."],
+ ["💎","First class",4,.9,0,"A private suite with a door, a chef's menu and a car to the plane. There are only a handful of seats on each flight, and the crew knows every name. It is how a family of standing crosses an ocean. Priced per person, children at half."],
+ ["🛩️","Private jet",5,22,1,"A jet for the trip alone: no terminals, no queues and no passenger list for the federal men to read. The group leaves when Luis is ready and lands where it wants. The price is for the whole jet, there and back, whoever comes. It seats the group of a Royal package."],
+ ["✈️","Long-range jet",6,45,1,"The largest private jet for charter, with a bedroom, a dining table and a crew of six. It flies to the other side of the world without a stop. The price is for the whole jet, there and back, whoever comes. It is the jet of heads of state, and now of the Virellis."]];
+const CB84=[["🛏️","Inside cabin",1,1,"A cabin deep in the ship with no window. A bed, a shower and a television, and the quiet of a room that never sees daylight. It is the cheapest way to sail, and most people only sleep there anyway."],
+ ["🪟","Ocean-view cabin",2,1.6,"A cabin with a window on the sea. The light comes in in the morning and the ports appear outside the glass. It is a comfortable, sensible choice for a family at sea."],
+ ["🌅","Balcony cabin",3,2.6,"A cabin with its own balcony and two chairs facing the water. Coffee at sunrise and a cigar at night with nobody listening. It is the cabin most people dream of when they book a cruise."],
+ ["🛎️","Suite",4,4.5,"A suite with a living room, a bigger balcony and a butler who unpacks the bags. Priority at every port, a reserved seat at the shows and dinner where the captain eats. It is where a family of standing sleeps at sea."],
+ ["👑","Owner's suite",5,8,"The largest suite on the ship, at the bow, with a wrap-around terrace and a hot tub. A private butler and a private concierge come with it. It is the suite the cruise line shows in its brochures."],
+ ["🏛️","The whole top deck",6,14,"The entire top deck of suites, taken for the group. Its own lounge, its own pool and its own staff, closed to the other passengers. It is the closest a cruise ship comes to being our own."]];
+const BT84={cabin:"A cabin on one of the great cruise ships, a floating town with pools, shows and restaurants for every taste. The ship sails its own route and the group goes ashore at every port. It suits a family with children and a man who wants to disappear in a crowd. The price is per cabin, a day; the class of cabin is chosen beside it.",
+ charter:"A crewed sailing or motor yacht for the group alone, up to twelve people. The captain goes where we ask and anchors in coves the big ships cannot reach. Meals are cooked on board and nobody else is on deck. The price is for the whole yacht, a day.",
+ super:"A superyacht with its own crew, a chef, a helipad and every toy on the water, up to thirty people. It is the kind of boat that makes a port turn its head. Guests can be flown on and off, and business can be done at the stern with nobody listening. The price is for the whole yacht, a day.",
+ own:"One of our own boats, with its captain and his crew. We pay only the fuel and the men's wages, and nobody outside the family knows where it is going. It needs a boat in our fleet, bought in Logistics › Fleet Shop. The comfort depends on the boat."};
+/* the picks' flair: an opening per group, a line per package level, then what it brings, who it is for and the price */
+const GO84={hot:["A place to sleep for every night of the stay, and the first thing people ask about when you come home.","The rooms set the mood of the whole trip: wake up well and the days go well.","A roof, a bed and a door that locks, chosen as much for who else sleeps there as for the sheets."],
+ eat:["A meal or a night out that the group will talk about on the way home.","Food is how a place is remembered, and this is one of the places to remember it by.","A table, a glass and the local way of doing things, the way the Virellis like it."],
+ par:["A party that starts late and ends at sunrise.","A night of music and drink where the group leaves Los Angeles behind for a while.","Loud, crowded and expensive: the kind of night the younger men ask for."],
+ com:["Company for the evening, arranged with discretion by people who know how.","An evening in pleasant company, booked quietly and paid in cash.","A charming evening out, the kind nobody mentions at Sunday dinner."],
+ adv:["Something with a little danger in it, to bring the blood up.","A day out with a guide: the kind of story the men tell for years.","Fresh air, a little fear and a good meal after it."],
+ lux:["Pure luxury: something money buys only for those who already have plenty.","A taste of the life the Don has built, shared with the people around him.","The finest version of a simple pleasure, served by people paid to remember your name."],
+ fam:["Something for the whole family, children included.","A day the children will remember, and the grandparents too.","An easy, happy day that the family will bring up at every Sunday dinner."],
+ board:["Something to do on board between the ports.","Life on the ship, between one port and the next.","The ship's own entertainment, for the hours at sea."]};
+const LV84=["It is a simple pleasure, open with any package.","It is a comfortable choice that needs the Comfort package or better.","It belongs to the First Class package and up.","It needs the Luxury package: few people ever see it.","Only the Royal package opens it.","Only the Extreme package opens it — a story for years."];
+const GD84={hot:"One hotel for the whole stay; the best the package allows is picked for you. Couples share a room, everyone else has one of their own. The hotel adds to the Legal name and to the group's mood.",
+ house:"What our own home offers: the staff, the pool, the cellar, the dock. There is no hotel to pay. The picks follow the house's features.",
+ eat:"Restaurants, bars and nights out, as many as you like. Each is paid for everyone who takes part. Good food is the cheapest loyalty there is.",
+ par:"Parties and clubs. They warm the younger men, and they bring a little risk: someone talks, someone fights. Married people whose partner stays home can come back to an angry house.",
+ com:"Company for the evening, for the unmarried adults only. Discreet, paid in cash. It warms the men who like that kind of trip and cools the family men.",
+ adv:"Days out with a guide: dives, climbs, safaris, the sea. They bring stories and loyalty, and now and then a scare.",
+ lux:"Yachts, spas, private dinners and the things money buys. They bring a name and please the greedy.",
+ fam:"Things for the whole family, children included. They make it a family trip and raise the family's trust.",
+ board:"The ship's own entertainment between the ports. What is on board depends on the boat.",
+ fly:"How the group gets there and back. The class follows the package; a private jet takes the whole group for one price.",
+ boat:"Which boat carries the group, and on a cruise ship which cabin. The package sets what is open.",
+ port:"What the group can do ashore at this port: food, nights, adventure, luxury and family days."};
+/* "The the old town walls Inn": a place's sight that starts with "the" */
+{const _f=fill43b;fill43b=function(){return _f.apply(this,arguments).replace(/\bThe the\b/g,"The").replace(/\bthe the\b/g,"the");};}
+/* the three ways to win round someone who could be convinced */
+const CV84=[["talk","💬","Talk them round","Luis sits with them over a coffee and makes it personal. It costs nothing, but a no is a no for this trip. The better Luis's charm and the warmer they already are, the likelier a yes."],
+ ["gift","🎁","A gift","A gift sent ahead: a watch, a bag, a case of the good wine. It always works, and it goes on the bill. The bigger the package and the richer the place, the bigger the gift."],
+ ["don","🫡","Ask as the Don","Luis does not ask twice. They come, but they remember being told. Their loyalty or trust drops by "+V84.don+" when the trip is booked."]];
+
+/* ---------- 1. the plan: Luis alone at first, the flight and the cabin follow the package until you pick ---------- */
+{const _np=newPlan43b;newPlan43b=function(k,id){const P=_np.apply(this,arguments);return Object.assign(P,{v84:1,fly84:P.tier-1,cab84:P.tier-1,flyU84:0,cabU84:0,gift84:[],don84:[],ok84:[],no84:{},ov84:null});};}
+{const _pl=plan43b;plan43b=function(P){const o=_pl.apply(this,arguments);if(P&&P.v84)Object.assign(o,{v84:1,fly84:P.fly84|0,cab84:P.cab84|0,gift84:(P.gift84||[]).slice(),don84:(P.don84||[]).slice(),ok84:(P.ok84||[]).slice()});return o;};}
+function hl84(n){const L=G.fam22&&G.fam22.p["Luis Virelli"];return L?spouse43b({fam:L}):"";}
+/* who belongs where: family = Luis's partner and children; friends = the wider family, family friends and our own people; contacts = people we know outside */
+function grp84(o){if(o.luis)return "luis";if(o.ct)return "ct";if(o.fam){if(o.n===hl84()||(o.fam.par||[]).includes("Luis Virelli"))return "fam";return o.kid?"":"fri";}return "fri";}
+function who84(P){const S=src43b(P);if(!S)return {go:[],home:[],max:0,grp:{}};const base=_who84(Object.assign({},P,{v84:0,add:[],rm:[]})),all=new Map();base.go.concat(base.home).forEach(x=>all.set(x.n,x));
+	const M=mood43b(P),max=heads43b(P),day=P.day,len=P.len;
+	/* family friends and the people we know outside: not in v43b's pool */
+	Object.values((G.fam22||{}).p||{}).forEach(p=>{if(p.dd!=null||p.from!=="friend"||all.has(p.n))return;const tr=G.trust[p.n]!=null?G.trust[p.n]:60,s=20+(tr-50)/2+M.A*25+M.F*15;all.set(p.n,{o:{n:p.n,fam:p},n:p.n,s,why:["🤝 trust "+Math.round(tr),"🫂 a friend of the family"],busy:why43bBusy(p.n,day,len,P.tid)});});
+	let K=[];try{K=known33("L").concat(known33("U"));}catch(e){}const seen=new Set();
+	K.forEach(c=>{if(seen.has(c.n)||all.has(c.n)||c.k==="fam"||c.k==="crew")return;seen.add(c.n);const tr=G.trust[c.n]!=null?G.trust[c.n]:50,s=20+(tr-50)/2+M.A*30+M.lux*3+(P.tier-1)*4,why=["🤝 trust "+Math.round(tr)];
+		if(c.sub)why.push("📇 "+String(c.sub).slice(0,40));if(M.A>.3)why.push("🥂 his kind of trip");if(P.tier>=4)why.push("💎 a "+PT43B[P.tier-1][1]+" trip");all.set(c.n,{o:{n:c.n,ct:1},n:c.n,s,why,busy:busy43b(c.n,day,len,P.tid)?"on another trip those days":""});});
+	const ok=new Set(P.ok84||[]),add=(P.add||[]).filter(n=>all.has(n)),go=[],home=[],grp={fam:{av:[],on:[]},fri:{av:[],on:[]},ct:{av:[],on:[]}};
+	all.forEach(x=>{x.go=false;x.wh="";x.g=grp84(x.o);const kidL=x.o.kid&&x.g==="fam";x.c=x.busy?"busy":kidL||ok.has(x.n)||x.s>=V43B.join||x.o.luis?"g":x.s>=V43B.join-V84.yellow?"y":"no";if(x.g&&x.g!=="luis")grp[x.g].av.push(x);});
+	const L=all.get("Luis Virelli");if(L){L.go=true;L.why=["👑 it's his trip"];go.push(L);}
+	add.forEach(n=>{const x=all.get(n);if(!x||x.o.luis||x.busy||(x.c!=="g"))return;if(x.o.kid&&!(x.o.fam.par||[]).some(p=>go.some(y=>y.n===p))){x.wh="🧒 a parent must come";return;}
+		if(go.length>=max){x.wh="🚪 no room — the package takes "+max;return;}x.go=true;x.why=x.why.slice();if(ok.has(x.n)&&x.s<V43B.join&&!x.o.kid)x.why.push("✔ won round");go.push(x);});
+	all.forEach(x=>{if(x.go){if(x.g&&grp[x.g])grp[x.g].on.push(x);}else{x.wh=x.wh||(x.busy?"⛔ "+x.busy:x.c==="y"?"🟡 could be convinced":x.c==="g"?"🟢 wants to come":"🏠 not for them");home.push(x);}});
+	Object.values(grp).forEach(G2=>G2.av.sort((a,b)=>({g:0,y:1,no:2,busy:3}[a.c]-{g:0,y:1,no:2,busy:3}[b.c])||b.s-a.s));
+	return {go,home,max,grp};}
+const _who84=who43b;who43b=function(P){return P&&P.v84?who84(P):_who84.apply(this,arguments);};
+
+/* ---------- 2. the price: the chosen flight, the cabin, the gifts ---------- */
+const _cost84=cost43b;cost43b=function(P,W){const C=_cost84.apply(this,arguments);try{if(!P||!P.v84)return C;const S=src43b(P);if(!S)return C;W=W||who43b(P).go;
+	const wm=V43B.wealth[S.w]||1,kids=W.filter(w=>w.o.kid).length,adults=W.length-kids,i=C.lines.findIndex(l=>/^(🛩️ Private jet|✈️ Flights)/.test(l[0]));
+	if(i>=0&&S.km>0){const F=FL84[clamp(P.fly84|0,0,5)],f=F[4]?S.km*2*F[3]:S.km*2*F[3]*(adults+kids*V43B.kidFly);C.lines[i]=[F[0]+" "+F[1]+(P.k==="voy"?" to the port":"")+", there and back · "+num(S.km)+" km",Math.round(f)];}
+	if(P.k==="voy"&&(P.mode||"cabin")==="cabin"){const j=C.lines.findIndex(l=>/^🛳️ Cabins/.test(l[0]));if(j>=0){const M=mode43b("cabin"),B=CB84[clamp(P.cab84|0,0,5)],len=P.len||S.len||1;C.lines[j]=[B[0]+" "+B[1]+" · "+C.rooms+" × "+len+" days",Math.round(M[3]*B[3]*C.rooms*len*wm)];}}
+	const gf=(P.gift84||[]).filter(n=>W.some(w=>w.n===n));if(gf.length)C.lines.push(["🎁 Gifts to win round "+gf.map(short22).join(", "),Math.round(gf.length*V84.gift*(P.tier||1)*wm)]);
+	C.total=C.lines.reduce((s,l)=>s+l[1],0);}catch(e){console.warn("v84 cost",e);}return C;};
+const _chk84=check43b;check43b=function(P,W,C){const r=_chk84.apply(this,arguments);if(r||!P||!P.v84)return r;const F=FL84[P.fly84|0];if(F&&F[2]>P.tier)return F[1]+" needs the "+PT43B[F[2]-1][1]+" package.";
+	if(P.k==="voy"&&(P.mode||"cabin")==="cabin"){const B=CB84[P.cab84|0];if(B&&B[2]>P.tier)return B[1]+" needs the "+PT43B[B[2]-1][1]+" package.";}return "";};
+/* booked: the trip keeps its flight and cabin; asking as the Don costs loyalty */
+{const _bk=ACT43B.book;ACT43B.book=function(raw){const id=_bk.apply(this,arguments);try{if(id&&raw&&raw.v84){const t=G.v43b.trips.find(x=>x.id===id);if(t){t.fly84=raw.fly84|0;t.cab84=raw.cab84|0;(raw.don84||[]).forEach(n=>{if(t.who.includes(n))addTrust32(n,-V84.don);});}}}catch(e){console.warn("v84 book",e);}return id;};}
+
+/* ---------- 3. the flair: six sentences a package, four or five a pick ---------- */
+function tierTip84(P,i){return (P.k==="voy"?TD84.voy:TD84.trip)[i];}
+function pickTip84(x,place,wm){const h=hstr(x.id||x.n),O=GO84[x.g]||GO84.board,s=[O[h%O.length],LV84[clamp(x.t-1,0,5)]],f=x.fx,b=[];
+	if(f.L)b.push("a bigger clean name back home");if(f.U)b.push("a nod from the Underworld");if(f.y)b.push("warmer loyalty from our people");if(f.f)b.push("more trust in the family");if(f.i)b.push("a chance to meet a useful new name");
+	s.push(b.length?"It brings "+(b.length>1?b.slice(0,-1).join(", ")+" and "+b[b.length-1]:b[0])+".":"It brings a good memory and little else, which is sometimes enough.");
+	if(f.r)s.push("There is a little risk in it: someone talks, someone fights, someone takes a picture.");
+	s.push(x.pr?`It costs ${money(Math.round(x.pr*wm))} ${x.g==="hot"?"a room a night":f.G?"for the whole group":"a person"}${place?" in "+place.n.replace(/,.*$/,""):""}, and it is open to ${forWho43b(x)}.`:`It is free, and open to ${forWho43b(x)}.`);
+	return s.slice(0,5).join(" ");}
+
+/* ---------- 4. the window ---------- */
+function fly84(P,S){return S.km>0||S.k!=="voy";}
+function travelBoxes84(P,S){const F=FL84[P.fly84|0],o=[];
+	if(fly84(P,S))o.push(`<button class="pb84 tv84" data-ov84="fly"><i>${F[0]}</i><b>${S.k==="voy"?"Flight to the port":"The flight"}</b><small>${esc(F[1])}</small><span class="if84" data-tip="${esc(GD84.fly)}">i</span></button>`);
+	if(S.k==="voy"){const M=mode43b(P.mode||"cabin"),B=CB84[P.cab84|0];o.push(`<button class="pb84 tv84" data-ov84="boat"><i>${M[0]}</i><b>The boat</b><small>${esc(M[1])}${(P.mode||"cabin")==="cabin"?" · "+esc(B[1]):""}</small><span class="if84" data-tip="${esc(GD84.boat)}">i</span></button>`);}
+	return o.join("");}
+function groupBoxes84(P,S){const n=g=>P.picks.filter(id=>(pick43b(id)||{}).g===g).length;
+	if(S.k==="voy")return `<button class="pb84" data-ov84="board"><i>🛳️</i><b>On board</b><small>${P.picks.filter(id=>id.startsWith("ship:")).length} picked</small><span class="if84" data-tip="${esc(GD84.board)}">i</span></button>`+S.stops.map((s,i)=>`<button class="pb84" data-ov84="stop:${i}"><i>⚓</i><b>${esc((pl43b(s)||{n:s}).n.replace(/,.*$/,""))}</b><small>${P.picks.filter(id=>id.startsWith(s+"|")).length} picked</small><span class="if84" data-tip="${esc(GD84.port)}">i</span></button>`).join("");
+	return GR43B.map(([g,ic,nm])=>{const est=S.k==="est"&&g==="hot",H=S.k==="trip"&&g==="hot"?(pick43b(P.hotel)||bestHotel43b(P)):null;
+		return `<button class="pb84" data-ov84="g:${g}"><i>${est?"🤵":ic}</i><b>${est?"The house":nm}</b><small>${H?esc(H.n):n(g)+" picked"}</small><span class="if84" data-tip="${esc(GD84[est?"house":g])}">i</span></button>`;}).join("");}
+function cards84(L,P,wm,place,single){const T=P.tier;if(!L.length)return `<p class="no84">Nothing here for this place.</p>`;
+	return `<div class="cg84">${L.map(x=>{const lk=x.t>T,on=single?(P.hotel===x.id||(!P.hotel&&(bestHotel43b(P)||{}).id===x.id)):P.picks.includes(x.id);
+		return `<button class="pc84 ${on?"on":""} ${lk?"lk":""}" ${lk?"":`data-pk43b="${esc(x.id)}"`}><i>${lk?"🔒":PT43B[x.t-1][0]}</i><b>${esc(x.n)}</b><small>${lk?"needs "+PT43B[x.t-1][1]:x.pr?money(Math.round(x.pr*wm))+(single?" a night":x.fx.G?" the group":" a person"):"free"}</small>${fxChips43b(x)}<span class="if84" data-tip="${esc(pickTip84(x,place,wm))}">i</span></button>`;}).join("")}</div>`;}
+/* the popups inside the window */
+function ov84(P,S,R,C){const o=P.ov84;if(!o)return "";const wm=V43B.wealth[S.w]||1;let ic="",t="",body="",foot="";
+	if(o==="fly"){ic="✈️";t=S.k==="voy"?"The flight to the port":"The flight";body=`<p class="hn84">${esc(GD84.fly)}</p><div class="cg84 c3">${FL84.map((F,i)=>{const lk=F[2]>P.tier,heads=R.go.length,kids=R.go.filter(w=>w.o.kid).length,pr=F[4]?S.km*2*F[3]:S.km*2*F[3]*(heads-kids+kids*V43B.kidFly);
+		return `<button class="pc84 ${(P.fly84|0)===i?"on":""} ${lk?"lk":""}" ${lk?"":`data-fl84="${i}"`}><i>${lk?"🔒":F[0]}</i><b>${F[1]}</b><small>${lk?"needs "+PT43B[F[2]-1][1]:money(Math.round(pr))+(F[4]?" the jet":" for "+heads)}</small><span class="if84" data-tip="${esc(F[5])}">i</span></button>`;}).join("")}</div>`;}
+	else if(o==="boat"){ic="🛳️";t="The boat";const own=ownBoat43b();body=`<p class="hn84">${esc(GD84.boat)}</p><h5>THE BOAT</h5><div class="cg84 c4">${SHIP43B.cabin.map((s,i)=>{const k=MODES43B[i],lk=P.tier<s[4]?"needs "+PT43B[s[4]-1][1]:k==="own"&&!own?"we own no boat":"";
+		return `<button class="pc84 ${(P.mode||"cabin")===k?"on":""} ${lk?"lk":""}" ${lk?"":`data-md84="${k}"`}><i>${lk?"🔒":s[0]}</i><b>${s[1]}</b><small>${lk||(k==="cabin"?"a cabin a day":k==="own"?"fuel and crew":money(Math.round(s[3]*wm))+" a day")}</small><span class="if84" data-tip="${esc(BT84[k])}">i</span></button>`;}).join("")}</div>`;
+		if((P.mode||"cabin")==="cabin"){const M=mode43b("cabin");body+=`<h5>THE CABIN</h5><div class="cg84 c3">${CB84.map((B,i)=>{const lk=B[2]>P.tier;return `<button class="pc84 ${(P.cab84|0)===i?"on":""} ${lk?"lk":""}" ${lk?"":`data-cb84="${i}"`}><i>${lk?"🔒":B[0]}</i><b>${B[1]}</b><small>${lk?"needs "+PT43B[B[2]-1][1]:money(Math.round(M[3]*B[3]*wm))+" a cabin a day"}</small><span class="if84" data-tip="${esc(B[4])}">i</span></button>`;}).join("")}</div>`;}}
+	else if(o==="board"){ic="🛳️";t="On board — "+mode43b(P.mode||"cabin")[1];body=cards84(board43b(P.mode||"cabin"),P,P.mode==="own"?1:wm,null);}
+	else if(o.startsWith("stop:")){const pid=S.stops[+o.slice(5)]||S.stops[0],p=pl43b(pid)||{n:pid,w:3},PP=picks43b(pid)||{},pw=V43B.wealth[p.w||3]||1,gs=GR43B.filter(x=>x[0]!=="hot");if(!gs.some(x=>x[0]===P.grp))P.grp=gs[0][0];ic="⚓";t=p.n;
+		body=`<div class="gt84">${gs.map(([g,gi,n])=>`<button class="${P.grp===g?"on":""}" data-gp84="${g}">${gi} ${n} <span>${(PP[g]||[]).length}</span></button>`).join("")}</div>`+cards84(PP[P.grp]||[],P,pw,p);}
+	else if(o.startsWith("g:")){const g=o.slice(2),est=S.k==="est",PP=est?hpicks43b(S.home):picks43b(P.id),G0=GR43B.find(x=>x[0]===g)||GR43B[0];ic=est&&g==="hot"?"🤵":G0[1];t=est&&g==="hot"?"The house":G0[2];
+		body=`<p class="hn84">${esc(GD84[est&&g==="hot"?"house":g])}</p>`+cards84((PP||{})[g]||[],P,wm,S.place,S.k==="trip"&&g==="hot");}
+	else if(o.startsWith("who:")){const g=o.slice(4),GG=R.grp[g]||{av:[],on:[]},nm={fam:"👪 Family",fri:"🫂 Friends",ct:"📇 Contacts"}[g],base=C.total,cv=P.cv84?GG.av.find(x=>x.n===P.cv84):null;ic=nm.split(" ")[0];t=nm.slice(3)+" — who comes";
+		const plus=x=>{const W2=x.go?R.go.filter(y=>y.n!==x.n):R.go.concat([x]);return Math.abs(cost43b(P,W2).total-base);};
+		const card=x=>`<button class="pp84 ${x.c} ${x.go?"on":""}" data-pp84="${esc(x.n)}"><i>${x.go?"✔":x.c==="g"?"＋":"?"}</i><b>${esc(short22(x.n))}</b><small>${esc(x.go?"coming · "+money(plus(x)):x.wh||"")}${!x.go&&x.c==="g"?" · +"+money(plus(x)):""}</small><span class="if84" data-tip="${esc(x.why.join(" · "))}">i</span></button>`;
+		const gr=GG.av.filter(x=>x.c==="g").slice(0,V84.showG),ye=GG.av.filter(x=>x.c==="y"&&!x.go).slice(0,V84.showY);
+		body=`<h5>🟢 WANT TO COME <span>${GG.av.filter(x=>x.c==="g").length}</span></h5>${gr.length?`<div class="pg84">${gr.map(card).join("")}</div>`:`<p class="no84">Nobody here wants to come on this trip yet — the picks change who wants to.</p>`}
+			<h5>🟡 COULD BE CONVINCED <span>${GG.av.filter(x=>x.c==="y").length}</span></h5>${ye.length?`<div class="pg84">${ye.map(card).join("")}</div>`:`<p class="no84">Nobody to convince.</p>`}`;
+		if(cv){const cha=SKC32cha43b("Luis Virelli"),T=V84.talk,ch=clamp(Math.round(T[0]+(cha-5)*T[1]+(cv.s-(V43B.join-V84.yellow))*T[2]),T[3],T[4]),gift=Math.round(V84.gift*P.tier*wm);
+			body+=`<div class="cv84"><h5>HOW TO WIN ROUND ${esc(short22(cv.n).toUpperCase())}</h5><div class="cg84 c3">${CV84.map(([k,i2,n,d])=>{const no=k==="talk"&&P.no84[cv.n];return `<button class="pc84 ${no?"lk":""}" ${no?"":`data-cv84="${k}"`}><i>${i2}</i><b>${n}</b><small>${no?"said no to Luis":k==="talk"?ch+"% chance":k==="gift"?money(gift)+" on the bill":"loyalty −"+V84.don}</small><span class="if84" data-tip="${esc(d)}">i</span></button>`;}).join("")}</div></div>`;}
+		foot=`<span>${R.go.length} of ${R.max} places · the bill ${money(C.total)}</span>`;}
+	return `<div class="ov84"><div class="ob84"><div class="oh84"><i>${ic}</i><b>${esc(t)}</b><button class="x84" data-x84="1">✕</button></div><div class="oc84">${body}</div><div class="of84">${foot||`<span>${money(C.total)}</span>`}<button class="btn62 go" data-x84="1">DONE</button></div></div></div>`;}
+draw43b=function(){const P=BLD43B,S=src43b(P),m=$("#modal");if(!S)return;if(!P.v84){Object.assign(P,{v84:1,fly84:P.tier-1,cab84:P.tier-1,gift84:[],don84:[],ok84:[],no84:{},ov84:null});}
+	const wm=V43B.wealth[S.w]||1,R=who43b(P),C=cost43b(P,R.go),g=gain43b(P,R.go),bad=check43b(P,R.go,C),cnt=k=>`<em>${(R.grp[k]||{on:[]}).on.length}/${(R.grp[k]||{av:[]}).av.filter(x=>x.c!=="busy").length}</em>`;
+	const tiers=PT43B.map((t,i)=>`<button class="tr84 ${P.tier===i+1?"on":""}" data-tr43b="${i+1}" data-tip="${esc(tierTip84(P,i))}"><i>${t[0]}</i><b>${t[1]}</b><small>up to ${t[4]} · ${money(Math.round(t[2]*wm))} a day</small><span class="if84" data-tip="${esc(tierTip84(P,i))}">i</span></button>`).join("");
+	const chip=x=>`<span class="wc84 ${x.o.kid?"kid":""} ${x.o.luis?"luis":""}"><a data-p24="${esc(x.n)}">${esc(short22(x.n))}</a>${x.o.luis?"":`<a class="x" data-rm43b="${esc(x.n)}" title="leave home">✕</a>`}<span class="if84" data-tip="${esc(x.why.join(" · "))}">i</span></span>`;
+	const sec=(k,nm,ic)=>`<div class="ws84"><h5>${ic} ${nm} ${cnt(k)}<button class="ad84" data-ov84="who:${k}" title="add">＋</button></h5><div class="wl84">${(R.grp[k]||{on:[]}).on.map(chip).join("")||`<small class="no84">nobody yet</small>`}</div></div>`;
+	const lines=C.lines.slice(0,V84.bill).map(l=>`<tr><td>${esc(l[0])}</td><td>${money(l[1])}</td></tr>`).join("")+(C.lines.length>V84.bill?`<tr><td>… and ${C.lines.length-V84.bill} more</td><td>${money(C.lines.slice(V84.bill).reduce((s,l)=>s+l[1],0))}</td></tr>`:"");
+	const info=`${esc(S.sub)} · ${wl43b(S.w)} · ${num(S.km)} km from Los Angeles · ${flyH43b(S.km)} h flying`;
+	m.innerHTML=`<div class="pop alpop vb84"><div class="hd84"><span class="ic">${S.ic}</span><div><small>${S.k==="voy"?"A VOYAGE":S.k==="est"?"A STAY AT OUR HOME":"A TRIP"}</small><h3>${esc(S.n)}</h3><p>${info} ${ii("Every place has its own wealth: "+wl43b(S.w)+" makes every price ×"+wm+". Pick the package, the days, who comes and the picks; the bill follows every change. Everyone on the trip is away: their business runs, they do no missions, and a stand-in holds their seat. [PROPOSED]")}</p></div><button class="x62" id="alClose" title="Close">✕</button></div>
+	<div class="g84"><div class="c84"><div class="bx84"><h4>🎟️ THE PACKAGE</h4><div class="tg84">${tiers}</div></div><div class="bx84 dy84"><h4>📅 THE DAYS</h4>${calBox43b(P,S.k==="voy").replace("<td>Leaves</td>","<td>DEPART</td>").replace("<td>Home</td>","<td>HOME</td>")}</div></div>
+		<div class="bx84 wh84"><h4>👥 WHO COMES <em>${R.go.length}/${R.max}</em></h4><div class="ws84 lu84"><div class="wl84">${R.go.filter(x=>x.o.luis).map(chip).join("")}</div></div>${sec("fam","FAMILY","👪")}${sec("fri","FRIENDS","🫂")}${sec("ct","CONTACTS","📇")}</div>
+		<div class="bx84 bl84"><h4>💵 THE BILL</h4><table class="bt84">${lines}</table><p class="tt84">TOTAL <b>${money(C.total)}</b></p><p class="gn84">⚖️ Legal +${g.L}${g.U?" · ☠ Underworld +"+g.U:""} · ❤️ loyalty +${g.loy} · 👪 family +${g.fam} · 📇 a new name ${Math.round(g.intro*100)}% · <span class="${g.risk>.25?"r":""}">🎲 ${Math.round(g.risk*100)}%</span></p>${bad?`<p class="no43">✘ ${esc(bad)}</p>`:""}</div></div>
+	<div class="pk84"><h4>🗺️ THE PICKS</h4><div class="pr84">${travelBoxes84(P,S)}${groupBoxes84(P,S)}</div></div>
+	<div class="foot"><span>${R.go.length} going · ${P.picks.length} picks · ${money(C.total)}</span><span class="bt43"><button class="btn" id="cl84">Close</button><button class="buy ${bad&&!/money/.test(bad)?"r":"g"}" id="rv43b">🧾 REVIEW THE TRIP</button></span></div>${ov84(P,S,R,C)}</div>`;
+	m.classList.add("on");const q=s=>m.querySelectorAll(s),re=()=>draw43b();$("#alClose").onclick=()=>m.classList.remove("on");$("#cl84").onclick=()=>m.classList.remove("on");
+	q("[data-tr43b]").forEach(b=>b.onclick=e=>{if(e.target.closest(".if84"))return;P.tier=+b.dataset.tr43b;if(!P.flyU84||(P.fly84|0)>P.tier-1)P.fly84=P.tier-1;if(!P.cabU84||(P.cab84|0)>P.tier-1)P.cab84=P.tier-1;re();});
+	q("[data-cd43b]").forEach(b=>b.onclick=()=>{P.day=+b.dataset.cd43b;re();});
+	q("[data-cm43b]").forEach(b=>b.onclick=()=>{P.off=clamp(P.off+(+b.dataset.cm43b),0,11);re();});
+	q("[data-ln43b]").forEach(b=>b.onclick=()=>{P.len=clamp(P.len+(+b.dataset.ln43b),V43B.len[0],V43B.len[1]);re();});
+	q("[data-ov84]").forEach(b=>b.onclick=e=>{if(e.target.closest(".if84"))return;P.ov84=b.dataset.ov84;P.cv84="";re();});
+	q("[data-x84]").forEach(b=>b.onclick=()=>{P.ov84=null;P.cv84="";re();});
+	q("[data-rm43b]").forEach(b=>b.onclick=e=>{e.stopPropagation();const n=b.dataset.rm43b;P.add=P.add.filter(x=>x!==n);re();});
+	q("[data-pk43b]").forEach(r=>r.onclick=e=>{if(e.target.closest(".if84"))return;const id=r.dataset.pk43b,x=pick43b(id);if(!x)return;if(x.g==="hot"&&P.k==="trip")P.hotel=id;else{const i=P.picks.indexOf(id);if(i>=0)P.picks.splice(i,1);else P.picks.push(id);}re();});
+	q("[data-fl84]").forEach(b=>b.onclick=()=>{P.fly84=+b.dataset.fl84;P.flyU84=1;re();});
+	q("[data-md84]").forEach(b=>b.onclick=()=>{P.mode=b.dataset.md84;re();});
+	q("[data-cb84]").forEach(b=>b.onclick=()=>{P.cab84=+b.dataset.cb84;P.cabU84=1;re();});
+	q("[data-gp84]").forEach(b=>b.onclick=()=>{P.grp=b.dataset.gp84;re();});
+	q("[data-pp84]").forEach(b=>b.onclick=e=>{if(e.target.closest("[data-p24],.if84"))return;const n=b.dataset.pp84,x=[].concat(...Object.values(R.grp).map(G2=>G2.av)).find(y=>y.n===n);if(!x)return;
+		if(x.go){P.add=P.add.filter(y=>y!==n);P.cv84="";re();return;}if(x.c==="g"){if(R.go.length>=R.max){toast("🚪 No room — the "+PT43B[P.tier-1][1]+" package takes "+R.max+".");return;}P.add.push(n);P.cv84="";re();return;}
+		if(x.c==="y"){P.cv84=n;re();}});
+	q("[data-cv84]").forEach(b=>b.onclick=()=>{const n=P.cv84,k=b.dataset.cv84,x=[].concat(...Object.values(R.grp).map(G2=>G2.av)).find(y=>y.n===n);if(!x)return;if(R.go.length>=R.max){toast("🚪 No room — the package takes "+R.max+".");return;}
+		const win=()=>{if(!P.ok84.includes(n))P.ok84.push(n);if(!P.add.includes(n))P.add.push(n);P.cv84="";};
+		if(k==="talk"){const cha=SKC32cha43b("Luis Virelli"),T=V84.talk,ch=clamp(Math.round(T[0]+(cha-5)*T[1]+(x.s-(V43B.join-V84.yellow))*T[2]),T[3],T[4]);if(frac(G.seed,"talk84",n,P.id,Math.floor(G.t))*100<ch){win();toast("💬 "+short22(n)+" says yes.");}else{P.no84[n]=1;toast("💬 "+short22(n)+" says no to this trip.");}}
+		else if(k==="gift"){if(!P.gift84.includes(n))P.gift84.push(n);win();toast("🎁 "+short22(n)+" is coming — the gift is on the bill.");}
+		else{if(!P.don84.includes(n))P.don84.push(n);win();toast("🫡 "+short22(n)+" is coming. They will remember being told.");}re();});
+	$("#rv43b").onclick=()=>{P.ov84=null;rev43b();};if(typeof prof24Scan==="function")prof24Scan(m);};
+/* Esc closes the popup inside the window first */
+document.addEventListener("keydown",e=>{if(e.key!=="Escape"||!BLD43B||!BLD43B.ov84)return;const o=document.querySelector("#modal.on .vb84 .ov84");if(!o)return;e.stopPropagation();e.preventDefault();BLD43B.ov84=null;BLD43B.cv84="";draw43b();},true);
+TUTOR["main|The vacation window"]="One window for every trip, voyage and stay at our homes. Left: THE PACKAGE (hover a box for what it means) and THE DAYS. Middle: WHO COMES — Luis goes alone until you press ＋: green people want to come, yellow ones can be won round (talk, a gift, or ask as the Don). Right: THE BILL with what the trip brings. Bottom: THE PICKS — first how you travel, then a box per group; every box opens a popup where you click as many picks as you like. Every small box has an ⓘ with its story. Tip: the picks decide who wants to come — parties pull the young men, family days the family.";
+/* ===== end v84 ===== */
 
 boot();</script>
 <style id="lc-universal-theme">
@@ -28586,6 +28774,52 @@ h3.tt82 .ic82w{margin-left:auto;display:inline-flex;gap:6px}
 .ds83{font:16px/1.55 Georgia,serif;color:#f3e3b5;padding:6px 4px 12px}.ds83 span{display:inline}
 .cp83{display:flex;flex-wrap:wrap;gap:6px}
 /* end v83 css */
+/* v84: the vacation window — package · days · who comes · the bill · the picks, popups inside the window, ⓘ on every small box */
+#modal .pop.vb84{position:relative;width:min(1640px,96vw)!important;max-height:94vh;padding:0!important;border-radius:14px!important;border:1px solid #9a7744!important;background:linear-gradient(180deg,#221512,#0f0908)!important;box-shadow:0 18px 60px #000d!important;display:flex;flex-direction:column;overflow:hidden}
+.vb84 .hd84{display:flex;align-items:center;gap:14px;padding:12px 20px;border-bottom:1px solid #5a2a26;background:linear-gradient(90deg,#3d0f12,#1d1210 55%,#150e0c)}
+.vb84 .hd84 .ic{font-size:34px}.vb84 .hd84>div{flex:1}.vb84 .hd84 small{font:700 11px/1 "Courier New",monospace;letter-spacing:.18em;color:#c9a24b}
+.vb84 .hd84 h3{margin:3px 0 2px;font:700 26px/1.1 Georgia,serif;color:#f3e3b5;letter-spacing:.04em;text-transform:uppercase}.vb84 .hd84 p{margin:0;font:14px Georgia,serif;color:#d9c79a}
+.vb84 .x62{width:34px;height:34px;border-radius:8px;border:1px solid #9a7744;background:#1a100d;color:#e6c65a;font-size:16px;cursor:pointer}
+.g84{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1fr);gap:12px;padding:12px 18px 0;min-height:0}
+.c84{display:flex;flex-direction:column;gap:12px;min-width:0}
+.bx84{border:1px solid rgba(201,162,75,.4);border-radius:10px;padding:9px 12px;background:rgba(0,0,0,.24);min-width:0}
+.bx84 h4{margin:0 0 8px;font:700 13px/1 "Courier New",monospace;letter-spacing:.16em;color:#e6c65a;display:flex;align-items:center;gap:8px}
+.bx84 h4 em,.ws84 h5 em{font-style:normal;padding:2px 8px;border-radius:10px;border:1px solid #6fae55;color:#cff5bd;background:rgba(60,110,45,.35);font-size:12px;letter-spacing:.05em}
+.tg84{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.tr84,.pb84,.pc84,.pp84{position:relative;display:grid;grid-template-columns:auto 1fr;column-gap:8px;row-gap:2px;align-items:center;text-align:left;padding:8px 28px 8px 10px;border-radius:9px;border:1px solid rgba(201,162,75,.4);background:rgba(0,0,0,.28);color:#f3e3b5;font:inherit;cursor:pointer;min-width:0}
+.tr84 i,.pb84 i,.pc84 i,.pp84 i{grid-row:1/3;font-size:20px;font-style:normal}.tr84 b,.pb84 b,.pc84 b,.pp84 b{font:700 14px/1.15 Georgia,serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tr84 small,.pb84 small,.pc84 small,.pp84 small{font:600 11px/1.2 "Courier New",monospace;color:#d9c79a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tr84:hover,.pb84:hover,.pc84:hover,.pp84:hover{border-color:#e6c65a}.tr84.on,.pc84.on,.pp84.on{border-color:#6fae55;background:rgba(60,110,45,.42);box-shadow:inset 0 0 0 1px rgba(111,174,85,.5)}
+.pc84.lk{opacity:.5;cursor:not-allowed}.pc84 .fx43b{grid-column:2;font-size:11px}
+.if84{position:absolute;top:6px;right:6px;width:18px;height:18px;border-radius:50%;border:1px solid #c9a24b;color:#e6c65a;font:italic 700 11px/16px Georgia,serif;text-align:center;background:rgba(0,0,0,.45);cursor:help;z-index:2}
+.dy84 .cn43{display:flex;align-items:center;gap:8px}.dy84 .mo43{flex:1}.dy84 .mo43 h4{margin:0 0 4px;text-align:center;color:#f3e3b5;font:700 15px Georgia,serif;letter-spacing:.06em}
+.dy84 .cg43{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;font:12px Georgia,serif;color:#d9c79a;text-align:center}.dy84 .cg43 b{color:#c9a24b;font-size:11px}
+.dy84 .cg43 span{padding:3px 0;border-radius:4px;cursor:pointer}.dy84 .cg43 span.past{opacity:.35;cursor:default}.dy84 .cg43 span.today{outline:1px solid #e6c65a}.dy84 .cg43 span.sel{background:#4f7a3c;color:#fff}.dy84 .cg43 span.busy{background:#5a1f1a}
+.dy84 .ln43b{display:flex;justify-content:center;align-items:center;gap:10px;margin:6px 0;color:#f3e3b5}.dy84 table{width:100%;font:14px Georgia,serif;color:#f3e3b5}.dy84 table td:first-child{font:700 12px "Courier New",monospace;letter-spacing:.14em;color:#c9a24b}
+.wh84{display:flex;flex-direction:column;gap:8px}.ws84{border-top:1px solid rgba(201,162,75,.22);padding-top:6px}.ws84.lu84{border-top:0;padding-top:0}
+.ws84 h5{margin:0 0 6px;display:flex;align-items:center;gap:8px;font:700 13px/1 "Courier New",monospace;letter-spacing:.14em;color:#e6c65a}
+.ad84{margin-left:auto;width:28px;height:28px;border-radius:7px;border:1px solid #6fae55;background:#2c4a22;color:#dfffd0;font:700 18px/1 Georgia,serif;cursor:pointer}.ad84:hover{background:#3f6a30}
+.wl84{display:flex;flex-wrap:wrap;gap:6px}.wc84{position:relative;display:inline-flex;align-items:center;gap:6px;padding:5px 28px 5px 9px;border-radius:8px;border:1px solid rgba(201,162,75,.4);background:rgba(0,0,0,.3);font:14px Georgia,serif;color:#f3e3b5}
+.wc84 a{color:#f3e3b5;cursor:pointer}.wc84 a.x{color:#ff9d90;font-size:12px}.wc84.luis{border-color:#e6c65a;background:#3a2a12}.wc84.kid{border-style:dashed}.wc84 .if84{top:5px;right:5px}
+.no84{font:italic 13px Georgia,serif;color:#a8977a}
+.bl84 .bt84{width:100%;border-collapse:collapse;font:13px Georgia,serif;color:#f3e3b5}.bl84 .bt84 td{padding:4px 2px;border-bottom:1px dashed rgba(201,162,75,.22)}.bl84 .bt84 td:last-child{text-align:right;font-family:"Courier New",monospace;white-space:nowrap;color:#e6c65a}
+.bl84 .tt84{display:flex;justify-content:space-between;margin:8px 0 4px;font:700 14px "Courier New",monospace;letter-spacing:.14em;color:#c9a24b}.bl84 .tt84 b{font:700 24px Georgia,serif;color:#f3e3b5;letter-spacing:0}
+.bl84 .gn84{margin:4px 0;font:13px/1.5 Georgia,serif;color:#cff5bd}.bl84 .gn84 .r{color:#ff9d90}
+.pk84{margin:12px 18px 0;border:1px solid rgba(201,162,75,.4);border-radius:10px;padding:9px 12px;background:rgba(0,0,0,.24)}.pk84 h4{margin:0 0 8px;font:700 13px/1 "Courier New",monospace;letter-spacing:.16em;color:#e6c65a}
+.pr84{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:7px}.pb84.tv84{border-color:#e6c65a;background:#2e2010}
+.vb84>.foot{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;margin-top:12px;border-top:1px solid #5a2a26;background:#150d0b;color:#d9c79a}
+.ov84{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(10,5,4,.72);border-radius:14px}
+.ob84{width:min(1360px,92%);max-height:88%;display:flex;flex-direction:column;border:1px solid #9a7744;border-radius:12px;background:linear-gradient(180deg,#2a1814,#120a08);box-shadow:0 18px 60px #000d}
+.oh84{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid #5a2a26}.oh84 i{font-size:24px;font-style:normal}.oh84 b{flex:1;font:700 20px Georgia,serif;color:#f3e3b5;letter-spacing:.04em}
+.x84{width:30px;height:30px;border-radius:7px;border:1px solid #9a7744;background:#1a100d;color:#e6c65a;cursor:pointer}
+.oc84{padding:10px 16px;overflow:auto;min-height:0}.oc84 h5{margin:8px 0 6px;font:700 12px "Courier New",monospace;letter-spacing:.16em;color:#e6c65a}.oc84 h5 span{color:#d9c79a}
+.hn84{margin:0 0 8px;font:italic 14px Georgia,serif;color:#d9c79a}
+.cg84{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.cg84.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.cg84.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pg84{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.pp84.g{border-color:#6fae55}.pp84.y{border-color:#d8b640;background:rgba(120,95,20,.3)}.pp84.y i{color:#f5dc8a}.pp84.g i{color:#9fe08a}
+.gt84{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.gt84 button{padding:6px 10px;border-radius:7px;border:1px solid rgba(201,162,75,.45);background:rgba(0,0,0,.3);color:#f3e3b5;font:700 13px Georgia,serif;cursor:pointer}.gt84 button.on{background:#6b5320;border-color:#e6c65a}
+.cv84{margin-top:10px;padding:8px 10px;border:1px solid #d8b640;border-radius:10px;background:rgba(120,95,20,.18)}
+.of84{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-top:1px solid #5a2a26;color:#d9c79a;font:14px Georgia,serif}
+/* end v84 css */
 </style>
 </body>
 </html>

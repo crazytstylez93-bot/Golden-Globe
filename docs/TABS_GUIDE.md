@@ -33,6 +33,8 @@ New sections in v26: **Board** (everything you own as boxes by place), **Conques
 
 **v83 (Session 36) — Labs and Activities:** Operations › Farms & Labs › **Labs** shows production labs and research labs side by side. A production lab's card carries its purity and kilos; a click opens **LAB PURITY OUTPUT**: pick 25%, 50%, 75% or 100% with YES / NO — the purer, the fewer kilos, and the top rows need a good cook (★2 / ★3 / ★4). Purer product sells for more, buyers want more and warm to you. A research lab's card says **Y** (busy) or **N** (idle); a click opens its popup to pick the research. **Research** has no purity any more: Discovery, Expertise, Better cut, Yield, Cheaper ingredients, Packing, Smell-proof packing, Brand stamp, Lab safety and, last, the Signature drug. Family & Crew › Social life › **Activities**: every card has an ⓘ at the right with its flavour; a click opens the night with six lines about it and PLAN / GO.
 
+**v84 (Session 36) — Vacations:** Family & Crew › Social life › Trips, Voyages and Our Estates open one window: the package (hover a box for six sentences), the days, who comes (Luis alone; ＋ shows green people who want to come and yellow ones to win round), the bill, and the picks — first how you travel, then a box per group, each opening a popup of cards with an ⓘ.
+
 ---
 
 ## 🗺️ Map

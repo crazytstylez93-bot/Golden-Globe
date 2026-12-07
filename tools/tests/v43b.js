@@ -21,19 +21,20 @@ r=await p.evaluate(()=>{const v=$("#v-crew");const o={cards:v.querySelectorAll("
 console.log(JSON.stringify(r));ok(r.cards===50&&r.tiles>=3&&r.sum>=5,"Trips: 50 place cards, three tiles, summary cards");ok(r.eu>0&&r.eu<50,"the continent filter works ("+r.eu+" in Europe)");ok(!r.wide&&r.ii,"no sideways scroll; a tutorial ⓘ");
 await p.screenshot({path:'shots/v43b_trips.png'});
 /* 2. the package window */
-r=await p.evaluate(()=>{$("#v-crew").querySelector('[data-pl43b="ibiza"]').click();const m=$("#modal");return {box:m.querySelectorAll(".vb43b .bx43").length,tiers:m.querySelectorAll("[data-tr43b]").length,tabs:m.querySelectorAll("[data-g43b]").length,lock:m.querySelectorAll(".pk43b tr.lk").length,cal:m.querySelectorAll("[data-cd43b]").length};});
+r=await p.evaluate(()=>{$("#v-crew").querySelector('[data-pl43b="ibiza"]').click();const m=$("#modal");const o={box:m.querySelectorAll(".vb84 .bx84").length,tiers:m.querySelectorAll("[data-tr43b]").length,tabs:m.querySelectorAll('[data-ov84^="g:"]').length,cal:m.querySelectorAll("[data-cd43b]").length};BLD43B.ov84="g:hot";draw43b();o.lock=$("#modal").querySelectorAll(".pc84.lk").length;BLD43B.ov84=null;draw43b();return o;});
 console.log(JSON.stringify(r));ok(r.box===4&&r.tiers===6&&r.tabs===7,"the package window: package · days · who comes · the bill, seven pick groups");ok(r.lock>0&&r.cal>20,"picks above the package are locked; the calendar");
-/* 3. who comes: a party pulls the crew, a family pick brings the children with their parents, married people sit out the company */
-r=await p.evaluate(()=>{const P=BLD43B;P.tier=4;const PP=picks43b("ibiza");const a=who43b(P).go.map(x=>x.n);P.picks=[PP.par[0].id,PP.par[1].id,PP.par[2].id,PP.com[0].id];const b=who43b(P).go.map(x=>x.n);
-	P.picks.push(PP.fam[0].id,PP.fam[1].id);const c=who43b(P);const kids=c.go.filter(x=>x.o.kid).map(x=>x.n);const kidOk=kids.every(k=>{const f=G.fam22.p[k];return (f.par||[]).some(q=>c.go.some(x=>x.n===q));});
+/* 3. who comes (v84: the old engine scores who wants to come — green / yellow): a party pulls the crew, a family pick brings the children with their parents, married people sit out the company */
+r=await p.evaluate(()=>{const W=P=>_who84(Object.assign({},P,{v84:0}));const P=BLD43B;P.tier=4;const PP=picks43b("ibiza");const a=W(P).go.map(x=>x.n);P.picks=[PP.par[0].id,PP.par[1].id,PP.par[2].id,PP.com[0].id];const b=W(P).go.map(x=>x.n);
+	P.picks.push(PP.fam[0].id,PP.fam[1].id);const c=W(P);const kids=c.go.filter(x=>x.o.kid).map(x=>x.n);const kidOk=kids.every(k=>{const f=G.fam22.p[k];return (f.par||[]).some(q=>c.go.some(x=>x.n===q));});
 	const com=pick43b(PP.com[0].id),part=part43b(com,c.go).map(x=>x.n),marriedIn=part.some(n=>married43b(n));const cp=c.go.filter(x=>!x.o.kid&&spouse43b(x.o)),pairs=cp.every(x=>c.go.some(y=>y.n===spouse43b(x.o)));
 	draw43b();return {a:a.length,crewA:a.filter(n=>G.crew.includes(n)&&!G.fam22.p[n]).length,crewB:b.filter(n=>G.crew.includes(n)&&!G.fam22.p[n]).length,kids:kids.length,kidOk,marriedIn,pairs,luis:c.go[0].n,max:c.max,n:c.go.length,why:c.go.slice(0,4).map(x=>x.why.join("|"))};});
 console.log(JSON.stringify(r));ok(r.luis==="Luis Virelli","Luis leads the list");ok(r.crewB>r.crewA,"party picks pull more of the crew along ("+r.crewA+" → "+r.crewB+")");
 ok(r.kids>0&&r.kidOk,"family picks bring the children, only with a parent ("+r.kids+")");ok(!r.marriedIn,"married people sit out the company for the evening");ok(r.n<=r.max,"never more than the package takes ("+r.n+"/"+r.max+")");
 await p.waitForTimeout(200);await p.screenshot({path:'shots/v43b_package.png'});
 /* ✕ leaves someone home, ＋ asks them back */
-r=await p.evaluate(()=>{const m=$("#modal"),x=m.querySelector("[data-rm43b]");const n=x.dataset.rm43b;x.click();const out=!who43b(BLD43B).go.some(y=>y.n===n);const a=$("#modal").querySelector(`[data-ad43b="${CSS.escape(n)}"]`);if(a)a.click();return {out,back:who43b(BLD43B).go.some(y=>y.n===n)};});
-ok(r.out&&r.back,"✕ leaves someone home, ＋ asks them along");
+r=await p.evaluate(()=>{const R=who43b(BLD43B),g=R.grp.fri.av.find(x=>x.c==="g");if(!g)return {};BLD43B.add.push(g.n);draw43b();const n=g.n,x=$("#modal").querySelector(`[data-rm43b="${CSS.escape(n)}"]`);const inn=who43b(BLD43B).go.some(y=>y.n===n);x.click();const out=!who43b(BLD43B).go.some(y=>y.n===n);
+	$("#modal").querySelector('[data-ov84="who:fri"]').click();$("#modal").querySelector(`[data-pp84="${CSS.escape(n)}"]`).click();const back=who43b(BLD43B).go.some(y=>y.n===n);BLD43B.ov84=null;draw43b();return {inn,out,back};});
+ok(r.inn&&r.out&&r.back,"✕ leaves someone home, ＋ asks them along (v84)");
 /* 4. the summary and CONFIRM */
 await p.evaluate(()=>{$("#rv43b").click();});await p.waitForTimeout(250);
 r=await p.evaluate(()=>{const m=$("#modal"),R=who43b(BLD43B),C=cost43b(BLD43B,R.go);return {land:!!m.querySelector(".rv43b.land"),days:m.querySelectorAll(".dy43b").length,tot:m.querySelector(".tot43b.big").innerText,want:money(C.total),total:C.total};});
@@ -41,7 +42,7 @@ console.log(JSON.stringify(r));ok(r.land&&r.days===7,"the summary: land layout, 
 const TOTAL=r.total;
 /* back to the package window, then today, then CONFIRM */
 r=await p.evaluate(()=>{$("#alClose").click();return 1;});await p.waitForTimeout(250);
-r=await p.evaluate(()=>({back:!!$("#modal .vb43b")}));ok(r.back,"◀ Change it returns to the package window");
+r=await p.evaluate(()=>({back:!!$("#modal .vb84")}));ok(r.back,"◀ Change it returns to the package window");
 r=await p.evaluate(()=>{BLD43B.day=Math.floor(G.t);draw43b();$("#rv43b").click();const m0=G.dirty+clean();$("#cf43b").click();const t=G.v43b.trips[G.v43b.trips.length-1];
 	return {st:t&&t.st,paid:m0-(G.dirty+clean()),who:t&&t.who.length,luis:away43b("Luis Virelli"),stat:t&&t.who.filter(n=>n!=="Luis Virelli"&&G.crew.includes(n)).map(n=>crewStatus(n)),modal:$("#modal").classList.contains("on")};});
 console.log(JSON.stringify(r));ok(r.st==="on"&&Math.abs(r.paid-TOTAL)<2,"CONFIRM pays the total and the trip starts today");ok(r.luis&&r.stat.every(s=>s==="on vacation"),"everyone on the trip is away — crewStatus says on vacation");
@@ -60,8 +61,8 @@ await p.screenshot({path:'shots/v43b_home.png'});await close();await p.evaluate(
 /* 7. a voyage: the ship, the ports, the sea layout */
 await p.evaluate(()=>manage("rep","Voyages"));await p.waitForTimeout(300);
 r=await p.evaluate(()=>{const v=$("#v-crew");const n=v.querySelectorAll("[data-vy43b]").length;v.querySelector('[data-vy43b="capri"]').click();const P=BLD43B;P.tier=2;P.mode="charter";draw43b();const lk=!!check43b(P,who43b(P).go,cost43b(P));
-	P.tier=4;draw43b();const m=$("#modal"),tabs=m.querySelectorAll("[data-g43b]").length;m.querySelector('[data-g43b="board"]').click();const brd=$("#modal").querySelectorAll("[data-pk43b]").length;
-	$("#modal").querySelector("[data-pk43b]").click();$("#modal").querySelector('[data-g43b="stop:1"]').click();$("#modal").querySelector("[data-pk43b]").click();$("#rv43b").click();
+	P.tier=4;draw43b();const m=$("#modal"),tabs=m.querySelectorAll('[data-ov84="board"],[data-ov84^="stop:"]').length;m.querySelector('[data-ov84="board"]').click();const brd=$("#modal").querySelectorAll(".ov84 [data-pk43b]").length;
+	$("#modal").querySelector(".ov84 [data-pk43b]").click();$("#modal").querySelector('[data-x84]').click();$("#modal").querySelector('[data-ov84="stop:1"]').click();$("#modal").querySelector(".ov84 [data-pk43b]").click();$("#rv43b").click();
 	return {n,lk,tabs,brd,sea:!!$("#modal .rv43b.sea svg.sea43b"),picks:BLD43B.picks.length};});
 console.log(JSON.stringify(r));ok(r.n===30,"30 voyages");ok(r.lk,"a charter yacht needs a bigger package");ok(r.tabs===5&&r.brd>0,"tabs: on board and every port");ok(r.sea&&r.picks===2,"the sea layout with the route; picks on board and at a port");
 await p.screenshot({path:'shots/v43b_voyage.png'});
@@ -75,7 +76,7 @@ r=await p.evaluate(()=>{$("#v-crew").querySelector("[data-bh43b]").click();const
 	const n0=G.v43b.homes.length;do43b("buyHome","maui","beach",3);const h=G.v43b.homes[G.v43b.homes.length-1];manage("rep","Our Estates");return {went,bought:G.v43b.homes.length===n0+1,k:h&&h.k,f:h?[...feat43b(h)]:[],id:h&&h.id};});
 console.log(JSON.stringify(r));ok(r.bought&&r.k==="beach"&&r.f.includes("beach")&&r.f.includes("dock"),"a beach house on Maui: private beach and a dock");ok(r.went,"＋ opens the estate market abroad (v52)");const HID=r.id;
 await p.evaluate(()=>renderPage("rep"));
-r=await p.evaluate(HID=>{const v=$("#v-crew");v.querySelector(`[data-es43b="${HID}"]`).click();const P=BLD43B,PP=hpicks43b(G.v43b.homes.find(h=>h.id===HID));const ad=PP.adv.map(x=>x.n);const stab=$("#modal").querySelectorAll("[data-g43b]").length;
+r=await p.evaluate(HID=>{const v=$("#v-crew");v.querySelector(`[data-es43b="${HID}"]`).click();const P=BLD43B,PP=hpicks43b(G.v43b.homes.find(h=>h.id===HID));const ad=PP.adv.map(x=>x.n);const stab=$("#modal").querySelectorAll('[data-ov84^="g:"]').length;
 	const C=cost43b(P);return {k:P.k,hotel:C.lines.some(l=>/^🏨/.test(l[0])),boat:ad.some(n=>/speedboat|swim/i.test(n)),stables:ad.some(n=>/Horse/.test(n)),stab};},HID);
 console.log(JSON.stringify(r));ok(r.k==="est"&&!r.hotel,"a stay at our home costs no hotel");ok(r.boat&&!r.stables,"the picks follow the house (sea, no stables)");await p.screenshot({path:'shots/v43b_estate.png'});await close();
 r=await p.evaluate(()=>{const d0=G.dirty+clean();let t=Math.floor(G.t);while(dateOf(t).d!==1)t++;while(Math.floor(G.t)<t){G.t+=1;dayTick(Math.floor(G.t));$("#modal").classList.remove("on");}return {out:(G.out14||{}).vac||0};});ok(r.out>0,"vacations show in the month's costs");
