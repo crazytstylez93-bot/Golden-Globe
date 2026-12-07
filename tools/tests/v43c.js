@@ -20,7 +20,8 @@ ok(r.rec.indexOf("Lawyers")<r.rec.indexOf("Professionals")&&r.rec[0]==="Recruit 
 await p.evaluate(()=>manage("fin","Real Estate & Investments"));await p.waitForTimeout(300);
 r=await p.evaluate(()=>({tab:G.ui.tab,sub:G.ui.sub.ops,et:G.ui.et29,tile:[...$("#v-ops").querySelectorAll("[data-et29]")].map(b=>b.innerText.replace(/\s+/g," ").trim()),cards:$("#v-ops").querySelectorAll(".as43c .card").length}));
 console.log(JSON.stringify(r));/* v63: since lc57 Estate is the compact page (head cards + Padroni rows), no kind tiles */
-ok(r.tab==="ops"&&r.sub==="Estate"&&await p.evaluate(()=>!!$("#v-ops .lcesthead")&&/Real Estate/.test($("#v-ops .lcesttitle").textContent)),"the old link opens Operations › Estate › 🏘️ Real Estate (the compact page)");
+/* v86: the Estate section is the HQ page (the compact page sits behind 🏘️ Rental properties) */
+ok(r.tab==="ops"&&r.sub==="Estate"&&await p.evaluate(()=>!!$("#v-ops .hq86,#v-ops .em86")),"the old link opens Operations › Estate › 🏰 HQs");
 await p.screenshot({path:'shots/v43c_estate.png'});
 /* 2. buildings: a trap house in LA and a lab in San Diego */
 r=await p.evaluate(()=>{const trap=SPECS.find(s=>s.k==="trap"),lab=SPECS.find(s=>s.id==="anatra");const n0=G.own.length;

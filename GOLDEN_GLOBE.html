@@ -27347,6 +27347,255 @@ function nil85(t){const v=$("#v-"+t);if(!v||MAPWIN)return;v.querySelectorAll("ta
 	const d=document.createElement("div");d.className="nil85";d.textContent="Nothing here yet.";(tb.closest(".tw")||tb).after(d);});}
 {const _f=fit71;fit71=function(t){try{nil85(t);}catch(e){}return _f.apply(this,arguments);};}
 /* ===== end v85 ===== */
+/* ===== v86: HQs — the estates are our headquarters: security teams, defence, attack and cover; drive-bys, gang raids and police raids (Session 38, the owner) =====
+   The owner: "the Real Estate tab should be HQs … add security teams to HQs to protect them from raids and drive-bys … HQs have the same tabs as the estate
+   (the popups) but with the ability to personalize (upgrade) them to better protect and attack when needed."
+   1. Names: every estate we own is an HQ. Operations › Estate › Real Estate is now HQs, the Estate Market the HQ Market, Our Estates (vacations) Our HQs
+      (display names only: the section keys stay, so old links and saves keep working).
+   2. The HQ popup is the estate popup with a 🛡️ Security tab (three meters, the stance, the head of security, the teams, the threats) and the upgrades
+      grouped as 🛡️ Defence · ⚔️ Attack · 🕵️ Cover · 🎩 The business (twelve new upgrades for defence and attack).
+   3. Threats: rival gangs announce drive-bys and raids on an HQ (warned days ahead); the police raid an HQ that hides criminal rooms (warned only if
+      the cover is good). Defence fights the gangs, cover beats the police (we never shoot at the police), attack strikes first.
+   4. Attack when needed: ⚔️ STRIKE FIRST on a threat; a strike force in an LA HQ answers the old gang counter-moves on our buildings (quick reaction)
+      and lowers the risk of violent missions in Los Angeles.
+   Numbers V86 / SEC86 / DA86 / UP86 / ST86 are [PROPOSED]. */
+const V86={slots:[0,1,2,3,4,5],base:5,wk:.03,host:.015,hostMax:.08,abroad:.02,warn:[3,8],pol:400,crim:.012,polMax:.25,polWarn:15,
+	dmg:20,dmgF:.7,off:14,heat:4,head:2,headMax:20,qrf:120,qrfMax:.6,risk:8,riskMax:10,lost:5000,seize:.08,seizeT:20000};
+/* the security teams: [id, icon, name, men, fee once, wage a month, defence, attack, cover, days to arrive, least wealth, what they are] */
+const SEC86=[
+ ["door","🚪","Door men",2,5000,6000,8,0,0,3,1,"Two big men at the gate and the front door, day and night. Nobody walks in who was not expected, and nobody runs out with anything."],
+ ["patrol","🔦","Armed patrol",4,12000,14000,16,4,0,5,1,"Four men with radios and pistols who walk the walls and the street in shifts. A car that slows down twice is stopped the third time."],
+ ["look","👀","Street lookouts",4,6000,8000,6,0,8,3,1,"Grown men on the corners, in the parked cars and behind the shop counters around the house. They see the cars coming — gang cars and unmarked ones."],
+ ["k9","🐕","K-9 handlers",2,10000,9000,10,2,2,5,1,"Two handlers and three dogs on the grounds after dark. The dogs smell a stranger, a gun and a wire long before a man does."],
+ ["lawyer","⚖️","Raid lawyer on call",1,20000,15000,0,0,14,1,1,"A lawyer who answers at three in the morning and is at the door before the warrant is read. Every search goes by the book, or it goes nowhere."],
+ ["drive","🚘","Escort drivers",3,15000,12000,8,8,0,5,2,"Three drivers with armoured cars who take Luis and the men in and out. A drive-by on the road meets a car that does not stop."],
+ ["nest","🎯","Roof marksmen",2,25000,16000,14,10,0,7,2,"Two marksmen on the roof and in the tower with scopes and night sights. A car that opens fire on the gate does not drive away."],
+ ["strike","⚔️","Strike team",5,40000,30000,6,28,0,7,2,"Five men who do not guard anything: they go out. When a gang plans a move on the house, these are the men who get there first."],
+ ["wheel","🏎️","Wheelmen & chase cars",3,30000,18000,4,14,0,5,2,"Three wheelmen and two fast cars kept warm in the garage. They follow the shooters home and answer the same night."],
+ ["tech","📡","Counter-surveillance techs",2,30000,20000,2,0,18,7,2,"Two technicians who sweep the walls, the phones and the cars every week. The wire the police planted is found before it hears a word."],
+ ["pro","🪖","Private contractors",6,60000,45000,30,12,0,10,3,"Six former soldiers from a private firm with vests, rifles and a plan for every door. The house becomes a place nobody attacks twice."],
+ ["sicario","🗡️","Sicarios from the cartel",4,120000,60000,10,40,0,14,4,"Four sicarios lent by our friends south of the border. They live in the staff wing, they speak little, and the gangs of the city know their names."]];
+/* defence · attack · cover of the thirty estate upgrades */
+const DA86={tunnel:[2,0,6],arms:[8,8,0],secr:[10,0,6],panic:[10,0,0],sweep:[0,0,10],count:[0,0,0],vault:[0,0,8],cell:[0,0,0],dock:[0,2,0],strip:[0,0,0],heli:[4,0,0],
+	chapel:[0,0,0],war:[0,10,0],safeh:[0,0,4],doc:[0,0,6],shred:[0,0,10],kennel:[6,0,0],gate:[12,0,0],watch:[8,4,4],comms:[0,2,4],lab:[0,0,0],stash:[0,0,0],meet:[0,0,0],
+	infirm:[4,4,0],fam:[4,0,0],blind:[2,0,6],decoy:[4,0,2],grave:[0,0,0],broad:[0,0,10],throne:[0,0,0]};
+/* twelve new upgrades for an HQ: [id, icon, name, what it is, share of the price, at least, days, least wealth, {}, [defence, attack, cover]] */
+const UP86=[
+ ["walls","🧱","Fortified walls","Three metres of reinforced concrete behind the ivy, with steel posts every two metres. A car that hits it stays where it hit.",.02,50000,21,2,{},[14,0,0]],
+ ["glass","🪟","Bulletproof glass","Every window on the street side swapped for laminated glass that stops a rifle round. The house looks the same; the shots do not get in.",.015,35000,10,1,{},[10,0,0]],
+ ["shut","🛡️","Steel shutters","Roller shutters behind every door and ground-floor window that drop in four seconds. One button and the house is a box.",.01,20000,7,1,{},[8,0,0]],
+ ["flood","💡","Floodlights & sensors","Motion sensors in the hedges and floodlights on every corner. The night around the house is as bright as noon when it needs to be.",.01,20000,7,1,{},[8,0,2]],
+ ["cams","📹","Hidden street cameras","Cameras in the lamp posts and the neighbours' gutters, wired to the security room. We see who parks in the street, and for how long.",.01,25000,7,1,{},[4,0,8]],
+ ["armor","🚙","Armoured cars","Three armoured cars with run-flat tyres in the garage. The men drive out under fire and come back the same way.",.02,60000,14,2,{},[6,10,0]],
+ ["range","🔫","Shooting range","A soundproof range under the garage where the men train every week. Men who practise hit what they shoot at.",.015,40000,14,2,{},[2,12,0]],
+ ["jam","📶","Radio jammer","A jammer that switches off every phone and radio in the street at the push of a button. Their lookouts go deaf; ours use the wire.",.01,30000,7,2,{},[0,4,8]],
+ ["shop","🔧","Armour & chop shop","A workshop that plates the cars, changes the plates and burns the ones that were seen. A car used on a job is a different car the next morning.",.02,50000,21,2,{},[4,8,2]],
+ ["snipe","🏚️","Sniper nests","Two hidden nests in the roof and the old water tower, with a view of every road in. Nobody gets close to the gate unseen.",.015,35000,10,3,{},[10,8,0]],
+ ["boom","💣","Explosives store","A cold room for the men who know what to do with it. When we answer a gang, we answer loud.",.02,60000,21,3,{},[0,16,0]],
+ ["bunk","🏯","Bunker","A bunker under the garden with its own air, water and a month of food. Whatever happens upstairs, the family and the books survive it.",.03,120000,30,4,{},[18,0,4]]];
+UP86.forEach(u=>{if(!UP52.some(x=>x[0]===u[0]))UP52.push(u.slice(0,9));DA86[u[0]]=u[9];});
+/* the stance of an HQ: [icon, name, defence, attack, cover, how often trouble comes, what it means] */
+const ST86={bal:["⚖️","Balanced",1,1,1,1,"The house is run as a house: guards at the gate, men on call, no more and no less."],
+	fort:["🛡️","Fortress",1.25,.8,1,1,"Every man looks inward: walls, gates and guns on the doors. Defence +25%, attack −20%."],
+	war:["⚔️","War base",.9,1.3,1,1.15,"The house is where the men load the cars. Attack +30%, defence −10%, and the gangs notice: trouble comes 15% more often."],
+	low:["🤫","Low profile",.9,.8,1.15,.6,"No men on the street, no cars at the gate, lights off at eleven. Trouble comes 40% less often; cover +15%, defence −10%, attack −20%."]};
+const UG86=[["def","🛡️","Defence"],["atk","⚔️","Attack"],["cov","🕵️","Cover"],["biz","🎩","The business"]];
+Object.assign(OUT14,{hq86:"🛡️ HQ security"});
+function v86Fix(g){if(!g)return g;const V=g.v86=g.v86||{};V.t=V.t||[];V.seq=V.seq||0;V.log=V.log||[];V.n=V.n||{rep:0,hit:0,pol:0,polOk:0,str:0,strOk:0,qrf:0};return g;}
+{const _n=newState;newState=function(){return v86Fix(_n.apply(this,arguments));};const _u=upgrade;upgrade=function(o){const r=_u.apply(this,arguments)||o;v86Fix(r);return r;};}
+try{if(typeof G!=="undefined"&&G)v86Fix(G);}catch(e){}
+function log86(s){try{const L=v86Fix(G).v86.log;L.unshift({d:Math.floor(G.t),s});if(L.length>60)L.length=60;log("ops",s);}catch(e){}}
+const ACT86={};
+function do86(k,...a){if(MAPWIN){post(window.opener,{gg:"cmd",c:"act86",a:[k,...a]});toast("Sent to the management screen.");return;}const f=ACT86[k];if(f)return f(...a);}
+CMDS.act86=(k,...a)=>do86(k,...a);
+/* ---------- 1. the HQ: teams, head, stance, the three numbers ---------- */
+function hqs86(){try{return (G.v52&&G.v52.own)||[];}catch(e){return [];}}
+function hq86(o){return o.hq86||(o.hq86={tm:{},head:"",st:"bal",dmg:0});}
+const isHQ86=o=>o&&o.use!=="rent";
+const slots86=o=>V86.slots[o.L.tier]||1;
+const SECBY86=k=>SEC86.find(s=>s[0]===k);
+function teamSt86(o,k){const x=hq86(o).tm[k],day=Math.floor(G.t);if(!x)return "";if(day<x.d1)return "come";if(x.off>day)return "hurt";return "on";}
+function teams86(o){return Object.keys(hq86(o).tm).filter(k=>SECBY86(k));}
+function men86(o){return teams86(o).reduce((s,k)=>s+SECBY86(k)[3],0);}
+function wage86(o){return isHQ86(o)?teams86(o).reduce((s,k)=>s+SECBY86(k)[5],0):0;}
+function head86(o){const n=hq86(o).head;return n&&G.crew.includes(n)&&crewStatus(n)!=="dead"?n:"";}
+function hs86(n){try{const s=sk32(n);return Math.round(((s.sho||0)+(s.str||0))/2);}catch(e){return 0;}}
+function st86(o){const h=hq86(o),day=Math.floor(G.t),R={d:[],a:[],c:[]},S=ST86[h.st]||ST86.bal;
+	R.d.push(["🏠 Walls and neighbourhood ("+TIERN52[o.L.tier].toLowerCase()+")",V86.base*o.L.tier]);
+	teams86(o).forEach(k=>{const T=SECBY86(k),s=teamSt86(o,k);if(s!=="on")return;if(T[6])R.d.push([T[1]+" "+T[2],T[6]]);if(T[7])R.a.push([T[1]+" "+T[2],T[7]]);if(T[8])R.c.push([T[1]+" "+T[2],T[8]]);});
+	Object.entries(o.up||{}).forEach(([k,x])=>{if(!x.done)return;const D=DA86[k],U=UP52.find(u=>u[0]===k);if(!D||!U)return;if(D[0])R.d.push([U[1]+" "+U[2],D[0]]);if(D[1])R.a.push([U[1]+" "+U[2],D[1]]);if(D[2])R.c.push([U[1]+" "+U[2],D[2]]);});
+	const hn=head86(o);if(hn){const v=Math.min(V86.headMax,hs86(hn)*V86.head);R.d.push(["🎩 Head of security: "+short22(hn),v]);R.a.push(["🎩 Head of security: "+short22(hn),v]);}
+	const sum=L=>L.reduce((s,x)=>s+x[1],0),dm=h.dmg>day?V86.dmgF:1;
+	const d=Math.round(sum(R.d)*S[2]*dm),a=Math.round(sum(R.a)*S[3]),c=Math.round(sum(R.c)*S[4]);
+	if(S[2]!==1)R.d.push([S[0]+" "+S[1]+" (×"+S[2]+")",""]);if(S[3]!==1)R.a.push([S[0]+" "+S[1]+" (×"+S[3]+")",""]);if(S[4]!==1)R.c.push([S[0]+" "+S[1]+" (×"+S[4]+")",""]);
+	if(dm<1)R.d.push(["💥 Damaged until "+fmtDate(h.dmg,1)+" (×"+V86.dmgF+")",""]);
+	return {d,a,c,R,S};}
+function rowsTip86(L,tot,what){return what+": "+tot+"\n"+(L.length?L.map(x=>"· "+x[0]+(x[1]!==""?"  +"+x[1]:"")).join("\n"):"· nothing yet");}
+function where86(o){const p=place52(o.L.key)||{};return {la:!!p.la,dist:p.la?p.dist:"",n:p.n||"",city:p.city||""};}
+function foes86(o){const w=where86(o),bad=Object.entries(G.rel||{}).filter(([k,v])=>v<=-20&&FAC[k]&&(FAC[k].kind==="gang"||FAC[k].kind==="biker")).map(x=>x[0]);
+	if(!w.la)return bad.filter(f=>FAC[f].kind==="biker");const D=DISTRICTS.find(d=>d.id===w.dist),here=D?D.pw.map(p=>p[0]).filter(f=>FAC[f]&&FAC[f].kind==="gang"):[];
+	return {bad,here};}
+function live86(o){return v86Fix(G).v86.t.filter(t=>!t.done&&(!o||t.hq===o.id));}
+/* ---------- 2. actions ---------- */
+ACT86.hire=(id,k)=>{const o=own52(id),T=SECBY86(k);if(!o||!T)return;const h=hq86(o);if(!isHQ86(o)){toast("It is let to tenants: keep it to station men there.");return;}
+	if(h.tm[k]){toast("Already there.");return;}if(o.L.tier<T[10]){toast("Needs "+TIERN52[T[10]].toLowerCase()+" or more.");return;}if(teams86(o).length>=slots86(o)){toast("No room: a "+TIERN52[o.L.tier].toLowerCase()+" HQ holds "+slots86(o)+" team"+(slots86(o)>1?"s":"")+".");return;}
+	if(clean()+G.dirty<T[4]){toast(money(T[4])+" needed.");return;}payAny(T[4]);book14("hq86",T[4]);const day=Math.floor(G.t);h.tm[k]={d0:day,d1:day+T[9],off:0};
+	log86(`${T[1]} ${T[2]} hired for ${o.L.n} (${T[3]} men, ${money(T[5])} a month, here on ${fmtDate(day+T[9],1)}).`);toast(`${T[1]} ${T[2]}: ${T[9]} day${T[9]>1?"s":""} to arrive.`);renderAll();};
+ACT86.fire=(id,k)=>{const o=own52(id),T=SECBY86(k);if(!o||!T||!hq86(o).tm[k])return;delete hq86(o).tm[k];log86(`${T[1]} ${T[2]} sent home from ${o.L.n}.`);renderAll();};
+ACT86.head=(id,n)=>{const o=own52(id);if(!o)return;if(n&&hqs86().some(x=>x!==o&&hq86(x).head===n)){toast(short22(n)+" already runs another HQ's security.");return;}hq86(o).head=n||"";if(n)log86(`🎩 ${n} runs the security of ${o.L.n}.`);renderAll();};
+ACT86.stance=(id,s)=>{const o=own52(id);if(!o||!ST86[s])return;hq86(o).st=s;log86(`${ST86[s][0]} ${o.L.n} is now run as a ${ST86[s][1].toLowerCase()}.`);renderAll();};
+function hurt86(o,day){const on=teams86(o).filter(k=>teamSt86(o,k)==="on");if(!on.length)return "";const k=on[Math.floor(frac(G.seed,"hq86h",o.id,day)*on.length)];hq86(o).tm[k].off=day+V86.off;return SECBY86(k)[2];}
+ACT86.strike=(tid)=>{const V=v86Fix(G).v86,t=V.t.find(x=>x.id===tid);if(!t||t.done||t.k!=="gang"){toast("Nothing to strike.");return;}if(t.tried){toast("We tried once already: now it is the walls.");return;}
+	const o=own52(t.hq);if(!o)return;const S=st86(o);if(S.a<1){toast("Nobody to send: hire a strike team or build an attack upgrade.");return;}
+	const ch=clamp(.4+(S.a-t.str)/100,.05,.9),day=Math.floor(G.t),ok=frac(G.seed,"hq86s",t.id)<ch,w=where86(o);t.tried=1;V.n.str++;
+	if(w.la&&G.heat[w.dist]!=null)G.heat[w.dist]=clamp(G.heat[w.dist]+V86.heat,0,100);G.heatSelf=(G.heatSelf||0)+1;
+	if(ok){t.done=1;t.res="struck";V.n.strOk++;G.rep.fear=(G.rep.fear||0)+1;if(FAC[t.f])addRel(t.f,-4);log86(`⚔️ We hit ${t.nm} first — the move on ${o.L.n} is off.`);
+		alert({ic:"⚔️",imp:1,cat:"ops",title:"We struck first: "+t.nm,lines:[`The men from ${o.L.n} found them before they found us. The ${t.act==="raid"?"raid":"drive-by"} is off. Fear +1.`]});}
+	else{t.str+=10;const lost=hurt86(o,day);log86(`⚔️ The strike on ${t.nm} went wrong${lost?" — "+lost+" are hurt":""}.`);
+		alert({ic:"🩸",imp:1,cat:"ops",title:"The strike on "+t.nm+" went wrong",lines:[`They were waiting.${lost?" "+lost+" are out for "+V86.off+" days.":""} They come for ${o.L.n} angrier than before (strength +10).`]});}
+	renderAll();return ok;};
+/* ---------- 3. threats: made, warned, resolved ---------- */
+function mk86(o,day,k){const V=v86Fix(G).v86,r=rng(G.seed+"|hq86t|"+o.id+"|"+day),w=where86(o);let f="",nm="";
+	if(k==="gang"){const F=foes86(o);if(w.la){const both=F.here.filter(x=>F.bad.includes(x)),pool=both.length?both:F.bad.length?F.bad:F.here;f=pool.length?pool[Math.floor(r()*pool.length)]:"";}else f=F.length?F[Math.floor(r()*F.length)]:"";
+		nm=f?FAC[f].n:"A local crew from "+(w.n||"the city");const act=r()<.6?"driveby":"raid";
+		const t={id:"q"+(++V.seq),hq:o.id,k,act,f,nm,str:Math.round(20+8*o.L.tier+r()*35),d0:day,strike:day+V86.warn[0]+Math.floor(r()*(V86.warn[1]-V86.warn[0]+1)),warned:1};V.t.push(t);
+		alert({ic:act==="raid"?"💰":"🚗",imp:1,cat:"law",title:nm+" is coming for "+o.L.n,lines:[`Word on the street: a ${act==="raid"?"raid on the house":"drive-by"} in about ${t.strike-day} days (their strength ${t.str}, our defence ${st86(o).d}).`,"Operations › Estate › HQs: hire security, build defences or ⚔️ strike first."]});
+		log86(`${act==="raid"?"💰":"🚗"} ${nm} plans a ${act==="raid"?"raid":"drive-by"} on ${o.L.n} — ${fmtDate(t.strike,1)}.`);return t;}
+	const S=st86(o),str=Math.round(Math.min(90,30+(G.heatFed||0)/2)),warned=S.c>=V86.polWarn;
+	const t={id:"q"+(++V.seq),hq:o.id,k:"police",act:"police",f:"",nm:"The police",str,d0:day,strike:warned?day+2:day,warned:warned?1:0};V.t.push(t);
+	if(warned){alert({ic:"🚔",imp:1,cat:"law",title:"A warrant for "+o.L.n,lines:[`Our people heard it first: a search in 2 days (their strength ${str}, our cover ${S.c}). Clean the house — the security does not shoot at the police.`]});log86(`🚔 A warrant for ${o.L.n}: the police search on ${fmtDate(t.strike,1)}.`);}
+	return t;}
+function crim86(o){return ["lab","stash","count","cell","arms","vault","doc","boom","grave","safeh"].filter(k=>o.up&&o.up[k]&&o.up[k].done).length;}
+function res86(t,day){const V=v86Fix(G).v86,o=own52(t.hq);t.done=1;if(!o||!isHQ86(o)){t.res="gone";return;}const S=st86(o),w=where86(o),r=frac(G.seed,"hq86r",t.id),home=G.v52.home===o.id;
+	if(t.k==="police"){const ch=clamp(.4+(S.c-t.str)/100+(t.warned?.2:0),.05,.95);V.n.pol++;
+		if(r<ch){t.res="clean";V.n.polOk++;G.heatFed=Math.max(0,(G.heatFed||0)-1);log86(`🚔 The police searched ${o.L.n} and found nothing.`);alert({ic:"🧹",cat:"law",title:"The search of "+o.L.n+" found nothing",lines:[`Clean walls, clean books${t.warned?" — the warning came in time":""}. Federal heat −1.`]});}
+		else{const g=Math.min(G.dirty,Math.round(G.dirty*V86.seize+V86.seizeT*o.L.tier));G.dirty-=g;Object.keys(G.stash||{}).forEach(k=>G.stash[k]=Math.round(G.stash[k]*.9*10)/10);G.heatFed=(G.heatFed||0)+2;t.res="seized";t.lost=g;
+			log86(`🚔 The police searched ${o.L.n}: ${money(g)} and a tenth of the stash seized.`);alert({ic:"🚔",imp:1,cat:"law",title:"Police raid: "+o.L.n,lines:[`They came ${t.warned?"as warned":"without a warning"} and found what the walls were hiding. ${money(g)} in cash and a tenth of the stash are gone. Federal heat +2.`,"Cover (🕵️) beats a search: lookouts, techs, a raid lawyer, bug-swept walls, the shredder."]});
+			try{paper(`POLICE SEARCH ${o.L.n.toUpperCase()}`,`Officers carry boxes out of a house in ${w.n||"the city"}; the owner's lawyer calls it "theatre".`);}catch(e){}}
+		return;}
+	const ch=clamp(.5+(S.d-t.str)/100,.05,.97),what=t.act==="raid"?"raid":"drive-by";
+	if(r<ch){t.res="repelled";V.n.rep++;G.rep.fear=(G.rep.fear||0)+1;if(FAC[t.f])addRel(t.f,-3);if(w.la&&G.heat[w.dist]!=null)G.heat[w.dist]=clamp(G.heat[w.dist]+3,0,100);
+		log86(`🛡️ ${t.nm}'s ${what} on ${o.L.n} was beaten back.`);alert({ic:"🛡️",imp:1,cat:"ops",title:"Beaten back at "+o.L.n,lines:[`${t.nm} came with strength ${t.str} and met a defence of ${S.d}. They left their car in the street. Fear +1.`]});}
+	else{const lost=Math.min(G.dirty,Math.round(V86.lost*o.L.tier*(1+frac(G.seed,"hq86l",t.id))));G.dirty-=lost;const hurt=hurt86(o,day);hq86(o).dmg=day+V86.dmg;V.n.hit++;t.res="hit";t.lost=lost;
+		if(w.la&&G.heat[w.dist]!=null)G.heat[w.dist]=clamp(G.heat[w.dist]+6,0,100);G.heatSelf=(G.heatSelf||0)+2;if(home)G.rep.respect=Math.max(0,(G.rep.respect||0)-1);
+		log86(`💥 ${t.nm} hit ${o.L.n}: ${money(lost)} gone${hurt?", "+hurt+" hurt":""}.`);
+		alert({ic:"💥",imp:1,cat:"law",title:t.nm+" hit "+o.L.n,lines:[`The ${what} came through a defence of ${S.d} (their strength ${t.str}). ${money(lost)} in cash is gone${hurt?" and the "+hurt.toLowerCase()+" are hurt for "+V86.off+" days":""}; the house is damaged for ${V86.dmg} days (defence ×${V86.dmgF}).${home?" The family was home — Respect −1.":""}`]});
+		try{paper(`SHOTS FIRED AT ${o.L.n.toUpperCase()}`,`Neighbours in ${w.n||"the city"} count the holes in the gate; nobody saw the car.`);}catch(e){}}}
+function chance86(t){const o=own52(t.hq);if(!o)return 0;const S=st86(o);return t.k==="police"?clamp(.4+(S.c-t.str)/100+(t.warned?.2:0),.05,.95):clamp(.5+(S.d-t.str)/100,.05,.97);}
+function daily86(day){const V=v86Fix(G).v86,D=dateOf(day);V.t=V.t.filter(t=>!t.done||day-t.strike<60);
+	V.t.filter(t=>!t.done&&day>=t.strike).forEach(t=>{try{res86(t,day);}catch(e){console.warn("v86",e);}});
+	hqs86().forEach(o=>{if(!isHQ86(o))return;if(hq86(o).dmg&&hq86(o).dmg<=day)hq86(o).dmg=0;});
+	if(day%7===0)hqs86().forEach(o=>{if(!isHQ86(o)||live86(o).length)return;const w=where86(o),F=foes86(o),S=ST86[hq86(o).st]||ST86.bal;
+		const base=w.la?V86.wk+Math.min(V86.hostMax,V86.host*F.bad.length):V86.abroad+(F.length?V86.host:0),p=base*(.7+.15*o.L.tier)*S[5];
+		if(frac(G.seed,"hq86w",o.id,day)<p)mk86(o,day,"gang");});
+	if(D.d===1){hqs86().forEach(o=>{if(!isHQ86(o)||live86(o).some(t=>t.k==="police"))return;const c=crim86(o);if(!c)return;const S=ST86[hq86(o).st]||ST86.bal,p=Math.min(V86.polMax,(G.heatFed||0)/V86.pol+c*V86.crim)*S[5];
+			if(frac(G.seed,"hq86p",o.id,day)<p){const t=mk86(o,day,"police");if(!t.warned)res86(t,day);}});
+		let paid=0;hqs86().forEach(o=>{const w=wage86(o);if(!w)return;if(clean()+G.dirty>=w){payAny(w);book14("hq86",w);paid+=w;}
+			else{const k=teams86(o).sort((a,b)=>SECBY86(b)[5]-SECBY86(a)[5])[0];delete hq86(o).tm[k];alert({ic:"🧾",imp:1,cat:"money",title:"The "+SECBY86(k)[2].toLowerCase()+" left "+o.L.n,lines:["No money for their wages on the 1st: they went home."]});log86(`🧾 ${SECBY86(k)[2]} left ${o.L.n}: no wages.`);}});
+		if(paid)log86(`🧾 HQ security wages: ${money(paid)}.`);}}
+{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);try{if(!MAPWIN&&G&&G.v52)daily86(day);}catch(e){console.warn("v86",e);}return r;};}
+/* a let HQ sends its men home */
+{const _u=ACT52.use;ACT52.use=function(id,u){const o=own52(id);if(o&&u==="rent"&&teams86(o).length){const n=teams86(o).length;hq86(o).tm={};toast(n+" security team"+(n>1?"s":"")+" sent home: the tenants move in.");}return _u.apply(this,arguments);};}
+/* ---------- 4. attack when needed: the quick reaction force and the risk of violent missions in LA ---------- */
+function bestLA86(){let best=null,a=0;hqs86().forEach(o=>{if(!isHQ86(o)||!where86(o).la)return;const v=st86(o).a;if(v>a){a=v;best=o;}});return {o:best,a};}
+{const _s=strikeBack;strikeBack=function(t,day){try{const B=bestLA86();if(B.o&&B.a>0){const p=Math.min(V86.qrfMax,B.a/V86.qrf);if(frac(G.seed,"hq86q",t.id)<p){const o=(G.own||[]).find(x=>x.id===t.own);v86Fix(G).v86.n.qrf++;G.rep.fear=(G.rep.fear||0)+1;
+		log86(`⚔️ The men from ${B.o.L.n} were waiting when ${FAC[t.f]?FAC[t.f].n:"the gang"} came for ${o?o.name:"our spot"}.`);
+		alert({ic:"⚔️",imp:1,cat:"ops",title:"Quick reaction: "+(o?o.name:"our spot")+" held",lines:[`${FAC[t.f]?FAC[t.f].n:"They"} came at night and found the men from ${B.o.L.n} already there (attack ${B.a}, a ${Math.round(p*100)}% chance). Nothing lost. Fear +1.`]});return;}}}catch(e){console.warn("v86",e);}return _s.apply(this,arguments);};}
+{const _r=riskOf;riskOf=function(act,tgt,team,leader){const R=_r.apply(this,arguments);try{if(R&&R.lines&&VIOLENT.includes(act)&&tgt&&GEO.dist[tgt.dist]){const B=bestLA86(),v=Math.min(V86.riskMax,Math.floor(B.a/V86.risk));
+	if(v>0){R.lines.push(["⚔️ Strike force at "+B.o.L.n,-v]);R.risk=clamp(R.risk-v,1,99);}}}catch(e){}return R;};}
+/* ---------- 5. Needs you ---------- */
+{const _n=needsAll64;needsAll64=function(){const out=_n.apply(this,arguments);try{const day=Math.floor(G.t);live86().filter(t=>t.k!=="police"||t.warned).forEach(t=>{const o=own52(t.hq);if(!o)return;const left=Math.max(0,t.strike-day),ch=Math.round(chance86(t)*100);
+	out.push({id:"hq86:"+t.id,ic:t.k==="police"?"🚔":t.act==="raid"?"💰":"🚗",lv:left<=3||ch<50?"hot":"wat",u:94-Math.min(30,left)*1.5,t:(t.k==="police"?"A search of ":t.act==="raid"?"A raid on ":"A drive-by on ")+o.L.n,
+		s:`${t.nm} ${t.k==="police"?"search":"strike"} in ${left} day${left===1?"":"s"} (strength ${t.str}). Our chance today: ${ch}%. Open the HQ: hire security, build, ${t.k==="police"?"clean the house":"or strike first"}.`,go:["hq86",o.id]});});out.sort((a,b)=>b.u-a.u);}catch(e){}return out;};}
+{const _g=go64;go64=function(x){if(x&&x.go&&x.go[0]==="hq86"){$("#modal").classList.remove("on");G.ui.t52="sec";return est52("o:"+x.go[1]);}return _g.apply(this,arguments);};}
+/* ---------- 6. the HQ popup: 🛡️ Security and the grouped upgrades ---------- */
+function meter86(ic,lb,v,tip,cl){return `<div class="mt86 ${cl}" data-tip="${esc(tip)}"><span>${ic} ${lb}</span><b>${v}</b><i><u style="width:${Math.min(100,v)}%"></u></i></div>`;}
+function tCard86(o,T,cash){const k=T[0],x=hq86(o).tm[k],s=teamSt86(o,k),no=o.L.tier<T[10]?"Needs "+TIERN52[T[10]].toLowerCase():"",full=!x&&teams86(o).length>=slots86(o);
+	const fx=[T[6]?"🛡️ "+T[6]:"",T[7]?"⚔️ "+T[7]:"",T[8]?"🕵️ "+T[8]:""].filter(Boolean).join(" · ");
+	const foot=x?`<em class="${s==="on"?"good":s==="hurt"?"bad":""}">${s==="on"?"✔ on guard":s==="come"?"🚚 here "+fmtDate(x.d1,1):"🩹 hurt until "+fmtDate(x.off,1)}</em><button class="btn ghost" data-fr86="${k}">SEND HOME</button>`
+		:no?`<em class="bad">${no}</em>`:full?`<em class="bad">No room (${slots86(o)} teams)</em>`:`<button class="buy ${cash>=T[4]?"g":"r"}" data-hr86="${k}">HIRE · ${money(T[4])}</button>`;
+	return `<div class="tc86 ${x?"on "+s:no||full?"no":""}"><span class="tt86"><i>${T[1]}</i><b>${esc(T[2])}</b><span class="if84" data-tip="${esc(T[11])}">i</span></span><small>${T[3]} men · ${money(T[5])} a month · ${T[9]}d</small><small class="fx86">${fx}</small><span class="tf86">${foot}</span></div>`;}
+function thrRow86(t){const day=Math.floor(G.t),left=Math.max(0,t.strike-day),ch=Math.round(chance86(t)*100),ic=t.k==="police"?"🚔":t.act==="raid"?"💰":"🚗";
+	const who=t.f&&FAC[t.f]?`<a class="pn24" data-o34="${esc(t.f)}">${esc(t.nm)}</a>`:esc(t.nm);
+	return `<div class="tr86 ${ch<50?"hot":"wat"}"><i>${ic}</i><span><b>${who}</b> · ${t.k==="police"?"search":t.act==="raid"?"raid":"drive-by"} in ${left} day${left===1?"":"s"}<small>their strength ${t.str} · our ${t.k==="police"?"cover":"defence"} today ${ch}%</small></span>${t.k==="gang"?`<button class="buy ${t.tried?"r":"g"}" data-sk86="${t.id}" ${t.tried?"disabled":""}>${t.tried?"TRIED":"⚔️ STRIKE FIRST"}</button>`:""}</div>`;}
+function secHtml86(o){const h=hq86(o),S=st86(o),cash=clean()+G.dirty,T=live86(o),nT=teams86(o).length;
+	if(!isHQ86(o))return `<div class="no86">💵 <b>Let to tenants.</b> An HQ that is let holds no men and draws no trouble. Click 🔑 Keep below to make it ours again.</div>`;
+	const free=crewFree46().filter(n=>!hqs86().some(x=>x!==o&&hq86(x).head===n)),hn=head86(o),opts=[...new Set((hn?[hn]:[]).concat(free))];
+	const lg=v86Fix(G).v86.log.filter(l=>l.s.indexOf(o.L.n)>=0).slice(0,3);
+	return `<div class="sc86"><div class="top86">${meter86("🛡️","DEFENCE",S.d,rowsTip86(S.R.d,S.d,"Defence against drive-bys and gang raids"),"d")}${meter86("⚔️","ATTACK",S.a,rowsTip86(S.R.a,S.a,"Attack: strike first, answer for our buildings in LA, lower the risk of violent jobs"),"a")}${meter86("🕵️","COVER",S.c,rowsTip86(S.R.c,S.c,"Cover against police searches (the security never shoots at the police)"),"c")}
+		<div class="hd86"><span class="lb86">HEAD OF SECURITY ${ii("A man of ours (not Luis) runs the guards: his shooting and strength add to defence and attack, up to "+V86.headMax+". One HQ each.")}</span><select data-hd86="1"><option value="">— nobody —</option>${opts.map(n=>`<option value="${esc(n)}" ${n===hn?"selected":""}>${esc(n)} · 🎯${hs86(n)}</option>`).join("")}</select></div></div>
+		<div class="sb86"><span class="lb86">STANCE</span>${Object.entries(ST86).map(([k,s])=>`<button class="chip ${h.st===k?"on":""}" data-st86="${k}" data-tip="${esc(s[6])}">${s[0]} ${s[1]}</button>`).join("")}<span class="sp86"></span><span class="lb86">TEAMS ${nT} / ${slots86(o)} · ${men86(o)} MEN · ${money(wage86(o))} A MONTH ${ii("A "+TIERN52[o.L.tier].toLowerCase()+" HQ holds "+slots86(o)+" team"+(slots86(o)>1?"s":"")+" (one per wealth star). The fee is paid once; the wages on the 1st. [PROPOSED]")}</span></div>
+		<div class="tg86">${SEC86.map(T0=>tCard86(o,T0,cash)).join("")}</div>
+		<div class="bt86"><div><span class="lb86">COMING FOR US</span>${T.length?T.map(thrRow86).join(""):`<p class="small">🕊️ Nothing is coming for this house right now.</p>`}</div>
+		<div><span class="lb86">LATELY</span>${lg.length?lg.map(l=>`<div class="lg86">${fmtDate(l.d,1)} · ${esc(l.s)}</div>`).join(""):`<p class="small">Nothing has happened here yet.</p>`}</div></div></div>`;}
+function grp86(k){const D=DA86[k]||[0,0,0];if(!(D[0]||D[1]||D[2]))return "biz";const m=Math.max(D[0],D[1],D[2]);return D[0]===m?"def":D[1]===m?"atk":"cov";}
+function upHtml86(o){const g=G.ui.ug86||"def",cash=clean()+G.dirty,L=UP52.filter(U=>grp86(U[0])===g),done=Object.values(o.up||{}).filter(x=>x.done).length;
+	return `<div class="ug86"><div class="sb86">${UG86.map(([k,i,n])=>{const A=UP52.filter(U=>grp86(U[0])===k);return `<button class="chip ${g===k?"on":""}" data-ug86="${k}">${i} ${n} <small>${A.filter(U=>o.up[U[0]]&&o.up[U[0]].done).length}/${A.length}</small></button>`;}).join("")}<span class="sp86"></span><span class="lb86">${done} / ${UP52.length} BUILT ${ii("Paid when the work starts (a share of the price, at least the minimum); days to build. They add nothing to the sale price and rest while the HQ is let. 🛡️ fights the gangs, ⚔️ strikes, 🕵️ hides from the police. [PROPOSED]")}</span></div>
+		<div class="ul86">${L.map(U=>{const x=o.up[U[0]],no=upFits52(o,U),c=upCost52(o,U),D=DA86[U[0]]||[0,0,0],fx=[D[0]?"🛡️ "+D[0]:"",D[1]?"⚔️ "+D[1]:"",D[2]?"🕵️ "+D[2]:"",fxTxt52(U[8])].filter(Boolean).join(" · ");
+			return `<div class="uc86 ${x?x.done?"done":"run":no?"no":""}"><span class="tt86"><i>${U[1]}</i><b>${esc(U[2])}</b><span class="if84" data-tip="${esc(U[3])}">i</span></span><small class="fx86">${esc(fx)}</small>
+			<span class="tf86">${x?x.done?`<em class="good">✔ ready</em>`:`<em>🔨 until ${fmtDate(x.d1,1)}</em>`:no?`<em class="bad">${esc(no)}</em>`:`<button class="buy ${cash>=c?"g":"r"}" data-up86="${U[0]}">BUILD · ${money(c)} · ${U[6]}d</button>`}</span></div>`;}).join("")}</div></div>`;}
+{const _e=est52;est52=function(key){if(G.ui.t52==="sec"&&!String(key).startsWith("o:"))G.ui.t52="desc";const r=_e.apply(this,arguments);try{
+	const m=$("#modal"),pop=m.querySelector(".es52");if(!pop)return r;const nl=pop.querySelector(".nb52 .nl40");
+	if(!String(key).startsWith("o:")){if(nl)nl.textContent="FOR SALE · AN HQ";return r;}
+	const o=own52(String(key).slice(2));if(!o)return r;if(nl)nl.textContent=G.v52.home===o.id?"OUR HQ · THE FAMILY HOME":"OUR HQ";
+	const re=()=>est52(key),tab=G.ui.t52||"desc",tb=pop.querySelector(".tbs52"),S=st86(o);
+	if(tb&&!tb.querySelector('[data-tb52="sec"]')){const b=document.createElement("button");b.dataset.tb52="sec";b.className=tab==="sec"?"on":"";b.innerHTML=`🛡️ Security <small>🛡${S.d} ⚔${S.a}</small>`;const up=tb.querySelector('[data-tb52="up"]');tb.insertBefore(b,up||null);b.onclick=()=>{G.ui.t52="sec";re();};}
+	const pn=pop.querySelector(".pn52");if(!pn)return r;
+	if(tab==="sec"){pn.innerHTML=secHtml86(o);try{prof24Scan(pn);}catch(e){}
+		pn.querySelectorAll("[data-hr86]").forEach(b=>b.onclick=()=>{do86("hire",o.id,b.dataset.hr86);if(!MAPWIN)re();});
+		pn.querySelectorAll("[data-fr86]").forEach(b=>b.onclick=()=>{do86("fire",o.id,b.dataset.fr86);if(!MAPWIN)re();});
+		pn.querySelectorAll("[data-st86]").forEach(b=>b.onclick=()=>{do86("stance",o.id,b.dataset.st86);if(!MAPWIN)re();});
+		pn.querySelectorAll("[data-sk86]").forEach(b=>b.onclick=()=>{do86("strike",b.dataset.sk86);if(!MAPWIN)re();});
+		const hd=pn.querySelector("[data-hd86]");if(hd)hd.onchange=()=>{do86("head",o.id,hd.value);if(!MAPWIN)re();};}
+	if(tab==="up"){pn.innerHTML=upHtml86(o);
+		pn.querySelectorAll("[data-ug86]").forEach(b=>b.onclick=()=>{G.ui.ug86=b.dataset.ug86;re();});
+		pn.querySelectorAll("[data-up86]").forEach(b=>b.onclick=()=>{do52("up",o.id,b.dataset.up86);if(!MAPWIN)re();});}
+}catch(e){console.warn("v86",e);}return r;};}
+/* ---------- 7. the HQs page (Operations › Estate › HQs) ---------- */
+function hqFlair86(o){const S=ST86[hq86(o).st]||ST86.bal,P=P52(o.L.t);return `${o.L.n}: a ${TIERN52[o.L.tier].toLowerCase()} ${P.n.toLowerCase()} at ${o.L.addr}, ${placeTxt52(o.L)}. It is run as a ${S[1].toLowerCase()}: ${S[6]} It holds up to ${slots86(o)} security team${slots86(o)>1?"s":""}. Click it to open the HQ: the rooms, the staff, the security and the upgrades.`;}
+function hqCard86(o){const day=Math.floor(G.t),S=st86(o),T=live86(o),h=hq86(o),P=P52(o.L.t),let_=!isHQ86(o),home=G.v52.home===o.id,hn=head86(o),nT=teams86(o).length;
+	const left=T.length?Math.min(...T.map(t=>Math.max(0,t.strike-day))):0,[stt,cl]=let_?["LET","dim"]:T.length?["UNDER THREAT · "+left+"d","hot"]:h.dmg>day?["DAMAGED","wat"]:["QUIET","calm"];
+	return `<button class="hc86 ${cl}" data-hq86="${esc(o.id)}"><span class="hh86"><i>${P.ic}</i><b>${esc(o.L.n)}</b><em class="${cl}">${stt}</em><span class="if84" data-tip="${esc(hqFlair86(o))}">i</span></span>
+		<span class="hw86">📍 ${esc(placeTxt52(o.L))} · ${stars52(o.L.tier)}${home?" · 🏡 home":""}</span>
+		<span class="hm86">${meter86("🛡️","DEF",S.d,rowsTip86(S.R.d,S.d,"Defence"),"d")}${meter86("⚔️","ATK",S.a,rowsTip86(S.R.a,S.a,"Attack"),"a")}${meter86("🕵️","COV",S.c,rowsTip86(S.R.c,S.c,"Cover"),"c")}</span>
+		<span class="hf86">${let_?"💵 let · no men":`🛡️ ${nT}/${slots86(o)} teams · ${men86(o)} men · ${ST86[h.st][0]} ${ST86[h.st][1]}${hn?" · 🎩 "+esc(short22(hn)):""}`}</span></button>`;}
+function hqPage86(){ready52();const O=hqs86(),H=O.filter(isHQ86),T=live86(),V=v86Fix(G).v86,men=H.reduce((s,o)=>s+men86(o),0),wg=H.reduce((s,o)=>s+wage86(o),0),B=bestLA86(),rent=(G.est22.props||[]).length;
+	let h=head10("ops","Operations","HQs: the houses we run the business from. Guard them, arm them, hide in them.");
+	h+=`<div class="v9sum">${[["🏰","HQs",H.length+(O.length>H.length?" (+"+(O.length-H.length)+" let)":""),"Every estate we own is an HQ while we keep it.",""],
+		["🛡️","Men on guard",men,"Security men in all our HQs.",""],["🧾","Security a month",money(wg),"Wages of every team, paid on the 1st.",wg?"bad":""],
+		["⚠️","Coming for us",T.length,"Drive-bys, raids and searches announced against our HQs.",T.length?"bad":""],
+		["🏆","Beaten back / hit",V.n.rep+" / "+V.n.hit,"Attacks our HQs beat back, and the ones that got through.",""],
+		["⚔️","Strike force in LA",B.a,B.o?"The strongest attack among our LA HQs ("+B.o.L.n+"): it answers gang moves on our buildings and lowers the risk of violent jobs.":"No HQ in Los Angeles has an attack yet.",""]].map(([i,t,v,tip,cl])=>`<div class="card" data-tip="${esc(tip)}"><span class="muted small">${i} ${t}</span><b class="${cl}">${v}</b></div>`).join("")}</div>`;
+	h+=`<div class="fb59a fb86"><span>OUR HQs</span><button class="btn gold" data-hqm86="1">🏷️ HQ Market</button><span class="sp59a"></span><button class="btn ghost" data-hqx86="Rent86">🏘️ Rental properties (${rent})</button><button class="btn ghost" data-hqx86="Upgrades">⬆ Building upgrades</button></div>`;
+	if(!O.length)return h+`<div class="add69 em86"><b>🏰 No HQ yet</b><span>Buy a house in the HQ Market — from a small bungalow to a ranch. Every one is an HQ: station security teams, build defences and answer the gangs from there.</span><button class="btn gold" data-hqm86="1">🏷️ OPEN THE HQ MARKET</button></div>`;
+	const thr=T.sort((a,b)=>a.strike-b.strike),lg=V.log.slice(0,8);
+	return h+`<div class="hq86 fill79" data-fill79="hq86"><div class="hg86 ${O.length>12?"dense":""}">${O.map(hqCard86).join("")}</div>
+		<div class="hs86"><span class="lb86">COMING FOR US ${ii("Gangs that hate us announce their moves days ahead: a drive-by or a raid on the house. The police search an HQ that hides criminal rooms (a cook room, a stash wall, a counting room, a cell …) — they warn nobody, unless our cover hears it first.")}</span>
+		${thr.length?thr.map(t=>{const o=own52(t.hq);return `<div class="hx86" data-hq86="${esc(t.hq)}"><b>${o?esc(o.L.n):""}</b>${thrRow86(t)}</div>`;}).join(""):`<p class="small">🕊️ Nothing is coming for our HQs.</p>`}
+		<span class="lb86">LATELY</span>${lg.length?lg.map(l=>`<div class="lg86">${fmtDate(l.d,1)} · ${esc(l.s)}</div>`).join(""):`<p class="small">Nothing has happened yet.</p>`}</div></div>`;}
+FILL79.hq86=function(p){const g=p.querySelector(".hg86");if(!g)return;const n=g.children.length,W=g.clientWidth,H=p.clientHeight;let cols=Math.max(1,Math.floor(W/400));while(cols<8&&Math.ceil(n/cols)*150>H)cols++;g.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;g.classList.toggle("dense",Math.ceil(n/cols)*190>H);};
+function hqBind86(){const v=$("#v-ops");if(!v)return;
+	v.querySelectorAll("[data-hq86]").forEach(b=>b.onclick=e=>{if(e.target.closest("[data-sk86],[data-o34]"))return;G.ui.t52=b.classList.contains("hx86")?"sec":"desc";est52("o:"+b.dataset.hq86);});
+	v.querySelectorAll("[data-sk86]").forEach(b=>b.onclick=e=>{e.stopPropagation();do86("strike",b.dataset.sk86);});
+	v.querySelectorAll("[data-hqm86]").forEach(b=>b.onclick=()=>manage("ops","Estate Market"));
+	v.querySelectorAll("[data-hqx86]").forEach(b=>b.onclick=()=>{G.ui.lcEstateExtra=b.dataset.hqx86;renderPage("ops");});}
+{const _i=lcEstItems;lcEstItems=function(type){const L=_i.apply(this,arguments);return type==="estate"&&G.ui.lcEstateExtra==="Rent86"?L.filter(x=>!String(x.id).startsWith("estate52:")):L;};}
+extPage26("ops","Estate",()=>{const x=G.ui.lcEstateExtra,back='<button class="btn ghost" data-lcestback="1">◀ Back to the HQs</button>';
+	if(x==="Our Homes")return ohPage52().replace(/Our estates/g,"Our HQs")+back;if(x==="Upgrades")return upPage38()+back;
+	if(x==="Rent86")return lcEstPage("estate").replace(/Real Estate/g,"Rental properties")+back;if(MAPWIN)return lcEstPage("estate");return hqPage86();},
+	()=>{const x=G.ui.lcEstateExtra;if(x==="Our Homes")bindOh52();else if(x==="Upgrades")upBind38();else if(x==="Rent86"||MAPWIN)lcEstBind();else hqBind86();const b=$("#v-ops [data-lcestback]");if(b)b.onclick=()=>{G.ui.lcEstateExtra="";renderPage("ops");};});
+/* ---------- 8. the names: an estate we own is an HQ ---------- */
+const NM86=[["Real Estate","HQs"],["Estate Market","HQ Market"],["Our Estates","Our HQs"]];
+{const _t=tiles26;tiles26=function(t,m,cur){let h=_t.apply(this,arguments);if(h&&(t==="ops"||t==="crew"))NM86.forEach(([a,b])=>{h=h.split("<b>"+a+"</b>").join("<b>"+b+"</b>");});return h;};}
+Object.assign(ICON26,{"Estate":"🏰"});
+TILE26["ops|Estate"]=()=>{const n=hqs86().filter(isHQ86).length,t=live86().length;return t?[n+" HQ"+(n===1?"":"s")+" · ⚠️ "+t]:[n+" HQ"+(n===1?"":"s")];};
+{const _m=manage;manage=function(tab,sub){if(tab==="ops"&&(sub==="HQs"||sub==="HQ"||sub==="Real Estate")){G.ui.lcEstateExtra="";G.ui.sec26=G.ui.sec26||{};G.ui.sec26["ops|Estate"]="Estate";return _m.call(this,"ops","Estate");}
+	if(tab==="ops"&&sub==="HQ Market")sub="Estate Market";if(tab==="crew"&&sub==="Our HQs")sub="rep:Our Estates";return _m.call(this,tab,sub);};}
+{const _a=alert;alert=function(o){try{if(o&&o.lines)o.lines=o.lines.map(l=>typeof l==="string"?l.replace("Operations › Estate › Our Homes","Operations › Estate › HQs").replace("Reputation › Vacations › Our Estates","Family & Crew › Social life › Our HQs"):l);}catch(e){}return _a.apply(this,arguments);};}
+TUTOR["ops|Estate"]="HQs: every estate we own is an HQ — the houses we run the business from.\nEach card shows 🛡️ DEFENCE (against drive-bys and gang raids), ⚔️ ATTACK (to strike first and to answer for our buildings in LA) and 🕵️ COVER (against police searches). Click an HQ for its file: 🛡️ Security holds the teams, the head of security and the stance; 🗝️ Upgrades are grouped as Defence · Attack · Cover · The business.\nTip: a gang warns days ahead — hire a team or ⚔️ strike first before the day. The police warn nobody unless your cover hears it.";
+TUTOR["ops|Estate Market"]="The HQ market: turnkey houses — the ten types from the estate table, low wealth to extreme — in Los Angeles and the fifty places of the world. Every house you buy is an HQ: the more wealth stars, the more security teams it holds.\nTip: a house in a district where gangs hate us draws more trouble — buy where you can defend it.";
+TUTOR["crew|rep:Our Estates"]=TUTOR["rep|Our Estates"]="Our HQs outside Los Angeles. A stay in one of our own houses costs no hotel; the picks follow what the house has (pool, cellar, stables, dock, helipad …).";
+/* ===== end v86 ===== */
 
 
 boot();</script>
@@ -29230,6 +29479,46 @@ h3.tt82 .ic82w{margin-left:auto;display:inline-flex;gap:6px}
 .nil85{margin:4px 0 8px;padding:6px 10px;border:1px dashed #5a4a32;border-radius:5px;font-style:italic;color:#d8c9a6}
 #v-fin .card select{max-width:100%}
 /* end v85 css */
+/* v86: HQs — security teams, defence, attack and cover */
+.hq86{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:14px;min-height:0;overflow:hidden}
+.hg86{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-content:start;min-height:0;overflow:hidden}
+.hc86{display:flex;flex-direction:column;gap:6px;text-align:left;padding:10px 12px;border:1px solid #5a4a32;border-left:4px solid #8a7a52;border-radius:7px;background:linear-gradient(180deg,#2a1d14,#1c130d);color:#efe3c4;cursor:pointer;transition:transform .15s}
+.hc86:hover{transform:translateY(-2px);border-color:#c9a45a}
+.hc86.hot{border-left-color:#c0281c;box-shadow:0 0 0 1px rgba(192,40,28,.35) inset}.hc86.wat{border-left-color:#d08a2a}.hc86.calm{border-left-color:#6f8f3a}.hc86.dim{opacity:.7}
+.hh86{display:flex;align-items:center;gap:7px;min-width:0}.hh86 i{font-style:normal;font-size:20px}.hh86 b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.hh86 em{font-style:normal;font:600 10px/1 "Courier New",monospace;letter-spacing:.08em;padding:3px 6px;border-radius:9px;border:1px solid currentColor;white-space:nowrap}
+.hh86 em.hot{color:#ff7a66}.hh86 em.wat{color:#e0a64a}.hh86 em.calm{color:#9fc46a}.hh86 em.dim{color:#bfae8a}
+.hw86,.hf86{font-size:12px;color:#d8c9a6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm86{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mt86{display:grid;grid-template-columns:1fr auto;gap:2px 6px;align-items:center;padding:4px 6px;border:1px solid #4a3c28;border-radius:5px;background:rgba(0,0,0,.25)}
+.mt86 span{font:600 10px/1.1 "Courier New",monospace;letter-spacing:.06em;color:#d8c9a6;white-space:nowrap}.mt86 b{font-size:17px}
+.mt86 i{grid-column:1/-1;height:4px;background:#3a2e20;border-radius:2px;overflow:hidden}.mt86 i u{display:block;height:100%;text-decoration:none}
+.mt86.d b{color:#9fc46a}.mt86.d u{background:#6f8f3a}.mt86.a b{color:#ff8a6a}.mt86.a u{background:#a8341f}.mt86.c b{color:#8fb8e0}.mt86.c u{background:#4a6f99}
+.hg86.dense .hc86{padding:6px 9px;gap:3px}.hg86.dense .hw86{display:none}.hg86.dense .mt86 b{font-size:14px}
+.hs86{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid #5a4a32;border-radius:7px;background:rgba(0,0,0,.22);min-height:0;overflow:hidden}
+.hx86{cursor:pointer;border-bottom:1px dashed #4a3c28;padding-bottom:5px}.hx86>b{font-size:12px;color:#e8c98a}
+.tr86{display:flex;align-items:center;gap:8px;padding:5px 7px;border-radius:5px;border-left:3px solid #d08a2a;background:rgba(0,0,0,.2)}.tr86.hot{border-left-color:#c0281c}
+.tr86 i{font-style:normal;font-size:18px}.tr86>span{flex:1;min-width:0;font-size:13px}.tr86 small{display:block;color:#d8c9a6;font-size:11px}
+.em86{display:flex;flex-direction:column;gap:8px;align-items:flex-start;max-width:640px;margin:20px auto;padding:18px}
+.sc86,.ug86{display:flex;flex-direction:column;gap:9px}
+.top86{display:grid;grid-template-columns:repeat(3,1fr) 1.3fr;gap:9px}.top86 .mt86 b{font-size:24px}.top86 .mt86 span{font-size:11px}
+.hd86{display:flex;flex-direction:column;gap:4px;justify-content:center}.hd86 select{max-width:100%}
+.sb86{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.sp86{flex:1}
+.tg86{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.tc86,.uc86{display:flex;flex-direction:column;gap:3px;padding:7px 9px;border:1px solid #4a3c28;border-radius:6px;background:rgba(0,0,0,.22);min-width:0}
+.tc86.on{border-color:#6f8f3a;background:rgba(111,143,58,.12)}.tc86.on.hurt{border-color:#a8341f}.tc86.on.come{border-color:#c9a45a}.tc86.no,.uc86.no{opacity:.6}
+.uc86.done{border-color:#6f8f3a;background:rgba(111,143,58,.12)}.uc86.run{border-color:#c9a45a}
+.tt86{display:flex;align-items:center;gap:6px;min-width:0}.tt86 i{font-style:normal;font-size:17px}.tt86 b{flex:1;min-width:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc86 small,.uc86 small{font-size:11px;color:#d8c9a6}.fx86{color:#e8c98a!important}
+.tf86{display:flex;align-items:center;gap:6px;justify-content:space-between;margin-top:auto}.tf86 em{font-style:normal;font-size:11px}.tf86 .buy,.tf86 .btn{padding:3px 8px;font-size:11px}
+.ul86{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.bt86{display:grid;grid-template-columns:1.3fr 1fr;gap:10px}.bt86>div{display:flex;flex-direction:column;gap:5px;padding:8px;border:1px solid #4a3c28;border-radius:6px;background:rgba(0,0,0,.18)}
+.no86{padding:16px;border:1px dashed #5a4a32;border-radius:6px;font-size:14px}
+.tbs52 button small{font-size:10px;opacity:.85;margin-left:3px}
+.lb86{display:block;font:600 11px/1.2 "Courier New",monospace;letter-spacing:.1em;color:#c9a45a;text-transform:uppercase}.sb86 .lb86{display:inline-block}
+.lg86{font-size:12px;line-height:1.35;color:#d8c9a6;padding:2px 0;border-bottom:1px dotted #3a2e20}
+@media (prefers-reduced-motion:reduce){.hc86{transition:none}.hc86:hover{transform:none}}
+/* end v86 css */
 </style>
 </body>
 </html>
