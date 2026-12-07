@@ -33,7 +33,7 @@ ok(r.cur&&r.t&&r.back&&!r.stk&&r.boxes===1,"My stakes switches the page to Curre
 /* 3. the yearly meeting on 15 January */
 r=await p.evaluate(()=>{for(let i=0;i<500;i++){G.t+=1;dayTick(Math.floor(G.t));const y=dateOf(Math.floor(G.t));if(y.m===0&&y.d===15)break;}$("#modal").classList.remove("on");
 	const M=G.v88.mt.filter(m=>!m.done),n=needs64().some(x=>/^mt88:/.test(x.id)),e=ev81(Math.floor(G.t),Math.floor(G.t)).some(e=>e.k==="iv88");return {m:M.length,n,e,id:M[0]&&M[0].id};});
-ok(r.m===1&&r.n&&r.e,"15 January: an investor meeting per stake, in Needs you and on the calendar");
+ok(r.m===1&&r.n&&r.e,"15 January: an investor meeting per stake, in Needs you and on the calendar "+JSON.stringify(r));
 r=await p.evaluate(id=>{meetPop88(id);const n=$$("#modal [data-mt88]").length,c0=Object.keys(G.proj.contacts).length,org=Object.values(G.proj.contacts).find(c=>c.role==="organiser"),r0=org?org.rel:0;
 	$('#modal [data-mt88="go"]').click();return {n,add:Object.keys(G.proj.contacts).length-c0,up:org?org.rel-r0:0,done:G.v88.mt[0].done};},r.id);
 ok(r.n===3&&r.add===1&&r.up===6&&r.done==="go","LUIS GOES: the organiser +6 and one investor joins our contacts");
@@ -44,7 +44,7 @@ r=await p.evaluate(()=>{const V=G.v88,s=G.proj.stakes[0],day=Math.floor(G.t);let
 	return {got,W,st:q.st,fast:b0-s.p.born,paid:c0-(G.cash+G.dirty),n:needs64().some(x=>x.id==="rq88:"+q.id)};});
 ok(r.got,"a request comes in the course of the months");
 ok(r.W.length>=3&&r.W.includes("pay:g")&&r.W.some(w=>/:r$/.test(w)),"the ways: "+r.W.join(", "));
-ok(r.st==="ok"&&r.fast===1&&r.paid>0&&!r.n,"paid: solved, the project a month sooner, gone from Needs you");
+ok(r.st==="ok"&&r.fast===1&&r.paid>0&&!r.n,"paid: solved, the project a month sooner, gone from Needs you "+JSON.stringify(r));
 r=await p.evaluate(()=>{const V=G.v88,s=G.proj.stakes[0],day=Math.floor(G.t);V.rq.push({id:"q"+(++V.seq),sid:s.id,k:"union",d0:day,due:day+2});const b0=s.p.born;for(let i=0;i<4;i++){G.t+=1;dayTick(Math.floor(G.t));}$("#modal").classList.remove("on");return {st:V.rq[V.rq.length-1].st,late:s.p.born-b0};});
 ok(r.st==="late"&&r.late===2,"unsolved: two months late");
 /* 5. the clipping */

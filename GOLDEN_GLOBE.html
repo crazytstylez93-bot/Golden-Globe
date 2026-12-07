@@ -28217,7 +28217,7 @@ ACT88.meet=(mid,how)=>{const V=v88Fix(G).v88,M=V.mt.find(x=>x.id===mid);if(!M||M
 		log88(`🗓️ Luis sat at the investors' table of ${p.name}${x?" and met "+x.n+" ("+x.t+")":""}.`);toast(`🗓️ ${p.name}: the organiser is pleased${x?" · new contact "+x.n:""}.`);}
 	else if(how==="send"){orgs.forEach(c=>c.rel=clamp(c.rel+2,-100,100));log88(`🗓️ Our lawyer sat in for Luis at ${p.name}.`);}
 	else{orgs.forEach(c=>c.rel=clamp(c.rel+V88.meetSkip,-100,100));log88(`🗓️ Nobody went to the investors' meeting of ${p.name}.`);}
-	M.done=how;renderAll();return true;};
+	M.done=how;NC64.k="";renderAll();return true;};
 function meetPop88(mid){const V=v88Fix(G).v88,M=V.mt.find(x=>x.id===mid);if(!M)return;const s=(G.proj.stakes||[]).find(x=>x.id===M.sid);if(!s)return;const p=s.p,mo=PMON(),ph=prjPhase(p,mo),K=PKBY[p.kind]||{ic:"🏗️"},prog=Math.round(clamp((mo-p.born)/p.D,0,1)*100),org=Object.values(G.proj.contacts).find(c=>c.pid===p.id&&c.role==="organiser");
 	const I=inv88(p,Math.min(3,Math.max(0,ph))),inc=Math.round(s.inc||0),law=Object.keys((G.v42&&G.v42.law)||{}).length>0;
 	const body=`<p class="tx88">${esc(`${p.org.n} opens the books for the year in a private room above a good restaurant. ${p.name} stands at ${prog}% — ${PPH[Math.max(0,Math.min(4,ph))].n.toLowerCase()}. We hold ${num(s.qty)} of ${num(p.N)} shares and have paid ${bigMoney(s.paid)} of ${bigMoney(s.price)}${inc?"; it has paid us "+money(inc)+" so far":""}. ${pick88(PF88[Math.max(0,Math.min(4,ph))],M.id+"|m88",2).map(x=>txt88(x,p)).join(" ")} The investors look around the table to see who came in person.`)}</p>
@@ -28253,7 +28253,7 @@ ACT88.solve=(qid,w)=>{const V=v88Fix(G).v88,q=V.rq.find(x=>x.id===qid);if(!q||q.
 	const ok=frac(G.seed,"rq88",q.id,w)*100<W[5];
 	if(ok){q.st="ok";s.p.born-=V88.rqFast;if(org)org.rel=clamp(org.rel+4,-100,100);log88(`${RQ88[q.k][0]} ${p.name}: ${RQ88[q.k][1].toLowerCase()} — solved (${W[2].toLowerCase()}). A month sooner.`);toast(`✔ Solved: ${p.name} moves a month faster.`);}
 	else{q.st="fail";s.p.born+=V88.rqLate;if(org)org.rel=clamp(org.rel-6,-100,100);log88(`${RQ88[q.k][0]} ${p.name}: ${W[2].toLowerCase()} did not work. ${V88.rqLate} months late.`);toast(`✘ It did not work: ${p.name} is ${V88.rqLate} months late.`);}
-	renderAll();return ok;};
+	NC64.k="";renderAll();return ok;};
 function rqPop88(qid){const V=v88Fix(G).v88,q=V.rq.find(x=>x.id===qid);if(!q)return;const s=(G.proj.stakes||[]).find(x=>x.id===q.sid);if(!s)return;const p=s.p,R=RQ88[q.k],W=ways88(q),left=Math.max(0,q.due-Math.floor(G.t));
 	const body=`<p class="tx88">${esc(`${R[2]} ${p.org.n} calls: ${p.name} cannot move until it is settled. There are ${left} days before it costs us ${V88.rqLate} months; solved, it wins us a month. Every way below runs through someone we know — or through money.`)}</p>
 		<div class="wy88">${W.map(x=>`<button class="wa88 ${x[4]?"r":"g"}" data-wy88="${x[0]}" ${x[4]?`data-tip="${esc(x[4])}"`:""}><i>${x[1]}</i><b>${x[2]}${x[3]?" · "+money(x[3]):""}</b><small>${esc(x[4]||x[6])}</small><em>${x[5]}%</em></button>`).join("")}</div>`;
@@ -28262,7 +28262,7 @@ function rqPop88(qid){const V=v88Fix(G).v88,q=V.rq.find(x=>x.id===qid);if(!q)ret
 
 /* ---------- 8. the clipping: the day the doors open ---------- */
 const PAPER88=["Los Angeles Evening Herald","The Southland Courier","The Pacific Ledger"];
-function clipPop88(cid){const V=v88Fix(G).v88,c=V.clip.find(x=>x.id===cid);if(!c)return;c.seen=1;const s=(G.proj.stakes||[]).find(x=>x.id===c.sid),p=s?s.p:c.p;if(!p)return;const K=PKBY[p.kind]||{ic:"🏗️",lab:"project"},pap=PAPER88[sh88(cid,PAPER88.length)];
+function clipPop88(cid){const V=v88Fix(G).v88,c=V.clip.find(x=>x.id===cid);if(!c)return;c.seen=1;NC64.k="";const s=(G.proj.stakes||[]).find(x=>x.id===c.sid),p=s?s.p:c.p;if(!p)return;const K=PKBY[p.kind]||{ic:"🏗️",lab:"project"},pap=PAPER88[sh88(cid,PAPER88.length)];
 	const lines=[`The ribbon was cut on ${fmtDate(c.d)} in front of a crowd that spilled into the street.`,`${p.org.n}, ${String(p.org.title).toLowerCase()}, held the big scissors and thanked "the families who believed in this city".`,
 		`Among the backers, the paper notes, is Virelli Cultural Holdings, which holds ${num(s?s.qty:0)} of the ${num(p.N)} shares.`,`The ${String(K.lab).toLowerCase()} cost ${bigMoney(p.cap)} and took ${p.D} months.`,pick88(PF88[4],cid,1).map(x=>txt88(x,p))[0]];
 	pop62("cl88:"+cid,{ic:"📰",kick:pap.toUpperCase()+" · "+fmtDate(c.d,1),title:"THE RIBBON IS CUT",w:900,cls:"cl88p",
@@ -28284,7 +28284,7 @@ function daily88(day){const V=v88Fix(G).v88,x=dateOf(day);if(V.dd===day)return;V
 		log88(`${RQ88[q.k][0]} ${s.p.name}: nobody solved it — ${V88.rqLate} months late.`);alert({ic:RQ88[q.k][0],imp:1,cat:"money",title:s.p.name+": "+V88.rqLate+" months late",lines:[RQ88[q.k][1]+" — nobody solved it in time. The organiser is not pleased."]});}});
 	/* the parish events we said we would go to */
 	Object.keys(V.go).forEach(eid=>{const g=V.go[eid];if(g.d===day){meet88(eid,g.who);delete V.go[eid];}else if(g.d<day)delete V.go[eid];});}
-{const _t=dayTick;dayTick=function(day){const r=_t.apply(this,arguments);try{if(!MAPWIN&&G&&G.v88)daily88(day);}catch(e){console.warn("v88",e);}return r;};}
+{const _t=dayTick;dayTick=function(day){const r=_t.apply(this,arguments);try{if(!MAPWIN&&G&&G.v88){daily88(day);NC64.k="";}}catch(e){console.warn("v88",e);}return r;};}
 {const _n=needsAll64;needsAll64=function(){const out=_n.apply(this,arguments);try{const V=v88Fix(G).v88,day=Math.floor(G.t);
 	V.rq.filter(q=>!q.st).forEach(q=>{const s=(G.proj.stakes||[]).find(x=>x.id===q.sid);if(!s)return;out.push({id:"rq88:"+q.id,ic:RQ88[q.k][0],lv:q.due-day<8?"hot":"wat",u:q.due-day<8?84:62,t:RQ88[q.k][1],s:s.p.name+" · "+Math.max(0,q.due-day)+" days to solve it",go:["rq88",q.id]});});
 	V.mt.filter(m=>!m.done).forEach(m=>{const s=(G.proj.stakes||[]).find(x=>x.id===m.sid);if(!s)return;out.push({id:"mt88:"+m.id,ic:"🗓️",lv:"gold",u:58,t:"Investor meeting",s:s.p.name+" · the year's numbers",go:["mt88",m.id]});});
