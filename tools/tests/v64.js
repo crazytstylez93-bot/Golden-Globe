@@ -8,18 +8,18 @@ await p.goto('file:///home/user/Golden-Globe/GOLDEN_GLOBE.html');await p.waitFor
 await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.remove("on");pause();storyShow=function(){};celebrate=function(){};pay59=function(){};if(typeof showDinner33!=='undefined')showDinner33=function(){};if(typeof showFeast35!=='undefined')showFeast35=function(){};G.cash+=5e6;G.dirty+=2e6;});
 const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);let r;
 const row=()=>p.evaluate(()=>{renderTop();const R=x=>x.getBoundingClientRect();const C=$$("#need64 .nd64"),T=$$("#alerts .al").filter(x=>x.offsetParent),al=R($("#al47")),pl=R($("#plus47")),info=R($("#info47"));
-	return {cards:C.length,titles:C.map(c=>c.querySelector("b").textContent),tiles:T.length,plus:$("#plusN47").textContent,plusVis:!!$("#plus47").offsetParent,right:Math.round(pl.right),info:Math.round(info.left),cut:C.some(c=>R(c).right>pl.left+1||R(c).width<200),needs:needs64().length,ids:needs64().map(x=>x.id)};});
+	return {cards:C.length,titles:C.map(c=>c.getAttribute("aria-label")||""),tiles:T.length,plus:$("#plusN47").textContent,plusVis:!!$("#plus47").offsetParent,right:Math.round(pl.right),info:Math.round(info.left),cut:C.some(c=>R(c).right>pl.left+1||R(c).width<30),needs:needs64().length,ids:needs64().map(x=>x.id),max:V64.max};});
 /* 1. a new game: state, one calm row */
 r=await p.evaluate(()=>({v:!!G.v64&&Array.isArray(G.v64.hist)&&!!G.v64.snz,tut:!!TUTOR["main|Needs you"]}));ok(r.v&&r.tut,"G.v64 and the tutorial text");
-r=await row();console.log(JSON.stringify(r));ok(r.cards>=1&&r.cards<=3&&r.tiles===0&&r.plusVis,"a new game: "+r.cards+" Needs-you card(s), no alert tiles, ＋ ("+r.titles.join(" · ")+")");
-ok(r.ids[r.ids.length-1].startsWith("path:"),"the Path step is the last, quiet need");
+r=await row();console.log(JSON.stringify(r));ok(r.cards>=1&&r.cards<=6&&r.tiles===0&&r.plusVis,"a new game: "+r.cards+" Needs-you card(s), no alert tiles, ＋ ("+r.titles.join(" · ")+")");
+ok(!r.ids.some(x=>x.startsWith("path:")),"v98: the Path step is not repeated as a need (it is the seal)");
 /* 2. urgent first: a raid warning, a missed loan, a debt, a council request */
 r=await p.evaluate(()=>{const d=DISTRICTS.find(x=>GEO.dist[x.id]&&x.id!=="sla"),S=SPECS.find(s=>s.k==="trap"&&specFits(s,d)[0]);buyBuilding(S.id,d.id);const t=G.own.find(o=>o.k==="trap"&&o.id!=="own_h24");t.ready=0;const f=Object.keys(FAC).find(f=>f!=="bone17"&&f!=="catt")||Object.keys(FAC)[1];
 	G.threats=(G.threats||[]);G.threats.push({id:"t999",f,dist:t.dist,own:t.id,strike:G.t+4,made:G.t});G.ln24.loans.push({id:"lnX",k:"gang",gang:f,p:5000,rate:.1,left:6,pay:0,day:0,miss:1});
 	dl24().deals.push({id:"dX",sup:f,owed:12000,due:Math.floor(G.t)+2,miss:0,st:"x64"});G.req20=G.req20||[];G.req20.push({id:"rqX",d:"x",k:Object.keys(RQ_KIND)[0],n:"A favour for the parish",day:Math.floor(G.t),exp:Math.floor(G.t)+10,st:"open"});
 	for(let i=0;i<40;i++)alert({ic:"📰",imp:i%2,cat:"ops",title:"Report "+i,lines:["line"]});NC64.k="";return needs64().map(x=>x.id);});
 ok(r[0]==="debt:dX"&&r[1]==="thr:t999"&&r[2]==="loan:lnX"&&r.includes("rq:rqX"),"urgent first: debt, raid warning, missed loan … council request ("+r.slice(0,5).join(", ")+")");
-r=await row();console.log(JSON.stringify(r));ok(r.cards===3&&r.tiles===0,"a heavy alert load (40 reports, 20 red): still three cards and no tiles");{const rep=await p.evaluate(()=>G.alerts.filter(a=>!a.story).length),n=r.needs-3+rep;ok(String(r.plus)===(n>99?"99+":String(n)),"＋ counts the other needs and the reports behind it (v78): "+r.plus+" = "+(r.needs-3)+" + "+rep);}ok(!r.cut&&r.right<r.info,"the row fits: cards whole, clear of the money bar ("+r.right+" < "+r.info+")");
+r=await row();console.log(JSON.stringify(r));ok(r.cards===Math.min(r.max,r.needs)&&r.tiles===0,"a heavy alert load (40 reports, 20 red): at most "+r.max+" squares (v98) and no tiles");{const rep=await p.evaluate(()=>G.alerts.filter(a=>!a.story).length),n=r.needs-r.cards+rep;ok(String(r.plus)===(n>99?"99+":String(n)),"＋ counts the other needs and the reports behind it (v78): "+r.plus+" = "+(r.needs-r.cards)+" + "+rep);}ok(!r.cut&&r.right<r.info,"the row fits: cards whole, clear of the money bar ("+r.right+" < "+r.info+")");
 await p.screenshot({path:'shots/v64_row.png',clip:{x:0,y:0,width:2560,height:260}});
 /* 3. GO and later */
 r=await p.evaluate(()=>{showTab("fin");$$("#need64 .nd64")[1].click();const a={tab:G.ui.tab,lvl:G.ui.level};$$("#need64 .nd64")[2].click();a.t2=G.ui.tab;a.s2=G.ui.sub.fin;
