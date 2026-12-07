@@ -28,7 +28,7 @@ r=await p.evaluate(()=>{const T=HS92.find(t=>t.s===2&&!t.away&&t.loot.some(L=>L.
 	const r1=range92(T,P),k1=raw(),s1=seen92(T,P);while(P.intel<intelN92(T)){scout92(T.id);G.t+=V92.sz[2].intelD+.01;daily92(Math.floor(G.t));}const r2=range92(T,P),W=worth92(T);
 	return {id:T.id,w0:r0[1]-r0[0],w1:r1[1]-r1[0],w2:r2[1]-r2[0],k0,k1,s0,s1,s2:seen92(T,P),paid,in:r2[0]<=W&&r2[1]>=W,W,n:P.intel};});
 ok(r.w1<r.w0&&r.w2<r.w1&&r.in&&r.w2<r.W*.15,"each intel phase narrows the payout ("+r.w0+" → "+r.w1+" → "+r.w2+", true "+r.W+")");
-ok(r.k1<r.k0&&r.s1===r.s0+1&&r.s2===4&&r.paid===38700,"intel lowers the risk ("+r.k0+" → "+r.k1+"), reveals a ?? job ("+r.s0+" → "+r.s1+" → "+r.s2+"), the first costs $38,700");
+ok(r.k1<r.k0&&r.s1>=r.s0&&r.s2>=r.s1&&r.n>=4&&r.n<=7&&r.paid===38700,"intel lowers the risk ("+r.k0+" → "+r.k1+"), turns up jobs ("+r.s0+" → "+r.s1+" → "+r.s2+") in "+r.n+" steps (medium: 4–7), the first costs $38,700");
 const MID=r.id;
 /* 4. the crew, extra places, the costs */
 r=await p.evaluate(id=>{const T=HSBY92[id],P=planOf92(id),idle=()=>G.crew.filter(n=>n!=="Luis Virelli"&&crewStatus(n)==="idle"&&!people92(P).includes(n));const c0=costs92(T,P).all,k0=risk92(T,P).v;
@@ -106,6 +106,47 @@ r=await p.evaluate(()=>{const T=HS92.find(t=>t.s===2&&!t.away&&!lock92(t).length
 ok(r.cs&&r.pr>=1&&r.d>=r.need*1.5-1,"caught fighting: the sentence is longer ("+r.d+" days), and a man who talks brings a case");
 await p.evaluate(()=>{const T=HS92.find(t=>t.s===1&&!t.away&&!lock92(t).length&&!planOf92(t.id));plan92(T.id);const P=planOf92(T.id);P.st="chase";P.c0=Math.floor(G.t);chase92(P.id);$('#modal [data-ch92="hide"]').click();});
 await p.waitForTimeout(200);await p.screenshot({path:__dirname+'/shots/v92_hide.png'});await p.evaluate(()=>{$("#modal").classList.remove("on");$("#alClose").style.display="";});
+/* 11b. v92c: intel 1–10 with cards, job vehicles, clothes that fit, weapons, heat if it goes wrong, the Evidence Ledger */
+r=await p.evaluate(()=>{G.v92.pl=[];const o={bad:[]};HS92.forEach(T=>{const n=intelN92(T),lo=[1,2,4,7][T.s],hi=[2,4,7,10][T.s];if(n<lo||n>hi)o.bad.push("n "+T.id);});
+	Object.entries(HT92).forEach(([k,t])=>{if(t.intel.length!==10||(TAG92C[k]||"").length!==10)o.bad.push("intel "+k);const C=CARD92[k]||[];if(C.length<10||C.some(c=>!CK92[c.split("|")[0]]))o.bad.push("cards "+k);});
+	o.ns=[0,1,2,3].map(s=>[...new Set(HS92.filter(T=>T.s===s).map(intelN92))].sort((a,b)=>a-b).join(""));o.max=Math.max(...HS92.map(intelN92));
+	const L=HS92.find(T=>T.s===3&&intelN92(T)>=8);const C=cards92(L),per={};C.forEach(c=>{if(c.ph)per[c.ph]=(per[c.ph]||0)+1;});o.per=Object.values(per);o.cl=C.length;o.multi=o.per.some(x=>x>=2);
+	o.vh=VEH92.length;o.ds=DIS92.length;return o;});
+ok(!r.bad.length&&r.max===10&&r.ns[0]!==r.ns[3],"intel: 1–10 steps by target (street "+r.ns[0]+", small "+r.ns[1]+", medium "+r.ns[2]+", large "+r.ns[3]+"), ten hand-written steps and ten cards for every type "+r.bad.slice(0,4).join(" | "));
+ok(r.per.every(x=>x>=1&&x<=3)&&r.multi&&r.cl>=12&&r.vh===12&&r.ds===14,"one intel step turns up one to three cards ("+r.per.join(",")+"; "+r.cl+" in all on a large job); "+r.vh+" vehicles, "+r.ds+" kinds of clothes");
+r=await p.evaluate(()=>{const T=HS92.filter(t=>t.s>=1&&!t.away&&(t.type==="jewel"||t.type==="bank")&&!planOf92(t.id)).sort((x,y)=>lock92(x).length-lock92(y).length||y.s-x.s)[0];ui92().s=2;ui92().t=T.id;plan92(T.id);const P=planOf92(T.id),o={};
+	const rk=()=>risk92(T,P).R.reduce((s,x)=>s+x[1],0),es=()=>esc92(T,P).R.reduce((s,x)=>s+x[1],0);o.r0=rk();o.e0=es();o.x0=xc92(T,P).length;P.intel=intelN92(T);o.r1=rk();o.e1=es();o.x1=xc92(T,P).length;
+	const X=xc92(T,P),kit=X.find(c=>c.k==="kit"&&!cOk92(T,P,c)),rt=X.find(c=>c.k==="rt");if(kit){P.cd[kit.id]=1;o.r2=rk();o.kc=costs92(T,P).rows.some(x=>x[1]===kit.n);}if(rt){P.cd[rt.id]=1;o.e2=es();}
+	const b0=rk();P.veh.armor=1;sync92(P);o.arm=rk()-b0;o.armRow=costs92(T,P).rows.some(x=>/Armoured trucks × 1 \(bought for the job\)/.test(x[1]));P.veh.armor=0;P.veh.fpol=1;o.fpol=rk()-b0;P.veh.fpol=0;sync92(P);
+	const d0=rk();P.dis.guard=1;o.guard=rk()-d0;P.dis.guard=0;P.dis.waiter=1;o.waiter=rk()-d0;P.dis.waiter=0;
+	const h=()=>heat92(T,P,"run").v;P.wpn="none";o.hn=h();o.rn=rk();P.wpn="stun";o.hs=h();o.rs=rk();o.cs=costs92(T,P).rows.some(x=>/stun/i.test(x[1]));P.wpn="lethal";P.load=3;P.sil=0;o.hh=h();o.rh=rk();P.sil=1;o.hsl=h();o.csl=!!costs92(T,P).rows.find(x=>/silenc/i.test(x[1]));P.sil=0;P.load=1;
+	P.aft="hide";o.hide=costs92(T,P).rows.some(x=>/hid/i.test(x[1]));o.evOk=!evOk92(T,P,"car");P.aft="leave";o.evNo=!!evOk92(T,P,"car");rd92();o.cards=!!$("#v-missions .cn92");return Object.assign(o,{id:T.id});});
+console.log(JSON.stringify(r));
+ok(r.r1<r.r0&&r.e1>r.e0&&r.x1>r.x0,"the heist and the escape are two events: intel lowers the risk ("+r.r0+" → "+r.r1+") and lifts the escape ("+r.e0+" → "+r.e1+") separately; cards "+r.x0+" → "+r.x1);
+ok(r.r2<r.r1&&r.kc&&r.e2>r.e1&&r.cards,"a bought equipment card lowers the risk and is on the bill; a way out lifts the escape");
+ok(r.arm<0&&r.armRow&&r.fpol>0&&r.guard<r.waiter,"job vehicles: an armoured truck belongs at a jeweller ("+r.arm+"), fake police cars do not ("+r.fpol+"); guard uniforms fit ("+r.guard+"), waiters do not ("+r.waiter+")");
+ok(r.hn<r.hs&&r.hs<r.hh&&r.hsl<r.hh&&r.rh<r.rn&&r.cs&&r.csl,"weapons: heat if it goes wrong none "+r.hn+" < stun "+r.hs+" < heavy "+r.hh+" (silenced "+r.hsl+"); heavy lowers the risk ("+r.rn+" → "+r.rh+"); stun and silencers on the bill");
+ok(r.hide&&r.evOk&&r.evNo,"after the job: hiding the vehicles costs a lock-up and lets us keep them as evidence; left, they cannot be kept");
+const C92=r.id;
+r=await p.evaluate(id=>{const T=HSBY92[id],P=planOf92(id),idle=()=>G.crew.filter(n=>n!=="Luis Virelli"&&crewStatus(n)==="idle"&&!people92(P).includes(n));P.rl.forEach((x,i)=>P.crew[i]=idle()[0]);P.vd.forEach((x,i)=>P.vd[i]=idle()[0]);sync92(P);
+	P.aft="hide";P.evk={car:1,tool:1,loot:1};const ev=xc92(T,P).find(c=>c.k==="ev");if(ev)P.cd[ev.id]=1;const bm=xc92(T,P).find(c=>c.k==="bm");if(bm)P.cd[bm.id]=1;const n0=(G.v92.ev||[]).length;
+	P.st="setup";P.risk=0;P.d1=Math.floor(G.t);const of=frac;frac=function(){return arguments[1]==="hit92"?.99:of.apply(this,arguments);};hit92(P,T);frac=of;$("#modal").classList.toggle("on",false);
+	const E=G.v92.ev||[];return {n:E.length-n0,ks:E.map(e=>e.k).join(","),name:(E[0]||{}).tn,ev:!!ev};},C92);
+ok(r.n>=3&&/car/.test(r.ks)&&/tool/.test(r.ks)&&/loot/.test(r.ks)&&!/^The /.test(r.name||""),"a clean hit keeps what we chose: "+r.ks+" go to the Evidence Ledger");
+await p.evaluate(()=>manage("fin","Evidence Ledger"));await p.waitForTimeout(400);
+r=await p.evaluate(()=>{const v=$("#v-fin");return {cards:v.querySelectorAll(".ec92").length,btn:v.querySelectorAll("[data-ep92]").length,bot:v.querySelector(".ev92")?v.querySelector(".ev92").getBoundingClientRect().bottom:9999};});
+ok(r.cards>=3&&r.btn===r.cards&&r.bot<=1294,"Finances › Law › Evidence Ledger: "+r.cards+" items with PLANT IT, one view");
+await p.screenshot({path:__dirname+'/shots/v92c_ledger.png'});
+r=await p.evaluate(()=>{const E=G.v92.ev,e=E[0];plant92(e.id);const o={offs:$$("#modal [data-pt92]").length};const rv=$('#modal [data-pk92k="r"]');if(rv)rv.click();o.riv=$$("#modal [data-pt92]").length;
+	const t=tgts92(e,"b")[0],old=t.b.n;$("#modal").classList.toggle("on",false);const of=frac;frac=function(){return arguments[1]==="pl92"?0:of.apply(this,arguments);};plantGo92(e.id,t.id);frac=of;o.seat=W2.bribes.find(b=>b.id===t.b.id).n!==old;o.gone=!G.v92.ev.includes(e);
+	const e2=G.v92.ev[0],t2=tgts92(e2,"r")[0];frac=function(){return arguments[1]==="pl92"?0:of.apply(this,arguments);};plantGo92(e2.id,t2.id);frac=of;o.jail=G.ppl[t2.P.id]==="jailed";
+	const e3=G.v92.ev[0],t3=tgts92(e3,"b")[1];frac=function(){return arguments[1]==="pl92"?.999:of.apply(this,arguments);};plantGo92(e3.id,t3.id);frac=of;o.honest=!!(G.honest||{})[t3.b.id];o.log=G.v92.evlog.map(x=>x.ok).join(",");
+	G.v92.ev.push({id:"evT",k:"tool",tn:"test",n:"a test bag",d:Math.floor(G.t),w:1,mr:1,u:"sla",at:"a rented lock-up"});evMonthly92(Math.floor(G.t));o.found=!G.v92.ev.some(x=>x.id==="evT");return o;});
+console.log(JSON.stringify(r));
+ok(r.offs>=5&&r.riv>=1&&r.seat&&r.gone&&r.jail,"plant it: officials ("+r.offs+") and rivals ("+r.riv+"); it holds — the official is out of his seat, the rival is charged");
+ok(r.honest&&r.found,"it fails — he walks and turns honest; hidden evidence can be found on the 1st ("+r.log+")");
+r=await p.evaluate(()=>{const T=HS92.find(t=>t.s===1&&!t.away&&!lock92(t).length&&!planOf92(t.id));plan92(T.id);const P=planOf92(T.id);delete P.wpn;delete P.aft;delete P.cd;delete P.evk;P.load=2;v92Fix();return {w:P.wpn,a:P.aft,c:typeof P.cd};});
+ok(r.w==="lethal"&&r.a==="leave"&&r.c==="object","an old plan gets its weapons (lethal from its load), after-the-job and cards");
 /* 12. the size gates */
 r=await p.evaluate(()=>{const L=HS92.find(t=>t.s===3&&!t.away);const m=G.made;G.made={};G.rep23.U=0;const a=lock92(L);G.made=m;const ab=HS92.find(t=>t.away&&!open90(t.city));return {a,ab:ab?lock92(ab):["x opened to us"]};});
 ok(r.a.some(w=>/Underworld/.test(w))&&r.a.some(w=>/made man/.test(w))&&r.ab.some(w=>/opened/.test(w)),"large jobs need the Underworld name and a made man; abroad needs the city open ("+r.a.join(", ")+")");
