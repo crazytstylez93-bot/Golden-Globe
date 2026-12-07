@@ -1425,3 +1425,9 @@ The owner sent 13 pictures, then one more message about the orange rows. What ch
 
   A convinced person stays green for 60 days; a failed way waits 7 days.
 - **Tests:** new `tools/tests/v100.js` (33 checks). Brought in line: `v75` (the Organigram has no folds now; five columns instead), `v92` (the box column stays in one view; the Travel panel through `OV100`), `v43c` (since v98 the AUTO-FILL button opens the chooser first; this check had failed since v98).
+- **A front job** (a legal job at the family business) needs no convincing: family stay green there.
+- **Session 47 battery (81 tests, six at a time, then each flagged test alone on v100 and on v99):**
+  - v100 33/33. v98 and v99 green after the two fixes above.
+  - The map-window and timing failures under load (v32, v40, v41, v41b, v47, v51, v53, v80, v91) pass alone.
+  - Older tests that fail the same way on v99, so not caused by v100 (they still describe an earlier page): v31 (its table check), v37 (the lieutenant picker list), v39 (Streets' tiles since v82), v66 (Recruiting's tile count), v70 (the pinned Path card), v76 (the Heists board since v94), v79 (the Jobs sub-tabs since v99's Jail Breakout). Worth bringing in line in a later session.
+  - `dup.js` says 0; `reach.js` lists nothing from v100.
