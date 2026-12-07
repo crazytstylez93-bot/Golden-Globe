@@ -4268,7 +4268,7 @@ const REGIONS = [
 	["mx_tijuana","Tijuana","Mexico","na",-117.0,32.5,["border","urban-poor","industrial"],2,4],
 	["mx_michoacan","Tierra Caliente","Mexico (Michoacán)","na",-101.9,19.0,["rural-agri","tropical-jungle"],1,2],
 	["mx_manzanillo","Port of Manzanillo","Mexico","na",-104.3,19.05,["port","industrial"],2,2],
-	["fl_glades","Florida Everglades","USA","na",-80.9,25.9,["tropical-jungle","coast"],2,1],
+	["fl_glades","Florida Everglades","United States of America","na",-80.9,25.9,["tropical-jungle","coast"],2,1],
 	["cu_country","Cuban countryside","Cuba","na",-79.5,22.0,["tropical-jungle","rural-agri"],1,2],
 	["dr_hills","Cordillera Central","Dominican Republic","na",-70.7,19.0,["tropical-jungle","mountain"],1,2],
 	["jm_blue","Blue Mountains","Jamaica","na",-76.6,18.05,["mountain","tropical-jungle"],2,1],
@@ -4295,7 +4295,7 @@ const REGIONS = [
 	["hk","Hong Kong","China","as",114.2,22.3,["port","urban-rich","commercial"],5,5],
 	["cn_guangzhou","Guangzhou","China","as",113.3,23.6,["industrial","urban-mid"],3,5],
 	["mm_shan","Shan State (Golden Triangle)","Myanmar","as",97.7,21.0,["mountain","tropical-jungle"],1,1],
-	["ae_dubai","Dubai bio-domes","UAE","as",55.3,25.2,["desert","commercial","port"],5,3,{dome:1}],
+	["ae_dubai","Dubai bio-domes","United Arab Emirates","as",55.3,25.2,["desert","commercial","port"],5,3,{dome:1}],
 	["ng_lagos","Lagos","Nigeria","af",3.4,6.45,["port","urban-poor"],1,5],
 	["gw_bissau","Bissagos coast","Guinea-Bissau","af",-15.6,11.3,["coast","tropical-jungle"],1,1],
 	["za_cape","Cape Town","South Africa","af",18.4,-33.9,["port","urban-mid"],3,3],
@@ -10247,7 +10247,7 @@ function vbOf23(rs,padf){const b=bbox21(rs),pad=Math.max(b[2]-b[0],b[3]-b[1])*(p
 function ctrOf23(rs){const b=bbox21(rs);let best=null,ba=-1;rs.forEach(r=>{const bb=bbox21([r]),a=(bb[2]-bb[0])*(bb[3]-bb[1]);if(a>ba){ba=a;best=bb;}});return best?[(best[0]+best[2])/2,(best[1]+best[3])/2]:[(b[0]+b[2])/2,(b[1]+b[3])/2];}
 /* every place you can build in (regions abroad + California cities) with its country and province */
 const PL23={};
-function placeGeo23(r){if(PL23[r.id])return PL23[r.id];let cn=r.ca22||r.country==="USA"?USA23:null;if(!cn){const c=ctryAt23(r.lon,r.lat);cn=c?c.n:null;}
+function placeGeo23(r){if(PL23[r.id])return PL23[r.id];let cn=r.ca22||r.country==="USA"||r.country===USA23?USA23:null;if(!cn){const c=ctryAt23(r.lon,r.lat);cn=c?c.n:null;}
 	if(!cn){const nm=String(r.country).split(" (")[0];const c=GEO21.countries.find(x=>x.n===nm)||GEO21.countries.slice().sort((a,b)=>Math.hypot(a.ctr[0]-r.lon,a.ctr[1]-r.lat)-Math.hypot(b.ctr[0]-r.lon,b.ctr[1]-r.lat))[0];cn=c.n;}
 	let pv=null;if(cn===USA23){const s=GEO21.states.find(st=>pip23(r.lon,r.lat,st.r));pv=r.state||(s&&s.n)||null;}else{const p=provAt23(cn,r.lon,r.lat)||provs23(cn).slice().sort((a,b)=>{const ca=ctrOf23(a.r),cb=ctrOf23(b.r),q=proj(r.lon,r.lat);return Math.hypot(ca[0]-q[0],ca[1]-q[1])-Math.hypot(cb[0]-q[0],cb[1]-q[1]);})[0];pv=p?p.n:null;}
 	return PL23[r.id]={c:cn,p:pv};}
@@ -11399,7 +11399,7 @@ function faTry25(id,k){const A=W25.atlas.find(x=>x.id===id);if(!A)return;const [
 	if(!won){alert({ic:"✖",imp:1,cat:"ops",title:"No land in "+A.n,lines:[k==="bribe"?"The governor took the money and found a reason. Try again next month.":"Your men came back with wounded and without a deed. They will be ready for you next time."]});renderAll();return;}
 	G.v25.fa[id]={way:k,day:Math.floor(G.t),cut:k==="partner"?.2:0};if(k==="partner")addRel(syn,5);celebrate("LAND SECURED");
 	alert({ic:"🌾",imp:1,cat:"ops",title:"Land secured: "+A.n,lines:[`${WAYS25.find(w=>w[0]===k)[2]} — done. Plantations in ${A.c} cost 25% less to build and harvest 10% more${k==="partner"?" (the "+FAC[syn].n+" take 20% of it)":""}.`,`Cover: ${A.cover}.`]});renderAll();}
-function faOf25(place){if(!place||!place.country||typeof W25==="undefined")return null;const c=String(place.country).slice(0,6);return W25.atlas.find(A=>G.v25.fa[A.id]&&(A.c.slice(0,6)===c||(A.c==="United States of America"&&place.country==="USA"&&/Everglades|Florida/.test(place.n))))||null;}
+function faOf25(place){if(!place||!place.country||typeof W25==="undefined")return null;const c=String(place.country).split(" (")[0];/* v90: whole country names (USA → United States of America) */return W25.atlas.find(A=>G.v25.fa[A.id]&&(String(A.c).split(" (")[0]===c||(A.c==="United States of America"&&/^(USA|United States of America)$/.test(place.country)&&/Everglades|Florida/.test(place.n))))||null;}
 const _sc25=specCost; specCost=function(S,d){const c=_sc25(S,d);if(c==null||!S||S.k!=="farm"||!G||!G.v25)return c;return faOf25(d)?Math.round(c*.75):c;};
 const _mp25b=monthlyProduction; monthlyProduction=function(){_mp25b();(G.own||[]).filter(o=>o.k==="farm"&&v10Ready(o)).forEach(o=>{const A=faOf25(findPlace(o.dist));if(!A)return;const S=SPECS.find(x=>x.id===o.spec),F=G.v25.fa[A.id],b=Math.round((S?S.yld:0)*(.1-(F.cut||0))*10)/10;if(b){const st=sourceOf(o);st.qp=Math.max(0,(st.qp||0)+b);}});};
 function faPage25(){const L=typeof W25==="undefined"?[]:W25.atlas,sec=L.filter(A=>G.v25.fa[A.id]),sel=L.find(A=>A.id===G.ui.fa25),farms=(G.own||[]).filter(o=>o.k==="farm");
@@ -18846,7 +18846,7 @@ const SPKBY46=Object.fromEntries(SPK46.map(k=>[k[0],k]));
 const ORI46=[["Palermo","Italy","eu",13.36,38.12],["Naples","Italy","eu",14.27,40.85],["Marseille","France","eu",5.37,43.3],["Belgrade","Serbia","eu",20.46,44.82],["Tirana","Albania","eu",19.82,41.33],
 	["Moscow","Russia","eu",37.62,55.75],["Odesa","Ukraine","eu",30.73,46.48],["Dublin","Ireland","eu",-6.26,53.35],["Glasgow","Scotland","eu",-4.25,55.86],["Amsterdam","Netherlands","eu",4.9,52.37],
 	["Istanbul","Turkey","eu",28.98,41.01],["Beirut","Lebanon","as",35.5,33.89],["Medellín","Colombia","sa",-75.57,6.24],["Cali","Colombia","sa",-76.53,3.45],["Culiacán","Mexico","sa",-107.39,24.8],
-	["Tijuana","Mexico","sa",-117.04,32.51],["São Paulo","Brazil","sa",-46.63,-23.55],["Caracas","Venezuela","sa",-66.9,10.48],["Buenos Aires","Argentina","sa",-58.38,-34.6],["Kingston","Jamaica","na",-76.79,18],
+	["Tijuana","Mexico","na",-117.04,32.51],["São Paulo","Brazil","sa",-46.63,-23.55],["Caracas","Venezuela","sa",-66.9,10.48],["Buenos Aires","Argentina","sa",-58.38,-34.6],["Kingston","Jamaica","na",-76.79,18],
 	["Montreal","Canada","na",-73.57,45.5],["Hong Kong","China","as",114.17,22.32],["Osaka","Japan","as",135.5,34.69],["Manila","Philippines","as",120.98,14.6],["Lagos","Nigeria","af",3.38,6.52],
 	["Johannesburg","South Africa","af",28.05,-26.2],["Sydney","Australia","oc",151.2,-33.87],["Corsica","France","eu",9.15,42.04]];
 const LA46=[-118.24,34.05];
@@ -28047,6 +28047,175 @@ zFit53=function(w){const zv=w.querySelector(".zv53"),zc=w.querySelector(".zc53")
 		ch=R.bottom-pb-zv.getBoundingClientRect().top-below-V78.treePad-TP78;if(ch>160)zv.style.maxHeight=Math.floor(ch)+"px";else ch=1e9;}
 	return clamp(Math.min(cw/Math.max(1,sw),(ch-18)/Math.max(1,sh)),.25,1);};
 /* ===== end v89 ===== */
+/* ===== v90: the place engine (Session 42). The owner: "a place engine … always the same way", "cities without districts … we click on it and interact with it".
+   1. One place table: place90(id) / PLACE90() reads DISTRICTS (LA), SD_ZONES55 (San Diego), REGIONS and CA22 into continent › country › state › city › unit.
+      Two kinds of city: a district city (Los Angeles, San Diego: many districts) and an open city (one unit that plays like a big district).
+      cities90() / districtsOf(city) / city90(name). The old lists stay frozen (HUBS and DISTRICTS are never appended: payroll ids are positional).
+   2. Every conquest city gets a build place: OC90 adds an open city (REGIONS row "oc_<slug>", oc90:1) for each CQ29 city without one;
+      Santa Ana (Orange County) joins the conquest list; the names fixed in place (REGIONS "USA" / "UAE", ORI46 Tijuana in North America).
+   3. Officials with stable ids: new seats "p90_<scope>_<role>_<i>" from one seeded generator per scope (seats90), for every conquest city abroad,
+      Santa Ana and San Diego's districts. Old seats keep their ids and names: nothing to migrate.
+   4. The systems in every city: heat (an entry for every unit, a daily drift and the payroll's cool-down: heat90Daily), cover (the coverOf wrapper:
+      d: / c: / s: seats of the unit), officials gated by their continent (bribeNeed wrapper), contracts and heists away from LA (jOffer27 / hOffers
+      wrappers, jfill27 names the place), a crackdown per city (cd90Daily, G.v90.cd) with patrols, projects (prjPlaces0 wrapper) and estates (places52 wrapper).
+   5. The map: open cities glow (glow90 from the drawLevel wrapper; blue and red while the police sweep), a click opens the city page cityPop90(city)
+      (stack32), a wheel out closes it. A click on a locked place shows the wax seal with what it takes and what is missing (gaps90 / gapSeal90).
+   State G.v90 (v90Fix: cd {city:{v,on,n}}, seq, log). Numbers V90 [PROPOSED]. ===== */
+const V90={away:.3,cdOn:75,cdDays:21,cdRisk:8,drift:.06,heatMin:5,heatMax:60,glowR:2.2};
+/* --- 2. the open cities: one REGIONS row per conquest city that had no place to build (fixed list: the ids never change) --- */
+const OC90=[
+	/* id, city, wealth, people, extra tags */
+	["oc_las_vegas","Las Vegas",4,4,"desert airport"],["oc_phoenix","Phoenix",3,4,"desert airport"],["oc_houston","Houston",3,5,"port coast airport"],["oc_san_antonio","San Antonio",2,4,"airport"],
+	["oc_dallas","Dallas",4,5,"airport"],["oc_austin","Austin",4,4,"airport"],["oc_el_paso","El Paso",2,3,"border desert"],["oc_chicago","Chicago",4,5,"airport"],["oc_miami","Miami",4,5,"port coast airport"],
+	["oc_new_york_city","New York City",5,5,"port coast airport urban-rich"],["oc_philadelphia","Philadelphia",3,5,"port airport"],["oc_cleveland","Cleveland",2,3,""],["oc_atlanta","Atlanta",3,5,"airport"],
+	["oc_charlotte","Charlotte",3,4,"airport"],["oc_detroit","Detroit",2,4,"border"],
+	["oc_toronto","Toronto",4,5,"airport urban-rich"],["oc_mexico_city","Mexico City",2,5,"airport"],["oc_guadalajara","Guadalajara",2,4,"airport"],
+	["oc_bogota","Bogotá",2,5,"airport mountain"],["oc_sao_paulo","São Paulo",3,5,"airport"],["oc_lima","Lima",2,5,"port coast airport"],["oc_buenos_aires","Buenos Aires",3,5,"port coast airport"],
+	["oc_palermo","Palermo",2,3,"port coast"],["oc_london","London",5,5,"port airport urban-rich"],["oc_madrid","Madrid",4,5,"airport"],["oc_amsterdam","Amsterdam",5,4,"port airport urban-rich"],
+	["oc_moscow","Moscow",4,5,"airport"],["oc_johannesburg","Johannesburg",3,5,"airport"],["oc_casablanca","Casablanca",2,4,"port coast"],
+	["oc_tokyo","Tokyo",5,5,"port coast airport urban-rich"],["oc_bangkok","Bangkok",2,5,"port airport"],["oc_dubai","Dubai",5,4,"port desert airport urban-rich"],["oc_melbourne","Melbourne",4,4,"port coast airport"]];
+/* Santa Ana joins the conquest list (it had a place, CA22 ca_oc, but no city to take) */
+if(!CQ29.some(q=>q.c===OC23.city))CQ29.push({c:OC23.city,cont:"na",k:USA23,st:"California",lon:-117.87,lat:33.75,g:"Orange County Sureño cliques, the Little Saigon crews",syn:"sinaloa",hq:false});
+OC90.forEach(([id,c,w,pop,x])=>{if(REGIONS.some(r=>r.id===id))return;const q=CQ29.find(z=>z.c===c);if(!q)return;const us=q.k===USA23;
+	REGIONS.push({id,n:c,country:q.k,cont:q.cont,lon:q.lon,lat:q.lat,t:["urban-poor","urban-mid","commercial","nightlife","industrial"].concat(x?x.split(" "):[]),w,pop,pw:[],oc90:1,...(us?{state:q.st}:{})});});
+PLM28=null;
+CA22.forEach(c=>{if(!CQ29.some(q=>q.c===c.n)||!c.slots22)return;c.b17safe=1;if(!c.slots22.safe)c.slots22.safe=2;});
+/* an open city takes a La Cattedrale safe house (the conquest's "house of our own"); trap houses stay Bone 17's, in Los Angeles */
+const _sf90=specFits;specFits=function(S,d){if(S&&S.k==="safe"&&d&&d.oc90)return _sf90.call(this,Object.assign({},S,{grp:"catt"}),d);return _sf90.apply(this,arguments);};
+/* --- 1. the place table --- */
+const URB90=["urban-poor","urban-mid","urban-rich"];
+let PL90=null,PL90k="";
+function PLACE90(){const k=REGIONS.length+"|"+CA22.length+"|"+SD_ZONES55.length;if(PL90&&PL90k===k)return PL90;PL90k=k;const out=[],cq=new Set(CQ29.map(q=>q.c));
+	DISTRICTS.filter(d=>GEO.dist[d.id]).forEach(d=>out.push({id:d.id,n:d.n,lv:"district",cont:"na",ctry:USA23,prov:"California",city:"Los Angeles",kind:"district"}));
+	SD_ZONES55.forEach(z=>out.push({id:z.id,n:z.n,lv:"district",cont:"na",ctry:USA23,prov:"California",city:SD55,kind:"district"}));
+	allPlaces23().forEach(r=>{if(r.lon==null)return;const u=unit28(r.id),isC=r.oc90||r.ca22||cq.has(r.n)||(r.t||[]).some(t=>URB90.includes(t));
+		out.push({id:r.id,n:r.n,lv:isC?"city":"region",cont:u.cont,ctry:u.ctry,prov:u.prov,city:u.city,kind:u.city===SD55?"district":isC?"open":"region",oc:!!r.oc90});});
+	return PL90=out;}
+let PI90=null;
+function place90(id){const L=PLACE90();if(!PI90||PI90.L!==L){PI90=new Map(L.map(p=>[p.id,p]));PI90.L=L;}return PI90.get(id)||null;}
+/* the cities: a district city has many units, an open city one */
+function cities90(){const L=PLACE90();if(cities90.c&&cities90.L===L)return cities90.c;const M=new Map();
+	L.forEach(p=>{if(p.lv==="region")return;if(p.city===SD55&&p.lv==="city")return;let C=M.get(p.city);if(!C)M.set(p.city,C={n:p.city,cont:p.cont,ctry:p.ctry,prov:p.prov,kind:p.city==="Los Angeles"||p.city===SD55?"district":"open",units:[]});C.units.push(p.id);});
+	CQ29.forEach(q=>{const C=M.get(q.c);if(C)C.q=q;});cities90.L=L;return cities90.c=M;}
+function city90(n){return cities90().get(n)||null;}
+function districtsOf(city){const C=city90(city);return C?C.units.slice():[];}
+function cityOf90(id){if(!id)return "";if(GEO.dist[id])return "Los Angeles";const p=place90(id);return p?p.city:(unit28(id).city||"");}
+function open90(city){const C=city90(city);if(!C)return false;if(city==="Los Angeles")return true;if(city===SD55)return hubOpen23(SD55);if(C.ctry===USA23)return hubOf23(city)?hubOpen23(city):stateOpen(C.prov||"California");return !!contState(C.cont).open;}
+/* the open city opens like its city: a US hub by first-contact talks, abroad with the continent's connections */
+const _po90=plOpen29;plOpen29=function(u){try{const r=plm28().get(u.d);if(r&&r.oc90)return open90(r.n);}catch(e){}return _po90.apply(this,arguments);};
+/* --- 3. officials with stable ids --- */
+const SR90={city:[["cc",2],["mayor",1],["capt",1],["chief",1],["da",1],["judge",1],["clerk",1]],port:[["dock",1],["foreman",1]],air:[["cargo",1]],dist:[["nbc",1],["patrol",1],["det",1]]};
+const TX90={judge:"Judge",da:"Public prosecutor",dda:"Deputy prosecutor",cc:"City council member"};
+function slug90(s){return String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"");}
+function seatList90(){const out=[],have=new Set(W2.bribes.map(b=>b.scope)),ab=[];cities90().forEach((C,n)=>{if(C.kind==="open"&&C.ctry!==USA23)ab.push({c:n,cont:C.cont});});
+	ab.forEach(q=>{const s="c:"+q.c;if(have.has(s))return;have.add(s);const P=allPlaces23().find(r=>unit28(r.id).city===q.c),t=new Set(P?P.t:[]);out.push({scope:s,place:q.c,cont:q.cont,abroad:1,roles:SR90.city.concat(t.has("port")||t.has("coast")?SR90.port:[]).concat(t.has("airport")||(P&&P.pop>=4)?SR90.air:[])});});
+	if(!have.has("c:"+OC23.city))out.push({scope:"c:"+OC23.city,place:OC23.city,cont:"na",roles:SR90.city.concat(SR90.port,SR90.air)});
+	SD_ZONES55.forEach(z=>{const s="d:"+z.id;if(!have.has(s))out.push({scope:s,place:z.n,cont:"na",roles:SR90.dist});});
+	return out;}
+function seats90(){const add=[];seatList90().forEach(S=>{const r=rng(G.seed+"|p90|"+S.scope),pool=S.abroad?(ABROAD_N[S.cont]||[FIRST,LAST]):[FIRST,LAST],sl=slug90(S.scope);
+	S.roles.forEach(([role,n])=>{const R=BROLES.find(x=>x.id===role);if(!R)return;for(let i=0;i<n;i++)add.push({id:"p90_"+sl+"_"+role+"_"+i,role,cat:R.cat,t:S.abroad&&TX90[role]?TX90[role]:R.t,rk:R.rk,scope:S.scope,place:S.place,
+		n:pick(r,pool[0])+" "+pick(r,pool[1]),p:Math.round(R.p*(S.abroad?.7:1)*(.8+r()*.45)/500)*500,L:R.L,F:R.F,S:R.S,I:R.I,honest:r()<.12,v90:1});});});
+	W2.bribes.push(...add);if(typeof WI24!=="undefined")WI24.v++;return add.length;}
+const _gb90=genBribes;genBribes=function(){const r=_gb90.apply(this,arguments);try{seats90();}catch(e){console.warn("v90 seats",e);}return r;};
+try{if(W2.bribes.length&&!W2.bribes.some(b=>b.v90))seats90();}catch(e){}
+const _bn90=bribeNeed;bribeNeed=function(b){const w=_bn90.apply(this,arguments);if(!b||!b.v90)return w;
+	if(b.scope.startsWith("c:")){const C=city90(b.scope.slice(2));if(C&&C.ctry!==USA23&&!contState(C.cont).open&&!w.includes("connections on that continent"))w.push("connections on that continent");}
+	if(b.scope.startsWith("d:sd_")&&!hubOpen23(SD55))w.push("San Diego opened (first-contact talks)");return w;};
+/* cover: the paid people of the unit, its city and its state */
+const _cov90=coverOf;coverOf=memo89("cov90",function(dist){if(!dist||GEO.dist[dist])return _cov90.apply(this,arguments);const p=place90(dist);if(!p)return _cov90.apply(this,arguments);
+	const sc=new Set(["d:"+dist,"c:"+p.city]);if(p.ctry===USA23&&p.prov)sc.add("s:"+p.prov);if(p.city===SD55)sc.add("c:"+SD55);return W2.bribes.filter(b=>onPay(b.id)&&sc.has(b.scope));},cpList89);
+/* --- 4. heat in every unit --- */
+function heatBase90(p){const t=new Set(p.t||[]);return clamp(Math.round(10+(p.pop||2)*4-(p.w||2)*2+(t.has("urban-poor")?8:0)+(t.has("border")?6:0)+(t.has("port")?4:0)),V90.heatMin,V90.heatMax);}
+function heatInit90(){G.heat=G.heat||{};allPlaces23().forEach(r=>{if(G.heat[r.id]==null)G.heat[r.id]=heatBase90(r);});SD_ZONES55.forEach(z=>{if(G.heat[z.id]==null)G.heat[z.id]=20;});}
+function heat90Daily(){heatInit90();allPlaces23().forEach(r=>{const b=heatBase90(r),h=G.heat[r.id];G.heat[r.id]=clamp(h+(b-h)*V90.drift,0,100);});
+	const paid=new Map();W2.bribes.forEach(b=>{if(b.L&&onPay(b.id))paid.set(b.scope,(paid.get(b.scope)||0)+b.L);});if(!paid.size)return;
+	SD_ZONES55.concat(allPlaces23()).forEach(r=>{const p=place90(r.id);if(!p)return;const lp=Math.min(80,(paid.get("d:"+r.id)||0)+(paid.get("c:"+p.city)||0)+(p.ctry===USA23&&p.prov?paid.get("s:"+p.prov)||0:0)+(p.city===SD55&&p.lv!=="district"?0:0));
+		if(lp)G.heat[r.id]=Math.max(0,G.heat[r.id]*(1-lp/100*.08));});}
+/* --- 4. a crackdown per city (Los Angeles keeps v14's) --- */
+function v90Fix(){G.v90=G.v90||{};const V=G.v90;V.cd=V.cd||{};V.seq=V.seq||0;V.log=V.log||[];return V;}
+function mine90(city){const U=new Set(districtsOf(city));return (G.own||[]).filter(o=>U.has(o.dist)).length;}
+function avgHeat90(city){const U=districtsOf(city).filter(id=>G.heat[id]!=null);return U.length?U.reduce((s,id)=>s+G.heat[id],0)/U.length:0;}
+function cdOn90(city){if(!city)return false;if(city==="Los Angeles")return !!(G.cd14&&G.cd14.on>G.t);const c=(G.v90&&G.v90.cd[city]);return !!(c&&c.on>G.t);}
+function patrols90(city){return Math.round(avgHeat90(city)/12)+(cdOn90(city)?5:0)+(city==="Los Angeles"?6:1);}
+function cd90Daily(){const V=v90Fix();cities90().forEach((C,n)=>{if(n==="Los Angeles")return;const own=mine90(n);if(!own&&!V.cd[n])return;const c=V.cd[n]||(V.cd[n]={v:0,on:0,n:0}),h=avgHeat90(n),pay=C.units.reduce((s,id)=>s+localPct(id),0)/Math.max(1,C.units.length);
+	c.v=clamp(c.v+Math.max(0,h-45)*.04+own*.02-(c.on>G.t?1.5:.5)-pay*.01,0,100);
+	if(!(c.on>G.t)&&c.v>=V90.cdOn){c.on=G.t+V90.cdDays;c.n++;V.log.push([Math.floor(G.t),"cd",n]);if(V.log.length>60)V.log.shift();
+		alert({ic:"🚔",imp:1,cat:"law",title:"Crackdown in "+n,lines:["The police of "+n+" sweep the streets for three weeks: contracts and missions there are riskier, our people there are watched.","Lie low, or put the city's officials on the payroll."]});
+		try{paper((n+" POLICE SWEEP THE STREETS").toUpperCase(),"Raids every night after weeks of trouble, the chief promises.");}catch(e){}}});}
+const _dt90=dayTick;dayTick=function(d){const r=_dt90.apply(this,arguments);if(!MAPWIN){try{heat90Daily();cd90Daily();}catch(e){console.warn("v90 day",e);}}return r;};
+/* contracts and heists away from LA */
+function away90(){const out=[];cities90().forEach((C,n)=>{if(n==="Los Angeles"||!open90(n))return;const U=C.units.filter(id=>(G.own||[]).some(o=>o.dist===id));if(U.length)out.push([n,U]);});return out;}
+function awayPick90(tag,seq){const A=away90();if(!A.length||frac(G.seed,"aw90"+tag,seq)>=V90.away)return null;const [n,U]=A[Math.floor(frac(G.seed,"aw90c"+tag,seq)*A.length)];return {city:n,dist:U[Math.floor(frac(G.seed,"aw90d"+tag,seq)*U.length)]};}
+const _jo90=jOffer27;jOffer27=function(k,o){if(!(o&&o.dist)){const K=JK27[k],a=K&&!K.ms?awayPick90("j",(G.v27&&G.v27.seq)||0):null;if(a){const q=CQ29.find(z=>z.c===a.city);o=Object.assign({},o||{},{dist:a.dist,f:q&&FAC[q.syn]?q.syn:undefined});if(o.f===undefined)delete o.f;}}return _jo90.call(this,k,o);};
+const _jf90=jfill27;jfill27=function(j,s){if(j&&j.dist&&!DISTRICTS.some(d=>d.id===j.dist)){const p=findPlace(j.dist)||place90(j.dist),K=JK27[j.k];s=String(s||(K&&K.txt)||"").split("{d}").join(p?p.n:"the city");}return _jf90.call(this,j,s);};
+const _jr90=jRisk27;jRisk27=function(j,team){const r=_jr90.apply(this,arguments);return j&&cdOn90(cityOf90(j.dist))&&!GEO.dist[j.dist]?clamp(r+V90.cdRisk,5,95):r;};
+const _ho90=hOffers;hOffers=function(){const L=_ho90.apply(this,arguments);try{(L||[]).forEach((o,i)=>{if(!o||!o.dist||!GEO.dist[o.dist])return;const a=awayPick90("h",(typeof hMon==="function"?hMon():0)*10+i);if(a){o.dist=a.dist;o.away90=a.city;}});}catch(e){}return L;};
+const _ro90=riskOf;riskOf=function(act,tgt,team,leader){const R=_ro90.apply(this,arguments);try{const c=tgt&&tgt.dist&&!GEO.dist[tgt.dist]?cityOf90(tgt.dist):"";if(c&&cdOn90(c)&&R&&R.lines){R.lines.push(["Crackdown in "+c,V90.cdRisk]);R.risk=clamp(R.risk+V90.cdRisk,3,95);}}catch(e){}return R;};
+/* projects: an open city abroad is a city, not a region; the US ones already come as hubs */
+const _pp90=prjPlaces0;prjPlaces0=function(){const L=_pp90.apply(this,arguments),out=[];L.forEach(P=>{if(P&&P.key&&P.key.startsWith("r:oc_")){const r=REGIONS.find(x=>x.id===P.key.slice(2));if(!r)return;if(r.country===USA23)return;
+	out.push(Object.assign({},P,{kind:"city",w:r.w,pop:r.pop,t:r.t,slots:5,stand:"c:"+r.n,city90:r.n}));return;}out.push(P);});
+	if(stateOpen("California")&&!out.some(P=>P.key==="c:"+OC23.city))out.push({key:"c:"+OC23.city,n:OC23.city,kind:"city",w:3,pop:3,t:["commercial","urban-mid","urban-rich","airport"],slots:5,stand:"c:"+OC23.city,state:"California"});return out;};
+/* estates: the open cities that are not holiday places yet */
+let PE90=null;
+const _pe90=places52;places52=function(){const base=_pe90.apply(this,arguments);if(PE90&&PE90.b===base)return PE90;const have=new Map();base.forEach(p=>{const k=slug90(p.city||p.n).slice(0,6);if(!have.has(k))have.set(k,p);});
+	const add=[];cities90().forEach((C,n)=>{if(n==="Los Angeles")return;const m=have.get(slug90(n).slice(0,6));if(m){if(!m.c90)m.c90=n;return;}const r=allPlaces23().find(x=>x.id===C.units[0])||findPlace(C.units[0]);if(!r)return;const t=new Set(r.t||[]);
+		add.push({key:"c90:"+C.units[0],dist:C.units[0],n,city:n,ctry:C.ctry===USA23?"USA":C.ctry,cont:C.cont,la:0,w:clamp(r.w||3,1,5),coast:t.has("coast")||t.has("port"),city2:true,ranch:false,
+		areas:[n+" centre","the old quarter","the hills above "+n,"the waterfront"].filter((a,i)=>i<3||t.has("coast")||t.has("port")),nms:null});});
+	PE90=base.concat(add);PE90.b=base;return PE90;};
+/* --- 5. the gaps of a locked place --- */
+function gaps90(kind,n){const R=[];const ok=(t,c)=>R.push([t,!!c]);
+	if(kind==="cont"){const I=CONT_INFO[n]||{};ok("Connections made on "+(CNAME21[n]||n),contState(n).open);ok(money(I.cost||0)+" for the trip",clean()+G.dirty>=(I.cost||0));ok("Two free people to send",G.crew.filter(x=>x!=="Luis Virelli"&&crewStatus(x)==="idle").length>=2);}
+	else if(kind==="state"){ok(stateNeed()+"⚡ empire power (you: "+empirePower().toFixed(1)+"⚡)",stateOpen(n)||empirePower()>=stateNeed());const h=HUBS.filter(x=>x.state===n);ok("First contact in "+(h.length?h.map(x=>x.city).join(" or "):"a city"),h.some(x=>hubOpen23(x.city)));}
+	else if(kind==="city"){const h=hubOf23(n),C=city90(n);if(h){if(!stateOpen(h.state))ok(stateNeed()+"⚡ empire power to enter "+h.state+" (you: "+empirePower().toFixed(1)+"⚡)",empirePower()>=stateNeed());
+			ok("A free made man or High Command member to send",negotiators23(n).length>0);ok(money(talkCost23(h))+" for the trip and the gifts",clean()+G.dirty>=talkCost23(h));ok("First-contact talks in "+n,hubOpen23(n));}
+		else if(C){ok("Connections made on "+(CNAME21[C.cont]||C.cont),contState(C.cont).open);const q=C.q;if(q&&FAC[q.syn])ok("A way in with the "+FAC[q.syn].n,relOf(q.syn)>0||!!access24(q.syn));}}
+	else if(kind==="ctry"){const c=GEO21.countries.find(x=>x.n===n);if(c){const k=mapCont56(c);ok("Connections made on "+(CNAME21[k]||k),contOpen21(k));}}
+	return R;}
+let GS90=0;
+function gapSeal90(cx,cy,kind,n){const s=$("#seal53"),box=$("#mapbox");if(!s||!box)return;const R=box.getBoundingClientRect(),G9=gaps90(kind,n),miss=G9.filter(x=>!x[1]).length;
+	s.innerHTML=`<div class="wx53">LOCKED</div><b>${esc(kind==="cont"?(CNAME21[n]||n):n)}</b><p>${miss?"What it takes — "+miss+" missing:":"Everything is ready: click to open it."}</p><ul class="gp90">${G9.map(([t,o])=>`<li class="${o?"ok":"no"}">${o?"✔":"✘"} ${esc(t)}</li>`).join("")}</ul>`;
+	s.classList.add("gs90");s.style.left=clamp(cx-R.left-160,10,R.width-340)+"px";s.style.top=clamp(cy-R.top-90,10,R.height-260)+"px";s.classList.remove("on");void s.offsetWidth;s.classList.add("on");clearTimeout(GS90);clearTimeout(SL53);GS90=setTimeout(()=>{s.classList.remove("on");s.classList.remove("gs90");},4200);}
+function lockOf90(t){if(!t||!t.closest)return null;const e=t.closest("#map2 .lock, #map2 .pv23.lock, #map2 .c21.lock");if(!e)return null;
+	if(e.classList.contains("w21"))return ["cont",e.dataset.c];if(e.classList.contains("us"))return ["state",e.dataset.s];if(e.classList.contains("ct21"))return ["city",e.dataset.city];
+	if(e.classList.contains("pv23")||e.classList.contains("c21"))return ["ctry",G.ui.selCtry23||e.dataset.n];return null;}
+/* --- 5. the city page --- */
+function cityPop90(n){const C=city90(n);if(!C)return;const q=C.q,op=open90(n),U=C.units,own=(G.own||[]).filter(o=>U.includes(o.dist)),ho=avgHeat90(n),cd=cdOn90(n),pat=patrols90(n),
+	seats=W2.bribes.filter(b=>b.scope==="c:"+n||U.some(u=>b.scope==="d:"+u)),paid=seats.filter(b=>onPay(b.id)),steps=q?cqSteps29(q):[],gp=op?[]:gaps90(hubOf23(n)?"city":"city",n),
+	prj=(()=>{try{return prjAll().filter(p=>{const P=prjPlace(p.place);return P&&(P.n===n||P.city90===n||(P.dist&&U.includes(P.dist)));}).length;}catch(e){return 0;}})(),
+	est=(()=>{try{return places52().filter(p=>p.city===n||U.includes(p.dist)).length;}catch(e){return 0;}})(),kd=C.kind==="district"?"District city · "+U.length+" districts":"Open city · one unit, plays like a big district";
+	const row=(ic,l,v,c)=>`<div class="cr90 ${c||""}"><span>${ic}</span><b>${l}</b><i>${v}</i></div>`;
+	const body=`<div class="cp90">
+		<div class="cl90"><p class="ck90">${esc(kd)} · ${esc(C.ctry===USA23?(C.prov||"")+", United States":C.ctry||"")}</p>
+			${row("🔓","Status",op?"open":"locked",op?"ok":"bad")}${row("🔥","Heat",Math.round(ho)+(cd?" · crackdown":""),ho>=60||cd?"bad":"")}${row("🚓","Patrols",pat+" cars a night",cd?"bad":"")}
+			${row("💼","Officials on the payroll",paid.length+" / "+seats.length)}${row("🏠","Our buildings",own.length)}${row("🏗️","Projects",prj)}${row("🏘️","Estates for sale",est)}
+			${q?row("🏴","The streets",esc(q.g)):""}${q&&FAC[q.syn]?row("🎴","The cartel behind them",esc(FAC[q.syn].n)+" · relation "+relOf(q.syn)):""}</div>
+		<div class="cm90">${q?`<h4>🏴 Conquest ${steps.filter(s=>s[2]).length}/5 ${ii("The five steps that take a city: first contact, a plug, a house of our own, the payroll, a name. Every conquest city has a place to build since v90. [PROPOSED]")}</h4><div class="cs90">${steps.map(s=>`<div class="${s[2]?"ok":""}"><span>${s[0]}</span><b>${esc(s[1])}</b><i>${s[2]?"✔ done":esc(s[3])}</i></div>`).join("")}</div>`:""}
+			${op?"":`<h4>🔒 What it takes</h4><ul class="gp90">${gp.map(([t,o])=>`<li class="${o?"ok":"no"}">${o?"✔":"✘"} ${esc(t)}</li>`).join("")}</ul>`}
+			${C.kind==="district"?`<h4>🗺️ The districts</h4><div class="dl90">${U.map(id=>{const p=place90(id);return `<span>${esc(p?p.n:id)} <i>🔥${Math.round(G.heat[id]||0)}</i></span>`;}).join("")}</div>`:""}</div></div>`;
+	const foot=`<button class="buy g" data-c90="map" ${U.length?"":"disabled"}>🗺️ ON THE MAP</button>${op&&C.kind==="open"?`<button class="buy g" data-c90="build">🏗️ BUILD HERE</button>`:""}<button class="btn gold" data-c90="pay">💼 OFFICIALS</button>${q?`<button class="btn gold" data-c90="cq">🏴 CONQUEST</button>`:""}`;
+	pop62("city90",{ic:C.kind==="district"?"🏙️":"🌆",kick:"THE CITY PAGE",title:n,body,foot,w:1180,cls:"cy90"});
+	$$("#modal [data-c90]").forEach(b=>b.onclick=()=>{const k=b.dataset.c90;$("#modal").classList.remove("on");
+		if(k==="map"||k==="build"){if(n==="Los Angeles"){go23("city");return;}if(n===SD55){try{enterSD55();}catch(e){}return;}const r=allPlaces23().find(x=>x.id===U[0]);if(!r)return;const g=placeGeo23(r);
+			if(C.ctry===USA23&&!r.ca22&&!r.oc90){G.ui.selState=g.p;setLevel("state");return;}G.ui.selCont=C.cont;G.ui.selCtry23=g.c;G.ui.selProv23=g.p;G.ui.selPlace23=r.id;setLevel("prov");try{renderPanel();}catch(e){}}
+		else if(k==="pay")manage("fin","Bribes & Law");else if(k==="cq"){G.ui.cq26=n;manage("missions","Conquest · "+CQC29[C.cont]);}});}
+/* a click on an open city's dot opens its page; the wheel out closes it */
+function cityAt90(t){if(!t||!t.closest)return "";const e=t.closest("#map2 [data-pid], #map2 .ct21[data-city]");if(!e||e.classList.contains("lock"))return "";
+	if(e.dataset.pid){const p=place90(e.dataset.pid);return p&&p.kind==="open"?p.city:"";}const c=e.dataset.city;if(!c||c==="Los Angeles"||c===SD55)return "";return city90(c)&&open90(c)?c:"";}
+function glow90(){const s=$("#map2");if(!s||G.ui.level==="city"||G.ui.level==="sd")return;s.querySelectorAll(".gl90").forEach(x=>x.remove());const seen=new Set();
+	s.querySelectorAll("[data-pid], .ct21[data-city]").forEach(e=>{const c=cityAt90(e);if(!c||seen.has(e))return;seen.add(e);let b;try{b=e.getBBox();}catch(x){return;}if(!b||!b.width)return;
+		const g=document.createElementNS(NS,"circle"),r=Math.max(b.width,b.height)*V90.glowR/2;g.setAttribute("cx",b.x+b.width/2);g.setAttribute("cy",b.y+b.height/2);g.setAttribute("r",r.toFixed(2));
+		g.setAttribute("class","gl90"+(cdOn90(c)?" cd90":""));g.setAttribute("pointer-events","none");e.parentNode.insertBefore(g,e);});}
+const _dl90=drawLevel;drawLevel=function(){const r=_dl90.apply(this,arguments);try{glow90();}catch(e){}return r;};
+function init90(){const box=$("#mapbox");if(!box||init90.d)return;init90.d=1;
+	box.addEventListener("click",e=>{const L=lockOf90(e.target);if(L&&L[1]){setTimeout(()=>{try{gapSeal90(e.clientX,e.clientY,L[0],L[1]);}catch(x){}},0);return;}
+		const c=cityAt90(e.target);if(c)setTimeout(()=>{if(!MAPWIN)cityPop90(c);},0);},true);
+	document.addEventListener("wheel",e=>{if(e.deltaY>0&&G&&G.ui.tab==="map"&&$("#modal.on .cy90")){$("#modal").classList.remove("on");}},{capture:true,passive:true});}
+const _nS90=newState;newState=function(){const S=_nS90.apply(this,arguments);try{S.v90={cd:{},seq:0,log:[]};S.heat=S.heat||{};allPlaces23().forEach(r=>{if(S.heat[r.id]==null)S.heat[r.id]=heatBase90(r);});SD_ZONES55.forEach(z=>{if(S.heat[z.id]==null)S.heat[z.id]=20;});}catch(e){}return S;};
+const _up90=upgrade;upgrade=function(){const r=_up90.apply(this,arguments);try{v90Fix();heatInit90();}catch(e){console.warn("v90 upgrade",e);}return r;};
+try{if(typeof G!=="undefined"&&G){v90Fix();heatInit90();}}catch(e){}
+setTimeout(()=>{try{init90();}catch(e){}},0);
+TUTOR["main|The city page"]="Every city has a page: click a glowing city on the map (or zoom into it) and the page opens; wheel out to go back. A district city (Los Angeles, San Diego) has many districts; an open city is one place that plays like a big district: build there, put its officials on the payroll, watch its heat and its police. A locked place shows a wax seal with what it takes and what is missing.";
+/* ===== end v90 ===== */
 
 
 
@@ -30113,6 +30282,26 @@ h3.tt82 .ic82w{margin-left:auto;display:inline-flex;gap:6px}
 .nl88{flex-direction:row;align-items:baseline;gap:8px;padding:3px 8px}.nl88 b{white-space:nowrap}.nl88 small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .ne88{padding:3px 8px}.ne88 b,.ne88 small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* end v88 css */
+/* v90: the place engine — the city page, glowing open cities, the gap seal */
+#map2 .gl90{fill:rgba(230,196,108,.16);stroke:rgba(230,196,108,.75);stroke-width:.6;transform-box:fill-box;transform-origin:center;animation:gl90 2.6s ease-in-out infinite}
+#map2 .gl90.cd90{fill:rgba(60,110,220,.18);stroke:#d23a2a;animation:cd90 .9s steps(2) infinite}
+@keyframes gl90{0%,100%{opacity:.45;transform:scale(.9)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes cd90{0%{opacity:1}100%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){#map2 .gl90,#map2 .gl90.cd90{animation:none}}
+#seal53.gs90{width:330px}
+#seal53 .gp90,.cy90 .gp90{list-style:none;margin:6px 0 0;padding:0;text-align:left;font-size:14px;line-height:1.45}
+.gp90 li.ok{color:#5e9e4a}.gp90 li.no{color:#c0281c}
+.cy90 .cp90{display:grid;grid-template-columns:420px 1fr;gap:22px;align-items:start}
+.cy90 .ck90{margin:0 0 10px;font-family:var(--type,monospace);letter-spacing:.06em;font-size:13px;opacity:.85}
+.cy90 .cr90{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;padding:6px 8px;border-bottom:1px solid rgba(200,160,90,.25)}
+.cy90 .cr90 i{font-style:normal;font-weight:700;text-align:right;max-width:240px}
+.cy90 .cr90.ok i{color:#5e9e4a}.cy90 .cr90.bad i{color:#c0281c}
+.cy90 h4{margin:4px 0 8px;letter-spacing:.06em}
+.cy90 .cs90{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px}
+.cy90 .cs90>div{border:1px solid rgba(200,160,90,.4);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:3px;opacity:.75}
+.cy90 .cs90>div.ok{opacity:1;border-color:#5e9e4a}.cy90 .cs90 span{font-size:22px}.cy90 .cs90 i{font-style:normal;font-size:12px}
+.cy90 .dl90{display:flex;flex-wrap:wrap;gap:6px}.cy90 .dl90 span{border:1px solid rgba(200,160,90,.35);border-radius:12px;padding:3px 9px;font-size:13px}.cy90 .dl90 i{font-style:normal;opacity:.8}
+/* end v90 css */
 </style>
 </body>
 </html>

@@ -132,9 +132,9 @@ For scale: the file is 6.38 MB after v89; the data block is about 2 MB. A full n
 
 ---
 
-## The plan in two steps (owner, Session 41) [PROPOSED — waiting for the owner's go]
+## The plan in two steps (owner, Session 41) — v90 ✅ built in Session 42, v91 next
 
-**v90 — the place engine (the base, and the gaps fixed)**
+**v90 — the place engine (the base, and the gaps fixed)** ✅ built (Session 42). As built: the old seats keep their positional ids (`HUBS` and `DISTRICTS` frozen) and every new seat has an id by scope from `seats90`, so nothing needed mapping; open cities are `REGIONS` rows (`OC90`); the table is `PLACE90()` / `cities90()`; the city page is a popup (`cityPop90`) — v91 adds its night plan and tabs.
 1. Stable official ids `scope|role|i` (old saves mapped once in `upgrade`).
 2. One place table `PLACE` (continent › country / state › city › district). Every older list is read from it. The names that do not match are fixed: Santa Ana, Tijuana's continent, "USA" and "UAE".
 3. Two kinds of city:
@@ -159,12 +159,12 @@ For scale: the file is 6.38 MB after v89; the data block is about 2 MB. A full n
    - 10–15 locals per city, each with a six-sentence background;
    - 6–10 streets per district or city, used in the news and in missions;
    - prices, a dish and a saint per city; LA keeps its church.
-4. **Warehouses choose a focus** (land · sea · air) (idea 8). A warehouse or a lab gets ＋ CONNECT in its file: a port berth or a private airstrip near it (never on the same spot), with our vans or trucks shuttling the goods to and from it.
+4. **Warehouses choose a focus** (land · sea · air) (idea 8). *(Session 42, owner)* The focus does not limit what the warehouse buys: it opens the option to buy ships or planes and to build a **hidden dock or plane hangar** somewhere (small · medium · large — the size decides how many ships or planes it hides). A warehouse or a lab gets ＋ CONNECT in its file: a port berth or a private airstrip near it (never on the same spot), with our vans or trucks shuttling the goods to and from it.
 5. **Sit-downs and partners** (idea 9):
    - **The city sit-down:** after a city has 3 of our buildings, or we sell 50 kg a month there, its strongest gang asks for a sit-down.
    - **The three cartels:** after 10 buildings or 500 kg a month in a state or country, the three strongest cartels there offer to work with us; we choose one.
    - **The cut:** the partner takes its cut. No double cut where La Eme's renta is already paid.
-   - **Reputation:** the partner's allies warm to us; its enemies cool.
+   - **Reputation:** the partner's allies warm to us; its enemies cool. *(Session 42, owner)* It flows through: the gangs under our cartel warm, the gangs under the other cartels cool; businesses in that area and the deals there (Trade Deals, The Plug) come in better quality; connections come from them, their leaders included. **Opinion by distance:** a nobody on a street corner feels it most directly, a far-away leader least — ×1 street, ×0.6 a set's leader, ×0.35 a gang boss, ×0.2 a plaza boss, ×0.1 the cartel's top [PROPOSED].
    - **Wars:** an enemy at war with our partner hits our operations there (strikes on buildings, HQ threats, seizures on the roads). Guards and HQs defend.
    - **Switching:** we can change partner when the deal comes back to the table; breaking it early turns them hostile.
    - **Gangs too:** the same holds for gangs with our gang crews and affiliates.
@@ -173,14 +173,17 @@ For scale: the file is 6.38 MB after v89; the data block is about 2 MB. A full n
 
 **Size:** v90 ≈ 40–60 KB of code; v91 ≈ 60–90 KB of code + 30–40 KB of data.
 
-### The template for each opening (after v90)
+### The template for each opening (golden rule 18)
+
+Ask the owner first for a city: **with districts or without districts?**
 
 ```
 OPEN: <name> · level <continent | country | state | city> · parent <…>
-PLACE row: id · name · lon/lat · tags · wealth · population · kind (district city | open city)
-Generated (seeded): cities · officials · gangs + cartel · locals (6 sentences each) · streets · prices · dish · saint
+KIND (a city — ask the owner first): district city (painted, with districts) | open city (one unit, no districts)
+PLACE row: id · name · lon/lat · tags · wealth · population · kind   (append only: a new REGIONS / OC90 row, never in the middle of HUBS or DISTRICTS)
+Generated (seeded): cities · officials (seats90: ids p90_<scope>_<role>_<i>) · gangs + cartel · locals (6 sentences each) · streets · prices · dish · saint
 Hand-written: syndicate / gang names and bosses · 3 lines of lore · the opening event
-Connected: conquest row · build place · routes / ports / airstrips · farms · holiday places
+Connected: conquest row (CQ29) · build place · routes / ports / airstrips · farms · holiday places · projects · estates
 Checked by place.js: 0 gaps
 Lively check: someone to meet · something to buy · somewhere to go · a job on the board · a headline
 ```

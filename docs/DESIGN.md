@@ -872,3 +872,10 @@ Four sub-tabs: Streets (one district at a time) · Who's Who (one roster) · Rel
 - **Speed:** a heavy look-up is worked out once per read-only job (the memo `M89`). A job that changes the world never opens a scope. The top bar redraws on a change, or at least once a second (`V89.topMs` = 1000). Alerts are drawn once a day. Targets [PROPOSED]: a game day ≈ 1 ms per 10 buildings (19 ms for 261); a page under 0.7 s; the map at 60 fps.
 - **Double code:** no version leaves a replaced body behind (`tools/tests/dup.js` says 0).
 - **Places:** opening a continent, a country / US state or a city follows `docs/GENERATION.md`, each level one step deeper (golden rule 18). Rows are appended, never inserted. [PROPOSED: the place engine before the next big opening]
+
+## v90 — the place engine  [DECIDED 2026-12-07, Session 42]
+- **Two kinds of city:** a district city (painted, with districts: Los Angeles, San Diego) and an open city (one unit that plays like a big district: build there, its officials, its heat and police, its projects and estates). Every opening asks which one first (golden rule 18).
+- **The city page** opens from a glowing city on the map (click or zoom in) and closes with a wheel out: status, heat, patrols, officials, buildings, projects, estates, the streets and the cartel, the five conquest steps, what it takes when locked, the districts of a district city.
+- **The gap seal:** a click on a locked place shows the red wax seal with every requirement, ✔ green or ✘ red.
+- **New officials** get ids by scope and never move; the old lists are frozen.
+- **Numbers [PROPOSED]:** `V90` — 30% of contracts and heists from our other cities, a city crackdown at 75 for 21 days, +8% risk during it, heat drifts 6% a day to the place's base (5–60).

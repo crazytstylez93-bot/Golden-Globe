@@ -1293,3 +1293,14 @@ The owner answered the nine open points of Session 35: **yes to all** — the ga
     | Worst day | 869 ms | 390 ms |
 
     v89 finished with no errors; the map ran at 52 fps on the world level and 33 fps on the city.
+
+## Session 42 (7 Dec 2026) — v90: the place engine
+- **The owner:** "Start with v90 and put the template in golden rules: also after every new chat let the chat start with a reminder to make a new city and use a template and if it will be a city with districts or without districts." Plus the v91 words on warehouse focus (ships or planes, hidden docks and hangars S / M / L), the three cartels (reputation flowing through their gangs, businesses, deals and people) and opinion by distance (recorded in DECISIONS).
+- **v90 (built):**
+  - The place table `PLACE90` / `place90` / `cities90` / `districtsOf`: 50 cities — 2 district cities (Los Angeles 24 districts, San Diego 21) and 48 open cities.
+  - 33 open cities (`OC90`) for the conquest cities that had nowhere to build; Santa Ana joined the conquest list; San Jose, San Francisco and Fresno got a safe house.
+  - 357 new officials with stable ids (21 cities abroad without any, Santa Ana, San Diego's 21 districts); the 1,362 old seats keep their ids and names.
+  - Heat in every place (drift and the payroll's cool-down), cover from d: / c: / s: seats, a crackdown per city, contracts and heists in our other cities, projects in the open cities abroad, an estate place in every city.
+  - The map: open cities glow (blue and red in a crackdown); a click or a zoom opens the city page; a wheel out closes it; a locked continent, state, city or country shows the wax seal with ✔ / ✘ lines.
+  - Names fixed: "USA" / "UAE" in REGIONS, Tijuana's continent in ORI46.
+- **Tests:** `place.js` (gaps 0) and `v90.js` (24 checks, all pass); `dup.js` 0; the battery (see below).

@@ -422,5 +422,16 @@ Reading tip: convert with `pandoc -t gfm --wrap=none` into the scratchpad and gr
   8. warehouses choose land / sea / air and get ＋ CONNECT for a port or a separate airstrip;
   9. sit-downs at a size, three cartels to choose from, cuts, reputation and wars spilling over, gangs too;
   10. the ticker.
+- 2026-12-07 (Session 42, owner: "Start with v90 and put the template in golden rules"): **v90 the place engine built.** Choices made in the build:
+  - Stable ids without a migration: the old seats keep their positional ids because `HUBS` and `DISTRICTS` are frozen (never appended); every new seat comes from `seats90` with an id by scope (`p90_<scope>_<role>_<i>`) and its own seeded generator, so adding a place never moves a seat or renames an official. (Supersedes the plan's "old saves mapped once".)
+  - Open cities are `REGIONS` rows (`OC90`, ids fixed in code), so the old place code (build, the map, the panel) works for them unchanged.
+  - A conquest city's "house of our own": abroad, La Cattedrale may buy a safe house in an open city; trap houses stay Bone 17's, in LA. [PROPOSED]
+  - A crackdown per city outside LA: on at 75 for 21 days, +8% risk on missions and contracts there [PROPOSED].
+  - Contracts and heists: about 30% come from a city where we own a building outside LA [PROPOSED].
+- 2026-12-07 (Session 42, owner): **the opening template is golden rule 18**, and **every new chat starts with the reminder** "Shall we open a new place? We use the opening template. For a city: with districts or without districts?"
+- 2026-12-07 (Session 42, owner) — for v91:
+  - **Warehouse focus:** it does not limit what a warehouse buys. It opens the option to buy ships or planes and to build a hidden dock or plane hangar somewhere (small, medium, large); the size decides how many ships or planes can be hidden there.
+  - **The three cartels:** working with a cartel warms our reputation with the gangs under it and cools it with the gangs under the other cartels (it flows through); businesses in that area, and deals there (Trade Deals, The Plug), come in better quality; connections come from them — not only the cartels and gangs but the people who lead them.
+  - **Opinion by distance** (the owner: "you decide how far in leadership"): a nobody on a street corner feels it most directly, the leaders of a far-away huge deal least. Proposed: ×1 street, ×0.6 a set's leader, ×0.35 a gang boss, ×0.2 a cartel's plaza boss, ×0.1 the cartel's top [PROPOSED].
 
   Idea 2 (the grand opening) is for a newly opened city / state / country, not for holding branches. Open cities without districts glow on the map and open a city page on click or zoom. The plan has two steps (v90 the place engine, v91 the living world). [PROPOSED: waiting for the go]

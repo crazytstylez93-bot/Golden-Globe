@@ -51,6 +51,20 @@ Bone 17 and La Cattedrale are two separate organisations. The end goal is to com
 16. **Names in a text are links.** *(2026-12-06, Session 31, owner)* When a person, an organisation, a connection, a district, a city or a region is named in a background or any other written text, the name is a clickable link: a person opens the person page, an organisation its file, a place the map.
 17. **Scars are earned.** *(2026-12-06, Session 31, owner: "our normal family does not have scars")* A drawn portrait shows a scar only for the ruthless, people who did time, gang members, bikers and some cartel men. Ordinary family, officials, priests and children never have one.
 18. **Every new place is opened from the checklist.** *(2026-12-07, Session 41, owner: "when we generate a new piece we miss many things … make a list per thing, so we have the same way of working always")* When the owner says "open <continent / country / state / city>", the work follows `docs/GENERATION.md` for that level, top to bottom. Each level does everything the level above does, one step deeper: continent → syndicates, names, routes, farms, holiday places; country / state → build places, conquest rows, gangs, officials, story; city → districts with leaders, outlines, streets, officials, jobs, projects, estates, the map level in both windows. Nothing is added in the middle of a list (payroll ids still depend on position): **append only**. The report ends with the lively check for that level (someone to meet, something to buy, somewhere to go, a job on the board).
+   - *(2026-12-07, Session 42, owner: "put the template in golden rules")* **The opening template.** Every opening starts by filling this in, and for a city by asking the owner first: **a city with districts or without districts?** Since v90 new officials have stable ids (`seats90`), so a new place never moves a seat; the old lists `HUBS` and `DISTRICTS` stay frozen all the same.
+
+     ```
+     OPEN: <name> · level <continent | country | state | city> · parent <…>
+     KIND (a city — ask the owner first): district city (painted, with districts) | open city (one unit, no districts)
+     PLACE row: id · name · lon/lat · tags · wealth · population · kind   (append only: a new REGIONS / OC90 row, never in the middle of HUBS or DISTRICTS)
+     Generated (seeded): cities · officials (seats90: ids p90_<scope>_<role>_<i>) · gangs + cartel · locals (6 sentences each) · streets · prices · dish · saint
+     Hand-written: syndicate / gang names and bosses · 3 lines of lore · the opening event
+     Connected: conquest row (CQ29) · build place · routes / ports / airstrips · farms · holiday places · projects · estates
+     Checked by place.js: 0 gaps
+     Lively check: someone to meet · something to buy · somewhere to go · a job on the board · a headline
+     ```
+
+   - *(2026-12-07, Session 42, owner: "after every new chat let the chat start with a reminder")* **Every new chat starts with the reminder:** "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?"
 
 ## 3. How the owner likes the file
 
