@@ -28114,7 +28114,7 @@ function seatList90(){const out=[],have=new Set(W2.bribes.map(b=>b.scope)),ab=[]
 	return out;}
 function seats90(){const add=[],used=new Set(W2.bribes.map(b=>b.n));seatList90().forEach(S=>{const r=rng(G.seed+"|p90|"+S.scope),pool=S.abroad?(ABROAD_N[S.cont]||[FIRST,LAST]):[FIRST,LAST],sl=slug90(S.scope);
 	S.roles.forEach(([role,n])=>{const R=BROLES.find(x=>x.id===role);if(!R)return;for(let i=0;i<n;i++)add.push({id:"p90_"+sl+"_"+role+"_"+i,role,cat:R.cat,t:S.abroad&&TX90[role]?TX90[role]:R.t,rk:R.rk,scope:S.scope,place:S.place,
-		n:(()=>{let n,k=0;do{n=pick(r,pool[0])+" "+pick(r,pool[1]);}while(used.has(n)&&++k<8);used.add(n);return n;})(),p:Math.round(R.p*(S.abroad?.7:1)*(.8+r()*.45)/500)*500,L:R.L,F:R.F,S:R.S,I:R.I,honest:r()<.12,v90:1});});});
+		n:(()=>{let n,k=0;do{n=typeof nm90==="function"?nm90(r,S,pool):pick(r,pool[0])+" "+pick(r,pool[1]);}while(used.has(n)&&++k<8);used.add(n);return n;})(),p:Math.round(R.p*(S.abroad?.7:1)*(.8+r()*.45)/500)*500,L:R.L,F:R.F,S:R.S,I:R.I,honest:r()<.12,v90:1});});});
 	W2.bribes.push(...add);if(typeof WI24!=="undefined")WI24.v++;return add.length;}
 const _gb90=genBribes;genBribes=function(){const r=_gb90.apply(this,arguments);try{seats90();}catch(e){console.warn("v90 seats",e);}return r;};
 try{if(W2.bribes.length&&!W2.bribes.some(b=>b.v90))seats90();}catch(e){}
@@ -28187,7 +28187,7 @@ function lockOf90(t){if(!t||!t.closest)return null;const e=t.closest("#map2 .loc
 /* --- 5. the city page --- */
 function cityPop90(n){const C=city90(n);if(!C)return;const q=C.q,op=open90(n),U=C.units,own=(G.own||[]).filter(o=>U.includes(o.dist)),ho=avgHeat90(n),cd=cdOn90(n),pat=patrols90(n),
 	seats=W2.bribes.filter(b=>b.scope==="c:"+n||U.some(u=>b.scope==="d:"+u)),paid=seats.filter(b=>onPay(b.id)),steps=q?cqSteps29(q):[],gp=op?[]:gaps90(hubOf23(n)?"city":"city",n),
-	prj=(()=>{try{return prjAll().filter(p=>{const P=prjPlace(p.place);return P&&(P.n===n||P.city90===n||(P.dist&&U.includes(P.dist)));}).length;}catch(e){return 0;}})(),
+	prj=(()=>{try{return prjAll().filter(({P})=>{return P&&(P.n===n||P.city90===n||(P.dist&&U.includes(P.dist)));}).length;}catch(e){return 0;}})(),
 	est=(()=>{try{return places52().filter(p=>p.city===n||U.includes(p.dist)).length;}catch(e){return 0;}})(),kd=C.kind==="district"?"District city · "+U.length+" districts":"Open city · one unit, plays like a big district";
 	const row=(ic,l,v,c)=>`<div class="cr90 ${c||""}"><span>${ic}</span><b>${l}</b><i>${v}</i></div>`;
 	const body=`<div class="cp90">
@@ -28222,6 +28222,228 @@ try{if(typeof G!=="undefined"&&G){v90Fix();heatInit90();}}catch(e){}
 setTimeout(()=>{try{init90();}catch(e){}},0);
 TUTOR["main|The city page"]="Every city has a page: click a glowing city on the map (or zoom into it) and the page opens; wheel out to go back. A district city (Los Angeles, San Diego) has many districts; an open city is one place that plays like a big district: build there, put its officials on the payroll, watch its heat and its police. A locked place shows a wax seal with what it takes and what is missing.";
 /* ===== end v90 ===== */
+/* ===== v91: the living world (Session 42). The owner: "a full, lively environment, always the same way", "LA RETE: everything linked".
+   1. Every city has a cast and a colour: locals91(city) (12 locals, each placed in a unit of the city and on one of its streets, with a job, an
+      organisation, an official they know, our building nearby, six sentences), streets91(unit) (8 a unit; LA keeps STREETS), dish, saint and the
+      street price (colour91). A local's file local91(id); MEET once a month raises the opinion; friends ease the city's police.
+   2. The city page (cityPop90 redefined): a night plan of the city (streets as lights, quarters, our buildings gold, locals as pins) and the tabs
+      Control · Build · Officials · Jobs · Projects · Estates · People.
+   3. Countries abroad get their own officials (scope "y:<country>", stable ids through seats90); the opening story when a city first opens.
+   4. A warehouse or a lab chooses its focus (land · sea · air): sea and air open a hidden dock or plane hangar (S / M / L) somewhere in the country;
+      its size decides how many boats or planes it hides (v10Cap wrapper). Rows in the building file (rowsFor39b wrapper), popup focus91(id).
+   5. Sit-downs: 3 of our buildings in a city → the cartel behind its streets asks for a sit-down; 10 in a state or a country → the three strongest
+      cartels offer to work with us. A partner takes a cut a month, warms its gangs and its people (opinion by distance: DIST91), cools the other
+      cartels and their gangs, sends better deals; its wars hit our buildings there; the deal comes back to the table after a year (keep · switch · end).
+   6. A headline a week from every city we are in, on the ticker.
+   State G.v91 (v91Fix: op {local or person: delta}, met {local: day}, seen {city: day}, f {building: land|sea|air}, hd [{id,o,k,z,at,d0,d1}],
+   pt {scope: {f,d0,end,cut}}, ask {scope: day}, no {scope: day}, hl [{d,c,t}], seq, log). Numbers V91 [PROPOSED]. ===== */
+const V91={locals:12,streets:8,meet:2450,meetOp:8,friend:30,sdB:3,triB:10,cutB:11750,triCutB:7900,term:12,relP:2,relG:1,relO:-1,dealQ:.07,warHit:.2,hitDays:10,
+	refuse:-15,early:-20,dock:[[2,245000,21],[5,870000,45],[10,2640000,80]],hangar:[[1,390000,30],[3,1380000,60],[6,3950000,95]],land:.5,ask:45};
+const DIST91={street:1,set:.6,boss:.35,plaza:.2,top:.1};
+function v91Fix(){G.v91=G.v91||{};const V=G.v91;["op","met","seen","f","pt","ask","no"].forEach(k=>{V[k]=V[k]||{};});V.hd=V.hd||[];V.hl=V.hl||[];V.seq=V.seq||0;V.log=V.log||[];return V;}
+/* --- 1. streets, colour --- */
+const LANG91={"United States of America":"en",Canada:"en","United Kingdom":"en",Australia:"en","New Zealand":"en","South Africa":"en",Nigeria:"en",Kenya:"en",Mexico:"es",Colombia:"es",Peru:"es",Argentina:"es",Spain:"es",
+	Bolivia:"es",Paraguay:"es",Cuba:"es","Dominican Republic":"es",Brazil:"pt",Italy:"it",Netherlands:"nl",Belgium:"nl",Russia:"ru",Japan:"ja",Thailand:"th",China:"zh","United Arab Emirates":"ar",Morocco:"fr"};
+const ST91={en:["Harbor Street","King Street","Mill Road","Canal Street","Union Avenue","Market Street","Church Lane","Station Road","Water Street","Bridge Row","Grove Avenue","Elm Street","Dock Road","Railway Terrace","Queen's Parade","Foundry Lane"],
+	es:["Calle del Carmen","Avenida Juárez","Calle de la Paz","Calle Hidalgo","Callejón San Juan","Avenida Morelos","Calle de los Arcos","Avenida Bolívar","Calle Libertad","Calle del Mercado","Paseo de la Reforma","Calle Real"],
+	pt:["Rua Augusta","Rua da Consolação","Rua do Porto","Rua São Bento","Avenida Paulista","Rua das Flores","Travessa do Mercado","Rua da Glória","Rua Direita","Largo do Arouche"],
+	it:["Via dei Tribunali","Via Garibaldi","Via San Gregorio Armeno","Via del Porto","Corso Umberto","Via dei Mille","Via Toledo","Rione Sanità","Vicolo della Neve","Piazza Mercato","Via Maqueda","Vico Lungo"],
+	nl:["Damrak","Prinsengracht","Haarlemmerstraat","Kalverstraat","Warmoesstraat","Nieuwmarkt","Zeedijk","Oudezijds Achterburgwal","Havenstraat","Kade 12"],
+	ru:["Tverskaya ulitsa","Arbat","Lubyanka","Pyatnitskaya ulitsa","Myasnitskaya ulitsa","Leninsky prospekt","Kutuzovsky prospekt","Ordynka","Taganka","Varvarka"],
+	ja:["Kabukicho Ichiban-gai","Meiji-dori","Yasukuni-dori","Shinjuku-dori","Ginza Chuo-dori","Kappabashi-dori","Golden Gai","Omoide Yokocho","Ameyoko","Harbour Road 4"],
+	th:["Soi Cowboy","Thanon Sukhumvit","Yaowarat Road","Silom Road","Ratchadamnoen Avenue","Khao San Road","Charoen Krung Road","Soi Nana","Patpong 2","Klong Toey Market Road"],
+	zh:["Nathan Road","Temple Street","Canton Road","Lockhart Road","Hennessy Road","Queen's Road","Shanghai Street","Reclamation Street","Mong Kok Road","Wing Lok Street"],
+	ar:["Rigga Road","Al Fahidi Street","Naif Road","Sheikh Zayed Road","Al Maktoum Street","Baniyas Road","Al Musalla Road","Souk Al Kabeer","Port Saeed Road","Al Ras Lane"],
+	fr:["Boulevard Mohammed V","Rue de Paris","Quartier des Habous","Boulevard Zerktouni","Boulevard d'Anfa","Rue du Port","Derb Sultan","Rue Allal Ben Abdellah","Place des Nations","Rue de Foucauld"]};
+function lang91(ctry){return LANG91[ctry]||"en";}
+/* names by language: [men, women, surnames] — a person's name fits the place they live (LA RETE) */
+const NM91={en:[["James","Michael","Daniel","Thomas","Patrick","Robert","Liam","Owen","Samuel","George"],["Mary","Sarah","Emma","Claire","Grace","Megan","Laura","Kate","Ruth","Ellen"],["Walsh","Turner","Hughes","Doyle","Carter","Bennett","Murphy","Price","Hayes","Fletcher","Byrne","Shaw"]],
+	es:[["Javier","Alejandro","Diego","Rafael","Miguel","Fernando","Rodrigo","Emilio","Ernesto","Pablo"],["Lucía","Marisol","Carmen","Elena","Guadalupe","Isabel","Paloma","Rocío","Ximena","Teresa"],["Herrera","Castillo","Ramírez","Navarro","Ortega","Mendoza","Fuentes","Salazar","Vargas","Robles","Cárdenas","Ibarra"]],
+	pt:[["João","Mateus","Rafael","Thiago","Bruno","Gustavo","Paulo","Rodrigo","Caio","Felipe"],["Ana","Beatriz","Camila","Larissa","Juliana","Fernanda","Mariana","Luiza","Rita","Helena"],["Silva","Oliveira","Souza","Pereira","Costa","Almeida","Ferreira","Barbosa","Ribeiro","Carvalho","Teixeira","Moura"]],
+	it:[["Antonio","Salvatore","Gennaro","Vincenzo","Giuseppe","Ciro","Pasquale","Carmine","Domenico","Rosario"],["Assunta","Concetta","Rosaria","Carmela","Lucia","Teresa","Filomena","Giovanna","Anna","Immacolata"],["Esposito","Russo","Romano","Ferrara","Greco","Marino","De Luca","Caruso","Amato","Ricci","Lombardo","Messina"]],
+	nl:[["Jan","Pieter","Daan","Bram","Thijs","Ruud","Kees","Joris","Sander","Wouter"],["Anouk","Sanne","Femke","Lotte","Marieke","Ingrid","Esther","Lieke","Mirjam","Joke"],["De Vries","Jansen","Bakker","Visser","Smit","Meijer","De Boer","Mulder","Bos","Vos","Peeters","Dekker"]],
+	ru:[["Dmitri","Sergei","Alexei","Igor","Pavel","Viktor","Nikolai","Oleg","Yuri","Andrei"],["Olga","Natalia","Irina","Svetlana","Tatiana","Yelena","Marina","Ksenia","Vera","Galina"],["Volkov","Morozov","Sokolov","Lebedev","Kozlov","Novikov","Orlov","Popov","Zaitsev","Belov","Petrov","Gromov"]],
+	ja:[["Hiroshi","Takeshi","Kenji","Daisuke","Satoshi","Ryo","Makoto","Shinji","Haruto","Kazuo"],["Yuki","Akiko","Haruka","Naomi","Emi","Keiko","Mai","Sayuri","Rina","Aiko"],["Tanaka","Watanabe","Yamamoto","Nakamura","Kobayashi","Saito","Kato","Inoue","Kimura","Matsumoto","Mori","Ishikawa"]],
+	th:[["Somchai","Anan","Prasert","Krit","Niran","Chaiwat","Somsak","Thanakorn","Wichai","Pichit"],["Siriporn","Malee","Nok","Ploy","Kanya","Ratana","Suda","Achara","Mali","Wanida"],["Srisuk","Chaiyaporn","Wongsawat","Thongchai","Rattanakorn","Suwannarat","Boonmee","Sukprasert","Jaidee","Kittisak"]],
+	zh:[["Wei","Ming","Jun","Hao","Chen","Lei","Jian","Kai","Bo","Tao"],["Mei","Lin","Xiu","Hui","Yan","Ling","Fang","Jing","Qing","Lan"],["Wong","Chan","Leung","Lau","Cheung","Ho","Ng","Lam","Tse","Yip","Kwok","Tang"]],
+	ar:[["Ahmed","Omar","Khalid","Yousef","Rashid","Hamad","Saeed","Faisal","Tariq","Nasser"],["Fatima","Mariam","Aisha","Noura","Layla","Huda","Salma","Reem","Amal","Hessa"],["Al-Mansoori","Al-Hashimi","Al-Suwaidi","Al-Mazrouei","Haddad","Khoury","Nasser","Al-Falasi","Saleh","Al-Amiri"]],
+	fr:[["Youssef","Karim","Mehdi","Hamza","Rachid","Said","Amine","Driss","Nabil","Hicham"],["Khadija","Samira","Nadia","Zineb","Leila","Houda","Imane","Salma","Meryem","Latifa"],["El Amrani","Benali","Alaoui","Bennani","Tazi","Chraibi","Idrissi","Berrada","Fassi","Ouazzani"]]};
+function nm91(r,ctry,cont){const N=NM91[lang91(ctry)]||null;if(!N||(lang91(ctry)==="en"&&ctry!==USA23&&!LANG91[ctry])){const P=ctry===USA23?[FIRST,LAST]:(ABROAD_N[cont]||[FIRST,LAST]);return {n:pick(r,P[0])+" "+pick(r,P[1]),g:""};}
+	const g=r()<.5?"m":"f";return {n:pick(r,N[g==="m"?0:1])+" "+pick(r,N[2]),g};}
+function streets91(unit){if(GEO.dist[unit]&&STREETS[unit])return STREETS[unit].slice(0,V91.streets);const p=place90(unit),L=ST91[lang91(p?p.ctry:"")]||ST91.en,r=rng(G.seed+"|st91|"+unit),a=L.slice();
+	for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,V91.streets);}
+const DISH91={"United States of America":["a pastrami on rye","Texas brisket","a deep-dish pie","Cuban sandwiches","barbecue ribs","chili dogs"],Mexico:["birria","tacos al pastor","pozole","tortas ahogadas"],Colombia:["bandeja paisa","ajiaco","arepas"],
+	Peru:["ceviche","lomo saltado"],Argentina:["asado","empanadas"],Brazil:["feijoada","pastel de feira"],Italy:["sfogliatelle","pane con la milza","arancini","pasta alla genovese"],Spain:["cocido madrileño","bocadillo de calamares"],
+	"United Kingdom":["pie and mash","a bacon roll"],Netherlands:["raw herring","bitterballen"],Russia:["pelmeni","borscht"],Japan:["ramen at two in the morning","yakitori"],Thailand:["boat noodles","khao man gai"],China:["roast goose","wonton noodles"],
+	"United Arab Emirates":["shawarma","machboos"],Morocco:["harira","tagine"],Nigeria:["jollof rice","suya"],"South Africa":["bunny chow","boerewors"],Australia:["a meat pie","flat whites"],"New Zealand":["a mince pie"],Canada:["peameal bacon","poutine"]};
+const SAINT91={"Los Angeles":"Our Lady Queen of the Angels","San Diego":"San Diego de Alcalá","Naples":"San Gennaro","Palermo":"Santa Rosalia","Mexico City":"the Virgin of Guadalupe","Guadalajara":"Our Lady of Zapopan","Tijuana":"the Virgin of Guadalupe",
+	"Medellín":"Our Lady of the Candelaria","Bogotá":"Our Lady of the Candelaria","Lima":"Santa Rosa de Lima","Buenos Aires":"San Martín de Tours","São Paulo":"Our Lady Aparecida","Rio de Janeiro":"Saint Sebastian","Madrid":"San Isidro",
+	"New York City":"St. Patrick","Chicago":"St. Jude","Philadelphia":"St. John Neumann","Miami":"Our Lady of Charity","San Antonio":"San Antonio de Padua","El Paso":"St. Patrick","Houston":"Our Lady of Guadalupe","Toronto":"St. Michael"};
+function colour91(city){const C=city90(city),ct=C?C.ctry:"",r=rng(G.seed+"|col91|"+city),D=DISH91[ct]||["the local stew","street skewers"],w=(()=>{try{const p=findPlace(C.units[0]);return p&&p.w||3;}catch(e){return 3;}})();
+	const cath=["United States of America","Mexico","Colombia","Peru","Argentina","Brazil","Italy","Spain","Canada","Australia","Philippines"].includes(ct);
+	return {dish:pick(r,D),saint:SAINT91[city]||(cath?pick(r,["St. Anthony","St. Joseph","Our Lady of Sorrows","St. Michael","St. Francis"]):pick(r,["the old harbour shrine","the city's founding temple","the shrine by the market"])),px:Math.round((.8+w*.08+(C&&C.cont!=="na"?.15:0)+r()*.1)*100)/100};}
+/* officials abroad carry names of their country (seats90 calls this) */
+function nm90(r,S,pool){if(!S||!S.abroad)return pick(r,pool[0])+" "+pick(r,pool[1]);const ct=S.scope.startsWith("y:")?S.scope.slice(2):((city90(S.place)||{}).ctry||"");const N=LANG91[ct]&&NM91[lang91(ct)];
+	if(!N)return pick(r,pool[0])+" "+pick(r,pool[1]);return pick(r,r()<.5?N[0]:N[1])+" "+pick(r,N[2]);}
+/* --- 1. the locals --- */
+const JOB91=[["⛪","parish priest","church","street"],["🍷","bar owner","biz","street"],["🩺","night-shift doctor","biz","set"],["📰","crime reporter","press","set"],["⚓","dock foreman","port","street"],["🚕","taxi dispatcher","street","street"],
+	["💍","pawnbroker","biz","street"],["🏚️","landlord|landlady","biz","street"],["🥊","gym owner","street","set"],["🕴️","fixer","street","boss"],["🗂️","councilman's aide","law","set"],["🎷","nightclub owner","biz","boss"],
+	["🔧","mechanic","street","street"],["🔪","butcher","biz","street"],["👮","retired detective","law","set"],["💼","import-export broker","port","boss"],["🧾","notary","law","set"],["🎰","card-room boss","street","boss"]];
+function locals91(city){const C=city90(city);if(!C)return [];const key=G.seed+"|"+city;locals91.c=locals91.c||new Map();const h=locals91.c.get(key);if(h)return h;const r=rng(G.seed+"|lc91|"+city),q=C.q,
+	pool=C.ctry===USA23?[FIRST,LAST]:(ABROAD_N[C.cont]||[FIRST,LAST]),seats=W2.bribes.filter(b=>b.scope==="c:"+city||b.scope==="y:"+C.ctry||C.units.some(u=>b.scope==="d:"+u)),out=[];
+	const port=C.units.some(u=>{const p=findPlace(u);return p&&(p.t||[]).some(t=>t==="port"||t==="coast");});
+	for(let i=0;i<V91.locals;i++){let J=JOB91[Math.floor(r()*JOB91.length)];if(J[2]==="port"&&!port)J=JOB91[1];const unit=C.units[Math.floor(r()*C.units.length)],st=streets91(unit),f=q&&FAC[q.syn]?q.syn:(C.kind==="district"&&city==="Los Angeles"?"eme":null);
+		const nm=nm91(r,C.ctry,C.cont),n=nm.n,knows=seats.length?seats[Math.floor(r()*seats.length)]:null;
+		const jb=J[1].split("|"),job=nm.g==="f"&&jb[1]?jb[1]:jb[0];out.push({id:"l91_"+slug90(city)+"_"+i,n,city,unit,street:st[Math.floor(r()*st.length)],ic:J[0],job,kind:J[2],rk:J[3],g:nm.g,f:J[2]==="street"||J[2]==="port"?f:null,knows:knows?knows.n:"",age:24+Math.floor(r()*48),seed:Math.floor(r()*1e6)});}
+	locals91.c.set(key,out);return out;}
+function loc91(id){const m=/^l91_(.+)_(\d+)$/.exec(id||"");if(!m)return null;for(const [n] of cities90()){if(slug90(n)===m[1])return locals91(n)[+m[2]]||null;}return null;}
+function op91(L){return Math.round(((G.v91&&G.v91.op[L.id])||0)+(L.f?Math.max(-20,Math.min(20,relOf(L.f)/4)):0));}
+function bg91(L){const C=city90(L.city),col=colour91(L.city),u=place90(L.unit),un=u?u.n:L.city,F=L.f&&FAC[L.f]?FAC[L.f].n:"",r=rng(G.seed+"|bg91|"+L.id),fe=fem91(L),he=fe?"she":"he",His=fe?"Her":"His",him=fe?"her":"him";
+	const s=[`${L.n} is the ${L.job} on ${L.street}, in ${un}${C&&C.kind==="district"?", "+L.city:""}.`,
+		pick(r,[`${His} family came to ${L.city} two generations ago and never left the street.`,`${He91(he)} grew up three blocks away and knows every door on ${L.street}.`,`${He91(he)} came to ${L.city} at nineteen with one suitcase and a cousin's address.`]),
+		L.knows?`${He91(he)} has known ${L.knows} for years: they drink at the same bar after work.`:`${He91(he)} keeps away from the city's officials and they keep away from ${him}.`,
+		F?`The ${F} people on the corner treat ${him} with respect, and ${he} pays them no mind in public.`:pick(r,[`${He91(he)} pays nobody for protection, and says so loudly.`,`${He91(he)} has seen three gangs come and go and outlived them all.`]),
+		`On Sundays ${he} eats ${col.dish} and lights a candle for ${col.saint}.`,
+		pick(r,[`${He91(he)} hears everything that moves through ${un} — for the right person, ${he} talks.`,`${He91(he)} owes money to the wrong people and would welcome a friend.`,`${He91(he)} has a nephew who wants work and does not ask what kind.`])];
+	return s.map(x=>typeof link76==="function"?link76(x,L.n):esc(x)).join(" ");}
+function fem91(L){if(L.g)return L.g==="f";try{return gender53(L.n)==="f";}catch(e){return false;}}
+function He91(h){return h==="she"?"She":"He";}
+function local91(id){const L=loc91(id);if(!L)return;const V=v91Fix(),op=op91(L),met=V.met[L.id],can=met==null||G.t-met>=30,u=place90(L.unit),fr=op>=V91.friend,col=colour91(L.city);
+	const row=(i,l,v)=>`<div class="cr90"><span>${i}</span><b>${l}</b><i>${v}</i></div>`;
+	const body=`<div class="lc91"><div class="lf91">${typeof face75==="function"?face75(L.n):""}</div><div class="lt91"><p class="bg91">${bg91(L)}</p>
+		${row("📍","Lives and works",esc(L.street)+" · "+esc(u?u.n:L.city))}${row(L.ic,"Job",esc(L.job))}${L.f?row("🏴","Under",esc(FAC[L.f].n)):""}${L.knows?row("💼","Knows",esc(L.knows)):""}${(()=>{const o=(G.own||[]).find(x=>x.dist===L.unit);return o?row("🏠","Our building nearby",esc(o.name||BKIND[o.k].n)):"";})()}${row("🎂","Age",L.age)}
+		${row("💬","Opinion of us",`<span class="${op>=0?"ok":"bad"}">${op>0?"+":""}${op}</span>${fr?" · a friend":""}`)}${row("🍽️","Eats / prays",esc(col.dish)+" · "+esc(col.saint))}</div></div>`;
+	const foot=`<span class="small">${can?"Meet "+(fem91(L)?"her":"him")+" for "+money(V91.meet)+": opinion +"+V91.meetOp+" (friends from "+V91.friend+" ease the city's police)":"Met on "+fmtDate(met)+" — again in a month"}</span><button class="buy g" data-l91="${esc(L.id)}" ${can?"":"disabled"}>🍷 MEET</button>`;
+	pop62("lc91:"+L.id,{ic:L.ic,kick:"A LOCAL OF "+L.city.toUpperCase(),title:L.n,body,foot,w:1080,cls:"lc91p"});
+	$$("#modal [data-l91]").forEach(b=>b.onclick=()=>{if(clean()+G.dirty<V91.meet){toast("You need "+money(V91.meet)+".");return;}payAny(V91.meet);book14("loc91",V91.meet);const V=v91Fix();V.met[L.id]=Math.floor(G.t);V.op[L.id]=(V.op[L.id]||0)+V91.meetOp;
+		V.log.push([Math.floor(G.t),"meet",L.id]);if(V.log.length>80)V.log.shift();toast("🍷 "+L.n+" liked the evening.");local91(L.id);});}
+function friends91(city){return locals91(city).filter(L=>op91(L)>=V91.friend).length;}
+/* --- 3. the country's officials --- */
+SR90.ctry=[["minister",1],["polcmd",2],["prosgen",1],["portcl",1]];
+const _sl91=seatList90;seatList90=function(){const out=_sl91.apply(this,arguments),have=new Set(W2.bribes.map(b=>b.scope).concat(out.map(o=>o.scope))),cs=new Map();
+	cities90().forEach(C=>{if(C.kind==="open"&&C.ctry&&C.ctry!==USA23&&!cs.has(C.ctry))cs.set(C.ctry,C.cont);});
+	cs.forEach((cont,ct)=>{const s="y:"+ct;if(!have.has(s))out.push({scope:s,place:ct,cont,abroad:1,roles:SR90.ctry});});return out;};
+try{if(W2.bribes.length){W2.bribes=W2.bribes.filter(b=>!b.v90);seats90();}}catch(e){}
+const _bn91=bribeNeed;bribeNeed=function(b){const w=_bn91.apply(this,arguments);if(b&&b.v90&&b.scope.startsWith("y:")){const C=[...cities90().values()].find(c=>c.ctry===b.scope.slice(2));if(C&&!contState(C.cont).open&&!w.includes("connections on that continent"))w.push("connections on that continent");}return w;};
+const _cv91=coverOf;coverOf=memo89("cov91",function(dist){const L=_cv91.apply(this,arguments);if(!dist||GEO.dist[dist])return L;const p=place90(dist);if(!p||!p.ctry||p.ctry===USA23)return L;const s="y:"+p.ctry;return L.concat(W2.bribes.filter(b=>b.scope===s&&onPay(b.id)&&!L.includes(b)));},cpList89);
+/* --- 2. the city page --- */
+function plan91(n){const C=city90(n);if(!C)return "";const r=rng(G.seed+"|pl91|"+n),W=560,H=560,U=C.units,own=(G.own||[]).filter(o=>U.includes(o.dist)),cd=cdOn90(n);let h=`<svg class="np91 ${cd?"cd":""}" viewBox="0 0 ${W} ${H}"><defs><radialGradient id="ng91"><stop offset="0" stop-color="#f2c96a" stop-opacity=".9"/><stop offset="1" stop-color="#f2c96a" stop-opacity="0"/></radialGradient></defs><rect width="${W}" height="${H}" fill="#070b12"/>`;
+	const Q=C.kind==="district"?U.map((u,i)=>{const a=i/U.length*Math.PI*2,rr=120+((i*37)%5)*28;return [u,W/2+Math.cos(a)*rr,H/2+Math.sin(a)*rr];}):[[U[0],W/2,H/2]];
+	for(let i=0;i<14;i++){const x1=r()*W,y1=r()*H,x2=x1+(r()-.5)*W*.9,y2=y1+(r()-.5)*H*.9;h+=`<path class="sl91" d="M${x1.toFixed(0)},${y1.toFixed(0)} Q${(r()*W).toFixed(0)},${(r()*H).toFixed(0)} ${x2.toFixed(0)},${y2.toFixed(0)}"/>`;}
+	for(let i=0;i<70;i++)h+=`<circle class="lt91" cx="${(r()*W).toFixed(0)}" cy="${(r()*H).toFixed(0)}" r="${(.8+r()*1.6).toFixed(1)}"/>`;
+	Q.forEach(([u,x,y])=>{const p=place90(u);h+=`<circle class="q91" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${C.kind==="district"?26:150}"/>`+(C.kind==="district"?`<text class="qt91" x="${x.toFixed(0)}" y="${(y+40).toFixed(0)}">${esc(p?p.n:u)}</text>`:"");});
+	const at=u=>{const q=Q.find(z=>z[0]===u)||Q[0];return [q[1],q[2]];};
+	own.forEach((o,i)=>{const [x,y]=at(o.dist),a=frac(G.seed,"o91",o.id)*Math.PI*2,d=(C.kind==="district"?10:30)+frac(G.seed,"o91d",o.id)*(C.kind==="district"?18:110);h+=`<g class="ob91"><circle cx="${(x+Math.cos(a)*d).toFixed(0)}" cy="${(y+Math.sin(a)*d).toFixed(0)}" r="16" fill="url(#ng91)"/><circle cx="${(x+Math.cos(a)*d).toFixed(0)}" cy="${(y+Math.sin(a)*d).toFixed(0)}" r="4" class="od91"/></g>`;});
+	locals91(n).forEach(L=>{const [x,y]=at(L.unit),a=frac(G.seed,"l91",L.id)*Math.PI*2,d=(C.kind==="district"?8:20)+frac(G.seed,"l91d",L.id)*(C.kind==="district"?22:130);h+=`<circle class="lp91" data-l91o="${esc(L.id)}" cx="${(x+Math.cos(a)*d).toFixed(0)}" cy="${(y+Math.sin(a)*d).toFixed(0)}" r="5"><title>${esc(L.n+" · "+L.job)}</title></circle>`;});
+	return h+`</svg>`;}
+function tab91(n,t){const C=city90(n),U=C.units,q=C.q,col=colour91(n),row=(i,l,v,c)=>`<div class="cr90 ${c||""}"><span>${i}</span><b>${l}</b><i>${v}</i></div>`;
+	if(t==="build"){const P=findPlace(U[0])||{},sl=C.kind==="open"?(P.slots22||(P.t?slotsFor(P):null)):null,own=(G.own||[]).filter(o=>U.includes(o.dist));
+		return `<div class="tl91">${sl?Object.entries(sl).filter(([k,v])=>v>0&&BKIND[k]).map(([k,v])=>row(BKIND[k].ic||"🏠",BKIND[k].n,own.filter(o=>o.k===k).length+" / "+v)).join(""):row("🗺️","Districts",U.length)}</div><p class="small">🏗️ BUILD HERE opens the place on the map with its build panel.</p>`;}
+	if(t==="off"){const S=W2.bribes.filter(b=>b.scope==="c:"+n||b.scope==="y:"+C.ctry||U.some(u=>b.scope==="d:"+u)).slice(0,40);
+		return `<div class="tl91 of91">${S.map(b=>{const why=bribeNeed(b);return `<div class="cr90"><span>${onPay(b.id)?"💼":"·"}</span><b data-p24="${esc(b.n)}">${esc(b.n)}</b><i>${esc(b.t)} · ${money(bprice(b))}/mo ${onPay(b.id)?"· on the payroll":why.length?"· 🔒 "+esc(why[0]):`<button class="buy g sm91" data-ap91="${esc(b.id)}">APPROACH</button>`}</i></div>`;}).join("")||"<p>No officials here.</p>"}</div>`;}
+	if(t==="jobs"){const J=((G.v27&&G.v27.off)||[]).filter(j=>j.st==="offer"&&U.includes(j.dist)),Hs=(()=>{try{return (hOffers()||[]).filter(h=>U.includes(h.dist));}catch(e){return [];}})();
+		return `<div class="tl91">${J.map(j=>row(JK27[j.k].ic,JK27[j.k].n,esc(jfill27(j).slice(0,90))+"…")).join("")}${Hs.map(h=>row("💰",(HEISTS[h.k]||{}).n||h.k,money(h.loot||0))).join("")||(J.length?"":"<p>No contracts or heists here this month.</p>")}</div><button class="btn gold" data-c90="jobs">🎯 THE JOBS BOARD</button>`;}
+	if(t==="prj"){const L=(()=>{try{return prjAll().filter(x=>{const P=x.P;return P&&(P.n===n||P.city90===n||(P.dist&&U.includes(P.dist)));}).slice(0,14);}catch(e){return [];}})();
+		return `<div class="tl91">${L.map(x=>row((PKBY[x.p.kind]||{}).ic||"🏗️",esc(x.p.name),esc(PSIZE[x.p.size].lab))).join("")||"<p>No projects here yet.</p>"}</div><button class="btn gold" data-c90="prj">🏗️ OPEN PROJECTS</button>`;}
+	if(t==="est"){const L=(()=>{try{return places52().filter(p=>p.city===n||p.c90===n||U.includes(p.dist));}catch(e){return [];}})();
+		return `<div class="tl91">${L.map(p=>row("🏘️",esc(p.n),esc((p.areas||[]).slice(0,3).join(" · ")))).join("")||"<p>No estates here.</p>"}</div><button class="btn gold" data-c90="est">🏷️ HQ MARKET</button>`;}
+	if(t==="ppl")return `<div class="pg91">${locals91(n).map(L=>{const o=op91(L);return `<button class="pc91" data-l91o="${esc(L.id)}"><span>${L.ic}</span><b>${esc(L.n)}</b><i>${esc(L.job)} · ${esc(L.street)}</i><em class="${o>=0?"ok":"bad"}">${o>0?"+":""}${o}</em></button>`;}).join("")}</div>`;
+	return null;}
+const _cp90=cityPop90;cityPop90=function(n,tab){const C=city90(n);if(!C)return;tab=tab||"ctl";_cp90.call(this,n);const m=$("#modal .cy90");if(!m)return;const host=m.querySelector(".cp90");if(!host)return;
+	m.classList.add("v91");m.style.width="min(1520px,100%)";const col=colour91(n),pt=partnerOf91(n);if(tab!=="ctl"){host.innerHTML=tab91(n,tab)||"";host.classList.add("t91");}
+	const tabs=[["ctl","🎛️ Control"],["build","🏗️ Build"],["off","💼 Officials"],["jobs","🎯 Jobs"],["prj","🏢 Projects"],["est","🏘️ Estates"],["ppl","👥 People"]];
+	host.insertAdjacentHTML("beforebegin",`<div class="tb91">${tabs.map(([k,l])=>`<button class="${k===tab?"on":""}" data-t91="${k}">${l}</button>`).join("")}<span class="cc91">🍽️ ${esc(col.dish)} · 🕯️ ${esc(col.saint)} · 💊 street prices ×${col.px.toFixed(2)}${pt?" · 🤝 "+esc(FAC[pt.f].n):""} ${ii("Every city has its dish, its saint and its street prices; twelve locals live on its streets. A friend (opinion "+V91.friend+"+) eases the city's police. [PROPOSED]")}</span></div>`);
+	const g=document.createElement("div");g.className="gr91";host.parentNode.insertBefore(g,host);g.innerHTML=`<div class="pw91">${plan91(n)}</div>`;g.appendChild(host);
+	m.querySelectorAll("[data-t91]").forEach(b=>b.onclick=()=>cityPop90(n,b.dataset.t91));
+	m.querySelectorAll("[data-l91o]").forEach(b=>b.addEventListener("click",()=>local91(b.dataset.l91o)));
+	m.querySelectorAll("[data-ap91]").forEach(b=>b.onclick=()=>{approach(b.dataset.ap91);cityPop90(n,"off");});
+	host.querySelectorAll("[data-c90='jobs'],[data-c90='prj'],[data-c90='est']").forEach(b=>b.onclick=()=>{$("#modal").classList.remove("on");const k=b.dataset.c90;if(k==="jobs")manage("missions","Jobs");else if(k==="prj")manage("ops","Open Projects");else manage("ops","Estate Market");});};
+/* --- 3. the opening story --- */
+function opening91(){const V=v91Fix(),day=Math.floor(G.t);cities90().forEach((C,n)=>{if(V.seen[n]||!open90(n))return;V.seen[n]=day;if(day<2||n==="Los Angeles")return;const col=colour91(n),L=locals91(n).slice(0,3);
+	alert({ic:"🎉",imp:1,cat:"ops",title:n+" opens to us",lines:[`The first doors open in ${n}. The town eats ${col.dish} and prays to ${col.saint}.`,`People to know: ${L.map(x=>x.n+" ("+x.job+", "+x.street+")").join("; ")}.`,"Click the city on the map for its page."]});
+	try{paper((n+": NEW MONEY IN TOWN").toUpperCase(),"Bankers and bar owners notice strangers paying in cash.");}catch(e){}
+	V.hl.push({d:day,c:n,t:"🎉 "+n+" opens: "+L.map(x=>x.n).slice(0,2).join(", ")+" are worth knowing"});});}
+/* --- 4. warehouse focus, hidden docks and hangars --- */
+function hd91(o){return (G.v91?G.v91.hd:[]).filter(h=>h.o===o.id);}
+function spots91(o,k){const p=place90(o.dist);if(!p)return [];const ok=r=>{const t=new Set(r.t||[]);return k==="dock"?(t.has("coast")||t.has("port")):(t.has("rural-agri")||t.has("desert")||t.has("airport")||t.has("mountain")||t.has("industrial"));};
+	const L=allPlaces23().filter(r=>{const q=place90(r.id);return q&&q.ctry===p.ctry&&(p.ctry!==USA23||q.prov===p.prov)&&ok(r);}).slice(0,12);
+	if(p.city==="Los Angeles")DISTRICTS.forEach(d=>{if(ok(d)&&L.length<16)L.push(d);});return L;}
+const _cap91=v10Cap;v10Cap=function(o){const c=_cap91.apply(this,arguments);if(!o||o==="house"||!G.v91)return c;const f=G.v91.f[o.id];if(f==="land"&&c.truck)c.truck=Math.ceil(c.truck*(1+V91.land));
+	hd91(o).forEach(h=>{if(h.d1>G.t)return;const N=(h.k==="dock"?V91.dock:V91.hangar)[h.z][0];if(h.k==="dock")c.boat=(c.boat||0)+N;else c.plane=(c.plane||0)+N;});return c;};
+function focus91(id){const o=(G.own||[]).find(x=>x.id===id);if(!o)return;const V=v91Fix(),f=V.f[o.id]||"",H=hd91(o),c=v10Cap(o),z=["SMALL","MEDIUM","LARGE"];
+	const fb=(k,ic,l,t)=>`<button class="fo91 ${f===k?"on":""}" data-fo91="${k}"><span>${ic}</span><b>${l}</b><i>${t}</i></button>`;
+	const opt=(k)=>{const T=k==="dock"?V91.dock:V91.hangar,S=spots91(o,k);return `<div class="hb91"><h4>${k==="dock"?"🛥️ A hidden dock":"🛩️ A hidden plane hangar"} ${ii((k==="dock"?"A dock hides boats":"A hangar hides planes")+" away from the warehouse, somewhere quiet in the same country; vans and trucks shuttle the goods. Small, medium or large decides how many it hides. [PROPOSED]")}</h4>
+		<label>WHERE <select data-at91="${k}">${S.map(r=>`<option value="${esc(r.id)}">${esc(r.n)}</option>`).join("")||"<option value=''>— no quiet place in this country —</option>"}</select></label>
+		<div class="hz91">${T.map(([n,cost,d],i)=>`<button class="buy g" data-hb91="${k}|${i}" ${S.length?"":"disabled"}>${z[i]} · ${n} ${k==="dock"?"boat":"plane"}${n>1?"s":""} · ${money(cost)} · ${d} days</button>`).join("")}</div></div>`;};
+	const body=`<div class="fc91"><p>The focus does not limit what ${esc(o.name||"the building")} buys: it opens the option to keep ${f==="sea"?"boats in a hidden dock":f==="air"?"planes in a hidden hangar":"more trucks"}.</p>
+		<div class="fr91">${fb("land","🚚","Land","+"+Math.round(V91.land*100)+"% truck room")}${fb("sea","⚓","Sea","boats and a hidden dock")}${fb("air","✈️","Air","planes and a hidden hangar")}</div>
+		<div class="hl91">${H.map(h=>{const pl=findPlace(h.at)||place90(h.at)||{n:h.at},N=(h.k==="dock"?V91.dock:V91.hangar)[h.z][0];return `<div class="cr90"><span>${h.k==="dock"?"🛥️":"🛩️"}</span><b>${h.k==="dock"?"Hidden dock":"Hidden hangar"} · ${z[h.z]}</b><i>${esc(pl.n)} · hides ${N} · ${h.d1>G.t?"ready "+fmtDate(h.d1):"ready"}</i></div>`;}).join("")}</div>
+		${f==="sea"?opt("dock"):f==="air"?opt("hangar"):""}<p class="small">Room now: 🚗 ${c.car||0} · 🚚 ${c.truck||0} · 🛥️ ${c.boat||0} · ✈️ ${c.plane||0}</p></div>`;
+	pop62("fo91:"+id,{ic:"🧭",kick:"THE FOCUS",title:o.name||id,body,foot:"",w:920,cls:"fo91p"});
+	$$("#modal [data-fo91]").forEach(b=>b.onclick=()=>{v91Fix().f[o.id]=b.dataset.fo91;focus91(id);});
+	$$("#modal [data-hb91]").forEach(b=>b.onclick=()=>{const [k,i]=b.dataset.hb91.split("|"),T=(k==="dock"?V91.dock:V91.hangar)[+i],sel=$(`#modal [data-at91="${k}"]`),at=sel&&sel.value;if(!at)return;
+		if(clean()+G.dirty<T[1]){toast("You need "+money(T[1])+".");return;}payAny(T[1]);book14("build",T[1]);const V=v91Fix();V.hd.push({id:"h91_"+(++V.seq),o:o.id,k,z:+i,at,d0:Math.floor(G.t),d1:Math.floor(G.t)+T[2]});
+		toast((k==="dock"?"🛥️ The dock":"🛩️ The hangar")+" is being built: "+T[2]+" days.");focus91(id);});}
+const _rf91=rowsFor39b;rowsFor39b=function(o){const R=_rf91.apply(this,arguments);try{if(o&&(o.k==="wh"||o.k==="lab")){const f=(G.v91&&G.v91.f[o.id])||"",H=hd91(o);
+	R.push(["🧭","Focus",`<button class="bx91" data-fx91="${esc(o.id)}">${f?{land:"🚚 Land",sea:"⚓ Sea",air:"✈️ Air"}[f]:"＋ CONNECT"}${H.length?" · "+H.length+" hidden":""}</button>`]);}}catch(e){}return R;};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-fx91]");if(!b)return;e.stopPropagation();e.preventDefault();focus91(b.dataset.fx91);},true);
+/* --- 5. sit-downs and partners --- */
+function cartelOf91(f){let x=f,i=0;while(x&&FAC[x]&&FAC[x].kind!=="syn"&&i++<4)x=FAC[x].patron;return x&&FAC[x]&&FAC[x].kind==="syn"?x:null;}
+function scopes91(){const S=new Map(),add=(k,o)=>{(S.get(k)||S.set(k,[]).get(k)).push(o);};(G.own||[]).forEach(o=>{if(GEO.dist[o.dist])return;const p=place90(o.dist);if(!p)return;if(p.city&&p.lv!=="region")add("c:"+p.city,o);add(p.ctry===USA23?"s:"+p.prov:"y:"+p.ctry,o);});return S;}
+function partnerOf91(city){if(!G.v91)return null;const C=city90(city);const P=G.v91.pt;return P["c:"+city]||(C?(C.ctry===USA23?P["s:"+C.prov]:P["y:"+C.ctry]):null)||null;}
+function top3_91(scope){const cities=[...cities90().values()].filter(C=>scope.startsWith("s:")?C.ctry===USA23&&C.prov===scope.slice(2):C.ctry===scope.slice(2)),sc={};
+	cities.forEach(C=>{if(C.q&&FAC[C.q.syn])sc[C.q.syn]=(sc[C.q.syn]||0)+3;});Object.keys(FAC).filter(k=>FAC[k].kind==="syn").forEach(k=>{sc[k]=(sc[k]||0)+(FAC[k].tier||3)*.1+frac(G.seed,"t91",scope,k);});
+	return Object.entries(sc).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);}
+function asks91(){const V=v91Fix(),S=scopes91(),out=[];S.forEach((L,k)=>{if(V.pt[k]||(V.no[k]&&G.t-V.no[k]<365))return;const need=k.startsWith("c:")?V91.sdB:V91.triB;if(L.length<need)return;
+	if(k.startsWith("c:")){const C=city90(k.slice(2));if(!C||!C.q||!FAC[C.q.syn])return;}out.push({k,n:L.length});});return out;}
+function sit91(k){const V=v91Fix(),isC=k.startsWith("c:"),nm=k.slice(2),n=(scopes91().get(k)||[]).length,cut=(isC?V91.cutB:V91.triCutB)*Math.max(1,n),old=V.pt[k];
+	const opts=isC?[city90(nm).q.syn]:top3_91(k);
+	const card=f=>`<button class="ca91 ${old&&old.f===f?"on":""}" data-sf91="${esc(f)}"><span>${FAC[f].em||"🎴"}</span><b>${esc(FAC[f].n)}</b><i>relation ${relOf(f)} · ${Object.keys(FAC).filter(g=>cartelOf91(g)===f&&g!==f).length} gangs under them${warOf16(f).length?" · ⚔️ at war":""}</i></button>`;
+	const body=`<div class="sd91"><p>${isC?`The ${esc(FAC[opts[0]].n)}, behind the streets of ${esc(nm)}, have counted our ${n} buildings and ask for a sit-down.`:`Our ${n} buildings in ${esc(nm)} have been noticed. The three strongest cartels here each offer to work with us; we choose one.`}</p>
+		<ul class="small"><li>The partner takes ${money(cut)} a month (${money(isC?V91.cutB:V91.triCutB)} per building).</li><li>Its gangs and its people warm to us — the street most, the leaders least; the other cartels and their gangs cool.</li><li>Its deals come better (${Math.round(V91.dealQ*100)}%); its wars reach our buildings here. The deal runs ${V91.term} months, then comes back to the table.</li></ul>
+		<div class="cs91">${opts.map(card).join("")}</div></div>`;
+	pop62("sd91:"+k,{ic:"🍷",kick:isC?"THE CITY SIT-DOWN":"THE THREE CARTELS",title:nm,body,foot:`<button class="buy r" data-sn91="1">${old?"END THE DEAL":"NOT NOW"}</button>`,w:1000,cls:"sd91p"});
+	$$("#modal [data-sf91]").forEach(b=>b.onclick=()=>{const f=b.dataset.sf91,V=v91Fix(),was=V.pt[k];if(was&&was.f!==f&&G.t<was.end)addRel(was.f,V91.early);V.pt[k]={f,d0:Math.floor(G.t),end:Math.floor(G.t)+V91.term*30,cut};delete V.ask[k];
+		V.log.push([Math.floor(G.t),"pt",k,f]);addRel(f,4);$("#modal").classList.remove("on");alert({ic:"🤝",imp:1,cat:"under",title:"We work with the "+FAC[f].n+" in "+nm,lines:[money(cut)+" a month; their gangs and people warm to us. Back at the table on "+fmtDate(V.pt[k].end)+"."]});});
+	$$("#modal [data-sn91]").forEach(b=>b.onclick=()=>{const V=v91Fix(),was=V.pt[k];if(was){if(G.t<was.end)addRel(was.f,V91.early);delete V.pt[k];}else{V.no[k]=Math.floor(G.t);addRel(opts[0],V91.refuse);}delete V.ask[k];$("#modal").classList.remove("on");toast(was?"The deal is over.":"We said no — for now.");});}
+function pt91Monthly(){const V=v91Fix(),day=Math.floor(G.t),S=scopes91();Object.entries(V.pt).forEach(([k,P])=>{const L=S.get(k)||[],cut=(k.startsWith("c:")?V91.cutB:V91.triCutB)*Math.max(1,L.length);P.cut=cut;payAny(cut);book14("pt91",cut);
+		addRel(P.f,V91.relP);Object.keys(FAC).forEach(g=>{const c=cartelOf91(g);if(g===P.f)return;if(FAC[g].kind==="syn"&&relOf(g)>-60)addRel(g,V91.relO);else if(c===P.f)addRel(g,V91.relG);else if(c&&relOf(g)>-60)addRel(g,V91.relO);});
+		cities90().forEach((C,n)=>{if(!(k==="c:"+n||(k.startsWith("s:")&&C.ctry===USA23&&C.prov===k.slice(2))||k==="y:"+C.ctry))return;locals91(n).forEach(Lc=>{const c=Lc.f?cartelOf91(Lc.f)||Lc.f:null;if(!c)return;const d=(DIST91[Lc.rk]||1)*2*(c===P.f?1:-.5);V.op[Lc.id]=Math.round(((V.op[Lc.id]||0)+d)*10)/10;});});
+		(W.people||[]).forEach(Pp=>{if(!Pp||!Pp.fac||!G.v44)return;const c=cartelOf91(Pp.fac);if(!c)return;const f=Pp.rank==="crown"?DIST91.plaza:Pp.rank==="cmd"?DIST91.boss:DIST91.set,k=key44(Pp.name,LUIS62),d=2*f*(c===P.f?1:-.5);G.v44.rel[k]=Math.max(-100,Math.min(100,Math.round(((G.v44.rel[k]||0)+d)*10)/10));});
+		if(warOf16(P.f).length&&frac(G.seed,"wh91",k,day)<V91.warHit&&L.length){const o=L[Math.floor(frac(G.seed,"wo91",k,day)*L.length)],w=warOf16(P.f)[0],foe=w.a===P.f?w.b:w.a;o.hit91=G.t+V91.hitDays;G.heat[o.dist]=clamp((G.heat[o.dist]||0)+8,0,100);
+			alert({ic:"💥",imp:1,cat:"law",title:(FAC[foe]?FAC[foe].n:"Their enemies")+" hit "+(o.name||"our building"),lines:["Our partner the "+FAC[P.f].n+" is at war; their enemies came for us. The building is shut for "+V91.hitDays+" days."]});}
+		if(day>=P.end&&!V.ask[k])V.ask[k]=day;});}
+const _vr91=v10Ready;v10Ready=function(o){if(o&&o.hit91>G.t)return false;return _vr91.apply(this,arguments);};
+Object.assign(OUT14,{pt91:"🤝 Partners' cut"});
+const _gn91=gen36;gen36=function(day,want){const o=_gn91.apply(this,arguments);try{if(o&&o.org&&G.v91){const pts=Object.values(G.v91.pt).map(P=>P.f);if(pts.length){const c=cartelOf91(o.org)||(typeof org34o==="function"&&org34o(o.org)?cartelOf91(org34o(o.org).f||org34o(o.org).fac):null);
+	if(c&&pts.includes(c)&&o.ppk){o.ppk=Math.round(o.ppk*(o.side==="sell"?1+V91.dealQ:1-V91.dealQ)/50)*50;if(o.p0)o.p0=o.ppk;o.pt91=1;}}}}catch(e){}return o;};
+/* --- 6. headlines --- */
+function hl91(day){const V=v91Fix();if(day%7)return;const S=scopes91();cities90().forEach((C,n)=>{if(n==="Los Angeles"||!S.has("c:"+n))return;const r=rng(G.seed+"|hl91|"+n+"|"+day),L=pick(r,locals91(n)),st=pick(r,streets91(pick(r,C.units))),col=colour91(n);
+	const t=pick(r,[`📰 ${n}: police close ${st} for a night`,`📰 ${n}: ${L.n}, ${L.job}, says business is "good again"`,`📰 ${n}: the feast of ${col.saint} fills ${st}`,`📰 ${n}: a warehouse fire near ${st}, nobody saw a thing`,`📰 ${n}: new money buys up ${st}`]);
+	V.hl.push({d:day,c:n,t});});if(V.hl.length>30)V.hl.splice(0,V.hl.length-30);}
+const _tk91=tick26;tick26=function(){_tk91.apply(this,arguments);try{if(!G||MAPWIN||!G.v91)return;const t=$("#tk26");if(!t)return;const day=Math.floor(G.t),H=G.v91.hl.filter(h=>day-h.d<=14).slice(-3);
+	let K=t.querySelector(".tkr26");const key=H.map(h=>h.d+h.t).join("|");if(K&&K.dataset.k91===key)return;if(K)K.querySelectorAll("[data-tk91],.i91").forEach(x=>x.remove());if(!H.length){if(K)K.dataset.k91=key;return;}
+	if(!K){t.innerHTML=`<div class="tkr26" style="animation-duration:30s"></div>`;K=t.querySelector(".tkr26");}t.style.display="";
+	K.insertAdjacentHTML("beforeend",H.map(h=>`<i class="i91">◆</i><span data-tk91="${esc(h.c)}">${esc(h.t)}</span>`).join(""));K.dataset.k91=key;}catch(e){}};
+document.addEventListener("click",e=>{const x=e.target.closest&&e.target.closest("[data-tk91]");if(!x)return;e.stopPropagation();cityPop90(x.dataset.tk91);},true);
+/* LA RETE: a job away from LA names the local who knows the street */
+const _jf91=jfill27;jfill27=function(j,s){const out=_jf91.apply(this,arguments);try{if(j&&j.dist&&!GEO.dist[j.dist]){const p=place90(j.dist);if(p&&p.city&&city90(p.city)){const L=locals91(p.city).filter(x=>x.unit===j.dist),x=L.length?L[Math.floor(frac(G.seed,"jl91",j.id||j.k)*L.length)]:null;
+	if(x&&typeof out==="string"&&out.indexOf(x.n)<0)return out+" Ask for "+x.n+", the "+x.job+" on "+x.street+".";}}}catch(e){}return out;};
+Object.assign(OUT14,{loc91:"🍷 Evenings with locals"});
+/* friends ease the city's police; the day */
+const _cd91=cd90Daily;cd90Daily=function(){_cd91.apply(this,arguments);try{Object.keys(G.v90.cd).forEach(n=>{const c=G.v90.cd[n],f=friends91(n);if(f)c.v=Math.max(0,c.v-.3*f);});}catch(e){}};
+const _dt91=dayTick;dayTick=function(d){const r=_dt91.apply(this,arguments);if(!MAPWIN){try{const day=Math.floor(G.t);opening91();hl91(day);if(dateOf(day).d===1)pt91Monthly();
+	asks91().forEach(a=>{if(!v91Fix().ask[a.k])v91Fix().ask[a.k]=day;});}catch(e){console.warn("v91 day",e);}}return r;};
+/* Needs you */
+const _na91=needsAll64;needsAll64=function(){const out=_na91.apply(this,arguments);try{if(G.v91)Object.entries(G.v91.ask).forEach(([k,d])=>{const P=G.v91.pt[k],nm=k.slice(2);
+	out.push({id:"sd91:"+k,ic:"🍷",lv:"wat",u:70,t:P?"Back at the table: "+nm:k.startsWith("c:")?"A sit-down in "+nm:"Three cartels in "+nm,s:P?"The deal with the "+FAC[P.f].n+" ends: keep, switch or end it.":k.startsWith("c:")?"The cartel behind the streets wants to talk about our buildings there.":"The three strongest cartels offer to work with us. Choose one.",go:["sd91",k]});});}catch(e){}return out;};
+const _go91=go64;go64=function(x){if(x&&x.go&&x.go[0]==="sd91"){sit91(x.go[1]);return;}return _go91.apply(this,arguments);};
+/* state */
+const _nS91=newState;newState=function(){const S=_nS91.apply(this,arguments);try{S.v91={op:{},met:{},seen:{"Los Angeles":0},f:{},hd:[],pt:{},ask:{},no:{},hl:[],seq:0,log:[]};}catch(e){}return S;};
+const _up91=upgrade;upgrade=function(){const r=_up91.apply(this,arguments);try{const fresh=!G.v91;v91Fix();if(fresh)cities90().forEach((C,n)=>{if(open90(n))G.v91.seen[n]=Math.floor(G.t);});}catch(e){console.warn("v91 upgrade",e);}return r;};
+try{if(typeof G!=="undefined"&&G&&!G.v91){v91Fix();cities90().forEach((C,n)=>{if(open90(n))G.v91.seen[n]=Math.floor(G.t);});}}catch(e){}
+TUTOR["main|The living world"]="Every city has its people: twelve locals on its streets (click one for six sentences and MEET), its dish, its saint and its street prices. The city page shows a night plan and the tabs Control, Build, Officials, Jobs, Projects, Estates and People. A warehouse or a lab chooses its focus: sea and air open a hidden dock or hangar. Three of our buildings in a city bring a sit-down; ten in a state or a country bring the three cartels — a partner takes a cut, warms its gangs and people, sends better deals and drags us into its wars.";
+/* ===== end v91 ===== */
 
 
 
@@ -30308,6 +30530,51 @@ h3.tt82 .ic82w{margin-left:auto;display:inline-flex;gap:6px}
 .cy90 .cs90>div.ok{opacity:1;border-color:#5e9e4a}.cy90 .cs90 span{font-size:22px}.cy90 .cs90 i{font-style:normal;font-size:12px}
 .cy90 .dl90{display:flex;flex-wrap:wrap;gap:6px}.cy90 .dl90 span{border:1px solid rgba(200,160,90,.35);border-radius:12px;padding:3px 9px;font-size:13px}.cy90 .dl90 i{font-style:normal;opacity:.8}
 /* end v90 css */
+/* v91: the living world — locals, the city page's tabs and night plan, the focus and hidden docks, sit-downs */
+.cy90.v91 .gr91{display:grid;grid-template-columns:400px 1fr;gap:16px;align-items:start}
+.cy90.v91 .pw91{border:1px solid rgba(242,201,106,.35);border-radius:10px;overflow:hidden;background:#070b12}
+.np91{display:block;width:100%;height:auto}
+.np91 .sl91{fill:none;stroke:rgba(242,201,106,.16);stroke-width:1.4}
+.np91 .lt91{fill:#f2c96a;opacity:.45}
+.np91 .q91{fill:rgba(120,150,200,.06);stroke:rgba(160,190,240,.22);stroke-width:1}
+.np91 .qt91{fill:rgba(220,230,255,.6);font:600 11px Georgia,serif;text-anchor:middle}
+.np91 .od91{fill:#ffe39a;stroke:#7a5a12;stroke-width:1}
+.np91 .lp91{fill:#c9d6ff;stroke:#1b2440;stroke-width:1.2;cursor:pointer}
+.np91 .lp91:hover{fill:#fff}
+.np91.cd .lt91{fill:#ff6b6b}
+.cy90.v91 .tb91{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
+.cy90.v91 .tb91 button{padding:5px 12px;border-radius:999px;border:1px solid rgba(242,201,106,.4);background:rgba(0,0,0,.25);color:inherit;font:600 13px Georgia,serif;cursor:pointer}
+.cy90.v91 .tb91 button.on{background:#f2c96a;color:#1a1206}
+.cy90.v91 .cc91{margin-left:auto;font-size:13px;opacity:.9}
+.cy90.v91 .t91{display:block}
+.tl91{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;max-height:420px;overflow:hidden}
+.tl91.of91{grid-template-columns:1fr}
+.tl91 .cr90 i{font-style:normal}
+.sm91{padding:2px 8px!important;font-size:12px!important;margin-left:6px}
+.pg91{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pc91{display:grid;grid-template-columns:28px 1fr auto;grid-template-rows:auto auto;gap:0 8px;text-align:left;padding:7px 10px;border-radius:8px;border:1px solid rgba(242,201,106,.3);background:rgba(0,0,0,.2);color:inherit;cursor:pointer}
+.pc91 span{grid-row:1/3;font-size:20px;align-self:center}.pc91 b{font:700 14px Georgia,serif}.pc91 i{grid-column:2;font-size:12px;opacity:.8;font-style:normal}.pc91 em{grid-row:1/3;grid-column:3;align-self:center;font-style:normal;font-weight:700}
+.pc91:hover{border-color:#f2c96a}
+.ok{color:#7fd38a}.bad{color:#ff8a7a}
+.lc91p .lc91{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:start}
+.lc91p .lf91 svg{width:220px;height:auto;border-radius:10px}
+.lc91p .bg91{font-size:15px;line-height:1.5;margin:0 0 10px}
+.fo91p .fr91{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.fo91{display:grid;justify-items:center;gap:2px;padding:12px;border-radius:10px;border:1px solid rgba(242,201,106,.35);background:rgba(0,0,0,.2);color:inherit;cursor:pointer}
+.fo91 span{font-size:26px}.fo91 b{font:700 16px Georgia,serif}.fo91 i{font-size:12px;font-style:normal;opacity:.85}
+.fo91.on{background:rgba(242,201,106,.2);border-color:#f2c96a}
+.hb91{border-top:1px solid rgba(242,201,106,.25);padding-top:8px;margin-top:8px}
+.hb91 label{display:block;margin:6px 0}.hz91{display:flex;gap:8px;flex-wrap:wrap}
+.bx91{padding:4px 10px;border-radius:8px;border:1px solid rgba(242,201,106,.4);background:rgba(0,0,0,.2);color:inherit;cursor:pointer}
+.sd91p .cs91{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.ca91{display:grid;justify-items:center;gap:3px;padding:14px;border-radius:10px;border:1px solid rgba(242,201,106,.35);background:rgba(0,0,0,.2);color:inherit;cursor:pointer}
+.ca91 span{font-size:28px}.ca91 b{font:700 16px Georgia,serif}.ca91 i{font-size:12px;font-style:normal;opacity:.85;text-align:center}
+.ca91.on,.ca91:hover{border-color:#f2c96a;background:rgba(242,201,106,.15)}
+@media (prefers-reduced-motion:reduce){.np91 *{transition:none}}
+.cy90.v91 .tb91 button.on{background:#f2c96a!important;color:#1a1206!important;border-color:#f2c96a}
+.lc91p .cr90,.fo91p .cr90{display:grid;grid-template-columns:24px 190px 1fr;gap:8px;align-items:baseline;padding:3px 0;border-bottom:1px solid rgba(242,201,106,.12)}
+.lc91p .cr90 i,.fo91p .cr90 i{font-style:normal}
+/* end v91 css */
 </style>
 </body>
 </html>

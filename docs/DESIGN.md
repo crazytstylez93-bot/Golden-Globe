@@ -879,3 +879,9 @@ Four sub-tabs: Streets (one district at a time) · Who's Who (one roster) · Rel
 - **The gap seal:** a click on a locked place shows the red wax seal with every requirement, ✔ green or ✘ red.
 - **New officials** get ids by scope and never move; the old lists are frozen.
 - **Numbers [PROPOSED]:** `V90` — 30% of contracts and heists from our other cities, a city crackdown at 75 for 21 days, +8% risk during it, heat drifts 6% a day to the place's base (5–60).
+
+## v91 — the living world  [DECIDED 2026-12-07, Session 42; numbers PROPOSED]
+- **Locals:** 12 per city, seeded from the city (`locals91`); job from `JOB91`, street from the unit's streets, the cartel behind the streets for street and port jobs, an official of the city or country they know; six sentences (`bg91`); MEET $2,450 a month, opinion +8; a friend at 30.
+- **Opinion by distance** (`DIST91`, the owner left it to me): ×1 the street, ×0.6 a set's leader, ×0.35 a gang boss, ×0.2 a plaza boss, ×0.1 the cartel's top; a partner's month: +2 × the factor for its people, −1 × the factor for the others' people.
+- **Focus:** land +50% truck room; a hidden dock S / M / L = 2 / 5 / 10 boats, $245,000 / $870,000 / $2,640,000, 21 / 45 / 80 days; a hidden hangar 1 / 3 / 6 planes, $390,000 / $1,380,000 / $3,950,000, 30 / 60 / 95 days.
+- **Sit-downs:** a city at 3 buildings (its cartel), a state or country at 10 (the three strongest); the cut $11,750 / $7,900 a building a month; 12 months; refusing −15, breaking early −20; the partner +2 a month, its gangs +1, the others −1; deals ±7%; at war: 20% a month that one of our buildings there is hit and shut for 10 days.

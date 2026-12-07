@@ -132,7 +132,7 @@ For scale: the file is 6.38 MB after v89; the data block is about 2 MB. A full n
 
 ---
 
-## The plan in two steps (owner, Session 41) — v90 ✅ built in Session 42, v91 next
+## The plan in two steps (owner, Session 41) — v90 and v91 ✅ built in Session 42
 
 **v90 — the place engine (the base, and the gaps fixed)** ✅ built (Session 42). As built: the old seats keep their positional ids (`HUBS` and `DISTRICTS` frozen) and every new seat has an id by scope from `seats90`, so nothing needed mapping; open cities are `REGIONS` rows (`OC90`); the table is `PLACE90()` / `cities90()`; the city page is a popup (`cityPop90`) — v91 adds its night plan and tabs.
 1. Stable official ids `scope|role|i` (old saves mapped once in `upgrade`).
@@ -145,7 +145,7 @@ For scale: the file is 6.38 MB after v89; the data block is about 2 MB. A full n
 6. Clicking a locked place shows the wax seal with what it takes to open it and what is missing (idea 7). Every open place has a place card (idea 1).
 7. `tools/tests/place.js` lists every gap of every open place; it runs with the battery.
 
-**v91 — the living world**
+**v91 — the living world** ✅ built (Session 42). As built: 12 locals a city (LA too), 8 streets a unit (LA keeps its own), a dish, saint and price per city; officials for every country abroad (`y:` seats); the city page's night plan and seven tabs; the opening story; the focus with hidden docks and hangars; the city sit-down (3 buildings) and the three cartels (10 buildings) with the cut, opinion by distance, better deals and the partner's wars; a headline a week. **Left for later:** the kilo triggers (50 / 500 kg a month), the same with gangs, the rival gang's arrival, ring colours on the glow, 2–3 cities per country.
 1. **Open cities on the map:** a glow of lights (an SVG glow and seeded city lights; the ring is gold when ours, red when a rival's, pulsing when something happens).
    - A click, or zooming in past the city, opens its **city page**: a seeded night plan of glowing streets and quarters, with our buildings as gold lights. It has the tabs Control · Build · Officials · Jobs · Projects · Estates · People, a district's panel on a bigger scale.
    - Zooming out, or ◀, goes back to the map.

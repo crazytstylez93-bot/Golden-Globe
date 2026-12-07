@@ -1305,3 +1305,9 @@ The owner answered the nine open points of Session 35: **yes to all** — the ga
   - Names fixed: "USA" / "UAE" in REGIONS, Tijuana's continent in ORI46.
 - **Tests:** `place.js` (gaps 0) and `v90.js` (24 checks, all pass); `dup.js` 0; the battery (see below).
 - Session 42, battery close-out for v90: the whole battery passes; v31, v40, v41, v41b, v44 failed only under the parallel load and pass alone; audit30 and sim30 (20 years, no errors, map 55 / 52 fps) pass. Two v85 checks were seed luck: a new official could reuse an existing name (seats90 now draws a name not in use, up to 8 tries) and the type picked for the box check could have no locked projects (the test now picks a type that has some).
+
+### Session 42 — v91 the living world
+- **Built:** locals, streets, colour and names by language; country officials; the city page's night plan and seven tabs; the opening story; the focus with hidden docks and hangars; sit-downs and the three cartels; opinion by distance; the ticker; a job away names a local (LA RETE). New officials never reuse a name; officials abroad carry names of their country (the ids stay).
+- **Fixed in place:** v90's city page counted no projects (it read the wrong rows).
+- **Tests:** `v91.js` (all pass), `place.js` 0, `dup.js` 0; the battery (see the close-out line).
+- **Left for later** (in GENERATION.md): kilo triggers, gangs' deals, the rival gang's arrival, ring colours, more cities per country.

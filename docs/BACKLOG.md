@@ -1,4 +1,4 @@
-# Golden Globe — what changed, piece by piece (v63 → v90)
+# Golden Globe — what changed, piece by piece (v63 → v91)
 
 For a new chat: one list per piece of the game, newest last. Details by version in `docs/SESSION_NOTES.md`, decisions in `docs/DECISIONS.md`, names of functions in `CLAUDE.md`. Everything here was merged into `main` on 6 Dec 2026 (Session 32, the owner's word); the work branch is `claude/loving-allen-inb1wy`.
 
@@ -20,6 +20,13 @@ For a new chat: one list per piece of the game, newest last. Details by version 
 - v76: **kilos a month on the supply lines** at every level and in both windows; cash only on corner lines.
 - v85: **cash runs as lines** — a dashed green line from every trap house with cash waiting to where its van goes (lit while a van drives); the map levels checked without errors.
 - Open: anything else the owner still misses on the pinned cards.
+- v91: **the city page** has a night plan (streets as lights, our buildings gold, locals as pins) and seven tabs (Control · Build · Officials · Jobs · Projects · Estates · People); the cities' headlines run on the ticker.
+
+## The world (v91)
+- Twelve **locals** in every city, on its own streets, with names of the country, a job, the official they know, six sentences and 🍷 MEET; friends ease the city's police.
+- **Officials for every country** abroad; a job away from LA names the local who knows the street.
+- **Sit-downs:** 3 buildings in a city → its cartel; 10 in a state or country → the three strongest cartels; a partner takes a cut, warms its gangs and people (the street most, the top least), cools the others, sends better deals, and its wars reach our buildings.
+- **Focus** for a warehouse or lab: land, sea (a hidden dock), air (a hidden hangar), S / M / L.
 
 ## Operations
 - v69: five sub-tabs; empty pages show the next step.
