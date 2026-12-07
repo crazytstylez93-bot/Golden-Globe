@@ -412,3 +412,15 @@ Reading tip: convert with `pandoc -t gfm --wrap=none` into the scratchpad and gr
 - 2026-12-07 (Session 40, owner): v63–v88 merged into `main` on the owner's word ("do v88 and then merge").
 - 2026-12-07 (Session 41, owner): **no lag, no double code.** v89: a memo per read-only job (`M89`), the top bar only on change, alerts once a day, the tree measured once; superseded bodies are emptied (`dup.js` must say 0 after every version).
 - 2026-12-07 (Session 41, owner): **every new place follows the checklist** in `docs/GENERATION.md` (golden rule 18): continent → country / US state → city and districts, each one level deeper; append only (payroll ids still depend on position). [PROPOSED: the place engine — stable ids, one place table, a generic city level — before the next big opening]
+- 2026-12-07 (Session 41, owner): the ten world ideas confirmed:
+  1. a place card;
+  3. a local cast as the start;
+  4. district leaders;
+  5. streets, LA too;
+  6. local colour, LA too;
+  7. the gap seal on a locked place;
+  8. warehouses choose land / sea / air and get ＋ CONNECT for a port or a separate airstrip;
+  9. sit-downs at a size, three cartels to choose from, cuts, reputation and wars spilling over, gangs too;
+  10. the ticker.
+
+  Idea 2 (the grand opening) is for a newly opened city / state / country, not for holding branches. Open cities without districts glow on the map and open a city page on click or zoom. The plan has two steps (v90 the place engine, v91 the living world). [PROPOSED: waiting for the go]

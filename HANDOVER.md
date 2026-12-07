@@ -192,6 +192,9 @@ Sketches: `docs/reference/sketches/s36_vacation_window.jpg` (the window) and `s3
 - Guards with gear on every building; GUARD ALL / STAND DOWN per city (war box, district card, Needs you, the file), the bill first, a priority, a war seal, a front earns less at war.
 - The fleet in the files (vehicles left, destinations right, room by size; safe houses: escape cars) and 🚨 EMERGENCY. No lines on the LA map.
 
+## The road ahead — v90 the place engine · v91 the living world (owner, Session 41) [PROPOSED — waiting for the go]
+- The plan and the opening template are in `docs/GENERATION.md` › The plan in two steps.
+
 ## The road ahead — v89 the speed pass (owner, Session 41) ✅ built in Session 41
 - No lag, no double code; the checklists for opening a place (`docs/GENERATION.md`, golden rule 18).
 

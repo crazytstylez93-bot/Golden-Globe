@@ -129,3 +129,58 @@ For scale: the file is 6.38 MB after v89; the data block is about 2 MB. A full n
 3. **A generic city level.** `districtsOf(city)` replaces `DISTRICTS` and `SD_ZONES55`; the 182 LA-only loops read `districtsOf(cityOf(dist))`; the `sd` level becomes `city:<name>`.
 4. **A place check** `tools/tests/place.js`. For each open place it lists the rows of this file that are missing (a red line per gap): a conquest city without a build place, a state without officials, a district without a leader. It runs with the battery.
 5. **The seed fills the rest.** Leaders, officials, recruits, backgrounds and streets come from the seed with the place's name pools, so a new city is lively on day one without hand-writing 300 people.
+
+---
+
+## The plan in two steps (owner, Session 41) [PROPOSED — waiting for the owner's go]
+
+**v90 — the place engine (the base, and the gaps fixed)**
+1. Stable official ids `scope|role|i` (old saves mapped once in `upgrade`).
+2. One place table `PLACE` (continent › country / state › city › district). Every older list is read from it. The names that do not match are fixed: Santa Ana, Tijuana's continent, "USA" and "UAE".
+3. Two kinds of city:
+   - **district city** (LA, San Diego): painted, with districts;
+   - **open city** (everywhere else): one unit that plays like one big district.
+4. `districtsOf(city)` replaces the LA-only loops: jobs, heists, crackdowns, police cars, projects, estates, officials, heat. They work in every district city and in every open city.
+5. Every conquest city gets a build place, so every conquest can be finished.
+6. Clicking a locked place shows the wax seal with what it takes to open it and what is missing (idea 7). Every open place has a place card (idea 1).
+7. `tools/tests/place.js` lists every gap of every open place; it runs with the battery.
+
+**v91 — the living world**
+1. **Open cities on the map:** a glow of lights (an SVG glow and seeded city lights; the ring is gold when ours, red when a rival's, pulsing when something happens).
+   - A click, or zooming in past the city, opens its **city page**: a seeded night plan of glowing streets and quarters, with our buildings as gold lights. It has the tabs Control · Build · Officials · Jobs · Projects · Estates · People, a district's panel on a bigger scale.
+   - Zooming out, or ◀, goes back to the map.
+2. **States and countries filled from the checklist:**
+   - 2–3 cities per country;
+   - officials per country (`ctry:` seats);
+   - gangs and their cartel;
+   - prices;
+   - the opening story (idea 2).
+3. **A local cast and local colour, LA included** (ideas 3, 5, 6):
+   - 10–15 locals per city, each with a six-sentence background;
+   - 6–10 streets per district or city, used in the news and in missions;
+   - prices, a dish and a saint per city; LA keeps its church.
+4. **Warehouses choose a focus** (land · sea · air) (idea 8). A warehouse or a lab gets ＋ CONNECT in its file: a port berth or a private airstrip near it (never on the same spot), with our vans or trucks shuttling the goods to and from it.
+5. **Sit-downs and partners** (idea 9):
+   - **The city sit-down:** after a city has 3 of our buildings, or we sell 50 kg a month there, its strongest gang asks for a sit-down.
+   - **The three cartels:** after 10 buildings or 500 kg a month in a state or country, the three strongest cartels there offer to work with us; we choose one.
+   - **The cut:** the partner takes its cut. No double cut where La Eme's renta is already paid.
+   - **Reputation:** the partner's allies warm to us; its enemies cool.
+   - **Wars:** an enemy at war with our partner hits our operations there (strikes on buildings, HQ threats, seizures on the roads). Guards and HQs defend.
+   - **Switching:** we can change partner when the deal comes back to the table; breaking it early turns them hostile.
+   - **Gangs too:** the same holds for gangs with our gang crews and affiliates.
+   - **Rival arrival:** a new place's own gang shows up within 30 days.
+6. **The ticker** carries one headline a week from each open city (idea 10).
+
+**Size:** v90 ≈ 40–60 KB of code; v91 ≈ 60–90 KB of code + 30–40 KB of data.
+
+### The template for each opening (after v90)
+
+```
+OPEN: <name> · level <continent | country | state | city> · parent <…>
+PLACE row: id · name · lon/lat · tags · wealth · population · kind (district city | open city)
+Generated (seeded): cities · officials · gangs + cartel · locals (6 sentences each) · streets · prices · dish · saint
+Hand-written: syndicate / gang names and bosses · 3 lines of lore · the opening event
+Connected: conquest row · build place · routes / ports / airstrips · farms · holiday places
+Checked by place.js: 0 gaps
+Lively check: someone to meet · something to buy · somewhere to go · a job on the board · a headline
+```
