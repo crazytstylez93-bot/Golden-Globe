@@ -1392,3 +1392,9 @@ The owner: "do all whats left". That meant the recruitment ideas 1–5 and Jail 
 - **Tests:** `tools/tests/v99.js` (55 checks).
 - The Menu reads v99 (`BUILD_ID`); v98's and clicks98's Menu checks accept any later build. v82's Recruiting check allows the three new sections.
 - **v87's flake explained:** "they climb to the top rank" fails when a seeded local (`loc87`, reseeded each quarter) holds the top front-job seat in the quarters the test crosses. Which quarter that is depends on how far the clock ran before the test paused it, so the test fails more often under load. v98 behaves the same; nothing to do with v99.
+- Session 46, battery (19 tests + v99):
+  - Passed: v99 55/55, v98, v94, v95, v96, v92, v81, v59, v64, v77, v89 (all green); v82 green after its Recruiting check was updated.
+  - v87 has 2 seed-dependent fails (above).
+  - clicks98 missed one section under load and passes alone.
+  - clickall: 3,584 clicks on 133 pages without an error. tabs2, old, mw28 and link30 without errors.
+  - `dup.js` says 0; `reach.js` lists nothing from v99.
