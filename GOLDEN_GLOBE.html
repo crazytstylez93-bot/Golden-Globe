@@ -28416,7 +28416,11 @@ function parishBind88(){const v=$("#v-crew");if(!v)return;const s=v.querySelecto
 	v.querySelectorAll("[data-sg88]").forEach(b=>b.onclick=()=>single88(b.dataset.sg88));
 	v.querySelectorAll("[data-ev88]").forEach(b=>b.onclick=()=>{const [,k,d]=b.dataset.ev88.split(":");evPop88(k,+d);});
 	const c=v.querySelector("[data-cal88]");if(c)c.onclick=()=>cal81();}
-FILL79.pg88=function(p){const H=p.clientHeight,g=p.querySelector(".pl88g");if(!g)return;const n=g.children.length,cols=n>12?5:4,rows=Math.ceil(n/cols);g.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;g.style.gridAutoRows=Math.max(110,Math.floor((H-(rows-1)*8)/rows))+"px";};
+FILL79.pg88=function(p){const H=p.clientHeight,g=p.querySelector(".pl88g");if(!g)return;const n=g.children.length,cols=n>12?5:4,rows=Math.ceil(n/cols);g.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;g.style.gridAutoRows=Math.max(110,Math.floor((H-(rows-1)*8)/rows))+"px";
+	/* the right column: rows that do not fit are hidden (never clipped under the dock), the box says how many more */
+	const c=p.querySelector(".pr88c");if(!c)return;c.querySelectorAll(".mr88").forEach(x=>x.remove());const L=[...c.querySelectorAll(".nl88,.ne88")];L.forEach(x=>x.style.display="");
+	const B=[...c.querySelectorAll(".bx88")].map(bx=>{const R=[...bx.querySelectorAll(".nl88,.ne88")],m=document.createElement("p");m.className="small mr88";m.style.display="none";bx.appendChild(m);return {R,m,v:R.length};});
+	for(let k=0;k<60&&c.scrollHeight>c.clientHeight+1;k++){const x=B.filter(b=>b.v>1).sort((p,q)=>q.v-p.v)[0]||B.filter(b=>b.v>0).sort((p,q)=>q.v-p.v)[0];if(!x)break;x.v--;x.R[x.v].style.display="none";x.m.style.display="";x.m.textContent="+ "+(x.R.length-x.v)+" more";}};
 addSec26("crew","Family","Parish Families");ICON26["Parish Families"]="🔔";extPage26("crew","Parish Families",parishPage88,parishBind88);
 TUTOR["crew|Parish Families"]="The families of the parish — fourteen of them, from villages all over the south of Italy. The grandparents were born there; their children married Italians or not (Irish, Mexican, Polish …), so the grandchildren are Italian-American or half and half.\nEvery single grandchild of an age to marry is a box: click for who they are, how well they fit, and 💍 PROPOSE.\n👵 Nonna's list: her five best matches for whoever you pick in FOR.\n🇮🇹 The cousins in Sicily open after a trip to Italy or with an HQ there.\nMeet them at the parish's events on the calendar: San Gennaro (19 September), the festas (19 March, 15 August), christenings, wakes and Thursday nights at the social club — and sometimes after Sunday Mass.";
 TUTOR["ops|Open Projects"]=(TUTOR["ops|Open Projects"]||"")+"\nA project's window: the title, eight sentences on it, the phases with the shares sold and on offer, three sentences on the phase it is in, the organiser and this phase's investors (people of rank; the higher, the more shares), and BUY SHARES. A small project has 10–20 shares, a mega project 500 or more.\n📒 My stakes switches the page to Current Projects. Every 15 January each project meets its investors; requests (a permit, a hearing, a strike …) come through Needs you and are solved with money or through our people; a front-page clipping marks the day the doors open.";
@@ -30483,6 +30487,9 @@ h3.tt82 .ic82w{margin-left:auto;display:inline-flex;gap:6px}
 .nl88,.ne88{display:flex;flex-direction:column;text-align:left;padding:5px 8px;border-radius:6px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:inherit;cursor:pointer}
 .ne88{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:6px}.ne88 i{font-style:normal;grid-row:span 2}
 .nl88 small,.ne88 small{opacity:.8;font-size:12px}.lk88{font-size:13px;opacity:.85}
+.pg88{grid-template-columns:minmax(0,1fr) 460px}.bx88{gap:3px;padding:6px 10px}.bx88 p{margin:2px 0}.bx88 .mr88{margin:0;opacity:.8}
+.nl88{flex-direction:row;align-items:baseline;gap:8px;padding:3px 8px}.nl88 b{white-space:nowrap}.nl88 small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ne88{padding:3px 8px}.ne88 b,.ne88 small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* end v88 css */
 </style>
 </body>

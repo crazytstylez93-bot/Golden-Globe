@@ -22,7 +22,7 @@ r=await p.evaluate(()=>({u:MERGE26.under.map(m=>m[0]+":"+m[1].join(",")).join(" 
 	tut:["under|Streets","under|Meeting Rooms","fin|The Plug","crew|Recruiting","crew|People"].every(k=>!!TUTOR[k])}));
 ok(r.u==="Streets:Criminal Organisation Ranking,Street Gang Rankings,Motor Club Rankings,Street War,Connections Board / Meeting Rooms:The Table,Kingpins,Motor Clubs","Underworld = Streets (three rankings, Street War, Connections Board) · Meeting Rooms — "+r.u);
 ok(r.f.split("|")[1]==="The Plug"&&r.pl==="The Plug,Deal Book,Trade Deals","Finances › The Plug = The Plug · Deal Book · Trade Deals, right after The Books — "+r.f);
-ok(/Hearts,Ambitious$/.test(r.fam),"Ambitious stands behind Hearts in Family — "+r.fam);
+ok(/Hearts,Ambitious(,Parish Families)?$/.test(r.fam),"Ambitious stands behind Hearts in Family (v88: Parish Families last) — "+r.fam);
 ok(/^(Recruit Well,)?Recruit,Affiliates,Gang Crews,Lawyers,Specialists,Professionals$/.test(r.rec),"Recruiting = Recruit · Affiliates · Gang Crews · Lawyers · Specialists · Professionals — "+r.rec);ok(r.tut,"every moved page has its tutorial");
 for(const [a,s,want] of [["under","Who's Who","under|Streets|Street Gang Rankings"],["under","Rankings","under|Streets|Street Gang Rankings"],["under","Syndicates","under|Streets|Criminal Organisation Ranking"],["under","Biker Clubs","under|Streets|Motor Club Rankings"],
 	["under","Diplomacy","fin|The Plug|Trade Deals"],["under","The Plug","fin|The Plug|Deal Book"],["under","Deal Book","fin|The Plug|Deal Book"],["under","Affiliates","crew|Recruiting|Affiliates"],["under","Street Crews","crew|Recruiting|Gang Crews"],["under","Ambitious","crew|Family|Ambitious"],["under","Connections","under|Streets|Criminal Organisation Ranking"]]){

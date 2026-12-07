@@ -20,7 +20,7 @@ await p.evaluate(()=>{v9Pool().filter(c=>!(G.hired||{})[c.id]).slice(0,4).forEac
 /* 1. the sub-tabs */
 r=await p.evaluate(()=>({subs:SUBS.crew.join("|"),m:MERGE26.crew.map(m=>m[0]+":"+m[1].join(",")).join(" / "),ms:SUBS.missions.join("|"),q:(MERGE26.missions.find(m=>m[0]==="Quests")||[0,[]])[1].join(","),tut:["Family","La Cattedrale","Bone 17","People","Social life"].every(k=>!!TUTOR["crew|"+k])&&!!TUTOR["missions|Quests"]}));
 ok(r.subs==="Family|La Cattedrale|Bone 17|People|Recruiting|Social life","Family & Crew reads Family · La Cattedrale · Bone 17 · People · Recruiting · Social life ("+r.subs+")");
-ok(/^Family:Family,Dinner,Church Mass,Hearts,Ambitious \/ La Cattedrale:Organigram,Capos,Made Men \/ Bone 17:Lieutenants,Street Crews \//.test(r.m),"Family = Family · Dinner · Church Mass · Hearts (· Ambitious, v82); La Cattedrale = Organigram · Capos · Made Men; Bone 17 = Lieutenants · Street Crews");
+ok(/^Family:Family,Dinner,Church Mass,Hearts,Ambitious,Parish Families \/ La Cattedrale:Organigram,Capos,Made Men \/ Bone 17:Lieutenants,Street Crews \//.test(r.m),"Family = Family · Dinner · Church Mass · Hearts (· Ambitious, v82); La Cattedrale = Organigram · Capos · Made Men; Bone 17 = Lieutenants · Street Crews");
 ok(!/Crews,|Quests|Asks/.test(r.m.replace(/Street Crews|Gang Crews/g,"")),"the Crews tab, Quests and Asks & Tasks are gone from Family & Crew");
 ok(/Master Plans\|Quests/.test(r.ms)&&r.q==="crew:Quests,crew:Asks & Tasks"&&r.tut,"Missions has Quests right of Master Plans, holding Quests and Asks & Tasks; the tabs have their tutorial ("+r.ms+")");
 await go("crew","Family");
