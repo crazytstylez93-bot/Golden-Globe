@@ -1146,3 +1146,10 @@ The owner (one long message with 13 pictures): The Law, Politics and Business & 
 - **My reading of the request — say so if it is wrong:** the three rankings are three pages of one layout (not one long page); "Meeting Rooms" is my name for what stayed of Relations; old links to "The Plug" open the Deal Book because that is where a new game buys; La Eme (the prison broker) ranks with the organisations but makes no deals; "Hired" on Professionals means working for us now or having done a job; a gang crew's lower cut is balanced by its price and by going home when its gang turns.
 - **Speed:** the autopilot's year runs at the same pace as v81 (35–48 ms a day against 31–42 under the same load); the first year earns more than before because many small deals replace a few large ones.
 
+
+## Session 36 (7 Dec 2026) — the owner's answers to Session 35 (no game change)
+
+The owner answered the nine open points of Session 35: **yes to all** — the gang crew's 35% cut and going home at −30; the bulk ladder and the gangs' and clubs' monthly sizes; the meeting-room numbers; three rankings as three pages; the name Meeting Rooms; old Plug links to the Deal Book; La Eme makes no deals ("they are only cut takers and enforcers" — what the renta and the green light already do); Hired on Professionals; muscle at skill 4 + level, out 7 days. He adds sketches for the next session.
+- `V82` is now [DECIDED] (DECISIONS, HANDOVER). Checked in the file: La Eme already refuses to trade (`kind==="broker"` → "La Eme takes its cut; it does not trade") and takes the renta / gives the green light (v34); nothing to change.
+- Left for v83: the in-game ⓘ texts of v82 still say [PROPOSED] on the decided numbers.
+- The game file is unchanged (still v82); no new zip — `dist/GoldenGlobe.zip` of v82 stands.
