@@ -219,6 +219,8 @@ Sketches: `docs/reference/sketches/s36_vacation_window.jpg` (the window) and `s3
 - [ ] **Intel:** a medium job has 3 phases, a large one 5; each narrows the payout, lowers the risk 3 points and turns a ?? into a job. Enough phases?
 - [ ] **The chase:** run (nobody dies, half the bags) or fight (65% of the bags, but people may be hurt or killed). Only a man who talks brings a case. Right balance?
 - [ ] **Rides and gear (v92b):** the Rides tab: seats, a driver a vehicle, crates for the gear and the haul; the Gear tab: five parts with options. Are the vehicles and crate sizes right?
+- [ ] **Raids (v94):** 359 targets, the ally boxes, the cops or the gang's chase, THEY KNOW, framing with materials. The right cuts and chances?
+- [ ] **Heists / Raids pages (v94):** list · target · our jobs, the plan window with FILL THE REST. Is "Contracts" the right name for the old Board?
 - [ ] **Quests (v93):** 62 personal quests (made men, co-founders, branches), Missions › Quests as list and detail. Enough of them, and the right rewards?
 - [ ] **Contracts (v93):** 64 in all, opened by the Underworld name. The right mix on the board?
 - [ ] **Cards and evidence (v92c):** intel 1–10 with cards, job vehicles and clothes, weapons and heat, the Evidence Ledger and planting. Are the card numbers and the planting chances right?

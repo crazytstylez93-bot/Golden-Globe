@@ -19,8 +19,9 @@ ok(r.n>=150&&r.sz.every(x=>x>=30)&&r.ids===r.n&&r.names===r.n&&r.ab>=30&&!r.bad.
 ok(r.min>=12000&&r.min<25000&&r.max>240e6&&r.max<340e6&&r.round<=3,"payouts run from "+r.min+" to "+r.max+", almost never round ("+r.round+")");
 /* 2. the page */
 await p.evaluate(()=>manage("missions","Heists"));await p.waitForTimeout(400);
-r=await p.evaluate(()=>{const v=$("#v-missions"),o={hs:!!v.querySelector(".hs92"),rows:v.querySelectorAll("[data-t92]").length,tg:!!v.querySelector(".tg92"),cost:!!v.querySelector(".cl92")};const R=v.querySelector(".hs92").getBoundingClientRect();o.bot=R.bottom;o.sc=document.scrollingElement.scrollHeight<=innerHeight+2;return o;});
-ok(r.hs&&r.rows>=30&&r.tg&&r.cost&&r.bot<=1294,"the page: targets left ("+r.rows+"), the target in the middle, the costs right, one view");
+r=await p.evaluate(()=>{const v=$("#v-missions"),o={hs:!!v.querySelector(".jp94"),rows:v.querySelectorAll("[data-t94]").length};const R=v.querySelector(".jp94").getBoundingClientRect();o.bot=R.bottom;o.sc=document.scrollingElement.scrollHeight<=innerHeight+2;
+	const id=ui94("h").t,had=!!planOf92(id);open94(id);o.tg=!!$("#modal.on .tg92");o.cost=!!$("#modal.on .pc94");$("#modal").classList.toggle("on",false);if(!had)drop92(id);return o;});
+ok(r.hs&&r.rows>=30&&r.tg&&r.cost&&r.bot<=1294,"the page (v94 layout): targets left ("+r.rows+"), the target in the middle, the costs right, one view");
 await p.screenshot({path:__dirname+'/shots/v92_page.png'});
 /* 3. intel narrows the payout and reveals the jobs */
 r=await p.evaluate(()=>{const T=HS92.find(t=>t.s===2&&!t.away&&t.loot.some(L=>L.k!=="c"&&L.k!=="x"));ui92().s=2;ui92().t=T.id;G.rep23.U=5000;rep23Monthly&&0;plan92(T.id);const P=planOf92(T.id);if(!P)return {lock:lock92(T)};
@@ -47,10 +48,10 @@ r=await p.evaluate(id=>{const T=HSBY92[id],P=planOf92(id);const o={s0:seats92(P)
 ok(r.short&&r.s1>=r.r1&&r.vd,"one sedan is not enough seats; the right number of vehicles seats everyone ("+r.r1+" people, "+r.s1+" seats), a driver slot for each");
 ok(r.nodrv&&r.f2>=r.f1&&r.need,"every vehicle needs a driver; a truck makes room for more of the haul ("+r.f0.toFixed(2)+" → "+r.f2.toFixed(2)+"); gear that needs a hacker says so");
 ok(!r.w.length,"with seats, drivers and gear right nothing stands in the way "+r.w.join(" | "));
-await p.evaluate(()=>{ui92().k="rides";rd92();});await p.waitForTimeout(200);await p.screenshot({path:__dirname+'/shots/v92_rides.png'});
+await p.evaluate(id=>{open94(id);ui92().k="rides";rd92();},MID);await p.waitForTimeout(200);await p.screenshot({path:__dirname+'/shots/v92_rides.png'});
 await p.evaluate(()=>{ui92().k="gear";rd92();});await p.waitForTimeout(200);await p.screenshot({path:__dirname+'/shots/v92_gear.png'});
-r=await p.evaluate(()=>{const v=$("#v-missions"),R=v.querySelector(".hs92").getBoundingClientRect(),B=v.querySelector(".ch92s").getBoundingClientRect();return {b:R.bottom,c:B.bottom};});
-ok(r.b<=1294&&r.c<=r.b+1,"the board with its tabs stays in one view");
+r=await p.evaluate(()=>{const v=$("#modal.on .p62")||$("#modal.on .pl94p"),R=v.getBoundingClientRect(),B=v.querySelector(".ch92s").getBoundingClientRect();$("#modal").classList.toggle("on",false);return {b:R.bottom,c:B.bottom};});
+ok(r.b<=1294&&r.c<=r.b+1,"the board with its tabs stays in one view (the plan window)");
 /* 6. getaway: a driver trained and a measure */
 r=await p.evaluate(id=>{const T=HSBY92[id],P=planOf92(id),e0=esc92(T,P).v;getaway92();const f=!!$("#modal .ga92p");const d0=P.vd[0];
 	const s=$("#modal [data-da92]");s.value=d0;s.onchange();$("#modal [data-dt92]").click();$('#modal [data-mb92="scan"]').click();P.ms.scan=1;const e1=esc92(T,P).v;
@@ -75,7 +76,7 @@ await p.evaluate(()=>$("#modal").classList.remove("on"));
 /* 9. abroad: travel and the gear shipped */
 r=await p.evaluate(()=>{const T=HS92.find(t=>t.away&&t.s>=1);const L=lock92;lock92=()=>[];plan92(T.id);lock92=L;const P=planOf92(T.id);P.eq.entry="lance";P.eq.carry="lift";
 	const a=trv92(T,P),d0=days92(T,P);P.trv="jet";P.ship="air";const b=trv92(T,P),d1=days92(T,P);P.ship="local";const c=costs92(T,P),k=risk92(T,P).R.some(x=>/stranger/.test(x[0]));
-	ui92().t=T.id;ui92().s=T.s;ui92().k="trv";rd92();const tab=!!document.querySelector('#v-missions [data-tv92]');drop92(T.id);
+	ui92().k="trv";open94(T.id);const tab=!!document.querySelector('#modal.on [data-tv92]');$("#modal").classList.toggle("on",false);drop92(T.id);
 	return {tk:a.n===a.ppl,sh:a.sh>0&&a.ship>0,days:d0>=V92.sz[T.s].setup+18,jet:b.n===Math.ceil(b.ppl/8),air:d1<d0,loc:k&&c.rows.some(x=>/charter jet/.test(x[1])),tab};});
 ok(r.tk&&r.sh&&r.days,"abroad: a ticket for every person, the gear that does not fit in the luggage goes by container (+18 days)");
 ok(r.jet&&r.air&&r.loc&&r.tab,"a charter jet seats eight; air freight is faster; gear bought there is a risk; the Travel tab shows it all");
@@ -120,7 +121,7 @@ r=await p.evaluate(()=>{const T=HS92.filter(t=>t.s>=1&&!t.away&&(t.type==="jewel
 	const b0=rk();P.veh.armor=1;sync92(P);o.arm=rk()-b0;o.armRow=costs92(T,P).rows.some(x=>/Armoured trucks × 1 \(bought for the job\)/.test(x[1]));P.veh.armor=0;P.veh.fpol=1;o.fpol=rk()-b0;P.veh.fpol=0;sync92(P);
 	const d0=rk();P.dis.guard=1;o.guard=rk()-d0;P.dis.guard=0;P.dis.waiter=1;o.waiter=rk()-d0;P.dis.waiter=0;
 	const h=()=>heat92(T,P,"run").v;P.wpn="none";o.hn=h();o.rn=rk();P.wpn="stun";o.hs=h();o.rs=rk();o.cs=costs92(T,P).rows.some(x=>/stun/i.test(x[1]));P.wpn="lethal";P.load=3;P.sil=0;o.hh=h();o.rh=rk();P.sil=1;o.hsl=h();o.csl=!!costs92(T,P).rows.find(x=>/silenc/i.test(x[1]));P.sil=0;P.load=1;
-	P.aft="hide";o.hide=costs92(T,P).rows.some(x=>/hid/i.test(x[1]));o.evOk=!evOk92(T,P,"car");P.aft="leave";o.evNo=!!evOk92(T,P,"car");rd92();o.cards=!!$("#v-missions .cn92");return Object.assign(o,{id:T.id});});
+	P.aft="hide";o.hide=costs92(T,P).rows.some(x=>/hid/i.test(x[1]));o.evOk=!evOk92(T,P,"car");P.aft="leave";o.evNo=!!evOk92(T,P,"car");ui92().k="cards";open94(T.id);o.cards=!!$("#modal.on .cn92");$("#modal").classList.toggle("on",false);return Object.assign(o,{id:T.id});});
 console.log(JSON.stringify(r));
 ok(r.r1<r.r0&&r.e1>r.e0&&r.x1>r.x0,"the heist and the escape are two events: intel lowers the risk ("+r.r0+" → "+r.r1+") and lifts the escape ("+r.e0+" → "+r.e1+") separately; cards "+r.x0+" → "+r.x1);
 ok(r.r2<r.r1&&r.kc&&r.e2>r.e1&&r.cards,"a bought equipment card lowers the risk and is on the bill; a way out lifts the escape");
@@ -154,7 +155,7 @@ ok(r.a.some(w=>/Underworld/.test(w))&&r.a.some(w=>/made man/.test(w))&&r.ab.some
 for(const t of ["map","missions","circle","ops","logistics","crew","under","fin","codex"]){await p.evaluate(t=>{try{showTab(t);}catch(e){}},t);await p.waitForTimeout(120);}
 await p.evaluate(()=>{const S=JSON.parse(JSON.stringify(G));delete S.v92;localStorage.removeItem(SAVE_KEY+".z");localStorage.setItem(SAVE_KEY,JSON.stringify(S));});
 await p.reload();await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(800);
-r=await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.remove("on");pause();manage("missions","Heists");return {v:!!G.v92&&Array.isArray(G.v92.pl),pg:!!document.querySelector("#v-missions .hs92")};});
+r=await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.remove("on");pause();manage("missions","Heists");return {v:!!G.v92&&Array.isArray(G.v92.pl),pg:!!document.querySelector("#v-missions .jp94")};});
 ok(r.v&&r.pg,"an old save without v92 gets it and opens the page");
 const [mw]=await Promise.all([ctx.waitForEvent('page'),p.evaluate(()=>openMapWindow())]);await mw.waitForFunction(()=>typeof G!=='undefined'&&G&&G.v92);await mw.waitForTimeout(800);
 r=await mw.evaluate(()=>({v:!!G.v92,n:HS92.length}));ok(r.v&&r.n===152,"the map window knows the heists");

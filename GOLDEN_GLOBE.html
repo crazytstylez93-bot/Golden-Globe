@@ -28902,7 +28902,6 @@ function lock92(T){const w=[],Z=V92.sz[T.s];if(unName27()<Z.un)w.push("Underworl
 	const cd=G.v92&&G.v92.cd[T.id];if(cd!=null&&G.t-cd<V92.cool)w.push("they are on guard until "+fmtDate(cd+V92.cool,1));return w;}
 function planOf92(id){return (G.v92?G.v92.pl:[]).find(p=>p.t===id);}
 function skill92(n,k){if(!n)return 0;const s=cs(n);return k==="c"?s[0]:k==="s"?s[1]:k==="d"?s[2]:s[3];}
-function crewN92(p){return p.crew.filter(Boolean).length;}
 function hasEsc92(p,k){return !!(p.ms&&p.ms[k]&&G.v92.own[k]);}
 function escOk92(T,E){return !E[5]||(E[5]==="coast"&&(()=>{const P=findPlace(unit92(T))||{};return (P.t||[]).some(t=>t==="coast"||t==="port");})())||(E[5]==="big"&&T.s>=2)||(E[5]==="away"&&T.away);}
 /* the numbers */
@@ -29083,7 +29082,6 @@ function getaway92(){const V=v92Fix(),idle=G.crew.filter(n=>n!=="Luis Virelli"&&
 /* the page */
 function ui92(){G.ui.hs92=G.ui.hs92||{s:0,w:"all",t:"",k:"cards"};return G.ui.hs92;}
 function rd92(keep){if(!keep&&$("#modal.on .ga92p, #modal.on .fh92p"))return;try{if(G.ui.tab==="missions")renderPage("missions");}catch(e){}}
-function row92(T){const p=planOf92(T.id),lk=lock92(T),r=range92(T,p),u=ui92();return `<button class="tr92 ${u.t===T.id?"on":""} ${lk.length?"lk":""} ${p?"pl":""}" data-t92="${T.id}" data-tip="${esc(T.n+"\n"+(lk.length?"🔒 "+lk.join(", "):HT92[T.type].n+" · "+V92.sz[T.s].n))}"><span>${T.ic}</span><b>${esc(T.n)}</b><i>${esc(T.away?T.city:dn16(T.dist))}</i><em>${lk.length?"🔒":p?({plan:"📋",intel:"🔍",setup:"⏳",chase:"🚨"}[p.st]):"~"+bigMoney(Math.round((r[0]+r[1])/2))}</em></button>`;}
 function board92(T){const p=planOf92(T.id),lk=lock92(T),pl=place92(T),r=range92(T,p),N=intelN92(T),k=p?p.intel:0,ro=p&&p.st!=="plan",Z=V92.sz[T.s],u=ui92();
 	const kinds=[...new Set(T.loot.map(L=>L.k))].map(x=>x==="c"?"💵 cash":x==="x"?"📁 papers":FENCE92[x][0]+" "+FENCE92[x][1].toLowerCase()).join(" · ");
 	const mine=p?people92(p):[],idle=G.crew.filter(n=>n!=="Luis Virelli"&&(crewStatus(n)==="idle"||mine.includes(n)));
@@ -29123,64 +29121,11 @@ function board92(T){const p=planOf92(T.id),lk=lock92(T),pl=place92(T),r=range92(
 	if(tk==="trv"){const X=trv92(T,p);h+=`<div class="rw92"><b class="lb92">✈️ THE CREW GOES</b>${TRV92.map(t=>`<button class="c92 ${p.trv===t[0]?"on":""}" data-tv92="${t[0]}" ${dis} data-tip="${esc(t[8]+" "+money(t[6])+(t[3]==="c"?" each, "+t[4]+" seats, "+t[5]+" crates":" a person, "+t[5]+" crate of luggage"))}">${t[1]} ${esc(t[2])}</button>`).join("")}</div>
 		<div class="rw92"><b class="lb92">📦 THE GEAR GOES</b>${SHIP92.map(s=>`<button class="c92 ${p.ship===s[0]?"on":""}" data-sh92="${s[0]}" ${dis} data-tip="${esc(s[7])}">${s[1]} ${esc(s[2])}</button>`).join("")}<span class="sp92">${X.ppl} people · ${X.t[3]==="c"?X.n+" × "+esc(X.t[2].toLowerCase()):X.n+" tickets"} · luggage ${X.cap} crates · ${X.sh?Math.round(X.sh*10)/10+" crates shipped":X.s[0]==="local"?"gear bought there":"the gear fits in the luggage"} · +${X.days} days</span></div>`;}
 	return h+`</div>`;}
-function side92(T){const p=planOf92(T.id),c=costs92(T,p),r=range92(T,p),R=risk92(T,p),E=esc92(T,p),dd=days92(T,p),ft=p?fit92(T,p):1,H=heat92(T,p,"run");
-	const fences=vals92(T).reduce((s,x)=>s+(x.k==="c"||x.k==="x"?0:x.v*FENCE92[x.k][3]),0),W=worth92(T)||1,fr=fences/W,hs=p&&T.away?home92(T,p,lootVol92(T,p)*ft):0,net=v=>Math.round(v*ft*(1-fr)*(1-V92.cut))-hs;
-	let h=`<h4>💸 THE COSTS ${ii("Listed as you add things: the basics from the start, intel as you buy it, the jobs you fill, the vehicles and drivers, the gear, weapons and disguises, the travel. Paid at GO — intel is paid when the scouts go out.")}</h4><div class="cl92">${c.rows.map(x=>`<div class="${x[4]?"pd":""}"><span>${x[0]}</span><b>${esc(x[1])}</b><i>${money(x[2])}${x[4]?" ✔":""}</i></div>`).join("")}</div>
-		<div class="ct92"><b>TOTAL</b><i>${money(c.all)}</i></div>
-		<div class="nb92"><div><span>${p&&p.intel>=intelN92(T)?"PAYOUT":"?? PAYOUT"}</span><b>${money(r[0])} – ${money(r[1])}</b><i>${ft<1?Math.round(ft*100)+"% fits in the vehicles · ":""}after fences${hs?", shipping home":""} and the crew's ${Math.round(V92.cut*100)}%: ${money(net(r[0]))} – ${money(net(r[1]))}</i></div>
-		<div class="${net(r[0])-c.all<0?"bad":""}"><span>PROFIT</span><b>${money(net(r[0])-c.all)} – ${money(net(r[1])-c.all)}</b></div>
-		<div class="${R.v>=40?"bad":R.v<25?"ok":""}"><span>🚨 CAUGHT</span><b>${R.v}%</b>${ii(R.R.map(x=>x[0]+": "+(x[1]>0?"+":"")+x[1]).join("\n"))}</div>
-		<div><span>🏃 ESCAPE</span><b>${E.v}%</b>${ii(E.R.map(x=>x[0]+": "+(x[1]>0?"+":"")+x[1]).join("\n")+"\nIn a chase: run, fight or hide, with the moves our people and places allow.")}</div>
-		<div><span>⏳ TIME</span><b>${dd} day${dd>1?"s":""}</b><i>${p&&p.st==="setup"?"the hit on "+fmtDate(p.d1,1):"to set it up after GO"}</i></div><div class="ht92 ${H.v>=30?"bad":""}"><span>🔥 HEAT IF IT GOES WRONG</span><b>+${H.v}</b><i>on ${esc(place92(T).n)}; a fight adds 8</i>${ii(H.R.map(x=>x[0]+": "+(x[1]>0?"+":"")+x[1]).join("\n")+"\nThe heist and the escape are two events: first the job (CAUGHT), then, only if it goes wrong, the escape (ESCAPE) and this heat. [PROPOSED]")}</div></div>`;
-	if(p){const w=why92(T,p);h+=p.st==="setup"?`<div class="st92">⏳ IN SETUP — the hit on ${fmtDate(p.d1,1)}</div>`:p.st==="chase"?`<button class="buy r big15" data-cx92="${p.id}">🚨 RUN, FIGHT OR HIDE</button>`:
-		`<div class="gb92"><button class="buy r" data-dp92="${T.id}">TEAR DOWN</button><button class="buy g big15" data-go92="${T.id}" ${w.length?`data-tip="${esc(w.join("\n"))}"`:""}>GO</button></div>${w.length?`<p class="small bad">${esc(w[0])}</p>`:""}`;}
-	return h;}
-function page92(){const V=v92Fix(),u=ui92(),L=HS92.filter(T=>T.s===u.s&&(u.w==="all"||(u.w==="la"?!T.away:T.away))),plans=V.pl.map(p=>HSBY92[p.t]).filter(Boolean);
-	if(!u.t||!HSBY92[u.t])u.t=(plans[0]||L.find(T=>!lock92(T).length)||L[0]||HS92[0]).id;const T=HSBY92[u.t],old=(G.hs15&&G.hs15.act||[]).length;
-	let h=head10("missions","Missions","Heists: pick a target, scout it, fill the crew and the jobs, choose the weapons, the disguise and the getaway, then GO.");
-	h+=`<div class="tb92 top71"><span>${V.pl.length} / ${V92.board} on the board</span><button class="btn gold" data-ga92>🏁 GETAWAY (${Object.keys(V.drv).length} drivers)</button><button class="btn gold" data-fh92>📦 HAUL ROOM (${V.hold.length})</button>${old?`<span class="small">${old} old job${old>1?"s":""} still running — ${old>1?"they end":"it ends"} by itself</span>`:""}</div>`;
-	h+=`<div class="hs92 fill79" data-fill79="hs92"><div class="hl92"><div class="zs92">${V92.sz.map((Z,i)=>`<button class="${u.s===i?"on":""}" data-sz92="${i}">${Z.ic} ${Z.n}</button>`).join("")}</div>
-		<div class="zs92 w">${[["all","🌍 All"],["la","🌴 LA"],["away","✈️ Abroad"]].map(([k,l])=>`<button class="${u.w===k?"on":""}" data-wh92="${k}">${l}</button>`).join("")}</div>
-		${plans.length?`<div class="pls92">${plans.map(row92).join("")}</div>`:""}<div class="ls92">${L.map(row92).join("")}</div></div>
-		<div class="hm92">${board92(T)}</div><div class="hr92">${side92(T)}</div></div>`;
-	return h;}
-function bind92(){const v=$("#v-missions");if(!v||!v.querySelector(".hs92"))return;const u=ui92(),T=HSBY92[u.t],p=T&&planOf92(T.id);
-	v.querySelectorAll("[data-sz92]").forEach(b=>b.onclick=()=>{u.s=+b.dataset.sz92;u.t="";rd92();});
-	v.querySelectorAll("[data-wh92]").forEach(b=>b.onclick=()=>{u.w=b.dataset.wh92;u.t="";rd92();});
-	v.querySelectorAll("[data-t92]").forEach(b=>b.onclick=()=>{u.t=b.dataset.t92;const X=HSBY92[u.t];if(X)u.s=X.s;rd92();});
-	v.querySelectorAll("[data-tk92]").forEach(b=>b.onclick=()=>{u.k=b.dataset.tk92;rd92();});
-	v.querySelectorAll("[data-pk92]").forEach(b=>b.onclick=()=>plan92(b.dataset.pk92));
-	v.querySelectorAll("[data-sc92]").forEach(b=>b.onclick=()=>scout92(b.dataset.sc92));
-	v.querySelectorAll("[data-dp92]").forEach(b=>b.onclick=()=>drop92(b.dataset.dp92));
-	v.querySelectorAll("[data-go92]").forEach(b=>b.onclick=()=>go92(b.dataset.go92));
-	v.querySelectorAll("[data-cx92]").forEach(b=>b.onclick=()=>chase92(b.dataset.cx92));
-	v.querySelectorAll("[data-ga92]").forEach(b=>b.onclick=()=>getaway92());const fh=v.querySelector("[data-fh92]");if(fh)fh.onclick=()=>fence92([]);
-	if(!p)return;const used=()=>people92(p),put=(arr,i,n)=>{if(n&&used().includes(n)&&arr[i]!==n){toast("One person, one place.");rd92();return;}arr[i]=n;sync92(p);rd92();};
-	v.querySelectorAll("[data-cr92]").forEach(s=>s.onchange=()=>put(p.crew,+s.dataset.cr92,s.value));
-	v.querySelectorAll("[data-jb92]").forEach(s=>s.onchange=()=>put(p.jobs,+s.dataset.jb92,s.value));
-	v.querySelectorAll("[data-vd92]").forEach(s=>s.onchange=()=>put(p.vd,+s.dataset.vd92,s.value));
-	v.querySelectorAll("[data-xa92]").forEach(b=>b.onclick=()=>{p.rl.push(b.dataset.xa92);p.crew.push("");rd92();});
-	v.querySelectorAll("[data-xr92]").forEach(b=>b.onclick=e=>{e.stopPropagation();const i=+b.dataset.xr92;if(i<base92(T).length)return;p.rl.splice(i,1);p.crew.splice(i,1);rd92();});
-	v.querySelectorAll("[data-vh92]").forEach(b=>b.onclick=()=>{const [k,d]=b.dataset.vh92.split(":");p.veh[k]=clamp((p.veh[k]||0)+(+d),0,6);if(nV92(p)<1)p.veh[k]=1;sync92(p);rd92();});
-	v.querySelectorAll("[data-eq92]").forEach(b=>b.onclick=()=>{const [a,o]=b.dataset.eq92.split(":");p.eq[a]=o;rd92();});
-	const dm=v.querySelector("[data-dm92]");if(dm)dm.onclick=()=>{p.dump=p.dump?0:1;rd92();};
-	v.querySelectorAll("[data-tv92]").forEach(b=>b.onclick=()=>{p.trv=b.dataset.tv92;rd92();});
-	v.querySelectorAll("[data-sh92]").forEach(b=>b.onclick=()=>{p.ship=b.dataset.sh92;rd92();});
-	v.querySelectorAll("[data-ld92]").forEach(b=>b.onclick=()=>{p.load=+b.dataset.ld92;rd92();});
-	v.querySelectorAll("[data-ds92]").forEach(b=>b.onclick=()=>{const k=b.dataset.ds92;p.dis[k]=!p.dis[k];rd92();});
-	v.querySelectorAll("[data-ms92]").forEach(b=>b.onclick=()=>{const k=b.dataset.ms92;p.ms[k]=!p.ms[k];rd92();});
-	v.querySelectorAll("[data-cd92]").forEach(b=>b.onclick=()=>{const k=b.dataset.cd92;p.cd=p.cd||{};p.cd[k]=!p.cd[k];rd92();});
-	v.querySelectorAll("[data-wp92]").forEach(b=>b.onclick=()=>{p.wpn=b.dataset.wp92;if(p.wpn==="lethal")p.load=Math.max(1,p.load||1);else p.sil=0;rd92();});
-	const sl=v.querySelector("[data-sl92]");if(sl)sl.onclick=()=>{p.sil=p.sil?0:1;rd92();};
-	v.querySelectorAll("[data-af92]").forEach(b=>b.onclick=()=>{p.aft=b.dataset.af92;if(p.aft!=="hide"&&p.evk)delete p.evk.car;rd92();});
-	v.querySelectorAll("[data-ek92]").forEach(b=>b.onclick=()=>{const k=b.dataset.ek92;p.evk=p.evk||{};p.evk[k]=!p.evk[k];rd92();});}
-extPage26("missions","Heists",page92,bind92);
 extPage26("fin","Evidence Ledger",evPage92,evBind92);
 {const m=merged26("fin","Law");if(m&&!m[1].includes("Evidence Ledger")){const i=m[1].indexOf("Bribe Ledger");m[1].splice(i<0?m[1].length:i+1,0,"Evidence Ledger");OLDSUB26["fin|Evidence Ledger"]="Law";}}
 ICON26["Evidence Ledger"]="🧾";TILE26["fin|Evidence Ledger"]=()=>{const E=(G.v92&&G.v92.ev)||[];return [E.length+" kept",false,"evidence to plant"];};
 FILL79.ev92=function(el){const h=el.clientHeight;el.querySelectorAll(".el92,.eh92").forEach(c=>c.style.height=h+"px");const L=el.querySelector(".el92");if(L){L.classList.remove("d1","d2");if(L.scrollHeight>L.clientHeight+2)L.classList.add("d1");if(L.scrollHeight>L.clientHeight+2)L.classList.add("d2");}};
 TUTOR["fin|Evidence Ledger"]="What we kept from the heists: hidden vehicles, the clothes and masks, a gun, a tool, a piece of the haul, and the evidence cards the scouts found. Each waits where it is kept (a hidden cell is safest) with a small chance every month that the police find it.\nPLANT IT puts it in an official's or a rival's house, car or locker: the chance shows how it adds up (the evidence's weight, the size of the job, a detective of ours, the target's rank, whether he worked or ran the street of the job). It holds: an official goes to prison and his seat is empty, a rival is charged, the heist's case turns to him and the heat drops. It fails: he walks, knows, and sometimes it traces back.\nTip: keep the vehicles hidden after a big job, then plant them on the rival who runs the street where it happened.";
-FILL79.hs92=function(el){const h=el.clientHeight;el.querySelectorAll(".hl92,.hm92,.hr92").forEach(c=>c.style.height=h+"px");const cl=el.querySelector(".cl92");if(cl){cl.classList.remove("d1","d2");if(cl.scrollHeight>cl.clientHeight+2)cl.classList.add("d1");if(cl.scrollHeight>cl.clientHeight+2)cl.classList.add("d2");}const ls=el.querySelector(".ls92");if(ls){ls.classList.remove("d1","d2");if(ls.scrollHeight>ls.clientHeight+2)ls.classList.add("d1");if(ls.scrollHeight>ls.clientHeight+2)ls.classList.add("d2");}};
 TUTOR["missions|Heists"]="Pick a target on the left (four sizes, LA and abroad). Put it on the board, send the scouts (one to ten intel steps by target: each narrows the payout, helps the heist, the escape or both, and turns up one to three cards — a job to fill, equipment, a way to hide who we are, a way out, evidence to keep, something to blackmail with), choose the crew, the weapons, the disguise and the getaway. The costs add up on the right. GO shows the bill, the time and the chance to be caught. Vehicles carry the crew, the gear and the haul: every one needs a driver; abroad the crew flies or sails and the gear is shipped. If it goes wrong you choose: run, fight or hide, then the moves our people, gear, friends and places allow. What is not cash comes home to the haul room: click what to fence.";
 /* the day, Needs you, the city page */
 const _dt92=dayTick;dayTick=function(d){const r=_dt92.apply(this,arguments);if(!MAPWIN){try{daily92(Math.floor(G.t));}catch(e){console.warn("v92 day",e);}}return r;};
@@ -29188,7 +29133,6 @@ const _na92=needsAll64;needsAll64=function(){const out=_na92.apply(this,argument
 	if(G.v92.hold.length&&G.v92.hold.some(i=>G.t-i.d>=V92.hot))out.push({id:"fh92",ic:"📦",lv:"wat",u:30,t:"The haul room: "+G.v92.hold.length+" item"+(G.v92.hold.length>1?"s":""),s:"Some of it has cooled — the fences take less now.",go:["fh92"]});}}catch(e){}return out;};
 const _go92=go64;go64=function(x){if(x&&x.go&&x.go[0]==="hs92"){$("#modal").classList.remove("on");return chase92(x.go[1]);}if(x&&x.go&&x.go[0]==="fh92"){return fence92([]);}return _go92.apply(this,arguments);};
 const _cx92=cxIndex27;cxIndex27=function(){const o=_cx92.apply(this,arguments);if(o&&!o.v92){o.v92=1;HS92.forEach(T=>o.push({t:"missions",s:"Heists",n:T.n,x:T.n+" "+T.city+" "+T.txt}));}return o;};
-function inCity92(city){return HS92.filter(T=>T.away?T.city===city:city==="Los Angeles");}
 /* state */
 const _nS92=newState;newState=function(){const S=_nS92.apply(this,arguments);try{S.v92={pl:[],done:[],hold:[],drv:{},own:{},cd:{},ch:null,seq:0,log:[]};}catch(e){}return S;};
 const _up92=upgrade;upgrade=function(){const r=_up92.apply(this,arguments);try{v92Fix();}catch(e){}return r;};
@@ -29396,7 +29340,6 @@ const V93={gap:90,perMonth:2,startP:.5,due:60,lie:1,cool:8,turf:1.5};
 const QBY93={};QA93.forEach(r=>{const [id,who,ic,n,intro,steps,end]=r;QARCH[id]={n,ic,intro,steps,end,who93:who};QBY93[id]=r;});
 QA93.filter(r=>r[1]==="made").forEach(r=>QK.push(r[0]));/* new made men draw from the old eight and the 26 new ones */
 const OLDK93=new Set(["fear","turf","cash","lead","talk","resp","buy","hon","rec","book","img","fee","bless","case","lt"]);
-const WHO93={made:["🩸","Made man"],head:["🕴️","Holding co-founder"],branch:["🏪","Branch"]};
 function v93Fix(){const V=G.v93||(G.v93={});V.q=V.q||{};V.used=V.used||{};V.hs=V.hs||[];V.n=V.n||{trip:0,job:0};V.tips=V.tips||{};V.last=V.last||{};V.seq=V.seq||0;V.log=V.log||[];V.sty=V.sty||{};return V;}
 function g93(n){try{return gender53(n)==="f";}catch(e){return false;}}
 function pro93(n){const f=g93(n);return {he:f?"she":"he",his:f?"her":"his",him:f?"her":"him",He:f?"She":"He",His:f?"Her":"His"};}
@@ -29647,6 +29590,410 @@ function bg93(n){const R=(G.recruits||{})[n];if(!R)return null;const P=BG93[R.sr
 	const pr=pro93(n);let t=["open","home","how","skill","habit","now"].map(r).join(" ").split("{n}").join(f).split("{d}").join(d);["He","His","he","his","him"].forEach(k=>t=t.split("{"+k+"}").join(pr[k]));return t.split("{himself}").join(g93(n)?"herself":"himself");}
 {const _b=bg76;bg76=function(n){try{if(!BIO25[n]&&!BIO32[n]){const t=bg93(n);if(t)return t;}}catch(e){}return _b.apply(this,arguments);};}
 /* ===== end v93 ===== */
+/* ===== v94: raids on gangs, cartels and motor clubs; the job pages rebuilt (Session 43). The owner: "raid planning the same as the heist planning
+   but a raid layout and against crews … other gangs we have an alliance with, or our own sets (raid sets, not drug corner sets) join us in the boxes
+   (gangs get a cut) … an escape with a lower chance to be caught by the gang itself if we already raided them, and a chance the cops get involved,
+   then the same escape as heists … a knowledge % (whether the gang knows it was us) … frame other gangs with their colours, but only with the right
+   materials collected … use the rat or gang intel we have, and a scouted location gives more intel and open cards at once", and the page:
+   "left the list (icon, name, type filters under each other; street, small, medium in one table, best to worst in money or % chance by clicking the
+   head), the middle the selected target card with PLAN, PLAN opens a large popup with the plan and the costs right (friendlier), Back returns …
+   and the board gets a new name, with all our planned jobs, ongoing and finished".
+   1. Raid targets, derived and never stored (RD94): the rival spots of LA (W.locs: trap, safe and front houses), boss houses, labs and clubhouses
+      in LA, the gangs and clubs of every US hub city, and the cartels' depots, labs, villas and compounds abroad. Eight raid kinds with ten intel
+      steps, six ?? jobs and ten cards each (hand-written), run on the v92 engine (they live in HSBY92, never in HS92).
+   2. The raid: intel from a scouted spot, our gang intel, our rats (known men, prisoners, our flipped sets, friendly locals) and earlier raids;
+      ally boxes (allied gangs for a cut, our own sets for a small share); if it goes wrong the cops come (the v92 chase) or the gang gives chase
+      (lower after every raid on them); THEY KNOW % rolled after; framing a rival with materials collected beforehand.
+   3. The pages: Missions › Jobs = Raids · Heists · Contracts (the old board). Left a sortable table with types stacked; middle the target card and
+      PLAN; right OUR JOBS (planned, running, done). PLAN opens the plan window: the board, the steps checklist with ⚡ FILL THE REST, the costs by group.
+   State G.v94 (v94Fix: hit {org: raids}, mat {org: {kind: day ready}}, gi {org: day studied}, bl [{d,o,f,ok}], done [{t,d,res,know,fr}], seq, log);
+   numbers V94 [PROPOSED]. ===== */
+const V94={board:3,al:3,gCut:.12,sCut:.04,alRel:40,scout:2,giStep:25,giMax:3,ratMax:2,before:1,str:2,pw:2,pwMax:10,
+	cop:{base:30,heat:.25,lethal:6,size:5,cover:.2,min:10,max:85},gang:{base:50,tier:3,before:8,ally:6,esc:.5,min:8,max:85},
+	know:{base:30,size:8,mask:8,face:10,id:4,ally:6,set:2,heavy:5,fight:15,frame:15,min:5,max:95},
+	rel:{known:-22,size:-6,war:-60,ally:5,blame:-30},out:[14,21,30,45],dmg:[.3,.5,.8,1.2],frIntel:20,study:[4500,5],matKeep:240,
+	box:30,tmod:{rtrap:3,rsafe:4,rfront:-1,rclub:5,rlab:4,rdepot:3,rboss:4,rranch:9}};
+/* the eight raid kinds: intel [name, what it tells], ?? jobs [name, skill, what it does] — hand-written */
+Object.assign(HT92,{
+rtrap:{n:"Trap houses",intel:[["Count the corner boys","How many work the door and who carries."],["Watch the re-up","The night the product comes in and the money goes out."],["Find the back door","Every trap has a way out the users never see."],["Learn the knock","How a buyer is let in, and who looks first."],["Count the guns","Who is armed, and with what."],["Learn who answers the phone","Who comes running when it goes wrong."],["Watch the patrol car","When the black-and-white rolls past, and how slowly."],["Find the alley","A car can wait in it with the lights off."],["Learn the money run","When the cash leaves, and in whose car."],["Read their walls","Their tags tell whose block this is, and whose it is not."]],
+	jobs:[["Buy a user at the door","t","He knocks, they open, we walk in behind him."],["Take the lookout off the corner","s","The street goes blind for ten minutes."],["Start a fight two blocks away","c","Their muscle runs the wrong way."],["Steal a car from their own block","d","The neighbours see a car they know."],["Cut the lights on the block","s","Their cameras die with the streetlights."],["Call in trouble on their rivals","t","Their phones ring about somebody else's war."]]},
+rsafe:{n:"Safe and count houses",intel:[["Find the house","The quiet house on a quiet street where the money sleeps."],["Watch the drop-offs","Which cars come with bags and leave without them."],["Count the counters","How many hands, how many machines."],["Learn the guard rota","Who sleeps in the house, and who sleeps on duty."],["Find the safe room","The room with the steel door behind the closet."],["Learn the pick-up day","The day the money leaves for the patron."],["Learn who protects it","Whose patrol car is never on this street."],["Map the way out","The streets a car can use at three in the morning."],["Learn the panic call","Who the counters ring, and how fast they come."],["Turn a counter","A woman who counts for them and hates it."]],
+	jobs:[["Follow a bag car home","d","The drop-off shows us the house and the door."],["Sit in the house across the street","s","A week of watching from a rented room."],["Pay a counter to leave a window open","t","One window nobody checks."],["Keep their muscle at a party","t","The best guns are drunk across town."],["Hold the street corner","c","Nobody drives in while we work."],["Jam the house's phones","s","No call leaves the house for ten minutes."]]},
+rfront:{n:"Their fronts",intel:[["Sit in the waiting room","Who works the till, and who works the back."],["Learn the closing","The minute the shutters come down."],["Find the back office","Where the day's cash is counted."],["Learn the bookkeeper","The one who carries the money to the bank."],["Count the cameras","Which ones are real."],["Learn who comes at night","The gang's men who sit in the back."],["Watch the street","Who parks outside, and who notices."],["Find the second door","The delivery door on the alley."],["Learn the bank days","When the front washes the cash."],["Read their books","What the shop earns, and what it says it earns."]],
+	jobs:[["Be a customer every day","t","By Friday the staff wave hello."],["Watch the alley","s","Somebody sees the patrol car first."],["Wait with the engine running","d","The car faces out of the lot."],["Hold the shop floor","c","Nobody picks up a phone."],["Charm the bookkeeper","t","She leaves the office door open."],["Cut the alarm line","s","The panel stays green."]]},
+rclub:{n:"Clubhouses",intel:[["Ride past on a Sunday","How many bikes, how many cars."],["Learn church night","The night they all sit in one room."],["Count the prospects","Who guards the gate and who is new."],["Find the weapons room","Where the club keeps what it sells."],["Learn the meth run","The van that brings the product from the desert."],["Learn their friends in the sheriff's office","Which deputy calls them first."],["Map the roads out","The highway, the back road, the dirt track."],["Learn the dogs","How many, and who feeds them."],["Learn the run weekend","The weekend the chapter rides out."],["Turn a hang-around","A man who wants in and will never get in."]],
+	jobs:[["Call a rival club's rally","t","Half the chapter rides to the wrong town."],["Watch the gate","s","We know when the prospects change."],["Steal a club van","d","The neighbours see their own van."],["Quiet the dogs","s","The yard stays silent."],["Hold the road","c","No bike comes back before we leave."],["Buy the hang-around","t","He opens the side gate."]]},
+rlab:{n:"Their labs",intel:[["Follow the chemicals","The truck from the chemical supplier."],["Smell the street","Where the air stings at night."],["Count the cooks","Who knows the recipe and who just stirs."],["Learn the batch day","The day the product is dry and boxed."],["Find the vents","Where the fumes go, and a way in."],["Learn the guards","How many, and how bored."],["Learn the fire risk","What burns, and what explodes."],["Map the farm roads","The roads that do not pass a farmhouse."],["Learn who buys it","The truck that takes the batch away."],["Turn a cook","A cook who wants his own lab."]],
+	jobs:[["Pose as their chemical supplier","t","Our truck is expected."],["Cut the power to the farm","s","The fans stop and the guards come out to look."],["Hold the farm road","c","Nobody drives in."],["Drive the batch out","d","A van that knows the farm roads."],["Watch the sky and the road","s","No helicopter, no patrol car."],["Pay the farmer next door","t","He saw nothing and heard nothing."]]},
+rdepot:{n:"Their warehouses",intel:[["Watch the trucks","Which trucks come full and leave empty."],["Find the stacks","Where the product sits among the legal goods."],["Learn the yard guards","Their shifts and their radios."],["Learn the customs man","Who signs their containers through."],["Count the forklifts","How fast a pallet can move."],["Map the yard's cameras","What the cameras see and what they do not."],["Learn the port police","Whose boats and cars are theirs."],["Find the rail spur","A train that leaves at dawn."],["Learn the arrival","The day the big load lands."],["Turn a yard foreman","The man who knows every pallet."]],
+	jobs:[["Book a truck on their dock","t","Our truck waits in their line."],["Hold the yard gate","c","Nobody comes in, nobody leaves."],["Drive the load out","d","A box truck that belongs in a yard."],["Kill the yard lights","s","The cameras see black."],["Pay the foreman to look away","t","His men take their break."],["Watch the port police","s","A call when the boat turns."]]},
+rboss:{n:"Bosses' houses",intel:[["Learn his day","When he leaves, and when he comes home."],["Count his bodyguards","Who sleeps in the house and who sleeps outside."],["Find the safe","Behind the painting, under the floor, in the cellar."],["Learn the walls","Cameras, dogs, the wire on the wall."],["Learn when the house is empty","The days only his men are home."],["Learn his police","Who he calls, and who calls him."],["Map the roads down","The roads out of his hills."],["Learn his cars","What chases, and how fast."],["Learn his trips","The week he is away."],["Turn his driver","A man who knows every door."]],
+	jobs:[["Charm the housekeeper","t","The kitchen door opens at eleven."],["Draw the bodyguards out","c","A fight at his club calls them away."],["Steal one of his cars","d","Through his gate in his own car."],["Cut the wire on the wall","s","The fence stops talking."],["Hold the road up the hill","c","Nobody drives up while we work."],["Pay his driver","t","He leaves the garage open."]]},
+rranch:{n:"Compounds",intel:[["Fly over it once","The walls, the towers, the strip."],["Count the sicarios","How many guns, and how many sleep."],["Learn their radio","The codes they use at night."],["Find the money room","Where the cash is stacked in plastic."],["Learn their police and soldiers","Which patrols are theirs."],["Map the roads out","The roads they watch, and the ones they do not."],["Learn their planes","What can follow, and how fast."],["Learn the feast day","The night the compound drinks."],["Find the tunnel","Every compound has one."],["Turn an accountant","The man who counts the money and fears the boss."]],
+	jobs:[["Start a fight with their rivals","c","Half their sicarios drive to the other war."],["Jam the radios","s","The towers cannot talk to the house."],["Fly the plane out","d","Our pilot lands on their strip and leaves first."],["Pay the army patrol","t","The checkpoint closes for the night."],["Hold the gate","c","Nobody inside reaches the trucks."],["Pose as their buyers","t","We arrive with a briefcase and leave with more."]]}});
+Object.assign(TAG92C,{rtrap:"iiiibiooob",rsafe:"iiiiiibooi",rfront:"iiiiiboobi",rclub:"iiiiiboboi",rlab:"iiiiiioboo",rdepot:"iiiiiiooib",rboss:"iiiiiiboob",rranch:"iiiiiooibo"});
+Object.assign(CARD92,{
+rtrap:["kit|Their door code|Bought from a runner who wants out.|900|3|","kit|A ram and a crowbar|The steel door gives on the third hit.|400|2|","id|Hoodies and bandanas, no colours|Nobody on the block can say whose boys they were.|300|2|","id|A buyer's face|One of ours buys there twice first: on the night he is a regular.|500|2|","rt|The alley car, keys in it|Out the back and gone before the porch lights come on.|700|5|","rt|The neighbour's fence|A plank already loose; over it and onto the next street.|0|3|","ev|Their own baggies|Their stamp on the bags; found later wherever we choose.|0||","ev|A shell from their last shooting|It turns up at the scene of something else.|600||","bm|The runner's phone|Every call the house made this month.|1200||","kit|The dog's dinner|The pit bull sleeps through the knock.|150|2|"],
+rsafe:["kit|The counter's spare key|Copied from the ring she leaves in her car.|3200|4|","kit|The safe room's hinges|Old hinges: a jack opens them in a minute.|2600|3|safe","id|Gas-company jackets|A leak on the street, and men in jackets at every door.|900|3|","id|Plain cars and plain faces|Nobody on the street remembers a grey sedan.|400|2|","rt|A car in the garage next door|Rented a month ago, facing out.|1800|5|","rt|The storm drain|Under the street and up two blocks away.|1200|4|","ev|Bands from their money|Their own paper bands; found later with someone else's cash.|0||","ev|The count sheet|In the counter's hand: a page that names names.|0||","bm|The landlord's arrangement|He rents to them and declares nothing.|2400||","kit|The counting machines' fuse|The machines stop; the counters stand up and look around.|500|2|"],
+rfront:["kit|The back-office key|Copied from the bookkeeper's bag.|1400|3|","kit|The safe's make and year|An old safe with an old weakness.|1100|3|safe","id|Delivery uniforms|A delivery at closing time.|500|2|","id|Gloves and caps|No prints, no faces on the tape.|200|2|","rt|The car-wash exit|Out through the brushes and onto the boulevard.|0|4|","rt|A scooter in the alley|One man and the bag, between the cars.|400|3|","ev|Their receipt book|The front's own paper, in someone else's drawer.|0||","ev|The shop's apron|Worn on the night; found later in the right car.|100||","bm|The real books|What the front washes, line by line.|2800||","kit|The recorder's plug|The tape stops at nine.|300|2|"],
+rclub:["kit|The gate's chain|Cut and wired to look whole.|600|2|","kit|The weapons room's lock|A padlock from the hardware store.|900|3|","id|A rival club's patches|They will ride to someone else's clubhouse.|1600|4|","id|Work boots and plain vests|Men who could be anyone on a highway.|300|2|","rt|The dirt track to the highway|Two miles of dust and nobody watching.|0|5|","rt|Their own bikes|Ride out on their bikes and leave them in a ditch.|0|4|","ev|A club ring|Heavy silver with the chapter's mark.|0||","ev|Their meth, still bagged|Their cook's stamp on every bag.|0||","bm|The deputy's envelope|Who in the sheriff's office takes their money.|3400||","kit|A quiet night for the dogs|The dogs eat well and sleep long.|200|2|"],
+rlab:["kit|Respirators|Nobody faints in the fumes.|2200|3|","kit|The lab's floor plan|Drawn by a cook who left.|3800|4|","id|Hazmat suits|Men in white suits look like the clean-up, not the robbery.|4100|4|","id|Farm-supply overalls|The farm expects a delivery.|600|2|","rt|The canal road|A dirt road along the water to the county road.|0|5|","rt|A crop duster at the strip|The batch leaves by air.|9800|6|","ev|Their precursor drums|Barrels with their supplier's labels.|0||","ev|A cook's notebook|Their recipe in their handwriting.|0||","bm|The county inspector|He signs their farm as clean every year.|4600||","kit|The batch scale|We weigh it there, not in the truck.|700|2|"],
+rdepot:["kit|The pallet numbers|Which pallets are not furniture.|5200|4|","kit|A forklift and a driver|We load faster than they can count.|2400|3|","id|A freight company's papers|A pick-up on paper, signed and stamped.|1800|3|","id|Port workers' tags|The yard is full of men who look like us.|1100|3|","rt|The rail spur|The load leaves on a flatcar.|0|6|","rt|A second truck, same colour|They chase the wrong one.|7200|5|","ev|A container seal|Their numbers, on someone else's crate.|0||","ev|Their pallet wrap|Stamped with their importer's name.|0||","bm|The customs man's second salary|He works for them; now he works for us too.|6800||","kit|The radio codes|We hear the guards before they hear us.|3600|3|hacker"],
+rboss:["kit|The safe's combination|The driver saw it once and remembers.|7200|5|","kit|The dog handler's words|Two words and the dogs lie down.|2100|3|","id|Gardeners' overalls|The gate opens for the garden service.|900|3|","id|His rivals' colours|He will send his men after the wrong people.|4400|5|","rt|The canyon trail|Down the hill on foot, a car at the bottom.|0|5|","rt|A boat at the marina|His men watch the roads, not the water.|8600|6|","ev|His watch|Engraved; easy to find on someone else.|0||","ev|A gun from his collection|His gun, in a crime he did not do.|0||","bm|His ledger|Who he pays, and how much.|0||","kit|The panic room's code|The room he runs to opens from outside.|5400|4|hacker"],
+rranch:["kit|Their radio codes|We hear their soldiers.|11200|4|hacker","kit|A money counter of theirs|He leaves the money room open.|16000|6|","id|Their rivals' colours|They will blame the other cartel.|6400|5|","id|Federal jackets|For one hour we are a raid.|8800|4|","rt|The road they do not watch|A ranch track to the highway.|0|6|","rt|A plane on their strip|Up before they reach the hill.|38000|8|","ev|Their weapons|Guns they bought, left where we choose.|9200||","ev|A page of their ledger|A page that names their own men.|0||","bm|The governor's share|Who in the state takes their money, on paper.|18400||","kit|A war between their rivals|Half their soldiers are somewhere else.|24000|5|"]});
+Object.assign(V92.tmod,V94.tmod);
+/* the covers and clothes that belong at a raid */
+{const add=(L,k,i,t)=>{const x=L.find(a=>a[0]===k);if(x&&x[i]!=="*")x[i]=(x[i]||"")+" "+t;};
+	add(VEH92,"fpol",9,"rtrap rsafe rclub rlab rranch");add(VEH92,"tow",9,"rdepot");add(VEH92,"parcel",9,"rfront rtrap");add(VEH92,"elec",9,"rsafe rboss rlab");add(VEH92,"armor",9,"rdepot");add(VEH92,"cater",9,"rboss");
+	add(DIS92,"cop",6,"rtrap rsafe rclub rlab rranch");add(DIS92,"hivis",6,"rdepot");add(DIS92,"utility",6,"rsafe rboss rlab");add(DIS92,"courier",6,"rfront");add(DIS92,"waiter",6,"rboss");add(DIS92,"fire",6,"rlab rdepot");add(DIS92,"suit",6,"rboss rfront");}
+/* what a raid takes home: per kind and size [loot spec, roles] (the payout is seeded per target and year, never round) */
+const RK94={rtrap:{ic:"💣",z:{0:["c:16-34k+d:@:1-2","dmml"],1:["c:28-75k+d:@:2-6+w:4-9k","ddmmml"]}},
+	rsafe:{ic:"🏩",z:{1:["c:70-190k+d:@:3-8","ddmmmli"],2:["c:320k-1.1M+d:@:12-30+w:25-60k","dddmmmmlis"]}},
+	rfront:{ic:"🏪",z:{0:["c:15-30k","dml"],1:["c:38-95k+x","dmmls"]}},
+	rclub:{ic:"🏍️",z:{1:["c:35-90k+w:18-45k+d:meth:3-7","ddmmmml"],2:["c:180k-460k+w:70k-160k+d:meth:12-30","dddmmmmmml"]}},
+	rlab:{ic:"⚗️",z:{2:["d:@:40-110+o:60k-150k+c:45k-120k","dddmmmmlh"],3:["d:@:300-700+o:400k-1M+c:400k-1.2M","ddddmmmmlh"]}},
+	rdepot:{ic:"🏭",z:{2:["d:@:120-320+c:220k-640k","dddmmmlli"],3:["d:@:700-1600+c:1.2M-3.6M+o:300k-900k","ddddmmmmlh"]}},
+	rboss:{ic:"🏰",z:{2:["c:420k-1.3M+j:120k-340k+x","dddmmmmls"],3:["c:3.8M-9.5M+g:1.1M-3.2M+j:600k-2.1M+x","dddmmmmlsh"]}},
+	rranch:{ic:"🌵",z:{3:["c:8M-24M+g:2M-6M+d:@:400-1200+x","ddddmmmmlh"]}}};
+/* the names and the two sentences, by kind ({g} the gang, {s} a street, {c} the city, {d} the district) */
+const RN94={rtrap:["The {g} trap house on {s}","The {g} door on {s}"],rsafe:["The {g} count house on {s}","The {g} safe house on {s}"],rfront:["The {g} car wash on {s}","The {g} liquor store on {s}"],
+	rclub:["The {g} clubhouse on {s}","The {g} chapter house off {s}"],rlab:["The {g} cook house off {s}","The {g} lab outside {c}"],rdepot:["The {g} warehouse on {s}","The {g} depot in the port of {c}"],
+	rboss:["The {g} shot-caller's house on {s}","The {g} plaza boss's villa above {c}"],rranch:["The {g} ranch outside {c}","The {g} compound in the hills over {c}"]};
+const RX94={rtrap:["The {g} work this house in shifts, and the door never stays shut for long. The money leaves twice a week in a car with no plates.","Users come and go all night; the boys at the door know every face. Behind the kitchen there is a room nobody uses for cooking."],
+	rsafe:["The quiet house where the {g} count the week's money. Two counters, two guns, and a car in the garage that never moves.","From the street it looks like somebody's grandmother's house. Inside, the {g} keep the cash until the patron's man comes for it."],
+	rfront:["A legal business with a till that is always too full. The {g} wash their money here and count it in the back office.","The {g} own it on paper through a cousin. Closing time is the only time the cash is all in one room."],
+	rclub:["The {g} chapter house: a bar, a yard full of bikes and a room nobody enters without a patch. They sell guns from the back and meth from the garage.","Sunday is church night, and every member is in one room. The rest of the week the prospects guard what the club sells."],
+	rlab:["The {g} cook here, far from any neighbour who could smell it. The product dries in the barn until the truck comes.","Behind a farm gate the {g} run a lab that never sleeps. A batch every week, and a guard on every road."],
+	rdepot:["Furniture, tiles, frozen fish — and between them, the {g}'s product. The yard works day and night and the guards are paid to see nothing.","Containers come in from the port and leave lighter. The {g} keep the stock here until the gangs come to buy."],
+	rboss:["The man who runs the {g} here lives behind a wall with cameras and dogs. His family is away for the season; the safe is not.","A big house, a quiet street, and a basement full of what the {g} earned this year. His bodyguards play cards in the garage."],
+	rranch:["Walls, towers and a dirt strip: the {g} keep their money where the soldiers do not come. On a feast night the guards drink with the boss.","A ranch on paper, a fortress in fact. The {g} keep cash in plastic and product in the stables."]};
+/* the cartels' home cities (the places the game has) */
+const SYNC94={ndr:["Naples","Amsterdam"],sinaloa:["Tijuana","Mexico City"],cjng:["Guadalajara","Mexico City"],bratva:["Moscow","London"],triads:["Hong Kong","Guangzhou"],yakuza:["Tokyo","Bangkok"],
+	camorra:["Naples","Madrid"],albanian:["London","Amsterdam"],blo:["Mexico City","Tijuana"],pcc:["São Paulo","Rio de Janeiro"],gulf:["Mexico City","El Paso"],serbian:["Amsterdam","Madrid"],blackaxe:["Lagos","Johannesburg"],cosa:["Palermo","Buenos Aires"]};
+const PROD94={sinaloa:"coke",cjng:"meth",bratva:"heroin",triads:"fent",yakuza:"meth",camorra:"coke",ndr:"coke",albanian:"heroin",blo:"meth",pcc:"coke",gulf:"coke",serbian:"coke",blackaxe:"heroin",cosa:"heroin"};
+/* ---------- 1. the raid targets (derived: W.locs in LA, hubs and cartels by name) ---------- */
+let RD94=[],RK94K="";
+function n94(s){const m=/^([\d.]+)([kM]?)$/.exec(s);return m?+m[1]*(m[2]==="M"?1e6:m[2]==="k"?1e3:1):0;}
+function loot94(spec,prod,f){return spec.split("+").map(x=>{const p=x.split(":");if(p[0]==="x")return {k:"x"};
+	if(p[0]==="d"){const [a,b]=p[2].split("-");return {k:"d",prod:p[1]==="@"?prod:p[1],lo:Math.max(1,Math.round(+a*f)),hi:Math.max(2,Math.round(+b*f))};}
+	let [a,b]=p[1].split("-");if(!/[kM]$/.test(a))a+=b.slice(-1);return {k:p[0],lo:Math.round(n94(a)*f),hi:Math.round(n94(b)*f)};});}
+function prodOf94(org){if(PROD94[org])return PROD94[org];const o=org34o(org);if(o&&o.kind==="biker")return "meth";const L=["coke","crack","meth","fent","heroin"];return L[hstr("p94|"+org)%L.length];}
+function str94(city,k){let st=[];try{const C=city90(city);st=streets91(C?C.units[0]:"dtla")||[];}catch(e){}if(!st.length)st=["Main Street"];return st[hstr("s94|"+k)%st.length];}
+function fill94(t,o){return t.replace(/\{(\w)\}/g,(m,k)=>o[k]!=null?o[k]:m);}
+function mk94(id,kind,s,org,city,dist,f,extra){const K=RK94[kind],Z=K.z[s]||K.z[Object.keys(K.z)[0]],o=org34o(org)||{n:(FAC[org]||{}).n||org},g=o.n,
+	st=str94(city,id),txt=fill94(RX94[kind][hstr("x94|"+id)%2],{g,s:st,c:city,d:dist?dn16(dist):city}),T={id,i:-1,s,type:kind,ic:K.ic,city,away:city!=="Los Angeles",dist:city==="Los Angeles"?dist:"",
+	loot:loot94(Z[0],prodOf94(org),f),roles:Z[1].split("").map(c=>RL92[c]).slice(0,10),txt,raid:1,org,ok:o.kind||"gang"};
+	T.n=fill94(RN94[kind][hstr("n94|"+id)%RN94[kind].length],{g,s:st,c:city});return Object.assign(T,extra||{});}
+function build94(){const out=[],la="Los Angeles",tf=t=>.75+.1*(t||2);
+	/* LA: every rival spot (its name stays ???? until it is scouted) */
+	(W.locs||[]).forEach(L=>{const kind=L.kind==="trap"?"rtrap":L.kind==="safe"?"rsafe":"rfront",s=kind==="rtrap"?(L.lvl<=2?0:1):kind==="rsafe"?(L.lvl<=2?1:2):(L.lvl<=3?0:1);
+		const T=mk94("r94_"+L.id,kind,s,L.fac,la,L.dist,.8+.1*L.lvl,{loc:L.id});const nm=L.name,BK=(BKIND[L.kind]||{n:L.kind});
+		Object.defineProperty(T,"n",{get(){return G&&G.known&&G.known[L.id]?nm:"???? — a "+String(BK.n||L.kind).toLowerCase()+" of the "+((FAC[L.fac]||{}).n||L.fac);},enumerable:true});out.push(T);});
+	/* LA: the shot-callers' houses and labs of the big gangs, the clubhouses of the motor clubs */
+	Object.entries(FAC).filter(([k,f])=>f.kind==="gang"&&f.tier>=3).forEach(([k,f])=>{const ds=DISTRICTS.filter(d=>d.pw.some(p=>p[0]===k)).sort((a,b)=>b.pw.find(p=>p[0]===k)[1]-a.pw.find(p=>p[0]===k)[1]||(a.id<b.id?-1:1));if(!ds.length)return;
+		if(f.tier>=4)out.push(mk94("r94_la_"+k+"_boss","rboss",2,k,la,ds[0].id,tf(f.tier)));out.push(mk94("r94_la_"+k+"_lab","rlab",2,k,la,ds[ds.length>1?1:0].id,tf(f.tier)));});
+	[...orgs34().values()].filter(o=>o.kind==="biker"&&o.cities.some(c=>c[0]===la)).forEach(o=>{const d=DISTRICTS[hstr("d94|"+o.id)%DISTRICTS.length];out.push(mk94("r94_la_"+o.id,"rclub",o.tier>=4?2:1,o.id,la,d.id,tf(o.tier)));});
+	/* the US hub cities: the three strongest gangs and the two strongest clubs of each */
+	HUBS.filter(h=>h.city!==la&&city90(h.city)).forEach(h=>{const here=[...orgs34().values()].filter(o=>o.cities.some(c=>c[0]===h.city)),by=(a,b)=>(b.nt||b.tier||0)-(a.nt||a.tier||0)||(a.id<b.id?-1:1);
+		here.filter(o=>o.kind==="gang").sort(by).slice(0,3).forEach(o=>{const t=o.nt||o.tier||2;out.push(mk94("r94_"+slug34(h.city)+"_"+o.id,t>=4?"rsafe":"rtrap",t>=5?2:1,o.id,h.city,"",tf(t)));});
+		here.filter(o=>o.kind==="biker").sort(by).slice(0,2).forEach(o=>{const t=o.nt||o.tier||2;out.push(mk94("r94_"+slug34(h.city)+"_"+o.id,"rclub",t>=4?2:1,o.id,h.city,"",tf(t)));});});
+	/* the cartels at home: the depot, the lab, the villa or the compound */
+	SYN.forEach(S=>{const id=S[0],rk=S[3],C=(SYNC94[id]||[]).filter(c=>city90(c));if(!C.length)return;const c2=C[1]||C[0],f=.7+rk/20;
+		out.push(mk94("r94_"+id+"_depot","rdepot",rk>=11?3:2,id,C[0],"",f));out.push(mk94("r94_"+id+"_lab","rlab",rk>=10?3:2,id,c2,"",f));
+		out.push(rk>=12?mk94("r94_"+id+"_ranch","rranch",3,id,C[0],"",f):mk94("r94_"+id+"_boss","rboss",rk>=7?3:2,id,c2,"",f));});
+	out.forEach((T,i)=>T.i=i);return out;}
+function reg94(){const k=(typeof G!=="undefined"&&G?G.seed:"")+"|"+((W&&W.locs)||[]).length;if(k===RK94K&&RD94.length)return RD94;if(!W||!W.locs||!W.locs.length)return RD94;
+	RD94.forEach(T=>{if(HSBY92[T.id]===T)delete HSBY92[T.id];});RK94K=k;try{RD94=build94();}catch(e){console.warn("v94 targets",e);RD94=[];}RD94.forEach(T=>HSBY92[T.id]=T);return RD94;}
+{const _f=v92Fix;v92Fix=function(){reg94();return _f.apply(this,arguments);};}
+function v94Fix(){G.v94=G.v94||{};const V=G.v94;["hit","mat","gi"].forEach(k=>{V[k]=V[k]||{};});["bl","done","log"].forEach(k=>{V[k]=V[k]||[];});V.seq=V.seq||0;return V;}
+function org94(T){return org34o(T.org)||{id:T.org,n:(FAC[T.org]||{}).n||T.org,em:"🔫",kind:"gang",tier:2};}
+function tier94(T){const o=org94(T);return o.nt||o.tier||2;}
+function oname94(id){const o=org34o(id);return o?o.n:(FAC[id]||{}).n||id;}
+/* ---------- 2. what we know before we start ---------- */
+function rats94(T){const out=[],o=org94(T);
+	if(!T.away&&T.dist)(W.peopleBy[T.dist+"|"+T.org]||[]).forEach(P=>{if(G.known&&G.known[P.id]&&!gone(P))out.push(["👤",P.name+" ("+RANK[P.rank].n.toLowerCase()+") talks to us"]);});
+	(G.prisoners||[]).forEach(x=>{const P=W.people.find(q=>q.id===x.id);if(P&&P.fac===T.org)out.push(["⛓️",P.name+", our prisoner, told us about their places"]);});
+	((G.v30&&G.v30.aff)||[]).forEach(a=>{if(a.f===T.org)out.push(["🤝",a.n+" (flipped to us) know their houses"]);});
+	try{if(T.away&&G.v91){locals91(T.city).forEach(l=>{if(G.v91.met[l.id]&&op91(l)>=20&&(l.f===T.org||l.rk!=="street"))out.push(["🗝️",l.n+", a friend in "+T.city+", knows the street"]);});}}catch(e){}
+	return out.slice(0,6);}
+function start94(T){const R=[],N=intelN92(T),V=v94Fix();if(T.loc&&G.known&&G.known[T.loc])R.push(["🔍 We scouted this spot",V94.scout]);
+	if(!T.away&&T.dist){const pc=intelOf(T.dist,T.org);if(pc>=V94.giStep)R.push(["📇 Our intel on the "+oname94(T.org)+" in "+dn16(T.dist)+" ("+pc+"%)",Math.min(V94.giMax,Math.floor(pc/V94.giStep))]);}
+	const rt=rats94(T);if(rt.length)R.push(["🐀 "+rt.length+" of our eyes inside",Math.min(V94.ratMax,rt.length)]);
+	if(V.hit[T.org])R.push(["⚔️ We hit the "+oname94(T.org)+" before ("+V.hit[T.org]+"×)",V94.before]);
+	const n=Math.min(N,R.reduce((s,r)=>s+r[1],0));return {n,R};}
+/* ---------- 3. the ally boxes: allied gangs (a cut) and our own sets (a small share) ---------- */
+function alCands94(T){const out=[],o=org94(T),theirs=new Set([T.org].concat(o.fac?al34(o.fac):[]));
+	[...orgs34().values()].forEach(g=>{if(g.kind!=="gang"&&g.kind!=="biker")return;if(theirs.has(g.id))return;const here=T.away?g.cities.some(c=>c[0]===T.city):(g.fac?DISTRICTS.some(d=>d.pw.some(p=>p[0]===g.fac)):g.cities.some(c=>c[0]==="Los Angeles"));if(!here)return;
+		const r=rel82(g);out.push({k:"g:"+g.id,ic:g.em||"🔫",n:g.n,t:g.nt||g.tier||2,rel:r,ok:r>=V94.alRel?"":"not allied with us (opinion "+r+", needs "+V94.alRel+")",cut:V94.gCut});});
+	((G.v30&&G.v30.aff)||[]).forEach(a=>{const there=T.away?String(a.dist)==="h:"+T.city:!String(a.dist).startsWith("h:");if(!there)return;const b=busy39(a);
+		out.push({k:"s:"+a.id,ic:"🦴",n:a.n,t:sets39(a),own:1,ok:a.f===T.org?"their own old set: they will not hit their brothers":b?"busy ("+b+")":a.mem<V39.set?"too few men":"",cut:V94.sCut});});
+	return out.sort((a,b)=>(a.ok?1:0)-(b.ok?1:0)||(b.own||0)-(a.own||0)||b.t-a.t);}
+function al94(T,p){const C=alCands94(T);return ((p&&p.al94)||[]).map(k=>C.find(c=>c.k===k)).filter(Boolean);}
+/* ---------- 4. framing: their colours, their car, their guns, their words ---------- */
+const MAT94=[["colours","🎨","Their colours",35,3,900,"Their rags, hats and tattoos-for-a-night: the witnesses see them, not us."],["car","🚗","One of their cars",25,5,6500,"Stolen from their own block and kept clean of our prints."],
+	["guns","🔫","Their guns",25,6,4200,"Bought from their own armourer: the shells match their last shootings."],["word","🗣️","Their words",15,2,600,"Their slang and a name to shout, from somebody who knows them."]];
+function frCands94(T){const o=org94(T),theirs=new Set([T.org].concat(o.fac?al34(o.fac):[]));return [...orgs34().values()].filter(g=>(g.kind==="gang"||g.kind==="biker"||g.kind==="syn")&&!theirs.has(g.id)&&
+	(T.away?g.cities.some(c=>c[0]===T.city)||(o.kind==="syn"&&g.kind==="syn"):(g.fac?DISTRICTS.some(d=>d.pw.some(p=>p[0]===g.fac)):g.cities.some(c=>c[0]==="Los Angeles")))).sort((a,b)=>(b.nt||b.tier||0)-(a.nt||a.tier||0)).slice(0,14);}
+function frIntel94(f){const V=v94Fix(),o=org34o(f);let pc=0;if(o&&o.fac)DISTRICTS.forEach(d=>{pc=Math.max(pc,intelOf(d.id,o.fac));});if(V.gi[f]!=null&&V.gi[f]<=G.t)pc=Math.max(pc,40);return pc;}
+function matCost94(f,k){const M=MAT94.find(m=>m[0]===k),o=org34o(f);return Math.round(M[5]*(.6+.2*((o&&(o.nt||o.tier))||2)));}
+function matOn94(f,k){const d=((v94Fix().mat[f])||{})[k];return d!=null&&d<=G.t;}
+function frCh94(T,p){if(!p||!p.fr94)return {v:0,R:[]};const R=[],f=p.fr94,o=org34o(f),pc=frIntel94(f);let w=0;
+	MAT94.forEach(M=>{if(p.fm94&&p.fm94[M[0]]&&matOn94(f,M[0])){w+=M[3];R.push([M[1]+" "+M[2],M[3]]);}});
+	if(!w)return {v:0,R:R.concat([["No materials of theirs collected yet: nobody will believe it",0]])};const mul=.6+.4*Math.min(1,pc/60);R.push(["Our intel on them ("+pc+"%): ×"+mul.toFixed(2),0]);let v=w*mul;
+	const t=org94(T);if(t.fac&&o&&o.fac){if(en34(t.fac).includes(o.fac)){v+=10;R.push(["They already hate each other",10]);}if(al34(t.fac).includes(o.fac)){v-=10;R.push(["They are friends: hard to believe",-10]);}}
+	return {v:clamp(Math.round(v),0,90),R};}
+/* ---------- 5. the numbers of a raid ---------- */
+function know94(T,p,mode){const K=V94.know,R=[["Base: a raid is noticed",K.base],["The size of the job",T.s*K.size]];if(!p)return {v:clamp(K.base+T.s*K.size,K.min,K.max),R};
+	if(p.dis&&p.dis.mask)R.push(["🎭 Masks",-K.mask]);if(p.dis&&p.dis.face)R.push(["🎭 Another man's face",-K.face]);
+	cOn92(T,p).forEach(c=>{if(c.k==="id")R.push([CK92.id[0]+" "+c.n,-K.id]);});
+	al94(T,p).forEach(a=>R.push([(a.own?"🦴 Our set talks a little: ":"🤝 Allies talk: ")+a.n,a.own?K.set:K.ally]));
+	if(wpn92(p)==="lethal"&&wL92(p)>=3)R.push(["Rifles: only an army raids like that",K.heavy]);
+	const F=frCh94(T,p);if(F.v)R.push(["🎨 Dressed as the "+oname94(p.fr94),-Math.round(K.frame*F.v/50)]);
+	if(mode==="fight")R.push(["A fight in the street",K.fight]);
+	return {v:clamp(Math.round(R.reduce((s,r)=>s+r[1],0)),K.min,K.max),R};}
+function cop94(T,p){const C=V94.cop,u=unit92(T),R=[["Base: shots bring sirens",C.base],["Police heat in "+place92(T).n,Math.round((G.heat[u]||0)*C.heat)],["The size of the job",T.s*C.size]];
+	if(p&&wpn92(p)==="lethal")R.push(["Lethal weapons ("+wName92(p)+")",wL92(p)*C.lethal]);if(p&&wpn92(p)==="none")R.push(["No guns: a quiet job",-6]);if(p&&p.sil)R.push(["Silencers",-5]);
+	let cv=0;try{cv=(coverOf(u)||[]).length;}catch(e){}if(cv)R.push(["Our payroll there ("+cv+")",-Math.min(20,cv*3)]);
+	return {v:clamp(Math.round(R.reduce((s,r)=>s+r[1],0)),C.min,C.max),R};}
+function gang94(T,p){const C=V94.gang,V=v94Fix(),R=[["Base: they come after us",C.base],["Their strength ("+oname94(T.org)+", tier "+tier94(T)+")",tier94(T)*C.tier]];
+	if(V.hit[T.org])R.push(["We hit them before: we know their streets ("+V.hit[T.org]+"×)",-Math.min(3,V.hit[T.org])*C.before]);
+	al94(T,p).forEach(a=>R.push(["🤝 "+a.n+" cover the retreat",-C.ally]));
+	const E=esc92(T,p).v;R.push(["Our escape ("+E+"%)",-Math.round((E-V92.escBase)*C.esc)]);
+	return {v:clamp(Math.round(R.reduce((s,r)=>s+r[1],0)),C.min,C.max),R};}
+{const _r=risk92;risk92=function(T,p){const o=_r.apply(this,arguments);if(!T||!T.raid)return o;const R=o.R.slice(),t=tier94(T);
+	R.push(["Their strength ("+oname94(T.org)+", tier "+t+")",(t-2)*V94.str]);
+	if(!T.away&&T.dist){let pw=0;try{pw=facPower(T.dist,T.org);}catch(e){}if(pw)R.push(["Their power in "+dn16(T.dist),Math.min(V94.pwMax,Math.round(pw*V94.pw))]);}
+	al94(T,p).forEach(a=>R.push([(a.own?"🦴 ":"🤝 ")+a.n,-Math.min(a.own?6:7,2+a.t)]));
+	const V=v94Fix();if(V.hit[T.org])R.push(["They expect us now ("+V.hit[T.org]+" raid"+(V.hit[T.org]>1?"s":"")+")",Math.min(6,V.hit[T.org]*2)]);
+	return {v:clamp(Math.round(R.reduce((s,r)=>s+r[1],0)),5,95),R};};}
+{const _e=esc92;esc92=function(T,p,mode){const o=_e.apply(this,arguments);if(!T||!T.raid||!p||mode==="hide")return o;const R=o.R.slice();al94(T,p).forEach(a=>R.push([(a.own?"🦴 ":"🤝 ")+a.n+" on the road",4]));
+	return {v:clamp(Math.round(R.reduce((s,r)=>s+r[1],0)),5,95),R};};}
+/* the allies and the frame cost money too */
+{const _c=costs92;costs92=function(T,p){const o=_c.apply(this,arguments);if(!p)return o;const rows=o.rows.slice();
+	if(p.fi94){let k=0;rows.forEach((r,i)=>{if(r[0]==="🔍"&&k<p.fi94){rows[i]=[r[0],r[1]+" — we knew it",0,0,1];k++;}});}
+	if(T.raid){al94(T,p).forEach(a=>{if(!a.own)rows.push(["🤝",a.n+": "+Math.round(a.cut*100)+"% of the haul (paid after)",0,0,0]);else rows.push(["🦴",a.n+": "+Math.round(a.cut*100)+"% of the haul (paid after)",0,0,0]);});}
+	const go=rows.filter(r=>r[3]).reduce((s,r)=>s+r[2],0),paid=rows.filter(r=>r[4]).reduce((s,r)=>s+r[2],0);return {rows,go,paid,all:go+paid};};}
+/* ---------- 6. planning a raid: the board holds three raids besides the heists; it starts with what we know ---------- */
+function isR94(p){const T=p&&HSBY92[p.t];return !!(T&&T.raid);}
+{const _p=plan92;plan92=function(id){const T=HSBY92[id];if(!T)return _p.apply(this,arguments);const V=v92Fix(),nR=V.pl.filter(isR94).length,nH=V.pl.length-nR,b0=V92.board;
+	if(T.raid&&nR>=V94.board){toast("Three raids on the board is the limit.");return;}if(!T.raid&&nH>=b0){toast("Three heists on the board is the limit.");return;}
+	V92.board=T.raid?nH+V94.board:nR+b0;let r;try{r=_p.apply(this,arguments);}finally{V92.board=b0;}
+	const p=planOf92(id);if(p&&!p.fi94){if(T.raid){const S=start94(T);p.al94=[];p.fr94="";p.fm94={};if(S.n>p.intel){p.intel=Math.min(intelN92(T),S.n);}if(S.n)toast("🐀 We start with "+S.n+" intel step"+(S.n>1?"s":"")+": "+S.R.map(x=>x[0].replace(/^\S+ /,"")).join(", ")+".");}
+		p.fi94=p.intel||0;}
+	return r;};}
+/* the day: a scouted step on an LA spot puts its name on our map */
+{const _d=daily92;daily92=function(day){const r=_d.apply(this,arguments);try{(G.v92.pl||[]).forEach(p=>{const T=HSBY92[p.t];if(T&&T.loc&&p.intel>0&&!G.known[T.loc]){G.known[T.loc]=1;log("ops","🔍 Found: "+T.n+".");}});}catch(e){}return r;};}
+/* ---------- 7. the hit: if it goes wrong the cops come (the heist chase) or the gang gives chase ---------- */
+{const _h=hit92;hit92=function(p,T){if(!T||!T.raid)return _h.apply(this,arguments);const roll=frac(G.seed,"hit92",p.id)*100;if(roll>=p.risk)return _h.apply(this,arguments);
+	const C=cop94(T,p);if(frac(G.seed,"cop94",p.id)*100<C.v){p.cop94=1;log("ops","🚓 "+T.n+": shots fired — the cops are coming.",true);return _h.apply(this,arguments);}
+	p.gang94=1;const Gc=gang94(T,p),lines=["The "+oname94(T.org)+" woke up before we were done. No police — their own men came."];
+	if(frac(G.seed,"gang94",p.id)*100<Gc.v){const crew=people92(p).filter(n=>n!=="Luis Virelli"),r=k=>frac(G.seed,k,p.id),hurt=crew.slice().sort((a,b)=>hstr(a+p.id)-hstr(b+p.id)).slice(0,Math.min(crew.length,1+(T.s>=2?1:0)));
+		hurt.forEach((n,i)=>{const kill=wpn92(p)!=="none"&&r("gk94"+i)<.08+tier94(T)*.03;if(kill){G.crewState[n]={st:"dead",until:1e9};lines.push("⚰️ "+n+" did not come back.");}else{G.crewState[n]={st:"hurt",until:G.t+21+Math.round(r("gh94"+i)*20)};lines.push("🩹 "+n+" was beaten badly ("+Math.round((G.crewState[n].until-G.t))+" days).");}});
+		lines.push("They caught us on the way out ("+Gc.v+"%). The haul stayed with them.");p.know94=1;end92(p,T,"gang",0,lines);return;}
+	lines.push("We got away from their cars ("+(100-Gc.v)+"%), with part of the haul.");haul92(p,T,V92.part.run,"esc",lines);};}
+/* the end: who knows, who is blamed, the allies' cut, the damage */
+function after94(p,T,res,got,lines){const V=v94Fix(),o=org94(T),day=Math.floor(G.t),mode=p.cop94&&res!=="ok"?"fight":"";
+	V.hit[T.org]=(V.hit[T.org]||0)+1;
+	if(res==="ok"||res==="esc"){const A=al94(T,p);if(A.length&&got>0){let cut=0;A.forEach(a=>{const c=Math.round(got*a.cut);cut+=c;if(!a.own){addRel82(org34o(a.k.slice(2)),V94.rel.ally);lines.push("🤝 The "+a.n+" took their "+Math.round(a.cut*100)+"%: "+money(c)+".");}
+			else{const x=((G.v30&&G.v30.aff)||[]).find(z=>"s:"+z.id===a.k);if(x){x.loy=clamp((x.loy||50)+3,0,100);x.busy39=G.t+3;}lines.push("🦴 "+a.n+" kept "+money(c)+".");}});
+			const pay=Math.min(cut,G.dirty||0);G.dirty-=pay;book14("cuts",pay);}
+		if(T.loc){G.locState[T.loc]={out:G.t+V94.out[T.s]};}if(!T.away&&T.dist){G.dmg[T.dist+"|"+T.org]=(G.dmg[T.dist+"|"+T.org]||0)+V94.dmg[T.s];lines.push("💥 The "+oname94(T.org)+" lose power in "+dn16(T.dist)+(T.loc?"; the spot is out of work for "+V94.out[T.s]+" days":"")+".");}
+		G.rep.fear=(G.rep.fear||0)+1+T.s;}
+	const K=know94(T,p,mode);let known=p.know94||frac(G.seed,"know94",p.id)*100<K.v,fr=p.fr94&&org34o(p.fr94)?p.fr94:"",fok=0;
+	if(fr){const F=frCh94(T,p);if(F.v>0){if(!known&&frac(G.seed,"fr94",p.id)*100<F.v){fok=1;}else if(!known&&frac(G.seed,"frx94",p.id)<.4)known=1;}
+		Object.keys(p.fm94||{}).forEach(k=>{if(V.mat[fr])delete V.mat[fr][k];});}
+	if(known){const d=V94.rel.known+V94.rel.size*T.s;addRel82(o,d);lines.push("🧠 The "+o.n+" know it was us ("+K.v+"%): opinion "+d+".");
+		if(rel82(o)<=V94.rel.war){try{war82(o,true);lines.push("⚔️ The "+o.n+" want war.");}catch(e){}}
+		if(o.fac&&FAC[o.fac]&&FAC[o.fac].patron){const pt=org34o(FAC[o.fac].patron);if(pt){addRel82(pt,-5);lines.push("The "+pt.n+", their patron, heard about it too.");}}}
+	else lines.push("🕶️ The "+o.n+" do not know it was us ("+(100-K.v)+"%).");
+	if(fr){const fo=org34o(fr);if(fok){lines.push("🎨 They blame the "+fo.n+".");try{if(o.fac&&fo.fac){addR16(o.fac,fo.fac,V94.rel.blame);news16("frame","🎨",fo.n+" blamed for the raid on the "+o.n,T.dist||"");}}catch(e){}V.bl.push({d:day,o:T.org,f:fr,ok:1,t:T.id});}
+		else{lines.push("🎨 Nobody believed it was the "+fo.n+".");V.bl.push({d:day,o:T.org,f:fr,ok:0,t:T.id});}if(V.bl.length>40)V.bl.shift();}
+	V.done.push({t:T.id,d:day,res,know:known?1:0,fr:fr?(fok?1:0):-1,got});if(V.done.length>60)V.done.shift();}
+{const _e=end92;end92=function(p,T,res,got,lines){if(T&&T.raid){try{after94(p,T,res,got,lines);}catch(e){console.warn("v94 after",e);}}return _e.apply(this,arguments);};}
+/* framing materials and studying a gang (paid now, ready after days) */
+function study94(f){const V=v94Fix(),o=org34o(f),t=(o&&(o.nt||o.tier))||2,c=V94.study[0]*t;if(V.gi[f]!=null){toast("Already studied.");return;}if(clean()+G.dirty<c){toast("You need "+money(c)+".");return;}
+	payAny(c);book14("heist",c);V.gi[f]=Math.floor(G.t)+V94.study[1];toast("🔍 Two men follow the "+(o?o.n:f)+" for "+V94.study[1]+" days.");rd92();}
+function mat94(f,k){const V=v94Fix(),M=MAT94.find(m=>m[0]===k);if(!M)return;if(frIntel94(f)<V94.frIntel&&!(V.gi[f]!=null&&V.gi[f]<=G.t)){toast("Learn who they are first (intel "+V94.frIntel+"%).");return;}
+	if(k==="word"&&frIntel94(f)<40){toast("Their words need someone who knows them: intel 40%.");return;}
+	V.mat[f]=V.mat[f]||{};if(V.mat[f][k]!=null){toast("Already collected.");return;}const c=matCost94(f,k);if(clean()+G.dirty<c){toast("You need "+money(c)+".");return;}
+	payAny(c);book14("heist",c);V.mat[f][k]=Math.floor(G.t)+M[4];toast(M[1]+" "+M[2]+" of the "+oname94(f)+": ready in "+M[4]+" days.");rd92();}
+/* ---------- 8. the pages: Raids and Heists side by side in one layout ---------- */
+function ui94(k){G.ui.jb94=G.ui.jb94||{};const U=G.ui.jb94;U[k]=U[k]||{so:"v",dir:-1,ty:"",w:"all",ok:"",t:""};return U[k];}
+const ST94=new Map();let ST94D=-1;
+function stat94(T){const d=Math.floor(G.t),p=planOf92(T.id);if(d!==ST94D){ST94.clear();ST94D=d;}if(!p&&ST94.has(T.id))return ST94.get(T.id);
+	const r=range92(T,p),R=risk92(T,p),nb=p?0:R.R.filter(x=>/: nobody$/.test(x[0])).reduce((a,x)=>a+x[1],0),o={lo:r[0],hi:r[1],mid:Math.round((r[0]+r[1])/2),ch:clamp(100-R.v+nb,5,95),lk:lock92(T),p};if(!p)ST94.set(T.id,o);return o;}
+function scope94(T){if(!T.away)return "la";const C=city90(T.city);return C&&C.ctry===USA23?"usa":"away";}
+function pool94(k){return k==="r"?reg94().slice():HS92.slice();}
+function list94(k){const u=ui94(k);return pool94(k).filter(T=>(u.w==="all"||scope94(T)===u.w)&&(!u.ty||T.type===u.ty)&&(!u.ok||org94(T).kind===u.ok));}
+function sort94(k,L){const u=ui94(k),S=new Map(L.map(T=>[T.id,stat94(T)])),d=u.dir;
+	return L.sort((a,b)=>{const A=S.get(a.id),B=S.get(b.id);if(!!A.lk.length!==!!B.lk.length)return A.lk.length?1:-1;
+		const v=u.so==="n"?(a.n<b.n?-1:a.n>b.n?1:0):u.so==="s"?a.s-b.s:u.so==="c"?A.ch-B.ch:A.mid-B.mid;return v*d||B.mid-A.mid;});}
+const SC94={all:["🌍","All"],la:["🌴","LA"],usa:["🇺🇸","USA"],away:["✈️","Abroad"]},OK94={gang:["🔫","Gangs"],biker:["🏍️","Motor clubs"],syn:["🌐","Cartels"]};
+function stI94(p){return p?{plan:"📋",intel:"🔍",setup:"⏳",chase:"🚨"}[p.st]||"📋":"";}
+function row94(k,T){const S=stat94(T),u=ui94(k),lk=S.lk.length,Z=V92.sz[T.s],o=T.raid?org94(T):null;
+	return `<button class="rw94 ${u.t===T.id?"on":""} ${lk?"lk":""} ${S.p?"pl":""}" data-t94="${T.id}" data-tip="${esc(T.n+"\n"+(lk?"🔒 "+S.lk.join(", "):HT92[T.type].n+" · "+Z.n+(o?" · "+o.n:"")+" · "+place92(T).n))}">
+		<span class="i94">${T.ic}</span><b>${esc(T.n)}</b><i>${o?esc(o.n)+" · ":""}${esc(place92(T).n)}</i><em class="z94">${Z.ic}</em><em class="v94">${lk?"🔒":S.p&&S.p.intel>=intelN92(T)?bigMoney(S.mid):"~"+bigMoney(S.mid)}</em><em class="c94 ${S.ch<50?"bad":S.ch>=70?"ok":""}">${lk?"—":S.ch+"%"}</em><em class="s94">${stI94(S.p)}</em></button>`;}
+function left94(k){const u=ui94(k),all=pool94(k).filter(T=>(u.w==="all"||scope94(T)===u.w)&&(!u.ok||org94(T).kind===u.ok)),L=sort94(k,list94(k)),types=[...new Set(pool94(k).map(T=>T.type))];
+	const hd=(c,l)=>`<button class="${u.so===c?"on":""}" data-so94="${c}">${l}${u.so===c?(u.dir<0?" ▼":" ▲"):""}</button>`;
+	return `<div class="lf94"><div class="fs94">${Object.entries(SC94).map(([w,[ic,l]])=>`<button class="${u.w===w?"on":""}" data-w94="${w}">${ic} ${l}</button>`).join("")}</div>
+		${k==="r"?`<div class="fs94">${[["","⚔️","All"]].concat(Object.entries(OK94).map(([a,[b,c]])=>[a,b,c])).map(([x,ic,l])=>`<button class="${u.ok===x?"on":""}" data-ok94="${x}">${ic} ${l}</button>`).join("")}</div>`:""}
+		<div class="lb94"><div class="ty94"><button class="${!u.ty?"on":""}" data-ty94=""><span>✦</span><b>All kinds</b><em>${all.length}</em></button>${types.map(t=>{const n=all.filter(T=>T.type===t).length,ic=(pool94(k).find(T=>T.type===t)||{}).ic||"•";
+			return `<button class="${u.ty===t?"on":""} ${n?"":"no"}" data-ty94="${t}"><span>${ic}</span><b>${esc(HT92[t].n)}</b><em>${n}</em></button>`;}).join("")}</div>
+		<div class="tb94"><div class="th94"><span></span>${hd("n","TARGET")}${hd("s","SIZE")}${hd("v","💰 PAYOUT")}${hd("c","🎯 CHANCE")}<span></span></div><div class="tr94">${L.map(T=>row94(k,T)).join("")}</div><div class="mo94"></div></div></div></div>`;}
+function card94(k,T){const S=stat94(T),p=S.p,Z=V92.sz[T.s],N=intelN92(T),kk=p?p.intel:0,pl=place92(T),o=T.raid?org94(T):null,lk=S.lk,V=v94Fix();
+	const kinds=[...new Set(T.loot.map(L=>L.k))].map(x=>x==="c"?"💵 cash":x==="x"?"📁 papers":FENCE92[x][0]+" "+FENCE92[x][1].toLowerCase()).join(" · ");
+	let h=`<div class="tc94 ${T.raid?"rd":""}"><span class="ti92">${T.ic}</span><em>${Z.ic} ${Z.n.toUpperCase()} · ${esc(HT92[T.type].n.toUpperCase())}${T.raid?" · RAID":""}</em><b>${esc(T.n)}</b><i>📍 ${esc(pl.n)}${pl.street?" · "+esc(pl.street):""}${T.away?" · "+esc(T.city):""}</i><p>${esc(T.txt)}</p>
+		<div class="py92"><span>${kk>=N?"PAYOUT":"?? PAYOUT"}</span><b>${money(S.lo)} – ${money(S.hi)}</b><i>${kk?esc(kinds):"rumours: "+esc(kinds)}</i></div>
+		<div class="in92">${Array.from({length:N},(_,i)=>`<i class="${i<kk?"on":p&&p.st==="intel"&&i===kk?"run":""}" data-tip="${esc(intelL92(T)[i][0]+(i<kk?": "+intelL92(T)[i][1]:""))}">${i<kk?"✔":i+1}</i>`).join("")}</div>`;
+	if(o){const r=rel82(o),st=start94(T),rt=rats94(T);h+=`<div class="og94"><span>${o.em||"🔫"}</span><b class="pn24" data-o34="${esc(o.id)}">${esc(o.n)}</b><i>tier ${tier94(T)} · opinion <b class="${r<0?"bad":r>0?"ok":""}">${r>0?"+":""}${r}</b>${V.hit[T.org]?" · raided "+V.hit[T.org]+"×":""}</i></div>
+		<div class="kn94">${st.R.length?st.R.map(x=>`<span data-tip="${esc(x[0]+": +"+x[1]+" intel step"+(x[1]>1?"s":""))}">${esc(x[0])} <b>+${x[1]}</b></span>`).join(""):`<span class="dim">We know nothing about this place yet: scout it, or find a rat.</span>`}${rt.length?ii(rt.map(x=>x[0]+" "+x[1]).join("\n")):""}</div>`;}
+	const R=risk92(T,p),E=esc92(T,p),dd=days92(T,p);
+	h+=`<div class="sg94"><div><span>🎯 CHANCE</span><b class="${S.ch<50?"bad":S.ch>=70?"ok":""}">${S.ch}%</b>${ii(R.R.filter(x=>p||!/: nobody$/.test(x[0])).map(x=>x[0]+": "+(x[1]>0?"+":"")+x[1]).join("\n")+"\nThe chance that the job itself goes right"+(p?".":", with an average crew in every place."))}</div><div><span>🏃 ESCAPE</span><b>${E.v}%</b></div>`+
+		(T.raid?`<div><span>🧠 THEY KNOW</span><b>${know94(T,p).v}%</b></div><div><span>🚓 COPS</span><b>${cop94(T,p).v}%</b></div>`:"")+`<div><span>⏳ TIME</span><b>${dd}d</b></div></div>`;
+	h+=lk.length?`<div class="pl94 lkd">🔒 ${esc(lk.join(" · "))}</div>`:`<button class="pl94 buy g" data-pl94="${T.id}">📋 ${p?"OPEN THE PLAN":"PLAN"}</button>`;
+	if(p)h+=`<div class="ps94">${stI94(p)} ${esc(stTxt94(T,p))}</div>`;
+	return h+`</div>`;}
+function stTxt94(T,p){if(!p)return "";if(p.st==="intel")return "the scouts are out until "+fmtDate(p.iEnd,1);if(p.st==="setup")return "set up — the hit on "+fmtDate(p.d1,1);if(p.st==="chase")return "it went wrong: run, fight or hide";const s=steps94(T,p),n=s.filter(x=>x.st==="ok").length;return "planning: "+n+" of "+s.filter(x=>x.st!=="opt").length+" steps ready";}
+function res94(x){return x.res==="ok"?["✔","ok","clean"]:x.res==="esc"?["🏃","wat","got away"]:x.res==="gang"?["🩸","bad","beaten by them"]:["⛓️","bad","caught"];}
+function right94(k){const V=v92Fix(),mine=V.pl.filter(p=>HSBY92[p.t]&&!!HSBY92[p.t].raid===(k==="r")),other=V.pl.filter(p=>HSBY92[p.t]&&!!HSBY92[p.t].raid!==(k==="r")),D=V.done.slice().reverse().filter(x=>HSBY92[x.t]),V4=v94Fix();
+	const blk=p=>{const T=HSBY92[p.t],s=p.st==="plan"?steps94(T,p):[],n=s.filter(x=>x.st==="ok").length,m=s.filter(x=>x.st!=="opt").length;
+		return `<button class="jb94 st-${p.st}" data-op94="${T.id}"><span>${T.ic}</span><b>${esc(T.n)}</b><i>${T.raid?"🗡️ RAID":"💎 HEIST"} · ${stI94(p)} ${esc(stTxt94(T,p))}</i>${p.st==="plan"?`<em class="pb94"><i style="transform:scaleX(${m?n/m:0})"></i></em>`:p.st==="chase"?`<em class="ch94">🚨 CHOOSE</em>`:""}</button>`;};
+	const fin=x=>{const T=HSBY92[x.t],[ic,c,t]=res94(x),y=V4.done.find(z=>z.t===x.t&&z.d===x.d);return `<div class="dn94 ${c}" data-tip="${esc(T.n+" — "+t+" on "+fmtDate(x.d,1)+(y?"\nThey "+(y.know?"know":"do not know")+" it was us."+(y.fr>=0?" The frame "+(y.fr?"held":"failed")+".":""):""))}"><span>${ic}</span><b>${esc(T.n)}</b><i>${fmtDate(x.d,1)}${y?(y.know?" · 🧠":" · 🕶️"):""}</i><em>${x.got?bigMoney(x.got):"—"}</em></div>`;};
+	const DK=D.filter(x=>!!HSBY92[x.t].raid===(k==="r")),DO=D.filter(x=>!!HSBY92[x.t].raid!==(k==="r"));
+	return `<div class="rt94"><h4>🗂️ OUR JOBS</h4><div class="bt94"><button class="btn gold" data-ga92>🏁 GETAWAY (${Object.keys(V.drv).length})</button><button class="btn gold" data-fh92>📦 HAUL ROOM (${V.hold.length})</button></div>
+		<h5>${k==="r"?"🗡️ RAIDS":"💎 HEISTS"} ON THE BOARD · ${mine.length} / ${k==="r"?V94.board:V92.board}</h5><div class="jl94">${mine.map(blk).join("")||`<p class="dim">Nothing on the board. Pick a target on the left and press PLAN.</p>`}</div>
+		${other.length?`<h5>${k==="r"?"💎 HEISTS":"🗡️ RAIDS"} ON THE BOARD · ${other.length}</h5><div class="jl94">${other.map(blk).join("")}</div>`:""}
+		<h5>✔ DONE · ${DK.length}${DO.length?` <span class="dim">(+${DO.length} ${k==="r"?"heists":"raids"})</span>`:""}</h5><div class="dl94">${DK.concat(DO).slice(0,30).map(fin).join("")||`<p class="dim">No job finished yet.</p>`}</div></div>`;}
+function page94(k){v92Fix();v94Fix();const u=ui94(k),L=sort94(k,list94(k)),V=v92Fix(),mine=V.pl.map(p=>HSBY92[p.t]).filter(T=>T&&!!T.raid===(k==="r"));
+	if(!u.t||!HSBY92[u.t]||!!HSBY92[u.t].raid!==(k==="r"))u.t=(mine[0]||L.find(T=>!lock92(T).length)||L[0]||pool94(k)[0]||{}).id||"";const T=HSBY92[u.t];
+	let h=head10("missions","Missions",k==="r"?"Raids: hit the gangs, cartels and motor clubs where they keep their money — with our own and our allies' men.":"Heists: pick a target, scout it, fill the crew and the jobs, then GO.");
+	h+=`<div class="jp94 fill79" data-fill79="jb94"><div class="cL94">${left94(k)}</div><div class="cM94">${T?card94(k,T):""}</div><div class="cR94">${right94(k)}</div></div>`;
+	return h;}
+function bind94(k){const v=$("#v-missions");if(!v||!v.querySelector(".jp94"))return;const u=ui94(k);
+	v.querySelectorAll("[data-w94]").forEach(b=>b.onclick=()=>{u.w=b.dataset.w94;rd92();});
+	v.querySelectorAll("[data-ok94]").forEach(b=>b.onclick=()=>{u.ok=b.dataset.ok94;rd92();});
+	v.querySelectorAll("[data-ty94]").forEach(b=>b.onclick=()=>{u.ty=b.dataset.ty94;rd92();});
+	v.querySelectorAll("[data-so94]").forEach(b=>b.onclick=()=>{const c=b.dataset.so94;if(u.so===c)u.dir=-u.dir;else{u.so=c;u.dir=c==="n"?1:-1;}rd92();});
+	v.querySelectorAll("[data-t94]").forEach(b=>b.onclick=()=>{u.t=b.dataset.t94;rd92();});
+	v.querySelectorAll("[data-pl94]").forEach(b=>b.onclick=()=>open94(b.dataset.pl94));
+	v.querySelectorAll("[data-op94]").forEach(b=>b.onclick=()=>{const T=HSBY92[b.dataset.op94],p=T&&planOf92(T.id);if(p&&p.st==="chase"){chase92(p.id);return;}u.t=b.dataset.op94;open94(b.dataset.op94);});
+	v.querySelectorAll("[data-ga92]").forEach(b=>b.onclick=()=>getaway92());v.querySelectorAll("[data-fh92]").forEach(b=>b.onclick=()=>fence92([]));}
+FILL79.jb94=function(el){const h=el.clientHeight;el.querySelectorAll(".cL94,.cM94,.cR94").forEach(c=>c.style.height=h+"px");
+	const tr=el.querySelector(".tr94"),mo=el.querySelector(".mo94");if(tr){const rows=[...tr.children];rows.forEach(r=>r.style.display="");tr.classList.toggle("d1",false);
+		tr.style.flex="";if(mo){mo.innerHTML="";mo.style.display="none";}if(tr.scrollHeight>tr.clientHeight+2)tr.classList.add("d1");
+		/* golden rule (v78): a list too long for the view keeps its best rows and turns the rest into name boxes on the same view */
+		if(mo&&tr.scrollHeight>tr.clientHeight+2){const H=tr.clientHeight,rh=(rows[0]?rows[0].offsetHeight:30)+2,N=rows.length;let k=0,bz=V94.box;
+			for(const z of [V94.box,26,22,20,18]){const per=Math.max(1,Math.floor((mo.parentNode.clientWidth-4+3)/(z+3)));let j=N;while(j>0&&j*rh+Math.ceil((N-j)/per)*(z+3)+16>H)j--;k=j;bz=z;if(j>=Math.min(6,N))break;}
+			mo.style.setProperty("--b94",bz+"px");
+			rows.forEach((r,i)=>{if(i<k)return;r.style.display="none";const x=document.createElement("button");x.className="bx94"+(r.classList.contains("on")?" on":"")+(r.classList.contains("lk")?" lk":"")+(r.classList.contains("pl")?" pl":"");
+				x.dataset.tip=r.dataset.tip+"\n"+((r.querySelector(".v94")||{}).textContent||"")+" · "+((r.querySelector(".c94")||{}).textContent||"");x.textContent=(r.querySelector(".i94")||{}).textContent||"•";
+				x.onclick=()=>{const T=HSBY92[r.dataset.t94];ui94(T&&T.raid?"r":"h").t=r.dataset.t94;rd92();};mo.appendChild(x);});
+			if(k<rows.length){mo.style.display="";tr.style.flex="0 0 "+(k*rh)+"px";}}else tr.style.flex="";}
+	["jl94","dl94"].forEach(c=>{const L=el.querySelector("."+c);if(!L)return;[...L.children].forEach(r=>r.style.display="");if(L.scrollHeight>L.clientHeight+2){const lim=L.getBoundingClientRect().bottom;[...L.children].forEach(r=>{if(r.getBoundingClientRect().bottom>lim+1)r.style.display="none";});}});};
+/* ---------- 9. the plan window: the board, the steps, the costs by group ---------- */
+function steps94(T,p){const N=intelN92(T),k=p.intel,J=jobsL92(T).slice(0,seen92(T,p)),c=costs92(T,p),out=[],idleAll=people92(p).every(n=>idle92(n));
+	out.push({k:"scout",ic:"🔍",n:"Scout",st:k>=N?"ok":k>=Math.ceil(N/2)?"part":"no",tab:"cards",why:k+" of "+N+" intel steps"});
+	out.push({k:"crew",ic:"👥",n:"Crew",st:p.crew.every(Boolean)&&idleAll?"ok":"no",tab:"",why:p.crew.filter(Boolean).length+" of "+p.crew.length+" places filled"});
+	out.push({k:"jobs",ic:"❔",n:"Jobs",st:!J.length||J.every((x,i)=>p.jobs[i])?"ok":J.some((x,i)=>p.jobs[i])?"part":"opt",tab:"",why:J.filter((x,i)=>p.jobs[i]).length+" of "+J.length+" jobs filled (each one lowers the risk)"});
+	out.push({k:"rides",ic:"🚐",n:"Rides",st:seats92(p)>=riders92(p)&&(p.vd||[]).every(Boolean)?(fit92(T,p)>=1?"ok":"part"):"no",tab:"rides",why:riders92(p)+" people, "+seats92(p)+" seats, "+Math.round(fit92(T,p)*100)+"% of the haul fits"});
+	out.push({k:"gear",ic:"🧰",n:"Gear",st:gear92(T,p).every(g=>g.ok)?"ok":"no",tab:"gear",why:gear92(T,p).map(g=>g.o[2]).join(", ")});
+	out.push({k:"arms",ic:"🔫",n:"Arms & clothes",st:DIS92.some(D=>p.dis&&p.dis[D[0]])?"ok":"part",tab:"arms",why:wName92(p)+"; "+(DIS92.filter(D=>p.dis&&p.dis[D[0]]).map(D=>D[2].toLowerCase()).join(", ")||"no disguise")});
+	out.push({k:"esc",ic:"🏁",n:"Escape",st:(p.vd||[])[0]&&esc92(T,p).v>=45?"ok":(p.vd||[])[0]?"part":"no",tab:"esc",why:"escape "+esc92(T,p).v+"%"});
+	if(T.raid){const A=al94(T,p);out.push({k:"ally",ic:"🤝",n:"Allies",st:A.length?"ok":"opt",tab:"ally",why:A.length?A.map(a=>a.n).join(", "):"optional: allied gangs or our own sets"});
+		out.push({k:"frame",ic:"🎨",n:"Frame",st:p.fr94&&frCh94(T,p).v>0?"ok":"opt",tab:"frame",why:p.fr94?"dressed as the "+oname94(p.fr94)+": "+frCh94(T,p).v+"% they believe it":"optional: blame another gang"});}
+	out.push({k:"money",ic:"💸",n:"Money",st:clean()+G.dirty>=c.go?"ok":"no",tab:"",why:money(c.go)+" at GO"});return out;}
+function fill94x(T,p){const used=new Set(people92(p)),pick=(f)=>{const c=G.crew.filter(n=>n!=="Luis Virelli"&&!used.has(n)&&crewStatus(n)==="idle").sort((a,b)=>f(b)-f(a))[0];if(c)used.add(c);return c||"";};let n=0;
+	p.crew.forEach((x,i)=>{if(!x){const m=pick(m=>hSkill(m,p.rl[i]));if(m){p.crew[i]=m;n++;}}});
+	jobsL92(T).slice(0,seen92(T,p)).forEach((J,i)=>{if(!p.jobs[i]){const m=pick(m=>skill92(m,J[1]));if(m){p.jobs[i]=m;n++;}}});
+	p.veh=p.veh||{};let g=0;while(seats92(p)<riders92(p)&&g++<12){p.veh.sedan=(p.veh.sedan||0)+1;sync92(p);}g=0;while(fit92(T,p)<1&&nV92(p)<8&&g++<8){p.veh.van=(p.veh.van||0)+1;sync92(p);}
+	while(seats92(p)<riders92(p)&&g++<20){p.veh.suv=(p.veh.suv||0)+1;sync92(p);}sync92(p);
+	(p.vd||[]).forEach((x,i)=>{if(!x){const m=pick(m=>(G.v92.drv[m]||0)*10+skill92(m,"d"));if(m){p.vd[i]=m;n++;}}});sync92(p);
+	EQ92.forEach(P=>{const cur=eqOpt92(P[0],(p.eq||{})[P[0]])||P[3][0];if(eqOk92(T,p,cur)){const o=P[3].find(o=>!eqOk92(T,p,o));if(o){p.eq[P[0]]=o[0];n++;}}});
+	if(!DIS92.some(D=>p.dis&&p.dis[D[0]])){p.dis=p.dis||{};p.dis.mask=true;n++;}
+	return n;}
+function cost94(T,p){const c=costs92(T,p),r=range92(T,p),R=risk92(T,p),E=esc92(T,p),dd=days92(T,p),ft=fit92(T,p),H=heat92(T,p,"run"),W=worth92(T)||1,u=ui94(T.raid?"r":"h");
+	const fences=vals92(T).reduce((s,x)=>s+(x.k==="c"||x.k==="x"?0:x.v*FENCE92[x.k][3]),0),fr=fences/W,hs=T.away?home92(T,p,lootVol92(T,p)*ft):0,ac=T.raid?al94(T,p).reduce((s,a)=>s+a.cut,0):0,net=v=>Math.round(v*ft*(1-fr)*(1-V92.cut-ac))-hs;
+	const vi=new Set(VEH92.map(V=>V[1]).concat(AFT92.map(A=>A[1]))),di=new Set(DIS92.map(D=>D[1])),ci=new Set(Object.values(CK92).map(x=>x[0])),ti=new Set(TRV92.map(t=>t[1]).concat(SHIP92.map(s=>s[1]))),ei=new Set(ESC92.map(E=>E[1]));
+	const grp=(r,i)=>i===0?"plan":r[0]==="🔍"?"intel":/^The gear/.test(r[1])?"gear":r[0]==="❔"||r[0]==="🧑‍✈️"?"ppl":r[0]==="🤝"||r[0]==="🦴"?"ally":(r[0]==="🔫"||r[0]==="⚡")&&/^Weapons/.test(r[1])?"arms":ti.has(r[0])?"trv":ei.has(r[0])&&/fuel/.test(r[1])?"esc":vi.has(r[0])?"veh":di.has(r[0])?"arms":ci.has(r[0])?"cards":"plan";
+	const GN=[["plan","📋","Planning"],["intel","🔍","Intel"],["ppl","👥","People's jobs and drivers"],["veh","🚐","Vehicles"],["gear","🧰","Gear"],["cards","🃏","From the cards"],["arms","🔫","Weapons and clothes"],["trv","✈️","Travel"],["esc","🏁","Escape"],["ally","🤝","Allies (a share after)"]];
+	const by={};c.rows.forEach((x,i)=>{const g=grp(x,i);(by[g]=by[g]||[]).push(x);});
+	const ring=(ic,l,v,bad,tip,cls)=>`<div class="rg94 ${cls||""}" data-tip="${esc(tip)}"><span>${ic} ${l}</span><b class="${bad?"bad":""}">${v}</b></div>`;
+	const tip=X=>X.R.map(x=>x[0]+": "+(x[1]>0?"+":"")+x[1]).join("\n");
+	let h=`<div class="sm94"><div class="pf94 ${net(r[0])-c.all<0?"bad":"ok"}"><span>${p.intel>=intelN92(T)?"PROFIT":"?? PROFIT"}</span><b>${money(net(r[0])-c.all)} – ${money(net(r[1])-c.all)}</b><i>payout ${money(r[0])} – ${money(r[1])}; after fences, the crew's ${Math.round(V92.cut*100)}%${ac?", the allies' "+Math.round(ac*100)+"%":""}${hs?", shipping":""}${ft<1?" · only "+Math.round(ft*100)+"% fits in the vehicles":""}</i></div>
+		<div class="rr94">${ring("🎯","CHANCE",(100-R.v)+"%",R.v>=50,tip(R)+"\nThe chance that the job itself goes right.")}${ring("🏃","ESCAPE",E.v+"%",E.v<40,tip(E)+"\nIf it goes wrong: run, fight or hide, with the moves we have.")}
+		${T.raid?ring("🚓","COPS COME",cop94(T,p).v+"%",cop94(T,p).v>=50,tip(cop94(T,p))+"\nIf it goes wrong: the cops come (the chase) — or the gang comes after us.")+ring("🏴","THEIR CHASE",gang94(T,p).v+"%",gang94(T,p).v>=50,tip(gang94(T,p))+"\nThe chance their own men catch us on the way out, when no police come.")+ring("🧠","THEY KNOW",know94(T,p).v+"%",know94(T,p).v>=50,tip(know94(T,p))+"\nRolled after the job: if they know, their opinion falls and they may want war."):""}
+		${ring("⏳","TIME",dd+" day"+(dd>1?"s":""),0,"From GO to the hit.")}${ring("🔥","HEAT IF WRONG","+"+H.v,H.v>=30,tip(H))}</div></div>
+		<h4>💸 THE BILL ${ii("Grouped: click a line to see what is in it. Intel is paid when the scouts go out; the rest at GO. Allies take their share of the haul after the job.")}</h4><div class="bl94">`;
+	GN.forEach(([g,ic,l])=>{const X=by[g];if(!X)return;const s=X.reduce((a,x)=>a+x[2],0),op=u.og===g;h+=`<button class="gl94 ${op?"on":""}" data-og94="${g}"><span>${ic}</span><b>${l}</b><i>${X.length}</i><em>${g==="ally"?Math.round(ac*100)+"% after":money(s)}</em></button>${op?`<div class="gi94">${X.map(x=>`<div class="${x[4]?"pd":""}"><span>${x[0]}</span><b>${esc(x[1])}</b><i>${x[2]?money(x[2]):g==="ally"?"after":"—"}${x[4]?" ✔":""}</i></div>`).join("")}</div>`:""}`;});
+	h+=`</div><div class="tt94"><div><span>PAID AT GO</span><b>${money(c.go)}</b></div><div><span>ALREADY PAID</span><b>${money(c.paid)}</b></div><div class="all"><span>TOTAL</span><b>${money(c.all)}</b></div></div>`;
+	return h;}
+function rtab94(T,p,u,ro){const dis=ro?"disabled":"";if(u.rk==="ally"){const C=alCands94(T),on=new Set(p.al94||[]);
+		return `<div class="rw92"><b class="lb92">🤝 THE ALLY BOXES · ${on.size} / ${V94.al}</b>${ii("Allied gangs (opinion "+V94.alRel+" or more) and our own flipped sets in this city can join the raid. Each one lowers the risk, covers the retreat and keeps their chase off us; an allied gang takes "+Math.round(V94.gCut*100)+"% of the haul and talks a little (THEY KNOW +"+V94.know.ally+"), our own set keeps "+Math.round(V94.sCut*100)+"%. A gang never hits its own friends. [PROPOSED]")}</div>
+			<div class="ag94">${C.length?C.map(a=>`<button class="al94 ${on.has(a.k)?"on":""} ${a.ok&&!on.has(a.k)?"no":""}" data-al94="${a.k}" ${dis||(a.ok&&!on.has(a.k))||(!on.has(a.k)&&on.size>=V94.al)?"disabled":""} data-tip="${esc(a.n+(a.own?" — our set ("+a.t+" set"+(a.t>1?"s":"")+")":" — tier "+a.t+", opinion "+a.rel)+(a.ok?"\n✖ "+a.ok:"\nRisk −"+Math.min(a.own?6:7,2+a.t)+", escape +4, their chase −"+V94.gang.ally+", share "+Math.round(a.cut*100)+"%"))}"><span>${a.ic}</span><b>${esc(a.n)}</b><i>${a.own?"🦴 ours":"tier "+a.t+" · "+(a.rel>0?"+":"")+a.rel}</i><em>${a.ok?"✖":Math.round(a.cut*100)+"%"}</em></button>`).join(""):`<span class="dim">Nobody here could join us: make allies (opinion ${V94.alRel}+) or flip a set in this city.</span>`}</div>`;}
+	const F=frCands94(T),f=p.fr94,fo=f?org34o(f):null,pc=f?frIntel94(f):0,V=v94Fix(),FC=frCh94(T,p);
+	let h=`<div class="rw92"><b class="lb92">🎨 FRAME</b><button class="c92 ${!f?"on":""}" data-fr94="" ${dis}>Nobody</button>${F.map(o=>`<button class="c92 ${f===o.id?"on":""}" data-fr94="${o.id}" ${dis} data-tip="${esc(o.n+" — our intel "+frIntel94(o.id)+"%")}">${o.em||"🔫"} ${esc(o.n)}</button>`).join("")}${ii("Dress as another gang and they take the blame: the "+oname94(T.org)+" turn on them and THEY KNOW falls. It only works with their materials, collected before the job, and with intel on them ("+V94.frIntel+"%+; their words need 40%). If they see through it, they may learn it was us. [PROPOSED]")}</div>`;
+	if(fo){const st=V.gi[f];h+=`<div class="rw92"><span class="sp92">📇 our intel on the ${esc(fo.n)}: ${pc}%</span>${pc<V94.frIntel?(st?`<span class="sp92">🔍 our men follow them until ${fmtDate(st,1)}</span>`:`<button class="c92" data-st94="${f}" ${dis}>🔍 STUDY THEM · ${money(V94.study[0]*((fo.nt||fo.tier)||2))} · ${V94.study[1]}d</button>`):""}<span class="sp92 ${FC.v<30?"bad":""}">🎨 they believe it: ${FC.v}%</span>${FC.R.length?ii(FC.R.map(x=>x[0]+(x[1]?": "+(x[1]>0?"+":"")+x[1]:"")).join("\n")):""}</div>
+		<div class="ag94">${MAT94.map(M=>{const d=((V.mat[f])||{})[M[0]],rd=d!=null&&d<=G.t,on=p.fm94&&p.fm94[M[0]];
+			return rd?`<button class="al94 mt ${on?"on":""}" data-fm94="${M[0]}" ${dis} data-tip="${esc(M[6]+"\nCollected. Weight "+M[3]+". Used up by the raid.")}"><span>${M[1]}</span><b>${esc(M[2])}</b><i>ready ✔</i><em>${on?"USED":"USE"}</em></button>`:
+				d!=null?`<span class="al94 mt no"><span>${M[1]}</span><b>${esc(M[2])}</b><i>ready ${fmtDate(d,1)}</i><em>⏳</em></span>`:
+				`<button class="al94 mt" data-mt94="${M[0]}" ${dis||(pc<(M[0]==="word"?40:V94.frIntel))?"disabled":""} data-tip="${esc(M[6]+"\nCollect: "+money(matCost94(f,M[0]))+", "+M[4]+" days. Weight "+M[3]+(pc<(M[0]==="word"?40:V94.frIntel)?"\n✖ needs intel "+(M[0]==="word"?40:V94.frIntel)+"% on them":""))}"><span>${M[1]}</span><b>${esc(M[2])}</b><i>${money(matCost94(f,M[0]))} · ${M[4]}d</i><em>COLLECT</em></button>`;}).join("")}</div>`;}
+	return h;}
+function board94(T){const p=planOf92(T.id);let h=board92(T);if(!T.raid||!p)return h;const u=ui94("r"),ro=p.st!=="plan",i=h.indexOf('<div class="ch92s">');if(i<0)return h;
+	const m=h.slice(i).match(/<div class="tk92">[\s\S]*?<\/div>/);if(!m)return h;const A=al94(T,p),btn=(k,l)=>`<button class="${u.rk===k?"on":""}" data-rk94="${k}">${l}</button>`;
+	const extra=btn("ally","🤝 Allies "+A.length+"/"+V94.al)+btn("frame","🎨 Frame"+(p.fr94?" ✔":""));
+	if(u.rk==="ally"||u.rk==="frame"){const tabs=m[0].replace(/ class="on"/g,' class=""').replace(/<\/div>$/,extra+"</div>");return h.slice(0,i)+`<div class="ch92s">`+tabs+rtab94(T,p,u,ro)+`</div>`;}
+	return h.slice(0,i)+h.slice(i).replace(m[0],m[0].replace(/<\/div>$/,extra+"</div>"));}
+function ck94(T,p){const S=steps94(T,p);return `<div class="ck94">${S.map((s,i)=>`<button class="sp94 ${s.st}" data-sp94="${s.tab}" data-tip="${esc(s.n+": "+s.why)}"><span>${s.st==="ok"?"✔":s.st==="no"?"✖":s.st==="part"?"◐":"○"}</span>${s.ic} ${esc(s.n)}</button>${i<S.length-1?"<i>›</i>":""}`).join("")}
+	${p.st==="plan"?`<button class="btn gold fl94" data-fl94 data-tip="Fill every empty place with the best free person, add cars and vans until everyone and the haul fit, pick gear that fits the crew, and masks if nobody wears a disguise.">⚡ FILL THE REST</button>`:""}</div>`;}
+function body94(T){const p=planOf92(T.id);return `<div class="pw94">${ck94(T,p)}<div class="pg94"><div class="pm94">${board94(T)}</div><div class="pc94">${cost94(T,p)}</div></div></div>`;}
+function foot94(T){const p=planOf92(T.id),w=p.st==="plan"?why92(T,p):[];return `<button class="btn" data-bk94>◀ BACK</button><span class="gr94"></span>`+
+	(p.st==="plan"?`<button class="buy r" data-dp94>TEAR DOWN</button><button class="buy g big15" data-go94 ${w.length?`data-tip="${esc(w.join("\n"))}"`:""}>GO${w.length?" · "+esc(w[0]):""}</button>`:p.st==="chase"?`<button class="buy r big15" data-cx94>🚨 RUN, FIGHT OR HIDE</button>`:`<span class="sp92">${stI94(p)} ${esc(stTxt94(T,p))}</span>`);}
+function open94(id,redraw){const T=HSBY92[id];if(!T)return;if(!planOf92(id)){plan92(id);if(!planOf92(id))return;}const p=planOf92(id),Z=V92.sz[T.s];
+	pop62("pl94",{ic:T.ic,kick:(T.raid?"RAID":"HEIST")+" · "+Z.n.toUpperCase()+" · "+HT92[T.type].n.toUpperCase()+(T.raid?" · "+org94(T).n.toUpperCase():""),title:esc(T.n),body:body94(T),foot:foot94(T),w:2440,cls:"pl94p"},!!redraw);
+	const m=$("#modal");m.querySelector(".pl94p").dataset.t94=id;bindP94(m,T,p);}
+function bindP94(m,T,p){const ro=p.st!=="plan",ku=T.raid?"r":"h",u=ui94(ku),U=ui92(),q=s=>m.querySelectorAll(s);
+	const bk=m.querySelector("[data-bk94]");if(bk)bk.onclick=()=>{const x=$("#alClose");if(x)x.click();};
+	const dp=m.querySelector("[data-dp94]");if(dp)dp.onclick=()=>{$("#modal").classList.remove("on");drop92(T.id);};
+	const g=m.querySelector("[data-go94]");if(g)g.onclick=()=>{go92(T.id);const b=$("#modal [data-gn92='0']");if(b)b.addEventListener("click",()=>{CLOSE32=1;},true);};
+	const cx=m.querySelector("[data-cx94]");if(cx)cx.onclick=()=>chase92(p.id);
+	const fl=m.querySelector("[data-fl94]");if(fl)fl.onclick=()=>{const n=fill94x(T,p);toast(n?"⚡ "+n+" place"+(n>1?"s":"")+" filled.":"Nothing left to fill.");rd92();};
+	q("[data-sp94]").forEach(b=>b.onclick=()=>{const t=b.dataset.sp94;if(!t)return;if(t==="ally"||t==="frame")u.rk=t;else{U.k=t;u.rk="";}rd92();});
+	q("[data-og94]").forEach(b=>b.onclick=()=>{u.og=u.og===b.dataset.og94?"":b.dataset.og94;rd92();});
+	q("[data-tk92]").forEach(b=>b.onclick=()=>{U.k=b.dataset.tk92;u.rk="";rd92();});q("[data-rk94]").forEach(b=>b.onclick=()=>{u.rk=b.dataset.rk94;rd92();});
+	q("[data-sc92]").forEach(b=>b.onclick=()=>scout92(b.dataset.sc92));q("[data-ga92]").forEach(b=>b.onclick=()=>getaway92());
+	q("[data-pk92]").forEach(b=>b.onclick=()=>plan92(b.dataset.pk92));
+	if(ro)return;const used=()=>people92(p),put=(arr,i,n)=>{if(n&&used().includes(n)&&arr[i]!==n){toast("One person, one place.");rd92();return;}arr[i]=n;sync92(p);rd92();};
+	q("[data-cr92]").forEach(s=>s.onchange=()=>put(p.crew,+s.dataset.cr92,s.value));q("[data-jb92]").forEach(s=>s.onchange=()=>put(p.jobs,+s.dataset.jb92,s.value));q("[data-vd92]").forEach(s=>s.onchange=()=>put(p.vd,+s.dataset.vd92,s.value));
+	q("[data-xa92]").forEach(b=>b.onclick=()=>{p.rl.push(b.dataset.xa92);p.crew.push("");rd92();});
+	q("[data-xr92]").forEach(b=>b.onclick=e=>{e.stopPropagation();const i=+b.dataset.xr92;if(i<base92(T).length)return;p.rl.splice(i,1);p.crew.splice(i,1);rd92();});
+	q("[data-vh92]").forEach(b=>b.onclick=()=>{const [k,d]=b.dataset.vh92.split(":");p.veh[k]=clamp((p.veh[k]||0)+(+d),0,6);if(nV92(p)<1)p.veh[k]=1;sync92(p);rd92();});
+	q("[data-eq92]").forEach(b=>b.onclick=()=>{const [a,o]=b.dataset.eq92.split(":");p.eq[a]=o;rd92();});q("[data-dm92]").forEach(b=>b.onclick=()=>{p.dump=p.dump?0:1;rd92();});
+	q("[data-tv92]").forEach(b=>b.onclick=()=>{p.trv=b.dataset.tv92;rd92();});q("[data-sh92]").forEach(b=>b.onclick=()=>{p.ship=b.dataset.sh92;rd92();});
+	q("[data-ld92]").forEach(b=>b.onclick=()=>{p.load=+b.dataset.ld92;rd92();});q("[data-ds92]").forEach(b=>b.onclick=()=>{const k=b.dataset.ds92;p.dis[k]=!p.dis[k];rd92();});
+	q("[data-ms92]").forEach(b=>b.onclick=()=>{const k=b.dataset.ms92;p.ms[k]=!p.ms[k];rd92();});q("[data-cd92]").forEach(b=>b.onclick=()=>{const k=b.dataset.cd92;p.cd=p.cd||{};p.cd[k]=!p.cd[k];rd92();});
+	q("[data-wp92]").forEach(b=>b.onclick=()=>{p.wpn=b.dataset.wp92;if(p.wpn==="lethal")p.load=Math.max(1,p.load||1);else p.sil=0;rd92();});q("[data-sl92]").forEach(b=>b.onclick=()=>{p.sil=p.sil?0:1;rd92();});
+	q("[data-af92]").forEach(b=>b.onclick=()=>{p.aft=b.dataset.af92;if(p.aft!=="hide"&&p.evk)delete p.evk.car;rd92();});q("[data-ek92]").forEach(b=>b.onclick=()=>{const k=b.dataset.ek92;p.evk=p.evk||{};p.evk[k]=!p.evk[k];rd92();});
+	q("[data-al94]").forEach(b=>b.onclick=()=>{const k=b.dataset.al94;p.al94=p.al94||[];if(p.al94.includes(k))p.al94=p.al94.filter(x=>x!==k);else if(p.al94.length<V94.al)p.al94.push(k);rd92();});
+	q("[data-fr94]").forEach(b=>b.onclick=()=>{p.fr94=b.dataset.fr94;p.fm94={};rd92();});q("[data-st94]").forEach(b=>b.onclick=()=>study94(b.dataset.st94));
+	q("[data-mt94]").forEach(b=>b.onclick=()=>mat94(p.fr94,b.dataset.mt94));q("[data-fm94]").forEach(b=>b.onclick=()=>{const k=b.dataset.fm94;p.fm94=p.fm94||{};p.fm94[k]=!p.fm94[k];rd92();});}
+/* every redraw of the heists engine also redraws an open plan window */
+{const _r=rd92;rd92=function(keep){const pw=$("#modal.on .pl94p");if(pw){const id=pw.dataset.t94;try{if(planOf92(id))open94(id,1);else $("#modal").classList.remove("on");}catch(e){console.warn("v94 plan",e);}}return _r.apply(this,arguments);};}
+/* ---------- 10. Missions › Jobs = Raids · Heists · Contracts (the old board) ---------- */
+extPage26("missions","Raids",()=>page94("r"),()=>bind94("r"));
+extPage26("missions","Heists",()=>page94("h"),()=>bind94("h"));
+{const m=merged26("missions","Jobs");if(m&&!m[1].includes("Raids"))m[1].splice(0,m[1].length,...["Raids","Heists"].concat(m[1].filter(x=>x!=="Raids"&&x!=="Heists")));OLDSUB26["missions|Raids"]="Jobs";}
+Object.assign(ICON26,{Raids:"🗡️",Now:"📜"});
+TILE26["missions|Raids"]=()=>{const V=G.v92||{pl:[]},R=(V.pl||[]).filter(isR94),c=R.some(p=>p.st==="chase");return [R.length?R.length+" planned":"",c,c?"a raid went wrong":"raids on the board"];};
+{const _t=tiles26;tiles26=function(t,m,cur){let h=_t.apply(this,arguments);if(h&&t==="missions"){h=h.split("<b>Now</b>").join("<b>Contracts</b>").split("<b>Board</b>").join("<b>Contracts</b>");}return h;};}
+{const _mg=manage;manage=function(tab,sub){if(tab==="missions"&&(sub==="Board"||sub==="Raid"))sub="Raids";if(tab==="missions"&&sub==="Contracts")sub="Now";return _mg.call(this,tab,sub);};}
+TUTOR["missions|Raids"]="Raids hit the gangs, the cartels and the motor clubs where they keep their money: trap houses, count houses, fronts, clubhouses, labs, warehouses, bosses' houses, compounds — in LA, in the US cities and abroad.\nLEFT the targets: the kinds stacked, LA / USA / abroad and gangs / clubs / cartels on top; click a column head to sort by payout or chance. MIDDLE the target and what we already know (a scouted spot, our gang intel, rats inside, earlier raids give intel steps at once). PLAN opens the plan window: the crew, the ?? jobs, the cars, the gear, weapons and clothes, the escape, 🤝 ALLIES (allied gangs for a cut, our own sets) and 🎨 FRAME (dress as another gang, with their materials collected first). ⚡ FILL THE REST fills what is empty.\nIf it goes wrong the cops come (the chase) or their own men do — less after every raid on them. Afterwards they roll THEY KNOW.\nTip: raid the same gang twice and their chase gets weaker; frame their worst enemy and they fight each other.";
+TUTOR["missions|Heists"]="LEFT the targets in one table, every size together: the kinds stacked, LA / USA / abroad on top; click a column head to sort by payout or chance. MIDDLE the target card and PLAN. The plan window: the board (crew above, ?? jobs below, the tabs for cards, rides, job vehicles, gear, weapons, clothes, escape, after the job, travel), the steps on top (✔ ready, ◐ half, ✖ missing; click one to jump there), ⚡ FILL THE REST, and the bill by group on the right. ◀ BACK returns to the page. RIGHT our jobs: on the board, and done.";
+TUTOR["missions|Jobs"]="Jobs: 🗡️ Raids on the gangs, cartels and motor clubs; 💎 Heists on banks, casinos, vaults and the rest; 📜 Contracts — the old board: offers, envelopes and contracts, the teams on the way.";
+/* ---------- 11. state ---------- */
+{const _n=newState;newState=function(){const S=_n.apply(this,arguments);try{S.v94={hit:{},mat:{},gi:{},bl:[],done:[],seq:0,log:[]};}catch(e){}return S;};}
+{const _u=upgrade;upgrade=function(){const r=_u.apply(this,arguments);try{v94Fix();}catch(e){}return r;};}
+try{if(typeof G!=="undefined"&&G)v94Fix();}catch(e){}
+/* ===== end v94 ===== */
 
 
 
@@ -31954,6 +32301,84 @@ h3.tt82 .ic82w{margin-left:auto;display:inline-flex;gap:6px}
 .qe93{display:grid;grid-template-columns:1fr 1fr;gap:6px}.qe93 div{padding:6px 9px;border-radius:8px;border:1px solid rgba(216,180,90,.3);background:rgba(0,0,0,.25)}
 .qe93 b{display:block;font-size:12.5px}.qe93 i{font-style:normal;font-size:11.5px;color:#c9b48a}.qe93 div.on{border-color:#8fbf4a;background:rgba(80,110,40,.45)}
 /* end v93 css */
+/* v94: raids, and the job pages rebuilt */
+.jp94{display:grid;grid-template-columns:minmax(0,820px) minmax(0,1fr) 480px;gap:14px;min-height:560px}
+.jp94>div{min-height:0;overflow:hidden;border:1px solid rgba(216,180,90,.35);border-radius:10px;background:rgba(10,8,6,.55);padding:10px;display:flex;flex-direction:column}
+.lf94{display:flex;flex-direction:column;min-height:0;flex:1;gap:6px}
+.fs94{display:flex;gap:4px}
+.fs94 button{flex:1;padding:6px 4px;border:1px solid rgba(216,180,90,.4);background:rgba(0,0,0,.35);color:#e9dcc0;border-radius:6px;cursor:pointer;font-size:13px}
+.fs94 button.on{background:#7a1f1f;border-color:#d8b45a;color:#fff;font-weight:700}
+.lb94{flex:1;min-height:0;display:grid;grid-template-columns:200px 1fr;gap:8px}
+.ty94{display:flex;flex-direction:column;gap:3px;overflow:hidden}
+.ty94 button{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:6px;padding:5px 8px;border:1px solid rgba(216,180,90,.25);background:rgba(0,0,0,.3);color:#efe4cc;border-radius:7px;cursor:pointer;text-align:left}
+.ty94 button span{font-size:16px}.ty94 button b{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ty94 button em{font-style:normal;font-size:11px;color:#c9b48a}
+.ty94 button.on{background:rgba(122,31,31,.6);border-color:#d8b45a}.ty94 button.no{opacity:.45}
+.tb94{display:flex;flex-direction:column;min-height:0}
+.th94,.rw94{display:grid;grid-template-columns:28px minmax(0,1fr) 34px 92px 70px 24px;gap:6px;align-items:center}
+.th94{padding:0 8px 4px;border-bottom:1px solid rgba(216,180,90,.45)}
+.th94 button{background:none;border:0;color:#e8c766;font-size:11px;letter-spacing:.08em;cursor:pointer;text-align:left;padding:2px 0;font-weight:700}
+.th94 button.on{color:#fff;text-decoration:underline}
+.tr94{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:2px;padding-top:4px}
+.rw94{padding:3px 8px;border:1px solid rgba(216,180,90,.14);background:rgba(0,0,0,.26);color:#efe4cc;border-radius:6px;cursor:pointer;text-align:left;grid-template-rows:auto auto}
+.rw94 .i94{grid-row:1/3;font-size:18px;text-align:center}.rw94>b{grid-column:2;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rw94>i{grid-column:2;grid-row:2;font-style:normal;font-size:10.5px;color:#c9b48a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rw94>em{grid-row:1/3;font-style:normal;font-size:12.5px;text-align:right}.rw94>b{grid-row:1}.rw94 .i94{grid-column:1}.rw94 .z94{grid-column:3}.rw94 .v94{grid-column:4}.rw94 .c94{grid-column:5}.rw94 .s94{grid-column:6}.rw94 .z94{text-align:center;font-size:15px}.rw94 .v94{color:#ffd970}.rw94 .c94{color:#e9dcc0}.rw94 .c94.ok{color:#9fc96a}.rw94 .c94.bad{color:#ff8a72}
+.rw94.on{border-color:#d8b45a;background:rgba(122,31,31,.55)}.rw94.lk{opacity:.5}.rw94.pl{border-color:#6f8f3a}
+.tr94.d1 .rw94{padding:1px 8px}.tr94.d1 .rw94>i{display:none}.tr94.d1 .rw94 .i94{font-size:14px}
+.mo94{font-size:11.5px;color:#c9b48a;text-align:center;min-height:14px;padding-top:3px}
+.cM94{align-items:center;justify-content:center}
+.tc94{width:min(620px,96%);text-align:center;padding:16px 20px;border:2px solid #d8b45a;border-radius:16px;background:radial-gradient(circle at 50% 18%,rgba(90,40,20,.95),rgba(20,12,8,.97));box-shadow:0 0 30px rgba(0,0,0,.7);display:flex;flex-direction:column;gap:6px}
+.tc94.rd{border-color:#b0262a;background:radial-gradient(circle at 50% 18%,rgba(110,24,20,.95),rgba(20,10,8,.97))}
+.tc94 .ti92{font-size:52px}.tc94 em{font-style:normal;font-size:11.5px;letter-spacing:.12em;color:#c9b48a}.tc94>b{font-size:24px;color:#f4e3b5}.tc94>i{font-style:normal;font-size:13px;color:#d8c49a}
+.tc94 p{font-size:13.5px;color:#e6d8bb;margin:4px 0;line-height:1.4}
+.og94{display:flex;gap:8px;align-items:center;justify-content:center;padding:5px 8px;border-radius:8px;background:rgba(0,0,0,.3)}.og94 span{font-size:20px}.og94>b{font-size:15px;color:#f4e3b5;cursor:pointer}.og94 i{font-style:normal;font-size:12px;color:#c9b48a}
+.kn94{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center}.kn94 span{font-size:11.5px;padding:2px 8px;border-radius:10px;border:1px solid rgba(143,191,74,.5);background:rgba(60,80,30,.35);color:#e6f0d0}.kn94 span b{color:#b9d77a}.kn94 span.dim{border-color:rgba(216,180,90,.3);background:none;color:#c9b48a}
+.sg94{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.sg94>div{min-width:92px;padding:5px 8px;border:1px solid rgba(216,180,90,.35);border-radius:8px;background:rgba(0,0,0,.3)}
+.sg94 span{display:block;font-size:10px;letter-spacing:.12em;color:#c9b48a}.sg94 b{font-size:18px;color:#f4e3b5}.sg94 b.bad{color:#ff8a72}.sg94 b.ok{color:#9fc96a}
+.pl94{font-size:20px;padding:12px 26px;letter-spacing:.12em;margin:4px auto 0;min-width:260px}.pl94.lkd{font-size:13px;color:#ff9c8a;letter-spacing:0}
+.ps94{font-size:12.5px;color:#e8c766}
+.rt94{display:flex;flex-direction:column;min-height:0;flex:1;gap:5px}.rt94 h4{margin:0;font-size:14px;letter-spacing:.12em;color:#e8c766}.rt94 h5{margin:4px 0 0;font-size:11.5px;letter-spacing:.1em;color:#c9b48a}
+.bt94{display:flex;gap:6px}.bt94 .btn{flex:1;font-size:12px}
+.jl94{display:flex;flex-direction:column;gap:4px;overflow:hidden;max-height:40%}
+.jb94{display:grid;grid-template-columns:28px 1fr auto;grid-template-rows:auto auto;column-gap:6px;padding:6px 8px;border:1px solid rgba(216,180,90,.35);border-radius:8px;background:rgba(0,0,0,.32);color:#efe4cc;cursor:pointer;text-align:left}
+.jb94>span{grid-row:1/3;font-size:20px;align-self:center}.jb94>b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.jb94>i{grid-column:2;font-style:normal;font-size:11px;color:#c9b48a}
+.jb94>em{grid-column:3;grid-row:1/3;align-self:center;font-style:normal}.jb94.st-chase{border-color:#d0463a;background:rgba(120,20,20,.5)}.jb94.st-setup{border-color:#8fbf4a}
+.pb94{display:inline-block;width:70px;height:8px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}.pb94 i{display:block;height:100%;background:#8fbf4a;transform-origin:left}
+.ch94{color:#ff9c8a;font-size:12px;font-weight:700}
+.dl94{flex:1;min-height:0;display:flex;flex-direction:column;gap:2px;overflow:hidden}
+.dn94{display:grid;grid-template-columns:22px 1fr auto auto;gap:6px;align-items:center;padding:3px 6px;border-bottom:1px dotted rgba(216,180,90,.2);font-size:12px}
+.dn94 b{font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dn94 i{font-style:normal;font-size:11px;color:#c9b48a}.dn94 em{font-style:normal;color:#ffd970}.dn94.bad em{color:#ff8a72}
+.rt94 .dim,.lf94 .dim{font-size:12px;color:#c9b48a}
+.pl94p .bd62{padding:8px 12px}
+.pw94{display:flex;flex-direction:column;gap:8px}
+.ck94{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.ck94>i{color:#8a7a5a;font-style:normal}
+.sp94{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:14px;border:1px solid rgba(216,180,90,.35);background:rgba(0,0,0,.3);color:#efe4cc;font-size:12.5px;cursor:pointer}
+.sp94 span{font-weight:700}.sp94.ok{border-color:#8fbf4a;background:rgba(80,110,40,.45)}.sp94.ok span{color:#b9d77a}.sp94.no{border-color:#c8463a;background:rgba(110,30,24,.45)}.sp94.no span{color:#ff9c8a}
+.sp94.part{border-color:#d8a84a;background:rgba(110,80,20,.4)}.sp94.part span{color:#ffd36a}.sp94.opt{opacity:.75}
+.fl94{margin-left:auto;font-size:13px}
+.pg94{display:grid;grid-template-columns:minmax(0,1fr) 540px;gap:12px}
+.pm94{position:relative;height:calc(100vh - 290px);min-height:520px;display:flex;flex-direction:column;border:1px solid rgba(216,180,90,.35);border-radius:10px;background:rgba(10,8,6,.55);padding:8px;overflow:hidden}
+.pc94{height:calc(100vh - 290px);min-height:520px;display:flex;flex-direction:column;gap:6px;border:1px solid rgba(216,180,90,.35);border-radius:10px;background:rgba(10,8,6,.55);padding:10px;overflow:hidden}
+.pc94 h4{margin:4px 0 2px;font-size:13px;letter-spacing:.1em;color:#e8c766}
+.sm94{display:flex;flex-direction:column;gap:6px}
+.pf94{padding:8px 10px;border-radius:10px;border:1px solid rgba(143,191,74,.55);background:rgba(60,80,30,.3)}.pf94.bad{border-color:#c8463a;background:rgba(110,30,24,.35)}
+.pf94 span{display:block;font-size:10.5px;letter-spacing:.14em;color:#c9b48a}.pf94 b{display:block;font-size:22px;color:#f4e3b5}.pf94 i{display:block;font-style:normal;font-size:11.5px;color:#cdbb92}
+.rr94{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.rg94{padding:5px 6px;border:1px solid rgba(216,180,90,.35);border-radius:8px;background:rgba(0,0,0,.3);cursor:help}.rg94 span{display:block;font-size:9.5px;letter-spacing:.08em;color:#c9b48a;white-space:nowrap}.rg94 b{font-size:17px;color:#f4e3b5}.rg94 b.bad{color:#ff8a72}
+.bl94{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:3px}
+.gl94{display:grid;grid-template-columns:24px 1fr auto 104px;gap:6px;align-items:center;padding:5px 8px;border:1px solid rgba(216,180,90,.25);border-radius:7px;background:rgba(0,0,0,.28);color:#efe4cc;cursor:pointer;text-align:left}
+.gl94 b{font-size:13px;font-weight:600}.gl94 i{font-style:normal;font-size:11px;color:#c9b48a}.gl94 em{font-style:normal;text-align:right;color:#ffd970;font-size:13px}.gl94.on{border-color:#d8b45a;background:rgba(122,31,31,.45)}
+.gi94{display:flex;flex-direction:column;gap:1px;padding:2px 6px 4px 30px}.gi94>div{display:grid;grid-template-columns:22px 1fr auto;gap:6px;font-size:11.5px}.gi94 b{font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gi94 i{font-style:normal;color:#ffd970}.gi94 .pd i{color:#9fc96a}
+.tt94{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:5px;border-top:2px solid #d8b45a;padding-top:6px}.tt94>div{text-align:center}.tt94 span{display:block;font-size:10px;letter-spacing:.12em;color:#c9b48a}.tt94 b{font-size:16px;color:#f4e3b5}.tt94 .all b{font-size:20px;color:#ffd970}
+.ag94{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:5px}
+.al94{display:grid;grid-template-columns:26px 1fr auto;grid-template-rows:auto auto;column-gap:6px;padding:5px 8px;border:1px solid rgba(216,180,90,.35);border-radius:8px;background:rgba(0,0,0,.32);color:#efe4cc;cursor:pointer;text-align:left}
+.al94>span{grid-row:1/3;font-size:18px;align-self:center}.al94>b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.al94>i{grid-column:2;font-style:normal;font-size:11px;color:#c9b48a}
+.al94>em{grid-column:3;grid-row:1/3;align-self:center;font-style:normal;font-size:12px;color:#e8c766}.al94.on{border-color:#8fbf4a;background:rgba(80,110,40,.5)}.al94.no,.al94:disabled{opacity:.5;cursor:default}
+.pl94p .ft62{display:flex;gap:8px;align-items:center}.pl94p .gr94{flex:1}
+.mo94{display:flex;flex-wrap:wrap;gap:3px;align-content:flex-start;padding:6px 2px 0;border-top:1px dashed rgba(216,180,90,.25);margin-top:4px}
+.bx94{width:var(--b94,30px);height:var(--b94,30px);padding:0;border:1px solid rgba(216,180,90,.22);background:rgba(0,0,0,.3);border-radius:5px;font-size:calc(var(--b94,30px)*.52);cursor:pointer;line-height:1;text-align:center;box-sizing:border-box}
+.bx94:hover{border-color:#d8b45a;background:rgba(122,31,31,.45)}.bx94.on{border-color:#d8b45a;background:rgba(122,31,31,.7)}.bx94.lk{opacity:.4}.bx94.pl{box-shadow:inset 0 -3px 0 #9fc96a}
+/* end v94 css */
 
 
 </style>

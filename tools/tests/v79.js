@@ -61,8 +61,8 @@ ok(r.has&&r.gone,"an early prisoner shows on Cells, and the block goes when nobo
 
 /* 4. Missions: eight sub-tabs in the owner's order, each its own page */
 r=await p.evaluate(()=>({m:MERGE26.missions.map(x=>x[0]).join(","),jobs:MERGE26.missions.find(x=>x[0]==="Jobs")[1].join(","),all:MERGE26.missions.map(x=>x[1].length).join("")}));
-ok(r.m==="The Path,Chapters,Conquest,Master Plans,Quests,Goals,Hall of Fame,The Ledger,Jobs","Missions reads "+r.m);ok(r.jobs==="Now,Heists"&&/^1111.1112$/.test(r.all),"Jobs keeps the Board and Heists; every other sub-tab is one page");
-for(const s of ["The Path","Chapters","Conquest","Master Plans","Goals","Hall of Fame","The Ledger","Now","Heists"]){await go("missions",s);r=await p.evaluate(()=>{const v=$("#v-missions");return {on:v.classList.contains("on"),len:v.innerText.length,tiles:v.querySelectorAll(".tl26").length};});ok(r.on&&r.len>200&&(await over())<=2,"Missions › "+s+" draws and fits one view");}
+ok(r.m==="The Path,Chapters,Conquest,Master Plans,Quests,Goals,Hall of Fame,The Ledger,Jobs","Missions reads "+r.m);ok(r.jobs==="Raids,Heists,Now"&&/^1111.1113$/.test(r.all),"Jobs holds Raids, Heists and Contracts (v94); every other sub-tab is one page");
+for(const s of ["The Path","Chapters","Conquest","Master Plans","Goals","Hall of Fame","The Ledger","Raids","Heists","Now"]){await go("missions",s);r=await p.evaluate(()=>{const v=$("#v-missions");return {on:v.classList.contains("on"),len:v.innerText.length,tiles:v.querySelectorAll(".tl26").length};});ok(r.on&&r.len>200&&(await over())<=2,"Missions › "+s+" draws and fits one view");}
 /* the Path: the road, the chapter's rows, the HOW box — nothing else */
 await go("missions","The Path");
 r=await p.evaluate(()=>{const v=$("#v-missions");return {road:v.querySelectorAll(".rd59 [data-ch59]").length,cards:v.querySelectorAll(".cc59").length,rows:v.querySelectorAll(".cc59 .sr59,.cc59 [class*=sr]").length,how:!!v.querySelector(".how70,[data-how70]"),h3:[...v.querySelectorAll("h3")].map(h=>h.textContent.trim().slice(0,24)),goals:v.querySelectorAll("table,details,.gc27,.mp22").length>0||v.querySelectorAll("h3").length>2};});
@@ -82,7 +82,7 @@ await go("missions","Now");
 r=await p.evaluate(()=>{const v=$("#v-missions");const cols=v.querySelectorAll(".jg79 > .jc79").length,btn=[...v.querySelectorAll(".jl79 [data-j79]")].map(b=>b.dataset.j79);const tile=[...v.querySelectorAll(".tl26 b")].map(b=>b.textContent).join(",");v.querySelector('.jl79 [data-j79="intel"]').click();const m=$("#modal");const pop=m.classList.contains("on")&&!!m.querySelector(".jb79p");m.classList.remove("on");try{STK32.length=0;}catch(e){}
 	v.querySelector('.jl79 [data-j79="rep"]').click();const pop2=m.classList.contains("on")&&!!m.querySelector(".jb79p");m.classList.remove("on");try{STK32.length=0;}catch(e){}
 	manage("missions","Contracts");const a=G.ui.sec26["missions|Jobs"];manage("missions","Intel");const b2=G.ui.sec26["missions|Jobs"];const ip=m.classList.contains("on");m.classList.remove("on");try{STK32.length=0;}catch(e){}return {cols,btn:btn.join(","),tile,pop,pop2,a,b2,ip,story:/Story paths/.test(v.innerText)};});
-ok(r.cols===2&&r.btn==="intel,rep"&&r.pop&&r.pop2&&!r.story,"Jobs › Board: two columns, 🔎 INTEL and 📋 REPORTS open as popups");ok(/Board/.test(r.tile)&&r.a==="Now"&&r.b2==="Now"&&r.ip,"the old Contracts / Intel / Reports links land on the Board (Intel opens its popup)");
+ok(r.cols===2&&r.btn==="intel,rep"&&r.pop&&r.pop2&&!r.story,"Jobs › Board: two columns, 🔎 INTEL and 📋 REPORTS open as popups");ok(/Contracts/.test(r.tile)&&r.a==="Now"&&r.b2==="Now"&&r.ip,"the old Contracts / Intel / Reports links land on Contracts (Intel opens its popup)");
 
 /* 5. the Hall of Fame by house */
 await p.evaluate(()=>{G.t=Math.floor(G.t)+1;dayTick(Math.floor(G.t));});
