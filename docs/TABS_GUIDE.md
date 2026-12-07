@@ -83,7 +83,7 @@ Missions is where you send people to do the dirty work, and you never play the j
 |---|---|
 | Now | Teams on the way, expiring offers, rival strikes being planned, Suggested targets with PLAN RAID. |
 | Heists | The robbery ladder: 102 robberies plus the six big heists in ten tiers, opened by your Underworld name; three offers a month of your tier, one easier, one harder. Roles, prep steps, risk and loot on the planning board, then GO. |
-| Contracts | Sealed envelopes when you reach a step (first package, first corner, first lab …) and contracts from contacts and friendly gangs on the 2nd: pick a team, see the risk, send it; the team walks across the map and brings a report card. |
+| Contracts | Sealed envelopes when you reach a step (first package, first corner, first lab …) and contracts from contacts and friendly gangs on the 2nd: pick a team, see the risk, send it; the team walks across the map and brings a report card. Since v95 one line each with ASSIGN BEST (the best free team at once); a contract with 3 days or less lights up and comes to Needs you. |
 | Goals | 168 steps in ladders by type (fronts per holding branch, labs, warehouses, farms, product, crews, scouts, raids, people). Claim a reward when you reach a number; "a month" goals pay every 1st you hold them. |
 | Intel | The crime wall: every scouted spot and person under their gang and district, with red strings. |
 | Reports | Every job's result, newest first, with filters and the full report. |

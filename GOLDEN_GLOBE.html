@@ -29994,6 +29994,106 @@ TUTOR["missions|Jobs"]="Jobs: 🗡️ Raids on the gangs, cartels and motor club
 {const _u=upgrade;upgrade=function(){const r=_u.apply(this,arguments);try{v94Fix();}catch(e){}return r;};}
 try{if(typeof G!=="undefined"&&G)v94Fix();}catch(e){}
 /* ===== end v94 ===== */
+/* ===== v95: the next step, the change before you click, the last crew; contracts in lines; raids in the war; heist leads; our jobs on the map ===== */
+const V95={soon:3,warDmg:1.5,foe:-40,lead:1};   /* [PROPOSED] days that light a contract up · power lost in a district at war · opinion that makes an enemy · free intel steps a lead gives */
+function v95Fix(){G.v95=G.v95||{};const V=G.v95;V.last=V.last||{};V.lead=V.lead||{};V.log=V.log||[];V.seq=V.seq||0;return V;}
+/* ---------- 1. the best next step on the target card ---------- */
+function next95(T){const p=planOf92(T.id);if(!p||lock92(T).length)return null;
+	if(p.st==="intel")return {k:"",l:"🔍 The scouts are out until "+fmtDate(p.iEnd,1),dis:1};if(p.st==="setup")return null;
+	if(p.st==="chase")return {k:"chase",l:"🚨 NEXT: RUN, FIGHT OR HIDE"};
+	const S=steps94(T,p),need=S.filter(s=>(["crew","rides","gear"].includes(s.k)&&s.st==="no")||(s.k==="esc"&&!(p.vd||[])[0])||(s.k==="jobs"&&s.st!=="ok"));
+	if(need.length)return {k:"fill",l:"⚡ NEXT: FILL THE REST",tip:"Missing: "+need.map(s=>s.n.toLowerCase()).join(", ")+". Fills every empty place with the best free person and opens the plan."};
+	if(p.intel<intelN92(T))return {k:"scout",l:"🔍 NEXT: SCOUT · step "+(p.intel+1)+" of "+intelN92(T),tip:"Each step narrows the payout, lowers the risk and turns up jobs and cards."};
+	const w=why92(T,p);if(!w.length)return {k:"go",l:"▶ NEXT: GO",tip:"Everything is ready: the GO sheet with the bill, the days and the risk."};
+	return {k:"open",l:"📋 NEXT: "+w[0],tip:w.join("\n")};}
+function nx95(id,k){const T=HSBY92[id],p=planOf92(id);if(!T||!p)return;if(k==="fill"){const n=fill94x(T,p);toast(n?"⚡ "+n+" place"+(n>1?"s":"")+" filled.":"Nothing left to fill.");open94(id);rd92();return;}
+	if(k==="scout"){scout92(id);rd92();return;}if(k==="go"){open94(id);go92(id);return;}if(k==="chase"){chase92(p.id);return;}open94(id);}
+{const _c=card94;card94=function(k,T){let h=_c.apply(this,arguments);try{const V=v95Fix(),L=V.lead[T.id],N=next95(T);
+	if(L&&HSBY92[L.f])h=h.replace('<div class="py92">',`<div class="ld95c">✨ A lead from ${esc(HSBY92[L.f].n)} (${fmtDate(L.d,1)}): the first intel step is free when you plan it.</div><div class="py92">`);
+	if(N){const b=`<button class="nx95 btn ${N.dis?"ghost":"gold"}" ${N.dis?"disabled":`data-nx95="${T.id}|${N.k}"`} ${N.tip?`data-tip="${esc(N.tip)}"`:""}>${esc(N.l)}</button>`;h=h.replace(/(<button class="pl94 buy g" data-pl94="[^"]*">[^<]*<\/button>)/,"$1"+b);}}catch(e){console.warn("v95 card",e);}return h;};}
+{const _r=row94;row94=function(k,T){const h=_r.apply(this,arguments);try{if(v95Fix().lead[T.id])return h.replace("<b>",'<b class="ld95">');}catch(e){}return h;};}
+{const _b=bind94;bind94=function(k){const r=_b.apply(this,arguments);try{$$("#v-missions [data-nx95]").forEach(b=>b.onclick=()=>{const [id,x]=b.dataset.nx95.split("|");nx95(id,x);});}catch(e){}return r;};}
+/* ---------- 2. the change before you click: every name in a drop-down says what it does to the risk (or the escape) ---------- */
+function ann95(sel,T,p){if(sel.dataset.a95)return;sel.dataset.a95="1";const k=sel.dataset.cr92!=null?"cr":sel.dataset.jb92!=null?"jb":"vd",i=+(k==="cr"?sel.dataset.cr92:k==="jb"?sel.dataset.jb92:sel.dataset.vd92);
+	const arr=k==="cr"?p.crew:k==="jb"?p.jobs:p.vd;if(!arr)return;const cur=arr[i]||"",f=()=>k==="vd"?esc92(T,p).v:risk92(T,p).v,base=f(),busy=new Set(people92(p));
+	[...sel.options].forEach(o=>{const n=o.value;if(n===cur)return;if(n&&busy.has(n))return;arr[i]=n;let v=base;try{v=f();}catch(e){}finally{arr[i]=cur;}const d=v-base;if(!d)return;
+		const good=k==="vd"?d>0:d<0;o.textContent=o.textContent+" · "+(k==="vd"?"escape ":"risk ")+(d>0?"+":"−")+Math.abs(d)+"%";o.style.color=good?"#2f6b2a":"#8e1f1a";});}
+/* ---------- 3. the last crew: the people of the last job of this size, back in their places ---------- */
+function save95(T,p){const V=v95Fix();V.last[T.s]={rl:(p.rl||[]).slice(),crew:(p.crew||[]).slice(),vd:(p.vd||[]).slice(),d:Math.floor(G.t),t:T.id};}
+function last95(T,p){const L=v95Fix().last[T.s];return L||null;}
+function use95(T,p){const L=last95(T,p);if(!L)return 0;const used=new Set(people92(p).filter(Boolean)),ok=n=>n&&n!=="Luis Virelli"&&G.crew.includes(n)&&crewStatus(n)==="idle"&&!used.has(n);let c=0;
+	(p.rl||[]).forEach((r,i)=>{if(p.crew[i])return;const j=L.rl.findIndex((x,q)=>x===r&&ok(L.crew[q]));if(j>=0){p.crew[i]=L.crew[j];used.add(L.crew[j]);c++;}});
+	(p.vd||[]).forEach((x,i)=>{if(x)return;const n=(L.vd||[]).find(ok);if(n){p.vd[i]=n;used.add(n);c++;}});try{sync92(p);}catch(e){}return c;}
+{const _g=go92;go92=function(id){const r=_g.apply(this,arguments);try{const b=$("#modal [data-gn92='1']");if(b)b.addEventListener("click",()=>{const p=planOf92(id),T=HSBY92[id];if(p&&T&&p.st==="setup")save95(T,p);});}catch(e){}return r;};}
+{const _k=ck94;ck94=function(T,p){let h=_k.apply(this,arguments);try{const L=p&&p.st==="plan"?last95(T,p):null;if(L){const n=L.crew.filter(Boolean).length+(L.vd||[]).filter(Boolean).length,
+	b=`<button class="btn ghost lc95" data-lc95 data-tip="${esc("The crew of the last "+V92.sz[T.s].n.toLowerCase()+" job ("+(HSBY92[L.t]?HSBY92[L.t].n:"")+", "+fmtDate(L.d,1)+"): "+L.crew.concat(L.vd||[]).filter(Boolean).join(", ")+".\nEach goes back to the same kind of place if free; the rest stays empty.")}">👥 LAST CREW · ${n}</button>`;
+	h=h.includes('<button class="btn gold fl94"')?h.replace('<button class="btn gold fl94"',b+'<button class="btn gold fl94"'):h.replace(/<\/div>$/,b+"</div>");}}catch(e){}return h;};}
+{const _b=bindP94;bindP94=function(m,T,p){const r=_b.apply(this,arguments);try{const lc=m.querySelector("[data-lc95]");if(lc)lc.onclick=()=>{const n=use95(T,p);toast(n?"👥 "+n+" back in their places.":"Nobody from the last crew is free.");rd92();};
+	if(p.st==="plan")m.querySelectorAll("select[data-cr92],select[data-jb92],select[data-vd92]").forEach(s=>{const h=()=>ann95(s,T,p);s.addEventListener("mousedown",h);s.addEventListener("focus",h);s.addEventListener("keydown",h);});}catch(e){console.warn("v95 plan",e);}return r;};}
+/* ---------- 4. heist leads: a clean job tips off a bigger one in the same city ---------- */
+function lead95(T,lines){const V=v95Fix(),d=Math.floor(G.t),cd=(G.v92&&G.v92.cd)||{};
+	const L=HS92.filter(x=>x.s===T.s+1&&x.id!==T.id&&!planOf92(x.id)&&!V.lead[x.id]&&!(cd[x.id]>d-300)&&(T.away?x.away&&x.city===T.city:!x.away));if(!L.length)return null;
+	const X=L[Math.floor(frac(G.seed,"lead95",T.id,d)*L.length)];V.lead[X.id]={f:T.id,d};const tp=v93Fix().tips;tp[X.id]=(tp[X.id]||0)+V95.lead;
+	lines.push("✨ A lead: somebody at "+T.n+" talked about "+X.n+" ("+place92(X).n+") — its first intel step is free.");log("ops","✨ A lead: "+X.n+" ("+place92(X).n+").",true);return X;}
+/* ---------- 5. raids in the war: a raid on an enemy costs them the district ---------- */
+function foe95(o){if(!o)return false;let r=0;try{r=rel82(o);}catch(e){}const A=G.ai16;return r<=V95.foe||!!(A&&A.coal&&o.fac&&A.coal.f.includes(o.fac));}
+function war95(T,lines){const o=org94(T);if(T.away||!T.dist||!foe95(o))return;G.dmg[T.dist+"|"+T.org]=(G.dmg[T.dist+"|"+T.org]||0)+V95.warDmg;
+	lines.push("⚔️ We are at war with the "+o.n+": they lose their grip on "+dn16(T.dist)+".");try{news16("street","🗡️","The "+o.n+" lose their grip on "+dn16(T.dist)+" after a raid.",T.dist);}catch(e){}}
+{const _e=end92;end92=function(p,T,res,got,lines){try{if(T&&Array.isArray(lines)){if(!T.raid&&res==="ok"&&T.s<3)lead95(T,lines);if(T.raid&&(res==="ok"||res==="esc"))war95(T,lines);}}catch(e){console.warn("v95 end",e);}return _e.apply(this,arguments);};}
+{const _p=plan92;plan92=function(id){const r=_p.apply(this,arguments);try{if(planOf92(id)&&G.v95&&G.v95.lead[id])delete G.v95.lead[id];}catch(e){}return r;};}
+function enemies95(){const by={};reg94().forEach(T=>{if(T.away)return;const o=org94(T);if(!foe95(o))return;if(lock92(T).length||planOf92(T.id))return;const S=stat94(T);const b=by[T.org];if(!b||S.mid>b.S.mid)by[T.org]={T,S,o};});
+	return Object.values(by).sort((a,b)=>rel82(a.o)-rel82(b.o));}
+function warStrip95(){const E=enemies95();return `<div class="fb59a rd95s"><b>🗡️ RAID OUR ENEMIES</b>${ii("A gang at opinion "+V95.foe+" or lower, or in a coalition against us, is an enemy. A raid on an enemy that works (or half works) costs them their grip on the district on top of the damage. The button opens the plan of their richest place we can hit. [PROPOSED]")}`+
+	(E.length?E.slice(0,6).map(x=>`<button class="buy r" data-rd95="${x.T.id}" data-tip="${esc(x.T.n+" — "+place92(x.T).n+"\n~"+bigMoney(x.S.mid)+" · chance "+x.S.ch+"%")}">${x.o.em||"🔫"} ${esc(x.o.n.toUpperCase())} · ~${bigMoney(x.S.mid)}</button>`).join(""):`<span class="dim">No enemy to raid right now.</span>`)+`</div>`;}
+{const _s=swPage;swPage=function(){const h=_s.apply(this,arguments);try{const i=h.indexOf('<div class="v9sum');const S=warStrip95();return i>=0?h.slice(0,i)+S+h.slice(i):S+h;}catch(e){return h;}};}
+/* ---------- 6. our jobs on the map: 📍 a pin for every planned job; a click opens its plan ---------- */
+function pins95(){return ((G.v92&&G.v92.pl)||[]).map(p=>({p,T:HSBY92[p.t]})).filter(x=>x.T);}
+function plan95(id){const T=HSBY92[id];if(!T)return;if(MAPWIN){post(window.opener,{gg:"cmd",c:"pl95",a:[id]});toast("Sent to the management screen.");return;}
+	ui94(T.raid?"r":"h").t=id;manage("missions",T.raid?"Raids":"Heists");const p=planOf92(id);if(p&&p.st==="chase")chase92(p.id);else open94(id);}
+CMDS.pl95=id=>plan95(id);
+function pinTip95(x){return (x.T.raid?"🗡️ Raid":"💎 Heist")+": "+x.T.n+" — "+stTxt94(x.T,x.p);}
+{const _ds=drawSpots;drawSpots=function(){_ds.apply(this,arguments);try{if(!G||!G.v92||G.ui.level!=="city")return;const g=M.layers.spots;if(!g)return;const z=zoomK(),r=clamp(7/Math.pow(z,.55),2,8),by={};
+	pins95().forEach(x=>{if(x.T.away||!x.T.dist||!GEO.dist[x.T.dist])return;(by[x.T.dist]=by[x.T.dist]||[]).push(x);});
+	Object.entries(by).forEach(([d,L])=>{const D=GEO.dist[d];L.forEach((x,i)=>{const cx=D.cx-r*3-i*r*4,cy=D.cy-r*3,k=el("g",{class:"pn95"+(x.T.raid?" rd":"")+(x.p.st==="chase"?" ch":""),"data-pn95":x.T.id},g);
+		el("circle",{cx,cy,r:r*1.9},k);const t=el("text",{x:cx,y:cy+r*.62,"font-size":r*1.75,"text-anchor":"middle"},k);t.textContent=x.p.st==="chase"?"🚨":x.T.raid?"🗡️":"📍";el("title",{},k).textContent=pinTip95(x);
+		k.addEventListener("click",e=>{e.stopPropagation();plan95(x.T.id);});});});}catch(e){console.warn("v95 pins",e);}};}
+function at95(c){if(c==="Los Angeles"||c===SD55)return {ctry:"United States of America",prov:"California"};const P=PLACE90().find(x=>x.lv==="city"&&x.n===c);return P||{};}
+function anchor95(s,c){const L=G.ui.level,A=at95(c),q=x=>{try{return s.querySelector(x);}catch(e){return null;}},cs=x=>String(x).replace(/"/g,'\\"');
+	if(L==="usa")return A.ctry==="United States of America"&&A.prov?q('.us[data-s="'+cs(A.prov)+'"]'):null;if(L==="world")return A.ctry?q('.w21[data-n="'+cs(A.ctry)+'"]'):null;if(L==="cont")return A.ctry?q('.c21[data-n="'+cs(A.ctry)+'"]'):null;
+	return q('.ct21[data-city="'+cs(c)+'"]')||[...s.querySelectorAll("[data-pid]")].find(e=>{const p=place90(e.dataset.pid);return p&&p.city===c;})||null;}
+function pinsW95(){const s=$("#map2");if(!s)return;s.querySelectorAll(".pw95").forEach(x=>x.remove());if(G.ui.level==="city"||G.ui.level==="sd")return;const by={};
+	pins95().forEach(x=>{const c=x.T.away?x.T.city:"Los Angeles";(by[c]=by[c]||[]).push(x);});if(!Object.keys(by).length)return;const vb=s.viewBox&&s.viewBox.baseVal,R=Math.max(.3,(vb&&vb.width?vb.width:1000)*.0075),put={};
+	Object.entries(by).forEach(([c,L])=>{const e=anchor95(s,c);if(!e)return;let b;try{b=e.getBBox();}catch(x){return;}if(!b)return;const key=Math.round(b.x)+"|"+Math.round(b.y),n=put[key]=(put[key]||0)+1;
+		const cx=b.x+b.width/2+R*(.9+(n-1)*2.3),cy=b.y+b.height/2-R*1.1,k=document.createElementNS(NS,"g");
+		k.setAttribute("class","pw95"+(L.some(x=>x.T.raid)?" rd":"")+(L.some(x=>x.p.st==="chase")?" ch":""));k.setAttribute("data-pw95",c);
+		const ci=document.createElementNS(NS,"circle");ci.setAttribute("cx",cx);ci.setAttribute("cy",cy);ci.setAttribute("r",R);k.appendChild(ci);
+		const t=document.createElementNS(NS,"text");t.setAttribute("x",cx);t.setAttribute("y",cy+R*.38);t.setAttribute("font-size",R*1.1);t.setAttribute("text-anchor","middle");t.textContent=L.length>1?String(L.length):"📍";k.appendChild(t);
+		const tt=document.createElementNS(NS,"title");tt.textContent=c+"\n"+L.map(pinTip95).join("\n");k.appendChild(tt);
+		const first=(L.find(x=>x.p.st==="chase")||L[0]).T.id;k.addEventListener("click",ev=>{ev.stopPropagation();ev.preventDefault();plan95(first);});(e.parentNode||s).appendChild(k);});}
+{const _dl=drawLevel;drawLevel=function(){const r=_dl.apply(this,arguments);try{pinsW95();}catch(e){}return r;};}
+/* ---------- 7. Contracts: one line per contract, ASSIGN BEST on the line; the ones that end soon light up ---------- */
+function best95(j){const K=JK27[j.k];return G.crew.filter(n=>n!=="Luis Virelli"&&crewStatus(n)==="idle").sort((a,b)=>K.sk.reduce((s,i)=>s+((cs(b)||[])[i]||0)-((cs(a)||[])[i]||0),0));}
+const RW95={money:["💵","money"],drug:["📦","product"],legal:["⚖️","legal name"],under:["☠","street name"],trait:["✦",""],contact:["🏛️","a contact"],hostage:["🔗","a hostage"],kill:["⚰️","a rival's man"],intel:["🔎","intel"],recruit:["👥","recruits"],loyal:["♥","loyalty"],sci:["🔬","science"],ci:["🌐","cartel intel"],rel:["🤝","relation"],cool:["❄️","less heat"],tip:["✨","a heist tip"]};
+function rew95(j){const K=JK27[j.k];let W=[];try{W=K.win(j)||[];}catch(e){}return W.map(x=>{const R=RW95[x[0]];return R?R[0]+" "+(x[0]==="trait"?String(x[1]):R[1]):"• "+x[0];}).join(" · ");}
+function line95(j){const K=JK27[j.k],left=Math.max(0,Math.ceil(j.exp-G.t)),B=best95(j),team=B.slice(0,K.min),ok=team.length>=K.min,r=ok?jRisk27(j,team):null,soon=left<=V95.soon;let tx="";try{tx=jfill27(j);}catch(e){}
+	return `<div class="jc27 jl95 ${K.ms?"ms":""} ${soon?"soon":""}" data-jo27="${j.id}" data-tip="${esc(tx)}"><span class="ic95">${K.ms?"✉️":K.ic}</span><div class="m95"><b>${esc(K.n)}</b><i class="w95">${esc(rew95(j))||"—"}</i></div><div class="f95"><em>⏱ ${K.days}d job</em><em class="${soon?"bad":""}">⏳ ${left}d to decide</em>`+
+		`<em class="${r==null?"":r<30?"ok":r>=55?"bad":""}">${r==null?"—":"🎯 "+r+"% risk"}</em><em class="${ok?"":"bad"}">👥 ${B.length} free · needs ${K.min}</em></div>`+
+		`<button class="buy g ab95" data-ab95="${j.id}" ${ok?"":"disabled"} data-tip="${esc(ok?"Send the best free team now: "+team.join(", ")+" — risk "+r+"%.":"Not enough free people: "+B.length+" of "+K.min+".")}">ASSIGN BEST</button><button class="btn ghost op95">OPEN</button></div>`;}
+{const _jc=jobCard27;jobCard27=function(j,run){if(run)return _jc.apply(this,arguments);try{return line95(j);}catch(e){return _jc.apply(this,arguments);}};}
+function assign95(id){if(MAPWIN)return;const j=G.v27.off.find(x=>x.id===id);if(!j)return;const K=JK27[j.k],t=best95(j).slice(0,K.min);if(t.length<K.min){toast("Not enough free people.");return;}jGo27(id,t);try{renderPage("missions");}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-ab95]");if(!b)return;e.stopPropagation();e.preventDefault();if(!b.disabled)assign95(b.dataset.ab95);},true);
+document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-rd95]");if(!b)return;e.stopPropagation();e.preventDefault();plan95(b.dataset.rd95);},true);
+{const _n=needsAll64;needsAll64=function(){const out=_n.apply(this,arguments);try{if(G.v27)G.v27.off.forEach(j=>{if(j.st!=="offer")return;const K=JK27[j.k];if(!K)return;const left=Math.ceil(j.exp-G.t);if(left>V95.soon||left<0)return;
+	out.push({id:"ct95:"+j.id,ic:K.ms?"✉️":K.ic,lv:left<=1?"hot":"wat",u:left<=1?80:55,t:(K.ms?"An envelope":"A contract")+" ends in "+left+" day"+(left===1?"":"s")+": "+K.n,s:"Assign the best team, or let it go.",go:["ct95",j.id]});});}catch(e){}return out;};}
+{const _g=go64;go64=function(x){if(x&&x.go&&x.go[0]==="ct95"){manage("missions","Contracts");return jPick27(x.go[1]);}return _g.apply(this,arguments);};}
+/* ---------- 8. the tutorials, the state ---------- */
+TUTOR["missions|Heists"]+="\nThe card's second button is the NEXT STEP: fill the rest, scout, or GO — whichever is due. In the plan window every name in a drop-down says what it does to the risk (or, for a driver, the escape) before you pick it; 👥 LAST CREW puts the people of the last job of this size back in their places. A clean heist can give a lead ✨: a bigger target in the same city whose first intel step is free. Every planned job is a 📍 on the map; click it to open the plan.";
+TUTOR["missions|Raids"]+="\nThe NEXT STEP button, the risk in the drop-downs and 👥 LAST CREW work as for heists. A raid on an enemy (opinion "+V95.foe+" or lower, or a coalition against us) that works costs them their grip on the district — Underworld › Street War has 🗡️ RAID OUR ENEMIES. Planned raids are 🗡️ pins on the map.";
+TUTOR["missions|Now"]=(TUTOR["missions|Now"]||"")+"\nOne line per contract: what it pays, the days of the job, the days left to decide, the risk with the best free team and how many are free. ASSIGN BEST sends that team at once; OPEN lets you pick. A contract with "+V95.soon+" days or less left lights up and comes to Needs you.";
+{const _n=newState;newState=function(){const S=_n.apply(this,arguments);try{S.v95={last:{},lead:{},log:[],seq:0};}catch(e){}return S;};}
+{const _u=upgrade;upgrade=function(){const r=_u.apply(this,arguments);try{v95Fix();}catch(e){}return r;};}
+try{if(typeof G!=="undefined"&&G)v95Fix();}catch(e){}
+/* ===== end v95 ===== */
 
 
 
@@ -32379,6 +32479,27 @@ h3.tt82 .ic82w{margin-left:auto;display:inline-flex;gap:6px}
 .bx94{width:var(--b94,30px);height:var(--b94,30px);padding:0;border:1px solid rgba(216,180,90,.22);background:rgba(0,0,0,.3);border-radius:5px;font-size:calc(var(--b94,30px)*.52);cursor:pointer;line-height:1;text-align:center;box-sizing:border-box}
 .bx94:hover{border-color:#d8b45a;background:rgba(122,31,31,.45)}.bx94.on{border-color:#d8b45a;background:rgba(122,31,31,.7)}.bx94.lk{opacity:.4}.bx94.pl{box-shadow:inset 0 -3px 0 #9fc96a}
 /* end v94 css */
+/* v95: the next step, the change before you click, the last crew, contracts in lines, raids in the war, leads, our jobs on the map */
+.nx95{width:100%;margin-top:6px;font-size:14px;letter-spacing:.06em;padding:8px 10px}.nx95:disabled{opacity:.6;cursor:default}
+.ld95c{margin:6px 0;padding:6px 10px;border:1px dashed #e8c766;border-radius:8px;background:rgba(122,96,20,.28);color:#ffe7a0;font-size:12.5px}
+b.ld95::before{content:"✨ ";color:#ffd970}
+.lc95{margin-left:auto;font-size:13px}.lc95+.fl94{margin-left:6px}
+.jcg27:has(.jl95){grid-template-columns:1fr;gap:4px}
+.jc27.jl95{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto auto;gap:8px;align-items:center;padding:5px 10px;border-width:1px}
+.jl95 .ic95{font-size:20px;text-align:center}.jl95 .m95{min-width:0;display:flex;flex-direction:column}.jl95 .m95>b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.jl95 .w95{font-style:normal;font-size:12px;color:#e8d29a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jl95 .f95{display:grid;grid-template-columns:auto auto;gap:1px 12px}
+.jl95 em{font-style:normal;font-size:12.5px;white-space:nowrap;color:#cdbb92}.jl95 em.bad{color:#ff8a72;font-weight:700}.jl95 em.ok{color:#b9d77a}
+.jl95 .ab95,.jl95 .op95{padding:4px 10px;font-size:12px;white-space:nowrap}
+.jl95.soon{border-color:#d0463a;box-shadow:0 0 0 1px rgba(208,70,58,.5),0 0 12px rgba(208,70,58,.35)}
+.jl95.ms{border-style:dashed}
+.rd95s{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.rd95s>b{color:#ff9c8a;letter-spacing:.08em;margin-right:4px}
+.pn95,.pw95{cursor:pointer}.pn95 circle,.pw95 circle{fill:#d8b45a;stroke:#2a1a08;stroke-width:2;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 3px rgba(0,0,0,.8))}
+.pn95.rd circle,.pw95.rd circle{fill:#8e1f1a;stroke:#f0d48a}.pn95 text,.pw95 text{pointer-events:none;fill:#1a1008;font-weight:700}.pw95.rd text{fill:#fff3d0}
+.pn95.ch circle,.pw95.ch circle{animation:ch95 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ch95{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.pn95.ch circle,.pw95.ch circle{animation:none}}
+/* end v95 css */
 
 
 </style>
