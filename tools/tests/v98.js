@@ -12,7 +12,7 @@ const xy=await p.evaluate(()=>{const e=[...document.querySelectorAll('.view.page
 await p.mouse.click(xy[0],xy[1]);await p.waitForTimeout(400);T(await p.evaluate(()=>G.ui.sub.crew==="La Cattedrale"),"La Cattedrale opens with a mouse click after a newspaper");
 await p.click('#tabs button[data-tab="menu"]');await p.waitForTimeout(300);await p.click('#mNew');await p.waitForTimeout(200);
 T(await p.evaluate(()=>!!$("#modal.on .ask98")),"New game asks in a game popup");await p.click('#no98');
-T(await p.evaluate(()=>/v98/.test(document.querySelector('#v-menu').textContent)),"the Menu shows v98");
+T(await p.evaluate(()=>/v9[89]|v1\d\d/.test(document.querySelector('#v-menu').textContent)),"the Menu shows the build (v98 or later)");
 /* 2. a story does not pull us to the map */
 await p.evaluate(()=>{showTab("fin");const ev=STORY.find(e=>e.id&&storyPlace(e));if(ev){G.story=G.story||{q:[],last:-99,done:{}};G.story.pend={id:ev.id,arg:null,dist:"sla",day:Math.floor(G.t)};storyBusy=false;storyOpen();}});await p.waitForTimeout(300);
 T(await p.evaluate(()=>G.ui.tab==="fin"),"a story opening by itself keeps the open tab");await p.evaluate(()=>{$("#modal").classList.remove("on");storyBusy=false;});

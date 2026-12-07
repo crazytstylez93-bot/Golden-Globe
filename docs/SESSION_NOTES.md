@@ -1366,3 +1366,29 @@ The owner (pictures 13–14): "when we get a mission or whatever pop up i always
 - **Text in boxes:** the Quests empty message spans the list; empty boxes are checked by `clicks98.js`.
 - **Tests:** `tools/tests/v98.js` (49 checks), `tools/tests/clicks98.js` (15 checks, also `HEAVY=1`).
 - Session 45, battery: 33 tests. v59, v64, v77 and v95 brought in line with v98 (the Path is a seal, the needs are squares, up to six; no job pins on the US / world maps); `dup.js` emptied the two bodies v98 replaced (`flowRow37`, `rankPop37`); v82, v87 and v92 failed only under the load and pass alone; tabs2's three EMPTY lines are the hidden Reputation tab; clickall clicked 3,466 buttons on 129 pages without an error; old saves and the map window without errors.
+
+## Session 46 (7 Dec 2026) — v99 recruitment (word of mouth, the try-out month, scouts, The List, the prison list, Jail Breakout, poaching), v99b one seat picker everywhere, no browser dialogs
+
+The owner: "do all whats left". That meant the recruitment ideas 1–5 and Jail Breakout (Session 45), the seat picker on the seats v98 had not reached, and the browser confirm boxes.
+
+- **Word of mouth (on the 1st):** a man with 60+ loyalty can bring someone he knows (8% each, at most two a month, at most one every 180 days from the same man). They go on **The List** with "vouched for by X", and their skill ranges are narrower.
+- **The try-out month:** a new man's skills show as ranges (e.g. 4–7) for 30 days. This applies in the skills box, on the person page (🧪 TRY-OUT banner) and in the seat picker. After that the true numbers show.
+- **Send a scout** (Recruit › The List): an idle man walks a district for 6–10 days ($1,500, +50% with a focus on one of ten kinds: driver, cook, safecracker, muscle …). He brings back 3–5 names. Needs you: "the scout is back". The popup shows every name with RECRUIT NOW or ADD TO THE LIST (or all of them, or let them go). The List keeps 12 names for 90 days, and the seat picker's Recruits tab offers them too.
+- **The prison list** (Recruiting › Prison List): a lawyer we know reads the files for 7–14 days (retainer $2,000) and brings 5–7 men inside, each with a prison, a crime and a release day. All of them are men in men's prisons. For each man:
+  - **WAIT:** he joins on release (his fee is paid then).
+  - **BAIL:** $15k–$60k. Only in the county jail and lower state prisons, never federal. He joins in two days.
+  - **BREAK OUT:** opens the new **Missions › Jobs › Jail Breakout**.
+- **Jail Breakout:** planned like a heist, in the same page layout as Raids and Heists. It has 10 intel steps, 6 jobs, 10 cards, transfer-bus vehicles and clothes. The prison's security sets the size, and one of ours in prison is a target too. At most two breakouts can be on the board. A clean job means:
+  - he joins free and lies low for 14 days;
+  - federal heat +3, district heat +8;
+  - an own man's loyalty +20;
+  - a front page.
+
+  A failed job leaves him inside.
+- **Poaching** (Recruiting › Poaching): ask a rival lieutenant, commander or crown to cross over with three offers ($6k / $15k / $40k; +0 / +12 / +25%). A crown is harder. A yes: he joins Bone 17 and his gang's relation drops by 8 (and 1 in 10 is a plant). A no: the relation drops by 4, and we can't ask him again for 30 days.
+- **v99b, one seat picker everywhere:** a 🪑 beside every people drop-down opens the v98 picker. This covers heist and raid places, jobs and drivers, the Organigram's crowns, commanders, capos and High Command, and a front job's WHO. The pick is written into the drop-down, so every rule of that seat still holds; the plan window or the job popup comes back. A front job takes a family member without making them join the crew. 🪑 ADD A GUARD BY NAME in a building's guard popup.
+- **No browser dialogs:** New game, selling a project stake (three places), selling an estate (two places) and the Serrano Vista investment (amount and money in one popup, `inv99`) now ask in the game. No `confirm(` or `prompt(` is left in the code.
+- **Fix:** the Prison List's BREAK OUT button used the same attribute as the 🪑 button and was swallowed; it is now `data-pbk99`.
+- **Tests:** `tools/tests/v99.js` (55 checks).
+- The Menu reads v99 (`BUILD_ID`); v98's and clicks98's Menu checks accept any later build. v82's Recruiting check allows the three new sections.
+- **v87's flake explained:** "they climb to the top rank" fails when a seeded local (`loc87`, reseeded each quarter) holds the top front-job seat in the quarters the test crosses. Which quarter that is depends on how far the clock ran before the test paused it, so the test fails more often under load. v98 behaves the same; nothing to do with v99.
