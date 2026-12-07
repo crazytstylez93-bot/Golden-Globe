@@ -1282,4 +1282,6 @@ The owner answered the nine open points of Session 35: **yes to all** — the ga
   - a country: 3–5 KB;
   - a continent filled in: about 25 KB;
   - paintings are outside the HTML.
-- **Tests:** new `v89.js` (13 checks); `dup.js` must say 0. Battery: see the end of this entry.
+- **Tests:** new `v89.js` (14 checks); `dup.js` must say 0. The battery (69 tests, four at a time): all pass except one check each in v31, v40 and v41b. v31 and v40 pass alone (known to be flaky under load).
+  - v41b found a real bug: the new `repUnder` cache did not watch the earned name in `G.rep23`. Fixed, and covered by a new v89 check.
+  - sim30 (20 years) ran past its 15-minute limit in year 20.

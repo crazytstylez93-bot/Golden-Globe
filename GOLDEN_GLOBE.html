@@ -27996,7 +27996,7 @@ taken79=memo89("tk79",taken79);
 repUnder=scope89(memo89("ru",repUnder));
 /* repUnder walks every district's control: kept for 400 ms while nothing it counts changed (as repLegal has since v12) */
 let RU89={k:"",at:0,v:null};
-{const _ru89=repUnder;repUnder=function(){const n=performance.now(),k=G.t+"|"+(G.own||[]).length+"|"+(G.reports||[]).length+"|"+G.dirty+"|"+JSON.stringify(G.rep)+"|"+((G.v30&&G.v30.aff)||[]).length+"|"+(G.crew||[]).length+"|"+JSON.stringify(G.dmg||{}).length;
+{const _ru89=repUnder;repUnder=function(){const n=performance.now(),k=G.t+"|"+(G.own||[]).length+"|"+(G.reports||[]).length+"|"+G.dirty+"|"+JSON.stringify(G.rep)+"|"+((G.v30&&G.v30.aff)||[]).length+"|"+(G.crew||[]).length+"|"+JSON.stringify(G.dmg||{}).length+"|"+(G.rep23?G.rep23.U+"|"+G.rep23.L:"");
 	if(RU89.v&&RU89.k===k&&n-RU89.at<400)return RU89.v;RU89={k,at:n,v:_ru89.apply(this,arguments)};return RU89.v;};}
 repLegal=scope89(memo89("rl",repLegal));
 rep23Of=scope89(memo89("r23",rep23Of));
