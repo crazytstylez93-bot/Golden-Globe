@@ -42,7 +42,7 @@ ok(!r.err&&Math.abs(r.q-2)<.01,"after a month at 75% the meth we hold is 75% pur
 /* 4. sales: price, size and relation follow the purity */
 r=await p.evaluate(()=>{const V=v83Fix(G),p="gr";G.v56=G.v56||{};lc56Project(p,"discovery").done=true;const mk=q=>{V.q[p]=q;let o=null;for(let i=0;i<60&&!o;i++){const x=gen36(Math.floor(G.t),null);if(x&&x.side==="sell"&&x.prod===p)o=x;}return o;};
 	const f0=(V.q[p]=0,priceF83(p)),f3=(V.q[p]=3,priceF83(p)),d0=(V.q[p]=0,demF83(p)),d3=(V.q[p]=3,demF83(p)),r0=(V.q[p]=0,relB83(p)),r3=(V.q[p]=3,relB83(p));return {f0,f3,d0,d3,r0,r3};});
-ok(r.f0<1&&r.f3>1.5&&r.d3>r.d0&&r.r3>r.r0,`purer product: buyers pay more (×${r.f0.toFixed(2)} → ×${r.f3.toFixed(2)}), want more (×${r.d0.toFixed(2)} → ×${r.d3.toFixed(2)}), warm faster (${r.r0} → +${r.r3})`);
+ok(r.f0<1&&r.f3>1.5&&r.d3>r.d0&&r.r0===1&&r.r3===4,`purer product: buyers pay more (×${r.f0.toFixed(2)} → ×${r.f3.toFixed(2)}), want more (×${r.d0.toFixed(2)} → ×${r.d3.toFixed(2)}), warm faster (${r.r0} → +${r.r3})`);
 r=await p.evaluate(()=>{const V=v83Fix(G);V.q.gr=3;const o={side:"sell",prod:"gr",kg:1,ppk:40000,p0:40000,org:[...orgs34().values()].find(x=>x.kind==="gang"&&x.fac).id,fac:null,m:0,rule:"none",cities:[["Los Angeles",1]]};const O=org34o(o.org),a=rel82(O);G.stash.gr=5;const okk=run36(o,true);return {okk,a,b:rel82(O)};});
 ok(r.okk&&r.b>r.a,`a delivered sale of 100% product warms the buyer (${r.a} → ${r.b})`);
 

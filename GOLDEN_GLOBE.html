@@ -26605,7 +26605,7 @@ const V83={kg:[4/3,1,2/3,1/3],      /* kilos of a lab's normal output at 25 / 50
 	need:[0,2,3,4],                   /* the cook's science (★ 0–4) a purity row needs */
 	pf:[.7,1,1.35,1.8],               /* what buyers pay, by the purity of what we hold */
 	df:[.8,1,1.25,1.5],               /* how much they want */
-	rel:[-1,0,1,2],                   /* relation per delivered sale */
+	rel:[1,2,3,4],                    /* relation a month of delivery (owner: new, good stuff — +1 even at 25%) */
 	street:.5,                        /* street crews feel half of it */
 	farmRow:2,                        /* a farm's own harvest counts as 75 % pure */
 	cut:.04,yld:.05,ingr:.08,pack:.12,smell:.2,brand:.08,brandHeat:1,safe:1,sigP:.1,sigD:.25,sigRel:1,   /* research, per phase */
@@ -26649,7 +26649,7 @@ ACT83.pick=(id,p,k,sample)=>{const o=(G.own||[]).find(x=>x.id===id&&x.k==="lab")
 function purTip83(){return "The purer the product, the fewer kilos a lab makes — and only a good cook gets there: 50% needs a ★2 cook, 75% ★3, 100% ★4 (a hired cook makes 25%). What we hold carries its purity: buyers of a purer product pay more (×0.7 at 25% → ×1.8 at 100%), want more (×0.8 → ×1.5) and warm to us with every delivery (−1 → +2). Street crews feel half of it. [PROPOSED]";}
 function purPop83(id,noPush){const o=(G.own||[]).find(x=>x.id===id&&x.k==="lab");if(!o)return;const P=labPur25(o),mk=o.make||"meth",cap=labCap83(o),un=mk==="lg"?"L":"kg";
 	const rows=[0,1,2,3].map(i=>{const ok=i<=P.max,kg=cap*kgF83(o,i),w=worth83(mk,i),on=i===P.row;
-		return `<div class="pr83 ${on?"on":""} ${ok?"":"lk"}"><b class="pc83">${[25,50,75,100][i]}%</b><span><u>${num(kg,1)} ${un}</u><small>A MONTH</small></span><span><u>${money(w)}</u><small>WORTH A ${un.toUpperCase()}</small></span><span><u>${money(Math.round(kg*w/1000)*1000)}</u><small>WORTH A MONTH</small></span><span><u>×${ip83(V83.df,i).toFixed(2)}</u><small>THEY WANT</small></span><span><u>${(ip83(V83.rel,i)>0?"+":"")+Math.round(ip83(V83.rel,i))}</u><small>RELATION A SALE</small></span>${ok?`<button class="yn83 ${on?"y":"n"}" data-pr83="${i}">${on?"YES":"NO"}</button>`:`<button class="yn83 lk" disabled data-tip="Needs a ★${V83.need[i]} cook in this lab">🔒 ★${V83.need[i]}</button>`}</div>`;}).join("");
+		return `<div class="pr83 ${on?"on":""} ${ok?"":"lk"}"><b class="pc83">${[25,50,75,100][i]}%</b><span><u>${num(kg,1)} ${un}</u><small>A MONTH</small></span><span><u>${money(w)}</u><small>WORTH A ${un.toUpperCase()}</small></span><span><u>${money(Math.round(kg*w/1000)*1000)}</u><small>WORTH A MONTH</small></span><span><u>×${ip83(V83.df,i).toFixed(2)}</u><small>THEY WANT</small></span><span><u>${(ip83(V83.rel,i)>0?"+":"")+Math.round(ip83(V83.rel,i))}</u><small>RELATION A MONTH</small></span>${ok?`<button class="yn83 ${on?"y":"n"}" data-pr83="${i}">${on?"YES":"NO"}</button>`:`<button class="yn83 lk" disabled data-tip="Needs a ★${V83.need[i]} cook in this lab">🔒 ★${V83.need[i]}</button>`}</div>`;}).join("");
 	const sc=`<div class="sc83"><span class="fc83">👨‍🔬</span><div>${P.who?`<b data-p24="${esc(P.who)}">${esc(P.who)}</b>`:"<b>A hired cook</b>"}${stars83(P.science||0)}</div><span class="nw83">${k62("WE HOLD")}<b>${pct83(q83(mk))}%</b></span></div>`;
 	const m=pop62("lb83",{ic:o.ic||"⚗️",kick:"LAB PURITY OUTPUT · "+esc(pn36(mk)).toUpperCase(),title:esc(o.name.split(" — ")[0]),right:ii(purTip83()),body:sc+`<div class="pl83">${rows}</div>`,
 		foot:btn62("🔬 MAKE IT A RESEARCH LAB","","md83")+btn62("📜 LAB FILE","","fl83")+btn62("CLOSE","","cl83"),w:1180,cls:"lb83p"},noPush);
@@ -26667,7 +26667,7 @@ const RS83=[["discovery","🧪","Discovery",1,null,"Learn to make the product at
 	["smell","👃","Smell-proof packing",2,null,"Dogs and noses miss it: 20% fewer loads of it are lost on the road, a phase."],
 	["brand","🏷️","Brand stamp",1,null,"A mark on every brick: buyers pay 8% more — but a stamped product is easier to trace (own heat +1 a month while you sell it)."],
 	["safe","🧯","Lab safety",2,["gr","lg"],"Filters, vents and a fire plan: every lab that makes it lowers the heat of its district by 1 a month, a phase."],
-	["sig","👑","Signature drug",1,null,"The last step, when every other research of the product is done: the street asks for it by name — price +10%, they want 25% more, +1 relation a sale."]];
+	["sig","👑","Signature drug",1,null,"The last step, when every other research of the product is done: the street asks for it by name — price +10%, they want 25% more, +1 relation a month."]];
 function rs83(b){return RS83.find(r=>r[0]===b);}
 function keyB83(k){return k==="discovery"?"discovery":String(k).replace(/\d+$/,"");}
 lc56Keys=function(p){const ps=p?[p]:LC56_PRODUCTS.map(x=>x[0]),s=[];ps.forEach(q=>RS83.forEach(R=>{if(R[4]&&!R[4].includes(q))return;if(R[0]==="discovery"){if(!s.includes("discovery"))s.push("discovery");return;}for(let n=1;n<=R[3];n++){const k=R[0]+n;if(!s.includes(k))s.push(k);}}));return s;};

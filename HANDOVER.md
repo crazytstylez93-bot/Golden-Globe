@@ -168,6 +168,13 @@ Sketches: `docs/reference/sketches/s36_vacation_window.jpg` (the window) and `s3
 
 ## Open points — check these first
 
+**0000000000000000. Session 36 — v83 Labs and Activities (check in the game)**
+- [x] **Relation from a sale:** +1 · +2 · +3 · +4 a month of delivery for 25 · 50 · 75 · 100% (new, good stuff warms them even at 25%). **[DECIDED, owner, later in Session 36]**
+- [ ] **The purity rows [PROPOSED]:** kilos ×4/3 · 1 · ⅔ · ⅓ of the lab's normal output; the cook's ★ needed 0 · 2 · 3 · 4; buyers pay ×0.7 · 1 · 1.35 · 1.8 and want ×0.8 · 1 · 1.25 · 1.5; street crews feel half.
+- [ ] **The new research [PROPOSED]:** Better cut +4% price a phase, Yield +5% kilos a phase, Cheaper ingredients 8% back a phase, Packing +12% space, Smell-proof −20% stops, Brand stamp +8% price and +1 heat, Lab safety −1 heat a phase, Signature drug +10% price, +25% wanted, +1 relation; a phase costs 30 RP × its number and 1 kg × its number.
+- [ ] **Idea 4 (a faster cook)** got no answer: left out. Idea 8 is kept for later.
+- [ ] **Activities:** GO runs at once only for a night you host alone or with random guests; the others open PLAN. Your Activities pictures came from an older copy of the file: unzip the new zip.
+
 **000000000000000. Session 35 — v82 Underworld, deals and Recruiting — answered 7 Dec 2026 (Session 36): yes to all**
 - [x] **The gang crew's cut:** 35% kept where ours keep 45%; home at relation −30 (25% a week). **[DECIDED]**
 - [x] **The bulk ladder:** 15 → 30 → 60 → 120 → 250 → 500 kg → 1 → 2 → 5 tons, a rung per deal seen through, capped by the Underworld name; gangs and clubs a 1 kg taste, then 3 · 6 · 12 · 25 · 50 kg a month; terms 3 / 6 / 12 months. **[DECIDED]**
