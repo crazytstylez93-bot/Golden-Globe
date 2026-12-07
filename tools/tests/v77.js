@@ -18,13 +18,12 @@ await p.evaluate(()=>{window._n=needs64;needs64=()=>[];draw64();});await p.waitF
 ok(pa.l>=al.r&&Math.abs(inf.l-10-pa.r)<=3,"with nothing in the row it stays at the money bar (v78), never over the ＋ ("+Math.round(al.r)+" → "+Math.round(pa.l)+"–"+Math.round(pa.r)+")");
 await p.evaluate(()=>{needs64=window._n;draw64();});await p.waitForTimeout(250);al=await rect("#al47");pa=await rect("#path59");
 ok(pa.l>=al.r,"and back when three things need you: still not over them ("+Math.round(al.r)+" → "+Math.round(pa.l)+")");
-await p.mouse.move(pa.l+60,pa.t+20);await p.waitForTimeout(150);let x=await rect("#path59 .px77");await p.mouse.click(x.l+x.w/2,x.t+10);await p.waitForTimeout(200);pa=await rect("#path59");
-r=await p.evaluate(()=>({min:$("#path59").classList.contains("min77"),pc:G.ui.pc77,tab:G.ui.tab}));
-ok(r.min&&r.pc===1&&pa.w<=60&&r.tab==="map","✕ folds the card to its seal ("+Math.round(pa.w)+" px) and opens nothing");
+/* v98 (owner): the Path card is always a seal with the step in its hover; a click opens the chapter */
+pa=await rect("#path59");r=await p.evaluate(()=>({min:$("#path59").classList.contains("min77"),tip:$("#path59").dataset.tip||""}));
+ok(r.min&&pa.w<=60&&r.tip.length>5,"v98: the Path card is a seal with the step in its hover ("+Math.round(pa.w)+" px)");
 await p.evaluate(()=>renderTop());pa=await rect("#path59");ok(pa.w<=60,"it stays folded when the top bar redraws");
-await p.mouse.click(pa.l+pa.w/2,pa.t+20);await p.waitForTimeout(200);pa=await rect("#path59");r=await p.evaluate(()=>({pc:G.ui.pc77,tab:G.ui.tab}));
-ok(pa.w>200&&r.pc===0&&r.tab==="map","a click on the seal opens it again");
-r=await p.evaluate(async()=>{$("#path59 [data-go59]").click();await new Promise(r=>setTimeout(r,300));const t=G.ui.tab,m=$("#modal").classList.contains("on");$("#modal").classList.remove("on");return t!=="map"||m||G.ui.level!=="world";});ok(r,"GO on the card still does its work");
+await p.mouse.click(pa.l+pa.w/2,pa.t+20);await p.waitForTimeout(300);r=await p.evaluate(()=>{const m=$("#modal").classList.contains("on");$("#modal").classList.remove("on");return m;});
+ok(r,"v98: a click on the seal opens the chapter");
 
 /* 2. the toolbar: numbers behind one drop-down */
 const go=async(t,s)=>{await p.evaluate(([t,s])=>{$("#modal").classList.remove("on");manage(t,s);},[t,s]);await p.waitForTimeout(300);};
