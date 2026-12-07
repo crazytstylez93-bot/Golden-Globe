@@ -28,7 +28,7 @@ r=await p.evaluate(()=>{const V=v85Fix(G);let B=board85();const before=B.length,
 ok(r.after===r.before-1&&!r.back&&r.gone,"REMOVE takes one off the board for good and frees a place");
 ok(r.cap<=12&&r.cap2<=12,"the board never holds more than twelve ("+r.cap+")");
 /* 3. one type: the card, people who fit, REMOVE on the card, locked boxes */
-r=await p.evaluate(()=>{G.cash+=1e9;manage("ops","Open Projects");const B=board85(),t=type85(B[0].p);$(`#v-ops [data-t85="${t}"]`).click();const v=$("#v-ops");
+r=await p.evaluate(()=>{G.cash+=1e9;manage("ops","Open Projects");const B=board85(),LK=locked85(),t=type85((B.find(x=>LK.some(l=>type85(l.p)===type85(x.p)))||B[0]).p);$(`#v-ops [data-t85="${t}"]`).click();const v=$("#v-ops");
 	return {t,card:!!v.querySelector(".ml79 .pc59a"),bn:(v.querySelector(".ml79 .bn59a span")||{}).textContent||"",fit:!!v.querySelector(".ml79 .fp85"),rm:!!v.querySelector(".ml79 [data-rm85]"),boxes:v.querySelectorAll(".mg79 [data-mb79]").length,lk:v.querySelectorAll(".mg79 .mb79.lk").length,back:!!v.querySelector('[data-t85=""]')};});
 ok(r.card&&r.bn.indexOf(TYPEN85(r.t))>=0&&r.fit&&r.rm&&r.back,"a type opens its projects: the card names the type, PEOPLE WHO FIT and REMOVE FROM THE BOARD; ◀ ALL TYPES");
 function TYPEN85(t){return {res:"RESIDENTIAL",com:"COMMERCIAL",biz:"BUSINESS",ind:"INDUSTRIAL",log:"LOGISTICS",sea:"PORTS",cmn:"COMMUNITY",hea:"HEALTH",edu:"EDUCATION",gov:"GOVERNMENT",cul:"CULTURE",hos:"HOSPITALITY",gam:"GAMING",nrg:"ENERGY",trn:"TRANSPORT",agr:"AGRICULTURE"}[t];}

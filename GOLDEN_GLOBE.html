@@ -28112,9 +28112,9 @@ function seatList90(){const out=[],have=new Set(W2.bribes.map(b=>b.scope)),ab=[]
 	if(!have.has("c:"+OC23.city))out.push({scope:"c:"+OC23.city,place:OC23.city,cont:"na",roles:SR90.city.concat(SR90.port,SR90.air)});
 	SD_ZONES55.forEach(z=>{const s="d:"+z.id;if(!have.has(s))out.push({scope:s,place:z.n,cont:"na",roles:SR90.dist});});
 	return out;}
-function seats90(){const add=[];seatList90().forEach(S=>{const r=rng(G.seed+"|p90|"+S.scope),pool=S.abroad?(ABROAD_N[S.cont]||[FIRST,LAST]):[FIRST,LAST],sl=slug90(S.scope);
+function seats90(){const add=[],used=new Set(W2.bribes.map(b=>b.n));seatList90().forEach(S=>{const r=rng(G.seed+"|p90|"+S.scope),pool=S.abroad?(ABROAD_N[S.cont]||[FIRST,LAST]):[FIRST,LAST],sl=slug90(S.scope);
 	S.roles.forEach(([role,n])=>{const R=BROLES.find(x=>x.id===role);if(!R)return;for(let i=0;i<n;i++)add.push({id:"p90_"+sl+"_"+role+"_"+i,role,cat:R.cat,t:S.abroad&&TX90[role]?TX90[role]:R.t,rk:R.rk,scope:S.scope,place:S.place,
-		n:pick(r,pool[0])+" "+pick(r,pool[1]),p:Math.round(R.p*(S.abroad?.7:1)*(.8+r()*.45)/500)*500,L:R.L,F:R.F,S:R.S,I:R.I,honest:r()<.12,v90:1});});});
+		n:(()=>{let n,k=0;do{n=pick(r,pool[0])+" "+pick(r,pool[1]);}while(used.has(n)&&++k<8);used.add(n);return n;})(),p:Math.round(R.p*(S.abroad?.7:1)*(.8+r()*.45)/500)*500,L:R.L,F:R.F,S:R.S,I:R.I,honest:r()<.12,v90:1});});});
 	W2.bribes.push(...add);if(typeof WI24!=="undefined")WI24.v++;return add.length;}
 const _gb90=genBribes;genBribes=function(){const r=_gb90.apply(this,arguments);try{seats90();}catch(e){console.warn("v90 seats",e);}return r;};
 try{if(W2.bribes.length&&!W2.bribes.some(b=>b.v90))seats90();}catch(e){}

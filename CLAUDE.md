@@ -174,6 +174,7 @@ A single-file HTML management game: from a small-time hustler in South Los Angel
 
 ## Standing rules (details in docs/SESSION_NOTES.md and GOLDEN_RULES.md)
 
+- **LA RETE** (golden rule 19, the code name): every new person goes into an existing location and is linked to its organisation, contacts, cargo, missions, deals and family tree; when the owner types LA RETE, run the LA RETE check.
 - **English only.** Commit and push to the work branch when a version is finished (Session 19); merge into main only when the owner asks. Give a recommendation, not a list of options. Keep reports short. If a tool fails twice, stop and say so.
 - The owner writes fast with typos ("hoover" = hover). Read for intent.
 - The 7 Word-file folders are the source of truth for data; read them with `pandoc -t gfm --wrap=none` into the scratchpad and grep. `STORY/` is tone only. `docs/reference/la_map_style_reference.png` is the approved map look — never trace it or use the real city seal.
