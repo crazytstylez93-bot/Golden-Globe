@@ -2076,7 +2076,7 @@ details.lb33.dd36>summary{grid-template-columns:44px minmax(150px,260px) 1fr min
 <script>
 /* ================= GOLDEN GLOBE — DATA ================= */
 "use strict";
-const BUILD_ID = "v99 (2026-12-07)";
+const BUILD_ID = "v100 (2026-12-07)";
 
 /* ---------- products (US DISTRIBUTION TAB / PRODUCTION INFO) ---------- */
 const PRODUCTS = [
@@ -15862,7 +15862,7 @@ const S40 = {
 	train:{ic:"🎓",l:"Train · $10,000",st:(n,W,K)=>{if(K!=="ours")return ["x","",""];if(lv40(n)>=5)return ["x","Already ★★★★★.",""];const w=wt40(n,"train");if(w)return w;if(crewStatus(n)!=="idle"&&G.crew.includes(n))return ["r","Busy on a job right now.","When the job is done."];return cash40(V40.train)?["g","A month with an old hand: XP +"+V40.trainXp+"."]:["r","$10,000 needed.",""];},go:n=>{payAny(V40.train);setCd40(n,"train",30);xp40(n,V40.trainXp);say40(n,"🎓 A month with the old hands. XP +"+V40.trainXp+".");prof24(n);}},
 	task:{ic:"📋",l:"Tasks",st:n=>pos40(n).length?["g","His position's tasks (Asks & Tasks)."]:["r","No position yet — no tasks.","Appoint him to a seat first."],go:n=>{G.ui.f40={n};manage("crew","Asks & Tasks");}},
 	mass:{ic:"⛪",l:"Sunday Mass",st:n=>wt40(n,"mass")||["g","Mass together: loyalty +3."],go:n=>{setCd40(n,"mass",7);addTrust32(n,3);say40(n,"⛪ Mass at San Sepolcro, side by side. Loyalty +3.");prof24(n);}},
-	oath:{ic:"🩸",l:"Blood oath",st:n=>{if((G.made||{})[n])return ["x","Already a made man.",""];if(!G.crew.includes(n))return ["x","Only crew can take the oath.",""];const l=Math.round(v10LoyOf(n)),v=lv40(n);if(l<75)return ["r",`Not ready: loyalty ${l} of 75.`,"Gifts, bonuses and Mass raise loyalty."];if(v<3)return ["r",`Not ready: ★ level ${v} of 3.`,"Tasks, training and missions give XP."];return cash40(10000)?["g","$10,000: he becomes a made man (loyalty +20)."]:["r","$10,000 needed for the ceremony.",""];},go:n=>{v10Oath(n);prof24(n);}},
+	oath:{ic:"🩸",l:"Blood oath",st:n=>{if((G.made||{})[n])return ["x","Already a made man.",""];if(!G.crew.includes(n))return ["x","Only crew can take the oath.",""];const l=Math.round(v10LoyOf(n)),v=lv40(n);if(l<75)return ["r",`Not ready: loyalty ${l} of 75.`,"Gifts, bonuses and Mass raise loyalty."];return cash40(10000)?["g","$10,000: he becomes a made man (loyalty +20)."]:["r","$10,000 needed for the ceremony.",""];},go:n=>{v10Oath(n);prof24(n);}},
 	warn:{ic:"👊",l:"Warn him",st:(n,W,K)=>{if(K!=="ours")return ["x","",""];const w=wt40(n,"warn");if(w)return w;const l=Math.round(loy24(n,W));return l<45?["r",`He would walk: loyalty ${l}.`,"Raise loyalty to 45 first."]:["g","Loyalty −5, but he works harder: +5% on his corners for 30 days."];},go:n=>{setCd40(n,"warn",30);addTrust32(n,-5);G.v40.rp[n]=(G.v40.rp[n]||0)+2;say40(n,"👊 A word in his ear. He'll work harder for a month.");prof24(n);}},
 	leave:{ic:"🏖️",l:"Time off",st:(n,W,K)=>K!=="ours"?["x","",""]:wt40(n,"leave")||["g","A week away with his family: loyalty +8."],go:n=>{setCd40(n,"leave",60);addTrust32(n,8);say40(n,"🏖️ A week by the sea. Loyalty +8.");prof24(n);}},
 	famhelp:{ic:"🏠",l:"Help his family",st:(n,W,K)=>K!=="ours"?["x","",""]:wt40(n,"famhelp")||(cash40(V40.famHelp)?["g",money(V40.famHelp)+": loyalty +5, Respect +1."]:["r",money(V40.famHelp)+" needed.",""]),go:n=>{payAny(V40.famHelp);setCd40(n,"famhelp",30);addTrust32(n,5);G.rep.respect=(G.rep.respect||0)+1;say40(n,"🏠 Rent paid, groceries in. Loyalty +5, Respect +1.");prof24(n);}},
@@ -19931,7 +19931,7 @@ function madePage50(){const made=Object.keys(G.made||{}).filter(n=>G.crew.includ
 	h+=`<h3>🩸 The sworn ${ii(TUTOR["crew|Made Men"])}</h3>`+(rows.length?T(["Made man","Rung","Bone 17","★","Loyalty ⛪","Loyalty 🦴","Ambition","Since",""],rows.map(n=>{const rc=rung50(n,"c"),rb=rung50(n,"b"),X=next50(n,"c"),a=amb50(n);
 		return [`<b class="pn24" data-p24="${esc(n)}">${esc(n)}</b>`,LAD50.c.r[rc]?LAD50.c.r[rc][0]+" "+LAD50.c.r[rc][1]:"—",rb>=0?LAD50.b.r[rb][0]+" "+LAD50.b.r[rb][1]:"—",lv40(n),loyO50(n,"c"),loyO50(n,"b"),a?`${ambIc50(a)} ${ambTxt50(a)}`:"—",
 			(G.v46b&&G.v46b.bones[n]!=null?"🦴 ":"")+(typeof G.made[n]==="number"&&G.made[n]>1?fmtDate(G.made[n],1):"—"),X?`<button class="buy ${X.ok?"g":"r"}" data-pp50="${esc(n)}">🎖️ ${esc(X.t.toUpperCase())}</button>`:`<span class="ok">✓ top</span>`];})):`<div class="lockbox">No made men yet. Swear one in below.</div>`);
-	h+=`<h3>＋ Swear in a new made man ${ii("Crew with loyalty 75 and ★ level 3. The ceremony costs $10,000; he becomes a made man (loyalty +20). A refusal opens the five ways (v46b).")}</h3><div class="ad50">${cand.slice(0,24).map(({n,s})=>`<div class="ac50 ${s[0]}"><b class="pn24" data-p24="${esc(n)}">${esc(short22(n))}</b><small>★ ${lv40(n)} · loyalty ${Math.round(v10LoyOf(n))}${amb50(n)>=3?" · "+ambIc50(amb50(n)):""}</small>
+	h+=`<h3>＋ Swear in a new made man ${ii("Crew with loyalty 75 (no level needed). The ceremony costs $10,000; he becomes a made man (loyalty +20). A refusal opens the five ways (v46b).")}</h3><div class="ad50">${cand.slice(0,24).map(({n,s})=>`<div class="ac50 ${s[0]}"><b class="pn24" data-p24="${esc(n)}">${esc(short22(n))}</b><small>★ ${lv40(n)} · loyalty ${Math.round(v10LoyOf(n))}${amb50(n)>=3?" · "+ambIc50(amb50(n)):""}</small>
 		${s[0]==="g"?`<button class="buy g" data-oa50="${esc(n)}">🩸 SWEAR IN</button>`:`<span class="bad">${esc(s[1])}</span>`}</div>`).join("")||`<p class="small">Nobody in the crew yet.</p>`}<div class="ac50 add"><b>＋</b><small>Recruit more: Family & Crew › Recruiting</small><button class="btn ghost" data-m50="crew|Recruit">Recruit</button></div></div>`;
 	return h;}
 function madeBind50(){$$("[data-f50]").forEach(b=>b.onclick=()=>{G.ui.f50=b.dataset.f50;renderPage("crew");});$$("[data-pp50]").forEach(b=>b.onclick=()=>promo50(b.dataset.pp50));
@@ -29072,15 +29072,15 @@ function board92(T){const p=planOf92(T.id),lk=lock92(T),pl=place92(T),r=range92(
 	const kinds=[...new Set(T.loot.map(L=>L.k))].map(x=>x==="c"?"💵 cash":x==="x"?"📁 papers":FENCE92[x][0]+" "+FENCE92[x][1].toLowerCase()).join(" · ");
 	const mine=p?people92(p):[],idle=G.crew.filter(n=>n!=="Luis Virelli"&&(crewStatus(n)==="idle"||mine.includes(n)));
 	const opt=(cur,skill)=>`<option value="">— nobody —</option>`+idle.map(n=>`<option value="${esc(n)}" ${n===cur?"selected":""}>${esc(n)} (${skill(n)})</option>`).join("");
-	const rl=p?p.rl:base92(T),nR=rl.length,nb=base92(T).length,J=jobsL92(T),sv=seen92(T,p),wide=nR>7;
+	const rl=p?p.rl:base92(T),nR=rl.length,nb=base92(T).length,J=jobsL92(T),sv=seen92(T,p),wide=nR>7,oR=ord100(rl.slice()),oJ=ord100(J.map((c,i)=>i<sv?c[1]:"~"));
 	const pos=(i,n,top)=>{const a0=top?(wide?1.0:1.08):(wide?.82:.92),sp=top?(wide?1.0:.84):(wide?.64:.84),a=top?Math.PI*(a0+sp*(n<2?.5:i/(n-1))):Math.PI*(a0-sp*(n<2?.5:i/(n-1)));return [50+Math.cos(a)*(wide?43:41),50+Math.sin(a)*(top?(wide?44:40):38)];};
-	let h=`<div class="bd92 ${p?"":"pre"} ${wide?"wd":""}"><svg class="sv92" viewBox="0 0 100 100" preserveAspectRatio="none">${rl.map((x,i)=>{const [a,b]=pos(i,nR,1);return `<line x1="50" y1="50" x2="${a}" y2="${b}" class="${p&&p.crew[i]?"on":""}"/>`;}).join("")}${J.map((c,i)=>{const [a,b]=pos(i,J.length,0);return `<line x1="50" y1="50" x2="${a}" y2="${b}" class="${i<sv?(p&&p.jobs[i]?"on":"kn"):"q"}"/>`;}).join("")}</svg>
+	let h=`<div class="bd92 ${p?"":"pre"} ${wide?"wd":""}"><svg class="sv92" viewBox="0 0 100 100" preserveAspectRatio="none">${rl.map((x,i)=>{const [a,b]=pos(oR[i],nR,1);return `<line x1="50" y1="50" x2="${a}" y2="${b}" class="${p&&p.crew[i]?"on":""}"/>`;}).join("")}${J.map((c,i)=>{const [a,b]=pos(oJ[i],J.length,0);return `<line x1="50" y1="50" x2="${a}" y2="${b}" class="${i<sv?(p&&p.jobs[i]?"on":"kn"):"q"}"/>`;}).join("")}</svg>
 		<div class="tg92"><span class="ti92">${T.ic}</span><em>${Z.ic} ${Z.n.toUpperCase()} · ${esc(HT92[T.type].n.toUpperCase())}</em><b>${esc(T.n)}</b><i>📍 ${esc(pl.n)}${pl.street?" · "+esc(pl.street):""}</i><p>${esc(T.txt)}</p>
 		<div class="py92"><span>${k>=N?"PAYOUT":"?? PAYOUT"}</span><b>${money(r[0])} – ${money(r[1])}</b><i>${k?esc(kinds):"rumours: "+esc(kinds)}</i></div>
 		<div class="in92">${Array.from({length:N},(_,i)=>`<i class="${i<k?"on":p&&p.st==="intel"&&i===k?"run":""}" data-tip="${esc(intelL92(T)[i][0]+(i<k?": "+intelL92(T)[i][1]:""))}">${i<k?"✔":i+1}</i>`).join("")}
 			${!p?"":p.st==="intel"?`<span>🔍 scouts out until ${fmtDate(p.iEnd,1)}</span>`:k<N&&p.st==="plan"?`<button class="buy g" data-sc92="${T.id}">🔍 ${esc(intelL92(T)[k][0])} · ${money(Math.round(Z.intelC*(1+.15*k)))} · ${Z.intelD}d</button>`:k>=N?"<span>✔ fully scouted</span>":""}</div>${p?`<div class="cn92">🃏 ${xc92(T,p).length} card${xc92(T,p).length===1?"":"s"} · 👥 ${seen92(T,p)} job${seen92(T,p)===1?"":"s"}${xMore92(T,p)?` · ?? ${xMore92(T,p)} more with intel`:" · everything found"}${ii("Every intel step helps the heist (−caught), the escape (+escape) or both, and turns up one to three cards: a job to fill with one of ours, equipment to buy, a way to hide who we are, a way out, evidence to keep for planting, or something to blackmail someone with. ["+intelN92(T)+" steps for this target; PROPOSED]")}</div>`:""}</div>`;
-	rl.forEach((x,i)=>{const [a,b]=pos(i,nR,1),n=p&&p.crew[i],ex=i>=nb;h+=`<div class="sl92 ${n?"on":""} ${ex?"ex":""}" style="left:${a}%;top:${b}%"><em>${HROLE[x].ic} ${HROLE[x].n.toUpperCase()}${ex&&!ro?` <button class="xr92" data-xr92="${i}" data-tip="Take this extra place off">✕</button>`:""}</em>${p&&!ro?`<select data-cr92="${i}">${opt(n,m=>hSkill(m,x))}</select>`:`<b>${esc(n||"—")}</b>`}<i>${n?esc(HROLE[x].why.split(" ")[0])+" "+hSkill(n,x):ex?"an extra place":"empty +15%"}</i></div>`;});
-	J.forEach((c,i)=>{const [a,b]=pos(i,J.length,0),n=p&&p.jobs[i],kn=i<sv,ic={c:"💪",s:"🤫",d:"🚗",t:"🗣️"}[c[1]];
+	rl.forEach((x,i)=>{const [a,b]=pos(oR[i],nR,1),n=p&&p.crew[i],ex=i>=nb;h+=`<div class="sl92 ${n?"on":""} ${ex?"ex":""}" style="left:${a}%;top:${b}%"><em>${HROLE[x].ic} ${HROLE[x].n.toUpperCase()}${ex&&!ro?` <button class="xr92" data-xr92="${i}" data-tip="Take this extra place off">✕</button>`:""}</em>${p&&!ro?`<select data-cr92="${i}">${opt(n,m=>hSkill(m,x))}</select>`:`<b>${esc(n||"—")}</b>`}<i>${n?esc(HROLE[x].why.split(" ")[0])+" "+hSkill(n,x):ex?"an extra place":"empty +15%"}</i></div>`;});
+	J.forEach((c,i)=>{const [a,b]=pos(oJ[i],J.length,0),n=p&&p.jobs[i],kn=i<sv,ic={c:"💪",s:"🤫",d:"🚗",t:"🗣️"}[c[1]];
 		h+=`<div class="jb92 ${kn?(n?"on":"kn"):"q"}" style="left:${a}%;top:${b}%">${kn?`<em>${ic} ${esc(c[0])}</em><i>${esc(c[2])}</i>${p&&!ro?`<select data-jb92="${i}">${opt(n,m=>skill92(m,c[1]))}</select>`:`<b>${esc(n||"—")}</b>`}`:`<em>??</em><i>intel reveals this job</i>`}</div>`;});
 	if(p&&!ro)h+=`<div class="xb92">${Object.keys(XTRA92).map(x=>{const c=p.rl.slice(nb).filter(y=>y===x).length;return `<button class="c92" data-xa92="${x}" ${c>=XTRA92[x]||p.rl.length>=14?"disabled":""} data-tip="${esc("One more "+HROLE[x].n.toLowerCase()+" ("+c+" of "+XTRA92[x]+" extra). Each one rides in a seat.")}">＋ ${HROLE[x].ic} ${esc(HROLE[x].n)}</button>`;}).join("")}</div>`;
 	h+=`</div>`;
@@ -30859,6 +30859,124 @@ function inv99(ph){const r=LORE.serrano[ph];if(!r)return;let amt=1000000;
 		m.querySelector("#ic99").onclick=()=>{m.classList.remove("on");invest(ph,a(),false);};m.querySelector("#id99").onclick=()=>{m.classList.remove("on");invest(ph,a(),true);};};draw();}
 TUTOR["main|The seat picker"]=(TUTOR["main|The seat picker"]||"")+"\nSince v99 the 🪑 beside a drop-down of people (heist places, drivers, front jobs, crowns, capos, High Command) and 🪑 ADD A GUARD BY NAME open the same picker.";
 /* ===== end v99b ===== */
+/* ===== v100: the owner's fixes (Session 47) — the seat picker marks who is ON THE JOB and shows what each name does to the risk or the escape;
+   closing a plan really closes it (no loop back to the picker); the plan board's tabs are a column of boxes on the right (red · orange · green,
+   with the % and what it is for), each opening its own panel; places of the same role stand side by side; owned getaway measures count by
+   themselves; the blood oath needs no level; the Organigram reads left to right; failed asks come back; Legal grows slower from goals and tasks. ===== */
+const V100={legalF:.4,again:21,perDay:2,askP:.35};   /* [PROPOSED] */
+/* ---------- 1. the seat picker: no loop, the ON THE JOB stamp, the % for heist places ---------- */
+let CUR100=null;
+function shut100(f){return typeof f!=="function"?f:function(){const m=$("#modal");if(m)m.innerHTML="";let r;try{r=f.apply(this,arguments);}finally{const mm=$("#modal");if(mm&&mm.classList.contains("on")&&!mm.firstElementChild)mm.classList.remove("on");}return r;};}
+{const _s=seat98;seat98=function(S,tab){if(S&&!S.w100){S.w100=1;S.after=shut100(S.after);S.back=shut100(S.back);}if(S&&/^pk99:(cr|jb|vd)\|/.test(S.id||"")&&OV100&&LAST94)KEEP100={id:LAST94,k:OV100};const was=CUR100;CUR100=S;try{return _s.apply(this,arguments);}finally{CUR100=was;}};}
+function ctx100(){const S=CUR100;if(!S||!/^pk99:(cr|jb|vd)\|/.test(S.id||""))return null;const T=HSBY92[LAST94],p=T&&planOf92(LAST94);if(!p||p.st!=="plan")return null;
+	const [k,i]=String(S.id).slice(5).split("|");if(!S.b100)S.b100={r:risk92(T,p).v,e:esc92(T,p).v};return {T,p,k,i:+i,b:S.b100};}
+function onJob100(n){if(!n||!G)return "";const c=ctx100();if(c&&people92(c.p).includes(n))return "in this plan";if(G.crew.includes(n)){const s=crewStatus(n);if(s&&s!=="idle")return s;}return "";}
+function delta100(n){const c=ctx100();if(!c)return "";const {T,p,k,i,b}=c,arr=k==="cr"?"crew":k==="jb"?"jobs":"vd";if(!Array.isArray(p[arr])||i>=p[arr].length)return "";
+	const q=cf100(p,x=>{x[arr][i]=n;});if(k==="vd"){const e=Math.round(esc92(T,q).v-b.e);return `<span class="dl100 ${e>0?"g":e<0?"r":""}" data-tip="${esc("The escape with "+short22(n)+" at the wheel: "+esc92(T,q).v+"% (now "+b.e+"%)")}">escape ${e>0?"+":e<0?"−":"±"}${Math.abs(e)}%</span>`;}
+	const r=Math.round(risk92(T,q).v-b.r);return `<span class="dl100 ${r<0?"g":r>0?"r":""}" data-tip="${esc("The chance it goes wrong with "+short22(n)+" in this place: "+risk92(T,q).v+"% (now "+b.r+"%)")}">risk ${r>0?"+":r<0?"−":"±"}${Math.abs(r)}%</span>`;}
+{const last=L=>{try{return L.slice().sort((a,b)=>(onJob100(a.n)?1:0)-(onJob100(b.n)?1:0));}catch(e){return L;}};
+	const _f=famL98;famL98=function(S){return last(_f.apply(this,arguments));};const _c=conL98;conL98=function(S){return last(_c.apply(this,arguments));};
+	const _w=crewL98;crewL98=function(S){const L=_w.apply(this,arguments);L.forEach(x=>{if(onJob100(x.n))x.free=false;});return last(L);};}
+{const _r=row98;row98=function(x,kind,i){let h=_r.apply(this,arguments);try{const j=x&&onJob100(x.n);
+	if(j)h=h.replace('<div class="r98 ','<div class="r98 oj100 ').replace(/<\/div>\s*$/,`<span class="sj100" data-tip="${esc(short22(x.n)+": "+j)}">ON THE JOB<small>${esc(j)}</small></span></div>`);
+	else{const d=delta100(x.n);if(d)h=h.replace('<span class="ly98"',d+'<span class="ly98"');}}catch(e){}return h;};}
+/* ---------- 2. places of the same role side by side (used in board92, in place) ---------- */
+function ord100(keys){const first={};keys.forEach((k,i)=>{if(first[k]==null)first[k]=i;});const idx=keys.map((k,i)=>i).sort((a,b)=>(keys[a]==="~")-(keys[b]==="~")||first[keys[a]]-first[keys[b]]||a-b),out=[];idx.forEach((ix,s)=>{out[ix]=s;});return out;}
+/* ---------- 3. owned getaway measures are on in every plan until turned off ---------- */
+function cf100(p,fn){const q=JSON.parse(JSON.stringify(p));q.cf100=1;fn(q);try{sync92(q);}catch(e){}return q;}
+function ms100(T,p){if(!p||p.cf100||p.st!=="plan"||!G.v92)return;p.ms=p.ms||{};ESC92.forEach(E=>{if(G.v92.own[E[0]]&&escOk92(T,E)&&p.ms[E[0]]===undefined)p.ms[E[0]]=true;});}
+{const _e=esc92;esc92=function(T,p){try{ms100(T,p);}catch(e){}return _e.apply(this,arguments);};}
+/* ---------- 4. the plan board: a column of boxes instead of the tabs ---------- */
+let OV100="";
+const ST100={r:"NOTHING",o:"HALF",g:"READY"};
+function bx100(T,p){const B=[],R0=risk92(T,p).v,E0=esc92(T,p).v;const dl=f=>{try{const q=cf100(p,f);return {r:R0-risk92(T,q).v,e:E0-esc92(T,q).v};}catch(e){return {};}};
+	{const s=seats92(p),rr=riders92(p),vd=p.vd||[],dn=vd.filter(Boolean).length,ft=fit92(T,p),ok=[s>=rr,vd.length&&dn===vd.length,ft>=1].filter(Boolean).length;
+		B.push(Object.assign({k:"rides",ic:"🚐",n:"Rides & drivers",st:ok===3?"g":dn||s>=rr?"o":"r",x:rr+" people · "+s+" seats · "+dn+"/"+vd.length+" drivers · "+Math.round(ft*100)+"% of the haul fits",f:"the escape and the haul"},dl(q=>{q.vd=(q.vd||[]).map(()=>"");})));}
+	{const C=VEH92.filter(V=>V[9]&&(p.veh||{})[V[0]]),f=C.some(V=>fits92(V[9],T));B.push(Object.assign({k:"cover",ic:"🚛",n:"Job vehicles",st:f?"g":C.length?"o":"r",x:C.length?C.map(V=>V[2]+" × "+p.veh[V[0]]).join(", "):"none yet — a vehicle that belongs at the place",f:"the risk (and seats)"},dl(q=>{VEH92.forEach(V=>{if(V[9]&&q.veh)delete q.veh[V[0]];});if(!seats92(q))q.veh.sedan=1;})));}
+	{const g=gear92(T,p),n=g.filter(x=>x.ok).length,set=EQ92.filter(P=>(p.eq||{})[P[0]]).length;B.push(Object.assign({k:"gear",ic:"🧰",n:"Gear",st:n===g.length&&set?"g":n||set?"o":"r",x:n+" of "+g.length+" parts fit the crew: "+g.map(x=>x.o[2]).join(", "),f:"getting in, the safe, the alarms, the guards, carrying it out"},dl(q=>{q.eq={};})));}
+	{const w=wpn92(p);B.push(Object.assign({k:"arms",ic:"🔫",n:"Weapons",st:w==="none"?"o":"g",x:wName92(p)+" · in a fight +"+wFight92(p)+" · heat if it goes wrong +"+heat92(T,p,"run").v,f:"the risk, the fight and the heat"},dl(q=>{q.wpn="none";q.load=0;q.sil=0;})));}
+	{const d=DIS92.filter(D=>p.dis&&p.dis[D[0]]),f=d.some(D=>D[6]&&D[6]!=="*"&&fits92(D[6],T));B.push(Object.assign({k:"dis",ic:"🎭",n:"Clothes",st:f||d.length>=2?"g":d.length?"o":"r",x:d.length?d.map(D=>D[2]).join(", "):"no disguise",f:"the risk and the escape"},dl(q=>{q.dis={};})));}
+	{const own=ESC92.filter(E=>G.v92.own[E[0]]&&escOk92(T,E)),on=own.filter(E=>p.ms&&p.ms[E[0]]);B.push(Object.assign({k:"esc",ic:"🏁",n:"Escape",st:!own.length?"r":on.length===own.length?"g":"o",x:own.length?on.length+" of "+own.length+" measures we own"+(on.length?": "+on.map(E=>E[2]).join(", "):""):"no measures bought yet (🏁 GETAWAY)",f:"the escape"},dl(q=>{q.ms={};})));}
+	{const ev=Object.keys(p.evk||{}).filter(k=>p.evk[k]).length,A=AFT92.find(A=>A[0]===(p.aft||"leave"))||AFT92[0];B.push({k:"after",ic:"🧾",n:"After the job",st:p.aft?"g":"o",x:A[2]+" the vehicles · "+ev+" kept as evidence",f:"the case after the job and the Evidence Ledger"});}
+	if(T.away){const t=TRV92.find(x=>x[0]===p.trv),s=SHIP92.find(x=>x[0]===p.ship);let d=0;try{d=trv92(T,p).days;}catch(e){}B.push({k:"trv",ic:"✈️",n:"Travel",st:t&&s?"g":t||s?"o":"r",x:(t?t[2]:"how the crew goes?")+" · "+(s?s[2]:"how the gear goes?")+(d?" · +"+d+" days":""),f:"getting there and the gear"});}
+	if(T.raid){const A=al94(T,p);B.push(Object.assign({k:"ally",rk:1,ic:"🤝",n:"Allies",st:A.length>=V94.al?"g":A.length?"o":"r",x:A.length?A.map(a=>a.n).join(", "):"optional: allied gangs or our own sets",f:"the risk, the escape and their chase"},dl(q=>{q.al94=[];})));
+		let kn=0;try{kn=know94(T,p).v-know94(T,cf100(p,q=>{q.fr94="";q.fm94={};})).v;}catch(e){}const FC=frCh94(T,p);
+		B.push({k:"frame",rk:1,ic:"🎨",n:"Frame",st:!p.fr94?"r":FC.v>=30?"g":"o",x:p.fr94?"dressed as the "+oname94(p.fr94)+": "+FC.v+"% they believe it":"optional: blame another gang",f:"THEY KNOW — who they blame",kn});}
+	return B;}
+function pc100(b){const o=[];if(b.r)o.push(`<span class="${b.r<0?"r":"g"}">risk ${b.r<0?"+":"−"}${Math.abs(Math.round(b.r))}%</span>`);if(b.e)o.push(`<span class="${b.e>0?"g":"r"}">escape ${b.e>0?"+":"−"}${Math.abs(Math.round(b.e))}%</span>`);
+	if(b.kn)o.push(`<span class="${b.kn<0?"g":"r"}">they know ${b.kn>0?"+":"−"}${Math.abs(Math.round(b.kn))}%</span>`);return o.length?o.join(""):`<span class="n">for ${esc(b.f)}</span>`;}
+function col100(T,p,ck){const B=bx100(T,p),btn=(ck.match(/<button class="btn ghost lc95"[\s\S]*?<\/button>/)||[""])[0]+(ck.match(/<button class="btn gold fl94"[\s\S]*?<\/button>/)||[""])[0];
+	return `<div class="bc100"><div class="bt100">${btn}</div><h6>THE PLAN ${ii("Every box is one part of the plan: red = nothing chosen, orange = half, green = ready. The line under it is what it does now (risk = the chance it goes wrong, escape = the chance to get away) — or what it is for. Click a box to fill it.")}</h6>
+		${B.map(b=>`<button class="bx100 ${b.st} ${OV100===b.k?"on":""}" data-bx100="${b.k}" ${b.rk?"data-rk100":""} data-tip="${esc(b.n+"\n"+b.x+"\nFor "+b.f+".")}"><span class="bi100">${b.ic}</span><b>${esc(b.n)}</b><em>${ST100[b.st]}</em><i>${esc(b.x)}</i><u>${pc100(b)}</u></button>`).join("")}</div>`;}
+{const _b=body94;body94=function(T){const p=planOf92(T.id);if(!p||MAPWIN)return _b.apply(this,arguments);try{
+	const ck=ck94(T,p),U=ui92(),u=ui94(T.raid?"r":"h");if(OV100){if(OV100==="ally"||OV100==="frame")u.rk=OV100;else{U.k=OV100;u.rk="";}}
+	let bd=board94(T),tab="";const i=bd.indexOf('<div class="ch92s">');if(i>=0){tab=bd.slice(i);bd=bd.slice(0,i);}
+	const tk=(tab.match(/<div class="tk92">[\s\S]*?<\/div>/)||[""])[0];let ov="";
+	if(OV100){const b=bx100(T,p).find(x=>x.k===OV100);const inner=tab.replace(tk,"").replace(/^<div class="ch92s">/,"").replace(/<\/div>\s*$/,"");
+		if(b)ov=`<div class="ov100"><div class="oh100"><span class="bi100">${b.ic}</span><b>${esc(b.n.toUpperCase())}</b><em class="${b.st}">${ST100[b.st]}</em><u>${pc100(b)}</u><i>${esc(b.x)}</i><button class="btn gold" data-ox100>✔ DONE</button></div><div class="oc100">${inner}</div></div>`;}
+	return `<div class="pw94 v100"><div class="h100">${ck}${tk}</div><div class="pg94"><div class="pm94 pm100"><div class="bw100">${bd}${ov}</div>${col100(T,p,ck)}</div><div class="pc94">${cost94(T,p)}</div></div></div>`;
+	}catch(e){console.warn("v100 board",e);return _b.apply(this,arguments);}};}
+let KEEP100=null;
+{const _o=open94;open94=function(id,redraw){if(!redraw){OV100=KEEP100&&KEEP100.id===id?KEEP100.k:"";KEEP100=null;}const T=HSBY92[id],p=planOf92(id);try{if(T&&p)ms100(T,p);}catch(e){}return _o.apply(this,arguments);};}
+document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("#modal .pl94p [data-bx100],#modal .pl94p [data-ox100],#modal .pl94p [data-tk92],#modal .pl94p [data-sp94],#modal .pl94p [data-rk94]");if(!t)return;
+	if(t.dataset.bx100!=null){e.stopPropagation();e.preventDefault();const k=t.dataset.bx100,pw=t.closest(".pl94p"),T=HSBY92[pw.dataset.t94];if(!T)return;OV100=OV100===k?"":k;
+		const U=ui92(),u=ui94(T.raid?"r":"h");if(k==="ally"||k==="frame")u.rk=k;else{U.k=k;u.rk="";}rd92();return;}
+	if(t.dataset.ox100!=null){e.stopPropagation();e.preventDefault();OV100="";rd92();return;}
+	const k=t.dataset.tk92||t.dataset.rk94||t.dataset.sp94;if(k)OV100=k;},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&OV100&&$("#modal.on .pl94p")){e.stopPropagation();e.preventDefault();OV100="";rd92();}},true);
+/* ---------- 5. the Organigram from left to right: the Pope · Underboss and Consigliere · the capos · the branches · the made men ---------- */
+function org100(h){if(MAPWIN||typeof h!=="string"||!h.includes("tree26"))return h;const t=document.createElement("div");t.innerHTML=h;const tw=t.querySelector(".tw26"),top=tw&&tw.querySelector("ul.tree26>li");if(!top)return h;
+	const pope=top.querySelector(":scope>.hn26"),l2=top.querySelector(":scope>ul>li"),pair=l2&&l2.querySelector(":scope>.pair26"),cpr=l2&&l2.querySelector(":scope>.cpr43c"),divs=l2?[...l2.querySelectorAll(":scope>ul>li")]:[],ops=t.querySelector(".ops26");if(!pope||!pair)return h;
+	pair.querySelectorAll(".tier26").forEach(x=>x.remove());
+	const col=(c,l,inner)=>`<div class="lc100 ${c}"><div class="lh100">${l}</div><div class="lb100">${inner}</div></div>`,ar=`<i class="ar100"></i>`;
+	const rows=divs.map(li=>{const dv=li.querySelector(".dv26"),cg=li.querySelector(".cg43c"),S=[...li.querySelectorAll(".hn26")];return `<div class="dr100">${dv?dv.outerHTML:""}<div class="ds100">${cg?cg.outerHTML:S.map(s=>s.outerHTML).join("")}</div></div>`;}).join("");
+	tw.innerHTML=`<div class="lr100">${col("c1","THE POPE",pope.outerHTML)}${ar}${col("c2","TIER 1 · TIER 2",pair.outerHTML)}${ar}${col("c3","THE CAPOS",cpr?cpr.outerHTML:"")}${ar}${col("c4","THE BRANCHES",rows)}${ar}${col("c5","MADE MEN",ops?ops.outerHTML:"")}</div>`;
+	if(ops)ops.remove();const pa=t.querySelector(".pa26");if(pa)pa.classList.add("lr100p");return t.innerHTML;}
+{const _ct=cattTree26;cattTree26=function(){return org100(_ct.apply(this,arguments));};}
+/* ---------- 6. failed asks come back: people whose last ask ended ask again after a while ---------- */
+function asks100(day){const V=G.v40;if(!V||MAPWIN||!Array.isArray(V.asks))return 0;if(V.asks.filter(a=>a.st==="open").length>=V40.maxTask)return 0;const last={};(V.hist||[]).forEach(x=>{if(last[x.n]==null)last[x.n]=x.d;});
+	const r=rng(G.seed+"|ask100|"+day);let n=0;for(const nm of posPeople40()){if(n>=V100.perDay)break;if(V.asks.some(a=>a.n===nm))continue;const pr=G.v100&&G.v100.pr[nm]&&G.v100.pr[nm].st==="open",d=last[nm];if(!pr&&(d==null||day-d<V100.again))continue;const P=pos40(nm);if(!P.length||(!pr&&r()>V100.askP))continue;
+		try{const a=mkTask40(nm,P,r);V.asks.push(a);n++;log40(a.ic+" "+nm+" asks again: "+a.t);}catch(e){}}
+	if(n&&!MAPWIN)try{alert({ic:"📋",cat:"ops",title:n===1?"A new ask":"New asks",lines:[n+" of the people in our seats ask for something again — Missions › Quests › Asks & Tasks."]});}catch(e){}return n;}
+{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);try{if(!MAPWIN&&G&&G.v40)asks100(day);}catch(e){console.warn("v100 asks",e);}return r;};}
+/* ---------- 7. Legal from goals, the Path, plans, quests and tasks: a part of what it was ---------- */
+let LG100=0;
+function lg100(fn){return typeof fn!=="function"?fn:function(){if(LG100||!G||!G.rep23)return fn.apply(this,arguments);const R=G.rep23,b=+R.L||0,V=G.v53,i0=V&&V.rl?V.rl.length:0;LG100=1;let r;
+	try{r=fn.apply(this,arguments);}finally{LG100=0;try{const d=(+R.L||0)-b;if(d>0){const nd=Math.round(d*V100.legalF*10)/10,f=nd/d;MON53=1;try{R.L=b+nd;}finally{MON53=0;}
+		if(V&&V.rl)for(let i=Math.max(0,i0-1);i<V.rl.length;i++){const w=V.rl[i];if(i<i0)continue;if(w[1]==="L"&&w[2]>0){const nv=Math.round(w[2]*f*10)/10,M=V.mo[ym53(w[0])];if(M&&M.L&&M.L[w[3]]!=null)M.L[w[3]]=Math.round((M.L[w[3]]-w[2]+nv)*10)/10;w[2]=nv;}}}}catch(e){console.warn("v100 legal",e);}}return r;};}
+claim27=lg100(claim27);daily40=lg100(daily40);ACT78.collect=lg100(ACT78.collect);if(ACT78.all)ACT78.all=lg100(ACT78.all);if(typeof qReward==="function")qReward=lg100(qReward);if(typeof give93==="function")give93=lg100(give93);
+/* ---------- 8. green = interested, orange = needs convincing; 🤝 CONVINCE: a talk, a gift or a promise (owner, Session 47) ---------- */
+const V100C={green:60,keep:60,cd:7,talk:10,gift:25,prom:40,giftF:5000,giftC:10000,promKeep:3};   /* [PROPOSED] */
+function v100Fix(g){g=g||G;const V=g.v100=g.v100||{};["cv","no","pr"].forEach(k=>{if(!V[k]||typeof V[k]!=="object")V[k]={};});V.log=Array.isArray(V.log)?V.log:[];V.seq=V.seq||0;return g;}
+function log100(x){const V=v100Fix().v100;V.log.push({d:Math.floor(G.t),x});if(V.log.length>80)V.log.splice(0,V.log.length-80);}
+function conv100(n){const c=v100Fix().v100.cv[n];return c!=null&&G.t-c<=V100C.keep;}
+function int100(n,kind,x){if(kind==="crew"||kind==="rec")return 100;if(conv100(n))return 100;
+	if(kind==="fam"){const p=((G.fam22&&G.fam22.p)||{})[n]||{},a=p.att!=null?p.att:0,b={2:85,1:70,0:50,"-1":30,"-2":15}[a]!=null?{2:85,1:70,0:50,"-1":30,"-2":15}[a]:50;return clamp(Math.round(b+(loy98(n)-40)/4-(x&&x.pos?5:0)),5,98);}
+	return clamp(Math.round(x&&x.want!=null?x.want:40),5,98);}
+function mark100(L,kind){L.forEach(x=>{const v=int100(x.n,kind,x);x.int100=v;x.c=v>=V100C.green?"g":"o";x.why=(conv100(x.n)?"convinced":v>=V100C.green?"interested":"needs convincing · "+v+"%")+(x.pos?" · "+x.pos:"");});return L;}
+{const _f=famL98;famL98=function(S){return mark100(_f.apply(this,arguments),"fam");};const _c=conL98;conL98=function(S){return mark100(_c.apply(this,arguments),"con");};}
+{const _r=row98;row98=function(x,kind,i){let h=_r.apply(this,arguments);try{if((kind==="fam"||kind==="con")&&x&&x.c==="o"&&!onJob100(x.n))h=h.replace(/<button class="btn62 [rg]" data-pk98="([^"]+)">[^<]*<\/button>/,'<button class="btn62 o cv100b" data-pk98="$1">🤝 CONVINCE</button>');}catch(e){}return h;};}
+{const _s=seat98;seat98=function(S,tab){const r=_s.apply(this,arguments);try{const U=G.ui.s98||{},lg=$("#modal .lg98");if(lg&&(U.t==="fam"||U.t==="con"))lg.innerHTML="🟢 interested — PICK seats them · 🟠 needs convincing — 🤝 CONVINCE: a talk, a gift or a promise "+ii("Interest comes from what they think of the life and of Luis (family) or how much they want a seat (connections). Convinced, they stay green for "+V100C.keep+" days. A promise is the strongest: the next ask they bring must be accepted and done, or the loyalty loss is doubled. [PROPOSED]");}catch(e){}return r;};}
+{const _p=pick98;pick98=function(S,kind,x){if((kind==="fam"||kind==="con")&&x&&x.c==="o"&&!conv100(x.n)){cvPop100(S,kind,x);return;}return _p.apply(this,arguments);};}
+function cvWays100(n,kind,v){const L=sk32("Luis Virelli").cha||5,V=v100Fix().v100,cd=w=>{const d=V.no[n+"|"+w];return d!=null&&G.t-d<V100C.cd?Math.ceil(d+V100C.cd-G.t):0;},gc=kind==="fam"?V100C.giftF:V100C.giftC,op=V.pr[n]&&V.pr[n].st==="open";
+	return [{k:"talk",ic:"🗣️",n:"A talk",c:0,ch:clamp(v+V100C.talk+(L-5)*4,5,95),cd:cd("talk"),x:"Luis sits down with "+short22(n)+" and explains what the seat means. Free; Luis's charisma helps. Fails: try again in "+V100C.cd+" days."},
+		{k:"gift",ic:"🎁",n:"A gift",c:gc,ch:clamp(v+V100C.gift,5,95),cd:cd("gift"),x:"Something that shows respect — "+money(gc)+". Paid either way; opinion +2 even if the answer is no."},
+		{k:"prom",ic:"🤝",n:"A promise",c:0,ch:clamp(v+V100C.prom,5,95),cd:op?99:cd("prom"),x:"Luis gives his word. The next ask "+short22(n)+" brings must be accepted and done: kept = loyalty +"+V100C.promKeep+"; refused, ignored or failed = the loss counts double."+(op?" (A promise is already open.)":"")}];}
+function cvPop100(S,kind,x){const n=x.n,v=x.int100!=null?x.int100:int100(n,kind,x),W=cvWays100(n,kind,v),back=()=>seat98(S,(G.ui.s98||{}).t);
+	const body=`<div class="cv100"><p>${esc(short22(n))} is not sure about this seat (interest ${v}%). Three ways to win ${him53(n)} over:</p><div class="cw100">${W.map(w=>`<button class="cx100 ${w.cd?"no":""}" data-cv100="${w.k}" ${w.cd||(w.c&&clean()+G.dirty<w.c)?"disabled":""} data-tip="${esc(w.x)}"><span>${w.ic}</span><b>${esc(w.n)}</b><em>${w.ch}%</em><i>${w.c?money(w.c):"free"}${w.cd?(w.cd>90?" · open":" · again in "+w.cd+"d"):""}</i><small>${esc(w.x)}</small></button>`).join("")}</div></div>`;
+	pop62("cv100:"+n,{ic:"🤝",kick:"CONVINCE",title:esc(n),body,w:1000,cls:"cv100p"},true);const m=$("#modal"),xb=$("#alClose");if(xb){xb.id="x98";xb.onclick=back;}
+	m.querySelectorAll("[data-cv100]").forEach(b=>b.onclick=()=>{const w=W.find(y=>y.k===b.dataset.cv100);if(!w)return;const ok=tryCv100(n,kind,w);if(ok)back();else cvPop100(S,kind,x);});}
+function tryCv100(n,kind,w){v100Fix();const V=G.v100,d=Math.floor(G.t);if(w.cd)return false;if(w.c){if(clean()+G.dirty<w.c){toast("Not enough money ("+money(w.c)+").");return false;}payAny(w.c);try{book14("rec99",w.c);}catch(e){}}
+	const ok=rng(G.seed+"|cv100|"+n+"|"+w.k+"|"+d+"|"+(++V.seq))()*100<w.ch;if(w.k==="gift")try{const k=key44(n,"Luis Virelli");G.v44.rel[k]=(G.v44.rel[k]||0)+2;}catch(e){}
+	if(ok){V.cv[n]=d;if(w.k==="prom")V.pr[n]={d,st:"open"};toast("🤝 "+short22(n)+" says yes"+(w.k==="prom"?" — on Luis's word.":"."));log100("🤝 "+n+" convinced ("+w.n.toLowerCase()+").");}
+	else{V.no[n+"|"+w.k]=d;toast("✖ "+short22(n)+" is not convinced ("+w.ch+"%).");log100("✖ "+n+": "+w.n.toLowerCase()+" did not work.");}return ok;}
+/* the promise: the next ask that person brings */
+{const _h=hist40;hist40=function(a,res){const r=_h.apply(this,arguments);try{const P=G.v100&&G.v100.pr[a.n];if(P&&P.st==="open"&&(a.day==null||a.day>=P.d)){
+	if(/^✅/.test(res)){P.st="kept";P.e=Math.floor(G.t);addTrust32(a.n,V100C.promKeep);log100("🤝 "+a.n+": the promise kept (loyalty +"+V100C.promKeep+").");}
+	else if(/^(❌|✖|⌛)/.test(res)){const m=String(res).match(/[−-](\d+)/),x=m?+m[1]:3;P.st="broken";P.e=Math.floor(G.t);addTrust32(a.n,-x);log100("💔 "+a.n+": the promise broken — loyalty −"+x+" more.");
+		if(!MAPWIN)try{alert({ic:"💔",cat:"ops",title:"A promise broken — "+short22(a.n),lines:["Luis gave his word that "+short22(a.n)+"'s ask would be done.","The loss counts double: loyalty −"+x+" more."]});}catch(e){}}}}catch(e){console.warn("v100 promise",e);}return r;};}
+TUTOR["main|The plan board"]="The plan window (heists, raids, breakouts): the target in the middle, the crew's places above it and the jobs below — places of the same role stand side by side. 🪑 beside a place opens the seat picker: who is ON THE JOB (in this plan or busy) is stamped red and sits last, and every free name shows what it does to the risk (or, for a driver, to the escape). RIGHT: THE PLAN — one box for every part (rides and drivers, job vehicles, gear, weapons, clothes, escape, after the job; travel abroad; allies and frame on a raid): red = nothing chosen, orange = half, green = ready, with the % it gives now or what it is for. Click a box to fill it; ✔ DONE or Esc closes it. Getaway measures we own are on in every plan until you turn them off. Closing the plan closes it.";
+/* ===== end v100 ===== */
 
 
 
@@ -33393,6 +33511,58 @@ b.ld95::before{content:"✨ ";color:#ffd970}
 .pk99:hover{background:#3a2a16}.pg99{margin-top:6px}
 .iv99{display:flex;align-items:flex-end;gap:16px;margin-top:8px}.iv99 label{display:flex;flex-direction:column;gap:4px;font-size:12px;letter-spacing:.08em;color:#c9a24a}.iv99 input{font-size:18px;padding:6px 8px;width:220px}
 /* end v99 css */
+/* v100: the seat picker's stamp, the plan's boxes, the Organigram left to right */
+.r98{position:relative}.r98.oj100>*:not(.sj100){filter:grayscale(.6)}
+.sj100{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-4deg);display:flex;flex-direction:column;align-items:center;padding:2px 18px;border:3px double #c0282a;border-radius:4px;color:#e0383a;background:rgba(30,6,6,.55);font:800 17px/1.05 Georgia,serif;letter-spacing:3px;pointer-events:none;box-shadow:0 0 8px rgba(192,40,42,.4)}
+.sj100 small{font:600 10px Georgia,serif;letter-spacing:1px;text-transform:uppercase;color:#f0a0a0}
+.r98.oj100 .sj100{opacity:1}.r98.oj100{opacity:1}.r98.oj100>*:not(.sj100){opacity:.5}
+.dl100{font:700 12px Georgia,serif;padding:2px 7px;border-radius:10px;border:1px solid #6a5a3a;color:#cbb98a;white-space:nowrap}.dl100.g{color:#9fe08a;border-color:#4f8a3a;background:rgba(40,80,30,.35)}.dl100.r{color:#f09090;border-color:#8a3a3a;background:rgba(90,20,20,.35)}
+.pw94.v100 .h100{display:none}
+.pm94.pm100{flex-direction:row;gap:10px;padding:8px}
+.pm100>.bw100{position:relative;flex:1;min-width:0;display:flex;flex-direction:column}
+.pm100>.bw100>.bd92{flex:1}
+.bc100{flex:0 0 300px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.bc100 h6{margin:2px 0 0;font:700 12px Georgia,serif;letter-spacing:3px;color:#d8b45a}
+.bt100{display:flex;flex-direction:column;gap:6px}.bt100>button{width:100%;margin:0!important}
+.bx100{display:grid;grid-template-columns:34px 1fr auto;grid-template-rows:auto auto auto;column-gap:8px;align-items:center;text-align:left;padding:6px 9px;border-radius:7px;border:1px solid;cursor:pointer;color:#efe2c0;font-family:Georgia,serif;min-height:0}
+.bx100.r{background:linear-gradient(90deg,rgba(120,24,24,.55),rgba(50,12,12,.5));border-color:#a83a3a}
+.bx100.o{background:linear-gradient(90deg,rgba(150,90,20,.55),rgba(60,36,10,.5));border-color:#c8862a}
+.bx100.g{background:linear-gradient(90deg,rgba(40,100,40,.55),rgba(14,40,14,.5));border-color:#5aa04a}
+.bx100.on{outline:2px solid #f0d080;outline-offset:1px}.bx100:hover{filter:brightness(1.15)}
+.bx100 .bi100{grid-row:1/4;font-size:22px;text-align:center}
+.bx100 b{font-size:14px;letter-spacing:.5px}.bx100 em{font:800 10px Georgia,serif;letter-spacing:2px;font-style:normal;opacity:.9}
+.bx100 i{grid-column:2/4;font-size:11px;font-style:normal;color:#e6d6b0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bx100 u,.oh100 u{grid-column:2/4;text-decoration:none;display:flex;gap:6px;flex-wrap:wrap}
+.bx100 u span,.oh100 u span{font:700 11px Georgia,serif;padding:0 6px;border-radius:8px;background:rgba(0,0,0,.35)}
+.bx100 u .g,.oh100 u .g{color:#a8f090}.bx100 u .r,.oh100 u .r{color:#ff9a9a}.bx100 u .n,.oh100 u .n{color:#e8dcb8;font-weight:400;font-style:italic;background:none;padding:0}
+.ov100{position:absolute;left:4%;right:4%;top:8%;z-index:6;display:flex;flex-direction:column;gap:8px;max-height:84%;padding:12px 14px;border:2px solid #d8b45a;border-radius:10px;background:rgba(18,12,8,.97);box-shadow:0 10px 40px rgba(0,0,0,.8)}
+.oh100{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid rgba(216,180,90,.35);padding-bottom:8px}
+.oh100 b{font:700 18px Georgia,serif;letter-spacing:3px;color:#f0d890}.oh100>i{flex:1;font-size:12px;color:#cbb98a;font-style:normal}
+.oh100 em{font:800 11px Georgia,serif;letter-spacing:2px;font-style:normal;padding:2px 8px;border-radius:6px}.oh100 em.r{background:#7a1c1c}.oh100 em.o{background:#8a5a14}.oh100 em.g{background:#2c6a26}
+.oh100 .bi100{font-size:24px}.oc100{overflow:auto;display:flex;flex-direction:column;gap:8px}
+/* the Organigram, left to right */
+.tw26 .lr100{display:flex;align-items:stretch;gap:0;width:100%;min-height:560px}
+.lr100 .lc100{display:flex;flex-direction:column;flex:0 0 auto;min-width:0}
+.lr100 .lc100.c4{flex:1 1 auto}.lr100 .lc100.c5{flex:0 1 380px}
+.lr100 .lh100{text-align:center;font:700 13px Georgia,serif;letter-spacing:4px;color:#8a6a2a;border-bottom:1px solid rgba(160,120,50,.5);margin:0 8px 10px;padding-bottom:4px}
+.lr100 .lb100{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;padding:0 10px}
+.lr100 .ar100{flex:0 0 26px;align-self:center;height:2px;background:linear-gradient(90deg,#b08a3a,#e0c070);position:relative}
+.lr100 .ar100:after{content:"";position:absolute;right:-2px;top:-6px;border:7px solid transparent;border-left:10px solid #e0c070}
+.lr100 .pair26{display:flex;flex-direction:column;gap:22px;margin:0}
+.lr100 .cpr43c{display:grid;grid-auto-flow:column;grid-template-rows:repeat(3,auto);gap:14px;margin:0}
+.lr100 .c4 .lb100{align-items:stretch;gap:12px}
+.lr100 .dr100{display:flex;align-items:center;gap:12px;padding:6px 8px;border-left:3px solid rgba(176,138,58,.6);background:rgba(160,120,50,.06);border-radius:4px}
+.lr100 .dr100>.dv26{flex:0 0 150px;margin:0}
+.lr100 .ds100,.lr100 .ds100>.cg43c{display:flex;flex-wrap:wrap;gap:12px;margin:0;padding:0}
+.lr100 .c5 .ops26{margin:0;border:0;padding:0;background:none;display:flex;flex-direction:column;align-items:center;gap:8px}
+.lr100 .c5 .opr26{display:grid;grid-template-columns:repeat(2,auto);gap:12px;justify-content:center}
+.lr100 .hn26{width:150px}.lr100 .hn26.big{width:170px}
+.lr100 .c5 .opl26{font-size:0!important;letter-spacing:0!important;display:flex;align-items:center;gap:6px;justify-content:center}.lr100 .c5 .opl26>*{font-size:12px!important;letter-spacing:.5px!important}
+.cv100 p{margin:0 0 10px;font:15px Georgia,serif;color:#e8dcb8}.cw100{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cx100{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 10px;border:1px solid #c8862a;border-radius:8px;background:linear-gradient(180deg,rgba(150,90,20,.4),rgba(40,24,8,.6));color:#efe2c0;cursor:pointer;font-family:Georgia,serif}
+.cx100:hover:not([disabled]){filter:brightness(1.2)}.cx100[disabled]{opacity:.45;cursor:default}.cx100 span{font-size:30px}.cx100 b{font-size:16px}.cx100 em{font:800 22px Georgia,serif;font-style:normal;color:#f0d080}.cx100 i{font-size:12px;font-style:normal;color:#cbb98a}.cx100 small{font-size:12px;line-height:1.35;color:#d8caa6;text-align:center}
+.btn62.o.cv100b{background:#8a5a14;border-color:#c8862a;color:#fff0d0}
+/* end v100 css */
 
 
 </style>

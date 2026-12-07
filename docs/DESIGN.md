@@ -944,3 +944,16 @@ Four sub-tabs: Streets (one district at a time) · Who's Who (one roster) · Rel
 ## v99b — one seat picker for the last seats; no browser dialog  [DECIDED 2026-12-07, Session 46]
 - `pkB99(k)` (`.pk99[data-pk99]`) after the heist board's `data-cr92` / `jb92` / `vd92` selects (`board92` wrapper), the Organigram's `lzSel43c` (lz / lm) and `hcSel26` (hc), a front job's `#wh87` (`jobPop87` wrapper); a capture click → `pk99(select,k)` → `seat98` with `role99`, `title99`; `set99` writes the pick into the drop-down. Heist picks come back to `open94(LAST94)`, a front job to `jobPop87(LASTJ99)` (`S.nj99`: no join, the `joinUs98` / `pick98` wrappers through `NOJ99`). Guards `guardAdd99` (`[data-ga99]` in `.gx87b`).
 - In place: New game, selling a stake (three places), selling an estate (two places) through `ask98`; Serrano Vista's investment through `inv99` (`.inv99p`).
+
+## v100 — the owner's fixes: the seat picker, the plan window, the Organigram, asks, Legal, convincing  [DECIDED 2026-12-07, Session 47; numbers PROPOSED]
+- **Seat picker:** a red stamp ON THE JOB across the row of anyone in this plan or busy; those rows sit last. From a heist place every free name shows `risk ±N%` (a crew place or a job) or `escape ±N%` (a driver), from a copy of the plan with that name in the place.
+- **No loop:** the picker never pushes itself, and its pick / ✕ empty the modal before the plan comes back, so the plan's ✕ closes it.
+- **The plan window:** the board on the left, THE PLAN on the right — one box per part (Rides & drivers, Job vehicles, Gear, Weapons, Clothes, Escape, After the job; Travel abroad; Allies, Frame on a raid). Red = nothing chosen, orange = half, green = ready; the line under it = what the part does now (the plan with it minus the plan without it) or what it is for. A click opens the panel (the old tab's content) over the board; ✔ DONE / Esc. FILL THE REST and LAST CREW on top. The step chips and tabs are gone.
+- **The board:** places of the same role and jobs of the same kind are neighbours on the arc.
+- **Measures:** an owned getaway measure is on in every plan until turned off.
+- **The blood oath:** loyalty 75 and $10,000; no level.
+- **The Organigram:** five columns left to right — the Pope · Underboss and Consigliere · the capos · the branches (a row each) · the made men; the boxes are larger and the panel fills the width.
+- **Asks:** a person whose last ask ended asks again after 21 days (35% a day, two a day at most); an open promise asks first.
+- **Legal:** what goals, the Path, plans, chapters, the Hall of Fame, quests and tasks add to Legal counts 40%.
+- **Interest:** family and connections in the picker are green (interest 60+, or convinced) or orange (needs convincing, with the %). 🤝 CONVINCE: a talk (interest +10, +4 a charisma point of Luis over 5, free), a gift (+25; $5,000 family, $10,000 a connection; opinion +2 either way), a promise (+40: the next ask must be accepted and done — kept loyalty +3, broken = the loss again). Convinced = green for 60 days; a failed way waits 7 days.
+

@@ -51,7 +51,7 @@ await p.screenshot({path:'shots/v43c_wall.png'});
 await p.evaluate(()=>{manage("crew","Street Crews");});await p.waitForTimeout(400);
 r=await p.evaluate(()=>{const v=$("#v-crew"),trap=G.own.find(o=>o.dist==="watts"&&o.k==="trap");const all=!!v.querySelector('[data-af43c="all"]');const chip=[...v.querySelectorAll("[data-cp81]")].find(b=>b.dataset.cp81.endsWith("|"+trap.id));if(chip)chip.click();else crew81("bag",trap.id);return {all,chips:v.querySelectorAll("[data-cp81]").length,btn:$("#modal").querySelectorAll(`[data-af43c="b:${trap.id}"]`).length};});
 console.log(JSON.stringify(r));ok(r.btn===1&&r.chips>=2&&r.all,"Street Crews: 🎲 AUTO-FILL ALL on the page, 🎲 AUTO-FILL in the popup of a building's crew");
-r=await p.evaluate(()=>{const trap=G.own.find(o=>o.dist==="watts"&&o.k==="trap");$("#modal").querySelector(`[data-af43c="b:${trap.id}"]`).click();const m=$("#modal");
+r=await p.evaluate(()=>{const trap=G.own.find(o=>o.dist==="watts"&&o.k==="trap");$("#modal").querySelector(`[data-af43c="b:${trap.id}"]`).click();if($("#fa98"))$("#fa98").click();const m=$("#modal");
 	return {pop:!!m.querySelector(".af43c"),rows:m.querySelectorAll(".t43c tbody tr").length,tot:m.querySelector(".tot43c").innerText,go:(m.querySelector("#af43cGo")||{}).className||"",seats:afSeats43c("b:"+trap.id).length};});
 console.log(JSON.stringify(r));ok(r.pop&&r.rows===r.seats&&r.rows===5,"the popup: who, from where, fee and wage for each of the 5 seats");ok(/g/.test(r.go)&&/Fees now/.test(r.tot),"a green PAY with the total");
 await p.screenshot({path:'shots/v43c_autofill.png'});

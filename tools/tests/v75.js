@@ -19,8 +19,8 @@ r=await p.evaluate(async()=>{manage("crew","Family");await new Promise(r=>setTim
 	const off=$("#v-crew").querySelectorAll("li.fd75").length,hid=[...$("#v-crew").querySelectorAll("li.fd75 > ul")].every(u=>!u.offsetParent),lab=$("#v-crew .fb75.off").textContent;renderPage("crew");await new Promise(r=>setTimeout(r,150));const kept=$("#v-crew").querySelectorAll("li.fd75").length;
 	$("#v-crew .fb75.off").click();await new Promise(r=>setTimeout(r,150));const back=$("#v-crew").querySelectorAll("li.fd75").length;return {n,li,off,hid,lab,kept,back,st:!!G.ui.fd75};});
 ok(r.n>=3&&r.n===r.li,"the family tree has a − on every branch ("+r.n+")");ok(r.off===1&&r.hid&&/^＋\d+/.test(r.lab),"a click folds the branch and shows how many are inside ("+r.lab+")");ok(r.kept===1&&r.back===0,"the fold survives a redraw; ＋ opens it again");
-r=await p.evaluate(async()=>{manage("crew","Organigram");await new Promise(r=>setTimeout(r,200));const v=$("#v-crew"),n=v.querySelectorAll("ul.tree26 .fb75").length;v.querySelector("ul.tree26 .fb75").click();await new Promise(r=>setTimeout(r,150));const off=$("#v-crew").querySelectorAll("li.fd75").length,fit=$("#v-crew").scrollHeight-$("#v-crew").clientHeight<=2;$("#v-crew .fb75.off").click();return {n,off,fit};});
-ok(r.n>=3&&r.off>=1&&r.fit,"the Organigram folds the same way ("+r.n+" branches)");
+r=await p.evaluate(async()=>{manage("crew","Organigram");await new Promise(r=>setTimeout(r,200));const v=$("#v-crew");return {n:v.querySelectorAll(".lr100 .lc100").length,fit:v.scrollHeight-v.clientHeight<=2};});
+ok(r.n===5&&r.fit,"the Organigram reads left to right in five columns (v100) and fits one view");
 
 /* the person page */
 r=await p.evaluate(async()=>{$("#modal").classList.remove("on");await new Promise(r=>setTimeout(r,50));const f=Object.values(G.fam22.p).find(x=>x.sp&&x.dd==null&&(x.par||[]).length&&Object.values(G.fam22.p).some(c=>(c.par||[]).includes(x.n)));window.__A=f.n;prof24(f.n);await new Promise(r=>setTimeout(r,250));

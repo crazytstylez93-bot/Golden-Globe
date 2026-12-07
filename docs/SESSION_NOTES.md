@@ -1398,3 +1398,30 @@ The owner: "do all whats left". That meant the recruitment ideas 1–5 and Jail 
   - clicks98 missed one section under load and passes alone.
   - clickall: 3,584 clicks on 133 pages without an error. tabs2, old, mw28 and link30 without errors.
   - `dup.js` says 0; `reach.js` lists nothing from v99.
+
+## Session 47 (7 Dec 2026) — v100 the owner's fixes: the seat picker, the plan window, the Organigram, asks, Legal, convincing
+
+The owner sent 13 pictures, then one more message about the orange rows. What changed:
+
+- **The seat picker from a plan:**
+  - Anyone already in this plan, or busy, gets a red **ON THE JOB** stamp across the row and sits at the bottom.
+  - Every free name shows what it does to the place: **risk −N%** for a crew place or a job, **escape +N%** for a driver.
+- **No loop:** closing the plan window used to bring back the picker, and the picker's ✕ brought back the plan. Now the picker's pick and ✕ return to the plan without stacking anything, and ✕ on the plan closes it. This holds for heists, raids, breakouts, front jobs and guards (`shut100`).
+- **The plan window:**
+  - The bottom tabs and the top step chips are gone. **THE PLAN** is a column of boxes on the right: Rides & drivers, Job vehicles, Gear, Weapons, Clothes, Escape, After the job, Travel abroad, and Allies and Frame on a raid.
+  - Each box is red (nothing chosen), orange (half) or green (ready). It shows what it does now (risk / escape / they know) or what it is for.
+  - A click opens that part's panel over the board; ✔ DONE or Esc closes it. Coming back from the picker keeps the panel open.
+  - ⚡ FILL THE REST and 👥 LAST CREW sit on top of the column.
+- **Same roles together:** places of the same role (two MUSCLE) and jobs of the same kind now stand side by side on the board (`ord100`, in place in `board92`).
+- **Getaway measures:** a measure we own (switch cars, the police scanner …) is on in every plan by itself and counts in the escape and its hover card. It can be turned off in the Escape panel.
+- **The blood oath** needs loyalty 75 and $10,000; the ★ level 3 rule is gone (in place in `S40.oath`).
+- **The Organigram reads left to right:** the Pope · Underboss and Consigliere · the capos · the branches (one row each: Product, Flow & Smuggling, Security & Money, Bone 17 with the city crowns) · the made men. It fills the width, with larger boxes.
+- **Asks come back:** someone whose last ask ended (failed, refused, ignored or done) asks again after 21 days, two a day at most, 35% a day each. Someone with an open promise asks first.
+- **Legal from goals and tasks:** Legal gained through goals, the Path, master plans, chapters, the Hall of Fame, quests and tasks counts 40% of what it did; the reputation ledger shows the lower number, and losses stay as they were (`lg100`).
+- **Green and orange (the owner's second message):** in the seat picker, family and connections are 🟢 interested (PICK seats them) or 🟠 needs convincing with the %. The old 🟠 "holds a position" (e.g. "at Luis's home") and 🔴 are gone. **🤝 CONVINCE** has three ways:
+  - **A talk:** free, helped by Luis's charisma.
+  - **A gift:** $5,000 for family, $10,000 for a connection, and opinion +2 either way.
+  - **A promise:** the strongest. The next ask that person brings must be accepted and done: kept = loyalty +3; refused, ignored or failed = the loss counts double.
+
+  A convinced person stays green for 60 days; a failed way waits 7 days.
+- **Tests:** new `tools/tests/v100.js` (33 checks). Brought in line: `v75` (the Organigram has no folds now; five columns instead), `v92` (the box column stays in one view; the Travel panel through `OV100`), `v43c` (since v98 the AUTO-FILL button opens the chooser first; this check had failed since v98).

@@ -50,8 +50,8 @@ ok(r.nodrv&&r.f2>=r.f1&&r.need,"every vehicle needs a driver; a truck makes room
 ok(!r.w.length,"with seats, drivers and gear right nothing stands in the way "+r.w.join(" | "));
 await p.evaluate(id=>{open94(id);ui92().k="rides";rd92();},MID);await p.waitForTimeout(200);await p.screenshot({path:__dirname+'/shots/v92_rides.png'});
 await p.evaluate(()=>{ui92().k="gear";rd92();});await p.waitForTimeout(200);await p.screenshot({path:__dirname+'/shots/v92_gear.png'});
-r=await p.evaluate(()=>{const v=$("#modal.on .p62")||$("#modal.on .pl94p"),R=v.getBoundingClientRect(),B=v.querySelector(".ch92s").getBoundingClientRect();$("#modal").classList.toggle("on",false);return {b:R.bottom,c:B.bottom};});
-ok(r.b<=1294&&r.c<=r.b+1,"the board with its tabs stays in one view (the plan window)");
+r=await p.evaluate(()=>{const v=$("#modal.on .p62")||$("#modal.on .pl94p"),R=v.getBoundingClientRect(),B=v.querySelector(".bc100").getBoundingClientRect();$("#modal").classList.toggle("on",false);return {b:R.bottom,c:B.bottom};});
+ok(r.b<=1294&&r.c<=r.b+1,"the board with its box column stays in one view (the plan window)");
 /* 6. getaway: a driver trained and a measure */
 r=await p.evaluate(id=>{const T=HSBY92[id],P=planOf92(id),e0=esc92(T,P).v;getaway92();const f=!!$("#modal .ga92p");const d0=P.vd[0];
 	const s=$("#modal [data-da92]");s.value=d0;s.onchange();$("#modal [data-dt92]").click();$('#modal [data-mb92="scan"]').click();P.ms.scan=1;const e1=esc92(T,P).v;
@@ -76,7 +76,7 @@ await p.evaluate(()=>$("#modal").classList.remove("on"));
 /* 9. abroad: travel and the gear shipped */
 r=await p.evaluate(()=>{const T=HS92.find(t=>t.away&&t.s>=1);const L=lock92;lock92=()=>[];plan92(T.id);lock92=L;const P=planOf92(T.id);P.eq.entry="lance";P.eq.carry="lift";
 	const a=trv92(T,P),d0=days92(T,P);P.trv="jet";P.ship="air";const b=trv92(T,P),d1=days92(T,P);P.ship="local";const c=costs92(T,P),k=risk92(T,P).R.some(x=>/stranger/.test(x[0]));
-	ui92().k="trv";open94(T.id);const tab=!!document.querySelector('#modal.on [data-tv92]');$("#modal").classList.toggle("on",false);drop92(T.id);
+	ui92().k="trv";open94(T.id);OV100="trv";rd92();const tab=!!document.querySelector('#modal.on [data-tv92]');$("#modal").classList.toggle("on",false);drop92(T.id);
 	return {tk:a.n===a.ppl,sh:a.sh>0&&a.ship>0,days:d0>=V92.sz[T.s].setup+18,jet:b.n===Math.ceil(b.ppl/8),air:d1<d0,loc:k&&c.rows.some(x=>/charter jet/.test(x[1])),tab};});
 ok(r.tk&&r.sh&&r.days,"abroad: a ticket for every person, the gear that does not fit in the luggage goes by container (+18 days)");
 ok(r.jet&&r.air&&r.loc&&r.tab,"a charter jet seats eight; air freight is faster; gear bought there is a risk; the Travel tab shows it all");
