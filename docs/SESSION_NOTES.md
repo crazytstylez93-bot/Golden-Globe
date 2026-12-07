@@ -1284,4 +1284,12 @@ The owner answered the nine open points of Session 35: **yes to all** — the ga
   - paintings are outside the HTML.
 - **Tests:** new `v89.js` (14 checks); `dup.js` must say 0. The battery (69 tests, four at a time): all pass except one check each in v31, v40 and v41b. v31 and v40 pass alone (known to be flaky under load).
   - v41b found a real bug: the new `repUnder` cache did not watch the earned name in `G.rep23`. Fixed, and covered by a new v89 check.
-  - sim30 (20 years) ran past its 15-minute limit in year 20.
+  - sim30 (20 years) ran past its 15-minute limit in year 20. Rerun without the limit, v89 and v88 side by side (20,000 people, 521 buildings in year 20):
+
+    | 20-year run | v88 | v89 |
+    |---|---|---|
+    | A day, year 10 | 67 ms | 53 ms |
+    | A day, year 20 | 104 ms | 66 ms |
+    | Worst day | 869 ms | 390 ms |
+
+    v89 finished with no errors; the map ran at 52 fps on the world level and 33 fps on the city.
