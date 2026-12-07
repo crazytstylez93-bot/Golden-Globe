@@ -29066,7 +29066,7 @@ function fence92(sel){const V=v92Fix();const on=new Set(sel||[]),H=V.hold;
 	pop62("fh92",{ic:"📦",kick:"THE HAUL ROOM",title:H.length+" item"+(H.length===1?"":"s")+" waiting",body,foot:`<span class="small">Selected: you keep ${money(tot)}</span>${drugs.length?`<button class="btn gold" data-fs92="stash">❄️ TO THE STASH (${drugs.length})</button>`:""}<button class="buy g" data-fs92="fence" ${on.size?"":"disabled"}>💰 FENCE THE SELECTED</button>`,w:1100,cls:"fh92p"});
 	$$("#modal [data-fi92]").forEach(b=>b.onclick=()=>{const id=b.dataset.fi92;on.has(id)?on.delete(id):on.add(id);fence92([...on]);});
 	$$("#modal [data-fs92]").forEach(b=>b.onclick=()=>{const V=v92Fix();if(b.dataset.fs92==="stash"){drugs.forEach(i=>{G.stash[i.prod]=(G.stash[i.prod]||0)+i.kg;});V.hold=V.hold.filter(i=>!drugs.includes(i));toast("❄️ Into the LA stash.");fence92([]);return;}
-		let got=0,cut=0;V.hold.filter(i=>on.has(i.id)).forEach(i=>{const g=Math.round(i.v*(1-cutOf92(i))),c=Math.round(g*V92.cut);got+=g-c;cut+=c;});G.dirty+=got;book14("cuts",cut);V.hold=V.hold.filter(i=>!on.has(i.id));
+		let got=0,cut=0;V.hold.filter(i=>on.has(i.id)).forEach(i=>{const g=Math.round(i.v*(1-cutOf92(i))),c=Math.round(g*V92.cut);got+=g-c;cut+=c;});G.dirty+=got;book14("cuts",cut);V.fz=(V.fz||0)+got+cut;V.hold=V.hold.filter(i=>!on.has(i.id));
 		toast("💰 The fences paid "+money(got)+".");try{stamp68&&stamp68("FENCED");}catch(e){}fence92([]);rd92(1);});}
 /* the getaway: drivers and measures */
 function getaway92(){const V=v92Fix(),idle=G.crew.filter(n=>n!=="Luis Virelli"&&!V.drv[n]&&crewStatus(n)!=="dead");
@@ -29194,6 +29194,459 @@ const _nS92=newState;newState=function(){const S=_nS92.apply(this,arguments);try
 const _up92=upgrade;upgrade=function(){const r=_up92.apply(this,arguments);try{v92Fix();}catch(e){}return r;};
 try{if(typeof G!=="undefined"&&G)v92Fix();}catch(e){}
 /* ===== end v92 ===== */
+/* ===== v93: personal quests, more contracts, storylines and backgrounds ===== */
+/* --- the quests: hand-written, by who asks (made men · holding co-founders · branch heads, managers and senior staff) ---
+   a row: [id, for made|head|branch, icon, name, intro, steps [[kind,label,value]], ends [[label,text,keys]]]
+   step kinds (new): heist "n|size" · heistT "type" · heistP n · fence $ · own93 "kinds|n" · est n · proj n · legal n · under n · crews n · made n · hq n · city n · cool heat · mass n · trip n · wed n · job n · branch n · hold n
+   old kinds that still work: intel, hit, lead, leadin, ctl, pay, rest, own
+   keys: cash:N dirty · clean:N · legal:N · under:N · fear|resp|hon|img|cred:N · loy:N everyone · cool:N heat in LA · int:N intel on the gang · con:pol|law|work|mil · sk:0-3 a skill point · tip:size a heist tip · rec:source · book:N a month dirty · rel:N with the gang */
+const QA93=[
+/* ---------- made men (26) ---------- */
+["m_score","made","💰","The score he dreams of","{n} has walked past the same armoured depot in {d} since {he} was a boy. {He} wants one real score with {his} own hands on the bags, and a story {he} can tell {his} grandchildren in a whisper.",
+	[["heistP","{n} goes on a heist with the crew",1],["heist","A small job or bigger, and nobody caught","1|1"],["choice","Divide the night"]],
+	[["Let {him} plan the next one","A tip on a medium job: its first intel phase is free.","tip:2"],["Put it all in the family's pot","$60,000 dirty.","cash:60000"],["Buy {his} mother a new roof","Honour +2, Image +1.","hon:2,img:1"],["Teach {him} the fence's trade","Fear +1. {n}: Talk +1.","fear:1,sk:3"]]],
+["m_fence","made","⚖️","The fence who cheated his father","An old fence in {d} paid {n}'s father half of what he owed and laughed about it for twenty years. {n} wants to sell through him — and leave him on the wrong end of the deal for once.",
+	[["fence","Fence $50,000 of goods through the haul room",50000],["heistT","Hit a jeweller","jewel"],["choice","What becomes of the old fence"]],
+	[["Make him ours","$3,000 a month dirty, as his tribute.","book:3000"],["A word in his ear","Fear +2.","fear:2"],["Let it go: he is old","Honour +2.","hon:2"],["Buy his shop for the family","Legal name +10, Image +1.","legal:10,img:1"]]],
+["m_wheel","made","🚗","Behind the wheel","{n} was the fastest driver on Florence Avenue at sixteen and never got to prove it on a job that mattered. {He} wants to drive one getaway and come home with the engine still warm.",
+	[["heistP","{n} rides on a heist",1],["heist","Two jobs without anyone caught","2|0"],["choice","The wheel is {his}"]],
+	[["A car of {his} own","Street name +12. {n}: Driving +1.","under:12,sk:2"],["Make {him} teach the young ones","All crew loyalty +3.","loy:3"],["Race the Avenues for money","$20,000 dirty, the city's patience −.","cash:20000,fear:1"],["Keep {him} for the big night","A tip on a large job.","tip:3"]]],
+["m_brother","made","🔎","The brother inside","{n}'s younger brother took a gun charge that was never his and has done four years quietly. {n} wants the men who let him take it to know that the family remembers.",
+	[["intel","Get 30% intel on {g} in {d}",30],["lead","{n} leads a job",1],["choice","Settle the brother's years"]],
+	[["Take their corner","Fear +2, {g} relation −10.","fear:2,rel:-10"],["Buy a good lawyer for the appeal","A law contact on the payroll list.","con:law"],["Make them pay in cash","$35,000 dirty.","cash:35000"],["Let the brother decide when he is out","Honour +3.","hon:3"]]],
+["m_bank","made","🏦","The bank that took the house","In the bad year the bank took {n}'s grandmother's house on a Thursday and sold it on Friday. {n} has never forgotten the name over the door.",
+	[["heist","One small job or bigger","1|1"],["heistT","Hit a bank","bank"],["choice","The house"]],
+	[["Buy the house back","Honour +2, Image +2.","hon:2,img:2"],["Burn the mortgage files","Fear +2, street name +10.","fear:2,under:10"],["Keep the money working","$80,000 dirty.","cash:80000"],["Give it to the parish","Legal name +12.","legal:12"]]],
+["m_corner","made","🏚️","The corner where he started","{n} sold his first bag on a corner in {d} that {g} took back the week {he} went to County. {He} wants it back, and {he} wants to stand on it once more.",
+	[["ctl","Bone 17 control in {d} reaches 25%",25],["leadin","{n} leads a successful job in {d}",1],["choice","The corner is ours"]],
+	[["Give {him} the corner","+1.5 Bone 17 power in {d}.","turf"],["Put a crew on it","$4,000 a month dirty.","book:4000"],["A party on the corner","Image +2.","img:2"],["Paint over their name","Fear +2.","fear:2"]]],
+["m_cell","made","⛓️","The cellmate's debt","In Chino a man named Tito kept {n} alive for two winters. Tito is out now with nothing, and {n} wants to pay the debt the way it was paid {him}: quietly and in full.",
+	[["pay","Set Tito up with a room and a job ($12,000)",12000],["job","Two contracts done",2],["choice","Tito's place"]],
+	[["Tito joins the crew","A new recruit from the prison yard.","rec:prison"],["A front job for Tito","Legal name +6, Honour +1.","legal:6,hon:1"],["Tito watches the yard for us","Intel on {g}: +2 spots.","int:2"],["Send him home to his mother","Honour +2.","hon:2"]]],
+["m_saint","made","🕯️","The candle for the dead","{n} carried a friend out of a shooting in {d} and lost him on the steps of the clinic. Every year {he} lights a candle; this year {he} wants the men who did it to stop sleeping well.",
+	[["mass","The family goes to Mass twice",2],["hit","Three successful jobs against {g}",3],["choice","The friend's name"]],
+	[["A mural in {d}","Image +2, Honour +1.","img:2,hon:1"],["The shooter's name in the papers","Legal name +8, {g} relation −15.","legal:8,rel:-15"],["Quietly, for good","Fear +3.","fear:3"],["A scholarship in his name","Honour +3.","hon:3"]]],
+["m_italy","made","🇮🇹","The village above the sea","{n}'s grandfather left a village in Calabria with a cardboard suitcase. {n} wants to stand in its piazza once with the Virelli name behind {him}.",
+	[["trip","The family takes a trip or a voyage",1],["under","Underworld name 300",300],["choice","The village"]],
+	[["A new bell for the church","Honour +3.","hon:3"],["Cousins who want to work","A recruit from Italy.","rec:italy"],["A bank account nobody knows","$50,000 dirty.","cash:50000"],["Make {him} our man in Calabria","Street name +15.","under:15"]]],
+["m_casino","made","🎲","The house always wins","{n} lost a year's pay in one night at a card room the {g} still run in {d}. {He} wants to win it back, all of it, with interest.",
+	[["heistT","Hit a game or a casino","game|casino"],["fence","Fence $30,000 of goods",30000],["choice","The card room"]],
+	[["Take the room over","$5,000 a month dirty.","book:5000"],["Burn the tables","Fear +2.","fear:2"],["Make the owner owe us","Intel on {g}: +3 spots.","int:3"],["Walk away rich","$45,000 dirty.","cash:45000"]]],
+["m_cops","made","🚔","The detective who knows his face","A detective from the 77th has kept {n}'s photo on his board for six years. {n} wants the board cleaned — without a single shot fired.",
+	[["cool","The LA streets cool to an average heat of 35",35],["pay","A lawyer who knows the captain ($18,000)",18000],["choice","The detective"]],
+	[["Put him on the payroll","A law contact.","con:law"],["Get him moved to Valley traffic","Heat in LA −10.","cool:10"],["Let him keep looking at nothing","Street name +10.","under:10"],["Give him a smaller fish","Legal name +8.","legal:8"]]],
+["m_wedding","made","💍","A wedding to remember","{n}'s sister is getting married and {n} promised her a wedding the whole parish will talk about for ten years. Promises in this family are kept.",
+	[["pay","The hall, the band and the flowers ($25,000)",25000],["wed","A Virelli wedding takes place",1],["choice","The toast"]],
+	[["The Don speaks at the table","Respect +2, Honour +1.","resp:2,hon:1"],["Every guest leaves with an envelope","Image +3.","img:3"],["The rival families are invited","Respect +3, {g} relation +10.","resp:3,rel:10"],["Quiet and beautiful","Honour +3.","hon:3"]]],
+["m_crew","made","👥","Men of his own","{n} has led other people's men for long enough. {He} wants a set of {his} own: names {he} chose, a house {he} keeps and corners that answer to {him}.",
+	[["crews","Bone 17 runs 6 street crews",6],["lead","{n} leads two successful jobs",2],["choice","How much rope"]],
+	[["Give {him} the set","+1.5 Bone 17 power in {d}.","turf"],["Make {him} earn it again","Fear +1. {n}: Combat +1.","fear:1,sk:0"],["A share of the take","Respect +2.","resp:2"],["Keep {him} at your table","{n}: Talk +1, loyalty locked.","sk:3"]]],
+["m_port","made","⚓","The night at the port","{n}'s uncle worked the cranes at Terminal Island for thirty years and was laid off with a handshake. {n} wants one container that does not belong to anyone, and {he} wants to open it {him}self.",
+	[["heistT","Hit a port or a warehouse","port|ware"],["heist","Two jobs, nobody caught","2|1"],["choice","The container"]],
+	[["Give the uncle a gift","Honour +2, loyalty +2 everyone.","hon:2,loy:2"],["Keep the crane men close","A working contact at the port.","con:work"],["Sell it all","$70,000 dirty.","cash:70000"],["Make the terminal ours","Street name +15.","under:15"]]],
+["m_debt2","made","💸","The shark's paper","A loan shark in {d} holds paper on half of {n}'s old block, and the interest is eating the families alive. {n} wants the paper burned.",
+	[["hit","A successful raid on {g}'s friends",1],["pay","Buy the paper ($20,000)",20000],["choice","The paper"]],
+	[["Burn it in the street","Honour +3, Image +1.","hon:3,img:1"],["Keep collecting, gently","$3,500 a month dirty.","book:3500"],["Give it to the parish to forgive","Legal name +10.","legal:10"],["Make the shark work for us","{g} relation +10, Respect +1.","rel:10,resp:1"]]],
+["m_art","made","🖼️","The painting in the church","{n} grew up under a painting of San Sepolcro that a collector bought from a poor parish for nothing. It hangs in a mansion now, and {n} wants it home.",
+	[["heistT","Hit a museum or a mansion","museum|mansion"],["mass","The family goes to Mass",1],["choice","The saint comes home"]],
+	[["Back on the parish wall","Honour +3, Image +2.","hon:3,img:2"],["In Nonna's house","Honour +2, Respect +1.","hon:2,resp:1"],["Sold to a Swiss buyer","$90,000 dirty.","cash:90000"],["A copy for the church, the real one for us","Fear +1, $40,000 dirty.","fear:1,cash:40000"]]],
+["m_snitch","made","🐀","The man who talked","Somebody told the police where {n}'s cousin parked his car, and the cousin did three years. {n} has a name now, and a cold, patient anger.",
+	[["intel","40% intel on {g} in {d}",40],["rest","{n} stays off every job for 10 days (let it cool)",10],["choice","The man who talked"]],
+	[["Let the street know","Fear +3.","fear:3"],["Feed him false names","Intel on {g}: +3 spots.","int:3"],["Make him leave the city","Honour +1, Fear +1.","hon:1,fear:1"],["Forgive, but remember","Honour +3.","hon:3"]]],
+["m_gym","made","🥊","The boxing gym","The gym in {d} where {n} learned to take a punch is closing for unpaid rent. Old trainers, young boys, one ring. {n} wants it open.",
+	[["pay","A year's rent ($14,000)",14000],["own93","Own two fronts","front|2"],["choice","The gym"]],
+	[["Keep it a gym","Image +2, Honour +1.","img:2,hon:1"],["Find fighters there","A recruit from the streets.","rec:street"],["Run fights on Saturdays","$2,500 a month dirty.","book:2500"],["Put {n}'s name over the ring","Respect +2.","resp:2"]]],
+["m_border","made","🧳","The cousin at the border","{n}'s cousin waits in Tijuana with a family and nothing else. {n} wants them across, safe, and in a house with a garden by summer.",
+	[["job","Three contracts done",3],["pay","Papers, a coyote and a house ($16,000)",16000],["choice","The cousin's family"]],
+	[["They work for the family","An undocumented worker joins.","rec:undoc"],["A small shop for them","Legal name +6, Honour +2.","legal:6,hon:2"],["They watch Tijuana for us","Intel on {g}: +2 spots.","int:2"],["Leave them in peace","Honour +3.","hon:3"]]],
+["m_truck","made","🚛","The truck that never stops","Every Thursday an armoured truck runs the 105 with the {g}'s money and every Thursday {n} watches it go by. {He} has timed it to the second.",
+	[["heistT","Hit a truck, a van or a train","trans"],["heistP","{n} is on the job",1],["choice","Thursdays"]],
+	[["Every Thursday is ours now","$4,500 a month dirty.","book:4500"],["Send the driver a gift","Respect +2.","resp:2"],["Tell the {g} who did it","Fear +3, {g} relation −15.","fear:3,rel:-15"],["One and done","$55,000 dirty.","cash:55000"]]],
+["m_teacher","made","📚","The teacher who believed","Mrs. Ortiz taught {n} to read in a classroom in {d} and told {him} {he} could be anything. The school is falling apart and {n} wants her to see it rebuilt.",
+	[["legal","Legal name 150",150],["pay","A new library ($22,000)",22000],["choice","The library"]],
+	[["Her name over the door","Image +3, Honour +1.","img:3,hon:1"],["The Virelli name over the door","Legal name +15.","legal:15"],["Scholarships every year","Honour +3.","hon:3"],["A councilman cuts the ribbon","A political contact.","con:pol"]]],
+["m_vault","made","🔐","The vault on Spring Street","There is an old vault under a building on Spring Street that nobody has opened since 1962. {n} heard about it from a dying safecracker and cannot stop thinking about it.",
+	[["heist","A medium job or bigger, nobody caught","1|2"],["fence","Fence $120,000 of goods",120000],["choice","What was in the vault"]],
+	[["The old man's share to his widow","Honour +3.","hon:3"],["Keep the papers for leverage","Intel on {g}: +3 spots, Fear +1.","int:3,fear:1"],["Sell everything","$150,000 dirty.","cash:150000"],["Make {n} a legend","Street name +20.","under:20"]]],
+["m_lab","made","⚗️","The chemist's apprentice","{n} watched a cook in {d} turn bad powder into gold and wants to learn the trade properly, with a lab and the family's name behind it. {He} says the money in powder is made in the kitchen, not on the corner.",
+	[["own93","Own a lab","lab|1"],["rest","{n} spends 14 days in the lab (off every job)",14],["choice","The lab"]],
+	[["{n} runs the night shift","{n}: Stealth +1.","sk:1"],["Hire a real chemist","A recruit from the chemists.","rec:chem"],["Sell the first batch wide","$40,000 dirty.","cash:40000"],["Keep it small and clean","Legal name +5, Honour +1.","legal:5,hon:1"]]],
+["m_rival","made","⚔️","The rival's son","The {g} leader's son humiliated {n} at a quinceañera in {d} in front of the whole family. {n} wants an apology on his knees.",
+	[["hit","Two successful jobs against {g}",2],["intel","30% intel on {g} in {d}",30],["choice","The apology"]],
+	[["On his knees, in public","Fear +3.","fear:3"],["A sit-down, a handshake","Respect +2, {g} relation +10.","resp:2,rel:10"],["Take his car and his corner","+1.5 Bone 17 power in {d}.","turf"],["Make him owe you","Intel on {g}: +2 spots.","int:2"]]],
+["m_hq","made","🏰","A roof over the soldiers","{n} wants the men to have a house that can hold when the cars come at night: walls, a gate and a room where a man can sleep without a gun in his hand. {He} has buried two friends who slept in the wrong apartment.",
+	[["hq","Keep an HQ",1],["made","Three made men in the family",3],["choice","The house"]],
+	[["{n} heads the house's security","{n}: Combat +1.","sk:0"],["Bless it with the priest","All crew loyalty +4.","loy:4"],["Show it to the rivals","Fear +2.","fear:2"],["A dinner for the soldiers","Respect +2.","resp:2"]]],
+["m_city","made","✈️","A city of our own","{n} has heard the stories of men who went to a new city with a name and a suitcase and came back kings. {He} wants to be one of them.",
+	[["city","Two cities open to the family",2],["under","Underworld name 400",400],["choice","The new city"]],
+	[["{n} plants the flag","Street name +20.","under:20"],["{n} finds the locals","A working contact abroad.","con:work"],["Send money home every month","$3,000 a month dirty.","book:3000"],["Keep {him} in LA where {he} is needed","Honour +2, Respect +1.","hon:2,resp:1"]]],
+/* ---------- holding co-founders (16) ---------- */
+["h_board","head","🕴️","A real board","{n} holds ten percent of {h} and is tired of meetings around Nonna's kitchen table. {He} wants a boardroom, minutes, a secretary and the respect that comes with them.",
+	[["hold","Two branches of {h} with a Head of Board",2],["legal","Legal name 120",120],["choice","The first board meeting"]],
+	[["A boardroom downtown","Legal name +12, Image +1.","legal:12,img:1"],["Meetings stay at Nonna's","Honour +3.","hon:3"],["An outside director for show","A political contact.","con:pol"],["A dividend for the family","$25,000 clean.","clean:25000"]]],
+["h_audit","head","🧾","The auditor's letter","An auditor wrote to {h} with seventeen questions and a polite threat. {n} wants every answer to be boring, true enough and on headed paper.",
+	[["pay","Two accountants for a month ($15,000)",15000],["cool","LA heat down to an average of 40",40],["choice","The answers"]],
+	[["Answer every question","Legal name +12.","legal:12"],["Invite the auditor to dinner","A law contact.","con:law"],["Move the money first","$30,000 clean.","clean:30000"],["Let {n} handle it alone","{n}: Talk +1, Image +1.","sk:3,img:1"]]],
+["h_expand","head","🏗️","Room to grow","{n} thinks {h} is too small to be safe: a holding with three buildings is a target, a holding with ten is an institution. {He} wants it bigger.",
+	[["own93","Own four legal buildings","front|4"],["proj","Hold two project stakes",2],["choice","How it grows"]],
+	[["Buy the competitor","Legal name +15.","legal:15"],["Open in a new city","Image +2, Respect +1.","img:2,resp:1"],["Keep it in the family","Honour +3.","hon:3"],["Borrow and build","$40,000 clean.","clean:40000"]]],
+["h_name","head","📰","The name in the paper","{n} wants {h} in the business pages for once instead of the crime pages: a photo, a handshake, a word like 'philanthropy'. {He} has already written the speech, twice.",
+	[["legal","Legal name 180",180],["mass","The family goes to Mass twice",2],["choice","The article"]],
+	[["A charity gala","Image +3.","img:3"],["A gift to the hospital","Legal name +15.","legal:15"],["A friendly editor","A political contact.","con:pol"],["No photo, just the money","$20,000 clean.","clean:20000"]]],
+["h_heir","head","👶","The heir","{n} is thinking about the day {he} cannot hold {his} ten percent of {h} any more. {He} wants the next name chosen while there is still time to teach it.",
+	[["wed","A Virelli wedding",1],["rest","{n} spends a quiet month with the family",30],["choice","The heir"]],
+	[["The eldest grandchild","Honour +3.","hon:3"],["The best mind, blood or not","Legal name +10, Respect +1.","legal:10,resp:1"],["Luis chooses","Respect +3.","resp:3"],["Not yet","Honour +1, Image +1.","hon:1,img:1"]]],
+["h_rival","head","🦈","A shark in the water","A bigger company wants to buy {h} at a price that is an insult and a threat at the same time. {n} wants them to learn the price of asking.",
+	[["legal","Legal name 150",150],["under","Underworld name 250",250],["choice","The answer"]],
+	[["Buy them instead","Legal name +15, Image +1.","legal:15,img:1"],["Their warehouse catches fire","Fear +3.","fear:3"],["Their CFO talks to us","A working contact.","con:work"],["Politely no","Honour +2.","hon:2"]]],
+["h_union","head","🪧","The union hall","The workers of {h} want a union and the union wants a friend. {n} thinks the friend should be the family.",
+	[["pay","Fund the hall ($12,000)",12000],["job","Two contracts done",2],["choice","The union"]],
+	[["A fair contract","Honour +2, Image +2.","hon:2,img:2"],["The union boss on the payroll","A working contact.","con:work"],["Our men in the hall","Street name +10.","under:10"],["Let them vote freely","Legal name +10.","legal:10"]]],
+["h_gala","head","🥂","The Saint's gala","Every autumn the city's money dresses up for a gala in Hancock Park. {n} wants {h} at the best table, not by the kitchen door.",
+	[["pay","A table and a donation ($30,000)",30000],["est","Keep an estate",1],["choice","The gala"]],
+	[["Sit with the mayor's wife","A political contact.","con:pol"],["Win the auction loudly","Image +3.","img:3"],["Leave early, generously","Legal name +12.","legal:12"],["Bring Nonna","Honour +3.","hon:3"]]],
+["h_bank","head","🏦","A bank that says yes","{n} is tired of bankers who look at {h}'s papers and then look at the door. {He} wants a bank that says yes, and a banker who means it.",
+	[["legal","Legal name 200",200],["proj","Hold three project stakes",3],["choice","The bank"]],
+	[["A banker on the payroll","A working contact.","con:work"],["Buy a small bank","Legal name +15.","legal:15"],["An account in Zurich","$35,000 clean.","clean:35000"],["Keep it in the mattress","Honour +2.","hon:2"]]],
+["h_estate","head","🏛️","The house on the hill","{n} wants {h} to own something that will outlive every one of them: a house on a hill with a long drive and a family portrait in the hall. {He} wants the grandchildren to grow up thinking the family was always respectable.",
+	[["est","Keep two estates",2],["pay","Restore the portraits ($10,000)",10000],["choice","The house"]],
+	[["The family's summer house","Honour +3.","hon:3"],["A house for the board","Legal name +10, Image +1.","legal:10,img:1"],["Let it make money","$2,000 a month dirty.","book:2000"],["Open it to the parish once a year","Image +3.","img:3"]]],
+["h_ledger","head","📒","The second ledger","{n} keeps two ledgers for {h}: one for the auditors and one for the family. {He} wants the second ledger somewhere no warrant will ever reach.",
+	[["cool","LA heat down to an average of 30",30],["hq","Keep an HQ",1],["choice","Where the ledger lives"]],
+	[["In a wall at the HQ","Heat in LA −8.","cool:8"],["In a Swiss box","$25,000 clean.","clean:25000"],["In {n}'s head only","{n}: Talk +1.","sk:3"],["Burned, every page","Legal name +12.","legal:12"]]],
+["h_shipping","head","🚢","Our own ships","{n} looked at what {h} pays other people to move its goods and nearly fell off the chair. {He} wants ships, or at least the men who own them.",
+	[["city","Two cities open to the family",2],["own93","Own two warehouses","wh|2"],["choice","The ships"]],
+	[["A shipping partner","A working contact at the port.","con:work"],["Buy an old freighter","Image +1, Respect +1.","img:1,resp:1"],["Pay the captains","$30,000 dirty.","cash:30000"],["Keep using strangers","Honour +1, Legal name +6.","hon:1,legal:6"]]],
+["h_school","head","🎓","The scholarship","{n} wants {h} to pay for ten students a year at USC: kids from {d} who will remember who opened the door. Ten grateful families are worth more than a hundred frightened ones.",
+	[["pay","The first ten scholarships ($20,000)",20000],["legal","Legal name 140",140],["choice","The scholarships"]],
+	[["Law students","A law contact in ten years — and one now.","con:law"],["Engineers and chemists","A recruit from the chemists.","rec:chem"],["Anyone with good grades","Honour +3.","hon:3"],["The Virelli Scholarship, in gold letters","Image +3.","img:3"]]],
+["h_cousin","head","🤝","The cousin's company","{n}'s cousin runs a small company that keeps losing contracts to bigger ones. {n} wants {h} to carry it for a year until it can walk.",
+	[["job","Two contracts done",2],["pay","A year's loan ($15,000)",15000],["choice","The cousin's company"]],
+	[["Fold it into {h}","Legal name +10.","legal:10"],["Let it walk alone","Honour +2.","hon:2"],["Make it a front","$2,000 a month dirty.","book:2000"],["A seat for the cousin","Respect +2.","resp:2"]]],
+["h_quiet","head","🤫","The quiet year","{n} wants one year in which nobody from {h} is in the paper, in court or in a hospital. One quiet year, as a gift to Nonna.",
+	[["cool","LA heat down to an average of 30",30],["rest","{n} keeps a quiet month",30],["choice","The quiet year"]],
+	[["A gift for Nonna","Honour +3.","hon:3"],["Every family gets a dinner","Image +2, loyalty +2.","img:2,loy:2"],["Bank the calm","$20,000 clean.","clean:20000"],["Show the city a clean face","Legal name +12.","legal:12"]]],
+["h_crown","head","👑","Above the others","{n} wants {h} to be the first holding anyone names when they say 'Virelli': the largest, the cleanest, the one the others answer to. {He} does not say it out loud at the board, but everyone hears it.",
+	[["hold","Three branches with a Head of Board",3],["legal","Legal name 250",250],["choice","The crown"]],
+	[["{h} sits at the head","Legal name +15, Respect +1.","legal:15,resp:1"],["All holdings share it","Honour +2, loyalty +3.","hon:2,loy:3"],["A plaque for {n}","Image +2, {n}: Talk +1.","img:2,sk:3"],["Pay the family first","$40,000 clean.","clean:40000"]]],
+/* ---------- branch heads, managers and senior staff (20) ---------- */
+["b_open","branch","🎀","Another door","{n} runs {b} and wants a second place with the same sign: same recipes, same people, same Sunday crowd. {He} has already found the corner and is afraid someone else will find it first.",
+	[["branch","Two buildings of {b}",2],["pay","Fit it out ($10,000)",10000],["choice","The second door"]],
+	[["{n} runs both","{n}: Talk +1.","sk:3"],["A cousin runs the new one","Honour +2.","hon:2"],["Wash more money through it","$2,500 a month dirty.","book:2500"],["Ribbon-cutting with a councilman","A political contact.","con:pol"]]],
+["b_inspect","branch","🔍","The inspector","A city inspector keeps visiting {b} with a clipboard and a smile that wants something. {n} wants him gone or bought, and {n} does not care which.",
+	[["pay","Fix what he found ($8,000)",8000],["legal","Legal name 100",100],["choice","The inspector"]],
+	[["On the payroll","A working contact.","con:work"],["A complaint to his boss","Legal name +8.","legal:8"],["A quiet word at his house","Fear +2.","fear:2"],["Pass him with flying colours","Image +2.","img:2"]]],
+["b_staff","branch","🧑‍🍳","Good people","{n} says {b} runs on people, and the good ones keep leaving for places that pay a dollar more. {He} wants to keep them.",
+	[["pay","A raise for everyone ($9,000)",9000],["rest","{n} stays on the floor for 14 days",14],["choice","The staff"]],
+	[["Raises for all","Honour +2, Image +1.","hon:2,img:1"],["A party on Sunday","Loyalty +3 everyone.","loy:3"],["Hire from the parish","A recruit from the parish.","rec:church"],["Promote the best one","Respect +2.","resp:2"]]],
+["b_robbed","branch","🚨","Robbed","Two kids with a pistol robbed {b} last week and laughed about it on the street. {n} wants them found, and the street to stop laughing.",
+	[["intel","20% intel on {g} in {d}",20],["hit","A successful job against {g}",1],["choice","The two kids"]],
+	[["Scare them straight","Fear +1, Honour +1.","fear:1,hon:1"],["Put them to work","A recruit from the streets.","rec:street"],["Make an example","Fear +3.","fear:3"],["Send them to their mothers","Honour +3.","hon:3"]]],
+["b_supplier","branch","📦","The supplier","The supplier of {b} raised prices twice this year and blames the weather. {n} thinks the weather has a name and an address.",
+	[["job","A contract done",1],["own93","Own a warehouse","wh|1"],["choice","The supplier"]],
+	[["Buy from our own warehouse","$2,000 a month dirty.","book:2000"],["A visit to his house","Fear +2.","fear:2"],["A better supplier, honestly","Legal name +8.","legal:8"],["Buy his company","Image +1, Legal name +6.","img:1,legal:6"]]],
+["b_star","branch","⭐","A star on the door","{n} wants {b} written about: a critic, a star, a queue on the pavement. {He} says a full room is the best alibi a family can have.",
+	[["legal","Legal name 130",130],["pay","A new chef and a new menu ($12,000)",12000],["choice","The review"]],
+	[["Invite the critic","Image +3.","img:3"],["Invite the mayor","A political contact.","con:pol"],["Invite the parish","Honour +2, Image +1.","hon:2,img:1"],["Invite nobody, cook better","Legal name +10.","legal:10"]]],
+["b_books","branch","📒","Clean books","{n} keeps the books of {b} and has found three thousand dollars a month that nobody can explain. {He} wants them explained before someone else asks.",
+	[["pay","An honest accountant ($7,000)",7000],["cool","LA heat down to an average of 40",40],["choice","The three thousand"]],
+	[["Explain it on paper","Legal name +10.","legal:10"],["Find who took it","Fear +2.","fear:2"],["Let it wash quietly","$3,000 a month dirty.","book:3000"],["Give it to the church","Honour +2.","hon:2"]]],
+["b_rent","branch","🏢","The landlord","The landlord of {b} wants to double the rent because the block is 'coming up'. {n} wants the block to come up for the family instead.",
+	[["est","Keep an estate",1],["pay","A deposit on the building ($20,000)",20000],["choice","The landlord"]],
+	[["Buy the building","Legal name +10, $1,500 a month dirty.","legal:10,book:1500"],["Remind him whose block it is","Fear +2.","fear:2"],["Sign for ten years","Honour +1, Image +1.","hon:1,img:1"],["Move to a better street","Image +2.","img:2"]]],
+["b_sunday","branch","⛪","Sunday lunch","{n} wants {b} to cook for the parish once a month: long tables in the hall, the Father blessing the bread, the Virelli name on every napkin. The parish remembers who fed it, and the parish votes.",
+	[["mass","The family goes to Mass twice",2],["pay","The food and the tables ($6,000)",6000],["choice","The lunch"]],
+	[["Every month, for good","Image +2, Honour +2.","img:2,hon:2"],["Invite the rival families","Respect +2, {g} relation +8.","resp:2,rel:8"],["Collect names at the door","Intel on {g}: +2 spots.","int:2"],["Just once, beautifully","Honour +3.","hon:3"]]],
+["b_train","branch","🎓","Teach the young","{n} wants to train two young people from {d} in {b}: real skills, real pay, a reason to stay away from the corners. {He} was one of those kids once, and someone gave {him} a chance.",
+	[["pay","Two apprenticeships ($8,000)",8000],["rest","{n} teaches for 21 days",21],["choice","The apprentices"]],
+	[["They stay in {b}","Honour +2, Legal name +6.","hon:2,legal:6"],["One of them joins the family","A recruit from the parish.","rec:church"],["They open their own place","Image +2.","img:2"],["{n} keeps teaching","{n}: Talk +1.","sk:3"]]],
+["b_delivery","branch","🛵","Deliveries","{n} wants {b} to deliver: vans, drivers, a phone that rings all night. The family sees something else in a van that goes everywhere.",
+	[["crews","Bone 17 runs 4 street crews",4],["pay","Three vans ($11,000)",11000],["choice","The vans"]],
+	[["Only food in the vans","Legal name +8.","legal:8"],["Sometimes something else","$3,000 a month dirty.","book:3000"],["The drivers watch the streets","Intel on {g}: +2 spots.","int:2"],["Sell the vans after a month","$9,000 clean.","clean:9000"]]],
+["b_fire","branch","🔥","The fire","Someone set a small fire behind {b} and left a matchbook from a {g} bar. {n} wants to know who and wants it to be the last fire.",
+	[["intel","30% intel on {g} in {d}",30],["hq","Keep an HQ",1],["choice","The matchbook"]],
+	[["Guards at the back door","Heat in LA −5, Fear +1.","cool:5,fear:1"],["Their bar burns","Fear +3, {g} relation −15.","fear:3,rel:-15"],["A sit-down","Respect +2, {g} relation +10.","resp:2,rel:10"],["Insurance and patience","$15,000 clean.","clean:15000"]]],
+["b_recipe","branch","📜","The old recipe","{n} found Nonna's handwriting in an old notebook from the first years of {b}: recipes, names and a list of who owed what. {He} wants to know what to do with it.",
+	[["rest","{n} reads it all, a quiet week",7],["mass","Mass with Nonna",1],["choice","The notebook"]],
+	[["The recipes go on the menu","Image +2, Honour +1.","img:2,hon:1"],["The names go to Luis","Intel on {g}: +3 spots.","int:3"],["It goes back in the drawer","Honour +3.","hon:3"],["Print it as a family cookbook","Legal name +10.","legal:10"]]],
+["b_compet","branch","🏪","The competitor","A place opened across the street from {b} with lower prices and money nobody can trace. {n} thinks it is somebody else's laundry and wants it closed.",
+	[["legal","Legal name 120",120],["hit","A successful job against {g}",1],["choice","Across the street"]],
+	[["Buy them out","Legal name +10.","legal:10"],["Health inspectors, every week","A working contact.","con:work"],["A broken window a night","Fear +2.","fear:2"],["Compete honestly","Honour +2, Image +1.","hon:2,img:1"]]],
+["b_award","branch","🏆","Business of the year","The Chamber of Commerce gives a plaque every year and {n} wants it on the wall of {b}: proof that the family can win something on paper. The judges are three shopkeepers and a dentist, and all of them can be persuaded.",
+	[["legal","Legal name 160",160],["proj","Hold a project stake",1],["choice","The plaque"]],
+	[["Accept it in person","Image +3.","img:3"],["Send {n} to the dinner","{n}: Talk +1, Legal name +6.","sk:3,legal:6"],["Donate the prize","Honour +2.","hon:2"],["Buy the Chamber's president a drink","A political contact.","con:pol"]]],
+["b_franchise","branch","🌎","Abroad","{n} has heard that {b} could work in another city, maybe another country. {He} wants to try, with the family's blessing and the family's money.",
+	[["city","Two cities open to the family",2],["trip","The family travels",1],["choice","Abroad"]],
+	[["Open abroad","Image +2, Respect +1.","img:2,resp:1"],["A partner abroad runs it","A working contact abroad.","con:work"],["Not yet","Honour +2.","hon:2"],["Wash through it","$3,000 a month dirty.","book:3000"]]],
+["b_robbery","branch","💼","The till that fills","{n} sees the cash of {b} every night and has a dangerous idea: if the family can rob others, the family can make a robbery of {b} look like someone else did it. The insurance pays, the police look elsewhere, and a rival takes the blame.",
+	[["heist","A street or small job, nobody caught","1|0"],["fence","Fence $15,000 of goods",15000],["choice","The staged robbery"]],
+	[["Stage it, claim the insurance","$18,000 clean.","clean:18000"],["Blame the {g}","{g} relation −10, Fear +1.","rel:-10,fear:1"],["Forget the idea","Honour +2.","hon:2"],["Use it to spot thieves","Intel on {g}: +2 spots.","int:2"]]],
+["b_wedding","branch","💐","The wedding contract","Every wedding in the parish could be catered by {b}, and {n} wants every wedding: the cake, the band, the long table, the envelopes. A caterer hears everything said at a wedding, and remembers it.",
+	[["wed","A Virelli wedding",1],["pay","A wedding hall ($14,000)",14000],["choice","The weddings"]],
+	[["Every parish wedding","Image +2, $1,500 a month dirty.","img:2,book:1500"],["The rival families too","Respect +2, {g} relation +8.","resp:2,rel:8"],["Only family weddings","Honour +3.","hon:3"],["A hall with Nonna's name","Honour +2, Image +1.","hon:2,img:1"]]],
+["b_tax","branch","🧮","The tax man","The IRS sent {b} a letter with a number on it that made {n} sit down. {He} wants the number smaller, legally if possible.",
+	[["pay","A tax lawyer ($12,000)",12000],["legal","Legal name 140",140],["choice","The tax man"]],
+	[["Pay and smile","Legal name +12.","legal:12"],["A friend at the IRS","A law contact.","con:law"],["Restructure everything","$15,000 clean.","clean:15000"],["Lose some paperwork","Fear +1, Heat in LA −5.","fear:1,cool:5"]]],
+["b_heir","branch","🔑","Who takes over","{n} has run {b} for years and wants to know who keeps the keys when {he} retires: family, staff, or a stranger with money. {He} will not hand over the keys until {he} knows the answer.",
+	[["rest","{n} takes a quiet month",30],["made","Three made men in the family",3],["choice","The keys"]],
+	[["A grandchild of Nonna","Honour +3.","hon:3"],["The best of the staff","Image +2, loyalty +2.","img:2,loy:2"],["A made man of ours","Respect +2.","resp:2"],["Sell it well","$25,000 clean.","clean:25000"]]]
+];
+/* --- numbers [PROPOSED]: a second quest 90 days after the last one ended, at most two new quests on the 1st, half the eligible people asked a month, 60 days a step --- */
+const V93={gap:90,perMonth:2,startP:.5,due:60,lie:1,cool:8,turf:1.5};
+const QBY93={};QA93.forEach(r=>{const [id,who,ic,n,intro,steps,end]=r;QARCH[id]={n,ic,intro,steps,end,who93:who};QBY93[id]=r;});
+QA93.filter(r=>r[1]==="made").forEach(r=>QK.push(r[0]));/* new made men draw from the old eight and the 26 new ones */
+const OLDK93=new Set(["fear","turf","cash","lead","talk","resp","buy","hon","rec","book","img","fee","bless","case","lt"]);
+const WHO93={made:["🩸","Made man"],head:["🕴️","Holding co-founder"],branch:["🏪","Branch"]};
+function v93Fix(){const V=G.v93||(G.v93={});V.q=V.q||{};V.used=V.used||{};V.hs=V.hs||[];V.n=V.n||{trip:0,job:0};V.tips=V.tips||{};V.last=V.last||{};V.seq=V.seq||0;V.log=V.log||[];V.sty=V.sty||{};return V;}
+function g93(n){try{return gender53(n)==="f";}catch(e){return false;}}
+function pro93(n){const f=g93(n);return {he:f?"she":"he",his:f?"her":"his",him:f?"her":"him",He:f?"She":"He",His:f?"Her":"His"};}
+function hName93(id){const h=H35.find(x=>x.id===id);return h?h.n:"the holding";}
+function bName93(spec){const s=SPECS.find(x=>x.id===spec);return s?s.n:"the business";}
+function alive93(n){try{if(!n)return false;if(crewStatus(n)==="dead")return false;return kind40(n,who24(n))!=="dead";}catch(e){return true;}}
+/* the words: {h} the holding, {b} the branch, pronouns by gender */
+{const _f=qFill;qFill=function(q,s){let t=_f.apply(this,arguments);try{if(/\{(h|b|he|his|him|He|His)\}/.test(t)){const P=pro93(q.n);t=t.split("{h}").join(hName93(q.h)).split("{b}").join(bName93(q.b));["He","His","he","his","him"].forEach(k=>t=t.split("{"+k+"}").join(P[k]));}}catch(e){}return t;};}
+/* every step remembers where it started */
+{const _b=qBase;qBase=function(q){_b.apply(this,arguments);try{const V=v93Fix();Object.assign(q.base,{t:Math.floor(G.t),fz:(G.v92&&G.v92.fz)||0,trip:V.n.trip,job:V.n.job});q.paid=0;}catch(e){}};}
+function hs93(q,f){return v93Fix().hs.filter(h=>h.d>=(q.base.t||0)&&f(h)).length;}
+function heat93(){try{return Math.round(avgHeat90("Los Angeles"));}catch(e){return 0;}}
+/* the new kinds of step */
+{const _p=qProg;qProg=function(q){const S=QARCH[q.a]&&QARCH[q.a].steps[q.step];if(!S)return [0,1];const [k,,v]=S,V=v93Fix();try{
+	if(k==="heist"){const [n,s]=String(v).split("|").map(Number);return [hs93(q,h=>h.s>=s&&h.res!=="caught"),n];}
+	if(k==="heistT"){const T=String(v).split("|");return [Math.min(1,hs93(q,h=>T.includes(h.ty)&&h.res!=="caught")),1];}
+	if(k==="heistP")return [hs93(q,h=>(h.ppl||[]).includes(q.n)),v];
+	if(k==="fence")return [((G.v92&&G.v92.fz)||0)-(q.base.fz||0),v];
+	if(k==="own93"){const [ks,n]=String(v).split("|");const K=ks.split(",");return [(G.own||[]).filter(o=>v10Ready(o)&&K.includes(o.k)).length,+n];}
+	if(k==="est")return [((G.v52||{}).own||[]).length,v];
+	if(k==="hq")return [((G.v52||{}).own||[]).filter(o=>o.use!=="rent").length,v];
+	if(k==="proj")return [((G.proj||{}).stakes||[]).length,v];
+	if(k==="legal")return [Math.round(repLegal().earned),v];
+	if(k==="under")return [Math.round(repUnder().earned),v];
+	if(k==="crews")return [((G.sc24||{}).crews||[]).length,v];
+	if(k==="made")return [Object.keys(G.made||{}).length,v];
+	if(k==="city")return [cities43c().length,v];
+	if(k==="cool")return [heat93()<=v?1:0,1];
+	if(k==="mass")return [((G.v33||{}).went||[]).filter(d=>d>=(q.base.t||0)).length,v];
+	if(k==="trip")return [V.n.trip-(q.base.trip||0),v];
+	if(k==="wed")return [((G.v44||{}).wed||[]).filter(w=>w.day>=(q.base.t||0)).length,v];
+	if(k==="job")return [V.n.job-(q.base.job||0),v];
+	if(k==="branch")return [(G.own||[]).filter(o=>v10Ready(o)&&o.spec===q.b).length+(q.b==="piz"?2:0),v];
+	if(k==="hold"){const H=H35.find(x=>x.id===q.h);return [H?H.specs.filter(s=>(G.v35.br[s]||{}).head).length:0,v];}
+	}catch(e){return [0,1];}return _p.apply(this,arguments);};}
+/* the rewards: "k:N" lists */
+const TR93={fear:"fear",resp:"respect",hon:"honour",img:"image",cred:"cred"};
+function tip93(s){const V=v93Fix(),day=Math.floor(G.t);const L=HS92.filter(T=>T.s===s&&!T.away&&!(G.v92&&G.v92.cd&&G.v92.cd[T.id]>day-300)&&!V.tips[T.id]);if(!L.length)return "";
+	const T=L[Math.floor(frac(G.seed,"tip93",day,s)*L.length)];V.tips[T.id]=(V.tips[T.id]||0)+V93.lie;const P=planOf92(T.id);if(P){P.intel=Math.min(intelN92(T),P.intel+V.tips[T.id]);delete V.tips[T.id];}
+	return `💡 a tip: ${T.ic} ${T.n} — its first intel phase is free (Missions › Jobs › Heists)`;}
+RW27.tip=s=>tip93(s);
+RW27.cool=n=>{let k=0;districtsOf("Los Angeles").forEach(id=>{if(G.heat[id]!=null){G.heat[id]=Math.max(0,G.heat[id]-n);k++;}});return k?`🧊 the LA streets cool by ${n}`:"";};
+function give93(q,keys){const out=[],t=(G.trainB=G.trainB||{})[q.n]||(G.trainB[q.n]=[0,0,0,0]);String(keys).split(",").forEach(x=>{const [k,v0]=x.split(":"),v=isNaN(+v0)?v0:+v0;try{
+	if(k==="cash"){G.dirty+=v;out.push(money(v)+" dirty");}else if(k==="clean"){G.cash+=v;out.push(money(v)+" clean");}
+	else if(k==="legal")out.push(RW27.legal(v));else if(k==="under")out.push(RW27.under(v));else if(TR93[k])out.push(RW27.trait(TR93[k],v));
+	else if(k==="loy")out.push(RW27.loyal(v));else if(k==="cool")out.push(RW27.cool(v));else if(k==="int")out.push(RW27.intel(q.g,v));
+	else if(k==="con")out.push(RW27.contact(v,"c"));else if(k==="sk"){t[v]=(t[v]||0)+1;out.push(["Combat","Stealth","Driving","Talk"][v]+" +1 for "+first22(q.n));}
+	else if(k==="tip")out.push(tip93(v));else if(k==="rel"){addRel(q.g,v);out.push(fn16(q.g)+" relation +"+v);}
+	else if(k==="turf"){G.b17power[q.d]=(G.b17power[q.d]||0)+V93.turf;out.push("Bone 17 power +"+V93.turf+" in "+dn16(q.d));}
+	else if(k==="book")out.push(money(v)+" a month, dirty");
+	else if(k==="rec"){const src=RSRC.find(r=>r.id===v)?v:({church:"family",undoc:"dom",chem:"street"}[v]||"street"),nm=name17("rec93",q.n,v,Math.floor(G.t))+"";v10AddRecruit(nm,src,[2,2,2,2,null],["runner","corner"],80,1500);out.push("👥 "+nm+" joins the crew");}
+	}catch(e){console.warn("v93 give",k,e);}});return out.filter(Boolean);}
+{const _r=qReward;qReward=function(q,k){if(OLDK93.has(k)&&!/[:,]/.test(k))return _r.apply(this,arguments);
+	q.st="done";q.lock=1;q.perk=k;q.end=Math.floor(G.t);const R=(G.recruits||{})[q.n];if(R)R.loy=100;else G.trust[q.n]=100;const got=give93(q,k);q.got=got;
+	try{v93Fix().last[q.n]=Math.floor(G.t);}catch(e){}log("ops",`${QARCH[q.a].ic} ${q.n}'s quest is settled: ${got.join("; ")}. Loyalty locked at 100.`,true);};}
+/* the choice speaks of her when she asks */
+let Q93=null;{const _c=qChoice;qChoice=function(q){Q93=q;try{return _c.apply(this,arguments);}finally{Q93=null;}};}
+{const _pp=popup;popup=function(o){try{if(Q93&&o&&Array.isArray(o.text)&&g93(Q93.n))o.text=o.text.map(t=>String(t).replace(/\bHe waits\b/g,"She waits").replace(/\bhe will remember\b/g,"she will remember").replace(/\bhis loyalty\b/g,"her loyalty"));}catch(e){}return _pp.apply(this,arguments);};}
+/* the heists, the contracts, the trips, counted */
+{const _e=end92;end92=function(p,T,res){try{v93Fix().hs.push({d:Math.floor(G.t),t:T.id,s:T.s,ty:T.type,res,ppl:people92(p).slice()});const V=v93Fix();if(V.hs.length>200)V.hs.shift();}catch(e){}return _e.apply(this,arguments);};}
+{const _j=jDaily27;jDaily27=function(day){const L=(G.v27&&G.v27.log)||[],b=new Set(L);const r=_j.apply(this,arguments);try{const n=((G.v27&&G.v27.log)||[]).filter(x=>!b.has(x)&&/: done —/.test(x.x||"")).length;if(n)v93Fix().n.job+=n;}catch(e){}return r;};}
+{const _f=fin43b;fin43b=function(){const r=_f.apply(this,arguments);try{v93Fix().n.trip++;}catch(e){}return r;};}
+{const _p=plan92;plan92=function(id){const r=_p.apply(this,arguments);try{const V=v93Fix(),P=planOf92(id),T=HSBY92[id];if(P&&V.tips[id]){P.intel=Math.min(intelN92(T),P.intel+V.tips[id]);delete V.tips[id];toast("💡 The tip paid off: one intel phase done.");}}catch(e){}return r;};}
+/* who can ask: made men (a second quest and more), the holdings' co-founders, the branches' heads, managers and senior staff */
+function asked93(){const V=v93Fix(),L=[],seen=new Set();const add=(n,who,o)=>{if(!n||n==="Luis Virelli"||seen.has(n)||!alive93(n))return;seen.add(n);L.push(Object.assign({n,who},o||{}));};
+	Object.keys(G.made||{}).forEach(n=>{const q=(G.q19||{})[n];if(G.crew.includes(n)&&q&&(q.st==="done"||q.st==="failed"))add(n,"made");});
+	H35.forEach(h=>{try{(hd35(h.id).f||[]).forEach(n=>add(n,"head",{h:h.id}));}catch(e){}});
+	const owned=new Set((G.own||[]).map(o=>o.spec).concat(["piz"]));/* the family pizzerias are always ours */H35.forEach(h=>h.specs.forEach(s=>{if(!owned.has(s))return;const B=G.v35.br[s]||{};[B.head,B.mgr].forEach(n=>add(n,"branch",{h:h.id,b:s}));}));
+	((G.v87||{}).jb||[]).forEach(j=>{if((j.r||0)>=3){const o=(G.own||[]).find(x=>x.id===j.b);const s=o?o.spec:"piz",h=hOf35(s);add(j.n,"branch",{h:h?h.id:"vch",b:s});}});return L;}
+function openOf93(n){const V=v93Fix();return Object.values(V.q).find(q=>q.n===n&&(q.st==="open"||q.st==="deciding"));}
+function pickA93(c){const V=v93Fix(),used=new Set((V.used[c.n]||[]).concat(((G.q19||{})[c.n]||{}).a||[]));const A=QA93.filter(r=>r[1]===c.who&&!used.has(r[0]));if(!A.length)return null;return A[Math.floor(frac(G.seed,"qa93",c.n,used.size)*A.length)][0];}
+function start93(c,day){const V=v93Fix(),a=pickA93(c);if(!a)return null;const r=rng(G.seed+"|q93|"+c.n+"|"+a),D=DISTRICTS.filter(d=>GEO.dist[d.id]&&d.pw.some(p=>FAC[p[0]]&&FAC[p[0]].kind==="gang"));
+	let d=pick(r,D);if(c.b){const o=(G.own||[]).find(x=>x.spec===c.b&&GEO.dist[x.dist]);const dd=o&&D.find(x=>x.id===o.dist);if(dd)d=dd;}const g=pick(r,d.pw.filter(p=>FAC[p[0]]&&FAC[p[0]].kind==="gang"))[0];
+	const key="q93_"+(++V.seq),q={key,n:c.n,a,who:c.who,h:c.h||(c.who==="made"?"":"vch"),b:c.b||"",d:d.id,g,step:0,start:day,due:day+V93.due,miss:0,st:"open",base:{}};
+	if(c.who==="head"&&!q.b){const H=H35.find(x=>x.id===q.h);q.b=(H&&H.specs.find(s=>(G.own||[]).some(o=>o.spec===s)))||(H&&H.specs[0])||"piz";}
+	qBase(q);V.q[key]=q;(V.used[c.n]=V.used[c.n]||[]).push(a);const Q=QARCH[a];
+	alert({ic:Q.ic,imp:1,cat:"ops",title:`${first22(c.n)} asks for something: ${Q.n}`,lines:[qFill(q,Q.intro),"Missions › Quests. Every step has "+V93.due+" days."]});return q;}
+function monthly93(day){const V=v93Fix();let k=0;asked93().forEach(c=>{if(k>=V93.perMonth||openOf93(c.n))return;if(c.who==="made"&&((G.q19||{})[c.n]||{}).st==="open")return;
+		const last=Math.max(V.last[c.n]||-999,((G.q19||{})[c.n]||{}).end||-999);if(day-last<V93.gap&&last>-999)return;if(frac(G.seed,"ask93",c.n,day)>=V93.startP)return;if(start93(c,day))k++;});
+	Object.values(G.q19||{}).concat(Object.values(V.q)).forEach(q=>{const m=String(q.perk||"").match(/book:(\d+)/);if(q.st==="done"&&m)G.dirty+=+m[1];});}
+function step93(q,day){const S=QARCH[q.a].steps[q.step];if(!S)return;if(q.lock){const R=(G.recruits||{})[q.n];if(R)R.loy=100;else G.trust[q.n]=100;}
+	if(S[0]==="choice"){if(!MAPWIN&&!$("#modal").classList.contains("on"))qChoice(q);return;}
+	const [h,need]=qProg(q);if(h>=need){q.step++;q.due=day+V93.due;qBase(q);log("ops",`${QARCH[q.a].ic} ${first22(q.n)}: "${qFill(q,S[1])}" — done.`,true);return;}
+	if(day>=q.due){q.miss++;const R=(G.recruits||{})[q.n];const dl=q.miss>1?20:10;if(R)R.loy=Math.max(0,R.loy-dl);else G.trust[q.n]=Math.max(0,(G.trust[q.n]!=null?G.trust[q.n]:80)-dl);
+		if(q.miss>1){q.st="failed";q.end=day;v93Fix().last[q.n]=day;alert({ic:"💔",imp:1,cat:"ops",title:`${first22(q.n)} gave up on you`,lines:[`${QARCH[q.a].n}: you let it slide twice. Loyalty −20.`]});}
+		else{q.due=day+V93.due;alert({ic:"⏳",imp:1,cat:"ops",title:`${first22(q.n)} is still waiting`,lines:[`${QARCH[q.a].n}: "${qFill(q,S[1])}" — ${V93.due} more days. Loyalty −10.`]});}}}
+function daily93(day){const V=v93Fix();Object.values(V.q).forEach(q=>{if(q.st==="deciding"&&!$("#modal").classList.contains("on"))q.st="open";if(q.st!=="open")return;if(!alive93(q.n)){q.st="gone";q.end=day;return;}step93(q,day);});
+	if(dateOf(day).d===1&&day>0)monthly93(day);}
+{const _dt=dayTick;dayTick=function(day){_dt.apply(this,arguments);if(MAPWIN)return;try{daily93(day);}catch(e){console.warn("v93 quests",e);}};}
+/* the quests page: a list on the left, the one picked on the right */
+function all93(){const V=v93Fix(),L=[];Object.values(G.q19||{}).forEach(q=>L.push({id:"o:"+q.n,q,who:"made",first:1}));Object.values(V.q).forEach(q=>L.push({id:"n:"+q.key,q,who:q.who}));return L;}
+function find93(id){if(!id)return null;if(id.startsWith("o:"))return (G.q19||{})[id.slice(2)]||null;return v93Fix().q[id.slice(2)]||null;}
+function ui93(){return G.ui.q93||(G.ui.q93={s:"open",w:"all",id:""});}
+function st93(q){return q.st==="deciding"?"open":q.st;}
+function whoLine93(x){const q=x.q;if(x.who==="made")return "Made man"+(x.first?"":" · a later quest");if(x.who==="head")return "Co-founder · "+hName93(q.h);return bName93(q.b)+" · "+hName93(q.h);}
+function row93(x,sel){const q=x.q,A=QARCH[q.a]||{n:"A quest",ic:"📜",steps:[]},st=st93(q);return `<div class="qr93 ${st}${sel?" on":""}" data-q93="${esc(x.id)}">${badge19(q.n,34)}<div><b>${A.ic} ${esc(A.n)}</b><i>${esc(short22(q.n))} · ${esc(whoLine93(x))}</i></div><em>${st==="open"?(q.st==="deciding"?"decide":"step "+(q.step+1)+"/"+A.steps.length):st==="done"?"🔒":st==="failed"?"💔":"—"}</em></div>`;}
+function detail93(x){if(!x)return `<div class="em59a">No quest picked. Made men ask first; later the holdings' co-founders, the branches' heads and managers and the senior staff ask too ${ii("A made man's first quest comes a week after the oath. After that, and for the holdings and branches, the 1st of each month: half of those who can ask do (at most "+V93.perMonth+" a month), "+V93.gap+" days after their last quest ended. Every step has "+V93.due+" days; miss twice and they give up (loyalty −20). [PROPOSED]")}</div>`;
+	const q=x.q,A=QARCH[q.a],st=st93(q);let h=`<div class="qh93">${badge19(q.n,64)}<div><h3>${A.ic} ${esc(A.n)}</h3><p><a class="lnk" data-p24="${esc(q.n)}">${esc(q.n)}</a> · ${esc(whoLine93(x))} · ${st==="done"?"settled 🔒":st==="failed"?"failed 💔":st==="gone"?"ended":"due "+fmtDate(q.due,1)}</p></div></div><p class="qi93">${esc(qFill(q,A.intro))}</p><ol class="qs93">`;
+	A.steps.forEach((S,i)=>{const done=i<q.step||st==="done",cur=i===q.step&&st==="open";let pr="";if(cur&&S[0]!=="choice"){const [hv,nd]=qProg(q);pr=S[0]==="pay"?`<button class="buy g" data-q93p="${esc(x.id)}">PAY ${money(S[2])}</button>`:`<span class="pb93"><i style="transform:scaleX(${Math.min(1,nd?hv/nd:0).toFixed(2)})"></i></span><small>${S[0]==="cool"?"now "+heat93():Math.min(hv,nd)+"/"+nd}</small>`;}
+		h+=`<li class="${done?"done":cur?"cur":""}">${done?"✅":cur?"▶":"·"} <span>${esc(qFill(q,S[1]))}</span>${pr}${cur&&["intel","ctl","leadin"].includes(S[0])?` <a class="lnk" data-dmap="${q.d}">📍 ${esc(dn16(q.d))}</a>`:""}${cur&&/^heist/.test(S[0])?` <a class="lnk" data-q93go="missions:Heists">🎯 Heists</a>`:""}${cur&&S[0]==="job"?` <a class="lnk" data-q93go="missions:Now">📋 Contracts</a>`:""}</li>`;});
+	h+=`</ol><h4>${st==="done"?"WHAT YOU CHOSE":"AT THE END YOU CHOOSE"} ${ii("Every quest ends with four answers. Whatever you choose, the person's loyalty is locked at 100.")}</h4><div class="qe93">${A.end.map(e=>`<div class="${q.perk===e[2]?"on":""}"><b>${esc(qFill(q,e[0]))}</b><i>${esc(qFill(q,e[1]))}</i></div>`).join("")}</div>`;return h;}
+function page93(){const V=v93Fix(),U=ui93(),L=all93(),c={open:0,done:0,failed:0};L.forEach(x=>{const s=st93(x.q);if(c[s]!=null)c[s]++;});
+	let h=head10("missions","Missions","Quests: what your made men, the holdings' co-founders and the branches' people want from you — and how far you are.");
+	h+=`<div class="tb92 top71"><span>📜 ${c.open} open</span><span>🔒 ${c.done} settled</span><span>💔 ${c.failed} failed</span><span>🙋 ${asked93().filter(a=>!openOf93(a.n)).length} who may ask next</span><span>${["open","done","failed","all"].map(k=>`<button class="ch93${U.s===k?" on":""}" data-q93s="${k}">${{open:"Open",done:"Settled",failed:"Failed",all:"All"}[k]}</button>`).join("")}</span><span>${["all","made","head","branch"].map(k=>`<button class="ch93${U.w===k?" on":""}" data-q93w="${k}">${{all:"Everyone",made:"🩸 Made men",head:"🕴️ Co-founders",branch:"🏪 Branches"}[k]}</button>`).join("")}</span></div>`;
+	const F=L.filter(x=>(U.s==="all"||st93(x.q)===U.s||(U.s==="done"&&st93(x.q)==="gone"))&&(U.w==="all"||x.who===U.w)).sort((a,b)=>(a.q.st==="deciding"?0:1)-(b.q.st==="deciding"?0:1)||(a.q.due||0)-(b.q.due||0));
+	let sel=F.find(x=>x.id===U.id)||F[0]||null;
+	h+=`<div class="q93 fill79" data-fill79="q93"><div class="ql93">${F.map(x=>row93(x,sel&&x.id===sel.id)).join("")||`<div class="em59a">${L.length?"Nothing here with these filters.":"Only made men ask first. Swear someone in (Family & Crew › La Cattedrale › Organigram) — a week later he comes to you."}</div>`}</div><div class="qd93">${detail93(sel)}</div></div>`;return h;}
+{const _q=questsPage;questsPage=function(){try{return page93();}catch(e){console.warn("v93 page",e);return _q.apply(this,arguments);}};}
+FILL79.q93=function(el){const h=el.clientHeight;el.querySelectorAll(".ql93,.qd93").forEach(c=>c.style.height=h+"px");const L=el.querySelector(".ql93");if(L){L.classList.remove("d1","d2");if(L.scrollHeight>L.clientHeight+2)L.classList.add("d1");if(L.scrollHeight>L.clientHeight+2)L.classList.add("d2");}};
+function pay93(id){const q=find93(id);if(!q)return;const S=QARCH[q.a].steps[q.step];if(!S||S[0]!=="pay")return;if(!pay17(S[2]))return;q.paid=1;const day=Math.floor(G.t);if(id.startsWith("o:"))qDaily(day);else step93(q,day);q.paid=0;}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-q93],[data-q93s],[data-q93w],[data-q93p],[data-q93go]");if(!t||!G)return;const U=ui93();
+	if(t.dataset.q93go){const [a,b]=t.dataset.q93go.split(":");manage(a,b);return;}
+	if(t.dataset.q93p){if(MAPWIN)return;pay93(t.dataset.q93p);}else if(t.dataset.q93s)U.s=t.dataset.q93s;else if(t.dataset.q93w)U.w=t.dataset.q93w;else if(t.dataset.q93)U.id=t.dataset.q93;
+	e.stopPropagation();renderPage(G.ui.tab||"missions");},true);
+/* the MISSIONS popup lists them too */
+{const _m=quests81;quests81=function(){const L=_m.apply(this,arguments);try{Object.values(v93Fix().q).forEach(q=>{if(q.st!=="open"&&q.st!=="deciding")return;const A=QARCH[q.a]||{};
+	L.push({ic:A.ic||"📜",t:(A.n||"A quest")+" — "+short22(q.n),s:(q.st==="deciding"?"Waits for your decision":"Step "+(q.step+1)+" of "+(A.steps||[]).length)+" · until "+fmtDate(q.due,1),hot:q.st==="deciding",go:"crew:Quests"});});}catch(e){}return L;};}
+TUTOR["missions|Quests"]="Quests: made men ask first (a week after the oath), then again later; the holdings' co-founders and the branches' heads, managers and senior staff ask too. Pick one on the left; the steps, the progress and the four answers at the end are on the right. Pay steps have their button; heists and contracts link to their pages. [PROPOSED numbers]";
+/* --- the contracts: 44 more, hand-written, opened by the Underworld name (un) [PROPOSED numbers] --- */
+const JK93={
+	/* the street (anyone) */
+	bike:{un:-1000,n:"The Stolen Bicycles",ic:"🚲",sk:[1,2],min:1,max:2,base:15,days:1,txt:"{c}'s nephew had his bicycle taken outside a school in {d}. So did twelve other boys. Find the garage where they go and bring them home.",win:j=>[["money",Math.round((j.amt||6000)*.5/500)*500,1],["rel",j.src,5],["trait","honour",1]]},
+	dice:{un:-1000,n:"The Loaded Dice",ic:"🎲",sk:[1,3],min:1,max:2,base:20,days:1,txt:"A back-room dice game in {d} pays the house too often. {c} wants the dice, the man who brought them, and his winnings.",win:j=>[["money",j.amt||7000,1],["rel",j.src,4]]},
+	rent:{un:-1000,n:"Rent Day",ic:"🏠",sk:[0,3],min:1,max:2,base:20,days:1,txt:"A landlord in {d} has not paid {c} in three months and has started saying why out loud. Be on his doorstep when the tenants pay him.",win:j=>[["money",j.amt||8000,1],["rel",j.src,5],["trait","fear",1]]},
+	tyre:{un:-1000,n:"Four Flat Tyres",ic:"🛞",sk:[1,2],min:1,max:2,base:15,days:1,txt:"A tow-truck company in {d} has been towing {c}'s customers. Tonight its whole fleet sleeps on flat tyres.",win:j=>[["money",Math.round((j.amt||6000)*.7/500)*500,1],["rel",j.src,4]]},
+	parcel:{un:-1000,n:"A Parcel for Grandma",ic:"📮",sk:[2,3],min:1,max:1,base:10,days:1,txt:"{c} needs a parcel handed to an old woman in {d}. She will offer you coffee. Accept it, and do not open the parcel.",win:j=>[["money",Math.round((j.amt||5000)*.6/500)*500,1],["rel",j.src,3]]},
+	graffiti:{un:-1000,n:"Paint Over It",ic:"🎨",sk:[1,1],min:1,max:3,base:15,days:1,txt:"{f} sprayed their name over a mural of San Sepolcro in {d}. The parish wants it gone by Sunday, and the painters want to meet the men who did it.",win:j=>[["trait","honour",1],["under",6],["intel",j.f,1]]},
+	pawn:{un:-1000,n:"The Pawned Ring",ic:"💍",sk:[3,1],min:1,max:2,base:15,days:1,txt:"A widow in {d} pawned her wedding ring to pay a funeral. The pawnshop will not sell it back. {c} asks you to change its mind.",win:j=>[["trait","honour",2],["rel",j.src,5],["legal",4]]},
+	dog:{un:-1000,n:"The Guard Dog",ic:"🐕",sk:[1,0],min:1,max:2,base:20,days:1,txt:"{f} keep a dog in a yard in {d} that nobody can get past. {c} wants the yard visited, the dog fed something that makes it sleep, and the shed emptied.",win:j=>[["money",j.amt||7000,1],["intel",j.f,1]]},
+	/* small names (un 25+) */
+	wedding:{un:25,n:"Security at a Wedding",ic:"💒",sk:[0,3],min:2,max:4,base:20,days:1,txt:"{c}'s daughter marries on Saturday in {d}. The groom's cousins and the bride's brothers have not spoken in ten years. Stand at the door, smile, and keep the guns in the cars.",win:j=>[["money",j.amt||9000,1],["rel",j.src,6],["trait","respect",1]]},
+	ledger:{un:25,n:"The Bookie's Ledger",ic:"📒",sk:[1,3],min:1,max:2,base:25,days:2,txt:"A bookie in {d} keeps a little black book of who owes what. {c} would like a photograph of every page before the bookie wakes up.",win:j=>[["money",j.amt||8000,1],["rel",j.src,4],["contact","work","c"]]},
+	truckstop:{un:25,n:"The Truck Stop",ic:"⛽",sk:[2,0],min:2,max:3,base:30,days:2,txt:"A truck stop off the 5 sells diesel to {f}'s drivers and tells them where the police sit. Make it tell us instead.",win:j=>[["intel",j.f,2],["under",8],["trait","fear",1]]},
+	cousin:{un:25,n:"The Cousin From Fresno",ic:"🚌",sk:[3,2],min:1,max:2,base:15,days:3,txt:"{c}'s cousin owes a man in Fresno and stopped answering his phone. Drive up, pay what is fair, and bring the cousin back to his mother.",win:j=>[["rel",j.src,6],["trait","honour",1],["money",Math.round((j.amt||6000)*.5/500)*500,1]]},
+	clinic:{un:25,n:"The Clinic After Hours",ic:"🩺",sk:[1,3],min:1,max:2,base:25,days:1,txt:"A night clinic in {d} sews up bullet wounds and writes them down as kitchen accidents. The doctor wants a friend; {c} says be that friend.",win:j=>[["contact","work","c"],["loyal",1],["rel",j.src,3]]},
+	scrap:{un:25,n:"Copper and Scrap",ic:"🔩",sk:[2,0],min:2,max:3,base:25,days:2,txt:"A scrapyard in {d} buys stolen copper and pays in cash. {f} sell there. Buy the yard's loyalty, or its owner's fear.",win:j=>[["money",j.amt||9000,1],["intel",j.f,1],["under",6]]},
+	cards:{un:25,n:"A Seat at the Card Table",ic:"🃏",sk:[3,1],min:1,max:1,base:20,days:1,txt:"A judge plays poker every Thursday in a hotel suite. {c} can get one of yours a seat. Lose a little, listen a lot.",win:j=>[["contact","law","c"],["rel",j.src,3]]},
+	/* known names (un 75+) */
+	jury:{un:75,n:"The Juror's Brother",ic:"⚖️",sk:[3,1],min:1,max:2,base:35,days:2,txt:"A friend of {c} is on trial in {d}. Juror number seven has a brother with debts. Make the debts disappear and the verdict follow.",win:j=>[["rel",j.src,8],["money",j.amt||10000,1],["legal",-3]]},
+	foreman:{un:75,n:"The Dock Foreman",ic:"⚓",sk:[3,0],min:1,max:3,base:30,days:2,txt:"A foreman at the Port of Long Beach decides which containers get opened. {c} needs him to look at the wrong one on Tuesday.",win:j=>[["contact","work","c"],["under",10],["drug",j.p||"coke",j.kg||2]]},
+	snitch:{un:75,n:"The Man Who Talks",ic:"🐀",sk:[1,0],min:2,max:3,base:40,days:2,txt:"Someone in {f} has been talking to a detective in {d}. {c} knows who. Find out what he said before anything else is done.",win:j=>[["intel",j.f,3],["under",12],["trait","fear",1]]},
+	hotel:{un:75,n:"Room 714",ic:"🏨",sk:[1,3],min:1,max:2,base:30,days:1,txt:"A councilman takes a room at a downtown hotel every second Wednesday — not alone. {c} would like the photographs; you would like the councilman.",win:j=>[["contact","pol","c"],["legal",-4],["rel",j.src,4]]},
+	rally:{un:75,n:"The Rally",ic:"📣",sk:[3,0],min:2,max:5,base:25,days:1,txt:"A candidate for mayor speaks in {d} on Sunday. {c} wants a crowd that cheers, signs that are held high, and nobody from {f} near the stage.",win:j=>[["legal",8],["contact","pol","c"],["rel",j.src,4]]},
+	mechanic:{un:75,n:"The Mechanic's Garage",ic:"🔧",sk:[2,1],min:1,max:2,base:25,days:2,txt:"A garage in {d} builds hidden compartments into cars for {f}. {c} wants one of their cars with the compartment still full.",win:j=>[["drug",j.p||"coke",Math.max(1,j.kg||1)],["intel",j.f,1],["under",8]]},
+	/* respected (un 150+) */
+	priest:{un:150,n:"The Priest's Confession",ic:"⛪",sk:[3,1],min:1,max:1,base:30,days:2,txt:"A priest in {d} heard something in the confessional that could hang a friend of {c}. He will not say it to anyone. Make sure he never has to say it to a judge.",win:j=>[["rel",j.src,8],["trait","honour",-1],["legal",3]]},
+	armoured:{un:150,n:"The Armoured Car Schedule",ic:"🚚",sk:[1,3],min:1,max:2,base:35,days:3,txt:"A guard at an armoured-car company in {d} sells his routes for the price of his daughter's wedding. {c} vouches for him.",win:j=>[["tip",1],["rel",j.src,4],["under",10]]},
+	horse:{un:150,n:"The Horse at Santa Anita",ic:"🐎",sk:[1,2],min:1,max:2,base:35,days:2,txt:"A horse runs on Saturday that nobody expects to win. {c} has a vet and a jockey; he needs men at the windows and men at the stables.",win:j=>[["money",Math.round((j.amt||10000)*1.8/500)*500,1],["rel",j.src,5]]},
+	reporter:{un:150,n:"The Reporter's Notebook",ic:"🗞️",sk:[1,3],min:1,max:2,base:35,days:2,txt:"{r} keeps a notebook with three of our names in it. {c} knows the bar where it leaves his pocket. Copy it; do not take it.",win:j=>[["legal",10],["contact","law","c"]]},
+	tow:{un:150,n:"Tow the Evidence",ic:"🚛",sk:[2,1],min:1,max:2,base:40,days:1,txt:"A car the police want to search sits in an impound lot in {d} until Monday. {c} has a tow truck with the city's logo on it.",win:j=>[["rel",j.src,8],["legal",5],["under",8]]},
+	wake:{un:150,n:"The Wake",ic:"🕯️",sk:[3,0],min:2,max:4,base:25,days:1,txt:"An old don of {f} is buried on Friday in {d}. {c} says we should be seen there, with flowers, and with our eyes open.",win:j=>[["trait","respect",2],["intel",j.f,2],["under",10]]},
+	/* feared (un 250+) */
+	warehouse:{un:250,n:"The Warehouse Fire",ic:"🔥",sk:[1,0],min:2,max:4,base:45,days:2,txt:"{f} store their product in a furniture warehouse in {d}. Insurance would pay for the furniture; nothing would pay for the rest.",win:j=>[["under",18],["intel",j.f,2],["trait","fear",2]]},
+	chemist2:{un:250,n:"The Chemist for Sale",ic:"⚗️",sk:[1,3],min:1,max:2,base:40,days:3,txt:"A chemist who cooks for {f} wants out and a new family. {c} has the meeting. Bring him over with his notes and his nerve.",win:j=>[["sci"],["under",12],["rel",j.src,4]]},
+	debtbig:{un:250,n:"The Restaurant Debt",ic:"🍝",sk:[0,3],min:2,max:3,base:35,days:1,txt:"A restaurant owner in {d} borrowed from {c} to open and now pretends he never did. He has a new car. Explain the difference between the car and the debt.",win:j=>[["money",Math.round((j.amt||10000)*2/500)*500,1],["rel",j.src,6],["trait","fear",1]]},
+	escortbig:{un:250,n:"The Guest From Medellín",ic:"🛬",sk:[0,2],min:3,max:5,base:40,days:2,txt:"A guest flies into LAX for three days of meetings. Every gang in the city knows his face. Keep it attached to his head.",win:j=>[["ci",j.syn||"sinaloa",10],["under",15],["contact","mil","w"]]},
+	casino:{un:250,n:"The Count Room",ic:"🎰",sk:[1,2],min:2,max:3,base:45,days:3,txt:"A card room in {d} skims its own count. {c} knows the night it goes to the bank and the guard who will be sick.",win:j=>[["money",Math.round((j.amt||10000)*2.5/500)*500,1],["tip",2]]},
+	/* powerful (un 350+) */
+	senator:{un:350,n:"The State Senator's Son",ic:"🏛️",sk:[3,1],min:1,max:2,base:40,days:2,txt:"A state senator's son crashed a car in {d} with a girl and a bag in it. {c} wants the bag gone, the girl home, and the senator grateful.",win:j=>[["contact","pol","s"],["legal",8],["rel",j.src,6]]},
+	customs2:{un:350,n:"The Ship That Waits",ic:"🚢",sk:[3,2],min:1,max:3,base:40,days:4,txt:"A freighter waits outside the port for a berth that never comes. {c} needs the harbour master to find one, and the inspectors to find nothing.",win:j=>[["drug",j.p||"coke",Math.max(2,(j.kg||2)*2)],["contact","work","s"],["under",12]]},
+	hostage2:{un:350,n:"The Accountant",ic:"🧮",sk:[1,0],min:2,max:4,base:50,days:2,txt:"{f}'s accountant leaves his office in {d} every night at nine. He knows where their money sleeps. Bring him somewhere quiet to talk.",win:j=>[["hostage",j.f],["intel",j.f,3],["under",15]]},
+	bank:{un:350,n:"The Loan Officer",ic:"🏦",sk:[3,1],min:1,max:2,base:35,days:3,txt:"A loan officer at a bank in {d} approves the loans nobody else will. {c} says he likes the races and loses at them. Become his luck.",win:j=>[["contact","work","s"],["legal",6],["money",j.amt||10000,0]]},
+	/* the big table (un 450+) */
+	judge:{un:450,n:"The Judge's Summer House",ic:"🏖️",sk:[3,1],min:1,max:2,base:40,days:4,txt:"A federal judge wants a summer house he cannot afford. {c} knows a seller who will take less, and a bank that will ask nothing.",win:j=>[["contact","law","s"],["legal",6],["rel",j.src,8]]},
+	airport:{un:450,n:"The Night Shift at LAX",ic:"✈️",sk:[1,3],min:2,max:3,base:45,days:3,txt:"The night shift at cargo terminal four changes on Monday. {c} can put three of our people on it before it does.",win:j=>[["contact","work","s"],["under",18],["tip",2]]},
+	war:{un:450,n:"The Peace Talks",ic:"🕊️",sk:[3,0],min:2,max:4,base:45,days:1,txt:"Two gangs are at war in {d} and the police are counting bodies on every corner. {c} asks us to put them at one table and send them home alive.",win:j=>[["trait","respect",3],["cool",6],["under",20]]},
+	gold:{un:450,n:"The Gold Courier",ic:"🥇",sk:[2,1],min:2,max:4,base:50,days:2,txt:"A courier carries gold bars from a refinery in {d} to the jewellers downtown in a car that looks like nothing. {c} knows the car.",win:j=>[["money",Math.round((j.amt||10000)*3/500)*500,1],["under",15]]},
+	/* the top (un 600+) */
+	general:{un:600,n:"The General's Shopping List",ic:"🎖️",sk:[3,2],min:1,max:2,base:45,days:10,txt:"A general in {p} wants night-vision goggles and a Swiss bank account. {c} has the goggles; we have the bank.",win:j=>[["contact","mil","w"],["ci",j.syn||"sinaloa",15],["money",Math.round((j.amt||10000)*3/500)*500,0]]},
+	fed:{un:600,n:"The Agent With a Mortgage",ic:"🕶️",sk:[3,1],min:1,max:1,base:50,days:3,txt:"A federal agent in the Los Angeles field office is three months behind on his mortgage. {c} knows his bank. Be the friend who pays it.",win:j=>[["contact","law","s"],["cool",4],["legal",-5]]},
+	ministers:{un:600,n:"The Minister's Daughter",ic:"🎓",sk:[3,2],min:1,max:2,base:40,days:6,txt:"A minister in {p} wants his daughter at a good university in California, and a quiet apartment, and nobody asking. {c} can arrange it if we pay the tuition.",win:j=>[["contact","pol","w"],["ci",j.syn||"sinaloa",10],["legal",4]]},
+	empire:{un:750,n:"The Old Man's Empire",ic:"👑",sk:[3,0],min:2,max:4,base:55,days:3,txt:"The old man who runs {f} is dying, and his sons will tear the empire apart. {c} says one of them would sell his brothers for a seat at our table.",win:j=>[["kill",j.f,"cmd"],["under",30],["trait","respect",3]]}};
+Object.assign(JK27,JK93);
+let JB93=0;
+{const _b=jBoard27;jBoard27=function(day){JB93=1;try{return _b.apply(this,arguments);}finally{JB93=0;}};}
+function newK93(i){const un=unName27(),V=G.v27,L=Object.keys(JK93).filter(k=>JK93[k].un<=un&&!V.off.some(x=>x.k===k&&x.st==="offer"));if(!L.length)return null;
+	return L[Math.floor(frac(G.seed,"jk93",Math.floor(G.t/30),i)*L.length)];}
+{let n93=0;const _o=jOffer27;jOffer27=function(k,o){try{if(JB93&&o&&o.quiet&&o.src&&!(JK27[k]||{}).ms){n93++;if(frac(G.seed,"js93",Math.floor(G.t),n93)<.65){const x=newK93(n93);if(x)k=x;}}}catch(e){}return _o.call(this,k,o);};}
+/* --- the storylines: 16 more goals that move with the real game --- */
+Object.assign(STY32,{
+	heist:{ic:"🎯",t:p=>"Pull a job the papers write about",f:()=>Math.min(100,v93Fix().hs.filter(h=>h.res!=="caught"&&h.s>=1).length*50)},
+	hq:{ic:"🏰",t:p=>"See the family hold a house the city fears",f:()=>Math.min(100,((G.v52||{}).own||[]).filter(o=>o.use!=="rent").length*50)},
+	mass:{ic:"⛪",t:p=>"Fill the family's pew at San Sepolcro",f:()=>Math.min(100,((G.v33||{}).went||[]).length*10)},
+	wed:{ic:"💒",t:p=>"Dance at a Virelli wedding",f:()=>Math.min(100,((G.v44||{}).wed||[]).length*100)},
+	abroad:{ic:"🌍",t:p=>"See the family open a city far from home",f:()=>Math.min(100,(cities43c().length-1)*50)},
+	stake:{ic:"🏗️",t:p=>"Put the family's money into the city's future",f:()=>Math.min(100,((G.proj||{}).stakes||[]).length*34)},
+	oath:{ic:"🩸",t:p=>"Stand beside men who swore the oath",f:()=>Math.min(100,Object.keys(G.made||{}).length*20)},
+	corners:{ic:"🧢",t:p=>"See Bone 17 own the corners",f:()=>Math.min(100,((G.sc24||{}).crews||[]).length*10)},
+	plug:{ic:"🤝",t:p=>"A deal with the cartel that lasts",f:()=>Math.min(100,(((G.v36||{}).ord)||[]).length*34)},
+	wash:{ic:"🧼",t:p=>`Wash ${money(p.m)} clean`,f:(n,p)=>Math.min(100,Math.round(Math.max(0,clean())/p.m*100))},
+	quiet:{ic:"🤫",t:p=>"A year with no open case against the family",f:()=>{try{const o=C17().cases.filter(c=>!c.closed).length;return clamp(100-o*25,0,100);}catch(e){return 0;}}},
+	fame:{ic:"🏆",t:p=>"Put the family in the Hall of Fame",f:()=>Math.min(100,Object.keys(((G.v79||{}).ach)||{}).length*5)},
+	feared:{ic:"🗡️",t:p=>"Make the street say the Virelli name quietly",f:()=>{try{return clamp(Math.round(repUnder().earned/4),0,100);}catch(e){return 0;}}},
+	away:{ic:"🧳",t:p=>"Take the family away from Los Angeles for a while",f:()=>Math.min(100,v93Fix().n.trip*50)},
+	board:{ic:"🕴️",t:p=>"A holding with a Head on every branch",f:()=>{let a=0,b=0;H35.forEach(h=>h.specs.forEach(s=>{if((G.own||[]).some(o=>o.spec===s)){b++;if((G.v35.br[s]||{}).head)a++;}}));return b?Math.round(a/b*100):0;}},
+	ledger:{ic:"🧾",t:p=>"Keep something on a man who could hurt us",f:()=>Math.min(100,(((G.v92||{}).ev)||[]).length*34)}});
+const STF93=["mass","wed","away","stake","wash","quiet","board","hq"],STC93=["heist","hq","oath","corners","plug","feared","fame","abroad","ledger"];
+{const _p=plot32;plot32=function(n){const P=_p.apply(this,arguments);try{const s=sl32(n);if(frac(G.seed,"sl93",n,s.st)<.5){const fam=!!who24(n).fam,L=fam?STF93:STC93;P.k=L[Math.floor(frac(G.seed,"sk93",n,s.st)*L.length)];}}catch(e){}return P;};}
+WANT32.push("a table at the best restaurant in Beverly Hills","to see Palermo before they die","a son who becomes a lawyer","a boat with their name on it","to be at Luis's right hand when it matters","a front of their own with a real sign","their mother to stop crying in church","one big score and a quiet life after","a box at the opera","the old house on Florence Avenue back","to be godfather to Luis's next grandchild","a name the newspapers spell right","their brother out of prison","a garden with lemon trees","to sit at the Council once");
+NEED32.push("a doctor for their mother","a car that does not break down","a lawyer who answers at night","a job for a cousin just off the plane","someone to tell the truth to","money for a daughter's wedding","a reason to stop drinking","a place to sleep that nobody knows","a priest who asks no questions","a debt forgiven","a week without a phone call","their name kept out of a file","a word from Nonna","a way out of a bad marriage","papers for a man they love");
+WHY32.push("a horse that did not lose","a sister who married the wrong man","a confession overheard","a ring that was never paid for","a shooting outside a christening","a car parked in front of the wrong house","a joke about a dead father","money lent at a funeral","a seat taken at Sunday dinner","a cousin who talked to a detective","a song sung at the wrong wedding","a dog that was poisoned","an apartment that went to someone else","a promise made in prison","a photograph that should not exist");
+/* --- the backgrounds: six hand-written sentences for a recruit, by where we found them --- */
+const BG93={
+	street:{open:["{n} came up on the corners of {d} before {he} was tall enough to see over the counter.","{n} learned the street the way other children learn the alphabet: one corner at a time, in {d}.","{n} was running packages for older boys in {d} at eleven and running the boys at seventeen.","Nobody in {d} remembers {n} as a child; they remember the bicycle {he} rode too fast and never lost.","{n} grew up three blocks from the corner {he} would one day hold, in {d}."],
+		home:["{His} mother cleaned offices downtown at night and prayed for {him} in the mornings.","{His} father left when {he} was four and came back once, to borrow money.","{He} shared a room with two brothers and a grandmother who kept a pistol in her sewing box.","The family moved four times in six years, always one step ahead of a landlord.","{His} older sister raised {him} and still calls every Sunday to ask if {he} has eaten."],
+		how:["Bone 17 found {him} when {he} held a corner alone for a week after its crew was arrested.","A lieutenant noticed that {he} counted money faster than anyone and lost none of it.","{He} came to us after a rival crew beat {his} cousin and nobody else would answer it.","{He} asked for work at the family pizzeria and was given a broom first, and patience.","{He} was brought in by a friend who vouched for {him} with his own name."],
+		skill:["{He} can read a street like a weather report: who is new, who is nervous, who is a cop.","{He} drives the back streets of South Los Angeles without a map and without the lights on.","{He} has never been caught holding anything, which on the corner is a kind of genius.","{He} remembers faces for years, and the names that go with them.","{He} talks to the old women on the block, and the old women tell {him} everything."],
+		habit:["{He} wears the same cross {his} mother gave {him} at {his} first communion.","{He} buys lottery tickets every Friday and gives the winnings to the church.","{He} never sits with {his} back to a door, even at Sunday dinner.","{He} does not drink, which the others find suspicious and Luis finds useful.","{He} keeps a notebook of debts owed to {him}, and forgives most of them."],
+		now:["To Bone 17, {n} is the kind of soldier who makes a corner quiet.","{n} wants more than a corner, and is patient enough to wait for it.","On the street they say {n} is going somewhere; {he} only says {he} is going home.","{n} answers to Luis Virelli and has not yet given him a reason to doubt it.","{n} will be a lieutenant one day if the street lets {him} live that long."]},
+	prison:{open:["{n} did seven years in Chino and came out knowing more people than when {he} went in.","{n} learned patience in a cell in Lancaster, and other things in the yard.","{n} went into Folsom a boy with a temper and came out a man with a plan.","{n} spent {his} twenties in a state prison and does not waste a minute of {his} thirties.","{n} was the youngest man on {his} tier at Corcoran and nobody ever touched {him}."],
+		home:["{His} mother wrote to {him} every week, and {he} kept every letter.","The family stopped visiting after the second year; only a cousin came, and brought cigarettes.","{He} has a daughter {he} met for the first time through glass.","{His} father did time before {him}, in the same prison, and left a name behind.","{He} grew up in {d}, where half the men on the block had been inside."],
+		how:["A made man who shared {his} yard sent word to Luis: this one keeps his mouth shut.","{He} carried messages for the family inside for three years without being asked to.","{He} came to us the week {he} got out, with nothing but a phone number and a debt to repay.","Luis paid for {his} lawyer at the parole hearing and never mentioned it again.","{He} protected a Virelli cousin inside, and the family does not forget that."],
+		skill:["{He} knows how a guard thinks, which door sticks, and what a shift change looks like.","{He} can make a weapon out of almost anything and almost never needs to.","{He} has friends in every prison in California and they still answer {his} letters.","{He} reads people the way the old men in the yard taught {him}: hands first, eyes last.","{He} can wait in silence for hours, which most men cannot do for ten minutes."],
+		habit:["{He} still eats fast with an arm around the plate.","{He} wakes at five every morning, without an alarm, and makes {his} bed.","{He} reads every newspaper front to back, because inside there was nothing else.","{He} counts the exits of every room {he} walks into.","{He} sends money every month to a man still inside, and does not say why."],
+		now:["{n} will never go back, and everyone who works with {him} knows it.","To the family, {n} is proof that the oath holds even behind walls.","{n} owes Luis a debt and is quietly paying it off.","Parole thinks {n} works in a warehouse; in a way, {he} does.","{n} keeps {his} head down and {his} hands clean, at least where anyone can see."]},
+	italy:{open:["{n} was born in a village above Palermo where everyone has the same three surnames.","{n} came over from Naples with one suitcase and a letter of introduction to Nonna.","{n} grew up in Corleone and learned early that some questions are not asked.","{n} worked the docks of Gioia Tauro before an uncle decided {he} was wasted there.","{n} arrived in Los Angeles speaking four words of English and seventeen dialects."],
+		home:["{His} grandmother still writes to {him} in a hand nobody else can read.","{His} father was a fisherman and {his} uncle was something else, and the family never spoke of the difference.","{He} sends money home every month for a sister who will not ask where it comes from.","{He} grew up in a stone house with eleven cousins and one bathroom.","{His} mother lit a candle to San Sepolcro the day {he} left and has not let it go out."],
+		how:["Nonna asked for {him} by name, and Nonna is not refused.","An old friend of the family in Sicily sent {him} with a message for Luis that only Luis has read.","{He} came to work in the kitchens of the family pizzeria and never went back to the kitchens.","A cousin married into the Virellis, and {he} came to the wedding and stayed.","{He} was sent across the ocean after trouble at home, and the trouble did not follow."],
+		skill:["{He} cooks like a grandmother and keeps accounts like a banker.","{He} speaks the old language at the old tables, and the old men trust {him} for it.","{He} knows how things are done in Sicily, which is how they should be done here.","{He} can sit through a three-hour dinner and remember every word said at it.","{He} handles a shotgun as if {he} had grown up hunting boar, because {he} had."],
+		habit:["{He} goes to Mass every Sunday and confession every month, and leaves things out of both.","{He} drinks one glass of wine at dinner and never a second.","{He} complains about American coffee every morning and drinks three cups.","{He} still crosses {himself} when {he} passes a church, even in a car.","{He} keeps a photograph of {his} village in {his} wallet, behind the money."],
+		now:["To La Cattedrale, {n} is the old world at the new table.","{n} would die for Nonna, and has said so to her face.","{n} hopes one day to be made, and does not hurry anyone.","{n} answers to Luis Virelli as {his} father answered to the men before him.","{n} misses the sea and does not miss anything else."]},
+	dom:{open:["{n} grew up in Washington Heights between a bodega and a barbershop, and learned business in both.","{n} came from Santo Domingo with a cousin's address and a baseball glove.","{n} was a promising shortstop until a knee, and a street, decided otherwise.","{n} ran numbers in the Heights for a man who later went to prison and left {him} the book.","{n} speaks Spanish like the capital and English like the Bronx."],
+		home:["{His} mother runs a beauty salon and knows more about the neighbourhood than the police.","{He} has six brothers and a grandmother who rules them all from a rocking chair.","{His} father drives a gypsy cab and has never asked what {his} son does.","{He} grew up in an apartment where the music never stopped and the door was never locked.","{His} family sends {him} rum at Christmas and a list of cousins who need work."],
+		how:["Emilio's people sent {him} west with a recommendation and a warning.","{He} came to Los Angeles for a cousin's wedding and was offered a job at the reception.","{He} moved product from the Heights to the West Coast before anyone asked {him} to move it for us.","Luis met {him} at a card game and lost on purpose to see how {he} would win.","{He} was introduced through the Dominican connections and vouched for by three of them."],
+		skill:["{He} can move money through a remittance shop so that nobody can follow it.","{He} has cousins in every port of the Caribbean.","{He} is calm under fire in a way that unsettles everyone near {him}.","{He} can talk to anybody, which is rarer than it sounds and more useful.","{He} drives as if the road were a baseball diamond: fast, then very fast."],
+		habit:["{He} plays dominoes every Saturday and cheats only when losing.","{He} wears a gold chain that was {his} grandfather's.","{He} watches every Yankees game, even the ones on the radio.","{He} cooks for the whole crew on Fridays: rice, beans, and opinions.","{He} has never been late to anything in {his} life."],
+		now:["To Bone 17, {n} is a bridge to the East and the islands.","{n} wants to bring two brothers over and will work until {he} can.","{n} is loyal to Luis and fond of nobody else.","{n} answers to Luis Virelli and to {his} grandmother, in that order on weekdays.","{n} plans to open a barbershop one day, a real one."]},
+	vets:{open:["{n} did two tours in the desert and came home to a country that did not know what to do with {him}.","{n} was a Marine at Camp Pendleton and kept the haircut and the discipline.","{n} served in the Army, drove convoys, and learned what roadside bombs do to the men in the first truck.","{n} came out of the service with a medal, a bad back and no plan.","{n} was a military policeman, which makes {him} the only man in the crew who has worn a badge."],
+		home:["{His} wife left during {his} second tour; {his} daughter writes to {him} sometimes.","{He} grew up in {d} and joined up to get out of it.","{His} father was a veteran too, of a different war, and never talked about it either.","{He} lives alone in an apartment so clean it looks unlived in.","{His} mother keeps {his} uniform in plastic in a wardrobe and shows it to visitors."],
+		how:["A cousin at the VA hall pointed {him} out to us: steady hands, no work, a debt.","{He} answered an advertisement for a security job at a club, and the club was ours.","{He} pulled two of our men out of a burning car on the 110 and refused the reward; we hired {him} instead.","Luis needed someone who could plan, and {he} needed someone who would listen.","{He} came through a friend from {his} unit who already worked for the family."],
+		skill:["{He} plans every job like an operation: routes, fallbacks, timings.","{He} shoots better than anyone in the family and wishes {he} did not have to.","{He} can strip and clean any weapon blindfolded, and has.","{He} keeps calm when everyone else shouts, and men follow calm.","{He} can drive anything with wheels or tracks."],
+		habit:["{He} runs five miles every morning, rain or not.","{He} does not sleep more than four hours and does not complain about it.","{He} keeps {his} boots polished and {his} mouth closed.","{He} visits the veterans' cemetery once a month and stands there for an hour.","{He} drinks too much on one day a year and nobody asks which day."],
+		now:["To the family, {n} is the man you send when it has to work the first time.","{n} wants order more than money, and finds more of it here than at home.","{n} answers to Luis Virelli the way {he} once answered to a captain.","{n} has never been caught and never intends to be.","{n} would make a fine Head of Security for any house the family owns."]},
+	defect:{open:["{n} wore the colours of a rival gang for nine years before {he} wore ours.","{n} walked away from {his} old crew the night they asked {him} to hurt a child.","{n} came over from the other side with a list of names and a reason to hate them.","{n} was a rising name in a rival set until a jealous lieutenant made {him} a target.","{n} left {his} old gang with three bullets in {him} and one in a former friend."],
+		home:["{His} family still lives on the rival side of {d} and pretends not to know {him}.","{His} mother begged {him} to leave the old gang and has not forgiven {him} for joining a new one.","{He} has a younger brother still running with the old crew, and that worries everyone.","{He} grew up in the territory {he} now helps us take.","{He} has a son {he} sees on Sundays, under a judge's eye."],
+		how:["{He} came to a Bone 17 lieutenant with information that saved three of our corners.","{He} asked for protection and offered work in return.","{He} was tested for a year before anyone told {him} a real address.","Luis met {him} in a parked car with two men in the back seat, and liked {his} answers.","{He} came over during a war and helped end it faster."],
+		skill:["{He} knows the rival gang's routes, stashes and habits better than they do.","{He} can tell a cop from a rival from a civilian in a single glance.","{He} has nothing to lose and acts like it, which can be useful.","{He} knows which of {his} old friends can be bought and for how much.","{He} is good with people who are scared, because {he} has been scared."],
+		habit:["{He} changes the route home every night.","{He} has covered {his} old tattoos with new ones, and some show through.","{He} sleeps with the lights on and a pistol under the pillow.","{He} does not eat food {he} did not see cooked.","{He} never says the old gang's name out loud."],
+		now:["The family trusts {n} a little more each month, which is to say carefully.","{n} wants to prove {he} was right to change sides.","To the old crew, {n} is a traitor; to Bone 17, a key.","{n} answers to Luis Virelli and checks over {his} shoulder while doing it.","{n} knows the price of leaving and has already paid it once."]},
+	family:{open:["{n} is a Virelli cousin twice removed, which at Sunday dinner counts as close.","{n} grew up at the end of Nonna's table, close enough to hear and young enough to be ignored.","{n} is the son of a cousin who married well and spent badly.","{n} has been at every Virelli wedding, funeral and christening since {he} could walk.","{n} is family, which in this house means both a blessing and an instruction."],
+		home:["{His} mother is Nonna's niece and reminds everybody of it.","{He} grew up in a house in {d} with a picture of San Sepolcro in every room.","{His} father ran a shop that the family bought when it was failing.","{He} has three sisters who all expect {him} to look after them.","{He} spent summers in Sicily with the grandparents and came back with the accent."],
+		how:["{He} asked in at Sunday dinner, and Nonna said yes before Luis could say anything.","{He} started at the pizzeria, as everyone in the family does.","{His} father asked Luis to make a man out of {him}.","{He} proved {himself} the night of a fire at one of our fronts.","{He} was always going to be in the family business; the only question was which part."],
+		skill:["{He} knows every family secret worth keeping and keeps them.","{He} can host a dinner for forty and remember who must not sit next to whom.","{He} has a way with the old men that the young men envy.","{He} is good with books, numbers and lies told by accountants.","{He} learned to shoot from an uncle and to cook from Nonna, and prefers the cooking."],
+		habit:["{He} kisses Nonna's hand every Sunday, the way the old men do.","{He} remembers every birthday in the family, which is a full-time job.","{He} carries a rosary that belonged to a great-aunt {he} never met.","{He} argues about football with anyone, about the family with no one.","{He} drinks espresso standing up, like {his} grandfather."],
+		now:["To the family, {n} is blood, and blood comes first.","{n} hopes to be made one day and knows exactly whose word decides it.","{n} would never betray the family and would never be forgiven if {he} did.","{n} answers to Luis Virelli as a cousin and as a soldier.","{n} is part of the next generation the family is quietly building."]}};
+function bg93(n){const R=(G.recruits||{})[n];if(!R)return null;const P=BG93[R.src];if(!P)return null;const f=first22(n).replace(/[“”"]/g,""),r=k=>P[k][Math.floor(frac(G.seed,"bg93",n,k)*P[k].length)];
+	let d="South Los Angeles";try{const x=DISTRICTS.find(x=>x.id===R.home)||DISTRICTS[Math.floor(frac(G.seed,"bgd93",n)*DISTRICTS.length)];if(x)d=x.n;}catch(e){}
+	const pr=pro93(n);let t=["open","home","how","skill","habit","now"].map(r).join(" ").split("{n}").join(f).split("{d}").join(d);["He","His","he","his","him"].forEach(k=>t=t.split("{"+k+"}").join(pr[k]));return t.split("{himself}").join(g93(n)?"herself":"himself");}
+{const _b=bg76;bg76=function(n){try{if(!BIO25[n]&&!BIO32[n]){const t=bg93(n);if(t)return t;}}catch(e){}return _b.apply(this,arguments);};}
+/* ===== end v93 ===== */
 
 
 
@@ -31480,6 +31933,27 @@ h3.tt82 .ic82w{margin-left:auto;display:inline-flex;gap:6px}
 .eh92{overflow:hidden;padding:8px 10px;border-radius:10px;border:1px solid rgba(216,180,90,.35);background:rgba(0,0,0,.3)}
 .eh92 h4{margin:0 0 6px}.eh92>div{display:flex;flex-direction:column;padding:3px 0;border-bottom:1px solid rgba(216,180,90,.15)}.eh92 b{font-size:12px}.eh92 i{font-style:normal;font-size:11px;color:#c9b48a}.eh92 .ok b{color:#b8e08a}.eh92 .bad b{color:#ff9c88}
 /* end v92c css */
+/* v93: personal quests, more contracts, storylines and backgrounds */
+.ch93{margin:0 2px;padding:2px 9px;border-radius:10px;border:1px solid rgba(216,180,90,.45);background:rgba(0,0,0,.3);color:#efe4cc;font-size:12px;cursor:pointer}
+.ch93.on{background:#8a6a24;border-color:#e3c46e;color:#fff}
+.q93{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:12px;min-height:300px}
+.ql93{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));grid-auto-rows:46px;align-content:start;gap:5px;overflow:hidden}
+.ql93.d1{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));grid-auto-rows:40px}.ql93.d2{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));grid-auto-rows:34px}
+.qr93{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:7px;padding:3px 8px;border-radius:9px;border:1px solid rgba(216,180,90,.35);background:rgba(0,0,0,.32);color:#efe4cc;cursor:pointer;min-width:0}
+.qr93 svg,.qr93 .b19{flex:none}.qr93 div{min-width:0}.qr93 b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qr93 i{display:block;font-style:normal;font-size:11px;color:#c9b48a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qr93 em{font-style:normal;font-size:11px;color:#e3c46e;white-space:nowrap}
+.qr93.on{border-color:#e3c46e;background:rgba(120,90,30,.45)}.qr93.done{opacity:.8}.qr93.failed{opacity:.6}.qr93.failed em{color:#ff8a72}
+.qd93{overflow:hidden;padding:12px 16px;border-radius:12px;border:1px solid rgba(216,180,90,.45);background:rgba(0,0,0,.38);color:#efe4cc}
+.qh93{display:flex;gap:12px;align-items:center}.qh93 h3{margin:0;font-size:20px;color:#f3dfa6}.qh93 p{margin:3px 0 0;font-size:12.5px;color:#c9b48a}
+.qi93{font-size:14px;line-height:1.45;margin:10px 0}
+.qs93{list-style:none;padding:0;margin:0 0 10px}.qs93 li{display:flex;align-items:center;gap:8px;padding:6px 8px;margin:3px 0;border-radius:8px;background:rgba(255,255,255,.04);font-size:13px}
+.qs93 li.cur{background:rgba(120,90,30,.35);border:1px solid rgba(227,196,110,.5)}.qs93 li.done{opacity:.75}.qs93 li span{flex:1}
+.pb93{display:inline-block;width:130px;height:8px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}.pb93 i{display:block;height:100%;background:#8fbf4a;transform-origin:left}
+.qs93 small{font-size:11.5px;color:#e3c46e;min-width:60px;text-align:right}
+.qd93 h4{margin:8px 0 6px;font-size:12px;letter-spacing:.08em;color:#e3c46e}
+.qe93{display:grid;grid-template-columns:1fr 1fr;gap:6px}.qe93 div{padding:6px 9px;border-radius:8px;border:1px solid rgba(216,180,90,.3);background:rgba(0,0,0,.25)}
+.qe93 b{display:block;font-size:12.5px}.qe93 i{font-style:normal;font-size:11.5px;color:#c9b48a}.qe93 div.on{border-color:#8fbf4a;background:rgba(80,110,40,.45)}
+/* end v93 css */
 
 
 </style>

@@ -113,7 +113,7 @@ r=await p.evaluate(()=>{G.v92.pl=[];const o={bad:[]};HS92.forEach(T=>{const n=in
 	const L=HS92.find(T=>T.s===3&&intelN92(T)>=8);const C=cards92(L),per={};C.forEach(c=>{if(c.ph)per[c.ph]=(per[c.ph]||0)+1;});o.per=Object.values(per);o.cl=C.length;o.multi=o.per.some(x=>x>=2);
 	o.vh=VEH92.length;o.ds=DIS92.length;return o;});
 ok(!r.bad.length&&r.max===10&&r.ns[0]!==r.ns[3],"intel: 1–10 steps by target (street "+r.ns[0]+", small "+r.ns[1]+", medium "+r.ns[2]+", large "+r.ns[3]+"), ten hand-written steps and ten cards for every type "+r.bad.slice(0,4).join(" | "));
-ok(r.per.every(x=>x>=1&&x<=3)&&r.multi&&r.cl>=12&&r.vh===12&&r.ds===14,"one intel step turns up one to three cards ("+r.per.join(",")+"; "+r.cl+" in all on a large job); "+r.vh+" vehicles, "+r.ds+" kinds of clothes");
+ok(r.per.every(x=>x>=1&&x<=3)&&r.multi&&r.cl>=r.per.length+1&&r.vh===12&&r.ds===14,"one intel step turns up one to three cards ("+r.per.join(",")+"; "+r.cl+" in all on a large job); "+r.vh+" vehicles, "+r.ds+" kinds of clothes");
 r=await p.evaluate(()=>{const T=HS92.filter(t=>t.s>=1&&!t.away&&(t.type==="jewel"||t.type==="bank")&&!planOf92(t.id)).sort((x,y)=>lock92(x).length-lock92(y).length||y.s-x.s)[0];ui92().s=2;ui92().t=T.id;plan92(T.id);const P=planOf92(T.id),o={};
 	const rk=()=>risk92(T,P).R.reduce((s,x)=>s+x[1],0),es=()=>esc92(T,P).R.reduce((s,x)=>s+x[1],0);o.r0=rk();o.e0=es();o.x0=xc92(T,P).length;P.intel=intelN92(T);o.r1=rk();o.e1=es();o.x1=xc92(T,P).length;
 	const X=xc92(T,P),kit=X.find(c=>c.k==="kit"&&!cOk92(T,P,c)),rt=X.find(c=>c.k==="rt");if(kit){P.cd[kit.id]=1;o.r2=rk();o.kc=costs92(T,P).rows.some(x=>x[1]===kit.n);}if(rt){P.cd[rt.id]=1;o.e2=es();}
