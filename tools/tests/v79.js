@@ -61,7 +61,7 @@ ok(r.has&&r.gone,"an early prisoner shows on Cells, and the block goes when nobo
 
 /* 4. Missions: eight sub-tabs in the owner's order, each its own page */
 r=await p.evaluate(()=>({m:MERGE26.missions.map(x=>x[0]).join(","),jobs:MERGE26.missions.find(x=>x[0]==="Jobs")[1].join(","),all:MERGE26.missions.map(x=>x[1].length).join("")}));
-ok(r.m==="The Path,Chapters,Conquest,Master Plans,Quests,Goals,Hall of Fame,The Ledger,Jobs","Missions reads "+r.m);ok(r.jobs==="Raids,Heists"&&/^1111.1112$/.test(r.all),"Jobs holds Raids and Heists (v96: Contracts moved to Quests); every other sub-tab is one page "+r.all);
+ok(r.m==="The Path,Chapters,Conquest,Master Plans,Quests,Goals,Hall of Fame,The Ledger,Jobs","Missions reads "+r.m);ok(r.jobs==="Raids,Heists,Jail Breakout"&&/^1111.1113$/.test(r.all),"Jobs holds Raids, Heists and Jail Breakout (v96: Contracts moved to Quests; v99: Jail Breakout); every other sub-tab is one page "+r.all);
 for(const s of ["The Path","Chapters","Conquest","Master Plans","Goals","Hall of Fame","The Ledger","Raids","Heists","Now"]){await go("missions",s);r=await p.evaluate(()=>{const v=$("#v-missions");return {on:v.classList.contains("on"),len:v.innerText.length,tiles:v.querySelectorAll(".tl26").length};});ok(r.on&&r.len>200&&(await over())<=2,"Missions › "+s+" draws and fits one view");}
 /* the Path: the road, the chapter's rows, the HOW box — nothing else */
 await go("missions","The Path");

@@ -957,3 +957,8 @@ Four sub-tabs: Streets (one district at a time) · Who's Who (one roster) · Rel
 - **Legal:** what goals, the Path, plans, chapters, the Hall of Fame, quests and tasks add to Legal counts 40%.
 - **Interest:** family and connections in the picker are green (interest 60+, or convinced) or orange (needs convincing, with the %). 🤝 CONVINCE: a talk (interest +10, +4 a charisma point of Luis over 5, free), a gift (+25; $5,000 family, $10,000 a connection; opinion +2 either way), a promise (+40: the next ask must be accepted and done — kept loyalty +3, broken = the loss again). Convinced = green for 60 days; a failed way waits 7 days.
 
+
+## v101 — the tree keeps its place, the Organigram fills its panel, the calm tree header  [DECIDED 2026-12-07, Session 48]
+- The family tree's scroll survives a refit, a click and a redraw while the zoom is unchanged (`SC101` / `keep101`).
+- The tree header: title · ribbon · − % ＋ ⤢ ⛶ on one line (`calm101`); the counts sit in the title's tip, the wheel hint in ⤢'s tip.
+- The Organigram (`.lr100.v101`): seats 205 px (the Pope 215), branches three across in the widest column, made men in at most two columns of five, ＋N (`[data-mo101]`) opens Made Men (`V101.mm` = 10).

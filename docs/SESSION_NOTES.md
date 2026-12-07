@@ -1431,3 +1431,16 @@ The owner sent 13 pictures, then one more message about the orange rows. What ch
   - The map-window and timing failures under load (v32, v40, v41, v41b, v47, v51, v53, v80, v91) pass alone.
   - Older tests that fail the same way on v99, so not caused by v100 (they still describe an earlier page): v31 (its table check), v37 (the lieutenant picker list), v39 (Streets' tiles since v82), v66 (Recruiting's tile count), v70 (the pinned Path card), v76 (the Heists board since v94), v79 (the Jobs sub-tabs since v99's Jail Breakout). Worth bringing in line in a later session.
   - `dup.js` says 0; `reach.js` lists nothing from v100.
+
+## Session 48 — v101: the tree stays where it is dragged, the Organigram fills its panel, a calm tree header (2026-12-07)
+
+The owner's three pictures, then a review of the whole file against the golden rules (the review is in the chat, not built).
+
+- **The family tree snapped back:** every click (the one that ends a drag too) refits the page, and the refit briefly changed the tree box's height, which threw its scroll back. A new day's redraw rebuilt the tree at the start. Now the last place the tree was dragged to is kept across a refit, a click and a redraw, as long as the zoom has not changed (`SC101`, `keep101` through the `fit71`, `zApply53` and `fy53` wrappers). ⤢ FIT still shows the whole tree.
+- **The Organigram was tiny:** with many made men the made-men column (two cards across, eight down) set the chart's height, so the whole chart was drawn at 67% and the branches floated in empty space. Now:
+  - the seats are larger (portrait 64 × 76, name 19 px, the description 13 px);
+  - the branches stand three across and take the widest column;
+  - the made men stand in at most two columns of five; beyond ten, a ＋N box opens Family & Crew › La Cattedrale › Made Men;
+  - the chart fills the panel (97% wide, 83% high in a new game; the zoom stays above 0.8 with sixteen made men).
+- **The tree's header:** the title, the ribbon, then one small zoom group at the right of the same line: − % ＋ ⤢ ⛶. Gone: 1:1, the "wheel: zoom · drag: move" hint (now in ⤢'s tip) and the "32 living · 0 in the business" line (now in the title's tip). Full screen reads ⛶ / ✕.
+- **Tests:** new `tools/tests/v101.js` (21 checks). Brought in line: `v81` (full screen reads ✕), `v98` (no wheel hint), `v79` (Jobs holds Raids, Heists and Jail Breakout since v99). Green alone: v100, v75, v53, v89, v45b, v43c, v79; `dup.js` says 0.

@@ -53,7 +53,7 @@ r=await p.evaluate(()=>{const P=G.fam22.p,rows={};$$("#v-crew .tree22 .pc22").fo
 ok(r.rows>=3&&r.same,"every row of the tree stands on one line ("+r.rows+" rows)");ok(r.gen,"a row holds one generation of the blood line");ok(/ELDERS.*PARENTS.*OUR GENERATION/.test(r.bands),"the rows are named ("+r.bands+")");ok(await over()<=2,"the Family page is one view");
 r=await p.evaluate(async()=>{$("#v-crew [data-fs81]").click();await new Promise(z=>setTimeout(z,500));const w=$("#v-crew .tw22.fy53").getBoundingClientRect(),zc=$("#v-crew .zc53").getBoundingClientRect();const a={w:Math.round(w.width),h:Math.round(w.height),in:zc.right<=innerWidth+2&&zc.bottom<=innerHeight+2,top:getComputedStyle($("#top")).visibility,txt:$("#v-crew [data-fs81]").textContent};
 	document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}));await new Promise(z=>setTimeout(z,400));a.left=!document.body.classList.contains("fs81b")&&!$("#v-crew .tw22.fy53").classList.contains("fs81");return a;});
-ok(r.w===2560&&r.h===1294&&r.in&&r.top==="hidden","⛶ FULL SCREEN lays the tree over the whole window and the whole tree fits ("+r.w+"×"+r.h+")");ok(r.left&&/LEAVE/.test(r.txt),"Esc leaves the full screen");
+ok(r.w===2560&&r.h===1294&&r.in&&r.top==="hidden","⛶ FULL SCREEN lays the tree over the whole window and the whole tree fits ("+r.w+"×"+r.h+")");ok(r.left&&/LEAVE|✕/.test(r.txt),"Esc leaves the full screen");
 r=await p.evaluate(async()=>{const b=$('#v-crew [data-sp53="Luis Virelli"]');if(!b)return {};b.click();await new Promise(z=>setTimeout(z,500));return {on:$("#modal").classList.contains("on"),tx:$("#modal").innerText.slice(0,200)};});
 ok(r.on&&/Luis/.test(r.tx||""),"Luis has his ＋ PARTNER box on the tree, and it opens the spouse picker");await closeAll();
 

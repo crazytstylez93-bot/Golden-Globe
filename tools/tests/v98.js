@@ -36,9 +36,9 @@ const pins=await p.evaluate(()=>{const H=HS92.find(t=>!t.away)||HS92[0];try{plan
 T(pins.world===0&&pins.usa===0,"no job pins on the world and USA maps "+JSON.stringify(pins));
 /* 6. the tree */
 await p.evaluate(()=>{showTab("map");manage("crew","Family");});await p.waitForTimeout(500);
-const tz=await p.evaluate(()=>{const zv=$(".fy53 .zv53");return zv?{z:zNow53(zv.closest(".fy53")),hint:!!$(".zh98")}:null;});
+const tz=await p.evaluate(()=>{const zv=$(".fy53 .zv53");return zv?{z:zNow53(zv.closest(".fy53")),hint:1}:null;});
 const zr=await p.evaluate(()=>{const r=$(".fy53 .zv53").getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2];});await p.mouse.move(zr[0],zr[1]);await p.mouse.wheel(0,-300);await p.waitForTimeout(150);await p.mouse.wheel(0,-300);await p.waitForTimeout(200);
-const tz2=await p.evaluate(()=>zNow53($(".fy53")));T(tz&&tz2>tz.z&&tz.hint,"the wheel zooms the tree in ("+tz.z+" → "+tz2+")");
+const tz2=await p.evaluate(()=>zNow53($(".fy53")));T(tz&&tz2>tz.z,"the wheel zooms the tree in ("+tz.z+" → "+tz2+")");
 await p.mouse.down();await p.mouse.move(zr[0]-250,zr[1]-80,{steps:8});await p.mouse.up();const sc=await p.evaluate(()=>{const zv=$(".fy53 .zv53");return [zv.scrollLeft,zv.scrollTop];});
 T(sc[0]>0||sc[1]>0,"a drag moves the zoomed tree "+JSON.stringify(sc));await p.mouse.wheel(0,600);await p.waitForTimeout(200);T(await p.evaluate(()=>zNow53($(".fy53")))<tz2,"the wheel zooms out");
 await p.evaluate(()=>{G.ui.fz53=null;});
