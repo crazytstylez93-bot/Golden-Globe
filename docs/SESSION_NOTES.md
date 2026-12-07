@@ -1312,3 +1312,7 @@ The owner answered the nine open points of Session 35: **yes to all** — the ga
 - **Tests:** `v91.js` (all pass), `place.js` 0, `dup.js` 0; the battery (see the close-out line).
 - **Left for later** (in GENERATION.md): kilo triggers, gangs' deals, the rival gang's arrival, ring colours, more cities per country.
 - Session 42, battery for v91: 72 tests, four at a time. v40, v84, v86 failed only under the load and pass alone; v80 counted 24 road destinations, but v90 made Santa Ana a conquest city (25): the test now counts `dests80()`. Everything else passes.
+
+### Session 42 — v92 the heists
+- **Built:** 152 hand-written targets (four sizes, LA and abroad, 15 kinds with their own intel steps and ?? jobs); the heist page (list · board · costs); intel phases; weapons, disguises, the getaway (drivers trained, measures bought); GO; the chase (run or fight); prison and the one who talks; the haul room and the fences; Needs you; the Codex search; the city page's Jobs tab shows the city's targets.
+- **Tests:** `v92.js` (all pass); `v76.js` checks the new Heists page instead of the old job cards; v71, v77, v78, v79, v91 pass.

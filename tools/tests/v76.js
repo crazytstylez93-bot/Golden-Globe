@@ -52,11 +52,11 @@ ok(r,"a filled chair opens the person page");
 
 /* job cards */
 await go("missions","Jobs","Heists");
-r=await p.evaluate(()=>{const v=$("#v-missions"),c=[...v.querySelectorAll(".jc76")];return {n:c.length,ring:c.every(x=>x.querySelector(".r62")),btn:c.every(x=>x.querySelector(".jb76 button")),hid:[...v.querySelectorAll("table[data-j76]")].every(t=>(t.closest(".tw")||t).style.display==="none"),sc:v.scrollHeight<=v.clientHeight+2};});
-ok(r.n>0&&r.ring&&r.btn&&r.hid,"heists on offer are cards with a risk ring and their PLAN IT button ("+r.n+")");ok(r.sc,"the Heists page fits one view");
+r=await p.evaluate(()=>{const v=$("#v-missions");return {hs:!!v.querySelector(".hs92"),n:v.querySelectorAll("[data-t92]").length,sc:v.scrollHeight<=v.clientHeight+2};});
+ok(r.hs&&r.n>0,"the Heists page is v92's board: targets, the board, the costs ("+r.n+" targets)");ok(r.sc,"the Heists page fits one view");
 await p.screenshot({path:'shots/v76_heists.png'});
-r=await p.evaluate(async()=>{const b=[...document.querySelectorAll("#v-missions .jc76 .jb76 button")].find(x=>!/lock|\br\b/.test(x.className))||document.querySelector("#v-missions .jc76 .jb76 button");b.click();await new Promise(r=>setTimeout(r,400));const on=$("#modal").classList.contains("on")||G.ui.tab!=="missions"||!!document.querySelector("#toast.on,#toast:not(:empty)");$("#modal").classList.remove("on");return on;});
-ok(r,"the button on a card still does its work");
+r=await p.evaluate(async()=>{const b=document.querySelector("#v-missions [data-pk92]");if(!b)return !!document.querySelector("#v-missions [data-sc92],#v-missions .bad");b.click();await new Promise(r=>setTimeout(r,300));return (G.v92.pl||[]).length>0;});
+ok(r,"the button on the board still does its work");
 
 /* Holdings folds */
 await go("ops","Business","Holdings");

@@ -195,7 +195,7 @@ Sketches: `docs/reference/sketches/s36_vacation_window.jpg` (the window) and `s3
 - Guards with gear on every building; GUARD ALL / STAND DOWN per city (war box, district card, Needs you, the file), the bill first, a priority, a war seal, a front earns less at war.
 - The fleet in the files (vehicles left, destinations right, room by size; safe houses: escape cars) and 🚨 EMERGENCY. No lines on the LA map.
 
-## The road ahead — v92 personal quests and the heist overhaul (owner, Session 42) — next
+## The road ahead — v92 the heist overhaul ✅ built in Session 42 · v93 personal quests — next
 - The plan is in `docs/DECISIONS.md` › Session 42: a personal quest for every new made man, holding head and branch position holder; heists from about $15,000 to about $325 million, the target in the middle and what it needs around it, the costs on the right, intel in phases that narrows the payout and the risk and opens ?? job cards, GO with cost · time · chance, the escape popup (drivers and lookouts placed beforehand, the weapon loadout, disguises), fight or give up in a chase.
 
 ## The road ahead — v91 the living world (owner, Sessions 41–42) ✅ built in Session 42
@@ -213,6 +213,12 @@ Sketches: `docs/reference/sketches/s36_vacation_window.jpg` (the window) and `s3
 - **Families to marry:** parish families (Italian-born grandparents, mixed parents, children either way), cousins in Italy met on a trip or through an HQ there, Nonna's list; meeting events (Mass, San Gennaro, christenings, wakes, the social club, the festa) on the calendar, each with its popup.
 
 ## Open points — check these first
+
+**Session 42 — v92 the heists (check in the game)**
+- [ ] **The page:** Missions › Jobs › Heists: the list left (four sizes, LA / abroad), the board in the middle, the costs right with the total. The look you meant?
+- [ ] **Intel:** a medium job has 3 phases, a large one 5; each narrows the payout, lowers the risk 3 points and turns a ?? into a job. Enough phases?
+- [ ] **The chase:** run (nobody dies, half the bags) or fight (65% of the bags, but people may be hurt or killed). Only a man who talks brings a case. Right balance?
+- [ ] **Fences:** jewels 55%, art 70%, gold 30%, goods 40%, bonds 50%, guns 45%, plants 45%, product 40%; 10 points less after 60 days [PROPOSED]. OK?
 
 **Session 42 — v91 the living world (check in the game)**
 - [ ] **Locals:** open a city page (Naples, Tokyo…) › 👥 People: twelve locals with names of the country, a job and a street; click one (six sentences, 🍷 MEET $2,450, opinion +8). Enough, or more per city?

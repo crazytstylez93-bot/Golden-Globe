@@ -28341,8 +28341,8 @@ function tab91(n,t){const C=city90(n),U=C.units,q=C.q,col=colour91(n),row=(i,l,v
 		return `<div class="tl91">${sl?Object.entries(sl).filter(([k,v])=>v>0&&BKIND[k]).map(([k,v])=>row(BKIND[k].ic||"🏠",BKIND[k].n,own.filter(o=>o.k===k).length+" / "+v)).join(""):row("🗺️","Districts",U.length)}</div><p class="small">🏗️ BUILD HERE opens the place on the map with its build panel.</p>`;}
 	if(t==="off"){const S=W2.bribes.filter(b=>b.scope==="c:"+n||b.scope==="y:"+C.ctry||U.some(u=>b.scope==="d:"+u)).slice(0,40);
 		return `<div class="tl91 of91">${S.map(b=>{const why=bribeNeed(b);return `<div class="cr90"><span>${onPay(b.id)?"💼":"·"}</span><b data-p24="${esc(b.n)}">${esc(b.n)}</b><i>${esc(b.t)} · ${money(bprice(b))}/mo ${onPay(b.id)?"· on the payroll":why.length?"· 🔒 "+esc(why[0]):`<button class="buy g sm91" data-ap91="${esc(b.id)}">APPROACH</button>`}</i></div>`;}).join("")||"<p>No officials here.</p>"}</div>`;}
-	if(t==="jobs"){const J=((G.v27&&G.v27.off)||[]).filter(j=>j.st==="offer"&&U.includes(j.dist)),Hs=(()=>{try{return (hOffers()||[]).filter(h=>U.includes(h.dist));}catch(e){return [];}})();
-		return `<div class="tl91">${J.map(j=>row(JK27[j.k].ic,JK27[j.k].n,esc(jfill27(j).slice(0,90))+"…")).join("")}${Hs.map(h=>row("💰",(HEISTS[h.k]||{}).n||h.k,money(h.loot||0))).join("")||(J.length?"":"<p>No contracts or heists here this month.</p>")}</div><button class="btn gold" data-c90="jobs">🎯 THE JOBS BOARD</button>`;}
+	if(t==="jobs"){const J=((G.v27&&G.v27.off)||[]).filter(j=>j.st==="offer"&&U.includes(j.dist)),Hs=(()=>{try{return HS92.filter(T=>T.away?T.city===n:U.includes(T.dist));}catch(e){return [];}})();
+		return `<div class="tl91">${J.map(j=>row(JK27[j.k].ic,JK27[j.k].n,esc(jfill27(j).slice(0,90))+"…")).join("")}${Hs.map(T=>row(T.ic,esc(T.n),lock92(T).length?"🔒 "+esc(lock92(T)[0]):V92.sz[T.s].n+" · ~"+bigMoney(Math.round(range92(T,planOf92(T.id)).reduce((x,y)=>x+y,0)/2)))).join("")||(J.length?"":"<p>No contracts or heists here this month.</p>")}</div><button class="btn gold" data-c90="jobs">🎯 THE JOBS BOARD</button>`;}
 	if(t==="prj"){const L=(()=>{try{return prjAll().filter(x=>{const P=x.P;return P&&(P.n===n||P.city90===n||(P.dist&&U.includes(P.dist)));}).slice(0,14);}catch(e){return [];}})();
 		return `<div class="tl91">${L.map(x=>row((PKBY[x.p.kind]||{}).ic||"🏗️",esc(x.p.name),esc(PSIZE[x.p.size].lab))).join("")||"<p>No projects here yet.</p>"}</div><button class="btn gold" data-c90="prj">🏗️ OPEN PROJECTS</button>`;}
 	if(t==="est"){const L=(()=>{try{return places52().filter(p=>p.city===n||p.c90===n||U.includes(p.dist));}catch(e){return [];}})();
@@ -28444,6 +28444,449 @@ const _up91=upgrade;upgrade=function(){const r=_up91.apply(this,arguments);try{c
 try{if(typeof G!=="undefined"&&G&&!G.v91){v91Fix();cities90().forEach((C,n)=>{if(open90(n))G.v91.seen[n]=Math.floor(G.t);});}}catch(e){}
 TUTOR["main|The living world"]="Every city has its people: twelve locals on its streets (click one for six sentences and MEET), its dish, its saint and its street prices. The city page shows a night plan and the tabs Control, Build, Officials, Jobs, Projects, Estates and People. A warehouse or a lab chooses its focus: sea and air open a hidden dock or hangar. Three of our buildings in a city bring a sit-down; ten in a state or a country bring the three cartels — a partner takes a cut, warms its gangs and people, sends better deals and drags us into its wars.";
 /* ===== end v91 ===== */
+/* v92: the targets, by hand. size|type|icon|name|where (an LA district or @City)|loot|crew|two sentences.
+   loot: c cash · j jewels · a art · g gold · o goods · b bonds · w guns · p plants · d:<product>:kg · x blackmail on an official. Crew: d driver · m muscle · l lookout · i inside · h hacker · s safecracker. */
+const HS92RAW=`
+0|shop|🏪|The Koreatown pawnshop safe|ktown|c:16-29k+j:4-9k|dm|Mr. Paik buys gold chains from addicts and keeps the week's cash in a floor safe behind the guitars. He closes alone on Sundays.
+0|stash|🏚️|A Sureño trap house on 87th Street|sla|c:18-34k+d:crack:2-5|dml|The corner boys count at midnight in the back bedroom. Two guns in the house, one of them never loaded.
+0|game|🃏|Tuesday dice game in a Watts garage|watts|c:15-26k|dm|Twelve players, one door, and a host who keeps the bank in a cigar box. Nobody calls the police over a dice game.
+0|shop|🍾|The liquor store on Crenshaw|ingle|c:15-22k|dm|The owner skims the lottery money and drives it home in a gym bag every Friday night. He parks under the only broken streetlight.
+0|stash|🌿|A grow house in Sun Valley|sunv|c:9-14k+p:11-19k|dml|Three hundred plants under stolen power and one sleepy gardener with a shotgun. The plants sell to a grower in Oxnard.
+0|shop|🔧|A chop shop's cash drawer|hawth|c:17-31k|dm|They pay cash for stolen catalytic converters and keep a lot of it on hand. The dog is old and the lock is older.
+0|stash|💊|The pill mill's back office|elseg|c:21-38k+d:fent:1-2|dml|A doctor writes scripts for cash; his nephew carries the day's take to a car at six. The nephew checks his phone, not his mirrors.
+0|game|🎲|A Gardena card room's back table|gard|c:24-47k|dml|The private game after hours. The dealer owes Bone 17 a favour and the camera above the table is a fake.
+0|shop|💵|A check-cashing store in Compton|compton|c:19-36k|dmh|Payday Friday, the drawer stays full until the armoured car comes at four. The clerk's boyfriend wants a cut.
+0|stash|❄️|An MS-13 stash apartment|midc|c:28-55k+d:coke:1-3|dmml|A second-floor apartment where a clique keeps product for the weekend. They change the lock every month, never the window.
+0|shop|📱|The phone-unlock shop on Broadway|dtla|c:15-23k+j:2-6k|dl|Cash for stolen phones, and a drawer of rings people pawned and never came back for. The owner sleeps in the back.
+0|game|🐓|A cockfight in the hills|sunv|c:22-41k|dm|Ranchers bet hard and pay in cash. The money sits in a tackle box by the ring until the last fight.
+0|shop|💅|A nail salon that launders|glen|c:18-33k|dl|More money goes through the back room than ever touched a nail. The owner's son counts it on Thursdays.
+0|stash|🔫|A gun runner's car trunk|carson|c:12-20k+w:14-27k|dm|He sells pistols out of a Camry by the harbour. The trunk is the whole warehouse.
+0|shop|🌮|A food-truck commissary's safe|ela|c:15-27k|dm|Forty taco trucks bring their takings back at night. The night manager naps at three, always at three.
+0|stash|💉|A heroin shooting gallery's float|venice|c:16-24k+d:heroin:1-2|dml|A boardwalk motel room where the dealers keep a float and a scale. Nobody inside will ever testify.
+0|game|🎰|An illegal slot room behind a bodega|holly|c:27-52k|dml|Eight machines in a back room, emptied once a week. The man who empties them works alone and trusts his jacket.
+0|shop|💍|A Burbank gold buyer|burb|c:22-39k+j:9-18k|dml|"We buy gold" — and they do, every day. The melt goes out on Tuesdays, so Monday night is full.
+0|stash|🌿|A rival dispensary's second stockroom|smon|c:19-30k+p:21-44k|dlh|A licensed shop that sells twice what it reports. The second stockroom is not on any plan the city has.
+0|office|📋|A city inspector's home office|culver|c:16-28k+x|dlh|He takes envelopes to pass restaurants and keeps them in a shoebox. His notebook says who paid and how much.
+0|shop|⛵|A Marina boat-rental cash box|marina|c:15-21k|dl|Tourist season, cash only, and a manager who leaves the box under the counter overnight. The marina gate is a chain.
+0|stash|🏚️|A Bloods trap house in Inglewood|ingle|c:24-46k+d:crack:3-6|dmml|They are at war with the Crips and watch the front door all night. The back alley is nobody's.
+0|game|♟️|An Armenian backgammon club|glen|c:31-58k|dml|Old men, big bets, and a safe in the kitchen that the owner opens with his eyes closed. His eyes are bad.
+0|shop|🧾|A tax preparer's refund scam|sfv|c:26-49k|dlh|Fake refunds cashed through a strip-mall office. He cannot call the police about stolen stolen money.
+0|stash|❄️|A Tijuana stash house|@Tijuana|c:21-37k+d:coke:2-4|dml|A cinderblock house near the border fence where a crew waits for the crossing. They trust the dogs more than the guards.
+0|shop|🍕|A Naples pizzeria that pays the clan|@Naples|c:15-25k|dl|It pays the Camorra every Saturday; the envelope waits in the oven drawer until the collector comes at noon. The collector is late on rainy days, and the cook leaves by the back door.
+0|game|🀄|A mahjong den in Mong Kok|@Hong Kong|c:23-42k|dml|Upstairs from a noodle shop, the house keeps the float in a red tin. The tin has never been stolen; nobody has dared.
+0|shop|💱|A money changer in Lagos|@Lagos|c:17-33k|dml|A street changer with a car boot full of naira and dollars. His bodyguard drinks palm wine from noon.
+0|stash|💊|A Bangkok yaba room|@Bangkok|c:14-26k+d:meth:1-3|dml|A crew packs pills in a shophouse near Klong Toey. The door is steel; the roof is not.
+0|game|🎱|A back-room poker game in Chicago|@Chicago|c:28-51k|dml|Union men play on Thursdays above a tavern on the South Side. The pot is never under ten thousand.
+0|shop|💎|A gold souk stall in Dubai|@Dubai|c:20-36k+j:14-29k|dlh|A small dealer in the souk keeps his best pieces in a hotel safe he thinks nobody knows about. The hotel's night clerk owes money to the wrong people.
+0|stash|❄️|A Medellín corner stash|@Medellín|c:15-28k+d:coke:2-5|dml|A comuna stash spot that sells to tourists. The kids on the stairs see everything — buy them first.
+0|shop|💵|A Houston bail bondsman's safe|@Houston|c:22-40k|dmh|Bail paid in cash, held in cash. He keeps it in an office safe in a strip mall off the 610.
+0|game|🎯|A pool hall's betting book|@Philadelphia|c:18-34k|dl|The bookie works from the back table; the book and the money ride home in his coat at closing. He walks the same four blocks every night and never looks behind him.
+0|stash|🔫|A Phoenix gun show's leftovers|@Phoenix|c:16-29k+w:19-38k|dmh|A dealer sells without paperwork from a storage unit off the 17. He counts guns, not cameras.
+1|trans|🚐|The cash van to the Compton swap meet|compton|c:83-147k|ddml|Every Sunday at five the swap meet's vendors pay their rent in cash. One van, one guard, one road out.
+1|jewel|⌚|A Beverly Hills watch dealer|bev|c:40-80k+j:180-410k|dmlh|Second-hand Rolexes and Pateks behind a door you buzz to enter. The buzzer has a two-second delay.
+1|stash|❄️|The Crips' count house|sla|c:150-290k+d:coke:4-9|dmmlh|Where three sets bring their money every Monday. Six guns and a dog that never barks.
+1|office|🏛️|A deputy mayor's weekend house|wla|c:120-260k+j:40-90k+x|dlhs|He keeps his "consulting fees" in a wall safe behind his wife's portrait. The housekeeper hates him.
+1|shop|🏬|A swap-meet king's office|ela|c:95-210k|dmls|He rents four hundred stalls for cash. The office safe is older than he is and louder.
+1|game|🃏|The high-stakes suite game in Commerce|gard|c:160-340k|dmlis|A suite on the eleventh floor, a rotating game, and a host who keeps the bank in a hotel safe. The host changes the floor every month, but never the safe.
+1|ware|📦|An electronics warehouse in Carson|carson|c:30-60k+o:90-200k|ddmlh|Laptops and phones for the Christmas rush, stacked two pallets high. The alarm calls a company that is slow.
+1|stash|💊|A Sinaloa fentanyl drop in El Segundo|elseg|c:70-120k+d:fent:3-7|dmmlh|A rental unit where a courier drops pills for three gangs. The courier has a cousin who drinks with our people.
+1|trans|🏧|An ATM refill crew|midc|c:130-260k|ddmlh|Two men refill twelve machines on a fixed route. The ninth stop is a dead-end street.
+1|mansion|🏡|A Venice tech founder's house|venice|c:60-110k+j:120-290k+a:80-160k|dlhs|He is in Aspen. The house has glass walls, a smart lock and a safe that answers to his voice.
+1|shop|💰|A Koreatown money remitter|ktown|c:240-480k|dmlh|Money to Seoul and Manila, paid in cash, flown out in bulk. The bulk waits two nights in the back.
+1|game|🎰|An underground casino in a Hollywood basement|holly|c:190-390k|dmmlis|Roulette, blackjack and actors who pay in cash. The count room has one door and two bouncers.
+1|office|⚖️|A judge's chambers downtown|dtla|c:70-160k+x|dlhs|A Superior Court judge keeps cash he cannot deposit in his chambers. His clerk keeps a copy of everything.
+1|stash|💵|La Eme's tax house|ela|c:210-430k|dmmmls|Where the Mexican Mafia collects the street tax from forty sets. Rob it and the whole county knows by morning.
+1|jewel|💍|A diamond cutter in the Jewelry District|dtla|c:30-70k+j:260-590k|dmlhs|A third-floor workshop with a vault the size of a closet. The cutter works late on Thursdays.
+1|trans|🚛|A cigarette truck from Nevada|sfv|c:20-40k+o:140-260k|ddml|Untaxed cigarettes run down the 5 every week. The driver stops for coffee in Castaic and leaves the engine running.
+1|mansion|🏛️|A plastic surgeon's Malibu safe|smon|c:150-300k+j:90-180k|dlhs|He is paid in cash by people who want new faces. The safe is in the wine cellar, behind the Bordeaux.
+1|port|🛳️|A container of stolen cars|carson|o:310-640k|ddmlh|Twelve luxury cars sealed in a container bound for Lagos. Swap the seal and take the whole box.
+1|office|📁|A union boss's office|carson|c:120-250k+x|dlhi|Dues paid in cash and kickbacks from the shipping lines. His ledger would sink a senator.
+1|stash|❄️|An Armenian Power cocaine stash|glen|c:110-200k+d:coke:6-12|dmmlh|In the back of a body shop. They trust the cameras, and the cameras are on wifi.
+1|shop|🏺|An antiques dealer who fences|wla|c:50-90k+a:150-330k|dlhs|Persian rugs out front, stolen paintings in the back, and a dealer too proud to hide them well. He sleeps above the shop and drinks until midnight.
+1|air|🛩️|A Van Nuys charter pilot's cash run|sfv|c:180-370k|ddlhi|He flies cash to Vegas for clients every Friday. The bags ride in the hangar overnight.
+1|game|🏇|The racetrack bookie's settlement day|ingle|c:220-450k|dmlh|After the big race the book pays out — and before it pays out, it holds the money for one night. The guards are bookies' nephews, not professionals.
+1|ware|💊|A pharma distributor in the Valley|sfv|c:20-50k+d:fent:8-18|ddmlh|Precursors and pills for half of Southern California. Alarm on a timer, one night guard.
+1|stash|📒|A loan shark's ledger and cash|burb|c:130-280k+x|dmls|He lends to cops and councilmen. The cash is in the freezer; the names are in a green book.
+1|stash|🔫|An arms cache in a Hawthorne garage|hawth|c:40-70k+w:160-310k|ddmml|Rifles for a Mexican buyer, wrapped in carpet in a garage. The buyer comes on the first of the month.
+1|trans|🚐|An armoured car in Tijuana|@Tijuana|c:190-380k|ddmml|Pesos and dollars from the casinos on the Boulevard. The guards are paid less than the robbers.
+1|stash|💵|A Camorra piazza's weekly take|@Naples|c:220-440k|dmmls|Scampia's dealers bring the week to a flat on the sixth floor of the Vele. The lift has not worked in years.
+1|office|📜|A Palermo notary's archive|@Palermo|c:90-180k+x|dlhs|He signs the deeds for the families. His archive says who owns what, and he keeps cash next to it.
+1|jewel|💎|An Antwerp-trained cutter in Amsterdam|@Amsterdam|c:40-80k+j:220-480k|dlhs|A workshop on a canal, stones from Antwerp, and a lock from the 1970s. The cutter goes home at six; the stones stay in the wall.
+1|game|🀄|A Macau junket's Hong Kong office|@Hong Kong|c:280-560k|dmlhs|High rollers settle in cash before they fly. The office sits above a jewellery shop in Tsim Sha Tsui.
+1|mansion|🏯|A yakuza widow's house in Tokyo|@Tokyo|c:150-290k+j:100-200k+a:60-140k|dlhs|Her husband died with his money in the house. The family has not come for it yet.
+1|stash|💉|A Moscow grey-market pharmacy|@Moscow|c:120-230k+d:heroin:2-5|dmmlh|Behind a licensed pharmacy, a back room the police already take from. Their envelope is due Friday.
+1|trans|🚐|A Johannesburg cash-in-transit van|@Johannesburg|c:260-510k|ddmmml|On the N1 at dawn, three guards and a route that never changes. The last crew used a truck; we will be smarter.
+1|jewel|💚|A Bogotá emerald broker|@Bogotá|c:50-100k+j:240-520k|dlhs|Emeralds from Muzo in a downtown office. He trusts his bodyguard, who drinks with our driver.
+1|office|🗂️|A Miami port commissioner's condo|@Miami|c:160-320k+x|dlhs|Kickbacks from the shipping lines in a condo safe on Brickell. His girlfriend has a copy of the code.
+1|stash|❄️|A Las Vegas host's comp stash|@Las Vegas|c:200-410k+d:coke:2-4|dmlh|He keeps high rollers happy with cash and powder, both in a suite he never checks out of. Housekeeping has a key, and housekeeping is underpaid.
+1|game|🏍️|A Toronto biker clubhouse poker night|@Toronto|c:150-290k|dmmml|The bikers play once a month. The pot sits in a safe bolted under the bar.
+1|mansion|🏰|A Sydney developer's harbourside house|@Sydney|c:120-240k+j:140-270k+a:90-180k|dlhs|He sold a tower last month and kept a fortune in cash for "the planners". His wife hosts a charity lunch every second Thursday.
+1|ware|📦|Phones from Dubai in an Apapa warehouse|@Lagos|c:80-160k+o:230-470k|ddmlh|Cleared through a bribed customs man, stacked in a Lagos warehouse by the port. The night guard is the customs man's cousin.
+1|stash|📒|A São Paulo faction tally house|@São Paulo|c:240-470k|dmmls|The faction's bookkeepers count the street in a house in the east zone. They write it all down — that is their weakness.
+2|bank|🏦|The Wilshire branch's Friday vault|midc|c:1.1-2.4M|ddmmlhs|A branch that holds the payroll for half of Miracle Mile on Friday mornings. The vault timer opens at 7:40.
+2|trans|🚚|The armoured truck on Thursday|dtla|c:1.4-2.9M|ddmmlh|A cash-in-transit truck does the same bank run every Thursday. Nine minutes between the last two stops.
+2|jewel|💎|The Jewelry District exchange|dtla|c:200-400k+j:1.8-3.9M|ddmlhsi|Forty dealers, one vault floor and a building manager with gambling debts. The stones need a good fence.
+2|casino|🎰|A card casino's weekend count|gard|c:1.9-4.2M|ddmmlhsi|The weekend's cash is counted in a vault room under the floor. Counting starts at four in the morning.
+2|air|✈️|LAX cargo shed, Friday night|lax|c:2.1-4.7M|ddmlhi|Bank notes from the Federal Reserve wait two hours in a cargo shed at LAX. The shed has one camera, and it points at the wrong door.
+2|port|🚢|A rival cartel's container|carson|d:coke:120-260|ddmmlhi|A container under a fruit manifest in the Harbor yard. Swap the seal before customs opens it.
+2|mansion|🏰|A Bel Air movie producer's vault|bev|c:400-900k+j:600k-1.4M+a:900k-2.1M|ddlhsi|He keeps his art and his ex-wife's jewellery in a basement vault. He is in Cannes.
+2|office|🏛️|A state senator's campaign safe|smon|c:700k-1.6M+x|dlhsi|Donations that were never reported, in a safe in a Santa Monica office. The safe also holds his diary.
+2|stash|💰|La Eme's county bank|ela|c:2.2-4.8M|ddmmmlhs|Where the Mexican Mafia keeps a year of street tax. Rob it and you are at war — but you are rich.
+2|ware|🔫|An arms dealer's warehouse|carson|c:300-600k+w:900k-1.9M|ddmmlh|Rifles waiting for a buyer from overseas. The buyer will be very angry.
+2|museum|🖼️|The travelling exhibition crate|wla|a:2.4-5.3M|ddlhsi|Three paintings ride in one crate from the museum to the airport on a Tuesday night. The van takes the freeway, but the crate is loaded by hand.
+2|vault|🔐|A private vault company in Beverly Hills|bev|c:900k-2.1M+j:700k-1.6M+x|ddmlhsi|Two hundred boxes, no questions asked. Half the city's secrets sleep in there.
+2|trans|🚆|A bullion shipment by rail|sfv|g:2.6-5.9M|ddmmlhi|Gold to a refinery in the Valley, on a freight train that slows for the Burbank curve. The train slows to twelve miles an hour, and the guard car is at the front.
+2|cartel|❄️|The Sinaloa count house in Hawthorne|hawth|c:3.1-6.4M|ddmmmlhs|Sinaloa's California money, counted and shrink-wrapped before it goes south in a truck. The counters change shifts at midnight; the truck leaves at dawn.
+2|bank|🏦|A Glendale credit union's vault|glen|c:950k-1.9M|ddmmlhs|Businessmen deposit cash on Mondays. The manager's son owes money to the wrong people.
+2|casino|🎲|The Strip cage on fight night|@Las Vegas|c:3.3-7.1M|ddmmlhsi|A title fight and a casino cage full of the whales' cash. The cage closes for eight minutes at the shift change.
+2|bank|🏦|A Chicago Loop safe-deposit vault|@Chicago|c:1.2-2.6M+j:800k-1.7M+x|ddmlhsi|Old money keeps old secrets in boxes downtown. The vault was last renovated in 1962.
+2|jewel|💎|The safe-deposit job in Hatton Garden|@London|c:400-800k+j:2.3-5.4M|ddmlhsi|A safe-deposit company over a long Easter weekend. Drill through the wall, not the door.
+2|museum|🖼️|A private museum on a canal|@Amsterdam|a:2.9-6.2M|ddlhsi|A collector's canal-house museum with two Dutch masters and a guard who sleeps at four. The alarm company is a family business with two cars for the whole district.
+2|port|🍌|A container of bananas with a heart of cocaine|@Amsterdam|d:coke:150-310|ddmmlhi|It waits at the port for another crew. We get there first.
+2|office|📜|A Camorra boss's bunker|@Naples|c:1.6-3.4M+x|ddmmlhs|Under a villa in Casal di Principe, the boss hides cash and the ledgers of his councilmen. The bunker has two exits, and only one is on the plans.
+2|casino|🀄|A junket's private room|@Hong Kong|c:2.6-5.7M|ddmlhsi|A VIP room where mainland money goes to be laundered. Before it is laundered, it is cash.
+2|vault|🏯|A yakuza family's office safe|@Tokyo|c:1.4-3.1M+j:600k-1.2M|ddmmlhs|In a Kabukicho building with a sign on the door. They never thought anyone would dare.
+2|trans|🚚|A Mexico City armoured convoy|@Mexico City|c:1.8-3.9M|ddmmmlh|Pesos for the banks on Reforma: three trucks and an escort of police who are paid by the hour. The escort leaves at the hour, paid or not.
+2|cartel|❄️|A cartel count house in Zapopan|@Guadalajara|c:2.7-5.8M|ddmmmlhs|Jalisco's money in a walled house, guarded by men who expect an army, not a plan. An army is easy to see coming; one quiet man is not.
+2|mansion|🏰|An oligarch's dacha|@Moscow|c:900k-2M+a:1.3-2.8M+j:500k-1.1M|ddmlhsi|His dacha on the Rublyovka road, his art, and a guard who reports to a different oligarch. The guards change at eight and argue about the football.
+2|bank|🏦|A Buenos Aires bank's safety boxes|@Buenos Aires|c:1.7-3.6M+j:400-900k|ddmlhsi|Argentines keep dollars in boxes, not accounts. Five hundred boxes and a tunnel from a rented shop.
+2|air|✈️|A gold courier's flight|@Dubai|g:2.2-4.9M|ddlhi|Gold bars ride in hand luggage to India. The couriers wait in one lounge, half asleep.
+2|ware|🧪|A precursor factory|@Guangzhou|c:400-900k+d:fent:60-130|ddmmlh|A chemical plant that ships precursors under a paint label. The night shift is four men.
+2|jewel|💎|A Sandton diamond sorting house|@Johannesburg|j:2.4-5.6M|ddmlhsi|Rough stones from the mines, sorted in a quiet house. The sorters are searched; the managers are not.
+2|stash|🥖|The Calabrians' Toronto bank|@Toronto|c:2.4-4.9M|ddmmlhs|Where the 'Ndrangheta in Canada keeps cash before it goes home — in a bakery's basement. The baker opens at four and the money comes in with the flour.
+2|trans|☕|A cash train to the coast|@Medellín|c:1.9-4.1M|ddmmlhi|Cartel cash rides a freight car to Cartagena in sacks of coffee. The sacks are counted at the coast, not when they are loaded.
+2|mansion|⛰️|A favela boss's house on the hill|@Rio de Janeiro|c:1.1-2.4M+d:coke:20-45|ddmmmlh|The boss lives at the top of the hill. The way up is a war; the way down is a helicopter.
+2|office|🛥️|A county commissioner's yacht|@Miami|c:800k-1.7M+x|ddlhsi|The yacht never leaves the marina. The safe is in the master cabin, with the photographs.
+2|bank|🛢️|An oil company's rig payroll|@Houston|c:1.5-3.3M|ddmmlh|Rig workers paid in cash on the 15th, flown out to the platforms from a hangar in Pasadena. The hangar's gate is open for the fuel truck at six.
+2|vault|🔐|A private bank's basement on Serrano|@Madrid|c:1.3-2.8M+j:600k-1.4M+a:700k-1.5M|ddmlhsi|Old Spanish families keep gold and paintings below a bank on Calle de Serrano. The bank's night porter has worked there for forty years and hates the new owners.
+2|museum|🏺|A small gallery with a big donor|@Cape Town|a:1.6-3.7M|ddlhs|An alarm that the power cuts switch off twice a week, and a donor who never checks the insurance. The gallery is in a converted garage with one door and a weak roof.
+2|casino|🎰|A riverfront casino's count room|@Philadelphia|c:1.8-3.9M|ddmmlhsi|The count room under a riverfront casino. The armoured pick-up runs late on Mondays.
+2|trans|🚚|A bullion van under the harbour|@Sydney|g:1.9-4.2M|ddmmlhi|Gold from the mint to a vault in the city, through a tunnel under the harbour. The tunnel has no phone signal for three minutes.
+2|stash|👔|A Brighton Beach dry cleaner that cleans money|@New York City|c:2.1-4.6M|ddmmlhs|The back room never closes, but it does sleep — between three and five. The owner's son runs the shop at night and plays cards on his phone.
+2|ware|🔫|A militia's arms depot|@Lagos|c:200-500k+w:1.1-2.3M|ddmmmlh|Rifles bought for a war in the north, waiting in a compound outside the city. The guards have not been paid in months.
+3|bank|🏛️|The Federal Reserve branch vault|dtla|c:241-327M|dddmmmllhs|The vault itself, under Grand Avenue, with every note Southern California needs. The job of a lifetime — and of a whole year.
+3|cartel|💰|The cartel treasury in a Carson warehouse|carson|c:138-212M|dddmmmllhs|Pallets of shrink-wrapped dollars wait for a ship. The cartel thinks nobody knows.
+3|trans|🚆|The diamond train across California|sfv|j:44-86M|dddmmllhsi|Uncut diamonds on a train from the port to a vault in Nevada, guarded by men who expect nobody. The guards have made the run a hundred times without a problem.
+3|museum|🖼️|The art heist of the century|bev|a:63-118M|ddmmllhhsi|A private collection's masterpieces, on loan for one night, in a Beverly Hills house with a gala on the lawn. Five hundred guests, two hundred waiters and one painting nobody is watching.
+3|vault|📜|The bearer bonds in a bank's basement|dtla|b:52-97M|ddmmllhhsi|Bearer bonds nobody remembers, in a bank basement on Spring Street, signed in 1978. The bank does not know they are there, so it will not miss them for weeks.
+3|casino|🎲|The count of the year|@Las Vegas|c:37-74M|dddmmmllhs|New Year's Eve on the Strip. The year's biggest count, moved by armoured truck through a service tunnel.
+3|cartel|🥇|The cartel's gold, waiting to fly|lax|g:58-104M|dddmmmllhs|A cartel's gold reserve in a hangar at LAX, waiting for a private jet to Panama. The jet is late twice a month; the gold waits in a cage with a padlock.
+3|port|⛴️|The heroin fleet|carson|d:heroin:900-1700|dddmmmllhi|Three ships of heroin reach the port the same night. Customs will open one of them.
+3|port|❄️|The cocaine motherlode|carson|d:coke:1600-2900|dddmmmllhi|Two tonnes of cocaine in a cold store at the port, owned by a cartel at war with everyone. Everybody wants it, which means nobody will call the police.
+3|bank|🏦|The central bank's Naples vault|@Naples|c:86-163M+g:40-70M|dddmmmllhs|Under Via Toledo, the bank keeps the south's reserve. The clans have dreamed of it for fifty years.
+3|museum|🖼️|Two Vermeers for one evening|@London|a:94-173M|ddmmllhhsi|Two Vermeers on loan to a London house for a single private evening, then back to Paris by armoured van. The van has a driver, a guard and a schedule printed in the newspaper.
+3|jewel|💎|The diamond houses' Christmas vault|@London|j:71-128M|ddmmllhhsi|A Hatton Garden vault where the diamond houses keep stones for the Christmas trade. The vault is closed over the Easter weekend and nobody checks it.
+3|vault|🏯|The yakuza's gold room|@Tokyo|g:63-112M+c:21-44M|dddmmmllhs|A clan's reserve, in a vault under a love hotel in Shinjuku. Nobody has ever been stupid enough.
+3|bank|🏦|The free-zone gold vault|@Dubai|g:118-226M|dddmmmllhs|Gold sits between Africa and India in a free-zone vault. The guards are Gurkhas.
+3|cartel|💰|Sinaloa's treasury above the tunnel|@Tijuana|c:96-188M|dddmmmllhs|Cash for the plaza bosses, in a house above a tunnel under the border. They built the tunnel; we use it.
+3|trans|🚚|The new-notes transfer|@Mexico City|c:74-141M|dddmmmllhi|New notes from the printing works to the vaults, once a year, with an army escort. The army escort is a training exercise for twenty-year-old conscripts.
+3|museum|🥚|The Fabergé eggs at a state dinner|@Moscow|a:88-169M|ddmmllhhsi|Imperial eggs on loan to a Moscow mansion for a state dinner. The guards watch the guests, not the eggs.
+3|mansion|🏮|A tycoon's mansion on the Peak|@Hong Kong|c:23-49M+a:38-77M+j:19-36M|ddmmllhhsi|A shipping tycoon's house, his Ming vases and a vault room behind a jade screen. His staff go home for the New Year, all of them.
+3|vault|🔐|The private vault on Bay Street|@Toronto|c:41-83M+j:22-47M+x|ddmmllhhsi|Where the 'Ndrangheta and three senators keep what they cannot bank. Nobody who keeps anything there will ever go to the police.
+3|bank|🗽|The gold under Lower Manhattan|@New York City|g:189-294M|dddmmmllhs|Five floors down, the gold of forty countries. A job nobody has ever done.
+3|casino|🀄|The whale room in a Kowloon tower|@Hong Kong|c:46-91M|dddmmmllhs|The year's biggest junket settles in cash before the money goes to Macau. The counting room has one door, four guards and a lift that sticks.
+3|cartel|⛪|The faction's war chest under a church|@Rio de Janeiro|c:33-68M+d:coke:300-600|dddmmmllhs|Under a church in the Complexo do Alemão, the war chest and a tonne of product. The faction is at war in the north, and the church has only the priest.
+3|trans|🚂|The gold train from the Rand|@Johannesburg|g:71-136M|dddmmmllhi|Refined gold from the Rand to the coast, on a train with one guard car and no air cover. The guard car is uncoupled at the second station for an hour.
+3|jewel|💚|The emerald barons' vault|@Bogotá|j:39-78M|ddmmllhhsi|The emerald barons' vault in the north of the city, under a polo club. The polo season ends in May, and the club goes quiet.
+3|bank|🏦|The dollars under Reconquista|@Buenos Aires|c:62-128M+g:28-55M|dddmmmllhs|Dollars the country says it does not have, in a vault under the financial district. The vault's guards are paid in pesos and the pesos are worth less every week.
+3|vault|📜|A law firm's bearer-share vault|@Miami|b:48-93M+x|ddmmllhhsi|Bearer shares and the files of a firm that hides half of Latin America's money. The firm's partners are all abroad, avoiding a subpoena.
+3|cartel|💰|The war chest on a Jalisco ranch|@Guadalajara|c:84-157M|dddmmmllhs|War money in a ranch outside the city, guarded by a private army. The army is drunk every Sunday after the cockfights.
+3|museum|🖼️|A duke's Goyas|@Madrid|a:72-139M|ddmmllhhsi|A palace on the Castellana, three Goyas and a Velázquez, and a duke who is broke. He is selling them quietly, and the buyers' people are not his.
+3|port|🔥|The seizure warehouse before the burn|@Sydney|d:coke:700-1300+d:meth:400-800|dddmmmllhi|Customs keeps seized drugs in a warehouse at the port until they burn them. They burn them in March.
+3|air|✈️|A bullion flight at O'Hare|@Chicago|g:92-178M|dddmmmllhi|Gold flown in from Zurich, two hours on the tarmac, one armoured truck. The ground crew are contractors on a minimum wage.
+3|bank|🚇|The bank tunnel|@São Paulo|c:113-207M|dddmmmllhs|A bank vault in the centre, a house three streets away and a tunnel dug by men who used to build the metro. The house is for sale, and the agent has no idea what is under it.
+3|vault|🏛️|The old families' archive vault|@Palermo|c:29-61M+x|ddmmllhhsi|Old money and older files, under a Baroque palazzo near the cathedral. The palazzo is open to tourists in the morning and empty at night.
+3|cartel|💰|The thieves' common fund|@Moscow|c:67-131M|dddmmmllhs|The treasury of every prison gang in the country, in a Moscow apartment block. The man who keeps it has not slept outside the flat in eleven years, but he does sleep.
+3|trans|🚚|The banknote convoy|@Lagos|c:41-88M|dddmmmllhi|New banknotes from the mint to the central bank, a convoy through Lagos traffic. In Lagos traffic a convoy moves at walking pace.
+3|casino|🎰|The casino cage on Grand Final weekend|@Melbourne|c:38-79M|dddmmmllhs|The biggest weekend of the year in the biggest casino of the south. Everyone in the city is watching the match at three o'clock.
+`;
+/* the intel steps and the ?? jobs, by kind of target. Intel: [name, what it tells]. Jobs: [name, skill c combat · s stealth · d driving · t talk, what it does]. */
+const HT92={
+shop:{n:"Shops",intel:[["Sit across the street","Who comes in, when the till is full."],["Learn the closing routine","The minute the owner is alone."],["Find the safe's maker","Old safes have old weaknesses."],["Ask the neighbours","The barber knows what the owner keeps."],["Follow the money home","Where the cash sleeps after closing."]],
+	jobs:[["Buy the cashier's silence","t","She looks away and forgets your face."],["Cut the phone line","s","No call goes out for the first five minutes."],["Steal a clean car","d","A car nobody will look for tonight."],["Watch the street","s","Somebody sees the patrol car first."],["Lean on the owner's cousin","c","The cousin tells him not to fight."],["Fake a delivery","t","A boxed fridge gets the door open."]]},
+stash:{n:"Stash houses",intel:[["Count the soldiers","How many guns, and who sleeps."],["Watch the re-up","The night the product and the money are both there."],["Find the weak door","Every stash house has one."],["Turn a runner","A kid who hates his boss."],["Learn who they call","Who comes when it goes wrong, and how fast."]],
+	jobs:[["Pay the runner to leave the gate open","t","One door you do not have to break."],["Take out the lookout quietly","s","The street goes blind."],["Cause a fight across town","c","Their muscle drives the other way."],["Steal their own car","d","Leave in a car the neighbours know."],["Cut the power on the block","s","Their cameras die with the lights."],["Sit on the corner as a buyer","t","You are inside before they know it."]]},
+game:{n:"Games and gambling",intel:[["Sit at the table once","The faces, the bank, the door."],["Learn the host's habits","When he counts and who he trusts."],["Find the second exit","Every game has a way out for the host."],["Buy a regular player","He tells you the night of the big pot."],["Check who protects the game","Whose name keeps it safe."]],
+	jobs:[["Plant a player at the table","t","Your man is seated when the doors burst."],["Hold the stairwell","c","Nobody runs down, nobody runs up."],["Kill the lights","s","Darkness keeps the heroes in their chairs."],["Wait at the kerb","d","The car is warm and facing out."],["Sweet-talk the doorman","t","The door opens to a knock it knows."],["Watch for the protection","s","A call before their friends arrive."]]},
+office:{n:"Officials' houses and offices",intel:[["Read his calendar","When he travels and when the house is empty."],["Photograph the study","The safe, the desk, the drawer he locks."],["Meet the housekeeper","She knows the code and hates him."],["Map the alarm","The company, the codes, the response time."],["Find what he hides","Not just money — the papers that could ruin him."]],
+	jobs:[["Charm the housekeeper","t","The back door opens at eleven."],["Copy the alarm code","s","The panel stays green."],["Steal the right car","d","A plumber's van on his street looks normal."],["Keep the bodyguard busy","c","He spends the night in a bar fight."],["Photograph the papers first","s","Leave no trace that you read them."],["Bribe the patrol car","t","The street patrol skips one round."]]},
+jewel:{n:"Jewellers and diamonds",intel:[["Walk the floor as a buyer","Cases, cameras, the stones that matter."],["Learn the vault's timer","When it opens and for how long."],["Find the insurer's report","What is really there, and what is paste."],["Follow a courier","Where the best stones travel."],["Line up the fence early","Who pays for stones like these."]],
+	jobs:[["Pose as a buyer from Antwerp","t","You are invited into the back room."],["Loop the cameras","s","Twelve minutes of an empty floor."],["Drill the vault wall","s","Through the wall, not the door."],["Bribe the building manager","t","The service lift is yours."],["Park the escape on the right street","d","One-way, downhill, no lights."],["Handle the guard","c","He sits down and keeps his hands flat."]]},
+trans:{n:"Trucks, vans and trains",intel:[["Follow the route","Every stop, every light, every minute."],["Time the guards","Who smokes, who checks his phone."],["Find the dead spot","The one place no camera and no radio reaches."],["Learn the escort","Police or private, and how far behind."],["Read the manifest","Which run carries the most."]],
+	jobs:[["Block the road","d","A broken-down truck exactly where it must be."],["Jam the radio","s","The guards cannot call it in."],["Buy the dispatcher","t","He sends the full truck down the quiet road."],["Ride shotgun","c","Somebody holds the guards while the back opens."],["Switch the plates","s","The getaway car is someone else's for one night."],["Drive the second car","d","A switch car three blocks away."]]},
+bank:{n:"Banks",intel:[["Open an account","Inside the branch with a reason to be there."],["Map the vault","Walls, floor, timer, the alarm in the floor."],["Time the delivery","When the vault is fullest."],["Find the weak employee","Debts, a mistress, a grudge."],["Plan the tunnel or the door","The way in nobody expects."],["Watch the police response","Who comes, from where, in how many minutes."]],
+	jobs:[["Turn the assistant manager","t","He knows the code and the timer."],["Dig from the shop next door","s","A rented shop, a quiet drill, three weeks."],["Disable the floor alarm","s","The vibration sensors sleep."],["Hold the lobby","c","Nobody moves, nobody gets hurt."],["Drive the money van","d","The bags leave in a van that belongs there."],["Stage a fire across town","t","Every patrol car goes the other way."]]},
+casino:{n:"Casinos",intel:[["Play the tables for a week","The floor, the pit bosses, the cameras."],["Learn the count","Who counts, when the pick-up comes."],["Find the cage's blind spot","Every cage has a camera that sees the wall."],["Turn a pit boss","He owes the wrong people."],["Follow the armoured pick-up","Where the money goes after the count."]],
+	jobs:[["Turn the pit boss","t","He walks you to the count room."],["Hack the surveillance","s","The eye in the sky shows yesterday."],["Start a scene on the floor","c","Security runs to the wrong end of the casino."],["Wear the linen-service uniform","s","Nobody looks at a laundry cart."],["Hold the service tunnel","c","The only way out stays open."],["Drive the laundry van","d","The money leaves with the towels."]]},
+museum:{n:"Museums and art",intel:[["Visit as a student","Rooms, guards, the painting you want."],["Get the insurer's file","What it is worth and who would buy it."],["Learn the loan schedule","When it travels, and how."],["Find the buyer first","Art without a buyer is a liability."],["Map the climate system","The ducts are bigger than people think."]],
+	jobs:[["Pose as the courier","t","You sign for the crate yourself."],["Disable the climate alarm","s","The ducts go quiet."],["Cut the canvas cleanly","s","No damage, full price."],["Keep the night guard calm","c","He is tied, not hurt."],["Drive the crate","d","A van with a fine-art logo."],["Have an expert on the phone","t","He tells you which of the five is real."]]},
+mansion:{n:"Mansions",intel:[["Read the society pages","When the owner travels."],["Walk the dogs past the house","Cameras, gates, the gardener's hours."],["Meet the staff","Who has the code, who has a grudge."],["Find the safe room","Rich people hide the best in one room."],["Learn the security company","How long until they come."]],
+	jobs:[["Charm the nanny","t","The gate code, the dogs' names."],["Calm the dogs","s","A steak and a needle."],["Open the safe room","s","The door was built for burglars, not for us."],["Hold the security man","c","He sits on his hands until we are gone."],["Drive the art out","d","A moving truck nobody questions on that street."],["Call the alarm company first","t","A false alarm, cancelled by the owner's voice."]]},
+port:{n:"Ports and containers",intel:[["Read the manifests","Which box, which seal, which crane."],["Learn the night shift","Who works, who sleeps, who is paid."],["Find the customs gap","The hours nobody checks."],["Follow the owners","Who comes for the box, and when."],["Map the yard","Where a truck can drive without a pass."]],
+	jobs:[["Buy a crane crew","t","Your box comes off the stack first."],["Fake the release papers","s","A customs release that holds for six hours."],["Swap the seal","s","The box looks untouched."],["Drive the box out","d","A truck with the right pass and the wrong box."],["Hold the gate","c","Nobody leaves the yard while we work."],["Bribe the customs man","t","He scans the wrong container."]]},
+air:{n:"Airports and planes",intel:[["Map the cargo shed","Badges, shifts, the forklift route."],["Time the flight","Which pallet holds what we want."],["Learn the ground crew","Who drinks, who gambles."],["Find the fence in the fence","The weak gate at the edge of the field."],["Watch the armoured truck","When it comes and from where."]],
+	jobs:[["Clone two ground badges","s","The shed door opens to our cards."],["Drive the cargo tug","d","The pallet rolls to our truck."],["Buy the shift supervisor","t","He sends his men to lunch."],["Hold the shed","c","Nobody leaves until we do."],["Stall the armoured truck","d","A crash on the access road."],["Talk to the tower","t","A delayed flight buys us forty minutes."]]},
+ware:{n:"Warehouses",intel:[["Case the building","Shift changes, the guard's rounds, the blind dock."],["Learn the alarm","The company, the delay, the codes."],["Read the stock","What is really on the shelves this week."],["Find the buyer","Who pays for a whole truck of it."],["Learn the trucks","When they come and who drives them."]],
+	jobs:[["Clone the alarm code","s","The panel never calls."],["Drive the stolen truck","d","A truck with the company's own logo."],["Bribe the night guard","t","He takes the night off, sick."],["Hold the dock","c","The loading crew stays on the floor."],["Fake a delivery","t","The gate opens for a pallet."],["Kill the cameras","s","The tape shows an empty dock."]]},
+vault:{n:"Vaults and deposit boxes",intel:[["Rent a box","Inside the vault with a key of your own."],["Map the walls","Where the concrete is thinnest."],["Learn the holiday rota","The long weekend when nobody comes."],["Find out whose boxes matter","Money is good; secrets are better."],["Watch the response","Who answers the alarm, and how fast."]],
+	jobs:[["Drill the wall over the weekend","s","Three days, a diamond core and silence."],["Rent the shop next door","t","A reason to be in the building."],["Turn off the alarm's phone line","s","The alarm rings to nobody."],["Drive the boxes out","d","Bags in a van marked as a removals firm."],["Hold the street","c","Nobody walks in on the drilling."],["Read the boxes first","s","Take the papers that matter."]]},
+cartel:{n:"Cartel treasuries",intel:[["Find the house","Where the money really sleeps."],["Count the guards","How many, which guns, who leads."],["Learn the shipping day","When the money leaves for the south."],["Turn one of theirs","A counter who wants out."],["Learn who they will blame","A war we can point at someone else."],["Plan the way home","They will hunt us; we must not be found."]],
+	jobs:[["Turn a money counter","t","He opens the door from inside."],["Start a war between their rivals","c","Their men are needed elsewhere that night."],["Cut their radios","s","The house cannot call for help."],["Drive the trucks","d","Two trucks that look like theirs."],["Hold the house","c","Nobody inside reaches a gun."],["Leave the right clues","s","They blame someone else."]]}};
+/* the fences: what they take of what they sell (a share of the worth), and how long the goods stay hot */
+const FENCE92={j:["💎","Jewels","the stone fence",.55],a:["🖼️","Art","the art broker",.70],g:["🥇","Gold","the melter",.30],o:["📦","Goods","the warehouse fence",.40],b:["📜","Bonds","the bond man",.50],w:["🔫","Guns","the arms broker",.45],p:["🌿","Plants","the grower in Oxnard",.45],d:["❄️","Product","a wholesale buyer",.40]};
+
+/* ===== v92: the heists, rebuilt (Session 42). The owner: "from minimum 15,000-ish to a 325 million-ish bank robbery that is really complicated and
+   needs a good crew … the location in the middle and around it what's needed … the costs listed on the right with a total … we never know the payout
+   unless we scout … intel in phases … ?? cards with jobs to fill … loadout and disguises … when caught a popup to escape … fight or not",
+   and "always make a choice to fence it (by clicking what I want fenced), the fence takes a cut".
+   1. 152 hand-written targets (HS92RAW in four sizes: street · small · medium · large; LA and abroad), every kind with its own intel steps and ?? jobs (HT92).
+   2. The heist page (Missions › Jobs › Heists): the targets left, the board in the middle (the target, the crew above, the ?? jobs below, weapons,
+      disguises, the escape), the costs right with the total, the payout range, the risk, the escape chance, the time, GO.
+   3. The getaway: drivers trained on the page and measures bought once (GETAWAY popup); the chase popup when it goes wrong: run or fight.
+   4. The haul: what is not cash comes home as items; click what to fence (each fence takes its cut; goods cool down after 60 days); the rest waits in the haul room.
+   Caught men go to prison; only one who breaks brings a case to Luis (a fired gun makes his sentence longer, never by itself a case — the owner).
+   State G.v92 (v92Fix: pl [plans], done [{t,d,res,got}], hold [haul items {id,k,prod,v,kg,from,d}], drv {name: level}, own {measure: 1}, cd {target: day},
+   ch, seq, log). Numbers V92 [PROPOSED]. Old heists (G.hs15) finish by themselves. ===== */
+const V92={sz:[{n:"Street",ic:"🥄",un:-1000,base:26,jobs:2,tool:2350,intelC:1150,intelD:1,jobC:1900,jobD:1,setup:1,prison:45,talk:0,nIn:1},
+	{n:"Small",ic:"🔑",un:100,base:34,jobs:3,tool:11800,intelC:6300,intelD:2,jobC:8700,jobD:2,setup:3,prison:150,talk:0,nIn:2},
+	{n:"Medium",ic:"🗝️",un:350,base:44,jobs:4,tool:86400,intelC:38700,intelD:5,jobC:61200,jobD:6,setup:12,prison:400,talk:7,nIn:3},
+	{n:"Large",ic:"👑",un:650,base:56,jobs:6,tool:1370000,intelC:412000,intelD:9,jobC:690000,jobD:14,setup:40,prison:1100,talk:15,nIn:5}],
+	cut:.25,board:3,cool:300,hot:60,cooled:.10,escBase:35,part:{run:.5,fight:.65},fee:.04,auto:3,drvC:[0,9850,24600,57300,118000],tmod:{stash:4,cartel:8,bank:4,casino:3,museum:-2,shop:-2,game:0,office:-1,jewel:2,trans:3,mansion:-1,port:2,air:3,ware:0,vault:3}};
+HROLE.safe={n:"Safecracker",ic:"🔓",sk:1,why:"Stealth"};
+const RL92={d:"driver",m:"muscle",l:"lookout",i:"inside",h:"hacker",s:"safe"};
+const LOAD92=[["none","✋","Bare hands",0,4,0,"Nobody is armed: a fight is hopeless, a case is light."],["light","🔫","Pistols",1850,0,8,"A pistol each: enough to be taken seriously."],
+	["medium","🔫","Submachine guns",6400,-4,16,"The guards do not argue. In a chase, people get hurt."],["heavy","💥","Rifles and vests",14700,-8,24,"A small army. Fight and someone may die."]];
+const DIS92=[["mask","🎭","Masks",340,-2,"Faces stay unknown to the witnesses."],["hivis","🦺","Hi-vis and hard hats",260,-2,"Workers nobody looks at twice."],["secu","🛡️","Security uniforms",1150,-3,"The guards take you for the relief shift."],
+	["cop","👮","Police uniforms",3900,-4,"Doors open fast — caught, it adds a third to the sentence."],["suit","🕴️","Suits, wigs and make-up",2450,-3,"Walk out like customers."],["glove","🧤","Gloves and overalls",180,0,"No prints, no hair: a case is a third lighter."]];
+const ESC92=[["swap","🔁","Switch cars",18700,8,"","A clean second car three blocks away."],["scan","📻","A police scanner",6450,5,"","Hear the dispatcher before the cars come."],["bike","🏍️","Motorbikes",23900,6,"","Two bikes for the narrow streets."],
+	["drop","🧳","Drop houses",41300,7,"","Stash the bags, walk away clean."],["boat","🚤","A fast boat",186000,10,"coast","For targets near the water."],["heli","🚁","A helicopter and a pilot",1240000,15,"big","Medium and large jobs only."],["docs","🪪","Fake passports",58800,8,"away","Abroad: the crew flies home under other names."]];
+/* the targets */
+const HS92=(()=>{const n=s=>{const m=/^([\d.]+)([kM]?)$/.exec(s);return m?+m[1]*(m[2]==="M"?1e6:m[2]==="k"?1e3:1):0;};
+	return HS92RAW.trim().split("\n").map((l,i)=>{const [s,type,ic,nm,where,loot,crew,txt]=l.split("|");
+		const L=loot.split("+").map(x=>{const p=x.split(":");if(p[0]==="x")return {k:"x"};if(p[0]==="d"){const [a,b]=p[2].split("-");return {k:"d",prod:p[1],lo:+a,hi:+b};}
+			let [a,b]=p[1].split("-");if(!/[kM]$/.test(a))a+=b.slice(-1);return {k:p[0],lo:n(a),hi:n(b)};});
+		const away=where[0]==="@",city=away?where.slice(1):"Los Angeles";
+		return {id:"h92_"+i,i,s:+s,type,ic,n:nm,city,away,dist:away?"":where,loot:L,roles:crew.split("").map(c=>RL92[c]).slice(0,10),txt};});})();
+const HSBY92=Object.fromEntries(HS92.map(T=>[T.id,T]));
+function v92Fix(){G.v92=G.v92||{};const V=G.v92;["drv","own","cd"].forEach(k=>{V[k]=V[k]||{};});["pl","done","hold","log"].forEach(k=>{V[k]=V[k]||[];});V.seq=V.seq||0;return V;}
+function unit92(T){if(!T.away)return T.dist;const C=city90(T.city);return C?C.units[0]:"";}
+function place92(T){const u=unit92(T),st=(()=>{try{return streets91(u);}catch(e){return [];}})(),s=st.length?st[Math.floor(frac(G.seed,"st92",T.id)*st.length)]:"";return {u,street:s,n:T.away?T.city:dn16(T.dist)};}
+function price92(prod){const P=PRODUCTS.find(p=>p.id===prod);return P?P.tiers[0][0]:20000;}
+function yr92(){return Math.floor(G.t/365);}
+/* the true haul: seeded per target and year, never round */
+function vals92(T){return T.loot.map((L,i)=>{if(L.k==="x")return {k:"x",v:0};const f=frac(G.seed,"v92",T.id,yr92(),i);
+	if(L.k==="d"){const kg=Math.max(1,Math.round(L.lo+(L.hi-L.lo)*f));return {k:"d",prod:L.prod,kg,v:kg*price92(L.prod)};}
+	const v=L.lo+(L.hi-L.lo)*f,u=v>=1e6?1000:10;return {k:L.k,v:Math.round(v/u)*u+(v>=1e6?Math.round(frac(G.seed,"o92",T.id,i)*900)*1:0)};});}
+function worth92(T){return vals92(T).reduce((s,x)=>s+x.v,0);}
+function intelN92(T){return [1,2,3,5][T.s];}
+function intelL92(T){return HT92[T.type].intel.slice(0,intelN92(T));}
+function jobsL92(T){return HT92[T.type].jobs.slice(0,V92.sz[T.s].jobs);}
+function seen92(T,p){return Math.min(V92.sz[T.s].jobs,1+((p&&p.intel)||0));}
+function range92(T,p){const W=worth92(T),N=intelN92(T),k=(p&&p.intel)||0,w=.6*(1-k/N)+.05,a=.7+.6*frac(G.seed,"ra92",T.id),b=.7+.6*frac(G.seed,"rb92",T.id);return [Math.max(0,Math.round(W*(1-w*a))),Math.round(W*(1+w*b))];}
+function lock92(T){const w=[],Z=V92.sz[T.s];if(unName27()<Z.un)w.push("Underworld name "+Z.un);if(T.s===3&&!Object.keys(G.made||{}).length)w.push("a made man");if(T.away&&!open90(T.city))w.push(T.city+" opened to us");
+	const cd=G.v92&&G.v92.cd[T.id];if(cd!=null&&G.t-cd<V92.cool)w.push("they are on guard until "+fmtDate(cd+V92.cool,1));return w;}
+function planOf92(id){return (G.v92?G.v92.pl:[]).find(p=>p.t===id);}
+function skill92(n,k){if(!n)return 0;const s=cs(n);return k==="c"?s[0]:k==="s"?s[1]:k==="d"?s[2]:s[3];}
+function crewN92(p){return p.crew.filter(Boolean).length;}
+function hasEsc92(p,k){return !!(p.ms&&p.ms[k]&&G.v92.own[k]);}
+function escOk92(T,E){return !E[5]||(E[5]==="coast"&&(()=>{const P=findPlace(unit92(T))||{};return (P.t||[]).some(t=>t==="coast"||t==="port");})())||(E[5]==="big"&&T.s>=2)||(E[5]==="away"&&T.away);}
+/* the numbers */
+function risk92(T,p){const Z=V92.sz[T.s],R=[["Base ("+Z.n.toLowerCase()+" job, "+HT92[T.type].n.toLowerCase()+")",Z.base+(V92.tmod[T.type]||0)]];
+	T.roles.forEach((r,i)=>{const n=p&&p.crew[i];R.push(n?[HROLE[r].n+": "+n.split(" ")[0]+" ("+hSkill(n,r)+")",-(hSkill(n,r)-2)*3]:[HROLE[r].n+": nobody",15]);});
+	jobsL92(T).slice(0,seen92(T,p)).forEach((J,i)=>{const n=p&&p.jobs[i];R.push(n?[J[0]+": "+n.split(" ")[0],-Math.round((1+skill92(n,J[1]))*1.5)]:[J[0]+": nobody on it",3]);});
+	const k=(p&&p.intel)||0;if(k)R.push(["Intel ("+k+" of "+intelN92(T)+")",-3*k]);else if(T.s>=2)R.push(["No intel on a job this size",10]);
+	const L=LOAD92[(p&&p.load!=null)?p.load:1];if(L[4])R.push(["Weapons: "+L[2].toLowerCase(),L[4]]);
+	const d=DIS92.filter(D=>p&&p.dis&&p.dis[D[0]]).reduce((s,D)=>s+D[4],0);if(d)R.push(["Disguises",Math.max(-8,d)]);
+	const u=unit92(T);R.push(["Police heat in "+place92(T).n,Math.round((G.heat[u]||0)/10)]);
+	if(T.away){if(cdOn90(T.city))R.push(["A crackdown in "+T.city,8]);if(!(G.own||[]).some(o=>city90(T.city)&&city90(T.city).units.includes(o.dist)))R.push(["Nobody of ours in "+T.city,6]);}
+	else if((G.cd14||{}).on>G.t)R.push(["Citywide crackdown",8]);
+	if(p&&p.crew.some(n=>n&&G.made&&G.made[n]))R.push(["A made man leads",-5]);
+	return {v:clamp(Math.round(R.reduce((s,r)=>s+r[1],0)),5,95),R};}
+function esc92(T,p,mode){const R=[["Base",V92.escBase]],n=p&&p.drv,lv=n&&G.v92.drv[n]||0;if(n&&lv)R.push(["Getaway driver "+n.split(" ")[0]+" (level "+lv+", driving "+skill92(n,"d")+")",lv*5+skill92(n,"d")*2]);else R.push(["No getaway driver",-10]);
+	ESC92.forEach(E=>{if(p&&hasEsc92(p,E[0])&&escOk92(T,E))R.push([E[2],E[4]]);});
+	const d=DIS92.filter(D=>p&&p.dis&&p.dis[D[0]]).length;if(d)R.push(["Disguises",Math.min(8,d*2)]);
+	if(T.away&&!(p&&hasEsc92(p,"docs")))R.push(["Far from home",-5]);
+	if(mode==="fight"){const L=LOAD92[p?p.load:1];R.push(["Fight our way out ("+L[2].toLowerCase()+")",L[5]+10]);}
+	return {v:clamp(Math.round(R.reduce((s,r)=>s+r[1],0)),5,95),R};}
+function costs92(T,p){const Z=V92.sz[T.s],n=T.roles.length,rows=[["🧰","Tools, cars and a place to plan",Z.tool,1]];
+	if(p){for(let k=0;k<p.intel;k++)rows.push(["🔍","Intel: "+intelL92(T)[k][0],Math.round(Z.intelC*(1+.15*k)),0,1]);
+		jobsL92(T).slice(0,seen92(T,p)).forEach((J,i)=>{if(p.jobs[i])rows.push(["❔",J[0],Z.jobC,1]);});
+		const L=LOAD92[p.load];if(L[3])rows.push([L[1],L[2]+" × "+n,L[3]*n,1]);
+		DIS92.forEach(D=>{if(p.dis[D[0]])rows.push([D[1],D[2]+" × "+n,D[3]*n,1]);});
+		if(p.drv)rows.push(["🚗","The getaway driver's night",Math.round(Z.tool*.08),1]);
+		ESC92.forEach(E=>{if(hasEsc92(p,E[0])&&escOk92(T,E))rows.push([E[1],E[2]+" (fuel, the day)",Math.round(E[3]*V92.fee),1]);});}
+	const go=rows.filter(r=>r[3]).reduce((s,r)=>s+r[2],0),paid=rows.filter(r=>r[4]).reduce((s,r)=>s+r[2],0);return {rows,go,paid,all:go+paid};}
+function days92(T,p){return V92.sz[T.s].setup+jobsL92(T).slice(0,seen92(T,p)).filter((J,i)=>p&&p.jobs[i]).length*V92.sz[T.s].jobD;}
+/* the plans */
+function plan92(id){const T=HSBY92[id],V=v92Fix();if(!T||planOf92(id))return;if(lock92(T).length){toast("Locked: "+lock92(T).join(", "));return;}
+	if(V.pl.length>=V92.board){toast("Three jobs on the board is the limit.");return;}V.pl.push({id:"p92_"+(++V.seq),t:id,st:"plan",crew:T.roles.map(()=>""),jobs:[],intel:0,load:1,dis:{},drv:"",ms:{},d0:Math.floor(G.t)});rd92();}
+function scout92(id){const p=planOf92(id),T=HSBY92[id];if(!p||p.st!=="plan"||p.intel>=intelN92(T))return;const Z=V92.sz[T.s],c=Math.round(Z.intelC*(1+.15*p.intel));
+	if(clean()+G.dirty<c){toast("You need "+money(c)+".");return;}payAny(c);book14("heist",c);p.st="intel";p.iEnd=G.t+Z.intelD;toast("🔍 "+intelL92(T)[p.intel][0]+": "+Z.intelD+" day"+(Z.intelD>1?"s":"")+".");rd92();}
+function drop92(id){const V=v92Fix();V.pl=V.pl.filter(p=>!(p.t===id&&(p.st==="plan"||p.st==="intel")));rd92();}
+function idle92(n){return n&&crewStatus(n)==="idle";}
+function why92(T,p){const w=[];if(p.st!=="plan")w.push(p.st==="intel"?"the scouts are still out":"already running");if(p.crew.some(n=>!n))w.push("fill every role of the crew");
+	const all=p.crew.filter(Boolean).concat(p.jobs.filter(Boolean),p.drv?[p.drv]:[]);if(all.some(n=>!idle92(n)))w.push((all.find(n=>!idle92(n))||"")+" is busy");
+	const c=costs92(T,p);if(clean()+G.dirty<c.go)w.push("the money: "+money(c.go));return w;}
+function go92(id){const p=planOf92(id),T=HSBY92[id];if(!p)return;const w=why92(T,p);if(w.length){toast(w[0]);return;}const c=costs92(T,p),R=risk92(T,p),E=esc92(T,p),dd=days92(T,p);
+	const body=`<div class="gp92"><p><b>${esc(T.n)}</b> — ${esc(place92(T).n)}. ${esc(T.txt.split(". ")[0])}.</p>
+		<div class="gn92"><div><span>💸</span><b>${money(c.go)}</b><i>paid now${c.paid?" (intel already paid: "+money(c.paid)+")":""}</i></div><div><span>⏳</span><b>${dd} day${dd>1?"s":""}</b><i>to set it up, then the hit on ${fmtDate(Math.floor(G.t)+dd,1)}</i></div>
+		<div class="${R.v>=40?"bad":""}"><span>🚨</span><b>${R.v}%</b><i>chance to be caught</i></div><div><span>🏃</span><b>${E.v}%</b><i>to get away if it goes wrong (running)</i></div></div>
+		<p class="small">${p.crew.filter(Boolean).length+p.jobs.filter(Boolean).length+(p.drv?1:0)} people are busy until it is over. The payout: ${money(range92(T,p)[0])} – ${money(range92(T,p)[1])} before the fences; the crew takes ${Math.round(V92.cut*100)}%.</p></div>`;
+	pop62("go92",{ic:"🎯",kick:"GO",title:"The plan is set",body,foot:`<button class="buy r" data-gn92="0">NOT YET</button><button class="buy g big15" data-gn92="1">GO</button>`,w:860,cls:"go92p"});
+	$$("#modal [data-gn92]").forEach(b=>b.onclick=()=>{$("#modal").classList.remove("on");if(b.dataset.gn92!=="1")return;const w=why92(T,p);if(w.length){toast(w[0]);return;}
+		payAny(c.go);book14("heist",c.go);p.paid=(p.paid||0)+c.go;p.risk=R.v;p.esc=E.v;p.st="setup";p.d0=Math.floor(G.t);p.d1=Math.floor(G.t)+dd;
+		p.crew.concat(p.jobs,[p.drv]).filter(Boolean).forEach(n=>G.crewState[n]={st:"on a heist",until:p.d1+1});log("ops",`${T.ic} GO: ${T.n} — the hit on ${fmtDate(p.d1,1)}, risk ${R.v}%.`,true);rd92();});}
+/* the day: scouts come back, the hit happens */
+function daily92(day){const V=v92Fix();V.pl.slice().forEach(p=>{const T=HSBY92[p.t];if(!T)return;
+	if(p.st==="intel"&&G.t>=p.iEnd){p.intel++;p.st="plan";const I=intelL92(T)[p.intel-1];log("ops",`🔍 ${T.n}: ${I[0]} — ${I[1]}`);if(p.intel>=intelN92(T))alert({ic:"🔍",cat:"ops",title:"Scouted: "+T.n,lines:["Everything there is to learn about "+T.n+" is on the board.","The payout is narrow now: "+money(range92(T,p)[0])+" – "+money(range92(T,p)[1])+"."]});}
+	else if(p.st==="setup"&&G.t>=p.d1)hit92(p,T);
+	else if(p.st==="chase"&&day-p.c0>=V92.auto)run92(p.id,"run",1);});}
+function hit92(p,T){const roll=frac(G.seed,"hit92",p.id)*100;if(roll>=p.risk){haul92(p,T,1,"ok");return;}
+	p.st="chase";p.c0=Math.floor(G.t);G.v92.ch=p.id;log("ops",`🚨 ${T.n}: the alarm went. They are running.`,true);
+	if(!MAPWIN&&!Q13)setTimeout(()=>{try{pause();chase92(p.id);}catch(e){}},0);}
+function chase92(pid){const p=G.v92.pl.find(x=>x.id===pid);if(!p||p.st!=="chase")return;const T=HSBY92[p.t],A=esc92(T,p,"run"),B=esc92(T,p,"fight"),L=LOAD92[p.load];
+	const card=(k,ic,t,E,txt)=>`<button class="ch92 ${k}" data-ch92="${k}"><span>${ic}</span><b>${t}</b><em>${E.v}%</em><i>${txt}</i></button>`;
+	const body=`<div class="cs92"><p>The alarm went at <b>${esc(T.n)}</b>. ${p.crew.filter(Boolean).length} of ours are in the street with the bags, sirens two blocks away.${p.drv?" "+esc(p.drv)+" has the engine running.":""}</p>
+		<div class="cc92">${card("run","🏃","Run — no shooting",A,"The police try to take them down for prison time. Nobody dies. Half the bags come home if they make it.")}
+		${card("fight","🔫","Fight our way out",B,p.load?"With "+L[2].toLowerCase()+": a better chance, and more bags kept — but police and our own may be hurt or killed, and the sentences get longer.":"Bare hands against the police: it will not end well.")}</div>
+		<p class="small">${A.R.map(r=>esc(r[0])+" "+(r[1]>0?"+":"")+r[1]).join(" · ")}</p></div>`;
+	pop62("ch92",{ic:"🚨",kick:"IT WENT WRONG",title:"Run or fight?",body,foot:"",w:980,cls:"ch92p"},1);$("#alClose").onclick=null;$("#alClose").style.display="none";
+	$$("#modal [data-ch92]").forEach(b=>b.onclick=()=>{$("#modal").classList.remove("on");$("#alClose").style.display="";run92(pid,b.dataset.ch92);});}
+function run92(pid,mode,auto){try{if(!$("#modal.on .ch92p"))$("#alClose").style.display="";}catch(e){}const V=v92Fix(),p=V.pl.find(x=>x.id===pid);if(!p||p.st!=="chase")return;const T=HSBY92[p.t],E=esc92(T,p,mode),r=k=>frac(G.seed,k,p.id),Z=V92.sz[T.s],L=p.load,lines=[];
+	const out=r("esc92")*100<E.v,place=place92(T),crew=p.crew.filter(Boolean);let copH=0,copD=0,ourH="",ourD="";
+	if(mode==="fight"){copH=r("ch92")<.25+L*.15;copD=L>=2&&r("cd92")<.06+L*.06;if(r("oh92")<.3)ourH=crew[Math.floor(r("ohw92")*crew.length)];if(r("od92")<.04+L*.02)ourD=crew[Math.floor(r("odw92")*crew.length)];
+		if(copD){lines.push("💀 A police officer died in the shooting.");G.heatFed=(G.heatFed||0)+15;cdAdd(20,"A police officer killed");paper("OFFICER KILLED IN "+place.n.toUpperCase()+" ROBBERY","The city mourns; every patrol is out tonight.");}
+		else if(copH)lines.push("🩸 A police officer was wounded.");
+		if(ourD&&ourD!=="Luis Virelli"){G.crewState[ourD]={st:"dead",until:1e9};lines.push("⚰️ "+ourD+" was killed.");}else if(ourH){G.crewState[ourH]={st:"hurt",until:G.t+21};lines.push("🩹 "+ourH+" was hit (21 days).");}}
+	G.heat[place.u]=clamp((G.heat[place.u]||0)+6+T.s*6+(mode==="fight"?8:0),0,100);
+	if(out){lines.unshift(auto?"The Consigliere told them to run. They made it.":"They made it out.");haul92(p,T,V92.part[mode],"esc",lines);return;}
+	const nIn=Math.min(crew.length,T.s>=2?2:1),caught=[];for(let i=0;i<nIn;i++){const c=crew.filter(n=>!caught.includes(n)&&n!==ourD);if(!c.length)break;caught.push(c[Math.floor(r("cw92"+i)*c.length)]);}
+	const days=Math.round(Z.prison*(mode==="fight"?1.5:1)*(copD?2.5:1)*(p.dis.cop?1.3:1));
+	caught.forEach(n=>{G.crewState[n]={st:"in prison",until:G.t+days};lines.push("⛓️ "+n+" was caught: "+days+" days in prison.");
+		if(talk92(n,T,p)){const w=Math.round((15+T.s*12)*(p.dis.glove?.67:1));try{case17Add(copD?"violent":"robbery",`${n} talked about the ${T.n} job.`,w,T.away?"dtla":T.dist,{title:"The "+T.n+" job — "+n+" talked"});}catch(e){}lines.push("🗣️ "+n+" talked. A case points at the family.");}
+		else lines.push("🤐 "+n+" said nothing.");});
+	lines.unshift(auto?"The Consigliere told them to run. They did not make it.":"They did not make it.");end92(p,T,"caught",0,lines);}
+function talk92(n,T,p){let c=8+V92.sz[T.s].talk;try{const tr=tr44(n)||{};if(tr.coward)c+=25;if(tr.gossip)c+=20;if(tr.liar)c+=10;if(tr.brave)c-=10;if(tr.quiet)c-=12;if(tr.tough)c-=8;if(tr.oldsch)c-=10;}catch(e){}
+	const l=v10LoyOf(n);c+=l<40?20:l<60?8:0;if(T.s>=2&&p.intel<intelN92(T))c+=T.s===3?15:7;if(G.made&&G.made[n])c-=15;return frac(G.seed,"tk92",p.id,n)*100<clamp(c,2,90);}
+function haul92(p,T,share,how,pre){const V=v92Fix(),day=Math.floor(G.t),lines=(pre||[]).slice();let cash=0;const got=[];
+	vals92(T).forEach(x=>{if(x.k==="x"){const pl=place92(T),S=W2.bribes.filter(b=>b.scope==="c:"+T.city||b.scope==="d:"+pl.u),o=S.length?S[Math.floor(frac(G.seed,"x92",p.id)*S.length)]:null;
+			if(o){try{addLev42(o.n,"money",4,3,"papers from the "+T.n+" job","heist");}catch(e){}lines.push("📁 Papers on "+o.t.toLowerCase()+" "+o.n+": leverage.");}return;}
+		if(x.k==="c"){cash+=Math.round(x.v*share);return;}
+		const it={id:"i92_"+(++V.seq),k:x.k,prod:x.prod,kg:x.kg?Math.max(1,Math.floor(x.kg*share)):0,v:Math.round(x.v*share),from:T.n,d:day};V.hold.push(it);got.push(it);});
+	if(cash){const cut=Math.round(cash*V92.cut);G.dirty+=cash-cut;book14("cuts",cut);lines.push("💵 "+money(cash)+" in cash; the crew took "+money(cut)+".");}
+	if(got.length)lines.push("📦 "+got.map(i=>FENCE92[i.k][0]+" "+(i.k==="d"?i.kg+" kg "+i.prod:money(i.v))).join(", ")+" wait in the haul room: choose what to fence.");
+	G.rep.cred=(G.rep.cred||0)+(how==="ok"?2+T.s*2:1);G.rep.fear=(G.rep.fear||0)+1;try{cdAdd(2+T.s*2,"Robberies");}catch(e){}
+	end92(p,T,how,cash+got.reduce((s,i)=>s+i.v,0),lines);if(got.length&&!MAPWIN&&!Q13)setTimeout(()=>{try{fence92(got.map(i=>i.id));}catch(e){}},0);}
+function end92(p,T,res,got,lines){const V=v92Fix(),day=Math.floor(G.t);p.crew.concat(p.jobs,[p.drv]).filter(Boolean).forEach(n=>{const s=G.crewState[n];if(s&&s.st==="on a heist")G.crewState[n]={st:"idle",until:0};});
+	V.pl=V.pl.filter(x=>x!==p);V.cd[T.id]=day;V.done.push({t:T.id,d:day,res,got,risk:p.risk});if(V.done.length>60)V.done.shift();if(V.ch===p.id)V.ch=null;
+	(p.crew||[]).filter(Boolean).forEach(n=>{try{giveXp&&res!=="caught"&&giveXp({team:[n],kind:"heist"},true);}catch(e){}});
+	const pl=place92(T);alert({ic:res==="ok"?T.ic:res==="esc"?"⚠️":"🚨",imp:1,cat:"ops",title:(res==="ok"?"Clean job: ":res==="esc"?"Got away: ":"Caught: ")+T.n,lines:lines.concat(["Risk was "+p.risk+"%. 📍 "+pl.n+(pl.street?", "+pl.street:"")+"."])});
+	try{paper(res==="caught"?`ROBBERY FOILED IN ${pl.n.toUpperCase()}`:`DARING ROBBERY IN ${pl.n.toUpperCase()}`,res==="caught"?"Suspects in custody; police hunt the rest.":"Police have no suspects. \"Professionals,\" says a detective.");}catch(e){}
+	V.log.push([day,res,T.id]);if(V.log.length>80)V.log.shift();try{renderAll();}catch(e){}}
+/* the haul room and the fences */
+function cutOf92(it){return Math.max(.05,FENCE92[it.k][3]-(G.t-it.d>=V92.hot?V92.cooled:0));}
+function fence92(sel){const V=v92Fix();const on=new Set(sel||[]),H=V.hold;
+	const row=it=>{const F=FENCE92[it.k],c=cutOf92(it),net=Math.round(it.v*(1-c)*(1-V92.cut)),hot=G.t-it.d<V92.hot;
+		return `<button class="fi92 ${on.has(it.id)?"on":""}" data-fi92="${esc(it.id)}"><span>${F[0]}</span><b>${it.k==="d"?it.kg+" kg "+esc((PRODUCTS.find(p=>p.id===it.prod)||{n:it.prod}).n):esc(F[1])} · ${money(it.v)}</b><i>from ${esc(it.from)} · ${esc(F[2])} takes ${Math.round(c*100)}% ${hot?"(hot until "+fmtDate(it.d+V92.hot,1)+")":"(cooled)"} → you keep ${money(net)}</i></button>`;};
+	const tot=H.filter(i=>on.has(i.id)).reduce((s,i)=>s+Math.round(i.v*(1-cutOf92(i))*(1-V92.cut)),0),drugs=H.filter(i=>on.has(i.id)&&i.k==="d");
+	const body=`<div class="fh92"><p>Click what to fence. Each fence takes a share of the worth; goods cool down after ${V92.hot} days and the cut drops ${Math.round(V92.cooled*100)} points. The crew still takes ${Math.round(V92.cut*100)}% of what you get. What you keep waits here. ${ii("Fences: jewels 55%, art 70%, gold 30%, goods 40%, bonds 50%, guns 45%, plants 45%, product 40% [PROPOSED]. Product can also go to the LA stash.")}</p>
+		<div class="fl92">${H.map(row).join("")||"<p>The haul room is empty.</p>"}</div></div>`;
+	pop62("fh92",{ic:"📦",kick:"THE HAUL ROOM",title:H.length+" item"+(H.length===1?"":"s")+" waiting",body,foot:`<span class="small">Selected: you keep ${money(tot)}</span>${drugs.length?`<button class="btn gold" data-fs92="stash">❄️ TO THE STASH (${drugs.length})</button>`:""}<button class="buy g" data-fs92="fence" ${on.size?"":"disabled"}>💰 FENCE THE SELECTED</button>`,w:1100,cls:"fh92p"});
+	$$("#modal [data-fi92]").forEach(b=>b.onclick=()=>{const id=b.dataset.fi92;on.has(id)?on.delete(id):on.add(id);fence92([...on]);});
+	$$("#modal [data-fs92]").forEach(b=>b.onclick=()=>{const V=v92Fix();if(b.dataset.fs92==="stash"){drugs.forEach(i=>{G.stash[i.prod]=(G.stash[i.prod]||0)+i.kg;});V.hold=V.hold.filter(i=>!drugs.includes(i));toast("❄️ Into the LA stash.");fence92([]);return;}
+		let got=0,cut=0;V.hold.filter(i=>on.has(i.id)).forEach(i=>{const g=Math.round(i.v*(1-cutOf92(i))),c=Math.round(g*V92.cut);got+=g-c;cut+=c;});G.dirty+=got;book14("cuts",cut);V.hold=V.hold.filter(i=>!on.has(i.id));
+		toast("💰 The fences paid "+money(got)+".");try{stamp68&&stamp68("FENCED");}catch(e){}fence92([]);rd92(1);});}
+/* the getaway: drivers and measures */
+function getaway92(){const V=v92Fix(),idle=G.crew.filter(n=>n!=="Luis Virelli"&&!V.drv[n]&&crewStatus(n)!=="dead");
+	const drv=Object.keys(V.drv).filter(n=>G.crew.includes(n)).map(n=>{const lv=V.drv[n],c=V92.drvC[lv];return `<div class="dv92"><b>🚗 ${esc(n)}</b><i>level ${lv} · driving ${skill92(n,"d")} · ${esc(crewStatus(n))}</i>${lv<5?`<button class="buy g" data-dt92="${esc(n)}">TRAIN → ${lv+1} · ${money(c)}</button>`:"<em>the best there is</em>"}<button class="buy r" data-dx92="${esc(n)}">✕</button></div>`;}).join("");
+	const ms=ESC92.map(E=>`<div class="dv92 ${V.own[E[0]]?"own":""}"><b>${E[1]} ${esc(E[2])}</b><i>${esc(E[6])} · escape +${E[4]}${E[5]==="coast"?" · by the water":E[5]==="big"?" · medium and large":E[5]==="away"?" · abroad":""}</i>${V.own[E[0]]?"<em>✔ ours · "+money(Math.round(E[3]*V92.fee))+" a job</em>":`<button class="buy g" data-mb92="${E[0]}">BUY · ${money(E[3])}</button>`}</div>`).join("");
+	const body=`<div class="ga92"><div><h4>🚗 Getaway drivers ${ii("A getaway driver waits with the engine running; each level adds 5 to the escape and their driving skill counts twice. Training costs grow by level [PROPOSED].")}</h4>${drv||"<p>No getaway drivers yet.</p>"}
+		<label>＋ MAKE A DRIVER <select data-da92><option value="">— pick one of ours —</option>${idle.map(n=>`<option>${esc(n)}</option>`).join("")}</select></label></div>
+		<div><h4>🧰 Measures ${ii("Bought once, ours for good; each job that uses one pays its fuel and the day (4% of the price).")}</h4>${ms}</div></div>`;
+	pop62("ga92",{ic:"🏁",kick:"THE GETAWAY",title:"Drivers and measures",body,foot:"",w:1240,cls:"ga92p"});
+	const sel=$("#modal [data-da92]");if(sel)sel.onchange=()=>{if(!sel.value)return;v92Fix().drv[sel.value]=1;toast("🚗 "+sel.value+" drives for the heists now.");getaway92();};
+	$$("#modal [data-dt92]").forEach(b=>b.onclick=()=>{const n=b.dataset.dt92,lv=V.drv[n],c=V92.drvC[lv];if(clean()+G.dirty<c){toast("You need "+money(c)+".");return;}payAny(c);book14("heist",c);V.drv[n]=lv+1;getaway92();});
+	$$("#modal [data-dx92]").forEach(b=>b.onclick=()=>{delete V.drv[b.dataset.dx92];getaway92();});
+	$$("#modal [data-mb92]").forEach(b=>b.onclick=()=>{const E=ESC92.find(x=>x[0]===b.dataset.mb92);if(clean()+G.dirty<E[3]){toast("You need "+money(E[3])+".");return;}payAny(E[3]);book14("heist",E[3]);V.own[E[0]]=1;getaway92();});}
+/* the page */
+function ui92(){G.ui.hs92=G.ui.hs92||{s:0,w:"all",t:""};return G.ui.hs92;}
+function rd92(keep){if(!keep&&$("#modal.on .ga92p, #modal.on .fh92p"))return;try{if(G.ui.tab==="missions")renderPage("missions");}catch(e){}}
+function row92(T){const p=planOf92(T.id),lk=lock92(T),r=range92(T,p),u=ui92();return `<button class="tr92 ${u.t===T.id?"on":""} ${lk.length?"lk":""} ${p?"pl":""}" data-t92="${T.id}" data-tip="${esc(T.n+"\n"+(lk.length?"🔒 "+lk.join(", "):HT92[T.type].n+" · "+V92.sz[T.s].n))}"><span>${T.ic}</span><b>${esc(T.n)}</b><i>${esc(T.away?T.city:dn16(T.dist))}</i><em>${lk.length?"🔒":p?({plan:"📋",intel:"🔍",setup:"⏳",chase:"🚨"}[p.st]):"~"+bigMoney(Math.round((r[0]+r[1])/2))}</em></button>`;}
+function board92(T){const p=planOf92(T.id),lk=lock92(T),pl=place92(T),r=range92(T,p),N=intelN92(T),k=p?p.intel:0,ro=p&&p.st!=="plan",Z=V92.sz[T.s];
+	const kinds=[...new Set(T.loot.map(L=>L.k))].map(x=>x==="c"?"💵 cash":x==="x"?"📁 papers":FENCE92[x][0]+" "+FENCE92[x][1].toLowerCase()).join(" · ");
+	const idle=G.crew.filter(n=>n!=="Luis Virelli"&&(crewStatus(n)==="idle"||(p&&(p.crew.includes(n)||p.jobs.includes(n)))));
+	const opt=(cur,skill)=>`<option value="">— nobody —</option>`+idle.map(n=>`<option value="${esc(n)}" ${n===cur?"selected":""}>${esc(n)} (${skill(n)})</option>`).join("");
+	const nR=T.roles.length,J=jobsL92(T),sv=seen92(T,p);
+	const pos=(i,n,top)=>{const a=top?Math.PI*(1.08+.84*(n<2?.5:i/(n-1))):Math.PI*(.92-.84*(n<2?.5:i/(n-1)));return [50+Math.cos(a)*41,50+Math.sin(a)*(top?40:38)];};
+	let h=`<div class="bd92 ${p?"":"pre"}"><svg class="sv92" viewBox="0 0 100 100" preserveAspectRatio="none">${T.roles.map((r,i)=>{const [x,y]=pos(i,nR,1);return `<line x1="50" y1="50" x2="${x}" y2="${y}" class="${p&&p.crew[i]?"on":""}"/>`;}).join("")}${J.map((c,i)=>{const [x,y]=pos(i,J.length,0);return `<line x1="50" y1="50" x2="${x}" y2="${y}" class="${i<sv?(p&&p.jobs[i]?"on":"kn"):"q"}"/>`;}).join("")}</svg>
+		<div class="tg92"><span class="ti92">${T.ic}</span><em>${V92.sz[T.s].ic} ${V92.sz[T.s].n.toUpperCase()} · ${esc(HT92[T.type].n.toUpperCase())}</em><b>${esc(T.n)}</b><i>📍 ${esc(pl.n)}${pl.street?" · "+esc(pl.street):""}</i><p>${esc(T.txt)}</p>
+		<div class="py92"><span>${k>=N?"PAYOUT":"?? PAYOUT"}</span><b>${money(r[0])} – ${money(r[1])}</b><i>${k?esc(kinds):"rumours: "+esc(kinds)}</i></div>
+		<div class="in92">${Array.from({length:N},(_,i)=>`<i class="${i<k?"on":p&&p.st==="intel"&&i===k?"run":""}" data-tip="${esc(intelL92(T)[i][0]+(i<k?": "+intelL92(T)[i][1]:""))}">${i<k?"✔":i+1}</i>`).join("")}
+			${!p?"":p.st==="intel"?`<span>🔍 scouts out until ${fmtDate(p.iEnd,1)}</span>`:k<N&&p.st==="plan"?`<button class="buy g" data-sc92="${T.id}">🔍 ${esc(intelL92(T)[k][0])} · ${money(Math.round(Z.intelC*(1+.15*k)))} · ${Z.intelD}d</button>`:k>=N?"<span>✔ fully scouted</span>":""}</div></div>`;
+	T.roles.forEach((r,i)=>{const [x,y]=pos(i,nR,1),n=p&&p.crew[i];h+=`<div class="sl92 ${n?"on":""}" style="left:${x}%;top:${y}%"><em>${HROLE[r].ic} ${HROLE[r].n.toUpperCase()}</em>${p&&!ro?`<select data-cr92="${i}">${opt(n,m=>hSkill(m,r))}</select>`:`<b>${esc(n||"—")}</b>`}<i>${n?esc(HROLE[r].why.split(" ")[0])+" "+hSkill(n,r):"empty +15%"}</i></div>`;});
+	J.forEach((c,i)=>{const [x,y]=pos(i,J.length,0),n=p&&p.jobs[i],kn=i<sv,ic={c:"💪",s:"🤫",d:"🚗",t:"🗣️"}[c[1]];
+		h+=`<div class="jb92 ${kn?(n?"on":"kn"):"q"}" style="left:${x}%;top:${y}%">${kn?`<em>${ic} ${esc(c[0])}</em><i>${esc(c[2])}</i>${p&&!ro?`<select data-jb92="${i}">${opt(n,m=>skill92(m,c[1]))}</select>`:`<b>${esc(n||"—")}</b>`}`:`<em>??</em><i>intel reveals this job</i>`}</div>`;});
+	h+=`</div>`;
+	if(!p)h+=`<div class="pk92">${lk.length?`<span class="bad">🔒 ${esc(lk.join(" · "))}</span>`:`<button class="buy g" data-pk92="${T.id}">📋 PUT IT ON THE BOARD</button>`}</div>`;
+	else{h+=`<div class="ch92s"><div><b>🔫 WEAPONS</b>${LOAD92.map((L,i)=>`<button class="c92 ${p.load===i?"on":""}" data-ld92="${i}" ${ro?"disabled":""} data-tip="${esc(L[6]+(L[3]?" "+money(L[3])+" a man.":""))}">${L[1]} ${esc(L[2])}</button>`).join("")}</div>
+		<div><b>🎭 DISGUISE</b>${DIS92.map(D=>`<button class="c92 ${p.dis[D[0]]?"on":""}" data-ds92="${D[0]}" ${ro?"disabled":""} data-tip="${esc(D[5]+" "+money(D[3])+" a man.")}">${D[1]} ${esc(D[2])}</button>`).join("")}</div>
+		<div><b>🏁 ESCAPE</b><select data-dv92 ${ro?"disabled":""}><option value="">— no getaway driver —</option>${Object.keys(G.v92.drv).filter(n=>G.crew.includes(n)).map(n=>`<option ${p.drv===n?"selected":""} value="${esc(n)}">${esc(n)} (level ${G.v92.drv[n]})</option>`).join("")}</select>
+		${ESC92.filter(E=>G.v92.own[E[0]]&&escOk92(T,E)).map(E=>`<button class="c92 ${p.ms[E[0]]?"on":""}" data-ms92="${E[0]}" ${ro?"disabled":""}>${E[1]} ${esc(E[2])}</button>`).join("")||`<span class="small">no measures bought — 🏁 GETAWAY</span>`}</div></div>`;}
+	return h;}
+function side92(T){const p=planOf92(T.id),c=costs92(T,p),r=range92(T,p),R=risk92(T,p),E=esc92(T,p),dd=days92(T,p),cutL=(r[0]+r[1])/2;
+	const fences=vals92(T).reduce((s,x)=>s+(x.k==="c"||x.k==="x"?0:x.v*FENCE92[x.k][3]),0),W=worth92(T)||1,fr=fences/W,net=v=>Math.round(v*(1-fr)*(1-V92.cut));
+	let h=`<h4>💸 THE COSTS ${ii("Listed as you add things: the tools from the start, intel as you buy it, the jobs you fill, weapons and disguises per man, the getaway. Paid at GO — intel is paid when the scouts go out.")}</h4><div class="cl92">${c.rows.map(x=>`<div class="${x[4]?"pd":""}"><span>${x[0]}</span><b>${esc(x[1])}</b><i>${money(x[2])}${x[4]?" ✔":""}</i></div>`).join("")}</div>
+		<div class="ct92"><b>TOTAL</b><i>${money(c.all)}</i></div>
+		<div class="nb92"><div><span>${p&&p.intel>=intelN92(T)?"PAYOUT":"?? PAYOUT"}</span><b>${money(r[0])} – ${money(r[1])}</b><i>after fences and the crew's ${Math.round(V92.cut*100)}%: ${money(net(r[0]))} – ${money(net(r[1]))}</i></div>
+		<div class="${net(r[0])-c.all<0?"bad":""}"><span>PROFIT</span><b>${money(net(r[0])-c.all)} – ${money(net(r[1])-c.all)}</b></div>
+		<div class="${R.v>=40?"bad":R.v<25?"ok":""}"><span>🚨 CAUGHT</span><b>${R.v}%</b>${ii(R.R.map(x=>x[0]+": "+(x[1]>0?"+":"")+x[1]).join("\n"))}</div>
+		<div><span>🏃 ESCAPE</span><b>${E.v}%</b>${ii(E.R.map(x=>x[0]+": "+(x[1]>0?"+":"")+x[1]).join("\n"))}</div>
+		<div><span>⏳ TIME</span><b>${dd} day${dd>1?"s":""}</b><i>${p&&p.st==="setup"?"the hit on "+fmtDate(p.d1,1):"to set it up after GO"}</i></div></div>`;
+	if(p){const w=why92(T,p);h+=p.st==="setup"?`<div class="st92">⏳ IN SETUP — the hit on ${fmtDate(p.d1,1)}</div>`:p.st==="chase"?`<button class="buy r big15" data-cx92="${p.id}">🚨 RUN OR FIGHT</button>`:
+		`<div class="gb92"><button class="buy r" data-dp92="${T.id}">TEAR DOWN</button><button class="buy g big15" data-go92="${T.id}" ${w.length?`data-tip="${esc(w.join("\n"))}"`:""}>GO</button></div>${w.length?`<p class="small bad">${esc(w[0])}</p>`:""}`;}
+	return h;}
+function page92(){const V=v92Fix(),u=ui92(),L=HS92.filter(T=>T.s===u.s&&(u.w==="all"||(u.w==="la"?!T.away:T.away))),plans=V.pl.map(p=>HSBY92[p.t]).filter(Boolean);
+	if(!u.t||!HSBY92[u.t])u.t=(plans[0]||L.find(T=>!lock92(T).length)||L[0]||HS92[0]).id;const T=HSBY92[u.t],old=(G.hs15&&G.hs15.act||[]).length;
+	let h=head10("missions","Missions","Heists: pick a target, scout it, fill the crew and the jobs, choose the weapons, the disguise and the getaway, then GO.");
+	h+=`<div class="tb92 top71"><span>${V.pl.length} / ${V92.board} on the board</span><button class="btn gold" data-ga92>🏁 GETAWAY (${Object.keys(V.drv).length} drivers)</button><button class="btn gold" data-fh92>📦 HAUL ROOM (${V.hold.length})</button>${old?`<span class="small">${old} old job${old>1?"s":""} still running — ${old>1?"they end":"it ends"} by itself</span>`:""}</div>`;
+	h+=`<div class="hs92 fill79" data-fill79="hs92"><div class="hl92"><div class="zs92">${V92.sz.map((Z,i)=>`<button class="${u.s===i?"on":""}" data-sz92="${i}">${Z.ic} ${Z.n}</button>`).join("")}</div>
+		<div class="zs92 w">${[["all","🌍 All"],["la","🌴 LA"],["away","✈️ Abroad"]].map(([k,l])=>`<button class="${u.w===k?"on":""}" data-wh92="${k}">${l}</button>`).join("")}</div>
+		${plans.length?`<div class="pls92">${plans.map(row92).join("")}</div>`:""}<div class="ls92">${L.map(row92).join("")}</div></div>
+		<div class="hm92">${board92(T)}</div><div class="hr92">${side92(T)}</div></div>`;
+	return h;}
+function bind92(){const v=$("#v-missions");if(!v||!v.querySelector(".hs92"))return;const u=ui92(),T=HSBY92[u.t],p=T&&planOf92(T.id);
+	v.querySelectorAll("[data-sz92]").forEach(b=>b.onclick=()=>{u.s=+b.dataset.sz92;u.t="";rd92();});
+	v.querySelectorAll("[data-wh92]").forEach(b=>b.onclick=()=>{u.w=b.dataset.wh92;u.t="";rd92();});
+	v.querySelectorAll("[data-t92]").forEach(b=>b.onclick=()=>{u.t=b.dataset.t92;const X=HSBY92[u.t];if(X)u.s=X.s;rd92();});
+	v.querySelectorAll("[data-pk92]").forEach(b=>b.onclick=()=>plan92(b.dataset.pk92));
+	v.querySelectorAll("[data-sc92]").forEach(b=>b.onclick=()=>scout92(b.dataset.sc92));
+	v.querySelectorAll("[data-dp92]").forEach(b=>b.onclick=()=>drop92(b.dataset.dp92));
+	v.querySelectorAll("[data-go92]").forEach(b=>b.onclick=()=>go92(b.dataset.go92));
+	v.querySelectorAll("[data-cx92]").forEach(b=>b.onclick=()=>chase92(b.dataset.cx92));
+	const ga=v.querySelector("[data-ga92]");if(ga)ga.onclick=()=>getaway92();const fh=v.querySelector("[data-fh92]");if(fh)fh.onclick=()=>fence92([]);
+	if(!p)return;const used=()=>p.crew.concat(p.jobs,[p.drv]).filter(Boolean);
+	v.querySelectorAll("[data-cr92]").forEach(s=>s.onchange=()=>{const i=+s.dataset.cr92,n=s.value;if(n&&used().includes(n)&&p.crew[i]!==n){toast("One person, one place.");rd92();return;}p.crew[i]=n;rd92();});
+	v.querySelectorAll("[data-jb92]").forEach(s=>s.onchange=()=>{const i=+s.dataset.jb92,n=s.value;if(n&&used().includes(n)&&p.jobs[i]!==n){toast("One person, one place.");rd92();return;}p.jobs[i]=n;rd92();});
+	v.querySelectorAll("[data-ld92]").forEach(b=>b.onclick=()=>{p.load=+b.dataset.ld92;rd92();});
+	v.querySelectorAll("[data-ds92]").forEach(b=>b.onclick=()=>{const k=b.dataset.ds92;p.dis[k]=!p.dis[k];rd92();});
+	v.querySelectorAll("[data-ms92]").forEach(b=>b.onclick=()=>{const k=b.dataset.ms92;p.ms[k]=!p.ms[k];rd92();});
+	const dv=v.querySelector("[data-dv92]");if(dv)dv.onchange=()=>{const n=dv.value;if(n&&(p.crew.includes(n)||p.jobs.includes(n))){toast("One person, one place.");rd92();return;}p.drv=n;rd92();};}
+extPage26("missions","Heists",page92,bind92);
+FILL79.hs92=function(el){const h=el.clientHeight;el.querySelectorAll(".hl92,.hm92,.hr92").forEach(c=>c.style.height=h+"px");const ls=el.querySelector(".ls92");if(ls){ls.classList.remove("d1","d2");if(ls.scrollHeight>ls.clientHeight+2)ls.classList.add("d1");if(ls.scrollHeight>ls.clientHeight+2)ls.classList.add("d2");}};
+TUTOR["missions|Heists"]="Pick a target on the left (four sizes, LA and abroad). Put it on the board, send the scouts (each intel step narrows the payout, lowers the risk and turns a ?? into a job you can fill), choose the crew, the weapons, the disguise and the getaway. The costs add up on the right. GO shows the bill, the time and the chance to be caught. If it goes wrong you choose: run or fight. What is not cash comes home to the haul room: click what to fence.";
+/* the day, Needs you, the city page */
+const _dt92=dayTick;dayTick=function(d){const r=_dt92.apply(this,arguments);if(!MAPWIN){try{daily92(Math.floor(G.t));}catch(e){console.warn("v92 day",e);}}return r;};
+const _na92=needsAll64;needsAll64=function(){const out=_na92.apply(this,arguments);try{if(G.v92){G.v92.pl.forEach(p=>{const T=HSBY92[p.t];if(!T)return;if(p.st==="chase")out.push({id:"hs92:"+p.id,ic:"🚨",lv:"hot",u:96,t:"The job went wrong: "+T.n,s:"Run or fight — choose now.",go:["hs92",p.id]});});
+	if(G.v92.hold.length&&G.v92.hold.some(i=>G.t-i.d>=V92.hot))out.push({id:"fh92",ic:"📦",lv:"wat",u:30,t:"The haul room: "+G.v92.hold.length+" item"+(G.v92.hold.length>1?"s":""),s:"Some of it has cooled — the fences take less now.",go:["fh92"]});}}catch(e){}return out;};
+const _go92=go64;go64=function(x){if(x&&x.go&&x.go[0]==="hs92"){$("#modal").classList.remove("on");return chase92(x.go[1]);}if(x&&x.go&&x.go[0]==="fh92"){return fence92([]);}return _go92.apply(this,arguments);};
+const _cx92=cxIndex27;cxIndex27=function(){const o=_cx92.apply(this,arguments);if(o&&!o.v92){o.v92=1;HS92.forEach(T=>o.push({t:"missions",s:"Heists",n:T.n,x:T.n+" "+T.city+" "+T.txt}));}return o;};
+function inCity92(city){return HS92.filter(T=>T.away?T.city===city:city==="Los Angeles");}
+/* state */
+const _nS92=newState;newState=function(){const S=_nS92.apply(this,arguments);try{S.v92={pl:[],done:[],hold:[],drv:{},own:{},cd:{},ch:null,seq:0,log:[]};}catch(e){}return S;};
+const _up92=upgrade;upgrade=function(){const r=_up92.apply(this,arguments);try{v92Fix();}catch(e){}return r;};
+try{if(typeof G!=="undefined"&&G)v92Fix();}catch(e){}
+/* ===== end v92 ===== */
+
 
 
 
@@ -30575,6 +31018,103 @@ h3.tt82 .ic82w{margin-left:auto;display:inline-flex;gap:6px}
 .lc91p .cr90,.fo91p .cr90{display:grid;grid-template-columns:24px 190px 1fr;gap:8px;align-items:baseline;padding:3px 0;border-bottom:1px solid rgba(242,201,106,.12)}
 .lc91p .cr90 i,.fo91p .cr90 i{font-style:normal}
 /* end v91 css */
+/* v92: the heists, rebuilt */
+.tb92{display:flex;gap:10px;align-items:center;margin:4px 0 8px}
+.tb92>span:first-child{font-weight:700;letter-spacing:.06em;color:var(--gold,#d8b45a)}
+.hs92{display:grid;grid-template-columns:400px 1fr 470px;gap:14px;min-height:560px}
+.hs92>div{min-height:0;overflow:hidden;border:1px solid rgba(216,180,90,.35);border-radius:10px;background:rgba(10,8,6,.55);padding:10px;display:flex;flex-direction:column}
+.zs92{display:flex;gap:4px;margin-bottom:6px}
+.zs92 button{flex:1;padding:6px 4px;border:1px solid rgba(216,180,90,.4);background:rgba(0,0,0,.35);color:#e9dcc0;border-radius:6px;cursor:pointer;font-size:13px}
+.zs92 button.on{background:#7a1f1f;border-color:#d8b45a;color:#fff;font-weight:700}
+.pls92{border-bottom:1px dashed rgba(216,180,90,.5);padding-bottom:6px;margin-bottom:6px;display:flex;flex-direction:column;gap:3px}
+.ls92{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:3px}
+.tr92{display:grid;grid-template-columns:26px 1fr auto;grid-template-rows:auto auto;column-gap:6px;text-align:left;padding:4px 8px;border:1px solid rgba(216,180,90,.18);background:rgba(0,0,0,.28);color:#efe4cc;border-radius:6px;cursor:pointer}
+.tr92>span{grid-row:1/3;font-size:18px;align-self:center}
+.tr92>b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr92>i{grid-column:2;font-size:11px;color:#c9b48a;font-style:normal}
+.tr92>em{grid-column:3;grid-row:1/3;align-self:center;font-style:normal;font-size:12px;color:#e8c766}
+.tr92.on{border-color:#d8b45a;background:rgba(122,31,31,.55)}
+.tr92.lk{opacity:.55}
+.tr92.pl{border-color:#6f8f3a}
+.ls92.d1 .tr92{padding:2px 6px}.ls92.d1 .tr92>i{display:none}.ls92.d1 .tr92>span{font-size:14px}
+.ls92.d2{display:grid;grid-template-columns:1fr 1fr;align-content:start}.ls92.d2 .tr92{grid-template-columns:18px 1fr auto}.ls92.d2 .tr92>b{font-size:11px}.ls92.d2 .tr92>em{font-size:10px}
+.hm92{position:relative}
+.bd92{position:relative;flex:1;min-height:0}
+.sv92{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sv92 line{stroke:rgba(216,180,90,.25);stroke-width:.25;stroke-dasharray:1 1}
+.sv92 line.on{stroke:#8fbf4a;stroke-dasharray:none;stroke-width:.35}
+.sv92 line.kn{stroke:rgba(232,199,102,.7)}
+.sv92 line.q{stroke:rgba(255,255,255,.12)}
+.tg92{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:42%;min-width:340px;text-align:center;padding:14px 16px;border:2px solid #d8b45a;border-radius:14px;background:radial-gradient(circle at 50% 20%,rgba(90,40,20,.95),rgba(20,12,8,.97));box-shadow:0 0 30px rgba(0,0,0,.7)}
+.tg92 .ti92{font-size:40px;display:block}
+.tg92 em{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:#c9b48a}
+.tg92>b{display:block;font-size:20px;color:#f4e3b5;margin:2px 0}
+.tg92>i{display:block;font-style:normal;font-size:12px;color:#d8c49a}
+.tg92 p{font-size:12px;color:#e6d8bb;margin:6px 0;line-height:1.35}
+.py92{margin:6px auto;padding:6px;border:1px dashed #d8b45a;border-radius:8px}
+.py92 span{display:block;font-size:10px;letter-spacing:.14em;color:#c9b48a}
+.py92 b{display:block;font-size:18px;color:#ffd970}
+.py92 i{display:block;font-style:normal;font-size:11px;color:#cdbb92}
+.in92{display:flex;gap:4px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:6px}
+.in92>i{width:22px;height:22px;border-radius:50%;border:1px solid #d8b45a;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;color:#d8c49a}
+.in92>i.on{background:#6f8f3a;color:#fff}.in92>i.run{background:#a07a1a;color:#fff}
+.in92 span{font-size:12px;color:#e8c766}
+.sl92,.jb92{position:absolute;transform:translate(-50%,-50%);width:170px;padding:5px 7px;border-radius:9px;text-align:center;background:rgba(18,12,8,.95);border:1px solid rgba(216,180,90,.5)}
+.sl92 em,.jb92 em{display:block;font-style:normal;font-size:11px;font-weight:700;color:#e8c766;letter-spacing:.04em}
+.sl92 i,.jb92 i{display:block;font-style:normal;font-size:10px;color:#c9b48a;line-height:1.25}
+.sl92 b,.jb92 b{display:block;font-size:12px;color:#f1e6cf}
+.sl92 select,.jb92 select{width:100%;font-size:11px;margin-top:2px}
+.sl92.on,.jb92.on{border-color:#8fbf4a;box-shadow:0 0 8px rgba(143,191,74,.35)}
+.sl92:not(.on){border-color:rgba(200,70,60,.7)}
+.jb92.q{border-style:dashed;opacity:.75}.jb92.q em{font-size:18px}
+.pk92{text-align:center;padding:8px}
+.ch92s{display:grid;grid-template-columns:1fr;gap:4px;padding-top:6px;border-top:1px solid rgba(216,180,90,.3)}
+.ch92s>div{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.ch92s>div>b{width:104px;font-size:11px;letter-spacing:.06em;color:#c9b48a}
+.c92{padding:3px 8px;font-size:12px;border:1px solid rgba(216,180,90,.4);background:rgba(0,0,0,.35);color:#e9dcc0;border-radius:12px;cursor:pointer}
+.c92.on{background:#6f8f3a;border-color:#b9d77a;color:#fff}
+.c92:disabled{opacity:.6;cursor:default}
+.hr92 h4{margin:0 0 6px;font-size:13px;letter-spacing:.1em;color:#e8c766}
+.cl92{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:2px}
+.cl92>div{display:grid;grid-template-columns:24px 1fr auto;gap:6px;font-size:12px;padding:2px 4px;border-bottom:1px dotted rgba(216,180,90,.2)}
+.cl92>div b{font-weight:400;color:#efe4cc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl92>div i{font-style:normal;color:#ffd970}
+.cl92>div.pd i{color:#9fc96a}
+.ct92{display:flex;justify-content:space-between;padding:6px 4px;border-top:2px solid #d8b45a;font-size:15px;margin-top:4px}
+.ct92 i{font-style:normal;color:#ffd970;font-weight:700}
+.nb92{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:6px 0}
+.nb92>div{padding:5px 7px;border:1px solid rgba(216,180,90,.35);border-radius:8px;background:rgba(0,0,0,.3)}
+.nb92>div:first-child{grid-column:1/3}
+.nb92 span{display:block;font-size:10px;letter-spacing:.12em;color:#c9b48a}
+.nb92 b{font-size:15px;color:#f4e3b5}
+.nb92 i{display:block;font-style:normal;font-size:11px;color:#cdbb92}
+.nb92>div.bad{border-color:#c0453a}.nb92>div.bad b{color:#ff8a7a}
+.nb92>div.ok b{color:#a8d870}
+.gb92{display:flex;gap:8px;justify-content:space-between}
+.gb92 .big15{flex:1}
+.st92{text-align:center;padding:10px;border:1px dashed #d8b45a;border-radius:8px;color:#ffd970}
+.gn92{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
+.gn92>div{text-align:center;padding:10px;border:1px solid rgba(216,180,90,.45);border-radius:10px}
+.gn92 span{font-size:26px;display:block}.gn92 b{display:block;font-size:22px}.gn92 i{display:block;font-style:normal;font-size:12px}
+.gn92>div.bad b{color:#d0453a}
+.cc92{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+.ch92{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px;border-radius:12px;cursor:pointer;border:2px solid #d8b45a;background:rgba(0,0,0,.4);color:#f1e6cf}
+.ch92 span{font-size:40px}.ch92 b{font-size:18px}.ch92 em{font-style:normal;font-size:30px;font-weight:700;color:#ffd970}.ch92 i{font-style:normal;font-size:13px;line-height:1.35}
+.ch92.fight{border-color:#c0453a}
+.ch92:hover{transform:scale(1.02)}
+.fl92{display:flex;flex-direction:column;gap:5px;max-height:620px;overflow:hidden}
+.fi92{display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;text-align:left;padding:6px 10px;border-radius:8px;border:1px solid rgba(216,180,90,.35);background:rgba(0,0,0,.3);color:#efe4cc;cursor:pointer}
+.fi92 span{grid-row:1/3;font-size:24px;align-self:center}.fi92 b{font-size:14px}.fi92 i{font-style:normal;font-size:12px;color:#cdbb92}
+.fi92.on{border-color:#8fbf4a;background:rgba(80,110,40,.45)}
+.ga92{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ga92 h4{margin:0 0 8px}
+.dv92{display:grid;grid-template-columns:1fr auto auto;grid-template-rows:auto auto;column-gap:8px;align-items:center;padding:6px 8px;border:1px solid rgba(216,180,90,.3);border-radius:8px;margin-bottom:5px}
+.dv92 b{grid-column:1}.dv92 i{grid-column:1;font-style:normal;font-size:12px;opacity:.85}
+.dv92>button,.dv92>em{grid-row:1/3}.dv92 em{font-style:normal;font-size:12px;color:#6f8f3a}
+.dv92.own{border-color:#6f8f3a}
+.ga92 label{display:flex;gap:8px;align-items:center;margin-top:8px;font-weight:700}
+/* end v92 css */
+
 </style>
 </body>
 </html>
