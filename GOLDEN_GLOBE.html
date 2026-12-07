@@ -28104,6 +28104,324 @@ jobPop87=function(sid){const b=brOf87(sid);if(!b)return;const L=jl87(b),C=cands8
 	m.querySelectorAll("[data-lv87]").forEach(x=>x.onclick=e=>{e.stopPropagation();do87("leave",x.dataset.lv87);if(!MAPWIN)re();});};
 TUTOR["ops|Building file"]=(TUTOR["ops|Building file"]||"")+"\n🚚 Fleet: a trip carries only what can be hidden — trucks and vans drive as cover (6% and 25% of the load space, plus a hidden compartment); only planes fly full. A load is capped by the free room at the other end. At a warehouse a car, van or truck can run 🔁 a round of up to six trap houses: the stops are measured on the map and the rounds a month worked out.\n🛡️ Guards are our own people: idle crew first, then men from the Recruit list who guard.\n💼 Jobs: a small building has 5 places, a medium one 9, a large one 13.";
 /* ===== end v87b ===== */
+/* ================= GOLDEN GLOBE — v88: the project window (title, eight sentences, the phases with their shares, the organiser and the investors,
+   BUY SHARES), Current Projects from My stakes, the yearly investor meeting, requests solved through our connections, the front-page clipping when
+   the doors open; families to marry (the parish families, the cousins in Italy, Nonna's list) and the parish's events on the calendar. ================= */
+"use strict";
+const V88={pos:{small:[10,20],medium:[30,60],large:[80,160],huge:[200,400],mega:[500,900]},inv:[2,3,4,5,7],rqP:.12,rqDays:30,rqLate:2,rqFast:1,
+	rqCost:[.0006,4000,2000000],meetRel:6,meetSkip:-5,meetLeg:2,evCost:{sg88:2000,fe88:1000,ch88:500,wk88:300,cl88:200},evRel:12,famRel:4,fams:14,cous:8,nonna:5};   /* [PROPOSED] */
+function v88Fix(g){if(!g)return g;const V=g.v88=g.v88||{};["mt","rq","clip"].forEach(k=>{if(!Array.isArray(V[k]))V[k]=[];});["met","fr","go","done"].forEach(k=>{if(!V[k]||typeof V[k]!=="object"||Array.isArray(V[k]))V[k]={};});
+	V.seq=V.seq||0;V.log=V.log||[];return g;}
+{const _n=newState;newState=function(){return v88Fix(_n.apply(this,arguments));};}
+{const _u=upgrade;upgrade=function(g){const r=_u.apply(this,arguments);v88Fix(r||g);return r;};}
+function log88(s){try{const L=v88Fix(G).v88.log;L.unshift({d:Math.floor(G.t),s});if(L.length>60)L.length=60;log("ops",s);}catch(e){}}
+const ACT88={};
+function do88(k,...a){if(MAPWIN){post(window.opener,{gg:"cmd",c:"act88",a:[k,...a]});toast("Sent to the management screen.");return;}const f=ACT88[k];if(f)return f(...a);}
+CMDS.act88=(k,...a)=>do88(k,...a);
+
+/* ---------- 1. shares by size: a small project 10–20 shares, a mega project 500+ ---------- */
+Object.entries(V88.pos).forEach(([k,v])=>{if(PSIZE[k])PSIZE[k].pos=v;});
+const sh88=(s,n)=>Math.abs(hstr(s))%n;
+function took88(p,ph){if(ph<0)return 0;return Math.min(p.N-1,Math.round(p.N*PPH[Math.min(4,ph)].took*(.85+fr12(p.id+"|tk")*.3)));}
+
+/* ---------- 2. eight sentences on the project, three on the phase ---------- */
+const FLV88=["The neighbours have opinions, the council has a file, and the banks are already circling.","Half the money is already promised; the other half is waiting to see who else signs.",
+	"Nobody builds anything in this town without someone at the table who knows how the table works.","The drawings hang in a trailer on the lot, and the coffee there is terrible.",
+	"Rival bidders lost the land by a week, and they have not forgotten it.","A newspaper called it the most ambitious thing on that street in thirty years.",
+	"The insurance alone could buy a restaurant, and the lawyers bill by the quarter hour.","Old men on the corner already argue about the name.",
+	"The money that goes in comes out clean, and that is not the least of its charms.","Every share sold is a name on a list that the right people read.",
+	"The contractor's brother-in-law does the concrete; nobody asks why.","It is the kind of project that makes careers — and ends one or two."];
+const PF88=[["The ink on the proposal is barely dry and every line is still up for argument.","{org} spends the days on the telephone and the nights over the numbers.","The early money gets the best price — and takes the biggest chance.","Nothing is built yet; everything is promised.","The first investors are friends of {org}; the next ones will be strangers.","A single bad meeting could still kill {name}."],
+	["The permits are the war now: hearings, signatures, stamps and the patience of saints.","An architect redraws the façade for the third time to please the commission.","Every office that touches {name} wants something, even if it is only respect.","The lawyers earn more this phase than anyone else.","A neighbour's petition sits on a councilman's desk in {place}.","{org} smiles in public and counts favours in private."],
+	["The diggers are in and the trucks start at six.","Groundwork eats money faster than any other phase: holes cost what towers cost.","The unions watch the site; so do the people who watch the unions.","Something old turned up in the dirt and the city sent a man with a clipboard.","Concrete trucks wait in a line down the street in {place}.","The fence around {name} is already covered in posters."],
+	["Steel goes up, floor by floor, and the price of a share goes up with it.","Inspectors walk the site with a list and leave with a smaller one.","The last shares are the dearest — the risk is nearly gone.","{org} brings visitors on Fridays to look at the view from the top.","The neighbours stopped complaining and started asking about the rents.","Every week of delay costs a fortune; every week saved is a party."],
+	["The doors are open and the money comes in every month, clean.","{name} is part of {place} now: people give directions by it.","{org} has moved on to the next thing, and calls you a partner in public.","The shares are closed; those who hold them hold them.","Every year the investors meet, eat well and hear the numbers.","The building pays for itself, and for the right friends."]];
+function txt88(s,p){return s.replace(/\{org\}/g,p.org.n).replace(/\{name\}/g,p.name).replace(/\{place\}/g,p.pn);}
+function pick88(arr,seed,n){const L=arr.slice(),out=[];let i=0;while(out.length<n&&L.length){out.push(L.splice(sh88(seed+"|"+i++,L.length),1)[0]);}return out;}
+function eight88(p,P){try{dress59a(p,P);}catch(e){}const K=PKBY[p.kind]||{what:"",perk:""},open=Math.round((p.born+p.D)*30.44),per=PERK[K.perk]||["",""];
+	return [K.what,`It rises in ${p.pn}${p.site?" — "+p.site:""}.`,`The budget is ${bigMoney(p.cap)}, split into ${num(p.N)} shares of about ${bigMoney(p.cap/p.N)} each.`,
+		`From the first drawing to the ribbon it takes ${p.D} months; the doors should open around ${fmtDate(open,1)}.`,
+		`${p.org.n}, ${String(p.org.title).toLowerCase()}, runs it and ${pk12(ORG_TALK,p.id+"|ot88")}.`,`Once it runs it pays about ${p.y}% a year on what is put in — clean money, every month.`,
+		p.lore?(Array.isArray(p.lore)?p.lore[1]:p.lore):"",per[1]?`For us it also means: ${String(per[1]).replace(/\.$/,"").toLowerCase()}.`:"For us it is a clean name and a seat at a respectable table.",p.lore?"":pk12(FLV88,p.id+"|fl88")].map(x=>String(x||"").trim()).filter(Boolean);}
+
+/* ---------- 3. the investors: people of rank with real jobs, new ones each phase; a higher rank buys more ---------- */
+const INV88=[["Chief of surgery at a county hospital",3,"legal"],["Managing partner of a Century City law firm",4,"legal"],["Owner of three car dealerships",3,"legal"],["Retired federal judge",5,"political"],
+	["Chairman of a regional bank",5,"legal"],["Studio executive",4,"legal"],["Real-estate developer",4,"legal"],["Shipping-line owner",4,"legal"],["Hotel group chief executive",5,"legal"],
+	["Oil and gas heir",4,"legal"],["Port commissioner",4,"political"],["Tech founder",4,"legal"],["Venture capitalist",4,"legal"],["Pension fund manager",5,"legal"],["Former state senator",4,"political"],
+	["Insurance company president",4,"legal"],["Cardiologist with a private clinic",3,"legal"],["Supermarket chain owner",4,"legal"],["Construction magnate",4,"legal"],["Winery owner",3,"legal"],
+	["Hospital board chair",4,"legal"],["University trustee",3,"legal"],["Brewery owner",3,"legal"],["Airline executive",4,"legal"],["Archdiocese finance officer",3,"political"],
+	["Former city treasurer",3,"political"],["Private equity partner",5,"legal"],["Shopping-mall owner",4,"legal"],["Cement company heir",3,"legal"],["Television network executive",4,"legal"]];
+function inv88(p,ph){if(ph<0)return [];const S=PSZ.indexOf(p.size),n=V88.inv[Math.max(0,S)]||2,sold=took88(p,ph)-took88(p,ph-1);if(sold<=0)return [];
+	const L=[],used=new Set([p.org.n]);for(let i=0;L.length<n&&i<n*4;i++){const s=p.id+"|iv88|"+ph+"|"+i,nm=pk12(FIRST,s+"f")+" "+pk12(LAST,s+"l");if(used.has(nm))continue;used.add(nm);const J=INV88[sh88(s+"j",INV88.length)];L.push({n:nm,t:J[0],rk:J[1],cat:J[2]});}
+	const W=L.map(x=>x.rk*x.rk),T=W.reduce((a,b)=>a+b,0);let left=sold;L.forEach((x,i)=>{x.q=i===L.length-1?left:Math.max(1,Math.round(sold*W[i]/T));left-=x.q;});return L.filter(x=>x.q>0).sort((a,b)=>b.q-a.q);}
+
+/* ---------- 4. the project window ---------- */
+function phRows88(p,ph,mo,mine){const ours=(mine||[]).reduce((s,x)=>s+x.qty,0),free=prjFree(p,ph),dt=i=>fmtDate(Math.round((p.born+p.D*(i?PPH[i-1].end:0))*30.44),1);
+	return PPH.map((x,i)=>{let a="",b="",cl=i<ph?"d":i===ph?"n":"";
+		if(i===4){a=ph>=4?"OPEN":"—";b=ph>=4?"the doors are open":"opens "+fmtDate(Math.round((p.born+p.D)*30.44),1);}
+		else if(i<ph){const t=took88(p,i)-took88(p,i-1);a=num(t)+" / "+num(t);b="sold out";}
+		else if(i===ph){const t=took88(p,i)-took88(p,i-1)+ours;a=num(t)+" / "+num(t+free);b=free?num(free)+" still free":"sold out";}
+		else{a="— / —";b="from "+dt(i);}
+		const f=i<4&&i<=ph?(i<ph?100:Math.round((took88(p,i)-took88(p,i-1)+ours)/Math.max(1,took88(p,i)-took88(p,i-1)+ours+free)*100)):0;
+		return `<div class="pr88 ${cl}"><span class="pi88">${x.ic}</span><b>${x.n}</b><small>${i<4?dt(i):""}</small><em>${a}</em><i class="pb88"><u style="width:${f}%"></u></i><small class="ps88">${b}</small></div>`;}).join("");}
+function prjWindow88(id){const A=pjFind62(id);if(!A)return;const p=A.p,K=PKBY[p.kind]||{ic:"🏗️",lab:""},mo=PMON(),ph=prjPhase(p,mo),phx=Math.max(0,Math.min(4,ph)),lk=prjLock(p),mine=prjMine(p.id),free=prjFree(p,ph),Z=PSIZE[p.size];
+	const S=G.ui.pjj||(G.ui.pjj={qty:1,dp:0});S.qty=Math.max(1,Math.min(S.qty,Math.max(1,free)));
+	const draw=()=>{const pr=prjPrice(p,ph,1),tot=pr.unit*S.qty,left=Math.max(1,Math.ceil(p.born+p.D-mo)),myQ=mine.reduce((s,x)=>s+x.qty,0),canJoin=!lk.length&&ph<4&&free>0,afford=clean()+G.dirty>=tot*.25,
+			E=eight88(p,A.P),F=pick88(PF88[phx],p.id+"|pf88|"+phx,3).map(s=>txt88(s,p)),I=inv88(p,phx===4?3:phx),hasC=Object.keys(G.proj.contacts||{}).length>0,org=Object.values(G.proj.contacts||{}).find(c=>c.pid===p.id&&c.role==="organiser");
+		const buy=canJoin?`<div class="by88"><div class="q62">${k62("SHARES")}<button class="btn62" data-q62="-1">−</button><b>${S.qty}</b><button class="btn62" data-q62="1">＋</button><button class="btn62" data-q62="10">＋10</button><button class="btn62" data-q62="max">MAX</button><em>of ${num(free)} free</em></div>
+			<label class="dp62">${k62("DIRTY MONEY")} ${ii("The share of every payment that comes from dirty cash. A way to spend illegal money — it raises the audit risk (dirty share × federal heat).")}<input type="range" id="pjD" min="0" max="100" step="10" value="${S.dp}"><b>${S.dp}%</b></label>
+			<div class="ln62"><span>A share now</span><b>${bigMoney(pr.unit)}</b></div><div class="ln62"><span>Total</span><b>${money(tot)}</b></div><div class="ln62"><span>Down payment today · 25%</span><b class="g62">${money(tot*.25)}</b></div>
+			<div class="ln62"><span>Then every month</span><b>≈ ${money(tot*.75/left)} <em>× ${left}</em></b></div><div class="ln62"><span>Income once it opens</span><b class="ok62">≈ ${money(tot*p.y/1200)} a month</b></div>
+			<div class="ln62"><span>Our part of the project</span><b>${((S.qty+myQ)/p.N*100).toFixed(1)}%</b></div></div>`
+			:lk.length?`<div class="lock62">🔒 ${lk.map(esc).join("<br>")}</div>`:`<div class="lock62 dim">${ph>=4?"Finished and open — the shares are closed.":"Every share of this phase is taken. The next phase releases more."}</div>`;
+		const body=`<div class="pw88"><div class="pa88">
+				<div class="tp88">${chip62(Z.lab,"gold")} ${chip62(PPH[phx].ic+" "+PPH[phx].n,pjLv62(ph))} ${chip62(`${PGRP[p.g]?PGRP[p.g][0]+" "+PGRP[p.g][1]:""} · ${K.lab}`,"calm")}${p.rw?" "+chip62("★ founders' reward","gold"):""}${myQ?" "+chip62("📒 we hold "+num(myQ),"calm"):""}<span class="sp88"></span><span class="pl88">📍 ${esc(p.pn)}</span></div>
+				${ch62("THE PROJECT","gold")}<p class="tx88">${E.map(esc).join(" ")}</p>
+				${ch62("THE PHASES · SHARES SOLD / ON OFFER","gold")}<div class="ph88">${phRows88(p,ph,mo,mine)}</div>
+				<p class="pf88"><b>${PPH[phx].ic} ${PPH[phx].n}.</b> ${F.map(esc).join(" ")}</p></div>
+			<div class="pb88c">${ch62("THE ORGANISER","gold")}<div class="og88" data-p24="${esc(p.org.n)}">${av62(p.org.n)}<span><b>${esc(p.org.n)}</b><small>${esc(p.org.title)}${org?` · relation ${org.rel}`:""}</small></span></div>
+				${ch62(phx>=4?"THE INVESTORS":"INVESTORS THIS PHASE","dim",I.length)}<div class="iv88">${I.length?I.map(x=>`<div class="ir88" data-p24="${esc(x.n)}" data-tip="${esc(x.n+" — "+x.t+". A higher rank buys more shares. New investors come in with every phase.")}">${av62(x.n)}<span><b>${esc(x.n)}</b><small>${esc(x.t)}</small></span><i class="rk88">${"★".repeat(x.rk)}</i><em>${num(x.q)} share${x.q===1?"":"s"}</em></div>`).join(""):`<p class="small">No one has bought in yet — the early money gets the best price.</p>`}</div>
+				${ch62(canJoin?"BUY SHARES":lk.length?"LOCKED":ph>=4?"OPEN":"SOLD OUT",canJoin?"calm":lk.length?"hot":"dim")}${buy}
+				${myQ?`<div class="acct62 mine62"><div class="ln62"><span>Our shares</span><b>${num(myQ)} of ${num(p.N)}</b></div><div class="ln62"><span>Paid so far</span><b>${bigMoney(mine.reduce((s,x)=>s+x.paid,0))} <em>of ${bigMoney(mine.reduce((s,x)=>s+x.price,0))}</em></b></div></div>`:""}
+				${hasC&&ph<4&&free>0?`<button class="btn62 gd62 ask62" data-ask62="${esc(p.id)}">🤝 ASK A CONTACT TO BUY IN</button>`:""}</div></div>`;
+		const foot=`<span>${mine.length?btn62("SELL OUR SHARES","rd62","pjSell"):""}</span><span>${btn62("CLOSE","","pjCl")} ${canJoin?btn62(`BUY SHARES · ${money(tot*.25)} DOWN`,afford?"go62":"rd62","pjGo"):""}</span>`;
+		const m=pop62("pj:"+p.id,{ic:K.ic,kick:"PROJECT · "+esc(p.pn)+" · "+num(p.N)+" SHARES",title:esc(p.name),body,foot,w:1560,cls:"pjw62 pjw88"},true);
+		$("#pjCl").onclick=()=>m.classList.remove("on");
+		m.querySelectorAll("[data-q62]").forEach(b=>b.onclick=()=>{const v=b.dataset.q62;S.qty=v==="max"?free:clamp(S.qty+(+v),1,Math.max(1,free));draw();});
+		const d=$("#pjD");if(d)d.oninput=()=>{S.dp=+d.value;draw();};
+		const go=$("#pjGo");if(go)go.onclick=()=>{if(go.classList.contains("rd62")){toast("Not enough money for the down payment.");return;}m.classList.remove("on");prjJoin(p.id,S.qty,S.dp);};
+		const sl=$("#pjSell");if(sl)sl.onclick=()=>{if(confirm("Sell our shares?")){m.classList.remove("on");mine.forEach(x=>prjSell(x.id));}};
+		const ak=m.querySelector("[data-ask62]");if(ak)ak.onclick=()=>askPop59a(ak.dataset.ask62);};
+	draw();}
+prjWindow62=prjWindow88;prjWindow=stack32(prjWindow88,id=>"pj:"+id);
+
+/* ---------- 5. My stakes → Current Projects (the same page, our stakes) ---------- */
+{const _p=projPage85;projPage85=function(){if(MAPWIN)return _p.apply(this,arguments);const u=ui59a();if(u.cur88){u.t85="*";u.s85="mine";}
+	let h=_p.apply(this,arguments);
+	if(u.cur88)h=h.replace(/(<b class="tt85"[^>]*>)[^<]*(<\/b>)/,"$1📒 CURRENT PROJECTS · OUR STAKES$2").replace(/<button class="btn gold" data-t85="">◀ ALL TYPES<\/button>/,`<button class="btn gold" data-cu88="0">◀ OPEN PROJECTS</button>`)
+		.replace(/<span>SHOW<\/span><select data-s85="1">[\s\S]*?<\/select>/,"").replace(/<button[^>]*data-pop59a="stk"[^>]*>[\s\S]*?<\/button>/,"").replace(/Everything on the board/g,"Our stakes").replace(/everything on the board/g,"our stakes").replace(/\d+ on the board · /,"");
+	return h;};}
+{const _b=projBind85;projBind85=function(){_b.apply(this,arguments);const v=$("#v-ops");if(!v)return;const u=ui59a();
+	v.querySelectorAll('[data-pop59a="stk"]').forEach(b=>b.onclick=e=>{e.stopPropagation();if(!(G.proj.stakes||[]).some(s=>s.st!=="sold")){toast("No stakes yet — buy shares in a project first.");return;}u.cur88=1;u.sel79="";renderPage("ops");});
+	v.querySelectorAll("[data-cu88]").forEach(b=>b.onclick=()=>{u.cur88=0;u.t85="";u.s85="all";u.sel79="";renderPage("ops");});
+	v.querySelectorAll("[data-t85]").forEach(b=>{const o=b.onclick;b.onclick=e=>{u.cur88=0;if(o)o.call(b,e);};});};}
+extPage26("ops","Open Projects",projPage85,projBind85);
+
+/* ---------- 6. the yearly investor meeting (15 January) ---------- */
+function stakes88(){return (G.proj.stakes||[]).filter(s=>s.st!=="sold"&&s.qty>0);}
+function meetDue88(){return v88Fix(G).v88.mt.filter(m=>!m.done);}
+ACT88.meet=(mid,how)=>{const V=v88Fix(G).v88,M=V.mt.find(x=>x.id===mid);if(!M||M.done)return false;const s=(G.proj.stakes||[]).find(x=>x.id===M.sid);if(!s){M.done="gone";return false;}
+	const p=s.p,orgs=Object.values(G.proj.contacts).filter(c=>c.pid===p.id),org=orgs.find(c=>c.role==="organiser"),I=inv88(p,Math.min(3,Math.max(0,prjPhase(p,PMON()))));
+	if(how==="go"){orgs.forEach(c=>c.rel=clamp(c.rel+(c.role==="organiser"?V88.meetRel:Math.ceil(V88.meetRel/2)),-100,100));if(G.rep23)G.rep23.L+=V88.meetLeg;
+		const x=I[sh88(M.id+"|meet",Math.max(1,I.length))];if(x){prjAddContact({n:x.n,title:x.t,cat:x.cat,rk:x.rk},p,20,"co-investor");}
+		log88(`🗓️ Luis sat at the investors' table of ${p.name}${x?" and met "+x.n+" ("+x.t+")":""}.`);toast(`🗓️ ${p.name}: the organiser is pleased${x?" · new contact "+x.n:""}.`);}
+	else if(how==="send"){orgs.forEach(c=>c.rel=clamp(c.rel+2,-100,100));log88(`🗓️ Our lawyer sat in for Luis at ${p.name}.`);}
+	else{orgs.forEach(c=>c.rel=clamp(c.rel+V88.meetSkip,-100,100));log88(`🗓️ Nobody went to the investors' meeting of ${p.name}.`);}
+	M.done=how;renderAll();return true;};
+function meetPop88(mid){const V=v88Fix(G).v88,M=V.mt.find(x=>x.id===mid);if(!M)return;const s=(G.proj.stakes||[]).find(x=>x.id===M.sid);if(!s)return;const p=s.p,mo=PMON(),ph=prjPhase(p,mo),K=PKBY[p.kind]||{ic:"🏗️"},prog=Math.round(clamp((mo-p.born)/p.D,0,1)*100),org=Object.values(G.proj.contacts).find(c=>c.pid===p.id&&c.role==="organiser");
+	const I=inv88(p,Math.min(3,Math.max(0,ph))),inc=Math.round(s.inc||0),law=Object.keys((G.v42&&G.v42.law)||{}).length>0;
+	const body=`<p class="tx88">${esc(`${p.org.n} opens the books for the year in a private room above a good restaurant. ${p.name} stands at ${prog}% — ${PPH[Math.max(0,Math.min(4,ph))].n.toLowerCase()}. We hold ${num(s.qty)} of ${num(p.N)} shares and have paid ${bigMoney(s.paid)} of ${bigMoney(s.price)}${inc?"; it has paid us "+money(inc)+" so far":""}. ${pick88(PF88[Math.max(0,Math.min(4,ph))],M.id+"|m88",2).map(x=>txt88(x,p)).join(" ")} The investors look around the table to see who came in person.`)}</p>
+		${ch62("AROUND THE TABLE","dim",I.length+1)}<div class="iv88 row88"><div class="ir88">${av62(p.org.n)}<span><b>${esc(p.org.n)}</b><small>${esc(p.org.title)}${org?" · relation "+org.rel:""}</small></span></div>${I.map(x=>`<div class="ir88">${av62(x.n)}<span><b>${esc(x.n)}</b><small>${esc(x.t)}</small></span><i class="rk88">${"★".repeat(x.rk)}</i></div>`).join("")}</div>
+		<div class="mc88"><button class="mo88 g" data-mt88="go"><b>🎩 LUIS GOES</b><small>The organiser +${V88.meetRel}, the others +${Math.ceil(V88.meetRel/2)}, Legal +${V88.meetLeg}; he meets one of the investors.</small></button>
+		<button class="mo88 ${law?"g":"r"}" data-mt88="send" ${law?"":`data-tip="No lawyer on a retainer (Recruiting › Lawyers)."`}><b>⚖️ SEND OUR LAWYER</b><small>Polite, not personal: everyone +2.</small></button>
+		<button class="mo88 r" data-mt88="skip"><b>🚪 NOBODY GOES</b><small>The organiser and the others ${V88.meetSkip}.</small></button></div>`;
+	const m=pop62("mt88:"+mid,{ic:"🗓️",kick:"THE YEARLY INVESTOR MEETING · "+M.y,title:esc(p.name),w:1150,cls:"mt88p",body,right:`<span class="c62 gold">${K.ic} ${num(s.qty)} share${s.qty===1?"":"s"}</span>`});
+	m.querySelectorAll("[data-mt88]").forEach(b=>b.onclick=()=>{if(b.classList.contains("r")&&b.dataset.mt88==="send"){toast(b.dataset.tip);return;}do88("meet",mid,b.dataset.mt88);m.classList.remove("on");});}
+
+/* ---------- 7. requests from the projects, solved through our connections ---------- */
+const RQ88={permit:["📜","A permit is stuck","The building permit sits unsigned on a desk at City Hall.",[0,1]],zoning:["🗺️","A zoning hearing","The planning commission wants another hearing before it votes.",[1]],
+	union:["🦺","The union stops work","The site's union walked off over the overtime rate.",[2,3]],inspect:["📋","An inspector says no","The inspector found something — or says he did.",[3]],
+	suit:["⚖️","The neighbours sue","A neighbours' association filed a lawsuit to stop the work.",[0,1,2,3]],supply:["🚛","The supplier squeezes","The concrete supplier wants more money or the trucks stop coming.",[2,3]],
+	favour:["🎩","A councilman wants a favour","A councilman hints that his nephew needs a job — or the vote slips.",[0,1,2]]};
+const POLR88=["nbc","cc","dmayor","mayor","stasm","stsen","ltgov","gov","congress","senator"],CRTR88=["judge","fedjudge","da","dda","usatty","ag"];
+function onRole88(R){try{return W2.bribes.some(b=>onPay(b.id)&&R.includes(b.role));}catch(e){return false;}}
+function rqCost88(p){return Math.round(clamp(p.cap*V88.rqCost[0],V88.rqCost[1],V88.rqCost[2])/100)*100;}
+function ways88(q){const s=(G.proj.stakes||[]).find(x=>x.id===q.sid);if(!s)return [];const p=s.p,c=rqCost88(p),law=Object.keys((G.v42&&G.v42.law)||{}).length,pol=onRole88(POLR88)||Object.values(G.proj.contacts).some(x=>x.cat==="political"&&x.rel>=30),
+	crt=onRole88(CRTR88),org=Object.values(G.proj.contacts).find(x=>x.pid===p.id&&x.role==="organiser"),k=q.k;
+	const W=[["pay","💵","Pay it",c,clean()+G.dirty>=c?"":"Not enough money.",100,`${money(c)} in the right envelope. It always works.`]];
+	if(["permit","zoning","suit","inspect"].includes(k))W.push(["law","⚖️","Our lawyer",0,law?"":"No lawyer on a retainer (Recruiting › Lawyers).",80,"Our lawyer files, argues and wins — most of the time (80%)."]);
+	if(["suit","inspect","permit"].includes(k))W.push(["court","🏛️","A courtroom friend",0,crt?"":"No judge, DA or prosecutor on the payroll.",95,"A judge or a prosecutor on the payroll makes the problem disappear (95%)."]);
+	if(["permit","zoning","favour","union"].includes(k))W.push(["pol","🎩","A political friend",0,pol?"":"No politician on the payroll and no political contact at 30+.",90,"A call from the right office (90%)."]);
+	if(["union","supply","suit"].includes(k))W.push(["muscle","🦴","Lean on them",0,"",75,"Bone 17 pays a visit (75%). Heat +3 where the project stands, Legal −2."]);
+	if(k==="favour")W.push(["job","💼","Give the nephew a job",0,(G.own||[]).some(o=>o.k==="front")?"":"No front business to hire him.",100,"He gets a desk at one of our fronts. Done."]);
+	W.push(["org","🤝","Let the organiser handle it",0,org&&org.rel>=40?"":"The organiser is not close enough (relation 40).",70,"The organiser spends a favour on it (70%); his relation −8."]);
+	return W;}
+ACT88.solve=(qid,w)=>{const V=v88Fix(G).v88,q=V.rq.find(x=>x.id===qid);if(!q||q.st)return false;const s=(G.proj.stakes||[]).find(x=>x.id===q.sid);if(!s){q.st="gone";return false;}
+	const W=ways88(q).find(x=>x[0]===w);if(!W||W[4]){toast(W?W[4]:"Not possible.");return false;}const p=s.p,org=Object.values(G.proj.contacts).find(x=>x.pid===p.id&&x.role==="organiser");
+	if(W[3]){payAny(W[3]);book14("build",W[3]);}if(w==="org"&&org)org.rel=clamp(org.rel-8,-100,100);
+	if(w==="muscle"){const P=prjPlace(p.place);if(P&&P.dist)G.heat[P.dist]=clamp((G.heat[P.dist]||0)+3,0,100);if(G.rep23)G.rep23.L-=2;}
+	const ok=frac(G.seed,"rq88",q.id,w)*100<W[5];
+	if(ok){q.st="ok";s.p.born-=V88.rqFast;if(org)org.rel=clamp(org.rel+4,-100,100);log88(`${RQ88[q.k][0]} ${p.name}: ${RQ88[q.k][1].toLowerCase()} — solved (${W[2].toLowerCase()}). A month sooner.`);toast(`✔ Solved: ${p.name} moves a month faster.`);}
+	else{q.st="fail";s.p.born+=V88.rqLate;if(org)org.rel=clamp(org.rel-6,-100,100);log88(`${RQ88[q.k][0]} ${p.name}: ${W[2].toLowerCase()} did not work. ${V88.rqLate} months late.`);toast(`✘ It did not work: ${p.name} is ${V88.rqLate} months late.`);}
+	renderAll();return ok;};
+function rqPop88(qid){const V=v88Fix(G).v88,q=V.rq.find(x=>x.id===qid);if(!q)return;const s=(G.proj.stakes||[]).find(x=>x.id===q.sid);if(!s)return;const p=s.p,R=RQ88[q.k],W=ways88(q),left=Math.max(0,q.due-Math.floor(G.t));
+	const body=`<p class="tx88">${esc(`${R[2]} ${p.org.n} calls: ${p.name} cannot move until it is settled. There are ${left} days before it costs us ${V88.rqLate} months; solved, it wins us a month. Every way below runs through someone we know — or through money.`)}</p>
+		<div class="wy88">${W.map(x=>`<button class="wa88 ${x[4]?"r":"g"}" data-wy88="${x[0]}" ${x[4]?`data-tip="${esc(x[4])}"`:""}><i>${x[1]}</i><b>${x[2]}${x[3]?" · "+money(x[3]):""}</b><small>${esc(x[4]||x[6])}</small><em>${x[5]}%</em></button>`).join("")}</div>`;
+	const m=pop62("rq88:"+qid,{ic:R[0],kick:"A REQUEST · "+esc(p.name),title:R[1],w:1100,cls:"rq88p",body,right:`<span class="c62 ${left<8?"hot":"wat"}">⏳ ${left} days</span>`});
+	m.querySelectorAll("[data-wy88]").forEach(b=>b.onclick=()=>{if(b.classList.contains("r")){toast(b.dataset.tip||"Not possible.");return;}do88("solve",qid,b.dataset.wy88);m.classList.remove("on");});}
+
+/* ---------- 8. the clipping: the day the doors open ---------- */
+const PAPER88=["Los Angeles Evening Herald","The Southland Courier","The Pacific Ledger"];
+function clipPop88(cid){const V=v88Fix(G).v88,c=V.clip.find(x=>x.id===cid);if(!c)return;c.seen=1;const s=(G.proj.stakes||[]).find(x=>x.id===c.sid),p=s?s.p:c.p;if(!p)return;const K=PKBY[p.kind]||{ic:"🏗️",lab:"project"},pap=PAPER88[sh88(cid,PAPER88.length)];
+	const lines=[`The ribbon was cut on ${fmtDate(c.d)} in front of a crowd that spilled into the street.`,`${p.org.n}, ${String(p.org.title).toLowerCase()}, held the big scissors and thanked "the families who believed in this city".`,
+		`Among the backers, the paper notes, is Virelli Cultural Holdings, which holds ${num(s?s.qty:0)} of the ${num(p.N)} shares.`,`The ${String(K.lab).toLowerCase()} cost ${bigMoney(p.cap)} and took ${p.D} months.`,pick88(PF88[4],cid,1).map(x=>txt88(x,p))[0]];
+	pop62("cl88:"+cid,{ic:"📰",kick:pap.toUpperCase()+" · "+fmtDate(c.d,1),title:"THE RIBBON IS CUT",w:900,cls:"cl88p",
+		body:`<div class="np88"><div class="mh88">${esc(pap)}</div><h2>${esc(p.name.toUpperCase())} OPENS ITS DOORS</h2><div class="rb88">🎀 ✂️ 🎀</div><p>${lines.map(esc).join(" ")}</p><small>${esc(p.pn)} · ${K.ic} ${esc(K.lab)}</small></div>`});renderAll();}
+{const _m=prjMonthly;prjMonthly=function(){const before=new Set((G.proj.stakes||[]).filter(s=>!s.opened).map(s=>s.id));const r=_m.apply(this,arguments);
+	try{const V=v88Fix(G).v88,day=Math.floor(G.t);(G.proj.stakes||[]).filter(s=>s.opened&&before.has(s.id)).forEach(s=>{const id="c"+(++V.seq);V.clip.push({id,sid:s.id,d:day});log88(`📰 The ribbon is cut: ${s.p.name}.`);});
+		if(V.clip.length>30)V.clip=V.clip.slice(-30);const f=V.clip.find(c=>!c.seen);if(f&&!MAPWIN&&!Q13)setTimeout(()=>{try{if(!$("#modal").classList.contains("on"))clipPop88(f.id);}catch(e){}},50);}catch(e){console.warn("v88",e);}return r;};}
+
+/* ---------- 9. the month and the day ---------- */
+function monthly88(day){const V=v88Fix(G).v88,x=dateOf(day),mo=PMON();
+	stakes88().forEach(s=>{const ph=prjPhase(s.p,mo);if(ph<0||ph>3)return;if(V.rq.some(q=>q.sid===s.id&&!q.st))return;if(frac(G.seed,"rq88a",s.id,day)>=V88.rqP)return;
+		const K=Object.keys(RQ88).filter(k=>RQ88[k][3].includes(ph)),k=K[sh88(s.id+"|"+day,K.length)];if(!k)return;V.rq.push({id:"q"+(++V.seq),sid:s.id,k,d0:day,due:day+V88.rqDays});log88(`${RQ88[k][0]} ${s.p.name}: ${RQ88[k][1].toLowerCase()}.`);});
+	if(V.rq.length>60)V.rq=V.rq.filter(q=>!q.st||day-q.d0<365);}
+function daily88(day){const V=v88Fix(G).v88,x=dateOf(day);if(V.dd===day)return;V.dd=day;
+	if(x.d===1&&day>0)monthly88(day);
+	if(x.m===0&&x.d===15){stakes88().forEach(s=>{if(V.mt.some(m=>m.sid===s.id&&m.y===x.y))return;V.mt.push({id:"m"+(++V.seq),sid:s.id,y:x.y,d:day});});}
+	V.mt.forEach(m=>{if(!m.done&&day-m.d>30){quiet13(()=>ACT88.meet(m.id,"skip"));}});
+	V.rq.forEach(q=>{if(q.st||day<=q.due)return;const s=(G.proj.stakes||[]).find(z=>z.id===q.sid);q.st="late";if(s){s.p.born+=V88.rqLate;const org=Object.values(G.proj.contacts).find(c=>c.pid===s.p.id&&c.role==="organiser");if(org)org.rel=clamp(org.rel-6,-100,100);
+		log88(`${RQ88[q.k][0]} ${s.p.name}: nobody solved it — ${V88.rqLate} months late.`);alert({ic:RQ88[q.k][0],imp:1,cat:"money",title:s.p.name+": "+V88.rqLate+" months late",lines:[RQ88[q.k][1]+" — nobody solved it in time. The organiser is not pleased."]});}});
+	/* the parish events we said we would go to */
+	Object.keys(V.go).forEach(eid=>{const g=V.go[eid];if(g.d===day){meet88(eid,g.who);delete V.go[eid];}else if(g.d<day)delete V.go[eid];});}
+{const _t=dayTick;dayTick=function(day){const r=_t.apply(this,arguments);try{if(!MAPWIN&&G&&G.v88)daily88(day);}catch(e){console.warn("v88",e);}return r;};}
+{const _n=needsAll64;needsAll64=function(){const out=_n.apply(this,arguments);try{const V=v88Fix(G).v88,day=Math.floor(G.t);
+	V.rq.filter(q=>!q.st).forEach(q=>{const s=(G.proj.stakes||[]).find(x=>x.id===q.sid);if(!s)return;out.push({id:"rq88:"+q.id,ic:RQ88[q.k][0],lv:q.due-day<8?"hot":"wat",u:q.due-day<8?84:62,t:RQ88[q.k][1],s:s.p.name+" · "+Math.max(0,q.due-day)+" days to solve it",go:["rq88",q.id]});});
+	V.mt.filter(m=>!m.done).forEach(m=>{const s=(G.proj.stakes||[]).find(x=>x.id===m.sid);if(!s)return;out.push({id:"mt88:"+m.id,ic:"🗓️",lv:"gold",u:58,t:"Investor meeting",s:s.p.name+" · the year's numbers",go:["mt88",m.id]});});
+	V.clip.filter(c=>!c.seen).forEach(c=>{const s=(G.proj.stakes||[]).find(x=>x.id===c.sid);out.push({id:"cl88:"+c.id,ic:"📰",lv:"gold",u:50,t:"The ribbon is cut",s:s?s.p.name:"a project opens",go:["cl88",c.id]});});
+	out.sort((a,b)=>(b.u||0)-(a.u||0));}catch(e){}return out;};
+const _g=go64;go64=function(x){const g=x&&x.go;if(g&&(g[0]==="rq88"||g[0]==="mt88"||g[0]==="cl88")){$("#modal").classList.remove("on");return g[0]==="rq88"?rqPop88(g[1]):g[0]==="mt88"?meetPop88(g[1]):clipPop88(g[1]);}return _g.apply(this,arguments);};}
+
+/* ---------- 10. the parish families: Italian-born grandparents, parents Italian or mixed, children either way (derived from the seed, never stored) ---------- */
+const SUR88=["Romano","Ferraro","Caruso","Marino","Bruno","Gallo","Conti","De Luca","Mancini","Costa","Giordano","Rizzo","Lombardi","Moretti","Barbieri","Fontana","Santoro","Mariani","Rinaldi","Ferri","Fabbri","Serra","Vitale","Palumbo","Sorrentino","Pellegrini","D'Amico","Gentile","Leone","Martinelli"];
+const REG88=[["Calabria","Reggio Calabria"],["Campania","Avellino"],["Sicily","Agrigento"],["Apulia","Bari"],["Abruzzo","Chieti"],["Basilicata","Potenza"],["Molise","Campobasso"],["Lazio","Frosinone"],["Liguria","Genoa"],["Veneto","Treviso"]];
+const ITM88=["Giuseppe","Salvatore","Antonio","Vincenzo","Francesco","Domenico","Carmine","Pasquale","Luigi","Giovanni","Raffaele","Rocco","Nicola","Angelo"],ITF88=["Maria","Rosa","Concetta","Giuseppina","Carmela","Antonietta","Filomena","Assunta","Teresa","Lucia","Anna","Immacolata","Grazia","Rita"];
+const AMM88=["Michael","Anthony","Joseph","Vincent","Dominic","Nicholas","Paul","Mark","Christopher","Daniel","Matthew","Robert","Steven","Thomas","Frank","Peter","Marco","Luca","Matteo","Gabriel"],AMF88=["Maria","Angela","Gina","Theresa","Christina","Nicole","Francesca","Sophia","Gabriella","Isabella","Laura","Elena","Julia","Anna","Victoria","Monica","Carla","Daniela","Bianca","Chiara"];
+const MIX88=[["Italian",null],["Irish",["Kathleen","Bridget","Siobhan","Maureen","Eileen"],["O'Brien","Murphy","Kelly","Walsh","Byrne"]],["Mexican",["Guadalupe","Rosa","Elena","Lucia","Marisol"],["Hernández","Ramírez","Morales","Cruz","Reyes"]],["Polish",["Agnieszka","Katarzyna","Teresa","Anna","Barbara"],["Nowak","Kowalski","Zielinski","Wójcik","Lewandowski"]],
+	["German",["Ingrid","Helga","Gretchen","Monika","Ursula"],["Schmidt","Becker","Wagner","Hoffmann","Keller"]],["Filipino",["Maricel","Rowena","Liza","Cristina","Josephine"],["Santos","Reyes","Bautista","Dela Cruz","Mendoza"]],["Portuguese",["Fátima","Conceição","Isabel","Lurdes","Graça"],["Silva","Pereira","Ferreira","Costa","Oliveira"]]];
+let FC88=null;const PB88=new Map();
+function yr88(){return Math.floor(G.t/365.25);}
+function fams88(){const sd=G.seed;if(FC88&&FC88.s===sd)return FC88.L;PB88.clear();const L=[],used=new Set(Object.keys((G.fam22&&G.fam22.p)||{}));
+	const sur=pick88(SUR88.filter(x=>x!=="Virelli"),sd+"|fam88",V88.fams),add=(p)=>{if(used.has(p.n))p.n=p.n+" "+["Jr.","II"][used.size%2];used.add(p.n);PB88.set(p.n,p);return p;};
+	sur.forEach((S,fi)=>{const s=sd+"|f88|"+S,R=REG88[sh88(s+"r",REG88.length)],F={id:"f88_"+fi,sur:S,reg:R[0],town:R[1],came:1948+sh88(s+"c",22),g1:[],g2:[],g3:[],kids:0};
+		F.g1.push(add({n:ITM88[sh88(s+"g1m",ITM88.length)]+" "+S,g:"m",a0:76+sh88(s+"a1",14),gen:1,fam:F.id,her:"Born in "+R[1]+", "+R[0]}));F.g1.push(add({n:ITF88[sh88(s+"g1f",ITF88.length)]+" "+S,g:"f",a0:72+sh88(s+"a2",15),gen:1,fam:F.id,her:"Born in "+R[1]+", "+R[0]}));
+		const n2=2+sh88(s+"n2",2);for(let i=0;i<n2;i++){const t=s+"|c"+i,son=sh88(t+"sx",2)===0,mix=MIX88[sh88(t+"mx",MIX88.length)],a=44+sh88(t+"a",20);
+			const kid=add({n:(son?AMM88[sh88(t+"nm",AMM88.length)]:AMF88[sh88(t+"nm",AMF88.length)])+" "+S,g:son?"m":"f",a0:a,gen:2,fam:F.id,her:"Born in Los Angeles to Italian parents"});
+			const ital=mix[0]==="Italian",spS=ital?pk12(SUR88,t+"ss"):pk12(mix[2],t+"ss"),spF=ital?(son?pk12(AMF88,t+"sf"):pk12(AMM88,t+"sm")):(son?pk12(mix[1],t+"sf"):pk12(AMM88,t+"sm"));
+			const sp=add({n:spF+" "+spS,g:son?"f":"m",a0:a+sh88(t+"sa",5)-2,gen:2,fam:F.id,her:ital?"Italian-American":mix[0]+"-American",inl:1});
+			F.g2.push({p:kid,sp,her:ital?"Italian":"half Italian, half "+mix[0]});
+			const csur=son?S:spS,n3=1+sh88(t+"n3",3);for(let j=0;j<n3;j++){const u=t+"|g"+j,m=sh88(u+"x",2)===0,a3=Math.max(18,a-24-sh88(u+"a",8)),mar=sh88(u+"mr",100)<35&&a3>=24;
+				const c=add({n:(m?AMM88[sh88(u+"n",AMM88.length)]:AMF88[sh88(u+"n",AMF88.length)])+" "+csur,g:m?"m":"f",a0:a3,gen:3,fam:F.id,her:ital?"Italian-American":"half Italian, half "+mix[0],mar,job:JOB88[sh88(u+"j",JOB88.length)]});
+				F.g3.push(c);if(mar)F.kids+=1+sh88(u+"k",2);}}
+		L.push(F);});
+	FC88={s:sd,L};return L;}
+const JOB88=["a nurse at Good Samaritan","an accountant downtown","a schoolteacher in Westchester","a paralegal in Century City","a pharmacist","a firefighter with LAFD","a dental hygienist","an architect's assistant","a pastry chef","a court stenographer","a bank teller","an engineer at the port","a physical therapist","a realtor","a music teacher","an insurance adjuster","a city planner","a deli owner's right hand","a sommelier","a florist with her own shop","a mechanic with his own garage","a junior lawyer","a city bus mechanic","a translator at the consulate"];
+function age88(p){return p.a0+yr88();}
+function fam88(id){return fams88().find(F=>F.id===id);}
+/* the cousins in Italy: met only on a trip to Italy or through an HQ there */
+const ITPL88=new Set(PL43B.filter(a=>a[2]==="Italy").map(a=>a[0]));
+function itOpen88(){try{if((G.v43b&&G.v43b.trips||[]).some(t=>t.st==="done"&&ITPL88.has(t.pid)))return "trip";}catch(e){}
+	try{if((G.v52&&G.v52.own||[]).some(o=>o.use!=="rent"&&/^w:/.test(o.L&&o.L.key||"")&&ITPL88.has(String(o.L.key).slice(2))))return "hq";}catch(e){}return "";}
+let CC88=null;
+function cous88(){const sd=G.seed;if(CC88&&CC88.s===sd)return CC88.L;const L=[],used=new Set();for(let i=0;i<V88.cous;i++){const s=sd+"|co88|"+i,m=sh88(s+"x",2)===0,sur=["Virelli","Greco","Lombardo","Messina","Russo","Amato"][sh88(s+"s",6)],
+	n=(m?pk12(ITM88.concat(["Alessandro","Lorenzo","Matteo","Davide","Stefano"]),s+"n"):pk12(ITF88.concat(["Giulia","Chiara","Federica","Martina","Alessia"]),s+"n"))+" "+sur;if(used.has(n))continue;used.add(n);
+	const p={n,g:m?"m":"f",a0:20+sh88(s+"a",16),gen:3,fam:"it",her:"A cousin from Taormina, Sicily — the old Virelli side",job:["runs a lemon grove","teaches at the liceo","works the family's olive press","keeps a café on the piazza","studies law in Messina","sails tourists along the coast","is a nurse in Catania","restores old churches"][sh88(s+"j",8)],it:1};L.push(p);PB88.set(n,p);}
+	CC88={s:sd,L};return L;}
+function pp88(n){fams88();cous88();return PB88.get(n)||null;}
+{const _a=age44;age44=function(n){const p=pp88(n);if(p&&!(G.fam22&&G.fam22.p&&G.fam22.p[n]))return age88(p);return _a.apply(this,arguments);};}
+{const _g=gender53;gender53=function(n){const p=pp88(n);if(p&&!(G.fam22&&G.fam22.p&&G.fam22.p[n]))return p.g;return _g.apply(this,arguments);};}
+function singles88(it){const out=[];fams88().forEach(F=>F.g3.forEach(p=>{if(!p.mar&&age88(p)>=18&&!(G.fam22&&G.fam22.p&&G.fam22.p[p.n]))out.push(p);}));if(it&&itOpen88())cous88().forEach(p=>{if(age88(p)>=18&&!(G.fam22&&G.fam22.p&&G.fam22.p[p.n]))out.push(p);});return out;}
+function nonna88(who){const g=gender53(who);let L=singles88(1).filter(p=>p.g!==g&&single44(p.n)&&Math.abs(age88(p)-age44(who))<=V44.ageGap+6);
+	try{L=L.filter(p=>!close51(who,p.n));}catch(e){}return L.map(p=>({p,f:fitP53(who,p.n)+(p.it?6:0)+(v88Fix(G).v88.met[p.n]?5:0)})).sort((a,b)=>b.f-a.f).slice(0,V88.nonna);}
+Object.assign(SRC53,{non:["👵","Nonna's list"],par:["🔔","Parish families"],ita:["🇮🇹","Cousins in Italy"]});
+{const _p=pool53;pool53=function(n){const L=_p.apply(this,arguments);try{const have=new Set(L.map(x=>x.n)),N=new Set(nonna88(n).map(x=>x.p.n)),met=v88Fix(G).v88.met;
+	singles88(1).forEach(p=>{if(have.has(p.n)||p.n===n)return;const F=p.it?null:fam88(p.fam);L.push({n:p.n,src:N.has(p.n)?"non":p.it?"ita":"par",sub:(N.has(p.n)?"👵 Nonna's pick · ":"")+(p.it?"a cousin in Sicily":"the "+F.sur+" family")+(met[p.n]?" · met":"")});});}catch(e){console.warn("v88",e);}return L;};}
+
+/* ---------- 11. the parish's events on the calendar, each with its popup ---------- */
+const EV88={sg88:["🎆","The Feast of San Gennaro","gold"],fe88:["🎉","The festa","gold"],ch88:["👶","A christening","calm"],wk88:["🕯️","A wake","wat"],cl88:["🃏","The social club","calm"],iv88:["🗓️","Investor meetings","gold"]};
+Object.entries(EV88).forEach(([k,v])=>{CK81[k]=[v[0],v[2]];});
+const EVT88={sg88:["Little Italy closes its streets for San Gennaro: sausage smoke, brass bands and the saint carried shoulder-high.","Dollar bills are pinned to the statue's ribbons as it passes, and every family watches who pins the most.","The old women count the young ones; the young ones count the exits.","It is the one night a year the whole parish is out at once.","A good name is made at San Gennaro, and sometimes a marriage.","Whoever we send will be seen — and so will whoever they talk to."],
+	fe88:["The parish festa fills the churchyard with tables, lights and folding chairs.","The procession leaves after the evening Mass; the dancing starts before it is back.","Grandmothers run the food stalls like generals.","There is a raffle nobody wins but the priest.","Families sit together by the old village they came from.","Introductions here are made by aunts, and they are never accidental."],
+	ch88:["A new baby in one of the parish families is baptised on Saturday morning.","The godparents are chosen as carefully as a business partner.","After the church there is a long lunch in a rented hall.","Gifts in envelopes, sugared almonds in tulle, and a photographer who never stops.","The unmarried cousins are seated together; this is no accident.","To be invited is a mark of trust; to come is a mark of respect."],
+	wk88:["An old friend of the parish is waked at the funeral home on the boulevard.","The rosary is said at seven; the talking goes on long after.","The families come in their dark suits and sit by village and by feud.","Coffee, cake and memory — and the young ones sent to fetch chairs for the old.","Coming to a wake is remembered longer than coming to a wedding.","A word of comfort to the right widow opens doors for a generation."],
+	cl88:["Thursday night at the Circolo: cards, espresso and the television on too loud.","The men argue about football and the price of everything.","Daughters come to fetch fathers and stay for one more hand.","The president of the club knows who is single and who is not.","It is a small room, and everyone in it is related to someone.","A good night here is talked about at every table on Sunday."]};
+function evId88(k,d){return k+":"+d;}
+function evFams88(k,d){const F=fams88();if(k==="sg88"||k==="fe88")return pick88(F,G.seed+"|ef88|"+k+"|"+d,6);if(k==="cl88")return pick88(F,G.seed+"|ef88|"+k+"|"+d,3);return pick88(F,G.seed+"|ef88|"+k+"|"+d,4);}
+{const _e=ev81;ev81=function(a,b){const E=_e.apply(this,arguments);try{const add=(d,k,tt,s,low)=>{if(d>=a&&d<=b)E.push({d,k,ic:CK81[k][0],lv:CK81[k][1],t:tt,s,go:"m88:"+k+":"+d,low:low?1:0});};
+	for(let d=Math.max(0,a);d<=b;d++){const x=dateOf(d);
+		if(x.m===8&&x.d===19)add(d,"sg88","The Feast of San Gennaro","The whole parish in the streets — the best night of the year to meet the families.");
+		if((x.m===2&&x.d===19)||(x.m===7&&x.d===15))add(d,"fe88",x.m===2?"The festa of San Giuseppe":"The festa of the Assunta","The churchyard festa: tables, lights and the procession.");
+		if(x.w===6&&x.d>7&&x.d<=14&&frac(G.seed,"ch88",x.y,x.m)<.7){const F=evFams88("ch88",d)[0];add(d,"ch88","A christening: the "+F.sur+" family","A new baby in the parish; lunch after the church.");}
+		if(x.w===3&&x.d>14&&x.d<=21&&frac(G.seed,"wk88",x.y,x.m)<.5){const F=evFams88("wk88",d)[0];add(d,"wk88","A wake: an old friend of the "+F.sur+" family","The rosary at seven; the families come to pay respects.");}
+		if(x.w===4)add(d,"cl88","The social club","Thursday night at the Circolo: cards and espresso.",1);
+		if(x.m===0&&x.d===15&&stakes88().length)add(d,"iv88","Investor meetings","Every project we back meets its investors for the year's numbers.");}
+	E.sort((p,q)=>p.d-q.d||p.low-q.low);}catch(e){console.warn("v88 ev",e);}return E;};}
+{const _g=evGo81;evGo81=function(e){if(e&&e.go&&String(e.go).indexOf("m88:")===0){const [,k,d]=String(e.go).split(":");if(k==="iv88"){const m=meetDue88()[0];$("#modal").classList.remove("on");if(m)return meetPop88(m.id);return toast("The meetings come on 15 January.");}return evPop88(k,+d);}return _g.apply(this,arguments);};}
+function goers88(){const out=[];if(single44("Luis Virelli"))out.push("Luis Virelli");try{Object.values(G.fam22.p).forEach(p=>{if(p.dd==null&&p.n!=="Luis Virelli"&&fam22Is(p.n)&&single44(p.n)&&romance44(p.n))out.push(p.n);});}catch(e){}return out;}
+function meet88(eid,who){const V=v88Fix(G).v88,[k,ds]=eid.split(":"),d=+ds;if(V.done[eid])return null;if(!who||!alive44(who))return null;const cost=V88.evCost[k]||0;if(cost&&clean()+G.dirty<cost){toast("Not enough money.");return null;}
+	if(cost){payAny(cost);book14("wages",cost);}const F=evFams88(k,d),g=gender53(who),pool=[];F.forEach(f=>f.g3.forEach(p=>{if(!p.mar&&p.g!==g&&age88(p)>=18&&single44(p.n))pool.push(p);}));
+	const got=pick88(pool,eid+"|"+who,k==="sg88"||k==="fe88"?3:2);got.forEach(p=>{const key=key44(who,p.n);G.v44.rel[key]=clamp((G.v44.rel[key]||0)+V88.evRel,-100,100);V.met[p.n]=d;});F.forEach(f=>V.fr[f.id]=(V.fr[f.id]||0)+V88.famRel);
+	if(k==="wk88"&&G.rep)G.rep.respect=(G.rep.respect||0)+.5;if(k==="sg88"&&G.rep23)G.rep23.L+=1;V.done[eid]=who;
+	log88(`${EV88[k][0]} ${short22(who)} went to ${EV88[k][1].toLowerCase()}${got.length?" and met "+got.map(p=>short22(p.n)).join(", "):""}.`);
+	alert({ic:EV88[k][0],imp:0,cat:"crew",title:short22(who)+" at "+EV88[k][1].toLowerCase(),lines:[got.length?`Met ${got.map(p=>p.n+" ("+age88(p)+")").join(", ")} — they will be easier to win over (Hearts, the spouse picker).`:"A good night; nobody new this time.",`The ${F.map(f=>f.sur).join(", ")} families saw us there.`]});renderAll();return got;}
+ACT88.ev=(eid,who)=>{const [k,ds]=eid.split(":"),d=+ds,t=Math.floor(G.t),V=v88Fix(G).v88;if(V.done[eid]){toast("Done already.");return false;}if(d<t){toast("It is over.");return false;}
+	if(d===t)return !!meet88(eid,who);V.go[eid]={who,d};log88(`📌 ${short22(who)} will go to ${EV88[k][1].toLowerCase()} on ${fmtDate(d,1)}.`);toast(`📌 ${short22(who)} will be there.`);renderAll();return true;};
+const EP88={};
+function evPop88(k,d){const E=EV88[k];if(!E)return;const t=Math.floor(G.t),eid=evId88(k,d),V=v88Fix(G).v88,F=evFams88(k,d),G0=goers88(),who=EP88.who&&G0.includes(EP88.who)?EP88.who:G0[0]||"",g=who?gender53(who):"",cost=V88.evCost[k]||0,done=V.done[eid],plan=V.go[eid];
+	const S=pick88(EVT88[k]||[],eid,5).map(esc).join(" "),singles=[];F.forEach(f=>f.g3.forEach(p=>{if(!p.mar&&age88(p)>=18)singles.push(p);}));
+	const fam=F.map(f=>`<div class="ef88"><b>${esc(f.sur)}</b><small>from ${esc(f.town)} · since ${f.came}</small><span>${f.g3.filter(p=>!p.mar&&age88(p)>=18).map(p=>`<i class="${p.g}" data-p24="${esc(p.n)}" data-tip="${esc(p.n+", "+age88(p)+" — "+p.job+". "+p.her+".")}">${p.g==="f"?"♀":"♂"} ${esc(p.n.split(" ")[0])} ${age88(p)}${V.met[p.n]?" ✔":""}</i>`).join("")||"<em>no one single</em>"}</span></div>`).join("");
+	const btn=done?`<span class="c62 calm">✔ ${esc(short22(done))} went</span>`:d<t?`<span class="c62 dim">It is over.</span>`:plan?`<span class="c62 gold">📌 ${esc(short22(plan.who))} will go</span>`:
+		`<button class="buy ${who?"g":"r"}" data-eg88="1" ${who?"":`data-tip="Nobody single in the family can go."`}>${d===t?"GO TONIGHT":"📌 WE'LL BE THERE"}${cost?" · "+money(cost):""}</button>`;
+	const m=pop62("ev88:"+eid,{ic:E[0],kick:"THE PARISH · "+fmtDate(d,1).toUpperCase(),title:esc(E[1]),w:1200,cls:"ev88p",
+		body:`<p class="tx88">${S}</p>${ch62("THE FAMILIES THERE · THE SINGLES","dim",F.length)}<div class="efl88">${fam}</div>
+			<div class="ew88"><span class="lb87">WHO GOES ${ii("Luis if he is single, or anyone single in the family of an age to marry. They meet two or three singles of the families there (three at San Gennaro and the festa): +"+V88.evRel+" on both sides, marked ✔ met in the spouse picker. The families remember who came (+"+V88.famRel+"). [PROPOSED]")}</span>
+			<select id="ew88">${G0.length?G0.map(n=>`<option value="${esc(n)}" ${n===who?"selected":""}>${esc(n)} · ${age44(n)}</option>`).join(""):`<option value="">Nobody single in the family</option>`}</select>
+			<span class="small">${singles.filter(p=>p.g!==g).length} single${singles.filter(p=>p.g!==g).length===1?"":"s"} of the other sex there</span></div>`,
+		foot:`<button class="btn ghost" data-pf88="1">🔔 THE PARISH FAMILIES</button><span style="flex:1"></span>${btn}`});
+	const re=()=>evPop88(k,d),s=m.querySelector("#ew88");if(s)s.onchange=()=>{EP88.who=s.value;re();};
+	const b=m.querySelector("[data-eg88]");if(b)b.onclick=()=>{if(b.classList.contains("r")){toast(b.dataset.tip);return;}do88("ev",eid,who);if(!MAPWIN)re();};
+	const pf=m.querySelector("[data-pf88]");if(pf)pf.onclick=()=>{m.classList.remove("on");manage("crew","Parish Families");};}
+/* at Sunday Mass Luis may meet someone from the parish families */
+{const _c=churchGo33;churchGo33=function(){const r=_c.apply(this,arguments);try{const day=Math.floor(G.t),V=v88Fix(G).v88;if(frac(G.seed,"ms88",day)<.25&&single44("Luis Virelli")){const L=singles88(0).filter(p=>p.g!==gender53("Luis Virelli")&&!V.met[p.n]);
+	if(L.length){const p=L[sh88("ms88|"+day,L.length)],key=key44("Luis Virelli",p.n);G.v44.rel[key]=clamp((G.v44.rel[key]||0)+Math.ceil(V88.evRel/2),-100,100);V.met[p.n]=day;log88(`⛪ After Mass Luis met ${p.n} of the ${fam88(p.fam).sur} family.`);}}}catch(e){}return r;};}
+
+/* ---------- 12. the page: Family › Parish Families ---------- */
+const PF88U={};
+function single88(n){const p=pp88(n);if(!p)return prof24(n);const V=v88Fix(G).v88,F=p.it?null:fam88(p.fam),G0=goers88().filter(x=>gender53(x)!==p.g),who=PF88U.who&&G0.includes(PF88U.who)?PF88U.who:G0[0]||"",met=V.met[p.n],fit=who?fitP53(who,p.n):0,ch=who&&canWed44(who,p.n)?chance53(who,p.n):0,why=who?why53(who,p.n):"Nobody single in our family for them.";
+	const S=[`${p.n} is ${age88(p)} and ${p.job||"works in the city"}.`,p.her.charAt(0).toUpperCase()+p.her.slice(1)+".",F?`The ${F.sur}s came from ${F.town} in ${F.came}; the grandparents still speak the dialect at the table.`:"The Virelli cousins in Sicily keep the old house above the sea.",
+		met?`We met at ${fmtDate(met,1)} — they remember the name.`:"We have not been introduced yet; a parish event or Sunday Mass is the way.",`${p.g==="f"?"She":"He"} goes to Mass most Sundays and never misses the festa.`,F?`${F.g1.map(x=>x.n.split(" ")[0]).join(" and ")} ${F.sur} would have to approve — they always do, if the family is right.`:"A match across the ocean is old-fashioned; Nonna approves of old-fashioned."];
+	const m=pop62("sg88:"+n,{ic:p.it?"🇮🇹":"🔔",kick:p.it?"A COUSIN IN ITALY":"THE "+String(F.sur).toUpperCase()+" FAMILY",title:esc(p.n),w:900,cls:"sg88p",
+		body:`<div class="sh88">${picBox("person:"+p.n,"","")}<p class="tx88">${S.map(esc).join(" ")}</p></div>
+			<div class="ew88"><span class="lb87">FOR</span><select id="sw88">${G0.length?G0.map(x=>`<option value="${esc(x)}" ${x===who?"selected":""}>${esc(x)} · ${age44(x)}</option>`).join(""):`<option value="">Nobody single in our family</option>`}</select>
+			<span class="c62 ${fit>=60?"calm":fit>=40?"wat":"hot"}">♥ fit ${fit}</span>${ch?`<span class="c62 gold">💍 ${ch}% they say yes</span>`:""}</div>`,
+		foot:`<button class="btn ghost" data-sp88="1">💍 THE SPOUSE PICKER</button><span style="flex:1"></span><button class="buy ${!why?"g":"r"}" data-wd88="1" ${why?`data-tip="${esc(why)}"`:""}>💍 PROPOSE</button>`});
+	try{picFill(m);}catch(e){}const s=m.querySelector("#sw88");if(s)s.onchange=()=>{PF88U.who=s.value;single88(n);};
+	const w=m.querySelector("[data-wd88]");if(w)w.onclick=()=>{if(w.classList.contains("r")){toast(w.dataset.tip);return;}m.classList.remove("on");wed53(who,p.n);};
+	const sp=m.querySelector("[data-sp88]");if(sp)sp.onclick=()=>{m.classList.remove("on");spPop53(who||"Luis Virelli","best");};}
+function parishPage88(){const V=v88Fix(G).v88,L=fams88(),t=Math.floor(G.t),G0=goers88(),who=PF88U.who&&G0.includes(PF88U.who)?PF88U.who:G0[0]||"Luis Virelli",N=nonna88(who),it=itOpen88(),C=cous88(),up=ev81(t,t+120).filter(e=>String(e.go||"").indexOf("m88:")===0&&e.k!=="cl88").slice(0,6);
+	let h=head10("crew","Family & Crew","The families of the parish: Italian-born grandparents, children married to Italians or not, grandchildren of an age to marry. Meet them at the parish's events.");
+	h+=`<div class="fb59a pf88t"><span class="lb87">FOR</span><select id="pw88">${G0.map(x=>`<option value="${esc(x)}" ${x===who?"selected":""}>${esc(x)} · ${age44(x)}</option>`).join("")||`<option>Nobody single in the family</option>`}</select>
+		<span class="small">${singles88(0).length} singles in ${L.length} families · ${Object.keys(V.met).length} met</span><span class="sp59a"></span><button class="btn ghost" data-cal88="1">📅 THE CALENDAR</button></div>`;
+	const card=F=>{const S=F.g3.filter(p=>!p.mar&&age88(p)>=18),fr=V.fr[F.id]||0,mixed=F.g2.filter(x=>x.her!=="Italian").length;
+		return `<div class="fc88"><div class="fh88"><b>${esc(F.sur)}</b><small>${esc(F.town)}, ${esc(F.reg)} · since ${F.came}</small>${fr?`<em data-tip="How much the family likes us: every event we come to counts.">♥ ${fr}</em>`:""}<span class="if84" data-tip="${esc(`The grandparents ${F.g1.map(x=>x.n.split(" ")[0]).join(" and ")} were born in ${F.town}. ${F.g2.length} children: ${F.g2.map(x=>x.p.n.split(" ")[0]+" ("+x.her+" marriage)").join(", ")}. ${F.g3.length} grandchildren${F.kids?", "+F.kids+" small great-grandchildren":""}. ${mixed?mixed+" of the children married outside the Italians.":"Everyone married Italian."}`)}">i</span></div>
+			<div class="fg88"><span title="Born in Italy">🇮🇹 ${F.g1.length}</span><span title="Their children">👪 ${F.g2.length}${mixed?` · ${mixed} mixed`:""}</span><span title="Grandchildren">🧒 ${F.g3.length}</span></div>
+			<div class="fs88">${S.map(p=>`<button class="sc88 ${p.g}${V.met[p.n]?" met":""}" data-sg88="${esc(p.n)}"><b>${esc(p.n.split(" ")[0])}</b><small>${age88(p)}${V.met[p.n]?" ✔":""}</small></button>`).join("")||`<em>nobody single</em>`}</div></div>`;};
+	h+=`<div class="pg88 fill79" data-fill79="pg88"><div class="pl88g">${L.map(card).join("")}</div><div class="pr88c">
+		<div class="bx88">${ch62("👵 NONNA'S LIST","gold",N.length)}${N.map(x=>`<button class="nl88" data-sg88="${esc(x.p.n)}"><b>${esc(x.p.n)}</b><small>${age88(x.p)} · ${esc(x.p.it?"a cousin in Sicily":"the "+fam88(x.p.fam).sur+"s")} · ♥ ${Math.min(99,x.f)}</small></button>`).join("")||`<p class="small">Nonna has nobody in mind for ${esc(short22(who))} yet.</p>`}
+			<p class="small">${esc(`"For ${short22(who)}? I know just the family."`)}</p></div>
+		<div class="bx88">${ch62("🇮🇹 COUSINS IN ITALY","dim",it?C.length:0)}${it?C.filter(p=>age88(p)>=18).map(p=>`<button class="nl88" data-sg88="${esc(p.n)}"><b>${esc(p.n)}</b><small>${age88(p)} · ${esc(p.job)}</small></button>`).join(""):`<p class="lk88">🔒 Met only in Italy: take a trip to Italy (Social life › Trips) or keep an HQ there.</p>`}</div>
+		<div class="bx88">${ch62("📅 THE PARISH'S EVENTS","dim",up.length)}${up.map(e=>`<button class="ne88" data-ev88="${esc(e.go)}"><i>${e.ic}</i><b>${esc(e.t)}</b><small>${fmtDate(e.d,1)}${e.d===t?" · today":" · in "+(e.d-t)+" days"}${V.go[e.go.slice(4)]?" · 📌":""}</small></button>`).join("")||`<p class="small">Nothing in the next four months.</p>`}</div></div></div>`;
+	return h;}
+function parishBind88(){const v=$("#v-crew");if(!v)return;const s=v.querySelector("#pw88");if(s)s.onchange=()=>{PF88U.who=s.value;renderPage("crew");};
+	v.querySelectorAll("[data-sg88]").forEach(b=>b.onclick=()=>single88(b.dataset.sg88));
+	v.querySelectorAll("[data-ev88]").forEach(b=>b.onclick=()=>{const [,k,d]=b.dataset.ev88.split(":");evPop88(k,+d);});
+	const c=v.querySelector("[data-cal88]");if(c)c.onclick=()=>cal81();}
+FILL79.pg88=function(p){const H=p.clientHeight,g=p.querySelector(".pl88g");if(!g)return;const n=g.children.length,cols=n>12?5:4,rows=Math.ceil(n/cols);g.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;g.style.gridAutoRows=Math.max(110,Math.floor((H-(rows-1)*8)/rows))+"px";};
+addSec26("crew","Family","Parish Families");ICON26["Parish Families"]="🔔";extPage26("crew","Parish Families",parishPage88,parishBind88);
+TUTOR["crew|Parish Families"]="The families of the parish — fourteen of them, from villages all over the south of Italy. The grandparents were born there; their children married Italians or not (Irish, Mexican, Polish …), so the grandchildren are Italian-American or half and half.\nEvery single grandchild of an age to marry is a box: click for who they are, how well they fit, and 💍 PROPOSE.\n👵 Nonna's list: her five best matches for whoever you pick in FOR.\n🇮🇹 The cousins in Sicily open after a trip to Italy or with an HQ there.\nMeet them at the parish's events on the calendar: San Gennaro (19 September), the festas (19 March, 15 August), christenings, wakes and Thursday nights at the social club — and sometimes after Sunday Mass.";
+TUTOR["ops|Open Projects"]=(TUTOR["ops|Open Projects"]||"")+"\nA project's window: the title, eight sentences on it, the phases with the shares sold and on offer, three sentences on the phase it is in, the organiser and this phase's investors (people of rank; the higher, the more shares), and BUY SHARES. A small project has 10–20 shares, a mega project 500 or more.\n📒 My stakes switches the page to Current Projects. Every 15 January each project meets its investors; requests (a permit, a hearing, a strike …) come through Needs you and are solved with money or through our people; a front-page clipping marks the day the doors open.";
+/* ===== end v88 ===== */
+
 
 
 
@@ -30123,6 +30441,49 @@ h3.tt82 .ic82w{margin-left:auto;display:inline-flex;gap:6px}
 .sz87b{padding:2px 9px;border-radius:10px;border:1px solid #c9a24b;color:#e6c65a;font:700 11px "Courier New",monospace;letter-spacing:.06em}
 .jb87p .lr87{padding:5px 10px}
 /* end v87b css */
+/* v88: the project window, current projects, investor meetings, requests, the clipping, the parish families */
+.pjw88 .pw88{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:start}
+.pjw88 .tp88{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}.pjw88 .sp88{flex:1}.pjw88 .pl88{font-size:13px;opacity:.85}
+.tx88{font-size:14px;line-height:1.55;margin:4px 0 10px}
+.ph88{display:flex;flex-direction:column;gap:4px;margin:4px 0 8px}
+.pr88{display:grid;grid-template-columns:26px minmax(0,1.2fr) 92px 110px minmax(0,1fr) 150px;gap:8px;align-items:center;padding:5px 8px;border-radius:6px;background:rgba(255,255,255,.03);font-size:13px}
+.pr88.d{opacity:.7}.pr88.n{background:rgba(212,175,55,.14);outline:1px solid rgba(212,175,55,.45)}
+.pr88 em{font-style:normal;font-weight:700;text-align:right}.pr88 .pb88{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}.pr88 .pb88 u{display:block;height:100%;background:#c9a227;text-decoration:none}
+.pr88 .ps88{text-align:right;opacity:.85}
+.pf88{font-size:13.5px;line-height:1.5;padding:8px 10px;border-left:3px solid #c9a227;background:rgba(212,175,55,.07);margin:6px 0 0}
+.og88,.ir88{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:6px;cursor:pointer}.og88:hover,.ir88:hover{background:rgba(255,255,255,.06)}
+.og88>span:not(.av62),.ir88>span:not(.av62){display:flex;flex-direction:column;min-width:0;flex:1}.og88 small,.ir88 small{opacity:.8;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iv88{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}.iv88.row88{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.ir88 .rk88{font-style:normal;color:#d4af37;font-size:11px;white-space:nowrap}.ir88 em{font-style:normal;font-weight:700;white-space:nowrap}
+.by88{display:flex;flex-direction:column;gap:4px}
+.mc88,.wy88{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.mo88,.wa88{display:flex;flex-direction:column;gap:4px;text-align:left;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.04);color:inherit;cursor:pointer;position:relative}
+.mo88.g,.wa88.g{border-color:rgba(90,170,90,.6)}.mo88.r,.wa88.r{border-color:rgba(190,60,60,.55);opacity:.75}
+.mo88 small,.wa88 small{font-size:12px;opacity:.85;line-height:1.35}.wa88 i{font-style:normal;font-size:20px}.wa88 em{position:absolute;top:8px;right:10px;font-style:normal;font-weight:700;color:#d4af37}
+.np88{background:#efe6cf;color:#1c1712;padding:18px 26px;font-family:Georgia,"Times New Roman",serif;border:1px solid #8a7a5a;box-shadow:inset 0 0 40px rgba(120,90,40,.25);transform:rotate(-.6deg)}
+.np88 .mh88{font-family:"Old English Text MT","UnifrakturCook",Georgia,serif;font-size:30px;text-align:center;border-bottom:3px double #1c1712;padding-bottom:6px}
+.np88 h2{font-size:28px;text-align:center;margin:10px 0 4px;letter-spacing:.5px;color:#1c1712;background:none}.np88 .rb88{text-align:center;font-size:20px}
+.np88 p{font-size:15px;line-height:1.55;column-count:2;column-gap:22px;text-align:justify}.np88 small{display:block;text-align:right;font-style:italic}
+.efl88{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.ef88{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;padding:6px 8px;border-radius:6px;background:rgba(255,255,255,.04)}.ef88 small{opacity:.8}
+.ef88 span{display:flex;flex-wrap:wrap;gap:4px;width:100%}.ef88 i{font-style:normal;font-size:12px;padding:1px 6px;border-radius:10px;background:rgba(255,255,255,.08);cursor:pointer}
+.ef88 i.f{background:rgba(200,90,140,.22)}.ef88 i.m{background:rgba(80,130,200,.22)}
+.ew88{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.ew88 select{min-width:260px}
+.sh88{display:grid;grid-template-columns:180px minmax(0,1fr);gap:14px;align-items:start}.sh88 .pic,.sh88 [class*=pic]{max-height:220px}
+.pg88{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px;min-height:0}
+.pl88g{display:grid;gap:8px;min-height:0}
+.fc88{display:flex;flex-direction:column;gap:5px;padding:8px 10px;border-radius:8px;border:1px solid rgba(212,175,55,.35);background:rgba(0,0,0,.18);min-height:0;overflow:hidden}
+.fh88{display:flex;align-items:baseline;gap:8px}.fh88 b{font-size:16px}.fh88 small{opacity:.8;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fh88 em{font-style:normal;color:#e58ca8;font-size:12px}
+.fg88{display:flex;gap:10px;font-size:12px;opacity:.85}
+.fs88{display:flex;flex-wrap:wrap;gap:4px}
+.sc88{display:flex;gap:5px;align-items:baseline;padding:3px 8px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:inherit;cursor:pointer;font-size:12px}
+.sc88.f{border-color:rgba(200,90,140,.55)}.sc88.m{border-color:rgba(80,130,200,.55)}.sc88.met{background:rgba(90,170,90,.2)}
+.pr88c{display:flex;flex-direction:column;gap:10px;min-height:0;overflow:hidden}
+.bx88{display:flex;flex-direction:column;gap:4px;padding:8px 10px;border-radius:8px;background:rgba(0,0,0,.2);border:1px solid rgba(255,255,255,.1)}
+.nl88,.ne88{display:flex;flex-direction:column;text-align:left;padding:5px 8px;border-radius:6px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:inherit;cursor:pointer}
+.ne88{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:6px}.ne88 i{font-style:normal;grid-row:span 2}
+.nl88 small,.ne88 small{opacity:.8;font-size:12px}.lk88{font-size:13px;opacity:.85}
+/* end v88 css */
 </style>
 </body>
 </html>

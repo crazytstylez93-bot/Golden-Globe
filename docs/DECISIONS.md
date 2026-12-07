@@ -403,4 +403,11 @@ Reading tip: convert with `pandoc -t gfm --wrap=none` into the scratchpad and gr
 - 2026-12-07 (Session 39, owner): **jobs at the fronts:** a ladder per branch (four jobs that fit the branch) up to the Operational Manager over all the branch's buildings; salaries counted in the costs; seats x / y with free places; promotions by themselves, some faster than others. [PROPOSED: every number in `V87`]
 - 2026-12-07 (Session 39, owner): **guards with gear on every building; GUARD ALL / STAND DOWN per city only**, always available, the bill first, a priority; a guarded front earns less at war. [PROPOSED]
 - 2026-12-07 (Session 39, owner): **the fleet in the files** (vehicles left, destinations right, worked out automatically; safe houses: escape cars) and **🚨 EMERGENCY**; **no fleet lines on the LA map** (rejected).
+- 2026-12-07 (Session 40, owner): **drugs travel hidden**: a car, van, truck or boat carries only a share of its space (trucks and vans are a deception); only planes fly full. A trip never carries more than the free room at the destination. [PROPOSED: the shares in `V87B.hid`]
+- 2026-12-07 (Session 40, owner): **labs hold large quantities** (1,500 · 6,000 · 20,000 kg by size). [PROPOSED]
+- 2026-12-07 (Session 40, owner): **a warehouse's car or truck can run a round of several trap houses**, measured on the map, with the rounds a month worked out.
+- 2026-12-07 (Session 40, owner): **guards come from our people and the recruitment list** (no nameless men). (Supersedes the Session 39 reading "men from the street".)
+- 2026-12-07 (Session 40, owner): **job places by the branch's size**: small 3–5, large 10–15; titles that fit the trade, checked against real job lists. [PROPOSED: 5 · 9 · 13]
+- 2026-12-07 (Session 40, owner): v88 as written in the road ahead — the project window, shares by size, Current Projects, the yearly meeting, requests by connection, the clipping, families to marry and the parish's events. [PROPOSED: every number in `V88`]
+- 2026-12-07 (Session 40, owner): v63–v88 merged into `main` on the owner's word ("do v88 and then merge").
 
