@@ -60,7 +60,7 @@ r=await p.evaluate(()=>{$("#modal").classList.remove("on");for(let i=0;i<3;i++)G
 	const rc=relOf("camorra"),rs=relOf("sinaloa");$('#modal [data-sf91="camorra"]').click();const P=G.v91.pt["c:Naples"];
 	G.out14={};pt91Monthly();return {ask:1,need:!!N,cards,pt:P&&P.f,end:P&&P.end-P.d0,cut:G.out14.pt91,rc:relOf("camorra")-rc,rs:relOf("sinaloa")-rs,partner:partnerOf91("Naples")&&partnerOf91("Naples").f};});
 ok(r.need&&r.cards&&r.cards.length===1&&r.cards[0]==="camorra","three buildings in Naples: the Camorra ask for a sit-down (Needs you)");
-ok(r.pt==="camorra"&&r.end===360&&r.cut===35250,"we accept: a year's deal, $11,750 a building a month ("+r.cut+")");
+ok(r.pt==="camorra"&&r.end===360&&r.cut===2250,"we accept: a year's deal, the cut by size since v97 — three small buildings $2,250 a month ("+r.cut+")");
 ok(r.rc>0&&r.rs<0,"the partner warms ("+r.rc+"), the other cartels cool ("+r.rs+")");
 /* 7. the three cartels, opinion by distance */
 r=await p.evaluate(()=>{const IT=[...cities90().values()].filter(C=>C.ctry==="Italy"&&C.n!=="Naples").map(C=>C.units[0]);for(let i=0;i<7;i++)G.own.push({id:"t91p"+i,k:"safe",spec:"apt",dist:i<4&&IT.length?IT[0]:"it_naples",name:"Italian flat "+i,ready:0});const S=scopes91();const n=(S.get("y:Italy")||[]).length;
@@ -68,7 +68,7 @@ r=await p.evaluate(()=>{const IT=[...cities90().values()].filter(C=>C.ctry==="It
 	const Q=locals91("Naples").filter(x=>G.v91.met[x.id]==null),L=Q.find(x=>x.f==="camorra"&&x.rk==="street"),B=Q.find(x=>x.f==="camorra"&&x.rk==="boss");const a=L&&G.v91.op[L.id]||0,bb=B&&G.v91.op[B.id]||0;
 	return {n,asks:A.includes("y:Italy"),cards,a,bb,hasB:!!B,sur:cartelOf91("sur")};});
 ok(r.n>=10&&r.asks&&r.cards===3,"ten buildings in Italy: the three strongest cartels each offer to work with us ("+r.cards+", "+r.n+" buildings, asked "+r.asks+")");
-ok(r.a>0&&(!r.hasB||r.bb<r.a),"opinion by distance: the street warms most ("+r.a+"), a boss less ("+r.bb+")");
+ok(r.a>0&&(!r.hasB||r.bb>r.a),"opinion by distance (v97: a deal is felt most at the top): a boss ("+r.bb+") more than the street ("+r.a+")");
 ok(r.sur==="sinaloa","a gang's cartel is followed through its patrons (Sureños → "+r.sur+")");
 /* 8. a war reaches us */
 r=await p.evaluate(()=>{G.ai16.wars.push({a:"camorra",b:"ndr",d0:Math.floor(G.t)});let hit=null;for(let i=0;i<120&&!hit;i++){G.t+=1;pt91Monthly();hit=G.own.find(o=>o.hit91>G.t);}

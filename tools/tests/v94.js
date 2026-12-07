@@ -80,9 +80,9 @@ ok(r.res2==="esc"&&r.got2>0&&r.before!==false,"we get away from their cars with 
 r=await p.evaluate(()=>{manage("missions","Heists");const v=$("#v-missions"),o={hs:v.querySelectorAll(".jp94 .rw94").length,raid:[...v.querySelectorAll(".rw94")].some(e=>HSBY92[e.dataset.t94].raid)};
 	o.fit=v.querySelector(".jp94").getBoundingClientRect().bottom<=innerHeight;manage("missions","Raids");o.done=$("#v-missions").querySelectorAll(".dl94 .dn94").length;
 	o.tiles=[...document.querySelectorAll("#v-missions button")].map(b=>b.textContent.trim()).filter(t=>/Contracts|Board|Raids|Heists/.test(t)).slice(0,8);
-	const sk=()=>Object.entries(G.ui.sec26||{}).filter(([k])=>/^missions\|/.test(k)).map(([k,v])=>v).join(",");manage("missions","Board");o.board=sk();manage("missions","Contracts");o.con=sk();o.conPg=!!$("#v-missions .jg79, #v-missions .jc79");return o;});
+	const sk=()=>Object.entries(G.ui.sec26||{}).filter(([k])=>/^missions\|/.test(k)).map(([k,v])=>v).join(",");manage("missions","Board");o.board=sk();manage("missions","Contracts");o.con=ui93().w;o.conPg=!!$("#v-missions [data-q93w='ct'].on");return o;});
 ok(r.hs>20&&!r.raid&&r.fit&&r.done>=3,"Missions › Jobs › Heists in the same layout ("+r.hs+" rows, no raids); DONE shows "+r.done+" raids");
-ok(r.tiles.some(t=>/Contracts/.test(t))&&!r.tiles.some(t=>/^📜?\s*Board$/.test(t))&&/Raids/.test(r.board)&&/Now/.test(r.con)&&r.conPg,"the tiles read Raids · Heists · Contracts; old links: Board → "+r.board+", Contracts → "+r.con);
+ok(r.tiles.some(t=>/Raids/.test(t))&&!r.tiles.some(t=>/^📜?\s*(Board|Contracts)$/.test(t))&&/Raids/.test(r.board)&&r.con==="ct"&&r.conPg,"the tiles read Raids · Heists (v96: Contracts moved to Quests); old links: Board → "+r.board+", Contracts → Quests › "+r.con);
 /* 10. every tab, the old save, the map window */
 for(const t of ["map","missions","circle","ops","logistics","crew","under","fin","codex"]){await p.evaluate(t=>{try{showTab(t);}catch(e){}},t);await p.waitForTimeout(120);}
 await p.evaluate(()=>{const S=JSON.parse(JSON.stringify(G));delete S.v94;localStorage.removeItem(SAVE_KEY+".z");localStorage.setItem(SAVE_KEY,JSON.stringify(S));});

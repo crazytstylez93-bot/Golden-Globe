@@ -81,9 +81,9 @@ Missions is where you send people to do the dirty work, and you never play the j
 
 | Sub-tab | What it is for |
 |---|---|
-| Now | Teams on the way, expiring offers, rival strikes being planned, Suggested targets with PLAN RAID. |
+| Raids · Heists (v94–v96) | Jobs has two sub-tabs. Left the list with its filters (place, kind, size; for raids the organisation after Gangs / Motor clubs / Cartels); the list turns its pages with the strip under the last row (▼ NEXT, ▲, or the wheel). Middle the target, right OUR JOBS with 🔎 INTEL (the crime wall), 📋 REPORTS, GETAWAY and HAUL ROOM. The plan window: the board's side boxes grow when few, 🃏 CARDS top right; the chase offers 13 moves a way that light up when they combine. |
 | Heists | The robbery ladder: 102 robberies plus the six big heists in ten tiers, opened by your Underworld name; three offers a month of your tier, one easier, one harder. Roles, prep steps, risk and loot on the planning board, then GO. |
-| Contracts | Sealed envelopes when you reach a step (first package, first corner, first lab …) and contracts from contacts and friendly gangs on the 2nd: pick a team, see the risk, send it; the team walks across the map and brings a report card. Since v95 one line each with ASSIGN BEST (the best free team at once); a contract with 3 days or less lights up and comes to Needs you. |
+| Contracts (Quests › 📜 Contracts since v96) | Sealed envelopes when you reach a step (first package, first corner, first lab …) and contracts from contacts and friendly gangs on the 2nd: pick a team, see the risk, send it; the team walks across the map and brings a report card. Since v95 one line each with ASSIGN BEST (the best free team at once); a contract with 3 days or less lights up and comes to Needs you. | Since v96 they are a chip in Missions › Quests, beside the personal quests.
 | Goals | 168 steps in ladders by type (fronts per holding branch, labs, warehouses, farms, product, crews, scouts, raids, people). Claim a reward when you reach a number; "a month" goals pay every 1st you hold them. |
 | Intel | The crime wall: every scouted spot and person under their gang and district, with red strings. |
 | Reports | Every job's result, newest first, with filters and the full report. |

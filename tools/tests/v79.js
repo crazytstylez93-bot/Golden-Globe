@@ -61,7 +61,7 @@ ok(r.has&&r.gone,"an early prisoner shows on Cells, and the block goes when nobo
 
 /* 4. Missions: eight sub-tabs in the owner's order, each its own page */
 r=await p.evaluate(()=>({m:MERGE26.missions.map(x=>x[0]).join(","),jobs:MERGE26.missions.find(x=>x[0]==="Jobs")[1].join(","),all:MERGE26.missions.map(x=>x[1].length).join("")}));
-ok(r.m==="The Path,Chapters,Conquest,Master Plans,Quests,Goals,Hall of Fame,The Ledger,Jobs","Missions reads "+r.m);ok(r.jobs==="Raids,Heists,Now"&&/^1111.1113$/.test(r.all),"Jobs holds Raids, Heists and Contracts (v94); every other sub-tab is one page");
+ok(r.m==="The Path,Chapters,Conquest,Master Plans,Quests,Goals,Hall of Fame,The Ledger,Jobs","Missions reads "+r.m);ok(r.jobs==="Raids,Heists"&&/^1111.1112$/.test(r.all),"Jobs holds Raids and Heists (v96: Contracts moved to Quests); every other sub-tab is one page "+r.all);
 for(const s of ["The Path","Chapters","Conquest","Master Plans","Goals","Hall of Fame","The Ledger","Raids","Heists","Now"]){await go("missions",s);r=await p.evaluate(()=>{const v=$("#v-missions");return {on:v.classList.contains("on"),len:v.innerText.length,tiles:v.querySelectorAll(".tl26").length};});ok(r.on&&r.len>200&&(await over())<=2,"Missions › "+s+" draws and fits one view");}
 /* the Path: the road, the chapter's rows, the HOW box — nothing else */
 await go("missions","The Path");
@@ -77,12 +77,12 @@ ok(r.n===6&&r.sel===1&&r.t0!==r.t1&&r.rows>=1&&r.how,"Chapters: six seals on a r
 await go("missions","Conquest");
 r=await p.evaluate(()=>{const v=$("#v-missions"),b=v.querySelector("[data-cq29]");if(!b)return {n:0};const html0=v.innerHTML.length;b.click();const m=$("#modal");return {n:v.querySelectorAll("[data-cq29]").length,pop:m.classList.contains("on")&&!!m.querySelector(".cq79p"),steps:m.querySelectorAll(".wy79 > *, .wy79 li, .wy79 .li62").length,same:Math.abs($("#v-missions").innerHTML.length-html0)<50,cq:G.ui.cq26||""};});
 ok(r.n>=5&&r.pop&&r.steps>=5&&r.same,"Conquest: a city opens as a popup with its five steps; the page behind stays as it was");await closeAll();
-/* Jobs: the Board in two columns, Intel and Reports as popups */
-await go("missions","Now");
-r=await p.evaluate(()=>{const v=$("#v-missions");const cols=v.querySelectorAll(".jg79 > .jc79").length,btn=[...v.querySelectorAll(".jl79 [data-j79]")].map(b=>b.dataset.j79);const tile=[...v.querySelectorAll(".tl26 b")].map(b=>b.textContent).join(",");v.querySelector('.jl79 [data-j79="intel"]').click();const m=$("#modal");const pop=m.classList.contains("on")&&!!m.querySelector(".jb79p");m.classList.remove("on");try{STK32.length=0;}catch(e){}
-	v.querySelector('.jl79 [data-j79="rep"]').click();const pop2=m.classList.contains("on")&&!!m.querySelector(".jb79p");m.classList.remove("on");try{STK32.length=0;}catch(e){}
-	manage("missions","Contracts");const a=G.ui.sec26["missions|Jobs"];manage("missions","Intel");const b2=G.ui.sec26["missions|Jobs"];const ip=m.classList.contains("on");m.classList.remove("on");try{STK32.length=0;}catch(e){}return {cols,btn:btn.join(","),tile,pop,pop2,a,b2,ip,story:/Story paths/.test(v.innerText)};});
-ok(r.cols===2&&r.btn==="intel,rep"&&r.pop&&r.pop2&&!r.story,"Jobs › Board: two columns, 🔎 INTEL and 📋 REPORTS open as popups");ok(/Contracts/.test(r.tile)&&r.a==="Now"&&r.b2==="Now"&&r.ip,"the old Contracts / Intel / Reports links land on Contracts (Intel opens its popup)");
+/* Jobs: INTEL and REPORTS sit with GETAWAY and HAUL ROOM (v96: the Board left Jobs, its contracts are in Quests) */
+await go("missions","Raids");
+r=await p.evaluate(()=>{const v=$("#v-missions"),m=$("#modal");const btn=[...v.querySelectorAll("[data-j96]")].map(b=>b.dataset.j96);v.querySelector('[data-j96="intel"]').click();const pop=m.classList.contains("on")&&!!m.querySelector(".jb79p");m.classList.remove("on");try{STK32.length=0;}catch(e){}
+	$("#v-missions").querySelector('[data-j96="rep"]').click();const pop2=m.classList.contains("on")&&!!m.querySelector(".jb79p");m.classList.remove("on");try{STK32.length=0;}catch(e){}
+	manage("missions","Contracts");const a=ui93().w;manage("missions","Intel");const b2=G.ui.sec26["missions|Jobs"];const ip=m.classList.contains("on");m.classList.remove("on");try{STK32.length=0;}catch(e){}return {btn:btn.join(","),pop,pop2,a,b2,ip};});
+ok(r.btn==="intel,rep"&&r.pop&&r.pop2,"Jobs: 🔎 INTEL and 📋 REPORTS open as popups from OUR JOBS");ok(r.a==="ct"&&r.b2==="Raids"&&r.ip,"the old Contracts link lands on Quests › Contracts, Intel opens its popup over Raids");
 
 /* 5. the Hall of Fame by house */
 await p.evaluate(()=>{G.t=Math.floor(G.t)+1;dayTick(Math.floor(G.t));});
@@ -153,7 +153,7 @@ await closeAll();
 r=await p.evaluate(async()=>{manage("missions","The Path");delete G.v79;G.ui.tab="missions";G.ui.sub.missions="The Circle";G.ui.sec26["missions|The Circle"]="Sit-downs";G.ui.sec26["missions|Jobs"]="Reports";delete G.ui.sub.circle;save();try{await SQ31;}catch(e){}return true;});
 await p.waitForTimeout(900);await open(p);
 r=await p.evaluate(()=>({v:!!G.v79,mig:G.v79&&G.v79.mig,tab:G.ui.tab,sub:G.ui.sub.circle,first:SUBS.circle[0],jobs:G.ui.sec26["missions|Jobs"],ms:G.ui.sub.missions}));console.log(JSON.stringify(r));
-ok(r.v&&(r.sub===undefined||r.sub===r.first)&&(r.jobs===undefined||r.jobs==="Now")&&r.ms!=="The Circle","a save from before v79 loads; since v81 every tab opens on its first sub-tab ("+r.tab+")");r=await p.evaluate(()=>{showTab("missions");manage("missions","Jobs");return G.ui.sub.missions+"/"+(G.ui.sec26["missions|Jobs"]||"Now");});ok(r==="Jobs/Now","Jobs opens on the Board ("+r+")");
+ok(r.v&&(r.sub===undefined||r.sub===r.first)&&(r.jobs===undefined||r.jobs==="Now"||r.jobs==="Raids")&&r.ms!=="The Circle","a save from before v79 loads; since v81 every tab opens on its first sub-tab ("+r.tab+")");r=await p.evaluate(()=>{showTab("missions");manage("missions","Jobs");return G.ui.sub.missions+"/"+(G.ui.sec26["missions|Jobs"]||"Now");});ok(r==="Jobs/Raids","Jobs opens on Raids (v96; "+r+")");
 r=await p.evaluate(()=>{const hf=()=>(G.v78.due||[]).filter(d=>d.k==="hf"&&d.key.slice(0,2)!=="a:").length,d0=hf();G.t=Math.floor(G.t)+1;dayTick(Math.floor(G.t));$("#modal").classList.remove("on");return {mig:G.v79.mig,n:Object.keys(G.v79.ach).length,old:Object.values(G.v79.ach).every(x=>x.old),due:hf()-d0};});
 if(!(!r.mig&&r.n>=1&&r.old&&r.due===0))console.log(JSON.stringify(r));ok(!r.mig&&r.n>=1&&r.old&&r.due===0,"what the old save had already done hangs in the Hall ("+r.n+" plaques) without a second reward");
 
