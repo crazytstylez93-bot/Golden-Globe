@@ -30950,14 +30950,15 @@ const V100C={green:60,keep:60,cd:7,talk:10,gift:25,prom:40,giftF:5000,giftC:1000
 function v100Fix(g){g=g||G;const V=g.v100=g.v100||{};["cv","no","pr"].forEach(k=>{if(!V[k]||typeof V[k]!=="object")V[k]={};});V.log=Array.isArray(V.log)?V.log:[];V.seq=V.seq||0;return g;}
 function log100(x){const V=v100Fix().v100;V.log.push({d:Math.floor(G.t),x});if(V.log.length>80)V.log.splice(0,V.log.length-80);}
 function conv100(n){const c=v100Fix().v100.cv[n];return c!=null&&G.t-c<=V100C.keep;}
-function int100(n,kind,x){if(kind==="crew"||kind==="rec")return 100;if(conv100(n))return 100;
+function int100(n,kind,x){if(kind==="crew"||kind==="rec")return 100;if(kind==="fam"&&CUR100&&CUR100.nj99)return 100;   /* a front job is honest work at the family business: no convincing */
+	if(conv100(n))return 100;
 	if(kind==="fam"){const p=((G.fam22&&G.fam22.p)||{})[n]||{},a=p.att!=null?p.att:0,b={2:85,1:70,0:50,"-1":30,"-2":15}[a]!=null?{2:85,1:70,0:50,"-1":30,"-2":15}[a]:50;return clamp(Math.round(b+(loy98(n)-40)/4-(x&&x.pos?5:0)),5,98);}
 	return clamp(Math.round(x&&x.want!=null?x.want:40),5,98);}
 function mark100(L,kind){L.forEach(x=>{const v=int100(x.n,kind,x);x.int100=v;x.c=v>=V100C.green?"g":"o";x.why=(conv100(x.n)?"convinced":v>=V100C.green?"interested":"needs convincing · "+v+"%")+(x.pos?" · "+x.pos:"");});return L;}
 {const _f=famL98;famL98=function(S){return mark100(_f.apply(this,arguments),"fam");};const _c=conL98;conL98=function(S){return mark100(_c.apply(this,arguments),"con");};}
 {const _r=row98;row98=function(x,kind,i){let h=_r.apply(this,arguments);try{if((kind==="fam"||kind==="con")&&x&&x.c==="o"&&!onJob100(x.n))h=h.replace(/<button class="btn62 [rg]" data-pk98="([^"]+)">[^<]*<\/button>/,'<button class="btn62 o cv100b" data-pk98="$1">🤝 CONVINCE</button>');}catch(e){}return h;};}
 {const _s=seat98;seat98=function(S,tab){const r=_s.apply(this,arguments);try{const U=G.ui.s98||{},lg=$("#modal .lg98");if(lg&&(U.t==="fam"||U.t==="con"))lg.innerHTML="🟢 interested — PICK seats them · 🟠 needs convincing — 🤝 CONVINCE: a talk, a gift or a promise "+ii("Interest comes from what they think of the life and of Luis (family) or how much they want a seat (connections). Convinced, they stay green for "+V100C.keep+" days. A promise is the strongest: the next ask they bring must be accepted and done, or the loyalty loss is doubled. [PROPOSED]");}catch(e){}return r;};}
-{const _p=pick98;pick98=function(S,kind,x){if((kind==="fam"||kind==="con")&&x&&x.c==="o"&&!conv100(x.n)){cvPop100(S,kind,x);return;}return _p.apply(this,arguments);};}
+{const _p=pick98;pick98=function(S,kind,x){if(!(S&&S.nj99&&kind==="fam")&&(kind==="fam"||kind==="con")&&x&&x.c==="o"&&!conv100(x.n)){cvPop100(S,kind,x);return;}return _p.apply(this,arguments);};}
 function cvWays100(n,kind,v){const L=sk32("Luis Virelli").cha||5,V=v100Fix().v100,cd=w=>{const d=V.no[n+"|"+w];return d!=null&&G.t-d<V100C.cd?Math.ceil(d+V100C.cd-G.t):0;},gc=kind==="fam"?V100C.giftF:V100C.giftC,op=V.pr[n]&&V.pr[n].st==="open";
 	return [{k:"talk",ic:"🗣️",n:"A talk",c:0,ch:clamp(v+V100C.talk+(L-5)*4,5,95),cd:cd("talk"),x:"Luis sits down with "+short22(n)+" and explains what the seat means. Free; Luis's charisma helps. Fails: try again in "+V100C.cd+" days."},
 		{k:"gift",ic:"🎁",n:"A gift",c:gc,ch:clamp(v+V100C.gift,5,95),cd:cd("gift"),x:"Something that shows respect — "+money(gc)+". Paid either way; opinion +2 even if the answer is no."},
