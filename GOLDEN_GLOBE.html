@@ -28155,6 +28155,12 @@ const _ro90=riskOf;riskOf=function(act,tgt,team,leader){const R=_ro90.apply(this
 const _pp90=prjPlaces0;prjPlaces0=function(){const L=_pp90.apply(this,arguments),out=[];L.forEach(P=>{if(P&&P.key&&P.key.startsWith("r:oc_")){const r=REGIONS.find(x=>x.id===P.key.slice(2));if(!r)return;if(r.country===USA23)return;
 	out.push(Object.assign({},P,{kind:"city",w:r.w,pop:r.pop,t:r.t,slots:5,stand:"c:"+r.n,city90:r.n}));return;}out.push(P);});
 	if(stateOpen("California")&&!out.some(P=>P.key==="c:"+OC23.city))out.push({key:"c:"+OC23.city,n:OC23.city,kind:"city",w:3,pop:3,t:["commercial","urban-mid","urban-rich","airport"],slots:5,stand:"c:"+OC23.city,state:"California"});return out;};
+/* the locked places: a US open city is already locked as its hub; one abroad is a city */
+const _lp90=lockPlaces85;lockPlaces85=function(){const out=[];_lp90.apply(this,arguments).forEach(P=>{if(P&&P.key&&P.key.startsWith("r:oc_")){const r=REGIONS.find(x=>x.id===P.key.slice(2));if(!r||r.country===USA23)return;
+	out.push(Object.assign({},P,{kind:"city",w:r.w,pop:r.pop,slots:5,stand:"c:"+r.n,city90:r.n}));return;}out.push(P);});return out;};
+/* a locked project's start was rounded to a tenth of a month and could land just after today (phase −1, no price): never after today */
+const _lk90=locked85;locked85=function(){const L=_lk90.apply(this,arguments),mo=PMON();(L||[]).forEach(x=>{if(x&&x.p&&x.p.born>mo)x.p.born=Math.floor(mo*10)/10;});return L;};
+const _pr90=prjPrice;prjPrice=function(p,ph,qty){return _pr90.call(this,p,Math.max(0,ph|0),qty);};
 /* estates: the open cities that are not holiday places yet */
 let PE90=null;
 const _pe90=places52;places52=function(){const base=_pe90.apply(this,arguments);if(PE90&&PE90.b===base)return PE90;const have=new Map();base.forEach(p=>{const k=slug90(p.city||p.n).slice(0,6);if(!have.has(k))have.set(k,p);});
