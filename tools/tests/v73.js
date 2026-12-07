@@ -28,7 +28,7 @@ r=await p.evaluate(()=>{const out={};["Farms","Labs","Research"].forEach(s=>{man
 ok(["Farms","Labs","Research"].every(s=>r[s]&&r[s].n===5&&r[s].ar===4&&r[s].rom==="I II III IV V"&&r[s].fit),"Farms, Labs and Research carry the chain I → V on one view");ok(/Farms/.test(r.Farms.on)&&/Labs/.test(r.Labs.on)&&/Research/.test(r.Research.on),"the stage you are on is lit");ok(r.go==="ops/The Flow","a stage is a link (V → "+r.go+")");
 r=await p.evaluate(()=>{manage("ops","Research");const v=$("#v-ops"),T=v.querySelector(".tr73"),L=T?[...T.querySelectorAll(".ln73")]:[];const nodes=L.map(l=>[...l.querySelectorAll(".nd73")].map(n=>n.querySelector("i").textContent).join(" "));const first=T&&T.querySelector('.nd73[data-lc56node="discovery"]');if(first)first.click();const pop=$("#modal").classList.contains("on");$("#modal").classList.remove("on");
 	return {lines:L.length,nodes,old:!!v.querySelector(".lc56tree"),pop,state:T?[...T.querySelectorAll(".nd73")].every(n=>/done|run|open|lock/.test(n.className)&&n.querySelector(".pb73 u")):false};});
-ok(r.lines===2&&r.nodes.every(n=>n==="I II III IV V")&&!r.old,"research is two chains, each stage I → V with a progress bar");ok(r.pop&&r.state,"a stage opens the old research window");
+ok(r.lines>=8&&r.nodes.every(n=>/^I( II)?( III)?( IV)?$/.test(n))&&!r.old,"research is one line per kind (v83), phases I → IV with a progress bar");ok(r.pop&&r.state,"a stage opens the old research window");
 await p.screenshot({path:'shots/v73_research.png'});
 r=await p.evaluate(()=>{const s=JSON.parse(JSON.stringify(G));delete s.ui.b62;const u=upgrade(s);return !!u;});ok(r,"an old save loads");
 ok(errs.length===0,"no page errors "+errs.slice(0,3).join(" | "));await b.close();})();

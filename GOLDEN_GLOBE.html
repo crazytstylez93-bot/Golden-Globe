@@ -26594,6 +26594,190 @@ TUTOR["crew|Recruiting"]="Where new people come from. 📥 Recruit hires from th
 TUTOR["crew|People"]=(TUTOR["crew|People"]||"")+" 🚔 The law, 🏛️ Politics and 💼 Business & logistics open alone: on the left one box per rank or job, the highest first (★ = how high), on the right the people of the picked box, the highest first and by reach (federal, state, city). ALL · HIGH → LOW shows everyone in that order.";
 /* ===== end v82 ===== */
 
+/* ===== v83: Labs and Activities (Session 36, the owner's sketches) =====
+   Labs: a production lab picks its purity (25 / 50 / 75 / 100 %) in the LAB PURITY OUTPUT popup — the purer, the fewer kilos, and only a good
+   scientist reaches the top rows; the product we hold carries a purity (G.v83.q, 0…3) that sets what buyers pay, how much they want and how warm
+   they get. A research lab shows Y / N (busy / idle) and opens its own popup: the researcher, the product, the research to pick. Purity research
+   is gone (old saves: a purity level done becomes the same phase of Better cut); new research per product in one go or in phases (max 3).
+   Activities: every card has an ⓘ with its flair at the right; a click opens a popup with six sentences and PLAN / GO under them.
+   State G.v83 (v83Fix: q {product: purity 0…3}, sold {product: day}, mig, seq, log); per lab o.pur83 (the chosen row). Numbers [PROPOSED]: V83. */
+const V83={kg:[4/3,1,2/3,1/3],      /* kilos of a lab's normal output at 25 / 50 / 75 / 100 % purity (50 % = the old output) */
+	need:[0,2,3,4],                   /* the cook's science (★ 0–4) a purity row needs */
+	pf:[.7,1,1.35,1.8],               /* what buyers pay, by the purity of what we hold */
+	df:[.8,1,1.25,1.5],               /* how much they want */
+	rel:[-1,0,1,2],                   /* relation per delivered sale */
+	street:.5,                        /* street crews feel half of it */
+	farmRow:2,                        /* a farm's own harvest counts as 75 % pure */
+	cut:.04,yld:.05,ingr:.08,pack:.12,smell:.2,brand:.08,brandHeat:1,safe:1,sigP:.1,sigD:.25,sigRel:1,   /* research, per phase */
+	rp:30};                           /* research points per phase of the new research */
+let ST83=0;
+function v83Fix(o){o.v83=o.v83||{};const V=o.v83;V.q=V.q||{};V.sold=V.sold||{};V.seq=V.seq||0;V.log=V.log||[];
+	if(!V.mig){V.mig=1;try{const P=((o.v56||{}).projects)||{};LC56_PRODUCTS.forEach(([p])=>{for(let n=1;n<=4;n++){const q=P[p+":purity"+n];if(q&&q.done){const k=p+":cut"+Math.min(3,n);P[k]=Object.assign(P[k]||{},{progress:V83.rp*Math.min(3,n),done:true,running:false,kgUsed:Math.min(3,n)});}}});}catch(e){}}
+	return V;}
+{const _ns=newState;newState=function(){const o=_ns.apply(this,arguments);try{v83Fix(o);}catch(e){}return o;};const _up=upgrade;upgrade=function(o){const r=_up.apply(this,arguments);try{v83Fix(r||o);}catch(e){}return r;};}
+function log83(t){const V=v83Fix(G);V.log.unshift({d:Math.floor(G.t),t});V.log=V.log.slice(0,60);}
+const ACT83={};
+function do83(k,...a){if(MAPWIN){post(window.opener,{gg:"cmd",c:"act83",a:[k,...a]});toast("Sent.");return;}const f=ACT83[k];if(f)return f(...a);}
+if(typeof CMDS!=="undefined")CMDS.act83=(k,...a)=>{const f=ACT83[k];if(f)return f(...a);};
+
+/* ---------- 1. purity: what we hold, what it is worth ---------- */
+function ip83(arr,q){q=clamp(+q||0,0,arr.length-1);const i=Math.min(arr.length-2,Math.floor(q)),f=q-i;return arr[i]+(arr[i+1]-arr[i])*f;}
+function lv83(p,b){try{return lc56Levels(p,b);}catch(e){return 0;}}
+function q83(p){const V=G.v83;return V&&V.q[p]!=null?V.q[p]:1;}
+function resP83(p,row){return (row<3?1+V83.cut*lv83(p,"cut"):1)*(1+V83.brand*lv83(p,"brand"))*(1+V83.sigP*lv83(p,"sig"));}
+function priceF83(p){const q=q83(p);return ip83(V83.pf,q)*resP83(p,q);}
+function demF83(p){return ip83(V83.df,q83(p))*(1+V83.sigD*lv83(p,"sig"));}
+function relB83(p){return Math.round(ip83(V83.rel,q83(p)))+V83.sigRel*lv83(p,"sig");}
+function pct83(q){return Math.round(25+25*clamp(q,0,3));}
+function blend83(p,kg,row){if(!(kg>0))return;const V=v83Fix(G),now=Math.max(0,(G.stash||{})[p]||0),old=Math.max(0,now-kg),q0=q83(p);V.q[p]=Math.round(((old*q0+kg*row)/Math.max(1e-9,old+kg))*100)/100;}
+function base83(p){const P=PRODUCTS.find(x=>x.id===p);return P?P.tiers[Math.min(1,P.tiers.length-1)][0]:0;}
+function worth83(p,row){return Math.round(base83(p)*ip83(V83.pf,row)*resP83(p,row)/100)*100;}
+
+/* ---------- 2. the production lab: rows by the scientist ---------- */
+function labCap83(o){const S=SPECS.find(s=>s.id===o.spec)||{},mk=o.make||"meth";return ((LABOUT[mk]||[])["SML".indexOf(S.s)])||0;}
+function maxRow83(sci){let m=0;V83.need.forEach((n,i)=>{if((sci||0)>=n)m=i;});return m;}
+function kgF83(o,row){return V83.kg[row]*(1+V83.yld*lv83(o.make||"meth","yld"));}
+const _lp83=labPur25;labPur25=function(o){const P=_lp83(o),sci=P.science||0,mx=maxRow83(sci),row=Math.min(o.pur83!=null?o.pur83:1,mx);
+	return Object.assign({},P,{research:0,st:sci,row,max:mx,f:kgF83(o,row),lab:["25%","50%","75%","100%"][row]});};
+function stars83(n,max){max=max||4;n=clamp(Math.round(n||0),0,max);return `<span class="st83">${"★".repeat(n)}<s>${"☆".repeat(max-n)}</s></span>`;}
+ACT83.pur=(id,row)=>{const o=(G.own||[]).find(x=>x.id===id&&x.k==="lab");if(!o)return;const P=labPur25(o);row=clamp(+row||0,0,3);if(row>P.max){toast("🔒 "+["","","A ★2 cook","A ★3 cook","A ★4 cook"][V83.need[row]]+" is needed for "+[25,50,75,100][row]+"%.");return;}
+	o.pur83=row;hist(o.id,"Purity set to "+[25,50,75,100][row]+"%.");log83(o.name.split(" — ")[0]+": "+[25,50,75,100][row]+"%");if(G.ui.tab==="ops")renderPage("ops");};
+ACT83.mode=(id,m)=>{const o=(G.own||[]).find(x=>x.id===id&&x.k==="lab");if(!o)return;o.lc56Mode=m==="research"?"research":"production";try{lc56Sync();}catch(e){}hist(o.id,"Now a "+o.lc56Mode+" lab.");if(G.ui.tab==="ops")renderPage("ops");};
+ACT83.pick=(id,p,k,sample)=>{const o=(G.own||[]).find(x=>x.id===id&&x.k==="lab");if(!o)return;if(!lc56Available(p,k)||lc56Project(p,k).done){toast("🔒 Not open yet.");return;}
+	o.lc56Product=p;o.lc56Project=k;if(sample)o.lc56Sample=sample;if(k==="discovery"&&!o.lc56Sample){const st=lc56Stock(o),f=PRODUCTS.find(x=>(st[x.id]||0)>0);if(f)o.lc56Sample=f.id;}
+	try{lc56Sync();}catch(e){}hist(o.id,"Research: "+lc56Title(k)+" on "+pn36(p)+".");if(G.ui.tab==="ops")renderPage("ops");};
+function purTip83(){return "The purer the product, the fewer kilos a lab makes — and only a good cook gets there: 50% needs a ★2 cook, 75% ★3, 100% ★4 (a hired cook makes 25%). What we hold carries its purity: buyers of a purer product pay more (×0.7 at 25% → ×1.8 at 100%), want more (×0.8 → ×1.5) and warm to us with every delivery (−1 → +2). Street crews feel half of it. [PROPOSED]";}
+function purPop83(id,noPush){const o=(G.own||[]).find(x=>x.id===id&&x.k==="lab");if(!o)return;const P=labPur25(o),mk=o.make||"meth",cap=labCap83(o),un=mk==="lg"?"L":"kg";
+	const rows=[0,1,2,3].map(i=>{const ok=i<=P.max,kg=cap*kgF83(o,i),w=worth83(mk,i),on=i===P.row;
+		return `<div class="pr83 ${on?"on":""} ${ok?"":"lk"}"><b class="pc83">${[25,50,75,100][i]}%</b><span><u>${num(kg,1)} ${un}</u><small>A MONTH</small></span><span><u>${money(w)}</u><small>WORTH A ${un.toUpperCase()}</small></span><span><u>${money(Math.round(kg*w/1000)*1000)}</u><small>WORTH A MONTH</small></span><span><u>×${ip83(V83.df,i).toFixed(2)}</u><small>THEY WANT</small></span><span><u>${(ip83(V83.rel,i)>0?"+":"")+Math.round(ip83(V83.rel,i))}</u><small>RELATION A SALE</small></span>${ok?`<button class="yn83 ${on?"y":"n"}" data-pr83="${i}">${on?"YES":"NO"}</button>`:`<button class="yn83 lk" disabled data-tip="Needs a ★${V83.need[i]} cook in this lab">🔒 ★${V83.need[i]}</button>`}</div>`;}).join("");
+	const sc=`<div class="sc83"><span class="fc83">👨‍🔬</span><div>${P.who?`<b data-p24="${esc(P.who)}">${esc(P.who)}</b>`:"<b>A hired cook</b>"}${stars83(P.science||0)}</div><span class="nw83">${k62("WE HOLD")}<b>${pct83(q83(mk))}%</b></span></div>`;
+	const m=pop62("lb83",{ic:o.ic||"⚗️",kick:"LAB PURITY OUTPUT · "+esc(pn36(mk)).toUpperCase(),title:esc(o.name.split(" — ")[0]),right:ii(purTip83()),body:sc+`<div class="pl83">${rows}</div>`,
+		foot:btn62("🔬 MAKE IT A RESEARCH LAB","","md83")+btn62("📜 LAB FILE","","fl83")+btn62("CLOSE","","cl83"),w:1180,cls:"lb83p"},noPush);
+	m.querySelectorAll("[data-pr83]").forEach(b=>b.onclick=()=>{do83("pur",id,+b.dataset.pr83);if(!MAPWIN)purPop83(id,true);});
+	const md=$("#md83");if(md)md.onclick=()=>{do83("mode",id,"research");if(!MAPWIN)resPop83(id,true);};
+	const fl=$("#fl83");if(fl)fl.onclick=()=>openLocation(id);const cl=$("#cl83");if(cl)cl.onclick=()=>m.classList.remove("on");return m;}
+
+/* ---------- 3. research: what a researcher can work on ---------- */
+const RS83=[["discovery","🧪","Discovery",1,null,"Learn to make the product at all. Tests use a little of the stock you choose."],
+	["expertise","🎓","Expertise",4,null,"The researchers learn faster: more experience every month for everybody in the lab."],
+	["cut","✂️","Better cut",3,null,"A product below 100% loses less of its price: +4% a phase on what buyers pay for it."],
+	["yld","⚖️","Yield",3,null,"More from the same: +5% kilos a phase from every lab (and, for Queens Powder, every farm) that makes it."],
+	["ingr","🧂","Cheaper ingredients",2,["gr","lg"],"Less Queens Powder for the same batch: 8% a phase of what the lab used comes back to the stock."],
+	["pack","📦","Packing",2,null,"Pressed and sealed smaller: the trap houses whose crews sell it hold 12% more a phase."],
+	["smell","👃","Smell-proof packing",2,null,"Dogs and noses miss it: 20% fewer loads of it are lost on the road, a phase."],
+	["brand","🏷️","Brand stamp",1,null,"A mark on every brick: buyers pay 8% more — but a stamped product is easier to trace (own heat +1 a month while you sell it)."],
+	["safe","🧯","Lab safety",2,["gr","lg"],"Filters, vents and a fire plan: every lab that makes it lowers the heat of its district by 1 a month, a phase."],
+	["sig","👑","Signature drug",1,null,"The last step, when every other research of the product is done: the street asks for it by name — price +10%, they want 25% more, +1 relation a sale."]];
+function rs83(b){return RS83.find(r=>r[0]===b);}
+function keyB83(k){return k==="discovery"?"discovery":String(k).replace(/\d+$/,"");}
+lc56Keys=function(p){const ps=p?[p]:LC56_PRODUCTS.map(x=>x[0]),s=[];ps.forEach(q=>RS83.forEach(R=>{if(R[4]&&!R[4].includes(q))return;if(R[0]==="discovery"){if(!s.includes("discovery"))s.push("discovery");return;}for(let n=1;n<=R[3];n++){const k=R[0]+n;if(!s.includes(k))s.push(k);}}));return s;};
+lc56Title=function(k){if(k==="discovery")return "Discovery";const b=keyB83(k),n=+(/\d+$/.exec(k)||[1])[0],R=rs83(b);if(b==="expertise")return "Expertise +"+Math.round(LC56_XP[n]*100)+"% XP";if(b==="purity")return "Purity "+n*25+"%";return R?R[2]+(R[3]>1?" "+["I","II","III","IV"][n-1]:""):k;};
+lc56Req=function(k){const n=k==="discovery"?1:+(/\d+$/.exec(k)||[1])[0],b=keyB83(k);return b==="discovery"||b==="expertise"||b==="purity"?{rp:20*n,kg:n}:{rp:V83.rp*n,kg:n};};
+lc56Available=function(p,k){if(k==="discovery")return true;const m=/^([a-z]+)(\d)$/.exec(k||"");if(!m)return false;const b=m[1],n=+m[2],R=rs83(b);if(!R||(R[4]&&!R[4].includes(p))||n>R[3])return false;
+	if(!lc56Project(p,"discovery").done)return false;if(n>1&&!lc56Project(p,b+(n-1)).done)return false;if(b==="sig")return lc56Keys(p).filter(x=>x!=="sig1").every(x=>lc56Project(p,x).done);return true;};
+function why83(p,k){if(lc56Project(p,k).done)return "done";if(lc56Available(p,k))return "";if(k!=="discovery"&&!lc56Project(p,"discovery").done)return "Discovery first";if(keyB83(k)==="sig")return "every other research first";return "the phase before first";}
+function tot83(){return LC56_PRODUCTS.reduce((a,[p])=>a+lc56Keys(p).length,0);}
+function done83(){return LC56_PRODUCTS.reduce((a,[p])=>a+lc56Keys(p).filter(k=>lc56Project(p,k).done).length,0);}
+TILE26["ops|Research"]=()=>[done83()+"/"+tot83()];
+{const _c=chain73;chain73=function(on){return _c.apply(this,arguments).replace(/\d+ \/ 27 done/,done83()+" / "+tot83()+" done");};}
+function resTip83(){return "A research lab works on one research of one product at a time. Pick a research and it turns green; it uses a little of that product from the lab's stock as it goes, and its researchers earn experience every month. Some research is done in one go, others in up to three phases. Discovery comes first; the Signature drug comes last. [PROPOSED]";}
+function resPop83(id,noPush,pp){const o=(G.own||[]).find(x=>x.id===id&&x.k==="lab");if(!o)return;const p=pp||o.lc56Product||lc56State().product||"qp",ppl=lc56People(o).slice().sort((a,b)=>lc56Skill(b)-lc56Skill(a)),best=ppl[0],run=lc56Working(o);
+	const sc=`<div class="sc83"><span class="fc83">🔬</span><div>${best?`<b data-p24="${esc(best)}">${esc(best)}</b>${stars83(lc56Skill(best))}${ppl.length>1?`<small> +${ppl.length-1} more</small>`:""}`:"<b>No researcher</b><small> — put a scientist on this lab (📜 LAB FILE)</small>"}</div><span class="nw83 ${run?"y":"n"}">${k62(run?"BUSY":"IDLE")}<b>${run?"Y":"N"}</b></span></div>`;
+	const pr=`<div class="pp83">${LC56_PRODUCTS.map(([v,n,ic])=>`<button class="${v===p?"on":""}" data-rp83="${v}">${ic} ${esc(n)}</button>`).join("")}</div>`;
+	const list=lc56Keys(p).map(k=>{const q=lc56Project(p,k),r=lc56Req(k),R=rs83(keyB83(k))||["","🔬","",1,null,""],on=o.lc56Product===p&&o.lc56Project===k,w=why83(p,k),st=q.done?"done":on?"on":w?"lk":"open";
+		return `<button class="rs83 ${st}" data-rk83="${k}" ${st==="done"||st==="lk"?"disabled":""}><i>${R[1]}</i><b>${esc(lc56Title(k))}</b><span class="if83" data-tip="${esc(R[5])}">i</span><em>${q.done?"✔ DONE":st==="lk"?"🔒 "+esc(w):num(q.progress||0,1)+" / "+r.rp+" RP · "+r.kg+" kg"}</em></button>`;}).join("");
+	const smp=o.lc56Project==="discovery"&&o.lc56Product===p?`<div class="sm83">${k62("TEST STOCK")}${lc56SampleSelect(o,o.lc56Sample,"sm83")}</div>`:"";
+	const m=pop62("rb83",{ic:o.ic||"🔬",kick:"RESEARCH LAB · "+(run?"BUSY":"IDLE"),title:esc(o.name.split(" — ")[0]),right:ii(resTip83()),body:sc+pr+`<div class="rl83">${list}</div>`+smp,
+		foot:btn62("⚗️ MAKE IT A PRODUCTION LAB","","md83")+btn62("📜 LAB FILE","","fl83")+btn62("CLOSE","","cl83"),w:1180,cls:"rb83p"},noPush);
+	m.querySelectorAll("[data-rp83]").forEach(b=>b.onclick=()=>resPop83(id,true,b.dataset.rp83));
+	m.querySelectorAll("[data-rk83]").forEach(b=>b.onclick=e=>{if(e.target.closest(".if83"))return;const s=$("#sm83");do83("pick",id,p,b.dataset.rk83,s?s.value:"");if(!MAPWIN)resPop83(id,true,p);});
+	const s=$("#sm83");if(s)s.onchange=()=>{o.lc56Sample=s.value;try{lc56Sync();}catch(e){}};
+	const md=$("#md83");if(md)md.onclick=()=>{do83("mode",id,"production");if(!MAPWIN)purPop83(id,true);};
+	const fl=$("#fl83");if(fl)fl.onclick=()=>openLocation(id);const cl=$("#cl83");if(cl)cl.onclick=()=>m.classList.remove("on");return m;}
+
+/* ---------- 4. the Labs page: production cards with purity and kilos, research cards with Y / N ---------- */
+function place83(o){return (findPlace(o.dist)||{}).n||o.dist;}
+function pcard83(o){const ready=v10Ready(o),P=labPur25(o),row=P.row,mk=o.make||"meth",kg=labCap83(o)*kgF83(o,row);
+	return `<button class="lc56card lb83 ${ready?"active":"building"}" data-lb83p="${esc(o.id)}" data-tip="${esc(o.name)} — click to set its purity"><b>${o.ic||"⚗️"} ${esc(o.name.split(" — ")[0])}</b><small>📍 ${esc(place83(o))}</small><small>${esc(pn36(mk))} · ${ready?(P.who?esc(short22(P.who))+" "+stars83(P.science||0):"⚠ a hired cook"):"🏗️ building"}</small><span class="bd83 r${row}"><b>${[25,50,75,100][row]}%</b><i>${num(kg,0)} ${mk==="lg"?"L":"kg"}</i></span></button>`;}
+function rcard83(o){const run=lc56Working(o),p=lc56Product(o);
+	return `<button class="lc56card lb83 ${!v10Ready(o)?"building":run?"running":"issue"}" data-lb83r="${esc(o.id)}" data-tip="${esc(o.name)} — click to pick its research"><b>${o.ic||"🔬"} ${esc(o.name.split(" — ")[0])}</b><small>📍 ${esc(place83(o))}</small><small>${esc((LC56_PRODUCTS.find(x=>x[0]===p)||[0,""])[1])}${o.lc56Project?" · "+esc(lc56Title(o.lc56Project)):" · nothing picked"}</small><span class="bd83 ${run?"y":"n"}"><b>${run?"Y":"N"}</b><i>${run?"busy":esc(lc56Reason(o).toLowerCase())}</i></span></button>`;}
+function labs83(){let h=lc56Labs();const i=h.indexOf("<h3>⚗️ Production Labs</h3>");if(i>=0)h=h.slice(0,i);
+	if(!MAPWIN){const j=h.indexOf('<div class="lcesthead">');if(j>=0)h=h.slice(0,j)+chain73("Labs")+h.slice(j);}
+	const V=lc56State(),F=V.filter||["","","",""],L=(G.own||[]).filter(o=>o.k==="lab"&&(()=>{const u=unit28(o.dist);return [u.cont,u.ctry,u.prov,u.city].every((v,k)=>!F[k]||F[k]===v);})());
+	h+=`<div class="lb83w">${["production","research"].map(md=>`<div class="lb83c"><div class="lb83t">${md==="production"?"⚗️ PRODUCTION LABS":"🔬 RESEARCH LABS"} ${ii(md==="production"?purTip83():resTip83())}</div><div class="lc56cards">${L.filter(o=>lc56Mode(o)===md).map(md==="production"?pcard83:rcard83).join("")}<button class="lc56card add" data-lc56buy="${md}"><b>＋ Add lab</b><small>${md}</small></button></div></div>`).join("")}</div>`;return h;}
+function labsBind83(){lc56Bind();const v=$("#v-ops");if(!v)return;v.querySelectorAll("[data-lb83p]").forEach(b=>b.onclick=()=>purPop83(b.dataset.lb83p));v.querySelectorAll("[data-lb83r]").forEach(b=>b.onclick=()=>resPop83(b.dataset.lb83r));}
+extPage26("ops","Labs",labs83,labsBind83);
+/* the Research page: one line per research, its phases as nodes */
+tree73=function(){const p=lc56State().product,RN=["I","II","III","IV"];
+	const node=(k,i)=>{const q=lc56Project(p,k),r=lc56Req(k),st=q.done?"done":q.running?"run":lc56Available(p,k)?"open":"lock",f=q.done?1:clamp((q.progress||0)/Math.max(1,r.rp),0,1);
+		return `<button class="nd73 ${st}" data-lc56node="${k}"><i>${RN[i]}</i><b>${esc(lc56Title(k))}</b>${chip62(st==="done"?"DONE":st==="run"?"RUNNING":st==="open"?"OPEN":"LOCKED",st==="done"?"calm":st==="run"?"gold":"dim")}<div class="pb73"><u style="transform:scaleX(${f.toFixed(3)})"></u></div><small>${q.done?"complete":num(q.progress||0,1)+" / "+r.rp+" RP"}</small></button>`;};
+	return `<div class="tr73 tr83">${RS83.filter(R=>!R[4]||R[4].includes(p)).map(R=>{const ks=R[0]==="discovery"?["discovery"]:Array.from({length:R[3]},(_,i)=>R[0]+(i+1));
+		return `<div class="ln73">${k62(R[1]+" "+R[2].toUpperCase())}<span class="if83" data-tip="${esc(R[5])}">i</span><div class="ch73b">${ks.map((k,i)=>(i?`<span class="ar73">➜</span>`:"")+node(k,i)).join("")}</div></div>`;}).join("")}</div>`;};
+function research83(){let h=lc56Research();if(!MAPWIN){const j=h.indexOf('<div class="lcesthead">');if(j>=0)h=h.slice(0,j)+chain73("Research")+h.slice(j);}
+	h=h.replace(/<div class="lc56status">[\s\S]*?<\/div>/,"").replace(/\/27</g,"/"+tot83()+"<");const a=h.indexOf('<div class="lc56tree">');if(a>=0)h=h.slice(0,a)+tree73();return h;}
+extPage26("ops","Research",research83,lc56Bind);
+
+/* ---------- 5. research and purity in the game: production, sales, the road, the houses ---------- */
+{const _mp=monthlyProduction;monthlyProduction=function(){const b0=Object.assign({},G.stash||{}),r=_mp.apply(this,arguments);try{prod83(Math.floor(G.t),b0);}catch(e){console.warn("v83",e);}return r;};}
+function prod83(day,b0){const V=v83Fix(G),made={},ln=[],add=(p,kg,row)=>{const M=made[p]=made[p]||{kg:0,w:0};M.kg+=kg;M.w+=kg*row;};
+	(G.own||[]).forEach(o=>{if(!v10Ready(o))return;
+		if(o.k==="lab"&&lc56Mode(o)==="production"){const h=(G.hist[o.id]||[]).filter(x=>/^Cooked/.test(x.t)).slice(-1)[0],m=h&&h.d>=day-1&&/Cooked ([\d.]+)/.exec(h.t);if(!m)return;
+			const mk=o.make||"meth",raw=+m[1],P=labPur25(o);add(mk,raw*P.f,P.row);
+			const li=lv83(mk,"ingr");if(li&&(mk==="gr"||mk==="lg")){const st=sourceOf(o),back=Math.round(raw*V83.ingr*li*10)/10;if(back>0){st.qp=(st.qp||0)+back;ln.push(o.name.split(" — ")[0]+": "+num(back,1)+" kg Queens Powder saved");}}
+			const ls=lv83(mk,"safe");if(ls&&G.heat&&G.heat[o.dist]!=null)G.heat[o.dist]=Math.max(0,G.heat[o.dist]-V83.safe*ls);}
+		if(o.k==="farm"&&(G.hist[o.id]||[]).some(x=>/^Harvest/.test(x.t)&&x.d>=day-1)){const S=SPECS.find(x=>x.id===o.spec),y=S?S.yld:0,ly=lv83("qp","yld"),b=Math.round(y*V83.yld*ly*10)/10;if(b>0){const st=sourceOf(o);st.qp=(st.qp||0)+b;ln.push(o.name.split(" — ")[0]+": +"+num(b,1)+" kg (yield research)");}add("qp",y+b,V83.farmRow);}});
+	Object.entries(made).forEach(([p,M])=>{if(!(M.kg>0))return;const dl=b0?((G.stash||{})[p]||0)-(b0[p]||0):0;blend83(p,dl>M.kg*.5?dl:M.kg,M.w/M.kg);});
+	LC56_PRODUCTS.forEach(([p])=>{if(lv83(p,"brand")&&V.sold[p]!=null&&day-V.sold[p]<=31)G.heatSelf=(G.heatSelf||0)+V83.brandHeat;});
+	if(ln.length)log("ops","🔬 Research at work — "+ln.join(" · "));}
+/* sales of the designer drugs: price and size by purity, relation per delivery; buying blends what we hold */
+{const _g=gen36;gen36=function(day,want){const o=_g.apply(this,arguments);try{if(o&&o.side==="sell"&&isDes82(o.prod)){o.ppk=o.p0=Math.max(500,Math.round(o.ppk*priceF83(o.prod)/500)*500);if(!o.taste)o.scale=Math.max(o.min,Math.round(o.scale*demF83(o.prod)));o.q83=q83(o.prod);}}catch(e){}return o;};}
+{const _r=run36;run36=function(o,first){const ok=_r.apply(this,arguments);try{if(ok&&o){if(o.side==="sell"&&isDes82(o.prod)){const n=relB83(o.prod);if(n)addRel82(org34o(o.org),n);v83Fix(G).sold[o.prod]=Math.floor(G.t);}
+	else if(o.side==="buy"){const P=PRODUCTS.find(x=>x.id===o.prod);if(P&&P.tiers.length===4)blend83(o.prod,o.kg,clamp(o.tier||0,0,3));}}}catch(e){}return ok;};}
+/* street crews feel half of it */
+{const _cw=crewWeek24;crewWeek24=function(){ST83=1;try{return _cw.apply(this,arguments);}finally{ST83=0;}};
+	const _li=lineInfo;lineInfo=function(prod,pur,tier){const I=_li.apply(this,arguments);if(!ST83||!I)return I;const f=1+(priceF83(prod)-1)*V83.street,d=1+(demF83(prod)-1)*V83.street;if(Math.abs(f-1)<1e-6&&Math.abs(d-1)<1e-6)return I;return {startup:I.startup,out:I.out*d,net:I.net*f*d};};}
+/* smell-proof packing: fewer loads lost on the road */
+{const _a=arrive80;arrive80=function(day){try{const V=G.v31;((V&&V.ship)||[]).forEach(s=>{if(s.at>day||s.sv83)return;const l=lv83(s.prod,"smell");if(!l)return;const K=s.bk?club80(s.bk):null,R=K?chance80(s.bk,s.city):truck80(s.city),x=frac(G.seed,"road31",s.id)*100;
+	if(x<R.p&&x>=R.p*(1-V83.smell*l)){let i=0,id=s.id;while(i<40&&frac(G.seed,"road31",id)*100<R.p)id=s.id+"~"+(++i);s.id=id;s.sv83=1;}});}catch(e){}return _a.apply(this,arguments);};}
+/* packing: the houses that hold it fit more */
+{const _h=hold37;hold37=function(o){const H=_h.apply(this,arguments);try{const ps=((G.sc24&&G.sc24.crews)||[]).filter(c=>c.trap===o.id).map(c=>c.prod),l=ps.length?Math.max(...ps.map(p=>lv83(p,"pack"))):0;return l?Math.round(H*(1+V83.pack*l)):H;}catch(e){return H;}};}
+
+/* ---------- 6. Activities: ⓘ flair on every card, a popup with six sentences and PLAN / GO ---------- */
+const WHO83={solo:["Luis goes alone, which keeps it quiet and keeps the talk honest.","Nobody comes along, so nobody has to be watched and nothing has to be explained.","Alone, Luis hears more than any crew of bodyguards would let him hear."],
+	rand:["Who turns up is up to the night: an old friend, a stranger with a story, now and then a face the family would rather not see.","The company picks itself, and that is half the point — the people you did not plan to meet are the ones worth meeting.","Anybody can walk in, which makes it cheap to start and impossible to script."],
+	chosen:["You choose who sits at the table, so every chair is a message.","The guest list is yours to write, and the people left off it will hear about it too.","Pick the company well: the right two names at one table can be worth a year of work."],
+	party:["Luis hosts, and hosting says more about the family than any speech.","The family opens the doors, so the family pays and the family is judged.","A party is a show of strength dressed up as a good time; an open door brings strangers with it."]};
+const LVL83=["It costs little more than the time, and nobody remembers the bill.","It is the kind of money a working man spends on a good night, enough to be noticed on the block.","The bill is serious enough that the people who matter in the neighbourhood notice who paid it.","At this price the evening says the Virellis have arrived, and the wrong people notice that as well as the right ones.","Money like this buys rooms, staff and silence, and it is talked about in places Luis never sets foot in.","Only a handful of families on the coast spend like this, and every one of them will want to know why."];
+const AXT83={L:"Done right, it is the kind of evening the papers and the parish hear about for the right reasons.",U:"On the street it counts as respect: people notice who shows up, who pays and who leaves standing.",M:"It plays to both sides of the family: the polite world sees a generous host, the street sees a man who keeps his word."};
+const CAT83={gang:"The street reads it as a gang matter, so the corners and the sets around it remember it longest.",cartel:"It travels up the chain, where the men who move tons decide whether Luis is worth a meeting.",fun:"It is pleasure first, but in this city pleasure is where half the business is done."};
+const TIP83=["Go back often enough and the faces start greeting Luis by name.","A friend who shares a few nights is far easier to talk into the business later.","Watch who leaves early: the ones who do usually have somewhere else to report.","The second time costs more, but it also counts for more with the people who saw the first.","Bring someone who needs a favour, and the night repays itself before dessert.","Keep the heat in mind: a loud night in a hot district draws the wrong kind of attention."];
+function sents83(t){return String(t||"").split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean);}
+function act83(kind,id){if(kind==="n"){const a=a33(id);return a?{kind,id,raw:id,n:a.n,lv:a.lv,mode:a.mode,ax:a.ax,tx:a.tx,max:a.max,a}:null;}
+	const a=actList().find(z=>z.id===id);return a?{kind,id,n:a.n,lv:lvOf33(a.base),mode:a.focus?"chosen":"party",ax:a.cat==="fun"?"L":"U",tx:a.tx,max:a.max,a,cat:a.cat}:null;}
+function desc83(x){const r=rng(G.seed+"|d83|"+x.id),pk=A=>A[Math.floor(r()*A.length)],out=sents83(x.tx).slice(0,2);
+	const gain=x.kind==="n"?`A good night brings ${REP33[x.lv][0]}–${REP33[x.lv][1]} points of ${AX33[x.ax][1].toLowerCase()}, and everybody there trusts Luis a little more.`:`It builds ${ACAT[x.cat]?ACAT[x.cat][0]+" ":""}standing in the ${SCOPE[x.a.sc][1].toLowerCase()}${x.a.ex.includes("I")?", brings a little intel":""}${x.a.ex.includes("C")?", and a new contact walks away with Luis's number":""}${x.a.ex.includes("O")?", and an opportunity tends to follow it":""}.`;
+	[pk(WHO83[x.mode]||WHO83.solo),LVL83[x.lv]||LVL83[0],x.kind==="n"?AXT83[x.ax]:(CAT83[x.cat]||AXT83[x.ax]),gain,pk(TIP83),pk(TIP83.filter(t=>!out.includes(t)))].forEach(s=>{if(out.length<6&&!out.includes(s))out.push(s);});
+	while(out.length<6)out.push(TIP83[out.length%TIP83.length]);return out.slice(0,6);}
+function actPop83(kind,id){const x=act83(kind,id);if(!x)return;const p=x.kind==="n"?price33(x.a,1,false):actPrice(x.a,1),lk=x.kind==="n"?lock33(x.a):actLock(x.a).join(", "),cash=clean()+G.dirty,quick=x.kind==="n"&&(x.mode==="solo"||x.mode==="rand"),L=LV33[x.lv]||LV33[0],M=MODE33[x.mode]||MODE33.solo;
+	const chips=`<div class="cp83">${chip62(L[0]+" "+L[1].toUpperCase(),"gold")}${chip62(M[0]+" "+M[1].toUpperCase(),"dim")}${chip62((x.kind==="n"?AX33[x.ax][0]+" "+AX33[x.ax][1]:(ACAT[x.cat]||["",""])[0]+" standing").toUpperCase(),"qui")}${x.max?chip62("UP TO "+x.max+" GUESTS","dim"):""}${chip62(money(p),cash>=p?"calm":"hot")}${lk?chip62("🔒 NEEDS "+lk.toUpperCase(),"hot"):""}</div>`;
+	const foot=(lk?"":btn62("📋 PLAN","","pl83")+(quick?btn62("GO — "+money(p),cash>=p?"go":"rd","go83",`data-go83="${esc(x.raw)}"`):""))+btn62("CLOSE","","cl83");
+	const m=pop62("ac83",{ic:M[0],kick:"ACTIVITIES · "+L[1].toUpperCase(),title:esc(x.n),right:ii(x.tx||x.n),body:`<div class="ds83">${desc83(x).map(s=>`<span>${esc(s)}</span>`).join(" ")}</div>`+chips,foot,w:980,cls:"ac83p"});
+	const pl=$("#pl83");if(pl)pl.onclick=()=>{if(x.kind==="n")plan33(x.raw);else openActPlan(x.id);};
+	const go=$("#go83");if(go)go.onclick=()=>{if(clean()+G.dirty<p){toast("You need "+money(p)+".");return;}m.classList.remove("on");host33(x.raw,[],false);if(G.ui.tab==="crew")renderPage("crew");};
+	const cl=$("#cl83");if(cl)cl.onclick=()=>m.classList.remove("on");return m;}
+DEAL72.push(["#modal .ac83p #go83",b=>{const x=act83("n",b.dataset.go83);if(!x||lock33(x.a))return null;const p=price33(x.a,1,false);if(clean()+G.dirty<p)return null;
+	return {ic:MODE33[x.mode][0],kick:"A NIGHT OUT",title:x.n,who:LV33[x.lv][1],lines:[["The night",p]],pay:p,tiles:[["Who comes",MODE33[x.mode][1]],["Brings",REP33[x.lv][0]+"–"+REP33[x.lv][1]+" name"],["When","tonight"]],ok:"GO"};}]);
+function actBind83(){actBind82();const v=$("#v-crew");if(!v)return;
+	v.querySelectorAll(".ac82").forEach(b=>{const t=b.getAttribute("data-tip")||"";if(!b.querySelector(".if83")){b.insertAdjacentHTML("beforeend",`<span class="if83" data-tip="${esc(t.replace(/ — .*$/,""))}">i</span>`);b.removeAttribute("data-tip");}
+		b.onclick=e=>{if(e.target.closest(".if83"))return;if(b.dataset.aplan)actPop83("o",b.dataset.aplan);else if(b.dataset.p33)actPop83("n",b.dataset.p33);};});}
+extPage26("crew","Activities",actPage82,actBind83);
+
+/* ---------- 7. the tutorial lines ---------- */
+TUTOR["ops|Labs"]="Your labs in two columns. ⚗️ A production lab shows its purity and kilos a month; click it for LAB PURITY OUTPUT: pick 25%, 50%, 75% or 100% (YES / NO). The purer, the fewer kilos — and only a good cook reaches the top rows (★2 for 50%, ★3 for 75%, ★4 for 100%). Purer product sells for more, buyers want more of it and warm to you. 🔬 A research lab shows Y (busy) or N (idle); click it to pick its research. Tip: a ★4 cook on your best lab is worth more than a second lab.";
+TUTOR["ops|Research"]="One line per research of the chosen product, each phase a box. Discovery first; then Expertise, Better cut, Yield, Cheaper ingredients, Packing, Smell-proof packing, Brand stamp and Lab safety, in one go or up to three phases; the Signature drug when all the rest is done. A research lab works on the one you pick in its popup (Operations › Labs). Tip: Yield and Better cut pay from the first month.";
+TUTOR["crew|Activities"]="Nights out in six price levels. Pick a level at the top; its nights stand below as cards. The ⓘ on a card tells its flavour; a click opens the night: six lines about it, what it brings, the price, and 📋 PLAN (choose the guests, the day) or GO (tonight, for a night you go to alone or with whoever turns up). Tip: take a neutral friend out a few times before you try to talk them into the business.";
+/* ===== end v83 ===== */
+
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -28369,6 +28553,39 @@ h3.tt82 .ic82w{margin-left:auto;display:inline-flex;gap:6px}
 .ag82.d2 .ac82{grid-template-rows:auto 1fr;padding:5px 8px}.ag82.d2 .ac82>small{display:none}.ag82.d2 .ac82>i{grid-row:1;font-size:18px}.ag82.d2 .ac82>b{font-size:13px}.ag82.d2 .ac82>em,.ag82.d2 .ac82>u{grid-row:2}
 .ag82.d3 .ac82{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:1fr;padding:3px 8px;align-items:center}.ag82.d3 .ac82>small,.ag82.d3 .ac82>u{display:none}.ag82.d3 .ac82>i{grid-row:1;font-size:15px}.ag82.d3 .ac82>b{grid-column:2;font-size:12px}.ag82.d3 .ac82>em{grid-column:3;grid-row:1;font-size:12px;align-self:center}
 /* end v82 css */
+/* v83: labs (purity by the scientist, research Y / N), activities (ⓘ flair, the six-sentence popup) */
+.lb83w{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.lb83c{border:1px solid rgba(201,162,75,.35);border-radius:10px;padding:8px 10px;background:rgba(0,0,0,.22)}
+.lb83t{font:700 12px/1 "Courier New",monospace;letter-spacing:.14em;color:#e6c65a;margin:2px 0 6px}
+.lc56card.lb83{position:relative;width:270px;min-height:88px;padding-right:66px}
+.bd83{position:absolute;top:7px;right:7px;width:52px;padding:4px 0;border-radius:6px;border:1px solid #a68a50;background:#2a1a12;text-align:center;display:flex;flex-direction:column;gap:2px}
+.bd83 b{font:700 15px/1 Georgia,serif;color:#f3e3b5}.bd83 i{font:600 10px/1.1 "Courier New",monospace;font-style:normal;color:#d9c79a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
+.bd83.r0{border-color:#8a7a5a}.bd83.r1{border-color:#c9a24b}.bd83.r2{border-color:#e6c65a;background:#3a2a12}.bd83.r3{border-color:#f5dc8a;background:#4a3510;box-shadow:0 0 8px rgba(230,198,90,.35)}
+.bd83.y{border-color:#6fae55;background:#24401c}.bd83.y b{color:#cff5bd}.bd83.n{border-color:#a8433a;background:#4a1a16}.bd83.n b{color:#ffc9c0}
+.st83{color:#e6c65a;letter-spacing:1px;margin-left:6px}.st83 s{text-decoration:none;color:rgba(230,198,90,.35)}
+.sc83{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid rgba(201,162,75,.45);border-radius:10px;background:rgba(0,0,0,.25);margin-bottom:10px}
+.sc83 .fc83{font-size:30px}.sc83>div{flex:1;font:700 17px/1.2 Georgia,serif;color:#f3e3b5}.sc83 small{font:400 13px Georgia,serif;color:#d9c79a}
+.nw83{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 12px;border-left:1px solid rgba(201,162,75,.35)}.nw83 b{font:700 20px/1 Georgia,serif;color:#e6c65a}.nw83.y b{color:#9fe08a}.nw83.n b{color:#ff9d90}
+.pl83{display:flex;flex-direction:column;gap:7px}
+.pr83{display:grid;grid-template-columns:90px repeat(5,minmax(0,1fr)) 110px;align-items:center;gap:8px;padding:8px 10px;border:1px solid rgba(201,162,75,.35);border-radius:9px;background:rgba(0,0,0,.2)}
+.pr83>span{display:flex;flex-direction:column;gap:2px}.pr83 u{text-decoration:none;font:700 16px/1.1 Georgia,serif;color:#f3e3b5}.pr83 small{font:600 10px/1 "Courier New",monospace;letter-spacing:.1em;color:#bba977}
+.pr83 .pc83{font:700 24px/1 Georgia,serif;color:#e6c65a}
+.pr83.on{border-color:#6fae55;background:rgba(60,110,45,.32);box-shadow:inset 0 0 0 1px rgba(111,174,85,.5)}.pr83.lk{opacity:.55}
+.yn83{font:700 13px/1 Georgia,serif;letter-spacing:.1em;padding:9px 0;border-radius:7px;border:1px solid #a68a50;cursor:pointer}
+.yn83.y{background:#4f7a3c;color:#f1ffe9;border-color:#6fae55}.yn83.n{background:#5a1f1a;color:#ffd9d2;border-color:#a8433a}.yn83.lk{background:#2a2420;color:#9a8b6a;cursor:not-allowed}
+.pp83{display:flex;gap:8px;margin-bottom:10px}.pp83 button{flex:1;padding:8px;border-radius:8px;border:1px solid rgba(201,162,75,.45);background:rgba(0,0,0,.25);color:#f3e3b5;font:700 14px Georgia,serif;cursor:pointer}.pp83 button.on{background:#6b5320;border-color:#e6c65a}
+.rl83{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.rs83{position:relative;display:grid;grid-template-columns:auto 1fr;column-gap:8px;row-gap:3px;padding:8px 30px 8px 10px;border-radius:9px;border:1px solid rgba(201,162,75,.4);background:rgba(0,0,0,.25);color:#f3e3b5;text-align:left;cursor:pointer;font:inherit}
+.rs83 i{grid-row:1/3;font-size:20px;font-style:normal;align-self:center}.rs83 b{font:700 14px/1.15 Georgia,serif}.rs83 em{font:600 11px/1.2 "Courier New",monospace;font-style:normal;color:#d9c79a}
+.rs83.on{border-color:#6fae55;background:rgba(60,110,45,.4)}.rs83.on em{color:#cff5bd}.rs83.done{opacity:.6;cursor:default}.rs83.done em{color:#9fe08a}.rs83.lk{opacity:.5;cursor:not-allowed}
+.sm83{display:flex;align-items:center;gap:10px;margin-top:10px}
+.if83{position:absolute;top:6px;right:6px;width:18px;height:18px;border-radius:50%;border:1px solid #c9a24b;color:#e6c65a;font:700 11px/16px Georgia,serif;text-align:center;background:rgba(0,0,0,.45);cursor:help;z-index:2}
+.ac82{padding-right:30px}
+.if83{font-style:italic}.ac82 .if83{top:7px;right:7px}
+.tr83{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}.tr83 .ln73{position:relative}.tr83 .ln73>.if83{top:0;right:0}
+.ds83{font:16px/1.55 Georgia,serif;color:#f3e3b5;padding:6px 4px 12px}.ds83 span{display:inline}
+.cp83{display:flex;flex-wrap:wrap;gap:6px}
+/* end v83 css */
 </style>
 </body>
 </html>
