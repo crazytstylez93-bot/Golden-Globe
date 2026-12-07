@@ -17,6 +17,7 @@ r=await p.evaluate(()=>{const want={trap:["watts","sla","compton"],safe:["sla","
 	for(let i=0;i<2;i++){G.t+=1;dayTick(Math.floor(G.t));}$("#modal").classList.remove("on");
 	const T=V10V.find(v=>v.c==="truck");try{v10Buy(T.id,out.wh);}catch(e){}
 	const sf=G.own.find(o=>o.id===out.safe),C=V10V.find(v=>v.c==="car");G.fleet.push({id:"f87a",v:C.id,g:out.safe,crew:[]},{id:"f87b",v:C.id,g:out.safe,crew:[]});
+	for(let i=0;i<45;i++){const n="Test Guard "+i;G.crew.push(n);G.recruits[n]={src:"vets",st:[3,3,3,3,null],roles:["guard","enforcer"],loy:70,wage:3000,day:0,arrive:0,home:"sla"};CREWSTATS[n]=[3,3,3,3,null];G.trust[n]=70;}
 	return out;});
 const ids=r;ok(["trap","safe","wh","lab","front"].every(k=>ids[k]),"a trap house, safe house, warehouse, lab and front ("+JSON.stringify(ids)+")");
 /* 1. the HQ popup: the estate's tabs, no Upgrades tab, the upgrades as a column on the right */
@@ -36,22 +37,22 @@ ok(!r.a,"the HQ page has no 🏘️ Rental properties or ⬆ Building upgrades b
 /* 3. jobs at a front */
 r=await p.evaluate(id=>{const o=G.own.find(x=>x.id===id),b=brOf87(id),L=jl87(b);openLocation(id);const rows=[...$$("#modal .bxl39b")].map(x=>x.textContent);
 	$("#modal [data-ba39b^='jb87']").click();const M=$("#modal"),pop=!!M.querySelector(".jb87p"),lr=[...M.querySelectorAll(".lr87")].map(x=>x.querySelector(".li87 b").textContent);
-	const free=[0,1,2,3].map(r=>free87(id,r)),C=cands87(),weak=C.slice().reverse().find(c=>c.s<V87.need[3]);
-	const no=weak?ACT87.hire(id,3,weak.n):false;const n=C[C.length-1].n;const out0=(G.out14||{}).jobs87||0;const yes=ACT87.hire(id,0,n);
-	return {b,L:L.map(x=>x[1]),rows,pop,lr,free,cands:C.length,no,yes,n,st:crewStatus(n),fam:fam22Is(n),title:titles24(n).some(t=>t[1].startsWith(L[0][1])),info:M.querySelectorAll(".lr87 .if84").length};},ids.front);
+	const free=ranks87b(id).map(r=>free87(id,r)),C=cands87(),weak=C.slice().reverse().find(c=>c.s<V87.need[top87b(id)]);
+	const no=weak?ACT87.hire(id,top87b(id),weak.n):false;const n=C[C.length-1].n;const out0=(G.out14||{}).jobs87||0;const yes=ACT87.hire(id,0,n);
+	return {b,L:L.map(x=>x[1]),rows,pop,lr,free,cands:C.length,no,yes,n,st:crewStatus(n),fam:fam22Is(n),title:titles24(n).some(t=>t[1].startsWith(L[0][1])),info:M.querySelectorAll(".lr87 .if84").length,rk:ranks87b(id).length};},ids.front);
 ok(r.rows.some(t=>/Jobs/.test(t)),"the front's file has a 💼 Jobs row");
-ok(r.pop&&r.lr[0]==="Operational Manager"&&r.lr.length===5&&r.lr[4]===r.L[0],"＋ opens the jobs, top to bottom: "+r.lr.join(" › "));
-ok(r.info===5,"every job carries its flair in an ⓘ");ok(r.free.every(x=>x>=0)&&r.free[0]>0,"some places are free ("+r.free.join(",")+")");
+ok(r.pop&&r.lr[0]==="Operational Manager"&&r.lr.length===1+r.rk&&r.lr[r.lr.length-1]===r.L[0],"＋ opens the jobs, top to bottom: "+r.lr.join(" › "));
+ok(r.info===r.lr.length,"every job carries its flair in an ⓘ");ok(r.free.every(x=>x>=0)&&r.free[0]>0,"some places are free ("+r.free.join(",")+")");
 ok(r.cands>3,r.cands+" free people: adult family and idle crew");ok(r.no===false,"a job too high for their skill is refused");
 ok(r.yes&&(r.fam||r.st==="front job")&&r.title,"PLACE puts "+r.n+" on the bottom job (title in the profile)");
 await p.evaluate(id=>{$("#modal").classList.remove("on");openLocation(id);$("#modal [data-ba39b^='jb87']").click();},ids.front);await p.waitForTimeout(250);await shot("jobs");
 /* 4. salaries, promotions, the Operational Manager */
 r=await p.evaluate(id=>{const V=G.v87,j=V.jb[0],r0=j.r;const o0=(G.out14||{}).jobs87||0;jobsMonthly87();const paid=((G.out14||{}).jobs87||0)-o0;
-	let steps=0;for(let i=0;i<60&&j.r<3;i++){j.d-=400;G.t+=1;jobsMonthly87();if(j.r>r0)steps++;}
+	let steps=0;for(let i=0;i<60&&j.r<top87b(j.s);i++){j.d-=400;G.t+=1;jobsMonthly87();if(j.r>r0)steps++;}
 	const b=j.b,br=br35(b),old=br.mgr;br.mgr="";let up=false;for(let i=0;i<80;i++){j.d-=400;G.t+=1;jobsMonthly87();if(br.mgr===j.n){up=true;break;}}
-	const gone=!V.jb.includes(j);br.mgr=up?br.mgr:old;return {paid,r:j.r,up,gone,mgr:br.mgr,n:j.n,prom:V.n.prom};},ids.front);
+	const gone=!V.jb.includes(j);br.mgr=up?br.mgr:old;return {paid,r:j.r,top:top87b(j.s),up,gone,mgr:br.mgr,n:j.n,prom:V.n.prom};},ids.front);
 ok(r.paid>=1800,"salaries are paid on the 1st ("+r.paid+")");
-ok(r.r===3||r.up,"over the months they climb to the top rank ("+r.prom+" promotions)");ok(r.up&&r.gone,"the best store manager rises to Operational Manager of the branch ("+r.mgr+")");
+ok(r.r===r.top||r.up,"over the months they climb to the top rank ("+r.prom+" promotions)");ok(r.up&&r.gone,"the best store manager rises to Operational Manager of the branch ("+r.mgr+")");
 /* 5. the family pizzeria's file */
 r=await p.evaluate(()=>{$("#modal").classList.remove("on");openLocation("piz1");const M=$("#modal");const ff=!!M.querySelector(".ff87"),rows=[...M.querySelectorAll(".bxl39b")].map(x=>x.textContent.trim());
 	M.querySelector("[data-ba39b^='jb87']").click();const jb=!!$("#modal .jb87p");const t=$("#modal h3").textContent;return {ff,rows,jb,t};});
@@ -62,7 +63,7 @@ await p.evaluate(()=>{$("#modal").classList.remove("on");openLocation("piz1");})
 r=await p.evaluate(id=>{const c0=clean()+G.dirty,ok1=ACT87.guard(id,2,1),c1=clean()+G.dirty,g=gd87(id),h1=gHold87(id);ACT87.guard(id,2,4);const h2=gHold87(id);
 	openLocation(id);const row=$("#modal [data-ba39b^='gd87']");row.click();const pop=!!$("#modal .gd87p"),chips=$$("#modal [data-ge87]").length;
 	return {ok1,paid:Math.round(c0-c1),n:g.n,h1,h2,pop,chips,slots:gSlots87(id)};},ids.trap);
-ok(r.ok1&&r.paid===2*(1500+2000),"two guards with Low gear cost the hire and the gear ("+r.paid+")");
+ok(r.ok1&&r.paid===2*2000,"two guards from our idle crew cost only the Low gear ("+r.paid+")");
 ok(r.h2>r.h1,"better gear stops more ("+Math.round(r.h1*100)+"% → "+Math.round(r.h2*100)+"%)");ok(r.pop&&r.chips===5,"the guard popup picks the men and the five gear levels");
 await p.waitForTimeout(200);await shot("guard");
 /* 7. a strike on a guarded building */
@@ -88,11 +89,11 @@ r=await p.evaluate(id=>{$("#modal").classList.remove("on");const f=laGangs()[0];
 	const N=needsAll64().find(x=>String(x.id).startsWith("gd87:"));if(N)go64(N);const np=!!$("#modal .gc87p");$("#modal").classList.remove("on");
 	openLocation(id);const seal=!!$("#modal .bf39b .ws87");$("#modal").classList.remove("on");
 	manage("under","Street War");const strip=!!$("#v-under .gs87 [data-gc87]");const dc=dcard66(G.own.find(o=>o.id===id).dist);
-	ACT87.all("Los Angeles",1);const w0=(G.out14||{}).gd87||0,x0=(G.out14||{}).war87||0;gMonthly87();const wages=((G.out14||{}).gd87||0)-w0,cut=((G.out14||{}).war87||0)-x0;
+	ACT87.all("Los Angeles",1);const gk=Object.keys(G.v87.gd)[0];if(gk)G.v87.gd[gk].n+=2;const w0=(G.out14||{}).gd87||0,x0=(G.out14||{}).war87||0;gMonthly87();const wages=((G.out14||{}).gd87||0)-w0,cut=((G.out14||{}).war87||0)-x0;
 	const kc=G.cash,kb=G.bank,kd=G.dirty;G.cash=0;G.bank=0;G.dirty=0;const before=Object.values(G.v87.gd).reduce((s,g)=>s+g.n,0);gMonthly87();const after=Object.values(G.v87.gd).reduce((s,g)=>s+g.n,0);G.cash=kc;G.bank=kb;G.dirty=kd;
 	G.rel[f]=0;return {was,w,N:!!N,np,seal,strip,dc:/data-gc87/.test(dc),wages,cut,before,after};},ids.front);
 ok(r.w,"a gang at −80 puts Los Angeles at war");ok(r.N&&r.np,"Needs you shows the war; GO opens GUARD ALL for the city");ok(r.seal,"the building file carries the ⚔️ AT WAR seal");
-ok(r.strip&&r.dc,"GUARD ALL sits on the Street War page and on the district card");ok(r.wages>0,"guards' wages are paid on the 1st ("+r.wages+")");
+ok(r.strip&&r.dc,"GUARD ALL sits on the Street War page and on the district card");ok(r.wages>0,"guards hired from outside (old saves) are paid on the 1st ("+r.wages+"); ours are on the wage roll");
 ok(r.cut>0,"a guarded front earns less while its city is at war ("+r.cut+")");ok(r.after<r.before,"unpaid guards walk off ("+r.before+" → "+r.after+")");
 await p.evaluate(()=>{$("#modal").classList.remove("on");manage("under","Street War");});await p.waitForTimeout(250);await shot("war");
 /* 10. the fleet popup: vehicles left, destinations right */
@@ -121,6 +122,25 @@ r=await p.evaluate(ids=>{const out={};Object.entries(ids).forEach(([k,id])=>{$("
 ok(Object.values(r).every(x=>x.fit&&!x.cut),"every file fits the view: "+Object.entries(r).map(([k,x])=>k+" "+x.n+" rows").join(", "));
 /* 14. a month runs */
 r=await p.evaluate(()=>{let e="";try{for(let i=0;i<35;i++){G.t+=1;dayTick(Math.floor(G.t));}}catch(x){e=x.message;}$("#modal").classList.remove("on");return e;});ok(!r,"35 days run"+(r?": "+r:""));
+/* 14b. v87b: hidden loads, room caps, lab storage, a round of trap houses, named guards, places by size */
+r=await p.evaluate(ids=>{$("#modal").classList.remove("on");const wh=G.own.find(o=>o.id===ids.wh),tr=G.own.find(o=>o.id===ids.trap),lab=G.own.find(o=>o.id===ids.lab);
+	["watts","compton","ingle"].forEach(d=>{for(const S of SPECS.filter(s=>s.k==="trap")){const n=G.own.length;try{buyBuilding(S.id,d);}catch(e){}if(G.own.length>n){G.own[G.own.length-1].ready=0;break;}}});
+	const semi=VBY.semi,pl=Object.values(VBY).find(v=>v.c==="plane"),R=run87b(semi,wh,tr),L=cap29(lab);
+	try{v10Buy("highroof",wh.id);}catch(e){}const f=G.fleet.filter(x=>x.g===wh.id).find(x=>VBY[x.v].c==="car"||VBY[x.v].c==="truck");
+	const T=recv43(wh.id).filter(B=>B&&typeof B==="object"&&B.k==="trap").map(B=>B.id).slice(0,3),P=round87b(VBY[f.v],wh,T);
+	fleetPop87(wh.id);FL87[wh.id]=f.id;fleetPop87(wh.id);const M=$("#modal");M.querySelector('[data-rm87b="1"]').click();
+	T.forEach(id=>$("#modal").querySelector('[data-tr87b="'+id+'"]').click());const legs=$$("#modal .lg87b").length,cards=$$("#modal .rs87b").length;$("#modal [data-rs87b]").click();
+	const g=Object.values(G.v87.gd).find(x=>(x.w||[]).length),gn=g?g.w[0]:"";
+	return {ld:load87b(semi),full:semi.cap+semi.hc,pl:load87b(pl),plf:pl.cap+(pl.hc||0),per:R.per,rm:R.rm,why:R.why,mo:kgMo43(semi,wh,tr),lab:L&&L.space,T:T.length,ok:P.ok,loops:P.loops,km:P.km,legs,cards,st:(f.st87b||[]).length,to:f.to43===(f.st87b||[])[0],
+		gn,gst:gn?crewStatus(gn):"",gt:gn?titles24(gn).some(t=>/Guard/.test(t[1])):false,S:places87b("pz46b_1"),Lz:["S","M","L"].map(z=>Object.values(V87B.seats[z]).reduce((a,b)=>a+b,0))};},ids);
+ok(r.ld<r.full/10&&r.pl===r.plf,"drugs travel hidden: a semi carries "+r.ld+" of "+r.full+" kg, a plane flies full ("+r.pl+" kg)");
+ok(r.per<=r.rm&&r.why==="room"&&r.mo<5000,"a load is capped by the free room at the trap house ("+r.rm+" kg a trip → "+r.mo+" kg a month)");
+ok(r.lab>=1500,"a lab holds a large stock ("+r.lab+" kg)");
+ok(r.T>=2&&r.ok&&r.loops>0&&r.km>0,"a round of "+r.T+" trap houses: "+r.km+" km measured on the map, "+r.loops+" rounds a month");
+ok(r.legs===r.T+2&&r.cards===4&&r.st===r.T&&r.to,"the warehouse's fleet popup picks the stops, shows the round and runs it");
+ok(r.gn&&r.gst==="on guard"&&r.gt,"guards are our own people by name ("+r.gn+", on guard, title in the profile)");
+ok(r.S===5&&r.Lz[0]>=3&&r.Lz[0]<=5&&r.Lz[2]>=10&&r.Lz[2]<=15,"places by size: small "+r.Lz[0]+", medium "+r.Lz[1]+", large "+r.Lz[2]);
+await p.waitForTimeout(250);await shot("round");
 /* 15. an old save */
 r=await p.evaluate(()=>{const g=JSON.parse(JSON.stringify(G));delete g.v87;g.ui.lcEstateExtra="Upgrades";const u=upgrade(g)||g;return {v:!!(u.v87&&Array.isArray(u.v87.jb)&&u.v87.gd),x:u.ui.lcEstateExtra};});
 ok(r.v&&!r.x,"an old save upgrades (no jobs, no guards; the old upgrades page forgotten)");

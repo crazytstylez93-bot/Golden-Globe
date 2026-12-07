@@ -27870,6 +27870,241 @@ TUTOR["main|The family pizzerias"]="The pizzerias where it all began. 💼 Jobs:
 TUTOR["ops|Estate"]="HQs: every estate we own is an HQ — the houses we run the business from.\nEach card shows 🛡️ DEFENCE (against drive-bys and gang raids), ⚔️ ATTACK (to strike first and to answer for our buildings in LA) and 🕵️ COVER (against police searches). Click an HQ for its file: the estate's tabs plus 🛡️ Security (teams, head of security, stance); the upgrades sit in their own column on the right, grouped Defence · Attack · Cover · The business.\nTip: a gang warns days ahead — hire a team or ⚔️ strike first before the day. The police warn nobody unless your cover hears it.";
 TUTOR["ops|Building file"]="Every building opens in one file: five stats on top (click for what adds and what takes away), the ID card left, rows of boxes right (click a box; ➕ adds), the inventory below (it refreshes every week). The rows differ by kind: ⬆ upgrades, 🚚 the fleet (vehicles, routes and 🚨 EMERGENCY), 🛡️ guards (and GUARD ALL for the city), 💼 jobs at a legal business. 📜 Full file shows the long old file with the history.";
 /* ===== end v87 ===== */
+/* ================= GOLDEN GLOBE — v87b: the owner's checks (Session 40). Loads are capped by the room at the other end; drugs travel hidden
+   (only planes fly full — trucks and vans are cover); labs hold large stocks; one car or truck at a warehouse can run a round of trap houses
+   (the stops measured on the map, the rounds a month worked out); guards are our own people and recruits from the Recruit list, by name;
+   front jobs: 6 ranks a branch, small buildings 5 places, medium 9, large 13. ================= */
+"use strict";
+const V87B={hid:{car:.25,truck:.06,boat:.4,plane:1},roomMin:.2,lab:[1500,6000,20000],stopH:.5,loadH:1,maxStops:6,sho:2,hurt:21,
+	pay:[1800,2300,2900,3600,4500,6500],need:[0,2,3,4,5,7],minMo:[3,3,4,5,6,9],old:[0,2,4,5],
+	seats:{S:{0:2,2:1,4:1,5:1},M:{0:3,1:2,2:1,3:1,4:1,5:1},L:{0:4,1:3,2:2,3:2,4:1,5:1}}};   /* [PROPOSED] */
+function v87bFix(g){if(!g)return g;v87Fix(g);const V=g.v87;if(!V.m87b){V.jb.forEach(j=>{if(j.r>=0&&j.r<=3)j.r=V87B.old[j.r];});V.m87b=1;}
+	Object.values(V.gd).forEach(x=>{if(!Array.isArray(x.w))x.w=[];});return g;}
+{const _n=newState;newState=function(){return v87bFix(_n.apply(this,arguments));};}
+{const _u=upgrade;upgrade=function(g){const r=_u.apply(this,arguments);v87bFix(r||g);return r;};}
+
+/* ---------- 1. hidden loads, capped by the room at the other end ---------- */
+function load87b(V){if(!V)return 0;const s=V87B.hid[V.c]!=null?V87B.hid[V.c]:.25;return Math.round((V.cap||0)*s+(V.hc||0));}
+function room87b(B){if(!B||B==="crew")return 0;if(B==="stash"||B==="house")return Infinity;let C=null;try{C=cap29(B);}catch(e){}if(!C||!C.space)return Infinity;return Math.round(Math.max(C.space*V87B.roomMin,C.space-(C.used||0))*10)/10;}
+function run87b(V,A,B){const t=trip43(V,A,B),tr=trips43(t),ld=load87b(V),rm=room87b(B),per=Math.min(ld,rm),full=(V.cap||0)+(V.hc||0);
+	return {t,tr,ld,rm,per,full,mo:Math.round(tr*per),why:per<ld?"room":ld<full?"hidden":"full"};}
+{const _k=kgMo43;kgMo43=function(V,A,B){if(!V||!A||!B||B==="crew")return 0;try{return run87b(V,A,B).mo;}catch(e){return _k.apply(this,arguments);}};}
+vcap87=function(f){return load87b(VBY[f.v]);};
+function runTip87b(V,A,B){const R=run87b(V,A,B),pc=Math.round((V87B.hid[V.c]!=null?V87B.hid[V.c]:.25)*100);
+	return `A trip carries ${num(R.ld)} kg hidden of the ${num(R.full)} kg it could hold — ${V.c==="plane"?"a plane flies full":`a ${V.c==="truck"?"truck":V.c==="boat"?"boat":"car or van"} drives as cover: ${pc}% of its load space hides product${V.hc?", plus the hidden compartment":""}`}. `
+		+(R.rm<Infinity?`The place takes ${num(R.rm)} kg a trip (its free room${R.why==="room"?" — that is the cap":""}). `:"")+`${R.tr} trip${R.tr===1?"":"s"} a month → ${num(R.mo)} kg. [PROPOSED]`;}
+/* own-fleet shipping home: the hidden load, not the full load */
+{const _s=v10SyncDel;v10SyncDel=function(){const r=_s.apply(this,arguments);try{Object.entries(OWNDEL).forEach(([id,[cls]])=>{const E=V10DEL[id];if(!E)return;
+	const L=(G.fleet||[]).filter(f=>VBY[f.v]&&VBY[f.v].c===cls&&v10Ready(v10Own(f.g)));E.cap=Math.max(1,L.reduce((s,f)=>s+load87b(VBY[f.v]),0));});}catch(e){}return r;};}
+{const _h=shipHome;shipHome=function(){try{v10SyncDel();}catch(e){}return _h.apply(this,arguments);};}
+{const _o=orderShipment;orderShipment=function(){try{v10SyncDel();}catch(e){}return _o.apply(this,arguments);};}
+
+/* ---------- 2. labs hold large stocks ---------- */
+function labRoom87b(o){const S=SPECS.find(s=>s.id===o.spec)||{},lv=o.up19&&o.up19.b==="B"?o.up19.t||0:0;return Math.round((V87B.lab["SML".indexOf(S.s)]||V87B.lab[0])*(1+lv*.5));}
+{const _c=cap29;cap29=function(o){if(o&&o.k==="lab"){const space=labRoom87b(o),pool=sourceOf(o),L=(G.own||[]).filter(x=>x.k==="lab"&&v10Ready(x)&&sourceOf(x)===pool),tot=L.reduce((a,x)=>a+labRoom87b(x),0),raw=Math.max(0,+((pool||{}).qp||0));
+	return {space,used:v10Ready(o)&&tot?Math.round(Math.min(space,raw*space/tot)*10)/10:0,out:0,wk:0,need:0,lab:1};}return _c.apply(this,arguments);};}
+
+/* ---------- 3. a round of trap houses from one warehouse ---------- */
+function stops87b(f){return Array.isArray(f&&f.st87b)?f.st87b.filter(id=>{const B=bld43(id);return B&&typeof B==="object"&&B.k==="trap";}):[];}
+function order87b(A,ids){const left=ids.map(bld43).filter(B=>B&&typeof B==="object"),out=[];let at=A;
+	while(left.length){let bi=0,bk=Infinity;left.forEach((B,i)=>{const k=v10Km(at,B);if(k<bk){bk=k;bi=i;}});at=left.splice(bi,1)[0];out.push(at);}return out;}
+function round87b(V,A,ids){const R=order87b(A,ids||[]),legs=[];let at=A,km=0;
+	R.forEach(B=>{const k=v10Km(at,B)*1.3;legs.push({B,km:Math.round(k*10)/10,why:why43(V,A,B)});km+=k;at=B;});
+	const back=R.length?v10Km(at,A)*1.3:0;km+=back;const spd=V.spd||VSPD[V.c]||55,hours=km/spd+V87B.loadH+R.length*V87B.stopH,days=hours/24,bad=legs.find(l=>l.why);
+	const ok=R.length>0&&days<=30&&!bad,loops=ok?clamp(Math.floor(30/Math.max(.05,days)),1,V43.trips):0,ld=load87b(V),share=R.length?ld/R.length:0;
+	const L=legs.map(l=>{const rm=room87b(l.B),kg=Math.round(Math.min(share,rm)*10)/10;return Object.assign(l,{rm,kg,mo:Math.round(kg*loops)});});
+	return {R,legs:L,km:Math.round(km),back:Math.round(back*10)/10,hours,days,loops,ok,ld,mo:L.reduce((s,l)=>s+l.mo,0),
+		why:!R.length?"Pick at least one trap house.":bad?bad.why:days>30?`One round takes ${days.toFixed(1)} days — longer than a month.`:""};}
+function roundKg87b(f){const S=stops87b(f),V=VBY[f.v],A=bld43(f.g);if(!S.length||!V||!A||typeof A!=="object")return 0;try{return round87b(V,A,S).mo;}catch(e){return 0;}}
+ACT87.round=(fid,ids)=>{const f=(G.fleet||[]).find(x=>x.id===fid);if(!f)return false;const V=VBY[f.v],A=bld43(f.g);
+	if(!V||!A||typeof A!=="object"||A.k!=="wh"||!["car","truck"].includes(V.c)){toast("Only a car, a van or a truck at a warehouse runs a round.");return false;}
+	ids=(ids||[]).filter((x,i,a)=>x&&a.indexOf(x)===i).slice(0,V87B.maxStops);
+	if(!ids.length){delete f.st87b;log87(`🔁 ${V.n} at ${nmO43(A)}: the round is cleared.`);renderAll();return true;}
+	const P=round87b(V,A,ids);if(!P.ok){toast(P.why);return false;}f.st87b=P.R.map(B=>B.id);f.to43=f.st87b[0];link43(A,f.to43);
+	log87(`🔁 ${V.ic} ${V.n} runs a round from ${nmO43(A)}: ${P.R.map(nmO43).join(" → ")} → back · ${num(P.km)} km · ${P.loops} rounds a month · ${num(P.mo)} kg.`);
+	toast(`🔁 ${P.R.length} stops · ${P.loops} rounds a month · ${num(P.mo)} kg.`);try{v10SyncDel();}catch(e){}renderAll();return true;};
+{const _s=ACT43.set;ACT43.set=function(fid){const f=(G.fleet||[]).find(x=>x.id===fid);if(f)delete f.st87b;return _s.apply(this,arguments);};}
+const RD87B={};   /* per building: {on, pick:{fid:[ids]}} */
+function roundHtml87b(o,f){const V=VBY[f.v],D=RD87B[o.id]||(RD87B[o.id]={on:0,pick:{}}),pick=D.pick[f.id]||(D.pick[f.id]=stops87b(f).slice()),T=recv43(o.id).filter(B=>B&&typeof B==="object"&&B.k==="trap"),P=round87b(V,o,pick),saved=stops87b(f).join("|");
+	const chips=T.map(B=>{const on=pick.includes(B.id),w=why43(V,o,B);let km=0;try{km=Math.round(v10Km(o,B)*1.3);}catch(e){}
+		return `<button class="tc87b ${on?"on":""} ${w?"no":""}" data-tr87b="${esc(B.id)}" ${w?`data-tip="${esc(w)}"`:""}><i>${on?"✔":"💣"}</i><b>${esc(nm29(B))}</b><small>${num(km)} km from here</small></button>`;}).join("");
+	const legs=P.legs.map((l,i)=>`<div class="lg87b"><span class="n87b">${i+1}</span><b>${esc(nm29(l.B))}</b><small>${num(l.km)} km</small><em data-tip="${esc(`${num(l.kg)} kg dropped a round (the van's hidden load split over the stops${l.rm<Infinity?"; this house takes "+num(l.rm)+" kg a trip":""}).`)}">${num(l.kg)} kg a round · ${num(l.mo)} a month</em></div>`).join("")
+		+(P.R.length?`<div class="lg87b bk"><span class="n87b">↩</span><b>Back to ${esc(nmO43(o))}</b><small>${num(P.back)} km</small><em></em></div>`:"");
+	const card=(k,v,s,bad)=>`<span class="rs87b ${bad?"bad":""}"><span class="lb87">${k}</span><b>${v}</b><small>${s}</small></span>`;
+	return `<div class="md87b">${modeChips87b(1)}</div>
+		<span class="lb87">TRAP HOUSES · PICK UP TO ${V87B.maxStops} ${ii("Click trap houses to put them on the round. The driver loads at this warehouse, drives to the nearest stop first, then the next nearest, and comes back — the distances are measured on the map (road = 1.3 × the straight line). One round = the road at the vehicle's speed + 1 hour loading + 30 minutes a stop. The rounds a month follow from that; a round longer than a month cannot be run. The hidden load is split over the stops. [PROPOSED]")}</span>
+		<div class="tl87b">${chips||`<p class="small">No trap house can be reached from here.</p>`}</div>
+		<span class="lb87">THE ROUND</span><div class="rt87b"><div class="lg87b st"><span class="n87b">🏦</span><b>${esc(nmO43(o))}</b><small>load ${num(P.ld)} kg hidden</small><em></em></div>${legs||`<p class="small">Pick the stops above.</p>`}</div>
+		<div class="rsw87b">${card("ROAD",num(P.km)+" km","one round, back included")}${card("A ROUND",P.R.length?(P.hours<24?P.hours.toFixed(1)+" h":P.days.toFixed(1)+" days"):"—","driving, loading, stops")}${card("ROUNDS A MONTH",P.ok?P.loops:"✘",P.ok?"it can do it":esc(P.why),!P.ok&&P.R.length)}${card("KG A MONTH",num(P.mo),"to "+P.R.length+" house"+(P.R.length===1?"":"s"))}</div>
+		<div class="rb87b">${saved?`<button class="buy r" data-rc87b="1">CLEAR THE ROUND</button>`:""}<span style="flex:1"></span><button class="buy ${P.ok&&pick.join("|")!==saved?"g":"r"}" data-rs87b="1" ${P.ok?"":`data-tip="${esc(P.why)}"`}>🔁 RUN THIS ROUND</button></div>`;}
+function modeChips87b(on){return `<span class="lb87">HOW IT RUNS</span><button class="chip ${on?"":"on"}" data-rm87b="0">➡️ One place</button><button class="chip ${on?"on":""}" data-rm87b="1">🔁 A round of trap houses</button>`;}
+{const _f=fleetPop87;fleetPop87=function(bid){const r=_f.apply(this,arguments);try{const o=bfOwn39b(bid),m=$("#modal .pop.fl87p");if(!o||!m)return r;const L=fleetAt87(bid);
+	/* the vehicle cards: hidden load, rounds */
+	m.querySelectorAll("[data-vs87]").forEach(b=>{const f=L.find(x=>x.id===b.dataset.vs87);if(!f)return;const V=VBY[f.v]||{},sm=b.querySelectorAll("small");
+		if(sm[0])sm[0].innerHTML=sm[0].innerHTML.replace(/kg a trip/,"kg hidden a trip");const S=stops87b(f);if(S.length&&sm[1])sm[1].innerHTML=`🔁 a round of ${S.length} · ${num(roundKg87b(f))} kg a month`;});
+	/* the destinations: why the kilos are what they are */
+	const sel=FL87[bid],f=L.find(x=>x.id===sel),V=f?VBY[f.v]:null;
+	if(f&&V)m.querySelectorAll(".dc87[data-dt87]").forEach(b=>{const id=b.dataset.dt87;if(!id||id==="crew"||b.classList.contains("no"))return;const B=bld43(id);if(!B)return;const R=run87b(V,o,B);
+		b.dataset.tip=runTip87b(V,o,B);const sm=b.querySelector("small");if(sm)sm.insertAdjacentHTML("beforeend",` <span class="hd87b">${R.why==="room"?"🔒 room":R.why==="hidden"?"🫥 hidden":"✈️ full"}</span>`);});
+	/* the foot: the kilos with the rounds */
+	const out=L.reduce((s,x)=>{const S=stops87b(x);if(S.length)return s+roundKg87b(x);const B=x.to43&&x.to43!=="crew"?bld43(x.to43):null;return s+(B?kgMo43(VBY[x.v],o,B):0);},0),ft=m.querySelector(".ft62 .small,.foot62 .small");
+	if(ft)ft.innerHTML=ft.innerHTML.replace(/[\d,.]+ kg a month leave on routes/,num(out)+" kg a month leave on routes");
+	/* a warehouse: one place or a round */
+	if(o.k!=="wh"||!f||!V||!["car","truck"].includes(V.c))return r;const D=RD87B[bid]||(RD87B[bid]={on:stops87b(f).length?1:0,pick:{}}),fb=m.querySelector(".fb87");if(!fb)return r;
+	if(D.on)fb.innerHTML=roundHtml87b(o,f);else fb.insertAdjacentHTML("afterbegin",`<div class="md87b">${modeChips87b(0)}</div>`);
+	const re=()=>fleetPop87(bid);
+	fb.querySelectorAll("[data-rm87b]").forEach(b=>b.onclick=()=>{D.on=+b.dataset.rm87b;re();});
+	fb.querySelectorAll("[data-tr87b]").forEach(b=>b.onclick=()=>{if(b.classList.contains("no")){toast(b.dataset.tip||"It cannot go there.");return;}const P=D.pick[f.id]||(D.pick[f.id]=[]),id=b.dataset.tr87b,i=P.indexOf(id);
+		if(i>=0)P.splice(i,1);else{if(P.length>=V87B.maxStops){toast("At most "+V87B.maxStops+" stops on one round.");return;}P.push(id);}re();});
+	const rs=fb.querySelector("[data-rs87b]");if(rs)rs.onclick=()=>{const P=D.pick[f.id]||[],R=round87b(V,o,P);if(!R.ok){toast(R.why);return;}if(P.join("|")===stops87b(f).join("|")&&P.length){toast("This round already runs.");return;}
+		do87("round",f.id,P.slice());if(!MAPWIN){D.pick[f.id]=stops87b(f).slice();re();}};
+	const rc=fb.querySelector("[data-rc87b]");if(rc)rc.onclick=()=>{do87("round",f.id,[]);D.pick[f.id]=[];if(!MAPWIN)re();};
+	}catch(e){console.warn("v87b fleet",e);}return r;};}
+
+/* ---------- 4. guards are our own people: idle crew first, then recruits from the Recruit list ---------- */
+function gw87b(bid){const g=v87Fix(G).v87.gd[bid];if(!g)return [];if(!Array.isArray(g.w))g.w=[];return g.w;}
+function shoOf87b(n){try{return Math.round((sk32(n)||{}).sho||0);}catch(e){return 0;}}
+function gCand87b(skip){skip=skip||new Set();const R=G.recruits||{},role=n=>((R[n]||{}).roles||[]).some(r=>r==="guard"||r==="enforcer")?1:0;
+	const crew=(G.crew||[]).filter(n=>n!=="Luis Virelli"&&!skip.has(n)&&crewStatus(n)==="idle"&&!(G.v87.jb||[]).some(j=>j.n===n)&&!(G.v46b&&G.v46b.ban&&G.v46b.ban[n])).sort((a,b)=>role(b)-role(a)||shoOf87b(b)-shoOf87b(a)||a.localeCompare(b));
+	let pool=[];try{pool=v9Pool().filter(c=>!(G.hired||{})[c.id]&&!skip.has(c.id)&&(c.roles||[]).includes("guard")&&!G.crew.includes(c.n)&&(()=>{const S=RSRC.find(s=>s.id===c.src);return S&&!S.lock();})()).sort((a,b)=>a.fee-b.fee||(b.st[0]||0)-(a.st[0]||0));}catch(e){}
+	return {crew,pool};}
+function fill87b(bid,n,eq,skip){const g=gd87(bid),C=gCand87b(skip),need=Math.max(0,n-g.n),crew=C.crew.slice(0,need),hire=C.pool.slice(0,need-crew.length),
+	got=n<=g.n?n:g.n+crew.length+hire.length,keep=Math.min(got,g.n),add=got-keep,gear=add*ARM25[eq].cost+keep*Math.max(0,ARM25[eq].cost-ARM25[g.n?g.eq:0].cost),fee=hire.reduce((s,c)=>s+c.fee,0);
+	return {crew,hire,short:Math.max(0,need-crew.length-hire.length),got,keep,add,gear,fee,cost:gear+fee};}
+function wage87b(names){const R=G.recruits||{};return names.reduce((s,n)=>s+((R[n]||{}).wage||0),0);}
+function free87b(n){const s=G.crewState[n];if(s&&s.st==="on guard")delete G.crewState[n];}
+gCost87=function(bid,n,eq){return fill87b(bid,n,eq).cost;};
+gDef87=function(bid,g){g=g||gd87(bid);const A=ARM25[g.eq]||ARM25[0],w=(g.w||[]).slice(0,g.n);return Math.round(g.n*(V87.gBase+A.prot*V87.gProt)+w.reduce((s,n)=>s+shoOf87b(n)*V87B.sho,0));};
+function put87b(bid,n,eq){const V=v87Fix(G).v87,day=Math.floor(G.t),g=V.gd[bid]||{n:0,eq:0,w:[]},F=fill87b(bid,n,eq);if(F.cost>clean()+G.dirty){toast("Not enough money.");return null;}
+	const w=(Array.isArray(g.w)?g.w:[]).slice();let u=Math.max(0,g.n-w.length);
+	if(n<g.n){let drop=g.n-n;while(drop>0&&u>0){u--;drop--;}while(drop>0&&w.length){free87b(w.pop());drop--;}}
+	const hired=[];F.hire.forEach(c=>{const k=G.crew.length;try{quiet13(()=>v9Hire(c.id));}catch(e){}if(G.crew.length>k){const x=G.crew[G.crew.length-1];w.push(x);hired.push(x);}});
+	F.crew.forEach(x=>w.push(x));w.forEach(x=>{G.crewState[x]={st:"on guard",until:1e12};});
+	if(F.gear>0){payAny(F.gear);book14("gd87",F.gear);}
+	const tot=w.length+u;if(tot)V.gd[bid]={n:tot,eq,d:day,w};else delete V.gd[bid];return {tot,hired,crew:F.crew,short:F.short,cost:F.cost};}
+ACT87.guard=(bid,n,eq)=>{if(!gBld87(bid))return false;n=clamp(Math.round(+n||0),0,gSlots87(bid));eq=clamp(Math.round(+eq||0),0,ARM25.length-1);const P=put87b(bid,n,eq);if(!P)return false;
+	log87(P.tot?`🛡️ ${P.tot} guard${P.tot>1?"s":""} (${ARM25[eq].ic} ${ARM25[eq].n}) at ${gName87(bid)}${P.crew.length?" · from the crew: "+P.crew.map(short22).join(", "):""}${P.hired.length?" · hired: "+P.hired.map(short22).join(", "):""}.`:`🛡️ The guards at ${gName87(bid)} stand down.`);
+	if(P.short)toast(`${P.short} short: nobody idle and nobody on the Recruit list who guards. More come next week.`);renderAll();return true;};
+plan87=function(city,eq){let cash=clean()+G.dirty,sum=0;const skip=new Set(),names=[];let unnamed=0;
+	const rows=order87(city).map(bid=>{const g=gd87(bid),S=gSlots87(bid),e=Math.max(eq,g.n?g.eq:0),F=fill87b(bid,S,e,skip),ok=F.cost<=cash;
+		if(ok){cash-=F.cost;sum+=F.cost;F.crew.forEach(n=>skip.add(n));F.hire.forEach(c=>skip.add(c.id));}
+		names.push(...(g.w||[]));if(ok){names.push(...F.crew);}unnamed+=Math.max(0,g.n-(g.w||[]).length);return {bid,g,S,e,c:F.cost,ok,F};});
+	const hw=rows.filter(r=>r.ok).reduce((s,r)=>s+r.F.hire.reduce((a,c)=>a+c.wage,0),0);return {rows,sum,wage:wage87b(names)+hw+unnamed*V87.gWage};};
+ACT87.all=(city,eq)=>{eq=clamp(Math.round(+eq||1),0,ARM25.length-1);const P=plan87(city,eq);let n=0,b=0,short=0;
+	P.rows.filter(r=>r.ok).forEach(r=>{const x=put87b(r.bid,r.S,r.e);if(x){n+=x.tot;b++;short+=x.short;}});
+	log87(`🛡️ GUARD ALL in ${city}: ${n} guards in ${b} buildings${P.rows.some(r=>!r.ok)?" (the money ran out for the rest)":""}${short?` · ${short} places still empty (nobody left to send)`:""}.`);toast(`🛡️ ${city}: ${n} guards on duty · ${money(P.sum)}.`);renderAll();return n;};
+ACT87.down=city=>{const V=v87Fix(G).v87;let n=0;bldIn87(city).forEach(b=>{const g=V.gd[b];if(g){n+=g.n;(g.w||[]).forEach(free87b);delete V.gd[b];}});log87(`🛡️ ${city} stands down: ${n} guards go home.`);toast(`${city}: ${n} guards stand down.`);renderAll();};
+/* the guards keep their names in step: someone dead, jailed or hurt leaves the post */
+function sync87b(){const V=v87Fix(G).v87;Object.keys(V.gd).forEach(b=>{const g=V.gd[b];if(!Array.isArray(g.w))g.w=[];const keep=g.w.filter(n=>G.crew.includes(n)&&crewStatus(n)==="on guard");const lost=g.w.length-keep.length;
+	if(lost){g.w=keep;g.n=Math.max(0,g.n-lost);if(!g.n)delete V.gd[b];}});}
+gMonthly87=function(){sync87b();const V=v87Fix(G).v87;let w=0;Object.values(V.gd).forEach(g=>w+=Math.max(0,g.n-(g.w||[]).length)*V87.gWage);
+	if(w){if(clean()+G.dirty>=w){payAny(w);book14("gd87",w);}else{let gone=0;Object.keys(V.gd).forEach(b=>{const x=V.gd[b],u=Math.max(0,x.n-(x.w||[]).length),k=Math.ceil(u/2);gone+=k;x.n-=k;if(x.n<=0)delete V.gd[b];});
+		log87(`🛡️ No money for the hired guards: ${gone} walked off.`);alert({ic:"🛡️",imp:1,cat:"ops",title:"The guards were not paid",lines:[`${money(w)} was due for the guards hired from outside. ${gone} walked off the job.`]});}}
+	cities87().forEach(c=>{if(!war87(c))return;let cut=0;bldIn87(c).forEach(b=>{const o=bfOwn39b(b);if(!o||o.k!=="front"||!gd87(b).n||o.rented)return;try{const S=SPECS.find(x=>x.id===o.spec),d=findPlace(o.dist);cut+=Math.round((specMonthly(S,d).rev||0)*V87.warCut);}catch(e){}});
+		if(cut){payAny(cut);book14("war87",cut);log87(`⚔️ ${c} at war: the guarded fronts lost ${money(cut)} of customers.`);}
+		if(c==="Los Angeles"&&["piz1","piz2"].some(b=>!gd87(b).n)){G.rep.respect=Math.max(0,(G.rep.respect||0)-1);log87("👪 War in LA and nobody watches the family pizzerias. Respect −1.");}});};
+/* a strike that gets through: a named guard goes to hospital */
+{const _s=strikeBack;strikeBack=function(t){const V=G&&G.v87,b=t&&t.own,g0=V&&b&&V.gd[b]?{n:V.gd[b].n,w:(V.gd[b].w||[]).slice()}:null;const r=_s.apply(this,arguments);
+	try{if(g0){const g=V.gd[b],n=g?g.n:0;if(n<g0.n){const w=g?(g.w||[]):g0.w.slice();while(w.length>n){const x=w.pop();G.crewState[x]={st:"in hospital",until:Math.floor(G.t)+V87B.hurt};log87(`🩸 ${short22(x)} was hurt guarding ${gName87(b)} — ${V87B.hurt} days in hospital.`);}if(g)g.w=w;}}}catch(e){console.warn("v87b",e);}return r;};}
+{const _t=titles24;titles24=function(n){const out=_t.apply(this,arguments);try{if(crewStatus(n)==="on guard"&&G.v87){const b=Object.keys(G.v87.gd).find(k=>(G.v87.gd[k].w||[]).includes(n));if(b)out.push(["🛡️","Guard — "+gName87(b),((G.recruits||{})[n]||{}).wage||0]);}}catch(e){}return out;};}
+function who87b(F,g){const R=G.recruits||{},now=(g.w||[]).map(n=>`<span class="gw87b us" data-p24="${esc(n)}">🛡️ ${esc(short22(n))} <small>🔫 ${shoOf87b(n)}</small></span>`).join("")+"<span class=\"gw87b un\">🛡️ hired guard</span>".repeat(Math.max(0,g.n-(g.w||[]).length));
+	const nw=F.crew.map(n=>`<span class="gw87b nw" data-p24="${esc(n)}" data-tip="${esc(short22(n)+" — idle crew. Wage "+money((R[n]||{}).wage||0)+" a month (already on our wages).")}">＋ ${esc(short22(n))} <small>crew · 🔫 ${shoOf87b(n)}</small></span>`).join("")
+		+F.hire.map(c=>`<span class="gw87b hr" data-tip="${esc(c.n+" — from the Recruit list ("+((RSRC.find(s=>s.id===c.src)||{}).n||c.src)+"). Fee "+money(c.fee)+" now, wage "+money(c.wage)+" a month.")}">＋ ${esc(c.n)} <small>recruit · ${money(c.fee)}</small></span>`).join("")
+		+(F.short?`<span class="gw87b sh" data-tip="Nobody idle and nobody on this week's Recruit list who guards. The list changes every week.">${F.short} × nobody free</span>`:"");
+	return {now,nw};}
+guardOne87=function(bid){const o=gBld87(bid);if(!o)return;const g=gd87(bid),S=gSlots87(bid);if(!GO87[bid])GO87[bid]={n:g.n||S,eq:g.n?g.eq:1};const P=GO87[bid];P.n=clamp(P.n,0,S);
+	const F=fill87b(bid,P.n,P.eq),c=F.cost,city=city87(bid),W=warWhy87(city),hold=Math.round(gHold87(bid,{n:F.got,eq:P.eq,w:[...(g.w||[]),...F.crew]})*100),cash=clean()+G.dirty,Wh=who87b(F,g);
+	const keepW=(g.w||[]).slice(0,Math.min(P.n,g.n)),mo=wage87b([...keepW,...F.crew])+F.hire.reduce((s,x)=>s+x.wage,0)+Math.max(0,Math.min(P.n,g.n)-keepW.length)*V87.gWage;
+	const m=pop62("gd87:"+bid,{ic:"🛡️",kick:"GUARDS · "+String(city).toUpperCase(),title:esc(gName87(bid)),w:1150,cls:"gd87p",right:W.length?`<span class="ws87" data-tip="${esc(W.join(" · "))}">⚔️ AT WAR</span>`:"",
+		body:`<div class="gt87"><span class="lb87">MEN</span>${[...Array(S+1)].map((_,i)=>`<button class="chip ${P.n===i?"on":""}" data-gn87="${i}">${i}</button>`).join("")}<span class="sp87"></span><span class="small">${g.n} on guard now · room for ${S}</span></div>
+			<div class="gt87"><span class="lb87">GEAR</span>${eqChips87(P.eq,"data-ge87")}</div>
+			<div class="gx87b"><span class="lb87">ON GUARD ${ii("Guards are our own people: idle crew first (those with a guard or enforcer past first, then the best shots), then men from this week's Recruit list who guard — their fee is paid now. Each guard's shooting adds to the defence. A guard hurt in a strike goes to hospital for "+V87B.hurt+" days. [PROPOSED]")}</span><div class="gw87bl">${Wh.now||`<span class="small">nobody yet</span>`}</div>
+				${F.crew.length||F.hire.length||F.short?`<span class="lb87">COMING</span><div class="gw87bl">${Wh.nw}</div>`:""}</div>
+			<div class="gb87"><span><span class="lb87">NOW</span><b class="${c>cash?"bad":""}">${money(c)}</b><small>${F.fee?money(F.fee)+" recruit fees + ":""}the gear</small></span><span><span class="lb87">A MONTH</span><b>${money(mo)}</b><small>their wages (on our wage roll)</small></span>
+			<span><span class="lb87">STOPS A STRIKE</span><b>${hold}%</b><small>defence ${gDef87(bid,{n:F.got,eq:P.eq,w:[...keepW,...F.crew]})}</small></span>${ii("Each guard stops 8 + 30 × the gear's stopping power, plus 2 × his shooting; the chance to drive off a strike is defence ÷ 120, at most 85%. A guarded front earns 15% less while its city is at war. [PROPOSED]")}</div>`,
+		foot:`<button class="buy r" data-gx87="1" ${g.n?"":"disabled"}>STAND DOWN</button><button class="btn ghost" data-ga87="1">🏙️ GUARD ALL IN ${esc(String(city).toUpperCase())}</button><span style="flex:1"></span><button class="buy ${c<=cash&&(F.got!==g.n||P.eq!==g.eq)?"g":"r"}" data-gp87="1">🛡️ PAY · ${money(c)}</button>`});
+	const re=()=>guardOne87(bid);
+	m.querySelectorAll("[data-gn87]").forEach(b=>b.onclick=()=>{P.n=+b.dataset.gn87;re();});m.querySelectorAll("[data-ge87]").forEach(b=>b.onclick=()=>{P.eq=+b.dataset.ge87;re();});
+	const gp=m.querySelector("[data-gp87]");if(gp)gp.onclick=()=>{if(F.got===g.n&&P.eq===g.eq){toast(F.short?"Nobody free to send — the Recruit list changes every week.":"Nothing to change.");return;}if(c>cash){toast("Not enough money.");return;}do87("guard",bid,P.n,P.eq);delete GO87[bid];if(MAPWIN){m.classList.remove("on");return;}re();};
+	const gx=m.querySelector("[data-gx87]");if(gx)gx.onclick=()=>{do87("guard",bid,0,0);delete GO87[bid];if(MAPWIN){m.classList.remove("on");return;}re();};
+	const ga=m.querySelector("[data-ga87]");if(ga)ga.onclick=()=>{keep87(re);guardPop87(city);};};
+{const _g=guardPop87;guardPop87=function(city){const r=_g.apply(this,arguments);try{const m=$("#modal .pop.gc87p");if(!m)return r;const P=plan87(city,GC87.eq);
+	m.querySelectorAll(".gr87").forEach((el,i)=>{const R=P.rows[i];if(!R)return;const sp=el.querySelector("span");if(sp)sp.innerHTML=`${R.g.n} → <b>${R.ok?R.F.got:R.g.n}</b> ${ARM25[R.e].ic}`;
+		const sm=el.querySelector("small");if(sm&&R.ok&&(R.F.crew.length||R.F.hire.length||R.F.short))sm.insertAdjacentHTML("beforeend",` · ${R.F.crew.length?R.F.crew.length+" crew":""}${R.F.crew.length&&R.F.hire.length?" + ":""}${R.F.hire.length?R.F.hire.length+" recruit"+(R.F.hire.length>1?"s":""):""}${R.F.short?` <b class="bad">${R.F.short} short</b>`:""}`);});
+	const gb=m.querySelector(".gb87");if(gb){const s=gb.querySelectorAll(":scope>span");if(s[0])s[0].querySelector("small").textContent="recruit fees + the gear";if(s[1])s[1].querySelector("small").textContent="their wages — on our wage roll";
+		const ii_=gb.querySelector(":scope>.ii");if(ii_)ii_.dataset.tip="Every building in this city gets its full guard (2–5 by kind and size) from our own people: idle crew first, then men from this week's Recruit list who guard (their fee now). A building with better gear keeps it. If the money or the men run short, the order above decides who is guarded first. Guards stop a strike on their building (8 + 30 × the gear's stopping power + 2 × shooting each, a chance up to 85%). [PROPOSED]";}}catch(e){console.warn("v87b",e);}return r;};}
+guardRow87=function(bid){const g=gd87(bid),S=gSlots87(bid),city=city87(bid),w=war87(city),W=(g.w||[]).slice(0,g.n);
+	return W.map(n=>box39b(ARM25[g.eq].ic,short22(n),"🔫 "+shoOf87b(n)+" · "+ARM25[g.eq].n,`data-p24="${esc(n)}"`,"gd87b")).join("")+[...Array(Math.max(0,g.n-W.length))].map((_,i)=>box39b(ARM25[g.eq].ic,"Hired guard",ARM25[g.eq].n+" gear","","gd87b")).join("")
+		+add39b("gd87",bid,g.n?"Guards "+g.n+"/"+S:"Place guards · room for "+S)+box39b(w?"⚔️":"🏙️","All in "+(city==="Los Angeles"?"LA":city),w?"at war":"quiet",`data-ba39b="gc87|${esc(city)}"`,"gc87b"+(w?" war":""));};
+
+/* ---------- 5. front jobs: six ranks a branch; the size of the building sets the places ---------- */
+Object.assign(JL87,{
+	piz:["🧽|Kitchen hand","🛵|Delivery driver","🍕|Pizzaiolo","👨‍🍳|Head pizzaiolo","🧾|Assistant manager","🏪|Store manager"],
+	cuts:["🧴|Shampoo boy","🎓|Apprentice barber","✂️|Barber","🪒|Master barber","💈|Head barber","📒|Shop manager"],
+	saints:["📦|Packer","🧱|Mould maker","🗿|Carver","🖌️|Gilder","🎨|Master painter","🏛️|Workshop manager"],
+	pace:["🌹|Pallbearer","🕯️|Funeral attendant","🎓|Apprentice embalmer","⚱️|Embalmer","🎩|Funeral director","🏛️|Managing funeral director"],
+	silk:["📦|Stock boy","🛍️|Sales clerk","🪡|Alterations hand","🧵|Visual merchandiser","👔|Head buyer","🏬|Store manager"],
+	club:["🧊|Barback","🚪|Door host","🍸|Bartender","🥂|Lead bartender","🎟️|Floor manager","🌙|General manager"],
+	hotel:["🛎️|Bellhop","🧹|Room attendant","🗝️|Front desk clerk","🍽️|Head concierge","📋|Front office manager","🏨|Hotel manager"],
+	atel:["📮|Errand boy","🪡|Apprentice tailor","👖|Trouser maker","🧥|Coat maker","✂️|Head cutter","🎩|Atelier manager"],
+	merid:["📂|Mail clerk","⌨️|Legal secretary","📝|Paralegal","⚖️|Associate","💼|Senior associate","🏛️|Office manager"],
+	church:["🕯️|Altar server","🧹|Groundskeeper","🔔|Sexton","🎶|Choir director","📖|Parish secretary","⛪|Parish administrator"],
+	monarch:["🧹|Housekeeper","🍷|Banquet server","🧳|Concierge","🍾|Banquet captain","🗝️|Rooms division manager","🏨|General manager"],
+	linea:["📋|Loader","🚜|Forklift driver","🧊|Cold-room tech","🔧|Refrigeration mechanic","🚚|Shift supervisor","🏭|Plant manager"],
+	truffo:["📦|Crate sorter","🧾|Shipping clerk","🔎|Customs clerk","🗂️|Freight forwarder","🚢|Import agent","🍄|Import manager"],
+	suite:["🏷️|Picker","📦|Packer","🚜|Forklift driver","📊|Inventory clerk","📋|Floor supervisor","🏭|Depot manager"],
+	oliva:["🛢️|Yard hand","🚛|Yard jockey","🧭|Dispatcher","🚚|Dock supervisor","🗂️|Assistant terminal manager","🏢|Terminal manager"],
+	formag:["🧽|Vat washer","🥛|Cheesemaker's helper","🧀|Cheesemaker","🔬|Cheese grader","🍷|Head cheesemaker","🏭|Dairy manager"],
+	notte:["🔑|Gate man","📦|Stock clerk","🚜|Forklift driver","🔦|Night watch lead","🌙|Night supervisor","🏢|Depot manager"],
+	fedele:["🌿|Vineyard hand","🍇|Cellar hand","🧪|Lab technician","🛢️|Cellar master","🍷|Winemaker","🏰|Wine estate manager"],
+	anatra:["🦆|Pond hand","🧰|Maintenance hand","🧪|Water tester","🧑‍🔬|Lab technician","📋|Site supervisor","🏞️|Station manager"],
+	gallina:["🐔|Coop hand","🥚|Egg grader","🧺|Packing lead","🔬|Quality inspector","📋|Line supervisor","🏭|Plant manager"],
+	capra:["🐐|Herder","🥛|Milker","🧀|Dairy hand","🩺|Herd vet","📋|Herd manager","🏡|Farm manager"],
+	porco:["🐖|Feed hand","🧹|Barn hand","🚜|Tractor driver","🩺|Stock technician","📋|Yard foreman","🏭|Yard manager"],
+	terra:["🐄|Ranch hand","🐎|Cowboy","🔨|Farrier","🐂|Head wrangler","🤠|Foreman","🏡|Ranch manager"]});
+V87.pay=V87B.pay;V87.need=V87B.need;V87.minMo=V87B.minMo;
+function size87b(sid){if(/^pz46b_/.test(sid)||HP87[sid])return "S";const o=bfOwn39b(sid),S=o&&SPECS.find(x=>x.id===o.spec);return (S&&S.s)||"S";}
+function seat87b(sid,r){return (V87B.seats[size87b(sid)]||V87B.seats.S)[r]||0;}
+function ranks87b(sid){return [0,1,2,3,4,5].filter(r=>seat87b(sid,r)>0);}
+function places87b(sid){return ranks87b(sid).reduce((s,r)=>s+seat87b(sid,r),0);}
+function top87b(sid){const R=ranks87b(sid);return R[R.length-1];}
+function next87b(sid,r){return ranks87b(sid).find(x=>x>r);}
+loc87=function(sid,r){const S=seat87b(sid,r),o=ours87(sid,r).length,raw=Math.floor(frac(G.seed,"loc87",sid,r,Math.floor(G.t/91))*(S*V87.locF+.6));return Math.max(0,Math.min(S-o,raw));};
+free87=function(sid,r){return Math.max(0,seat87b(sid,r)-ours87(sid,r).length-loc87(sid,r));};
+jobTip87=function(b,r,sid){const L=jl87(b),S=sites87(b).length,tp=sid?top87b(sid):5;return r==="mgr"?`The Operational Manager runs every ${(BRN46B[b]||["",b])[1]} building (${S} now) and takes 5% of the branch's money (Holdings). The best ${L[tp][1]} of the branch rises to it when the chair is empty.`
+	:`${L[r][1]}: ${money(V87.pay[r])} a month, clean, paid on the 1st (💼 Front salaries in The Books). Needs charm or negotiation ${V87.need[r]||"—"}. After ${V87.minMo[r]} months a promotion can come when a place above is free — some climb faster than others. One of ours here: +1 loyalty a month and +2% of the shop's revenue. [PROPOSED]`;};
+jobsMonthly87=function(){const V=v87Fix(G).v87,day=Math.floor(G.t);let pay=0;const top=[];
+	V.jb=V.jb.filter(j=>{if(!alive35(j.n))return false;if(G.crew.includes(j.n)){const s=crewStatus(j.n);if(s==="idle")G.crewState[j.n]={st:"front job",until:1e12};else if(s!=="front job"){log87(`💼 ${short22(j.n)} lost the job at ${siteN87(j.s)} (${s}).`);return false;}}
+		if(!brOf87(j.s))return false;if(!seat87b(j.s,j.r)){const R=ranks87b(j.s);j.r=R.filter(x=>x<j.r).pop()||R[0]||0;}return true;});
+	V.jb.forEach(j=>{pay+=V87.pay[j.r]||0;
+		try{if(G.crew.includes(j.n))addTrust32(j.n,1);else if(G.v44){const k=key44(j.n,"Luis Virelli");G.v44.rel[k]=clamp((G.v44.rel[k]||0)+1,-100,100);}}catch(e){}
+		if((day-j.d)/30<V87.minMo[j.r])return;const p=(V87.prom+skJ87(j.n)*V87.promSk)*speed87(j.n);if(frac(G.seed,"pr87",j.n,day)>=p)return;
+		const L=jl87(j.b),nx=next87b(j.s,j.r);
+		if(nx!=null){if(free87(j.s,nx)<=0)return;j.r=nx;j.d=day;V.n.prom++;log87(`⬆ ${short22(j.n)} is promoted to ${L[j.r][1]} at ${siteN87(j.s)}.`);
+			alert({ic:L[j.r][0],imp:0,cat:"ops",title:short22(j.n)+" promoted: "+L[j.r][1],lines:[`At ${siteN87(j.s)}: ${L[j.r][1]}, ${money(V87.pay[j.r])} a month.`]});if(j.r===top87b(j.s)&&G.rep23)G.rep23.L+=V87.repUp;}
+		else{const br=br35(j.b);if(!(br.mgr&&alive35(br.mgr)))top.push(j);}});
+	top.slice(0,3).forEach(j=>{if(appoint35(j.b,"mgr",j.n)){V.jb=V.jb.filter(x=>x!==j);const s=G.crewState[j.n];if(s&&s.st==="front job")delete G.crewState[j.n];V.n.prom++;if(G.rep23)G.rep23.L+=V87.repUp;log87(`🎩 ${short22(j.n)} rises to Operational Manager of ${(BRN46B[j.b]||["",j.b])[1]}.`);}});
+	if(pay){if(clean()>=pay)payClean(pay);else payAny(pay);book14("jobs87",pay);}
+	let bonus=0;(G.own||[]).forEach(o=>{const n=ours87(o.id).length;if(!n||!v10Ready(o))return;try{const S=SPECS.find(x=>x.id===o.spec),d=findPlace(o.dist);bonus+=Math.round((specMonthly(S,d).rev||0)*V87.ourRev*n);}catch(e){}});
+	if(bonus){G.cash+=bonus;V.n.bonus=bonus;}};
+const SZ87B={S:"SMALL",M:"MEDIUM",L:"LARGE"};
+jobPop87=function(sid){const b=brOf87(sid);if(!b)return;const L=jl87(b),C=cands87(),sel=JP87[sid]&&C.find(c=>c.n===JP87[sid])?JP87[sid]:(C[0]||{}).n||"",cs=C.find(c=>c.n===sel),br=br35(b),B=BRN46B[b]||["🏢",b],S=sites87(b),day=Math.floor(G.t),mine=ours87(sid),sal=mine.reduce((s,j)=>s+V87.pay[j.r],0),z=size87b(sid),tp=top87b(sid);
+	const topRow=`<div class="lr87 top"><span class="li87"><i>🎩</i><b>Operational Manager</b><small>over all ${S.length} building${S.length===1?"":"s"} of the branch · 5% of its money</small><span class="if84" data-tip="${esc(jobTip87(b,"mgr",sid))}">i</span></span>
+		<span class="ls87">${br.mgr&&alive35(br.mgr)?`<span class="pp87 us" data-p24="${esc(br.mgr)}">🎩 ${esc(short22(br.mgr))}</span>`:`<span class="pp87 vac">VACANT — the best ${esc(L[tp][1].toLowerCase())} rises here</span>`}</span><span class="lp87"><b>${br.mgr&&alive35(br.mgr)?"1":"0"} / 1</b></span></div>`;
+	const rows=ranks87b(sid).slice().reverse().map(r=>{const O=ours87(sid,r),lc=loc87(sid,r),fr=free87(sid,r),why=!cs?"Pick who first.":fr<=0?"No free place.":cs.s<V87.need[r]?`${short22(cs.n)} has 💬 ${cs.s}; this job needs ${V87.need[r]}.`:"";
+		return `<div class="lr87"><span class="li87"><i>${L[r][0]}</i><b>${esc(L[r][1])}</b><small>${money(V87.pay[r])} a month · needs 💬 ${V87.need[r]||"—"}</small><span class="if84" data-tip="${esc(jobTip87(b,r,sid))}">i</span></span>
+			<span class="ls87">${O.map(j=>{const mo=Math.floor((day-j.d)/30),f=speed87(j.n);return `<span class="pp87 us" data-p24="${esc(j.n)}" data-tip="${esc(short22(j.n)+": "+mo+" month"+(mo===1?"":"s")+" in this job · climbs "+(f>1.15?"fast":f<.85?"slowly":"at a steady pace"))}">${f>1.15?"⚡":"🧑"} ${esc(short22(j.n))} <small>${mo} mo</small><button class="x87" data-lv87="${esc(j.n)}" title="Take them off the job">✕</button></span>`;}).join("")}${"<span class=\"pp87 lc\" data-tip=\"A local hire — not one of ours.\">👤 local</span>".repeat(lc)}${"<span class=\"pp87 fr\">FREE</span>".repeat(fr)}</span>
+			<span class="lp87"><b>${O.length+lc} / ${seat87b(sid,r)}</b><button class="buy ${why?"r":"g"}" data-hi87="${r}" ${why?`data-tip="${esc(why)}"`:""}>PLACE</button></span></div>`;}).join("");
+	const pick=`<div class="wh87"><span class="lb87">WHO</span><select id="wh87">${C.length?C.map(c=>`<option value="${esc(c.n)}" ${c.n===sel?"selected":""}>${esc(c.n)} — ${c.k} · 💬 ${c.s}</option>`).join(""):`<option value="">Nobody is free (adult family or idle crew)</option>`}</select>
+		<span class="small">${C.length} free · adult family and idle crew</span><span class="sz87b" data-tip="${esc("The size of the building sets the places: a small one has 5 (four ranks), a medium one 9 and a large one 13 (all six ranks). [PROPOSED]")}">${SZ87B[z]} · ${places87b(sid)} places</span>${ii("Pick someone, then PLACE on a job with a free place. 👤 local = a hire from the street, not ours. Ranks climb from the bottom; the top of the building can rise to Operational Manager of the whole branch.")}</div>`;
+	const m=pop62("jb87:"+sid,{ic:B[0],kick:"JOBS · "+String(B[1]).toUpperCase(),title:esc((bfOwn39b(sid)||{}).name||siteN87(sid)),w:1350,cls:"jb87p",body:pick+`<div class="ld87">${topRow}${rows}</div>`,
+		foot:`<span class="small">${mine.length} of ours here · <b>${money(sal)}</b> a month in salaries (clean, on the 1st)</span><span style="flex:1"></span>`});
+	const re=()=>jobPop87(sid),w=m.querySelector("#wh87");if(w)w.onchange=()=>{JP87[sid]=w.value;re();};
+	m.querySelectorAll("[data-hi87]").forEach(x=>x.onclick=()=>{if(x.classList.contains("r")){toast(x.dataset.tip||"Not possible.");return;}do87("hire",sid,+x.dataset.hi87,sel);if(!MAPWIN)re();});
+	m.querySelectorAll("[data-lv87]").forEach(x=>x.onclick=e=>{e.stopPropagation();do87("leave",x.dataset.lv87);if(!MAPWIN)re();});};
+TUTOR["ops|Building file"]=(TUTOR["ops|Building file"]||"")+"\n🚚 Fleet: a trip carries only what can be hidden — trucks and vans drive as cover (6% and 25% of the load space, plus a hidden compartment); only planes fly full. A load is capped by the free room at the other end. At a warehouse a car, van or truck can run 🔁 a round of up to six trap houses: the stops are measured on the map and the rounds a month worked out.\n🛡️ Guards are our own people: idle crew first, then men from the Recruit list who guard.\n💼 Jobs: a small building has 5 places, a medium one 9, a large one 13.";
+/* ===== end v87b ===== */
+
 
 
 
@@ -29866,6 +30101,28 @@ h3.tt82 .ic82w{margin-left:auto;display:inline-flex;gap:6px}
 .ff87 .bst39b{cursor:default}.hi87{margin:4px 0 0 18px;padding:0;font-size:13px;line-height:1.5}
 @media (prefers-reduced-motion:reduce){.em87.on .lt87 i{animation:none;opacity:1}}
 /* end v87 css */
+/* v87b: hidden loads, rounds of trap houses, guards by name, jobs by size */
+.hd87b{display:inline-block;margin-left:4px;padding:0 5px;border-radius:8px;border:1px solid #6a5530;font-size:10px;color:#e6c65a}
+.md87b{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-bottom:4px}.md87b .chip{font-size:12px}
+.tl87b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.tc87b{display:grid;grid-template-columns:22px minmax(0,1fr);column-gap:5px;align-items:center;padding:4px 7px;border:1px solid #6a5530;border-radius:5px;background:#0003;color:inherit;text-align:left;cursor:pointer}
+.tc87b i{grid-row:span 2;font-style:normal}.tc87b b{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tc87b small{font-size:10.5px;color:#c9b88a}
+.tc87b.on{border-color:#e6c65a;background:#3a2a1244}.tc87b.no{opacity:.55;border-color:#8a3c32}
+.rt87b{display:flex;flex-direction:column;gap:3px}
+.lg87b{display:grid;grid-template-columns:28px minmax(0,1fr) 70px 250px;gap:6px;align-items:center;padding:3px 7px;border-left:2px solid #c9a24b;background:#0003;font-size:12.5px}
+.lg87b.st,.lg87b.bk{border-left-color:#7da24b}.lg87b small{color:#c9b88a;text-align:right}.lg87b em{font-style:normal;font:600 11.5px "Courier New",monospace;color:#a8d08a;text-align:right;white-space:nowrap}
+.n87b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#3a2a12;border:1px solid #c9a24b;font-size:11px;font-weight:700}
+.rsw87b{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.rs87b{display:flex;flex-direction:column;padding:6px 8px;border:1px solid #6a5530;border-radius:6px;background:#0004}.rs87b b{font-size:18px;color:#f3e3b5}.rs87b small{font-size:11px;color:#c9b88a}
+.rs87b.bad{border-color:#a04a3a}.rs87b.bad b{color:#ff9d90}
+.rb87b{display:flex;align-items:center;gap:8px}
+.gx87b{display:flex;flex-direction:column;gap:4px;margin:4px 0 10px}.gw87bl{display:flex;flex-wrap:wrap;gap:5px}
+.gw87b{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:12px;font-size:12px;border:1px solid #6a5530}
+.gw87b small{font-size:10.5px;opacity:.85}.gw87b.us{background:#2c3a1a;border-color:#7da24b;color:#e8f0c8;cursor:pointer}.gw87b.un{background:#2a2520;color:#b8a888}
+.gw87b.nw{border-style:dashed;border-color:#7da24b;color:#cfe6b0;cursor:pointer}.gw87b.hr{border-style:dashed;border-color:#c9a24b;color:#e6c65a}.gw87b.sh{border-color:#a04a3a;color:#ff9d90}
+.sz87b{padding:2px 9px;border-radius:10px;border:1px solid #c9a24b;color:#e6c65a;font:700 11px "Courier New",monospace;letter-spacing:.06em}
+.jb87p .lr87{padding:5px 10px}
+/* end v87b css */
 </style>
 </body>
 </html>
