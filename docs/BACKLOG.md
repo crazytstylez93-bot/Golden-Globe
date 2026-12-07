@@ -1,4 +1,4 @@
-# Golden Globe — what changed, piece by piece (v63 → v84)
+# Golden Globe — what changed, piece by piece (v63 → v85)
 
 For a new chat: one list per piece of the game, newest last. Details by version in `docs/SESSION_NOTES.md`, decisions in `docs/DECISIONS.md`, names of functions in `CLAUDE.md`. Everything here was merged into `main` on 6 Dec 2026 (Session 32, the owner's word); the work branch is `claude/loving-allen-inb1wy`.
 
@@ -18,7 +18,8 @@ For a new chat: one list per piece of the game, newest last. Details by version 
 - v66: district card on hover, pinned on click; the Officials layer.
 - v75: the second window equals the main map; a page picked there opens on the main screen.
 - v76: **kilos a month on the supply lines** at every level and in both windows; cash only on corner lines.
-- Open: cash vans as lines; anything else the owner still misses on the pinned cards.
+- v85: **cash runs as lines** — a dashed green line from every trap house with cash waiting to where its van goes (lit while a van drives); the map levels checked without errors.
+- Open: anything else the owner still misses on the pinned cards.
 
 ## Operations
 - v69: five sub-tabs; empty pages show the next step.
@@ -28,6 +29,7 @@ For a new chat: one list per piece of the game, newest last. Details by version 
 - v76: Holdings ladder folds (− / ＋); the LA stash card shows the **storage runway** (⏳ days); every Cargo box says where goods come in from and go out to.
 - v78: Holdings on one view (the ＋ BUY box under the branch, no second page; with many buildings their names stand as boxes above the open rows).
 - v79: **Open Projects side by side** — the chosen project left, every project of the city as small boxes right, NEXT; a co-founder on Holdings is one line; the Cargo ＋ boxes are tested to give way by themselves.
+- v85: **Open Projects by type** — 16 types and 205 kinds; the page opens on a grid of type boxes (on the board · ours · locked, budget, sizes, perks, kinds, ⓘ); a click opens the type (card left, boxes right, SHOW and SIZE); **the board of twelve** (6 at the start, at most 2 new a quarter, ✕ REMOVE FROM THE BOARD, never larger than the growth level + 1); most projects locked with what to open; **people who fit** the type named on the card and 1% off each (max 4%); organisers and contacts with titles of the type. Labs: **Faster cook I–II** (research idea 4). The rest of Operations checked page by page.
 - v83: **Labs** — production labs and research labs side by side; a production lab's card shows its **purity and kilos**, a click opens **LAB PURITY OUTPUT** (25 / 50 / 75 / 100% with YES / NO; the purer, the fewer kilos; ★2 / ★3 / ★4 cook for the top rows); the purity of what we hold sets what buyers pay, how much they want and how warm they get; a research lab shows **Y / N** and opens its own popup (researcher, research to pick). **Research** without purity: Discovery, Expertise, Better cut, Yield, Cheaper ingredients, Packing, Smell-proof packing, Brand stamp, Lab safety, Signature drug (one go or up to three phases).
 
 ## Logistics
@@ -41,6 +43,7 @@ For a new chat: one list per piece of the game, newest last. Details by version 
 - v77: the section tiles (The Books · The Budget · …) sit in the header like every other tab.
 - v78: **WASH ALL** washes through every front at once (one report, one redraw; it took minutes in a big game).
 - v82: a new sub-tab **The Plug** right of The Books — **The Plug** (the cartels: bulk 15 kg → 5 tons, rung by rung, with a box that explains it) · **Deal Book** (gangs and motor clubs: a 1 kg taste first; SHOW All / Buy / Sell and a product filter) · **Trade Deals** (the old Diplomacy). **Every deal has an end date**; when it ends they come back to a table (popup, Needs card) and the deal sheet bargains price, kilos and the end date with bars. Others buy only our designer drug, after its research.
+- v85: the rest of Finances checked page by page: Arrangements' name boxes with the same name now carry the post ("Ana Russo — LAPD Watch Commander"); an empty table says "Nothing here yet."; the menus inside cards no longer stick out.
 
 ## Family & Crew, people
 - v65: Family · Organisation · People (roster) · Recruiting · Social life; slower dinner and feast rhythm (v65b).
@@ -50,9 +53,10 @@ For a new chat: one list per piece of the game, newest last. Details by version 
 - v78: Recruit without pages (the cards get denser); the **family tree** whole in its box, no scrollbar.
 - v81: **six sub-tabs** — Family · La Cattedrale · Bone 17 · People · Recruiting · Social life. The **tree by generation** with ⛶ FULL SCREEN, Luis with his ＋ PARTNER box; **Dinner** as a table with the whole family around it; **Church Mass** as the nave from above (benches, people, candles that flicker, statues, stations, windows) with the **collection plate** (six amounts a Sunday, effects every paid Sunday, ten thanks by total given and by Sundays in a row); **Hearts** in six lanes of pair boxes; the **Organigram** to the bottom of the page, MADE MEN only with − / ＋ and ⬆ CAPO; **Street Crews** as twelve rows by crew type with a hover sheet, chips and ＋ ADD (the Crews page is gone; "Bagging crew" is the one name); **People by rank** (tiles left, cards right, ranks close and open); **the calendar** as a real month grid with COMING UP for 1 / 3 / 6 months.
 - v82: **Recruiting** = Recruit · **Affiliates** (the muscle: street wars, hits, dirty jobs; the smallest gangs first) · **Gang Crews** (a Boss and his crew on our corners, keeping 35% where ours keep 45%) · Lawyers · Specialists · Professionals; **your recruits by place** (USA › states › cities); **Everyone / Hired** and small info chips on the three hire pages; **Activities** as level tiles and cards with one popup; **People**: the law, politics and business as rank boxes (left) with their people (right); **Ambitious** in Family behind Hearts.
-- Open: hand-written backgrounds for chosen groups. (The roster by rank is built: v81.)
 - v83: **Activities** — an ⓘ with the flair at the right of every card; a click opens the night: six sentences, chips, 📋 PLAN / GO.
 - v84: **Vacations** — one window (package · days · who comes · bill · picks); six sentences on every package, an ⓘ on every pick, flight, boat and cabin; Luis goes alone until ＋ adds green people or wins yellow ones round.
+- v85: **portraits carry a prop for the job** (a judge's gavel, a patrol officer's badge, a doctor's stethoscope …); **hand-written backgrounds** for the rival street people (three sentences per faction and per rank, the rest generated); the v84 groups confirmed (Family = partner and children · Friends = the wider family, family friends, our people · Contacts = met outside).
+- Open: hand-written backgrounds for more chosen groups (the owner names them).
 
 ## Underworld
 - v66: Streets · Who's Who · Relations · The Plug; streets by district; the roster of organisations.
@@ -73,9 +77,10 @@ For a new chat: one list per piece of the game, newest last. Details by version 
 ## Codex
 - v62: A–Z with coloured edges per kind (already there; nothing changed since).
 - v71: the search index covers every page.
+- v85: checked page by page (Encyclopedia, Story, Codex search): no errors, no empty pages.
 
 ## Golden rules added in these versions
 9 (one view, v71; nothing floats over a button, v77; no page numbers and no inner scrollbar, v78) · rewards are collected and seen from the map (v78) · the page pattern: one toolbar line, never rows of boxes (v77) · 13 the map window is the same map · 14 every tree folds · 15 every person has a background · 16 names in a text are links · 17 scars are earned. Rule 10 (popups layer; a hover card sticks after 3 seconds) confirmed in Session 31.
 
 ## Tests
-One test per version in `tools/tests/` (`v63` … `v84`), plus the battery. `v82` checks the new tabs and every old link, the three rankings, the file by kind, the board, tastes / end dates / the come-back / the bars, the two deal pages, the meeting-room moves, Affiliates and a dirty job by a set, Gang Crews from hire to The Flow, People's rank boxes, recruits by place, the Hired tabs and chips, Activities, an old save and the map window. `v81` checks the new sub-tabs, the first-sub-tab rule, club sit-downs, the tree, the dinner table, the nave and the plate, the lanes, People by rank, the calendar (box, popup, page), the made-men row, Street Crews, the quests in the MISSIONS popup, that every Family & Crew and Missions page fits one view, an old save and the map window. `v80` checks the Logistics tabs, every vehicle's heat, the biker cut and the chance to be pulled over (payroll included), and the Routes popups. `v79` checks that an idle page is not rebuilt, that slow clicks arrive and that no button lies under another element on any page. `v77` audits all 120 pages (no loose box rows, no chip runs, none scrolls); `v78` audits them for page numbers and inner scrollbars. Brought in line along the way: `v29`, `v47`, `v49`, `v54`, `v64`, `v69`, `v75`, `link30`; with v78: `v43c`, `v59`, `v62`, `v63`, `v64`, `v68`, `v71`, `v74`, `v77`.
+One test per version in `tools/tests/` (`v63` … `v85`), plus the battery. `v85` checks the type grid, the board over many quarters (never above 12, at most 2 new a quarter), REMOVE, locked projects, people who fit, the faster cook, job props, backgrounds, the cash lines, an old save and the map window; `v59` and `v79` brought in line. `v82` checks the new tabs and every old link, the three rankings, the file by kind, the board, tastes / end dates / the come-back / the bars, the two deal pages, the meeting-room moves, Affiliates and a dirty job by a set, Gang Crews from hire to The Flow, People's rank boxes, recruits by place, the Hired tabs and chips, Activities, an old save and the map window. `v81` checks the new sub-tabs, the first-sub-tab rule, club sit-downs, the tree, the dinner table, the nave and the plate, the lanes, People by rank, the calendar (box, popup, page), the made-men row, Street Crews, the quests in the MISSIONS popup, that every Family & Crew and Missions page fits one view, an old save and the map window. `v80` checks the Logistics tabs, every vehicle's heat, the biker cut and the chance to be pulled over (payroll included), and the Routes popups. `v79` checks that an idle page is not rebuilt, that slow clicks arrive and that no button lies under another element on any page. `v77` audits all 120 pages (no loose box rows, no chip runs, none scrolls); `v78` audits them for page numbers and inner scrollbars. Brought in line along the way: `v29`, `v47`, `v49`, `v54`, `v64`, `v69`, `v75`, `link30`; with v78: `v43c`, `v59`, `v62`, `v63`, `v64`, `v68`, `v71`, `v74`, `v77`.

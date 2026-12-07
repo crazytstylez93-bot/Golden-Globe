@@ -6637,7 +6637,6 @@ dayTick=function(day){
 const card10=(i,t,v,c)=>`<div class="card"><span class="muted small">${i} ${t}</span><b class="${c||""}">${v}</b></div>`;
 const sum10=a=>`<div class="v9sum">${a.join("")}</div>`;
 const head10=(tab,title,lead)=>`<h2>${title}</h2><p class="lead">${lead}</p>`+subBar(tab);
-const stars10=n=>`<span class="stars">${"★".repeat(n)}<i>${"★".repeat(5-n)}</i></span>`;
 
 /* =====================================================================
    RECRUITS: new roles and sources, traits, hire effects
@@ -11903,8 +11902,6 @@ function plates26(){const crews=(G.sc24&&G.sc24.crews)||[],hurt=G.crew.filter(n=
 		["👥","The crews",`${G.crew.length} people`,`${crews.length} corner crews${dry?" · "+dry+" dry":""}${hurt?" · "+hurt+" hurt":""}`,"crew|Crews",dry>0||hurt>0],
 		["🔥","The heat",`${Math.round(G.heatSelf||0)} · 🦅 ${Math.round(G.heatFed||0)}`,hot?`hottest: ${hot.n} (${Math.round(G.heat[hot.id])})`:"","fin|Bribes & Law",(G.heatFed||0)>=40||(G.heatSelf||0)>=60],
 		["🌳","The family",`trust ${tr}`,last?last.x:"a quiet month at the table","crew|Luis & Family",tr<60]];}
-function dinnerPage26(){let h=head10("crew","Family & Crew","Sunday dinner at Nonna's: the month on four plates. Click a plate to go where it matters.");
-	h+=`<div class="dn26"><div class="dnt26">${plates26().map(p=>`<div class="pl26b ${p[5]?"hot":""}" data-dn26="${p[4]}"><div class="plt26"><span>${p[0]}</span></div><b>${p[1]}</b><span class="dnv26">${esc(p[2])}</span><span class="small">${esc(p[3])}</span></div>`).join("")}</div><p class="small" style="text-align:center">“${esc(pick(rng(G.seed+"|dn26|"+Math.floor(G.t/30)),["Eat, Luis. You look thin.","Paolo says the books are fine. Elena says nothing — that worries me.","Nobody talks business at my table.","The cousins ask where you get your shoes.","Sit. Eat. Whatever it is can wait an hour."]))}” — Nonna</p></div>`;return h;}
 addSec26("crew","Luis & Family","Dinner",true);TILE26["crew|Dinner"]=()=>{const n=plates26().filter(p=>p[5]).length;return [n?n+" to look at":"all quiet",n>0,"plates that need you"];};
 const _dt26=dayTick; dayTick=function(day){_dt26(day);if(MAPWIN||!G.v26)return;const x=dateOf(day);if(x.w===0&&x.d<=7&&G.v26.din!==Math.floor(day/7)){G.v26.din=Math.floor(day/7);
 	alert({ic:"🍝",cat:"ops",title:"Sunday dinner at Nonna's",lines:plates26().map(p=>`${p[0]} ${p[1]}: ${p[2]} — ${p[3]}`).concat(["Family & Crew › Luis & Family › Dinner"])});}};
@@ -14014,27 +14011,6 @@ function plan33(id){const a=a33(id);if(!a)return;const m=$("#modal");let sel=[],
 	push32("plan33");m.classList.add("on");draw();mark32("plan33");}
 
 /* ---------- the page: Activities in six levels, boxed folds with a count each ---------- */
-function actPage33(){const F=G.ui.af33||(G.ui.af33={m:"all",x:"all"}),q=(G.ui.aq33||"").toLowerCase();
-	const NEW=ACT33.map(r=>a33(r[0])),OLD=actList().map(a=>({id:a.id,old:1,n:a.n,lv:lvOf33(a.base),mode:a.focus?"chosen":"party",ax:a.cat==="fun"?"L":"U",max:a.max,tx:a.tx,a,cat:a.cat}));
-	const all=[...NEW,...OLD].filter(x=>(F.m==="all"||x.mode===F.m)&&(F.x==="all"||x.ax===F.x||(F.x!=="M"&&x.ax==="M"))&&(!q||x.n.toLowerCase().includes(q)));
-	const V=G.v33,mo=V.hosted.filter(h=>G.t-h[0]<30),M=V.rm.k===Math.floor(G.t/30.44)?V.rm:{L:0,U:0},st=Object.entries(G.stand||{}).sort((a,b)=>b[1]-a[1]).slice(0,10);
-	let h=`<h3>🥂 Activities ${ii("Nights out, from an espresso at the counter to a banquet for the cartels, in six price levels. Open a level to see what it holds. 🧍 Solo is Luis alone; 🎲 the night picks the company from everybody in the file; 🎟️ you choose the guests; 🎉 Luis hosts a party — an open party brings strangers. The higher the level, the bigger the reward: Legal or Underworld name, or trust, names, cooler streets and money. Tip: take a neutral friend out a few times before you try to talk them into the business.")}</h3>`;
-	h+=sum10([card10("🥂","Nights this month",num(mo.length)),card10("⚖️","Legal name from nights",`+${Math.round(M.L)} / ${RCAP33}`),card10("☠","Underworld name from nights",`+${Math.round(M.U)} / ${RCAP33}`),card10("👥","People you know",num(known33("M").length)),card10("⭐","Best standing",st.length?`${placeName(st[0][0])} ${Math.round(st[0][1])}`:"—")]);
-	const ch=(k,v,l)=>`<button class="btn ${F[k]===v?"gold":"ghost"}" data-af33="${k}|${v}">${l}</button>`;
-	h+=`<div class="v9filt">${ch("m","all","All")}${Object.entries(MODE33).map(([k,v])=>ch("m",k,v[0]+" "+v[1])).join("")}<span style="width:14px"></span>${ch("x","all","Any side")}${ch("x","L","⚖️ Legal")}${ch("x","U","☠ Underworld")}<input class="wq32" id="aq33" placeholder="Find a night out…" value="${esc(G.ui.aq33||"")}"></div>`;
-	h+=`<div class="lv33">${LV33.map((L,i)=>{const R=all.filter(x=>x.lv===i).sort((a,b)=>(a.old?a.a.base:a.base)-(b.old?b.a.base:b.base));
-		const rows=R.map(x=>{const p=x.old?actPrice(x.a,1):price33(x,1,false),lk=x.old?actLock(x.a).join(", "):lock33(x),can=!lk&&clean()+G.dirty>=p;
-			return [`${MODE33[x.mode][0]} <b>${esc(x.n)}</b> ${ii(x.tx||"")}`,`${MODE33[x.mode][1]}${x.old&&x.a.focus?` · invite ${x.a.max} ${x.a.focus==="syn"?"syndicates":"gangs"}`:x.max?` · up to ${x.max}`:""}`,
-				x.old?`${ACAT[x.cat][0]} ${SCOPE[x.a.sc][1]} standing${x.a.ex.includes("I")?" · 🔎":""}${x.a.ex.includes("C")?" · 📇":""}${x.a.ex.includes("O")?" · ⏳":""}`:`${AX33[x.ax][0]} ${REP33[i][0]}–${REP33[i][1]} · 👥 trust${i>=2?" · 🎁 ×"+(1+(i>=3)+(i>=5)):""}`,
-				money(p),lk?`<span class="pill lock">🔒 ${esc(lk)}</span>`:x.old?`<button class="buy ${can?"g":"r"}" data-aplan="${x.id}">PLAN</button>`:`<button class="buy ${can?"g":"r"}" data-p33="${x.id.slice(3)}">${x.mode==="party"?"HOST":"GO"}</button>`];});
-		return `<details class="lb33" data-lv33="${i}"><summary><span class="li33">${L[0]}</span><b>${L[1]}</b><span>${L[3]>1e14?"from "+money(L[2]):money(L[2])+" – "+money(L[3])}</span><em>${R.length}</em></summary>${R.length?T(["Activity","Who","Rewards","Price",""],rows):"<p>Nothing here with these filters.</p>"}</details>`;}).join("")}</div>`;
-	if(V.hosted.length)h+=`<details class="lb33"><summary><span class="li33">📜</span><b>Recent nights</b><em>${V.hosted.length}</em></summary>${T(["Date","Night","Level","With"],V.hosted.slice(0,40).map(x=>{const a=a33(x[1]);return [fmtDate(x[0]),esc(a?a.n:x[1]),LV33[x[2]][0]+" "+LV33[x[2]][1],x[3].slice(0,6).map(n=>`<span class="pn24" data-p24="${esc(n)}">${esc(short22(n))}</span>`).join(", ")+(x[3].length>6?" …":"")];}))}</details>`;
-	return h;}
-function actBind33(){$$("[data-af33]").forEach(b=>b.onclick=()=>{const [k,v]=b.dataset.af33.split("|");G.ui.af33[k]=v;renderPage(curTab33());});$$("[data-p33]").forEach(b=>b.onclick=()=>plan33(b.dataset.p33));$$("[data-aplan]").forEach(b=>b.onclick=()=>openActPlan(b.dataset.aplan));
-	const q=$("#aq33");if(q){let t=0;q.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{G.ui.aq33=q.value;renderPage(curTab33());const n=$("#aq33");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length);}if(G.ui.aq33)$$("details.lb33").forEach(d=>d.open=true);},300);};}
-	if(G.ui.aq33)$$("details.lb33").forEach(d=>d.open=true);}
-function curTab33(){return G.ui.tab||"rep";}
-extPage26("crew","Activities",actPage33,actBind33);
 TUTOR["crew|Activities"]=TUTOR["rep|Activities"]="Nights out in six price levels: open a level to see its activities.\nSolo, random company, chosen guests or a party Luis hosts (an open party brings strangers). Higher levels bring more name and bigger rewards.\nTip: take a neutral friend out a few times before you talk them into the business.";
 
 /* =================================================================================================
@@ -14099,10 +14075,6 @@ function showDinner33(){const V=G.v33,D=V.din;if(!D)return;const m=$("#modal");i
 		${todoHtml33(true)}</div><div class="foot"><span>${plates26().filter(p=>p[5]).map(p=>p[0]+" "+p[1]).join(" · ")||"All quiet on the four plates."}</span><button class="btn" id="alClose">Close</button></div></div>`;
 	m.classList.add("on");$("#alClose").onclick=()=>{m.classList.remove("on");if(was)play();};$$("#modal [data-td33]").forEach(b=>b.onclick=()=>{todoAct33(b.dataset.td33);m.classList.remove("on");showDinner33();});prof24Scan&&prof24Scan(m);}
 /* the Dinner section: the plates, the last dinner's talk and the to-do list */
-const _dpg33=dinnerPage26;
-extPage26("crew","Dinner",()=>{const D=G.v33.din;let h=_dpg33();h+=todoHtml33(false);
-	if(D)h+=`<details class="lb33"><summary><span class="li33">🗣️</span><b>Last dinner's talk — ${fmtDate(D.d)}</b><em>${D.lines.length}</em></summary><div class="rm33">${D.lines.map(([n,tp,t])=>`<p><b data-p24="${esc(n)}" class="pn24">${esc(first22(n))}</b>: “${esc(t)}”</p>`).join("")}${(D.tip||[]).map(t=>`<p class="tip33">${t}</p>`).join("")}</div><p><button class="btn" data-dshow33="1">🍝 Open the dinner again</button></p></details>`;
-	return h;},()=>{$$("[data-dn26]").forEach(b=>b.onclick=()=>{const [a,s]=b.dataset.dn26.split("|");manage(a,s);});$$("#v-crew [data-td33]").forEach(b=>b.onclick=()=>todoAct33(b.dataset.td33));$$("[data-dshow33]").forEach(b=>b.onclick=()=>showDinner33());});
 const _tl33=TILE26["crew|Dinner"];TILE26["crew|Dinner"]=()=>{const n=G.v33?G.v33.todo.filter(t=>!t.done&&!t.miss).length:0;if(n)return [n+" asks open",false,"the family's to-do list"];return _tl33();};
 
 /* =================================================================================================
@@ -17636,21 +17608,6 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 /* =====================================================================
    4. THE FLEET PAGE — provider groups, the place filter, the market
    ===================================================================== */
-function fleetPage43(){const U=used43(),FL=(G.fleet||[]).filter(f=>VBY[f.v]),loc=f=>({dist:dist43(bld43(f.g))}),L=FL.filter(f=>fPass37(f37("fleet43"),loc(f))),by={};GRP43.forEach(x=>by[x[0]]=[]);L.forEach(f=>by[grp43(f,U)].push(f));
-	const open=G.ui.g43&&by[G.ui.g43]?G.ui.g43:(GRP43.find(x=>by[x[0]].length)||GRP43[0])[0],G0=GRP43.find(x=>x[0]===open);
-	const mo=L.filter(f=>f.v!=="civic").reduce((s,f)=>s+v10FleetMonthly(f),0),st=L.filter(f=>spotOf43(f)==="street").length;
-	let h=head10("logistics","Logistics","Every vehicle by the job it does. Pick a group, click a vehicle to change it, ＋ to buy one for that job.");
-	h+=sum10([card10("🚘","Vehicles",L.length),card10("🛣️","On a route",L.filter(f=>f.to43&&f.to43!=="crew").length),card10("🛵","Crew work",by.crew.length),card10("💤","Idle",by.idle.length,by.idle.length?"bad":""),card10("🅿️","On the street",st,st?"bad":""),card10("💵","Upkeep + hired crew / month",money(mo),"bad"),card10("📦","Moved a month",num(L.reduce((s,f)=>s+kgOf43(f),0))+" kg")]);
-	h+=fBar37("fleet43",FL.map(loc)).replace("where the trap house stands","where the vehicle is parked").replace("how many houses stand there","how many vehicles are parked there");
-	h+=`<div class="gt43">${GRP43.map(([k,ic,n,d])=>`<button class="gtb43 ${k===open?"on":""} ${by[k].length?"":"emp"}" data-gt43="${k}"><i>${ic}</i><b>${n}</b><span>${d}</span><em>${by[k].length}</em></button>`).join("")}</div>`;
-	h+=`<div class="gl43"><h3>${G0[1]} ${G0[2]} · ${num(by[open].reduce((s,f)=>s+kgOf43(f),0))} kg a month</h3><div class="vl43">${by[open].map(card43).join("")}<div class="vc43 add" data-pick43="|${open}"><i>➕</i><div><b>Buy for this job</b><span>${esc(G0[3])}</span></div></div></div></div>`;
-	const tab=G.ui.mk43||"car";
-	h+=`<h3 style="margin-top:16px">🛒 The market</h3><div class="v9filt">${SUB43.map(([s,ic,n])=>`<button class="btn ${s===tab?"gold":"ghost"}" data-mk43="${s}">${ic} ${n} <span>${V10V.filter(v=>!v.hidden&&sub43(v)===s).length}</span></button>`).join("")}</div>`+mkt43(tab,"","");
-	return h;}
-function fleetBind43(){const v=$("#v-logistics");if(!v)return;fBind37("logistics");
-	v.querySelectorAll("[data-gt43]").forEach(b=>b.onclick=()=>{G.ui.g43=b.dataset.gt43;renderPage("logistics");});
-	v.querySelectorAll("[data-mk43]").forEach(b=>b.onclick=()=>{G.ui.mk43=b.dataset.mk43;renderPage("logistics");});}
-extPage26("logistics","Fleet",fleetPage43,fleetBind43);
 TUTOR["logistics|Fleet"]="Your vehicles grouped by the job they do: crew providers (street crews, runners, cash runs), trap-house providers (warehouse → trap), warehouse providers (lab → warehouse), lab providers (farm → lab), raw cargo (farm → warehouse → lab overseas), shipping home and idle.\nClick a vehicle for its window: where it is parked (street, garage, yard, dock or airstrip), where it delivers, travel time, trips and kg a month, the crew in its seats. ＋ buys one for that job; the market below has seven type tabs, bikes to planes.\nTip: cars on the street are searched and stolen now and then — a garage is cheap insurance.";
 /* the building file: one Parking row with every space, the vehicles in it and ＋ */
 function park43(o){const S=spots43(o),out=[];Object.keys(SPOT43).forEach(k=>{const s=S[k],add=canAdd43(o,k),pd=G.v43.pend.filter(p=>p.o===o.id&&p.k===k).length;if(!s.cap&&!add&&!pd)return;
@@ -18789,7 +18746,7 @@ function heartsPage44(){const V=G.v44,F=G.ui.hf44||"all",C=circle44();if(!V.hhIn
 	if(F==="tr")h+=`<h3>🧬 The 40 traits ${ii("25 good and 15 bad, levels I–III (some stop at I or II). They add to the skills and decide who likes whom. Children inherit them through the bone dice.")}</h3>`+T(["Trait","Kind","Up to","Skills a level","Clashes with","Gets on with","In the family"],TR44.map(T=>{const cl=CL44.filter(p=>p.includes(T[0])).map(p=>p[0]===T[0]?p[1]:p[0]),lk=LK44.filter(p=>p.includes(T[0])).map(p=>p[0]===T[0]?p[1]:p[0]),fam=Object.values(G.fam22.p).filter(p=>p.dd==null&&tr44(p.n)[T[0]]).length;
 		return [`${T[1]} <b>${esc(T[2])}</b><br><span class="small">${esc(T[6])}</span>`,T[3]?`<span class="bad">bad</span>`:`<span class="good">good</span>`,ROM44[T[4]],Object.entries(T[5]).map(([s,v])=>{const S=SK32.find(x=>x[0]===s);return (S?S[1]+" ":"")+(v>0?"+":"")+v;}).join(" ")||"—",cl.map(x=>TRM44.get(x)[1]).join(" ")||"—",lk.map(x=>TRM44.get(x)[1]).join(" ")||"—",fam];}));
 	return h;}
-addSec26("crew","Luis & Family","Hearts");extPage26("crew","Hearts",heartsPage44,bind44);Object.assign(ICON26,{Hearts:"💞"});
+addSec26("crew","Luis & Family","Hearts");Object.assign(ICON26,{Hearts:"💞"});
 TILE26["crew|Hearts"]=()=>{const V=G.v44;if(!V)return [""];const o=V.mm&&V.mm.st==="open";return [Object.keys(V.dt).length+" 💞 · "+V.wed.length+" 📅",o,o?"Nonna has someone in mind":""];};
 
 /* ---------- the profile: traits, who they like, a small family tree, marry into our family ---------- */
@@ -19609,17 +19566,9 @@ function table46(o,k){const L=lead46(o),S=G.v46.side[k],s=sitSt46(o,k),rl=o.fac?
 		<div class="ov46"><div class="tr46">${L.map(x=>known46(x)?seat(x.n,"them",x.r,!!x.P):seat("????","them q",x.r)).join("")}</div><div class="tbl46"><span>🕯️ 🍷 🕯️</span></div>
 			<div class="tr46">${S.map(n=>n?seat(n,"us","",1):seat("","us e","an empty chair")).join("")}<span class="st46s pope"><i>👑</i><b>Luis</b><small>the head</small></span></div></div>
 		<div class="sdf46"><span class="small">${G.v46.sd[o.id]!=null?"Last: "+fmtDate(G.v46.sd[o.id],1):"Never sat down"}</span><button class="buy ${s[0]}" data-sd46="${esc(o.id)}" data-tip="${esc(s[1])}">🍷 SIT DOWN</button></div></div>`;}
-function sitPage46(){const TB=tables46(),F=G.ui.f46t||"g",all=G.crew.filter(n=>n!=="Luis Virelli"&&crewStatus(n)!=="dead"&&kind40(n,who24(n))!=="minor").sort();
-	let h=head10("missions","Missions","Sit-downs: one oval table per gang and per cartel. Their leaders stay ???? until we sit across from them (or a prisoner names them). Pick the four who sit for us — one set for the gangs, one for the cartels.");
-	const known=k=>TB[k].reduce((a,o)=>a+lead46(o).filter(known46).length,0),tot=k=>TB[k].length*4;
-	h+=sum10([card10("🔫","Gang tables",TB.g.length),card10("👑","Cartel tables",TB.c.length),card10("👁️","Gang leaders known",known("g")+" / "+tot("g")),card10("👁️","Cartel leaders known",known("c")+" / "+tot("c")),card10("🍷","Sit-downs",Object.keys(G.v46.sd).length),card10("💵","Cost each",money(V46.sitCost))]);
-	h+=`<div class="v9filt"><button class="btn ${F==="g"?"gold":"ghost"}" data-sf46="g">🔫 Gangs</button><button class="btn ${F==="c"?"gold":"ghost"}" data-sf46="c">👑 Cartels</button></div>`;
-	h+=`<h3>🪑 Who sits for us at the ${F==="g"?"gang":"cartel"} tables ${ii(TUTOR["missions|Sit-downs"])}</h3><div class="sds46">${[0,1,2,3].map(i=>`<select data-ss46="${F}|${i}"><option value="">— chair ${i+1} —</option>${all.map(n=>`<option ${G.v46.side[F][i]===n?"selected":""}>${esc(n)}</option>`).join("")}</select>`).join("")}</div>`;
-	h+=`<div class="sdg46">${TB[F].map(o=>table46(o,F)).join("")||`<p class="small">No table.</p>`}</div>`;return h;}
 function sitBind46(){v10Common("missions");const R=()=>renderPage("missions");$$("#v-missions [data-sf46]").forEach(b=>b.onclick=()=>{G.ui.f46t=b.dataset.sf46;R();});
 	$$("#v-missions [data-ss46]").forEach(s=>s.onchange=()=>{const [k,i]=s.dataset.ss46.split("|");do46("side",k,+i,s.value);R();});$$("#v-missions [data-sd46]").forEach(b=>b.onclick=()=>{do46("sit",b.dataset.sd46);R();});
 	$$("#v-missions [data-o34]").forEach(b=>b.onclick=()=>{try{org34(b.dataset.o34);}catch(e){}});}
-extPage26("missions","Sit-downs",sitPage46,sitBind46);
 
 /* ---------- 8. Crusader Kings choices when someone asks ---------- */
 function ckSt46(a,c){const V40_=G.v40,lt=v10HC("Underboss")||v10HC("Consigliere");
@@ -22858,8 +22807,6 @@ function rows65(){const out=[],seen=new Set();
 	CONTACTS.forEach(c=>{const n=c[0];if(seen.has(n))return;seen.add(n);out.push({n,k:"contact",c});});
 	try{wkRows32().forEach(r=>{if(!r.known||!r.n||seen.has(r.n))return;seen.add(r.n);out.push({n:r.n,k:"know",r});});}catch(e){console.warn("v65 wk",e);}
 	return out;}
-function pass65(r,U){if(U.k==="crew"){if(r.k!=="crew"&&r.k!=="inside")return false;}else if(U.k!=="all"&&r.k!==U.k)return false;
-	if(U.q){const q=U.q.toLowerCase(),tx=r.n+" "+(r.c?r.c[3]+" "+r.c[1]:"")+" "+(r.r?r.r.rk+" "+(r.r.sub||""):"");if(!tx.toLowerCase().includes(q))return false;}return true;}
 function det65(r){/* the two lines and the bar of one card, worked out only for the cards on screen */
 	const n=r.n;let role="",sub="",v=0,lab="";
 	if(r.k==="crew"||r.k==="inside"){let tt=[];try{tt=titles24(n)||[];}catch(e){}role=tt.length?tt[0][0]+" "+tt[0][1]:(G.made||{})[n]?"🩸 Made man":"Soldier";
@@ -22869,24 +22816,8 @@ function det65(r){/* the two lines and the bar of one card, worked out only for 
 	return {role,sub,v,lab};}
 const KC65={crew:"#6fbf8a",inside:"#e0574a",contact:"#e2c271",know:"#9a8fbf"};
 function card65(r){const d=det65(r);return `<div class="pc65" style="--kc:${KC65[r.k]}" data-p65="${esc(r.n)}">${av62(r.n,KC65[r.k])}<div class="tx65"><b>${esc(r.n)}</b><small>${esc(d.role)}</small><small>${esc(d.sub)}</small></div><span class="kd65">${PK65[r.k][0]} ${PK65[r.k][1]}</span>${op62(d.v,d.lab)}</div>`;}
-function plus65(U){const P={all:["Recruit new people","The Recruit Well fills each month; Recruit hires from it.","Recruit"],crew:["Recruit new people","The Recruit Well fills each month; Recruit hires from it.","Recruit"],inside:["Nobody else is inside","A lawyer on retainer gets our people out sooner.","Lawyers"],contact:["Meet new people","Host or attend a night: the guests you talk to become contacts.","Activities"],know:["Get to know more names","Nights out and the Sunday Mass put new names in the book.","Activities"]}[U.k];
-	return `<div class="pc65 add65" data-go65="${P[2]}"><span class="av62">＋</span><div class="tx65"><b>${P[0]}</b><small>${P[1]}</small><small>Opens ${P[2]}.</small></div></div>`;}
 function bar65(){const U=ui65(),sec=sec65(),view=sec==="Roster"?"cards":sec==="Wall"?"faces":"table",k=view==="table"?(Object.keys(PT65).find(x=>x!=="all"&&PT65[x]===sec)||U.k):U.k;
 	return `<div class="fb59a pb65"><span>KIND</span><select id="k65">${Object.keys(PK65).map(x=>`<option value="${x}" ${x===k?"selected":""}>${PK65[x][0]} ${PK65[x][1]}</option>`).join("")}</select><span>VIEW</span><select id="vw65">${[["cards","🪪 Cards"],["faces","🖼️ Faces (the Wall)"],["table","📋 Table"]].map(x=>`<option value="${x[0]}" ${x[0]===view?"selected":""}>${x[1]}</option>`).join("")}</select>${view==="cards"?`<input id="q65" type="search" placeholder="Search a name or a role…" value="${esc(U.q)}">`:""}<span class="sp59a"></span></div>`;}
-function rosterPage65(){const U=ui65(),A=rows65(),L=A.filter(r=>pass65(r,U)),cnt=k=>A.filter(r=>k==="all"?true:k==="crew"?(r.k==="crew"||r.k==="inside"):r.k===k).length;
-	let pool="";try{pool=v9Pool().filter(c=>!(G.hired||{})[c.id]).length;}catch(e){}
-	let h=head10("crew","Family & Crew","Everyone in one roster: pick a kind, search a name, click a card for the person page.");
-	h+=`<div class="v9sum sm65">${Object.keys(PK65).map(k=>`<div class="card ${U.k===k?"on65":""}" data-k65="${k}"><span class="muted small">${PK65[k][0]} ${PK65[k][1].toUpperCase()}</span><b class="${k==="inside"&&cnt(k)?"bad":""}">${num(cnt(k))}</b></div>`).join("")}<div class="card" data-go65="Recruit"><span class="muted small">📥 RECRUIT POOL</span><b>${pool}</b></div></div>`;
-	const show=L.slice(0,U.n);
-	h+=`<div class="pg65">${show.map(card65).join("")}${plus65(U)}</div>`;
-	h+=`<div class="ft65"><span>${num(show.length)} of ${num(L.length)} shown</span>${L.length>show.length?btn62("Show "+Math.min(V65.page,L.length-show.length)+" more","gd62","more65"):""}</div>`;
-	return h;}
-function rosterBind65(){const v=$("#v-crew");if(!v)return;const U=ui65();
-	v.querySelectorAll("[data-p65]").forEach(c=>c.onclick=()=>prof24(c.dataset.p65));
-	v.querySelectorAll("[data-k65]").forEach(c=>c.onclick=()=>{U.k=c.dataset.k65;U.n=V65.page;renderPage("crew");});
-	const q=v.querySelector("#q65");if(q)q.onchange=()=>{U.q=q.value.trim();U.n=V65.page;renderPage("crew");};
-	const m=v.querySelector("#more65");if(m)m.onclick=()=>{U.n+=V65.page;renderPage("crew");};}
-extPage26("crew","Roster",rosterPage65,rosterBind65);
 TILE26["crew|Roster"]=()=>[""];
 /* a tile is red only when it needs the player: the made men count was read as "hot" */
 TILE26["crew|Made Men"]=()=>[Object.keys(G.made||{}).filter(n=>G.crew.includes(n)).length+" sworn"];
@@ -22901,12 +22832,6 @@ function events65(){const t=Math.floor(G.t),E=[];let mass=0;
 	try{(G.v43b.trips||[]).forEach(x=>{if(x.st==="set"||x.st==="on")E.push({d:x.day,ic:x.ic||"🧳",t:x.n,s:(x.st==="on"?"Away until "+fmtDate(x.day+x.len-1,1):"Booked")+" — "+(x.who||[]).length+" going",lv:x.st==="on"?"hot":"wat",go:x.k==="voy"?"rep:Voyages":"rep:Trips"});});}catch(e){}
 	try{(G.v44.wed||[]).forEach(w=>E.push({d:w.day,ic:"💒",t:"Wedding: "+short22(w.a)+" & "+short22(w.b),s:"The family gathers; the two households become one.",lv:"gold",go:"Hearts"}));}catch(e){}
 	return E.filter(e=>e.d>=t-30).sort((a,b)=>a.d-b.d);}
-function calPage65(){const E=events65(),t=Math.floor(G.t),n=k=>E.filter(e=>e.ic===k).length;
-	let h=head10("crew","Family & Crew","The family's calendar: what is booked and what comes by itself in the next "+V65.days+" days.");
-	h+=sum10([card10("📅","COMING UP",E.length),card10("🎭","NIGHTS BOOKED",n("🎭")),card10("🧳","TRIPS & VOYAGES",E.filter(e=>/^rep:/.test(e.go)).length),card10("💒","WEDDINGS",n("💒")),card10("🍝","NEXT DINNER",(E.find(e=>e.ic==="🍝")||{d:null}).d!=null?fmtDate(E.find(e=>e.ic==="🍝").d,1):"—")]);
-	h+=`<div class="cal65">${E.map(e=>li62({ic:e.ic,t:esc(e.t),s:esc(e.s),v:e.d<=t?"today":fmtDate(e.d,1)+" · in "+(e.d-t)+" d",lv:e.lv,attr:e.go?`data-go65="${esc(e.go)}"`:""})).join("")}`;
-	h+=li62({ic:"＋",t:"Plan a night",s:"Host or attend an activity: it builds your name in a place and brings new contacts.",lv:"gold",attr:`data-go65="Activities"`})+li62({ic:"＋",t:"Book a trip",s:"Send the family or the crew on vacation; loyalty and mood rise.",lv:"gold",attr:`data-go65="rep:Trips"`})+`</div>`;return h;}
-extPage26("crew","Calendar",calPage65,()=>{});
 TILE26["crew|Calendar"]=()=>{try{const E=events65(),t=Math.floor(G.t),k=E.filter(e=>e.d-t<=7).length;return [k+" this week",false,"the coming week"];}catch(e){return [""];}};
 
 /* ---- the page: the People bar, and every click of the new parts ---- */
@@ -25310,7 +25235,6 @@ const V81={mcTalk:3,          /* days until a club answers after a good sit-down
 	lane:14,                  /* pairs a Hearts lane shows before "＋ n" */
 	calW:76,                  /* the date box right of the crests, in pixels */
 	chips:9};                 /* crews a type row shows before "＋ n" on the Street Crews page */
-function ui81(k,d){G.ui[k]=G.ui[k]||d;return G.ui[k];}
 
 /* ---------- 1. the sub-tabs: Family · La Cattedrale · Bone 17 · People · Recruiting · Social life; Quests & Asks move to Missions ---------- */
 ORG65.catt.splice(0,ORG65.catt.length,"Organigram","Capos","Made Men");
@@ -25892,7 +25816,7 @@ TUTOR["missions|Quests"]="Quests and Asks & Tasks in one place (they moved here 
    The Plug (cartels) · Deal Book (gangs and clubs) · Trade Deals in Finances with fixed terms and the negotiation bar, Affiliates and Gang Crews in Recruiting,
    People by rank boxes, recruits by place, Hired tabs, the activity sheet =====
    Owner (Session 35), thirteen pictures. State G.v82 (v82Fix): done {org: deals run to their end}, tb {org:{until,why}} tables closed, fav {org: favours and their cool-downs},
-   rel {org: the relation of an organisation that is no faction}, ms, seq, log. The deals themselves stay in G.v36 (off / ord) with term, end, mt, taste, ask. Numbers [PROPOSED]: V82. */
+   rel {org: the relation of an organisation that is no faction}, ms, seq, log. The deals themselves stay in G.v36 (off / ord) with term, end, mt, taste, ask. Numbers [DECIDED, Session 37]: V82. */
 const V82={rung:[15,30,60,120,250,500,1000,2000,5000],   /* a cartel's deal size in kg, rung by rung (15 kg → 5 tons) */
 	rungRep:[0,100,250,400,550,700,850,950,1000],            /* the Underworld name a rung needs (earned −1000…1000) */
 	plugRep:60,                 /* cartels do not answer below this Underworld name, unless a contact or a friendly gang opens the door */
@@ -26081,7 +26005,7 @@ function boardPage82(){const by=links82(),C=rows39().filter(o=>cat39(o)==="carte
 	let h=head10("under","Underworld","Who answers to whom. Pick a cartel on the left: the board shows the gangs and the clubs tied to it.");
 	h+=`<div class="cb82 fill79" data-fill79="cb82"><div class="cl82"><div class="lh74">🌐 The cartels</div><div class="cs82">${C.map(c=>{const F=FAC[c.o.id]||{};return `<button class="cc82${c.o.id===sel?" on":""}" data-cb82="${esc(c.o.id)}"><i>${c.o.em||"🌐"}</i><b>${esc(c.o.n)}</b><small>T${c.o.tier||"—"}${F.origin?" · "+esc(F.origin):""}</small><u>${c.n}</u></button>`;}).join("")}
 		<button class="cc82 us${sel==="bone17"?" on":""}" data-cb82="bone17"><i>🦴</i><b>Bone 17</b><small>who buys from us</small><u>${us}</u></button></div></div>
-		<div class="cv82"><div class="bd82"></div><div class="lg82b"><span class="t1">━ answers to</span><span class="t2">╍ supplied by [PROPOSED]</span><span class="t3">━ buys from Bone 17</span><span>click a card for the file</span></div></div></div>`;return h;}
+		<div class="cv82"><div class="bd82"></div><div class="lg82b"><span class="t1">━ answers to</span><span class="t2">╍ supplied by</span><span class="t3">━ buys from Bone 17</span><span>click a card for the file</span></div></div></div>`;return h;}
 function boardDraw82(p){const box=p.querySelector(".bd82");if(!box)return;const sel=G.ui.cb82,W=Math.max(600,box.clientWidth),H=Math.max(300,box.clientHeight),N=board82(sel),S=sel==="bone17"?{n:"Bone 17 — they buy from us",em:"🦴"}:org34o(sel)||{n:sel,em:"🌐"},SF=FAC[sel]||{};
 	const L1=N.filter(n=>n.lv===1),L2=N.filter(n=>n.lv===2),hub=L1.filter(n=>L2.some(x=>x.up===n.o.id)),leaf=L1.filter(n=>!hub.includes(n)),rest=leaf.concat(L2);
 	/* two bands: on top the ones tied straight to the cartel, below the ones that have gangs of their own with those gangs to their right */
@@ -26198,7 +26122,7 @@ function sheet82(id){const m=$("#modal");
 		h+=row("💵 Payment","Cash only. A buy needs the money on the 1st; a sale needs the product in the stash. Two missed months end the deal.");
 		h+=`</div><div class="nb82">`;
 		if(!isO){const c=chance82(o,o._kg,o._pp,o._tm),tot=Math.round(o._kg*o._pp),ship=far36(o)?SHIP36*o._kg:0,mine=o.side==="buy"?o._pp<o.p0:o._pp>o.p0;
-			h+=`<div class="bar82"><label>💲 PRICE <b id="pv82">${money(o._pp)} / ${u}</b> ${ii("Slide towards YOUR side to ask for a better price. Their own price is always a yes. Every 5% your way is as hard as one old haggle round: your Underworld name, your name in their city, clean months with them, Luis's negotiating skill and a longer term all help. A no costs one of "+V82.rounds+" rounds; at the last no they walk. [PROPOSED]")}</label>
+			h+=`<div class="bar82"><label>💲 PRICE <b id="pv82">${money(o._pp)} / ${u}</b> ${ii("Slide towards YOUR side to ask for a better price. Their own price is always a yes. Every 5% your way is as hard as one old haggle round: your Underworld name, your name in their city, clean months with them, Luis's negotiating skill and a longer term all help. A no costs one of "+V82.rounds+" rounds; at the last no they walk.")}</label>
 				<div class="sl82"><span>${o.side==="buy"?"YOU "+money(lo):"THEM "+money(lo)}</span><input type="range" id="pp82" min="${lo}" max="${hi}" step="100" value="${o._pp}"><span>${o.side==="buy"?"THEM "+money(hi):"YOU "+money(hi)}</span></div><div class="tk82" style="--p:${((o.p0-lo)/(hi-lo)*100).toFixed(1)}%"><i></i><u>their price ${money(o.p0)}</u></div></div>`;
 			h+=`<div class="bar82"><label>⚖️ KILOS A MONTH <b id="kv36">${num(o._kg)} ${u}</b></label><div class="sl82"><span>${num(o.min)}</span><input type="range" id="kg36" min="${o.min}" max="${o.scale}" step="1" value="${o._kg}" ${o.min===o.scale?"disabled":""}><span>${num(o.scale)}</span></div></div>`;
 			h+=`<div class="bar82"><label>📅 END DATE <b id="ev82">${fmtDate(firstAfter82(G.t,o.taste?1:o._tm),1)}</b></label><div class="tm82">${o.taste?`<span class="pill">one delivery — a taste</span>`:V82.terms.map(t=>`<button class="sg62 ${o._tm===t?"on":""}" data-tm82="${t}">${t} months</button>`).join("")}</div></div>`;
@@ -26265,7 +26189,7 @@ function plugPage82(){const D=dl24(),day=Math.floor(G.t),S=[...orgs34().values()
 	h+=sum10([card10("🌐","Cartels that answer",openN+" / "+S.length),card10("🪜","Your rung",(V82.rung[top]>=1000?V82.rung[top]/1000+" t":V82.rung[top]+" kg")+" a month"),card10("🔁","Deals running",ords.length+led.length),card10("🛒","Buying a month",money(ords.filter(o=>o.side==="buy").reduce((s,o)=>s-o.kg*price36(o,o.kg),0)),ords.some(o=>o.side==="buy")?"bad":""),card10("💰","Selling a month",money(ords.filter(o=>o.side==="sell").reduce((s,o)=>s+o.kg*price36(o,o.kg),0)),ords.some(o=>o.side==="sell")?"ok":""),card10("💵","Cash owed",money(owed),owed?"bad":"")]);
 	h+=`<div class="pi82 top71"><div class="pi82t"><b>📒 WHAT IS THE PLUG?</b><p>The Plug is your line to the source: the <b>cartels</b>. They deal in <b>bulk only</b> — a first deal is ${V82.rung[0]} kg a month. Every deal you see through to its <b>end date</b> moves you one rung up, as far as your Underworld name carries. They sell you product; once the research for a <b>designer drug</b> is done they also buy it from you — and nothing else${des.length?"":" (not done yet)"}. When a deal ends they come back to the table with a bigger ask. Gangs and motor clubs deal small: that is the <a class="lnk" data-go82="fin|Deal Book">Deal Book</a>.</p></div>
 		<div class="pi82l"><span>THE LADDER · KG A MONTH</span><div class="ld82 big">${V82.rung.map((kg,i)=>`<i class="${i<top?"dn":i===top?"on":i>rungCap82()?"lk":""}" data-tip="${esc((kg>=1000?kg/1000+" tons":kg+" kg")+" a month · needs Underworld name "+V82.rungRep[i]+" and "+i+" deal"+(i===1?"":"s")+" seen through with that cartel")}">${kg>=1000?kg/1000+"t":kg}<small>${V82.rungRep[i]}</small></i>`).join("")}</div><span class="pi82s">the small number is the Underworld name a rung needs · yours: ${Math.round(repUnder().earned||0)}</span></div></div>`;
-	h+=`<h3>🌐 The cartels <span class="small">(${S.length})</span> ${ii("A cartel answers once your Underworld name reaches "+V82.plugRep+", or sooner through a cartel contact you met, a gang of theirs at relation 50, or a relation of 10 with them. ASK FOR A DEAL writes an offer at once: you pick the product, the purity and the kilos, then bargain over the price with the bar. [PROPOSED]")}</h3><div class="pg82">${S.map(o=>{const ok=ok82(o,"buy"),v=relOf(o.id),w=relW62(v),n1=offs.filter(x=>x.org===o.id).length,n2=ords.filter(x=>x.org===o.id).length+led.filter(d=>d.sup===o.id).length,F=FAC[o.id]||{};
+	h+=`<h3>🌐 The cartels <span class="small">(${S.length})</span> ${ii("A cartel answers once your Underworld name reaches "+V82.plugRep+", or sooner through a cartel contact you met, a gang of theirs at relation 50, or a relation of 10 with them. ASK FOR A DEAL writes an offer at once: you pick the product, the purity and the kilos, then bargain over the price with the bar.")}</h3><div class="pg82">${S.map(o=>{const ok=ok82(o,"buy"),v=relOf(o.id),w=relW62(v),n1=offs.filter(x=>x.org===o.id).length,n2=ords.filter(x=>x.org===o.id).length+led.filter(d=>d.sup===o.id).length,F=FAC[o.id]||{};
 		return `<div class="pc82${ok?"":" lk"}"><button class="rh82" data-o34="${esc(o.id)}"><i class="em82">${o.em||"🌐"}</i><span class="tx82"><b>${esc(o.n)}</b><small>T${o.tier||"—"} · ${esc(F.origin||"")} · ${goods82(o,"buy").map(p=>esc(pn36(p))).join(", ")}</small></span><u class="rl82 ${w[1]}">${w[0]} ${v>0?"+":""}${Math.round(v)}</u></button>
 			${ladder82(o.id)}<div class="pl82">${ok?`<b>${done82(o.id)}</b> deal${done82(o.id)===1?"":"s"} done · <b>${n2}</b> running · <b>${n1}</b> on the table`:`🔒 ${esc(why82(o))}`}</div>
 			<div class="rf82">${btn62("📝 ASK A DEAL",ok?"gd62":"rd62","",`data-ask82="${esc(o.id)}"`)}${btn62("🍷 TABLE","","",`data-rm82go="The Table|${esc(o.id)}"`)}</div></div>`;}).join("")}</div>`;
@@ -26282,7 +26206,7 @@ function dealPage82(){const V=G.v36,D=dl24(),U=G.ui.db82=G.ui.db82||{s:"all",p:"
 	h+=`<div class="sgs62 rf82b"><span class="so72k">SHOW</span>${[["all","All"],["buy","🛒 Buy"],["sell","💰 Sell"]].map(([k,l])=>`<button class="sg62 ${U.s===k?"on":""}" data-f82="${k}">${l} <i>${all.concat(tel0).filter(o=>k==="all"||o.side===k).length}</i></button>`).join("")}
 		<span class="so72k">PRODUCT</span><button class="sg62 ${U.p==="all"?"on":""}" data-fp82="all">Every product</button>${prods.map(p=>`<button class="sg62 ${U.p===p?"on":""}" data-fp82="${p}">${PI74[p]||"💊"} ${esc(pn36(p))}</button>`).join("")}
 		${des.length?"":`<span class="pill lock" data-tip="Gangs, clubs and cartels buy one thing from you: a designer drug (Queens Powder, Gold Rocks, Liquid Gold). Finish its discovery research in Operations › Farms & Labs › Research and SELL offers start to come.">🔒 SELL opens with the designer-drug research</span>`}</div>`;
-	h+=`<h3>📒 Offers <span class="small">(${offs.length})</span> ${ii("Offers come in by themselves, the small gangs first. 🧪 A taste is 1 kg, once: do it clean and they come back with a real monthly deal — 3, then 6, 12, 25 and up to 50 kg a month as the deals done with them add up (more for the big gangs). ⏰ marks a deal that reached its end date and is back at the table. OPEN shows the sheet: bargain over the price with the bar, set the kilos and the end date. [PROPOSED]")}</h3>`+(offs.length?T(OFFH82,offs.sort((a,b)=>(b.ask||0)-(a.ask||0)||(a.taste||0)-(b.taste||0)).map(offRow82)):`<p class="em82p">${all.length?"No offer matches the filter.":"The book is empty for now — offers come in every few days."}</p>`);
+	h+=`<h3>📒 Offers <span class="small">(${offs.length})</span> ${ii("Offers come in by themselves, the small gangs first. 🧪 A taste is 1 kg, once: do it clean and they come back with a real monthly deal — 3, then 6, 12, 25 and up to 50 kg a month as the deals done with them add up (more for the big gangs). ⏰ marks a deal that reached its end date and is back at the table. OPEN shows the sheet: bargain over the price with the bar, set the kilos and the end date.")}</h3>`+(offs.length?T(OFFH82,offs.sort((a,b)=>(b.ask||0)-(a.ask||0)||(a.taste||0)-(b.taste||0)).map(offRow82)):`<p class="em82p">${all.length?"No offer matches the filter.":"The book is empty for now — offers come in every few days."}</p>`);
 	if(tel.length)h+=`<h3>📨 Telegrams from people we know <span class="small">(${tel.length})</span> ${ii("The crews behind your own people (Adri's Italians, the Dominican crew, Florencia 13, White Fence, 18th Street) wire an offer every month. The product is fronted: you get it now and pay by the date on the card. Late, and the debt climbs their ladder.")}</h3><div class="tel25g">${tel.map(telegram25).join("")}</div>`;
 	h+=`<h3>🔁 Running <span class="small">(${ords.length+led.length})</span> ${ii("Every deal runs on the 1st until its end date; then its people come back to the table with a new ask. Two missed months end a deal and cost the relation.")}</h3>`+(ords.length?T(ORDH82,ords.map(ordRow82)):"")+(led.length?`<div class="lg25g">${led.map(ledgerCard25).join("")}</div>`:"")+(!ords.length&&!led.length?`<p class="em82p">No deal runs with a gang or a club.</p>`:"");
 	h+=road82();
@@ -26393,7 +26317,7 @@ function gangCrewPage82(){const all=streetCrews39(),Gs=gangs82(all),U=G.ui;if(!G
 	h+=sum10([card10("🔫","Crews on offer",num(all.length)),card10("🏚️","Gangs",Gs.length),card10("🪑","Open seats in our houses",open,open?"ok":"bad"),card10("🔄","Gang crews with us",ours.length),card10("💊","Our own corner crews",G.sc24.crews.length-ours.length),card10("✂️","They keep",Math.round(V82.gcKeep*100)+"% (ours "+Math.round(V82.ownKeep*100)+"%)","ok")]);
 	const D=U.gd82||"",L=g?g.L.slice().sort((a,b)=>(a.dist===D?0:1)-(b.dist===D?0:1)||(a.cd?1:0)-(b.cd?1:0)||b.chB-a.chB||a.lvl-b.lvl):[];
 	h+=`<div class="tri82 fill79" data-fill79="tri82">${glist82(Gs,U.gc82,"data-gc82",`🔫 GANGS WITH CREWS TO SPARE ${ii("The smallest gangs come first: they give a crew up soonest. The number is how many of their crews stand on a corner in Los Angeles; the % is your best chance with them.")}`)}
-		<div class="tm82b"><div class="th82">${g?`${gem82(g.f)} <b data-o34="${esc(g.f)}" class="ch34">${esc(gName30(g.f))}</b> · ${L.length} crew${L.length===1?"":"s"} to put on a corner${D&&L.some(c=>c.dist===D)?` · 📍 ${esc(dn37(D))} first`:""} ${ii("HIRE: a one-off price; the chance rises with your relation to the gang and your Underworld name. LEAN: your street power there at half of theirs, or Fear 25. A yes seats their Boss as the hustler of a crew in the house you chose (or the nearest open seat), with four dealers and a lookout of ours; the corner is ours. They count as a crew of that house in The Flow: the same kilos, the same runner, the same experience and levels. A gang crew keeps "+Math.round(V82.gcKeep*100)+"% of the gross where our own keep "+Math.round(V82.ownKeep*100)+"% — but it goes back to its gang when your relation with that gang falls to "+V82.gcLeave+". A no: "+V39.cd+" days before that crew listens again. [PROPOSED]")}`:"No crew on offer."}
+		<div class="tm82b"><div class="th82">${g?`${gem82(g.f)} <b data-o34="${esc(g.f)}" class="ch34">${esc(gName30(g.f))}</b> · ${L.length} crew${L.length===1?"":"s"} to put on a corner${D&&L.some(c=>c.dist===D)?` · 📍 ${esc(dn37(D))} first`:""} ${ii("HIRE: a one-off price; the chance rises with your relation to the gang and your Underworld name. LEAN: your street power there at half of theirs, or Fear 25. A yes seats their Boss as the hustler of a crew in the house you chose (or the nearest open seat), with four dealers and a lookout of ours; the corner is ours. They count as a crew of that house in The Flow: the same kilos, the same runner, the same experience and levels. A gang crew keeps "+Math.round(V82.gcKeep*100)+"% of the gross where our own keep "+Math.round(V82.ownKeep*100)+"% — but it goes back to its gang when your relation with that gang falls to "+V82.gcLeave+". A no: "+V39.cd+" days before that crew listens again.")}`:"No crew on offer."}
 			<label class="sl77"><select data-h39="1"><option value="">🪑 Seat: the nearest open seat</option>${H.map(x=>`<option value="${esc(x.o.id)}" ${G.ui.h39===x.o.id?"selected":""}>🏠 ${esc(nm29(x.o))} — ${x.free} open</option>`).join("")}</select></label></div>
 			${!H.length?`<p class="mg36">🔒 No open seat in our trap houses — build one or give a house more room (⬆ Hidden walls / Back rooms).</p>`:""}
 			<div class="tg82">${L.map(c=>`<div class="gk82 ${c.cd?"cd":""} ${c.dist===D?"here":""}" data-tip="${esc(c.boss+" — "+c.dn+" · level "+c.lvl+" · "+num(c.kg,1)+" kg a week · "+money(c.price))}"><div class="gkh"><i>${gem82(c.f)}</i><span><b>${esc(short22(c.boss))}</b><small>Boss · 📍 ${esc(c.dn)}</small></span>${lvIc82(c.prod,c.lvl)}</div>
@@ -26428,11 +26352,11 @@ function affPage82(){const all=cands30(),Gs=gangs82(all),U=G.ui,A=G.v30.aff;if(!
 	h+=sum10([card10("🤝","Affiliate sets",A.length),card10("👥","Their men",num(A.reduce((s,a)=>s+a.mem,0))),card10("💪","Free as muscle",A.filter(a=>affSt82(a)[1]==="g").length,"ok"),card10("⚔️","At war",A.filter(a=>busy39(a)==="war").length),card10("💵","Retainer a month",money(A.reduce((s,a)=>s+fee39(a),0)),A.length?"bad":""),card10("💰","Our cut last month",money(Math.round(A.reduce((s,a)=>s+a.lm,0)*AFF30.cut)))]);
 	const L=g?g.L.slice().sort((a,b)=>(a.cd?1:0)-(b.cd?1:0)||a.men-b.men||b.chB-a.chB):[];
 	h+=`<div class="tri82 fill79" data-fill79="tri82">${glist82(Gs,U.af82,"data-af82",`🤝 GANGS THAT WOULD SHARE A SET ${ii("The smallest gangs come first: they share a set soonest. The number is how many of their sets you can still flip (Los Angeles and the cities you opened); the % is your best chance with them.")}`)}
-		<div class="tm82b"><div class="th82">${g?`${gem82(g.f)} <b ${FAC[g.f]?`data-o34="${esc(g.f)}" class="ch34"`:""}>${esc(gName30(g.f))}</b> · ${L.length} set${L.length===1?"":"s"} to flip ${ii("BUY: money and their goodwill — the chance rises with your relation to the gang and your Underworld name. LEAN: your street power in the district (60% of theirs) or Fear 30. A no means a month before you can try that set again. Each flip takes 30% of what the gang has left there, up to four sets. A set keeps its colours: it takes up to its load from your stash every week and pays you "+Math.round(AFF30.cut*100)+"% of what it sells; it costs a retainer of "+money(V39.fee)+" a month per "+V39.set+" men. [PROPOSED]")}`:"No set to flip."}</div>
+		<div class="tm82b"><div class="th82">${g?`${gem82(g.f)} <b ${FAC[g.f]?`data-o34="${esc(g.f)}" class="ch34"`:""}>${esc(gName30(g.f))}</b> · ${L.length} set${L.length===1?"":"s"} to flip ${ii("BUY: money and their goodwill — the chance rises with your relation to the gang and your Underworld name. LEAN: your street power in the district (60% of theirs) or Fear 30. A no means a month before you can try that set again. Each flip takes 30% of what the gang has left there, up to four sets. A set keeps its colours: it takes up to its load from your stash every week and pays you "+Math.round(AFF30.cut*100)+"% of what it sells; it costs a retainer of "+money(V39.fee)+" a month per "+V39.set+" men.")}`:"No set to flip."}</div>
 			<div class="tg82">${L.map(c=>{const k=Math.max(1,Math.floor(c.men/V39.set));return `<div class="gk82 ${c.cd?"cd":""}"><div class="gkh"><i style="color:${gCol30(c.f)}">●</i><span><b>📍 ${esc(place30(c.dist))}</b><small>${c.n?c.n+" set"+(c.n>1?"s":"")+" already gone":"their strength "+num(c.p,1)}</small></span></div>
 				<div class="gkl"><span>👥 ${c.men} men</span><span>💪 ${k} × ${V39.set} muscle</span><span>💵 ${money(k*V39.fee)} / mo</span><span>🏷️ ${money(c.price)}</span></div>
 				<div class="gkf">${c.cd?`<span class="pill lock">⏳ they said no — later</span>`:`<button class="buy ${cash>=c.price?"g":"r"}" data-fl30="${esc(c.key)}|buy">BUY · ${c.chB}%</button><button class="buy ${c.canL?"g":"r"}" data-fl30="${esc(c.key)}|lean">LEAN · ${c.canL?c.chL+"%":"🔒"}</button>`}</div></div>`;}).join("")}</div></div>
-		<div class="tr82b"><div class="th82">💪 OUR AFFILIATES — THE MUSCLE <span class="small">(${A.length})</span> ${ii("Click a set to use it: ⚔️ send it to a street war (it fights for the side you back), 🎯 take it on a hit (raid, fire, drive-by, kidnapping, kill: it stands ticked in the planner and lowers the risk), or 🩸 let it do a dirty job (in a person's Kill / Abduct window it stands under WHO: nobody of ours touches it, but they are no specialists). A set that is out carries half its load meanwhile. [PROPOSED]")}</div>
+		<div class="tr82b"><div class="th82">💪 OUR AFFILIATES — THE MUSCLE <span class="small">(${A.length})</span> ${ii("Click a set to use it: ⚔️ send it to a street war (it fights for the side you back), 🎯 take it on a hit (raid, fire, drive-by, kidnapping, kill: it stands ticked in the planner and lowers the risk), or 🩸 let it do a dirty job (in a person's Kill / Abduct window it stands under WHO: nobody of ours touches it, but they are no specialists). A set that is out carries half its load meanwhile.")}</div>
 			<div class="to82">${A.slice().sort((x,y)=>(affSt82(x)[1]==="g"?0:1)-(affSt82(y)[1]==="g"?0:1)||y.mem-x.mem).map(a=>{const s=affSt82(a);return `<button class="ow82 ${a.sup!=null&&a.sup<.2?"dry":""}" data-ms82="${esc(a.id)}" data-tip="${esc(a.n+" — 📍 "+place30(a.dist)+" · 🚚 "+src82(a))}"><i style="color:${gCol30(a.f)}">${a.top?"👑":"🤝"}</i><span><b>${esc(a.n)}</b><small>${a.mem} men · lvl ${a.lvl} · ♥ ${Math.round(a.loy)} · ${num(a.wk,1)}/${num(cap30(a),1)} kg wk</small></span><u class="st82 ${s[1]}">${s[0]}</u></button>`;}).join("")||`<p class="em82p">No affiliates yet. Pick a gang on the left and flip one of its sets.</p>`}</div>
 			<div class="tf82"><span class="pill ${wars.length?"lock":""}">⚔️ ${wars.length} street war${wars.length===1?"":"s"} on</span>${btn62("⚔️ Street War","","",`data-go82="under|Street War"`)}${hubCities31().length?btn62("🚚 City supply","gd62","",`data-hub82="1" data-tip="Sets in other cities sell what is in their city: the trucks from the LA stash, AUTO per city"`):""}</div></div></div>`;
 	return h;}
@@ -26590,7 +26514,7 @@ FILL79.ag82=p=>{const cs=[...p.querySelectorAll(".ac82")];p.className="ag82 fill
 }
 
 /* ---------- 10. the tutorial lines for what moved ---------- */
-TUTOR["crew|Recruiting"]="Where new people come from. 📥 Recruit hires from the pool that fills by itself each month; below it your recruits stand by place — the country, every state you opened, its cities — and a click on a box shows who lives there. 🤝 Affiliates are sets of other gangs that came over: the smallest gangs come first, and a set is your MUSCLE — send it to a street war, take it on a hit, or let it do a dirty job (it stands under WHO in the Kill / Abduct window; skill "+V82.musSk+" + its level, out for "+V82.muscleDays+" days) [PROPOSED]. 🔄 Gang Crews are corner crews of other gangs, a Boss and his dealers: hired or leaned on, they sit in one of your trap houses like any crew (they count in The Flow, for the bagging and the runners), deal as much as your own with the same 1–3 product levels, and keep "+Math.round(V82.gcKeep*100)+"% of the gross where your own keep "+Math.round(V82.ownKeep*100)+"% — but they go home when their gang turns against you (relation "+V82.gcLeave+" or worse) [PROPOSED]. ⚖️ Lawyers, ✈️ Specialists and 🕵️ Professionals: 📋 Everyone or 💼 Hired at the title, and the small chips at the right of the title row open what used to be the long bars (who is still out there, the ten searches).";
+TUTOR["crew|Recruiting"]="Where new people come from. 📥 Recruit hires from the pool that fills by itself each month; below it your recruits stand by place — the country, every state you opened, its cities — and a click on a box shows who lives there. 🤝 Affiliates are sets of other gangs that came over: the smallest gangs come first, and a set is your MUSCLE — send it to a street war, take it on a hit, or let it do a dirty job (it stands under WHO in the Kill / Abduct window; skill "+V82.musSk+" + its level, out for "+V82.muscleDays+" days). 🔄 Gang Crews are corner crews of other gangs, a Boss and his dealers: hired or leaned on, they sit in one of your trap houses like any crew (they count in The Flow, for the bagging and the runners), deal as much as your own with the same 1–3 product levels, and keep "+Math.round(V82.gcKeep*100)+"% of the gross where your own keep "+Math.round(V82.ownKeep*100)+"% — but they go home when their gang turns against you (relation "+V82.gcLeave+" or worse). ⚖️ Lawyers, ✈️ Specialists and 🕵️ Professionals: 📋 Everyone or 💼 Hired at the title, and the small chips at the right of the title row open what used to be the long bars (who is still out there, the ten searches).";
 TUTOR["crew|People"]=(TUTOR["crew|People"]||"")+" 🚔 The law, 🏛️ Politics and 💼 Business & logistics open alone: on the left one box per rank or job, the highest first (★ = how high), on the right the people of the picked box, the highest first and by reach (federal, state, city). ALL · HIGH → LOW shows everyone in that order.";
 /* ===== end v82 ===== */
 
@@ -26600,7 +26524,7 @@ TUTOR["crew|People"]=(TUTOR["crew|People"]||"")+" 🚔 The law, 🏛️ Politics
    they get. A research lab shows Y / N (busy / idle) and opens its own popup: the researcher, the product, the research to pick. Purity research
    is gone (old saves: a purity level done becomes the same phase of Better cut); new research per product in one go or in phases (max 3).
    Activities: every card has an ⓘ with its flair at the right; a click opens a popup with six sentences and PLAN / GO under them.
-   State G.v83 (v83Fix: q {product: purity 0…3}, sold {product: day}, mig, seq, log); per lab o.pur83 (the chosen row). Numbers [PROPOSED]: V83. */
+   State G.v83 (v83Fix: q {product: purity 0…3}, sold {product: day}, mig, seq, log); per lab o.pur83 (the chosen row). Numbers [DECIDED, Session 37]: V83. */
 const V83={kg:[4/3,1,2/3,1/3],      /* kilos of a lab's normal output at 25 / 50 / 75 / 100 % purity (50 % = the old output) */
 	need:[0,2,3,4],                   /* the cook's science (★ 0–4) a purity row needs */
 	pf:[.7,1,1.35,1.8],               /* what buyers pay, by the purity of what we hold */
@@ -26646,7 +26570,7 @@ ACT83.mode=(id,m)=>{const o=(G.own||[]).find(x=>x.id===id&&x.k==="lab");if(!o)re
 ACT83.pick=(id,p,k,sample)=>{const o=(G.own||[]).find(x=>x.id===id&&x.k==="lab");if(!o)return;if(!lc56Available(p,k)||lc56Project(p,k).done){toast("🔒 Not open yet.");return;}
 	o.lc56Product=p;o.lc56Project=k;if(sample)o.lc56Sample=sample;if(k==="discovery"&&!o.lc56Sample){const st=lc56Stock(o),f=PRODUCTS.find(x=>(st[x.id]||0)>0);if(f)o.lc56Sample=f.id;}
 	try{lc56Sync();}catch(e){}hist(o.id,"Research: "+lc56Title(k)+" on "+pn36(p)+".");if(G.ui.tab==="ops")renderPage("ops");};
-function purTip83(){return "The purer the product, the fewer kilos a lab makes — and only a good cook gets there: 50% needs a ★2 cook, 75% ★3, 100% ★4 (a hired cook makes 25%). What we hold carries its purity: buyers of a purer product pay more (×0.7 at 25% → ×1.8 at 100%), want more (×0.8 → ×1.5) and warm to us with every delivery (−1 → +2). Street crews feel half of it. [PROPOSED]";}
+function purTip83(){return "The purer the product, the fewer kilos a lab makes — and only a good cook gets there: 50% needs a ★2 cook, 75% ★3, 100% ★4 (a hired cook makes 25%). What we hold carries its purity: buyers of a purer product pay more (×0.7 at 25% → ×1.8 at 100%), want more (×0.8 → ×1.5) and warm to us with every delivery (+1 → +4). Street crews feel half of it.";}
 function purPop83(id,noPush){const o=(G.own||[]).find(x=>x.id===id&&x.k==="lab");if(!o)return;const P=labPur25(o),mk=o.make||"meth",cap=labCap83(o),un=mk==="lg"?"L":"kg";
 	const rows=[0,1,2,3].map(i=>{const ok=i<=P.max,kg=cap*kgF83(o,i),w=worth83(mk,i),on=i===P.row;
 		return `<div class="pr83 ${on?"on":""} ${ok?"":"lk"}"><b class="pc83">${[25,50,75,100][i]}%</b><span><u>${num(kg,1)} ${un}</u><small>A MONTH</small></span><span><u>${money(w)}</u><small>WORTH A ${un.toUpperCase()}</small></span><span><u>${money(Math.round(kg*w/1000)*1000)}</u><small>WORTH A MONTH</small></span><span><u>×${ip83(V83.df,i).toFixed(2)}</u><small>THEY WANT</small></span><span><u>${(ip83(V83.rel,i)>0?"+":"")+Math.round(ip83(V83.rel,i))}</u><small>RELATION A MONTH</small></span>${ok?`<button class="yn83 ${on?"y":"n"}" data-pr83="${i}">${on?"YES":"NO"}</button>`:`<button class="yn83 lk" disabled data-tip="Needs a ★${V83.need[i]} cook in this lab">🔒 ★${V83.need[i]}</button>`}</div>`;}).join("");
@@ -26680,7 +26604,7 @@ function tot83(){return LC56_PRODUCTS.reduce((a,[p])=>a+lc56Keys(p).length,0);}
 function done83(){return LC56_PRODUCTS.reduce((a,[p])=>a+lc56Keys(p).filter(k=>lc56Project(p,k).done).length,0);}
 TILE26["ops|Research"]=()=>[done83()+"/"+tot83()];
 {const _c=chain73;chain73=function(on){return _c.apply(this,arguments).replace(/\d+ \/ 27 done/,done83()+" / "+tot83()+" done");};}
-function resTip83(){return "A research lab works on one research of one product at a time. Pick a research and it turns green; it uses a little of that product from the lab's stock as it goes, and its researchers earn experience every month. Some research is done in one go, others in up to three phases. Discovery comes first; the Signature drug comes last. [PROPOSED]";}
+function resTip83(){return "A research lab works on one research of one product at a time. Pick a research and it turns green; it uses a little of that product from the lab's stock as it goes, and its researchers earn experience every month. Some research is done in one go, others in up to three phases. Discovery comes first; the Signature drug comes last.";}
 function resPop83(id,noPush,pp){const o=(G.own||[]).find(x=>x.id===id&&x.k==="lab");if(!o)return;const p=pp||o.lc56Product||lc56State().product||"qp",ppl=lc56People(o).slice().sort((a,b)=>lc56Skill(b)-lc56Skill(a)),best=ppl[0],run=lc56Working(o);
 	const sc=`<div class="sc83"><span class="fc83">🔬</span><div>${best?`<b data-p24="${esc(best)}">${esc(best)}</b>${stars83(lc56Skill(best))}${ppl.length>1?`<small> +${ppl.length-1} more</small>`:""}`:"<b>No researcher</b><small> — put a scientist on this lab (📜 LAB FILE)</small>"}</div><span class="nw83 ${run?"y":"n"}">${k62(run?"BUSY":"IDLE")}<b>${run?"Y":"N"}</b></span></div>`;
 	const pr=`<div class="pp83">${LC56_PRODUCTS.map(([v,n,ic])=>`<button class="${v===p?"on":""}" data-rp83="${v}">${ic} ${esc(n)}</button>`).join("")}</div>`;
@@ -26784,7 +26708,7 @@ TUTOR["crew|Activities"]="Nights out in six price levels. Pick a level at the to
    boat and its cabin), then one box per group; every box opens a popup inside the window where several picks are clicked.
    Every small box carries its flair behind an ⓘ at its right. A new plan starts with Luis alone.
    No new saved state: the plan carries v84, fly84, cab84, gift84, don84, ok84 (plan43b wrapper) and the trip keeps fly84 / cab84.
-   Numbers [PROPOSED] in V84. */
+   Numbers [DECIDED, Session 37] in V84. */
 const V84={gift:3000,don:3,yellow:30,talk:[30,8,1.5,10,90],showG:36,showY:24,bill:12};
 /* the six packages, six sentences each — on land (trip, a stay at our home) and at sea */
 const TD84={trip:[
@@ -26933,7 +26857,7 @@ draw43b=function(){const P=BLD43B,S=src43b(P),m=$("#modal");if(!S)return;if(!P.v
 	const sec=(k,nm,ic)=>`<div class="ws84"><h5>${ic} ${nm} ${cnt(k)}<button class="ad84" data-ov84="who:${k}" title="add">＋</button></h5><div class="wl84">${(R.grp[k]||{on:[]}).on.map(chip).join("")||`<small class="no84">nobody yet</small>`}</div></div>`;
 	const lines=C.lines.slice(0,V84.bill).map(l=>`<tr><td>${esc(l[0])}</td><td>${money(l[1])}</td></tr>`).join("")+(C.lines.length>V84.bill?`<tr><td>… and ${C.lines.length-V84.bill} more</td><td>${money(C.lines.slice(V84.bill).reduce((s,l)=>s+l[1],0))}</td></tr>`:"");
 	const info=`${esc(S.sub)} · ${wl43b(S.w)} · ${num(S.km)} km from Los Angeles · ${flyH43b(S.km)} h flying`;
-	m.innerHTML=`<div class="pop alpop vb84"><div class="hd84"><span class="ic">${S.ic}</span><div><small>${S.k==="voy"?"A VOYAGE":S.k==="est"?"A STAY AT OUR HOME":"A TRIP"}</small><h3>${esc(S.n)}</h3><p>${info} ${ii("Every place has its own wealth: "+wl43b(S.w)+" makes every price ×"+wm+". Pick the package, the days, who comes and the picks; the bill follows every change. Everyone on the trip is away: their business runs, they do no missions, and a stand-in holds their seat. [PROPOSED]")}</p></div><button class="x62" id="alClose" title="Close">✕</button></div>
+	m.innerHTML=`<div class="pop alpop vb84"><div class="hd84"><span class="ic">${S.ic}</span><div><small>${S.k==="voy"?"A VOYAGE":S.k==="est"?"A STAY AT OUR HOME":"A TRIP"}</small><h3>${esc(S.n)}</h3><p>${info} ${ii("Every place has its own wealth: "+wl43b(S.w)+" makes every price ×"+wm+". Pick the package, the days, who comes and the picks; the bill follows every change. Everyone on the trip is away: their business runs, they do no missions, and a stand-in holds their seat.")}</p></div><button class="x62" id="alClose" title="Close">✕</button></div>
 	<div class="g84"><div class="c84"><div class="bx84"><h4>🎟️ THE PACKAGE</h4><div class="tg84">${tiers}</div></div><div class="bx84 dy84"><h4>📅 THE DAYS</h4>${calBox43b(P,S.k==="voy").replace("<td>Leaves</td>","<td>DEPART</td>").replace("<td>Home</td>","<td>HOME</td>")}</div></div>
 		<div class="bx84 wh84"><h4>👥 WHO COMES <em>${R.go.length}/${R.max}</em></h4><div class="ws84 lu84"><div class="wl84">${R.go.filter(x=>x.o.luis).map(chip).join("")}</div></div>${sec("fam","FAMILY","👪")}${sec("fri","FRIENDS","🫂")}${sec("ct","CONTACTS","📇")}</div>
 		<div class="bx84 bl84"><h4>💵 THE BILL</h4><table class="bt84">${lines}</table><p class="tt84">TOTAL <b>${money(C.total)}</b></p><p class="gn84">⚖️ Legal +${g.L}${g.U?" · ☠ Underworld +"+g.U:""} · ❤️ loyalty +${g.loy} · 👪 family +${g.fam} · 📇 a new name ${Math.round(g.intro*100)}% · <span class="${g.risk>.25?"r":""}">🎲 ${Math.round(g.risk*100)}%</span></p>${bad?`<p class="no43">✘ ${esc(bad)}</p>`:""}</div></div>
@@ -26965,6 +26889,465 @@ draw43b=function(){const P=BLD43B,S=src43b(P),m=$("#modal");if(!S)return;if(!P.v
 document.addEventListener("keydown",e=>{if(e.key!=="Escape"||!BLD43B||!BLD43B.ov84)return;const o=document.querySelector("#modal.on .vb84 .ov84");if(!o)return;e.stopPropagation();e.preventDefault();BLD43B.ov84=null;BLD43B.cv84="";draw43b();},true);
 TUTOR["main|The vacation window"]="One window for every trip, voyage and stay at our homes. Left: THE PACKAGE (hover a box for what it means) and THE DAYS. Middle: WHO COMES — Luis goes alone until you press ＋: green people want to come, yellow ones can be won round (talk, a gift, or ask as the Don). Right: THE BILL with what the trip brings. Bottom: THE PICKS — first how you travel, then a box per group; every box opens a popup where you click as many picks as you like. Every small box has an ⓘ with its story. Tip: the picks decide who wants to come — parties pull the young men, family days the family.";
 /* ===== end v84 ===== */
+/* ===== v85: project types, the board of twelve, the faster cook, job props, hand-written backgrounds, cash routes on the map =====
+   Session 37 (owner). Open Projects opens on a grid of 16 project TYPES (each a box: on the board / ours / locked, budget, sizes, perks, ⓘ);
+   a click on a type shows its projects (card left, boxes right, ◀ ALL TYPES). About 170 new sub-types join the 38 old kinds.
+   THE BOARD: at most 12 projects are on offer at a time; at most 2 new ones arrive each quarter (1 Jan / Apr / Jul / Oct);
+   REMOVE takes one off and makes room. Stakes do not count. Projects in places not open yet are counted and shown as 🔒 locked.
+   Organisers and co-investors carry titles that fit the type; known people who fit the type (seats on the payroll, contacts,
+   project contacts) are named on the card and lower the price. State G.v85 (v85Fix: b [{id,d}] the board, gone {id:day}, q, seq, log).
+   Numbers V85 [DECIDED, Session 37]. */
+const V85={board:12,perQ:2,start:6,fit:.01,fitMax:.04,fitShow:4,fast:.25,early:.6};
+function v85Fix(o){o.v85=o.v85||{};const V=o.v85;V.b=Array.isArray(V.b)?V.b:[];V.gone=V.gone||{};V.q=V.q||"";V.seq=V.seq||0;V.log=V.log||[];return V;}
+{const _ns=newState;newState=function(){const o=_ns.apply(this,arguments);try{v85Fix(o);}catch(e){}return o;};const _up=upgrade;upgrade=function(o){const r=_up.apply(this,arguments);try{v85Fix(r||o);}catch(e){}return r;};}
+function log85(t){const V=v85Fix(G);V.log.unshift({d:Math.floor(G.t),t});V.log=V.log.slice(0,60);}
+
+/* ---------- 1. the sixteen types ---------- */
+const TYPE85=[
+	["res","🏘️","Residential","#7a2a30","home","Homes in every shape, from a bungalow court to a planned city. Rent comes in every month, much of it in cash, and the people who live there remember who built their street. The bigger schemes change who votes for whom. Housing is the safest first step into the legal world."],
+	["com","🛍️","Commercial","#8a6a2a","trade","Shops, markets and malls: tills that take cash every day. Retail is the oldest laundry there is, because nobody can count a crowd. Small strips open early; mega malls need a national name. Most of them wash dirty money as they earn."],
+	["biz","💼","Business & Finance","#2f4f6f","trade","Offices, banks, law and media: the floors where respectable people work. The money is steady and the tenants become friends. A private bank or an accounting house turns auditors polite. The bigger towers need Legal reputation and contacts at the top."],
+	["ind","🏭","Industrial","#5c4a3a","store","Workshops, mills, plants and yards: jobs by the thousand and trucks at every gate. The union hall knows who brought the work. A chemical plant or a shipyard has rooms the drawings never show. Payrolls this size buy a whole district's loyalty."],
+	["log","📦","Logistics & Storage","#5a6234","store","Warehouses, depots and terminals where goods wait and move. Every box looks like every other box, which is the point. Most of them lower the risk of a seizure on your shipments or keep your stash safer. The biggest ones sit where the roads, rails and runways meet."],
+	["sea","⚓","Ports & Waterfront","#2a5a6a","store","Piers, marinas, terminals and dry docks — only in places on the water. Boats come and go at all hours and the logs are written in the morning. Owning the quay means deciding which containers wait. A harbour expansion is the work of fifty years."],
+	["cmn","🤝","Community","#3f6a46","life","Parks, kitchens, gyms, gardens and chapels: little money, a lot of goodwill. Mothers, priests and coaches defend what they helped name. These projects raise standing and honour more than income. They are the cheapest way to make a neighbourhood yours."],
+	["hea","🩺","Health & Care","#2f6a5f","life","Clinics, pharmacies, nursing homes and hospitals. They treat the people your product hurts, and the papers notice who paid for the beds. A hospital carries the most respected name in any city. Some wards have doctors who sign what they are asked to sign."],
+	["edu","🎓","Education","#4a5a8a","life","Daycare, schools, colleges and universities. Every graduation photograph has a name on the wall behind it. Tomorrow's judges, chemists and bookkeepers learn their trade in buildings you paid for. The payback is slow; the loyalty lasts a generation."],
+	["gov","🏛️","Government & Public Safety","#3d4a5c","power","Fire stations, police stations, jails, records offices and courthouses — public contracts built with public money. Public money has friends, and the people who move into the new building remember who built it. Many of them cool the heat in their district. The biggest need state power and a clean Legal reputation."],
+	["cul","🎭","Culture & Sport","#5f3460","fun","Galleries, venues, museums, stadiums and film lots. Opening nights fill the society pages; the private boxes fill with mayors and senators. A painting is worth whatever the buyer says it is. These raise standing and the family's image."],
+	["hos","🏨","Hospitality","#7a4a2a","fun","Motels, restaurants, banquet halls, hotels and resorts. Your own events cost less where you own the ballroom. Concierges and maître d's hear everything and say little. Rooms by the hour and suites by the year both pay."],
+	["gam","🎰","Gaming & Nightlife","#6a2a4a","fun","Clubs, card rooms, bingo halls, supper clubs and casinos. Cash in, cash out, every night — the best laundry ever built. The gaming board has to approve the big ones. A whole casino strip is the last step of all."],
+	["nrg","⚡","Energy & Utilities","#6a6a2a","power","Water, power, gas, waste, towers and cables, on contracts that run thirty years. Dull income, very safe, and quiet power over a city. Whoever owns the masts can listen; whoever runs the water is never ignored. Green projects make the cleanest money of all."],
+	["trn","🚉","Transport","#4a4a4a","power","Taxis, depots, heliports, toll roads, bridges and airports. Cars, buses and planes move people who would rather not be seen. Private terminals have customs officers who know the passengers. The biggest ones put the family's name on the map."],
+	["agr","🌾","Agriculture & Food","#4f6a2a","store","Orchards, vineyards, ranches, greenhouses and packing houses — mostly on open land outside the cities. Pickers are paid in cash and nobody counts what grows in the back rows. Packing houses and feed mills hide a load in plain sight. The produce markets feed every restaurant in the city before dawn."]
+].map(a=>({k:a[0],ic:a[1],n:a[2],c:a[3],lo:a[4],info:a[5]}));
+const TYPEBY85=Object.fromEntries(TYPE85.map(T=>[T.k,T]));
+/* the old 38 kinds, by type */
+const OLD85={townhouses:"res",apartments:"res",mixed:"res",estates:"res",tower:"res",neighbourhood:"res",newcity:"res",strip:"com",markethall:"com",mall:"com",outlet:"com",megamall:"com",
+	office:"biz",privbank:"biz",datacentre:"biz",boxes:"log",cold:"log",logipark:"log",airterm:"log",portterm:"sea",marina:"sea",park:"cmn",community:"cmn",church:"cmn",clinic:"hea",senior:"hea",hospital:"hea",
+	school:"edu",civic:"gov",cinema:"cul",stadium:"cul",hotel:"hos",casino:"gam",works:"nrg",solar:"nrg",parking:"trn",transit:"trn",airport:"trn"};
+/* the new sub-types: id | icon | label | sizes (s m l h x) | yield % | perk | place need | nouns | what it is */
+const KIND85={
+res:["bungalow|🏠|Bungalow court|s|7|standing||Court,Bungalows,Cottages|Small houses round a shared garden; the old families never move out.",
+	"duplex|🏘️|Duplex street|sm|7.5|wash||Duplexes,Row,Lane|Two homes to a lot: one rent book in cash, the other on paper.",
+	"workers|👷|Workers' housing|sm|7|standing||Homes,Cottages,Yards|Cheap clean rooms for the men who build the city; their foreman decides who gets one.",
+	"student|🎒|Student housing|sm|8|wash|city|Dorms,Halls,House|Rooms for college kids who pay in cash and never read a lease.",
+	"coop|🔑|Housing co-operative|sm|6|image||Co-op,Commons,Houses|Owned by the tenants on paper; run by the board, and the board is ours.",
+	"lofts|🧱|Warehouse lofts|m|8.5|contacts|city|Lofts,Works,Studios|Old factories turned into lofts for artists, lawyers and people with money to hide.",
+	"gated|🚧|Gated community|ml|7|stash||Gates,Hills,Ranch|A wall, a gate and a guard who logs every car — and forgets some.",
+	"villas|🏛️|Hillside villas|ml|6.5|contacts||Villas,Heights,Crest|Big houses on the hill with a view of the city and of everyone who drives up.",
+	"trailer|🚐|Mobile-home park|s|8|stash|rural|Park,Ranch,Acres|Trailers on cheap land; the manager collects rent in cash and keeps no names.",
+	"affordable|🏢|Affordable housing scheme|ml|6|image||Homes,Place,Commons|Public money, private builders, a waiting list of thousands — and our name on the opening plaque.",
+	"condo|🌇|Luxury condominiums|lh|9|contacts|city|Condos,Residences,One|Glass towers sold off-plan to buyers from three continents; nobody asks where the deposit came from."],
+com:["corner|🏪|Corner store row|s|9|wash||Corners,Row,Shops|Bodegas, a barber and a check-cashing window: cash all day.",
+	"autolot|🚗|Car dealership lot|sm|8.5|garage||Motors,Auto Row,Cars|Used cars sold for cash; some of the cars were never sold at all.",
+	"laundromat|🫧|Laundromat chain|s|10|wash||Washeterias,Suds,Clean|Coin laundries in every district; coins are the hardest money to trace.",
+	"furniture|🛋️|Furniture warehouse store|sm|8|stash||Furniture,Home Store,Depot|Big showrooms with bigger storerooms behind them.",
+	"farmers|🍅|Farmers' market square|s|8|standing||Market,Square,Plaza|Stalls every Saturday morning, a fee from every stall, a crowd that knows our name.",
+	"arcade|🏮|Shopping arcade|sm|9|wash|city|Arcade,Passage,Galleria|A covered passage of small shops, every one paying its rent in cash.",
+	"jewel|💎|Jewellery district block|m|9|wash|city|Jewelers' Row,Gold Mart,Exchange|Gold bought and sold by weight, no questions; the best laundry in town.",
+	"supermarket|🛒|Supermarket chain|ml|8|wash||Market,Foods,Grocers|Ten stores and a distribution yard; tills full of cash every night.",
+	"dept|🏬|Department store|ml|8.5|contacts|city|Store,Emporium,House|Five floors of everything, and a buyer's office where deals are made.",
+	"duty|🛍️|Duty-free concourse|l|10|seizure|air|Duty Free,Concourse,Mall|Shops beyond the passport desk where goods never quite pass customs.",
+	"retailpark|🅿️|Retail park|lh|9.5|wash||Retail Park,Center,Junction|Big-box stores on a freeway exit with a thousand parking spaces."],
+biz:["cowork|💻|Co-working floors|s|8|contacts|city|Hub,Works,Space|Desks for start-ups and consultants who all need a friend sooner or later.",
+	"accounting|🧮|Accounting house|sm|7|audit||Partners,& Co,Associates|A respectable firm that keeps the books; ours balance first.",
+	"lawtower|⚖️|Law-firm building|ml|8|audit|city|Building,Chambers,Plaza|Floors of lawyers behind polished doors; the senior partners owe us a favour.",
+	"creditunion|🏦|Credit union|sm|7|wash||Credit Union,Savings,Federal|A small bank for working families; deposits in cash are its daily bread.",
+	"exchange|💱|Currency exchange house|s|9|wash|city|Exchange,Cambio,Money House|Dollars to pesos to euros and back; every change takes a cut and leaves a trail nobody follows.",
+	"insurance|📑|Insurance headquarters|ml|7.5|audit||Mutual,Assurance,Group|Policies on everything; claims paid on time to friends.",
+	"biotech|🧪|Biotech campus|lh|9|contacts||Labs,Bio Park,Campus|Laboratories rented to drug companies; the chemists are worth knowing.",
+	"media|📺|Media centre & studios|l|8.5|image|city|Studios,Media Center,Broadcast|A TV station and a newspaper under one roof; the headlines learn manners.",
+	"wtc|🌐|World trade centre|hx|8.5|contacts|city|Trade Center,Exchange Tower,World Center|Consulates, importers and banks in one tower; half the world's business has an office here.",
+	"tech|🛰️|Tech park|h|9.5|contacts||Tech Park,Valley,Innovation District|Glass campuses for software companies, with lobbyists in the lobby."],
+ind:["workshop|🔧|Workshop yards|s|8|garage||Yards,Works,Shops|Mechanics, welders and a paint shop; cars go in one colour and leave in another.",
+	"bakery|🥖|Industrial bakery|s|7|wash||Bakery,Ovens,Bread Co|Ovens running all night and vans out at dawn; the vans carry bread, mostly.",
+	"printing|🖨️|Printing works|sm|7.5|audit||Press,Printing,Works|Labels, packaging, newspapers — and paperwork that looks official.",
+	"textile|🧵|Textile mill|sm|7|wash||Mill,Garment Works,Looms|Sewing floors and a cash payroll; the books are stitched together too.",
+	"recycling|♻️|Recycling plant|m|8|heatcool||Recycling,Salvage,Green Works|Scrap metal and paper sorted by the ton; whatever goes into the crusher is gone.",
+	"brewery|🍺|Brewery|m|8.5|activities||Brewery,Brewing Co,Malt House|A brewery with a beer hall; every bar in town buys from friends.",
+	"concrete|🪨|Concrete & gravel works|ml|8|contacts||Aggregates,Concrete,Quarry|Every building in the city needs concrete, and the trucks are ours.",
+	"chem|⚗️|Chemical plant|l|8.5|seizure||Chemicals,Works,Plant|Solvents and precursors by the drum; one drum in a thousand is never logged.",
+	"autoplant|🏭|Car assembly plant|lh|8|standing||Assembly,Motor Works,Plant|Five thousand jobs on one site; the union hall knows who brought them.",
+	"steel|🔩|Steel works|h|7.5|standing||Steel,Iron Works,Foundry|Blast furnaces and rolling mills; a city lives on its steel payroll.",
+	"shipyard|🛥️|Shipyard|hx|8|seizure|coast|Shipyard,Dry Docks,Yards|Hulls built and refitted; some get compartments the drawings never show.",
+	"indpark|🏗️|Industrial park|lh|8.5|stash||Industrial Park,Business Park,Estate|Rows of sheds by the freeway, rented to anyone who pays the year in advance."],
+log:["courier|🛵|Courier depot|s|9|stash||Couriers,Express,Dispatch|Vans and scooters out every hour; parcels move faster than questions.",
+	"bonded|🔐|Bonded warehouse|m|9|seizure||Bonded Store,Warehouse,Depot|Goods wait here for customs; customs waits for a phone call.",
+	"truckstop|⛽|Truck stop & fuel plaza|sm|8.5|seizure||Truck Stop,Travel Plaza,Fuel Center|Diesel, showers and a diner; drivers carry messages as well as freight.",
+	"crossdock|🚚|Cross-dock hall|ml|9|seizure||Cross-Dock,Freight Hall,Transfer|Trucks in one side and out the other by morning.",
+	"rail|🚂|Rail freight yard|lh|8.5|seizure||Rail Yard,Freight Yard,Junction|Boxcars shunted all night; the yardmaster keeps two timetables.",
+	"fulfil|📮|Fulfilment centre|l|9.5|stash||Fulfilment,Distribution,Center|A million parcels a day, sorted by machines that ask nothing.",
+	"archive|🗄️|Records archive|sm|7|audit||Archive,Records,Vault|Paper files stored for banks and courts; some files are easier to lose than others.",
+	"vault|🔒|Private vault company|m|8|stash|city|Vaults,Safe Deposit,Strongrooms|Safe-deposit boxes with no names, only numbers.",
+	"inland|🛤️|Inland port|hx|9|seizure||Inland Port,Gateway,Logistics City|Containers trucked from the coast and cleared far from the docks — and far from the inspectors."],
+sea:["pier|🎣|Fishing pier & fish market|s|8|seizure|coast|Pier,Fish Market,Wharf|Boats unload at dawn and the fish market pays in cash.",
+	"boatyard|⛵|Boatyard|sm|8|seizure|coast|Boatyard,Boat Works,Slipway|Boats hauled out, painted and refitted, with room under the hull.",
+	"ferry|⛴️|Ferry terminal|ml|7|seizure|coast|Ferry Terminal,Landing,Quay|Passengers and cars back and forth all day; the car deck is not searched.",
+	"cruise|🛳️|Cruise terminal|lh|9|activities|coast|Cruise Port,Terminal,Pier|Three ships a week, thousands of passengers, and shops for all of them.",
+	"fishery|🐟|Fish processing plant|m|8|seizure|coast|Fisheries,Seafood Co,Canners|Freezers full of fish, and a few crates that never thaw.",
+	"drydock|🔱|Dry dock|l|7.5|seizure|coast|Dry Dock,Graving Dock,Repair Yard|Ships emptied, repaired and refilled — exactly as the owners ask.",
+	"promenade|🌅|Waterfront promenade|ml|7.5|standing|coast|Promenade,Boardwalk,Waterfront|Cafés, a boardwalk and fireworks in summer; the whole city walks here.",
+	"fuel|🛢️|Marine fuel depot|ml|8.5|seizure|coast|Fuel Dock,Oil Terminal,Bunkers|Tankers refuel offshore at night; the logs are written in the morning.",
+	"harbour|🌊|Harbour expansion|x|8|seizure|coast|Harbor,New Port,Breakwater|A new basin, new piers and a breakwater: the port's next fifty years."],
+cmn:["foodbank|🥫|Food bank & soup kitchen|s|2|honour||Food Bank,Kitchen,Pantry|Hot meals every day; the people in the queue remember who fed them.",
+	"boxing|🥊|Boxing gym|s|5|standing||Gym,Boxing Club,Ring|Kids off the corners and into the ring; the best of them end up working for us.",
+	"library|📚|Public library branch|s|2|image||Library,Reading Room,Branch|Books, computers and a quiet room; the librarian knows every family.",
+	"pool|🏊|Public swimming pool|sm|3|standing||Pool,Aquatic Center,Baths|Open all summer, free for children; our name is painted on the bottom.",
+	"youth|🏀|Youth sports league|s|3|standing||League,Youth Sports,Courts|Courts, kits and coaches for a hundred teams; every final has our banner.",
+	"shelter|🛏️|Shelter & mission|sm|2|honour||Mission,Shelter,House|Beds for the homeless and a chapel; the mission reports to the bishop and to us.",
+	"cemetery|🪦|Cemetery & chapel of rest|sm|5|honour||Cemetery,Memorial Park,Chapel|Graves cared for forever; the family's mausoleum faces the gate.",
+	"plaza|⛲|Town square renewal|m|3|standing|city|Plaza,Square,Commons|A fountain, benches and a bandstand where the old square was a parking lot.",
+	"garden|🌻|Community gardens|s|2|image||Gardens,Allotments,Green|Plots for every family on the block; tomatoes and goodwill.",
+	"botanic|🌺|Botanical garden|ml|3|image||Botanic Garden,Arboretum,Conservatory|Glasshouses and rare trees; society weddings take their photographs here."],
+hea:["pharmacy|💊|Pharmacy chain|s|8|wash||Pharmacy,Drugs,Apothecary|Ten counters across the city; the pharmacists keep two inventories.",
+	"dental|🦷|Dental & eye centre|s|7.5|image||Dental,Smile Center,Optics|Teeth and glasses for working families, paid in cash on the day.",
+	"dialysis|🩸|Dialysis centre|sm|8|image||Kidney Center,Dialysis,Care|Three sessions a week for life; families never forget who opened it.",
+	"nursing|🧓|Nursing home|sm|7|honour||Nursing Home,Rest Home,Manor|The grandmothers of the district, cared for; their sons owe us.",
+	"rehabx|🌿|Private rehab retreat|m|9|contacts||Retreat,Recovery Ranch,Wellness|Film stars and senators dry out here; what they say in group stays with us.",
+	"mental|🧠|Psychiatric hospital|ml|6|audit||Institute,Hospital,Clinic|Locked wards and quiet doctors; a signature here can put a witness out of reach.",
+	"children|🧸|Children's hospital|l|5|image|city|Children's Hospital,Kids' Ward,Pavilion|A children's hospital with the family's name over the door.",
+	"medcampus|⚕️|Medical research campus|h|7|contacts|city|Medical Campus,Institute,Health City|Research labs, a teaching hospital and a medical school.",
+	"veterans|🎖️|Veterans' hospital wing|m|6|standing||Veterans' Wing,VA Center,Pavilion|Care for the men who served; the colonels shake hands at the opening.",
+	"urgent|🚑|Urgent-care network|sm|8|image||Urgent Care,Med Express,Walk-In|Walk-in clinics open all night; the doctors stitch wounds and file no reports."],
+edu:["daycare|👶|Daycare centre|s|6|image||Daycare,Little Ones,Nursery|Mothers drop their children off at dawn; the whole street trusts the place.",
+	"tradeschool|🔨|Trade school|sm|6|standing||Trade School,Institute,Technical|Welders, electricians and mechanics trained in a year; the best are hired by us.",
+	"nightschool|🗣️|Language & night school|s|6|contacts||Night School,Language Institute,Academy|English at night for newcomers; some of them stay on as bookkeepers.",
+	"flight|🛩️|Flight school|m|7|seizure|air|Flight Academy,Aviation School,Air Club|Small planes, long training flights and pilots who learn to keep quiet.",
+	"private|🏫|Private academy|m|6.5|contacts||Academy,Prep,Day School|The sons and daughters of the rich, and their parents' phone numbers.",
+	"college|📘|Community college|ml|5|image||College,Campus,City College|Twenty thousand students and a board of trustees we can reach.",
+	"seminary|✝️|Catholic seminary|sm|3|honour||Seminary,College,Institute|Priests trained for the diocese; the bishop is grateful for generations.",
+	"lawschool|📜|Law school|l|6|audit|city|School of Law,Law College,Faculty|Tomorrow's judges and prosecutors learn their trade in a building we paid for.",
+	"business|📈|Business school|ml|7|contacts|city|Business School,School of Management,Institute|An MBA in two years and an alumni list worth more than the degree.",
+	"univ|🎓|University campus|hx|6|contacts||University,State University,Campus|A university with a stadium, a hospital and a seat on every board in the state."],
+gov:["firestation|🚒|Fire station|s|4|heatcool||Fire Station,Engine House,Firehouse|Two engines and a crew; firemen are the first to know where the smoke is.",
+	"precinct|🚓|Police station|sm|4|heatcool||Precinct,Station,Division|A new precinct house; the captain who moves in remembers who built it.",
+	"academy|👮|Police & fire academy|m|5|heatcool||Academy,Training Center,Institute|Every new officer in the city trains here; the instructors are old friends.",
+	"records|🪪|Licence & records office|s|5|audit||Records Office,DMV,Service Center|Licences, plates and birth certificates; a clerk can make a person, or lose one.",
+	"jail|🔒|County jail|ml|6|contacts||Detention Center,Jail,Correctional|Cells for a thousand; the guards carry messages in and out.",
+	"prison|⛓️|State prison|lh|6.5|contacts|rural|Correctional Facility,State Prison,Penitentiary|A prison on open land; the warden's contract renews with friends.",
+	"cityhall|🏛️|City hall annex|ml|5|audit|city|City Hall,Annex,Municipal Building|Offices for the mayor's people; the planning department sits on our floor.",
+	"postoffice|📮|Post office & sorting centre|sm|6|stash||Post Office,Sorting Center,Mail Depot|Parcels for the whole district pass through one sorting hall.",
+	"armory|🎖️|National Guard armory|m|6|seizure||Armory,Guard Center,Depot|A drill hall and a locked store; the supply sergeant counts what he is told.",
+	"dispatch|📡|Emergency operations centre|l|5|heatcool|city|Emergency Center,Dispatch,Command Center|Every 911 call in the county passes through one room.",
+	"federal|⚖️|Federal building|h|6|audit|city|Federal Building,Plaza,Courthouse|Federal courts, the FBI field office and the US Attorney under one roof.",
+	"capitol|🏛️|State government campus|x|6|audit|city|Capitol Mall,State Campus,Government Center|Offices for the governor and three agencies; the state rents from us."],
+cul:["gallery|🖼️|Art gallery|s|7|wash|city|Gallery,Art House,Collection|Paintings sold for whatever the buyer says they are worth.",
+	"music|🎸|Music venue|sm|8|activities||Hall,Ballroom,Music Hall|Bands every night, cash at the door, a back room for friends.",
+	"opera|🎼|Opera house|l|5|honour|city|Opera,Opera House,Philharmonic|Red velvet and gold leaf; the whole city in evening dress.",
+	"museum|🏺|Museum|ml|4|image|city|Museum,Institute,Gallery|Old masters and new money; the trustees meet on our terms.",
+	"ballpark|⚾|Ballpark|l|8|standing||Ballpark,Field,Diamond|A minor-league team and summer nights; the owner's box has the best view.",
+	"arena|🏒|Indoor arena|h|8|standing|city|Arena,Center,Forum|Basketball, hockey and concerts; luxury boxes for senators.",
+	"racetrack|🏇|Racetrack|l|9|wash||Downs,Park,Racecourse|Horses, bets and a grandstand of men who all know each other.",
+	"golf|⛳|Golf club|ml|7|contacts||Country Club,Golf Club,Links|Eighteen holes where judges and developers play in the same foursome.",
+	"film|🎬|Film studio lot|lh|8.5|image|city|Studios,Pictures,Lot|Sound stages and back lots; stars, scripts and money that changes hands quietly.",
+	"festival|🎪|Festival grounds|m|8|activities||Fairgrounds,Festival Park,Grounds|Fairs, concerts and food festivals all summer; the gate takes cash.",
+	"olympic|🏅|Olympic park|x|7|standing|city|Olympic Park,Games Park,Sports City|Stadiums, a village and a promise to the world."],
+hos:["motel|🛏️|Motel strip|s|9|wash||Motor Inn,Motel,Inn|Rooms by the hour and by the week; the night clerk forgets faces.",
+	"diner|🍳|Diner & restaurant row|s|8.5|wash||Row,Eats,Kitchen|Restaurants that take cash and serve whoever comes in through the back.",
+	"trattoria|🍝|Trattoria chain|sm|8.5|activities||Trattoria,Cucina,Osteria|Family recipes, checked tablecloths and a table always kept for the Don.",
+	"boutique|🛎️|Boutique hotel|m|9|activities|city|House,Hotel,Inn|Fifty rooms, a famous bar and a concierge who knows everyone.",
+	"banquet|🍾|Banquet & wedding hall|sm|8|activities||Banquet Hall,Ballroom,Pavilion|Weddings every Saturday; every family in the parish holds its parties here.",
+	"resort|🌴|Beach resort|lh|9|activities|coast|Resort,Beach Club,Bay|Pools, cabanas and a beach; guests fly in from three continents.",
+	"spa|♨️|Spa & wellness hotel|ml|8.5|contacts||Spa,Springs,Wellness|Hot springs, massage and quiet talk in the steam room.",
+	"convention|🎫|Convention centre|h|7.5|contacts|city|Convention Center,Expo,Halls|Trade fairs and party conventions; whoever runs the halls decides who gets the dates.",
+	"skyhotel|🌃|Five-star tower hotel|h|9|activities|city|Grand,Tower Hotel,Imperial|Six hundred rooms and a rooftop where the city's deals are closed.",
+	"lodge|🏔️|Mountain lodge|m|8|activities|rural|Lodge,Chalet,Peaks|A lodge in the mountains, far from the city and its listening ears."],
+gam:["club|🪩|Night club|s|10|wash|city|Club,Lounge,Room|A velvet rope, a VIP room and cash in every pocket.",
+	"cardroom|♠️|Card room|s|11|wash||Card Room,Poker Club,Casino|Legal poker tables with a back room where the stakes are higher.",
+	"bingo|🎱|Bingo hall|s|9|wash||Bingo,Hall,Palace|Grandmothers and church groups; cash in, cash out, every night.",
+	"bowling|🎳|Bowling & arcade|sm|8|standing||Lanes,Bowl,Fun Center|Lanes, games and a bar; the whole family comes on Sunday.",
+	"tribal|🎲|Tribal casino partnership|lh|11|wash|rural|Casino,Resort,Nation|A casino on tribal land, built with our money and the tribe's licence.",
+	"supper|🎷|Supper club|m|9|activities|city|Supper Club,Jazz Room,Cotton Club|Dinner, a band and a show; the best tables are never for sale.",
+	"cabaret|💃|Cabaret theatre|m|9|activities|city|Cabaret,Follies,Revue|Dancers, comedians and a crowd of the city's best customers.",
+	"sportsbook|📺|Sports-betting lounge|m|10.5|wash||Sportsbook,Lounge,Bet House|Screens on every wall and a betting window that never closes.",
+	"nightlife|🌆|Nightlife district|lh|10|wash|city|Strip,District,After Dark|A street of bars and clubs that never sleeps.",
+	"casinostrip|🎰|Casino strip|x|12|wash||Strip,Boulevard,Mile|A mile of casinos, lights and money; a city that runs on cash."],
+nrg:["wind|🌬️|Wind farm|ml|7|image|rural|Wind Farm,Wind Park,Ridge|Turbines on the ridge, green credits and government subsidies.",
+	"substation|🔌|Substation|sm|6|contacts||Substation,Power Yard,Grid|A switch that feeds four districts.",
+	"gasplant|🔥|Gas power plant|lh|7.5|contacts||Power Station,Generating Station,Plant|Steady power for a million homes on a thirty-year contract.",
+	"water|💧|Water treatment plant|ml|6|contacts||Water Works,Treatment Plant,Reservoir|Clean water for the city; whoever runs it is never ignored.",
+	"desal|🌊|Desalination plant|h|7|contacts|coast|Desalination,Water Plant,Aqua Works|Drinking water from the ocean for a thirsty state.",
+	"oil|🛢️|Oil depot|m|8.5|seizure||Oil Terminal,Depot,Tank Farm|Tanks full of fuel and tanker trucks out all night.",
+	"waste|🗑️|Waste management|sm|9|heatcool||Waste,Sanitation,Disposal|Garbage trucks on every street: the oldest racket in the trade, done legally.",
+	"battery|🔋|Battery storage park|l|8|image||Energy Storage,Battery Park,Grid|Rows of batteries that keep the lights on, built with green money.",
+	"dam|🏞️|Hydro dam|x|6.5|contacts|rural|Dam,Hydro,Reservoir|A dam, a lake and power for half a state.",
+	"telecom|📡|Telecom towers|sm|8.5|contacts||Towers,Network,Telecom|Mobile masts across the state; whoever owns the masts can listen.",
+	"fibre|🔗|Fibre network|l|8|contacts|city|Fiber,Network,Link|Cables under every street; data runs faster than rumours."],
+trn:["taxi|🚕|Taxi & limo depot|s|9|garage||Cabs,Limousines,Dispatch|Cars everywhere at all hours, and drivers who see everything.",
+	"busdepot|🚌|Bus depot|sm|6|garage||Bus Depot,Garage,Terminal|The city's buses sleep here, and the mechanics work nights.",
+	"heliport|🚁|Heliport|m|8|seizure|city|Heliport,Helipad,Sky Port|Rooftop flights for executives who do not want to be seen in traffic.",
+	"toll|🛣️|Toll road|lh|7|contacts||Tollway,Expressway,Turnpike|Every car pays, and the toll booths take cash.",
+	"tram|🚋|Light-rail line|lh|6|standing|city|Line,Light Rail,Streetcar|A tram line through the poor districts; the stops are named after the people who paid.",
+	"bridge|🌉|Bridge|h|6.5|standing||Bridge,Crossing,Span|A bridge that cuts an hour off the drive, with our name on the plaque.",
+	"privair|🛫|Private aviation terminal|ml|9|seizure|air|Jet Center,FBO,Private Terminal|Private jets in and out, and a customs officer who knows the passengers.",
+	"airpark|🅿️|Airport car park|m|9|garage|air|Airport Parking,Park & Fly,Lot|Ten thousand spaces; some cars stay for years.",
+	"station|🚉|Rail station renewal|l|6|image|city|Station,Depot,Terminal|An old station restored, with shops and a clock tower.",
+	"spaceport|🚀|Spaceport|x|7|contacts|rural|Spaceport,Launch Site,Space Center|Rockets launched from the desert: the future, with our name on it."],
+agr:["orchard|🍊|Orchards|sm|6|wash|rural|Orchards,Groves,Ranch|Rows of oranges and lemons; the pickers are paid in cash.",
+	"vineyard|🍇|Vineyard & winery|m|7|activities|rural|Vineyards,Winery,Estate|Wine with the family's name; the tasting room hosts senators.",
+	"dairy|🐄|Dairy farm|sm|6|wash|rural|Dairy,Farms,Creamery|Milk tankers on the road every morning.",
+	"produce|🥬|Produce market|sm|8.5|wash|city|Produce Market,Terminal Market,Mercado|Fruit and vegetables for every restaurant in the city, sold before dawn.",
+	"greenhouse|🌱|Greenhouses|sm|8|stash|rural|Greenhouses,Glasshouses,Nursery|Acres under glass; nobody counts what grows in the back rows.",
+	"packing|📦|Packing house|m|8|seizure|rural|Packing House,Shippers,Cold Packers|Crates packed for the trucks; some crates are heavier than others.",
+	"ranch|🐂|Cattle ranch|ml|6|stash|rural|Ranch,Cattle Co,Spread|Thousands of acres and a private airstrip.",
+	"feedmill|🌾|Grain silo & feed mill|m|7|stash|rural|Silos,Feed Mill,Grain Co|Silos tall enough to hide anything.",
+	"meat|🥩|Meat-packing plant|ml|7.5|wash||Packers,Meats,Provisions|A plant that never stops; its trucks reach every butcher in the state.",
+	"fishfarm|🐠|Fish farm|sm|7|wash|coast|Fish Farm,Aquaculture,Pens|Pens in the bay and a plant on the shore.",
+	"agrihub|🚜|Agri-food hub|h|8|seizure|rural|Food Hub,Agri Park,Food City|Farms, cold stores and packing lines for half the state."]};
+const SZ85={s:"small",m:"medium",l:"large",h:"huge",x:"mega"};
+const TOF85=Object.assign({},OLD85);
+Object.entries(KIND85).forEach(([t,L])=>L.forEach(s=>{const a=s.split("|"),id=a[0];if(PKBY[id]){console.warn("v85 kind clash",id);return;}const sizes=a[3].split("").map(c=>SZ85[c]);
+	const K={id,g:t,lab:a[2],ic:a[1],sizes,lvl:PSIZE[sizes[0]].lvl,y:+a[4],perk:a[5],need:a[6],nouns:a[7].split(","),what:a[8]};PKIND.push(K);PKBY[id]=K;TOF85[id]=t;}));
+TYPE85.forEach(T=>{PGRP[T.k]=[T.ic,T.n];GC59A[T.k]=T.c;LORE59A[T.k]=LORE59A[T.lo];});
+function type85(p){const k=typeof p==="string"?p:p&&p.kind;return TOF85[k]||"res";}
+function kinds85(t){return PKIND.filter(k=>TOF85[k.id]===t);}
+
+/* ---------- 2. titles that fit the type: organisers (by size) and co-investors ---------- */
+const ORG85={
+	res:"Local home builder;Housing association chair|Regional homebuilder;City housing commissioner|Development firm CEO;Deputy mayor for housing|Billionaire developer;State housing secretary|Governor's housing adviser;Federal housing envoy",
+	com:"Shopkeepers' association chair;Market superintendent|Retail chain owner;Chamber of commerce president|Shopping-centre developer;City councilman|Retail magnate;State commerce secretary|Global retail group founder;Sovereign fund envoy",
+	biz:"Accountant;Credit-union director|Bank vice-president;Law-firm senior partner|Investment bank partner;Hedge fund manager|Pension fund chairman;Media owner|Global investment house founder;Treasury adviser",
+	ind:"Workshop owner;Union shop steward|Factory owner;Union local president|Industrial group CEO;State commerce commissioner|Steel magnate;Labor federation boss|Industrial conglomerate chairman;Commerce department envoy",
+	log:"Trucking firm owner;Long-haul dispatcher|Freight forwarder;Teamsters local president|Logistics group CEO;Port commissioner|Rail freight magnate;State transport secretary|Global shipping line owner;Federal trade envoy",
+	sea:"Harbour master;Fishermen's co-op chair|Marina owner;Port commissioner|Port authority director;Retired Coast Guard captain|Shipping magnate;Port authority minister|Global terminal operator founder;Retired Navy admiral",
+	cmn:"Parish priest;Neighbourhood council member|Community foundation director;City councilwoman|Charity foundation chair;Bishop's secretary|Philanthropist;Bishop of the diocese|Cardinal's envoy;National foundation chair",
+	hea:"Family doctor;Pharmacist|Clinic chain owner;Hospital board member|Hospital chief executive;Chief of surgery|Health-care magnate;State health secretary|Pharmaceutical group founder;Federal health adviser",
+	edu:"School principal;Parish school board chair|College president;School board president|University chancellor;State education commissioner|Chair of the board of regents;State senator|Federal education adviser;Ivy League trustee",
+	gov:"Fire captain;District police sergeant|Station captain;City council member|Chief of police;County sheriff|Deputy mayor;State attorney general|Governor's chief adviser;Retired federal judge",
+	cul:"Gallery owner;Club promoter|Theatre impresario;Arts council chair|Team owner;Film producer|Studio head;Sports league commissioner|Olympic bid chairman;Media empire founder",
+	hos:"Restaurateur;Hotel concierge|Hotel owner;Tourism board chair|Hotel group CEO;Convention bureau president|Resort magnate;State tourism secretary|Global hotel chain founder;Sovereign fund envoy",
+	gam:"Club owner;Bartender who hears everything|Card-room owner;Gaming commissioner|Casino operator;Tribal council chairman|Casino magnate;State gaming board chair|Global casino group founder;State senator",
+	nrg:"Utility district manager;Substation engineer|Power company executive;Water board chair|Utility CEO;State assembly member|Energy magnate;State energy commissioner|Oil and gas baron;Federal energy adviser",
+	trn:"Taxi fleet owner;Bus depot manager|Transit board member;Airport ground supervisor|Transit authority director;Airport commissioner|Airline founder;State transportation secretary|Federal transport adviser;Infrastructure fund founder",
+	agr:"Farmer;Produce vendor|Ranch owner;Farm bureau president|Agri-business CEO;County supervisor|Agri-food magnate;State agriculture secretary|Commodity trading house founder;Federal agriculture adviser"};
+const CO85={
+	res:[["Real-estate lawyer","legal",2],["Neighborhood council member","political",2],["Planning commissioner","political",3],["Mortgage banker","legal",2],["Housing authority director","political",4]],
+	com:[["Shopkeepers' association chair","legal",1],["Bank manager","legal",2],["City council member","political",3],["Health inspector","political",2],["Retail chain owner","legal",4]],
+	biz:[["Bank manager","legal",2],["Tax attorney","legal",3],["Hedge fund manager","legal",4],["Retired SEC examiner","political",4],["Federal judge","political",6]],
+	ind:[["Union shop steward","political",1],["Factory owner","legal",2],["Building inspector","political",2],["Teamsters boss","political",3],["State senator","political",5]],
+	log:[["Long-haul dispatcher","legal",1],["Weigh-station chief","political",2],["Customs broker","legal",2],["Teamsters boss","political",3],["Port commissioner","political",4]],
+	sea:[["Dock foreman","legal",1],["Customs inspector","political",2],["Harbour master","political",3],["Coast Guard officer","political",4],["Port authority minister","political",5]],
+	cmn:[["Parish priest","legal",1],["Neighborhood council member","political",2],["Social worker","legal",1],["Bishop of the diocese","legal",4],["Mayor","political",5]],
+	hea:[["Pharmacist","legal",1],["Hospital administrator","legal",2],["Chief of surgery","legal",3],["Medical examiner","political",3],["State health secretary","political",5]],
+	edu:[["School principal","legal",1],["School board president","political",2],["College dean","legal",3],["Education commissioner","political",4],["State senator","political",5]],
+	gov:[["Patrol sergeant","political",1],["Station captain","political",3],["County supervisor","political",4],["Chief of police","political",5],["Federal judge","political",6]],
+	cul:[["Club promoter","legal",1],["Film producer","legal",2],["Arts council chair","political",3],["Team owner","legal",4],["Media owner","legal",5]],
+	hos:[["Hotel concierge","legal",1],["Restaurateur","legal",1],["Tourism board chair","political",3],["Hotel group CEO","legal",4],["Convention bureau president","political",4]],
+	gam:[["Bartender","legal",1],["Gaming inspector","political",2],["Tribal council chairman","political",4],["Gaming commissioner","political",4],["State gaming board chair","political",5]],
+	nrg:[["Substation engineer","legal",1],["Water board member","political",2],["Utility commissioner","political",3],["State energy commissioner","political",4],["Governor's energy adviser","political",6]],
+	trn:[["Taxi union boss","political",1],["Airport ground supervisor","political",2],["Transit board member","political",3],["Airport commissioner","political",4],["State transportation secretary","political",5]],
+	agr:[["Produce vendor","legal",1],["Farm bureau president","legal",2],["County agricultural commissioner","political",3],["Border Patrol supervisor","political",4],["State agriculture secretary","political",5]]};
+/* who on our side fits a type: payroll seats (BROLES ids) and the jobs on the contact list */
+const FITR85={res:["nbc","cc","dmayor","clerk"],com:["nbc","cc","bartender"],biz:["cc","dmayor","stsen","stasm"],ind:["foreman","trucker","nbc","sgtng"],log:["trucker","weigh","cargo","foreman","ground"],
+	sea:["dock","crane","foreman","customs","cglt","portcl","portmin"],cmn:["nbc","cc","mayor"],hea:["cc","stasm","clerk"],edu:["nbc","stasm","cc"],gov:["capt","chief","sheriff","judge","da","dda","cc","mayor","dmayor","patrol","sgtpd","plt","dchief"],
+	cul:["cc","mayor","bartender","concierge"],hos:["concierge","bartender"],gam:["bartender","concierge","stsen","gov"],nrg:["stasm","stsen","ltgov","gov"],trn:["cargo","ground","pilot","trucker","dmayor"],agr:["trucker","weigh","sheriff","bpagent"]};
+const FITC85={res:/roofer|front counter/i,com:/vendor|counter|butcher/i,biz:/clerk|broker/i,ind:/mechanic|cutter/i,log:/transport|courier|mechanic/i,sea:/transport|courier/i,cmn:/friend|roofer/i,hea:/cleaner|cutter/i,
+	edu:/tagger|runner/i,gov:/clerk|courthouse/i,cul:/tagger|security/i,hos:/security|club|counter/i,gam:/security|club|fence|debt/i,nrg:/mechanic/i,trn:/transport|courier|mechanic/i,agr:/produce|butcher|vendor/i};
+function theme85(p){const t=type85(p),s=p.id+"|t85",zi=Math.max(0,PSZ.indexOf(p.size)),O=(ORG85[t]||"").split("|");
+	if(O[zi]&&p.org)p.org.title=pk12(O[zi].split(";"),s+"|o");
+	const C=(CO85[t]||[]).filter(x=>x[2]<=2+zi);if(C.length&&p.co&&p.co.length){const n=Math.min(p.co.length,2);for(let i=0;i<n;i++){const x=C[ph12(s+"|c"+i)%C.length];if(p.co.some(c=>c.title===x[0]))continue;Object.assign(p.co[i],{title:x[0],cat:x[1],rk:x[2]});}}
+	p.t85=t;return p;}
+{const _g=prjGen;prjGen=function(P,slot,cyc,rw){const p=_g.apply(this,arguments);try{theme85(p);}catch(e){}return p;};}
+let FC85={k:"",m:{}};
+function fit85(p){const t=type85(p),k=Math.floor(G.t)+"|"+Object.keys(G.payroll||{}).length+"|"+Object.keys(G.met||{}).length+"|"+Object.keys((G.proj||{}).contacts||{}).length;if(FC85.k!==k)FC85={k,m:{}};
+	if(FC85.m[t])return FC85.m[t];const R=FITR85[t]||[],C=FITC85[t],T=new Set((ORG85[t]||"").split(/[|;]/).concat((CO85[t]||[]).map(x=>x[0]))),out=[],seen=new Set(),add=(n,w,k)=>{if(!n||seen.has(n))return;seen.add(n);out.push({n,w,k});};
+	try{W2.bribes.forEach(b=>{if(R.includes(b.role)&&(onPay(b.id)||(G.bintro||{})[b.id]))add(b.n,b.t,"off");});}catch(e){}
+	try{CONTACTS.forEach(c=>{if(G.met&&G.met[c[0]]&&C&&C.test(c[3]))add(c[0],c[3],"con");});}catch(e){}
+	try{Object.values(G.proj.contacts||{}).forEach(c=>{if(T.has(c.title))add(c.n,c.title,"prj");});}catch(e){}
+	return FC85.m[t]=out;}
+{const _d=prjDisc;prjDisc=function(p){const d=_d.apply(this,arguments);try{const f=fit85(p),T=TYPEBY85[type85(p)];if(f.length){const v=Math.min(V85.fitMax,f.length*V85.fit);d.parts.push(["People who fit the "+T.n+" type ("+f.length+")",v]);d.tot=Math.min(.35,d.parts.reduce((s,x)=>s+x[1],0));}}catch(e){}return d;};}
+
+/* ---------- 3. stakes keep their own project (the chains were re-dealt with the new kinds) ---------- */
+{const _po=prjOf;prjOf=function(P){const L=_po.apply(this,arguments);try{const S=(G.proj.stakes||[]).filter(s=>s.st!=="sold"&&s.p&&s.p.place===P.key);if(!S.length)return L;
+	const out=L.map(p=>{const s=S.find(x=>x.p.id===p.id);return s?s.p:p;});S.forEach(s=>{if(!out.some(p=>p.id===s.p.id))out.push(s.p);});return out;}catch(e){return L;}};}
+
+/* ---------- 4. the board: at most twelve on offer, two new a quarter, REMOVE makes room ---------- */
+function qKey85(day){const D=dateOf(day==null?Math.floor(G.t):day);return D.y+"-"+Math.floor(D.m/3);}
+function nextQ85(){const d0=Math.floor(G.t);for(let d=d0+1;d<d0+100;d++){const D=dateOf(d);if(D.d===1&&D.m%3===0)return d;}return d0+92;}
+function cands85(){const mo=PMON();return prjAll().filter(x=>{const p=x.p,ph=prjPhase(p,mo);return ph>=0&&ph<4&&!p.rw&&!prjMine(p.id).length&&prjFree(p,ph)>0;});}
+function clean85(){const V=v85Fix(G),mo=PMON(),by=new Map(prjAll().map(x=>[x.p.id,x]));V.b=V.b.filter(b=>{const x=by.get(b.id);if(!x||prjMine(b.id).length)return false;const ph=prjPhase(x.p,mo);return ph>=0&&ph<4&&prjFree(x.p,ph)>0;});return by;}
+function fill85(n){const V=v85Fix(G),lv=prjLevel(),q=qKey85(),on=new Set(V.b.map(b=>b.id)),by=new Map(prjAll().map(x=>[x.p.id,x])),tOn=new Set(V.b.map(b=>by.get(b.id)).filter(Boolean).map(x=>type85(x.p))),mo=PMON();
+	let room=Math.min(n,V85.board-V.b.length),got=0;if(room<=0)return 0;
+	const C=cands85().filter(x=>!on.has(x.p.id)&&!V.gone[x.p.id]&&PSIZE[x.p.size].lvl<=lv+1);
+	while(room>0&&C.length){let bi=-1,bs=-1e9;C.forEach((x,i)=>{const z=PSIZE[x.p.size].lvl,ph=prjPhase(x.p,mo);const s=fr12(x.p.id+"|b85|"+q)+(tOn.has(type85(x.p))?0:1)+(z>=lv-1?.5:0)+(ph<=1?V85.early:0);if(s>bs){bs=s;bi=i;}});
+		const x=C.splice(bi,1)[0];V.b.push({id:x.p.id,d:Math.floor(G.t)});tOn.add(type85(x.p));room--;got++;}
+	return got;}
+function board85(){const V=v85Fix(G),by=clean85();if(!V.q&&!MAPWIN){V.q=qKey85();fill85(V85.start);}return V.b.map(b=>by.get(b.id)).filter(Boolean);}
+function onBoard85(id){return v85Fix(G).b.some(b=>b.id===id);}
+function remove85(id){const V=v85Fix(G);if(!V.b.some(b=>b.id===id))return;V.b=V.b.filter(b=>b.id!==id);V.gone[id]=Math.floor(G.t);const A=prjAll().find(x=>x.p.id===id);log85("Removed from the board: "+(A?A.p.name:id));
+	toast("Taken off the board — room for a new project on "+fmtDate(nextQ85())+".");}
+function quarter85(day){if(MAPWIN)return;const V=v85Fix(G),D=dateOf(day);if(D.d!==1||D.m%3!==0)return;const k=qKey85(day);if(V.q===k)return;V.q=k;clean85();const before=new Set(V.b.map(b=>b.id)),n=fill85(V85.perQ);
+	if(n){const nw=V.b.filter(b=>!before.has(b.id)),by=new Map(prjAll().map(x=>[x.p.id,x])),names=nw.map(b=>by.get(b.id)).filter(Boolean).map(x=>TYPEBY85[type85(x.p)].ic+" "+x.p.name+" ("+x.p.pn+", "+PSIZE[x.p.size].lab.toLowerCase()+")");
+		log85("New on the board: "+names.join(" · "));try{alert({ic:"🏗️",cat:"money",title:n+" new project"+(n>1?"s":"")+" on the board",lines:names.concat(["Operations › Estate › Open Projects · the board holds "+V.b.length+" of "+V85.board+"."])});}catch(e){}}}
+{const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);try{quarter85(day);}catch(e){console.warn("v85 board",e);}return r;};}
+
+/* ---------- 5. places not open yet: their projects are counted and shown locked ---------- */
+let LK85={k:"",L:[]};
+function lockPlaces85(){const open=new Set(prjPlaces().map(P=>P.key)),CN=Object.fromEntries(CONTS29),out=[];
+	HUBS.forEach(h=>{if(h.city==="Los Angeles")return;const k="c:"+h.city;if(open.has(k)||out.some(P=>P.key===k))return;
+		out.push({key:k,n:h.city,kind:"city",w:3,pop:4,t:["commercial","urban-mid"].concat(PORT_CITIES.includes(h.city)?["port","coast"]:[]).concat(["airport"]),slots:5,stand:k,state:h.state,lk85:"open "+h.state+" on the US map (or talk your way into "+h.city+") to join"});});
+	REGIONS.forEach(r=>{if(!r||r.cont==="an")return;const k="r:"+r.id;if(open.has(k))return;out.push({key:k,n:r.n,kind:"region",w:2,pop:2,t:r.t||[],slots:3,stand:"k:"+r.cont,cont:r.cont,country:r.country,lk85:"open "+(CN[r.cont]||r.cont)+" on the world map to join"});});
+	return out;}
+function locked85(){const q=qKey85(),open=prjPlaces().map(P=>P.key).join(),key=q+"|"+open;if(LK85.k===key)return LK85.L;const mo=PMON(),L=[];
+	lockPlaces85().forEach(P=>{for(let i=0;i<P.slots;i++){try{const p=prjGen(P,i,"q"+q);p.born=Math.round((mo-p.D*fr12(p.id+"|ph85")*.7)*10)/10;p.lk85=P.lk85;dress59a(p,P);L.push({p,P,lk:1});}catch(e){}}});
+	LK85={k:key,L};return L;}
+{const _l=prjLock;prjLock=function(p){const w=_l.apply(this,arguments);if(p&&p.lk85)w.unshift(p.lk85.charAt(0).toUpperCase()+p.lk85.slice(1));return w;};}
+
+/* place names of two words keep both ("Las Vegas", "San Pedro", "El Segundo" — not "Las", "San", "El") */
+const PRE85=/^(San|Santa|Santo|Los|Las|El|La|Le|Long|New|North|South|East|West|Port|Del|Mar|St\.|Saint|Fort|Palm|Salt|Baton|Kansas|Oklahoma|Hong|Buenos|Rio|Sao|São|Ciudad|Costa|Puerto|Mexico|Cape|Tel|Abu|Kuala|Sri|Hyde|Boyle|Culver|Baldwin|Beverly|Highland|Silver|Echo|Lincoln|Marina|Pacific|Palos|Signal|Studio|Sherman|Van|Mid|Hollywood|Downtown|Central|Little|Inland|Ho|Phnom|Addis|Dar|Golden|Sierra|Tierra|Port)$/;
+{const _dr=dress59a;dress59a=function(p,P){const was=!!p.lore,r=_dr.apply(this,arguments);try{if(!was&&!p.nm85){p.nm85=1;const full=String((P&&P.n)||p.pn||"").split(/[,(]/)[0].trim(),w=full.split(" ");
+	if(w.length>1&&PRE85.test(w[0])){const two=w.slice(0,2).join(" ");if(p.name.indexOf(two)<0)p.name=p.name.replace(new RegExp("(^|New |at )"+w[0].replace(/[.]/g,"\\.")+"(?= )"),"$1"+two);}}}catch(e){}return r;};}
+/* ---------- 6. the card and the boxes: the type's colour and name, people who fit, REMOVE FROM THE BOARD ---------- */
+function fitHtml85(p){const f=fit85(p),T=TYPEBY85[type85(p)];if(!f.length)return `<div class="fp85">🤝 <b>PEOPLE WHO FIT</b> <span>nobody yet — put a ${esc(FITR85[type85(p)].slice(0,3).map(r=>((BROLES.find(b=>b.id===r)||{}).t||r).split(" (")[0].toLowerCase()).join(", "))} on the payroll, or meet one at a project</span></div>`;
+	const v=Math.min(V85.fitMax,f.length*V85.fit);
+	return `<div class="fp85" data-tip="${esc("Known people whose work fits a "+T.n.toLowerCase()+" project: seats on your payroll, contacts and project contacts with the right job. Each one takes "+Math.round(V85.fit*100)+"% off the price of a share, up to "+Math.round(V85.fitMax*100)+"%.")}">🤝 <b>PEOPLE WHO FIT</b> ${f.slice(0,V85.fitShow).map(x=>`<a class="pn24" data-p24="${esc(x.n)}">${esc(x.n)}</a><i>${esc(String(x.w).split(/[,(—]/)[0].trim())}</i>`).join(" · ")}${f.length>V85.fitShow?` <i>+${f.length-V85.fitShow} more</i>`:""} <u>−${Math.round(v*100)}%</u></div>`;}
+{const _c=card59a;card59a=function(p,P){let h=_c.apply(this,arguments);try{const T=TYPEBY85[type85(p)],K=PKBY[p.kind]||{lab:""},onB=onBoard85(p.id),mine=prjMine(p.id).length;
+	h=h.replace(/<div class="bn59a" style="--gc:[^"]*"><span>[^<]*<\/span>/,`<div class="bn59a" style="--gc:${T.c}"><span>${T.ic} ${esc(T.n.toUpperCase())} · ${esc(K.lab.split(" (")[0])}${onB?" · 📋 ON THE BOARD":p.lk85?" · 🔒 LOCKED":""}</span>`);
+	h=h.replace('<div class="pk59a">',fitHtml85(p)+'<div class="pk59a">');
+	h=h.replace(/<button class="btn ghost dz59a"[^>]*>[^<]*<\/button>/,onB&&!mine?`<button class="btn ghost dz59a rm85" data-rm85="${esc(p.id)}" data-tip="${esc("Take it off the board. It will not come back, and its place is filled at the next quarter (at most "+V85.perQ+" new projects a quarter).")}">✕ REMOVE FROM THE BOARD</button>`:"");}catch(e){console.warn("v85 card",e);}return h;};}
+{const _m=mini79;mini79=function(x,on){let h=_m.apply(this,arguments);try{const T=TYPEBY85[type85(x.p)];h=h.replace(/style="--gc:[^"]*"/,`style="--gc:${T.c}"`);if(onBoard85(x.p.id))h=h.replace('class="mb79 ','class="mb79 bd85 ');}catch(e){}return h;};}
+
+/* ---------- 7. the page: the type boxes first, then one type's projects ---------- */
+function counts85(){const B=board85(),st=(G.proj.stakes||[]).filter(s=>s.st!=="sold"),L=locked85(),c={};TYPE85.forEach(T=>c[T.k]={b:0,o:0,l:0});
+	B.forEach(x=>c[type85(x.p)].b++);st.forEach(s=>c[type85(s.p)].o++);L.forEach(x=>c[type85(x.p)].l++);return {c,B,st,L};}
+const PSH85={wash:"Washes cash",standing:"Standing",image:"Public Image",heatcool:"Cools the heat",contacts:"Top contacts",stash:"Safer stash",garage:"Garage space",seizure:"Fewer seizures",activities:"Cheaper events",audit:"Fewer audits",honour:"Honour"};
+function tile85(T,c){const ks=kinds85(T.k),sz=PSZ.filter(z=>ks.some(k=>k.sizes.includes(z))),lo=PSIZE[sz[0]].cap[0],hi=PSIZE[sz[sz.length-1]].cap[1],lv=prjLevel(),pc={};
+	ks.forEach(k=>pc[k.perk]=(pc[k.perk]||0)+1);const perks=Object.entries(pc).sort((a,b)=>b[1]-a[1]).slice(0,3).map(e=>e[0]),ys=ks.map(k=>k.y);
+	const zl={small:"S",medium:"M",large:"L",huge:"H",mega:"MEGA"};
+	return `<button class="tb85 ${c.b||c.o?"":"dim"}" data-t85="${T.k}" style="--tc:${T.c}"><div class="th85"><i>${T.ic}</i><b>${esc(T.n.toUpperCase())}</b></div><span class="if84" data-tip="${esc(T.info)}">i</span>
+	<div class="bd85w"><div class="tn85"><span class="b" data-tip="On the board now: open to join."><b>${c.b}</b> on the board</span><span class="o" data-tip="Your stakes of this type."><b>${c.o}</b> ours</span><span class="l" data-tip="Projects of this type in places you have not opened yet."><b>${c.l}</b> 🔒 locked</span></div>
+	<div class="ti85"><div class="tm85"><span>💰 ${bigMoney(lo)} – ${bigMoney(hi)}</span><span>📈 ${Math.min(...ys)}–${Math.max(...ys)}% a year</span></div>
+	<div class="tz85">${PSZ.map(z=>`<u class="${sz.includes(z)?"on":""}${PSIZE[z].lvl>lv+1?" far":""}" style="--zc:${PSIZE[z].col}" data-tip="${esc(PSIZE[z].lab+": "+bigMoney(PSIZE[z].cap[0])+" – "+bigMoney(PSIZE[z].cap[1])+", "+PSIZE[z].dur[0]+"–"+PSIZE[z].dur[1]+" months to build."+(sz.includes(z)?"":" None of this type.")+(PSIZE[z].lvl>lv+1?" The board brings these when the empire grows to "+GROWTH[Math.max(0,PSIZE[z].lvl-1)].n+".":""))}">${zl[z]}</u>`).join("")}</div>
+	<div class="tp85" data-tip="${esc(perks.map(k=>PERK[k][0]+" "+PERK[k][1]).join("\n"))}">${perks.map(k=>PERK[k][0]+" "+esc(PSH85[k]||k)).join(" · ")}</div>
+	<div class="tk85"><b>${ks.length} kinds</b> · ${esc(ks.slice(0,5).map(k=>k.lab.split(" (")[0]).join(", "))}…</div></div></div></button>`;}
+function projPage85(){if(MAPWIN)return projPage79();const u=ui59a(),{c,B,st,L}=counts85(),mo=PMON(),op=st.filter(s=>prjPhase(s.p,mo)===4),nq=nextQ85(),room=Math.max(0,V85.board-B.length),nC=Object.keys(G.proj.contacts||{}).length;
+	let h=head10("ops","Operations","Building projects by type: the board holds at most "+V85.board+"; up to "+V85.perQ+" new ones arrive each quarter.");
+	h+=`<div class="v9sum">${[["📋","On the board",B.length+" / "+V85.board,"At most "+V85.board+" projects are on offer at a time. Your stakes do not count. REMOVE one to make room.","",B.length?"":"empty"],
+		["⏳","Next new",fmtDate(nq),"Up to "+Math.min(V85.perQ,room||V85.perQ)+" new projects arrive on "+fmtDate(nq)+" (at most "+V85.perQ+" a quarter, never above "+V85.board+").","",""],
+		["📒","Your stakes",st.length,"Your stakes, paid and still to pay. Click for the list.","stk",st.length?"":"empty"],
+		["💵","Still to pay",bigMoney(st.reduce((s,x)=>s+Math.max(0,x.price-x.paid),0)),"The monthly calls still to come.","stk",st.length?"bad":""],
+		["📈","Income a month",money(op.reduce((s,x)=>s+x.paid*x.p.y/1200,0)),"Clean income from the projects that are open.","stk",op.length?"ok":""],
+		["🔒","Locked elsewhere",L.length,"Projects in cities and regions you have not opened. Open a state on the US map or a continent and they come within reach.","",""],
+		["📇","Project contacts",nC,"Organisers and co-investors you met. Click for the list.","con",""]].map(([i,t,v,tip,k,cl])=>`<div class="card${k?" ck":""}" ${k?`data-pop59a="${k}"`:""} data-tip="${esc(tip)}"><span class="muted small">${i} ${t}</span><b class="${cl}">${v}</b></div>`).join("")}</div>`;
+	const btns=`<span class="sp59a"></span><button class="btn ghost" data-pop59a="stk">📒 My stakes</button><button class="btn ghost" data-pop59a="con">📇 Contacts</button><button class="btn ghost" data-pop59a="log">📜 Log</button>`;
+	if(!u.t85){OP79={L:[],sel:"",pg:0};
+		h+=`<div class="fb59a fb85"><span>THE BOARD</span><button class="btn gold" data-t85="*">📋 Everything on the board (${B.length})</button><span class="nt85">${room?room+" place"+(room>1?"s":"")+" free · ":"full · "}up to ${V85.perQ} new on ${fmtDate(nq)}</span>${btns}</div>`;
+		return h+`<div class="tg85 fill79" data-fill79="tg85">${TYPE85.map(T=>tile85(T,c[T.k])).join("")}</div>`;}
+	const all=u.t85==="*",T=all?{k:"*",ic:"📋",n:"Everything on the board",c:"#8a6a2a"}:TYPEBY85[u.t85]||TYPE85[0],sh=u.s85||"all",z=u.z85||"all",isT=x=>all||type85(x.p)===T.k;
+	const by=new Map();const put=(x,w)=>{if(!by.has(x.p.id))by.set(x.p.id,Object.assign({w},x));};
+	if(sh==="all"||sh==="mine")st.forEach(s=>{const P=prjPlace(s.p.place)||{key:s.p.place,n:s.p.pn,kind:"city"};put({p:s.p,P},0);});
+	if(sh==="all"||sh==="board")B.forEach(x=>put(x,1));
+	if((sh==="all"&&!all)||sh==="locked")L.forEach(x=>put(x,2));
+	let list=[...by.values()].filter(isT).filter(x=>z==="all"||x.p.size===z).sort((a,b)=>a.w-b.w||prjPhase(a.p,mo)-prjPhase(b.p,mo)||b.p.cap-a.p.cap);
+	const sel=(k,cur,opts)=>`<select data-${k}="1">${opts.map(([v,l])=>`<option value="${v}" ${cur===v?"selected":""}>${esc(l)}</option>`).join("")}</select>`;
+	const cc=all?{b:B.length,o:st.length,l:L.length}:c[T.k];
+	h+=`<div class="fb59a fb85"><button class="btn gold" data-t85="">◀ ALL TYPES</button><b class="tt85" style="--tc:${T.c}">${T.ic} ${esc(T.n.toUpperCase())}</b>${all?"":ii(T.info)}
+		<span>SHOW</span>${sel("s85",sh,[["all","☰ Ours, on the board"+(all?"":" and locked")],["board","📋 On the board ("+cc.b+")"],["mine","📒 Ours ("+cc.o+")"],["locked","🔒 Locked ("+cc.l+")"]])}
+		<span>SIZE</span>${sel("z85",z,[["all","All sizes"]].concat(PSZ.map(v=>[v,PSIZE[v].lab])))}${btns}</div>`;
+	if(!list.length){OP79={L:[],sel:"",pg:0};return h+`<div class="em59a">＋ <b>Nothing ${sh==="mine"?"of ours":sh==="locked"?"locked":"on the board"} ${all?"":"of this type"} right now.</b> ${sh==="board"||sh==="all"?"Up to "+V85.perQ+" new projects arrive on "+fmtDate(nq)+"; the board holds at most "+V85.board+". REMOVE one you do not want to make room.":"Change SHOW or SIZE."}</div>`;}
+	const key="t85|"+T.k+"|"+sh+"|"+z;let cur=list.find(x=>x.p.id===u.sel79);if(!cur){cur=list[0];u.sel79=cur.p.id;}
+	OP79={L:list,sel:cur.p.id,pg:OP79.key===key?OP79.pg:0,key,t85:T.n.toLowerCase()};
+	const nB=list.filter(x=>x.w===1).length,nO=list.filter(x=>x.w===0).length,nL=list.filter(x=>x.w===2).length;
+	h+=`<div class="md79 fill79" data-fill79="proj"><div class="ml79">${card59a(cur.p,cur.P)}</div><div class="mr79"><div class="mh79"><b>${T.ic} ${esc(T.n)}</b><span>${nB} on the board · ${nO} ours${nL?" · "+nL+" 🔒 locked":""} · click a box: it opens on the left</span></div><div class="mg79"></div><div class="mn79"></div></div></div>`;
+	return h;}
+FILL79.tg85=function(p){const W=p.clientWidth,H=p.clientHeight,n=p.children.length;let best=4,bs=1e9;[4,8].forEach(cols=>{const rows=Math.ceil(n/cols),r=(W/cols)/(H/rows),s=Math.abs(Math.log(r/1.7));if(s<bs){bs=s;best=cols;}});
+	const rows=Math.ceil(n/best);p.style.gridTemplateColumns=`repeat(${best},1fr)`;p.style.gridAutoRows=Math.max(140,Math.floor((H-(rows-1)*10)/rows))+"px";p.classList.toggle("c8",best===8);};
+{const _fp=FILL79.proj;FILL79.proj=function(p){_fp.apply(this,arguments);try{if(OP79.t85){const s=p.querySelector(".mn79>span:only-child");if(s)s.textContent="all "+OP79.L.length+" · "+OP79.t85;}}catch(e){}};}
+function projBind85(){projBind79();const v=$("#v-ops");if(!v)return;const u=ui59a();
+	v.querySelectorAll("[data-t85]").forEach(b=>b.onclick=e=>{if(e.target.closest(".if84"))return;u.t85=b.dataset.t85;u.s85="all";u.z85="all";u.sel79="";OP79.pg=0;$("#tip").style.display="none";renderPage("ops");});
+	v.querySelectorAll("[data-s85]").forEach(s=>s.onchange=()=>{u.s85=s.value;u.sel79="";renderPage("ops");});
+	v.querySelectorAll("[data-z85]").forEach(s=>s.onchange=()=>{u.z85=s.value;u.sel79="";renderPage("ops");});
+	v.querySelectorAll("[data-rm85]").forEach(b=>b.onclick=e=>{e.stopPropagation();remove85(b.dataset.rm85);u.sel79="";renderPage("ops");});}
+/* a click on a box re-binds the card's buttons: REMOVE as well */
+{const _pk=pick79;pick79=function(id){_pk.apply(this,arguments);try{const v=$("#v-ops");v.querySelectorAll(".ml79 [data-rm85]").forEach(b=>b.onclick=e=>{e.stopPropagation();remove85(b.dataset.rm85);ui59a().sel79="";renderPage("ops");});}catch(e){}};}
+extPage26("ops","Open Projects",projPage85,projBind85);
+TILE26["ops|Open Projects"]=()=>{try{return [board85().length+" / "+V85.board+" on the board"];}catch(e){return [0];}};
+/* v81: a main tab opens fresh — the type grid first */
+{const _sh=showTab;showTab=function(id){if(id==="ops"&&!MAPWIN)try{ui59a().t85="";}catch(e){}return _sh.apply(this,arguments);};}
+TUTOR["ops|Open Projects"]="Open Projects opens on the sixteen project TYPES — Residential, Commercial, Business & Finance, Industrial, Logistics, Ports, Community, Health, Education, Government & Public Safety, Culture & Sport, Hospitality, Gaming & Nightlife, Energy, Transport and Agriculture. Each box shows how many of its projects are on the board, how many you hold and how many are 🔒 locked in places you have not opened, the budget from the smallest to the biggest, the sizes it comes in (S M L H MEGA; a dim size waits for a bigger empire), its usual perks and its kinds; the ⓘ tells what the type is good for. Click a box to see its projects: the chosen one on the left, every project of the type as a small box on the right (◀ ALL TYPES goes back). THE BOARD: at most "+V85.board+" projects are on offer at a time and at most "+V85.perQ+" new ones arrive each quarter (1 January, April, July, October), bigger ones as the empire grows. ✕ REMOVE FROM THE BOARD takes one off for good and makes room. Your stakes never count. The card names the PEOPLE WHO FIT — payroll seats, contacts and project contacts whose job suits the type — and each takes "+Math.round(V85.fit*100)+"% off a share (up to "+Math.round(V85.fitMax*100)+"%). Organisers and co-investors carry titles that fit the type.";
+
+/* ---------- 8. research idea 4: the faster cook (two phases; a purer batch loses fewer of its kilos) ---------- */
+try{if(!RS83.some(r=>r[0]==="fast"))RS83.splice(RS83.findIndex(r=>r[0]==="sig"),0,["fast","⏱️","Faster cook",2,null,"A practised cook wastes less on the way up: a batch above 50% purity loses "+Math.round(V85.fast*100)+"% fewer of its kilos a phase (at 100% purity: ⅓ of the kilos becomes ½, then ⅔)."]);}catch(e){console.warn("v85 fast",e);}
+{const _k=kgF83;kgF83=function(o,row){const f=_k.apply(this,arguments);try{const l=lv83(o.make||"meth","fast"),b=V83.kg[row];if(!l||!(b<1))return f;return f*(1-(1-b)*(1-V85.fast*l))/b;}catch(e){return f;}};}
+
+/* ---------- 9. portraits: a prop for the job (badge, gavel, stethoscope, ledger …) ---------- */
+const JOB85=[[/judge|justice|courthouse|court /i,"gavel"],[/doctor|surgeon|nurse|medical|pharmac|physician/i,"steth"],[/pizza|chef|baker|trattoria|restaurant|cook\b(?!.*lab)/i,"pizza"],
+	[/mechanic|garage|welder|bumper/i,"wrench"],[/dock|crane|foreman|harbou?r|longshore|port clerk/i,"hook"],[/pilot|airport|cargo handler|aviation/i,"wings"],
+	[/banker|accountant|bank |broker|financ|treasur/i,"ledger"],[/lawyer|attorney|prosecutor|counsel/i,"brief"],[/council|mayor|senator|assembly|governor|congress|minister|parliament/i,"pin"],
+	[/police|sheriff|patrol|detective|officer|trooper|agent|marshal|deputy|customs|border/i,"badge"],[/butcher|knife|knives/i,"cleaver"],[/priest|bishop|monsignor|pastor|father /i,"rosary"],
+	[/driver|trucker|courier|dispatcher|transport|runner/i,"keys"],[/bartender|club|concierge|bar /i,"glass"],[/farmer|ranch|produce|vendor|grocer/i,"crate"],[/chemist|scientist|alchim|lab /i,"flask"]];
+const D85='stroke="#1c110b" stroke-width=".7"';
+const PROP85={
+	badge:`<path d="M27 99 l4 -2 l4 2 v5 q-4 4 -8 0Z" fill="#d9b44a" ${D85}/><circle cx="31" cy="101.6" r="1.2" fill="#7a5a14"/>`,
+	steth:`<path d="M42 88 q-5 12 4 18 M58 88 q5 12 -4 18" fill="none" stroke="#2b2b2b" stroke-width="1.5"/><circle cx="50" cy="108" r="3" fill="#bfc6cc" ${D85}/>`,
+	gavel:`<g transform="translate(12 104) rotate(-30)"><rect x="-1.2" y="0" width="2.4" height="13" fill="#6b4423" ${D85}/><rect x="-5" y="-4" width="10" height="5" rx="1" fill="#8a5a2b" ${D85}/></g><rect x="3" y="114" width="17" height="3" fill="#5a3a1a" ${D85}/>`,
+	pizza:`<circle cx="14" cy="110" r="8" fill="#e8b25a" ${D85}/><circle cx="14" cy="110" r="6" fill="#c0392b"/><circle cx="11" cy="108" r="1.3" fill="#f3ead2"/><circle cx="16.5" cy="112" r="1.3" fill="#f3ead2"/><circle cx="16" cy="107" r="1" fill="#2e5a1a"/><circle cx="12" cy="113" r="1" fill="#2e5a1a"/>`,
+	wrench:`<g transform="translate(13 108) rotate(40)"><rect x="-1.4" y="-8" width="2.8" height="16" rx="1" fill="#9aa3ab" ${D85}/><path d="M-4.5 -8 a4.5 4.5 0 1 1 9 0 h-2.6 v-2.4 h-3.8 v2.4Z" fill="#9aa3ab" ${D85}/></g>`,
+	hook:`<path d="M14 90 v11" stroke="#555" stroke-width="1.3"/><path d="M14 101 q-5 0 -5 5 q0 5 5 5 q4 0 4 -4" fill="none" stroke="#8d8d9a" stroke-width="2.2"/>`,
+	wings:`<path d="M24 101 q4 -3 8 0 q4 -3 8 0 q-4 3 -8 1.5 q-4 1.5 -8 -1.5Z" fill="#d9b44a" ${D85}/>`,
+	ledger:`<rect x="4" y="104" width="18" height="13" rx="1" fill="#5a1a1a" ${D85}/><rect x="6.5" y="106.5" width="13" height="8" fill="none" stroke="#d9b44a" stroke-width=".5"/><path d="M8 109 h9 M8 111.5 h7" stroke="#d9b44a" stroke-width=".4"/>`,
+	brief:`<rect x="3" y="105" width="20" height="13" rx="2" fill="#4a2f1a" ${D85}/><path d="M9 105 v-3 h8 v3" fill="none" stroke="#1c110b" stroke-width="1"/><rect x="11.5" y="109" width="3" height="2" fill="#d9b44a"/>`,
+	pin:`<rect x="27" y="99" width="6" height="4" fill="#f3ead2" stroke="#1c110b" stroke-width=".4"/><rect x="27" y="99" width="2.6" height="2" fill="#2a3a6a"/><path d="M27 101.3 h6 M27 102.4 h6" stroke="#b22" stroke-width=".5"/>`,
+	cleaver:`<g transform="translate(13 108) rotate(-20)"><rect x="-6" y="-7" width="12" height="9" rx="1" fill="#c7ccd1" ${D85}/><rect x="-1.2" y="2" width="2.4" height="8" fill="#5a3a1a" ${D85}/></g>`,
+	rosary:`<path d="M43 89 q7 15 14 0" fill="none" stroke="#e8dcc0" stroke-width="1.1" stroke-dasharray="1 1.2"/><path d="M50 97 v6 M47.8 99.5 h4.4" stroke="#d9b44a" stroke-width="1.1"/>`,
+	keys:`<circle cx="10" cy="108" r="3" fill="none" stroke="#bfa65a" stroke-width="1.2"/><path d="M12.5 110 l7 5 l1.5 -1.5 M17 113 l1.5 -1.5" stroke="#bfa65a" stroke-width="1.2" fill="none"/>`,
+	glass:`<path d="M6 100 h12 l-6 7Z" fill="#cfe8f0" opacity=".85" ${D85}/><path d="M12 107 v8 M8 115 h8" stroke="#1c110b" stroke-width=".9"/><circle cx="14" cy="102" r="1.2" fill="#b22"/>`,
+	crate:`<rect x="4" y="104" width="18" height="13" fill="#a8743a" ${D85}/><path d="M4 110.5 h18 M10 104 v13 M16 104 v13" stroke="#6b4423" stroke-width=".6"/><circle cx="8" cy="102" r="2.5" fill="#e67e22"/><circle cx="13" cy="101.5" r="2.5" fill="#c0392b"/><circle cx="18" cy="102" r="2.5" fill="#e6b422"/>`,
+	flask:`<path d="M11 98 h5 M11.5 98 v5 l-5 10 q-1 3 2 3 h10 q3 0 2 -3 l-5 -10 v-5" fill="#e9f3f1" ${D85}/><path d="M8 110 h11 l1.3 3 q.5 2.5 -1.8 2.5 h-9 q-2.3 0 -1.8 -2.5Z" fill="#5fd3a4"/>`};
+function jobTxt85(n){try{const W_=who24(n);return [titles24(n).map(t=>t[1]).join(" "),(W_.fam&&W_.fam.job)||"",W_.off?(W_.off.t||"")+" "+(W_.off.role||""):"",W_.con?(W_.con[3]||""):"",W_.R&&W_.R.role||""].join(" ")+" ";}catch(e){return "";}}
+function job85(n){if(!n||n==="Luis Virelli")return "";try{if(role75(n)==="kid")return "";}catch(e){}const t=jobTxt85(n);for(const [re,k] of JOB85)if(re.test(t))return k;return "";}
+{const _f=face75;face75=function(n){const s=_f.apply(this,arguments);try{const k=job85(n);if(!k||!PROP85[k]||s.indexOf("data-j85")>=0)return s;return s.replace(/<\/svg>$/,`<g data-j85="${k}">${PROP85[k]}</g></svg>`);}catch(e){return s;}};}
+
+/* ---------- 10. hand-written backgrounds for the rival street people (the faction's story + the rank's) ---------- */
+const HBF85={
+	sur:["{f} came up under the Sureño web, where every set from the valley to the harbour answers to the same prison voices.","The orders arrive in letters that read like birthday cards, and {f} learned young to read between the lines.","The blue rag means more than a colour here: it is a debt that only death or prison pays off."],
+	bloods:["{f} grew up on a red street where your block is your name and your name is your block.","The Redline taught {f} to speak in code before learning to drive.","Every friend from those years is in a cell, a grave or the same car on Friday nights."],
+	crips:["{f} learned the Crips' first lesson early: move wide, strike narrow, and never stand still long enough to be counted.","Blue was in the family before {f} could walk; two uncles wore it before.","The Assembly decides who eats, and {f} has always eaten."],
+	f13:["{f} was baptised in the same Florence church as half of Bone 17, which makes the rivalry personal.","Florencia 13 runs on prayer cards, tattoos and a long memory for slights.","When the Eme's tax comes due, {f} pays it on time and resents every dollar."],
+	ms13:["{f} came north as a boy with nothing but a cousin's phone number and a name to say at the border.","La Sombra took {f} in, fed him and gave him a family that does not let anyone leave.","The tattoos tell the story of every year since, and {f} has stopped counting the faces."],
+	e18:["{f} wears a suit on weekdays and the 18th Street number on the inside of his wrist.","El Pasillo prefers a whisper to a gunshot, and {f} has never needed to raise his voice.","The set is the largest in the city, and {f} knows exactly how many blocks of it are his."],
+	lk:["{f} joined the Latin Kings for the crown and stayed for the brotherhood the crown promises.","The Nación has prayers, ranks and a manifesto, and {f} can recite all of them.","Under the ceremony there is a business, and {f} runs his part of it like a bank."],
+	gd:["{f} came out from Chicago with two duffel bags and the Gangster Disciples' six-pointed star.","The Table of Blue sent him west to grow, and he has grown a corner into a district.","Unity over chaos is the motto; {f} enforces the unity himself."],
+	vl:["{f} is a Vice Lord of the old school: principle first, profit second, impulse never.","The Inner Vault keeps the books, and {f} keeps the Vault's name clean on these streets.","He reads more than any man on his block and forgets less."],
+	ap:["{f} grew up in Glendale above a jewellery shop that was never really a jewellery shop.","Armenian Power taught him that the strongest weapon is a signature on the right cheque.","The Invisible Hand reaches into banks, clinics and car lots, and {f} is one of its fingers."],
+	ab:["{f} came up in the Asian Boyz when the set was small, quick and underestimated.","The cartel money that pays for the guns now comes through Jalisco, and {f} handles the count.","He is polite, punctual and the most dangerous man in any room he enters."],
+	trg:["{f} was a Tiny Rascal at twelve, with a bicycle, a pager and a brother in Long Beach.","The set grew up the way he did, fast and on the move.","Now he runs packages for the Jalisco people and keeps a ledger in his head."],
+	wf:["{f} is White Fence to the bone: born on the wall and never far from it.","The set is older than anyone's father, and its rules are written in nobody's hand.","The shadow never leaves the wall, and neither will {f}."],
+	vb:["{f} came out of the Vineland Boys in the valley, where the set turned car lots into cash machines.","The Russian money came in through Burbank, and {f} learned to speak to it in its own language.","He drives a different car every week and owns none of them."],
+	wc:["{f} is Wah Ching, the old Chinatown set the Triads still call when they need a door opened.","He keeps a restaurant, a card room and a cousin in every port on the coast.","Nobody remembers seeing {f} angry, which is why nobody crosses him twice."],
+	ave:["{f} grew up on the Avenues, a set of quiet streets with a loud history.","The Eme's word is law here, and {f} has never broken it.","He tends his grandmother's garden on Sundays and his corners every other day."],
+	tvr:["{f} came up in Toonerville under the freeway, where the set is small and the loyalty is total.","Everyone on his block knows his mother, and his mother knows everything.","He runs his corners for the Eme and dreams of running them for himself."],
+	pb:["{f} is a Playboy: sharp clothes, a smile for the cameras and a knife for later.","The set's bunny logo fooled the police for years, and {f} has kept it that way.","Smile now, bleed later — he says it like a joke and means it as a promise."],
+	dt:["{f} grew up in Dogtown, a set named for a neighbourhood the city has tried to forget.","The streets are narrow and the memories long, and {f} has both.","He answers to the Eme and asks for little, which makes him useful and dangerous."],
+	kk:["{f} is a King Kobra from the old Westside, where the set still hangs on to its last blocks.","The bigger gangs think the Kobras are finished, and {f} lets them think so.","He keeps his crew small, quiet and paid on time."],
+	warlocks:["{f} rides with the Warlocks MC, a club that came west with its own curse and its own roads.","The patch on his back was earned on a highway nobody else will talk about.","Brothers come first, the road second, and everybody else a long way behind."],
+	eme:["{f} is a voice of La Eme, the prison council that taxes every Sureño corner in the city.","He has spent more years inside than out, and his orders still reach every street.","Nobody on the outside has seen his face in a decade; everybody knows his name."]};
+const HBR85={
+	crown:["Today {f} holds the crown of a district, and every corner in it pays upward through him.","When a war starts on his ground, it is {f} who decides when it ends.","He keeps his own family far from the business, in a house nobody on the block has been inside."],
+	cmd:["{f} commands a set now, and his lieutenants know his rules better than their own names.","He was handed the set after the last commander went inside, and he has not lost a block since.","His mother still thinks he works nights at a warehouse."],
+	lt:["{f} is a lieutenant, the man who walks the corners and counts the money twice.","He wants a set of his own one day and is patient enough to wait for it.","The crews under him trust him more than the men above him, which the men above him have noticed."]};
+{const _b=bg76;bg76=function(n){try{const P=W.people.find(x=>x.name===n);if(P&&HBF85[P.fac]&&!BIO25[n]&&!BIO32[n]){const f=n.split(" ")[0].replace(/[“”"]/g,""),R=HBR85[P.rank]||HBR85.lt;return HBF85[P.fac].concat(R).map(s=>s.replace(/\{f\}/g,f)).join(" ");}}catch(e){}return _b.apply(this,arguments);};}
+
+/* ---------- 11. cash runs as lines on the LA map: every trap house with a driver or money waiting → where its van goes ---------- */
+{const _an=animate;animate=function(){_an.apply(this,arguments);try{if(MAPWIN&&!G)return;if(!M.layers||!M.layers.crews)return;let g=document.getElementById("gCash85");const par=M.layers.crews.parentNode;
+	if(!g||!g.isConnected){g=el("g",{id:"gCash85"},par);const c14=document.getElementById("gCash14");if(c14&&c14.parentNode===par)par.insertBefore(g,c14);M.cl85="";}
+	const H=(G.cv14&&G.cv14.held)||{},road=new Set(((G.cv14&&G.cv14.runs)||[]).filter(r=>!r.done).map(r=>r.from)),traps=(G.own||[]).filter(o=>o.k==="trap"&&o.x!=null&&((H[o.id]||0)>0||road.has(o.id)||(typeof drv37==="function"&&drv37(o.id))));
+	const key=Math.floor(G.t)+"|"+traps.map(o=>o.id+(road.has(o.id)?"r":"")).join();if(M.cl85!==key){M.cl85=key;g.innerHTML="";
+		traps.forEach(o=>{let to;try{to=cvDest(o);}catch(e){return;}let b;try{b=cvXY(to);}catch(e){return;}if(!b)return;const on=road.has(o.id),amt=Math.round(H[o.id]||0);
+			const ln=el("line",{x1:o.x,y1:o.y,x2:b[0],y2:b[1],class:"cl85"+(on?" on":"")},g);const t=el("title",{},ln);t.textContent=`💵 Cash run: ${sn13(o)} → ${to==="house"?"Luis's house":sn13(to)}${amt?" · "+money(amt)+" waiting":""}${on?" · a van is on the road":""}`;});}
+	g.style.display=G.ui.filt&&G.ui.filt.teams===false?"none":"";}catch(e){}};}
+/* ---------- 12. the tab check (Operations, Finances, Codex, the map) ---------- */
+/* name boxes that would all read the same (24 × "LAPD Watch Commander") carry the next column too: "Brenda O'Brien — LAPD Watch Commander" */
+{const _b=box78;box78=function(v,K,C,items){try{const L=items.map(e=>lab78(e)),cnt={};L.forEach(l=>cnt[l.t]=(cnt[l.t]||0)+1);
+	items.forEach((e,i)=>{const l=L[i];if(cnt[l.t]<2||l.u85||e.tagName!=="TR")return;const T=[...e.cells].map(txt78),base=l.t.replace(/…$/,""),k=T.findIndex(s=>s&&(s.indexOf(base)>=0||base.indexOf(s)>=0));let o="";
+		for(let j=k+1;j<T.length;j++)if(T[j]&&/[A-Za-zÀ-ÿ]{3}/.test(T[j])&&T[j]!==T[k]){o=T[j];break;}if(o){let t=o+" — "+l.t;if(t.length>46)t=t.slice(0,45)+"…";l.t=t;l.u85=1;}});}catch(e){}return _b.apply(this,arguments);};}
+/* a table with nothing in it says so, instead of showing bare column heads */
+function nil85(t){const v=$("#v-"+t);if(!v||MAPWIN)return;v.querySelectorAll("table").forEach(tb=>{if(tb.dataset.n85)return;if(!tb.querySelector("th")||tb.querySelector("td"))return;tb.dataset.n85="1";
+	const d=document.createElement("div");d.className="nil85";d.textContent="Nothing here yet.";(tb.closest(".tw")||tb).after(d);});}
+{const _f=fit71;fit71=function(t){try{nil85(t);}catch(e){}return _f.apply(this,arguments);};}
+/* ===== end v85 ===== */
+
 
 boot();</script>
 <style id="lc-universal-theme">
@@ -28820,6 +29203,33 @@ h3.tt82 .ic82w{margin-left:auto;display:inline-flex;gap:6px}
 .cv84{margin-top:10px;padding:8px 10px;border:1px solid #d8b640;border-radius:10px;background:rgba(120,95,20,.18)}
 .of84{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-top:1px solid #5a2a26;color:#d9c79a;font:14px Georgia,serif}
 /* end v84 css */
+/* v85: project types, the board of twelve, people who fit, cash routes */
+.tg85{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-content:stretch;min-height:300px}
+.tb85{position:relative;display:flex;flex-direction:column;gap:0;text-align:left;padding:0;border:1px solid #4a3a26;border-top:0;border-radius:8px;background:linear-gradient(#1f150e,#170f0a);color:#e9dcc0;cursor:pointer;overflow:hidden;transition:transform .12s,border-color .12s}
+.tb85:hover{transform:translateY(-2px);border-color:#c9a24a}.tb85.dim{opacity:.78}.tb85.dim:hover{opacity:1}
+.th85{display:flex;align-items:center;gap:10px;flex:none;padding:6px 34px 6px 12px;background:linear-gradient(90deg,var(--tc),color-mix(in srgb,var(--tc) 55%,#000));border-bottom:2px solid #c9a24a}
+.th85 i{font-style:normal;font-size:22px;line-height:1}.th85 b{font:700 15px/1.15 Georgia,serif;letter-spacing:.06em;color:#fff3d6;text-shadow:0 1px 2px #000}
+.tb85 .if84{top:7px;right:10px}
+.bd85w{flex:1;min-height:0;display:grid;grid-template-columns:118px 1fr;gap:10px;padding:8px 12px}
+.ti85{min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:3px}
+.tn85{display:flex;flex-direction:column;gap:3px;min-height:0}.tn85 span{flex:1;display:flex;align-items:center;gap:6px;min-height:0;padding:0 7px;border:1px solid #4a3a26;border-radius:5px;background:#120c08;font-size:12px;color:#cdbb95;white-space:nowrap}
+.tn85 span b{font:700 19px/1 Georgia,serif;color:#f3e3b5;min-width:24px;text-align:right}.tn85 .b b{color:#9fe08a}.tn85 .o b{color:#e6c46c}.tn85 .l b{color:#b9a98a}
+.tm85{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#e9dcc0;white-space:nowrap}
+.tz85{display:flex;gap:4px}.tz85 u{flex:1;text-decoration:none;text-align:center;font:700 11px/18px Georgia,serif;border-radius:4px;border:1px solid #3a2e20;color:#5d5140;background:#120c08}
+.tz85 u.on{color:#120c08;background:var(--zc);border-color:var(--zc)}.tz85 u.on.far{opacity:.45}
+.tp85{font-size:12.5px;color:#d8c9a6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk85{font-size:12px;color:#b9a98a;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tk85 b{color:#e6c46c}
+.tg85.c8 .bd85w{grid-template-columns:1fr;grid-template-rows:auto 1fr}.tg85.c8 .tn85{flex-direction:row}.tg85.c8 .tm85{flex-direction:column;gap:2px}
+.fb85 .nt85{color:#cdbb95;font-size:13px}.fb85 .tt85{font:700 15px Georgia,serif;letter-spacing:.06em;color:#fff3d6;padding:4px 12px;border-radius:5px;background:var(--tc);border:1px solid #c9a24a}
+.fp85{margin:6px 0;padding:6px 9px;border:1px dashed #6a5636;border-radius:6px;background:rgba(0,0,0,.25);font-size:12.5px;color:#d8c9a6;line-height:1.5}
+.fp85>b{color:#e6c46c;letter-spacing:.05em;margin-right:4px}.fp85 a{color:#f3e3b5;cursor:pointer;text-decoration:underline dotted}.fp85 i{color:#b9a98a;margin-left:3px}.fp85 i::before{content:"("}.fp85 i::after{content:")"}
+.fp85 u{text-decoration:none;color:#9fe08a;font-weight:700;margin-left:6px}.fp85>span{color:#b9a98a}
+.mb79.bd85{border-right:3px solid #9fe08a}.mb79.bd85::after{content:"ON THE BOARD";position:absolute;top:3px;right:6px;font:700 8.5px/1 Georgia,serif;letter-spacing:.06em;color:#9fe08a}.mb79.lk::after{content:"🔒";position:absolute;top:3px;right:5px;font-size:11px}
+.rm85{color:#ff9d90}
+.cl85{stroke:#5fd35f;stroke-width:1.6;stroke-dasharray:5 4;opacity:.55;fill:none;pointer-events:stroke;vector-effect:non-scaling-stroke}.cl85.on{opacity:.95;stroke-width:2.2}
+.nil85{margin:4px 0 8px;padding:6px 10px;border:1px dashed #5a4a32;border-radius:5px;font-style:italic;color:#d8c9a6}
+#v-fin .card select{max-width:100%}
+/* end v85 css */
 </style>
 </body>
 </html>

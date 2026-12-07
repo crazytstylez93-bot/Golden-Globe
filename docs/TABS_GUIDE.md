@@ -35,6 +35,8 @@ New sections in v26: **Board** (everything you own as boxes by place), **Conques
 
 **v84 (Session 36) — Vacations:** Family & Crew › Social life › Trips, Voyages and Our Estates open one window: the package (hover a box for six sentences), the days, who comes (Luis alone; ＋ shows green people who want to come and yellow ones to win round), the bill, and the picks — first how you travel, then a box per group, each opening a popup of cards with an ⓘ.
 
+**v85 (Session 37) — Open Projects by type:** Operations › Estate › **Open Projects** opens on sixteen type boxes (Residential · Commercial · Business · Industrial · Logistics · Ports · Community · Health · Education · Government · Culture · Hospitality · Gaming · Energy · Transport · Agriculture): each shows how many are on the board, ours and locked, the budget and yield, the sizes, the perks and the kinds; ⓘ explains the type. A click opens the type: the chosen project on the left, the board's and the locked projects of that type as boxes on the right (SHOW, SIZE, ◀ ALL TYPES). 📋 Everything on the board lists the board. **The board** holds at most twelve projects: a new game starts with six, each quarter (1 Jan, 1 Apr, 1 Jul, 1 Oct) adds at most two, ✕ REMOVE FROM THE BOARD makes room. Most projects are locked in places you have not opened; the card says what to open. **PEOPLE WHO FIT** on a card names our people, payroll seats and contacts whose job fits the type; each takes 1% off (at most 4%). Labs gain **Faster cook I–II** (more kilos at the top purity rows). On the LA map a dashed green line runs from a trap house with cash waiting to where its van goes.
+
 ---
 
 ## 🗺️ Map
@@ -187,7 +189,7 @@ Finances is the money and the law. The Monthly Overview gives income and costs a
 | Lawyers | (v42) The lawyers you know (200 in all, met like the professionals): ★, speciality, firm, win %, retainer, bonus per win, their connection to a judge or prosecutor; HIRE / FIRE; give them a case in its file. |
 
 ## 🏗️ Projects
-Projects are legal investments you back with your money, in the style of Vespara's Planetary Projects. They run from a $5M, one-year job to a $12B, ten-year mega project, in 38 types and 6 groups (housing, trade, storage, community, leisure, power). You pay 25% down and the rest in monthly calls, and any share may be dirty money, which raises the audit risk. When a project opens it pays clean money every month plus a perk. Bigger sizes unlock with your growth level and Legal reputation. Every project brings organisers and co-investors (bankers, judges, senators) who do favours once they like you.
+Projects are legal investments you back with your money, in the style of Vespara's Planetary Projects. They run from a $5M, one-year job to a $12B, ten-year mega project, in 16 types and 205 kinds (since v85; the page is Operations › Estate › Open Projects). You pay 25% down and the rest in monthly calls, and any share may be dirty money, which raises the audit risk. When a project opens it pays clean money every month plus a perk. Bigger sizes unlock with your growth level and Legal reputation. Every project brings organisers and co-investors (bankers, judges, senators) who do favours once they like you.
 
 | Sub-tab | What it is for |
 |---|---|

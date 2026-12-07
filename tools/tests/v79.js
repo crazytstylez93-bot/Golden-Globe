@@ -118,14 +118,15 @@ ok(r.due&&!r.after&&r.paid===1,"a plaque left alone is collected by the Consigli
 
 /* 6. Open Projects: the chosen one left, every project of the city as small boxes right */
 await go("ops","Open Projects");
+await p.evaluate(()=>{const c=counts85().c,t=TYPE85.map(T=>T.k).sort((a,b)=>(c[b].b+c[b].l)-(c[a].b+c[a].l))[0];$(`#v-ops [data-t85="${t}"]`).click();});await p.waitForTimeout(200);
 r=await p.evaluate(()=>{const v=$("#v-ops"),m=v.querySelector(".md79");if(!m)return {};const g=m.querySelector(".mg79"),B=[...g.querySelectorAll("[data-mb79]")],gr=g.getBoundingClientRect(),last=B[B.length-1].getBoundingClientRect();const nx=m.querySelector('[data-nx79="1"]');const tot=+((m.querySelector(".mn79").textContent.match(/of (\d+)/)||[])[1]||0);
 	return {left:m.querySelectorAll(".ml79 .pc59a").length,n:B.length,tot,cut:last.bottom>gr.bottom+2||last.right>gr.right+2,next:!!nx,name:(m.querySelector(".ml79 .pc59a b,.ml79 .pc59a h4")||{}).textContent,on:(g.querySelector(".mb79.on b")||{}).textContent,pg:v.querySelectorAll(".pg71").length,la:OP79.L.length,sel:v.querySelectorAll("select[data-pl79]").length};});
-ok(r.left===1&&r.n>=20&&!r.cut&&r.pg===0&&r.sel===3,"one project stands on the left, "+r.n+" small boxes on the right, none cut off, PLACE in three menus");
-ok(r.tot===r.la&&r.tot>r.n&&r.next,"the city's whole list is there: "+r.tot+" projects, "+r.n+" on this view and NEXT for the rest");
+ok(r.left===1&&r.n>=8&&!r.cut&&r.pg===0,"one project stands on the left, "+r.n+" small boxes on the right, none cut off (v85: one type)");
+ok((r.n===r.la&&!r.next)||(r.tot===r.la&&r.next),"the type's whole list is there: "+r.la+" projects, "+r.n+" on this view"+(r.next?" and NEXT for the rest":""));
 r=await p.evaluate(()=>{const m=$("#v-ops .md79"),B=[...m.querySelectorAll("[data-mb79]")],id=B[3].dataset.mb79,nm=B[3].querySelector("b").textContent;const h0=m.querySelector(".ml79").innerHTML;B[3].click();const m2=$("#v-ops .md79");const on=m2.querySelector(".mb79.on");return {nm,left:m2.querySelector(".ml79").innerText.includes(nm),chg:m2.querySelector(".ml79").innerHTML!==h0,on:on&&on.dataset.mb79===id,btn:m2.querySelectorAll(".ml79 button").length};});
 ok(r.left&&r.chg&&r.on&&r.btn>=1,"a click on a box puts “"+r.nm+"” on the left with its buttons");
 r=await p.evaluate(async()=>{const seen=new Set();let guard=0,pages=0;for(;;){const m=$("#v-ops .md79");m.querySelectorAll("[data-mb79]").forEach(b=>seen.add(b.dataset.mb79));pages++;const nx=m.querySelector('[data-nx79="1"]');if(!nx||nx.disabled||++guard>30)break;nx.click();await new Promise(z=>setTimeout(z,60));}const tot=OP79.L.length;const bk=$('#v-ops .md79 [data-nx79="-1"]');const hasBack=!!bk&&!bk.disabled;if(bk)bk.click();return {seen:seen.size,tot,pages,hasBack};});
-ok(r.seen===r.tot&&r.pages>=2&&r.hasBack,"NEXT walks through all "+r.tot+" projects in "+r.pages+" views; BACK returns");
+ok(r.seen===r.tot&&(r.pages===1||r.hasBack),"every one of the "+r.tot+" projects is reachable ("+r.pages+" view"+(r.pages>1?"s, BACK returns":"")+")");
 r=await p.evaluate(()=>{const m=$("#v-ops .md79"),b=m.querySelector(".ml79 [data-buy59a],.ml79 .buy,.ml79 button.gold,.ml79 button");return {b:b?b.textContent.trim().slice(0,30):""};});ok(!!r.b,"the left card keeps its actions ("+r.b+")");
 
 /* 7. the cargo chart fills in by itself */
