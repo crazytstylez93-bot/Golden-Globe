@@ -218,6 +218,8 @@ Sketches: `docs/reference/sketches/s36_vacation_window.jpg` (the window) and `s3
 - [ ] **The page:** Missions › Jobs › Heists: the list left (four sizes, LA / abroad), the board in the middle, the costs right with the total. The look you meant?
 - [ ] **Intel:** a medium job has 3 phases, a large one 5; each narrows the payout, lowers the risk 3 points and turns a ?? into a job. Enough phases?
 - [ ] **The chase:** run (nobody dies, half the bags) or fight (65% of the bags, but people may be hurt or killed). Only a man who talks brings a case. Right balance?
+- [ ] **Rides and gear (v92b):** the Rides tab: seats, a driver a vehicle, crates for the gear and the haul; the Gear tab: five parts with options. Are the vehicles and crate sizes right?
+- [ ] **The chase (v92b):** run / fight / hide, then the moves. Enough moves, and the right ones?
 - [ ] **Fences:** jewels 55%, art 70%, gold 30%, goods 40%, bonds 50%, guns 45%, plants 45%, product 40%; 10 points less after 60 days [PROPOSED]. OK?
 
 **Session 42 — v91 the living world (check in the game)**

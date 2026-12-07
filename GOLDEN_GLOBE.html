@@ -28660,6 +28660,47 @@ const DIS92=[["mask","🎭","Masks",340,-2,"Faces stay unknown to the witnesses.
 	["cop","👮","Police uniforms",3900,-4,"Doors open fast — caught, it adds a third to the sentence."],["suit","🕴️","Suits, wigs and make-up",2450,-3,"Walk out like customers."],["glove","🧤","Gloves and overalls",180,0,"No prints, no hair: a case is a third lighter."]];
 const ESC92=[["swap","🔁","Switch cars",18700,8,"","A clean second car three blocks away."],["scan","📻","A police scanner",6450,5,"","Hear the dispatcher before the cars come."],["bike","🏍️","Motorbikes",23900,6,"","Two bikes for the narrow streets."],
 	["drop","🧳","Drop houses",41300,7,"","Stash the bags, walk away clean."],["boat","🚤","A fast boat",186000,10,"coast","For targets near the water."],["heli","🚁","A helicopter and a pilot",1240000,15,"big","Medium and large jobs only."],["docs","🪪","Fake passports",58800,8,"away","Abroad: the crew flies home under other names."]];
+/* v92b (Session 42, the owner): "it should depend how many people we can take with us … equipment for different parts of the job that need to fit
+   in the vans (trucks, planes or boats, which can be bought tickets) and a way to ship equipment overseas … some positions can be multiple … if the
+   crew is 9 people we need multiple cars and multiple drivers; more cars and drivers make more space for equipment and for the haul", and "fight,
+   flight or hide, then choose options to reduce the risk by our people, skills, loadouts, connections, locations in the city". */
+const VEH92=[["sedan","🚗","Sedans",4,1,1450,0,1,"Four seats, a trunk for a few bags; fast in traffic."],["suv","🚙","SUVs",6,3,2900,0,0,"Six seats and room behind them."],
+	["van","🚐","Vans",5,8,3850,1,-1,"Five seats and the back for gear and the haul; slower in a chase."],["truck","🚚","Box trucks",3,28,9600,2,-3,"Three seats and a box for the heavy hauls; seen, and slow."]];
+const XTRA92={muscle:4,lookout:2,hacker:1,safe:1,inside:1};
+const TRV92=[["air","✈️","Airline tickets","t",1,.5,1350,0,"A seat each and a suitcase."],["sea","⛴️","Passage on a freighter","t",1,1,680,6,"Cheap and slow: six days at sea, a trunk each."],
+	["jet","🛩️","A charter jet","c",8,20,88000,0,"Eight seats and a hold; no customs queue."],["yacht","🛥️","A charter yacht","c",10,30,36500,5,"Ten berths and a hold; five days at sea."]];
+const SHIP92=[["sea","🚢","By container",6400,90,18,0,"Cheap, eighteen days."],["air","📦","By air freight",14800,420,4,0,"Fast, dear by the crate."],["local","🛒","Buy it there",0,0,2,3,"Nothing to ship; the gear costs 60% more and a stranger knows."]];
+const EQ92=[["entry","🚪","Getting in",[["bar","🪛","Crowbars and gloves",90,.2,0,0,"",""],["ram","🔨","Bolt cutters and a ram",640,1,-1,0,"",""],["torch","🔥","A cutting torch",3850,2,-2,1,"",""],["lance","☄️","A thermic lance",18400,4,-4,2,"",""],["core","🛠️","A core-drill rig",96000,8,-6,3,"safe",""]]],
+	["safe","🔐","The safe or the vault",[["picks","🩺","Stethoscope and picks",260,.2,-1,0,"",""],["drill","🔩","A drill kit",2900,1,-2,0,"",""],["charge","💣","Shaped charges",27500,2,-4,2,"","loud: heat +6 in the district"],["jack","🏗️","A hydraulic jack rig",64000,6,-5,2,"safe",""]]],
+	["alarm","📡","Alarms and cameras",[["cut","✂️","Cable cutters",150,.2,-1,0,"",""],["jam","📵","A phone jammer",4300,1,-3,1,"",""],["loop","💻","A camera-loop laptop",12500,.5,-3,1,"hacker",""],["spoof","🛰️","A signal spoofer",38000,1,-5,2,"hacker",""]]],
+	["guards","🧍","The guards and the crowd",[["ties","🪢","Zip ties and tape",60,.1,-1,0,"",""],["taser","⚡","Tasers and pepper spray",1900,.5,-2,0,"",""],["smoke","💨","Smoke grenades",6800,1,-2,1,"","escape +4; a move in a chase"],["gas","😶‍🌫️","Knock-out gas",22600,2,-4,2,"",""]]],
+	["carry","🧳","Carrying it out",[["duffel","👜","Duffel bags",240,0,0,0,"",""],["dolly","🛒","Dollies and a pallet jack",2700,1,0,1,"","the haul packs 20% tighter"],["crates","📦","Padded crates",4100,2,0,1,"","packs 15% tighter; art comes home unhurt"],["lift","🚜","A forklift and a ramp",31000,6,0,2,"","the haul packs 40% tighter"]]]];
+const PACK92={duffel:1,dolly:.8,crates:.85,lift:.6},VOL92={c:10e6,j:50e6,g:6e6,b:100e6,o:6e4,w:4e4,p:1.5e4};
+function base92(T){return T.roles.filter(r=>r!=="driver");}
+function minV92(T){return Math.max(1,T.roles.filter(r=>r==="driver").length);}
+function nV92(p){return VEH92.reduce((s,V)=>s+((p.veh||{})[V[0]]||0),0);}
+function seats92(p){return VEH92.reduce((s,V)=>s+((p.veh||{})[V[0]]||0)*V[3],0);}
+function riders92(p){return p.rl.length+nV92(p);}
+function cargo92(p){return VEH92.reduce((s,V)=>s+((p.veh||{})[V[0]]||0)*V[4],0);}
+function eqOpt92(part,id){const P=EQ92.find(x=>x[0]===part);return P&&P[3].find(o=>o[0]===id);}
+function eqOk92(T,p,o){if(T.s<o[6])return "a "+V92.sz[o[6]].n.toLowerCase()+" job or bigger";if(o[7]&&!p.rl.includes(o[7]))return "needs a "+HROLE[o[7]].n.toLowerCase()+" in the crew";return "";}
+function gear92(T,p){return EQ92.map(P=>{const o=eqOpt92(P[0],(p.eq||{})[P[0]])||P[3][0];return {P,o,ok:!eqOk92(T,p,o)};});}
+function gearSp92(T,p){return Math.round(gear92(T,p).reduce((s,g)=>s+g.o[4],0)*10)/10;}
+function pack92(T,p){const g=gear92(T,p).find(x=>x.P[0]==="carry");return PACK92[g.o[0]]||1;}
+function vol92(list){return list.reduce((s,x)=>s+(x.k==="x"?0:x.k==="d"?(x.kg||0)/100:x.k==="a"?Math.max(1,x.v/3e7):x.v/(VOL92[x.k]||1e7)),0);}
+function lootVol92(T,p){const r=range92(T,p),W=worth92(T)||1,f=(r[0]+r[1])/2/W;return vol92(vals92(T).map(x=>Object.assign({},x,{v:x.v*f,kg:(x.kg||0)*f})))*pack92(T,p);}
+function room92(T,p){return Math.max(0,cargo92(p)-(p.dump?0:gearSp92(T,p)));}
+function fit92(T,p,vol){const v=vol==null?lootVol92(T,p):vol;return v<=0?1:Math.min(1,room92(T,p)/v);}
+function trv92(T,p){if(!T.away)return null;const t=TRV92.find(x=>x[0]===p.trv)||TRV92[0],ppl=riders92(p),n=t[3]==="c"?Math.ceil(ppl/t[4]):ppl,cap=t[3]==="c"?n*t[5]:ppl*t[5];
+	const s=SHIP92.find(x=>x[0]===p.ship)||SHIP92[0],over=Math.max(0,gearSp92(T,p)-cap),sh=s[0]==="local"?0:over;return {t,n,cap,ppl,s,over,sh,cost:n*t[6],ship:sh>0?Math.round(s[3]+s[4]*sh):0,days:t[7]+(sh>0?s[5]:s[0]==="local"?s[5]:0)};}
+function home92(T,p,vol){const X=trv92(T,p);if(!X)return 0;const s=SHIP92.find(x=>x[0]===(p.ship==="local"?"air":p.ship))||SHIP92[1],rest=Math.max(0,vol-(X.t[3]==="c"?X.cap:0));return rest>0?Math.round(s[3]+s[4]*rest):0;}
+function auto92(T,p){p.veh={sedan:minV92(T),suv:0,van:0,truck:0};let k=0;while(seats92(p)<riders92(p)&&k++<12)p.veh.sedan++;const v=lootVol92(T,p);k=0;
+	while(cargo92(p)-gearSp92(T,p)<v&&k++<10){if(v-cargo92(p)>16&&p.veh.truck<6)p.veh.truck++;else if(p.veh.van<6)p.veh.van++;else break;}k=0;while(seats92(p)<riders92(p)&&k++<12)p.veh.sedan++;sync92(p);}
+function sync92(p){const n=nV92(p);p.vd=(p.vd||[]).slice(0,n);while(p.vd.length<n)p.vd.push("");p.drv=p.vd[0]||"";}
+function mig92(p){if(p.rl)return;const T=HSBY92[p.t];if(!T)return;const old=p.crew||[],dr=[];p.rl=[];p.crew=[];T.roles.forEach((r,i)=>{if(r==="driver"){if(old[i])dr.push(old[i]);}else{p.rl.push(r);p.crew.push(old[i]||"");}});
+	p.vd=[p.drv||dr.shift()||""].concat(dr);p.eq={};EQ92.forEach(P=>p.eq[P[0]]=P[3][0][0]);p.trv="air";p.ship="sea";p.dump=0;auto92(T,p);}
+function people92(p){return p.crew.concat(p.jobs,p.vd||[]).filter(Boolean);}
+
 /* the targets */
 const HS92=(()=>{const n=s=>{const m=/^([\d.]+)([kM]?)$/.exec(s);return m?+m[1]*(m[2]==="M"?1e6:m[2]==="k"?1e3:1):0;};
 	return HS92RAW.trim().split("\n").map((l,i)=>{const [s,type,ic,nm,where,loot,crew,txt]=l.split("|");
@@ -28668,7 +28709,7 @@ const HS92=(()=>{const n=s=>{const m=/^([\d.]+)([kM]?)$/.exec(s);return m?+m[1]*
 		const away=where[0]==="@",city=away?where.slice(1):"Los Angeles";
 		return {id:"h92_"+i,i,s:+s,type,ic,n:nm,city,away,dist:away?"":where,loot:L,roles:crew.split("").map(c=>RL92[c]).slice(0,10),txt};});})();
 const HSBY92=Object.fromEntries(HS92.map(T=>[T.id,T]));
-function v92Fix(){G.v92=G.v92||{};const V=G.v92;["drv","own","cd"].forEach(k=>{V[k]=V[k]||{};});["pl","done","hold","log"].forEach(k=>{V[k]=V[k]||[];});V.seq=V.seq||0;return V;}
+function v92Fix(){G.v92=G.v92||{};const V=G.v92;["drv","own","cd"].forEach(k=>{V[k]=V[k]||{};});["pl","done","hold","log"].forEach(k=>{V[k]=V[k]||[];});V.seq=V.seq||0;V.pl.forEach(p=>{try{mig92(p);}catch(e){}});return V;}
 function unit92(T){if(!T.away)return T.dist;const C=city90(T.city);return C?C.units[0]:"";}
 function place92(T){const u=unit92(T),st=(()=>{try{return streets91(u);}catch(e){return [];}})(),s=st.length?st[Math.floor(frac(G.seed,"st92",T.id)*st.length)]:"";return {u,street:s,n:T.away?T.city:dn16(T.dist)};}
 function price92(prod){const P=PRODUCTS.find(p=>p.id===prod);return P?P.tiers[0][0]:20000;}
@@ -28691,10 +28732,12 @@ function crewN92(p){return p.crew.filter(Boolean).length;}
 function hasEsc92(p,k){return !!(p.ms&&p.ms[k]&&G.v92.own[k]);}
 function escOk92(T,E){return !E[5]||(E[5]==="coast"&&(()=>{const P=findPlace(unit92(T))||{};return (P.t||[]).some(t=>t==="coast"||t==="port");})())||(E[5]==="big"&&T.s>=2)||(E[5]==="away"&&T.away);}
 /* the numbers */
-function risk92(T,p){const Z=V92.sz[T.s],R=[["Base ("+Z.n.toLowerCase()+" job, "+HT92[T.type].n.toLowerCase()+")",Z.base+(V92.tmod[T.type]||0)]];
-	T.roles.forEach((r,i)=>{const n=p&&p.crew[i];R.push(n?[HROLE[r].n+": "+n.split(" ")[0]+" ("+hSkill(n,r)+")",-(hSkill(n,r)-2)*3]:[HROLE[r].n+": nobody",15]);});
+function risk92(T,p){const Z=V92.sz[T.s],R=[["Base ("+Z.n.toLowerCase()+" job, "+HT92[T.type].n.toLowerCase()+")",Z.base+(V92.tmod[T.type]||0)]],rl=p?p.rl:base92(T),nb=base92(T).length;
+	rl.forEach((r,i)=>{const n=p&&p.crew[i],x=i>=nb;R.push(n?[(x?"Extra ":"")+HROLE[r].n.toLowerCase()+": "+n.split(" ")[0]+" ("+hSkill(n,r)+")",-(hSkill(n,r)-2)*3-(x?2:0)]:[HROLE[r].n+": nobody",x?0:15]);});
 	jobsL92(T).slice(0,seen92(T,p)).forEach((J,i)=>{const n=p&&p.jobs[i];R.push(n?[J[0]+": "+n.split(" ")[0],-Math.round((1+skill92(n,J[1]))*1.5)]:[J[0]+": nobody on it",3]);});
 	const k=(p&&p.intel)||0;if(k)R.push(["Intel ("+k+" of "+intelN92(T)+")",-3*k]);else if(T.s>=2)R.push(["No intel on a job this size",10]);
+	if(p){gear92(T,p).forEach(g=>{if(g.o[5]&&g.ok)R.push([g.P[1]+" "+g.o[2],g.o[5]]);});const nv=nV92(p),tk=(p.veh||{}).truck||0;if(nv>2)R.push(["Vehicles on the street ("+nv+")",nv-2]);if(tk)R.push(["Box trucks are seen",2*tk]);
+		if(T.away&&p.ship==="local")R.push(["Gear bought from a stranger",3]);}
 	const L=LOAD92[(p&&p.load!=null)?p.load:1];if(L[4])R.push(["Weapons: "+L[2].toLowerCase(),L[4]]);
 	const d=DIS92.filter(D=>p&&p.dis&&p.dis[D[0]]).reduce((s,D)=>s+D[4],0);if(d)R.push(["Disguises",Math.max(-8,d)]);
 	const u=unit92(T);R.push(["Police heat in "+place92(T).n,Math.round((G.heat[u]||0)/10)]);
@@ -28702,40 +28745,52 @@ function risk92(T,p){const Z=V92.sz[T.s],R=[["Base ("+Z.n.toLowerCase()+" job, "
 	else if((G.cd14||{}).on>G.t)R.push(["Citywide crackdown",8]);
 	if(p&&p.crew.some(n=>n&&G.made&&G.made[n]))R.push(["A made man leads",-5]);
 	return {v:clamp(Math.round(R.reduce((s,r)=>s+r[1],0)),5,95),R};}
-function esc92(T,p,mode){const R=[["Base",V92.escBase]],n=p&&p.drv,lv=n&&G.v92.drv[n]||0;if(n&&lv)R.push(["Getaway driver "+n.split(" ")[0]+" (level "+lv+", driving "+skill92(n,"d")+")",lv*5+skill92(n,"d")*2]);else R.push(["No getaway driver",-10]);
+function esc92(T,p,mode){const R=[["Base",V92.escBase]],n=p&&p.vd&&p.vd[0],lv=n&&G.v92.drv[n]||0;
+	if(n)R.push(["Getaway driver "+n.split(" ")[0]+(lv?" (level "+lv+")":" (untrained)")+", driving "+skill92(n,"d"),lv*5+skill92(n,"d")*2-(lv?0:4)]);else R.push(["No getaway driver",-10]);
+	if(p){const ot=(p.vd||[]).slice(1).filter(Boolean);if(ot.length){const a=ot.reduce((s,x)=>s+skill92(x,"d"),0)/ot.length;if(a!==2)R.push(["The other drivers (driving "+a.toFixed(1)+")",Math.round((a-2)*2)]);}
+		VEH92.forEach(V=>{const c=(p.veh||{})[V[0]]||0;if(c&&V[7])R.push([V[2]+" × "+c,V[7]*c]);});
+		const xl=p.rl.slice(base92(T).length).filter((r,i)=>r==="lookout"&&p.crew[base92(T).length+i]).length;if(xl)R.push(["Extra lookouts",3*xl]);
+		const sm=gear92(T,p).find(g=>g.o[0]==="smoke");if(sm)R.push(["Smoke grenades",4]);}
 	ESC92.forEach(E=>{if(p&&hasEsc92(p,E[0])&&escOk92(T,E))R.push([E[2],E[4]]);});
 	const d=DIS92.filter(D=>p&&p.dis&&p.dis[D[0]]).length;if(d)R.push(["Disguises",Math.min(8,d*2)]);
 	if(T.away&&!(p&&hasEsc92(p,"docs")))R.push(["Far from home",-5]);
-	if(mode==="fight"){const L=LOAD92[p?p.load:1];R.push(["Fight our way out ("+L[2].toLowerCase()+")",L[5]+10]);}
+	if(mode==="fight"){const L=LOAD92[p?p.load:1];R.push(["Fight our way out ("+L[2].toLowerCase()+")",L[5]+10]);if(p){const xm=p.rl.slice(base92(T).length).filter((r,i)=>r==="muscle"&&p.crew[base92(T).length+i]).length;if(xm)R.push(["Extra muscle",4*xm]);}}
+	if(mode==="hide"){R.length=0;R.push(["Base: off the street fast",25]);if(d)R.push(["Disguises",d*2]);if(T.away?cdOn90(T.city):(G.cd14||{}).on>G.t)R.push(["A crackdown: every door is knocked",-8]);R.push(["Police heat",-Math.round((G.heat[unit92(T)]||0)/10)]);}
 	return {v:clamp(Math.round(R.reduce((s,r)=>s+r[1],0)),5,95),R};}
-function costs92(T,p){const Z=V92.sz[T.s],n=T.roles.length,rows=[["🧰","Tools, cars and a place to plan",Z.tool,1]];
-	if(p){for(let k=0;k<p.intel;k++)rows.push(["🔍","Intel: "+intelL92(T)[k][0],Math.round(Z.intelC*(1+.15*k)),0,1]);
+function costs92(T,p){const Z=V92.sz[T.s],rows=[["🧰","A place to plan, phones, plates",Z.tool,1]];
+	if(p){const n=riders92(p),aw=T.away?1.3:1,X=trv92(T,p);for(let k=0;k<p.intel;k++)rows.push(["🔍","Intel: "+intelL92(T)[k][0],Math.round(Z.intelC*(1+.15*k)),0,1]);
 		jobsL92(T).slice(0,seen92(T,p)).forEach((J,i)=>{if(p.jobs[i])rows.push(["❔",J[0],Z.jobC,1]);});
-		const L=LOAD92[p.load];if(L[3])rows.push([L[1],L[2]+" × "+n,L[3]*n,1]);
+		VEH92.forEach(V=>{const c=(p.veh||{})[V[0]]||0;if(c)rows.push([V[1],V[2]+" × "+c+(T.away?" (rented there)":" (stolen, burned after)"),Math.round(V[5]*c*aw),1]);});
+		const nd=(p.vd||[]).filter(Boolean).length;if(nd)rows.push(["🧑‍✈️","The drivers' night × "+nd,Math.round(Z.tool*.06)*nd,1]);
+		{const G_=gear92(T,p);rows.push(["🧰","The gear: "+G_.map(g=>g.o[2].toLowerCase()).join(", "),Math.round(G_.reduce((s,g)=>s+g.o[3],0)*(T.away&&p.ship==="local"?1.6:1)),1]);}
+		const L=LOAD92[p.load];if(L[3])rows.push([L[1],L[2]+" × "+p.rl.length,L[3]*p.rl.length,1]);
 		DIS92.forEach(D=>{if(p.dis[D[0]])rows.push([D[1],D[2]+" × "+n,D[3]*n,1]);});
-		if(p.drv)rows.push(["🚗","The getaway driver's night",Math.round(Z.tool*.08),1]);
+		if(X){rows.push([X.t[1],X.t[2]+(X.t[3]==="c"?" × "+X.n:" × "+X.n+" people"),X.cost,1]);if(X.ship)rows.push([X.s[1],"The gear "+X.s[2].toLowerCase()+" ("+(Math.round(X.sh*10)/10)+" crates)",X.ship,1]);}
 		ESC92.forEach(E=>{if(hasEsc92(p,E[0])&&escOk92(T,E))rows.push([E[1],E[2]+" (fuel, the day)",Math.round(E[3]*V92.fee),1]);});}
 	const go=rows.filter(r=>r[3]).reduce((s,r)=>s+r[2],0),paid=rows.filter(r=>r[4]).reduce((s,r)=>s+r[2],0);return {rows,go,paid,all:go+paid};}
-function days92(T,p){return V92.sz[T.s].setup+jobsL92(T).slice(0,seen92(T,p)).filter((J,i)=>p&&p.jobs[i]).length*V92.sz[T.s].jobD;}
+function days92(T,p){const X=p&&trv92(T,p);return V92.sz[T.s].setup+jobsL92(T).slice(0,seen92(T,p)).filter((J,i)=>p&&p.jobs[i]).length*V92.sz[T.s].jobD+(X?X.days:0);}
 /* the plans */
 function plan92(id){const T=HSBY92[id],V=v92Fix();if(!T||planOf92(id))return;if(lock92(T).length){toast("Locked: "+lock92(T).join(", "));return;}
-	if(V.pl.length>=V92.board){toast("Three jobs on the board is the limit.");return;}V.pl.push({id:"p92_"+(++V.seq),t:id,st:"plan",crew:T.roles.map(()=>""),jobs:[],intel:0,load:1,dis:{},drv:"",ms:{},d0:Math.floor(G.t)});rd92();}
+	if(V.pl.length>=V92.board){toast("Three jobs on the board is the limit.");return;}const rl=base92(T),p={id:"p92_"+(++V.seq),t:id,st:"plan",rl:rl.slice(),crew:rl.map(()=>""),jobs:[],vd:[],intel:0,load:1,dis:{},drv:"",ms:{},eq:{},trv:"air",ship:"sea",dump:0,d0:Math.floor(G.t)};
+	EQ92.forEach(P=>p.eq[P[0]]=P[3][0][0]);auto92(T,p);V.pl.push(p);rd92();}
 function scout92(id){const p=planOf92(id),T=HSBY92[id];if(!p||p.st!=="plan"||p.intel>=intelN92(T))return;const Z=V92.sz[T.s],c=Math.round(Z.intelC*(1+.15*p.intel));
 	if(clean()+G.dirty<c){toast("You need "+money(c)+".");return;}payAny(c);book14("heist",c);p.st="intel";p.iEnd=G.t+Z.intelD;toast("🔍 "+intelL92(T)[p.intel][0]+": "+Z.intelD+" day"+(Z.intelD>1?"s":"")+".");rd92();}
 function drop92(id){const V=v92Fix();V.pl=V.pl.filter(p=>!(p.t===id&&(p.st==="plan"||p.st==="intel")));rd92();}
 function idle92(n){return n&&crewStatus(n)==="idle";}
-function why92(T,p){const w=[];if(p.st!=="plan")w.push(p.st==="intel"?"the scouts are still out":"already running");if(p.crew.some(n=>!n))w.push("fill every role of the crew");
-	const all=p.crew.filter(Boolean).concat(p.jobs.filter(Boolean),p.drv?[p.drv]:[]);if(all.some(n=>!idle92(n)))w.push((all.find(n=>!idle92(n))||"")+" is busy");
+function why92(T,p){const w=[];if(p.st!=="plan")w.push(p.st==="intel"?"the scouts are still out":"already running");if(p.crew.some(n=>!n))w.push("fill every place in the crew (or take the extra off)");
+	if((p.vd||[]).some(n=>!n))w.push("a driver for every vehicle");const s=seats92(p),r=riders92(p);if(s<r)w.push("seats: "+r+" people, "+s+" seats — add a car");
+	gear92(T,p).forEach(g=>{if(!g.ok)w.push(g.o[2]+": "+eqOk92(T,p,g.o));});
+	const all=people92(p);if(all.some(n=>!idle92(n)))w.push((all.find(n=>!idle92(n))||"")+" is busy");
 	const c=costs92(T,p);if(clean()+G.dirty<c.go)w.push("the money: "+money(c.go));return w;}
-function go92(id){const p=planOf92(id),T=HSBY92[id];if(!p)return;const w=why92(T,p);if(w.length){toast(w[0]);return;}const c=costs92(T,p),R=risk92(T,p),E=esc92(T,p),dd=days92(T,p);
+function go92(id){const p=planOf92(id),T=HSBY92[id];if(!p)return;const w=why92(T,p);if(w.length){toast(w[0]);return;}const c=costs92(T,p),R=risk92(T,p),E=esc92(T,p),dd=days92(T,p),ft=Math.round(fit92(T,p)*100);
 	const body=`<div class="gp92"><p><b>${esc(T.n)}</b> — ${esc(place92(T).n)}. ${esc(T.txt.split(". ")[0])}.</p>
-		<div class="gn92"><div><span>💸</span><b>${money(c.go)}</b><i>paid now${c.paid?" (intel already paid: "+money(c.paid)+")":""}</i></div><div><span>⏳</span><b>${dd} day${dd>1?"s":""}</b><i>to set it up, then the hit on ${fmtDate(Math.floor(G.t)+dd,1)}</i></div>
-		<div class="${R.v>=40?"bad":""}"><span>🚨</span><b>${R.v}%</b><i>chance to be caught</i></div><div><span>🏃</span><b>${E.v}%</b><i>to get away if it goes wrong (running)</i></div></div>
-		<p class="small">${p.crew.filter(Boolean).length+p.jobs.filter(Boolean).length+(p.drv?1:0)} people are busy until it is over. The payout: ${money(range92(T,p)[0])} – ${money(range92(T,p)[1])} before the fences; the crew takes ${Math.round(V92.cut*100)}%.</p></div>`;
+		<div class="gn92"><div><span>💸</span><b>${money(c.go)}</b><i>paid now${c.paid?" (intel already paid: "+money(c.paid)+")":""}</i></div><div><span>⏳</span><b>${dd} day${dd>1?"s":""}</b><i>to set it up${T.away?" and get there":""}, then the hit on ${fmtDate(Math.floor(G.t)+dd,1)}</i></div>
+		<div class="${R.v>=40?"bad":""}"><span>🚨</span><b>${R.v}%</b><i>chance to be caught</i></div><div><span>🏃</span><b>${E.v}%</b><i>to get away if it goes wrong (running, before the moves)</i></div></div>
+		<p class="small">${people92(p).length} people are busy until it is over, in ${nV92(p)} vehicle${nV92(p)>1?"s":""}. Room for ${ft}% of the haul. The payout: ${money(range92(T,p)[0])} – ${money(range92(T,p)[1])} before the fences; the crew takes ${Math.round(V92.cut*100)}%.</p></div>`;
 	pop62("go92",{ic:"🎯",kick:"GO",title:"The plan is set",body,foot:`<button class="buy r" data-gn92="0">NOT YET</button><button class="buy g big15" data-gn92="1">GO</button>`,w:860,cls:"go92p"});
 	$$("#modal [data-gn92]").forEach(b=>b.onclick=()=>{$("#modal").classList.remove("on");if(b.dataset.gn92!=="1")return;const w=why92(T,p);if(w.length){toast(w[0]);return;}
 		payAny(c.go);book14("heist",c.go);p.paid=(p.paid||0)+c.go;p.risk=R.v;p.esc=E.v;p.st="setup";p.d0=Math.floor(G.t);p.d1=Math.floor(G.t)+dd;
-		p.crew.concat(p.jobs,[p.drv]).filter(Boolean).forEach(n=>G.crewState[n]={st:"on a heist",until:p.d1+1});log("ops",`${T.ic} GO: ${T.n} — the hit on ${fmtDate(p.d1,1)}, risk ${R.v}%.`,true);rd92();});}
+		people92(p).forEach(n=>G.crewState[n]={st:"on a heist",until:p.d1+1});log("ops",`${T.ic} GO: ${T.n} — the hit on ${fmtDate(p.d1,1)}, risk ${R.v}%.`,true);rd92();});}
 /* the day: scouts come back, the hit happens */
 function daily92(day){const V=v92Fix();V.pl.slice().forEach(p=>{const T=HSBY92[p.t];if(!T)return;
 	if(p.st==="intel"&&G.t>=p.iEnd){p.intel++;p.st="plan";const I=intelL92(T)[p.intel-1];log("ops",`🔍 ${T.n}: ${I[0]} — ${I[1]}`);if(p.intel>=intelN92(T))alert({ic:"🔍",cat:"ops",title:"Scouted: "+T.n,lines:["Everything there is to learn about "+T.n+" is on the board.","The payout is narrow now: "+money(range92(T,p)[0])+" – "+money(range92(T,p)[1])+"."]});}
@@ -28744,40 +28799,82 @@ function daily92(day){const V=v92Fix();V.pl.slice().forEach(p=>{const T=HSBY92[p
 function hit92(p,T){const roll=frac(G.seed,"hit92",p.id)*100;if(roll>=p.risk){haul92(p,T,1,"ok");return;}
 	p.st="chase";p.c0=Math.floor(G.t);G.v92.ch=p.id;log("ops",`🚨 ${T.n}: the alarm went. They are running.`,true);
 	if(!MAPWIN&&!Q13)setTimeout(()=>{try{pause();chase92(p.id);}catch(e){}},0);}
-function chase92(pid){const p=G.v92.pl.find(x=>x.id===pid);if(!p||p.st!=="chase")return;const T=HSBY92[p.t],A=esc92(T,p,"run"),B=esc92(T,p,"fight"),L=LOAD92[p.load];
-	const card=(k,ic,t,E,txt)=>`<button class="ch92 ${k}" data-ch92="${k}"><span>${ic}</span><b>${t}</b><em>${E.v}%</em><i>${txt}</i></button>`;
-	const body=`<div class="cs92"><p>The alarm went at <b>${esc(T.n)}</b>. ${p.crew.filter(Boolean).length} of ours are in the street with the bags, sirens two blocks away.${p.drv?" "+esc(p.drv)+" has the engine running.":""}</p>
-		<div class="cc92">${card("run","🏃","Run — no shooting",A,"The police try to take them down for prison time. Nobody dies. Half the bags come home if they make it.")}
-		${card("fight","🔫","Fight our way out",B,p.load?"With "+L[2].toLowerCase()+": a better chance, and more bags kept — but police and our own may be hurt or killed, and the sentences get longer.":"Bare hands against the police: it will not end well.")}</div>
-		<p class="small">${A.R.map(r=>esc(r[0])+" "+(r[1]>0?"+":"")+r[1]).join(" · ")}</p></div>`;
-	pop62("ch92",{ic:"🚨",kick:"IT WENT WRONG",title:"Run or fight?",body,foot:"",w:980,cls:"ch92p"},1);$("#alClose").onclick=null;$("#alClose").style.display="none";
-	$$("#modal [data-ch92]").forEach(b=>b.onclick=()=>{$("#modal").classList.remove("on");$("#alClose").style.display="";run92(pid,b.dataset.ch92);});}
-function run92(pid,mode,auto){try{if(!$("#modal.on .ch92p"))$("#alClose").style.display="";}catch(e){}const V=v92Fix(),p=V.pl.find(x=>x.id===pid);if(!p||p.st!=="chase")return;const T=HSBY92[p.t],E=esc92(T,p,mode),r=k=>frac(G.seed,k,p.id),Z=V92.sz[T.s],L=p.load,lines=[];
-	const out=r("esc92")*100<E.v,place=place92(T),crew=p.crew.filter(Boolean);let copH=0,copD=0,ourH="",ourD="";
-	if(mode==="fight"){copH=r("ch92")<.25+L*.15;copD=L>=2&&r("cd92")<.06+L*.06;if(r("oh92")<.3)ourH=crew[Math.floor(r("ohw92")*crew.length)];if(r("od92")<.04+L*.02)ourD=crew[Math.floor(r("odw92")*crew.length)];
+function chase92(pid,mode,sel){const p=G.v92.pl.find(x=>x.id===pid);if(!p||p.st!=="chase")return;const T=HSBY92[p.t],L=LOAD92[p.load];
+	if(!mode){const card=(k,ic,t,E,txt)=>`<button class="ch92 ${k}" data-ch92="${k}"><span>${ic}</span><b>${t}</b><em>${E.v}%</em><i>${txt}</i></button>`;
+		const body=`<div class="cs92"><p>The alarm went at <b>${esc(T.n)}</b>. ${p.crew.filter(Boolean).length} of ours are in the street with the bags, sirens two blocks away.${p.vd&&p.vd[0]?" "+esc(p.vd[0])+" has the engine running.":""} Choose how, then the moves that help.</p>
+			<div class="cc92 c3">${card("run","🏃","Run",esc92(T,p,"run"),"No shooting. The police try to take them down for prison time. Half the bags come home if they make it.")}
+			${card("fight","🔫","Fight our way out",esc92(T,p,"fight"),p.load?"With "+L[2].toLowerCase()+": 65% of the bags — but police and our own may be hurt or killed, and the sentences get longer.":"Bare hands against the police: it will not end well.")}
+			${card("hide","🏚️","Hide",esc92(T,p,"hide"),"Off the street fast, into a place of ours or a friend's. 80% of the bags; found, and the place is burned.")}</div></div>`;
+		pop62("ch92",{ic:"🚨",kick:"IT WENT WRONG",title:"Run, fight or hide?",body,foot:"",w:1180,cls:"ch92p"},1);$("#alClose").onclick=null;$("#alClose").style.display="none";
+		$$("#modal [data-ch92]").forEach(b=>b.onclick=()=>chase92(pid,b.dataset.ch92,{}));return;}
+	const M=moves92(T,p,mode),E=esc92(T,p,mode),on=sel||{},tot=clamp(E.v+M.filter(m=>m.ok&&on[m.id]).reduce((s,m)=>s+m.b,0),5,95);
+	const body=`<div class="cs92"><p>${{run:"🏃 They run.",fight:"🔫 They fight.",hide:"🏚️ They hide."}[mode]} Pick the moves we can make — our people, their skills, the gear, the friends we pay and the places we hold in ${esc(T.away?T.city:"the city")}.</p>
+		<div class="mv92w">${M.map(m=>`<button class="mv92 ${m.ok?"":"no"} ${on[m.id]?"on":""}" data-mv92="${esc(m.id)}" data-g="${m.g}" ${m.ok?"":"disabled"}><span>${m.ic}</span><b>${esc(m.t)}</b><em>${m.ok?(m.b>=0?"+":"")+m.b+"%":"✕"}</em>${m.ok?"":`<i>${esc(m.why)}</i>`}</button>`).join("")}</div>
+		<div class="tt92"><span>${esc(E.R.map(r=>r[0]+" "+(r[1]>0?"+":"")+r[1]).join(" · "))}</span><b>${tot}%</b><i>to get away</i></div></div>`;
+	pop62("ch92",{ic:"🚨",kick:"IT WENT WRONG",title:{run:"Run — the moves",fight:"Fight — the moves",hide:"Hide — where and how"}[mode],body,foot:`<button class="buy r" data-cb92>◀ BACK</button><button class="buy g big15" data-cf92>${{run:"🏃 RUN",fight:"🔫 FIGHT",hide:"🏚️ HIDE"}[mode]} · ${tot}%</button>`,w:1180,cls:"ch92p"},1);$("#alClose").onclick=null;$("#alClose").style.display="none";
+	$$("#modal [data-mv92]").forEach(b=>b.onclick=()=>{const id=b.dataset.mv92,g=b.dataset.g,n=Object.assign({},on);if(n[id])delete n[id];else{if(g)M.filter(m=>m.g===g).forEach(m=>delete n[m.id]);n[id]=1;}chase92(pid,mode,n);});
+	$("#modal [data-cb92]").onclick=()=>chase92(pid);$("#modal [data-cf92]").onclick=()=>{$("#modal").classList.remove("on");$("#alClose").style.display="";run92(pid,mode,0,on);};}
+function inUnits92(T){if(!T.away)return DISTRICTS.filter(d=>GEO.dist[d.id]).map(d=>d.id);const C=city90(T.city);return C?C.units:[];}
+function moves92(T,p,mode){const M=[],crew=p.crew.filter(Boolean),all=crew.concat((p.vd||[]).filter(Boolean)),u=unit92(T),U=inUnits92(T),sk=(n,k)=>skill92(n,k),best=(L,k)=>L.slice().sort((a,b)=>sk(b,k)-sk(a,k))[0];
+	const add=(id,ic,t,b,ok,why,g)=>M.push({id,ic,t,b,ok:!!ok,why:ok?"":why,g:g||""});const gear=k=>gear92(T,p).some(x=>x.o[0]===k);
+	const pay=W2.bribes.filter(b=>b.cat==="law"&&(b.scope==="d:"+u||b.scope==="c:"+T.city||(!T.away&&/^c:Los Angeles/.test(b.scope)))&&onPay(b.id))[0];
+	const hacker=crew.find(n=>p.rl[p.crew.indexOf(n)]==="hacker"&&hSkill(n,"hacker")>=3),look=crew.filter(n=>p.rl[p.crew.indexOf(n)]==="lookout"&&sk(n,"s")>=3)[0];
+	if(mode==="run"){const b=best(all,"d"),d0=p.vd&&p.vd[0];const g=b&&d0&&b!==d0?Math.max(0,(sk(b,"d")-sk(d0,"d"))*3):0;add("wheel","🚗",b?b.split(" ")[0]+" takes the wheel (driving "+sk(b,"d")+")":"The best driver takes the wheel",g,g>0,"nobody drives better than the getaway driver");
+		add("split","🔀","Split up: every car its own way",6,nV92(p)>=2,"one vehicle only");add("dump","🎒","Dump the heavy bags (keep 60%)",8,1,"");add("smoke","💨","Smoke grenades behind us",6,gear("smoke"),"no smoke grenades in the gear");
+		add("radio","📻",pay?pay.n.split(" ").slice(-1)[0]+" on the payroll holds the radio":"A cop on the payroll holds the radio",10,!!pay,"no police official of this place on the payroll");
+		add("dispatch","💻",hacker?hacker.split(" ")[0]+" sends the patrols the wrong way":"The hacker sends the patrols the wrong way",7,!!hacker,"no hacker with skill 3 in the crew");
+		add("watch","👁️",look?look.split(" ")[0]+" calls the roadblocks":"A lookout calls the roadblocks",5,!!look,"no lookout with stealth 3");}
+	if(mode==="fight"){const mus=p.rl.filter((r,i)=>r==="muscle"&&p.crew[i]).length,made=crew.find(n=>G.made&&G.made[n]);
+		add("cover","💪","The muscle covers the cars ("+mus+")",Math.min(8,Math.max(0,mus-1)*2),mus>=2,"two muscle or more");add("choke","🧱",look?look.split(" ")[0]+" picks a choke point":"Ambush at a choke point",6,!!look||p.intel>=intelN92(T),"a lookout with stealth 3, or full intel");
+		add("tyres","🛞","Shoot the tyres, not the men",-3,p.load>=1,"nobody is armed");add("vests","🦺","Vests on: fewer of ours hurt",3,p.load===3,"rifles and vests only");
+		add("made","🩸",made?made.split(" ")[0]+" takes command":"A made man takes command",5,!!made,"no made man in the crew");add("smoke","💨","Smoke grenades",6,gear("smoke"),"no smoke grenades in the gear");
+		let hq=null;try{hq=!T.away&&typeof bestLA86==="function"?bestLA86().o:null;}catch(e){}add("qrf","🏰","The HQ's men drive in",10,!!hq,"no HQ in LA with men on guard");}
+	if(mode==="hide"){const own=(G.own||[]).filter(o=>U.includes(o.dist)&&v10Ready(o)&&!o.rented).sort((a,b)=>(a.dist===u?0:1)-(b.dist===u?0:1)).slice(0,4);
+		own.forEach(o=>{const same=o.dist===u,cell=o.cell46&&o.cell46<=G.t;add("o:"+o.id,"🏚️","Into our "+(nm29(o)||o.k)+" in "+dn16(o.dist)+(cell?" (the hidden cell)":""),(same?22:14)+(cell?6:0),1,"","spot");});
+		let hqs=[];try{hqs=(typeof hqs86==="function"?hqs86():[]).filter(o=>{if(typeof isHQ86==="function"&&!isHQ86(o))return false;const w=where86(o);return T.away?w.city===T.city:w.la;}).slice(0,2);}catch(e){}
+		hqs.forEach(o=>add("h:"+o.id,"🏰","Behind the walls of our HQ",18,1,"","spot"));
+		if(!own.length&&!hqs.length)add("none","🏚️","A place of ours in "+(T.away?T.city:"the city"),0,0,"nothing of ours here: buy a safe house","spot");
+		let L=[];try{L=locals91(T.city).filter(x=>op91(x)>=15).slice(0,2);}catch(e){}
+		if(L.length)L.forEach(x=>add("l:"+x.id,"🗝️",x.n.split(" ")[0]+", "+x.job+" on "+x.street+", opens a door",10,1,"","spot"));else add("loc","🗝️","A local friend opens a door",10,0,"no local with opinion 15 (the city page › People)","spot");
+		add("clothes","👔","Change clothes and walk out",5,p.dis&&(p.dis.suit||p.dis.hivis||p.dis.secu),"suits, hi-vis or uniforms in the disguise");
+		add("quiet","🤫","Stay down for a week",4,1,"");if(!T.away)add("church","⛪","Sanctuary at San Sepolcro",6,(G.v33&&Object.keys(G.v33.went||{}).length>0),"we have not been to Mass");}
+	return M;}
+function run92(pid,mode,auto,sel){try{if(!$("#modal.on .ch92p"))$("#alClose").style.display="";}catch(e){}const V=v92Fix(),p=V.pl.find(x=>x.id===pid);if(!p||p.st!=="chase")return;const T=HSBY92[p.t],r=k=>frac(G.seed,k,p.id),Z=V92.sz[T.s],L=p.load,lines=[];
+	const M=moves92(T,p,mode).filter(m=>m.ok&&(sel||{})[m.id]),has=id=>M.some(m=>m.id===id),E=clamp(esc92(T,p,mode).v+M.reduce((s,m)=>s+m.b,0),5,95);
+	const out=r("esc92")*100<E,place=place92(T),crew=p.crew.filter(Boolean);let copH=0,copD=0,ourH="",ourD="";if(M.length)lines.push("Moves: "+M.map(m=>m.t).join(" · ")+".");
+	if(mode==="fight"){copH=r("ch92")<(.25+L*.15)*(has("tyres")?.5:1);copD=L>=2&&r("cd92")<(.06+L*.06)*(has("tyres")?.3:1);if(r("oh92")<.3*(has("vests")?.5:1))ourH=crew[Math.floor(r("ohw92")*crew.length)];if(r("od92")<(.04+L*.02)*(has("made")?.5:1))ourD=crew[Math.floor(r("odw92")*crew.length)];
 		if(copD){lines.push("💀 A police officer died in the shooting.");G.heatFed=(G.heatFed||0)+15;cdAdd(20,"A police officer killed");paper("OFFICER KILLED IN "+place.n.toUpperCase()+" ROBBERY","The city mourns; every patrol is out tonight.");}
 		else if(copH)lines.push("🩸 A police officer was wounded.");
 		if(ourD&&ourD!=="Luis Virelli"){G.crewState[ourD]={st:"dead",until:1e9};lines.push("⚰️ "+ourD+" was killed.");}else if(ourH){G.crewState[ourH]={st:"hurt",until:G.t+21};lines.push("🩹 "+ourH+" was hit (21 days).");}}
 	G.heat[place.u]=clamp((G.heat[place.u]||0)+6+T.s*6+(mode==="fight"?8:0),0,100);
-	if(out){lines.unshift(auto?"The Consigliere told them to run. They made it.":"They made it out.");haul92(p,T,V92.part[mode],"esc",lines);return;}
-	const nIn=Math.min(crew.length,T.s>=2?2:1),caught=[];for(let i=0;i<nIn;i++){const c=crew.filter(n=>!caught.includes(n)&&n!==ourD);if(!c.length)break;caught.push(c[Math.floor(r("cw92"+i)*c.length)]);}
+	const spot=M.find(m=>m.g==="spot");
+	if(out){lines.unshift(auto?"The Consigliere told them to run. They made it.":mode==="hide"?"They went to ground. Nobody found them.":"They made it out.");
+		const sh=(mode==="hide"?.8:V92.part[mode])*(has("dump")?.6:1)*(has("split")?.85:1);if(mode==="hide"&&has("quiet"))p.hold7=1;haul92(p,T,sh,"esc",lines);return;}
+	if(mode==="hide"&&spot){if(/^o:/.test(spot.id)){const o=(G.own||[]).find(x=>x.id===spot.id.slice(2));if(o){G.heat[o.dist]=clamp((G.heat[o.dist]||0)+15,0,100);lines.push("🚔 The police found them at our place in "+dn16(o.dist)+": heat +15 there.");}}
+		else if(/^l:/.test(spot.id)){try{const id=spot.id.slice(2);G.v91.op[id]=(G.v91.op[id]||0)-20;lines.push("🗝️ The friend who opened the door is in trouble: opinion −20.");}catch(e){}}}
+	const nIn=Math.min(crew.length,(T.s>=2?2:1)+(mode==="hide"?1:0)),caught=[];for(let i=0;i<nIn;i++){const c=crew.filter(n=>!caught.includes(n)&&n!==ourD);if(!c.length)break;caught.push(c[Math.floor(r("cw92"+i)*c.length)]);}
 	const days=Math.round(Z.prison*(mode==="fight"?1.5:1)*(copD?2.5:1)*(p.dis.cop?1.3:1));
 	caught.forEach(n=>{G.crewState[n]={st:"in prison",until:G.t+days};lines.push("⛓️ "+n+" was caught: "+days+" days in prison.");
-		if(talk92(n,T,p)){const w=Math.round((15+T.s*12)*(p.dis.glove?.67:1));try{case17Add(copD?"violent":"robbery",`${n} talked about the ${T.n} job.`,w,T.away?"dtla":T.dist,{title:"The "+T.n+" job — "+n+" talked"});}catch(e){}lines.push("🗣️ "+n+" talked. A case points at the family.");}
+		if(talk92(n,T,p)){const w=Math.round((15+T.s*12)*(p.dis.glove?.67:1)*(p.dump?1.2:1));try{case17Add(copD?"violent":"robbery",`${n} talked about the ${T.n} job.`,w,T.away?"dtla":T.dist,{title:"The "+T.n+" job — "+n+" talked"});}catch(e){}lines.push("🗣️ "+n+" talked. A case points at the family.");}
 		else lines.push("🤐 "+n+" said nothing.");});
 	lines.unshift(auto?"The Consigliere told them to run. They did not make it.":"They did not make it.");end92(p,T,"caught",0,lines);}
 function talk92(n,T,p){let c=8+V92.sz[T.s].talk;try{const tr=tr44(n)||{};if(tr.coward)c+=25;if(tr.gossip)c+=20;if(tr.liar)c+=10;if(tr.brave)c-=10;if(tr.quiet)c-=12;if(tr.tough)c-=8;if(tr.oldsch)c-=10;}catch(e){}
 	const l=v10LoyOf(n);c+=l<40?20:l<60?8:0;if(T.s>=2&&p.intel<intelN92(T))c+=T.s===3?15:7;if(G.made&&G.made[n])c-=15;return frac(G.seed,"tk92",p.id,n)*100<clamp(c,2,90);}
 function haul92(p,T,share,how,pre){const V=v92Fix(),day=Math.floor(G.t),lines=(pre||[]).slice();let cash=0;const got=[];
+	const raw=vals92(T).map(x=>Object.assign({},x,{v:x.v*share,kg:(x.kg||0)*share})),vol=vol92(raw)*pack92(T,p),room=room92(T,p),f=vol<=0?1:Math.min(1,room/vol),cr=gear92(T,p).some(g=>g.o[0]==="crates");
+	if(f<1)lines.push("🚐 The vehicles were full: "+Math.round((1-f)*100)+"% of the haul stayed behind ("+(Math.round(vol*10)/10)+" crates, room for "+(Math.round(room*10)/10)+").");
 	vals92(T).forEach(x=>{if(x.k==="x"){const pl=place92(T),S=W2.bribes.filter(b=>b.scope==="c:"+T.city||b.scope==="d:"+pl.u),o=S.length?S[Math.floor(frac(G.seed,"x92",p.id)*S.length)]:null;
 			if(o){try{addLev42(o.n,"money",4,3,"papers from the "+T.n+" job","heist");}catch(e){}lines.push("📁 Papers on "+o.t.toLowerCase()+" "+o.n+": leverage.");}return;}
-		if(x.k==="c"){cash+=Math.round(x.v*share);return;}
-		const it={id:"i92_"+(++V.seq),k:x.k,prod:x.prod,kg:x.kg?Math.max(1,Math.floor(x.kg*share)):0,v:Math.round(x.v*share),from:T.n,d:day};V.hold.push(it);got.push(it);});
+		const k=share*f*(x.k==="a"&&!cr?.85:1);if(x.k==="c"){cash+=Math.round(x.v*k);return;}
+		const it={id:"i92_"+(++V.seq),k:x.k,prod:x.prod,kg:x.kg?Math.max(1,Math.floor(x.kg*k)):0,v:Math.round(x.v*k),from:T.n,d:day};V.hold.push(it);got.push(it);});
+	if(vals92(T).some(x=>x.k==="a")&&!cr)lines.push("🖼️ Without padded crates the art came home scratched: 15% less.");
 	if(cash){const cut=Math.round(cash*V92.cut);G.dirty+=cash-cut;book14("cuts",cut);lines.push("💵 "+money(cash)+" in cash; the crew took "+money(cut)+".");}
+	const hs=T.away?home92(T,p,vol*f):0;if(hs){payAny(hs);book14("heist",hs);lines.push("🚢 Shipping the haul home: "+money(hs)+".");}
 	if(got.length)lines.push("📦 "+got.map(i=>FENCE92[i.k][0]+" "+(i.k==="d"?i.kg+" kg "+i.prod:money(i.v))).join(", ")+" wait in the haul room: choose what to fence.");
 	G.rep.cred=(G.rep.cred||0)+(how==="ok"?2+T.s*2:1);G.rep.fear=(G.rep.fear||0)+1;try{cdAdd(2+T.s*2,"Robberies");}catch(e){}
+	if(gear92(T,p).some(g=>g.o[0]==="charge"))G.heat[unit92(T)]=clamp((G.heat[unit92(T)]||0)+6,0,100);
 	end92(p,T,how,cash+got.reduce((s,i)=>s+i.v,0),lines);if(got.length&&!MAPWIN&&!Q13)setTimeout(()=>{try{fence92(got.map(i=>i.id));}catch(e){}},0);}
-function end92(p,T,res,got,lines){const V=v92Fix(),day=Math.floor(G.t);p.crew.concat(p.jobs,[p.drv]).filter(Boolean).forEach(n=>{const s=G.crewState[n];if(s&&s.st==="on a heist")G.crewState[n]={st:"idle",until:0};});
+function end92(p,T,res,got,lines){const V=v92Fix(),day=Math.floor(G.t);people92(p).forEach(n=>{const s=G.crewState[n];if(s&&s.st==="on a heist")G.crewState[n]=p.hold7&&res==="esc"?{st:"lying low",until:G.t+7}:{st:"idle",until:0};});
 	V.pl=V.pl.filter(x=>x!==p);V.cd[T.id]=day;V.done.push({t:T.id,d:day,res,got,risk:p.risk});if(V.done.length>60)V.done.shift();if(V.ch===p.id)V.ch=null;
 	(p.crew||[]).filter(Boolean).forEach(n=>{try{giveXp&&res!=="caught"&&giveXp({team:[n],kind:"heist"},true);}catch(e){}});
 	const pl=place92(T);alert({ic:res==="ok"?T.ic:res==="esc"?"⚠️":"🚨",imp:1,cat:"ops",title:(res==="ok"?"Clean job: ":res==="esc"?"Got away: ":"Caught: ")+T.n,lines:lines.concat(["Risk was "+p.risk+"%. 📍 "+pl.n+(pl.street?", "+pl.street:"")+"."])});
@@ -28809,40 +28906,49 @@ function getaway92(){const V=v92Fix(),idle=G.crew.filter(n=>n!=="Luis Virelli"&&
 	$$("#modal [data-dx92]").forEach(b=>b.onclick=()=>{delete V.drv[b.dataset.dx92];getaway92();});
 	$$("#modal [data-mb92]").forEach(b=>b.onclick=()=>{const E=ESC92.find(x=>x[0]===b.dataset.mb92);if(clean()+G.dirty<E[3]){toast("You need "+money(E[3])+".");return;}payAny(E[3]);book14("heist",E[3]);V.own[E[0]]=1;getaway92();});}
 /* the page */
-function ui92(){G.ui.hs92=G.ui.hs92||{s:0,w:"all",t:""};return G.ui.hs92;}
+function ui92(){G.ui.hs92=G.ui.hs92||{s:0,w:"all",t:"",k:"rides"};return G.ui.hs92;}
 function rd92(keep){if(!keep&&$("#modal.on .ga92p, #modal.on .fh92p"))return;try{if(G.ui.tab==="missions")renderPage("missions");}catch(e){}}
 function row92(T){const p=planOf92(T.id),lk=lock92(T),r=range92(T,p),u=ui92();return `<button class="tr92 ${u.t===T.id?"on":""} ${lk.length?"lk":""} ${p?"pl":""}" data-t92="${T.id}" data-tip="${esc(T.n+"\n"+(lk.length?"🔒 "+lk.join(", "):HT92[T.type].n+" · "+V92.sz[T.s].n))}"><span>${T.ic}</span><b>${esc(T.n)}</b><i>${esc(T.away?T.city:dn16(T.dist))}</i><em>${lk.length?"🔒":p?({plan:"📋",intel:"🔍",setup:"⏳",chase:"🚨"}[p.st]):"~"+bigMoney(Math.round((r[0]+r[1])/2))}</em></button>`;}
-function board92(T){const p=planOf92(T.id),lk=lock92(T),pl=place92(T),r=range92(T,p),N=intelN92(T),k=p?p.intel:0,ro=p&&p.st!=="plan",Z=V92.sz[T.s];
+function board92(T){const p=planOf92(T.id),lk=lock92(T),pl=place92(T),r=range92(T,p),N=intelN92(T),k=p?p.intel:0,ro=p&&p.st!=="plan",Z=V92.sz[T.s],u=ui92();
 	const kinds=[...new Set(T.loot.map(L=>L.k))].map(x=>x==="c"?"💵 cash":x==="x"?"📁 papers":FENCE92[x][0]+" "+FENCE92[x][1].toLowerCase()).join(" · ");
-	const idle=G.crew.filter(n=>n!=="Luis Virelli"&&(crewStatus(n)==="idle"||(p&&(p.crew.includes(n)||p.jobs.includes(n)))));
+	const mine=p?people92(p):[],idle=G.crew.filter(n=>n!=="Luis Virelli"&&(crewStatus(n)==="idle"||mine.includes(n)));
 	const opt=(cur,skill)=>`<option value="">— nobody —</option>`+idle.map(n=>`<option value="${esc(n)}" ${n===cur?"selected":""}>${esc(n)} (${skill(n)})</option>`).join("");
-	const nR=T.roles.length,J=jobsL92(T),sv=seen92(T,p);
-	const pos=(i,n,top)=>{const a=top?Math.PI*(1.08+.84*(n<2?.5:i/(n-1))):Math.PI*(.92-.84*(n<2?.5:i/(n-1)));return [50+Math.cos(a)*41,50+Math.sin(a)*(top?40:38)];};
-	let h=`<div class="bd92 ${p?"":"pre"}"><svg class="sv92" viewBox="0 0 100 100" preserveAspectRatio="none">${T.roles.map((r,i)=>{const [x,y]=pos(i,nR,1);return `<line x1="50" y1="50" x2="${x}" y2="${y}" class="${p&&p.crew[i]?"on":""}"/>`;}).join("")}${J.map((c,i)=>{const [x,y]=pos(i,J.length,0);return `<line x1="50" y1="50" x2="${x}" y2="${y}" class="${i<sv?(p&&p.jobs[i]?"on":"kn"):"q"}"/>`;}).join("")}</svg>
-		<div class="tg92"><span class="ti92">${T.ic}</span><em>${V92.sz[T.s].ic} ${V92.sz[T.s].n.toUpperCase()} · ${esc(HT92[T.type].n.toUpperCase())}</em><b>${esc(T.n)}</b><i>📍 ${esc(pl.n)}${pl.street?" · "+esc(pl.street):""}</i><p>${esc(T.txt)}</p>
+	const rl=p?p.rl:base92(T),nR=rl.length,nb=base92(T).length,J=jobsL92(T),sv=seen92(T,p),wide=nR>7;
+	const pos=(i,n,top)=>{const a0=top?(wide?1.0:1.08):(wide?.82:.92),sp=top?(wide?1.0:.84):(wide?.64:.84),a=top?Math.PI*(a0+sp*(n<2?.5:i/(n-1))):Math.PI*(a0-sp*(n<2?.5:i/(n-1)));return [50+Math.cos(a)*(wide?43:41),50+Math.sin(a)*(top?(wide?44:40):38)];};
+	let h=`<div class="bd92 ${p?"":"pre"} ${wide?"wd":""}"><svg class="sv92" viewBox="0 0 100 100" preserveAspectRatio="none">${rl.map((x,i)=>{const [a,b]=pos(i,nR,1);return `<line x1="50" y1="50" x2="${a}" y2="${b}" class="${p&&p.crew[i]?"on":""}"/>`;}).join("")}${J.map((c,i)=>{const [a,b]=pos(i,J.length,0);return `<line x1="50" y1="50" x2="${a}" y2="${b}" class="${i<sv?(p&&p.jobs[i]?"on":"kn"):"q"}"/>`;}).join("")}</svg>
+		<div class="tg92"><span class="ti92">${T.ic}</span><em>${Z.ic} ${Z.n.toUpperCase()} · ${esc(HT92[T.type].n.toUpperCase())}</em><b>${esc(T.n)}</b><i>📍 ${esc(pl.n)}${pl.street?" · "+esc(pl.street):""}</i><p>${esc(T.txt)}</p>
 		<div class="py92"><span>${k>=N?"PAYOUT":"?? PAYOUT"}</span><b>${money(r[0])} – ${money(r[1])}</b><i>${k?esc(kinds):"rumours: "+esc(kinds)}</i></div>
 		<div class="in92">${Array.from({length:N},(_,i)=>`<i class="${i<k?"on":p&&p.st==="intel"&&i===k?"run":""}" data-tip="${esc(intelL92(T)[i][0]+(i<k?": "+intelL92(T)[i][1]:""))}">${i<k?"✔":i+1}</i>`).join("")}
 			${!p?"":p.st==="intel"?`<span>🔍 scouts out until ${fmtDate(p.iEnd,1)}</span>`:k<N&&p.st==="plan"?`<button class="buy g" data-sc92="${T.id}">🔍 ${esc(intelL92(T)[k][0])} · ${money(Math.round(Z.intelC*(1+.15*k)))} · ${Z.intelD}d</button>`:k>=N?"<span>✔ fully scouted</span>":""}</div></div>`;
-	T.roles.forEach((r,i)=>{const [x,y]=pos(i,nR,1),n=p&&p.crew[i];h+=`<div class="sl92 ${n?"on":""}" style="left:${x}%;top:${y}%"><em>${HROLE[r].ic} ${HROLE[r].n.toUpperCase()}</em>${p&&!ro?`<select data-cr92="${i}">${opt(n,m=>hSkill(m,r))}</select>`:`<b>${esc(n||"—")}</b>`}<i>${n?esc(HROLE[r].why.split(" ")[0])+" "+hSkill(n,r):"empty +15%"}</i></div>`;});
-	J.forEach((c,i)=>{const [x,y]=pos(i,J.length,0),n=p&&p.jobs[i],kn=i<sv,ic={c:"💪",s:"🤫",d:"🚗",t:"🗣️"}[c[1]];
-		h+=`<div class="jb92 ${kn?(n?"on":"kn"):"q"}" style="left:${x}%;top:${y}%">${kn?`<em>${ic} ${esc(c[0])}</em><i>${esc(c[2])}</i>${p&&!ro?`<select data-jb92="${i}">${opt(n,m=>skill92(m,c[1]))}</select>`:`<b>${esc(n||"—")}</b>`}`:`<em>??</em><i>intel reveals this job</i>`}</div>`;});
+	rl.forEach((x,i)=>{const [a,b]=pos(i,nR,1),n=p&&p.crew[i],ex=i>=nb;h+=`<div class="sl92 ${n?"on":""} ${ex?"ex":""}" style="left:${a}%;top:${b}%"><em>${HROLE[x].ic} ${HROLE[x].n.toUpperCase()}${ex&&!ro?` <button class="xr92" data-xr92="${i}" data-tip="Take this extra place off">✕</button>`:""}</em>${p&&!ro?`<select data-cr92="${i}">${opt(n,m=>hSkill(m,x))}</select>`:`<b>${esc(n||"—")}</b>`}<i>${n?esc(HROLE[x].why.split(" ")[0])+" "+hSkill(n,x):ex?"an extra place":"empty +15%"}</i></div>`;});
+	J.forEach((c,i)=>{const [a,b]=pos(i,J.length,0),n=p&&p.jobs[i],kn=i<sv,ic={c:"💪",s:"🤫",d:"🚗",t:"🗣️"}[c[1]];
+		h+=`<div class="jb92 ${kn?(n?"on":"kn"):"q"}" style="left:${a}%;top:${b}%">${kn?`<em>${ic} ${esc(c[0])}</em><i>${esc(c[2])}</i>${p&&!ro?`<select data-jb92="${i}">${opt(n,m=>skill92(m,c[1]))}</select>`:`<b>${esc(n||"—")}</b>`}`:`<em>??</em><i>intel reveals this job</i>`}</div>`;});
+	if(p&&!ro)h+=`<div class="xb92">${Object.keys(XTRA92).map(x=>{const c=p.rl.slice(nb).filter(y=>y===x).length;return `<button class="c92" data-xa92="${x}" ${c>=XTRA92[x]||p.rl.length>=14?"disabled":""} data-tip="${esc("One more "+HROLE[x].n.toLowerCase()+" ("+c+" of "+XTRA92[x]+" extra). Each one rides in a seat.")}">＋ ${HROLE[x].ic} ${esc(HROLE[x].n)}</button>`;}).join("")}</div>`;
 	h+=`</div>`;
-	if(!p)h+=`<div class="pk92">${lk.length?`<span class="bad">🔒 ${esc(lk.join(" · "))}</span>`:`<button class="buy g" data-pk92="${T.id}">📋 PUT IT ON THE BOARD</button>`}</div>`;
-	else{h+=`<div class="ch92s"><div><b>🔫 WEAPONS</b>${LOAD92.map((L,i)=>`<button class="c92 ${p.load===i?"on":""}" data-ld92="${i}" ${ro?"disabled":""} data-tip="${esc(L[6]+(L[3]?" "+money(L[3])+" a man.":""))}">${L[1]} ${esc(L[2])}</button>`).join("")}</div>
-		<div><b>🎭 DISGUISE</b>${DIS92.map(D=>`<button class="c92 ${p.dis[D[0]]?"on":""}" data-ds92="${D[0]}" ${ro?"disabled":""} data-tip="${esc(D[5]+" "+money(D[3])+" a man.")}">${D[1]} ${esc(D[2])}</button>`).join("")}</div>
-		<div><b>🏁 ESCAPE</b><select data-dv92 ${ro?"disabled":""}><option value="">— no getaway driver —</option>${Object.keys(G.v92.drv).filter(n=>G.crew.includes(n)).map(n=>`<option ${p.drv===n?"selected":""} value="${esc(n)}">${esc(n)} (level ${G.v92.drv[n]})</option>`).join("")}</select>
-		${ESC92.filter(E=>G.v92.own[E[0]]&&escOk92(T,E)).map(E=>`<button class="c92 ${p.ms[E[0]]?"on":""}" data-ms92="${E[0]}" ${ro?"disabled":""}>${E[1]} ${esc(E[2])}</button>`).join("")||`<span class="small">no measures bought — 🏁 GETAWAY</span>`}</div></div>`;}
-	return h;}
-function side92(T){const p=planOf92(T.id),c=costs92(T,p),r=range92(T,p),R=risk92(T,p),E=esc92(T,p),dd=days92(T,p),cutL=(r[0]+r[1])/2;
-	const fences=vals92(T).reduce((s,x)=>s+(x.k==="c"||x.k==="x"?0:x.v*FENCE92[x.k][3]),0),W=worth92(T)||1,fr=fences/W,net=v=>Math.round(v*(1-fr)*(1-V92.cut));
-	let h=`<h4>💸 THE COSTS ${ii("Listed as you add things: the tools from the start, intel as you buy it, the jobs you fill, weapons and disguises per man, the getaway. Paid at GO — intel is paid when the scouts go out.")}</h4><div class="cl92">${c.rows.map(x=>`<div class="${x[4]?"pd":""}"><span>${x[0]}</span><b>${esc(x[1])}</b><i>${money(x[2])}${x[4]?" ✔":""}</i></div>`).join("")}</div>
+	if(!p){h+=`<div class="pk92">${lk.length?`<span class="bad">🔒 ${esc(lk.join(" · "))}</span>`:`<button class="buy g" data-pk92="${T.id}">📋 PUT IT ON THE BOARD</button>`}</div>`;return h;}
+	const tabs=[["rides","🚐 Rides & drivers"],["gear","🧰 Gear"],["arms","🔫 Weapons & disguise"],["esc","🏁 Escape"]].concat(T.away?[["trv","✈️ Travel"]]:[]),tk=tabs.some(t=>t[0]===u.k)?u.k:"rides",dis=ro?"disabled":"";
+	h+=`<div class="ch92s"><div class="tk92">${tabs.map(([kk,l])=>`<button class="${tk===kk?"on":""}" data-tk92="${kk}">${l}</button>`).join("")}</div>`;
+	if(tk==="rides"){const s=seats92(p),rr=riders92(p),cg=cargo92(p),gs=gearSp92(T,p),lv=Math.round(lootVol92(T,p)*10)/10,ft=Math.round(fit92(T,p)*100);
+		h+=`<div class="rw92">${VEH92.map(V=>{const c=p.veh[V[0]]||0;return `<span class="vh92" data-tip="${esc(V[8]+" "+V[3]+" seats, "+V[4]+" crates, "+money(V[5])+" a job.")}"><button data-vh92="${V[0]}:-1" ${dis||c<=0?"disabled":""}>−</button>${V[1]} ${esc(V[2])} <b>${c}</b><button data-vh92="${V[0]}:1" ${dis||c>=6?"disabled":""}>＋</button></span>`;}).join("")}
+			<span class="sp92 ${s<rr?"bad":""}">🪑 ${rr} people · ${s} seats</span><span class="sp92 ${ft<100?"bad":""}">📦 gear ${gs}${p.dump?" (left behind)":""} + haul ~${lv} of ${cg} crates → ${ft}% comes home</span>${ii("Every vehicle needs a driver and takes the crew in its seats. The gear rides along and takes room; what is left is for the haul (crates: $10M in cash, $6M in gold, $50M in jewels, a painting, 100 kg of product). More vehicles = more room, but more eyes. [PROPOSED]")}</div>
+			<div class="rw92">${(p.vd||[]).map((n,i)=>`<label class="dv92s ${n?"on":""}">${i?"🧑‍✈️ Driver "+(i+1):"🏁 Getaway"}<select data-vd92="${i}" ${dis}>${`<option value="">— nobody —</option>`+idle.slice().sort((a,b)=>(G.v92.drv[b]||0)-(G.v92.drv[a]||0)||skill92(b,"d")-skill92(a,"d")).map(m=>`<option value="${esc(m)}" ${m===n?"selected":""}>${esc(m)} (driving ${skill92(m,"d")}${G.v92.drv[m]?", level "+G.v92.drv[m]:""})</option>`).join("")}</select></label>`).join("")}</div>`;}
+	if(tk==="gear")h+=EQ92.map(P=>`<div class="rw92"><b class="lb92">${P[1]} ${esc(P[2])}</b>${P[3].map(o=>{const w=eqOk92(T,p,o),on=p.eq[P[0]]===o[0];return `<button class="c92 ${on?"on":""} ${w?"no":""}" data-eq92="${P[0]}:${o[0]}" ${dis||(w&&!on)?"disabled":""} data-tip="${esc(o[2]+": "+money(o[3])+", "+o[4]+" crate"+(o[4]===1?"":"s")+(o[5]?", risk "+o[5]+"%":"")+(o[8]?" — "+o[8]:"")+(w?" — "+w:""))}">${o[1]} ${esc(o[2])}</button>`;}).join("")}</div>`).join("")+`<div class="rw92"><button class="c92 ${p.dump?"on":""}" data-dm92 ${dis} data-tip="The gear stays at the scene: room for the haul, but a case weighs a fifth more.">🗑️ Leave the gear behind</button></div>`;
+	if(tk==="arms")h+=`<div class="rw92"><b class="lb92">🔫 WEAPONS</b>${LOAD92.map((L,i)=>`<button class="c92 ${p.load===i?"on":""}" data-ld92="${i}" ${dis} data-tip="${esc(L[6]+(L[3]?" "+money(L[3])+" a man.":""))}">${L[1]} ${esc(L[2])}</button>`).join("")}</div>
+		<div class="rw92"><b class="lb92">🎭 DISGUISE</b>${DIS92.map(D=>`<button class="c92 ${p.dis[D[0]]?"on":""}" data-ds92="${D[0]}" ${dis} data-tip="${esc(D[5]+" "+money(D[3])+" a man.")}">${D[1]} ${esc(D[2])}</button>`).join("")}</div>`;
+	if(tk==="esc")h+=`<div class="rw92"><b class="lb92">🏁 MEASURES</b>${ESC92.filter(E=>G.v92.own[E[0]]&&escOk92(T,E)).map(E=>`<button class="c92 ${p.ms[E[0]]?"on":""}" data-ms92="${E[0]}" ${dis}>${E[1]} ${esc(E[2])}</button>`).join("")||`<span class="small">no measures bought yet</span>`}<button class="btn gold" data-ga92>🏁 GETAWAY: drivers and measures</button></div>`;
+	if(tk==="trv"){const X=trv92(T,p);h+=`<div class="rw92"><b class="lb92">✈️ THE CREW GOES</b>${TRV92.map(t=>`<button class="c92 ${p.trv===t[0]?"on":""}" data-tv92="${t[0]}" ${dis} data-tip="${esc(t[8]+" "+money(t[6])+(t[3]==="c"?" each, "+t[4]+" seats, "+t[5]+" crates":" a person, "+t[5]+" crate of luggage"))}">${t[1]} ${esc(t[2])}</button>`).join("")}</div>
+		<div class="rw92"><b class="lb92">📦 THE GEAR GOES</b>${SHIP92.map(s=>`<button class="c92 ${p.ship===s[0]?"on":""}" data-sh92="${s[0]}" ${dis} data-tip="${esc(s[7])}">${s[1]} ${esc(s[2])}</button>`).join("")}<span class="sp92">${X.ppl} people · ${X.t[3]==="c"?X.n+" × "+esc(X.t[2].toLowerCase()):X.n+" tickets"} · luggage ${X.cap} crates · ${X.sh?Math.round(X.sh*10)/10+" crates shipped":X.s[0]==="local"?"gear bought there":"the gear fits in the luggage"} · +${X.days} days</span></div>`;}
+	return h+`</div>`;}
+function side92(T){const p=planOf92(T.id),c=costs92(T,p),r=range92(T,p),R=risk92(T,p),E=esc92(T,p),dd=days92(T,p),ft=p?fit92(T,p):1;
+	const fences=vals92(T).reduce((s,x)=>s+(x.k==="c"||x.k==="x"?0:x.v*FENCE92[x.k][3]),0),W=worth92(T)||1,fr=fences/W,hs=p&&T.away?home92(T,p,lootVol92(T,p)*ft):0,net=v=>Math.round(v*ft*(1-fr)*(1-V92.cut))-hs;
+	let h=`<h4>💸 THE COSTS ${ii("Listed as you add things: the basics from the start, intel as you buy it, the jobs you fill, the vehicles and drivers, the gear, weapons and disguises, the travel. Paid at GO — intel is paid when the scouts go out.")}</h4><div class="cl92">${c.rows.map(x=>`<div class="${x[4]?"pd":""}"><span>${x[0]}</span><b>${esc(x[1])}</b><i>${money(x[2])}${x[4]?" ✔":""}</i></div>`).join("")}</div>
 		<div class="ct92"><b>TOTAL</b><i>${money(c.all)}</i></div>
-		<div class="nb92"><div><span>${p&&p.intel>=intelN92(T)?"PAYOUT":"?? PAYOUT"}</span><b>${money(r[0])} – ${money(r[1])}</b><i>after fences and the crew's ${Math.round(V92.cut*100)}%: ${money(net(r[0]))} – ${money(net(r[1]))}</i></div>
+		<div class="nb92"><div><span>${p&&p.intel>=intelN92(T)?"PAYOUT":"?? PAYOUT"}</span><b>${money(r[0])} – ${money(r[1])}</b><i>${ft<1?Math.round(ft*100)+"% fits in the vehicles · ":""}after fences${hs?", shipping home":""} and the crew's ${Math.round(V92.cut*100)}%: ${money(net(r[0]))} – ${money(net(r[1]))}</i></div>
 		<div class="${net(r[0])-c.all<0?"bad":""}"><span>PROFIT</span><b>${money(net(r[0])-c.all)} – ${money(net(r[1])-c.all)}</b></div>
 		<div class="${R.v>=40?"bad":R.v<25?"ok":""}"><span>🚨 CAUGHT</span><b>${R.v}%</b>${ii(R.R.map(x=>x[0]+": "+(x[1]>0?"+":"")+x[1]).join("\n"))}</div>
-		<div><span>🏃 ESCAPE</span><b>${E.v}%</b>${ii(E.R.map(x=>x[0]+": "+(x[1]>0?"+":"")+x[1]).join("\n"))}</div>
+		<div><span>🏃 ESCAPE</span><b>${E.v}%</b>${ii(E.R.map(x=>x[0]+": "+(x[1]>0?"+":"")+x[1]).join("\n")+"\nIn a chase: run, fight or hide, with the moves our people and places allow.")}</div>
 		<div><span>⏳ TIME</span><b>${dd} day${dd>1?"s":""}</b><i>${p&&p.st==="setup"?"the hit on "+fmtDate(p.d1,1):"to set it up after GO"}</i></div></div>`;
-	if(p){const w=why92(T,p);h+=p.st==="setup"?`<div class="st92">⏳ IN SETUP — the hit on ${fmtDate(p.d1,1)}</div>`:p.st==="chase"?`<button class="buy r big15" data-cx92="${p.id}">🚨 RUN OR FIGHT</button>`:
+	if(p){const w=why92(T,p);h+=p.st==="setup"?`<div class="st92">⏳ IN SETUP — the hit on ${fmtDate(p.d1,1)}</div>`:p.st==="chase"?`<button class="buy r big15" data-cx92="${p.id}">🚨 RUN, FIGHT OR HIDE</button>`:
 		`<div class="gb92"><button class="buy r" data-dp92="${T.id}">TEAR DOWN</button><button class="buy g big15" data-go92="${T.id}" ${w.length?`data-tip="${esc(w.join("\n"))}"`:""}>GO</button></div>${w.length?`<p class="small bad">${esc(w[0])}</p>`:""}`;}
 	return h;}
 function page92(){const V=v92Fix(),u=ui92(),L=HS92.filter(T=>T.s===u.s&&(u.w==="all"||(u.w==="la"?!T.away:T.away))),plans=V.pl.map(p=>HSBY92[p.t]).filter(Boolean);
@@ -28858,25 +28964,33 @@ function bind92(){const v=$("#v-missions");if(!v||!v.querySelector(".hs92"))retu
 	v.querySelectorAll("[data-sz92]").forEach(b=>b.onclick=()=>{u.s=+b.dataset.sz92;u.t="";rd92();});
 	v.querySelectorAll("[data-wh92]").forEach(b=>b.onclick=()=>{u.w=b.dataset.wh92;u.t="";rd92();});
 	v.querySelectorAll("[data-t92]").forEach(b=>b.onclick=()=>{u.t=b.dataset.t92;const X=HSBY92[u.t];if(X)u.s=X.s;rd92();});
+	v.querySelectorAll("[data-tk92]").forEach(b=>b.onclick=()=>{u.k=b.dataset.tk92;rd92();});
 	v.querySelectorAll("[data-pk92]").forEach(b=>b.onclick=()=>plan92(b.dataset.pk92));
 	v.querySelectorAll("[data-sc92]").forEach(b=>b.onclick=()=>scout92(b.dataset.sc92));
 	v.querySelectorAll("[data-dp92]").forEach(b=>b.onclick=()=>drop92(b.dataset.dp92));
 	v.querySelectorAll("[data-go92]").forEach(b=>b.onclick=()=>go92(b.dataset.go92));
 	v.querySelectorAll("[data-cx92]").forEach(b=>b.onclick=()=>chase92(b.dataset.cx92));
-	const ga=v.querySelector("[data-ga92]");if(ga)ga.onclick=()=>getaway92();const fh=v.querySelector("[data-fh92]");if(fh)fh.onclick=()=>fence92([]);
-	if(!p)return;const used=()=>p.crew.concat(p.jobs,[p.drv]).filter(Boolean);
-	v.querySelectorAll("[data-cr92]").forEach(s=>s.onchange=()=>{const i=+s.dataset.cr92,n=s.value;if(n&&used().includes(n)&&p.crew[i]!==n){toast("One person, one place.");rd92();return;}p.crew[i]=n;rd92();});
-	v.querySelectorAll("[data-jb92]").forEach(s=>s.onchange=()=>{const i=+s.dataset.jb92,n=s.value;if(n&&used().includes(n)&&p.jobs[i]!==n){toast("One person, one place.");rd92();return;}p.jobs[i]=n;rd92();});
+	v.querySelectorAll("[data-ga92]").forEach(b=>b.onclick=()=>getaway92());const fh=v.querySelector("[data-fh92]");if(fh)fh.onclick=()=>fence92([]);
+	if(!p)return;const used=()=>people92(p),put=(arr,i,n)=>{if(n&&used().includes(n)&&arr[i]!==n){toast("One person, one place.");rd92();return;}arr[i]=n;sync92(p);rd92();};
+	v.querySelectorAll("[data-cr92]").forEach(s=>s.onchange=()=>put(p.crew,+s.dataset.cr92,s.value));
+	v.querySelectorAll("[data-jb92]").forEach(s=>s.onchange=()=>put(p.jobs,+s.dataset.jb92,s.value));
+	v.querySelectorAll("[data-vd92]").forEach(s=>s.onchange=()=>put(p.vd,+s.dataset.vd92,s.value));
+	v.querySelectorAll("[data-xa92]").forEach(b=>b.onclick=()=>{p.rl.push(b.dataset.xa92);p.crew.push("");rd92();});
+	v.querySelectorAll("[data-xr92]").forEach(b=>b.onclick=e=>{e.stopPropagation();const i=+b.dataset.xr92;if(i<base92(T).length)return;p.rl.splice(i,1);p.crew.splice(i,1);rd92();});
+	v.querySelectorAll("[data-vh92]").forEach(b=>b.onclick=()=>{const [k,d]=b.dataset.vh92.split(":");p.veh[k]=clamp((p.veh[k]||0)+(+d),0,6);if(nV92(p)<1)p.veh[k]=1;sync92(p);rd92();});
+	v.querySelectorAll("[data-eq92]").forEach(b=>b.onclick=()=>{const [a,o]=b.dataset.eq92.split(":");p.eq[a]=o;rd92();});
+	const dm=v.querySelector("[data-dm92]");if(dm)dm.onclick=()=>{p.dump=p.dump?0:1;rd92();};
+	v.querySelectorAll("[data-tv92]").forEach(b=>b.onclick=()=>{p.trv=b.dataset.tv92;rd92();});
+	v.querySelectorAll("[data-sh92]").forEach(b=>b.onclick=()=>{p.ship=b.dataset.sh92;rd92();});
 	v.querySelectorAll("[data-ld92]").forEach(b=>b.onclick=()=>{p.load=+b.dataset.ld92;rd92();});
 	v.querySelectorAll("[data-ds92]").forEach(b=>b.onclick=()=>{const k=b.dataset.ds92;p.dis[k]=!p.dis[k];rd92();});
-	v.querySelectorAll("[data-ms92]").forEach(b=>b.onclick=()=>{const k=b.dataset.ms92;p.ms[k]=!p.ms[k];rd92();});
-	const dv=v.querySelector("[data-dv92]");if(dv)dv.onchange=()=>{const n=dv.value;if(n&&(p.crew.includes(n)||p.jobs.includes(n))){toast("One person, one place.");rd92();return;}p.drv=n;rd92();};}
+	v.querySelectorAll("[data-ms92]").forEach(b=>b.onclick=()=>{const k=b.dataset.ms92;p.ms[k]=!p.ms[k];rd92();});}
 extPage26("missions","Heists",page92,bind92);
-FILL79.hs92=function(el){const h=el.clientHeight;el.querySelectorAll(".hl92,.hm92,.hr92").forEach(c=>c.style.height=h+"px");const ls=el.querySelector(".ls92");if(ls){ls.classList.remove("d1","d2");if(ls.scrollHeight>ls.clientHeight+2)ls.classList.add("d1");if(ls.scrollHeight>ls.clientHeight+2)ls.classList.add("d2");}};
-TUTOR["missions|Heists"]="Pick a target on the left (four sizes, LA and abroad). Put it on the board, send the scouts (each intel step narrows the payout, lowers the risk and turns a ?? into a job you can fill), choose the crew, the weapons, the disguise and the getaway. The costs add up on the right. GO shows the bill, the time and the chance to be caught. If it goes wrong you choose: run or fight. What is not cash comes home to the haul room: click what to fence.";
+FILL79.hs92=function(el){const h=el.clientHeight;el.querySelectorAll(".hl92,.hm92,.hr92").forEach(c=>c.style.height=h+"px");const cl=el.querySelector(".cl92");if(cl){cl.classList.remove("d1","d2");if(cl.scrollHeight>cl.clientHeight+2)cl.classList.add("d1");if(cl.scrollHeight>cl.clientHeight+2)cl.classList.add("d2");}const ls=el.querySelector(".ls92");if(ls){ls.classList.remove("d1","d2");if(ls.scrollHeight>ls.clientHeight+2)ls.classList.add("d1");if(ls.scrollHeight>ls.clientHeight+2)ls.classList.add("d2");}};
+TUTOR["missions|Heists"]="Pick a target on the left (four sizes, LA and abroad). Put it on the board, send the scouts (each intel step narrows the payout, lowers the risk and turns a ?? into a job you can fill), choose the crew, the weapons, the disguise and the getaway. The costs add up on the right. GO shows the bill, the time and the chance to be caught. Vehicles carry the crew, the gear and the haul: every one needs a driver; abroad the crew flies or sails and the gear is shipped. If it goes wrong you choose: run, fight or hide, then the moves our people, gear, friends and places allow. What is not cash comes home to the haul room: click what to fence.";
 /* the day, Needs you, the city page */
 const _dt92=dayTick;dayTick=function(d){const r=_dt92.apply(this,arguments);if(!MAPWIN){try{daily92(Math.floor(G.t));}catch(e){console.warn("v92 day",e);}}return r;};
-const _na92=needsAll64;needsAll64=function(){const out=_na92.apply(this,arguments);try{if(G.v92){G.v92.pl.forEach(p=>{const T=HSBY92[p.t];if(!T)return;if(p.st==="chase")out.push({id:"hs92:"+p.id,ic:"🚨",lv:"hot",u:96,t:"The job went wrong: "+T.n,s:"Run or fight — choose now.",go:["hs92",p.id]});});
+const _na92=needsAll64;needsAll64=function(){const out=_na92.apply(this,arguments);try{if(G.v92){G.v92.pl.forEach(p=>{const T=HSBY92[p.t];if(!T)return;if(p.st==="chase")out.push({id:"hs92:"+p.id,ic:"🚨",lv:"hot",u:96,t:"The job went wrong: "+T.n,s:"Run, fight or hide — choose now.",go:["hs92",p.id]});});
 	if(G.v92.hold.length&&G.v92.hold.some(i=>G.t-i.d>=V92.hot))out.push({id:"fh92",ic:"📦",lv:"wat",u:30,t:"The haul room: "+G.v92.hold.length+" item"+(G.v92.hold.length>1?"s":""),s:"Some of it has cooled — the fences take less now.",go:["fh92"]});}}catch(e){}return out;};
 const _go92=go64;go64=function(x){if(x&&x.go&&x.go[0]==="hs92"){$("#modal").classList.remove("on");return chase92(x.go[1]);}if(x&&x.go&&x.go[0]==="fh92"){return fence92([]);}return _go92.apply(this,arguments);};
 const _cx92=cxIndex27;cxIndex27=function(){const o=_cx92.apply(this,arguments);if(o&&!o.v92){o.v92=1;HS92.forEach(T=>o.push({t:"missions",s:"Heists",n:T.n,x:T.n+" "+T.city+" "+T.txt}));}return o;};
@@ -31114,6 +31228,42 @@ h3.tt82 .ic82w{margin-left:auto;display:inline-flex;gap:6px}
 .dv92.own{border-color:#6f8f3a}
 .ga92 label{display:flex;gap:8px;align-items:center;margin-top:8px;font-weight:700}
 /* end v92 css */
+/* v92b: rides, gear, travel, extra places, run / fight / hide with moves */
+.xb92{position:absolute;left:6px;top:4px;display:flex;gap:4px;flex-wrap:wrap;max-width:44%;z-index:2}
+.xb92 .c92{font-size:11px;padding:2px 7px}
+.xr92{margin-left:4px;padding:0 5px;font-size:10px;line-height:15px;border-radius:50%;border:1px solid #c0453a;background:#3a1210;color:#ffb0a4;cursor:pointer}
+.sl92.ex{border-style:dashed}
+.bd92.wd .sl92,.bd92.wd .jb92{width:136px;padding:3px 5px}
+.bd92.wd .sl92 em,.bd92.wd .jb92 em{font-size:10px}
+.bd92.wd .sl92 select,.bd92.wd .jb92 select{font-size:10px}
+.tk92{display:flex;gap:4px;margin-bottom:4px}
+.tk92 button{padding:3px 10px;font-size:12px;border:1px solid rgba(216,180,90,.4);border-bottom:2px solid transparent;background:rgba(0,0,0,.35);color:#e9dcc0;border-radius:6px 6px 0 0;cursor:pointer}
+.tk92 button.on{border-bottom-color:#d8b45a;background:rgba(122,31,31,.6);color:#fff;font-weight:700}
+.rw92{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin:2px 0}
+.lb92{width:170px;font-size:11px;letter-spacing:.05em;color:#c9b48a}
+.vh92{display:inline-flex;align-items:center;gap:4px;padding:2px 4px;border:1px solid rgba(216,180,90,.35);border-radius:14px;font-size:12px;color:#efe4cc}
+.vh92 b{min-width:14px;text-align:center;color:#ffd970}
+.vh92 button{width:20px;height:20px;border-radius:50%;border:1px solid #d8b45a;background:rgba(0,0,0,.4);color:#ffd970;cursor:pointer;padding:0;line-height:16px}
+.vh92 button:disabled{opacity:.4;cursor:default}
+.sp92{font-size:12px;padding:2px 8px;border-radius:10px;background:rgba(80,110,40,.35);color:#e7f0d6}
+.sp92.bad{background:rgba(160,50,40,.45);color:#ffd2c8}
+.dv92s{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:#c9b48a;padding:2px 6px;border:1px solid rgba(200,70,60,.6);border-radius:8px}
+.dv92s.on{border-color:#8fbf4a}
+.dv92s select{font-size:11px;max-width:210px}
+.c92.no{opacity:.45}
+.cc92.c3{grid-template-columns:1fr 1fr 1fr}
+.ch92.hide{border-color:#6f8f3a}
+.mv92w{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
+.mv92{display:grid;grid-template-columns:30px 1fr auto;grid-template-rows:auto auto;column-gap:8px;text-align:left;padding:7px 10px;border-radius:9px;border:1px solid rgba(216,180,90,.4);background:rgba(0,0,0,.35);color:#efe4cc;cursor:pointer}
+.mv92 span{grid-row:1/3;font-size:22px;align-self:center}.mv92 b{font-size:14px}.mv92 em{grid-row:1/3;grid-column:3;align-self:center;font-style:normal;font-size:16px;font-weight:700;color:#ffd970}
+.mv92 i{grid-column:2;font-style:normal;font-size:11px;color:#d79a8e}
+.mv92.on{border-color:#8fbf4a;background:rgba(80,110,40,.5)}
+.mv92.no{opacity:.55;cursor:default}
+.tt92{display:flex;align-items:center;gap:12px;padding:8px 10px;border-top:1px solid rgba(216,180,90,.4)}
+.tt92 span{flex:1;font-size:11px;opacity:.8}.tt92 b{font-size:30px;color:#ffd970}.tt92 i{font-style:normal}
+.cl92.d1>div{font-size:11px;padding:1px 4px}.cl92.d2{display:grid;grid-template-columns:1fr 1fr;align-content:start;column-gap:8px}.cl92.d2>div{font-size:10px}
+/* end v92b css */
+
 
 </style>
 </body>
