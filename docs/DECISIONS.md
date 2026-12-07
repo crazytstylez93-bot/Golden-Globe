@@ -452,3 +452,12 @@ Reading tip: convert with `pandoc -t gfm --wrap=none` into the scratchpad and gr
 - 2026-12-07 (Session 44, owner): the partner's cut $500–$1,000 a small business, more the larger — built as $750 · $2,400 · $6,500 a month by size [PROPOSED]; fronts earn like real shops of their kind (net margin `MG97`, pizzeria 10%) [PROPOSED]; supersedes the v91 cut ($11,750 / $7,900 a building) and the source file's pizzeria costs ($22k of $55k).
 - 2026-12-07 (Session 44, owner): opinion by distance both ways — a local thing is felt most by the local players, a deal with a gang, cartel or club most at its top (`DIST91` for local things, `DISTD91` for deals) [PROPOSED numbers]. The v91 leftovers built: kilo triggers 50 / 500 kg, gangs as partners from two crews or sets, the rival's arrival 7–30 days after an opening, gold / red rings, 17 more open cities [PROPOSED numbers].
 - 2026-12-07 (Session 44, owner): "check the lag over the full file" — v97b; `tools/tests/lag97.js` is the profile to rerun after big changes (a day < 15 ms and the 1st < 60 ms on the heavy game).
+
+- 2026-12-07 (Session 45, owner): a popup or a story never pulls the player to the map; the tab stays. Superseded: v1's zoom on a story always switching to the map.
+- 2026-12-07 (Session 45, owner: "remove the stash fully everywhere … we have a trap house now"): the word stash is not shown anywhere; the source box on The Flow is "Drop point / warehouse". Save keys (`G.stash`, the Stash Saint chair) are unchanged; the screen reads drop point / Drop Saint.
+- 2026-12-07 (Session 45, owner): ▶ is a pause button only; ×1–×8 start the game.
+- 2026-12-07 (Session 45, owner): the Needs-you cards are small squares with the text in the hover; the Path step is not repeated as a need.
+- 2026-12-07 (Session 45, owner): heist and raid pins only on their own city or state map.
+- 2026-12-07 (Session 45, owner): one seat picker for every position (golden rule 20). Numbers [PROPOSED]: 6 needs on the row, the ten best recruits, 3 green family, want below 25 = red (`V98`).
+- 2026-12-07 (Session 45, owner): The Flow — A moving dots, B the bottleneck red with a reason, C one summary line a set, D empty seats in one box, E a colour a product.
+- 2026-12-07 (Session 45): nothing may lie invisibly over the screen and eat a click; a click on the front page goes through to what is under it (`tools/tests/clicks98.js` checks every page).

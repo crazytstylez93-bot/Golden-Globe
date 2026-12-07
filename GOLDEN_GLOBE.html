@@ -2076,7 +2076,7 @@ details.lb33.dd36>summary{grid-template-columns:44px minmax(150px,260px) 1fr min
 <script>
 /* ================= GOLDEN GLOBE — DATA ================= */
 "use strict";
-const BUILD_ID = "v24 (2026-12-01)";
+const BUILD_ID = "v98 (2026-12-07)";
 
 /* ---------- products (US DISTRIBUTION TAB / PRODUCTION INFO) ---------- */
 const PRODUCTS = [
@@ -5285,8 +5285,8 @@ function storyOpen(){
 	if(!ev){storyBusy=false;return;}
 	if(P.dist){
 		if(mapOpen()) post(MAPREF,{gg:"zoom",d:P.dist});
-		else{if(G.ui.tab!=="map")showTab("map");if(G.ui.level!=="city")setLevel("city");zoomTo(P.dist);}
-		setTimeout(()=>storyShowNow(ev,P.arg),mapOpen()?150:750);
+		else if(G.ui.tab==="map"){if(G.ui.level!=="city")setLevel("city");zoomTo(P.dist);} /* v98: never pull the player to the map */
+		setTimeout(()=>storyShowNow(ev,P.arg),mapOpen()?150:G.ui.tab==="map"?750:0);
 	}else storyShowNow(ev,P.arg);
 }
 const _storyDaily2=storyDaily;
@@ -15007,25 +15007,7 @@ function fBind37(tab){$$(`#v-${tab} [data-f37]`).forEach(s=>s.onchange=()=>{cons
 /* ---------- 7. Operations › Street › The Flow ---------- */
 function prodList37(o){const S=stock37().get(o.id);if(!S||!S.sum)return `<span class="small">no stock allocated to assigned crews</span>`;
 	return `<div class="small">Crew stock allocation</div><div class="pl37">${Object.entries(S.p).filter(([,v])=>v>.005).sort((a,b)=>b[1]-a[1]).map(([p,v])=>`<span>${esc((PRODUCTS.find(x=>x.id===p)||{n:p}).n)}<b>${num(v,1)} kg</b></span>`).join("")}</div>`;}
-function flowRow37(o,crews,tops,cmd){const C=cap29(o),B=baggers37(o),R=runners37(o),lt=ltOf37(o),src=srcOf29(o),ready=v10Ready(o),n=crews.length,needRank=n>=RANK37.min;
-	const full=(G.v31&&G.v31.full||{})[o.id],free=ready?Math.max(0,Math.min(6,Math.floor((C.wk-C.need)/SEAT29+1e-6))):0;
-	let h=`<div class="fl37r ${full?"over":""}"><div class="fl37c">${src.map(s=>`<div class="sfb29 src" data-src37="${esc(o.id)}"><span>${s.ic}</span><b>${esc(s.n)}</b><span class="small">${s.stash?"no warehouse linked · click to pick":s.plug?"pickup from the Plug":"warehouse · click to change"}</span></div>`).join("")}</div><div class="sfa29">➝</div>`;
-	h+=`<div class="sfb29 house" data-oid="${esc(o.id)}">${upBtn29(o)}<span>${o.ic}</span><b>${esc(nm29(o))}</b><span class="small">${esc(o.k==="safe"?"Safe house":"Trap house")} · ${esc((SPECS.find(x=>x.id===o.spec)||{}).n||"")} · <a class="lnk" data-dmap="${esc(o.dist)}">📍 ${esc(dn37(o.dist))}</a></span>
-		<div class="gg29"><i style="transform:scaleX(${Math.min(1,(C.used||0)/Math.max(.1,C.space)).toFixed(3)})"></i></div><span class="small">🫥 ${num(C.used||0,1)} / ${num(C.space,0)} kg estimated pool share</span>${prodList37(o)}
-		<span class="small">📦 bagged ${num(C.wk,1)} kg a week · corners need ${num(C.need,1)}${full?` · ⚠ full — corners sell ${Math.round(Math.min(1,full[0]/Math.max(.01,full[1]))*100)}%`:""}</span>${!ready?`<span class="small">🚧 ready ${fmtDate(o.ready,1)}</span>`:""}</div><div class="sfa29">➝</div>`;
-	h+=`<div class="fl37c rooms">`;for(let r=0;r<rooms37(o);r++){const L=B.slice(r*4,r*4+4),kg=L.reduce((s,x)=>s+bagRate37(x),0);
-		h+=L.length?`<div class="sfb29 bag"><span>📦</span><b>Room ${r+1} · ${num(kg,1)} kg/wk</b><span class="small">${L.map(x=>`<span class="pn24" data-p24="${esc(x)}">${esc(short22(x))}</span>`).join(", ")}${L.length<4?` · ${4-L.length} seat${4-L.length>1?"s":""} free`:""}</span><span class="bt37">${L.length<4?`<button class="buy g" data-bh37="${esc(o.id)}">HIRE</button><button class="buy g" data-bf37="${esc(o.id)}">FILL</button>`:""}<button class="buy r" data-bx37="${esc(o.id)}|${r}">✕</button></span></div>`
-			:`<div class="sfb29 vac bag"><span>＋</span><b>Room ${r+1} · bagging crew</b><span class="small">4 hands · ${money(BAGFEE37*4)} · ~${num(BAGKG37*4,0)} kg a week</span><span class="bt37"><button class="buy g" data-bh37="${esc(o.id)}">HIRE</button><button class="buy g" data-bf37="${esc(o.id)}">FILL</button></span></div>`;}
-	if(roomUp37(o))h+=`<div class="sfb29 vac lk37" data-up29="${esc(o.id)}"><span>🔒</span><b>One more room</b><span class="small">⬆ Back rooms upgrade</span></div>`;
-	if(!B.length)h+=`<span class="small sb37">the hustlers bag ${num(SELF37[o.k]||3,1)} kg a week themselves</span>`;
-	h+=`</div><div class="sfa29">➝</div>`;
-	const rs=R.have.length<R.need;h+=`<div class="sfb29 run ${rs?"need":""}" data-rn37="${esc(o.id)}"><span>🚗</span><b>Runner${R.have.length>1?"s":""} ${R.have.length} / ${Math.max(R.need,1)}</b><span class="small">${R.have.length?R.have.map(x=>`<span class="pn24" data-p24="${esc(x.n)}">${esc(short22(x.n))}</span>`).join(", "):"one for every 5 crews"}</span><span class="bt37"><button class="buy ${rs?"r":"g"}" data-rn37="${esc(o.id)}">＋ RUNNER</button></span></div><div class="sfa29">➝</div>`;
-	h+=`<div class="fl37c ranks"><div class="sfb29 rk ${!cmd&&needRank?"need":""}" data-cm37="${esc(o.id)}"><span>⭐</span><b>${cmd?esc(short22(cmd)):"＋ Commander"}</b><span class="small">commander · ${esc(unit28(o.dist).city)}</span></div>
-		<div class="sfb29 rk ${!lt&&needRank?"need":""}" data-lt37="${esc(o.id)}"><span>🎖️</span><b>${lt?esc(short22(lt)):"＋ Lieutenant"}</b><span class="small">lieutenant · this set</span></div></div><div class="sfa29">➝</div>`;
-	h+=`<div class="sfc29">${crews.map(c=>{const P=PRODUCTS.find(p=>p.id===c.prod)||{n:c.prod};return `<div class="sfb29 crew ${tops.has(c.id)?"top":""} ${c.sup25!=null&&c.sup25<.05?"dry":""}" data-p24="${esc(c.hustler)}"><span>${tops.has(c.id)?"👑":"💊"}</span><b>${esc(short22(c.hustler))}</b><span class="small">${esc(P.n)} · ${num(needWk25(c),1)} kg/wk · lvl ${c.lvl||1}</span><span class="small">📍 ${esc(dn37(c.dist))}</span></div>`;}).join("")}
-		${[...Array(free)].map(()=>`<div class="sfb29 vac" data-vac29="${esc(o.id)}"><span>＋</span><b>Empty seat</b><span class="small">${SEAT29} kg a week · a hustler from the recruits, best first</span></div>`).join("")}
-		${ready&&!free?`<div class="sfb29 vac add37" data-ad37="${esc(o.id)}"><span>＋</span><b>ADD</b><span class="small">needs more bagging: ${bagFree37(o)?"hire a bagging crew":"⬆ a Back rooms upgrade"}</span></div>`:""}</div></div>`;
-	return h;}
+function flowRow37(){}
 function flowNetwork37(F){const aff=(G.v30?.aff||[]).filter(a=>fPass37(F,{dist:a.dist})),cities=[...new Set([...Object.keys(G.v31?.hs||{}),...hubCities31(),...(G.v31?.ship||[]).map(s=>s.city)])].filter(c=>fPass37(F,{dist:"h:"+c}));let h="";
  if(cities.length)h+=`<h3>🏙️ City supply</h3>`+T(["City","Local stock","In transit","Weekly demand","Supply"],cities.map(c=>{const stock=Object.values(G.v31.hs[c]||{}).reduce((a,v)=>a+Math.max(0,v||0),0),need=Object.values(hubNeed31(c)).reduce((a,v)=>a+v,0);return [`<button class="btn ghost" data-flowhub37="${esc(c)}">${esc(c)}</button>`,num(stock,1)+" kg",num(road31(c),1)+" kg",num(need,1)+" kg",`<button class="btn ${G.v31.auto[c]===0?"ghost":"gold"}" data-flowauto37="${esc(c)}">AUTO ${G.v31.auto[c]===0?"OFF":"ON"}</button>`];}));
  if(aff.length)h+=`<h3>🤝 Affiliate operations</h3>`+T(["Set","Location","Product","Carried last week","Our cut last month"],aff.map(a=>[`<button class="btn ghost" data-flowaff37="${esc(a.id)}">${esc(a.n)}</button>`,esc(place30(a.dist)),esc(pn31(a.prod)),num(a.wk||0,1)+" / "+num(cap30(a),1)+" kg",money(Math.round((a.lm||0)*AFF30.cut))]));return h;}
@@ -15057,13 +15039,7 @@ function flowBind37(){v10Common("ops");$$("#v-ops [data-flowhub37],#v-ops [data-
 /* ---------- 8. the small pickers (popups) ---------- */
 function pop37(ic,title,sub,body){const m=$("#modal");m.classList.add("on");m.innerHTML=`<div class="pop alpop pk37"><div class="head"><span class="ic">${ic}</span><div><h3>${esc(title)}</h3><span class="small" style="font-family:var(--type);color:var(--ink2);">${esc(sub)}</span></div></div><div class="lines">${body}</div><div class="foot"><button class="btn" id="alClose">Close</button></div></div>`;
 	$("#alClose").onclick=()=>m.classList.remove("on");return m;}
-function rankPop37(oid,k){const o=own37(oid);if(!o)return;const city=unit28(o.dist).city,cur=k==="lt"?ltOf37(o):cmd43c(city),set=G.sc24.crews.filter(c=>c.trap===o.id).map(c=>c.hustler),lts=Object.values(G.v37.lt).concat(Object.values(G.sc24.lt||{}));
-	const cand=[...new Set([...(k==="cmd"?lts:[]),...set,...G.crew.filter(n=>n!=="Luis Virelli"&&crewStatus(n)==="idle")])].filter(n=>n&&n!==cur&&G.crew.includes(n)).sort((a,b)=>lead37(b)-lead37(a)).slice(0,40);
-	const tag=n=>set.includes(n)?"hustler of this set":lts.includes(n)?"lieutenant":"free";
-	const m=pop37(k==="lt"?"🎖️":"⭐",k==="lt"?"Lieutenant of "+nm29(o):"Commander of "+city,k==="lt"?"he runs this set: +5% cut of its crews — best first":"he runs every crew in the city: +3% cut — best first",
-		`${cur?`<p>Now: <b class="pn24" data-p24="${esc(cur)}">${esc(cur)}</b> <button class="buy r" data-rk37="">STEP DOWN</button></p>`:`<p class="bad">Empty — a set of ${RANK37.min}+ crews sells less without it.</p>`}
-		<div class="bo29">${cand.map(n=>{const s=cs(n);return `<div class="bob29" data-rk37="${esc(n)}"><b>${esc(short22(n))}</b><span class="small">${esc(tag(n))} · street ${s[3]||1} · loyalty ${Math.round(v10LoyOf(n))}</span></div>`;}).join("")||"<p>Nobody free — recruit in Family & Crew › Recruiting.</p>"}</div>`);
-	$$("#modal [data-rk37]").forEach(b=>b.onclick=()=>{m.classList.remove("on");if(k==="cmd"&&city!=="Los Angeles")do43c("cmd",city,b.dataset.rk37);else do37(k,k==="lt"?[oid,b.dataset.rk37]:b.dataset.rk37);});}
+function rankPop37(){}
 function carList37(){const own=freeCars24().map(f=>({k:"f:"+f.id,V:VBY[f.v],own:1})),sp=v10Space("car").free.length>0,buy=CAR37.map(v=>({k:"v:"+v,V:VBY[v],ns:!sp})).filter(x=>x.V);return [...own,...buy];}
 function carPop37(oid,mode,rule){const o=own37(oid);if(!o)return;const L=carList37();let pick=(L.find(x=>!x.ns)||{}).k,r=rule||"d3";const D=mode==="drv"&&drv37(oid);
 	if(D){const f=(G.fleet||[]).find(x=>x.id===D.veh),V=f&&VBY[f.v];const m=pop37("💵","Cash driver — "+nm29(o),"he empties the house by his rule",
@@ -30337,6 +30313,216 @@ FILL79.hr81=p=>{const L=[...p.querySelectorAll(".lr81")].map(ch=>({ch,cs:[...ch.
 	L.forEach(x=>{if(x.mo.hidden)return;let n=0;while(n<x.cs.length&&x.r[n]<=x.W-x.mw+1)n++;x.cs.forEach((c,i)=>c.hidden=i>=n);x.mo.textContent="＋ "+(x.tot-n);x.n=n;});
 	L.forEach(x=>{if(x.mo.hidden)return;let n=x.n;while(n>0&&x.ch.scrollWidth>x.ch.clientWidth+1){x.cs[--n].hidden=true;x.mo.textContent="＋ "+(x.tot-n);}});};
 /* ===== end v97b ===== */
+/* ===== v98: clicks that land, a calm top row, one seat picker for every position, The Flow you can read (owner, Session 45) =====
+   1. The dead clicks: the front page #paper faded to opacity 0 but stayed where it was — an invisible 900 px rectangle at the top centre that ate every click
+      once the first newspaper had come (New game, La Cattedrale, Bone 17, Jobs …). CSS now takes it out when it is not shown; ghost98() lists any layer like it
+      (the tests run it on every page). New game asks in a game popup (a browser that silenced dialogs made confirm() return false).
+   2. A story that opens by itself no longer pulls you to the map: it zooms only when the map is the open tab (in place in storyOpen).
+   3. The top row: the Needs-you cards are small squares (icon; hover for the text; click GO, right click later), up to V98.need; a need that is the Path's step
+      is not shown twice; the Path card is its seal (hover for the step, click for the chapter).
+   4. Time: the first button is always ❚❚ and always pauses; ×1 … ×8 start the game at that speed.
+   5. Pins of jobs only on the map of their own city or state (never on the USA, continent or world map).
+   6. The family tree: the wheel zooms around the mouse, a drag moves it in every direction, FIT puts it back.
+   7. One seat picker seat98(S) for every position: Family (green fits best · orange holds a position · red does not want it), Our people (best fit first, a search box),
+      Recruits (the ten best for the seat, 🔄 a new face per row, AUTO-FILL), Connections (friends of the family by how much they want it and how they fit, filters).
+      Wired into: every empty seat of the Wall (seats26 / drop26), the commander and lieutenant of a set, a vehicle's crew, the corner crew's leader,
+      and every FILL / AUTO-FILL button (fill98: the best recruits chosen for you, or one of ours).
+   8. The new corner crew fills itself: the best free leader, the car of the runner if no car is free (shared), a PICK button when nobody is free.
+   9. The Flow: the drop point / warehouse (the word "stash" is gone from every screen: word98), arrows that carry the product with live numbers
+      (under way · waiting to be bagged · bagged and ready · on the street), moving dots (A), the bottleneck in red (B), one summary line a set (C),
+      the empty seats in one box (D), a colour per product (E), smaller boxes. */
+const V98={need:6,rec:10,green:3,want:25,shareCar:1}; // [PROPOSED] the squares shown, the recruits shown, how many family are green, the least "want" of a contact
+/* ---------- 1. clicks ---------- */
+function ghost98(){const out=[];for(const e of document.querySelectorAll("body *")){const cs=getComputedStyle(e);if(cs.pointerEvents==="none"||cs.visibility==="hidden"||cs.display==="none")continue;
+	if(cs.position!=="fixed"&&cs.position!=="absolute")continue;const R=e.getBoundingClientRect();if(R.width<40||R.height<20)continue;let op=1,a=e;while(a&&a.nodeType===1){op*=+getComputedStyle(a).opacity;a=a.parentElement;}
+	if(op>.05)continue;const x=R.left+R.width/2,y=R.top+R.height/2;if(x<0||y<0||x>innerWidth||y>innerHeight)continue;const u=document.elementFromPoint(x,y);if(!u||!(u===e||e.contains(u)))continue;
+	out.push((e.id?"#"+e.id:e.tagName.toLowerCase()+"."+String(e.className).split(" ")[0])+" "+Math.round(R.width)+"×"+Math.round(R.height));}return out;}
+function ask98(title,text,yes,ok){pop62("ask98",{ic:"❔",kick:"ARE YOU SURE",title:esc(title),w:620,cls:"ask98",body:`<p>${esc(text)}</p>`,foot:btn62("NO","","no98")+btn62(ok||"YES","g","yes98")});
+	$("#no98").onclick=()=>$("#modal").classList.remove("on");$("#yes98").onclick=()=>{$("#modal").classList.remove("on");try{yes();}catch(e){console.warn("v98",e);}};}
+{const _pb=PAGE_BIND.menu;PAGE_BIND.menu=function(){const r=_pb?_pb.apply(this,arguments):undefined;const b=$("#mNew");if(b)b.onclick=()=>ask98("Start a new game?","The current game is lost unless you exported it first (Export save).",()=>{G=newState();start();openingStory();},"NEW GAME");return r;};}
+/* ---------- 4. time ---------- */
+function time98(){const b=$("#bplay");if(!b)return;b.textContent="❚❚";b.title="Pause (space). ×1 – ×8 start the game.";b.classList.toggle("on",!G||!G.playing);
+	$$("#timectl [data-sp]").forEach(x=>x.classList.toggle("on",!!G&&!!G.playing&&+x.dataset.sp===G.speed));}
+{const _s=syncTime;syncTime=function(){const r=_s.apply(this,arguments);time98();return r;};}
+if(typeof syncTimeButtons==="function"){const _s=syncTimeButtons;syncTimeButtons=function(){const r=_s.apply(this,arguments);time98();return r;};}
+function bindTime98(){const b=$("#bplay");if(b)b.onclick=()=>{if(MAPWIN){if(window.opener)post(window.opener,{gg:"cmd",c:"pause",a:[]});if(G){G.playing=false;time98();}return;}pause();};
+	$$("#timectl [data-sp]").forEach(x=>x.onclick=()=>{const n=+x.dataset.sp;if(MAPWIN){if(window.opener)post(window.opener,{gg:"cmd",c:"speed",a:[n]});if(G){G.speed=n;G.playing=true;time98();}return;}G.speed=n;play();});time98();}
+{const _b=boot;boot=function(){const r=_b.apply(this,arguments);try{bindTime98();}catch(e){console.warn("v98",e);}return r;};}
+/* ---------- 3. the top row ---------- */
+V64.max=V98.need;
+function norm98(t){return String(t||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
+{const _n=needsAll64;needsAll64=function(){const L=_n.apply(this,arguments);let p="";try{const c=cur59();if(c)p=norm98(c.S.g[0]);}catch(e){}const seen=new Set();
+	return L.filter(x=>{if(x.path)return false;const k=norm98(x.t);if(p&&(k===p||(k.length>12&&(p.startsWith(k.replace(/ $/,""))||k.startsWith(p)))))return false;if(seen.has(k+"|"+x.ic))return false;seen.add(k+"|"+x.ic);return true;});};}
+card64=function(x,i){return `<button class="nd64 sq98 ${x.lv}" data-n64="${i}" aria-label="${esc(x.t)}" data-tip="${esc("NEEDS YOU · "+x.t+" — "+x.s+" — Click: GO · right click: later ("+V64.snooze+" days)")}"><span class="ni64">${x.ic}</span></button>`;};
+{const _p=place78;place78=function(){if(G&&G.ui)G.ui.pc77=true;const r=_p.apply(this,arguments);try{const P=$("#path59"),c=cur59();if(P){P.classList.add("sq98p");
+	P.dataset.tip=c?"THE PATH · "+c.T.n+" · step "+(c.si+1)+" of "+c.ns+" — "+c.S.g[0]+". Reward: "+rewTxt59(rew59(c.S))+". Click: the chapter.":"THE PATH — every step is done. Click: The Path.";}}catch(e){}return r;};place77=place78;path67=place78;}
+addEventListener("click",e=>{const p=e.target.closest&&e.target.closest("#path59.sq98p");if(!p||e.button)return;e.stopPropagation();e.preventDefault();const t=$("#tip");if(t)t.style.display="none";
+	let c=null;try{c=cur59();}catch(x){}if(MAPWIN||!c){manage("missions","The Path");return;}chPop59(c.S.ti);},true);
+/* ---------- 5. pins only on their own map ---------- */
+{const _a=anchor95;anchor95=function(s,c){const L=G.ui.level;if(L==="usa"||L==="world"||L==="cont")return null;return _a.apply(this,arguments);};}
+/* ---------- 6. the family tree: wheel zoom, drag in every direction ---------- */
+document.addEventListener("wheel",e=>{const zv=e.target.closest&&e.target.closest(".zv53");if(!zv)return;const w=zv.closest(".fy53");if(!w)return;e.preventDefault();e.stopPropagation();
+	const zc=zv.querySelector(".zc53"),z=zNow53(w),R=zv.getBoundingClientRect(),sx=zv.clientWidth/Math.max(1,R.width),sy=zv.clientHeight/Math.max(1,R.height),mx=(e.clientX-R.left)*sx,my=(e.clientY-R.top)*sy;
+	const px=(zv.scrollLeft+mx)/z,py=(zv.scrollTop+my)/z,z2=clamp(Math.round(z*(e.deltaY<0?1.12:1/1.12)*100)/100,.25,2);if(z2===z)return;G.ui.fz53=z2;zApply53(w);
+	zv.scrollLeft=Math.max(0,px*z2-mx);zv.scrollTop=Math.max(0,py*z2-my);},{passive:false,capture:true});
+{const _f=fy53;fy53=function(){const r=_f.apply(this,arguments);try{$$(".fy53 .zb53:not(.h98)").forEach(b=>{b.classList.add("h98");b.insertAdjacentHTML("beforeend",`<span class="zh98" data-tip="Turn the mouse wheel over the tree to zoom in and out around the mouse; hold and drag to move it left, right, up and down. FIT shows it whole again.">🖱️ wheel: zoom · drag: move</span>`);});}catch(e){}return r;};}
+/* ---------- 7. one seat picker ---------- */
+const FIT98={lead:{cha:3,neg:2,itm:2,str:1},made:{itm:2,cha:2,neg:2,sho:1},corner:{cha:2,neg:2,snk:1},hustler:{cha:3,neg:2,itm:1},runner:{drv:3,snk:1},driver:{drv:4,snk:1},
+	bagger:{chm:1,snk:1,loc:1,neg:1},guard:{sho:3,str:2,mel:1,itm:1},enforcer:{str:2,mel:2,itm:2,sho:1},cook:{chm:4},presser:{chm:3,loc:1},harvester:{str:2,snk:1},manager:{neg:3,cha:2},
+	overseer:{itm:2,neg:2,cha:1},front:{cha:2,neg:2},any:{cha:1,neg:1,str:1,sho:1,drv:1,snk:1}};
+function fit98(n,role){const W=FIT98[role]||FIT98.any;let s=0,t=0;try{const o=sk32(n);for(const k in W){s+=W[k]*(o[k]||1);t+=W[k];}}catch(e){return 0;}return Math.round(s/Math.max(1,t)*10);}
+function top98(n,role){const W=FIT98[role]||FIT98.any;try{const o=sk32(n);return Object.keys(W).sort((a,b)=>W[b]-W[a]).slice(0,3).map(k=>{const S=SK32.find(x=>x[0]===k);return (S?S[1]:"")+(o[k]||1);}).join(" ");}catch(e){return "";}}
+function role98(key){const [k,id]=[key.slice(0,key.indexOf("|")),key.slice(key.indexOf("|")+1)];if(k==="b")return id.slice(id.lastIndexOf("|")+1);if(k==="c")return "corner";if(k==="h")return "made";
+	if(k==="x"){const r=id.split("|")[0];return r==="capo"?"made":"lead";}return "lead";}
+function busy98(n){const s=crewStatus(n);return G.crew.includes(n)&&s!=="idle";}
+function posTxt98(n){try{const P=pos40(n);if(P&&P.length)return P.map(x=>x.ic+" "+x.t).slice(0,2).join(" · ");}catch(e){}return busy98(n)?crewStatus(n):"";}
+function loy98(n){if(G.crew.includes(n))return Math.round(v10LoyOf(n));try{return Math.round(rel44(n,"Luis Virelli").v);}catch(e){return 0;}}
+function famL98(S){const P=(G.fam22&&G.fam22.p)||{};const L=Object.values(P).filter(p=>p&&p.dd==null&&adult22(p)&&p.n!=="Luis Virelli"&&p.from!=="friend").map(p=>{const n=p.n,pos=posTxt98(n),no=(p.att!=null&&p.att<0);
+	return {n,fit:fit98(n,S.role),pos,no,loy:loy98(n),why:no?att22(p.att)[1]:pos?pos:"free"};}).sort((a,b)=>b.fit-a.fit);
+	let g=0;L.forEach(x=>{x.c=x.no?"r":x.pos?"o":g<V98.green?(g++,"g"):"";});return L;}
+function crewL98(S){return G.crew.filter(n=>n!=="Luis Virelli"&&!["dead","in prison","in custody","held"].includes(crewStatus(n))).map(n=>{const pos=posTxt98(n),b=busy98(n);
+	return {n,fit:fit98(n,S.role),pos,loy:loy98(n),c:b?"o":"",why:b?crewStatus(n):pos||"free",free:!b};}).sort((a,b)=>(b.free-a.free)||(b.fit-a.fit));}
+function recPool98(S){let P=[];try{P=(v9Pool()||[]).filter(c=>{if((G.hired||{})[c.id])return false;const R=RSRC.find(s=>s.id===c.src);if(!R||R.story)return false;try{if(R.lock&&R.lock())return false;}catch(e){}
+	if(ROLES[S.role]&&c.roles&&c.roles.length&&!c.roles.includes(S.role))return false;return true;});}catch(e){}return P.map(c=>({c,n:c.n,fit:fit98(c.n,S.role),loy:c.loy||0})).sort((a,b)=>b.fit-a.fit||b.loy-a.loy);}
+function lk98(){let n=0;const W=new Set();try{(v9Pool()||[]).forEach(c=>{if((G.hired||{})[c.id])return;const R=RSRC.find(s=>s.id===c.src);let k=null;try{k=R&&R.lock&&R.lock();}catch(e){}if(k){n++;W.add(k);}});}catch(e){}return n?"No recruit is free to hire this week: "+n+" wait behind sources still closed ("+[...W].join(" · ")+"). Open a source in Recruiting › Recruit, or pick one of our own.":"";}
+function recL98(S){const U=G.ui.s98||{},skip=new Set(U.skip||[]);return recPool98(S).filter(x=>!skip.has(x.c.id)).slice(0,V98.rec);}
+function conL98(S){const fam=new Set(Object.keys((G.fam22&&G.fam22.p)||{})),seen=new Set(),out=[];const add=n=>{if(!n||seen.has(n)||fam.has(n)||G.crew.includes(n)||n==="Luis Virelli")return;seen.add(n);
+	try{const k=kind40(n);if(k==="dead"||k==="minor"||k==="luis")return;}catch(e){}const op=loy98(n),am=(typeof amb50==="function"?amb50(n):0),want=clamp(Math.round(am*14+op/2+20),0,100),fit=fit98(n,S.role);
+	out.push({n,fit,loy:op,want,am,c:want<V98.want?"r":op>=40?"g":"",why:want<V98.want?"does not want it":op>=40?"a friend of the family":"knows us"});};
+	try{known33().forEach(x=>add(x.n));}catch(e){}Object.keys(G.met||{}).forEach(add);return out.sort((a,b)=>(b.want+b.fit)-(a.want+a.fit));}
+function joinUs98(n){if(G.crew.includes(n))return true;try{join50(n);}catch(e){return false;}return G.crew.includes(n);}
+function hire98(x){const id=x.c.id;try{quiet13(()=>v9Hire(id));}catch(e){}if(!G.crew.includes(x.n)){toast("Could not hire "+short22(x.n)+" — "+(clean()+G.dirty<(x.c.fee||0)?"not enough money ("+money(x.c.fee)+").":"locked."));return false;}return true;}
+function put98(S,n){const was=G.crewState[n],away=was&&was.st==="on the way"&&was.until>G.t;if(away)G.crewState[n]={st:"idle",until:0};let ok=false;try{ok=S.put(n)!==false;}catch(e){console.warn("v98 put",e);}
+	if(away&&crewStatus(n)==="idle")G.crewState[n]=was;return ok;}
+function pick98(S,kind,x){let n=x.n;if(kind==="rec"){if(!hire98(x))return;}else if(kind==="fam"||kind==="con"){if(x.c==="r"){toast(short22(n)+" does not want it.");return;}if(!joinUs98(n)){toast(short22(n)+" will not join.");return;}}
+	if(crewStatus(n)!=="idle"&&!(G.crewState[n]&&G.crewState[n].st==="on the way")){toast(short22(n)+" is busy: "+crewStatus(n)+".");return;}
+	if(!S.after)$("#modal").classList.remove("on");const ok=put98(S,n);if(ok){toast("🪑 "+short22(n)+" — "+String(S.title).replace(/<[^>]+>/g,"")+".");try{celebrate("SEATED");}catch(e){}}
+	try{renderAll();}catch(e){}if(S.after){try{S.after(n);}catch(e){console.warn("v98",e);$("#modal").classList.remove("on");}}}
+function row98(x,kind,i){const tag={g:"🟢",o:"🟠",r:"🔴"}[x.c]||"⚪",fee=kind==="rec"?` · ${money(x.c.fee||0)} fee · ${money(x.c.wage||0)}/mo`:"",
+	extra=kind==="con"?`<span class="wn98" data-tip="How much ${esc(short22(x.n))} wants a seat with us: ambition ${x.am}/5 and what ${esc(short22(x.n))} thinks of Luis.">want ${x.want}</span>`:"";
+	return `<div class="r98 ${x.c||""}"><span class="tg98">${tag}</span>${picBox("person:"+x.n,"","pk98")}<span class="nm98"><b class="pn24" data-p24="${esc(x.n)}">${esc(short22(x.n))}</b><small>${esc(kind==="rec"?(RSRC.find(s=>s.id===x.c.src)||{n:x.c.src}).n+fee:x.why)}</small></span>
+		<span class="ft98" data-tip="How well ${esc(short22(x.n))} fits this seat, 10–100, from the skills it needs"><i style="transform:scaleX(${(x.fit/100).toFixed(2)})"></i><b>${x.fit}</b></span><span class="sk98">${esc(top98(x.n,(G.ui.s98||{}).role))}</span>
+		<span class="ly98" data-tip="Loyalty (crew) or opinion of Luis (others)">❤️ ${x.loy}</span>${extra}
+		${kind==="rec"?`<button class="btn62" data-rf98="${esc(x.c.id)}" data-tip="Another face for this place: the next best recruit">🔄</button>`:""}<button class="btn62 ${x.c==="r"?"r":"g"}" data-pk98="${kind}|${i}">${x.c==="r"?"WON'T":kind==="rec"?"HIRE · PICK":"PICK"}</button></div>`;}
+function seat98(S,tab){G.ui.s98=Object.assign({t:"fam",q:"",f:"all",skip:[]},(G.ui.s98&&G.ui.s98.id===S.id)?G.ui.s98:{},{id:S.id,role:S.role});const U=G.ui.s98;if(tab)U.t=tab;S.role=S.role||"any";
+	const L={fam:famL98(S),crew:crewL98(S),rec:recL98(S),con:conL98(S)};let rows=L[U.t]||[];const q=norm98(U.q);if(q)rows=rows.filter(x=>norm98(x.n).includes(q));
+	if(U.t==="con"&&U.f!=="all")rows=rows.filter(x=>U.f==="fr"?x.loy>=40:U.f==="am"?x.am>=3:U.f==="fit"?x.fit>=60:true);
+	const T=[["fam","👪 Family",L.fam.length],["crew","👥 Our people",L.crew.filter(x=>x.free).length],["rec","🎲 Recruits",L.rec.length],["con","🤝 Connections",L.con.length]];
+	const leg=U.t==="fam"?`<span class="lg98">🟢 fits best · 🟠 already holds a position · 🔴 does not want it</span>`:U.t==="crew"?`<span class="lg98">best fit first · 🟠 busy</span>`:U.t==="rec"?`<span class="lg98">the ${V98.rec} best for this seat · 🔄 a new face · AUTO-FILL hires the best</span>`:`<span class="lg98">friends of the family: who wants it most and fits best first</span>`;
+	const body=`<div class="tb98">${T.map(([k,l,n])=>`<button class="btn62 ${U.t===k?"on":""}" data-t98="${k}">${l} <b>${n}</b></button>`).join("")}<input class="q98" placeholder="🔎 search a name" value="${esc(U.q)}">
+		${U.t==="con"?`<select class="f98">${[["all","Everyone"],["fr","Friends (40+)"],["am","Ambitious"],["fit","Fits well (60+)"]].map(([k,l])=>`<option value="${k}" ${U.f===k?"selected":""}>${l}</option>`).join("")}</select>`:""}
+		${U.t==="rec"?btn62("⚡ AUTO-FILL","g","af98"):""}</div>${leg}<div class="ls98">${rows.map((x,i)=>row98(x,U.t,i)).join("")||`<div class="em98">${U.t==="rec"?(lk98()||"No recruit fits this seat this week — the list changes every week."):U.t==="fam"?"Nobody in the family is old enough.":"Nobody here yet."}</div>`}</div>`;
+	pop62("seat98:"+S.id,{ic:S.ic||"🪑",kick:"WHO TAKES THE SEAT",title:S.title,w:1560,cls:"st98",body,right:`<span class="sb98">${esc(S.sub||"")}</span>`},true);
+	const m=$("#modal"),re=t=>seat98(S,t||U.t);if(S.back){const x=$("#alClose");if(x){x.id="x98";x.onclick=()=>{try{S.back();}catch(e){m.classList.remove("on");}};}}
+	m.querySelectorAll("[data-t98]").forEach(b=>b.onclick=()=>{U.t=b.dataset.t98;re();});
+	const qi=m.querySelector(".q98");if(qi){qi.oninput=()=>{U.q=qi.value;re();const n=$("#modal .q98");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length);}};}
+	const fs=m.querySelector(".f98");if(fs)fs.onchange=()=>{U.f=fs.value;re();};
+	m.querySelectorAll("[data-rf98]").forEach(b=>b.onclick=()=>{U.skip.push(b.dataset.rf98);re();});
+	m.querySelectorAll("[data-pk98]").forEach(b=>b.onclick=()=>{const [k,i]=b.dataset.pk98.split("|");const x=rows[+i];if(x)pick98(S,k,x);});
+	const af=m.querySelector("#af98");if(af)af.onclick=()=>{const x=rows[0];if(!x){toast("No recruit fits this seat this week.");return;}pick98(S,"rec",x);};
+	try{picFill(m);}catch(e){}return m;}
+function seatKey98(key,after){const all=(()=>{try{return seats26();}catch(e){return [];}})(),x=all.find(s=>s.k+"|"+s.id===key)||{l:"A seat",s:""};
+	return seat98({id:key,ic:"🪑",title:esc(x.l),sub:x.s,role:role98(key),put:n=>{drop26(n,key);return true;},after},"");}
+/* the Wall: a click on an empty seat opens the picker (dragging a face still works) */
+document.addEventListener("click",e=>{const s=e.target.closest&&e.target.closest("[data-st26]");if(!s||!G)return;e.stopPropagation();seatKey98(s.dataset.st26);},true);
+/* the commander and the lieutenant of a set */
+rankPop37=function(oid,k){const o=own37(oid);if(!o)return;const city=unit28(o.dist).city;
+	return seat98({id:"rk|"+k+"|"+oid,ic:k==="lt"?"🎖️":"⭐",title:k==="lt"?"Lieutenant of "+esc(nm29(o)):"Commander of "+esc(city),sub:k==="lt"?"he runs this set: +5% cut of its crews":"he runs every crew in the city: +3% cut",role:"lead",
+		put:n=>{if(k==="cmd"&&city!=="Los Angeles")do43c("cmd",city,n);else do37(k,k==="lt"?[oid,n]:n);return true;}});};
+/* a vehicle's crew */
+let FP98="";{const _f=fleetPop43;fleetPop43=function(k){FP98=k||"";return _f.apply(this,arguments);};}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#modal #au43b");if(!b||!G||FB98.on||!FP98.startsWith("f:"))return;e.stopPropagation();e.preventDefault();const id=FP98.slice(2),f=(G.fleet||[]).find(x=>x.id===id),V=f&&VBY[f.v];if(!V)return;
+	const back=()=>fleetPop43("f:"+id);fill98({title:"The crew of the "+esc(V.n),back,auto:()=>{FB98.on=1;try{do43("auto",id);}finally{FB98.on=0;}back();},
+		one:()=>seat98({id:"veh|"+id,ic:V.ic||"🚗",title:"The crew of the "+esc(V.n),sub:"drivers first",role:"driver",put:n=>{do43("seat",id,n);return true;},after:back,back},"crew")});},true);
+const FB98={on:0};
+/* FILL AUTOMATICALLY anywhere: the best recruits chosen for you, or one of ours */
+function fill98(o){pop62("fill98",{ic:"🎲",kick:"FILL THE SEATS",title:o.title,w:760,cls:"fl98p",body:`<div class="ch98">
+	<button class="cc98" id="fa98"><span>🎲</span><b>THE BEST RECRUITS</b><small>Chosen for you by the skill the seat needs: our own free people who fit go first, then the recruit pool, best first. One click.</small></button>
+	<button class="cc98" id="fo98"><span>👥</span><b>ONE OF OURS</b><small>Pick yourself: family, our people (best fit on top, a search box), the ten best recruits, or a friend of the family.</small></button></div>`},!!o.back);
+	$("#fa98").onclick=()=>{if(!o.back)$("#modal").classList.remove("on");o.auto();};$("#fo98").onclick=()=>o.one();if(o.back){const x=$("#alClose");if(x){x.id="x98";x.onclick=()=>o.back();}}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-af43c]");if(!b||!G||FB98.on)return;e.stopPropagation();e.preventDefault();const t=b.dataset.af43c;let one=null;
+	try{const S=afSeats43c(t);if(S.length){const x=S[0],key="b|"+x.o.id+"|"+x.r;one=()=>seatKey98(key);}}catch(x){}
+	fill98({title:t==="all"?"Every low seat":"The seats of this building",auto:()=>afPop43c(t),one:one||(()=>toast("Every low seat here is taken."))});},true);
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#v-ops [data-bf37]");if(!b||!G||FB98.on)return;e.stopPropagation();e.preventDefault();const oid=b.dataset.bf37;
+	fill98({title:"A bagging room",auto:()=>{FB98.on=1;try{do37("bagFill",oid);}finally{FB98.on=0;}},one:()=>seat98({id:"bag|"+oid,ic:"📦",title:"A seat in the bagging room",sub:"4 hands a room",role:"bagger",
+		put:n=>{const o=own37(oid);if(!o||!bagFree37(o)){toast("Every room is full.");return false;}assign37(o,n,"bagger");return true;}},"crew")});},true);
+/* ---------- 8. the new corner crew fills itself ---------- */
+const NC98={n:"",dist:"",on:0,keep:""};
+{const _fc=freeCars24;freeCars24=function(){const L=_fc.apply(this,arguments);if(L.length||!V98.shareCar||!(NC98.on||$("#modal .nc25")))return L;
+	return (G.fleet||[]).filter(f=>VBY[f.v]&&VBY[f.v].c==="car").map(f=>{f.sh98=1;return f;});};}
+{const _co=crewOpen25;crewOpen25=function(dist,pre){NC98.dist=dist;NC98.on=1;NC98.n=(pre&&pre.hustler)||"";NC98.keep="";try{return _co.apply(this,arguments);}finally{NC98.on=0;nc98();}};}
+function nc98(){const m=$("#modal");if(!m||!m.querySelector(".nc25"))return;const s=m.querySelector("#nh25"),k=NC98.n||NC98.keep;if(s&&k&&![...s.options].some(o=>o.value===k)){s.insertAdjacentHTML("afterbegin",`<option value="${esc(k)}">${esc(k)} · picked</option>`);}
+	if(s&&NC98.n&&s.value!==NC98.n){const n=NC98.n;NC98.n="";NC98.keep=n;s.value=n;s.dispatchEvent(new Event("change"));return;} /* one change a pick: draw() rebuilds the popup and the observer calls back */
+	if(s&&NC98.keep&&s.value!==NC98.keep&&[...s.options].some(o=>o.value===NC98.keep))s.value=NC98.keep;
+	if(s&&!m.querySelector("#pk98b"))s.insertAdjacentHTML("afterend",` <button class="btn62 ${s.value?"":"g"}" id="pk98b" data-tip="Pick the leader from the family, our people, the ten best recruits or a friend of the family.">👤 ${s.value?"ANOTHER":"PICK A LEADER"}</button>`);
+	const b=m.querySelector("#pk98b");if(b)b.onclick=()=>{const d=NC98.dist,h=(m.querySelector("#nho25")||{}).value;seat98({id:"nc|"+d,ic:"💊",title:"The leader of a new corner crew",sub:"a hustler: charm and nerve",role:"hustler",
+		put:n=>{G.crewState[n]={st:"idle",until:0};return true;},after:n=>crewOpen25(d,{house:h,hustler:n}),back:()=>crewOpen25(d,{house:h})},"crew");};
+	const v=m.querySelector("#nv25");if(v)[...v.options].forEach(o=>{const f=(G.fleet||[]).find(x=>x.id===o.value);if(f&&f.sh98&&!/shared/.test(o.textContent))o.textContent+=" · shared with the runner";});}
+new MutationObserver(()=>{try{if($("#modal .nc25"))nc98();}catch(e){}}).observe(document.getElementById("modal")||document.body,{childList:true});
+/* ---------- 9. The Flow ---------- */
+function prod98(o,crews){const by={};crews.forEach(c=>{by[c.prod]=(by[c.prod]||0)+needWk25(c);});let p=Object.keys(by).sort((a,b)=>by[b]-by[a])[0];
+	if(!p){try{const S=stock37().get(o.id);if(S&&S.p)p=Object.keys(S.p).sort((a,b)=>S.p[b]-S.p[a])[0];}catch(e){}}return p||"";}
+function pn98(p){return (PRODUCTS.find(x=>x.id===p)||{n:p||"product"}).n;}
+function flow98(o,crews){const C=cap29(o)||{need:0,wk:0,used:0,space:0},R=runners37(o),ready=v10Ready(o),need=C.need||0,bagCap=ready?(C.wk||0):0,stock=C.used||0,ph=((G.t%7)+7)%7/7;
+	const inWk=need>0?Math.min(need,Math.max(stock,0)+(stock>=need?0:0)):0,bagWk=Math.min(inWk,bagCap),sup=crews.length?crews.reduce((s,c)=>s+(c.sup25==null?1:c.sup25),0)/crews.length:1,
+		soldWk=Math.min(bagWk,need)*Math.min(1,sup),cash=crews.reduce((s,c)=>s+(c.earnW||0),0),run=R.have.length,runNeed=Math.max(1,R.need);
+	const st=[["sup",need?inWk/need:1],["bag",need?bagCap/need:1],["run",crews.length?run/runNeed:1]],low=st.filter(x=>x[1]<.999).sort((a,b)=>a[1]-b[1])[0];
+	const veh=(G.fleet||[]).find(f=>f.to43===o.id||(f.st87b||[]).includes(o.id));let days=7,how="🚗 the runner's pickup";
+	if(veh){const V=VBY[veh.v];try{const A=(G.own||[]).find(x=>x.id===veh.g);const t=trip43(V,veh.g,o.id);if(t&&t.days)days=clamp(Math.round(t.days*2),1,14);}catch(e){}how=(V?V.ic+" "+V.n:"a vehicle");}
+	const cyc=((G.t%days)+days)%days/days;return {C,R,need,bagCap,stock,inWk,bagWk,soldWk,cash,run,runNeed,low,ph,cyc,days,how,ready};}
+function dots98(kgWk,col){const sp=kgWk>0?clamp(9-Math.log2(1+kgWk)*1.4,1.6,9):0;return sp?`<i class="dt98" style="--sp:${sp.toFixed(1)}s;--c:${col}"></i><i class="dt98 d2" style="--sp:${sp.toFixed(1)}s;--c:${col}"></i><i class="dt98 d3" style="--sp:${sp.toFixed(1)}s;--c:${col}"></i>`:"";}
+function arrow98(kgWk,col,label,kg,pct,sub,tip,bad){return `<div class="ar98 ${bad?"bn98":""} ${kgWk>0?"":"idle"}" style="--c:${col}" data-tip="${esc(tip)}"><span class="ln98">${dots98(kgWk,col)}</span>
+	<span class="al98"><b>${num(kg,1)} kg</b><small>${esc(label)}</small></span><span class="pb98"><i style="transform:scaleX(${clamp(pct,0,1).toFixed(3)})"></i></span><span class="at98">${esc(sub)}</span></div>`;}
+flowRow37=function(o,crews,tops,cmd){const B=baggers37(o),lt=ltOf37(o),src=srcOf29(o),n=crews.length,needRank=n>=RANK37.min,full=(G.v31&&G.v31.full||{})[o.id];
+	const F=flow98(o,crews),p=prod98(o,crews),col=(typeof PC74!=="undefined"&&PC74[p])||"#d9b25a",ic=(typeof PI74!=="undefined"&&PI74[p])||"📦",pn=pn98(p),C=F.C;
+	const free=F.ready?Math.max(0,Math.min(6,Math.floor((C.wk-C.need)/SEAT29+1e-6))):0,low=F.low?F.low[0]:"";
+	const why={sup:`the drop point is short: ${num(F.inWk,1)} of ${num(F.need,1)} kg a week comes in — buy product (The Plug) or link a warehouse`,bag:`bagging ${num(F.bagCap,1)} kg a week, the corners want ${num(F.need,1)} — add a bagging room or hire a bagging crew`,run:`runners ${F.run} of ${F.runNeed} — add a runner`}[low]||"";
+	let h=`<div class="fl37r fl98 ${full?"over":""} ${low?"bnr98":""}"><div class="sm98"><span class="pc98" style="--c:${col}">${ic} ${esc(pn)}</span> ⬇ in <b>${num(F.inWk,1)}</b> kg/wk → 📦 bagged <b>${num(F.bagWk,1)}</b> → 💊 sold <b>${num(F.soldWk,1)}</b> kg/wk → 💵 <b>${money(Math.round(F.cash))}</b> a week${why?` <span class="bw98">⚠ ${esc(why)}</span>`:` <span class="okw98">✓ nothing holds the set back</span>`}</div><div class="ch98r">`;
+	h+=`<div class="fl37c">${src.map(s=>`<div class="sfb29 src ${low==="sup"?"bn98":""}" data-src37="${esc(o.id)}"><span>${s.stash?"📥":s.ic}</span><b>${esc(s.stash?"Drop point / warehouse":s.n)}</b><span class="small">${s.stash?"no warehouse linked · click to pick":s.plug?"pickup from the Plug":"warehouse · click to change"}</span></div>`).join("")}</div>`;
+	const left=Math.max(0,Math.round((1-F.cyc)*F.days));
+	h+=arrow98(F.inWk,col,"under way · "+pn,F.inWk*(1-F.cyc),F.cyc,F.inWk>0?(left?left+" day"+(left>1?"s":"")+" to the house":"arriving today"):"nothing under way",`UNDER WAY — ${pn}: ${num(F.inWk,1)} kg a week from the drop point to the trap house by ${F.how}. This load is ${Math.round(F.cyc*100)}% of the way; ${left} day(s) left.`,low==="sup");
+	h+=`<div class="sfb29 house" data-oid="${esc(o.id)}">${upBtn29(o)}<span>${o.ic}</span><b>${esc(nm29(o))}</b><span class="small">${esc(o.k==="safe"?"Safe house":"Trap house")} · <a class="lnk" data-dmap="${esc(o.dist)}">📍 ${esc(dn37(o.dist))}</a></span>
+		<div class="gg29"><i style="transform:scaleX(${Math.min(1,(C.used||0)/Math.max(.1,C.space)).toFixed(3)})"></i></div><span class="small">🫥 ${num(C.used||0,1)} / ${num(C.space,0)} kg hidden</span>${!F.ready?`<span class="small">🚧 ready ${fmtDate(o.ready,1)}</span>`:""}</div>`;
+	const arrived=F.inWk*F.ph,baggedNow=Math.min(arrived,F.bagCap*F.ph),wait=Math.max(0,arrived-baggedNow);
+	h+=arrow98(F.inWk,col,"waiting to be bagged",wait,arrived?baggedNow/arrived:0,`${Math.round((arrived?baggedNow/arrived:0)*100)}% bagged so far`,`IN THE HOUSE — ${num(arrived,1)} kg of ${pn} came in this week; ${num(baggedNow,1)} kg is bagged, ${num(wait,1)} kg waits for the bagging crews.`,low==="bag");
+	h+=`<div class="fl37c rooms">`;for(let r=0;r<rooms37(o);r++){const L=B.slice(r*4,r*4+4),kg=L.reduce((s,x)=>s+bagRate37(x),0);
+		h+=L.length?`<div class="sfb29 bag ${low==="bag"?"bn98":""}"><span>📦</span><b>Room ${r+1} · ${num(kg,1)} kg/wk</b><span class="small">${L.map(x=>`<span class="pn24" data-p24="${esc(x)}">${esc(short22(x))}</span>`).join(", ")}${L.length<4?` · ${4-L.length} free`:""}</span><span class="bt37">${L.length<4?`<button class="buy g" data-bh37="${esc(o.id)}">HIRE</button><button class="buy g" data-bf37="${esc(o.id)}">FILL</button>`:""}<button class="buy r" data-bx37="${esc(o.id)}|${r}">✕</button></span></div>`
+			:`<div class="sfb29 vac bag ${low==="bag"?"bn98":""}"><span>＋</span><b>Room ${r+1} · bagging crew</b><span class="small">4 hands · ${money(BAGFEE37*4)} · ~${num(BAGKG37*4,0)} kg a week</span><span class="bt37"><button class="buy g" data-bh37="${esc(o.id)}">HIRE</button><button class="buy g" data-bf37="${esc(o.id)}">FILL</button></span></div>`;}
+	if(roomUp37(o))h+=`<div class="sfb29 vac lk37" data-up29="${esc(o.id)}"><span>🔒</span><b>One more room</b><span class="small">⬆ Back rooms upgrade</span></div>`;
+	if(!B.length)h+=`<span class="small sb37">the hustlers bag ${num(SELF37[o.k]||3,1)} kg a week themselves</span>`;h+=`</div>`;
+	h+=arrow98(F.bagWk,col,"bagged and ready",F.bagWk*F.ph,F.need?Math.min(1,F.bagWk*F.ph/F.need):0,`${Math.round((F.need?Math.min(1,F.bagWk*F.ph/F.need):0)*100)}% of the week's need`,`BAGGED — ${num(F.bagWk*F.ph,1)} kg of ${pn} is bagged and ready for the runner this week (${num(F.bagWk,1)} kg a week; the corners want ${num(F.need,1)}).`,false);
+	const rs=F.run<F.R.need;h+=`<div class="sfb29 run ${rs?"need":""} ${low==="run"?"bn98":""}" data-rn37="${esc(o.id)}"><span>🚗</span><b>Runner${F.run>1?"s":""} ${F.run} / ${Math.max(F.R.need,1)}</b><span class="small">${F.run?F.R.have.map(x=>`<span class="pn24" data-p24="${esc(x.n)}">${esc(short22(x.n))}</span>`).join(", "):"one for every 5 crews"}</span><span class="bt37"><button class="buy ${rs?"r":"g"}" data-rn37="${esc(o.id)}">＋ RUNNER</button></span></div>`;
+	h+=arrow98(F.soldWk,col,"on the street",F.soldWk*F.ph,F.need?Math.min(1,F.soldWk/F.need):0,`${Math.round((F.need?Math.min(1,F.soldWk/F.need):0)*100)}% of what the corners want`,`ON THE STREET — the crews sell ${num(F.soldWk,1)} kg of ${pn} a week (${num(F.soldWk*F.ph,1)} kg so far this week): ${money(Math.round(F.cash))} a week.`,false);
+	h+=`<div class="fl37c ranks"><div class="sfb29 rk ${!cmd&&needRank?"need":""}" data-cm37="${esc(o.id)}"><span>⭐</span><b>${cmd?esc(short22(cmd)):"＋ Commander"}</b><span class="small">${esc(unit28(o.dist).city)}</span></div>
+		<div class="sfb29 rk ${!lt&&needRank?"need":""}" data-lt37="${esc(o.id)}"><span>🎖️</span><b>${lt?esc(short22(lt)):"＋ Lieutenant"}</b><span class="small">this set</span></div></div>`;
+	h+=`<div class="sfc29">${crews.map(c=>{const P=PRODUCTS.find(p=>p.id===c.prod)||{n:c.prod};return `<div class="sfb29 crew ${tops.has(c.id)?"top":""} ${c.sup25!=null&&c.sup25<.05?"dry":""}" data-p24="${esc(c.hustler)}" style="--c:${(PC74||{})[c.prod]||col}"><span>${tops.has(c.id)?"👑":"💊"}</span><b>${esc(short22(c.hustler))}</b><span class="small">${esc(P.n)} · ${num(needWk25(c),1)} kg/wk · lvl ${c.lvl||1}</span></div>`;}).join("")}
+		${free?`<div class="sfb29 vac es98" data-vac29="${esc(o.id)}" data-tip="Room for ${free} more corner crew${free>1?"s":""}: ${SEAT29} kg a week each. Click: open a corner — the leader, the car and the seats fill themselves."><span>＋</span><b>${free} empty seat${free>1?"s":""} · FILL</b><span class="small">${SEAT29} kg a week each</span></div>`:""}
+		${F.ready&&!free?`<div class="sfb29 vac add37" data-ad37="${esc(o.id)}"><span>＋</span><b>ADD</b><span class="small">needs more bagging: ${bagFree37(o)?"hire a bagging crew":"⬆ a Back rooms upgrade"}</span></div>`:""}</div></div></div>`;
+	return h;};
+/* the word "stash" leaves every screen: the drop point */
+const WD98=[[/\bStash Saint\b/g,"Drop Saint"],[/\bSTASH\b/g,"DROP POINT"],[/\bstash houses\b/gi,m=>m[0]==="S"?"Drop houses":"drop houses"],[/\bstash house\b/gi,m=>m[0]==="S"?"Drop house":"drop house"],[/\bStash\b/g,"Drop point"],[/\bstash\b/g,"drop point"]];
+function wd98(s){for(const [r,t] of WD98)s=s.replace(r,t);return s;}
+function word98(root){if(!root)return;try{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/tash/i.test(n.nodeValue)&&!(n.parentNode&&/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName))?1:3});const L=[];while(w.nextNode())L.push(w.currentNode);
+	L.forEach(n=>{const v=wd98(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;});(root.querySelectorAll?root.querySelectorAll("[data-tip],[title],[placeholder],[data-tip47],[aria-label]"):[]).forEach(e=>{for(const a of ["data-tip","title","placeholder","data-tip47","aria-label"]){const v=e.getAttribute(a);if(v&&/tash/i.test(v)){const x=wd98(v);if(x!==v)e.setAttribute(a,x);}}});}catch(e){}}
+{const _rp=renderPage;renderPage=function(t){const r=_rp.apply(this,arguments);try{word98(document.getElementById("v-"+t));}catch(e){}return r;};}
+{const WQ98=new Set();let due=0;const run=()=>{due=0;WQ98.forEach(x=>word98(x));WQ98.clear();};const ob=new MutationObserver(R=>{R.forEach(r=>{const t=r.target.nodeType===1?r.target:r.target.parentElement;if(t)WQ98.add(t);});if(!due){due=1;queueMicrotask(run);}});
+	const on=()=>["modal","tip","paper","logpanel","toast","alerts","al47","hc28","hc53","dpanel"].forEach(id=>{const e=document.getElementById(id);if(e&&!e.dataset.w98){e.dataset.w98=1;ob.observe(e,{childList:true,subtree:true,characterData:true});word98(e);}});
+		document.querySelectorAll(".view").forEach(e=>{if(!e.dataset.w98){e.dataset.w98=1;ob.observe(e,{childList:true,subtree:true});word98(e);}}); /* pages drawn late (the Organigram, folds, fills) */
+	on();const _b=boot;boot=function(){const r=_b.apply(this,arguments);try{on();setTimeout(on,1500);}catch(e){}return r;};}
+/* ---------- 11. a click survives a redraw under the mouse (the lost clicks on a busy game) ---------- */
+const CR98={t:null,sig:"",x:0,y:0,at:0,u:null,got:0,n:0};
+function sig98(e){if(!e||e.nodeType!==1)return "";const a=[...e.attributes].filter(x=>/^(id|data-)/.test(x.name)&&!/^data-(tip|w98|tip47)$/.test(x.name)).map(x=>x.name+"="+x.value).join("&");return e.tagName+"|"+a+"|"+(e.textContent||"").trim().slice(0,40);}
+function hit98(e){return e&&e.closest?e.closest("button,[data-tab],.tl26,a,select,[onclick],[role=button],[data-n64],[data-c78]"):null;}
+document.addEventListener("pointerdown",e=>{if(e.button!==0){CR98.t=null;return;}const t=hit98(e.target);CR98.t=t;CR98.sig=t?sig98(t):"";CR98.x=e.clientX;CR98.y=e.clientY;CR98.at=performance.now();},true);
+document.addEventListener("click",()=>{CR98.got=1;},true);
+document.addEventListener("pointerup",e=>{const t=CR98.t;CR98.t=null;if(!t||t.isConnected||e.button!==0||t.tagName==="SELECT")return;if(Math.hypot(e.clientX-CR98.x,e.clientY-CR98.y)>8||performance.now()-CR98.at>2000)return;
+	const u=hit98(document.elementFromPoint(e.clientX,e.clientY));if(!u||u===t||sig98(u)!==CR98.sig)return;CR98.got=0;CR98.u=u;
+	setTimeout(()=>{if(!CR98.got&&u.isConnected){CR98.n++;u.click();}CR98.u=null;},0);},true);
+/* ---------- 12. the front page never eats a click: a click on it closes it and goes through to what lies under it ---------- */
+document.addEventListener("click",e=>{const n=document.getElementById("paper");if(!n||!n.classList.contains("on")||!n.contains(e.target)||e.target.closest("[data-rc25]"))return;
+	e.stopPropagation();e.preventDefault();n.classList.remove("on");clearTimeout(paperTimer);const u=document.elementFromPoint(e.clientX,e.clientY);if(u&&!n.contains(u)){const h=hit98(u)||u;try{h.click();}catch(x){}}},true);
+/* ===== end v98 ===== */
+
 
 
 
@@ -32786,6 +32972,61 @@ b.ld95::before{content:"✨ ";color:#ffd970}
 @keyframes rg97{0%,100%{opacity:1}50%{opacity:.45}}
 @media (prefers-reduced-motion:reduce){#map2 .rg97.red{animation:none}}
 /* end v97 css */
+/* v98: clicks that land, a calm top row, one seat picker, The Flow you can read */
+#paper:not(.on){pointer-events:none!important;visibility:hidden;transition:transform .45s cubic-bezier(.2,1.4,.4,1),opacity .35s,visibility 0s linear .35s}
+#need64 .nd64.sq98{width:46px;min-width:46px;max-width:46px;height:46px;padding:0;display:inline-flex;align-items:center;justify-content:center;flex:0 0 46px;border-radius:8px;position:relative}
+#need64 .nd64.sq98 .ni64{font-size:22px;margin:0}
+#need64 .nd64.sq98::after{content:"";position:absolute;right:4px;top:4px;width:8px;height:8px;border-radius:50%;background:#c9a24a}
+#need64 .nd64.sq98.hot::after{background:#e0473a}#need64 .nd64.sq98.wat::after{background:#e8a24a}#need64 .nd64.sq98.qui::after{background:#7aa26a}
+#need64{gap:6px}
+#path59.sq98p{cursor:pointer}
+#timectl #bplay.on{background:#7a2a30;color:#fff}
+.zh98{margin-left:10px;font-size:12px;opacity:.8;white-space:nowrap}
+.fy53 .zv53{cursor:grab}
+/* the seat picker */
+.st98 .bd62{display:flex;flex-direction:column;gap:8px;max-height:min(78vh,980px)}
+.tb98{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.tb98 .btn62.on{background:#8a6a2a;color:#fff}.tb98 .btn62 b{margin-left:4px;opacity:.8}
+.tb98 .q98{flex:1;min-width:200px;padding:6px 10px;background:#140d0b;color:#e8d8b8;border:1px solid #6b5230;border-radius:4px;font:inherit}
+.tb98 .f98{padding:5px 8px;background:#140d0b;color:#e8d8b8;border:1px solid #6b5230;border-radius:4px;font:inherit}
+.lg98{font-size:13px;opacity:.85}.sb98{font-size:13px;opacity:.85;margin-right:12px;align-self:center}
+.ls98{display:grid;grid-template-columns:1fr 1fr;gap:5px;overflow:auto;min-height:0}
+.r98{display:grid;grid-template-columns:20px 40px minmax(150px,1fr) 96px auto auto auto auto auto;gap:8px;align-items:center;padding:5px 8px;border:1px solid #4a3622;border-radius:5px;background:#1a110e}
+.r98.g{border-color:#5f8a3c;background:#16200f}.r98.o{border-color:#b07a2a;background:#22170c}.r98.r{border-color:#8a3030;background:#220e0e;opacity:.85}
+.r98 .pic12.pk98{width:40px;height:40px;border-radius:50%;overflow:hidden}.r98 .nm98{display:flex;flex-direction:column;min-width:0}.r98 .nm98 b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r98 .nm98 small{font-size:12px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r98 .ft98{position:relative;height:16px;border:1px solid #6b5230;border-radius:8px;overflow:hidden;background:#0f0a08}.r98 .ft98 i{position:absolute;inset:0;transform-origin:left;background:linear-gradient(90deg,#7a5a2a,#d9b25a)}
+.r98 .ft98 b{position:relative;display:block;text-align:center;font-size:11px;line-height:14px;color:#fff;text-shadow:0 0 3px #000}
+.r98 .sk98,.r98 .ly98,.r98 .wn98{font-size:12px;white-space:nowrap}.em98{grid-column:1/-1;padding:14px;border:1px dashed #6b5230;border-radius:6px}
+.fl98p .ch98{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cc98{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;padding:16px;border:1px solid #8a6a2a;border-radius:8px;background:#1d130e;color:#e8d8b8;cursor:pointer;font:inherit}
+.cc98:hover{border-color:#d9b25a;background:#26190f}.cc98 span{font-size:30px}.cc98 b{font-size:16px;letter-spacing:1px}.cc98 small{font-size:13px;opacity:.85}
+#pk98b{margin-left:6px;vertical-align:middle}
+/* The Flow */
+.fl98{display:flex;flex-direction:column;gap:6px;padding:8px 10px}
+.fl98 .sm98{font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.fl98 .sm98 b{color:#f0d79a}
+.pc98{display:inline-flex;gap:4px;align-items:center;padding:1px 8px;border:1px solid var(--c);border-radius:10px;color:var(--c);font-weight:600}
+.bw98{color:#ff8a7a;font-weight:600}.okw98{color:#9fcf7a}
+.fl98 .ch98r{display:flex;align-items:center;gap:0;flex-wrap:nowrap;min-width:0}
+.fl98 .sfb29{min-width:0;max-width:210px;padding:6px 8px;font-size:13px}.fl98 .sfb29 b{font-size:13px}.fl98 .sfb29 .small{font-size:11.5px}
+.fl98 .fl37c{display:flex;flex-direction:column;gap:5px}.fl98 .fl37c.rooms .sfb29{max-width:240px}.fl98 .sfc29{display:flex;flex-direction:column;flex-wrap:wrap;max-height:260px;gap:5px;margin-left:4px}
+.fl98 .sfc29 .sfb29.crew{border-left:3px solid var(--c)}
+.sfb29.bn98{border-color:#e0473a!important;box-shadow:0 0 0 1px #e0473a,0 0 14px #e0473a88}
+.ar98{position:relative;flex:0 0 136px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0 6px;font-size:12px;text-align:center}
+.ar98 .ln98{position:relative;display:block;width:100%;height:12px;overflow:hidden}
+.ar98 .ln98::before{content:"";position:absolute;left:0;right:10px;top:5px;height:2px;background:var(--c);opacity:.65}
+.ar98 .ln98::after{content:"";position:absolute;right:0;top:0;border-left:11px solid var(--c);border-top:6px solid transparent;border-bottom:6px solid transparent;opacity:.9}
+.ar98.idle .ln98::before,.ar98.idle .ln98::after{opacity:.25}
+.dt98{position:absolute;left:0;top:3px;width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 6px var(--c);animation:dt98 var(--sp) linear infinite}
+.dt98.d2{animation-delay:calc(var(--sp) / -3)}.dt98.d3{animation-delay:calc(var(--sp) / -1.5)}
+@keyframes dt98{from{transform:translateX(0);opacity:0}10%{opacity:1}90%{opacity:1}to{transform:translateX(118px);opacity:0}}
+.ar98 .al98{display:flex;flex-direction:column;line-height:1.15}.ar98 .al98 b{font-size:14px;color:var(--c)}.ar98 .al98 small{font-size:11px;opacity:.85}
+.ar98 .pb98{display:block;width:90%;height:5px;border-radius:3px;background:#2a1d14;overflow:hidden}.ar98 .pb98 i{display:block;height:100%;transform-origin:left;background:var(--c)}
+.ar98 .at98{font-size:11px;opacity:.85}
+.ar98.bn98 .al98 b{color:#ff8a7a}.ar98.bn98 .ln98::before{background:#e0473a;opacity:1}.ar98.bn98 .ln98::after{border-left-color:#e0473a}
+.fl98.bnr98{border-color:#7a2a30}
+@media (prefers-reduced-motion:reduce){.dt98{animation:none;opacity:.8}.dt98.d2{transform:translateX(40px)}.dt98.d3{transform:translateX(80px)}}
+.ql93:has(>.em59a){grid-auto-rows:auto}.ql93>.em59a{grid-column:1/-1;height:auto}
+.ask98 .bd62 p{font-size:16px}
+/* end v98 css */
 
 
 </style>

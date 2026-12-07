@@ -919,3 +919,16 @@ Four sub-tabs: Streets (one district at a time) · Who's Who (one roster) · Rel
 
 ## v97b — the lag pass  [DECIDED 2026-12-07, Session 44]
 - Seat index `bIx97` / `payB97` / `scB97`; `v10WithReady` cached per moment of the clock; the clock's redraw of Finances / Logistics waits 25 × its cost; chip rows, Hearts lanes and the name-box width by halving or one measure. Profile: `tools/tests/lag97.js`.
+
+## v98 — clicks that land, a calm top row, one seat picker, The Flow you can read  [DECIDED 2026-12-07, Session 45; numbers PROPOSED]
+- Numbers `V98` {need 6, rec 10, green 3, want 25, shareCar 1}.
+- Clicks: `#paper:not(.on)` hidden and click-through; a click on the shown front page closes it and is passed to the element under it; `CR98` / `sig98` / `hit98` give a click to an identical button that replaced the pressed one; `ghost98()`; `ask98` (in-game confirm; New game); `BUILD_ID` "v98".
+- `storyOpen` (in place): never `showTab("map")`.
+- Top row: `card64` redefined (`.nd64.sq98`, hover `data-tip`), `V64.max = V98.need`, the `needsAll64` wrapper (no `path` kind, no need with the Path step's text, no duplicates; `norm98`), the `place78` wrapper (`G.ui.pc77` = folded, `.sq98p`, a click → `chPop59`).
+- Time: `time98` (`#bplay` "❚❚", `.on` when paused), `bindTime98` (▶ = `pause()`, `[data-sp]` = speed + `play()`; the map window posts `speed` / `pause`).
+- Pins: the `anchor95` wrapper returns null at usa / cont / world.
+- Tree: a capture wheel on `.fy53 .zv53` (×1.12 around the mouse, 0.25–2) and the hint `.zh98` (the `fy53` wrapper).
+- Seat picker: `seat98(S,tab)` with S {id, ic, title, sub, role, put(n) → true, after(n)?, back()?}; `G.ui.s98` {t, q, f, skip, id, role}; lists `famL98` / `crewL98` / `recL98` (`recPool98`, `lk98` explains closed sources) / `conL98`; `fit98(n,role)` from `FIT98`; rows `row98` (`.r98.g/.o/.r`, `[data-pk98]`, 🔄 `[data-rf98]`), ⚡ `#af98`; `hire98` (quiet `v9Hire`), `joinUs98` (`join50`), `put98`; `seatKey98(key)` for `seats26` keys. Wired: `[data-st26]`, `rankPop37` (redefined), `#au43b` (vehicle driver), `[data-af43c]`, `[data-bf37]`, the corner crew. Chooser `fill98({title, auto, one, back})` (`.fl98p`).
+- Corner crew: `NC98`, the `freeCars24` wrapper (shared cars `f.sh98` while the window is open), the `crewOpen25` wrapper → `nc98` (the picked leader kept once, `#pk98b`), a MutationObserver on `#modal`.
+- The Flow: `flowRow37` redefined → `.fl37r.fl98`: `flow98(o,crews)` {need, bagCap, stock, inWk, bagWk, soldWk, cash, run, runNeed, low, ph, days}, `prod98` / `pn98`, `arrow98` (`.ar98`, dots `.dt98` speed by kg, `.al98`, `.pb98`, `.at98`), summary `.sm98`, bottleneck `.bn98`, empty seats `.es98[data-vac29]`; product colours `PC74`.
+- The word: `WD98` / `wd98` / `word98` (text and the tip, title, placeholder, aria-label attributes) from the `renderPage` wrapper and a MutationObserver on the pages and the popups.

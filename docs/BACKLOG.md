@@ -1,4 +1,4 @@
-# Golden Globe — what changed, piece by piece (v63 → v97)
+# Golden Globe — what changed, piece by piece (v63 → v98)
 
 For a new chat: one list per piece of the game, newest last. Details by version in `docs/SESSION_NOTES.md`, decisions in `docs/DECISIONS.md`, names of functions in `CLAUDE.md`. Everything here was merged into `main` on 6 Dec 2026 (Session 32, the owner's word); the work branch is `claude/loving-allen-inb1wy`.
 
@@ -13,6 +13,7 @@ For a new chat: one list per piece of the game, newest last. Details by version 
 - v78: the **Path card in gold, directly left of DIRTY** (a click opens the current chapter: ✔ Completed · 🎁 REWARD · GO); the small **🎯 MISSIONS** tab with a number (every reward that waits, COLLECT ALL); the green ＋ carries a number; **no page numbers anywhere** — a long list becomes name boxes on the same view.
 - v79: **the lag and the lost clicks are gone** (the open page was rebuilt seven times a second; now only when it is drawn); the rail reads Map · Missions · **The Circle** · Operations …; no hover menu on the Map icon (a click on it while the map is open shows the levels).
 - v81: the **date box** right of the crests (weekday, day, month, year) opens **the calendar** as a popup; **a main tab always opens on its first sub-tab**; the 🎯 MISSIONS popup opens with QUESTS & ASKS on top and its chip counts them (📜 n); the open sub-tab's red count stands beside its title.
+- v98: **clicks land** — the invisible front page that ate clicks at the top centre is gone, a click on the shown front page goes through, a click survives a redraw under the mouse, New game asks in the game; **no pull to the map** on a popup; the Needs-you cards are **small squares** (text in the hover), the Path card a seal; ▶ is **❚❚ pause only**, ×1–×8 start the game.
 
 ## Map
 - v66: district card on hover, pinned on click; the Officials layer.
@@ -21,6 +22,7 @@ For a new chat: one list per piece of the game, newest last. Details by version 
 - v85: **cash runs as lines** — a dashed green line from every trap house with cash waiting to where its van goes (lit while a van drives); the map levels checked without errors.
 - Open: anything else the owner still misses on the pinned cards.
 - v91: **the city page** has a night plan (streets as lights, our buildings gold, locals as pins) and seven tabs (Control · Build · Officials · Jobs · Projects · Estates · People); the cities' headlines run on the ticker.
+- v98: heist and raid pins only on their own city or state map.
 
 ## The world (v91)
 - Twelve **locals** in every city, on its own streets, with names of the country, a job, the official they know, six sentences and 🍷 MEET; friends ease the city's police.
@@ -45,6 +47,7 @@ For a new chat: one list per piece of the game, newest last. Details by version 
 - v87: **the building files** — the HQ popup keeps the estate's tabs, wider, with the **upgrades as a column on the right** (the Upgrades tab, Rental properties and Building upgrades are gone); every file has rows by kind: 🚚 **Fleet** (popup: room, vehicles with heat / driver / load, destinations green or red with kg a month; escape cars at a safe house) and 🚨 **EMERGENCY**, 🛡️ **Guards** (men + gear, PAY first) and 🏙️ **GUARD ALL** per city (priority, STAND DOWN; Street War, district card, Needs you at war, ⚔️ AT WAR seal), 💼 **Jobs** at every legal business (a ladder of four per branch up to the Operational Manager, salaries on the 1st, promotions); the **family pizzerias** open a real file.
 - v86: **estates are HQs** — Operations › Estate opens on **HQs** (a card per HQ: QUIET / UNDER THREAT / DAMAGED / LET, 🛡️ defence ⚔️ attack 🕵️ cover, teams, ⓘ; the panel COMING FOR US with ⚔️ STRIKE FIRST and LATELY); **HQ Market** and **Our HQs** (renamed); the HQ popup gains **🛡️ Security** (12 teams to hire, a stance, a Head of Security, the threats) and the **Upgrades grouped** Defence · Attack · Cover · The business (42 upgrades, 12 new). Gangs plan drive-bys and raids, the police search; the strongest LA HQ answers attacks on our spots and lowers the risk of violent missions.
 - v97: fronts earn like real shops of their kind (pizzeria 10% net, the law office 25%, farms 6–10%); the revenue and what a front washes are unchanged.
+- v98: **The Flow** — 📥 Drop point / warehouse (the word stash gone everywhere); four arrows a set with live kilos (under way, waiting, bagged %, on the street) and moving dots; the bottleneck red with its reason; one summary line a set; empty seats in one box; a colour a product; smaller boxes. Fill automatically asks: the best recruits or one of ours.
 
 ## Logistics
 - v69: `row60` on Fleet.
@@ -71,6 +74,7 @@ For a new chat: one list per piece of the game, newest last. Details by version 
 - v84: **Vacations** — one window (package · days · who comes · bill · picks); six sentences on every package, an ⓘ on every pick, flight, boat and cabin; Luis goes alone until ＋ adds green people or wins yellow ones round.
 - v85: **portraits carry a prop for the job** (a judge's gavel, a patrol officer's badge, a doctor's stethoscope …); **hand-written backgrounds** for the rival street people (three sentences per faction and per rank, the rest generated); the v84 groups confirmed (Family = partner and children · Friends = the wider family, family friends, our people · Contacts = met outside).
 - Open: hand-written backgrounds for more chosen groups (the owner names them).
+- v98: **one seat picker** for every position — Family (green fits best, orange holds a seat, red doesn't want it) · Our people · the ten best Recruits (🔄, AUTO-FILL) · Connections (friends of the family by want and fit); the family tree zooms with the wheel and moves with a drag; a new corner crew picks its car and, with nobody free, asks for a leader.
 
 ## Underworld
 - v66: Streets · Who's Who · Relations · The Plug; streets by district; the roster of organisations.
@@ -105,6 +109,7 @@ For a new chat: one list per piece of the game, newest last. Details by version 
 
 ## Golden rules added in these versions
 9 (one view, v71; nothing floats over a button, v77; no page numbers and no inner scrollbar, v78) · rewards are collected and seen from the map (v78) · the page pattern: one toolbar line, never rows of boxes (v77) · 13 the map window is the same map · 14 every tree folds · 15 every person has a background · 16 names in a text are links · 17 scars are earned. Rule 10 (popups layer; a hover card sticks after 3 seconds) confirmed in Session 31. · 18 every new place is opened from the checklist (v89)
+- v98: rule 20, one seat picker for every fillable position.
 
 ## Quests and contracts
 - v19 a quest for every made man; v93: 62 hand-written personal quests for made men (again and again), the holdings' co-founders and the branches' people, list and detail in Missions › Quests; v27 contracts, v93 44 more by Underworld name (64); v32 storylines, v93 16 more; v93 hand-written backgrounds by recruit source.
@@ -118,3 +123,4 @@ For a new chat: one list per piece of the game, newest last. Details by version 
 
 ## Tests
 One test per version in `tools/tests/` (`v63` … `v95`), plus the battery, `dup.js` (must say 0) and `place.js` (must say gaps 0). `v88` checks the project window, shares by size, Current Projects, the meeting, a request paid and one late, the clipping, the parish families, Nonna's list, the cousins, the events and WE'LL BE THERE, the old save and the map window. `v87` checks the HQ popup's upgrade column and the HQ page's buttons, the job ladder (PLACE, the skill gate, salaries, promotions, the Operational Manager), the pizzerias' file, guards and GUARD ALL (priority, short money, STAND DOWN per city), war (seal, Needs you, Street War, district card, wages, the war cut), the fleet popup, EMERGENCY, escape cars, every file in view, an old save and the map window. `v86` checks the HQ names, the HQ page, the Security tab (hire, send home, stance, head), the grouped upgrades, gang threats repelled and hit, STRIKE FIRST, police searches with and without a warning, wages, the quick reaction force, the mission risk, Needs you, letting an HQ, an old save and the map window. `v85` checks the type grid, the board over many quarters (never above 12, at most 2 new a quarter), REMOVE, locked projects, people who fit, the faster cook, job props, backgrounds, the cash lines, an old save and the map window; `v59` and `v79` brought in line. `v82` checks the new tabs and every old link, the three rankings, the file by kind, the board, tastes / end dates / the come-back / the bars, the two deal pages, the meeting-room moves, Affiliates and a dirty job by a set, Gang Crews from hire to The Flow, People's rank boxes, recruits by place, the Hired tabs and chips, Activities, an old save and the map window. `v81` checks the new sub-tabs, the first-sub-tab rule, club sit-downs, the tree, the dinner table, the nave and the plate, the lanes, People by rank, the calendar (box, popup, page), the made-men row, Street Crews, the quests in the MISSIONS popup, that every Family & Crew and Missions page fits one view, an old save and the map window. `v80` checks the Logistics tabs, every vehicle's heat, the biker cut and the chance to be pulled over (payroll included), and the Routes popups. `v79` checks that an idle page is not rebuilt, that slow clicks arrive and that no button lies under another element on any page. `v77` audits all 120 pages (no loose box rows, no chip runs, none scrolls); `v78` audits them for page numbers and inner scrollbars. Brought in line along the way: `v29`, `v47`, `v49`, `v54`, `v64`, `v69`, `v75`, `link30`; with v78: `v43c`, `v59`, `v62`, `v63`, `v64`, `v68`, `v71`, `v74`, `v77`.
+- v98: `v98.js` (49 checks); `clicks98.js` clicks every tab, sub-tab and section at a human's speed while the game runs (`HEAVY=1` for a big game), finds ghost layers and spilled text, opens the main popups.

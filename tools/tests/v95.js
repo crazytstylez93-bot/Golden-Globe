@@ -61,7 +61,7 @@ r=await p.evaluate(()=>{const P=planOf92(__T2);if(!P)return {none:1};showTab("ma
 	const o={pins,pin:!!pin};if(pin){pin.dispatchEvent(new MouseEvent("click",{bubbles:true}));o.open=!!$("#modal.on .pl94p");o.tab=G.ui.tab;$("#modal").classList.toggle("on",false);}
 	showTab("map");try{setLevel("usa");}catch(e){}o.w=document.querySelectorAll(".pw95").length;try{setLevel("world");}catch(e){}o.w2=document.querySelectorAll(".pw95").length;return o;});
 ok(!r.none&&r.pin&&r.open&&r.tab==="missions","the LA map has a 📍 for each planned job in LA ("+r.pins+"); a click opens its plan");
-ok(r.w+r.w2>=1,"the US / world map shows the jobs at the city ("+r.w+" / "+r.w2+")");
+ok(r.w+r.w2===0,"v98: no job pins on the US / world map, only on their own city or state ("+r.w+" / "+r.w2+")");
 await p.screenshot({path:'shots/v95_map.png'});
 /* 8. the map window */
 const [mw]=await Promise.all([ctx.waitForEvent('page'),p.evaluate(()=>openMapWindow())]);mw.on('pageerror',e=>errs.push('map: '+e.message));await mw.waitForFunction(()=>typeof G!=='undefined'&&G);await mw.waitForTimeout(1200);
