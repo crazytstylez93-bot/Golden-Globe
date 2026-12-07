@@ -17,7 +17,8 @@ r=await p.evaluate(()=>{const kinds=Object.keys(UPG38),bad=[];kinds.forEach(k=>U
 	return {kinds:kinds.join(","),ten:kinds.every(k=>UPG38[k].length===10&&new Set(UPG38[k].map(u=>u[0])).size===10),six:Object.values(BUP38).every(L=>L.length===6&&new Set(L.map(u=>u[0])).size===6),nb:Object.keys(BUP38).length,allBr:br.every(s=>BUP38[s]),bad,
 		sec:merged26("ops","Estate")[1],tut:/ten upgrades/.test(TUTOR["ops|Upgrades"]),v:!!G.v38};});
 console.log(JSON.stringify(r));ok(r.v&&r.ten&&r.kinds==="trap,safe,front,lab,farm,wh,hq","ten upgrades for each of the 7 building types (70)");ok(r.six&&r.nb===23&&r.allBr,"six of its own for each of the 23 holding branches (138)");
-ok(!r.bad.length,"every effect is wired ("+r.bad.join(",")+")");ok((r.sec.includes("Upgrades")||/* v63: since lc57 Upgrades opens from a button on Estate */await p.evaluate(()=>{manage("ops","Upgrades");return G.ui.lcEstateExtra==="Upgrades"&&/Upgrades/.test($("#v-ops").textContent);}))&&r.tut,"Operations › Estate › Upgrades with its tutorial");
+ok(!r.bad.length,"every effect is wired ("+r.bad.join(",")+")");/* v87: the owner — upgrades are built in each building's own file; the separate page is gone and its old link lands on the HQs */
+ok(await p.evaluate(()=>{manage("ops","Upgrades");return !G.ui.lcEstateExtra&&!!$("#v-ops .hq86,#v-ops .em86");})&&r.tut,"the old Upgrades page link lands on the HQs (upgrades live in each file); the tutorial stays");
 /* 2. buying: needs, two work crews, money */
 r=await p.evaluate(()=>{const h=G.own.find(o=>o.id==="own_h24"),c0=clean()+G.dirty;const a=buy38(h.id,"rooms"),b1=buy38(h.id,"walls"),b2=buy38(h.id,"scales"),b3=buy38(h.id,"stash");
 	return {a,b1,b2,b3,jobs:h.up38.job.length,paid:Math.round(c0-clean()-G.dirty),exp:cost38(h,up38(h,"walls"),1)+cost38(h,up38(h,"scales"),1),spent:G.v38.spent};});
@@ -50,11 +51,9 @@ r=await p.evaluate(fid=>{upg29(fid);const n=$$("#modal .uc38").length,h5=$$("#mo
 	$$("#modal [data-gg38]").find(b=>b.dataset.gg38==="All").click();const c0=G.v38.spent;$$("#modal [data-ub38]").find(b=>b.dataset.ub38==="piz.sunday").click();return {n,h5,w,m,bought:G.v38.spent>c0,job:G.own.find(o=>o.id===fid).up38.job.map(j=>j.u).join()};},r.fid);
 console.log(JSON.stringify(r));ok(r.n===16&&r.h5===2&&r.w<=2560,"the window: 10 + 6 cards in two blocks, fits the screen");ok(r.m>0&&r.m<16,"group filter: Money shows "+r.m);ok(r.bought&&/piz.sunday/.test(r.job),"BUY in a card starts the work");
 await p.waitForTimeout(100);await shot("window",true);
-/* 6. the page */
-let t=await page("ops","Upgrades");r=await p.evaluate(()=>({rows:$$("#v-ops table tbody tr").length,btn:$$("#v-ops [data-up29]").length,k:$$("#v-ops [data-k38]").length,flt:$$("#v-ops .fl37 select").length,w:document.documentElement.scrollWidth}));
-console.log(JSON.stringify(r));ok(r.rows>=3&&r.btn>=3&&r.k===8&&r.flt===4,"Estate › Upgrades: a row per building, ⬆ buttons, type chips and place filters");ok(r.w<=2560,"no sideways scrolling ("+r.w+")");await shot("page");
-r=await p.evaluate(()=>{$$("#v-ops [data-k38]").find(b=>b.dataset.k38==="front").click();const a=$$("#v-ops [data-up29]").length;const s=$("#v-ops [data-f37='up38|cont']");s.value="eu";s.onchange();const tba=/TBA/.test($("#v-ops").textContent);G.ui.k38="all";G.ui.f37.up38={};return {a,tba};});
-ok(r.a===1&&r.tba,"type chip Front shows the pizzeria; Europe → TBA");
+/* 6. the page: gone since v87 (the owner: upgrades always in the building's own file) — the file's ⬆ row opens the window */
+r=await p.evaluate(()=>{const h=G.own.find(o=>o.id==="own_h24");openLocation(h.id);const b=$("#modal [data-ba39b^='up|']");const has=!!b;if(b)b.click();const w=!!$("#modal [data-ub38],#modal [data-gg38]");$("#modal").classList.remove("on");return {has,w};});
+ok(r.has&&r.w,"the building file's ⬆ row opens the upgrades window");
 /* 7. the building file */
 r=await p.evaluate(()=>{const h=G.own.find(o=>o.id==="own_h24");OLD39B=1;try{openLocation(h.id);}finally{OLD39B=0;}const L=$("#modal .lfu29");const x=L?L.textContent:"";$("#modal").classList.remove("on");return x;});
 ok(/Hidden walls/.test(r)&&/levels/.test(r),"the building file lists its upgrades");

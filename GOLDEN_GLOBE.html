@@ -27596,6 +27596,281 @@ TUTOR["ops|Estate"]="HQs: every estate we own is an HQ — the houses we run the
 TUTOR["ops|Estate Market"]="The HQ market: turnkey houses — the ten types from the estate table, low wealth to extreme — in Los Angeles and the fifty places of the world. Every house you buy is an HQ: the more wealth stars, the more security teams it holds.\nTip: a house in a district where gangs hate us draws more trouble — buy where you can defend it.";
 TUTOR["crew|rep:Our Estates"]=TUTOR["rep|Our Estates"]="Our HQs outside Los Angeles. A stay in one of our own houses costs no hotel; the picks follow what the house has (pool, cellar, stables, dock, helipad …).";
 /* ===== end v86 ===== */
+/* ===== v87: the building files — upgrades on the HQ's right, jobs at the fronts, guards in every building, the fleet and 🚨 EMERGENCY ===== */
+/* numbers [PROPOSED, Session 39]: job seats per site and rank (rank 1 → 4), salaries a month, the skill (charm or negotiation) a rank needs, months before a promotion, the local share,
+   the promotion chance (base + skill × step) × a personal speed 0.6–1.4, revenue +2% a month per one of ours at a site; guards: fee, wage, defence per guard, hold chance, the war cut;
+   emergency: cost per vehicle, cooldown, days, runs; escape cars at a safe house */
+const V87={seat:[4,3,2,1],pay:[1800,2800,4200,6500],need:[0,3,5,7],minMo:[3,4,6,9],locF:.7,prom:.2,promSk:.03,ourRev:.02,repUp:4,
+	gFee:1500,gWage:2500,gBase:8,gProt:30,gHold:120,gMax:.85,warCut:.15,warRel:-70,gSlot:{front:2,hq:3,wh:3,lab:2,farm:3,trap:2,safe:2},
+	emCost:2000,emCd:30,emDays:7,emTrips:3,escHeat:.15,escHeatMax:.45,escArr:.2,escArrMax:.6};
+function v87Fix(g){if(!g)return g;const V=g.v87=g.v87||{};V.jb=V.jb||[];V.gd=V.gd||{};V.pri=V.pri||{};V.emp=V.emp||{};V.n=V.n||{rep:0,lost:0,prom:0,em:0};V.seq=V.seq||0;V.log=V.log||[];return g;}
+{const _n=newState;newState=function(){return v87Fix(_n.apply(this,arguments));};const _u=upgrade;upgrade=function(o){const r=_u.apply(this,arguments)||o;v87Fix(r);return r;};}
+function log87(s){try{const L=v87Fix(G).v87.log;L.unshift({d:Math.floor(G.t),s});if(L.length>60)L.length=60;log("ops",s);}catch(e){}}
+const ACT87={};
+function do87(k,...a){if(MAPWIN){post(window.opener,{gg:"cmd",c:"act87",a:[k,...a]});toast("Sent to the management screen.");return;}const f=ACT87[k];if(f)return f(...a);}
+CMDS.act87=(k,...a)=>do87(k,...a);
+Object.assign(OUT14,{jobs87:"💼 Front salaries",gd87:"🛡️ Guards",war87:"⚔️ Customers lost to the war",em87:"🚨 Emergency runs"});Object.assign(OUTACC36,{jobs87:"hold",war87:"hold"});
+function keep87(fn){const p=$("#modal .pop");if(p){p._r35=fn;p._r35s=-1;}}   /* Close on the next popup brings this one back, redrawn */
+
+/* ---------- 1. the HQ popup: the estate's tabs, the upgrades as a column on the right ---------- */
+function upCol87(o){const g=G.ui.ug86||"def",cash=clean()+G.dirty,L=UP52.filter(U=>grp86(U[0])===g),done=Object.values(o.up||{}).filter(x=>x.done).length;
+	return `<div class="c3-87"><div class="uh87"><b>🗝️ UPGRADES</b><span>${done} / ${UP52.length} built</span>${ii("Every upgrade is built here, in the HQ itself. Paid when the work starts (a share of the price, at least the minimum); days to build. They add nothing to the sale price and rest while the HQ is let. 🛡️ fights the gangs, ⚔️ strikes, 🕵️ hides from the police. [PROPOSED]")}</div>
+		<div class="ug87">${UG86.map(([k,i,n])=>{const A=UP52.filter(U=>grp86(U[0])===k);return `<button class="chip ${g===k?"on":""}" data-ug86="${k}">${i} ${n} <small>${A.filter(U=>o.up[U[0]]&&o.up[U[0]].done).length}/${A.length}</small></button>`;}).join("")}</div>
+		<div class="ul87">${L.map(U=>{const x=o.up[U[0]],no=upFits52(o,U),c=upCost52(o,U),D=DA86[U[0]]||[0,0,0],fx=[D[0]?"🛡️ "+D[0]:"",D[1]?"⚔️ "+D[1]:"",D[2]?"🕵️ "+D[2]:"",fxTxt52(U[8])].filter(Boolean).join(" · ");
+			return `<div class="uc87 ${x?x.done?"done":"run":no?"no":""}"><span class="ut87"><i>${U[1]}</i><b>${esc(U[2])}</b><span class="if84" data-tip="${esc(U[3])}">i</span></span><small>${esc(fx)}</small>
+			${x?x.done?`<em class="good">✔ ready</em>`:`<em>🔨 until ${fmtDate(x.d1,1)}</em>`:no?`<em class="bad">${esc(no)}</em>`:`<button class="buy ${cash>=c?"g":"r"}" data-up86="${U[0]}">BUILD · ${money(c)} · ${U[6]}d</button>`}</div>`;}).join("")}</div></div>`;}
+{const _e=est52;est52=function(key){const own=String(key).startsWith("o:");if(own&&G.ui.t52==="up")G.ui.t52="desc";const r=_e.apply(this,arguments);try{if(!own)return r;
+	const o=own52(String(key).slice(2)),pop=$("#modal .es52");if(!o||!pop)return r;pop.classList.add("v87");const u=pop.querySelector('[data-tb52="up"]');if(u)u.remove();
+	const pg=pop.querySelector(".pg52");if(pg&&!pg.querySelector(".c3-87")){pg.insertAdjacentHTML("beforeend",upCol87(o));const c=pg.querySelector(".c3-87"),re=()=>est52(key);
+		c.querySelectorAll("[data-ug86]").forEach(b=>b.onclick=()=>{G.ui.ug86=b.dataset.ug86;re();});
+		c.querySelectorAll("[data-up86]").forEach(b=>b.onclick=()=>{do52("up",o.id,b.dataset.up86);if(!MAPWIN)re();});}
+}catch(e){console.warn("v87",e);}return r;};}
+/* the HQ page: no Rental properties, no Building upgrades (the owner, Session 39: upgrades live in each building's own file) */
+{const _h=hqPage86;hqPage86=function(){return _h.apply(this,arguments).replace(/<button class="btn ghost" data-hqx86="Rent86">[\s\S]*?<\/button>/,"").replace(/<button class="btn ghost" data-hqx86="Upgrades">[\s\S]*?<\/button>/,"");};}
+{const _m=manage;manage=function(tab,sub){if(tab==="ops"&&(sub==="Upgrades"||sub==="Building upgrades")){G.ui.lcEstateExtra="";sub="Estate";}return _m.call(this,tab,sub);};}
+{const _u=upgrade;upgrade=function(o){const r=_u.apply(this,arguments)||o;try{if(r&&r.ui&&(r.ui.lcEstateExtra==="Upgrades"||r.ui.lcEstateExtra==="Rent86"))r.ui.lcEstateExtra="";}catch(e){}return r;};}
+
+/* ---------- 2. jobs at the fronts: a ladder per branch, up to the Operational Manager over the whole branch ---------- */
+const JL87={piz:["🧑‍🍳|Kitchen hand","🍕|Pizzaiolo","🧾|Shift lead","🏪|Store manager"],cuts:["🧴|Shampoo boy","✂️|Barber","🪒|Master barber","📒|Shop manager"],
+	saints:["📦|Packer","🗿|Carver","🎨|Master painter","🏛️|Workshop manager"],pace:["🌹|Usher","🕯️|Funeral attendant","⚱️|Funeral director","🏛️|Home manager"],
+	silk:["🧵|Stock boy","🛍️|Sales clerk","👔|Head buyer","🏬|Store manager"],club:["🧊|Barback","🍸|Bartender","🎟️|Floor host","🌙|Club manager"],
+	hotel:["🛎️|Bell boy","🗝️|Front desk clerk","🍽️|Head concierge","🏨|Hotel manager"],atel:["📮|Errand boy","✂️|Cutter","🧥|Master tailor","🎩|Atelier manager"],
+	merid:["📂|Mail clerk","📝|Paralegal","⚖️|Associate","🏛️|Office manager"],church:["🕯️|Altar server","🔔|Sexton","📖|Parish secretary","⛪|Parish administrator"],
+	monarch:["🧹|Housekeeper","🧳|Concierge","🍾|Banquet captain","🏨|General manager"],linea:["📋|Loader","🧊|Cold-room tech","🚚|Shift supervisor","🏭|Plant manager"],
+	truffo:["📦|Crate sorter","🔎|Customs clerk","🚢|Import agent","🍄|Import manager"],suite:["🏷️|Picker","🚜|Forklift driver","📋|Floor supervisor","🏭|Depot manager"],
+	oliva:["🛢️|Yard hand","🧭|Dispatcher","🚛|Fleet supervisor","🏢|Terminal manager"],formag:["🧽|Vat washer","🧀|Cheesemaker","🍷|Master affineur","🏭|Dairy manager"],
+	notte:["🔑|Gate man","📦|Stock clerk","🌙|Night supervisor","🏢|Depot manager"],fedele:["🍇|Cellar hand","🍷|Sommelier","🛢️|Cellar master","🏰|Wine estate manager"],
+	anatra:["🦆|Pond hand","🧪|Water tester","🧑‍🔬|Lab technician","🏞️|Station manager"],gallina:["🐔|Coop hand","🧺|Packing lead","🔬|Quality inspector","🏭|Plant manager"],
+	capra:["🐐|Herder","🥛|Dairy hand","🩺|Herd vet","🏡|Farm manager"],porco:["🐖|Feed hand","🚜|Tractor driver","📋|Yard foreman","🏭|Yard manager"],
+	terra:["🐄|Ranch hand","🐎|Cowboy","🤠|Foreman","🏡|Ranch manager"]};
+const HP87={piz1:"pz46b_1",piz2:"pz46b_2"};
+function jl87(b){return (JL87[b]||[]).map(s=>s.split("|"));}
+function brOf87(sid){if(/^pz46b_/.test(sid))return "piz";const o=bfOwn39b(sid);return o&&JL87[o.spec]&&LEG35.includes(o.k)?o.spec:"";}
+function siteN87(sid){const p=PZ46B.find(x=>x.id===sid);if(p)return p.n;const o=bfOwn39b(sid);return o?nm29(o):sid;}
+function sites87(b){try{return sites46b(b);}catch(e){return [];}}
+function ours87(sid,r){return v87Fix(G).v87.jb.filter(j=>j.s===sid&&(r==null||j.r===r));}
+function loc87(sid,r){const S=V87.seat[r],o=ours87(sid,r).length,raw=Math.floor(frac(G.seed,"loc87",sid,r,Math.floor(G.t/91))*(S*V87.locF+.6));return Math.max(0,Math.min(S-o,raw));}
+function free87(sid,r){return Math.max(0,V87.seat[r]-ours87(sid,r).length-loc87(sid,r));}
+function skJ87(n){try{const s=sk32(n);return Math.round(Math.max(s.cha||0,s.neg||0));}catch(e){return 2;}}
+function speed87(n){return .6+frac(G.seed,"sp87",n)*.8;}
+function cands87(){const busy=new Set(v87Fix(G).v87.jb.map(j=>j.n)),seat=new Set(),out=[],seen=new Set();try{Object.values(G.v35.br||{}).forEach(b=>{if(b.head)seat.add(b.head);if(b.mgr)seat.add(b.mgr);});}catch(e){}
+	const add=(n,k)=>{if(!n||seen.has(n)||n==="Luis Virelli"||busy.has(n)||seat.has(n))return;seen.add(n);if(G.v46b&&G.v46b.ban&&G.v46b.ban[n])return;if(!alive35(n))return;if(G.crew.includes(n)&&crewStatus(n)!=="idle")return;out.push({n,k,s:skJ87(n)});};
+	Object.entries((G.fam22&&G.fam22.p)||{}).forEach(([n,p])=>{if(p&&p.dd==null&&adult22(p)&&fam22Is(n))add(n,"family");});(G.crew||[]).forEach(n=>add(n,"crew"));return out.sort((a,b)=>b.s-a.s||a.n.localeCompare(b.n));}
+ACT87.hire=(sid,r,n)=>{const b=brOf87(sid);if(!b)return false;r=+r;const c=cands87().find(x=>x.n===n);if(!c){toast("They are not free for a job.");return false;}
+	if(c.s<V87.need[r]){toast(`${short22(n)} needs charm or negotiation ${V87.need[r]} for this job.`);return false;}if(free87(sid,r)<=0){toast("No free place on that job.");return false;}
+	const day=Math.floor(G.t),J=jl87(b)[r];v87Fix(G).v87.jb.push({n,b,s:sid,r,d:day,d0:day});if(G.crew.includes(n))G.crewState[n]={st:"front job",until:1e12};
+	log87(`💼 ${short22(n)} starts as ${J[1]} at ${siteN87(sid)}.`);toast(`${J[0]} ${short22(n)}: ${J[1]} at ${siteN87(sid)} · ${money(V87.pay[r])} a month.`);renderAll();return true;};
+ACT87.leave=n=>{const V=v87Fix(G).v87,i=V.jb.findIndex(j=>j.n===n);if(i<0)return;const j=V.jb[i];V.jb.splice(i,1);const s=G.crewState[n];if(s&&s.st==="front job")delete G.crewState[n];
+	log87(`💼 ${short22(n)} leaves the job at ${siteN87(j.s)}.`);renderAll();};
+function jobsMonthly87(){const V=v87Fix(G).v87,day=Math.floor(G.t);let pay=0;const top=[];
+	V.jb=V.jb.filter(j=>{if(!alive35(j.n))return false;if(G.crew.includes(j.n)){const s=crewStatus(j.n);if(s==="idle")G.crewState[j.n]={st:"front job",until:1e12};else if(s!=="front job"){log87(`💼 ${short22(j.n)} lost the job at ${siteN87(j.s)} (${s}).`);return false;}}
+		if(!brOf87(j.s))return false;return true;});
+	V.jb.forEach(j=>{pay+=V87.pay[j.r]||0;
+		try{if(G.crew.includes(j.n))addTrust32(j.n,1);else if(G.v44){const k=key44(j.n,"Luis Virelli");G.v44.rel[k]=clamp((G.v44.rel[k]||0)+1,-100,100);}}catch(e){}
+		if((day-j.d)/30<V87.minMo[j.r])return;const p=(V87.prom+skJ87(j.n)*V87.promSk)*speed87(j.n);if(frac(G.seed,"pr87",j.n,day)>=p)return;
+		const L=jl87(j.b);if(j.r<3){if(free87(j.s,j.r+1)<=0)return;j.r++;j.d=day;V.n.prom++;log87(`⬆ ${short22(j.n)} is promoted to ${L[j.r][1]} at ${siteN87(j.s)}.`);
+			alert({ic:L[j.r][0],imp:0,cat:"ops",title:short22(j.n)+" promoted: "+L[j.r][1],lines:[`At ${siteN87(j.s)}: ${L[j.r][1]}, ${money(V87.pay[j.r])} a month.`]});if(j.r===3&&G.rep23)G.rep23.L+=V87.repUp;}
+		else{const br=br35(j.b);if(!(br.mgr&&alive35(br.mgr)))top.push(j);}});
+	top.slice(0,3).forEach(j=>{if(appoint35(j.b,"mgr",j.n)){V.jb=V.jb.filter(x=>x!==j);const s=G.crewState[j.n];if(s&&s.st==="front job")delete G.crewState[j.n];V.n.prom++;if(G.rep23)G.rep23.L+=V87.repUp;log87(`🎩 ${short22(j.n)} rises to Operational Manager of ${(BRN46B[j.b]||["",j.b])[1]}.`);}});
+	if(pay){if(clean()>=pay)payClean(pay);else payAny(pay);book14("jobs87",pay);}
+	let bonus=0;(G.own||[]).forEach(o=>{const n=ours87(o.id).length;if(!n||!v10Ready(o))return;try{const S=SPECS.find(x=>x.id===o.spec),d=findPlace(o.dist);bonus+=Math.round((specMonthly(S,d).rev||0)*V87.ourRev*n);}catch(e){}});
+	if(bonus){G.cash+=bonus;V.n.bonus=bonus;}}
+const JP87={};
+function jobTip87(b,r){const L=jl87(b),S=sites87(b).length;return r>=4?`The Operational Manager runs every ${(BRN46B[b]||["",b])[1]} building (${S} now) and takes 5% of the branch's money (Holdings). The best ${L[3][1]} of the branch rises to it when the chair is empty.`
+	:`${L[r][1]}: ${money(V87.pay[r])} a month, clean, paid on the 1st (💼 Front salaries in The Books). Needs charm or negotiation ${V87.need[r]||"—"}. After ${V87.minMo[r]} months a promotion can come${r<3?" when a place above is free":""} — some climb faster than others. One of ours here: +1 loyalty a month and +2% of the shop's revenue. [PROPOSED]`;}
+function jobPop87(sid){const b=brOf87(sid);if(!b)return;const L=jl87(b),C=cands87(),sel=JP87[sid]&&C.find(c=>c.n===JP87[sid])?JP87[sid]:(C[0]||{}).n||"",cs=C.find(c=>c.n===sel),br=br35(b),B=BRN46B[b]||["🏢",b],S=sites87(b),day=Math.floor(G.t),mine=ours87(sid),sal=mine.reduce((s,j)=>s+V87.pay[j.r],0);
+	const topRow=`<div class="lr87 top"><span class="li87"><i>🎩</i><b>Operational Manager</b><small>over all ${S.length} building${S.length===1?"":"s"} of the branch · 5% of its money</small><span class="if84" data-tip="${esc(jobTip87(b,4))}">i</span></span>
+		<span class="ls87">${br.mgr&&alive35(br.mgr)?`<span class="pp87 us" data-p24="${esc(br.mgr)}">🎩 ${esc(short22(br.mgr))}</span>`:`<span class="pp87 vac">VACANT — the best ${esc(L[3][1].toLowerCase())} rises here</span>`}</span><span class="lp87"><b>${br.mgr&&alive35(br.mgr)?"1":"0"} / 1</b></span></div>`;
+	const rows=[3,2,1,0].map(r=>{const O=ours87(sid,r),lc=loc87(sid,r),fr=free87(sid,r),why=!cs?"Pick who first.":fr<=0?"No free place.":cs.s<V87.need[r]?`${short22(cs.n)} has 💬 ${cs.s}; this job needs ${V87.need[r]}.`:"";
+		return `<div class="lr87"><span class="li87"><i>${L[r][0]}</i><b>${esc(L[r][1])}</b><small>${money(V87.pay[r])} a month · needs 💬 ${V87.need[r]||"—"}</small><span class="if84" data-tip="${esc(jobTip87(b,r))}">i</span></span>
+			<span class="ls87">${O.map(j=>{const mo=Math.floor((day-j.d)/30),f=speed87(j.n);return `<span class="pp87 us" data-p24="${esc(j.n)}" data-tip="${esc(short22(j.n)+": "+mo+" month"+(mo===1?"":"s")+" in this job · climbs "+(f>1.15?"fast":f<.85?"slowly":"at a steady pace"))}">${f>1.15?"⚡":"🧑"} ${esc(short22(j.n))} <small>${mo} mo</small><button class="x87" data-lv87="${esc(j.n)}" title="Take them off the job">✕</button></span>`;}).join("")}${"<span class=\"pp87 lc\" data-tip=\"A local hire — not one of ours.\">👤 local</span>".repeat(lc)}${"<span class=\"pp87 fr\">FREE</span>".repeat(fr)}</span>
+			<span class="lp87"><b>${O.length+lc} / ${V87.seat[r]}</b><button class="buy ${why?"r":"g"}" data-hi87="${r}" ${why?`data-tip="${esc(why)}"`:""}>PLACE</button></span></div>`;}).join("");
+	const pick=`<div class="wh87"><span class="lb87">WHO</span><select id="wh87">${C.length?C.map(c=>`<option value="${esc(c.n)}" ${c.n===sel?"selected":""}>${esc(c.n)} — ${c.k} · 💬 ${c.s}</option>`).join(""):`<option value="">Nobody is free (adult family or idle crew)</option>`}</select>
+		<span class="small">${C.length} free · adult family and idle crew · the best job is at the top ${ii("Pick someone, then PLACE on a job with a free place. 👤 local = a hire from the street, not ours. Ranks climb from the bottom; the Operational Manager is the top of the branch.")}</span></div>`;
+	const m=pop62("jb87:"+sid,{ic:B[0],kick:"JOBS · "+String(B[1]).toUpperCase(),title:esc((bfOwn39b(sid)||{}).name||siteN87(sid)),w:1350,cls:"jb87p",body:pick+`<div class="ld87">${topRow}${rows}</div>`,
+		foot:`<span class="small">${mine.length} of ours here · <b>${money(sal)}</b> a month in salaries (clean, on the 1st)</span><span style="flex:1"></span>`});
+	const re=()=>jobPop87(sid),w=m.querySelector("#wh87");if(w)w.onchange=()=>{JP87[sid]=w.value;re();};
+	m.querySelectorAll("[data-hi87]").forEach(x=>x.onclick=()=>{if(x.classList.contains("r")){toast(x.dataset.tip||"Not possible.");return;}do87("hire",sid,+x.dataset.hi87,sel);if(!MAPWIN)re();});
+	m.querySelectorAll("[data-lv87]").forEach(x=>x.onclick=e=>{e.stopPropagation();do87("leave",x.dataset.lv87);if(!MAPWIN)re();});}
+function jobRow87(sid){const b=brOf87(sid);if(!b)return "";const L=jl87(b);return ours87(sid).map(j=>box39b(L[j.r][0],short22(j.n),L[j.r][1],`data-p24="${esc(j.n)}"`)).join("")+add39b("jb87",sid,ours87(sid).length?"Jobs":"Place someone");}
+{const _t=titles24;titles24=function(n){const out=_t.apply(this,arguments);try{const j=G.v87&&G.v87.jb.find(x=>x.n===n);if(j){const L=jl87(j.b)[j.r];if(L)out.push([L[0],L[1]+" — "+siteN87(j.s),V87.pay[j.r]]);}}catch(e){}return out;};}
+
+/* ---------- 3. guards in every building, and GUARD ALL per city ---------- */
+function gBld87(bid){if(HP87[bid]){const S=HOME_SPOTS.find(x=>x.id===bid);return {id:bid,k:"front",home:1,name:S?S.n:bid,dist:"sla",ic:"🍕"};}return bfOwn39b(bid);}
+function zOf87(o){const S=SPECS.find(x=>x.id===o.spec)||{};return Math.max(0,"SML".indexOf(S.s||"S"));}
+function gSlots87(bid){const o=gBld87(bid);if(!o)return 0;if(o.home)return 2;return (V87.gSlot[o.k]||2)+zOf87(o);}
+function gd87(bid){return v87Fix(G).v87.gd[bid]||{n:0,eq:1};}
+function gDef87(bid,g){g=g||gd87(bid);const A=ARM25[g.eq]||ARM25[0];return Math.round(g.n*(V87.gBase+A.prot*V87.gProt));}
+function gHold87(bid,g){return Math.min(V87.gMax,gDef87(bid,g)/V87.gHold);}
+function city87(bid){const o=gBld87(bid);if(!o)return "";if(o.home)return "Los Angeles";try{return place39b(o).city||"";}catch(e){return "";}}
+function gName87(bid){const o=gBld87(bid);return o?(o.home?o.name:nm29(o)):bid;}
+function bldIn87(city){const out=[];if(city==="Los Angeles")out.push("piz1","piz2");(G.own||[]).forEach(o=>{if(v10Ready(o)&&city87(o.id)===city)out.push(o.id);});return out;}
+function grp87(bid){const o=gBld87(bid);if(!o)return "stock";if(o.home||o.id==="own_h24")return "fam";if(o.k==="front"||o.k==="hq"||o.k==="safe")return "money";return "stock";}
+const PRI87=[["fam","👪","Family first"],["money","💵","Money first"],["stock","📦","Stock first"]];
+function cities87(){const s=new Set(["Los Angeles"]);(G.own||[]).forEach(o=>{if(v10Ready(o)){const c=city87(o.id);if(c)s.add(c);}});return [...s];}
+function warWhy87(city){const day=Math.floor(G.t),W=[];
+	try{const T=(G.threats||[]).filter(t=>t.strike>=day&&((unit28(t.dist)||{}).city===city||(city==="Los Angeles"&&GEO.dist[t.dist])));if(T.length)W.push(T.length+" strike"+(T.length>1?"s":"")+" announced on our buildings");}catch(e){}
+	if(city==="Los Angeles"){try{const n=live86().filter(t=>t.k==="gang"&&where86(own52(t.hq)).la).length;if(n)W.push(n+" gang move"+(n>1?"s":"")+" on our HQs");}catch(e){}
+		try{const h=laGangs().filter(f=>relOf(f)<=V87.warRel);if(h.length)W.push("at war with "+h.map(f=>(FAC[f]||{n:f}).n).join(", "));}catch(e){}
+		try{if(G.ai16&&G.ai16.coal)W.push("a coalition works against us");}catch(e){}}
+	return W;}
+function war87(city){return warWhy87(city).length>0;}
+function gCost87(bid,n,eq){const g=gd87(bid),add=Math.max(0,n-g.n),keep=Math.min(n,g.n);return add*(V87.gFee+ARM25[eq].cost)+keep*Math.max(0,ARM25[eq].cost-ARM25[g.n?g.eq:0].cost);}
+ACT87.guard=(bid,n,eq)=>{if(!gBld87(bid))return false;n=clamp(Math.round(+n||0),0,gSlots87(bid));eq=clamp(Math.round(+eq||0),0,ARM25.length-1);const c=gCost87(bid,n,eq);if(c>clean()+G.dirty){toast("Not enough money.");return false;}
+	if(c){payAny(c);book14("gd87",c);}const V=v87Fix(G).v87;if(n)V.gd[bid]={n,eq,d:Math.floor(G.t)};else delete V.gd[bid];
+	log87(n?`🛡️ ${n} guard${n>1?"s":""} (${ARM25[eq].ic} ${ARM25[eq].n}) at ${gName87(bid)}.`:`🛡️ The guards at ${gName87(bid)} stand down.`);renderAll();return true;};
+function order87(city){const p=v87Fix(G).v87.pri[city]||"fam",rank=[p,...PRI87.map(x=>x[0]).filter(k=>k!==p)];return bldIn87(city).sort((a,b)=>rank.indexOf(grp87(a))-rank.indexOf(grp87(b)));}
+function plan87(city,eq){let cash=clean()+G.dirty,sum=0,wage=0;const rows=order87(city).map(bid=>{const g=gd87(bid),S=gSlots87(bid),e=Math.max(eq,g.n?g.eq:0),c=gCost87(bid,S,e),ok=c<=cash;if(ok){cash-=c;sum+=c;wage+=S*V87.gWage;}else wage+=g.n*V87.gWage;return {bid,g,S,e,c,ok};});return {rows,sum,wage};}
+ACT87.all=(city,eq)=>{eq=clamp(Math.round(+eq||1),0,ARM25.length-1);const P=plan87(city,eq),V=v87Fix(G).v87,day=Math.floor(G.t);let n=0;
+	P.rows.filter(r=>r.ok).forEach(r=>{if(r.c){payAny(r.c);book14("gd87",r.c);}V.gd[r.bid]={n:r.S,eq:r.e,d:day};n+=r.S;});
+	log87(`🛡️ GUARD ALL in ${city}: ${n} guards in ${P.rows.filter(r=>r.ok).length} buildings${P.rows.some(r=>!r.ok)?" (the money ran out for the rest)":""}.`);toast(`🛡️ ${city}: ${n} guards placed for ${money(P.sum)}.`);renderAll();return n;};
+ACT87.down=city=>{const V=v87Fix(G).v87;let n=0;bldIn87(city).forEach(b=>{if(V.gd[b]){n+=V.gd[b].n;delete V.gd[b];}});log87(`🛡️ ${city} stands down: ${n} guards go home.`);toast(`${city}: ${n} guards stand down.`);renderAll();};
+ACT87.pri=(city,k)=>{v87Fix(G).v87.pri[city]=k;};
+const GC87={eq:1},GO87={};
+function eqChips87(cur,attr){return ARM25.map((A,i)=>`<button class="chip ${cur===i?"on":""}" ${attr}="${i}" data-tip="${esc(A.n+": "+A.gear+" · "+money(A.cost)+" a guard · stops "+Math.round(A.prot*100)+"%")}">${A.ic} ${A.n}</button>`).join("");}
+function guardPop87(city){if(!city)return;const W=warWhy87(city),P=plan87(city,GC87.eq),pri=v87Fix(G).v87.pri[city]||"fam",now=bldIn87(city).reduce((s,b)=>s+gd87(b).n,0),cash=clean()+G.dirty;
+	const rows=P.rows.map(r=>{const o=gBld87(r.bid),gp=PRI87.find(x=>x[0]===grp87(r.bid));return `<div class="gr87 ${r.ok?"":"no"}"><i>${o.ic||(BKIND[o.k]||{}).ic||"🏢"}</i><b>${esc(gName87(r.bid))}</b><small>${gp[1]} ${gp[2].split(" ")[0]}</small>
+		<span>${r.g.n} → <b>${r.S}</b> ${ARM25[r.e].ic}</span><em class="${r.ok?"":"bad"}">${r.ok?(r.c?money(r.c):"✔ done"):"no money"}</em></div>`;}).join("");
+	const m=pop62("gc87:"+city,{ic:W.length?"⚔️":"🛡️",kick:"GUARD ALL · "+city.toUpperCase(),title:W.length?esc(city)+" is at war":"Guard every building in "+esc(city),w:1250,cls:"gc87p",
+		right:W.length?`<span class="ws87" data-tip="${esc(W.join(" · "))}">⚔️ AT WAR</span>`:`<span class="c62 green">🕊️ quiet</span>`,
+		body:`<div class="gt87"><span class="lb87">FIRST</span>${PRI87.map(([k,i,n])=>`<button class="chip ${pri===k?"on":""}" data-pr87="${k}">${i} ${n}</button>`).join("")}<span class="sp87"></span><span class="lb87">GEAR</span>${eqChips87(GC87.eq,"data-eq87")}</div>
+			<div class="gl87">${rows||`<p class="small">We own nothing here.</p>`}</div>
+			<div class="gb87"><span><span class="lb87">NOW</span><b class="${P.sum>cash?"bad":""}">${money(P.sum)}</b><small>hire ${money(V87.gFee)} a guard + the gear</small></span><span><span class="lb87">THEN</span><b>${money(P.wage)}</b><small>a month in wages (${money(V87.gWage)} a guard, on the 1st)</small></span>
+			<span><span class="lb87">ON GUARD</span><b>${now} → ${P.rows.filter(r=>r.ok).reduce((s,r)=>s+r.S,0)+P.rows.filter(r=>!r.ok).reduce((s,r)=>s+r.g.n,0)}</b><small>men in ${esc(city)}</small></span>${ii("Every building in this city gets its full guard (2–5 by kind and size) with the gear you pick — a building with better gear keeps it. If the money runs short, the order above decides who is guarded first. Guards stop a strike on their building (8 + 30 × the gear's stopping power each, a chance up to 85%); a guarded front earns 15% less while the city is at war — customers stay away. Only this city: other cities keep what they have. [PROPOSED]")}</div>`,
+		foot:`<button class="buy r" data-dn87="1" ${now?"":"disabled"}>STAND DOWN · ${now} men</button><span style="flex:1"></span><button class="buy ${P.rows.some(r=>r.ok&&r.c)?"g":"r"}" data-py87="1">🛡️ PAY · ${money(P.sum)}</button>`});
+	const re=()=>guardPop87(city);
+	m.querySelectorAll("[data-pr87]").forEach(b=>b.onclick=()=>{v87Fix(G).v87.pri[city]=b.dataset.pr87;if(MAPWIN)do87("pri",city,b.dataset.pr87);re();});
+	m.querySelectorAll("[data-eq87]").forEach(b=>b.onclick=()=>{GC87.eq=+b.dataset.eq87;re();});
+	const py=m.querySelector("[data-py87]");if(py)py.onclick=()=>{if(!P.rows.some(r=>r.ok&&r.c)){toast(P.rows.length?"Nothing to pay — every building already has its guard, or the money is short.":"We own nothing here.");return;}do87("all",city,GC87.eq);if(MAPWIN){m.classList.remove("on");return;}re();};
+	const dn=m.querySelector("[data-dn87]");if(dn)dn.onclick=()=>{do87("down",city);if(MAPWIN){m.classList.remove("on");return;}re();};}
+function guardOne87(bid){const o=gBld87(bid);if(!o)return;const g=gd87(bid),S=gSlots87(bid);if(!GO87[bid])GO87[bid]={n:g.n||S,eq:g.n?g.eq:1};const P=GO87[bid];P.n=clamp(P.n,0,S);
+	const c=gCost87(bid,P.n,P.eq),city=city87(bid),W=warWhy87(city),hold=Math.round(gHold87(bid,{n:P.n,eq:P.eq})*100),cash=clean()+G.dirty;
+	const m=pop62("gd87:"+bid,{ic:"🛡️",kick:"GUARDS · "+String(city).toUpperCase(),title:esc(gName87(bid)),w:1100,cls:"gd87p",right:W.length?`<span class="ws87" data-tip="${esc(W.join(" · "))}">⚔️ AT WAR</span>`:"",
+		body:`<div class="gt87"><span class="lb87">MEN</span>${[...Array(S+1)].map((_,i)=>`<button class="chip ${P.n===i?"on":""}" data-gn87="${i}">${i}</button>`).join("")}<span class="sp87"></span><span class="small">${g.n} on guard now · room for ${S}</span></div>
+			<div class="gt87"><span class="lb87">GEAR</span>${eqChips87(P.eq,"data-ge87")}</div>
+			<div class="gm87">${[...Array(S)].map((_,i)=>`<span class="gg87 ${i<P.n?"on":""}"><i>${i<P.n?ARM25[P.eq].ic:"·"}</i><small>${i<P.n?"guard "+(i+1):"empty"}</small></span>`).join("")}</div>
+			<div class="gb87"><span><span class="lb87">NOW</span><b class="${c>cash?"bad":""}">${money(c)}</b><small>new men ${money(V87.gFee)} each + the gear</small></span><span><span class="lb87">A MONTH</span><b>${money(P.n*V87.gWage)}</b><small>wages on the 1st</small></span>
+			<span><span class="lb87">STOPS A STRIKE</span><b>${hold}%</b><small>defence ${gDef87(bid,{n:P.n,eq:P.eq})}</small></span>${ii("Guards stand at this building day and night. Each stops 8 + 30 × the gear's stopping power; the chance to drive off a strike is defence ÷ 120, at most 85%. When a strike gets through, one guard is lost. A guarded front earns 15% less while its city is at war. [PROPOSED]")}</div>`,
+		foot:`<button class="buy r" data-gx87="1" ${g.n?"":"disabled"}>STAND DOWN</button><button class="btn ghost" data-ga87="1">🏙️ GUARD ALL IN ${esc(String(city).toUpperCase())}</button><span style="flex:1"></span><button class="buy ${c<=cash&&(P.n!==g.n||P.eq!==g.eq)?"g":"r"}" data-gp87="1">🛡️ PAY · ${money(c)}</button>`});
+	const re=()=>guardOne87(bid);
+	m.querySelectorAll("[data-gn87]").forEach(b=>b.onclick=()=>{P.n=+b.dataset.gn87;re();});m.querySelectorAll("[data-ge87]").forEach(b=>b.onclick=()=>{P.eq=+b.dataset.ge87;re();});
+	const gp=m.querySelector("[data-gp87]");if(gp)gp.onclick=()=>{if(P.n===g.n&&P.eq===g.eq){toast("Nothing to change.");return;}if(c>cash){toast("Not enough money.");return;}do87("guard",bid,P.n,P.eq);delete GO87[bid];if(MAPWIN){m.classList.remove("on");return;}re();};
+	const gx=m.querySelector("[data-gx87]");if(gx)gx.onclick=()=>{do87("guard",bid,0,0);delete GO87[bid];if(MAPWIN){m.classList.remove("on");return;}re();};
+	const ga=m.querySelector("[data-ga87]");if(ga)ga.onclick=()=>{keep87(re);guardPop87(city);};}
+function guardRow87(bid){const g=gd87(bid),S=gSlots87(bid),city=city87(bid),w=war87(city);
+	return [...Array(g.n)].map((_,i)=>box39b(ARM25[g.eq].ic,"Guard "+(i+1),ARM25[g.eq].n+" gear","","gd87b")).join("")+add39b("gd87",bid,g.n?"Guards "+g.n+"/"+S:"Place guards · room for "+S)
+		+box39b(w?"⚔️":"🏙️","All in "+(city==="Los Angeles"?"LA":city),w?"at war":"quiet",`data-ba39b="gc87|${esc(city)}"`,"gc87b"+(w?" war":""));}
+/* a strike on a guarded building: the guards may drive it off (outermost: before the HQ's quick reaction force) */
+{const _s=strikeBack;strikeBack=function(t,day){try{const V=v87Fix(G).v87,g=t&&V.gd[t.own];if(g&&g.n>0){const p=gHold87(t.own),o=bfOwn39b(t.own),fn=FAC[t.f]?FAC[t.f].n:"The gang";
+	if(frac(G.seed,"gd87",t.id)<p){V.n.rep++;G.rep.fear=(G.rep.fear||0)+1;log87(`🛡️ The guards at ${o?nm29(o):"our building"} drove off ${fn}.`);
+		alert({ic:"🛡️",imp:1,cat:"ops",title:"The guards held: "+(o?nm29(o):"our building"),lines:[`${fn} came and found ${g.n} armed men (${ARM25[g.eq].ic} ${ARM25[g.eq].n}, a ${Math.round(p*100)}% chance). Nothing lost. Fear +1.`]});return;}
+	g.n--;V.n.lost++;if(!g.n)delete V.gd[t.own];log87(`🩸 ${fn} got through the guards at ${o?nm29(o):"our building"}; one guard is down.`);}}catch(e){console.warn("v87",e);}return _s.apply(this,arguments);};}
+function gMonthly87(){const V=v87Fix(G).v87;let w=0;Object.values(V.gd).forEach(g=>w+=g.n*V87.gWage);
+	if(w){if(clean()+G.dirty>=w){payAny(w);book14("gd87",w);}else{let gone=0;Object.keys(V.gd).forEach(b=>{const x=V.gd[b],k=Math.ceil(x.n/2);gone+=k;x.n-=k;if(x.n<=0)delete V.gd[b];});
+		log87(`🛡️ No money for the guards: ${gone} walked off.`);alert({ic:"🛡️",imp:1,cat:"ops",title:"The guards were not paid",lines:[`${money(w)} was due. ${gone} guards walked off the job.`]});}}
+	cities87().forEach(c=>{if(!war87(c))return;let cut=0;bldIn87(c).forEach(b=>{const o=bfOwn39b(b);if(!o||o.k!=="front"||!gd87(b).n||o.rented)return;try{const S=SPECS.find(x=>x.id===o.spec),d=findPlace(o.dist);cut+=Math.round((specMonthly(S,d).rev||0)*V87.warCut);}catch(e){}});
+		if(cut){payAny(cut);book14("war87",cut);log87(`⚔️ ${c} at war: the guarded fronts lost ${money(cut)} of customers.`);}
+		if(c==="Los Angeles"&&["piz1","piz2"].some(b=>!gd87(b).n)){G.rep.respect=Math.max(0,(G.rep.respect||0)-1);log87("👪 War in LA and nobody watches the family pizzerias. Respect −1.");}});}
+/* the Street War page: a strip per city; the district card; Needs you */
+function gStrip87(){return `<div class="fb59a gs87">${cities87().sort((a,b)=>(war87(b)?1:0)-(war87(a)?1:0)).slice(0,5).map(c=>{const W=warWhy87(c),B=bldIn87(c),gd=B.filter(b=>gd87(b).n).length;
+	return `<span class="gc87 ${W.length?"war":""}" ${W.length?`data-tip="${esc(W.join(" · "))}"`:""}><b>${W.length?"⚔️":"🕊️"} ${esc(c)}</b><small>${gd} / ${B.length} guarded</small><button class="buy g" data-gc87="${esc(c)}">🛡️ GUARD ALL</button><button class="buy r" data-gdn87="${esc(c)}" ${gd?"":"disabled"}>STAND DOWN</button></span>`;}).join("")}</div>`;}
+{const _s=swPage;swPage=function(){const h=_s.apply(this,arguments);try{const i=h.indexOf('<div class="v9sum');if(i>=0)return h.slice(0,i)+gStrip87()+h.slice(i);return gStrip87()+h;}catch(e){return h;}};}
+{const _d=dcard66;dcard66=function(id){let h=_d.apply(this,arguments);try{if(h&&GEO.dist[id]){const c="Los Angeles",W=warWhy87(c),B=bldIn87(c),gd=B.filter(b=>gd87(b).n).length;
+	h+=`<div class="dcr66 gd87r">${k62("GUARDS")}<span>${W.length?`<b class="bad">⚔️ at war</b>`:"🕊️ quiet"} · ${gd}/${B.length} <button class="buy g" data-gc87="${c}">🛡️ GUARD ALL IN LA</button></span></div>`;}}catch(e){}return h;};}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-gc87],[data-gdn87]");if(!b||b.disabled)return;e.stopPropagation();e.preventDefault();
+	if(b.dataset.gc87)guardPop87(b.dataset.gc87);else{do87("down",b.dataset.gdn87);}},true);
+{const _n=needsAll64;needsAll64=function(){const out=_n.apply(this,arguments);try{cities87().forEach(c=>{if(!war87(c))return;const B=bldIn87(c),bare=B.filter(b=>!gd87(b).n).length;if(!bare)return;
+	out.push({id:"gd87:"+c,ic:"🛡️",lv:"hot",u:88,t:"War in "+c,s:`${bare} of ${B.length} buildings have no guards. 🛡️ GUARD ALL.`,go:["gd87",c]});});out.sort((a,b)=>(b.u||0)-(a.u||0));}catch(e){}return out;};
+const _g=go64;go64=function(x){if(x&&x.go&&x.go[0]==="gd87"){$("#modal").classList.remove("on");return guardPop87(x.go[1]);}return _g.apply(this,arguments);};}
+
+/* ---------- 4. the fleet in the file: vehicles left, destinations right; escape cars at a safe house; 🚨 EMERGENCY ---------- */
+function fleetAt87(bid){return (G.fleet||[]).filter(f=>f.g===bid);}
+function vcap87(f){const V=VBY[f.v]||{};return (V.cap||0)+(V.hc||0);}
+function cars87(bid){return fleetAt87(bid).filter(f=>(VBY[f.v]||{}).c==="car").length;}
+function held87(o){try{if(o.k==="trap"||o.k==="safe"){const S=stock37().get(o.id);return S?Object.values(S.p||{}).reduce((s,v)=>s+(v>0?v:0),0):0;}const I=inv39b(o);return I.rows.reduce((s,r)=>s+(typeof r[1]==="number"&&r[1]>0?r[1]:0),0);}catch(e){return 0;}}
+function emOn87(bid){const e=v87Fix(G).v87.emp[bid];return e&&e.until>G.t?e:null;}
+function emWhy87(bid){const L=fleetAt87(bid);if(!L.length)return "No vehicle is parked here — buy one first.";const e=v87Fix(G).v87.emp[bid],day=Math.floor(G.t);
+	if(e&&day<e.d+V87.emCd)return e.until>G.t?"Already emptying the place.":"The fleet needs "+(e.d+V87.emCd-day)+" more days before the next emergency.";if(clean()+G.dirty<L.length*V87.emCost)return "Not enough money.";return "";}
+ACT87.em=bid=>{const w=emWhy87(bid),o=bfOwn39b(bid);if(w||!o){toast(w||"Gone.");return false;}const V=v87Fix(G).v87,L=fleetAt87(bid),c=L.length*V87.emCost,cap=L.reduce((s,f)=>s+vcap87(f),0)*V87.emTrips,h=held87(o),sh=h>0?Math.min(1,cap/h):1,day=Math.floor(G.t);
+	payAny(c);book14("em87",c);V.emp[bid]={d:day,until:day+V87.emDays,share:Math.round(sh*100)/100,cap,held:Math.round(h*10)/10};V.n.em++;
+	log87(`🚨 EMERGENCY at ${nm29(o)}: ${L.length} vehicle${L.length>1?"s":""} empty the place (${Math.round(sh*100)}% of the load out).`);
+	alert({ic:"🚨",imp:1,cat:"ops",title:"EMERGENCY: "+nm29(o)+" is being emptied",lines:[`${L.length} vehicle${L.length>1?"s":""} run the cargo, the cash and the papers out to safe places for ${V87.emDays} days: ${num(cap)} kg of room for ${num(h,1)} kg here. A raid in those days finds ${Math.round((1-sh)*100)}% of the load and much less evidence.`]});renderAll();return true;};
+{const _c=covFx42;covFx42=function(R){const F=_c.apply(this,arguments);try{const o=own42(R.o);if(!o)return F;const e=emOn87(o.id),mix=(a,b)=>a<0?a:1-(1-a)*(1-b);
+	if(e){F.p=mix(F.p,e.share);F.e=mix(F.e,.7*e.share);F.m=mix(F.m,.5*e.share);}
+	if(o.k==="safe"){const n=cars87(o.id);if(n)F.a=mix(F.a,Math.min(V87.escArrMax,n*V87.escArr));}}catch(e){}return F;};}
+{const _p=prRate46;prRate46=function(p,pr){let r=_p.apply(this,arguments);try{if(p&&p.id){const n=cars87(p.id);if(n)r=Math.round(r*(1-Math.min(V87.escHeatMax,n*V87.escHeat))*10)/10;}}catch(e){}return r;};}
+const FL87={};
+function fleetPop87(bid){const o=bfOwn39b(bid);if(!o)return;const L=fleetAt87(bid),safe=o.k==="safe";let sel=FL87[bid];if(!L.find(f=>f.id===sel))sel=FL87[bid]=(L[0]||{}).id||"";
+	const f=L.find(x=>x.id===sel),V=f?VBY[f.v]:null,S=spots43(o),cap=L.reduce((s,x)=>s+vcap87(x),0),h=held87(o),e=emOn87(bid),ew=emWhy87(bid);
+	const room=Object.entries(S).filter(([k,s])=>SPOT43[k]&&(s.cap>0||canAdd43(o,k))).map(([k,s])=>`<span class="rm87" data-tip="${esc(SPOT43[k][2])}"><i>${SPOT43[k][0]}</i><b>${SPOT43[k][1]}</b><em>${s.used} / ${s.cap}</em>${canAdd43(o,k)?`<button class="chip" data-pk87="${k}" data-tip="Add one more space here">＋</button>`:""}</span>`).join("");
+	const kgOf=x=>{const W=VBY[x.v],B=x.to43&&x.to43!=="crew"?bld43(x.to43):null;return B?kgMo43(W,o,B):0;},out=L.reduce((s,x)=>s+kgOf(x),0);
+	const vc=L.map(x=>{const W=VBY[x.v]||{ic:"🚗",n:x.v},B=x.to43?(x.to43==="crew"?"crew":bld43(x.to43)):null,kg=kgOf(x);
+		return `<button class="vc87 ${x.id===sel?"on":""}" data-vs87="${esc(x.id)}"><span class="vt87"><i>${W.ic||"🚗"}</i><b>${esc(W.n)}</b>${fire80(W,true)}</span><small>👤 ${(x.crew||[]).length?esc((x.crew||[]).map(short22).join(", ")):"no driver"} · 📦 ${num(vcap87(x))} kg a trip</small>
+			<small class="${safe||B?"ok":"muted"}">${safe&&W.c==="car"?"🏃 escape car":B?"➡️ "+(B==="crew"?"crew work":esc(nmO43(B)))+(kg?" · "+num(kg)+" kg a month":""):"💤 no route"}</small></button>`;}).join("");
+	let right="";
+	if(safe){const n=cars87(bid),hc=Math.round(Math.min(V87.escHeatMax,n*V87.escHeat)*100),ac=Math.round(Math.min(V87.escArrMax,n*V87.escArr)*100);
+		right=`<div class="es87"><span class="lb87">ESCAPE CARS ${ii("A safe house has no routes: its cars wait, engines warm, for whoever hides here. Each car makes the hidden harder to find (a prisoner's heat −15% a day, at most −45%) and gets people out of a raid (arrests −20% a car, at most −60%). [PROPOSED]")}</span>
+			<div class="ec87"><b>${n}</b><small>car${n===1?"":"s"} ready</small></div>
+			<div class="ef87"><span>🕵️ The hidden are harder to find</span><b>${hc?"−"+hc+"%":"—"}</b></div><div class="ef87"><span>🚔 Arrests in a raid</span><b>${ac?"−"+ac+"%":"—"}</b></div>
+			<p class="small">${n?"Nobody leaves this house on foot.":"No car here: whoever hides here can only run."} Buy a car in the Fleet Shop and park it here.</p></div>`;}
+	else if(f){const D=[...recv43(bid),...(V&&V.c==="car"?["crew"]:[])];
+		right=`<span class="lb87">WHERE ${esc((V||{}).n||"")} GOES ${ii("Green: it can go there — the kilos a month are worked out from its load, its speed and the distance. Red: it cannot (no road, no coast, no strip). Click to send it.")}</span><div class="dl87">${D.map(d=>{const B=d==="crew"?"crew":d,id=typeof d==="string"?d:d.id,w=B==="crew"?"":why43(V,o,B),kg=B==="crew"?0:kgMo43(V,o,B),on=f.to43===id;let km=0;try{km=B==="crew"?0:Math.round(v10Km(o,B));}catch(x){}
+			return `<button class="dc87 ${on?"on":w?"no":"go"}" data-dt87="${esc(id)}" ${w?`data-tip="${esc(w)}"`:""}><i>${B==="crew"?"🛵":B==="stash"?"📦":B.ic||"🏠"}</i><b>${B==="crew"?"Crew work":B==="stash"?"The LA stash":esc(nmO43(B)+" · "+nm29(B))}</b><small>${B==="crew"?"street crews, runners, cash runs":num(km)+" km · "+num(kg)+" kg a month"}</small><em>${on?"✔ ON THIS ROUTE":w?"✖ CANNOT":"SEND"}</em></button>`;}).join("")}
+			<button class="dc87 ${f.to43?"go":"on"}" data-dt87=""><i>💤</i><b>No route</b><small>it waits here</small><em>${f.to43?"PARK":"✔ PARKED"}</em></button></div>`;}
+	else right=`<p class="small">No vehicle here yet. Buy one in the Fleet Shop and park it here.</p>`;
+	const em=`<div class="em87 ${e?"on":""}"><span class="lt87"><i class="r"></i><i class="b"></i>🚨</span><span class="et87"><b>EMERGENCY</b><small>${e?`emptying until ${fmtDate(e.until,1)} · ${Math.round(e.share*100)}% of the load out`:`${L.length} vehicle${L.length===1?"":"s"} · ${num(cap*V87.emTrips)} kg in ${V87.emTrips} runs · ${money(L.length*V87.emCost)}`}</small></span>${ii("Every vehicle of this building drops what it is doing and empties the place as fast as it can — cargo, cash and papers to safe places. For "+V87.emDays+" days a raid finds that much less product, cash and evidence. Costs "+money(V87.emCost)+" a vehicle; then the fleet needs "+V87.emCd+" days. [PROPOSED]")}<button class="buy ${ew?"r":"g"}" data-em87="1" ${ew?`data-tip="${esc(ew)}"`:""}>${e?"ACTIVE":"ACTIVATE"}</button></div>`;
+	const m=pop62("fl87:"+bid,{ic:safe?"🏃":"🚚",kick:"FLEET · "+String((BKIND[o.k]||{n:o.k}).n).toUpperCase(),title:esc(o.name||nm29(o)),w:1500,cls:"fl87p",
+		body:`<div class="fl87"><div class="fa87"><span class="lb87">ROOM ${ii("How many vehicles this building holds by its kind and size: cars on the street or in the garage, trucks in the yard, boats at a dock, planes on a strip. ＋ adds a space.")}</span><div class="rr87">${room}</div>
+			<span class="lb87">AT THIS PLACE · ${L.length}</span><div class="vl87">${vc||`<p class="small">No vehicle is parked here.</p>`}</div>${em}</div><div class="fb87">${right}</div></div>`,
+		foot:`<span class="small">📦 ${num(h,1)} kg here · the fleet carries ${num(cap)} kg a trip · ${num(out)} kg a month leave on routes</span><span style="flex:1"></span><button class="btn ghost" data-sh87="1">🛒 FLEET SHOP</button>`});
+	const re=()=>fleetPop87(bid);
+	m.querySelectorAll("[data-vs87]").forEach(b=>b.onclick=()=>{FL87[bid]=b.dataset.vs87;re();});
+	m.querySelectorAll("[data-dt87]").forEach(b=>b.onclick=()=>{if(b.classList.contains("no")){toast(b.dataset.tip||"It cannot go there.");return;}if(!f)return;do43("set",f.id,bid,spotOf43(f),b.dataset.dt87||null);if(!MAPWIN)re();});
+	m.querySelectorAll("[data-pk87]").forEach(b=>b.onclick=()=>{do43("pk",bid,b.dataset.pk87);if(!MAPWIN)re();});
+	const eb=m.querySelector("[data-em87]");if(eb)eb.onclick=()=>{if(ew){toast(ew);return;}do87("em",bid);if(!MAPWIN)re();};
+	const sh=m.querySelector("[data-sh87]");if(sh)sh.onclick=()=>{m.classList.remove("on");manage("logistics","Fleet");};}
+
+/* ---------- 5. the rows in the building file, the war seal, the family pizzerias' file ---------- */
+const K87=["fl87","em87","gd87","gc87","jb87"];
+{const _d=do39b;do39b=function(k,...a){if(!K87.includes(k))return _d.apply(this,arguments);const p=$("#modal .pop.bf39b"),w=p&&p.dataset.who32||"";if(w.startsWith("b39b:")){const id=w.slice(5);keep87(()=>bf39b(id));}
+	if(k==="fl87"||k==="em87")return fleetPop87(a[0]);if(k==="gd87")return guardOne87(a[0]);if(k==="gc87")return guardPop87(a[0]);if(k==="jb87")return jobPop87(a[0]);};}
+{const _r=rowsFor39b;rowsFor39b=function(o){const R=_r.apply(this,arguments);try{const id=o.id;
+	if(["farm","lab","wh","trap","safe"].includes(o.k)){const L=fleetAt87(id),e=emOn87(id),cap=L.reduce((s,f)=>s+vcap87(f),0);
+		const row=[o.k==="safe"?"🏃":"🚚","Fleet",[...L.slice(0,4).map(f=>{const V=VBY[f.v]||{ic:"🚗",n:f.v};return box39b(V.ic||"🚗",V.n,o.k==="safe"&&V.c==="car"?"escape car":f.to43?"on a route":"parked",`data-ba39b="fl87|${esc(id)}"`);}),
+			box39b("🚚",L.length+" vehicle"+(L.length===1?"":"s"),num(cap)+" kg a trip",`data-ba39b="fl87|${esc(id)}"`,"fl87b"),box39b("🚨","EMERGENCY",e?"emptying":"activate",`data-ba39b="em87|${esc(id)}"`,"em87b"+(e?" on":""))].join("")];
+		const i=R.findIndex(r=>/^(Garage|Loading bays)$/.test(r[1]));if(i>=0)R[i]=row;else R.push(row);}
+	R.push(["🛡️","Guards",guardRow87(id)]);
+	if(brOf87(id))R.push(["💼","Jobs",jobRow87(id)]);
+}catch(e){console.warn("v87",e);}return R;};}
+function rows87(p){const R=p&&p.querySelector(".bfr39b");if(!R)return;const L=[...R.children];if(L.length<=4)return;R.classList.add("m87");L.forEach(x=>{const n=x.querySelectorAll(".bxs39b>*").length;if(n>4)x.classList.add("w87");});}
+{const _b=bf39b;bf39b=function(id){const r=_b.apply(this,arguments);try{rows87($("#modal .pop.bf39b"));}catch(e){}try{const p=$("#modal .pop.bf39b"),g=p&&p.querySelector(".bfg39b");if(g&&!g.querySelector(".ws87,.gs87b")){const c=city87(id),W=warWhy87(c),n=gd87(id).n;
+	g.insertAdjacentHTML("afterbegin",(W.length?`<span class="ws87" data-tip="${esc(c+" is at war: "+W.join(" · "))}">⚔️ AT WAR</span>`:"")+(n?`<span class="gs87b" data-tip="${esc(n+" guards ("+ARM25[gd87(id).eq].n+" gear) · "+Math.round(gHold87(id)*100)+"% to stop a strike")}">🛡️ ${n}</span>`:""));}}catch(e){}return r;};}
+/* the family pizzerias get a real file (the old LOCATION FILE stays behind 📜 Full file) */
+function frontFile87(id){const H=HOME_INFO[id],SP=HOME_SPOTS.find(x=>x.id===id),sid=HP87[id];if(!H||!SP)return;const m=$("#modal"),T=BF39B.front,b="piz",mine=ours87(sid),city="Los Angeles",W=warWhy87(city),g=gd87(id),br=br35(b),day=Math.floor(G.t);
+	const stats=[["🏷️","Value",money(H.value)],["👥","People",String(H.people.length+mine.length)],["💼","Ours on a job",mine.length+" · "+money(mine.reduce((s,j)=>s+V87.pay[j.r],0))],["🛡️","Guards",g.n+" / "+gSlots87(id)],["⚔️","The city",W.length?"at war":"quiet"]];
+	const idRows=[["Type",esc(H.type)],["Owner",esc(H.owner)],["Address",`📍 ${esc(SP.addr)}, South LA`],["Business","🕴️ Virelli Cultural Holdings · 🍕 Virelli Pizzerias"],
+		["Head of Board",br.head?`<span class="pn24" data-p24="${esc(br.head)}">${esc(br.head)}</span>`:`<span class="bad">nobody</span>`],["Operational Manager",br.mgr?`<span class="pn24" data-p24="${esc(br.mgr)}">${esc(br.mgr)}</span>`:`<span class="bad">nobody — the best store manager rises here</span>`]];
+	const R=[["👪","The family",H.people.map(p=>{const [n,r]=String(p).split(" — "),k=n.replace(/^(Uncle|Aunt) /,"").split(" ")[0],full=Object.keys((G.fam22&&G.fam22.p)||{}).find(x=>x.split(" ")[0]===k||x.includes("“"+k+"”")||x.replace(/^(Uncle|Aunt) /,"").split(" ")[0]===k);return box39b("🧑",n,r||"",full?`data-p24="${esc(full)}"`:"");}).join("")],["💼","Jobs",jobRow87(sid)],["🛡️","Guards",guardRow87(id)],["🚐","Vehicles",H.veh.map(v=>box39b(v[0],v[1],v[2])).join("")]];
+	m.innerHTML=`<div class="pop bf39b k-front gr0 ff87" style="--bf:${T.c};--ba:${T.a}" data-who32="ff87:${esc(id)}">
+		<div class="bfh39b"><span class="bfi39b fx-${T.fx}">🍕</span><div class="bft39b"><span class="bfk39b">🕴️ FAMILY FRONT ${ii(TUTOR["main|The family pizzerias"])}</span><h3>${esc(SP.n)}</h3><span class="small">📍 ${esc(SP.addr)} · Los Angeles · 🦴 Bone 17's home</span></div>
+			<div class="bfg39b">${W.length?`<span class="ws87" data-tip="${esc("Los Angeles is at war: "+W.join(" · "))}">⚔️ AT WAR</span>`:""}${g.n?`<span class="gs87b">🛡️ ${g.n}</span>`:""}<span class="st39b">★★★</span><span class="lv39b">SINCE THE 1990s</span></div><button class="bfx39b" id="bfx39b" title="Close">✖</button></div>
+		<div class="bfs39b">${stats.map((s,i)=>`<div class="bst39b" style="--i:${i}"><span>${s[0]} ${s[1]}</span><b>${esc(s[2])}</b></div>`).join("")}</div>
+		<div class="bfm39b"><div class="bfl39b">${idRows.map(([k,v])=>`<div class="idr39b"><span>${k}</span><div>${v}</div></div>`).join("")}<div class="bfd39b"><span>🍕</span><p>${esc(T.d)} Nonna's recipes, Paolo's ovens — and the back room where Bone 17 began.</p></div></div>
+			<div class="bfr39b">${R.map(([ic,t,html],i)=>`<div class="bxr39b" style="--i:${i}"><span class="bxl39b">${ic} ${esc(t)}</span><div class="bxs39b">${html}</div></div>`).join("")}</div></div>
+		<div class="bfv39b"><div class="bvh39b"><b>📜 History</b></div><ul class="hi87">${H.hist.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+		<div class="foot"><button class="btn ghost" data-ff87="full">📜 Full file</button><span style="flex:1"></span><button class="btn" id="alClose">Close</button></div></div>`;
+	m.classList.add("on");try{prof24Scan(m);}catch(e){}rows87(m.querySelector(".ff87"));const close=()=>m.classList.remove("on");$("#alClose").onclick=close;$("#bfx39b").onclick=close;
+	m.querySelectorAll(".ff87 [data-ba39b]").forEach(x=>x.onclick=e=>{e.stopPropagation();const [k,a]=x.dataset.ba39b.split("|");keep87(()=>frontFile87(id));if(k==="jb87")jobPop87(a);else if(k==="gd87")guardOne87(a);else if(k==="gc87")guardPop87(a);});
+	const fu=m.querySelector("[data-ff87]");if(fu)fu.onclick=()=>{OLD39B=1;try{openLocation(id);}finally{OLD39B=0;}};}
+frontFile87=stack32(frontFile87,id=>"ff87:"+id);
+{const _o=openLocation;openLocation=function(id){if(!OLD39B&&HP87[id]&&G){try{return frontFile87(id);}catch(e){console.warn("v87",e);}}return _o.apply(this,arguments);};}
+/* the month */
+{const _t=dayTick;dayTick=function(day){const r=_t.apply(this,arguments);try{if(!MAPWIN&&G&&dateOf(day).d===1&&G.v87&&G.v87.mo!==day){G.v87.mo=day;jobsMonthly87();gMonthly87();}}catch(e){console.warn("v87",e);}return r;};}
+TUTOR["main|The family pizzerias"]="The pizzerias where it all began. 💼 Jobs: put family and idle crew on a job — kitchen hand up to store manager; they climb by themselves, the best store manager of the branch becomes its Operational Manager. 🛡️ Guards: in a war the family wants men at the door.";
+TUTOR["ops|Estate"]="HQs: every estate we own is an HQ — the houses we run the business from.\nEach card shows 🛡️ DEFENCE (against drive-bys and gang raids), ⚔️ ATTACK (to strike first and to answer for our buildings in LA) and 🕵️ COVER (against police searches). Click an HQ for its file: the estate's tabs plus 🛡️ Security (teams, head of security, stance); the upgrades sit in their own column on the right, grouped Defence · Attack · Cover · The business.\nTip: a gang warns days ahead — hire a team or ⚔️ strike first before the day. The police warn nobody unless your cover hears it.";
+TUTOR["ops|Building file"]="Every building opens in one file: five stats on top (click for what adds and what takes away), the ID card left, rows of boxes right (click a box; ➕ adds), the inventory below (it refreshes every week). The rows differ by kind: ⬆ upgrades, 🚚 the fleet (vehicles, routes and 🚨 EMERGENCY), 🛡️ guards (and GUARD ALL for the city), 💼 jobs at a legal business. 📜 Full file shows the long old file with the history.";
+/* ===== end v87 ===== */
+
 
 
 boot();</script>
@@ -29519,6 +29794,78 @@ h3.tt82 .ic82w{margin-left:auto;display:inline-flex;gap:6px}
 .lg86{font-size:12px;line-height:1.35;color:#d8c9a6;padding:2px 0;border-bottom:1px dotted #3a2e20}
 @media (prefers-reduced-motion:reduce){.hc86{transition:none}.hc86:hover{transform:none}}
 /* end v86 css */
+/* v87: the building files — the HQ's upgrades on the right, jobs, guards, the fleet and EMERGENCY */
+.pop.es52.v87{width:min(1980px,78vw)}
+.es52.v87 .pg52{grid-template-columns:330px minmax(0,1fr) minmax(0,600px)}
+.c3-87{display:flex;flex-direction:column;gap:6px;min-height:0;min-width:0;border:1px solid #b08d3c;border-radius:6px;background:var(--panel2);padding:8px 10px}
+.uh87{display:flex;align-items:center;gap:10px}.uh87 b{font:700 13px var(--serif,Georgia,serif);letter-spacing:.08em;color:#e6c65a}.uh87 span{font:600 11px "Courier New",monospace;color:#c9a45a}
+.ug87{display:flex;flex-wrap:wrap;gap:4px}.ug87 .chip{font-size:12px;padding:3px 8px}
+.ul87{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:min-content;gap:5px;overflow:hidden}
+.uc87{position:relative;display:flex;flex-direction:column;gap:2px;padding:5px 26px 5px 7px;border:1px solid #6a5530;border-radius:5px;background:#0003}
+.uc87 .ut87{display:flex;align-items:center;gap:5px}.uc87 .ut87 i{font-style:normal;font-size:15px}.uc87 .ut87 b{font-size:12.5px;line-height:1.15}
+.uc87 small{font-size:11px;color:#c9b88a;line-height:1.2}.uc87 .buy{font-size:11px;padding:3px 6px;align-self:flex-start}.uc87 em{font-size:11px;font-style:normal}
+.uc87.done{border-color:#4f8a3c;background:#1d2a1433}.uc87.run{border-color:#c9a24b}.uc87.no{opacity:.62}
+.lb87{font:600 11px/1.2 "Courier New",monospace;letter-spacing:.1em;color:#c9a45a;text-transform:uppercase}
+/* jobs */
+.wh87{display:flex;align-items:center;gap:10px;margin-bottom:10px}.wh87 select{min-width:360px;font-size:13px;padding:4px 6px}
+.ld87{display:flex;flex-direction:column;gap:6px}
+.lr87{display:grid;grid-template-columns:330px minmax(0,1fr) 150px;gap:10px;align-items:center;padding:7px 10px;border:1px solid #5a4528;border-radius:6px;background:#0003}
+.lr87.top{border-color:#c9a24b;background:linear-gradient(90deg,#3a2a1255,#0003)}
+.li87{position:relative;display:grid;grid-template-columns:30px 1fr;column-gap:6px;padding-right:24px}.li87 i{grid-row:span 2;font-style:normal;font-size:22px;align-self:center}.li87 b{font-size:14px}.li87 small{font-size:11.5px;color:#c9b88a}
+.li87 .if84{top:50%;transform:translateY(-50%)}
+.ls87{display:flex;flex-wrap:wrap;gap:5px}
+.pp87{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:12px;font-size:12px;border:1px solid #6a5530}
+.pp87.us{background:#2c3a1a;border-color:#7da24b;color:#e8f0c8;cursor:pointer}.pp87.lc{background:#2a2520;color:#b8a888}.pp87.fr{border-style:dashed;border-color:#c9a24b;color:#e6c65a}.pp87.vac{border-color:#a04a3a;color:#ff9d90}
+.pp87 small{font-size:10.5px;opacity:.8}.x87{border:0;background:transparent;color:#ff9d90;cursor:pointer;font-size:12px;padding:0 2px}
+.lp87{display:flex;align-items:center;justify-content:flex-end;gap:8px}.lp87 b{font:600 12px "Courier New",monospace}
+/* guards */
+.gt87{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-bottom:8px}.gt87 .chip{font-size:12px}.sp87{flex:1}
+.gl87{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-bottom:10px}
+.gr87{display:grid;grid-template-columns:24px minmax(0,1fr) 90px 90px 90px;gap:6px;align-items:center;padding:4px 8px;border:1px solid #5a4528;border-radius:5px;background:#0003;font-size:12.5px}
+.gr87 i{font-style:normal}.gr87 b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gr87 small{color:#c9b88a}.gr87 em{font-style:normal;text-align:right}.gr87.no{opacity:.6}
+.gb87{position:relative;display:flex;gap:26px;align-items:flex-end;padding:8px 30px 8px 12px;border:1px solid #c9a24b;border-radius:6px;background:#0004}
+.gb87>span{display:flex;flex-direction:column}.gb87 b{font-size:20px;color:#f3e3b5}.gb87 small{font-size:11px;color:#c9b88a}.gb87>.ii{position:absolute;top:8px;right:8px}
+.gm87{display:flex;gap:8px;margin:4px 0 12px}.gg87{display:flex;flex-direction:column;align-items:center;justify-content:center;width:78px;height:64px;border:1px dashed #6a5530;border-radius:6px}
+.gg87.on{border:1px solid #7da24b;background:#2c3a1a55}.gg87 i{font-style:normal;font-size:22px}.gg87 small{font-size:10.5px;color:#c9b88a}
+.ws87{display:inline-block;padding:3px 9px;border-radius:4px;background:#7a1c14;border:1px solid #ff7a5c;color:#ffe4d8;font:700 11px/1.2 "Courier New",monospace;letter-spacing:.08em;transform:rotate(-3deg);box-shadow:0 0 10px #ff4a2a66}
+.gs87b{display:inline-block;padding:2px 7px;border-radius:10px;background:#2c3a1a;border:1px solid #7da24b;color:#e8f0c8;font-size:11px}
+.bfg39b .ws87,.bfg39b .gs87b{margin-right:4px}
+.gs87{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 8px}
+.gc87{display:inline-flex;align-items:center;gap:8px;padding:5px 10px;border:1px solid #6a5530;border-radius:6px;background:#0004}.gc87.war{border-color:#ff7a5c;background:#3a141055}
+.gc87 b{font-size:13px}.gc87 small{font-size:11px;color:#c9b88a}.gc87 .buy{font-size:11px;padding:3px 8px}
+.gd87r .buy{font-size:11px;padding:2px 7px;margin-left:6px}
+.bx39b.gc87b.war{border-color:#ff7a5c;background:linear-gradient(180deg,#5a1c14,#1a0c08)}
+/* fleet */
+.fl87{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}
+.fa87,.fb87{display:flex;flex-direction:column;gap:6px;min-width:0}
+.rr87{display:flex;flex-wrap:wrap;gap:6px}.rm87{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border:1px solid #6a5530;border-radius:5px;background:#0003;font-size:12px}.rm87 i{font-style:normal}.rm87 em{font:600 12px "Courier New",monospace;font-style:normal;color:#f3e3b5}.rm87 .chip{padding:0 6px;font-size:12px}
+.vl87{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.vc87{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:6px 8px;border:1px solid #6a5530;border-radius:6px;background:#0003;color:inherit;text-align:left;cursor:pointer}
+.vc87.on{border-color:#e6c65a;box-shadow:0 0 0 1px #e6c65a inset;background:#3a2a1244}.vt87{display:flex;align-items:center;gap:6px;width:100%}.vt87 i{font-style:normal;font-size:18px}.vt87 b{font-size:13px;flex:1}.vc87 small{font-size:11.5px;color:#c9b88a}.vc87 small.ok{color:#a8d08a}
+.dl87{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.dc87{display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:6px;align-items:center;padding:6px 8px;border:1px solid #4f8a3c;border-radius:6px;background:#1d2a1433;color:inherit;text-align:left;cursor:pointer}
+.dc87 i{grid-row:span 3;font-style:normal;font-size:18px}.dc87 b{font-size:13px}.dc87 small{font-size:11px;color:#c9b88a}.dc87 em{font:700 10.5px "Courier New",monospace;font-style:normal;color:#a8d08a}
+.dc87.no{border-color:#8a3c32;background:#2a141033;opacity:.75}.dc87.no em{color:#ff9d90}.dc87.on{border-color:#e6c65a;background:#3a2a1244}.dc87.on em{color:#e6c65a}
+.es87{display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid #6a5530;border-radius:6px;background:#0003}.ec87{display:flex;align-items:baseline;gap:8px}.ec87 b{font-size:34px;color:#f3e3b5}
+.ef87{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dotted #5a4528;font-size:13px}.ef87 b{color:#a8d08a}
+.em87{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:4px;padding:8px 34px 8px 10px;border:2px solid #b02a1e;border-radius:8px;background:linear-gradient(90deg,#3a0c08,#120c18)}
+.em87>.ii{position:absolute;top:6px;right:8px}
+.lt87{position:relative;display:flex;align-items:center;justify-content:center;width:48px;height:48px;font-size:28px}.lt87 i{position:absolute;top:2px;width:22px;height:10px;border-radius:6px 6px 2px 2px;opacity:.35}
+.lt87 i.r{left:2px;background:#ff2a2a}.lt87 i.b{right:2px;background:#2a6aff}
+.em87.on .lt87 i.r{animation:lr87 .6s steps(1) infinite}.em87.on .lt87 i.b{animation:lr87 .6s steps(1) .3s infinite}
+@keyframes lr87{0%{opacity:1}50%{opacity:.15}}
+.et87{display:flex;flex-direction:column}.et87 b{font:800 18px/1 "Courier New",monospace;letter-spacing:.18em;color:#ff6a5a}.et87 small{font-size:11.5px;color:#e0c8b8}
+.em87 .buy{font-size:13px;padding:7px 16px}
+.bx39b.em87b{border-color:#b02a1e;background:linear-gradient(180deg,#5a1410,#1a0c08)}.bx39b.em87b b{color:#ff8a7a}.bx39b.em87b.on{box-shadow:0 0 10px #ff2a2a88}
+/* the building file: wider, and many rows in two columns (a row with many boxes takes both) */
+.pop.bf39b{width:min(1760px,84vw)}
+.bfr39b.m87{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:min-content;gap:8px}
+.bfr39b.m87 .bxr39b{grid-template-columns:104px minmax(0,1fr);padding:6px 8px}.bfr39b.m87 .bxr39b.w87{grid-column:span 2}
+.bfr39b.m87 .bx39b{width:88px;min-height:62px}
+/* the family pizzerias' file */
+.ff87 .bst39b{cursor:default}.hi87{margin:4px 0 0 18px;padding:0;font-size:13px;line-height:1.5}
+@media (prefers-reduced-motion:reduce){.em87.on .lt87 i{animation:none;opacity:1}}
+/* end v87 css */
 </style>
 </body>
 </html>
