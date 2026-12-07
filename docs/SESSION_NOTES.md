@@ -1234,3 +1234,52 @@ The owner answered the nine open points of Session 35: **yes to all** — the ga
   - **Numbers [PROPOSED]:** shares by size: small 10–20, medium 30–60, large 80–160, huge 200–400, mega 500–900; investors a phase 2 · 3 · 4 · 5 · 7 by size (rank 3–5 stars, shares by rank²); the yearly meeting on 15 January: Luis goes = the organiser +6, the others +3, Legal +2 and one investor as a contact; our lawyer = everyone +2; nobody = −5; skipped by itself after 30 days; requests: a 12% chance a month per stake in phases 1–4 (one open at a time), 30 days to answer, solved = a month sooner and the organiser +4, failed or late = 2 months later and the organiser −6; the ways: pay (0.06% of the budget, $4,000–$2M, 100%), our lawyer 80%, a courtroom friend 95%, a political friend 90%, lean on them 75% (heat +3, Legal −2), a job for the nephew 100%, the organiser 70% (needs 40, costs −8); parish families: 14, the grandparents born in Italy (72–92), 2–3 children (Italian or mixed), 1–3 grandchildren each (18+; 35% married with small children); 8 cousins in Sicily; Nonna's list: the 5 best; events: San Gennaro $2,000, the festa $1,000, a christening $500, a wake $300, the social club $200; going = up to 3 singles met (2 at the smaller events) at +12, the families there +4; after Mass 25% to meet a parish single (+6).
   - **Tests:** `v87.js` gained the v87b checks (61), new `v88.js` (27). The battery: 69 tests green. Under load v31, v40, v41b and v82 failed one check each and passed alone; v62, v65, v81 and v82 were brought in line with the new project window and the Parish Families tile; v79 caught the parish column under the dock (now the right column hides what does not fit, with "+ N more"); `sim30` ran 13 simulated years clean before the 15-minute limit. In v88 the Needs-you cache is cleared whenever a meeting, request or clipping changes.
 
+## Session 41 (7 Dec 2026) — v89: the speed pass, double code out, the place checklists
+- **The owner:** "look at the file and see how the mechanics work and coding and lag and streamline it so it becomes without lag and remove double coding"; "when I make a new state or country unlocked I need a list of things that get generated … per city and its districts … templated in golden rules"; "how much it takes to generate a new city or full country or even a continent in file size".
+- **Measured first** (Chromium profiler, a heavy save: 261 buildings, 1,178 crew; `scratchpad/prof89.js`):
+  - a day took 44 ms;
+  - all pages, drawn one after another, took 6.7 s; Family alone took 1.0 s;
+  - paused on the map, the top bar redrew 7 times a second.
+  - **Causes:**
+    - `control` ran over and over: `repUnder` walks every district, and the reputation is asked for many times a day;
+    - the conquest check in the Hall of Fame scanned every building and every official for each of 46 cities, every day;
+    - `who24` scanned thousands of officials per name;
+    - every alert redrew the Needs-you row;
+    - the family tree switched its zoom off and on to measure itself (two full layouts each time).
+- **v89 (built):**
+  - **A memo per job, `M89`.** While a read-only job runs, its look-ups are worked out once and then cleared. The jobs are: a page, the top bar, the panel, Needs you, the Hall of Fame's day, the Deal Book's day, the payroll's day, the street books, the briefing.
+  - **An index for `who24`,** kept up to date when a seat changes holder.
+  - **One index for the conquest steps.**
+  - **The top bar redraws only on a change,** or at least once a second.
+  - **Alerts are drawn once, at the end of the day.**
+  - **The tree is measured once per draw.**
+- **Results** (heavy save):
+
+  | Measure | Before | After |
+  |---|---|---|
+  | A day | 44 ms | 19 ms |
+  | A day, new game | 15 ms | 10 ms |
+  | All pages | 6.7 s | 4.4 s |
+  | Family | 1.0 s | 0.65 s |
+  | La Cattedrale | 0.67 s | 0.49 s |
+  | Top bar redraws, paused on the map | 7 a second | 1 a second |
+
+- **Double code:**
+  - The new `tools/tests/dup.js` finds a function whose body a later version replaced without keeping the old one. It parses every script with espree and follows the load order; it is cautious about branches, callbacks and local names.
+  - It found 93 such bodies (87 KB), now emptied. Examples: the v75 portrait, `draw43b`, `askPop59a`, `jobPop87`, `prof24`, `v9CrewsPage`, `guardOne87`, `crewOpen24`, `boardSVG`, `drawCont21`, `gen36`.
+  - `reach.js` then removed 7 helpers only those bodies used (6 KB).
+  - The file is 6.38 MB, down from 6.46.
+- **Places:**
+  - A read-through of every place table: `GEO21`, `ADM23`, `CITY21`, `HUBS`, `CA22`, `REGIONS`, `CQ29`, `PL43B`, `W25.atlas`, `RT26` and the 191 `DISTRICTS.` loops.
+  - Out of it: `docs/GENERATION.md`, with a checklist per level (continent · country / US state · city and districts), the sizes and the place engine. Golden rule 18 says every new place is opened from it.
+  - Biggest gaps:
+    - only LA is a complete city;
+    - 17 of 25 conquest cities abroad cannot be finished (no build place);
+    - 40 states and 124 countries are empty;
+    - payroll ids depend on position: **append only** until they are made stable.
+- **Sizes:**
+  - a city with ~10 districts: 10–25 KB of data, plus 15–20 KB of code today;
+  - a country: 3–5 KB;
+  - a continent filled in: about 25 KB;
+  - paintings are outside the HTML.
+- **Tests:** new `v89.js` (13 checks); `dup.js` must say 0. Battery: see the end of this entry.

@@ -410,4 +410,5 @@ Reading tip: convert with `pandoc -t gfm --wrap=none` into the scratchpad and gr
 - 2026-12-07 (Session 40, owner): **job places by the branch's size**: small 3–5, large 10–15; titles that fit the trade, checked against real job lists. [PROPOSED: 5 · 9 · 13]
 - 2026-12-07 (Session 40, owner): v88 as written in the road ahead — the project window, shares by size, Current Projects, the yearly meeting, requests by connection, the clipping, families to marry and the parish's events. [PROPOSED: every number in `V88`]
 - 2026-12-07 (Session 40, owner): v63–v88 merged into `main` on the owner's word ("do v88 and then merge").
-
+- 2026-12-07 (Session 41, owner): **no lag, no double code.** v89: a memo per read-only job (`M89`), the top bar only on change, alerts once a day, the tree measured once; superseded bodies are emptied (`dup.js` must say 0 after every version).
+- 2026-12-07 (Session 41, owner): **every new place follows the checklist** in `docs/GENERATION.md` (golden rule 18): continent → country / US state → city and districts, each one level deeper; append only (payroll ids still depend on position). [PROPOSED: the place engine — stable ids, one place table, a generic city level — before the next big opening]
