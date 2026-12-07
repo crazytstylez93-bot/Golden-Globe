@@ -11,7 +11,7 @@ const row=()=>p.evaluate(()=>{renderTop();const R=x=>x.getBoundingClientRect();c
 	return {cards:C.length,titles:C.map(c=>c.getAttribute("aria-label")||""),tiles:T.length,plus:$("#plusN47").textContent,plusVis:!!$("#plus47").offsetParent,right:Math.round(pl.right),info:Math.round(info.left),cut:C.some(c=>R(c).right>pl.left+1||R(c).width<30),needs:needs64().length,ids:needs64().map(x=>x.id),max:V64.max};});
 /* 1. a new game: state, one calm row */
 r=await p.evaluate(()=>({v:!!G.v64&&Array.isArray(G.v64.hist)&&!!G.v64.snz,tut:!!TUTOR["main|Needs you"]}));ok(r.v&&r.tut,"G.v64 and the tutorial text");
-r=await row();console.log(JSON.stringify(r));ok(r.cards>=1&&r.cards<=6&&r.tiles===0&&r.plusVis,"a new game: "+r.cards+" Needs-you card(s), no alert tiles, ＋ ("+r.titles.join(" · ")+")");
+r=await row();console.log(JSON.stringify(r));ok(r.cards>=0&&r.cards<=6&&r.tiles===0&&r.plusVis,"a new game: "+r.cards+" Needs-you card(s), no alert tiles, ＋ ("+r.titles.join(" · ")+")");
 ok(!r.ids.some(x=>x.startsWith("path:")),"v98: the Path step is not repeated as a need (it is the seal)");
 /* 2. urgent first: a raid warning, a missed loan, a debt, a council request */
 r=await p.evaluate(()=>{const d=DISTRICTS.find(x=>GEO.dist[x.id]&&x.id!=="sla"),S=SPECS.find(s=>s.k==="trap"&&specFits(s,d)[0]);buyBuilding(S.id,d.id);const t=G.own.find(o=>o.k==="trap"&&o.id!=="own_h24");t.ready=0;const f=Object.keys(FAC).find(f=>f!=="bone17"&&f!=="catt")||Object.keys(FAC)[1];
@@ -38,7 +38,7 @@ r=await p.evaluate(()=>{let k=0,opened=0;const _b=brief64;while(dateOf(Math.floo
 		hist:G.v64.hist.length,match:H.net===Object.values(acc36(E)).reduce((s,a)=>s+a.i.reduce((x,y)=>x+y[1],0)-a.o.reduce((x,y)=>x+y[1],0),0),ev:$("#ev64").checked,fits:m.querySelector(".pop").getBoundingClientRect().bottom<=innerHeight,w:document.documentElement.scrollWidth};});
 console.log(JSON.stringify(r));ok(r.on&&r.who==="brief64"&&r.p62&&!r.old&&r.stack===0,"the 1st: one popup, the new briefing (not the v13 one, nothing stacked under it)");ok(!r.pend,"the ledger popup does not follow it");
 ok(/MONTHLY BRIEFING · [A-Z][a-z]{2} \d{4}/.test(r.kick)&&/\$/.test(r.net),"head: the month as the kicker ("+r.kick+"), the net result on the right ("+r.net+")");
-ok(r.cards===3&&r.needs>=1&&r.needs<=3&&r.go===r.needs&&r.rival&&r.fold&&r.cols===3,"three number cards, "+r.needs+" needs with GO, the rival line, the ledger fold with three account columns");ok(r.hist===1&&r.match,"the month is kept and its net is the ledger's");ok(r.fits&&r.w<=2560,"it fits the screen");
+ok(r.cards===3&&r.needs>=1&&r.needs<=6&&r.go===r.needs&&r.rival&&r.fold&&r.cols===3,"three number cards, "+r.needs+" needs with GO, the rival line, the ledger fold with three account columns");ok(r.hist===1&&r.match,"the month is kept and its net is the ledger's");ok(r.fits&&r.w<=2560,"it fits the screen");
 await p.screenshot({path:'shots/v64_briefing.png'});
 r=await p.evaluate(()=>{$("#modal details.fd64").open=true;const m=$("#modal");const o={fits:m.querySelector(".pop").getBoundingClientRect().bottom<=innerHeight};$("#led64").click();o.led=who32()!=="brief64"&&m.classList.contains("on");(m.querySelector("#alClose")||m.querySelector(".foot .btn:last-child")).click();return o;});
 await p.waitForTimeout(200);Object.assign(r,await p.evaluate(()=>{const o={back:who32()};$("#modal .nc64[data-c64='heat']").click();o.heat=G.ui.tab==="fin"&&!$("#modal").classList.contains("on");return o;}));
@@ -52,7 +52,7 @@ console.log(JSON.stringify(r));ok(r.closed,"GO in the briefing leaves for the pa
 /* 7. twelve more months: one popup each, the history capped, no errors */
 r=await p.evaluate(()=>{let pops=0,firsts=0,other=0;for(let i=0;i<370;i++){G.t+=1;const day=Math.floor(G.t);dayTick(day);const m=$("#modal");if(dateOf(day).d===1){firsts++;if(m.classList.contains("on")&&who32()==="brief64")pops++;else if(m.classList.contains("on")&&m.querySelector(".brief13,.led36"))other++;}m.classList.remove("on");STK32.length=0;}renderTop();
 	return {pops,firsts,other,hist:G.v64.hist.length,cards:$$("#need64 .nd64").length,tiles:$$("#alerts .al").filter(x=>x.offsetParent).length};});
-console.log(JSON.stringify(r));ok(r.firsts>=12&&r.pops>=r.firsts-2&&r.other===0,"a year on: the briefing on the 1st ("+r.pops+" of "+r.firsts+"; a story popup may come first), never the old ones");ok(r.hist===12&&r.cards<=3&&r.tiles===0,"12 months kept; the row still holds at most three");
+console.log(JSON.stringify(r));ok(r.firsts>=12&&r.pops>=r.firsts-2&&r.other===0,"a year on: the briefing on the 1st ("+r.pops+" of "+r.firsts+"; a story popup may come first), never the old ones");ok(r.hist===12&&r.cards<=6&&r.tiles===0,"12 months kept; the row still holds at most six (v98)");
 /* 8. save, old save, the map window */
 r=await p.evaluate(async()=>{save();if(typeof savedNow31==="function")await savedNow31();const raw=JSON.parse(JSON.stringify(G));delete raw.v64;const o=upgrade(raw);return {v:!!o.v64&&Array.isArray(o.v64.hist)&&o.v64.hist.length===0};});ok(r.v,"an old save without v64 gets it by itself");
 const [mw]=await Promise.all([ctx.waitForEvent('page'),p.evaluate(()=>openMapWindow())]);const me=[];mw.on('pageerror',e=>me.push(e.message));await mw.waitForFunction(()=>typeof G!=='undefined'&&G&&G.ui,null,{timeout:15000});await mw.waitForTimeout(1200);
