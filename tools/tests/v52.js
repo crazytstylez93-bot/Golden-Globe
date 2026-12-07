@@ -16,7 +16,7 @@ r=await p.evaluate(()=>{const L=market52(),rows=PROP22.reduce((s,P)=>s+P.rows.le
 console.log(JSON.stringify(r));
 ok(r.n>=V52_N(30)&&r.la>=5&&r.abroad>=5,"the market lists "+r.n+" estates ("+r.la+" in LA, "+r.abroad+" abroad)");
 ok(r.inRange===r.n,"every price sits in the owner's total-price range ("+r.inRange+"/"+r.n+")");
-ok(r.feat===200&&r.up===30&&r.rows>=43,"200 features, 30 upgrades, "+r.rows+" estate rows");
+ok(r.feat===200&&r.up===42&&r.rows>=43,"200 features, 42 upgrades (12 more since v86), "+r.rows+" estate rows");
 ok(r.sent===8,"the description has eight sentences ("+r.sent+")");ok(r.allD===r.n,"every listing has described rooms, a head when there is staff, and features");ok(r.again,"the market is the same within the month");
 r=await p.evaluate(()=>{const a=market52().map(x=>x.id);for(let i=0;i<70;i++){G.t+=1;dayTick(Math.floor(G.t));}const b=market52().map(x=>x.id);return {kept:a.filter(x=>b.includes(x)).length,n:b.length,fresh:market52().filter(x=>x.fresh).length};});
 ok(r.kept<r.n&&r.n>=30,"the market moves on: "+(r.n-r.kept)+" new listings after 70 days");
