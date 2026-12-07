@@ -11,8 +11,8 @@ r=await p.evaluate(()=>{manage("ops","Catalogue");const s=$("#v-ops .v9sum .card
 ok(/Courier|Mono/i.test(r.f)&&r.t==="uppercase"&&/Courier|Mono/i.test(r.n),"summary cards: typewriter small caps over a typewriter number ("+r.f.split(",")[0]+")");
 /* 2. the project popups */
 r=await p.evaluate(()=>{G.cash+=1e9;const x=prjAll().find(x=>prjPhase(x.p,PMON())<3&&x.p.size==="small");prjWindow(x.p.id);const m=$("#modal.on .p62");
-	const q0=+$("#modal .q62 b").textContent;$('#modal [data-q62="1"]').click();const q1=+$("#modal .q62 b").textContent;return {id:x.p.id,frame:!!m,ring:!!$("#modal .r62"),tl:$$("#modal .tl62>div").length,st:$$("#modal .st62>div").length,q0,q1,go:!!$("#pjGo")};});
-ok(r.frame&&r.ring&&r.tl===5&&r.st===6&&r.go,"Join the project: the frame, the ring, five phases, six stat boxes, JOIN");ok(r.q1===r.q0+1,"＋ adds a position ("+r.q0+" → "+r.q1+")");
+	const q0=+$("#modal .q62 b").textContent;$('#modal [data-q62="1"]').click();const q1=+$("#modal .q62 b").textContent;return {id:x.p.id,frame:!!m,ring:!!$("#modal .pjw88"),tl:$$("#modal .pr88").length,st:$$("#modal .ir88").length+$$("#modal .og88").length,q0,q1,go:!!$("#pjGo")};});
+ok(r.frame&&r.ring&&r.tl===5&&r.st>=2&&r.go,"the project window (v88): the frame, five phases, the organiser and investors, BUY SHARES");ok(r.q1===r.q0+1,"＋ adds a position ("+r.q0+" → "+r.q1+")");
 r=await p.evaluate(()=>{$("#pjGo").click();return {h:$("#modal.on .p62 .hd62 h3")?.textContent,stamp:$("#modal.on .stp62")?.textContent,lines:$$("#modal.on .rl62 .ln62").length,ppl:$$("#modal.on .pp62>div").length};});
 ok(r.h==="Shares bought"&&r.stamp==="PAID"&&r.lines>=5&&r.ppl>0,"JOIN ends with the receipt: "+r.stamp+", "+r.lines+" lines, "+r.ppl+" new contacts");
 r=await p.evaluate(()=>{Object.values(G.proj.contacts).forEach(c=>{c.rel=95;c.rk=4;});$("#modal").classList.remove("on");const y=prjAll().find(z=>prjPhase(z.p,PMON())<3&&z.p.size==="small"&&!prjMine(z.p.id).length&&prjFree(z.p,prjPhase(z.p,PMON()))>2);
