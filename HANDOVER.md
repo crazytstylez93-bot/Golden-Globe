@@ -14,7 +14,7 @@
 - **every drop-down of people opens the seat picker**; the picker is larger: 20 a page with NEXT 20, people with a job last, SORT (fit, willing, name, a skill) and SHOW, a job tag in every box (La Cattedrale red, Bone 17 purple, the holdings blue, No Job Listed);
 - Hire baggers no longer leaves an empty dark screen (no empty dark layer anywhere);
 - **four portrait mockups** in `docs/reference/mockups/v106/` (A La Luce, B La Banconota, C Il Manifesto, D L'Inchiostro — D without the zombie shading). **The owner picks one; building it into `face75` is the next step.**
-**Next: v107 — the chosen portrait style in the game (every face, the roster, the tree, the person page).**
+**Next: v108 — the chosen portrait style in the game (every face, the roster, the tree, the person page).**
 
 **State (Session 49):** **v105 is built and tested on the work branch `claude/serene-hopper-qdf5ef`, not merged** (`main` = v100): the owner's four pictures and the popup pass —
 - the map's breadcrumb sits beside 🌍▾ in the same frame (hidden on the world map, the middle folded into "…");
@@ -306,6 +306,7 @@ Sketches: `docs/reference/sketches/s36_vacation_window.jpg` (the window) and `s3
 ## Open points — check these first
 
 **Session 51 — v107 (check in the game)**
+- [ ] **❓ HOW everywhere (v107b):** click any 🔒 or a grey button on any page or popup: the HOW popup opens with ways and GO ➜.
 - [ ] **The Organigram:** Pope · Council · Capos · Made men · Branches — right order? Capo California's region drop-down: enough?
 - [ ] **Bone 17 tree:** four crews a column — readable with many sets?
 - [ ] **HOW DO I GET THERE:** any lock or red button that still leaves you without a way? (Tell me the text it shows; one row adds it.)

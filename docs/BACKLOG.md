@@ -83,6 +83,7 @@ For a new chat: one list per piece of the game, newest last. Details by version 
 - v100: the seat picker stamps who is **ON THE JOB** (sorted last) and shows risk / escape per name; family and connections are 🟢 interested or 🟠 needs convincing → **🤝 CONVINCE** (talk, gift, promise); the blood oath needs no level; the **Organigram reads left to right**; failed asks come back after 21 days.
 
 - v107: **how do I get there** on every blocked action (what is missing, ways with GO ➜ and the thing lit, TRACK IT); the seat picker opens on **Everyone**.
+- v107b: **❓ HOW everywhere** — every lock on every tab, sub-tab and popup (boxes, 🔒 tiles and chips, `.lk` rows, switched-off buttons, a locked research node), ten more kinds of need, a fallback for any other; `how107.js` checks it.
 - v106: **the seat picker on every drop-down of people**, larger (20 a page, NEXT 20), people with a job last, SORT / SHOW, a job tag in every box (La Cattedrale red, Bone 17 purple, holdings blue, No Job Listed); Hire baggers no longer leaves an empty screen; four portrait styles mocked up.
 
 ## Underworld

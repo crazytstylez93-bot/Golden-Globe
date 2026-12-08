@@ -31075,7 +31075,7 @@ function para102(v){if(!v||v.id==="v-map")return;v.querySelectorAll(PARA102).for
 	p.classList.add("h102");p.after(w);});}
 
 /* ---------- 8. a button that cannot work never looks like it can ---------- */
-function lock102(root){if(!root)return;root.querySelectorAll(".pc82.lk [data-ask82]:not([disabled])").forEach(b=>{const w=b.closest(".pc82").querySelector(".pl82");b.disabled=true;b.classList.remove("rd62");b.dataset.tip="🔒 "+(w?w.textContent.replace(/^🔒\s*/,"").trim():"This cartel does not talk to us yet.");});}
+function lock102(root){if(!root)return;root.querySelectorAll(".pc82.lk [data-ask82]:not([disabled]):not(.dz107)").forEach(b=>{const w=b.closest(".pc82").querySelector(".pl82");b.disabled=true;b.classList.remove("rd62");b.dataset.tip="🔒 "+(w?w.textContent.replace(/^🔒\s*/,"").trim():"This cartel does not talk to us yet.");});}
 
 /* ---------- 9. golden rule 21: fill the space, make it readable ---------- */
 function grow102(v){if(!v||v.id==="v-map"||v.id==="v-menu")return;const K=[...v.children].filter(e=>e.offsetHeight&&!e.matches(".lc-header,.tb77,.bar71,.top71,template,script,style"));
@@ -31783,6 +31783,22 @@ function parse107(t){t=String(t||"").replace(/<[^>]+>/g," ");const N=[],add=(k,n
 	if(/hire them first|raid crews?|no free seat/i.test(t))add("crew");
 	if(/fronts are too small/i.test(t))add("legal");
 	if(/unlock this location|open the city|city (is )?(not )?open|talks first/i.test(t))add("city");
+	if(/ceo who holds|head of board/i.test(t))add("hold");
+	if(/deals? seen through|no contracts yet/i.test(t))add("deal");
+	if(/you have not met|you meet them at|not met yet/i.test(t))add("metp");
+	if(/designer drug/i.test(t))add("design");
+	if(/no wars? right now|start one with a frame/i.test(t))add("war");
+	if(/goals to go|sovereign world order/i.test(t))add("goals");
+	if(/step before|steps open in order/i.test(t))add("path");
+	if(/our own people|talk them into the business/i.test(t))add("join");
+	if(/front pages? yet/i.test(t))add("news");
+	if(/labs abroad/i.test(t)){add("farm");add("lab");}
+	if(/\bin Bone 17\b/i.test(t))add("crew");
+	if(/frozen|seized/i.test(t))add("lawyer");
+	if(/research points|\bRP\b/.test(t))add("rsch");if(/not discovered/i.test(t))add("design");
+	if(/free up|nobody here who can|nobody free/i.test(t))add("crew");
+	if(/take a trip|keep an HQ there/i.test(t))add("trip");
+	if(/someone can take the blame|nobody is inside/i.test(t))add("fall");
 	return N;}
 let HW107=null,LASTHW107=0,DOWN107=0;
 document.addEventListener("pointerdown",e=>{if(e.isTrusted)DOWN107=performance.now();},true);
@@ -31790,21 +31806,21 @@ function meter107(D,x,o){let h=null;try{h=D.have?D.have(o):null;}catch(e){}if(h=
 	return `<div class="mt107"><span>${f(h)}</span><div class="mb107"><i style="transform:scaleX(${(p/100).toFixed(3)})"></i></div><span>${f(x.n)}</span><b class="${p>=100?"g":""}">${p>=100?"✔ DONE":p+"%"}</b></div>`;}
 function card107(x,j,o){const D=NEED107[x.k];let h=null;try{h=D.have?D.have(o):null;}catch(e){}const f=D.fmt||(v=>num(Math.round(v)));
 	const head=Array.isArray(x.n)?`meet <b>${x.n.map(n=>esc(short22(n))).join("</b> or <b>")}</b>`:x.n!=null?(h!=null?`you have <b>${f(h)}</b> — you need <b>${f(x.n)}</b>`:`you need <b>${f(x.n)}</b>`):"";
-	return `<div class="nd107"><div class="nh107"><span class="ni107">${D.ic}</span><div><b>${esc(D.n)}</b><small>${head}</small></div><em>📍 ${esc(D.where)}</em></div>${meter107(D,x,o)}
-		<div class="ws107">${D.ways.map((w,i)=>`<div class="wy107" style="--d:${(i*0.07).toFixed(2)}s"><i>${w[0]}</i><b>${esc(w[1])}</b><p>${esc(w[2])}</p>${w[3]?`<small>📍 ${esc(ttl107(w[3],w[4]))}</small>`:""}${w[6]?`<u>${esc(w[6])}</u>`:""}<button class="btn62 g" data-wy107="${j}|${i}">GO ➜</button></div>`).join("")}</div></div>`;}
+	return `<div class="nd107"><div class="nh107"><span class="ni107">${D.ic}</span><div><b>${esc(D.n)}</b><small>${head}</small></div><em>📍 ${esc(x.where||D.where)}</em></div>${meter107(D,x,o)}
+		<div class="ws107">${(x.w||D.ways).map((w,i)=>`<div class="wy107" style="--d:${(i*0.07).toFixed(2)}s"><i>${w[0]}</i><b>${esc(w[1])}</b><p>${esc(w[2])}</p>${w[3]?`<small>📍 ${esc(ttl107(w[3],w[4]))}</small>`:""}${w[6]?`<u>${esc(w[6])}</u>`:""}<button class="btn62 g" data-wy107="${j}|${i}">GO ➜</button></div>`).join("")}</div></div>`;}
 function ttl107(t,s){const T={ops:"Operations",missions:"Missions",fin:"Finances",crew:"Family & Crew",under:"Underworld",logistics:"Logistics",map:"The map",circle:"The Circle",codex:"Codex"}[t]||t;let g="";try{const r=resolve26(t,s);if(r&&r[0]&&r[0]!==s)g=r[0]+" › ";}catch(e){}return T+(s?" › "+g+s:"");}
-function how107(reason,o){o=o||{};if(MAPWIN||!G)return false;let N=o.N||parse107(String(reason||"")+" "+(o.fix||""));if(o.who===ADRI107)N=N.filter(x=>x.k!=="intro");if(!N.length)return false;
+function how107(reason,o){o=o||{};if(MAPWIN||!G)return false;let N=o.N||parse107(String(reason||"")+" "+(o.fix||""));if(o.who===ADRI107)N=N.filter(x=>x.k!=="intro");if(!N.length&&!o.strict){const w=look107(reason);if(w.length)N=[{k:"look",n:null,w,where:w.where}];}if(!N.length)return false;
 	N.forEach(x=>{if(x.k==="wait"&&o.d0==null)o.d0=Math.floor(G.t);});HW107={reason,o,N};LASTHW107=performance.now();
-	const canTrack=N.every(x=>NEED107[x.k].ok)&&N.some(x=>x.n!=null||x.k==="intro"||x.k==="made"||NEED107[x.k].ok.length===0);
+	const canTrack=N.every(x=>NEED107[x.k].ok&&!x.w)&&N.some(x=>x.n!=null||x.k==="intro"||x.k==="made"||NEED107[x.k].ok.length===0);
 	const body=`<div class="hw107"><div class="rs107"><span class="lk107">🔒</span><div><b>${esc(o.act||"Not yet")}</b><p>${esc(String(reason).replace(/<[^>]+>/g,""))}</p>${o.fix?`<em>➜ ${esc(o.fix)}</em>`:""}</div></div>
 		${N.map((x,j)=>card107(x,j,o)).join("")}<p class="qt107">${esc(Q107[Math.floor(G.t+N.length)%Q107.length])}</p></div>`;
 	const tr=G.v107?G.v107.trk.length:0;
-	pop62("how107",{ic:"🗝️",kick:"NOT YET — HERE IS HOW",title:esc(o.act||NEED107[N[0].k].n),w:1240,cls:"hw107p",body,foot:`${canTrack?btn62("🎯 TRACK IT — TELL ME WHEN IT OPENS","gd62",null,"data-tk107=\"1\""):""}${tr?`<span class="tn107">🎯 ${tr} goal${tr===1?"":"s"} tracked</span>`:""}${btn62("Close","","hx107")}`});
+	pop62("how107",{ic:"🗝️",kick:"NOT YET — HERE IS HOW",title:esc(o.act&&o.act!=="Not yet"?o.act:NEED107[N[0].k].n),w:1240,cls:"hw107p",body,foot:`${canTrack?btn62("🎯 TRACK IT — TELL ME WHEN IT OPENS","gd62",null,"data-tk107=\"1\""):""}${tr?`<span class="tn107">🎯 ${tr} goal${tr===1?"":"s"} tracked</span>`:""}${btn62("Close","","hx107")}`});
 	const m=$("#modal");const x=m.querySelector("#hx107");if(x)x.onclick=()=>$("#alClose").click();
 	m.querySelectorAll("[data-wy107]").forEach(b=>b.onclick=()=>{const [j,i]=b.dataset.wy107.split("|").map(Number);go107(N[j],i,o);});
 	const tk=m.querySelector("[data-tk107]");if(tk)tk.onclick=()=>{track107();tk.disabled=true;tk.textContent="🎯 TRACKED";};
 	return true;}
-function go107(x,i,o){const D=NEED107[x.k],w=D&&D.ways[i];if(!w)return;
+function go107(x,i,o){const D=NEED107[x.k],w=D&&(x.w||D.ways)[i];if(!w)return;
 	const keep=String(w[7]||"").indexOf("back107")>=0;if(!keep){STK32.length=0;$("#modal").classList.remove("on");}
 	if(w[7]){const f=w[7](o,x);if(typeof f==="function"){f();}return;}
 	if(w[3]==="map"){try{showTab("map");}catch(e){}spot107("#mb106,#oval47","Pick a place here");return;}
@@ -31829,14 +31845,101 @@ function trackDaily107(){const V=G.v107;if(!V||!V.trk.length||MAPWIN)return;cons
 {const _b=bind40;bind40=function(n,W,K){const r=_b.apply(this,arguments);try{$$("#modal [data-a40]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.a40,s=st40(n,k,W,K);if(s[0]!=="r")return;
 	setTimeout(()=>how107(s[1],{act:(S40[k]?S40[k].ic+" "+S40[k].l:"This")+" — "+short22(n),fix:s[2],who:n,a40:k}),0);}));}catch(e){console.warn("v107 bind40",e);}return r;};}
 {const _t=toast;toast=function(t){const r=_t.apply(this,arguments);try{if(!MAPWIN&&!Q13&&typeof t==="string"&&performance.now()-DOWN107<V107.toastMs&&performance.now()-LASTHW107>900&&RX107.test(t)&&!/✔|done|saved|tracked/i.test(t)&&parse107(t).length)setTimeout(()=>how107(t,{act:"Not yet"}),0);}catch(e){}return r;};}
-function locks107(root){if(!root||MAPWIN)return;root.querySelectorAll(".lockbox:not([data-hw107])").forEach(L=>{L.dataset.hw107=1;const t=L.textContent.replace(/^🔒\s*/,"");if(!parse107(t).length)return;L.insertAdjacentHTML("beforeend",` <button class="btn62 gd62 hb107" data-how107="${esc(t)}">❓ HOW DO I GET THERE?</button>`);});
+function locks107(root){if(!root||MAPWIN)return;root.querySelectorAll(".lockbox:not([data-hw107])").forEach(L=>{L.dataset.hw107=1;const t=L.textContent.replace(/^🔒\s*/,"").replace(/\s+/g," ").trim();if(NOLK107.test(t)){L.dataset.ok107=1;return;}L.insertAdjacentHTML("beforeend",` <button class="btn62 gd62 hb107" data-how107="${esc(t)}">❓ HOW DO I GET THERE?</button>`);});
 	root.querySelectorAll("button:disabled[data-tip]:not(.dz107)").forEach(b=>{const t=b.dataset.tip||"";if(!RX107.test(t)||!parse107(t).length)return;b.disabled=false;b.classList.add("dz107");b.setAttribute("aria-disabled","true");b.dataset.how107=t;});}
-addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-how107]");if(!b||e.button)return;e.stopPropagation();e.preventDefault();how107(b.dataset.how107,{act:(b.textContent||"").replace(/❓ HOW( DO I GET THERE\?)?/,"").trim().slice(0,60)||"Not yet"});},true);
+addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-how107]");if(!b||e.button)return;e.stopPropagation();e.preventDefault();const who=b.closest(".pop.pf40")&&typeof PFN107!=="undefined"?PFN107:"";how107(b.dataset.how107,{act:(b.textContent||"").replace(/❓ HOW( DO I GET THERE\?)?/,"").replace(/^🔒\s*/,"").trim().slice(0,60)||"Not yet",who:who||undefined});},true);
 {const _r=renderPage;renderPage=function(t){const r=_r.apply(this,arguments);try{locks107($("#v-"+(t==="missions"&&G.ui.tab==="circle"?"circle":t))||document.querySelector(".view.page.on"));}catch(e){}return r;};}
 try{new MutationObserver(()=>{const m=$("#modal");if(m&&m.classList.contains("on"))locks107(m);}).observe($("#modal"),{childList:true});}catch(e){}
 /* Adri himself needs no introduction from Adri */
 {const _m=canMeet;canMeet=function(n){if(n===ADRI107&&!G.met[n]&&(G.rep.respect||0)<3)return [0,"Adri sits with nobody below Respect 3 — earn Respect 3 first"];return _m.apply(this,arguments);};}
 function oath107(){return G.crew.filter(n=>n!=="Luis Virelli"&&!(G.made||{})[n]&&!["dead","in prison","in custody"].includes(crewStatus(n))).sort((a,b)=>v10LoyOf(b)-v10LoyOf(a))[0]||"";}
+/* v107b: ❓ HOW everywhere (the owner: "every tab, sub tab and pop up") — more kinds of need, a fallback that always finds a way, and every lock on a page or a popup */
+Object.assign(NEED107,{
+	hold:{ic:"🏛️",n:"A company with a Head",have:null,ok:null,where:"Operations › Business › Holdings",ways:[
+		["🏛️","Holdings","Found the holding (two co-founders), then seat a Head of Board for the branch.","ops","Holdings","[data-pk99],.pk99","the CEO"],
+		["🛒","The first company","The Catalogue: buy a front of that branch.","ops","Catalogue","[data-kc104]","the start"]]},
+	deal:{ic:"📒",n:"Deals seen through",have:null,ok:null,where:"Finances › The Plug › Deal Book",ways:[
+		["📒","The Deal Book","Take an offer and see it through to its end date.","fin","Deal Book",null,"one deal"],
+		["📦","The Plug","The first packages build the trust.","fin","The Plug",null,"trust"]]},
+	metp:{ic:"🍷",n:"Meet them out",have:null,ok:null,where:"Family & Crew › Social life",ways:[
+		["🍷","A night out","Host an activity: the guests are people you have met afterwards.","crew","Activities",".ac82:not([data-lk82])","guests"],
+		["🍝","The Sunday dinner","Guests at the family table bring friends.","crew","Dinner",null,"family"],
+		["⛪","Sunday Mass","Faces at church after the service.","crew","Church Mass",null,"the parish"]]},
+	design:{ic:"💎",n:"A designer drug",have:null,ok:null,where:"Operations › Farms & Labs › Research",ways:[
+		["🔬","Research","A research lab finds Queens Powder, Gold Rocks or Liquid Gold.","ops","Research",null,"the recipe"],
+		["⚗️","A lab","A lab to research in: the Catalogue.",null,null,null,"the lab",()=>{manage("ops","Catalogue");setTimeout(()=>{try{kindPop104("lab");}catch(e){}},250);}]]},
+	war:{ic:"⚔️",n:"A war",have:null,ok:null,where:"Underworld › Streets › Street War",ways:[
+		["🗡️","A framed raid","Raid one gang wearing another gang's colours: they go to war with each other.","missions","Raids","[data-t94]","a frame"],
+		["🧊","Turn cold","The meeting rooms: TURN COLD on an organisation.","under","The Table",".mv82,[data-mv82]","cold"]]},
+	goals:{ic:"🏆",n:"More goals",have:null,ok:null,where:"Missions › Goals",ways:[
+		["🏆","Goals","Every goal done brings the next stage closer.","missions","Goals",null,"goal by goal"],
+		["🧭","The Path","The Path's steps are the fastest goals.","missions","The Path",null,"the road"]]},
+	path:{ic:"🧭",n:"The step before",have:null,ok:null,where:"Missions › The Path",ways:[
+		["🧭","The step now","Do the Path's current step first; the next one opens after it.",null,null,null,"one at a time",()=>{let c=null;try{c=cur59();}catch(e){}if(c&&c.S)go59(c.S.t||c.S.n||"");else manage("missions","The Path");}],
+		["📖","Start here","The first steps, in order.","codex","Start here",".sc103c:not(.lk)","the order"]]},
+	join:{ic:"🤝",n:"One of ours",have:null,ok:null,where:"their page: ⚖️ Offer a seat",ways:[
+		["🤝","Bring them in","On their page: ⚖️ Offer a seat — or 🤝 CONVINCE in the seat picker.",null,null,null,"join us",o=>o&&o.who?back107('[data-a40="seat"],[data-a40="deal"]',"Offer a seat"):null],
+		["👥","Our own people","Boosts work at once on a man of ours.","crew","People",null,"our own"]]},
+	news:{ic:"📰",n:"Something worth printing",have:null,ok:null,where:"Codex › Front Pages",ways:[
+		["🗡️","A big job","A raid or a heist makes the papers.","missions","Raids","[data-t94]","the headline"],
+		["🗞️","The Press Room","Plant a story yourself.","fin","Press Room",null,"your story"]]},
+	fall:{ic:"🧍",n:"A fall guy",have:null,ok:null,where:"Finances › Cases",ways:[
+		["📁","Cases","A case that is too hot: someone of ours can take the blame.","fin","Cases",null,"the case"],
+		["⚖️","Lawyers","A lawyer first — a fall guy is the last card.","crew","Lawyers",null,"court"]]},
+	rsch:{ic:"🔬",n:"Research points",have:null,ok:null,where:"Operations › Farms & Labs › Research",ways:[
+		["⚗️","Set a lab to research","On the Labs page, switch a lab to RESEARCH: it earns points every month.","ops","Labs",null,"RP a month"],
+		["🔬","The research tree","Pick what the points go into next; each rank opens the one after.","ops","Research",null,"the order"],
+		["🏗️","Another lab","Two labs researching earn twice the points.",null,null,null,"twice as fast",()=>{manage("ops","Catalogue");setTimeout(()=>{try{kindPop104("lab");}catch(e){}},250);}]]},
+	trip:{ic:"✈️",n:"A trip abroad",have:null,ok:null,where:"Family & Crew › Social life › Trips",ways:[
+		["✈️","Book a trip","A family trip to the place: everyone who comes meets the people there.","crew","Trips",null,"the trip"],
+		["🏠","An HQ there","Keep a home in the country: Operations › Estate › HQ Market.","ops","Estate Market",null,"stay"]]},
+	look:{ic:"🧭",n:"Where to start",have:null,ok:null,where:"the ways below",ways:[]}});
+let PFN107="";{const _p=pf40;pf40=function(n){PFN107=n;return _p.apply(this,arguments);};}
+const TAB107={"Operations":"ops","Finances":"fin","Family & Crew":"crew","Missions":"missions","Underworld":"under","Logistics":"logistics","Codex":"codex","The Circle":"circle"};
+const STOP107=/^(No|Nothing|The|A|An|Reach|Opens|Needs|Need|Keep|When|Not|Only|First|Last|This|Next|Back|Our|Your|Every)$/;
+/* the fallback: the page the text names, the closest thing the search finds, the Path's next step, the search itself */
+function look107(t){t=String(t||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();const W=[];W.where="the ways below";
+	const re=/(Operations|Finances|Family & Crew|Missions|Underworld|Logistics|Codex|The Circle)((?:\s*›\s*[A-Z][\w&' ]*?)+)(?=[).,;:—]|\s*$)/g;let m;
+	while((m=re.exec(t))&&W.length<2){const sg=m[2].split("›").map(x=>x.trim()).filter(Boolean),sec=sg[sg.length-1],tab=TAB107[m[1]];if(tab&&sec){W.push(["📍","Go there",m[0].trim(),tab,sec,null,"the page"]);W.where=m[0].trim();}}
+	const Q=(t.match(/[A-Z][a-z']+(?: (?:&|of|the|[A-Z][a-z']+))*/g)||[]).map(x=>x.split(" ").filter(w=>!STOP107.test(w)).join(" ")).filter(x=>x.length>3).sort((a,b)=>b.length-a.length);
+	let R=null;for(const q of Q.slice(0,3)){try{R=find71q(q).find(r=>r.kind!=="Help")||null;}catch(e){}if(R)break;}
+	if(R)W.push([R.ic||"🔍",R.n,(R.sub||R.kind||"")+" — the closest thing to what is missing.",null,null,null,R.kind||"search",()=>{try{R.go();}catch(e){}}]);
+	W.push(["🧭","The Path's next step","When in doubt: the Path always knows the next thing that moves the family forward.","missions","The Path",null,"the road"]);
+	const qq=(Q[0]||"").slice(0,40);W.push(["🔍","Search for it","Press / anywhere and type what you are after.",null,null,null,"anything",()=>{try{find71();const q=$("#fq71");if(q&&qq){q.value=qq;q.dispatchEvent(new Event("input"));}}catch(e){}}]);
+	return W;}
+/* what is not a lock: arrows and page dots, a view switch, a button that undoes nothing, good news */
+const NOLK107=/^[\s◀▶▲▼‹›«»·…⏴⏵]*$|^(STAND DOWN|Last month|This month|🎯 TRACKED)\b|keep it that way|the rows (before|after)|locked — what opens them|hide the \d+ locked/i;
+const SKIP107=".pv96,.nx96,[data-pg106],[data-pv96],[data-nx96],.pg71 *,.pg77 *,.pg106 *,#find71 *,.hw107p *,#hl107b,[data-a40],[data-bp36],[data-lco62]";
+/* a reason for a lock that does not say one */
+const WHY107=[[".sc103c.lk","Do the step before first: the steps open in order."],["[data-ab95]","Not enough free people for this contract."],["#bgo46",e=>{const p=e.closest(".pop");const x=p&&p.querySelector(".bl46c span,.rq35.no");return x?x.textContent:"";}],
+	[".nd73.lock",e=>{const b=e.querySelector("b"),m=(e.textContent||"").match(/(\d[\d,]*)\s*\/\s*(\d[\d,]*)\s*RP/);return "Research: "+(b?b.textContent:"this")+" needs "+(m?m[2]:"more")+" research points — a lab set to research earns them, and the rank before must be done first.";}],
+	[".st77",e=>{const s=e.textContent||"",i=s.lastIndexOf("🔒");return i>=0?s.slice(i+2):"";}]];
+function why107(e){let t=e.dataset.tip||e.getAttribute("title")||"";
+	if(!t)for(const [sel,r] of WHY107){if(e.matches(sel)){t=typeof r==="function"?r(e):r;if(t)break;}}
+	if(!t){const s=e.textContent||"",i=s.lastIndexOf("🔒");if(i>=0)t=s.slice(i+2);}
+	if(!t&&e.matches("button")){const p=e.closest(".pop");const x=p&&p.querySelector(".rq35.no,.why,.no35");if(x)t=x.textContent;}
+	if(!t&&e.matches("button"))t="“"+(e.textContent||"").trim().slice(0,40)+"” is not ready yet.";
+	return String(t||"").replace(/\s+/g," ").trim();}
+function hook107(e){if(e.dataset.hw107||e.closest("[data-how107],[data-ok107]")||e.closest(".hw107p,#find71,#hl107b"))return;if(e.matches(SKIP107)){e.dataset.hw107=1;e.dataset.ok107=1;return;}if(e.querySelector("[data-how107]")){e.dataset.hw107=1;return;}
+	const txt=(e.textContent||"").replace(/\s+/g," ").trim(),t=why107(e);e.dataset.hw107=1;
+	if(NOLK107.test(txt)||(e.dataset.tip&&NOLK107.test(e.dataset.tip))||(!t&&!txt)||/^[\s🔒]*$|^[\s🔒]*\d+\s+\w+$/.test(t||txt)){e.dataset.ok107=1;return;}
+	const host=e.matches("button,a,i,.pill,.tile,.chip,.st77,.buy,.btn")?e:e.closest("button,a,.pill,.tile,.chip,.st77");
+	if(host&&!host.closest(".lockbox")){if(host.disabled){host.disabled=false;host.classList.add("dz107");host.setAttribute("aria-disabled","true");}host.dataset.how107=t||txt;host.dataset.hw107=1;host.classList.add("hw107x");return;}
+	const one=e.querySelectorAll("button");if(e.matches(".lk")&&one.length===1&&!one[0].closest("[data-how107]")){const b=one[0];b.dataset.how107=t||txt;b.dataset.hw107=1;b.classList.add("hw107x");return;}
+	e.insertAdjacentHTML("beforeend",` <button class="btn62 gd62 hb107 sm107" data-how107="${esc(t||txt)}">❓ HOW</button>`);}
+function lockAll107(root){if(!root||MAPWIN)return;
+	root.querySelectorAll(".small,.st77,.pill,.tile,.buy,.btn,button,li,td,p,span,b").forEach(e=>{if(e.dataset.hw107)return;const s=(e.firstChild&&e.firstChild.nodeType===3?e.firstChild.textContent:e.firstElementChild&&e.firstElementChild.tagName==="I"?e.firstElementChild.textContent:"")||"";
+		if(/^\s*🔒/.test(s)||(e.matches(".st77,.tile,.pill")&&/🔒/.test(e.textContent||"")))hook107(e);});
+	root.querySelectorAll("button.dz107:disabled").forEach(b=>{b.disabled=false;});
+	root.querySelectorAll(".pill.lock").forEach(e=>{if(/not discovered|locked|needs?\b/i.test(e.textContent||""))hook107(e);});
+	root.querySelectorAll(".lk:not(.lk76):not(.lk107):not(.lk71):not(.lk26),.bs40.lock,button:disabled,button[aria-disabled=true]:not(.dz107),.lockbox").forEach(hook107);}
+/* a locked research node keeps its own window; the window gets the HOW */
+{const _n=lc56Node;lc56Node=function(k){const r=_n.apply(this,arguments);try{const m=$("#modal");const p=[...m.querySelectorAll("p")].find(x=>/^Locked —/.test(x.textContent||""));if(p&&!p.querySelector("[data-how107]")){const R=(()=>{try{return lc56Req(k);}catch(e){return {rp:"more"};}})();p.insertAdjacentHTML("beforeend",` <button class="btn62 gd62 hb107 sm107" data-how107="${esc("Research: "+lc56Title(k)+" needs "+R.rp+" research points — a lab set to research earns them, and the rank before must be done first.")}">❓ HOW</button>`);}}catch(e){}return r;};}
+{const _l=locks107;locks107=function(root){const r=_l.apply(this,arguments);try{lockAll107(root);}catch(e){console.warn("v107b locks",e);}return r;};}
+/* a page or a popup that redraws a part of itself gets its locks too */
+{let LQ=0;const run=()=>{LQ=0;try{const m=$("#modal");if(m&&m.classList.contains("on"))locks107(m);const v=document.querySelector(".view.page.on");if(v)locks107(v);}catch(e){}};
+	const q=()=>{if(!LQ)LQ=requestAnimationFrame(run);};
+	try{if(!MAPWIN){new MutationObserver(q).observe($("#modal"),{childList:true,subtree:true});document.querySelectorAll(".view.page").forEach(v=>new MutationObserver(q).observe(v,{childList:true,subtree:true}));}}catch(e){}}
 TUTOR["main|How do I get there"]="Since v107 every lock tells you how to open it. A red action on a person page, a button that says what is missing, a 🔒 box: a card opens with what you have and what you need, three or four ways to get it, where each one is — GO ➜ takes you there and lights the spot with a gold ring. 🎯 TRACK IT tells you the day it opens.";
 /* ===== end v107 ===== */
 
@@ -34861,6 +34964,12 @@ body.rm103 .hl107,body.rm103 #hl107b span,body.rm103 .hw107 .lk107,body.rm103 .h
 #v-crew .pa26.lr100p:not(.b17p107)>.rg45b>.rgl45b>.tw26{flex:1 1 auto;display:flex;min-height:0}
 #v-crew .pa26.lr100p:not(.b17p107) .tw26>.lr107{flex:1 1 auto}
 #v-crew .pa26 .lr107 .lc107:not(.k-br) .hn26:not(.op){width:206px!important}
+/* v107b: HOW everywhere */
+.hb107.sm107{padding:2px 10px!important;font-size:12px!important;margin-left:6px;vertical-align:middle;min-height:0!important;line-height:1.35;background:linear-gradient(#f3d98a,#d7ae4f)!important;color:#2a1606!important;border:1px solid #fff0b8!important;font-weight:800!important;opacity:1!important;letter-spacing:.6px;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.hb107.sm107:hover{filter:brightness(1.12)}
+.hw107x{cursor:help!important}
+.hw107x.dz107,[data-how107].dz107{opacity:.78}
+i.lk.hw107x:hover,.st77.hw107x:hover,.rs77.hw107x:hover,.bs40.hw107x:hover{outline:2px solid #e6c46c;outline-offset:1px}
 /* end v107 css */
 
 

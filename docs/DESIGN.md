@@ -1006,3 +1006,10 @@ Four sub-tabs: Streets (one district at a time) · Who's Who (one roster) · Rel
 - **Sit-downs:** organisations left, four chairs filled by right in the middle, the chosen table right.
 - **Nothing is a dead end:** a blocked action explains what is missing, gives ways to get it and takes the player there with the thing lit (a gold pulse and a 👉 bubble); TRACK IT tells the day it opens.
 - **The seat picker opens on Everyone**, best fit first, jobs last.
+
+### v107b — ❓ HOW everywhere  [DECIDED 2026-12-08, Session 51]
+- **What is a lock:** a 🔒 box (`.lockbox`), an element whose text starts with 🔒, a 🔒 tile or chip, a `.pill.lock` that says locked / not discovered / needs, a `.lk` row, a boost slot `.bs40.lock`, every switched-off button. Each gets `data-how107` (the element itself when it is a button, a chip or a tile — a switched-off button is switched on as `.dz107`) or a small gold ❓ HOW after the line.
+- **What is not:** arrows and page dots, a view switch (This / Last month), a button that would undo nothing (STAND DOWN with nobody on guard), good news ("Keep it that way"), the Recruit's "N locked" fold, a bare 🔒 or a count — `data-ok107`.
+- **The reason:** the tip, the title, the text after 🔒, a known reason (`WHY107`: Start here's later steps, ASSIGN BEST, GIVE THE ORDER, a locked research node), the popup's red line, else "“X” is not ready yet."
+- **Kinds added:** hold (a company with a Head), deal (deals seen through), metp (people to meet out), design (a designer drug), war, goals, path (the step before), join (one of ours), news, fall (a fall guy), rsch (research points), trip (a trip abroad).
+- **The fallback** (`look107`) when no kind is read: the page the text names, the closest search hit, the Path's next step, the search.
