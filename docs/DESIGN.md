@@ -999,3 +999,10 @@ Four sub-tabs: Streets (one district at a time) · Who's Who (one roster) · Rel
 - **The job tag** in every box: the position and its own icon (the branch's building, the holding, the Organigram's line icon, the Bone 17 ladder), red La Cattedrale · purple Bone 17 · blue the holdings; "No Job Listed" dashed and plain. People with a job come last.
 - **No empty screen:** a dark layer with nothing on it brings the last window back or lifts.
 - **Portraits:** four styles mocked up in `docs/reference/mockups/v106/` (A La Luce, B La Banconota, C Il Manifesto, D L'Inchiostro); D with warm shadows (no dark sockets, no hollow cheeks). The owner picks.
+
+## v107 — the Organigram by tiers, the Bone 17 tree, Sit-downs, "how do I get there"  [DECIDED 2026-12-08, Session 51]
+- **The Organigram left to right:** Pope · Council · Capos (one per state or country) · Made men (four, ＋N) · Branches (four columns); − / ＋ between the tiers.
+- **Bone 17 the same way:** crown → commander → lieutenants → crews, hustler on top; WHERE on the left by region and city.
+- **Sit-downs:** organisations left, four chairs filled by right in the middle, the chosen table right.
+- **Nothing is a dead end:** a blocked action explains what is missing, gives ways to get it and takes the player there with the thing lit (a gold pulse and a 👉 bubble); TRACK IT tells the day it opens.
+- **The seat picker opens on Everyone**, best fit first, jobs last.

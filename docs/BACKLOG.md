@@ -24,6 +24,7 @@ For a new chat: one list per piece of the game, newest last. Details by version 
 - v91: **the city page** has a night plan (streets as lights, our buildings gold, locals as pins) and seven tabs (Control · Build · Officials · Jobs · Projects · Estates · People); the cities' headlines run on the ticker.
 - v98: heist and raid pins only on their own city or state map.
 
+- v107: **the Organigram by tiers** (Pope · Council · Capos per state · Made men · Branches, − / ＋), **the Bone 17 tree** (crown → commander → lieutenants → crews, by region and city), **Sit-downs** (list · four chairs · the table).
 - v106: **one map box** top left — the place row (🌍 The World or the path), the view row, the panel; the pinned district card inside the panel; filters four a row.
 
 ## The world (v91)
@@ -81,6 +82,7 @@ For a new chat: one list per piece of the game, newest last. Details by version 
 - v99b: a 🪑 beside every people drop-down (heist places, the Organigram, front jobs) and 🪑 ADD A GUARD BY NAME open the one seat picker.
 - v100: the seat picker stamps who is **ON THE JOB** (sorted last) and shows risk / escape per name; family and connections are 🟢 interested or 🟠 needs convincing → **🤝 CONVINCE** (talk, gift, promise); the blood oath needs no level; the **Organigram reads left to right**; failed asks come back after 21 days.
 
+- v107: **how do I get there** on every blocked action (what is missing, ways with GO ➜ and the thing lit, TRACK IT); the seat picker opens on **Everyone**.
 - v106: **the seat picker on every drop-down of people**, larger (20 a page, NEXT 20), people with a job last, SORT / SHOW, a job tag in every box (La Cattedrale red, Bone 17 purple, holdings blue, No Job Listed); Hire baggers no longer leaves an empty screen; four portrait styles mocked up.
 
 ## Underworld
