@@ -32765,8 +32765,7 @@ function people112(P){const out=[];try{const X=idx76();if(!X.re)return out;P.que
 function who112(n){try{const j=job110(n);if(j&&j.t&&!/^No job/.test(j.t))return j.t;}catch(e){}try{const c=CONTACTS.find(x=>x[0]===n);if(c)return String(c[3]||"a contact").split(/[,—]/)[0].trim();}catch(e){}
 	try{const f=FAMILY.find(x=>x[0]===n);if(f)return String(f[4]||"family").split(/[,—]/)[0].trim();}catch(e){}try{if(G.fam22.p[n])return "family";}catch(e){}return "";}
 /* ---------- building the poster ---------- */
-let CUR112=null,TR112=0;
-["pointerdown","keydown"].forEach(t=>document.addEventListener(t,e=>{if(e.isTrusted)TR112=Date.now();},true));
+let CUR112=null;
 function fit112(P){if(!P||!P.isConnected)return;P.style.removeProperty("zoom");const H=innerHeight*V112.fill,W=innerWidth-32;const h=P.scrollHeight,w=P.scrollWidth;
 	const z=Math.max(V112.min,Math.min(1,H/Math.max(1,h),W/Math.max(1,w)));if(z<.999){P.style.setProperty("zoom",z.toFixed(3),"important");P.style.setProperty("max-height",Math.round(H/z)+"px","important");}
 	else P.style.setProperty("max-height",Math.round(H)+"px","important");}
@@ -32825,7 +32824,7 @@ document.addEventListener("click",e=>{const j=e.target.closest&&e.target.closest
 {const _l=later111b;later111b=function(P){if(CUR112&&CUR112.P===P)CUR112.done=1;return _l.apply(this,arguments);};}
 /* an unanswered story is never lost: a player's Close that shut every card over it brings it back (its own ✕ still puts a candle story off) */
 {const m=$("#modal");if(m&&typeof MutationObserver!=="undefined")new MutationObserver(()=>{const C=CUR112;if(!C||C.done||C.busy||m.classList.contains("on"))return;
-	if(Date.now()-TR112>V112.trust){C.done=1;return;}/* closed by code (a test, a redraw): leave it */
+	if(Date.now()-ALL110>V112.trust){C.done=1;return;}/* only the player's own Close (v110 ALL110, a trusted click on a close control) brings it back; closed by code: leave it */
 	C.busy=1;setTimeout(()=>{C.busy=0;if(C.done||m.classList.contains("on")||CUR112!==C)return;C.done=1;
 		const keep=LATER111B;LATER111B=C.later;try{popup(C.o);}finally{LATER111B=keep;}},0);}).observe(m,{attributes:true,attributeFilter:["class"]});}
 /* the temptation and the Don's decision get their tag and colour too */

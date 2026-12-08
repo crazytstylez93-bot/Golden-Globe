@@ -15,7 +15,7 @@ T(await p.evaluate(()=>!!$("#modal.on .ask98")),"New game asks in a game popup")
 T(await p.evaluate(()=>/v9[89]|v1\d\d/.test(document.querySelector('#v-menu').textContent)),"the Menu shows the build (v98 or later)");
 /* 2. a story does not pull us to the map */
 await p.evaluate(()=>{showTab("fin");const ev=STORY.find(e=>e.id&&storyPlace(e));if(ev){G.story=G.story||{q:[],last:-99,done:{}};G.story.pend={id:ev.id,arg:null,dist:"sla",day:Math.floor(G.t)};storyBusy=false;storyOpen();}});await p.waitForTimeout(300);
-T(await p.evaluate(()=>G.ui.tab==="fin"),"a story opening by itself keeps the open tab");await p.evaluate(()=>{$("#modal").classList.remove("on");storyBusy=false;});
+T(await p.evaluate(()=>G.ui.tab==="fin"),"a story opening by itself keeps the open tab");await p.evaluate(()=>{$("#modal").classList.remove("on");storyBusy=false;if(G.story)G.story.pend=null;});await p.waitForTimeout(400);await p.evaluate(()=>{if($("#modal.on")){$("#modal").classList.remove("on");storyBusy=false;}});
 /* 3. time */
 T(await p.evaluate(()=>$("#bplay").textContent==="❚❚"),"the first time button is a pause");
 await p.click('#timectl [data-sp="4"]');T(await p.evaluate(()=>G.playing&&G.speed===4),"×4 starts the game at ×4");
