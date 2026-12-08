@@ -29,16 +29,16 @@ T(/living/.test(r.tip),"the counts are in the title's tip ("+r.tip.slice(0,40)+"
 await p.evaluate(()=>full81(1));await p.waitForTimeout(300);r=await p.evaluate(()=>$(".fy53 [data-fs81]").textContent);await p.evaluate(()=>full81(0));await p.waitForTimeout(200);
 T(r==="✕"&&await p.evaluate(()=>$(".fy53 [data-fs81]").textContent==="⛶"),"full screen is ⛶ / ✕");
 /* 3. the Organigram: a new game, then sixteen made men */
-const org=()=>p.evaluate(()=>{const pa=$("#v-crew .pa26"),lr=pa.querySelector(".lr100"),z=parseFloat(getComputedStyle(pa).zoom)||1,P=pa.getBoundingClientRect(),L=lr.getBoundingClientRect();
-	const hn=[...pa.querySelectorAll(".lr100 .ds100 .hn26")].map(e=>e.getBoundingClientRect()),C4=pa.querySelector(".lc100.c4").getBoundingClientRect();
-	const mm=pa.querySelectorAll(".c5 .opr26>.hn26").length,more=pa.querySelector("[data-mo101]"),cols=getComputedStyle(pa.querySelector(".c5 .opr26")||pa).gridTemplateColumns.split(" ").length;
-	const clip=[...pa.querySelectorAll(".lr100 .hn26")].filter(e=>{const B=e.getBoundingClientRect();return [...e.querySelectorAll(":scope>b,:scope>.nm26,:scope>.sb26,:scope>select")].some(k=>{const K=k.getBoundingClientRect();return K.height&&(K.bottom>B.bottom+2||K.top<B.top-2);});}).length;
-	return {z,fw:L.width/P.width,fh:L.height/P.height,hw:Math.min(...hn.map(h=>h.width)),hh:Math.min(...hn.map(h=>h.height)),c4:C4.width/L.width,mm,more:more?more.textContent:"",cols,clip,v:lr.classList.contains("v101")};});
+const org=()=>p.evaluate(()=>{const pa=$("#v-crew .pa26"),lr=pa.querySelector(".lr107"),z=parseFloat(getComputedStyle(pa).zoom)||1,P=pa.getBoundingClientRect(),L=lr.getBoundingClientRect();
+	const hn=[...pa.querySelectorAll(".lr107 .br107 .hn26")].map(e=>e.getBoundingClientRect()),LC=[...pa.querySelectorAll(".lr107>.lc107")],C4=LC[LC.length-1].getBoundingClientRect();
+	const mm=(LC[3]?LC[3].querySelectorAll(".hn26").length:0),more=pa.querySelector("[data-mo101]"),cols=1;
+	const clip=[...pa.querySelectorAll(".lr107 .hn26")].filter(e=>{const B=e.getBoundingClientRect();return [...e.querySelectorAll(":scope>b,:scope>.nm26,:scope>.sb26,:scope>select")].some(k=>{const K=k.getBoundingClientRect();return K.height&&(K.bottom>B.bottom+2||K.top<B.top-2);});}).length;
+	return {z,fw:L.width/P.width,fh:L.height/P.height,hw:Math.min(...hn.map(h=>h.width)),hh:Math.min(...hn.map(h=>h.height)),c4:C4.width/L.width,mm,more:more?more.textContent:"",cols,clip,v:!!lr};});
 await p.evaluate(()=>manage("crew","Organigram"));await p.waitForTimeout(700);r=await org();
 T(r.v&&r.fw>.93&&r.fh>.75,"a new game: the chart fills the panel ("+Math.round(r.fw*100)+"% wide, "+Math.round(r.fh*100)+"% high)");
-T(r.hw>=200&&r.hh>=85,"the branch seats are large ("+Math.round(r.hw)+"×"+Math.round(r.hh)+" px on screen)");T(r.c4>.38,"the branches take the widest column ("+Math.round(r.c4*100)+"%)");T(r.clip===0,"no seat cuts its text");
+T(r.hw>=200&&r.hh>=85,"the branch seats are large ("+Math.round(r.hw)+"×"+Math.round(r.hh)+" px on screen)");T(r.c4>.38,"the branches take the widest column (v107: "+Math.round(r.c4*100)+"%)");T(r.clip===0,"no seat cuts its text");
 await p.evaluate(()=>{G.cash+=1e7;for(let i=0;i<16;i++){const n=hand24("enforcer","sla");G.crewState[n]={st:"idle",until:0};v10Oath(n);}manage("crew","Organigram");});await p.waitForTimeout(800);r=await org();
-T(r.z>.8&&r.fw>.93,"sixteen made men: the chart keeps its size (zoom "+r.z.toFixed(2)+")");T(r.mm===9&&/7/.test(r.more)&&r.cols===2,"made men in two columns, nine and ＋7 ("+r.mm+", "+r.more+", "+r.cols+" cols)");
+T(r.z>.8&&r.fw>.93,"sixteen made men: the chart keeps its size (zoom "+r.z.toFixed(2)+")");T(r.mm<=4&&/\d/.test(r.more),"made men four at most, the rest ＋N (v107: "+r.mm+", "+r.more+", "+r.cols+" cols)");
 T(r.hw>=180,"the branch seats stay large ("+Math.round(r.hw)+" px)");
 await p.click("#v-crew [data-mo101]");await p.waitForTimeout(500);T(await p.evaluate(()=>G.ui.sec26["crew|La Cattedrale"]==="Made Men"),"＋N opens the Made Men page");
 await p.screenshot({path:'shots/v101_made.png'});

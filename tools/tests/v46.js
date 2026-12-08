@@ -99,7 +99,7 @@ ok(r.f&&r.gone,"a monthly fine, then banishment");
 await p.evaluate(()=>manage("missions","The Council"));await p.waitForTimeout(300);r=await p.evaluate(()=>({done:$$("#v-circle table tbody tr").length,sel:!!$("#cn46n")}));ok(r.sel&&r.done>=2,"Missions › The Council: bring a charge, the judgements");
 /* 8. sit-downs */
 await p.evaluate(()=>manage("missions","Sit-downs"));await p.waitForTimeout(400);
-r=await p.evaluate(()=>({t:$$("#v-circle .sd46").length,q:$$("#v-circle .st46s.q").length,sel:$$("#v-circle [data-ss46]").length}));ok(r.t>=3&&r.q>=4&&r.sel===4,"Sit-downs: an oval table per gang, ???? for unknown leaders, four chairs for us ("+r.t+" tables)");
+r=await p.evaluate(()=>({t:$$("#v-circle .sd46").length,q:$$("#v-circle .st46s.q").length,sel:$$("#v-circle .cc107 .cb107").length,ls:$$("#v-circle .so107").length}));console.log(JSON.stringify(r));ok(r.t>=1&&r.ls>=3&&r.q>=1&&r.sel===4,"Sit-downs (v107): the gangs in a list, the chosen oval table, ???? for unknown leaders, four chairs for us ("+r.ls+" in the list)");
 await p.screenshot({path:'shots/v46_sitdowns.png'});
 r=await p.evaluate(()=>{["Tony Russo","Sal Greco"].forEach((n,i)=>do46("side","g",i,n));const o=tables46().g.find(x=>sitSt46(x,"g")[0]==="g"&&lead46(x).some(y=>!known46(y))),before=lead46(o).filter(known46).length;V46.ambush=0;do46("sit",o.id);$("#modal").classList.remove("on");return {before,after:lead46(o).filter(known46).length,sd:G.v46.sd[o.id]!=null,again:sitSt46(o,"g")[0],n:o.n};});
 ok(r.after>r.before&&r.sd&&r.again==="r","a sit-down with the "+r.n+" reveals a face and waits 30 days ("+r.before+" → "+r.after+")");

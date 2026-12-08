@@ -30408,7 +30408,7 @@ function row98(x,kind,i){const tag={g:"🟢",o:"🟠",r:"🔴"}[x.c]||"⚪",fee=
 		<span class="ly98" data-tip="Loyalty (crew) or opinion of Luis (others)">❤️ ${x.loy}</span>${extra}
 		${kind==="rec"?`<button class="btn62" data-rf98="${esc(x.c.id)}" data-tip="Another face for this place: the next best recruit">🔄</button>`:""}<button class="btn62 ${x.c==="r"?"r":"g"}" data-pk98="${kind}|${i}">${x.c==="r"?"WON'T":kind==="rec"?"HIRE · PICK":"PICK"}</button></div>`;}
 function seat98(S,tab){G.ui.s98=Object.assign({t:"all",q:"",f:"all",skip:[]},(G.ui.s98&&G.ui.s98.id===S.id)?G.ui.s98:{},{id:S.id,role:S.role});const U=G.ui.s98;if(tab)U.t=tab;S.role=S.role||"any";
-	const L={fam:famL98(S),crew:crewL98(S),rec:recL98(S),con:conL98(S)};L.all=all107(L);/* v107: everyone first */let rows=L[U.t]||[];const q=norm98(U.q);if(q)rows=rows.filter(x=>norm98(x.n).includes(q));
+	const L={fam:famL98(S),crew:crewL98(S),rec:recL98(S),con:conL98(S)};L.all=all107(L,S);/* v107: everyone first */let rows=L[U.t]||[];const q=norm98(U.q);if(q)rows=rows.filter(x=>norm98(x.n).includes(q));
 	if(U.t==="con"&&U.f!=="all")rows=rows.filter(x=>U.f==="fr"?x.loy>=40:U.f==="am"?x.am>=3:U.f==="fit"?x.fit>=60:true);
 	const T=[["all","🌐 Everyone",L.all.length],["fam","👪 Family",L.fam.length],["crew","👥 Our people",L.crew.filter(x=>x.free).length],["rec","🎲 Recruits",L.rec.length],["con","🤝 Connections",L.con.length]];
 	const leg=U.t==="all"?`<span class="lg98">everyone — our people, family, recruits and connections: the best fit first, those with a job last</span>`:U.t==="fam"?`<span class="lg98">🟢 fits best · 🟠 already holds a position · 🔴 does not want it</span>`:U.t==="crew"?`<span class="lg98">best fit first · 🟠 busy</span>`:U.t==="rec"?`<span class="lg98">the ${V98.rec} best for this seat · 🔄 a new face · AUTO-FILL hires the best</span>`:`<span class="lg98">friends of the family: who wants it most and fits best first</span>`;
@@ -30957,7 +30957,7 @@ function int100(n,kind,x){if(kind==="crew"||kind==="rec")return 100;if(kind==="f
 function mark100(L,kind){L.forEach(x=>{const v=int100(x.n,kind,x);x.int100=v;x.c=v>=V100C.green?"g":"o";x.why=(conv100(x.n)?"convinced":v>=V100C.green?"interested":"needs convincing · "+v+"%")+(x.pos?" · "+x.pos:"");});return L;}
 {const _f=famL98;famL98=function(S){return mark100(_f.apply(this,arguments),"fam");};const _c=conL98;conL98=function(S){return mark100(_c.apply(this,arguments),"con");};}
 {const _r=row98;row98=function(x,kind,i){let h=_r.apply(this,arguments);try{if((kind==="fam"||kind==="con")&&x&&x.c==="o"&&!onJob100(x.n))h=h.replace(/<button class="btn62 [rg]" data-pk98="([^"]+)">[^<]*<\/button>/,'<button class="btn62 o cv100b" data-pk98="$1">🤝 CONVINCE</button>');}catch(e){}return h;};}
-{const _s=seat98;seat98=function(S,tab){const r=_s.apply(this,arguments);try{const U=G.ui.s98||{},lg=$("#modal .lg98");if(lg&&(U.t==="fam"||U.t==="con"))lg.innerHTML="🟢 interested — PICK seats them · 🟠 needs convincing — 🤝 CONVINCE: a talk, a gift or a promise "+ii("Interest comes from what they think of the life and of Luis (family) or how much they want a seat (connections). Convinced, they stay green for "+V100C.keep+" days. A promise is the strongest: the next ask they bring must be accepted and done, or the loyalty loss is doubled. [PROPOSED]");}catch(e){}return r;};}
+{const _s=seat98;seat98=function(S,tab){const r=_s.apply(this,arguments);try{const U=G.ui.s98||{},lg=$("#modal .lg98");if(lg&&(U.t==="fam"||U.t==="con"||U.t==="all"))lg.innerHTML=(U.t==="all"?"Everyone, the best fit first, those with a job last · family and connections: ":"")+"🟢 interested — PICK seats them · 🟠 needs convincing — 🤝 CONVINCE: a talk, a gift or a promise "+ii("Interest comes from what they think of the life and of Luis (family) or how much they want a seat (connections). Convinced, they stay green for "+V100C.keep+" days. A promise is the strongest: the next ask they bring must be accepted and done, or the loyalty loss is doubled. [PROPOSED]");}catch(e){}return r;};}
 {const _p=pick98;pick98=function(S,kind,x){if(!(S&&S.nj99&&kind==="fam")&&(kind==="fam"||kind==="con")&&x&&x.c==="o"&&!conv100(x.n)){cvPop100(S,kind,x);return;}return _p.apply(this,arguments);};}
 function cvWays100(n,kind,v){const L=sk32("Luis Virelli").cha||5,V=v100Fix().v100,cd=w=>{const d=V.no[n+"|"+w];return d!=null&&G.t-d<V100C.cd?Math.ceil(d+V100C.cd-G.t):0;},gc=kind==="fam"?V100C.giftF:V100C.giftC,op=V.pr[n]&&V.pr[n].st==="open";
 	return [{k:"talk",ic:"🗣️",n:"A talk",c:0,ch:clamp(v+V100C.talk+(L-5)*4,5,95),cd:cd("talk"),x:"Luis sits down with "+short22(n)+" and explains what the seat means. Free; Luis's charisma helps. Fails: try again in "+V100C.cd+" days."},
@@ -31533,10 +31533,16 @@ function v107Fix(){if(!G)return G;if(!G.v107||typeof G.v107!=="object")G.v107={m
 function log107(t){const V=G.v107;if(!V)return;V.log.unshift({d:Math.floor(G.t),t});V.log.length=Math.min(V.log.length,40);}
 
 /* ---------- 1. the seat picker: a first tab with everyone (family, our people, recruits, connections), best fit first, those with a job last ---------- */
-function all107(L){const seen=new Set(),out=[];[["crew",L.crew],["fam",L.fam],["con",L.con],["rec",L.rec]].forEach(([k,A])=>(A||[]).forEach(x=>{if(!x||!x.n||seen.has(x.n))return;seen.add(x.n);x.k107=k;out.push(x);}));
+function all107(L,S){const only=S&&S.only107&&S.only107.size?S.only107:null,seen=new Set(),out=[];if(only)seen.add("\u0000");[["crew",L.crew],["fam",L.fam],["con",L.con],["rec",L.rec]].forEach(([k,A])=>(A||[]).forEach(x=>{if(!x||!x.n||seen.has(x.n)||(only&&!only.has(x.n)))return;seen.add(x.n);x.k107=k;out.push(x);}));
 	return typeof srt106==="function"?srt106(out,"all"):out;}
 {const _w=wl106;wl106=function(x,k){return _w.call(this,x,k==="all"?(x&&x.k107)||k:k);};}
-{const _s=seat98;seat98=function(S,tab){if(!$("#modal.on .pop.st98"))tab="all";return _s.call(this,S,tab);};}
+{const _s=seat98;seat98=function(S,tab){if(!$("#modal.on .pop.st98")){tab="all";if(S&&!CUR107&&/^pk99:g\|/.test(String(S.id||""))){try{const C=gCand87b();CUR107=new Set([...C.crew,...C.pool.map(c=>c.n)]);}catch(e){}}if(S&&CUR107&&CUR107.size&&!S.only107)S.only107=CUR107;}CUR107=null;return _s.call(this,S,tab);};}
+/* a picker opened from a drop-down offers on Everyone only the people that seat accepts */
+let CUR107=null;
+function opts107(sel){const o=[...((sel&&sel.options)||[])].map(x=>x.value||"").filter(v=>v&&G.crewState&&(G.crewState[v]||(G.crew||[]).includes(v)||(G.fam22&&G.fam22.p&&G.fam22.p[v])));return o.length?new Set(o):null;}
+{const _p=pk99;pk99=function(sel,k){try{let N=null;if(k==="wh"){N=new Set(cands87().map(c=>c.n));}else if(k==="lm"||k==="hc"){N=new Set(Object.keys(G.made||{}).filter(n=>G.made[n]));}else N=opts107(sel);CUR107=N&&N.size?N:null;}catch(e){CUR107=null;}
+	try{return _p.apply(this,arguments);}finally{CUR107=null;}};
+ const _o=open106;open106=function(sel){try{CUR107=opts107(sel);}catch(e){CUR107=null;}try{return _o.apply(this,arguments);}finally{CUR107=null;}};}
 
 /* ---------- 2. the capos by state or country ---------- */
 function reg107(c){if(!c)return "";try{const x=typeof city90==="function"&&city90(c);if(x&&x.ctry)return x.ctry==="United States of America"?(x.prov||x.ctry):x.ctry;}catch(e){}return c;}
@@ -31550,6 +31556,7 @@ function capo107(S,i){const cur=capoOk43c(S.n)?S.n:"",R=regions107();if(S.c&&!R.
 	return frame26(cur,"Capo "+(S.c||"— a state"),S.c?"looks after "+S.c+": +"+Math.round(V43C.capoBoost*100)+"% in its cities":"pick a state or a country",
 		lzSel43c("data-cp43c",i,cur,"made")+`<select data-cpc43c="${i}" data-no106="1" onclick="event.stopPropagation()"><option value="">— a state or country —</option>${R.map(x=>`<option ${S.c===x?"selected":""}>${esc(x)}</option>`).join("")}</select>`);}
 
+{const _r=role45b;role45b=function(t){if(/^Capo (?!\d)\S/.test(String(t||""))&&ROLE45B.Capo)return ROLE45B.Capo;return _r.apply(this,arguments);};}
 /* ---------- 3. the Organigram by tiers, left to right: the Pope · the Council · the capos · the made men · the branches; − / ＋ between the tiers folds what follows ---------- */
 function gap107(i,key,open){return `<span class="gp107"><i></i><button class="tg107" data-tg107="${key}|${i}" data-tip="${open?"Fold everything to the right":"Open the next tiers again"}">${open?"−":"＋"}</button><i></i></span>`;}
 function cols107(cols,key){const f=(G.ui.of107||{})[key];let h="";for(let i=0;i<cols.length;i++){const [k,l,inner]=cols[i];h+=`<div class="lc107 k-${k}"><div class="lh107">${l}</div><div class="lb107">${inner}</div></div>`;
@@ -34847,6 +34854,13 @@ button.dz107{opacity:.62;filter:grayscale(.6);cursor:help!important}
 @keyframes pt107{50%{transform:translateX(5px)}}
 @media (prefers-reduced-motion:reduce){.hl107,#hl107b span,.hw107 .lk107,.hw107 .wy107,.hw107 .mb107 i{animation:none!important}}
 body.rm103 .hl107,body.rm103 #hl107b span,body.rm103 .hw107 .lk107,body.rm103 .hw107 .wy107{animation:none!important}
+/* the tiers fill the panel's height (the panel is stretched to the page bottom by v81) */
+#v-crew .pa26.lr100p:not(.b17p107){display:flex;flex-direction:column}
+#v-crew .pa26.lr100p:not(.b17p107)>.rg45b{flex:1 1 auto;display:flex!important;align-items:stretch!important;min-height:0}
+#v-crew .pa26.lr100p:not(.b17p107)>.rg45b>.rgl45b{flex:1 1 auto;align-self:stretch;height:auto!important;display:flex;flex-direction:column;min-height:0}
+#v-crew .pa26.lr100p:not(.b17p107)>.rg45b>.rgl45b>.tw26{flex:1 1 auto;display:flex;min-height:0}
+#v-crew .pa26.lr100p:not(.b17p107) .tw26>.lr107{flex:1 1 auto}
+#v-crew .pa26 .lr107 .lc107:not(.k-br) .hn26:not(.op){width:206px!important}
 /* end v107 css */
 
 

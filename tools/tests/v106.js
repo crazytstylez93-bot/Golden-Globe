@@ -8,7 +8,7 @@ p.on('pageerror',e=>errs.push(e.message+" @"+(e.stack||"").split("\n")[1]));
 await p.goto('file:///'+require('path').resolve(__dirname,'../../GOLDEN_GLOBE.html'));await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(900);
 await p.click('#modal .ch').catch(()=>{});await p.waitForTimeout(300);
 await p.evaluate(()=>{pause();save=function(){};storyShow=function(){};showDinner33=function(){};showFeast35=function(){};if(typeof dec68==="function")dec68=function(){};G.cash=5e7;G.dirty=5e7;});
-let r=await p.evaluate(()=>BUILD_ID);T(/^v106/.test(r),"BUILD_ID "+r);
+let r=await p.evaluate(()=>BUILD_ID);T(/^v10[6-9]/.test(r),"BUILD_ID "+r);
 /* 1. the map box */
 r=await p.evaluate(async()=>{const w=t=>new Promise(r=>setTimeout(r,t||200));showTab("map");ladGo53(0);await w(500);const B=$("#mb106"),o={};o.box=!!B&&B.getClientRects().length>0;
 	o.in=["#oval47","#layers","#dpanel"].every(q=>{const x=$(q);return x&&x.parentNode===B;});o.world=/The World/.test($("#bc104").textContent)&&!$("#bc104").hidden;
