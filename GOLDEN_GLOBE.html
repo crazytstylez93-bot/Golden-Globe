@@ -4967,7 +4967,7 @@ resolveMission=function(m){const before=G.reports.length;_resolveMission3(m);con
 function cnt(k){return (G.cnt||{})[k]||0;}
 const LA_OWN=()=>(G.own||[]).filter(o=>GEO.dist[o.dist]);
 function gangCount(){const o=LA_OWN();return {s:o.filter(x=>x.k==="safe").length,t:o.filter(x=>x.k==="trap").length,f:o.filter(x=>x.k==="front").length};}
-function cartelPow(){return (G.own||[]).filter(o=>["hq","warehouse","lab","farm"].includes(o.k)).reduce((s,o)=>s+(o.pw||0),0);}
+function cartelPow(){return (G.own||[]).filter(o=>["hq","warehouse","wh","lab","farm"].includes(o.k)).reduce((s,o)=>s+(o.pw||0),0);}
 function abroadOwn(){return (G.own||[]).filter(o=>!GEO.dist[o.dist]&&REGIONS.some(r=>r.id===o.dist));}
 function contsWithBuildings(){return new Set(abroadOwn().map(o=>(findPlace(o.dist)||{}).cont).filter(Boolean)).size;}
 function nStates(){return Object.keys(G.states||{}).length+1;}
@@ -5262,7 +5262,7 @@ storyShow=function(ev,arg){
 	G.story.last=Math.floor(G.t);
 	const dist=storyPlace(ev), where=dist?dn37(dist):arg&&arg.city?arg.city:"the city";
 	G.story.pend={id:ev.id,arg,dist,day:Math.floor(G.t)};
-	alert({ic:"🕯️",imp:1,cat:"story",title:"A story waits in "+where,lines:[`“${typeof ev.title==="function"?ev.title(arg):ev.title}”. Click this tile or the candle on the map. It opens by itself in 2 days.`]});
+	alert({ic:"🕯️",imp:1,cat:"story",title:"A story waits in "+where,lines:[`“${typeof ev.title==="function"?ev.title(arg):ev.title}”. Click this tile or the candle on the map. It waits until you open it.`]});
 	G.alerts[G.alerts.length-1].story=1; drawWeather(true); renderAlerts();
 };
 function storyOpen(){
@@ -5378,7 +5378,7 @@ const HEAD = {
 };
 function paperFor(ev,c,arg){
 	if(ev.id==="tierup"){const T=LADDER[arg];paper(arg<5?"WHO IS BONE 17?":arg<10?"A NEW CARTEL NAME IN CALIFORNIA":"INTERPOL: 'AN ORGANISATION WITHOUT A FACE'",`Sources describe a group calling itself "${T.n}".`);return;}
-	if(ev.id==="citystep"&&[2,5,9].includes(arg.step)&&c.k>="c"){paper(CITY_STEPS[arg.step].paper[0].replace("{city}",arg.city.toUpperCase()),CITY_STEPS[arg.step].paper[1],arg.city);return;}
+	if(ev.id==="citystep"&&[2,4,6].includes(arg.step)&&c.k>="c"){paper(CITY_STEPS[arg.step].paper[0].replace("{city}",arg.city.toUpperCase()),CITY_STEPS[arg.step].paper[1],arg.city);return;}
 	const H=HEAD[ev.id]; if(H&&H[c.k]) paper(H[c.k][0],H[c.k][1]);
 }
 const _alert3=alert;
@@ -5402,8 +5402,8 @@ const CITY_STEPS = [
 function cityInfo(arg){const h=HUBS.find(x=>x.city===arg.city)||{gangs:[]},g=(h.gangs||[])[0];return {city:arg.city,state:arg.state,gang:g?(Array.isArray(g)?g[0]:g):"the local crews",border:BORDER_STATES.includes(arg.state)};}
 function cityChainStart(state){
 	const h=HUBS.filter(x=>x.state===state)[0]; if(!h) return; G.cityOps=G.cityOps||{}; if(G.cityOps[h.city]) return;
-	G.cityOps[h.city]={state,step:0,inc:0,pw:0,start:Math.floor(G.t)}; storyQueue("citystep",2,{city:h.city,state,step:0});
-	alert({ic:"🗺️",imp:1,cat:"story",title:"A new city: "+h.city,lines:[`${h.city} is the way into ${state}. A 10-step story starts there (Operations › Expansion; a candle marks it on the US map).`]});
+	G.cityOps[h.city]={state,step:0,inc:0,pw:0,start:Math.floor(G.t)}; storyQueue("citystep",0,{city:h.city,state,step:0});
+	alert({ic:"🗺️",imp:1,cat:"story",title:"A new city: "+h.city,lines:[`${h.city} is the way into ${state}. A 7-step story starts there; each poster comes when its Master Plan moves (a candle marks it on the US map).`]});
 }
 const _unlockState2=unlockState;
 unlockState=function(s){const was=stateOpen(s);_unlockState2(s);if(!was&&stateOpen(s))cityChainStart(s);};
@@ -5420,9 +5420,9 @@ function cityMonthly(day){if(dateOf(day).d!==1||day<1)return;const tot=Object.va
 const _drawLevel3=drawLevel;
 drawLevel=function(){_drawLevel3();if(G.ui.level!=="usa")return;const s=$("#map2");let h="";
 	Object.entries(G.cityOps||{}).forEach(([city,C])=>{const t=GEO_WU.usa.states.find(x=>x.name===C.state);if(!t)return;const p=stateCenter(t);
-		h+=`<g class="candle" data-city="${esc(city)}" transform="translate(${p[0]+10},${p[1]-14})">${C.step<10?`<g>${anim(`<animateTransform attributeName="transform" type="scale" values="1;1.3;1" dur="1.6s" repeatCount="indefinite"/>`)}<circle r="10" fill="#e6c46c" opacity=".25"/></g>`:""}<circle r="7" fill="#2a1406" stroke="#e6c46c"/><text y="4" font-size="9" text-anchor="middle">${C.step<10?"🕯️":"🏛️"}</text><text x="10" y="4" font-size="9" fill="#f2d38a" style="paint-order:stroke" stroke="#120c08" stroke-width="2">${esc(city)} ${C.step}/10</text></g>`;});
+		h+=`<g class="candle" data-city="${esc(city)}" transform="translate(${p[0]+10},${p[1]-14})">${C.step<CITY_STEPS.length?`<g>${anim(`<animateTransform attributeName="transform" type="scale" values="1;1.3;1" dur="1.6s" repeatCount="indefinite"/>`)}<circle r="10" fill="#e6c46c" opacity=".25"/></g>`:""}<circle r="7" fill="#2a1406" stroke="#e6c46c"/><text y="4" font-size="9" text-anchor="middle">${C.step<CITY_STEPS.length?"🕯️":"🏛️"}</text><text x="10" y="4" font-size="9" fill="#f2d38a" style="paint-order:stroke" stroke="#120c08" stroke-width="2">${esc(city)} ${C.step}/${CITY_STEPS.length}</text></g>`;});
 	s.insertAdjacentHTML("beforeend",h);
-	$$("#map2 [data-city]").forEach(n=>n.onclick=e=>{e.stopPropagation();const P=G.story&&G.story.pend;if(P&&P.id==="citystep"&&P.arg.city===n.dataset.city)MAPWIN?post(window.opener,{gg:"cmd",c:"story",a:[]}):storyOpen();else toast(n.dataset.city+": step "+G.cityOps[n.dataset.city].step+" of 10. The next step arrives as a story.");});};
+	$$("#map2 [data-city]").forEach(n=>n.onclick=e=>{e.stopPropagation();const P=G.story&&G.story.pend;if(P&&P.id==="citystep"&&P.arg.city===n.dataset.city)MAPWIN?post(window.opener,{gg:"cmd",c:"story",a:[]}):storyOpen();else toast(n.dataset.city+": step "+G.cityOps[n.dataset.city].step+" of "+CITY_STEPS.length+". The next poster comes when the city's Master Plan moves.");});};
 
 
 
@@ -12231,9 +12231,9 @@ const _rpf27=renderPage; renderPage=function(id){if(id!=="fin")return _rpf27(id)
 const _al27=alert; alert=function(o){const r=_al27(o);try{if(o&&!MAPWIN&&o.cat==="money"&&/ is open$/.test(o.title||"")&&G.proj){const nm=o.title.replace(/ is open$/,""),st=(G.proj.stakes||[]).find(s=>s.p&&s.p.name===nm),guests=st?Object.values(G.proj.contacts||{}).filter(c=>c.pid===st.p.id).map(c=>c.n).slice(0,3):[];
 	celebrate("RIBBON CUT");paper(`RIBBON CUT AT ${nm.toUpperCase()}`,guests.length?`${guests.join(", ")} cut the ribbon with a local businessman nobody photographed.`:"The city's newest landmark opens its doors.");}}catch(e){}return r;};
 /* ---------- Dossier: the story as a chapter book with wax seals ---------- */
-const CH27 = [["I","The Street",["clip","window","adri","price","wax","proxy"],"The opening: a clip, a brick through the window, Adri, the broker, Rook's tricks, a war by proxy."],["II","The Family",["nonna","angelo","paolo","cousin"],"Nonna notices, Angelo wants in, Paolo makes an offer, a cousin asks. Comes with money, buildings and respect."],
-	["III","The Law",["detective","feds"],"A detective sniffs, the feds open a file. Comes with heat (20) and federal heat (40)."],["IV","The Cathedral",["crypt"],"La Cattedrale is born in the crypt. Comes with your first HQ."],
-	["V","Beyond Los Angeles",["state1","abroad"],"A second state, a voice from abroad. Comes with expansion."],["VI","The Street Remembers",["renta","payback","tip","machete","destiny","war"],"Renta, payback, street talk, Machete, Destiny, a war at the pizzeria — they come when the street notices you."]];
+const CH27 = [["I","The Street",["clip","window","adri","price","wax","proxy"],"The opening: a clip, a brick through the window, Adri, the broker (the first kilo), Rook's tricks (Path chapter 2), a war by proxy (chapter 4)."],["II","The Family",["nonna","angelo","paolo","cousin"],"Nonna notices, Angelo wants in (Path chapter 2), Paolo makes an offer and a cousin asks (chapter 3). Comes with money, buildings and respect."],
+	["III","The Law",["detective","feds"],"A detective sniffs (Path chapter 3, heat 20), the feds open a file (chapter 5, federal heat 40)."],["IV","The Cathedral",["crypt"],"La Cattedrale is born in the crypt: Path chapter 6, The Crypt, with your first HQ."],
+	["V","Beyond Los Angeles",["state1","abroad"],"A voice from abroad (Path chapter 7, The Seed) and a second state (chapter 9)."],["VI","The Street Remembers",["renta","payback","tip","machete","destiny","war"],"Renta, payback and street talk (Path chapter 2), Machete, Destiny and a war at the pizzeria (chapter 3) — they come when the street notices you."]];
 addSec26("dossier","Story","Chapters",true);Object.assign(ICON26,{Chapters:"📖"});TILE26["dossier|Chapters"]=()=>[CH27.filter(c=>c[2].every(id=>((G.story&&G.story.done)||{})[id])).length+"/"+CH27.length];
 /* ---------- Codex: one search over everything ---------- */
 let CX27=null;
@@ -12781,11 +12781,11 @@ function cqStory29(Q){const C=(G.cityOps||{})[Q.c];return C?C.step:null;}
 function cqPage29(cont){const L=CQ29.filter(q=>q.cont===cont),sel=L.find(q=>q.c===G.ui.cq26);let h=head10("missions","Missions",`Conquest — ${CQC29[cont]}: the cities to take, the gangs that hold them, the cartel behind them.`);
 	const st=L.map(q=>cqSteps29(q).filter(s=>s[2]).length),done=st.filter(n=>n===5).length;
 	h+=sum10([card10("🏴","Cities here",L.length),card10("✅","Taken",done,done?"ok":""),card10("🔜","Under way",st.filter(n=>n&&n<5).length),card10("🏛️","HQ city",(L.find(q=>q.hq)||{}).c||"—"),card10("🌍","All cities",CQ29.length)]);
-	h+=DEFS25+`<h3>🏴 ${esc(CQC29[cont])} ${ii("Every city has five steps: first contact, a plug (the cartel behind its gangs), a house of your own (an HQ in the HQ city), the payroll, a name. A city with all five is yours. US hubs also show their 10-step city story, which starts when you open the state. [PROPOSED]")}</h3><div class="cqg26">${L.map((q,i)=>{const n=st[i],S=cqStory29(q);
-		return `<div class="cq26 ${sel===q?"on":""} ${n===5?"won":""}" data-cq29="${esc(q.c)}"><div class="cqh26"><b>${q.hq?"🏛️ ":""}${esc(q.c)}</b><span class="small">${esc(q.k==="United States of America"?q.st:q.k)}</span></div><div class="cqb26"><i style="transform:scaleX(${(n/5).toFixed(2)})"></i></div><span class="small">${n}/5 · ${esc(FAC[q.syn].n)}${S!=null?" · story "+S+"/10":""}</span></div>`;}).join("")}</div>`;
+	h+=DEFS25+`<h3>🏴 ${esc(CQC29[cont])} ${ii("Every city has five steps: first contact, a plug (the cartel behind its gangs), a house of your own (an HQ in the HQ city), the payroll, a name. A city with all five is yours. Every city with a building of ours also tells its 7-step city story: one poster for every step of its Master Plan. [PROPOSED]")}</h3><div class="cqg26">${L.map((q,i)=>{const n=st[i],S=cqStory29(q);
+		return `<div class="cq26 ${sel===q?"on":""} ${n===5?"won":""}" data-cq29="${esc(q.c)}"><div class="cqh26"><b>${q.hq?"🏛️ ":""}${esc(q.c)}</b><span class="small">${esc(q.k==="United States of America"?q.st:q.k)}</span></div><div class="cqb26"><i style="transform:scaleX(${(n/5).toFixed(2)})"></i></div><span class="small">${n}/5 · ${esc(FAC[q.syn].n)}${S!=null?" · story "+S+"/"+CITY_STEPS.length:""}</span></div>`;}).join("")}</div>`;
 	if(sel){const S=cqSteps29(sel),nx=S.find(s=>!s[2]),story=cqStory29(sel);h+=`<div class="fad25"><h3>${sel.hq?"🏛️ ":""}🏴 ${esc(sel.c)} <button class="btn gold" data-cqm29="${esc(sel.c)}">🗺️ ON THE MAP</button></h3><p class="small">The streets: ${esc(sel.g)}. Behind them: the <b>${esc(FAC[sel.syn].n)}</b> (relation ${relOf(sel.syn)}).${sel.hq?" The HQ city of "+esc(CQC29[sel.cont])+": a La Cattedrale HQ belongs here.":""}</p>
 		<div class="wy25">${S.map(s=>`<div class="wyb25 ${s[2]?"":"lk"}"><span class="wi25">${s[0]}</span><b>${s[1]}</b><span class="small">${s[2]?"✔ done":esc(s[3])}</span></div>`).join("")}</div>
-		${story!=null?`<p class="small">📜 City story: step ${story}/10${story<10?" — next: "+esc((CITY_STEPS[story]||{}).n||""):" — done"}.</p>`:sel.k==="United States of America"&&sel.c!=="Los Angeles"?`<p class="small">📜 City story: starts when you open ${esc(sel.st)} on the US map.</p>`:""}${nx?`<p class="small">▶ Next: ${esc(nx[1].toLowerCase())} — ${esc(nx[3])}.</p>`:`<p class="ok">${esc(sel.c)} is yours.</p>`}</div>`;}return h;}
+		${story!=null?`<p class="small">📜 City story: step ${story}/${CITY_STEPS.length}${story<CITY_STEPS.length?" — next: "+esc((CITY_STEPS[story]||{}).n||""):" — done"}.</p>`:sel.k==="United States of America"&&sel.c!=="Los Angeles"?`<p class="small">📜 City story: starts when you open ${esc(sel.st)} on the US map.</p>`:""}${nx?`<p class="small">▶ Next: ${esc(nx[1].toLowerCase())} — ${esc(nx[3])}.</p>`:`<p class="ok">${esc(sel.c)} is yours.</p>`}</div>`;}return h;}
 (()=>{const M=MERGE26.missions;if(!M||M.some(m=>m[0]==="Conquest"))return;const secs=Object.keys(CQC29).map(k=>"Conquest · "+CQC29[k]);const gi=M.findIndex(m=>m[0]==="Goals");M.splice(gi>=0?gi+1:1,0,["Conquest",[]]);SUBS.missions=M.map(m=>m[0]);
 	secs.forEach((s,i)=>{const cont=Object.keys(CQC29)[i];addSec26("missions","Conquest",s);extPage26("missions",s,()=>cqPage29(cont),()=>{$$("[data-cq29]").forEach(b=>b.onclick=()=>{G.ui.cq26=G.ui.cq26===b.dataset.cq29?"":b.dataset.cq29;renderPage("missions");});
 		$$("[data-cqm29]").forEach(b=>b.onclick=()=>{const q=CQ29.find(x=>x.c===b.dataset.cqm29);if(!q)return;if(q.c==="Los Angeles")go23("city");else if(q.k==="United States of America")go23("state:"+q.st);else go23("ctry:"+q.k);});});
@@ -24035,7 +24035,7 @@ TUTOR["missions|Master Plans"]="A master plan is a road of steps; a step is a li
 function pgT78(id){const ev=STORY.find(e=>e.id===id);let t=id;try{t=ev?(typeof ev.title==="function"?ev.title({}):ev.title):id;}catch(e){}return t||id;}
 function pgP78(id){const D=(G.story&&G.story.done)||{},H=CHH43C[id]||["It comes when the story calls for it.",null];let p=D[id]?1:0;if(!D[id]&&H[1]){try{const v=H[1]();p=clamp(v[0]/v[1],0,1);}catch(e){}}return {d:D[id],h:H[0],has:!!H[1],p};}
 function chRw78(i,full){const V=G.v78,due=has78("ch:"+i);return `<div class="rw78c ${due?"du":V.ch[i]?"c":""}"><span>🎁 ${esc(chTxt78(i))}</span>${due?`<button class="btn g78b" data-c78="ch:${i}">🎁 COLLECT</button>`:V.ch[i]?`<span class="ok78">✔ ${V.ch[i]===2?"Sealed before rewards came":"Collected"}</span>`:`<em>pays when the chapter is sealed</em>`}</div>`;}
-const EX78="The story of Luis is told in scenes that pop up while you play: the pages. Six chapters hold them. A page opens by itself when the game reaches what it waits for — the line under every page says what that is and how far you are. When every page of a chapter is read, the chapter is sealed and pays its reward.";
+const EX78="The story of Luis is told in scenes that pop up while you play: the pages. Six chapters hold them. A page arrives as a 🕯️ candle when the game reaches what it waits for, and opens only when you click it — the line under every page says what that is and how far you are. The big pages wait for their chapter on The Path. When every page of a chapter is read, the chapter is sealed and pays its reward.";
 TUTOR["missions|Chapters"]=TUTOR["dossier|Chapters"]=EX78+"\nA sealed chapter pays dirty money and respect: chapter I $20,000, each later chapter $20,000 more [PROPOSED]. ✔ is a page you have read, ▶ the page that comes next with how far it is, a number a page that waits behind it.";
 function chRaw78(i,noPush){const C=CH27[i];if(!C)return;const [no,n,ids,how]=C,D=(G.story&&G.story.done)||{},k=ids.filter(id=>D[id]).length,nx=ids.findIndex(id=>!D[id]);
 	const box=(id,j)=>{const q=pgP78(id);return `<div class="cs43c ${q.d?"done":j===nx?"part":""}"><span class="cn43c">${q.d?"✔":j+1}</span><b>${esc(pgT78(id))}</b><p>${esc(q.h)}</p><div class="cqb26"><i style="transform:scaleX(${q.p.toFixed(2)})"></i></div><span class="small">${q.d?"✅ read"+(typeof q.d==="number"&&q.d>1?" · "+fmtDate(q.d,1):""):j===nx?(q.has?"▶ next · "+Math.round(q.p*100)+"%":"▶ next"):"⏳ waits on the page before"}</span></div>`;};
@@ -24248,7 +24248,7 @@ function cqRaw79(c,noPush){const q=CQ29.find(x=>x.c===c);if(!q)return;const S=cq
 	const m=pop62("cq79:"+c,{ic:q.hq?"🏛️":"🏴",kick:"CONQUEST · "+CQC29[q.cont].toUpperCase()+" · "+n+" / 5 STEPS"+(n===5?" · TAKEN":""),title:esc(q.c)+` <small class="sm79">${esc(q.k==="United States of America"?q.st:q.k)}</small>`,
 		body:`<p class="ex78p">The streets: ${esc(q.g)}. Behind them: the <b>${esc(FAC[q.syn].n)}</b> (relation ${relOf(q.syn)}).${q.hq?" The HQ city of "+esc(CQC29[q.cont])+": a La Cattedrale HQ belongs here.":""}</p>
 		<div class="wy25 wy79">${S.map(s=>`<div class="wyb25 ${s[2]?"dn79":"lk"}"><span class="wi25">${s[0]}</span><b>${s[1]}</b><span class="small">${s[2]?"✔ done":esc(s[3])}</span></div>`).join("")}</div>
-		${story!=null?li62({ic:"📜",t:"City story",s:"step "+story+" / 10"+(story<10?" — next: "+esc((CITY_STEPS[story]||{}).n||""):" — done"),w:story*10}):q.k==="United States of America"&&q.c!=="Los Angeles"?li62({ic:"📜",t:"City story",s:"starts when you open "+esc(q.st)+" on the US map"}):""}
+		${story!=null?li62({ic:"📜",t:"City story",s:"step "+story+" / "+CITY_STEPS.length+(story<CITY_STEPS.length?" — next: "+esc((CITY_STEPS[story]||{}).n||""):" — done"),w:Math.round(story/CITY_STEPS.length*100)}):q.k==="United States of America"&&q.c!=="Los Angeles"?li62({ic:"📜",t:"City story",s:"starts when you open "+esc(q.st)+" on the US map"}):""}
 		${nx?li62({ic:"▶",t:"Next: "+esc(nx[1]),s:esc(nx[3]),lv:"gold"}):li62({ic:"✔",t:esc(q.c)+" is yours.",lv:"green"})}`,
 		w:1040,cls:"cq79p",foot:btn62("🗺️ ON THE MAP","","cqm79")+"<span></span>"+btn62("Close","","cl79")},noPush);
 	const cl=$("#cl79");if(cl)cl.onclick=()=>$("#alClose").click();const mp=$("#cqm79");if(mp)mp.onclick=()=>{m.classList.remove("on");try{STK32.length=0;}catch(e){}if(q.c==="Los Angeles")go23("city");else if(q.k==="United States of America")go23("state:"+q.st);else go23("ctry:"+q.k);};}
@@ -32599,7 +32599,7 @@ let LATER111B=null;/* {ev,arg} while a queued story is being drawn */
 {const _sn=storyShowNow;storyShowNow=function(ev,arg){LATER111B={ev,arg};try{return _sn.apply(this,arguments);}finally{LATER111B=null;}};}
 {const _p=popup;popup=function(o){const r=_p.apply(this,arguments);try{const P=$("#modal > .pop");if(P&&o){P.dataset.s111b=o.id||"";if(LATER111B)P._later111b=LATER111B;}}catch(e){}return r;};}
 function later111b(P){const L=P._later111b,m=$("#modal");m.classList.remove("on");m.innerHTML="";if(!L||!L.ev)return;
-	try{storyShow(L.ev,L.arg);}catch(e){console.warn("v111b later",e);}toast("The story waits as a 🕯️ candle on the map. It opens by itself in 2 days.");}
+	try{storyShow(L.ev,L.arg);}catch(e){console.warn("v111b later",e);}toast("The story waits as a 🕯️ candle on the map until you open it.");}
 function kickArt111b(P,t){const tt=(t&&t.textContent||"").trim();if(P.classList.contains("plan")){for(const [r,k] of KTR111B)if(r.test(tt))return k;return "Missions · the plan";}
 	const id=P.dataset.s111b||"";for(const [r,k] of KST111B)if(r.test(id))return k;return P._later111b?"A story · choose how it goes":"The story · choose how it goes";}
 function art111b(){const m=$("#modal");if(!m||!m.classList.contains("on"))return;const P=m.querySelector(":scope > .pop");if(!P||P.classList.contains("p62"))return;
@@ -32699,7 +32699,7 @@ let REC112=null,DRY112=0;
 const in112=new Function("N",STUB112.map(n=>`try{N.${n}=${n};${n}=function(){return N.__r("${n}",N.${n},this,arguments);};}catch(e){delete N.${n};}`).join("")+"return N;");
 const out112=new Function("N",STUB112.map(n=>`try{if(Object.prototype.hasOwnProperty.call(N,"${n}"))${n}=N.${n};}catch(e){}`).join(""));
 function rec112(n,real,self,args){const N=REC112;
-	if(n==="paper"){N.paper=N.paper||String(args[0]||"");return;}
+	if(n==="paper"){N.hl112=N.hl112||String(args[0]||"");return;}/* v113 fix: N.paper holds the real function (in112) */
 	if(n==="payAny"||n==="pay17"){const x=+args[0]||0;N.pay=(N.pay||0)+Math.max(0,x);return real.apply(self,args);}
 	if(n==="alert"){try{G.alerts.push({id:"dry"+(G.alerts.length),lines:[],title:(args[0]||{}).title||"",born:Date.now()});}catch(e){}return;}
 	return undefined;}
@@ -32707,10 +32707,10 @@ function deepSet112(t,s){if(Array.isArray(t)&&Array.isArray(s)){for(let i=0;i<s.
 	Object.keys(t).forEach(k=>{if(!(k in s)){try{delete t[k];}catch(e){}}});
 	Object.keys(s).forEach(k=>{const a=t[k],b=s[k];if(a&&b&&typeof a==="object"&&typeof b==="object"&&Array.isArray(a)===Array.isArray(b))deepSet112(a,b);else{try{t[k]=b;}catch(e){}}});}
 function dry112(fx,u,js){const real=G,keep=Math.random;let g2;try{g2=JSON.parse(js);}catch(e){return null;}
-	const N={__r:rec112,pay:0,paper:null,err:null},prev=REC112;REC112=N;DRY112++;in112(N);Math.random=()=>u;G=g2;
+	const N={__r:rec112,pay:0,hl112:null,err:null},prev=REC112;REC112=N;DRY112++;in112(N);Math.random=()=>u;G=g2;
 	try{quiet13(()=>fx());}catch(e){N.err=String(e&&e.message||e);}finally{G=real;Math.random=keep;out112(N);DRY112--;REC112=prev;}
 	try{const now=JSON.stringify(G);if(now!==js){deepSet112(G,JSON.parse(js));}}catch(e){}/* a choice that touched a live object (a quest's own record) is put back */
-	return {b:snap112(g2),pay:N.pay,paper:N.paper,err:N.err};}
+	return {b:snap112(g2),pay:N.pay,paper:N.hl112,err:N.err};}
 /* a choice that asks for money shows its whole price, not what was left in the till */
 function cost112(C,pay){if(!(pay>0))return C;const out=C.filter(c=>!((c.ic==="💵"||c.ic==="🏦")&&c.g<0));out.unshift({ic:"💵",t:"Costs "+money(pay),g:-1,v:-pay,fmt:v=>"Costs "+money(Math.abs(v))});return out;}
 function name112(n){const m=/“([^”]+)”/.exec(String(n||""));return m?m[1]:first25(n);}
@@ -32835,6 +32835,390 @@ function tagBox112(){const m=$("#modal");if(!m||!m.classList.contains("on"))retu
 addEventListener("resize",()=>{const P=$("#modal.on > .pop.k112");if(P&&P.querySelector(".art"))fit112(P);});
 TUTOR["main|Story posters"]="Every story poster has a tag in its top-left corner: 📖 MAIN STORY (the road from the pizzerias to the cartel), 🏡 FAMILY, 🎯 QUEST, ⚠️ TROUBLE — and the boxes of 😈 TEMPTATION and 🎩 THE DON'S DECISION. Each kind has its own colours. Under every choice the chips show what it gives and what it costs: money, kilos, the five traits, your names, heat, people and organisations, spots and contacts. 🎲 means it can go more than one way (the odds in its tip); ⏳ and 📰 say where it leads. The seal's ring is the risk: green, gold, orange, red. A choice you cannot pay for is locked, with ❓ HOW. Click a face to open that person. After you choose, the receipt counts what you got and shows your goal now; 📖 THE STORY SO FAR lists every choice you made.";
 /* ===== end v112 ===== */
+/* ===== v113: the one road — the Path in twenty chapters and four acts, every Master Plan in seven steps, stories that wait for you =====
+   The owner, Session 57: one growing road. Bone 17 takes the street (Act I), La Cattedrale becomes the cartel (Act II), the states and the holdings (Act III),
+   the world (Act IV). Every chapter opens with a story poster that names the objective and offers an opportunity; its steps are real game actions
+   (crews, lieutenants, a commander, kilos dealt, a raid on a scouted spot, a heist of a size, research, seats on the Council); one step of each chapter is a
+   Master Plan step. The plans: Los Angeles 7 (Bone 17: corners, lieutenants, the Set Commander, the City Crown — no capo, no made men), La Cattedrale
+   Ascends 7 (the cartel: the Crypt, the Council, the made men, L'Alchimista's research lab, the Capo of California), every other city 7 (a harbour city
+   and a border city have their own middle). The city story has seven posters, one for every plan step: the next comes when the plan moves, never on a
+   clock. A waiting story never opens by itself. [PROPOSED numbers in V113] */
+"use strict";
+const V113={kg1:[2,4],kg3:[12,18],kg4:40,des8:10,des12:50,des16:200,cq:[2,5,10,20,35,50]}; // [PROPOSED]
+const DRUG113=["coke","heroin","meth","crack"],DES113=["qp","gr","lg"];
+function v113Fix(o){o=o||G;if(!o)return {kg:{m:"",cur:{},best:{},tot:{}},hs:{},gift:{},ch:-1,seq:0,log:[]};o.v113=o.v113||{};const V=o.v113;V.kg=V.kg||{m:"",cur:{},best:{},tot:{}};["cur","best","tot"].forEach(k=>V.kg[k]=V.kg[k]||{});
+	V.hs=V.hs||{};V.gift=V.gift||{};if(V.ch==null)V.ch=-1;V.seq=V.seq||0;V.log=V.log||[];return V;}
+function log113(t){try{const V=v113Fix();V.log.unshift({d:Math.floor(G.t),t});if(V.log.length>60)V.log.length=60;}catch(e){}}
+/* ---------- 1. the counters: kilos dealt by product and month, jobs by kind and size ---------- */
+function mk113(){try{const d=dateOf(Math.floor(G.t));return d.y+"-"+d.m;}catch(e){return String(Math.floor((G.t||0)/30.44));}}
+function addKg113(p,kg){kg=+kg||0;if(!p||kg<=0)return;const K=v113Fix().kg,m=mk113();if(K.m!==m){K.m=m;K.cur={};}
+	const add=(x,v)=>{K.cur[x]=Math.round(((K.cur[x]||0)+v)*10)/10;K.best[x]=Math.max(K.best[x]||0,K.cur[x]);K.tot[x]=Math.round(((K.tot[x]||0)+v)*10)/10;};
+	add(p,kg);add("all",kg);if(DES113.includes(p))add("des",kg);}
+function kgB113(p){const K=v113Fix().kg,m=mk113();return Math.max(K.best[p]||0,K.m===m?(K.cur[p]||0):0);}
+function kgT113(p){return v113Fix().kg.tot[p||"all"]||0;}
+{const _cw=crewWeek24;crewWeek24=function(day){const r=_cw.apply(this,arguments);try{if(!MAPWIN)((G.sc24&&G.sc24.crews)||[]).forEach(c=>{const L=(G.lines||[]).find(l=>l.id===c.line);if(L&&c.got25>0)addKg113(L.prod,c.got25);});}catch(e){console.warn("v113 kg",e);}return r;};}
+{const _r=run36;run36=function(o,first){const ok=_r.apply(this,arguments);try{if(ok&&o&&o.side!=="buy"&&!MAPWIN)addKg113(o.prod,o.kg);}catch(e){}return ok;};}
+function hsKey113(T){let k="h";try{k=kOf94(T);}catch(e){k=T&&T.raid?"r":T&&T.jail?"j":"h";}return k;}
+function hsAdd113(T,res){if(!T||!(res==="ok"||res==="esc"))return;const V=v113Fix().hs,k=hsKey113(T),s=T.s||0,add=x=>V[x]=(V[x]||0)+1;add(k+"|"+s);add(k+"|all");if(T.type)add("t|"+T.type);}
+{const _e=end92;end92=function(p,T,res){try{if(!MAPWIN)hsAdd113(T,res);}catch(e){}return _e.apply(this,arguments);};}
+function hs113(k){return v113Fix().hs[k]||0;}
+/* ---------- 2. small readings the steps share ---------- */
+const own113=k=>(G.own||[]).filter(o=>o.k===k).length;
+const crews113=()=>((G.sc24&&G.sc24.crews)||[]);
+const laCrews113=()=>crews113().filter(c=>GEO.dist[c.dist]);
+const lts113=()=>{try{return ltHave43c().size;}catch(e){return 0;}};
+const made113=()=>Object.keys(G.made||{}).length;
+const hc113=r=>{try{return v10HC(r)?1:0;}catch(e){return 0;}};
+const signed113=h=>{try{return signed35(h)?1:0;}catch(e){return 0;}};
+const disc113=()=>{try{return LC56_PRODUCTS.filter(([p])=>lc56Project(p,"discovery").done).length;}catch(e){return 0;}};
+const sig113=()=>{try{return LC56_PRODUCTS.filter(([p])=>lc56Project(p,"sig1").done).length;}catch(e){return 0;}};
+const resP113=()=>{try{return Math.max(0,...LC56_PRODUCTS.map(([p])=>{const K=lc56Keys(p);return Math.round(K.filter(k=>lc56Project(p,k).done).length/Math.max(1,K.length)*100);}));}catch(e){return 0;}};
+const rlab113=()=>{try{return (G.own||[]).filter(o=>o.k==="lab"&&lc56Mode(o)==="research"&&lc56People(o).length).length;}catch(e){return 0;}};
+const taken113=()=>{try{return CQ29.filter(q=>cqSteps29(q).every(s=>s[2])).length;}catch(e){return 0;}};
+const mpD113=(K,i)=>G.mp22&&G.mp22.done&&G.mp22.done[K+"|"+i]!=null?1:0;
+const plansFin113=()=>Object.entries(MP22).filter(([k,P])=>k.startsWith("c:")&&mpD113(k,P.steps.length-1)).length;
+const cartelB113=()=>(G.own||[]).filter(o=>["hq","wh","warehouse","lab","farm"].includes(o.k)).length;
+const capoOf113=r=>{try{return capos43c().some(s=>s.c===r)?1:0;}catch(e){return 0;}};
+const held113=()=>H35.filter(h=>signed113(h.id)).length;
+const synDeal113=()=>{try{const syn=Object.keys(FAC).filter(f=>FAC[f].kind==="syn");return ((G.v36&&G.v36.ord)||[]).some(o=>o.fac&&syn.includes(o.fac))||deal22(syn);}catch(e){return false;}};
+function drugOf113(ti){const r=frac(G.seed,"d113",ti);let p=DRUG113[Math.floor(r*DRUG113.length)];if(ti===3){const a=drugOf113(1);if(p===a)p=DRUG113[(DRUG113.indexOf(a)+1)%DRUG113.length];}return p;}
+function kgOf113(ti){const R=ti===1?V113.kg1:V113.kg3;return R[0]+Math.floor(frac(G.seed,"k113",ti)*(R[1]-R[0]+1));}
+const pn113=p=>(PRODUCTS.find(x=>x.id===p)||{n:p}).n;
+/* ---------- 3. the Path: twenty chapters, four acts ---------- */
+const go113={rec:()=>manage("crew","Recruiting"),trap:()=>manage("ops","Trap Houses"),safe:()=>manage("ops","Safe Houses"),cat:()=>manage("ops","Catalogue"),plug:()=>manage("fin","The Plug"),deal:()=>manage("fin","Deal Book"),
+	crews:()=>manage("crew","Street Crews"),lt:()=>manage("crew","Lieutenants"),tree:()=>manage("crew","Bone 17 Tree"),org:()=>manage("crew","Organigram"),made:()=>manage("crew","Made Men"),
+	raid:()=>manage("missions","Raids"),heist:()=>manage("missions","Heists"),law:()=>manage("fin","Bribes & Law"),wash:()=>manage("fin","Laundering"),map:()=>showTab("map"),
+	hold:()=>manage("ops","Holdings"),labs:()=>manage("ops","Labs"),res:()=>manage("ops","Research"),farm:()=>manage("ops","Farms"),conn:()=>manage("under","Connections"),cq:()=>manage("missions","Conquest"),
+	mp:K=>()=>{const k=K==="c:"?(Object.keys(MP22).find(x=>x.startsWith("c:")&&!mpD113(x,MP22[x].steps.length-1))||Object.keys(MP22).find(x=>x.startsWith("c:"))||"la"):K;G.ui.mp22=k;manage("missions","Master Plans");}};
+/* a step: [text, ()=>[have, need], reputation, go, how]; texts with {d} / {n} are filled from the seed by relabel113 */
+const S113=(t,f,r,go,how)=>{const g=[t,f,r||{}];g.go113=go;g.how113=how;g.t113=t;return g;};
+function mpStep113(K,i,name){return S113(`${K==="la"?"Master Plan Los Angeles":"La Cattedrale Ascends"}, step ${i+1}: ${name}`,()=>[mpD113(K,i),1],{respect:2},go113.mp(K),`Missions › Expansion › Master Plans: every line of the step must be in place — each line has its own GO. The step pays its reward when you collect it.`);}
+const LADDER113=[
+	{n:"Corner Crew",arc:"Bone 17 · Act I · The Street",ob:"Put a corner crew on a South LA corner and sell your first kilo.",steps:[
+		S113("Recruit 3 people into Bone 17",()=>[G.crew.length-1,3],{respect:1},go113.rec,"Family & Crew › Recruiting lists people from the neighbourhood. The first ones cost little; three are enough for a corner crew."),
+		S113("Buy a trap house",()=>[gangCount().t,1],{respect:1},go113.trap,"A trap house is where a crew sells from. Operations › Estate › Trap Houses — or RENT one: two months of rent down."),
+		S113("Get your first kilo into the stash",()=>[Math.min(1,DRUG113.concat(["fent"]).reduce((s,p)=>s+((G.stash||{})[p]||0),0)+kgT113()),1],{cred:1},go113.plug,"Vic's broker sells the first kilo (the story “The Broker's Price”), or take a telegram on Finances › The Plug."),
+		S113("Open a corner crew on your trap house",()=>[crews113().length,1],{respect:1},go113.crews,"Family & Crew › Bone 17 › Street Crews: pick the trap house, the men and the product. A crew needs product in the stash."),
+		S113("Sell your first kilo on the street",()=>[Math.min(1,kgT113()),1],{cred:2},go113.crews,"The crew sells from the stash every week. Keep a kilo in the stash: the first week's sales count.")]},
+	{n:"Block Hold",arc:"Bone 17 · Act I · The Street",ob:"Hold the block: a lieutenant, a raid on a rival spot, kilos every month.",steps:[
+		S113("Name a lieutenant for a trap house",()=>[lts113(),1],{respect:1},go113.lt,"Family & Crew › La Cattedrale › Lieutenants (or 🪑 on the Bone 17 Tree): a lieutenant answers for up to four crews and their trap house."),
+		S113("Scout a rival spot",()=>[W.locs.filter(L=>G.known[L.id]).length,1],{cred:1},go113.map,"Open the map, click a district next to yours and choose Scout in its panel. It costs a man a few days, no money."),
+		S113("Raid a rival spot",()=>[hs113("r|all")+cnt("ok_raid"),1],{cred:2,fear:1},go113.raid,"Missions › Jobs › Raids: a spot you scouted starts with its intel known. Pick it, ⚡ FILL THE REST, GO."),
+		S113("Buy a safe house",()=>[gangCount().s,1],{respect:1},go113.safe,"A safe house keeps the cash your vans bring in and hides your people. RENT one if the cash is short."),
+		S113("Deal {n1} kg of {d1} in one month",()=>[kgB113(drugOf113(1)),kgOf113(1)],{cred:2},go113.deal,"The street wants {d1} this season. Buy it on The Plug, put a crew on it, or sell it in the Deal Book. Your best month counts."),
+		mpStep113("la",0,"Friends First")]},
+	{n:"District Edge",arc:"Bone 17 · Act I · The Street",ob:"Push into a second district and wash the first money.",steps:[
+		S113("Corner crews in 2 districts of Los Angeles",()=>[new Set(laCrews113().map(c=>c.dist)).size,2],{respect:2},go113.crews,"Open a crew on a trap house in another district: buy or rent a trap house there first."),
+		S113("Buy a front business",()=>[gangCount().f,1],{image:3},go113.cat,"Operations › Business › Catalogue: a front (a barber shop, a statue shop, a funeral home) washes money and needs the Cultural Holdings' signature."),
+		S113("Launder $50,000",()=>[Math.round(G.launderedTotal||0),50000],{image:2},go113.wash,"Finances › The Books › Laundering: the pizzerias and the fronts wash dirty cash for a fee."),
+		S113("Reach 10% control of South Los Angeles",()=>[ctrl("sla"),10],{respect:2},go113.map,"Crews, trap houses and raids in South LA raise Bone 17's share of the district."),
+		S113("Put a local cop on the payroll",()=>[payN(b=>b.cat==="law"&&b.scope.startsWith("d:")),1],{respect:1},go113.law,"Finances › Law › Bribes & Law: a patrol officer of one of your districts is the cheapest friend there is."),
+		mpStep113("la",1,"Small Gangs, More Corners")]},
+	{n:"Power Play",arc:"Bone 17 · Act I · The Street",ob:"Two lieutenants, five crews, real weight — and the first heist.",steps:[
+		S113("Two lieutenants on the street",()=>[lts113(),2],{respect:2},go113.lt,"One lieutenant for every four crews: name a second on another trap house."),
+		S113("Five corner crews",()=>[crews113().length,5],{respect:2},go113.crews,"More trap houses, more crews. Each needs product every week."),
+		S113("Deal {n3} kg of {d3} in one month",()=>[kgB113(drugOf113(3)),kgOf113(3)],{cred:3},go113.deal,"This time the buyers ask for {d3}. Buy it in bulk, give it to two crews or sell it in the Deal Book. Your best month counts."),
+		S113("Hold 15% control in 3 districts",()=>[distsAbove(15),3],{fear:2},go113.map,"Crews in three districts, raids on their rivals' spots."),
+		S113("Pull off a small heist",()=>[hs113("h|1"),1],{cred:2},go113.heist,"Missions › Jobs › Heists: a small target, three or four men, a driver. Intel first, then GO."),
+		mpStep113("la",2,"Street-Level Protection")]},
+	{n:"Full City Lock",arc:"Bone 17 · Act I · The Street",ob:"One Set Commander over Los Angeles, eight crews, forty kilos a month.",steps:[
+		S113("Name the Set Commander of Los Angeles",()=>[(()=>{try{return cmd43c("Los Angeles")?1:0;}catch(e){return 0;}})(),1],{respect:3},go113.tree,"Family & Crew › Bone 17 › Bone 17 Tree: the commander sits over the lieutenants of the city."),
+		S113("Eight corner crews",()=>[crews113().length,8],{respect:2},go113.crews,"Eight crews on their trap houses, each with its lieutenant."),
+		S113("Reach 40% control of South Los Angeles",()=>[ctrl("sla"),40],{fear:3},go113.map,"South LA is home: crews, raids and the payroll there."),
+		S113("Own a station captain or a judge",()=>[payN(b=>["capt","judge","chief","da"].includes(b.role)),1],{respect:3},go113.law,"Finances › Law › Bribes & Law: a captain or a judge costs more, and covers more."),
+		S113("Deal {k4} kg in one month (any drug)",()=>[kgB113("all"),V113.kg4],{cred:3},go113.deal,"Every kilo the crews and the Deal Book sell counts. Your best month counts."),
+		mpStep113("la",3,"The Set Commander")]},
+	{n:"The Crypt",arc:"La Cattedrale · Act II · The Cartel",ob:"Found La Cattedrale: an HQ, the first chairs of the Council, made men.",steps:[
+		S113("Found the Virelli Administrative Trust",()=>[signed113("vat"),1],{respect:2},go113.hold,"Operations › Business › Holdings: two co-founders and a signature found the trust that owns the HQs."),
+		S113("Buy an HQ for La Cattedrale",()=>[own113("hq"),1],{respect:5},go113.cat,"An HQ is La Cattedrale's house: the Catalogue sells them (an Atelier is the smallest)."),
+		S113("Swear in two made men",()=>[made113(),2],{respect:3},go113.made,"Family & Crew › La Cattedrale › Made Men: a loyal man takes the blood oath."),
+		S113("Seat the Underboss",()=>[hc113("Underboss"),1],{respect:2},go113.org,"Family & Crew › La Cattedrale › Organigram: the Underboss is a made man."),
+		S113("Seat the Consigliere",()=>[hc113("Consigliere"),1],{respect:2},go113.org,"Family & Crew › La Cattedrale › Organigram: the Consigliere is a made man."),
+		mpStep113("ca",0,"The Crypt")]},
+	{n:"The Seed",arc:"La Cattedrale · Act II · The Cartel",ob:"A connection abroad offers land: a plantation, a warehouse, Il Vettore.",steps:[
+		S113("Get plantation land rights abroad",()=>[Object.keys(CONT_INFO).filter(c=>{try{return landRights(c);}catch(e){return false;}}).length,1],{respect:3},go113.conn,"Underworld › Connections: a continent's contact sells land rights."),
+		S113("Build a plantation",()=>[own113("farm"),1],{cred:2},go113.farm,"Operations › Farms & Labs › Farms: a plantation grows the leaf for Queens Powder."),
+		S113("Seat Il Vettore delle Origini",()=>[hc113("Il Vettore delle Origini"),1],{respect:2},go113.org,"The Organigram's chair for the plantations and the origin contracts."),
+		S113("Found Del Mare Import Group",()=>[signed113("dmi"),1],{image:2},go113.hold,"Operations › Business › Holdings: the import group owns the warehouses."),
+		S113("Own a warehouse",()=>[own113("wh")+own113("warehouse"),1],{respect:2},go113.cat,"A warehouse holds the bulk and feeds the labs and the trap houses."),
+		mpStep113("ca",1,"Dominican Seed")]},
+	{n:"The Alchemist",arc:"La Cattedrale · Act II · The Cartel",ob:"Our own drug: a research lab, a scientist, L'Alchimista and the first discovery.",steps:[
+		S113("Found Sangue Verde Agrotek",()=>[signed113("sva"),1],{image:2},go113.hold,"Operations › Business › Holdings: the agrotek owns the labs."),
+		S113("A research lab with a scientist in it",()=>[rlab113(),1],{cred:3},go113.labs,"Buy a lab, switch it to Research and put a scientist (science skill) on its staff or as its lead."),
+		S113("Seat L'Alchimista",()=>[hc113("L'Alchimista"),1],{respect:2},go113.org,"The Organigram's chair for the cooks and the formulas: a made man."),
+		S113("Discover a designer drug",()=>[disc113(),1],{cred:3},go113.res,"Operations › Farms & Labs › Research: Discovery is the first node of every product."),
+		mpStep113("ca",2,"The Alchemist"),
+		mpStep113("la",4,"Multi-District Power Play")]},
+	{n:"A Second State",arc:"La Cattedrale · Act II · The Cartel",ob:"California is not enough: a second state, a Capo over California, our drug on the street.",steps:[
+		S113("Open a second state",()=>[nStates(),2],{respect:5},go113.map,"The US map: a state opens when its connections are ready."),
+		S113("Seat the Capo of California",()=>[capoOf113("California"),1],{respect:3},go113.org,"The Organigram's capo seat for California: a capo answers for a state."),
+		S113("A corner crew outside Los Angeles",()=>[crews113().filter(c=>!GEO.dist[c.dist]).length,1],{respect:2},go113.crews,"A trap house in another city, then a crew on it."),
+		S113("Deal {k8} kg of our own drug in one month",()=>[kgB113("des"),V113.des8],{cred:3},go113.deal,"Queens Powder, Gold Rocks or Liquid Gold: our labs make it, the crews and the Deal Book sell it."),
+		mpStep113("ca",3,"California Roots")]},
+	{n:"State Cartel",arc:"La Cattedrale · Act II · The Cartel",ob:"Become the State Cartel: a state official, a rival cartel's depot, a governor.",steps:[
+		S113("Put a state official on the payroll",()=>[payN(b=>b.scope.startsWith("s:")&&b.rk>=3),1],{respect:3},go113.law,"Finances › Law › Bribes & Law: the state's officials."),
+		S113("Raid a rival cartel's depot",()=>[hs113("t|rdepot"),1],{fear:3},go113.raid,"Missions › Jobs › Raids: every cartel keeps a depot. Scout it, plan it, GO."),
+		S113("Pull off a medium heist",()=>[hs113("h|2"),1],{cred:3},go113.heist,"Missions › Jobs › Heists: a medium target needs more intel and a made man's crew."),
+		S113("Research half of one designer drug",()=>[resP113(),50],{cred:2},go113.res,"Operations › Farms & Labs › Research: one product, phase by phase."),
+		S113("Own a governor, attorney general or sheriff",()=>[payN(b=>["gov","ag","sheriff","ltgov"].includes(b.role)),1],{respect:5},go113.law,"The top of a state's payroll: Finances › Law › Bribes & Law, filtered by the state. A governor, the attorney general or a sheriff — any one counts."),
+		mpStep113("ca",4,"Cross-Sea Covenant"),
+		mpStep113("la",5,"The City Crown")]},
+	{n:"Multi-State",arc:"Global · Act III · The States",ob:"Three states, fifteen cartel buildings, a city of our own and the signature drug.",steps:[
+		S113("Open 3 states",()=>[nStates(),3],{respect:4},go113.map,"Open the next state on the US map: talks at its first hub (a contact, a sit-down) open it. Three states in all."),
+		S113("Own 15 cartel buildings",()=>[cartelB113(),15],{respect:4},go113.cat,"La Cattedrale's buildings count: HQs, warehouses, labs and plantations, here and abroad. Operations › Business › Catalogue lists them."),
+		S113("Finish a city's Master Plan",()=>[plansFin113(),1],{respect:3},go113.mp("c:"),"Missions › Expansion › Master Plans: every city where we own a building has a seven-step plan."),
+		S113("Our signature drug",()=>[sig113(),1],{cred:4},go113.res,"Research every node of one product; the Signature drug comes last."),
+		mpStep113("ca",5,"Shadow Routes")]},
+	{n:"National",arc:"Global · Act III · The States",ob:"Six states, a member of Congress, Los Angeles and California sealed.",steps:[
+		S113("Open 6 states",()=>[nStates(),6],{respect:5},go113.map,"Open more states on the US map: each opens with talks at its first hub. Six states in all."),
+		S113("Put a member of Congress on the payroll",()=>[payN(b=>b.role==="congress"||b.role==="senator"),1],{respect:5},go113.law,"Finances › Law › Bribes & Law: find the seat, approach the holder and keep paying. Material on them makes it cheaper."),
+		S113("Take 2 cities (Conquest)",()=>[taken113(),V113.cq[0]],{respect:3},go113.cq,"Missions › Expansion › Conquest: a city with all five steps is ours."),
+		mpStep113("la",6,"Bone 17 Rules Los Angeles"),
+		mpStep113("ca",6,"State Cartel Status")]},
+	{n:"Multi-National",arc:"Global · Act III · The States",ob:"Across the water: two continents, our drug in bulk, three capos, five holdings.",steps:[
+		S113("Connections on 2 continents",()=>[nConts(),2],{respect:5},go113.conn,"Underworld › Connections: meet the crews abroad and keep the relation warm; every continent with a connection counts."),
+		S113("Buildings on 1 continent abroad",()=>[contsWithBuildings(),1],{respect:5},go113.cat,"Build on a continent you have opened: the world map, a city there, BUILD HERE. One building abroad is enough."),
+		S113("Deal {k12} kg of our own drug in one month",()=>[kgB113("des"),V113.des12],{cred:4},go113.deal,"Our own designer drug sold in one month: the labs make it, the street crews and the Deal Book sell it. Kilos of the common drugs do not count."),
+		S113("Seat 3 capos",()=>[(()=>{try{return capos43c().length;}catch(e){return 0;}})(),3],{respect:4},go113.org,"A capo for every state or country we hold: ＋ on the Organigram adds a seat."),
+		S113("Found all five holdings",()=>[held113(),5],{image:4},go113.hold,"Operations › Business › Holdings: sign each holding's papers with two co-founders. All five count.")]},
+	{n:"Continental",arc:"Global · Act III · The States",ob:"Three continents, two hundred of power, the three designer drugs.",steps:[
+		S113("Buildings on 3 continents abroad",()=>[contsWithBuildings(),3],{respect:6},go113.cat,"Build abroad on more continents: the world map, a city you have opened, BUILD HERE. One building on a continent counts."),
+		S113("Cartel power 200⚡",()=>[cartelPow(),200],{respect:6},go113.cat,"HQs, warehouses, labs and plantations add power."),
+		S113("Discover all three designer drugs",()=>[disc113(),3],{cred:4},go113.res,"Operations › Farms & Labs › Research: a research lab with a scientist finishes Discovery for each of the three designer drugs."),
+		S113("Finish 3 cities' Master Plans",()=>[plansFin113(),3],{respect:4},go113.mp("c:"),"Missions › Expansion › Master Plans: a city's plan is finished when its seventh step is done — the city is ours.")]},
+	{n:"Global",arc:"Global · Act III · The States",ob:"Five continents, ten million washed, a large heist.",steps:[
+		S113("Connections on 5 continents",()=>[nConts(),5],{respect:8},go113.conn,"Underworld › Connections: meet the crews abroad and keep the relation warm; every continent with a connection counts."),
+		S113("Launder $10,000,000",()=>[Math.round(G.launderedTotal||0),1e7],{image:6},go113.wash,"Finances › The Books › Laundering: wash dirty money through the fronts and the holdings; every wash counts toward the total."),
+		S113("Pull off a large heist",()=>[hs113("h|3"),1],{cred:5},go113.heist,"Missions › Jobs › Heists: a large target needs a made man and seven to ten intel steps."),
+		S113("Take 5 cities (Conquest)",()=>[taken113(),V113.cq[1]],{respect:5},go113.cq,"Missions › Expansion › Conquest: a city is taken when all five of its conquest steps are done.")]},
+	{n:"Hyper-Cartel",arc:"Global · Act IV · The World",ob:"Forty cartel buildings, a general, ten cities.",steps:[
+		S113("Own 40 cartel buildings",()=>[cartelB113(),40],{respect:8},go113.cat,"La Cattedrale's buildings count: HQs, warehouses, labs and plantations, here and abroad. Operations › Business › Catalogue lists them."),
+		S113("Own a general or a navy captain",()=>[payN(b=>["general","navycpt"].includes(b.role)),1],{respect:6},go113.law,"Finances › Law › Bribes & Law: find the seat, approach the holder and keep paying. Material on them makes it cheaper."),
+		S113("Two signature drugs",()=>[sig113(),2],{cred:5},go113.res,"Operations › Farms & Labs › Research: take a second designer drug through every phase to its signature."),
+		S113("Take 10 cities (Conquest)",()=>[taken113(),V113.cq[2]],{respect:6},go113.cq,"Missions › Expansion › Conquest: a city is taken when all five of its conquest steps are done.")]},
+	{n:"Shadow Empire",arc:"Global · Act IV · The World",ob:"The federal bench, fifty million washed, two hundred kilos of our drug a month.",steps:[
+		S113("Own a federal judge or the FBI",()=>[payN(b=>["fedjudge","fbi","usatty"].includes(b.role)),1],{respect:8},go113.law,"Finances › Law › Bribes & Law: find the seat, approach the holder and keep paying. Material on them makes it cheaper."),
+		S113("Launder $50,000,000",()=>[Math.round(G.launderedTotal||0),5e7],{image:8},go113.wash,"Finances › The Books › Laundering: wash dirty money through the fronts and the holdings; every wash counts toward the total."),
+		S113("Deal {k16} kg of our own drug in one month",()=>[kgB113("des"),V113.des16],{cred:6},go113.deal,"Our own designer drug sold in one month: the labs make it, the street crews and the Deal Book sell it. Kilos of the common drugs do not count."),
+		S113("Finish 6 cities' Master Plans",()=>[plansFin113(),6],{respect:6},go113.mp("c:"),"Missions › Expansion › Master Plans: a city's plan is finished when its seventh step is done — the city is ours.")]},
+	{n:"Phantom State",arc:"Global · Act IV · The World",ob:"Ministers on three continents, twenty cities, the three signatures.",steps:[
+		S113("Ministers on the payroll on 3 continents",()=>[new Set(payB97().filter(b=>["minister","portmin"].includes(b.role)).map(b=>b.scope)).size,3],{respect:10},go113.law,"Finances › Law › Bribes & Law: the country officials."),
+		S113("Take 20 cities (Conquest)",()=>[taken113(),V113.cq[3]],{respect:8},go113.cq,"Missions › Expansion › Conquest: a city is taken when all five of its conquest steps are done."),
+		S113("Three signature drugs",()=>[sig113(),3],{cred:6},go113.res,"Operations › Farms & Labs › Research: take the third designer drug through every phase to its signature.")]},
+	{n:"Cartel Dominion",arc:"Global · Act IV · The World",ob:"Three hundred of power, five continents, thirty-five cities.",steps:[
+		S113("Cartel power 300⚡",()=>[cartelPow(),300],{respect:10},go113.cat,"Cartel power grows with every building of La Cattedrale and its upgrades: HQs, warehouses, labs and plantations, here and abroad."),
+		S113("Buildings on 5 continents abroad",()=>[contsWithBuildings(),5],{respect:10},go113.cat,"Build abroad on more continents: the world map, a city you have opened, BUILD HERE. One building on a continent counts."),
+		S113("Take 35 cities (Conquest)",()=>[taken113(),V113.cq[4]],{respect:8},go113.cq,"Missions › Expansion › Conquest: a city is taken when all five of its conquest steps are done.")]},
+	{n:"Sovereign World Order",arc:"Global · Act IV · The World",ob:"Every continent, five hundred of power, fifty cities.",steps:[
+		S113("Connections on all 6 continents",()=>[nConts(),6],{respect:15},go113.conn,"Underworld › Connections: meet the crews abroad and keep the relation warm; every continent with a connection counts."),
+		S113("Cartel power 500⚡",()=>[cartelPow(),500],{respect:15},go113.cat,"Cartel power grows with every building of La Cattedrale and its upgrades: HQs, warehouses, labs and plantations, here and abroad."),
+		S113("Take 50 cities (Conquest)",()=>[taken113(),V113.cq[5]],{respect:10},go113.cq,"Missions › Expansion › Conquest: a city is taken when all five of its conquest steps are done.")]}];
+const OLDLS113=LSTEPS.slice();
+LADDER.length=0;LADDER113.forEach(T=>LADDER.push(T));LSTEPS.length=0;LADDER.forEach((T,ti)=>T.steps.forEach((s,si)=>LSTEPS.push({ti,si,last:si===T.steps.length-1,g:s})));
+/* the drug and the kilos of a save fill the texts */
+let LBL113=null;
+function relabel113(){if(!G||G.seed==null||LBL113===G.seed)return;LBL113=G.seed;const R={d1:pn113(drugOf113(1)),d3:pn113(drugOf113(3)),n1:kgOf113(1),n3:kgOf113(3),k4:V113.kg4,k8:V113.des8,k12:V113.des12,k16:V113.des16};
+	const f=s=>String(s).replace(/\{(\w+)\}/g,(m,k)=>R[k]!=null?R[k]:m);LSTEPS.forEach(S=>{const g=S.g;if(g.t113){g[0]=f(g.t113);if(g.how113)g.howT113=f(g.how113);}});}
+function chNow113(){const S=LSTEPS[G.lad||0];return S?S.ti:LADDER.length;}
+{const _g=go59;go59=function(t){try{const S=LSTEPS.find(x=>x.g[0]===String(t||""));if(S&&S.g.go113){$("#modal").classList.remove("on");S.g.go113();return;}}catch(e){console.warn("v113 go",e);}return _g.apply(this,arguments);};}
+{const _h=how70;how70=function(){const r=_h.apply(this,arguments);try{const c=cur59();if(c&&c.S.g.howT113)return Object.assign(r||{t:c.S.g[0],cost:""},{how:c.S.g.howT113});}catch(e){}return r;};}
+/* ---------- 4. the chapter posters: the objective in one line and an opportunity ---------- */
+const CH113=[
+	["Two pizzerias, a cousin's van and a name nobody on Slauson knows yet. Sal says the corner of 54th and Normandie has stood empty since March.","A corner is three men, one trap house and a kilo that comes from somewhere. Everything after that is just more corners.",
+		[["A","Ask Sal for his cousins","Two quiet men from the block, cheap and loyal.","rec:any,rec:muscle"],["B","Take the kilo on credit","Vic's people front you a kilo at the friend price.","kilo:1,pay:18000"],["C","Walk the corner at night","You see who sells and who only watches.","spot:sla,rep:cred:1"],["D","Put the word out on Slauson","Everybody hears Bone 17 is hiring — the police too.","rec:driver,rec:shooter,heat:2"]]],
+	["The corner works. That is the problem: the block notices. A trap house two streets down belongs to somebody else, and they count your customers.","Somebody has to answer for the crews when you are not there, and somebody has to find out where the other side keeps its cash.",
+		[["A","Promote from the corner","The man who never came up short gets the keys. The crew sees it.","loy:4"],["B","A kid on a bike for two weeks","Their trap house on a map, for the price of a bike.","spot:sla,spot:sla,pay:2500"],["C","Bring in a shooter","A man who has done this before goes on The List.","rec:shooter"],["D","Undercut their block","Cheaper product on their corner for a month. They will come.","rival:-12,rep:fear:2,heat:2"]]],
+	["South LA is not a city, it is a dozen villages with borders nobody draws. To grow, Bone 17 has to cross one.","Money that cannot be spent is paper. Paolo's pizzerias can wash a little — a front of your own washes more.",
+		[["A","Elena does the books","Your cousin's accountant eye: a professional on the legal side.","pro:L"],["B","A lawyer on retainer","Before the first arrest, not after.","law"],["C","Scout the next district","A spot across the border street, on the map.","spot:any,rep:cred:1"],["D","Buy the barber's lease","A front for half price — he owes the wrong people.","cash:-15000,rep:image:2"]]],
+	["Five crews do not run themselves. Lieutenants carry the weight, and the weight is getting heavy: the buyers want a second product now.","Across town a pawnshop keeps a safe it never opens in daylight. Somebody says Bone 17 is ready for a real job.",
+		[["A","A safecracker on The List","Old hands open old safes.","rec:safe"],["B","A getaway driver","He has never been caught, which is the only reference that counts.","rec:driver"],["C","Buy {d3} in bulk early","Two kilos of {d3} in the stash, at a price.","kilo:2:d3,pay:30000"],["D","A detective's tip","A professional who hears the scanner.","pro:U"]]],
+	["Eight crews, three districts, a name in the papers that is not yet your own. The city needs one man over the sets, so you do not have to be everywhere.","Forty kilos a month is no longer a hustle. It is an industry, and industries need captains — on both sides of the law.",
+		[["A","The commander comes from the street","The best lieutenant hears it first. Loyalty for everyone below him.","loy:5,rep:respect:2"],["B","A captain's weakness","Somebody knows what the station captain owes.","pro:U,rep:cred:1"],["C","Muscle for the long nights","Two men for the safe houses.","rec:muscle,rec:muscle"],["D","Push the price war","Their corners go quiet; so do yours, for a week.","rival:-15,rep:fear:4,heat:4"]]],
+	["Under the San Sepolcro church there is a crypt with twelve chairs and a smell of wax older than Los Angeles. Gino il Seduto sat in the first chair once.","Bone 17 is the street. What sits above it needs a house, a trust to own the house, and men who swear the oath.",
+		[["A","Gino's old notary","He drew up the first trust deeds in 1961. A legal professional.","pro:L,rep:honour:2"],["B","Two candidates for the oath","Men worth the blood: on The List.","rec:talker,rec:muscle"],["C","Ask the priest","Father Ruggero keeps the crypt's keys and the crypt's secrets.","rep:respect:3,rep:honour:1"],["D","A lawyer for the Council","A firm that has never lost a client to a grand jury.","law"]]],
+	["A telegram from the islands: somebody in the Cordillera remembers the Virelli name and a plant that grows only at night.","Land abroad, a warehouse at home and a man on the Council who answers for every hectare. That is how a cartel begins.",
+		[["A","Answer the telegram yourself","The contact warms to you.","rep:respect:2,conn"],["B","Send a buyer with cash","Land rights cost money; arriving with it costs less.","pay:40000,rep:cred:2"],["C","A smuggler for the boats","A captain who knows the Mona Passage.","rec:driver,pro:U"],["D","A warehouse man from the port","He counts crates for Del Mare's rivals now.","rec:any,rep:image:1"]]],
+	["Every drug in Los Angeles belongs to somebody else. The one thing nobody can sell you is a drug that does not exist yet.","A lab, a scientist who asks no questions and a chair on the Council for L'Alchimista: our own product starts there.",
+		[["A","A chemist from the university","Brilliant, broke and on The List.","rec:cook"],["B","Buy the formula notes","An old cook's notebooks: Queens Powder half understood.","pay:25000,rep:cred:2"],["C","A professional for the lab","Somebody who signs the right paperwork.","pro:L"],["D","A medic for the accidents","Labs burn. Somebody should know what to do.","rec:medic"]]],
+	["A second state is a second language: new sheriffs, new gangs, new families who have never heard of Gino's crypt.","California needs a capo of its own, and the street needs our drug — not somebody else's.",
+		[["A","A capo from the old guard","A made man with grey hair and quiet friends.","rep:respect:3"],["B","Crews for the new city","Two men who know the other state's streets.","rec:any,rec:driver"],["C","Ten kilos of our own drug","The lab's first good batch goes straight to the stash.","kilo:3:qp,rep:cred:2"],["D","A lawyer for two states","Bar cards in both.","law"]]],
+	["The state's cartel does not hold an election. It holds a governor, a sheriff, a depot full of somebody else's product — and then it holds them all.","Rival cartels keep depots near the interstate. One of them is about to change hands.",
+		[["A","Inside man at their depot","A loader who wants out.","rec:thief,spot:any"],["B","A state official's secret","A professional who keeps files.","pro:U"],["C","Bribe the night shift","The depot's guards go home early.","pay:50000,rep:fear:2"],["D","A lawyer for the governor's circle","A name that opens state doors.","law,rep:image:2"]]],
+	["Three states are an empire only if they talk to each other. The trucks, the planes and the money have to run on one clock.","And the signature: one product finished, so good that the street asks for it by name.",
+		[["A","A logistics man","A trucker who knows every weigh station.","rec:driver,rep:cred:2"],["B","A second chemist","A cook for the research lab, on The List.","rec:cook,rep:cred:1"],["C","A city plan's friend","A professional in the next city.","pro:L"],["D","Feed the papers","A story about Virelli Cultural Holdings' charity.","rep:image:4"]]],
+	["Six states are a country inside a country. Washington starts to listen, and so does Congress.","Los Angeles is ours and California follows. Two more cities on the map, and the Master Plans close.",
+		[["A","A congressman's dinner","The family hosts; somebody useful comes.","pro:L,rep:image:2"],["B","A Conquest scout","A man who opens doors in new cities.","rec:talker,rep:cred:2"],["C","A lawyer for the federal side","Grand juries meet in Washington too.","law"],["D","Wash it all through the holdings","The trusts take the cash; the Legal name grows.","rep:image:4"]]],
+	["Across the water the old families watch. They have seen American cartels come and go.","Two continents, our drug in bulk, a capo for every state, five holdings that sign for everything.",
+		[["A","An introduction in Europe","The contact warms to you.","conn,rep:respect:3"],["B","A captain for the freighters","A man who sails without manifests.","rec:driver,pro:U"],["C","A chemist for the export batch","Purity for the old world.","rec:cook"],["D","A lawyer in two languages","Treaties have loopholes.","law"]]],
+	["Three continents mean three time zones of trouble. The Council meets at three in the morning now.","The three designer drugs, each finished, each with its own buyers.",
+		[["A","Two more researchers","Two scientists for the labs, on The List.","rec:cook,rec:cook"],["B","An international fixer","A professional who knows ports.","pro:U"],["C","Plans for three cities","The Consigliere drafts them.","rep:respect:3"],["D","Rent a fleet","Cash for ships and planes.","pay:100000,rep:cred:3"]]],
+	["Five continents. Ten million dollars washed white. A name that bankers say quietly.","And one job so large it becomes legend: a vault, a casino or a museum.",
+		[["A","The legend's crew","A safecracker and a thief on The List.","rec:safe,rec:thief"],["B","An inside professional","Somebody who knows the vault's insurance.","pro:L"],["C","A lawyer for the bank","Money this size needs paper.","law"],["D","Buy the city's silence","The papers say nothing for a month.","pay:150000,rep:image:3"]]],
+	["Forty buildings of ours, generals on the phone, ten cities taken. Governments notice an empire the size of a small country.","Two signature drugs: Gold Rocks and Liquid Gold on the streets of three continents.",
+		[["A","A general's aide","A professional with a uniform.","pro:U"],["B","Recruit officers","Two hard men from the war.","rec:shooter,rec:muscle"],["C","A lawyer for the generals","Military courts have their own rules.","law"],["D","Fund a research wing","A chemist on The List and the lab's name on a plaque.","rec:cook,pay:100000,rep:image:2"]]],
+	["The federal bench, the FBI's own files, fifty million washed: the empire's shadow is longer than its buildings.","And the drug that bears our name, in tons.",
+		[["A","A federal clerk","A professional in the courthouse.","pro:U"],["B","A crisis lawyer","For the day it goes wrong.","law"],["C","Plans for six cities","The Consigliere's maps.","rep:respect:4"],["D","A gift to the cathedral","Rome hears of it.","pay:200000,rep:image:5,rep:honour:3"]]],
+	["Ministers on three continents. Twenty cities. Three signatures. There are states smaller than La Cattedrale.","What is left is not money. It is reach.",
+		[["A","A minister's secretary","A professional abroad.","pro:L"],["B","A Conquest captain","A man for the far cities.","rec:talker,rec:shooter"],["C","A lawyer for treaties","International law has edges.","law"],["D","The street remembers","A feast in South LA for the old corner.","rep:respect:5,rep:honour:2"]]],
+	["Three hundred of power. Five continents with our buildings. Thirty-five cities with our flag in their back rooms.","The rivals who are left are the ones who learned to ask permission.",
+		[["A","An intelligence man","A professional who sells secrets.","pro:U"],["B","Two more capos","Men for the newest countries.","rec:talker,rec:muscle"],["C","A lawyer for the end","Somebody to read the will.","law"],["D","Give back","Hospitals, schools, a name carved in stone.","pay:300000,rep:image:6"]]],
+	["Every continent. Five hundred of power. Fifty cities. The boy from the pizzeria sits in the first chair of the crypt.","Gino il Seduto never dreamed this far. Nonna did.",
+		[["A","Bring Nonna to the crypt","She sees the chair, says nothing, and smiles once.","rep:honour:5,rep:respect:5"],["B","A new generation","Two young names on The List.","rec:any,rec:any"],["C","A lawyer for the dynasty","The trusts outlive us all.","law"],["D","A last feast","The whole family at one table.","rep:image:5,rep:respect:5"]]]];
+const GIFT113=["rec:muscle","rec:driver,pro:U","rec:talker,law","rec:safe,pro:U","rec:shooter,pro:L,law","rec:talker,pro:L","rec:cook,pro:U","rec:cook,pro:L","rec:driver,law","rec:thief,pro:U,law","rec:any,pro:L","rec:talker,law","rec:cook,pro:U","rec:safe,pro:L","rec:thief,law","rec:shooter,pro:U","rec:any,law","rec:talker,pro:L","rec:muscle,pro:U","rec:any,law"];
+function fx113(spec,ti){const out=[],V=v113Fix();String(spec||"").split(",").filter(Boolean).forEach(e=>{const [k,a,b]=e.split(":");try{
+	if(k==="rec"){const c=gen99(rng(G.seed+"|r113|"+(++V.seq)),{f:a||"any",q:2+Math.floor((ti||0)/3),src:"street",how:"the Path, chapter "+((ti||0)+1),dist:"sla"});addLs99(c);out.push("👤 "+c.n+" on The List");}
+	else if(k==="pro"){const x=intro41("the Path, chapter "+((ti||0)+1),a||"U");if(x)out.push("📇 "+x.n);}
+	else if(k==="law"){const x=introL42("the Path, chapter "+((ti||0)+1));if(x)out.push("⚖️ "+x.n);}
+	else if(k==="kilo"){const p=b==="d3"?drugOf113(3):b?b:drugOf113(Math.max(1,ti||0));G.stash[p]=Math.round(((G.stash[p]||0)+(+a||1))*10)/10;out.push("📦 "+(+a||1)+" kg "+pn113(p));}
+	else if(k==="pay"){payAny(+a||0);}
+	else if(k==="cash"){const v=+a||0;if(v<0)payAny(-v);else G.dirty+=v;}
+	else if(k==="rep"){G.rep[a]=(G.rep[a]||0)+(+b||1);}
+	else if(k==="heat"){G.heatSelf=(G.heatSelf||0)+(+a||1);}
+	else if(k==="loy"){G.crew.forEach(n=>{if(n!=="Luis Virelli")G.trust[n]=clamp((G.trust[n]||70)+(+a||2),0,100);});}
+	else if(k==="spot"){const d=a==="any"?(LA_OWN()[0]||{}).dist||"sla":a;const L=revealIn(d)||revealIn("sla");if(L)out.push("🔎 "+L.name);}
+	else if(k==="rival"){const d=(LA_OWN().find(x=>x.k==="trap")||{}).dist||"sla";addRel(rivalIn(d),+a||-5);}
+	else if(k==="conn"){const c=Object.keys(CONT_INFO).find(x=>x!=="na"&&G.cont&&G.cont[x]);if(c)G.cont[c].rep=(G.cont[c].rep||0)+5;}
+}catch(x){console.warn("v113 fx",e,x);}});return out;}
+CH113.forEach((C,ti)=>{STORY.push({id:"c113_"+ti,pri:97,cond:()=>false,title:()=>`Chapter ${ti+1} · ${LADDER[ti].n}`,
+	text:()=>{const T=LADDER[ti],d3=pn113(drugOf113(3));const f=s=>s.replace(/\{d3\}/g,d3);return [f(C[0]),f(C[1]),`THE OBJECTIVE — ${T.ob} ${T.steps.length} steps on The Path: ${T.steps.map(s=>s[0]).slice(0,3).join(" · ")}${T.steps.length>3?" …":"."}`];},
+	choices:()=>{const d3=pn113(drugOf113(3)),M={A:A_,B:B_,C:C_,D:D_};return C[2].map(([k,t,d,fx])=>M[k](t.replace(/\{d3\}/g,d3),d.replace(/\{d3\}/g,d3),()=>{const o=fx113(fx,ti);if(o.length&&!MAPWIN)try{toast(o.join(" · "));}catch(e){}log113(`Chapter ${ti+1}: ${t}.`);}));}});});
+/* the chapter's gift when it is sealed: names, not only money */
+function gift113(ti){const V=v113Fix();if(V.gift[ti])return;V.gift[ti]=1;const o=fx113(GIFT113[ti]||"rec:any",ti);if(o.length&&!MAPWIN&&!Q13)try{alert({ic:"🎁",imp:1,cat:"story",title:`Chapter ${ti+1} sealed — new names`,lines:o});}catch(e){}log113(`Chapter ${ti+1} sealed: ${o.join(", ")}.`);}
+function chTick113(){if(MAPWIN||!G||!G.story)return;const V=v113Fix(),c=chNow113();for(let t=0;t<c&&t<LADDER.length;t++)if(!V.gift[t])gift113(t);
+	if(c!==V.ch&&c<LADDER.length){V.ch=c;const id="c113_"+c;if(!G.story.done[id]&&!G.story.q.some(x=>x.id===id)&&!(G.story.pend&&G.story.pend.id===id))storyQueue(id,0);}}
+/* ---------- 5. the Master Plans in seven steps ---------- */
+function cum113(steps){const run={};steps.forEach(S=>{const items=[];(S.a||[]).forEach(([k,nb])=>{const id=NB22[nb]||"sla",key=k+"|"+id;run[key]=(run[key]||0)+1;const need=run[key];
+	items.push(I22(`${k==="safe"?"🏩 Safe house":"💣 Trap house"} — ${nb}${placeN22(id)!==nb?" ("+placeN22(id)+")":""}${need>1?" · "+need+" there in all":""}`,()=>[has22(k,id),need],id.startsWith("ca_")?["map:state",""]:["map:"+id,""]));});S.assets=items;});}
+const crI113=(c,t)=>I22(t||`👑 A City Crown named for ${c}`,()=>[(()=>{try{return crown43c(c)?1:0;}catch(e){return 0;}})(),1],["crew","Bone 17 Tree"]);
+const cmI113=(c,t)=>I22(t||`🏅 A Set Commander for ${c}`,()=>[(()=>{try{return cmd43c(c)?1:0;}catch(e){return 0;}})(),1],["crew","Bone 17 Tree"]);
+const crewI113=(n,t,f)=>I22(t||`🧢 ${n} corner crews`,()=>[f?crews113().filter(f).length:crews113().length,n],["crew","Street Crews"]);
+const hcI113=r=>I22(`🪑 ${r} seated on the Council`,()=>[hc113(r),1],["crew","Organigram"]);
+const sgI113=h=>I22(`📜 ${(H35.find(x=>x.id===h)||{n:h}).n} founded`,()=>[signed113(h),1],["ops","Holdings"]);
+const MPLA113=[
+	{t:"Friends First",o:"Reconnect with the crews who knew your father: a safe house, a trap house, Florencia's goodwill, Adri's ex-cons.",a:[["safe","East L.A."],["trap","Watts"]],x:()=>[relI22("f13",30),I22("Adri's ex-cons: Adri in the crew",()=>[G.crew.includes("Adriano “Adri” Romano")?1:0,1],["crew","Contacts"]),I22("Dominican dealers in the crew (a Dominican contact recruited)",()=>[crewGrp22("Dominican crew")?1:0,1],["crew","Contacts"])]},
+	{t:"Small Gangs, More Corners",o:"Multiply volume through the small gangs: peace with one, intel on another, three crews on our corners.",a:[["trap","Compton"],["trap","Highland Park"]],x:()=>[crewI113(3,"🧢 3 corner crews in Los Angeles",c=>!!GEO.dist[c.dist]),I22("Peace with a small gang (Krazy Kriminals, Pueblo Bishops, Drew Street, Vineland Boys or Westside Crips at relation 20+)",()=>[Math.max(...["kk","pb","dt","vb","wc"].map(g=>Math.round(relOf(g)))),20],["under","Meeting Rooms"]),I22("Dealers flipped from the Vineland Boys (30% intel)",()=>[Math.round(intel22("vb")),30],["missions","Raids"])]},
+	{t:"Street-Level Protection",o:"Corrupt the patrol level, and put a lieutenant over every four crews.",a:[["safe","West Adams"],["trap","Mid-City"]],x:()=>[payI22("2 LAPD patrol officers",["patrol"],2),payI22("a Vice / Gang detective",["det"]),I22("🎖️ A lieutenant for every four crews",()=>{const n=ltNeed43c().need;return [lts113(),Math.max(1,n)];},["crew","Lieutenants"]),crewI113(5)]},
+	{t:"The Set Commander",o:"One man over the sets of Los Angeles; crews in three districts and the edges of them held.",a:[["trap","Inglewood"],["trap","South Gate"]],x:()=>[cmI113("Los Angeles","🏅 The Set Commander of Los Angeles"),I22("🧢 Crews in 3 districts of LA",()=>[new Set(laCrews113().map(c=>c.dist)).size,3],["crew","Street Crews"]),I22("10% control in 3 districts",()=>[distsAbove(10),3],["map",""]),payI22("an LAPD Watch Commander",["wcmd"]),I22("🕴️ 4 fronts (the pizzerias count)",()=>[fronts22(),4],["ops","Catalogue"])]},
+	{t:"Multi-District Power Play",o:"Eight crews, five districts and the big street gangs on our side.",a:[["safe","Koreatown"],["trap","Venice"],["trap","Echo Park"]],x:()=>[crewI113(8),I22("15% control in 5 districts",()=>[distsAbove(15),5],["map",""]),relI22("f13",50),relI22("sur",40),relI22("e18",40),payI22("the City Narcotics Liaison",["nlia"])]},
+	{t:"The City Crown — Clean Money",o:"A City Crown for Los Angeles, and the money turned white.",a:[],x:()=>[crI113("Los Angeles","👑 The City Crown of Los Angeles"),I22("$5,000,000 washed in total",()=>[Math.round(G.launderedTotal||0),5000000],["fin","Laundering"]),I22("Every front in a holding",()=>{try{const L=legal22().filter(c=>c.k==="front");return [L.filter(c=>(G.hold22.co[c.id]||{}).h).length,L.length];}catch(e){return [0,1];}},["ops","Holdings"]),I22("🕴️ 6 fronts",()=>[fronts22(),6],["ops","Catalogue"]),I22("40% control of South Los Angeles",()=>[ctrl("sla"),40],["map",""])]},
+	{t:"Bone 17 Rules Los Angeles",o:"The last threats gone: the big gangs allied, the small ones absorbed, the police and City Hall paid.",a:[],fin:1,x:()=>[I22("6 safe houses",()=>[has22("safe"),6],["ops","Safe Houses"]),I22("10 trap houses",()=>[has22("trap"),10],["ops","Trap Houses"]),I22("8 fronts",()=>[fronts22(),8],["ops","Catalogue"]),
+		...["sur","f13","e18","bloods"].map(g=>I22(`Allied or tributary: ${fn22(g)} (relation 50+)`,()=>[Math.max(0,Math.round(relOf(g))),50],["under","Meeting Rooms"])),
+		...["vl","gd","pb","kk"].map(g=>I22(`Destroyed or absorbed: ${fn22(g)} (no spots left, or relation 50+)`,()=>[gone22(g)||relOf(g)>=50?1:0,1],["under","Street War"])),
+		I22("Paid LAPD: 5 law officers in LA on the payroll",()=>[W2.bribes.filter(b=>b.cat==="law"&&onPay(b.id)&&(b.scope.startsWith("d:")||b.scope==="c:Los Angeles")).length,5],["fin","Bribes & Law"]),I22("Paid city officials: 2 on the payroll",()=>[W2.bribes.filter(b=>b.cat==="pol"&&onPay(b.id)&&b.scope==="c:Los Angeles").length,2],["fin","Bribes & Law"])]}];
+const MPCA113=[
+	{t:"The Crypt — La Cattedrale Rises",o:"The cartel above the street: a house, a trust to own it, the Underboss and the Consigliere, a first word with a cartel.",x:()=>[I22("🧠 An HQ",()=>[own113("hq"),1],["ops","Catalogue"]),sgI113("vat"),hcI113("Underboss"),hcI113("Consigliere"),I22("🤝 A deal with a cartel (Deal Book or Diplomacy)",()=>[synDeal113()?1:0,1],["fin","Deal Book"])]},
+	{t:"Dominican Seed — Rumour of the Queen",o:"The origin of Queens Powder: a plantation abroad, a boat, the import group and Il Vettore.",x:()=>[I22("🌾 A plantation abroad (the Dominican hills are the rumour)",()=>[(()=>{try{return abroadOwn().filter(o=>o.k==="farm").length;}catch(e){return 0;}})(),1],["ops","Farms"]),I22("🚤 A speedboat crew",()=>[fleetN22(SPEED22),1],["logistics","Fleet"]),hcI113("Il Vettore delle Origini"),sgI113("dmi"),I22("🏦 A warehouse",()=>[own113("wh"),1],["ops","Catalogue"]),payI22("the Caribbean Customs Liaison",["ccar"])]},
+	{t:"The Alchemist — Our Own Drug",o:"L'Alchimista's chair, the agrotek, a research lab with a scientist, the first discovery — and a lab in San Diego.",x:()=>[sgI113("sva"),I22("🔬 A research lab with a scientist in it",()=>[rlab113(),1],["ops","Labs"]),hcI113("L'Alchimista"),I22("🧪 A designer drug discovered",()=>[disc113(),1],["ops","Research"]),I22("⚗️ A lab in San Diego",()=>[has22("lab","ca_sd"),1],["map:state",""])]},
+	{t:"California Roots — the Capo and the Roads",o:"A capo over California, Il Corvo d'Oro for the roads, the bikers driving, our drug half researched.",x:()=>[I22("🎩 The Capo of California",()=>[capoOf113("California"),1],["crew","Organigram"]),hcI113("Il Corvo d'Oro"),I22("🏦 A warehouse in San Jose",()=>[has22("wh","ca_sj"),1],["map:state",""]),payI22("a DEA field agent",["dea"]),clubI22("Hells Angels MC",1,"👥 Hells Angels MC hired for statewide driving"),I22("📈 One designer drug researched to 50%",()=>[resP113(),50],["ops","Research"])]},
+	{t:"Cross-Sea Covenant — the Italian Mob Activated",o:"Four made men, a grove in Calabria, the 'Ndrangheta's pact, a freighter and the White Glove.",x:()=>[I22("🩸 Four made men",()=>[made113(),4],["crew","Made Men"]),I22("🌾 A plantation in Calabria",()=>[has22("farm","it_calabria"),1],["map:region",""]),I22("🤝 'Ndrangheta: relation 50+ (land and freight pact)",()=>[Math.max(0,Math.round(relOf("ndr"))),50],["under","Meeting Rooms"]),I22("🚢 A mid-sea freighter crew",()=>[fleetN22(SEA22),1],["logistics","Fleet"]),payI22("the Executive Branch Liaison (“White Glove”)",["wglove"]),I22("⚗️ A medium lab in San Diego",()=>[has22("lab","ca_sd",["capra","porco"]),1],["map:state",""])]},
+	{t:"Shadow Routes — Freighters, Roads and the Signature",o:"Il Notaio and the Watchfather seated, two freighters, the Outlaws on the road, the San Francisco warehouse — and the signature drug.",x:()=>[hcI113("Il Notaio"),hcI113("Watchfather"),I22("🚢 Two mid-sea freighter crews",()=>[fleetN22(SEA22),2],["logistics","Fleet"]),clubI22("Outlaws MC",1,"👥 Outlaws MC: NorCal freight"),I22("🏦 A warehouse in San Francisco",()=>[has22("wh","ca_sf"),1],["map:state",""]),I22("👑 Our signature drug",()=>[sig113(),1],["ops","Research"])]},
+	{t:"State Cartel Status — Final Assets Reached",o:"California narco dominance: two capos, the three drugs, the buildings, the payroll and the Camorra.",fin:1,x:()=>[I22("🎩 Two capos seated",()=>[(()=>{try{return capos43c().length;}catch(e){return 0;}})(),2],["crew","Organigram"]),I22("🧪 All three designer drugs discovered",()=>[disc113(),3],["ops","Research"]),
+		I22("🧠 3 HQs, 🏦 3 warehouses, ⚗️ 3 labs, 🌾 4 plantations",()=>[Math.min(3,own113("hq"))+Math.min(3,own113("wh"))+Math.min(3,own113("lab"))+Math.min(4,own113("farm")),13],["ops","Catalogue"]),
+		I22("🛃 Corruption maxed: judge, governor's staffer, DEA, customs, border, White Glove",()=>[["jover","gstaff","dea","hcust","bsouth","wglove"].filter(r=>payN22([r])).length,6],["fin","Arrangements"]),I22("🤝 Camorra: relation 50+",()=>[Math.max(0,Math.round(relOf("camorra"))),50],["under","Meeting Rooms"]),clubI22("Mongols MC",2,"🚛 Mongols MC on the I-5 (2 routes)")]}];
+cum113(MPLA113);MPCA113.forEach(S=>S.assets=[]);
+MPLA22.length=0;MPLA113.forEach(S=>MPLA22.push(S));MPCA22.length=0;MPCA113.forEach(S=>MPCA22.push(S));
+MP22.la.sub="Bone 17 — from the first corners to the City Crown: corners, lieutenants, the Set Commander, the payroll";
+MP22.ca.sub="La Cattedrale — the cartel: the Crypt, the Council's chairs, the research lab, the Capo of California, the ports";
+/* the city plans: the same seven steps everywhere; a harbour city and a border city change the middle */
+function tags113(c){const t=new Set();try{cityPlaces43c(c).forEach(id=>{const d=findPlace(id);(d&&d.t||[]).forEach(x=>t.add(x));});}catch(e){}return t;}
+function kind113(c){const t=tags113(c);return t.has("border")?"border":t.has("port")?"port":"std";}
+const slugC113=c=>{try{return slug90(c);}catch(e){return String(c).toLowerCase().replace(/[^a-z0-9]+/g,"_");}};
+const PORTR113=["dock","crane","foreman","hcsf","hcsf2","hcust","portcl"],AIRR113=["cargo","ground","astrip"];
+function payC113(c,roles){try{const L=scB97("c:"+c);const R=roles?L.filter(b=>roles.includes(b.role)):L;return {av:R.length||L.length,on:(R.length?R:L).filter(b=>onPay(b.id)).length};}catch(e){return {av:0,on:0};}}
+function hdIn113(c,k){try{return ((G.v91&&G.v91.hd)||[]).some(h=>h.k===k&&(G.own||[]).some(o=>o.id===h.o&&inCity43c(o,c)));}catch(e){return false;}}
+function mkPlan113(c){const {f,slots}=focus43c(c),F=FOC43C[f],[A,B]=F[2],K=kind113(c),cap=k=>Math.max(1,slots[k]||(k==="hq"?1:3)),n=(k,x)=>Math.min(cap(k),x);
+	const inC=o=>inCity43c(o,c),bI=(k,x)=>{const KK=KN43C[k]||["🏗️",k,k],need=n(k,x);return I22(`${KK[0]} ${need} ${need>1?KK[2]:KK[1]} in ${c}`,()=>[(G.own||[]).filter(o=>o.k===k&&inC(o)).length,need],["map",""]);};
+	const pI=(x,roles,t)=>I22(t||`💼 ${x} official${x>1?"s":""} of ${c} on the payroll`,()=>{const P=payC113(c,roles);return [P.on,Math.max(1,Math.min(x,P.av))];},["fin","Bribes & Law"]);
+	const pay=(x,roles,t)=>payC113(c,roles).av?[pI(x,roles,t)]:[];
+	const cC=o=>{try{const u=unit28(o.dist);return u&&u.city===c;}catch(e){return false;}};
+	const house=I22(`🏠 A house of ours in ${c}`,()=>[(G.own||[]).filter(inC).length,1],["map",""]),
+		meet=I22(`🗣️ Meet a local of ${c}`,()=>[Object.keys((G.v91&&G.v91.met)||{}).some(id=>id.startsWith("l91_"+slugC113(c)+"_"))?1:0,1],["map",""]),
+		trap=I22(`💣 A trap house in ${c}`,()=>[(G.own||[]).filter(o=>o.k==="trap"&&inC(o)).length,1],["ops","Trap Houses"]),
+		cr=x=>I22(`🧢 ${x} corner crew${x>1?"s":""} in ${c}`,()=>[crews113().filter(cC).length,x],["crew","Street Crews"]),
+		lt=I22(`🎖️ A lieutenant on a trap house in ${c}`,()=>[Object.entries((G.v37&&G.v37.lt)||{}).some(([b,nm])=>{const o=(G.own||[]).find(x=>x.id===b);try{return o&&inC(o)&&rk22ok(nm);}catch(e){return false;}})?1:0,1],["crew","Lieutenants"]);
+	const Q=CQ29.find(q=>q.c===c),taken=Q?[I22(`🏴 ${c} taken (Conquest: all five steps)`,()=>[cqSteps29(Q).filter(s=>s[2]).length,5],["missions","Conquest"])]:[];
+	const mid={std:[[()=>[...pay(1),bI(A,1)]],[()=>[bI(B&&B!==A?B:A,B&&B!==A?1:2)]],[()=>[...pay(2),bI(A,2)]]],
+		port:[[()=>[...pay(1,PORTR113,`⚓ A port official of ${c} on the payroll (dock, crane, foreman or customs)`),bI("wh",1)]],[()=>[I22(`⚓ A hidden dock in ${c} (🧭 Focus: sea)`,()=>[hdIn113(c,"dock")?1:0,1],["map",""])]],[()=>[bI("wh",2),...pay(2)]]],
+		border:[[()=>[...pay(1,AIRR113,`🛬 An airport or airstrip official of ${c} on the payroll`),bI("lab",1)]],[()=>[I22(`🤝 The cartel across the border: a partner (sit-down) or its relation 30+`,()=>{let ok=false;try{ok=!!partnerOf91(c)||(Q&&relOf(Q.syn)>=30);}catch(e){}return [ok?1:0,1];},["under","Meeting Rooms"])]],[()=>[I22(`🛩️ A hidden hangar in ${c} (🧭 Focus: air)`,()=>[hdIn113(c,"hangar")?1:0,1],["map",""]),bI("lab",2)]]]}[K];
+	const subT={std:F[1],port:"The harbour: warehouses, the docks and the boats from overseas",border:"The border: a lab, the cartel across the line, the planes"}[K];
+	const steps=[
+		{t:`Soft Entry — ${c}`,o:`Nobody in ${c} knows our name, and that is the point: a house to sleep in, a local who talks.`,x:()=>[house,meet]},
+		{t:"The First Corner",o:"A trap house and a crew on its corner.",x:()=>[trap,cr(1)]},
+		{t:"A Lieutenant on the Street",o:"One man answers for the crews of the city.",x:()=>[lt,cr(2)]},
+		{t:K==="port"?"The Harbour Friends":K==="border"?"The Lab by the Line":"First Friends",o:K==="port"?"A warehouse by the water and a friend on the docks.":K==="border"?"A lab close to the crossing and a friend at the airfield.":"Somebody in City Hall picks up when we call; the plan's first building.",x:mid[0][0]},
+		{t:"The Set Commander",o:K==="port"?"A commander for the sets — and a hidden dock for the ships from overseas.":K==="border"?"A commander for the sets — and the cartel across the line on our side.":"A commander over the sets, the plan's second building.",x:()=>[cmI113(c),cr(3),...mid[1][0]()]},
+		{t:"The City Crown",o:K==="port"?"One crown for the city, and the harbour's warehouses full.":K==="border"?"One crown for the city, and a plane that lands where nobody looks.":"One crown for the city, and the friends at City Hall.",x:()=>[crI113(c),...mid[2][0]()]},
+		{t:`${c} Belongs to Us`,o:"Every line in place: the crown, the commander, the crews, the officials — and the city taken.",fin:1,x:()=>[crI113(c),cmI113(c),cr(4),...pay(3),...taken]}];
+	steps.forEach(S=>S.a=[]);return {ic:K==="port"?"⚓":K==="border"?"🛩️":F[0],n:`Master Plan — ${c}`,sub:`${subT} · tailored to ${c}`,steps,city:c,foc:f,k113:K};}
+mkPlan43c=mkPlan113;
+Object.keys(MP22).filter(k=>k.startsWith("c:")).forEach(k=>{MP22[k]=mkPlan113(k.slice(2));});
+/* a plan's last step gave "a new capo seat": it now takes the next free state or country (v107) */
+{const _gv=give43c;give43c=function(R){const has=(R||[]).some(x=>x[0]==="🎩");const r=_gv.apply(this,arguments);if(has)try{const C=G.v43c.capo,S=C[C.length-1],used=new Set(C.map(x=>x.c));if(S&&!S.c){let Rg=regions107().find(x=>!used.has(x));if(!Rg)Rg=[...new Set(HUBS.map(h=>h.state).filter(Boolean))].find(x=>!used.has(x));if(Rg)S.c=Rg;}}catch(e){}return r;};}
+/* ---------- 6. the city story: seven posters, one for every plan step; the next comes when the plan moves ---------- */
+const CITY113=[
+	{n:"Soft Entry",t:c=>[`${c.city} does not know your name, and that is the point. Lex rents two rooms ${c.kind==="port"?"above a chandler's shop by the harbour":c.kind==="border"?"near the crossing, where the trucks wait":"near the freeway"} and starts listening: who sells, who pays, who is scared of whom.`,`A local who talks is worth more than a map.`],paper:["",""]},
+	{n:"The First Corner",t:c=>[`${c.gang} has held the best corners in ${c.city} for years. One trap house and one crew of ours, and the street learns there is a new name in town.`],paper:["",""]},
+	{n:"A Lieutenant on the Street",t:c=>[`The crew in ${c.city} needs somebody who answers the phone at three in the morning. A lieutenant on the trap house — and a second crew to answer for.`],paper:["NEW FACES, NEW CASH IN {city}","Realtors report quick buyers paying cash."]},
+	{n:"First Friends",t:c=>[c.kind==="port"?`The port of ${c.city} runs on paperwork. A foreman with debts could choose which container to open — and a warehouse by the water could take what comes in from overseas.`:c.kind==="border"?`The crossing at ${c.city} runs on shifts and overtime. A cook from the other side wants a lab close to the line, and somebody at the airfield wants a second salary.`:`A bartender in ${c.city} knows a man at City Hall. A dinner is possible — and the plan's first building needs a permit.`],paper:["",""]},
+	{n:"The Set Commander",t:c=>[c.kind==="port"?`Ships from overseas do not dock at the front door. An old pier in ${c.city}, a hidden dock, a commander who decides which crew unloads.`:c.kind==="border"?`The people who really supply ${c.state} want to meet the Italian from LA. A partnership across the line doubles the product; a commander keeps the sets in order.`:`Three crews in ${c.city} start to argue about corners. One commander settles it.`],paper:["CUSTOMS OFFICER UNDER INTERNAL REVIEW","Union calls it a witch hunt."]},
+	{n:"The City Crown",t:c=>[c.kind==="border"?`A small plane from a desert strip can land behind ${c.city} where nobody looks. The crown decides who meets it.`:c.kind==="port"?`The warehouses by the harbour fill up. ${c.city} is a hub now, not a market — and a hub needs one crown.`:`Friends at City Hall, a crown over the street: ${c.city} starts to answer to one name.`],paper:["",""]},
+	{n:"The City Is Ours",t:c=>[`The last step in ${c.city}: every line of the plan in place. After that, the operation is not a crew. It is an institution.`],paper:["{city} COUNCIL APPROVES 'CULTURAL' DEVELOPMENT","Virelli Cultural Holdings thanks the community."]}];
+CITY_STEPS.length=0;CITY113.forEach(x=>CITY_STEPS.push(x));
+{const _ci=cityInfo;cityInfo=function(arg){const r=_ci.apply(this,arguments);try{r.kind=kind113(arg.city);r.state=r.state||reg107(arg.city);}catch(e){r.kind="std";}return r;};}
+{const i=STORY.findIndex(e=>e.id==="citystep");const N=()=>CITY_STEPS.length;
+	const ev={id:"citystep",pri:60,once:false,cond:()=>false,title:a=>`${a.city}: ${CITY_STEPS[Math.min(a.step,N()-1)].n} (${Math.min(a.step,N()-1)+1}/${N()})`,
+	text:a=>{const s=Math.min(a.step,N()-1),P=MP22["c:"+a.city],S=P&&P.steps[s];return CITY_STEPS[s].t(cityInfo(a)).concat(S?[`THE PLAN NOW — step ${s+1} of ${P.steps.length}: ${S.t}. ${S.o}`]:[]);},
+	choices:a=>{const st=Math.min(a.step,N()-1),done=(k,inc,extra)=>()=>{payAny(cityCost(st,k));const C=G.cityOps[a.city]||(G.cityOps[a.city]={state:a.state,step:0,inc:0,pw:0});C.step=Math.max(C.step||0,st+1);C.inc+=inc;C.pw+=1;if(extra)extra();
+			if(st===0&&k!=="a")try{const L=locals91(a.city)[0];if(L){G.v91.met[L.id]=Math.floor(G.t);toast("You met "+L.n+".");}}catch(e){}
+			if(st>=N()-1){G.rep.respect+=5;alert({ic:"🏛️",imp:1,cat:"story",title:a.city+": the story is told",lines:["Every poster of "+a.city+" is read. Its Master Plan's last step makes it ours; "+a.city+" pays "+money(C.inc)+" a month."]});}};
+		const ex={3:()=>{G.flags=G.flags||{};G.flags.wax=(G.flags.wax||0)+1;},4:()=>{try{const Q=CQ29.find(q=>q.c===a.city);if(Q)addRel(Q.syn,8);}catch(e){}},6:()=>{G.heatFed=Math.max(0,(G.heatFed||0)-10);}}[st];
+		return [A_("Slow and quiet",`${money(cityCost(st,"a"))}. Small gains, no noise.`,done("a",3000+st*1500,ex)),
+			B_("Do it properly",`${money(cityCost(st,"b"))}. Solid gains.`,done("b",6000+st*3000,ex)),
+			C_("Push hard",`${money(cityCost(st,"c"))}. Big gains, local heat.`,done("c",9000+st*4500,()=>{ex&&ex();G.heatSelf+=2;})),
+			D_("Buy the outcome",`${money(cityCost(st,"d"))}. The fastest way, federal heat.`,done("d",14000+st*6000,()=>{ex&&ex();G.heatFed=(G.heatFed||0)+3;}))];}};
+	if(i>=0)STORY[i]=ev;else STORY.push(ev);}
+function chainQ113(c){const S=G.story;return S.q.some(x=>x.id==="citystep"&&x.arg&&x.arg.city===c)||!!(S.pend&&S.pend.id==="citystep"&&S.pend.arg&&S.pend.arg.city===c);}
+function chainDaily113(){if(MAPWIN||!G||!G.story||!G.mp22)return;G.cityOps=G.cityOps||{};const N=CITY_STEPS.length;
+	try{mpCities43c();}catch(e){}
+	Object.keys(MP22).filter(k=>k.startsWith("c:")).forEach(k=>{const c=k.slice(2);if(!G.cityOps[c])G.cityOps[c]={state:reg107(c),step:0,inc:0,pw:0,start:Math.floor(G.t)};});
+	Object.entries(G.cityOps).forEach(([c,C])=>{if(c==="Los Angeles"||(C.step||0)>=N||chainQ113(c))return;const s=C.step||0;if(s>0&&!mpD113("c:"+c,s-1))return;storyQueue("citystep",0,{city:c,state:C.state||reg107(c),step:s});});}
+/* ---------- 7. stories wait: no story opens by itself; the big ones come in their chapter ---------- */
+const GATE113={wax:1,proxy:3,angelo:1,renta:1,payback:1,tip:1,paolo:2,cousin:2,machete:2,destiny:2,detective:2,war:2,feds:4,crypt:5,abroad:6,state1:8}; // [PROPOSED]
+STORY.forEach(e=>{const g=GATE113[e.id];if(g==null)return;const c=e.cond;e.cond=function(){return chNow113()>=g&&c.apply(this,arguments);};});
+{const _sd=storyDaily;storyDaily=function(day){if(MAPWIN||!G||!G.story)return _sd.apply(this,arguments);if(G.story.pend)return;/* a waiting candle waits — it never opens by itself */
+	const S=G.story,ch=chNow113(),hold=(S.q||[]).filter(x=>(GATE113[x.id]||0)>ch);if(hold.length)S.q=S.q.filter(x=>!hold.includes(x));try{return _sd.apply(this,arguments);}finally{if(hold.length&&G.story)G.story.q.push(...hold);}};}
+/* ---------- 8. old saves: the same chapter on the new road, the plans' steps that were paid stay paid ---------- */
+const PLMAP113={la:[[0,1],[3],[4,5],[6,7],[8,9,10],[11,12],[13]],ca:[[],[0,1],[2,3],[4],[5,6],[7,8],[9]],c:[[0],[],[],[1],[5],[2],[7]]};
+function mig113(){const V=v113Fix();if(!V.need||MAPWIN)return;delete V.need;const day=Math.floor(G.t);
+	try{/* the Path */const oldI=G.lad||0,oT=OLDLS113[oldI]?OLDLS113[oldI].ti:LADDER.length;let i=LSTEPS.findIndex(s=>s.ti===oT);if(i<0)i=LSTEPS.length;
+		if(G.v78){const keep=[];(G.v78.due||[]).forEach(d=>{if(d.k==="path"){try{const S=OLDLS113[d.i];if(S&&typeof PY78==="function")PY78(S,true);}catch(e){}}else keep.push(d);});G.v78.due=keep;G.v78.pp={};for(let j=0;j<i;j++)G.v78.pp[j]=1;}
+		G.lad=i;G.ladV=1;try{v59Fix(G);G.v59.paid=i;}catch(e){}
+		let k=0;while(LSTEPS[G.lad]&&k<200){let v=0,n=1;try{[v,n]=LSTEPS[G.lad].g[1]();}catch(e){}if(v<n)break;if(G.v78)G.v78.pp[G.lad]=1;G.lad++;k++;}try{G.v59.paid=G.lad;}catch(e){}
+		for(let t=0;t<chNow113();t++)V.gift[t]=1;V.ch=-1;}catch(e){console.warn("v113 mig path",e);}
+	try{/* jobs done before */((G.v93&&G.v93.hs)||[]).forEach(h=>{const T=HSBY92[h.t];if(T)hsAdd113(T,h.res);});}catch(e){}
+	try{/* the plans */const D=G.mp22&&G.mp22.done,P=G.v43c&&G.v43c.mpPaid;if(D&&P){const keys=new Set(Object.keys(D).concat(Object.keys(P)).map(k=>k.slice(0,k.lastIndexOf("|"))));
+		keys.forEach(K=>{const M=K==="la"?PLMAP113.la:K==="ca"?PLMAP113.ca:K.startsWith("c:")?PLMAP113.c:null;if(!M)return;const paid=new Set();Object.keys(P).forEach(k=>{if(k.startsWith(K+"|"))paid.add(+k.slice(K.length+1));});
+			Object.keys(D).forEach(k=>{if(k.slice(0,k.lastIndexOf("|"))===K)delete D[k];});Object.keys(P).forEach(k=>{if(k.slice(0,k.lastIndexOf("|"))===K)delete P[k];});
+			M.forEach((old,j)=>{if(old.some(x=>paid.has(x)))P[K+"|"+j]=1;});});
+		try{mpCities43c();}catch(e){}Object.entries(MP22).forEach(([K,Pl])=>Pl.steps.forEach((S,j)=>{const r=mpStep22(S);if(r.done>=r.all){D[K+"|"+j]=D[K+"|"+j]||day;P[K+"|"+j]=1;}}));}
+		if(G.v78&&G.v78.row){Object.keys(G.v78.row).forEach(k=>{const K=k.split("|")[0];if(K==="la"||K==="ca"||K.startsWith("c:"))delete G.v78.row[k];});Object.entries(MP22).forEach(([K,Pl])=>Pl.steps.forEach((S,j)=>mpStep22(S).it.forEach((x,l)=>{if(x.ok)G.v78.row[K+"|"+j+"|"+l]=2;})));}}catch(e){console.warn("v113 mig plans",e);}
+	try{/* the city stories: ten steps become seven */Object.values(G.cityOps||{}).forEach(C=>{C.step=Math.min(CITY_STEPS.length,Math.round((C.step||0)*.7));});
+		if(G.story){G.story.q=(G.story.q||[]).filter(x=>x.id!=="citystep");const p=G.story.pend;if(p&&p.id==="citystep"&&p.arg)p.arg.step=Math.min(CITY_STEPS.length-1,Math.round((p.arg.step||0)*.7));}}catch(e){console.warn("v113 mig city",e);}
+	log113("The road was redrawn: the Path in twenty chapters, the Master Plans in seven steps.");}
+/* ---------- 9. the wrappers: state, the day, the top ---------- */
+{const _n=newState;newState=function(){const o=_n.apply(this,arguments);try{v113Fix(o);}catch(e){}return o;};}
+{const _u=upgrade;upgrade=function(o){const had=!!(o&&o.v113);const r=_u.apply(this,arguments);try{const t=r&&typeof r==="object"&&r.t!=null?r:o;if(t){v113Fix(t);if(!had)t.v113.need=1;}}catch(e){}return r;};}
+{const _cg=checkGoal;checkGoal=function(){if(MAPWIN)return _cg.apply(this,arguments);try{relabel113();if(G.v113&&G.v113.need)mig113();}catch(e){console.warn("v113 mig",e);}const r=_cg.apply(this,arguments);try{chTick113();}catch(e){console.warn("v113 ch",e);}return r;};}
+{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);try{if(!MAPWIN&&G){relabel113();if(G.v113&&G.v113.need)mig113();chainDaily113();chTick113();}}catch(e){console.warn("v113 day",e);}return r;};}
+{const _rt=renderTop;renderTop=function(){try{if(G){relabel113();if(!MAPWIN&&G.v113&&G.v113.need)mig113();}}catch(e){}return _rt.apply(this,arguments);};}
+Object.assign(TUTOR,{"main|The one road":"The Path has twenty chapters in four acts: Bone 17 takes the street (1–5), La Cattedrale becomes the cartel (6–10), the states and the holdings (11–15), the world (16–20). Every chapter opens with a story poster: the objective in one line and an opportunity to choose. Its steps are real game actions — a corner crew, a lieutenant, the Set Commander, kilos dealt in a month, a raid on a spot you scouted, a heist of a size, research, a chair on the Council — and one step of most chapters is a Master Plan step. A sealed chapter gives money, reputation and new names: recruits on The List, a professional, a lawyer. Stories never open by themselves: a 🕯️ candle waits until you click it. [PROPOSED numbers]"});
+/* the poster's chips also count new names: The List, professionals and lawyers met (v112's dry run did not see them) */
+const _snap113=snap112;snap112=function(g){const o=_snap113(g);try{o.ls113=(((g.v99||{}).ls)||[]).map(c=>c&&(c.id||c.n));o.pm113=Object.keys((g.v41||{}).met||{}).length;o.lm113=Object.keys((g.v42||{}).lmet||{}).length;}catch(e){}return o;};
+const _diff113=diff112;diff112=function(a,b){const C=_diff113(a,b);try{const A=new Set(a.ls113||[]),x=(b.ls113||[]).filter(i=>!A.has(i)).length;
+	if(x>0)C.push({ic:"👤",t:"+"+x+" on The List",g:1,v:x,fmt:y=>"+"+y+" on The List"});
+	const p=(b.pm113||0)-(a.pm113||0);if(p>0)C.push({ic:"📇",t:"+"+p+(p>1?" professionals":" professional")+" met",g:1,v:p,fmt:y=>"+"+y+" met"});
+	const l=(b.lm113||0)-(a.lm113||0);if(l>0)C.push({ic:"⚖️",t:"+"+l+(l>1?" lawyers":" lawyer")+" met",g:1,v:l,fmt:y=>"+"+y+" met"});}catch(e){}return C;};
+/* ===== end v113 ===== */
 
 
 

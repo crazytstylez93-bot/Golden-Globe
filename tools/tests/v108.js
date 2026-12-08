@@ -54,7 +54,7 @@ T(r.on&&r.g==="idle"&&/Add lab/i.test(r.t),"standing still: where to start ("+r.
 await p.click('#wh108 [data-w108="go"]');await p.waitForTimeout(400);r=await p.evaluate(()=>{const e=$(".hl107");return e?e.textContent.trim().slice(0,30):"";});T(/Add lab/i.test(r),"SHOW ME lights the button ("+r+")");
 /* 7. the Path */
 await reset();await p.evaluate(()=>{manage("ops","Farms");});await p.waitForTimeout(200);await p.evaluate(()=>{tick108();st108().s["page:ops|Farms"]={n:9,t:"x",g:"page"};});await ago(35000,35000);r=await tick();
-const step=await p.evaluate(()=>cur59().S.g[0]);T(r.on&&r.g==="path"&&r.t.includes(step),"standing still: the Path's next step ("+r.t+")");
+const step=await p.evaluate(()=>cur59().S.g[0]);T(r.on&&r.g==="path"&&r.t.includes(step),"standing still: the Path's next step ("+r.t+") "+await p.evaluate(()=>JSON.stringify({i:cur59().i,lad:G.lad,ks:Object.entries(st108().s).filter(([k])=>/^(path|idle|page:ops)/.test(k)).map(([k,v])=>k+"="+v.n+"/"+(v.got||0)),m:mode108(),RT:{in:Date.now()-RT108.in,last:Date.now()-RT108.last}})));
 await p.click('#wh108 [data-w108="go"]');await p.waitForTimeout(700);r=await p.evaluate(()=>key108());T(r!=="ops|Farms","GO follows the Path ("+r+")");
 await reset();await p.evaluate(()=>manage("missions","The Path"));await p.waitForTimeout(300);await p.evaluate(()=>{tick108();st108().s["path:"+cur59().i].n=0;st108().s["page:"+key108()]={n:9,t:"x",g:"page"};});await ago(35000,35000);r=await tick();T(r.g!=="path","…but not on Missions ("+(r.id||"none")+" on "+await p.evaluate(()=>key108())+")");
 /* 8. a trick */
