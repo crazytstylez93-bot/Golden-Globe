@@ -991,3 +991,11 @@ Four sub-tabs: Streets (one district at a time) · Who's Who (one roster) · Rel
 - **The breadcrumb is one line with 🌍▾:** same frame, same height, hidden on the world map, the middle folded into "…".
 - **Holdings cards** show what the holding is made of: the branch icons, lit when owned, and the co-founders seated.
 - **Popups read across the room:** small popups drawn up to 1.3× larger, nothing under 12 px; story popups are big posters whose choices rise in and lift, in the A–D colours; the front page is cream newsprint.
+
+## v106 — one map box, the seat picker everywhere  [DECIDED 2026-12-08, Session 50]
+- **One box on the map:** the place on top (the world or the path), the view row under it, the panel under that — one gold frame top left, no second globe, no floating district card, filters four a row.
+- **Every choice of a person is the seat picker** (golden rule 20): no browser drop-down lists people anywhere.
+- **The picker reads across the room:** 2,160 px, 19 px names, 20 a page in two columns of ten, NEXT 20 bottom right; SORT (best fit, most willing, name, a skill) and SHOW (free first, everyone, only with a job).
+- **The job tag** in every box: the position and its own icon (the branch's building, the holding, the Organigram's line icon, the Bone 17 ladder), red La Cattedrale · purple Bone 17 · blue the holdings; "No Job Listed" dashed and plain. People with a job come last.
+- **No empty screen:** a dark layer with nothing on it brings the last window back or lifts.
+- **Portraits:** four styles mocked up in `docs/reference/mockups/v106/` (A La Luce, B La Banconota, C Il Manifesto, D L'Inchiostro); D with warm shadows (no dark sockets, no hollow cheeks). The owner picks.

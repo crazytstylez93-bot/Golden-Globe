@@ -47,6 +47,8 @@ New sections in v26: **Board** (everything you own as boxes by place), **Conques
 
 **v104 (Session 48) — the pages:** the map has a breadcrumb beside 🌍 and a START HERE seal on Los Angeles; hover a locked place to see what it takes. Missions › Jobs opens on ✅ Can do now. The Circle's icon waits until it is useful; an empty Circle page is one GO. Operations › Catalogue = seven cards with BUY (🎯 PATH STEP marks the kind the Path wants). Logistics › Routes: STAGES is a drop-down. Recruit folds the locked sources. The family tree opens on Luis. Nonna's match is a Needs-you square. The Organigram has only 🪑 PICK. Ranking cards: WANTS and GIVES. The Books' cards are in 📊 NUMBERS.
 
+**v106 (Session 50) — one map box and the seat picker everywhere:** the map's top left is one box: where you are on top, the view buttons under it, the panel under that. Every place you choose a person opens WHO TAKES THE SEAT: 20 a page, people with a job last, SORT and SHOW at the top, and a coloured tag in each box with their job (red La Cattedrale, purple Bone 17, blue the holdings) or "No Job Listed".
+
 **v105 (Session 49) — the owner's pictures:** the map's breadcrumb sits beside 🌍 (not on the world map). A person's page shows their STORY goal and their little FAMILY TREE right on the tiles, and a single person's three best matches; the old-layout buttons are gone. Holdings cards show their branches. Popups are bigger and easier to read; stories open as big posters.
 
 ## 🗺️ Map

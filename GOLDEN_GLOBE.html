@@ -2076,7 +2076,7 @@ details.lb33.dd36>summary{grid-template-columns:44px minmax(150px,260px) 1fr min
 <script>
 /* ================= GOLDEN GLOBE — DATA ================= */
 "use strict";
-const BUILD_ID = "v105 (2026-12-08)";
+const BUILD_ID = "v106 (2026-12-08)";
 
 /* ---------- products (US DISTRIBUTION TAB / PRODUCTION INFO) ---------- */
 const PRODUCTS = [
@@ -31420,6 +31420,108 @@ function boot105(){const m=$("#modal");if(!m||m._o105)return;m._o105=1;new Mutat
 setTimeout(boot105,0);
 /* ===== end v105 ===== */
 
+/* ===== v106: one map box, the seat picker on every person drop-down, no empty screen (the owner, Session 50) ===== */
+const V106={wait:150};
+/* ---------- 1. the map box: the place on top, the view row, the panel under it — one frame ---------- */
+let PIN106=null;
+function box106(){if(MAPWIN||typeof MAP47!=="function"||!MAP47())return;const ov=$("#oval47"),ly=$("#layers"),dp=$("#dpanel");if(!ov||!ly||!dp)return;let B=$("#mb106");
+	if(!B){B=document.createElement("div");B.id="mb106";document.body.appendChild(B);}
+	if(ov.parentNode!==B)B.appendChild(ov);if(ly.parentNode!==B)B.appendChild(ly);if(dp.parentNode!==B)B.appendChild(dp);document.body.classList.add("mb106");}
+function card106(){const P=$("#dpanel");if(!P||!$("#mb106"))return;P.querySelectorAll(".dc106").forEach(x=>x.remove());const id=PIN106;
+	if(!id||G.ui.sel!==id||!onCity66())return;let h="";try{h=dcard66(id,true);}catch(e){}if(!h)return;
+	const db=P.querySelector(".db")||P,at=db.querySelector(".tabs,.tb23,.ptabs")||null,d=document.createElement("div");d.className="dc106";d.innerHTML=h;
+	if(at&&at.parentNode===db)at.after(d);else db.prepend(d);
+	d.addEventListener("click",e=>{const b=e.target.closest("[data-dc66]");if(!b)return;e.stopPropagation();const k=b.dataset.dc66;if(k==="x"){unpin66();return;}if(PIN106)do66(k,PIN106);});}
+{const _p=pin66;pin66=function(id){if(!MAPWIN&&$("#mb106")){PIN106=id;try{dHide66(true);}catch(e){}PIN66=id;G.ui.dp47=1;try{fold47();}catch(e){}card106();return;}return _p.apply(this,arguments);};
+ const _u=unpin66;unpin66=function(){PIN106=null;$$("#dpanel .dc106").forEach(x=>x.remove());return _u.apply(this,arguments);};}
+{const _r=renderPanel;renderPanel=function(){const r=_r.apply(this,arguments);try{box106();card106();}catch(e){console.warn("v106",e);}return r;};}
+/* the place row: the World too, one globe only */
+{const _c=crumb104;crumb104=function(){const r=_c.apply(this,arguments);try{const b=$("#bc104");if(!b||MAPWIN)return r;b.hidden=false;if(G.ui.level==="world")b.innerHTML=`<span class="w106">🌍</span><b>The World</b>`;}catch(e){console.warn("v106",e);}return r;};}
+{const _f=fold47;fold47=function(){const r=_f.apply(this,arguments);try{const o=$("#ov47");if(o&&$("#mb106"))o.dataset.tip=G.ui.dp47!==0?"Fold the panel away":"Open the panel: control, build, filters";}catch(e){}return r;};}
+function ic106(){if(!$("#mb106"))return;["#bPlan","#bWar16","#bOff66"].forEach(q=>{const x=$("#layers "+q);if(!x||x.dataset.ic106)return;const t=x.textContent.trim(),i=t.split(/\s+/)[0];x.dataset.ic106="1";x.dataset.tip=(x.dataset.tip?t+" — "+x.dataset.tip:t);x.removeAttribute("title");x.textContent=i;x.classList.add("i106");});}
+{const _l=renderLayers;renderLayers=function(){const r=_l.apply(this,arguments);try{box106();ic106();}catch(e){}return r;};}
+{const _s=showTab;showTab=function(){const r=_s.apply(this,arguments);try{box106();}catch(e){}return r;};}
+setTimeout(()=>{try{box106();crumb104();ic106();}catch(e){}},0);
+{const _f=positionFilter56;positionFilter56=function(){const r=_f.apply(this,arguments);try{const f=$("#fly28"),B=$("#mb106");if(f&&B&&f.classList.contains("on")&&B.getClientRects().length){const z=parseFloat(getComputedStyle(f).zoom)||1,R=B.getBoundingClientRect(),x=f.getBoundingClientRect();if(x.left<R.right+8)f.style.left=((R.right+10)/z).toFixed(0)+"px";}}catch(e){}return r;};}
+/* ---------- 2. a window that opens nothing leaves no empty screen ---------- */
+function emp106(){const m=$("#modal");if(!m||!m.classList.contains("on")||m.firstElementChild)return;
+	if(STK32.length){const x=STK32.pop();m.appendChild(x.f);m.className=x.cls.replace(/\bstk32\b/,"")+(STK32.length?" stk32":"");m.classList.add("on");
+		const p=m.querySelector(".pop");if(p&&typeof p._r35==="function"){const f=p._r35;try{m.innerHTML="";f();}catch(e){console.warn("v106",e);}}}
+	else m.classList.remove("on");}
+document.addEventListener("click",()=>setTimeout(emp106,V106.wait),true);
+/* ---------- 3. the seat picker on every drop-down of people (golden rule 20) ---------- */
+function isP106(sel){if(!sel||sel.tagName!=="SELECT"||sel.multiple||sel.disabled||!G)return false;if(sel.hasAttribute("data-no106")||sel.hasAttribute("data-s77")||sel.id==="pw88"||sel.closest(".st98,#mb106,.sl77"))return false;
+	let nx=sel.nextElementSibling;if(nx&&nx.dataset&&nx.dataset.pk99)return false;const fam=(G.fam22&&G.fam22.p)||{},rec=G.recruits||{};let any=false;
+	for(const o of sel.options){const v=o.value;if(!v){if(/assign|nobody|vacant|pick someone|who takes|chair \d|a made man|man of the crew|charge against|no made men/i.test(o.textContent))any=true;continue;}if(v==="Luis Virelli"||G.crew.includes(v)||fam[v]||rec[v])return true;}return any;}
+function row106(sel){for(const q of [".rw81",".rw62",".dcr66",".fr26","tr","label","li"]){const x=sel.closest(q);if(x)return x;}return sel.parentElement;}
+function role106(sel){for(const a of sel.attributes){if(!/^data-/.test(a.name))continue;const p=String(a.value).split("|"),r=p[p.length-1];if(FIT98[r])return r;}
+	const row=row106(sel),t=((row&&row.textContent)||"").toLowerCase();for(const k of Object.keys(FIT98))if(k!=="any"&&t.includes(k))return k;return "any";}
+function title106(sel){const row=row106(sel),s=row&&[...row.querySelectorAll("span,b,th,td,em")].find(x=>!x.contains(sel)&&x.textContent.trim());let t=((s&&s.textContent)||"").replace(/\s+/g," ").trim().replace(/\s*\d+\s*\/\s*\d+\s*$/,"");
+	if(!t||t.length<2){const o=sel.options[0],x=o&&!o.value?o.textContent.replace(/^[\s—–＋+-]+|[\s—–…]+$/g,"").replace(/assign/i,"").trim():"";t=x?x.charAt(0).toUpperCase()+x.slice(1):"A seat";}return esc(t.slice(0,60));}
+function sub106(sel){const h=sel.closest(".pop")?.querySelector(".hd62 h3,h3,h2");return ((h&&h.textContent)||"").replace(/\s+/g," ").trim().slice(0,70);}
+let OK106=null;
+function loc106(sel){if(sel.id)return "#"+CSS.escape(sel.id);for(const a of sel.attributes)if(/^data-/.test(a.name))return `select[${a.name}="${CSS.escape(a.value)}"]`;
+	const v=sel.closest(".view");if(v&&v.id){const i=[...v.querySelectorAll("select")].indexOf(sel);if(i>=0)return "#"+v.id+" select:nth-of-type(1)@"+i;}return "";}
+function find106(q){if(!q)return null;if(q.includes("@")){const [v,i]=q.split("@");const h=$(v.split(" ")[0]);return h?h.querySelectorAll("select")[+i]||null:null;}return document.querySelector(q);}
+function open106(sel){const m=$("#modal"),inM=!!sel.closest("#modal"),role=role106(sel),title=title106(sel),Q=loc106(sel);OK106=null;
+	const restore=()=>{const x=STK32.pop();if(!x){m.classList.remove("on");return false;}m.innerHTML="";m.appendChild(x.f);m.className=x.cls.replace(/\bstk32\b/,"")+(STK32.length?" stk32":"");m.classList.add("on");return true;};
+	if(inM)push32("");
+	const S={id:"g106:"+(sel.getAttribute("data-st81")||sel.getAttribute("data-st")||sel.id||sel.name||title),ic:"🪑",title,sub:sub106(sel)||"",role,
+		put:n=>{if(ROLES[role]&&typeof v9Fits==="function"&&!v9Fits(n,role)){toast(short22(n)+" does not do this job.");return false;}OK106=n;return true;},
+		after:n=>{if(inM)restore();else m.classList.remove("on");if(OK106===n){const x=(!sel.isConnected&&find106(Q))||sel;set99(x,n);}OK106=null;},
+		back:inM?()=>restore():undefined};
+	seat98(S,"");}
+function want106(e){const s=e.target;if(!s||s.tagName!=="SELECT"||!isP106(s))return;if(e.type==="keydown"&&![" ","Enter","ArrowDown","ArrowUp"].includes(e.key))return;if(e.type==="mousedown"&&e.button!==0)return;
+	e.preventDefault();e.stopPropagation();try{open106(s);}catch(er){console.warn("v106",er);}}
+document.addEventListener("mousedown",want106,true);document.addEventListener("keydown",want106,true);
+/* the picker opens on a tab with people in it */
+{const _s=seat98;seat98=function(S,tab){const fresh=!$("#modal.on .pop.st98");const m=_s.apply(this,arguments);
+	try{if(fresh&&m&&m.querySelector(".ls98 .em98")){const T={};m.querySelectorAll("[data-t98]").forEach(b=>T[b.dataset.t98]=+((b.querySelector("b")||{}).textContent||0));
+		const k=["crew","fam","rec","con"].find(k=>T[k]>0);if(k&&k!==(G.ui.s98||{}).t)return _s.call(this,S,k);}}catch(e){console.warn("v106",e);}return m;};}
+/* ---------- 4. the seat picker, larger and calmer (the owner, Session 50): 20 a page, people with a job last, a sort, small stamps by organisation ---------- */
+const V106P={page:20};
+function org106(n,j){try{const P=pos40(n);if(P&&P.length){const o=P[0].o;return o==="c"?"c":o==="h"?"h":"b";}}catch(e){}
+	const t=String(j||"").toLowerCase();if(/made man|capo|council|consigliere|underboss|cattedrale/.test(t))return "c";if(/front job|manager|head of board|holding|co-founder|pizzeria|branch|landlord/.test(t))return "h";return "b";}
+/* who holds a job: on one now (crew), or a position in La Cattedrale, Bone 17 or the holdings */
+function job106(n){if(!n||!G)return null;let j="",P=[];try{j=onJob100(n)||"";}catch(e){}try{P=pos40(n)||[];}catch(e){}if(!j&&!P.length)return null;
+	const t=j==="in this plan"?j:(P[0]&&P[0].t)||j;return {t:String(t),o:org106(n,t),busy:!!j};}
+function wl106(x,kind){if(kind==="fam"||kind==="con")return x.int100!=null?x.int100:(x.want||0);return x.loy||0;}
+function sk106(n,k){try{return (sk32(n)||{})[k]||0;}catch(e){return 0;}}
+function srt106(L,kind){if(!Array.isArray(L))return L;const U=G.ui.s98||{},so=U.so106||"fit",sh=U.sh106||"free";const H=new Map();L.forEach(x=>H.set(x,!!job106(x.n)));
+	const by=so==="name"?(a,b)=>String(short22(a.n)).localeCompare(String(short22(b.n))):so==="want"?(a,b)=>wl106(b,kind)-wl106(a,kind)||b.fit-a.fit
+		:so.indexOf("sk:")===0?((k)=>(a,b)=>sk106(b.n,k)-sk106(a.n,k)||b.fit-a.fit)(so.slice(3)):(a,b)=>b.fit-a.fit;
+	let A=L.slice().sort(by);if(sh==="job")A=A.filter(x=>H.get(x));else if(sh==="free")A=A.filter(x=>!H.get(x)).concat(A.filter(x=>H.get(x)));return A;}
+{const w=(f,k)=>function(){return srt106(f.apply(this,arguments),k);};famL98=w(famL98,"fam");crewL98=w(crewL98,"crew");recL98=w(recL98,"rec");conL98=w(conL98,"con");}
+/* the right icon for a position (the owner): a branch wears its building's icon, a holding its own, La Cattedrale's seats the Organigram's line icons, Bone 17's ranks their ladder icons */
+function icon106(n,e){if(!e)return "";const k=String(e.key||""),t=String(e.t||""),L=(typeof LAD50!=="undefined"&&LAD50)||{};
+	try{if(/^(hb|mg):/.test(k)){const S=SPECS.find(x=>x.id===k.slice(3));if(S&&S.ic)return S.ic;}
+		if(/^cf:/.test(k)){const H=H35.find(x=>x.id===k.slice(3));if(H&&H.ic)return H.ic;}
+		if(/Holding owner/i.test(t)){const O=((G.hold22||{}).owners||[]).find(x=>x.n===n);if(O){const b=[...seatBr22(O.id).keys()][0],B=b&&HB22.find(x=>x.id===b);if(B&&B.ic)return B.ic;}const H=H35.find(h=>((hd35(h.id)||{}).f||[]).includes(n));if(H)return H.ic;}
+		if(e.o==="c"||k==="made"){const r=k==="made"?"Made man":/^(Capo|City Crown)/.test(t)?t:t.replace(/ —.*$/,"");const R=role45b(r);if(R&&R[0])return `<span class="sv106">${ic45b(R[0],"si106")}</span>`;}
+		if(e.o==="b"){const r=(L.b&&L.b.r)||[];const by=re=>(r.find(x=>re.test(x[1]))||[])[0];
+			if(/Crown/i.test(t))return by(/Crown/);if(/Commander/i.test(t))return by(/Commander/);if(/Lieutenant/i.test(t))return by(/Lieutenant/);if(/Hustler/i.test(t))return by(/Hustler/);if(/Soldier/i.test(t))return by(/Soldier/);if(/Runner/i.test(t))return by(/Runner/);}}catch(er){}
+	return e.ic||"";}
+/* the job tag (the owner): in the empty middle of every person box, coloured by the organisation — red La Cattedrale · purple Bone 17 · blue the holdings; "No Job Listed" in plain cream */
+function jtag106(x){const J=x&&job106(x.n);if(!J)return `<span class="jt106 n" data-tip="${esc(short22(x.n))} holds no position with us yet">No Job Listed</span>`;let P=[];try{P=pos40(x.n)||[];}catch(e){}
+	const nm={c:"La Cattedrale",b:"Bone 17",h:"the holdings"}[J.o],ic=icon106(x.n,P[0])||(J.busy?"⛔":"🪑"),more=P.length>1?` <u>+${P.length-1}</u>`:"",all=P.map(y=>y.t).join(" · ")||J.t;
+	return `<span class="jt106 ${J.o}${J.busy?" bz":""}" data-tip="${esc(short22(x.n)+" — "+all+" ("+nm+")"+(J.busy?". On the job now: free them first to seat them here.":". Holds a seat already: a second one is possible."))}">${J.busy?"<b>ON THE JOB</b>":""}<i>${ic}</i><em>${esc(J.t)}</em>${more}</span>`;}
+{const _r=row98;row98=function(x,kind,i){let h=_r.apply(this,arguments);try{h=h.replace(/<span class="sj100"[^>]*>ON THE JOB<small>[\s\S]*?<\/small><\/span>/,"");if(!x)return h;
+	if(x.pos&&kind!=="rec"){const sm=" · "+esc(x.pos);h=h.replace(sm+"</small>","</small>");h=h.replace(">"+esc(x.pos)+"</small>",">free to take it</small>");}
+	if(job106(x.n))h=h.replace('<div class="r98 ','<div class="r98 hj106 ');h=h.replace(/(<span class="nm98">[\s\S]*?<\/small><\/span>)/,"$1"+jtag106(x));}catch(e){}return h;};}
+{const _s=seat98;seat98=function(S,tab){const m=_s.apply(this,arguments);try{if(!m||!m.querySelector(".pop.st98"))return m;const U=G.ui.s98||{},key=[U.t,U.q,U.so106,U.sh106,U.f].join("|");if(U.k106!==key){U.k106=key;U.pg106=0;}
+	const W=FIT98[S.role]||FIT98.any,mine=Object.keys(W).sort((a,b)=>W[b]-W[a]),rest=SK32.map(x=>x[0]).filter(k=>!mine.includes(k)),skO=k=>{const s=SK32.find(x=>x[0]===k);return s?`<option value="sk:${k}" ${U.so106==="sk:"+k?"selected":""}>${s[1]} ${s[2]}${mine.includes(k)?" ★":""}</option>`:"";};
+	const tb=m.querySelector(".tb98"),q=tb&&tb.querySelector(".q98");
+	if(q){q.insertAdjacentHTML("afterend",`<label class="so106">SORT <select data-so106>${[["fit","Best fit"],["want","Most willing"],["name","Name A–Z"]].map(([k,l])=>`<option value="${k}" ${(U.so106||"fit")===k?"selected":""}>${l}</option>`).join("")}<optgroup label="A skill (★ this seat needs it)">${mine.map(skO).join("")}${rest.map(skO).join("")}</optgroup></select></label>
+		<label class="so106">SHOW <select data-sh106>${[["free","Free first, jobs last"],["all","Everyone, mixed"],["job","Only those with a job"]].map(([k,l])=>`<option value="${k}" ${(U.sh106||"free")===k?"selected":""}>${l}</option>`).join("")}</select></label>`);}
+	const R=[...m.querySelectorAll(".ls98 > .r98")],per=V106P.page,np=Math.max(1,Math.ceil(R.length/per));U.pg106=Math.min(U.pg106||0,np-1);const a=U.pg106*per;
+	R.forEach((r,i)=>{r.hidden=i<a||i>=a+per;});
+	const ls=m.querySelector(".ls98");if(ls&&R.length>per)ls.insertAdjacentHTML("afterend",`<div class="pg106"><span>${a+1}–${Math.min(a+per,R.length)} of ${R.length}</span>${btn62("‹ PREVIOUS 20","",null,`data-pg106="-1" ${U.pg106?"":"disabled"}`)}${btn62("NEXT 20 ›","g",null,`data-pg106="1" ${U.pg106<np-1?"":"disabled"}`)}</div>`);
+	else if(ls)ls.insertAdjacentHTML("afterend",`<div class="pg106"><span>${R.length} ${R.length===1?"name":"names"}</span></div>`);
+	const re=()=>seat98(S,U.t);m.querySelectorAll("[data-pg106]").forEach(b=>b.onclick=()=>{U.pg106=(U.pg106||0)+ +b.dataset.pg106;re();});
+	const so=m.querySelector("[data-so106]"),sh=m.querySelector("[data-sh106]");if(so)so.onchange=()=>{U.so106=so.value;re();};if(sh)sh.onchange=()=>{U.sh106=sh.value;re();};
+	ls&&ls.addEventListener("wheel",e=>{if(R.length<=per)return;const d=e.deltaY>0?1:-1,n=(U.pg106||0)+d;if(n<0||n>=np)return;e.preventDefault();U.pg106=n;re();},{passive:false});}catch(e){console.warn("v106 picker",e);}return m;};}
+/* ===== end v106 ===== */
+
 
 
 
@@ -34265,6 +34367,64 @@ body #paper.big25 .gzp25 .small{font-size:13px!important;font-style:italic}
 body #paper.big25 .rc25{background:#1b140d;border-radius:6px;padding:8px 12px}body #paper.big25 .rc25 :is(b,span){color:#f3e6c8!important}body #paper.big25 .rc25 .small{font-size:13px!important}
 .pv105 .tr105 .mi105{width:36px;height:42px}.pv105 .tr105 .mf105.me .mi105{width:44px;height:52px}.pv105 .tr105 .vl105{height:6px}.pv105 .tr105 .mf105 small{font-size:12px;line-height:1.1}.b1-49 .bt49.pv105{gap:6px;padding:10px 16px}
 /* end v105 css */
+/* v106: one map box */
+#mb106{display:none}
+body.v47.map47 #mb106{display:flex;flex-direction:column;position:fixed;left:14px;top:134px;width:520px;max-height:calc(100vh - 300px);z-index:38;background:linear-gradient(#1d1410,#110b08);border:2px solid #c9a24a;border-radius:12px;box-shadow:0 12px 30px #000c,inset 0 0 0 1px #4a3215;overflow:hidden}
+body.v47.map47 #mb106 #oval47{position:static!important;display:flex!important;flex-direction:row;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid #5a4020;background:linear-gradient(#3a1414,#200b0b);left:auto!important;top:auto!important}
+#mb106 #bc104{order:1;flex:1;min-width:0;height:auto!important;border:0!important;background:none!important;box-shadow:none!important;padding:0!important;font-size:15px;overflow:hidden;white-space:nowrap}#mb106 #bc104 > *{flex:0 0 auto}#mb106 #bc104 > b{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+#mb106 #bc104 b{font-size:16px;color:#f6e3ae}#mb106 #bc104 .w106{margin-right:8px;font-size:18px}
+body.v47 #mb106 #ov47{order:2;flex:0 0 auto;width:34px!important;max-width:34px!important;height:30px!important;padding:0!important;border:1px solid #c9a24a!important;border-radius:8px!important;background:#2a1a10;position:relative;justify-content:center}
+#mb106 #ov47 > *{display:none!important}#mb106 #ov47::after{content:"▾";color:#e6c46c;font-size:18px;line-height:28px;display:block;text-align:center;transition:transform .2s}#mb106 #ov47.on::after{transform:rotate(180deg)}
+body.v47 #mb106 #layers{position:static!important;left:auto!important;top:auto!important;max-width:none!important;display:flex;flex-wrap:wrap;gap:5px;padding:8px 10px;border-bottom:1px solid #5a4020;background:#160e0a}
+#mb106 #layers > span{display:none}#mb106 #layers{gap:4px!important}#mb106 #layers button{font-size:12px;padding:4px 6px;border-radius:7px;white-space:nowrap}
+#mb106 #layers #bPlan,#mb106 #layers #bWar16,#mb106 #layers #bOff66{margin-left:0}
+#mb106 #layers [data-f="art"]{margin-right:0}#mb106 #layers .i106{font-size:15px!important;padding:2px 8px!important}#mb106 #layers .i106:first-of-type{margin-left:auto!important}
+body.v47 #mb106 #dpanel{position:static!important;width:auto!important;max-height:none!important;flex:1 1 auto;min-height:0;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:auto}
+body.v47.dp47 #mb106 #dpanel{display:flex}
+/* the filters as tiles, four a row */
+#mb106 .fo53 .fbg28,#mb106 .fbg28{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:6px}
+#mb106 .fbx28{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:7px 4px 5px!important;min-height:0!important;text-align:center;position:relative;border-left:0!important;border-top:3px solid var(--c28)!important;border-radius:8px}
+#mb106 .fbx28 .fi28{font-size:20px}#mb106 .fbx28 b{font-size:12px;line-height:1.15}#mb106 .fbx28 .fc28{position:absolute;top:3px;right:6px;font-size:12px}
+#mb106 .fbx28 .fs28{font-size:11px!important;padding:1px 8px!important;margin:2px 0 0!important}
+#mb106 .fbx28:not(.on){opacity:.7}
+/* the district inside the panel */
+.dc106{margin:8px 10px 10px;padding:10px 12px;border:1px solid #6a4a20;border-radius:10px;background:linear-gradient(#24170f,#170f0a)}
+.dc106 .dch66{display:flex;align-items:center;gap:8px}.dc106 .dch66 > div{flex:1}.dc106 .dch66 b{font-size:18px;display:block}
+.dc106 .b62,.dc106 .dch166{display:none!important}.dc106 .dcf66 .btn62{padding:5px 10px!important;font-size:12px!important}.dc106 .dcr66{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font-size:14px}.dc106 .dcf66{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+/* the seat picker, larger: 20 a page in two columns of ten, every word readable */
+.pop.st98{width:min(2160px,95vw)!important}
+.st98 .bd62{max-height:none;gap:10px}
+.st98 .hd62 h3{font-size:30px}.st98 .sb98{font-size:16px}
+.tb98{gap:8px}.tb98 .btn62{font-size:16px;padding:9px 16px}.tb98 .btn62 b{font-size:16px}
+.tb98 .q98{font-size:17px;padding:9px 12px}.tb98 .f98{font-size:16px;padding:8px 10px}
+.so106{display:flex;align-items:center;gap:6px;font:700 13px Georgia,serif;letter-spacing:1px;color:#e6c46c}
+.so106 select{font:16px Georgia,serif;padding:8px 10px;background:#140d0b;color:#e8d8b8;border:1px solid #6b5230;border-radius:4px;max-width:260px}
+.lg98{font-size:15px}
+.ls98{grid-template-rows:repeat(10,minmax(0,1fr));height:min(800px,calc(100vh - 420px));overflow:visible;gap:10px 12px;padding-top:8px}
+.ls98 > .r98[hidden]{display:none}
+.r98{grid-template-columns:24px 54px minmax(190px,1fr) 120px auto auto auto auto auto;gap:10px;padding:6px 12px;min-height:0}
+.r98 .pic12.pk98{width:52px;height:52px}
+.r98 .nm98 b{font-size:19px}.r98 .nm98 small{font-size:15px}
+.r98 .ft98{height:22px;border-radius:11px}.r98 .ft98 b{font-size:14px;line-height:20px}
+.r98 .sk98,.r98 .ly98,.r98 .wn98,.r98 .dl100{font-size:15px}
+.r98 .btn62{font-size:15px;padding:9px 16px}.r98 .tg98{font-size:16px}
+.em98{font-size:17px}
+/* the job tag in the middle of the box */
+.r98{grid-template-columns:24px 54px minmax(170px,1fr) minmax(0,1.15fr) 120px auto auto auto auto auto}
+.jt106{display:inline-flex;align-items:center;gap:7px;justify-self:start;max-width:100%;min-width:0;padding:5px 12px;border:2px solid;border-radius:6px;font:700 15px Georgia,serif;white-space:nowrap;overflow:hidden;opacity:1!important;filter:none!important}
+.jt106 em{font-style:normal;overflow:hidden;text-overflow:ellipsis;min-width:0}.jt106 i{font-style:normal}.jt106 u{text-decoration:none;opacity:.85;font-size:13px}
+.jt106 b{font-size:11px;letter-spacing:1.5px;padding:1px 6px;border-radius:3px;background:#0008}
+.jt106.c{border-color:#d23a3a;color:#ffb0b0;background:#d23a3a2e}
+.jt106.b{border-color:#9a5ad8;color:#dcc0ff;background:#9a5ad82e}
+.jt106.h{border-color:#3d8ad8;color:#b4d8ff;background:#3d8ad82e}
+.jt106.n{border-color:#6b5a44;border-style:dashed;color:#cbbd9c;background:#ffffff08;font-weight:400;font-style:italic}
+.r98.oj100>.jt106{opacity:1!important}
+.pg106{display:flex;justify-content:flex-end;align-items:center;gap:10px;font-size:15px;color:#d8c69c}
+.pg106 .btn62{font-size:15px;padding:8px 18px}.pg106 .btn62:disabled{opacity:.35}
+/* the map corner box (alerts, threats …) stands beside the map box, never on its edge */
+body.mb106.v47 #ov13{left:550px!important}
+.jt106 .sv106{display:inline-flex;width:20px;height:20px}.jt106 .si106{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* end v106 css */
 
 
 </style>

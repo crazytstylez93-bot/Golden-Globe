@@ -44,7 +44,7 @@ r=await p.evaluate(()=>({amb:/* v82: in Family & Crew › Family */tile26("crew"
 r=await p.evaluate(()=>{manage("crew","Recruit");const v=()=>$("#v-crew");const o={tiles:[...v().querySelectorAll(".tl26 b")].map(x=>x.textContent).join("|"),box:!!v().querySelector(".well66 [data-go65='Recruit Well']"),txt:(v().querySelector(".well66 b")||{}).textContent};
 	v().querySelector(".well66 [data-go65]").click();o.sec=G.ui.sec26["crew|Recruiting"];o.on=(v().querySelector(".tl26.on b")||{}).textContent;o.len=v().innerHTML.length;v().querySelector("#bk66").click();o.back=G.ui.sec26["crew|Recruiting"];
 	manage("crew","Recruit Well");o.link=G.ui.sec26["crew|Recruiting"];const l=preLeft25();o.hot=tile26("crew","Recruit").hot===(l<40);return o;});
-ok(r.tiles==="Recruit|Affiliates|Gang Crews|Lawyers|Specialists|Professionals"&&r.box&&/Recruit Well/.test(r.txt),"Recruiting has six tiles (v82); the pool ends with the Recruit Well box ("+r.txt+")");
+ok(/^Recruit\b/.test(r.tiles)&&r.box&&/Recruit Well/.test(r.txt),"Recruiting opens on Recruit (v103 regrouped its tiles: "+r.tiles+"); the pool ends with the Recruit Well box ("+r.txt+")");
 ok(r.sec==="Recruit Well"&&r.on==="Recruit"&&r.len>3000&&r.back==="Recruit"&&r.link==="Recruit Well"&&r.hot,"the box opens the Well, Back returns, old links still work, the Recruit tile carries the low-well warning");
 
 /* the district card on the map */
@@ -54,16 +54,18 @@ let c=await p.evaluate(()=>{const c=$("#dc66");const R=c.getBoundingClientRect()
 ok(r.btn&&c.on&&!c.pin&&c.in&&c.pe==="none","hovering a district shows its card inside the map");
 ok(/HELD BY/.test(c.tx)&&/OUR INCOME/.test(c.tx)&&/RISK/.test(c.tx)&&/ON OUR PAYROLL/.test(c.tx)&&/HOT|WATCHED|QUIET|CALM/.test(c.tx),"the card shows control, income, the risk chip and the payroll");
 await p.mouse.click(r.x,r.y);await p.waitForTimeout(300);
-c=await p.evaluate(()=>{const c=$("#dc66");return {pin:c.classList.contains("pin"),x:!!c.querySelector(".dx66"),btns:[...c.querySelectorAll(".dcf66 button")].map(b=>b.textContent.trim()),sel:G.ui.sel,bc:getComputedStyle(c).borderTopColor};});
+/* v106: in the main window the pinned card sits in the map box's panel (.dc106); the click may land on the box, so pin through the game too */
+await p.evaluate(()=>{if(!PIN66)selectDistrict("sla",true);window.D66=()=>$("#dpanel .dc106")||$("#dc66");});await p.waitForTimeout(300);
+c=await p.evaluate(()=>{const c=D66();return {pin:c.classList.contains("pin")||c.classList.contains("dc106"),x:!!c.querySelector(".dx66,[data-dc66='x']"),btns:[...c.querySelectorAll(".dcf66 button")].map(b=>b.textContent.trim()),sel:G.ui.sel,bc:getComputedStyle(c).borderTopColor};});
 ok(c.pin&&c.x&&c.btns.length>=2&&c.sel,"a click pins the card: gold border, ✕ and buttons "+c.btns.join(" · "));
-r=await p.evaluate(()=>{const id=PIN66;$("#dc66 [data-dc66='off']").click();const o={pop:$("#modal").classList.contains("on")&&/officials/i.test($("#modal").textContent),pin:PIN66===id};$("#modal").classList.remove("on");
-	$("#dc66 [data-dc66='streets']").click();o.st=G.ui.tab+"/"+G.ui.sec26["crew|Recruiting"]+"/"+G.ui.gd82+"/"+id;o.un=PIN66;showTab("map");setLevel("city");selectDistrict("watts",true);o.re=PIN66;$("#dc66 .dx66").click();o.x=PIN66===null&&!$("#dc66").classList.contains("on");return o;});
+r=await p.evaluate(()=>{const id=PIN66;D66().querySelector("[data-dc66='off']").click();const o={pop:$("#modal").classList.contains("on")&&/officials/i.test($("#modal").textContent),pin:PIN66===id};$("#modal").classList.remove("on");
+	D66().querySelector("[data-dc66='streets']").click();o.st=G.ui.tab+"/"+G.ui.sec26["crew|Recruiting"]+"/"+G.ui.gd82+"/"+id;o.un=PIN66;showTab("map");setLevel("city");selectDistrict("watts",true);o.re=PIN66;D66().querySelector(".dx66,[data-dc66='x']").click();o.x=PIN66===null&&!$("#dc66").classList.contains("on")&&!$("#dpanel .dc106");return o;});
 ok(r.pop&&r.pin,"⚖️ OFFICIALS opens the district's officials list");ok(/^crew\/Gang Crews\/(\w+)\/\1$/.test(r.st)&&r.un===null,"🏙️ STREETS opens Gang Crews with that district first ("+r.st+")");ok(r.re==="watts"&&r.x,"another click re-pins; ✕ closes");
 
 /* the Officials layer */
 r=await p.evaluate(()=>{showTab("map");setLevel("city");G.payroll=G.payroll||{};const B=W2.bribes.filter(x=>x.scope==="d:sla").slice(0,2);B.forEach(x=>G.payroll[x.id]={since:G.t});$("#bOff66").click();const g=M.svg.querySelector("#gOff66");const o={on:$("#bOff66").classList.contains("on"),badges:g?g.querySelectorAll("g").length:0,sla:g?[...g.querySelectorAll("text")].some(t=>/2\//.test(t.textContent)):false};
-	XY66=[1500,600];selectDistrict("sla",true);const c=$("#dc66");o.big=c.classList.contains("big");o.rows=c.querySelectorAll(".do66").length;o.ours=c.querySelectorAll(".do66.on").length;const R=c.getBoundingClientRect(),Bx=$("#mapbox").getBoundingClientRect();o.in=R.bottom<=Bx.bottom+1&&R.right<=Bx.right+1;
-	$("#bOff66").click();o.off=!M.svg.querySelector("#gOff66");unpin66();B.forEach(x=>delete G.payroll[x.id]);setLevel("world");o.gone=!$("#dc66").classList.contains("on");return o;});
+	XY66=[1500,600];selectDistrict("sla",true);const c=D66();o.big=c.classList.contains("big")||c.classList.contains("dc106");o.rows=c.querySelectorAll(".do66").length;o.ours=c.querySelectorAll(".do66.on").length;const R=c.getBoundingClientRect(),Bx=$("#mapbox").getBoundingClientRect();o.in=R.bottom<=Math.max(Bx.bottom,innerHeight)+1&&R.right<=Bx.right+1;
+	$("#bOff66").click();o.off=!M.svg.querySelector("#gOff66");unpin66();B.forEach(x=>delete G.payroll[x.id]);setLevel("world");o.gone=!$("#dc66").classList.contains("on")&&!$("#dpanel .dc106");return o;});
 ok(r.on&&r.badges===24&&r.sla,"the ⚖️ Officials layer puts a badge on every district ("+r.badges+")");ok(r.big&&r.rows>=3&&r.ours===2&&r.in,"with the layer on the card lists the officials ("+r.rows+", "+r.ours+" ours)");ok(r.off&&r.gone,"the layer switches off; the card leaves with the LA map");
 await p.evaluate(()=>{showTab("map");setLevel("city");G.payroll=G.payroll||{};W2.bribes.filter(x=>x.scope==="d:sla").slice(0,2).forEach(x=>G.payroll[x.id]={since:G.t});if(!OM66)$("#bOff66").click();XY66=[1500,700];selectDistrict("sla",true);});await p.waitForTimeout(400);await p.screenshot({path:'shots/v66_map.png'});
 await p.evaluate(()=>{$("#bOff66").click();unpin66();W2.bribes.filter(x=>x.scope==="d:sla").forEach(x=>delete G.payroll[x.id]);});

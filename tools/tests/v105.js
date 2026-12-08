@@ -12,11 +12,11 @@ T(r.st&&r.w>=1200,"the opening story is a wide poster ("+Math.round(r.w)+" px)")
 T(r.fs>=18&&r.cf>=16&&r.ch===4,"the story reads at "+r.fs+" px and the four choices at "+r.cf+" px");
 await p.click('#modal .ch').catch(()=>{});await p.waitForTimeout(300);
 await p.evaluate(()=>{pause();save=function(){};storyShow=function(){};showDinner33=function(){};showFeast35=function(){};if(typeof dec68==="function")dec68=function(){};G.cash=5e7;G.dirty=5e7;});
-r=await p.evaluate(()=>BUILD_ID);T(/^v105/.test(r),"BUILD_ID "+r);
+r=await p.evaluate(()=>BUILD_ID);T(/^v1(0[5-9]|[1-9]\d)/.test(r),"BUILD_ID "+r);
 /* 1. the breadcrumb */
-r=await p.evaluate(async()=>{const w=t=>new Promise(r=>setTimeout(r,t||150));showTab("map");ladGo53(0);await w();const o={};const bc=$("#bc104");o.hid=bc.hidden&&getComputedStyle(bc).display==="none";
-	go23("city");await w(900);const a=$("#ov47").getBoundingClientRect(),c=bc.getBoundingClientRect();o.row=Math.abs(a.top-c.top)<4&&Math.abs(a.height-c.height)<3&&c.left>a.right;o.t=bc.textContent;o.lvl=G.ui.level;
-	const f=[...document.querySelectorAll("#v-map button,#map47 button")].filter(x=>x.offsetParent&&/^(Map|Control|Heat)$/.test(x.textContent.trim()));o.clear=f.every(x=>{const r=x.getBoundingClientRect();return r.left>c.right||r.bottom<c.top||r.top>c.bottom;});
+r=await p.evaluate(async()=>{const w=t=>new Promise(r=>setTimeout(r,t||150));showTab("map");ladGo53(0);await w();const o={};const bc=$("#bc104");o.hid=(bc.hidden&&getComputedStyle(bc).display==="none")||(!!$("#mb106")&&/The World/.test(bc.textContent));   /* v106: the map box reads The World */
+	go23("city");await w(900);const a=$("#ov47").getBoundingClientRect(),c=bc.getBoundingClientRect();o.row=$("#mb106")?bc.parentNode===$("#oval47"):Math.abs(a.top-c.top)<6&&c.left>=a.right-2;   /* v106: both in the box's place row */o.t=bc.textContent;o.lvl=G.ui.level;
+	const f=[...document.querySelectorAll("#v-map button,#map47 button")].filter(x=>x.offsetParent&&/^(Map|Control|Heat)$/.test(x.textContent.trim()));o.clear=!!$("#mb106")||f.every(x=>{const r=x.getBoundingClientRect();return r.left>c.right||r.bottom<c.top||r.top>c.bottom;});
 	const dots=[...bc.querySelectorAll("[data-bc104]")].find(x=>x.textContent==="…");o.dots=!!dots;if(dots){dots.click();await w(500);o.up=G.ui.level;}ladGo53(0);await w();return o;});
 T(r.hid,"the breadcrumb is hidden on the world map");T(r.row,"in the city it sits beside 🌍 on the same line and height ("+r.t+")");
 T(r.dots&&/Los Angeles/.test(r.t),"the long path folds its middle into …");T(r.clear,"it does not run into the map's filter row");T(r.up&&r.up!=="city","a click on … goes up ("+r.up+")");

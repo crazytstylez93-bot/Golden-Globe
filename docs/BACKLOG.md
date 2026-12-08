@@ -24,6 +24,8 @@ For a new chat: one list per piece of the game, newest last. Details by version 
 - v91: **the city page** has a night plan (streets as lights, our buildings gold, locals as pins) and seven tabs (Control · Build · Officials · Jobs · Projects · Estates · People); the cities' headlines run on the ticker.
 - v98: heist and raid pins only on their own city or state map.
 
+- v106: **one map box** top left — the place row (🌍 The World or the path), the view row, the panel; the pinned district card inside the panel; filters four a row.
+
 ## The world (v91)
 - Twelve **locals** in every city, on its own streets, with names of the country, a job, the official they know, six sentences and 🍷 MEET; friends ease the city's police.
 - **Officials for every country** abroad; a job away from LA names the local who knows the street.
@@ -78,6 +80,8 @@ For a new chat: one list per piece of the game, newest last. Details by version 
 - v99: **recruitment** — word of mouth (a loyal man brings someone onto **The List**), **the try-out month** (skills as ranges for 30 days), **send a scout** (3–5 names: recruit now or add to the list), **the prison list** from a lawyer (wait, bail or break out), **poaching** rival lieutenants, commanders and crowns.
 - v99b: a 🪑 beside every people drop-down (heist places, the Organigram, front jobs) and 🪑 ADD A GUARD BY NAME open the one seat picker.
 - v100: the seat picker stamps who is **ON THE JOB** (sorted last) and shows risk / escape per name; family and connections are 🟢 interested or 🟠 needs convincing → **🤝 CONVINCE** (talk, gift, promise); the blood oath needs no level; the **Organigram reads left to right**; failed asks come back after 21 days.
+
+- v106: **the seat picker on every drop-down of people**, larger (20 a page, NEXT 20), people with a job last, SORT / SHOW, a job tag in every box (La Cattedrale red, Bone 17 purple, holdings blue, No Job Listed); Hire baggers no longer leaves an empty screen; four portrait styles mocked up.
 
 ## Underworld
 - v66: Streets · Who's Who · Relations · The Plug; streets by district; the roster of organisations.
