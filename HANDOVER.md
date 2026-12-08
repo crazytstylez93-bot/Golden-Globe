@@ -833,7 +833,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 >
 > Golden Globe (Session 58). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html` (the name never changes). Everything through **v113b** is merged into `main` (Session 57, the owner's word); work on a new `claude/…` branch.
 >
-> **Read first, in this order:** `GOLDEN_RULES.md` (every request), `CLAUDE.md` (the map of the code, version by version — the v90–v99 entries are the newest), then `HANDOVER.md` (the open points on top) and `docs/BACKLOG.md` (what changed, piece by piece). Search `docs/SESSION_NOTES.md`, `docs/DECISIONS.md` and `docs/DESIGN.md` by version or name; never read them whole. Places: `docs/GENERATION.md`. For the look: `docs/reference/v62/*.jpg` (the `v100_*.jpg` pictures are the newest).
+> **Read first, in this order:** `GOLDEN_RULES.md` (every request), `CLAUDE.md` (the map of the code, version by version — the v100–v113b entries are the newest), then `HANDOVER.md` (the open points on top) and `docs/BACKLOG.md` (what changed, piece by piece). Search `docs/SESSION_NOTES.md`, `docs/DECISIONS.md` and `docs/DESIGN.md` by version or name; never read them whole. Places: `docs/GENERATION.md`. For the look: `docs/reference/v62/*.jpg` (the `v113b_*.jpg` pictures are the newest).
 >
 > **Where the game stands (v113b):** the one road (the Path in 20 chapters and four acts, Master Plans in seven steps, city stories tied to their plan, stories that wait for the player), story posters with their flair (THE SCENE, a quote, ON THE STREET), no deadlines on quests and the Don's decision waits.
 >
