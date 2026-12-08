@@ -45,7 +45,7 @@ ok(!r,"hovering the Map icon opens no menu");
 bx=await p.evaluate(()=>{const e=document.querySelector('#tabs [data-tab="missions"]').getBoundingClientRect();return [e.left+e.width/2,e.top+e.height/2];});
 await p.mouse.move(bx[0],bx[1],{steps:4});await p.waitForTimeout(500);
 r=await p.evaluate(()=>{const f=$("#fly54");return f?[...f.querySelectorAll("button,a,[data-go54]")].map(x=>x.textContent.trim()).filter(Boolean):[];});
-ok(r.length===9&&/Path/.test(r[0])&&/Quests/.test(r[4])&&/Jobs/.test(r[8]),"the Missions icon still lists its pages — nine since v81, Quests right of Master Plans ("+r.join(" · ")+")");
+ok(r.length===5&&/Path/.test(r[0])&&/Jobs/.test(r[1])&&/Quests/.test(r[2]),"the Missions icon still lists its pages — five groups since v103 ("+r.join(" · ")+")");
 await p.mouse.move(1200,700);await p.waitForTimeout(300);
 
 /* 3. The Circle: its own tab — The Council · Sit-downs · Cells (with the prisoners) */
@@ -61,7 +61,7 @@ ok(r.has&&r.gone,"an early prisoner shows on Cells, and the block goes when nobo
 
 /* 4. Missions: eight sub-tabs in the owner's order, each its own page */
 r=await p.evaluate(()=>({m:MERGE26.missions.map(x=>x[0]).join(","),jobs:MERGE26.missions.find(x=>x[0]==="Jobs")[1].join(","),all:MERGE26.missions.map(x=>x[1].length).join("")}));
-ok(r.m==="The Path,Chapters,Conquest,Master Plans,Quests,Goals,Hall of Fame,The Ledger,Jobs","Missions reads "+r.m);ok(r.jobs==="Raids,Heists,Jail Breakout"&&/^1111.1113$/.test(r.all),"Jobs holds Raids, Heists and Jail Breakout (v96: Contracts moved to Quests; v99: Jail Breakout); every other sub-tab is one page "+r.all);
+ok(r.m==="The Path,Jobs,Quests,Expansion,Records","Missions reads "+r.m+" (v103)");ok(r.jobs==="Raids,Heists,Jail Breakout"&&r.all==="23323","Jobs holds Raids, Heists and Jail Breakout; the groups hold "+r.all);
 for(const s of ["The Path","Chapters","Conquest","Master Plans","Goals","Hall of Fame","The Ledger","Raids","Heists","Now"]){await go("missions",s);r=await p.evaluate(()=>{const v=$("#v-missions");return {on:v.classList.contains("on"),len:v.innerText.length,tiles:v.querySelectorAll(".tl26").length};});ok(r.on&&r.len>200&&(await over())<=2,"Missions › "+s+" draws and fits one view");}
 /* the Path: the road, the chapter's rows, the HOW box — nothing else */
 await go("missions","The Path");

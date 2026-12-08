@@ -9,7 +9,7 @@ await p.evaluate(()=>{pause();save=function(){};storyShow=function(){};showDinne
 const run=n=>p.evaluate(n=>{for(let i=0;i<n;i++){G.t+=1;dayTick(Math.floor(G.t));$('#modal').classList.remove('on');}},n);
 /* 1. the tabs */
 const tb=await p.evaluate(()=>({r:merged26("crew","Recruiting")[1],j:merged26("missions","Jobs")[1]}));
-T(tb.r.slice(1,5).join(",")==="Recruit,The List,Prison List,Poaching","Recruiting: Recruit · The List · Prison List · Poaching ("+tb.r.join(", ")+")");
+T(tb.r.slice(0,3).join(",")==="Recruit,The List,Prison List"&&tb.r[tb.r.length-1]==="Poaching","Recruiting: Recruit · The List · Prison List … Poaching (v103 order; "+tb.r.join(", ")+")");
 T(tb.j.join(",")==="Raids,Heists,Jail Breakout","Jobs: Raids · Heists · Jail Breakout");
 for(const s of ["The List","Prison List","Poaching"]){await p.evaluate(s=>manage("crew",s),s);await p.waitForTimeout(500);T(await p.evaluate(s=>G.ui.sec26["crew|Recruiting"]===s&&!!document.querySelector("#v-crew h2"),s),s+" opens");}
 /* 2. word of mouth on the 1st */

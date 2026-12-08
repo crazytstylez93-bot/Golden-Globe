@@ -2076,7 +2076,7 @@ details.lb33.dd36>summary{grid-template-columns:44px minmax(150px,260px) 1fr min
 <script>
 /* ================= GOLDEN GLOBE — DATA ================= */
 "use strict";
-const BUILD_ID = "v102 (2026-12-07)";
+const BUILD_ID = "v103 (2026-12-08)";
 
 /* ---------- products (US DISTRIBUTION TAB / PRODUCTION INFO) ---------- */
 const PRODUCTS = [
@@ -23127,7 +23127,7 @@ const HOW70=[
 [/Scout a rival/i,"Open the map, click a district next to yours and choose Scout in its panel. It costs a man a few days, no money."],
 [/first safe house/i,"A safe house keeps the cash your vans bring in. You do not need the full price: RENT one (the deposit is two months of rent)."],
 [/Buy a trap house/i,"A trap house is where a crew bags and sells. Luis's rented house is your first; RENT a second for the next crew."],
-[/^Raid/i,"Scouted rival spots show in Missions › Jobs › Now. Send three or more; the plan shows the risk before you say yes."],
+[/^Raid/i,"Scouted rival spots show in Missions › Jobs › Raids. Send three or more; the plan shows the risk before you say yes."],
 [/first street line/i,"Operations › The Flow: a trap house, a product, a crew. A crew sells only what is in the stash, so take the Plug's first taste (Underworld › The Plug)."],
 [/front business/i,"A front turns dirty money into clean. Buy or rent the cheapest one in Operations › Business › Catalogue."],
 [/cop on the payroll/i,"Finances › Law › Bribes & Law: pick a patrol officer in your own district and hand over the envelope."],
@@ -31106,6 +31106,113 @@ new MutationObserver(()=>{try{lock102($("#modal"));}catch(e){}}).observe(documen
 TUTOR["main|The frame"]="Since v102 every tab has two fixed rows: the sub-tabs on the first, the open sub-tab's sections on the second — nothing moves sideways when you click. Every rail icon carries its name. Every Needs-you square has one word under it (hover for the whole story). The MISSIONS chip carries one number: rewards to collect plus quests and asks open. Legal and Underworld show the stage you stand on and a thin bar to the next one. Once Luis goes to Sunday Mass he goes every Sunday by himself (not on vacation, not on a job); the card folds to a small seal. Long explanations sit behind an ⓘ. A button that cannot work is grey, and its tip says why. Pages with room to spare draw larger; Menu › Text size makes every page 115% or 130%.";
 (function boot102(){const go=()=>{try{if(typeof G==="undefined"||!G||!document.body)return setTimeout(go,300);v102Fix(G);tsApply102();rail102();topStage102();ro102();}catch(e){console.warn("v102 boot",e);}};setTimeout(go,350);})();
 /* ===== end v102 ===== */
+/* ===== v103: the tabs regrouped (owner's brief, Session 48) — Missions in five, Operations' Projects and Prices, Logistics' Network and Runs,
+   Recruiting's Muscle and Experts, People = Roster + Wall, Law's one Bribes & Law and one Ledgers, Press Room in the Codex, Codex › Start here,
+   Menu: reduced motion and the tutorials again, the hidden rail entries gone ===== */
+const V103={steps:5};
+/* the new groups: [sub-tab, [sections]] — a section key never changes, so every old page, wrapper and link still finds it */
+const M103={
+	missions:[["The Path",["The Path","dossier:Chapters"]],["Jobs",["Raids","Heists","Jail Breakout"]],["Quests",["crew:Quests","Contracts","crew:Asks & Tasks"]],["Expansion",["Conquest","Master Plans"]],["Records",["Goals","dossier:Hall of Fame","dossier:The Ledger"]]],
+	ops:[["Business",["Catalogue","Holdings","Open Projects"]],["The Flow",["The Flow","Drug Prices","Street Prices"]],["Estate",["Estate","Trap Houses","Safe Houses","Estate Market"]],"Farms & Labs","Stock"],
+	logistics:[["Map",["Map"]],["Fleet Shop",["Fleet"]],["Runs",["Cash Runs","Cargo Runs","Contractors"]],["Routes",["Distribution"]]],
+	crew:["Family","La Cattedrale","Bone 17",["People",["Roster","Wall","Crew","Contacts","Inside","Who We Know"]],["Recruiting",["Recruit","The List","Prison List","Recruit Well","Affiliates","Gang Crews","Lawyers","Specialists","Professionals","Poaching"]],"Social life"],
+	fin:["The Books","The Plug","Loans & Stocks",["Law",["Bribes & Law","under:Officials","Risk & Heat","Arrangements","Bribe Ledger","Evidence Ledger","Dirty Ledger"]],"Cases"],
+	codex:[["Start here",["Start here"]],["Encyclopedia",["A–Z"]],["Story",["dossier:Story Paths","dossier:Journal","dossier:Front Pages","dossier:Epilogue","dossier:Blood Rules","dossier:Press Room"]],"Products","World","How to Play"]};
+/* sections that live behind another tile (reached through the switch in the title row, or through manage) */
+const HID103={"crew|People":["Crew","Contacts","Inside","Who We Know"],"crew|Recruiting":["The List","Prison List","Recruit Well"],"fin|Law":["under:Officials","Evidence Ledger","Dirty Ledger"],"ops|The Flow":["Street Prices"]};
+/* switches in the title row: [head tile, members, chips|select, label per member] */
+const SW103={"crew|Recruiting":[["Recruit",["Recruit","The List","Prison List"],"chips",{Recruit:"📥 Recruit","The List":"📝 The List","Prison List":"⛓️ Prison List"}]],
+	"fin|Law":[["Bribes & Law",["Bribes & Law","under:Officials"],"select",{"Bribes & Law":"The payroll","under:Officials":"Officials"},"VIEW"],["Bribe Ledger",["Bribe Ledger","Evidence Ledger","Dirty Ledger"],"select",{"Bribe Ledger":"Bribe ledger","Evidence Ledger":"Evidence ledger","Dirty Ledger":"Dirty ledger"},"LEDGER"]],
+	"ops|The Flow":[["Drug Prices",["Drug Prices","Street Prices"],"select",{"Drug Prices":"Drug prices","Street Prices":"Street prices"},"PRICES"]]};
+const NM103={"logistics|Cash Runs":"Cash","logistics|Cargo Runs":"Cargo","ops|Drug Prices":"Prices","fin|Bribe Ledger":"Ledgers","fin|Bribes & Law":"Bribes & Law"};
+const SUBNM103={"logistics|Map":"Network"};
+const GRP103={"crew|Recruiting":{Affiliates:"MUSCLE",Lawyers:"EXPERTS"}};
+Object.assign(ICON26,{Contracts:"📃","Start here":"🧭","Jail Breakout":"⛓️",Raids:"🗡️",Expansion:"🗺️",Records:"🏅",Runs:"💵","Drug Prices":"💲","Bribe Ledger":"📒",Poaching:"🎣",Affiliates:"🤝","Gang Crews":"🔫",Lawyers:"⚖️",Specialists:"🎯",Professionals:"💼",Roster:"👥",Wall:"🧩"});
+/* old names that are now a section under another key, or a page elsewhere */
+const AL103={"missions|Chapters":"dossier:Chapters","missions|Hall of Fame":"dossier:Hall of Fame","missions|The Ledger":"dossier:The Ledger","missions|Quests":null,"missions|Asks & Tasks":"crew:Asks & Tasks",
+	"fin|Officials":"under:Officials","fin|Press Room":null,"codex|Press Room":"dossier:Press Room","codex|Journal":"dossier:Journal","codex|Story Paths":"dossier:Story Paths","codex|Front Pages":"dossier:Front Pages","codex|Epilogue":"dossier:Epilogue","codex|Blood Rules":"dossier:Blood Rules",
+	"ops|Prices":"Drug Prices","logistics|Network":"Map","logistics|Cash":"Cash Runs","logistics|Cargo":"Cargo Runs","fin|Ledgers":"Bribe Ledger"};
+function apply103(){Object.entries(M103).forEach(([t,L])=>{const M=MERGE26[t];if(!M)return;const out=[];
+	L.forEach(x=>{if(typeof x==="string"){const old=M.find(o=>o[0]===x);if(old)out.push(old);return;}out.push(x);});
+	/* keep the old sub-tab names findable: every section of a group points at its sub-tab */
+	M.forEach(old=>{if(!out.some(n=>n[0]===old[0]))OLDSUB26[t+"|"+old[0]]=(out.find(n=>n[1].some(s=>s===old[0]||s.split(":")[1]===old[0]))||out[0])[0];});
+	M.length=0;out.forEach(n=>M.push(n));SUBS[t]=M.map(n=>n[0]);
+	M.forEach(n=>n[1].forEach(s=>{OLDSUB26[t+"|"+s]=n[0];if(s.includes(":"))OLDSUB26[t+"|"+s.split(":")[1]]=n[0];}));});
+	OLDSUB26["missions|Chapters"]="The Path";OLDSUB26["missions|Hall of Fame"]="Records";OLDSUB26["missions|The Ledger"]="Records";OLDSUB26["missions|Conquest"]="Expansion";OLDSUB26["missions|Master Plans"]="Expansion";OLDSUB26["missions|Goals"]="Records";
+	OLDSUB26["logistics|Cash Runs"]="Runs";OLDSUB26["logistics|Cargo Runs"]="Runs";OLDSUB26["logistics|Network"]="Map";OLDSUB26["codex|Search"]="Encyclopedia";
+	/* the tutorial ⓘ of a new group lists what it holds */
+	Object.keys(M103).forEach(t=>MERGE26[t].forEach(m=>{const k=t+"|"+m[0];if(m[1].length>1){const vis=m[1].filter(s=>!(HID103[k]||[]).includes(s));TUTOR[k]=`This page holds ${vis.map(o=>NM103[t+"|"+o]||(o.includes(":")?o.split(":")[1]:o)).join(" · ")} — the second row under the title switches between them. `+(TUTOR[t+"|"+m[1][0]]||"");}}));}
+apply103();
+/* resolve an old or display name to its section key */
+{const _r=resolve26;resolve26=function(t,s){const a=AL103[t+"|"+s];if(a)s=a;return _r.call(this,t,s);};}
+
+/* the section row: hidden members out, the head lit for its members, display names, group labels, the switch */
+function sw103(t,ms,cur){const k=t+"|"+ms,G3=(SW103[k]||[]).find(g=>g[1].includes(cur)&&(g[2]==="chips"||g[1].length>1));if(!G3)return "";const [head,mem,kind,lab,nm]=G3;
+	if(kind==="chips")return `<span class="sw103 ch103">${mem.filter(m=>m!==head).map(m=>`<button class="tl26 sc103 ${m===cur?"on":""}" data-sw103="${esc(k+"|"+m)}">${esc(lab[m]||m)}</button>`).join("")}</span>`;
+	return `<label class="sw103 sl103"><span>${esc(nm||"VIEW")}</span><select data-sw103s="${esc(k)}">${mem.map(m=>`<option value="${esc(m)}" ${m===cur?"selected":""}>${esc(lab[m]||m)}</option>`).join("")}</select></label>`;}
+function tilesHtml103(t,m,cur){/* the v26 tile markup, for pages that drew none (People, The Flow) */
+	return `<div class="tg26">${m[1].map(o=>{const x=tile26(t,o),nm=o.includes(":")?o.split(":")[1]:o;return `<button class="tl26 ${o===cur?"on":""} ${x.hot?"hot":""}" data-sec26="${esc(o)}" ${x.tip?`data-tip="${esc(x.tip)}"`:""}><span class="ti26">${ICON26[o]||"▪"}</span><b>${esc(nm)}</b><span class="tv26">${x.v}</span></button>`;}).join("")}</div>`;}
+{const _t=tiles26;tiles26=function(t,m,cur){const k=t+"|"+(m&&m[0]),hid=HID103[k]||[];if(!m||!(hid.length||SW103[k]||GRP103[k]||m[1].some(s=>NM103[t+"|"+s])))return _t.apply(this,arguments);
+	const vis=m[1].filter(s=>!hid.includes(s)),grp=(SW103[k]||[]).find(g=>g[1].includes(cur)),lit=grp?grp[0]:cur;let h=_t.call(this,t,[m[0],vis],lit);
+	if(!h&&(k==="crew|People"||k==="ops|The Flow")&&vis.length>1)h=tilesHtml103(t,[m[0],vis],lit);if(!h)return h;
+	const d=document.createElement("template");d.innerHTML=h;const tg=d.content.querySelector(".tg26");if(!tg)return h;
+	tg.querySelectorAll("button[data-sec26]").forEach(b=>{const s=b.dataset.sec26,n=NM103[t+"|"+s],g=(GRP103[k]||{})[s];if(n){const bb=b.querySelector("b");if(bb)bb.textContent=n;}if(g)b.insertAdjacentHTML("beforebegin",`<span class="gl103">${esc(g)}</span>`);});
+	tg.insertAdjacentHTML("beforeend",sw103(t,m[0],cur));return d.innerHTML;};}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-sw103]");if(!b||e.button)return;e.stopPropagation();e.preventDefault();const [t,ms,sec]=b.dataset.sw103.split("|");
+	G.ui.sec26=G.ui.sec26||{};const k=t+"|"+ms;G.ui.sec26[k]=G.ui.sec26[k]===sec&&(SW103[k]||[]).some(g=>g[2]==="chips")?(SW103[k].find(g=>g[1].includes(sec))||[sec])[0]:sec;renderPage(t);},true);
+document.addEventListener("change",e=>{const s=e.target.closest&&e.target.closest("[data-sw103s]");if(!s)return;const [t,ms]=s.dataset.sw103s.split("|");G.ui.sec26=G.ui.sec26||{};G.ui.sec26[t+"|"+ms]=s.value;renderPage(t);},true);
+/* sub-tab display names */
+function subNames103(v){if(!v)return;const t=v.id.replace(/^v-/,"");v.querySelectorAll(".lc-header .sub > button[data-s]").forEach(b=>{const n=SUBNM103[t+"|"+b.dataset.s];if(n&&!b.dataset.n103){b.dataset.n103=1;const bd=b.querySelector("[data-bd26]");[...b.childNodes].forEach(c=>{if(c.nodeType===3&&c.textContent.trim())c.textContent=c.textContent.replace(b.dataset.s,n);});if(!b.textContent.includes(n))b.textContent=n;}});}
+{const _p=pass102;pass102=function(t){const r=_p.apply(this,arguments);try{subNames103($("#v-"+t));}catch(e){}return r;};}
+
+/* Missions › Quests › Contracts: the quest page on its contracts chip, as a section of its own */
+extPage26("missions","Contracts",()=>{const U=ui93();U.w="ct";const sv=G.ui.sub.crew;G.ui.sub.crew="Quests";let h="";try{h=(ORIG26.pages.crew||PAGES.crew)("Quests");}finally{G.ui.sub.crew=sv;}return String(h).replace(/^[\s\S]*?<div class="sub">[\s\S]*?<\/div>/,"");},
+	()=>{if(ORIG26.bind.crew)ORIG26.bind.crew("Quests");});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('#v-missions [data-sec26="Contracts"],#v-missions [data-sec26="crew:Quests"]');if(!b)return;try{const U=ui93();if(b.dataset.sec26==="Contracts")U.w="ct";else if(U.w==="ct")U.w="all";}catch(x){}},true);
+{const _p=PAGES.missions;PAGES.missions=function(s){try{if(!MAPWIN&&G.ui.sub.missions==="Quests"){G.ui.sec26=G.ui.sec26||{};const k="missions|Quests",c=G.ui.sec26[k],w=ui93().w;if(c==="crew:Quests"&&w==="ct")G.ui.sec26[k]="Contracts";else if(c==="Contracts"&&w!=="ct")G.ui.sec26[k]="crew:Quests";}}catch(e){}return _p.apply(this,arguments);};}
+
+/* Codex › Start here: the first five steps of the Path, each with its HOW and a GO to its page */
+function start103(){const done=G.lad||0,L=LSTEPS.slice(0,V103.steps);let h="";
+	h+=`<div class="st103">${L.map((S,i)=>{const st=i<done?"dn":i===done?"on":"lk",how=(HOW70.find(x=>x[0].test(S.g[0]))||[0,""])[1],R=rewTxt59(rew59(S));
+		return `<div class="sc103c ${st}"><i class="n103">${i<done?"✔":i+1}</i><div class="tx103"><b>${esc(S.g[0])}</b>${how?`<span class="hw103">${esc(how.split(/(?<=\.)\s/)[0])}</span>${ii(how)}`:""}<small>Reward: ${esc(R)}</small></div>
+			${i<done?`<em class="dn103">DONE</em>`:`<button class="buy ${i===done?"g":""}" data-go103="${i}">${i===done?"GO →":"LATER"}</button>`}</div>`;}).join("")}</div>`;
+	return h;}
+extPage26("codex","Start here",start103,()=>{$$("#v-codex [data-go103]").forEach(b=>b.onclick=()=>{const S=LSTEPS[+b.dataset.go103];if(S)go59(S.g[0]);});});
+TUTOR["codex|Start here"]="The first five steps of the Path, in order: what to do, how, and what it pays. GO opens the page where the step is done. The same steps run on in Missions › The Path.";
+
+/* old names, both windows: manage and showTab */
+{const _m=manage;manage=function(tab,sub){try{if(G&&G.ui){G.ui.sec26=G.ui.sec26||{};
+	if(tab==="missions"&&["Contracts","Now","Offers","Active"].includes(sub)){try{ui93().w="ct";}catch(e){}G.ui.sec26["missions|Quests"]="Contracts";return _m.call(this,"missions","Quests");}
+	if(tab==="missions"&&sub==="Quests"){try{if(ui93().w==="ct")G.ui.sec26["missions|Quests"]="Contracts";}catch(e){}}
+	if((tab==="ops"&&sub==="Distribution")||(tab==="ops"&&sub==="Routes"))return _m.call(this,"logistics","Distribution");
+	if((tab==="fin"||tab==="dossier"||tab==="rep")&&(sub==="Press Room"||sub==="dossier:Press Room"))return _m.call(this,"codex","dossier:Press Room");
+	if(tab==="codex"&&sub==="Search"){if(typeof find71==="function"&&!MAPWIN){find71();return;}sub="A–Z";}
+	if(tab==="ops"&&sub==="Open Projects"){G.ui.sec26["ops|Business"]="Open Projects";}
+	/* a name that is both a group and its first page (The Path, The Flow, Estate …) opens that page, not the last section seen */
+	{const gm=(MERGE26[tab]||[]).find(x=>x[0]===sub);if(gm&&gm[1].includes(sub))G.ui.sec26[tab+"|"+sub]=sub;}
+	const a=AL103[tab+"|"+sub];if(a)sub=a;}}catch(e){console.warn("v103 manage",e);}return _m.call(this,tab,sub);};}
+{const _s=showTab;showTab=function(id){if(id==="proj"&&G&&G.ui){G.ui.sub.ops="Business";G.ui.sec26=G.ui.sec26||{};G.ui.sec26["ops|Business"]="Open Projects";id="ops";}return _s.call(this,id);};}
+/* old saves: a sub-tab that is now a section */
+{const _u=upgrade;upgrade=function(o){o=_u(o);try{const u=o.ui||{};if(u.sub)Object.keys(M103).forEach(t=>{const s=u.sub[t];if(s&&!(SUBS[t]||[]).includes(s))delete u.sub[t];});}catch(e){}return o;};}
+
+/* Menu: reduced motion, the tutorials again; the hidden rail entries gone for good (their redirects stay) */
+function rm103(){let n=0;try{n=+localStorage.getItem("gg-rm103")||0;}catch(e){}return n;}
+function rmApply103(){document.body.classList.toggle("rm103",!!rm103());}
+let TUT103=null;
+function tut103(t){if(MAPWIN||!TUT103||!TUT103.on||!G)return;const s=G.ui.sub[t]||"",sec=typeof sec69==="function"?sec69(t):s,k=t+"|"+sec,txt=TUTOR[k]||TUTOR[t+"|"+s];if(!txt||TUT103.seen[k])return;TUT103.seen[k]=1;
+	setTimeout(()=>{if($("#modal").classList.contains("on"))return;pop62("tut103",{ic:"🎓",kick:"THE TUTORIAL · "+String((TABS.find(x=>x[0]===t)||[t,t])[1]).replace(/^\S+\s/,"").toUpperCase(),title:esc(String(sec).replace(/^\w+:/,"")),w:760,cls:"tu103",body:`<p class="tx103p">${esc(txt)}</p>`,
+		foot:`<button class="btn62" data-tu103="stop">STOP THE TUTORIALS</button><button class="btn62 gd62" data-tu103="ok">GOT IT</button>`});
+		$$("#modal [data-tu103]").forEach(b=>b.onclick=()=>{if(b.dataset.tu103==="stop")TUT103.on=0;$("#modal").classList.remove("on");});},250);}
+{const _r=renderPage;renderPage=function(t){const r=_r.apply(this,arguments);try{tut103(t);}catch(e){}return r;};}
+{const _p=PAGES.menu;PAGES.menu=function(){const h=_p.apply(this,arguments);const rm=rm103();
+	const c=`<div class="card mn103"><h3>Comfort</h3><p><button class="btn ${rm?"gold":"ghost"}" data-rm103="1">${rm?"✔ ":""}Reduced motion</button> ${ii("Stops the moving things: the candle flicker, the ink lines, the pulses and the slides. The game plays the same.")}</p><p><button class="btn ghost" data-tu103="replay">🎓 Replay the tutorials</button> ${ii("The opening again, then every page explains itself once the first time you open it — STOP THE TUTORIALS ends it.")}</p></div>`;
+	return h.replace(/(<div class="card"><h3>New game<\/h3>)/,c+"$1");};}
+{const _b=PAGE_BIND.menu;PAGE_BIND.menu=function(){const r=_b?_b.apply(this,arguments):undefined;const a=$("[data-rm103]");if(a)a.onclick=()=>{try{localStorage.setItem("gg-rm103",rm103()?"0":"1");}catch(e){}rmApply103();renderPage("menu");};
+	const t=$('[data-tu103="replay"]');if(t)t.onclick=()=>{TUT103={on:1,seen:{"menu|":1}};try{openingStory();}catch(e){}};return r;};}
+function rail103(){["rep","proj","dossier"].forEach(t=>$$(`#tabs button[data-tab="${t}"],#rail47m button[data-tab="${t}"]`).forEach(b=>b.remove()));}
+TUTOR["main|The tabs (v103)"]="Since v103 the tabs are regrouped. Missions: The Path · Jobs · Quests (with Contracts) · Expansion · Records. Operations › Business holds Open Projects; The Flow holds Prices. Logistics: Network · Fleet Shop · Runs · Routes. Family & Crew › Recruiting: Recruit (The List and Prison List as chips), MUSCLE, EXPERTS, Poaching; People = Roster + Wall. Finances › Law: Bribes & Law (the payroll and the officials), Risk & Heat, Arrangements, Ledgers. Codex starts with Start here; the Press Room is in Codex › Story; search with 🔍. Old names still open the right page.";
+(function boot103(){const go=()=>{try{if(typeof G==="undefined"||!G||!document.body||!$("#tabs"))return setTimeout(go,300);rmApply103();rail103();}catch(e){console.warn("v103 boot",e);}};setTimeout(go,350);})();
+/* ===== end v103 ===== */
 
 
 
@@ -33785,6 +33892,27 @@ body.v47 .view.page :is(small,.small,.muted):not(.tv26){font-size:max(12px,.86em
 @media (max-width:1899px){body.ts115 .page{zoom:1.15}body.ts130 .page{zoom:1.3}}
 .ts102c p{display:flex;align-items:center;gap:6px}
 /* end v102 css */
+/* v103: the tabs regrouped — group labels, the switch in the title row, Start here, Menu comfort */
+body.v47 .view.page .lc-header .sec102 .gl103{font:700 10px/1 "Courier New",Courier,monospace;letter-spacing:1px;color:#c9a24a;margin:0 2px 0 10px;white-space:nowrap}
+body.v47 .view.page .lc-header .sec102 .sw103{display:inline-flex;align-items:center;gap:5px;margin-left:14px;padding-left:12px;border-left:1px solid #6b5236}
+body.v47 .view.page .lc-header .sec102 .sl103 span{font:700 10px/1 "Courier New",Courier,monospace;letter-spacing:1px;color:#c9a24a}
+body.v47 .view.page .lc-header .sec102 .sl103 select{font:600 14px var(--serif,Georgia),serif;min-height:31px;padding:3px 8px;background:#2d211b;color:#e9d7bb;border:1px solid #947747;border-radius:4px}
+body.v47 .view.page .lc-header .sec102 .sc103{font:600 14px var(--serif,Georgia),serif!important}
+#v-ops [data-lc60market],#v-ops .lc60marketrow{display:none!important}
+#v-codex .st103{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:6px}
+#v-codex .sc103c{display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid #6b5236;border-radius:8px;background:linear-gradient(#2a1c17,#1b120f);min-height:220px}
+#v-codex .sc103c.on{border-color:#e2c271;box-shadow:0 0 0 1px #e2c27155,0 0 18px #e2c27122}
+#v-codex .sc103c.dn{opacity:.75}#v-codex .sc103c.lk{opacity:.85}
+#v-codex .sc103c .n103{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 18px Georgia,serif;font-style:normal;background:#7a2a30;border:2px solid #c9a24a;color:#f3e6c8}
+#v-codex .sc103c.dn .n103{background:#3f6a2a;border-color:#9fd07a}
+#v-codex .sc103c .tx103{display:flex;flex-direction:column;gap:6px;flex:1}
+#v-codex .sc103c .tx103 b{font:600 18px var(--serif,Georgia),serif;color:#f3e6c8}
+#v-codex .sc103c .hw103{color:#d8c6ae}
+#v-codex .sc103c small{color:#c9b89a}
+#v-codex .sc103c .dn103{font-style:normal;color:#9fd07a;font-weight:700;letter-spacing:1px}
+.tu103 .tx103p{font-size:16px;line-height:1.5}
+body.rm103 *,body.rm103 *::before,body.rm103 *::after{animation:none!important;transition:none!important}
+/* end v103 css */
 
 
 </style>

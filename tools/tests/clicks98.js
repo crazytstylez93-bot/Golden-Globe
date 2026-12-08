@@ -24,7 +24,7 @@ const tabs=await p.evaluate(()=>[...document.querySelectorAll('#tabs button[data
 for(const t of tabs){if(t==="map"||t==="menu")continue;await closeM();const tp=await pos(`#tabs button[data-tab="${t}"]`);if(!tp){miss.push("tab "+t);continue;}await hclick(...tp);
  const now=await p.evaluate(()=>G.ui.tab);if(now!==t){bad.push("tab "+t+" → "+now);continue;}
  const subs=await p.evaluate(()=>SUBS[G.ui.tab]||[]);
- for(const s of subs){await closeM();const xy=await p.evaluate(s=>{const v=document.querySelector('.view.page.on');const e=[...v.querySelectorAll('button')].find(b=>b.textContent.trim()===s&&!b.classList.contains('tl26')&&b.offsetParent);if(!e)return null;const R=e.getBoundingClientRect();return [R.left+R.width/2,R.top+R.height/2];},s);
+ for(const s of subs){await closeM();const xy=await p.evaluate(s=>{const v=document.querySelector('.view.page.on');const nm=(typeof SUBNM103!=="undefined"&&SUBNM103[G.ui.tab+"|"+s])||s;const e=[...v.querySelectorAll('button')].find(b=>b.textContent.trim()===nm&&!b.classList.contains('tl26')&&b.offsetParent);if(!e)return null;const R=e.getBoundingClientRect();return [R.left+R.width/2,R.top+R.height/2];},s);
   if(!xy){miss.push("sub "+t+"|"+s);continue;}await hclick(...xy);const n=await p.evaluate(()=>G.ui.tab+"|"+(G.ui.sub||{})[G.ui.tab]);if(n!==t+"|"+s){bad.push("sub "+t+"|"+s+" → "+n);continue;}
   bad.push(...await audit(t+"|"+s));
   const secs=await p.evaluate(()=>[...document.querySelectorAll('.view.page.on .tl26')].length);

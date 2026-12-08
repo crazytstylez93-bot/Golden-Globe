@@ -8,15 +8,15 @@ await p.goto('file:///home/user/Golden-Globe/GOLDEN_GLOBE.html');await p.waitFor
 await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.remove("on");pause();storyShow=function(){};celebrate=function(){};pay59=function(){};G.cash+=5e6;G.dirty+=2e6;});
 const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);let r;
 
-r=await p.evaluate(()=>{const all=[].concat(...MERGE26.fin.map(m=>m[1]));return {subs:SUBS.fin.join("|"),n:all.length,dup:all.length-new Set(all).size,books:MERGE26.fin[0][1].join("|"),law:(L=>L.includes("under:Officials")&&L.includes("dossier:Press Room"))(MERGE26.fin.find(m=>m[0]==="Law")[1]),plug:MERGE26.fin[1][0]+":"+MERGE26.fin[1][1].join("|"),tut:SUBS.fin.every(s=>TUTOR["fin|"+s])};});
-ok(r.subs==="The Books|The Plug|Loans & Stocks|Law|Cases"&&r.plug==="The Plug:The Plug|Deal Book|Trade Deals","five sub-tabs (v82: The Plug with the Deal Book and Trade Deals stands behind The Books): "+r.subs);ok(r.dup===0&&r.n===22,"all 22 sections (v92c added the Evidence Ledger), nothing in two places ("+r.n+")");
-ok(/^The Books\|.*Laundering.*Dirty Cash/.test(r.books),"Laundering and Dirty Cash sit with The Books: "+r.books);ok(r.law,"Law holds the Officials and the Press Room");ok(r.tut,"every sub-tab has its tutorial text");
+r=await p.evaluate(()=>{const all=[].concat(...MERGE26.fin.map(m=>m[1]));return {subs:SUBS.fin.join("|"),n:all.length,dup:all.length-new Set(all).size,books:MERGE26.fin[0][1].join("|"),law:(L=>L.includes("under:Officials")&&!L.includes("dossier:Press Room"))(MERGE26.fin.find(m=>m[0]==="Law")[1]),plug:MERGE26.fin[1][0]+":"+MERGE26.fin[1][1].join("|"),tut:SUBS.fin.every(s=>TUTOR["fin|"+s])};});
+ok(r.subs==="The Books|The Plug|Loans & Stocks|Law|Cases"&&r.plug==="The Plug:The Plug|Deal Book|Trade Deals","five sub-tabs (v82: The Plug with the Deal Book and Trade Deals stands behind The Books): "+r.subs);ok(r.dup===0&&r.n===21,"all 21 sections (v92c added the Evidence Ledger, v103 moved the Press Room to Codex), nothing in two places ("+r.n+")");
+ok(/^The Books\|.*Laundering.*Dirty Cash/.test(r.books),"Laundering and Dirty Cash sit with The Books: "+r.books);ok(r.law,"Law holds the Officials (v103: the Press Room is in Codex › Story)");ok(r.tut,"every sub-tab has its tutorial text");
 
 r=await p.evaluate(()=>{const out=[];MERGE26.fin.forEach(m=>m[1].forEach(o=>{manage("fin",o);const v=$("#v-fin");out.push({o,ok:G.ui.tab==="fin"&&G.ui.sub.fin===m[0]&&v.innerHTML.length>1500&&!!v.querySelector("h2 .ii.tut")&&v.scrollWidth<=v.clientWidth});}));return out.filter(x=>!x.ok).map(x=>x.o);});
 ok(r.length===0,"every Finances section draws in its sub-tab with an ⓘ and no sideways scroll "+r.join(","));
 
-r=await p.evaluate(()=>{const g=s=>{manage("fin",s);return G.ui.sub.fin+"/"+G.ui.sec26["fin|"+G.ui.sub.fin];};return [g("Overview"),g("Laundering"),g("Loans & Investments"),g("Bribes & Law"),g("Officials"),g("Press Room"),g("Raids & Taps"),g("Cases")];});
-ok(r.join(",")==="The Books/The Books,The Books/Laundering,Loans & Stocks/Loans,Law/Bribes & Law,Law/under:Officials,Law/dossier:Press Room,Cases/Raids & Taps,Cases/Cases","old names land in the new home: "+r.join(" , "));
+r=await p.evaluate(()=>{const g=s=>{manage("fin",s);return G.ui.sub.fin+"/"+G.ui.sec26["fin|"+G.ui.sub.fin];};return [g("Overview"),g("Laundering"),g("Loans & Investments"),g("Bribes & Law"),g("Officials"),(manage("fin","Press Room"),G.ui.tab+"/"+G.ui.sec26["codex|Story"]),g("Raids & Taps"),g("Cases")];});
+ok(r.join(",")==="The Books/The Books,The Books/Laundering,Loans & Stocks/Loans,Law/Bribes & Law,Law/under:Officials,codex/dossier:Press Room,Cases/Raids & Taps,Cases/Cases","old names land in the new home: "+r.join(" , "));
 
 r=await p.evaluate(()=>{manage("fin","The Books");const b=$("#v-fin #ln67");if(!b)return {};b.click();return {b:true,to:G.ui.sub.fin+"/"+G.ui.sec26["fin|The Books"]};});
 ok(r.b&&r.to==="The Books/Laundering","LAUNDER sits on the Cattedrale box and opens Laundering ("+r.to+")");

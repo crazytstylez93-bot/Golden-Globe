@@ -22,7 +22,7 @@ r=await p.evaluate(()=>({subs:SUBS.crew.join("|"),m:MERGE26.crew.map(m=>m[0]+":"
 ok(r.subs==="Family|La Cattedrale|Bone 17|People|Recruiting|Social life","Family & Crew reads Family · La Cattedrale · Bone 17 · People · Recruiting · Social life ("+r.subs+")");
 ok(/^Family:Family,Dinner,Church Mass,Hearts,Ambitious,Parish Families \/ La Cattedrale:Organigram,Capos,Made Men \/ Bone 17:Lieutenants,Street Crews \//.test(r.m),"Family = Family · Dinner · Church Mass · Hearts (· Ambitious, v82); La Cattedrale = Organigram · Capos · Made Men; Bone 17 = Lieutenants · Street Crews");
 ok(!/Crews,|Quests|Asks/.test(r.m.replace(/Street Crews|Gang Crews/g,"")),"the Crews tab, Quests and Asks & Tasks are gone from Family & Crew");
-ok(/Master Plans\|Quests/.test(r.ms)&&r.q==="crew:Quests,crew:Asks & Tasks"&&r.tut,"Missions has Quests right of Master Plans, holding Quests and Asks & Tasks; the tabs have their tutorial ("+r.ms+")");
+ok(/Jobs\|Quests\|Expansion/.test(r.ms)&&r.q==="crew:Quests,Contracts,crew:Asks & Tasks"&&r.tut,"Missions has Quests (v103: after Jobs), holding Quests, Contracts and Asks & Tasks; the tabs have their tutorial ("+r.ms+")");
 await go("crew","Family");
 r=await p.evaluate(()=>({bar:[...$$("#v-crew .sub button")].map(x=>x.textContent.trim().replace(/\d+$/,"")).join("|"),tiles:[...$$("#v-crew .tl26")].map(x=>x.textContent.trim()).join("|"),luis:!!$("#v-crew [data-lu65]")}));
 ok(/Family.*Dinner.*Church Mass.*Hearts/.test(r.tiles)&&!r.luis,"the Family tiles read Family · Dinner · Church Mass · Hearts, without the Luis tile");

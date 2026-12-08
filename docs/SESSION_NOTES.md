@@ -1459,3 +1459,20 @@ The owner's build brief "the user-friendly pass" (written in another chat, [DECI
 - **Locked buttons:** a disabled button is grey everywhere (pages, popups, the map panel) and its tip shows on hover; ASK A DEAL on a cartel that won't talk is grey with the 🔒 reason, no longer bordeaux (`lock102`).
 - **Golden rule 21 — fill the space, make it readable:** a page that uses less than 72% of the view draws its content larger (up to 1.45×) while it still fits one view without sideways scroll (`grow102`; pages with their own canvas, drawings or name boxes are left alone). Small print is never below 12 px. **Menu › Text size** 100 / 115 / 130% (kept on this computer, `gg-ts102`).
 - **Tests:** new `tools/tests/v102.js` (39 checks, at 2560×1440 and `H=1294`). Brought in line: `v77` and `v81` and `v98` (the sections row, one Missions number, squares with a word), `v78` (1:1 is gone since v101), `clicks98` (the crest is clicked from Missions).
+
+## Session 48 — v103: the tabs regrouped (2026-12-08)
+
+The second version of the owner's brief "the user-friendly pass" [DECIDED]. Section keys never change (saves, tests and old links keep working); v103 lays new groups, display names, hidden members and switches on top (`M103`, `HID103`, `SW103`, `NM103`, `SUBNM103`, `GRP103`, `AL103`).
+
+- **Missions:** The Path [The Path, Chapters] · Jobs [Raids, Heists, Jail Breakout] · Quests [Quests, 📜 Contracts, Asks & Tasks] · Expansion [Conquest, Master Plans] · Records [Goals, Hall of Fame, The Ledger]. Contracts is a section of its own (the quest page on its contracts chip).
+- **Operations:** Business = Catalogue · Holdings · Open Projects; The Flow loses the market buttons (Distribution lives in Logistics › Routes); Drug Prices + Street Prices = one **Prices** tile with a PRICES drop-down.
+- **Logistics:** Map reads **Network**; Cash Runs + Cargo Runs + Contractors = **Runs** [💵 Cash, 📦 Cargo, 🤝 Contractors].
+- **Family & Crew:** Recruiting = Recruit (📝 The List and ⛓ Prison List as chips in the title row; a second click goes back to Recruit; the Recruit Well tile is folded in, its box stays on Recruit) · MUSCLE [Affiliates, Gang Crews] · EXPERTS [Lawyers, Specialists, Professionals] · Poaching. People = Roster (its kind filter covers Crew, Contacts, Inside, Who We Know) + the Wall; the old sections still open by name.
+- **Finances › Law:** Bribes & Law with a VIEW drop-down (the payroll / the officials), Risk & Heat, Arrangements, **Ledgers** with a LEDGER drop-down (bribe / evidence / dirty); Press Room moved to Codex › Story.
+- **Codex:** 🧭 **Start here** first (the Path's first five steps: what, HOW, the reward, GO to the step's page); Encyclopedia = A–Z; Search removed (Codex › Search opens 🔍 Find anything).
+- **Menu › Comfort:** Reduced motion (stops the flicker, pulses and slides; kept on this computer, `gg-rm103`) and Replay the tutorials (the opening story, then one tutorial per page the first time it opens; STOP / GOT IT).
+- **The rail:** the hidden Reputation, Projects and Dossier buttons are gone for good; their links redirect.
+- **Old names:** `manage` / `showTab` / `upgrade` wrappers and `OLDSUB26` (Chapters, Hall of Fame, The Ledger, Conquest, Contracts / Now / Offers / Active, Open Projects, the Projects tab, Map / Network, Cash / Cargo, Officials, Press Room, Ledgers, Search, Distribution); an old save standing on a sub-tab that no longer exists opens on the first.
+- **In place:** the Path's raid HOW text points to Missions › Jobs › Raids (was Jobs › Now).
+- **Tests:** new `tools/tests/v103.js` (46 checks, also `H=1294`). Brought in line with the new groups: `clicks98` (finds a renamed sub-tab), `v59`, `v65`, `v67`, `v79`, `v81`, `v82`, `v99`.
+- A name that is both a group and its first page (The Path, The Flow, Estate …) opens that page through `manage`, not the last section seen.

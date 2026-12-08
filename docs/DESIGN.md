@@ -971,3 +971,10 @@ Four sub-tabs: Streets (one district at a time) · Who's Who (one roster) · Rel
 - Mass: `G.v102.mass`; the seal `#ch33.sl102`; `massWhy102` (vacation running or booked, crew status).
 - Page pass `pass102(t)` = `rows102` · `para102` (`PARA102` / `NOPARA102`, `V102.para` 90 chars and 2.3 lines) · `lock102`; `grow102(v)` after `fit71` (zoom on the page's children, `data-gz102`, binary search to `V102.grow`).
 - Text size: body `ts115` / `ts130` → `.page` zoom 1.403 / 1.586; `localStorage["gg-ts102"]`.
+
+## v103 — the tabs regrouped  [DECIDED 2026-12-08, Session 48]
+- One rule: **a tab shows groups, a group shows its sections**; members that are the same thing seen another way become a switch in the sections row (chips for Recruit · The List · Prison List, a drop-down for VIEW, LEDGER and PRICES) instead of tiles of their own.
+- Groups: Missions (The Path · Jobs · Quests · Expansion · Records), Operations (Business with Open Projects, The Flow, Estate, Farms & Labs, Stock; one Prices), Logistics (Network · Fleet Shop · Runs · Routes), Family & Crew Recruiting (Recruit · MUSCLE · EXPERTS · Poaching) and People (Roster · Wall), Finances › Law (Bribes & Law · Risk & Heat · Arrangements · Ledgers), Codex (Start here · Encyclopedia · Story · Products · World · How to Play).
+- Section keys never change; names on screen come from `NM103` / `SUBNM103`, small group labels from `GRP103`. A group's tutorial ⓘ lists what it holds.
+- Codex › Start here: five cards in one row, the open step gold with GO, the later ones grey LATER, the done ones DONE.
+- Menu › Comfort: Reduced motion (`body.rm103`: no animations or transitions), Replay the tutorials.
