@@ -1654,4 +1654,4 @@ The owner, on the Chapter 1 poster: "the left side can use more flair fun text t
 - **The three bugs:** a locked project box on Operations › Business › Projects opened ❓ HOW instead of its card (`SKIP107` gains `.mb79`); the Path card's tip now opens with "HOW: …" (`place78` wrapper; v70's check); v105's small-popup check failed only under load (passes alone, now reports its numbers).
 - **Still with a date (owner check):** asks & tasks (v40), project requests (v88), contracts' days to decide.
 - **Tests:** `tools/tests/v113.js` 55 checks at 1440 and 1294 (flair on a chapter, a city at the border and a port, a named and a generic story; a quest 150 days without a date; the Don's decision two months open; the Path card's HOW). `v68.js` now checks the decision waits (nobody answers for us).
-
+- **Battery** (v113b file): v113 at 1440 and 1294, v112, v111 (alone), v110, v108, v105, v103, v102, v98 (alone), v93, v79, v78, v70, v68, v64, v59, v43c, how107, old, tabs2, clickall pass. v98 and v111 each failed one check in the parallel run (the vehicle's window coming back; the tutorial kicker drawn at 11 px under load) and pass alone.
