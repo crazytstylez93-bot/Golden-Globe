@@ -13,6 +13,8 @@ About 188 popups open in `#modal` (two full-screen ones use their own layer: the
 
 **Since v111 (Session 55)** every [AL] popup is dressed in the [62] frame when it opens (`frame111`: the kicker, the serif title, the corner ✕, the gold / bordeaux / plain foot), [OWN] layouts keep their head and get the corner ✕, and every popup fits the view by its size (drawn up to 1.3× larger, or down to 0.8×). `tools/tests/pops111.js` opens ~95 of them and measures each. Parts 2 and 3 (v112, v113) rebuild the most-opened files and the money, missions and organisation popups inside the frame.
 
+**Since v112 (Session 56)** the story posters carry their kind in the top-left corner and their own colours (`KIND112`: MAIN STORY, FAMILY, QUEST, TROUBLE; the temptation and the Don's decision boxes their tag too), chips for what every choice gives, seals with a risk ring, faces, the receipt after the choice and 📖 THE STORY SO FAR (`journal112`, 62 `.jr112p`).
+
 **Since v111b (Session 55)** the [ART] popups wear the frame too: the trade screens (`.plan`) and the story posters get the kicker inside the painted title and the corner ✕ (a trade screen: Cancel; a story from a candle: decide later; a story that must be answered: none), and the trade screens the gold / plain foot. The chapter popups are one (`chapOne111b`: `chPop59` and `chapPop43c` in `.ch78p`); the old monthly briefing (`briefOpen13`'s `.brief13`) is removed. **The two building-upgrade windows stay separate on purpose:** `upg29` (a building's grades) and the HQ upgrades in `est52` (an estate's defence / attack / cover). The audit `tools/tests/pops111.js` + `pops111b.js` opens all 141 popups of this catalogue that can still be opened (the older v24 person page, `buyHome43b` and `famOpen22` are no longer popups of their own); the trip ticket `.rv43b` and the old person pages `.pr25` / `.pr24` are own layouts.
 
 "stk" = stacked through `stack32` (◀ BACK in the banner returns to it; Close shuts all).
@@ -146,7 +148,7 @@ About 188 popups open in `#modal` (two full-screen ones use their own layer: the
 
 | Popup | Function | Frame |
 |---|---|---|
-| Story event (the opening, quests, choices) | `popup(o)` | ART `.pop.story69` |
+| Story event (the opening, quests, choices; kinds since v112) | `popup(o)` → `build112` | ART `.pop.story69.k112` |
 | An alert / the reports list | `openAlert` / `v9AlertList` | AL |
 | Monthly briefing (one since v111b) | `briefOpen13` → `brief64` | 62 `b64` |
 | Needs you & reports | `more64` | 62 `m64` |

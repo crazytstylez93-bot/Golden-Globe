@@ -2066,7 +2066,7 @@ details.lb33.dd36>summary{grid-template-columns:44px minmax(150px,260px) 1fr min
 <script>
 /* ================= GOLDEN GLOBE — DATA ================= */
 "use strict";
-const BUILD_ID = "v111b (2026-12-08)";
+const BUILD_ID = "v112 (2026-12-08)";
 
 /* ---------- products (US DISTRIBUTION TAB / PRODUCTION INFO) ---------- */
 const PRODUCTS = [
@@ -32593,7 +32593,7 @@ TUTOR["main|Popups"]="Every popup wears the same frame: a small typewriter line 
    No new saved state. */
 const KTR111B=[[/connections/i,"The trade · connections abroad"],[/sit-down/i,"The trade · the cartel sit-down"],[/order a shipment/i,"The trade · a shipment"],
 	[/street line/i,"The street · a new line"],[/ship it home/i,"The trade · ship it home"]];
-const KST111B=[[/^open$/,"The story · the first night"],[/^q\d/,"A quest · the choice"],[/^qn$/,"The story · far from home"],[/^bl/,"The street · they found out"],
+const KST111B=[[/^open$/,"The story · the first night"],[/^q(?!n$)/,"A quest · the choice"],[/^qn$/,"The story · far from home"],[/^bl/,"The street · they found out"],
 	[/^rico/,"Cases · the indictment"],[/^home/,"Home · the family"]];
 let LATER111B=null;/* {ev,arg} while a queued story is being drawn */
 {const _sn=storyShowNow;storyShowNow=function(ev,arg){LATER111B={ev,arg};try{return _sn.apply(this,arguments);}finally{LATER111B=null;}};}
@@ -32627,6 +32627,216 @@ chapPop43c=stack32(i=>chapOne111b("story",i),i=>"ch78:"+i);
 {const _a=after78;after78=function(){const r=_a.apply(this,arguments);try{const q=$("#modal.on .ch111b");if(q)chapOne111b("path",+q.dataset.ti,1);}catch(e){}return r;};}
 TUTOR["main|Popups"]+=" A painted story poster keeps its picture: if the story came from a candle, its ✕ sends it back to the candle to decide later; the opening night and a quest's choice must be answered.";
 /* ===== end v111b ===== */
+/* ===== v112: the story posters — a kind for every poster, readable text, rewards on every choice, seals with a risk ring, faces,
+   locked choices with ❓ HOW, the stamp and the receipt, a living poster, the chapter and the story so far (the owner, Session 56) =====
+   The ten ideas the owner said "ok" to, plus his word on the kinds: "these kind of pop ups should have their own tag (main Story) in the corner
+   and their own background and coloring so I know whats for what".
+   1. Kinds KIND112: 📖 MAIN STORY · 🏡 FAMILY · 🎯 QUEST · ⚠️ TROUBLE (popup posters, by their id), 😈 TEMPTATION and 🎩 THE DON'S DECISION
+      (their own boxes): a tag in the top-left corner, their own background, accent and poster sky.
+   2. Rewards on every choice: dry112 runs the choice on a copy of the game (JSON of G, the screen functions STUB112 switched off, Math.random
+      fixed) and diff112 turns what changed into chips (money, kilos, the five traits, Legal / Underworld, heat, people, organisations, spots,
+      contacts, crew, paths, lasting effects). A choice that can go two ways shows 🎲 with the odds (V112.many runs).
+   3. Seals A–D with a risk ring (risk112), a locked choice (money it asks for that you do not hold) with ❓ HOW (data-how107).
+   4. Faces: the people named in the story (idx76) as portraits, the names as links (link76).
+   5. The stamp comes down on the choice (stamp112) and a receipt (rc112) counts the rewards up, says what comes next and the Path's step (GO).
+   6. A living poster poster112(id,kind,mood): rain, smoke, candles, the sea, police lights or the night's windows (CSS transform / opacity;
+      none with reduced motion).
+   7. The chapter (CH27) or the city chain in the corner, 📖 THE STORY SO FAR (G.journal) in the foot.
+   8. An unanswered story never vanishes: when a player's Close shuts every card over it, it comes back (its own ✕ still puts a candle story off).
+   No new saved state. */
+const V112={many:6,min:.78,fill:.94,faces:5,keep:11000,trust:1500};
+const KIND112={main:{ic:"📖",n:"MAIN STORY"},fam:{ic:"🏡",n:"FAMILY"},quest:{ic:"🎯",n:"QUEST"},trouble:{ic:"⚠️",n:"TROUBLE"},tempt:{ic:"😈",n:"TEMPTATION"},don:{ic:"🎩",n:"THE DON'S DECISION"}};
+function kind112(id){id=String(id||"");if(/^(nonna22|mlupa23|tgt23|aff44|home)/.test(id))return "fam";if(/^(bl|rico)/.test(id))return "trouble";if(/^q(?!n$)/.test(id))return "quest";return "main";}
+function tag112(k){const K=KIND112[k]||KIND112.main;return `<div class="kt112 ${k}" data-tip="${esc(TIPK112[k]||"")}"><span>${K.ic}</span>${K.n}</div>`;}
+const TIPK112={main:"The main story: the road from the pizzerias to the cartel. Its choices shape who Luis becomes.",fam:"The family: Nonna, the households, love and loss. Business stays outside these walls.",
+	quest:"A quest: one of our people asked for something and it is done. How you answer, he remembers.",trouble:"Trouble: something we did came back to us — a gang found out, or the law moved.",
+	tempt:"A temptation: an offer that comes once a week. Easy money, and a catch you may not see.",don:"The Don's decision: one question a month about what is happening now."};
+/* ---------- what the game holds: a light picture to compare ---------- */
+const PN112={coke:"cocaine",weed:"weed",meth:"meth",heroin:"heroin",pills:"pills",fent:"fentanyl",mdma:"MDMA",crack:"crack"};
+function snap112(g){const R=g.rep||{},r23=g.rep23||{},st={};Object.keys(g.stash||{}).forEach(k=>{const v=g.stash[k];if(typeof v==="number")st[k]=v;});
+	let hs=0;Object.values(g.heat||{}).forEach(v=>{if(typeof v==="number")hs+=v;});
+	return {dirty:+g.dirty||0,clean:(+g.cash||0)+(+g.bank||0),st,rep:Object.assign({},R),L:+r23.L||0,U:+r23.U||0,self:+g.heatSelf||0,hs,fed:+g.heatFed||0,
+		tr:Object.assign({},g.trust||{}),rel:Object.assign({},g.rel||{}),kn:Object.keys(g.known||{}).length,met:Object.keys(g.met||{}).filter(k=>g.met[k]),crew:(g.crew||[]).slice(),
+		pa:(g.paths||[]).slice(),fl:Object.keys(g.flags||{}).filter(k=>g.flags[k]),dmg:Object.values(g.dmg||{}).reduce((s,v)=>s+(+v||0),0),
+		q:((g.story||{}).q||[]).map(x=>({id:x.id,day:x.day,arg:x.arg})),fam:Object.keys((g.fam22||{}).p||{}).length,own:Array.isArray(g.own)?g.own.length:0,cd:+((g.cd14||{}).add)||0,bp:Object.values(g.b17power||{}).reduce((s,v)=>s+(+v||0),0),lp:(g.lines||[]).filter(l=>l&&l.paused>(g.t||0)).length,ln:(g.lines||[]).length};}
+function base112(n){try{const f=(FAMILY.find(x=>x[0]===n)||CONTACTS.find(x=>x[0]===n));if(f)return f[2];}catch(e){}return 50;}
+function fmtM112(kind){return v=>(v>0?"+":"−")+money(Math.abs(v))+" "+kind;}
+function pm112(v){return (v>0?"+":"−")+Math.abs(Math.round(v*10)/10);}
+function facN112(k){try{if(FAC[k])return FAC[k].n;}catch(e){}try{const o=orgs34().get?orgs34().get(k):null;if(o)return o.n;}catch(e){}return k;}
+function diff112(a,b){const C=[],d=(x,y)=>Math.round(((+y||0)-(+x||0))*10)/10,add=(ic,t,g,o)=>C.push(Object.assign({ic,t,g},o||{}));
+	let v=d(a.dirty,b.dirty);if(v)add("💵",fmtM112("dirty")(v),v>0?1:-1,{v,fmt:fmtM112("dirty")});
+	v=d(a.clean,b.clean);if(v)add("🏦",fmtM112("clean")(v),v>0?1:-1,{v,fmt:fmtM112("clean")});
+	new Set([...Object.keys(a.st),...Object.keys(b.st)]).forEach(k=>{const x=d(a.st[k],b.st[k]);if(x)add("📦",pm112(x)+" kg "+(PN112[k]||k),x>0?1:-1,{v:x,fmt:y=>pm112(y)+" kg "+(PN112[k]||k)});});
+	[["fear","😨","Fear"],["respect","🤝","Respect"],["honour","🕊️","Honour"],["cred","🧢","Street cred"],["image","📸","Public image"]].forEach(([k,ic,n])=>{const x=d(a.rep[k],b.rep[k]);if(x)add(ic,n+" "+pm112(x),x>0?1:-1,{v:x,fmt:y=>n+" "+pm112(y)});});
+	v=d(a.L,b.L);if(v)add("⚖️","Legal name "+pm112(v),v>0?1:-1);v=d(a.U,b.U);if(v)add("☠","Underworld name "+pm112(v),v>0?1:-1);
+	v=d(a.self,b.self);if(v)add("🔥","Heat on Luis "+pm112(v),v<0?1:-1,{heat:v});
+	v=d(a.hs,b.hs);if(v)add("🌡️","Heat in the streets "+pm112(v),v<0?1:-1,{heat:v});
+	v=d(a.fed,b.fed);if(v)add("🦅","Federal heat "+pm112(v),v<0?1:-1,{heat:v});
+	new Set([...Object.keys(a.tr),...Object.keys(b.tr)]).forEach(n=>{const x=d(a.tr[n]!=null?a.tr[n]:base112(n),b.tr[n]!=null?b.tr[n]:base112(n));if(x)add("❤️",name112(n)+" "+pm112(x),x>0?1:-1,{n});});
+	new Set([...Object.keys(a.rel),...Object.keys(b.rel)]).forEach(k=>{const x=d(a.rel[k],b.rel[k]);if(x)add(x>0?"🤝":"⚔️",facN112(k)+" "+pm112(x),x>0?1:-1,{rel:x});});
+	{const T=C.filter(c=>c.ic==="❤️");if(T.length>3){const by=new Map();T.forEach(c=>{const k=c.t.replace(/^.* /,"");by.set(k,(by.get(k)||[]).concat(c));});
+		by.forEach((L,k)=>{if(L.length<3)return;L.forEach(c=>C.splice(C.indexOf(c),1));const g=L[0].g;C.push({ic:"❤️",t:L.length+" people "+k,g,tip:L.map(c=>c.n).join(", ")});});}}
+	v=b.kn-a.kn;if(v>0)add("🔎",v===1?"A rival spot revealed":v+" rival spots revealed",1);
+	b.met.filter(n=>!a.met.includes(n)).forEach(n=>add("🤝","You meet "+name112(n),1,{n}));
+	b.crew.filter(n=>!a.crew.includes(n)).forEach(n=>add("👤",name112(n)+" joins us",1,{n}));
+	a.crew.filter(n=>!b.crew.includes(n)).forEach(n=>add("🚪",name112(n)+" is gone",-1,{n}));
+	b.pa.slice(a.pa.length).forEach(p=>add("🛤️","A path opens: "+(p.title||""),1,{tip:p.text||""}));
+	b.fl.filter(k=>!a.fl.includes(k)).forEach(k=>add("✨",FLAG112[k]||"Something stays with you",1));
+	v=d(a.dmg,b.dmg);if(v>0)add("💥","A rival crew is hurt",1);
+	v=b.fam-a.fam;if(v>0)add("🌳",v===1?"Someone joins the family":v+" join the family",1);
+	v=d(a.cd,b.cd);if(v)add("🚓","The city's anger "+pm112(v),v<0?1:-1,{heat:v});
+	v=d(a.bp,b.bp);if(v)add("💪","Bone 17's power on the street "+pm112(v),v>0?1:-1);
+	v=b.lp-a.lp;if(v>0)add("⏸️",v===1?"A street line pauses":v+" street lines pause",-1);v=b.ln-a.ln;if(v)add("🛣️",v>0?"A new street line":"A street line closes",v>0?1:-1);
+	v=b.own-a.own;if(v)add("🏠",v>0?(v===1?"A new building":v+" new buildings"):"A building lost",v>0?1:-1);
+	return C;}
+const FLAG112={iron:"🔫 A crate of iron in the back room",wax:"🕯️ Rook's wax trick for the loads",pizzaWash:"🍕 The pizzerias' catering books wash money"};
+function next112(a,b){const out=[],day=Math.floor(G.t||0);b.q.filter(x=>!a.q.some(y=>y.id===x.id&&y.day===x.day)).forEach(x=>{const ev=STORY.find(e=>e.id===x.id);if(!ev)return;let t="";
+	try{t=typeof ev.title==="function"?ev.title(x.arg):ev.title;}catch(e){t=ev.id;}out.push({t,days:Math.max(0,x.day-day)});});return out;}
+/* ---------- the dry run ---------- */
+const STUB112=["save","toast","alert","renderTop","renderPanel","renderAlerts","renderLogBadge","renderLog","drawWeather","paper","popup","storyShow","storyOpen",
+	"renderPage","showTab","renderAll","drawSpots","pause","fit71","payAny","pay17"];
+let REC112=null,DRY112=0;
+const in112=new Function("N",STUB112.map(n=>`try{N.${n}=${n};${n}=function(){return N.__r("${n}",N.${n},this,arguments);};}catch(e){delete N.${n};}`).join("")+"return N;");
+const out112=new Function("N",STUB112.map(n=>`try{if(Object.prototype.hasOwnProperty.call(N,"${n}"))${n}=N.${n};}catch(e){}`).join(""));
+function rec112(n,real,self,args){const N=REC112;
+	if(n==="paper"){N.paper=N.paper||String(args[0]||"");return;}
+	if(n==="payAny"||n==="pay17"){const x=+args[0]||0;N.pay=(N.pay||0)+Math.max(0,x);return real.apply(self,args);}
+	if(n==="alert"){try{G.alerts.push({id:"dry"+(G.alerts.length),lines:[],title:(args[0]||{}).title||"",born:Date.now()});}catch(e){}return;}
+	return undefined;}
+function deepSet112(t,s){if(Array.isArray(t)&&Array.isArray(s)){for(let i=0;i<s.length;i++){if(i<t.length&&t[i]&&s[i]&&typeof t[i]==="object"&&typeof s[i]==="object"&&Array.isArray(t[i])===Array.isArray(s[i]))deepSet112(t[i],s[i]);else t[i]=s[i];}t.length=s.length;return;}
+	Object.keys(t).forEach(k=>{if(!(k in s)){try{delete t[k];}catch(e){}}});
+	Object.keys(s).forEach(k=>{const a=t[k],b=s[k];if(a&&b&&typeof a==="object"&&typeof b==="object"&&Array.isArray(a)===Array.isArray(b))deepSet112(a,b);else{try{t[k]=b;}catch(e){}}});}
+function dry112(fx,u,js){const real=G,keep=Math.random;let g2;try{g2=JSON.parse(js);}catch(e){return null;}
+	const N={__r:rec112,pay:0,paper:null,err:null},prev=REC112;REC112=N;DRY112++;in112(N);Math.random=()=>u;G=g2;
+	try{quiet13(()=>fx());}catch(e){N.err=String(e&&e.message||e);}finally{G=real;Math.random=keep;out112(N);DRY112--;REC112=prev;}
+	try{const now=JSON.stringify(G);if(now!==js){deepSet112(G,JSON.parse(js));}}catch(e){}/* a choice that touched a live object (a quest's own record) is put back */
+	return {b:snap112(g2),pay:N.pay,paper:N.paper,err:N.err};}
+/* a choice that asks for money shows its whole price, not what was left in the till */
+function cost112(C,pay){if(!(pay>0))return C;const out=C.filter(c=>!((c.ic==="💵"||c.ic==="🏦")&&c.g<0));out.unshift({ic:"💵",t:"Costs "+money(pay),g:-1,v:-pay,fmt:v=>"Costs "+money(Math.abs(v))});return out;}
+function name112(n){const m=/“([^”]+)”/.exec(String(n||""));return m?m[1]:first25(n);}
+function sig112(C){return C.map(c=>c.ic+c.t).sort().join("|");}
+function score112(C){return C.reduce((s,c)=>s+(c.g||0),0);}
+/* reads one choice: what it gives, what can happen, what it costs */
+function read112(fx,js,a){const lo=dry112(fx,.02,js),hi=dry112(fx,.98,js);if(!lo||!hi)return null;
+	const cl=diff112(a,lo.b),chi=diff112(a,hi.b),res={pay:Math.max(lo.pay,hi.pay),paper:lo.paper||hi.paper,next:next112(a,lo.b),err:lo.err||hi.err,outs:null};
+	if(sig112(cl)===sig112(chi)){res.chips=cost112(cl,res.pay);return res;}
+	const runs=[];for(let i=0;i<V112.many;i++){const r=dry112(fx,(i+.5)/V112.many,js);if(r)runs.push(diff112(a,r.b));}
+	const grp=new Map();runs.forEach(C=>{const k=sig112(C);const x=grp.get(k)||{C,n:0};x.n++;grp.set(k,x);});
+	const outs=[...grp.values()].map(x=>({C:x.C,p:Math.round(x.n*100/runs.length)})).sort((x,y)=>score112(y.C)-score112(x.C));
+	const keys=outs.map(o=>new Set(o.C.map(c=>c.ic+c.t)));res.chips=cost112(outs[0].C.filter(c=>keys.every(s=>s.has(c.ic+c.t))),res.pay);
+	res.outs=outs.map(o=>({p:o.p,C:o.C.filter(c=>!keys.every(s=>s.has(c.ic+c.t)))}));return res;}
+function risk112(R){if(!R)return 0;let s=0;const C=R.chips.concat(...(R.outs||[]).map(o=>o.C));
+	if(C.some(c=>c.heat>=2))s++;if(C.some(c=>c.rel<=-10)||C.some(c=>c.ic==="❤️"&&c.g<0))s++;if(R.outs&&R.outs.length>1&&R.outs.slice(1).some(o=>score112(o.C)<0&&o.p>=25))s++;
+	const have=clean()+G.dirty;if(R.pay>0&&R.pay>=have*.25)s++;return Math.min(3,s);}
+/* ---------- chips ---------- */
+function face112(n){try{const f=face75(n);return f?`<span class="fc112">${f}</span>`:"";}catch(e){return "";}}
+function chip112(c){return `<span class="c112 ${c.g>0?"g":c.g<0?"r":"n"}"${c.tip?` data-tip="${esc(c.tip)}"`:""}>${c.n?face112(c.n):`<i>${c.ic}</i>`}${esc(c.t)}</span>`;}
+function chips112(R){if(!R)return `<span class="c112 n">—</span>`;let h=R.chips.map(chip112).join("");
+	if(R.outs&&R.outs.length>1){const best=R.outs[0],tip=R.outs.map(o=>o.p+"%: "+(o.C.length?o.C.map(c=>c.ic+" "+c.t).join(", "):"nothing more")).join(" · ");
+		h+=`<span class="c112 dc" data-tip="${esc("It can go more than one way. "+tip)}"><i>🎲</i>${best.p}% it goes your way</span>`;}
+	if(R.paper)h+=`<span class="c112 nx" data-tip="${esc("Tomorrow's headline: "+R.paper)}"><i>📰</i>The front page</span>`;
+	R.next.forEach(x=>{h+=`<span class="c112 nx" data-tip="${esc("The story goes on: “"+x.t+"” in about "+x.days+" days.")}"><i>⏳</i>Leads to: ${esc(x.t)}</span>`;});
+	if(!h)h=`<span class="c112 n" data-tip="Nothing moves on the books — it is about who Luis is, and people see it."><i>🕊️</i>Nothing changes for now</span>`;return h;}
+/* ---------- the poster ---------- */
+const SKY112={main:["#7a120c","#c0301c","#e0662a"],fam:["#2e1c0c","#7d4a1c","#d99a46"],quest:["#071226","#143a5e","#3a7a96"],trouble:["#040507","#161a24","#4a1212"],tempt:["#1a0624","#4a1240","#a03a5a"],don:["#0e0a04","#3a2a0c","#8a6a24"]};
+const FIG112={main:["#f6d27a","#b37d2a"],fam:["#f2cf96","#9a6a30"],quest:["#bfe0ff","#4a7aa6"],trouble:["#d0d4dc","#50566a"],tempt:["#f0b0d0","#8a3a6a"],don:["#f6d27a","#8a6420"]};
+function mood112(t){t=String(t||"").toLowerCase();if(/\brain|storm|drizzle|downpour/.test(t))return "rain";if(/police|cops?\b|detective|\bfeds?\b|agent|siren|indict|court|warrant|badge|lapd|fbi|dea\b/.test(t))return "cops";
+	if(/church|candle|mass\b|priest|funeral|grave|crypt|nonna|bible|saint|altar/.test(t))return "candle";if(/boat|port\b|harbou?r|dock|ship|ocean|coast|\bsea\b/.test(t))return "sea";
+	if(/smoke|cigar|fire|burn|gun|shot|brick|glass|blood|machete/.test(t))return "smoke";return "night";}
+function poster112(seed,k,mood){const r=rng("p112|"+seed),S=SKY112[k]||SKY112.main,F=FIG112[k]||FIG112.main,u="k"+(hstr(seed+k)>>>0).toString(36);let g="",m="";
+	for(let i=0;i<46;i++)g+=`<circle cx="${(r()*860).toFixed(0)}" cy="${(r()*170).toFixed(0)}" r="${(1+r()*8).toFixed(1)}" fill="#000" opacity="${(.05+r()*.16).toFixed(2)}"/>`;
+	if(mood==="rain"){for(let i=0;i<70;i++){const x=r()*900,y=r()*200-30;m+=`<line x1="${x.toFixed(0)}" y1="${y.toFixed(0)}" x2="${(x-6).toFixed(0)}" y2="${(y+22).toFixed(0)}"/>`;}m=`<g class="rn112" stroke="#cfe0ff" stroke-width="1.2" opacity=".45">${m}</g>`;}
+	else if(mood==="smoke"){for(let i=0;i<6;i++)m+=`<ellipse class="sm112" style="animation-delay:-${(i*1.7).toFixed(1)}s" cx="${(80+r()*700).toFixed(0)}" cy="${(70+r()*60).toFixed(0)}" rx="${(60+r()*60).toFixed(0)}" ry="${(14+r()*10).toFixed(0)}" fill="#d8c8b0" opacity=".12"/>`;}
+	else if(mood==="candle"){for(let i=0;i<5;i++){const x=40+i*34+r()*10,h=26+r()*26;m+=`<rect x="${x.toFixed(0)}" y="${(170-h).toFixed(0)}" width="10" height="${h.toFixed(0)}" fill="#efe2c0"/><ellipse class="fl112" style="animation-delay:-${(r()*1.2).toFixed(2)}s" cx="${(x+5).toFixed(0)}" cy="${(170-h-8).toFixed(0)}" rx="4.5" ry="9" fill="#ffcf5a"/>`;}}
+	else if(mood==="sea"){for(let i=0;i<3;i++)m+=`<path class="wv112" style="animation-delay:-${i*1.3}s" d="M-60 ${150+i*7} q 30 -8 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 V 175 H -60 Z" fill="#0b2236" opacity="${(.55+i*.15).toFixed(2)}"/>`;}
+	else if(mood==="cops"){m=`<rect class="cq112 a" x="0" y="0" width="430" height="170" fill="#ff2a2a" opacity=".0"/><rect class="cq112 b" x="430" y="0" width="430" height="170" fill="#2a5aff" opacity=".0"/>`;}
+	else{for(let i=0;i<26;i++)m+=`<rect class="wn112" style="animation-delay:-${(r()*6).toFixed(1)}s" x="${(r()*860).toFixed(0)}" y="${(60+r()*90).toFixed(0)}" width="3" height="3" fill="#ffd27a"/>`;}
+	const fig=k==="fam"?figure(600,165,1,"f"+u)+figure(690,170,.7,"f"+u):k==="quest"?figure(640,160,1.25,"f"+u):k==="trouble"?figure(560,165,.9,"f"+u)+figure(735,168,.9,"f"+u):figure(640,150,1.15,"f"+u)+figure(560,165,.85,"f"+u)+figure(735,168,.8,"f"+u);
+	return `<svg class="ps112" viewBox="0 0 860 170" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${S[0]}"/><stop offset=".7" stop-color="${S[1]}"/><stop offset="1" stop-color="${S[2]}"/></linearGradient>
+	<linearGradient id="f${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${F[0]}"/><stop offset="1" stop-color="${F[1]}"/></linearGradient></defs>
+	<rect width="860" height="170" fill="url(#s${u})"/>${g}${mood==="cops"?m:""}${skyline(170,150,"p"+seed,"#000")}${mood!=="cops"?m:""}${fig}<rect width="860" height="170" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="10"/></svg>`;}
+/* ---------- the chapter ---------- */
+function chap112(id,L){const base=String(id||"").replace(/-\d+$/,"");
+	if(base==="citystep"&&L&&L.arg&&L.arg.city!=null){try{return "CITY CHAIN · "+String(L.arg.city).toUpperCase()+" · STEP "+((+L.arg.step||0)+1)+" / "+CITY_STEPS.length;}catch(e){}}
+	try{const i=CH27.findIndex(c=>c[2].includes(base));if(i>=0){const C=CH27[i],D=(G.story&&G.story.done)||{},n=C[2].filter(x=>D[x]).length;return "CHAPTER "+C[0]+" · "+C[1].toUpperCase()+" · "+Math.max(1,n)+" / "+C[2].length;}}catch(e){}
+	if(base==="open")return "CHAPTER I · THE STREET · THE FIRST NIGHT";return "";}
+/* ---------- the people in the story ---------- */
+function people112(P){const out=[];try{const X=idx76();if(!X.re)return out;P.querySelectorAll(".story p").forEach(p=>{const t=esc(p.textContent);(t.match(X.re)||[]).forEach(m=>{const v=X.E.get(m);if(v&&v[0]==="p"&&v[1]!=="Luis Virelli"&&!out.includes(v[1]))out.push(v[1]);});});}catch(e){}return out.slice(0,V112.faces);}
+function who112(n){try{const j=job110(n);if(j&&j.t&&!/^No job/.test(j.t))return j.t;}catch(e){}try{const c=CONTACTS.find(x=>x[0]===n);if(c)return String(c[3]||"a contact").split(/[,—]/)[0].trim();}catch(e){}
+	try{const f=FAMILY.find(x=>x[0]===n);if(f)return String(f[4]||"family").split(/[,—]/)[0].trim();}catch(e){}try{if(G.fam22.p[n])return "family";}catch(e){}return "";}
+/* ---------- building the poster ---------- */
+let CUR112=null,TR112=0;
+["pointerdown","keydown"].forEach(t=>document.addEventListener(t,e=>{if(e.isTrusted)TR112=Date.now();},true));
+function fit112(P){if(!P||!P.isConnected)return;P.style.removeProperty("zoom");const H=innerHeight*V112.fill,W=innerWidth-32;const h=P.scrollHeight,w=P.scrollWidth;
+	const z=Math.max(V112.min,Math.min(1,H/Math.max(1,h),W/Math.max(1,w)));if(z<.999){P.style.setProperty("zoom",z.toFixed(3),"important");P.style.setProperty("max-height",Math.round(H/z)+"px","important");}
+	else P.style.setProperty("max-height",Math.round(H)+"px","important");}
+function build112(o){if(DRY112||MAPWIN)return;{const r=$("#rc112");if(r)r.remove();}try{if(typeof tipX47==="function")tipX47();}catch(e){}const m=$("#modal"),P=m&&m.querySelector(":scope > .pop");if(!P||!P.querySelector(":scope > .art"))return;
+	const k=kind112(o.id),L=LATER111B,A=P.querySelector(":scope > .art");P.classList.add("k112",k);P.dataset.k112=k;
+	const tm=mood112(o.title||""),mood=tm!=="night"?tm:mood112((o.text||[]).join(" ")),old=A.querySelector(":scope > svg");if(old)old.outerHTML=poster112(o.id,k,mood);
+	A.insertAdjacentHTML("afterbegin",tag112(k)+(()=>{const c=chap112(o.id,L);return c?`<div class="cp112">${esc(c)}</div>`:"";})());
+	P.querySelectorAll(".story p").forEach(p=>{p.innerHTML=link76(p.textContent);});
+	const ppl=people112(P);if(ppl.length)P.querySelector(".story").insertAdjacentHTML("beforeend",`<div class="pp112"><h4>IN THIS STORY</h4><div class="pr112">${ppl.map(n=>`<button class="pf112" data-p24="${esc(n)}" data-tip="${esc(n)} — open the person page">${face112(n)}<b>${esc(name112(n))}</b><small>${esc(who112(n))}</small></button>`).join("")}</div></div>`);
+	const h4=P.querySelector(".choices h4");if(h4)h4.textContent=k==="quest"?"YOUR ANSWER — AND WHAT IT GIVES":"CHOOSE — AND SEE WHAT EACH WAY GIVES";
+	const foot=P.querySelector(":scope > .foot");if(foot&&!foot.querySelector(".jr112")){const n=(G.journal||[]).length;const sp=foot.querySelector("span");if(sp)sp.insertAdjacentHTML("afterend",`<button class="jr112" data-jr112="1">📖 THE STORY SO FAR${n?" ("+n+")":""}</button>`);}
+	const js=JSON.stringify(G),a=snap112(G),have=clean()+G.dirty;
+	const btns=[...P.querySelectorAll(".choices .ch")];
+	btns.forEach((b,i)=>{const c=o.choices[i];if(!c)return;const tag=b.querySelector("b");if(tag){tag.textContent=tag.textContent.replace(/^[\s🟩🟧🟥🟨⬛⬜]+/u,"");}
+		b.insertAdjacentHTML("afterbegin",`<span class="sl112 ${c.k||""}" data-r="0"><i>${esc(String(c.k||"?").toUpperCase())}</i></span>`);
+		b.insertAdjacentHTML("beforeend",`<span class="rw112"><span class="c112 ld">reading what it gives…</span></span>`);
+		const f=b.onclick;b.onclick=function(e){if(b.classList.contains("lk112")||P.dataset.done112)return;P.dataset.done112="1";if(CUR112&&CUR112.P===P)CUR112.done=1;
+			const before=snap112(G);let r;stamp112(b,c.k);try{r=f.call(this,e);}finally{try{const after=snap112(G);receipt112(diff112(before,after),next112(before,after),c,o,k);}catch(x){console.warn("v112 receipt",x);}}return r;};});
+	CUR112={o,P,done:0,later:L?{ev:L.ev,arg:L.arg}:null};
+	fit112(P);
+	/* the dry runs, one choice a frame, so the poster shows at once */
+	let i=0;const step=()=>{if(!P.isConnected||P.dataset.done112)return;const b=btns[i],c=o.choices[i];if(!b||!c){lock112(P,btns);fit112(P);return;}
+		let R=null;try{R=read112(()=>c.fx(),js,a);}catch(e){console.warn("v112 read",e);}b._r112=R;
+		const rw=b.querySelector(".rw112");if(rw)rw.innerHTML=chips112(R);const sl=b.querySelector(".sl112");if(sl){const rk=risk112(R);sl.dataset.r=rk;sl.dataset.tip=["Low risk: nothing on the line.","Some risk: heat or a grudge.","Risky: several things can go wrong.","Very risky: heat, enemies and the dice."][rk];}
+		if(R&&R.pay>have+.5){b._lk112="Needs "+money(R.pay)+" — you hold "+money(have)+".";}
+		i++;setTimeout(step,0);};setTimeout(step,0);}
+function lock112(P,btns){const free=btns.filter(b=>!b._lk112);if(!free.length)return;/* never lock every way out */
+	btns.forEach(b=>{if(!b._lk112)return;b.classList.add("lk112");b.dataset.how107=b._lk112;b.dataset.tip=b._lk112+" Click for the ways to get it.";
+		b.insertAdjacentHTML("beforeend",`<span class="lw112">🔒 ${esc(b._lk112)} <u>❓ HOW</u></span>`);});}
+/* ---------- the stamp and the receipt ---------- */
+function layer112(){let f=$("#fx112");if(!f){f=document.createElement("div");f.id="fx112";document.body.appendChild(f);}return f;}
+function calm112(){try{return RMOTION||document.body.classList.contains("rm103");}catch(e){return false;}}
+function stamp112(b,k){try{if(calm112())return;const r=b.getBoundingClientRect(),e=document.createElement("div");e.className="st112 "+(k||"");e.style.left=Math.round(r.left+r.width-120)+"px";e.style.top=Math.round(r.top+r.height/2-56)+"px";
+	e.innerHTML=`<b>${esc(String(k||"").toUpperCase())}</b><small>CHOSEN</small>`;layer112().appendChild(e);const off=()=>e.remove();e.addEventListener("animationend",off);setTimeout(off,1600);}catch(e){}}
+let RC112=null;
+function receipt112(C,N,c,o,k){if(MAPWIN||QUIET13())return;const f=layer112();const old=$("#rc112");if(old)old.remove();clearTimeout(RC112);
+	let goal="";try{const s=cur59();if(s)goal=`<div class="gl112"><span>🎯 YOUR GOAL NOW</span><b>${esc(s.S.g[0])}</b><button data-g112="${esc(s.S.g[0])}">GO ➜</button></div>`;}catch(e){}
+	const nx=N.length?N.map(x=>`<div class="nl112">⏳ What comes next: <b>“${esc(x.t)}”</b> — in about ${x.days} day${x.days===1?"":"s"}. It waits as a 🕯️ candle on the map.</div>`).join("")
+		:`<div class="nl112">${k==="quest"?"🎯 The quest is closed. He will remember your answer.":"🕯️ This part of the story is told. The next one comes as a candle on the map."}</div>`;
+	const e=document.createElement("div");e.id="rc112";e.className="rc112 "+k;
+	e.innerHTML=`<button class="x112" title="Close">✕</button><div class="rh112"><span>${(KIND112[k]||KIND112.main).ic} ${(KIND112[k]||KIND112.main).n} · YOU CHOSE</span><b>${esc(c.t||"")}</b></div>
+		<div class="rr112">${C.length?C.map((x,i)=>chip112(x).replace('class="c112','data-i112="'+i+'" class="c112')).join(""):`<span class="c112 n"><i>🕊️</i>Nothing changes on the books</span>`}</div>${nx}${goal}`;
+	f.appendChild(e);e.querySelector(".x112").onclick=()=>e.remove();const g=e.querySelector("[data-g112]");if(g)g.onclick=()=>{e.remove();try{go59(g.dataset.g112);}catch(x){}};
+	/* the numbers count up */
+	if(!calm112())C.forEach((x,i)=>{if(!x.fmt||!x.v)return;const s=e.querySelector(`[data-i112="${i}"]`);if(!s)return;const t0=performance.now(),D=900,tn=[...s.childNodes].find(n=>n.nodeType===3);if(!tn)return;
+		const tick=now=>{const p=Math.min(1,(now-t0)/D),v=x.v*(1-Math.pow(1-p,3)),val=Number.isInteger(x.v)?Math.round(v):Math.round(v*10)/10;if(val&&p<1)tn.textContent=x.fmt(val);if(p<1)requestAnimationFrame(tick);else tn.textContent=x.fmt(x.v);};requestAnimationFrame(tick);});
+	let hold=0;e.onmouseenter=()=>{hold=1;clearTimeout(RC112);};e.onmouseleave=()=>{hold=0;RC112=setTimeout(()=>e.remove(),3000);};RC112=setTimeout(()=>{if(!hold)e.remove();},V112.keep);}
+/* ---------- the story so far ---------- */
+function journal112(){const J=(G.journal||[]).slice().reverse().slice(0,80);
+	const body=J.length?`<div class="jl112">${J.map(x=>`<div class="je112"><em>${esc(fmtDate(x.day,1))}</em><b>${link76(x.title||"")}</b><span>${link76(x.text||"")}</span></div>`).join("")}</div>`:`<p class="ex78p">Nothing yet: every choice you make in a story is written here.</p>`;
+	pop62("jr112",{ic:"📖",kick:"THE STORY SO FAR · "+J.length+" CHOICE"+(J.length===1?"":"S"),title:"Every choice you made",body,w:1100,cls:"jr112p",foot:"<span></span>"+btn62("◀ BACK TO THE STORY","","jb112")});
+	const b=$("#jb112");if(b)b.onclick=()=>{try{back110();}catch(e){$("#alClose").click();}};}
+document.addEventListener("click",e=>{const j=e.target.closest&&e.target.closest("[data-jr112]");if(j){e.preventDefault();e.stopPropagation();journal112();}},true);
+/* ---------- hooks ---------- */
+{const _p=popup;popup=function(o){const r=_p.apply(this,arguments);try{if(o&&!DRY112)build112(o);}catch(e){console.warn("v112",e);}return r;};}
+{const _l=later111b;later111b=function(P){if(CUR112&&CUR112.P===P)CUR112.done=1;return _l.apply(this,arguments);};}
+/* an unanswered story is never lost: a player's Close that shut every card over it brings it back (its own ✕ still puts a candle story off) */
+{const m=$("#modal");if(m&&typeof MutationObserver!=="undefined")new MutationObserver(()=>{const C=CUR112;if(!C||C.done||C.busy||m.classList.contains("on"))return;
+	if(Date.now()-TR112>V112.trust){C.done=1;return;}/* closed by code (a test, a redraw): leave it */
+	C.busy=1;setTimeout(()=>{C.busy=0;if(C.done||m.classList.contains("on")||CUR112!==C)return;C.done=1;
+		const keep=LATER111B;LATER111B=C.later;try{popup(C.o);}finally{LATER111B=keep;}},0);}).observe(m,{attributes:true,attributeFilter:["class"]});}
+/* the temptation and the Don's decision get their tag and colour too */
+function tagBox112(){const m=$("#modal");if(!m||!m.classList.contains("on"))return;const P=m.querySelector(":scope > .pop");if(!P||P.querySelector(":scope > .kt112, .art .kt112"))return;
+	let k="";if(P.classList.contains("d68"))k="don";else if(P.classList.contains("alpop")){try{const c=G.tm20&&G.tm20.cur,D=c&&TEMPT20.find(x=>x.k===c.k),h=P.querySelector("h3");if(D&&h&&h.textContent.includes(D.t))k="tempt";}catch(e){}}
+	if(!k)return;P.classList.add("k112",k,"kb112");P.insertAdjacentHTML("afterbegin",tag112(k));}
+{const m=$("#modal");if(m&&typeof MutationObserver!=="undefined")new MutationObserver(()=>{try{tagBox112();}catch(e){}}).observe(m,{childList:true});}
+addEventListener("resize",()=>{const P=$("#modal.on > .pop.k112");if(P&&P.querySelector(".art"))fit112(P);});
+TUTOR["main|Story posters"]="Every story poster has a tag in its top-left corner: 📖 MAIN STORY (the road from the pizzerias to the cartel), 🏡 FAMILY, 🎯 QUEST, ⚠️ TROUBLE — and the boxes of 😈 TEMPTATION and 🎩 THE DON'S DECISION. Each kind has its own colours. Under every choice the chips show what it gives and what it costs: money, kilos, the five traits, your names, heat, people and organisations, spots and contacts. 🎲 means it can go more than one way (the odds in its tip); ⏳ and 📰 say where it leads. The seal's ring is the risk: green, gold, orange, red. A choice you cannot pay for is locked, with ❓ HOW. Click a face to open that person. After you choose, the receipt counts what you got and shows your goal now; 📖 THE STORY SO FAR lists every choice you made.";
+/* ===== end v112 ===== */
+
 
 
 
@@ -35759,6 +35969,91 @@ body.rm103 .pf49 .bt49.so110,body.rm103 .pf49 .bt49.so110 .gl110{animation:none}
 #modal .pop.tr111>.foot.ft111{display:flex!important;justify-content:flex-end;gap:10px}
 #modal .pop.tr111>.foot.ft111>.c111{color:#efe2c8!important;border-color:#80633e!important}
 /* end v111b css */
+/* v112: the story posters — kinds, readable text, rewards on every choice, seals, faces, the receipt, a living poster */
+#modal .pop.k112{--k112:#e6c46c;--kd112:#7a1e14;--kb112:linear-gradient(180deg,#2a1410,#160b09 60%,#120908)}
+#modal .pop.k112.fam{--k112:#e8b86a;--kd112:#5a3a12;--kb112:linear-gradient(180deg,#2a1d0e,#171008 60%,#120c07)}
+#modal .pop.k112.quest{--k112:#8cc4ee;--kd112:#173a5c;--kb112:linear-gradient(180deg,#0f1a2a,#0a111c 60%,#080d16)}
+#modal .pop.k112.trouble{--k112:#ff6a56;--kd112:#5a0f0f;--kb112:linear-gradient(180deg,#1a1012,#0e090a 60%,#0a0708)}
+#modal .pop.k112.tempt{--k112:#f0a0c8;--kd112:#4a1240;--kb112:linear-gradient(180deg,#24101e,#150a13 60%,#10070e)}
+#modal .pop.k112.don{--k112:#f0cf7a;--kd112:#4a3a10;--kb112:linear-gradient(180deg,#221a0c,#140f07 60%,#0f0b05)}
+#modal .pop.k112{background:var(--kb112)!important;border-color:var(--k112)!important;box-shadow:0 0 0 1px #000,0 0 0 6px #0d0806,0 0 0 7px var(--k112),0 24px 70px #000!important}
+#modal .pop.story69.k112{width:min(1500px,94vw);overflow:auto}
+#modal .pop.story69.k112 .art{height:260px}
+#modal .pop.story69.k112 .body{overflow:visible;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:34px;padding:22px 34px 10px}
+#modal .pop.story69.k112 .story p{font-family:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;font-size:21px;line-height:1.6;color:#f4e8cf;margin:0 0 15px;max-width:62ch}
+#modal .pop.story69.k112 .story p:first-child::first-letter{color:var(--k112);font-size:66px}
+#modal .pop.story69.k112 .story .lk76{color:var(--k112);border-bottom:1px dotted var(--k112);text-decoration:none;cursor:pointer}
+#modal .pop.story69.k112 .choices h4{color:var(--k112);font-size:15px}
+#modal .pop.story69.k112 .ch{display:grid;grid-template-columns:62px minmax(0,1fr);column-gap:14px;align-items:start;padding:14px 16px 12px 14px;font-size:19.5px;line-height:1.35;color:#f4e8cf;border-left-color:var(--kd112)}
+#modal .pop.story69.k112 .ch>*{grid-column:2}
+#modal .pop.story69.k112 .ch>.sl112{grid-column:1;grid-row:1 / span 4}
+#modal .pop.story69.k112 .ch b{font-size:14px;letter-spacing:2.5px;color:var(--k112);margin:0 0 3px}
+#modal .pop.story69.k112 .ch small{font-size:16px;line-height:1.4;color:#d9c8a6;opacity:1;margin-top:4px}
+#modal .pop.story69.k112 .ch::after{right:16px;top:28px;transform:none}
+#modal .pop.story69.k112 .ch:hover{border-color:var(--k112)}
+#modal .pop.story69.k112 .foot{position:static;box-shadow:none!important;border-top:1px solid #6b4a26!important;background:#0007!important;font-size:15px}
+/* the corner tag and the chapter */
+.kt112{position:absolute;left:0;top:0;z-index:6;display:inline-flex;align-items:center;gap:8px;padding:8px 18px 8px 14px;font:800 15px/1 var(--type),"Courier New",monospace;letter-spacing:.2em;color:#160b05;background:var(--k112,#e6c46c);border-bottom-right-radius:14px;box-shadow:0 4px 14px #000a;text-transform:uppercase}
+.kt112 span{font-size:18px;letter-spacing:0}
+.kt112.main{background:linear-gradient(90deg,#f3d27e,#c9932e)}.kt112.fam{background:linear-gradient(90deg,#f0c27a,#b07a32)}.kt112.quest{background:linear-gradient(90deg,#a8d6f6,#4a86b6)}
+.kt112.trouble{background:linear-gradient(90deg,#ff7a64,#b0201a);color:#fff}.kt112.tempt{background:linear-gradient(90deg,#f6b6d6,#a04a7a)}.kt112.don{background:linear-gradient(90deg,#f6dc8a,#a07a24)}
+.cp112{position:absolute;left:0;top:40px;z-index:6;padding:6px 14px;font:700 13px/1.2 "Courier New",monospace;letter-spacing:.16em;color:#f4e8cf;background:#000b;border-bottom-right-radius:10px}
+#modal .pop.kb112{padding-top:0}#modal .pop.kb112>.kt112{position:relative;margin:0;border-radius:0 0 14px 0}
+/* the seal and its ring */
+.sl112{position:relative;width:56px;height:56px;margin-top:2px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#d4473a,#8e1f1a 60%,#4a0c09);box-shadow:inset 0 -3px 6px #0008,0 3px 8px #000a}
+.sl112.a{background:radial-gradient(circle at 35% 30%,#7fc46c,#2f6e2a 60%,#15380f)}.sl112.b{background:radial-gradient(circle at 35% 30%,#6cb4c4,#245e6e 60%,#0f3038)}
+.sl112.c{background:radial-gradient(circle at 35% 30%,#e6a24a,#a5621a 60%,#55300a)}.sl112.d{background:radial-gradient(circle at 35% 30%,#e0574a,#8e1f1a 60%,#480c09)}
+.sl112 i{font:900 26px/1 var(--display),Georgia,serif;font-style:normal;color:#fff3d6;text-shadow:0 2px 0 #0009}
+.sl112::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:4px solid #58b05a;opacity:.95}
+.sl112[data-r="1"]::before{border-color:#e6c46c}.sl112[data-r="2"]::before{border-color:#e8862a}.sl112[data-r="3"]::before{border-color:#ff3a2a;animation:rg112 1.6s ease-in-out infinite}
+@keyframes rg112{50%{opacity:.35;transform:scale(1.06)}}
+/* the chips */
+.rw112{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.c112{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 6px;border-radius:999px;font:600 14.5px/1.2 Georgia,serif;color:#f4e8cf;background:#0006;border:1px solid #6b4a26;white-space:nowrap}
+.c112 i{font-style:normal;font-size:15px;width:20px;text-align:center}
+.c112.g{border-color:#4f9a4a;background:#173018;color:#c9f0b8}.c112.r{border-color:#b0402e;background:#341210;color:#ffc6b8}.c112.n{border-color:#8a6d2c;color:#ecd9a8}
+.c112.dc{border-color:#c9a2ff;background:#25163a;color:#e8d6ff}.c112.nx{border-color:var(--k112,#e6c46c);background:#0008;color:var(--k112,#e6c46c)}
+.c112.ld{border-style:dashed;color:#bfa77a;animation:ld112 1s ease-in-out infinite alternate}@keyframes ld112{to{opacity:.45}}
+.fc112{display:inline-block;width:22px;height:22px;border-radius:50%;overflow:hidden;flex:none;background:#0008}.fc112 svg{width:100%;height:100%;display:block}
+.lk112{opacity:.62;filter:saturate(.5)}.lk112 .sl112{filter:grayscale(1)}
+.lw112{display:block;margin-top:8px;font:700 15px/1.3 Georgia,serif;color:#ffc6b8}.lw112 u{text-decoration:none;margin-left:8px;padding:2px 8px;border:1px solid #e6c46c;border-radius:6px;color:#e6c46c}
+/* the faces */
+.pp112{margin-top:8px;padding-top:12px;border-top:1px solid #6b4a2688}.pp112 h4{margin:0 0 10px;font:700 14px/1 "Courier New",monospace;letter-spacing:.2em;color:var(--k112,#e6c46c)}
+.pr112{display:flex;flex-wrap:wrap;gap:12px}
+.pf112{display:grid;justify-items:center;gap:3px;width:104px;padding:8px 4px;border:1px solid #6b4a26;border-radius:10px;background:#0006;color:#f4e8cf;cursor:pointer;transition:transform .15s,border-color .15s}
+.pf112:hover{transform:translateY(-3px);border-color:var(--k112,#e6c46c)}
+.pf112 .fc112{width:64px;height:64px;box-shadow:0 0 0 2px var(--k112,#e6c46c)}.pf112 b{font:700 15px/1.1 Georgia,serif}.pf112 small{font-size:13px;color:#cdb98e;text-align:center;line-height:1.15}
+/* the foot */
+.jr112{margin-left:auto;margin-right:18px;padding:8px 16px;border:1px solid var(--k112,#e6c46c);border-radius:8px;background:#0008;color:var(--k112,#e6c46c);font:700 14px/1 "Courier New",monospace;letter-spacing:.12em;cursor:pointer}
+.jr112:hover{background:#000c;color:#fff}
+.jl112{display:grid;gap:8px}.je112{display:grid;grid-template-columns:130px minmax(0,1fr);column-gap:14px;padding:10px 12px;border:1px solid #6b4a2688;border-radius:8px;background:#0005}
+.je112 em{grid-row:1 / span 2;font:13px "Courier New",monospace;color:#cdb98e;font-style:normal}.je112 b{font-size:17px;color:#f4e8cf}.je112 span{font-size:15px;color:#d9c8a6}
+/* the living poster */
+.ps112 .rn112{animation:rn112 .55s linear infinite}@keyframes rn112{from{transform:translate(0,0)}to{transform:translate(-8px,30px)}}
+.ps112 .sm112{animation:sm112 10s ease-in-out infinite;transform-box:fill-box}@keyframes sm112{0%,100%{transform:translateX(-20px);opacity:.05}50%{transform:translateX(30px);opacity:.18}}
+.ps112 .fl112{transform-box:fill-box;transform-origin:50% 100%;animation:fl112 1.1s ease-in-out infinite alternate}@keyframes fl112{to{transform:scale(.8,1.18);opacity:.75}}
+.ps112 .wv112{animation:wv112 6s linear infinite}@keyframes wv112{to{transform:translateX(60px)}}
+.ps112 .cq112.a{animation:cp112 1.2s steps(2) infinite}.ps112 .cq112.b{animation:cp112 1.2s steps(2) infinite reverse}@keyframes cp112{0%{opacity:0}50%{opacity:.28}100%{opacity:0}}
+.ps112 .wn112{animation:wn112 4s ease-in-out infinite}@keyframes wn112{50%{opacity:.15}}
+/* the stamp and the receipt */
+#fx112{position:fixed;inset:0;pointer-events:none;z-index:39}
+.st112{position:fixed;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;align-content:center;background:radial-gradient(circle at 35% 30%,#d4473a,#8e1f1a 60%,#4a0c09);box-shadow:0 6px 20px #000c,inset 0 -4px 8px #0009;animation:st112 1.4s cubic-bezier(.2,1.3,.4,1) both}
+.st112.a{background:radial-gradient(circle at 35% 30%,#7fc46c,#2f6e2a 60%,#15380f)}.st112.b{background:radial-gradient(circle at 35% 30%,#6cb4c4,#245e6e 60%,#0f3038)}.st112.c{background:radial-gradient(circle at 35% 30%,#e6a24a,#a5621a 60%,#55300a)}
+.st112 b{font:900 44px/1 var(--display),Georgia,serif;color:#fff3d6}.st112 small{font:800 11px/1 "Courier New",monospace;letter-spacing:.2em;color:#fff3d6}
+@keyframes st112{0%{transform:scale(2.4) rotate(-18deg);opacity:0}35%{transform:scale(1) rotate(-8deg);opacity:1}80%{opacity:1}100%{transform:scale(1) rotate(-8deg);opacity:0}}
+.rc112{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);width:min(980px,70vw);pointer-events:auto;padding:16px 22px 16px;border-radius:12px;background:linear-gradient(180deg,#2a1410,#140a08);border:2px solid #e6c46c;box-shadow:0 0 0 5px #0d0806,0 18px 50px #000;color:#f4e8cf;animation:rc112 .45s ease-out both}
+.rc112.quest{border-color:#8cc4ee}.rc112.fam{border-color:#e8b86a}.rc112.trouble{border-color:#ff6a56}
+@keyframes rc112{from{transform:translate(-50%,30px);opacity:0}}
+.rc112 .x112{position:absolute;right:12px;top:10px;width:34px;height:34px;border-radius:8px;border:1px solid #80633e;background:#0008;color:#f4e8cf;font-size:17px;cursor:pointer}
+.rh112 span{display:block;font:800 13px/1 "Courier New",monospace;letter-spacing:.2em;color:#e6c46c}.rh112 b{display:block;margin:6px 40px 10px 0;font:700 22px/1.2 Georgia,serif}
+.rr112{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.nl112{font:17px/1.45 Georgia,serif;color:#e9dcbf;margin:4px 0}
+.gl112{display:flex;align-items:center;gap:14px;margin-top:10px;padding:10px 12px;border:1px solid #e6c46c88;border-radius:9px;background:#0007}
+.gl112 span{font:800 13px/1 "Courier New",monospace;letter-spacing:.18em;color:#e6c46c;white-space:nowrap}.gl112 b{flex:1;font:17px/1.3 Georgia,serif}
+.gl112 button{padding:8px 18px;border-radius:8px;border:1px solid #f3d27e;background:linear-gradient(#f3d27e,#c9932e);color:#1a0d04;font:800 14px/1 "Courier New",monospace;letter-spacing:.12em;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.ps112 *,.sl112::before,.c112.ld,.st112,.rc112{animation:none!important}}
+body.rm103 .ps112 *,body.rm103 .sl112::before,body.rm103 .c112.ld,body.rm103 .rc112{animation:none!important}
+/* end v112 css */
 
 
 </style>

@@ -1042,3 +1042,11 @@ Four sub-tabs: Streets (one district at a time) · Who's Who (one roster) · Rel
 - **Posters (trade screens and stories):** the painting stays; the kicker sits inside the painted title as its first line — Courier 13 px bold, .18em, uppercase, #e6cf9a with a black shadow; the ✕ is the same 36 × 36 corner button on a see-through dark (#1a1210d9), the date moves 64 px from the right. Trade screens: the title in ordinary letters, the foot as v111 (Pay / Send gold, Cancel plain).
 - **When a poster has a ✕:** a trade screen always (= Cancel); a story from a candle (= decide later, back to the candle for 2 days); never a story that must be answered now.
 - **One chapter popup:** `.p62.ch78p`, 1,100 px; the Path's kicker THE PATH · CHAPTER n · x / y STEPS (· SEALED / · YOU ARE HERE), the arc as the first line, the step rows of the Missions page (`.cc59` / `.sr59`).
+
+
+### v112 — the story posters  [DECIDED 2026-12-08, Session 56]
+- **Kinds and colours:** tag `.kt112` top-left (Courier 15 px, 800, .2em, dark text on the kind's gradient; TROUBLE white on red), the chapter `.cp112` under it (13 px on black). Accent `--k112` / dark `--kd112` / background `--kb112`: MAIN #e6c46c on crimson-brown · FAMILY #e8b86a on brown · QUEST #8cc4ee on navy · TROUBLE #ff6a56 on black · TEMPTATION #f0a0c8 on plum · DON #f0cf7a on dark gold. The border and the 7 px outer ring take the accent.
+- **Type:** the story 21 px "Iowan Old Style", "Palatino Linotype", Georgia; line height 1.6; ≤ 62ch; #f4e8cf; the drop cap 66 px in the accent. Choices 19.5 px, their line 16 px, the tag line 14 px; chips 14.5 px.
+- **A choice:** a grid — the seal (56 px wax: A green, B teal, C amber, D red; ring 4 px = risk green · gold · orange · red) and the text; the chips `.c112` under it: green gain · red cost · gold neutral · violet 🎲 · the accent for ⏳ / 📰; a person chip carries a 22 px face. Locked `.lk112`: faded, the price and ❓ HOW.
+- **Poster sky** per kind (`SKY112`), figures per kind (`FIG112`), the mood layer animated by transform / opacity only.
+- **The receipt** `.rc112`: bottom centre above the dock, 980 px, the kind's border, YOU CHOSE, chips (count-up 0.9 s), what comes next, 🎯 YOUR GOAL NOW with a gold GO ➜; 11 s, held under the mouse; sits under `#modal`.
