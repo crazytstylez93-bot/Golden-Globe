@@ -27,9 +27,9 @@ r=await p.evaluate(()=>{showTab("fin");$$("#need64 .nd64")[1].click();const a={t
 console.log(JSON.stringify(r));ok(r.tab==="map","GO on the raid warning shows it on the map");ok(r.t2==="fin"&&/Loans/.test(r.s2),"GO on the loan opens Finances › Loans & Investments");ok(r.n[1]===r.n[0]-1&&r.snz===7&&!r.top.includes("loan:lnX"),"right click: later for 7 days, the next need moves up");
 /* 4. the ＋ popup */
 r=await p.evaluate(()=>{$("#plus47").click();const m=$("#modal");const o={on:m.classList.contains("on"),who:who32(),needs:m.querySelectorAll("[data-g64].li62").length,reps:m.querySelectorAll("[data-a64]").length,w:document.documentElement.scrollWidth,fits:m.querySelector(".pop").getBoundingClientRect().bottom<=innerHeight};
-	m.querySelector("details.rp64").open=true;m.querySelector("[data-a64]").click();o.al=!!m.querySelector(".alpop");$("#alClose").click();return o;});
+	m.querySelector("details.rp64").open=true;m.querySelector("[data-a64]").click();o.al=!!m.querySelector(".alpop");back110();return o;});
 await p.waitForTimeout(200);r.back=await p.evaluate(()=>who32());
-console.log(JSON.stringify(r));ok(r.on&&r.who==="more64"&&r.needs>=4&&r.reps>=20,"＋ opens Needs you & reports ("+r.needs+" needs, "+r.reps+" reports)");ok(r.al&&r.back==="more64","a report opens on top; Close brings the list back");ok(r.w<=2560&&r.fits,"the popup fits the screen");
+console.log(JSON.stringify(r));ok(r.on&&r.who==="more64"&&r.needs>=4&&r.reps>=20,"＋ opens Needs you & reports ("+r.needs+" needs, "+r.reps+" reports)");ok(r.al&&r.back==="more64","a report opens on top; ◀ BACK brings the list back (v110)");ok(r.w<=2560&&r.fits,"the popup fits the screen");
 await p.evaluate(()=>{$("#modal .rp64").open=false;});await p.screenshot({path:'shots/v64_more.png'});await p.evaluate(()=>{$("#alClose").click();$("#modal").classList.remove("on");});
 /* 5. the 1st: one calm popup */
 r=await p.evaluate(()=>{let k=0,opened=0;const _b=brief64;while(dateOf(Math.floor(G.t)+1).d!==1&&k++<40){G.t+=1;dayTick(Math.floor(G.t));$("#modal").classList.remove("on");}STK32.length=0;
@@ -40,9 +40,9 @@ console.log(JSON.stringify(r));ok(r.on&&r.who==="brief64"&&r.p62&&!r.old&&r.stac
 ok(/MONTHLY BRIEFING · [A-Z][a-z]{2} \d{4}/.test(r.kick)&&/\$/.test(r.net),"head: the month as the kicker ("+r.kick+"), the net result on the right ("+r.net+")");
 ok(r.cards===3&&r.needs>=1&&r.needs<=6&&r.go===r.needs&&r.rival&&r.fold&&r.cols===3,"three number cards, "+r.needs+" needs with GO, the rival line, the ledger fold with three account columns");ok(r.hist===1&&r.match,"the month is kept and its net is the ledger's");ok(r.fits&&r.w<=2560,"it fits the screen");
 await p.screenshot({path:'shots/v64_briefing.png'});
-r=await p.evaluate(()=>{$("#modal details.fd64").open=true;const m=$("#modal");const o={fits:m.querySelector(".pop").getBoundingClientRect().bottom<=innerHeight};$("#led64").click();o.led=who32()!=="brief64"&&m.classList.contains("on");(m.querySelector("#alClose")||m.querySelector(".foot .btn:last-child")).click();return o;});
+r=await p.evaluate(()=>{$("#modal details.fd64").open=true;const m=$("#modal");const o={fits:m.querySelector(".pop").getBoundingClientRect().bottom<=innerHeight};$("#led64").click();o.led=who32()!=="brief64"&&m.classList.contains("on");back110();return o;});
 await p.waitForTimeout(200);Object.assign(r,await p.evaluate(()=>{const o={back:who32()};$("#modal .nc64[data-c64='heat']").click();o.heat=G.ui.tab==="fin"&&!$("#modal").classList.contains("on");return o;}));
-console.log(JSON.stringify(r));ok(r.fits,"the fold open still fits");ok(r.led&&r.back==="brief64","📒 The full ledger opens on top; Close returns to the briefing");ok(r.heat,"the heat card goes to Risk & Heat");
+console.log(JSON.stringify(r));ok(r.fits,"the fold open still fits");ok(r.led&&r.back==="brief64","📒 The full ledger opens on top; ◀ BACK returns to the briefing (v110)");ok(r.heat,"the heat card goes to Risk & Heat");
 await p.evaluate(()=>{brief64();$("#modal details.fd64").open=true;});await p.screenshot({path:'shots/v64_briefing_fold.png'});
 /* 6. GO from the briefing; "show it every 1st" off */
 r=await p.evaluate(()=>{const m=$("#modal");const b=m.querySelector(".sec64 .btn62[data-g64]");b.click();const o={closed:!m.classList.contains("on")||who32()!=="brief64"};$("#modal").classList.remove("on");STK32.length=0;

@@ -1025,3 +1025,9 @@ Four sub-tabs: Streets (one district at a time) · Who's Who (one roster) · Rel
 - **Portraits:** style D (L'Inchiostro) for every face: 4 px ink outline, flat skin with two hard shadows (the right side, the jaw) and a hatched third, a soft blush and two highlights, eyes with lids and creases, the nose's side shadow, lips, hair with strands and a shine, the city at night with lit windows and a moon behind. **No rim light** (the mockup's teal lines are removed). The outer box stays `100 × 120` (`fc75 d76`, marked `data-ink109`), so the v85 job props still sit on top.
 - **Inputs:** gender, age, origin, role (`role75`), scars (`scar76`) — nothing new is stored. Luis: slicked dark hair, stubble, dark suit, red tie, always.
 - **Backgrounds:** six sentences for every person in Recruiting, by kind; the last sentence from their own file. 📜 (`.bg109`) beside every name on the Recruiting pages; outside Recruiting none.
+
+### v110 — the person page tightened, SOCIAL, Close shuts all, the tree in job colours  [DECIDED 2026-12-08, Session 54]
+- **Person page grid (`.pf49.v110`, 1,800 px):** columns 500 · 1fr · 300 · 300. Column 1: the picture (5 : 6, 500 × 600) and the spouse box under it. Row 2: the skills over the middle two columns. Row 3: the family panel, STORY / FAMILY TREE. Column 4, both rows: 🗣️ SOCIAL (gold, 1.5 shares of the height), PROMOTE, HOLDINGS, BONE 17, LA CATTEDRALE, ESTATE.
+- **SOCIAL:** gold gradient #8a6420 → #fff0b8, dark ink, a slow shift (4.5 s) and a shine (3.2 s); off under reduced motion.
+- **Closing:** Close / ✕ shuts the stack; ◀ BACK (bordeaux, in the banner) steps one; the person page's ◀ ▶ follow the history of people opened (60).
+- **Tree boxes:** border 2 px + a 4 px ring in the job colour (c #d23a3a, b #9a5ad8, h #3d8ad8, none #6b5a44); a strip at the bottom with the icon and the title (11 px, two lines), tinted in the same colour; "No job listed yet" in plain italic; a child "Too young for a job".

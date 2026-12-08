@@ -75,8 +75,8 @@ r=await p.evaluate(()=>{const c=case17Add("drug","sla","a sting at a drop");cons
 	C.cases=C.cases.filter(y=>y.id!=="cx");return {w:e.w,txt:e.txt,fx:x.prog,fw:x.ev[0].w,ft:x.ev[0].txt};});
 console.log(JSON.stringify(r));ok(r.w===12&&/South|sting/.test(r.txt)&&r.fx===8&&r.fw===12,"the sting at a drop: new ones file correctly, frozen ones are repaired");
 /* 11. the Officials rung popup uses the new buttons */
-r=await p.evaluate(()=>{offRole34("judge");const m=$("#modal");const o={bm:m.querySelectorAll('[data-a34^="bm|"]').length};const x=m.querySelector('[data-a34^="bm|"]');x.click();return new Promise(res=>setTimeout(()=>{o.pop=!!$("#modal .bm41");$("#alClose").click();setTimeout(()=>{o.back=!!$("#modal .off34");$("#modal").classList.remove("on");res(o);},50);},50));});
-console.log(JSON.stringify(r));ok(r.bm>0&&r.pop&&r.back,"Officials: the blackmail button opens the popup and Close returns");
+r=await p.evaluate(()=>{offRole34("judge");const m=$("#modal");const o={bm:m.querySelectorAll('[data-a34^="bm|"]').length};const x=m.querySelector('[data-a34^="bm|"]');x.click();return new Promise(res=>setTimeout(()=>{o.pop=!!$("#modal .bm41");back110();setTimeout(()=>{o.back=!!$("#modal .off34");$("#modal").classList.remove("on");res(o);},50);},50));});
+console.log(JSON.stringify(r));ok(r.bm>0&&r.pop&&r.back,"Officials: the blackmail button opens the popup and ◀ BACK returns (v110)");
 /* 12. map window */
 const [mw]=await Promise.all([ctx.waitForEvent('page'),p.evaluate(()=>openMapWindow())]);await mw.waitForTimeout(1500);
 r=await mw.evaluate(()=>{try{const b=W2.bribes.find(x=>x.role==="cc");bmPop41(b.id);return {ok:$("#modal").classList.contains("on")};}catch(e){return {err:e.message};}});ok(r.ok,"map window: the blackmail popup opens");

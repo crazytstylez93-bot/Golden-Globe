@@ -66,8 +66,8 @@ ok(/Lieutenant/.test(r.t[1])&&/Head of Board/.test(r.m[0])&&/Made man/.test(r.s[
 /* 9. family portraits, old profile, the stack */
 r=await p.evaluate(n=>{$("#modal").classList.remove("on");famOpen22("Nonna"in G.fam22.p?"Nonna":Object.keys(G.fam22.p)[0]);const a=!!$("#modal .pf40");const card=!$("#fam40");
 	$("#modal").classList.remove("on");prof24("Tony Caruso");const gone=!$("#old40");$("#modal").classList.remove("on");OLD40=1;try{prof24("Tony Caruso");}finally{OLD40=0;}const old=gone&&!!$("#modal .pr25")&&!$("#modal .pf40");$("#modal").classList.remove("on");return {a,card,old};});ok(r.a&&r.card,"a family portrait opens the profile; 🌳 Family card opens the old card");ok(r.old,"📜 Old profile opens the old one");
-await p.evaluate(()=>{$("#modal").classList.remove("on");prof24("Tony Caruso");$('#modal [data-a40="appoint"]').click();$("#alClose").click();});await p.waitForTimeout(250);
-r=await p.evaluate(()=>!!$("#modal .pf40")&&$("#modal").classList.contains("on"));ok(r,"Appoint → Close brings the profile back (stack)");
+await p.evaluate(()=>{$("#modal").classList.remove("on");prof24("Tony Caruso");$('#modal [data-a40="appoint"]').click();back110();});await p.waitForTimeout(250);
+r=await p.evaluate(()=>!!$("#modal .pf40")&&$("#modal").classList.contains("on"));ok(r,"Appoint → ◀ BACK brings the profile back (stack; v110)");
 /* 10. the map window */
 const [mw]=await Promise.all([ctx.waitForEvent('page'),p.evaluate(()=>openMapWindow())]);await mw.waitForTimeout(2000);
 r=await mw.evaluate(()=>{try{prof24("Tony Caruso");}catch(e){return {e:e.message};}return {pop:!!$("#modal .pf40"),cmd:typeof CMDS.act40};});ok(r.pop&&r.cmd==="function","the map window shows the same profile ("+JSON.stringify(r)+")");

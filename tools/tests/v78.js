@@ -29,8 +29,8 @@ r=await p.evaluate(()=>{const m=$("#modal"),rows=[...m.querySelectorAll(".sr59")
 ok(r.on&&/Chapter 1/.test(r.ttl)&&r.tab==="map","a click on the card opens the chapter you are on ("+r.ttl+"), on the map");ok(r.rows>=3&&r.rew===1&&r.go>=1&&!r.later,"the done step has 🎁 REWARD, the open ones GO, none says “later” ("+r.rew+" / "+r.go+" of "+r.rows+")");
 r=await p.evaluate(async()=>{const d0=G.dirty,u0=G.rep23.U,want=rew59(LSTEPS[0]).cash;$("#modal [data-c78]").click();await new Promise(r=>setTimeout(r,250));const m=$("#modal");return {paid:G.dirty-d0,want,u:G.rep23.U-u0,pop:(m.querySelector("h3")||{}).textContent||"",due:has78("path:0"),pp:G.v78.pp[0]};});
 ok(r.paid===r.want&&r.u>0&&!r.due&&r.pp===1&&/Step done|Chapter sealed/.test(r.pop),"REWARD pays the step ("+r.paid+" dirty, Underworld +"+r.u+") and shows “"+r.pop+"”");
-r=await p.evaluate(async()=>{$("#alClose").click();await new Promise(r=>setTimeout(r,200));const m=$("#modal"),row=m.querySelector(".sr59");const d0=G.dirty;ACT78.collect("path:0",true);return {back:m.classList.contains("on")&&!!row,txt:row?row.textContent:"",again:G.dirty-d0};});
-ok(r.back&&/Completed/.test(r.txt),"Close leads back to the chapter; the step now says ✔ Completed");ok(r.again===0,"a reward is paid once");
+r=await p.evaluate(async()=>{const bb=$("#modal .bk32 .bb110");if(bb)bb.click();else back110();await new Promise(r=>setTimeout(r,200));const m=$("#modal"),row=m.querySelector(".sr59");const d0=G.dirty;ACT78.collect("path:0",true);return {back:m.classList.contains("on")&&!!row,txt:row?row.textContent:"",again:G.dirty-d0};});
+ok(r.back&&/Completed/.test(r.txt),"◀ BACK leads back to the chapter (v110: Close shuts every card); the step now says ✔ Completed");ok(r.again===0,"a reward is paid once");
 r=await p.evaluate(async()=>{const m=$("#modal");const g=m.querySelector("[data-g59]");g.click();await new Promise(r=>setTimeout(r,250));return {tab:G.ui.tab,modal:$("#modal").classList.contains("on")};});
 ok(r.tab!=="map"||r.modal===false,"GO leaves for the place where the step is done ("+r.tab+")");
 await p.evaluate(()=>{$("#modal").classList.remove("on");showTab("map");});

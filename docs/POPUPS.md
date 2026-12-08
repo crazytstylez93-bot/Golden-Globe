@@ -1,0 +1,176 @@
+# Golden Globe — every popup, by kind (Session 54, v110)
+
+The owner: *"look over the pop ups for everything and list me which types of pop up we have (any, like missions, etc, building, people files etc) so we can work on them"*.
+
+About 188 popups open in `#modal` (two full-screen ones use their own layer: the front page `#paper` and the deal sheet `#deal72`). They come in **four frames**:
+
+| Frame | What it looks like | How many |
+|---|---|---|
+| **[62]** the v62 frame — `pop62(id,{ic,kick,title,body,foot,w,cls})` | typewriter kicker over a serif title, ✕ top right, gold corners, sticky foot | ~70 |
+| **[AL]** the old `.pop.alpop` frame | icon + h3 head, lines below, its own class per popup, no kicker | ~95 |
+| **[ART]** the story poster `.pop` with `.art` | a painted poster on top, title and date, choices or a plan below | 8 |
+| **[OWN]** its own layout | built for one thing (the person page, the building file …) | 9 |
+
+"stk" = stacked through `stack32` (◀ BACK in the banner returns to it; Close shuts all).
+
+**Suggested order to work on:** 1 People files · 2 Building & place files · 4 Money & law (the oldest frames) · 3 Missions · 6 Story & news · 7 Family & social · 5 Organisations · 8 Pickers.
+
+## 1. People — 29
+
+| Popup | Function | Frame |
+|---|---|---|
+| Person page | `prof24` → `pf40` + `lay49` (+ v75, v105, v110) | OWN `.pf40.pf49` stk |
+| Person page, older layouts (only with `OLD40`) | `prof24` v25 / v24 | AL `.pr25` / `.pr24` |
+| Street / target person file | `pfile17` | AL `.pf17` stk |
+| Family member card (now sends to the person page) | `famOpen22` | AL stk |
+| Send for family from Italy | `famImpOpen22` | AL |
+| Background (six sentences) | `bgPop76` | 62 `bgp76` |
+| Personal family tree | `ptree75` | 62 `ptp75` |
+| Household file | `house62` | 62 `hh62` |
+| A new household | `hhPop44` | AL `.hp44` |
+| Partner / marry into the family | `partnerPop44` | AL `.pt44` |
+| Spouse picker | `spPop53` | AL `.r53.sp53p` |
+| Proposal answer | `prRes53` | AL `.r53.pr53` |
+| A single's card | `single88` | 62 `sg88p` |
+| Nonna's matchmaking | `mmPop104` | 62 `mp104` |
+| The bone dice (a child is born) | `dicePop44` | AL `.dc44` |
+| Promote | `promoPop50` | AL `.pr50` |
+| Appoint (seats) | `appoint24` | AL `.ap25` stk |
+| Portrait viewer | `portrait19` | AL `.pw12` |
+| Convince | `cvPop100` | 62 `cv100p` |
+| Poach ("Turn X") | `poachPop99` | 62 `po99p` |
+| Send a scout / the scout is back | `scoutPop99` / `found99` | 62 `sc99p` / `fd99p` |
+| A lawyer's prison list | `lawPop99` | 62 `lw99p` |
+| Specialist dossier (passport, LAX stamp) | `spPop46` | AL `.sp46` |
+| What to do with X (a refusal) | `refPop46b` | AL `.ck46` |
+| A small-time job | `jobPop46b` | AL `.ck46.jb46b` |
+| Icon legend beside a name | `legend32` | AL `.lg32` |
+| A new Padrone | `padPick29` | AL |
+
+## 2. Buildings & places — 52
+
+| Popup | Function | Frame |
+|---|---|---|
+| Building file | `bf39b` (`openLocation` sends here) | OWN `.bf39b` stk |
+| The pizzerias' front file | `frontFile87` | OWN `.bf39b.ff87` stk |
+| Location file (old) / estate file (old) | `openLocation` / `estFile29` | ART `.lfile` / OWN `.lf29` |
+| Estate · HQ · a listing | `est52` | OWN `.es52` stk |
+| Buy an estate / a trap house | `buyEst29` | AL `.bu29` |
+| Building upgrades | `upg29` (v38) | AL `.up38m` |
+| Vehicle file / buy a vehicle | `fleetPop43` / `pick43` | AL `.fp43` / `.pk43` stk |
+| A building's fleet | `fleetPop87` | 62 `fl87p` |
+| Guards (one building / a city at war) | `guardOne87` / `guardPop87` | 62 `gd87p` / `gc87p` |
+| Jobs at a front | `jobPop87` | 62 `jb87p` |
+| City page | `cityPop90` | 62 `cy90` |
+| A local | `local91` | 62 `lc91p` |
+| The focus (land, sea, air) | `focus91` | 62 `fo91p` |
+| Place window | `prjPlaceWindow` | AL |
+| Route A → B | `v10RoutePop` | AL |
+| Nonna's Cuts / a sit-down with Vincent | `ncFile43` / `ncPop45` | AL `.nc43` / `.nc45` stk |
+| Notice to quit / sell a building | `nqPop45` / `sellPop45` | AL `.nq45` / `.sl45` stk |
+| Company manager / leaders & security | `lcManagerPop45` / `lcHoldPop45` | AL |
+| Choose a location / market filter | `lcEstBuy` / `lcMarketFilter` | AL |
+| Labs: the lab, the bench, add a lab, a research node, the farm atlas | `lc56LabPop` · `lc56Bench` · `lc56Buy` · `lc56Node` · `lc57FarmPop` → `lc56Modal` | AL `.lc56modal` |
+| Lab purity / research lab | `purPop83` / `resPop83` | 62 `lb83` / `rb83` |
+| Cash driver · where the product comes from · SD crown · SD ledger | `carPop37` · `srcPop37` · `appointment55` · `ledgerSD55` → `pop37` | AL `.pk37` |
+| A new crew for a building | `seatPick29` | AL |
+| Patrols / restock | `patrol27` / `restock27` | AL |
+| Buy a kind of building | `kindPop104` | 62 `kd104` |
+| Trust document · holding · buy a business | `trust35` · `holding35` · `buy35` | AL `.doc35` · `.ho35` · `.by35` stk |
+| Trucks to other cities | `hubRaw82` | 62 `hub82p` |
+| Affiliate set | `muscleRaw82` | 62 `ms82p` |
+| Contractors · a routes section · World Routes · one route | `pickPop80` · `secPop80` · `worldPop80` · `corrPop80` | 62 `bk80p` · `lg80p` · `wr80p` · `cr80p` |
+| A Bone 17 crew / the crew list | `crew81` / `listRaw81` | 62 `cw81` |
+
+## 3. Missions & jobs — 30
+
+| Popup | Function | Frame |
+|---|---|---|
+| Heist / raid / breakout plan | `open94` | 62 `pl94p` (2,440 px) |
+| GO · the chase (two steps) · the haul room · the getaway | `go92` · `chase92` · `fence92` · `getaway92` | 62 |
+| Plant the evidence | `plant92` | 62 |
+| Old mission planner / action plan | `renderPlanner` / `openActPlan` | ART `.plan` / AL `.plan` |
+| Operation on a person / get rid of a body | `opModal17` / `dispModal17` | AL `.op17` / `.disp17` |
+| Kill / abduct attempt | `hit25` | AL `.hit25` |
+| Pick a contract team | `jPick27` | AL `.jb27` |
+| Mission claimed | `claim27` → `pop37` | AL `.pk37` |
+| MISSIONS / a reward collected | `ms78` / `rcpt78` | 62 `ms78p` / `rc78` |
+| Chapter (v78 · old · v59) / step sealed | `chRaw78` · `chapPop43c` · `chPop59` / `show59` | 62 / AL `.ch43c` / AL `.w59` |
+| The road up | `openGoals` | AL |
+| Conquest | `cqPop79` | 62 `cq79p` |
+| Jobs board · Hall of Fame | `jobPop79` · `famePop79` | 62 `jb79p` · `hf79p` |
+| Add a crew · training camp · the raiding teams | `addRaw81` · `trainRaw81` · `raidRaw81` | 62 |
+| A new corner crew / the crew is full | `crewOpen25` / `spin25` | AL `.nc25` / `.sp25` |
+| Epilogue | `epilogue20` | AL `.epi20` |
+
+## 4. Money & law — 41
+
+| Popup | Function | Frame |
+|---|---|---|
+| The ledger | `ledger36` | AL `.lg36` |
+| The deal sheet (bargaining) | `sheet36` → `sheet82` | AL `.ds36.ng82` stk |
+| The pay sheet | `deal72` | OWN `#deal72` |
+| A number (dirty / clean / heat / people) | `full67` | 62 `f67` |
+| A reputation breakdown | `full53` | AL `.r53` stk |
+| All numbers | `pop60` | AL |
+| Risk & heat · officials | `riskPop62` · `offPop62` | 62 |
+| Blackmail · frame · search for material · take a relative | `bmPop41` · `frPop41` · `srchPop41` · `relPop41` | AL `.bm41` · `.sr41` |
+| The outcome (blackmail / frame / bribe) | `show51` | AL `.o51` |
+| A raid heads-up / the evidence board | `coverPop42` / `board42` | AL `.rd42` / `.bd42` |
+| Interrogation | `intPop46` | AL `.in46` |
+| A fall guy / a ransom note / a temptation | `fgModal18` / `ransom24` / `tmModal` | AL |
+| Trade screens: connections, the cartel sit-down, a shipment, a street line, ship it home | `openConnect` · `openNegotiation` · `openOrder` · `openLineModal` · `openShipHome` | ART `.plan` |
+| Project window | `prjWindow88` | 62 `pjw88` |
+| Ask a contact · receipts | `askPop59a` · `rcpt62` | 62 |
+| Stakes / contacts / log | `listPop59a` → `win59a` | AL `.w59a` |
+| Invest · the yearly meeting · a request · the clipping | `inv99` · `meetPop88` · `rqPop88` · `clipPop88` | 62 |
+| The Table · ask a deal · a favour · an info chip | `tableRaw82` · `askRaw82` · `favRaw82` · `hiredBind82` | 62 |
+
+## 5. Organisations — 11
+
+| Popup | Function | Frame |
+|---|---|---|
+| Organisation file / a rung / an office | `org34` / `rank34` / `offRole34` | AL `.org34` stk |
+| A crew we know | `crewPop82` | 62 `cw82` |
+| City sit-down (the three cartels) | `sit91` | 62 `sd91p` |
+| A council request | `rqMeeting` | AL `.council20` |
+| The Council · before the Council · X asks | `council46` · `chargePop46` · `ckPop46` | AL `.cl46` · `.ck46` |
+| Blood (kill · abduct · torture) | `blood46` | AL `.bl46` |
+| Telegram / first contact | `telegraph23` / `talkOpen23` | AL `.tg23` |
+
+## 6. Story & news — 11
+
+| Popup | Function | Frame |
+|---|---|---|
+| Story event (the opening, quests, choices) | `popup(o)` | ART `.pop.story69` |
+| An alert / the reports list | `openAlert` / `v9AlertList` | AL |
+| Monthly briefing (old / new) | `briefOpen13` / `brief64` | AL `.brief13` / 62 `b64` |
+| Needs you & reports | `more64` | 62 `m64` |
+| The Don's decision / what you decided | `dec68` / `hist68` | 62 `d68` |
+| The front page | `gazette25` | OWN `#paper` |
+| A tutorial / HOW DO I GET THERE | `tut103` / `how107` | 62 `tu103` / `hw107p` |
+
+## 7. Family & social — 13
+
+| Popup | Function | Frame |
+|---|---|---|
+| Sunday dinner at Nonna's | `showDinner33` | AL `.din33` |
+| Plan an activity / a calendar activity | `plan33` / `calPop43` | AL `.plan33` / `.cal43` |
+| The family calendar | `cal81` | 62 `cal81p` |
+| An activity / recent nights | `actPop83` / `recentRaw82` | 62 `ac83p` / `rn82` |
+| A parish event | `evPop88` | 62 `ev88p` |
+| The Board Feast | `showFeast35` | AL `.fe35` |
+| An event over / home from a trip | `showFin43` / `show43b` | AL `.fin43` |
+| The vacation window / the trip review | `bld43b` → `draw43b` / `rev43b` | OWN `.vb84` / `.rv43b` stk |
+| A home abroad | `buyHome43b` | AL `.bh43b` stk |
+
+## 8. Pickers & helpers — 7
+
+| Popup | Function | Frame |
+|---|---|---|
+| The seat picker | `seat98` | 62 `st98` |
+| Fill the seats / auto-fill (old) | `fill98` / `afPop43c` | 62 `fl98p` / AL `.af43c` |
+| Are you sure? | `ask98` | 62 |
+| Small generic boxes | `pop37` · `pop60` · `lc56Modal` · `win59a` | AL |
+
+Not in `#modal` (hover cards and floating cards, listed for completeness): the Organigram card `#hc45b`, the crew sheet `#hc81`, the HOW light `#hl107b`, the map box `#mb106`, the seal `#fx68`, Mass `#ch33`, the calendar card `#cal43c`, the Path card `#path59`, the MISSIONS chip `#ms78`.

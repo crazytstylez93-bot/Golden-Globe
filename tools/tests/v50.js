@@ -38,7 +38,7 @@ await p.screenshot({path:'shots/v50_made.png'});
 /* 7. the person page → PROMOTE */
 r=await p.evaluate(()=>{const n=CONTACTS[5][0];prof24(n);const b=$("#modal [data-pr49]");if(!b)return "no button";b.click();const P=$("#modal .pop.pr50");if(!P)return "no popup";const R=P.getBoundingClientRect();return {l:$$("#modal .ld50").length,t:R.top,b:R.bottom};});
 ok(r.l===3&&r.t>=0&&r.b<=1440,"PROMOTE opens the three ladders on top of the page "+JSON.stringify(r));await p.screenshot({path:'shots/v50_promote.png'});
-await p.click("#modal #alClose");await p.waitForTimeout(150);r=await p.evaluate(()=>!!$("#modal.on .pop.pf49"));ok(r,"Close returns to the person page");
+await p.evaluate(()=>back110());await p.waitForTimeout(150);r=await p.evaluate(()=>!!$("#modal.on .pop.pf49"));ok(r,"◀ BACK returns to the person page (v110)");
 /* 8. a year of days and an old save */
 r=await p.evaluate(()=>{$("#modal").classList.remove("on");for(let i=0;i<400;i++){G.t+=1;dayTick(Math.floor(G.t));}return G.v50.log.length;});ok(r>0,"a year runs ("+r+" log lines)");
 r=await p.evaluate(()=>{const g=JSON.parse(JSON.stringify(G));delete g.v50;const u=upgrade(g)||g;return !!(u.v50&&u.v50.amb);});ok(r,"an old save gets G.v50");

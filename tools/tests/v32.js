@@ -25,9 +25,9 @@ r=await p.evaluate(()=>{const n="Nina Russo";G.met[n]=1;G.trust[n]=100;G.rep.res
 console.log(JSON.stringify(r));ok(r.in&&r.cs,"a neutral friend can be talked into the business ("+r.tries+" tries)");
 /* 4. stacking popups */
 r=await p.evaluate(()=>{$("#modal").classList.remove("on");STK32.length=0;famOpen22(PAOLO22);const a=$("#modal .pop").dataset.who32;prof24("Tyrone “Trip” Watts");const b=$("#modal .pop").dataset.who32,depth=STK32.length,mark=!!$("#modal .bk32");
-	$("#alClose").click();return new Promise(res=>setTimeout(()=>{const c=($("#modal .pop")||{dataset:{}}).dataset.who32,on=$("#modal").classList.contains("on");$("#alClose")&&$("#alClose").click();
+	back110();return new Promise(res=>setTimeout(()=>{const c=($("#modal .pop")||{dataset:{}}).dataset.who32,on=$("#modal").classList.contains("on");$("#alClose")&&$("#alClose").click();
 		setTimeout(()=>res({a,b,depth,mark,c,on,after:$("#modal").classList.contains("on"),left:STK32.length}),50);},50));});
-console.log(JSON.stringify(r));ok(r.depth===1&&r.mark,"second popup opens on top of the first");ok(r.on&&r.c===r.a,"close returns to the previous popup");ok(!r.after&&r.left===0,"closing the last one closes all");
+console.log(JSON.stringify(r));ok(r.depth===1&&r.mark,"second popup opens on top of the first");ok(r.on&&r.c===r.a,"◀ BACK returns to the previous popup (v110: Close shuts every card)");ok(!r.after&&r.left===0,"closing the last one closes all");
 /* 5. storylines */
 r=await p.evaluate(()=>{prof24(PAOLO22);const has=!!$("#modal .st32");const s=sl32(PAOLO22);const p0=prog32(PAOLO22);G.cash+=1e6;$("#modal [data-sh32]").click();const p1=prog32(PAOLO22);
 	$("#modal").classList.remove("on");prof24("Antonio Virelli");const kid=!!$("#modal .st32");$("#modal").classList.remove("on");return {has,p0,p1,kid,st:s.st};});

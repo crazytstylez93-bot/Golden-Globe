@@ -32,7 +32,7 @@ r=await p.evaluate(()=>{const b=W2.bribes.find(x=>x.cat==="pol"&&x.rk<=3&&!onPay
 console.log(JSON.stringify(r));ok(r.n>=1&&r.s===6,"a blackmail writes a six-sentence outcome");ok(r.pop&&r.used>=1,"the outcome popup shows the findings used");
 ok(/motel|Sepulveda|offshore|photograph/i.test(r.txt||""),"the outcome is flavoured by the material");ok(!/\{\w+\}/.test(r.txt||""),"no placeholder is left in the text");
 await p.screenshot({path:'shots/v51_blackmail.png'});
-await p.click("#modal #alClose");await p.waitForTimeout(400);r=await p.evaluate(()=>!!$("#modal.on .pop.bm41"));console.log(await p.evaluate(()=>({on:$("#modal").className,c:($("#modal .pop")||{}).className,stk:STK32.length})));ok(r,"Close returns to the blackmail popup");
+await p.evaluate(()=>back110());await p.waitForTimeout(400);r=await p.evaluate(()=>!!$("#modal.on .pop.bm41"));console.log(await p.evaluate(()=>({on:$("#modal").className,c:($("#modal .pop")||{}).className,stk:STK32.length})));ok(r,"Close returns to the blackmail popup");
 /* 3. frame without material: random lines */
 r=await p.evaluate(()=>{$("#modal").classList.remove("on");const b=W2.bribes.find(x=>x.cat==="law"&&x.rk<=3&&x.id!==(G.v51.out[0]||{}).id);G.v41.mat[k41(b)]=[];SEL42=null;G.v34.cd["f"+b.id]=0;
 	if(G.v34)G.v34.res=(G.v34.res||0);G.rep.respect=50;G.cash=1e8;const n0=G.v51.out.length;frPop41(b.id);frGo41(b.id,"witness",[]);const o=G.v51.out[0];

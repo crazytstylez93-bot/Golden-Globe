@@ -49,7 +49,7 @@ console.log(JSON.stringify(r));ok(!r.t.includes("truck")&&!r.t.includes("plane")
 /* 7. the building file: one Parking row */
 r=await p.evaluate(B=>{bf39b(B.wh);const m=$("#modal");const t=m.innerText;const o={park:/Parking/.test(t),old:/Loading bays/.test(t),f43:m.querySelectorAll("[data-f43]").length,add:m.querySelectorAll("[data-pkb43o]").length};return o;},B);
 console.log(JSON.stringify(r));ok(r.park&&!r.old&&r.f43>=1,"the building file has a Parking row with its vehicles");await p.waitForTimeout(300);await p.screenshot({path:'shots/v43_file.png'});
-r=await p.evaluate(()=>{$("#modal [data-f43]").click();const a=!!$("#modal .fp43");$("#modal #alClose").click();return {a};});await p.waitForTimeout(200);r.back=await p.evaluate(()=>!!$("#modal .bf39b"));ok(r.a&&r.back,"a vehicle in the file opens its popup; Close returns to the file");await close();
+r=await p.evaluate(()=>{$("#modal [data-f43]").click();const a=!!$("#modal .fp43");back110();return {a};});await p.waitForTimeout(200);r.back=await p.evaluate(()=>!!$("#modal .bf39b"));ok(r.a&&r.back,"a vehicle in the file opens its popup; Close returns to the file");await close();
 /* 8. the buy window: extra parking when building */
 r=await p.evaluate(B=>{const S=SPECS.find(x=>x.k==="wh"&&!need35(x))||SPECS.find(x=>x.k==="trap"&&!need35(x));if(!S)return {skip:1};buy35(S.id);const m=$("#modal");const box=m.querySelector(".pkb43");const pl=m.querySelector("#pl35");if(!pl)return {skip:1,why:"no place"};if(!box)return {err:"no parking row"};const c=box.querySelector("[data-pkb43=gar]");c.checked=true;c.onchange();
 	const n=G.v43.pend.length,o0=G.own.length;m.querySelector("#bxG").click();return {box:1,bought:G.own.length===o0+1,pend:G.v43.pend.length-n};},B);

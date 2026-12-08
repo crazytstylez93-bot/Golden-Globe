@@ -1,4 +1,12 @@
-# Golden Globe — Handover (Session 53, v101–v109 on the work branch, 8 Dec 2026)
+# Golden Globe — Handover (Session 54, v101–v110 on the work branch, 8 Dec 2026)
+
+**State (Session 54 — newest):** **v110 is built and tested on the work branch `claude/serene-hopper-qdf5ef`, not merged** (`main` = v100):
+- **the person page tightened:** the picture 500 × 600 with the spouse under it, the rail full height, a gold moving **🗣️ SOCIAL** button for every social action;
+- **Close shuts every card at once**; ◀ BACK in the banner steps one; the person page's ◀ ▶ walk through the people opened before;
+- **the family tree in job colours** (Family page, households, the personal tree): the border is the job's colour and the bottom of the box names the job or says "No job listed yet";
+- **`docs/POPUPS.md`**: every popup by kind and frame, to work on type by type.
+**Next: v111 — the owner picks the first popup kind from `docs/POPUPS.md`.**
+
 
 **State (Session 53 — newest):** **v109 is built and tested on the work branch `claude/serene-hopper-qdf5ef`, not merged** (`main` = v100):
 - **every face in style D** (L'Inchiostro: ink, flat colour, hatching, the city at night) **without the teal rim lining**; Luis has one fixed look;
@@ -317,6 +325,13 @@ Sketches: `docs/reference/sketches/s36_vacation_window.jpg` (the window) and `s3
 - **Families to marry:** parish families (Italian-born grandparents, mixed parents, children either way), cousins in Italy met on a trip or through an HQ there, Nonna's list; meeting events (Mass, San Gennaro, christenings, wakes, the social club, the festa) on the calendar, each with its popup.
 
 ## Open points — check these first
+
+**Session 54 — v110 (check in the game)**
+- [ ] **The person page:** is the free room gone? SOCIAL gold enough? The picture large enough?
+- [ ] **Closing:** Close shuts all; is ◀ BACK in the banner wanted, or only ◀ ▶ for people?
+- [ ] **The tree:** colours and the job line readable at the tree's zoom?
+- [ ] **Popups:** which kind first (`docs/POPUPS.md`)?
+- [ ] **Words:** some social buttons still say "Warn him" / "Help his family" for a woman (the S40 labels are not gendered yet).
 
 **Session 53 — v109 (check in the game)**
 - [ ] **The faces:** style D everywhere (person page, tree, People, the picker, the Council) — any face that looks wrong (hair, age, clothes)?

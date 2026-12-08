@@ -29,8 +29,8 @@ r=await p.evaluate(async()=>{const c=CONTACTS[3][0];prof24(c);await new Promise(
 ok(r.pop&&r.face&&r.links>0&&r.stk>=1,"📜 BACKGROUND opens the stacked popup with the portrait and "+r.links+" links");
 ok(r.scroll,"the background popup does not scroll");
 await p.screenshot({path:'shots/v76_background.png'});
-r=await p.evaluate(async()=>{document.querySelector("#modal .bgp76 .lk76[data-p24]").click();await new Promise(r=>setTimeout(r,500));const who=(document.querySelector("#modal .pop")||{dataset:{}}).dataset.who32||"";const n=STK32.length;document.querySelector("#modal #alClose").click();await new Promise(r=>setTimeout(r,300));return {who,n,back:!!document.querySelector("#modal .bgp76")};});
-ok(r.n>=2&&r.back,"a name in the text opens that person on top; Close returns to the background");
+r=await p.evaluate(async()=>{document.querySelector("#modal .bgp76 .lk76[data-p24]").click();await new Promise(r=>setTimeout(r,500));const who=(document.querySelector("#modal .pop")||{dataset:{}}).dataset.who32||"";const n=STK32.length;back110();await new Promise(r=>setTimeout(r,300));return {who,n,back:!!document.querySelector("#modal .bgp76")};});
+ok(r.n>=2&&r.back,"a name in the text opens that person on top; ◀ BACK returns to the background (v110)");
 r=await p.evaluate(async()=>{const P=document.querySelector("#modal .bgp76");P.querySelector("#bgF76").click();await new Promise(r=>setTimeout(r,400));const ov=document.querySelector("#modal .ov49");return {panel:!!ov&&!ov.hidden,linked:!!document.querySelector('#modal .ov49 .lk76, #modal [data-pn49="bg"] .lk76')};});
 ok(r.panel,"📂 What we hold on them returns to the person page with the findings open");
 r=await p.evaluate(async()=>{$("#modal").classList.remove("on");STK32.length=0;goPl76("d:"+DISTRICTS[3].id);await new Promise(r=>setTimeout(r,500));return {tab:G.ui.tab,lv:G.ui.level};});

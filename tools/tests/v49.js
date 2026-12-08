@@ -29,7 +29,7 @@ await p.click('#modal [data-pan49="st"]');await p.keyboard.press("Escape");r=awa
 for(const k of ["h","b","c","e"]){await p.click(`#modal [data-pan49="${k}"]`);r=await info();ok(r&&r.ov,"panel "+k+" opens ("+(r&&r.ov)+")");await p.click("#modal #ox49");}
 await p.click('#modal [data-t49="rel"]');r=await p.evaluate(()=>$("#modal .fm49").textContent.length>10);ok(r,"the Relations tab");
 /* 5. spouse stacks */
-r=await p.evaluate(()=>!!$("#modal button.sp49"));if(r){await p.click('#modal button.sp49');r=await info();ok(r&&r.n!==P0,"the spouse opens their own page");await p.click("#modal #alClose");await p.waitForTimeout(100);r=await info();ok(r&&r.n===P0,"Close returns to "+P0);}
+r=await p.evaluate(()=>!!$("#modal button.sp49"));if(r){await p.click('#modal button.sp49');r=await info();ok(r&&r.n!==P0,"the spouse opens their own page");await p.click("#modal .bk32 .bb110");await p.waitForTimeout(100);r=await info();ok(r&&r.n===P0,"◀ BACK in the banner returns to "+P0+" (v110: Close shuts every card)");}
 if(await p.evaluate(()=>{const b=$('#modal [data-h75="1"]');return !!b&&!b.disabled;})){await p.click('#modal [data-h75="1"]');r=await info();ok(r&&r.n&&r.n!==P0,"▶ goes forward to the person opened before (v75 history)");}
 /* 6. child, official, gang, Luis */
 r=await p.evaluate(()=>{const k=Object.values(G.fam22.p).find(x=>age22(x)<12);prof24(k.n);return /Too young|A child/.test($("#modal .pop").textContent);});ok(r,"a child: family only");

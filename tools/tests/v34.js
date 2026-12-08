@@ -20,9 +20,9 @@ r=await p.evaluate(()=>{$("#v-under [data-o34='sur']").click();const m=$("#modal
 	const w1=who32();m.querySelector(".ch34.a34[data-o34='f13']").click();const w2=who32(),st=STK32.length;return {on:m.classList.contains("on"),a,e,pr,w1,w2,st,rungs:0};});
 console.log(JSON.stringify(r));ok(r.on&&r.a.includes("f13")&&r.e.includes("bloods")&&r.pr.includes("wf"),"Sureños file: allies, enemies, who they protect");ok(r.w1==="o:sur"&&r.w2==="o:f13"&&r.st===1,"an ally opens on top of the file");
 await p.screenshot({path:'shots/v34_org.png'});
-r=await p.evaluate(()=>{$("#modal [data-rk34='f13|1']").click();const rows=$$("#modal table.t tr").length-1,w=who32();$("#alClose").click();return {rows,w};});
+r=await p.evaluate(()=>{$("#modal [data-rk34='f13|1']").click();const rows=$$("#modal table.t tr").length-1,w=who32();back110();return {rows,w};});
 await new Promise(r=>setTimeout(r,100));const back=await p.evaluate(()=>({w:who32(),on:$("#modal").classList.contains("on")}));
-ok(r.rows>3&&r.w==="r:f13|1","a rung shows how many and where ("+r.rows+" places)");ok(back.on&&back.w==="o:f13","Close returns to the file underneath");
+ok(r.rows>3&&r.w==="r:f13|1","a rung shows how many and where ("+r.rows+" places)");ok(back.on&&back.w==="o:f13","◀ BACK returns to the file underneath (v110)");
 /* 4. tribute */
 r=await p.evaluate(()=>{$("#modal").classList.remove("on");const v0=relOf("f13"),s0=relOf("sur"),c0=clean()+G.dirty;trib34("f13");const once=relOf("f13");trib34("f13");return {d:once-v0,ds:relOf("sur")-s0,paid:c0-(clean()+G.dirty),again:relOf("f13")-once};});
 ok(r.d===6&&r.ds===2&&r.paid===20000&&r.again===0,"tribute: +6, protector +2, once in 30 days");
