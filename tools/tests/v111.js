@@ -8,15 +8,39 @@ let r=await p.evaluate(()=>BUILD_ID);T(/^v1(1[1-9]|[2-9]\d)/.test(r),"BUILD_ID "
 await rich(p);
 /* 1. the audit over every popup */
 const A=await audit(p);const got=A.filter(a=>a.r),AL=got.filter(a=>a.r.kind==="AL");
-T(got.length>=85,"popups opened: "+got.length+" ("+AL.length+" old boxes)");
+T(got.length>=140,"popups opened: "+got.length+" ("+AL.length+" old boxes)");
 let L=AL.filter(a=>!a.r.kick);T(!L.length,"every old box has a kicker over its title"+(L.length?" — missing: "+L.map(a=>a.n).join(", "):""));
 L=got.filter(a=>a.r.kind!=="ART"&&!(a.r.x&&a.r.xTop));T(!L.length,"every popup has one ✕ in its top right corner"+(L.length?" — not: "+L.map(a=>a.n).join(", "):""));
 L=got.filter(a=>!a.r.fit);T(!L.length,"every popup fits the view at 2560×"+H+(L.length?" — out: "+L.map(a=>a.n+" "+a.r.w+"×"+a.r.h).join(", "):""));
 L=got.filter(a=>a.r.small);T(!L.length,"no text under 12 px in any popup"+(L.length?" — "+L.map(a=>a.n+": "+a.r.sm.join(" | ")).join("; "):""));
 L=AL.filter(a=>a.r.plain);T(!L.length,"every foot button of an old box wears gold, bordeaux or plain"+(L.length?" — "+L.map(a=>a.n).join(", "):""));
 const sc=got.filter(a=>a.r.scr);console.log("  (still scrolling inside, long lists at the smallest size: "+sc.map(a=>a.n).join(", ")+")");
-T(sc.length<=9,"at most a handful of long lists still scroll inside ("+sc.length+")");
+T(sc.length<=10,"at most ten long lists still scroll inside — parts 2 and 3 lay them out again ("+sc.length+")");
 const shut=()=>p.evaluate(()=>{STK32.length=0;const m=$("#modal");m.classList.remove("on");m.innerHTML="";});await shut();
+/* v111b: the popups the first audit could not reach, the posters, one chapter popup, one briefing */
+{const L2=[...require('./pops111b.js').LIST2.matchAll(/\["([^"]+)",\(\)=>/g)].map(m=>m[1]);const miss=L2.filter(n=>!got.some(a=>a.n===n));
+	T(!miss.length,"v111b: every popup of the second list opened ("+(L2.length-miss.length)+" / "+L2.length+")"+(miss.length?" — not: "+miss.join(", "):""));
+	const none=A.filter(a=>!a.r);T(!none.length,"v111b: every opener in both lists gave a popup ("+got.length+" popups)"+(none.length?" — none: "+none.map(a=>a.n+(a.err?" ("+a.err+")":"")).join(", "):""));
+	const ART=got.filter(a=>a.r.kind==="ART"),TR=ART.filter(a=>/plan/.test(a.r.cls));
+	T(TR.length>=6,"v111b: six trade screens and the mission planner opened ("+TR.map(a=>a.n).join(", ")+")");
+	L=TR.filter(a=>!(a.r.kick&&a.r.x&&a.r.xTop&&!a.r.plain));T(!L.length,"v111b: every trade screen has a kicker, the ✕ in its corner and gold / plain foot buttons"+(L.length?" — not: "+L.map(a=>a.n).join(", "):""));
+	L=ART.filter(a=>!a.r.kick);T(!L.length,"v111b: every story poster has a kicker over its title"+(L.length?" — not: "+L.map(a=>a.n).join(", "):""));}
+await p.evaluate(()=>{const o=Object.values(CONT_INFO).flatMap(c=>c.offers||[])[0];G.deals=G.deals||{};G.deals[o.id]={disc:5,neg:"x",day:1};openOrder(o.id);});await p.waitForTimeout(400);
+r=await p.evaluate(()=>{const P=$("#modal .pop.plan"),k=P&&P.querySelector(".art .ka111b"),x=P&&P.querySelector(".art .xa111b"),go=P&&P.querySelector("#plGo"),ca=P&&P.querySelector("#plCancel");
+	return {k:k&&k.textContent,x:!!x,go:go&&go.className,ca:ca&&ca.className,last:P&&P.querySelector(".foot").lastElementChild.id,z:P&&getComputedStyle(P).zoom};});
+T(r.k==="The trade · a shipment"&&r.x,"v111b: a shipment's kicker over the painted title and the ✕ ("+r.k+")");T(/g111/.test(r.go)&&/c111/.test(r.ca),"v111b: Pay is gold, Cancel plain ("+r.go+" | "+r.ca+")");
+await p.screenshot({path:'shots/v111b_trade.png'});await p.click("#modal .pop.plan .xa111b");await p.waitForTimeout(300);T(!(await p.evaluate(()=>$("#modal").classList.contains("on"))),"v111b: the trade screen's ✕ cancels it");
+r=await p.evaluate(()=>{window.SPY111=null;storyShow=function(ev,arg){window.SPY111=ev.id;};const ev=STORY.find(e=>e.id!=="open"&&typeof e.choices!=="function");storyShowNow(ev);return ev.id;});await p.waitForTimeout(400);
+const sid=r;r=await p.evaluate(()=>{const P=$("#modal .pop"),k=P.querySelector(".art .ka111b"),x=P.querySelector(".art .xa111b"),w=P.querySelector(".art .when");const X=x&&x.getBoundingClientRect(),W=w&&w.getBoundingClientRect();return {k:k&&k.textContent,x:!!x,clear:!X||!W||W.right<=X.left+1};});
+T(r.k&&r.x&&r.clear,"v111b: a story from a candle has a kicker and a ✕ beside its date ("+r.k+")");await p.screenshot({path:'shots/v111b_story.png'});
+await p.click("#modal .pop .art .xa111b");await p.waitForTimeout(300);r=await p.evaluate(()=>({on:$("#modal").classList.contains("on"),spy:window.SPY111}));T(!r.on&&r.spy===sid,"v111b: its ✕ sends it back to its candle to decide later ("+r.spy+")");
+await p.evaluate(()=>openingStory());await p.waitForTimeout(400);r=await p.evaluate(()=>{const P=$("#modal .pop");return {k:(P.querySelector(".ka111b")||{}).textContent,x:!!P.querySelector(".xa111b")};});
+T(r.k&&!r.x,"v111b: the opening night has a kicker and no ✕ — it must be answered ("+r.k+")");await shut();
+await p.evaluate(()=>chPop59(0));await p.waitForTimeout(400);r=await p.evaluate(()=>{const P=$("#modal .pop");return {c:P.className,k:(P.querySelector(".k62")||{}).textContent,rows:P.querySelectorAll(".sr59").length,w59:!!$("#modal .w59")};});
+T(/p62/.test(r.c)&&/ch78p/.test(r.c)&&/THE PATH/.test(r.k)&&r.rows>0&&!r.w59,"v111b: the Path card's chapter opens in the one chapter popup ("+r.k+", "+r.rows+" steps)");await p.screenshot({path:'shots/v111b_chapter.png'});await shut();
+await p.evaluate(()=>chapPop43c(0));await p.waitForTimeout(400);r=await p.evaluate(()=>$("#modal .pop").className);T(/p62/.test(r)&&/ch78p/.test(r),"v111b: the story's chapter opens in the same frame");await shut();
+r=await p.evaluate(()=>{AUTO64=0;G.brief=G.brief||{inc:0,cost:0,items:[]};briefOpen13();return new Promise(r=>setTimeout(()=>r({b64:!!$("#modal.on .pop.b64"),old:!!$("#modal .brief13"),css:[...document.styleSheets].some(s=>{try{return [...s.cssRules].some(x=>/\.brief13/.test(x.selectorText||""));}catch(e){return false;}})}),400));});
+T(r.b64&&!r.old&&!r.css,"v111b: one monthly briefing — the old v13 box and its CSS are gone ("+JSON.stringify(r)+")");await shut();
 /* 2. the head, the corner ✕ and the foot of the ledger */
 await p.evaluate(()=>ledger36("now"));await p.waitForTimeout(400);
 r=await p.evaluate(()=>{const P=document.querySelector("#modal .pop.f111"),h=P&&P.querySelector(".hd111"),t=h&&h.querySelector("h3"),k=h&&h.querySelector(".kk111"),x=P&&P.querySelector(".x62");const R=P.getBoundingClientRect(),X=x.getBoundingClientRect();

@@ -31,6 +31,8 @@ New sections in v26: **Board** (everything you own as boxes by place), **Conques
 
 **v111 (Session 55) — every popup:** the same frame everywhere — a small typewriter line names what it is, the title under it, ✕ in the top right corner, and at the bottom a gold button to go ahead, a dark red one for the dangerous choice, plain ones to close or step back (Close is always last). Small popups are drawn larger, tall ones a little smaller so they fit.
 
+**v111b (Session 55) — the painted popups:** the trade screens (shipments, a cartel sit-down, connections abroad, a street line, ship it home, the mission planner) and the story posters now have the same small line over the title and the ✕ in the corner. A story that waited as a candle can be put off with ✕ — it goes back to its candle and opens by itself in 2 days; the opening night and a quest's choice must be answered. The Path card's chapter and the story's chapter open in the same window.
+
 **v110 (Session 54) — every tab:** a person page shows a larger picture with the spouse under it and a gold 🗣️ SOCIAL button on the right for every social action; Close shuts every open card at once (◀ BACK in the banner steps one back; ◀ ▶ on the person page go through the people you opened). **Family & Crew › Family:** every box in the tree has the colour of the person's job and names it at the bottom (or says no job is listed yet).
 
 **v109 (Session 53) — every tab:** every face is drawn in ink and flat colour (style D) without the teal lining. **Family & Crew › Recruiting:** 📜 beside every name opens a full six-sentence background that fits the person (a lawyer's cases, a specialist's trade, a prisoner's charge).

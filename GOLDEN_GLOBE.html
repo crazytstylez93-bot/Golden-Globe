@@ -415,16 +415,6 @@ details.card summary{cursor:pointer;list-style:none}details.card summary::-webki
 .pw12 .btn.ghost{color:var(--ink2);border-color:#6b4a26;background:var(--panel2);}.pw12 .pill{color:var(--ink2);border-color:#a88b5c}.pw12 .lockbox{background:var(--panel2);color:var(--ink2);border-color:#a8392d}
 .pmap12{max-height:none;height:66vh;width:100%}
 /* v13: monthly briefing, lieutenants, map overview corner, empire health */
-.brief13{width:min(760px,100%)}
-.bnum13{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:6px 22px}
-.bnum13 > div{background:var(--panel2);border:1px solid #a88b5c;border-radius:3px;padding:6px 10px;display:flex;flex-direction:column}
-.bnum13 span{font-size:12px;color:var(--ink2);text-transform:uppercase;letter-spacing:1px}.bnum13 b{font:20px var(--type);color:var(--ink2);}
-.bnum13 b.good{color:var(--ink2);}.bnum13 b.bad{color:var(--ink2);}
-.bl13{display:flex;flex-direction:column;gap:6px;padding:8px 22px 10px}
-.bi13{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;background:var(--panel2);border:1px solid #a88b5c;border-left:5px solid #8a6d2c;border-radius:3px;padding:8px 10px}
-.bi13.need{border-left-color:#c98a1c}.bi13.earn{border-left-color:#3e7a32}.bi13.threat{border-left-color:#a8261b}.bi13.info{border-left-color:#3d6ea8}
-.bi13 .bic{font-size:28px;text-align:center}.bi13 em{font:11px var(--type);letter-spacing:2px;color:var(--ink2);font-style:normal}.bi13 p{margin:2px 0 0;font-size:15px;color:var(--ink2);}
-.brief13 .foot{display:flex;justify-content:space-between;align-items:center}.bpop13{color:var(--ink2);display:flex;gap:6px;align-items:center}
 #ov13{position:absolute;left:10px;bottom:40px;z-index:2;display:flex;align-items:center;gap:2px;background:linear-gradient(#1d1510ee,#130d09ee);border:1px solid #8a6d2c;border-radius:4px;padding:4px 8px;font-size:15px}
 #ov13 button{background:none;border:0;color:var(--ink2);padding:3px 7px;border-radius:3px;cursor:pointer;font-size:15px}#ov13 button:hover{background:#3b2b19}
 #ov13 button.z{opacity:.55}#ov13 button.r b{color:#ff7a66}#ov13 button.g b{color:#9fd88a}#ov13 button.y b{color:#e8c554}#ov13 i{color:var(--ink2);font-style:normal}
@@ -2076,7 +2066,7 @@ details.lb33.dd36>summary{grid-template-columns:44px minmax(150px,260px) 1fr min
 <script>
 /* ================= GOLDEN GLOBE — DATA ================= */
 "use strict";
-const BUILD_ID = "v111 (2026-12-08)";
+const BUILD_ID = "v111b (2026-12-08)";
 
 /* ---------- products (US DISTRIBUTION TAB / PRODUCTION INFO) ---------- */
 const PRODUCTS = [
@@ -7576,14 +7566,8 @@ function makeBrief13(day,ms){
 	return {d:day,m:MON[p.m]+" "+p.y,inc:H.inc,cost:H.cost,dirty:G.dirty,clean:clean(),items:items.slice(0,5)};}
 function briefBtn13(b){if(!b)return;$("#modal").classList.remove("on");
 	if(b[1]==="sd")sdAction55(b[2]);else if(b[1]==="map")showOnMap(b[2]);else if(b[1]==="file"){if(MAPWIN)openLocation(b[2]);else{showTab("map");openLocation(b[2]);}}else manage(b[2],b[3]);}
-function briefOpen13(){const B=G.brief;if(!B)return;const m=$("#modal");m.classList.add("on");const net=B.inc-B.cost,tag={need:"NEEDS YOU",earn:"EARNED MOST",threat:"BIGGEST THREAT",info:"FOR YOUR EYES"};
-	m.innerHTML=`<div class="pop alpop brief13"><div class="head"><span class="ic">📋</span><div><h3>Monthly briefing</h3><span class="small" style="font-family:var(--type);color:var(--ink2);">${esc(B.m)} · read on ${fmtDate(B.d)}</span></div></div>
-	<div class="bnum13"><div><span>Income</span><b>${money(B.inc)}</b></div><div><span>Costs</span><b>${money(-B.cost)}</b></div><div><span>Net ${ii("Last month's income minus costs, as in Finances › Monthly Overview (clean and dirty together).")}</span><b class="${net>=0?"good":"bad"}">${money(net)}</b></div><div><span>Dirty cash now</span><b>${money(B.dirty)}</b></div></div>
-	<div class="bl13">${B.items.map((x,i)=>`<div class="bi13 ${x.k}"><span class="bic">${x.ic}</span><div><em>${tag[x.k]||""}</em><p>${esc(x.t)}</p></div>${x.b?`<button class="btn" data-bb13="${i}">${esc(x.b[0])}</button>`:""}</div>`).join("")}</div>
-	<div class="foot"><label class="small bpop13"><input type="checkbox" id="bPop13" ${G.ui.briefOff?"":"checked"}> Pop up every month ${ii("Off: the briefing only arrives as a 📋 alert tile on the map. It always stays there until you remove it.")}</label><button class="btn" id="bClose13">Close</button></div></div>`;
-	$$("#modal [data-bb13]").forEach(b=>b.onclick=()=>briefBtn13(B.items[+b.dataset.bb13].b));
-	$("#bClose13").onclick=()=>m.classList.remove("on");
-	$("#bPop13").onchange=e=>{G.ui.briefOff=!e.target.checked;if(MAPWIN)post(window.opener,{gg:"cmd",c:"brief13",a:[G.ui.briefOff?1:0]});toast(G.ui.briefOff?"The briefing now comes only as an alert tile.":"The briefing pops up on the 1st of every month.");};}
+/* v111b (Session 55, the owner: "popups that do the same job become one"): the old v13 briefing box is gone; both windows open the v64 briefing (brief64). */
+function briefOpen13(){if(typeof brief64==="function"&&G&&G.v64)return brief64();}
 CMDS.brief13=function(off){G.ui.briefOff=!!off;};
 const _oa13=openAlert; openAlert=function(id){const a=G.alerts.find(x=>x.id===id);if(a&&a.brief){$("#tip").style.display="none";briefOpen13();return;}_oa13(id);};
 
@@ -32547,7 +32531,7 @@ const TKICK111=[[/^send for family/i,"The family · from Italy"],[/^manager —/
 	[/^all numbers/i,"The numbers"],[/^\d+ reports?/i,"Reports"],[/^(goal complete|mission|claimed)/i,"Missions · done"],[/researchers|lab bench/i,"Labs · the bench"],[/add .*lab/i,"Labs · a new lab"],
 	[/^telegram/i,"A telegram"],[/^(a )?first contact|^talks/i,"A first contact"],[/fall guy/i,"Cases · a fall guy"],[/ransom|we have/i,"A ransom note"],[/temptation/i,"A temptation"],[/^route/i,"Logistics · a route"]];
 const TABK111={map:"The map",missions:"Missions",circle:"The Circle",ops:"Operations",logistics:"Logistics",crew:"Family & Crew",under:"Underworld",fin:"Finances",codex:"Codex",menu:"Menu"};
-const OWN111=".pf49,.pf40,.bf39b,.lfile,.lf29,.doc35,.es52,.vb84";
+const OWN111=".pf49,.pf40,.bf39b,.lfile,.lf29,.doc35,.es52,.vb84,.rv43b,.pr25,.pr24";/* v111b: the trip ticket and the old person pages are own layouts too */
 const CLOSE111=/^(close|done|ok|cancel|not now|later|back to the game)$/i,PLAIN111=/^(◀\s*)?back$|^previous$|^(📂|📒|📜|🗺️|📍|👤|🏛️|🌳|📊|🎯 The Path)/i;/* plain: back, and the buttons that only open another page or file */
 function kick111(P,t){for(const [s,k] of KICK111)if(P.matches(s))return k;const tt=(t&&t.textContent||"").trim();for(const [r,k] of TKICK111)if(r.test(tt))return k;
 	return TABK111[(G&&G.ui&&G.ui.tab)||"map"]||"Golden Globe";}
@@ -32595,6 +32579,54 @@ floor105=function(P){P.querySelectorAll("*").forEach(e=>{if(e.closest("svg")||e.
 {const _b=briefOpen13;briefOpen13=function(){if(MAPWIN&&typeof brief64==="function"&&G&&G.v64)try{return brief64();}catch(e){console.warn("v111 brief",e);}return _b.apply(this,arguments);};}
 TUTOR["main|Popups"]="Every popup wears the same frame: a small typewriter line names what it is, the title sits under it and the ✕ in the top right corner shuts it. At the bottom a gold button goes ahead, a dark red one is the dangerous choice and the plain ones close or step back. Cards opened one from the other stack: ◀ BACK in the banner steps one back, Close shuts them all. A popup too tall for the screen is drawn a little smaller so you never have to scroll it.";
 /* ===== end v111 ===== */
+/* ===== v111b: Part 1 finished (the owner, Session 55: "go and please, when you say you will do something in a session then do it!!!!")
+   What v111 left out, now done:
+   1. The poster popups — the six trade screens (connections, the cartel sit-down, a shipment, a street line, ship it home, the mission
+      planner: .pop.plan with .art) and the story posters (popup(o)) — keep their painting and get the frame: a typewriter kicker over the
+      title (KTR111B by title, KST111B by the story's id), one ✕ in the top right corner and the foot's buttons in gold / plain.
+      A trade screen's ✕ is its Cancel. A story that came from the story queue gets ✕ = decide later (it goes back to its candle and
+      opens by itself in 2 days, as a new story does); a story that must be answered now (the opening night, a quest's choice, an
+      indictment) has no ✕ — closing it would leave the choice half made. The trade screens get v105's fit and 12 px floor (tr111).
+   2. One chapter popup: The Path's chapter (chPop59, the old .w59 box) and the story's chapter (chapPop43c → chRaw78) both open
+      through chapOne111b, in the same pop62 frame (.ch78p).
+   3. One monthly briefing: the old v13 box is removed in place (briefOpen13 → brief64 in both windows).
+   No new saved state. */
+const KTR111B=[[/connections/i,"The trade · connections abroad"],[/sit-down/i,"The trade · the cartel sit-down"],[/order a shipment/i,"The trade · a shipment"],
+	[/street line/i,"The street · a new line"],[/ship it home/i,"The trade · ship it home"]];
+const KST111B=[[/^open$/,"The story · the first night"],[/^q\d/,"A quest · the choice"],[/^qn$/,"The story · far from home"],[/^bl/,"The street · they found out"],
+	[/^rico/,"Cases · the indictment"],[/^home/,"Home · the family"]];
+let LATER111B=null;/* {ev,arg} while a queued story is being drawn */
+{const _sn=storyShowNow;storyShowNow=function(ev,arg){LATER111B={ev,arg};try{return _sn.apply(this,arguments);}finally{LATER111B=null;}};}
+{const _p=popup;popup=function(o){const r=_p.apply(this,arguments);try{const P=$("#modal > .pop");if(P&&o){P.dataset.s111b=o.id||"";if(LATER111B)P._later111b=LATER111B;}}catch(e){}return r;};}
+function later111b(P){const L=P._later111b,m=$("#modal");m.classList.remove("on");m.innerHTML="";if(!L||!L.ev)return;
+	try{storyShow(L.ev,L.arg);}catch(e){console.warn("v111b later",e);}toast("The story waits as a 🕯️ candle on the map. It opens by itself in 2 days.");}
+function kickArt111b(P,t){const tt=(t&&t.textContent||"").trim();if(P.classList.contains("plan")){for(const [r,k] of KTR111B)if(r.test(tt))return k;return "Missions · the plan";}
+	const id=P.dataset.s111b||"";for(const [r,k] of KST111B)if(r.test(id))return k;return P._later111b?"A story · choose how it goes":"The story · choose how it goes";}
+function art111b(){const m=$("#modal");if(!m||!m.classList.contains("on"))return;const P=m.querySelector(":scope > .pop");if(!P||P.classList.contains("p62"))return;
+	const A=P.querySelector(":scope > .art");if(!A)return;const plan=P.classList.contains("plan");P.classList.add("f111","a111b");if(plan)P.classList.add("tr111");
+	const t=A.querySelector("h3");if(t&&!t.querySelector(".ka111b")){const k=document.createElement("small");k.className="k62 kk111 ka111b";k.textContent=kickArt111b(P,t);t.insertBefore(k,t.firstChild);}
+	if(!A.querySelector(".x111")){let x=null;
+		if(plan){const c=P.querySelector("#plCancel");x=document.createElement("button");x.title="Cancel";x.onclick=e=>{e.stopPropagation();if(c)c.click();else m.classList.remove("on");};}
+		else if(P._later111b){x=document.createElement("button");x.title="Decide later — the story goes back to its candle";x.onclick=e=>{e.stopPropagation();later111b(P);};}
+		if(x){x.className="x62 x111 x111n xa111b";x.textContent="✕";A.appendChild(x);}}
+	if(plan)foot111(P);}
+{let R=0;const go=()=>{try{art111b();}catch(e){console.warn("v111b",e);}};const m=$("#modal");
+	if(m&&typeof MutationObserver!=="undefined")new MutationObserver(()=>{go();if(!R)R=requestAnimationFrame(()=>{R=0;go();});}).observe(m,{childList:true,subtree:true});}
+POP105.skip=".story69:not(.tr111),.pf40,.pf49";/* the trade screens get the fit and the 12 px floor; the story posters keep v105's own size */
+/* ---------- 2. one chapter popup ---------- */
+function pathDone111b(ti){const T=LADDER[ti];let d=0;(T.steps||[]).forEach((s,si)=>{const idx=LSTEPS.findIndex(x=>x.ti===ti&&x.si===si);if(idx>=0&&idx<(G.lad||0))d++;});return d;}
+function chapOne111b(kind,i,noPush){
+	if(kind!=="path")return chRaw78(i,noPush);
+	const T=LADDER[i];if(!T)return;let c=null;try{c=cur59();}catch(e){}const cur=c?c.S.ti:LADDER.length,n=(T.steps||[]).length,d=pathDone111b(i),seal=i<cur;
+	const m=pop62("ch59:"+i,{ic:seal?"✔":"🎯",kick:"THE PATH · CHAPTER "+(i+1)+" · "+d+" / "+n+" STEPS"+(seal?" · SEALED":i===cur?" · YOU ARE HERE":""),title:esc(T.n),
+		body:`<p class="ex78p">${esc(T.arc)}</p><div class="cc59" data-ti="${i}" style="--ac:${V59.arc[arc59(i)]}">${chap59(i)}</div>`,w:1100,cls:"ch78p ch111b",foot:"<span></span>"+btn62("Close","","cl111b")},noPush);
+	const p=m.querySelector(".ch111b");if(p)p.dataset.ti=i;bindCh111b(m);}
+function bindCh111b(m){m.querySelectorAll(".ch111b [data-g59]").forEach(b=>b.onclick=()=>{m.classList.remove("on");go59(b.dataset.g59);});const c=$("#cl111b");if(c)c.onclick=()=>$("#alClose").click();}
+chPop59=function(ti){return chapOne111b("path",ti);};
+chapPop43c=stack32(i=>chapOne111b("story",i),i=>"ch78:"+i);
+{const _a=after78;after78=function(){const r=_a.apply(this,arguments);try{const q=$("#modal.on .ch111b");if(q)chapOne111b("path",+q.dataset.ti,1);}catch(e){}return r;};}
+TUTOR["main|Popups"]+=" A painted story poster keeps its picture: if the story came from a candle, its ✕ sends it back to the candle to decide later; the opening night and a quest's choice must be answered.";
+/* ===== end v111b ===== */
 
 
 
@@ -35718,6 +35750,15 @@ body.rm103 .pf49 .bt49.so110,body.rm103 .pf49 .bt49.so110 .gl110{animation:none}
 #modal .pop.f111>.foot.ft111>:is(.c111,.s111,.g111,.r111):disabled{opacity:.45;cursor:default}
 @media (prefers-reduced-motion:reduce){#modal .pop.f111>.foot.ft111>*{transition:none!important}}
 /* end v111 css */
+/* v111b: the poster popups in the frame — the kicker over the painted title, the corner ✕, the trade screens' foot */
+#modal .pop.a111b>.art h3 .ka111b{display:block;margin:0 0 6px;font-family:"Courier New",Courier,"Liberation Mono",monospace!important;font-size:13px!important;font-weight:700;letter-spacing:.18em;line-height:1.3;text-transform:uppercase;color:#e6cf9a;text-shadow:0 1px 0 #000,0 0 8px #000}
+#modal .pop.a111b>.art .xa111b{position:absolute!important;top:12px!important;right:14px!important;z-index:9;width:36px!important;height:36px!important;padding:0!important;border-radius:9px!important;border:1px solid #80633e!important;background:#1a1210d9!important;color:#efe2c8!important;font-size:18px!important;line-height:1!important;cursor:pointer}
+#modal .pop.a111b>.art .xa111b:hover{border-color:#e2c271!important;color:#fff!important}
+#modal .pop.a111b>.art:has(.xa111b) .when{right:64px!important}
+#modal .pop.tr111>.art h3{text-transform:none!important;letter-spacing:.02em!important}
+#modal .pop.tr111>.foot.ft111{display:flex!important;justify-content:flex-end;gap:10px}
+#modal .pop.tr111>.foot.ft111>.c111{color:#efe2c8!important;border-color:#80633e!important}
+/* end v111b css */
 
 
 </style>

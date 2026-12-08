@@ -1,4 +1,6 @@
-# Golden Globe — Handover (Session 55, v101–v111 on the work branch, 8 Dec 2026)
+# Golden Globe — Handover (Session 55, v101–v111b on the work branch, 8 Dec 2026)
+
+**State (Session 55, v111b — newest):** **Part 1 of the popup plan is finished** (v111 left a third of it undone; the owner caught it): the trade screens and the story posters wear the frame (kicker, corner ✕, gold / plain feet; a story from a candle can be put off), one chapter popup, the old monthly briefing removed, the two upgrade windows kept apart on purpose, and the audit (`pops111.js` + `pops111b.js`) opens all 141 popups. **Golden rule 22:** before every report, check every promise of the session line by line.
 
 **State (Session 55 — newest):** **v111 is built and tested on the work branch `claude/serene-hopper-qdf5ef`, not merged** (`main` = v100): **one frame for every popup** (part 1 of 3) —
 - every old box wears the v62 frame: a typewriter kicker over a serif title, one ✕ in the top right corner, gold / bordeaux / plain buttons at the bottom with Close last;
@@ -332,6 +334,12 @@ Sketches: `docs/reference/sketches/s36_vacation_window.jpg` (the window) and `s3
 - **Families to marry:** parish families (Italian-born grandparents, mixed parents, children either way), cousins in Italy met on a trip or through an HQ there, Nonna's list; meeting events (Mass, San Gennaro, christenings, wakes, the social club, the festa) on the calendar, each with its popup.
 
 ## Open points — check these first
+
+**Session 55 — v111b (check in the game)**
+- [ ] **Posters:** the kicker inside the painted title and the ✕ on the trade screens and stories — readable on every painting?
+- [ ] **Decide later:** a story from a candle can now be put off with ✕ (back to its candle, 2 days). Keep, or should every story be answered at once?
+- [ ] **Upgrade windows:** kept as two (a building's grades vs an HQ's defence) — agree?
+- [ ] Long lists still scroll inside a popup — seven at 1440 (building file rows, farm atlas, an office, a district's officials, AUTO-FILL, a body, a new crew), ten at 1294 (+ the trust document, MISSIONS, the road up): part 2 / 3.
 
 **Session 55 — v111 (check in the game)**
 - [ ] **The frame:** do the old boxes now look like the newer ones (kicker, title, ✕ corner, gold / red / plain feet)? Any kicker that names the wrong thing?
@@ -784,12 +792,13 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 ## After each request, update
 
-1. **Game change:** smallest safe change as a new version block in `GOLDEN_GLOBE.html` (next: **v110**, a new block placed just before `boot();` at the end of the last game script, after v58; wrap older functions, never rewrite them). The v25–v31 blocks were built from scratch files that are gone — edit the HTML directly from now on. New state gets a default in `newState` and in `upgrade` (old saves must load by themselves).
+1. **Game change:** smallest safe change as a new version block in `GOLDEN_GLOBE.html` (next: **v112**, a new block placed just before `boot();` at the end of the last game script, after v58; wrap older functions, never rewrite them). The v25–v31 blocks were built from scratch files that are gone — edit the HTML directly from now on. New state gets a default in `newState` and in `upgrade` (old saves must load by themselves).
 2. **Test** in headless Chromium from `file://` (main window and `#map` window): no page errors on any tab, the changed screens screenshotted, a month run (`dayTick` over 30+ days), an old-save load. Check speed after big changes (open < 1 s; a day ≈ 3 ms early, < 40 ms at 19,000 people; maps 55–60 fps) with `tools/tests/audit30.js` for a heavy game.
 3. **Pages:** every new page follows the Bribes & Law pattern and has a TUTOR ⓘ entry (`TUTOR["tab|Sub"]`); new actions started in the map window go through `CMDS`.
 4. **Docs:** add a `## Session N` entry to `docs/SESSION_NOTES.md`; dated decisions to `docs/DECISIONS.md`; the touched section of `docs/DESIGN.md`; GOLDEN_RULES only for a new rule.
 5. **Zip:** `python3 tools/pack.py` and send `dist/GoldenGlobe.zip`.
 6. Commit with the trailer lines, push the work branch; merge into `main` only on the owner's OK.
+7. **The promise check (golden rule 22):** before the report, go through everything said would be done this session (the plan the owner said go to, every "I will …") line by line: done (how it was checked) or not done (why). The report opens with that list.
 
 
 ## Text for the new chat

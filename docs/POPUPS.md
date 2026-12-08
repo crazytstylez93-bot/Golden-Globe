@@ -13,6 +13,8 @@ About 188 popups open in `#modal` (two full-screen ones use their own layer: the
 
 **Since v111 (Session 55)** every [AL] popup is dressed in the [62] frame when it opens (`frame111`: the kicker, the serif title, the corner ✕, the gold / bordeaux / plain foot), [OWN] layouts keep their head and get the corner ✕, and every popup fits the view by its size (drawn up to 1.3× larger, or down to 0.8×). `tools/tests/pops111.js` opens ~95 of them and measures each. Parts 2 and 3 (v112, v113) rebuild the most-opened files and the money, missions and organisation popups inside the frame.
 
+**Since v111b (Session 55)** the [ART] popups wear the frame too: the trade screens (`.plan`) and the story posters get the kicker inside the painted title and the corner ✕ (a trade screen: Cancel; a story from a candle: decide later; a story that must be answered: none), and the trade screens the gold / plain foot. The chapter popups are one (`chapOne111b`: `chPop59` and `chapPop43c` in `.ch78p`); the old monthly briefing (`briefOpen13`'s `.brief13`) is removed. **The two building-upgrade windows stay separate on purpose:** `upg29` (a building's grades) and the HQ upgrades in `est52` (an estate's defence / attack / cover). The audit `tools/tests/pops111.js` + `pops111b.js` opens all 141 popups of this catalogue that can still be opened (the older v24 person page, `buyHome43b` and `famOpen22` are no longer popups of their own); the trip ticket `.rv43b` and the old person pages `.pr25` / `.pr24` are own layouts.
+
 "stk" = stacked through `stack32` (◀ BACK in the banner returns to it; Close shuts all).
 
 **Suggested order to work on:** 1 People files · 2 Building & place files · 4 Money & law (the oldest frames) · 3 Missions · 6 Story & news · 7 Family & social · 5 Organisations · 8 Pickers.
@@ -58,7 +60,7 @@ About 188 popups open in `#modal` (two full-screen ones use their own layer: the
 | Location file (old) / estate file (old) | `openLocation` / `estFile29` | ART `.lfile` / OWN `.lf29` |
 | Estate · HQ · a listing | `est52` | OWN `.es52` stk |
 | Buy an estate / a trap house | `buyEst29` | AL `.bu29` |
-| Building upgrades | `upg29` (v38) | AL `.up38m` |
+| Building upgrades (the HQ upgrades in `est52` are a different window on purpose, v111b) | `upg29` (v38) | AL `.up38m` |
 | Vehicle file / buy a vehicle | `fleetPop43` / `pick43` | AL `.fp43` / `.pk43` stk |
 | A building's fleet | `fleetPop87` | 62 `fl87p` |
 | Guards (one building / a city at war) | `guardOne87` / `guardPop87` | 62 `gd87p` / `gc87p` |
@@ -97,7 +99,7 @@ About 188 popups open in `#modal` (two full-screen ones use their own layer: the
 | Pick a contract team | `jPick27` | AL `.jb27` |
 | Mission claimed | `claim27` → `pop37` | AL `.pk37` |
 | MISSIONS / a reward collected | `ms78` / `rcpt78` | 62 `ms78p` / `rc78` |
-| Chapter (v78 · old · v59) / step sealed | `chRaw78` · `chapPop43c` · `chPop59` / `show59` | 62 / AL `.ch43c` / AL `.w59` |
+| Chapter (one since v111b: the story's and the Path's) / step sealed | `chapOne111b` ← `chapPop43c` · `chPop59` / `show59` | 62 `.ch78p` / AL `.w59` |
 | The road up | `openGoals` | AL |
 | Conquest | `cqPop79` | 62 `cq79p` |
 | Jobs board · Hall of Fame | `jobPop79` · `famePop79` | 62 `jb79p` · `hf79p` |
@@ -146,7 +148,7 @@ About 188 popups open in `#modal` (two full-screen ones use their own layer: the
 |---|---|---|
 | Story event (the opening, quests, choices) | `popup(o)` | ART `.pop.story69` |
 | An alert / the reports list | `openAlert` / `v9AlertList` | AL |
-| Monthly briefing (old / new) | `briefOpen13` / `brief64` | AL `.brief13` / 62 `b64` |
+| Monthly briefing (one since v111b) | `briefOpen13` → `brief64` | 62 `b64` |
 | Needs you & reports | `more64` | 62 `m64` |
 | The Don's decision / what you decided | `dec68` / `hist68` | 62 `d68` |
 | The front page | `gazette25` | OWN `#paper` |

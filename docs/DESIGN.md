@@ -1037,3 +1037,8 @@ Four sub-tabs: Streets (one district at a time) · Who's Who (one roster) · Rel
 - **Corner ✕:** 36 × 36, radius 9, border #80633e on #1a1210, 12 px from the top, 14 px from the right (the person page: inside its header row, right of ◀ ▶).
 - **Foot:** sticky, buttons in Courier 12 px bold, uppercase, radius 9: gold #7a5a1e → #4a3410 with #e2c271 border (go); bordeaux #6a2226 → #3a1114 with #b85a52 (danger); plain #2a1d19 → #160f0d with #80633e (close, back, open a file). Close is always the last button; a text line sits at the left.
 - **Size:** a popup narrower than 1,300 px is drawn up to 1.3× (within 92% of the view); a popup taller or wider than the view minus 32 px is drawn smaller, down to 0.8 [PROPOSED]; text never under 12 px on screen.
+
+### v111b — the poster popups, one chapter popup  [DECIDED 2026-12-08, Session 55]
+- **Posters (trade screens and stories):** the painting stays; the kicker sits inside the painted title as its first line — Courier 13 px bold, .18em, uppercase, #e6cf9a with a black shadow; the ✕ is the same 36 × 36 corner button on a see-through dark (#1a1210d9), the date moves 64 px from the right. Trade screens: the title in ordinary letters, the foot as v111 (Pay / Send gold, Cancel plain).
+- **When a poster has a ✕:** a trade screen always (= Cancel); a story from a candle (= decide later, back to the candle for 2 days); never a story that must be answered now.
+- **One chapter popup:** `.p62.ch78p`, 1,100 px; the Path's kicker THE PATH · CHAPTER n · x / y STEPS (· SEALED / · YOU ARE HERE), the arc as the first line, the step rows of the Missions page (`.cc59` / `.sr59`).
