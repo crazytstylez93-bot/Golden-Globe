@@ -17,7 +17,7 @@ ok(r.f>=5,"women are introduced too ("+r.f+" of "+r.su+" suitors)");ok(!r.same,"
 /* 2. the spouse box → who fits */
 await p.evaluate(()=>prof24("Luis Virelli"));await p.waitForTimeout(400);
 ok(await p.evaluate(()=>!!$("#modal [data-sp53]")),"Luis's single spouse box opens who fits");
-await p.click('#modal [data-sp53]');await p.waitForTimeout(400);
+await p.click(await p.$('#modal [data-sp53] .mh105')?'#modal [data-sp53] .mh105':'#modal [data-sp53]');await p.waitForTimeout(400);
 r=await p.evaluate(()=>{const R=[...$$("#modal .sp53t tbody tr")];return {pop:!!$("#modal.on .pop.sp53p"),n:R.length,all:R.every(t=>/♀/.test(t.textContent)),fits:R.map(t=>parseInt(t.querySelector(".ft53b").textContent)),ii:!!$("#modal .sp53p h3 .ii,#modal .sp53p h3 [data-ii],#modal .sp53p h3 i"),side:$("#modal .pop").scrollWidth<=$("#modal .pop").clientWidth+2};});
 console.log(JSON.stringify(r));ok(r.pop&&r.n>=3,"who fits lists "+r.n+" women");ok(r.all,"only the other gender");ok(r.fits.every((v,i,a)=>!i||a[i-1]>=v),"best fit first");ok(r.side,"no sideways scroll");
 await p.screenshot({path:'shots/v53b_fits.png'});

@@ -2076,7 +2076,7 @@ details.lb33.dd36>summary{grid-template-columns:44px minmax(150px,260px) 1fr min
 <script>
 /* ================= GOLDEN GLOBE — DATA ================= */
 "use strict";
-const BUILD_ID = "v104 (2026-12-08)";
+const BUILD_ID = "v105 (2026-12-08)";
 
 /* ---------- products (US DISTRIBUTION TAB / PRODUCTION INFO) ---------- */
 const PRODUCTS = [
@@ -31355,6 +31355,70 @@ TUTOR["main|The pages (v104)"]="The map has a breadcrumb beside 🌍 (click a st
 function boot104(){try{initMap104();crumb104();dimCircle104();}catch(e){console.warn("v104",e);}}
 setTimeout(boot104,0);
 /* ===== end v104 ===== */
+/* ================= GOLDEN GLOBE — v105: the owner's four pictures and the popup pass (Session 49) =================
+   1. The map's breadcrumb sits beside 🌍▾ in the same frame and height, and is hidden on the world map.
+   2. The person page: no Old profile / Full card / Family card (the owner never asked for them); STORY shows the goal, its bar and the wishes;
+      FAMILY TREE shows the little tree itself; a single adult's spouse frame shows the three best matches (a click opens their page).
+   3. Holdings: the pillars under the icons are gone; each card shows its branches (lit when owned), buildings, money a month and co-founders.
+   4. The building file and the pizzerias' file: no 📜 Full file.
+   5. The popup pass: see the CSS and docs/SESSION_NOTES › Session 49. */
+const V105={match:3,kids:4,wish:3,crumb:4};
+/* ---------- 1. the breadcrumb ---------- */
+{const _c=crumb104;crumb104=function(){const r=_c.apply(this,arguments);try{const b=$("#bc104");if(!b)return r;b.hidden=!G||!G.ui||G.ui.level==="world";if(b.hidden)return r;
+	const L=crumbs104(),btn=(c,lab,tip)=>`<button data-bc104="${c[1]}" data-tip="${esc(tip||c[0])}">${esc(lab)}</button><i>›</i>`;let h=btn(L[0],"🌍","World");
+	if(L.length>V105.crumb){const mid=L.slice(1,L.length-V105.crumb+1);h+=btn(mid[mid.length-1],"…",mid.map(x=>x[0]).join(" › "));L.slice(L.length-V105.crumb+1).forEach((c,i,a)=>{h+=i===a.length-1?`<b>${esc(c[0])}</b>`:btn(c,c[0]);});}
+	else L.slice(1).forEach((c,i,a)=>{h+=i===a.length-1?`<b>${esc(c[0])}</b>`:btn(c,c[0]);});b.innerHTML=h;}catch(e){console.warn("v105",e);}return r;};}
+/* ---------- 2. the person page ---------- */
+function strip105(root){(root||document).querySelectorAll("#modal #old40,#modal #full49,#modal #fam40,#modal [data-ba39b^='full|'],#modal [data-ff87='full']").forEach(x=>x.remove());}
+function mini105(x,lab,me){let f="";try{f=face75(x);}catch(e){}const P=(G.fam22||{}).p||{},d=P[x]&&P[x].dd!=null;
+	return `<span class="mf105${me?" me":""}${d?" dead":""}" data-tip="${esc(x+(lab?" · "+lab:"")+(d?" · ✝":""))}"><span class="mi105">${f||esc(ini49(x))}</span><small>${esc(first22(x)||short22(x))}</small></span>`;}
+function story105(pop,n){const b=pop.querySelector('.b1-49 [data-pan49="st"]');if(!b||b.dataset.v105)return;b.dataset.v105=1;const s=pop.querySelector('.st49 [data-pn49="st"] .st32');let body="";
+	if(s){const g=s.querySelector(".sr32 span"),pc=s.querySelector(".sr32 em"),bar=s.querySelector(".sr32 .gg32 b"),W=[...s.querySelectorAll(".sw32 span")].slice(0,V105.wish);
+		body=`<span class="gl105">${g?g.innerHTML:"A goal of their own"}<span class="pc105">${pc?esc(pc.textContent):""}</span></span><span class="gg105"><b style="${bar?esc(bar.getAttribute("style")||""):"transform:scaleX(0)"}"></b></span>${W.map(w=>`<span class="wn105">${w.innerHTML}</span>`).join("")}`;}
+	else{let t="";try{t=bg76(n);}catch(e){}const S=(t.match(/[^.!?]+[.!?]+/g)||[t]).slice(0,2).join(" ");body=`<span class="wn105 q105">“${esc(S)}”</span><span class="wn105 mu105">No storyline — only the family and Luis's inner circle carry one.</span>`;}
+	b.classList.add("pv105");b.innerHTML=`<span class="tt105"><i>📖</i><b>STORY</b><u>OPEN ›</u></span><span class="bd105">${body}</span>`;}
+function tree105(pop,n){const b=pop.querySelector(".b1-49 [data-ft49]");if(!b||b.dataset.v105)return;b.dataset.v105=1;const P=(G.fam22||{}).p||{},me=P[n];let body="",cnt="";
+	if(me){const par=((me.par)||[]).filter(y=>P[y]),kids=Object.values(P).filter(c=>(c.par||[]).includes(n)).sort((a,b)=>a.b-b.b).map(c=>c.n),sib=Object.values(P).filter(c=>c.n!==n&&(c.par||[]).some(x=>par.includes(x))).length;
+		let sp="";try{sp=G.v44?spouse44(n):"";}catch(e){}if(!sp&&me.sp&&P[me.sp])sp=me.sp;
+		body=`${par.length?`<span class="rw105">${par.map(x=>mini105(x,"parent")).join("")}</span><span class="vl105"></span>`:""}<span class="rw105">${mini105(n,"",1)}${sp?`<span class="am105">💍</span>${mini105(sp,"spouse")}`:""}</span>${kids.length?`<span class="vl105"></span><span class="rw105">${kids.slice(0,V105.kids).map(x=>mini105(x,"child")).join("")}${kids.length>V105.kids?`<span class="mo105">+${kids.length-V105.kids}</span>`:""}</span>`:""}`;
+		cnt=[par.length?par.length+" parent"+(par.length>1?"s":""):"",sib?sib+" brother"+(sib>1?"s":"")+" & sister"+(sib>1?"s":""):"",kids.length?kids.length+" child"+(kids.length>1?"ren":""):""].filter(Boolean).join(" · ");}
+	else{let F=null,kn=false;try{kn=!!(G.v41&&fk41(n));F=kn?famOf41(n):null;}catch(e){}
+		if(F&&F.length){const c=r=>F.filter(x=>r.test(x.rel)).length,ph=x=>`<span class="mf105"><span class="mi105 ph">${esc(String(x.n).split(" ").map(w=>w[0]).slice(0,2).join(""))}</span><small>${esc(x.n.split(" ")[0])}</small></span>`;
+			body=`<span class="rw105">${F.filter(x=>/Parent/.test(x.rel)).slice(0,2).map(ph).join("")}</span><span class="vl105"></span><span class="rw105">${mini105(n,"",1)}${F.filter(x=>/Spouse/.test(x.rel)).slice(0,1).map(x=>`<span class="am105">💍</span>`+ph(x)).join("")}</span>`;
+			cnt=[c(/Parent/)&&c(/Parent/)+" parents",c(/Sibling/)&&c(/Sibling/)+" siblings",c(/Child/)&&c(/Child/)+" children"].filter(Boolean).join(" · ");}
+		else{body=`<span class="rw105">${mini105(n,"",1)}</span><span class="wn105 mu105">👪 ${kn?"No family on record.":"Their family is not known yet — find it from 📜 BACKGROUND."}</span>`;}}
+	b.classList.add("pv105");b.innerHTML=`<span class="tt105"><i>🌳</i><b>FAMILY TREE</b><u>OPEN ›</u></span><span class="bd105 tr105">${body}</span>`;if(cnt)b.dataset.tip="The family tree · "+cnt;}
+function match105(pop,n){const b=pop.querySelector(".c2-49 .sp49.none");if(!b||b.querySelector(".mt105")||!G.v44)return;let L=[];
+	try{if(!(single44(n)&&romance44(n)))return;L=cand53(n,"best").filter(x=>x.ok).sort((a,c)=>c.fit-a.fit).slice(0,V105.match);}catch(e){return;}
+	const ring=b.querySelector(".sn75");const h=L.length?`<div class="mt105"><span class="mh105" data-tip="Everyone who fits, best first">BEST MATCHES · <u>ALL ›</u></span>${L.map(x=>{let f="";try{f=face75(x.n);}catch(e){}return `<button class="mr105" data-p24="${esc(x.n)}" data-tip="${esc("Open "+x.n+"'s page · fit "+x.fit+"%"+(x.sub?" · "+x.sub:""))}"><span class="mi105">${f||esc(ini49(x.n))}</span><span><b>${esc(short22(x.n))}</b><small>${x.ag} · ${esc(x.sub||x.src||"")}</small></span><span class="ft105 ${x.fit>=60?"g":x.fit>=40?"m":"r"}">${x.fit}%</span></button>`;}).join("")}</div>`:`<div class="mt105"><span class="mh105">BEST MATCHES</span><span class="wn105 mu105">Nobody free fits yet — 🔎 look wider.</span></div>`;
+	if(ring)ring.outerHTML=h;else b.insertAdjacentHTML("afterbegin",h);}
+function post105(n){if(MAPWIN)return;const pop=$("#modal .pop.pf49");if(!pop)return;story105(pop,n);tree105(pop,n);setTimeout(()=>{try{if(pop.isConnected)match105(pop,n);}catch(e){console.warn("v105",e);}},0);}
+{const _p=pf40;pf40=function(n){const r=_p.apply(this,arguments);try{strip105();post105(n);}catch(e){console.warn("v105",e);}return r;};}
+/* ---------- 3. Holdings: what the card says instead of a pillar ---------- */
+function hcard105(){const v=$("#v-ops");if(!v)return;v.querySelectorAll(".pl45").forEach(b=>{const c=b.querySelector(".col45");if(!c)return;const H=H35.find(x=>x.id===b.dataset.h45);if(!H){c.remove();return;}
+	const specs=H.specs.filter(s=>s!=="proj"),n=specs.reduce((t,s)=>t+brRows45(s).length,0),hd=hd35(H.id),cf=(hd.f||[]).filter(x=>x&&alive35(x)).length;
+	const br=specs.map(s=>{const k=brRows45(s).length;return `<i class="${k?"on":""}" data-tip="${esc(spn35(s)+" · "+k+" building"+(k===1?"":"s"))}">${spi35(s)}${k?`<sup>${k}</sup>`:""}</i>`;}).join("");
+	c.outerHTML=`<span class="br105">${br}</span><span class="fx105"><span data-tip="Co-founders seated (two seats, 10% each)">👥 <b>${cf}/2</b></span>${H.specs.includes("proj")?`<span data-tip="It also takes our project stakes">🏗️</span>`:""}</span>`;
+	const sm=b.querySelector(":scope > small");if(sm)sm.classList.add("nt105");});}
+{const _r=renderPage;renderPage=function(t){const r=_r.apply(this,arguments);if(t==="ops"&&!MAPWIN){try{hcard105();}catch(e){console.warn("v105",e);}}return r;};}
+/* ---------- 4. the files ---------- */
+{const _b=bf39b;bf39b=function(){const r=_b.apply(this,arguments);try{strip105();}catch(e){}return r;};}
+{const _f=frontFile87;frontFile87=function(){const r=_f.apply(this,arguments);try{strip105();}catch(e){}return r;};}
+/* ---------- 5. the popup pass: small popups drawn larger, no text under 12 px, story popups as posters ---------- */
+const POP105={grow:1.3,max:1300,fill:.92,floor:12,skip:".story69,.pf40,.pf49"};let BUSY105=0,RAF105=0;
+function zOf105(e,stop){let z=1;for(let x=e;x&&x.nodeType===1&&x!==stop;x=x.parentElement){const v=parseFloat(getComputedStyle(x).zoom);if(v&&v!==1)z*=v;}return z;}
+function floor105(P){const z0=zOf105(P.parentElement);P.querySelectorAll("*").forEach(e=>{if(e.closest("svg")||e.matches(".ii,.ii *,sup,.cr62,[class^='if8'],[class*=' if8']"))return;
+	let t="";for(const n of e.childNodes)if(n.nodeType===3)t+=n.textContent;t=t.trim();if(!t||t==="i"||t==="ⓘ")return;const cs=getComputedStyle(e);if(cs.display==="none")return;
+	const z=zOf105(e,null),fs=parseFloat(cs.fontSize);if(fs*z<POP105.floor-.3)e.style.fontSize=(POP105.floor/(z||1)).toFixed(2)+"px";});}
+function pop105(){RAF105=0;const m=$("#modal");if(!m||!m.classList.contains("on")||BUSY105)return;const P=m.querySelector(":scope > .pop");if(!P)return;BUSY105=1;
+	try{if(!P.matches(POP105.skip)){P.style.zoom="";P.style.maxHeight="";const r=P.getBoundingClientRect(),w=r.width,h=Math.max(r.height,P.scrollHeight);
+			if(w>40&&w<POP105.max){const z=Math.max(1,Math.min(POP105.grow,POP105.fill*innerWidth/w,POP105.fill*innerHeight/h));if(z>1.02){P.style.zoom=z.toFixed(3);P.style.maxHeight=(innerHeight*.94/z).toFixed(0)+"px";P.dataset.z105=z.toFixed(2);}else delete P.dataset.z105;}
+			else delete P.dataset.z105;}
+		floor105(P);}catch(e){console.warn("v105",e);}BUSY105=0;}
+function want105(){if(!RAF105)RAF105=requestAnimationFrame(pop105);}
+function boot105(){const m=$("#modal");if(!m||m._o105)return;m._o105=1;new MutationObserver(want105).observe(m,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});addEventListener("resize",want105);}
+setTimeout(boot105,0);
+/* ===== end v105 ===== */
 
 
 
@@ -34130,6 +34194,77 @@ body.v47:not(.map47) #bc104{display:none}
 @media (prefers-reduced-motion:reduce){#map2 .st104 .pu104,.stamp59{animation:none}}
 body.rm103 #map2 .st104 .pu104{animation:none;opacity:.6}
 /* end v104 css */
+/* v105: the owner's four pictures and the popup pass */
+body.v47.map47 #oval47{display:flex!important;flex-direction:row;align-items:center;gap:6px}
+#bc104{height:32px;box-sizing:border-box;padding:0 14px;border:2px solid #c9a24a;border-radius:4px;background:linear-gradient(180deg,rgba(74,22,26,.92),rgba(40,12,14,.92));box-shadow:0 6px 18px #000a;font:15px var(--display,Georgia),serif;letter-spacing:.5px;color:#f3e6c8}
+#bc104[hidden]{display:none!important}
+#bc104 button{color:#e6c46c}#bc104 button:hover{background:#c9a24a33;color:#fff3cf}#bc104 i{color:#c9a24a99}#bc104 b{color:#fff3cf}
+/* person page tiles */
+.b1-49 .bt49.pv105{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;padding:12px 16px;text-align:left;overflow:hidden}
+.pv105 .tt105{display:flex;align-items:center;gap:10px}.pv105 .tt105 i{font-style:normal;font-size:26px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(#4a7a3a,#24401c);border:2px solid #c9a24a}
+.pv105 .tt105 b{font:700 17px Georgia,serif;letter-spacing:2px;color:#f3e6c8;flex:1}.pv105 .tt105 u{text-decoration:none;font:700 12px Georgia,serif;letter-spacing:1px;color:#e6c46c;opacity:.75;transition:opacity .15s,transform .15s}
+.pv105:hover .tt105 u{opacity:1;transform:translateX(3px)}
+.pv105 .bd105{display:flex;flex-direction:column;gap:6px;font:14px Georgia,serif;color:#e8d6a8;line-height:1.35}
+.pv105 .gl105{display:flex;gap:8px;align-items:baseline;font-size:15px}.pv105 .gl105 b{color:#fff3cf}.pv105 .gl105 .pc105{margin-left:auto;color:#9ad08a;font-weight:700}
+.pv105 .gg105{display:block;height:8px;border-radius:4px;background:#2a1c10;border:1px solid #6b4a26;overflow:hidden}.pv105 .gg105 b{display:block;height:100%;background:linear-gradient(90deg,#6a9a3a,#c9e07a);transform-origin:left}
+.pv105 .wn105{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13.5px}.pv105 .wn105 b,.pv105 .wn105 span{display:inline;color:#f3e6c8;font-weight:400}.pv105 .gl105 b{display:inline}.pv105 .q105{white-space:normal;font-style:italic;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.mu105{opacity:.8;font-style:italic}.pv105 .bd105 b,.pv105 .bd105 span{letter-spacing:0;font-size:inherit}.pv105 .wn105 b{font-size:14px}
+.pv105 .tr105{align-items:center;gap:2px}.rw105{display:flex;align-items:flex-end;justify-content:center;gap:8px}.vl105{display:block;width:2px;height:10px;background:#c9a24a88}
+.mf105{display:flex;flex-direction:column;align-items:center;gap:1px;width:56px}.mf105 small{font:12px Georgia,serif;color:#e8d6a8;max-width:56px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mi105{width:42px;height:48px;border-radius:21px 21px 5px 5px;overflow:hidden;border:2px solid #c9a64a;background:#2c1f18;display:grid;place-items:center;font:700 15px Georgia,serif;color:#e2c271}.mi105 svg{width:100%;height:100%}
+.mf105.me .mi105{width:52px;height:60px;border-color:#f0d78a;box-shadow:0 0 10px #c9a24a88}.mf105.dead .mi105{filter:grayscale(1);opacity:.7}
+.am105,.mo105{font-style:normal;align-self:center;font-size:15px;color:#e6c46c}.pv105 .ct105{font:12.5px Georgia,serif;color:#cdb98a;text-align:center}
+/* single: the best matches in the spouse frame */
+.c2-49 .sp49.none{overflow:hidden}.mt105{box-sizing:border-box;display:flex;flex-direction:column;gap:6px;width:100%;padding:4px 2px;flex:1;justify-content:center}.mt105 .mh105{font:700 12px Georgia,serif;letter-spacing:2px;color:#e6c46c;text-align:center}.mt105 .mh105{cursor:pointer}.mt105 .mh105 u{text-decoration:none;border-bottom:1px solid #e6c46c}.mt105 .mh105:hover{color:#fff1c4}
+.mr105{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:5px 8px;border:1px solid #6b4a26;border-radius:6px;background:#22170d;cursor:pointer;transition:transform .15s,border-color .15s}
+.mr105:hover{transform:translateY(-2px);border-color:#e6c46c}.mr105 .mi105{width:36px;height:42px;flex:none}.mr105>span:nth-child(2){display:flex;flex-direction:column;flex:1;min-width:0;text-align:left}
+.mr105 b{font:700 13.5px Georgia,serif;color:#f3e6c8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mr105 small{font:12px Georgia,serif;color:#cdb98a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mr105 .ft105{font:700 13px Georgia,serif;flex:none}.mr105 .ft105.g{color:#9ad08a}.mr105 .ft105.m{color:#e6c46c}.mr105 .ft105.r{color:#e8846a}
+/* Holdings cards: branches and seats in place of the pillar */
+.pl45 .br105{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:4px 0 2px;max-width:100%}
+.pl45 .br105 i{position:relative;font-style:normal;font-size:19px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;border:1px solid #6b4a2688;background:#1a120a;filter:grayscale(1);opacity:.45}
+.pl45 .br105 i.on{filter:none;opacity:1;border-color:#c9a24a;background:#2e2112}.pl45 .br105 sup{position:absolute;right:-5px;top:-5px;min-width:15px;height:15px;border-radius:8px;background:#c9a24a;color:#1a120a;font:700 10.5px Georgia,serif;display:grid;place-items:center;padding:0 2px}
+.pl45 .fx105{display:flex;gap:12px;font:13px Georgia,serif;color:#cdb98a}.pl45 .fx105 b{color:#f3e6c8}
+.pl45{transition:transform .15s,box-shadow .15s}.pl45:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){.pl45,.mr105,.pv105 .tt105 u{transition:none}}
+/* the story and quest popups: a poster you read across the room */
+#modal .pop.story69{width:min(1320px,94vw);max-height:94vh}
+#modal .pop.story69 .art{height:290px}
+#modal .pop.story69 .art svg{animation:kb105 9s ease-out both;transform-origin:70% 60%}
+#modal .pop.story69 .art h3{left:0;bottom:16px;max-width:66%;padding:8px 24px 6px 28px;font-size:46px;line-height:1.05;background:linear-gradient(90deg,#000d,#000a 70%,#0000);text-shadow:0 3px 0 #000,0 0 24px #000}
+#modal .pop.story69 .art .when{font-size:14px;padding:4px 10px;top:14px;right:18px}
+#modal .pop.story69 .body{padding:24px 32px 12px;grid-template-columns:1.12fr 1fr;gap:30px}
+#modal .pop.story69 .story p{font-size:18.5px;line-height:1.62;margin:0 0 14px}
+#modal .pop.story69 .story p:first-child::first-letter{font-size:60px;margin:6px 8px 0 0;color:#e6c46c}
+#modal .pop.story69 .choices{gap:12px}#modal .pop.story69 .choices h4{font-size:14px;letter-spacing:3px;color:#e6c46c}
+#modal .pop.story69 .ch{position:relative;font-size:17px;line-height:1.4;padding:14px 16px 13px 18px;border-radius:6px;border-left-width:8px;cursor:pointer;transition:transform .16s,box-shadow .16s,border-color .16s,background .16s;animation:rise105 .45s ease-out both}
+#modal .pop.story69 .ch:nth-child(2){animation-delay:.12s}#modal .pop.story69 .ch:nth-child(3){animation-delay:.22s}#modal .pop.story69 .ch:nth-child(4){animation-delay:.32s}#modal .pop.story69 .ch:nth-child(5){animation-delay:.42s}
+#modal .pop.story69 .ch:hover{transform:translate(4px,-2px);box-shadow:0 8px 22px #000b;border-color:#e6c46c;background:linear-gradient(90deg,#3e7a3a22,transparent 60%),var(--panel2)}
+#modal .pop.story69 .ch.c:hover{background:linear-gradient(90deg,#c77a1e26,transparent 60%),var(--panel2)}#modal .pop.story69 .ch.d:hover{background:linear-gradient(90deg,#9e1d1630,transparent 60%),var(--panel2)}
+#modal .pop.story69 .ch b{font-size:13.5px;letter-spacing:2px;margin-bottom:4px}#modal .pop.story69 .ch small{font-size:14.5px;margin-top:5px;opacity:.9}
+#modal .pop.story69 .ch::after{content:"›";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:26px;color:#e6c46c;opacity:0;transition:opacity .16s}
+#modal .pop.story69 .ch:hover::after{opacity:1}
+#modal .pop.story69 .foot{font-size:14px;padding:10px 32px 16px}#modal .pop.story69 .seal{width:62px;height:62px}
+@keyframes kb105{from{transform:scale(1.08)}to{transform:scale(1)}}
+@keyframes rise105{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#modal .pop.story69 .art svg,#modal .pop.story69 .ch{animation:none}#modal .pop.story69 .ch,#modal .pop.story69 .ch::after{transition:none}}
+body.rm103 #modal .pop.story69 .art svg,body.rm103 #modal .pop.story69 .ch{animation:none}
+/* the Don's decision: the four ways in the safe / smart / dangerous / extreme colours, cards that lift */
+.p62.d68 .o68{border-top:4px solid #3e7a3a;transition:transform .16s,box-shadow .16s,border-color .16s}
+.p62.d68 .o68:nth-child(3){border-top-color:#c77a1e}.p62.d68 .o68:nth-child(4){border-top-color:#9e1d16}
+.p62.d68 .o68:nth-child(1) .on68,.p62.d68 .o68:nth-child(2) .on68{border-color:#6ab04c;color:#b8e08a}.p62.d68 .o68:nth-child(3) .on68{border-color:#e0952e;color:#ffc477}.p62.d68 .o68:nth-child(4) .on68{border-color:#d0392e;color:#ff8a7a}
+.p62.d68 .o68:hover{transform:translateY(-3px);box-shadow:0 10px 24px #000b;border-color:#e6c46c}
+@media (prefers-reduced-motion:reduce){.p62.d68 .o68{transition:none}}
+/* the front page: newsprint, black ink, a size you can read */
+body #paper.big25{width:min(1180px,92vw)!important;padding:24px 34px 22px!important;background:radial-gradient(ellipse at 30% 20%,#f6efda,#e6d9b8 70%,#d8c79f)!important;color:#1b140d!important;box-shadow:0 18px 50px #000d,0 0 0 1px #8b7a5a,inset 0 0 60px #a8905a55!important}
+body #paper.big25 .gz25 :is(div,span,b,small,p,i,em):not(.rc25 *){color:#1b140d!important}
+body #paper.big25 .gz25 .mast{font-size:44px!important;letter-spacing:3px}body #paper.big25 .gz25 .dl{font:13px Georgia,serif!important;border-bottom:1px solid #1b140d;padding:4px 0}
+body #paper.big25 .gz25 .hl{font-size:50px!important;line-height:1.05;margin-top:10px}body #paper.big25 .gz25 .sb{font-size:19px!important;font-style:italic;margin:6px 0}
+body #paper.big25 .by25{font-size:14px!important}body #paper.big25 .cl{font-size:15px!important;line-height:1.5!important;column-gap:22px!important}
+body #paper.big25 .gzp25 .small{font-size:13px!important;font-style:italic}
+body #paper.big25 .rc25{background:#1b140d;border-radius:6px;padding:8px 12px}body #paper.big25 .rc25 :is(b,span){color:#f3e6c8!important}body #paper.big25 .rc25 .small{font-size:13px!important}
+.pv105 .tr105 .mi105{width:36px;height:42px}.pv105 .tr105 .mf105.me .mi105{width:44px;height:52px}.pv105 .tr105 .vl105{height:6px}.pv105 .tr105 .mf105 small{font-size:12px;line-height:1.1}.b1-49 .bt49.pv105{gap:6px;padding:10px 16px}
+/* end v105 css */
 
 
 </style>

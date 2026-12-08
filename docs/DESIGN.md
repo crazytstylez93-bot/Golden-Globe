@@ -984,3 +984,10 @@ Four sub-tabs: Streets (one district at a time) · Who's Who (one roster) · Rel
 - **Lists open on what you can do:** Jobs opens on ✅ Can do now (grouped by organisation), the Circle's empty page is one GO, Recruit shows the open sources and folds the locked ones.
 - **Buying starts from the kind:** the Catalogue is seven cards (icon, owned, cheapest, BUY ›) → the kind's buildings → the buy window; the Path step's kind wears a gold 🎯 PATH STEP.
 - **Less on the page:** STAGES one drop-down, empty stages shrink; the Organigram only 🪑; The Books' cards in NUMBERS; Nonna's match a Needs-you square; ranking cards say what they WANT and GIVE.
+
+## v105 — the owner's four pictures and the popup pass  [DECIDED 2026-12-08, Session 49]
+- **Every box earns its place:** the person page's STORY and FAMILY TREE tiles show their content (the goal and its bar, the little tree), a single's spouse frame shows the three best matches. Nothing there is an empty picture of a button.
+- **No old layouts on screen:** Old profile, Full card, Family card and Full file are gone; one way to see a thing.
+- **The breadcrumb is one line with 🌍▾:** same frame, same height, hidden on the world map, the middle folded into "…".
+- **Holdings cards** show what the holding is made of: the branch icons, lit when owned, and the co-founders seated.
+- **Popups read across the room:** small popups drawn up to 1.3× larger, nothing under 12 px; story popups are big posters whose choices rise in and lift, in the A–D colours; the front page is cream newsprint.

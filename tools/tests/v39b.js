@@ -29,8 +29,8 @@ await p.evaluate(id=>{openLocation(id);$('#modal [data-bs39b="monthly"]').click(
 /* 4. boxes and ➕ do things */
 r=await p.evaluate(id=>{openLocation(id);const u=$('#modal [data-ba39b^="up|"]');u.click();const up=!!$("#modal .up38m,#modal [data-ub38]");$("#modal").classList.remove("on");
 	openLocation(id);const c=$('#modal [data-ba39b^="crew|"]');let crew=null;if(c){c.click();crew=$("#modal").textContent.slice(0,60);}$("#modal").classList.remove("on");
-	openLocation(id);$('#modal [data-ba39b^="full|"]').click();const full=!$("#modal .bf39b")&&!!$("#modal .pop");$("#modal").classList.remove("on");return {up,crew,full};},ids.trap);
-console.log(JSON.stringify(r));ok(r.up,"⬆ opens the upgrade window");ok(r.crew!==null,"➕ New crew opens the crew window");ok(r.full,"📜 Full file opens the old file");
+	openLocation(id);const full=!$('#modal [data-ba39b^="full|"]');$("#modal").classList.remove("on");return {up,crew,full};},ids.trap);
+console.log(JSON.stringify(r));ok(r.up,"⬆ opens the upgrade window");ok(r.crew!==null,"➕ New crew opens the crew window");ok(r.full,"no 📜 Full file (v105: the owner removed it)");
 await p.evaluate(id=>{openLocation(id);$('#modal [data-ba39b^="up|"]').click();$("#alClose").click();},ids.trap);await p.waitForTimeout(200);
 r=await p.evaluate(()=>({back:!!$("#modal .bf39b")&&$("#modal").classList.contains("on")}));ok(r.back,"closing the upgrade window brings the file back (stack)");
 /* 5. the week: the inventory refreshes */

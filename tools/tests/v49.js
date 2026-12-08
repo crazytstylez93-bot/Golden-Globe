@@ -36,7 +36,7 @@ r=await p.evaluate(()=>{const k=Object.values(G.fam22.p).find(x=>age22(x)<12);pr
 r=await p.evaluate(()=>{prof24(W2.bribes[3].n);return !!$("#modal .pop.pf49");});ok(r,"an official gets the page");
 r=await p.evaluate(()=>{const P=W.people[0];G.known[P.id]=1;prof24(P.name);return !!$("#modal .pop.pf49");});ok(r,"a gang member gets the page");
 r=await p.evaluate(()=>{prof24("Luis Virelli");return !!$("#modal .pop.pf49");});ok(r,"Luis gets the page");
-r=await p.evaluate(()=>{$("#full49").click();return !!$("#modal .pop.pf40")&&!$("#modal .pop.pf49");});ok(r,"🗂️ Full card shows the v40 layout");await p.evaluate(()=>{OLD49=0;$("#modal").classList.remove("on");});
+r=await p.evaluate(()=>{const gone=!$("#full49");OLD49=1;prof24("Luis Virelli");return gone&&!!$("#modal .pop.pf40")&&!$("#modal .pop.pf49");});ok(r,"no 🗂️ Full card button (v105); OLD49 still shows the v40 layout");await p.evaluate(()=>{OLD49=0;$("#modal").classList.remove("on");});
 /* 7. the map window keeps the old profile */
 const [mw]=await Promise.all([ctx.waitForEvent('page'),p.evaluate(()=>openMapWindow())]);await mw.waitForFunction(()=>typeof G!=='undefined'&&G).catch(()=>{});await mw.waitForTimeout(800);
 r=await mw.evaluate(n=>{try{prof24(n);}catch(e){return "err "+e.message;}return !$("#modal .pop.pf49");},P0);ok(r===true,"the map window keeps the old profile");await mw.close();
