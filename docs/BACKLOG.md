@@ -155,3 +155,4 @@ One test per version in `tools/tests/` (`v63` … `v105`), plus the battery, `du
 - v104: `v104.js` (47 checks, also `H=1294`).
 - v105: `v105.js` (39 checks, also `H=1294`); `v39b`, `v40`, `v49`, `v104` brought in line.
 - v113: `v113.js` (43 checks, also `H=1294`); `v43c` (seven-step city plan), `v59` and `v78` (the opening's trap house passes two steps), `v70` (the first buying step), `v108` (diagnostics) brought in line. v112's dry run records a headline in its own key (`N.hl112`).
+- v113b: `v113.js` (55 checks, also `H=1294`); `v68` (the decision waits, nobody answers for us), `v79` and `v105` (diagnostics) brought in line.

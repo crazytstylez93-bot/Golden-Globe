@@ -150,6 +150,7 @@ About 188 popups open in `#modal` (two full-screen ones use their own layer: the
 |---|---|---|
 | Story event (the opening, quests, choices; kinds since v112) | `popup(o)` → `build112` | ART `.pop.story69.k112` |
 | A chapter poster (v113: the objective, four choices) / a city poster (s/7, THE PLAN NOW) | STORY `c113_<i>` / `citystep` → `popup` → `build112` | ART `.pop.story69.k112` |
+| Every story poster's flair (v113b: THE SCENE, a quote, ON THE STREET) | `popup` wrapper → `flair113b` | inside `.story`, `.fx113b` |
 | An alert / the reports list | `openAlert` / `v9AlertList` | AL |
 | Monthly briefing (one since v111b) | `briefOpen13` → `brief64` | 62 `b64` |
 | Needs you & reports | `more64` | 62 `m64` |

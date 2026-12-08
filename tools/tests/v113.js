@@ -94,6 +94,44 @@ R=await p.evaluate(()=>document.querySelector('.view.page.on, .view.on')?documen
 T(/San Diego/.test(R),'Missions › Master Plans shows the San Diego plan');
 await p.screenshot({path:'shots/v113_plans_'+H+'.png'});
 await p.evaluate(()=>manage("missions","The Path"));await wait(700);await p.screenshot({path:'shots/v113_path_'+H+'.png'});
+/* 10b. v113b: the flair on every poster, quests and the Don's decision without a clock, the Path card's HOW */
+const fx=async(id,arg)=>{await p.evaluate(([id,arg])=>{document.querySelectorAll('#rc112').forEach(x=>x.remove());$("#modal").classList.remove("on");storyBusy=false;storyShowNow(STORY.find(e=>e.id===id),arg);},[id,arg]);await wait(1200);
+	return p.evaluate(()=>{const P=$("#modal > .pop"),F=P&&P.querySelector(".fx113b");const r=F?F.getBoundingClientRect():null,pr=P?P.getBoundingClientRect():null;
+		return {on:!!F,sc:F?(F.querySelector(".sc113b")||{}).textContent||"":"",qt:F?(F.querySelector(".qt113b")||{}).textContent||"":"",rm:F?(F.querySelector(".rm113b")||{}).textContent||"":"",title:(P&&P.querySelector("h2,h3,.title")||{}).textContent||"",
+			fit:!!pr&&pr.bottom<=innerHeight+2&&pr.top>=-2,inS:!!(F&&F.closest(".story"))};});};
+R=await fx("c113_0",{});
+T(R.on&&R.sc.length>60&&/—/.test(R.qt)&&/ON THE STREET/.test(R.rm)&&R.inS,'the chapter poster has THE SCENE, a quote with its speaker and ON THE STREET on its left side');
+T(R.fit,'the chapter poster with its flair fits the view');
+await p.screenshot({path:'shots/v113b_ch_'+H+'.png'});
+R=await fx("citystep",{city:"San Diego",state:"California",step:3});
+T(R.on&&/San Diego/.test(R.rm+R.sc+R.qt),'a city poster tells of its own city: '+R.rm.slice(0,90));
+T(/The Lab by the Line/.test(R.title),'the border city\'s fourth step has its own name: '+R.title.trim().slice(0,60));
+await p.screenshot({path:'shots/v113b_city_'+H+'.png'});
+R=await fx("citystep",{city:"San Francisco",state:"California",step:3});
+T(/The Harbour Friends/.test(R.title)&&R.on,'the harbour city\'s fourth step too: '+R.title.trim().slice(0,60));
+R=await fx("renta",{});T(R.on&&R.qt.length>20,'a story of its own (the renta) has its scene and quote');
+await p.evaluate(()=>{document.querySelectorAll('#rc112').forEach(x=>x.remove());$("#modal").classList.remove("on");storyBusy=false;
+	popup({id:"q113b_test",title:"A quiet night on Slauson",when:fmtDate(Math.floor(G.t)),text:["Rain on the windows of the pizzeria.","Someone waits by the door."],choices:[{k:"a",tag:"A",t:"Let him in",d:"",fx:()=>{}},{k:"b",tag:"B",t:"Send him away",d:"",fx:()=>{}}]});});await wait(1200);
+R=await p.evaluate(()=>{const F=$("#modal .fx113b");return {on:!!F,sc:F?(F.querySelector(".sc113b")||{}).textContent||"":"",rm:F?(F.querySelector(".rm113b")||{}).textContent||"":""};});
+T(R.on&&R.sc.length>30&&R.rm.length>20,'a story with no lines of its own still gets a scene, a voice and a rumour');
+await p.screenshot({path:'shots/v113b_gen_'+H+'.png'});
+await p.evaluate(()=>{$("#modal").classList.remove("on");storyBusy=false;});
+/* quests: no deadline, nothing fails over 150 days */
+R=await p.evaluate(()=>{const q=G.q19&&G.q19.list?G.q19.list:[];const n0=Object.values(G.v93.q||{}).filter(x=>x.st==="failed").length;
+	const nm=(G.crew||[]).find(n=>alive93(n))||G.crew[0];const qq=start93({n:nm,who:"made"},Math.floor(G.t));const key=qq&&qq.key;
+	for(let i=0;i<150;i++){G.t+=1;dayTick(Math.floor(G.t));$("#modal").classList.remove("on");storyBusy=false;}
+	const t=G.v93.q[key]||{},all=Object.values(G.v93.q);return {due:t.due,st:t.st,miss:t.miss||0,dues:all.filter(x=>x.due!=null).length,failed:all.filter(x=>x.st==="failed").length-n0,q19:(Array.isArray(q)?q:[]).filter(x=>x.due!=null).length};});
+T(R.due==null&&R.st!=="failed"&&!R.miss,'a quest keeps no deadline and waits 150 days without failing ('+JSON.stringify(R)+')');
+T(R.dues===0&&R.failed===0,'no quest anywhere carries a date');
+/* the Don's decision waits */
+R=await p.evaluate(()=>{G.v68.cur=null;const c=ctx68();G.v68.cur={id:"feast",k:mk36(Math.floor(G.t)),d:Math.floor(G.t),c};const n=G.v68.hist.length;
+	for(let i=0;i<70;i++){G.t+=1;dayTick(Math.floor(G.t));$("#modal").classList.remove("on");storyBusy=false;}
+	const o={still:!!G.v68.cur&&G.v68.cur.id==="feast",n:G.v68.hist.length-n,tut:TUTOR["main|The Don's decision"]};G.v68.cur=null;return o;});
+T(R.still&&R.n===0,'the Don\'s decision is still waiting two months later; nobody answered it ('+R.n+' answered)');
+T(!/Consigliere answers|takes the last/i.test(R.tut)&&/waits/i.test(R.tut),'its ⓘ says it waits for you');
+/* the Path card's HOW */
+R=await p.evaluate(()=>{renderTop();const c=$("#path59");return c?(c.dataset.tip||c.getAttribute("data-tip")||""):"";});
+T(/^HOW:/.test(R),'the Path card\'s tip opens with HOW: '+R.slice(0,80));
 /* 11. the old save: the same chapter on the new road, nothing paid twice */
 const save=await p.evaluate(()=>{const g=JSON.parse(JSON.stringify(G));delete g.v113;g.lad=20;g.v59.paid=20;g.v78.pp={};for(let i=0;i<20;i++)g.v78.pp[i]=1;g.v78.due=[];
 	g.mp22.done={"la|0":5,"la|1":9,"la|3":12,"ca|0":20};g.v43c.mpPaid={"la|0":1,"la|1":1,"la|3":1,"ca|0":1};g.cityOps={"San Jose":{state:"California",step:5,inc:1000,pw:2}};

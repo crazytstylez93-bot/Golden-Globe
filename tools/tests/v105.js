@@ -45,7 +45,7 @@ const aud=()=>{const P=document.querySelector("#modal > .pop");if(!P)return null
 for(const [n,c] of [["the briefing","brief64()"],["MISSIONS","ms78()"],["the city page","cityPop90('Chicago')"],["the guards","guardPop87('Los Angeles')"],["the holding","holding35('vch')"]]){
 	await p.evaluate(c=>{const m=$("#modal");m.classList.remove("on");m.innerHTML="";eval(c);},c);await p.waitForTimeout(400);r=await p.evaluate(aud);
 	if(!r){T(false,n+" opens");continue;}T(!r.tiny.length,n+": no text under 12 px "+r.tiny.join(" | "));T(r.h<=H+1&&r.w<=2561&&r.sc<=4,n+": fits the view ("+Math.round(r.w)+"×"+Math.round(r.h)+", zoom "+r.z+")");}
-await p.evaluate(()=>{const m=$("#modal");m.classList.remove("on");m.innerHTML="";brief64();});await p.waitForTimeout(400);r=await p.evaluate(()=>parseFloat($("#modal > .pop").style.zoom)||1);T(r>1.1,"a small popup is drawn larger (zoom "+r+")");
+await p.evaluate(()=>{const m=$("#modal");m.classList.remove("on");m.innerHTML="";brief64();});await p.waitForTimeout(400);r=await p.evaluate(()=>{const P=$("#modal > .pop"),z=parseFloat(P.style.zoom)||1,R=P.getBoundingClientRect();return {z,w:R.width/z,h:R.height/z,busy:BUSY105,on:$("#modal").classList.contains("on")};});T(r.z>1.1,"a small popup is drawn larger "+JSON.stringify(r));
 await p.evaluate(()=>{const m=$("#modal");m.classList.remove("on");m.innerHTML="";});
 /* 6. a quest's choice is a poster too, every word filled */
 r=await p.evaluate(async()=>{qStart("Marco Virelli");const Q=Array.isArray(G.q19)?G.q19:Object.values(G.q19.q||G.q19);const q=Q.find(x=>x&&x.n==="Marco Virelli")||Q[Q.length-1];qChoice(q);await new Promise(r=>setTimeout(r,300));

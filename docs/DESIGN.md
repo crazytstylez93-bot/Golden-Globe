@@ -1058,3 +1058,5 @@ Four sub-tabs: Streets (one district at a time) · Who's Who (one roster) · Rel
 - **Seven steps a plan:** Los Angeles, La Cattedrale Ascends and every city. A city: Soft Entry · The First Corner · A Lieutenant on the Street · First Friends (a port: The Harbour Friends; the border: The Lab by the Line) · The Set Commander · The City Crown · X Belongs to Us. Its seven posters come one by one, each when the plan has done the step before.
 - **The kilos:** a common drug early (3 kg, 12 kg a month; picked per game), 40 kg of anything, then our own designer drug (10, 50, 200 kg a month) [PROPOSED].
 - **Stories wait:** nothing opens by itself; the candle waits. Stories that came on a date now wait for their chapter.
+- **v113b — the story's flair:** every poster's left side carries THE SCENE (italic, a paragraph of place), a quote with a gold rule and its speaker, and ON THE STREET (a bordeaux label, one rumour). Hand-written for chapters, city steps and named stories; by mood and kind for the rest.
+- **v113b — no dates:** quests have no deadline ("no deadline — when you are ready"); the Don's decision waits as long as it takes.
