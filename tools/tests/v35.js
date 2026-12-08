@@ -13,7 +13,7 @@ r=await p.evaluate(()=>({subs:SUBS.ops,first:SUBS.ops[0],piz:G.v35.br.piz,vch:!!
 console.log(JSON.stringify(r));/* v69: Catalogue is the first section of Business */ok(r.first==="Business"&&MERGE_FIRST==="Catalogue","Catalogue is the first Operations page");ok(r.piz.head==="Uncle Paolo Virelli"&&r.piz.mgr==="Marco Virelli","pizzerias: Paolo Head of Board, Marco manager");
 ok(r.vch&&!r.dmi&&!r.f[0]&&!r.f[1],"Virelli Cultural Holdings already on paper; the others not founded; co-founder seats vacant");ok(r.tut,"tutorial ⓘ on Catalogue, Holdings and Companies");
 /* 2. the catalogue */
-let t=await sec("Catalogue");r=await p.evaluate(()=>({folds:$$("#v-ops details.ct35").length,open:$$("#v-ops details.ct35[open]").length,boxes:$$("#v-ops [data-cb35]").length,all:SPECS.length}));
+/* v104: the Catalogue opens on cards; the old list stays behind ☰ */await p.evaluate(()=>{G.ui.cl104=1;});let t=await sec("Catalogue");r=await p.evaluate(()=>({folds:$$("#v-ops details.ct35").length,open:$$("#v-ops details.ct35[open]").length,boxes:$$("#v-ops [data-cb35]").length,all:SPECS.length}));
 ok(r.folds===7&&r.open===0&&r.boxes===r.all,"7 type folds, closed, "+r.boxes+" boxes");
 await p.evaluate(()=>{$$("#v-ops details.ct35").forEach(d=>d.open=true);});await p.screenshot({path:'shots/v35_catalogue.png'});
 r=await p.evaluate(()=>{G.ui.c35={q:"",f:"ok"};renderPage("ops");const n=$$("#v-ops [data-cb35]").length;G.ui.c35={q:"fedele",f:"all"};renderPage("ops");const q=$$("#v-ops [data-cb35]").map(x=>x.dataset.cb35);G.ui.c35={q:"",f:"all"};renderPage("ops");return {n,q};});

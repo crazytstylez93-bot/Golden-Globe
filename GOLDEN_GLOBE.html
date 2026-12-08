@@ -2076,7 +2076,7 @@ details.lb33.dd36>summary{grid-template-columns:44px minmax(150px,260px) 1fr min
 <script>
 /* ================= GOLDEN GLOBE — DATA ================= */
 "use strict";
-const BUILD_ID = "v103 (2026-12-08)";
+const BUILD_ID = "v104 (2026-12-08)";
 
 /* ---------- products (US DISTRIBUTION TAB / PRODUCTION INFO) ---------- */
 const PRODUCTS = [
@@ -31213,6 +31213,148 @@ function rail103(){["rep","proj","dossier"].forEach(t=>$$(`#tabs button[data-tab
 TUTOR["main|The tabs (v103)"]="Since v103 the tabs are regrouped. Missions: The Path · Jobs · Quests (with Contracts) · Expansion · Records. Operations › Business holds Open Projects; The Flow holds Prices. Logistics: Network · Fleet Shop · Runs · Routes. Family & Crew › Recruiting: Recruit (The List and Prison List as chips), MUSCLE, EXPERTS, Poaching; People = Roster + Wall. Finances › Law: Bribes & Law (the payroll and the officials), Risk & Heat, Arrangements, Ledgers. Codex starts with Start here; the Press Room is in Codex › Story; search with 🔍. Old names still open the right page.";
 (function boot103(){const go=()=>{try{if(typeof G==="undefined"||!G||!document.body||!$("#tabs"))return setTimeout(go,300);rmApply103();rail103();}catch(e){console.warn("v103 boot",e);}};setTimeout(go,350);})();
 /* ===== end v103 ===== */
+/* ===== v104: the pages (the owner's brief "the user-friendly pass", Session 48) — the map's breadcrumb, START HERE and the locked places'
+   card, the Path's stamps fade, Jobs opens on Can do now, the Circle's GO box and its dimmed icon, the Catalogue in big cards with BUY and the
+   Path step, Routes with one STAGES drop-down, Recruit's locked sources folded, the tree opens on Luis, Nonna's match in Needs you, the
+   Organigram with the 🪑 only, the ranking cards (opinion, wants, gives, PROFILE), The Books' cards in 📊 NUMBERS ===== */
+const V104={startSteps:5,tz:.9,cnCh:50,hover:350,pin:3000};
+/* ---------- 1. the map: the breadcrumb beside 🌍 ---------- */
+function crumbs104(){const u=G.ui,l=u.level,out=[["🌍 World",0]];if(l==="world")return out;
+	const k=u.selCont||"na";out.push([CNAME21[k]||k,1]);if(l==="cont")return out;
+	if(l==="ctry"||l==="prov"){out.push([u.selCtry23||"—",2]);if(l==="prov"&&u.selProv23)out.push([u.selProv23,3]);return out;}
+	out.push(["United States",2]);if(l==="usa")return out;out.push([u.selState||"California",3]);if(l==="state")return out;
+	if(l==="sd"){out.push(["San Diego",4]);return out;}if(l==="city"){out.push(["Los Angeles",4]);const d=u.sel&&DISTRICTS.find(x=>x.id===u.sel);if(d)out.push([d.n,5]);}return out;}
+function crumb104(){if(!G||!G.ui)return;const host=$("#oval47")||(MAPWIN?$("#mapbox"):null);if(!host)return;let b=$("#bc104");if(b&&b.parentNode!==host){host.appendChild(b);b.classList.toggle("mw104",host.id==="mapbox");}
+	if(!b){b=document.createElement("div");b.id="bc104";host.appendChild(b);
+		b.addEventListener("click",e=>{const x=e.target.closest("[data-bc104]");if(!x)return;e.stopPropagation();try{ladGo53(+x.dataset.bc104);}catch(er){console.warn("v104",er);}});
+		if(!$("#oval47"))b.classList.add("mw104");}
+	const L=crumbs104();b.innerHTML=L.map((c,i)=>i===L.length-1?`<b>${esc(c[0])}</b>`:`<button data-bc104="${c[1]}">${esc(c[0])}</button><i>›</i>`).join("");}
+/* ---------- 2. the map: START HERE · Los Angeles, a pulsing seal until the first five steps of the Path are done ---------- */
+function start104(){const s=$("#map2");if(!s||!G)return;s.querySelectorAll(".st104").forEach(x=>x.remove());const l=G.ui.level;
+	if((G.lad||0)>=V104.startSteps||!["world","cont","usa","state"].includes(l))return;let p=null;
+	if(l==="world"||l==="cont")p=proj(-118.24,34.05);else if(l==="usa"){try{p=pos28({prov:"California"});}catch(e){}}
+	else{if(G.ui.selState!=="California")return;const e=s.querySelector(".ct21.la");if(e){try{const b=e.getBBox();p=[b.x+b.width/2,b.y+b.height/2];}catch(x){}}}
+	if(!p)return;const vb=(s.getAttribute("viewBox")||"0 0 960 500").split(/\s+/).map(Number),w=vb[2]||960,r=w*.011,f=w*.0125;
+	const g=document.createElementNS(NS,"g");g.setAttribute("class","st104");g.setAttribute("data-st104","1");
+	g.innerHTML=`<circle class="pu104" cx="${p[0]}" cy="${p[1]}" r="${r*1.9}"/><circle class="dt104" cx="${p[0]}" cy="${p[1]}" r="${r}"/><text x="${p[0]+r*2.4}" y="${p[1]+f*.35}" font-size="${f}">START HERE · Los Angeles</text>`;
+	s.appendChild(g);}
+document.addEventListener("click",e=>{const g=e.target.closest&&e.target.closest("#map2 [data-st104]");if(!g)return;e.stopPropagation();e.preventDefault();try{go23("city");}catch(er){console.warn("v104",er);}},true);
+/* ---------- 3. the map: a locked place shows what it takes on hover; it sticks after 3 s (✕, Esc or a click elsewhere closes it) ---------- */
+let HV104={k:"",t:0,p:0,pin:0};
+function unhover104(force){if(HV104.pin&&!force)return;clearTimeout(HV104.t);clearTimeout(HV104.p);HV104={k:"",t:0,p:0,pin:0};const s=$("#seal53");if(s){s.classList.remove("on","gs90","pn104");}}
+function hover104(e){if(!G||G.ui.tab!=="map"&&!MAPWIN)return;const L=lockOf90(e.target);if(!L||!L[1]){if(HV104.k&&!HV104.pin)unhover104();return;}const k=L[0]+"|"+L[1];if(k===HV104.k)return;
+	if(HV104.pin)return;clearTimeout(HV104.t);clearTimeout(HV104.p);HV104.k=k;const x=e.clientX,y=e.clientY;
+	HV104.t=setTimeout(()=>{try{gapSeal90(x,y,L[0],L[1]);clearTimeout(GS90);const s=$("#seal53");if(s)s.dataset.hv104=k;
+		HV104.p=setTimeout(()=>{const s2=$("#seal53");if(!s2||HV104.k!==k)return;HV104.pin=1;s2.classList.add("pn104");if(!s2.querySelector(".x104"))s2.insertAdjacentHTML("afterbegin",`<button class="x104" data-x104>✕</button>`);},V104.pin);}catch(er){console.warn("v104",er);}},V104.hover);}
+function initMap104(){const box=$("#mapbox");if(!box||initMap104.d)return;initMap104.d=1;box.addEventListener("mouseover",hover104);box.addEventListener("mouseleave",()=>unhover104());
+	document.addEventListener("click",e=>{if(!HV104.pin)return;if(e.target.closest&&e.target.closest("[data-x104]")){unhover104(1);return;}if(!(e.target.closest&&e.target.closest("#seal53")))unhover104(1);},true);
+	document.addEventListener("keydown",e=>{if(e.key==="Escape"&&HV104.pin)unhover104(1);});}
+{const _d=drawLevel;drawLevel=function(){const r=_d.apply(this,arguments);try{crumb104();start104();}catch(e){console.warn("v104",e);}return r;};}
+{const _s=setLevel;setLevel=function(){const r=_s.apply(this,arguments);try{crumb104();}catch(e){}return r;};}
+{const _p=renderPanel;renderPanel=function(){const r=_p.apply(this,arguments);try{crumb104();}catch(e){}return r;};}
+
+/* ---------- 4. Missions: the Path's stamps fade after 1.5 s (CSS); Jobs opens on Can do now, grouped by organisation ---------- */
+function cnOn104(k){const u=ui94(k);return u.cn104!==0;}
+function can104(T){try{const S=stat94(T);return !S.lk.length&&S.ch>V104.cnCh;}catch(e){return false;}}
+function grp104(T){try{return T.raid?(org94(T).n||""):T.jail99||T.type==="jail"?(T.city||"LA"):(HT92[T.type]||{n:""}).n;}catch(e){return "";}}
+let GP104=new Map();
+{const _l=list94;list94=function(k){const L=_l.apply(this,arguments);return cnOn104(k)?L.filter(can104):L;};}
+{const _s=sort94;sort94=function(k,L){const R=_s.apply(this,arguments);if(!cnOn104(k))return R;const o=new Map();R.forEach(T=>{const g=grp104(T);if(!o.has(g))o.set(g,o.size);});
+	R.sort((a,b)=>o.get(grp104(a))-o.get(grp104(b)));GP104=new Map();let i=-1,last=null;R.forEach(T=>{const g=grp104(T);if(g!==last){i++;last=g;}GP104.set(T.id,{g,i,first:GP104.size===0||[...GP104.values()].pop().g!==g});});return R;};}
+{const _r=row94;row94=function(k,T){let h=_r.apply(this,arguments);if(!cnOn104(k))return h;const G4=GP104.get(T.id);if(!G4)return h;
+	return h.replace('class="rw94 ',`class="rw94 gp104 g${G4.i%2} ${G4.first?"gf104":""} `).replace("<b>",G4.first?`<small class="gn104">${esc(G4.g)}</small><b>`:"<b>");};}
+{const _lf=left94;left94=function(k){const on=cnOn104(k);let h=_lf.apply(this,arguments);
+	const n=(()=>{const u=ui94(k),was=u.cn104;u.cn104=1;let c=0;try{c=list94(k).length;}catch(e){}u.cn104=was;return c;})();
+	const chip=`<button class="cn104 ${on?"on":""}" data-cn104 data-tip="Can do now: within our Underworld name and better than a ${V104.cnCh}% chance, grouped by organisation. Click again for every target.">✅ Can do now <em>${n}</em></button>`;
+	h=h.replace('<div class="fs94">','<div class="fs94">'+chip);
+	if(on&&!n)h=h.replace('<div class="tr94">',`<div class="tr94"><div class="nc104"><b>Nothing at better than ${V104.cnCh}% yet.</b><span>Scout, fill the crew or grow the Underworld name — or look at every target.</span><button class="buy g" data-cn104>SHOW EVERY TARGET</button></div>`);
+	return h;};}
+{const _b=bind94;bind94=function(k){const r=_b.apply(this,arguments);try{$$("#v-missions [data-cn104]").forEach(b=>b.onclick=()=>{const u=ui94(k);u.cn104=cnOn104(k)?0:1;u.pg96=0;rd92();});}catch(e){}return r;};}
+
+/* ---------- 5. the Circle: an empty page is one GO box that opens the popup right there; the rail icon is dimmed until the Circle is useful ---------- */
+function useful104(){try{const V=G.v46||{};return (V.pr||[]).length>0||(G.prisoners||[]).length>0||(Array.isArray(V.ch)?V.ch.some(c=>!c.done&&!c.v):0)||places46().length>0||(G.made||[]).length>0;}catch(e){return true;}}
+function dimCircle104(){const u=useful104();$$('#tabs button[data-tab="circle"]').forEach(b=>{b.classList.toggle("dim104",!u);if(!u)b.dataset.tip="The Circle opens when we have a back room (a trap or safe house), a prisoner, a charge or a made man.";else if(b.dataset.tip&&/^The Circle opens/.test(b.dataset.tip))delete b.dataset.tip;});}
+function circle104(){if(MAPWIN||G.ui.tab!=="circle")return;const v=$("#v-circle");if(!v)return;const a=v.querySelector(".add69");v.classList.toggle("e104",!!a&&!(G.prisoners||[]).length);
+	if(a&&sec69("circle")==="Cells"){const b=a.querySelector("button");if(b&&!b.dataset.v104){b.dataset.v104=1;b.textContent="GO — A BACK ROOM";b.onclick=e=>{e.stopPropagation();kindPop104("trap");};}}}
+{const _d=dayTick;dayTick=function(){const r=_d.apply(this,arguments);try{if(!MAPWIN||window.PAR75)dimCircle104();}catch(e){}return r;};}
+
+/* ---------- 6. Operations › Catalogue: big cards (icon, owned, the cheapest building, BUY); BUY lists the kind's buildings, then the buy window ---------- */
+function cost104(S){if(!S.estate)return S.prop+S.setup;const v=Object.values(ESTATE_BY[S.estate]||{}).filter(Boolean).map(t=>Math.round((t[0]+t[1])/2/1000)*1000);return v.length?Math.min(...v):S.prop+S.setup;}
+function cheap104(k){const L=SPECS.filter(S=>S.k===k);if(!L.length)return null;return L.map(S=>({S,p:cost104(S)})).sort((a,b)=>a.p-b.p)[0];}
+function mine104(k){return (G.own||[]).filter(o=>o.k===k).length+(k==="front"?familyCos22().length:0);}
+const NEED104=[[/safe house/i,"safe"],[/trap house/i,"trap"],[/front/i,"front"],[/\bHQ\b/i,"hq"],[/warehouse/i,"wh"],[/\blab/i,"lab"],[/plantation|farm/i,"farm"]];
+function need104(){const S=new Set();try{const c=cur59();if(!c)return S;const t=c.S.g[0];NEED104.forEach(([re,k])=>{if(re.test(t))S.add(k);});}catch(e){}return S;}
+function catPage104(){if(G.ui.cl104)return catPage35().replace("</h2>",`</h2>`)+`<button class="btn gold bk104" data-cl104="0">◀ BACK TO THE CARDS</button>`;
+	const need=need104(),own=(G.own||[]).length+familyCos22().length;
+	let h=head10("ops","Operations","The catalogue: every kind of building you can own. BUY shows that kind's buildings; pick one and the buy window opens (where, the crew, a leader, security).");
+	h+=sum10([card10("📚","Building types",SPECS.length),card10("🏢","You own",own),card10("💵","Cash",money(clean()+G.dirty))]);
+	h+=`<div class="v9filt"><button class="btn ghost" data-cl104="1">☰ Every type in a list</button></div><div class="cg104">`;
+	h+=KORD35.map(([k,ic,n,what])=>{const c=cheap104(k),m=mine104(k),L=SPECS.filter(S=>S.k===k),pt=need.has(k);
+		return `<div class="kc104 ${pt?"pt104":""}" data-kc104="${k}">${pt?`<span class="pm104" data-tip="The Path's step right now needs one of these.">🎯 PATH STEP</span>`:""}<i class="ki104">${ic}</i><b class="kt104">${esc(n)}</b><span class="kw104">${esc(what)}</span>
+			<div class="kn104"><span><u>${m}</u> owned</span><span><u>${L.length}</u> types</span></div><div class="kp104">${c?`from <b>${money(c.p)}</b> · ${esc(c.S.n)}`:"—"}</div><button class="buy g" data-kb104="${k}">BUY ›</button></div>`;}).join("");
+	return h+`</div>`;}
+function catBind104(){if(G.ui.cl104){catBind35();}$$("#v-ops [data-cl104]").forEach(b=>b.onclick=()=>{G.ui.cl104=b.dataset.cl104==="1"?1:0;renderPage("ops");});
+	$$("#v-ops [data-kb104]").forEach(b=>b.onclick=e=>{e.stopPropagation();kindPop104(b.dataset.kb104);});$$("#v-ops [data-kc104]").forEach(c=>c.onclick=()=>kindPop104(c.dataset.kc104));}
+function kindPop104(k){const K=KORD35.find(x=>x[0]===k);if(!K)return;const L=SPECS.filter(S=>S.k===k).sort((a,b)=>cost104(a)-cost104(b));
+	const body=`<div class="kg104">${L.map(S=>{const [c,t]=status35(S),n2=lcOwned45(S.id),mo=S.estate?null:specMonthly(S,{w:2,t:[]});
+		return `<button class="kb104 ${c}" data-kp104="${S.id}"><span class="ki104">${S.ic}</span><b>${esc(S.n)}</b>${S.s?`<em class="pill">${SIZE35[S.s]}</em>`:""}<span>💲 ${priceTxt35(S)}</span><span>📉 ${mo?money(mo.cost)+" a month":"by the area"}</span>${S.rev?`<span>📈 ${money(S.rev)} a month</span>`:""}<i class="${c}">${esc(t)}</i>${n2?`<u>🏢 ${n2} owned</u>`:""}<strong>BUY ›</strong></button>`;}).join("")}</div>`;
+	pop62("kind104",{ic:K[1],kick:"BUY · "+K[2].toUpperCase(),title:K[2],body,w:1240,cls:"kd104"});
+	$$("#modal [data-kp104]").forEach(b=>b.onclick=()=>{try{buy35(b.dataset.kp104);}catch(e){console.warn("v104",e);}});}
+extPage26("ops","Catalogue",catPage104,catBind104);
+
+/* ---------- 7. Logistics › Routes: STAGES is one drop-down; an empty stage shrinks to its title; the stages with stock grow ---------- */
+function routes104(){const v=$("#v-logistics");if(!v||sec69("logistics")!=="Distribution")return;const C=[...v.querySelectorAll('button[data-df^="s|"]')];
+	if(C.length&&!v.querySelector("[data-st104s]")){const F=G.ui.df||{off:{}},on=C.filter(b=>!(F.off||{})[b.dataset.df.slice(2)]),cur=on.length===C.length?"all":on.length===1?on[0].dataset.df.slice(2):"some";
+		C.forEach(b=>b.classList.add("h104"));const s=document.createElement("select");s.dataset.st104s=1;s.className="ss104";
+		s.innerHTML=`<option value="all" ${cur==="all"?"selected":""}>All stages</option>${cur==="some"?`<option value="some" selected>Some stages</option>`:""}${C.map(b=>{const k=b.dataset.df.slice(2);return `<option value="${k}" ${cur===k?"selected":""}>Only ${esc(b.textContent.trim())}</option>`;}).join("")}`;
+		C[C.length-1].after(s);s.onchange=()=>{const F2=G.ui.df;F2.off=F2.off||{};C.forEach(b=>{const k=b.dataset.df.slice(2);F2.off[k]=s.value==="all"||s.value===k?0:1;});renderPage("logistics");};}
+	const f=v.querySelector(".v9flow");if(f){f.classList.add("v104");f.querySelectorAll(":scope > .v9col").forEach(c=>{const e=c.querySelector(".v9empty"),full=c.children.length>2||!e;c.classList.toggle("e104",!full);if(!full&&e)c.dataset.tip=e.textContent.trim();});}}
+
+/* ---------- 8. Recruit: the open sources first, the locked ones folded into one "N locked ▸" tile ---------- */
+function recFold104(){const a=$("#v-crew .rs77");if(!a)return;const L=[...a.querySelectorAll(".st77.lk")];let t=a.querySelector("[data-rl104]");if(!L.length){if(t)t.remove();return;}
+	const op=!!G.ui.rl104;L.forEach(b=>b.classList.toggle("h104",!op));if(!t){t=document.createElement("button");t.className="st77 lk104";t.dataset.rl104=1;t.onclick=e=>{e.stopPropagation();G.ui.rl104=G.ui.rl104?0:1;recFold104();};}
+	(op?L[L.length-1]:L[0]).before(t);if(op)L[L.length-1].after(t);t.innerHTML=op?`<i>🔒</i><b>Hide the ${L.length} locked</b><u>▴</u>`:`<i>🔒</i><b>${L.length} locked — what opens them</b><u>▸</u>`;}
+
+/* ---------- 9. the family tree opens on Luis's generation at a readable size; ⤢ FIT is one click away ---------- */
+let TR104=0;
+function tree104(){if(!TR104||G.ui.tab!=="crew")return;const w=$("#v-crew .fy53"),zv=w&&w.querySelector(".zv53");if(!zv)return;TR104=0;G.ui.fz53=V104.tz;try{zApply53(w);}catch(e){}
+	const zc=w.querySelector(".zc53"),el=[...zc.querySelectorAll("b,span,div")].find(x=>!x.children.length&&/Luis Virelli/.test(x.textContent)),card=el&&(el.closest(".pc22,.pcd22,[data-p24],[data-fm22],li>div")||el);if(!card)return;
+	const R=card.getBoundingClientRect(),Z=zv.getBoundingClientRect(),zm=parseFloat(getComputedStyle(document.querySelector("#v-crew")).zoom)||1;
+	zv.scrollLeft+=((R.left+R.width/2)-(Z.left+Z.width/2))/zm;zv.scrollTop+=((R.top+R.height/2)-(Z.top+Z.height/2))/zm;SC101={l:zv.scrollLeft,t:zv.scrollTop,z:G.ui.fz53};}
+
+/* ---------- 10. Nonna's matchmaker: from a banner on the pages into Needs you ---------- */
+{const _n=needsAll64;needsAll64=function(){const L=_n.apply(this,arguments);try{const V=G.v44,M=V&&V.mm;if(M&&M.st==="open"&&V.mmBy&&!L.some(x=>x.id==="mm104"))
+	L.push({id:"mm104",ic:"👵",lv:"wat",u:55,t:"Nonna has a match",s:`${short22(V.mmBy)} thinks ${short22(M.a)} and ${short22(M.b)} would do well (${M.fit}%). Accept and they court; not now and she waits.`,go:["mm104"]});}catch(e){}return L;};}
+{const _g=go64;go64=function(x){if(x&&x.go&&x.go[0]==="mm104"){$("#modal").classList.remove("on");mmPop104();return;}return _g.apply(this,arguments);};}
+function mmPop104(){const c=mmCard44();if(!c){toast("Nonna has nobody in mind right now.");return;}const V=G.v44,M=V.mm;
+	pop62("mm104",{ic:"👵",kick:"NONNA'S MATCHMAKING",title:short22(M.a)+" and "+short22(M.b),body:c,w:980,cls:"mp104"});
+	$$("#modal [data-mm44]").forEach(b=>b.onclick=()=>{$("#modal").classList.remove("on");try{do44("mm",b.dataset.mm44==="1");}catch(e){console.warn("v104",e);}try{NC64.k="";renderAlerts();}catch(e){}});}
+try{V102.word.mm104="A match";}catch(e){}
+
+/* ---------- 11. the ranking cards: names on two lines, PROFILE, the opinion bar, what they want from us and what they can give ---------- */
+function want104(o,rel){const k=o.fac||(o.cr?o.id:null);if(rel!=null&&rel<=-50)return "a sit-down and a gift before anything else";
+	if(o.kind==="syn"||o.kind==="broker")return rel!=null&&rel>=15?"bigger orders — they give a better price":"a buyer who pays on time";if(o.kind==="biker")return "paid runs on their roads, nobody on their turf";
+	try{if(k&&buys25(k))return "product for their corners";}catch(e){}return "their corners left alone — a cut if we sell near them";}
+function give104(o){const k=o.fac||(o.cr?o.id:null);try{if(o.kind==="syn"||o.kind==="broker"){const s=o.kind==="syn"&&FAC[o.id]?synGoods(o.id):((CR25[o.id]||{}).sells||SELLS25[k]||[]);return s.length?s.map(p=>(PRODUCTS.find(x=>x.id===p)||{n:p}).n).join(", ")+" by the kilo":"a supply line, once they trust us";}}catch(e){}
+	if(o.kind==="biker")return "rides on their roads (Logistics › Runs › Contractors)";try{if(k&&buys25(k))return "a market for our product, and muscle";}catch(e){}return "muscle, a few corners, word from the street";}
+{const _c=card82;card82=function(r,max,cat){let h=_c.apply(this,arguments);if(r.us)return h;try{const o=r.o,rel=r.rel;
+	h=h.replace(/<div class="rr82 x1"><span>MOVES<\/span>[\s\S]*?<\/div>/,"").replace(/<div class="rr82 x1"><span>TRADE<\/span>[\s\S]*?<\/div>/,"").replace(/<div class="rr82 x2"><span>BUYS FROM<\/span>[\s\S]*?<\/div>/,"");
+	const add=`<div class="op104">${op62(rel==null?0:rel,rel==null?"No dealings yet":"Their opinion of us: "+(rel>0?"+":"")+Math.round(rel))}</div><div class="rr82 x1 w104" data-tip="${esc("What they want from us: "+want104(o,rel))}"><span>WANTS</span><b>${esc(want104(o,rel))}</b></div><div class="rr82 x1 g104" data-tip="${esc("What they can give us: "+give104(o))}"><span>GIVES</span><b>${esc(give104(o))}</b></div>`;
+	h=h.replace(/(<div class="pb82">[\s\S]*?<\/div>)/,"$1"+add).replace("OPEN PROFILE ›","PROFILE ›");}catch(e){console.warn("v104",e);}return h;};}
+
+/* ---------- 12. The Books: the month's cards go into 📊 NUMBERS ---------- */
+function books104(){const v=$("#v-fin");if(!v||sec69("fin")!=="The Books")return;const np=v.querySelector(".np77");if(!np)return;
+	[".as36",".ab36"].forEach(s=>{const e=v.querySelector(":scope > "+s);if(e)np.appendChild(e);});}
+
+/* ---------- the passes ---------- */
+{const _m=manage;manage=function(tab){if(tab==="crew")TR104=1;return _m.apply(this,arguments);};}
+{const _s=showTab;showTab=function(id){if(id==="crew"&&G&&G.ui&&G.ui.tab!=="crew")TR104=1;const r=_s.apply(this,arguments);try{dimCircle104();if(id==="map")crumb104();}catch(e){}return r;};}
+{const _r=renderPage;renderPage=function(t){const r=_r.apply(this,arguments);if(MAPWIN)return r;try{if(t==="circle")circle104();else if(t==="logistics")routes104();else if(t==="crew"){recFold104();tree104();}else if(t==="fin")books104();}catch(e){console.warn("v104",e);}return r;};}
+{const _f=fit71;fit71=function(t){const r=_f.apply(this,arguments);if(MAPWIN)return r;try{if(G.ui.tab==="crew")recFold104();else if(G.ui.tab==="logistics")routes104();}catch(e){}return r;};}
+TUTOR["main|The pages (v104)"]="The map has a breadcrumb beside 🌍 (click a step to go back up) and a pulsing START HERE seal on Los Angeles until the first five steps of the Path are done; hover a locked place to see what it takes (the card stays after 3 seconds). Missions › Jobs opens on ✅ Can do now: the targets within our Underworld name at better than 50%, grouped by organisation. The Catalogue shows one big card per kind of building with BUY and a gold PATH STEP mark. Nonna's matches come to Needs you.";
+function boot104(){try{initMap104();crumb104();dimCircle104();}catch(e){console.warn("v104",e);}}
+setTimeout(boot104,0);
+/* ===== end v104 ===== */
 
 
 
@@ -33913,6 +34055,81 @@ body.v47 .view.page .lc-header .sec102 .sc103{font:600 14px var(--serif,Georgia)
 .tu103 .tx103p{font-size:16px;line-height:1.5}
 body.rm103 *,body.rm103 *::before,body.rm103 *::after{animation:none!important;transition:none!important}
 /* end v103 css */
+/* v104: the pages — the breadcrumb, START HERE, the locked card, stamps that fade, Can do now, the Circle's GO box, the Catalogue's cards, Routes, Recruit, the tree, Nonna, the Organigram, the ranking cards, The Books */
+#oval47{display:flex;align-items:center;gap:10px}
+#bc104{display:flex;align-items:center;gap:6px;padding:4px 12px;border:1px solid #c9a24a88;border-radius:4px;background:#120d08e6;font:15px Georgia,serif;color:#e8d6a8;white-space:nowrap;pointer-events:auto}
+#bc104 button{all:unset;cursor:pointer;color:#c9a24a;padding:2px 4px;border-radius:3px}#bc104 button:hover{background:#c9a24a33;color:#f6e3b0}
+#bc104 i{font-style:normal;color:#8a7650}#bc104 b{color:#f6e3b0;font-weight:700}
+#bc104.mw104{position:absolute;left:12px;top:12px;z-index:30}
+body.v47:not(.map47) #bc104{display:none}
+#map2 .st104{cursor:pointer}
+#map2 .st104 .dt104{fill:#e2c271;stroke:#5a1414;stroke-width:.4}
+#map2 .st104 .pu104{fill:none;stroke:#f6d98a;stroke-width:.6;transform-box:fill-box;transform-origin:center;animation:pu104 1.6s ease-out infinite}
+#map2 .st104 text{fill:#f6e3b0;font-family:Georgia,serif;font-weight:700;letter-spacing:.06em;paint-order:stroke;stroke:#140c07;stroke-width:.35}
+@keyframes pu104{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.8);opacity:0}}
+#seal53.pn104{pointer-events:auto;box-shadow:0 0 0 2px #e2c271,0 10px 30px #000c}
+#seal53 .x104{position:absolute;right:8px;top:6px;background:none;border:0;color:#e8d6a8;font-size:18px;cursor:pointer}
+/* the Path's stamps: beside the step, gone after 1.5 s */
+.w59 .stp59{position:relative;padding-right:150px}
+.stamp59{animation:sf104 .5s ease-in 1.5s forwards}
+@keyframes sf104{to{opacity:0;transform:rotate(-8deg) scale(.9)}}
+#fx68 .st68{top:18%}
+/* Can do now */
+.fs94 .cn104{border-color:#6fbf8a!important;color:#b8e6c4!important}.fs94 .cn104.on{background:#2c4a32!important;color:#eaffef!important}
+.fs94 .cn104 em{font-style:normal;margin-left:6px;padding:0 6px;border-radius:8px;background:#0006}
+.rw94.gp104.g1{background:linear-gradient(90deg,#c9a24a14,transparent 60%)}.rw94.gp104.gf104{border-top:2px solid #c9a24a66}
+.rw94 .gn104{display:block;font:700 11px Georgia,serif;letter-spacing:.12em;color:#c9a24a;text-transform:uppercase}
+.nc104{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:18px;border:1px dashed #c9a24a66;border-radius:6px;margin:8px;color:#e8d6a8}
+.nc104 b{font:700 18px Georgia,serif}
+/* the Circle's GO box */
+#v-circle.e104 > :not(.lc-header):not(.tb77):not(.add69){display:none!important}
+#v-circle.e104 .add69{margin:80px auto 0;max-width:820px;padding:44px;transform:scale(1.15)}
+#tabs button.dim104{opacity:.42;filter:grayscale(.85)}#tabs button.dim104:hover{opacity:.8}
+/* the Catalogue's cards */
+.cg104{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:14px}
+.kc104{position:relative;display:flex;flex-direction:column;gap:8px;padding:22px 22px 18px;border:2px solid #c9a24a55;border-radius:10px;background:linear-gradient(160deg,#2a1d12,#150e08);cursor:pointer;min-height:260px}
+.kc104:hover{border-color:#e2c271;box-shadow:0 6px 24px #0009}
+.kc104.pt104{border-color:#e2c271;box-shadow:0 0 0 3px #e2c27155,0 8px 28px #e2c27122}
+.kc104 .pm104{position:absolute;right:14px;top:12px;padding:3px 10px;border-radius:12px;background:#e2c271;color:#1a1008;font:800 12px Georgia,serif;letter-spacing:.1em}
+.kc104 .ki104{font-size:54px;font-style:normal;line-height:1}.kc104 .kt104{font:700 26px Georgia,serif;color:#f6e3b0}
+.kc104 .kw104{font:15px Georgia,serif;color:#cdb98a;min-height:40px}
+.kc104 .kn104{display:flex;gap:18px;font:15px Georgia,serif;color:#e8d6a8}.kc104 .kn104 u{text-decoration:none;font:700 22px Georgia,serif;color:#f6e3b0;margin-right:4px}
+.kc104 .kp104{font:15px Georgia,serif;color:#cdb98a}.kc104 .kp104 b{color:#b4e2a0}
+.kc104 .buy{margin-top:auto;align-self:stretch;font-size:16px;padding:10px}
+.bk104{margin-top:12px}
+.kg104{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kb104{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;padding:14px;border:1px solid #c9a24a55;border-radius:8px;background:#1c130b;cursor:pointer;color:#e8d6a8;font:14px Georgia,serif}
+.kb104:hover{border-color:#e2c271}.kb104 .ki104{font-size:30px}.kb104 b{font:700 17px Georgia,serif;color:#f6e3b0}
+.kb104 i{font-style:normal;font-size:13px}.kb104 i.ok{color:#9fd39a}.kb104 i.no{color:#e98b80}.kb104 u{text-decoration:none;color:#c9a24a}
+.kb104 strong{margin-top:6px;align-self:flex-end;padding:4px 14px;border-radius:4px;background:#c9a24a;color:#1a1008;font-size:13px;letter-spacing:.1em}
+.kb104.no strong{background:#5a3a30;color:#e8c8b8}
+/* Routes */
+.h104{display:none!important}
+.ss104{margin-left:6px;padding:4px 8px;background:#1c130b;color:#e8d6a8;border:1px solid #c9a24a88;border-radius:4px;font:15px Georgia,serif}
+.v9flow.v104{display:flex;gap:30px}
+.v9flow.v104 > .v9col{flex:1 1 0;min-width:0}
+.v9flow.v104 > .v9col.e104{flex:0 0 150px;opacity:.62}.v9flow.v104 > .v9col.e104 .v9empty{display:none}
+.v9flow.v104 > .v9col:not(.e104) > :not(h4){font-size:1.12em}
+/* Recruit */
+.rs77 .lk104{border-style:dashed!important;opacity:.85}
+/* Nonna moved to Needs you */
+.view.page .mm44{display:none!important}
+.p62.mp104 .mm44{display:flex!important;margin:0}
+/* the Organigram: the 🪑 only */
+#v-crew .ry45b select:has(+ .pk99){display:none!important}
+#v-crew .ry45b .pk99{display:block;width:100%;margin-top:4px;padding:4px 0;font-size:15px;border:1px solid #c9a24a99;border-radius:4px;background:#2a1d12;color:#f6e3b0;cursor:pointer}
+#v-crew .ry45b .pk99::after{content:" PICK";font:700 12px Georgia,serif;letter-spacing:.12em}
+/* the ranking cards */
+.rc82 .tx82 b{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:clip;line-height:1.15}
+.rc82 .op104{margin:6px 0 2px}.rc82 .op104 .op62{margin:0}.rc82 .op104 .opl62{font-size:10px}
+.rc82 .w104 b{color:#f0c98a}.rc82 .g104 b{color:#b4e2a0}
+.rc82 .w104 b,.rc82 .g104 b{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}.rc82 .op104 .opl62{display:none}.rc82 .op104{margin:4px 0 0}
+#v-under .rc82 .op104 .opl62{display:none!important}
+/* v104: a dense grid (many cards) keeps the opinion in its COOL / WARM chip; the bar would push the buttons out */
+.rg82.w2 .op104,.rg82.r0 .op104,.rg82.r1 .op104,.rg82.r2 .op104{display:none}
+@media (prefers-reduced-motion:reduce){#map2 .st104 .pu104,.stamp59{animation:none}}
+body.rm103 #map2 .st104 .pu104{animation:none;opacity:.6}
+/* end v104 css */
 
 
 </style>

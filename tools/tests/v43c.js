@@ -14,8 +14,8 @@ const close=()=>p.evaluate(()=>{$("#modal").classList.remove("on");});
 r=await p.evaluate(()=>({v:!!G.v43c,capo:G.v43c.capo.length,fin:/* v67: Loans & Stocks */MERGE26.fin.find(m=>m[0]==="Loans & Stocks")[1],rec:MERGE26.crew.find(m=>m[0]==="Recruiting")[1],
 	mis:SUBS.missions,dos:SUBS.dossier}));
 console.log(JSON.stringify(r));ok(r.v&&r.capo===2,"G.v43c with two open capo seats");ok(r.fin.join()==="Loans,Stock Market","Loans & Investments = Loans · Stock Market");
-ok(r.rec.indexOf("Lawyers")<r.rec.indexOf("Professionals")&&r.rec[0]==="Recruit Well","Recruiting: Recruit Well · Recruit · Lawyers · Professionals ("+r.rec.join(" · ")+")");
-/* v63: since v61 both are sections of Missions › The Path *//* v79: each is its own sub-tab of Missions */r.mis=await p.evaluate(()=>MERGE26.missions.map(m=>m[0]));ok(r.mis.indexOf("Master Plans")===r.mis.indexOf("Conquest")+1&&!(r.dos||[]).includes("Master Plans"),"Master Plans sit next to Conquest; gone from the Dossier");
+ok(r.rec.indexOf("Lawyers")<r.rec.indexOf("Professionals")&&r.rec[0]==="Recruit","Recruiting (v103): Recruit · Lawyers · Professionals ("+r.rec.join(" · ")+")");
+/* v63: since v61 both are sections of Missions › The Path *//* v79: each is its own sub-tab of Missions *//* v103: both in Expansion */r.mis=await p.evaluate(()=>(MERGE26.missions.find(m=>m[0]==="Expansion")||[0,[]])[1]);ok(r.mis.indexOf("Master Plans")===r.mis.indexOf("Conquest")+1&&!(r.dos||[]).includes("Master Plans"),"Master Plans sit next to Conquest; gone from the Dossier");
 /* 1. Real Estate in Operations › Estate */
 await p.evaluate(()=>manage("fin","Real Estate & Investments"));await p.waitForTimeout(300);
 r=await p.evaluate(()=>({tab:G.ui.tab,sub:G.ui.sub.ops,et:G.ui.et29,tile:[...$("#v-ops").querySelectorAll("[data-et29]")].map(b=>b.innerText.replace(/\s+/g," ").trim()),cards:$("#v-ops").querySelectorAll(".as43c .card").length}));

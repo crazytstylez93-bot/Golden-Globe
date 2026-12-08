@@ -978,3 +978,9 @@ Four sub-tabs: Streets (one district at a time) · Who's Who (one roster) · Rel
 - Section keys never change; names on screen come from `NM103` / `SUBNM103`, small group labels from `GRP103`. A group's tutorial ⓘ lists what it holds.
 - Codex › Start here: five cards in one row, the open step gold with GO, the later ones grey LATER, the done ones DONE.
 - Menu › Comfort: Reduced motion (`body.rm103`: no animations or transitions), Replay the tutorials.
+
+## v104 — the pages  [DECIDED 2026-12-08, Session 48]
+- **The map tells you where you are and where to start:** a breadcrumb beside 🌍▾ (each step clickable), a gold pulsing START HERE seal on LA while the Path is young, and the lock's reasons on hover (sticks after 3 s).
+- **Lists open on what you can do:** Jobs opens on ✅ Can do now (grouped by organisation), the Circle's empty page is one GO, Recruit shows the open sources and folds the locked ones.
+- **Buying starts from the kind:** the Catalogue is seven cards (icon, owned, cheapest, BUY ›) → the kind's buildings → the buy window; the Path step's kind wears a gold 🎯 PATH STEP.
+- **Less on the page:** STAGES one drop-down, empty stages shrink; the Organigram only 🪑; The Books' cards in NUMBERS; Nonna's match a Needs-you square; ranking cards say what they WANT and GIVE.

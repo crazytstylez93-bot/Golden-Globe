@@ -4,7 +4,7 @@ const {chromium}=require('playwright');let ok=0,bad=0;const T=(c,m)=>{if(c){ok++
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:2560,height:1294}});const p=await ctx.newPage();const errs=[],dlg=[];
 p.on('pageerror',e=>errs.push(e.message+" @"+(e.stack||"").split("\n")[1]));p.on('dialog',d=>{dlg.push(d.message());d.dismiss();});
 await p.goto('file:///'+require('path').resolve(__dirname,'../../GOLDEN_GLOBE.html'));await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(900);await p.click('#modal .ch').catch(()=>{});await p.waitForTimeout(300);
-await p.evaluate(()=>{pause();save=function(){};storyShow=function(){};showDinner33=function(){};showFeast35=function(){};if(typeof dec68==="function")dec68=function(){};G.cash+=8e6;G.dirty+=3e6;G.rep.respect=20;G.rep.fear=20;
+await p.evaluate(()=>{pause();/* v104: every target, not only Can do now */["r","h","j"].forEach(k=>{try{ui94(k).cn104=0;}catch(e){}});save=function(){};storyShow=function(){};showDinner33=function(){};showFeast35=function(){};if(typeof dec68==="function")dec68=function(){};G.cash+=8e6;G.dirty+=3e6;G.rep.respect=20;G.rep.fear=20;
 	for(let i=0;i<8;i++){const n=hand24("enforcer","sla");G.crewState[n]={st:"idle",until:0};}});
 const run=n=>p.evaluate(n=>{for(let i=0;i<n;i++){G.t+=1;dayTick(Math.floor(G.t));$('#modal').classList.remove('on');}},n);
 /* 1. the tabs */

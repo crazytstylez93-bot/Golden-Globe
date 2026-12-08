@@ -8,7 +8,7 @@ const {chromium}=require('playwright');
 const ctx=await b.newContext({viewport:{width:2560,height:1294}});const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message+' @'+(e.stack||'').split('\n')[1]));p.on('dialog',d=>d.accept().catch(()=>{}));
 const FILE='file:///home/user/Golden-Globe/GOLDEN_GLOBE.html';
 await p.goto(FILE);await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(600);
-await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.toggle("on",false);pause();storyShow=function(){};celebrate=function(){};showDinner33=function(){};showFeast35=function(){};
+await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.toggle("on",false);pause();/* v104: every target, not only Can do now */["r","h","j"].forEach(k=>{try{ui94(k).cn104=0;}catch(e){}});storyShow=function(){};celebrate=function(){};showDinner33=function(){};showFeast35=function(){};
 	G.cash+=900e6;G.dirty+=200e6;G.rep.fear=(G.rep.fear||0)+40;
 	["Tony Russo","Sal Greco","Mike Dunn","Ray Ortiz","Joey Bianchi","Nick Moretti","Carlo Ferri","Dino Vitale","Vito Calla","Paulie Nardo","Rocco Spina","Gino Fusco","Lenny Bruno","Frankie Russo"].forEach(n=>{if(!G.crew.includes(n))G.crew.push(n);G.trust[n]=90;});});
 /* 1. the targets */
@@ -87,7 +87,7 @@ ok(r.tiles.some(t=>/Raids/.test(t))&&!r.tiles.some(t=>/^📜?\s*(Board|Contracts
 for(const t of ["map","missions","circle","ops","logistics","crew","under","fin","codex"]){await p.evaluate(t=>{try{showTab(t);}catch(e){}},t);await p.waitForTimeout(120);}
 await p.evaluate(()=>{const S=JSON.parse(JSON.stringify(G));delete S.v94;localStorage.removeItem(SAVE_KEY+".z");localStorage.setItem(SAVE_KEY,JSON.stringify(S));});
 await p.reload();await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(800);
-r=await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.toggle("on",false);pause();manage("missions","Raids");for(let i=0;i<3;i++){G.t+=1;dayTick(Math.floor(G.t));}return {v:!!G.v94&&!!G.v94.hit,pg:!!document.querySelector("#v-missions .jp94")};});
+r=await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.toggle("on",false);pause();["r","h","j"].forEach(k=>{try{ui94(k).cn104=0;}catch(e){}});manage("missions","Raids");for(let i=0;i<3;i++){G.t+=1;dayTick(Math.floor(G.t));}return {v:!!G.v94&&!!G.v94.hit,pg:!!document.querySelector("#v-missions .jp94")};});
 ok(r.v&&r.pg,"an old save without v94 gets it and opens the Raids page");
 const [mw]=await Promise.all([ctx.waitForEvent('page'),p.evaluate(()=>openMapWindow())]);await mw.waitForFunction(()=>typeof G!=='undefined'&&G);await mw.waitForTimeout(800);
 r=await mw.evaluate(()=>({n:reg94().length,h:HS92.length}));ok(r.n>=300&&r.h===152,"the map window knows the raid targets ("+r.n+")");

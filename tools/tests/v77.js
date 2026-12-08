@@ -70,17 +70,17 @@ ok(r.n>=30&&r.out.length===0,"all "+r.n+" filter drop-downs pick what their chip
 
 /* Finances: sections in the header, the pipeline behind the numbers */
 await go("fin","The Books");
-r=await p.evaluate(()=>{const v=$("#v-fin");return {grp:v.querySelectorAll(".lc-header .sec102 .tg26 button[data-sec26]").length,loose:v.querySelectorAll(":scope > .tg26").length,pipe:!!v.querySelector(".np77 .pp26"),acc:!!v.querySelector(":scope > .ab36 .v9sum")&&v.querySelector(":scope > .ab36").offsetHeight>0,sel:!!v.querySelector(".tb77 .sl77 select")};});
-ok(r.grp>=4&&r.loose===0,"Finances: the "+r.grp+" sections sit in the header like every other tab");ok(r.pipe&&r.acc&&r.sel,"the money pipeline is behind 📊 NUMBERS, the account's month stays on the page, the account is a drop-down");
+r=await p.evaluate(()=>{const v=$("#v-fin");return {grp:v.querySelectorAll(".lc-header .sec102 .tg26 button[data-sec26]").length,loose:v.querySelectorAll(":scope > .tg26").length,pipe:!!v.querySelector(".np77 .pp26"),acc:!!v.querySelector(".np77 .ab36 .v9sum"),sel:!!v.querySelector(".tb77 .sl77 select")};});
+ok(r.grp>=4&&r.loose===0,"Finances: the "+r.grp+" sections sit in the header like every other tab");ok(r.pipe&&r.acc&&r.sel,"the money pipeline is behind 📊 NUMBERS, the account's month too (v104), the account is a drop-down, the account is a drop-down");
 r=await p.evaluate(async()=>{const b=[...$("#v-fin").querySelectorAll(".sec102 button[data-sec26]")][1];const n=b.textContent;b.click();await new Promise(r=>setTimeout(r,200));return {n,sec:sec69("fin"),grp:$("#v-fin").querySelectorAll(".lc-header .sec102 .tg26 button[data-sec26]").length};});
 ok(r.sec!=="The Books"&&r.grp>=4,"a section in the header opens its page ("+r.sec+")");
 await go("fin","The Books");await p.screenshot({path:'shots/v77_books.png'});
 
 /* 3. the recruit page */
 await go("crew","Recruit");
-r=await p.evaluate(()=>{const v=$("#v-crew"),rc=v.querySelector(".rc77");if(!rc)return {rc:false};const tiles=[...rc.querySelectorAll(".st77")],cs=[...rc.querySelectorAll(".v9cand")],vis=cs.filter(c=>c.offsetHeight>0),pool=v9Pool().filter(c=>!(G.hired||{})[c.id]).length,R=rc.getBoundingClientRect(),V=v.getBoundingClientRect();
+r=await p.evaluate(()=>{const v=$("#v-crew"),rc=v.querySelector(".rc77");if(!rc)return {rc:false};const tiles=[...rc.querySelectorAll(".st77:not([data-rl104])")],cs=[...rc.querySelectorAll(".v9cand")],vis=cs.filter(c=>c.offsetHeight>0),pool=v9Pool().filter(c=>!(G.hired||{})[c.id]).length,R=rc.getBoundingClientRect(),V=v.getBoundingClientRect();
 	return {rc:true,tiles:tiles.length,lk:tiles.filter(t=>t.classList.contains("lk")).length,locked:RSRC.filter(S=>S.lock()).length,all:+rc.querySelector(".st77.all u").textContent,pool,cs:cs.length,vis:vis.length,h:Math.max(...vis.map(c=>c.offsetHeight)),in:R.bottom<=V.bottom+1,sc:v.scrollHeight-v.clientHeight,chips:[...v.querySelectorAll("[data-rf]")].filter(e=>e.offsetHeight>0).length,src:RSRC.length,pc:[...rc.querySelectorAll(".v9pc")].filter(e=>e.offsetHeight>0).length};});
-ok(r.rc&&r.tiles===r.src+1&&r.lk===r.locked,"Recruit: every source is a small box on the left ("+(r.tiles-1)+" + everyone), the "+r.lk+" locked ones dimmed");
+ok(r.rc&&r.tiles===r.src+1&&r.lk===r.locked,"Recruit: every source is a small box on the left ("+(r.tiles-1)+" + everyone), the "+r.lk+" locked ones folded (v104)");
 ok(r.all===r.pool&&r.cs===r.pool&&r.vis===r.pool,"everyone waiting is on the right, one compact card each ("+r.vis+" of "+r.pool+")");ok(r.h<=100&&r.pc===0&&r.chips===0,"cards are "+r.h+" px high; no pros and cons text and no chip row while everyone shows");ok(r.in&&r.sc<=2,"the page fits one view");
 await p.screenshot({path:'shots/v77_recruit.png'});
 r=await p.evaluate(async()=>{const v=$("#v-crew"),t=[...v.querySelectorAll(".st77:not(.all):not(.lk)")][0],id=t.dataset.src77,n=+t.querySelector("u").textContent;t.click();await new Promise(r=>setTimeout(r,200));const rc=$("#v-crew .rc77"),vis=[...rc.querySelectorAll(".v9cand")].filter(c=>c.offsetHeight>0).length;

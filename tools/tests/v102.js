@@ -60,7 +60,7 @@ r=await p.evaluate(()=>{const e=$(".em81o");return e?{h:e.classList.contains("h1
 await p.evaluate(()=>manage("ops","Catalogue"));await p.waitForTimeout(700);
 r=await p.evaluate(()=>{const v=$("#v-ops"),z=[...v.querySelectorAll("[data-gz102]")].map(e=>parseFloat(e.style.zoom));const vr=v.getBoundingClientRect(),K=[...v.children].filter(e=>e.offsetHeight&&!e.matches(".lc-header"));
 	return {z:z.length?Math.max(...z):1,over:over71(v),wide:v.scrollWidth-v.clientWidth,used:(Math.max(...K.map(e=>e.getBoundingClientRect().bottom))-vr.top)/vr.height};});
-T(r.z>1.1,"the Catalogue grows into the room (zoom "+r.z.toFixed(2)+", uses "+Math.round(r.used*100)+"%)");T(r.over<=2&&r.wide<=2,"and still fits one view, no sideways scroll");
+T(r.z>1.1||r.used>=.72,"the Catalogue grows into the room (v104: its cards fill it) (zoom "+r.z.toFixed(2)+", uses "+Math.round(r.used*100)+"%)");T(r.over<=2&&r.wide<=2,"and still fits one view, no sideways scroll");
 r=await p.evaluate(()=>{const v=$("#v-ops");return [...v.querySelectorAll(":is(small,.small,.muted)")].filter(e=>e.offsetParent&&!e.closest(".lc-header")).map(e=>parseFloat(getComputedStyle(e).fontSize)).filter(f=>f<12).length;});
 T(r===0,"no small print below 12 px");
 /* 9. Menu › Text size */

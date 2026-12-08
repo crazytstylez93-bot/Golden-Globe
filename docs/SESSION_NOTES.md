@@ -1476,3 +1476,22 @@ The second version of the owner's brief "the user-friendly pass" [DECIDED]. Sect
 - **In place:** the Path's raid HOW text points to Missions › Jobs › Raids (was Jobs › Now).
 - **Tests:** new `tools/tests/v103.js` (46 checks, also `H=1294`). Brought in line with the new groups: `clicks98` (finds a renamed sub-tab), `v59`, `v65`, `v67`, `v79`, `v81`, `v82`, `v99`.
 - A name that is both a group and its first page (The Path, The Flow, Estate …) opens that page through `manage`, not the last section seen.
+
+## Session 48 — v104: the pages (2026-12-08)
+
+The third and last version of the owner's brief "the user-friendly pass" [DECIDED]. No new saved state (UI only: `G.ui.cl104` Catalogue list, `G.ui.rl104` locked sources open, `ui94(k).cn104` Can do now off); numbers `V104` (START HERE until 5 Path steps, the tree at 90%, Can do now above 50%, hover 350 ms, the card sticks after 3 s).
+
+- **The map:** a breadcrumb beside 🌍▾ (`#bc104`, World › continent › country › state › city › district; a click goes back up through `ladGo53`), in both windows. A pulsing **START HERE · Los Angeles** seal (`.st104`) on the world, continent, US and California maps until the Path's first five steps are done; a click flies into LA. Hovering a locked continent, state, country or city shows the gap seal (what it takes); it sticks after 3 s with ✕ (Esc or a click elsewhere closes it).
+- **The Path's stamps** fade after 1.5 s and sit higher, so they never cover the row being read; the step rows keep room on the right.
+- **Missions › Jobs** (Raids, Heists, Jail Breakout) opens on **✅ Can do now**: within our Underworld name and better than 50%, grouped by organisation (raids) or type (heists), with a count; a click shows every target. Nothing yet → one line and SHOW EVERY TARGET.
+- **The Circle:** an empty page is one GO box that opens the popup right there (Cells: GO — A BACK ROOM → the trap houses → the buy window); the rail icon is dimmed with "opens when …" until there is a back room, a prisoner, a charge or a made man.
+- **Operations › Catalogue:** seven big cards (icon, owned, how many types, the cheapest and its price, BUY ›); BUY lists that kind's buildings, a pick opens the buy window; the kind the Path step needs carries a gold 🎯 PATH STEP; "☰ Every type in a list" keeps the old table.
+- **Logistics › Routes:** STAGES is one drop-down (All / Only X); an empty stage shrinks to its title (its line in the tip), the stages with stock take the room; the four boxes stay.
+- **Recruit:** the open sources first, the locked ones folded into "🔒 N locked — what opens them ▸".
+- **The family tree** opens at 90% centred on Luis's generation; ⤢ FIT stays one click away.
+- **Nonna's matchmaking** left the pages: it is a Needs-you square ("A match") that opens her card in a popup.
+- **The Organigram:** only the 🪑 PICK under each seat (the drop-downs hidden; a capo's city menu stays).
+- **The ranking cards:** names on two lines, PROFILE ›, the opinion bar, WANTS and GIVES (one line each, the whole text in the tip) instead of MOVES / TRADE / BUYS FROM.
+- **The Books:** the month's cards went into 📊 NUMBERS. **The Plug:** locked buttons already grey (v102).
+- **Tests:** new `tools/tests/v104.js` (47 checks, also `H=1294`). Brought in line: `v35` (the old list behind ☰), `v77` (The Books' account month in NUMBERS, the locked sources folded), `v78` (⤢ FIT before measuring the tree), `v79` (an empty Cells page is the GO box; tree cards panned out of the frame are not "covered"), `v94` / `v96` / `v99` (every target, Can do now off), `v102` (the Catalogue's cards fill the room), `v43c` (the v103 groups). `v81`'s MISSIONS check can miss once under load (rerun alone).
+- A dense ranking grid (the 54 gangs) keeps the opinion in its COOL / WARM chip; the bar shows on the roomier cards only. Early prisoners (`G.prisoners`) keep the Cells page and light the Circle's icon.
