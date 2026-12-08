@@ -169,6 +169,7 @@ Bone 17 and La Cattedrale are two separate organisations. The end goal is to com
   - one meaningful choice a month with its price shown.
 
   Everything else goes to the Log. When everything blinks, nothing stands out. *(Built in v64 and v68.)*
+- **Guidance whispers, it never shouts** *(2026-12-08, Session 52, owner: "the easy directing, the small guidance and the tips and tricks … without overloading the game with prompts everywhere")*: hints come by themselves as one quiet line at the bottom (the Consigliere's whisper), one at a time, never a popup, at most one a page visit and a few an hour; each says something only once or twice, GOT IT retires it, Menu › Comfort turns it to Quiet or Off, and Codex › Tips & Tricks keeps them all. A new page or system gets its hint from its ⓘ tutorial — no extra prompt. *(v108)*
 - **Every empty page shows the next step** *(Session 24)*: what to do, what it costs and what it unlocks, with GO. The Path always says what to do next.
 - **Small rewards you can feel** *(Session 24)*: money that counts up, a stamp when something closes (PAID, YES, NO, ACQUIRED), a gold flash when a Path step is done. Short, and off with reduced motion.
 - **Budget and risk at a glance** *(Session 24, built in v62)*: The Budget shows income, costs or profit for 1 month · 6 months · 1 year · 5 years · 10 years · all time, split per pillar and clickable down to the branch or the crew. Risk & Heat shows every place as HOT · WATCHED · QUIET · CALM, with what draws the law and what keeps it off, and the officials there.

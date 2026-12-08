@@ -1537,3 +1537,22 @@ The owner (four pictures): Sit-downs as a list of the organisations of a kind on
 - A thing that already opens its own window explaining the lock (a locked night, the Lawyers / Professionals "not met" chip, a locked research node) keeps that window; the HOW sits inside it.
 - Battery: how107, v107 (both heights), tabs2, clickall, clicks98, v82, v100, v102 (the ASK A DEAL check accepts a clickable grey button), v104, v106, v40, v49, old pass. `v83` "the Research page fits one view" is 2 px over, already before v107b. `v86` "a let HQ" fails now and then under load and passes alone.
 - **Test:** `tools/tests/how107.js` opens every tab, sub-tab and section and 21 popups, in a new game and in a running one, and fails on any lock without HOW, any HOW that cannot be clicked, or one with no ways (`LOOK=1` lists the fallbacks, `KIND=1` what each lock reads as).
+
+## Session 52 — v108: the Consigliere's whisper (2026-12-08)
+
+The owner: *"now like this, the easy directing, the small guidance and the tips and tricks. can we somehow add these automatically without overloading the game with prompts everywhere?"* — then *"ok do this"*.
+
+- **One line, one hint.** A single line in the bottom strip, left of the clock (`#wh108`): 🤵 THE CONSIGLIERE · the kind, one or two sentences, **SHOW ME** (or **GO**), **GOT IT**, ✕. Never a popup, never stops the game; it fades after 16 s (it stays while the mouse is on it) and steps aside the moment a popup opens.
+- **It writes itself** from what the game already has — no tip written by hand per page:
+  - 📖 **THIS PAGE** — a first visit: the first sentence (two when the first is short) of the page's ⓘ tutorial (`TUTOR`); SHOW ME lights the ⓘ.
+  - 👉 **WHERE TO START** — standing still 20 s on a page: its main button (＋ Add lab, BUY, HIRE, PLAN …, found by `main108`); SHOW ME lights it.
+  - ⚠️ **A WORD, DON VIRELLI** — mistakes (`MIS108`): dirty cash piling up with nothing washing it, street crews running dry, heat at 70+, the clock stopped for 90 s, the Underboss chair empty with 6+ in the family, $250k clean with 3 buildings or fewer, fewer than 4 in the family after a month. GO takes you to the fix. A mistake speaks at once (no page wait), waits 10 minutes before it repeats, and comes back after the trouble went away and returns.
+  - 🧭 **THE PATH** — standing still 30 s anywhere but Missions: the Path's next step; GO follows it.
+  - 🔒 **STUCK?** — the same ❓ HOW opened twice: 🎯 TRACK IT.
+  - 💡 **A TRICK** — standing still 45 s: 23 tricks (`TRICK108`: the search, Esc, number cards, the ⓘ, ❓ HOW, TRACK IT, names, the map wheel and the breadcrumb, the rail's hover, the speed, 📊 NUMBERS, MISSIONS, Needs you, the calendar, the Log, the map window, ◄ ►, sorting, 🪑, Text size, Quiet, the book).
+- **Limits** [PROPOSED, `V108`]: one a page visit (mistakes excepted), 60 s between two, 6 an hour; never during a popup, a story, the front page, the deal sheet, the search, the tutorials or a lit spot; never in a page's first 4 s; each hint at most twice; GOT IT retires it for good.
+- **Menu › Comfort › 🤵 Whispers:** Normal · Quiet (only mistakes, locks and the Path, 4 min apart, 3 an hour) · Off.
+- **Codex › Start here › Tips & Tricks** (`book108`): every whisper seen (kind, where, the hint, how often, GO, ↺ AGAIN for a retired one), the counts (seen · retired · still to find), the three modes, ↺ Bring every tip back.
+- Kept per player in `localStorage["gg-wh108"]` (not in the save: it is about learning the screens). Main window only — the map window has none.
+- **Test:** `tools/tests/v108.js` (2560×1440 and `H=1294`).
+- **Portraits** (the mockups A–D) move to **v109**.

@@ -2076,7 +2076,7 @@ details.lb33.dd36>summary{grid-template-columns:44px minmax(150px,260px) 1fr min
 <script>
 /* ================= GOLDEN GLOBE — DATA ================= */
 "use strict";
-const BUILD_ID = "v107 (2026-12-08)";
+const BUILD_ID = "v108 (2026-12-08)";
 
 /* ---------- products (US DISTRIBUTION TAB / PRODUCTION INFO) ---------- */
 const PRODUCTS = [
@@ -31942,6 +31942,160 @@ function lockAll107(root){if(!root||MAPWIN)return;
 	try{if(!MAPWIN){new MutationObserver(q).observe($("#modal"),{childList:true,subtree:true});document.querySelectorAll(".view.page").forEach(v=>new MutationObserver(q).observe(v,{childList:true,subtree:true}));}}catch(e){}}
 TUTOR["main|How do I get there"]="Since v107 every lock tells you how to open it. A red action on a person page, a button that says what is missing, a 🔒 box: a card opens with what you have and what you need, three or four ways to get it, where each one is — GO ➜ takes you there and lights the spot with a gold ring. 🎯 TRACK IT tells you the day it opens.";
 /* ===== end v107 ===== */
+/* ===== v108: the Consigliere's whisper — one quiet line of guidance (the owner, Session 52: "the easy directing, the small guidance and the tips and tricks … without overloading the game with prompts") =====
+   One line in the bottom strip, one hint at a time, never a popup. It writes itself from what the game already has: the page's tutorial (a first visit), the page's main button
+   (standing still), mistakes (dirty cash, dry crews, heat, a stopped clock, an empty chair …), the Path's next step, the same lock twice, and a list of tricks.
+   Limits: one a page visit, a gap between two, a few an hour, never during a popup, a story, the front page, the deal sheet, the search or the tutorials, never in a page's first seconds;
+   each hint at most twice, GOT IT retires it. Menu › Comfort: Normal · Quiet (mistakes, locks and the Path only) · Off. Everything seen is kept in Codex › Start here › Tips & Tricks.
+   Saved per player in localStorage["gg-wh108"] (not in the save: it is about learning the screens). Main window only. */
+const V108={wait:4000,gap:60000,gapQ:240000,hour:6,hourQ:3,times:2,life:16000,idle:20000,path:30000,trick:45000,cool:600000,paused:90000,dirty:50000,heat:70,ub:6,cash:250000,own:3,crew:4,len:200,tick:1000}; /* [PROPOSED] */
+const KICK108={mis:["⚠️","A WORD, DON VIRELLI"],lock:["🔒","STUCK?"],path:["🧭","THE PATH"],page:["📖","THIS PAGE"],idle:["👉","WHERE TO START"],trick:["💡","A TRICK"]};
+let WH108=null;
+function st108(){if(WH108)return WH108;let o=null;try{o=JSON.parse(localStorage.getItem("gg-wh108")||"null");}catch(e){}WH108=o&&typeof o==="object"?o:{};WH108.s=WH108.s||{};if(!/^[nqo]$/.test(WH108.m||""))WH108.m="n";return WH108;}
+function sv108(){try{localStorage.setItem("gg-wh108",JSON.stringify(st108()));}catch(e){}}
+function mode108(){return st108().m;}
+function setMode108(m){st108().m=m;sv108();if(m==="o")hide108();}
+const RT108={last:-1e9,hr:[],page:"",p0:0,used:false,in:0,cur:null,t0:0,hov:false,ps:0,lk:null,hw:{},tm:0};
+
+/* the page you stand on: tab|section (the map: map|level) */
+function key108(){try{const t=G.ui.tab||"map";if(t==="map")return "map|"+(G.ui.level||"world");return t+"|"+(typeof sec69==="function"?sec69(t):(G.ui.sub[t]||""));}catch(e){return "";}}
+function where108(k){const [t,s]=String(k||"").split("|");if(t==="map")return "🗺️ The map";const T=(TABS.find(x=>x[0]===t)||[t,t])[1];const S=String(s||"").replace(/^\w+:/,"");return String(T)+(S?" › "+((typeof NM103==="object"&&NM103[t+"|"+s])||S):"");}
+function plain108(t){return String(t||"").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();}
+/* a tutorial's first sentence (two when the first is short), cut at a word */
+function first108(txt){const s=plain108(txt).replace(/^Since v\d+[a-z]?,?\s*/i,"");if(!s)return "";const P=s.split(/(?<=[.!?])\s+(?=[A-Z0-9“"(🔒⚠️📊👉🎯])/);let o=P[0]||s;if(o.length<60&&P[1])o+=" "+P[1];
+	if(o.length>V108.len){o=o.slice(0,V108.len);o=o.slice(0,o.lastIndexOf(" "))+" …";}return o;}
+
+/* what can block a whisper: anything on top of the page */
+function busy108(){try{if(document.hidden)return true;const m=$("#modal");if(m&&m.classList.contains("on"))return true;
+	if($("#paper.on")||$("#deal72.on")||$("#find71.on")||$("#hl107b.on"))return true;if(typeof TUT103!=="undefined"&&TUT103&&TUT103.on)return true;if(document.body.classList.contains("fs81b"))return true;}catch(e){}return false;}
+
+/* ---- the sources ---- */
+const MIS108=[
+	{id:"dirty",ic:"🧺",not:"fin|Laundering",when:()=>G.dirty>Math.max(V108.dirty,clean()*2),t:()=>`${money(G.dirty)} in dirty cash and nothing washing it. Laundering turns it clean before someone starts counting.`,go:()=>{manage("fin","Laundering");setTimeout(()=>spot107("#ln67","Wash it here"),350);}},
+	{id:"dry",ic:"💊",when:()=>typeof dry70==="function"&&dry70().length>0,t:()=>{const n=dry70().length;return `${n} street crew${n>1?"s are":" is"} running dry. Fill the stash or order product — a dry corner earns nothing.`;},go:()=>manage("ops","The Flow")},
+	{id:"heat",ic:"🔥",when:()=>(+G.heat||0)>=V108.heat,t:()=>`The heat is at ${Math.round(+G.heat||0)}. An official on the payroll cools it — and so does a quieter month.`,go:()=>manage("fin","Bribes & Law")},
+	{id:"paused",ic:"⏸️",when:()=>!G.playing&&RT108.ps&&Date.now()-RT108.ps>V108.paused,t:()=>"The clock is stopped. ▶ at the bottom right lets the days run — nothing grows while it stands still.",sel:"#timectl",lb:"▶ starts the clock"},
+	{id:"ub",ic:"🪑",when:()=>(G.crew||[]).length>=V108.ub&&!(G.hc&&G.hc.Underboss),t:()=>"The Underboss chair is empty. Seat someone you trust in the Organigram — the family runs smoother with a second.",go:()=>manage("crew","Organigram")},
+	{id:"cash",ic:"💰",when:()=>clean()>V108.cash&&(G.own||[]).length<=V108.own,t:()=>`${money(clean())} clean money sitting still. The Catalogue has fronts that pay every month.`,go:()=>manage("ops","Catalogue")},
+	{id:"crew",ic:"👥",when:()=>G.t>30&&(G.crew||[]).length<V108.crew,t:()=>`Only ${(G.crew||[]).length} in the family. Recruiting brings more hands — the street needs them.`,go:()=>manage("crew","Recruit")}
+];
+const TRICK108=[
+	{id:"find",ic:"🔍",t:"Press / anywhere (or Ctrl+K) to search the whole game — a page, a person, a gang, a building, a car.",sel:"#find71b",lb:"🔍 the search"},
+	{id:"esc",ic:"⎋",t:"Esc closes the popup on top; the one under it comes back as you left it."},
+	{id:"num",ic:"📈",t:"Hover any number in the top bar for its card; click it for the whole breakdown.",sel:"#info47",lb:"Hover a number"},
+	{id:"ii",ic:"ⓘ",t:"Every page has an ⓘ next to its title — hover it for that page's tutorial.",sel:".view.page.on h2 .ii",lb:"The page's tutorial",tab:1},
+	{id:"how",ic:"❓",t:"A 🔒 or a grey button? ❓ HOW shows what is missing and lights up the way there."},
+	{id:"track",ic:"🎯",t:"On a ❓ HOW card, 🎯 TRACK IT watches the lock for you and tells you the day it opens."},
+	{id:"names",ic:"👤",t:"Click any name — in a table, an alert, a receipt or the Log — to open that person's page."},
+	{id:"wheel",ic:"🖱️",t:"On the map the wheel zooms from the world down to a city; drag to move around.",map:1},
+	{id:"crumb",ic:"🧭",t:"The breadcrumb in the map box takes you back up a level in one click.",sel:"#bc104",lb:"Back up from here",map:1},
+	{id:"rail",ic:"🗂️",t:"Hover an icon on the right rail: its sub-tabs drop out and take you straight there.",sel:"#tabs",lb:"Hover an icon"},
+	{id:"speed",ic:"⏩",t:"×2, ×4 and ×8 at the bottom right speed the days up; Space pauses.",sel:"#timectl",lb:"The speed"},
+	{id:"nums",ic:"📊",t:"📊 NUMBERS under a page's title opens every figure of that page at once.",sel:".view.page.on .nb77",lb:"The page's numbers",need:".view.page.on .nb77"},
+	{id:"ms",ic:"🎁",t:"The MISSIONS chip at the top keeps the rewards you have earned until you collect them.",sel:"#ms78",lb:"Rewards wait here"},
+	{id:"needs",ic:"📌",t:"Top left is Needs you: the most urgent thing first, a click takes you there.",sel:"#need64",lb:"Needs you"},
+	{id:"cal",ic:"📅",t:"Click the date box for the calendar: dinners, Mass, deadlines and the family's days.",sel:"#cal81",lb:"The calendar"},
+	{id:"log",ic:"📜",t:"LOG at the bottom right keeps every receipt and message you might have missed.",sel:"#dock47",lb:"The Log is here"},
+	{id:"mapwin",ic:"⧉",t:"⧉ opens the map in its own window — put it on your second screen.",sel:"#bMapWin",lb:"The map window"},
+	{id:"back",ic:"◀",t:"◄ ► at the bottom right walk back and forth through the pages you opened.",sel:"#dock47",lb:"Back and forth"},
+	{id:"sort",ic:"↕️",t:"Click a table's header to sort by that column; click again to turn it round.",need:".view.page.on table.t th",tab:1},
+	{id:"seat",ic:"🪑",t:"🪑 opens the seat picker: everyone we know, the best fit first, 20 a page.",tab:1},
+	{id:"text",ic:"🔠",t:"Menu › Text size makes every page larger if the letters feel small."},
+	{id:"quiet",ic:"🤫",t:"Too many whispers? Menu › Comfort turns them to Quiet (only what matters) or Off."},
+	{id:"book",ic:"📒",t:"Every whisper you have seen is kept in Codex › Start here › Tips & Tricks.",go:()=>manage("codex","Tips & Tricks")}
+];
+/* the page's main button, for a player standing still */
+function main108(){const v=$(".view.page.on");if(!v)return null;
+	const B=[...v.querySelectorAll("button,.buy,a.btn")].filter(b=>vis107(b)&&!b.disabled&&!b.closest(".sub,.sec102,.lc-header,.tb77,.np77,.pg71,.bar71,.pg106,.mo94,h2")&&!b.dataset.how107&&!b.classList.contains("dz107"));
+	const sc=b=>{const t=plain108(b.textContent);let s=0;if(/^(＋|\+|➕)/.test(t))s+=5;if(/\b(BUY|HIRE|ADD|START|PLAN|RECRUIT|BUILD|SEND|ORDER|GO|NEW|SIGN|MEET|WASH|LAUNDER|PICK|BOOK|COOK)\b/i.test(t))s+=4;
+		if(b.matches(".buy.g,.gd62,.gold,[data-kb104]"))s+=3;if(t.length>42||t.length<2)s-=6;if(/^[✕×◀▶‹›«»]|CLOSE|CANCEL|BACK|REMOVE|SELL|FIRE|LEAVE/i.test(t))s-=8;return s;};
+	let best=null,bs=3;B.forEach(b=>{const s=sc(b);if(s>bs){bs=s;best=b;}});return best;}
+function ok108(id){const r=st108().s[id];return !r||(!r.got&&(r.n||0)<V108.times);}
+/* the next whisper, or null */
+function pick108(now){const M=mode108(),k=RT108.page,quiet=M==="q",tab=(k.split("|")[0]);
+	const sinceIn=now-RT108.in,onPage=now-RT108.p0;
+	/* mistakes: once the trouble is gone, the hint may come back the next time */
+	for(const m of MIS108){const id="mis:"+m.id;let on=false;try{on=!!m.when();}catch(e){}const r=st108().s[id];
+		if(!on){if(r&&r.n&&!r.got&&!r.cl){r.n=0;r.cl=1;sv108();}continue;}if(r)r.cl=0;if(m.not===k)continue;
+		if(ok108(id)&&(!r||now-(r.last||0)>V108.cool))return {id,g:"mis",ic:m.ic,t:m.t(),go:m.go,sel:m.sel,lb:m.lb};}
+	if(RT108.lk&&ok108(RT108.lk.id)){const L=RT108.lk;RT108.lk=null;return L;}
+	if(RT108.used)return null;
+	try{const c=typeof cur59==="function"?cur59():null;if(c&&c.S&&tab!=="missions"&&sinceIn>=V108.path){const id="path:"+c.i,txt=c.S.g[0];if(ok108(id))return {id,g:"path",ic:"🧭",t:`Next on the Path: ${txt}.`,go:()=>go59(txt)};}}catch(e){}
+	if(quiet)return null;
+	if(tab!=="map"&&onPage>=V108.wait){const [t,s]=k.split("|");const txt=TUTOR[k]||TUTOR[t+"|"+(G.ui.sub[t]||"")];const id="page:"+k;
+		if(txt&&ok108(id)&&onPage<V108.wait+30000){const f=first108(txt);if(f)return {id,g:"page",ic:"📖",t:f,k,sel:".view.page.on h2 .ii",lb:"The whole tutorial is behind this ⓘ"};}}
+	if(tab!=="map"&&sinceIn>=V108.idle&&onPage>=V108.idle){const id="idle:"+k;if(ok108(id)){const b=main108();if(b){const l=plain108(String(b.innerText||b.textContent).split(/\n/)[0]).slice(0,40);return {id,g:"idle",ic:"👉",t:`Not sure where to start here? Try “${l}”.`,el:b,lb:"Start here"};}}}
+	if(sinceIn>=V108.trick&&onPage>=V108.trick){for(const T of TRICK108){const id="trick:"+T.id;if(!ok108(id))continue;if(T.map&&tab!=="map")continue;if(T.tab&&tab==="map")continue;
+		if(T.need&&!$(T.need))continue;if(T.sel&&!$(T.sel))continue;return {id,g:"trick",ic:T.ic,t:T.t,sel:T.sel,lb:T.lb,go:T.go};}}
+	return null;}
+
+/* ---- the line ---- */
+function el108(){let e=$("#wh108");if(!e){e=document.createElement("div");e.id="wh108";e.setAttribute("role","status");document.body.appendChild(e);
+	e.addEventListener("mouseenter",()=>RT108.hov=true);e.addEventListener("mouseleave",()=>{RT108.hov=false;RT108.t0=Date.now()-V108.life/2;});
+	e.addEventListener("click",ev=>{const b=ev.target.closest("[data-w108]");if(!b)return;ev.stopPropagation();act108(b.dataset.w108);});}return e;}
+function place108(){const e=$("#wh108"),d=$("#dock47");if(!e)return;const W=innerWidth,H=innerHeight;let right=14,bottom=10,max=880;
+	if(d&&d.getClientRects().length){const R=d.getBoundingClientRect();right=Math.round(W-R.left+12);bottom=Math.max(6,Math.round(H-R.bottom));max=Math.min(960,Math.round(R.left-12-800));}
+	e.style.right=right+"px";e.style.bottom=bottom+"px";e.style.maxWidth=Math.max(420,max)+"px";
+	const t=$("#toast");if(t){if(e.classList.contains("on")){const L=e.getBoundingClientRect().left;t.style.maxWidth=Math.max(300,Math.round(L-28))+"px";}else t.style.maxWidth="";}}
+function draw108(c){const e=el108(),K=KICK108[c.g]||KICK108.trick;const show=c.go||c.sel||c.el;
+	e.className="g-"+c.g;e.innerHTML=`<span class="ic108">🤵</span><div class="tx108"><b>${K[0]} THE CONSIGLIERE · ${K[1]}</b><span>${c.ic&&/^(mis|trick|lock)$/.test(c.g)?esc(c.ic)+" ":""}${esc(c.t)}</span></div>`+
+		(show?`<button class="btn62 gd62" data-w108="go">${c.g==="path"||c.g==="mis"?"GO":"SHOW ME"}</button>`:"")+`<button class="btn62" data-w108="got" data-tip="Retire this hint: it never comes back (Codex › Tips & Tricks keeps it).">GOT IT</button><button class="x108" data-w108="x" data-tip="Not now — it may come back once more.">✕</button>`;
+	void e.offsetWidth;e.classList.add("on");place108();}
+function hide108(){const e=$("#wh108");RT108.cur=null;RT108.hov=false;if(!e)return;e.classList.remove("on");place108();}
+function act108(a){const c=RT108.cur;if(!c)return hide108();const r=st108().s[c.id];
+	if(a==="got"&&r){r.got=1;sv108();}
+	if(a==="go"){hide108();try{if(c.go)c.go();else if(c.el)spot107(c.el,c.lb||"Here");else if(c.sel)spot107(c.sel,c.lb||"Here");}catch(e){console.warn("v108 go",e);}if(r){r.used=(r.used||0)+1;sv108();}return;}
+	hide108();}
+function show108(c,now){const s=st108(),r=s.s[c.id]=s.s[c.id]||{n:0};r.n=(r.n||0)+1;r.tot=(r.tot||0)+1;r.last=Date.now();r.t=c.t;r.g=c.g;r.ic=c.ic;r.k=c.k||RT108.page;sv108();
+	RT108.cur=c;RT108.t0=now;RT108.last=now;RT108.hr.push(now);RT108.used=true;draw108(c);}
+function tick108(){try{if(MAPWIN||typeof G==="undefined"||!G||!G.ui)return;const now=Date.now();
+	const k=key108();if(k!==RT108.page){RT108.page=k;RT108.p0=now;RT108.used=false;}
+	if(!G.playing){if(!RT108.ps)RT108.ps=now;}else RT108.ps=0;
+	if(RT108.cur){if(busy108()||!RT108.hov&&now-RT108.t0>V108.life)hide108();return;}
+	const M=mode108();if(M==="o"||busy108())return;
+	RT108.hr=RT108.hr.filter(x=>now-x<3600000);if(RT108.hr.length>=(M==="q"?V108.hourQ:V108.hour))return;if(now-RT108.last<(M==="q"?V108.gapQ:V108.gap))return;
+	const c=pick108(now);if(c)show108(c,now);}catch(e){console.warn("v108 tick",e);}}
+/* the same lock twice: tell them about TRACK IT */
+{const _h=how107;how107=function(reason,o){const r=_h.apply(this,arguments);try{if(r!==false&&!MAPWIN){const key=plain108(reason).slice(0,80);RT108.hw[key]=(RT108.hw[key]||0)+1;
+	if(RT108.hw[key]===2)RT108.lk={id:"lock:track",g:"lock",ic:"🎯",t:"The same lock again? On its ❓ HOW card, 🎯 TRACK IT watches it for you and tells you the day it opens."};}}catch(e){}return r;};}
+
+/* ---- the book: Codex › Start here › Tips & Tricks ---- */
+function goId108(id,r){const [g,x]=[id.split(":")[0],id.slice(id.indexOf(":")+1)];
+	if(g==="mis"){const m=MIS108.find(o=>o.id===x);if(m){if(m.go)m.go();else if(m.sel)spot107(m.sel,m.lb);}return;}
+	if(g==="trick"){const T=TRICK108.find(o=>o.id===x);if(T){if(T.go)T.go();else if(T.sel){if(T.map||T.sel==="#bc104")showTab("map");setTimeout(()=>spot107(T.sel,T.lb||"Here"),250);}}return;}
+	if(g==="path"){const c=cur59();if(c&&c.S)go59(c.S.g[0]);else manage("missions","The Path");return;}
+	if(g==="page"||g==="idle"){const [t,s]=x.split("|");if(t==="map")return showTab("map");manage(t,s);return;}}
+function book108(){const S=st108(),E=Object.entries(S.s).filter(([id,r])=>r&&r.t);const M=S.m;
+	const grp=g=>(KICK108[g]||KICK108.trick);const order={mis:0,lock:1,path:2,trick:3,page:4,idle:5};
+	E.sort((a,b)=>(order[a[1].g]??9)-(order[b[1].g]??9)||String(a[1].k).localeCompare(String(b[1].k)));
+	const left=TRICK108.filter(T=>!S.s["trick:"+T.id]).length+Object.keys(TUTOR).filter(k=>!/^main\|/.test(k)&&!S.s["page:"+k]).length;
+	const got=E.filter(e=>e[1].got).length;
+	const rows=E.map(([id,r])=>{const K=grp(r.g),can=!/^lock:/.test(id);
+		return [`<span class="kd108" data-ok107="1">${K[0]} ${esc(K[1].replace("A WORD, DON VIRELLI","MISTAKE"))}</span>`,esc(r.g==="page"||r.g==="idle"?where108(r.k):r.g==="trick"?"Anywhere":r.g==="path"?"Missions › The Path":r.g==="lock"?"❓ HOW":"Your empire"),
+			`<span class="tt108">${r.ic&&/^(mis|trick|lock)$/.test(r.g)?esc(r.ic)+" ":""}${esc(r.t)}</span>`,`${r.tot||r.n||0}×${r.got?" · <b class=\"rt108\">retired</b>":""}`,
+			(can?`<button class="buy g" data-wg108="${esc(id)}">GO</button> `:"")+(r.got?`<button class="buy" data-wb108="${esc(id)}" data-tip="It may whisper this again.">↺ AGAIN</button>`:"")];});
+	return `<h2>📒 Tips & Tricks ${ii(TUTOR["codex|Tips & Tricks"])}</h2><p class="lead108">Every hint the Consigliere has whispered to you — GO takes you there again.</p>
+	${sum10([card10("👁️","Seen",num(E.length)),card10("✔","Retired",num(got)),card10("🔎","Still to find",num(left))])}
+	<div class="card wm108c"><b>🤵 The Consigliere's whispers</b> ${["n","q","o"].map(m=>`<button class="btn ${M===m?"gold":"ghost"}" data-wm108="${m}">${M===m?"✔ ":""}${{n:"Normal",q:"Quiet",o:"Off"}[m]}</button>`).join(" ")} ${ii("Normal: the page's first words on a first visit, where to start when you stand still, mistakes, the Path and tricks — at most "+V108.hour+" an hour, one a page. Quiet: only mistakes, locks and the Path, at most "+V108.hourQ+" an hour. Off: none. Every hint shows at most twice; GOT IT retires it.")}
+	<button class="btn ghost" data-wr108="1" data-tip="Every retired hint may whisper again.">↺ Bring every tip back</button></div>
+	${E.length?T(["Kind","Where","The hint","Seen","&nbsp;"],rows,"tp108"):`<div class="card"><p>Nothing whispered yet. The Consigliere speaks up as you play — a first visit to a page, a mistake, a step of the Path or a trick.</p></div>`}`;}
+function bookBind108(){$$("#v-codex [data-wm108]").forEach(b=>b.onclick=()=>{setMode108(b.dataset.wm108);renderPage("codex");});
+	const r=$("#v-codex [data-wr108]");if(r)r.onclick=()=>{Object.values(st108().s).forEach(x=>{if(x){x.got=0;x.n=0;}});sv108();renderPage("codex");toast("↺ Every tip may whisper again.");};
+	$$("#v-codex [data-wb108]").forEach(b=>b.onclick=()=>{const x=st108().s[b.dataset.wb108];if(x){x.got=0;x.n=0;sv108();}renderPage("codex");});
+	$$("#v-codex [data-wg108]").forEach(b=>b.onclick=()=>goId108(b.dataset.wg108));}
+TUTOR["codex|Tips & Tricks"]="Everything the Consigliere has whispered to you, kept in one place: a page's first words, where to start, the mistakes he caught, the Path and the tricks. GO takes you there again; ↺ AGAIN lets a retired hint come back. Choose here (or in Menu › Comfort) how often he speaks: Normal, Quiet or Off.";
+TUTOR["main|The Consigliere's whisper"]="Now and then one line appears at the bottom, left of the clock: the Consigliere's whisper. It is never a popup and it never stops the game. It speaks on a first visit to a page (that page's first words), when you stand still on a page (the button to start with), when something goes wrong (dirty cash piling up, a crew running dry, heat, a stopped clock, an empty chair), for the Path's next step, when you hit the same lock twice, and with a trick now and then. SHOW ME lights the spot, GOT IT retires the hint, ✕ lets it go. At most one a page and "+V108.hour+" an hour; each hint at most twice. Menu › Comfort: Normal · Quiet · Off. Everything seen is in Codex › Start here › Tips & Tricks.";
+try{addSec26("codex","Start here","Tips & Tricks");extPage26("codex","Tips & Tricks",book108,bookBind108);if(typeof ICON26==="object")ICON26["Tips & Tricks"]="📒";if(typeof TILE26==="object")TILE26["codex|Tips & Tricks"]=["📒","Tips & Tricks","every whisper you have seen"];}catch(e){console.warn("v108 book",e);}
+/* Menu › Comfort */
+{const _p=PAGES.menu;PAGES.menu=function(){const h=_p.apply(this,arguments);const M=mode108();
+	const c=`<p class="wm108"><b>🤵 Whispers</b> ${["n","q","o"].map(m=>`<button class="btn ${M===m?"gold":"ghost"}" data-wm108="${m}">${M===m?"✔ ":""}${{n:"Normal",q:"Quiet",o:"Off"}[m]}</button>`).join(" ")} ${ii("The Consigliere's one line at the bottom. Normal: a page's first words, where to start, mistakes, the Path and tricks. Quiet: only mistakes, locks and the Path. Off: none. Codex › Start here › Tips & Tricks keeps every hint you have seen.")}</p>`;
+	return h.replace(/(<div class="card mn103"><h3>Comfort<\/h3>)/,"$1"+c);};}
+{const _b=PAGE_BIND.menu;PAGE_BIND.menu=function(){const r=_b?_b.apply(this,arguments):undefined;$$("#v-menu [data-wm108]").forEach(b=>b.onclick=()=>{setMode108(b.dataset.wm108);renderPage("menu");});return r;};}
+/* the start: input marks the player as active; one quiet tick a second (it never redraws a page) */
+(function boot108(){const go=()=>{try{if(typeof G==="undefined"||!G||!document.body||!$("#tabs"))return setTimeout(go,300);if(MAPWIN)return;st108();RT108.in=Date.now();RT108.p0=Date.now();
+	const mark=()=>{RT108.in=Date.now();};["pointerdown","keydown","wheel"].forEach(ev=>document.addEventListener(ev,mark,{capture:true,passive:true}));
+	addEventListener("resize",()=>place108());if(!RT108.tm)RT108.tm=setInterval(tick108,V108.tick);}catch(e){console.warn("v108 boot",e);}};setTimeout(go,400);})();
+/* ===== end v108 ===== */
 
 
 
@@ -34971,6 +35125,32 @@ body.rm103 .hl107,body.rm103 #hl107b span,body.rm103 .hw107 .lk107,body.rm103 .h
 .hw107x.dz107,[data-how107].dz107{opacity:.78}
 i.lk.hw107x:hover,.st77.hw107x:hover,.rs77.hw107x:hover,.bs40.hw107x:hover{outline:2px solid #e6c46c;outline-offset:1px}
 /* end v107 css */
+/* v108: the Consigliere's whisper — one line in the bottom strip, left of the clock */
+#wh108{position:fixed;right:800px;bottom:8px;z-index:46;display:flex;align-items:center;gap:10px;box-sizing:border-box;min-height:56px;max-width:960px;padding:6px 10px 6px 8px;
+	background:linear-gradient(180deg,#24170fee,#170e09f2);border:1px solid #8a6a2a;border-left:4px solid #c9a96a;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.55),inset 0 1px 0 #ffffff10;
+	color:#f0e2bd;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .35s ease,transform .35s ease}
+#wh108.on{opacity:1;transform:none;pointer-events:auto}
+#wh108.g-mis{border-left-color:#b8343c}#wh108.g-path{border-left-color:#d8b25a}#wh108.g-lock{border-left-color:#7a8fb8}#wh108.g-trick{border-left-color:#6f9a52}
+#wh108 .ic108{flex:0 0 auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:radial-gradient(circle at 40% 35%,#4a3420,#1d130b);border:1px solid #c9a96a}
+#wh108 .tx108{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px;line-height:1.25}
+#wh108 .tx108 b{font:700 12px/1.2 Georgia,serif;letter-spacing:.12em;color:#d8b25a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wh108 .tx108 span{font:16px/1.3 Georgia,serif;color:#f3e6c4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#wh108 .btn62{flex:0 0 auto;white-space:nowrap;font-size:13px;padding:6px 12px;min-height:34px}
+#wh108 .x108{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1px solid #8a6a2a;background:#1a120c;color:#d8c49a;font-size:14px;cursor:pointer;line-height:1}
+#wh108 .x108:hover{background:#3a2616;color:#fff}
+body.ts115 #wh108 .tx108 span{font-size:17px}body.ts130 #wh108 .tx108 span{font-size:19px}body.ts115 #wh108 .tx108 b,body.ts130 #wh108 .tx108 b{font-size:13px}
+body.rm103 #wh108{transition:none}
+@media (prefers-reduced-motion:reduce){#wh108{transition:none}}
+body.fs81b #wh108{visibility:hidden!important}
+/* the book and the setting */
+#v-codex .lead108{margin:2px 0 10px;font-size:16px}
+#v-codex .wm108c{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px}
+#v-codex .wm108c [data-wr108]{margin-left:auto}
+#v-codex .tp108 .kd108{white-space:nowrap;font-weight:700;letter-spacing:.06em;font-size:13px}
+#v-codex .tp108 .tt108{font-size:15px;line-height:1.35}
+#v-codex .tp108 .rt108{color:#6f9a52}
+#v-menu .wm108{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;white-space:nowrap}
+/* end v108 css */
 
 
 </style>

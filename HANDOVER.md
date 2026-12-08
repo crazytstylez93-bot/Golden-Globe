@@ -1,6 +1,13 @@
-# Golden Globe — Handover (Session 51, v101–v107 on the work branch, 8 Dec 2026)
+# Golden Globe — Handover (Session 52, v101–v108 on the work branch, 8 Dec 2026)
 
-**State (Session 51 — newest):** **v107 is built and tested on the work branch `claude/serene-hopper-qdf5ef`, not merged** (`main` = v100): the owner's pictures —
+**State (Session 52 — newest):** **v108 is built and tested on the work branch `claude/serene-hopper-qdf5ef`, not merged** (`main` = v100): **the Consigliere's whisper** —
+- one line in the bottom strip, left of the clock: a page's first words on a first visit, where to start when you stand still, mistakes (dirty cash, dry crews, heat, a stopped clock, an empty chair, idle money, too few people), the Path's next step, the same lock twice, a trick; SHOW ME / GO, GOT IT, ✕;
+- limits: one a page visit, 60 s apart, 6 an hour, never during a popup, each hint at most twice;
+- Menu › Comfort: Normal · Quiet · Off; Codex › Start here › Tips & Tricks keeps every hint seen.
+**Next: v109 — the chosen portrait style in the game (A–D in `docs/reference/mockups/v106/`).**
+
+
+**State (Session 51):** **v107 is built and tested on the work branch `claude/serene-hopper-qdf5ef`, not merged** (`main` = v100): the owner's pictures —
 - **the Organigram** reads Pope · Council · Capos · Made men · Branches with − / ＋ between the tiers; one capo seat, **Capo California** (capos work per state or country; ＋ A NEW CAPO for the next);
 - **the Bone 17 tree** (Bone 17 › Bone 17 Tree): crown → commander → lieutenants → crews with the hustler on top, WHERE on the left by region and city;
 - **Sit-downs**: the organisations left, our four chairs (Luis, Underboss, Consigliere, the longest-serving capo) in the middle, the chosen table right;
@@ -14,7 +21,7 @@
 - **every drop-down of people opens the seat picker**; the picker is larger: 20 a page with NEXT 20, people with a job last, SORT (fit, willing, name, a skill) and SHOW, a job tag in every box (La Cattedrale red, Bone 17 purple, the holdings blue, No Job Listed);
 - Hire baggers no longer leaves an empty dark screen (no empty dark layer anywhere);
 - **four portrait mockups** in `docs/reference/mockups/v106/` (A La Luce, B La Banconota, C Il Manifesto, D L'Inchiostro — D without the zombie shading). **The owner picks one; building it into `face75` is the next step.**
-**Next: v108 — the chosen portrait style in the game (every face, the roster, the tree, the person page).**
+**Then: v108 (the whisper, built); the portraits move to v109 — the chosen portrait style in the game (every face, the roster, the tree, the person page).**
 
 **State (Session 49):** **v105 is built and tested on the work branch `claude/serene-hopper-qdf5ef`, not merged** (`main` = v100): the owner's four pictures and the popup pass —
 - the map's breadcrumb sits beside 🌍▾ in the same frame (hidden on the world map, the middle folded into "…");
@@ -304,6 +311,11 @@ Sketches: `docs/reference/sketches/s36_vacation_window.jpg` (the window) and `s3
 - **Families to marry:** parish families (Italian-born grandparents, mixed parents, children either way), cousins in Italy met on a trip or through an HQ there, Nonna's list; meeting events (Mass, San Gennaro, christenings, wakes, the social club, the festa) on the calendar, each with its popup.
 
 ## Open points — check these first
+
+**Session 52 — v108 (check in the game)**
+- [ ] **The whisper:** right place (left of the clock)? Too often, too rarely (60 s apart, 6 an hour)? Quiet enough?
+- [ ] **Its words:** any hint that says the wrong thing on a page? GOT IT retires it; Codex › Start here › Tips & Tricks lists them all.
+- [ ] **The portraits:** still open — A, B, C or D for v109.
 
 **Session 51 — v107 (check in the game)**
 - [ ] **❓ HOW everywhere (v107b):** click any 🔒 or a grey button on any page or popup: the HOW popup opens with ways and GO ➜.

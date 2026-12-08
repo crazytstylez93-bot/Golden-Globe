@@ -1013,3 +1013,10 @@ Four sub-tabs: Streets (one district at a time) · Who's Who (one roster) · Rel
 - **The reason:** the tip, the title, the text after 🔒, a known reason (`WHY107`: Start here's later steps, ASSIGN BEST, GIVE THE ORDER, a locked research node), the popup's red line, else "“X” is not ready yet."
 - **Kinds added:** hold (a company with a Head), deal (deals seen through), metp (people to meet out), design (a designer drug), war, goals, path (the step before), join (one of ours), news, fall (a fall guy), rsch (research points), trip (a trip abroad).
 - **The fallback** (`look107`) when no kind is read: the page the text names, the closest search hit, the Path's next step, the search.
+
+### v108 — the Consigliere's whisper  [DECIDED 2026-12-08, Session 52; numbers PROPOSED]
+- **Where:** one line in the bottom strip, left of the clock (`#wh108`, 56–76 px high, at most 960 px wide, never over the church card or the page); the toasts shrink to stay left of it. Main window only.
+- **What it says:** 🤵 THE CONSIGLIERE · ⚠️ A WORD, DON VIRELLI (a mistake) · 🔒 STUCK? · 🧭 THE PATH · 📖 THIS PAGE · 👉 WHERE TO START · 💡 A TRICK; the text in 16 px serif, at most two lines; SHOW ME / GO lights the spot (`spot107`) or opens the page; GOT IT retires; ✕ lets it go (it may come back once).
+- **Order:** mistakes → the same lock twice → the Path (standing still 30 s, not on Missions) → a first visit (4 s in, the first 34 s) → where to start (standing still 20 s) → a trick (standing still 45 s).
+- **Limits:** one a page visit (mistakes excepted), 60 s apart, 6 an hour; Quiet = mistakes, locks and the Path, 4 min apart, 3 an hour; never on top of a popup, the front page, the deal sheet, the search, the tutorials or a lit spot; each hint twice at most; a mistake rests 10 min and resets when the trouble is gone.
+- **Kept:** per player (`localStorage`), never in the save; Codex › Start here › Tips & Tricks lists every hint seen with GO and ↺ AGAIN.

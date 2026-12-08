@@ -7,7 +7,7 @@ const H=+(process.env.H||1440);
 p.on('pageerror',e=>errs.push(e.message+" @"+(e.stack||"").split("\n")[1]));
 await p.goto('file:///'+require('path').resolve(__dirname,'../../GOLDEN_GLOBE.html'));await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(900);await p.click('#modal .ch').catch(()=>{});await p.waitForTimeout(300);
 await p.evaluate(()=>{pause();save=function(){};storyShow=function(){};showDinner33=function(){};showFeast35=function(){};if(typeof dec68==="function")dec68=function(){};});
-let r=await p.evaluate(()=>BUILD_ID);T(/^v10[4-9]/.test(r),"BUILD_ID "+r);
+let r=await p.evaluate(()=>BUILD_ID);T(/^v1(0[4-9]|[1-9]\d)/.test(r),"BUILD_ID "+r);
 /* 1. the breadcrumb */
 r=await p.evaluate(async()=>{const w=t=>new Promise(r=>setTimeout(r,t||120));showTab("map");ladGo53(0);await w();const o={};const bc=$("#bc104");o.host=bc&&bc.parentNode.id;o.w=bc&&bc.textContent;
 	ladGo53(2);await w(300);o.usa=G.ui.level;o.u=$("#bc104").textContent;const x=$('#bc104 [data-bc104="0"]');if(x)x.click();await w(300);o.back=G.ui.level;return o;});

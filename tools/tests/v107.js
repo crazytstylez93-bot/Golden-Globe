@@ -8,7 +8,7 @@ p.on('pageerror',e=>errs.push(e.message+" @"+(e.stack||"").split("\n")[1]));
 await p.goto('file:///'+path.resolve(__dirname,'../../GOLDEN_GLOBE.html'));await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(900);
 await p.click('#modal .ch').catch(()=>{});await p.waitForTimeout(300);
 await p.evaluate(()=>{pause();save=function(){};storyShow=function(){};showDinner33=function(){};showFeast35=function(){};if(typeof dec68==="function")dec68=function(){};G.cash=5e7;G.dirty=5e7;});
-let r=await p.evaluate(()=>BUILD_ID);T(/^v107/.test(r),"BUILD_ID "+r);
+let r=await p.evaluate(()=>BUILD_ID);T(/^v1(0[7-9]|[1-9]\d)/.test(r),"BUILD_ID "+r);
 const shut=()=>p.evaluate(()=>{const m=$("#modal");m.classList.remove("on");m.innerHTML="";STK32.length=0;});
 /* 1. the Organigram */
 r=await p.evaluate(async()=>{const w=t=>new Promise(r=>setTimeout(r,t||400));manage("crew","Organigram");await w(700);const L=$("#v-crew .lr107");if(!L)return {no:1};
