@@ -962,3 +962,12 @@ Four sub-tabs: Streets (one district at a time) · Who's Who (one roster) · Rel
 - The family tree's scroll survives a refit, a click and a redraw while the zoom is unchanged (`SC101` / `keep101`).
 - The tree header: title · ribbon · − % ＋ ⤢ ⛶ on one line (`calm101`); the counts sit in the title's tip, the wheel hint in ⤢'s tip.
 - The Organigram (`.lr100.v101`): seats 205 px (the Pope 215), branches three across in the widest column, made men in at most two columns of five, ＋N (`[data-mo101]`) opens Made Men (`V101.mm` = 10).
+
+## v102 — the frame and golden rule 21  [DECIDED 2026-12-07, Session 48]
+- Header: `.lc-header` = h2 · `.sub` (sub-tabs, nowrap) · `.sec102` (the sections, `.e102` when there are none). `rows102(v)` unwraps v77 / lc-ui's `.lc-active-group`.
+- Rail: `#tabs button[data-lb102]::after` (Courier 9.5 px), gap 18 px (15 px and 58 px icons under 1,300 px height).
+- Needs you: `.nd64.sq98.w102` 68 × 56 with `.nw102`. MISSIONS: one `<i>` (`msN102`). Path seal: 🧭.
+- Top bar: `b.st102` = `em` stage · `.br102` bar · `small` "+30 → +250"; `place78` runs when `#info47` changes width (`RO102`).
+- Mass: `G.v102.mass`; the seal `#ch33.sl102`; `massWhy102` (vacation running or booked, crew status).
+- Page pass `pass102(t)` = `rows102` · `para102` (`PARA102` / `NOPARA102`, `V102.para` 90 chars and 2.3 lines) · `lock102`; `grow102(v)` after `fit71` (zoom on the page's children, `data-gz102`, binary search to `V102.grow`).
+- Text size: body `ts115` / `ts130` → `.page` zoom 1.403 / 1.586; `localStorage["gg-ts102"]`.

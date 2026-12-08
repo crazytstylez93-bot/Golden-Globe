@@ -1444,3 +1444,18 @@ The owner's three pictures, then a review of the whole file against the golden r
   - the chart fills the panel (97% wide, 83% high in a new game; the zoom stays above 0.8 with sixteen made men).
 - **The tree's header:** the title, the ribbon, then one small zoom group at the right of the same line: − % ＋ ⤢ ⛶. Gone: 1:1, the "wheel: zoom · drag: move" hint (now in ⤢'s tip) and the "32 living · 0 in the business" line (now in the title's tip). Full screen reads ⛶ / ✕.
 - **Tests:** new `tools/tests/v101.js` (21 checks). Brought in line: `v81` (full screen reads ✕), `v98` (no wheel hint), `v79` (Jobs holds Raids, Heists and Jail Breakout since v99). Green alone: v100, v75, v53, v89, v45b, v43c, v79; `dup.js` says 0.
+
+## Session 48 — v102: the frame, golden rule 21 (2026-12-07)
+
+The owner's build brief "the user-friendly pass" (written in another chat, [DECIDED]). It asked for three versions called v101 / v102 / v103; v101 was already taken, so they are **v102 (the frame)**, **v103 (the tabs regrouped)** and **v104 (the pages)**.
+
+- **Fixed tab rows:** every header has the sub-tabs on one row and the open sub-tab's sections on a second row (`.sec102`). The framed box that held the open sub-tab and its sections (`.lc-active-group`) is gone, so a click never pushes the other buttons sideways (`rows102`, from the `renderPage` and `fit71` wrappers).
+- **The rail:** a small typewriter word under every icon, always visible (`data-lb102`, `V102.rail`).
+- **Needs you:** one word under each square ("Crew short", "Raid coming", "Debt due" …; `word102`); the hover text stays.
+- **One MISSIONS number:** rewards to collect + quests and asks open, in one number on the chip; the 📜 badge is gone and the Path seal shows 🧭 instead of a number (`msN102`, the `chip78` wrapper).
+- **Legal / Underworld:** the stage name big, a thin bar to the next stage, the number small under it (`stage102`, `topStage102`). The stage that read "Unknown" is now **Local Businessman** (Legal) and **New Face** (Underworld) everywhere.
+- **Sunday Mass:** the card asks "🙏 LUIS GOES — EVERY SUNDAY"; after that Luis goes by himself every Sunday unless a vacation is booked or running or he is on a job (`massWhy102`), and the card folds to a seal (⛪ with ✔ or —). The seal is gone on a weekday; a click opens the card with ⏹ STOP GOING EVERY SUNDAY. `G.v102.mass`.
+- **No paragraphs on pages:** any text over two lines on a page becomes its first sentence and an ⓘ with the whole text; links in it stay (`para102`). WHAT IS THE PLUG? and the Made Men box on the Organigram are the first two.
+- **Locked buttons:** a disabled button is grey everywhere (pages, popups, the map panel) and its tip shows on hover; ASK A DEAL on a cartel that won't talk is grey with the 🔒 reason, no longer bordeaux (`lock102`).
+- **Golden rule 21 — fill the space, make it readable:** a page that uses less than 72% of the view draws its content larger (up to 1.45×) while it still fits one view without sideways scroll (`grow102`; pages with their own canvas, drawings or name boxes are left alone). Small print is never below 12 px. **Menu › Text size** 100 / 115 / 130% (kept on this computer, `gg-ts102`).
+- **Tests:** new `tools/tests/v102.js` (39 checks, at 2560×1440 and `H=1294`). Brought in line: `v77` and `v81` and `v98` (the sections row, one Missions number, squares with a word), `v78` (1:1 is gone since v101), `clicks98` (the crest is clicked from Missions).

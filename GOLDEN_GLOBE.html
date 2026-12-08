@@ -2076,7 +2076,7 @@ details.lb33.dd36>summary{grid-template-columns:44px minmax(150px,260px) 1fr min
 <script>
 /* ================= GOLDEN GLOBE — DATA ================= */
 "use strict";
-const BUILD_ID = "v101 (2026-12-07)";
+const BUILD_ID = "v102 (2026-12-07)";
 
 /* ---------- products (US DISTRIBUTION TAB / PRODUCTION INFO) ---------- */
 const PRODUCTS = [
@@ -31007,6 +31007,105 @@ function fsTxt101(b){b.textContent=FS81?"✕":"⛶";b.title="";b.dataset.tip=FS8
 addEventListener("click",e=>{const m=e.target.closest&&e.target.closest("[data-mo101]");if(!m||e.button)return;e.stopPropagation();e.preventDefault();manage("crew","Made Men");},true);
 TUTOR["crew|Organigram"]=(TUTOR["crew|Organigram"]||"")+" Since v101 the seats are large and the chart fills its panel: the branches stand three across, the made men in a few columns — beyond ten, ＋N opens the Made Men page.";
 /* ===== end v101 ===== */
+/* ===== v102: the frame — fixed tab rows, rail labels, words under Needs you, one MISSIONS number, stage bars, Mass by itself, ⓘ for long text, dimmed locks, fill the space (golden rule 21), text size (owner, Session 48) ===== */
+const V102={ts:[100,115,130],grow:1.45,used:.72,para:90,lines:2.3,
+	word:{debt:"Debt due",loan:"Loan due",renta:"Green light",thr:"Raid coming",st:"Story",rq:"Council asks",sup70:"Crew dry",hq86:"HQ threat",gd87:"Guards",rq88:"Project ask",mt88:"Meeting",cl88:"Clipping",sd91:"Sit-down",hs92:"Chase!",fh92:"Fence",ct95:"Contract",sc99:"Scout back",pl99:"Prison list",dec68:"Decision",mm102:"Matchmaker"},
+	ic:{"👥":"Crew short","🧼":"Wash cash","🎖️":"Lieutenant","🩸":"Blood oath","💊":"No line","🗳️":"Council","🏙️":"San Diego","🗺️":"Heist ready"},
+	rail:{map:"MAP",missions:"MISSIONS",circle:"CIRCLE",ops:"OPERATIONS",logistics:"LOGISTICS",crew:"FAMILY",under:"UNDERWORLD",fin:"FINANCES",codex:"CODEX",menu:"MENU",proj:"PROJECTS",rep:"REPUTATION",dossier:"DOSSIER"},
+	stage:{L:"Local Businessman",U:"New Face"}};
+function v102Fix(g){g=g||G;const V=g.v102=g.v102||{};V.mass=V.mass?1:0;V.log=Array.isArray(V.log)?V.log:[];V.seq=V.seq||0;return g;}
+const LUIS102="Luis Virelli";
+/* the stage that read "Unknown" gets a real name (the top bar, the number cards, the Codex) */
+try{LEGAL_ST.forEach(s=>{if(s[1]==="Unknown")s[1]=V102.stage.L;});UNDER_ST.forEach(s=>{if(s[1]==="Unknown")s[1]=V102.stage.U;});}catch(e){}
+
+/* ---------- 1. fixed tab rows: the sub-tabs on row 1, the open sub-tab's sections on row 2 ---------- */
+function rows102(v){if(!v)return;const hd=v.querySelector(":scope > .lc-header");if(!hd)return;const sub=hd.querySelector(":scope > .sub");if(!sub)return;
+	let row=hd.querySelector(":scope > .sec102");if(!row){row=document.createElement("div");row.className="sec102";sub.after(row);}
+	const g=sub.querySelector(".lc-active-group");if(g){const act=g.querySelector(":scope > button[data-s]"),tiles=g.querySelector(".tg26");if(act)g.before(act);row.innerHTML="";if(tiles)row.appendChild(tiles);g.remove();}
+	row.classList.toggle("e102",!row.querySelector("button[data-sec26]"));}
+
+/* ---------- 2. the rail: a small typewriter word under every icon ---------- */
+function rail102(){$$("#tabs button[data-tab],#rail47m button[data-tab]").forEach(b=>{const t=b.dataset.tab;if(b.dataset.lb102)return;const T=(typeof TABS!=="undefined"&&TABS.find(x=>x[0]===t))||null;
+	b.dataset.lb102=V102.rail[t]||(T?String(T[1]).replace(/^\S+\s/,"").toUpperCase():t.toUpperCase());});}
+
+/* ---------- 3. Needs you: one word under each square ---------- */
+function word102(x){if(!x)return "";const id=String(x.id||""),p=id.split(":")[0];if(p==="n13")return V102.ic[x.ic]||"Needs you";if(V102.word[p])return V102.word[p];if(V102.word[id])return V102.word[id];
+	const w=String(x.t||"").replace(/[^\p{L}\p{N}' ]/gu," ").trim().split(/\s+/).filter(Boolean);let s=w[0]||"";if(w[1]&&(s+" "+w[1]).length<=12)s+=" "+w[1];return s.slice(0,12);}
+{const _c=card64;card64=function(x,i){const h=_c.apply(this,arguments);try{return h.replace(/<\/button>\s*$/,`<small class="nw102">${esc(word102(x))}</small></button>`).replace('class="nd64 sq98','class="nd64 sq98 w102');}catch(e){return h;}};}
+
+/* ---------- 4. one MISSIONS chip, one number (rewards to collect + quests and asks open) ---------- */
+function msN102(){let a=0,b=0;try{a=list78().length;}catch(e){}try{b=quests81().length;}catch(e){}return {a,b,n:a+b};}
+{const _c=chip78;chip78=function(){const b=_c.apply(this,arguments);try{if(b){const M=msN102(),k="102|"+M.a+"|"+M.b;b.querySelectorAll(".q81b").forEach(u=>u.remove());
+	if(b.dataset.k102!==k){b.dataset.k102=k;let i=b.querySelector("i");if(M.n&&!i){b.insertAdjacentHTML("beforeend","<i></i>");i=b.querySelector("i");}if(i){if(!M.n)i.remove();else i.textContent=M.n>99?"99+":M.n;}
+		b.classList.toggle("has",M.n>0);b.dataset.tip=M.n?"MISSIONS · "+[M.a?M.a+" reward"+(M.a===1?"":"s")+" to collect":"",M.b?M.b+" quest"+(M.b===1?"":"s")+" or ask"+(M.b===1?"":"s")+" open":""].filter(Boolean).join(" · ")+". Click for the list.":"MISSIONS — nothing waits. Click for the list.";}}}catch(e){}return b;};}
+
+/* ---------- 5. Legal and Underworld: the stage name big, a thin bar to the next stage ---------- */
+function stage102(L,v){let i=0;L.forEach((x,k)=>{if(v/10>=x[0])i=k;});const a=L[i][0]*10,nx=L[i+1],b=nx?nx[0]*10:null;return {i,n:L[i][1],next:nx?nx[1]:"",at:b,p:b==null?1:clamp((v-a)/Math.max(1,b-a),0,1)};}
+function topStage102(){let ch=0;[["#sLeg28",LEGAL_ST,"l"],["#sUnd28",UNDER_ST,"u"]].forEach(([s,L,k])=>{const b=$(s);if(!b||typeof RP28==="undefined")return;const v=RP28[k]||0,S=stage102(L,v),key=v+"|"+S.n;if(b.dataset.k102===key&&b.querySelector(".br102"))return;b.dataset.k102=key;
+	b.classList.add("st102");b.innerHTML=`<em>${esc(S.n)}</em><i class="br102"><u style="width:${Math.round(S.p*100)}%"></u></i><small class="${v>0?"ok":v<0?"bad":""}">${v>0?"+":""}${v}${S.next?" → "+(S.at>0?"+":"")+S.at:""}</small>`;ch=1;});const I=$("#info47"),w=I?Math.round(I.getBoundingClientRect().width):0;if((ch||w!==LW102)&&(!MAPWIN||window.PAR75)){LW102=w;try{place78();}catch(e){}}}
+let LW102=0,RO102=null;
+function ro102(){if(RO102||typeof ResizeObserver!=="function"||(MAPWIN&&!window.PAR75))return;const I=$("#info47");if(!I)return;RO102=new ResizeObserver(()=>{try{place78();}catch(e){}});RO102.observe(I);}
+{const _r=renderTop;renderTop=function(){const r=_r.apply(this,arguments);try{topStage102();rail102();}catch(e){}return r;};}
+
+/* ---------- 6. Sunday Mass: once chosen, Luis goes every Sunday by himself; the card folds to a seal ---------- */
+let AUTO102=0;
+function massWhy102(){const L=LUIS102;try{const A=aw43b();if(A&&A.s&&A.s.has(L))return "Luis is on vacation";}catch(e){}
+	try{if(((G.v43b||{}).trips||[]).some(t=>t.st==="set"&&(t.who||[]).includes(L)))return "a vacation is booked";}catch(e){}
+	try{const s=crewStatus(L);if(s&&s!=="idle"&&s!=="dead")return "Luis is "+s;}catch(e){}return "";}
+{const _g=churchGo33;churchGo33=function(){if(!AUTO102&&!MAPWIN){v102Fix(G);G.v102.mass=1;}return _g.apply(this,arguments);};}
+{const _c=church33;church33=function(day){const r=_c.apply(this,arguments);try{if(MAPWIN)return r;v102Fix(G);const C=G.v33.ch;if(G.v102.mass&&C&&!C.luis){const w=massWhy102();if(w){C.skip102=w;churchCard33();}else{AUTO102=1;try{churchGo33();}finally{AUTO102=0;}}}}catch(e){console.warn("v102 mass",e);}return r;};}
+{const _c=churchCard33;churchCard33=function(){const r=_c.apply(this,arguments);try{const el=$("#ch33"),C=G.v33&&G.v33.ch;if(!el||!C)return r;v102Fix(G);el.classList.remove("sl102");clearTimeout(el._t2);
+	if(G.v102.mass&&!el.dataset.open102){el.classList.add("sl102");const t=C.luis?"Luis went to Mass this Sunday, as every Sunday.":"Luis stayed away this Sunday: "+(C.skip102||"busy")+".";
+		el.dataset.tip=t+" Click: the card.";el.innerHTML=`<b>⛪</b><i>${C.luis?"✔":"—"}</i>`;el.classList.remove("out33");el.classList.add("in33");clearTimeout(el._t);el._t=setTimeout(()=>{el.classList.remove("in33");el.classList.add("out33");},45000);}
+	else if(G.v102.mass){const g=el.querySelector("[data-chg33]");if(g)g.remove();el.insertAdjacentHTML("beforeend",`<button class="buy" data-chs102="1" data-tip="Luis stops going by himself; the card asks again next Sunday.">⏹ STOP GOING EVERY SUNDAY</button>`);
+		el.querySelector("[data-chs102]").onclick=()=>{G.v102.mass=0;delete el.dataset.open102;el.classList.remove("in33");el.classList.add("out33");toast("Luis no longer goes to Mass by himself.");};}
+	else{const g=el.querySelector("[data-chg33]");if(g){g.textContent="🙏 LUIS GOES — EVERY SUNDAY";g.dataset.tip="Luis goes now and every Sunday after, by himself (not while on vacation or on a job). Each time: Legal name +1, Nonna's trust +1, the family's trust.";g.removeAttribute("title");}}}catch(e){console.warn("v102 card",e);}return r;};}
+addEventListener("click",e=>{const s=e.target.closest&&e.target.closest("#ch33.sl102");if(!s||e.button)return;e.stopPropagation();e.preventDefault();s.dataset.open102=1;churchCard33();delete s.dataset.open102;},true);
+{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);try{if(!MAPWIN&&dateOf(day).w!==0){const el=$("#ch33");if(el&&el.classList.contains("in33")){el.classList.remove("in33");el.classList.add("out33");}}}catch(e){}return r;};}
+
+/* ---------- 7. no paragraphs on pages: text longer than two lines goes behind an ⓘ ---------- */
+const PARA102="p,.lead,.note,.hint,.desc";
+const NOPARA102="table,#modal,.pop,.p62,.qd93,.np88,.h102,.pp102,[data-keep102],button,.tip,#v-codex,#v-menu,.story,.bg76,.cf96,.ct96";
+function para102(v){if(!v||v.id==="v-map")return;v.querySelectorAll(PARA102).forEach(p=>{if(!p.offsetHeight||p.closest(NOPARA102))return;
+	const txt=p.textContent.replace(/\s+/g," ").trim();if(txt.length<V102.para||p.querySelector("button,input,select,textarea,table,img,svg,canvas"))return;
+	const cs=getComputedStyle(p),lh=parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)*1.35||18;if(p.offsetHeight<lh*V102.lines)return;
+	const first=(txt.match(/^.{20,}?[.!?](?=\s|$)/)||[txt])[0];
+	const w=document.createElement("div");w.className="pp102";w.innerHTML=`<span class="pl102">${esc(first.length>160?first.slice(0,157)+"…":first)}</span><button class="ii102" data-tip="${esc(txt)}">ⓘ</button>`;
+	p.querySelectorAll("a[data-go82],a.lnk,[data-go71],[data-go65],[data-pl76]").forEach(a=>{const c=a.cloneNode(true);w.appendChild(c);c.onclick=ev=>{ev.preventDefault();a.click();};});
+	p.classList.add("h102");p.after(w);});}
+
+/* ---------- 8. a button that cannot work never looks like it can ---------- */
+function lock102(root){if(!root)return;root.querySelectorAll(".pc82.lk [data-ask82]:not([disabled])").forEach(b=>{const w=b.closest(".pc82").querySelector(".pl82");b.disabled=true;b.classList.remove("rd62");b.dataset.tip="🔒 "+(w?w.textContent.replace(/^🔒\s*/,"").trim():"This cartel does not talk to us yet.");});}
+
+/* ---------- 9. golden rule 21: fill the space, make it readable ---------- */
+function grow102(v){if(!v||v.id==="v-map"||v.id==="v-menu")return;const K=[...v.children].filter(e=>e.offsetHeight&&!e.matches(".lc-header,.tb77,.bar71,.top71,template,script,style"));
+	K.forEach(e=>{if(e.dataset.gz102){e.style.zoom="";delete e.dataset.gz102;}});
+	if(!K.length||v.classList.contains("fit71")||v.querySelector(".fill79,[data-z71],.bx78,.pg71,.fs81")||over71(v)>2)return;
+	const vr=v.getBoundingClientRect();if(vr.height<200)return;const used=()=>Math.max(...K.map(e=>e.getBoundingClientRect().bottom))-vr.top;if(used()/vr.height>V102.used)return;
+	const ok=()=>over71(v)<=2&&v.scrollWidth<=v.clientWidth+2&&used()/vr.height<=.97;const set=z=>K.forEach(e=>{e.style.zoom=z;e.dataset.gz102=1;});
+	const key=K.length+"|"+v.querySelectorAll("*").length+"|"+Math.round(vr.width)+"x"+Math.round(vr.height);if(v._gz102&&v._gz102.k===key){if(v._gz102.z>1){set(v._gz102.z);if(ok())return;}else return;}
+	let lo=1,hi=V102.grow;for(let k=0;k<6;k++){const m=(lo+hi)/2;set(m);if(ok())lo=m;else hi=m;}if(lo<1.04){K.forEach(e=>{e.style.zoom="";delete e.dataset.gz102;});v._gz102={k:key,z:1};return;}set(lo.toFixed(3));if(!ok()){set(1);lo=1;}v._gz102={k:key,z:+lo.toFixed(3)};}
+/* the text size (Menu): 100 / 115 / 130 % on every page */
+function ts102(){let n=100;try{n=+localStorage.getItem("gg-ts102")||100;}catch(e){}return V102.ts.includes(n)?n:100;}
+function tsSet102(n){try{localStorage.setItem("gg-ts102",String(n));}catch(e){}tsApply102();}
+function tsApply102(){const n=ts102();V102.ts.forEach(x=>document.body.classList.toggle("ts"+x,x===n&&x!==100));}
+
+/* the pass: after every page draw and every fit */
+function pass102(t){const v=$("#v-"+t);if(!v||MAPWIN)return;rows102(v);para102(v);lock102(v);}
+{const _r=renderPage;renderPage=function(t){const r=_r.apply(this,arguments);try{pass102(t);}catch(e){console.warn("v102",e);}return r;};}
+{const _f=fit71;fit71=function(t){try{pass102(t);const v=$("#v-"+t);if(v)v.querySelectorAll("[data-gz102]").forEach(e=>{e.style.zoom="";delete e.dataset.gz102;});}catch(e){}
+	const r=_f.apply(this,arguments);try{if(!MAPWIN&&!BUSY71)grow102($("#v-"+t));}catch(e){console.warn("v102 grow",e);}return r;};}
+new MutationObserver(()=>{try{lock102($("#modal"));}catch(e){}}).observe(document.getElementById("modal")||document.body,{childList:true,subtree:true});
+
+/* the Menu: text size */
+{const _p=PAGES.menu;PAGES.menu=function(){const h=_p.apply(this,arguments);const n=ts102();
+	const c=`<div class="card ts102c"><h3>Text size</h3><p>${V102.ts.map(x=>`<button class="btn ${x===n?"gold":"ghost"}" data-ts102="${x}">${x}%</button>`).join(" ")} ${ii("Every page grows with it: the tabs, the tables, the cards. The map and the top bar stay as they are. Kept on this computer for every save.")}</p></div>`;
+	return h.replace(/(<div class="card"><h3>New game<\/h3>)/,c+"$1");};}
+{const _b=PAGE_BIND.menu;PAGE_BIND.menu=function(){const r=_b?_b.apply(this,arguments):undefined;$$("[data-ts102]").forEach(b=>b.onclick=()=>{tsSet102(+b.dataset.ts102);renderPage("menu");});return r;};}
+
+TUTOR["main|The frame"]="Since v102 every tab has two fixed rows: the sub-tabs on the first, the open sub-tab's sections on the second — nothing moves sideways when you click. Every rail icon carries its name. Every Needs-you square has one word under it (hover for the whole story). The MISSIONS chip carries one number: rewards to collect plus quests and asks open. Legal and Underworld show the stage you stand on and a thin bar to the next one. Once Luis goes to Sunday Mass he goes every Sunday by himself (not on vacation, not on a job); the card folds to a small seal. Long explanations sit behind an ⓘ. A button that cannot work is grey, and its tip says why. Pages with room to spare draw larger; Menu › Text size makes every page 115% or 130%.";
+(function boot102(){const go=()=>{try{if(typeof G==="undefined"||!G||!document.body)return setTimeout(go,300);v102Fix(G);tsApply102();rail102();topStage102();ro102();}catch(e){console.warn("v102 boot",e);}};setTimeout(go,350);})();
+/* ===== end v102 ===== */
 
 
 
@@ -33628,6 +33727,64 @@ b.ld95::before{content:"✨ ";color:#ffd970}
 .mo101{display:flex;flex-direction:column;align-items:center;justify-content:center;width:172px;min-height:76px;box-sizing:border-box;border:1px dashed var(--gd,#b08a3a);border-radius:3px;cursor:pointer;color:var(--ink,#e9dcc0);font:13px Georgia,serif}
 .mo101 b{font:700 26px Georgia,serif;color:#e0c070}.mo101:hover{background:rgba(224,192,112,.1)}
 /* end v101 css */
+/* v102: the frame — fixed tab rows, rail labels, Needs-you words, one MISSIONS number, stage bars, Mass seal, ⓘ lines, dimmed locks, rule 21, text size */
+/* 1. two fixed rows: sub-tabs, then the sections */
+body.v47 .view.page .lc-header .sub{flex-wrap:nowrap!important}
+body.v47 .view.page .lc-header .sub>button[data-s].on{box-shadow:inset 0 -3px 0 #e4c487!important;border-color:#e4c487!important}
+body.v47 .view.page .lc-header .sec102{display:flex;align-items:center;flex-wrap:nowrap;gap:5px;min-height:36px;margin:6px 0 0;padding:0}
+body.v47 .view.page .lc-header .sec102.e102{min-height:0;height:0;margin:0}
+body.v47 .view.page .lc-header .sec102>.tg26{display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:5px!important;margin:0!important;padding:0!important}
+body.v47 .view.page .lc-header .sec102 .tl26{display:flex!important;flex-direction:row!important;align-items:center!important;gap:5px!important;min-width:0!important;width:auto!important;min-height:31px!important;padding:5px 10px!important;border:1px solid #947747!important;border-radius:4px!important;background:#2d211b!important;color:#e9d7bb!important;box-shadow:none!important;outline:none!important;transform:none!important;filter:none!important;animation:none!important}
+body.v47 .view.page .lc-header .sec102 .tl26.on{background:#c9a76a!important;color:#251811!important;border-color:#e4c487!important}
+body.v47 .view.page .lc-header .sec102 .tl26.on :is(b,span){color:#251811!important}
+body.v47 .view.page .lc-header .sec102 .tl26.hot:not(.on){border-color:#d25d4c!important}
+body.v47 .view.page .lc-header .sec102 .tl26:after{display:none!important}
+body.v47 .view.page .lc-header .sec102 .tl26 .ti26{font-size:15px!important;line-height:1!important}
+body.v47 .view.page .lc-header .sec102 .tl26 b{font:600 14px var(--serif,Georgia),serif!important;white-space:nowrap}
+body.v47 .view.page .lc-header .sec102 .tl26 .tv26{display:none!important}
+body.v47 .view.page .lc-header .sec102::before{content:"›";color:#c9a24a;font-size:18px;margin:0 2px 0 4px}
+body.v47 .view.page .lc-header .sec102.e102::before{display:none}
+/* 2. the rail: a word under every icon */
+body.v47 #tabs{gap:18px!important;padding-bottom:22px!important}
+body.v47 #tabs button[data-lb102]::after{content:attr(data-lb102);position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;font:700 9.5px/1 "Courier New",Courier,monospace;letter-spacing:.5px;color:#e9d7bb;white-space:nowrap;pointer-events:none;text-shadow:0 1px 2px #000}
+body.v47 #tabs button.on[data-lb102]::after{color:#f3d58a}
+body.v47 #tabs button[data-tab="map"][data-lb102]::after{margin-top:0}
+body.v47 #tabs{padding-top:60px!important}
+@media(max-height:1300px){body.v47 #tabs{gap:15px!important}body.v47 #tabs button:not([data-tab="map"]){width:58px;height:58px;flex-basis:58px}body.v47 #tabs button i{font-size:25px}}
+/* 3. Needs you: a word under each square */
+#need64 .nd64.sq98.w102{width:68px;min-width:68px;max-width:68px;flex:0 0 68px;height:56px;flex-direction:column;gap:2px;padding:4px 2px 3px}
+#need64 .nd64.sq98.w102 .ni64{font-size:21px;line-height:1}
+#need64 .nd64.sq98.w102 .nw102{display:block;max-width:64px;font:700 10px/1.1 "Courier New",Courier,monospace;letter-spacing:.2px;color:#f0e2c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
+/* 4. one number on MISSIONS; the Path seal carries no number */
+#ms78 .q81b{display:none!important}
+#path59.sq98p .ar59{font-size:0!important}
+#path59.sq98p .ar59::before{content:"🧭";font-size:18px}
+/* 5. Legal / Underworld: the stage big, a thin bar */
+#top .stat.rep28 b.st102{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-weight:normal}
+#top .stat.rep28 b.st102 em{font:600 15px/1.1 var(--serif,Georgia),serif;font-style:normal;color:#f3e6c8;white-space:nowrap}
+#top .stat.rep28 b.st102 .br102{display:block;width:100%;min-width:90px;height:4px;border-radius:2px;background:#3a2a22;overflow:hidden}
+#top .stat.rep28 b.st102 .br102 u{display:block;height:100%;background:linear-gradient(90deg,#9a7a3a,#e8cf86);text-decoration:none}
+#top .stat.rep28 b.st102 small{font-size:10px;letter-spacing:.3px;color:#c9b89a;white-space:nowrap}
+#top .stat.rep28 b.st102 small.ok{color:#a9d48a}#top .stat.rep28 b.st102 small.bad{color:#e48a7a}
+/* 6. Mass: the seal */
+body.v47 #ch33.sl102{width:52px!important;height:52px;max-width:52px;padding:0!important;border-radius:50%;display:grid!important;place-items:center;grid-template-columns:1fr!important;cursor:pointer;background:radial-gradient(circle at 40% 35%,#4a2c22,#1d120e)!important}
+body.v47 #ch33.sl102 b{font-size:24px;line-height:1}
+body.v47 #ch33.sl102 i{position:absolute;right:-2px;bottom:-2px;width:20px;height:20px;border-radius:50%;background:#3f6a2a;border:1px solid #9fd07a;color:#fff;font:700 12px/18px Georgia,serif;text-align:center;font-style:normal}
+body.v47 #ch33.in33{transition:transform .4s}/* shown at once: never a see-through layer that takes a click */
+/* 7. ⓘ lines */
+.view.page .h102{display:none!important}
+.view.page .pp102{display:flex;align-items:center;gap:6px;margin:4px 0;min-width:0}
+.view.page .pp102 .pl102{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.view.page .pp102 .ii102{flex:none;width:22px;height:22px;padding:0;border-radius:50%;border:1px solid #c9a24a;background:#2c1c16;color:#e8cf86;font:italic 700 13px/20px Georgia,serif;cursor:help}
+.view.page .pp102 a{flex:none;white-space:nowrap}
+/* 8. a button that cannot work: grey, never bordeaux */
+:is(.view.page,#modal,#dpanel) button:disabled,:is(.view.page,#modal,#dpanel) button[aria-disabled="true"]{opacity:.5!important;filter:grayscale(.9)!important;cursor:not-allowed!important;background:#3a3430!important;border-color:#6b625a!important;color:#c8bdb0!important;box-shadow:none!important;animation:none!important}
+/* 9. readable text: a floor for the small print on pages; the text size setting */
+body.v47 .view.page :is(small,.small,.muted):not(.tv26){font-size:max(12px,.86em)!important}
+@media (min-width:1900px){body.ts115 .page{zoom:1.403}body.ts130 .page{zoom:1.586}}
+@media (max-width:1899px){body.ts115 .page{zoom:1.15}body.ts130 .page{zoom:1.3}}
+.ts102c p{display:flex;align-items:center;gap:6px}
+/* end v102 css */
 
 
 </style>

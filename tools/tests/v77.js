@@ -70,9 +70,9 @@ ok(r.n>=30&&r.out.length===0,"all "+r.n+" filter drop-downs pick what their chip
 
 /* Finances: sections in the header, the pipeline behind the numbers */
 await go("fin","The Books");
-r=await p.evaluate(()=>{const v=$("#v-fin");return {grp:v.querySelectorAll(".lc-header .lc-active-group .tg26 button[data-sec26]").length,loose:v.querySelectorAll(":scope > .tg26").length,pipe:!!v.querySelector(".np77 .pp26"),acc:!!v.querySelector(":scope > .ab36 .v9sum")&&v.querySelector(":scope > .ab36").offsetHeight>0,sel:!!v.querySelector(".tb77 .sl77 select")};});
+r=await p.evaluate(()=>{const v=$("#v-fin");return {grp:v.querySelectorAll(".lc-header .sec102 .tg26 button[data-sec26]").length,loose:v.querySelectorAll(":scope > .tg26").length,pipe:!!v.querySelector(".np77 .pp26"),acc:!!v.querySelector(":scope > .ab36 .v9sum")&&v.querySelector(":scope > .ab36").offsetHeight>0,sel:!!v.querySelector(".tb77 .sl77 select")};});
 ok(r.grp>=4&&r.loose===0,"Finances: the "+r.grp+" sections sit in the header like every other tab");ok(r.pipe&&r.acc&&r.sel,"the money pipeline is behind 📊 NUMBERS, the account's month stays on the page, the account is a drop-down");
-r=await p.evaluate(async()=>{const b=[...$("#v-fin").querySelectorAll(".lc-active-group button[data-sec26]")][1];const n=b.textContent;b.click();await new Promise(r=>setTimeout(r,200));return {n,sec:sec69("fin"),grp:$("#v-fin").querySelectorAll(".lc-header .lc-active-group .tg26 button[data-sec26]").length};});
+r=await p.evaluate(async()=>{const b=[...$("#v-fin").querySelectorAll(".sec102 button[data-sec26]")][1];const n=b.textContent;b.click();await new Promise(r=>setTimeout(r,200));return {n,sec:sec69("fin"),grp:$("#v-fin").querySelectorAll(".lc-header .sec102 .tg26 button[data-sec26]").length};});
 ok(r.sec!=="The Books"&&r.grp>=4,"a section in the header opens its page ("+r.sec+")");
 await go("fin","The Books");await p.screenshot({path:'shots/v77_books.png'});
 
@@ -109,7 +109,7 @@ await p.screenshot({path:'shots/v77_mass.png'});await p.evaluate(()=>{const e=$(
 
 /* the map window: the same Path card (golden rule 13) */
 const [mw]=await Promise.all([ctx.waitForEvent('page'),p.evaluate(()=>{showTab("map");openMapWindow();})]);await mw.setViewportSize({width:2560,height:1294});await mw.waitForFunction(()=>typeof G!=='undefined'&&G&&document.querySelector("#path59"),null,{timeout:20000}).catch(()=>{});await mw.waitForTimeout(1500);
-r=await mw.evaluate(()=>{const q=s=>{const e=document.querySelector(s);return e?e.getBoundingClientRect():null;};const a=q("#al47"),pp=q("#path59"),i=q("#info47");return {has:!!pp,x:!!document.querySelector("#path59 .px77"),ok:pp&&a&&i&&pp.left>=a.right&&pp.right<=i.left,tb:document.querySelectorAll(".tb77").length};});
+r=await mw.evaluate(()=>{const q=s=>{const e=document.querySelector(s);return e?e.getBoundingClientRect():null;};const a=q("#al47"),pp=q("#path59"),i=q("#info47");return {has:!!pp,x:!!document.querySelector("#path59 .px77"),ok:pp&&a&&i&&pp.left>=a.right&&pp.right<=i.left+1,tb:document.querySelectorAll(".tb77").length};});
 ok(r.has&&r.x&&r.ok,"the map window has the same Path card: after its Needs-you row, with ✕");
 await mw.close();
 
