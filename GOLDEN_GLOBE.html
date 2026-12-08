@@ -2076,7 +2076,7 @@ details.lb33.dd36>summary{grid-template-columns:44px minmax(150px,260px) 1fr min
 <script>
 /* ================= GOLDEN GLOBE — DATA ================= */
 "use strict";
-const BUILD_ID = "v108 (2026-12-08)";
+const BUILD_ID = "v109 (2026-12-08)";
 
 /* ---------- products (US DISTRIBUTION TAB / PRODUCTION INFO) ---------- */
 const PRODUCTS = [
@@ -32096,6 +32096,371 @@ try{addSec26("codex","Start here","Tips & Tricks");extPage26("codex","Tips & Tri
 	const mark=()=>{RT108.in=Date.now();};["pointerdown","keydown","wheel"].forEach(ev=>document.addEventListener(ev,mark,{capture:true,passive:true}));
 	addEventListener("resize",()=>place108());if(!RT108.tm)RT108.tm=setInterval(tick108,V108.tick);}catch(e){console.warn("v108 boot",e);}};setTimeout(go,400);})();
 /* ===== end v108 ===== */
+/* ===== v109: the portraits in style D — L'Inchiostro, a graphic-novel panel (the owner, Session 52: "I would also do D for the portraits but I saw some blue lining on the faces, remove that") =====
+   Every face is drawn in bold ink lines, flat colour and hard shadows with hatching, the city at night behind — no neon rim (the teal lining is gone). One face model
+   (`geo109` head, eyes, nose, mouth, ears, neck, torso; `hair109`, `beard109`, `glasses109`, `clothes109`), drawn by `ink109(P)`; the person's data → P in `pp109(n)`
+   (gender, age, skin by origin, hair by age and origin, beard, glasses by role, clothes by role, the scars of v76 only through `scar76`). Shared patterns, the sky and the
+   city sit once in `#defs109`; the clip ids come from the person, so a face is the same string every time. `face75` keeps its name, its cache and the job props. */
+const V109={stub:120,cache:900};
+const CX109=300;
+function hx109(c){c=String(c||"#000").replace("#","");if(c.length===3)c=c.split("").map(x=>x+x).join("");const n=parseInt(c.slice(0,6),16)||0;return [n>>16&255,n>>8&255,n&255];}
+function tx109(a){return "#"+a.map(x=>Math.max(0,Math.min(255,Math.round(x))).toString(16).padStart(2,"0")).join("");}
+function sh109(c,f){let [r,g,b]=hx109(c);if(f<0){r*=1+f;g*=1+f;b*=1+f;}else{r+=(255-r)*f;g+=(255-g)*f;b+=(255-b)*f;}return tx109([r,g,b]);}
+function mx109(a,b,t){const A=hx109(a),B=hx109(b);return tx109(A.map((v,i)=>v*(1-t)+B[i]*t));}
+function geo109(P){const CX=CX109,w=(P.w||112)*1.14,f=P.g==="f",jaw=P.jaw||(f?.62:.8),y0=f?160:154,chin=f?476:486,cy=chin,K=(chin-y0)/377;
+	const head=`M${CX},${y0} C${CX+w*.78},${y0} ${CX+w*1.02},${y0+38*K} ${CX+w*1.03},${y0+105*K} C${CX+w*1.06},${y0+150*K} ${CX+w*1.05},${y0+200*K} ${CX+w*(f?.97:1)},${y0+245*K} C${CX+w*jaw*1.04},${y0+292*K} ${CX+w*(f?.5:.58)},${cy-28} ${CX+w*(f?.26:.32)},${cy-8} Q${CX},${cy+8} ${CX-w*(f?.26:.32)},${cy-8} C${CX-w*(f?.5:.58)},${cy-28} ${CX-w*jaw*1.04},${y0+292*K} ${CX-w*(f?.97:1)},${y0+245*K} C${CX-w*1.05},${y0+200*K} ${CX-w*1.06},${y0+150*K} ${CX-w*1.03},${y0+105*K} C${CX-w*1.02},${y0+38*K} ${CX-w*.78},${y0} ${CX},${y0}Z`;
+	const ey=y0+(chin-y0)*.47,ex=w*.41,ew=w*(f?.2:.185),eh=f?14:12.5;
+	const eye=s=>{const x=CX+s*ex;return {x,y:ey,
+		white:`M${x-ew},${ey+1} Q${x-ew*.3},${ey-eh} ${x+ew*.15},${ey-eh*.9} Q${x+ew*.7},${ey-eh*.6} ${x+ew},${ey+1} Q${x+ew*.2},${ey+eh*.75} ${x-ew},${ey+1}Z`,
+		lid:`M${x-ew-3},${ey+1} Q${x-ew*.3},${ey-eh-3} ${x+ew*.15},${ey-eh-2.5} Q${x+ew*.75},${ey-eh*.7} ${x+ew+3},${ey+2}`,
+		crease:`M${x-ew*.9},${ey-eh-4} Q${x},${ey-eh-13} ${x+ew*.95},${ey-eh-3}`,
+		bag:`M${x-ew*.85},${ey+9} Q${x},${ey+eh*1.9} ${x+ew*.9},${ey+8}`,
+		sock:`M${x-ew*1.35},${ey-6} Q${x-ew*.2},${ey-eh*3.1} ${x+ew*1.3},${ey-eh*1.2} Q${x+ew*1.35},${ey+eh*1.4} ${x},${ey+eh*1.6} Q${x-ew*1.3},${ey+eh*1.1} ${x-ew*1.35},${ey-6}Z`};};
+	const by=ey-(f?40:34),bw=w*(f?.27:.29),bt=f?6:9;
+	const brow=s=>{const a=CX+s*w*.16,b=CX+s*(w*.16+bw*2);return `M${a},${by+5} Q${(a+b)/2},${by-bt-(f?6:3)} ${b},${by+3+(f?-2:2)} Q${(a+b)/2},${by-(f?2:0)} ${a},${by+5+bt*.5}Z`;};
+	const ny=ey+(f?62:70),nw=w*(f?.19:.23);
+	const nose={bridgeR:`M${CX+w*.09},${ey-10} C${CX+w*.13},${ey+30} ${CX+w*.17},${ny-30} ${CX+nw},${ny-6}`,
+		tip:`M${CX-nw},${ny-4} Q${CX-nw*1.15},${ny+10} ${CX-nw*.55},${ny+9} Q${CX-nw*.25},${ny+3} ${CX},${ny+8} Q${CX+nw*.25},${ny+3} ${CX+nw*.55},${ny+9} Q${CX+nw*1.15},${ny+10} ${CX+nw},${ny-4}`,
+		under:`M${CX-nw*.9},${ny+6} Q${CX},${ny+22} ${CX+nw*.95},${ny+6} Q${CX},${ny+30} ${CX-nw*.9},${ny+6}Z`,
+		nl:[`M${CX-nw*.62},${ny+5} q5,-5 10,-1`,`M${CX+nw*.62},${ny+5} q-5,-5 -10,-1`],
+		side:`M${CX+w*.09},${ey+5} C${CX+w*.2},${ey+40} ${CX+nw*1.25},${ny-25} ${CX+nw*1.05},${ny+6} L${CX+nw*.4},${ny+8} C${CX+w*.08},${ny-30} ${CX+w*.05},${ey+30} ${CX+w*.05},${ey}Z`};
+	const my=ny+(f?34:37),mw=w*(f?.36:.4),ul=f?9:6,ll=f?11:8;
+	const mouth={line:`M${CX-mw},${my} Q${CX-mw*.5},${my+2} ${CX},${my+1} Q${CX+mw*.5},${my+2} ${CX+mw},${my}`,
+		up:`M${CX-mw},${my} Q${CX-mw*.55},${my-ul*.9} ${CX-mw*.16},${my-ul} Q${CX},${my-ul*.55} ${CX+mw*.16},${my-ul} Q${CX+mw*.55},${my-ul*.9} ${CX+mw},${my} Q${CX},${my+2} ${CX-mw},${my}Z`,
+		lo:`M${CX-mw},${my} Q${CX},${my+2} ${CX+mw},${my} Q${CX+mw*.55},${my+ll*1.5} ${CX},${my+ll*1.6} Q${CX-mw*.55},${my+ll*1.5} ${CX-mw},${my}Z`,
+		chinSh:`M${CX-mw*.6},${my+ll*2.4} Q${CX},${my+ll*3.3} ${CX+mw*.6},${my+ll*2.4} Q${CX},${my+ll*2.8} ${CX-mw*.6},${my+ll*2.4}Z`,
+		fold:[`M${CX-nw*1.25},${ny-2} Q${CX-mw*1.35},${my-8} ${CX-mw*1.2},${my+14}`,`M${CX+nw*1.25},${ny-2} Q${CX+mw*1.35},${my-8} ${CX+mw*1.2},${my+14}`]};
+	const ear=s=>{const x=CX+s*w*1.0;return `M${x},${ey-18} C${x+s*24},${ey-34} ${x+s*30},${ey+20} ${x+s*18},${ey+48} C${x+s*10},${ey+64} ${x+s*2},${ey+62} ${x-s*3},${ey+50}Z`;};
+	const neckW=w*(f?.42:.56);
+	const neck=`M${CX-neckW*.95},${cy-90} C${CX-neckW*.92},${cy-20} ${CX-neckW*1.0},${cy+25} ${CX-neckW*1.5},${cy+62} L${CX+neckW*1.5},${cy+62} C${CX+neckW*1.0},${cy+25} ${CX+neckW*.92},${cy-20} ${CX+neckW*.95},${cy-90}Z`;
+	const neckSh=`M${CX-neckW*1.1},${cy-30} Q${CX},${cy+50} ${CX+neckW*1.1},${cy-30} L${CX+neckW*1.1},${cy+5} Q${CX},${cy+75} ${CX-neckW*1.1},${cy+5}Z`;
+	const sw=f?190:225;const torso=`M-20,760 C-10,${cy+190} 30,${cy+120} ${CX-sw},${cy+105} C${CX-sw*.6},${cy+88} ${CX-neckW*1.6},${cy+62} ${CX-neckW*1.2},${cy+50} L${CX+neckW*1.2},${cy+50} C${CX+neckW*1.6},${cy+62} ${CX+sw*.6},${cy+88} ${CX+sw},${cy+105} C570,${cy+120} 610,${cy+190} 620,760Z`;
+	const sh=`M${CX+w*.22},${y0} C${CX+w*.5},${y0+60*K} ${CX+w*.62},${y0+120*K} ${CX+w*.58},${y0+180*K} C${CX+w*.52},${y0+240*K} ${CX+w*.6},${y0+300*K} ${CX+w*.3},${cy-20} L${CX+w*.1},${cy+10} L${CX+w*1.4},${cy+10} L${CX+w*1.4},${y0}Z`;
+	const sh2=`M${CX+w*.62},${y0+40*K} C${CX+w*.85},${y0+130*K} ${CX+w*.8},${y0+230*K} ${CX+w*.6},${cy-40} L${CX+w*1.4},${cy} L${CX+w*1.4},${y0}Z`;
+	const jawSh=`M${CX-w*.7},${y0+300*K} Q${CX},${cy+40} ${CX+w*.95},${y0+260*K} L${CX+w*1.2},${cy+30} L${CX-w*1.2},${cy+30}Z`;
+	return {K,w,f,y0,cy,head,eye,brow,nose,mouth,ear,neck,neckSh,torso,sh,sh2,jawSh,ey,ex,ew,eh,by,ny,my,mw,neckW};}
+function hair109(G,P){const CX=CX109,{w,y0,ey}=G,s=P.hair,c=P.hairC;const hl=y0+(G.cy-y0)*(P.age>55&&P.g==="m"?.24:P.g==="m"?.15:.17);let back="",front="",lines=[],shine="";
+	/* a hairline with temples and a dip at the parting; strands are short flicks that follow the comb, never even ribs (that read as a knitted cap) */
+	const line=(top,side,dip)=>`M${CX-w*1.04},${ey-side} C${CX-w*1.1},${y0-top*.2} ${CX-w*.62},${y0-top} ${CX-w*.05},${y0-top} C${CX+w*.62},${y0-top*1.1} ${CX+w*1.12},${y0-top*.1} ${CX+w*1.04},${ey-side} C${CX+w*1.0},${ey-side-30} ${CX+w*.96},${hl+4} ${CX+w*.82},${hl-8} C${CX+w*.55},${hl-22} ${CX+w*.2},${hl-4+dip} ${CX-w*.22},${hl+dip} C${CX-w*.5},${hl+dip} ${CX-w*.72},${hl-14} ${CX-w*.86},${hl-6} C${CX-w*.97},${hl+6} ${CX-w*1.01},${ey-side-30} ${CX-w*1.04},${ey-side}Z`;
+	const flick=(n,top,dir,len)=>{for(let i=0;i<n;i++){const t=(i+.5)/n,x=CX-w*.95+t*w*1.9,yb=hl+6+Math.abs(t-.45)*40,ln=len*(.6+((i*7)%5)/8);lines.push(`M${x.toFixed(1)},${(yb-4).toFixed(1)} q${(dir*ln*.3).toFixed(1)},${(-ln*.6).toFixed(1)} ${(dir*ln*.8).toFixed(1)},${(-ln).toFixed(1)}`);}};
+	if(s==="slick"){front=line(30,30,6);for(let i=0;i<8;i++){const t=i/7;lines.push(`M${CX-w*(.85-t*1.55)},${hl+12-Math.sin(t*3.14)*8} C${CX-w*(.7-t*1.3)},${y0+10} ${CX-w*(.35-t*.85)},${y0-20} ${CX+w*(.15+t*.55)},${y0-22}`);}
+		shine=`M${CX-w*.55},${y0-6} C${CX-w*.2},${y0-24} ${CX+w*.3},${y0-24} ${CX+w*.6},${y0-8}`;}
+	else if(s==="short"){front=line(20,36,4);flick(11,20,1,26);shine=`M${CX-w*.5},${y0-4} C${CX-w*.15},${y0-16} ${CX+w*.25},${y0-16} ${CX+w*.55},${y0-4}`;}
+	else if(s==="buzz"){front=line(8,40,0);}
+	else if(s==="bald"){front=`M${CX-w*1.04},${ey-20} C${CX-w*1.08},${ey-60} ${CX-w*1.0},${y0+50} ${CX-w*.92},${y0+40} L${CX-w*.98},${ey-10}Z M${CX+w*1.04},${ey-20} C${CX+w*1.08},${ey-60} ${CX+w*1.0},${y0+50} ${CX+w*.92},${y0+40} L${CX+w*.98},${ey-10}Z`;}
+	else if(s==="curly"){let d=`M${CX-w*1.08},${ey-24}`;for(let i=0;i<=12;i++){const a=Math.PI*(1+i/12),r=w*1.1;d+=` Q${CX+Math.cos(a-.13)*r*1.1},${y0+80+Math.sin(a-.13)*118} ${CX+Math.cos(a)*r},${y0+80+Math.sin(a)*106}`;}
+		front=d+` C${CX+w*.9},${y0+40} ${CX+w*.5},${hl+6} ${CX},${hl} C${CX-w*.5},${hl+6} ${CX-w*.9},${y0+40} ${CX-w*1.08},${ey-24}Z`;}
+	else if(s==="long"||s==="waves"){back=`M${CX-w*1.12},${y0+60} C${CX-w*1.4},${y0+200} ${CX-w*1.45},${G.cy+40} ${CX-w*1.5},${G.cy+150} Q${CX},${G.cy+190} ${CX+w*1.5},${G.cy+150} C${CX+w*1.45},${G.cy+40} ${CX+w*1.4},${y0+200} ${CX+w*1.12},${y0+60}Z`;
+		front=`M${CX-w*1.1},${G.cy-30} C${CX-w*1.25},${y0+60} ${CX-w*.7},${y0-36} ${CX+w*.05},${y0-34} C${CX+w*.85},${y0-30} ${CX+w*1.25},${y0+60} ${CX+w*1.1},${G.cy-30} C${CX+w*1.0},${ey} ${CX+w*.95},${y0+70} ${CX+w*.35},${hl-4} C${CX+w*.1},${hl+30} ${CX-w*.3},${y0+60} ${CX-w*.6},${hl+10} C${CX-w*.95},${y0+90} ${CX-w*1.0},${ey+20} ${CX-w*1.1},${G.cy-30}Z`;
+		for(let i=0;i<(s==="waves"?7:4);i++){const t=i/6;lines.push(`M${CX+w*(.2+t*.15)},${y0-28+t*8} C${CX+w*(.7+t*.2)},${y0+20} ${CX+w*(1.05+t*.1)},${y0+160} ${CX+w*(1.0+t*.12)},${G.cy-20+t*20}`);
+			lines.push(`M${CX-w*(.1+t*.2)},${y0-26+t*8} C${CX-w*(.75+t*.2)},${y0+30} ${CX-w*(1.1+t*.1)},${y0+170} ${CX-w*(1.05+t*.12)},${G.cy-20+t*20}`);}
+		shine=`M${CX-w*.45},${y0-14} C${CX-w*.1},${y0-28} ${CX+w*.3},${y0-26} ${CX+w*.6},${y0-10}`;}
+	else if(s==="bun"){back=`M${CX+w*.55},${y0+10} a${w*.36},${w*.32} 0 1 1 ${w*.01},0Z`;
+		front=`M${CX-w*1.05},${ey-30} C${CX-w*1.12},${y0-4} ${CX-w*.6},${y0-28} ${CX},${y0-26} C${CX+w*.6},${y0-28} ${CX+w*1.12},${y0-4} ${CX+w*1.05},${ey-30} C${CX+w*.95},${y0+50} ${CX+w*.5},${hl-4} ${CX},${hl-8} C${CX-w*.5},${hl-4} ${CX-w*.95},${y0+50} ${CX-w*1.05},${ey-30}Z`;
+		for(let i=0;i<7;i++){const t=i/6;lines.push(`M${CX-w*(.95-t*1.9)},${hl+2-Math.sin(t*3.14)*14} C${CX-w*(.8-t*1.6)},${y0+20} ${CX-w*(.3-t*.9)},${y0-12} ${CX+w*.55},${y0-10}`);}}
+	else if(s==="bob"){back=`M${CX-w*1.15},${y0+50} C${CX-w*1.35},${ey+30} ${CX-w*1.3},${G.cy-40} ${CX-w*1.15},${G.cy-10} L${CX+w*1.15},${G.cy-10} C${CX+w*1.3},${G.cy-40} ${CX+w*1.35},${ey+30} ${CX+w*1.15},${y0+50}Z`;
+		front=`M${CX-w*1.12},${G.cy-30} C${CX-w*1.25},${y0+40} ${CX-w*.7},${y0-36} ${CX},${y0-34} C${CX+w*.7},${y0-36} ${CX+w*1.25},${y0+40} ${CX+w*1.12},${G.cy-30} C${CX+w*1.0},${ey+20} ${CX+w*.98},${y0+60} ${CX+w*.6},${hl+14} L${CX-w*.75},${hl+18} C${CX-w*.98},${y0+60} ${CX-w*1.0},${ey+20} ${CX-w*1.12},${G.cy-30}Z`;
+		for(let i=0;i<4;i++){const t=i/3;[-1,1].forEach(d=>lines.push(`M${CX+d*w*(.35+t*.5)},${y0-26+t*30} C${CX+d*w*(.8+t*.3)},${y0+40} ${CX+d*w*(1.05+t*.08)},${ey+10} ${CX+d*w*(1.0+t*.1)},${G.cy-34}`));}
+		shine=`M${CX-w*.5},${y0-12} C${CX-w*.15},${y0-26} ${CX+w*.25},${y0-26} ${CX+w*.55},${y0-12}`;}
+	return {back,front,lines,c,shine};}
+function beard109(G,P){const CX=CX109,{w,ny,my,mw,cy}=G;const t=P.beard;if(!t||t==="none")return null;
+	const mus=`M${CX-mw*1.05},${my+2} Q${CX-mw*.9},${ny+12} ${CX-mw*.3},${ny+14} Q${CX},${ny+20} ${CX+mw*.3},${ny+14} Q${CX+mw*.9},${ny+12} ${CX+mw*1.05},${my+2} Q${CX+mw*.5},${my-4} ${CX},${my-3} Q${CX-mw*.5},${my-4} ${CX-mw*1.05},${my+2}Z`;
+	const full=`M${CX-w*.98},${G.ey+40} C${CX-w*.95},${my-20} ${CX-w*.8},${cy-10} ${CX-w*.3},${cy+22} Q${CX},${cy+38} ${CX+w*.3},${cy+22} C${CX+w*.8},${cy-10} ${CX+w*.95},${my-20} ${CX+w*.98},${G.ey+40} C${CX+w*.85},${my-10} ${CX+mw*1.2},${my+30} ${CX},${my+24} C${CX-mw*1.2},${my+30} ${CX-w*.85},${my-10} ${CX-w*.98},${G.ey+40}Z`;
+	const goatee=`M${CX-mw*.55},${my+12} Q${CX-mw*.6},${cy-4} ${CX},${cy+10} Q${CX+mw*.6},${cy-4} ${CX+mw*.55},${my+12} Q${CX},${my+20} ${CX-mw*.55},${my+12}Z`;
+	const area=`M${CX-w*.97},${G.ey+30} C${CX-w*.95},${my-10} ${CX-w*.7},${cy-12} ${CX-w*.3},${cy-2} Q${CX},${cy+10} ${CX+w*.3},${cy-2} C${CX+w*.7},${cy-12} ${CX+w*.95},${my-10} ${CX+w*.97},${G.ey+30} L${CX+w*.6},${my-30} Q${CX},${ny+4} ${CX-w*.6},${my-30}Z`;
+	return {t,mus,full,goatee,area,d:t==="stubble"?area:t==="full"?full:t==="goatee"?goatee:mus};}
+function glasses109(G,P){if(!P.glasses)return null;const CX=CX109,{ex,ew,ey}=G;const r=P.glasses==="round";const L=CX-ex,R=CX+ex,a=ew*1.45,b=r?ew*1.3:ew*1.05;
+	const lens=x=>r?`M${x-a},${ey+2} a${a},${b} 0 1 0 ${a*2},0 a${a},${b} 0 1 0 ${-a*2},0Z`:`M${x-a},${ey-b*.7} Q${x},${ey-b*1.05} ${x+a},${ey-b*.8} Q${x+a*1.05},${ey+b*1.2} ${x+a*.2},${ey+b*1.25} Q${x-a*.95},${ey+b*1.15} ${x-a},${ey-b*.7}Z`;
+	return {L:lens(L),R:lens(R),bridge:`M${L+a},${ey-b*.4} Q${CX},${ey-b*.9} ${R-a},${ey-b*.4}`,arms:[`M${L-a},${ey-b*.5} L${L-a-28},${ey-b*.7}`,`M${R+a},${ey-b*.5} L${R+a+28},${ey-b*.7}`],tint:P.glasses==="aviator"};}
+function clothes109(G,P){const CX=CX109,{neckW}=G,cy=G.cy-30,k=P.cloth||"suit";const col=P.clothC||"#1d1d24";const flip=d=>d.replace(/(-?\d+\.?\d*),(-?\d+\.?\d*)/g,(m,x,y)=>(600-+x)+","+y);
+	const lapL=`M${CX-neckW*1.2},${cy+86} L${CX-14},${cy+270} L${CX-80},750 L${CX-170},750 L${CX-neckW*1.55},${cy+150}Z`;
+	const shirt=`M${CX-neckW*1.2},${cy+86} L${CX},${cy+250} L${CX+neckW*1.2},${cy+86} L${CX+neckW*.9},${cy+70} L${CX},${cy+120} L${CX-neckW*.9},${cy+70}Z`;
+	const collarL=`M${CX-neckW*.95},${cy+66} L${CX-6},${cy+128} L${CX-neckW*.55},${cy+150} L${CX-neckW*1.25},${cy+96}Z`;
+	return {k,col,lapL,lapR:flip(lapL),shirt,collarL,collarR:flip(collarL),
+		tie:`M${CX-11},${cy+124} L${CX+11},${cy+124} L${CX+16},${cy+150} L${CX+26},${cy+260} L${CX},${cy+290} L${CX-26},${cy+260} L${CX-16},${cy+150}Z`,knot:`M${CX-13},${cy+116} L${CX+13},${cy+116} L${CX+10},${cy+142} L${CX-10},${cy+142}Z`,
+		turtle:`M${CX-neckW*1.08},${cy+20} Q${CX},${cy+50} ${CX+neckW*1.08},${cy+20} L${CX+neckW*1.3},${cy+100} Q${CX},${cy+130} ${CX-neckW*1.3},${cy+100}Z`,
+		open:`M${CX-neckW*1.05},${cy+80} L${CX},${cy+200} L${CX+neckW*1.05},${cy+80}Z`,dress:`M${CX-neckW*1.6},${cy+100} Q${CX},${cy+215} ${CX+neckW*1.6},${cy+100}`,
+		hood:`M${CX-neckW*1.7},${cy+60} Q${CX},${cy+150} ${CX+neckW*1.7},${cy+60} L${CX+neckW*1.9},${cy+110} Q${CX},${cy+200} ${CX-neckW*1.9},${cy+110}Z`,
+		tieC:P.tieC||"#7a1022"};}
+function clothShapes109(C,fill){let s="";const st=` stroke="${fill.stroke}" stroke-width="${fill.sw||3}" stroke-linejoin="round"`;
+	if(C.k==="suit"){s+=`<path d="${C.shirt}" fill="${fill.shirt}"${st}/><path d="${C.collarL}" fill="${fill.shirt}"${st}/><path d="${C.collarR}" fill="${fill.shirtDark}"${st}/>`+(fill.noTie?"":`<path d="${C.tie}" fill="${fill.tie}"${st}/><path d="${C.knot}" fill="${fill.tieDark}"${st}/>`)+`<path d="${C.lapL}" fill="${fill.jacket}"${st}/><path d="${C.lapR}" fill="${fill.jacketDark}"${st}/>`;}
+	else if(C.k==="open"){s+=`<path d="${C.open}" fill="${fill.skinV}"${st}/><path d="${C.collarL}" fill="${fill.jacket}"${st}/><path d="${C.collarR}" fill="${fill.jacketDark}"${st}/>`;}
+	else if(C.k==="turtle"){s+=`<path d="${C.turtle}" fill="${fill.jacket}"${st}/>`;}
+	else if(C.k==="hood"){s+=`<path d="${C.hood}" fill="${fill.jacket}"${st}/><path d="M${CX109-14},${C.cy0+120} v70 M${CX109+14},${C.cy0+120} v70" stroke="#efe8da" stroke-width="5"/>`;}
+	else if(C.k==="dress"){s+=`<path d="${C.dress}" fill="none" stroke="${fill.pearl}" stroke-width="7" stroke-dasharray="1 11" stroke-linecap="round"/>`;}
+	return s;}
+/* the shared parts: hatching, the sky, the city, the soft light — once in the document */
+function defs109(){if(document.getElementById("defs109"))return;const ink="#120c0a";let city="",x=0,i=0;
+	while(x<620){const bw=40+((i*37)%50),bh=140+((i*71)%220);city+=`<rect x="${x}" y="${750-bh-150}" width="${bw}" height="${bh+150}" fill="#14182a" stroke="${ink}" stroke-width="2"/>`;
+		for(let r=0;r<bh/22;r++)for(let c=0;c<bw/14-1;c++)if(((i+r*3+c*7)%5)===0)city+=`<rect x="${x+6+c*14}" y="${750-bh-140+r*22}" width="6" height="9" fill="#f0b45a" opacity=".85"/>`;x+=bw+4;i++;}
+	const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.id="defs109";s.setAttribute("aria-hidden","true");s.setAttribute("width","0");s.setAttribute("height","0");s.style.cssText="position:absolute;width:0;height:0;overflow:hidden";
+	s.innerHTML=`<defs><pattern id="hx109" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-50)"><line x1="0" y1="0" x2="0" y2="7" stroke="${ink}" stroke-width="1.3"/></pattern>
+	<pattern id="hy109" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-50)"><line x1="0" y1="0" x2="0" y2="6" stroke="${ink}" stroke-width="1.5"/><line x1="0" y1="3" x2="6" y2="3" stroke="${ink}" stroke-width="1.1"/></pattern>
+	<linearGradient id="sky109" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2440"/><stop offset=".55" stop-color="#6a2c44"/><stop offset="1" stop-color="#e0703a"/></linearGradient>
+	<radialGradient id="bl109"><stop offset="0" stop-color="#d4604a" stop-opacity=".55"/><stop offset="1" stop-color="#d4604a" stop-opacity="0"/></radialGradient>
+	<radialGradient id="lt109"><stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+	<radialGradient id="dk109"><stop offset="0" stop-color="#3a140c" stop-opacity=".35"/><stop offset="1" stop-color="#3a140c" stop-opacity="0"/></radialGradient>
+	<symbol id="city109" viewBox="0 0 600 750">${city}</symbol></defs>`;document.body.appendChild(s);}
+/* the person → the drawing's inputs */
+function pp109(n){let R;try{R=rng((G.seed||"")+"|ink109|"+n);}catch(e){let s=0;for(const c of String(n))s=(s*31+c.charCodeAt(0))>>>0;R=()=>(s=(s*1664525+1013904223)>>>0)/4294967296;}
+	const pk=a=>a[Math.floor(R()*a.length)],E=eth75(n),role=role75(n),kid=role==="kid";let g="m",age=22+Math.floor(R()*38);try{g=gender53(n);const p=G.fam22.p[n];if(p)age=age22(p);}catch(e){}
+	const f=g==="f",skin=pk(SKIN75[E]||SKIN75.white),grey=age>=58||(age>=46&&R()<.4);
+	const hairC=grey?pk(["#b9b3aa","#8f8a84","#d8d4cc"]):E==="white"||E==="slav"?pk(["#3a2616","#6b4423","#b98a3e","#8a3a1c","#1f1611"]):E==="ital"?pk(["#1f1611","#2e1d12","#4a2f1a"]):pk(["#120d0a","#1a120d","#241710"]);
+	const hair=f?(kid?pk(["long","bob"]):age>60?pk(["bun","bun","bob"]):pk(["long","waves","bob","bun","waves"])):kid?pk(["short","short","curly"]):(age>42&&R()<.3)?"bald":E==="black"?pk(["buzz","buzz","curly","short","bald"]):pk(["slick","slick","short","buzz","bald"]);
+	const beard=f||kid?"none":role==="biker"?(R()<.8?"full":"moustache"):role==="priest"||role==="cop"?(R()<.3?"moustache":"none"):pk(["none","none","stubble","stubble","full","goatee","moustache"]);
+	const glasses=kid?"":role==="lab"?(R()<.7?"round":""):role==="office"||role==="priest"?(R()<.35?"round":""):role==="suit"||role==="boss"?(R()<.15?"round":""):role==="street"||role==="biker"?(R()<.15?"aviator":""):age>55&&R()<.35?"round":"";
+	let street="#3a3a3a";try{const W_=who24(n);street=(W_.riv&&FAC[W_.riv.fac]&&FAC[W_.riv.fac].c)||pk(["#3d4a2a","#2f3340","#4a2a2a","#3a3a3a"]);}catch(e){}
+	const CL={boss:["suit","#23232b","#7a1022"],suit:["suit",pk(["#2b2f3a","#3a2f28","#1f2a2a"]),pk(["#2a3a6a","#5a1a1a","#3a3a3a"])],office:["suit",pk(["#3b3f4a","#4a4038"]),pk(["#2a3a6a","#3a3a3a"])],
+		street:[pk(["hood","hood","open","turtle"]),street,""],biker:["open","#17130f",""],cop:["suit","#1c2a4a","#0f1420"],lab:["open","#e9e6dc",""],priest:["turtle","#121212",""],
+		work:["open",pk(["#5a4a36","#3f4f5a","#6a3a2e","#4a5a3a"]),""],kid:["turtle",pk(["#7a3b3b","#3b5a7a","#5a7a3b"]),""]}[role]||["open","#3a3a3a",""];
+	let cloth=CL[0],clothC=CL[1],tieC=CL[2];if(f&&!kid&&["suit","boss","office","work"].includes(role)){cloth=pk(["dress","dress","suit"]);clothC=pk(["#6e1a24","#2a3a5a","#3a2a4a","#1f3a34","#5a3a1a","#121216"]);tieC=clothC;}
+	let sc=0;try{sc=scar76(n)||0;}catch(e){}
+	if(n==="Luis Virelli"){/* Luis: one look, always — slicked dark hair, stubble, the dark suit and the red tie */return {n,g:"m",age,kid:false,role:"boss",skin:SKIN75.ital[0],hair:"slick",hairC:"#1f1611",beard:"stubble",glasses:"",cloth:"suit",clothC:"#23232b",tieC:"#7a1022",sc:0,eye:"#3a2416",lip:"#a8343c",w:114,earring:false,R};}
+	return {n,g,age,kid,role,skin,hair,hairC,beard,glasses,cloth,clothC,tieC,sc,eye:pk(["#3a2416","#4a3a28","#2a1a10","#56708a","#3a5a3a","#5a3a1a"]),lip:pk(["#a8343c","#8a2a3a","#b8524a","#7e2a30"]),
+		w:(kid?96:f?104:112)+Math.floor(R()*8),earring:f&&!kid&&R()<.7,R};}
+/* the drawing: ink, flat colour, a hard shadow with hatching, the city behind. No rim light. "@" stands for this face's own id number. */
+function ink109(P){const CX=CX109,G=geo109(P),H=hair109(G,P),B=beard109(G,P),Gl=glasses109(G,P),C=clothes109(G,P),E=[G.eye(-1),G.eye(1)],sk=P.skin,ink="#120c0a",sh1=sh109(mx109(sk,"#9a4a32",.22),-.16),sh2=sh109(mx109(sk,"#7a3426",.3),-.32),w=G.w,sw=4,u="k@";
+	C.cy0=G.cy-30;const O=`stroke="${ink}" stroke-width="${sw}" stroke-linejoin="round"`;
+	let s=`<defs><clipPath id="${u}h"><path d="${G.head}"/></clipPath><clipPath id="${u}n"><path d="${G.neck}"/></clipPath>${B&&B.t==="stubble"?`<clipPath id="${u}b"><path d="${B.area}"/></clipPath>`:""}</defs>
+	<rect x="0" y="0" width="600" height="750" fill="url(#sky109)"/><use href="#city109" x="0" y="0" width="600" height="750"/><circle cx="482" cy="318" r="40" fill="#f3d9a0" opacity=".9"/>`;
+	if(H.back)s+=`<path d="${H.back}" fill="${H.c}" ${O}/><path d="${H.back}" fill="url(#hx109)" opacity=".6"/>`;
+	s+=`<path d="${G.torso}" fill="${C.col}" ${O}/>`+clothShapes109(C,{jacket:sh109(C.col,.15),jacketDark:sh109(C.col,-.4),shirt:"#efe8da",shirtDark:"#b7ad9e",tie:C.tieC||C.col,tieDark:sh109(C.tieC||C.col,-.3),skinV:sk,stroke:ink,sw:3,pearl:"#f4ead2",noTie:!C.tieC})
+		+`<path d="M${CX+60},${G.cy+90} C${CX+160},${G.cy+110} ${CX+230},${G.cy+150} ${CX+300},750 L700,750 L700,${G.cy+60}Z" fill="url(#hy109)" opacity=".7"/>`;
+	if(P.role==="priest")s+=`<rect x="${CX-22}" y="${G.cy-12}" width="44" height="16" fill="#f4f0e6" stroke="${ink}" stroke-width="2"/>`;
+	if(P.role==="cop")s+=`<path d="M${CX+120},${G.cy+150} l22,-10 l22,10 l-5,28 l-17,12 l-17,-12Z" fill="#e2c271" stroke="${ink}" stroke-width="3"/>`;
+	s+=`<path d="${G.neck}" fill="${sk}" ${O}/><g clip-path="url(#${u}n)"><path d="${G.neckSh}" fill="${sh2}"/><path d="M${CX+G.neckW*.2},0 L700,0 L700,800 L${CX+G.neckW*.1},800Z" fill="${sh1}" opacity=".45"/><path d="${G.neckSh}" fill="url(#hx109)" opacity=".3"/></g>`;
+	s+=`<path d="${G.ear(-1)}" fill="${sk}" ${O}/><path d="${G.ear(1)}" fill="${sh1}" ${O}/>`;
+	s+=`<path d="${G.head}" fill="${sk}"/><g clip-path="url(#${u}h)">`;
+	s+=`<path d="${G.sh}" fill="${sh1}"/><path d="${G.sh2}" fill="${sh2}" opacity=".55"/><path d="${G.sh2}" fill="url(#hx109)" opacity=".22"/><path d="${G.jawSh}" fill="${sh1}" opacity=".45"/>`;
+	s+=[-1,1].map(i=>`<ellipse cx="${CX+i*w*.5}" cy="${G.ny-4}" rx="${w*.3}" ry="${w*.2}" fill="url(#bl109)" opacity="${P.g==="f"?.75:.5}"/>`).join("");
+	s+=`<ellipse cx="${CX-w*.12}" cy="${G.y0+(G.ey-G.y0)*.45}" rx="${w*.5}" ry="${w*.26}" fill="url(#lt109)"/><ellipse cx="${CX-3}" cy="${G.ey+28}" rx="${w*.08}" ry="${w*.28}" fill="url(#lt109)"/>`;
+	E.forEach(e=>{s+=`<path d="${e.sock}" fill="${sh1}" opacity=".18"/>`;});
+	s+=`<path d="${G.nose.side}" fill="${sh1}"/><path d="${G.nose.under}" fill="${sh2}" opacity=".7"/><path d="${G.mouth.chinSh}" fill="${sh1}" opacity=".7"/>`;
+	if(B&&B.t==="stubble"){let d="";const n=V109.stub;for(let k=0;k<n;k++){const a=(k*137.5)%360,r=(k*5.9*340/n)%(w*.95);d+=`M${(CX+Math.cos(a)*r*1.05).toFixed(1)},${(G.my+Math.sin(a)*r*.55-8).toFixed(1)}h1.6`;}s+=`<path d="${d}" stroke="${ink}" stroke-width="2" clip-path="url(#${u}b)"/>`;}
+	if(P.age>40)s+=G.mouth.fold.map(d=>`<path d="${d}" stroke="${ink}" stroke-width="2.6" fill="none"/>`).join("");
+	if(P.age>55)for(let k=0;k<3;k++)s+=`<path d="M${CX-w*.45},${G.y0+G.K*(66+k*14)} Q${CX},${G.y0+G.K*(58+k*14)} ${CX+w*.4},${G.y0+G.K*(66+k*14)}" stroke="${ink}" stroke-width="1.8" fill="none"/>`;
+	if(P.age>48)E.forEach(e=>{s+=`<path d="${e.bag}" stroke="${ink}" stroke-width="1.6" fill="none" opacity=".7"/>`;});
+	s+=`</g><path d="${G.head}" fill="none" ${O}/>`;
+	s+=`<path d="${G.nose.tip}" fill="none" stroke="${ink}" stroke-width="2.6"/>`+G.nose.nl.map(d=>`<path d="${d}" stroke="${ink}" stroke-width="3.4" fill="none"/>`).join("")+`<path d="${G.nose.bridgeR}" stroke="${ink}" stroke-width="2" fill="none"/>`;
+	const lip=P.g==="f"&&!P.kid?P.lip:sh109(mx109(sk,"#b0503e",.45),-.08);
+	s+=`<path d="${G.mouth.up}" fill="${sh109(lip,-.2)}" stroke="${ink}" stroke-width="2"/><path d="${G.mouth.lo}" fill="${lip}" stroke="${ink}" stroke-width="2"/><path d="${G.mouth.line}" stroke="${ink}" stroke-width="3.2" fill="none"/>`;
+	E.forEach(e=>{s+=`<path d="${e.white}" fill="#f6efe2" stroke="${ink}" stroke-width="1.6"/><circle cx="${e.x+1}" cy="${e.y-1}" r="${G.eh*.78}" fill="${P.eye}" stroke="${ink}" stroke-width="1.6"/><circle cx="${e.x+1}" cy="${e.y-1}" r="${G.eh*.36}" fill="${ink}"/><circle cx="${e.x-2}" cy="${e.y-4}" r="2.8" fill="#fff"/><path d="${e.lid}" stroke="${ink}" stroke-width="4.6" fill="none" stroke-linecap="round"/><path d="${e.crease}" stroke="${ink}" stroke-width="1.8" fill="none"/>`;});
+	s+=[-1,1].map(i=>`<path d="${G.brow(i)}" fill="${sh109(H.c,-.2)}" stroke="${ink}" stroke-width="1.6"/>`).join("");
+	/* scars: only the people v76 gives scars to (golden rule 17) */
+	for(let k=0;k<Math.min(3,P.sc);k++){const R=P.R,sx=CX+(R()<.5?-1:1)*w*(.35+R()*.3),sy=G.ey-30+R()*90,dx=w*(.1+R()*.12),dy=w*(.3+R()*.3);
+		s+=`<path class="sc76" d="M${sx.toFixed(1)},${sy.toFixed(1)} l${dx.toFixed(1)},${dy.toFixed(1)}" stroke="#d6b0a0" stroke-width="5" stroke-linecap="round"/><path d="M${sx.toFixed(1)},${sy.toFixed(1)} l${dx.toFixed(1)},${dy.toFixed(1)}" stroke="${ink}" stroke-width="1.4"/>`;}
+	if(B&&B.t!=="stubble"){s+=`<path d="${B.d}" fill="${H.c}" ${O}/><path d="${B.d}" fill="url(#hx109)" opacity=".5"/>`;if(B.t!=="moustache")s+=`<path d="${B.mus}" fill="${sh109(H.c,-.1)}" stroke="${ink}" stroke-width="2.4"/>`;}
+	if(H.front)s+=`<path d="${H.front}" fill="${H.c}" ${O}/>`+(H.shine?`<path d="${H.shine}" stroke="${sh109(H.c,.35)}" stroke-width="7" fill="none" stroke-linecap="round" opacity=".6"/>`:"")+H.lines.map(d=>`<path d="${d}" stroke="${ink}" stroke-width="2" fill="none" opacity=".75" stroke-linecap="round"/>`).join("");
+	if(P.earring)[-1,1].forEach(i=>{s+=`<circle cx="${CX+i*(w*1.0+16)}" cy="${G.ey+56}" r="7" fill="#e2c271" stroke="${ink}" stroke-width="2"/>`;});
+	if(Gl)s+=`<path d="${Gl.L}" fill="${Gl.tint?"#2a3a40":"#fff"}" opacity="${Gl.tint?.75:.15}"/><path d="${Gl.R}" fill="${Gl.tint?"#2a3a40":"#fff"}" opacity="${Gl.tint?.8:.15}"/>`+[Gl.L,Gl.R,Gl.bridge,...Gl.arms].map(d=>`<path d="${d}" fill="none" stroke="${ink}" stroke-width="4"/>`).join("");
+	return s;}
+const FC109=new Map();
+face75=function(n){let key=n;try{key=n+"|"+(G&&G.seed)+"|"+((G.made||{})[n]?1:0)+"|"+scar76(n)+"|"+role75(n);}catch(e){}let t=FC109.get(key);
+	if(!t){try{if(document.body)defs109();const P=pp109(n);let pr="";try{const k=job85(n);if(k&&PROP85[k])pr=`<g data-j85="${k}">${PROP85[k]}</g>`;}catch(e){}
+		/* the clip ids come from the person: the same person drawn twice on a page carries the same shapes, so a repeated id is harmless, and the string stays the same on every draw */
+		const u="k"+(Math.abs(hstr(String(key)))>>>0).toString(36)+"_";t=`<svg class="fc75 d76" data-ink109="1" viewBox="0 0 100 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><svg x="0" y="0" width="100" height="120" viewBox="40 60 520 650" preserveAspectRatio="xMidYMid slice">${ink109(P).replace(/k@/g,u)}</svg>${pr}</svg>`;}
+		catch(e){console.warn("v109 face",e);return `<svg class="fc75" viewBox="0 0 100 120"></svg>`;}
+		FC109.set(key,t);if(FC109.size>V109.cache)FC109.delete(FC109.keys().next().value);}
+	return t;};
+(function boot109(){const go=()=>{try{if(!document.body)return setTimeout(go,200);defs109();}catch(e){console.warn("v109 defs",e);}};go();})();
+/* ===== v109b: a full background for everyone in Recruiting (the owner, Session 52: "expand the full background recruitment list — all recruits sections").
+   Lawyers, specialists and professionals had the street filler ("What Tony does best is fighting … waits for the next job"); the List, the Prison List and the scouts' finds had nothing.
+   Now every kind has its own hand-written sentences: six a person — who, the road there, what they do best, a habit, why they would work for us, and one line from their own file
+   (firm and win rate, passport and alias, the prison and the charge). The pre-made recruits keep their bios, with "they" turned into he or she. 📜 next to every name opens it. */
+const V109B={sent:6};
+/* lawyers by speciality: [opening, road, skill, habit, with us] */
+const BGL109={
+ drug:[["{n} has defended more dealers than most narcotics squads have arrested.","{n} is the name a corner boy's mother writes on the back of her hand when the van comes.","{n} built a practice on search warrants that were signed too fast."],
+  ["{He} spent six years as a public defender in the downtown courts, and every one of them taught {him} where the police cut corners.","{He} grew up two streets from a stash house and swore {he} would be on the other side of the table.","{He} learned the trade under an old drug lawyer who died broke and unbeaten."],
+  ["{He} can find the hole in a chain of custody the way a tailor finds a loose thread.","{He} knows every lab analyst in the county by name and by the number of mistakes they have made.","{He} turns a kilo on the table into a bag nobody can prove was ever weighed."],
+  ["{He} reads the arrest report twice, the second time out loud, looking for the lie.","{He} keeps a jar of evidence-bag seals on the desk to remind clients what sloppy looks like.","{He} never takes a call on the office phone after six."],
+  ["{He} does not ask where the fee comes from, only that it arrives on time.","{He} has watched the family's corners for years and knows they will need {him} sooner or later.","{He} would rather defend a smart organisation than a hundred foolish boys."]],
+ murder:[["{n} has stood beside men facing life and walked half of them out of the courthouse.","{n} handles the cases other lawyers are afraid to put their name on.","{n} is what a family calls when a body has been found and a name is about to be said."],
+  ["{He} began as a homicide prosecutor and crossed over the year a guilty man {he} convicted turned out to be innocent.","{He} clerked for a judge who taught {him} that juries forgive everything except boredom.","{He} came up through the federal defenders' office and left with a reputation and no illusions."],
+  ["{He} can make twelve strangers doubt a witness they believed an hour ago.","{He} rebuilds a night minute by minute until the prosecution's timeline falls apart.","{He} finds the second suspect the police were too busy to look at."],
+  ["{He} wears the same grey suit to every closing argument and will not say why.","{He} visits every crime scene in person, at the hour it happened.","{He} does not drink until a verdict is in, and then only one glass."],
+  ["{He} knows what the family is and has decided that everyone deserves the best defence money can buy.","{He} would take the family's case for the fee and keep it for the challenge.","{He} has already turned down two rival families, which tells Luis something."]],
+ violent:[["{n} keeps men out of prison after the kind of night that ends in an emergency room.","{n} is known in the county courts as the lawyer for assault cases nobody can win.","{n} defends the fists and the knives, and sometimes the men behind them."],
+  ["{He} fought amateur bouts to pay for law school and still has the nose to prove it.","{He} started in a storefront office in East LA, taking any client who walked in bleeding.","{He} worked for an insurance firm until {he} could no longer stand the side {he} was on."],
+  ["{He} can turn an assault into self-defence with three questions and one photograph.","{He} finds out which witness was drunk, which one was paid and which one owes money.","{He} knows how to make a victim's long record matter more than the client's."],
+  ["{He} keeps a pair of boxing gloves on the wall behind the desk.","{He} interviews every client at a diner, never at the jail.","{He} remembers every bartender in Los Angeles, because bartenders make good witnesses."],
+  ["{He} has defended Bone 17 boys before and liked how they kept their mouths shut.","{He} believes a man has the right to answer when he is pushed.","{He} would put the family on a retainer and sleep well doing it."]],
+ robbery:[["{n} defends the men who take what is not theirs, and does it with style.","{n} once got a man acquitted who was filmed carrying the safe out of the bank.","{n} has a practice built on heists that went almost perfectly."],
+  ["{He} worked as an insurance investigator for armoured-car companies before switching sides.","{He} grew up the child of a pawnbroker and knows what stolen goods look like by the way they are carried.","{He} learned trial work defending car thieves in Van Nuys."],
+  ["{He} can make a surveillance video show nothing at all.","{He} knows which pawnshops talk to the police and which ones only talk to {him}.","{He} breaks an alibi or builds one, whichever the case requires."],
+  ["{He} collects old safes and keeps one in the office that nobody has opened.","{He} drives a modest car on purpose, so juries never think {he} is rich.","{He} answers every question with a question until the client gets the point."],
+  ["{He} admires a well-planned job the way other people admire a painting.","{He} knows the family's crews will need {him} the night something goes wrong.","{He} would rather work for one serious family than for twenty amateurs."]],
+ money:[["{n} speaks the language of banks, shell companies and very patient auditors.","{n} keeps rich men out of federal prison by making their money boring.","{n} defends the accountants, the brokers and the people whose names are never in the papers."],
+  ["{He} spent nine years at a white-shoe firm downtown, billing hours to men who did exactly what the family does, only in suits.","{He} was a tax attorney for the government before {he} learned what the private side pays.","{He} studied finance first and law second, which makes {him} dangerous in a courtroom full of numbers."],
+  ["{He} can make a laundering charge look like a bookkeeping mistake.","{He} sees a forfeiture coming three months before the papers are filed.","{He} knows how a grand jury reads a spreadsheet, and how to make them stop reading."],
+  ["{He} wears an expensive watch and checks it in every meeting.","{He} answers emails at four in the morning and expects replies by six.","{He} never writes anything down that {he} would not want read in court."],
+  ["{He} has looked at the family's books from a distance and thinks {he} could make them sleep better.","{He} would protect Virelli Cultural Holdings as carefully as any client {he} has ever had.","{He} believes the money is the case, and the family has a lot of money."]],
+ general:[["{n} takes the cases that walk in the door and wins more of them than {he} should.","{n} is the neighbourhood lawyer every family in the district has called at least once.","{n} handles a little of everything and knows a little about everyone."],
+  ["{He} opened a practice over a laundromat and built it client by client.","{He} came from a family of shopkeepers who could never afford a lawyer when they needed one.","{He} worked legal aid for years and still answers calls from old clients."],
+  ["{He} knows every clerk in the courthouse and which ones can lose a file for a week.","{He} reads people better than case law, and both better than most.","{He} can get a hearing moved, a judge swapped or a deal offered before lunch."],
+  ["{He} keeps a bowl of candy on the desk for clients' children.","{He} remembers every client's birthday and sends a card.","{He} eats lunch at the same Italian place every day and knows the Virellis' cooking."],
+  ["{He} has heard of the family for years and never said a word against it.","{He} would be loyal to whoever is loyal back, and that is a short list.","{He} thinks the family needs a lawyer who knows the street as well as the statute."]]};
+/* specialists by kind */
+const BGS109={
+ hit:[["{n} has been killing for money for longer than most people keep a job.","{n} is a name that is passed between families like a phone number nobody writes down.","{n} is the kind of professional who is described only by the people who survived meeting {him}."],
+  ["{He} learned the work in a civil war nobody in America remembers.","{He} was a soldier, then a bodyguard, then something that pays better than either.","{He} came up in the port districts, where a debt is settled once and never twice."],
+  ["{He} plans for a week and finishes in a second.","{He} leaves nothing behind but the result, not even a reason to look for {him}.","{He} can wait in a parked car for nine hours without moving more than {his} eyes."],
+  ["{He} does not drink, does not smoke and does not keep photographs.","{He} always books the return flight before the job is done.","{He} sends postcards to a sister without ever writing a word on them."],
+  ["{He} works for the family because the family pays without haggling and forgets without being asked.","{He} has no opinion about Luis Virelli and intends to keep it that way.","{He} takes the job if the price is right and the target is no child."]],
+ snp:[["{n} can hit a moving target at a distance most men cannot see.","{n} is the last resort for a target who never comes close to anyone.","{n} was trained by a government that no longer admits {he} existed."],
+  ["{He} learned patience on a mountain border, lying in the same place for three days.","{He} shot competitively for {his} country before the medals stopped paying the rent.","{He} served as a marksman in a war and came home with a rifle and no plans."],
+  ["{He} reads wind, heat and the movement of curtains like other people read a newspaper.","{He} picks the roof, the window and the way out before anyone knows there is a job.","{He} needs one shot and takes only one."],
+  ["{He} carries a notebook of distances measured in cities all over the world.","{He} eats the same meal before every job: bread, cheese and black coffee.","{He} never looks at the target's face until the very last moment."],
+  ["{He} works for the family because the family understands that some things must be done from far away.","{He} has no interest in Los Angeles beyond the roof {he} will use.","{He} takes contracts from those who pay and keep quiet, and the family does both."]],
+ poi:[["{n} makes deaths look like a bad heart, a bad meal or a bad night.","{n} is the quietest killer the family could hire.","{n} works with powders, liquids and a great deal of patience."],
+  ["{He} trained as a pharmacist and lost the licence over a prescription that was never explained.","{He} worked in a hospital laboratory until a colleague's husband died of something nobody could name.","{He} learned from a grandmother who was known in the village for her teas."],
+  ["{He} knows which poisons a standard autopsy finds and which ones it never looks for.","{He} can slip something into a glass at a crowded party without spilling a drop.","{He} picks the dose to the weight, the age and the medicine the target already takes."],
+  ["{He} wears gloves at the dinner table and calls it an allergy.","{He} grows herbs in window boxes and does not eat any of them.","{He} keeps meticulous notes in a language few people can read."],
+  ["{He} works for the family because a quiet death brings fewer questions than a loud one.","{He} sees Los Angeles as a city full of people with weak hearts.","{He} would rather be paid well than be famous, and the family pays well."]],
+ kid:[["{n} takes people off the street and makes sure they arrive where they are wanted.","{n} has moved men, wives and witnesses without a single neighbour noticing.","{n} knows that the trick of a kidnapping is the van, not the gun."],
+  ["{He} drove for a ransom crew in the hills behind the city {he} was born in.","{He} worked private security for kidnap insurance until {he} learned the other side paid more.","{He} was a police officer for nine years and left with the procedures memorised."],
+  ["{He} studies a target's routine until {he} knows it better than the target does.","{He} can make a grab in under forty seconds and be on the freeway in two minutes.","{He} keeps the person calm, fed and quiet, which is harder than taking them."],
+  ["{He} changes vans every job and never uses the same colour twice.","{He} speaks softly to the people {he} takes, and they remember that.","{He} carries duct tape, a blanket and a bottle of water in every bag."],
+  ["{He} works for the family because the family knows exactly who it wants and why.","{He} will not touch a child and says so before the price is discussed.","{He} finds Los Angeles easy: too many cars, too few witnesses."]],
+ int:[["{n} gets the truth out of people who swore they would never tell it.","{n} is the person a family calls when it needs to know, not guess.","{n} has broken spies, accountants and one very stubborn priest."],
+  ["{He} learned the work in an interrogation centre that does not appear on any map.","{He} was a military intelligence officer until the war ended and the questions did not.","{He} studied psychology, then used it for something the university would not approve of."],
+  ["{He} knows when a man is lying before the man knows it himself.","{He} can make a silence last until the other person fills it.","{He} uses fear, kindness and coffee, in that order, and rarely needs more."],
+  ["{He} always brings two chairs and sits in the lower one.","{He} writes nothing down during a session and remembers every word afterward.","{He} washes {his} hands for a long time after every job."],
+  ["{He} works for the family because the family asks precise questions.","{He} believes everyone talks; the only question is when.","{He} will take the work if the family promises the answers will be used, not wasted."]],
+ cln:[["{n} makes a bad night disappear: the room, the car, the clothes and sometimes the body.","{n} is the reason certain apartments in this city have very new carpets.","{n} arrives after the mistake and leaves before the police."],
+  ["{He} ran a crime-scene cleaning company and learned exactly what investigators look for.","{He} worked in a funeral home and then for people who needed one quietly.","{He} was a hotel manager in a city where guests sometimes did not check out."],
+  ["{He} knows which chemicals beat which tests and how long each one takes.","{He} can empty a room of every trace in four hours, with two helpers and a van.","{He} thinks about the neighbours, the cameras and the garbage collection schedule."],
+  ["{He} wears a decorator's overalls to every job and has never been asked why.","{He} keeps a list of landfills, crematoria and boats by the hour they close.","{He} cannot stand a dirty kitchen in {his} own home."],
+  ["{He} works for the family because the family makes mistakes rarely, and pays for them well.","{He} has never asked who did it and never will.","{He} prefers to be called before the mess, not after, and the family listens."]],
+ frg:[["{n} makes passports, licences and papers good enough to fool a border officer on a busy morning.","{n} has given new names to men who needed to stop being who they were.","{n} works in ink, paper and patience."],
+  ["{He} started as a printer's apprentice and finished as something the printer would not have hired.","{He} restored old documents for a museum until the museum found out about the side work.","{He} learned in a prison workshop and has been free and busy ever since."],
+  ["{He} matches the paper, the ink, the stamp and the small mistakes that make a document real.","{He} knows the security features of forty countries' passports by touch.","{He} builds a whole life on paper: birth, school, jobs and a credit history."],
+  ["{He} works only at night, with the radio on low.","{He} keeps every tool in perfect order and lends none of them.","{He} uses a different name in every city and remembers all of them."],
+  ["{He} works for the family because the family needs new names more often than it admits.","{He} has done work for Italian families before and likes their manners.","{He} asks only for time, cash and no visitors at the workshop."]]};
+/* professionals by kind (PK41) */
+const BGP109={
+ det:[["{n} follows people for a living and has never been noticed doing it.","{n} finds the second phone, the second apartment and the second life.","{n} is a private detective who prefers clients who do not call the police."],
+  ["{He} was a patrol officer who got tired of writing reports nobody read.","{He} started by tracing debtors for a collection agency and found {he} liked the hunt.","{He} worked insurance fraud for ten years and learned that everyone lies about something."],
+  ["{He} can sit in a parked car for a day and remember every licence plate that passed.","{He} knows which clerks sell records and which bartenders sell gossip.","{He} brings back photographs, receipts and a timeline nobody can argue with."],
+  ["{He} drives the most forgettable car in Los Angeles on purpose.","{He} wears a different hat every day of a surveillance.","{He} keeps every file in a locked cabinet and every copy in {his} head."],
+  ["{He} works for the family because its questions are more interesting than a cheating husband.","{He} keeps the family's secrets as carefully as {he} digs up other people's.","{He} likes being paid in cash and never asked why."]],
+ pho:[["{n} takes the pictures that end careers.","{n} has a long lens, a short temper and a very good eye.","{n} is a photographer who knows that the best picture is the one nobody knew was taken."],
+  ["{He} shot weddings for years and learned how people behave when they think nobody is watching.","{He} worked as a paparazzo on Sunset until the money moved online.","{He} was a newspaper photographer until the newspaper closed."],
+  ["{He} can get a clear face through a hotel window at three hundred metres.","{He} knows where to stand, when to wait and how to leave without running.","{He} turns a meeting in a parking garage into evidence."],
+  ["{He} still develops some film by hand, because film cannot be hacked.","{He} carries two cameras: one to show and one to use.","{He} never takes pictures of {his} own family."],
+  ["{He} works for the family because the family knows exactly what a photograph is worth.","{He} has photographed half the city council at one time or another.","{He} would rather sell to one patient buyer than to the tabloids."]],
+ hak:[["{n} goes into phones, mailboxes and bank accounts like other people go into a shop.","{n} is a hacker who learned on stolen laptops and never stopped.","{n} can turn a password into a person's whole life."],
+  ["{He} was expelled from a university for getting into its grading system.","{He} worked security for a bank until {he} found the bank's weaknesses more interesting than its salary.","{He} grew up in an internet café that {his} uncle ran in the back of a laundromat."],
+  ["{He} can read someone's mail without them ever knowing {he} was there.","{He} finds the cloud backup, the old account and the forgotten password.","{He} turns a phone into a microphone and a microphone into a case."],
+  ["{He} lives on energy drinks and sleeps from dawn until noon.","{He} never uses the same machine twice for the same job.","{He} talks to computers more politely than to people."],
+  ["{He} works for the family because the family pays in money that cannot be traced.","{He} finds Bone 17's old ways amusing and the family's new ones promising.","{He} would rather break into a councilman's mail than a stranger's."]],
+ acc:[["{n} follows money through the places people hide it.","{n} is a forensic accountant who finds the missing million in an afternoon.","{n} reads ledgers the way a detective reads a crime scene."],
+  ["{He} audited companies for the state until {he} learned how much more the other side pays.","{He} worked for a big accounting firm and left with a list of clients and their habits.","{He} started as a bank clerk and noticed the first suspicious transfer of {his} career at twenty-two."],
+  ["{He} can find a bribe in a construction budget by the third page.","{He} knows which shell companies are real and which exist only on paper.","{He} rebuilds an official's finances from his lunches and his wife's car."],
+  ["{He} counts everything: steps, coins, the buttons on a shirt.","{He} never uses a calculator in front of a client.","{He} keeps sharpened pencils in a row on the desk, by length."],
+  ["{He} works for the family because its money is the most interesting money in the city.","{He} can protect the family's books as well as open other people's.","{He} is honest about everything except who {he} works for."]],
+ tap:[["{n} listens to conversations people swear were private.","{n} puts microphones in places nobody looks.","{n} is a wiretap technician who knows both sides of the line."],
+  ["{He} installed telephone lines for the phone company for twenty years.","{He} worked for a private security company that swept offices for bugs, then started placing them.","{He} was a technician for a police surveillance unit until the budget cuts."],
+  ["{He} can wire a room in ten minutes and make it look untouched.","{He} finds other people's bugs as easily as {he} hides {his} own.","{He} knows which phones can be listened to and which ones must be stolen."],
+  ["{He} carries a toolbox with a phone company logo that has not existed for years.","{He} always says hello to the doorman by name.","{He} listens to old jazz while editing the tapes."],
+  ["{He} works for the family because it pays for silence and he has plenty.","{He} would sweep the family's offices for free and bug everyone else's for a price.","{He} likes knowing things nobody else knows."]],
+ cop:[["{n} carried a badge for twenty years and still thinks like a detective.","{n} is an ex-cop who knows exactly where the department keeps its secrets.","{n} left the force with a pension, a grudge and a phone full of numbers."],
+  ["{He} worked narcotics in South LA and saw what the money did to {his} colleagues.","{He} was pushed out after an internal investigation that never charged anyone.","{He} retired early after a shooting that the department did not want to discuss."],
+  ["{He} can still get a plate run, a file read and a cell number traced with one call.","{He} knows how a raid is planned and how long the warrant takes.","{He} knows which officers drink, which ones gamble and which ones are already paid."],
+  ["{He} still sits facing the door in every restaurant.","{He} has a Saturday poker game with officers who are still on the job.","{He} keeps {his} old badge in a drawer and looks at it on bad nights."],
+  ["{He} works for the family because the department never paid {him} what {he} knew.","{He} believes the family is less dangerous than the men who ran {his} old unit.","{He} would never hurt an officer and has made that clear."]],
+ jrn:[["{n} writes the stories that the city reads at breakfast.","{n} is a journalist who knows that a headline can finish a man faster than a bullet.","{n} has contacts in every newsroom in Los Angeles."],
+  ["{He} covered city hall for a decade and knows who owns whom.","{He} won an award for an investigation that nobody remembers and nobody punished.","{He} started on the police beat, listening to scanners at night."],
+  ["{He} can plant a story, kill a story or make one disappear by the second edition.","{He} knows which editors owe favours and which reporters can be fed.","{He} turns a rumour into a source and a source into front-page news."],
+  ["{He} carries three notebooks and fills all of them.","{He} drinks coffee in the same diner as the reporters {he} competes with.","{He} still types the first draft on an old typewriter."],
+  ["{He} works for the family because the family always has a story nobody else does.","{He} has written about the Virellis before, carefully.","{He} prefers to be a friend of the family than a name in its ledger."]],
+ ins:[["{n} sits in an office where the city keeps its records and reads more of them than anyone should.","{n} is a records insider who can find a file, change a file or lose one.","{n} knows that every secret in Los Angeles is written down somewhere."],
+  ["{He} has worked at the county records office for twenty-two years without a promotion.","{He} transferred from the DMV to the courts and took {his} habits along.","{He} started as a temporary clerk and became the person everyone asks."],
+  ["{He} can pull a birth certificate, a property deed and a sealed divorce in one morning.","{He} knows the filing systems better than the people who designed them.","{He} can make a document arrive late or not at all."],
+  ["{He} eats lunch at {his} desk so nobody else sits there.","{He} has a cardigan for every day of the week.","{He} keeps a notebook of every favour asked and every favour owed."],
+  ["{He} works for the family because nobody else ever noticed how much {he} knows.","{He} likes the family's envelopes more than the county's pay checks.","{He} has decided that a file nobody can find is a file that never hurt anyone."]],
+ chm:[["{n} makes people talk over dinner, drinks and the occasional dance.","{n} is the charmer: a smile that opens doors no lockpick could.","{n} gets close to men who are careful about everyone else."],
+  ["{He} worked as a host in the best restaurants in Beverly Hills.","{He} was an actor who never got the big part and found a better use for the talent.","{He} grew up in hotels where {his} mother sang in the bar."],
+  ["{He} can learn a man's secrets in one evening without asking a single direct question.","{He} remembers everything people say after the third glass.","{He} makes a careful official forget to be careful."],
+  ["{He} has a wardrobe for every kind of room in Los Angeles.","{He} never drinks as much as {he} seems to.","{He} sends flowers the morning after, every time."],
+  ["{He} works for the family because the family knows the value of a quiet word.","{He} likes being invited to the right parties and the family can arrange that.","{He} knows the risks and enjoys them a little too much."]],
+ frg:[["{n} makes documents that pass a careful eye on a bad day.","{n} forges letters, signatures and records for people who need the past to be different.","{n} is a forger who prefers contracts and ledgers to passports."],
+  ["{He} restored old manuscripts for a university library.","{He} was a graphic designer who found one client who paid more than all the others combined.","{He} learned calligraphy from {his} father, a sign painter."],
+  ["{He} can copy a signature after watching it written twice.","{He} ages paper, ink and stamps so that a new document looks twenty years old.","{He} makes a property record say what the family needs it to say."],
+  ["{He} writes letters to {his} mother in perfect copperplate every week.","{He} works only with the windows covered.","{He} owns forty fountain pens and uses three."],
+  ["{He} works for the family because the family's paperwork is a beautiful problem.","{He} would rather forge for one family than for a hundred strangers.","{He} has done small work for the Virellis before, a will and a deed."]]};
+/* the List, the Prison List and the scouts' finds, by focus (FOC99) */
+const BGF109={
+ muscle:[["{n} was a boxer who won more fights than {he} was paid for.","{n} is the kind of man a doorman calls when the doorman needs help."],["{He} grew up in a gym in {d}, where the owner fed {him} and taught {him} to keep {his} hands up.","{He} worked the doors of clubs on Sunset for years and never lost a fight or a job."],["{He} can end an argument by walking into the room.","{He} knows how to hurt a man without leaving him unable to pay."],["{He} trains every morning, even on the day after a fight.","{He} speaks softly, which frightens people more than shouting."]],
+ shooter:[["{n} served in the army and came home with a steady hand and a short temper.","{n} is a veteran who never quite left the war."],["{He} worked as an armed guard for an armoured-car company in {d} after {his} discharge.","{He} spent two tours overseas and a year looking for work that used what {he} learned."],["{He} can hit a target under pressure, which is rarer than people think.","{He} keeps a cool head when everyone else is shouting."],["{He} cleans {his} weapon every evening, like a ritual.","{He} still wakes at five o'clock without an alarm."]],
+ driver:[["{n} can drive anything with wheels and fix most of them.","{n} was a getaway driver before {he} was old enough to vote."],["{He} grew up in {his} uncle's garage in {d}, under other people's cars.","{He} raced on the dry riverbed at night for money and for pride."],["{He} knows every alley, ramp and back road between the port and the valley.","{He} can lose a police car without ever going over the speed limit."],["{He} talks to engines and swears that they answer.","{He} never sits in the passenger seat."]],
+ thief:[["{n} is a lookout and a thief who can walk past anyone unnoticed.","{n} has been stealing since {he} was tall enough to reach a counter."],["{He} learned the trade in the department stores of {d}, then in its houses.","{He} ran with a crew of burglars in the hills until the crew got careless."],["{He} sees the camera, the guard and the open window before anyone else.","{He} can stand on a corner for six hours and remember every face."],["{He} wears grey, always grey.","{He} never keeps anything {he} steals, only the money for it."]],
+ safe:[["{n} opens safes, vaults and locks the way a priest opens a prayer book.","{n} is a safecracker of the old school, with patience and good ears."],["{He} trained as a locksmith in {d} and found that the customers who paid the most did not own the safes.","{He} learned from an old man who had opened half the jewellery stores in the city."],["{He} can open a combination lock by feel in under an hour.","{He} knows every model of safe sold in America and its weakness."],["{He} files {his} fingertips before a job to make them sensitive.","{He} listens to classical music while practising on old locks."]],
+ hacker:[["{n} learned computers on stolen laptops and never stopped learning.","{n} is a hacker who would rather break a system than build one."],["{He} grew up in {d} fixing phones for the neighbours and reading their messages.","{He} was thrown out of a community college for changing grades."],["{He} gets into cameras, alarms and phones that are supposed to be safe.","{He} can make a building's security system blind for ten minutes."],["{He} lives at night and sleeps through mornings.","{He} trusts machines more than people, and says so."]],
+ cook:[["{n} is a chemist who learned to cook in a kitchen that was not a kitchen.","{n} turns powders into product with a steady hand."],["{He} studied chemistry for two years before the money ran out in {d}.","{He} worked in a pharmaceutical plant and kept the notes."],["{He} keeps a batch clean and a lab safe, which is rarer than it sounds.","{He} knows what makes a product pure and what makes a lab explode."],["{He} wears a mask even when nobody else does.","{He} writes every recipe in a notebook in code."]],
+ medic:[["{n} is a nurse and a former paramedic who has seen every kind of wound.","{n} patches people up and does not ask how they got the hole."],["{He} worked ambulances in {d} for nine years, nights mostly.","{He} lost a hospital job over missing morphine that {he} says {he} never took."],["{He} can stop bleeding in a car moving at sixty.","{He} knows which hospital asks questions and which one only asks for insurance."],["{He} carries a kit in the boot of every car {he} drives.","{He} never forgets the name of someone {he} has saved."]],
+ talker:[["{n} could talk a landlord out of rent and a cop out of a ticket.","{n} is a born negotiator who makes everyone feel like the winner."],["{He} sold cars in {d} and broke every record the dealership had.","{He} managed a restaurant where the customers were half the city's trouble."],["{He} makes a deal look like a favour and a favour look like a deal.","{He} can run a front so smoothly that nobody looks behind it."],["{He} remembers the names of everyone's children.","{He} always pays for the first round."]],
+ any:[["{n} is good at whatever the job turns out to be.","{n} has done a bit of everything and most of it well."],["{He} grew up in {d} and has worked every kind of job the neighbourhood offers.","{He} learned by watching older men and copying what worked."],["{He} learns fast and complains slowly.","{He} can be put anywhere and does not need to be told twice."],["{He} keeps {his} word, which on the street is rare enough to be noticed.","{He} has a laugh that can be heard down the block."]]};
+/* where the name came from (the source sentence) */
+const BGW109={word:"{f} reached us by word of mouth: {by} vouched for {him}, and that is worth more than any reference.",
+	scout:"{by} found {him} on a scouting trip in {d} and came back saying {he} is the real thing.",
+	prison:"{f} is inside {prison} for {crime}; {by} read the file and thinks {he} could work for us when {he} is out.",
+	street:"{f} has been asking around {d} for work, and the right people heard."};
+function tok109(t,n,X){const pr=pro93(n);let f=first22(n).replace(/[“”"]/g,"");if(!/^[A-ZÀ-Ý]/.test(f))f=String(n).split(" ")[0];t=String(t).split("{n}").join(n).split("{f}").join(f);
+	["He","His","he","his","him"].forEach(k=>t=t.split("{"+k+"}").join(pr[k]));t=t.split("{himself}").join(g93(n)?"herself":"himself");
+	for(const k in X||{})t=t.split("{"+k+"}").join(X[k]);return t;}
+function pk109(n,k,L){return L[Math.floor(frac(G.seed,"bg109",n,k)*L.length)];}
+function law109(n){try{const L=lawyers42().find(x=>x.n===n);if(!L)return null;const P=BGL109[L.sp]||BGL109.general,sp=(LSP42[L.sp]||["","defence"])[1].toLowerCase();
+	let cn="";try{const b=L.cn&&bb41(L.cn);if(b)cn=` and ${L.cnw||"knows"} ${b.t} ${b.n}`;}catch(e){}
+	const S=P.map((a,i)=>pk109(n,"l"+i,a));S.push(`${L.firm}, ${L.from}: ${L.yrs||5} years at the bar, wins ${L.win}% of ${sp} cases${cn}.`);return S.map(s=>tok109(s,n));}catch(e){return null;}}
+function sp109(n){try{const p=sp46().find(x=>x.n===n);if(!p)return null;const P=BGS109[p.k];if(!P)return null;const city=String(p.from).split(",")[0];
+	const S=P.map((a,i)=>pk109(n,"s"+i,a));if(p.bio)S[3]=p.bio;S.push(`{f} lives in ${p.from}, travels as ${p.alias} and is ${p.age}; the flight to Los Angeles takes a day, the papers ${p.days} days.`);
+	return S.map(s=>tok109(s,n));}catch(e){return null;}}
+function pro109(n){try{const p=allPros41().find(x=>x.n===n);if(!p)return null;const P=BGP109[p.k];if(!P)return null;
+	const S=P.map((a,i)=>pk109(n,"p"+i,a));S.push(`${p.kl}, from ${p.from}: ${"★".repeat(p.st||1)} — ${money(p.rate||0)} a job, and the family's loyalty would start at ${p.loy}.`);return S.map(s=>tok109(s,n));}catch(e){return null;}}
+function cand109(n){try{const V=v99Fix(),c=V.ls.find(x=>x.n===n)||V.pz.find(x=>x.n===n)||[].concat(...V.sc.map(s=>s.found||[])).find(x=>x&&x.n===n);if(!c)return null;
+	const P=BGF109[c.f]||BGF109.any,d=(DISTRICTS.find(x=>x.id===c.home)||{n:"South Los Angeles"}).n;let pr="a county jail";try{if(c.pr)pr=prison99(c.pr).n;}catch(e){}
+	const X={d,by:c.by||"a friend",prison:pr,crime:c.crime||"a charge nobody explained"};
+	const S=[P[0],P[1],P[2],P[3]].map((a,i)=>pk109(n,"f"+i,a));S.push(c.src==="prison"?BGW109.prison:c.src==="scout"?BGW109.scout:c.src==="word"||c.by?BGW109.word:BGW109.street);
+	S.push(c.src==="prison"?"{He} has had time to think about who {he} wants to owe, and the family is at the top of the list.":"{He} has not met Luis Virelli yet, but {he} already knows what the family pays and what it expects.");
+	return S.map(s=>tok109(s,n,X));}catch(e){return null;}}
+/* the pre-made recruits were written with "they": give them he or she */
+const PAST109=new Set("came left ran grew lost took sent made got gave spent found knew saw said told met sold paid drove built went did had were was became began brought bought caught fought felt fled forgot heard held hid kept led lent meant put quit read rode rose sang sat slept spoke stood stole swore taught thought threw understood woke wore won wrote could would should might must may will can cannot".split(" "));
+const IRR109={are:"is",were:"was",have:"has",do:"does",go:"goes",dont:"doesn't","don't":"doesn't","aren't":"isn't","weren't":"wasn't","haven't":"hasn't"};
+const ADV109=new Set("still also never always only often rarely just even already once sometimes usually".split(" "));
+function verb109(w){const l=w.toLowerCase();if(IRR109[l])return IRR109[l];if(PAST109.has(l)||/ed$/.test(l))return w;if(/(s|sh|ch|x|z|o)$/.test(l))return w+"es";if(/[^aeiou]y$/.test(l))return w.slice(0,-1)+"ies";return w+"s";}
+function they109(t,n){const f=g93(n),he=f?"she":"he",His=f?"Her":"His",his=f?"her":"his",him=f?"her":"him";
+	t=t.replace(/\bThey're\b/g,f?"She's":"He's").replace(/\bthey're\b/g,f?"she's":"he's").replace(/\bThey've\b/g,f?"She's":"He's").replace(/\bthey've\b/g,f?"she's":"he's");
+	t=t.replace(/\b(They|they)(\s+)((?:still|also|never|always|only|often|rarely|just|even|already|once|sometimes|usually)\s+)?([A-Za-z']+)/g,(m,T,s,adv,w)=>(T==="They"?he[0].toUpperCase()+he.slice(1):he)+s+(adv||"")+verb109(w));
+	t=t.replace(/\bthemselves\b/g,f?"herself":"himself").replace(/\bTheir\b/g,His).replace(/\btheir\b/g,his).replace(/(?<!of )\bthem\b/g,him);return t;}
+function pre109(n){try{return PRE25.some(p=>p.n===n);}catch(e){return false;}}
+function bg109(n){if(!n||n==="Luis Virelli")return null;try{if(BIO25[n]||BIO32[n])return null;}catch(e){}
+	const S=law109(n)||sp109(n)||pro109(n)||cand109(n);return S?S.slice(0,V109B.sent).join(" "):null;}
+{const _b=bg76;bg76=function(n){try{const t=bg109(n);if(t)return t;}catch(e){}const r=_b.apply(this,arguments);try{if(pre109(n))return they109(r,n);}catch(e){}return r;};}
+/* 📜 next to every name on the Recruiting pages: the full background in one click */
+const REC109=new Set(["Recruit","Affiliates","Gang Crews","Lawyers","Specialists","Professionals","Poaching","The List","Prison List"]);
+function names109(){const S=new Set(),T=f=>{try{f();}catch(e){}};T(()=>v9Pool().forEach(c=>S.add(c.n)));T(()=>lawyers42().forEach(x=>S.add(x.n)));T(()=>sp46().forEach(x=>S.add(x.n)));
+	T(()=>allPros41().forEach(x=>S.add(x.n)));T(()=>poachable99().forEach(x=>S.add(x.name)));T(()=>{const V=v99Fix();V.ls.concat(V.pz).forEach(x=>S.add(x.n));V.sc.forEach(s=>(s.found||[]).forEach(x=>x&&S.add(x.n)));});
+	T(()=>Object.keys(G.recruits||{}).forEach(n=>S.add(n)));T(()=>(W.people||[]).forEach(p=>S.add(p.name)));return S;}
+function sec109(){const s=(G.ui||{}).sec26;return typeof s==="string"?s:s&&s["crew|Recruiting"]||"";}
+function scroll109(){try{if(MAPWIN&&!window.PAR75)return;const v=$("#v-crew");if(!v||!v.classList.contains("on"))return;if(((G.ui||{}).sub||{}).crew!=="Recruiting"||!REC109.has(sec109()))return;
+	const N=names109();v.querySelectorAll("b,a,strong,td,.pn24").forEach(e=>{if(e.children.length||e.closest("button,select,option,.bg109,h2,h3,.sub"))return;const n=e.dataset.p24||e.textContent.trim();
+		if(!N.has(n))return;const nx=e.nextElementSibling;if(nx&&nx.classList.contains("bg109"))return;
+		const b=document.createElement("button");b.className="bg109";b.dataset.bg109=n;b.dataset.tip="📜 "+n+" — the full background";b.textContent="📜";e.insertAdjacentElement("afterend",b);});}catch(e){console.warn("v109 bg",e);}}
+{const _r=renderPage;renderPage=function(t){const r=_r.apply(this,arguments);if(t==="crew")scroll109();return r;};}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-bg109]");if(!b)return;e.preventDefault();e.stopPropagation();try{bgPop76(b.dataset.bg109);}catch(x){console.warn("v109",x);}},true);
+/* the page refits itself after a click (boxes, pages): the 📜 come back once per frame */
+let OB109=null,RF109=0;function obs109(){if(OB109)return;const v=$("#v-crew");if(!v)return;OB109=new MutationObserver(M=>{if(RF109)return;if(M.every(x=>[...x.addedNodes].every(n=>n.classList&&n.classList.contains("bg109"))))return;
+	RF109=requestAnimationFrame(()=>{RF109=0;scroll109();});});OB109.observe(v,{childList:true,subtree:true});}
+/* where they come from shows in the face: specialists, professionals and lawyers by their city */
+const ORI109=[[/Mexico|Colombia|Brazil|Venezuela|Peru|Argentina|Chile|Ecuador|Guatemala|Salvador|Honduras|Dominican|Cuba|Puerto Rico|Bogotá|Medellín|Cali|Tijuana|Culiacán|Guadalajara|Monterrey|São Paulo|Rio|Lima|Caracas|Buenos Aires|Havana|Miami/,"latino"],
+	[/Italy|Palermo|Naples|Napoli|Rome|Milan|Calabria|Sicily|Florence|Bari|Catania/,"ital"],[/Ukraine|Russia|Poland|Serbia|Bulgaria|Romania|Belarus|Czech|Croatia|Albania|Odesa|Kyiv|Moscow|Warsaw|Belgrade|Sofia|Bucharest|Armenia|Georgia|Yerevan|Tbilisi/,"slav"],
+	[/Japan|China|Hong Kong|Taiwan|Korea|Vietnam|Philippines|Thailand|Indonesia|Malaysia|Singapore|Cambodia|Tokyo|Osaka|Shanghai|Manila|Bangkok|Seoul|Jakarta|Saigon|Macau/,"asian"],
+	[/Nigeria|Ghana|Kenya|Senegal|South Africa|Jamaica|Haiti|Ethiopia|Congo|Lagos|Accra|Nairobi|Dakar|Johannesburg|Kingston|Port-au-Prince/,"black"]];
+function ori109(n){try{const p=sp46().find(x=>x.n===n)||allPros41().find(x=>x.n===n)||lawyers42().find(x=>x.n===n);if(!p||!p.from)return "";for(const [re,e] of ORI109)if(re.test(p.from))return e;return "white";}catch(e){return "";}}
+{const _e=eth75;eth75=function(n){const r=_e.apply(this,arguments);try{const o=ori109(n);if(o&&o!=="white")return o;}catch(e){}return r;};}
+(function boot109b(){const go=()=>{if(typeof G==="undefined"||!G||!$("#v-crew"))return setTimeout(go,300);obs109();};go();})();
+/* ===== end v109 ===== */
 
 
 
@@ -35151,6 +35516,10 @@ body.fs81b #wh108{visibility:hidden!important}
 #v-codex .tp108 .rt108{color:#6f9a52}
 #v-menu .wm108{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;white-space:nowrap}
 /* end v108 css */
+/* v109: the portraits in style D (ink, no rim light) */
+.fc75[data-ink109]{background:#1b2440}
+.bg109{all:unset;cursor:pointer;margin-left:6px;font-size:15px;line-height:1;opacity:.85;vertical-align:middle}.bg109:hover{opacity:1;transform:scale(1.15)}
+/* end v109 css */
 
 
 </style>

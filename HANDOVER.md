@@ -1,4 +1,10 @@
-# Golden Globe — Handover (Session 52, v101–v108 on the work branch, 8 Dec 2026)
+# Golden Globe — Handover (Session 53, v101–v109 on the work branch, 8 Dec 2026)
+
+**State (Session 53 — newest):** **v109 is built and tested on the work branch `claude/serene-hopper-qdf5ef`, not merged** (`main` = v100):
+- **every face in style D** (L'Inchiostro: ink, flat colour, hatching, the city at night) **without the teal rim lining**; Luis has one fixed look;
+- **a full background for everyone in Recruiting** — lawyers by speciality, specialists and professionals by kind, the List and the Prison List by focus and source, the pre-made recruits as he / she — and 📜 next to every name.
+**Next: v110 — whatever the owner asks next.**
+
 
 **State (Session 52 — newest):** **v108 is built and tested on the work branch `claude/serene-hopper-qdf5ef`, not merged** (`main` = v100): **the Consigliere's whisper** —
 - one line in the bottom strip, left of the clock: a page's first words on a first visit, where to start when you stand still, mistakes (dirty cash, dry crews, heat, a stopped clock, an empty chair, idle money, too few people), the Path's next step, the same lock twice, a trick; SHOW ME / GO, GOT IT, ✕;
@@ -312,10 +318,14 @@ Sketches: `docs/reference/sketches/s36_vacation_window.jpg` (the window) and `s3
 
 ## Open points — check these first
 
+**Session 53 — v109 (check in the game)**
+- [ ] **The faces:** style D everywhere (person page, tree, People, the picker, the Council) — any face that looks wrong (hair, age, clothes)?
+- [ ] **The backgrounds:** 📜 on Recruit, Lawyers, Specialists, Professionals, Poaching, The List, Prison List — do they fit? Affiliates and Gang Crews list sets, not people (their people are on Poaching).
+
 **Session 52 — v108 (check in the game)**
 - [ ] **The whisper:** right place (left of the clock)? Too often, too rarely (60 s apart, 6 an hour)? Quiet enough?
 - [ ] **Its words:** any hint that says the wrong thing on a page? GOT IT retires it; Codex › Start here › Tips & Tricks lists them all.
-- [ ] **The portraits:** still open — A, B, C or D for v109.
+- [x] **The portraits:** D, built in v109.
 
 **Session 51 — v107 (check in the game)**
 - [ ] **❓ HOW everywhere (v107b):** click any 🔒 or a grey button on any page or popup: the HOW popup opens with ways and GO ➜.
@@ -747,7 +757,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 ## After each request, update
 
-1. **Game change:** smallest safe change as a new version block in `GOLDEN_GLOBE.html` (next: **v108**, a new block placed just before `boot();` at the end of the last game script, after v58; wrap older functions, never rewrite them). The v25–v31 blocks were built from scratch files that are gone — edit the HTML directly from now on. New state gets a default in `newState` and in `upgrade` (old saves must load by themselves).
+1. **Game change:** smallest safe change as a new version block in `GOLDEN_GLOBE.html` (next: **v110**, a new block placed just before `boot();` at the end of the last game script, after v58; wrap older functions, never rewrite them). The v25–v31 blocks were built from scratch files that are gone — edit the HTML directly from now on. New state gets a default in `newState` and in `upgrade` (old saves must load by themselves).
 2. **Test** in headless Chromium from `file://` (main window and `#map` window): no page errors on any tab, the changed screens screenshotted, a month run (`dayTick` over 30+ days), an old-save load. Check speed after big changes (open < 1 s; a day ≈ 3 ms early, < 40 ms at 19,000 people; maps 55–60 fps) with `tools/tests/audit30.js` for a heavy game.
 3. **Pages:** every new page follows the Bribes & Law pattern and has a TUTOR ⓘ entry (`TUTOR["tab|Sub"]`); new actions started in the map window go through `CMDS`.
 4. **Docs:** add a `## Session N` entry to `docs/SESSION_NOTES.md`; dated decisions to `docs/DECISIONS.md`; the touched section of `docs/DESIGN.md`; GOLDEN_RULES only for a new rule.
@@ -765,7 +775,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 >
 > **Where the game stands (v107):** the Organigram by tiers (one Capo California), the Bone 17 tree, Sit-downs with four chairs, the picker on Everyone, HOW DO I GET THERE on every lock. Before that (v106): one map box top left (place, view row, panel); the seat picker on every drop-down of people, 20 a page with job tags coloured by organisation; four portrait mockups waiting for the owner's pick. v105: the owner's pictures — the breadcrumb beside 🌍, the person page's tiles show the story and the little tree, Holdings cards show branches, no old-layout buttons, bigger readable popups, story posters. v104: the pages — the map's breadcrumb and START HERE, Jobs on Can do now, the Catalogue in cards with BUY, Nonna in Needs you, ranking cards with WANTS / GIVES. v103: the tabs regrouped — Missions = The Path · Jobs · Quests (with Contracts) · Expansion · Records; Business has Open Projects; Logistics = Network · Fleet Shop · Runs · Routes; Recruiting = Recruit · Muscle · Experts · Poaching; People = Roster + Wall; Law has VIEW and one Ledgers; Codex › Start here; Menu › Comfort. v102: the frame — two fixed tab rows, words under the rail icons and the Needs-you squares, one MISSIONS number, Legal / Underworld as stage + bar, Mass by itself, long text behind ⓘ, grey locked buttons, golden rule 21 (fill the space, Menu › Text size). v101: the family tree keeps where it is dragged and has a one-line header; the Organigram fills its panel. Before that (v100): the plan window has a box column on the right (red · orange · green) instead of tabs; the seat picker stamps ON THE JOB, shows the % per name and lets you 🤝 CONVINCE orange family and connections; the Organigram reads left to right. Before that (v99): recruitment has word of mouth, the try-out month, scouts and The List, a lawyer's prison list, Jail Breakout (Missions › Jobs) and poaching; a 🪑 beside every people drop-down opens the seat picker; no browser dialogs. every position is filled through one seat picker (golden rule 20); The Flow shows the Drop point / warehouse and live arrows; `tools/tests/clicks98.js` clicks the whole game. Missions › Jobs = 🗡️ Raids · 💎 Heists (v96: the list turns its pages under the last row; raids filter by organisation; the chase has 13 moves a way that combine; Contracts moved to Missions › Quests › 📜 Contracts). Heists (v92–v92c): 152 hand-written targets in four sizes, intel 1–10 steps with cards, crews, rides and drivers, gear, weapons and clothes, the chase (run · fight · hide), the haul room and the fences, evidence kept and planted (Finances › Law › Evidence Ledger). Raids (v94): ≈359 targets of gangs, motor clubs and cartels on the same engine, with allies in the boxes, framing another gang, THEY KNOW and the gang's own chase; both pages are list · target · our jobs, and the plan opens in a large window with a steps checklist and ⚡ FILL THE REST. v95 made them easier: a NEXT STEP button on the card (fill → scout → GO), the risk / escape of every name in the drop-downs, 👥 LAST CREW, a lead from a clean heist, raids that cost an enemy its district (Underworld › Street War › RAID OUR ENEMIES), and a 📍 pin on the map for every planned job in both windows. Contracts (now in Quests) are one line each with ASSIGN BEST; those ending in 3 days come to Needs you. Quests (v93): 62 personal quests for made men, co-founders and branch people (Missions › Quests). The world (v90–v91): every conquest city has a place to build, open cities glow and open a city page with seven tabs, twelve locals per city, country officials, focus (land · sea · air) and the cartels' sit-downs; v97: the cut by building size, fronts that earn like real shops, opinion both ways (local things on the street, deals at the top), the kilo triggers, gang partners, the rival's arrival, gold / red rings, 65 cities. v97b: the lag pass (`tools/tests/lag97.js`).
 >
-> **This chat:** first my answers to the open points (HANDOVER › Open points: Sessions 46–50). The next version is **v108** (the portrait style the owner picks), a new block placed just before `boot();` at the end of the last game script. Say **LA RETE** to run the link check (golden rule 19).
+> **This chat:** first my answers to the open points (HANDOVER › Open points: Sessions 46–50). The next version is **v110**, a new block placed just before `boot();` at the end of the last game script. Say **LA RETE** to run the link check (golden rule 19).
 >
 > **The rules that bite most:** rule 9 — nothing scrolls for information, every page fits one view, nothing floats over a button; a page opens with one toolbar line (v77); no page numbers and no inner scrollbars — a long list becomes name boxes (v78); nothing redraws or refits a page on a timer (v79); a main tab opens on its first sub-tab (v81); lists of the same kind share one layout, every deal has an end date (v82); a small box keeps its flair behind an ⓘ at its right edge (v83). Golden rule 13: a change to the map is checked in both windows.
 >

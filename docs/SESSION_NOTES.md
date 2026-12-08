@@ -1556,3 +1556,19 @@ The owner: *"now like this, the easy directing, the small guidance and the tips 
 - Kept per player in `localStorage["gg-wh108"]` (not in the save: it is about learning the screens). Main window only — the map window has none.
 - **Test:** `tools/tests/v108.js` (2560×1440 and `H=1294`).
 - **Portraits** (the mockups A–D) move to **v109**.
+
+## Session 53 — v109: the portraits in style D, a background for everyone in Recruiting (2026-12-08)
+
+The owner: *"i would also do D for the portraits but i saw some blue lining on the faces, remove that. also expand the full background recruitment list (all recruits sections)"*.
+
+- **Every face in style D (L'Inchiostro)** — bold ink lines, flat colour, a hard shadow with hatching, the city at night behind. **The teal rim light is gone** (the three rim strokes of the mockup: the head, the hair's front and the glasses). One face model (`geo109`, `hair109`, `beard109`, `glasses109`, `clothes109`) drawn by `ink109(P)`; the person → P in `pp109(n)`: gender, age (family ages, else seeded), skin by origin (`eth75`; specialists, professionals and lawyers by their city through `ori109`), hair by age and origin (grey from 58, some bald men from 42; short hair has temples and a swept fringe — not a cap), a beard by role (bikers full; no child, no woman), glasses (lab coats often, offices sometimes, the old now and then), clothes by role (suit and tie, open collar, turtleneck, hoodie, a dress with pearls, the priest's collar, a cop's badge), earrings for women, scars only where v76 gives them (`scar76`, golden rule 17). **Luis has one look**: slicked dark hair, stubble, the dark suit, the red tie.
+- `face75` keeps its name and its job props (v85); one cache `FC109` (900); the clip ids come from the person (`k<hash>_`), so a face is the same string on every draw; the mark is `data-ink109` (the class stays `fc75 d76`), scars carry `sc76`; the shared hatching, sky, soft lights and the city (`<symbol id="city109">`) sit once in `#defs109` (both windows). No blur or turbulence filters: 150 new faces in well under a second.
+- **A full background for everyone in Recruiting** (`bg109` through a `bg76` wrapper; six sentences: who, the road there, what they do best, a habit, why they would work for us, one line from their own file):
+  - **Lawyers** by speciality (`BGL109`: drug, homicide, violent, robbery, money, general) + the firm, the city, the years, the win rate and the official they know;
+  - **Specialists** by kind (`BGS109`: hitman, sniper, poisoner, kidnapper, interrogator, cleaner, forger) + their own one-liner, the city, the alias, the age and the days for the papers;
+  - **Professionals** by kind (`BGP109`: detective, photographer, hacker, accountant, wiretap, ex-cop, journalist, records insider, the charmer, forger) + the stars, the rate and the loyalty to start;
+  - **The List, the Prison List and the scouts' finds** by focus (`BGF109`, the ten of v99) + where the name came from (`BGW109`: who vouched, which scout, the prison and the charge);
+  - **the pre-made recruits** keep their bios, with "they" turned into he or she (`they109`).
+  The filler they had before ("What Tony does best is fighting … waits for the next job") is gone for all of them. Street people (Poaching, Affiliates, Gang Crews) keep v85's hand-written faction backgrounds; hired recruits keep v93's.
+- **📜 next to every name** on Recruit, Lawyers, Specialists, Professionals, Poaching, The List and Prison List (`scroll109`, a MutationObserver brings them back after the page refits): one click opens the background with the new portrait.
+- **Test:** `tools/tests/v109.js` (2560×1440 and `H=1294`). Battery: v108, how107, v107, tabs2, clickall, clicks98, v81, v105, v106, v104, v102, v77, v78, old pass; v75 (the v100 Organigram), v76 (the Heists page) and v85 (Open Projects' type boxes) keep the same old failures they have on v108 — pages later versions replaced; their portrait checks pass.

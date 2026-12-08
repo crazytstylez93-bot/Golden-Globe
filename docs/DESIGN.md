@@ -1020,3 +1020,8 @@ Four sub-tabs: Streets (one district at a time) · Who's Who (one roster) · Rel
 - **Order:** mistakes → the same lock twice → the Path (standing still 30 s, not on Missions) → a first visit (4 s in, the first 34 s) → where to start (standing still 20 s) → a trick (standing still 45 s).
 - **Limits:** one a page visit (mistakes excepted), 60 s apart, 6 an hour; Quiet = mistakes, locks and the Path, 4 min apart, 3 an hour; never on top of a popup, the front page, the deal sheet, the search, the tutorials or a lit spot; each hint twice at most; a mistake rests 10 min and resets when the trouble is gone.
 - **Kept:** per player (`localStorage`), never in the save; Codex › Start here › Tips & Tricks lists every hint seen with GO and ↺ AGAIN.
+
+### v109 — the portraits in style D, a background for everyone in Recruiting  [DECIDED 2026-12-08, Session 53]
+- **Portraits:** style D (L'Inchiostro) for every face: 4 px ink outline, flat skin with two hard shadows (the right side, the jaw) and a hatched third, a soft blush and two highlights, eyes with lids and creases, the nose's side shadow, lips, hair with strands and a shine, the city at night with lit windows and a moon behind. **No rim light** (the mockup's teal lines are removed). The outer box stays `100 × 120` (`fc75 d76`, marked `data-ink109`), so the v85 job props still sit on top.
+- **Inputs:** gender, age, origin, role (`role75`), scars (`scar76`) — nothing new is stored. Luis: slicked dark hair, stubble, dark suit, red tie, always.
+- **Backgrounds:** six sentences for every person in Recruiting, by kind; the last sentence from their own file. 📜 (`.bg109`) beside every name on the Recruiting pages; outside Recruiting none.
