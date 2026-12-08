@@ -49,9 +49,9 @@ T(r.auto&&r.seal2,"the next Sunday Luis goes by himself");T(r.away,"not while a 
 await p.evaluate(()=>manage("fin","The Plug"));await p.waitForTimeout(600);
 r=await p.evaluate(()=>{const v=$("#v-fin"),pi=v.querySelector(".pi82t");const lk=[...v.querySelectorAll(".pc82.lk [data-ask82]")];const cs=lk[0]&&getComputedStyle(lk[0]);
 	const long=[...v.querySelectorAll("p,.lead")].filter(e=>e.offsetHeight&&!e.closest("table")&&e.textContent.trim().length>90&&e.offsetHeight>parseFloat(getComputedStyle(e).fontSize)*1.35*2.3);
-	return {hid:!!(pi&&pi.querySelector("p.h102")),ii:!!(pi&&pi.querySelector(".pp102 .ii102[data-tip]")),link:!!(pi&&pi.querySelector(".pp102 [data-go82]")),long:long.length,lk:lk.length,dis:lk.every(b=>b.disabled&&b.dataset.tip&&/🔒/.test(b.dataset.tip)),grey:cs?cs.filter:"",red:lk.some(b=>b.classList.contains("rd62"))};});
+	return {hid:!!(pi&&pi.querySelector("p.h102")),ii:!!(pi&&pi.querySelector(".pp102 .ii102[data-tip]")),link:!!(pi&&pi.querySelector(".pp102 [data-go82]")),long:long.length,lk:lk.length,dis:lk.every(b=>(b.disabled||(b.classList.contains("dz107")&&b.getAttribute("aria-disabled")==="true"&&b.dataset.how107))&&b.dataset.tip&&/🔒/.test(b.dataset.tip)),grey:cs?cs.filter:"",red:lk.some(b=>b.classList.contains("rd62"))};});
 T(r.hid&&r.ii,"WHAT IS THE PLUG? is one line and an ⓘ");T(r.link,"its Deal Book link stays");T(r.long===0,"no paragraph over two lines on The Plug");
-T(r.lk>0&&r.dis&&!r.red,"a cartel that will not talk: ASK A DEAL is grey with the reason ("+r.lk+")");T(/grayscale/.test(r.grey),"grey, not bordeaux");
+T(r.lk>0&&r.dis&&!r.red,"a cartel that will not talk: ASK A DEAL is grey with the reason, a click opens HOW (v107b) ("+r.lk+")");T(/grayscale/.test(r.grey),"grey, not bordeaux");
 r=await p.evaluate(()=>new Promise(res=>{const b=$(".pc82.lk [data-ask82]");const R=b.getBoundingClientRect();b.dispatchEvent(new MouseEvent("mouseover",{bubbles:true,clientX:R.x+5,clientY:R.y+5}));setTimeout(()=>{const t=$("#tip");res(t&&t.style.display!=="none"&&/🔒/.test(t.textContent));},400);}));
 T(r,"its lock reason shows on hover");
 await p.evaluate(()=>manage("crew","Organigram"));await p.waitForTimeout(700);

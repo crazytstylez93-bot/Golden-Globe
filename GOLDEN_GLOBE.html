@@ -31909,7 +31909,7 @@ function look107(t){t=String(t||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").
 	return W;}
 /* what is not a lock: arrows and page dots, a view switch, a button that undoes nothing, good news */
 const NOLK107=/^[\s◀▶▲▼‹›«»·…⏴⏵]*$|^(STAND DOWN|Last month|This month|🎯 TRACKED)\b|keep it that way|the rows (before|after)|locked — what opens them|hide the \d+ locked/i;
-const SKIP107=".pv96,.nx96,[data-pg106],[data-pv96],[data-nx96],.pg71 *,.pg77 *,.pg106 *,#find71 *,.hw107p *,#hl107b,[data-a40],[data-bp36],[data-lco62]";
+const SKIP107=".pv96,.nx96,[data-pg106],[data-pv96],[data-nx96],.pg71 *,.pg77 *,.pg106 *,#find71 *,.hw107p *,#hl107b,[data-a40],[data-bp36],[data-lco62],.ic82,.ac82,.ac82 *";
 /* a reason for a lock that does not say one */
 const WHY107=[[".sc103c.lk","Do the step before first: the steps open in order."],["[data-ab95]","Not enough free people for this contract."],["#bgo46",e=>{const p=e.closest(".pop");const x=p&&p.querySelector(".bl46c span,.rq35.no");return x?x.textContent:"";}],
 	[".nd73.lock",e=>{const b=e.querySelector("b"),m=(e.textContent||"").match(/(\d[\d,]*)\s*\/\s*(\d[\d,]*)\s*RP/);return "Research: "+(b?b.textContent:"this")+" needs "+(m?m[2]:"more")+" research points — a lab set to research earns them, and the rank before must be done first.";}],
