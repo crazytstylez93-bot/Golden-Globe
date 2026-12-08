@@ -41,7 +41,7 @@ T(r.a&&r.b,"the building file has no 📜 Full file");T(r.c&&r.d,"the pizzerias'
 /* 5. the popup pass */
 const aud=()=>{const P=document.querySelector("#modal > .pop");if(!P)return null;const zOf=e=>{let z=1;for(let x=e;x&&x.nodeType===1;x=x.parentElement){const v=parseFloat(getComputedStyle(x).zoom);if(v&&v!==1)z*=v;}return z;};let tiny=[];
 	P.querySelectorAll("*").forEach(e=>{if(e.closest("svg")||e.matches(".ii,.ii *,sup,[class^='if8']"))return;const cs=getComputedStyle(e);if(cs.display==="none")return;let t="";for(const n of e.childNodes)if(n.nodeType===3)t+=n.textContent;t=t.trim();if(!t||t==="i")return;if(!e.getClientRects().length)return;
-		const f=parseFloat(cs.fontSize)*zOf(e);if(f<11.6&&tiny.length<4)tiny.push(f.toFixed(1)+" "+t.slice(0,20));});const z=parseFloat(P.style.zoom)||1,R=P.getBoundingClientRect();return {z,tiny,w:R.width*z,h:R.height*z,sc:P.scrollHeight-P.clientHeight};};
+		const f=parseFloat(cs.fontSize)*zOf(e);if(f<11.6&&tiny.length<4)tiny.push(f.toFixed(1)+" "+t.slice(0,20));});const z=parseFloat(P.style.zoom)||1,R=P.getBoundingClientRect();return {z,tiny,w:R.width,h:R.height,/* v111: the zoom shows now, the box on screen already has it */sc:P.scrollHeight-P.clientHeight};};
 for(const [n,c] of [["the briefing","brief64()"],["MISSIONS","ms78()"],["the city page","cityPop90('Chicago')"],["the guards","guardPop87('Los Angeles')"],["the holding","holding35('vch')"]]){
 	await p.evaluate(c=>{const m=$("#modal");m.classList.remove("on");m.innerHTML="";eval(c);},c);await p.waitForTimeout(400);r=await p.evaluate(aud);
 	if(!r){T(false,n+" opens");continue;}T(!r.tiny.length,n+": no text under 12 px "+r.tiny.join(" | "));T(r.h<=H+1&&r.w<=2561&&r.sc<=4,n+": fits the view ("+Math.round(r.w)+"×"+Math.round(r.h)+", zoom "+r.z+")");}

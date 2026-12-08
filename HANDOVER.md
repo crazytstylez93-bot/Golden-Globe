@@ -1,6 +1,13 @@
-# Golden Globe — Handover (Session 54, v101–v110 on the work branch, 8 Dec 2026)
+# Golden Globe — Handover (Session 55, v101–v111 on the work branch, 8 Dec 2026)
 
-**State (Session 54 — newest):** **v110 is built and tested on the work branch `claude/serene-hopper-qdf5ef`, not merged** (`main` = v100):
+**State (Session 55 — newest):** **v111 is built and tested on the work branch `claude/serene-hopper-qdf5ef`, not merged** (`main` = v100): **one frame for every popup** (part 1 of 3) —
+- every old box wears the v62 frame: a typewriter kicker over a serif title, one ✕ in the top right corner, gold / bordeaux / plain buttons at the bottom with Close last;
+- popups fit by size: small ones are drawn up to 1.3× larger (v105's zoom never showed), tall ones down to 0.8×; no text under 12 px;
+- the map window's monthly briefing is the v64 one; `tools/tests/pops111.js` opens ~95 popups and measures each.
+**Next: v112 — part 2: the most-opened files built like the person page (building file, pizzerias, HQ, labs, city page, holding / trust / buy, fleet / guards; spouse picker, promote, appoint, specialist, family card, Send for family).**
+
+
+**State (Session 54):** **v110 is built and tested on the work branch `claude/serene-hopper-qdf5ef`, not merged** (`main` = v100):
 - **the person page tightened:** the picture 500 × 600 with the spouse under it, the rail full height, a gold moving **🗣️ SOCIAL** button for every social action;
 - **Close shuts every card at once**; ◀ BACK in the banner steps one; the person page's ◀ ▶ walk through the people opened before;
 - **the family tree in job colours** (Family page, households, the personal tree): the border is the job's colour and the bottom of the box names the job or says "No job listed yet";
@@ -326,11 +333,16 @@ Sketches: `docs/reference/sketches/s36_vacation_window.jpg` (the window) and `s3
 
 ## Open points — check these first
 
+**Session 55 — v111 (check in the game)**
+- [ ] **The frame:** do the old boxes now look like the newer ones (kicker, title, ✕ corner, gold / red / plain feet)? Any kicker that names the wrong thing?
+- [ ] **The size:** small popups are now really 1.3× larger and tall ones smaller — too big anywhere? Five long lists still scroll at the smallest size (building file rows, farm atlas, an office, a district's officials, AUTO-FILL): part 2 lays them out again.
+- [ ] **Part 2 (v112):** start with the building file, or another kind first?
+
 **Session 54 — v110 (check in the game)**
 - [ ] **The person page:** is the free room gone? SOCIAL gold enough? The picture large enough?
 - [ ] **Closing:** Close shuts all; is ◀ BACK in the banner wanted, or only ◀ ▶ for people?
 - [ ] **The tree:** colours and the job line readable at the tree's zoom?
-- [ ] **Popups:** which kind first (`docs/POPUPS.md`)?
+- [x] **Popups:** in three parts (Session 55); part 1 built in v111.
 - [ ] **Words:** some social buttons still say "Warn him" / "Help his family" for a woman (the S40 labels are not gendered yet).
 
 **Session 53 — v109 (check in the game)**

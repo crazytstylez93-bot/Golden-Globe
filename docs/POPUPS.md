@@ -11,6 +11,8 @@ About 188 popups open in `#modal` (two full-screen ones use their own layer: the
 | **[ART]** the story poster `.pop` with `.art` | a painted poster on top, title and date, choices or a plan below | 8 |
 | **[OWN]** its own layout | built for one thing (the person page, the building file …) | 9 |
 
+**Since v111 (Session 55)** every [AL] popup is dressed in the [62] frame when it opens (`frame111`: the kicker, the serif title, the corner ✕, the gold / bordeaux / plain foot), [OWN] layouts keep their head and get the corner ✕, and every popup fits the view by its size (drawn up to 1.3× larger, or down to 0.8×). `tools/tests/pops111.js` opens ~95 of them and measures each. Parts 2 and 3 (v112, v113) rebuild the most-opened files and the money, missions and organisation popups inside the frame.
+
 "stk" = stacked through `stack32` (◀ BACK in the banner returns to it; Close shuts all).
 
 **Suggested order to work on:** 1 People files · 2 Building & place files · 4 Money & law (the oldest frames) · 3 Missions · 6 Story & news · 7 Family & social · 5 Organisations · 8 Pickers.

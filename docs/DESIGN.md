@@ -1031,3 +1031,9 @@ Four sub-tabs: Streets (one district at a time) · Who's Who (one roster) · Rel
 - **SOCIAL:** gold gradient #8a6420 → #fff0b8, dark ink, a slow shift (4.5 s) and a shine (3.2 s); off under reduced motion.
 - **Closing:** Close / ✕ shuts the stack; ◀ BACK (bordeaux, in the banner) steps one; the person page's ◀ ▶ follow the history of people opened (60).
 - **Tree boxes:** border 2 px + a 4 px ring in the job colour (c #d23a3a, b #9a5ad8, h #3d8ad8, none #6b5a44); a strip at the bottom with the icon and the title (11 px, two lines), tinted in the same colour; "No job listed yet" in plain italic; a child "Too young for a job".
+
+### v111 — one frame for every popup  [DECIDED 2026-12-08, Session 55]
+- **Head:** kicker 12 px Courier, letter-spacing .16em, uppercase, #a8937a; title Palatino 22 px #f3e6c8, no uppercase; the line under it Palatino 14 px #cbb994; icon 28 px with a gold glow; the head sticky, the dark red bar of v62.
+- **Corner ✕:** 36 × 36, radius 9, border #80633e on #1a1210, 12 px from the top, 14 px from the right (the person page: inside its header row, right of ◀ ▶).
+- **Foot:** sticky, buttons in Courier 12 px bold, uppercase, radius 9: gold #7a5a1e → #4a3410 with #e2c271 border (go); bordeaux #6a2226 → #3a1114 with #b85a52 (danger); plain #2a1d19 → #160f0d with #80633e (close, back, open a file). Close is always the last button; a text line sits at the left.
+- **Size:** a popup narrower than 1,300 px is drawn up to 1.3× (within 92% of the view); a popup taller or wider than the view minus 32 px is drawn smaller, down to 0.8 [PROPOSED]; text never under 12 px on screen.

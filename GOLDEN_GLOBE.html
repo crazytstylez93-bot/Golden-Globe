@@ -2076,7 +2076,7 @@ details.lb33.dd36>summary{grid-template-columns:44px minmax(150px,260px) 1fr min
 <script>
 /* ================= GOLDEN GLOBE — DATA ================= */
 "use strict";
-const BUILD_ID = "v110 (2026-12-08)";
+const BUILD_ID = "v111 (2026-12-08)";
 
 /* ---------- products (US DISTRIBUTION TAB / PRODUCTION INFO) ---------- */
 const PRODUCTS = [
@@ -32514,6 +32514,89 @@ TUTOR["main|The person page"]="Click any name: the person page opens. The gold S
 /* ===== end v110 ===== */
 
 
+/* ===== v111: one frame for every popup (the owner, Session 55: "Okay do v111" — part 1 of the popup work) =====
+   Every popup that is not built with pop62 (the old .alpop boxes, the lab windows, the deal sheet, the files …) now wears the v62
+   frame when it opens, without rebuilding what is inside it, so every button keeps its handler:
+   1. The head: a typewriter kicker (KICK111 by the popup's class, TKICK111 by its title, else the open tab) over a serif title in
+      ordinary letters; the line under it stays. A title that stood alone (h2 / h3) is put into a head.
+   2. One ✕ in the top right corner: the popup's own ✕ moves there (the lab windows had it beside the title), a second one is
+      removed, a popup without one gets one (the person page, the trust document, Promote, the breakdowns).
+   3. The foot: the buttons wear the v62 look — gold = go, bordeaux = danger (buy r), plain = close / back / secondary; Close goes last.
+   4. The fit: v105's zoom never showed (#modal .pop has zoom:1!important); pop105 is redefined to set it with !important, and a
+      popup taller than the view is drawn smaller (down to V111.min) instead of a scrollbar. Text under 12 px is raised as before.
+   5. Duplicates: the map window's old monthly briefing opens the v64 one (as the main window does since v64).
+   Story posters (story69) keep their art and A–D choices; pop62 popups are already in the frame.
+   No new saved state. Numbers: V111. */
+const V111={min:.8,noz:".pl94p,.vb84,.st98,.ptp75,.cal81p,.pf49,.pf40"};
+const KICK111=[
+	[".hp44","The family · a new household"],[".pt44","Hearts · a partner"],[".sp53p","Hearts · who fits"],[".pr53","Hearts · the answer"],[".dc44","The family · a child is born"],
+	[".pr50","The organisation · promotion"],[".ap25","The organisation · a seat"],[".pw12","The family · a portrait"],[".sp46","Recruiting · a specialist's dossier"],
+	[".jb46b","The street · a small-time job"],[".ck46","The Circle · a word"],[".lg32","The dossier · the icons"],[".pf17","The street · a file"],[".pr25,.pr24","The dossier · a person"],
+	[".bu29","Estate · buy"],[".up38m","Estate · upgrades"],[".fp43","The fleet · a vehicle"],[".pk43","The fleet · buy"],[".nc43,.nc45","Holdings · Nonna's Cuts"],
+	[".sl45","Estate · a sale"],[".nq45","Estate · notice to quit"],[".lc57farmpop","Farms · the atlas"],[".lc56modal","Labs & research"],[".doc35","Holdings · the trust"],
+	[".ho35","Holdings · a holding"],[".by35","Holdings · buy a business"],[".jb27","Contracts · pick the team"],[".w59a","Projects · the list"],[".w59","The Path"],
+	[".nc25","The street · a corner crew"],[".sp25","The street · the crew is full"],[".epi20","The end · epilogue"],[".lg36","The Books · the ledger"],[".ds36","The Plug · the deal sheet"],
+	[".r53","Your name · the breakdown"],[".off34","Law · an office"],[".org34","Who's who · the file"],[".bl46","The Circle · blood"],[".tg23","A telegram"],
+	[".din33","The family · Sunday dinner"],[".plan33","Social life · a night out"],[".cal43","Social life · the calendar"],[".fin43","Social life · the night is over"],
+	[".af43c","The seats · auto-fill"],[".sr41","Law · a search for material"],[".bm41","Law · blackmail"],[".o51","Law · the outcome"],[".rd42","Cases · a raid is coming"],
+	[".bd42","Cases · the evidence board"],[".in46","The Circle · interrogation"],[".cl46","The Circle · the Council"],[".council20","The Council · a request"],[".hit25","The street · a hit"],
+	[".op17","The street · an operation"],[".disp17","The street · a body"],[".brief13","The month in brief"],[".fe35","Holdings · the Board Feast"],[".bh43b","Vacations · a home abroad"],
+	[".rv43b","Vacations · the trip"],[".pk37","The Flow"],[".lfile,.lf29","Estate · the file"],[".plan","The trade"],[".ch43c","Missions · a chapter"]];
+const TKICK111=[[/^send for family/i,"The family · from Italy"],[/^manager —/i,"Holdings · a manager"],[/^choose location/i,"Estate · a place"],[/^patrols in/i,"Law · the patrols"],
+	[/^restock/i,"Stock · restock"],[/^add a cash driver/i,"Cash runs · a driver"],[/^where the product/i,"The Flow · the source"],[/^a new padrone/i,"Estate · a Padrone"],
+	[/^all numbers/i,"The numbers"],[/^\d+ reports?/i,"Reports"],[/^(goal complete|mission|claimed)/i,"Missions · done"],[/researchers|lab bench/i,"Labs · the bench"],[/add .*lab/i,"Labs · a new lab"],
+	[/^telegram/i,"A telegram"],[/^(a )?first contact|^talks/i,"A first contact"],[/fall guy/i,"Cases · a fall guy"],[/ransom|we have/i,"A ransom note"],[/temptation/i,"A temptation"],[/^route/i,"Logistics · a route"]];
+const TABK111={map:"The map",missions:"Missions",circle:"The Circle",ops:"Operations",logistics:"Logistics",crew:"Family & Crew",under:"Underworld",fin:"Finances",codex:"Codex",menu:"Menu"};
+const OWN111=".pf49,.pf40,.bf39b,.lfile,.lf29,.doc35,.es52,.vb84";
+const CLOSE111=/^(close|done|ok|cancel|not now|later|back to the game)$/i,PLAIN111=/^(◀\s*)?back$|^previous$|^(📂|📒|📜|🗺️|📍|👤|🏛️|🌳|📊|🎯 The Path)/i;/* plain: back, and the buttons that only open another page or file */
+function kick111(P,t){for(const [s,k] of KICK111)if(P.matches(s))return k;const tt=(t&&t.textContent||"").trim();for(const [r,k] of TKICK111)if(r.test(tt))return k;
+	return TABK111[(G&&G.ui&&G.ui.tab)||"map"]||"Golden Globe";}
+function xBtn111(P){return [...P.querySelectorAll("button")].filter(b=>b.matches(".x62,.x69,.x111,#lc56x,#bfx39b")||(/^[✕✖×]$/.test(b.textContent.trim())&&b.closest(".head,.hd49,.bfh39b,.lfh29")));}
+function shut111(P){const m=$("#modal"),c=P.querySelector("#alClose:not(.x111)")||[...P.querySelectorAll(":scope > .foot button, :scope > .foot .btn")].find(b=>CLOSE111.test(b.textContent.trim()));if(c)c.click();else m.classList.remove("on");}
+function head111(P){let H=P.querySelector(":scope > .head");
+	if(!H){const h=P.querySelector(":scope > h2, :scope > h3");if(h){H=document.createElement("div");H.className="head hd69";h.parentNode.insertBefore(H,h);H.appendChild(h);}}
+	if(!H)return null;H.classList.add("hd111");const t=H.querySelector("h3,h2");
+	if(t&&!H.querySelector(".kk111")){const k=document.createElement("small");k.className="k62 kk111";k.textContent=kick111(P,t);t.parentNode.insertBefore(k,t);
+		if(t.parentNode===H){/* the title stood alone: the kicker and the title share one column */const w=document.createElement("div");w.className="tw111";H.insertBefore(w,k);w.appendChild(k);w.appendChild(t);}}
+	return H;}
+function corner111(P,H){const X=xBtn111(P);const own=X.filter(b=>!b.classList.contains("x69")&&!b.classList.contains("x111n"));
+	if(own.length){X.filter(b=>b.classList.contains("x69")||b.classList.contains("x111n")).forEach(b=>b.remove());const x=own[0];own.slice(1).forEach(b=>{if(b.closest(".head"))b.remove();});
+		if(!x.matches("#bfx39b,#ox49"))x.classList.add("x62","x111");return;}
+	if(X.length)return;/* frame69's own ✕ (x69) is enough */
+	const x=document.createElement("button");x.className="x62 x111 x111n";x.title="Close";x.textContent="✕";x.onclick=e=>{e.stopPropagation();shut111(P);};
+	const hd=P.querySelector(":scope > .pg49 .hd49");if(hd){x.classList.add("in111");hd.appendChild(x);}else P.appendChild(x);}
+function foot111(P){const F=P.querySelector(":scope > .foot");if(!F)return;F.classList.add("ft111");let cl=null;
+	F.querySelectorAll(":scope button, :scope .btn").forEach(b=>{if(b.classList.contains("c111")||b.classList.contains("g111")||b.classList.contains("r111")||b.classList.contains("s111"))return;
+		const t=b.textContent.trim();if(CLOSE111.test(t)){b.classList.add("c111");if(/^close$/i.test(t))cl=b;}else if(PLAIN111.test(t)||b.classList.contains("ghost"))b.classList.add("s111");
+		else if(b.matches(".r,.red,.danger"))b.classList.add("r111");else if(!b.matches(".dz107"))b.classList.add("g111");});
+	if(cl&&cl.parentNode===F&&F.lastElementChild!==cl)F.appendChild(cl);}
+function frame111(){const m=$("#modal");if(!m||!m.classList.contains("on"))return;const P=m.querySelector(":scope > .pop");if(!P)return;
+	if(P.classList.contains("p62")||P.classList.contains("story69")||P.querySelector(":scope > .art"))return;
+	P.classList.add("f111");const own=P.matches(OWN111);const H=own?null:head111(P);corner111(P,H);foot111(P);}
+let RAF111=0;function want111(){if(!RAF111)RAF111=requestAnimationFrame(()=>{RAF111=0;try{frame111();}catch(e){console.warn("v111",e);}});}
+(()=>{const m=$("#modal");if(!m||typeof MutationObserver==="undefined")return;new MutationObserver(()=>{try{frame111();}catch(e){console.warn("v111",e);}want111();}).observe(m,{childList:true,subtree:true});})();
+/* a corner ✕ that clicks the popup's own Close from code (frame69, shut111) still shuts the whole stack: v32 would read that click as one step back */
+let IN111=0;document.addEventListener("click",e=>{if(e.isTrusted){IN111=1;setTimeout(()=>{IN111=0;},0);}},true);
+document.addEventListener("click",e=>{if(e.isTrusted||!IN111||!ALL110||Date.now()-ALL110>400)return;/* only inside the player's own click */const t=e.target.closest&&e.target.closest("#modal button, #modal a");if(t&&(t.id==="alClose"||/^(close|done|ok|cancel)$/i.test(t.textContent.trim())))CLOSE32=0;},true);
+/* ---------- 4. the fit: the zoom shows, a tall popup is drawn smaller ---------- */
+pop105=function(){RAF105=0;const m=$("#modal");if(!m||!m.classList.contains("on")||BUSY105)return;const P=m.querySelector(":scope > .pop");if(!P)return;BUSY105=1;
+	try{if(!P.matches(POP105.skip)&&!P.matches(V111.noz)){P.style.removeProperty("zoom");P.style.removeProperty("max-height");P.style.removeProperty("max-width");
+			const r=P.getBoundingClientRect(),w=Math.max(r.width,P.scrollWidth),h=Math.max(r.height,P.scrollHeight),vh=innerHeight-32,vw=innerWidth-32;let z=1;
+			if(w>40&&w<POP105.max)z=Math.max(1,Math.min(POP105.grow,POP105.fill*innerWidth/w,POP105.fill*innerHeight/h));
+			if(h>vh+4)z=Math.min(z,Math.max(V111.min,vh/h));if(w>vw+4)z=Math.min(z,Math.max(V111.min,vw/w));
+			if(Math.abs(z-1)>.02){P.style.setProperty("zoom",z.toFixed(3),"important");P.style.setProperty("max-height",Math.floor(vh/z)+"px","important");P.style.setProperty("max-width",Math.floor(vw/z)+"px","important");P.dataset.z105=z.toFixed(2);}
+			else delete P.dataset.z105;}
+		floor105(P);}catch(e){console.warn("v111 fit",e);}BUSY105=0;};
+/* the 12 px floor wins over a rule with !important (the foot buttons, ❓ HOW) and over a popup drawn smaller */
+floor105=function(P){P.querySelectorAll("*").forEach(e=>{if(e.closest("svg")||e.matches(".ii,.ii *,sup,.cr62,[class^='if8'],[class*=' if8']"))return;
+	let t="";for(const n of e.childNodes)if(n.nodeType===3)t+=n.textContent;t=t.trim();if(!t||t==="i"||t==="ⓘ")return;const cs=getComputedStyle(e);if(cs.display==="none")return;
+	const z=zOf105(e,null),fs=parseFloat(cs.fontSize);if(fs*z<POP105.floor-.3)e.style.setProperty("font-size",(POP105.floor/(z||1)).toFixed(2)+"px","important");});};
+/* ---------- 5. one monthly briefing in both windows ---------- */
+{const _b=briefOpen13;briefOpen13=function(){if(MAPWIN&&typeof brief64==="function"&&G&&G.v64)try{return brief64();}catch(e){console.warn("v111 brief",e);}return _b.apply(this,arguments);};}
+TUTOR["main|Popups"]="Every popup wears the same frame: a small typewriter line names what it is, the title sits under it and the ✕ in the top right corner shuts it. At the bottom a gold button goes ahead, a dark red one is the dangerous choice and the plain ones close or step back. Cards opened one from the other stack: ◀ BACK in the banner steps one back, Close shuts them all. A popup too tall for the screen is drawn a little smaller so you never have to scroll it.";
+/* ===== end v111 ===== */
+
+
 
 
 
@@ -35614,6 +35697,27 @@ body.fs81b #wh108{visibility:hidden!important}
 @media (prefers-reduced-motion: reduce){.pf49 .bt49.so110,.pf49 .bt49.so110 .gl110{animation:none}}
 body.rm103 .pf49 .bt49.so110,body.rm103 .pf49 .bt49.so110 .gl110{animation:none}
 /* end v110 css */
+
+/* v111: one frame for every popup — the old boxes wear the v62 head, corner ✕ and foot */
+#modal .pop.f111>.head.hd111{display:flex!important;align-items:center;gap:14px;padding:14px 66px 14px 20px!important;position:sticky;top:0;z-index:5;margin:0!important;border-bottom:1px solid #5a2a26!important;background:repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 3px),linear-gradient(90deg,#3d0f12,#1d1210 55%,#150e0c)!important}
+#modal .pop.f111>.head.hd111>.ic{font-size:28px!important;filter:drop-shadow(0 0 8px #c9a24a55);flex:none}
+#modal .pop.f111>.head.hd111 :is(h2,h3){margin:2px 0 0!important;padding:0!important;border:0!important;font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif!important;font-size:22px!important;font-weight:normal!important;text-transform:none!important;letter-spacing:.02em!important;color:#f3e6c8!important;line-height:1.25}
+#modal .pop.f111>.head.hd111 .kk111{display:block;margin:0;font-family:"Courier New",Courier,"Liberation Mono",monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#a8937a;line-height:1.3}
+#modal .pop.f111>.head.hd111 :is(p,.small){display:block;margin:4px 0 0!important;font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif!important;font-size:14px!important;line-height:1.4;color:#cbb994!important}
+#modal .pop.f111>.head.hd111>.tw111{display:flex;flex-direction:column;min-width:0}
+#modal .pop.f111 .x111{position:absolute!important;top:12px!important;right:14px!important;left:auto!important;bottom:auto!important;z-index:9;margin:0!important;width:36px!important;height:36px!important;padding:0!important;border-radius:9px!important;border:1px solid #80633e!important;background:#1a1210!important;color:#efe2c8!important;font-size:16px!important;line-height:1!important;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:none!important;font-family:inherit!important}
+#modal .pop.f111 .x111:hover{border-color:#e2c271!important;color:#fff!important}
+#modal .pop.f111 .hd49{position:relative;padding-right:52px}
+#modal .pop.f111 .hd49 .x111.in111{top:50%!important;right:0!important;transform:translateY(-50%)}
+#modal .pop.f111>.foot.ft111{display:flex!important;flex-wrap:wrap;gap:10px;justify-content:flex-end;align-items:center;padding:12px 20px!important;position:sticky;bottom:0;z-index:5;border-top:1px solid #5a2a2680!important;background:linear-gradient(180deg,#150d0b00,#150d0b 30%)!important;box-shadow:none!important}
+#modal .pop.f111>.foot.ft111>:first-child:not(button):not(.btn){margin-right:auto}
+#modal .pop.f111>.foot.ft111>:is(.c111,.s111,.g111,.r111){font-family:"Courier New",Courier,"Liberation Mono",monospace!important;font-size:12px!important;font-weight:700!important;letter-spacing:.1em!important;text-transform:uppercase;padding:9px 16px!important;border-radius:9px!important;border:1px solid #80633e!important;background:linear-gradient(#2a1d19,#160f0d)!important;color:#e8dcc0!important;cursor:pointer;white-space:nowrap;box-shadow:none!important;text-shadow:none!important;width:auto!important;min-width:0!important;margin:0!important;line-height:1.2!important;height:auto!important}
+#modal .pop.f111>.foot.ft111>.g111{border-color:#e2c271!important;background:linear-gradient(#7a5a1e,#4a3410)!important;color:#fff1c8!important}
+#modal .pop.f111>.foot.ft111>.r111{border-color:#b85a52!important;background:linear-gradient(#6a2226,#3a1114)!important;color:#ffd9d2!important}
+#modal .pop.f111>.foot.ft111>:is(.c111,.s111,.g111,.r111):hover:not(:disabled){border-color:#e2c271!important;color:#fff!important;filter:brightness(1.12)}
+#modal .pop.f111>.foot.ft111>:is(.c111,.s111,.g111,.r111):disabled{opacity:.45;cursor:default}
+@media (prefers-reduced-motion:reduce){#modal .pop.f111>.foot.ft111>*{transition:none!important}}
+/* end v111 css */
 
 
 </style>
