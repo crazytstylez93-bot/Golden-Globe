@@ -35052,7 +35052,6 @@ function focus119(x){if(!x)return null;try{if(FOCD119[x])return Object.assign(pa
 	let cn=null;try{cn=cityOf90(x);}catch(e){}if(cn&&FOC119[cn])return Object.assign(parse119(FOC119[cn]),{src:"city",city:cn});
 	const P=findPlace(x);if(P)return Object.assign(byTags119(P.t),{src:"tags",city:cn});
 	if(c){const t=new Set();(c.units||[]).forEach(u=>{const d=findPlace(u);(d&&d.t||[]).forEach(z=>t.add(z));});return Object.assign(byTags119([...t]),{src:"tags",city:x});}}catch(e){}return null;}
-function focTxt119(F,short){if(!F)return "";const one=k=>{const K=FK119[k];return K?K[0]+" "+K[1]:k;};return short?FK119[F.m][0]+F.s.map(k=>(FK119[k]||[""])[0]).join(""):one(F.m)+(F.s.length?" · "+F.s.map(one).join(" · "):"");}
 function focChips119(F){if(!F)return "";const c=(k,main)=>{const K=FK119[k];return K?`<span class="fc119 ${main?"m":"s"}" data-tip="${esc((main?"MAIN FOCUS: ":"SIDE FOCUS: ")+K[1]+". "+K[2]+" "+(main?"+"+Math.round(V119.main*100):"+"+Math.round(V119.side*100))+"% [PROPOSED].")}">${K[0]} ${K[1]}</span>`:"";};
 	return `<span class="fw119">${c(F.m,1)}${F.s.map(k=>c(k,0)).join("")}<i class="if84" data-tip="${esc("The place's focus: what it is good for. The main focus gives +"+Math.round(V119.main*100)+"% and a side focus +"+Math.round(V119.side*100)+"% on the matching buildings [PROPOSED], and opens room for them (a farm, a lab, a warehouse). Fixed per place in docs/PLACES.md — never random.")}">ⓘ</i></span>`;}
 /* the old v43c plan focus reads the new one */
@@ -35301,8 +35300,9 @@ function file119raw(n){const bg=bg8_119(n),ch=ch6_119(n),lk=lk4_119(n),F=facts11
 		<div class="kn119 ${kn?"y":"n"}">${kn?"🗂️ We know them":"❔ We do not know them yet — what we hear"}</div></div>
 		<div class="tx119 one119">${T.map(t=>`<section class="sc119" data-p119="${t[0]}"><h4>${t[1]}</h4><p>${t[3]}</p></section>`).join("")}</div></div>`;
 	const right=`<span class="dw119"><button class="dl119" data-dl119="${esc(n)}" data-tip="Download this person's character info as a text file (.txt): the facts, the background, the character and the looks.">⬇ CHARACTER INFO</button></span>`;
-	pop62("f119:"+n,{ic:"📜",kick:"THE PERSON'S FILE",title:esc(n),w:1500,cls:"pf119",right,body,foot:btn62("👤 Person page","","pg119")+btn62("Close","g","fx119")},1);
-	const m=$("#modal"),x=m.querySelector("#fx119");if(x)x.onclick=()=>m.querySelector("#alClose").click();const pg=m.querySelector("#pg119");if(pg)pg.onclick=()=>{try{prof24(n);}catch(e){}};}
+	pop62("f119:"+n,{ic:"📜",kick:"THE PERSON'S FILE",title:esc(n),w:1500,cls:"pf119",right,body,foot:btn62("📂 What we hold on them","","fh119")+btn62("👤 Person page","","pg119")+btn62("Close","g","fx119")},1);
+	const m=$("#modal"),x=m.querySelector("#fx119");if(x)x.onclick=()=>m.querySelector("#alClose").click();const pg=m.querySelector("#pg119");if(pg)pg.onclick=()=>{try{prof24(n);}catch(e){}};
+	const fh=m.querySelector("#fh119");if(fh)fh.onclick=()=>{m.querySelector("#alClose").click();setTimeout(()=>{try{let q=$("#modal.on .pop");if(!(q&&q._open49)){prof24(n);q=$("#modal.on .pop");}if(q&&q._open49)q._open49("bg");}catch(e){}},60);};}
 const file119=stack32(n=>file119raw(n),n=>"f119:"+n);
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-dl119]");if(!t)return;
 	e.preventDefault();const n=t.dataset.dl119;if(dl119(slug119(n)+"_character.txt",text119(n)))toast("⬇ "+n+": the character info is downloading.");});
@@ -38889,6 +38889,22 @@ body.rm103 .nd64.c117.p::before,body.rm103 #wo117 i,body.rm103 .cd117 s,body.rm1
 .k119{margin-top:8px;padding:4px 8px;border-radius:5px;font-weight:700;font-size:13px;letter-spacing:.04em}.k119.y{background:#1f3a24;color:#cfe8c4}.k119.n{background:#3a1f1f;color:#f0c9c0}
 @media (prefers-reduced-motion:reduce){.dl119{transition:none}}
 /* end v119 css */
+.pf119 .hd62 .dw119{position:absolute;right:74px;top:50%;transform:translateY(-50%);margin:0;display:flex;gap:10px;z-index:2}
+.pf119 .hd62 .dw119 .dl119{position:static!important;width:auto!important;height:auto!important;min-width:0!important;left:auto!important;top:auto!important;display:inline-block!important;line-height:1.2!important}
+.pf119 .hd62 .dw119 .dl119:not(.al){color:#1a1208!important}
+/* v119: one box, the three parts under each other (owner) */
+.pf119 .one119{display:flex;flex-direction:column;gap:0;border:1px solid rgba(201,162,74,.45);border-radius:8px;background:rgba(20,12,8,.55);padding:6px 22px}
+.pf119 .sc119{padding:14px 0;border-top:1px solid rgba(201,162,74,.25)}.pf119 .sc119:first-child{border-top:0}
+.pf119 .sc119 h4{margin:0 0 6px;font:700 15px/1.2 Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:#d9b45a}
+.pf119 .sc119 p{margin:0;font-size:17px;line-height:1.55;color:#f1e3c2}
+.pf119 .hd62 .dw119{position:absolute;right:74px;top:50%;transform:translateY(-50%);margin:0;display:flex;gap:10px;z-index:2}
+.pf119 .hd62 .dw119 .dl119{position:static!important;width:auto!important;height:auto!important;min-width:0!important;left:auto!important;top:auto!important;display:inline-block!important;line-height:1.2!important}
+.pf119 .hd62 .dw119 .dl119:not(.al){color:#1a1208!important}
+/* v119: one box, the three parts under each other (owner) */
+.pf119 .one119{display:flex;flex-direction:column;gap:0;border:1px solid rgba(201,162,74,.45);border-radius:8px;background:rgba(20,12,8,.55);padding:6px 22px}
+.pf119 .sc119{padding:14px 0;border-top:1px solid rgba(201,162,74,.25)}.pf119 .sc119:first-child{border-top:0}
+.pf119 .sc119 h4{margin:0 0 6px;font:700 15px/1.2 Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:#d9b45a}
+.pf119 .sc119 p{margin:0;font-size:17px;line-height:1.55;color:#f1e3c2}
 .pf119 .hd62 .dw119{position:absolute;right:74px;top:50%;transform:translateY(-50%);margin:0;display:flex;gap:10px;z-index:2}
 .pf119 .hd62 .dw119 .dl119{position:static!important;width:auto!important;height:auto!important;min-width:0!important;left:auto!important;top:auto!important;display:inline-block!important;line-height:1.2!important}
 .pf119 .hd62 .dw119 .dl119:not(.al){color:#1a1208!important}

@@ -45,8 +45,8 @@ for(const s of ["Recruit","Lawyers","Specialists","Professionals","Poaching","Th
 	r=await p.evaluate(()=>[...document.querySelectorAll("#v-crew .bg109")].filter(e=>e.offsetParent).length);T(r>=1,s+": 📜 next to the names ("+r+")");}
 await p.evaluate(()=>manage("crew","Specialists"));await p.waitForTimeout(500);const bx=await p.$$('#v-crew [data-b78]');if(bx[15]){await bx[15].click();await p.waitForTimeout(400);}
 r=await p.evaluate(()=>[...document.querySelectorAll("#v-crew .bg109")].filter(e=>e.offsetParent).length);T(r>=1,"the 📜 come back after the page refits on a click ("+r+")");
-await p.locator('#v-crew .bg109:visible').first().click();await p.waitForTimeout(600);r=await p.evaluate(()=>{const m=$("#modal.on .bgp76");return m?{t:m.querySelector(".bt76 p").textContent,face:!!m.querySelector("[data-ink109]")}:null;});
-T(r&&r.face&&!/fighting/.test(r.t)&&r.t.length>300,"📜 opens the background with the new portrait");await p.screenshot({path:'shots/v109_bg.png'});
+await p.locator('#v-crew .bg109:visible').first().click();await p.waitForTimeout(600);r=await p.evaluate(()=>{const m=$("#modal.on .pf119")||$("#modal.on .bgp76");if(!m)return null;const b=m.querySelector(".one119")||m.querySelector(".bt76 p");return {t:b?b.textContent:"",face:!!m.querySelector("[data-ink109]")};});
+T(r&&r.face&&!/fighting/.test(r.t)&&r.t.length>300,"📜 opens the person's file with the new portrait (v119)");await p.screenshot({path:'shots/v109_bg.png'});
 await p.evaluate(()=>{const m=$("#modal");m.classList.remove("on");m.innerHTML="";manage("crew","People");});await p.waitForTimeout(500);
 r=await p.evaluate(()=>document.querySelectorAll("#v-crew .bg109").length);T(r===0,"no 📜 outside Recruiting");
 /* 4. one view */
