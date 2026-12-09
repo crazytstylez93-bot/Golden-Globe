@@ -20,7 +20,7 @@ let bad=0;const ok=(c,m)=>{console.log((c?"OK   ":"FAIL ")+m);if(!c)bad++;};
 		dl24().deals.push({id:"d9",sup:f,owed:250000,due:G.t+3,miss:0,left:0,st:"on"});
 		const w=G.own.find(x=>x.k==="wh");w.rented=1;w.rent45=9000;G.v45.nq[w.id]={d0:G.t,d1:G.t+9,cause:"rob",t:0,tried:[],who:""};
 		G.v50.amb[M[2]]={st:"prom",o:"b",to:1,end:G.t+4,d:G.t,open:1};
-		G.made=G.made||{};G.made[M[3]]=1;G.made[M[4]]=1;G.lt=G.lt||LT_DEF();G.lt.wash=Object.assign({},LT_DEF().wash,G.lt.wash,{n:M[3],on:1});G.lt.street=Object.assign({},LT_DEF().street,G.lt.street,{on:0});/* v122: a free made man takes an empty order by himself — the Street order would open the line this test wants missing */G.heatFed=58;
+		G.made=G.made||{};G.made[M[3]]=1;G.made[M[4]]=1;G.lt=G.lt||LT_DEF();{let j=G.v43c.capo.findIndex(s=>s.c==="California");if(j<0){G.v43c.capo.push({n:"",c:"California",d:-1e4});j=G.v43c.capo.length-1;}quiet13(()=>do43c("capo",j,M[3]));}/* v122b: the seat that falls empty is the Capo of California (nobody is picked for a standing order any more) */G.lt.street=Object.assign({},LT_DEF().street,G.lt.street,{on:0});/* a Set Commander's Street order would open the line this test wants missing */G.heatFed=58;
 		G.t+=1;dayTick(Math.floor(G.t));G.crewState[M[3]]={st:"dead",until:1e9};G.t+=1;dayTick(Math.floor(G.t));$("#modal").classList.remove("on");STK32.length=0;NC64.k="";renderAlerts();window.M117=M;});
 	r=await ev(()=>{NC64.k="";return all117().map(x=>({id:x.id,c:x.c117,t:x.t,it:(x.it||[]).map(i=>i.t+" — "+i.s)}));});
 	r.forEach(x=>console.log("     "+x.id.padEnd(16)+" ["+x.c+"] "+x.t+" :: "+x.it.slice(0,3).join(" | ").slice(0,220)));
@@ -31,7 +31,7 @@ let bad=0;const ok=(c,m)=>{console.log((c?"OK   ":"FAIL ")+m);if(!c)bad++;};
 	const dead=await ev(()=>short22(M117[3]));ok(has("seat117").it[0].includes("died")&&(!has("n13:🎖️")||!has("n13:🎖️").it.some(s=>s.includes(dead))),"the empty seat says who died; a dead man is never offered as free");
 	ok(r[0].c==="p"||!r.some(x=>x.c==="p"),"the ones that pause come first");
 	/* 3. GO on every kind: the wave lands on the thing to click */
-	const want={"debt:":"data-pp24","n13:👥":"data-ba39b|data-af43c|data-bs39b","n13:💊":"data-vac29","lease117":"data-an45","prom117":"data-pm50","loy117":"data-so110","n13:🎖️":"data-ln13|pk99","seat117":"data-ln13|pk99|data-sec26","gd87:":"data-py87","fed117":"Federal heat","thr:":"","n13:🧼":"data-kc104|ln67"};
+	const want={"debt:":"data-pp24","n13:👥":"data-ba39b|data-af43c|data-bs39b","n13:💊":"data-vac29","lease117":"data-an45","prom117":"data-pm50","loy117":"data-so110","n13:🎖️":"data-ln13|pk99","seat117":"data-cr122|data-cs122|data-sw122|data-cp122|pk99|data-sec26","gd87:":"data-py87","fed117":"Federal heat","thr:":"","n13:🧼":"data-kc104|ln67"};
 	for(const x of r){const k=Object.keys(want).find(k=>x.id===k||x.id.startsWith(k))||"";
 		const g=await ev(async(id)=>{$("#modal").classList.remove("on");STK32.length=0;showTab("map");await new Promise(r=>setTimeout(r,200));const X=all117().find(z=>z.id===id);if(!X)return null;go117(X.it[0].go);await new Promise(r=>setTimeout(r,2200));
 			const V=WV117;if(!V)return {none:1};const e=V.el;return {d:[...e.attributes].map(a=>a.name+"="+a.value).join(" ")+" "+String(e.className)+" «"+e.textContent.trim().slice(0,40)+"»",lab:$("#wl117").textContent,pop:!!document.querySelector("#modal.on"),tab:G.ui.tab,rings:document.querySelectorAll("#wo117 i").length};},x.id);
