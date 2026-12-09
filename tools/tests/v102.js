@@ -26,8 +26,8 @@ r=await p.evaluate(()=>{const B=[...$$("#tabs button[data-tab]")].filter(b=>b.of
 T(r.n>=9&&r.all,"every rail icon carries its word: "+r.words);T(r.ov===0,"no word runs into the next icon");T(r.inside,"the last word stays inside the rail");
 /* 3. Needs you */
 r=await p.evaluate(()=>{G.threats=G.threats||[];const o=(G.own||[])[0];if(o)G.threats.push({id:"t102",own:o.id,dist:o.dist,f:Object.keys(FAC).find(k=>FAC[k].kind!=="own"),strike:G.t+5});NC64.k="";renderAlerts();draw64&&draw64();
-	const S=[...$$("#need64 .nd64.sq98")];return {n:S.length,w:S.map(s=>(s.querySelector(".nw102")||{}).textContent||"").join("|"),tip:S.every(s=>s.dataset.tip),h:S.map(s=>s.offsetHeight)};});
-T(r.n>0&&r.w.split("|").every(x=>x.trim()),"every Needs-you square has a word under it ("+r.w+")");T(r.tip,"the hover text stays");T(r.w.includes("RAID")||r.w.includes("Raid"),"a raid warning reads Raid coming");
+	const S=[...$$("#need64 .nd64.sq98")];return {n:S.length,w:S.map(s=>(s.querySelector(".nw102")||{}).textContent||"").join("|"),tip:S.every(s=>s.dataset.tip||s.dataset.k117)/* v117: the hover card #hc117, keyed by data-k117, replaces the plain tip */,h:S.map(s=>s.offsetHeight)};});
+T(r.n>0&&r.w.split("|").every(x=>x.trim()),"every Needs-you square has a word under it ("+r.w+")");T(r.tip,"the hover text stays");T(/RAID|Raid|Hit coming|HIT COMING/.test(r.w),"a raid warning reads Hit coming (v117: Raid coming did not fit the square)");
 /* 4. one MISSIONS number */
 r=await p.evaluate(()=>{const M=chip78();place78();const vis=e=>e&&e.offsetParent&&getComputedStyle(e).display!=="none";const ar=$("#path59 .ar59");
 	return {nums:[...M.querySelectorAll("i,u")].filter(vis).length,q:vis(M.querySelector(".q81b")),seal:ar?getComputedStyle(ar).fontSize:"0px",n:(M.querySelector("i")||{}).textContent,want:msN102().n};});

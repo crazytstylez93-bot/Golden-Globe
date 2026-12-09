@@ -2,7 +2,7 @@
 
 How it works today: **Needs you** squares (top left, conditions that stay until fixed) · **reports** made by `alert()` — *red* ones (`imp`) stay until removed, the others fade after 25 seconds and live on in the Log · **stories, the Don's decision, the chase, dinner, the feast, a trip's return** pause the game.
 
-The last column is my proposal [PROPOSED] for the owner to adjust: **PAUSE** = important, stops the clock and opens · **IMPORTANT** = stays red until removed (and moves into ＋ when closed) · **NOT IMPORTANT** = fades, kept in the Log.
+**Built in v117 (Session 61; the owner: "give alerts by your choice").** The last column is now the game's split [PROPOSED numbers, the owner may adjust]: the needs in `KIND117` (`c`) and `cls117`, the reports in `RC117` (the function that made the report + its title). Every need now names its things (`items117`), GO opens the tab, the section and the popup and lights the thing with yellow waves (`go117` / `wave117`), ✕ puts it on the Consigliere's desk (＋) until it is discarded there, and a matter settled on the desk gets its stamp. The split: **PAUSE** = important, stops the clock and opens · **IMPORTANT** = stays red until removed (and moves into ＋ when closed) · **NOT IMPORTANT** = fades, kept in the Log.
 
 ## 1. Needs you (conditions)
 
@@ -364,7 +364,7 @@ The last column is my proposal [PROPOSED] for the owner to adjust: **PAUSE** = i
 | 🏛️ | : the story is told | stays (red) | NOT IMPORTANT | `cityInfo` |
 
 
-## 3. What should have an alert and has none yet [PROPOSED]
+## 3. What had no alert — all added in v117 (needs `full117` · `heat117` · `fed117` · `loy117` · `wage117` · `seat117` · `lease117` · `prom117`; reports `rsDaily117` · `backDaily117` · `turfWeekly117`)
 
 | | What happens | Today | Proposed |
 |---|---|---|---|
@@ -375,7 +375,7 @@ The last column is my proposal [PROPOSED] for the owner to adjust: **PAUSE** = i
 | 💔 | Someone's loyalty falls under 30 (they may quit, talk or flip) | nothing until they do it | IMPORTANT |
 | 💵 | Next month's wages and payroll will not be covered | only "missed" afterwards | IMPORTANT |
 | 🪑 | A seat is empty after a death, an arrest or a flip (lieutenant, capo, crown, branch head) | nothing | IMPORTANT |
-| 🔑 | A lease ends within 14 days | only "Lease ended" afterwards | IMPORTANT |
+| 🔑 | The landlord's notice: the day we must be out (a lease has no fixed end in the game; the notice is how one ends) | only "Lease ended" afterwards | IMPORTANT |
 | 🏥 | A man is back from hospital or prison and has no job | nothing | NOT IMPORTANT |
 | 🤝 | A promise to an ambitious man falls due within 7 days | only "a promise broken" afterwards | IMPORTANT |
-| 🗺️ | A rival takes control of a district next to ours | nothing (only a war's end) | IMPORTANT |
+| 🗺️ | A rival takes control of a district where we work (checked weekly) | nothing (only a war's end) | IMPORTANT |

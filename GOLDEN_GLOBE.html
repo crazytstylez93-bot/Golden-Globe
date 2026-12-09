@@ -33871,6 +33871,412 @@ function real116(R){return R.some(x=>x.type!=="characterData"||Math.abs((x.oldVa
 	if(!keep&&!dirty&&k&&v._fk116===k)return;
 	let r;try{r=_f.apply(this,arguments);}finally{mo.takeRecords();v._dt116=0;v._fk116=v.clientHeight?k:"";}return r;};}
 /* ===== end v116 ===== */
+/* ===== v117: alerts that name the thing (the owner, Session 61: "the hover over of an alert … which location for a crew? in what building? …
+   it should highlight like in yellowish waves what needs to be clicked … highlighting is very very important … the plus is for when we have things active
+   that I clicked away … until I discard it there also. check all alerts.")
+   1. Every Needs-you square is broken into its things: which building and which seats, which man, which trap house and where its product comes from
+      (items117, KIND117). The hover card #hc117 says them, one line each with GO, under the voice of the man who would bring the news (the speaker,
+      SPK117) and a candle for anything with a day (candle117).
+   2. GO (go117) opens the tab, the section and the popup and lights the thing to click with yellow waves (wave117: rings around it, a label, until it is
+      clicked, Esc or two minutes); before it, a ripple runs from the rail icon over the section to the thing (lead117).
+   3. ✕ on a square, or closing an alert's popup, puts it on the Consigliere's desk (＋, desk117): a folder per matter that stays until it is discarded
+      there; a matter that is settled gets its stamp (SETTLED, PAID …) and slides away.
+   4. Three kinds: PAUSE (stops the clock and opens its card), IMPORTANT (stays on the row / red), CAN WAIT (fades). cls117 for needs, RC117 for reports.
+   5. What had no alert: storage nearly full, district and federal heat, loyalty falling, next month's bills, a seat left empty, the landlord's notice,
+      a promise due (needs); a research step done, a man back from hospital or prison, a rival taking a district (reports).
+   State G.v117 (v117Fix: desk {key: folder}, gone {needId: signature}, pz {needId: day}, sp {needId: first days left}, cs {name: state}, seat {key: name},
+   es {key: {was, d, why, r}}, rs [research done], turf {dist: faction}, seq, log). Numbers V117 [PROPOSED]. */
+const V117={row:6,show:9,hoverMs:140,grace:450,wave:120000,lead:430,full:.9,heat:70,fed:50,loy:30,prom:7,wageDay:20,pause:3,stamp:1800,keep:60,retry:22};
+function v117Fix(o){o.v117=o.v117||{};const V=o.v117;["desk","gone","pz","sp","cs","seat","es","turf"].forEach(k=>{V[k]=V[k]||{};});V.rs=V.rs||null;V.seq=V.seq||0;V.log=V.log||[];return o;}
+{const _ns=newState;newState=function(){return v117Fix(_ns.apply(this,arguments));};const _up=upgrade;upgrade=function(){return v117Fix(_up.apply(this,arguments));};}
+function log117(t){try{const V=v117Fix(G).v117;V.log.push({d:Math.floor(G.t),t});if(V.log.length>80)V.log.shift();}catch(e){}}
+const day117=()=>Math.floor(G.t);
+function dN117(d){try{const p=findPlace(d);return p?p.n:(DISTRICTS.find(x=>x.id===d)||{}).n||d;}catch(e){return d;}}
+function bN117(o){try{return sn13(o);}catch(e){return o&&o.name||"a building";}}
+function bIc117(o){try{const S=SPECS.find(s=>s.id===o.spec);return o.ic||(S&&S.ic)||"🏚️";}catch(e){return "🏚️";}}
+function role117(r){try{const R=ROLES[r];return R?String(R[1]).split(" / ")[0].replace(/ crew$/,"").toLowerCase():r;}catch(e){return r;}}
+function pl117(n,w,ws){return n+" "+(n===1?w:(ws||w+"s"));}
+
+/* ---------- 1. the speakers: the man who would bring the news ---------- */
+function nonna117(){try{const n=matchmaker44();return n&&n===NONNA22?n:(n||"");}catch(e){return "";}}
+function lawyer117(){try{const id=Object.keys((G.v42||{}).law||{})[0];const L=id&&law42(id);return L?L.n:"";}catch(e){return "";}}
+function hc117(r){try{const n=G.hc&&G.hc[r];return n&&rk22ok(n)?n:"";}catch(e){return "";}}
+const SPK117={
+	under:{t:"The Underboss",r:()=>hc117("Underboss"),ic:"🪑"},
+	cons:{t:"The Consigliere",r:()=>hc117("Consigliere"),ic:"📜"},
+	street:{t:"Bone 17's commander",r:()=>{try{return cmdOf37()||((G.b17r22||{}).crown&&rk22ok(G.b17r22.crown)?G.b17r22.crown:"");}catch(e){return "";}},ic:"🦴"},
+	law:{t:"Our lawyer",r:lawyer117,ic:"⚖️"},
+	nonna:{t:"Nonna",r:nonna117,ic:"👵"},
+	sec:{t:"The Head of Security",r:()=>{try{const o=(hqs86()||[])[0];return o?head86(o):"";}catch(e){return "";}},ic:"🛡️"},
+	books:{t:"The bookkeeper's ledger",r:()=>"",ic:"📒"}};
+/* an empty chair falls back: the Underboss, then the Consigliere, then Nonna; the voice is the chair's, the face the man's */
+function who117(k){const S=SPK117[k]||SPK117.cons;let n=S.r();let t=S.t;if(!n){for(const f of ["under","cons","nonna"]){const x=SPK117[f].r();if(x){n=x;t=SPK117[f].t;break;}}}
+	return {n,t,ic:S.ic};}
+function face117(n,ic){if(!n)return `<span class="fc117 em117">${ic||"🎩"}</span>`;try{return `<span class="fc117" data-p24="${esc(n)}">${face75(n)}</span>`;}catch(e){return `<span class="fc117 em117">${ic||"🎩"}</span>`;}}
+
+/* ---------- 2. the kinds: who speaks, what they say, the stamp when it is settled, the class ---------- */
+/* c: p = pauses the game · i = important · n = can wait. v: the voice ({n} how many, {a} the first thing, {L} the Don) */
+const KIND117={
+	"n13:👥":{sp:"under",st:"MANNED",c:"i",v:["{L}, {n} of our places run short-handed — the work waits while the chairs are empty.","{a} is the worst of them. Fill the seats and the money comes back.","Empty chairs, {L}. {n} of them want hands before the week is out."]},
+	"n13:🧼":{sp:"cons",st:"WASHED",c:"n",v:["Dirty money in a drawer is a confession waiting to be read, {L}.","The cash piles up. Wash it before somebody counts it for us.","We have more dirt than soap, {L}."]},
+	"n13:🎖️":{sp:"under",st:"SEATED",c:"n",v:["{a} has no lieutenant, {L}. A made man could take it off your hands.","Give the work to a made man; a Don should not count corners."]},
+	"n13:🩸":{sp:"under",st:"SWORN",c:"n",v:["{a} has earned the oath, {L}. A man kept waiting starts to wonder why.","{n} of ours are ready to be made. Blood binds better than money."]},
+	"n13:💊":{sp:"street",st:"RUNNING",c:"i",v:["{a} stands empty, {L} — no crew sells out of it.","{n} trap houses with nobody on the corners. Rent for nothing.","Put a crew in {a}; the walls do not sell product."]},
+	"n13:⚰️":{sp:"under",st:"BURIED",c:"i",v:["A body waits, {L}. Every day it waits, somebody might find it."]},
+	"n13:🪢":{sp:"under",st:"DECIDED",c:"i",v:["{a} sits in our basement, {L}. He eats, and he waits for your word."]},
+	"n13:⛓️":{sp:"law",st:"VISITED",c:"i",v:["{a} is losing faith inside, {L}. A man who stops believing starts talking."]},
+	"n13:💸":{sp:"cons",st:"PAID",c:"i",v:["We owe a man who kept his mouth shut, {L}. Pay him before he remembers."]},
+	"n13:🤝":{sp:"law",st:"HANDLED",c:"n",v:["A friend inside has a man for us, {L}."]},
+	"n13:⚔️":{sp:"under",st:"OVER",c:"i",v:["Two of them are at each other's throats where we own buildings, {L}. Both are weak now."]},
+	"n13:📣":{sp:"law",st:"COVERED",c:"i",v:["A friend at the precinct says they are coming, {L}. We need cover before the day."]},
+	"n13:🗳️":{sp:"cons",st:"ANSWERED",c:"i",v:["The capos wait for your word, {L}."]},
+	"n13:🏙️":{sp:"cons",st:"DONE",c:"n",v:["San Diego waits for its next step, {L}."]},
+	"n13:🗺️":{sp:"under",st:"DONE",c:"i",v:["The team is ready, {L}. It only waits for your GO."]},
+	"n13:🎲":{sp:"cons",st:"DONE",c:"n",v:["A temptation this week, {L}. Think before you bite."]},
+	debt:{sp:"cons",st:"PAID",c:"i",v:["{a} wants their money, {L}. The Plug does not ask twice.","A debt is a rope, {L}. {a} holds the other end."]},
+	loan:{sp:"cons",st:"PAID",c:"i",v:["The loan comes due and the drawer is light, {L}."]},
+	renta:{sp:"under",st:"PAID",c:"p",v:["La Eme has put a green light on us, {L}. Until we pay, they shoot."]},
+	thr:{sp:"street",st:"HELD",c:"i",v:["{a} — they are coming for it, {L}. Guards, or we hit them first.","Word on the street: {a} is a target."]},
+	st:{sp:"nonna",st:"TOLD",c:"i",v:["A story waits for you, {L}. It will not tell itself."]},
+	rq:{sp:"cons",st:"ANSWERED",c:"i",v:["The council asks something of you, {L}. They want an answer, not a silence."]},
+	dec68:{sp:"cons",st:"DECIDED",c:"i",v:["One question this month, {L}. Only the Don can answer it."]},
+	sup70:{sp:"street",st:"SUPPLIED",c:"i",v:["Our crews stand on the corners with empty hands, {L}.","{n} crews have nothing to sell. Product, {L}."]},
+	tb82:{sp:"cons",st:"SIGNED",c:"i",v:["Deals are back on the table, {L}. They will not wait forever."]},
+	hq86:{sp:"sec",st:"HELD",c:"i",v:["{a} — someone is coming for our house, {L}.","Our walls will be tested, {L}."]},
+	gd87:{sp:"sec",st:"GUARDED",c:"p",v:["We are at war in {a}, {L}, and some of our doors stand bare."]},
+	rq88:{sp:"cons",st:"SOLVED",c:"i",v:["A project needs a door opened, {L}."]},
+	mt88:{sp:"cons",st:"MET",c:"n",v:["The investors meet this month, {L}."]},
+	cl88:{sp:"cons",st:"READ",c:"n",v:["The ribbon is cut, {L}. The papers write about us — the good kind."]},
+	sd91:{sp:"cons",st:"SAT",c:"i",v:["A cartel asks for a sit-down, {L}. Refusing is an answer too."]},
+	hs92:{sp:"under",st:"ESCAPED",c:"p",v:["The job went wrong, {L}. They are running — tell them which way."]},
+	fh92:{sp:"under",st:"FENCED",c:"n",v:["The haul has cooled, {L}. Time to sell it."]},
+	ct95:{sp:"under",st:"TAKEN",c:"i",v:["A contract closes soon, {L}. Take it or let it go."]},
+	sc99:{sp:"under",st:"MET",c:"n",v:["The scout is back with names, {L}."]},
+	pl99:{sp:"law",st:"READ",c:"n",v:["The lawyer has a list of men inside, {L}."]},
+	mm104:{sp:"nonna",st:"BLESSED",c:"n",v:["Nonna has found someone, {L}. She will not let it go."]},
+	rp115:{sp:"cons",st:"RISING",c:"i",v:["Our name slips, {L}. People talk about us less, or worse."]},
+	full117:{sp:"street",st:"EMPTIED",c:"i",v:["{a} is almost full, {L}. Product that cannot go in is product we lose.","No more room in {a}, {L}."]},
+	heat117:{sp:"law",st:"COOLED",c:"i",v:["{a} is hot, {L}. Lines there earn less and the police look harder.","The heat in {a} burns, {L}. Pay someone, or lie low."]},
+	fed117:{sp:"law",st:"COOLED",c:"i",v:["The federals are reading our name, {L}. Higher friends on the payroll cool it."]},
+	loy117:{sp:"under",st:"WON BACK",c:"i",v:["{a} is losing faith in us, {L}. A man like that quits — or talks.","Watch {a}, {L}. Loyalty does not fall all at once."]},
+	wage117:{sp:"cons",st:"COVERED",c:"i",v:["Next month's bills are bigger than the drawer, {L}.","The 1st comes, {L}, and we cannot pay everyone."]},
+	seat117:{sp:"under",st:"FILLED",c:"i",v:["{a} sits empty, {L}. Somebody has to take the chair.","An empty chair is an invitation, {L}."]},
+	lease117:{sp:"cons",st:"SETTLED",c:"i",v:["The landlord wants us out of {a}, {L}.","A letter from the landlord about {a}, {L}."]},
+	prom117:{sp:"under",st:"KEPT",c:"i",v:["You promised {a} a step up, {L}. The day is close.","A promise to {a} falls due, {L}. Men remember."]}};
+function kOf117(x){const id=String(x&&x.id||"");if(KIND117[id])return id;const p=id.split(":")[0];if(p==="n13")return KIND117["n13:"+x.ic]?"n13:"+x.ic:"n13:🎲";return KIND117[p]?p:"";}
+/* the class of a need: some only pause close to their day */
+function cls117(x){const k=kOf117(x),K=KIND117[k];let c=K?K.c:(x.lv==="hot"?"i":"i");const due=due117(x),left=due!=null?due-day117():null;
+	if(k==="debt"&&(left!=null&&left<=V117.pause||/missed/.test(x.s||"")))c="p";
+	if((k==="thr"||k==="hq86")&&left!=null&&left<=V117.pause)c="p";
+	if(k==="rp115"&&x.lv==="hot")c="p";
+	return c;}
+const CLS117={p:"PAUSES THE GAME",i:"IMPORTANT",n:"CAN WAIT"};
+
+/* ---------- 3. the things in a need ---------- */
+function due117(x){if(x.due117!==undefined)return x.due117;let d=null;const id=String(x.id||""),k=id.split(":")[0],r=id.slice(k.length+1);
+	try{if(k==="debt"){const D=(dl24().deals||[]).find(z=>String(z.id||z.sup)===r);if(D&&D.due!=null)d=Math.round(D.due);}
+		else if(k==="thr"){const t=(G.threats||[]).find(z=>String(z.id)===r);if(t)d=Math.round(t.strike);}
+		else if(k==="rq"){const q=(G.req20||[]).find(z=>String(z.id)===r);if(q&&q.exp!=null)d=Math.round(q.exp);}
+		else if(k==="hq86"){const t=(G.v86&&G.v86.t||[]).find(z=>String(z.id)===r);if(t)d=Math.round(t.strike);}
+		else if(k==="ct95"){const j=(G.v27&&G.v27.off||[]).find(z=>String(z.id)===r);if(j&&j.exp!=null)d=Math.round(j.exp);}
+		else if(k==="rq88"){const q=(G.v88&&G.v88.rq||[]).find(z=>String(z.id)===r);if(q&&q.due!=null)d=Math.round(q.due);}
+		else if(k==="tb82"){const A=asks82();if(A.length)d=Math.min(...A.map(o=>Math.round(o.exp)));}}catch(e){}
+	return d;}
+/* a route: {tab, sec, pop(), sel (selector | [selectors] | fn → element), txt (the label and the words to look for), x (a need: go64 first)} */
+function it117(k,ic,t,s,o){return Object.assign({k,ic,t,s},o||{});}
+function items117(x){const k=kOf117(x),day=day117(),L=[];
+	try{switch(k){
+	case "n13:👥":(G.own||[]).filter(o=>CREWT[o.k]&&v10Ready(o)).forEach(o=>{const S=v9Staff(o.id),miss=[];Object.entries(CREWT[o.k].slots).forEach(([r,max])=>{const have=S.filter(n=>v9RoleOf(o.id,n)===r).length;if(have<max)miss.push(pl117(max-have,role117(r)));});
+		if(miss.length)L.push(it117("b:"+o.id,bIc117(o),bN117(o),`${dN117(o.dist)} · empty: ${miss.join(", ")}`,{bld:o.id,go:{pop:()=>openLocation(o.id),sel:o.k==="trap"?[`#modal [data-ba39b="bag|${o.id}"]`,`#modal [data-bs39b="crew"]`]:[`#modal [data-af43c="b:${o.id}"]`,`#modal [data-bs39b="crew"]`],txt:o.k==="trap"?"Click: hire the baggers and the guard":"Click: the crew — AUTO-FILL seats them"}}));});break;
+	case "n13:💊":(G.own||[]).filter(o=>o.k==="trap"&&v10Ready(o)&&!((G.sc24||{}).crews||[]).some(c=>c.trap===o.id)).forEach(o=>{let src="";try{src=srcOf29(o).map(s=>s.stash?"the stash (no warehouse linked)":s.plug?"the Plug's pickup":s.n).join(", ");}catch(e){}
+		L.push(it117("t:"+o.id,"💊",bN117(o),`${dN117(o.dist)} · no corner crew sells from it${src?" · product from "+src:""}`,{bld:o.id,go:{tab:"ops",sec:"The Flow",sel:()=>{const r=document.querySelector(`.view.page.on [data-src37="${o.id}"]`),w=r&&r.closest(".fl98,.fl37r");return w&&(w.querySelector(".es98,[data-vac29]")||r);},txt:"Click: put a corner crew on "+bN117(o).split(" — ").slice(-1)[0]}}));});break;
+	case "n13:🧼":{let room=[];try{room=(G.own||[]).map(o=>[o,launderCap(o)]).filter(z=>z[1]>0).sort((a,b)=>b[1]-a[1]);}catch(e){}const cap=room.reduce((s,z)=>s+z[1],0),tight=G.dirty>cap*1.5;
+		L.push(it117("dirty","🧼",money(Math.round(G.dirty))+" dirty",tight?`Your fronts wash at most ${money(cap)} a month — buy another front`:`Fronts with room: ${room.slice(0,3).map(z=>(z[0].name||bN117(z[0])).split(" — ")[0]+" "+money(z[1])).join(", ")||"none"}`,{go:tight?{tab:"ops",sec:"Catalogue",sel:['.view.page.on [data-kc104="front"]','.view.page.on [data-kc104]'],txt:"Click: a front washes money"}:{tab:"fin",sec:"Laundering",sel:["#ln67",".view.page.on [data-wa78]"],txt:"Click: LAUNDER"}}));break;}
+	case "n13:🎖️":{const made=Object.keys(G.made||{}).filter(n=>G.crew.includes(n)&&rk22ok(n)&&!/dead|custody|prison/.test(crewStatus(n))&&!(ltBusy()||[]).includes(n));Object.keys(LT_SYS).filter(s=>!ltMan(s)).forEach(s=>L.push(it117("lt:"+s,"🎖️",LT_SYS[s].n,`No lieutenant · free made men: ${made.slice(0,3).map(short22).join(", ")||"none yet"}`,{go:{tab:"crew",sec:"Lieutenants",sel:[`.view.page.on [data-ln13="${s}"]`],txt:"Click: seat a made man on "+LT_SYS[s].n}})));break;}
+	case "n13:🩸":G.crew.filter(n=>n!=="Luis Virelli"&&!(G.made||{})[n]&&v10LoyOf(n)>=70&&(!(G.recruits||{})[n]||G.t-G.recruits[n].day>=30)).forEach(n=>{const R=(G.recruits||{})[n],dw=R?Math.round(G.t-R.day):null;
+		L.push(it117("o:"+n,"🩸",n,`loyalty ${Math.round(v10LoyOf(n))}${dw!=null?" · "+dw+" days with us":""} · ready for the blood oath`,{face:n,go:{pop:()=>prof24(n),sel:'#modal [data-a40="oath"]',txt:"Click: THE BLOOD OATH"}}));});break;
+	case "thr":{const t=(G.threats||[]).find(z=>"thr:"+z.id===x.id);const o=t&&(G.own||[]).find(z=>z.id===t.own);if(t)L.push(it117(x.id,"⚠️",o?bN117(o):dN117(t.dist),`${FAC[t.f]?FAC[t.f].n:"A rival"} plans to hit it in ${dN117(t.dist)} — put guards on it or hit them first`,{bld:o&&o.id,due:Math.round(t.strike),go:o?{pop:()=>openLocation(o.id),sel:[`#modal [data-ba39b="gd87|${o.id}"]`,`#modal [data-ba39b^="gd87|"]`],txt:"Click: place guards here"}:{map:t.dist,txt:"Here"}}));break;}
+	case "n13:⚔️":{try{const A=G.ai16;(A?A.wars.filter(w=>!w.end&&w.d.some(d=>(G.own||[]).some(o=>o.dist===d))):[]).forEach(w=>{const pa=Math.round(50+w.score/2);
+		L.push(it117("w:"+w.id,"⚔️",fn16(w.a)+" vs "+fn16(w.b),`${w.d.map(dn16).join(", ")} · week ${w.weeks} · ${pa}% · ${100-pa}% — both weak there now`,{go:{tab:"under",sec:"Street War",sel:[`.view.page.on [data-tr16="${w.id}"]`,`.view.page.on [data-gun16^="${w.id}|"]`],txt:"Click: sell guns, broker a truce or back a side"}}));});}catch(e){}break;}
+	case "debt":{const id=String(x.id).slice(5),D=(dl24().deals||[]).find(z=>String(z.id||z.sup)===id);if(D){const left=D.due!=null?Math.round(D.due-day):null;
+		L.push(it117(x.id,"💸",sup24(D.sup)+" — "+money(D.owed),`${left!=null?(left>0?"due in "+pl117(left,"day"):"due now"):""}${D.miss>0?" · "+pl117(D.miss,"payment")+" missed, the ladder is climbing":""} · you hold ${money(Math.round(clean()+(G.dirty||0)))}`,{due:D.due!=null?Math.round(D.due):null,go:{x,sel:[`.view.page.on [data-pp24="${D.id}"]`],txt:"Click: PAY "+money(D.owed)}}));}break;}
+	case "loan":{const id=String(x.id).slice(5),Lq=((G.ln24||{}).loans||[]).find(z=>String(z.id)===id);if(Lq){const nm=Lq.k==="gang"?sup24(Lq.gang):((LOAN24[Lq.k]||{}).n||"The loan");
+		L.push(it117(x.id,"🏦",nm,x.s,{go:{x,txt:nm}}));}break;}
+	case "sup70":{let D=[];try{D=dry70();}catch(e){}D.forEach(c=>{const T=(G.own||[]).find(o=>o.id===c.trap);L.push(it117("c:"+(c.id||c.n),"📦",(c.n||c.boss||"A crew")+"",`${dN117(c.dist)} · ${pn98(c.prod)} — nothing left to sell${T?" · from "+(T.name||"").split(" — ")[0]:""}`,{face:c.boss||c.n,go:{tab:"fin",sec:"The Plug",txt:pn98(c.prod)}}));});break;}
+	case "gd87":{const c=x.go&&x.go[1];try{bldIn87(c).filter(b=>!gd87(b).n).forEach(b=>{const o=(G.own||[]).find(z=>z.id===b);L.push(it117("g:"+b,"🛡️",o?bN117(o):gName87(b),`${c} · no guards while we are at war`,{bld:b,go:{x,sel:['#modal [data-py87]'],txt:"Click: GUARD ALL"}}));});}catch(e){}break;}
+	case "full117":case "heat117":case "fed117":case "loy117":case "wage117":case "seat117":case "lease117":case "prom117":return x.it117||[];
+	}}catch(e){console.warn("v117 items",k,e);}
+	if(!L.length&&!STRICT117.has(k))L.push(it117(x.id,x.ic,x.t,x.s,{go:{x,sel:SEL117[k]||null,txt:TXT117[k]||"Here"}}));
+	return L;}
+/* these are only true when one of their things is: an empty list means the old line was wrong (a trap house with a crew still read "no line") */
+const STRICT117=new Set(["n13:👥","n13:💊","n13:🩸","n13:🎖️","sup70","gd87"]);
+/* what to light after the need's own GO (the popup it opens) */
+const SEL117={debt:['.view.page.on [data-pay24]','.view.page.on [data-pay82]','.view.page.on button.buy.g'],loan:['.view.page.on [data-pay24]','.view.page.on [data-lp24]'],renta:['.view.page.on [data-arr34]','.view.page.on [data-pay34]'],
+	rq:['#modal .ch','#modal [data-rq]','#modal button.buy.g'],dec68:['#modal .o68'],tb82:['#modal [data-tb82]','#modal .btn62.gd62'],hq86:['#modal [data-sk86]','#modal [data-hr86]'],gd87:['#modal [data-py87]'],rq88:['#modal [data-wy88]'],mt88:['#modal [data-mt88="go"]'],cl88:['#modal .btn62'],
+	sd91:['#modal [data-sf91]'],hs92:['#modal [data-ch92]','#modal .btn62.gd62'],fh92:['#modal [data-fs92="fence"]'],ct95:['.view.page.on [data-ab95]'],sc99:['#modal [data-fr99]'],pl99:['.view.page.on [data-pbk99]','.view.page.on .btn62'],mm104:['#modal .btn62.gd62'],rp115:['#modal [data-tb53]'],
+	st:['#modal .ch'],"n13:🗳️":['.view.page.on [data-rq]'],"n13:📣":['.view.page.on [data-cv42]','.view.page.on .buy.g']};
+const TXT117={debt:"Click: pay the debt",loan:"Click: pay the loan",renta:"Click: pay the arrears",rq:"Click: hear the request",dec68:"Click: your answer",tb82:"Click: answer the table",hq86:"Click: STRIKE FIRST, or strengthen the guard",gd87:"Click: GUARD ALL",
+	rq88:"Click: choose a way",mt88:"Click: GO to the meeting",sd91:"Click: your answer",hs92:"Click: run, fight or hide",fh92:"Click: FENCE",ct95:"Click: ASSIGN BEST",sc99:"Click: the names",pl99:"Click: the men inside",mm104:"Click: Nonna's match",st:"Click: your choice"};
+
+/* ---------- 4. the needs list: things, class, day, candle span; the missing alerts ---------- */
+function sig117(x){return (x.it||[]).map(i=>i.k).sort().join("|");}
+function newIn117(sig,old){const o=new Set(String(old||"").split("|"));return String(sig).split("|").some(k=>k&&!o.has(k));}
+{const _na=needsAll64;needsAll64=function(){const out=_na.apply(this,arguments);if(!G)return out;try{const V=v117Fix(G).v117;miss117(out);
+	out.forEach(x=>{try{x.it=items117(x);x.k117=kOf117(x);x.c117=cls117(x);const d=x.it.map(i=>i.due).filter(v=>v!=null);x.due117=d.length?Math.min(...d):due117(x);x.sig117=sig117(x);
+		if(x.due117!=null){const left=x.due117-day117();if(V.sp[x.id]==null||V.sp[x.id]<left)V.sp[x.id]=Math.max(1,left);}}catch(e){x.it=x.it||[];}});
+	for(let i=out.length-1;i>=0;i--){const x=out[i];if(STRICT117.has(x.k117)&&!(x.it||[]).length)out.splice(i,1);}
+	/* a pause comes first, then the important, then what can wait */
+	const rk={p:0,i:1,n:2};out.sort((a,b)=>(rk[a.c117]-rk[b.c117])||(b.u-a.u));}catch(e){console.warn("v117 needs",e);}return out;};}
+/* the row: not what sits on the desk, not what was discarded (unless something new came into it) */
+function row117(L){const V=(G&&G.v117)||{};return L.filter(x=>{if(V.desk&&V.desk["n:"+x.id])return false;const g=V.gone&&V.gone[x.id];if(g!=null&&!newIn117(x.sig117,g))return false;return true;});}
+{const _n=needs64;needs64=function(){const L=_n.apply(this,arguments);try{return row117(L);}catch(e){return L;}};}
+function all117(){try{needs64();return NC64.L||[];}catch(e){return [];}}
+/* the missing alerts as needs (each with its things in x.it117) */
+function need117(out,id,ic,lv,u,t,s,L){if(!L.length)return;out.push({id,ic,lv,u,t,s,it117:L,go:null});}
+function miss117(out){const V=G.v117,day=day117();
+	try{const F=[];(G.own||[]).forEach(o=>{if(!v10Ready(o)||!/^(trap|safe|wh|lab|farm)$/.test(o.k))return;const C=cap29(o);if(!C||!(C.space>0))return;const u=(C.used||0)/C.space;
+		if(u>=V117.full)F.push(it117("f:"+o.id,bIc117(o),bN117(o),`${dN117(o.dist)} · ${Math.round(u*100)}% full (${num(Math.round(C.used))} of ${num(Math.round(C.space))} kg)`,{bld:o.id,go:{pop:()=>openLocation(o.id),sel:['#modal [data-bs39b="space"]'],txt:"Click: what is kept here — move or sell it"}}));});
+		need117(out,"full117","📦","wat",58,F.length===1?"A building is almost full":F.length+" buildings are almost full",F.map(i=>i.t).join(", "),F);}catch(e){}
+	try{const mine=[...new Set((G.own||[]).map(o=>o.dist).concat(((G.sc24||{}).crews||[]).map(c=>c.dist)))].filter(d=>G.heat&&G.heat[d]>=V117.heat).sort((a,b)=>G.heat[b]-G.heat[a]);
+		need117(out,"heat117","🔥","hot",62,mine.length===1?"Heat in "+dN117(mine[0]):"Heat in "+mine.length+" districts",`Over ${V117.heat}: lines there earn 30% less and raids come sooner.`,mine.map(d=>it117("h:"+d,"🔥",dN117(d),`heat ${Math.round(G.heat[d])} · ${(G.own||[]).filter(o=>o.dist===d).length} of our buildings`,{go:{tab:"fin",sec:"Risk & Heat",txt:dN117(d)}})));}catch(e){}
+	try{const f=Math.round(G.heatFed||0);if(f>=V117.fed)need117(out,"fed117","🦅","hot",64,"Federal heat "+f,"The federals read our name. Higher ranks on the payroll cool it.",[it117("fed","🦅","Federal heat "+f,`Over ${V117.fed}: cases grow faster and the agencies share files`,{go:{tab:"fin",sec:"Risk & Heat",txt:"Federal heat"}})]);}catch(e){}
+	try{const low=G.crew.filter(n=>n!=="Luis Virelli"&&crewStatus(n)!=="dead"&&v10LoyOf(n)<V117.loy).sort((a,b)=>v10LoyOf(a)-v10LoyOf(b));
+		need117(out,"loy117","💔","wat",57,low.length===1?short22(low[0])+" is losing faith":low.length+" men are losing faith",`Loyalty under ${V117.loy}: they may quit, talk or change sides.`,low.slice(0,40).map(n=>it117("l:"+n,"💔",n,`loyalty ${Math.round(v10LoyOf(n))} — a gift, a talk, a step up`,{face:n,go:{pop:()=>prof24(n),sel:['#modal .so110','#modal [data-so110]'],txt:"Click: SOCIAL — win "+him53(n)+" back"}})));}catch(e){}
+	try{const D=dateOf(day);if(D.d>=V117.wageDay){const H=((G.v64||{}).hist||[]).slice(-1)[0],need=H?Math.round(H.out||0):0,have=Math.round(clean()+G.dirty);
+		if(need>0&&have<need)need117(out,"wage117","💵","hot",66,"Next month's bills are short",`Last month cost ${money(need)}; you hold ${money(have)}.`,[it117("w","💵",`${money(need-have)} short for the 1st`,`last month's bills ${money(need)} · you hold ${money(have)} — wages, payroll and rent are paid on the 1st`,{due:day+(dateOf(day).dim||30)-D.d+1,go:{tab:"fin",sec:"The Budget",txt:"Budget"}})]);}}catch(e){}
+	try{const E=Object.entries(V.es);need117(out,"seat117","🪑","wat",60,E.length===1?E[0][1].r+" is empty":E.length+" seats are empty",`Left empty by a death, an arrest or a man who left.`,E.map(([key,e])=>it117("s:"+key,"🪑",e.r,`${short22(e.was)} ${e.why} on ${fmtDate(e.d,1)} — the chair is empty`,{face:e.was,go:{tab:"crew",sec:e.tab||"Organigram",sel:key.startsWith("lt|")?[`.view.page.on [data-ln13="${key.slice(3)}"]`]:undefined,txt:key.startsWith("lt|")?"Click: seat the next lieutenant":e.r.split(" · ")[0]}})));}catch(e){}
+	try{const N=(G.v45&&G.v45.nq)||{};const L=Object.entries(N).filter(([id,q])=>q&&q.d1!=null&&!q.done&&(G.own||[]).some(o=>o.id===id)).map(([id,q])=>{const o=(G.own||[]).find(z=>z.id===id);
+		return it117("n:"+id,"🔑",bN117(o),`${dN117(o.dist)} · the landlord wants us out by ${fmtDate(q.d1,1)}`,{bld:id,due:Math.round(q.d1),go:{pop:()=>nqPop45(id),sel:['#modal [data-an45]'],txt:"Click: answer the landlord"}});});
+		need117(out,"lease117","🔑","wat",63,L.length===1?"The landlord's notice":L.length+" landlord's notices","Answer before the day or we are out.",L);}catch(e){}
+	try{const A=(G.v50&&G.v50.amb)||{};const L=Object.entries(A).filter(([n,a])=>a.st==="prom"&&a.end!=null&&a.end-day<=V117.prom&&G.crew.includes(n)).map(([n,a])=>{let to="";try{to=LAD50[a.o].r[a.to][1];}catch(e){}
+		return it117("p:"+n,"🤝",n,`promised ${to||"a step up"} by ${fmtDate(a.end,1)}`,{face:n,due:Math.round(a.end),go:{pop:()=>{try{promoPop50(n);}catch(e){prof24(n);}},sel:['#modal [data-pm50]'],txt:"Click: keep the promise — PROMOTE"}});});
+		need117(out,"prom117","🤝","wat",61,L.length===1?"A promise falls due":L.length+" promises fall due","A broken promise costs loyalty — and the man may walk.",L);}catch(e){}}
+
+/* ---------- 5. the seats left empty: who held each chair yesterday ---------- */
+function seats117(){const S={},ok=n=>{try{return rk22ok(n)&&!/custody|prison|arrested/.test(crewStatus(n));}catch(e){return false;}};try{Object.entries(G.hc||{}).forEach(([r,n])=>{if(n)S["hc|"+r]=[n,r,"Organigram"];});}catch(e){}
+	try{Object.keys(LT_SYS).forEach(k=>{const n=(G.lt&&G.lt[k]||{}).n;if(n)S["lt|"+k]=[n,"Lieutenant · "+LT_SYS[k].n,"Lieutenants"];});}catch(e){}
+	try{Object.entries((G.v43c||{}).crown||{}).forEach(([c,n])=>{if(n)S["cr|"+c]=[n,"City Crown · "+c,"Organigram"];});if(G.b17r22&&G.b17r22.crown)S["cr|Los Angeles"]=[G.b17r22.crown,"City Crown · Los Angeles","Organigram"];}catch(e){}
+	try{Object.entries((G.v37||{}).cmd||{}).forEach(([c,n])=>{if(n)S["cm|"+c]=[n,"Commander · "+c,"Organigram"];});}catch(e){}
+	try{((G.v43c||{}).capo||[]).forEach((s,i)=>{if(s&&s.n)S["cp|"+(s.c||i)]=[s.n,"Capo · "+(s.c||"seat "+(i+1)),"Organigram"];});}catch(e){}
+	Object.keys(S).forEach(k=>{if(!ok(S[k][0]))delete S[k];});return S;}
+function gone117(n){const s=crewStatus(n);if(!G.crew.includes(n))return "left us";if(s==="dead")return "died";if(/custody|prison|arrested/.test(s))return "was arrested";return "";}
+function seatDaily117(day){const V=G.v117,now=seats117();Object.entries(V.seat).forEach(([k,n])=>{const cur=now[k];if(cur&&cur[0]===n)return;const why=gone117(n)||"left the seat";
+		if(!cur&&gone117(n)&&!V.es[k]){const r=({hc:"",lt:"",cr:"",cm:"",cp:""}),[kind,rest]=k.split("|");const lab=kind==="hc"?rest:kind==="lt"?"Lieutenant · "+(LT_SYS[rest]||{n:rest}).n:kind==="cr"?"City Crown · "+rest:kind==="cm"?"Commander · "+rest:"Capo · "+rest;
+			V.es[k]={was:n,d:day,why,r:lab,tab:kind==="lt"?"Lieutenants":"Organigram"};log117("🪑 "+lab+" empty — "+n+" "+why);}});
+	Object.keys(V.es).forEach(k=>{if(now[k])delete V.es[k];});V.seat={};Object.entries(now).forEach(([k,v])=>V.seat[k]=v[0]);}
+
+/* ---------- 6. the reports: their class (from the function that made them and the title), their GO ---------- */
+/* [function, title, class] — the rows that differ from what the file did before (docs/ALERTS.md § 2); the rest keep "stays red" = important, "fades" = can wait */
+const RC117=[["threatsDaily",/planning a move/,"p"],["hitYou16",/planning a move/,"p"],["coal16",/coalition/i,"p"],["greenLight34",/Green light/,"p"],["raidPlan42",/Heads-up: a raid/,"p"],["tapDaily42",/Heads-up: a wiretap/,"p"],
+	["war82",/^War with/,"p"],["mk86",/is coming for|A warrant for/,"p"],["rqNew",/council is asked|A request/,"i"],["ladder25",/A warning from|want their money/,"p"],["sitSt46",/A sit-down with/,"p"],["emWhy87",/EMERGENCY/,"p"],
+	["storyShow",/A story waits/,"i"],["famDie23",/./,"i"],
+	["cdDaily",/crackdown is over/,"i"],["hubDaily31",/truck was stopped/,"i"],["arrive80",/truck was stopped/,"i"],["rentaMonthly34",/Renta unpaid/,"i"],["daily39",/delivery was stopped/,"i"],["leakMonthly50",/grumbles/,"i"],["war82",/threat across the table/,"i"],
+	["sunday81",/collection plate/,"i"],["v10RecDaily",/relapsed/,"i"],["asksMonthly40",/knocks on the door/,"i"],["streetWeek43",/^Stolen/,"i"],["dayTick",/^STRIPPED/,"i"],["hate46",/came to blows/,"i"],["poach99",/changed sides|said no/,"i"],["hist40",/promise broken/,"i"],["daily99",/walked out/,"i"],
+	["dayTick",/LAPD sweep|monthly earnings|Monthly briefing/,"n"],["payrollDaily",/Payroll paid/,"n"],["prjMonthly",/^Audit|is open|Projects this month|^Growth/,"n"],["cases17Daily",/./,"n"],["seatAlert34",/^New /,"n"],["mergeMonthly42",/became one/,"n"],["flip30",/deals for us now/,"n"],
+	["sit91",/We work with/,"n"],["gpMonthly97",/./,"n"],["arDaily97",/street of/,"n"],["investDaily",/paid out/,"n"],["v9Daily",/wages paid/,"n"],["v10DealsMonthly",/Trade deals/,"n"],["ipo20",/rings the bell/,"n"],["gMonthly27",/missions paid/,"n"],["daily86",/./,"n"],
+	["unlockState",/is open|is ours/,"n"],["resolveConnect",/connections made/,"n"],["negotiate",/^Deal:/,"n"],["monthlyProduction",/Production report/,"n"],["hostActivity",/./,"n"],["strikeBack",/held|driven off|Quick reaction/,"n"],["warTick16",/won/,"n"],["homeMove",/family moves/,"n"],
+	["resolveMission",/Corner taken/,"n"],["bestMonth24",/Best earner/,"n"],["ransom24",/is back/,"n"],["ladder25",/talk about you/,"n"],["deliver25",/arrived/,"n"],["faTry25",/Land secured/,"n"],["rtTry26",/Route secured/,"n"],["claim27",/Mission done/,"n"],["jOffer27",/envelope|A contract/,"n"],
+	["jBoard27",/on the board/,"n"],["host33",/./,"n"],["sold45",/^SOLD/,"n"],["blood46",/would not do it/,"n"],["res46",/made .* bones/,"n"],["jobMonthly46b",/wants back/,"n"],["homeWhy52",/family moves/,"n"],["arrive80",/./,"n"],["hurt86",/struck first|The strike on/,"n"],["res86",/Beaten back/,"n"],
+	["opening91",/opens to us/,"n"],["trackDaily107",/^Unlocked/,"n"],["tickShips",/Shipment landed/,"n"],["tm20Daily",/temptation/,"n"],["qnDiscover",/discovered/,"n"],["checkGoal",/Goal complete/,"n"],["cityChainStart",/A new city/,"n"],["famOpinion22",/family hears/,"n"],
+	["mpCheck22",/step .* complete/,"n"],["stamp27",/name:/,"n"],["marry44",/A wedding/,"n"],["ncOffers45",/is ours/,"n"],["gift113",/sealed/,"n"],["cityInfo",/story is told/,"n"]];
+function fns117(){const lim=Error.stackTraceLimit;Error.stackTraceLimit=30;let st="";try{st=new Error().stack;}finally{Error.stackTraceLimit=lim;}const s=String(st||"").split("\n"),o=[];s.forEach(l=>{const m=l.match(/at (?:Object\.|Array\.|HTMLDocument\.|HTMLButtonElement\.)?([\w$]+)\s*\(/);if(m)o.push(m[1]);});return o;}
+function rcls117(o,F){const t=String(o&&o.title||"");for(const [f,re,c] of RC117){if(F.includes(f)&&re.test(t))return c;}return o&&o.imp?"i":"n";}
+let PQ117=[],PZ117=0;
+{const _al=alert;alert=function(o){const n0=G&&G.alerts?G.alerts.length:0,last0=n0?G.alerts[n0-1]:null;let F=[];try{if(!MAPWIN&&o&&!Q13)F=fns117();}catch(e){}
+	const r=_al.apply(this,arguments);
+	try{if(G&&G.alerts&&!MAPWIN&&o){const a=G.alerts[G.alerts.length-1];if(a&&a!==last0&&a.title===o.title&&!a.story){const c=rcls117(o,F);a.c117=c;a.imp=c!=="n";if(c==="p")pzQueue117({r:a.id});}}}catch(e){console.warn("v117 alert",e);}
+	return r;};}
+/* the report's GO: a building named in it opens its file, a man named in it his page, else the part of the game it belongs to */
+const RCAT117={law:["fin","Cases"],money:["fin","The Books"],ops:["ops",""],street:["ops","The Flow"],ship:["logistics",""],crew:["crew","People"],story:["missions","The Path"]};
+function rgo117(a){const txt=[a.title].concat(a.lines||[]).join(" ");try{const o=(G.own||[]).find(o=>{const n=(o.name||"").split(" — ")[0];return n.length>5&&txt.includes(n);});if(o)return {pop:()=>openLocation(o.id),txt:"Here: "+(o.name||"").split(" — ")[0]};}catch(e){}
+	try{const n=G.crew.find(n=>n!=="Luis Virelli"&&n.length>5&&txt.includes(n));if(n)return {pop:()=>prof24(n),txt:"Here: "+short22(n)};}catch(e){}
+	const c=RCAT117[a.c]||null;return c?{tab:c[0],sec:c[1],txt:"Here"}:null;}
+
+/* ---------- 7. GO: the tab, the section, the popup — and the waves on the thing to click ---------- */
+function vis117(e){if(!e||!e.isConnected||!e.getClientRects().length)return false;const r=e.getBoundingClientRect();return r.width>2&&r.height>2&&r.bottom>0&&r.top<innerHeight&&!e.closest("[hidden],.h71,.h77,.h100,.h60,.h102");}
+function find117(R){if(!R)return null;const tryS=s=>{if(!s)return null;if(typeof s==="function"){try{return s();}catch(e){return null;}}const A=[...document.querySelectorAll(s)];let el=A.find(vis117);
+		if(!el){const d=A.map(x=>x.closest("[data-pn49]")).find(Boolean),pop=d&&d.closest(".pop");if(pop&&pop._open49){pop._open49(d.dataset.pn49);el=A.find(vis117);}}return el||null;};
+	const S=Array.isArray(R.sel)?R.sel:[R.sel];for(const s of S){let e=tryS(s);if(e&&e.tagName==="SELECT"&&!vis117(e)&&e.nextElementSibling&&e.nextElementSibling.matches(".pk99"))e=e.nextElementSibling;if(e&&vis117(e))return e;}
+	/* on a part of the page folded away (v71's block tabs): open that part */
+	for(const s of S){if(!s)continue;let e=null;if(typeof s==="function"){try{e=s();}catch(er){}if(e&&!e.closest(".view.page.on .h71"))e=null;}else e=[...document.querySelectorAll(s)].find(x=>x.closest(".view.page.on .h71"));if(e&&reveal117(e))return e;}
+	/* by the words: the smallest clickable thing that says them */
+	const w=String(R.look||R.txt||"").replace(/^(Click|Here)[^:]*:\s*/i,"").replace(/[—·].*$/,"").trim().toLowerCase();
+	if(w&&w.length>2&&w!=="here"){const root=$("#modal").classList.contains("on")?$("#modal"):document.querySelector(".view.page.on");if(root){const has=e=>e.textContent.toLowerCase().includes(w);
+		let C=[...root.querySelectorAll("button,select,a,[data-tip],tr,.li62,.card,.sfb29,[data-ps45b],[data-st26]")].filter(e=>vis117(e)&&has(e));
+		if(!C.length)C=[...root.querySelectorAll("*")].filter(e=>e.childElementCount<4&&vis117(e)&&has(e)&&!e.closest(".lc-header,h2,.sub,.tb77"));
+		if(!C.length){const H=[...root.querySelectorAll(".h71 *")].filter(e=>e.childElementCount<4&&has(e));if(H[0]&&reveal117(H[0]))C=[H[0]];}
+		C.sort((a,b)=>a.textContent.length-b.textContent.length);if(C[0])return C[0].closest("button,select,a,tr,li,.card,.li62,.sfb29")||C[0];}}
+	return null;}
+/* v71 folds a page's big blocks into tabs: click through them until the thing shows */
+function reveal117(el){const v=el.closest(".view.page");if(!v)return false;const B=[...v.querySelectorAll(".bar71 [data-b71]")];for(const b of B){if(vis117(el))return true;try{b.click();}catch(e){}}return vis117(el);}
+let WV117=null,TK117=0;
+function unwave117(){if(!WV117)return;const W=WV117;WV117=null;cancelAnimationFrame(W.raf);clearTimeout(W.tm);try{W.el&&W.el.classList.remove("wv117");}catch(e){}const o=$("#wo117");if(o)o.classList.remove("on");const l=$("#wl117");if(l)l.classList.remove("on");}
+function wave117(R,tries,tk){tries=tries||0;if(tk==null)tk=TK117;if(MAPWIN||tk!==TK117)return;const el=find117(R);
+	if(!el){if(tries<V117.retry){setTimeout(()=>wave117(R,tries+1,tk),150);return;}const h=$("#modal.on .pop .head")||document.querySelector(".view.page.on h2");if(!h)return;return wave117({sel:()=>h,txt:R.txt},99,tk);}
+	unwave117();let o=$("#wo117");if(!o){o=document.createElement("div");o.id="wo117";o.innerHTML="<i></i><i></i><i></i>";document.body.appendChild(o);}
+	let l=$("#wl117");if(!l){l=document.createElement("div");l.id="wl117";document.body.appendChild(l);}l.innerHTML=`<span>👉</span> ${esc(R.txt&&R.txt!=="Here"?R.txt:"Click here")}`;
+	const W={el,R,t0:performance.now(),lost:0};WV117=W;el.classList.add("wv117");o.classList.add("on");l.classList.add("on");
+	const place=()=>{if(WV117!==W)return;if(!vis117(W.el)){W.lost++;if(W.lost>8){const e2=find117(R);if(e2&&vis117(e2)){W.el.classList.remove("wv117");W.el=e2;e2.classList.add("wv117");W.lost=0;}else if(W.lost>90){unwave117();return;}}}
+		else{W.lost=0;const r=W.el.getBoundingClientRect();o.style.transform=`translate(${Math.round(r.left-6)}px,${Math.round(r.top-6)}px)`;o.style.width=Math.round(r.width+12)+"px";o.style.height=Math.round(r.height+12)+"px";o.style.setProperty("--sx",(1+46/Math.max(30,r.width)).toFixed(3));o.style.setProperty("--sy",(1+46/Math.max(30,r.height)).toFixed(3));
+			const ly=r.top>64?r.top-50:r.bottom+12;l.style.transform=`translate(${Math.round(Math.max(10,Math.min(innerWidth-l.offsetWidth-10,r.left)))}px,${Math.round(ly)}px)`;}
+		W.raf=requestAnimationFrame(place);};place();W.tm=setTimeout(unwave117,V117.wave);
+	try{if(el.scrollIntoView&&(el.getBoundingClientRect().top<0||el.getBoundingClientRect().bottom>innerHeight))el.scrollIntoView({block:"center"});}catch(e){}}
+/* a click on the lit thing ends the waves; so does Esc */
+document.addEventListener("pointerdown",e=>{if(WV117&&WV117.el&&(WV117.el===e.target||WV117.el.contains(e.target)))setTimeout(unwave117,180);},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&WV117)unwave117();},true);
+/* the way there: a ripple on the rail icon, then the section, then the thing */
+function rip117(el,d){if(!el)return;setTimeout(()=>{try{if(!vis117(el))return;const r=el.getBoundingClientRect(),o=document.createElement("div");o.className="rp117";o.style.left=Math.round(r.left-4)+"px";o.style.top=Math.round(r.top-4)+"px";o.style.width=Math.round(r.width+8)+"px";o.style.height=Math.round(r.height+8)+"px";
+	document.body.appendChild(o);setTimeout(()=>o.remove(),1000);}catch(e){}},d);}
+function lead117(tab){const D=V117.lead;if(!tab)return 0;rip117(document.querySelector(`#tabs button[data-tab="${tab}"]`),0);
+	const v=document.querySelector(".view.page.on");if(v){rip117(v.querySelector(".lc-header .sub button.on,.sub button.on,.sub .on"),D);rip117(v.querySelector("[data-sec26].on,.tile26.on,.sec102 .on"),D*2);}return D*3;}
+function go117(R){if(!R)return;if(MAPWIN){try{post(window.opener,{gg:"cmd",c:"go117",a:[R.id117||"",R.ix117||0]});toast("Opened on the management screen.");}catch(e){}return;}
+	hide117(1);unwave117();const tk=++TK117;const m=$("#modal");let tab=R.tab||"";
+	try{if(R.x){go64(R.x);tab=R.x.go&&R.x.go[0]==="tab"?R.x.go[1]:"";}
+		else{if(m.classList.contains("on")){STK32.length=0;m.classList.remove("on");}
+			if(R.map){showOnMap(R.map);}
+			if(R.tab)manage(R.tab,R.sec||undefined);
+			if(R.pop)R.pop();}}catch(e){console.warn("v117 go",e);}
+	const wait=lead117(R.pop||R.x&&!tab?"":tab);setTimeout(()=>wave117(R,0,tk),Math.max(60,wait));}
+/* the map window asks the main one */
+CMDS.go117=(id,i)=>{const x=all117().find(z=>z.id===id);if(!x)return;const it=(x.it||[])[i||0];if(it&&it.go)go117(it.go);else go64(x);};
+
+/* ---------- 8. the row: squares with a class, a candle and an ✕ ---------- */
+function candle117(due,span,sm){if(due==null)return "";const left=due-day117(),f=clamp(left/Math.max(1,span||7),0,1);return `<i class="cd117${left<=1?" lw117":""}${sm?" sm117":""}" style="--h:${f.toFixed(2)}" data-tip="${esc(left<=0?"Due today":left===1?"Due tomorrow":left+" days left")}"><b></b><s></s></i>`;}
+function span117(x){const V=(G&&G.v117)||{};return (V.sp||{})[x.id]||7;}
+{const _c=card64;card64=function(x,i){let h=_c.apply(this,arguments);try{const c=x.c117||"i";h=h.replace(/ data-tip="[^"]*"/,"").replace('<button class="nd64','<button data-k117="'+esc(x.id)+'" data-c117="'+c+'" class="nd64 c117 '+c);
+	h=h.replace(/<\/button>\s*$/,`${candle117(x.due117,span117(x)).replace(" data-tip="," data-t117=")}${(x.it||[]).length>1?`<sup class="n117">${x.it.length}</sup>`:""}<span class="x117" data-x117="${esc(x.id)}" role="button" aria-label="To the desk">✕</span></button>`);}catch(e){}return h;};}
+/* the squares' words for the new kinds (v102) */
+try{Object.assign(N13T64,{"⚔️":"Rivals at war where we own","⚰️":"A body waits to disappear","🪢":"A prisoner waits","💸":"We owe a man who walked out","⛓️":"A man inside is losing faith","🤝":"A man gets out soon","🗺️":"A heist is ready","🎲":"This week's temptation","📣":"A raid is coming"});}catch(e){}
+try{Object.assign(V102.word,{full117:"Nearly full",heat117:"Heat",fed117:"Feds",loy117:"Loyalty",wage117:"Bills short",seat117:"Empty seat",lease117:"Landlord",prom117:"Promise",thr:"Hit coming"});}catch(e){}
+/* the ＋ count: what waits beyond the row and on the desk */
+{const _d=draw64;draw64=function(){const r=_d.apply(this,arguments);try{if(!G)return r;const L=needs64(),beyond=Math.max(0,L.length-V64.max),D=Object.keys((G.v117||{}).desk||{}).length,pn=$("#plusN47"),pl=$("#plus47"),n=beyond+D;
+		if(pn){pn.textContent=n?(n>99?"99+":n):"";pn.style.display=n?"":"none";}if(pl){pl.dataset.tip47=`The Consigliere's desk · ${D} on the desk${beyond?" · "+beyond+" more need you":""}`;pl.onclick=()=>desk117();}}catch(e){}return r;};}
+/* a click on a square goes to its first thing; ✕ puts it on the desk */
+document.addEventListener("click",e=>{const x=e.target.closest&&e.target.closest("#need64 [data-x117]");if(x){e.stopPropagation();e.preventDefault();toDesk117(x.dataset.x117);return;}
+	const b=e.target.closest&&e.target.closest("#need64 [data-k117]");if(!b||e.button)return;const n=all117().find(z=>z.id===b.dataset.k117);if(!n)return;e.stopPropagation();e.preventDefault();
+	const it=(n.it||[])[0];if(MAPWIN){go117({id117:n.id,ix117:0});return;}if(it&&it.go)go117(it.go);else go64(n);},true);
+
+/* ---------- 9. the hover card ---------- */
+let HC117={k:"",tm:0,hide:0,pin:0,t0:0};
+function voice117(x,its){const K=KIND117[x.k117||kOf117(x)]||{v:["{L}, this needs you."]},V=K.v,i=Math.abs(hstr(x.id+"|"+Math.floor(day117()/7)))%V.length;
+	return V[i].replace(/\{L\}/g,"Don Luis").replace(/\{n\}/g,its.length).replace(/\{a\}/g,its[0]?String(its[0].t).split(" — ").slice(-1)[0]:"it");}
+function itRow117(it,i,ctx){return `<div class="ir117" data-i117="${i}">${it.face?face117(it.face,it.ic):`<span class="ic117">${it.ic||"•"}</span>`}<div class="tx117"><b>${esc(it.t)}</b><small>${esc(it.s||"")}</small></div>${candle117(it.due,ctx.span,1)}${it.go?`<button class="btn62 gd62 g117" data-g117="${i}">GO</button>`:""}</div>`;}
+function hcHtml117(x){const its=x.it||[],K=KIND117[x.k117]||{},S=who117(K.sp),c=x.c117||"i",sh=its.slice(0,V117.show);
+	return `<div class="sp117">${face117(S.n,S.ic)}<div><small>${esc(S.t)}${S.n?" · "+esc(short22(S.n)):""}</small><q>${esc(voice117(x,its))}</q></div><span class="xh117" data-xh117="1">✕</span></div>
+	<div class="hd117 ${c}"><span>${x.ic}</span><b>${esc(x.t)}</b><em>${CLS117[c]}</em></div>
+	<div class="its117">${sh.map((it,i)=>itRow117(it,i,{span:span117(x)})).join("")}${its.length>sh.length?`<p class="mo117">＋${its.length-sh.length} more — open ＋ the desk</p>`:""}</div>
+	<p class="ft117">Click the square: GO to the first · ✕ on the square: to the desk (＋) · right click: later (${V64.snooze} days)</p>`;}
+function show117(b){const x=all117().find(z=>z.id===b.dataset.k117);if(!x)return;let c=$("#hc117");if(!c){c=document.createElement("div");c.id="hc117";document.body.appendChild(c);
+		c.addEventListener("mouseenter",()=>{clearTimeout(HC117.hide);});c.addEventListener("mouseleave",()=>{if(!HC117.pin)HC117.hide=setTimeout(()=>hide117(),V117.grace);});
+		c.addEventListener("click",e=>{const xh=e.target.closest("[data-xh117]");if(xh){hide117(1);return;}const g=e.target.closest("[data-g117],[data-i117]");if(!g)return;const X=HC117.x;if(!X)return;const i=+(g.dataset.g117!=null?g.dataset.g117:g.dataset.i117);const it=(X.it||[])[i];
+			if(e.target.closest("[data-p24]")&&!g.dataset.g117)return;if(MAPWIN){go117({id117:X.id,ix117:i});return;}if(it&&it.go)go117(it.go);else go64(X);});}
+	HC117.x=x;HC117.k=x.id;HC117.pin=0;HC117.t0=performance.now();c.className="on "+(x.c117||"i");c.innerHTML=hcHtml117(x);try{$("#tip").style.display="none";}catch(e){}
+	const r=b.getBoundingClientRect();c.style.left=Math.round(Math.max(8,Math.min(innerWidth-c.offsetWidth-8,r.left-20)))+"px";c.style.top=Math.round(r.bottom+10)+"px";
+	clearTimeout(HC117.st);HC117.st=setTimeout(()=>{if(HC117.k===x.id&&$("#hc117.on")){HC117.pin=1;c.classList.add("pin");}},V47.stick);}
+function hide117(now){clearTimeout(HC117.tm);clearTimeout(HC117.hide);clearTimeout(HC117.st);const c=$("#hc117");if(c){c.className="";c.innerHTML="";}HC117.k="";HC117.pin=0;HC117.x=null;}
+document.addEventListener("mouseover",e=>{const b=e.target.closest&&e.target.closest("#need64 [data-k117]");if(!b)return;clearTimeout(HC117.hide);if(HC117.k===b.dataset.k117&&$("#hc117.on"))return;clearTimeout(HC117.tm);HC117.tm=setTimeout(()=>show117(b),V117.hoverMs);},true);
+document.addEventListener("mouseout",e=>{const b=e.target.closest&&e.target.closest("#need64 [data-k117]");if(!b||(e.relatedTarget&&b.contains(e.relatedTarget)))return;clearTimeout(HC117.tm);if(!HC117.pin)HC117.hide=setTimeout(()=>hide117(),V117.grace);},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#hc117.on"))hide117(1);},true);
+document.addEventListener("pointerdown",e=>{if(HC117.pin&&!(e.target.closest&&e.target.closest("#hc117,#need64")))hide117(1);},true);
+
+/* ---------- 10. the desk ---------- */
+function snapR117(a){return {k:"r",id:a.id,ic:a.ic,t:a.title,lines:a.lines||[],table:a.table||null,c:a.c117||"i",cat:a.c,d:a.d,d0:day117()};}
+function toDesk117(id,quiet){if(MAPWIN){post(window.opener,{gg:"cmd",c:"desk117",a:["in",id]});return;}const V=v117Fix(G).v117;
+	if(String(id).startsWith("r:")){const a=(G.alerts||[]).find(z=>z.id===id.slice(2));if(a){V.desk[id]=snapR117(a);G.alerts=G.alerts.filter(z=>z!==a);}}
+	else{const x=all117().find(z=>z.id===id);V.desk["n:"+id]={k:"n",id,ic:x?x.ic:"📌",t:x?x.t:id,c:x?x.c117:"i",d0:day117(),sig:x?x.sig117:"",it:x?(x.it||[]).slice(0,6).map(i=>({ic:i.ic,t:i.t,s:i.s})):[]};}
+	trim117();NC64.k="";hide117(1);try{renderAlerts();}catch(e){}if(!quiet)toast("📂 On the desk (＋) until you discard it there.");}
+function trim117(){const V=G.v117,R=Object.entries(V.desk).filter(([k,f])=>f.k==="r").sort((a,b)=>a[1].d0-b[1].d0);while(Object.keys(V.desk).length>V117.keep&&R.length)delete V.desk[R.shift()[0]];}
+function discard117(key){if(MAPWIN){post(window.opener,{gg:"cmd",c:"desk117",a:["out",key]});return;}const V=v117Fix(G).v117,f=V.desk[key];if(!f)return;delete V.desk[key];
+	if(f.k==="n"){const x=all117().find(z=>z.id===f.id);V.gone[f.id]=x?x.sig117:(f.sig||"");}NC64.k="";try{renderAlerts();}catch(e){}}
+function back117(key){const V=v117Fix(G).v117,f=V.desk[key];if(!f)return;delete V.desk[key];if(f.k==="r"){G.alerts.push({id:f.id,ic:f.ic,title:f.t,lines:f.lines,table:f.table,imp:true,born:Date.now(),d:f.d,c:f.cat,c117:f.c});}NC64.k="";try{renderAlerts();}catch(e){}}
+CMDS.desk117=(w,k)=>{if(w==="in")toDesk117(k,1);else if(w==="out")discard117(k);else if(w==="back")back117(k);};
+/* settled: a need on the desk that no longer needs you gets its stamp and leaves */
+function settle117(){const V=G.v117,L=all117(),ids=new Set(L.map(x=>x.id)),day=day117();Object.entries(V.desk).forEach(([k,f])=>{if(f.k!=="n"||f.done!=null)return;if(!ids.has(f.id)){f.done=day;f.st=(KIND117[kOf117({id:f.id,ic:f.ic})]||{}).st||"SETTLED";log117("✔ "+f.t+" — "+f.st);}});
+	Object.keys(V.gone).forEach(id=>{if(!ids.has(id))delete V.gone[id];});Object.keys(V.pz).forEach(id=>{if(!ids.has(id.split("|")[0]))delete V.pz[id];});Object.keys(V.sp).forEach(id=>{if(!ids.has(id))delete V.sp[id];});}
+function folder117(f,key,x){const K=KIND117[x?x.k117:kOf117({id:f.id,ic:f.ic})]||{},S=who117(K.sp||"cons"),c=(x&&x.c117)||f.c||"i",its=x?(x.it||[]):[];
+	const body=f.k==="r"?`<div class="ln117">${(f.lines||[]).slice(0,4).map(l=>`<p>${esc(l)}</p>`).join("")}</div>`:(!x&&(f.it||[]).length)?`<div class="its117">${f.it.map(i=>`<div class="ir117 old117"><span class="ic117">${i.ic||""}</span><div><b>${esc(i.t||"")}</b><small>${esc(i.s||"")}</small></div></div>`).join("")}</div>`:its.length?`<div class="its117">${its.slice(0,6).map((it,i)=>itRow117(it,i,{span:x?span117(x):7}).replace('data-g117="','data-dg117="'+esc(key)+'|').replace('data-i117="','data-di117="'+esc(key)+'|')).join("")}${its.length>6?`<p class="mo117">＋${its.length-6} more</p>`:""}</div>`:`<p class="ln117">${esc(f.t)}</p>`;
+	return `<div class="fd117 ${c}${f.done!=null?" done":""}" data-fd117="${esc(key)}"><div class="tb117"><span>${f.ic}</span><b>${esc(x?x.t:f.t)}</b><em>${CLS117[c]}</em><small>${f.k==="r"?"report · "+fmtDate(f.d,1):"on the desk since "+fmtDate(f.d0,1)}</small></div>
+		<div class="fb117">${face117(S.n,S.ic)}${body}</div>
+		<div class="ff117">${f.k==="r"?btn62("📰 READ","","",`data-rd117="${esc(key)}"`):""}${f.k==="r"&&f.go!==0?btn62("GO","gd62","",`data-rg117="${esc(key)}"`):""}${btn62("↩ BACK TO THE ROW","","",`data-bk117="${esc(key)}"`)}${btn62("🗑 DISCARD","rd62","",`data-ds117="${esc(key)}"`)}</div>
+		${f.done!=null?`<div class="stp117">${esc(f.st||"SETTLED")}</div>`:""}</div>`;}
+function deskBody117(){const V=v117Fix(G).v117,L=all117(),row=needs64(),beyond=row.slice(V64.max),byId=new Map(L.map(x=>[x.id,x]));settle117();
+	const D=Object.entries(V.desk).sort((a,b)=>(a[1].done!=null)-(b[1].done!=null)||({p:0,i:1,n:2}[a[1].c]-{p:0,i:1,n:2}[b[1].c])||(b[1].d0-a[1].d0));
+	const A=(G.alerts||[]).filter(a=>!a.story).slice().reverse();
+	return `<div class="dk117">
+	<section><h4>📂 ON THE DESK · ${D.length}</h4>${D.length?`<div class="fg117">${D.map(([k,f])=>folder117(f,k,f.k==="n"?byId.get(f.id):null)).join("")}</div>`:`<p class="e117">🕊️ The desk is clean. Close an alert, or press ✕ on a square, and it waits here until you discard it.</p>`}</section>
+	${beyond.length?`<section><h4>⏳ WAITING BEYOND THE ROW · ${beyond.length}</h4><div class="fg117">${beyond.map(x=>`<div class="fd117 ${x.c117}" data-bw117="${esc(x.id)}"><div class="tb117"><span>${x.ic}</span><b>${esc(x.t)}</b><em>${CLS117[x.c117]}</em></div><div class="fb117">${face117(who117((KIND117[x.k117]||{}).sp).n,"🎩")}<div class="its117">${(x.it||[]).slice(0,4).map((it,i)=>itRow117(it,i,{span:span117(x)}).replace('data-g117="','data-bg117="'+esc(x.id)+'|').replace('data-i117="','data-bi117="'+esc(x.id)+'|')).join("")}</div></div><div class="ff117">${btn62("✕ TO THE DESK","","",`data-td117="${esc(x.id)}"`)}</div></div>`).join("")}</div></section>`:""}
+	<details class="rp117d"><summary>${k62("REPORTS · "+A.length+" (every one is also in the Log)")}</summary>${A.length?A.map(a=>li62({ic:a.ic,t:esc(a.title),s:esc((a.lines&&a.lines[0])||"")+" · "+fmtDate(a.d,1)+" · "+CLS117[a.c117||(a.imp?"i":"n")],lv:a.imp?"red":"dim",attr:`data-ar117="${esc(a.id)}"`})).join(""):`<p class="e117">No reports.</p>`}</details></div>`;}
+function desk117(){if(!G)return;const V=v117Fix(G).v117;
+	const m=pop62("desk117",{ic:"📂",kick:"THE CONSIGLIERE'S DESK",title:"Open matters "+ii(TUTOR["main|The desk"]),body:deskBody117(),w:1560,cls:"dk117p",foot:btn62("📋 Monthly briefing","","db117")+btn62("Close","","dc117")});
+	bindDesk117(m);
+	/* the settled ones: the stamp lands, then the folder slides away */
+	setTimeout(()=>{let any=0;Object.entries(V.desk).forEach(([k,f])=>{if(f.done!=null){any=1;delete V.desk[k];}});if(any)setTimeout(()=>{if($("#modal .dk117"))redrawDesk117();},V117.stamp);},50);}
+function redrawDesk117(){const b=$("#modal .dk117");if(!b)return;b.outerHTML=deskBody117();bindDesk117($("#modal"));}
+function bindDesk117(m){if(!m)return;const on=(s,f)=>m.querySelectorAll(s).forEach(b=>b.onclick=e=>{e.stopPropagation();f(b,e);});
+	const go=(id,i)=>{const x=all117().find(z=>z.id===id);if(!x)return;const it=(x.it||[])[i];if(MAPWIN){go117({id117:id,ix117:i});return;}STK32.length=0;$("#modal").classList.remove("on");if(it&&it.go)go117(it.go);else go64(x);};
+	on("[data-dg117],[data-di117]",b=>{const [k,i]=(b.dataset.dg117||b.dataset.di117).split("|"),f=G.v117.desk[k];if(f)go(f.id,+i);});
+	on("[data-bg117],[data-bi117]",b=>{const [id,i]=(b.dataset.bg117||b.dataset.bi117).split("|");go(id,+i);});
+	on("[data-td117]",b=>{toDesk117(b.dataset.td117,1);redrawDesk117();});
+	on("[data-ds117]",b=>{const f=b.closest(".fd117");if(f)f.classList.add("out117");setTimeout(()=>{discard117(b.dataset.ds117);redrawDesk117();},260);});
+	on("[data-bk117]",b=>{back117(b.dataset.bk117);redrawDesk117();});
+	on("[data-rd117]",b=>{const f=G.v117.desk[b.dataset.rd117];if(f)rep117(f);});
+	on("[data-rg117]",b=>{const f=G.v117.desk[b.dataset.rg117];if(!f)return;const R=rgo117({title:f.t,lines:f.lines,c:f.cat});if(R){STK32.length=0;$("#modal").classList.remove("on");go117(R);}});
+	on("[data-ar117]",b=>stack32(openAlert,id=>"al:"+id)(b.dataset.ar117));
+	const db=m.querySelector("#db117");if(db)db.onclick=()=>{try{brief64();}catch(e){}};const dc=m.querySelector("#dc117");if(dc)dc.onclick=()=>$("#alClose").click();}
+more64=desk117;
+/* a report from the desk, read again */
+function rep117(f){pop62("rep117",{ic:f.ic,kick:"A REPORT · "+fmtDate(f.d,1),title:esc(f.t),body:`<div class="lines">${(f.lines||[]).map(l=>`<p>${esc(l)}</p>`).join("")}${f.table?`<table>${f.table.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</table>`:""}</div>`,w:760,foot:btn62("Close","","rc117")});const c=$("#rc117");if(c)c.onclick=()=>$("#alClose").click();}
+
+/* ---------- 11. a report's popup: GO, and closing it puts an important one on the desk ---------- */
+{const _o=openAlert;openAlert=function(id){const r=_o.apply(this,arguments);try{const a=(G.alerts||[]).find(x=>x.id===id);if(!a||a.story||MAPWIN)return r;const m=$("#modal"),P=m.querySelector(".pop.alpop");if(!P)return r;
+	P.dataset.a117=id;const S=who117(({law:"law",money:"cons",ops:"under",street:"street",ship:"under",crew:"under",story:"nonna"})[a.c]||"cons");
+	const head=P.querySelector(".lines");if(head)head.insertAdjacentHTML("beforebegin",`<div class="sp117 in117">${face117(S.n,S.ic)}<div><small>${esc(S.t)}${S.n?" · "+esc(short22(S.n)):""} · ${CLS117[a.c117||(a.imp?"i":"n")]}</small><q>${esc(({p:"Read this now, Don Luis. It will not wait.",i:"This one matters, Don Luis. Look at it before the day is out.",n:"For your records, Don Luis. Nothing burns."})[a.c117||(a.imp?"i":"n")])}</q></div></div>`);
+	const R=rgo117(a),ft=P.querySelector(".foot");if(R&&ft&&!ft.querySelector("[data-go117]")){ft.insertAdjacentHTML("afterbegin",`<button class="btn buy g" data-go117="1">GO</button>`);ft.querySelector("[data-go117]").onclick=()=>{m.classList.remove("on");STK32.length=0;go117(R);try{dropAlert(id);}catch(e){}};}
+	const dr=$("#alDrop");if(dr){dr.textContent="🗑 Discard";}
+	const cl=$("#alClose");if(cl&&a.imp){cl.textContent="Close · to the desk";cl.addEventListener("click",()=>{if((G.alerts||[]).some(x=>x.id===id))toDesk117("r:"+id,1);},{once:true});}}catch(e){console.warn("v117 openAlert",e);}return r;};}
+
+/* ---------- 12. PAUSE: the clock stops and the card opens (once a matter), queued behind any open popup ---------- */
+function pzQueue117(q,force){if(MAPWIN||!G||(!G.playing&&!force))return;PQ117.push(q);setTimeout(pzFlush117,30);}
+function pzFlush117(){if(MAPWIN||!PQ117.length||!G)return;const m=$("#modal");if(m.classList.contains("on")||$("#paper.on")||document.querySelector(".story69"))return;const q=PQ117.shift();
+	const was=!!G.playing||!!q.ran;try{pause();}catch(e){}PZ117=was?1:0;
+	if(q.r){const a=(G.alerts||[]).find(z=>z.id===q.r);if(!a){PZ117=0;if(was)play();return pzFlush117();}openAlert(a.id);const P=$("#modal .pop.alpop");if(P){P.classList.add("pz117");const h=P.querySelector(".head");if(h)h.insertAdjacentHTML("afterbegin",`<em class="pzt117">⏸ THE CLOCK STOPPED</em>`);}}
+	else if(q.n){const x=all117().find(z=>z.id===q.n);if(!x){PZ117=0;if(was)play();return pzFlush117();}card117(x);}
+	watchPz117();}
+function watchPz117(){const m=$("#modal");const ob=new MutationObserver(()=>{if(m.classList.contains("on"))return;ob.disconnect();if(PZ117){PZ117=0;try{play();}catch(e){}}setTimeout(pzFlush117,400);});ob.observe(m,{attributes:true,attributeFilter:["class"]});}
+/* the card of a need that pauses: the speaker, the things, GO; closing it puts it on the desk */
+function card117(x){const its=x.it||[],K=KIND117[x.k117]||{},S=who117(K.sp);
+	const body=`<div class="pzb117"><em class="pzt117">⏸ THE CLOCK STOPPED</em><div class="sp117 in117">${face117(S.n,S.ic)}<div><small>${esc(S.t)}${S.n?" · "+esc(short22(S.n)):""}</small><q>${esc(voice117(x,its))}</q></div></div>
+		<div class="its117">${its.slice(0,8).map((it,i)=>itRow117(it,i,{span:span117(x)})).join("")}</div></div>`;
+	const m=pop62("pz117",{ic:x.ic,kick:"IT CANNOT WAIT",title:esc(x.t),body,w:980,cls:"pz117p",foot:btn62("📂 LATER — TO THE DESK","","pl117")+btn62("Close","","pc117")});
+	const close=()=>{toDesk117(x.id,1);$("#alClose").click();};
+	m.querySelectorAll("[data-g117],[data-i117]").forEach(b=>b.onclick=e=>{if(e.target.closest("[data-p24]")&&!b.dataset.g117)return;e.stopPropagation();PZ117=0;const it=its[+(b.dataset.g117!=null?b.dataset.g117:b.dataset.i117)];STK32.length=0;m.classList.remove("on");if(it&&it.go)go117(it.go);else go64(x);});
+	const pl=$("#pl117");if(pl)pl.onclick=close;const pc=$("#pc117");if(pc)pc.onclick=close;const xx=m.querySelector(".x62,#alClose");if(xx&&xx.id!=="alClose")xx.addEventListener("click",()=>toDesk117(x.id,1),{once:true});}
+/* which needs pause: the class p, once each (not those that open their own popup: the Don's decision, the chase, a story) */
+const SELF117=/^(dec68|hs92|st):/;
+function pzNeeds117(ran){const V=G.v117,day=day117();if(!(G.playing||ran)||Q13)return;all117().forEach(x=>{if(x.c117!=="p"||SELF117.test(x.id+":")||V.desk["n:"+x.id])return;if(V.pz[x.id]!=null)return;V.pz[x.id]=day;pzQueue117({n:x.id,ran:!!ran},1);});}
+
+/* ---------- 13. the day: seats, the reports that were missing, settled folders, pauses ---------- */
+function backDaily117(){const V=G.v117,was=V.cs,now={};G.crew.forEach(n=>{const s=crewStatus(n);if(/hurt|hospital|custody|prison|arrested|held/.test(s))now[n]=s;});
+	Object.entries(was).forEach(([n,s])=>{if(now[n]||!G.crew.includes(n)||crewStatus(n)!=="idle")return;const from=/hurt|hospital/.test(s)?"hospital":"prison";
+		alert({ic:from==="hospital"?"🏥":"⛓️",cat:"crew",title:`${short22(n)} is back from ${from}`,lines:[`${n} is on ${gender53(n)==="f"?"her":"his"} feet again and has no work yet.`,`Give ${him53(n)} a seat, a crew or a job — idle hands talk.`]});});V.cs=now;}
+function rsDaily117(){let D=[];try{D=[];LC56_PRODUCTS.forEach(([p])=>lc56Keys(p).forEach(k=>{if(lc56Project(p,k).done)D.push(p+":"+k);}));}catch(e){return;}const V=G.v117;if(V.rs==null){V.rs=D;return;}
+	const old=new Set(V.rs),nw=D.filter(k=>!old.has(k));V.rs=D;nw.forEach(id=>{const [p,k]=id.split(":");let n=k;try{n=lc56Title(k)||k;}catch(e){}n=String(n).replace(/<[^>]+>/g,"");
+		alert({ic:"🔬",cat:"ops",title:"Research done: "+n,lines:[`The lab finished a step of ${(LC56_PRODUCTS.find(z=>z[0]===p)||[p,p])[1]||p}.`,"Open Research for the next step."]});});}
+function turfWeekly117(){const V=G.v117;const mine=[...new Set((G.own||[]).map(o=>o.dist).concat(((G.sc24||{}).crews||[]).map(c=>c.dist)))].filter(d=>DISTRICTS.some(x=>x.id===d));
+	mine.forEach(d=>{let top="";try{top=control(d)[0].f;}catch(e){return;}const was=V.turf[d];V.turf[d]=top;if(was&&was!==top&&top!=="bone17"){let n=top;try{n=FAC[top]?FAC[top].n:top;}catch(e){}
+		alert({ic:"🗺️",imp:1,cat:"street",title:`${n} took ${dN117(d)}`,lines:[`${n} now holds the most of ${dN117(d)}, where we work.`,"Their corners squeeze ours. Talk, pay, or push back."]});}});}
+{const _d=dayTick;dayTick=function(day){const ran=!!(G&&G.playing);const r=_d.apply(this,arguments);if(MAPWIN||!G)return r;try{v117Fix(G);seatDaily117(day);backDaily117();rsDaily117();if(day%7===0)turfWeekly117();}catch(e){console.warn("v117 day",e);}
+	try{NC64.k="";settle117();pzNeeds117(ran);}catch(e){console.warn("v117 pz",e);}return r;};}
+/* the old saves: start the watch today (no alarms for what was already so) */
+{const _u=upgrade;upgrade=function(){const r=_u.apply(this,arguments);try{const g=r||G;if(g&&g.v117&&!g.v117.mig){g.v117.mig=1;}}catch(e){}return r;};}
+function boot117(){if(!G||MAPWIN)return;try{const m=$("#modal"),pp=$("#paper");const ob=new MutationObserver(()=>{if(PQ117.length&&!m.classList.contains("on"))setTimeout(pzFlush117,400);});ob.observe(m,{attributes:true,attributeFilter:["class"]});if(pp)ob.observe(pp,{attributes:true,attributeFilter:["class"]});}catch(e){}
+	try{const V=v117Fix(G).v117;if(!Object.keys(V.seat).length){const S=seats117();Object.entries(S).forEach(([k,v])=>V.seat[k]=v[0]);}
+	if(!Object.keys(V.turf).length)turfWeekly117();if(V.rs==null)rsDaily117();backDaily117();}catch(e){console.warn("v117 boot",e);}}
+setTimeout(boot117,1200);
+
+TUTOR["main|Needs you"]="The top row shows what needs you, the most urgent first: red squares pause the game (a debt due in three days, a raid on its way, a war in a city), the others are important or can wait. Hover a square: the man who would bring the news says it, and every thing in it is named — which building and which seats are empty, which man is ready for the oath, which trap house has no crew and where its product comes from — each with GO and a candle when it has a day. GO opens the tab, the section and the popup and lights the thing to click with yellow waves until you click it (Esc ends them). ✕ on a square puts it on the desk (＋) until you discard it there; right click: later.";
+TUTOR["main|The desk"]="The Consigliere's desk (＋) keeps every matter you put away: a square you pressed ✕ on, an alert you closed, a card that stopped the clock. It stays until you discard it here (🗑). A matter that is settled gets its stamp — SETTLED, PAID, MANNED — and slides away. ↩ BACK TO THE ROW puts it on the top row again. Below: what waits beyond the six squares, and every report.";
+/* ===== end v117 ===== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -37220,6 +37626,113 @@ table.d17.lk115{width:100%}table.d17.lk115 td{padding:5px 8px;vertical-align:mid
 .lv115.c2-115 .op115{grid-column:2}
 .oc115.no[data-how107]{cursor:pointer}.oc115.no[data-how107]:hover{border-color:#e2c271;opacity:1}
 /* end v115 css */
+/* v117: alerts that name the thing — the classes on the row, the candle, the hover card, the waves, the desk, the pause card */
+.nd64.c117{position:relative;overflow:visible}
+.nd64.c117.p{border-color:#d0463a!important;box-shadow:0 0 0 1px #d0463a,0 3px 12px #000a}
+.nd64.c117.p::before{content:"";position:absolute;inset:-5px;border-radius:11px;border:2px solid #ff5a48;pointer-events:none;animation:pz117 1.4s ease-in-out infinite}
+@keyframes pz117{0%,100%{opacity:.15;transform:scale(1)}50%{opacity:.95;transform:scale(1.04)}}
+.nd64.c117.n{opacity:.86}
+.nd64.c117.n:hover{opacity:1}
+.x117{position:absolute;top:-8px;right:-8px;width:20px;height:20px;border-radius:50%;background:#1b0f0c;border:1px solid #c9a14a;color:#f0d68a;font:700 12px/18px Georgia,serif;text-align:center;opacity:0;transform:scale(.8);transition:opacity .15s,transform .15s;z-index:3;cursor:pointer}
+.nd64.c117:hover .x117{opacity:1;transform:scale(1)}
+.x117:hover{background:#7a1d18;color:#fff}
+.n117{position:absolute;top:-7px;left:-7px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#c9a14a;color:#1d130c;font:700 12px/18px Georgia,serif;text-align:center;box-shadow:0 1px 4px #000a}
+/* the candle: the wax burns down as the day comes; red on the last day */
+.cd117{position:absolute;left:5px;top:5px;width:7px;height:26px;display:block;pointer-events:auto}
+.cd117 b{position:absolute;left:0;bottom:0;width:7px;height:calc(var(--h) * 18px + 3px);border-radius:2px 2px 1px 1px;background:linear-gradient(90deg,#f4e7c6,#d7c094);box-shadow:0 0 4px #ffd38655}
+.cd117 s{position:absolute;left:1px;width:5px;height:8px;bottom:calc(var(--h) * 18px + 3px);border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 50% 70%,#fff6c8,#ffb534 55%,#ff6a1a);transform-origin:50% 100%;animation:fl117 .9s ease-in-out infinite alternate}
+.cd117.lw117 s{background:radial-gradient(circle at 50% 70%,#ffe0d0,#ff4a2a 55%,#b0120a);animation-duration:.35s}
+.cd117.sm117{position:relative;right:auto;bottom:auto;flex:none;margin:0 4px}
+@keyframes fl117{0%{transform:scale(1,1) rotate(-3deg);opacity:.85}100%{transform:scale(.85,1.15) rotate(3deg);opacity:1}}
+/* the hover card */
+#hc117{position:fixed;z-index:60;width:600px;display:none;background:linear-gradient(170deg,#24130f,#120a08);border:1px solid #9a7a36;border-radius:10px;box-shadow:0 14px 40px #000d,inset 0 0 0 1px #3a2518;color:#f3e6c8;font-family:var(--serif,Georgia,serif);padding:12px 14px}
+#hc117.on{display:block;animation:in117 .16s ease-out}
+#hc117.p{border-color:#d0463a}
+#hc117.pin{box-shadow:0 14px 40px #000d,0 0 0 2px #c9a14a}
+@keyframes in117{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.sp117{display:flex;gap:12px;align-items:center;position:relative;padding:2px 26px 10px 0;border-bottom:1px solid #4a3220}
+.sp117 small{display:block;font:700 12px var(--type,monospace);letter-spacing:.12em;text-transform:uppercase;color:#c9a14a}
+.sp117 q{display:block;font-style:italic;font-size:16px;line-height:1.35;color:#f6ead0;quotes:"“" "”"}
+.sp117.in117{border:0;padding:4px 0 10px}
+.fc117{flex:none;width:56px;height:56px;border-radius:50%;overflow:hidden;border:2px solid #c9a14a;background:#2a1a12;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.fc117 svg{width:100%;height:100%;display:block}
+.fc117.em117{font-size:28px;cursor:default}
+.xh117{position:absolute;top:0;right:0;width:22px;height:22px;border-radius:50%;border:1px solid #8a6d2c;text-align:center;font:700 13px/20px Georgia,serif;color:#e2c271;cursor:pointer;display:none}
+#hc117.pin .xh117{display:block}
+.hd117{display:flex;align-items:center;gap:10px;margin:10px 0 6px}
+.hd117>span{font-size:24px}
+.hd117 b{font-size:18px;flex:1}
+.hd117 em{font:700 12px var(--type,monospace);letter-spacing:.1em;padding:3px 8px;border-radius:10px;font-style:normal;background:#3a2a14;color:#f0d68a;border:1px solid #8a6d2c}
+.hd117.p em{background:#7a1d18;color:#fff;border-color:#ff6a5a}
+.hd117.n em{background:#1f2a18;color:#cfe0b0;border-color:#5a7040}
+.its117{display:flex;flex-direction:column;gap:5px}
+.ir117{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:7px;background:#ffffff08;border:1px solid #ffffff10;cursor:pointer}
+.ir117:hover{background:#c9a14a22;border-color:#c9a14a66}
+.ir117 .fc117{width:38px;height:38px}
+.ic117{flex:none;width:38px;height:38px;border-radius:8px;background:#2a1a12;border:1px solid #6a4a2c;display:inline-flex;align-items:center;justify-content:center;font-size:20px}
+.tx117{flex:1;min-width:0}
+.tx117 b{display:block;font-size:15px;line-height:1.25;color:#fbefd6}
+.tx117 small{display:block;font-size:13px;line-height:1.3;color:#d9c79f}
+.g117{flex:none;padding:6px 14px!important;font-size:13px!important}
+.mo117{margin:4px 2px 0;font-size:13px;color:#e2c271}
+.ft117{margin:10px 0 0;font-size:12px;color:#bfa977;border-top:1px solid #4a3220;padding-top:7px}
+/* the waves: rings around the thing to click and a label above it */
+.wv117{box-shadow:0 0 0 3px #ffd65a,0 0 26px 6px #ffd65acc!important;position:relative;z-index:6}
+#wo117{position:fixed;left:0;top:0;z-index:100001;pointer-events:none;display:none;border-radius:12px}
+#wo117.on{display:block}
+#wo117 i{position:absolute;inset:0;border:3px solid #ffd65a;border-radius:12px;opacity:0;animation:wv117 1.8s ease-out infinite}
+#wo117 i:nth-child(2){animation-delay:.6s}
+#wo117 i:nth-child(3){animation-delay:1.2s}
+@keyframes wv117{0%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(var(--sx,1.3),var(--sy,1.5))}}
+#wl117{position:fixed;left:0;top:0;z-index:100002;pointer-events:none;display:none;white-space:nowrap}
+#wl117.on{display:block}
+#wl117{padding:9px 16px;border-radius:22px;background:#ffd65a;color:#1d130c;font:700 17px Georgia,serif;box-shadow:0 5px 18px #000b}
+#wl117 span{display:inline-block;animation:bob117 .8s ease-in-out infinite alternate}
+@keyframes bob117{from{transform:translateX(0)}to{transform:translateX(5px)}}
+.rp117{position:fixed;z-index:100000;pointer-events:none;border:3px solid #ffd65a;border-radius:12px;animation:rp117 .95s ease-out forwards}
+@keyframes rp117{0%{opacity:1;transform:scale(.9)}100%{opacity:0;transform:scale(1.35)}}
+.hl107{box-shadow:0 0 0 3px #ffd65a,0 0 26px 6px #ffd65acc!important}
+/* the desk: folders */
+.dk117p .bd62,.dk117p .body{max-height:none}
+.dk117 section{margin:0 0 14px}
+.dk117 h4{margin:4px 0 8px;font:700 14px var(--type,monospace);letter-spacing:.14em;color:#e2c271}
+.fg117{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fd117{position:relative;border-radius:4px 10px 8px 8px;background:linear-gradient(175deg,#d9c08c,#c4a46c);color:#2a1a0e;box-shadow:0 4px 14px #0009;padding:0 0 8px;overflow:hidden;transition:opacity .25s,transform .25s}
+.fd117::before{content:"";position:absolute;left:0;top:0;width:40%;height:6px;background:#b48f52;border-radius:0 0 6px 0}
+.fd117.p{box-shadow:0 0 0 2px #c0392b,0 4px 14px #0009}
+.fd117.n{background:linear-gradient(175deg,#cfc6a2,#b8ab80)}
+.tb117{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px 6px;border-bottom:1px dashed #8a6a3a}
+.tb117>span{font-size:22px}
+.tb117 b{flex:1;font-size:16px;line-height:1.2}
+.tb117 em{font:700 12px var(--type,monospace);font-style:normal;padding:2px 7px;border-radius:9px;background:#2a1a0e;color:#f0d68a}
+.fd117.p .tb117 em{background:#8a1d16;color:#fff}
+.tb117 small{width:100%;font:12px var(--type,monospace);color:#5a4020}
+.fb117{display:flex;gap:10px;padding:8px 12px;align-items:flex-start}
+.fb117 .its117{flex:1}
+.fd117 .ir117{background:#ffffff40;border-color:#8a6a3a55}
+.fd117 .ir117:hover{background:#fff8}
+.fd117 .tx117 b{color:#2a1a0e}
+.fd117 .tx117 small{color:#4a3418}
+.fd117 .ic117{background:#f3e4c0;border-color:#8a6a3a}
+.ln117{flex:1;font-size:14px;line-height:1.35}
+.ln117 p{margin:0 0 4px}
+.ff117{display:flex;gap:6px;flex-wrap:wrap;padding:2px 12px 0;justify-content:flex-end}
+.ff117 .btn62{font-size:12px!important;padding:5px 10px!important}
+.fd117.out117{opacity:0;transform:translateX(40px)}
+.stp117{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-14deg);padding:8px 22px;border:5px double #b3221a;color:#b3221a;font:900 30px Georgia,serif;letter-spacing:.12em;background:#f3e4c066;border-radius:6px;animation:stp117 .45s cubic-bezier(.3,1.6,.5,1) both;pointer-events:none}
+.fd117.done{animation:go117 .6s ease-in 1.2s forwards}
+@keyframes stp117{0%{opacity:0;transform:translate(-50%,-50%) rotate(-14deg) scale(2.4)}100%{opacity:.92;transform:translate(-50%,-50%) rotate(-14deg) scale(1)}}
+@keyframes go117{to{opacity:0;transform:translateX(60px)}}
+.e117{font-size:15px;color:#e2d3ae;margin:4px 0}
+.rp117d{margin-top:6px}
+/* the pause card and a report that stopped the clock */
+.pzt117{display:inline-block;margin:0 0 8px;padding:4px 12px;border-radius:12px;background:#8a1d16;color:#fff;font:700 13px var(--type,monospace);letter-spacing:.12em;font-style:normal}
+.pop.alpop.pz117{box-shadow:0 0 0 2px #d0463a,0 20px 60px #000d}
+.pop.alpop .sp117{margin:0 0 6px}
+body.rm103 .nd64.c117.p::before,body.rm103 #wo117 i,body.rm103 .cd117 s,body.rm103 #wl117 span,body.rm103 .rp117,body.rm103 .stp117,body.rm103 .fd117.done{animation:none!important}
+@media (prefers-reduced-motion:reduce){.nd64.c117.p::before,#wo117 i,.cd117 s,#wl117 span,.rp117,.stp117{animation:none!important}#wo117 i:first-child{opacity:.9}.fd117.done{animation:none;opacity:.6}}
+.ir117.old117{cursor:default;opacity:.8}.ir117.old117 div{display:flex;flex-direction:column}.ir117.old117 small{font-size:13px}
+/* end v117 css */
 
 
 </style>

@@ -41,7 +41,7 @@ const LIST=`(()=>{const own=k=>(G.own||[]).find(o=>o.k===k&&o.id&&o.id!=="own_h2
 	["dinner",()=>showDinner33()],["plan activity",()=>{const a=(ACT33||[])[0];a&&plan33(a.id||a[0]);}],["calendar",()=>cal81()],
 	["vacation",()=>bld43b("trip",PL43B[0].id||PL43B[0].k||PL43B[0][0])],
 	["seat picker",()=>seat98({id:"t",ic:"🪑",title:"A seat",sub:"test",role:"",put:()=>{}})],["auto-fill",()=>afPop43c("all")],["ask",()=>ask98("Sure?","x",()=>{})],
-	["story",()=>popup({id:"t111",title:"A test night",when:"Tonight",text:["One line of story.","Another line."],choices:[{k:"a",tag:"A",t:"Go along",d:"Nothing happens.",fx:()=>{}},{k:"b",tag:"B",t:"Walk away",d:"Nothing either.",fx:()=>{}}]})],["alert",()=>{const a=(G.alerts||[])[0];a&&openAlert(a.id);}],
+	["story",()=>popup({id:"t111",title:"A test night",when:"Tonight",text:["One line of story.","Another line."],choices:[{k:"a",tag:"A",t:"Go along",d:"Nothing happens.",fx:()=>{}},{k:"b",tag:"B",t:"Walk away",d:"Nothing either.",fx:()=>{}}]})],["alert",()=>{/* v117: a report closed from the row goes to the desk; make one if none is left */if(!(G.alerts||[]).length)alert({ic:"📌",title:"A test report",lines:["One line."],cat:"misc"});const a=(G.alerts||[])[0];a&&openAlert(a.id);}],
 	];})()`;
 async function audit(p,opts={}){const only=(process.env.ONLY||"").split(",").filter(Boolean);
 	if(process.env.INS)await p.evaluate(()=>window.INS111=1);const names=await p.evaluate(([L,L2])=>{window.POPS111=eval(L).concat(eval(L2));return POPS111.map(x=>x[0]);},[LIST,require('./pops111b.js').LIST2]);const out=[];
