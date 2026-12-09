@@ -10362,9 +10362,11 @@ function rulers23(list,title){if(!list.length)return "";const mxP=Math.max(...li
 function synMoney23(s){const m=String(s[4]).match(/[\d.]+/g)||[1];return +m[m.length-1];}
 function synRulers23(f){return SYN.filter(f).map(s=>({n:s[1],t:"T"+s[3]+" · "+s[4],p:s[3],m:synMoney23(s)})).sort((a,b)=>b.p-a.p);}
 function list23(title,items,open){return `<details class="ls23" ${open?"open":""}><summary><b>${title}</b> <span class="small">(${items.length})</span></summary>${items.join("")}</details>`;}
-function aggCont23(k){return repAgg23([...allPlaces23().filter(r=>(r.cont||"na")===k).map(r=>"p:"+r.id),...(k==="na"?[...DISTRICTS.map(d=>"p:"+d.id),...Object.keys(G.hub23||{}).map(c=>"h:"+c)]:[])]);}
-function aggCtry23(cn){return repAgg23([...placesIn23(cn).map(r=>"p:"+r.id),...(cn===USA23?[...DISTRICTS.map(d=>"p:"+d.id),...Object.keys(G.hub23||{}).map(c=>"h:"+c)]:[])]);}
-function aggState23(st){return repAgg23([...hubsOf23(st).map(h=>"h:"+h.city),...(st==="California"?DISTRICTS.map(d=>"p:"+d.id):[]),...CA22.filter(c=>c.state===st).map(c=>"p:"+c.id)]);}
+function aggCont23(k){return repAgg23([...allPlaces23().filter(r=>(r.cont||"na")===k).map(r=>"p:"+r.id),...(k==="na"?[...DISTRICTS.map(d=>"p:"+d.id),...pzk120(),...Object.keys(G.hub23||{}).map(c=>"h:"+c)]:[])]);}
+function aggCtry23(cn){return repAgg23([...placesIn23(cn).map(r=>"p:"+r.id),...(cn===USA23?[...DISTRICTS.map(d=>"p:"+d.id),...pzk120(),...Object.keys(G.hub23||{}).map(c=>"h:"+c)]:[])]);}
+/* v120 (in place): the reputation a painted district earns (p:<zone>) counts for its state, country and continent */
+function pzk120(st){try{return pcZones120().filter(z=>!st||z.state===st).map(z=>"p:"+z.id);}catch(e){return [];}}
+function aggState23(st){return repAgg23([...hubsOf23(st).map(h=>"h:"+h.city),...pzk120(st),...(st==="California"?DISTRICTS.map(d=>"p:"+d.id):[]),...CA22.filter(c=>c.state===st).map(c=>"p:"+c.id)]);}
 
 function shell23(title,body){const P=$("#dpanel");P.innerHTML=`<div class="dh"><h2 class="brass23">${title}</h2></div><div class="db">${body}</div>`;P.classList.add("open");bindPanel23();}
 function bindPanel23(){const P=$("#dpanel");

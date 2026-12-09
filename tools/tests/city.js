@@ -91,11 +91,13 @@ for(const C of CITIES){
 			if(had==null)delete G.payroll[B.id];return on>=1&&v>=1?true:"a district official on the payroll counts "+on+" / plan "+v;});
 		tr("crews",()=>{const z=PC120[C].zones[0],c={id:"t120",dist:z.id,hustler:"",prod:"weed"};G.sc24.crews.push(c);const a=crews79(C).includes(c),b=crews113().filter(x=>unit28(x.dist).city===C).includes(c);
 			mpCities43c();const it=[].concat(...MP22["c:"+C].steps.map(S=>mpItems22(S))).find(x=>/corner crew/.test(x.t));const v=it?it.f()[0]:-1;G.sc24.crews.splice(G.sc24.crews.indexOf(c),1);return a&&b&&v>=1?true:"crew "+a+"/"+b+"/plan "+v;});
+		tr("rep",()=>{const z=PC120[C].zones[0],k="p:"+z.id,was=G.rep23.pl[k],a=aggState23(PC120[C].state).u;G.rep23.pl[k]={l:0,u:(was?was.u:0)+77};const b=aggState23(PC120[C].state).u;
+			if(was)G.rep23.pl[k]=was;else delete G.rep23.pl[k];return b-a===77||(a>=1000)?true:"the state's reputation moved "+(b-a)+" for +77 in "+z.n;});
 		tr("pins",()=>{try{K28="";draw28(1);}catch(e){}return true;});tr("seize",()=>mine.every(o=>isFinite(seizePct(o.dist))));
 		tr("heat",()=>PC120[C].zones.every(z=>isFinite(G.heat[z.id])));tr("focus",()=>PC120[C].zones.every(z=>!!focus119(z.id)));
 		tr("files",()=>{let e=0;mine.forEach(o=>{try{bf39b(o.id);}catch(x){e++;}const m=document.querySelector('#modal');m.classList.remove('on');m.innerHTML="";STK32.length=0;});return e?e+" files fail":true;});
 		return R;},[C,PLACE,IDS]);
-	const LBL={payroll:"a district official on the payroll counts as an official of",crews:"a corner crew in a district counts for"};
+	const LBL={rep:"a district's reputation counts for the state of",payroll:"a district official on the payroll counts as an official of",crews:"a corner crew in a district counts for"};
 	for(const [k,v] of Object.entries(r))T(v===true,LBL[k]?`${k}: ${LBL[k]} ${C}`:`${k}: the city's buildings count for ${C}`+(v===true?"":" → "+JSON.stringify(v)));
 	// 7. officials, locals, projects, estates, streets per district
 	r=await p.evaluate(C=>{const Z=PC120[C].zones,off=[],loc=[],st=[];Z.forEach(z=>{if(W2.bribes.filter(b=>b.scope==="d:"+z.id).length<3)off.push(z.n);
