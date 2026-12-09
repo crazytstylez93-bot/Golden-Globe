@@ -9,13 +9,13 @@ const P3="ledger,deal sheet,number,reputation,blackmail,frame,search,risk,eviden
 	if(process.env.SHOTS)fs.mkdirSync('shots/v115',{recursive:true});
 	/* 1. the levels */
 	console.log('1. the levels');
-	let R=await p.evaluate(()=>{const o={};o.cost=[0,1,2,3,4,5,6,7,8,9].map(cost115);o.start={L:{...G.v115.L},U:{...G.v115.U}};
+	let R=await p.evaluate(()=>{const o={};o.cost=[0,1,2,3,4,5,6,7,8,9].map(cost115);o.mo=[0,1,2,3,4,5,6,7,8,9].map(months115);o.tot=o.mo.reduce((a,b)=>a+b,0);o.start={L:{...G.v115.L},U:{...G.v115.U}};
 		o.whole=OPEN115.every(x=>{const i=lvAt115(x[0],x[1]).i;return EF115[i]>=x[1]&&(i===LO115||EF115[i-1]<x[1]);});
 		o.txt=lvTxt115("U",350);o.top=$("#sUnd28").textContent;
 		const S=G.v115.U;S.lv=1;S.bar=0;RAW115=1;try{G.rep23.U+=0;}finally{RAW115=0;}
 		apply115("U",260);o.up={...S};apply115("U",-(S.bar+.25*cost115(S.lv)+1));o.down={...S};
 		S.lv=0;S.bar=0;const M=mo115();M.got.U=0;M.cut.U={};pipe115("U",1000,"📌 test");o.cap={got:M.got.U,cut:M.cut.U["📌 test"],c:cap115("U")};return o;});
-	T(JSON.stringify(R.cost)==="[100,250,400,550,700,850,1000,1150,1300,1450]",'the bars: 100 to Lv 1, 250 to Lv 2, 400, 550 … 150 more a level ('+R.cost.join(", ")+')');
+	T(JSON.stringify(R.cost)==="[100,250,400,550,800,1100,1500,2000,2700,3600]"&&R.mo.every(m=>m>=2&&m<=5)&&R.tot>=30&&R.tot<=42,'the bars worked out level by level: '+R.cost.join(", ")+' (about '+R.mo.join(" · ")+' months a level with what the empire holds then; '+R.tot+' months to Lv 10)');
 	T(R.start.L.lv===0&&R.start.U.lv===0,'a new game starts on Lv 0 on both names (Legal bar '+R.start.L.bar+', Underworld '+R.start.U.bar+')');
 	T(R.whole,'every lock in the list opens at one whole level (no lock between two levels)');
 	T(R.txt==="☠ Lv 6 Made Name",'a lock reads a level: '+R.txt);
@@ -81,7 +81,7 @@ const P3="ledger,deal sheet,number,reputation,blackmail,frame,search,risk,eviden
 	await p.evaluate(async()=>{$("#modal").classList.remove("on");if(typeof SQ31!=="undefined")await SQ31;const g=JSON.parse(JSON.stringify(G));delete g.v115;g.rep23.U=400;g.rep23.L=-300;save=function(){};localStorage.setItem(SAVE_KEY,JSON.stringify(g));});
 	await p.reload();await p.waitForFunction(()=>typeof G!=='undefined'&&G&&G.v115,null,{timeout:30000}).catch(()=>{});await p.waitForTimeout(1500);
 	const R2=await p.evaluate(()=>({U:G.v115.U,L:G.v115.L,top:$("#sUnd28")&&$("#sUnd28").textContent}));
-	T(R2.U.lv===6&&R2.U.bar===500&&R2.L.lv===-2,'an old save converts its name to a level and a bar (Underworld 400 → Lv 6 at 500 / 1,000; Legal −300 → Lv −2: '+JSON.stringify([R2.U,R2.L])+')');
+	T(R2.U.lv===6&&R2.U.bar===750&&R2.L.lv===-2,'an old save converts its name to a level and a bar (Underworld 400 → Lv 6 at 750 / 1,500; Legal −300 → Lv −2: '+JSON.stringify([R2.U,R2.L])+')');
 	/* 8. the map window */
 	console.log('6. the map window');
 	const [mw]=await Promise.all([ctx.waitForEvent('page'),p.evaluate(()=>openMapWindow())]);await mw.waitForFunction(()=>typeof G!=="undefined"&&G&&G.v115,null,{timeout:60000});await mw.waitForTimeout(1500);

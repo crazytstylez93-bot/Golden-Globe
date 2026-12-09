@@ -33524,7 +33524,7 @@ function hqRings114(key){if(!key||!String(key).startsWith("o:"))return;const o=o
 /* ===== v115 block ===== */
 /* ===================== v115: the name in levels, popups part 3 (Session 59) =====================
    The owner: "Reputation all ok. Do this with the pop ups part." — the five ideas of Session 58 for ⚖️ Legal and ☠ Underworld:
-   1. levels with a bar each (CK3): Lv 0 … Lv 10 on both names (the owner: 100 points to Lv 1, 250 to Lv 2, 400 to Lv 3, 550 to Lv 4 — 150 more a level),
+   1. levels with a bar each (CK3): Lv 0 … Lv 10 on both names (the owner: 100 points to Lv 1, 250, 400, 550, then "let lvl 10 cost a few thousand … calculate each level good": PLAN115),
       the bar starts over at each level; a bar 25% under its start drops you back one (landing at 75%), down to Lv −3;
    2. one way in: every write to G.rep23.L / .U goes through pipe115 — a monthly limit per side for one-time gains, the month's record without the double counts;
       the ongoing gains (positions and buildings, v115d) come in every day beside it;
@@ -33534,7 +33534,20 @@ function hqRings114(key){if(!key||!String(key).startsWith("o:"))return;const o=o
    The number every old gate reads (earned, −1,000 … 1,000) is now the floor of the level (EF115): each gate of the file opens at one whole level, so no gate is rewritten.
    State: G.v115 {L, U: {lv, bar}, mo {k, got, lost, cut, act}, hist [12 months], ch (chapters paid), seq, log}. */
 const LO115=-3,HI115=10,EF115={"-3":-1000,"-2":-600,"-1":-250,0:0,1:25,2:60,3:100,4:150,5:250,6:350,7:450,8:600,9:750,10:900};
-const V115={c0:100,cStep:150,cNeg:150,capP:.4,capMin:25,negP:.6,negMin:75,fall:.25,land:.75,drift:4,warn:12,ct:10,soft:10,
+/* the bars, worked out level by level (owner, Session 59: "lvl 10 should cost a few thousand because by then we have many buildings and positions"):
+   bar = (what a typical empire at that level earns every day × 30 + the one-time gains of a month) × about 3½–4½ months. PLAN115 holds the working. [PROPOSED] */
+const PLAN115=[
+ [0,"the pizzerias and a first crew",.5,30],
+ [1,"a lieutenant, two trap houses, the month's best hustler",1,40],
+ [2,"two lieutenants, four trap houses, a warehouse",1.75,60],
+ [3,"a commander, a lab, three crews in gold",3,70],
+ [4,"the first made men, two labs, a farm",5,80],
+ [5,"a capo, four made men, eight trap houses, two warehouses",8,90],
+ [6,"two capos, seats on the High Command, four labs, three farms",10,100],
+ [7,"three capos, a full Council, labs and farms in three states",13,120],
+ [8,"a capo in every region, researchers, twenty trap houses",16.5,130],
+ [9,"the whole Organigram filled, labs and farms abroad",21.5,150]];
+const V115={cost:[100,250,400,550,800,1100,1500,2000,2700,3600],cNeg:150,capP:.4,capMin:25,negP:.6,negMin:75,fall:.25,land:.75,drift:4,warn:12,ct:10,soft:10,
 	pathU:[15,18,21,24,27,30,33,36,39,42,30,32,34,36,38,40,42,44,46,50],pathL:[0,0,0,0,0,0,0,0,0,0,20,22,24,26,28,30,32,34,36,40],
 	off:[0,0,25,100,250,390,600],meet:25,act3:150};   /* [PROPOSED] Session 59 */
 const ST115=ax=>ax==="L"?LEGAL_ST:UNDER_ST,IC115={L:"⚖️",U:"☠",B:"⚖️/☠"},AX115={L:"Legal",U:"Underworld",B:"best name"};
@@ -33545,7 +33558,9 @@ function v115Fix(o){o=o||G;if(!o)return null;const V=o.v115=o.v115||{};const R=o
 	if(o===G)install115(o);return V;}
 function log115(t){try{const V=v115Fix();V.log.unshift({d:Math.floor(G.t),t});if(V.log.length>60)V.log.length=60;}catch(e){}}
 /* ---------- the level and the bar ---------- */
-function cost115(lv){lv=clamp(lv|0,LO115,HI115);return lv<0?V115.cNeg:V115.c0+V115.cStep*Math.min(lv,HI115-1);}
+function cost115(lv){lv=clamp(lv|0,LO115,HI115);return lv<0?V115.cNeg:V115.cost[Math.min(lv,V115.cost.length-1)];}
+/* how long a level takes with what a typical empire holds then (months) */
+function months115(lv){const P=PLAN115[clamp(lv|0,0,PLAN115.length-1)];return Math.round(cost115(lv)/(P[2]*30+P[3])*2)/2;}
 function floor115(ax,i){return EF115[clamp(i|0,LO115,HI115)];}
 function span115(ax,i){return i<HI115?EF115[i+1]-EF115[i]:100;}
 /* an old number (earned) → the level and the bar: the level whose floor it passed, the rest as a share of the bar */
@@ -33663,7 +33678,7 @@ function star115(lv){return lv>=9?5:lv>=7?4:lv>=5?3:lv>=3?2:1;}
 allow41=function(k){let ax="U";try{ax=LEGK41.includes(k)?"L":"U";}catch(e){}return star115(lvOf115(ax).lv);};
 allowL42=function(){return star115(Math.max(lvOf115("L").lv,lvOf115("U").lv-2));};
 /* ---------- 1 + 5. what the player sees: the level, its bar, the way up and the way down ---------- */
-const RULE115=`Your name grows in levels, Lv 0 to Lv 10, like a title. Each level has a bar: ${V115.c0} points to Lv 1, ${V115.c0+V115.cStep} to Lv 2, ${V115.c0+2*V115.cStep} to Lv 3, ${V115.cStep} more for every level after. Fill it and you rise and the bar starts over; let it drop a quarter below its start and you fall back one level, landing at three quarters of the bar below (down to Lv −3). Every lock in the game opens at one whole level. One-time gains — the Path's chapters, quests, contracts, nights out, Mass, choices, jobs, kills — come in through one door: at most ${Math.round(V115.capP*100)}% of the level's bar a month (−${Math.round(V115.negP*100)}% at most); what goes over is shown as cut. The ongoing gains come every day from who holds a seat and what you own: lieutenants, commanders, made men, capos, the High Command, the best hustler of each lieutenant, trap houses, warehouses, labs, farms, researchers (Underworld) and holdings, branch heads and operational managers (Legal). The rows are where your empire pulls you: at most ${V115.drift} points a month, and that pull never makes you fall. [PROPOSED]`;
+const RULE115=`Your name grows in levels, Lv 0 to Lv 10, like a title. Each level has a bar: ${V115.cost.slice(0,5).map(num).join(" · ")} … up to ${num(V115.cost[9])} from Lv 9 to Lv 10. The bars are worked out level by level: what an empire of that size earns every day from its seats and buildings, plus a month of one-time gains, for about three to four and a half months — the late levels cost thousands because by then you hold many buildings and seats. Fill it and you rise and the bar starts over; let it drop a quarter below its start and you fall back one level, landing at three quarters of the bar below (down to Lv −3). Every lock in the game opens at one whole level. One-time gains — the Path's chapters, quests, contracts, nights out, Mass, choices, jobs, kills — come in through one door: at most ${Math.round(V115.capP*100)}% of the level's bar a month (−${Math.round(V115.negP*100)}% at most); what goes over is shown as cut. The ongoing gains come every day from who holds a seat and what you own: lieutenants, commanders, made men, capos, the High Command, the best hustler of each lieutenant, trap houses, warehouses, labs, farms, researchers (Underworld) and holdings, branch heads and operational managers (Legal). The rows are where your empire pulls you: at most ${V115.drift} points a month, and that pull never makes you fall. [PROPOSED]`;
 function state115(ax){const S=lvOf115(ax),c=cost115(S.lv),fallAt=-V115.fall*c,M=mo115(),cut=Object.values(M.cut[ax]||{}).reduce((a,b)=>a+(b>0?b:0),0);
 	return {S,c,lv:S.lv,bar:S.bar,p:clamp(S.bar/c,0,1),neg:S.bar<0,toRise:S.lv<HI115?Math.max(0,Math.ceil(c-S.bar)):0,toFall:S.lv>LO115?Math.max(0,Math.ceil(S.bar-fallAt)):null,fallAt,got:M.got[ax]||0,lost:M.lost[ax]||0,cut:Math.round(cut*10)/10,
 		day:inc115?inc115(ax).eff:0,cap:cap115(ax),name:lvName115(ax,S.lv),next:S.lv<HI115?"Lv "+rom115(S.lv+1)+" "+lvName115(ax,S.lv+1):"",prev:S.lv>LO115?"Lv "+rom115(S.lv-1)+" "+lvName115(ax,S.lv-1):""};}
@@ -33680,10 +33695,12 @@ topStage102=function(){let ch=0;[["#sLeg28","L"],["#sUnd28","U"]].forEach(([s,ax
 /* the breakdown: the level cards on top, a 🪜 Levels tab first, the cut, and the rule told as it is now */
 /* what closes if this side falls a level: its own opened locks of the level, and the "either name" ones the other side does not hold */
 function lose115(ax){const S=lvOf115(ax);if(S.lv<=LO115)return [];const E=earned115(ax),O=earned115(ax==="L"?"U":"L"),lo=floor115(ax,S.lv);return opensAt115(ax,S.lv).filter(o=>o[1]>=lo&&(o[0]==="B"?Math.max(E,O)>=o[1]&&O<o[1]:E>=o[1]));}
+/* the working behind a bar, for its tip */
+function plan115(i){const P=PLAN115[i];return `Lv ${i} → Lv ${i+1}: ${num(cost115(i))} points. Worked out for an empire that holds ${P[1]}: about +${num(P[2],2)} a day from seats and buildings (${num(P[2]*30)} a month) and about ${P[3]} a month from missions, quests and milestones — about ${num(months115(i))} months. More buildings and seats make it faster. [PROPOSED]`;}
 function levels115(ax){const T=state115(ax),E=earned115(ax),B=best115(),rows=[];
 	for(let i=HI115;i>=LO115;i--){if(i<0&&i<T.lv&&i!==T.lv-1)continue;const st=stOf115(ax,floor115(ax,i)),cur=i===T.lv,done=i<T.lv,L=opensAt115(ax,i);
 		rows.push(`<div class="lr115${cur?" cur":done?" done":" lock"}${cur&&T.neg?" neg":""}${i<0?" ng115":""}"><b class="rn115">${rom115(i)}</b><div class="ln115"><h4>${esc(st[1])}${cur?` <span class="tg115">YOU ARE HERE</span>`:done?` <span class="tg115 g">✔</span>`:""}</h4>
-			${cur?`<div class="cb115">${bar115(ax,1)}<span>${T.neg?`${T.toFall} points before you fall back to ${esc(T.prev)}`:i<HI115?`${Math.round(T.bar)} / ${T.c} · ${T.toRise} to ${esc(T.next)}`:`${Math.round(T.bar)} / ${T.c}`}</span></div>`:`<span class="cs115">${i<HI115?"the bar: "+num(cost115(i))+" points":"the top"}</span>`}</div>
+			${cur?`<div class="cb115">${bar115(ax,1)}<span>${T.neg?`${T.toFall} points before you fall back to ${esc(T.prev)}`:i<HI115?`${Math.round(T.bar)} / ${T.c} · ${T.toRise} to ${esc(T.next)}`:`${Math.round(T.bar)} / ${T.c}`}</span></div>`:`<span class="cs115"${i>=0&&i<HI115?` data-tip="${esc(plan115(i))}"`:""}>${i<HI115?"the bar: "+num(cost115(i))+" points"+(i>=0?" · about "+num(months115(i))+" months":""):"the top"}</span>`}</div>
 			<div class="op115">${L.length?L.map(o=>{const ok=(o[0]==="B"?B:E)>=o[1];return `<span class="oc115 ${ok?"ok":"no"}" data-tip="${esc(lvTxt115(o[0],o[1]))}"${ok?"":` data-hw107="1" data-how107="${esc(lvTxt115(o[0],o[1]))}"`}>${ok?"✔":"🔒"} ${o[2]} ${esc(o[3])}</span>`;}).join(""):`<span class="oc115 e">nothing new: the name itself</span>`}</div></div>`);}
 	const lose=lose115(ax);
 	return `<div class="lv115 c2-115" style="--r115:${Math.ceil(rows.length/2)}">${rows.join("")}</div>${incHtml115?incHtml115(ax):""}<p class="ru115">${T.lv>LO115?`<b>If you fall back to ${esc(T.prev)}:</b> ${lose.length?lose.map(o=>esc(o[3])).join(", ")+" close again.":"nothing that is open now closes."} `:""}${ii(RULE115)}</p>`;}
@@ -33709,14 +33726,14 @@ function levels115(ax){const T=state115(ax),E=earned115(ax),B=best115(),rows=[];
 /* (not in newState: upgrade fills a save's missing fields from newState, and a fresh Lv 0 there would hide the save's own name; v115Fix builds it on first use) */
 {const _u=upgrade;upgrade=function(o){const r=_u.apply(this,arguments);try{const t=r&&typeof r==="object"&&r.t!=null?r:o;if(t)v115Fix(t);}catch(e){console.warn("v115 upgrade",e);}return r;};}
 {const _d=dayTick;dayTick=function(day){try{if(G&&!MAPWIN)v115Fix();}catch(e){}return _d.apply(this,arguments);};}
-TUTOR["main|Your name in levels"]="Legal and Underworld are names that grow in levels, Lv 0 to Lv 10, like a title.\nEach level has a bar: 100 points to Lv 1, 250 to Lv 2, 400 to Lv 3, 150 more every level; it starts over at each level. Let it drop a quarter below its start and you fall back one.\nEvery day your seats and buildings add a little: a lieutenant or a commander +0.25, a made man or a capo +0.5, the High Command +0.75, the best hustler of each lieutenant +0.25, a trap house +0.25, a lab or a farm +0.5 to +1; on the Legal side a holding +0.75, a branch head +0.5, an operational manager +0.25.\nOne-time gains (the Path, quests, contracts, nights out) are small, with a limit a month; what goes over shows as cut.\nEvery lock says the level it needs (☠ Lv 5 Made Name), and ❓ HOW shows how far you are.\nClick LEGAL or UNDERWORLD in the top bar: 🪜 Levels lists what each level opens and what pays you every day.";
+TUTOR["main|Your name in levels"]="Legal and Underworld are names that grow in levels, Lv 0 to Lv 10, like a title.\nEach level has a bar that grows with your empire: 100 points to Lv 1, then 250, 400, 550, 800, 1,100, 1,500, 2,000, 2,700 and 3,600 from Lv 9 to Lv 10 — about three to four and a half months a level with what you hold by then; it starts over at each level. Let it drop a quarter below its start and you fall back one.\nEvery day your seats and buildings add a little: a lieutenant or a commander +0.25, a made man or a capo +0.5, the High Command +0.75, the best hustler of each lieutenant +0.25, a trap house +0.25, a lab or a farm +0.5 to +1; on the Legal side a holding +0.75, a branch head +0.5, an operational manager +0.25.\nOne-time gains (the Path, quests, contracts, nights out) are small, with a limit a month; what goes over shows as cut.\nEvery lock says the level it needs (☠ Lv 5 Made Name), and ❓ HOW shows how far you are.\nClick LEGAL or UNDERWORLD in the top bar: 🪜 Levels lists what each level opens and what pays you every day.";
 /* ---------- the ongoing gains (the owner, Session 59): who holds a seat and what you own adds a little to the name every day ----------
    "some things are stackable but for a reason, others are one time": a capo is also a made man and gets both; a specialist hired is a one-time +3.
    Underworld: lieutenants, commanders, made men, capos, the High Command and the city crowns, the best hustler of each lieutenant this month (the gold box in
    The Flow), trap houses, warehouses, labs and farms by size, researchers. Legal: holdings founded, branch heads, operational managers.
    A day's total above V115.dayFull counts half (a big empire still climbs, but not in weeks). [PROPOSED] */
 Object.assign(V115,{inc:{lt:.25,cmd:.25,made:.5,capo:.5,hc:.75,hust:.25,res:.25,hold:.75,head:.5,mgr:.25,
-	trap:{S:.25,M:.35,L:.5},wh:{S:.25,M:.35,L:.5},lab:{S:.5,M:.75,L:1},farm:{S:.5,M:.75,L:1}},dayFull:4,dayHalf:.5,spec:3});
+	trap:{S:.25,M:.35,L:.5},wh:{S:.25,M:.35,L:.5},lab:{S:.5,M:.75,L:1},farm:{S:.5,M:.75,L:1}},dayFull:8,dayHalf:.5,spec:3});
 /* the best hustler of each lieutenant: the crew that sold the most last month among the sets he runs */
 let GD115=null;
 function gold115(){const k=Math.floor((G&&G.t||0)/30)+"|"+((G.sc24&&G.sc24.crews)||[]).length+"|"+Object.keys((G.v37&&G.v37.lt)||{}).length;if(GD115&&GD115.k===k)return GD115.s;
