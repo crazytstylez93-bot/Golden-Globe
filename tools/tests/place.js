@@ -27,8 +27,9 @@ const r=await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)
 	/* a safe house in an open city abroad and the conquest step */
 	try{const q=CQ29.find(z=>z.c==="Chicago"),id=districtsOf("Chicago")[0],n0=(G.own||[]).length;quiet13(()=>buyBuilding("apt",id));const o=(G.own||[])[n0];if(!o)gaps.push("Chicago: a safe house cannot be bought");else{o.ready=0;try{cqIx89.c=null;}catch(e){}if(!cqSteps29(q)[2][2])gaps.push("Chicago: the house step does not see the safe house");}}catch(e){gaps.push("buy: "+e.message);}
 	const R2=[];try{(typeof REGIONS!=="undefined"?REGIONS:[]).forEach(x=>{if(!M.get(x.city||x.n)&&!rows.some(r=>r[0]===(x.city||x.n))){let F=null;try{F=focus119(x.id);}catch(e){}R2.push([x.n,x.cont||"",x.country||x.ctry||"",F?{m:F.m,s:F.s||[]}:null]);}});}catch(e){}
-	return {rows,R2,gaps,n:rows.length,open:rows.filter(x=>x[1]==="open").length,dist:rows.filter(x=>x[1]==="district").map(x=>x[0]+" "+x[2]).join(", ")};});
-if(process.env.OUT)require('fs').writeFileSync(process.env.OUT,JSON.stringify({rows:r.rows,regions:r.R2}));
+	const geo=(GEO21.countries||[]).map(c=>[c.n,c.c]);const us={};Object.entries(CITY21||{}).forEach(([st,L])=>L.forEach(c=>{us[c[0]]=[c[2],c[1],st];}));
+	return {geo,us,rows,R2,gaps,n:rows.length,open:rows.filter(x=>x[1]==="open").length,dist:rows.filter(x=>x[1]==="district").map(x=>x[0]+" "+x[2]).join(", ")};});
+if(process.env.OUT)require('fs').writeFileSync(process.env.OUT,JSON.stringify({rows:r.rows,regions:r.R2,geo:r.geo,us:r.us}));
 r.gaps.forEach(g=>console.log("GAP  "+g));
 console.log("cities "+r.n+" ("+r.open+" open; district cities: "+r.dist+")");
 console.log("gaps "+r.gaps.length+(errs.length?" · page errors: "+errs.slice(0,3).join(" | "):""));

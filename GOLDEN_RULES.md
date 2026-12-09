@@ -80,7 +80,7 @@ Bone 17 and La Cattedrale are two separate organisations. The end goal is to com
     - **Prose, not stat lines.** Texts are sentences, never "Firm, City: ★★★ — $X a job". One colon a sentence at most. No emoji, no HTML entities, no `undefined` / `NaN` / `{tokens}` in a text.
     - **He / she agree.** The pronouns follow `gender53`; a woman is never "he", a man never "she"; "a" / "an" follow the next word.
     - **A fixed focus for every place.** A city's focus (main + up to two sides) comes from `FOC119` / `FOCD119`, never from chance; a farm city has farm slots; a city sits in its real state or province.
-    - **The checks.** `tools/tests/text119.js` (every person in the Registry, all three texts) and `tools/tests/place.js` (every city: 0 gaps and a focus) must pass before a version is pushed. `docs/PLACES.md` is generated from the game and shows ✅ FINISHED / 🔲 TO DO for every place.
+    - **The checks.** `tools/tests/text119.js` (every person in the Registry, all three texts) and `tools/tests/place.js` (every city: 0 gaps and a focus) must pass before a version is pushed. `docs/PLACES.md` is generated from the game and `tools/world_plan.py` and shows ✅ FINISHED / 🔲 TO DO for every place. **Only real, major cities** (one to four a country, like the state hubs); a landscape is never a place of its own but the countryside of its real city.
 
 ## 3. How the owner likes the file
 
