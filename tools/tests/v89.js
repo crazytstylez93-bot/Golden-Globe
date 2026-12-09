@@ -20,7 +20,7 @@ ok(r.copy&&r.kept>0,"each caller gets its own copy of the rows ("+r.kept+" entri
 ok(r.after===0&&r.d===0,"the memo is empty once the job ends");
 r=await p.evaluate(()=>{const d="sla",bp=()=>control(d).find(x=>x.f==="bone17").p;let a=0;const X={dist:d,pw:5};scope89(()=>{a=bp();G.v30.aff.push(X);})();const b2=bp();G.v30.aff.splice(G.v30.aff.indexOf(X),1);return {a,b:b2};});
 ok(r.b>r.a+4,"a change of power counts at once after the job ("+r.a.toFixed(2)+" → "+r.b.toFixed(2)+")");
-r=await p.evaluate(()=>{const a=repUnder().earned;G.rep23.U=(G.rep23.U||0)+300;const b2=repUnder().earned;G.rep23.U-=300;return {a,b:b2,c:repUnder().earned};});
+r=await p.evaluate(()=>{const a=repUnder().earned;setName115("U",(G.rep23.U||0)+300);const b2=repUnder().earned;setName115("U",a);return {a,b:b2,c:repUnder().earned};});
 ok(r.b>r.a&&r.c===r.a,"the Underworld name follows its ledger at once ("+r.a+" → "+r.b+" → "+r.c+")");
 /* 3. who24's index */
 r=await p.evaluate(()=>{const b=W2.bribes[5],old=b.n,w0=who24(old).off===b;clear34(b.id);b.n="Zed Testman";const w1=who24("Zed Testman").off===b,w2=who24(old).off!==b;b.n=old;WI24.v++;return {w0,w1,w2,back:who24(old).off===b};});

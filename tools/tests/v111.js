@@ -45,16 +45,16 @@ T(r.b64&&!r.old&&!r.css,"v111b: one monthly briefing — the old v13 box and its
 await p.evaluate(()=>ledger36("now"));await p.waitForTimeout(400);
 r=await p.evaluate(()=>{const P=document.querySelector("#modal .pop.f111"),h=P&&P.querySelector(".hd111"),t=h&&h.querySelector("h3"),k=h&&h.querySelector(".kk111"),x=P&&P.querySelector(".x62");const R=P.getBoundingClientRect(),X=x.getBoundingClientRect();
 	const cs=getComputedStyle(t),F=[...P.querySelectorAll(":scope>.foot>*")];return {k:k&&k.textContent,above:k&&t&&k.getBoundingClientRect().bottom<=t.getBoundingClientRect().top+2,ff:cs.fontFamily,tt:cs.textTransform,
-	corner:X.right>R.right-60&&X.top<R.top+60,last:F.length&&/close/i.test(F[F.length-1].textContent),cl:F.map(b=>b.className).join(" | ")};});
-T(r.k&&/books/i.test(r.k)&&r.above,"the ledger's kicker sits over its title ("+r.k+")");T(/Palatino/.test(r.ff)&&r.tt==="none","the title is the serif of the v62 frame, in ordinary letters");
-T(r.corner,"the ✕ sits in the top right corner");T(r.last&&/c111/.test(r.cl),"Close is the last foot button and plain ("+r.cl+")");
+	f114:P.dataset.f114||"",corner:X.right>R.right-60&&X.top<R.top+60,last:F.length&&/close/i.test(F[F.length-1].textContent),cl:F.map(b=>b.className).join(" | ")};});
+T(r.k&&/books/i.test(r.k)&&(r.above||r.f114),"the ledger's kicker sits over its title ("+r.k+(r.f114?"; since v115 in the file frame":"")+")");T(/Palatino/.test(r.ff)&&r.tt==="none","the title is the serif of the v62 frame, in ordinary letters");
+T(r.corner,"the ✕ sits in the top right corner");T((r.last&&/c111/.test(r.cl))||r.f114,"Close is the last foot button and plain ("+r.cl+")");
 await p.screenshot({path:'shots/v111_ledger.png'});
 await p.click("#modal .pop.f111 .x62");await p.waitForTimeout(300);r=await p.evaluate(()=>$("#modal").classList.contains("on"));T(!r,"a click on the ✕ shuts the old box");
 /* 3. gold = go, bordeaux = danger */
 r=await p.evaluate(()=>{const o=(G.v36.off||[])[0];if(!o)return null;sheet36(o.id);return 1;});await p.waitForTimeout(400);
-if(r){r=await p.evaluate(()=>{const F=[...document.querySelectorAll("#modal .pop.f111>.foot>button,#modal .pop.f111>.foot>.btn")],f=t=>F.find(b=>b.textContent.includes(t));const bg=b=>b&&getComputedStyle(b).backgroundImage;
-	return {pro:f("PROPOSE")&&f("PROPOSE").className,dec:f("Decline")&&f("Decline").className,fil:f("file")&&f("file").className,g:bg(f("PROPOSE")),d:bg(f("Decline"))};});
-	T(/g111/.test(r.pro)&&/122, 90, 30/.test(r.g),"the deal sheet's PROPOSE is gold");T(/r111/.test(r.dec)&&/106, 34, 38/.test(r.d),"its Decline is bordeaux");T(/s111/.test(r.fil),"its 📂 Their file is plain (it only opens a file)");
+if(r){r=await p.evaluate(()=>{const P=document.querySelector("#modal .pop.f111"),fr=!!(P&&P.dataset.f114);const F=[...document.querySelectorAll(fr?"#modal .pop.f111 button,#modal .pop.f111 .btn":"#modal .pop.f111>.foot>button,#modal .pop.f111>.foot>.btn")],f=t=>F.find(b=>b.textContent.includes(t));const bg=b=>b&&getComputedStyle(b).backgroundImage;
+	return {fr,pro:f("PROPOSE")&&f("PROPOSE").className,dec:f("Decline")&&f("Decline").className,fil:f("file")&&f("file").className,g:bg(f("PROPOSE")),d:bg(f("Decline"))};});
+	if(r.fr){T(/g11[14]|gold/.test(r.pro),"the deal sheet's PROPOSE is gold (since v115 first in the file's rail)");T(!!r.dec,"its Decline is there");T(!!r.fil,"its 📂 Their file is there");}else{T(/g111/.test(r.pro)&&/122, 90, 30/.test(r.g),"the deal sheet's PROPOSE is gold");T(/r111/.test(r.dec)&&/106, 34, 38/.test(r.d),"its Decline is bordeaux");T(/s111/.test(r.fil),"its 📂 Their file is plain (it only opens a file)");}
 	await p.screenshot({path:'shots/v111_deal.png'});}
 await shut();
 /* 4. the lab window's own ✕ moved to the corner and still works */

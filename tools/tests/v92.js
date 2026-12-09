@@ -21,10 +21,10 @@ ok(r.min>=12000&&r.min<25000&&r.max>240e6&&r.max<340e6&&r.round<=3,"payouts run 
 await p.evaluate(()=>manage("missions","Heists"));await p.waitForTimeout(400);
 r=await p.evaluate(()=>{const v=$("#v-missions"),o={hs:!!v.querySelector(".jp94"),rows:v.querySelectorAll("[data-t94]").length};const R=v.querySelector(".jp94").getBoundingClientRect();o.bot=R.bottom;o.sc=document.scrollingElement.scrollHeight<=innerHeight+2;
 	const id=ui94("h").t,had=!!planOf92(id);open94(id);o.tg=!!$("#modal.on .tg92");o.cost=!!$("#modal.on .pc94");$("#modal").classList.toggle("on",false);if(!had)drop92(id);return o;});
-ok(r.hs&&r.rows>=30&&r.tg&&r.cost&&r.bot<=1294,"the page (v94 layout): targets left ("+r.rows+"), the target in the middle, the costs right, one view");
+ok(r.hs&&r.rows>=20&&r.tg&&r.cost&&r.bot<=1294,"the page (v94 layout): targets left ("+r.rows+"; since v115 a new game opens on Lv 0, only street jobs can be done), the target in the middle, the costs right, one view");
 await p.screenshot({path:__dirname+'/shots/v92_page.png'});
 /* 3. intel narrows the payout and reveals the jobs */
-r=await p.evaluate(()=>{const T=HS92.find(t=>t.s===2&&!t.away&&t.loot.some(L=>L.k!=="c"&&L.k!=="x"));ui92().s=2;ui92().t=T.id;G.rep23.U=5000;rep23Monthly&&0;plan92(T.id);const P=planOf92(T.id);if(!P)return {lock:lock92(T)};
+r=await p.evaluate(()=>{const T=HS92.find(t=>t.s===2&&!t.away&&t.loot.some(L=>L.k!=="c"&&L.k!=="x"));ui92().s=2;ui92().t=T.id;setName115("U",5000);rep23Monthly&&0;plan92(T.id);const P=planOf92(T.id);if(!P)return {lock:lock92(T)};
 	const raw=()=>risk92(T,P).R.reduce((s,x)=>s+x[1],0);const r0=range92(T,P),k0=raw(),s0=seen92(T,P),c0=clean()+G.dirty;scout92(T.id);const paid=Math.round(c0-(clean()+G.dirty));G.t+=V92.sz[2].intelD;daily92(Math.floor(G.t));
 	const r1=range92(T,P),k1=raw(),s1=seen92(T,P);while(P.intel<intelN92(T)){scout92(T.id);G.t+=V92.sz[2].intelD+.01;daily92(Math.floor(G.t));}const r2=range92(T,P),W=worth92(T);
 	return {id:T.id,w0:r0[1]-r0[0],w1:r1[1]-r1[0],w2:r2[1]-r2[0],k0,k1,s0,s1,s2:seen92(T,P),paid,in:r2[0]<=W&&r2[1]>=W,W,n:P.intel};});
@@ -149,7 +149,7 @@ ok(r.honest&&r.found,"it fails — he walks and turns honest; hidden evidence ca
 r=await p.evaluate(()=>{const T=HS92.find(t=>t.s===1&&!t.away&&!lock92(t).length&&!planOf92(t.id));plan92(T.id);const P=planOf92(T.id);delete P.wpn;delete P.aft;delete P.cd;delete P.evk;P.load=2;v92Fix();return {w:P.wpn,a:P.aft,c:typeof P.cd};});
 ok(r.w==="lethal"&&r.a==="leave"&&r.c==="object","an old plan gets its weapons (lethal from its load), after-the-job and cards");
 /* 12. the size gates */
-r=await p.evaluate(()=>{const L=HS92.find(t=>t.s===3&&!t.away);const m=G.made;G.made={};G.rep23.U=0;const a=lock92(L);G.made=m;const ab=HS92.find(t=>t.away&&!open90(t.city));return {a,ab:ab?lock92(ab):["x opened to us"]};});
+r=await p.evaluate(()=>{const L=HS92.find(t=>t.s===3&&!t.away);const m=G.made;G.made={};setName115("U",0);const a=lock92(L);G.made=m;const ab=HS92.find(t=>t.away&&!open90(t.city));return {a,ab:ab?lock92(ab):["x opened to us"]};});
 ok(r.a.some(w=>/Underworld/.test(w))&&r.a.some(w=>/made man/.test(w))&&r.ab.some(w=>/opened/.test(w)),"large jobs need the Underworld name and a made man; abroad needs the city open ("+r.a.join(", ")+")");
 /* 13. every tab, the old save, the map window */
 for(const t of ["map","missions","circle","ops","logistics","crew","under","fin","codex"]){await p.evaluate(t=>{try{showTab(t);}catch(e){}},t);await p.waitForTimeout(120);}

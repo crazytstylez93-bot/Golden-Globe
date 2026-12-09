@@ -16487,7 +16487,7 @@ function allPros41(){const L=_pros41b();if(!L.b41){const r=rng((typeof G!=="unde
 		const st=Math.min(5,1+Math.floor(Math.pow(r(),1.1)*5));L.push({id:"p41b_"+(i++),k,ic,kl:l,n,from:o[1],st,rate:Math.round(200*Math.pow(st,1.7)*(.8+r()*.4)/50)*50,loy:clamp(Math.round(30+r()*55+st*3),25,98),hp:clamp(Math.round(r()*4-st*.4+1),0,4),sc:clamp(30+st*10+Math.round((r()-.5)*16),20,95)});}});
 	L.sort((a,b)=>b.st-a.st||b.sc-a.sc||a.rate-b.rate);L.b41=1;}return L;}
 const LEGK41 = ["acc","jrn","ins","pho"];
-function allow41(k){const R=LEGK41.includes(k)?repLegal():repUnder();return clamp(1+Math.floor(Math.max(0,(R&&R.earned)||0)/V41B.allow),1,5);}
+function allow41(){}
 function seedMet41(){const V=G.v41;if(V.met0)return;V.met0=1;const L=allPros41();PK41.forEach(([k])=>{const p=L.filter(x=>x.k===k).sort((a,b)=>a.st-b.st||a.rate-b.rate)[0];if(p&&!V.met[p.id])V.met[p.id]={t:Math.floor(G.t),how:"an old acquaintance"};});
 	Object.keys(V.pro||{}).forEach(id=>{if(!V.met[id])V.met[id]={t:Math.floor(G.t),how:"worked for you before"};});V.srch.forEach(x=>{if(!V.met[x.p])V.met[x.p]={t:x.t0,how:"worked for you before"};});}
 function met41(id){if(!G||!G.v41)return false;if(!G.v41.met0)seedMet41();return !!G.v41.met[id];}
@@ -16598,7 +16598,7 @@ const _pf41b=pf40; pf40=function(n){const r=_pf41b.apply(this,arguments);try{con
 function proPage41b(){let h=proPage41();try{const A=allPros41(),un=A.filter(p=>!met41(p.id)),L=repLegal().earned,U=repUnder().earned;
 	const by=[5,4,3,2,1].map(s=>[s,un.filter(p=>p.st===s).length]).filter(x=>x[1]);
 	h+=`<details class="lb33"><summary><span class="li33">🔒</span><b>Still out there</b><span>${un.length} professionals you have not met — you meet them at your nights, the Sunday dinner, Mass, the Board Feast, after jobs that went well, and as word gets around</span><em>${un.length}</em></summary>
-		<p>Your Legal name (${num(L)}) lets you meet accountants, journalists, records insiders and photographers up to ${"★".repeat(allow41("acc"))}; your Underworld name (${num(U)}) the others up to ${"★".repeat(allow41("det"))}. ${ii("One ★ more for every 120 points of name [PROPOSED].")}</p>
+		<p>Your Legal name (${esc(nowTxt115("L"))}) lets you meet accountants, journalists, records insiders and photographers up to ${"★".repeat(allow41("acc"))}; your Underworld name (${esc(nowTxt115("U"))}) the others up to ${"★".repeat(allow41("det"))}. ${ii("One ★ more at Lv 3, Lv 5, Lv 7 and Lv 9 of the name [PROPOSED].")}</p>
 		<div class="v9filt">${by.map(([s,c])=>`<span class="pill">${"★".repeat(s)} × ${c}</span>`).join("")}</div></details>`;}catch(e){}return h;}
 extPage26("crew","Professionals",proPage41b,proBind41);
 TILE26["crew|Professionals"]=()=>{const r=G.v41.srch.filter(x=>x.st==="run").length;return [r?r+" searching":pros41().length+" known",false,r?"searches running":"professionals you know"];};
@@ -16821,7 +16821,7 @@ function lawyers42(){const sd=typeof G!=="undefined"&&G?G.seed:0;if(LAW42C&&LAW4
 		L.push({id:"lw"+i,n,st,sp:sp[Math.floor(r()*sp.length)],firm,from,ret,bonus:ret*3,win:clamp(30+st*10+Math.round((r()-.5)*12),20,92),cn:cn?cn.id:"",cnw:cn?pick(r,["plays golf with","clerked for","went to law school with","is married to the cousin of","plays poker every Friday with","once defended the brother of"]):"",yrs:3+Math.floor(r()*30)});}
 	L.sort((a,b)=>b.st-a.st||b.win-a.win||a.ret-b.ret);LAW42C={s:sd,L};return L;}
 const law42=id=>lawyers42().find(x=>x.id===id);
-function allowL42(){const L=Math.max(0,repLegal().earned||0),U=Math.max(0,repUnder().earned||0);return clamp(1+Math.floor(Math.max(L,U/2)/V42.allow),1,5);}
+function allowL42(){}
 function lmet42(id){const V=G.v42;if(!V.lmet0){V.lmet0=1;const L=lawyers42().slice().sort((a,b)=>a.st-b.st||a.ret-b.ret);["drug","general","violent"].forEach(s=>{const x=L.find(y=>y.sp===s&&!V.lmet[y.id]);if(x)V.lmet[x.id]={t:Math.floor(G.t),how:"an old family lawyer"};});}return !!V.lmet[id];}
 function metLaw42(){return lawyers42().filter(x=>lmet42(x.id));}
 function introL42(how){if(MAPWIN||!G||!G.v42)return null;lmet42("");const V=G.v42,r=rng(G.seed+"|il42|"+how+"|"+Math.floor(G.t)+"|"+(++V.seq)),C=lawyers42().filter(x=>!V.lmet[x.id]&&x.st<=allowL42());if(!C.length)return null;
@@ -17042,7 +17042,7 @@ function lawPage42(){const F=uiL42(),q=(F.q||"").toLowerCase(),A=lawyers42(),met
 		b?`${esc(x.cnw)} ${esc(b.t)} ${esc(b.n)}${onPay(b.id)?" ✔":""}`:"—",R?`${lCases42(x.id).length}/${lMax42(x)} · ${R.w}W ${R.l}L`:"—",R?`<button class="buy r" data-lf42="${x.id}">FIRE</button>`:`<button class="buy ${clean()+G.dirty>=x.ret?"g":"r"}" data-lh42="${x.id}">HIRE · ${money(x.ret)}</button>`];}),"lw42");
 	const by=[5,4,3,2,1].map(s=>[s,A.filter(x=>!lmet42(x.id)&&x.st===s).length]).filter(x=>x[1]);
 	h+=`<details class="lb33"><summary><span class="li33">🔒</span><b>Still out there</b><span>${un} lawyers you have not met — at your nights, the Sunday dinner, Mass, the Board Feast, after jobs that went well and as word gets around</span><em>${un}</em></summary>
-		<p>The best you can meet is ${"★".repeat(allowL42())}: one ★ more for every 120 points of Legal name (or 240 of Underworld name) [PROPOSED].</p><div class="v9filt">${by.map(([s,c])=>`<span class="pill">${"★".repeat(s)} × ${c}</span>`).join("")}</div></details>`;
+		<p>The best you can meet is ${"★".repeat(allowL42())}: one ★ more at Lv 3, Lv 5, Lv 7 and Lv 9 of the Legal name (the Underworld name counts two levels lower) [PROPOSED].</p><div class="v9filt">${by.map(([s,c])=>`<span class="pill">${"★".repeat(s)} × ${c}</span>`).join("")}</div></details>`;
 	return h;}
 function lawBind42(){const v=$("#v-crew");if(!v)return;v.querySelectorAll("[data-ls42]").forEach(x=>x.onclick=()=>{uiL42().sp=x.dataset.ls42;renderPage("crew");});const q=$("#lq42");if(q)q.onchange=()=>{uiL42().q=q.value;renderPage("crew");};
 	v.querySelectorAll("[data-lh42]").forEach(x=>x.onclick=()=>{if(x.classList.contains("r")){toast("Not enough money.");return;}do42("hire",x.dataset.lh42);});v.querySelectorAll("[data-lf42]").forEach(x=>x.onclick=()=>do42("fire",x.dataset.lf42));}
@@ -21729,7 +21729,7 @@ function v59Fix(o){const v=o.v59=o.v59||{};if(v.paid==null)v.paid=o.lad||0;v.log
 {const _ns=newState;newState=function(seed){const o=_ns(seed);o.v59={paid:0,log:[],seq:0};o.ui=o.ui||{};o.ui.sub=o.ui.sub||{};o.ui.sub.missions="The Path";return o;};const _up=upgrade;upgrade=function(o){const had=!!(o&&o.v59);o=v59Fix(_up(o));if(!had)o.v59.paid=o.lad||0;return o;};}
 function arc59(ti){return ti<5?"b":ti<10?"c":"g";}
 function rew59(S){const ti=S.ti,cash=V59.cash[Math.min(ti,V59.cash.length-1)]*(S.last?V59.seal:1),u=(ti<10?4+ti*2:6+ti)+(S.last?V59.sealU:0),l=ti>=10?6+ti:0;return {cash,u,l,tr:S.g[2]||{}};}
-function rewTxt59(R){return [money(R.cash),"Underworld +"+R.u,R.l?"Legal +"+R.l:"",...Object.entries(R.tr).map(([k,n])=>"+"+n+" "+k)].filter(Boolean).join(" · ");}
+function rewTxt59(){}
 function cur59(){const i=G.lad||0,S=LSTEPS[i];if(!S)return null;let v=0,n=1;try{[v,n]=S.g[1]();}catch(e){}const T=LADDER[S.ti],first=LSTEPS.findIndex(x=>x.ti===S.ti);return {i,S,T,v,n,p:clamp(v/Math.max(1,n),0,1),si:S.si,ns:T.steps.length,first};}
 /* where each step is done */
 function go59(t){t=String(t||"");const M=[[/Recruit/i,()=>manage("crew","Recruiting")],[/Scout|control|Hold 15%/i,()=>showTab("map")],[/safe house|safe,/i,()=>manage("ops","Safe Houses")],[/trap house/i,()=>manage("ops","Trap Houses")],[/front/i,()=>manage("ops","Catalogue")],
@@ -30911,7 +30911,7 @@ function asks100(day){const V=G.v40;if(!V||MAPWIN||!Array.isArray(V.asks))return
 /* ---------- 7. Legal from goals, the Path, plans, quests and tasks: a part of what it was ---------- */
 let LG100=0;
 function lg100(fn){return typeof fn!=="function"?fn:function(){if(LG100||!G||!G.rep23)return fn.apply(this,arguments);const R=G.rep23,b=+R.L||0,V=G.v53,i0=V&&V.rl?V.rl.length:0;LG100=1;let r;
-	try{r=fn.apply(this,arguments);}finally{LG100=0;try{const d=(+R.L||0)-b;if(d>0){const nd=Math.round(d*V100.legalF*10)/10,f=nd/d;MON53=1;try{R.L=b+nd;}finally{MON53=0;}
+	try{r=fn.apply(this,arguments);}finally{LG100=0;try{const d=(+R.L||0)-b;if(d>0&&!G.v115){/* the v115 pipe scales it (pipe115) */const nd=Math.round(d*V100.legalF*10)/10,f=nd/d;MON53=1;try{R.L=b+nd;}finally{MON53=0;}
 		if(V&&V.rl)for(let i=Math.max(0,i0-1);i<V.rl.length;i++){const w=V.rl[i];if(i<i0)continue;if(w[1]==="L"&&w[2]>0){const nv=Math.round(w[2]*f*10)/10,M=V.mo[ym53(w[0])];if(M&&M.L&&M.L[w[3]]!=null)M.L[w[3]]=Math.round((M.L[w[3]]-w[2]+nv)*10)/10;w[2]=nv;}}}}catch(e){console.warn("v100 legal",e);}}return r;};}
 claim27=lg100(claim27);daily40=lg100(daily40);ACT78.collect=lg100(ACT78.collect);if(ACT78.all)ACT78.all=lg100(ACT78.all);if(typeof qReward==="function")qReward=lg100(qReward);if(typeof give93==="function")give93=lg100(give93);
 /* ---------- 8. green = interested, orange = needs convincing; 🤝 CONVINCE: a talk, a gift or a promise (owner, Session 47) ---------- */
@@ -31010,8 +31010,7 @@ function msN102(){let a=0,b=0;try{a=list78().length;}catch(e){}try{b=quests81().
 
 /* ---------- 5. Legal and Underworld: the stage name big, a thin bar to the next stage ---------- */
 function stage102(L,v){let i=0;L.forEach((x,k)=>{if(v/10>=x[0])i=k;});const a=L[i][0]*10,nx=L[i+1],b=nx?nx[0]*10:null;return {i,n:L[i][1],next:nx?nx[1]:"",at:b,p:b==null?1:clamp((v-a)/Math.max(1,b-a),0,1)};}
-function topStage102(){let ch=0;[["#sLeg28",LEGAL_ST,"l"],["#sUnd28",UNDER_ST,"u"]].forEach(([s,L,k])=>{const b=$(s);if(!b||typeof RP28==="undefined")return;const v=RP28[k]||0,S=stage102(L,v),key=v+"|"+S.n;if(b.dataset.k102===key&&b.querySelector(".br102"))return;b.dataset.k102=key;
-	b.classList.add("st102");b.innerHTML=`<em>${esc(S.n)}</em><i class="br102"><u style="width:${Math.round(S.p*100)}%"></u></i><small class="${v>0?"ok":v<0?"bad":""}">${v>0?"+":""}${v}${S.next?" → "+(S.at>0?"+":"")+S.at:""}</small>`;ch=1;});const I=$("#info47"),w=I?Math.round(I.getBoundingClientRect().width):0;if((ch||w!==LW102)&&(!MAPWIN||window.PAR75)){LW102=w;try{place78();}catch(e){}}}
+function topStage102(){}
 let LW102=0,RO102=null;
 function ro102(){if(RO102||typeof ResizeObserver!=="function"||(MAPWIN&&!window.PAR75))return;const I=$("#info47");if(!I)return;RO102=new ResizeObserver(()=>{try{place78();}catch(e){}});RO102.observe(I);}
 {const _r=renderTop;renderTop=function(){const r=_r.apply(this,arguments);try{topStage102();rail102();}catch(e){}return r;};}
@@ -33522,6 +33521,326 @@ function hqRings114(key){if(!key||!String(key).startsWith("o:"))return;const o=o
 	pic.after(box);}
 {const _p=pop105;pop105=function(){const r=_p.apply(this,arguments);try{const P=$("#modal.on > .pop");if(P&&!P.matches(V111.noz)&&!BUSY114)trim114(P);}catch(e){}return r;};}
 /* ===== end v114 ===== */
+/* ===== v115 block ===== */
+/* ===================== v115: the name in levels, popups part 3 (Session 59) =====================
+   The owner: "Reputation all ok. Do this with the pop ups part." — the five ideas of Session 58 for ⚖️ Legal and ☠ Underworld:
+   1. levels with a bar each (CK3): Lv 0 … Lv 10 on both names (the owner: 100 points to Lv 1, 250 to Lv 2, 400 to Lv 3, 550 to Lv 4 — 150 more a level),
+      the bar starts over at each level; a bar 25% under its start drops you back one (landing at 75%), down to Lv −3;
+   2. one way in: every write to G.rep23.L / .U goes through pipe115 — a monthly limit per side for one-time gains, the month's record without the double counts;
+      the ongoing gains (positions and buildings, v115d) come in every day beside it;
+   3. a slower pace: contracts pay a tenth, the Path pays when a chapter is sealed, each kind of night out counts once a month, the traits help less above 10;
+   4. every lock reads a level ("☠ Lv II Made Name · 29%"), officials and introductions on the best of the two names, ❓ HOW on the right scale, a card of what each level opens;
+   5. falling back is told: a Needs-you card while the bar is under its start, and what would close.
+   The number every old gate reads (earned, −1,000 … 1,000) is now the floor of the level (EF115): each gate of the file opens at one whole level, so no gate is rewritten.
+   State: G.v115 {L, U: {lv, bar}, mo {k, got, lost, cut, act}, hist [12 months], ch (chapters paid), seq, log}. */
+const LO115=-3,HI115=10,EF115={"-3":-1000,"-2":-600,"-1":-250,0:0,1:25,2:60,3:100,4:150,5:250,6:350,7:450,8:600,9:750,10:900};
+const V115={c0:100,cStep:150,cNeg:150,capP:.4,capMin:25,negP:.6,negMin:75,fall:.25,land:.75,drift:4,warn:12,ct:10,soft:10,
+	pathU:[15,18,21,24,27,30,33,36,39,42,30,32,34,36,38,40,42,44,46,50],pathL:[0,0,0,0,0,0,0,0,0,0,20,22,24,26,28,30,32,34,36,40],
+	off:[0,0,25,100,250,390,600],meet:25,act3:150};   /* [PROPOSED] Session 59 */
+const ST115=ax=>ax==="L"?LEGAL_ST:UNDER_ST,IC115={L:"⚖️",U:"☠",B:"⚖️/☠"},AX115={L:"Legal",U:"Underworld",B:"best name"};
+function v115Fix(o){o=o||G;if(!o)return null;const V=o.v115=o.v115||{};const R=o.rep23||{};
+	["L","U"].forEach(ax=>{if(!V[ax]||typeof V[ax].lv!=="number"){let e=0;try{const d=Object.getOwnPropertyDescriptor(R,ax);e=d&&d.get?+d.get():+R[ax]||0;}catch(x){e=+R[ax]||0;}V[ax]=from115(ax,e);}
+		V[ax].lv=clamp(V[ax].lv|0,LO115,HI115);V[ax].bar=+V[ax].bar||0;});
+	V.mo=V.mo||{k:"",got:{L:0,U:0},lost:{L:0,U:0},cut:{L:{},U:{}},act:{}};V.hist=Array.isArray(V.hist)?V.hist:[];V.ch=V.ch==null?-1:V.ch;V.seq=V.seq||0;V.log=Array.isArray(V.log)?V.log:[];
+	if(o===G)install115(o);return V;}
+function log115(t){try{const V=v115Fix();V.log.unshift({d:Math.floor(G.t),t});if(V.log.length>60)V.log.length=60;}catch(e){}}
+/* ---------- the level and the bar ---------- */
+function cost115(lv){lv=clamp(lv|0,LO115,HI115);return lv<0?V115.cNeg:V115.c0+V115.cStep*Math.min(lv,HI115-1);}
+function floor115(ax,i){return EF115[clamp(i|0,LO115,HI115)];}
+function span115(ax,i){return i<HI115?EF115[i+1]-EF115[i]:100;}
+/* an old number (earned) → the level and the bar: the level whose floor it passed, the rest as a share of the bar */
+function from115(ax,E){E=clamp(+E||0,-1000,1000);let i=LO115;for(let k=LO115;k<=HI115;k++)if(E>=EF115[k])i=k;return {lv:i,bar:Math.round(clamp((E-EF115[i])/Math.max(1,span115(ax,i)),0,1)*cost115(i)*10)/10};}
+function lvOf115(ax){const V=(G&&G.v115)||null;if(V&&V[ax])return V[ax];return from115(ax,(G&&G.rep23&&+G.rep23[ax])||0);}
+/* what the old gates read: the floor of the level (only the top level adds its bar, up to 1,000) */
+function earned115(ax){const S=lvOf115(ax);return EF115[S.lv]+(S.lv===HI115?clamp(S.bar/cost115(HI115),0,1)*100:0);}
+function rom115(i){return String(i|0).replace("-","−");}
+function stOf115(ax,E){const S=ST115(ax);let k=0;S.forEach((s,j)=>{if(E>=s[0]*10)k=j;});return S[k];}
+function lvName115(ax,i){return stOf115(ax==="B"?"U":ax,floor115(ax,i))[1];}
+/* a threshold on the old scale → the level that opens it: the first level whose floor reaches it */
+function lvAt115(ax,E){let i=HI115;for(let k=HI115;k>=LO115;k--)if(EF115[k]>=E)i=k;return {i,p:0};}
+function lvTxt115(ax,E){const {i}=lvAt115(ax,E),nm=ax==="B"?lvName115("L",i)+" / "+lvName115("U",i):lvName115(ax,i);return `${IC115[ax]} Lv ${rom115(i)} ${nm}`;}
+function nowTxt115(ax){const S=lvOf115(ax),c=cost115(S.lv);return `${IC115[ax]} Lv ${rom115(S.lv)} ${lvName115(ax,S.lv)} · ${Math.round(S.bar)} / ${c}`;}
+function cap115(ax){return Math.max(V115.capMin,Math.round(V115.capP*cost115(lvOf115(ax).lv)));}
+function neg115(ax){return Math.max(V115.negMin,Math.round(V115.negP*cost115(lvOf115(ax).lv)));}
+/* ---------- 2. one way in ---------- */
+let INIT115=0,RAW115=0,ACT115=null;
+/* tests and cheats: setName115("U",350) puts the name on the level of that number at once (no monthly limit) */
+function setName115(ax,n){RAW115=1;try{G.rep23[ax]=n;}finally{RAW115=0;}return lvOf115(ax);}
+function mo115(){const V=v115Fix(),k=ym53();if(V.mo.k!==k){if(V.mo.k){V.hist.unshift({k:V.mo.k,got:V.mo.got,lost:V.mo.lost,cut:V.mo.cut,L:{lv:V.L.lv,bar:Math.round(V.L.bar)},U:{lv:V.U.lv,bar:Math.round(V.U.bar)}});if(V.hist.length>12)V.hist.length=12;}
+	V.mo={k,got:{L:0,U:0},lost:{L:0,U:0},cut:{L:{},U:{}},act:{}};}return V.mo;}
+/* move the bar; soft = the month's slow pull, which never makes you fall */
+function apply115(ax,v,soft){const V=v115Fix(),S=V[ax],was={lv:S.lv,bar:S.bar};if(!v||!isFinite(v))return 0;S.bar+=v;
+	if(soft&&v<0)S.bar=Math.max(S.bar,Math.min(was.bar,0));
+	while(S.lv<HI115&&S.bar>=cost115(S.lv)){S.bar-=cost115(S.lv);S.lv++;}
+	if(S.lv===HI115)S.bar=Math.min(S.bar,cost115(HI115));
+	while(S.lv>LO115&&S.bar<-V115.fall*cost115(S.lv)){S.lv--;S.bar=V115.land*cost115(S.lv);}
+	if(S.lv===LO115)S.bar=Math.max(S.bar,-V115.fall*cost115(LO115));
+	S.bar=Math.round(S.bar*10)/10;
+	if(S.lv!==was.lv){log115(`${AX115[ax]}: Lv ${rom115(was.lv)} → Lv ${rom115(S.lv)} ${lvName115(ax,S.lv)}`);V.seq++;}
+	try{RP28.d=-1;}catch(e){}return S.bar-was.bar+(S.lv!==was.lv?1e-9:0);}
+function pipe115(ax,d,label){if(!d||!isFinite(d))return 0;/* v100: Legal from goals, the Path, plans, quests and tasks counts ×0.4 */if(ax==="L"&&d>0&&typeof LG100!=="undefined"&&LG100&&typeof V100!=="undefined")d=Math.round(d*V100.legalF*10)/10;const M=mo115();let use=d;label=label||"📌 Other events";
+	if(d>0){const room=Math.max(0,cap115(ax)-M.got[ax]);use=Math.min(d,room);if(d-use>0){M.cut[ax][label]=Math.round(((M.cut[ax][label]||0)+d-use)*10)/10;}M.got[ax]+=use;}
+	else{const room=Math.max(0,neg115(ax)-M.lost[ax]);use=-Math.min(-d,room);if(use-d>0){M.cut[ax][label]=Math.round(((M.cut[ax][label]||0)+d-use)*10)/10;}M.lost[ax]+=-use;}
+	if(use){apply115(ax,use);if(G&&G.v53&&!(typeof DRY112!=="undefined"&&DRY112))add53(ax,use,label);}return use;}
+/* the stored number: get = derived from the level; set = the difference goes through the pipe */
+function install115(g){const R=g&&g.rep23;if(!R||R.__i115||(typeof DRY112!=="undefined"&&DRY112))return;
+	["L","U"].forEach(ax=>Object.defineProperty(R,ax,{get(){return g===G?earned115(ax):(g.v115&&g.v115[ax]?floor115(ax,g.v115[ax].lv)+clamp(g.v115[ax].bar/cost115(g.v115[ax].lv),0,1)*span115(ax,g.v115[ax].lv):0);},
+		set(x){const n=clamp(+x||0,-1000,1000);if(g!==G)return;if(INIT115){g.v115[ax]=n>=0&&n<EF115[3]?{lv:0,bar:Math.round(Math.min(n,.9*cost115(0))*10)/10}:from115(ax,n);try{RP28.d=-1;}catch(e){}return;}const d=n-earned115(ax);if(!d)return;
+			if(RAW115){g.v115[ax]=from115(ax,n);try{RP28.d=-1;}catch(e){}return;}pipe115(ax,d,who53());},enumerable:true,configurable:true}));
+	Object.defineProperty(R,"__i115",{value:1,enumerable:false,configurable:true});if(!R.__i53)Object.defineProperty(R,"__i53",{value:1,enumerable:false,configurable:true});}
+/* the labels of the ledger: the sources that had none */
+[["pay59","🧭 The Path"],["seal115","🧭 The Path"],["jDaily27","📜 Contracts"],["give93","📖 Quests"],["give79","🏛️ Hall of Fame"],["answer68","🎩 The Don's decision"],["jobsMonthly87","💼 Front jobs"],
+	["meet88","📅 The yearly meeting"],["daily88","🏗️ Projects"],["sunday81","⛪ The collection plate"],["after94","🗡️ Raids"],["end92","💰 Heists"]].forEach(([f,l])=>{try{if(!RLM53.has(f))RLM53.set(f,l);}catch(e){}});
+/* the first call sets the name from the rows: straight in, not through the limit */
+{const _r=rep23Of;rep23Of=function(ax){if(G&&G.rep23&&!(typeof DRY112!=="undefined"&&DRY112)){if(!G.v115)v115Fix();else if(!G.rep23.__i115)install115(G);}
+	const first=G&&G.rep23&&!G.rep23.init;if(first)INIT115++;try{return _r.apply(this,arguments);}finally{if(first)INIT115--;}};}
+/* the month's record (replaces v23's; the double counts are gone: the Path step, image, made men, corners, projects, fronts and deals are already in the rows) */
+function soft115(rows){return (rows||[]).reduce((s,r)=>{let v=+r.v||0;if(/image|fear|respect|honou?r|cred/i.test(r.l||"")&&Math.abs(v)>V115.soft)v=Math.sign(v)*(V115.soft+(Math.abs(v)-V115.soft)/2);return s+v;},0);}
+function monthly115(){const R=G.rep23;if(!R)return;v115Fix();mo115();const S=rep23Snap(),P=R.snap||S,d=k=>Math.max(0,(S[k]||0)-(P[k]||0)),sq=x=>x>0?Math.sqrt(x):0,ev={L:[],U:[]};
+	const add=(ax,t,v)=>{v=Math.round(v*10)/10;if(v)ev[ax].push([t,v]);};
+	add("U","Jobs that went right",1.5*sq(d("ok")));add("U","Jobs that went wrong",-2*sq(d("bad")));add("U","Kills",3*sq(d("kills")));add("L","Kills in the papers",-3*sq(d("kills")));
+	add("U","New states",12*d("states"));add("U","Hubs opened by first contact",7*d("hubs"));add("U","Continents with connections",15*d("conts"));add("L","Cases at a grand jury or worse",-20*d("cases"));
+	["L","U"].forEach(ax=>{const rows=(ax==="L"?_rl23():_ru23()).rows,des=clamp(soft115(rows),-100,100)*10,dr=Math.round(clamp((des-earned115(ax))*.01,-V115.drift,V115.drift)*10)/10;
+		const got=[];ev[ax].forEach(([t,v])=>{const u=pipe115(ax,v,"📅 "+t);got.push([t,Math.round(u*10)/10]);});
+		if(dr){const u=apply115(ax,dr,1);if(Math.abs(u)>=.1&&G.v53)add53(ax,Math.round(u*10)/10,"📅 Your name settles towards what you are");got.unshift(["Your name settles towards what you are",Math.round(u*10)/10]);}
+		ev[ax]=got;});
+	R.last={d:Math.floor(G.t),L:ev.L,U:ev.U};R.log=R.log||[];R.log.push({d:Math.floor(G.t),L:Math.round(earned115("L")),U:Math.round(earned115("U"))});if(R.log.length>240)R.log.shift();R.snap=S;}
+rep23Monthly=monthly115;
+/* ---------- 3. the slower pace ---------- */
+/* the Path: a step pays no name; the chapter's seal does (rew59 is read by the reward texts too, so they stay true) */
+{const _r=rew59;rew59=function(S){const R=_r.apply(this,arguments);try{const ti=S.ti|0;R.u=S.last?V115.pathU[Math.min(ti,V115.pathU.length-1)]:0;R.l=S.last?V115.pathL[Math.min(ti,V115.pathL.length-1)]:0;}catch(e){}return R;};}
+rewTxt59=function(R){return [money(R.cash),R.u?"Underworld +"+R.u:"",R.l?"Legal +"+R.l:"",...Object.entries(R.tr||{}).map(([k,n])=>"+"+n+" "+k)].filter(Boolean).join(" · ")||money(R.cash);};
+/* contracts: the street name a tenth (1–3); the board shows the same number it pays */
+function ct115(n){n=+n||0;return n?Math.sign(n)*Math.max(1,Math.round(Math.abs(n)/V115.ct)):0;}
+try{Object.values(JK27).forEach(K=>{if(!K||typeof K.win!=="function"||K.win.__115)return;const w=K.win;K.win=function(){const r=w.apply(this,arguments);return Array.isArray(r)?r.map(x=>Array.isArray(x)&&(x[0]==="under"||x[0]==="legal")?[x[0],ct115(x[1])].concat(x.slice(2)):x):r;};K.win.__115=1;});}catch(e){console.warn("v115 contracts",e);}
+/* each kind of night out counts once a month */
+{const _h=host33;host33=function(id){const was=ACT115;ACT115=id;try{return _h.apply(this,arguments);}finally{ACT115=was;}};}
+{const _a=repAdd33;repAdd33=function(ax,v){if(ACT115!=null&&v>0&&G&&G.rep23){const M=mo115(),k=ax+"|"+ACT115;if(M.act[k]){M.cut[ax]["🥂 The same night again this month"]=Math.round(((M.cut[ax]["🥂 The same night again this month"]||0)+v)*10)/10;return 0;}M.act[k]=1;}return _a.apply(this,arguments);};}
+/* ---------- 4. the locks read a level ---------- */
+/* what each level opens (the old thresholds, read on the level scale) */
+const OPEN115=[["U",-1000,"🔫","robbery tier 1"],...UNT27.slice(1).map((t,i)=>["U",t,"🔫","robbery tier "+(i+2)]),["U",100,"💰","small heists"],["U",350,"💰","medium heists"],["U",650,"💰","large heists (and a made man)"],
+	["U",60,"📦","the cartels answer the phone"],["U",60,"💡","buyer tips"],["U",100,"📦","the Plug: deals of 25 kg"],["U",300,"🔁","selling to a gang you did not know"],["U",250,"📦","the Plug: deals of 100 kg"],["U",600,"📦","the Plug: deals of 300 kg"],["U",850,"📦","the Plug: deals of 1,000 kg"],["U",150,"🔁","selling to the street yourself"],
+	["U",250,"🗺️","Los Angeles conquest: a name"],["U",250,"📜","a third contract a month"],["U",500,"📜","a fourth contract a month"],["U",750,"📜","a fifth contract a month"],["U",300,"🤝","the Sit-Down"],["U",150,"🖼️","framing with a gun"],
+	["L",-300,"🏦","a small bank loan"],["L",150,"🏦","a medium bank loan"],["L",400,"🏦","a large bank loan"],["L",100,"🌾","the Farm Atlas"],["L",150,"🛳️","a front for the world routes"],
+	["L",100,"🏗️","projects grow one size"],["L",300,"🏗️","projects grow two sizes"],["L",550,"🏗️","the largest projects"],["L",400,"📈","the IPO on Wall Street"],["L",300,"📖","a good ending"],
+	["B",V115.off[2],"🏛️","officials of rank 2"],["B",V115.off[3],"🏛️","officials of rank 3"],["B",V115.off[4],"🏛️","officials of rank 4"],["B",V115.off[5],"🏛️","officials of rank 5 (and an HQ)"],["B",V115.off[6],"🏛️","officials of rank 6 (an HQ, two states)"],
+	["B",V115.meet,"🇮🇹","the Italians without Adri's word"],["B",V115.act3,"🥂","nights of level 3 without an HQ"]];
+function best115(){return Math.max(earned115("L"),earned115("U"));}
+function opensAt115(ax,i){return OPEN115.filter(o=>(o[0]===ax||o[0]==="B")&&lvAt115(o[0],o[1]).i===i).sort((a,b)=>a[1]-b[1]);}
+/* the stage names keep their "what opens" line (stamp27): every level of that stage */
+try{["L","U"].forEach(ax=>{const by={};for(let i=1;i<=HI115;i++){const nm=lvName115(ax,i);(by[nm]=by[nm]||[]).push(...opensAt115(ax,i).map(o=>o[3]));}Object.entries(by).forEach(([nm,L])=>{if(L.length&&ST115(ax).findIndex(s=>s[1]===nm)>3)OPENS27[nm]=L.slice(0,4).join(", ");});});}catch(e){}
+/* officials, introductions and the bigger nights: the best of the two names instead of Respect */
+{const _b=bribeNeed;bribeNeed=function(b){const w=_b.apply(this,arguments);try{if(!b||!b.rk)return w;const out=w.filter(x=>!/^Respect \d+$|^Public image \d+$/.test(x)),T=V115.off[b.rk]||0;
+	if(T>0&&best115()<T)out.unshift(lvTxt115("B",T));return out;}catch(e){return w;}};}
+function withRes115(r,fn){const R=G.rep,was=R.respect;try{R.respect=Math.max(was||0,r);return fn();}finally{R.respect=was;}}
+{const _m=canMeet;canMeet=function(n){if(G.met[n])return _m.apply(this,arguments);let it=false;try{it=isItalian(n);}catch(e){}if(!it)return _m.apply(this,arguments);
+	if(best115()>=V115.meet)return withRes115(99,()=>_m.apply(this,arguments));const r=_m.apply(this,arguments);
+	if(!r[0]&&/Respect 3/.test(r[1]))return [0,n===(typeof ADRI107!=="undefined"?ADRI107:"")?`Adri sits with nobody below ${lvTxt115("B",V115.meet)} — earn it first`:`Needs an introduction from Adri (or ${lvTxt115("B",V115.meet)})`];return r;};}
+{const _l=lock33;lock33=function(a){const r=_l.apply(this,arguments);if(r&&/^Respect 8/.test(r))return best115()>=V115.act3?withRes115(99,()=>_l.call(this,a)):lvTxt115("B",V115.act3)+" or a headquarters";return r;};}
+/* ❓ HOW: the old numbers on the right scale, the level texts read back */
+function re115(){const N=[...LEGAL_ST,...UNDER_ST].map(s=>s[1].replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).sort((a,b)=>b.length-a.length).join("|");return new RegExp(`(⚖️/☠|⚖️|☠)\\s*Lv\\s*(−?\\d{1,2})\\s+((?:${N})(?:\\s*/\\s*(?:${N}))?)(?:\\s*·\\s*(\\d+)%)?`,"g");}
+let RE115=null;
+function lvBack115(ax,rom,pct){const i=parseInt(String(rom).replace("−","-"),10);if(!isFinite(i)||i<LO115||i>HI115)return null;return floor115(ax,i);}
+function need115(t){t=String(t||"");const out=[];RE115=RE115||re115();t=t.replace(RE115,(m,ic,rom,nm,pct)=>{const ax=ic==="⚖️"?"L":ic==="☠"?"U":"B",E=lvBack115(ax,rom,pct);if(E!=null)out.push({k:ax==="L"?"legal":ax==="U"?"under":"best115",n:Math.round(E)});return " ";});
+	t=t.replace(/\b(Legal|Underworld) reputation (below |above )?([−-]?\d{1,3})\b/gi,(m,a,w,n)=>{if(!w&&/^[−-]/.test(n))return m;out.push({k:/^l/i.test(a)?"legal":"under",n:10*(+n.replace("−","-"))});return " ";});
+	t=t.replace(/\b(Legal|Underworld) name (?:reaches |of )?(?:\()?([−-]?\d[\d,]{1,5})\b/gi,(m,a,n)=>{out.push({k:/^l/i.test(a)?"legal":"under",n:+n.replace(/,/g,"").replace("−","-")});return " ";});return {t,out};}
+{const _p=parse107;parse107=function(t){const {t:rest,out}=need115(t);const N=_p.call(this,rest);out.forEach(x=>{const i=N.findIndex(y=>y.k===x.k);if(i>=0)N.splice(i,1);});return out.concat(N.filter(x=>!out.some(y=>y.k===x.k)));};}
+try{["legal","under"].forEach(k=>{const D=NEED107[k],ax=k==="legal"?"L":"U";D.have=()=>{try{return Math.round(earned115(ax));}catch(e){return 0;}};D.ok=n=>{try{return earned115(ax)>=n;}catch(e){return false;}};D.fmt=v=>lvTxt115(ax,v);});
+	NEED107.best115={ic:"⚖️",n:"Your best name (Legal or Underworld)",have:()=>Math.round(best115()),ok:n=>best115()>=n,fmt:v=>lvTxt115("B",v),where:"the top bar: LEGAL and UNDERWORLD",ways:[].concat(NEED107.legal.ways.slice(0,2),NEED107.under.ways.slice(0,2))};}catch(e){console.warn("v115 how",e);}
+/* the texts on screen: "Underworld name 350" → "☠ Lv II Made Name · 29%"; "Legal reputation 30" (the old −100…100 scale) → its level */
+function txt115(s){if(!s||!/(Legal|Underworld) (name|reputation)/i.test(s))return s;
+	return s.replace(/\b(Legal|Underworld) reputation (below |above )?([−-]?\d{1,3})\b/gi,(m,a,w,n)=>{if(!w&&/^[−-]/.test(n))return m;return (w||"")+lvTxt115(/^l/i.test(a)?"L":"U",10*(+n.replace("−","-")));})
+		.replace(/(?:⚖️\s*|☠\s*)?\b(Legal|Underworld) name (reaches |of )?(\()?([−-]?\d[\d,]{1,5})\b(?!\s*\/)/gi,(m,a,w,p,n)=>{if(/^\+/.test(n))return m;const v=+n.replace(/,/g,"").replace("−","-");if(Math.abs(v)>=1000)return m;return (w||"")+(p||"")+lvTxt115(/^l/i.test(a)?"L":"U",v);});}
+function pass115(root){if(!root)return;try{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/(Legal|Underworld) (name|reputation) (reaches |of |below |above )?\(?[−-]?\d/i.test(n.nodeValue)&&!(n.parentNode&&/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName))?1:3});
+	const L=[];while(w.nextNode())L.push(w.currentNode);L.forEach(n=>{const s=txt115(n.nodeValue);if(s!==n.nodeValue)n.nodeValue=s;});
+	(root.querySelectorAll?root.querySelectorAll("[data-tip],[title]"):[]).forEach(e=>{["data-tip","title"].forEach(a=>{const v=e.getAttribute(a);if(v&&/(Legal|Underworld) (name|reputation)/i.test(v)){const s=txt115(v);if(s!==v)e.setAttribute(a,s);}});});}catch(e){}}
+{let Q=new Set(),R=0;const run=()=>{R=0;const L=[...Q];Q.clear();L.forEach(pass115);};
+	(()=>{if(typeof MutationObserver==="undefined")return;const ob=new MutationObserver(ms=>{ms.forEach(m=>{if(m.type==="characterData"){if(m.target.parentNode)Q.add(m.target.parentNode);}else m.addedNodes.forEach(n=>{if(n.nodeType===1)Q.add(n);else if(n.parentNode)Q.add(n.parentNode);});});if(Q.size&&!R)R=requestAnimationFrame(run);});
+		const go=()=>{const b=document.body;if(b){ob.observe(b,{childList:true,subtree:true,characterData:true});pass115(b);}};if(document.body)go();else addEventListener("DOMContentLoaded",go);})();}
+{const _t=toast;toast=function(t){try{if(typeof t==="string")t=txt115(t);}catch(e){}return _t.apply(this,[t].concat([].slice.call(arguments,1)));};}
+/* the ★ of professionals and lawyers we may meet: one more at Lv 3, 5, 7 and 9 (was one every 120 points) */
+function star115(lv){return lv>=9?5:lv>=7?4:lv>=5?3:lv>=3?2:1;}
+allow41=function(k){let ax="U";try{ax=LEGK41.includes(k)?"L":"U";}catch(e){}return star115(lvOf115(ax).lv);};
+allowL42=function(){return star115(Math.max(lvOf115("L").lv,lvOf115("U").lv-2));};
+/* ---------- 1 + 5. what the player sees: the level, its bar, the way up and the way down ---------- */
+const RULE115=`Your name grows in levels, Lv 0 to Lv 10, like a title. Each level has a bar: ${V115.c0} points to Lv 1, ${V115.c0+V115.cStep} to Lv 2, ${V115.c0+2*V115.cStep} to Lv 3, ${V115.cStep} more for every level after. Fill it and you rise and the bar starts over; let it drop a quarter below its start and you fall back one level, landing at three quarters of the bar below (down to Lv −3). Every lock in the game opens at one whole level. One-time gains — the Path's chapters, quests, contracts, nights out, Mass, choices, jobs, kills — come in through one door: at most ${Math.round(V115.capP*100)}% of the level's bar a month (−${Math.round(V115.negP*100)}% at most); what goes over is shown as cut. The ongoing gains come every day from who holds a seat and what you own: lieutenants, commanders, made men, capos, the High Command, the best hustler of each lieutenant, trap houses, warehouses, labs, farms, researchers (Underworld) and holdings, branch heads and operational managers (Legal). The rows are where your empire pulls you: at most ${V115.drift} points a month, and that pull never makes you fall. [PROPOSED]`;
+function state115(ax){const S=lvOf115(ax),c=cost115(S.lv),fallAt=-V115.fall*c,M=mo115(),cut=Object.values(M.cut[ax]||{}).reduce((a,b)=>a+(b>0?b:0),0);
+	return {S,c,lv:S.lv,bar:S.bar,p:clamp(S.bar/c,0,1),neg:S.bar<0,toRise:S.lv<HI115?Math.max(0,Math.ceil(c-S.bar)):0,toFall:S.lv>LO115?Math.max(0,Math.ceil(S.bar-fallAt)):null,fallAt,got:M.got[ax]||0,lost:M.lost[ax]||0,cut:Math.round(cut*10)/10,
+		day:inc115?inc115(ax).eff:0,cap:cap115(ax),name:lvName115(ax,S.lv),next:S.lv<HI115?"Lv "+rom115(S.lv+1)+" "+lvName115(ax,S.lv+1):"",prev:S.lv>LO115?"Lv "+rom115(S.lv-1)+" "+lvName115(ax,S.lv-1):""};}
+/* the bar itself: gold from the start, red under it; the fall mark */
+function bar115(ax,big){const T=state115(ax),w=T.neg?Math.round(clamp(-T.bar/(V115.fall*T.c),0,1)*100):Math.round(T.p*100);
+	return `<i class="br115${T.neg?" neg":""}${big?" big":""}" data-tip="${esc(T.neg?`Under the start of ${T.name}: ${T.toFall} points before you fall back to ${T.prev}.`:T.lv<HI115?`${Math.round(T.bar)} of ${T.c} points: ${T.toRise} more to reach ${T.next}.`:`The top: ${Math.round(T.bar)} of ${T.c}.`)}"><u style="width:${w}%"></u></i>`;}
+topStage102=function(){let ch=0;[["#sLeg28","L"],["#sUnd28","U"]].forEach(([s,ax])=>{const b=$(s);if(!b)return;const T=state115(ax),key=T.lv+"|"+Math.round(T.bar)+"|"+T.neg;if(b.dataset.k102===key&&b.querySelector(".br115"))return;b.dataset.k102=key;
+	b.classList.add("st102","st115");b.innerHTML=`<em>${esc(T.name)}</em>${bar115(ax)}<small class="${T.neg?"bad":""}">Lv ${rom115(T.lv)} · ${T.neg?T.toFall+" to fall":T.lv<HI115?T.toRise+" to rise":"the top"}</small>`;ch=1;});
+	const I=$("#info47"),w=I?Math.round(I.getBoundingClientRect().width):0;if((ch||w!==LW102)&&(!MAPWIN||window.PAR75)){LW102=w;try{place78();}catch(e){}}};
+/* the hover card: the level and its bar under the title */
+{const _c=card53;card53=function(sc){let h=_c.apply(this,arguments);try{const [s,ax]=String(sc).split("|");if(s==="name"&&(ax==="L"||ax==="U")){const T=state115(ax);
+	h=h.replace(/<span class="big53[^"]*">[\s\S]*?<\/span>\s*<\/div>/,`<span class="big53 ${T.neg?"bad":"ok"}">Lv ${rom115(T.lv)} · ${esc(T.name)}</span></div>
+		<div class="lc115">${bar115(ax,1)}<p>${T.neg?`<b class="bad">${T.toFall} points</b> before you fall back to ${esc(T.prev)}.`:T.lv<HI115?`<b>${Math.round(T.bar)} / ${T.c}</b> · ${T.toRise} more to reach ${esc(T.next)}.`:"The top."} Every day <b>+${num(T.day,2)}</b> from seats and buildings · one-time this month <b>+${Math.round(T.got)}</b> of ${T.cap}${T.cut?` · <span class="bad">${T.cut} cut</span>`:""}.</p></div>`);}}catch(e){}return h;};}
+/* the breakdown: the level cards on top, a 🪜 Levels tab first, the cut, and the rule told as it is now */
+/* what closes if this side falls a level: its own opened locks of the level, and the "either name" ones the other side does not hold */
+function lose115(ax){const S=lvOf115(ax);if(S.lv<=LO115)return [];const E=earned115(ax),O=earned115(ax==="L"?"U":"L"),lo=floor115(ax,S.lv);return opensAt115(ax,S.lv).filter(o=>o[1]>=lo&&(o[0]==="B"?Math.max(E,O)>=o[1]&&O<o[1]:E>=o[1]));}
+function levels115(ax){const T=state115(ax),E=earned115(ax),B=best115(),rows=[];
+	for(let i=HI115;i>=LO115;i--){if(i<0&&i<T.lv&&i!==T.lv-1)continue;const st=stOf115(ax,floor115(ax,i)),cur=i===T.lv,done=i<T.lv,L=opensAt115(ax,i);
+		rows.push(`<div class="lr115${cur?" cur":done?" done":" lock"}${cur&&T.neg?" neg":""}${i<0?" ng115":""}"><b class="rn115">${rom115(i)}</b><div class="ln115"><h4>${esc(st[1])}${cur?` <span class="tg115">YOU ARE HERE</span>`:done?` <span class="tg115 g">✔</span>`:""}</h4>
+			${cur?`<div class="cb115">${bar115(ax,1)}<span>${T.neg?`${T.toFall} points before you fall back to ${esc(T.prev)}`:i<HI115?`${Math.round(T.bar)} / ${T.c} · ${T.toRise} to ${esc(T.next)}`:`${Math.round(T.bar)} / ${T.c}`}</span></div>`:`<span class="cs115">${i<HI115?"the bar: "+num(cost115(i))+" points":"the top"}</span>`}</div>
+			<div class="op115">${L.length?L.map(o=>{const ok=(o[0]==="B"?B:E)>=o[1];return `<span class="oc115 ${ok?"ok":"no"}" data-tip="${esc(lvTxt115(o[0],o[1]))}"${ok?"":` data-hw107="1" data-how107="${esc(lvTxt115(o[0],o[1]))}"`}>${ok?"✔":"🔒"} ${o[2]} ${esc(o[3])}</span>`;}).join(""):`<span class="oc115 e">nothing new: the name itself</span>`}</div></div>`);}
+	const lose=lose115(ax);
+	return `<div class="lv115 c2-115" style="--r115:${Math.ceil(rows.length/2)}">${rows.join("")}</div>${incHtml115?incHtml115(ax):""}<p class="ru115">${T.lv>LO115?`<b>If you fall back to ${esc(T.prev)}:</b> ${lose.length?lose.map(o=>esc(o[3])).join(", ")+" close again.":"nothing that is open now closes."} `:""}${ii(RULE115)}</p>`;}
+{const _f=full53;full53=function(sc){const [s,ax]=String(sc).split("|"),nm=s==="name"&&(ax==="L"||ax==="U");if(nm&&!G.ui.t53)G.ui.t53="lv115";const r=_f.apply(this,arguments);if(!nm)return r;
+	try{const P=$("#modal.on > .pop.r53");if(!P)return r;const T=state115(ax),cutL=Object.entries(mo115().cut[ax]||{}).filter(([,v])=>v);
+		const hd=P.querySelector(".v9sum");if(hd)hd.outerHTML=sum10([card10(IC115[ax],"Level",`Lv ${rom115(T.lv)} · ${esc(T.name)}`),card10("📊","The bar",`${Math.round(T.bar)} / ${T.c}`,T.neg?"bad":""),
+			card10("⏫","To rise",T.lv<HI115?num(T.toRise)+" to "+esc(T.next):"the top"),card10("⏬","To fall back",T.lv>LO115?num(T.toFall)+" to "+esc(T.prev):"the bottom",T.neg?"bad":""),
+			card10("🏛️","Every day",`+${num(T.day,2)}`),card10("📅","One-time this month",`+${Math.round(T.got)} of ${T.cap}${T.lost?" · −"+Math.round(T.lost):""}`),card10("✂️","Over the limit",T.cut?num(T.cut):"nothing",T.cut?"bad":"")]);
+		const tb=P.querySelector(".tbs53");if(tb&&!tb.querySelector('[data-tb53="lv115"]')){tb.insertAdjacentHTML("afterbegin",`<button class="btn ${G.ui.t53==="lv115"?"gold":"ghost"}" data-tb53="lv115">🪜 Levels</button>`);
+			if(G.ui.t53==="lv115")tb.querySelectorAll('[data-tb53]:not([data-tb53="lv115"])').forEach(b=>{b.classList.remove("gold");b.classList.add("ghost");});
+			tb.querySelector('[data-tb53="lv115"]').onclick=()=>{G.ui.t53="lv115";full53(sc);};}
+		const bd=P.querySelector(".bd53");if(bd&&G.ui.t53==="lv115")bd.innerHTML=levels115(ax);
+		if(bd&&G.ui.t53==="why"){const p=bd.querySelector(".ld53");if(p)p.innerHTML=`Where your empire pulls your name: at most ${V115.drift} points a month, and the pull never makes you fall. ${ii(RULE115)}`;}
+		if(bd&&G.ui.t53==="kind"&&cutL.length)bd.insertAdjacentHTML("beforeend",`<h4 class="ct115">✂️ Over this month's limit (${T.cap} on this side)</h4><div class="cl115">${cutL.map(([l,v])=>`<span>${esc(l)} <b class="bad">${v>0?"+":""}${v}</b></span>`).join("")}</div>`);
+		P.dataset.ax115=ax;}catch(e){console.warn("v115 full",e);}return r;};}
+{const _r=repBar;repBar=function(){const h=_r.apply(this,arguments);try{return h.replace(/Reputation is earned slowly:[^"]*?\[PROPOSED\]/,esc(RULE115));}catch(e){return h;}};}
+/* Needs you: the bar is under its start */
+{const _na=needsAll64;needsAll64=function(){const out=_na.apply(this,arguments);try{if(G&&G.v115)["L","U"].forEach(ax=>{const T=state115(ax);if(!T.neg||T.lv<=LO115)return;const hot=T.toFall<=V115.warn,lose=lose115(ax).map(o=>o[3]);
+	out.push({id:"rp115:"+ax,ic:"⬇️",lv:hot?"hot":"wat",u:hot?90:74,t:`Your ${AX115[ax]} name is slipping`,s:`${T.toFall} points before you fall back to ${T.prev}.${lose.length?" Falling closes "+lose.slice(0,3).join(", ")+".":""} The way back up: ❓ HOW.`,go:["rp115",ax]});});out.sort((a,b)=>b.u-a.u);}catch(e){}return out;};
+	const _go=go64;go64=function(x){if(x&&x.go&&x.go[0]==="rp115"){$("#modal").classList.remove("on");G.ui.t53="lv115";return full53("name|"+x.go[1]);}return _go.apply(this,arguments);};}
+/* the Path's seal pays the name (rew59 above), once a chapter, through the same door */
+/* old saves and new games */
+/* (not in newState: upgrade fills a save's missing fields from newState, and a fresh Lv 0 there would hide the save's own name; v115Fix builds it on first use) */
+{const _u=upgrade;upgrade=function(o){const r=_u.apply(this,arguments);try{const t=r&&typeof r==="object"&&r.t!=null?r:o;if(t)v115Fix(t);}catch(e){console.warn("v115 upgrade",e);}return r;};}
+{const _d=dayTick;dayTick=function(day){try{if(G&&!MAPWIN)v115Fix();}catch(e){}return _d.apply(this,arguments);};}
+TUTOR["main|Your name in levels"]="Legal and Underworld are names that grow in levels, Lv 0 to Lv 10, like a title.\nEach level has a bar: 100 points to Lv 1, 250 to Lv 2, 400 to Lv 3, 150 more every level; it starts over at each level. Let it drop a quarter below its start and you fall back one.\nEvery day your seats and buildings add a little: a lieutenant or a commander +0.25, a made man or a capo +0.5, the High Command +0.75, the best hustler of each lieutenant +0.25, a trap house +0.25, a lab or a farm +0.5 to +1; on the Legal side a holding +0.75, a branch head +0.5, an operational manager +0.25.\nOne-time gains (the Path, quests, contracts, nights out) are small, with a limit a month; what goes over shows as cut.\nEvery lock says the level it needs (☠ Lv 5 Made Name), and ❓ HOW shows how far you are.\nClick LEGAL or UNDERWORLD in the top bar: 🪜 Levels lists what each level opens and what pays you every day.";
+/* ---------- the ongoing gains (the owner, Session 59): who holds a seat and what you own adds a little to the name every day ----------
+   "some things are stackable but for a reason, others are one time": a capo is also a made man and gets both; a specialist hired is a one-time +3.
+   Underworld: lieutenants, commanders, made men, capos, the High Command and the city crowns, the best hustler of each lieutenant this month (the gold box in
+   The Flow), trap houses, warehouses, labs and farms by size, researchers. Legal: holdings founded, branch heads, operational managers.
+   A day's total above V115.dayFull counts half (a big empire still climbs, but not in weeks). [PROPOSED] */
+Object.assign(V115,{inc:{lt:.25,cmd:.25,made:.5,capo:.5,hc:.75,hust:.25,res:.25,hold:.75,head:.5,mgr:.25,
+	trap:{S:.25,M:.35,L:.5},wh:{S:.25,M:.35,L:.5},lab:{S:.5,M:.75,L:1},farm:{S:.5,M:.75,L:1}},dayFull:4,dayHalf:.5,spec:3});
+/* the best hustler of each lieutenant: the crew that sold the most last month among the sets he runs */
+let GD115=null;
+function gold115(){const k=Math.floor((G&&G.t||0)/30)+"|"+((G.sc24&&G.sc24.crews)||[]).length+"|"+Object.keys((G.v37&&G.v37.lt)||{}).length;if(GD115&&GD115.k===k)return GD115.s;
+	const best={},own=new Map((G.own||[]).map(o=>[o.id,o]));((G.sc24&&G.sc24.crews)||[]).forEach(c=>{const o=own.get(c.trap);if(!o)return;let lt="";try{lt=ltOf37(o);}catch(e){}if(!lt)return;
+		const e=c.lm28!=null?c.lm28:0;if(e<=0)return;if(!best[lt]||e>best[lt].e)best[lt]={id:c.id,e,lt};});
+	const s=new Set(Object.values(best).map(b=>b.id));s.by=best;GD115={k,s};return s;}
+function sz115(o){try{const S=SPECS.find(x=>x.id===o.spec);return (S&&S.s)||"S";}catch(e){return "S";}}
+let IC115C=null;
+function inc115(ax){const key=Math.floor(G.t)+"|"+(G.own||[]).length+"|"+(G.crew||[]).length+"|"+Object.keys(G.made||{}).length+"|"+((G.v43c&&G.v43c.capo)||[]).length+"|"+JSON.stringify((G.v37&&G.v37.lt)||{}).length+"|"+Object.keys(G.hc||{}).length+"|"+JSON.stringify((G.v35&&G.v35.br)||{}).length;
+	if(!IC115C||IC115C.k!==key)IC115C={k:key};if(IC115C[ax])return IC115C[ax];const I=V115.inc,rows=[],add=(ic,t,n,each,why)=>{if(n>0)rows.push({ic,t,n,each,v:Math.round(n*each*100)/100,why});};
+	try{if(ax==="U"){const ok=n=>{try{return rk22ok(n);}catch(e){return false;}};
+		let lts=0;try{lts=ltHave43c().size;}catch(e){}add("🎖️","Lieutenants",lts,I.lt,"each lieutenant who runs sets");
+		let cities=[];try{cities=cities43c();}catch(e){}
+		const cmds=new Set(cities.map(c=>{try{return cmd43c(c);}catch(e){return "";}}).filter(Boolean));add("⭐","Commanders",cmds.size,I.cmd,"a commander a city");
+		const made=Object.keys(G.made||{}).filter(n=>G.made[n]&&ok(n));add("🌹","Made men",made.length,I.made,"each made man");
+		let cp=0;try{cp=capos43c().length;}catch(e){}add("🎩","Capos",cp,I.capo,"on top of his made man's share");
+		const top=new Set([...Object.values(G.hc||{}).filter(n=>typeof n==="string"&&ok(n)),...cities.map(c=>{try{return crown43c(c);}catch(e){return "";}}).filter(Boolean)]);add("👑","High Command and city crowns",top.size,I.hc,"the seats at the top");
+		add("💊","Best hustler of each lieutenant",gold115().size,I.hust,"the gold box in The Flow, for the month");
+		["trap","wh","lab","farm"].forEach(k=>{const by={S:0,M:0,L:0};(G.own||[]).forEach(o=>{if(o.k!==k)return;let r=true;try{r=v10Ready(o);}catch(e){}if(r)by[sz115(o)]++;});
+			const nm={trap:"Trap houses",wh:"Warehouses",lab:"Labs",farm:"Farms"}[k],ic={trap:"🏚️",wh:"🏭",lab:"🧪",farm:"🌿"}[k];["S","M","L"].forEach(z=>add(ic,nm+" ("+{S:"small",M:"medium",L:"large"}[z]+")",by[z],I[k][z],""));});
+		let rs=0;try{(G.own||[]).forEach(o=>{if(o.k==="lab"&&o.lc56Mode==="research")rs+=lc56People(o).length;});}catch(e){}add("🔬","Researchers",rs,I.res,"people at work in a research lab");}
+	else{let hs=0,he=0,mg=0;try{hs=Object.keys((G.v35&&G.v35.hd)||{}).filter(h=>signed35(h)).length;}catch(e){}
+		try{Object.values((G.v35&&G.v35.br)||{}).forEach(b=>{if(b&&b.head)he++;if(b&&b.mgr)mg++;});}catch(e){}
+		add("🏛️","Holdings founded",hs,I.hold,"each holding signed and running");add("🏢","Branch heads",he,I.head,"a Head of each branch");add("🗂️","Operational managers",mg,I.mgr,"a manager of each branch");}}catch(e){console.warn("v115 inc",e);}
+	const tot=Math.round(rows.reduce((s,r)=>s+r.v,0)*100)/100,eff=Math.round((tot<=V115.dayFull?tot:V115.dayFull+(tot-V115.dayFull)*V115.dayHalf)*100)/100;
+	return IC115C[ax]={rows,tot,eff};}
+function incHtml115(ax){const I=inc115(ax);return `<h4 class="ct115">🏛️ Every day · +${num(I.eff,2)} a day${I.eff<I.tot?` <span class="small">(${num(I.tot,2)} — above ${V115.dayFull} a day counts half)</span>`:""} ${ii("Seats held and buildings owned add to the name every day, on top of the one-time gains. A capo is a made man too and gets both. A day's total above "+V115.dayFull+" counts half. [PROPOSED]")}</h4>
+	<div class="cl115 in115">${I.rows.length?I.rows.map(r=>`<span data-tip="${esc(r.why||"")}">${r.ic} ${esc(r.t)} ${r.n} × ${num(r.each,2)} = <b class="ok">+${num(r.v,2)}</b></span>`).join(""):`<span>Nothing yet — ${ax==="U"?"a lieutenant, a trap house or a made man starts it":"a holding founded or a branch head starts it"}.</span>`}</div>`;}
+/* the day: the ongoing gains go straight onto the bar (not under the one-time limit); one line in the ledger at the month's end */
+function daily115(){if(!G||!G.v115||(typeof DRY112!=="undefined"&&DRY112))return;const V=v115Fix(),M=mo115();M.on=M.on||{L:0,U:0};
+	["L","U"].forEach(ax=>{const e=inc115(ax).eff;if(e>0){apply115(ax,e);M.on[ax]=Math.round((M.on[ax]+e)*100)/100;}});
+	/* a specialist hired: once, +3 */
+	try{const here=sp46().filter(s=>(spSt46(s.id)||{}).st==="here").map(s=>s.id);if(!V.sp){V.sp={};here.forEach(id=>V.sp[id]=1);}
+		here.forEach(id=>{if(V.sp[id])return;V.sp[id]=1;pipe115("U",V115.spec,"🧳 A specialist hired");});}catch(e){}}
+/* the month closes: the month's ongoing gains as one ledger line */
+{const _m=mo115;mo115=function(){const V=v115Fix(),old=V.mo;const M=_m.apply(this,arguments);try{if(old&&M!==old&&old.on&&G.v53&&!(typeof DRY112!=="undefined"&&DRY112))["L","U"].forEach(ax=>{if(old.on[ax])add53(ax,old.on[ax],"🏛️ Seats & buildings (the month)");});
+	if(old&&M!==old&&V.hist[0]&&V.hist[0].k===old.k)V.hist[0].on=old.on||{L:0,U:0};}catch(e){}return M;};}
+{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);try{if(!MAPWIN)daily115();}catch(e){console.warn("v115 day",e);}return r;};}
+/* The Flow: the best hustler of each lieutenant is the gold box for the month */
+{const _f=flowRow37;flowRow37=function(o,crews,tops,cmd){let h=_f.call(this,o,crews,gold115(),cmd);try{const lt=ltOf37(o);
+	h=h.replace(/<div class="sfb29 crew top /g,`<div data-tip="${esc("👑 The best hustler of the month"+(lt?" under "+short22(lt):"")+" — the gold box until the 1st, +"+V115.inc.hust+" Underworld a day.")}" class="sfb29 crew top gd115 `);}catch(e){}return h;};}
+/* the story receipt (v112) compares snapshots: read the name as progress on the bar, never as the level's floor.
+   A dry run's copy keeps a plain number that the choice changes; the difference from its own floor is added. */
+function prog115(S){if(!S)return 0;let q=+S.bar||0;for(let i=0;i<S.lv;i++)q+=cost115(i);for(let i=S.lv;i<0;i++)q-=cost115(i);return q;}
+function base115(S){return S?EF115[clamp(S.lv|0,LO115,HI115)]+((S.lv|0)===HI115?clamp(S.bar/cost115(HI115),0,1)*100:0):0;}
+{const _s=snap112;snap112=function(g){const r=_s.apply(this,arguments);try{if(g&&g.v115&&g.rep23)["L","U"].forEach(ax=>{const S=g.v115[ax];if(S)r[ax]=Math.round((prog115(S)+((+g.rep23[ax]||0)-base115(S)))*10)/10;});}catch(e){}return r;};}
+/* ---------- popups part 3: the money, missions and organisation files in the person-page frame (v114's file114) ----------
+   Each kind is one SPEC114 row: the picture (a face for a person, the night scene with an emblem for a thing), two rings, the numbers, the content, and the
+   actions as large buttons in the rail. gen115 does the common work: the body's first summary row becomes the numbers, the foot's action buttons the rail. */
+function title115(P){const h=P.querySelector(":scope > .head h3, :scope > .head h2, :scope > .hd62 h3, :scope > .hd62 h2, :scope > h2, :scope > h3");if(!h)return "";const c=h.cloneNode(true);c.querySelectorAll(".kk111,.k62,small,.ii,i.ii,button,.tag").forEach(x=>x.remove());return c.textContent.replace(/\s+/g," ").trim();}
+function who115(t){t=String(t||"").replace(/\s*[·(].*$/,"").replace(/\?\s*$/,"");const m=t.match(/—\s*(.+)$/)||t.match(/^(?:Scout|Watch|Squeeze|Get rid of|Kill|Abduct)[:\s]+(.+)$/i)||t.match(/^(.+?)\s+asks$/i);return (m?m[1]:t).replace(/[“”"]/g,"").trim();}
+function ico115(P){const h=P.querySelector(":scope > .head, :scope > .hd62");const m=((h&&h.textContent)||"").match(/\p{Extended_Pictographic}/u);return m?m[0]:"📄";}
+/* a number next to its label anywhere in the popup: the smallest element whose text holds both */
+function lab115(P,re){let best=null;P.querySelectorAll("*").forEach(e=>{if(e.closest(".foot,.ft62,.rl114,.head,.hd62,svg")||e.children.length>6)return;const t=e.textContent.replace(/\s+/g," ").trim();if(t.length>90||!re.test(t))return;
+	const rest=t.replace(re,"#").split("#").pop(),m=(rest.match(/[−-]?\$?[\d,]+(?:\.\d+)?\s*%?/)||t.match(/[−-]?\$?[\d,]+(?:\.\d+)?\s*%?/));if(!m)return;if(!best||t.length<best.l)best={l:t.length,v:+m[0].replace(/[$,%\s]/g,"").replace("−","-"),pc:/%/.test(m[0])};});return best;}
+function ringOf115(P,re,lab,col,max){const x=lab115(P,re);if(!x||!isFinite(x.v))return null;const p=x.pc?x.v:clamp(100*x.v/(max||100),0,100);return [clamp(p,0,100),x.pc?Math.round(x.v)+"%":num(x.v),lab,col];}
+function body115(P){return P.querySelector(":scope > .lines, :scope > .bd62, :scope > .lines.ladder, :scope > .bd53");}
+function isSum115(e){if(!e||!e.children)return false;if(e.matches(".v9sum,.tb36,.sum,.kv,.bx41,.sm115"))return true;const k=[...e.children];return k.length>=3&&k.length<=8&&k.every(c=>c.textContent.trim().length<48&&c.children.length<=4);}
+const PLAIN115=/^(close|cancel|later|back|◀\s*back|not now|deny)$/i;
+function gen115(P,o){o=o||{};const B=o.body||body115(P);const kids=B?[...B.children].filter(x=>!x.matches(".cr62")):[];const nums=o.nums!==undefined?o.nums:(isSum115(kids[0])?kids.shift():null);
+	const rail=rail114(foot114(P).filter(b=>!PLAIN115.test(b.textContent.trim())&&!b.matches(".x62,.x111")),b=>o.gold?o.gold.test(b.textContent):b.matches(".g111,.buy.g,.gold")).map(r=>Object.assign(r,{s:(o.sub&&o.sub(r.b))||""}));
+	return {pic:o.pic,rings:(o.rings||[]).filter(Boolean),facts:o.facts||null,nums,main:o.main||kids,panels:o.panels||[],rail:(o.rail||[]).concat(rail),extra:o.extra||[]};}
+const RG115={g:RG114[0],gr:RG114[1],o:RG114[2],r:RG114[3]};
+const ORGC115={gang:"#5e1a17",broker:"#3a2a12",syn:"#1f3a26",biker:"#2a2a2a"};
+Object.assign(SPEC114,{
+	/* money & law */
+	ledger(P){const tot=(G.dirty||0)+(clean()||0),d=dateOf(Math.floor(G.t)).d;
+		return gen115(P,{pic:svg114("📒","#3a2a12","The Ledger"),rings:[[tot?100*G.dirty/tot:0,tot?Math.round(100*G.dirty/tot)+"%":"—","DIRTY OF ALL",RG115.r],[Math.min(100,d/30*100),"day "+d,"THE MONTH",RG115.g]],
+			nums:q114(P,".tb36"),body:q114(P,":scope > .lines"),sub:b=>/books/i.test(b.textContent)?"the year, month by month":""});},
+	deal(P,[id]){let o=null;try{o=(G.v36.off||[]).find(x=>x.id===id)||(G.v36.ord||[]).find(x=>x.id===id);}catch(e){}let rel=null;try{rel=o&&o.org!=null?Math.round(rel82(o.org)):null;}catch(e){}
+		return gen115(P,{pic:svg114(ico115(P),"#22344a",(title115(P).match(/(?:from|to)\s+(.+)$/i)||[,"The deal"])[1]),rings:[rel!=null?[(rel+100)/2,(rel>0?"+":"")+Math.round(rel),"RELATION",rel>=0?RG115.gr:RG115.r]:null,ringOf115(P,/they say yes|chance/i,"THEY SAY YES",RG115.g)],
+			gold:/propose/i,sub:b=>/propose/i.test(b.textContent)?"your price, kilos and term":/take their/i.test(b.textContent)?"sign at their price":/decline/i.test(b.textContent)?"walk away":/file/i.test(b.textContent)?"who they are":""});},
+	number(P,[k]){const ic=ico115(P),tot=(G.dirty||0)+(clean()||0);const ring=k==="heat"?[Math.min(100,G.heatSelf||0),Math.round(G.heatSelf||0),"HEAT ON LUIS",RG115.r]:k==="ppl"?[Math.min(100,(G.crew||[]).length),String((G.crew||[]).length),"PEOPLE",RG115.gr]:[tot?100*(k==="clean"?clean():G.dirty)/tot:0,tot?Math.round(100*(k==="clean"?clean():G.dirty)/tot)+"%":"—","OF ALL CASH",k==="clean"?RG115.gr:RG115.r];
+		return gen115(P,{pic:svg114(ic,k==="clean"?"#2f3f26":k==="heat"?"#5e1a17":"#3a2a12",title115(P).split("—")[0].trim()),rings:[ring,ringOf115(P,/this month/i,"THIS MONTH",RG115.g,Math.max(1,tot/10))],sub:b=>/books/i.test(b.textContent)?"the year, month by month":/launder/i.test(b.textContent)?"wash the dirty money":""});},
+	rep(P,[sc]){if(sc?!String(sc).startsWith("name|"):!P.dataset.ax115)return null;const ax=sc?String(sc).split("|")[1]:P.dataset.ax115;if(ax!=="L"&&ax!=="U")return null;const T=state115(ax),M=mo115();
+		const tabs=qa114(P,".tbs53 button");tabs.forEach(b=>{if(b.classList.contains("gold"))b.classList.add("on");});
+		return {pic:svg114(IC115[ax],ax==="L"?"#22344a":"#5e1a17",T.name),rings:[[T.neg?0:T.p*100,"Lv "+rom115(T.lv),T.neg?"UNDER THE START":"THE BAR",T.neg?RG115.r:RG115.g],[Math.min(100,100*T.got/T.cap),"+"+num(T.day,2),"A DAY · +"+Math.round(T.got)+" / "+T.cap+" ONE-TIME",T.got>=T.cap?RG115.o:RG115.gr]],
+			nums:q114(P,".v9sum"),main:[q114(P,".bd53")],rail:tabs.map(b=>({b,g:0,s:{lv115:"what each level opens",kind:"what added and what took",all:"every entry, newest first",why:"where your empire pulls you",pl:"your name by place"}[b.dataset.tb53]||""})),
+			extra:[{ic:ax==="L"?"☠":"⚖️",t:ax==="L"?"The Underworld name":"The Legal name",s:"the other side",fn:()=>full53("name|"+(ax==="L"?"U":"L"))}]};},
+	bm(P){const n=who115(title115(P));return gen115(P,{pic:face114(n),rings:[ringOf115(P,/chance/i,"CHANCE",RG115.gr),ringOf115(P,/material/i,"MATERIAL",RG115.g,10)],
+		sub:b=>/dig/i.test(b.textContent)?"a search for more":/frame/i.test(b.textContent)?"put him behind bars":/blackmail/i.test(b.textContent)?"the envelope instead":""});},
+	frame(P){const n=who115(title115(P));return gen115(P,{pic:face114(n),rings:[ringOf115(P,/chance|odds/i,"CHANCE",RG115.gr),ringOf115(P,/material/i,"MATERIAL",RG115.g,10)],sub:b=>/blackmail/i.test(b.textContent)?"the envelope instead":""});},
+	search(P){const t=(q114(P,".lines")||P).textContent,m=t.match(/🎯\s*([^·\n]+?)\s*·/);return gen115(P,{pic:m?face114(m[1].trim()):svg114("🔎","#22344a","A search"),rings:[ringOf115(P,/quality|chance/i,"CHANCE",RG115.gr)]});},
+	risk(P){const r=lab115(P,/risk/i);return gen115(P,{pic:svg114("🚨","#5e1a17",title115(P).split("·")[0]),rings:[r?[clamp(r.v*10,0,100),String(r.v),"RISK",r.v>=6?RG115.r:r.v>=3?RG115.o:RG115.gr]:null,ringOf115(P,/heat/i,"HEAT",RG115.r)]});},
+	board(P){return gen115(P,{pic:svg114("🧷","#3a2a12","The evidence"),rings:[ringOf115(P,/proof/i,"PROOF",RG115.r),ringOf115(P,/witness/i,"WITNESSES",RG115.o,10)]});},
+	raid(P){return gen115(P,{pic:svg114("📣","#5e1a17","A raid coming"),rings:[ringOf115(P,/product kept/i,"PRODUCT KEPT",RG115.gr),ringOf115(P,/cash kept/i,"CASH KEPT",RG115.g)]});},
+	intg(P){const n=who115(title115(P));return gen115(P,{pic:face114(n),rings:[ringOf115(P,/heat/i,"HEAT",RG115.r),ringOf115(P,/day\s/i,"DAYS HELD",RG115.g,60)],gold:/close the door/i});},
+	fall(P){return gen115(P,{pic:svg114("🙋","#3a2a12","The fall guy"),rings:[ringOf115(P,/sentence|years/i,"YEARS",RG115.o,20)],gold:/takes it/i});},
+	/* missions & jobs */
+	contract(P,[id]){let j=null,K=null;try{j=G.v27.off.find(x=>x.id===id);K=j&&JK27[j.k];}catch(e){}const mt=q114(P,".meter span"),r=mt?parseInt(mt.textContent):null,tm=qa114(P,"[data-jn27]:checked").length;
+		return gen115(P,{pic:svg114(ico115(P),"#22344a",title115(P)),rings:[r!=null&&isFinite(r)?[r,r+"%","RISK",r<30?RG115.gr:r<55?RG115.o:RG115.r]:null,K?[Math.min(100,100*tm/K.max),tm+"/"+K.min+(K.max>K.min?"–"+K.max:""),"THE TEAM",tm>=K.min?RG115.gr:RG115.o]:null],gold:/send/i,sub:b=>/send/i.test(b.textContent)?"the team goes now":/turn it down/i.test(b.textContent)?"the offer goes away":""});},
+	conq(P){const m=title115(P).match(/(\d)\s*\/\s*5/)||(P.textContent.match(/(\d)\s*\/\s*5\s*STEPS/i)||[]);const s=m&&m[1]!=null?+m[1]:null;
+		return gen115(P,{pic:svg114("🏛️","#3a2a12",who115(title115(P))||"Conquest"),rings:[s!=null?[s/5*100,s+"/5","CONQUEST",RG115.g]:null],sub:b=>/map/i.test(b.textContent)?"where it stands":""});},
+	corner(P){const seats=qa114(P,".ncg25 > *"),full=seats.filter(x=>!/pick|choose|nobody|empty|—\s*$/i.test(x.textContent)).length;
+		return gen115(P,{pic:svg114("💊","#5e1a17",(title115(P).split("—")[1]||"A corner").trim()),rings:[seats.length?[100*full/seats.length,full+"/"+seats.length,"SEATS",RG115.g]:null],nums:null,gold:/open the corner/i,sub:()=>"the crew starts selling"});},
+	hit(P){const n=who115(title115(P));return gen115(P,{pic:face114(n),rings:[ringOf115(P,/chance/i,"CHANCE",RG115.gr)],gold:/pick the team/i});},
+	op(P){const n=who115(title115(P));return gen115(P,{pic:face114(n),rings:[ringOf115(P,/chance|risk/i,"CHANCE",RG115.gr)],gold:/send/i});},
+	body(P,[bid]){const n=who115(title115(P));let b=null;try{b=C17().bodies.find(x=>x.id===bid);}catch(e){}
+		/* the ways we cannot use yet go behind a rail button, so the list fits one view */
+		const T=q114(P,"table.d17"),lk=T?qa114(T,"tr.lk"):[];let L=null;if(lk.length){L=document.createElement("table");L.className="d17 lk115";const tb=document.createElement("tbody");lk.forEach(r=>tb.appendChild(r));L.appendChild(tb);}
+		const fs=qa114(P,"table.d17 tr:not(.lk) td:nth-child(4) span").map(x=>parseInt(x.textContent.replace(/^found\s*·\s*/,""))).filter(isFinite),lo=fs.length?Math.min(...fs):null,w=b?Math.floor(G.t)-b.since:null;
+		return gen115(P,{pic:face114(n),rings:[lo!=null?[100-lo,lo+"%","FOUND AT BEST",lo<=10?RG115.gr:lo<30?RG115.o:RG115.r]:null,w!=null?[Math.min(100,w*3),w+" d","WAITING",w<3?RG115.gr:w<10?RG115.o:RG115.r]:null],
+			panels:L?[{k:"lk",ic:"🗝️",t:"Not open yet ("+lk.length+")",s:"the ways that need something first",n:L}]:[]});},
+	/* organisations */
+	org(P,[id]){let O=null;try{O=org34o(id);}catch(e){}const K=O&&KIND34[O.kind]||["🦾","Organisation"],rel=ringOf115(P,/relation/i,"RELATION",RG115.gr),tier=(P.textContent.match(/tier\s*(\d)/i)||[])[1];
+		if(rel){const v=lab115(P,/relation/i).v;rel[0]=(v+100)/2;rel[1]=(v>0?"+":"")+v;rel[3]=v>=0?RG115.gr:RG115.r;}
+		return gen115(P,{pic:svg114(ico115(P),ORGC115[O&&O.kind]||"#3a2a12",K[1]),rings:[rel,tier?[tier/5*100,"⚡".repeat(+tier),"POWER TIER",RG115.o]:null],gold:/sit-down|tribute/i,
+			sub:b=>/sit-down/i.test(b.textContent)?"a table, a talk":/tribute/i.test(b.textContent)?"money buys a warmer word":/map/i.test(b.textContent)?"where they stand":/street war/i.test(b.textContent)?"the fight for the streets":/deal book/i.test(b.textContent)?"what we buy and sell":/crews/i.test(b.textContent)?"their crews on the street":/kingpins|motor clubs|the table/i.test(b.textContent)?"the meeting room":""});},
+	office(P){P.classList.add("cp115");const T=[...P.querySelectorAll("table")].sort((a,b)=>b.rows.length-a.rows.length)[0];if(T&&T.rows.length>16)split114(T,2);
+		qa114(P,"td .pill,td .small,td button").forEach(x=>{if(!x.dataset.tip&&x.textContent.trim().length>24)x.dataset.tip=x.textContent.trim();});
+		return gen115(P,{pic:svg114(ico115(P),"#22344a",((P.querySelector(":scope > .head .small, :scope > .head p")||{}).textContent||"An office").split("·")[0].trim()),rings:[ringOf115(P,/on your payroll/i,"ON THE PAYROLL",RG115.gr,Math.max(1,(lab115(P,/seats/i)||{v:1}).v))]});},
+	blood(P){const n=who115(title115(P));return gen115(P,{pic:face114(n),rings:[ringOf115(P,/chance/i,"CHANCE",RG115.r)],gold:/council/i,sub:b=>/council/i.test(b.textContent)?"let the High Command judge":""});},
+	council(P){const n=who115(title115(P));return gen115(P,{pic:face114(n),rings:[ringOf115(P,/guilty|votes?/i,"VOTES",RG115.r,12)]});},
+	ck(P){const n=who115(title115(P));return gen115(P,{pic:face114(n),rings:[ringOf115(P,/loyalty/i,"LOYALTY",RG115.gr)]});},
+	creq(P){return gen115(P,{pic:svg114("🗳️","#3a2a12","The Council asks"),rings:[],gold:/approve/i,sub:b=>/approve/i.test(b.textContent)?"let them do it":/scout/i.test(b.textContent)?"look first":/burn/i.test(b.textContent)?"no loot, longer out":""});},
+});
+KIND114.push(["ledger",".lg36"],["deal",".ds36"],["number",".f67"],["rep",".r53"],["frame",".fr41"],["bm",".bm41:not(.fr41)"],["search",".sr41"],["board",".bd42"],["raid",".rd42"],["intg",".in46"],["fall",".fg18"],
+	["contract",".jb27"],["conq",".cq79p"],["corner",".nc25"],["hit",".hit25"],["op",".op17"],["body",".disp17"],["office",".off34"],["blood",".bl46"],["council",".cl46"],["ck",".ck46"],["creq",".council20"]);
+KICK111.unshift([".k114-rep","Your name · the breakdown"],[".k114-ledger","The money · the ledger"],[".k114-deal","The Plug · a deal"],[".k114-org","The underworld · a file"],[".k114-office","The law · an office"]);
+{const W=(k,f)=>function(){const r=f.apply(this,arguments);try{tag114(k,[...arguments]);}catch(e){console.warn("v115",e);}return r;};
+	ledger36=W("ledger",ledger36);sheet82=W("deal",sheet82);full67=W("number",full67);full53=W("rep",full53);bmPop41=W("bm",bmPop41);relPop41=W("bm",relPop41);frPop41=W("frame",frPop41);srchPop41=W("search",srchPop41);
+	riskPop62=W("risk",riskPop62);board42=W("board",board42);coverPop42=W("raid",coverPop42);intPop46=W("intg",intPop46);fgModal18=W("fall",fgModal18);jPick27=W("contract",jPick27);crewOpen25=W("corner",crewOpen25);
+	hit25=W("hit",hit25);opModal17=W("op",opModal17);dispModal17=W("body",dispModal17);org34=W("org",org34);offRole34=W("office",offRole34);blood46=W("blood",blood46);council46=W("council",council46);ckPop46=W("ck",ckPop46);chargePop46=W("ck",chargePop46);rqMeeting=W("creq",rqMeeting);}
+/* ===== end v115 ===== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -36823,6 +37142,54 @@ body.rm103 #modal .pop.fl114 .bt114.g114,body.rm103 .ov114{animation:none!import
 #modal .co114 .of62 .rk62s,#modal .co114 .of62 .pl62,#modal .co114 .of62 .gt62{display:none}
 #modal .co114 .ag62{padding:8px 10px;margin-top:10px}#modal .co114 .ag62 .agh62{break-after:avoid}
 /* end v114 css */
+/* v115: the name in levels, popups part 3 */
+#top .stat.rep28 b.st115 .br115{display:block;width:100%;min-width:90px;height:5px;border-radius:2px;background:#3a2a22;overflow:hidden;position:relative}
+.br115{display:block;height:6px;border-radius:3px;background:#3a2a22;overflow:hidden;position:relative}
+.br115.big{height:10px;border-radius:5px;margin:4px 0}
+.br115 u{display:block;height:100%;background:linear-gradient(90deg,#9a7a3a,#e8cf86);text-decoration:none}
+.br115.neg u{background:linear-gradient(90deg,#8e1f1a,#e0574a)}
+#top .stat.rep28 b.st115 small.bad{color:#e0574a}
+.lc115{margin:6px 0 8px}.lc115 p{margin:4px 0 0;font-size:13px;line-height:1.35}
+.lv115{display:flex;flex-direction:column;gap:6px}
+.lr115{display:grid;grid-template-columns:46px minmax(240px,1fr) 1.6fr;gap:12px;align-items:center;padding:8px 12px;border:1px solid rgba(226,194,113,.22);border-radius:8px;background:rgba(0,0,0,.18)}
+.lr115.cur{border-color:#e2c271;background:rgba(226,194,113,.1);box-shadow:0 0 0 1px rgba(226,194,113,.35) inset}
+.lr115.cur.neg{border-color:#e0574a;background:rgba(224,87,74,.1)}
+.lr115.lock{opacity:.78}
+.lr115 .rn115{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:2px solid #e2c271;font:700 15px Georgia,serif;color:#f3e6c8;background:#4a1014}
+.lr115.done .rn115{background:#2f4a2a}.lr115.lock .rn115{background:#241a16;border-color:#7a6a4a}
+.lr115 h4{margin:0;font:700 16px Georgia,serif;color:#f3e6c8}.lr115 small{font-size:13px;opacity:.85}
+.tg115{font:700 11px var(--mono,monospace);letter-spacing:1px;padding:1px 6px;border-radius:3px;background:#e2c271;color:#2a1a10;margin-left:6px}.tg115.g{background:#6fbf8a}
+.cb115{margin-top:4px}.cb115 span{font-size:13px}.cs115{font-size:13px;opacity:.8}
+.op115{display:flex;flex-wrap:wrap;gap:5px}
+.oc115{font-size:13px;padding:2px 8px;border-radius:12px;border:1px solid rgba(226,194,113,.3);white-space:nowrap}
+.oc115.ok{border-color:#6fbf8a;color:#bfe8c9}.oc115.no{opacity:.85}.oc115.e{opacity:.6;font-style:italic}
+.ru115{margin:8px 0 0;font-size:14px}
+.ct115{margin:10px 0 4px}.cl115{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
+/* popups part 3 */
+.fl114.disp17 .buy,.fl114 table.d17 .buy{white-space:nowrap}
+table.d17.lk115{width:100%}table.d17.lk115 td{padding:5px 8px;vertical-align:middle}
+.fl114.jb27 .jbt27:empty{display:none}
+.fl114.cp115 table td,.fl114.cp115 table th{padding:3px 6px;white-space:nowrap;line-height:1.2}
+.fl114.cp115 table td .pill,.fl114.cp115 table td button,.fl114.cp115 table td .small{max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;vertical-align:middle;font-size:13px;padding:2px 7px}
+.fl114.cp115 .sp114{gap:14px}
+.fl114.cp115 .g114{grid-template-columns:300px minmax(0,1fr) auto}
+.fl114.cp115 .rl114:empty{display:none}
+.fl114.cp115 table td{max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.fl114.cp115 table td a,.fl114.cp115 table td b{white-space:nowrap}
+.fl114.cp115 .sp114{display:grid;grid-template-columns:repeat(var(--n114,2),minmax(0,1fr))}
+.fl114.cp115 .sp114>table{table-layout:fixed;width:100%;min-width:0}
+/* the ongoing gains, the gold box in The Flow */
+.sfb29.crew.gd115{background:linear-gradient(135deg,#f4d77a,#c99a2e 55%,#8a6418)!important;color:#2a1a06!important;border-color:#ffe9a8!important;box-shadow:0 0 14px rgba(244,215,122,.55)}
+.sfb29.crew.gd115 b,.sfb29.crew.gd115 .small{color:#2a1a06!important}
+.lr115.ng115{opacity:.75}
+.cl115.in115 span{padding:2px 8px;border:1px solid rgba(226,194,113,.25);border-radius:10px}
+/* the levels in two columns (the breakdown fits 1294) */
+.lv115.c2-115{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(var(--r115),auto);gap:6px 12px}
+.lv115.c2-115 .lr115{grid-template-columns:40px 1fr;gap:4px 10px;padding:6px 10px}
+.lv115.c2-115 .lr115 .rn115{width:36px;height:36px;grid-row:span 2}
+.lv115.c2-115 .op115{grid-column:2}
+.oc115.no[data-how107]{cursor:pointer}.oc115.no[data-how107]:hover{border-color:#e2c271;opacity:1}
+/* end v115 css */
 
 
 </style>

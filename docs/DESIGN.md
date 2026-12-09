@@ -1067,3 +1067,13 @@ Four sub-tabs: Streets (one district at a time) · Who's Who (one roster) · Rel
 - **The HQ** keeps its three columns; three rings under its picture (defence, attack, cover). **The trust document** reads as a broadsheet: three columns, the title and the signatures across.
 - **No popup scrolls inside:** a long list goes into 2–4 columns, a long table splits side by side, a body of many parts goes into newspaper columns, and the popup grows wider (up to 1,820 px) before it is drawn smaller (never under 0.8).
 
+
+## v115 — the name in levels, popups part 3 (Session 59)
+- **Levels:** each name (Legal, Underworld) is a level Lv −3 … Lv 10 with a bar that starts again at every level. To rise: Lv 0 → 1 costs 100, then +150 each level (250 · 400 · 550 · 700 … 1,450 at Lv 9 → 10); below zero 150 a level. Every old gate reads `earned115` = the floor of the level (`EF115`: Lv 1 25 · 2 60 · 3 100 · 4 150 · 5 250 · 6 350 · 7 450 · 8 600 · 9 750 · 10 900; −1 −250 · −2 −600 · −3 −1,000), so a lock opens at one whole level. A new game starts on Lv 0. Old saves keep their place (`from115`).
+- **Falling:** a quarter under the level's start drops one level; you land at 75% of the lower bar. Needs you warns while the bar is under its start.
+- **One-time gains** (missions, quests, milestones, nights, the Path at the chapter's seal, contracts a tenth) go through one pipe, capped at 40% of the level's bar a month (losses at 60%); the rest is cut and shown in the month's line. [PROPOSED]
+- **Every day** (the owner's numbers): lieutenant, commander, the best hustler .25; made man, capo .5; High Command and city crowns .75; trap house / warehouse .25 · .35 · .5 by size; lab / farm .5 · .75 · 1; researcher .25; holding .75, branch head .5, operational manager .25. Above 4 a day the rest counts half [PROPOSED]. A specialist hired: +3 once [PROPOSED].
+- **The gold box:** in The Flow each lieutenant's best crew of last month (`c.lm28`) wears gold for the month, with a tip.
+- **The ★:** professionals and lawyers allow one ★ more at Lv 3, 5, 7 and 9 (lawyers: Legal, or Underworld two levels lower).
+- **The breakdown** (`full53`) opens on 🪜 Levels: every level with its bar, what it opens, the current one lit, then what pays every day.
+- **Popups part 3:** 25 money, missions and organisation popups in the v114 file frame (picture with rings, the middle, the rail), the office table split in two, a body's locked ways behind 🗝️ in the rail.

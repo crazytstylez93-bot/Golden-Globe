@@ -107,7 +107,7 @@ r=await p.evaluate(()=>{const n=(Object.values(G.v35.br||{}).find(b=>b.head)||{}
 	const due=["p_earn1","p_earn2","p_earn3"].map(x=>has78("hf:"+x)),who=(G.v79.ach.p_earn2||{}).n;do78("collect","hf:p_earn2");const rc=$("#modal").innerText;$("#modal").classList.remove("on");try{STK32.length=0;}catch(e){}const k1=Object.keys(G.known).length;
 	do78("collect","hf:p_earn1");const rc2=$("#modal").innerText;$("#modal").classList.remove("on");try{STK32.length=0;}catch(e){}topCrew79=_t79;AC79=null;return {n,due,who,known:k1-k0,rc:rc.replace(/\s+/g," ").slice(0,200),rc2:rc2.replace(/\s+/g," ").slice(0,200),cost:(d0-G.dirty)+(b0-G.bank)};});
 ok(r.due[0]&&r.due[1]&&!r.due[2]&&r.who===r.n,"a corner that takes $300,000 gives "+r.n+" the bronze and the silver plaque, not the gold");
-ok(/bonus/.test(r.rc)&&/loyalty/.test(r.rc)&&r.known===1&&/on the map/.test(r.rc),"the silver one pays a bonus, loyalty and a rival spot on the map");
+ok(/bonus/.test(r.rc)&&/loyalty/.test(r.rc)&&r.known===1&&/on the map/.test(r.rc),"the silver one pays a bonus, loyalty and a rival spot on the map"+(process.env.DBG?" "+r.known+" "+r.rc:""));
 ok(/bonus/.test(r.rc2)&&/name in the book|every name/.test(r.rc2)&&r.cost<=0,"the bronze one brings a new name in the book; the bonus costs the player nothing");
 /* kilos per city, counted on the 1st */
 r=await p.evaluate(()=>{const C=G.sc24.crews,L=G.lines;const ln={id:"t79l",trap:"x",dist:"dtla",prod:"coke",pur:1,tier:1};L.push(ln);C.push({id:"t79c",dist:"dtla",line:"t79l",hustler:"X",dealers:[],lm28:50000});const k0=G.v79.kg["Los Angeles"]||0;kgMonth79();const k1=G.v79.kg["Los Angeles"]||0;C.pop();L.pop();return {add:k1-k0,out:lineInfo("coke",1,1).out};});

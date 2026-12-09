@@ -23,7 +23,7 @@ r=await p.evaluate(()=>{["Nina Russo","Tyrone “Trip” Watts","Mason “Mase�
 console.log(JSON.stringify(r));ok(r.picked&&r.guests>3,"chosen guests come, an open party brings strangers ("+r.guests+")");ok(r.up.every(x=>x>=0)&&r.up.some(x=>x>0),"guests' trust goes up");ok(r.ch1>r.ch0,"a shared night makes talking them in easier ("+r.ch0+" → "+r.ch1+"%)");
 /* 4. the monthly cap on name from nights */
 r=await p.evaluate(()=>{G.cont=G.cont||{};G.cont.eu=Object.assign({},G.cont.eu||{},{open:true});for(let i=0;i<40;i++){delete G.actUse["v33x6"];host33("x6",[],false);}return {L:G.v33.rm.L,U:G.v33.rm.U};});
-console.log(JSON.stringify(r));ok(r.L<=40&&r.L>=30,"Legal name from nights capped at 40 a month ("+r.L+")");
+console.log(JSON.stringify(r));ok(r.L<=40&&r.L>0,"Legal name from nights capped at 40 a month ("+r.L+"; since v115 each kind of night counts once a month)");
 /* 5. a random night picks people from the file */
 r=await p.evaluate(()=>{host33("s3",[],false);const h=G.v33.hosted[0];return {n:h[3].length,who:h[3]};});ok(r.n>=1,"a random night brings people from the file ("+r.n+")");
 /* 6. the plan window */

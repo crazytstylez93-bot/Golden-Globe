@@ -7,7 +7,7 @@ const ctx=await b.newContext({viewport:{width:2560,height:1294}});const p=await 
 const FILE='file:///home/user/Golden-Globe/GOLDEN_GLOBE.html';
 await p.goto(FILE);await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(600);
 await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.toggle("on",false);pause();/* v104: every target, not only Can do now */["r","h","j"].forEach(k=>{try{ui94(k).cn104=0;}catch(e){}});storyShow=function(){};celebrate=function(){};showDinner33=function(){};showFeast35=function(){};
-	G.cash+=900e6;G.dirty+=200e6;G.rep.fear=(G.rep.fear||0)+40;G.rep23.U=3000;
+	G.cash+=900e6;G.dirty+=200e6;G.rep.fear=(G.rep.fear||0)+40;setName115("U",3000);
 	["Tony Russo","Sal Greco","Mike Dunn","Ray Ortiz","Joey Bianchi","Nick Moretti","Carlo Ferri","Dino Vitale","Vito Calla","Paulie Nardo","Rocco Spina","Gino Fusco","Lenny Bruno","Frankie Russo","Benny Lupo","Aldo Sarti"].forEach(n=>{if(!G.crew.includes(n))G.crew.push(n);G.trust[n]=90;});});
 /* 1. the Heists list turns its pages */
 r=await p.evaluate(()=>{manage("missions","Heists");const v=$("#v-missions"),vis=()=>[...v.querySelectorAll(".tr94 .rw94")].filter(x=>x.style.display!=="none").map(x=>x.dataset.t94);
@@ -49,7 +49,7 @@ ok(r.bn&&r.w<=34,"the target card takes "+r.w+"% of the board (was 42%); boxes s
 ok(r.cv===r.cards&&!r.tab&&r.right,"the "+r.cv+" cards stand in a column top right; no Cards tab");ok(!r.over,"no crew or job box under the cards");ok(r.used!==false,"a click on a card uses it");
 await p.waitForTimeout(250);await p.screenshot({path:'shots/v96_board.png'});
 r=await p.evaluate(()=>{const T=HS92.find(T=>T.s===0&&!T.away&&!lock92(T).length&&!planOf92(T.id));plan92(T.id);const P=planOf92(T.id);open94(T.id);const a=parseFloat(getComputedStyle($("#modal.on .bn96")).getPropertyValue("--s96"));
-	const T2=HS92.find(T=>T.s===3&&!planOf92(T.id));let b2=null;if(T2){G.rep23.U=9000;plan92(T2.id);if(planOf92(T2.id)){open94(T2.id);b2=parseFloat(getComputedStyle($("#modal.on .bn96")).getPropertyValue("--s96"));}}
+	const T2=HS92.find(T=>T.s===3&&!planOf92(T.id));let b2=null;if(T2){setName115("U",9000);plan92(T2.id);if(planOf92(T2.id)){open94(T2.id);b2=parseFloat(getComputedStyle($("#modal.on .bn96")).getPropertyValue("--s96"));}}
 	$("#modal").classList.toggle("on",false);return {a,b2,n:base92(T).length+jobsL92(T).length};});
 ok(r.a>1&&(r.b2==null||r.b2<r.a),"few boxes ("+r.n+") draw larger ×"+r.a+(r.b2!=null?"; a large job's many boxes ×"+r.b2:""));
 /* 5. the chase: nine moves a way out, they combine */

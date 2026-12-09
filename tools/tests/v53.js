@@ -41,7 +41,7 @@ await p.evaluate(()=>{for(let i=0;i<70;i++){G.t+=1;dayTick(Math.floor(G.t));}$("
 const bx=await p.evaluate(()=>{const e=$("#sLeg28").closest(".stat");const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2];});
 await p.mouse.move(bx[0],bx[1]);await p.waitForTimeout(400);r=await p.evaluate(()=>{const c=$("#hc53");return {on:!!c&&getComputedStyle(c).display!=="none"&&c.textContent.length>40,sp:!!(c&&c.querySelector("svg"))};});
 ok(r.on,"hovering Legal shows the number card");ok(r.sp,"with the 12-month line");await p.screenshot({path:'shots/v53_card.png',clip:{x:1300,y:0,width:1260,height:760}});
-await p.mouse.click(bx[0],bx[1]);await p.waitForTimeout(300);r=await p.evaluate(()=>({pop:!!$("#modal.on .pop.r53"),rows:$$("#modal .tb53 tbody tr").length,tabs:$$("#modal [data-tb53]").length}));
+await p.mouse.click(bx[0],bx[1]);await p.waitForTimeout(300);r=await p.evaluate(()=>({pop:!!$("#modal.on .pop.r53"),rows:$$("#modal .tb53 tbody tr,#modal .lr115").length,tabs:$$("#modal [data-tb53]").length}));
 ok(r.pop&&r.rows>0&&r.tabs>=3,"a click opens the full breakdown ("+r.rows+" rows, "+r.tabs+" tabs)");
 r=await p.evaluate(()=>({n:G.v53.rl.length,lab:[...new Set(G.v53.rl.map(x=>x[3]))]}));ok(r.n>0,"the ledger records every change ("+r.lab.slice(0,5).join(", ")+")");
 await p.evaluate(()=>$("#modal").classList.remove("on"));

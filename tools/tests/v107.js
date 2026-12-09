@@ -62,8 +62,8 @@ r=await p.evaluate(async()=>{const w=t=>new Promise(r=>setTimeout(r,t||400));con
 T(!r.no&&r.pg,"NEXT 20 turns the page ("+r.pg+")");await shut();
 /* 5. how do I get there */
 r=await p.evaluate(async()=>{const w=t=>new Promise(r=>setTimeout(r,t||400));G.rep.respect=0;delete G.met[ADRI107];prof24(ADRI107);await w(700);const b=$('#modal [data-a40="meet"]');if(!b)return {no:1};b.click();await w(600);
-	const m=$("#modal"),hw=m.querySelector(".hw107p,.pop.hw107p")||m.querySelector('[class*="hw107"]');return {hw:!!hw,resp:/Respect/i.test(m.textContent),intro:!/introduction/i.test((m.querySelector(".hw107")||m).textContent.replace(/Needs an introduction/,"")),go:m.querySelectorAll("[data-wy107]").length,stk:STK32.length};});
-T(!r.no&&r.hw,"a red 🤝 Meet on Adri's page opens HOW DO I GET THERE");T(r.resp,"it names what is missing: Respect 3");T(r.go>=2,"with ways to get it, each with GO ➜ ("+r.go+")");T(r.stk>=1,"over the person page (Close returns to it)");
+	const m=$("#modal"),hw=m.querySelector(".hw107p,.pop.hw107p")||m.querySelector('[class*="hw107"]');return {hw:!!hw,resp:/Respect|Lv\s*\d/i.test(m.textContent),intro:!/introduction/i.test((m.querySelector(".hw107")||m).textContent.replace(/Needs an introduction/,"")),go:m.querySelectorAll("[data-wy107]").length,stk:STK32.length};});
+T(!r.no&&r.hw,"a red 🤝 Meet on Adri's page opens HOW DO I GET THERE");T(r.resp,"it names what is missing (since v115 a level of the name)");T(r.go>=2,"with ways to get it, each with GO ➜ ("+r.go+")");T(r.stk>=1,"over the person page (Close returns to it)");
 r=await p.evaluate(async()=>{const w=t=>new Promise(r=>setTimeout(r,t||400));$("#modal [data-wy107]").click();await w(1500);const h=$(".hl107"),bb=$("#hl107b");return {tab:G.ui.tab,hl:!!h,bub:!!bb&&bb.classList.contains("on")};});
 T(r.hl&&r.bub,"GO opens the right page and lights the thing to press ("+r.tab+")");await shut();
 r=await p.evaluate(async()=>{const w=t=>new Promise(r=>setTimeout(r,t||400));manage("crew","Recruit");await w(800);const L=[...$$("#v-crew .lockbox")].find(l=>/Meet Adri/.test(l.textContent));if(!L)return {no:1};

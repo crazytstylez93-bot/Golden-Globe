@@ -33,7 +33,7 @@ r=await p.evaluate(()=>{const M=chip78();place78();const vis=e=>e&&e.offsetParen
 	return {nums:[...M.querySelectorAll("i,u")].filter(vis).length,q:vis(M.querySelector(".q81b")),seal:ar?getComputedStyle(ar).fontSize:"0px",n:(M.querySelector("i")||{}).textContent,want:msN102().n};});
 T(r.nums<=1&&!r.q,"the MISSIONS chip carries one number ("+r.n+")");T(String(r.want)===String(r.n||0)||(!r.want&&!r.n),"it is rewards + quests and asks ("+r.want+")");T(r.seal==="0px","the Path seal carries no number");
 /* 5. Legal / Underworld */
-r=await p.evaluate(()=>{renderTop();const I=$("#info47");return {unk:/Unknown/.test(I.textContent),bars:I.querySelectorAll(".br102").length,em:[...I.querySelectorAll(".st102 em")].map(e=>e.textContent).join(" / "),fs:parseFloat(getComputedStyle(I.querySelector(".st102 em")).fontSize)};});
+r=await p.evaluate(()=>{renderTop();const I=$("#info47");return {unk:/Unknown/.test(I.textContent),bars:I.querySelectorAll(".br102,.br115").length,em:[...I.querySelectorAll(".st102 em")].map(e=>e.textContent).join(" / "),fs:parseFloat(getComputedStyle(I.querySelector(".st102 em")).fontSize)};});
 T(!r.unk,"the top bar never says Unknown");T(r.bars===2,"two thin bars to the next stage");T(r.fs>=15,"the stage names are big: "+r.em);
 await p.waitForTimeout(200);r=await p.evaluate(()=>{const ms=$("#ms78").getBoundingClientRect(),pa=$("#path59").getBoundingClientRect(),I=$("#info47").getBoundingClientRect();return ms.right<=I.left+1&&pa.right<=I.left+1;});
 T(r,"the MISSIONS chip and the Path seal stay left of the numbers");

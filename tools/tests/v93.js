@@ -57,7 +57,7 @@ await p.screenshot({path:__dirname+'/shots/v93_quests.png'});
 /* 7. the contracts: 64 kinds, by Underworld name, every word filled */
 r=await p.evaluate(()=>{const o={n:Object.keys(JK27).length,bad:[]};Object.entries(JK93).forEach(([k,K])=>{const j={k,f:laGang27(),src:null,dist:"sla",amt:10000,kg:2,p:"coke",place:"Colombia",syn:"sinaloa"};
 		if(/[{}]/.test(jfill27(j)))o.bad.push("fill "+k);try{const w=K.win(j);if(!w.length||w.some(x=>!RW27[x[0]]))o.bad.push("win "+k);}catch(e){o.bad.push("win "+k+" "+e.message);}if(K.txt.split(/(?<=[.!?])\s+/).length<2)o.bad.push("txt "+k);});
-	const U=G.rep23.U;G.rep23.U=-500;G.v27.off=[];jBoard27(Math.floor(G.t)+30);o.low=G.v27.off.map(j=>j.k);G.rep23.U=8000;G.v27.off=[];let L=[];for(let i=0;i<8;i++){G.v27.off=[];jBoard27(Math.floor(G.t)+30*(i+2));L=L.concat(G.v27.off.map(j=>j.k));}G.rep23.U=U;
+	const U=G.rep23.U;setName115("U",-500);G.v27.off=[];jBoard27(Math.floor(G.t)+30);o.low=G.v27.off.map(j=>j.k);setName115("U",8000);G.v27.off=[];let L=[];for(let i=0;i<8;i++){G.v27.off=[];jBoard27(Math.floor(G.t)+30*(i+2));L=L.concat(G.v27.off.map(j=>j.k));}setName115("U",U);
 	o.hi=[...new Set(L)];o.newHi=o.hi.filter(k=>JK93[k]).length;o.top=o.hi.some(k=>JK93[k]&&JK93[k].un>=450);o.lowBad=o.low.filter(k=>JK93[k]&&JK93[k].un>unName27()).length;
 	const j=G.v27.off[0];o.go=!!j;return o;});
 ok(r.n>=64&&!r.bad.length,"64 contracts in all, the 44 new ones hand-written, every reward known "+r.bad.slice(0,4).join(" | "));

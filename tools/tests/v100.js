@@ -61,7 +61,7 @@ r=await p.evaluate(()=>{const V=G.v40,ppl=posPeople40().filter(n=>pos40(n).lengt
 	V.asks=[];V.hist=ppl.map(n=>({d:Math.floor(G.t)-5,n,ic:"📋",t:"old",k:"task",res:"❌ failed — loyalty −2"}));const n2=asks100(Math.floor(G.t));return {n,n2,ppl:ppl.length};});
 T(r.skip||(r.n>=1&&r.n<=2&&r.n2===0),"people whose ask failed ask again after "+21+" days, two a day at most ("+JSON.stringify(r)+")");
 /* 8. Legal from goals and tasks */
-r=await p.evaluate(()=>{const f=lg100(()=>{G.rep23.L+=10;});const b=G.rep23.L,n0=G.v53.rl.length;f();const d=Math.round((G.rep23.L-b)*10)/10,row=G.v53.rl.slice(n0).filter(x=>x[1]==="L").map(x=>x[2]);const g=lg100(()=>{G.rep23.L-=5;});const b2=G.rep23.L;g();return {d,row,neg:Math.round((G.rep23.L-b2)*10)/10,wr:claim27.toString().includes("LG100")};});
+r=await p.evaluate(()=>{/* since v115 the stored number is the level's floor: measure the bar */const P=()=>{const S=G.v115.L;let q=S.bar;for(let i=0;i<S.lv;i++)q+=cost115(i);for(let i=S.lv;i<0;i++)q-=cost115(i);return q;};try{mo115().got.L=0;mo115().lost.L=0;}catch(e){}const f=lg100(()=>{G.rep23.L+=10;});const b=P(),n0=G.v53.rl.length;f();const d=Math.round((P()-b)*10)/10,row=G.v53.rl.slice(n0).filter(x=>x[1]==="L").map(x=>x[2]);const g=lg100(()=>{G.rep23.L-=5;});const b2=P();g();return {d,row,neg:Math.round((P()-b2)*10)/10,wr:claim27.toString().includes("LG100")};});
 T(r.d===4&&r.row.join()==="4","a goal's +10 Legal becomes +4, the ledger says +4");T(r.neg===-5&&r.wr,"losses stay as they are; goals, the Path, plans, quests and tasks are wrapped");
 /* 9. the old save and the map window */
 r=await p.evaluate(()=>{const g=JSON.parse(JSON.stringify(G));delete g.v100;const x=v100Fix(g);return !!(x.v100&&x.v100.cv&&x.v100.pr);});T(r,"an old save gets the v100 state");

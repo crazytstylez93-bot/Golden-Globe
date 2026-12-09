@@ -7,7 +7,7 @@ const ctx=await b.newContext({viewport:{width:2560,height:1294}});const p=await 
 const FILE='file:///home/user/Golden-Globe/GOLDEN_GLOBE.html';
 await p.goto(FILE);await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(600);
 await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.toggle("on",false);pause();storyShow=function(){};celebrate=function(){};showDinner33=function(){};showFeast35=function(){};
-	G.cash+=900e6;G.dirty+=200e6;G.rep.fear=(G.rep.fear||0)+40;G.rep23.U=3000;
+	G.cash+=900e6;G.dirty+=200e6;G.rep.fear=(G.rep.fear||0)+40;setName115("U",3000);
 	["Tony Russo","Sal Greco","Mike Dunn","Ray Ortiz","Joey Bianchi","Nick Moretti","Carlo Ferri","Dino Vitale","Vito Calla","Paulie Nardo","Rocco Spina","Gino Fusco","Lenny Bruno","Frankie Russo","Benny Lupo","Aldo Sarti"].forEach(n=>{if(!G.crew.includes(n))G.crew.push(n);G.trust[n]=90;});});
 /* 1. the NEXT STEP button */
 r=await p.evaluate(()=>{const T=HS92.find(T=>T.s===1&&!T.away&&!lock92(T).length);window.__T=T.id;const o={};const nx=()=>{ui94("h").t=T.id;manage("missions","Heists");const b=$("#v-missions [data-nx95],#v-missions .nx95");return b?{k:(b.dataset.nx95||"").split("|")[1]||"",t:b.textContent,dis:b.disabled}:null;};
