@@ -20,14 +20,14 @@ let bad=0;const ok=(c,m)=>{console.log((c?"OK   ":"FAIL ")+m);if(!c)bad++;};
 		dl24().deals.push({id:"d9",sup:f,owed:250000,due:G.t+3,miss:0,left:0,st:"on"});
 		const w=G.own.find(x=>x.k==="wh");w.rented=1;w.rent45=9000;G.v45.nq[w.id]={d0:G.t,d1:G.t+9,cause:"rob",t:0,tried:[],who:""};
 		G.v50.amb[M[2]]={st:"prom",o:"b",to:1,end:G.t+4,d:G.t,open:1};
-		G.made=G.made||{};G.made[M[3]]=1;G.made[M[4]]=1;G.lt=G.lt||LT_DEF();G.lt.wash=Object.assign({},LT_DEF().wash,G.lt.wash,{n:M[3],on:1});G.heatFed=58;
+		G.made=G.made||{};G.made[M[3]]=1;G.made[M[4]]=1;G.lt=G.lt||LT_DEF();G.lt.wash=Object.assign({},LT_DEF().wash,G.lt.wash,{n:M[3],on:1});G.lt.street=Object.assign({},LT_DEF().street,G.lt.street,{on:0});/* v122: a free made man takes an empty order by himself — the Street order would open the line this test wants missing */G.heatFed=58;
 		G.t+=1;dayTick(Math.floor(G.t));G.crewState[M[3]]={st:"dead",until:1e9};G.t+=1;dayTick(Math.floor(G.t));$("#modal").classList.remove("on");STK32.length=0;NC64.k="";renderAlerts();window.M117=M;});
 	r=await ev(()=>{NC64.k="";return all117().map(x=>({id:x.id,c:x.c117,t:x.t,it:(x.it||[]).map(i=>i.t+" — "+i.s)}));});
 	r.forEach(x=>console.log("     "+x.id.padEnd(16)+" ["+x.c+"] "+x.t+" :: "+x.it.slice(0,3).join(" | ").slice(0,220)));
 	const has=k=>r.find(x=>x.id===k||x.id.startsWith(k));
 	ok(has("debt:")&&has("n13:👥")&&has("n13:💊")&&has("lease117")&&has("prom117")&&has("seat117")&&has("loy117")&&has("fed117")&&has("thr:"),"every kind set up shows: debt, crew short, no line, landlord, promise, empty seat, loyalty, feds, threat");
 	const badW=r.filter(x=>!(x.it.length>=1&&x.it.every(s=>!/undefined|NaN|\[object/.test(s))));ok(!badW.length,"every need names at least one thing, no undefined / NaN in the words "+badW.map(x=>x.id+": "+x.it.find(s=>/undefined|NaN|\[object/.test(s))).join(" | "));
-	ok(has("n13:👥").it.every(s=>/empty: /.test(s))&&has("n13:💊").it.every(s=>/Trap house|trap/i.test(s)),"crew short names the building and the empty seats; no line names the trap house");
+	ok(has("n13:👥").it.every(s=>/MISSING: /.test(s))&&has("n13:💊").it.every(s=>/Trap house|trap/i.test(s)),"crew short names the building and the empty seats; no line names the trap house");
 	const dead=await ev(()=>short22(M117[3]));ok(has("seat117").it[0].includes("died")&&(!has("n13:🎖️")||!has("n13:🎖️").it.some(s=>s.includes(dead))),"the empty seat says who died; a dead man is never offered as free");
 	ok(r[0].c==="p"||!r.some(x=>x.c==="p"),"the ones that pause come first");
 	/* 3. GO on every kind: the wave lands on the thing to click */

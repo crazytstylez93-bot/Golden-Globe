@@ -101,7 +101,7 @@ r=await p.evaluate(id=>{$("#modal").classList.remove("on");openLocation(id);cons
 	$("#modal [data-ba39b^='fl87']").click();const M=$("#modal"),pop=!!M.querySelector(".fl87p"),v=M.querySelectorAll(".vc87").length,D=[...M.querySelectorAll(".dc87")],go=D.find(x=>x.classList.contains("go"));
 	const f=fleetAt87(id)[0];const to0=f&&f.to43;if(go)go.click();const to1=f&&f.to43;const room=M.querySelectorAll(".rm87").length;const em=!!M.querySelector(".em87 [data-em87]");
 	return {rows,gar,pop,v,d:D.length,to0:to0||"",to1:to1||"",room,em,kg:D.map(x=>x.querySelector("small").textContent)};},ids.wh);
-ok(r.rows.some(t=>/Fleet/.test(t))&&!r.gar,"the warehouse file has a 🚚 Fleet row in place of the old garage row");
+ok(r.rows.some(t=>/Parking/.test(t))&&!r.rows.some(t=>/Fleet/.test(t))&&!r.gar,"the warehouse file's fleet is the first box of its Parking row (v122: no Fleet row, no garage row)");
 ok(r.pop&&r.v===1&&r.d>=2&&r.room>=2,"the fleet popup: the room, the vehicles left, the destinations right with kilos a month ("+r.kg.slice(0,2).join(" | ")+")");
 ok(r.to1&&r.to1!==r.to0,"a click on a green destination sends the truck there ("+r.to1+")");ok(r.em,"🚨 EMERGENCY with ACTIVATE sits in the popup");
 await p.waitForTimeout(200);await shot("fleet");

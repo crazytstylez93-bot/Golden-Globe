@@ -83,6 +83,6 @@ r=await p.evaluate(()=>{const bad=[];for(const t of TABS.map(x=>x.id||x).filter(
 ok(!r.length,"every tab and section renders "+(r.length?JSON.stringify(r):""));
 /* 10. old save */
 r=await p.evaluate(()=>{const g=JSON.parse(JSON.stringify(G));delete g.v43c;const u=upgrade(g);return {v:!!u.v43c,capo:u.v43c.capo.length,paid:Object.keys(u.v43c.mpPaid).length,done:Object.keys(u.mp22.done).length};});
-console.log(JSON.stringify(r));ok(r.v&&r.capo>=2&&r.paid===r.done,"an old save upgrades: capo seats, the steps already done count as rewarded");
+console.log(JSON.stringify(r));ok(r.v&&r.capo>=1&&r.paid===r.done,"an old save upgrades: a capo seat (v122: one, not two empty ones), the steps already done count as rewarded");
 ok(!errs.length,"no page errors "+(errs.length?JSON.stringify(errs.slice(0,5)):""));
 await b.close();})();
