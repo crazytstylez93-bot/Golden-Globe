@@ -13925,7 +13925,7 @@ function relLab34(v){return v==null?["—",""]:v<=-40?["Hostile","lock"]:v<=-10?
 function chip34(id,cls,extra){const o=org34o(id);if(!o)return "";return `<span class="ch34 ${cls||""}" data-o34="${esc(id)}">${o.em} ${esc(o.n)}${extra?` <i>${esc(extra)}</i>`:""}</span>`;}
 function cityChips34(o,max){const C=o.cities.slice().sort((a,b)=>b[1]-a[1]);const s=C.slice(0,max||99).map(([c,t])=>`<span class="cc34">${esc(c)} <i>${"⚡".repeat(t)}</i></span>`).join("");return s+(C.length>(max||99)?` <span class="cc34 more34">+${C.length-max}</span>`:"");}
 /* a seeded name for a local boss of a set outside LA — known once Luis asked around */
-function xName34(o,city,k){const r=rng((G.seed||"")+"|x34|"+o.id+"|"+city+"|"+k);return pick(r,FIRST)+" “"+pick(r,["Smoke","Deuce","Ghost","Boss","Lefty","Tank","Ice","Shy","Moe","Bones","Ace","Dre"])+"” "+pick(r,LAST);}
+function xName34(){}
 function xNames34(o,city,k){return G.v34.xk[o.id]?[esc(xName34(o,city,k))]:["???"];}
 function pName34(P){if(!P)return "???";if(!G.known[P.id])return "???";const g=gone(P);return `<span class="pn24" data-p24="${esc(P.name)}">${g?"✝ ":""}${esc(P.name)}</span>`;}
 function lvl34(d,f){const p=d.pw.find(x=>x[0]===f);return p?p[1]:0;}
@@ -34581,6 +34581,434 @@ let HOST118=null;
 {const _u=upgrade;upgrade=function(g){UPG118=1;let r;try{r=_u.apply(this,arguments);}finally{UPG118=0;}try{v118Fix(g&&g.seed!=null?g:G);}catch(e){}return r;};}
 try{TUTOR["main|Who knows who"]="Every person in the world has ties: family, work, a friend or an enemy. On a person's page, open RELATIONS: the 🕸️ TIES row comes first. Hover a tie for four sentences — how they know each other, since when, what happened between them, and why the opinion is what it is. What happened counts in the opinion.";}catch(e){}
 /* ===== end v118 ===== */
+/* ===== v118b: the hierarchies (the owner, Session 62: "each cartel, each US gang and each motor club … a hierarchy tree … pre made with people … people who replace others (slow or fast) … filling in ranks from outside … ?? until we know") ===== */
+/* Every cartel, gang set, motor club chapter and La Eme's yards has a tree made with people down to the lowest rank (adults only: Family Firewall).
+   The trees are derived from the seed and never stored; G.v118b stores only what changed: who sits where now, who left and why, the outsiders who came in, open seats and what we know.
+   LA's gangs keep their own people (W.people) on top of their sets, the cartels keep their twelve Plug contacts (cc24) on top. [PROPOSED] numbers in V118B. */
+const V118B={disc:{syn:.9,broker:.85,biker:.75,gang:.35},gangTier:.07,delay:[2,70],out:{syn:.12,broker:.1,biker:.1,gang:.2},
+	churn:{syn:.25,broker:.2,set:.03,ch:.02},find:[25000,12000,6000,3000,1500],tie:.35,keepGone:365,alert:6};
+/* the ladders: [key, icon, title (cartels take theirs from CUL118B), what the seat is for] */
+const LAD118B={
+	syn:[["jefe","👑","","the head: every plaza, every price and every war answers to him"],["lug","🎖️","","a regional lieutenant: two plazas and their money answer to him"],
+		["plz","🏛️","","runs one plaza: the crossings, the payroll and the tax on every load"],["cel","🗡️","","commands one cell of gunmen, lookouts and couriers in the plaza"],
+		["sic","🔫","","a gunman: collections, protection and the killings"],["hal","👁️","","a lookout (adults only in this game): the roads, the police and every stranger"],
+		["mul","🎒","","a courier: carries the loads across the line and between the cities"],["cnt","🧮","","the money: the books, the banks and the washing of the cash"],
+		["afi","🤝","","an affiliate: a cook, a dealer or a broker who works for them without the oath"]],
+	gang:[["sc","👑","Shot caller / OG","calls the shots for the set: the corners, the wars and who gets a piece"],["lt","🏅","Lieutenant / coordinator","runs a slice of the set for the shot caller: the money, the soldiers and the re-ups"],
+		["sol","🔫","Soldier","muscle on the corner: collections, protection and the drive-bys"],["bby","🐣","Baby gangster","the youngest rank (adults only in this game): runs the errands and proves himself"],
+		["ass","🤝","Associate / hang-around","not jumped in: a friend of the set who drives, holds and listens"]],
+	biker:[["fdr","🦅","Founder","started the club; the national table still listens to him"],["pres","🏍️","President","runs the chapter: church every week, the money and the word to the other clubs"],
+		["vp","🎖️","Vice President","the president's right hand; runs the chapter when he is away"],["saa","⚔️","Sergeant at Arms","keeps order inside the club and the weapons ready"],
+		["rc","🧭","Road Captain","plans every run: the route, the stops, the fuel and the way out"],["sec","📜","Secretary","keeps the minutes, the dues roll and the club's paper"],
+		["tre","💰","Treasurer","keeps the money: the dues, the run fund and what the business brings in"],["enf","👊","Enforcer","carries out what the sergeant decides, with his hands"],
+		["tg","🛡️","Tail Gunner","rides last on every run and watches the back"],["chp","✝️","Chaplain","buries the dead, marries the brothers and keeps the memory"],
+		["pm","🧥","Patched Member","a full member in the club's colours"],["nom","🌐","Nomad","a member bound to no chapter, sent where the club needs muscle"],
+		["pro","🔰","Prospect","earning the patch: a year of every dirty job"],["ha","🍺","Hangaround","drinks at the clubhouse and waits to be asked"]],
+	broker:[["car","✋","Carnal","a made member of the Mesa: his word is law on every Sureño yard"],["sci","🗝️","Shot caller inside","runs one prison yard for the Mesa"],
+		["emi","📨","Emissary","carries the orders out of the prison to the streets"],["tax","💵","Tax collector","collects the renta on the corners"]]};
+/* who moves up into a seat: the ranks that may take it, in order */
+const FROM118B={syn:{0:[1],1:[2],2:[3],3:[4],4:[5,6],5:[6],6:[],7:[8],8:[]},gang:{0:[1],1:[2],2:[3],3:[4],4:[]},
+	biker:{0:[1],1:[2],2:[3,4],3:[7,10],4:[10],5:[10],6:[10],7:[10],8:[10],9:[10],10:[12],11:[10],12:[13],13:[]},broker:{0:[1],1:[2],2:[3],3:[]}};
+const CUL118B={sinaloa:"mx",cjng:"mx",blo:"mx",gulf:"mx",pcc:"pt",ndr:"it",camorra:"it",cosa:"it",bratva:"ru",albanian:"ba",serbian:"sr",yakuza:"jp",triads:"cn",blackaxe:"ng"};
+const TT118B={mx:["Jefe","Lugarteniente","Jefe de plaza","Comandante de célula","Sicario","Halcón","Mula","Contador / lavador","Afiliado"],
+	pt:["Chefe (Sintonia Final)","Tenente geral","Chefe da quebrada","Comandante de célula","Matador","Olheiro","Mula","Contador / lavador","Afiliado"],
+	it:["Capo crimine","Capo mandamento","Capo locale","Capodecina","Soldato","Palo (lookout)","Corriere","Contabile","Contrasto (associate)"],
+	ru:["Pakhan","Avtoritet","Brigadier","Starshiy","Boyevik","Shestyorka (lookout)","Kurier","Obshchak keeper","Sympathiser"],
+	ba:["Krye (the boss)","Clan elder","Kapo","Crew chief","Gunman","Lookout","Courier","Bookkeeper","Associate"],
+	sr:["Šef (the boss)","Clan elder","Kapo","Crew chief","Gunman","Lookout","Courier","Bookkeeper","Associate"],
+	jp:["Kumichō","Wakagashira","Shatei-gashira","Kumi boss","Kobun","Chinpira (lookout)","Hakobi-ya (courier)","Kaikei (accountant)","Kyōdai (associate)"],
+	cn:["489 Dragon Head","438 Vanguard","426 Red Pole","432 Straw Sandal","49 Soldier","Blue Lantern (lookout)","Courier","415 White Paper Fan","Associate"],
+	ng:["Capone (the head)","Zonal head","Chapter head","Cell leader","Axeman","Lookout","Courier","Chief treasurer","Aspirant"]};
+const CTRY118B={mx:"Mexico",pt:"Brazil",it:"Italy",ru:"Russia",ba:"Albania",sr:"Serbia",jp:"Japan",cn:"China",ng:"Nigeria"};
+const QTR118B={es:["Centro","Norte","Sur","El Puerto","La Frontera","Las Colonias"],pt:["Centro","Zona Norte","Zona Sul","O Porto","Baixada","Morro"],it:["Centro","Il Porto","I Quartieri","La Marina","Borgo","La Stazione"],
+	en:["Downtown","The Docks","North Side","South Side","Old Town","The Airport"]};
+const SIDE118B=["Westside","Eastside","Northside","Southside","Downtown","Uptown","the Projects","Old Town","the Flats","Harbor"];
+const YARD118B=["Pelican Bay","Corcoran","Tehachapi","Folsom"];
+const NP118B={ba:{m:["Arben","Besnik","Driton","Ermal","Fatmir","Gjergj","Ilir","Klodian","Luan","Mergim","Nderim","Shkëlzen","Valon","Agron"],f:["Arta","Blerta","Drita","Era","Fjolla","Lirije"],l:["Hoxha","Krasniqi","Berisha","Gashi","Shala","Kelmendi","Morina","Dervishi","Lika","Dushku","Mehmeti","Bajrami"]},
+	sr:{m:["Dragan","Milan","Nenad","Zoran","Goran","Bojan","Darko","Dejan","Miloš","Vuk","Stefan","Nikola"],f:["Jelena","Milica","Ana","Ivana","Marija","Snežana"],l:["Jovanović","Petrović","Nikolić","Marković","Đorđević","Stojanović","Ilić","Pavlović","Simić","Kovačević","Radić","Lukić"]},
+	ng:{m:["Chukwuemeka","Obinna","Ikenna","Emeka","Tunde","Segun","Babatunde","Kelechi","Chinedu","Ifeanyi","Olumide","Uche"],f:["Ngozi","Chiamaka","Funmilayo","Adaeze","Yetunde","Ifeoma"],l:["Okafor","Adeyemi","Okonkwo","Eze","Nwosu","Balogun","Ogunleye","Okoro","Adebayo","Uzoma","Nnamdi","Obi"]},
+	arm:{f:["Anahit","Lilit","Mariam","Nare","Ani","Tatev"]}};
+const NK118B={lat:["Sleepy","Spooky","Flaco","Huero","Smiley","Diablo","Chato","Toro","Loco","Shorty","Gato","Payaso","Cuervo","Puppet","Joker","Clever","Termite","Bandit","Night Owl","Lil Man","Grumpy","Stranger","Silent","Chino","Oso","Tiny","Big Head","Casper","Sniper","Wicked","Dreamer","Trigger","Midget","Rascal","Ghost","Danger","Lurch","Pelón","Boxer","Menace","Cartoon","Speedy","Baby","Shadow","Lefty"],
+	blk:["Bam","Scoop","Tank","Spider","Kilo","Rico","Junebug","Pistol","Hustle","Dub","Ice","Smoke","Boogie","Pooh","Lil Man","Bone","Cee","Peanut","Trigga","Mookie","Biscuit","Juice","Duke","Ghost","Ace","Bird","Cash","Nitty","Slim","Tiny","Lil Rock","Baby Boy","Dooley","Hot Boy","Jinx","Fat Rat","Gutta","Boo","Scrap","Shady","Vee","Saint","Dap","Tre","Buck"],
+	asn:["Monk","Kid","Tiger","Ghost","Ace","Lucky","Snake","Dragon","Shadow","Bullet","Joker","Smiley","Psycho","Baby Face","Sly","Tiny","Mouse","Fox","Ninja","Rocket"],
+	arm:["the Accountant","Snow","Zero","Volt","Bishop","Tiko","Mko","Gogo","Haso","Kris","the Dentist","Silk Tie"],
+	wht:["Bear","Gunner","Diesel","Hammer","Moose","Crow","Wolf","Preacher","Rooster","Tank","Buzzard","Knuckles","Doc","Sarge","Spider","Bones","Hollywood","Boots","Grizz","Ratchet","Torch","Dutch","Shovelhead","Lucky","Red","Whiskey","Deacon","Chains","Mad Dog","Smokey","Animal","Brick","Cutter","Dozer","Flash","Gator","Hog","Jinx","Lurch","Mongo","Outlaw","Pistol Pete","Rebel","Skid","Stretch","Tex","Viking","Wrench","Zeke","Rattler"],
+	mx:["El Gallo","El Tigre","El Chato","El Toro","El Flaco","El Güero","El Compa","El Diablo","El Zurdo","El Pelón","El Brujo","El Chino","El Gordo","El Cuervo","El Lobo","El Chacal","El Payaso","El Fantasma","La Sombra","El Primo"]};
+/* ages by rank (everyone is an adult) */
+const AGE118B={jefe:[48,72],lug:[38,60],plz:[32,55],cel:[28,48],sic:[20,38],hal:[18,30],mul:[19,40],cnt:[30,65],afi:[22,60],sc:[28,48],lt:[23,38],sol:[19,30],bby:[18,20],ass:[18,35],
+	fdr:[60,78],pres:[42,65],vp:[38,60],saa:[32,55],rc:[30,55],sec:[35,62],tre:[35,62],enf:[28,48],tg:[28,50],chp:[45,70],pm:[26,60],nom:[32,58],pro:[22,40],ha:[21,45],car:[45,70],sci:[32,55],emi:[26,45],tax:[22,40]};
+const FEM118B={cnt:.3,afi:.2,hal:.1,ass:.3,bby:.1,sol:.05,lt:.05,sc:.03};
+const TAGR118B={jefe:"gangster",lug:"gangster",plz:"gangster",cel:"shooter",sic:"shooter",hal:"gangster",mul:"smuggler",cnt:"bookie",afi:"dealer",sc:"gangster",lt:"gangster",sol:"muscle",bby:"gangster",ass:"gangster",
+	fdr:"gangster",pres:"gangster",vp:"gangster",saa:"shooter",rc:"driver",sec:"gangster",tre:"bookie",enf:"muscle",tg:"shooter",chp:"gangster",pm:"gangster",nom:"muscle",pro:"gangster",ha:"gangster",car:"gangster",sci:"gangster",emi:"gangster",tax:"gangster"};
+function kind118b(o){return o.kind==="syn"?"syn":o.kind==="biker"?"biker":o.kind==="broker"?"broker":"gang";}
+function lad118b(B){return LAD118B[B.kind];}
+function title118b(B,r){const L=lad118b(B)[r];if(!L)return "";return B.kind==="syn"?(TT118B[B.cul]||TT118B.mx)[r]:L[2];}
+function disc118b(B){const o=org34o(B.id)||{};return B.kind==="gang"?Math.min(.75,V118B.disc.gang+V118B.gangTier*((o.nt||o.tier||1)-1)):V118B.disc[B.kind];}
+/* the street look of a gang's names */
+function eth118b(o){const n=o.n+" "+o.id;if(/armenian/i.test(n))return "arm";if(/asian boyz|tiny rascal|wah ching/i.test(n))return "asn";
+	if(/aryan|hells angels|highwaymen|iron riders/i.test(n))return "wht";
+	if(/sure|ms-?13|ms13|florencia|18th|latin king|norte|nuestra|bulldog|texas syndicate|azteca|tango|mexikanemi|trinitario|neta|white fence|vineland|avenues|toonerville|playboys|dogtown|king kobras/i.test(n))return "lat";
+	if(/blood|crip|disciple|vice lord|guerrilla|stone|hoover|grape|piru|black mafia|five percent|sex money|jamaican|zone 3|dawgz|people nation|folk nation/i.test(n))return "blk";return "mix";}
+/* more names than the old pools give, so a set's shot callers are not all called the same */
+const XP118B={lat:{m:["Alejandro","Arturo","Beto","Carlos","Eduardo","Efraín","Gilberto","Guillermo","Hugo","Ismael","Jaime","Lorenzo","Manuel","Martín","Néstor","Rogelio","Salvador","Tomás","Ulises","Gerardo"],
+		l:["Aguilar","Alvarado","Beltrán","Cabrera","Campos","Cervantes","Delgado","Domínguez","Escobedo","Espinoza","Estrada","Figueroa","Guerrero","Ibarra","Juárez","Lozano","Macías","Maldonado","Meza","Montoya","Navarro","Núñez","Orozco","Pacheco","Padilla","Quintero","Rangel","Salinas","Sandoval","Serrano","Soto","Tapia","Valdez","Velázquez","Zamora"]},
+	blk:{m:["Andre","Darnell","Deshawn","Jamal","Jerome","Lamar","Marcus","Malik","Reggie","Terrell","Tyrone","Dante","Cedric","Darius","Omar","Rashad","Trevon","Kendrick","Antoine","Jalen"],
+		l:["Brooks","Coleman","Dawson","Ellis","Franklin","Gaines","Gibson","Grant","Hairston","Hawkins","Ivory","Jefferson","Lewis","Mack","Mitchell","Moore","Pierce","Reed","Robinson","Sims","Stokes","Tate","Tucker","Walker","Watkins","Webb","Whitfield","Wilkins","Young","Banks"]},
+	wht:{m:["Jesse","Travis","Randy","Ricky","Wayne","Clint","Rusty","Boyd","Lyle","Carl","Kenny","Dwayne","Shane","Troy","Gary","Lonnie","Vernon","Floyd","Roy","Hank"],
+		l:["Abbott","Barlow","Briggs","Calhoun","Dixon","Fowler","Garrett","Holt","Jennings","Kincaid","Langley","McCoy","Nash","Parrish","Quinlan","Ramsey","Sawyer","Tillman","Vance","Whitaker","Yates","Crowley","Duncan","Mayfield","Kessler","Riggs","Stroud","Wheeler","Coburn","Driscoll"]},
+	asn:{m:["Tuan","Minh","Hung","Vinh","Kevin","Danny","Jimmy","Tony","Sophal","Visal","Johnny","Eddie","Bao","Long","Sam"],l:["Nguyen","Tran","Le","Pham","Huynh","Phan","Vu","Dang","Bui","Do","Chea","Sok","Kim","Park","Lee","Wong","Chan","Lam","Ly","Vang"]}};
+const PL118B={};
+function pool118b(k){if(PL118B[k])return PL118B[k];const u=a=>[...new Set(a)];let P;
+	switch(k){case "lat":{const a=NAMEPOOL.lat,e=NM91.es,x=XP118B.lat;P={m:u(a.f.concat(e[0],x.m)),f:e[1],l:u(a.l.concat(e[2],x.l))};break;}
+		case "blk":{const a=NAMEPOOL.blk,x=XP118B.blk;P={m:u(a.f.concat(x.m)),f:BWF118,l:u(a.l.concat(x.l))};break;}case "asn":{const a=NAMEPOOL.asn,x=XP118B.asn;P={m:u(a.f.concat(x.m)),f:AWF118,l:u(a.l.concat(x.l))};break;}
+		case "arm":{const a=NAMEPOOL.arm;P={m:a.f,f:NP118B.arm.f,l:a.l};break;}case "wht":{const e=NM91.en,b=NAMEPOOL.bik,x=XP118B.wht;P={m:u(e[0].concat(b.f,x.m)),f:e[1],l:u(e[2].concat(b.l,x.l))};break;}
+		case "ba":case "sr":case "ng":P=NP118B[k];break;
+		default:{const L={mx:"es",pt:"pt",it:"it",ru:"ru",jp:"ja",cn:"zh"}[k]||"en",N=NM91[L]||NM91.en;P={m:N[0],f:N[1],l:N[2]};}}
+	return PL118B[k]=P;}
+/* a unique name: first, a street name when the world uses one, last; then a middle initial */
+/* a woman's nickname: "El Chino" → "La China", "El Pelón" → "La Pelona" */
+function fem118b(k){if(!/^El /.test(k||""))return k;return "La "+k.slice(3).replace(/ón$/,"ona").replace(/or$/,"ora").replace(/o$/,"a");}
+function un118b(r,k,g,used,nick){const P=pool118b(k),NK=nick?NK118B[nick.k]:null;
+	for(let t=0;t<24;t++){const f=pick(r,g==="f"?P.f:P.m),l=pick(r,P.l),kk0=NK&&r()<nick.p?pick(r,NK):"",kk=g==="f"?fem118b(kk0):kk0,n=kk?f+" “"+kk+"” "+l:f+" "+l;if(!used.has(n)){used.add(n);return n;}}
+	const f=pick(r,g==="f"?P.f:P.m),l=pick(r,P.l),I="ABCDEFGHJKLMNPRSTW";for(let t=0;t<90;t++){const n=f+" "+I[Math.floor(r()*18)]+(t>45?I[Math.floor(r()*18)]:"")+". "+l;if(!used.has(n)){used.add(n);return n;}}
+	const n=f+" "+l+" "+(used.size%997);used.add(n);return n;}
+const EK118B={lat:"latino",blk:"black",asn:"asian",wht:"white",arm:"white"};
+/* one new person for a seat: P {n, g, e, age, sc, city, dist, ctry} */
+function newP118b(B,rk,r,used,city,dist){const key=lad118b(B)[rk][0],A=AGE118B[key]||[22,50],fem=B.kind==="biker"||B.kind==="broker"?0:(FEM118B[key]||0),g=r()<fem?"f":"m";
+	let k=B.nk,nick=null;if(B.kind==="gang"){if(k==="mix"){const u=r();k=u<.45?"lat":u<.8?"blk":"wht";}nick={k:k==="arm"?"arm":k==="asn"?"asn":k==="lat"?"lat":k==="blk"?"blk":"wht",p:.85};}
+	else if(B.kind==="biker"){const u=r();k=B.nk==="latmix"&&u<.4?"lat":"wht";nick={k:"wht",p:.9};}
+	else if(B.kind==="broker"){k="lat";nick={k:"lat",p:.8};}
+	else{k=B.cul;nick=B.cul==="mx"?{k:"mx",p:.5}:null;}
+	const n=un118b(r,k,g,used,nick);return {n,g,e:EK118B[k]||"",age:A[0]+Math.floor(r()*(A[1]-A[0]+1)),sc:r(),city:city||B.city,dist:dist||"",ctry:B.kind==="syn"?CTRY118B[B.cul]:(city90(city||B.city)||{}).ctry||USA23};}
+/* ---------- the trees: built once per seed, in a fixed order (names never change between sessions) ---------- */
+let T118B=null,VER118B=0;
+function synCities118b(){const M={};try{cities90().forEach((C,c)=>{if(C.q&&C.q.syn)(M[C.q.syn]=M[C.q.syn]||[]).push(c);});}catch(e){}return M;}
+/* a set or a chapter sits in a real place: its LA district, a San Diego zone, or the open city's own unit, on one of its real streets (v91) */
+function where118b(city,dist,key){let L=[];try{L=districtsOf(city)||[];}catch(e){}if(!dist&&L.length){const P=L.map(id=>DISTRICTS.find(x=>x.id===id)||(typeof SD_ZONES55!=="undefined"&&SD_ZONES55.find(x=>x.id===id))||{id,t:[]}),
+	rough=P.filter(x=>(x.t||[]).some(t=>/poor|industrial|port/.test(t))),Q=rough.length?rough:P;dist=Q[Math.floor(h118("wh118b|"+key+"|"+city)*Q.length)].id;}
+	const unit=dist||L[0]||"";let st="";try{const S=streets91(unit);st=S.length?S[Math.floor(h118("st118b|"+key+"|"+city)*S.length)]:"";}catch(e){}
+	return {dist:dist||"",st:st||SIDE118B[Math.floor(h118("side|"+key+"|"+city)*SIDE118B.length)]};}
+function build1_118b(o,used,nr,SC){const kind=kind118b(o),B={id:o.id,kind,n:o.n,em:o.em,units:[],seats:[],ppl:[],pid:[],nk:"",cul:"",city:"Los Angeles"};
+	const mk=(rk,par,u,P,ex)=>{const i=B.seats.length;B.seats.push(Object.assign({r:rk,p:par,u},ex||{}));B.ppl.push(P);if(P.pid)B.pid.push(i);return i;};
+	const gen=(rk,city,dist)=>newP118b(B,rk,nr(),used,city,dist);
+	if(kind==="syn"){B.cul=CUL118B[o.id]||"mx";const homes=(typeof SYNC94!=="undefined"&&SYNC94[o.id])||[],list=[...new Set(homes.concat(SC[o.id]||[]))].filter(c=>city90(c));
+		B.city=list[0]||"Los Angeles";const nR=o.tier>=6?3:2,regs=list.slice(0,nR),extra=list.slice(nR);while(regs.length<nR)regs.push(B.city);
+		const C=cc24().filter(c=>c.syn===o.id),cc=(role,j)=>{const x=C.filter(c=>c.role===role)[j||0];return x?{cid:x.id,n:x.n,g:gName53(x.n)||"m",age:38+Math.floor(h118("cca|"+x.id)*28),sc:h118("ccs|"+x.id),city:B.city,dist:"",ctry:CTRY118B[B.cul]}:null;};
+		const jefe=mk(0,-1,-1,cc("The boss")||gen(0,B.city));const lang=lang91(CTRY118B[B.cul]),Q=QTR118B[lang]||QTR118B.en;
+		regs.forEach((city,ri)=>{const lug=mk(1,jefe,ri,ri===0&&cc("Plaza lieutenant")||gen(1,city));B.units.push({nm:city,side:"region",city,dist:"",root:lug,ic:"🎖️"});
+			for(let pi=0;pi<2;pi++){const pc=pi===1&&extra.length?extra.shift():city,pl="Plaza "+pc+(pc===city?" · "+Q[(ri*2+pi)%Q.length]:"");
+				const plz=mk(2,lug,ri,ri===0&&(pi===0?cc("Port fixer"):cc("Logistics man"))||gen(2,pc),{pl}),cel=mk(3,plz,ri,gen(3,pc),{pl});
+				for(let k=0;k<3;k++)mk(4,cel,ri,gen(4,pc),{pl});for(let k=0;k<2;k++)mk(5,cel,ri,gen(5,pc),{pl});for(let k=0;k<2;k++)mk(6,cel,ri,ri===0&&pi===0&&cc("Courier",k)||gen(6,pc),{pl});}});
+		mk(7,jefe,-1,cc("Lawyer")||gen(7,B.city));mk(7,jefe,-1,cc("Accountant's nephew",0)||gen(7,B.city));
+		mk(8,jefe,-1,cc("Chemist")||gen(8,B.city));mk(8,jefe,-1,cc("Street broker",0)||gen(8,B.city));mk(8,jefe,-1,cc("Street broker",1)||gen(8,B.city));mk(8,jefe,-1,cc("Accountant's nephew",1)||gen(8,B.city));}
+	else if(kind==="gang"){B.nk=eth118b(o);const f=o.fac,la=f?W.people.filter(p=>p.fac===f):[],pwD=f?DISTRICTS.filter(d=>d.pw.some(p=>p[0]===f&&p[1]>=2)).map(d=>d.id):[],dists=[...new Set(la.map(p=>p.dist).concat(pwD))];
+		const set=(city,dist0,top)=>{const u=B.units.length,W0=where118b(city,dist0,o.id),dist=W0.dist,d=dist&&(DISTRICTS.find(x=>x.id===dist)||place90(dist)),nm=d&&dist0?d.n:city,side=dist0?"":(d&&d.n&&d.n!==city?d.n+" · ":"")+W0.st+" set";
+			const cr=top.find(p=>p.rank==="crown"),lts=top.filter(p=>p.rank!=="crown"),pp=p=>({pid:p.id,city,dist,sc:h118("pid|"+p.id)});
+			const sc=mk(0,-1,u,cr?pp(cr):gen(0,city,dist));B.units.push({nm,side,city,dist,st:W0.st,root:sc,ic:"👑"});
+			const L=lts.length?lts.map(p=>mk(1,sc,u,pp(p))):[mk(1,sc,u,gen(1,city,dist)),mk(1,sc,u,gen(1,city,dist))];
+			const S=[0,1,2,3].map(k=>mk(2,L[k%L.length],u,gen(2,city,dist)));mk(3,S[0],u,gen(3,city,dist));mk(3,S[1],u,gen(3,city,dist));mk(4,S[2],u,gen(4,city,dist));mk(4,S[3],u,gen(4,city,dist));};
+		dists.forEach(d=>set("Los Angeles",d,la.filter(p=>p.dist===d)));
+		o.cities.forEach(([c])=>{if(c==="Los Angeles"&&dists.length)return;if(!city90(c))return;set(c,c==="Los Angeles"?"":"",[]);});
+		B.city=B.units[0]?B.units[0].city:"Los Angeles";}
+	else if(kind==="biker"){B.nk=/mongols|vagos|bandidos/i.test(o.n)?"latmix":"wht";const f=o.fac,la=f?W.people.filter(p=>p.fac===f):[];
+		const home=(o.cities[0]||["Los Angeles"])[0];B.city=city90(home)?home:"Los Angeles";const fdr=mk(0,-1,-1,gen(0,B.city));for(let k=0;k<3;k++)mk(11,fdr,-1,gen(11,B.city));
+		const cities=o.cities.map(c=>c[0]).filter(c=>city90(c));if(la.length&&!cities.includes("Los Angeles"))cities.unshift("Los Angeles");
+		cities.forEach(city=>{const u=B.units.length,top=city==="Los Angeles"?la:[],W0=where118b(city,top.length?top[0].dist:"",o.id),dist=W0.dist,pp=p=>({pid:p.id,city,dist:p.dist,sc:h118("pid|"+p.id)});
+			const cr=top.find(p=>p.rank==="crown"),cm=top.find(p=>p.rank==="cmd"),lt=top.filter(p=>p.rank==="lt");
+			const pres=mk(1,fdr,u,cr?pp(cr):gen(1,city,dist));B.units.push({nm:city,side:"chapter · "+W0.st,city,dist,st:W0.st,root:pres,ic:"🏍️"});
+			const vp=mk(2,pres,u,cm?pp(cm):gen(2,city,dist)),saa=mk(3,vp,u,lt[0]?pp(lt[0]):gen(3,city,dist));mk(4,vp,u,lt[1]?pp(lt[1]):gen(4,city,dist));mk(5,vp,u,lt[2]?pp(lt[2]):gen(5,city,dist));mk(6,vp,u,gen(6,city,dist));
+			mk(7,saa,u,gen(7,city,dist));mk(8,saa,u,gen(8,city,dist));mk(9,vp,u,gen(9,city,dist));const pm=[0,1,2].map(()=>mk(10,vp,u,gen(10,city,dist)));
+			const pr=[0,1].map(k=>mk(12,pm[k],u,gen(12,city,dist)));pr.forEach(x=>mk(13,x,u,gen(13,city,dist)));});}
+	else{B.city="Los Angeles";const c0=mk(0,-1,-1,gen(0,B.city));mk(0,c0,-1,gen(0,B.city));mk(0,c0,-1,gen(0,B.city));
+		YARD118B.forEach(y=>{const u=B.units.length,sc=mk(1,c0,u,gen(1,B.city));B.units.push({nm:y,side:"yard",city:B.city,dist:"",root:sc,ic:"🗝️"});
+			const E=[0,1].map(()=>mk(2,sc,u,gen(2,B.city)));[0,1,2].forEach(k=>mk(3,E[k%2],u,gen(3,B.city)));});}
+	B.base=B.ppl.length;return B;}
+function trees118b(){const sd=G&&G.seed;if(!sd)return null;if(T118B&&T118B.s===sd)return T118B;if(trees118b.busy)return null;trees118b.busy=1;const t0=performance.now(),T={s:sd,o:{},ms:0};
+	try{const used=new Set(nb118());try{const F=fill118();Object.values(F.loc).forEach(L=>L.forEach(x=>used.add(x.n)));Object.values(F.wf).forEach(L=>L.forEach(x=>used.add(x.n)));[F.pro,F.sp,F.law].forEach(L=>L.forEach(x=>used.add(x.n)));}catch(e){}
+		W.people.forEach(p=>used.add(p.name));cc24().forEach(c=>used.add(c.n));let ni=0;const nr=()=>rng(sd+"|t118b|"+(++ni)),SC=synCities118b();
+		orgs34().forEach(o=>{try{T.o[o.id]=build1_118b(o,used,nr,SC);}catch(e){console.warn("v118b tree",o.id,e);}});}
+	finally{trees118b.busy=0;}T.ms=Math.round(performance.now()-t0);return (T118B=T);}
+function tree118bOf(id){const T=trees118b();return T?T.o[id]||null:null;}
+
+/* ---------- the stored changes ---------- */
+function v118bFix(){const V=G.v118b||(G.v118b={});V.o=V.o||{};V.kn=V.kn||{};V.log=V.log||[];V.seq=V.seq||0;V.mo=V.mo||{k:"",l:[]};V.rr=V.rr||{};V.rd=V.rd||{};V.rt=V.rt||[];V.cap=V.cap||{};return V;}
+const NOO118B={s:{},x:{},g:{},v:{},nk:0};
+function os118b(id,make){const V=v118bFix();if(V.o[id])return V.o[id];if(!make)return NOO118B;return V.o[id]={s:{},x:{},g:{},v:{},nk:0};}
+function bump118b(){VER118B++;HM118B.clear();NX118B=null;}
+function log118b(t){const V=v118bFix();V.log.unshift([Math.floor(G.t),t]);if(V.log.length>80)V.log.length=80;}
+/* who sits in a seat (-1 = vacant) and who a person is */
+function holder118b(B,i){const O=os118b(B.id);return O.s[i]!=null?O.s[i]:i;}
+const HM118B=new Map();
+function seatOf118b(B,k){let M=HM118B.get(B.id);if(!M){M=new Map();for(let i=0;i<B.seats.length;i++){const h=holder118b(B,i);if(h>=0)M.set(h,i);}HM118B.set(B.id,M);}const s=M.get(k);return s==null?-1:s;}
+let WPX118B=null;
+function wp118b(pid){if(!WPX118B||WPX118B.n!==W.people.length){WPX118B={n:W.people.length,m:new Map(W.people.map(p=>[p.id,p]))};}return WPX118B.m.get(pid)||null;}
+function pers118b(B,k){if(k==null||k<0)return null;if(k<B.base){const P=B.ppl[k];if(P.pid){const w=wp118b(P.pid);return Object.assign({},P,{n:w?w.name:"?"});}return P;}const a=os118b(B.id).x[k];if(!a)return null;return Array.isArray(a)?unpack118b(B,k,a):a;}
+/* an outsider is kept small in the save: [name, gender, look, age, score, day in, rank in, steps up]; where they live comes from their seat */
+const PX118B=new WeakMap();
+function unpack118b(B,k,a){const c=PX118B.get(a);if(c&&c.v===VER118B)return c.P;let i=seatOf118b(B,k);if(i<0){const g=os118b(B.id).g[k];i=g&&g[2]!=null?g[2]:0;}const s=B.seats[i]||{},U=B.units[s.u]||{city:B.city,dist:""};
+	const P={n:a[0],g:a[1],e:a[2],age:a[3],sc:a[4]/100,d:a[5],in:a[6],up:a[7]||0,city:U.city,dist:U.dist||"",ctry:B.kind==="syn"?CTRY118B[B.cul]:(city90(U.city)||{}).ctry||USA23};PX118B.set(a,{v:VER118B,P});return P;}
+function pack118b(P){return [P.n,P.g,P.e,P.age,Math.round(P.sc*100),P.d,P.in,P.up||0];}
+function name118b(B,k){const P=pers118b(B,k);return P?P.n:"";}
+/* every person of every tree by name (the live LA names included) */
+let NX118B=null;
+function nx118b(){if(NX118B&&NX118B.v===VER118B&&NX118B.w===W.people.length)return NX118B.m;const T=trees118b();const m=new Map();if(!T)return m;if(T)Object.values(T.o).forEach(B=>{for(let k=0;k<B.base;k++){const n=name118b(B,k);if(n&&!m.has(n))m.set(n,{b:B.id,k});}
+	const O=os118b(B.id);Object.keys(O.x).forEach(k=>{const x=O.x[k],n=Array.isArray(x)?x[0]:x.n;if(n&&!m.has(n))m.set(n,{b:B.id,k:+k});});});NX118B={v:VER118B,w:W.people.length,m};return m;}
+function find118b(n){const x=nx118b().get(n);if(!x)return null;const B=tree118bOf(x.b);return B?{B,k:x.k,i:seatOf118b(B,x.k)}:null;}
+function gone118bOf(B,k){const g=os118b(B.id).g[k];return g||null;}
+/* ---------- succession: a seat opens, the best one below moves up (fast in a disciplined outfit, slow in a loose one); the bottom fills from outside ---------- */
+const WHY118B={killed:"killed",taken:"taken",jailed:"arrested",gone:"walked away",held:"taken",dead:"killed",poached:"poached by us",war:"killed in a war"};
+function delay118b(B,i,day){const d=disc118b(B),u=.3+.7*frac(G.seed,"dl118b",B.id+"|"+i+"|"+day);return Math.max(1,Math.round(V118B.delay[0]+(1-d)*V118B.delay[1]*u));}
+function vacate118b(B,i,why,day,by,via){if(i<0)return;const k=holder118b(B,i);if(k<0)return;const O=os118b(B.id,true);O.g[k]=[day,why,i,by||"",via||""];O.s[i]=-1;O.v[i]=day+delay118b(B,i,day);bump118b();
+	const n=name118b(B,k),tk=why==="taken"||why==="held",bx=by?" by "+doer118b(by,B)+(via&&org34o(via)?" (for the "+org34o(via).n+")":""):"";log118b(`${tk?"⛓":"✝"} ${B.n}: ${n} (${title118b(B,B.seats[i].r)}) — ${WHY118B[why]||why}${bx}. The seat waits ${O.v[i]-day} days.`);
+	if(known118b(B,k,i)||by==="us")mo118b(`${tk?"⛓":lad118b(B)[B.seats[i].r][1]} ${n}, ${title118b(B,B.seats[i].r)} of the ${B.n}, ${WHY118B[why]||why}${bx}.`);}
+function kids118b(B,i){const out=[];let q=[i];while(q.length){const nx=[];q.forEach(x=>B.seats.forEach((s,j)=>{if(s.p===x){out.push(j);nx.push(j);}}));q=nx;}return out;}
+function cands118b(B,i){const s=B.seats[i],F=FROM118B[B.kind][s.r]||[];if(!F.length)return [];const ok=j=>F.includes(B.seats[j].r)&&holder118b(B,j)>=0;
+	let L=kids118b(B,i).filter(ok);if(!L.length&&s.u>=0)L=B.seats.map((_,j)=>j).filter(j=>B.seats[j].u===s.u&&j!==i&&ok(j));if(!L.length)L=B.seats.map((_,j)=>j).filter(j=>j!==i&&ok(j));
+	const sc=j=>{const P=pers118b(B,holder118b(B,j));return (P?P.sc:0)-F.indexOf(B.seats[j].r)*2;};return L.sort((a,b)=>sc(b)-sc(a));}
+/* every name taken in this game, read from the Registry once; new outsiders are added as they come */
+let UN118B=null;
+function used118b(){if(UN118B&&UN118B.s===G.seed)return UN118B.u;const u=new Set();try{const R=reg118();if(R)R.ix.forEach((_,n)=>u.add(n));}catch(e){}UN118B={s:G.seed,u};return u;}
+function outsider118b(B,i,day){const O=os118b(B.id,true),k=B.base+O.nk++,s=B.seats[i],U=B.units[s.u]||{city:B.city,dist:""},used=used118b(),nx=nx118b(),U2={has:n=>used.has(n)||nx.has(n),add:n=>used.add(n),get size(){return used.size;}};
+	const P=newP118b(B,s.r,rng(G.seed+"|out118b|"+B.id+"|"+k),U2,U.city,U.dist);P.d=day;P.in=s.r;O.x[k]=pack118b(P);return k;}
+function fill118b(B,i,day,depth){const O=os118b(B.id,true);delete O.v[i];depth=depth||0;const s=B.seats[i],F=FROM118B[B.kind][s.r]||[],r=frac(G.seed,"fo118b",B.id+"|"+i+"|"+day);
+	const C=depth>12?[]:cands118b(B,i);let k;
+	if(!C.length||(F.length&&s.r>0&&r<V118B.out[B.kind]*.5)){k=outsider118b(B,i,day);O.s[i]=k;bump118b();log118b(`➕ ${B.n}: ${name118b(B,k)} comes in from outside as ${title118b(B,s.r)}.`);return;}
+	const j=C[0];k=holder118b(B,j);O.s[i]=k;if(k===i)delete O.s[i];if(k>=B.base){const a=O.x[k];if(Array.isArray(a))a[7]=(a[7]||0)+1;}bump118b();
+	log118b(`⬆ ${B.n}: ${name118b(B,k)} moves up from ${title118b(B,B.seats[j].r)} to ${title118b(B,s.r)}.`);if(known118b(B,k,i))mo118b(`⬆ ${name118b(B,k)} is the new ${title118b(B,s.r)} of the ${B.n}${s.u>=0&&B.units[s.u]?" ("+unm118b(B.units[s.u])+")":""}.`);
+	O.s[j]=-1;fill118b(B,j,day,depth+1);}
+/* a person leaves by name (killed, taken, jailed): their seat opens */
+function gone118b(n,why,by){if(!G||!n)return null;const F=find118b(n);if(!F||F.i<0)return null;vacate118b(F.B,F.i,why,Math.floor(G.t),by);return F;}
+/* a prisoner set free before the seat was filled sits down again */
+function back118b(n){const F=find118b(n);if(!F)return;const O=os118b(F.B.id),g=O.g[F.k];if(!g||g[1]!=="taken")return;const i=g[2];
+	if(i!=null&&O.s[i]===-1){O.s[i]=F.k;if(F.k===i)delete O.s[i];delete O.v[i];delete O.g[F.k];bump118b();log118b(`↩ ${F.B.n}: ${n} is back in the seat.`);}else{g[1]="gone";bump118b();log118b(`↩ ${F.B.n}: ${n} is free, but the seat is taken; he walked away.`);}}
+/* a month of the world: arrests, killings and men who walk away, mostly at the bottom (the people we put there ourselves never churn) */
+function churn118b(day){const T=trees118b();if(!T)return;const mk=dateOf(day),r=rng(G.seed+"|churn118b|"+mk.y+"-"+mk.m);
+	Object.values(T.o).forEach(B=>{const e=B.kind==="syn"?V118B.churn.syn:B.kind==="broker"?V118B.churn.broker:B.units.length*(B.kind==="gang"?V118B.churn.set:V118B.churn.ch);
+		let n=Math.floor(e)+(r()<e-Math.floor(e)?1:0);while(n-->0){const L=B.seats.map((s,i)=>i).filter(i=>{const k=holder118b(B,i);if(k<0)return false;const P=pers118b(B,k);return P&&!P.pid&&!P.cid;});if(!L.length)break;
+			const w=L.map(i=>Math.pow(1+B.seats[i].r+(B.seats[i].u<0?0:1),2)),t=w.reduce((a,b)=>a+b,0);let u=r()*t,i=L[L.length-1];for(let x=0;x<L.length;x++){u-=w[x];if(u<=0){i=L[x];break;}}
+			const v=r();if(v>=.5&&v<.8){const U=B.units[B.seats[i].u],foe=foe118b(B.id,U?U.city:B.city,r);if(foe){blood118b(B,i,"killed",foe,"",day,.5);continue;}}vacate118b(B,i,v<.5?"jailed":v<.8?"war":"gone",day);}});}
+/* the LA people (W.people) and the Plug's contacts: the old systems say who is dead, held, jailed or poached */
+function scan118b(day){const T=trees118b();if(!T)return;Object.values(T.o).forEach(B=>{B.pid.forEach(k=>{const P=B.ppl[k],st=G.ppl[P.pid];if(!st||st==="free")return;const i=seatOf118b(B,k);if(i<0)return;vacate118b(B,i,WHY118B[st]?st:"gone",day);});});}
+function daily118b(day){if(MAPWIN||!G)return;const T=trees118b();if(!T)return;scan118b(day);const V=v118bFix();
+	Object.keys(V.o).forEach(id=>{const B=T.o[id],O=V.o[id];if(!B||!O.v)return;Object.keys(O.v).forEach(i=>{if(O.v[i]<=day&&O.s[i]===-1)fill118b(B,+i,day);});});
+	rtDaily118b(day);if(dateOf(day).d===1){V.cap={};riv118b(day);churn118b(day);decay118b();prune118b(day);monthAlert118b(day);}}
+/* outsiders who left long ago and that nobody knows are forgotten (the save stays small) */
+function prune118b(day){const V=v118bFix();Object.entries(V.o).forEach(([id,O])=>{const B=tree118bOf(id);if(!B)return;Object.keys(O.g).forEach(k=>{if(day-O.g[k][0]<V118B.keepGone)return;if(V.kn[id+"#"+k]!=null)return;
+	if(+k>=B.base&&seatOf118b(B,+k)<0){delete O.x[k];delete O.g[k];}else if(+k<B.base&&O.g[k].length>2)O.g[k]=O.g[k].slice(0,2);});});bump118b();}
+function mo118b(line){const V=v118bFix(),d=dateOf(G.t),k=d.y+"-"+d.m;if(V.mo.k!==k)V.mo={k,l:[]};if(V.mo.l.length<40)V.mo.l.push(line);}
+function monthAlert118b(day){const V=v118bFix();if(!V.mo.l.length)return;const L=V.mo.l.slice(0,V118B.alert);
+	alert({ic:"🌳",cat:"under",title:"The ladders moved",lines:L.concat(V.mo.l.length>L.length?["… and "+(V.mo.l.length-L.length)+" more in the organisations' trees."]:[]).concat(["Open an organisation's file › 🌳 THE TREE."])});V.mo={k:"",l:[]};}
+
+/* ---------- ?? until known ---------- */
+function isTop118b(B,i){const s=B.seats[i];return s&&(s.u<0||B.units[s.u]&&B.units[s.u].root===i);}
+function ccMet118b(cid){const D=G.dl24||{};return ((D.cc||[]).some(x=>x.id===cid&&x.met))||!!((D.met||{})[cid]);}
+function known118b(B,k,i){if(k==null||k<0)return false;const V=v118bFix();if(V.kn[B.id+"#"+k]!=null)return true;const P=pers118b(B,k);if(!P)return false;
+	if(P.pid&&G.known[P.pid])return true;if(P.cid&&ccMet118b(P.cid))return true;
+	if(i==null)i=seatOf118b(B,k);if(i>=0&&isTop118b(B,i)&&((G.v34&&G.v34.xk&&G.v34.xk[B.id])||(G.v46&&G.v46.sd&&G.v46.sd[B.id]!=null)))return true;
+	try{const L=tieLoc118b(P.n);if(L&&met118(L))return true;}catch(e){}return false;}
+function learnSeat118b(B,i,how){const k=holder118b(B,i);if(k<0)return 0;const V=v118bFix(),key=B.id+"#"+k;if(V.kn[key]!=null)return 0;V.kn[key]=Math.floor(G.t);return 1;}
+function learnK118b(B,k){const V=v118bFix(),key=B.id+"#"+k;if(V.kn[key]==null)V.kn[key]=Math.floor(G.t);}
+function learnUnit118b(B,u,how){let n=0;B.seats.forEach((s,i)=>{if(s.u===u)n+=learnSeat118b(B,i,how);});if(n)log118b(`🔎 ${B.n}: ${n} name${n===1?"":"s"} in ${B.units[u]?unm118b(B.units[u]):"the tree"} — ${how}.`);return n;}
+function unitAt118b(B,city,dist){let u=dist?B.units.findIndex(x=>x.dist===dist):-1;if(u<0&&city)u=B.units.findIndex(x=>x.city===city);return u;}
+/* a local who knows one of them: a tie both sides see (each local at most one); once we have met the local, the name is known */
+let TL118B=null;
+/* the locals by city, once a game (they never move); the ties are worked out at most once a day (a day's new outsiders wait for the next) */
+let LB118B=null;
+function locBy118b(){if(LB118B&&LB118B.s===G.seed)return LB118B.m;const R=reg118();if(!R)return null;const byC=new Map();R.rows.forEach(x=>{if(x.src!=="loc"||x.dead||x.minor)return;const key=x.city==="Los Angeles"?"la:"+x.unit:x.city;let L=byC.get(key);if(!L)byC.set(key,L=[]);L.push(x);});LB118B={s:G.seed,m:byC};return byC;}
+function tl118b(){const day=Math.floor(G.t);if(TL118B&&TL118B.s===G.seed&&(TL118B.v===VER118B||day-TL118B.d<7))return TL118B;const T=trees118b();if(!T)return null;const byC=locBy118b();if(!byC)return null;const fw=new Map(),rv=new Map();
+	Object.values(T.o).forEach(B=>{const n=B.base+os118b(B.id).nk;for(let k=0;k<n;k++){const P=pers118b(B,k);if(!P||P.pid||!P.n||fw.has(P.n)||rv.has(P.n))continue;if(h118("tl|"+B.id+"|"+k)>=V118B.tie)continue;
+		const L=byC.get(P.city==="Los Angeles"?"la:"+P.dist:P.city)||(P.city==="Los Angeles"?byC.get("la:"+(DISTRICTS[Math.floor(h118("tld|"+B.id+"|"+k)*DISTRICTS.length)]||{}).id):null);if(!L||!L.length)continue;
+		for(let t=0;t<3;t++){const x=L[Math.floor(h118("tlx|"+t+"|"+B.id+"|"+k)*L.length)];if(x&&!rv.has(x.n)&&!fw.has(x.n)&&x.n!==P.n){fw.set(P.n,x);rv.set(x.n,P.n);break;}}}});
+	return TL118B={s:G.seed,d:day,v:VER118B,fw,rv};}
+function tieLoc118b(n){const M=tl118b();return M?M.fw.get(n)||null:null;}
+/* ---------- the trees' people in the Registry: profiles, faces, ages and six sentences come by themselves (src "tree") ---------- */
+SRC118.add("tree");
+function rows118b(R){const T=trees118b();if(!T)return;const seen=new Set();Object.values(T.o).forEach(B=>{const n=B.base+os118b(B.id).nk;for(let k=0;k<n;k++){const P=pers118b(B,k);if(!P||P.pid||!P.n||seen.has(P.n))continue;seen.add(P.n);
+	if(R.ix.has(P.n)&&R.ix.get(P.n).src!=="tree")continue;const i=seatOf118b(B,k),s=B.seats[i>=0?i:(k<B.base?k:0)],g=os118b(B.id).g[k],key=lad118b(B)[s.r][0];
+	const row={n:P.n,src:"tree",tag:TAGR118B[key]||"gangster",city:P.city,unit:P.dist||"",org:B.id,g:P.g,e:P.e,age:P.age,id:"t118b:"+B.id+"#"+k,ref:{b:B.id,k},ctry:P.ctry,dead:!!(g&&/killed|war|dead/.test(g[1]))};
+	R.rows.push(row);if(!R.ix.has(row.n))R.ix.set(row.n,row);let L=R.byTag.get(row.tag);if(!L)R.byTag.set(row.tag,L=[]);L.push(row);}});R.t118b=VER118B;}
+{const _r=reg118;reg118=function(){let R=_r.apply(this,arguments);try{if(R&&!BUILD118&&!trees118b.busy&&R.t118b!==VER118B){if(R.t118b!=null){RG118=null;R=_r.apply(this,arguments);}if(R&&R.t118b==null)rows118b(R);}}catch(e){console.warn("v118b registry",e);}return R;};}
+/* the draw never hands out a gang member unless asked */
+const SRCX118B=["fam","crew","con","new32","off","riv","pro","sp","law","loc","wf","par","cous","pre","pool"];
+{const _d=draw118;draw118=function(q,r){if(q&&!q.src)q=Object.assign({},q,{src:SRCX118B});return _d.call(this,q,r);};}
+{const _o=orgOf32;orgOf32=function(n){const r=_o.apply(this,arguments);if(r)return r;try{if(!trees118b.busy){const F=find118b(n);if(F)return F.B.id;}}catch(e){}return r;};}
+{const _k=orgKind32;orgKind32=function(k){if(!ORGX32[k]&&!FAC[k]){try{const o=org34o(k);if(o)return o.kind==="syn"?"cartel":o.kind==="biker"?"biker":"gang";}catch(e){}}return _k.apply(this,arguments);};}
+{const _n=orgName32;orgName32=function(k){const r=_n.apply(this,arguments);if(r===k){try{const o=org34o(k);if(o)return o.em+" "+o.n;}catch(e){}}return r;};}
+function seatTxt118b(F){const B=F.B,s=B.seats[F.i>=0?F.i:0],u=s&&s.u>=0&&B.units[s.u];return title118b(B,s.r)+" · "+B.n+(s&&s.pl?" · "+s.pl:u?" · "+unm118b(u):"");}
+{const _k=rank25;rank25=function(n,W_){try{if(W_&&!W_.riv&&!W_.off&&!W_.fam&&!W_.crew&&!W_.con){const F=find118b(n);if(F){const s=F.B.seats[F.i>=0?F.i:0],g=gone118bOf(F.B,F.k);return [lad118b(F.B)[s.r][1],(F.i<0&&g?"Once ":"")+seatTxt118b(F)];}}}catch(e){}return _k.apply(this,arguments);};}
+{const _j=jobOf118;jobOf118=function(x){if(x&&x.src==="tree"){const F=find118b(x.n);if(F)return seatTxt118b(F);}return _j.apply(this,arguments);};}
+{const _t=tg46;tg46=function(n){const o=_t.apply(this,arguments);try{if(!o.W.riv&&!o.W.off&&o.ok){const F=find118b(n);if(F&&F.i>=0){const s=F.B.seats[F.i],L=lad118b(F.B).length,top=1-s.r/L;o.org=F.B.id;o.lbl=title118b(F.B,s.r)+" of the "+F.B.n;o.m=Math.round((1.2+top*2)*10)/10;o.prot=Math.round(top*20);
+	const u=F.B.units[s.u];if(u&&u.dist)o.dist=u.dist;}}}catch(e){}return o;};}
+/* six sentences for a tree person */
+function bg118b(n){const F=find118b(n);if(!F)return "";const B=F.B,P=pers118b(B,F.k),i=F.i>=0?F.i:(F.k<B.base?F.k:0),s=B.seats[i],u=B.units[s.u],fe=P.g==="f",He=fe?"She":"He",he=fe?"she":"he",his=fe?"her":"his",him=fe?"her":"him";
+	const r=rng(G.seed+"|bg118b|"+n),t=title118b(B,s.r),L=lad118b(B)[s.r],where=s.pl||(u?unm118b(u):B.city),yrs=Math.max(1,Math.min(P.age-17,2+Math.floor(r()*18))),g=gone118bOf(B,F.k);
+	const above=s.p>=0?holder118b(B,s.p):-1,an=above>=0?(known118b(B,above,s.p)?name118b(B,above):"someone we do not know yet"):"an empty chair";
+	const S=[`${n} ${g&&F.i<0?"was":"is"} the ${t} of the ${B.n} in ${where}: ${L[3]}.`,
+		B.kind==="syn"?`${He} was born in ${CTRY118B[B.cul]||"the old country"} and has been with the ${B.n} for ${yrs} years.`:B.kind==="biker"?`${He} has ridden with the ${B.n} for ${yrs} years and wears the ${u?u.city:B.city} rocker.`:B.kind==="broker"?`${He} has done hard time in four state prisons and came out of each one with more friends.`:`${He} grew up in ${u&&u.dist?where:(u?u.city:B.city)} and was jumped in at ${Math.min(P.age,15+Math.floor(r()*6))<18?18:Math.min(P.age,15+Math.floor(r()*6))}.`,
+		F.k>=B.base?`${He} came in from outside on ${fmtDate(P.d||0)}, straight into a ${title118b(B,P.in!=null?P.in:s.r)}'s seat.`:pick(r,[`${He} came up the ladder the slow way, one seat at a time.`,`${He} earned the seat when the one before ${him} went down.`,`${He} was picked for the seat over two older men, and they still remember it.`]),
+		s.p>=0?`${He} answers to ${an}${above>=0?", the "+title118b(B,B.seats[s.p].r):""}.`:`Nobody in the ${B.n} stands above ${him}.`,
+		P.sc>.7?`Inside, they say ${he} is the one they would choose next: careful, clever and loyal.`:P.sc>.4?`Steady, not brilliant: ${he} does what is asked and asks for nothing more.`:`Reckless, and the others know it: ${his} seat is never quite safe.`,
+		g?`${He} left the seat on ${fmtDate(g[0])}: ${WHY118B[g[1]]||g[1]}.`:pick(r,[`For us: a name worth knowing before the next sit-down.`,`For us: ${he} knows where the money sleeps.`,`For us: the first one to talk if ${he} is ever taken.`,`For us: ${he} could be bought, or turned, by someone patient.`])];
+	return S.join(" ");}
+{const _b=bg76;bg76=function(n){try{if(!BUILD118){const R=rg118(n);if(R&&R.src==="tree"){const s=bg118b(n);if(s)return s;}}}catch(e){}return _b.apply(this,arguments);};}
+/* ---------- ties: the people of a set know each other; one in three knows a local ---------- */
+{const _w=wkey118;wkey118=function(x){if(x&&x.src==="tree"&&x.ref){const B=tree118bOf(x.ref.b);if(B){const i=seatOf118b(B,x.ref.k),s=B.seats[i];return "w:tr:"+B.id+"|"+(s?s.u:"x");}}return _w.apply(this,arguments);};}
+{const _p=pkey118;pkey118=function(x){if(x&&x.src==="tree")return "";return _p.apply(this,arguments);};}
+function tie118b(n,x){const pk=key44(n,x),u=h118("ev|"+pk),good=u<.7,pool=good?EVG118:EVB118,ev=pool[Math.floor(h118("e|"+pk)*pool.length)],yr=dateOf(G.t).y,yrs=Math.max(1,2+Math.floor(h118("y|"+pk)*20));
+	return {x,k:good?"friend":"enemy",ctx:"lc118b",yrs,y0:yr-yrs,ev,w:(good?1:-1)*Math.round(V118.evW[0]+h118("w|"+pk)*(V118.evW[1]-V118.evW[0])),good,a:pk.split("|")[0]};}
+{const _t=ties118;ties118=function(n){const L=_t.apply(this,arguments);try{if(L&&!L.t118b&&!BUILD118){L.t118b=1;const M=tl118b();if(M){const base=X=>(X||[]).filter(t=>!t.lt118b).length,room=x=>{let P=null;try{P=_t(x);}catch(e){}return base(L)<4&&base(P)<4;},add=x=>{if(!L.some(t=>t.x===x)&&room(x)){const t=tie118b(n,x);if(t){t.lt118b=1;L.push(t);}}};
+	const a=M.fw.get(n),b=M.rv.get(n);if(a)add(a.n);else if(b)add(b);}}}catch(e){}return L;};}
+{const _h=how118;how118=function(n,t){try{const k=t.ctx||"";if(k.startsWith("w:tr:")){const A=find118b(n),X=find118b(t.x);if(A&&X){const ua=A.B.units[A.B.seats[Math.max(0,A.i)].u];return `Both serve the ${A.B.n}${ua?" in "+unm118b(ua):""}: ${short22(n)} as ${title118b(A.B,A.B.seats[Math.max(0,A.i)].r)}, ${short22(t.x)} as ${title118b(X.B,X.B.seats[Math.max(0,X.i)].r)}.`;}}
+	if(k==="lc118b"){const A=find118b(n)?n:t.x,Lc=A===n?t.x:n,F=find118b(A),R=rg118(Lc);return `${short22(Lc)}${R&&R.ref&&R.ref.job?", the "+R.ref.job+",":""} knows ${short22(A)} from the street: ${F?"the "+F.B.n+"'s":"the gang's"} people drink where ${short22(Lc)} works.`;}}catch(e){}return _h.apply(this,arguments);};}
+/* ---------- the old systems open seats and tell us names ---------- */
+{const _d=dead46;dead46=function(n,how){const r=_d.apply(this,arguments);try{if(!MAPWIN){const F=gone118b(n,"killed","us");if(F){learnK118b(F.B,F.k);us118b(F.B,F.i,"killed");}}}catch(e){}return r;};}
+{const _a=addPr46;addPr46=function(n){const p=_a.apply(this,arguments);try{if(!MAPWIN){const F=gone118b(n,"taken","us");if(F){learnK118b(F.B,F.k);us118b(F.B,F.i,"taken");}}}catch(e){}return p;};}
+{const _f=V46free;V46free=function(p){const r=_f.apply(this,arguments);try{if(p&&!MAPWIN)back118b(p.n);}catch(e){}return r;};}
+{const _l=learn46;learn46=function(k,p,r){const x=_l.apply(this,arguments);try{if(p&&!MAPWIN){const F=find118b(p.n),O=F?null:(p.org?tree118bOf(p.org):null);
+	if(F){const g=os118b(F.B.id).g[F.k],i=F.i>=0?F.i:(g&&g[2]!=null?g[2]:0),u=F.B.seats[i].u;if(u>=0)learnUnit118b(F.B,u,"from "+short22(p.n)+" in the cell");else F.B.seats.forEach((s,j)=>{if(s.u<0)learnSeat118b(F.B,j);});}
+	else if(O){const u=unitAt118b(O,"Los Angeles",p.dist);if(u>=0)learnUnit118b(O,u,"from "+short22(p.n)+" in the cell");else O.seats.forEach((s,j)=>{if(isTop118b(O,j))learnSeat118b(O,j);});}}}catch(e){}return x;};}
+{const _a=after94;after94=function(p,T,res){const x=_a.apply(this,arguments);try{const B=T&&tree118bOf(T.org);if(B&&!MAPWIN){const u=unitAt118b(B,T.city,T.dist);if(u>=0){if(res==="ok")learnUnit118b(B,u,"what the raid turned up");else learnSeat118b(B,B.units[u].root);}}}catch(e){}return x;};}
+{const _f=flip30;flip30=function(key){const C=MAPWIN?null:cands30().find(c=>c.key===key);const x=_f.apply(this,arguments);try{if(C&&((G.v30&&G.v30.aff)||[]).some(a=>a.key===key||a.id===key)){const B=tree118bOf(C.f);if(B){const u=unitAt118b(B,"Los Angeles",C.dist);if(u>=0)learnUnit118b(B,u,"the set that came over talks");}}}catch(e){}return x;};}
+/* 🔎 FIND OUT: pay the street for one name */
+function cost118b(B,i){let d=0,x=i;while(B.seats[x]&&B.seats[x].p>=0&&d<8){d++;x=B.seats[x].p;}const s=B.seats[i];return V118B.find[Math.min(4,s.u<0&&s.r===0?0:d)];}
+function findOut118b(id,i){if(MAPWIN){post(window.opener,{gg:"cmd",c:"fo118b",a:[id,i]});toast("Sent.");return;}const B=tree118bOf(id);if(!B)return;const k=holder118b(B,i);if(k<0){toast("Nobody sits there right now.");return;}if(known118b(B,k,i)){toast("We know this one.");return;}
+	const c=cost118b(B,i);if(clean()+G.dirty<c){toast(money(c)+" needed.");return;}payAny(c);try{book14("law",c);}catch(e){}learnSeat118b(B,i);log118b(`🔎 ${B.n}: paid ${money(c)} to learn the ${title118b(B,B.seats[i].r)} — ${name118b(B,k)}.`);toast("🔎 "+name118b(B,k)+" — "+title118b(B,B.seats[i].r)+".");}
+CMDS.fo118b=(id,i)=>findOut118b(id,i);
+{const _u=upgrade;upgrade=function(o){const r=_u.apply(this,arguments);try{if(G)v118bFix();}catch(e){}return r;};}
+{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);try{if(G&&!MAPWIN)daily118b(day);}catch(e){console.warn("v118b day",e);}return r;};}
+/* the old v34 names of set bosses and chapter presidents read the tree now */
+xName34=function(o,city,k){const B=tree118bOf(o.id);if(!B)return "???";let i=-1;if(k==="pres"||k==="sc"){i=B.seats.findIndex(s=>s.u<0&&s.r===0);if(i<0){const u=unitAt118b(B,city==="national"?B.city:city,"");i=u>=0?B.units[u].root:0;}}
+	else{const u=unitAt118b(B,city,"");i=u>=0?B.units[u].root:-1;}const h=i>=0?holder118b(B,i):-1;return h>=0?name118b(B,h):"(vacant)";};
+/* ---------- v118b: blood on the tree — who killed or took whom, the doer's sign beside the seat, grudges, and the rivals' own hits (balanced) ---------- */
+/* [PROPOSED] hits: rival hits a month in the whole world · take: the share that are abductions · back: a rival's prisoner comes home (else found dead) after backD days
+   loss: what the victim's outfit thinks less of the doer by rank (top, middle, bottom) · friend: the victim's friends' share of it · our: what the victim's friends think less of us
+   usGain: what the victim's enemies think better of us · noFac: an outfit outside the old relations (clubs, small sets) for a kill / an abduction by us · cap: at most this much a month
+   from our blood with one outfit · decay: a month gives back this share of the grudge · war: a week of a gang war kills a man of each side on the tree this often
+   hostile: two outfits sharing a city hit each other at this relation or lower · top: a hit reaches the top of an outfit this often · proxy: the chance each month that a cartel sends a gang that works for it against its rival's gang */
+const V118BB={hits:6,take:.25,back:.7,backD:[10,40],loss:[12,6,3],friend:.35,our:[8,4,2],usGain:[3,2,1],noFac:[20,10],cap:15,decay:.15,war:.35,hostile:-30,top:.03,proxy:.5,news:2,keep:365};
+function tier118b(B,i){const s=B.seats[i];if(!s)return 2;if(s.p<0)return 0;const U=B.units[s.u];if(U&&U.root===i)return 1;return s.r<=Math.floor(lad118b(B).length/3)?1:2;}
+function fac118b(id){const o=org34o(id);return o&&o.fac&&FAC[o.fac]?o.fac:"";}
+/* how two outfits stand: the old gang relations (v16) where both have them; else the known friends and enemies, the same patron, and a seeded start by kind */
+function base118b(a,b){const fa=fac118b(a),fb=fac118b(b);
+	if(fa&&fb){if(al34(fa).includes(fb)||al34(fb).includes(fa))return 45;if(en34(fa).includes(fb)||en34(fb).includes(fa))return -50;
+		const ta=chain(fa).slice(-1)[0],tb=chain(fb).slice(-1)[0];if(FAC[fa].patron&&ta===tb)return 30;if(chain(fa).includes(fb)||chain(fb).includes(fa))return 40;}
+	const ka=(org34o(a)||{}).kind,kb=(org34o(b)||{}).kind,K=[ka,kb].sort().join("|"),u=h118("rx118b|"+pk16(a,b));
+	const R={"syn|syn":[-70,80],"biker|gang":[-45,60],"biker|biker":[-50,70],"gang|gang":[-40,60],"gang|syn":[-20,50],"biker|syn":[-15,45]}[K]||[-30,50];return Math.round(R[0]+u*R[1]);}
+function rx118b(a,b){if(a===b)return 100;const fa=fac118b(a),fb=fac118b(b),k=fa&&fb?pk16(fa,fb):"";if(k&&G.ai16&&G.ai16.rel[k]!=null)return G.ai16.rel[k];
+	return clamp(base118b(a,b)+(v118bFix().rr[pk16(a,b)]||0),-100,100);}
+function addRx118b(a,b,n){if(!a||!b||a===b||a==="us"||b==="us"||!n)return;const V=v118bFix(),fa=fac118b(a),fb=fac118b(b);n=Math.round(n);if(!n)return;
+	if(fa&&fb&&G.ai16){const k=pk16(fa,fb);if(G.ai16.rel[k]==null)G.ai16.rel[k]=base118b(a,b);addR16(fa,fb,n);V.rd[k]=(V.rd[k]||0)+n;return;}
+	const k=pk16(a,b);V.rr[k]=clamp((V.rr[k]||0)+n,-100,100);}
+/* a grudge fades: a month gives back part of what blood took (ours on the old relations, the rest on our own book) */
+function decay118b(){const V=v118bFix(),f=V118BB.decay;Object.keys(V.rd).forEach(k=>{const d=V.rd[k],g=Math.trunc(-d*f);if(g&&G.ai16){const [a,b]=k.split("|");addR16(a,b,g);V.rd[k]=d+g;}if(Math.abs(V.rd[k])<2)delete V.rd[k];});
+	Object.keys(V.rr).forEach(k=>{V.rr[k]=Math.trunc(V.rr[k]*(1-f));if(!V.rr[k])delete V.rr[k];});}
+/* who is where: the outfits of a city, from their trees */
+let CI118B=null;
+function cityIx118b(){const T=trees118b();if(!T)return new Map();if(CI118B&&CI118B.s===G.seed)return CI118B.m;const m=new Map();
+	Object.values(T.o).forEach(B=>{new Set(B.units.map(u=>u.city).concat([B.city])).forEach(c=>{if(!c)return;if(!m.has(c))m.set(c,[]);m.get(c).push(B.id);});});CI118B={s:G.seed,m};return m;}
+function citiesOf118b(B){return [...new Set(B.units.map(u=>u.city).concat([B.city]))].filter(Boolean);}
+function friends118b(id,city){const out=[],fa=fac118b(id);if(fa&&FAC[fa].patron&&tree118bOf(FAC[fa].patron))out.push(FAC[fa].patron);
+	(cityIx118b().get(city)||[]).forEach(x=>{if(x!==id&&!out.includes(x)&&rx118b(id,x)>=40)out.push(x);});return out.slice(0,2);}
+function enemies118b(id,city){return (cityIx118b().get(city)||[]).filter(x=>x!==id&&rx118b(id,x)<=V118BB.hostile).sort((a,b)=>rx118b(id,a)-rx118b(id,b)).slice(0,2);}
+/* the one who did it, when the street says (a churn death in a war): the worst enemy that shares the city */
+function foe118b(id,city,r){const E=enemies118b(id,city);if(!E.length||r()<.3)return "";return E[0];}
+function seatCity118b(B,i){const s=B.seats[i],U=s&&B.units[s.u];return U?U.city:B.city;}
+/* a seat falls: recorded with the doer's sign; the victim's outfit and its friends think less of the doer */
+function blood118b(B,i,why,by,via,day,w){const k=holder118b(B,i);if(k<0)return;const t=tier118b(B,i),city=seatCity118b(B,i);w=w==null?1:w;vacate118b(B,i,why,day,by,via);
+	const L=V118BB.loss[t]*w*(why==="taken"?.6:1);addRx118b(B.id,by,-L);friends118b(B.id,city).forEach(f=>addRx118b(f,by,-L*V118BB.friend));if(via)addRx118b(B.id,via,-L/2);
+	if(why==="taken")v118bFix().rt.push([B.id,k,day+V118BB.backD[0]+Math.floor(frac(G.seed,"rt118b",B.id+"|"+k+"|"+day)*(V118BB.backD[1]-V118BB.backD[0])),by]);
+}
+/* our own blood: the victim's friends think less of us, its enemies a little better; an outfit outside the old relations takes it itself (the old ones already do, v46) */
+function us118b(B,i,why){const V=v118bFix(),t=tier118b(B,i),city=seatCity118b(B,i),o=org34o(B.id);if(!o)return;
+	const hit=(x,n)=>{const ox=org34o(x);if(!ox||!n)return;const c=V.cap[x]||0;if(n<0){n=Math.max(n,-(V118BB.cap-c));if(n>=0)return;V.cap[x]=c-n;}addRel82(ox,Math.round(n));};
+	if(!fac118b(B.id))hit(B.id,-V118BB.noFac[why==="taken"?1:0]*(t===0?1.5:1));
+	friends118b(B.id,city).forEach(f=>hit(f,-V118BB.our[t]*(why==="taken"?.5:1)));enemies118b(B.id,city).forEach(e=>hit(e,V118BB.usGain[t]));}
+/* a rival's prisoner: home again, or found dead */
+function rtDaily118b(day){const V=v118bFix();if(!V.rt.length)return;V.rt=V.rt.filter(([id,k,due,by])=>{if(due>day)return true;const B=tree118bOf(id);if(!B)return false;const O=os118b(id),g=O.g[k];if(!g||g[1]!=="taken")return false;
+	if(frac(G.seed,"rb118b",id+"|"+k)<V118BB.back){const i=g[2];if(i!=null&&O.s[i]===-1){O.s[i]=k;if(k===i)delete O.s[i];delete O.v[i];delete O.g[k];bump118b();log118b(`↩ ${B.n}: ${name118b(B,k)} is back from the ${(org34o(by)||{}).n||by}.`);}else{g[1]="gone";bump118b();log118b(`↩ ${B.n}: ${name118b(B,k)} is back from the ${(org34o(by)||{}).n||by} — his seat was taken; he walked away.`);}}
+	else{g[1]="killed";g[0]=day;bump118b();addRx118b(id,by,-V118BB.loss[tier118b(B,g[2])]/2);log118b(`✝ ${B.n}: ${name118b(B,k)} was found dead — the ${(org34o(by)||{}).n||by} never let go.`);}return false;});}
+/* a month of rival blood: pairs that share a city and hate each other; cartels sometimes send a gang that works for them against a gang that works for the other */
+function riv118b(day){const T=trees118b();if(!T)return;const mk=dateOf(day),r=rng(G.seed+"|riv118b|"+mk.y+"-"+mk.m),P=[],seen=new Set(),N={n:0};
+	cityIx118b().forEach((L,city)=>{for(let x=0;x<L.length;x++)for(let y=x+1;y<L.length;y++){const a=L[x],b=L[y],key=pk16(a,b);if(seen.has(key))continue;const v=rx118b(a,b);if(v>V118BB.hostile)continue;seen.add(key);P.push({a,b,city,w:(V118BB.hostile-v+10)/70});}});
+	let tot=P.reduce((s,p)=>s+p.w,0);for(let n=0;n<V118BB.hits&&P.length&&tot>0;n++){let u=r()*tot,j=P.length-1;for(let x=0;x<P.length;x++){u-=P[x].w;if(u<=0){j=x;break;}}const p=P.splice(j,1)[0];tot-=p.w;
+		const by=r()<.5?p.a:p.b;hit118b(T,by,by===p.a?p.b:p.a,"",p.city,r,day,N);}
+	/* the proxy: a cartel that hates another sends a gang that works for it against a gang that works for the other, where both have a set */
+	if(r()<V118BB.proxy){const S=Object.keys(T.o).filter(x=>T.o[x].kind==="syn"),ws=g=>Object.keys(T.o).filter(x=>{const f=fac118b(x);return f&&FAC[f].kind==="gang"&&chain(f).includes(g);}),Q=[];
+		for(let x=0;x<S.length;x++)for(let y=0;y<S.length;y++){if(x===y||rx118b(S[x],S[y])>V118BB.hostile)continue;const G1=ws(S[x]),G2=ws(S[y]);G1.forEach(a=>G2.forEach(b=>{if(a===b)return;const cb=citiesOf118b(T.o[b]);citiesOf118b(T.o[a]).forEach(c=>{if(cb.includes(c))Q.push([S[x],a,b,c]);});}));}
+		if(Q.length){const q=Q[Math.floor(r()*Q.length)];hit118b(T,q[1],q[2],q[0],q[3],r,day,N);}}}
+function hit118b(T,by,vic,via,city,r,day,N){const B=T.o[vic];if(!B)return;const S=B.seats.map((s,i)=>i).filter(i=>{const k=holder118b(B,i);if(k<0)return false;const Q=pers118b(B,k);if(!Q||Q.pid||Q.cid)return false;if(tier118b(B,i)===0&&r()>V118BB.top)return false;return seatCity118b(B,i)===city;});
+	if(!S.length)return;const wt=S.map(i=>[1,3,8][tier118b(B,i)]),ws=wt.reduce((s,v)=>s+v,0);let q=r()*ws,i=S[S.length-1];for(let x=0;x<S.length;x++){q-=wt[x];if(q<=0){i=S[x];break;}}
+	const why=r()<V118BB.take?"taken":"killed",kn=known118b(B,holder118b(B,i),i);blood118b(B,i,why,by,via,day);
+	if(N.n<V118BB.news&&(city==="Los Angeles"||kn)&&G.ai16){N.n++;try{news16("street","🗣️",`${(org34o(by)||{}).n} hit the ${B.n} in ${city}: a ${title118b(B,B.seats[i].r)} ${why==="taken"?"was taken":"is dead"}${via&&org34o(via)?" — the "+org34o(via).n+" are behind it, people say":""}.`);}catch(e){}}}
+/* a week of a gang war (v16) leaves its dead on both trees */
+{const _w=warTick16;warTick16=function(w,day){const x=_w.apply(this,arguments);try{if(!MAPWIN&&w&&!w.end){[[w.a,w.b],[w.b,w.a]].forEach(([f,o])=>{const B=tree118bOf(f);if(!B||frac(G.seed,"wt118b",w.id+"|"+f+"|"+day)>=V118BB.war)return;
+	const us=(w.d||[]).map(d=>unitAt118b(B,"Los Angeles",d)).filter(u=>u>=0),S=B.seats.map((s,i)=>i).filter(i=>{const k=holder118b(B,i);if(k<0||tier118b(B,i)===0)return false;const Q=pers118b(B,k);return Q&&!Q.pid&&(us.length?us.includes(B.seats[i].u):seatCity118b(B,i)==="Los Angeles");});
+	if(S.length)blood118b(B,S[Math.floor(frac(G.seed,"wi118b",w.id+"|"+f+"|"+day)*S.length)],"killed",tree118bOf(o)?o:"","",day);});}}catch(e){}return x;};}
+/* the sign of who did it: ours (Bone 17 on the street, La Cattedrale over a cartel) or the outfit's own */
+function sign118b(by,B){if(!by)return "";if(by==="us"){const c=B&&(B.kind==="syn"||B.kind==="broker");return `<span class="sg118b us ${c?"ct":"bn"}">${c?SVG47.catt:SVG47.b17}</span>`;}
+	const o=org34o(by),D=tree118bOf(by);return `<span class="sg118b" style="--c:${D?col118b(D):"#8a2a2a"}">${o?o.em||"🔫":"🔫"}</span>`;}
+function doer118b(by,B){if(by==="us")return B&&(B.kind==="syn"||B.kind==="broker")?"La Cattedrale (us)":"Bone 17 (us)";const o=org34o(by);return o?"the "+o.n:"unknown gunmen";}
+/* the last one who fell from this seat: a small crossed-out portrait on its right, the doer's sign on top */
+function fallen118b(B,i){const O=os118b(B.id),day=Math.floor(G.t),E=Object.entries(O.g).filter(([k,g])=>g[2]===i&&(g[1]==="killed"||g[1]==="taken"||g[1]==="war"||g[1]==="dead"||g[1]==="held")&&day-g[0]<=V118BB.keep).sort((a,b)=>b[1][0]-a[1][0]);
+	if(!E.length)return "";const [k,g]=E[0],K=+k,n=name118b(B,K),kn=known118b(B,K,i)||g[3]==="us",tk=g[1]==="taken"||g[1]==="held",t=title118b(B,B.seats[i].r),who=g[3]?doer118b(g[3],B):"unknown gunmen",via=g[4]&&org34o(g[4])?" on orders from the "+org34o(g[4]).n:"";
+	const tip=`${tk?"⛓":"✝"} ${kn?n:"A "+t} — ${tk?"taken":"killed"} by ${who}${via}, ${fmtDate(g[0])}. ${g[3]?(g[3]==="us"?`The ${B.n} and their friends think less of us for it.`:`The ${B.n} will not forget: they and their friends think less of ${who}.`):"Nobody is saying who."}${E.length>1?" "+E.length+" have fallen from this seat in a year.":""}`;
+	return `<span class="fl118b${tk?" tk":""}"${kn?` data-p24="${esc(n)}"`:""} data-tip="${esc(tip)}"><span class="ff118b">${kn?face75(n):"<i>?</i>"}</span><i class="xx118b">${tk?"⛓":""}</i>${sign118b(g[3],B)}${E.length>1?`<sup>×${E.length}</sup>`:""}</span>`;}
+/* BLOOD · LAST YEAR in the tree's side column: who hit them, and how they stand with each */
+function blood118bBox(B){const O=os118b(B.id),day=Math.floor(G.t),M={};Object.values(O.g).forEach(g=>{if(!g[3]||day-g[0]>V118BB.keep)return;const m=M[g[3]]=M[g[3]]||{k:0,t:0};if(g[1]==="taken"||g[1]==="held")m.t++;else m.k++;});
+	const L=Object.entries(M).sort((a,b)=>(b[1].k+b[1].t)-(a[1].k+a[1].t)).slice(0,5);if(!L.length)return `<span class="lb118b">BLOOD · LAST YEAR</span><div class="bl118b"><div class="no">No blood on this tree yet.</div></div>`;
+	return `<span class="lb118b">BLOOD · LAST YEAR</span><div class="bl118b">${L.map(([by,m])=>{const v=by==="us"?rel82(org34o(B.id)):rx118b(B.id,by);
+		return `<div data-tip="${esc(doer118b(by,B))}: ${m.k} killed, ${m.t} taken in a year. How the ${esc(B.n)} stand with them: ${v}.">${sign118b(by,B)}<b>${esc(doer118b(by,B).replace(/^the /,""))}</b><span>${m.k?"✝"+m.k:""}${m.t?" ⛓"+m.t:""}</span><span class="${v<0?"r":"g"}">${v>0?"+":""}${v}</span></div>`;}).join("")}</div>`;}
+/* the Plug's contacts (v24) drew from small lists and repeat; in a game started on the name book (v118) a repeat gets a name of its own culture, once */
+{const _c=cc24;cc24=function(){const L=_c.apply(this,arguments);try{if(!G||!G.v118||!G.v118.nb||L.r118b===G.seed)return L;const used=new Set();W.people.forEach(p=>used.add(p.name));
+	L.forEach(x=>{if(used.has(x.n)){const g=(typeof gName53==="function"&&gName53(x.n))||"m";x.n=un118b(rng(G.seed+"|cc118b|"+x.id),CUL118B[x.syn]||"mx",g,used,null);}used.add(x.n);});L.r118b=G.seed;}catch(e){}return L;};}
+/* ---------- the tree: drawn like the Organigram, with the look of its kind ---------- */
+const TU118B={};
+const KICK118B={syn:"THE CARTEL'S TREE",gang:"THE GANG'S SETS",biker:"THE CLUB'S CHAPTERS",broker:"THE MESA AND ITS YARDS"};
+const PAL118B=["#b8323a","#2f6fb5","#3d8a4e","#c08a2a","#7a4bb0","#b55a2a","#2a8a8a","#8a2a6a"];
+function col118b(B){const o=org34o(B.id)||{},F=o.fac?FAC[o.fac]:null;if(F&&F.c)return F.c;return PAL118B[Math.floor(h118("col|"+B.id)*PAL118B.length)];}
+function card118b(B,i){const s=B.seats[i],k=holder118b(B,i),L=lad118b(B)[s.r],t=title118b(B,s.r),O=os118b(B.id),pl=s.pl&&B.seats[s.p]&&B.seats[s.p].pl!==s.pl?`<span class="pl118b">${esc(s.pl)}</span>`:"";
+	if(k<0){const d=O.v[i]!=null?Math.max(0,O.v[i]-Math.floor(G.t)):0;return `${pl}<div class="sc118b vac" data-tip="${esc(t)}: ${esc(L[3])}. The seat is empty: ${disc118b(B)>=.7?"a disciplined outfit fills it fast":"a loose outfit takes its time"} — someone moves up in about ${d} day${d===1?"":"s"}."><div class="pt118b">🪑</div><b>VACANT</b><span class="rk118b">${L[1]} ${esc(t)}</span><span class="dy118b">~${d} d</span>${fallen118b(B,i)}</div>`;}
+	const kn=known118b(B,k,i);if(!kn)return `${pl}<div class="sc118b unk" data-fo118b="${esc(B.id)}|${i}" data-tip="${esc(t)}: ${esc(L[3])}. We do not know who sits here yet — click for the ways to learn the name."><div class="pt118b">??</div><b>??</b><span class="rk118b">${L[1]} ${esc(t)}</span>${fallen118b(B,i)}</div>`;
+	const n=name118b(B,k),P=pers118b(B,k),nw=k>=B.base&&P&&P.d!=null&&Math.floor(G.t)-P.d<60;
+	return `${pl}<div class="sc118b kn${nw?" nw":""}" data-p24="${esc(n)}" data-tip="${esc(n)} — ${esc(t)}: ${esc(L[3])}.${nw?" New in the seat.":""}"><div class="pt118b">${face75(n)}</div><b>${esc(n)}</b><span class="rk118b">${L[1]} ${esc(t)}</span>${fallen118b(B,i)}</div>`;}
+function li118b(B,i,u){const K=B.seats.map((s,j)=>j).filter(j=>B.seats[j].p===i&&B.seats[j].u===u);return `<li>${card118b(B,i)}${K.length?`<ul>${K.map(j=>li118b(B,j,u)).join("")}</ul>`:""}</li>`;}
+function unm118b(U){return U?U.nm+(U.side?(/^(chapter|region|yard)/.test(U.side)?" "+U.side:" · "+U.side):""):"";}
+function unitTxt118b(B,u){const U=B.units[u],h=holder118b(B,U.root),idx=B.seats.map((s,j)=>j).filter(j=>B.seats[j].u===u);let kn=0,vac=0;idx.forEach(j=>{const k=holder118b(B,j);if(k<0)vac++;else if(known118b(B,k,j))kn++;});
+	return {head:h<0?"vacant":known118b(B,h,U.root)?short22(name118b(B,h)):"??",kn,vac,tot:idx.length};}
+function tree118b(id,u){const B=tree118bOf(id),o=org34o(id);if(!B||!o)return;if(u!=null)TU118B[id]=u;u=TU118B[id];if(u==null||!B.units[u])u=0;TU118B[id]=u;
+	const top=B.seats.map((s,j)=>j).filter(j=>B.seats[j].u<0),root=top.find(j=>B.seats[j].p<0),rest=top.filter(j=>j!==root);
+	let kn=0,vac=0;B.seats.forEach((s,j)=>{const k=holder118b(B,j);if(k<0)vac++;else if(known118b(B,k,j))kn++;});const d=disc118b(B);
+	const groups={};rest.forEach(j=>{const t=title118b(B,B.seats[j].r);(groups[t]=groups[t]||[]).push(j);});
+	const topH=root!=null?`<div class="tp118b"><div class="tl118b"><span class="lb118b">${KIND34[o.kind]?KIND34[o.kind][0]:""} AT THE TOP</span><div class="rw118b">${card118b(B,root)}</div></div>${Object.entries(groups).map(([t,L])=>`<div class="tg118b"><span class="lb118b">${esc(t.toUpperCase())}</span><div class="rw118b">${L.map(j=>card118b(B,j)).join("")}</div></div>`).join("")}</div>`
+		:`<div class="tp118b gang"><span class="lb118b">EVERY SET RUNS ITSELF</span><p>${esc(o.n)} has no single head here: ${B.units.length} sets, each with its own shot caller. Pick a set on the left.</p></div>`;
+	const U=B.units[u],ut=U?unitTxt118b(B,u):null;
+	const list=`<div class="ul118b"><span class="lb118b">${B.kind==="syn"?"REGIONS":B.kind==="biker"?"CHAPTERS":B.kind==="broker"?"YARDS":"SETS"} · ${B.units.length}</span><div class="ug118b" style="--n118b:${B.units.length>18?2:1}">${B.units.map((x,j)=>{const t=unitTxt118b(B,j);
+		return `<div class="ub118b${j===u?" on":""}" data-u118b="${esc(id)}|${j}" data-tip="${esc(x.nm)}: ${t.kn} of ${t.tot} names known${t.vac?", "+t.vac+" seat"+(t.vac===1?"":"s")+" empty":""}."><span class="ui118b">${x.ic}</span><b>${esc(x.nm)}</b><span class="uh118b">${x.side&&B.kind==="gang"?esc(x.side)+" · ":""}${esc(t.head)}</span><span class="uk118b">${t.kn}/${t.tot}${t.vac?" · 🪑"+t.vac:""}</span></div>`;}).join("")}</div>
+		<span class="lb118b">LATELY</span><div class="lt118b">${v118bFix().log.filter(x=>x[1].indexOf(B.n+":")>=0).slice(0,5).map(x=>`<div>${esc(x[1].replace(B.n+": ",""))}</div>`).join("")||`<div>Nothing has moved since we started watching.</div>`}</div>${blood118bBox(B)}</div>`;
+	const nums=`<div class="nm118b"><span>👥 <b>${B.seats.length}</b> seats</span><span>🔎 <b>${kn}</b> names known</span><span>🪑 <b>${vac}</b> empty</span><span data-tip="How fast an empty seat is filled: a disciplined outfit moves the next man up within days, a loose one takes weeks. [PROPOSED]">${d>=.7?"⚡ Disciplined":"🐢 Loose"} · a seat fills in ${Math.round(V118B.delay[0]+(1-d)*V118B.delay[1]*.3)}–${Math.round(V118B.delay[0]+(1-d)*V118B.delay[1])} days</span></div>`;
+	const main=`<div class="mn118b">${nums}${topH}${U?`<div class="un118b"><span class="lb118b">${U.ic} ${esc(unm118b(U).toUpperCase())} · ${ut.kn}/${ut.tot} KNOWN</span><ul class="ot118b">${li118b(B,U.root,u)}</ul></div>`:""}<div class="fo118b" hidden></div></div>`;
+	const tut=ii(TUTOR["main|The trees"]||"");const again=$("#modal").classList.contains("on")&&who32()==="t118b:"+id;
+	const m=pop62("t118b:"+id,{ic:o.em,kick:KICK118B[B.kind],title:esc(o.n)+" "+tut,body:`<div class="tb118b k-${B.kind}" style="--oc118b:${col118b(B)}">${list}${main}</div>`,w:2360,cls:"tr118b k-"+B.kind},again);
+	fit118b(m);}
+function fit118b(m){try{const P=m.querySelector(".pop.tr118b");if(!P)return;const T=P.querySelector(".ot118b");if(T){T.style.zoom="";const W=T.parentElement.clientWidth-8;if(T.scrollWidth>W)T.style.zoom=String(Math.max(.55,W/T.scrollWidth));}
+	P.style.removeProperty("zoom");const h=P.getBoundingClientRect().height,lim=innerHeight-24;if(h>lim)P.style.setProperty("zoom",String(Math.max(.7,lim/h)),"important");}catch(e){}}
+function ways118b(B,i){const s=B.seats[i],t=title118b(B,s.r),c=cost118b(B,i),top=isTop118b(B,i),U=B.units[s.u];
+	const W=[["🔎",`Pay the street for the name — ${money(c)}, today`,"",1],["🤝","Sit down with them: names their heads","Missions › The Circle › Sit-downs",top],["💵","Ask around in their file: names their heads","their file › Ask around",top],
+		["⛓️","Take one of theirs and ask in the cell: names a whole set","a kill or abduct from a person's page",1],["🗡️","Raid one of their spots: names the set there","Missions › Jobs › Raids",s.u>=0],
+		["🏘️","Meet the locals of "+(U?U.city:B.city)+": one in three of their people drinks where a local works","the city page › People",1],["🦴","A set that comes over to us talks about the rest","Family & Crew › Recruiting › Affiliates",B.kind==="gang"]];
+	return `<div class="fh118b"><b>${lad118b(B)[s.r][1]} ${esc(t)} — ??</b><button class="x118b" data-fx118b="1">✕</button></div><p>${esc(lad118b(B)[s.r][3])}.${s.pl?" "+esc(s.pl)+".":U?" "+esc(unm118b(U))+".":""}</p>
+		<button class="buy g" data-fb118b="${esc(B.id)}|${i}">🔎 FIND OUT — ${money(c)}</button><div class="fw118b">${W.slice(1).filter(w=>w[3]).map(w=>`<div><span>${w[0]}</span><b>${esc(w[1])}</b><i>${esc(w[2])}</i></div>`).join("")}</div>`;}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-t118b],[data-u118b],[data-fo118b],[data-fb118b],[data-fx118b]");if(!t)return;
+	if(t.dataset.t118b){e.preventDefault();e.stopPropagation();tree118b(t.dataset.t118b);return;}
+	if(t.dataset.u118b){const [id,u]=t.dataset.u118b.split("|");tree118b(id,+u);return;}
+	const box=document.querySelector("#modal .fo118b");
+	if(t.dataset.fx118b){if(box)box.hidden=true;return;}
+	if(t.dataset.fo118b){const [id,i]=t.dataset.fo118b.split("|"),B=tree118bOf(id);if(!B||!box)return;box.innerHTML=ways118b(B,+i);box.hidden=false;return;}
+	if(t.dataset.fb118b){const [id,i]=t.dataset.fb118b.split("|");findOut118b(id,+i);if(!MAPWIN)tree118b(id);}},true);
+{const _f=orgFoot34;orgFoot34=function(o){const h=_f.apply(this,arguments)||"";try{if(o&&tree118bOf(o.id))return `<button class="buy g" data-t118b="${esc(o.id)}">🌳 THE TREE</button>`+h;}catch(e){}return h;};}
+V111.noz+=",.tr118b";
+TUTOR["main|The trees"]="Every cartel, gang set, motor club chapter and La Eme's yards has a tree made with people, down to the lowest rank (adults only). A name shows as ?? until we learn it: pay the street (🔎 FIND OUT), sit down with them, ask around in their file, take one of theirs and ask in the cell, raid one of their spots, meet the locals who know them, or turn a set. When someone is killed, taken or arrested the seat opens: the best one below moves up — within days in a disciplined outfit, within weeks in a loose one — and the bottom is filled by new faces from outside. The last one who fell from a seat stays beside it for a year: a small portrait crossed out in red (⛓ when taken), with the sign of who did it on top — ours (Bone 17 on the street, La Cattedrale over a cartel) or the other outfit's. Blood is remembered: the outfit and its friends think less of whoever did it, its enemies a little better; BLOOD · LAST YEAR shows who hit them and how they stand with each. The other outfits do it to each other too — cartels over the same market, a cartel sending the gang that works for it against the gang of its rival, clubs against gangs — about six times a month in the whole world, plus the dead of the gang wars; grudges fade a little every month [PROPOSED numbers]. Click a known face for the person's page.";
+/* ===== end v118b ===== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -38048,6 +38476,75 @@ body.rm103 .nd64.c117.p::before,body.rm103 #wo117 i,body.rm103 .cd117 s,body.rm1
 .wn118:hover{color:#fff;text-decoration:underline}
 .wn118.met{color:#9fd17a}
 /* end v118 css */
+/* v118b: the hierarchies — the trees of every cartel, gang set, motor club chapter and La Eme's yards */
+.pop.tr118b{--ln118b:#c9a95a;--cd118b:#1d1a17;--bd118b:#8a7440;--tx118b:#f2e6c8}
+.pop.tr118b.k-syn{--ln118b:#d4af37;--cd118b:#2a1212;--bd118b:#b48a2c}
+.pop.tr118b.k-biker{--ln118b:#d07a2c;--cd118b:#151515;--bd118b:#d07a2c}
+.pop.tr118b.k-broker{--ln118b:#7fa3c8;--cd118b:#141c26;--bd118b:#55779c}
+.pop.tr118b.k-gang{--ln118b:var(--oc118b,#c9a95a);--cd118b:#18191d;--bd118b:var(--oc118b,#8a7440)}
+.tb118b{display:grid;grid-template-columns:390px 1fr;gap:16px;align-items:start;color:var(--tx118b)}
+.tb118b .lb118b{display:block;font:700 12px/1.2 "Courier New",monospace;letter-spacing:.12em;color:var(--ln118b);margin:2px 0 6px}
+.ul118b{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ug118b{display:grid;grid-template-columns:repeat(var(--n118b,1),1fr);gap:5px;margin-bottom:10px}
+.ub118b{display:grid;grid-template-columns:24px 1fr auto;grid-template-rows:auto auto;column-gap:6px;padding:5px 8px;border-radius:7px;background:var(--cd118b);border:1px solid #ffffff22;cursor:pointer;font-size:13px}
+.ub118b:hover{border-color:var(--ln118b)}.ub118b.on{border:2px solid var(--ln118b);box-shadow:0 0 10px color-mix(in srgb,var(--ln118b) 45%,transparent)}
+.ub118b .ui118b{grid-row:1/3;font-size:18px;align-self:center}.ub118b b{font-size:13px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ub118b .uh118b{grid-column:2;font-size:12px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ub118b .uk118b{grid-row:1/3;grid-column:3;align-self:center;font:700 12px "Courier New",monospace;color:var(--ln118b)}
+.lt118b{font-size:12.5px;line-height:1.35;display:flex;flex-direction:column;gap:4px}.lt118b div{padding:4px 6px;border-left:2px solid var(--ln118b);background:#ffffff08}
+.mn118b{position:relative;min-width:0;display:flex;flex-direction:column;gap:10px}
+.nm118b{display:flex;gap:10px;flex-wrap:wrap}.nm118b span{padding:5px 12px;border-radius:20px;background:var(--cd118b);border:1px solid var(--bd118b);font-size:13px}
+.tp118b{display:flex;gap:18px;justify-content:center;align-items:flex-start;padding:10px;border-radius:10px;background:linear-gradient(180deg,#ffffff0a,#0000);border:1px solid #ffffff1a}
+.tp118b.gang{flex-direction:column;align-items:center;text-align:center}.tp118b.gang p{margin:0;font-size:14px}
+.tp118b .rw118b{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.tl118b{text-align:center}.tg118b{text-align:center;max-width:520px}
+.un118b{padding:8px 6px 4px;border-radius:10px;border:1px solid #ffffff1a;background:radial-gradient(ellipse at top,color-mix(in srgb,var(--ln118b) 12%,transparent),transparent 70%);text-align:center}
+.ot118b,.ot118b ul{display:flex;justify-content:center;list-style:none;margin:0;padding:0;position:relative}
+.ot118b ul{padding-top:16px}
+.ot118b li{display:flex;flex-direction:column;align-items:center;position:relative;padding:16px 3px 0}
+.ot118b>li{padding-top:0}
+.ot118b li::before,.ot118b li::after{content:"";position:absolute;top:0;right:50%;width:50%;height:16px;border-top:2px solid var(--ln118b)}
+.ot118b li::after{right:auto;left:50%;border-left:2px solid var(--ln118b)}
+.ot118b li:only-child::before,.ot118b li:only-child::after{border-top:0}
+.ot118b li:only-child::after{left:50%}
+.ot118b li:first-child::before,.ot118b li:last-child::after{border-top:0}
+.ot118b li:last-child::before{border-right:2px solid var(--ln118b);border-radius:0 6px 0 0}
+.ot118b li:first-child::after{border-radius:6px 0 0 0}
+.ot118b>li::before,.ot118b>li::after{display:none}
+.ot118b ul::before{content:"";position:absolute;top:0;left:50%;height:16px;border-left:2px solid var(--ln118b)}
+.sc118b{width:112px;padding:6px 4px 5px;border-radius:9px;background:var(--cd118b);border:2px solid var(--bd118b);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 3px 8px #0007;transition:transform .15s}
+.sc118b:hover{transform:translateY(-2px);border-color:var(--ln118b)}
+.sc118b .pt118b{width:54px;height:54px;border-radius:50%;overflow:hidden;background:#0009;border:2px solid var(--ln118b);display:grid;place-items:center;font:700 20px "Courier New",monospace;color:var(--ln118b)}
+.sc118b .pt118b svg{width:100%;height:100%;display:block}
+.sc118b b{font-size:12.5px;line-height:1.15;text-align:center;word-break:break-word}
+.sc118b .rk118b{font-size:12px;line-height:1.15;opacity:.85;text-align:center}
+.sc118b.unk{border-style:dashed;opacity:.92}.sc118b.unk b{font:700 15px "Courier New",monospace;letter-spacing:.2em}
+.sc118b.vac{border-style:dotted;background:repeating-linear-gradient(45deg,#0000 0 8px,#ffffff08 8px 16px),var(--cd118b)}.sc118b.vac .dy118b{font:700 12px "Courier New",monospace;color:#e0a050}
+.sc118b.nw{box-shadow:0 0 0 2px #6fbf8a,0 3px 8px #0007}
+.k-syn .sc118b.kn .pt118b{border-color:#d4af37;box-shadow:0 0 6px #d4af3766}
+.k-biker .sc118b{background:linear-gradient(160deg,#202020,#0d0d0d)}.k-biker .sc118b .rk118b{color:#e8a060}
+.pl118b{display:block;font:700 12px/1.1 "Courier New",monospace;color:var(--ln118b);margin-bottom:3px;white-space:nowrap}
+.fo118b{position:absolute;right:6px;top:50px;width:430px;z-index:3;padding:12px 14px;border-radius:10px;background:#120f0c;border:2px solid var(--ln118b);box-shadow:0 10px 30px #000c;text-align:left;font-size:13.5px}
+.fo118b .fh118b{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px}.fo118b p{margin:6px 0 10px}
+.fo118b .x118b{background:none;border:0;color:var(--tx118b);font-size:16px;cursor:pointer}
+.fo118b .fw118b{display:flex;flex-direction:column;gap:5px;margin-top:10px}.fo118b .fw118b div{display:grid;grid-template-columns:22px 1fr;column-gap:6px;font-size:13px}
+.fo118b .fw118b i{grid-column:2;font-style:normal;font-size:12px;opacity:.75}
+@media (prefers-reduced-motion:reduce){.sc118b{transition:none}.sc118b:hover{transform:none}}
+/* v118b: blood on the tree — the last one who fell from a seat, crossed out, with the doer's sign */
+.sc118b{position:relative}
+.fl118b{position:absolute;right:-10px;top:8px;width:30px;height:30px;cursor:pointer;z-index:2}
+.fl118b .ff118b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;overflow:hidden;background:#1a0d0d;border:2px solid #e0262f;box-shadow:0 0 0 1px #000,0 2px 5px #000a}.fl118b .ff118b svg{filter:grayscale(1) brightness(.9)}
+.fl118b .ff118b svg{width:100%;height:100%;display:block}.fl118b .ff118b i{font:700 14px "Courier New",monospace;color:#e6b3b3;font-style:normal}
+.fl118b .xx118b{position:absolute;inset:0;pointer-events:none;font-style:normal}
+.fl118b:not(.tk) .xx118b::before,.fl118b:not(.tk) .xx118b::after{content:"";position:absolute;left:-2px;right:-2px;top:13px;height:3px;background:#e0262f;border-radius:2px;box-shadow:0 0 3px #000}
+.fl118b:not(.tk) .xx118b::before{transform:rotate(45deg)}.fl118b:not(.tk) .xx118b::after{transform:rotate(-45deg)}
+.fl118b.tk .ff118b{border-color:#c08a2a}.fl118b.tk .xx118b{display:grid;place-items:center;font-size:15px;text-shadow:0 0 3px #000}
+.sg118b{position:absolute;right:-7px;top:-8px;width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-size:10px;line-height:1;background:var(--c,#8a2a2a);border:1.5px solid #f2e6c8;box-shadow:0 1px 3px #000a;overflow:hidden}
+.sg118b.us{background:#120c08;border-color:#d4af37}.sg118b.us svg{width:15px;height:15px;display:block}
+.fl118b sup{position:absolute;left:-8px;bottom:-6px;font:700 12px "Courier New",monospace;color:#ff8a8a;text-shadow:0 0 3px #000}
+.bl118b{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.bl118b>div{display:grid;grid-template-columns:22px 1fr auto auto;gap:6px;align-items:center;font-size:12.5px;padding:3px 6px;border-radius:6px;background:#0005;position:relative}
+.bl118b>div .sg118b{position:static;width:20px;height:20px;font-size:12px}.bl118b>div .sg118b.us svg{width:18px;height:18px}
+.bl118b>div b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bl118b .r{color:#ff8a8a;font-weight:700}.bl118b .g{color:#8fd19e;font-weight:700}.bl118b .no{grid-template-columns:1fr;opacity:.8}
+/* end v118b css */
 
 
 </style>

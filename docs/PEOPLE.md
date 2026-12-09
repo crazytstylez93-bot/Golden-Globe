@@ -148,6 +148,7 @@ The Registry (idea 1) makes the missing people from the seed, lazily per city: n
    - the missing jobs (inside men, prison guards, dealers, agents, dock workers, pilots, bankers, surgeons, chemists, editors, arms dealers, celebrities).
 
 ### Part 2 — v118b: the hierarchies
+*Built in Session 62 (v118b): 76 outfits (14 cartels with 38 regions, La Eme with 4 yards, 51 gangs with 373 sets in every city they hold, 10 clubs with 99 chapters), about 6,600 seats; the owner added blood on the tree (the fallen crossed out with the doer's sign, grudges, the rivals' own hits, balanced) and sets on real districts and streets. A "rat" is a set that comes over and talks.*
 1. **Ladders:**
    - **cartel:** Jefe · Lugarteniente (regional) · Jefe de plaza · Célula commander · Sicario · Halcón · Mula · Contador / lavador · Afiliados;
    - **gang**, by set (clique): Shot caller / OG · Lieutenant / coordinator · Soldier · Baby gangster · Associate / hang-around;

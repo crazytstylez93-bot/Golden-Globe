@@ -1710,3 +1710,12 @@ The owner: "Okay check the full file for bugs, wrong code, double code and lag".
 - **The city page:** the people of the world fill show as boxes by job under the locals; it fits one view at 1440 and 1294.
 - **Tests:** `v118.js` (32 checks, also `H=1294`); the battery in the scratchpad (see the report).
 
+### v118b — the hierarchies, blood on the tree (Part 2 of the plan in `docs/PEOPLE.md` §7)
+- **Asked:** "okay do that, then do the merge and push" (Part 2, then merge into `main`); mid-build: "make sure the gang sets are linked to the real regions … when we kill someone … a small profile that's red crossed on the right side of the position … and a Bone 17 (or another gang) sign … same for abductions … automatically … balanced … same for cartels … cartels who do this with gangs … or MC gangs against gangs. There should be wars anyway but make sure it's balanced."
+- **Built:** 76 trees, about 6,600 seats, built in about half a second from the seed and never stored (only what moved: `G.v118b.o[org]` seats, outsiders, the fallen, due seats). Tree people join the Registry (src `tree`), so their faces, ages, titles and six sentences come by themselves.
+- **Speed:** the first version took 41 ms a day — every vacancy rebuilt the Registry (ties to locals and the name check). Now the locals are read once a game, the ties once a week, and the outsiders' names checked against one set: 1.8 ms a day, a year of days 3.6–4.4 s in the test.
+- **The save:** an outsider is kept as one short array; outsiders who left a year ago and that nobody knows are forgotten; 48 KB of tree state after a year of play.
+- **Names:** the Plug's contacts (v24) repeated 40 names; in a game started on v118 a repeat gets a name of its own culture once. A woman's Spanish nickname turns ("La China", not "El Chino").
+- **Balance seen in a year:** about 190 rival hits by 45 outfits (158 between gangs, 23 between clubs and gangs, 7 between cartels, 6 through a cartel's gang); the most we added to one pair's grudge was −21.
+- **Kept on purpose:** the LA people's and the Plug contacts' names as they were (old saves); a "rat" is a set that comes over (v30) and talks.
+- **Tests:** `v118b.js` (48 checks, also `H=1294`); the battery (see the report).
