@@ -7,7 +7,7 @@ A single-file HTML management game: from a small-time hustler in South Los Angel
 **The first message of every new chat** opens with the owner's reminder (golden rule 18, Session 42): *"Shall we open a new place? We use the opening template. For a city: with districts or without districts?"*
 
 0. Read **`GOLDEN_RULES.md`** (the owner's most important rules and how he likes the file).
-1. Read **`HANDOVER.md`** and, for cities, **`docs/CITY_PLAN.md`** (files table, the after-each-request checklist, open points, and **The road ahead**: v63 → v90 are built) and **`docs/BACKLOG.md`** (what changed, piece by piece). For any look work, open `docs/reference/v62/*.jpg` and `docs/reference/vespara/DESIGN_BRIEF.md`.
+1. Read **`HANDOVER.md`** (files table, the after-each-request checklist, open points, and **The road ahead**: v63 → v90 are built) and **`docs/BACKLOG.md`** (what changed, piece by piece). Before opening a city, read **`docs/CITY_PLAN.md`** (the cities still to build and the city links). For any look work, open `docs/reference/v62/*.jpg` and `docs/reference/vespara/DESIGN_BRIEF.md`.
 2. Read only the part of **`docs/DESIGN.md`** the task touches (grep first). `docs/SESSION_NOTES.md` (all version notes) and `docs/DECISIONS.md` (dated decisions, source digest) are searched, never read whole.
 3. After the request: follow the checklist in `HANDOVER.md` (session note, decisions, zip, push). Never silently delete a decided rule; supersede it with a dated line.
 4. **Golden rule 22:** before the report, check every promise made in the session (the plan the owner said go to, every "I will …") line by line — done and how it was checked, or not done and why. The report opens with that list; nothing is quietly dropped or counted differently.
