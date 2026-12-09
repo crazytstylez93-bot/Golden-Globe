@@ -11,7 +11,7 @@ const shot=n=>p.screenshot({path:'shots/v85_'+n+'.png'});
 /* 1. the type grid opens first */
 r=await p.evaluate(()=>{manage("ops","Open Projects");const v=$("#v-ops"),T=[...v.querySelectorAll(".tb85")];const g=v.querySelector(".tg85").getBoundingClientRect();
 	return {n:T.length,ifs:T.every(t=>t.querySelector(".if84")&&t.querySelector(".tn85 .b")&&t.querySelector(".tn85 .l")&&t.querySelector(".tz85")&&/\$/.test(t.querySelector(".tm85").textContent)),
-		cut:T.some(t=>{const a=t.getBoundingClientRect();return a.bottom>g.bottom+2||t.scrollHeight>t.clientHeight+2;}),kinds:PKIND.length,per:TYPE85.map(t=>kinds85(t.k).length),sec:G.ui.sec26["ops|Estate"],tut:/sixteen project TYPES/.test(TUTOR["ops|Open Projects"])};});
+		cut:T.some(t=>{const a=t.getBoundingClientRect();return a.bottom>g.bottom+2||t.scrollHeight>t.clientHeight+2;}),kinds:PKIND.length,per:TYPE85.map(t=>kinds85(t.k).length),sec:G.ui.sec26["ops|"+G.ui.sub.ops]/* Open Projects sits under Business since v103 */,tut:/sixteen project TYPES/.test(TUTOR["ops|Open Projects"])};});
 ok(r.sec==="Open Projects"&&r.n===16&&r.ifs,"Open Projects opens on 16 type boxes, each with on the board / ours / locked, budget, sizes and an ⓘ");
 ok(!r.cut,"every box fits its cell and the grid fits the view");
 ok(r.kinds>=200&&r.per.every(n=>n>=10),"many sub-types: "+r.kinds+" kinds, at least 10 per type ("+r.per.join(",")+")");ok(r.tut,"the tutorial explains types and the board");

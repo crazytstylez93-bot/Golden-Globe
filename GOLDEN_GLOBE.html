@@ -12135,8 +12135,7 @@ function boardPage27(){const V=G.v27;let h=head10("missions","Missions","Contrac
 	h+=`<h3>🏃 Teams out ${ii("A team on a job is on the map as a row of small portraits moving to the place; the report card says what it brought and what comes next.")}</h3>`+(V.jobs.length?`<div class="jcg27">${V.jobs.map(j=>jobCard27(j,1)).join("")}</div>`:`<p class="muted">Nobody is out on a job.</p>`);
 	h+=`<h3>✉️ Envelopes and contracts ${ii("Sealed envelopes arrive the moment you reach a step: your first package, your first corner, a late debt, your first lab, plantation, route, the sit-down, ten crews, a reporter on your trail. Contracts come on the 2nd of every month from contacts you met, gangs that like you and your capos. Turning one down costs a little goodwill. [PROPOSED]")}</h3>`+(V.off.length?`<div class="jcg27">${V.off.map(j=>jobCard27(j,0)).join("")}</div>`:`<p class="muted">Nothing on the board — new contracts come on the 2nd.</p>`);
 	h+=`<h3>📜 Report cards</h3>`+(V.log.length?T(["Date","What happened"],V.log.slice().reverse().slice(0,30).map(x=>[fmtDate(x.d,1),esc(x.x)])):`<p class="muted">Nothing yet.</p>`);return h;}
-addSec26("missions","Now","Contracts");extPage26("missions","Contracts",boardPage27,()=>$$("[data-jo27]").forEach(b=>b.onclick=e=>{if(e.target.closest("[data-p24]"))return;jPick27(b.dataset.jo27);}));
-Object.assign(ICON26,{Contracts:"✉️"});TILE26["missions|Contracts"]=()=>{const n=G.v27.off.length;return [n+" waiting",G.v27.off.some(j=>JK27[j.k].ms),"a sealed envelope waits"];};
+addSec26("missions","Now","Contracts");Object.assign(ICON26,{Contracts:"✉️"});TILE26["missions|Contracts"]=()=>{const n=G.v27.off.length;return [n+" waiting",G.v27.off.some(j=>JK27[j.k].ms),"a sealed envelope waits"];};
 (()=>{const M=MERGE26.missions,i=M.findIndex(m=>m[0]==="Now");if(i>=0){M[i][0]="Board";SUBS.missions=M.map(m=>m[0]);Object.keys(OLDSUB26).forEach(k=>{if(OLDSUB26[k]==="Now"&&k.startsWith("missions|"))OLDSUB26[k]="Board";});}
 	TUTOR["missions|Board"]="This page holds Now · Heists · Contracts — teams on the way, the robbery ladder and the jobs people send you. Click a tile; a red tile means a sealed envelope or a job waits. Tip: envelopes come when you reach a step and lead to the next one.";})();
 /* ================= teams you can see: small portraits moving across the LA map ================= */
@@ -14384,7 +14383,7 @@ function trust35(hid){const H=H35.find(h=>h.id===hid);if(!H)return;const m=$("#m
 	m.innerHTML=h;m.classList.add("on");mark32("t35:"+hid);keep35(()=>trust35(hid),1);$("#alClose").onclick=()=>m.classList.remove("on");const b=$("#sg35");if(b)b.onclick=()=>{if(sign35(hid))trust35(hid);};}
 trust35=stack32(trust35,hid=>"t35:"+hid);
 /* a popup brought back by Close redraws itself when something changed on top of it (a signature, an appointment) */
-function keep35(fn,re){const p=$("#modal .pop");if(p){p._r35=re?()=>{STK32.length;fn();}:fn;p._r35s=RV35;}}
+function keep35(fn,re){const p=$("#modal .pop");if(p){p._r35=re?()=>{fn();}:fn;p._r35s=RV35;}}
 (()=>{const m=$("#modal");if(!m)return;new MutationObserver(()=>{const p=m.querySelector(".pop");if(p&&p._r35&&p._r35s!==RV35){p._r35s=RV35;setTimeout(()=>{if(m.querySelector(".pop")===p&&m.classList.contains("on"))p._r35();},0);}}).observe(m,{childList:true});})();
 
 /* =================================================================================================
@@ -14544,7 +14543,6 @@ const P035=ORIG26.pages.ops,B035=ORIG26.bind.ops;
 const ceo35=h=>h.replace(/\bCEOs\b/g,"Heads of Board").replace(/\bCEO\b/g,"Head of Board").replace(/CEO salaries a month/g,"Seat salaries (now the 10 / 5 split)");
 extPage26("ops","Companies",()=>ceo35(P035("Holdings")),()=>B035("Holdings"));
 extPage26("ops","Holdings",holdPage35,holdBind35);
-extPage26("ops","Catalogue",catPage35,catBind35);
 TILE26["ops|Catalogue"]=()=>[SPECS.length+" types",false,"every building by type"];
 TILE26["ops|Holdings"]=()=>{const n=G.v35?H35.flatMap(H=>H.specs.filter(s=>!BRN35[s]&&bldOf35(s).length&&!(br35(s).head&&alive35(br35(s).head)))).length:0;return n?[n+" without a Head",true,"open branches without a Head of Board"]:[(G.v35?H35.filter(H=>signed35(H.id)).length:0)+" / 5 founded",false,"holdings founded"];};
 TILE26["ops|Companies"]=()=>[G.hold22.owners.filter(s=>s.n).length+" on paper",false,"Heads of Board and their companies"];
@@ -14989,8 +14987,6 @@ function fBind37(tab){$$(`#v-${tab} [data-f37]`).forEach(s=>s.onchange=()=>{cons
 	$$(`#v-${tab} [data-fa37]`).forEach(b=>b.onclick=()=>{G.ui.f37[b.dataset.fa37]={};renderPage(tab);});}
 
 /* ---------- 7. Operations › Street › The Flow ---------- */
-function prodList37(o){const S=stock37().get(o.id);if(!S||!S.sum)return `<span class="small">no stock allocated to assigned crews</span>`;
-	return `<div class="small">Crew stock allocation</div><div class="pl37">${Object.entries(S.p).filter(([,v])=>v>.005).sort((a,b)=>b[1]-a[1]).map(([p,v])=>`<span>${esc((PRODUCTS.find(x=>x.id===p)||{n:p}).n)}<b>${num(v,1)} kg</b></span>`).join("")}</div>`;}
 function flowRow37(){}
 function flowNetwork37(F){const aff=(G.v30?.aff||[]).filter(a=>fPass37(F,{dist:a.dist})),cities=[...new Set([...Object.keys(G.v31?.hs||{}),...hubCities31(),...(G.v31?.ship||[]).map(s=>s.city)])].filter(c=>fPass37(F,{dist:"h:"+c}));let h="";
  if(cities.length)h+=`<h3>🏙️ City supply</h3>`+T(["City","Local stock","In transit","Weekly demand","Supply"],cities.map(c=>{const stock=Object.values(G.v31.hs[c]||{}).reduce((a,v)=>a+Math.max(0,v||0),0),need=Object.values(hubNeed31(c)).reduce((a,v)=>a+v,0);return [`<button class="btn ghost" data-flowhub37="${esc(c)}">${esc(c)}</button>`,num(stock,1)+" kg",num(road31(c),1)+" kg",num(need,1)+" kg",`<button class="btn ${G.v31.auto[c]===0?"ghost":"gold"}" data-flowauto37="${esc(c)}">AUTO ${G.v31.auto[c]===0?"OFF":"ON"}</button>`];}));
@@ -21446,7 +21442,6 @@ function lcBindMarket(){lcOldBindMk();$("#v-ops").querySelectorAll("[data-lcmfil
 {const M=MERGE26.ops.find(x=>x[0]==="Estate");M[1]=["Estate","Trap Houses","Safe Houses","Estate Market"];["Our Homes","Upgrades","Real Estate","Trap Houses","Safe Houses"].forEach(x=>OLDSUB26["ops|"+x]="Estate");}
 Object.assign(ICON26,{"Estate":"🏘️","Trap Houses":"💣","Safe Houses":"🏩"});
 TILE26["ops|Estate"]=()=>[lcEstItems("estate").length];TILE26["ops|Trap Houses"]=()=>[lcEstItems("trap").length];TILE26["ops|Safe Houses"]=()=>[lcEstItems("safe").length];
-extPage26("ops","Estate",()=>G.ui.lcEstateExtra==="Our Homes"?ohPage52()+ '<button class="btn ghost" data-lcestback="1">Back to Real Estate</button>':G.ui.lcEstateExtra==="Upgrades"?upPage38()+'<button class="btn ghost" data-lcestback="1">Back to Real Estate</button>':lcEstPage("estate"),()=>{if(G.ui.lcEstateExtra==="Our Homes")bindOh52();else if(G.ui.lcEstateExtra==="Upgrades")upBind38();else lcEstBind();const b=$("#v-ops [data-lcestback]");if(b)b.onclick=()=>{G.ui.lcEstateExtra="";renderPage("ops");};});
 extPage26("ops","Estate Market",mkPage52,lcBindMarket);
 const lcEstateManage=manage;manage=function(tab,sub){if(tab==="crew"&&sub==="Home"){tab="ops";sub="Our Homes";}if(tab==="ops"){if(sub==="Our Homes"||sub==="Upgrades"){G.ui.lcEstateExtra=sub;G.ui.sec26=G.ui.sec26||{};G.ui.sec26["ops|Estate"]="Estate";return lcEstateManage("ops","Estate");}G.ui.lcEstateExtra="";if(sub==="Real Estate"){G.ui.sec26=G.ui.sec26||{};G.ui.sec26["ops|Estate"]="Estate";sub="Estate";}}return lcEstateManage(tab,sub);};
 document.addEventListener("click",e=>{const b=e.target.closest?.("#v-ops [data-sec26],#v-ops [data-s]");if(b&&G?.ui?.lcEstateExtra)G.ui.lcEstateExtra="";},true);
@@ -24457,7 +24452,6 @@ FILL79.proj=function(p){const g=p.querySelector(".mg79"),nav=p.querySelector(".m
 function pick79(id){const x=OP79.L.find(y=>y.p.id===id),p=$("#v-ops .md79");if(!x||!p)return;OP79.sel=id;ui59a().sel79=id;const ml=p.querySelector(".ml79");ml.innerHTML=card59a(x.p,x.P);
 	p.querySelectorAll("[data-mb79]").forEach(e=>e.classList.toggle("on",e.dataset.mb79===id));try{bind59a();}catch(e){}const c=ml.querySelector(".pc59a");if(c){const hh=p.clientHeight-4;if(c.offsetHeight>hh)c.style.zoom=Math.max(.6,hh/c.offsetHeight).toFixed(3);}}
 function projBind79(){bind59a();const v=$("#v-ops");if(!v)return;const u=ui59a();v.querySelectorAll("[data-pl79]").forEach(s=>s.onchange=()=>{const k=s.dataset.pl79;u.pl79[k]=s.value;if(k==="c"){u.pl79.s="";u.pl79.y="";}else if(k==="s")u.pl79.y="";u.d="";renderPage("ops");});}
-extPage26("ops","Open Projects",projPage79,projBind79);
 TUTOR["ops|Open Projects"]="Open Projects: every building project in the places you have opened. PLACE picks the continent, the state or country and the city (the number is how many projects it has); SHOW, GROUP and SIZE narrow the list. The chosen project stands on the left with everything about it — phases, build time, the price of a share, what it pays a month, the shares that are free — and its buttons (BUY IN, ASK A CONTACT, DISMISS). On the right every project of the city is a small box: its kind, name, size and phase, the price of a share and what it pays a month; a gold edge is one you hold a stake in. Click a box and it opens on the left. When the city has more projects than fit, NEXT ▸ shows the next ones.";
 
 /* ---------- 12. Jobs: the board in two columns, the tile is called Board ---------- */
@@ -24815,15 +24809,6 @@ TUTOR["main|Tabs"]="A click on a tab of the right rail always opens it on its fi
 const fix=o=>{try{const S=o.v46&&o.v46.side;if(S&&!Array.isArray(S.m))S.m=["","","",""];}catch(e){}return o;};
 const _ns=newState;newState=function(seed){return fix(_ns.apply(this,arguments));};const _up=upgrade;upgrade=function(o){return fix(_up(o));};}
 const SIT81={g:["🔫","Gangs","gang"],c:["👑","Cartels","cartel"],m:["🏍️","Motor Clubs","club"]};
-function sitPage81(){const TB=tables46();let F=G.ui.f46t||"g";if(!SIT81[F])F=G.ui.f46t="g";if(!G.v46.side.m)G.v46.side.m=["","","",""];
-	const all=G.crew.filter(n=>n!=="Luis Virelli"&&crewStatus(n)!=="dead"&&kind40(n,who24(n))!=="minor").sort();
-	let h=head10("missions","Missions","Sit-downs: one oval table per gang, per cartel and per motor club. Their leaders stay ???? until we sit across from them (or a prisoner names them). Pick the four who sit for us — one set for each kind of table.");
-	const known=k=>TB[k].reduce((a,o)=>a+lead46(o).filter(known46).length,0),tot=k=>TB[k].length*4;
-	h+=sum10([card10("🔫","Gang tables",TB.g.length),card10("👑","Cartel tables",TB.c.length),card10("🏍️","Club tables",TB.m.length),card10("👁️","Gang leaders known",known("g")+" / "+tot("g")),card10("👁️","Cartel leaders known",known("c")+" / "+tot("c")),card10("👁️","Club leaders known",known("m")+" / "+tot("m")),card10("🍷","Sit-downs",Object.keys(G.v46.sd).length),card10("💵","Cost each",money(V46.sitCost))]);
-	h+=`<div class="v9filt">${Object.entries(SIT81).map(([k,x])=>`<button class="btn ${F===k?"gold":"ghost"}" data-sf46="${k}">${x[0]} ${x[1]}</button>`).join("")}</div>`;
-	h+=`<h3>🪑 Who sits for us at the ${SIT81[F][2]} tables ${ii(TUTOR["missions|Sit-downs"])}</h3><div class="sds46">${[0,1,2,3].map(i=>`<select data-ss46="${F}|${i}"><option value="">— chair ${i+1} —</option>${all.map(n=>`<option ${G.v46.side[F][i]===n?"selected":""}>${esc(n)}</option>`).join("")}</select>`).join("")}</div>`;
-	h+=`<div class="sdg46">${TB[F].map(o=>table46(o,F)).join("")||`<p class="small">No table.</p>`}</div>`;return h;}
-extPage26("missions","Sit-downs",sitPage81,sitBind46);
 /* a good sit-down with a club opens its talks: no fee, no Respect 6 — it answers in a few days and then rides for a cut (Logistics › Cargo Runs › Contractors) */
 {const _s=ACT46.sit;ACT46.sit=function(id){const o=org34o(id);if(!o||o.kind!=="biker"||!G.v34||!G.v34.xk)return _s.apply(this,arguments);
 	const X=G.v34.xk,x0=X[o.id];delete X[o.id];const r=_s.apply(this,arguments);const good=!!X[o.id];if(x0)X[o.id]=x0;   /* the table marks the organisation as known only when nobody shot */
@@ -25317,7 +25302,7 @@ TUTOR["crew|Family"]+=" THE COLLECTION PLATE (v81): on the Church Mass page you 
    (the first empty capo seat, or a new one); only a sworn man can be a capo (ACT43C.capo refuses anyone else). The row has its own − / ＋,
    and the parchment runs down to the bottom of the page. ---------- */
 function capo81(n){if(!(G.made||{})[n]){toast("Made men only — take the blood oath first.");return;}const S=G.v43c.capo;let i=S.findIndex(s=>!capoOk43c(s.n));
-	if(i<0){S.push({n:"",c:""});G.v43c.seq++;i=S.length-1;}do43c("capo",i,n);try{log81&&0;}catch(e){}renderPage("crew");}
+	if(i<0){S.push({n:"",c:""});G.v43c.seq++;i=S.length-1;}do43c("capo",i,n);renderPage("crew");}
 function orgRow81(v){const ops=v.querySelector(".pa26 .ops26");if(!ops||ops.dataset.v81)return;ops.dataset.v81=1;ops.querySelectorAll(".hn26.op").forEach(e=>e.remove());
 	const row=ops.querySelector(".opr26"),tl=ops.querySelector(".opl26");if(!row||!tl)return;const men=[...row.children],closed=!!G.ui.mm81;
 	men.forEach(f=>{const el=f.matches("[data-p24]")?f:f.querySelector("[data-p24]"),n=el&&el.dataset.p24;if(!n||!(G.made||{})[n])return;f.classList.add("mm81");
@@ -26799,7 +26784,6 @@ function projBind85(){projBind79();const v=$("#v-ops");if(!v)return;const u=ui59
 	v.querySelectorAll("[data-rm85]").forEach(b=>b.onclick=e=>{e.stopPropagation();remove85(b.dataset.rm85);u.sel79="";renderPage("ops");});}
 /* a click on a box re-binds the card's buttons: REMOVE as well */
 {const _pk=pick79;pick79=function(id){_pk.apply(this,arguments);try{const v=$("#v-ops");v.querySelectorAll(".ml79 [data-rm85]").forEach(b=>b.onclick=e=>{e.stopPropagation();remove85(b.dataset.rm85);ui59a().sel79="";renderPage("ops");});}catch(e){}};}
-extPage26("ops","Open Projects",projPage85,projBind85);
 TILE26["ops|Open Projects"]=()=>{try{return [board85().length+" / "+V85.board+" on the board"];}catch(e){return [0];}};
 /* v81: a main tab opens fresh — the type grid first */
 {const _sh=showTab;showTab=function(id){if(id==="ops"&&!MAPWIN)try{ui59a().t85="";}catch(e){}return _sh.apply(this,arguments);};}
@@ -27990,8 +27974,7 @@ function cqIx89(){if(M89.d&&M89.c.has("cqix"))return M89.c.get("cqix");const X={
 
 /* 4. the family tree's natural size, measured once per page draw */
 const NAT89=new WeakMap();
-function nat89(zc){const k=M89.g+"|"+M89.d+"|"+zc.childElementCount+"|"+(zc.firstElementChild?zc.firstElementChild.childElementCount:0)+"|"+zc.querySelectorAll("li").length,h=NAT89.get(zc);
-	if(M89.d&&h&&h.k===k)return h;const o=zc.style.zoom;zc.style.zoom=1;const r={k,sw:zc.scrollWidth||zc.offsetWidth,sh:zc.scrollHeight||zc.offsetHeight};zc.style.zoom=o;NAT89.set(zc,r);return r;}
+function nat89(){}
 zFit53=function(w){const zv=w.querySelector(".zv53"),zc=w.querySelector(".zc53");if(!zv||!zc)return 1;const N=nat89(zc),sw=N.sw,sh=N.sh;
 	if(w.classList.contains("fs81")){const ch=innerHeight-zv.getBoundingClientRect().top-26;zv.style.maxHeight=Math.floor(ch)+"px";
 		return clamp(Math.min((zv.clientWidth-8)/Math.max(1,sw),(ch-18)/Math.max(1,sh)),.25,1.6);}
@@ -31009,7 +30992,6 @@ function msN102(){let a=0,b=0;try{a=list78().length;}catch(e){}try{b=quests81().
 		b.classList.toggle("has",M.n>0);b.dataset.tip=M.n?"MISSIONS · "+[M.a?M.a+" reward"+(M.a===1?"":"s")+" to collect":"",M.b?M.b+" quest"+(M.b===1?"":"s")+" or ask"+(M.b===1?"":"s")+" open":""].filter(Boolean).join(" · ")+". Click for the list.":"MISSIONS — nothing waits. Click for the list.";}}}catch(e){}return b;};}
 
 /* ---------- 5. Legal and Underworld: the stage name big, a thin bar to the next stage ---------- */
-function stage102(L,v){let i=0;L.forEach((x,k)=>{if(v/10>=x[0])i=k;});const a=L[i][0]*10,nx=L[i+1],b=nx?nx[0]*10:null;return {i,n:L[i][1],next:nx?nx[1]:"",at:b,p:b==null?1:clamp((v-a)/Math.max(1,b-a),0,1)};}
 function topStage102(){}
 let LW102=0,RO102=null;
 function ro102(){if(RO102||typeof ResizeObserver!=="function"||(MAPWIN&&!window.PAR75))return;const I=$("#info47");if(!I)return;RO102=new ResizeObserver(()=>{try{place78();}catch(e){}});RO102.observe(I);}
@@ -31034,13 +31016,7 @@ addEventListener("click",e=>{const s=e.target.closest&&e.target.closest("#ch33.s
 /* ---------- 7. no paragraphs on pages: text longer than two lines goes behind an ⓘ ---------- */
 const PARA102="p,.lead,.note,.hint,.desc";
 const NOPARA102="table,#modal,.pop,.p62,.qd93,.np88,.h102,.pp102,[data-keep102],button,.tip,#v-codex,#v-menu,.story,.bg76,.cf96,.ct96";
-function para102(v){if(!v||v.id==="v-map")return;v.querySelectorAll(PARA102).forEach(p=>{if(!p.offsetHeight||p.closest(NOPARA102))return;
-	const txt=p.textContent.replace(/\s+/g," ").trim();if(txt.length<V102.para||p.querySelector("button,input,select,textarea,table,img,svg,canvas"))return;
-	const cs=getComputedStyle(p),lh=parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)*1.35||18;if(p.offsetHeight<lh*V102.lines)return;
-	const first=(txt.match(/^.{20,}?[.!?](?=\s|$)/)||[txt])[0];
-	const w=document.createElement("div");w.className="pp102";w.innerHTML=`<span class="pl102">${esc(first.length>160?first.slice(0,157)+"…":first)}</span><button class="ii102" data-tip="${esc(txt)}">ⓘ</button>`;
-	p.querySelectorAll("a[data-go82],a.lnk,[data-go71],[data-go65],[data-pl76]").forEach(a=>{const c=a.cloneNode(true);w.appendChild(c);c.onclick=ev=>{ev.preventDefault();a.click();};});
-	p.classList.add("h102");p.after(w);});}
+function para102(){}
 
 /* ---------- 8. a button that cannot work never looks like it can ---------- */
 function lock102(root){if(!root)return;root.querySelectorAll(".pc82.lk [data-ask82]:not([disabled]):not(.dz107)").forEach(b=>{const w=b.closest(".pc82").querySelector(".pl82");b.disabled=true;b.classList.remove("rd62");b.dataset.tip="🔒 "+(w?w.textContent.replace(/^🔒\s*/,"").trim():"This cartel does not talk to us yet.");});}
@@ -33858,6 +33834,43 @@ KICK111.unshift([".k114-rep","Your name · the breakdown"],[".k114-ledger","The 
 	riskPop62=W("risk",riskPop62);board42=W("board",board42);coverPop42=W("raid",coverPop42);intPop46=W("intg",intPop46);fgModal18=W("fall",fgModal18);jPick27=W("contract",jPick27);crewOpen25=W("corner",crewOpen25);
 	hit25=W("hit",hit25);opModal17=W("op",opModal17);dispModal17=W("body",dispModal17);org34=W("org",org34);offRole34=W("office",offRole34);blood46=W("blood",blood46);council46=W("council",council46);ckPop46=W("ck",ckPop46);chargePop46=W("ck",chargePop46);rqMeeting=W("creq",rqMeeting);}
 /* ===== end v115 ===== */
+/* ===== v116: the full-file check — bugs, double code and lag (the owner, Session 60: "check the full file for bugs, wrong code, double code and lag") ===== */
+const V116={lzMargin:"300px",txt:4};
+/* 1. golden rule 21's paragraph pass (v102) read a paragraph's height, changed the page, then read the next one: a fresh layout for every paragraph
+      (0.6 s on Recruiting › Recruit, 0.25 s on Hearts in a heavy game). Now every height is read first and the page is changed once, after. */
+para102=function(v){if(!v||v.id==="v-map")return;const L=[];
+	v.querySelectorAll(PARA102).forEach(p=>{if(!p.offsetHeight||p.closest(NOPARA102))return;
+		const txt=p.textContent.replace(/\s+/g," ").trim();if(txt.length<V102.para||p.querySelector("button,input,select,textarea,table,img,svg,canvas"))return;
+		const cs=getComputedStyle(p),lh=parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)*1.35||18;if(p.offsetHeight<lh*V102.lines)return;L.push([p,txt]);});
+	L.forEach(([p,txt])=>{if(p.closest(".h102"))return;/* inside a paragraph folded a moment ago */
+		const first=(txt.match(/^.{20,}?[.!?](?=\s|$)/)||[txt])[0];
+		const w=document.createElement("div");w.className="pp102";w.innerHTML=`<span class="pl102">${esc(first.length>160?first.slice(0,157)+"…":first)}</span><button class="ii102" data-tip="${esc(txt)}">ⓘ</button>`;
+		p.querySelectorAll("a[data-go82],a.lnk,[data-go71],[data-go65],[data-pl76]").forEach(a=>{const c=a.cloneNode(true);w.appendChild(c);c.onclick=ev=>{ev.preventDefault();a.click();};});
+		p.classList.add("h102");p.after(w);});};
+
+/* 2. the crew badges (v19) draw their portrait when they come into view: a table of 300 hired men under a folded tab built 25,000 nodes of faces nobody saw */
+let LZ116=0;const IO116=typeof IntersectionObserver==="function"?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const s=e.target;IO116.unobserve(s);if(!s.isConnected)return;
+	try{s.outerHTML=face75(s.dataset.lz116);}catch(er){}}),{rootMargin:V116.lzMargin}):null;
+function ini116(n){return String(n).replace(/[“”"].*?[“”"]/g,"").split(" ").filter(Boolean).map(w=>w[0]).slice(0,2).join("");}
+{const _f=face75;face75=function(n){if(LZ116&&IO116)return `<span class="bi19 lz116" data-lz116="${esc(n)}">${esc(ini116(n))}</span>`;return _f.apply(this,arguments);};}
+{const _b=badges19;badges19=function(root){LZ116=1;let r;try{r=_b.apply(this,arguments);}finally{LZ116=0;}try{if(root&&IO116)root.querySelectorAll(".lz116").forEach(s=>IO116.observe(s));}catch(e){console.warn("v116 badges",e);}return r;};}
+/* 3. the family tree measured its natural size again for each of its eleven fits on one draw (v89 kept it only inside one scope): now once per draw,
+      measured again when the tree, a fold, the text size, the window or full screen changes */
+nat89=function(zc){const w=zc.closest(".fy53"),k=[zc.childElementCount,zc.querySelectorAll("li").length,zc.querySelectorAll("li.fd75,.h71").length,zc.textContent.length,innerWidth,innerHeight,(document.body.className.match(/\bts\d+\b/)||[""])[0],w?w.className:""].join("|"),h=NAT89.get(zc);
+	if(h&&h.k===k)return h;const o=zc.style.zoom;zc.style.zoom=1;const r={k,sw:zc.scrollWidth||zc.offsetWidth,sh:zc.scrollHeight||zc.offsetHeight};zc.style.zoom=o;NAT89.set(zc,r);return r;};
+/* 4. a page was fitted twice on every open (after the draw, and again after the tab switch) though nothing changed between: ~0.3 s on a big page.
+      A fit is skipped when the page has not changed since the last one (a MutationObserver per page, read at once with takeRecords), the size and the open block
+      are the same, and no one asked for a refit (keep). */
+const MO116=new WeakMap();
+/* a word swapped in a text (v98's word stash: "Stash" → "Drop") is no reason to fit the page again; anything else is */
+function real116(R){return R.some(x=>x.type!=="characterData"||Math.abs((x.oldValue||"").length-(x.target.data||"").length)>V116.txt);}
+{const _f=fit71;fit71=function(t,keep){if(MAPWIN||!G||BUSY71)return _f.apply(this,arguments);const v=$("#v-"+t);if(!v||t==="map")return _f.apply(this,arguments);
+	let mo=MO116.get(v);if(!mo){mo=new MutationObserver(R=>{if(real116(R))v._dt116=1;});mo.observe(v,{subtree:true,childList:true,attributes:true,characterData:true,characterDataOldValue:true});MO116.set(v,mo);}
+	let k="";try{const K=t+"|"+sec69(t);k=K+"|"+v.clientWidth+"x"+v.clientHeight+"|"+JSON.stringify(((G.ui.f71||{})[K])??null)+"|"+G.ui.tab;}catch(e){}
+	const dirty=real116(mo.takeRecords())||v._dt116;
+	if(!keep&&!dirty&&k&&v._fk116===k)return;
+	let r;try{r=_f.apply(this,arguments);}finally{mo.takeRecords();v._dt116=0;v._fk116=v.clientHeight?k:"";}return r;};}
+/* ===== end v116 ===== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */

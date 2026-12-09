@@ -1077,3 +1077,10 @@ Four sub-tabs: Streets (one district at a time) · Who's Who (one roster) · Rel
 - **The ★:** professionals and lawyers allow one ★ more at Lv 3, 5, 7 and 9 (lawyers: Legal, or Underworld two levels lower).
 - **The breakdown** (`full53`) opens on 🪜 Levels: every level with its bar, what it opens, the current one lit, then what pays every day.
 - **Popups part 3:** 25 money, missions and organisation popups in the v114 file frame (picture with rings, the middle, the rail), the office table split in two, a body's locked ways behind 🗝️ in the rail.
+
+## v116 — the full-file check (Session 60)
+- **What was checked:** eslint over all 100 scripts with the real-bug rules; a heavy game (401 buildings, 556 men, 180 days) on every tab and section with page errors and console warnings captured (0 / 0); `dup.js`, `reach.js` (APPLY: nine dead pieces removed), duplicate CSS rules (none); `lag97` profiles.
+- **Where the lag was:** layout, read again and again inside the page fit — never game logic. A page of 14,000–28,000 nodes costs 50–300 ms per full layout.
+- **The fixes:** the paragraph pass reads first and writes once (`para102`); crew badges draw their portrait in view (`LZ116`, `IO116`, initials `.lz116` until then); the family tree measures its natural size once a draw (`nat89`); an unchanged page is not fitted again (`MO116`, `real116`, the outermost `fit71` wrapper; a refit by hand gives the same page — `v116.js` checks every page).
+- **Rule for new code:** read every size you need, then change the page; never alternate. A new fit pass sits inside `fit71` so the guard covers it; code that changes a page outside a render must change its DOM (the guard sees it) — a change kept only in `G.ui` needs `fit71(t,1)`.
+
