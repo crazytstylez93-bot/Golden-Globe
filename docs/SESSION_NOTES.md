@@ -1696,3 +1696,7 @@ The owner: "Okay check the full file for bugs, wrong code, double code and lag".
 - **Built (v117 block, before `boot();`):** named items for every need (`items117`), GO with yellow waves (`go117` / `wave117`, the lead rail → sub-tab → section), the desk (`desk117`, folders and stamps), the split (`KIND117`, `cls117`, `RC117`), the pause (`card117`, `pzNeeds117`, `pzFlush117`), candles (`candle117`) and voices (`who117`, `voice117`), eleven new alerts (`miss117`, `backDaily117`, `rsDaily117`, `turfWeekly117`). Idea 5 not built (the owner said no).
 - **Found on the way:** a wave of an old GO lit the next page (a token `TK117` now); a seat held by a dead man hid the empty seat (`rk22ok`); a war's buildings said "a building" (`gName87`); `lc56Title` takes one argument; the pause waited for a popup that opened the same day (an observer on `#modal` / `#paper`); `his53` does not exist (only `him53`). A test that seats a lieutenant must give the seat `LT_DEF()`'s fields, or the wash makes money NaN (a test mistake, not a game bug).
 - **Tests:** `tools/tests/v117.js` (1440 and 1294) all pass; the battery below.
+
+## Session 62 — the people pools (study)
+
+- The owner asked which people pools the file has and for ideas to make adding people automatic (pools, job sub-pools, profiles). Measured in a new game: 18 pools, 8 name makers, 7 job lists that do not share keys. Written in `docs/PEOPLE.md` with ten ideas, a world plan (Le Città Vive) and the recommendation (v118 = ideas 1–5, v118b = 6–10). Nothing built; waiting for the go.
