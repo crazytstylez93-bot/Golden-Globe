@@ -9930,7 +9930,7 @@ Object.assign(TUTOR,{"ops|Holdings":"Every legal business — fronts, HQs, wareh
 "use strict";
 /* ---------- helpers for the checks ---------- */
 function ownN22(f){return (G.own||[]).filter(f).length;}
-function has22(k,place,specs){return ownN22(o=>o.k===k&&(!place||(Array.isArray(place)?place.includes(o.dist):o.dist===place))&&(!specs||specs.includes(o.spec)));}
+function has22(k,place,specs){/* v120 (in place): a building in a painted district counts for its city's place */const at=d=>{const z=typeof SD_BY55!=="undefined"&&SD_BY55.get(d);return z&&z.pl120?[d,z.pl120]:[d];};return ownN22(o=>o.k===k&&(!place||at(o.dist).some(d=>Array.isArray(place)?place.includes(d):d===place))&&(!specs||specs.includes(o.spec)));}
 function fleetN22(ids){return (G.fleet||[]).filter(f=>ids.includes(f.v)).length;}
 function payN22(roles){return payB97().filter(b=>roles.includes(b.role)).length;}
 function tierDone22(name){const ti=LADDER.findIndex(T=>T.n===name),k=LSTEPS.findIndex(s=>s.ti===ti&&s.last);return ti>=0&&k>=0&&k<(G.lad||0);}
@@ -22024,7 +22024,7 @@ function roll62(V,E){const y=String(dateOf(E.d0).y),Y=V.yr[y]=V.yr[y]||{inc:{},o
 {const _up=upgrade;upgrade=function(o){const had=!!(o&&o.v62);o=v62Fix(_up(o));if(!had)try{((o.v36||{}).led||[]).forEach(E=>roll62(o.v62,E));}catch(e){}return o;};}
 {const _c36=close36;close36=function(day){const crew={};try{((G.sc24&&G.sc24.crews)||[]).forEach(c=>{const v=Math.round(c.earnM||0);if(v<=0)return;const ci=city62(c.dist);(crew[ci]=crew[ci]||{})[crew62(c)]=v;});}catch(e){}
 	const E=_c36.apply(this,arguments);try{if(E){E.cr62=crew;v62Fix(G);roll62(G.v62,E);}}catch(e){console.warn("v62",e);}return E;};}
-function city62(d){try{if(GEO.dist[d])return "Los Angeles";const r=plm28().get(d);return (r&&(r.city||r.n))||"Elsewhere";}catch(e){return "Elsewhere";}}
+function city62(d){try{if(GEO.dist[d])return "Los Angeles";{/* v120 (in place): a painted district */const z=typeof SD_BY55!=="undefined"&&SD_BY55.get(d);if(z&&z.city)return z.city;}const r=plm28().get(d);return (r&&(r.city||r.n))||"Elsewhere";}catch(e){return "Elsewhere";}}
 function crew62(c){const P=(typeof findPlace==="function"&&findPlace(c.dist))||{};return (c.hustler?c.hustler.split(" ")[0]+"'s crew":"A crew")+(P.n?" · "+P.n:"");}
 /* the pillars */
 const INP62=[["hold","⚖️","Holdings","#e2c271",["rent22","rent52","holdbonus","estateSave","sale","bld","shift"]],["street","💊","Street crews","#c0453c",["lines"]],["plug","📒","The Plug · bulk deals","#d08a3a",["deal36","deals"]],
@@ -28182,7 +28182,7 @@ function glow90(){const s=$("#map2");if(!s||G.ui.level==="city"||G.ui.level==="s
 		g.setAttribute("class","gl90"+(cdOn90(c)?" cd90":""));g.setAttribute("pointer-events","none");e.parentNode.insertBefore(g,e);});}
 const _dl90=drawLevel;drawLevel=function(){const r=_dl90.apply(this,arguments);try{glow90();}catch(e){}return r;};
 function init90(){const box=$("#mapbox");if(!box||init90.d)return;init90.d=1;
-	box.addEventListener("click",e=>{const L=lockOf90(e.target);if(L&&L[1]){setTimeout(()=>{try{gapSeal90(e.clientX,e.clientY,L[0],L[1]);}catch(x){}},0);return;}
+	box.addEventListener("click",e=>{const L=lockOf90(e.target);if(L&&L[1]){setTimeout(()=>{try{gapSeal90(e.clientX,e.clientY,L[0],L[1]);/* v120 (in place): a clicked seal is not a hover's */const s=$("#seal53");if(s){delete s.dataset.hv104;s.dataset.ck120=Date.now();}}catch(x){}},0);return;}
 		const c=cityAt90(e.target);if(c)setTimeout(()=>{if(!MAPWIN)cityPop90(c);},0);},true);
 	document.addEventListener("wheel",e=>{if(e.deltaY>0&&G&&G.ui.tab==="map"&&$("#modal.on .cy90")){$("#modal").classList.remove("on");}},{capture:true,passive:true});}
 const _nS90=newState;newState=function(){const S=_nS90.apply(this,arguments);try{S.v90={cd:{},seq:0,log:[]};S.heat=S.heat||{};allPlaces23().forEach(r=>{if(S.heat[r.id]==null)S.heat[r.id]=heatBase90(r);});pcZones120().forEach(z=>{if(S.heat[z.id]==null)S.heat[z.id]=20;});}catch(e){}return S;};
@@ -31222,7 +31222,7 @@ let HV104={k:"",t:0,p:0,pin:0};
 function unhover104(force){if(HV104.pin&&!force)return;clearTimeout(HV104.t);clearTimeout(HV104.p);HV104={k:"",t:0,p:0,pin:0};const s=$("#seal53");if(s){s.classList.remove("on","gs90","pn104");}}
 function hover104(e){if(!G||G.ui.tab!=="map"&&!MAPWIN)return;const L=lockOf90(e.target);if(!L||!L[1]){if(HV104.k&&!HV104.pin)unhover104();return;}const k=L[0]+"|"+L[1];if(k===HV104.k)return;
 	if(HV104.pin)return;clearTimeout(HV104.t);clearTimeout(HV104.p);HV104.k=k;const x=e.clientX,y=e.clientY;
-	HV104.t=setTimeout(()=>{try{gapSeal90(x,y,L[0],L[1]);clearTimeout(GS90);const s=$("#seal53");if(s)s.dataset.hv104=k;
+	HV104.t=setTimeout(()=>{try{{/* v120 (in place): a seal opened by a click stays (a click on a locked continent zooms in and the mouse then rests on one of its countries) */const s0=$("#seal53");if(s0&&s0.classList.contains("on")&&s0.dataset.ck120&&Date.now()-s0.dataset.ck120<V104.pin+V104.hover)return;}gapSeal90(x,y,L[0],L[1]);clearTimeout(GS90);const s=$("#seal53");if(s)s.dataset.hv104=k;
 		HV104.p=setTimeout(()=>{const s2=$("#seal53");if(!s2||HV104.k!==k)return;HV104.pin=1;s2.classList.add("pn104");if(!s2.querySelector(".x104"))s2.insertAdjacentHTML("afterbegin",`<button class="x104" data-x104>✕</button>`);},V104.pin);}catch(er){console.warn("v104",er);}},V104.hover);}
 function initMap104(){const box=$("#mapbox");if(!box||initMap104.d)return;initMap104.d=1;box.addEventListener("mouseover",hover104);box.addEventListener("mouseleave",()=>unhover104());
 	document.addEventListener("click",e=>{if(!HV104.pin)return;if(e.target.closest&&e.target.closest("[data-x104]")){unhover104(1);return;}if(!(e.target.closest&&e.target.closest("#seal53")))unhover104(1);},true);
@@ -33116,7 +33116,7 @@ function tags113(c){const t=new Set();try{cityPlaces43c(c).forEach(id=>{const d=
 function kind113(c){const t=tags113(c);return t.has("border")?"border":t.has("port")?"port":"std";}
 const slugC113=c=>{try{return slug90(c);}catch(e){return String(c).toLowerCase().replace(/[^a-z0-9]+/g,"_");}};
 const PORTR113=["dock","crane","foreman","hcsf","hcsf2","hcust","portcl"],AIRR113=["cargo","ground","astrip"];
-function payC113(c,roles){try{const L=scB97("c:"+c);const R=roles?L.filter(b=>roles.includes(b.role)):L;return {av:R.length||L.length,on:(R.length?R:L).filter(b=>onPay(b.id)).length};}catch(e){return {av:0,on:0};}}
+function payC113(c,roles){try{let L=scB97("c:"+c);/* v120 (in place): a painted city's district seats are officials of that city too */if(typeof PC120!=="undefined"&&PC120[c])PC120[c].zones.forEach(z=>{L=L.concat(scB97("d:"+z.id)||[]);});const R=roles?L.filter(b=>roles.includes(b.role)):L;return {av:R.length||L.length,on:(R.length?R:L).filter(b=>onPay(b.id)).length};}catch(e){return {av:0,on:0};}}
 function hdIn113(c,k){try{return ((G.v91&&G.v91.hd)||[]).some(h=>h.k===k&&(G.own||[]).some(o=>o.id===h.o&&inCity43c(o,c)));}catch(e){return false;}}
 function mkPlan113(c){const {f,slots}=focus43c(c),F=FOC43C[f],[A,B]=F[2],K=kind113(c),cap=k=>Math.max(1,slots[k]||(k==="hq"?1:3)),n=(k,x)=>Math.min(cap(k),x);
 	const inC=o=>inCity43c(o,c),bI=(k,x)=>{const KK=KN43C[k]||["🏗️",k,k],need=n(k,x);return I22(`${KK[0]} ${need} ${need>1?KK[2]:KK[1]} in ${c}`,()=>[(G.own||[]).filter(o=>o.k===k&&inC(o)).length,need],["map",""]);};
@@ -35401,6 +35401,11 @@ let PE120=null;
 	pcZones120().forEach(z=>{if(out.some(p=>p.dist===z.id))return;const t=new Set(z.t||[]);out.push({key:"pc:"+z.id,dist:z.id,n:z.n,city:z.city,ctry:"USA",cont:"na",la:0,w:clamp(z.w||2,1,5),
 		coast:t.has("coast")||t.has("port"),city2:["commercial","nightlife","urban-rich"].some(x=>t.has(x)),ranch:t.has("rural-agri"),areas:[z.n],nms:null});});
 	out.b=base;return PE120=out;};}
+/* farms: a painted district grows on its fields when its focus says farm, or it is farmland in a farm city (Fresno's West and Roosevelt) */
+function farm120(d){try{const z=d&&typeof SD_BY55!=="undefined"&&SD_BY55.get(d.id);if(!z)return false;const F=focus119(z.id),C=focus119(z.city)||{};
+	return !!(F&&(F.m==="farm"||(F.s||[]).includes("farm")))||((z.t||[]).includes("rural-agri")&&C.m==="farm");}catch(e){return false;}}
+{const _su=suit;suit=function(d,k){if(k==="farm"&&farm120(d))return [1,"Fields and orchards on the valley floor"];return _su.apply(this,arguments);};}
+{const _sl=slotsFor;slotsFor=function(d){const r=_sl.apply(this,arguments);if(r&&farm120(d)&&!(r.farm>0))return Object.assign({},r,{farm:1});return r;};}
 TUTOR["main|Painted cities"]="Some cities have their own painted map, like Los Angeles: San Diego and Fresno so far. Open the city on the state map (OPEN THE CITY MAP) once the first-contact talks are done. Click a district to see who holds it, build in it and send a street crew. Officials, jobs, heat, projects and estates work per district there, just as in Los Angeles. Buildings bought before a city had its map stay citywide.";
 
 boot();</script>

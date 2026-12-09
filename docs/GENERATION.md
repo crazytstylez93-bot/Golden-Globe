@@ -104,7 +104,7 @@ This is everything LA has. Without the place engine (see below) a second city co
 | C13 | Families, a parish, a church for Sunday Mass (if it is a family city) | ✍ | `PZ46B`-style homes, parish data |
 | C14 | Opening beat: first-contact talks, the first corner, a front page | ⚙ / ✍ | `talkStart23`, `STORY` |
 
-**Since v120 (Session 65):** a painted city needs only data — one `PC120` row (picture, size, old place id, state, zones, the first district), its zones (C2 + C3), eight streets a district in `ST120` (C4) and its `FOCD119` rows; officials, heat, projects, estates and someone of the street in every district then follow by themselves, and `tools/tests/place.js` checks each district link by link (must say gaps 0).
+**Since v120 (Session 65):** a painted city needs only data — one `PC120` row (picture, size, old place id, state, zones, the first district), its zones (C2 + C3), eight streets a district in `ST120` (C4) and its `FOCD119` rows; officials, heat, projects, estates and someone of the street in every district then follow by themselves, and `tools/tests/place.js` checks each district link by link (must say gaps 0). Golden rule 24 lists the eight steps; `tools/tests/city.js` checks everything linked to every painted city (outlines against labels, clicks, a building of every kind and every reader of its city, the city page, both windows, an old save) and must pass for all of them.
 
 **Lively check for a city:** each district has at least one rival leader with a background, a free building slot, an official to buy, a job on the board and a street name in the news.
 
