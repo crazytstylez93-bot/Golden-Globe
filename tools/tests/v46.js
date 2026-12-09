@@ -10,7 +10,7 @@ const days=n=>p.evaluate(n=>{for(let i=0;i<n;i++){G.t=Math.floor(G.t)+1;dayTick(
 const fits=()=>p.evaluate(()=>{const e=$("#modal .pop");if(!e)return false;const R=e.getBoundingClientRect();return R.left>=0&&R.top>=0&&R.right<=innerWidth+1&&R.bottom<=innerHeight+1;});
 
 /* 1. specialists */
-r=await p.evaluate(()=>{const L=sp46();const k={};L.forEach(s=>k[s.k]=(k[s.k]||0)+1);return {n:L.length,k,same:sp46()===L,ids:new Set(L.map(s=>s.id)).size};});
+r=await p.evaluate(()=>{const L=sp46().filter(s=>!s.x118);const k={};L.forEach(s=>k[s.k]=(k[s.k]||0)+1);return {n:L.length,k,same:sp46()===sp46(),ids:new Set(L.map(s=>s.id)).size};});
 ok(r.n===60&&r.ids===60&&r.k.hit===12&&r.k.frg===8,"60 specialists from the seed ("+JSON.stringify(r.k)+")");
 await p.evaluate(()=>manage("crew","Specialists"));await p.waitForTimeout(400);
 r=await p.evaluate(()=>({rows:$$("#v-crew table tbody tr").length,btn:$$("#v-crew [data-sa46^='hire|']").length,cards:$$("#v-crew .card").length,ii:!!$("#v-crew .ii, #v-crew [data-tip]")}));

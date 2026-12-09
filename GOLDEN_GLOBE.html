@@ -34277,6 +34277,310 @@ setTimeout(boot117,1200);
 TUTOR["main|Needs you"]="The top row shows what needs you, the most urgent first: red squares pause the game (a debt due in three days, a raid on its way, a war in a city), the others are important or can wait. Hover a square: the man who would bring the news says it, and every thing in it is named — which building and which seats are empty, which man is ready for the oath, which trap house has no crew and where its product comes from — each with GO and a candle when it has a day. GO opens the tab, the section and the popup and lights the thing to click with yellow waves until you click it (Esc ends them). ✕ on a square puts it on the desk (＋) until you discard it there; right click: later.";
 TUTOR["main|The desk"]="The Consigliere's desk (＋) keeps every matter you put away: a square you pressed ✕ on, an alert you closed, a card that stopped the clock. It stays until you discard it here (🗑). A matter that is settled gets its stamp — SETTLED, PAID, MANNED — and slides away. ↩ BACK TO THE ROW puts it on the top row again. Below: what waits beyond the six squares, and every report.";
 /* ===== end v117 ===== */
+/* ===== v118: the people engine — the Registry, job tags, one draw, profiles that fill themselves, ties, the world fill (the owner, Session 62) ===== */
+/* numbers [PROPOSED]: how many people each city gets by size (3 big · 2 middle · 1 small), how often a night or a reward brings a new name, the weight of what happened between two people */
+const V118={lcLA:3,lcUS:24,lcAb:18,pro:{3:6,2:4,1:2},sp:{3:3,2:2,1:1},law:{3:8,2:5,1:3},miss:{3:4,2:2,1:1},introP:.5,perkP:.5,guests:6,suitors:4,evW:[6,18],workGood:.8,placeGood:.65};
+const BIG118=new Set(["Los Angeles","New York City","Chicago","Houston","Miami","Mexico City","São Paulo","London","Tokyo","Hong Kong","Shanghai","Moscow","Buenos Aires","Lagos","Dubai"]);
+function size118(city){if(BIG118.has(city))return 3;const C=city90(city);if(!C)return 1;return C.ctry===USA23||C.kind==="district"?2:1;}
+/* the job tags: id | icon | name | what they are there for (for us) | group | the face's clothes */
+const TAG118=["dealer|💊|Dealer|sells on a corner — a corner crew's hustler in waiting|st|street","muscle|💪|Muscle|collects, guards and breaks legs — heists and raids need them|st|street",
+	"shooter|🔫|Shooter|kills for money — the Blood popup and the wars|st|street","driver|🚗|Driver|drives the getaway, the cash runs and the cargo|st|work","smuggler|📦|Smuggler|moves product over borders and through the ports|st|work",
+	"fence|💍|Fence|buys what was stolen — the haul room|st|suit","forger|🖋️|Forger|makes papers, passports and plates|st|office","hacker|💻|Hacker|opens alarms, phones and records|st|office",
+	"cracker|🔓|Safecracker|opens vaults — the heists|st|work","cook|🧪|Cook|cooks product in a lab — purity|st|lab","cleaner|🧹|Cleaner|makes bodies and evidence disappear|st|work",
+	"gangster|🔫|Gang member|a name on a rival street — raids, wars and sit-downs|st|street","bookie|🎲|Bookie|runs the bets and the card rooms — laundering and dirt|st|suit","armsdealer|🔫|Arms dealer|sells guns and gear to crews, heists and wars|st|street",
+	"cop|👮|Police officer|patrols and raids, and can be bought — heat and cover|law|cop","detective|🕵️|Detective|works the cases — evidence and rats|law|cop","fed|🦅|Federal agent|brings federal heat and RICO cases|law|cop",
+	"prosecutor|⚖️|Prosecutor|takes cases to court|law|office","judge|🔨|Judge|decides cases, bail and sentences|law|office","lawyer|💼|Lawyer|defends our people in court|law|suit",
+	"guard|🔐|Prison guard|works inside the prisons — messages and breakouts|law|cop","customs|🛃|Customs officer|watches the ports, airports and borders — seizures|law|cop","pi|🕵️|Private detective|finds people and their secrets|law|office",
+	"politician|🏛️|Politician|votes, permits and the mayor's ear|pol|office","aide|📋|Aide|knows the office's schedule and its gossip|pol|office","union|✊|Union boss|runs the docks, the trucks and the building sites|pol|work",
+	"banker|🏦|Banker|holds accounts and loans — laundering and bank heists|money|suit","accountant|🧾|Accountant|keeps the books clean — laundering and holdings|money|suit","notary|📜|Notary|stamps deeds and trusts — estates and holdings|money|office",
+	"broker|🚢|Import-export broker|clears cargo — ports and world routes|money|suit","casino|🎰|Casino boss|runs card rooms and casinos — laundering and heists|money|suit","investor|💹|Investor|puts money into projects|money|suit",
+	"mechanic|🔧|Mechanic|fixes cars and swaps plates — the fleet|trade|work","cardealer|🚙|Car dealer|sells cars with clean papers — the Fleet Shop|trade|suit","agent|🏘️|Estate agent|finds houses and buildings — the HQ Market|trade|suit",
+	"builder|🏗️|Builder|builds and hides rooms — projects and upgrades|trade|work","dock|⚓|Dock worker|unloads the ships — ports and containers|trade|work","trucker|🚛|Trucker|drives the long hauls across the states — cargo runs|trade|work",
+	"pilot|✈️|Pilot|flies private planes — air routes and escapes|trade|work","captain|🛥️|Ship captain|sails boats and freighters — sea routes and voyages|trade|work","barowner|🍸|Bar or club owner|keeps a back room, a door and a place to talk|trade|suit",
+	"shop|🛒|Shopkeeper|butchers, bakers and pawnbrokers — the street's eyes|trade|work","landlord|🔑|Landlord|rents rooms and buildings — leases and safe houses|trade|suit","taxi|🚕|Taxi dispatcher|knows which car went where, and when|trade|work",
+	"doctor|🩺|Doctor|patches up the wounded without questions — hospital time|care|lab","nurse|💉|Nurse|holds the hospital's doors and its records|care|lab","chemist|⚗️|Chemist|knows precursors and research — the labs|care|lab",
+	"priest|✝️|Priest|keeps the parish, the confessions and sanctuary|care|priest","teacher|📚|Teacher|knows every family on the street|care|work",
+	"journalist|📰|Journalist|writes the stories — the press can help or hurt|fame|office","photographer|📸|Photographer|takes pictures that become material|fame|office","charmer|💋|Charmer|wins hearts and their secrets|fame|suit",
+	"celebrity|⭐|Celebrity|a name that opens doors — reputation|fame|suit","athlete|🏆|Athlete|a hero of the neighbourhood — reputation and bets|fame|work","artdealer|🖼️|Art dealer|deals in paintings and their papers — fences and heists|fame|suit",
+	"security|🛡️|Security guard|works the night shift at a bank, a museum or a warehouse — heists|in|cop","bankmgr|🏦|Bank manager|knows the vault's schedule — bank heists start here|in|suit",
+	"jeweller|💎|Jeweller|holds the stones and knows the safe — jewellery heists|in|suit","curator|🏛️|Curator|knows the paintings and the alarms — museum heists|in|office",
+	"armoured|🚚|Armoured-truck driver|knows the route and the stops — truck heists|in|work","dispatcher|📻|Dispatcher|knows which truck carries the most, and when|in|work",
+	"family|🏠|Family|blood — the dinner, the tree and the heart|fam|","soldier|🦴|Soldier|one of ours — Bone 17 or La Cattedrale|ours|street","recruit|👤|Recruit|wants work and does not ask what kind|st|street"]
+	.map(s=>{const [id,ic,n,what,grp,face]=s.split("|");return {id,ic,n,what,grp,face};});
+const TBY118=Object.fromEntries(TAG118.map(t=>[t.id,t]));
+/* the jobs every city gets (the gaps of docs/PEOPLE.md §5.4) */
+const MISS118=["security","bankmgr","jeweller","curator","armoured","dispatcher","guard","cardealer","agent","builder","union","dock","pilot","captain","banker","accountant","doctor","nurse","chemist","journalist","armsdealer","celebrity","athlete","artdealer","trucker","casino","mechanic","teacher"];
+/* any job text → a tag (old lists: officials' titles, contacts, the family, the parish, locals, recruits' roles) */
+const RX118=[[/prison|warden|correction/i,"guard"],[/customs|border|port police|coast/i,"customs"],[/fbi|dea|atf|federal|marshal|irs|agent\b/i,"fed"],[/detective|inspector|investigator/i,"detective"],[/judge|magistrate|justice/i,"judge"],
+	[/prosecut|district attorney|\bda\b|dda|attorney general|procurator/i,"prosecutor"],[/police|sheriff|officer|patrol|trooper|cop\b|captain of police|commander|chief/i,"cop"],[/lawyer|attorney|paralegal|counsel|law office/i,"lawyer"],
+	[/mayor|council|senator|governor|congress|minister|deputy|politic|commissioner|supervisor|assembly/i,"politician"],[/aide|clerk|secretary|staffer|records|stenograph/i,"aide"],[/union|teamster|longshore/i,"union"],
+	[/bank teller|banker|bank\b|loan officer/i,"banker"],[/accountant|bookkeep|auditor|tax/i,"accountant"],[/notary/i,"notary"],[/import|export|broker|shipping agent|freight/i,"broker"],[/casino|card.room|gambl|bookie|bets/i,"casino"],
+	[/mechanic|garage|body shop/i,"mechanic"],[/car dealer|dealership/i,"cardealer"],[/realtor|estate agent|real estate/i,"agent"],[/builder|contractor|construction|architect|engineer|planner|carpenter|electrician/i,"builder"],
+	[/dock|stevedore|port\b|harbo/i,"dock"],[/truck/i,"trucker"],[/pilot|aviat/i,"pilot"],[/captain|skipper|fisherman|boat/i,"captain"],[/bar owner|nightclub|club owner|bartender|sommelier|restaurant|chef|cook at|pizz|deli/i,"barowner"],
+	[/butcher|baker|florist|pawn|shop|grocer|market|tailor|barber/i,"shop"],[/landlord|landlady/i,"landlord"],[/taxi|dispatch/i,"taxi"],[/surgeon|doctor|physician|medic/i,"doctor"],[/nurse|therapist|hygienist|pharmac/i,"nurse"],
+	[/chemist|scientist|lab\b|research/i,"chemist"],[/priest|father |padre|nun|pastor|bishop|chaplain|monsignor/i,"priest"],[/teacher|professor|school/i,"teacher"],[/reporter|journalist|editor|columnist|press/i,"journalist"],
+	[/photograph/i,"photographer"],[/fixer|charmer/i,"charmer"],[/singer|actor|actress|star|tv|film|musician|music/i,"celebrity"],[/boxer|fighter|athlete|player|gym/i,"athlete"],[/art dealer|gallery|curator|museum/i,"artdealer"],
+	[/security|guard|bouncer/i,"security"],[/jewel/i,"jeweller"],[/translator|interpret|consulate|insurance|adjuster|stockbroker|financ/i,"accountant"],[/firefighter/i,"security"],
+	[/dealer|corner|hustler|runner|bagger|presser/i,"dealer"],[/enforcer|muscle|soldier|hitter/i,"muscle"],[/driver/i,"driver"],[/smuggl|cocaine|weapons|transport/i,"smuggler"],[/forg/i,"forger"],[/hack/i,"hacker"],[/locksmith|safe/i,"cracker"]];
+function tagTxt118(t,dflt){t=String(t||"");for(const [rx,id] of RX118)if(rx.test(t))return id;return dflt||"";}
+const TPRO118={det:"pi",pho:"photographer",hak:"hacker",acc:"accountant",tap:"hacker",cha:"charmer",frg:"forger",jrn:"journalist",ins:"aide",cop:"cop",exc:"cop"};
+const TSP118={hit:"shooter",snp:"shooter",poi:"chemist",kid:"muscle",int:"muscle",cln:"cleaner",frg:"forger"};
+const TREC118={corner:"dealer",runner:"driver",bagger:"dealer",guard:"muscle",enforcer:"muscle",cook:"cook",presser:"cook",manager:"accountant",overseer:"muscle",harvester:"recruit",driver:"driver",hacker:"hacker",muscle:"muscle"};
+
+/* ---------- names: one book for the world ---------- */
+const BWF118=["Keisha","Tamika","Latoya","Imani","Shanice","Aaliyah","Monique","Ebony","Jasmine","Danielle"],AWF118=["Mei","Lin","Grace","Hana","Yuna","Linh","Soo-ah","Jenny","Vivian","Ming"];
+let NB118=null;
+function nb118(){const sd=G&&G.seed;if(NB118&&NB118.s===sd)return NB118.set;const S=new Set(),a=n=>{if(n)S.add(String(n));};
+	try{CONTACTS.forEach(c=>a(c[0]));Object.keys(NEW32||{}).forEach(a);PRE25.forEach(p=>a(p.n));W2.bribes.forEach(b=>{a(gen118(b));a(b.n);const rn=G.v118&&G.v118.rn;if(rn&&rn[b.id])a(rn[b.id]);});W.people.forEach(p=>a(p.name));}catch(e){}
+	try{allPros41().forEach(p=>{if(!p.x118)a(p.n);});}catch(e){}try{sp46().forEach(p=>{if(!p.x118)a(p.n);});}catch(e){}try{lawyers42().forEach(p=>{if(!p.x118)a(p.n);});}catch(e){}
+	try{fams88();PB88.forEach(p=>a(p.n));cous88().forEach(p=>a(p.n));}catch(e){}
+	try{Object.keys(REF35||{}).forEach(a);}catch(e){}
+	if(W2.bribes.length)NB118={s:sd,set:S};return S;}
+/* the name book for a new game: an official or a local whose name is already taken gets a new one, worked out once (day 0) and kept in the save,
+   so a name never changes later; a seat that changed holder keeps its holder; old saves keep every name they had */
+let ORIGN118={},UPG118=0;
+function gen118(b){return ORIGN118[b.id]!=null?ORIGN118[b.id]:b.n;}
+{const _s=seats34;seats34=function(){try{const S=G&&G.v34&&G.v34.seat;if(S)W2.bribes.forEach(b=>{if(S[b.id]&&ORIGN118[b.id]==null&&b.n!==S[b.id].n)ORIGN118[b.id]=b.n;});}catch(e){}return _s.apply(this,arguments);};}
+function ctryOf118(scope){try{const c=cityOfScope118(scope);if(c){const C=city90(c);if(C)return [C.ctry,C.cont];}const [k,v]=String(scope).split(":");if(k==="k")return [null,v];if(k==="y")return [v,null];}catch(e){}return [USA23,"North America"];}
+{const _g=genBribes;genBribes=function(){ORIGN118={};const r0=_g.apply(this,arguments);
+	/* the professionals and the lawyers are made against the officials' names: always the names the seed gave, so they never change with a new holder or a rename */
+	try{if(G){const sw=[],wb=fill118.busy;W2.bribes.forEach(b=>{const g=gen118(b);if(g!==b.n){sw.push([b,b.n]);b.n=g;}});fill118.busy=1;try{allPros41();lawyers42();}finally{fill118.busy=wb;sw.forEach(([b,n])=>b.n=n);}}}catch(e){console.warn("v118 pros",e);}
+	try{const V=G&&G.v118;if(V&&V.nb){
+	if(!V.rn){V.rn={};V.rp={};NB118=null;WF118=null;const wb=fill118.busy;fill118.busy=1;try{const used=new Set(),a=n=>n&&used.add(n);CONTACTS.forEach(c=>a(c[0]));Object.keys(NEW32||{}).forEach(a);PRE25.forEach(p=>a(p.n));try{Object.keys(REF35||{}).forEach(a);}catch(e){}
+		try{allPros41().forEach(p=>{if(!p.x118)a(p.n);});sp46().forEach(p=>{if(!p.x118)a(p.n);});lawyers42().forEach(p=>{if(!p.x118)a(p.n);});fams88();PB88.forEach(p=>a(p.n));cous88().forEach(p=>a(p.n));}catch(e){}
+		W.people.forEach(p=>{if(!used.has(p.name)){used.add(p.name);return;}const r=rng(G.seed+"|rp118|"+p.id),nm=un118(r,USA23,"North America",gName53(p.name)||"m",used);V.rp[p.id]=nm.n;});
+		W2.bribes.forEach(b=>{const n=gen118(b);if(!used.has(n)){used.add(n);return;}const [ct,co]=ctryOf118(b.scope),r=rng(G.seed+"|rn118|"+b.id),nm=un118(r,ct,co,gName53(n)||null,used);V.rn[b.id]=nm.n;});}finally{fill118.busy=wb;NB118=null;WF118=null;}}
+	const P=V.rp||{};W.people.forEach(p=>{if(P[p.id]&&p.name!==P[p.id])p.name=P[p.id];});
+	const S=(G.v34&&G.v34.seat)||{};let k=0;W2.bribes.forEach(b=>{const n=V.rn[b.id];if(n&&!S[b.id]&&b.n!==n){if(ORIGN118[b.id]==null)ORIGN118[b.id]=b.n;b.n=n;k++;}});if(k&&typeof WI24!=="undefined")WI24.v++;}}catch(e){console.warn("v118 names",e);}return r0;};}
+{const _f=fams88;fams88=function(){const L=_f.apply(this,arguments);try{if(L.nb118!==G.seed&&G.v118&&G.v118.nb){L.nb118=G.seed;const st=new Set();CONTACTS.forEach(c=>st.add(c[0]));Object.keys(NEW32||{}).forEach(n=>st.add(n));PRE25.forEach(p=>st.add(p.n));
+	[...PB88.values()].forEach(p=>{if(p.fam==="it"||!st.has(p.n))return;const r=rng(G.seed+"|pf118|"+p.n),w=p.n.split(" ");for(let t=0;t<40;t++){const c=w[0]+" "+"ABCDEFGHJKLMNPRSTW"[Math.floor(r()*18)]+". "+w.slice(1).join(" ");if(!PB88.has(c)&&!st.has(c)){PB88.delete(p.n);p.n=c;PB88.set(c,p);break;}}});}}catch(e){}return L;};}
+{const _n=newState;newState=function(){const s=_n.apply(this,arguments);if(!UPG118)s.v118={nb:1,met:{},log:[],seq:0};return s;};}
+function rl118(){const V=G&&G.v118;if(!V||!V.nb||V.rl)return;const used=new Set(nb118()),RL={},w=LOC118;try{LOC118="raw";cities90().forEach((C,city)=>locals91(city).forEach(L=>{if(!used.has(L.n)){used.add(L.n);return;}
+	const r=rng(G.seed+"|rl118|"+L.id),nm=un118(r,C.ctry,C.cont,L.g,used);RL[L.id]=nm.n;}));}finally{LOC118=w;}V.rl=RL;}
+function nm118(r,ctry,cont,g){const L=lang91(ctry),N=NM91[L];g=g||(r()<.5?"m":"f");
+	if(ctry===USA23){const u=r();if(u<.18){const p=NAMEPOOL.blk;return {n:pick(r,g==="m"?p.f:BWF118)+" "+pick(r,p.l),g,e:"black"};}if(u<.27&&NAMEPOOL.asn){const p=NAMEPOOL.asn;return {n:pick(r,g==="m"?p.f:AWF118)+" "+pick(r,p.l),g,e:"asian"};}
+		const P=u<.55?NM91.es:NM91.en;return {n:pick(r,P[g==="m"?0:1])+" "+pick(r,P[2]),g,e:u<.55?"latino":"white"};}
+	if(N&&!(L==="en"&&!LANG91[ctry]))return {n:pick(r,N[g==="m"?0:1])+" "+pick(r,N[2]),g};
+	const P=ABROAD_N[cont]||[FIRST,LAST];const n=pick(r,P[0])+" "+pick(r,P[1]);return {n,g:gName53(n)||g};}
+function un118(r,ctry,cont,g,used){let o=null;for(let t=0;t<14;t++){o=nm118(r,ctry,cont,g);if(!used.has(o.n))break;}
+	if(used.has(o.n)){const w=o.n.split(" "),I="ABCDEFGHJKLMNPRSTW";for(let t=0;t<60;t++){const c=w[0]+" "+I[Math.floor(r()*18)]+(t>30?I[Math.floor(r()*18)]:"")+". "+w.slice(1).join(" ");if(!used.has(c)){o.n=c;break;}}}used.add(o.n);return o;}
+
+/* ---------- the world fill: made once per seed, in a fixed order, so a name never changes between sessions ---------- */
+let WF118=null,LOC118="";
+function age118(r,tag){const R={athlete:[20,36],celebrity:[22,58],pilot:[28,60],nurse:[23,60],security:[22,62],dealer:[19,40],judge:[45,72],bankmgr:[32,62],curator:[34,68],priest:[30,78]}[tag]||[24,66];return R[0]+Math.floor(r()*(R[1]-R[0]+1));}
+function fill118(){const sd=G&&G.seed;if(WF118&&WF118.s===sd)return WF118;if(fill118.busy)return {s:sd,loc:{},wf:{},pro:[],sp:[],law:[]};fill118.busy=1;try{rl118();}catch(e){console.warn("v118 locals",e);}
+	const O={s:sd,loc:{},wf:{},pro:[],sp:[],law:[]};try{const used=new Set(nb118());const r=rng(sd+"|wf118");let ni=0;const nr=()=>rng(sd+"|n118|"+(++ni));
+	try{W2.bribes.forEach(b=>used.add(b.n));LOC118="raw";cities90().forEach((C,city)=>locals91(city).forEach(L=>used.add(L.n)));}catch(e){}finally{LOC118="";}
+	const pros=allPros41().filter(p=>!p.x118),sps=sp46().filter(p=>!p.x118),laws=lawyers42().filter(p=>!p.x118);let pi=0,si=0,li=0;
+	cities90().forEach((C,city)=>{const sz=size118(city),slug=slug90(city),units=C.units||[],ctry=C.ctry,cont=C.cont,us=ctry===USA23;
+		const port=units.some(u=>{const p=findPlace(u);return p&&(p.t||[]).some(t=>t==="port"||t==="coast");});
+		const st=u=>{const S=streets91(u);return S[Math.floor(r()*S.length)];},unitOf=()=>units[Math.floor(r()*units.length)]||units[0];
+		/* locals: Los Angeles 3 in every district; the other cities up to their number */
+		LOC118="raw";const L0=locals91(city);LOC118="";const ex=[];let k=L0.length;const mk=u=>{let J=JOB91[Math.floor(r()*JOB91.length)];if(J[2]==="port"&&!port)J=JOB91[1];const g=r()<.5?"m":"f",nm=un118(nr(),ctry,cont,g,used),jb=J[1].split("|");
+			ex.push({id:"l91_"+slug+"_"+(k++),n:nm.n,city,unit:u,street:st(u),ic:J[0],job:nm.g==="f"&&jb[1]?jb[1]:jb[0],kind:J[2],rk:J[3],g:nm.g,f:(J[2]==="street"||J[2]==="port")&&C.q&&FAC[C.q.syn]?C.q.syn:(city==="Los Angeles"&&J[2]==="street"?"eme":null),e:nm.e,knows:"",age:24+Math.floor(r()*48),seed:Math.floor(r()*1e6),x118:1});};
+		if(city==="Los Angeles")units.forEach(u=>{let n=L0.filter(x=>x.unit===u).length;while(n++<V118.lcLA)mk(u);});
+		else{const T=C.kind==="district"?V118.lcUS:us?V118.lcUS:V118.lcAb;for(let i=L0.length;i<T;i++)mk(unitOf());}
+		O.loc[city]=ex;
+		/* the jobs nobody had (and lawyers abroad) */
+		const W=[];let w=0;const wf=tag=>{const u=unitOf(),g=["nurse","teacher"].includes(tag)?(r()<.7?"f":"m"):r()<.4?"f":"m",nm=un118(nr(),ctry,cont,g,used);
+			W.push({id:"w118_"+slug+"_"+(w++),n:nm.n,g:nm.g,e:nm.e,age:age118(r,tag),city,unit:u,street:st(u),tag,ctry,cont,seed:Math.floor(r()*1e6)});};
+		MISS118.forEach(t=>{if((t==="dock"||t==="captain")&&!port&&r()<.6)return;for(let i=0;i<V118.miss[sz];i++)wf(t);});
+		if(!us)for(let i=0;i<V118.law[sz];i++)wf("lawyer");
+		O.wf[city]=W;
+		/* professionals, specialists and lawyers: every city has some */
+		const fromC=x=>String(x.from||"").split(",")[0].trim()===city;
+		for(let i=pros.filter(fromC).length;i<V118.pro[sz];i++){const P=PK41[Math.floor(r()*PK41.length)],nm=un118(nr(),ctry,cont,null,used),s=Math.min(5,1+Math.floor(Math.pow(r(),1.2)*5));
+			O.pro.push({id:"p118_"+(pi++),k:P[0],ic:P[1],kl:P[2],n:nm.n,from:city,st:s,rate:Math.round(200*Math.pow(s,1.7)*(.8+r()*.4)/50)*50,loy:clamp(Math.round(30+r()*55+s*3),25,98),hp:clamp(Math.round(r()*4-s*.4+1),0,4),sc:clamp(30+s*10+Math.round((r()-.5)*16),20,95),x118:1});}
+		for(let i=sps.filter(fromC).length;i<V118.sp[sz];i++){const K=SPK46[Math.floor(r()*SPK46.length)],[k,,,,ff]=K,nm=un118(nr(),ctry,cont,"m",used),u=r(),s=u<.12?5:u<.32?4:u<.62?3:u<.86?2:1,q=C.q||{},lon=q.lon!=null?q.lon:LA46[0],lat=q.lat!=null?q.lat:LA46[1],km=Math.round(km46(lon,lat,LA46[0],LA46[1]));
+			const w2=nm.n.split(" "),nick=NICK46[k][Math.floor(r()*NICK46[k].length)];
+			O.sp.push({id:"sp118_"+(si++),n:w2[0]+" “"+nick+"” "+w2.slice(1).join(" "),k,st:s,o:-1,ori118:[city,ctry,cont,lon,lat],from:city+", "+ctry,age:28+Math.floor(r()*34),
+				fee:Math.round({1:8000,2:15000,3:30000,4:55000,5:90000}[s]*ff/500)*500,ret:Math.round({1:8000,2:15000,3:30000,4:55000,5:90000}[s]*ff*.25/250)*250,days:Math.min(12,2+Math.round(km/2200)),idc:6000+s*3000,flight:Math.round(800+km*.25),km,
+				alias:pick(r,FIRST)+" "+pick(r,LAST),pp:"P"+Math.floor(1e7+r()*9e7),bio:pick(r,BIO46[k]),tough:Math.floor(r()*20),x118:1});}
+		if(us)for(let i=laws.filter(fromC).length;i<V118.law[sz];i++){const nm=un118(nr(),ctry,cont,null,used),s=Math.min(5,1+Math.floor(Math.pow(r(),1.35)*5)),last=nm.n.split(" ").slice(-1)[0],ret=Math.round(1500*Math.pow(s,1.8)/100)*100,spk=Object.keys(LSP42);
+			O.law.push({id:"lw118_"+(li++),n:nm.n,st:s,sp:spk[Math.floor(r()*spk.length)],firm:pick(r,[`${last} & Partners`,`The Law Office of ${nm.n}`,`${last} Defense Group`]),from:city,ret,bonus:ret*3,win:clamp(30+s*10+Math.round((r()-.5)*12),20,92),cn:"",cnw:"",yrs:3+Math.floor(r()*30),x118:1});}
+	});}catch(e){console.warn("v118 fill",e);}finally{fill118.busy=0;}
+	return (WF118=O);}
+/* the old pools grow by appending (ids are new, the old ones never move) */
+{const _l=locals91;locals91=function(city){const L=_l.apply(this,arguments);try{const RL=G&&G.v118&&G.v118.rl;if(RL&&L.rl118!==RL){L.forEach(x=>{if(RL[x.id]&&!x.x118)x.n=RL[x.id];});L.rl118=RL;}}catch(e){}if(LOC118==="raw")return L.filter(x=>!x.x118);if(!G)return L;try{const F=fill118(),ex=F.loc[city]||[];if(!ex.length)return L;
+	if(LOC118==="short"){const V=G.v91||{};return L.filter(x=>!x.x118||(V.met&&V.met[x.id]));}
+	if(L.x118!==F.s){L.length=L.filter(x=>!x.x118).length;ex.forEach(x=>L.push(x));L.x118=F.s;}}catch(e){}return L;};}
+/* the night plan draws the first twelve and the ones we met; friends ease a crackdown the same way (balance kept) */
+{const _p=plan91;plan91=function(){const w=LOC118;LOC118="short";try{return _p.apply(this,arguments);}finally{LOC118=w;}};}
+{const _f=friends91;friends91=function(){const w=LOC118;LOC118="short";try{return _f.apply(this,arguments);}finally{LOC118=w;}};}
+{const _a=allPros41;allPros41=function(){const L=_a.apply(this,arguments);try{if(G&&L.x118!==G.seed){const F=fill118();if(F.pro.length&&!fill118.busy){for(let i=L.length-1;i>=0;i--)if(L[i].x118)L.splice(i,1);F.pro.forEach(p=>L.push(p));L.x118=G.seed;}}}catch(e){}return L;};}
+{const _s=sp46;sp46=function(){const L=_s.apply(this,arguments);try{if(G&&L.al118!==G.seed+"|"+L.length){L.al118=G.seed+"|"+L.length;L.forEach(s=>{if(!s.alias||gName53(s.alias)!=="f")return;const r=rng(G.seed+"|al118|"+s.id),w=s.alias.split(" ");for(let t=0;t<12;t++){const c=pick(r,FIRST)+" "+w.slice(1).join(" ");if(gName53(c)!=="f"){s.alias=c;break;}}});}}catch(e){}try{if(G&&L.x118!==G.seed){const F=fill118();if(F.sp.length&&!fill118.busy){for(let i=L.length-1;i>=0;i--)if(L[i].x118)L.splice(i,1);F.sp.forEach(p=>L.push(p));L.x118=G.seed;}}}catch(e){}return L;};}
+{const _w=lawyers42;lawyers42=function(){const L=_w.apply(this,arguments);try{if(G&&L.x118!==G.seed){const F=fill118();if(F.law.length&&!fill118.busy){for(let i=L.length-1;i>=0;i--)if(L[i].x118)L.splice(i,1);F.law.forEach(p=>L.push(p));L.x118=G.seed;}}}catch(e){}return L;};}
+/* a specialist from a new city: its own place on the world map */
+function ori118(s,fn){if(!s||s.o!==-1||!s.ori118)return fn();const i=ORI46.length;ORI46.push(s.ori118);s.o=i;try{return fn();}finally{s.o=-1;ORI46.length=i;}}
+{const _m=wm46;wm46=function(s){return ori118(s,()=>_m.apply(this,arguments));};}
+{const _p=spPop46;spPop46=function(id){const s=spOf46(id);return ori118(s,()=>_p.apply(this,arguments));};}
+function wf118(city){return (fill118().wf[city])||[];}
+/* ---------- the Registry: every pool in one list (rows are made from the save and the seed, never stored) ---------- */
+function v118Fix(g){g=g||G;if(!g)return {};const V=g.v118=g.v118||{};V.met=V.met||{};V.log=V.log||[];V.seq=V.seq||0;return V;}
+function log118(t){const V=v118Fix();V.log.push({d:Math.floor(G.t),t});if(V.log.length>200)V.log.splice(0,V.log.length-200);}
+function cityOfScope118(s){const [k,v]=String(s||"").split(":");if(k==="c")return v;if(k==="d"){if(DISTRICTS.some(d=>d.id===v))return "Los Angeles";if(/^sd_/.test(v))return "San Diego";try{return cityOf90(v)||"";}catch(e){return "";}}return "";}
+let RG118=null,BUILD118=0;
+function reg118(){if(!G)return null;const day=Math.floor(G.t),k=G.seed+"|"+day+"|"+G.crew.length+"|"+Object.keys(G.fam22.p).length+"|"+((G.pool22&&G.pool22.list)||[]).length+"|"+W2.bribes.length+"|"+W.people.length;
+	if(RG118&&RG118.k===k)return RG118;if(BUILD118)return RG118;BUILD118=1;
+	const rows=[],ix=new Map(),add=(o)=>{if(!o.n)return;rows.push(o);if(!ix.has(o.n))ix.set(o.n,o);};
+	try{const P=G.fam22.p;
+		Object.values(P).forEach(p=>add({n:p.n,src:"fam",tag:tagTxt118(p.job,"family"),city:"Los Angeles",unit:"",g:"",minor:!adult22(p),dead:p.dd!=null,ref:p}));
+		G.crew.forEach(n=>{if(P[n]||n==="Luis Virelli")return;const R=(G.recruits||{})[n];add({n,src:"crew",tag:R&&R.roles?TREC118[R.roles[0]]||"soldier":"soldier",city:"Los Angeles",unit:(R&&R.home)||"",dead:crewStatus(n)==="dead"});});
+		CONTACTS.forEach(c=>add({n:c[0],src:"con",tag:tagTxt118(c[3]+" "+c[4],"recruit"),city:"Los Angeles",unit:"",org:orgOf32(c[0])||""}));
+		Object.entries(NEW32||{}).forEach(([n,v])=>add({n,src:"new32",tag:tagTxt118(v[2],"recruit"),city:"Los Angeles",unit:"",org:v[4]||""}));
+		W2.bribes.forEach(b=>{const c=cityOfScope118(b.scope),u=/^d:/.test(b.scope)?b.scope.slice(2):"";add({n:b.n,src:"off",tag:tagTxt118(b.t,"politician"),city:c,unit:u,org:b.cat,id:b.id,ref:b});});
+		W.people.forEach(p=>add({n:p.name,src:"riv",tag:"gangster",city:"Los Angeles",unit:p.dist,org:p.fac,id:p.id,ref:p,dead:gone(p)}));
+		allPros41().forEach(p=>add({n:p.n,src:"pro",tag:TPRO118[p.k]||tagTxt118(p.kl,"pi"),city:String(p.from||"").split(",")[0].trim(),unit:"",id:p.id,ref:p}));
+		sp46().forEach(s=>add({n:s.n,src:"sp",tag:TSP118[s.k]||"muscle",city:String(s.from||"").split(",")[0].trim(),unit:"",id:s.id,ref:s,g:"m"}));
+		lawyers42().forEach(l=>add({n:l.n,src:"law",tag:"lawyer",city:l.from,unit:"",id:l.id,ref:l}));
+		cities90().forEach((C,city)=>{locals91(city).forEach(L=>add({n:L.n,src:"loc",tag:tagTxt118(L.job,"shop"),city,unit:L.unit,street:L.street,org:L.f||"",g:L.g,e:L.e,age:L.age,id:L.id,ref:L,ctry:C.ctry}));
+			wf118(city).forEach(w=>add({n:w.n,src:"wf",tag:w.tag,city,unit:w.unit,street:w.street,g:w.g,e:w.e,age:w.age,id:w.id,ref:w,ctry:C.ctry}));});
+		try{fams88();PB88.forEach(p=>p.fam!=="it"&&add({n:p.n,src:"par",tag:tagTxt118(p.job,"family"),city:"Los Angeles",unit:"",g:p.g,org:p.fam,ref:p,minor:(()=>{try{return age88(p)<18;}catch(e){return false;}})()}));}catch(e){console.warn("v118 parish",e);}
+		try{cous88().forEach(p=>add({n:p.n,src:"cous",tag:tagTxt118(p.job,"family"),city:"Palermo",unit:"",g:p.g,org:"cous",ref:p,ctry:"Italy"}));}catch(e){}
+		PRE25.forEach((p,i)=>add({n:p.n,src:"pre",tag:TREC118[(p.roles||[])[0]]||"recruit",city:"Los Angeles",unit:p.home||"",id:"pre:"+i,ref:p,age:p.age}));
+		((G.pool22&&G.pool22.list)||[]).forEach(c=>add({n:c.n,src:"pool",tag:TREC118[(c.roles||[])[0]]||"recruit",city:"Los Angeles",unit:c.home||"",id:c.id,ref:c,age:c.age}));
+	}catch(e){console.warn("v118 registry",e);}
+	const byTag=new Map();rows.forEach(r=>{let L=byTag.get(r.tag);if(!L)byTag.set(r.tag,L=[]);L.push(r);});
+	const old=RG118;RG118={k,rows,ix,byTag,ties:new Map(),pair:new Map()};BUILD118=0;
+	if(!old||old.k.split("|")[0]!==String(G.seed))try{rows.forEach(r=>{if(r.g)GC53.delete(r.n);});}catch(e){}
+	return RG118;}
+function rg118(n){const R=reg118();return R?R.ix.get(n)||null:null;}
+function met118(r){if(!r)return false;const V=v118Fix();if(V.met[r.n]!=null)return true;try{switch(r.src){case "fam":case "crew":case "sp":return true;case "con":case "new32":return !!(G.met||{})[r.n];
+	case "off":return onPay(r.id)||!!(G.bintro||{})[r.id];case "riv":return !!G.known[r.id];case "pro":return met41(r.id);case "law":return !!(G.v42&&G.v42.lmet&&G.v42.lmet[r.id]);
+	case "loc":return !!(G.v91&&G.v91.met&&G.v91.met[r.id]!=null);case "par":return !!(G.v88&&G.v88.met&&G.v88.met[r.n]!=null);}}catch(e){}return false;}
+function place118(r){if(!r)return "";const u=r.unit?(DISTRICTS.find(d=>d.id===r.unit)||place90(r.unit)||{}).n:"";return (r.street?r.street+", ":"")+(u&&u!==r.city?u+", ":"")+(r.city||"");}
+/* ---------- one draw: every system asks the Registry ---------- */
+function draw118(q,r){const R=reg118();if(!R)return null;r=r||rng(G.seed+"|dr118|"+Math.floor(G.t)+"|"+(++v118Fix().seq));
+	let L=q.tags?q.tags.flatMap(t=>R.byTag.get(t)||[]):q.grp?TAG118.filter(t=>t.grp===q.grp).flatMap(t=>R.byTag.get(t.id)||[]):R.rows;
+	L=L.filter(x=>!x.minor&&!x.dead&&x.n!=="Luis Virelli"&&(!q.src||q.src.includes(x.src))&&(q.met==null||met118(x)===q.met)&&(!q.not||!q.not.has(x.n))&&!G.fam22.p[x.n]&&!(G.crew.includes(x.n)&&q.met===false));
+	if(q.city){const C=city90(q.city),A=L.filter(x=>x.city===q.city),B=A.length?A:C?L.filter(x=>x.ctry===C.ctry):[];if(B.length)L=B;}
+	if(!L.length)return null;const w=L.map(x=>x.city==="Los Angeles"&&!q.city?3:1),tot=w.reduce((a,b)=>a+b,0);
+	let u=r()*tot;for(let i=0;i<L.length;i++){u-=w[i];if(u<=0)return L[i];}return L[L.length-1];}
+function meet118(x,how,quiet){if(!x||MAPWIN)return null;const V=v118Fix();if(V.met[x.n]!=null&&!quiet)return x;V.met[x.n]=Math.floor(G.t);const T=TBY118[x.tag]||TBY118.recruit;log118(`${T.ic} Met ${x.n}, ${jobOf118(x).toLowerCase()} — ${how}.`);
+	if(!quiet)alert({ic:T.ic,cat:"crew",title:"A new name: "+x.n,lines:[`${jobOf118(x)} · ${place118(x)} — ${how}.`,`For us: ${T.n.toLowerCase()} — ${T.what}.`,"Click the name for the person's page."]});return x;}
+function jobOf118(x){if(!x)return "";const T=TBY118[x.tag]||{n:"—"},R=x.ref||{};switch(x.src){case "loc":return R.job?R.job[0].toUpperCase()+R.job.slice(1):T.n;case "pro":return R.kl||T.n;case "sp":return (SPKBY46[R.k]||[])[2]||T.n;
+	case "law":return "Lawyer · "+(R.firm||"");case "par":case "cous":return R.job?String(R.job).replace(/^(is )?(a |an )/,"").replace(/^./,c=>c.toUpperCase()):T.n;case "pre":case "pool":return "Recruit · "+T.n.toLowerCase();}return T.n;}
+
+/* ---------- profiles fill themselves ---------- */
+const SRC118=new Set(["loc","wf","pro","sp","law","par","cous","pre","pool"]);
+{const _w=who24;who24=function(n){const w=_w.apply(this,arguments);try{if(w&&!w.fam&&!w.con&&!w.off&&!w.riv&&!w.crew&&!BUILD118){const R=rg118(n);if(R&&SRC118.has(R.src))w.rg=R;}}catch(e){}return w;};}
+{const _r=rank25;rank25=function(n,W_){try{const R=W_&&W_.rg;if(R&&!W_.R&&!titles24(n).length){const T=TBY118[R.tag]||{ic:"👤"};return [T.ic,jobOf118(R)+" · "+(R.city||"")];}}catch(e){}return _r.apply(this,arguments);};}
+{const _g=gender53;gender53=function(n){try{const V=G&&G.v53b;if(!(V&&V.g&&V.g[n])&&!BUILD118){const R=rg118(n);if(R&&R.g&&SRC118.has(R.src))return R.g;}}catch(e){}return _g.apply(this,arguments);};}
+{const _a=age44;age44=function(n){try{if(!fp44(n)&&!BUILD118){const R=rg118(n);if(R&&SRC118.has(R.src)){const a=R.age||(R.ref&&R.ref.age);if(a)return a+Math.floor((G.t||0)/365.25);}}}catch(e){}return _a.apply(this,arguments);};}
+const ETHL118={it:"ital",es:"latino",pt:"latino",ja:"asian",zh:"asian",th:"asian",ru:"slav",ar:"latino",fr:"latino",nl:"white"},ETHC118={Nigeria:"black","South Africa":"black",Kenya:"black",Morocco:"latino","United Kingdom":"white",Canada:"white",Australia:"white","New Zealand":"white"};
+{const _e=eth75;eth75=function(n){try{if(!BUILD118){const R=rg118(n);if(R&&SRC118.has(R.src)&&R.e&&SKIN75[R.e])return R.e;if(R&&SRC118.has(R.src)&&R.ctry&&R.ctry!==USA23){return ETHC118[R.ctry]||ETHL118[lang91(R.ctry)]||_e.apply(this,arguments);}}}catch(e){}return _e.apply(this,arguments);};}
+{const _r=role75;role75=function(n){try{if(!BUILD118){const R=rg118(n);if(R&&(R.src==="loc"||R.src==="wf"||R.src==="par"||R.src==="cous")){const T=TBY118[R.tag];if(T&&T.face)return T.face;}}}catch(e){}return _r.apply(this,arguments);};}
+/* six sentences for a person of the world fill */
+const HOOK118={st:["{He} owes money to the wrong people and would welcome a friend who could change that.","{He} has done two short stretches and does not mean to do a third — for the right price, {he} would.","{He} keeps a list of everyone who ever crossed {him}, and the list is long."],
+	law:["{He} has a pension to protect and a habit that eats {his} pay cheque.","{He} believes in the law on Mondays and in envelopes on Fridays.","{He} was passed over for promotion twice and has not forgotten who did it."],
+	pol:["{He} needs votes in the spring and money in the winter.","{He} knows which permits are waiting on whose desk.","{He} would trade a favour for a favour and never write it down."],
+	money:["{He} knows where the money sleeps at night, and who checks on it.","{He} has a second set of books in a drawer nobody else has the key to.","{He} has seen accounts that would interest a careful family."],
+	trade:["{He} hears everything that moves through the neighbourhood, and for the right person {he} talks.","{He} has a nephew who wants work and does not ask what kind.","{He} pays nobody for protection, and says so loudly."],
+	care:["{He} has stitched wounds at three in the morning and asked no questions.","{He} knows every family on the street by their troubles.","{He} keeps secrets for a living and keeps them well."],
+	fame:["{He} lives on being seen, and dreads being seen at the wrong table.","{He} has a story nobody has printed yet — and a price for it.","{He} opens doors with a smile that costs a great deal to keep."],
+	in:["{He} has worked the same shift for years, and could tell a stranger exactly when the doors open.","{He} has a debt, a sick parent and a key — in that order.","{He} has been thinking about one big score for a long time, and only needs someone to say it out loud."]};
+function bg118(x){const T=TBY118[x.tag]||TBY118.recruit,r=rng(G.seed+"|bg118|"+x.n),fe=x.g==="f",P=s=>s.replace(/\{He\}/g,fe?"She":"He").replace(/\{he\}/g,fe?"she":"he").replace(/\{his\}/g,fe?"her":"his").replace(/\{him\}/g,fe?"her":"him").replace(/\{His\}/g,fe?"Her":"His");
+	let col={dish:"the local stew",saint:"the city's patron saint"};try{col=colour91(x.city);}catch(e){}const t=ties118(x.n)[0],yr=dateOf(G.t).y;
+	return [`${x.n} is ${/^[aeiou]/i.test(T.n)?"an":"a"} ${T.n.toLowerCase()} on ${x.street||"a quiet street"} in ${place118({unit:x.unit,city:x.city})}.`,
+		P(pick(r,[`Born in ${x.city}, {he} has never lived anywhere else.`,`{He} came to ${x.city} at nineteen with one suitcase and a cousin's address.`,`{His} family came to ${x.city} two generations ago and never left the street.`,`{He} grew up three blocks from where {he} works and knows every door on the street.`])),
+		P(`For a family like ours, {he} ${T.what.split(" — ")[0]}${T.what.includes(" — ")?" — "+T.what.split(" — ")[1]:""}.`),
+		t?P(`{He} has known ${t.x} for ${t.yrs} years — ${t.k==="enemy"?"and there is no love lost between them":t.k==="family"?"they are family":"they "+(t.k==="work"?"work side by side":"go back a long way")}.`):P(`{He} keeps to {him}self and lets few people close.`),
+		P(`On Sundays {he} eats ${col.dish} and lights a candle for ${col.saint}.`),P(pick(r,HOOK118[T.grp]||HOOK118.trade))].join(" ");}
+{const _b=bg76;bg76=function(n){try{if(!BUILD118){const R=rg118(n);if(R&&R.src==="wf")return bg118(R.ref);if(R&&R.src==="loc"&&typeof bg91==="function"){const s=bg91(R.ref);return Array.isArray(s)?s.join(" "):String(s);}}}catch(e){}return _b.apply(this,arguments);};}
+/* ---------- who knows who: ties made in pairs (so both sides see the same tie), four sentences each ---------- */
+function h118(s){return frac(G.seed,"t118",s);}
+function wkey118(x){if(!x)return "";switch(x.src){case "fam":return "";case "crew":return "w:ours";case "riv":return "w:f:"+x.org;case "off":return "w:o:"+x.org+"|"+(x.city||"state");case "pro":return "w:p:"+(x.ref&&x.ref.k);case "sp":return "w:s:"+(x.ref&&x.ref.k);
+	case "law":return "w:l:"+x.city;case "loc":case "wf":return "w:t:"+x.tag+"|"+x.city;case "par":return "w:pf:"+x.org;case "cous":return "w:pf:cous";case "pre":case "pool":return "w:pre:"+(x.unit||"la");case "con":case "new32":return "w:c:"+(x.org||"con");}return "";}
+function pkey118(x){if(!x||x.src==="cous"||x.src==="fam")return "";if(x.unit&&x.city==="Los Angeles")return "p:"+x.unit;if(x.city)return "p:"+x.city;return "";}
+/* pairs inside a group: members sorted by a seeded hash, then 0–1, 2–3 … (salt makes a second, different pairing) */
+function pairOf118(key,n,salt){const R=reg118();if(!R||!key)return null;const pk=key+"|"+salt;let M=R.pair.get(pk);
+	if(!M){M=new Map();const kind=key.slice(0,2);const L=R.rows.filter(x=>!x.minor&&!x.dead&&R.ix.get(x.n)===x&&(kind==="w:"?wkey118(x)===key:pkey118(x)===key)).map(x=>x.n);
+		L.sort((a,b)=>h118(pk+"|"+a)-h118(pk+"|"+b));for(let i=0;i+1<L.length;i+=2){M.set(L[i],L[i+1]);M.set(L[i+1],L[i]);}R.pair.set(pk,M);}
+	return M.get(n)||null;}
+const VEN118=["a bar on the corner","the parish church","a boxing gym","the Saturday market","a cousin's wedding","a card game that ran till dawn","the laundromat","night school","the hospital's waiting room","a funeral","the bus to work","a block party"];
+const EVG118=[["When {B}'s shop was robbed, {A} paid the first month's rent without being asked.","paid the rent after the robbery"],["{A} stood godparent to {B}'s first child.","godparent to the first child"],
+	["{B} got {A}'s brother out of a bad debt with one phone call.","the phone call that cleared a debt"],["{A} lent {B} the deposit for a first apartment and never asked for it back.","the deposit never paid back — and never asked for"],
+	["{B} sat with {A} in the hospital for three nights after the accident.","three nights at the hospital"],["{A} kept {B}'s name out of the papers in {Y}.","kept a name out of the papers"],
+	["They split a lottery ticket once, and split the winnings honestly.","an honest lottery split"],["{B} drove through the night to bring {A} home from Tijuana.","the night drive home"],
+	["{A} found {B} work when nobody else would.","work when nobody else would give it"],["{B} spoke up for {A} at a hearing in {Y}, under oath.","a word under oath"],
+	["They lost a friend together in {Y} and still visit the grave each year.","a grave they visit together"],["{A} taught {B} the trade, one patient year at a time.","a year of teaching"],
+	["{B} covered for {A} when the boss came asking questions.","covered when the boss asked"],["{A} fixed {B}'s car for nothing the winter money ran out.","the winter repair for nothing"]];
+const EVB118=[["{A} testified against {B}'s cousin in {Y} and never said sorry.","testimony against a cousin"],["{B} took the job {A} had been promised.","the job that was promised"],
+	["{A} owes {B} money from a card game and pretends to forget.","a card-game debt"],["{B} married the one {A} meant to marry.","a wedding with the wrong groom"],
+	["{A} called the police on {B}'s party in {Y}; three people were arrested.","the call to the police"],["{B} sold {A} a car that died a week later.","the car that died in a week"],
+	["{A} told a secret of {B}'s at a christening, in front of everyone.","a secret told at a christening"],["{B} bought the building {A} had saved for years to buy.","the building bought from under"],
+	["{A} broke {B}'s nose in a bar fight in {Y}; neither remembers why.","a broken nose in a bar fight"],["{B} let {A}'s dog out and it never came back.","the dog that never came back"],
+	["{A} undercut {B}'s prices for a whole summer.","the summer of undercut prices"],["{B} left {A} alone with the bill and the police.","left alone with the bill"],
+	["{A} slept through the call when {B} needed help most.","the call that went unanswered"],["{B} reported {A} to the tax office in {Y}.","a word to the tax office"]];
+const EVF118=[["{A} carried {B} home from the hospital the day {B} was born.","the day of the birth"],["Every Sunday, {A} and {B} sit side by side at Nonna's table.","Sunday at Nonna's table"],["{B} nursed {A} through a long winter's illness.","a winter's illness nursed"],
+	["{A} and {B} did not speak for a year over an inheritance.","a year of silence over an inheritance"],["{B} took {A}'s side in the great quarrel of {Y}.","sides taken in a family quarrel"]];
+function ties118(n){const R=reg118();if(!R||!n)return [];const c=R.ties.get(n);if(c)return c;const me=R.ix.get(n),out=[];if(!me||me.minor){R.ties.set(n,out);return out;}
+	const alive=x=>{const r=R.ix.get(x);return x&&x!==n&&r&&!r.minor&&!r.dead;},yr=dateOf(G.t).y,ageOf=x=>{try{return age44(x);}catch(e){return 40;}};
+	const push=(x,k,ctx)=>{if(!alive(x)||out.some(t=>t.x===x))return;const pk=key44(n,x),u=h118("ev|"+pk),cap=Math.max(2,Math.min(ageOf(n),ageOf(x))-16),yrs=Math.max(1,Math.min(cap,2+Math.floor(h118("y|"+pk)*28)));
+		const good=k==="family"?u<.8:k==="work"?u<V118.workGood:k==="friend";const pool=k==="family"?EVF118:good?EVG118:EVB118,ev=pool[Math.floor(h118("e|"+pk)*pool.length)];
+		const w=(good?1:-1)*Math.round(V118.evW[0]+h118("w|"+pk)*(V118.evW[1]-V118.evW[0]));out.push({x,k,ctx,yrs,y0:yr-yrs,ev,w,good,a:pk.split("|")[0]});};
+	/* family first */
+	try{const p=G.fam22.p[n];if(p){if(p.sp)push(p.sp,"family","spouse");(p.par||[]).forEach(x=>push(x,"family","parent"));Object.values(G.fam22.p).filter(c=>(c.par||[]).includes(n)).forEach(c=>push(c.n,"family","child"));}
+		else if(me.src==="par"||me.src==="cous"){const m=pairOf118(wkey118(me),n,"f");if(m)push(m,"family",me.src==="cous"?"cousin":"parish");}}catch(e){}
+	/* one family tie at most outside the Virellis, one at work, two by the place: four, the same seen from both sides */
+	const wk=wkey118(me);if(wk&&me.src!=="par"&&me.src!=="cous"){const m=pairOf118(wk,n,"w");if(m)push(m,"work",wk);}
+	const pk=pkey118(me);if(pk){[["a",.5],["b",.5]].forEach(([s])=>{const m=pairOf118(pk,n,s);if(m){const u=h118("s|"+key44(n,m));push(m,u<V118.placeGood?"friend":"enemy",pk);}});}
+	const L=me.src==="fam"?out.slice(0,4):out;R.ties.set(n,L);return L;}
+function tieOf118(a,b){try{if(!RG118||BUILD118)return null;return ties118(a).find(t=>t.x===b)||null;}catch(e){return null;}}
+/* what happened between them counts in the opinion */
+{const _r=rel44;rel44=function(a,b){const r=_r.apply(this,arguments);try{const t=tieOf118(a,b)||tieOf118(b,a);if(t&&t.ev){const v=Math.max(-100,Math.min(100,r.v+t.w));return {v,why:r.why.concat([["📜 "+t.ev[1],t.w]])};}}catch(e){}return r;};}
+function how118(n,t){const A=short22(n),B=short22(t.x),k=t.ctx||"";
+	if(t.k==="family"){if(k==="spouse")return `${A} and ${B} are husband and wife.`;if(k==="parent")return `${B} is ${A}'s ${gender53(t.x)==="f"?"mother":"father"}.`;if(k==="child")return `${B} is ${A}'s ${gender53(t.x)==="f"?"daughter":"son"}.`;
+		if(k==="cousin")return `${A} and ${B} are cousins in Sicily, of the old Virelli side of Luis's family.`;const R=rg118(n);let sur="";try{sur=(fams88().find(f=>f.id===R.org)||{}).sur;}catch(e){}return `${A} and ${B} are both of the ${sur||"same"} family.`;}
+	if(t.k==="work"){const p=k.split(":"),R=rg118(n);if(k==="w:ours")return `Both work for the family: ${A} and ${B} take their orders from Luis Virelli.`;
+		if(p[1]==="f")return `Both wear the colours of the ${(FAC[p[2]]||{n:"same gang"}).n}.`;if(p[1]==="o"){const [cat,c]=p[2].split("|");return `They work in the same ${{pol:"city hall",law:"law-enforcement",work:"public-works",mil:"military"}[cat]||"public"} offices${c&&c!=="state"?" in "+c:""}.`;}
+		if(p[1]==="p")return `They are in the same trade: two ${String((R&&R.ref&&R.ref.kl)||"professional").toLowerCase()}s in a small world.`;if(p[1]==="s")return `Both are ${String((SPKBY46[p[2]]||[])[2]||"specialist").toLowerCase()}s; in their trade, everyone knows everyone.`;
+		if(p[1]==="l")return `Both practise law in ${p[2]} and meet in the same courtrooms.`;if(p[1]==="t"){const [tg,c]=p[2].split("|");return `Both are ${(TBY118[tg]||{n:"workers"}).n.toLowerCase()}s in ${c}, and the trade is small.`;}
+		if(p[1]==="pre"){const d=DISTRICTS.find(x=>x.id===p[2]);return `They came up on the same corners of ${d?d.n:"South LA"}.`;}if(p[1]==="c")return `Both run with ${(typeof orgName32==="function"&&orgName32(p[2]))||"the same people"}.`;}
+	const pl=k.slice(2),d=DISTRICTS.find(x=>x.id===pl),where=d?d.n:pl,ven=VEN118[Math.floor(h118("v|"+key44(n,t.x))*VEN118.length)];return `They met at ${ven} in ${where}.`;}
+function four118(n,t){const A=short22(n),B=short22(t.x),fill=s=>s.replace(/\{A\}/g,t.a===n?A:B).replace(/\{B\}/g,t.a===n?B:A).replace(/\{Y\}/g,String(t.y0+Math.floor(t.yrs/2)));
+	let v=0,why=[];try{const r=rel44(n,t.x);v=r.v;why=r.why.filter(w=>!/^📜/.test(w[0])).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,2);}catch(e){}
+	const word=relW62(v)[0].toLowerCase(),rs=[(t.w>0?"the memory of ":"")+t.ev[1]+` (${t.w>0?"+":""}${t.w})`].concat(why.map(([s,x])=>`${s} (${x>0?"+":""}${Math.round(x)})`));
+	return [how118(n,t),`That was in ${t.y0}: they have known each other ${t.yrs} year${t.yrs===1?"":"s"}.`,fill(t.ev[0]),
+		`So ${A} is ${word} towards ${B} (${v>0?"+":""}${v}): ${rs.join(", and ")}.`];}
+const TK118={family:["🏠","family"],work:["💼","work"],friend:["🤝","friend"],enemy:["🗡️","enemy"]};
+function tieRow118(n){const L=ties118(n);if(!L.length)return "";return `<div class="fr49 tie118"><span class="nl40">🕸️ TIES</span><div class="fl49">${L.map(t=>{let h=card49(n,t.x,TK118[t.k][0]+" "+TK118[t.k][1]);
+	return h.replace(/data-tip="[^"]*"/,`data-tip="${esc(four118(n,t).join(" "))}" data-tk118="${esc(t.k)}"`);}).join("")}</div></div>`;}
+/* every friend and enemy card gets the four sentences too: a tie if there is one, else what they share (family, the work) or that they have never met */
+const NEUF118=["Every Sunday they sit at the same table, and the talk always comes round to the old days.","They carried the same coffin at a family funeral, and have not spoken of it since.","They have shared Christmases, christenings and one long argument about money.","They grew up in each other's kitchens and know each other's faults by heart."];
+const NEUW118=["They have shared a car on a long night, and not much else.","They have stood the same corner, split the same envelope and kept their own counsel.","They have sat through the same orders and the same bad coffee.","They have covered each other's shifts more than once without a word."];
+function un118x(s){return String(s).replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&");}
+function pair118(n,x){const t=tieOf118(n,x)||tieOf118(x,n);if(t)return four118(n,t.x===x?t:{...t,x}).join(" ");const A=short22(n),B=short22(x),k=key44(n,x),ag=y=>{try{return age44(y);}catch(e){return 40;}};
+	let v=0,why=[];try{const r=rel44(n,x);v=r.v;why=r.why.slice().sort((p,q)=>Math.abs(q[1])-Math.abs(p[1])).slice(0,3);}catch(e){}const word=relW62(v)[0].toLowerCase(),rs=why.map(([s2,y])=>`${s2} (${y>0?"+":""}${Math.round(y)})`);
+	const ours=y=>!!G.fam22.p[y]||G.crew.includes(y),bl=(()=>{try{return relLbl44(n,x);}catch(e){return "";}})(),yrs=Math.max(1,Math.min(ag(n),ag(x))-(bl?0:16)),y0=dateOf(G.t).y-yrs;let s1,s2,s3;
+	if(bl){s1=`${B} is ${A}'s ${bl.replace(/^[^A-Za-z]+/,"")}.`;s2=`They have known each other ${bl&&Math.min(ag(n),ag(x))<=yrs?"all of "+(ag(n)<ag(x)?A:B)+"'s life":"since "+y0}: ${yrs} years.`;s3=NEUF118[Math.floor(h118("nf|"+k)*NEUF118.length)];}
+	else if(ours(n)&&ours(x)){const y=Math.max(1,Math.min(yrs,1+Math.floor(h118("ny|"+k)*12)));s1=`Both belong to the family: ${A} and ${B} know each other through Luis Virelli's business.`;s2=`That was in ${dateOf(G.t).y-y}: they have known each other ${y} year${y===1?"":"s"}.`;s3=NEUW118[Math.floor(h118("nw|"+k)*NEUW118.length)];}
+	else{s1=`${A} and ${B} have never met — this is how they would take to each other if they did.`;s2=`Neither knows the other's face yet; a night out, a job or a friend in common would change that.`;s3=`Nothing has passed between them, so it is all in their natures.`;}
+	return [s1,s2,s3,`So ${A} is ${word} towards ${B} (${v>0?"+":""}${v})${rs.length?": "+rs.join(", and "):": nothing stands out either way"}.`].join(" ");}
+function tips118(n,h){return h.replace(/(<button class="pc49[^"]*" data-p49=")([^"]*)(" data-tip=")[^"]*(")/g,(m,a1,x,a3,a4)=>{try{return a1+x+a3+esc(pair118(n,un118x(x)))+a4;}catch(e){return m;}});}
+{const _t=relTab49;relTab49=function(n){let h=_t.apply(this,arguments);try{const fam=G.fam22.p[n];if(fam&&!adult22(fam))return h;h=tips118(n,h);const t=tieRow118(n);if(t)return t+h;}catch(e){console.warn("v118 ties",e);}return h;};}
+
+/* ---------- the draw in the game: introductions, the "new name" reward, contacts, nights out, suitors ---------- */
+{const _t=tryIntro41;tryIntro41=function(ch,how,side){const r0=_t.apply(this,arguments);try{if(!MAPWIN&&G&&rng(G.seed+"|ti118|"+how+"|"+Math.floor(G.t))()<ch*V118.introP){const x=draw118({met:false,src:["loc","wf","par"],city:"Los Angeles"});if(x)meet118(x,how);}}catch(e){}return r0;};}
+{const _p=perk79;perk79=function(k,by){try{if(k==="contact"&&rng(G.seed+"|pk118|"+by+"|"+Math.floor(G.t))()<V118.perkP){const x=draw118({met:false,src:["loc","wf"],city:"Los Angeles"});if(x){meet118(x,"a favour owed to "+short22(by),1);return `🤝 a new name in the book: ${x.n} (${jobOf118(x).toLowerCase()}, ${x.city})`;}}}catch(e){}return _p.apply(this,arguments);};}
+const CAT118={pol:"pol",law:"law",work:"trade",mil:"law"};
+{const _c=RW27.contact;RW27.contact=function(cat,lvl){const s=_c.apply(this,arguments);try{const x=draw118({grp:CAT118[cat]||"trade",met:false,src:["loc","wf"],city:"Los Angeles"});if(x){meet118(x,"through the same favour",1);return (s?s+" · and ":"")+`📇 ${x.n}, ${jobOf118(x).toLowerCase()} (${x.city})`;}}catch(e){}return s;};}
+let HOST118=null;
+{const _p=randPool33;randPool33=function(a){const P=_p.apply(this,arguments);try{if(a&&a.ax!=="U"||true){const r=rng(G.seed+"|rp118|"+Math.floor(G.t)+"|"+(a&&a.id)),not=new Set(P.map(x=>x.n));for(let i=0;i<V118.guests;i++){const x=draw118({src:["loc","wf","par"],city:"Los Angeles",not},r);if(!x)break;not.add(x.n);
+	const o={k:"w118",sub:jobOf118(x)};Object.defineProperty(o,"n",{enumerable:true,get(){if(HOST118)HOST118.add(x.n);return x.n;}});P.push(o);}}}catch(e){}return P;};}
+{const _h=host33;host33=function(){HOST118=new Set();try{return _h.apply(this,arguments);}finally{const S=HOST118;HOST118=null;try{S.forEach(n=>{const x=rg118(n);if(x&&!met118(x))meet118(x,"a night out",1);});if(S.size)log118("🥂 Met at a night out: "+[...S].map(short22).join(", "));}catch(e){}}};}
+{const _s=suitors44;suitors44=function(){const L=_s.apply(this,arguments);try{const m=Math.floor(G.t/30.44),r=rng(G.seed+"|su118|"+m),not=new Set(L.map(x=>x.n));for(let i=0;i<V118.suitors;i++){const x=draw118({src:["loc","wf"],city:"Los Angeles",not},r);if(!x)break;not.add(x.n);
+	const a=age44(x.n);if(a<20||a>48)continue;L.push({n:x.n,age:a,via:(x.street?"the "+jobOf118(x).toLowerCase()+" on "+x.street:"a friend of a friend"),ita:false,job:jobOf118(x)});}}catch(e){}return L;};}
+
+/* ---------- the city page: who else works here ---------- */
+{const _t=tab91;tab91=function(n,t){let h=_t.apply(this,arguments);try{if(t==="ppl"){const W=wf118(n);if(W.length){const G2=new Map();W.forEach(x=>{let L=G2.get(x.tag);if(!L)G2.set(x.tag,L=[]);L.push(x);});
+	h+=`<div class="wf118"><div class="wh118">🧰 WHO ELSE WORKS HERE <i class="ii" data-tip="People of every trade in ${esc(n)}: inside men for the heists, doctors, pilots, bankers, builders. Click a name for the person's page; you meet them at nights out, through favours and introductions. A green name is one we know.">ⓘ</i></div><div class="wg118">${[...G2].map(([tg,L])=>{const T=TBY118[tg]||{ic:"👤",n:tg,what:""};
+	return `<div class="wt118" data-tip="${esc(T.n+" — "+T.what)}"><b>${T.ic} ${esc(T.n)}</b>${L.map(x=>`<a class="wn118${met118(rg118(x.n))?" met":""}" data-p24="${esc(x.n)}" data-tip="${esc(x.n+" · "+T.n+" · "+(x.street||""))}">${esc(x.n)}</a>`).join("")}</div>`;}).join("")}</div></div>`;}}}catch(e){console.warn("v118 city",e);}return h;};}
+
+/* ---------- old saves, the tutorial ---------- */
+{const _u=upgrade;upgrade=function(g){UPG118=1;let r;try{r=_u.apply(this,arguments);}finally{UPG118=0;}try{v118Fix(g&&g.seed!=null?g:G);}catch(e){}return r;};}
+try{TUTOR["main|Who knows who"]="Every person in the world has ties: family, work, a friend or an enemy. On a person's page, open RELATIONS: the 🕸️ TIES row comes first. Hover a tie for four sentences — how they know each other, since when, what happened between them, and why the opinion is what it is. What happened counts in the opinion.";}catch(e){}
+/* ===== end v118 ===== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -37733,6 +38037,17 @@ body.rm103 .nd64.c117.p::before,body.rm103 #wo117 i,body.rm103 .cd117 s,body.rm1
 @media (prefers-reduced-motion:reduce){.nd64.c117.p::before,#wo117 i,.cd117 s,#wl117 span,.rp117,.stp117{animation:none!important}#wo117 i:first-child{opacity:.9}.fd117.done{animation:none;opacity:.6}}
 .ir117.old117{cursor:default;opacity:.8}.ir117.old117 div{display:flex;flex-direction:column}.ir117.old117 small{font-size:13px}
 /* end v117 css */
+/* v118: the people engine — ties and who else works here */
+.tie118 .fl49{display:flex;flex-wrap:wrap;gap:8px}
+.wf118{margin-top:10px}
+.wh118{font:600 13px/1.4 inherit;letter-spacing:.12em;color:#e7c66b;margin-bottom:6px}
+.wg118{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.wt118{display:flex;flex-direction:column;gap:1px;padding:5px 8px;border:1px solid rgba(201,164,92,.35);border-radius:6px;background:rgba(20,14,8,.55);min-width:0}
+.wt118 b{font-size:13px;font-weight:600;color:#e7c66b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:2px}
+.wn118{font-size:13px;color:#efe3c8;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
+.wn118:hover{color:#fff;text-decoration:underline}
+.wn118.met{color:#9fd17a}
+/* end v118 css */
 
 
 </style>

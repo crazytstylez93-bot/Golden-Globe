@@ -136,6 +136,7 @@ The Registry (idea 1) makes the missing people from the seed, lazily per city: n
 *The owner's go on the world fill came with one addition: every cartel, US gang and motor club gets its own full hierarchy, made with people down to the lowest rank. People move up when someone above is killed, taken or jailed, and outsiders fill the bottom. A person we do not know shows as ??, and the tree is found out bit by bit. The rank ladders are the owner's three pictures.*
 
 ### Part 1 — v118: the people engine and the world fill
+*Built in Session 62 (v118). Three name repeats are left between older seeded lists; everything else as written.*
 1. **The Registry:** every pool in one list, plus one name book for the world (no more repeats).
 2. **Job tags:** about 40 jobs, each with what the person is there for; every old job list maps into them.
 3. **One draw:** guests, rewards ("a new name", a contact), introductions, quests and suitors draw from the Registry by tag and place.

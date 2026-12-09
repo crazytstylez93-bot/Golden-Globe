@@ -1700,3 +1700,13 @@ The owner: "Okay check the full file for bugs, wrong code, double code and lag".
 ## Session 62 — the people pools (study)
 
 - The owner asked which people pools the file has and for ideas to make adding people automatic (pools, job sub-pools, profiles). Measured in a new game: 18 pools, 8 name makers, 7 job lists that do not share keys. Written in `docs/PEOPLE.md` with ten ideas, a world plan (Le Città Vive) and the recommendation (v118 = ideas 1–5, v118b = 6–10). Nothing built; waiting for the go.
+
+### v118 — the people engine (Part 1 of the plan in `docs/PEOPLE.md` §7)
+- **Asked:** the owner's go on the world fill ("all ok but … this should be three parts from everything we asked"). Part 1 = the Registry, job tags, one draw, profiles that fill themselves, ties with four sentences for everyone, the world fill.
+- **Measured in a new game:** 9,000 people in the Registry from 13 pools; 60 of 64 job tags in use (fence, bookie, investor and soldier wait for the hierarchies and the crew); built in about 8 ms, read again in under 1 ms.
+- **The name book:** before v118 a new game had 862 repeated names. Now each person of the world fill draws a name nobody has; in a game started on v118 an official, a rival or a local whose name was taken gets a new one, worked out once at day 0 and kept in the save (`G.v118.rn` / `rp` / `rl`), so a name never changes later. Old saves keep their names. Left: three repeats between older seeded lists (a professional and a recruit or a parish child) and 21 contacts listed twice in the source files (the same person).
+- **A trap found and fixed:** the fill's random stream first depended on which names were taken, so one changed name moved every name after it; each name now has its own seeded stream (`nr()`), and the test checks the names after a fresh fill and after a reload.
+- **Ties:** pairs are made inside a group (the same work, the same district or city, the same parish family), so a tie is always seen from both sides; at most four. Luis and the family keep their family ties only; a stranger's FRIENDS and ENEMIES (how our people would take to them) say they have never met.
+- **The city page:** the people of the world fill show as boxes by job under the locals; it fits one view at 1440 and 1294.
+- **Tests:** `v118.js` (32 checks, also `H=1294`); the battery in the scratchpad (see the report).
+

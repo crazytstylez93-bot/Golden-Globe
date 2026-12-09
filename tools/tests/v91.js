@@ -12,11 +12,11 @@ await p.goto(FILE);await p.waitForFunction(()=>typeof G!=='undefined'&&G);await 
 await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.remove("on");pause();storyShow=function(){};celebrate=function(){};showDinner33=function(){};showFeast35=function(){};brief64=function(){};paper=function(){};
 	G.cash+=80e6;G.dirty+=20e6;["respect","trust","honor","fear","influence"].forEach(k=>G.rep[k]=60);});await p.waitForTimeout(300);
 /* 1. the locals */
-r=await p.evaluate(()=>{let bad=[],n=0;cities90().forEach((C,c)=>{const L=locals91(c);n++;if(L.length!==V91.locals)bad.push(c+" has "+L.length);L.forEach(x=>{if(!C.units.includes(x.unit))bad.push(x.n+" not in "+c);if(!streets91(x.unit).includes(x.street))bad.push(x.n+" street");});});
+r=await p.evaluate(()=>{let bad=[],n=0;cities90().forEach((C,c)=>{const L=locals91(c);n++;if(L.length<V91.locals)bad.push(c+" has "+L.length);L.forEach(x=>{if(!C.units.includes(x.unit))bad.push(x.n+" not in "+c);if(!streets91(x.unit).includes(x.street))bad.push(x.n+" street");});});
 	locals91.c=new Map();const A=locals91("Naples").map(x=>x.n).join(),B=(locals91.c=new Map(),locals91("Naples").map(x=>x.n).join());
 	const it=locals91("Naples").every(x=>NM91.it[2].some(s=>x.n.endsWith(" "+s))),tk=locals91("Tokyo").every(x=>NM91.ja[2].some(s=>x.n.endsWith(" "+s)));
 	return {n,bad,same:A===B,it,tk,la:streets91(DISTRICTS[0].id).every(s=>STREETS[DISTRICTS[0].id].includes(s))};});
-ok(r.bad.length===0&&r.n>=48,"every city ("+r.n+") has "+12+" locals, each on a street of their own unit "+r.bad.slice(0,3).join(" | "));
+ok(r.bad.length===0&&r.n>=48,"every city ("+r.n+") has at least "+12+" locals (v118 adds more), each on a street of their own unit "+r.bad.slice(0,3).join(" | "));
 ok(r.same&&r.it&&r.tk&&r.la,"the locals are the same every time; Naples gets Italian names, Tokyo Japanese; LA keeps its own street names");
 r=await p.evaluate(()=>{const L=locals91("Naples")[0],t=bg91(L),x=t.replace(/<[^>]+>/g,"");return {n:x.split(/(?<=[.!?])\s+/).filter(Boolean).length,st:x.includes(L.street),c:x.includes("Naples"),lk:/lk76|data-p24|data-pl76/.test(t)};});
 ok(r.n===6&&r.st&&r.c,"a local's background is six sentences with the street and the city (links "+r.lk+")");
@@ -90,7 +90,7 @@ ok(r.v&&r.s>=1&&r.y,"an old save loads: G.v91 with the open cities already seen 
 /* 12. the map window */
 const [mw]=await Promise.all([ctx.waitForEvent('page'),p.evaluate(()=>openMapWindow())]);mw.on('pageerror',e=>errs.push('map: '+e.message));
 await mw.waitForFunction(()=>typeof G!=='undefined'&&G);await mw.waitForTimeout(1500);
-r=await mw.evaluate(()=>({l:locals91("Naples").length,f:typeof focus91}));ok(r.l===12,"the map window knows the locals too");
+r=await mw.evaluate(()=>({l:locals91("Naples").length,f:typeof focus91}));ok(r.l>=12,"the map window knows the locals too");
 await mw.close();
 ok(errs.length===0,"no page errors"+(errs.length?": "+errs.slice(0,4).join(" | "):""));
 await b.close();})();
