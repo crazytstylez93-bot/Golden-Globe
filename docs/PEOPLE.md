@@ -168,3 +168,51 @@ The Registry (idea 1) makes the missing people from the seed, lazily per city: n
 5. **Job chips in the seat picker**, with ❓ HOW to meet someone.
 6. **The profession list:** in this file and in the game (the Rolodex), everyone by job with what they are there for, and the gaps in red.
 7. **The LA RETE test** (`tools/tests/rete.js`).
+
+## 8. The person's file: background, character, looks (Session 64, a proposal)
+
+**What a profile has today (checked on 11 kinds of people):**
+- The background (`bg76` and its wrappers) is 6 sentences.
+- There is no text for character or for looks. The traits (`tr44`, 1–3 of them) are only icons, and the look exists only as the portrait's settings (`pp109`).
+
+**Bugs seen:**
+- **The portrait's age is not the person's age:**
+  - Sal looks 53 but is Luis's friend from age six;
+  - Francesco is 27 in the text and 41 in the face;
+  - the Tailor is 59 and 44;
+  - Shorty is 22 and 32.
+- **The parish backgrounds** say the same sentence twice and repeat the name instead of he / she.
+- **A tree person's first sentence** has two colons in a row.
+- **A professional's last sentence** is a stat line, not prose.
+
+**The proposal: three texts, one popup with three tabs (📜 Background · 🧠 Character · 👤 Looks).**
+
+**Background (8 sentences, one job each):**
+1. Where and when they were born (the city, the district or street).
+2. The family they come from (parents, brothers and sisters).
+3. Childhood and the turning point.
+4. How they got into their line of work (the job tag).
+5. The story people tell about them (the one deed).
+6. Their life now (home street, daily routine, the organisation).
+7. Who they are tied to (from `ties118` and the org tree).
+8. What they want, and the lever for us (debt, ambition, fear, love).
+
+**Character & personality (6 sentences, built from the mechanics so the text tells the player something true):**
+1. Their best skill and how it shows at work.
+2. Their second skill.
+3. Their weakest skill: where they fail.
+4. Their strongest trait at its level I–III (`TR44`), as behaviour.
+5. Under pressure: brave or coward, loyal or a talker (the rat risk).
+6. A habit or quirk, and what they think of Luis (opinion).
+
+**Looks (4 sentences, read from the same settings that draw the portrait, so the words and the face always agree):**
+1. Build, height and the age they look. Height and build are new, seeded.
+2. The face: skin, hair and its colour, beard, eyes, glasses, scars (`scar76`).
+3. Clothes by role and wealth, plus one signature item: a gold watch, a rosary, a chain, a pinky ring.
+4. What you notice first: the voice and accent from their origin, the walk, the smell of cigars. Gang members get their tattoos (the set number, a teardrop per kill), the same marks as the v118b signs.
+
+**Ideas that make the looks matter:**
+- **Witnesses remember a striking face.** A tall man with a face tattoo raises the heist and hit risk (the v92 disguises lower it).
+- **Clothes rise with rank and money.** The same man is drawn in a better suit after a promotion.
+- **Tattoos tell who someone belongs to.** A known tattoo reveals a ?? on a tree (a new FIND OUT way).
+- **A hover card** on any name shows the first sentence of each of the three texts.
