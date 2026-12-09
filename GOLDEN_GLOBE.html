@@ -2066,7 +2066,7 @@ details.lb33.dd36>summary{grid-template-columns:44px minmax(150px,260px) 1fr min
 <script>
 /* ================= GOLDEN GLOBE — DATA ================= */
 "use strict";
-const BUILD_ID = "v121 (2026-12-09)";
+const BUILD_ID = "v121b (2026-12-09)";
 
 /* ---------- products (US DISTRIBUTION TAB / PRODUCTION INFO) ---------- */
 const PRODUCTS = [
@@ -7611,7 +7611,7 @@ PAGES.crew=function(s){if(s!=="Lieutenants")return _crew13(s);
 	return h;};
 const _crewB13=PAGE_BIND.crew;
 PAGE_BIND.crew=function(s){if(_crewB13)_crewB13(s);if(s!=="Lieutenants")return;
-	$$("[data-ln13]").forEach(x=>x.onchange=()=>{const k=x.dataset.ln13;Object.keys(G.lt).forEach(j=>{if(j!==k&&G.lt[j].n===x.value)G.lt[j].n="";});G.lt[k].n=x.value;toast(x.value?x.value.split(" ")[0]+" now runs "+LT_SYS[k].n+".":LT_SYS[k].n+" has no lieutenant.");if(x.value)log("ops",`${LT_SYS[k].ic} ${x.value} took over ${LT_SYS[k].n}.`);renderPage("crew");});
+	$$("[data-ln13]").forEach(x=>x.onchange=()=>{const k=x.dataset.ln13;if(x.value&&!(G.made||{})[x.value]){toast(x.value.split(" ")[0]+" is not a made man yet. Only a made man can run a system.");renderPage("crew");return;}Object.keys(G.lt).forEach(j=>{if(j!==k&&G.lt[j].n===x.value)G.lt[j].n="";});G.lt[k].n=x.value;toast(x.value?x.value.split(" ")[0]+" now runs "+LT_SYS[k].n+".":LT_SYS[k].n+" has no lieutenant.");if(x.value)log("ops",`${LT_SYS[k].ic} ${x.value} took over ${LT_SYS[k].n}.`);renderPage("crew");});
 	$$("[data-lx13]").forEach(x=>x.onchange=()=>{const [k,f]=x.dataset.lx13.split("|");G.lt[k][f]=x.type==="number"?Math.max(0,Math.round(+x.value||0)):x.value;toast("Order updated.");renderPage("crew");});
 	$$("[data-lo13]").forEach(b=>b.onclick=()=>{const k=b.dataset.lo13;G.lt[k].on=G.lt[k].on?0:1;renderPage("crew");});
 	$$("[data-lf13]").forEach(b=>b.onclick=()=>{G.ui.lf13=b.dataset.lf13;renderPage("crew");});
@@ -17302,12 +17302,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
    ===================================================================== */
 TUTOR["logistics|Fleet"]="Your vehicles grouped by the job they do: crew providers (street crews, runners, cash runs), trap-house providers (warehouse → trap), warehouse providers (lab → warehouse), lab providers (farm → lab), raw cargo (farm → warehouse → lab overseas), shipping home and idle.\nClick a vehicle for its window: where it is parked (street, garage, yard, dock or airstrip), where it delivers, travel time, trips and kg a month, the crew in its seats. ＋ buys one for that job; the market below has seven type tabs, bikes to planes.\nTip: cars on the street are searched and stolen now and then — a garage is cheap insurance.";
 /* the building file: one Parking row with every space, the vehicles in it and ＋ */
-function park43(o){const S=spots43(o),out=[];Object.keys(SPOT43).forEach(k=>{const s=S[k],add=canAdd43(o,k),pd=G.v43.pend.filter(p=>p.o===o.id&&p.k===k).length;if(!s.cap&&!add&&!pd)return;
-	(G.fleet||[]).filter(f=>f.g===o.id&&VBY[f.v]&&spotOf43(f)===k).forEach(f=>{const V=VBY[f.v];out.push(box39b(V.ic,V.n,SPOT43[k][1]+(f.to43?" → "+(f.to43==="crew"?"crew work":nmO43(bld43(f.to43))):""),`data-f43="${esc(f.id)}"`));});
-	for(let i=0;i<Math.min(s.free,3);i++)out.push(`<div class="bx39b add" data-pick43="${esc(o.id)}|" data-tip="${esc("A free "+SPOT43[k][1].toLowerCase()+" space — pick a vehicle")}"><i>${SPOT43[k][0]}</i><b>Free ${esc(SPOT43[k][1].toLowerCase())}</b></div>`);
-	if(pd)out.push(box39b("🔨",SPOT43[k][1],pd+" being built"));
-	if(add)out.push(`<div class="bx39b add" data-pkb43o="${esc(o.id)}|${k}" data-tip="${esc("Add a "+SPOT43[k][1].toLowerCase()+" space: "+money(V43.add[k][0])+", "+V43.add[k][1]+" days")}"><i>➕</i><b>${SPOT43[k][0]} ${esc(SPOT43[k][1])}</b><span>${money(V43.add[k][0])}</span></div>`);});
-	return out.join("")||`<span class="small">no parking here</span>`;}
+function park43(){}
 const _rf43=rowsFor39b; rowsFor39b=function(o){const R=_rf43.apply(this,arguments);try{const row=["🅿️","Parking",park43(o)],i=R.findIndex(r=>r[1]==="Garage"||r[1]==="Loading bays");if(i>=0)R.splice(i,1,row);else R.push(row);}catch(e){console.warn("v43 file",e);}return R;};
 /* the buy window: choose extra parking when you build */
 let PKB43={sp:"",sel:{}};
@@ -27296,7 +27291,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 const _g=go64;go64=function(x){if(x&&x.go&&x.go[0]==="gd87"){$("#modal").classList.remove("on");return guardPop87(x.go[1]);}return _g.apply(this,arguments);};}
 
 /* ---------- 4. the fleet in the file: vehicles left, destinations right; escape cars at a safe house; 🚨 EMERGENCY ---------- */
-function fleetAt87(bid){return (G.fleet||[]).filter(f=>f.g===bid);}
+function fleetAt87(){}
 function vcap87(){}
 function cars87(bid){return fleetAt87(bid).filter(f=>(VBY[f.v]||{}).c==="car").length;}
 function held87(o){try{if(o.k==="trap"||o.k==="safe"){const S=stock37().get(o.id);return S?Object.values(S.p||{}).reduce((s,v)=>s+(v>0?v:0),0):0;}const I=inv39b(o);return I.rows.reduce((s,r)=>s+(typeof r[1]==="number"&&r[1]>0?r[1]:0),0);}catch(e){return 0;}}
@@ -31445,7 +31440,7 @@ function open106(sel){const m=$("#modal"),inM=!!sel.closest("#modal"),role=role1
 	const restore=()=>{const x=STK32.pop();if(!x){m.classList.remove("on");return false;}m.innerHTML="";m.appendChild(x.f);m.className=x.cls.replace(/\bstk32\b/,"")+(STK32.length?" stk32":"");m.classList.add("on");return true;};
 	if(inM)push32("");
 	const S={id:"g106:"+(sel.getAttribute("data-st81")||sel.getAttribute("data-st")||sel.id||sel.name||title),ic:"🪑",title,sub:sub106(sel)||"",role,
-		put:n=>{if(ROLES[role]&&typeof v9Fits==="function"&&!v9Fits(n,role)){toast(short22(n)+" does not do this job.");return false;}OK106=n;return true;},
+		put:n=>{if(ROLES[role]&&typeof v9Fits==="function"&&!v9Fits(n,role)){toast(short22(n)+" does not do this job.");return false;}if(sel.hasAttribute("data-ln13")&&!(G.made||{})[n]){toast(short22(n)+" is not a made man yet. Only a made man can run a system.");return false;}OK106=n;return true;},
 		after:n=>{if(inM)restore();else m.classList.remove("on");if(OK106===n){const x=(!sel.isConnected&&find106(Q))||sel;set99(x,n);}OK106=null;},
 		back:inM?()=>restore():undefined};
 	seat98(S,"");}
@@ -31822,7 +31817,7 @@ function trackDaily107(){const V=G.v107;if(!V||!V.trk.length||MAPWIN)return;cons
 /* the hooks: the person page's red actions, a toast that says what is missing right after a click, every lock box, and buttons switched off with a reason */
 {const _b=bind40;bind40=function(n,W,K){const r=_b.apply(this,arguments);try{$$("#modal [data-a40]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.a40,s=st40(n,k,W,K);if(s[0]!=="r")return;
 	setTimeout(()=>how107(s[1],{act:(S40[k]?S40[k].ic+" "+S40[k].l:"This")+" — "+short22(n),fix:s[2],who:n,a40:k}),0);}));}catch(e){console.warn("v107 bind40",e);}return r;};}
-{const _t=toast;toast=function(t){const r=_t.apply(this,arguments);try{if(!MAPWIN&&!Q13&&typeof t==="string"&&performance.now()-DOWN107<V107.toastMs&&performance.now()-LASTHW107>900&&RX107.test(t)&&!/✔|done|saved|tracked/i.test(t)&&parse107(t).length)setTimeout(()=>how107(t,{act:"Not yet"}),0);}catch(e){}return r;};}
+{const _t=toast;toast=function(t){const r=_t.apply(this,arguments);try{if(!MAPWIN&&!Q13&&typeof t==="string"&&performance.now()-DOWN107<V107.toastMs&&performance.now()-LASTHW107>900&&RX107.test(t)&&!/✔|done|saved|tracked|^Later:|^📂/i.test(t)&&parse107(t).length)setTimeout(()=>how107(t,{act:"Not yet"}),0);}catch(e){}return r;};}
 function locks107(root){if(!root||MAPWIN)return;root.querySelectorAll(".lockbox:not([data-hw107])").forEach(L=>{L.dataset.hw107=1;const t=L.textContent.replace(/^🔒\s*/,"").replace(/\s+/g," ").trim();if(NOLK107.test(t)){L.dataset.ok107=1;return;}L.insertAdjacentHTML("beforeend",` <button class="btn62 gd62 hb107" data-how107="${esc(t)}">❓ HOW DO I GET THERE?</button>`);});
 	root.querySelectorAll("button:disabled[data-tip]:not(.dz107)").forEach(b=>{const t=b.dataset.tip||"";if(!RX107.test(t)||!parse107(t).length)return;b.disabled=false;b.classList.add("dz107");b.setAttribute("aria-disabled","true");b.dataset.how107=t;});}
 addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-how107]");if(!b||e.button)return;e.stopPropagation();e.preventDefault();const who=b.closest(".pop.pf40")&&typeof PFN107!=="undefined"?PFN107:"";how107(b.dataset.how107,{act:(b.textContent||"").replace(/❓ HOW( DO I GET THERE\?)?/,"").replace(/^🔒\s*/,"").trim().slice(0,60)||"Not yet",who:who||undefined});},true);
@@ -35722,6 +35717,28 @@ function linksTab121(n){const C=city90(n);if(!C)return "";const V=v121Fix(),day=
 document.addEventListener("click",e=>{const x=e.target.closest&&e.target.closest("[data-c121]");if(!x)return;e.stopPropagation();e.preventDefault();try{cityPop90(x.dataset.c121,"lnk");}catch(err){}},true);
 try{TUTOR["main|City links"]="Cities talk to each other, and it runs by itself. Open a city's page and click 🔗 Links. THE WORD ABOUT US: each month a share of the name we earned in other cities arrives here (5% within 200 km, 2% in the same state, 1% in the country, 0.3% on the continent; a bad name travels half as fast again), and it makes first contact cheaper or dearer; each level of our Underworld name in the state takes another 5% off. FAMILY HERE: relatives of our people are met the day the city opens and start 20 points warmer; a contact we know elsewhere writes a letter of introduction. THE STREETS: the real local gangs, the clubs' mother chapters, and what their sister sets remember of us. NEWS, PRICES, HEAT: a big event is a headline within 400 km (and in the sister city) a week later, a seized load or a crackdown moves the prices along the roads, and a crackdown follows our own cargo. SISTER CITIES share a road and a story: finish the city story in one and the first step in the other is free. All numbers are [PROPOSED].";}catch(e){}
 /* ===== end v121 ===== */
+
+/* ===== v122: the owner's fixes (Session 66) — part 0, the plain bugs =====
+   Luis's house had two parking places: the old garage id "house" (where every car lands) and the building own_h24 (the file you open).
+   The file counted only its own id, so the Fleet row said 0 vehicles and the Parking row showed empty spaces twice. They are one place now.
+   In place: v107's toast hook leaves a "Later:" toast alone (it opened the HOW window on every alert put away);
+   v13's systems take only a made man (the picker offered family, the seat stayed empty). */
+const H122="own_h24";
+const hasH122=()=>!!(G&&(G.own||[]).some(o=>o.id===H122));
+const isH122=o=>o==="house"||(!!o&&typeof o==="object"&&o.id===H122);
+const at122=(f,id)=>f.g===id||(hasH122()&&((id===H122&&f.g==="house")||(id==="house"&&f.g===H122)));
+fleetAt87=function(bid){return (G.fleet||[]).filter(f=>at122(f,bid));};
+{const _s=spots43;spots43=function(o,skip){if(!isH122(o)||!hasH122())return _s.apply(this,arguments);
+	const H=G.own.find(z=>z.id===H122),A=_s("house",skip),B=_s(H,skip),S={};
+	Object.keys(A).forEach(k=>{const cap=A[k].cap+B[k].cap,used=A[k].used+B[k].used;S[k]={cap,used,free:Math.max(0,cap-used)};});return S;};}
+{const _h=hosts43;hosts43=function(cls,skip){const L=_h.apply(this,arguments);return L.includes("house")?L.filter(o=>!(o&&typeof o==="object"&&o.id===H122)):L;};}
+park43=function(o){const S=spots43(o),out=[];Object.keys(SPOT43).forEach(k=>{const s=S[k],add=canAdd43(o,k),pd=G.v43.pend.filter(p=>p.o===o.id&&p.k===k).length;if(!s.cap&&!add&&!pd)return;
+	(G.fleet||[]).filter(f=>at122(f,o.id)&&VBY[f.v]&&spotOf43(f)===k).forEach(f=>{const V=VBY[f.v];out.push(box39b(V.ic,V.n,SPOT43[k][1]+(f.to43?" → "+(f.to43==="crew"?"crew work":nmO43(bld43(f.to43))):""),`data-f43="${esc(f.id)}"`));});
+	for(let i=0;i<Math.min(s.free,3);i++)out.push(`<div class="bx39b add" data-pick43="${esc(o.id)}|" data-tip="${esc("A free "+SPOT43[k][1].toLowerCase()+" space — pick a vehicle")}"><i>${SPOT43[k][0]}</i><b>Free ${esc(SPOT43[k][1].toLowerCase())}</b></div>`);
+	if(pd)out.push(box39b("🔨",SPOT43[k][1],pd+" being built"));
+	if(add)out.push(`<div class="bx39b add" data-pkb43o="${esc(o.id)}|${k}" data-tip="${esc("Add a "+SPOT43[k][1].toLowerCase()+" space: "+money(V43.add[k][0])+", "+V43.add[k][1]+" days")}"><i>➕</i><b>${SPOT43[k][0]} ${esc(SPOT43[k][1])}</b><span>${money(V43.add[k][0])}</span></div>`);});
+	return out.join("")||`<span class="small">no parking here</span>`;};
+/* ===== end v122 part 0 ===== */
 
 
 boot();</script>

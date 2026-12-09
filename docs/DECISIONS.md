@@ -551,4 +551,5 @@ Reading tip: convert with `pandoc -t gfm --wrap=none` into the scratchpad and gr
 - 2026-12-09 (Session 66, v121): family across the map is derived from the seed and never stored; it is shown as its own row (🧳 FAMILY ELSEWHERE), outside v118's four ties.
 - 2026-12-09 (Session 66, v121): the sister city's gift is the first step of the city story (paid back if already taken); Los Angeles gives but takes none. Windsor is not a city on the map: Detroit's border road is the Ambassador Bridge.
 - 2026-12-09 (Session 66, v121): every new map brings its links in the same change — `ROAD121`, `SIS121`, `OUT121` (+ `GEN121`, `HOMEF121`), `HOME121` — and `city.js` checks them (golden rule 24 step 9 f).
-
+- 2026-12-09 (Session 66, the owner): Detroit's unlabelled strip on the poster is **Springwells** (its 18th district). The city-links ladder on the Links tab is agreed ("Ok for all"); order: his play-test fixes (v122) → the ladder → San Bernardino.
+- 2026-12-09 (Session 66): Luis's house is one parking place (the old id "house" and the building own_h24); their spaces are added up, no car is moved. A "Later" toast never opens the HOW window. A system (v13) takes only a made man.

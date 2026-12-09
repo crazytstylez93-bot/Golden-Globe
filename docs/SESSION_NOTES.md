@@ -1768,3 +1768,11 @@ The owner: "Okay check the full file for bugs, wrong code, double code and lag".
 - **Old tests brought in line:** `v91` (eight city tabs; MEET gives +8 or more since v97), `v34` (85 organisations), `v95` (Can do now switched off, the waiting scout button is no longer disabled since v107) — v95 did not run at all on the last commit.
 - **Left as found (fail the same way on the last commit, not from v121):** `v39` (one check on v82's tab order), `v72` (one check on the organisation file's meters), `v80` (seven checks from before v103's regrouping of Logistics). Recommended: one short clean-up of these three.
 - **Golden rule 22:** the twelve promises of the plan are checked line by line at the top of the report.
+
+### Session 66 — v121b (v122 part 0): three plain bugs from the owner's play-test
+
+- **Putting an alert away opened a "Not yet — Time" window.** `later64`'s toast ("Later: it comes back in 7 days if it still needs you.") was read as a lock by v107's toast hook. In place: a toast that starts with "Later:" or "📂" is never a lock.
+- **The house's file said 0 vehicles.** Every car lands at the old garage id `"house"`; the file you open is the building `own_h24`. They are one place now (`at122`, `fleetAt87`, `park43`, the `spots43` and `hosts43` wrappers): the Fleet row counts the cars and their kilos a trip, the Parking row shows them, the free spaces are no longer listed twice. Spaces of the two ids are added up (street 4, garage 2), so no old save has a car too many.
+- **Picking someone for a system did nothing.** The picker offered family; a system takes a made man (`ltMan`), so the name was stored but the seat stayed vacant until he was sworn in. In place: the picker and the select refuse with "X is not a made man yet. Only a made man can run a system."
+- Checked: the scratch test (13 / 13 at 1440 and 1294), `v43`, `v87`, `v107`, `v117`, `v106`, `v39b` (all green; `v87` needs a run alone), `dup.js` 0, `reach.js` unchanged.
+- **Waiting for the owner:** his numbered answer to the thirteen ideas, then v122 (his sixteen fixes), the Links-tab ladder, San Bernardino. Detroit's 18th district is Springwells (the owner, Session 66).
