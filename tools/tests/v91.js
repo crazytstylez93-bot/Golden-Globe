@@ -22,7 +22,7 @@ r=await p.evaluate(()=>{const L=locals91("Naples")[0],t=bg91(L),x=t.replace(/<[^
 ok(r.n===6&&r.st&&r.c,"a local's background is six sentences with the street and the city (links "+r.lk+")");
 r=await p.evaluate(()=>{const L=locals91("Naples")[1],o0=op91(L),c0=clean()+G.dirty;local91(L.id);const f=!!$("#modal .lc91p"),face=!!$("#modal .lf91 svg");$("#modal [data-l91]").click();
 	const o1=op91(L),dis=$("#modal [data-l91]").disabled;return {f,face,d:o1-o0,paid:Math.round(c0-(clean()+G.dirty)),dis};});
-ok(r.f&&r.face&&r.d===8&&r.paid===2450&&r.dis,"a local's file (portrait, six sentences); MEET costs $2,450, opinion +8, then waits a month "+JSON.stringify(r));
+ok(r.f&&r.face&&r.d>=8&&r.d<=12&&r.paid===2450&&r.dis,"a local's file (portrait, six sentences); MEET costs $2,450, opinion +8 or more (v97: nearer the street, warmer), then waits a month "+JSON.stringify(r));
 /* 2. country officials */
 r=await p.evaluate(()=>{const A=W2.bribes.filter(b=>/^y:/.test(b.scope)).map(b=>b.id+"|"+b.n).join();genBribes();const B=W2.bribes.filter(b=>/^y:/.test(b.scope)).map(b=>b.id+"|"+b.n).join();
 	const it=W2.bribes.filter(b=>b.scope==="y:Italy");G.cont.eu={open:0,rep:0};const lock=bribeNeed(it[0]).some(w=>/continent/.test(w));
@@ -33,7 +33,7 @@ ok(r.lock,"a country's officials wait for the continent's connections");
 r=await p.evaluate(()=>{cityPop90("Naples");const m=$("#modal .cy90"),R=m.getBoundingClientRect();const tabs=$$("#modal [data-t91]").length,pins=$$("#modal .np91 [data-l91o]").length;const out={tabs,pins,h:R.height,bot:R.bottom,txt:{}};
 	["build","off","jobs","prj","est","ppl"].forEach(t=>{$(`#modal [data-t91="${t}"]`).click();const M=$("#modal .cy90"),B=M.getBoundingClientRect();out.txt[t]=(M.querySelector(".cp90")||{}).textContent.length;out["b_"+t]=B.bottom;});
 	$$("#modal .pc91")[0].click();out.loc=!!$("#modal .lc91p");return out;});
-ok(r.tabs===7&&r.pins===12,"the city page: seven tabs and a night plan with the twelve locals ("+r.pins+")");
+ok(r.tabs===8&&r.pins===12,"the city page: eight tabs (v121 adds Links) and a night plan with the twelve locals ("+r.pins+")");
 ok(Object.values(r.txt).every(n=>n>10)&&["build","off","jobs","prj","est","ppl"].every(t=>r["b_"+t]<=1294),"every tab draws and the page fits the view ("+JSON.stringify(r.txt)+")");
 ok(r.loc,"a person card on the People tab opens the local's file");
 await p.evaluate(()=>{cityPop90("Naples","ppl");});await p.waitForTimeout(200);await p.screenshot({path:__dirname+'/shots/v91_city.png'});

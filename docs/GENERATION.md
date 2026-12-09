@@ -106,6 +106,8 @@ This is everything LA has. Without the place engine (see below) a second city co
 
 **Since v120 (Session 65):** a painted city needs only data — one `PC120` row (picture, size, old place id, state, zones, the first district), its zones (C2 + C3), eight streets a district in `ST120` (C4) and its `FOCD119` rows; officials, heat, projects, estates and someone of the street in every district then follow by themselves, and `tools/tests/place.js` checks each district link by link (must say gaps 0). Golden rule 24 lists the eight steps; `tools/tests/city.js` checks everything linked to every painted city (outlines against labels, clicks, a building of every kind and every reader of its city, the city page, both windows, an old save) and must pass for all of them.
 
+**Since v121 (Session 66):** a new city also brings its links, as data: its roads (`ROAD121`: [city, city, the road's name]), its sister city and their story (`SIS121`), its real local outfits (`OUT121`: id, name, strength, banner, emoji, colour, home districts, name pool, one line; `GEN121` for the real strength of the country-wide names there; a new organisation is appended at the end, never inserted) and a motor club founded there (`HOME121`). The echo, the news, the prices, the cargo lanes, the relatives and the Links tab then follow by themselves, and `city.js` checks the road, the echo, a tie from Los Angeles, a headline to the sister city and the Links tab.
+
 **Lively check for a city:** each district has at least one rival leader with a background, a free building slot, an official to buy, a job on the board and a street name in the news.
 
 ---

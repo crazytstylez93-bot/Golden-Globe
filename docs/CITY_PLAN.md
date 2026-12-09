@@ -1,4 +1,4 @@
-# The painted cities — plan, audit and city links (Session 65)
+# The painted cities — plan, audit and city links (Session 65; v121 built in Session 66)
 
 The owner's request (Session 65): "give me a handover text and what to check at the new chat and also the list of cities that we will do, make they are fully functional, filled and have everything linked correctly. Check the file for links to already existing cities and people and also give me ideas to link cities to each other by reputation and of course things you find out yourself, but these should be mostly background mechanics that go automatically, some always even when not unlocked, others only when unlocked. So we can make those rules in the map generation also (so you will need to make links to existing maps also)."
 
@@ -8,20 +8,20 @@ Numbers in this file are **[PROPOSED]** until the owner says go.
 
 ## 1. Handover — paste this into the new chat
 
-> **Golden Globe — handover (Session 65 → 66).** Work branch `claude/modest-brown-giuqy6` (not merged; `main` = v118b). Built: **v120 painted district cities** — v55's San Diego level now draws any painted city from one registry row `PC120`; **Fresno** is done (9 districts traced from the owner's poster). **Golden rule 24** gives the eight steps for every painted city, and **`tools/tests/city.js`** checks everything linked to every painted city (126 / 126 on San Diego and Fresno, at 1440 and 1294). Six link bugs were fixed: `has22`, `city62`, `payC113`, farms in farm districts (`farm120`), the locked-continent seal, a city rumour without its city. In Part 3, a district's reputation now reaches its state, country and continent (`pzk120`).
-> **The six posters still to build** are in `docs/reference/cities/*.webp` (the owner does not need to send them again). The order: **San Bernardino → Santa Ana → San Jose → Miami → Detroit → New York City**. Each follows golden rule 24 and `docs/CITY_PLAN.md` §3 for that city. My recommendation: build **v121, the city links** (§5, tiers 0–1) first, so every city after it is born linked.
+> **Golden Globe — handover (Session 66 → 67).** Work branch `claude/adoring-mendel-8fcyas` (not merged; `main` = v118b). Built: **v120 painted district cities** (San Diego and Fresno, golden rule 24, `tools/tests/city.js`) and **v121 the city links** — tiers 0 and 1 of §5 on every city: roads and sister cities, the echo of a name, the state's word, real local outfits in San Diego and Fresno (85 organisations with trees), the clubs' mother chapters, sister chapters that remember, news, prices along the roads, heat on cargo lanes, family across the map, letters of introduction, the sister's free first step, the city page's 🔗 Links tab.
+> **The six posters still to build** are in `docs/reference/cities/*.webp`. The order: **San Bernardino → Santa Ana → San Jose → Miami → Detroit → New York City**. Each follows golden rule 24 and §3 for that city, and brings its link rows in the same change: its roads (`ROAD121`), its sister (`SIS121` — already written for all six), its real outfits (`OUT121`, `GEN121`, `HOMEF121`) and a club founded there (`HOME121` — already written).
 > Read first: `GOLDEN_RULES.md` (rules 18, 19, 22, 23, 24), `HANDOVER.md`, `docs/CITY_PLAN.md`, `docs/GENERATION.md` §C.
 
 ## 2. What to check at the start of the new chat
 
 1. The opening reminder (golden rule 18): *"Shall we open a new place? We use the opening template. For a city: with districts or without districts?"*
-2. `git status` is clean on `claude/modest-brown-giuqy6`, and the last commit is Session 65's.
+2. `git status` is clean on `claude/adoring-mendel-8fcyas`, and the last commit is Session 66's.
 3. Green before anything is touched (run from `tools/tests` after `mkdir -p shots`):
-   - `node city.js` — 126 passed;
+   - `node city.js` — 138 passed (also `H=1294`);
    - `node place.js` — gaps 0;
-   - `node v120.js` and `H=1294 node v120.js` — 41 / 41.
+   - `node v120.js` — 41 / 41, `node v121.js` — 99 / 99 (both also with `H=1294`).
 4. The poster of the city in hand is in `docs/reference/cities/` and is 1122 × 1402.
-5. Ask the owner two things only: the go for v121 (the city links), and any change to the order or to a city's districts.
+5. Ask the owner only what the city needs (its districts, if the poster is unclear).
 6. At the end, follow golden rule 22: every promise checked line by line in the report.
 
 ## 3. The cities to build — what exists, what is missing
@@ -97,7 +97,9 @@ Most of these are **background mechanics that run by themselves**. They come in 
 5. **Prices ripple.** A seizure or a flood in one city moves the street price in the cities on the same road a little, weeks later. [PROPOSED] Half the effect at one road away, a quarter at two. *Hook: `pxIdx`, `RT26`, the hubs' roads.*
 6. **Heat follows the cargo.** A crackdown in a city raises the base heat of the cities our own trucks and boats connect it to: the feds follow the road, not the map. *Hook: `cd90Daily`, `heat90Daily`, `ship31`.*
 
-### Tier 1 — KNOWN (after first contact)
+**Tier 0 is built (v121, Session 66)** — ideas 1–6 run on every city; see DESIGN.md › v121 for the numbers as built.
+
+### Tier 1 — KNOWN (after first contact) — ✅ built in v121
 
 7. **Letters of introduction.** A contact we know in city A who has a tie in city B gives one free introduction when B's talks open (once per tie). *Hook: `tryIntro41`, `meet118`.*
 8. **The state's word.** Each level of our name in the state ([PROPOSED] the v115 levels on `aggState23`) lowers the first-contact cost of that state's cities by 5 %, and starts the city's partner cartel 3 points warmer.
@@ -107,7 +109,7 @@ Most of these are **background mechanics that run by themselves**. They come in 
    - San Bernardino ↔ Santa Ana (the Inland Empire ↔ Orange County);
    - San Bernardino ↔ Las Vegas (I-15, the Cajon Pass);
    - Miami ↔ New York City (I-95);
-   - Detroit ↔ Chicago (I-94), and Detroit ↔ Windsor (the border).
+   - Detroit ↔ Chicago (I-94), and Detroit ↔ Windsor (the border). *(As built: Windsor is not a city on the map; Detroit's border road is the Ambassador Bridge towards Toronto.)*
    - Finishing the city story in one city gives the sister city's first step for free.
 
 ### Tier 2 — OPEN (we own a building there)
@@ -134,10 +136,12 @@ Every new map — a painted city, an open city or a whole state — links to the
 - **c)** the people already in the file who name it get their relative, contact or business there (search the file for the city's name: §3 lists them per city);
 - **d)** the biker clubs founded there get their mother chapter there;
 - **e)** the echo, the news and the roads run by themselves from its lon / lat and roads;
-- **f)** `city.js` checks the links: the echo reaches it, a tie leads to it from LA, its road exists, a headline travels to its sister city.
+- **f)** `city.js` checks the links: the echo reaches it, a tie leads to it from LA, its road exists, a headline travels to its sister city. *(✅ in `city.js` since v121, with the Links tab.)*
 
-**Old maps get the same links once** (LA, San Diego, Fresno and every open city), when the city-link engine (v121) is built.
+**As rows of data (v121):** a) `ROAD121` + `SIS121`; b) `OUT121` (+ `GEN121` for the country-wide names' real strength there, `HOMEF121` for an old row that is local) — a new organisation is always appended at the end; c) the relatives come by themselves from the recruits' home city and backgrounds (`kinRule121`; a background that names the city in a new way needs one line there), contacts and businesses by hand; d) `HOME121`; e) nothing to do.
+
+**Old maps got the same links** (LA, San Diego, Fresno and every open city) with v121.
 
 ## 6. Recommendation
 
-Build **v121 — the city links** (tiers 0 and 1, plus §4.2's first and fourth fixes: real local outfits and the clubs' home chapters) on LA, San Diego and Fresno. Then open the six cities in order, each with golden rule 24 and step 9. Tiers 2 and 3 come after Miami, when there are enough cities for them to matter.
+v121 is built. **Open San Bernardino next** (golden rule 24 and step 9: its poster, 17 districts, its roads I-10, SR-91 and I-15 and its sisters Santa Ana and Las Vegas — already written —, its real outfits from the conquest row, and the Hells Angels' and Vagos' mother chapters, which already stand there). Then Santa Ana and San Jose. Tiers 2 and 3 come after Miami, when there are enough cities for them to matter.

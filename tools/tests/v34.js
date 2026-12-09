@@ -8,7 +8,7 @@ const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);let r;
 const sec=s=>p.evaluate(s=>{if(s==="Officials"){/* v66: Officials live in Finances › Bribes & Law */manage("under","Officials");return $("#v-fin").textContent;}/* v82: Who's Who is gone — Gangs, Syndicates and Biker Clubs open the three rankings */manage("under",s);return $("#v-under").textContent;},s);
 /* 1. the organisations */
 r=await p.evaluate(()=>{const k={};orgs34().forEach(o=>k[o.kind]=(k[o.kind]||0)+1);return {k,wc:[org34o("wc").tier,org34o("wc").nt],eme:org34o("eme").cities.length,warl:org34o("mc7").fac,tut:["Gangs","Syndicates","Biker Clubs","Officials"].every(s=>TUTOR["under|"+s])};});
-console.log(JSON.stringify(r));ok(r.k.gang===51&&r.k.syn===14&&r.k.biker===10&&r.k.broker===1,"76 organisations: 51 gangs, 14 syndicates, 10 clubs, La Eme");ok(r.wc[0]===1&&r.wc[1]===2,"Wah Ching tier 1 in LA, tier 2 nationally");ok(r.warl==="warlocks","Warlocks MC tied to its FAC entry");ok(r.tut,"tutorial ⓘ on all four sections");
+console.log(JSON.stringify(r));ok(r.k.gang===60&&r.k.syn===14&&r.k.biker===10&&r.k.broker===1,"85 organisations: 60 gangs (51 + the nine local outfits of v121), 14 syndicates, 10 clubs, La Eme");ok(r.wc[0]===1&&r.wc[1]===2,"Wah Ching tier 1 in LA, tier 2 nationally");ok(r.warl==="warlocks","Warlocks MC tied to its FAC entry");ok(r.tut,"tutorial ⓘ on all four sections");
 /* 2. the pages */
 for(const s of ["Gangs","Syndicates","Biker Clubs","Officials"]){const t=await sec(s);ok(t.length>500,s+" page renders");await p.screenshot({path:'shots/v34_'+s.replace(/ /g,'')+'.png'});}
 /* v82: the gang tables with their filters became the Street Gang Rankings — Los Angeles or the USA, as cards */

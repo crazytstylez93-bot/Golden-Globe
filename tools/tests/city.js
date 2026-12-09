@@ -3,7 +3,8 @@
 // every district, the panel's actions, one building of every kind that fits, and every system that must count that building
 // for the city (city readers, master plans, conquest, the plan of the city, guards, scopes, pins, the month's ledger, jobs),
 // officials, locals, projects, estates, heat and focus per district, the city page with every tab, switching between painted
-// cities, favourites, the ladder, every tab of the game, and an old save. Run from tools/tests after `mkdir -p shots`.
+// cities, favourites, the ladder, the city links (v121: road, echo, a tie from Los Angeles, a headline to the sister city,
+// the Links tab), every tab of the game, and an old save. Run from tools/tests after `mkdir -p shots`.
 const {chromium}=require('playwright');const path=require('path');const fs=require('fs');
 const H=+(process.env.H||1440);let ok=0,bad=0;const fails=[];
 const T=(c,m)=>{if(c){ok++;console.log("  ✔",m);}else{bad++;fails.push(m);console.log("  ✘",m);}};
@@ -126,6 +127,28 @@ for(const C of CITIES){
 		enterSD55("",C);ladGo53(3);const up=G.ui.level;G.ui.selCity21=C;ladGo53(4);return {out,fav,fk,up,lv:G.ui.level,pc:G.ui.pc120};},[C,ALL,FIRST]);
 	T(!r.out.length,"switching with every other painted city and back"+(r.out.length?": fails with "+r.out.join(", "):""));T(r.fav,"a favourite ("+r.fk+") brings the district back");
 	T(r.up==="state"&&r.lv==="sd"&&r.pc===C,"the ladder goes up to the state and back into "+C);
+	// 10b. the city links (v121): its road, the echo, a tie from Los Angeles, a headline to its sister city, the Links tab
+	r=await p.evaluate(C=>{const keep={v:JSON.stringify(G.v121||null),pl:JSON.stringify(G.rep23.pl||{}),heat:JSON.stringify(G.heat||{}),hl:JSON.stringify((G.v91&&G.v91.hl)||null)};
+		const V=v121Fix(),day=Math.floor(G.t),out={};
+		const R=roads121(C);out.roads=R.length;out.roadTxt=R.every(x=>x.to&&city90(x.to)&&x.road&&!/undefined|NaN/.test(x.road));out.sis=sisters121(C).map(s=>s.c);
+		// the echo: a name made in another city reaches this one (for Los Angeles: from San Diego)
+		const SRC=C==="Los Angeles"?"San Diego":"Los Angeles";G.rep23.pl=G.rep23.pl||{};G.rep23.pl["h:"+SRC]={l:0,u:400};V.echo={};for(let i=0;i<6;i++)echoMonthly121();out.echo=echo121(C).u;out.src=SRC;
+		// a tie leads to it from Los Angeles (for Los Angeles: a tie leads out of it)
+		const RG=reg118();let tie=0;if(RG&&RG.k121)RG.k121.forEach((L,a)=>{const ra=RG.ix.get(a);if(!ra)return;L.forEach(k=>{const rb=RG.ix.get(k.x);if(!rb)return;
+			if(C==="Los Angeles"?(ra.city===C&&rb.city!==C):(rb.city===C&&(ra.city==="Los Angeles"||ours121(a))))tie++;});});out.tie=tie;
+		// a headline travels to its sister city a week later
+		const S=out.sis[0];if(S){V.news=[];V.pat={};const u=districtsOf(S)[0];G.heat=G.heat||{};const h0=G.heat[u]=20;news121(C,"A test headline from "+C+".","test");newsDaily121(day+V121.news.days-1);const early=!!V.pat[S];
+			newsDaily121(day+V121.news.days);out.news={early,pat:!!V.pat[S],heat:G.heat[u]-h0,to:(V.news[0]||{}).to||[]};}
+		// the Links tab
+		cityPop90(C,"lnk");const P=document.querySelector('#modal.on .pop'),bx=P?P.querySelectorAll('.lk121g .lb121').length:0,tx=P?P.textContent:"";out.tab={bx,bad:/undefined|NaN|\[object/.test(tx),fit:P?P.getBoundingClientRect().bottom<=innerHeight+1:false};
+		G.v121=JSON.parse(keep.v);G.rep23.pl=JSON.parse(keep.pl);G.heat=JSON.parse(keep.heat);if(G.v91&&keep.hl!=="null")G.v91.hl=JSON.parse(keep.hl);return out;},C);
+	T(r.roads>=2&&r.roadTxt,`${r.roads} roads lead out of ${C}, each to a city on the map with its road named`);
+	T(r.sis.length>=1,"a sister city: "+r.sis.join(", "));
+	T(r.echo>0,`the echo reaches it: a name of 400 in ${r.src} is heard here as +${r.echo}`);
+	T(r.tie>=1,C==="Los Angeles"?`${r.tie} family ties lead out of Los Angeles`:`${r.tie} family ties lead to it from Los Angeles and our people`);
+	T(r.news&&!r.news.early&&r.news.pat&&r.news.heat===1&&r.news.to.includes(r.sis[0]),"a headline from "+C+" reaches "+r.sis[0]+" a week later (heat +1, a patrol more), not a day sooner");
+	T(r.tab.bx===5&&!r.tab.bad&&r.tab.fit,"the city page's Links tab: five boxes, one view, no undefined");
+	await clean(p);
 	// 11. every tab of the game
 	for(const t of ["missions","circle","ops","logistics","crew","under","fin","codex","map"]){await p.evaluate(t=>{try{showTab(t);}catch(e){}},t);await p.waitForTimeout(150);}
 	T(!p._errs.length,"no page errors"+(p._errs.length?": "+p._errs.slice(0,3).join(" | "):""));

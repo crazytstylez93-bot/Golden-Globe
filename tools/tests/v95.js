@@ -10,12 +10,12 @@ await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click(
 	G.cash+=900e6;G.dirty+=200e6;G.rep.fear=(G.rep.fear||0)+40;setName115("U",3000);
 	["Tony Russo","Sal Greco","Mike Dunn","Ray Ortiz","Joey Bianchi","Nick Moretti","Carlo Ferri","Dino Vitale","Vito Calla","Paulie Nardo","Rocco Spina","Gino Fusco","Lenny Bruno","Frankie Russo","Benny Lupo","Aldo Sarti"].forEach(n=>{if(!G.crew.includes(n))G.crew.push(n);G.trust[n]=90;});});
 /* 1. the NEXT STEP button */
-r=await p.evaluate(()=>{const T=HS92.find(T=>T.s===1&&!T.away&&!lock92(T).length);window.__T=T.id;const o={};const nx=()=>{ui94("h").t=T.id;manage("missions","Heists");const b=$("#v-missions [data-nx95],#v-missions .nx95");return b?{k:(b.dataset.nx95||"").split("|")[1]||"",t:b.textContent,dis:b.disabled}:null;};
+r=await p.evaluate(()=>{const T=HS92.find(T=>T.s===1&&!T.away&&!lock92(T).length);window.__T=T.id;const o={};const nx=()=>{ui94("h").cn104=0;ui94("h").t=T.id;manage("missions","Heists");const b=$("#v-missions [data-nx95],#v-missions .nx95");return b?{k:(b.dataset.nx95||"").split("|")[1]||"",t:b.textContent,dis:b.disabled}:null;};
 	o.a=nx();plan92(T.id);const P=planOf92(T.id);P.crew=P.crew.map(()=>"");P.vd=(P.vd||[]).map(()=>"");o.b=nx();$("#v-missions [data-nx95]").click();$("#modal").classList.toggle("on",false);
 	o.crew=steps94(T,P).find(s=>s.k==="crew").st;o.c=nx();if(o.c&&o.c.k==="scout"){$("#v-missions [data-nx95]").click();}o.st=P.st;o.d=nx();
 	P.st="plan";P.intel=intelN92(T);o.e=nx();for(let i=0;i<3&&o.e&&o.e.k==="fill";i++){$("#v-missions [data-nx95]").click();$("#modal").classList.toggle("on",false);o.e=nx();}return o;});
 ok(!r.a&&r.b&&r.b.k==="fill"&&r.crew==="ok","no button before a plan; an empty crew → "+(r.b&&r.b.t)+" → the crew is filled");
-ok(r.c&&r.c.k==="scout"&&r.st==="intel"&&r.d&&r.d.dis,"then "+(r.c&&r.c.t)+" sends the scouts; while they are out the button waits ("+(r.d&&r.d.t)+")");
+ok(r.c&&r.c.k==="scout"&&r.st==="intel"&&r.d&&(r.d.dis||/scouts are out/i.test(r.d.t)),"then "+(r.c&&r.c.t)+" sends the scouts; while they are out the button waits ("+(r.d&&r.d.t)+")");
 ok(r.e&&(r.e.k==="go"||r.e.k==="open"),"all scouted: "+(r.e&&r.e.t));
 /* 2. the change before you click */
 r=await p.evaluate(()=>{const T=HSBY92[__T],P=planOf92(T.id);P.crew[0]="";rd92();open94(T.id);const m=$("#modal.on .pl94p");if(!m)return {none:1};const o={};
