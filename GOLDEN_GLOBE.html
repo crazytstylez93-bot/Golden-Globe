@@ -4128,7 +4128,7 @@ function celebrate(word){
 function showOnMap(dist,pv){
 	if(!MAPWIN&&mapOpen()){post(MAPREF,{gg:"focus",dist,pv});toast("Shown on the map screen.");return;}
 	if(!MAPWIN) showTab("map");
-	if(dist==="ca_sd"||SD_BY55.has(dist))return enterSD55(dist);
+	if(pcCity120(dist))return enterSD55(dist);
 	setLevel("city"); G.ui.dsub="ctl"; G.ui.pv=pv||{view:"dist",dist}; selectDistrict(dist,true); zoomTo(dist);
 }
 addEventListener("message",e=>{const d=e.data;if(typeof MAPWIN!=="undefined"&&MAPWIN&&d&&d.gg==="focus"&&G)showOnMap(d.dist,d.pv);});
@@ -4345,7 +4345,7 @@ buyBuilding=function(specId,placeId){
 	celebrate("ACQUIRED"); drawSpots(); if(G.ui.level==="region") drawLevel(); renderAll();
 };
 monthlyBuildings=function(){
-	let rev=0,cost=0;(G.own||[]).forEach(o=>{const S=SPECS.find(x=>x.id===o.spec),d=findPlace(o.dist),m=specMonthly(S,d);rev+=m.rev;cost+=m.cost;if(o.dist==="ca_sd"||SD_BY55.has(o.dist)){const city=state55();city.rev+=m.rev;city.cost+=m.cost;}});
+	let rev=0,cost=0;(G.own||[]).forEach(o=>{const S=SPECS.find(x=>x.id===o.spec),d=findPlace(o.dist),m=specMonthly(S,d);rev+=m.rev;cost+=m.cost;{const pc=pcCity120(o.dist);if(pc&&G.v55){const city=state55(pc);city.rev+=m.rev;city.cost+=m.cost;}}});
  familyCos22().forEach(([, , ,spec="piz"])=>{const s=SPECS.find(x=>x.id===spec);if(s){rev+=s.rev||0;cost+=s.oh||0;}});
 	G.cash+=rev; let c=cost; const a=Math.min(c,clean()); payClean(a); c-=a; if(c>0) G.dirty-=c;
 	return [rev,cost];
@@ -5670,7 +5670,7 @@ function adoptState(s){
 	renderTop(); syncTimeButtons();
 	const ak=G.alerts.map(a=>a.id).join(); if(ak!==M.alertKey){M.alertKey=ak;renderAlerts();}
 	const k=G.log.length+"|"+Math.floor(G.t)+"|"+G.missions.length+"|"+(G.own||[]).length;
-	const cityKey=G.ui.level==="sd"?k+"|"+crown43c(SD55)+"|"+(G.v55?.delegate?1:0)+"|"+(G.v55?.filled||0):k;
+	const cityKey=G.ui.level==="sd"?k+"|"+pcCur120()+"|"+crown43c(pcCur120())+"|"+(state55(pcCur120())?.delegate?1:0)+"|"+(state55(pcCur120())?.filled||0):k;
 	if(cityKey!==mapKey){mapKey=cityKey;if(!$("#modal").classList.contains("on"))renderPanel();drawSpots();renderLogBadge();if(G.ui.level!=="city")drawLevel();}
 }
 if(MAPWIN){
@@ -5900,7 +5900,7 @@ function v9Assign(id,n,role){
 	if(crewStatus(n)!=="idle"){toast(n+" is busy.");return;}
 	if((G.recruits[n]||{}).src==="farm"&&o.k==="farm"&&G.recruits[n].cont&&(findPlace(o.dist)||{}).cont!==G.recruits[n].cont){toast("Farmhands only work the farms on their own continent.");return;}
 	G.staff[id]=v9Staff(id).concat([n]); G.staffRole=G.staffRole||{}; G.staffRole[id+"|"+n]=role;
-	if((o.dist==="ca_sd"||SD_BY55.has(o.dist))&&G.v55)G.v55.filled++;
+	if(pcCity120(o.dist)&&G.v55)state55(pcCity120(o.dist)).filled++;
 	G.crewState[n]={st:"at "+o.name.split(" — ")[0].toLowerCase(),until:1e9}; hist(id,`${n} joined the ${CREWT[o.k].n.toLowerCase()} as ${ROLES[role][1].toLowerCase()}.`); renderAll();
 }
 function v9Unassign(id,n){G.staff[id]=v9Staff(id).filter(x=>x!==n);G.crewState[n]={st:"idle",until:0};hist(id,n+" left the crew.");renderAll();}
@@ -7565,7 +7565,7 @@ function makeBrief13(day,ms){
 	if(items.length<3)items.splice(1,0,{ic:"📈",k:"info",t:`Dirty income last month: ${money((ms.lines||0)+(ms.raids||0)+(ms.fence||0)+(ms.ransom||0)+(ms.deals||0))}. Street lines are the steady part.`,b:["💰 Finances","tab","fin","Monthly Overview"]});
 	return {d:day,m:MON[p.m]+" "+p.y,inc:H.inc,cost:H.cost,dirty:G.dirty,clean:clean(),items:items.slice(0,5)};}
 function briefBtn13(b){if(!b)return;$("#modal").classList.remove("on");
-	if(b[1]==="sd")sdAction55(b[2]);else if(b[1]==="map")showOnMap(b[2]);else if(b[1]==="file"){if(MAPWIN)openLocation(b[2]);else{showTab("map");openLocation(b[2]);}}else manage(b[2],b[3]);}
+	if(b[1]==="sd")sdAction55(b[2],b[3]);else if(b[1]==="map")showOnMap(b[2]);else if(b[1]==="file"){if(MAPWIN)openLocation(b[2]);else{showTab("map");openLocation(b[2]);}}else manage(b[2],b[3]);}
 /* v111b (Session 55, the owner: "popups that do the same job become one"): the old v13 briefing box is gone; both windows open the v64 briefing (brief64). */
 function briefOpen13(){if(typeof brief64==="function"&&G&&G.v64)return brief64();}
 CMDS.brief13=function(off){G.ui.briefOff=!!off;};
@@ -7579,8 +7579,8 @@ dayTick=function(day){
 	if(first){G.ltmPrev=G.ltm||{};G.ltm={};}
 	ltDaily(day);
 	if(first){G.brief=makeBrief13(day,ms);
-        const statement=hubOpen23(SD55)?monthSD55(day):null;
-        if(statement){const vacant=!crown43c(SD55);G.brief.items.splice(Math.min(2,G.brief.items.length),0,{ic:"🏙️",k:vacant?"need":"info",t:SD55+" · Property result "+money(statement.net)+" · "+statement.filled+" staff seats filled."+(vacant?" Appoint a City Crown.":""),b:[vacant?"Appoint":"City ledger","sd",vacant?"appoint":"ledger"]});G.brief.items=G.brief.items.slice(0,5);}
+        pcAll120().forEach(SD55=>{const statement=hubOpen23(SD55)?monthSD55(day,SD55):null;
+        if(statement){const vacant=!crown43c(SD55);G.brief.items.splice(Math.min(2,G.brief.items.length),0,{ic:"🏙️",k:vacant?"need":"info",t:SD55+" · Property result "+money(statement.net)+" · "+statement.filled+" staff seats filled."+(vacant?" Appoint a City Crown.":""),b:[vacant?"Appoint":"City ledger","sd",vacant?"appoint":"ledger",SD55]});G.brief.items=G.brief.items.slice(0,5);}});
         const rv=state55();if(rv.rankDay!==day){rv.rank=rivalRanks55().find(r=>r.id==="catt").p;rv.rankDay=day;}G.alerts=G.alerts.filter(a=>!a.brief);
 		alert({ic:"📋",imp:1,cat:"ops",title:"Monthly briefing — "+G.brief.m,lines:[G.brief.items.map(x=>x.ic).join(" ")+" "+G.brief.items.length+" points for you. Click to read."]});
 		const a=G.alerts[G.alerts.length-1];if(a&&a.title.startsWith("Monthly briefing"))a.brief=1;renderAlerts();
@@ -9422,7 +9422,7 @@ function drawState21(s){const st=G.ui.selState||"California",S=GEO21.states.find
 	GEO21.states.forEach(t=>{h+=`<path class="s21 ${t.n===st?(op?"open":"lock"):"oth"}" data-s="${esc(t.n)}" d="${sPath21(t)}" stroke-width="${(t.n===st?1:.5)*K}"><title>${esc(t.n)}</title></path>`;});
 	(CITY21[st]||[]).forEach(([n,lon,lat])=>{const p=proj(lon,lat),la=n==="Los Angeles"&&st==="California",hub=hubs.includes(n);h+=`<g class="ct21 ${la?"la":op?"open":"lock"}" data-city="${esc(n)}"><circle cx="${p[0]}" cy="${p[1]}" r="${(la?4.5:hub?3.4:2.6)*K}" stroke-width="${.8*K}"/><text x="${la?p[0]-6*K:p[0]+5*K}" y="${p[1]+2*K}" font-size="${(la?8:6)*K}" stroke-width="${1.6*K}" style="${la?"text-anchor:end":""}">${la?"":"🔒 "}${hub?"★ ":""}${esc(n)}</text><title>${esc(n)}${la?" — open the city map":" — the city map comes later"}</title></g>`;});
 	if(!op)h+=`<text x="${vb[0]+vb[2]/2}" y="${vb[1]+vb[3]*.12}" class="lk21" font-size="${18*K}" stroke-width="${2.5*K}">🔒 ${esc(st.toUpperCase())} IS LOCKED</text>`;
-	s.innerHTML=h;$$("#map2 .ct21").forEach(g=>g.onclick=()=>{if(g.classList.contains("la")){setLevel("city");return;}if(g.dataset.city===SD55&&hubOpen23(SD55)){enterSD55();return;}G.ui.dp47=1;fold47();G.ui.selCity21=g.dataset.city;renderPanel();});
+	s.innerHTML=h;$$("#map2 .ct21").forEach(g=>g.onclick=()=>{if(g.classList.contains("la")){setLevel("city");return;}if(PC120[g.dataset.city]&&hubOpen23(g.dataset.city)){enterSD55("",g.dataset.city);return;}G.ui.dp47=1;fold47();G.ui.selCity21=g.dataset.city;renderPanel();});
 	$$("#map2 .s21.oth").forEach(p=>p.onclick=()=>{G.ui.selState=p.dataset.s;G.ui.selCity21=null;drawState21(s);renderPanel();renderCrumbs();});}
 /* ---------- panels: the original world / USA panel (with all its buttons) plus the countries or cities on top ---------- */
 const _rp21=renderPanel;
@@ -10277,8 +10277,8 @@ function telegraph23(city,lines,ok){const m=$("#modal");m.classList.add("on");
 	<div class="lines">${lines.map((l,i)=>`<p class="tl23" style="animation-delay:${.35+i*.7}s">${esc(l.toUpperCase())} STOP</p>`).join("")}</div><div class="foot"><span></span><button class="btn" id="alClose">Close</button></div></div>`;$("#alClose").onclick=()=>m.classList.remove("on");}
 
 /* ---------- favourites and back / forward ---------- */
-function favKey23(){const l=G.ui.level;if(l==="sd")return "sd:"+(G.ui.sdDistrict||"");return l==="world"?"world":l==="cont"?"cont:"+(G.ui.selCont||"na"):l==="ctry"?"ctry:"+G.ui.selCtry23:l==="prov"?"prov:"+G.ui.selCtry23+"|"+G.ui.selProv23:l==="usa"?"usa":l==="state"?"state:"+(G.ui.selState||"California"):l==="city"?"city:"+(G.ui.sel||""):"world";}
-function favName23(k){const [a,b]=k.split(/:(.*)/s);if(a==="sd")return "🏙️ "+SD55+(SD_BY55.has(b)?" · "+SD_BY55.get(b).n:"");return a==="world"?"🌍 The World":a==="cont"?"🌍 "+CNAME21[b]:a==="ctry"?"🏳️ "+b:a==="prov"?"📍 "+b.split("|")[1]+", "+b.split("|")[0]:a==="usa"?"🇺🇸 United States":a==="state"?"🗺️ "+b:a==="city"?"🏙️ Los Angeles"+(b?" · "+((DISTRICTS.find(d=>d.id===b)||{}).n||""):""):k;}
+function favKey23(){const l=G.ui.level;if(l==="sd")return "sd:"+(G.ui.sdDistrict||PC120[pcCur120()].place);return l==="world"?"world":l==="cont"?"cont:"+(G.ui.selCont||"na"):l==="ctry"?"ctry:"+G.ui.selCtry23:l==="prov"?"prov:"+G.ui.selCtry23+"|"+G.ui.selProv23:l==="usa"?"usa":l==="state"?"state:"+(G.ui.selState||"California"):l==="city"?"city:"+(G.ui.sel||""):"world";}
+function favName23(k){const [a,b]=k.split(/:(.*)/s);if(a==="sd")return "🏙️ "+(pcCity120(b)||SD55)+(SD_BY55.has(b)?" · "+SD_BY55.get(b).n:"");return a==="world"?"🌍 The World":a==="cont"?"🌍 "+CNAME21[b]:a==="ctry"?"🏳️ "+b:a==="prov"?"📍 "+b.split("|")[1]+", "+b.split("|")[0]:a==="usa"?"🇺🇸 United States":a==="state"?"🗺️ "+b:a==="city"?"🏙️ Los Angeles"+(b?" · "+((DISTRICTS.find(d=>d.id===b)||{}).n||""):""):k;}
 function favToggle23(k,on){if(MAPWIN){post(window.opener,{gg:"cmd",c:"fav23",a:[k,on]});const i=G.fav23.indexOf(k);if(i>=0)G.fav23.splice(i,1);else G.fav23.push(k);renderPanel();pins23();return;}
 	const i=G.fav23.indexOf(k);if(on===undefined?i>=0:!on){if(i>=0)G.fav23.splice(i,1);}else if(i<0)G.fav23.push(k);if(G.fav23.length>12)G.fav23.shift();if(G.ui.tab==="map"){renderPanel();pins23();}}
 function go23(k,noHist){const [a,b]=k.split(/:(.*)/s);if(G.ui.tab!=="map")showTab("map");
@@ -10352,7 +10352,7 @@ const _ds23=drawState21; drawState21=function(s){const st=G.ui.selState||"Califo
 		if(op&&c!=="Los Angeles"){const ci=g.querySelector("circle");if(ci){const r=+ci.getAttribute("r");ci.insertAdjacentHTML("beforebegin",`<circle class="hp23" cx="${ci.getAttribute("cx")}" cy="${ci.getAttribute("cy")}" r="${r*1.8}" style="stroke:#e6c46c" fill="none" stroke-width="${r*.35}"/>`);}}});
 	s.insertAdjacentHTML("beforeend",`<rect class="night23" x="-300" y="-200" width="1600" height="1000" fill="#020611" pointer-events="none"/>`);hc23bind();dn23();};
 /* CA cities need first contact before La Cattedrale builds there */
-const _sf23=specFits; specFits=function(S,d){if(d?.city===SD55&&!hubOpen23(SD55))return [0,"First contact required in San Diego"];if(d&&d.ca22&&!hubOpen23(d.n))return [0,"No first contact in "+d.n+" yet — open it on the California map"];return _sf23(S,d);};
+const _sf23=specFits; specFits=function(S,d){if(PC120[d?.city]&&!hubOpen23(d.city))return [0,"First contact required in "+d.city];if(d&&d.ca22&&!hubOpen23(d.n))return [0,"No first contact in "+d.n+" yet — open it on the California map"];return _sf23(S,d);};
 
 /* ---------- the right panel ---------- */
 function bars23(R,lbl){const b=(v,c)=>`<div class="rb23"><span>${c}</span><div class="rbt23"><i class="${v>=0?"p":"n"}" style="${v>=0?`left:50%;width:${Math.abs(v)/20}%`:`right:50%;width:${Math.abs(v)/20}%`}"></i></div><b class="${v>=0?"ok":"bad"}">${v>0?"+":""}${v}</b></div>`;
@@ -10370,7 +10370,7 @@ function shell23(title,body){const P=$("#dpanel");P.innerHTML=`<div class="dh"><
 function bindPanel23(){const P=$("#dpanel");
 	$$("#dpanel [data-fav23]").forEach(b=>b.onclick=()=>favToggle23(b.dataset.fav23));$$("#dpanel [data-go23]").forEach(b=>b.onclick=e=>{e.preventDefault();go23(b.dataset.go23);});
 	$$("#dpanel [data-connect]").forEach(x=>x.onclick=()=>openConnect(x.dataset.connect));$$("#dpanel [data-neg]").forEach(x=>x.onclick=()=>openNegotiation(x.dataset.neg));$$("#dpanel [data-ship]").forEach(x=>x.onclick=()=>openOrder(x.dataset.ship));
-	$$("#dpanel [data-city23]").forEach(x=>x.onclick=()=>{const c=x.dataset.city23;if(c===SD55&&hubOpen23(c))return enterSD55();G.ui.dp47=1;fold47();if(c==="Los Angeles"){setLevel("city");return;}G.ui.selCity21=c;renderPanel();drawLevel();});
+	$$("#dpanel [data-city23]").forEach(x=>x.onclick=()=>{const c=x.dataset.city23;if(PC120[c]&&hubOpen23(c))return enterSD55("",c);G.ui.dp47=1;fold47();if(c==="Los Angeles"){setLevel("city");return;}G.ui.selCity21=c;renderPanel();drawLevel();});
 	$$("#dpanel [data-place23]").forEach(x=>x.onclick=()=>{const r=allPlaces23().find(z=>z.id===x.dataset.place23);if(!r)return;const g=placeGeo23(r);G.ui.selCtry23=g.c;G.ui.selProv23=g.p;G.ui.selPlace23=r.id;if(r.ca22){G.ui.selState="California";G.ui.selCity21=r.n;setLevel("state");}else setLevel(g.c===USA23?"usa":"prov");});
 	$$("#dpanel [data-talk23]").forEach(x=>x.onclick=()=>talkOpen23(x.dataset.talk23));
 	$$("#dpanel [data-buy]").forEach(b=>b.onclick=()=>{const pid=b.closest("[data-bpl23]");if(pid){buyBuilding(b.dataset.buy,pid.dataset.bpl23);setTimeout(()=>{renderPanel();drawLevel();},60);}});$$("#dpanel [data-desc]").forEach(b=>b.onclick=()=>openDesc(b.dataset.desc));}
@@ -10411,8 +10411,8 @@ function drugs23(hubs){const D=cityDemand(),sum={};hubs.forEach(x=>{const d=(D[x
 	return `<details class="ls23" open><summary><b>💊 The market</b> ${ii("What this state's hub cities take in a month (CALIFORNIA file; other states estimated), and what you sold here this month (x / y). The Queen's Night products are a new market: nobody else can refine the resin, so the demand is waiting for you once the story discovers it. The raw Queen's Night resin is a farm product: it has a price but is never sold on the street. [PROPOSED estimates]")}</summary><table class="t dr23"><tr><th>Drug</th><th>A month</th><th>Yours</th><th>Wholesale</th></tr>${rows}<tr><td>Queen's Night resin <span class="pill">farm</span></td><td>—</td><td>—</td><td>${qn?money(18000):"unknown"}</td></tr></table></details>`;}
 function cityCard23(x){const op=hubOpen23(x.city),ta=talking23(x.city),ca=CA22.find(z=>z.n===x.city),cd=(G.hub23cd||{})[x.city]>G.t;
 	if(x.city==="Los Angeles")return `<div class="card ca22"><h3 style="margin:0">🗺️ Los Angeles</h3><p class="small">Home. ${esc(x.pop)} people.</p><button class="buy g" data-city23="Los Angeles">OPEN THE CITY MAP</button></div>`;
-	if(op&&x.city===SD55)return '<div class="card"><h3>San Diego</h3><button class="buy g" data-sd-atlas>OPEN THE CITY MAP</button></div>';
-	if(!op){const need=talkNeeds23(x);return `<div class="card ca22"><h3 style="margin:0">🔒 ${esc(x.city)}</h3>${x.city===SD55?'<button class="btn" data-sd-atlas>View district map</button>':""}<div class="kv"><span>Status</span><div>${ta?"🕯️ "+esc(ta.n)+" is talking — answer "+fmtDate(Math.ceil(ta.t1),1):cd?"they said no — try again "+fmtDate(G.hub23cd[x.city],1):"no contacts yet"}</div><span>Needs</span><div>${need.length?need.map(esc).join("<br>"):"✔ ready"}</div></div>
+	if(op&&PC120[x.city])return '<div class="card"><h3>'+esc(x.city)+'</h3><button class="buy g" data-sd-atlas="'+esc(x.city)+'">OPEN THE CITY MAP</button></div>';
+	if(!op){const need=talkNeeds23(x);return `<div class="card ca22"><h3 style="margin:0">🔒 ${esc(x.city)}</h3>${PC120[x.city]?'<button class="btn" data-sd-atlas="'+esc(x.city)+'">View district map</button>':""}<div class="kv"><span>Status</span><div>${ta?"🕯️ "+esc(ta.n)+" is talking — answer "+fmtDate(Math.ceil(ta.t1),1):cd?"they said no — try again "+fmtDate(G.hub23cd[x.city],1):"no contacts yet"}</div><span>Needs</span><div>${need.length?need.map(esc).join("<br>"):"✔ ready"}</div></div>
 		${ta?`<div class="cdl23"><i style="transform:scaleY(${Math.max(.05,1-(G.t-ta.t0)/(ta.t1-ta.t0)).toFixed(3)})"></i></div>`:cd?"":`<button class="buy ${need.length?"r":"g"}" data-talk23="${esc(x.city)}">OPEN — SEND SOMEONE TO MEET THE CLANS</button>`}</div>`;}
 	return `<div class="card ca22" ${ca?`data-bpl23="${ca.id}"`:""}><h3 style="margin:0">🏙️ ${esc(x.city)}</h3><p class="small">${esc(x.pop)} people · ${esc(x.drugs)} ${ii(x.profile||"")}</p>${ca?buildTab(ca):`<p class="small muted">The street map of ${esc(x.city)} comes later.</p>`}</div>`;}
 function talkOpen23(city){const h=hubOf23(city),m=$("#modal"),cand=negotiators23(city);if(!cand.length){toast(talkNeeds23(h).join(" · "));return;}let n=cand[0];
@@ -10427,7 +10427,7 @@ const _rp23=renderPanel; renderPanel=function(){const l=G&&G.ui.level;if(!["worl
 	if(l==="ctry")return shell23("🏳️ "+esc(G.ui.selCtry23||""),ctryPanel23());if(l==="prov")return shell23("📍 "+esc(G.ui.selProv23||""),provPanel23());
 	if(l==="usa")return shell23("🇺🇸 United States",usaPanel23());return shell23((stateOpen(G.ui.selState||"California")?"🗺️ ":"🔒 ")+esc(G.ui.selState||"California"),statePanel23());};
 /* breadcrumbs with the new levels */
-const _rc23=renderCrumbs; renderCrumbs=function(){const l=G.ui.level;if(l!=="ctry"&&l!=="prov"&&l!=="sd")return _rc23();if(l==="sd"){const d=SD_BY55.get(G.ui.sdDistrict);$("#crumbs").innerHTML='<a data-c55back>California</a> › <a data-sd-atlas>San Diego</a>'+(d?" › "+esc(d.n):"");$("#crumbs [data-c55back]").onclick=()=>sdAction55("state");return;}const C=GEO21.countries.find(c=>c.n===G.ui.selCtry23)||{c:"na"},parts=[["world","🌍 World"],["cont:"+mapCont56(C),CNAME21[mapCont56(C)]],["ctry:"+G.ui.selCtry23,G.ui.selCtry23]];if(l==="prov")parts.push(["prov:"+G.ui.selCtry23+"|"+G.ui.selProv23,G.ui.selProv23]);
+const _rc23=renderCrumbs; renderCrumbs=function(){const l=G.ui.level;if(l!=="ctry"&&l!=="prov"&&l!=="sd")return _rc23();if(l==="sd"){const d=SD_BY55.get(G.ui.sdDistrict),C=pcCur120();$("#crumbs").innerHTML='<a data-c55back>'+esc(PC120[C].state)+'</a> › <a data-sd-atlas="'+esc(C)+'">'+esc(C)+'</a>'+(d?" › "+esc(d.n):"");$("#crumbs [data-c55back]").onclick=()=>sdAction55("state");return;}const C=GEO21.countries.find(c=>c.n===G.ui.selCtry23)||{c:"na"},parts=[["world","🌍 World"],["cont:"+mapCont56(C),CNAME21[mapCont56(C)]],["ctry:"+G.ui.selCtry23,G.ui.selCtry23]];if(l==="prov")parts.push(["prov:"+G.ui.selCtry23+"|"+G.ui.selProv23,G.ui.selProv23]);
 	$("#crumbs").innerHTML=parts.map(([k,t])=>`<a data-go23="${esc(k)}">${esc(t)}</a>`).join(" › ");$$("#crumbs [data-go23]").forEach(a=>a.onclick=()=>go23(a.dataset.go23));};
 /* ---------- hover cards on the maps ---------- */
 function hc23bind(){$$("#map2 [data-hc23]").forEach(e=>{if(!e.onclick&&!e.closest(".ct21,.c21,.pv23,.pt23,.us,.w21"))e.onclick=ev=>hcShow23(e.dataset.hc23,ev);});}
@@ -12307,17 +12307,17 @@ function unit28(dist){if(SD_BY55.has(dist))return U28[dist]||(U28[dist]=sdGeo55(
 	if(!dist||GEO.dist[dist])return U28[dist||"_"]=LA;const r=plm28().get(dist);if(!r||r.lon==null)return LA;const g=placeGeo23(r),C=GEO21.countries.find(c=>c.n===g.c);
 	return U28[dist]={cont:(C&&C.c)||r.cont||"na",ctry:g.c,prov:g.p||g.c,city:r.n,place:r.id,ca:!!r.ca22,la:0,d:dist,ll:[r.lon,r.lat]};}
 const LLU28={};function ll2u28(ll){const k=ll.join();if(LLU28[k])return LLU28[k];const C=ctryAt23(ll[0],ll[1]);let cont=C?C.c:"sa";return LLU28[k]={cont,ctry:C?C.n:"",prov:null,city:"",la:0,ll,sea:!C};}
-function lnScope28(x){if(G.ui.level==="sd")return x.ua.city===SD55&&x.ub.city===SD55;if(G.ui.level==="world")return true;return (x.us||[x.ua,x.ub]).some(inScope28);}
-function inScope28(u){const l=G.ui.level;if(l==="sd")return u.city===SD55;if(l==="world")return true;if(l==="cont")return u.cont===(G.ui.selCont||"na");if(l==="usa")return u.ctry===USA23;
+function lnScope28(x){if(G.ui.level==="sd")return x.ua.city===pcCur120()&&x.ub.city===pcCur120();if(G.ui.level==="world")return true;return (x.us||[x.ua,x.ub]).some(inScope28);}
+function inScope28(u){const l=G.ui.level;if(l==="sd")return u.city===pcCur120();if(l==="world")return true;if(l==="cont")return u.cont===(G.ui.selCont||"na");if(l==="usa")return u.ctry===USA23;
 	if(l==="ctry")return u.ctry===G.ui.selCtry23;if(l==="prov")return u.ctry===G.ui.selCtry23&&u.prov===G.ui.selProv23;if(l==="state")return u.ctry===USA23&&u.prov===(G.ui.selState||"California");return !!u.la;}
 /* the next step down from this map: the seal's group */
-function grp28(u){const l=G.ui.level;if(l==="sd")return ["sd:"+u.d,findPlace(u.d)?.n||SD55];if(l==="world")return ["cont:"+u.cont,CNAME21[u.cont]||u.cont];if(l==="cont")return ["ctry:"+u.ctry,u.ctry===USA23?"United States":u.ctry];
+function grp28(u){const l=G.ui.level;if(l==="sd")return ["sd:"+u.d,findPlace(u.d)?.n||pcCur120()];if(l==="world")return ["cont:"+u.cont,CNAME21[u.cont]||u.cont];if(l==="cont")return ["ctry:"+u.ctry,u.ctry===USA23?"United States":u.ctry];
 	if(l==="usa")return ["state:"+u.prov,u.prov];if(l==="ctry")return ["prov:"+u.ctry+"|"+u.prov,u.prov];if(u.la)return [l==="city"?"d:"+u.d:"city",l==="city"?(DISTRICTS.find(x=>x.id===u.d)||{n:u.d}).n:"Los Angeles"];
 	return ["pl:"+u.place,u.city];}
-function drill28(k){const [a,b]=k.split(/:(.*)/s);if(a==="sd"||a==="pl"&&(b==="ca_sd"||SD_BY55.has(b)))return enterSD55(b);hcHide28(1);if(a==="pl"){const r=plm28().get(b);if(!r)return;const g=placeGeo23(r);G.ui.selCtry23=g.c;G.ui.selProv23=g.p;G.ui.selPlace23=r.id;
+function drill28(k){const [a,b]=k.split(/:(.*)/s);if(a==="sd"||a==="pl"&&pcCity120(b))return enterSD55(b);hcHide28(1);if(a==="pl"){const r=plm28().get(b);if(!r)return;const g=placeGeo23(r);G.ui.selCtry23=g.c;G.ui.selProv23=g.p;G.ui.selPlace23=r.id;
 		if(r.ca22){G.ui.selState="California";G.ui.selCity21=r.n;setLevel("state");}else setLevel(g.c===USA23?"usa":"prov");return;}
 	if(a==="d"){if(G.ui.level!=="city")setLevel("city");try{selectDistrict(b,1);zoomTo(b);}catch(e){}return;}go23(k);}
-function lvlName28(){const l=G.ui.level;if(l==="sd")return SD55;return l==="world"?"the world":l==="cont"?CNAME21[G.ui.selCont||"na"]:l==="usa"?"the United States":l==="ctry"?G.ui.selCtry23:l==="prov"?G.ui.selProv23:l==="state"?(G.ui.selState||"California"):"Los Angeles";}
+function lvlName28(){const l=G.ui.level;if(l==="sd")return pcCur120();return l==="world"?"the world":l==="cont"?CNAME21[G.ui.selCont||"na"]:l==="usa"?"the United States":l==="ctry"?G.ui.selCtry23:l==="prov"?G.ui.selProv23:l==="state"?(G.ui.selState||"California"):"Los Angeles";}
 /* ---------- everything we can draw, as one list ---------- */
 function stat28(o){if(!v10Ready(o))return "build";const h=(G.hist[o.id]||[]).slice(-1)[0];if(o.k==="lab"&&h&&/idle/i.test(h.t))return "idle";if(CREWT[o.k]&&v9Fill(o)<=0)return "idle";return "work";}
 function topCrews28(){const best={};((G.sc24&&G.sc24.crews)||[]).forEach(c=>{const e=c.lm28!=null?c.lm28:(c.earnM||0);if(e<=0)return;if(!best[c.dist]||e>best[c.dist].e)best[c.dist]={id:c.id,e};});return new Set(Object.values(best).map(b=>b.id));}
@@ -12344,7 +12344,7 @@ function lines28(){const out=[],own=G.own||[],byId=new Map(own.map(o=>[o.id,o]))
 	(G.ships||[]).filter(s=>!s.done).forEach(s=>{const V=DELIVERY.find(v=>v.id===s.vid)||{ic:"🚢"},m=/✈/.test(V.ic)?"air":/🚚|🚛/.test(V.ic)?"truck":"sea",a=CLL28[s.cont]||CLL28.sa,P=PRODUCTS.find(p=>p.id===s.prod)||{n:s.prod};
 		out.push({id:"s:"+s.id,mode:m,pts:[a,LA28],n:`${s.kg} kg of ${P.n} — ${V.n||"shipment"}`,p:clamp((G.t-s.t0)/Math.max(.1,s.t1-s.t0),0,1),ua:Object.assign({},ll2u28(a),{cont:s.cont||"sa"}),ub:unit28(null),s});});
 	own.filter(o=>o.to).forEach(o=>{const T=o.to==="stash"?own.find(x=>x.id==="own_h24")||{dist:"sla",x:HOME_XY[0],y:HOME_XY[1]}:byId.get(o.to);if(!T)return;const ua=unit28(o.dist),ub=unit28(T.dist);
-		const local=ua.la&&ub.la||SD_BY55.has(ua.d)&&SD_BY55.has(ub.d);const m=local?(o.k==="wh"||o.k==="lab"||o.k==="farm"?"truck":"van"):ua.cont!==ub.cont?"sea":"truck";
+		const local=ua.la&&ub.la||SD_BY55.has(ua.d)&&SD_BY55.get(ua.d).city===SD_BY55.get(ub.d)?.city;const m=local?(o.k==="wh"||o.k==="lab"||o.k==="farm"?"truck":"van"):ua.cont!==ub.cont?"sea":"truck";
 		out.push({id:"l:"+o.id,mode:m,pts:[ua.ll,ub.ll],xy:local&&o.x!=null&&T.x!=null?[[o.x,o.y],[T.x,T.y]]:null,n:`${(o.name||"").split(" — ")[0]} → ${o.to==="stash"?"the LA stash":(T.name||"").split(" — ")[0]}`,ua,ub});});
 	const traps=own.filter(o=>o.k==="trap"&&GEO.dist[o.dist]&&o.x!=null),home=own.find(o=>o.id==="own_h24")||traps[0];
 	if(G.dl24)dl24().deals.filter(d=>d.st==="on"&&d.side==="buy"&&GEO.dist[d.dist]).forEach(d=>{const D=GEO.dist[d.dist],T=traps.slice().sort((a,b)=>Math.hypot(a.x-D.cx,a.y-D.cy)-Math.hypot(b.x-D.cx,b.y-D.cy))[0]||home;if(!T)return;
@@ -12466,7 +12466,7 @@ function fly28(){let f=$("#fly28");const k=G.ui.fly28;if(!k||G.ui.tab!=="map"){i
 	else if(k==="heat"){const H=heats28();h+=`<p class="small">Heat as red rings (above the city) or the district fill (in Los Angeles). Police cars drive districts from 60. Cool it on the payroll: Finances › Bribes & Law.</p><div class="fl28">${H.slice(0,40).map(x=>`<div class="fr28 ${x.v>=60?"pb":""}" data-go28="${esc(x.go)}"><span>🔥</span><b>${esc(x.n)}</b><span class="small">${Math.round(x.v)}</span></div>`).join("")||`<p class="small">Cold everywhere.</p>`}</div>`;}
 	else if(k==="prob"){const P=I.filter(x=>x.prob&&sc(x)),PL=L.filter(x=>x.prob);h+=`<p class="small">Only the trouble stays on the map: crews without product, idle labs and empty buildings, unpaid Plug debts, routes with seizures.</p><div class="fl28">${PL.map(x=>`<div class="fr28 pb" data-ln28="${esc(x.id)}"><span>${MODE28[x.mode][0]}</span><b>${esc(x.n)}</b><span class="small">seized lately</span></div>`).join("")}${grpList28(P,x=>row28(x,x.k==="crew"?"no product":x.k==="debt"?"overdue":"idle"))||(PL.length?"":`<p class="small">No trouble here. 🍷</p>`)}</div>`;}
 	f.innerHTML=h;f.classList.add("on");positionFilter56();}
-function heats28(){const out=[],l=G.ui.level;if(l==="city"||l==="sd"){districts55(l==="sd"?SD55:"Los Angeles").filter(d=>(G.heat[d.id]||0)>=15).forEach(d=>out.push({n:d.n,v:G.heat[d.id],go:(l==="sd"?"sd:":"d:")+d.id,u:unit28(d.id)}));}
+function heats28(){const out=[],l=G.ui.level;if(l==="city"||l==="sd"){districts55(l==="sd"?pcCur120():"Los Angeles").filter(d=>(G.heat[d.id]||0)>=15).forEach(d=>out.push({n:d.n,v:G.heat[d.id],go:(l==="sd"?"sd:":"d:")+d.id,u:unit28(d.id)}));}
 	else{const la=DISTRICTS.filter(d=>GEO.dist[d.id]),avg=la.reduce((s,d)=>s+(G.heat[d.id]||0),0)/Math.max(1,la.length);if(inScope28(unit28("sla")))out.push({n:"Los Angeles",v:avg,go:l==="state"?"city":grp28(unit28("sla"))[0],u:unit28("sla")});
 		allPlaces23().forEach(r=>{const v=G.heat[r.id]||0;if(v<15)return;const u=unit28(r.id);if(inScope28(u))out.push({n:r.n,v,go:"pl:"+r.id,u});});}
 	return out.sort((a,b)=>b.v-a.v);}
@@ -12652,18 +12652,18 @@ const _hp29=holdPage25; holdPage25=function(){let h=_hp29();h=h.replace(/Without
 	return h;};
 /* ---------- the place picker: continent › country › city › district (TBA where the map has no detail yet) ---------- */
 const CONTS29=[["na","North America"],["sa","South America"],["eu","Europe"],["af","Africa"],["as","Asia"],["oc","Oceania"]];
-function plOpen29(u){if(u.city===SD55)return hubOpen23(SD55);if(u.la)return true;if(!contState(u.cont).open)return false;const r=plm28().get(u.d);if(r&&r.ca22)return typeof hubOpen23==="function"?hubOpen23(r.n)||stateOpen("California"):true;return true;}
+function plOpen29(u){if(PC120[u.city])return hubOpen23(u.city);if(u.la)return true;if(!contState(u.cont).open)return false;const r=plm28().get(u.d);if(r&&r.ca22)return typeof hubOpen23==="function"?hubOpen23(r.n)||stateOpen("California"):true;return true;}
 function plTree29(){const out=new Map();const add=(u,id)=>{if(!out.has(u.cont))out.set(u.cont,new Map());const C=out.get(u.cont);if(!C.has(u.ctry))C.set(u.ctry,new Map());const K=C.get(u.ctry);if(!K.has(u.city))K.set(u.city,{ids:[],open:plOpen29(u),la:u.la});K.get(u.city).ids.push(id);};
-	DISTRICTS.filter(d=>GEO.dist[d.id]).forEach(d=>add(unit28(d.id),d.id));allPlaces23().forEach(r=>{if(r.lon==null)return;add(unit28(r.id),r.id);});SD_ZONES55.forEach(d=>add(unit28(d.id),d.id));return out;}
+	DISTRICTS.filter(d=>GEO.dist[d.id]).forEach(d=>add(unit28(d.id),d.id));allPlaces23().forEach(r=>{if(r.lon==null)return;add(unit28(r.id),r.id);});pcZones120().forEach(d=>add(unit28(d.id),d.id));return out;}
 function pickHtml29(ctx,P){const T=plTree29(),ch=(k,v,l,on,lk,n)=>`<button class="ch28 ${on?"on":""} ${lk?"lk29":""}" data-pk29="${ctx}|${k}|${esc(v)}">${lk?"🔒 ":""}${l}${n!=null?` <i>${n}</i>`:""}</button>`;let h=`<div class="pk29">`;
 	h+=`<div class="fcs28"><span class="pkl29">🌍</span>${ch("cont","","All",!P.cont)}${CONTS29.map(([c,n])=>{const lk=!contState(c).open&&c!=="na";if(lk&&!P.locked)return "";return ch("cont",c,n,P.cont===c,lk,P.cnt?P.cnt("cont",c):null);}).join("")}<button class="ch28 ${P.locked?"on":""}" data-pk29="${ctx}|locked|${P.locked?0:1}">${P.locked?"🔓 Showing locked":"🔒 Show locked"}</button></div>`;
 	if(P.cont){const C=T.get(P.cont)||new Map();h+=`<div class="fcs28"><span class="pkl29">🏳️</span>${ch("ctry","","All",!P.ctry)}${[...C.keys()].sort().map(k=>ch("ctry",k,k===USA23?"United States":k,P.ctry===k,false,P.cnt?P.cnt("ctry",k):null)).join("")||`<span class="tba29">TBA — no places mapped on this continent yet</span>`}</div>`;
 		if(P.ctry){const K=C.get(P.ctry)||new Map();h+=`<div class="fcs28"><span class="pkl29">🏙️</span>${ch("city","","All",!P.city)}${[...K.entries()].filter(([c,v])=>v.open||P.locked).sort((a,b)=>b[1].la-a[1].la||a[0].localeCompare(b[0])).map(([c,v])=>ch("city",c,c,P.city===c,!v.open,P.cnt?P.cnt("city",c):null)).join("")||`<span class="tba29">TBA</span>`}</div>`;
-			if(P.city){const v=K.get(P.city);h+=`<div class="fcs28"><span class="pkl29">📍</span>${v&&(v.la||P.city===SD55)?ch("dist","","All",!P.dist)+districts55(P.city).map(d=>ch("dist",d.id,d.n,P.dist===d.id,false,P.cnt?P.cnt("dist",d.id):null)).join(""):`<span class="tba29">Districts of ${esc(P.city)}: TBA — this city has no street map yet</span>`}</div>`;}}}
+			if(P.city){const v=K.get(P.city);h+=`<div class="fcs28"><span class="pkl29">📍</span>${v&&(v.la||PC120[P.city])?ch("dist","","All",!P.dist)+districts55(P.city).map(d=>ch("dist",d.id,d.n,P.dist===d.id,false,P.cnt?P.cnt("dist",d.id):null)).join(""):`<span class="tba29">Districts of ${esc(P.city)}: TBA — this city has no street map yet</span>`}</div>`;}}}
 	return h+`</div>`;}
 function pkState29(ctx){G.ui.pk29=G.ui.pk29||{};return G.ui.pk29[ctx]=G.ui.pk29[ctx]||{cont:"",ctry:"",city:"",dist:"",locked:0};}
 function pkMatch29(P,dist){const u=unit28(dist);return (!P.cont||u.cont===P.cont)&&(!P.ctry||u.ctry===P.ctry)&&(!P.city||u.city===P.city)&&(!P.dist||u.d===P.dist);}
-function pkPlace29(P){if(P.dist)return P.dist;if(!P.city)return null;const T=plTree29(),v=((T.get(P.cont)||new Map()).get(P.ctry)||new Map()).get(P.city);if(!v||v.la||P.city===SD55)return null;return v.ids[0];}
+function pkPlace29(P){if(P.dist)return P.dist;if(!P.city)return null;const T=plTree29(),v=((T.get(P.cont)||new Map()).get(P.ctry)||new Map()).get(P.city);if(!v||v.la||PC120[P.city])return null;return v.ids[0];}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-pk29]");if(!b||!G)return;const [ctx,k,v]=b.dataset.pk29.split("|"),P=pkState29(ctx);
 	if(k==="locked")P.locked=+v;else{P[k]=v;const order=["cont","ctry","city","dist"];order.slice(order.indexOf(k)+1).forEach(x=>P[x]="");}renderPage(G.ui.tab);},true);
 /* ---------- Estate: Padroni (an estate owner of many estates) ---------- */
@@ -14425,7 +14425,7 @@ holding35=stack32(holding35,hid=>"h35:"+hid);
 /* =================================================================================================
    BUY — the full file of a building, where, the crew, a leader, security, where it sends to
    ================================================================================================= */
-function places35(S){const out=[],ids=[...DISTRICTS.filter(d=>GEO.dist[d.id]).map(d=>d.id),...allPlaces23().filter(r=>r.lon!=null).map(r=>r.id),...SD_ZONES55.map(d=>d.id)];
+function places35(S){const out=[],ids=[...DISTRICTS.filter(d=>GEO.dist[d.id]).map(d=>d.id),...allPlaces23().filter(r=>r.lon!=null).map(r=>r.id),...pcZones120().map(d=>d.id)];
 	ids.forEach(id=>{try{const d=findPlace(id);if(!d)return;const u=unit28(id);if(!plOpen29(u))return;const [ok]=specFits(S,d),c=specCost(S,d);if(!ok||c==null)return;const fr=freeSlots(d,S.k);if(fr<=0)return;out.push({id,n:d.n,city:u.city||"",la:!!u.la,c,fr,mo:specMonthly(S,d)});}catch(e){}});
 	return out.sort((a,b)=>(b.la-a.la)||a.city.localeCompare(b.city)||a.c-b.c);}
 function leadCand35(k){const L=cand35();if(k==="lab")L.sort((a,b)=>sci25(b)-sci25(a));return L;}
@@ -15602,7 +15602,7 @@ const ACT39B={
 	cs:cid=>{$("#modal").classList.remove("on");G.ui.c17=cid;manage("fin","Cases");}
 };
 /* ---------- the numbers ---------- */
-function place39b(o){const sd=SD_BY55.get(o.dist);if(sd)return {dist:sd.n,city:SD55,state:"California",la:false};const L=!!GEO.dist[o.dist],p=findPlace(o.dist)||{};return {dist:p.n||o.dist,city:L?"Los Angeles":p.ca22?p.n:(p.country||""),state:L||p.ca22?"California":(p.country||""),la:L};}
+function place39b(o){const sd=SD_BY55.get(o.dist);if(sd)return {dist:sd.n,city:sd.city,state:sd.state||"California",la:false};const L=!!GEO.dist[o.dist],p=findPlace(o.dist)||{};return {dist:p.n||o.dist,city:L?"Los Angeles":p.ca22?p.n:(p.country||""),state:L||p.ca22?"California":(p.country||""),la:L};}
 function month39b(o){const S=SPECS.find(x=>x.id===o.spec)||{},d=findPlace(o.dist)||{};let mm={rev:0,cost:0,sec:0};try{if(S.id&&d.id)mm=specMonthly(S,d);}catch(e){}
 	const rows=[];if(o.rented)rows.push(["🔑 Rented","rent share in the monthly costs · no upkeep",0]);else{if(mm.rev)rows.push(["💵 Revenue",mm.rev,1]);if(mm.cost)rows.push(["🧾 Upkeep (incl. security "+money(mm.sec||0)+")",-mm.cost,1]);}
 	const st=v9Staff(o.id).reduce((s,n)=>s+(((G.recruits||{})[n]||{}).wage||0),0);if(st)rows.push(["👥 Wages of the crew",-st,1]);
@@ -20781,7 +20781,7 @@ const Z53={key:"",base:null,cur:null,cool:0,busy:0,last:0,from:"",first:1,lvl:""
 const RUNG53=[["🌍","World"],["🗺️","Continent"],["🏳️","Country"],["📜","State"],["🏙️","City"],["📍","District"]];
 const T53={sd:[".sd-zone55"],world:[".w21"],cont:[".c21:not(.oth)",".lk23"],usa:[".us"],state:[".ct21"],ctry:[".pt23",".pv23:not(.oth)"],prov:[]};
 const UP53={sd:()=>"state:California",cont:()=>"world",usa:()=>"cont:na",ctry:()=>{const C=GEO21.countries.find(c=>c.n===G.ui.selCtry23);return "cont:"+mapCont56(C);},state:()=>"usa",prov:()=>"ctry:"+G.ui.selCtry23,city:()=>"state:California",region:()=>"cont:"+(G.ui.selContR||G.ui.selCont||"na")};
-function key53(){const u=G.ui;return [u.level,u.selCont,u.selCtry23,u.selProv23,u.selState].join("|");}
+function key53(){const u=G.ui;return [u.level,u.selCont,u.selCtry23,u.selProv23,u.selState].join("|")+(u.level==="sd"?"|"+pcCur120():"");}
 function vbGet53(){const s=$("#map2"),v=(s.getAttribute("viewBox")||"0 0 960 500").trim().split(/[\s,]+/).map(Number);return {x:v[0],y:v[1],w:v[2],h:v[3]};}
 function vbSet53(v){const s=$("#map2");if(!s)return;s.setAttribute("viewBox",`${v.x.toFixed(3)} ${v.y.toFixed(3)} ${v.w.toFixed(3)} ${v.h.toFixed(3)}`);Z53.cur={...v};const scale=1/(s.getScreenCTM()?.a||1);s.querySelectorAll(".count56").forEach(g=>g.setAttribute("transform","scale("+scale+")"));lab53();lad53();}
 function z53(){return Z53.base&&Z53.cur?Z53.base.w/Z53.cur.w:1;}
@@ -20802,7 +20802,7 @@ function lockTxt53(t){const n=t.dataset.c?(CNAME21[t.dataset.c]||t.dataset.c):t.
 	if(t.classList.contains("ct21"))return [n,"No first contact yet. Send a high-ranking man to meet the clans (click the city)."];
 	return [n,"No contacts here yet. Click it to see what opens it."];}
 function drill53(cx,cy){const t=target53(cx,cy);if(!t)return 0;if(G.ui.level==="sd"){if(G.ui.sdDistrict===t.dataset.zone55)return 0;selectSD55(t.dataset.zone55);return 1;}
-	if(t.classList.contains("ct21")&&!t.classList.contains("la")){if(!t.classList.contains("lock")&&t.dataset.city!==SD55)return 0;}
+	if(t.classList.contains("ct21")&&!t.classList.contains("la")){if(!t.classList.contains("lock")&&!PC120[t.dataset.city])return 0;}
 	if(t.classList.contains("lock")){const [n,how]=lockTxt53(t);seal53(cx,cy,n,how);sync53();const p=pt53(cx,cy),w=Z53.base.w/V53.bounce,h=Z53.base.h/V53.bounce;animTo53(clampVB53({x:p.x-w/2,y:p.y-h/2,w,h}),V53.anim);Z53.cool=performance.now()+V53.cool*2;return 2;}
 	const sel=t.classList.contains("w21")?`#map2 .w21[data-c="${t.dataset.c}"]`:null,bb=box53(sel?[...document.querySelectorAll(sel)]:[t]);
 	Z53.busy=1;const go=()=>{Z53.busy=0;Z53.cool=performance.now()+V53.cool;Z53.from="in";t.dispatchEvent(new MouseEvent("click",{bubbles:true}));};
@@ -20828,13 +20828,13 @@ function rung53(){const l=G.ui.level;if(l==="sd")return G.ui.sdDistrict&&z53()>1
 function lad53(){const L=$("#lad53");if(!L||!G)return;const i=rung53();let f=0;if(G.ui.level==="city"){if(i===4&&M.vb&&M.full)f=clamp(Math.log(M.full.w/M.vb.w)/Math.log(1/V53.near),0,.95);}else f=clamp(Math.log(z53())/Math.log(V53.drill),0,.95);
 	L.querySelectorAll("[data-lr53]").forEach(b=>{const k=+b.dataset.lr53;b.classList.toggle("on",k===i);b.classList.toggle("past",k<i);});const n=$("#ndl53");if(n)n.style.transform=`translateY(${((i+f)*40).toFixed(1)}px) rotate(45deg)`;}
 function ladGo53(i){const u=G.ui,ab=u.level==="ctry"||u.level==="prov",C=ab?GEO21.countries.find(c=>c.n===u.selCtry23):null;Z53.from="";
-	if(i>=4&&(u.level==="sd"||u.level==="state"&&u.selCity21===SD55)){enterSD55(i===5?(u.sdDistrict||"sd_down"):"");return;}
+	if(i>=4&&(u.level==="sd"||u.level==="state"&&PC120[u.selCity21])){const C=u.level==="sd"?pcCur120():u.selCity21;enterSD55(i===5?(SD_BY55.get(u.sdDistrict)?.city===C?u.sdDistrict:PC120[C].first):"",C);return;}
 	if(i===0)go23("world");else if(i===1)go23("cont:"+(C?mapCont56(C):u.level==="usa"||u.level==="state"||u.level==="city"?"na":u.selCont||"na"));
 	else if(i===2)go23(ab?"ctry:"+u.selCtry23:"usa");else if(i===3)go23(ab&&u.selProv23?"prov:"+u.selCtry23+"|"+u.selProv23:"state:"+(u.level==="state"&&u.selState?u.selState:"California"));
 	else if(i===4){go23("city");try{setVB({...M.full});}catch(e){}}else{const own=(G.own||[]).find(o=>GEO.dist[o.dist]);go23("city:"+(u.sel&&GEO.dist[u.sel]?u.sel:own?own.dist:DISTRICTS[0].id));}lad53();}
 /* the engraved name card on a new level */
 let NM53=0;
-function name53(){const u=G.ui,l=u.level;if(l==="sd")return ["CITY",SD55];return l==="world"?["","THE WORLD"]:l==="cont"?["CONTINENT",CNAME21[u.selCont]||""]:l==="usa"?["COUNTRY","UNITED STATES"]:l==="ctry"?["COUNTRY",u.selCtry23||""]:l==="state"?["STATE",u.selState||"California"]:l==="prov"?["PROVINCE",u.selProv23||""]:l==="city"?["CITY","LOS ANGELES"]:["",""];}
+function name53(){const u=G.ui,l=u.level;if(l==="sd")return ["CITY",pcCur120()];return l==="world"?["","THE WORLD"]:l==="cont"?["CONTINENT",CNAME21[u.selCont]||""]:l==="usa"?["COUNTRY","UNITED STATES"]:l==="ctry"?["COUNTRY",u.selCtry23||""]:l==="state"?["STATE",u.selState||"California"]:l==="prov"?["PROVINCE",u.selProv23||""]:l==="city"?["CITY","LOS ANGELES"]:["",""];}
 function card53n(){const c=$("#nm53");if(!c)return;const [a,b]=name53();if(!b)return;c.innerHTML=`${a?`<small>${esc(a)}</small>`:""}<b>${esc(String(b).toUpperCase())}</b>`;c.classList.remove("on");void c.offsetWidth;c.classList.add("on");clearTimeout(NM53);NM53=setTimeout(()=>c.classList.remove("on"),1700);}
 /* small names show once you are close (the ones the drawing leaves out at the base view) */
 function zlAdd53(){const s=$("#map2"),l=G.ui.level;if(!s)return;let h="";try{
@@ -21143,7 +21143,7 @@ let sdRivals55;
 function sdFactions55(){return sdRivals55||=(hubOf23(SD55)?.gangs||[]).map(g=>[gangFac23(g[0]),g[1]||1]).filter(([f])=>f&&FAC[f]?.kind==="gang").sort((a,b)=>b[1]-a[1]).filter(([f],i,rows)=>rows.findIndex(r=>r[0]===f)===i).slice(0,3);}
 const SD_ZONES55 = [{"id":"sd_torrey","n":"Torrey Pines","x":392,"y":357,"w":4,"pop":3,"t":["coast","urban-rich"],"note":"Sandstone bluffs give way to a fringe of pines above the surf.","path":"M403 447 L413 436 L424 425 L433 413 L441 400 L448 387 L461 378 L471 366 L479 354 L489 342 L495 328 L506 318 L492 324 L478 332 L463 328 L448 328 L433 327 L418 321 L403 321 L386 321 L370 326 L353 327 L340 337 L326 344 L311 350 L305 363 L304 378 L315 388 L329 394 L342 403 L354 412 L367 419 L378 430 L390 439 Z"},{"id":"sd_mira","n":"Mira Mesa","x":710,"y":385,"w":3,"pop":4,"t":["urban-mid","commercial"],"note":"Bakery shutters lift early along the broad inland boulevards.","path":"M641 495 L654 489 L668 484 L682 478 L696 474 L710 469 L722 459 L737 456 L751 450 L764 444 L778 439 L793 435 L807 430 L820 423 L833 417 L846 410 L860 405 L875 402 L888 395 L878 386 L866 381 L854 374 L851 360 L849 346 L843 333 L826 334 L809 337 L792 339 L779 335 L765 332 L753 327 L740 322 L727 317 L715 323 L702 325 L690 331 L675 328 L661 322 L646 318 L631 314 L616 312 L604 317 L592 322 L581 326 L587 340 L590 354 L590 370 L594 384 L596 398 L602 412 L607 426 L611 440 L611 455 L616 470 L629 481 Z"},{"id":"sd_jolla","n":"La Jolla","x":315,"y":467,"w":5,"pop":2,"t":["coast","urban-rich","commercial"],"note":"White surf breaks against the coves below the village streets.","path":"M403 557 L409 542 L416 528 L413 511 L412 495 L410 479 L405 463 L403 447 L390 439 L378 430 L367 419 L354 412 L342 403 L329 394 L315 388 L304 378 L303 383 L291 390 L281 401 L274 414 L267 427 L254 432 L241 435 L237 447 L229 457 L232 469 L240 478 L251 485 L262 493 L261 514 L276 517 L289 522 L304 527 L319 529 L332 537 L346 540 L360 546 L375 546 L388 554 Z"},{"id":"sd_university","n":"University City","x":493,"y":438,"w":4,"pop":3,"t":["urban-mid","commercial"],"note":"Glass offices stand across the canyon from quiet residential blocks.","path":"M403 447 L405 463 L410 479 L412 495 L413 511 L416 528 L431 525 L445 520 L459 515 L473 509 L488 508 L502 503 L516 500 L531 497 L544 488 L558 483 L573 483 L588 479 L601 473 L616 470 L611 455 L611 440 L607 426 L602 412 L596 398 L594 384 L590 370 L590 354 L587 340 L581 326 L564 333 L548 328 L536 316 L520 311 L506 318 L495 328 L489 342 L479 354 L471 366 L461 378 L448 387 L441 400 L433 413 L424 425 L413 436 Z"},{"id":"sd_claire","n":"Clairemont Mesa","x":529,"y":562,"w":3,"pop":4,"t":["urban-mid","commercial"],"note":"Postwar houses and corner cafés sit along the canyon rims.","path":"M488 643 L501 647 L515 647 L528 652 L541 653 L555 654 L565 643 L573 630 L584 620 L593 609 L599 595 L611 586 L619 573 L629 562 L637 550 L647 540 L644 525 L642 510 L641 495 L629 481 L616 470 L601 473 L588 479 L573 483 L558 483 L544 488 L531 497 L516 500 L502 503 L488 508 L473 509 L459 515 L445 520 L431 525 L416 528 L409 542 L403 557 L403 559 L413 571 L423 582 L437 589 L447 600 L455 612 L465 624 L476 634 Z"},{"id":"sd_pacific","n":"Pacific Beach","x":280,"y":583,"w":3,"pop":3,"t":["urban-mid","coast","nightlife"],"note":"Salt hangs in the air as the boardwalk starts to fill.","path":"M326 656 L336 644 L345 632 L354 619 L364 607 L375 596 L384 583 L392 570 L403 559 L403 557 L388 554 L375 546 L360 546 L346 540 L332 537 L319 529 L304 527 L289 522 L276 517 L261 514 L260 529 L249 542 L238 554 L231 564 L229 576 L237 589 L243 603 L252 617 L257 633 L254 637 L268 641 L283 644 L296 651 L311 655 Z"},{"id":"sd_kearny","n":"Kearny Mesa","x":767,"y":526,"w":3,"pop":4,"t":["urban-mid","industrial","commercial"],"note":"Long workshop blocks give way to the evening lights of Convoy Street.","path":"M641 495 L642 510 L644 525 L647 540 L660 547 L670 559 L683 567 L692 579 L703 590 L716 598 L725 610 L737 619 L750 628 L761 638 L772 648 L774 649 L786 639 L793 624 L802 612 L814 602 L824 590 L835 579 L845 568 L853 554 L865 545 L873 531 L885 521 L894 508 L904 497 L915 486 L925 474 L934 462 L921 455 L906 454 L892 447 L898 434 L901 419 L905 405 L888 395 L875 402 L860 405 L846 410 L833 417 L820 423 L807 430 L793 435 L778 439 L764 444 L751 450 L737 456 L722 459 L710 469 L696 474 L682 478 L668 484 L654 489 Z"},{"id":"sd_navajo","n":"Navajo","x":897,"y":637,"w":3,"pop":2,"t":["urban-mid"],"note":"The eastern hills catch the last copper light of the afternoon.","path":"M774 649 L782 663 L791 677 L796 692 L811 694 L826 694 L841 695 L855 699 L870 701 L885 700 L900 705 L915 704 L929 708 L944 706 L959 713 L974 711 L989 713 L1003 716 L1018 718 L1024 709 L1014 700 L1004 691 L994 683 L984 673 L989 657 L994 640 L996 623 L984 616 L971 610 L957 609 L945 601 L953 586 L961 572 L967 557 L957 545 L948 533 L941 518 L930 507 L935 493 L945 481 L950 467 L934 462 L925 474 L915 486 L904 497 L894 508 L885 521 L873 531 L865 545 L853 554 L845 568 L835 579 L824 590 L814 602 L802 612 L793 624 L786 639 Z"},{"id":"sd_mission","n":"Mission Valley","x":650,"y":660,"w":3,"pop":3,"t":["urban-mid","commercial"],"note":"The river valley cuts a broad green seam through the city.","path":"M591 728 L611 732 L624 724 L638 717 L652 712 L666 705 L678 697 L690 688 L704 681 L717 674 L732 670 L746 664 L757 653 L772 648 L761 638 L750 628 L737 619 L725 610 L716 598 L703 590 L692 579 L683 567 L670 559 L660 547 L647 540 L637 550 L629 562 L619 573 L611 586 L599 595 L593 609 L584 620 L573 630 L565 643 L555 654 L560 666 L570 677 L572 691 L580 703 L584 716 Z"},{"id":"sd_old","n":"Old Town","x":407,"y":685,"w":3,"pop":4,"t":["urban-mid","commercial"],"note":"Courtyards and old shop signs cluster beneath the hillside.","path":"M488 643 L476 634 L465 624 L455 612 L447 600 L437 589 L423 582 L413 571 L403 559 L392 570 L384 583 L375 596 L364 607 L354 619 L345 632 L336 644 L326 656 L328 672 L326 688 L332 704 L333 720 L332 737 L343 749 L356 759 L375 761 L390 765 L402 772 L415 780 L418 782 L426 768 L430 753 L441 742 L448 727 L451 712 L461 699 L468 685 L476 672 L482 658 Z"},{"id":"sd_ocean","n":"Ocean Beach","x":250,"y":697,"w":2,"pop":3,"t":["urban-mid","coast"],"note":"Sea mist rolls over low cottages at the end of the peninsula.","path":"M332 737 L333 720 L332 704 L326 688 L328 672 L326 656 L311 655 L296 651 L283 644 L268 641 L254 637 L244 646 L237 657 L230 670 L227 684 L222 700 L214 714 L211 728 L210 743 L222 754 L233 765 L248 763 L262 759 L276 754 L290 749 L304 744 L318 741 Z"},{"id":"sd_point","n":"Point Loma","x":284,"y":814,"w":4,"pop":4,"t":["urban-mid","coast"],"note":"Sailboat masts crowd the sheltered side of the peninsula.","path":"M332 737 L318 741 L304 744 L290 749 L276 754 L262 759 L248 763 L233 765 L235 767 L241 785 L244 803 L254 816 L266 828 L269 842 L273 856 L279 869 L285 882 L282 894 L280 906 L292 921 L305 909 L319 899 L330 891 L339 879 L351 872 L358 860 L360 845 L367 833 L361 820 L357 806 L354 792 L340 776 L345 758 L356 759 L343 749 Z"},{"id":"sd_uptown","n":"Uptown","x":502,"y":733,"w":4,"pop":2,"t":["urban-mid","commercial"],"note":"Porches, cafés and old theatres climb the mesa above the bay.","path":"M547 796 L557 783 L567 770 L572 754 L582 741 L591 728 L584 716 L580 703 L572 691 L570 677 L560 666 L555 654 L541 653 L528 652 L515 647 L501 647 L488 643 L482 658 L476 672 L468 685 L461 699 L451 712 L448 727 L441 742 L430 753 L426 768 L418 782 L431 793 L446 802 L446 803 L461 800 L475 800 L489 798 L504 798 L518 797 L532 796 Z"},{"id":"sd_north","n":"North Park","x":692,"y":741,"w":3,"pop":3,"t":["urban-mid","nightlife","commercial"],"note":"Painted shopfronts and small music venues light up the evening.","path":"M796 692 L791 677 L782 663 L774 649 L772 648 L757 653 L746 664 L732 670 L717 674 L704 681 L690 688 L678 697 L666 705 L652 712 L638 717 L624 724 L611 732 L621 743 L634 752 L644 764 L653 776 L665 786 L676 796 L688 806 L697 818 L711 826 L720 838 L731 849 L740 839 L750 829 L760 820 L771 812 L780 802 L780 786 L787 771 L787 755 L787 739 L793 724 L795 708 Z"},{"id":"sd_city","n":"City Heights","x":882,"y":769,"w":2,"pop":4,"t":["urban-mid","commercial"],"note":"Markets fill the avenue with voices from half a dozen languages.","path":"M963 868 L968 852 L971 836 L977 820 L995 814 L1010 803 L1005 790 L1002 777 L1002 762 L995 750 L1004 740 L1012 730 L1018 718 L1003 716 L989 713 L974 711 L959 713 L944 706 L929 708 L915 704 L900 705 L885 700 L870 701 L855 699 L841 695 L826 694 L811 694 L796 692 L795 708 L793 724 L787 739 L787 755 L787 771 L780 786 L780 802 L794 807 L808 813 L822 818 L837 821 L850 828 L866 830 L879 836 L893 841 L907 848 L921 852 L935 858 L948 866 Z"},{"id":"sd_balboa","n":"Balboa Park","x":622,"y":812,"w":4,"pop":3,"t":["commercial"],"note":"Arcades and tiled domes look out over paths shaded by eucalyptus.","path":"M547 796 L555 810 L559 826 L569 839 L572 856 L581 869 L597 871 L612 872 L628 872 L643 873 L658 875 L674 872 L690 872 L705 874 L720 876 L725 862 L731 849 L720 838 L711 826 L697 818 L688 806 L676 796 L665 786 L653 776 L644 764 L634 752 L621 743 L611 732 L591 728 L582 741 L572 754 L567 770 L557 783 Z"},{"id":"sd_down","n":"Downtown","x":511,"y":864,"w":4,"pop":4,"t":["urban-mid","commercial","nightlife"],"note":"Streetcars ring their bells beneath the old Gaslamp façades.","path":"M581 869 L572 856 L569 839 L559 826 L555 810 L547 796 L532 796 L518 797 L504 798 L489 798 L475 800 L461 800 L446 803 L449 815 L458 825 L461 838 L469 848 L478 856 L486 866 L494 879 L503 892 L509 906 L521 914 L533 920 L545 926 L554 912 L561 896 L570 882 Z"},{"id":"sd_barrio","n":"Barrio Logan","x":616,"y":930,"w":2,"pop":2,"t":["urban-mid","industrial"],"note":"Painted pillars and neighbourhood workshops stand beside the bay.","path":"M581 869 L570 882 L561 896 L554 912 L545 926 L552 930 L563 941 L578 947 L589 956 L602 965 L617 970 L632 975 L648 976 L663 983 L677 977 L690 970 L704 965 L718 959 L736 965 L731 950 L731 935 L729 920 L724 906 L722 891 L720 876 L705 874 L690 872 L674 872 L658 875 L643 873 L628 872 L612 872 L597 871 Z"},{"id":"sd_south","n":"Southeastern San Diego","x":837,"y":892,"w":2,"pop":3,"t":["urban-mid","commercial"],"note":"Small business strips connect neighbourhoods on the rolling mesa.","path":"M731 849 L725 862 L720 876 L722 891 L724 906 L729 920 L731 935 L731 950 L736 965 L753 968 L768 975 L780 966 L794 961 L808 955 L820 946 L834 948 L845 956 L859 960 L872 963 L886 961 L898 956 L910 948 L923 945 L926 931 L931 917 L936 904 L939 890 L949 882 L961 876 L963 868 L948 866 L935 858 L921 852 L907 848 L893 841 L879 836 L866 830 L850 828 L837 821 L822 818 L808 813 L794 807 L780 802 L771 812 L760 820 L750 829 L740 839 Z"},{"id":"sd_ysidro","n":"San Ysidro","x":622,"y":1122,"w":2,"pop":4,"t":["urban-mid","commercial"],"note":"Morning light reaches the shop awnings at the southern edge of the city.","path":"M733 1044 L723 1053 L709 1055 L698 1063 L682 1062 L667 1059 L651 1058 L637 1062 L624 1069 L612 1077 L594 1073 L576 1068 L562 1073 L547 1079 L532 1082 L537 1097 L543 1113 L547 1129 L553 1144 L570 1148 L586 1154 L602 1161 L617 1162 L632 1165 L647 1166 L663 1168 L678 1164 L693 1168 L707 1170 L721 1167 L736 1168 L750 1168 L750 1152 L743 1137 L742 1122 L742 1106 L740 1090 L735 1075 L736 1059 Z"},{"id":"sd_otay","n":"Otay Mesa","x":861,"y":1090,"w":3,"pop":3,"t":["urban-mid","industrial"],"note":"On the southern mesa the horizon opens into long, low hills.","path":"M750 1168 L772 1168 L788 1163 L804 1165 L820 1160 L836 1159 L850 1161 L865 1162 L880 1159 L894 1163 L908 1161 L923 1161 L937 1158 L951 1151 L965 1148 L956 1137 L949 1125 L957 1113 L964 1099 L973 1088 L964 1076 L958 1063 L950 1050 L939 1041 L926 1034 L916 1024 L898 1029 L882 1038 L867 1032 L851 1028 L835 1025 L821 1031 L810 1042 L795 1047 L781 1044 L768 1042 L754 1040 L740 1040 L733 1044 L736 1059 L735 1075 L740 1090 L742 1106 L742 1122 L743 1137 L750 1152 Z"}].map(zone => {
     const parent = CA22.find(p => p.id === "ca_sd");
-    return {...zone, city:SD55, state:"California", country:"USA", lon:parent.lon, lat:parent.lat, get pw(){return sdFactions55();}};
+    return {...zone, city:SD55, state:"California", country:"USA", lon:parent.lon, lat:parent.lat, pl120:"ca_sd", get pw(){return sdFactions55();}};
 });
 for(const zone of SD_ZONES55){
     const pairs=zone.path.match(/-?\d+ -?\d+/g).map(s=>s.split(" ").map(Number));
@@ -21151,8 +21151,32 @@ for(const zone of SD_ZONES55){
     zone.geo={cx:zone.x,cy:zone.y,lx:zone.x,ly:zone.y,poly:pairs,bb:[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]};
 }
 SD_ZONES55.forEach(zone=>SD_BY55.set(zone.id,zone));
+/* v120 (in place): painted district cities. San Diego and every city the owner painted share the v55 code: PC120 lists them,
+   the map level "sd" draws the one in G.ui.pc120 (pcCur120), its zones live in SD_BY55 with their city. A new painted city = one PC120 row and its zones. */
+const FR_ZONES120 = [{"id":"fr_woodward","n":"Woodward Park","x":660,"y":451,"w":4,"pop":3,"t":["urban-rich","commercial"],"note":"Gated cul-de-sacs and golf greens climb to the bluffs over the San Joaquin River.","path":"M552 588 L547 586 L543 580 L531 578 L525 564 L515 564 L510 548 L506 542 L500 540 L493 540 L490 538 L488 529 L496 503 L496 472 L494 468 L489 466 L481 466 L478 463 L476 433 L470 427 L468 421 L469 414 L478 414 L472 410 L476 408 L496 404 L526 402 L526 380 L529 378 L543 370 L564 370 L599 340 L609 338 L614 339 L614 346 L629 358 L644 336 L660 336 L675 306 L713 306 L731 304 L732 306 L732 334 L747 348 L754 352 L746 395 L767 396 L768 397 L768 411 L767 412 L758 413 L758 440 L778 440 L778 427 L780 426 L804 426 L823 418 L824 405 L825 404 L849 404 L868 410 L870 436 L878 448 L868 471 L874 493 L849 512 L828 518 L828 546 L834 548 L830 554 L828 562 L820 570 L813 570 L809 564 L790 566 L782 560 L782 553 L780 550 L773 548 L769 556 L752 556 L741 564 L732 564 L730 567 L730 574 L728 576 L718 576 L712 572 L687 570 L684 568 L684 561 L673 548 L655 550 L634 546 L610 552 L608 557 L598 568 L588 568 L582 576 L572 578 L569 586 L552 588 Z"},{"id":"fr_bullard","n":"Bullard","x":369,"y":538,"w":3,"pop":3,"t":["urban-rich","commercial"],"note":"Old fig trees still shade the wide lawns and ranch houses of Fig Garden.","path":"M250 700 L220 696 L204 686 L191 682 L186 676 L186 673 L220 642 L226 627 L226 604 L216 594 L200 585 L219 564 L246 562 L254 548 L254 535 L240 526 L242 515 L234 503 L234 491 L236 488 L253 490 L276 478 L288 478 L288 463 L278 462 L276 461 L276 433 L278 432 L292 431 L292 421 L304 412 L304 403 L305 402 L333 402 L336 406 L338 423 L357 438 L406 438 L406 425 L408 424 L432 424 L452 412 L452 403 L453 402 L461 402 L462 403 L462 414 L468 416 L470 427 L476 433 L476 456 L478 465 L489 466 L494 468 L496 472 L496 503 L492 512 L494 516 L490 525 L488 536 L493 540 L500 540 L506 542 L512 553 L514 563 L519 566 L524 564 L528 568 L528 572 L531 578 L543 580 L546 586 L546 593 L540 596 L527 598 L524 602 L522 609 L519 612 L503 614 L498 616 L496 626 L498 637 L490 640 L478 642 L474 657 L465 666 L459 668 L440 668 L434 662 L420 662 L418 660 L418 641 L416 638 L394 638 L391 636 L378 638 L374 642 L372 650 L366 652 L353 652 L349 646 L322 646 L318 649 L316 660 L310 666 L305 668 L292 668 L288 670 L284 678 L270 682 L250 700 Z"},{"id":"fr_west","n":"West","x":163,"y":757,"w":2,"pop":3,"t":["urban-mid","rural-agri"],"note":"New tracts push out into the vineyards and packing sheds west of Highway 99.","path":"M240 894 L215 894 L191 882 L188 876 L187 844 L149 846 L148 865 L147 866 L119 866 L118 865 L118 825 L107 824 L106 823 L105 804 L84 804 L82 810 L76 811 L76 835 L70 837 L70 851 L68 852 L46 852 L44 851 L44 836 L26 836 L24 834 L20 792 L20 754 L21 752 L34 752 L36 754 L36 764 L49 764 L48 753 L72 730 L93 728 L94 727 L94 714 L69 714 L68 712 L68 675 L55 674 L54 673 L54 652 L35 652 L32 647 L37 644 L57 642 L58 631 L59 630 L76 630 L76 606 L78 604 L102 604 L102 539 L104 538 L122 538 L124 539 L124 550 L196 550 L196 510 L164 510 L162 508 L162 468 L147 468 L146 466 L146 444 L147 442 L192 442 L192 430 L205 426 L210 428 L210 473 L236 474 L238 475 L238 486 L232 493 L234 503 L242 515 L240 527 L254 535 L254 548 L246 562 L219 564 L200 585 L216 594 L226 604 L226 627 L220 642 L186 673 L186 676 L191 682 L204 686 L220 696 L230 726 L240 746 L240 753 L238 762 L246 784 L244 789 L246 808 L242 815 L244 819 L252 826 L252 832 L260 842 L258 855 L254 862 L254 871 L258 877 L258 882 L247 892 L240 894 Z"},{"id":"fr_hoover","n":"Hoover","x":640,"y":644,"w":2,"pop":4,"t":["urban-mid","commercial"],"note":"Apartment blocks and strip malls run along Blackstone and Cedar by the university.","path":"M581 758 L579 758 L550 730 L548 726 L548 708 L546 696 L536 696 L532 694 L517 696 L507 688 L489 686 L486 682 L484 671 L471 668 L468 664 L474 657 L476 644 L480 640 L490 640 L498 638 L496 626 L496 618 L500 614 L519 612 L522 610 L524 602 L527 598 L544 596 L548 586 L569 586 L570 581 L574 578 L582 576 L588 568 L598 568 L614 550 L623 550 L634 546 L655 550 L673 548 L684 561 L686 570 L712 572 L715 576 L724 576 L730 574 L730 567 L732 564 L741 564 L752 556 L770 556 L770 551 L773 548 L780 550 L782 553 L782 560 L787 562 L789 566 L808 564 L813 570 L820 570 L828 563 L830 554 L836 546 L912 546 L927 578 L951 578 L952 579 L952 588 L951 590 L942 590 L942 607 L940 608 L928 608 L928 618 L926 620 L914 620 L914 646 L912 648 L892 648 L892 671 L890 672 L866 673 L866 702 L840 712 L827 724 L807 736 L786 732 L760 738 L744 728 L728 728 L723 732 L713 732 L688 736 L676 728 L664 728 L654 734 L640 738 L628 732 L614 730 L599 738 L581 758 Z"},{"id":"fr_high","n":"Fresno High-Roeding","x":373,"y":772,"w":2,"pop":3,"t":["urban-mid","nightlife","commercial"],"note":"The Tower Theatre's neon lights a quarter of bars, record shops and old bungalows.","path":"M403 902 L394 896 L385 898 L369 892 L357 892 L336 900 L285 898 L271 888 L264 886 L258 881 L254 871 L254 862 L258 855 L260 842 L252 832 L252 826 L244 819 L242 815 L246 808 L244 789 L246 784 L238 762 L240 751 L236 737 L230 726 L222 701 L220 697 L222 696 L250 700 L270 682 L284 678 L290 668 L305 668 L310 666 L316 660 L318 652 L322 646 L349 646 L353 652 L366 652 L372 650 L374 642 L376 640 L391 636 L394 638 L416 638 L418 641 L419 662 L434 662 L439 668 L459 668 L468 664 L471 668 L481 670 L484 672 L486 682 L489 686 L507 688 L517 696 L532 694 L536 696 L545 696 L548 698 L548 726 L550 730 L578 759 L564 777 L558 790 L558 805 L560 820 L556 828 L554 851 L544 862 L540 871 L532 879 L532 885 L528 888 L515 890 L510 892 L485 892 L474 898 L412 896 L403 902 Z"},{"id":"fr_mclane","n":"McLane","x":748,"y":827,"w":2,"pop":4,"t":["urban-mid","airport","industrial"],"note":"Cargo jets come in low over the rooftops toward the airport on Clinton Avenue.","path":"M751 940 L745 936 L737 934 L718 914 L706 908 L686 910 L672 916 L669 920 L639 914 L633 910 L624 908 L622 905 L622 886 L618 882 L610 878 L601 880 L594 878 L588 872 L588 866 L581 862 L571 860 L565 864 L558 862 L552 854 L554 848 L556 828 L560 820 L558 805 L558 794 L560 787 L574 763 L581 758 L602 736 L610 732 L619 730 L644 738 L664 728 L671 728 L676 728 L690 736 L713 732 L723 732 L728 728 L744 728 L760 738 L786 732 L807 736 L827 724 L840 712 L865 704 L867 710 L876 710 L878 712 L878 728 L882 732 L882 771 L881 772 L858 772 L858 793 L907 794 L908 795 L906 817 L902 828 L904 837 L912 842 L908 868 L896 882 L890 896 L886 900 L868 908 L866 906 L866 889 L862 874 L859 872 L855 872 L852 868 L848 868 L842 874 L842 878 L842 903 L850 919 L849 922 L810 908 L793 908 L774 918 L751 940 Z"},{"id":"fr_down","n":"Downtown","x":565,"y":955,"w":2,"pop":2,"t":["urban-mid","commercial","industrial"],"note":"The courthouse, Chinatown and the rail yards meet under the old Security Bank tower.","path":"M555 1056 L546 1046 L538 1033 L537 1026 L525 1026 L516 1012 L502 1012 L490 1006 L482 994 L470 984 L456 952 L449 946 L446 946 L440 940 L425 932 L408 914 L404 904 L405 900 L412 896 L474 898 L485 892 L505 894 L515 890 L528 888 L532 886 L532 879 L540 871 L544 862 L550 856 L552 856 L560 862 L565 864 L573 860 L585 864 L590 875 L598 880 L610 878 L618 882 L622 886 L622 905 L624 908 L633 910 L639 914 L666 920 L670 922 L672 933 L678 947 L676 954 L662 984 L650 997 L650 1022 L648 1026 L645 1028 L608 1024 L591 1026 L588 1028 L576 1042 L555 1056 Z"},{"id":"fr_sw","n":"Southwest Fresno","x":430,"y":1104,"w":1,"pop":3,"t":["urban-poor","industrial"],"note":"Small churches and corner stores sit between the freeway, the rail line and the fields.","path":"M444 1266 L424 1246 L389 1232 L356 1234 L331 1228 L317 1218 L279 1218 L278 1217 L278 1160 L303 1146 L318 1146 L318 1131 L267 1128 L236 1134 L230 1132 L230 1106 L250 1082 L248 1047 L204 1046 L194 1021 L225 996 L248 995 L252 959 L228 936 L200 899 L192 884 L193 882 L215 894 L247 892 L257 882 L259 882 L271 888 L283 898 L293 900 L336 900 L357 892 L369 892 L379 896 L394 896 L399 898 L404 902 L408 914 L425 932 L440 940 L446 946 L449 946 L456 952 L470 985 L480 993 L493 1008 L502 1012 L516 1012 L525 1026 L538 1028 L546 1046 L554 1055 L552 1064 L554 1073 L568 1110 L562 1130 L562 1138 L556 1147 L554 1160 L554 1200 L553 1202 L534 1200 L502 1194 L482 1212 L482 1233 L480 1234 L462 1234 L460 1258 L444 1266 Z"},{"id":"fr_roose","n":"Roosevelt","x":777,"y":1074,"w":1,"pop":4,"t":["urban-poor","industrial","rural-agri"],"note":"Red paint marks the fences from Kings Canyon Road down to the packing houses.","path":"M717 1350 L714 1348 L700 1328 L678 1328 L676 1326 L676 1307 L700 1264 L687 1240 L667 1240 L664 1276 L662 1278 L644 1278 L639 1260 L610 1252 L609 1224 L572 1224 L570 1222 L578 1215 L563 1202 L554 1200 L554 1160 L556 1147 L562 1138 L562 1130 L568 1110 L554 1073 L552 1064 L554 1056 L576 1042 L591 1026 L608 1024 L645 1028 L648 1026 L650 1022 L650 997 L662 984 L676 954 L678 947 L672 933 L670 920 L672 916 L686 910 L696 908 L706 908 L711 910 L718 914 L737 934 L745 936 L751 940 L774 918 L793 908 L810 908 L849 922 L850 919 L842 903 L842 878 L842 874 L848 868 L852 868 L855 872 L859 872 L862 874 L866 889 L867 908 L888 898 L896 882 L908 870 L910 861 L912 842 L904 836 L902 830 L908 812 L908 799 L909 798 L910 799 L911 808 L918 808 L926 782 L928 780 L937 780 L938 782 L938 814 L943 818 L957 814 L968 833 L969 868 L998 868 L1006 886 L1008 882 L1010 884 L1024 927 L1028 947 L1022 968 L972 968 L970 1046 L962 1053 L985 1042 L996 1028 L998 1032 L1002 1056 L1020 1061 L1036 1102 L1072 1117 L1052 1128 L1052 1147 L1049 1156 L1012 1142 L953 1140 L944 1169 L942 1172 L924 1170 L922 1169 L922 1158 L884 1160 L874 1186 L853 1200 L808 1210 L808 1262 L820 1250 L855 1250 L856 1251 L856 1306 L840 1310 L809 1310 L790 1324 L762 1314 L730 1314 L717 1350 Z"}].map(zone => {
+    const parent = CA22.find(p => p.id === "ca_fr");
+    return {...zone, city:"Fresno", state:"California", country:"USA", lon:parent.lon, lat:parent.lat, pl120:"ca_fr", get pw(){return fac120("Fresno");}};
+});
+const PC120 = {
+    "San Diego":{img:"images/maps/san_diego.webp",w:1122,h:1402,place:"ca_sd",state:"California",zones:SD_ZONES55,first:"sd_down"},
+    "Fresno":{img:"images/maps/fresno.webp",w:1122,h:1402,place:"ca_fr",state:"California",zones:FR_ZONES120,first:"fr_down"}
+};
+const FAC120 = {};
+/* a painted city's street factions: the hub's three strongest gangs (as San Diego always had) */
+function fac120(city){return FAC120[city]||=(hubOf23(city)?.gangs||[]).map(g=>[gangFac23(g[0]),g[1]||1]).filter(([f])=>f&&FAC[f]?.kind==="gang").sort((a,b)=>b[1]-a[1]).filter(([f],i,rows)=>rows.findIndex(r=>r[0]===f)===i).slice(0,3);}
+for(const zone of FR_ZONES120){
+    const pairs=zone.path.match(/-?\d+ -?\d+/g).map(s=>s.split(" ").map(Number));
+    const xs=pairs.map(p=>p[0]),ys=pairs.map(p=>p[1]);
+    zone.geo={cx:zone.x,cy:zone.y,lx:zone.x,ly:zone.y,poly:pairs,bb:[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]};
+    SD_BY55.set(zone.id,zone);
+}
+/* a city name, a zone id or the city's old place id → the painted city, or "" */
+function pcCity120(x){if(!x)return "";if(PC120[x])return x;const z=SD_BY55.get(x);if(z)return z.city;for(const c in PC120)if(PC120[c].place===x)return c;return "";}
+function pcCur120(){const c=typeof G!=="undefined"&&G&&G.ui&&G.ui.pc120;return PC120[c]?c:SD55;}
+function pcZones120(){return Object.values(PC120).flatMap(p=>p.zones);}
+function pcAll120(){return Object.keys(PC120);}
 function districts55(city) {
-    return city === SD55 ? SD_ZONES55 : city === "Los Angeles" ? DISTRICTS.filter(d => GEO.dist[d.id]) : [];
+    return PC120[city] ? PC120[city].zones : city === "Los Angeles" ? DISTRICTS.filter(d => GEO.dist[d.id]) : [];
 }
 function mapArea55(id) { return !!GEO.dist[id] || SD_BY55.has(id); }
 function areaDistance55(a,b) {
@@ -21162,11 +21186,12 @@ function areaDistance55(a,b) {
 function cityOwn55(city) { return (G.own||[]).filter(o => unit28(o.dist).city===city); }
 function sdGeo55(id) {
     const zone=SD_BY55.get(id);
-    return zone ? {cont:"na",ctry:USA23,prov:"California",city:SD55,place:"ca_sd",ca:true,la:0,d:id,ll:[zone.lon,zone.lat]} : null;
+    return zone ? {cont:"na",ctry:USA23,prov:zone.state||"California",city:zone.city,place:zone.pl120,ca:true,la:0,d:id,ll:[zone.lon,zone.lat]} : null;
 }
-function enterSD55(id) {
+function enterSD55(id,city) {
     if(G.ui.tab!=="map") showTab("map");
-    G.ui.selState="California";G.ui.selCity21=SD55;G.ui.sdDistrict=SD_BY55.has(id)?id:"";
+    const C=pcCity120(id)||pcCity120(city)||pcCur120();G.ui.pc120=C;
+    G.ui.selState=PC120[C].state;G.ui.selCity21=C;G.ui.sdDistrict=SD_BY55.get(id)?.city===C?id:"";
     G.ui.dp47=1;
     setLevel("sd"); fold47();
     if(G.ui.sdDistrict) focusSD55(G.ui.sdDistrict);
@@ -21180,32 +21205,33 @@ function focusSD55(id) {
 }
 function selectSD55(id) {
     if(!SD_BY55.has(id))return;
+    if(SD_BY55.get(id).city!==pcCur120()||G.ui.level!=="sd")return enterSD55(id);
     G.ui.sdDistrict=id;G.ui.dp47=1;fold47();
     renderPanel();renderCrumbs();focusSD55(id);navPush23();drawSDPins55();
 }
 function sdPanel55() {
-    const d=SD_BY55.get(G.ui.sdDistrict), open=hubOpen23(SD55), own=cityOwn55(SD55);
+    const C=pcCur120(),P=PC120[C],d=SD_BY55.get(G.ui.sdDistrict), open=hubOpen23(C), own=cityOwn55(C);
     const list=d?own.filter(o=>o.dist===d.id):own;
-    const held=own.filter(o=>o.dist==="ca_sd");
+    const held=own.filter(o=>o.dist===P.place);
     const a=(key,label,klass="btn")=>'<button class="'+klass+'" data-sd-action="'+esc(key)+'">'+label+'</button>';
-    let body='<p>'+a(d?"city":"state",d?"‹ San Diego":"‹ California","lnk")+'</p>';
+    let body='<p>'+a(d?"city":"state",d?"‹ "+esc(C):"‹ "+esc(P.state),"lnk")+'</p>';
     if(d)body+='<p>'+esc(d.note)+'</p><p class="small">'+[esc(WEALTH[d.w])+" wealth",...d.t.filter(t=>!t.startsWith("urban-")).map(esc)].join(" · ")+'</p>';
     if(!open){
         body+= '<p class="pill lock">First contact required</p> '+a("contact","First contact");
     }else{
-        const leader=crown43c(SD55);
-        body+='<div class="kv"><span>City Crown</span><div>'+a(leader?"leader":"appoint",leader?esc(short22(leader)):"Appoint a leader","lnk")+'</div><span>Standing</span><div>'+num(standOf("c:"+SD55))+' / 100</div></div>';
-        if(leader&&!d)body+=a("delegate","Monthly staff assignments · "+(G.v55?.delegate?"on":"off"))+ii("Your City Crown can assign qualified, idle employees already on payroll to open property seats each month.");
-        const month=G.v55?.reports?.[0];
+        const leader=crown43c(C);
+        body+='<div class="kv"><span>City Crown</span><div>'+a(leader?"leader":"appoint",leader?esc(short22(leader)):"Appoint a leader","lnk")+'</div><span>Standing</span><div>'+num(standOf("c:"+C))+' / 100</div></div>';
+        if(leader&&!d)body+=a("delegate","Monthly staff assignments · "+(state55(C)?.delegate?"on":"off"))+ii("Your City Crown can assign qualified, idle employees already on payroll to open property seats each month.");
+        const month=state55(C)?.reports?.[0];
         body+='<p>'+a("ledger","Property result · "+(month?money(month.net):"pending"))+' '+a("flow","The Flow")+'</p>';
         if(!d){
-            const campaign=CQ29.find(q=>q.c===SD55);
+            const campaign=CQ29.find(q=>q.c===C);
             if(campaign){const steps=cqSteps29(campaign);body+='<details><summary>Conquest · '+steps.filter(step=>step[2]).length+' / '+steps.length+'</summary>'+steps.map(([icon,name,done,hint])=>'<p class="small">'+(done?'✓ ':'○ ')+esc(name)+' · '+esc(hint)+'</p>').join("")+'</details>';}
         }
         if(d){
             const localCrews=crewsIn24(d.id);
             body+='<div class="kv"><span>Bone 17 influence</span><div>'+ctrl(d.id)+'% '+ii("Campaign control compares your district power with the city factions.")+'</div><span>Street crews</span><div>'+localCrews.length+'</div><span>Open corners</span><div>'+freeCorners24(d)+'</div></div>';
-            if(houses25().some(o=>unit28(o.dist).city===SD55))body+=a("crew","Assign a street crew");
+            if(houses25().some(o=>unit28(o.dist).city===C))body+=a("crew","Assign a street crew");
             body+='<details><summary>Build here</summary><div class="grid">'+
                 SPECS.filter(s=>specFits(s,d)[0] && freeSlots(d,s.k)>0 && specCost(s,d)!=null).map(s=>a("build|"+s.id,s.ic+" "+esc(s.n)+" · "+money(specCost(s,d)),"btn")).join("")+'</div></details>';
         }
@@ -21214,17 +21240,18 @@ function sdPanel55() {
         body+='<details'+(d&&list.length?' open':'')+'><summary>Properties · '+list.length+'</summary>'+list.map(o=>a("file|"+o.id,(o.ic||"")+" "+esc(nm29(o)))).join(" ")+'</details>';
         if(!d&&held.length)body+='<p class="small">'+held.length+' citywide '+(held.length===1?"property":"properties")+' from the earlier city map.</p>';
     }
-    if(!d)body+=rulers23((hubOf23(SD55)?.gangs||[]).map(g=>({n:g[0],p:g[1]||1,m:g[1]||1,t:g[2]?"Club":"Gang"})),"City factions");
-    if(!d)body+='<details><summary>Districts · '+SD_ZONES55.length+'</summary>'+SD_ZONES55.map(z=>a("district|"+z.id,esc(z.n),"lnk")).join(" · ")+'</details>';
+    if(!d)body+=rulers23((hubOf23(C)?.gangs||[]).map(g=>({n:g[0],p:g[1]||1,m:g[1]||1,t:g[2]?"Club":"Gang"})),"City factions");
+    if(!d)body+='<details><summary>Districts · '+P.zones.length+'</summary>'+P.zones.map(z=>a("district|"+z.id,esc(z.n),"lnk")).join(" · ")+'</details>';
     body+=fold53("filt","🗺️ Filters",null,FINFO53,boxes28(),0);
-    shell23(d?esc(d.n):SD55,body);
+    shell23(d?esc(d.n):esc(C),body);
     oval47();
 }
 function sdGeometry55() {
     const s=$("#map2");
-    s.setAttribute("viewBox","0 0 1122 1402");
-    s.innerHTML='<image href="images/maps/san_diego.webp" x="0" y="0" width="1122" height="1402"/>'+
-        SD_ZONES55.map(d=>'<path class="sd-zone55" role="button" tabindex="0" aria-label="'+esc(d.n)+'" data-zone55="'+d.id+'" d="'+d.path+'"><title>'+esc(d.n)+'</title></path>').join("")+'<g id="sdPins55"></g>';
+    const P=PC120[pcCur120()];
+    s.setAttribute("viewBox","0 0 "+P.w+" "+P.h);s.dataset.pc120=pcCur120();
+    s.innerHTML='<image href="'+P.img+'" x="0" y="0" width="'+P.w+'" height="'+P.h+'"/>'+
+        P.zones.map(d=>'<path class="sd-zone55" role="button" tabindex="0" aria-label="'+esc(d.n)+'" data-zone55="'+d.id+'" d="'+d.path+'"><title>'+esc(d.n)+'</title></path>').join("")+'<g id="sdPins55"></g>';
     drawSDPins55();
 }
 function drawSDPins55() {
@@ -21233,19 +21260,19 @@ function drawSDPins55() {
     const filters=F28(), [items,routes]=data28(), html=[], groups=new Map(), seen=new Set();
     $$("#map2 path[data-zone55]").forEach(p=>p.classList.toggle("selected55",p.dataset.zone55===G.ui.sdDistrict));
     if(filters.heat.on&&!filters.prob.on){
-        for(const z of SD_ZONES55){
+        for(const z of PC120[pcCur120()].zones){
             const heat=G.heat[z.id]||0;
             if(heat>=15)html.push('<path pointer-events="none" fill="#9d332a" opacity="'+Math.min(.6,heat/140)+'" d="'+z.path+'"/>');
         }
     }
     for(const route of routes){
-        if(!route.xy||route.ua.city!==SD55||route.ub.city!==SD55||!lvis28(route,filters))continue;
+        const C=pcCur120();if(!route.xy||route.ua.city!==C||route.ub.city!==C||!lvis28(route,filters))continue;
         const path="M"+route.xy[0].join(" ")+" L"+route.xy[1].join(" ");
         html.push('<path class="sd-link55" d="'+path+'"><title>'+esc(route.n)+'</title></path>');
     }
     for(const item of items){
         const z=SD_BY55.get(item.u.d);
-        if(!z||!vis28(item,filters)||seen.has(item.id))continue;
+        if(!z||z.city!==pcCur120()||!vis28(item,filters)||seen.has(item.id))continue;
         seen.add(item.id);
         if(item.id.startsWith("b:")&&z.id!==G.ui.sdDistrict){
             if(!groups.has(z.id))groups.set(z.id,[]);
@@ -21262,60 +21289,67 @@ function drawSDPins55() {
     }
     group.innerHTML=html.join("");
 }
-function runCity55(action,arg,dist) {
+function runCity55(action,arg,dist,city) {
+    const SD55=pcCity120(dist)||pcCity120(city)||pcCur120();
     if(!hubOpen23(SD55))return;
     if(action==="crew"&&SD_BY55.has(dist))crewOpen25(dist);
-    if(action==="flow"){G.ui.f37=G.ui.f37||{};G.ui.f37.flow={cont:"na",st:"California",city:SD55};manage("ops","The Flow");}
-    if(action==="delegate"&&crown43c(SD55)){const v=state55();v.delegate=!v.delegate;renderPanel();save();}
-    if(action==="ledger")ledgerSD55();
+    if(action==="flow"){G.ui.f37=G.ui.f37||{};G.ui.f37.flow={cont:"na",st:PC120[SD55].state,city:SD55};manage("ops","The Flow");}
+    if(action==="delegate"&&crown43c(SD55)){const v=state55(SD55);v.delegate=!v.delegate;renderPanel();save();}
+    if(action==="ledger")ledgerSD55(SD55);
     if(action==="leader"&&crown43c(SD55))prof24(crown43c(SD55));
-    if(action==="appoint")appointment55();
+    if(action==="appoint")appointment55(SD55);
     if(action==="staff"&&cityOwn55(SD55).some(o=>o.id===arg))afPop43c("b:"+arg);
     if(action==="file"&&cityOwn55(SD55).some(o=>o.id===arg))openLocation(arg);
-    if(action==="build"&&SD_BY55.has(dist)){
+    if(action==="build"&&SD_BY55.get(dist)?.city===SD55){
         const zone=SD_BY55.get(dist),spec=SPECS.find(s=>s.id===arg);
         if(spec&&specFits(spec,zone)[0]&&freeSlots(zone,spec.k)>0)buy35(arg,dist);
         else toast("This site is no longer available.");
     }
 }
 CMDS.city55=runCity55;
-function sdAction55(key) {
-    const [action,arg]=key.split("|");
+function sdAction55(key,city) {
+    const [action,arg]=key.split("|"),C=pcCity120(city)||pcCur120();
     if(action==="district")return selectSD55(arg);
-    if(action==="city")return enterSD55();
+    if(action==="city")return enterSD55("",C);
     if(action==="state"||action==="contact"){
-        G.ui.selState="California";G.ui.selCity21=SD55;G.ui.dp47=1;setLevel("state");fold47();return;
+        G.ui.selState=PC120[C].state;G.ui.selCity21=C;G.ui.dp47=1;setLevel("state");fold47();return;
     }
-    if(MAPWIN){post(window.opener,{gg:"cmd",c:"city55",a:[action,arg,G.ui.sdDistrict]});toast("Opened on the management screen.");}
-    else runCity55(action,arg,G.ui.sdDistrict);
+    if(MAPWIN){post(window.opener,{gg:"cmd",c:"city55",a:[action,arg,G.ui.sdDistrict,C]});toast("Opened on the management screen.");}
+    else runCity55(action,arg,G.ui.sdDistrict,C);
 }
 document.addEventListener("click",e=>{
     if(DR54.mv&&performance.now()-DR54.t<400)return;
     const link=e.target.closest?.("[data-sd-action],[data-zone55],[data-sd-person],[data-sd-atlas]");
     if(!link)return;
-    if(link.hasAttribute("data-sd-atlas"))enterSD55();
+    if(link.hasAttribute("data-sd-atlas"))enterSD55("",link.dataset.sdAtlas||pcCur120());
     else if(link.dataset.zone55)selectSD55(link.dataset.zone55);
     else if(link.dataset.sdPerson){if(MAPWIN)post(window.opener,{gg:"cmd",c:"prof26",a:[link.dataset.sdPerson]});else prof24(link.dataset.sdPerson);}
     else sdAction55(link.dataset.sdAction);
 });
 document.addEventListener("keydown",e=>{const z=e.target.closest?.("path[data-zone55]");if(z&&["Enter"," "].includes(e.key)){e.preventDefault();selectSD55(z.dataset.zone55);}});
-function appointment55(){
-    const m=pop37("👑","City Crown · San Diego","Choose who represents the city.",lzSel43c("data-c55",SD55,crown43c(SD55),"crew")+' <button class="btn gold" id="appoint55">Appoint</button>');
+function appointment55(SD55){
+    SD55=pcCity120(SD55)||pcCur120();
+    const m=pop37("👑","City Crown · "+SD55,"Choose who represents the city.",lzSel43c("data-c55",SD55,crown43c(SD55),"crew")+' <button class="btn gold" id="appoint55">Appoint</button>');
     const sel=m.querySelector("[data-c55]");lzFill43c(sel);
     m.querySelector("#appoint55").onclick=()=>{do43c("crown",SD55,sel.value);m.classList.remove("on");renderPanel();};
 }
-function ledgerSD55(){
-    const reports=G.v55?.reports||[];
+function ledgerSD55(city){
+    city=pcCity120(city)||pcCur120();
+    const reports=state55(city)?.reports||[];
     const rows=reports.map(r=>[fmtDate(r.day-1,1),money(r.rev),money(r.cost),money(r.net),r.filled]);
-    pop37("📒","San Diego · property ledger","Posted building revenue and base upkeep. Staffing records count confirmed placements.",
+    pop37("📒",city+" · property ledger","Posted building revenue and base upkeep. Staffing records count confirmed placements.",
         rows.length?T(["Month ending","Revenue","Upkeep","Property result","Seats filled"],rows):"<p>The first local statement closes on the first of the month.</p>");
 }
-function state55(){
-    return G.v55;
+function state55(city){
+    if(!G.v55)return G.v55;
+    if(!city||city===SD55)return G.v55;
+    const pc=G.v55.pc120||(G.v55.pc120={});
+    return pc[city]||(pc[city]={reports:[],filled:0,rev:0,cost:0,delegate:false});
 }
-function monthSD55(day){
+function monthSD55(day,SD55){
+    SD55=SD55||"San Diego";
     if(!hubOpen23(SD55))return null;
-    const v=state55();
+    const v=state55(SD55);
     if(v.reports[0]?.day===day)return v.reports[0];
     const entry={day,rev:v.rev,cost:v.cost,net:v.rev-v.cost,filled:v.filled};
     v.reports.unshift(entry);v.reports.length=Math.min(24,v.reports.length);
@@ -21621,7 +21655,7 @@ prjWindow=stack32(prjWindow,id=>"pj:"+id);
 
 /* ---------- grouping: continent › state › city ---------- */
 function where59a(P){const CN=Object.fromEntries(CONTS29);
-	if(P.kind==="district")return ["na",CN.na,"California","Los Angeles"];
+	if(P.kind==="district")return ["na",CN.na,P.state||"California",P.city||"Los Angeles"];
 	if(P.kind==="city")return ["na",CN.na,P.state,P.n];
 	return [P.cont,CN[P.cont]||P.cont,P.country||"—",P.n];}
 function ui59a(){const u=G.ui.pj59a=G.ui.pj59a||{show:"all",g:"all",z:"all",d:"",fo:{"na":1,"na|California":1,"na|California|Los Angeles":1},hide:{}};u.fo=u.fo||{};u.hide=u.hide||{};return u;}
@@ -21646,7 +21680,7 @@ function card59a(p,P){dress59a(p,P);const K=PKBY[p.kind],GR=PGRP[p.g],Z=PSIZE[p.
 	return `<div class="pc59a g-${p.g}${big?" sheen":""}${myQ?" mine":""}${lk.length?" lk":""}" data-pc59a="${esc(p.id)}">
 	<div class="bn59a" style="--gc:${GC59A[p.g]}"><span>${GR[0]} ${esc(GR[1].toUpperCase())} · ${esc(K.lab.split(" (")[0])}</span><em>${K.ic}</em></div>
 	<div class="tt59a"><b data-pj59a="${esc(p.id)}">${esc(p.name)}</b><span class="sz59a" style="--zc:${Z.col}">${Z.lab}</span>${ii(K.what)}</div>
-	<div class="pl59a">📍 ${esc(p.pn)}${P&&P.kind==="district"?", Los Angeles":P&&P.state?", "+esc(P.state):P&&P.country?", "+esc(P.country):""}</div>
+	<div class="pl59a">📍 ${esc(p.pn)}${P&&P.kind==="district"?", "+esc(P.city||"Los Angeles"):P&&P.state?", "+esc(P.state):P&&P.country?", "+esc(P.country):""}</div>
 	${p.site?`<div class="st59a">✦ SPECIAL SITE · ${esc(p.site)}</div>`:""}
 	<div class="lo59a"><h6>${esc(p.lore[0])}</h6><i>${esc(p.lore[1])}</i></div>
 	<div class="or59a">👤 <b>${esc(p.org.n)}</b> · ${esc(p.org.title)}</div>
@@ -23743,7 +23777,7 @@ function link76(text,self){const h=esc(text);try{const X=idx76();if(!X.re)return
 		if(v[0]==="o")return `<a class="lk76 o" data-o34="${esc(v[1])}">${m}</a>`;return `<a class="lk76 pl" data-pl76="${v[0]}:${esc(v[1])}" title="Show on the map">📍${m}</a>`;});}catch(e){return h;}}
 function goPl76(k){const [a,b]=String(k).split(/:(.*)/s);try{$("#modal").classList.remove("on");}catch(e){}
 	try{if(a==="d")return showOnMap(b);const st=a==="c"?b.split("|")[1]:b,city=a==="c"?b.split("|")[0]:"";if(MAPWIN&&!window.PAR75)return;
-		if(city==="Los Angeles")return go23("city");if(city==="San Diego")return go23("sd:");go23("state:"+st);}catch(e){console.warn("v76 place",e);}}
+		if(city==="Los Angeles")return go23("city");if(PC120[city])return go23("sd:"+PC120[city].place);go23("state:"+st);}catch(e){console.warn("v76 place",e);}}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-pl76]");if(t){e.preventDefault();e.stopPropagation();goPl76(t.dataset.pl76);return;}
 	const b=e.target.closest&&e.target.closest("[data-bg76]");if(b){e.preventDefault();e.stopPropagation();bgPop76(b.dataset.bg76);}});
 /* ---------- the popup behind the small 📜 on every person page ---------- */
@@ -27918,7 +27952,7 @@ function scope89(fn){return function(){if(M89.d++===0){M89.c.clear();M89.g++;}tr
 function memo89(name,fn,copy){return function(){if(!M89.d)return fn.apply(this,arguments);let k=name;for(let i=0;i<arguments.length;i++){const a=arguments[i];k+="|"+(a&&typeof a==="object"?(a.c||a.id||a.n||JSON.stringify(a)):a);}
 	if(M89.c.has(k)){const v=M89.c.get(k);return copy?copy(v):v;}const v=fn.apply(this,arguments);M89.c.set(k,v);return copy?copy(v):v;};}
 /* control rows and cover lists are arrays callers may sort or extend: each caller gets its own copy */
-const cpRows89=v=>Array.isArray(v)?v.map(r=>r&&typeof r==="object"?Object.assign({},r):r):v, cpList89=v=>Array.isArray(v)?v.slice():v;
+const cpRows89=v=>Array.isArray(v)?v.map(r=>Array.isArray(r)?r.slice():r&&typeof r==="object"?Object.assign({},r):r):v, cpList89=v=>Array.isArray(v)?v.slice():v;
 control=memo89("ctl",control,cpRows89);
 facPower=memo89("fp",facPower);
 b17Power=memo89("bp",b17Power);
@@ -28020,22 +28054,22 @@ const _sf90=specFits;specFits=function(S,d){if(S&&S.k==="safe"&&d&&d.oc90)return
 /* --- 1. the place table --- */
 const URB90=["urban-poor","urban-mid","urban-rich"];
 let PL90=null,PL90k="";
-function PLACE90(){const k=REGIONS.length+"|"+CA22.length+"|"+SD_ZONES55.length;if(PL90&&PL90k===k)return PL90;PL90k=k;const out=[],cq=new Set(CQ29.map(q=>q.c));
+function PLACE90(){const k=REGIONS.length+"|"+CA22.length+"|"+pcZones120().length;if(PL90&&PL90k===k)return PL90;PL90k=k;const out=[],cq=new Set(CQ29.map(q=>q.c));
 	DISTRICTS.filter(d=>GEO.dist[d.id]).forEach(d=>out.push({id:d.id,n:d.n,lv:"district",cont:"na",ctry:USA23,prov:"California",city:"Los Angeles",kind:"district"}));
-	SD_ZONES55.forEach(z=>out.push({id:z.id,n:z.n,lv:"district",cont:"na",ctry:USA23,prov:"California",city:SD55,kind:"district"}));
+	pcZones120().forEach(z=>out.push({id:z.id,n:z.n,lv:"district",cont:"na",ctry:USA23,prov:z.state||"California",city:z.city,kind:"district"}));
 	allPlaces23().forEach(r=>{if(r.lon==null)return;const u=unit28(r.id),isC=r.oc90||r.ca22||cq.has(r.n)||(r.t||[]).some(t=>URB90.includes(t));
-		out.push({id:r.id,n:r.n,lv:isC?"city":"region",cont:u.cont,ctry:u.ctry,prov:u.prov,city:u.city,kind:u.city===SD55?"district":isC?"open":"region",oc:!!r.oc90});});
+		out.push({id:r.id,n:r.n,lv:isC?"city":"region",cont:u.cont,ctry:u.ctry,prov:u.prov,city:u.city,kind:PC120[u.city]?"district":isC?"open":"region",oc:!!r.oc90});});
 	return PL90=out;}
 let PI90=null;
 function place90(id){const L=PLACE90();if(!PI90||PI90.L!==L){PI90=new Map(L.map(p=>[p.id,p]));PI90.L=L;}return PI90.get(id)||null;}
 /* the cities: a district city has many units, an open city one */
 function cities90(){const L=PLACE90();if(cities90.c&&cities90.L===L)return cities90.c;const M=new Map();
-	L.forEach(p=>{if(p.lv==="region")return;if(p.city===SD55&&p.lv==="city")return;let C=M.get(p.city);if(!C)M.set(p.city,C={n:p.city,cont:p.cont,ctry:p.ctry,prov:p.prov,kind:p.city==="Los Angeles"||p.city===SD55?"district":"open",units:[]});C.units.push(p.id);});
+	L.forEach(p=>{if(p.lv==="region")return;if(PC120[p.city]&&p.lv==="city")return;let C=M.get(p.city);if(!C)M.set(p.city,C={n:p.city,cont:p.cont,ctry:p.ctry,prov:p.prov,kind:p.city==="Los Angeles"||PC120[p.city]?"district":"open",units:[]});C.units.push(p.id);});
 	CQ29.forEach(q=>{const C=M.get(q.c);if(C)C.q=q;});cities90.L=L;return cities90.c=M;}
 function city90(n){return cities90().get(n)||null;}
 function districtsOf(city){const C=city90(city);return C?C.units.slice():[];}
 function cityOf90(id){if(!id)return "";if(GEO.dist[id])return "Los Angeles";const p=place90(id);return p?p.city:(unit28(id).city||"");}
-function open90(city){const C=city90(city);if(!C)return false;if(city==="Los Angeles")return true;if(city===SD55)return hubOpen23(SD55);if(C.ctry===USA23)return hubOf23(city)?hubOpen23(city):stateOpen(C.prov||"California");return !!contState(C.cont).open;}
+function open90(city){const C=city90(city);if(!C)return false;if(city==="Los Angeles")return true;if(PC120[city])return hubOpen23(city);if(C.ctry===USA23)return hubOf23(city)?hubOpen23(city):stateOpen(C.prov||"California");return !!contState(C.cont).open;}
 /* the open city opens like its city: a US hub by first-contact talks, abroad with the continent's connections */
 const _po90=plOpen29;plOpen29=function(u){try{const r=plm28().get(u.d);if(r&&r.oc90)return open90(r.n);}catch(e){}return _po90.apply(this,arguments);};
 /* --- 3. officials with stable ids --- */
@@ -28045,7 +28079,7 @@ function slug90(s){return String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLo
 function seatList90(){const out=[],have=new Set(W2.bribes.map(b=>b.scope)),ab=[];cities90().forEach((C,n)=>{if(C.kind==="open"&&C.ctry!==USA23)ab.push({c:n,cont:C.cont});});
 	ab.forEach(q=>{const s="c:"+q.c;if(have.has(s))return;have.add(s);const P=allPlaces23().find(r=>unit28(r.id).city===q.c),t=new Set(P?P.t:[]);out.push({scope:s,place:q.c,cont:q.cont,abroad:1,roles:SR90.city.concat(t.has("port")||t.has("coast")?SR90.port:[]).concat(t.has("airport")||(P&&P.pop>=4)?SR90.air:[])});});
 	if(!have.has("c:"+OC23.city))out.push({scope:"c:"+OC23.city,place:OC23.city,cont:"na",roles:SR90.city.concat(SR90.port,SR90.air)});
-	SD_ZONES55.forEach(z=>{const s="d:"+z.id;if(!have.has(s))out.push({scope:s,place:z.n,cont:"na",roles:SR90.dist});});
+	pcZones120().forEach(z=>{const s="d:"+z.id;if(!have.has(s))out.push({scope:s,place:z.n,cont:"na",roles:SR90.dist});});
 	return out;}
 function seats90(){const add=[],used=new Set(W2.bribes.map(b=>b.n));seatList90().forEach(S=>{const r=rng(G.seed+"|p90|"+S.scope),pool=S.abroad?(ABROAD_N[S.cont]||[FIRST,LAST]):[FIRST,LAST],sl=slug90(S.scope);
 	S.roles.forEach(([role,n])=>{const R=BROLES.find(x=>x.id===role);if(!R)return;for(let i=0;i<n;i++)add.push({id:"p90_"+sl+"_"+role+"_"+i,role,cat:R.cat,t:S.abroad&&TX90[role]?TX90[role]:R.t,rk:R.rk,scope:S.scope,place:S.place,
@@ -28055,16 +28089,16 @@ const _gb90=genBribes;genBribes=function(){const r=_gb90.apply(this,arguments);t
 try{if(W2.bribes.length&&!W2.bribes.some(b=>b.v90))seats90();}catch(e){}
 const _bn90=bribeNeed;bribeNeed=function(b){const w=_bn90.apply(this,arguments);if(!b||!b.v90)return w;
 	if(b.scope.startsWith("c:")){const C=city90(b.scope.slice(2));if(C&&C.ctry!==USA23&&!contState(C.cont).open&&!w.includes("connections on that continent"))w.push("connections on that continent");}
-	if(b.scope.startsWith("d:sd_")&&!hubOpen23(SD55))w.push("San Diego opened (first-contact talks)");return w;};
+	{const pc=b.scope.startsWith("d:")?pcCity120(b.scope.slice(2)):"";if(pc&&!hubOpen23(pc))w.push(pc+" opened (first-contact talks)");}return w;};
 /* cover: the paid people of the unit, its city and its state */
 const _cov90=coverOf;coverOf=memo89("cov90",function(dist){if(!dist||GEO.dist[dist])return _cov90.apply(this,arguments);const p=place90(dist);if(!p)return _cov90.apply(this,arguments);
-	const sc=new Set(["d:"+dist,"c:"+p.city]);if(p.ctry===USA23&&p.prov)sc.add("s:"+p.prov);if(p.city===SD55)sc.add("c:"+SD55);return [...sc].reduce((o,k)=>o.concat(scB97(k).filter(b=>onPay(b.id))),[]).sort((a,b)=>bIx97().ix.get(a.id)-bIx97().ix.get(b.id));},cpList89);
+	const sc=new Set(["d:"+dist,"c:"+p.city]);if(p.ctry===USA23&&p.prov)sc.add("s:"+p.prov);return [...sc].reduce((o,k)=>o.concat(scB97(k).filter(b=>onPay(b.id))),[]).sort((a,b)=>bIx97().ix.get(a.id)-bIx97().ix.get(b.id));},cpList89);
 /* --- 4. heat in every unit --- */
 function heatBase90(p){const t=new Set(p.t||[]);return clamp(Math.round(10+(p.pop||2)*4-(p.w||2)*2+(t.has("urban-poor")?8:0)+(t.has("border")?6:0)+(t.has("port")?4:0)),V90.heatMin,V90.heatMax);}
-function heatInit90(){G.heat=G.heat||{};allPlaces23().forEach(r=>{if(G.heat[r.id]==null)G.heat[r.id]=heatBase90(r);});SD_ZONES55.forEach(z=>{if(G.heat[z.id]==null)G.heat[z.id]=20;});}
+function heatInit90(){G.heat=G.heat||{};allPlaces23().forEach(r=>{if(G.heat[r.id]==null)G.heat[r.id]=heatBase90(r);});pcZones120().forEach(z=>{if(G.heat[z.id]==null)G.heat[z.id]=20;});}
 function heat90Daily(){heatInit90();allPlaces23().forEach(r=>{const b=heatBase90(r),h=G.heat[r.id];G.heat[r.id]=clamp(h+(b-h)*V90.drift,0,100);});
 	const paid=new Map();payB97().forEach(b=>{if(b.L)paid.set(b.scope,(paid.get(b.scope)||0)+b.L);});if(!paid.size)return;
-	SD_ZONES55.concat(allPlaces23()).forEach(r=>{const p=place90(r.id);if(!p)return;const lp=Math.min(80,(paid.get("d:"+r.id)||0)+(paid.get("c:"+p.city)||0)+(p.ctry===USA23&&p.prov?paid.get("s:"+p.prov)||0:0)+(p.city===SD55&&p.lv!=="district"?0:0));
+	pcZones120().concat(allPlaces23()).forEach(r=>{const p=place90(r.id);if(!p)return;const lp=Math.min(80,(paid.get("d:"+r.id)||0)+(paid.get("c:"+p.city)||0)+(p.ctry===USA23&&p.prov?paid.get("s:"+p.prov)||0:0));
 		if(lp)G.heat[r.id]=Math.max(0,G.heat[r.id]*(1-lp/100*.08));});}
 /* --- 4. a crackdown per city (Los Angeles keeps v14's) --- */
 function v90Fix(){G.v90=G.v90||{};const V=G.v90;V.cd=V.cd||{};V.seq=V.seq||0;V.log=V.log||[];return V;}
@@ -28136,12 +28170,12 @@ function cityPop90(n){const C=city90(n);if(!C)return;const q=C.q,op=open90(n),U=
 	const foot=`<button class="buy g" data-c90="map" ${U.length?"":"disabled"}>🗺️ ON THE MAP</button>${op&&C.kind==="open"?`<button class="buy g" data-c90="build">🏗️ BUILD HERE</button>`:""}<button class="btn gold" data-c90="pay">💼 OFFICIALS</button>${q?`<button class="btn gold" data-c90="cq">🏴 CONQUEST</button>`:""}`;
 	pop62("city90",{ic:C.kind==="district"?"🏙️":"🌆",kick:"THE CITY PAGE",title:n,body,foot,w:1180,cls:"cy90"});
 	$$("#modal [data-c90]").forEach(b=>b.onclick=()=>{const k=b.dataset.c90;$("#modal").classList.remove("on");
-		if(k==="map"||k==="build"){if(n==="Los Angeles"){go23("city");return;}if(n===SD55){try{enterSD55();}catch(e){}return;}const r=allPlaces23().find(x=>x.id===U[0]);if(!r)return;const g=placeGeo23(r);
+		if(k==="map"||k==="build"){if(n==="Los Angeles"){go23("city");return;}if(PC120[n]){try{enterSD55("",n);}catch(e){}return;}const r=allPlaces23().find(x=>x.id===U[0]);if(!r)return;const g=placeGeo23(r);
 			if(C.ctry===USA23&&!r.ca22&&!r.oc90){G.ui.selState=g.p;setLevel("state");return;}G.ui.selCont=C.cont;G.ui.selCtry23=g.c;G.ui.selProv23=g.p;G.ui.selPlace23=r.id;setLevel("prov");try{renderPanel();}catch(e){}}
 		else if(k==="pay")manage("fin","Bribes & Law");else if(k==="cq"){G.ui.cq26=n;manage("missions","Conquest · "+CQC29[C.cont]);}});}
 /* a click on an open city's dot opens its page; the wheel out closes it */
 function cityAt90(t){if(!t||!t.closest)return "";const e=t.closest("#map2 [data-pid], #map2 .ct21[data-city]");if(!e||e.classList.contains("lock"))return "";
-	if(e.dataset.pid){const p=place90(e.dataset.pid);return p&&p.kind==="open"?p.city:"";}const c=e.dataset.city;if(!c||c==="Los Angeles"||c===SD55)return "";return city90(c)&&open90(c)?c:"";}
+	if(e.dataset.pid){const p=place90(e.dataset.pid);return p&&p.kind==="open"?p.city:"";}const c=e.dataset.city;if(!c||c==="Los Angeles"||PC120[c])return "";return city90(c)&&open90(c)?c:"";}
 function glow90(){const s=$("#map2");if(!s||G.ui.level==="city"||G.ui.level==="sd")return;s.querySelectorAll(".gl90").forEach(x=>x.remove());const seen=new Set();
 	s.querySelectorAll("[data-pid], .ct21[data-city]").forEach(e=>{const c=cityAt90(e);if(!c||seen.has(e))return;seen.add(e);let b;try{b=e.getBBox();}catch(x){return;}if(!b||!b.width)return;
 		const g=document.createElementNS(NS,"circle"),r=Math.max(b.width,b.height)*V90.glowR/2;g.setAttribute("cx",b.x+b.width/2);g.setAttribute("cy",b.y+b.height/2);g.setAttribute("r",r.toFixed(2));
@@ -28151,7 +28185,7 @@ function init90(){const box=$("#mapbox");if(!box||init90.d)return;init90.d=1;
 	box.addEventListener("click",e=>{const L=lockOf90(e.target);if(L&&L[1]){setTimeout(()=>{try{gapSeal90(e.clientX,e.clientY,L[0],L[1]);}catch(x){}},0);return;}
 		const c=cityAt90(e.target);if(c)setTimeout(()=>{if(!MAPWIN)cityPop90(c);},0);},true);
 	document.addEventListener("wheel",e=>{if(e.deltaY>0&&G&&G.ui.tab==="map"&&$("#modal.on .cy90")){$("#modal").classList.remove("on");}},{capture:true,passive:true});}
-const _nS90=newState;newState=function(){const S=_nS90.apply(this,arguments);try{S.v90={cd:{},seq:0,log:[]};S.heat=S.heat||{};allPlaces23().forEach(r=>{if(S.heat[r.id]==null)S.heat[r.id]=heatBase90(r);});SD_ZONES55.forEach(z=>{if(S.heat[z.id]==null)S.heat[z.id]=20;});}catch(e){}return S;};
+const _nS90=newState;newState=function(){const S=_nS90.apply(this,arguments);try{S.v90={cd:{},seq:0,log:[]};S.heat=S.heat||{};allPlaces23().forEach(r=>{if(S.heat[r.id]==null)S.heat[r.id]=heatBase90(r);});pcZones120().forEach(z=>{if(S.heat[z.id]==null)S.heat[z.id]=20;});}catch(e){}return S;};
 const _up90=upgrade;upgrade=function(){const r=_up90.apply(this,arguments);try{v90Fix();heatInit90();}catch(e){console.warn("v90 upgrade",e);}return r;};
 try{if(typeof G!=="undefined"&&G){v90Fix();heatInit90();}}catch(e){}
 setTimeout(()=>{try{init90();}catch(e){}},0);
@@ -29998,7 +30032,7 @@ function pinTip95(x){return (x.T.raid?"🗡️ Raid":"💎 Heist")+": "+x.T.n+" 
 	Object.entries(by).forEach(([d,L])=>{const D=GEO.dist[d];L.forEach((x,i)=>{const cx=D.cx-r*3-i*r*4,cy=D.cy-r*3,k=el("g",{class:"pn95"+(x.T.raid?" rd":"")+(x.p.st==="chase"?" ch":""),"data-pn95":x.T.id},g);
 		el("circle",{cx,cy,r:r*1.9},k);const t=el("text",{x:cx,y:cy+r*.62,"font-size":r*1.75,"text-anchor":"middle"},k);t.textContent=x.p.st==="chase"?"🚨":x.T.raid?"🗡️":"📍";el("title",{},k).textContent=pinTip95(x);
 		k.addEventListener("click",e=>{e.stopPropagation();plan95(x.T.id);});});});}catch(e){console.warn("v95 pins",e);}};}
-function at95(c){if(c==="Los Angeles"||c===SD55)return {ctry:"United States of America",prov:"California"};const P=PLACE90().find(x=>x.lv==="city"&&x.n===c);return P||{};}
+function at95(c){if(c==="Los Angeles"||PC120[c])return {ctry:"United States of America",prov:"California"};const P=PLACE90().find(x=>x.lv==="city"&&x.n===c);return P||{};}
 function anchor95(s,c){const L=G.ui.level,A=at95(c),q=x=>{try{return s.querySelector(x);}catch(e){return null;}},cs=x=>String(x).replace(/"/g,'\\"');
 	if(L==="usa")return A.ctry==="United States of America"&&A.prov?q('.us[data-s="'+cs(A.prov)+'"]'):null;if(L==="world")return A.ctry?q('.w21[data-n="'+cs(A.ctry)+'"]'):null;if(L==="cont")return A.ctry?q('.c21[data-n="'+cs(A.ctry)+'"]'):null;
 	return q('.ct21[data-city="'+cs(c)+'"]')||[...s.querySelectorAll("[data-pid]")].find(e=>{const p=place90(e.dataset.pid);return p&&p.city===c;})||null;}
@@ -31167,7 +31201,7 @@ function crumbs104(){const u=G.ui,l=u.level,out=[["🌍 World",0]];if(l==="world
 	const k=u.selCont||"na";out.push([CNAME21[k]||k,1]);if(l==="cont")return out;
 	if(l==="ctry"||l==="prov"){out.push([u.selCtry23||"—",2]);if(l==="prov"&&u.selProv23)out.push([u.selProv23,3]);return out;}
 	out.push(["United States",2]);if(l==="usa")return out;out.push([u.selState||"California",3]);if(l==="state")return out;
-	if(l==="sd"){out.push(["San Diego",4]);return out;}if(l==="city"){out.push(["Los Angeles",4]);const d=u.sel&&DISTRICTS.find(x=>x.id===u.sel);if(d)out.push([d.n,5]);}return out;}
+	if(l==="sd"){out.push([pcCur120(),4]);const d=SD_BY55.get(u.sdDistrict);if(d&&d.city===pcCur120())out.push([d.n,5]);return out;}if(l==="city"){out.push(["Los Angeles",4]);const d=u.sel&&DISTRICTS.find(x=>x.id===u.sel);if(d)out.push([d.n,5]);}return out;}
 function crumb104(){if(!G||!G.ui)return;const host=$("#oval47")||(MAPWIN?$("#mapbox"):null);if(!host)return;let b=$("#bc104");if(b&&b.parentNode!==host){host.appendChild(b);b.classList.toggle("mw104",host.id==="mapbox");}
 	if(!b){b=document.createElement("div");b.id="bc104";host.appendChild(b);
 		b.addEventListener("click",e=>{const x=e.target.closest("[data-bc104]");if(!x)return;e.stopPropagation();try{ladGo53(+x.dataset.bc104);}catch(er){console.warn("v104",er);}});
@@ -34376,7 +34410,7 @@ function fill118(){const sd=G&&G.seed;if(WF118&&WF118.s===sd)return WF118;if(fil
 		const port=units.some(u=>{const p=findPlace(u);return p&&(p.t||[]).some(t=>t==="port"||t==="coast");});
 		const st=u=>{const S=streets91(u);return S[Math.floor(r()*S.length)];},unitOf=()=>units[Math.floor(r()*units.length)]||units[0];
 		/* locals: Los Angeles 3 in every district; the other cities up to their number */
-		LOC118="raw";const L0=locals91(city);LOC118="";const ex=[];let k=L0.length;const mk=u=>{let J=JOB91[Math.floor(r()*JOB91.length)];if(J[2]==="port"&&!port)J=JOB91[1];const g=r()<.5?"m":"f",nm=un118(nr(),ctry,cont,g,used),jb=J[1].split("|");
+		LOC118="raw";const L0=locals91(city);LOC118="";const ex=[];let k=L0.length;const mk=(u,B)=>{let J=B?B[Math.floor(r()*B.length)]:JOB91[Math.floor(r()*JOB91.length)];if(J[2]==="port"&&!port)J=JOB91[1];const g=r()<.5?"m":"f",nm=un118(nr(),ctry,cont,g,used),jb=J[1].split("|");
 			ex.push({id:"l91_"+slug+"_"+(k++),n:nm.n,city,unit:u,street:st(u),ic:J[0],job:nm.g==="f"&&jb[1]?jb[1]:jb[0],kind:J[2],rk:J[3],g:nm.g,f:(J[2]==="street"||J[2]==="port")&&C.q&&FAC[C.q.syn]?C.q.syn:(city==="Los Angeles"&&J[2]==="street"?"eme":null),e:nm.e,knows:"",age:24+Math.floor(r()*48),seed:Math.floor(r()*1e6),x118:1});};
 		if(city==="Los Angeles")units.forEach(u=>{let n=L0.filter(x=>x.unit===u).length;while(n++<V118.lcLA)mk(u);});
 		else{const T=C.kind==="district"?V118.lcUS:us?V118.lcUS:V118.lcAb;for(let i=L0.length;i<T;i++)mk(unitOf());}
@@ -34398,6 +34432,8 @@ function fill118(){const sd=G&&G.seed;if(WF118&&WF118.s===sd)return WF118;if(fil
 				alias:pick(r,FIRST)+" "+pick(r,LAST),pp:"P"+Math.floor(1e7+r()*9e7),bio:pick(r,BIO46[k]),tough:Math.floor(r()*20),x118:1});}
 		if(us)for(let i=laws.filter(fromC).length;i<V118.law[sz];i++){const nm=un118(nr(),ctry,cont,null,used),s=Math.min(5,1+Math.floor(Math.pow(r(),1.35)*5)),last=nm.n.split(" ").slice(-1)[0],ret=Math.round(1500*Math.pow(s,1.8)/100)*100,spk=Object.keys(LSP42);
 			O.law.push({id:"lw118_"+(li++),n:nm.n,st:s,sp:spk[Math.floor(r()*spk.length)],firm:pick(r,[`${last} & Partners`,`The Law Office of ${nm.n}`,`${last} Defense Group`]),from:city,ret,bonus:ret*3,win:clamp(30+s*10+Math.round((r()-.5)*12),20,92),cn:"",cnw:"",yrs:3+Math.floor(r()*30),x118:1});}
+		/* v120 (in place): a district city has someone of the street in every district (the lively check); last, so nothing above moves */
+		if(C.kind==="district"){const B=JOB91.filter(j=>j[2]==="street"&&j[3]!=="street"),la=city==="Los Angeles";units.forEach(u=>{if(la&&((typeof W!=="undefined"&&W&&W.people||[]).some(p=>p.dist===u)||L0.concat(ex).some(x=>x.unit===u&&x.kind==="street")))return;if(!L0.concat(ex).some(x=>x.unit===u&&x.kind==="street"&&x.rk!=="street"))mk(u,B);});}
 	});}catch(e){console.warn("v118 fill",e);}finally{fill118.busy=0;}
 	return (WF118=O);}
 /* the old pools grow by appending (ids are new, the old ones never move) */
@@ -34418,7 +34454,7 @@ function wf118(city){return (fill118().wf[city])||[];}
 /* ---------- the Registry: every pool in one list (rows are made from the save and the seed, never stored) ---------- */
 function v118Fix(g){g=g||G;if(!g)return {};const V=g.v118=g.v118||{};V.met=V.met||{};V.log=V.log||[];V.seq=V.seq||0;return V;}
 function log118(t){const V=v118Fix();V.log.push({d:Math.floor(G.t),t});if(V.log.length>200)V.log.splice(0,V.log.length-200);}
-function cityOfScope118(s){const [k,v]=String(s||"").split(":");if(k==="c")return v;if(k==="d"){if(DISTRICTS.some(d=>d.id===v))return "Los Angeles";if(/^sd_/.test(v))return "San Diego";try{return cityOf90(v)||"";}catch(e){return "";}}return "";}
+function cityOfScope118(s){const [k,v]=String(s||"").split(":");if(k==="c")return v;if(k==="d"){if(DISTRICTS.some(d=>d.id===v))return "Los Angeles";if(pcCity120(v))return pcCity120(v);try{return cityOf90(v)||"";}catch(e){return "";}}return "";}
 let RG118=null,BUILD118=0;
 function reg118(){if(!G)return null;const day=Math.floor(G.t),k=G.seed+"|"+day+"|"+G.crew.length+"|"+Object.keys(G.fam22.p).length+"|"+((G.pool22&&G.pool22.list)||[]).length+"|"+W2.bribes.length+"|"+W.people.length;
 	if(RG118&&RG118.k===k)return RG118;if(BUILD118)return RG118;BUILD118=1;
@@ -34684,7 +34720,7 @@ function newP118b(B,rk,r,used,city,dist){const key=lad118b(B)[rk][0],A=AGE118B[k
 let T118B=null,VER118B=0;
 function synCities118b(){const M={};try{cities90().forEach((C,c)=>{if(C.q&&C.q.syn)(M[C.q.syn]=M[C.q.syn]||[]).push(c);});}catch(e){}return M;}
 /* a set or a chapter sits in a real place: its LA district, a San Diego zone, or the open city's own unit, on one of its real streets (v91) */
-function where118b(city,dist,key){let L=[];try{L=districtsOf(city)||[];}catch(e){}if(!dist&&L.length){const P=L.map(id=>DISTRICTS.find(x=>x.id===id)||(typeof SD_ZONES55!=="undefined"&&SD_ZONES55.find(x=>x.id===id))||{id,t:[]}),
+function where118b(city,dist,key){let L=[];try{L=districtsOf(city)||[];}catch(e){}if(!dist&&L.length){const P=L.map(id=>DISTRICTS.find(x=>x.id===id)||(typeof SD_BY55!=="undefined"&&SD_BY55.get(id))||{id,t:[]}),
 	rough=P.filter(x=>(x.t||[]).some(t=>/poor|industrial|port/.test(t))),Q=rough.length?rough:P;dist=Q[Math.floor(h118("wh118b|"+key+"|"+city)*Q.length)].id;}
 	const unit=dist||L[0]||"";let st="";try{const S=streets91(unit);st=S.length?S[Math.floor(h118("st118b|"+key+"|"+city)*S.length)]:"";}catch(e){}
 	return {dist:dist||"",st:st||SIDE118B[Math.floor(h118("side|"+key+"|"+city)*SIDE118B.length)]};}
@@ -35335,6 +35371,38 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){const c=document.ge
 try{TUTOR["main|The person's file"]="Every person has a file: 📜 the background in eight sentences, 🧠 the character in six (from the real skills and traits) and 👤 the looks in four (read from the portrait itself). The three parts sit under each other in one box; ⬇ CHARACTER INFO at the top right downloads them as a text file. Hover a name: for people we know you get the full card, for strangers only what is said. A face people remember (very tall, ink on the face, scars, red hair) adds risk on a job unless the crew is disguised. Our people dress up as they rise. In a gang's tree, 🖋️ READ THE INK names one more of a set once we know a face in it.";}catch(e){}
 try{TUTOR["main|Place focus"]="Every place has a focus: one main (💊 dealing, ⚓ sea, ✈️ air, 🛂 border, ⚗️ labs, 🏭 warehouses, 🌾 farms, 💰 laundering) and up to two side focuses. The main gives +25% and a side +10% on the matching buildings [PROPOSED], and opens room for them. You see it on the city page and the district panel.";}catch(e){}
 /* ===== end v119 ===== */
+</script>
+<script>
+/* v120 — painted district cities (the owner's posters, Session 65). The v55 San Diego code now serves every city in PC120
+   (in place: the v55 block and every place that read San Diego by name); Fresno is the first new one, 9 districts traced from the
+   owner's poster with tools/measure_city.py. Here: the real streets of a painted city's districts and their focus. */
+const V120={streets:8};
+/* the real streets of Fresno, eight a district (streets91 gives a painted district these instead of the made-up English list) */
+const ST120={
+	fr_woodward:["Friant Road","Nees Avenue","Herndon Avenue","Champlain Drive","Fort Washington Road","Audubon Drive","Perrin Avenue","Woodward Park Drive"],
+	fr_bullard:["Bullard Avenue","Palm Avenue","Van Ness Boulevard","Fig Garden Drive","Shaw Avenue","West Avenue","Barstow Avenue","Gettysburg Avenue"],
+	fr_west:["Shields Avenue","Marks Avenue","Brawley Avenue","Dakota Avenue","Grantland Avenue","Polk Avenue","Hughes Avenue","Golden State Boulevard"],
+	fr_hoover:["Blackstone Avenue","Cedar Avenue","Ashlan Avenue","First Street","Fresno Street","Bullard Avenue East","Sierra Avenue","Millbrook Avenue"],
+	fr_high:["Olive Avenue","Wishon Avenue","Belmont Avenue","Fruit Avenue","McKinley Avenue","Weber Avenue","Roeding Park Drive","Blackstone at Olive"],
+	fr_mclane:["Clinton Avenue","Chestnut Avenue","Peach Avenue","Maple Avenue","Willow Avenue","Clovis Avenue","Airways Boulevard","Shields Avenue East"],
+	fr_down:["Fulton Street","Van Ness Avenue","Tulare Street","Mariposa Street","Kern Street","F Street","Broadway","Ventura Street"],
+	fr_sw:["California Avenue","Elm Avenue","Church Avenue","Jensen Avenue","Martin Luther King Jr. Boulevard","Kearney Boulevard","Fresno Street South","Annadale Avenue"],
+	fr_roose:["Kings Canyon Road","Butler Avenue","Orange Avenue","Fowler Avenue","Hamilton Avenue","Belmont Avenue East","Cedar Avenue South","Recreation Avenue"]
+};
+{const _st=streets91;streets91=function(unit){if(ST120[unit])return ST120[unit].slice(0,Math.min(V91.streets,V120.streets));return _st.apply(this,arguments);};}
+/* each Fresno district's focus (FOCD119 rows; the city is farm | wh) */
+Object.assign(FOCD119,{fr_woodward:"wash",fr_bullard:"wash|deal",fr_west:"farm|wh",fr_hoover:"deal",fr_high:"deal|wash",fr_mclane:"air|wh",fr_down:"deal|wash",fr_sw:"wh|deal",fr_roose:"deal|lab"});
+/* projects: every district of an open painted city is a project place, like an LA district (the city's own row stays) */
+{const _p=prjPlaces0;prjPlaces0=function(){const L=_p.apply(this,arguments);try{pcAll120().forEach(c=>{if(!hubOpen23(c))return;PC120[c].zones.forEach(z=>{if(L.some(x=>x.key==="d:"+z.id))return;
+	L.push({key:"d:"+z.id,n:z.n,kind:"district",w:z.w,pop:z.pop,t:z.t,slots:2+(z.pop>=3?1:0)+(z.w>=3?1:0)+(z.t.includes("commercial")||z.t.includes("industrial")?1:0),stand:"d:"+z.id,dist:z.id,city:c,state:z.state});});});}catch(e){console.warn("v120 projects",e);}return L;};}
+/* estates: every district of a painted city has its listings (the city row keeps the first district) */
+let PE120=null;
+{const _e=places52;places52=function(){const base=_e.apply(this,arguments);if(PE120&&PE120.b===base)return PE120;const out=base.slice();
+	pcZones120().forEach(z=>{if(out.some(p=>p.dist===z.id))return;const t=new Set(z.t||[]);out.push({key:"pc:"+z.id,dist:z.id,n:z.n,city:z.city,ctry:"USA",cont:"na",la:0,w:clamp(z.w||2,1,5),
+		coast:t.has("coast")||t.has("port"),city2:["commercial","nightlife","urban-rich"].some(x=>t.has(x)),ranch:t.has("rural-agri"),areas:[z.n],nms:null});});
+	out.b=base;return PE120=out;};}
+TUTOR["main|Painted cities"]="Some cities have their own painted map, like Los Angeles: San Diego and Fresno so far. Open the city on the state map (OPEN THE CITY MAP) once the first-contact talks are done. Click a district to see who holds it, build in it and send a street crew. Officials, jobs, heat, projects and estates work per district there, just as in Los Angeles. Buildings bought before a city had its map stay citywide.";
+
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */

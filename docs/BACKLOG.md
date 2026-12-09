@@ -128,6 +128,7 @@ For a new chat: one list per piece of the game, newest last. Details by version 
 ## Places
 - v89: `docs/GENERATION.md` — what to generate when a continent, a country or US state, or a city and its districts opens; sizes; the place engine.
 - v90: the place engine — one place table, district cities and open cities, a place to build in every conquest city, 357 officials with stable ids, heat / cover / crackdowns / contracts / heists / projects / estates in every city, the glowing city and its city page, the gap seal on a locked place; `place.js` lists the gaps (must say 0).
+- v120: painted district cities — v55's San Diego level draws any city from `PC120`; Fresno's nine districts from the owner's poster, every district linked (officials, heat, streets, projects, estates, someone of the street, a focus); `place.js` checks each district link by link.
 - v90: golden rule 18 holds the opening template; every new chat starts with the reminder (with or without districts?).
 
 ## Golden rules added in these versions
@@ -170,3 +171,4 @@ One test per version in `tools/tests/` (`v63` … `v105`), plus the battery, `du
 - v119: `v119.js` (33 checks, also `H=1294`): focus, Fresno's farm slots, Montreal, the lab bonus, the city page, the file's one box (three parts under each other) and their counts, one view, no &amp;, the CHARACTER INFO download, 📜 on the person page, the hover cards known and unknown, faces on jobs and the disguise, clothes by rank, READ THE INK, the old save, the map window; `text119.js` (every person in the Registry: counts, repeats, tokens, colons, emoji, stat lines, articles, one age, he / she); `place.js` now also checks the focus and writes `docs/PLACES.md` through `tools/places_md.py`.
 - v117: `v117.js` (also `H=1294`): named items, GO on every kind, the desk, the pause, the report classes, the new alerts, the map window, the old save.
 - v116: `v116.js` (also `H=1294`): the new code gives the same pages as the old on all 135 pages; `dup.js` 0, `reach.js` 2 (kept for tests).
+- v120: `v120.js` (41 checks, also `H=1294`): the registry, Fresno's painted level and nine districts, a building, officials, locals, projects, estates, heat, the city page, switching cities, favourites, the ladder, the map window, the old save; `place.js` walks every district of every district city.

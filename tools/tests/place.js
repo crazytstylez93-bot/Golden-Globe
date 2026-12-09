@@ -24,13 +24,30 @@ const r=await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)
 		let F=null;try{F=typeof focus119==="function"?focus119(n):null;}catch(e){}if(typeof focus119==="function"&&!F)g.push("no focus (v119, golden rule 23)");
 		const pl=(()=>{try{const x=PLACE90().find(z=>z.city===n||z.n===n)||{};return {cont:x.cont||"",ctry:x.ctry||"",prov:x.prov||""};}catch(e){return {};}})();
 		rows.push([n,C.kind,C.units.length,g,F?{m:F.m,s:F.s||[],src:F.src}:null,pl,!!C.q]);if(g.length)gaps.push(n+": "+g.join("; "));});
+	/* v120: every district of a district city, link by link (the lively check of GENERATION.md: someone of the street with a background, a free slot,
+	   an official, a job, a street; and its heat, project, estate, focus and outline) */
+	const PJ=prjPlaces0(),ES=places52();let nd=0;
+	M.forEach((C,n)=>{if(C.kind!=="district")return;C.units.forEach(u=>{nd++;const g=[],P=findPlace(u);if(!P){gaps.push(n+" › "+u+": no place");return;}
+		const LL=locals91(n),wp=n==="Los Angeles"&&(W.people||[]).find(p=>p.dist===u),boss=wp||LL.find(l=>l.unit===u&&l.kind==="street"&&l.rk!=="street")||(n==="Los Angeles"&&LL.find(l=>l.unit===u&&l.kind==="street"));
+		if(!boss)g.push("nobody of the street");else{let bg="";try{bg=wp?bg76(boss.n):bg91(boss);}catch(e){}if(!bg||String(bg).length<80)g.push("the street boss has no background");}
+		if(!SPECS.some(s=>specFits(s,P)[0]&&freeSlots(P,s.k)>0))g.push("no free building slot");
+		if(!W2.bribes.some(b=>b.scope==="d:"+u))g.push("no district official");
+		if(!streets91(u).length)g.push("no street names");
+		if(G.heat[u]==null)g.push("no heat");
+		if(!PJ.some(x=>x.dist===u))g.push("no project place");
+		if(!ES.some(x=>x.dist===u))g.push("no estate place");
+		if(!focus119(u))g.push("no focus");
+		if(n==="Los Angeles"?!GEO.dist[u]:!(SD_BY55.get(u)&&SD_BY55.get(u).path&&SD_BY55.get(u).city===n))g.push("no outline on the city map");
+		if(n!=="Los Angeles"){const k0=(G.own||[]).length;try{quiet13(()=>buyBuilding("apt",u));}catch(e){}const o=(G.own||[])[k0];if(o){o.ready=0;if(!away90().some(([c,U])=>c===n&&U.includes(u)))g.push("no jobs come here");}else{const S=SPECS.find(s=>specFits(s,P)[0]&&freeSlots(P,s.k)>0);if(S){quiet13(()=>buyBuilding(S.id,u));const o2=(G.own||[])[k0];if(o2){o2.ready=0;if(!away90().some(([c,U])=>c===n&&U.includes(u)))g.push("no jobs come here");}else g.push("nothing can be bought here");}}}
+		if(g.length)gaps.push(n+" › "+(P.n||u)+": "+g.join("; "));});});
+	rows.push(["__districts",nd]);
 	/* a safe house in an open city abroad and the conquest step */
 	try{const q=CQ29.find(z=>z.c==="Chicago"),id=districtsOf("Chicago")[0],n0=(G.own||[]).length;quiet13(()=>buyBuilding("apt",id));const o=(G.own||[])[n0];if(!o)gaps.push("Chicago: a safe house cannot be bought");else{o.ready=0;try{cqIx89.c=null;}catch(e){}if(!cqSteps29(q)[2][2])gaps.push("Chicago: the house step does not see the safe house");}}catch(e){gaps.push("buy: "+e.message);}
 	const R2=[];try{(typeof REGIONS!=="undefined"?REGIONS:[]).forEach(x=>{if(!M.get(x.city||x.n)&&!rows.some(r=>r[0]===(x.city||x.n))){let F=null;try{F=focus119(x.id);}catch(e){}R2.push([x.n,x.cont||"",x.country||x.ctry||"",F?{m:F.m,s:F.s||[]}:null]);}});}catch(e){}
 	const geo=(GEO21.countries||[]).map(c=>[c.n,c.c]);const us={};Object.entries(CITY21||{}).forEach(([st,L])=>L.forEach(c=>{us[c[0]]=[c[2],c[1],st];}));
-	return {geo,us,rows,R2,gaps,n:rows.length,open:rows.filter(x=>x[1]==="open").length,dist:rows.filter(x=>x[1]==="district").map(x=>x[0]+" "+x[2]).join(", ")};});
-if(process.env.OUT)require('fs').writeFileSync(process.env.OUT,JSON.stringify({rows:r.rows,regions:r.R2,geo:r.geo,us:r.us}));
+	return {geo,us,rows,R2,gaps,n:rows.filter(x=>x[0]!=="__districts").length,open:rows.filter(x=>x[1]==="open").length,dist:rows.filter(x=>x[1]==="district").map(x=>x[0]+" "+x[2]).join(", ")};});
+if(process.env.OUT)require('fs').writeFileSync(process.env.OUT,JSON.stringify({rows:r.rows.filter(x=>x[0]!=="__districts"),regions:r.R2,geo:r.geo,us:r.us}));
 r.gaps.forEach(g=>console.log("GAP  "+g));
-console.log("cities "+r.n+" ("+r.open+" open; district cities: "+r.dist+")");
+console.log("cities "+r.n+" ("+r.open+" open; district cities: "+r.dist+"; "+((r.rows.find(x=>x[0]==="__districts")||[])[1]||0)+" districts checked link by link)");
 console.log("gaps "+r.gaps.length+(errs.length?" · page errors: "+errs.slice(0,3).join(" | "):""));
 await b.close();process.exit(r.gaps.length||errs.length?1:0);})();

@@ -91,7 +91,7 @@ This is everything LA has. Without the place engine (see below) a second city co
 |---|---|---|---|
 | C1 | The city rows: dot, hub, conquest, build place, demand | ✍ | `CITY21` → `HUBS` → `CQ29` → build row → `cityDemand` |
 | C2 | **8–24 districts**, each with an id, name, tags, wealth, population, the powers that hold it (`pw`: faction, level, leader) and a one-line note | ✍ | `DISTRICTS`-shaped rows |
-| C3 | The district outlines: either a painting in `images/maps/` measured with `tools/measure_districts.py`, or drawn paths like San Diego's | ✍ | `MEASURED` / zone paths |
+| C3 | The district outlines: either a painting in `images/maps/` measured with `tools/measure_districts.py`, or drawn paths like San Diego's; since v120 the owner's city posters traced with `tools/measure_city.py` (a config of seeds per district and the city's outline) | ✍ | `MEASURED` / zone paths / `PC120[city].zones` |
 | C4 | Street names, area keys and lore spots (for jobs, missions, news) | ✍ | `STREETS`, `AREA_KEYS`, `LORE.spots` |
 | C5 | The rival buildings and rival people (leaders with ranks, six-sentence backgrounds) | ⚙ once C2 exists | `genWorld`, `W.people`, `bg76` |
 | C6 | District officials: council member, patrol, detective, sergeant, bartenders, concierges | 🔧 | `genBribes` `d:` seats (LA only today) |
@@ -99,10 +99,12 @@ This is everything LA has. Without the place engine (see below) a second city co
 | C8 | Projects per district and estate listings | 🔧 | `prjPlaces0`, `places52` |
 | C9 | Local recruits with a home district; drugs per district | ✍ / 🔧 | `PRE25[].home`, `distDrugs24` |
 | C10 | Jobs, heists, crackdowns, police cars, the district card, threats to HQs | 🔧 | the 182 LA-only loops |
-| C11 | The map level: zoom in, panel, pins, labels, both windows (golden rule 13) | 🔧 | copy of v55's `"sd"` level today |
+| C11 | The map level: zoom in, panel, pins, labels, both windows (golden rule 13) | ⚙ since v120 | one `PC120` row: v55's `"sd"` level draws any painted city |
 | C12 | City Crown, commander, capo bonus, city plans, guards, standing | ⚙ | work for any city name |
 | C13 | Families, a parish, a church for Sunday Mass (if it is a family city) | ✍ | `PZ46B`-style homes, parish data |
 | C14 | Opening beat: first-contact talks, the first corner, a front page | ⚙ / ✍ | `talkStart23`, `STORY` |
+
+**Since v120 (Session 65):** a painted city needs only data — one `PC120` row (picture, size, old place id, state, zones, the first district), its zones (C2 + C3), eight streets a district in `ST120` (C4) and its `FOCD119` rows; officials, heat, projects, estates and someone of the street in every district then follow by themselves, and `tools/tests/place.js` checks each district link by link (must say gaps 0).
 
 **Lively check for a city:** each district has at least one rival leader with a background, a free building slot, an official to buy, a job on the board and a street name in the news.
 
