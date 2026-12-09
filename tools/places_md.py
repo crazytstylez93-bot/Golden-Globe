@@ -5,7 +5,7 @@ Run:  cd tools/tests && OUT=/tmp/places.json node place.js && python3 ../places_
 (tools/world_plan.py) that is not in the game yet. Every region of the game is taken in by a real city."""
 import json,sys,os
 sys.path.insert(0,os.path.dirname(__file__))
-from world_plan import WORLD,REGION_CITY
+from world_plan import WORLD,REGION_CITY,POLAR
 d=json.load(open(sys.argv[1]))
 FK={"deal":"💊 Dealing hub","sea":"⚓ Sea connect","air":"✈️ Air connect","border":"🛂 Border","lab":"⚗️ Labs","wh":"🏭 Warehouses","farm":"🌾 Farms","wash":"💰 Laundering"}
 IC=lambda k:FK[k].split(" ")[0]
@@ -48,7 +48,9 @@ for c in ["na","sa","eu","af","as","oc"]:
         out.append(f"| {st} | {n} | {co} | {lat:.2f}, {lon:.2f} | {FK[m2]} | {sides(s2)} | {', '.join(takes.get(n,[])) or '—'} | {why} |")
     have={x[0] for x in L}|({"United States of America"} if c=="na" else set())
     rest=sorted(x for x in geo.get(c,[]) if x not in have)
-    out+=["",f"*No city planned (small, or outside the trade for now):* {', '.join(rest).rstrip('.')}.",""]
+    rest=[x for x in rest if x not in POLAR]
+    out+=["",(f"*NOT PLANNED YET — every country needs a hub:* {', '.join(rest).rstrip('.')}." if rest else f"*Every country of {CN[c]} has its hub city.*"),""]
+out+=["*No cities (polar, nobody lives there):* "+", ".join(POLAR)+".",""]
 extra=[r[0] for r in d["rows"] if r[5].get("ctry")!="United States of America" and r[0] not in planned]
 if extra:out+=["## In the game but not in the plan","",", ".join(extra),""]
 out+=["## How to finish a 🔲 city","","1. Read `docs/GENERATION.md` (the city checklist) and golden rule 18.",
