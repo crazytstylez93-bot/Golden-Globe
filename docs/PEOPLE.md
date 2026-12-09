@@ -130,3 +130,39 @@ The Registry (idea 1) makes the missing people from the seed, lazily per city: n
 | The jobs of 5.4 | each city, by the job tag table | 1–4 each | inside men for every heist type |
 
 **Total:** about 4,250 people today → about 12,000–15,000 people in the world. They are all made from the seed, so only the people we meet are stored.
+
+## 7. The plan in three parts (owner, Session 62: "this should be three parts from everything we asked")
+
+*The owner's go on the world fill came with one addition: every cartel, US gang and motor club gets its own full hierarchy, made with people down to the lowest rank. People move up when someone above is killed, taken or jailed, and outsiders fill the bottom. A person we do not know shows as ??, and the tree is found out bit by bit. The rank ladders are the owner's three pictures.*
+
+### Part 1 — v118: the people engine and the world fill
+1. **The Registry:** every pool in one list, plus one name book for the world (no more repeats).
+2. **Job tags:** about 40 jobs, each with what the person is there for; every old job list maps into them.
+3. **One draw:** guests, rewards ("a new name", a contact), introductions, quests and suitors draw from the Registry by tag and place.
+4. **Profiles fill themselves:** face, origin, six sentences, traits and family for anyone new.
+5. **Who knows who:** 2–4 ties each (friend, enemy, family, work), each with a hover of four sentences: how they know each other, since when, what happened between them, and why the opinion is what it is. Done for everyone who exists.
+6. **The world fill:**
+   - locals: 3 in each LA district, 24 in each US city, 18 abroad;
+   - professionals, specialists and lawyers in every city;
+   - the missing jobs (inside men, prison guards, dealers, agents, dock workers, pilots, bankers, surgeons, chemists, editors, arms dealers, celebrities).
+
+### Part 2 — v118b: the hierarchies
+1. **Ladders:**
+   - **cartel:** Jefe · Lugarteniente (regional) · Jefe de plaza · Célula commander · Sicario · Halcón · Mula · Contador / lavador · Afiliados;
+   - **gang**, by set (clique): Shot caller / OG · Lieutenant / coordinator · Soldier · Baby gangster · Associate / hang-around;
+   - **motor club**, by chapter: Founder · President · Vice President · Sergeant at Arms · Road Captain · Secretary · Treasurer · Enforcer · Tail Gunner · Chaplain · Patched Member · Nomad · Prospect · Hangaround.
+2. **Every cartel (14), US gang (428) and motor club (10) is made with people at every rank.** The LA gangs keep their 311 people as the top of their trees. Lookouts and the youngest ranks are adults only (Family Firewall).
+3. **Succession:**
+   - a death, a kidnapping or an arrest opens a seat, and the one below moves up — fast in a disciplined organisation, slow in a loose one;
+   - the bottom is filled from outside with new people.
+4. **?? until known:** a person shows as ?? until we learn them (intel, an interrogation, a rat, a tie, a sit-down, a raid). The tree is uncovered seat by seat.
+5. **The tree** in the organisation's file, drawn like the Organigram, with the look of its kind.
+
+### Part 3 — v118c: the living world
+1. **Pools that move** each month: locals become recruits, released men join The List, the dead and the jailed leave, and a ticker line reads "Who came to town".
+2. **Recruits in every US city.**
+3. **Strangers:** people in each city we have not met. They become contacts through the ties, nights out, Mass and jobs.
+4. **The parish grows:** children are born and newcomers marry or move in.
+5. **Job chips in the seat picker**, with ❓ HOW to meet someone.
+6. **The profession list:** in this file and in the game (the Rolodex), everyone by job with what they are there for, and the gaps in red.
+7. **The LA RETE test** (`tools/tests/rete.js`).
