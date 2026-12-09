@@ -57,3 +57,76 @@
 **Long-term, world scale — 🌍 Le Città Vive (the living cities):** when a city opens (golden rule 18, `docs/GENERATION.md`), the Registry seeds its people by the city's size and language from the tag table — officials, locals, professionals, specialists, recruits, families to marry — all tied together by the web. The empire's reach decides who you can meet.
 
 **Recommendation:** build ideas 1–5 as v118 (the engine: one list, one tag table, one draw, profiles that fill themselves, drop-in rows), then 6–10 as v118b on top of it. Old saves keep every person they have; the old lists stay and become sources of the Registry.
+
+## 5. Where the world is short of people (measured, Session 62)
+
+*New game, every pool counted by city, district, organisation and job (`world.js` in the scratchpad). 4,251 names in all, 3,389 different.*
+
+### 5.1 Organisations with nobody in them
+
+| What | Count | Named people today |
+|---|---|---|
+| The 14 cartels and syndicates (Sinaloa, CJNG, Gulf, Bratva, Triads, Yakuza, Camorra, Cosa Nostra, Albanians, Serbians, PCC, Black Axe, BLO, Warlocks) | 14 | **0**: no boss, no broker, no chemist, no money man |
+| Gangs in the 20 US hub cities | 408 | **0**: names only |
+| Motor clubs | 10 | 4 people in one club; 9 clubs have nobody |
+| LA street gangs | 20 | 311 (crowns, commanders, lieutenants): the only full organisations |
+
+### 5.2 Cities: everything outside Los Angeles is thin
+
+| | Los Angeles | San Diego | The other 19 US cities | 44 cities abroad |
+|---|---|---|---|---|
+| Officials | 282 | 94 | 24–32 | 9–11 |
+| Locals | 12 (for 24 districts) | 12 | 12 | 12 |
+| Professionals | 5 | 0 | 0 in 14 of them | 0 in 33 of them |
+| Specialists | 0 | 0 | 0 | 14 cities have 1–5 |
+| Lawyers | 88 | 0 | only New York, San Francisco, Miami, Chicago | 0 |
+| Recruits | all of them (716 pre-made + the weekly pool) | 0 | 0 | 0 |
+| Rival people | 315 | 0 | 0 | 0 |
+| Families to marry | 14 parish families | 0 | 0 | 8 cousins in Sicily |
+
+### 5.3 Los Angeles districts
+
+- **14 of 24 districts have no local at all** (12 locals spread over the city).
+- **9 districts have no recruit living there:** Burbank, Glendale, West LA, Beverly Hills, Santa Monica, Culver City, Marina del Rey, LAX, El Segundo.
+- **3 districts are empty:** Marina del Rey, LAX and El Segundo have no rival, no spot and no recruit.
+
+### 5.4 Jobs the systems need that nobody has
+
+| The system | The job it lacks |
+|---|---|
+| Heists and raids (banks, casinos, jewellers, museums, armoured trucks) | bank managers, tellers, casino floor bosses, jewellers, curators, security guards, armoured-truck drivers: the inside men |
+| Jail Breakout, prisons | prison guards, wardens, chaplains |
+| Fleet Shop, cars, garages | car dealers, mechanics (47 locals only), chop-shop men |
+| HQ Market, estates | estate agents, builders, architects |
+| Open Projects | developers, contractors, union bosses (only seeded investor names) |
+| Ports, the air, World Routes | dock workers, customs brokers, pilots, ship captains, truckers |
+| Laundering, holdings | bankers, accountants (only forensic accountants), notaries (33 locals) |
+| Hospital, the wounded | doctors (45 night-shift locals), nurses, a back-room surgeon |
+| Labs, research | chemists (22 pre-made cooks), lab techs, pharmacists |
+| Press Room, the papers | editors, columnists (10 journalists + 36 crime reporters) |
+| Armament | arms dealers, gunsmiths |
+| Name and reputation | celebrities, athletes, socialites, art dealers, priests and bishops beyond the parish |
+
+### 5.5 Names
+
+- 862 names are repeats. 346 names are worn by more than one person: the same name for two officials, a recruit who shares a name with a lawyer.
+- Eight name makers, and each pool keeps its own `used` list. One name book for the whole world (idea 1) ends this.
+
+## 6. The world fill [PROPOSED]
+
+The Registry (idea 1) makes the missing people from the seed, lazily per city: nothing is stored and nothing is drawn until a city or a page needs it. That way a world of ~10,000 people costs no save space and no lag (golden rule: big empires stay fast).
+
+| Who | Per | How many | Notes |
+|---|---|---|---|
+| A cartel's people | each of the 14 | 8: boss, underboss, 3 lieutenants, broker, chemist, money man | in their home city; their brokers in our hubs |
+| A gang's people | each of the 408 US gangs | 3: leader, number two, a street name | the hub city's districts |
+| A motor club's people | each of the 10 clubs | 5: president, VP, road captain, sergeant-at-arms, prospect | on their routes |
+| Locals | each LA district | 3 (72 in LA) | other cities stay at 12 |
+| Locals | the other US cities / abroad | 24 / 18 | |
+| Professionals, specialists, lawyers | each city | 2–6 / 1–3 / 3–8 by size | so a city can be worked |
+| Recruits | each US city | 10–30 a month by size | the pool of the city we open |
+| Strangers (people not met yet) | each LA district / city | 20 / 30–60 | each with a job tag and a street; they meet us through the ties (idea 6) |
+| Families to marry | the Italian cities (New York, Chicago, Philadelphia, Boston …) and Italy | 2–4 families each | they grow by births and newcomers (idea 7) |
+| The jobs of 5.4 | each city, by the job tag table | 1–4 each | inside men for every heist type |
+
+**Total:** about 4,250 people today → about 12,000–15,000 people in the world. They are all made from the seed, so only the people we meet are stored.
