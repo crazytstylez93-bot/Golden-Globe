@@ -17,6 +17,8 @@ About 188 popups open in `#modal` (two full-screen ones use their own layer: the
 
 **Since v111b (Session 55)** the [ART] popups wear the frame too: the trade screens (`.plan`) and the story posters get the kicker inside the painted title and the corner ✕ (a trade screen: Cancel; a story from a candle: decide later; a story that must be answered: none), and the trade screens the gold / plain foot. The chapter popups are one (`chapOne111b`: `chPop59` and `chapPop43c` in `.ch78p`); the old monthly briefing (`briefOpen13`'s `.brief13`) is removed. **The two building-upgrade windows stay separate on purpose:** `upg29` (a building's grades) and the HQ upgrades in `est52` (an estate's defence / attack / cover). The audit `tools/tests/pops111.js` + `pops111b.js` opens all 141 popups of this catalogue that can still be opened (the older v24 person page, `buyHome43b` and `famOpen22` are no longer popups of their own); the trip ticket `.rv43b` and the old person pages `.pr25` / `.pr24` are own layouts.
 
+**Since v114 (Session 58)** the fifteen most-opened files are built like the person page (`file114`, frame **[FILE]**): the title on top; the picture left (a portrait, a night scene with the place's emblem, or the city's night plan) with two rings at its foot and the facts under it; the numbers and the content in the middle; the actions as large buttons in a rail on the right (gold first), the secondary parts (inventory, cells, history, the full description) as rail buttons that open a panel over the middle (✔ DONE / Esc). Files: building file, pizzerias, lab, city page, holding, buy a business, fleet of a building, guards, guard a city, spouse picker, promote, appoint, specialist, Send for family, the family card. The HQ keeps its own three columns and gains three rings (defence, attack, cover); the trust document is a broadsheet in three columns. Every other popup lays a long list out on one view (columns, tables side by side, newspaper columns) instead of an inner scrollbar.
+
 "stk" = stacked through `stack32` (◀ BACK in the banner returns to it; Close shuts all).
 
 **Suggested order to work on:** 1 People files · 2 Building & place files · 4 Money & law (the oldest frames) · 3 Missions · 6 Story & news · 7 Family & social · 5 Organisations · 8 Pickers.
@@ -28,26 +30,26 @@ About 188 popups open in `#modal` (two full-screen ones use their own layer: the
 | Person page | `prof24` → `pf40` + `lay49` (+ v75, v105, v110) | OWN `.pf40.pf49` stk |
 | Person page, older layouts (only with `OLD40`) | `prof24` v25 / v24 | AL `.pr25` / `.pr24` |
 | Street / target person file | `pfile17` | AL `.pf17` stk |
-| Family member card (now sends to the person page) | `famOpen22` | AL stk |
-| Send for family from Italy | `famImpOpen22` | AL |
+| Family member card (now sends to the person page) | `famOpen22` | AL stk · FILE (v114, the old card) |
+| Send for family from Italy | `famImpOpen22` | AL · FILE (v114) |
 | Background (six sentences) | `bgPop76` | 62 `bgp76` |
 | Personal family tree | `ptree75` | 62 `ptp75` |
 | Household file | `house62` | 62 `hh62` |
 | A new household | `hhPop44` | AL `.hp44` |
 | Partner / marry into the family | `partnerPop44` | AL `.pt44` |
-| Spouse picker | `spPop53` | AL `.r53.sp53p` |
+| Spouse picker | `spPop53` | AL `.r53.sp53p` · FILE (v114) |
 | Proposal answer | `prRes53` | AL `.r53.pr53` |
 | A single's card | `single88` | 62 `sg88p` |
 | Nonna's matchmaking | `mmPop104` | 62 `mp104` |
 | The bone dice (a child is born) | `dicePop44` | AL `.dc44` |
-| Promote | `promoPop50` | AL `.pr50` |
-| Appoint (seats) | `appoint24` | AL `.ap25` stk |
+| Promote | `promoPop50` | AL `.pr50` · FILE (v114) |
+| Appoint (seats) | `appoint24` | AL `.ap25` stk · FILE (v114) |
 | Portrait viewer | `portrait19` | AL `.pw12` |
 | Convince | `cvPop100` | 62 `cv100p` |
 | Poach ("Turn X") | `poachPop99` | 62 `po99p` |
 | Send a scout / the scout is back | `scoutPop99` / `found99` | 62 `sc99p` / `fd99p` |
 | A lawyer's prison list | `lawPop99` | 62 `lw99p` |
-| Specialist dossier (passport, LAX stamp) | `spPop46` | AL `.sp46` |
+| Specialist dossier (passport, LAX stamp) | `spPop46` | AL `.sp46` · FILE (v114) |
 | What to do with X (a refusal) | `refPop46b` | AL `.ck46` |
 | A small-time job | `jobPop46b` | AL `.ck46.jb46b` |
 | Icon legend beside a name | `legend32` | AL `.lg32` |
@@ -57,17 +59,17 @@ About 188 popups open in `#modal` (two full-screen ones use their own layer: the
 
 | Popup | Function | Frame |
 |---|---|---|
-| Building file | `bf39b` (`openLocation` sends here) | OWN `.bf39b` stk |
-| The pizzerias' front file | `frontFile87` | OWN `.bf39b.ff87` stk |
+| Building file | `bf39b` (`openLocation` sends here) | OWN `.bf39b` stk · FILE (v114) |
+| The pizzerias' front file | `frontFile87` | OWN `.bf39b.ff87` stk · FILE (v114) |
 | Location file (old) / estate file (old) | `openLocation` / `estFile29` | ART `.lfile` / OWN `.lf29` |
 | Estate · HQ · a listing | `est52` | OWN `.es52` stk |
 | Buy an estate / a trap house | `buyEst29` | AL `.bu29` |
 | Building upgrades (the HQ upgrades in `est52` are a different window on purpose, v111b) | `upg29` (v38) | AL `.up38m` |
 | Vehicle file / buy a vehicle | `fleetPop43` / `pick43` | AL `.fp43` / `.pk43` stk |
-| A building's fleet | `fleetPop87` | 62 `fl87p` |
-| Guards (one building / a city at war) | `guardOne87` / `guardPop87` | 62 `gd87p` / `gc87p` |
+| A building's fleet | `fleetPop87` | 62 `fl87p` · FILE (v114) |
+| Guards (one building / a city at war) | `guardOne87` / `guardPop87` | 62 `gd87p` / `gc87p` · FILE (v114) |
 | Jobs at a front | `jobPop87` | 62 `jb87p` |
-| City page | `cityPop90` | 62 `cy90` |
+| City page | `cityPop90` | 62 `cy90` · FILE (v114) |
 | A local | `local91` | 62 `lc91p` |
 | The focus (land, sea, air) | `focus91` | 62 `fo91p` |
 | Place window | `prjPlaceWindow` | AL |
@@ -76,13 +78,13 @@ About 188 popups open in `#modal` (two full-screen ones use their own layer: the
 | Notice to quit / sell a building | `nqPop45` / `sellPop45` | AL `.nq45` / `.sl45` stk |
 | Company manager / leaders & security | `lcManagerPop45` / `lcHoldPop45` | AL |
 | Choose a location / market filter | `lcEstBuy` / `lcMarketFilter` | AL |
-| Labs: the lab, the bench, add a lab, a research node, the farm atlas | `lc56LabPop` · `lc56Bench` · `lc56Buy` · `lc56Node` · `lc57FarmPop` → `lc56Modal` | AL `.lc56modal` |
+| Labs: the lab, the bench, add a lab, a research node, the farm atlas | `lc56LabPop` · `lc56Bench` · `lc56Buy` · `lc56Node` · `lc57FarmPop` → `lc56Modal` | AL `.lc56modal` · lab: FILE (v114); the atlas in four columns |
 | Lab purity / research lab | `purPop83` / `resPop83` | 62 `lb83` / `rb83` |
 | Cash driver · where the product comes from · SD crown · SD ledger | `carPop37` · `srcPop37` · `appointment55` · `ledgerSD55` → `pop37` | AL `.pk37` |
 | A new crew for a building | `seatPick29` | AL |
 | Patrols / restock | `patrol27` / `restock27` | AL |
 | Buy a kind of building | `kindPop104` | 62 `kd104` |
-| Trust document · holding · buy a business | `trust35` · `holding35` · `buy35` | AL `.doc35` · `.ho35` · `.by35` stk |
+| Trust document · holding · buy a business | `trust35` · `holding35` · `buy35` | AL `.doc35` · `.ho35` · `.by35` stk · FILE (v114) · trust: three columns (v114) |
 | Trucks to other cities | `hubRaw82` | 62 `hub82p` |
 | Affiliate set | `muscleRaw82` | 62 `ms82p` |
 | Contractors · a routes section · World Routes · one route | `pickPop80` · `secPop80` · `worldPop80` · `corrPop80` | 62 `bk80p` · `lg80p` · `wr80p` · `cr80p` |

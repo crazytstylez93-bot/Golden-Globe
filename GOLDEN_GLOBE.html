@@ -17988,7 +17988,7 @@ ACT43C.capoCity=(i,c)=>{const S=G.v43c.capo[i];if(!S)return;S.c=c||"";G.v43c.seq
 ACT43C.addCapo=()=>{G.v43c.capo.push({n:"",c:""});G.v43c.seq++;toast("A new capo seat at the table.");renderAll();};
 /* the capos are never put on corners or crews; the city they look after earns more */
 const _ltb43c=ltBusy; ltBusy=function(){const r=_ltb43c();try{if(G.v43c)return [...new Set(r.concat(G.v43c.capo.map(s=>s.n).filter(Boolean)))];}catch(e){}return r;};
-let CC43C=null;function capoCity43c(){const k=(G.v43c.seq||0)+"|"+Math.floor(G.t);if(CC43C&&CC43C.k===k)return CC43C.s;const s=new Set();capos43c().forEach(x=>{if(x.c)s.add(x.c);});return (CC43C={k,s}).s;}
+let CC43C=null;function capoCity43c(){}
 const _fx43c=fx38; fx38=function(o){const e=_fx43c(o);try{if(!o||!G.v43c)return e;const C=capoCity43c();if(!C.size)return e;const u=unit28(o.dist);if(!u||!C.has(u.city))return e;const b=V43C.capoBoost;
 	return Object.assign({},e,{out:(e.out||0)+b,take:(e.take||0)+b,rev:(e.rev||0)+b,yld:(e.yld||0)+b});}catch(x){return e;}};
 const _tt43c=titles24; titles24=function(n){const out=_tt43c(n);try{const V=G.v43c;if(!V)return out;Object.entries(V.crown).forEach(([c,m])=>{if(m===n)out.push(["👑","City Crown of "+c,V43C.crownPay]);});
@@ -18073,21 +18073,7 @@ function focus43c(c){const P=cityPlaces43c(c),t=new Set(),slots={};P.forEach(id=
 	const can=k=>slots[k]==null||slots[k]>0;if(!can("farm")&&!ownK.has("farm"))agri=false;if(!can("lab")&&!ownK.has("lab"))ind=false;if(!can("wh")&&!ownK.has("wh"))port=false;
 	let f=agri&&ind?"fl":agri&&port?"fw":agri?"farm":ind?"lab":["urban-mid","urban-rich","commercial","nightlife","urban-poor"].some(x=>t.has(x))?"deal":["farm","fl","fw","lab","deal"][Math.floor(frac(G.seed,"foc43c",c)*5)];
 	return {f,slots};}
-function mkPlan43c(c){const {f,slots}=focus43c(c),F=FOC43C[f],[A,B]=F[2],cap=k=>Math.max(1,slots[k]||(k==="hq"?1:3)),n=(k,x)=>Math.min(cap(k),x);
-	const bI=(k,x)=>{const K=KN43C[k]||["🏗️",k,k],need=n(k,x);return I22(`${K[0]} ${need} ${need>1?K[2]:K[1]} in ${c}`,()=>[(G.own||[]).filter(o=>o.k===k&&inCity43c(o,c)).length,need],["map","" ]);};
-	const payAv=()=>scB97("c:"+c).length,pI=x=>I22(`${x} official${x>1?"s":""} of ${c} on the payroll`,()=>{const av=payAv();return [scB97("c:"+c).filter(b=>onPay(b.id)).length,Math.max(1,Math.min(x,av))];},["fin","Bribes & Law"]);
-	const pay=x=>payAv()?[pI(x)]:[],crI=I22(`👑 A City Crown named for ${c}`,()=>[crown43c(c)?1:0,1],["crew","Organigram"]),cmI=I22(`🏅 A Set Commander for ${c}`,()=>[cmd43c(c)?1:0,1],["crew","Wall"]),
-		capI=I22(`🎩 A capo who looks after ${c}`,()=>[capos43c().some(s=>s.c===c)?1:0,1],["crew","Organigram"]);
-	const two=B&&B!==A,steps=[
-		{t:`Boots on the Ground — ${c}`,o:`La Cattedrale arrives in ${c}: ${F[1].toLowerCase()}.`,x:()=>[bI(A,1)]},
-		{t:"First Friends",o:"Somebody in the city hall picks up when we call.",x:()=>[bI(A,2),...pay(1)]},
-		{t:"A Crown for the City",o:"One man answers for the street here.",x:()=>[crI,two?bI(B,1):bI(A,3)]},
-		{t:"The Capo Takes the Chair",o:"A capo of La Cattedrale looks after the city — its buildings earn more.",x:()=>[capI,bI(A,3)]},
-		{t:"The Pipeline",o:"The second leg of the plan carries the weight.",x:()=>[two?bI(B,2):bI(A,4),...pay(2)]},
-		{t:"Hold the Ground",o:"A commander for the sets, more buildings on our side.",x:()=>[cmI,bI(A,5),...(two?[bI(B,3)]:[])]},
-		{t:"Protection",o:"The city's officials learn our name — and forget it in public.",x:()=>[...pay(3),bI(f==="deal"?"hq":A,f==="deal"?1:6)]},
-		{t:`${c} Belongs to La Cattedrale`,o:"Every line of the plan is in place.",fin:1,x:()=>[bI(A,f==="deal"?4:7),...(two?[bI(B,4)]:[]),crI,cmI,capI,...pay(4)]}];
-	steps.forEach(S=>S.a=[]);return {ic:F[0],n:`Master Plan — ${c}`,sub:`${F[1]} · tailored to ${c}`,steps,city:c,foc:f};}
+function mkPlan43c(){}
 let MPK43C="";
 function mpCities43c(){const L=cities43c().filter(c=>c!=="Los Angeles"),k=L.join("|");if(k===MPK43C)return;MPK43C=k;L.forEach(c=>{const key="c:"+c;if(!MP22[key])MP22[key]=mkPlan43c(c);});}
 function rew43c(key,i){const P=MP22[key],big=key==="la"||key==="ca",s=i+1,R=[];R.push(["💵",Math.round((big?40000:20000)*Math.pow(s,1.6)/1000)*1000]);R.push(["☠",2+s]);if(s%2===0)R.push(["⚖️",1+Math.floor(s/2)]);
@@ -19209,9 +19195,8 @@ function lead46(o){if(!o)return [];const R=R46[o.kind]||R46.gang,r=rng(G.seed+"|
 	for(let k=0;out.length<4&&k<20;k++)add(pick(r,FIRST)+" "+pick(r,LAST),out.length<2?out.length:2);return out.sort((a,b)=>a.i-b.i);}
 function known46(x){if(G.v46.met[x.n])return true;if(x.P&&G.known[x.P.id])return true;if(x.cc){const D=G.dl24||{};return (D.cc||[]).some(y=>y.id===x.cc.id&&y.met)||!!((D.met||{})[x.cc.id]);}return false;}
 function tables46(){const A=[...orgs34().values()];return {g:A.filter(o=>(o.kind==="gang"&&o.fac)||o.kind==="broker"),c:A.filter(o=>o.kind==="syn")};}
-function side46(k){return G.v46.side[k].filter(n=>n&&G.crew.includes(n)&&!["dead","in custody"].includes(crewStatus(n)));}
-function sitSt46(o,k){const d=G.v46.sd[o.id],S=side46(k);if(d!=null&&Math.floor(G.t)-d<V46.sitCd)return ["r","Again in "+(V46.sitCd-(Math.floor(G.t)-d))+" days."];if(S.length<2)return ["r","Seat at least two of ours at the table (above)."];
-	if(!cash46(V46.sitCost))return ["r",money(V46.sitCost)+" for the room and the wine."];const rl=o.fac?relOf(o.fac):0;if(rl<=-60)return ["r","At war — they would not come."];return ["g","Sit down — "+money(V46.sitCost)];}
+function side46(){}
+function sitSt46(){}
 ACT46.sit=id=>{const o=org34o(id);if(!o)return;const k=o.kind==="syn"?"c":o.kind==="biker"?"m":"g",/* v81: the motor clubs have their own four chairs */s=sitSt46(o,k);if(s[0]!=="g"){toast(s[1]);return;}pay46(V46.sitCost);G.v46.sd[o.id]=Math.floor(G.t);const S=side46(k),r=rng(G.seed+"|sit46|"+o.id+"|"+Math.floor(G.t)),lines=[];
 	const amb=V46.ambush-(v10HC("Watchfather")?.03:0);if(r()<amb){const n=pick(r,S);G.crewState[n]={st:"hurt",until:G.t+21};if(o.fac)addRel(o.fac,-10);lines.push(`🩸 It was a trap. Shots in the parking lot — ${n} is hurt for 21 days.`);}
 	else{const cha=S.reduce((a,n)=>a+((sk32(n)||{}).cha||5),0)/S.length,L=lead46(o).filter(x=>!known46(x)),nr=Math.min(L.length,1+(cha>=7?1:0));L.slice(0,nr).forEach(x=>{G.v46.met[x.n]=1;lines.push(`🤝 ${x.n} — ${x.r} — sat across from us.`);});
@@ -23519,7 +23504,7 @@ function face75(){}
 face74=function(n,ic){try{if(n)return `<span class="fc74">${face75(n)}</span>`;}catch(e){}return `<span class="fc74">${ic||"👤"}</span>`;};
 /* ---------- ＋ / − between the ladders of every tree ---------- */
 const TREES75="ul.tree22 li,ul.tree26 li";
-function fkey75(li){const own=[...li.children].filter(c=>c.tagName!=="UL"&&!c.classList.contains("fx75")).map(c=>c.textContent).join(" ").replace(/\s+/g," ").trim().slice(0,48),t=li.closest("ul.tree26")?"o":li.closest(".pt75")?"p":"f";return t+"|"+own;}
+function fkey75(){}
 function folds75(root){const F=G.ui.fd75=G.ui.fd75||{};let any=0;(root||document).querySelectorAll(TREES75).forEach(li=>{const ul=[...li.children].find(c=>c.tagName==="UL");if(!ul||!ul.children.length)return;let i=[...li.children].find(c=>c.classList&&c.classList.contains("fx75"));const key=fkey75(li),off=!!F[key];
 	if(!i){i=document.createElement("i");i.className="fx75";li.insertBefore(i,ul);}i.innerHTML=`<button class="fb75${off?" off":""}" data-f75="${esc(key)}" title="${off?"Unfold this branch":"Fold this branch"}">${off?"＋"+ul.querySelectorAll("li").length:"−"}</button>`;li.classList.toggle("fd75",off);if(off)any=1;});return any;}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-f75]");if(!b)return;e.preventDefault();e.stopPropagation();const F=G.ui.fd75=G.ui.fd75||{},k=b.dataset.f75;if(F[k])delete F[k];else F[k]=1;
@@ -31391,9 +31376,7 @@ function hcard105(){const v=$("#v-ops");if(!v)return;v.querySelectorAll(".pl45")
 /* ---------- 5. the popup pass: small popups drawn larger, no text under 12 px, story popups as posters ---------- */
 const POP105={grow:1.3,max:1300,fill:.92,floor:12,skip:".story69,.pf40,.pf49"};let BUSY105=0,RAF105=0;
 function zOf105(e,stop){let z=1;for(let x=e;x&&x.nodeType===1&&x!==stop;x=x.parentElement){const v=parseFloat(getComputedStyle(x).zoom);if(v&&v!==1)z*=v;}return z;}
-function floor105(P){const z0=zOf105(P.parentElement);P.querySelectorAll("*").forEach(e=>{if(e.closest("svg")||e.matches(".ii,.ii *,sup,.cr62,[class^='if8'],[class*=' if8']"))return;
-	let t="";for(const n of e.childNodes)if(n.nodeType===3)t+=n.textContent;t=t.trim();if(!t||t==="i"||t==="ⓘ")return;const cs=getComputedStyle(e);if(cs.display==="none")return;
-	const z=zOf105(e,null),fs=parseFloat(cs.fontSize);if(fs*z<POP105.floor-.3)e.style.fontSize=(POP105.floor/(z||1)).toFixed(2)+"px";});}
+function floor105(){}
 function pop105(){RAF105=0;const m=$("#modal");if(!m||!m.classList.contains("on")||BUSY105)return;const P=m.querySelector(":scope > .pop");if(!P)return;BUSY105=1;
 	try{if(!P.matches(POP105.skip)){P.style.zoom="";P.style.maxHeight="";const r=P.getBoundingClientRect(),w=r.width,h=Math.max(r.height,P.scrollHeight);
 			if(w>40&&w<POP105.max){const z=Math.max(1,Math.min(POP105.grow,POP105.fill*innerWidth/w,POP105.fill*innerHeight/h));if(z>1.02){P.style.zoom=z.toFixed(3);P.style.maxHeight=(innerHeight*.94/z).toFixed(0)+"px";P.dataset.z105=z.toFixed(2);}else delete P.dataset.z105;}
@@ -33344,6 +33327,201 @@ TUTOR["main|Story posters"]=String(TUTOR["main|Story posters"]||"")+"\nOn the le
 
 
 
+/* ===== v114: popups part 2 — the most-opened files built like the person page, the long lists on one view; the story's text flows (the owner, Session 58) ===== */
+/* 1. The story poster's left side reads as one story (the owner: "keep it in the text font like the upper part but not with another box under it … make the text
+   flow from the upper part to lower part and make it fun to read"). v113b's box is taken apart: the scene, the quote (as speech: “…,” says Sal.) and the rumour
+   (Word on the street: …) are plain paragraphs of the story in its own book serif; THE OBJECTIVE / THE PLAN NOW moves to the end, where the story leads to it.
+   The classes stay (.fx113b, .sc113b, .qt113b, .rm113b) so the old checks still find them. */
+function flow114(P){const S=P&&P.querySelector(".story"),F=S&&S.querySelector(".fx113b");if(!F||F.dataset.f114)return;F.dataset.f114="1";
+	const h=F.querySelector("h4");if(h)h.remove();
+	const Q=F.querySelector("blockquote.qt113b");if(Q){const sp=Q.querySelector("span"),ci=Q.querySelector("cite");
+		let line=(sp?sp.innerHTML:"").trim().replace(/^“/,"").replace(/”$/,"").trim(),who=(ci?ci.innerHTML:"").trim().replace(/^—\s*/,"").trim();
+		if(/\.$/.test(line))line=line.replace(/\.$/,",");const p=document.createElement("p");p.className="qt113b";
+		p.innerHTML=`<span class="sp114">“${line}”</span>${who?` <span class="sy114">says ${who}.</span>`:""}`;Q.replaceWith(p);}
+	const R=F.querySelector(".rm113b");if(R){const b=R.querySelector("b");if(b){const s=document.createElement("span");s.className="ws114";s.textContent="Word on the street:";b.replaceWith(s);}}
+	const ob=[...S.children].filter(e=>e.tagName==="P"&&/^(THE OBJECTIVE|THE PLAN NOW)/.test(e.textContent.trim()));let at=F;
+	ob.forEach(p=>{p.classList.add("ob114");p.innerHTML=p.innerHTML.replace(/^(\s*)(THE OBJECTIVE|THE PLAN NOW)/,'$1<span class="ol114">$2</span>');at.after(p);at=p;});
+	try{fit112(P);}catch(e){}}
+{const _f=flair113b;flair113b=function(o){const r=_f.apply(this,arguments);try{flow114($("#modal > .pop"));}catch(e){console.warn("v114 flow",e);}return r;};}
+
+/* 2. The files built like the person page (the owner, Session 57: "rebuild the most-opened files the way the person page is built").
+   One frame for every file (`file114`): the popup's own head stays; under it a grid of three columns —
+   left  the picture (`pic114`: the person's portrait, or the place drawn as a night scene with its emblem) with two rings at its foot, and the facts under it;
+   middle the numbers (one row of cards) and the file's own content;
+   right the rail (`.rl114`): the file's actions as large buttons, the gold one first, and its secondary parts (inventory, cells, history …) as buttons that open a
+   panel inside the file (`.ov114`, ✔ DONE / Esc) — never a page down. Nothing is rebuilt: the old nodes are moved, so every button keeps its handler, and the
+   popup's own buttons are moved into the rail (their text unchanged). Each opener is wrapped (`wrap114`): after it draws, `apply114(kind,args)` reshapes it.
+   A file that is still too tall is laid out wider (`unscroll114`), then drawn smaller down to V114.min. */
+const V114={w:1820,pic:420,rail:300,min:.8,fill:.94};
+let OPEN114={},BUSY114=0,APPLY114=null;
+function frac114(t){const m=String(t||"").replace(/,/g,"").match(/(-?[\d.]+)\s*\/\s*([\d.]+)/);return m&&+m[2]>0?{a:+m[1],b:+m[2],p:100*(+m[1])/(+m[2])}:null;}
+function ring114(p,big,lab,c){return `<div class="rr114">${ring62(clamp(p||0,0,100),big,"",c||V62.lv.gold,96)}<small>${lab}</small></div>`;}
+function svg114(ic,col,lab){try{defs109();}catch(e){}col=col||"#6e1a17";
+	return `<svg class="ps114" viewBox="0 0 500 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="500" height="600" fill="url(#sky109)"/>
+	<circle cx="392" cy="96" r="44" fill="#f3d9a0" opacity=".8"/><use href="#city109" x="-60" y="40" width="620" height="775"/>
+	<rect y="455" width="500" height="145" fill="#120c0a" opacity=".55"/><circle cx="250" cy="262" r="132" fill="#120c0a" opacity=".55"/>
+	<circle cx="250" cy="255" r="124" fill="${col}" stroke="#e2c271" stroke-width="9"/><circle cx="250" cy="255" r="106" fill="none" stroke="#120c0a" stroke-width="3" stroke-dasharray="7 7" opacity=".7"/>
+	<text x="250" y="262" text-anchor="middle" dominant-baseline="central" font-size="128">${ic||"🏛️"}</text>
+	${lab?`<rect x="70" y="398" width="360" height="44" rx="6" fill="#4a1014" stroke="#e2c271" stroke-width="3"/><text x="250" y="421" text-anchor="middle" dominant-baseline="central" font-family="Georgia,serif" font-weight="700" font-size="22" letter-spacing="3" fill="#f3e6c8">${esc(String(lab).toUpperCase().slice(0,22))}</text>`:""}</svg>`;}
+function face114(n){try{const s=face75(n);if(s)return `<div class="fc114">${s}</div>`;}catch(e){}return svg114("👤","#3b2a1a");}
+/* the frame: S = {pic, rings:[[p,big,lab,c]], facts (html | [nodes]), nums ([nodes]|html), main [nodes], panels [{k,ic,t,s,n:[nodes]}], rail [{b:button,s,g}], extra [{ic,t,s,fn,g}]} */
+function file114(P,kind,S){if(!P||P.dataset.f114)return;P.dataset.f114=kind;P.classList.add("fl114","k114-"+kind);
+	const head=P.querySelector(":scope > .head, :scope > .hd62, :scope > .bfh39b, :scope > .hd114");
+	const g=document.createElement("div");g.className="g114";
+	g.innerHTML=`<div class="c1-114"><div class="pi114">${S.pic||""}${(S.rings||[]).length?`<div class="rg114">${S.rings.map(r=>ring114(...r)).join("")}</div>`:""}</div><div class="fa114"></div></div>
+		<div class="c2-114"><div class="nm114"></div><div class="mb114"></div></div><div class="rl114"></div>
+		<div class="ov114" hidden><div class="oh114"><b></b><button class="btn dn114" type="button">✔ DONE</button></div><div class="ob114"></div></div><div class="st114"></div>`;
+	if(head)head.after(g);else{const ft=P.querySelector(":scope > .foot, :scope > .ft62");if(ft)ft.before(g);else P.appendChild(g);}
+	const put=(box,x)=>{if(!x)return;if(typeof x==="string")box.insertAdjacentHTML("beforeend",x);else [].concat(x).filter(Boolean).forEach(n=>box.appendChild(n));};
+	put(g.querySelector(".fa114"),S.facts);put(g.querySelector(".nm114"),S.nums);put(g.querySelector(".mb114"),S.main);
+	if(!g.querySelector(".fa114").childNodes.length)g.querySelector(".fa114").remove();if(!g.querySelector(".nm114").childNodes.length)g.querySelector(".nm114").remove();
+	const rl=g.querySelector(".rl114"),st=g.querySelector(".st114");
+	(S.rail||[]).forEach(r=>{if(!r||!r.b)return;r.b.classList.add("bt114");if(r.g)r.b.classList.add("g114");if(r.r)r.b.classList.add("r114");if(r.s)r.b.dataset.s114=r.s;rl.appendChild(r.b);});
+	(S.extra||[]).forEach(r=>{const b=document.createElement("button");b.type="button";b.className="bt114 x114"+(r.g?" g114":"");b.innerHTML=`${r.ic||""} ${esc(r.t)}`;if(r.s)b.dataset.s114=r.s;b.onclick=e=>{e.stopPropagation();r.fn();};rl.appendChild(b);});
+	(S.panels||[]).forEach(p=>{const ns=[].concat(p.n).filter(Boolean);if(!ns.length)return;const box=document.createElement("div");box.dataset.pn114=p.k;ns.forEach(n=>box.appendChild(n));st.appendChild(box);
+		const b=document.createElement("button");b.type="button";b.className="bt114 pb114";b.dataset.op114=p.k;b.innerHTML=`${p.ic||"📄"} ${esc(p.t)}`;if(p.s)b.dataset.s114=p.s;b.onclick=e=>{e.stopPropagation();open114(P,p.k);};rl.appendChild(b);});
+	if(!rl.children.length)rl.remove();
+	g.querySelector(".dn114").onclick=e=>{e.stopPropagation();shut114(P);};
+	/* the old foot keeps Close / Cancel and its words; buttons moved to the rail have left it */
+	if(OPEN114[kind]&&g.querySelector(`[data-pn114="${OPEN114[kind]}"]`))open114(P,OPEN114[kind]);
+	fit114(P);}
+function open114(P,k){const ov=P.querySelector(".ov114"),box=P.querySelector(`.st114 [data-pn114="${k}"], .ob114 [data-pn114="${k}"]`);if(!ov||!box)return;shut114(P,1);
+	const b=P.querySelector(`[data-op114="${k}"]`);ov.querySelector(".oh114 b").textContent=b?b.textContent.trim():"";ov.querySelector(".ob114").appendChild(box);ov.hidden=false;P.classList.add("ovon114");
+	if(b)b.classList.add("on");OPEN114[P.dataset.f114]=k;try{fitOv114(P);}catch(e){}}
+function shut114(P,keep){const ov=P.querySelector(".ov114");if(!ov)return;const box=ov.querySelector("[data-pn114]");if(box)P.querySelector(".st114").appendChild(box);ov.hidden=true;P.classList.remove("ovon114");
+	P.querySelectorAll(".pb114.on").forEach(b=>b.classList.remove("on"));if(!keep)delete OPEN114[P.dataset.f114];}
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const P=$("#modal.on > .pop.ovon114");if(P){e.stopPropagation();e.preventDefault();shut114(P);}},true);
+/* a panel's content fits its panel: wider grids first, then a little smaller */
+function fitOv114(P){const ob=P.querySelector(".ob114");if(!ob)return;const box=ob.querySelector("[data-pn114]");if(!box)return;box.style.zoom="";
+	for(let i=0;i<4&&ob.scrollHeight>ob.clientHeight+4;i++){const z=1-.06*(i+1);box.style.zoom=z;}}
+/* the fit: the whole file within the view (no inner scroll), down to V114.min */
+function fit114(P){if(!P)return;P.style.removeProperty("zoom");P.style.removeProperty("max-height");P.style.removeProperty("max-width");
+	try{unscroll114(P);}catch(e){}
+	const vh=innerHeight-28,vw=innerWidth-28,r=P.getBoundingClientRect(),h=Math.max(r.height,P.scrollHeight),w=Math.max(r.width,P.scrollWidth);let z=1;
+	if(h>vh)z=Math.min(z,vh/h);if(w>vw)z=Math.min(z,vw/w);z=Math.max(V114.min,z);
+	if(z<.995){P.style.setProperty("zoom",z.toFixed(3),"important");P.style.setProperty("max-height",Math.floor(vh/z)+"px","important");P.dataset.z114=z.toFixed(2);}else delete P.dataset.z114;
+	try{floor105(P);}catch(e){}}
+/* 3. No scrolling inside a popup (golden rule 9; the owner's list: the building file's rows, the farm atlas, an office's holders, a district's officials,
+   AUTO-FILL, getting rid of a body, a new crew for a building, the trust document, MISSIONS, the road up). `unscroll114` runs on every popup (not the story
+   posters, not the ones with their own fit): an inner scroller is let out to its full height (`.ns114`); if the popup is then taller than the view, its longest
+   list is laid out in 2–4 columns (`.gr114`, --n114), a long table is split into tables side by side (`split114`), and the popup grows wider (up to V114.w);
+   then v105 / v111 draw it smaller if it still needs it. */
+function scr114(P){return [...P.querySelectorAll("*")].filter(e=>e.clientHeight>40&&e.scrollHeight>e.clientHeight+4&&/(auto|scroll)/.test(getComputedStyle(e).overflowY)&&!e.closest("svg,select,textarea,.st114,.ob114"));}
+function list114(e){let best=null,bn=0;const walk=(x,d)=>{if(d>4||!x.children)return;const kids=[...x.children].filter(c=>c.offsetParent||c.tagName==="TR");
+	if(x.tagName==="TBODY"||x.tagName==="TABLE"){const tb=x.tagName==="TABLE"?x:x.closest("table");const n=tb.querySelectorAll(":scope > tbody > tr").length;if(n>bn){bn=n;best=tb;}return;}
+	if(kids.length>=5&&kids.length>bn){bn=kids.length;best=x;}kids.forEach(c=>walk(c,d+1));};walk(e,0);return best;}
+function split114(tb,n){if(!tb||tb.dataset.sp114||n<2)return;const rows=[...tb.querySelectorAll(":scope > tbody > tr")];if(rows.length<n*3)return;tb.dataset.sp114=n;
+	const wrap=document.createElement("div");wrap.className="sp114";wrap.style.setProperty("--n114",n);tb.before(wrap);wrap.appendChild(tb);const per=Math.ceil(rows.length/n);
+	for(let i=1;i<n;i++){const t=tb.cloneNode(false);const th=tb.querySelector(":scope > thead");if(th){const c=th.cloneNode(true);c.classList.add("cl114");t.appendChild(c);}
+		const bd=document.createElement("tbody");rows.slice(i*per,(i+1)*per).forEach(r=>bd.appendChild(r));t.appendChild(bd);t.removeAttribute("id");wrap.appendChild(t);}}
+function unscroll114(P){if(!P||P.matches(".story69:not(.tr111)")||P.matches(V111.noz||"x"))return 0;let S=scr114(P);const pS=P.scrollHeight>P.clientHeight+4;if(!S.length&&!pS)return 0;
+	BUSY114++;let done=0;try{const vh=(innerHeight-28)/V114.min;S.forEach(e=>e.classList.add("ns114"));P.classList.add("ns114p");
+		let h=P.scrollHeight;if(h<=vh){done=1;return 1;}
+		const wide=(n,w)=>{const wNow=P.getBoundingClientRect().width;P.style.setProperty("width",Math.round(Math.min(V114.w,innerWidth*.94,Math.max(wNow,n*Math.max(420,w))))+"px","important");P.style.setProperty("max-width","94vw","important");};
+		/* the body: the part of the popup that holds the most */
+		const B=[...P.children].filter(c=>c.offsetParent!==null&&!c.matches(".head,.hd62,.foot,.ft62,.cr62")).sort((x,y)=>y.scrollHeight-x.scrollHeight)[0];
+		const L=(S.length?S:[P]).map(list114).filter(Boolean).sort((a,b)=>b.scrollHeight-a.scrollHeight)[0];
+		if(L&&(!B||L.scrollHeight>=.6*B.scrollHeight)){const extra=h-L.scrollHeight,room=Math.max(200,vh-extra-20),cs=getComputedStyle(L),cur=L.tagName!=="TABLE"&&/grid/.test(cs.display)?Math.max(1,cs.gridTemplateColumns.split(" ").filter(Boolean).length):1,n=clamp(cur*Math.ceil(L.scrollHeight/room),2,4);
+			if(n>cur||L.tagName==="TABLE"){wide(n,L.getBoundingClientRect().width*.85);if(L.tagName==="TABLE")split114(L,n);else{L.classList.add("gr114");L.style.setProperty("--n114",n);}done=2;return 2;}}
+		/* many parts of different kinds (an office's agencies, a district's officials …): the body in newspaper columns */
+		if(B&&B.children.length>=3){const extra=h-B.scrollHeight,room=Math.max(240,vh-extra-20),n=clamp(Math.ceil(B.scrollHeight*1.15/room),2,4);wide(n,440);B.classList.add("co114");B.style.setProperty("--n114",n);done=3;return 3;}
+		return 0;}finally{if(done)P.classList.remove("ns114p");else{S.forEach(e=>e.classList.remove("ns114"));P.classList.remove("ns114p");}BUSY114--;}}
+let RAF114=0;
+(()=>{const m=$("#modal");if(!m||typeof MutationObserver==="undefined")return;const go=()=>{const P=m.classList.contains("on")&&m.querySelector(":scope > .pop");if(!P||P.dataset.f114||BUSY114)return;try{if(unscroll114(P)){BUSY105=0;pop105();}trim114(P);}catch(e){console.warn("v114 unscroll",e);}};
+	/* at once (the observer runs before the paint: no jump), and once more on the next frame for content drawn a moment later */
+	new MutationObserver(()=>{if(BUSY114)return;go();if(!RAF114)RAF114=requestAnimationFrame(()=>{RAF114=0;go();});}).observe(m,{childList:true,subtree:true});})();
+V111.noz+=",.fl114";
+/* v105 leaves a popup alone when it is less than 2% too tall; then its last lines hide under its edge. A popup still taller than its box is drawn that little bit smaller. */
+function trim114(P){if(!P||P.matches(".story69:not(.tr111)"))return;const over=P.scrollHeight-P.clientHeight;if(over<=4)return;const z0=parseFloat(P.style.zoom)||1,vh=innerHeight-32,h=P.scrollHeight*z0;if(h<=vh+4&&!P.style.maxHeight)return;
+	const z=Math.max(V111.min,Math.min(z0,z0*P.clientHeight/P.scrollHeight));if(z>=z0-.004)return;BUSY114++;try{P.style.setProperty("zoom",z.toFixed(3),"important");P.style.setProperty("max-height",Math.floor(vh/z)+"px","important");P.dataset.z114=z.toFixed(2);}finally{BUSY114--;}}
+/* the files: what each one puts where (SPEC114[kind](P,args) → the frame's S, or null to leave it as it is) */
+const q114=(P,s)=>P.querySelector(s),qa114=(P,s)=>[...P.querySelectorAll(s)];
+function foot114(P,all){const f=P.querySelector(":scope > .foot, :scope > .ft62");if(!f)return [];return [...f.querySelectorAll("button")].filter(b=>all||(b.id!=="alClose"&&!/^(close|cancel)$/i.test(b.textContent.trim())));}
+function rail114(bs,gold){return bs.filter(Boolean).map((b,i)=>({b,g:gold?gold(b,i):/\b(buy|pay|upgrades?|send|fly|save|promote)\b/i.test(b.textContent)||b.matches(".buy.g,.g111,.gold"),r:b.matches(".buy.r,.r111")&&!/\bbuy\b/i.test(b.textContent)}));}
+function cardVal114(P,re){const c=qa114(P,".bst39b").find(x=>re.test(x.textContent));return c?(c.querySelector("b")||{}).textContent||"":"";}
+const RG114=["#e2c271","#6fbf8a","#e2a54a","#e0574a"];
+const SPEC114={
+	bf(P,[id]){const o=bfOwn39b(id);if(!o)return null;const T=BF39B[o.k]||BF39B.other,L=level39b(o),cr=frac114(cardVal114(P,/crew/i)),sp=frac114(cardVal114(P,/space/i));
+		const rings=[[L.g/3*100,(L.g?"★".repeat(L.g):"☆"),"LEVEL "+L.n,RG114[0]]];if(cr)rings.push([cr.p,cr.a+"/"+cr.b,"CREW",RG114[1]]);else if(sp)rings.push([sp.p,Math.round(sp.p)+"%","SPACE USED",RG114[2]]);
+		const ups=foot114(P).filter(b=>!/full file/i.test(b.textContent));
+		return {pic:svg114(o.ic||T.t,T.c,(BKIND[o.k]||{n:o.k}).n),rings,facts:q114(P,".bfl39b"),nums:q114(P,".bfs39b"),main:[q114(P,".bfr39b")],
+			panels:[{k:"inv",ic:"📋",t:"Inventory",s:"what is kept here this week",n:q114(P,".bfv39b")},{k:"cel",ic:"⛓️",t:"Cells",s:"a hidden cell for prisoners",n:q114(P,".cel46")}],
+			rail:rail114(ups,b=>/upgrade/i.test(b.textContent)).map(r=>Object.assign(r,{s:/upgrade/i.test(r.b.textContent)?"make it earn more":/map/i.test(r.b.textContent)?"where it stands":""}))};},
+	piz(P){const T=BF39B.front,ppl=parseInt(cardVal114(P,/people/i))||0,ours=parseInt(cardVal114(P,/ours on a job/i))||0,gd=parseInt(cardVal114(P,/guards/i))||0;
+		return {pic:svg114("🍕",T.c,"Family front"),rings:[[ppl?100*ours/ppl:0,ours+"/"+ppl,"OURS ON A JOB",RG114[1]],[Math.min(100,gd*25),String(gd),"GUARDS",RG114[0]]],
+			facts:q114(P,".bfl39b"),nums:q114(P,".bfs39b"),main:[q114(P,".bfr39b")],panels:[{k:"his",ic:"📜",t:"History",s:"how the family began here",n:q114(P,".bfv39b")}],rail:rail114(foot114(P))};},
+	lab(P,[id]){const o=(G.own||[]).find(x=>x.id===id);if(!o)return null;const L=level39b(o),pur=[25,50,75,100][o.pur83||0]||25,prod=String((q114(P,"#lc56mode")||{}).value||"production")==="production";
+		const bs=qa114(P,".lines button");return {pic:svg114("⚗️","#4a2f5e",prod?"Production lab":"Research lab"),rings:[[prod?pur:0,prod?pur+"%":"—","PURITY",RG114[1]],[L.g/3*100,L.g?"★".repeat(L.g):"☆","LEVEL "+L.n,RG114[0]]],
+			main:[q114(P,".lines")],rail:rail114(bs,b=>/save/i.test(b.textContent)).map(r=>Object.assign(r,{s:/save/i.test(r.b.textContent)?"keep these choices":"rooms, crew, upgrades"})),
+			extra:[typeof purPop83==="function"&&prod?{ic:"💎",t:"Lab purity",s:"how pure, how many kilos",fn:()=>purPop83(id)}:null,typeof upg29==="function"?{ic:"⬆",t:"Upgrades",s:"make it earn more",fn:()=>upg29(id)}:null].filter(Boolean)};},
+	city(P,[n]){const C=city90(n);if(!C)return null;const pw=q114(P,".pw91"),tb=q114(P,".tb91"),cc=tb&&tb.querySelector(".cc91"),cq=(P.textContent.match(/Conquest\s*(\d)\s*\/\s*5/)||[])[1];let heat=0;try{heat=avgHeat90(n);}catch(e){}
+		const tabs=tb?[...tb.querySelectorAll("[data-t91]")]:[];const body=q114(P,".bd62");
+		return {picNode:pw,rings:[[cq!=null?cq/5*100:0,cq!=null?cq+"/5":"—","CONQUEST",RG114[0]],[heat,Math.round(heat),"HEAT",heat>=60?RG114[3]:heat>=35?RG114[2]:RG114[1]]],
+			facts:cc?[cc]:[],main:body?[...body.children].filter(x=>x!==tb):[],rail:tabs.map(b=>({b,s:{ctl:"status, the streets, conquest",build:"what we can build here",off:"who can be bought",jobs:"heists and raids in the city",prj:"projects to invest in",est:"houses for sale",ppl:"the locals and their streets"}[b.dataset.t91]||""}))
+				.concat(rail114(foot114(P),b=>/map/i.test(b.textContent)))};},
+	holding(P,[hid]){const H=(H35||[]).find(h=>h.id===hid);if(!H)return null;const own=qa114(P,".shc35"),seated=own.filter(x=>!x.classList.contains("vac")).length,rows=qa114(P,".lines table tbody tr"),
+			open=rows.filter(r=>+((r.children[3]||{}).textContent||0)>0).length;
+		return {pic:svg114(H.ic,"#2f3f26","Holding"),rings:[[own.length?100*seated/own.length:0,seated+"/"+own.length,"OWNERS",RG114[0]],[rows.length?100*open/rows.length:0,open+"/"+rows.length,"BRANCHES OPEN",RG114[1]]],
+			facts:[q114(P,".rq35")],main:[...qa114(P,".lines > *")].filter(x=>!x.matches(".rq35")),rail:rail114(foot114(P),()=>1).map(r=>Object.assign(r,{s:"the papers before the notary"}))};},
+	buy(P,[sp]){const S=SPECS.find(x=>x.id===sp);if(!S)return null;const L=q114(P,".lines");if(!L)return null;const kids=[...L.children],det=kids.find(x=>x.tagName==="DETAILS"),tab=kids.find(x=>x.querySelector&&x.querySelector("table")||x.tagName==="TABLE");
+		const tot=(q114(P,".foot")||{}).textContent||"",price=+(String(tot.match(/\$([\d,]+)/)||["","0"])[1]).replace(/,/g,"")||0,cash=(typeof clean==="function"?clean():G.cash)||0;let own=0;try{own=lcOwned45(sp)||0;}catch(e){}
+		const facts=kids.filter(x=>x!==det&&x!==tab&&kids.indexOf(x)<kids.indexOf(tab)+3&&!x.matches("h4,.su35,select,label")&&!x.querySelector("select"));
+		return {pic:svg114(S.ic||"🏢","#3a2a12",S.n),rings:[[price?Math.min(100,100*cash/price):100,cash>=price?"✔":Math.floor(100*cash/price)+"%",cash>=price?"WE CAN PAY":"OF THE PRICE",cash>=price?RG114[1]:RG114[3]],[Math.min(100,own*20),String(own),"YOU OWN",RG114[0]]],
+			facts,nums:tab,main:kids.filter(x=>x!==det&&x!==tab&&!facts.includes(x)),panels:[{k:"desc",ic:"📜",t:"The full description",s:"what this business is",n:det}],
+			rail:rail114(foot114(P),b=>/buy/i.test(b.textContent)).map(r=>Object.assign(r,{s:/buy/i.test(r.b.textContent)?tot.replace(/^\s*Total\s*/i,"").trim():""}))};},
+	fleet(P,[bid]){const o=bfOwn39b(bid);if(!o)return null;const rm=qa114(P,".rm87 em").map(e=>frac114(e.textContent)).filter(Boolean),a=rm.reduce((s,x)=>s+x.a,0),b=rm.reduce((s,x)=>s+x.b,0),ft=q114(P,".ft62");
+		const t=(ft||{}).textContent||"",here=parseFloat((t.match(/([\d.,]+)\s*kg here/)||[])[1]||0),trip=parseFloat((t.match(/carries\s*([\d.,]+)\s*kg/)||[])[1]||0);
+		const words=ft?[...ft.childNodes].filter(x=>!(x.matches&&x.matches("button"))):[];
+		return {pic:svg114("🚚","#22344a","Fleet"),rings:[[b?100*a/b:0,a+"/"+b,"PARKED",RG114[0]],[here?Math.min(100,100*trip/here):0,Math.round(trip)+" kg","A TRIP",RG114[1]]],
+			facts:words.map(x=>{if(x.nodeType===3){const s=document.createElement("p");s.textContent=x.textContent;return s;}return x;}),main:[...qa114(P,".bd62 > *")],rail:rail114(foot114(P),()=>1).map(r=>Object.assign(r,{s:"buy a vehicle for this place"}))};},
+	guards(P){const t=P.textContent,leaf=qa114(P,"*").find(e=>!e.children.length&&/on guard now/.test(e.textContent)),on=frac114(((leaf||{}).textContent||"").replace(/^\D*(\d+)\s*on guard now\D*(\d+).*$/,"$1/$2"))||{a:0,b:0,p:0},stop=+(t.match(/STOPS A STRIKE\s*(\d+)%/i)||[])[1]||0;
+		const add=q114(P,"[data-ga99]");return {pic:svg114("🛡️","#2f3a1e","Guards"),rings:[[on.p,on.a+"/"+on.b,"ON GUARD",RG114[0]],[stop,stop+"%","STOPS A STRIKE",RG114[1]]],
+			main:[...qa114(P,".bd62 > *")],rail:rail114([add].concat(foot114(P)),b=>/pay|add a guard/i.test(b.textContent)).map(r=>Object.assign(r,{s:/pay/i.test(r.b.textContent)?"hire and arm them":/add a guard/i.test(r.b.textContent)?"one of ours, by name":/guard all/i.test(r.b.textContent)?"every building in the city":/stand down/i.test(r.b.textContent)?"send them home":""}))};},
+	cityguards(P,[city]){const t=P.textContent,men=+(t.match(/STAND DOWN\s*·\s*(\d+)/i)||[])[1]||0,rows=qa114(P,".gr87"),ok=rows.filter(r=>!r.classList.contains("no")).length;
+		return {pic:svg114("🛡️","#2f3a1e",city),rings:[[rows.length?100*ok/rows.length:0,ok+"/"+rows.length,"CAN BE PAID",RG114[1]],[Math.min(100,men*5),String(men),"MEN ON GUARD",RG114[0]]],
+			main:[...qa114(P,".bd62 > *")],rail:rail114(foot114(P),b=>/pay/i.test(b.textContent)).map(r=>Object.assign(r,{s:/pay/i.test(r.b.textContent)?"guard them all now":"send every guard home"}))};},
+	spouse(P,[n]){const v=(re)=>{const c=qa114(P,".v9sum > *").find(x=>re.test(x.textContent));return c?c.textContent:"";},can=parseInt((v(/can marry/i).match(/(\d+)\s*$/)||[])[1]||0),ch=parseInt((v(/best chance/i).match(/(\d+)\s*%/)||[])[1]||0);
+		const look=qa114(P,".tp53b button"),rest=[...P.children].filter(x=>x.matches(".tp53b,.fl53,.bd53"));
+		return {pic:face114(n),rings:[[Math.min(100,can*10),String(can),"CAN MARRY NOW",RG114[0]],[ch,ch?ch+"%":"—","BEST CHANCE",RG114[1]]],nums:q114(P,".v9sum"),main:rest,
+			rail:rail114(look,b=>/look for/i.test(b.textContent)).map(r=>Object.assign(r,{s:/look for/i.test(r.b.textContent)?"everyone we know":"who we look for"}))};},
+	promote(P,[n]){const ly=qa114(P,".ly50 em").map(e=>+e.textContent||0);const pr=qa114(P,".lds50 button").filter(b=>/promote/i.test(b.textContent));
+		return {pic:face114(n),rings:[[ly[0]||0,String(ly[0]||0),"LOYAL · BONE 17",RG114[2]],[ly[1]||0,String(ly[1]||0),"LOYAL · LA CATTEDRALE",RG114[3]]],facts:q114(P,".am50"),main:[q114(P,".lds50")],
+			extra:pr.map(b=>{const rw=b.closest("[class]").parentElement,rung=(b.closest("div")&&b.closest("div").querySelector("b")||{}).textContent||"";const col=b.closest(".ld50"),org=col?(col.querySelector("h4")||{}).textContent.trim():"";
+				return {ic:"⬆",t:"Promote · "+rung.trim(),s:org,g:1,fn:()=>b.click()};})};},
+	spec(P,[id]){const s=spOf46(id);if(!s)return null;const risk=+(P.textContent.match(/Border risk\s*(\d+)%/)||[])[1]||0;
+		return {pic:face114(s.n),rings:[[(s.st||0)*20,"★".repeat(s.st||0)||"☆","SKILL",RG114[0]],[100-risk,(100-risk)+"%","CLEARS THE BORDER",risk>25?RG114[3]:RG114[1]]],
+			main:[q114(P,".lines")],rail:rail114(foot114(P),()=>1).map(r=>Object.assign(r,{s:"the ticket, the passport, the border"}))};},
+	appoint(P,[n]){const st=qa114(P,".st25"),mine=st.filter(x=>/YOURS/.test(x.textContent)).length,vac=st.filter(x=>x.classList.contains("vac")).length,open=st.filter(x=>x.classList.contains("vac")&&x.querySelector("[data-ap24]")).length;
+		return {pic:face114(n),rings:[[Math.min(100,mine*34),String(mine),"SEATS HELD",RG114[0]],[vac?100*open/vac:0,open+"/"+vac,"VACANT FOR HIM",RG114[1]]],main:[q114(P,".apg25")],rail:rail114(foot114(P),()=>0).map(r=>Object.assign(r,{s:/back/i.test(r.b.textContent)?"to the person page":""}))};},
+	famcard(P,[n]){const p=G.fam22.p[n];if(!p)return null;const L=q114(P,".lines");if(!L)return null;const kids=[...L.children],cut=kids.findIndex(x=>x.matches("h4,.lockline")||/You\. The head/.test(x.textContent));
+		const kk=q114(P,".kk111");if(kk)kk.textContent="The family · a card";let tr=0;try{tr=+trust22(n)||0;}catch(e){}const age=(()=>{try{return age22(p);}catch(e){return 0;}})();
+		return {pic:face114(n),rings:[[tr,String(tr),"TRUST",tr>=60?RG114[1]:tr>=30?RG114[2]:RG114[3]],[Math.min(100,age/90*100),String(age),"YEARS",RG114[0]]],
+			facts:cut<0?kids:kids.slice(0,cut),main:cut<0?[]:kids.slice(cut),
+			rail:rail114([...L.querySelectorAll("button[data-fo22]")].filter(b=>b.dataset.fo22!=="boss"),b=>b.matches(".buy.g,.gold")&&!b.disabled).map(r=>Object.assign(r,{r:0,s:{owner:"a seat on the holding's papers",mgr:"keeps the family's houses",crew:"one of us, like any recruit",org:"ranks in Bone 17 and La Cattedrale"}[r.b.dataset.fo22]||""}))};},
+	famimp(P){return {pic:svg114("🇮🇹","#1f3a26","From Italy"),main:[q114(P,".lines")],rail:rail114(foot114(P),()=>1).map(r=>Object.assign(r,{s:"papers, a ticket, the right priest"}))};},
+};
+/* which popup is which (a redraw from inside a file keeps its kind); the openers tag their popup and keep their arguments */
+const KIND114=[["bf",".bf39b:not(.ff87)"],["piz",".bf39b.ff87"],["holding",".ho35"],["buy",".by35"],["fleet",".fl87p"],["guards",".gd87p"],["cityguards",".gc87p"],["city",".cy90"],["spouse",".sp53p"],["promote",".pr50"],["spec",".sp46"],["appoint",".ap25"]];
+const ARG114={};KICK111.unshift([".k114-famcard","The family · a card"],[".k114-famimp","The family · from Italy"]);
+function apply114(P){if(!P||P.dataset.f114||BUSY114)return;let k=P.dataset.k114;if(!k){const x=KIND114.find(([,s])=>P.matches(s));if(!x)return;k=x[0];}const f=SPEC114[k];if(!f)return;
+	BUSY114++;try{const S=f(P,P._a114||ARG114[k]||[]);if(!S)return;file114(P,k,S);if(S.picNode){const pi=P.querySelector(".pi114");if(pi){pi.prepend(S.picNode);pi.classList.add("pn114");}}
+		P.querySelectorAll(".lines:empty, .bfm39b:empty").forEach(e=>e.remove());const ft=P.querySelector(":scope > .foot, :scope > .ft62");if(ft&&!ft.textContent.trim()&&!ft.querySelector("button"))ft.classList.add("e114");
+		fit114(P);}catch(e){console.warn("v114 "+k,e);}finally{BUSY114--;}}
+function tag114(k,a){const P=$("#modal.on > .pop");if(!P)return;ARG114[k]=a;if(P.dataset.f114)return;if(!P.dataset.k114){const x=KIND114.find(([kk])=>kk===k);if(x&&!P.matches(x[1]))return;P.dataset.k114=k;P._a114=a;}apply114(P);}
+{const W=(k,f)=>function(){const r=f.apply(this,arguments);try{tag114(k,[...arguments]);}catch(e){console.warn("v114",e);}return r;};
+	bf39b=W("bf",bf39b);frontFile87=W("piz",frontFile87);lc56LabPop=W("lab",lc56LabPop);cityPop90=W("city",cityPop90);holding35=W("holding",holding35);buy35=W("buy",buy35);
+	fleetPop87=W("fleet",fleetPop87);guardOne87=W("guards",guardOne87);guardPop87=W("cityguards",guardPop87);spPop53=W("spouse",spPop53);promoPop50=W("promote",promoPop50);
+	spPop46=W("spec",spPop46);famImpOpen22=W("famimp",famImpOpen22);appoint24=W("appoint",appoint24);
+	const _fo=famOpen22;famOpen22=function(n){const fc=OLD40||FC40===n||!G||!G.v40,r=_fo.apply(this,arguments);if(fc)try{const P=$("#modal.on > .pop");if(P&&!P.dataset.f114&&!P.matches("[data-who32^='p:'],.pf40,.pf49")){P.dataset.k114="famcard";P._a114=[n];ARG114.famcard=[n];apply114(P);}}catch(e){console.warn("v114",e);}return r;};}
+(()=>{const m=$("#modal");if(!m||typeof MutationObserver==="undefined")return;new MutationObserver(()=>{if(BUSY114)return;const P=m.classList.contains("on")&&m.querySelector(":scope > .pop");if(P&&!P.dataset.f114)try{apply114(P);}catch(e){}}).observe(m,{childList:true,subtree:true});})();
+/* the HQ already sits like the person page (picture · description · upgrades): its picture gets the same rings — defence, attack, cover (v86) */
+{const _e=est52;est52=function(key){const r=_e.apply(this,arguments);try{hqRings114(key);}catch(e){console.warn("v114 hq",e);}return r;};}
+function hqRings114(key){if(!key||!String(key).startsWith("o:"))return;const o=own52(String(key).slice(2)),P=$("#modal.on > .pop.es52");if(!o||!P||P.querySelector(".rg114"))return;
+	let S;try{S=st86(o);}catch(e){return;}const col=P.querySelector(".pg52 > :first-child");if(!col)return;const pic=col.firstElementChild;if(!pic)return;
+	const box=document.createElement("div");box.className="rg114 hq114";box.innerHTML=[[S.d,"DEFENCE",RG114[1]],[S.a,"ATTACK",RG114[3]],[S.c,"COVER",RG114[0]]].map(([v,l,c])=>ring114(Math.min(100,v||0),String(Math.round(v||0)),l,c)).join("");
+	pic.after(box);}
+{const _p=pop105;pop105=function(){const r=_p.apply(this,arguments);try{const P=$("#modal.on > .pop");if(P&&!P.matches(V111.noz)&&!BUSY114)trim114(P);}catch(e){}return r;};}
+/* ===== end v114 ===== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -36562,6 +36740,89 @@ body.rm103 .ps112 *,body.rm103 .sl112::before,body.rm103 .c112.ld,body.rm103 .rc
 #modal .rm113b{margin:0;font-size:15px;line-height:1.45;color:#d8c8a6}
 #modal .rm113b b{display:inline-block;margin-right:8px;padding:1px 7px;border-radius:4px;background:#6e1a14;color:#f4e2c0;font:700 12px/1.5 Georgia,serif;letter-spacing:.12em}
 /* end v113b css */
+/* v114: popups part 2 — the story flows, the files built like the person page, long lists on one view */
+/* the story poster: v113b's box taken apart — one story in the book serif */
+#modal .fx113b{margin:0;padding:0;border:0;background:none;box-shadow:none}
+#modal .fx113b h4{display:none}
+#modal .story .fx113b .sc113b{font-style:normal;color:#f4e8cf}
+#modal .story .fx113b .sc113b::first-line{font-variant:small-caps;letter-spacing:.04em;color:#f6dc9a}
+#modal .story p.qt113b{border:0;padding:0;display:block}
+#modal .story p.qt113b span{display:inline;font:inherit;color:inherit}
+#modal .story p.qt113b .sp114{color:#fff3d6}
+#modal .story p.qt113b .sy114{color:#d9b35e;font-style:italic}
+#modal .story .fx113b .rm113b{color:#f4e8cf}
+#modal .story .ws114{font-variant:small-caps;letter-spacing:.06em;color:#d9b35e;font-weight:700;margin-right:.35em}
+#modal .story p.ob114{margin-top:6px}
+#modal .story .ol114{font-variant:small-caps;letter-spacing:.08em;color:#e8c56a;font-weight:700}
+#modal .pop.story69 .story .fx113b p:first-child::first-letter{float:none;font-size:inherit;line-height:inherit;margin:0;color:inherit;font-family:inherit}
+/* the files built like the person page: picture and rings left, numbers and content in the middle, the rail right, panels inside */
+#modal .pop.fl114{width:min(1820px,96vw)!important;max-width:96vw!important;max-height:none!important;overflow:visible!important;position:relative}
+#modal .pop.fl114.k114-famimp,#modal .pop.fl114.k114-guards,#modal .pop.fl114.k114-spec{width:min(1500px,94vw)!important}
+.g114{display:grid;grid-template-columns:420px minmax(0,1fr) 300px;gap:18px;align-items:stretch;padding:14px 16px 10px;position:relative;min-height:560px}
+.c1-114{display:flex;flex-direction:column;gap:12px;min-width:0}
+.pi114{position:relative;border:3px solid #c9a24a;border-radius:10px;overflow:hidden;background:#120c0a;box-shadow:0 0 0 1px #000,inset 0 0 0 2px #fff3c822,0 10px 26px rgba(0,0,0,.45)}
+.pi114 .ps114,.pi114 .fc114{display:block;width:100%;aspect-ratio:5/6}.pi114 .fc114 svg{width:100%;height:100%;display:block}
+.pi114.pn114{aspect-ratio:auto;background:#0c0f1a}.pi114.pn114 .pl114{width:100%;height:auto;margin:0;max-height:none}.pi114.pn114 .pl114 svg{width:100%;height:auto}
+.rg114{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-around;padding:10px 8px 8px;background:linear-gradient(180deg,transparent,rgba(12,8,6,.92) 38%)}
+.pi114.pn114 .rg114{position:static;background:#120c0a}
+.rr114{display:flex;flex-direction:column;align-items:center;gap:3px}.rr114 small{font:700 12px/1.1 var(--type,monospace);letter-spacing:1.5px;color:#f3e6c8;text-align:center;max-width:150px}
+.fa114{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:15px}.fa114>*{margin:0}
+.c2-114{display:flex;flex-direction:column;gap:12px;min-width:0}
+.nm114{display:flex;flex-wrap:wrap;gap:10px}.nm114>*{flex:1 1 0;margin:0!important}.nm114 .bfs39b{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;width:100%}
+.mb114{display:flex;flex-direction:column;gap:12px;min-width:0;flex:1}.mb114>*{margin-top:0}
+.rl114{display:flex;flex-direction:column;gap:9px;min-width:0}
+#modal .pop.fl114 .bt114{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;flex:0 1 auto;min-height:62px;max-height:120px;width:100%;margin:0!important;
+	padding:10px 14px;border:1px solid #b08d3c!important;border-radius:7px;text-align:left;cursor:pointer;font:700 16px/1.15 var(--serif,Georgia,serif)!important;letter-spacing:1px;
+	color:#f3e6c8!important;background:linear-gradient(180deg,#3a2a1c,#241911)!important;box-shadow:inset 0 0 0 2px #fff3c814,0 3px 8px rgba(0,0,0,.35);transition:transform .15s,box-shadow .15s}
+#modal .pop.fl114 .bt114::after{content:attr(data-s114);display:block;font:400 13px/1.2 var(--type,monospace);letter-spacing:.3px;color:#d9c9a3;opacity:.95}
+#modal .pop.fl114 .bt114[data-s114=""]::after,#modal .pop.fl114 .bt114:not([data-s114])::after{content:none}
+#modal .pop.fl114 .bt114:hover:not(:disabled){transform:translateY(-1px);box-shadow:inset 0 0 0 2px #fff3c833,0 5px 14px rgba(0,0,0,.45)}
+#modal .pop.fl114 .bt114.g114{flex:1.4 1 0;max-height:170px;font-size:20px!important;letter-spacing:2px;color:#2a1a08!important;border:2px solid #e2c271!important;
+	background:linear-gradient(135deg,#8a6420,#e8c56a 38%,#fff0b8 50%,#e8c56a 62%,#8a6420)!important;background-size:260% 260%!important;animation:gold110 4.5s ease-in-out infinite;box-shadow:0 0 0 1px #000,0 0 18px #e2c27188}
+#modal .pop.fl114 .bt114.g114::after{color:#3e2608;font-weight:700}
+#modal .pop.fl114 .bt114.r114{background:linear-gradient(180deg,#6e1a17,#4a1014)!important}
+#modal .pop.fl114 .bt114.pb114{background:linear-gradient(180deg,#2c3320,#1c2214)!important}
+#modal .pop.fl114 .bt114.pb114.on{border-color:#e2c271!important;box-shadow:0 0 0 2px #e2c271}
+#modal .pop.fl114 .bt114:disabled{opacity:.55;cursor:not-allowed}
+#modal .pop.fl114 .rl114 [data-t91]{order:-1}#modal .pop.fl114 .rl114 [data-t91].on,#modal .pop.fl114 .rl114 [data-t91].act{border-color:#e2c271!important;box-shadow:0 0 0 2px #e2c271}
+.ov114{position:absolute;left:454px;right:334px;top:14px;bottom:10px;z-index:20;display:flex;flex-direction:column;border:2px solid #b08d3c;border-radius:8px;
+	background:#1d1510;box-shadow:inset 0 0 0 4px #00000033,0 14px 40px rgba(20,12,5,.55);animation:in40 .2s ease-out both}
+.ov114[hidden]{display:none}
+.oh114{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:linear-gradient(180deg,#6e1a17,#4a1014);border-radius:6px 6px 0 0;color:#f3e6c8;font:700 16px var(--serif,Georgia,serif);letter-spacing:2px}
+.oh114 .dn114{padding:6px 14px;border:1px solid #c9a24a;border-radius:5px;background:rgba(0,0,0,.25);color:#f3e6c8;font:700 14px var(--type,monospace);cursor:pointer}
+.ob114{flex:1;min-height:0;overflow:hidden;padding:14px 16px}.ob114>[data-pn114]>*{margin-top:0}
+.st114{display:none}
+#modal .pop.fl114 > .foot.e114{display:none}
+#modal .pop.fl114 > .foot,#modal .pop.fl114 > .ft62{justify-content:flex-end}
+@media (prefers-reduced-motion:reduce){#modal .pop.fl114 .bt114.g114,.ov114{animation:none!important}}
+body.rm103 #modal .pop.fl114 .bt114.g114,body.rm103 .ov114{animation:none!important}
+#modal .pop.fl114 .gr91{grid-template-columns:minmax(0,1fr)}#modal .pop.fl114 .pi114.pn114 .pw91{border:0;border-radius:0}
+#modal .pop.fl114 .fa114 .cc91{margin:0;font-size:15px;line-height:1.5}
+/* long lists let out of their inner scroll, then in columns or tables side by side */
+#modal .ns114{max-height:none!important;overflow:visible!important}
+#modal .pop.ns114p{max-height:none!important;overflow:visible!important}
+#modal .gr114{display:grid!important;grid-template-columns:repeat(var(--n114),minmax(0,1fr));gap:8px 14px;align-items:start}
+#modal .sp114{display:grid;grid-template-columns:repeat(var(--n114),minmax(0,1fr));gap:14px;align-items:start}#modal .sp114>table{width:100%;margin:0}
+#modal .sp114 .cl114{pointer-events:none}
+/* the trust document as a broadsheet: the title and the signatures across, the articles in three columns */
+#modal .pop.doc35{width:min(1820px,94vw)!important;max-width:94vw!important}
+#modal .pop.doc35 .pg35{column-count:3;column-gap:44px;column-rule:1px solid #8a6a2a55}
+#modal .pop.doc35 .pg35>.seal35,#modal .pop.doc35 .pg35>.no35,#modal .pop.doc35 .pg35>h2,#modal .pop.doc35 .pg35>h3,#modal .pop.doc35 .pg35>.it35,#modal .pop.doc35 .pg35>.sgs35,#modal .pop.doc35 .pg35>.st35{column-span:all}
+#modal .pop.doc35 .pg35>h4{break-after:avoid;margin-top:0}#modal .pop.doc35 .pg35 li{break-inside:avoid}
+#modal .pop.doc35 .sg35{border-top:0;padding-top:0}#modal .pop.doc35 .sn35{margin-top:0;min-height:34px;line-height:34px}#modal .pop.doc35 .sl35{border-top:1px solid #8a6a2a;padding-top:3px}
+
+#modal .pop.fl114 .bpo39b:not(.on){display:none}
+
+#modal .co114{column-count:var(--n114);column-gap:18px;column-fill:balance}
+#modal .co114>*{break-inside:avoid-column}#modal .co114>.ag62,#modal .co114>table,#modal .co114>ul{break-inside:auto}
+#modal .co114>:first-child:is(.hero62,.v9sum,h2,h3,.sm62,.rq35){column-span:all}
+#modal .co114>.ag62:first-of-type{margin-top:0}
+#modal .co114 .of62{grid-template-columns:30px minmax(0,1fr) auto;gap:8px;padding:3px 8px;margin-top:4px;break-inside:avoid}
+#modal .co114 .of62>.av62{width:30px;height:30px;font-size:12px}#modal .co114 .of62 .who62{display:flex;gap:6px;align-items:baseline;min-width:0;white-space:nowrap;overflow:hidden}
+#modal .co114 .of62 .who62 b{display:inline;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:0}#modal .co114 .of62 .who62 small{display:inline;overflow:hidden;text-overflow:ellipsis;flex:1 1 0;min-width:0}
+#modal .co114 .of62 .rk62s,#modal .co114 .of62 .pl62,#modal .co114 .of62 .gt62{display:none}
+#modal .co114 .ag62{padding:8px 10px;margin-top:10px}#modal .co114 .ag62 .agh62{break-after:avoid}
+/* end v114 css */
 
 
 </style>

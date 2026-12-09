@@ -1060,3 +1060,10 @@ Four sub-tabs: Streets (one district at a time) · Who's Who (one roster) · Rel
 - **Stories wait:** nothing opens by itself; the candle waits. Stories that came on a date now wait for their chapter.
 - **v113b — the story's flair:** every poster's left side carries THE SCENE (italic, a paragraph of place), a quote with a gold rule and its speaker, and ON THE STREET (a bordeaux label, one rumour). Hand-written for chapters, city steps and named stories; by mood and kind for the rest.
 - **v113b — no dates:** quests have no deadline ("no deadline — when you are ready"); the Don's decision waits as long as it takes.
+
+## v114 — popups part 2 (Session 58)
+- **The story flows:** the poster's left side is one running text in the story's font — the story, the scene, the quote as a sentence ("…," says Sal.), "Word on the street:", and THE OBJECTIVE last. No box, no headings (the owner: "make the text flow from the upper part to the lower part and make it fun to read").
+- **Files like the person page:** title on top; left a picture (a portrait; a night scene with the place's emblem and a ribbon; the city's night plan) with two rings at its foot (level and crew, purity, conquest and heat, owners and branches, on guard and the chance to stop a strike, trust and years …) and the facts under it; middle the numbers in one row and the file's content; right a rail of large buttons — the gold one is the main action, plain ones open a panel over the middle (✔ DONE, Esc). Nothing is rebuilt: the old buttons are moved, so they work as before.
+- **The HQ** keeps its three columns; three rings under its picture (defence, attack, cover). **The trust document** reads as a broadsheet: three columns, the title and the signatures across.
+- **No popup scrolls inside:** a long list goes into 2–4 columns, a long table splits side by side, a body of many parts goes into newspaper columns, and the popup grows wider (up to 1,820 px) before it is drawn smaller (never under 0.8).
+

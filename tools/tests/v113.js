@@ -100,7 +100,7 @@ const fx=async(id,arg)=>{await p.evaluate(([id,arg])=>{document.querySelectorAll
 		return {on:!!F,sc:F?(F.querySelector(".sc113b")||{}).textContent||"":"",qt:F?(F.querySelector(".qt113b")||{}).textContent||"":"",rm:F?(F.querySelector(".rm113b")||{}).textContent||"":"",title:(P&&P.querySelector("h2,h3,.title")||{}).textContent||"",
 			fit:!!pr&&pr.bottom<=innerHeight+2&&pr.top>=-2,inS:!!(F&&F.closest(".story"))};});};
 R=await fx("c113_0",{});
-T(R.on&&R.sc.length>60&&/—/.test(R.qt)&&/ON THE STREET/.test(R.rm)&&R.inS,'the chapter poster has THE SCENE, a quote with its speaker and ON THE STREET on its left side');
+T(R.on&&R.sc.length>60&&/says /.test(R.qt)&&/Word on the street/.test(R.rm)&&R.inS,'the chapter poster tells its scene, a line of speech (says …) and the word on the street as one story (v114)');
 T(R.fit,'the chapter poster with its flair fits the view');
 await p.screenshot({path:'shots/v113b_ch_'+H+'.png'});
 R=await fx("citystep",{city:"San Diego",state:"California",step:3});
