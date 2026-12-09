@@ -11056,9 +11056,9 @@ function bioGen25(n){const f=first25(n),r=rng((G?G.seed:"")+"|bio25|"+n),p=a=>pi
 	const J=jr25(n);if(J)return [`${n} writes for the ${J.paper} on the ${J.beat} beat.`,`${f} has been a reporter for ${J.yrs} years and lives in ${J.home}.`,`${f} ${J.style}.`,`Colleagues know that ${f} ${J.habit}.`,
 		`The best stories come from ${J.src}.`,J.host>=60?`${f} has written about organised crime for years and wants one more big name on a front page.`:J.host>=35?`${f} is curious about the Virellis but has not decided what to make of them.`:`${f} is more interested in parties and money than in crime.`,
 		`Few people know that ${f} ${J.weak}.`,`A reporter like ${f} can bury a story or make one — the question is who gets there first.`].join(" ");
-	const R=(G.recruits||{})[n];const S=R?RSRC.find(s=>s.id===R.src):null,st=CREWSTATS[n]||(R&&R.st)||[1,1,1,1],age=R&&R.age?R.age:19+Math.floor(r()*24),home=R&&R.home?(DISTRICTS.find(d=>d.id===R.home)||{}).n:null,loy=v10LoyOf(n);
+	const R=(G.recruits||{})[n];const S=R?RSRC.find(s=>s.id===R.src):null,st=CREWSTATS[n]||(R&&R.st)||[1,1,1,1],age=R&&R.age?R.age:(r(),Math.floor(age44(n))),home=R&&R.home?(DISTRICTS.find(d=>d.id===R.home)||{}).n:null,loy=v10LoyOf(n);
 	const best=["fighting","moving unseen","driving","talking"][st.slice(0,4).indexOf(Math.max(...st.slice(0,4)))];
-	return [`${f} is ${age} years old${home?" and grew up in "+home:""}.`,S?`${f} came in through ${S.n.toLowerCase()} — ${String(S.where).replace(/\.$/,"")}.`:p(BG25.street),p(BG25.street),
+	return [`${f} is ${age} years old${home?" and grew up in "+home:""}.`,S?`${f} came in through ${S.n.toLowerCase()} — ${String(S.where).replace(/\.$/,"")}.`:p(BG25.street.slice(0,2)),p(BG25.street.slice(2)),
 		`What ${f} does best is ${best}, and everybody who has worked with ${f} says so.`,R&&R.gang&&FAC[R.gang]?`Old ties to the ${FAC[R.gang].n} still come up when the drinks get strong.`:p(BG25.fam).split("Nonna's").join("the family's"),
 		p(BG25.habit),loy>=75?BG25.loyHi.split("{f}").join(f):loy>=45?BG25.loyMid.split("{f}").join(f):BG25.loyLo.split("{f}").join(f),
 		`Today ${f} ${crewStatus(n)==="idle"?"waits for the next job":"is "+crewStatus(n)}, and the next job could change everything.`].join(" ");}
@@ -23621,7 +23621,7 @@ function eyes76(hw,hh,cy,ey,ex,my,fem,kid,age,R){const q=x=>(+x).toFixed(1),dk="
 	if(!kid&&age>=60)h+=`<path d="M45 80 q5 2 10 0 M46 83 q4 1.6 8 0" fill="none" stroke="#000" stroke-width=".5" opacity=".25"/>`;
 	return h;}
 face75=function(n){const SC=scar76(n),key=n+"|"+(G&&G.seed)+"|"+((G.made||{})[n]?1:0)+"|"+SC;if(FC75.has(key))return FC75.get(key);let R;try{R=rng((G.seed||"")+"|face75|"+n);}catch(e){let s=0;for(const c of n)s=(s*31+c.charCodeAt(0))>>>0;R=()=>(s=(s*1664525+1013904223)>>>0)/4294967296;}
-	let s2=7;for(const c of String(n))s2=(s2*33+c.charCodeAt(0))>>>0;const R2=()=>(s2=(s2*1664525+1013904223)>>>0)/4294967296,f1=x=>(+x).toFixed(1);const pk=a=>a[Math.floor(R()*a.length)],E=eth75(n),role=role75(n),kid=role==="kid";let g="m",age=22+Math.floor(R()*38);try{g=gender53(n);const p=G.fam22.p[n];if(p)age=age22(p);}catch(e){}
+	let s2=7;for(const c of String(n))s2=(s2*33+c.charCodeAt(0))>>>0;const R2=()=>(s2=(s2*1664525+1013904223)>>>0)/4294967296,f1=x=>(+x).toFixed(1);const pk=a=>a[Math.floor(R()*a.length)],E=eth75(n),role=role75(n),kid=role==="kid";let g="m",age=22+Math.floor(R()*38);try{g=gender53(n);const p=G.fam22.p[n];if(p)age=age22(p);else{const a=age44(n);if(a>0)age=Math.floor(a);}}catch(e){}
 	const fem=g==="f",skin=pk(SKIN75[E]||SKIN75.white),dk="#1c110b",hw=(kid?17:fem?18.5:20)+R()*2.5,hh=(kid?19:23)+R()*3,cy=kid?56:52,top=cy-hh,
 		grey=age>=58||(age>=46&&R()<.4),hc=grey?pk(["#b9b3aa","#8f8a84","#d8d4cc"]):E==="white"||E==="slav"?pk(["#3a2616","#6b4423","#b98a3e","#8a3a1c","#1f1611"]):E==="ital"?pk(["#1f1611","#2e1d12","#4a2f1a"]):pk(["#120d0a","#1a120d","#241710"]);
 	const OUT={boss:"#23232b",suit:pk(["#2b2f3a","#3a2f28","#1f2a2a"]),office:pk(["#3b3f4a","#4a4038"]),street:(()=>{try{const W_=who24(n);return (W_.riv&&FAC[W_.riv.fac]&&FAC[W_.riv.fac].c)||pk(["#3d4a2a","#2f3340","#4a2a2a","#3a3a3a"]);}catch(e){return "#3a3a3a";}})(),biker:"#17130f",cop:"#1c2a4a",lab:"#e9e6dc",priest:"#121212",work:pk(["#5a4a36","#3f4f5a","#6a3a2e","#4a5a3a"]),kid:pk(["#7a3b3b","#3b5a7a","#5a7a3b"])};
@@ -23748,13 +23748,13 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 	const b=e.target.closest&&e.target.closest("[data-bg76]");if(b){e.preventDefault();e.stopPropagation();bgPop76(b.dataset.bg76);}});
 /* ---------- the popup behind the small 📜 on every person page ---------- */
 function bgPop76raw(n){let chips="";try{const E=eth75(n),role=role75(n),sc=scar76(n);chips=chip62("🎭 "+(ROLE76[role]||role).replace(/^an? /,""))+chip62("🌍 "+(ETH76[E]||E).replace(/^an? /,""))+(prison76(n)?chip62("⛓️ did time","r"):"")+(sc?chip62("🩹 scarred","r"):"");}catch(e){}
-	pop62("bg76:"+n,{ic:"📜",kick:"Background",title:esc(n),w:860,cls:"bgp76",body:`<div class="bg76"><span class="bp76">${face75(n)}</span><div class="bt76"><p>${link76(bg76(n),n)}</p><div class="bc76">${chips}</div></div></div>`,
+	pop62("bg76:"+n,{ic:"📜",kick:"Background",title:esc(n),w:860,cls:"bgp76",body:`<div class="bg76"><span class="bp76">${face75(n)}</span><div class="bt76"><p>${link76(typeof bg8_119==="function"?bg8_119(n).join(" "):bg76(n),n)}</p><div class="bc76">${chips}</div></div></div>`,
 		foot:btn62("📂 What we hold on them","","bgF76")+btn62("Close","g","bgX76")},1);
 	const m=$("#modal"),x=m.querySelector("#bgX76");if(x)x.onclick=()=>m.querySelector("#alClose").click();
 	const f=m.querySelector("#bgF76");if(f)f.onclick=()=>{m.querySelector("#alClose").click();setTimeout(()=>{try{const p=$("#modal .pop");if(p&&p._open49)p._open49("bg");}catch(e){}},60);};}
 const bgPop76=stack32(bgPop76raw,n=>"bg76:"+n);
 {const _l=lay49;lay49=function(n){const r=_l.apply(this,arguments);try{const pop=$("#modal .pop");if(pop){const b=pop.querySelector(".bgb49");if(b)b.onclick=e=>{e.stopPropagation();bgPop76(n);};
-		const p=pop.querySelector('[data-pn49="bg"] > p');if(p)p.innerHTML=link76(bg76(n),n);}}catch(e){console.warn("v76 bg",e);}return r;};}
+		const p=pop.querySelector('[data-pn49="bg"] > p');if(p)p.innerHTML=link76(typeof bg8_119==="function"?bg8_119(n).join(" "):bg76(n),n);}}catch(e){console.warn("v76 bg",e);}return r;};}
 /* ---------- what was left ---------- */
 /* the roster: portraits and the rank badge on every card */
 {const _c=card65;card65=function(r){let h=_c.apply(this,arguments);try{let rk="";try{const t=titles24(r.n)[0];if(t)rk=`<i class="rk76" title="${esc(t[1])}">${t[0]}</i>`;}catch(e){}
@@ -27787,7 +27787,7 @@ function fams88(){const sd=G.seed;if(FC88&&FC88.s===sd)return FC88.L;PB88.clear(
 			const sp=add({n:spF+" "+spS,g:son?"f":"m",a0:a+sh88(t+"sa",5)-2,gen:2,fam:F.id,her:ital?"Italian-American":mix[0]+"-American",inl:1});
 			F.g2.push({p:kid,sp,her:ital?"Italian":"half Italian, half "+mix[0]});
 			const csur=son?S:spS,n3=1+sh88(t+"n3",3);for(let j=0;j<n3;j++){const u=t+"|g"+j,m=sh88(u+"x",2)===0,a3=Math.max(18,a-24-sh88(u+"a",8)),mar=sh88(u+"mr",100)<35&&a3>=24;
-				const c=add({n:(m?AMM88[sh88(u+"n",AMM88.length)]:AMF88[sh88(u+"n",AMF88.length)])+" "+csur,g:m?"m":"f",a0:a3,gen:3,fam:F.id,her:ital?"Italian-American":"half Italian, half "+mix[0],mar,job:JOB88[sh88(u+"j",JOB88.length)]});
+				const c=add({n:(m?AMM88[sh88(u+"n",AMM88.length)]:AMF88[sh88(u+"n",AMF88.length)])+" "+csur,g:m?"m":"f",a0:a3,gen:3,fam:F.id,her:ital?"Italian-American":"half Italian, half "+mix[0],mar,job:JOB88[sh88(u+"j",JOB88.length)].replace(/\b(his|her) own\b/,(m?"his":"her")+" own")});
 				F.g3.push(c);if(mar)F.kids+=1+sh88(u+"k",2);}}
 		L.push(F);});
 	FC88={s:sd,L};return L;}
@@ -31319,7 +31319,7 @@ function mini105(x,lab,me){let f="";try{f=face75(x);}catch(e){}const P=(G.fam22|
 function story105(pop,n){const b=pop.querySelector('.b1-49 [data-pan49="st"]');if(!b||b.dataset.v105)return;b.dataset.v105=1;const s=pop.querySelector('.st49 [data-pn49="st"] .st32');let body="";
 	if(s){const g=s.querySelector(".sr32 span"),pc=s.querySelector(".sr32 em"),bar=s.querySelector(".sr32 .gg32 b"),W=[...s.querySelectorAll(".sw32 span")].slice(0,V105.wish);
 		body=`<span class="gl105">${g?g.innerHTML:"A goal of their own"}<span class="pc105">${pc?esc(pc.textContent):""}</span></span><span class="gg105"><b style="${bar?esc(bar.getAttribute("style")||""):"transform:scaleX(0)"}"></b></span>${W.map(w=>`<span class="wn105">${w.innerHTML}</span>`).join("")}`;}
-	else{let t="";try{t=bg76(n);}catch(e){}const S=(t.match(/[^.!?]+[.!?]+/g)||[t]).slice(0,2).join(" ");body=`<span class="wn105 q105">“${esc(S)}”</span><span class="wn105 mu105">No storyline — only the family and Luis's inner circle carry one.</span>`;}
+	else{let t="";try{t=typeof bg8_119==="function"?bg8_119(n).join(" "):bg76(n);}catch(e){}const S=(t.match(/[^.!?]+[.!?]+/g)||[t]).slice(0,2).join(" ");body=`<span class="wn105 q105">“${esc(S)}”</span><span class="wn105 mu105">No storyline — only the family and Luis's inner circle carry one.</span>`;}
 	b.classList.add("pv105");b.innerHTML=`<span class="tt105"><i>📖</i><b>STORY</b><u>OPEN ›</u></span><span class="bd105">${body}</span>`;}
 function tree105(pop,n){const b=pop.querySelector(".b1-49 [data-ft49]");if(!b||b.dataset.v105)return;b.dataset.v105=1;const P=(G.fam22||{}).p||{},me=P[n];let body="",cnt="";
 	if(me){const par=((me.par)||[]).filter(y=>P[y]),kids=Object.values(P).filter(c=>(c.par||[]).includes(n)).sort((a,b)=>a.b-b.b).map(c=>c.n),sib=Object.values(P).filter(c=>c.n!==n&&(c.par||[]).some(x=>par.includes(x))).length;
@@ -32145,7 +32145,7 @@ function defs109(){if(document.getElementById("defs109"))return;const ink="#120c
 	<symbol id="city109" viewBox="0 0 600 750">${city}</symbol></defs>`;document.body.appendChild(s);}
 /* the person → the drawing's inputs */
 function pp109(n){let R;try{R=rng((G.seed||"")+"|ink109|"+n);}catch(e){let s=0;for(const c of String(n))s=(s*31+c.charCodeAt(0))>>>0;R=()=>(s=(s*1664525+1013904223)>>>0)/4294967296;}
-	const pk=a=>a[Math.floor(R()*a.length)],E=eth75(n),role=role75(n),kid=role==="kid";let g="m",age=22+Math.floor(R()*38);try{g=gender53(n);const p=G.fam22.p[n];if(p)age=age22(p);}catch(e){}
+	const pk=a=>a[Math.floor(R()*a.length)],E=eth75(n),role=role75(n),kid=role==="kid";let g="m",age=22+Math.floor(R()*38);try{g=gender53(n);const p=G.fam22.p[n];if(p)age=age22(p);else{const a=age44(n);if(a>0)age=Math.floor(a);}}catch(e){}
 	const f=g==="f",skin=pk(SKIN75[E]||SKIN75.white),grey=age>=58||(age>=46&&R()<.4);
 	const hairC=grey?pk(["#b9b3aa","#8f8a84","#d8d4cc"]):E==="white"||E==="slav"?pk(["#3a2616","#6b4423","#b98a3e","#8a3a1c","#1f1611"]):E==="ital"?pk(["#1f1611","#2e1d12","#4a2f1a"]):pk(["#120d0a","#1a120d","#241710"]);
 	const hair=f?(kid?pk(["long","bob"]):age>60?pk(["bun","bun","bob"]):pk(["long","waves","bob","bun","waves"])):kid?pk(["short","short","curly"]):(age>42&&R()<.3)?"bald":E==="black"?pk(["buzz","buzz","curly","short","bald"]):pk(["slick","slick","short","buzz","bald"]);
@@ -32197,7 +32197,7 @@ function ink109(P){const CX=CX109,G=geo109(P),H=hair109(G,P),B=beard109(G,P),Gl=
 	if(Gl)s+=`<path d="${Gl.L}" fill="${Gl.tint?"#2a3a40":"#fff"}" opacity="${Gl.tint?.75:.15}"/><path d="${Gl.R}" fill="${Gl.tint?"#2a3a40":"#fff"}" opacity="${Gl.tint?.8:.15}"/>`+[Gl.L,Gl.R,Gl.bridge,...Gl.arms].map(d=>`<path d="${d}" fill="none" stroke="${ink}" stroke-width="4"/>`).join("");
 	return s;}
 const FC109=new Map();
-face75=function(n){let key=n;try{key=n+"|"+(G&&G.seed)+"|"+((G.made||{})[n]?1:0)+"|"+scar76(n)+"|"+role75(n);}catch(e){}let t=FC109.get(key);
+face75=function(n){let key=n;try{key=n+"|"+(G&&G.seed)+"|"+((G.made||{})[n]?1:0)+"|"+scar76(n)+"|"+role75(n)+"|"+(typeof rank119==="function"?rank119(n):0)+"|"+Math.floor((G.t||0)/3650);}catch(e){}let t=FC109.get(key);
 	if(!t){try{if(document.body)defs109();const P=pp109(n);let pr="";try{const k=job85(n);if(k&&PROP85[k])pr=`<g data-j85="${k}">${PROP85[k]}</g>`;}catch(e){}
 		/* the clip ids come from the person: the same person drawn twice on a page carries the same shapes, so a repeated id is harmless, and the string stays the same on every draw */
 		const u="k"+(Math.abs(hstr(String(key)))>>>0).toString(36)+"_";t=`<svg class="fc75 d76" data-ink109="1" viewBox="0 0 100 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><svg x="0" y="0" width="100" height="120" viewBox="40 60 520 650" preserveAspectRatio="xMidYMid slice">${ink109(P).replace(/k@/g,u)}</svg>${pr}</svg>`;}
@@ -32354,12 +32354,12 @@ function tok109(t,n,X){const pr=pro93(n);let f=first22(n).replace(/[“”"]/g,"
 function pk109(n,k,L){return L[Math.floor(frac(G.seed,"bg109",n,k)*L.length)];}
 function law109(n){try{const L=lawyers42().find(x=>x.n===n);if(!L)return null;const P=BGL109[L.sp]||BGL109.general,sp=(LSP42[L.sp]||["","defence"])[1].toLowerCase();
 	let cn="";try{const b=L.cn&&bb41(L.cn);if(b)cn=` and ${L.cnw||"knows"} ${b.t} ${b.n}`;}catch(e){}
-	const S=P.map((a,i)=>pk109(n,"l"+i,a));S.push(`${L.firm}, ${L.from}: ${L.yrs||5} years at the bar, wins ${L.win}% of ${sp} cases${cn}.`);return S.map(s=>tok109(s,n));}catch(e){return null;}}
+	const S=P.map((a,i)=>pk109(n,"l"+i,a));S.push(`{He} works at ${L.firm} in ${L.from}, has ${L.yrs||5} years at the bar and wins ${L.win}% of ${sp} cases.`);if(cn)S.push(`{He}${cn.replace(/^ and/,"")}.`);return S.map(s=>tok109(s,n));}catch(e){return null;}}
 function sp109(n){try{const p=sp46().find(x=>x.n===n);if(!p)return null;const P=BGS109[p.k];if(!P)return null;const city=String(p.from).split(",")[0];
-	const S=P.map((a,i)=>pk109(n,"s"+i,a));if(p.bio)S[3]=p.bio;S.push(`{f} lives in ${p.from}, travels as ${p.alias} and is ${p.age}; the flight to Los Angeles takes a day, the papers ${p.days} days.`);
+	const S=P.map((a,i)=>pk109(n,"s"+i,a));if(p.bio)S[3]=p.bio;S.push(`{f} lives in ${p.from}, travels as ${p.alias} and is ${Math.floor(age44(n))}; the flight to Los Angeles takes a day, the papers ${p.days} days.`);
 	return S.map(s=>tok109(s,n));}catch(e){return null;}}
 function pro109(n){try{const p=allPros41().find(x=>x.n===n);if(!p)return null;const P=BGP109[p.k];if(!P)return null;
-	const S=P.map((a,i)=>pk109(n,"p"+i,a));S.push(`${p.kl}, from ${p.from}: ${"★".repeat(p.st||1)} — ${money(p.rate||0)} a job, and the family's loyalty would start at ${p.loy}.`);return S.map(s=>tok109(s,n));}catch(e){return null;}}
+	const S=P.map((a,i)=>pk109(n,"p"+i,a));S.push(`{He} works out of ${p.from} as ${/^[aeiou]/i.test(p.kl)?"an":"a"} ${String(p.kl).toLowerCase()} rated ${["one still learning the trade","solid","good","very good","the best in the trade"][Math.max(0,Math.min(4,(p.st||1)-1))]}, charges ${money(p.rate||0)} a job and would come to the family with a loyalty of ${p.loy}.`);return S.map(s=>tok109(s,n));}catch(e){return null;}}
 function cand109(n){try{const V=v99Fix(),c=V.ls.find(x=>x.n===n)||V.pz.find(x=>x.n===n)||[].concat(...V.sc.map(s=>s.found||[])).find(x=>x&&x.n===n);if(!c)return null;
 	const P=BGF109[c.f]||BGF109.any,d=(DISTRICTS.find(x=>x.id===c.home)||{n:"South Los Angeles"}).n;let pr="a county jail";try{if(c.pr)pr=prison99(c.pr).n;}catch(e){}
 	const X={d,by:c.by||"a friend",prison:pr,crime:c.crime||"a charge nobody explained"};
@@ -34431,7 +34431,7 @@ function reg118(){if(!G)return null;const day=Math.floor(G.t),k=G.seed+"|"+day+"
 		W2.bribes.forEach(b=>{const c=cityOfScope118(b.scope),u=/^d:/.test(b.scope)?b.scope.slice(2):"";add({n:b.n,src:"off",tag:tagTxt118(b.t,"politician"),city:c,unit:u,org:b.cat,id:b.id,ref:b});});
 		W.people.forEach(p=>add({n:p.name,src:"riv",tag:"gangster",city:"Los Angeles",unit:p.dist,org:p.fac,id:p.id,ref:p,dead:gone(p)}));
 		allPros41().forEach(p=>add({n:p.n,src:"pro",tag:TPRO118[p.k]||tagTxt118(p.kl,"pi"),city:String(p.from||"").split(",")[0].trim(),unit:"",id:p.id,ref:p}));
-		sp46().forEach(s=>add({n:s.n,src:"sp",tag:TSP118[s.k]||"muscle",city:String(s.from||"").split(",")[0].trim(),unit:"",id:s.id,ref:s,g:"m"}));
+		sp46().forEach(s=>add({n:s.n,src:"sp",tag:TSP118[s.k]||"muscle",city:String(s.from||"").split(",")[0].trim(),unit:"",id:s.id,ref:s,g:FEM53.has(String(s.n).split(" ")[0])?"f":"m"}));
 		lawyers42().forEach(l=>add({n:l.n,src:"law",tag:"lawyer",city:l.from,unit:"",id:l.id,ref:l}));
 		cities90().forEach((C,city)=>{locals91(city).forEach(L=>add({n:L.n,src:"loc",tag:tagTxt118(L.job,"shop"),city,unit:L.unit,street:L.street,org:L.f||"",g:L.g,e:L.e,age:L.age,id:L.id,ref:L,ctry:C.ctry}));
 			wf118(city).forEach(w=>add({n:w.n,src:"wf",tag:w.tag,city,unit:w.unit,street:w.street,g:w.g,e:w.e,age:w.age,id:w.id,ref:w,ctry:C.ctry}));});
@@ -34843,7 +34843,7 @@ function seatTxt118b(F){const B=F.B,s=B.seats[F.i>=0?F.i:0],u=s&&s.u>=0&&B.units
 function bg118b(n){const F=find118b(n);if(!F)return "";const B=F.B,P=pers118b(B,F.k),i=F.i>=0?F.i:(F.k<B.base?F.k:0),s=B.seats[i],u=B.units[s.u],fe=P.g==="f",He=fe?"She":"He",he=fe?"she":"he",his=fe?"her":"his",him=fe?"her":"him";
 	const r=rng(G.seed+"|bg118b|"+n),t=title118b(B,s.r),L=lad118b(B)[s.r],where=s.pl||(u?unm118b(u):B.city),yrs=Math.max(1,Math.min(P.age-17,2+Math.floor(r()*18))),g=gone118bOf(B,F.k);
 	const above=s.p>=0?holder118b(B,s.p):-1,an=above>=0?(known118b(B,above,s.p)?name118b(B,above):"someone we do not know yet"):"an empty chair";
-	const S=[`${n} ${g&&F.i<0?"was":"is"} the ${t} of the ${B.n} in ${where}: ${L[3]}.`,
+	const S=[`${n} ${g&&F.i<0?"was":"is"} the ${t} of the ${B.n} in ${where}; the job is ${String(L[3]).replace(/:\s*/," — ")}.`,
 		B.kind==="syn"?`${He} was born in ${CTRY118B[B.cul]||"the old country"} and has been with the ${B.n} for ${yrs} years.`:B.kind==="biker"?`${He} has ridden with the ${B.n} for ${yrs} years and wears the ${u?u.city:B.city} rocker.`:B.kind==="broker"?`${He} has done hard time in four state prisons and came out of each one with more friends.`:`${He} grew up in ${u&&u.dist?where:(u?u.city:B.city)} and was jumped in at ${Math.min(P.age,15+Math.floor(r()*6))<18?18:Math.min(P.age,15+Math.floor(r()*6))}.`,
 		F.k>=B.base?`${He} came in from outside on ${fmtDate(P.d||0)}, straight into a ${title118b(B,P.in!=null?P.in:s.r)}'s seat.`:pick(r,[`${He} came up the ladder the slow way, one seat at a time.`,`${He} earned the seat when the one before ${him} went down.`,`${He} was picked for the seat over two older men, and they still remember it.`]),
 		s.p>=0?`${He} answers to ${an}${above>=0?", the "+title118b(B,B.seats[s.p].r):""}.`:`Nobody in the ${B.n} stands above ${him}.`,
@@ -35009,6 +35009,332 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 V111.noz+=",.tr118b";
 TUTOR["main|The trees"]="Every cartel, gang set, motor club chapter and La Eme's yards has a tree made with people, down to the lowest rank (adults only). A name shows as ?? until we learn it: pay the street (🔎 FIND OUT), sit down with them, ask around in their file, take one of theirs and ask in the cell, raid one of their spots, meet the locals who know them, or turn a set. When someone is killed, taken or arrested the seat opens: the best one below moves up — within days in a disciplined outfit, within weeks in a loose one — and the bottom is filled by new faces from outside. The last one who fell from a seat stays beside it for a year: a small portrait crossed out in red (⛓ when taken), with the sign of who did it on top — ours (Bone 17 on the street, La Cattedrale over a cartel) or the other outfit's. Blood is remembered: the outfit and its friends think less of whoever did it, its enemies a little better; BLOOD · LAST YEAR shows who hit them and how they stand with each. The other outfits do it to each other too — cartels over the same market, a cartel sending the gang that works for it against the gang of its rival, clubs against gangs — about six times a month in the whole world, plus the dead of the gang wars; grudges fade a little every month [PROPOSED numbers]. Click a known face for the person's page.";
 /* ===== end v118b ===== */
+/* ===== v119: the places' focus, the person's file (Session 64) ===== */
+/* Part 1 — every place has a fixed focus (golden rule 18 / docs/PLACES.md): one main and up to two side focuses. The main gives V119.main,
+   a side V119.side on the matching kind of building (through the fx38 wrapper) and opens building room that matches (slotsFor wrapper). Nothing random. */
+const V119={main:.25,side:.10,slotMain:2,slotSide:1,strike:.02,strikeMax:3,hoverMs:450,known:{bg:3,ch:2,lk:2},rumour:2};
+const FK119={deal:["💊","Dealing hub","Many people: trap houses take more and their crews sell more.",{trap:["take","sell"]}],
+	sea:["⚓","Sea connect","A port: warehouses store more and the cash runs from them are safer; room for docks.",{wh:["store","run"],safe:["hold"]}],
+	air:["✈️","Air connect","A big airport: warehouses store more and the cash runs from them are safer.",{wh:["store","run"],safe:["hold"]}],
+	border:["🛂","Border","A land crossing: warehouses and safe houses hold more, the runs are safer.",{wh:["store","run"],safe:["hold"]}],
+	lab:["⚗️","Labs","An industrial area: labs cook more.",{lab:["out"]}],
+	wh:["🏭","Warehouses","A crossroads of roads: warehouses store more and safe houses hide more.",{wh:["store"],safe:["hold"]}],
+	farm:["🌾","Farms","Jungle, mountain or valley: farms grow more.",{farm:["yld"]}],
+	wash:["💰","Laundering","Banks, casinos, property: fronts wash more and earn more.",{front:["laund","rev"],hq:["laund","rev"]}]};
+/* cities by name, regions by id: "main|side,side" (docs/PLACES.md) */
+const FOC119={"Los Angeles":"deal|sea,air","San Diego":"border|sea,lab","San Francisco":"wash|sea,deal","San Jose":"wash|lab","Santa Ana (Orange County)":"deal|wash",
+	"San Bernardino":"wh|lab","Fresno":"farm|wh","New York City":"deal|sea,wash","Chicago":"wh|deal","Houston":"sea|wh,deal","Dallas":"wh|deal","San Antonio":"wh|deal",
+	"El Paso":"border|wh","Austin":"deal","Phoenix":"wh|lab,deal","Las Vegas":"wash|deal","Miami":"sea|air,wash","Atlanta":"wh|air,deal","Charlotte":"wash|deal",
+	"Philadelphia":"deal|sea","Detroit":"border|lab,deal","Cleveland":"deal|lab",
+	"Tijuana":"border|lab","Mexico City":"deal|wash,air","Guadalajara":"lab|wash","Monterrey":"wash|wh","Toronto":"deal|wash","Montreal":"sea|deal","Vancouver":"sea|farm",
+	"Medellín":"lab|wash","Cali":"lab|wash","Bogotá":"wash|air,deal","São Paulo":"deal|wash","Rio de Janeiro":"deal|sea","Lima":"sea|deal","Buenos Aires":"sea|deal,wash","Rosario":"sea",
+	"Naples":"deal|sea","Palermo":"wash|sea","Milan":"wash|deal","Rotterdam":"sea|lab","Amsterdam":"deal|wash","Madrid":"wash|deal","Barcelona":"sea|deal","London":"wash|deal",
+	"Liverpool":"sea|wh","Moscow":"deal|wash","Saint Petersburg":"sea","Tangier":"sea|farm","Casablanca":"sea|deal","Lagos":"air|sea","Johannesburg":"wash|deal,air","Cape Town":"sea|deal",
+	"Guangzhou":"lab|wh","Hong Kong":"wash|sea","Shanghai":"sea|wash","Tokyo":"deal|wash","Osaka":"sea|deal","Bangkok":"air|deal","Pattaya":"deal","Dubai":"wash|sea","Abu Dhabi":"wash",
+	"Sydney":"deal|sea","Melbourne":"sea|deal","Auckland":"sea|deal",
+	mx_sinaloa:"farm|lab",mx_michoacan:"lab|farm",mx_manzanillo:"sea",fl_glades:"air|sea",cu_country:"farm",dr_hills:"air|farm",jm_blue:"farm|sea",co_cloud:"farm",co_buenaventura:"sea",
+	br_manaus:"farm|sea",br_santos:"sea",pe_andes:"farm|lab",bo_chapare:"farm|lab",py_pjc:"border|farm",it_calabria:"sea|farm",it_apulia:"sea",it_liguria:"farm",it_amiata:"farm",
+	it_abruzzo:"farm",it_campania:"farm",nl_rdam:"sea|lab",be_antw:"sea",es_galicia:"sea",my_cameron:"farm",ph_luzon:"lab|farm",ph_mindanao:"farm",mm_shan:"farm|lab",
+	gw_bissau:"air|sea",ke_mombasa:"sea",au_qld:"farm",pg_high:"farm",ae_dubai:"farm|sea"};
+/* the districts of the two district cities */
+const FOCD119={sla:"deal",watts:"deal",compton:"deal",ela:"deal",ingle:"deal",midc:"deal",ktown:"deal",dtla:"deal|wash",holly:"deal|wash",venice:"deal|wash",gard:"deal|wh",
+	carson:"sea|wh",lax:"air|wh",sunv:"lab|wh",elseg:"wh|lab",hawth:"lab|wh",sfv:"wh|lab",bev:"wash",burb:"wash",smon:"wash|deal",wla:"wash",glen:"wash",culver:"wash|deal",marina:"wash|sea",
+	sd_ysidro:"border|deal",sd_otay:"border|wh,lab",sd_barrio:"sea|lab",sd_point:"sea",sd_kearny:"lab|wh",sd_mira:"wh",sd_down:"deal|wash",sd_north:"deal",sd_city:"deal",sd_south:"deal",
+	sd_pacific:"deal",sd_ocean:"deal",sd_old:"deal",sd_university:"deal",sd_claire:"deal",sd_navajo:"deal",sd_balboa:"deal",sd_jolla:"wash",sd_torrey:"wash",sd_mission:"wash|deal",sd_uptown:"wash"};
+function parse119(s){const [m,r]=String(s||"").split("|");return {m,s:r?r.split(",").filter(Boolean):[]};}
+/* from tags only for a place nobody wrote yet: the same answer every time */
+function byTags119(t){t=new Set(t||[]);const m=t.has("border")?"border":t.has("port")?"sea":t.has("tropical-jungle")||t.has("mountain")?"farm":t.has("rural-agri")?"farm":t.has("industrial")?"lab":t.has("airport")?"air":"deal";
+	const s=[];if(m!=="sea"&&t.has("port"))s.push("sea");if(m!=="lab"&&t.has("industrial"))s.push("lab");if(s.length<2&&m!=="deal"&&["urban-poor","urban-mid","nightlife"].some(x=>t.has(x)))s.push("deal");return {m,s:s.slice(0,2)};}
+/* focus119(id or city name) → {m, s:[…], src "district" | "city" | "region" | "tags", city} */
+function focus119(x){if(!x)return null;try{if(FOCD119[x])return Object.assign(parse119(FOCD119[x]),{src:"district",city:cityOf90(x)});
+	const c=city90(x);if(c&&FOC119[x])return Object.assign(parse119(FOC119[x]),{src:"city",city:x});
+	if(FOC119[x])return Object.assign(parse119(FOC119[x]),{src:"region",city:cityOf90(x)});
+	let cn=null;try{cn=cityOf90(x);}catch(e){}if(cn&&FOC119[cn])return Object.assign(parse119(FOC119[cn]),{src:"city",city:cn});
+	const P=findPlace(x);if(P)return Object.assign(byTags119(P.t),{src:"tags",city:cn});
+	if(c){const t=new Set();(c.units||[]).forEach(u=>{const d=findPlace(u);(d&&d.t||[]).forEach(z=>t.add(z));});return Object.assign(byTags119([...t]),{src:"tags",city:x});}}catch(e){}return null;}
+function focTxt119(F,short){if(!F)return "";const one=k=>{const K=FK119[k];return K?K[0]+" "+K[1]:k;};return short?FK119[F.m][0]+F.s.map(k=>(FK119[k]||[""])[0]).join(""):one(F.m)+(F.s.length?" · "+F.s.map(one).join(" · "):"");}
+function focChips119(F){if(!F)return "";const c=(k,main)=>{const K=FK119[k];return K?`<span class="fc119 ${main?"m":"s"}" data-tip="${esc((main?"MAIN FOCUS: ":"SIDE FOCUS: ")+K[1]+". "+K[2]+" "+(main?"+"+Math.round(V119.main*100):"+"+Math.round(V119.side*100))+"% [PROPOSED].")}">${K[0]} ${K[1]}</span>`:"";};
+	return `<span class="fw119">${c(F.m,1)}${F.s.map(k=>c(k,0)).join("")}<i class="if84" data-tip="${esc("The place's focus: what it is good for. The main focus gives +"+Math.round(V119.main*100)+"% and a side focus +"+Math.round(V119.side*100)+"% on the matching buildings [PROPOSED], and opens room for them (a farm, a lab, a warehouse). Fixed per place in docs/PLACES.md — never random.")}">ⓘ</i></span>`;}
+/* the old v43c plan focus reads the new one */
+{const _f=focus43c;focus43c=function(c){const r=_f.apply(this,arguments);try{const F=focus119(c);if(!F||!r||typeof r!=="object")return r;const has=k=>F.m===k||F.s.includes(k);
+	const f=F.m==="farm"?(has("lab")?"fl":has("wh")||has("sea")?"fw":"farm"):F.m==="lab"?"lab":"deal";return Object.assign({},r,{f,f119:F});}catch(e){return r;}};}
+{const _k=kind113;kind113=function(c){try{const F=focus119(c);if(F){const has=k=>F.m===k||F.s.includes(k);if(has("border"))return "border";if(has("sea"))return "port";}}catch(e){}return _k.apply(this,arguments);};}
+/* room that matches the focus */
+{const _s=slotsFor;slotsFor=function(d){const r=_s.apply(this,arguments);try{if(!d)return r;const F=focus119(d.id)||null;if(!F)return r;const o=Object.assign({},r),add=(k,n)=>{if(!(o[k]>0))o[k]=n;};
+	const want={farm:"farm",lab:"lab",wh:"wh",sea:"wh",air:"wh",border:"wh"};[F.m].concat(F.s).forEach((k,i)=>{const sl=want[k];if(sl)add(sl,i?V119.slotSide:V119.slotMain);if(k==="sea")add("dock",i?1:2);if(k==="border")add("tunnel",1);if(k==="air")add("strip",1);});return o;}catch(e){return r;}};}
+/* the bonus on the matching buildings */
+{const _x=fx38;fx38=function(o){const e=_x.apply(this,arguments);try{if(!o||!o.dist)return e;const F=focus119(o.dist);if(!F)return e;const k=o.k||((SPECS.find(s=>s.id===o.spec)||{}).k);let r=null;
+	[F.m].concat(F.s).forEach((f,i)=>{const K=FK119[f];const keys=K&&K[3][k];if(!keys)return;r=r||Object.assign({},e);keys.forEach(z=>{r[z]=(r[z]||0)+(i?V119.side:V119.main);});});return r||e;}catch(x){return e;}};}
+/* names of provinces the borders put in the wrong place */
+const PROV119={"Montreal":"Québec","Hong Kong":"Hong Kong"};
+{const _p=placeGeo23;placeGeo23=function(r){const o=_p.apply(this,arguments);try{const n=r&&(r.n||r.name);if(o&&n&&PROV119[n]&&o.p!==PROV119[n])o.p=PROV119[n];}catch(e){}return o;};}
+try{PL90=null;if(typeof cities90==="function")cities90.c=null;}catch(e){}
+/* the city page and the district panel show it */
+{const _c=cityPop90;cityPop90=function(n){const r=_c.apply(this,arguments);try{const F=focus119(n),pop=$("#modal.on .cy90");if(F&&pop&&!pop.querySelector(".fw119")){const h=pop.querySelector(".k62")||pop.querySelector("h2,h3");
+	const d=document.createElement("div");d.className="fb119";d.innerHTML=`<b>FOCUS</b>${focChips119(F)}`;(h&&h.parentNode?h.parentNode:pop).insertBefore(d,h?h.nextSibling:pop.firstChild);}}catch(e){}return r;};}
+{const _r=renderPanel;renderPanel=function(){const r=_r.apply(this,arguments);try{const id=G.ui&&G.ui.sel,P=$("#dpanel");if(id&&P&&!P.querySelector(".fb119")){const F=focus119(id);if(F){const d=document.createElement("div");d.className="fb119 dp119";d.innerHTML=`<b>FOCUS</b>${focChips119(F)}`;
+	const h=P.querySelector("h2,h3,.title");(h&&h.parentNode?h.parentNode:P).insertBefore(d,h?h.nextSibling:P.firstChild);}}}catch(e){}return r;};}
+/* Part 2 — the bugs the owner's check found, and the ages: one age for the text, the face and the profile (golden rule 23) */
+/* a few people whose age the story fixes */
+const AGE119={"Salvatore “Sal” Bianchi":22};
+/* golden rule 23: one age — a hand-written bio that names the age ("Adri is twenty-nine") is the age at the start */
+const NW119={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90},SA119=new Map();
+function stated119(n){if(SA119.has(n))return SA119.get(n);let v=null;try{const t=(typeof BIO25!=="undefined"&&BIO25[n])||(typeof BIO32!=="undefined"&&BIO32[n])||"";
+	const M=String(t).split(/(?<=\.)\s/).slice(0,4).join(" ").matchAll(/\bis (\d{2}|[a-z]+(?:-[a-z]+)?)(?= and\b|,|\.| years)/g);for(const m of M){let x=null;if(/^\d+$/.test(m[1]))x=+m[1];else{x=0;for(const w of m[1].split("-")){if(NW119[w]==null){x=null;break;}x+=NW119[w];}}if(x>=14&&x<=95){v=x;break;}}}catch(e){}SA119.set(n,v);return v;}
+{const _a=age44;age44=function(n){try{if(AGE119[n]!=null)return AGE119[n]+Math.floor((G.t||0)/365.25);const sa=stated119(n);if(sa!=null&&!(G.fam22&&G.fam22.p&&G.fam22.p[n]))return sa+Math.floor((G.t||0)/365.25);if(!BUILD118){const R=rg118(n);if(R&&R.src==="tree"&&R.age)return R.age;}}catch(e){}return _a.apply(this,arguments);};}
+/* the parish families: a background of their own (they used the recruits' text, which repeated itself) */
+const PAR119={g1:["{He} crossed the ocean in {came} with one suitcase and the address of a cousin who had promised a job.","{He} came over in {came}, worked the docks and the bakeries, and saved every dollar for the first house."],
+	g2:["{He} was born in Los Angeles to parents from {town}, {reg}, and grew up speaking their dialect at the table.","{He} grew up in Los Angeles between two languages: {reg} at home, English everywhere else."],
+	g3:["{He} grew up in Los Angeles, a grandchild of {town}, {reg}, and has been there twice for a wedding.","{He} is the third generation in Los Angeles; the stories of {town} come from the grandparents."],
+	ch:["Every Sunday {he} sits in the same pew at Our Lady Queen of the Angels, two rows behind the Virellis.","At the parish feasts {he} carries the trays, sets the tables and remembers who owes whom a visit.",
+		"{He} sings in the parish choir and knows every hymn the old priest likes.","The parish hall keys hang on {his} ring; whatever the feast, {he} opens and closes it."],
+	tie:["The {sur} family and the Virellis have stood as godparents to each other's children for two generations.","Nonna has known the {sur} family since the first Christmas Mass she attended in Los Angeles.",
+		"The {sur} family never asks the Virellis about the business, and the Virellis never forget a {sur} birthday."]};
+function parBg119(n){const p=pp88(n);if(!p)return null;const fe=p.g==="f",r=rng(G.seed+"|par119|"+n),pk=a=>a[Math.floor(r()*a.length)];let F=null;try{F=(fams88()||[]).find(x=>x.id===p.fam)||null;}catch(e){}
+	const He=fe?"She":"He",he=fe?"she":"he",his=fe?"her":"his",f=first25(n),age=Math.floor(age44(n)),sur=F?F.sur:String(n).split(" ").pop(),town=F?F.town:"Taormina",reg=F?F.reg:"Sicily",came=F?F.came:1960;
+	const fill=s=>s.replace(/\{He\}/g,He).replace(/\{he\}/g,he).replace(/\{his\}/g,his).replace(/\{sur\}/g,sur).replace(/\{town\}/g,town).replace(/\{reg\}/g,reg).replace(/\{came\}/g,came);
+	if(p.it)return [`${n} is ${age} and lives in Sicily, a cousin of the old Virelli side.`,`${f} ${p.job}.`,`${He} has never been to Los Angeles, but knows the family's stories by heart.`,
+		pk(["Summer evenings end on the piazza with the whole town walking the same three streets.","On feast days the whole village follows the saint's statue down to the sea."]),`${He} writes to Nonna at Christmas and Easter and never forgets a name.`,`A cousin like ${f} is a door to the old country, if the family ever needs one.`].join(" ");
+	const job=p.job?String(p.job).replace(/\b(his|her) own\b/,his+" own"):p.gen===1?"retired after forty years of hard work":"raising a family and working where the parish needs hands";
+	return [`${n} is ${age}${p.job?", works as "+job:", "+job}, and belongs to the ${sur} family of the parish.`,fill(pk(p.gen===1?PAR119.g1:p.gen===2?PAR119.g2:PAR119.g3)),
+		p.inl?`${He} married into the ${sur} family and is ${String(p.her||"").toLowerCase().replace(/^an? /,"")||"part of it"} by birth.`:p.gen===1?`${He} and ${fe?"her husband":"his wife"} have been married for more than fifty years and still argue about the garden.`:p.gen===2||p.mar?`${He} is married, and the children are the pride of the grandparents.`:`${He} is not married yet, which the aunts mention at every christening.`,
+		fill(pk(PAR119.ch)),fill(pk(PAR119.tie)),age>=70?`${He} has buried old friends and two parish priests, and still walks to Mass every morning.`:`${He} keeps out of the business and out of the papers, and the Virellis like it that way.`].join(" ");}
+{const _b=bg76;bg76=function(n){try{if(!BUILD118){const R=rg118(n);if(R&&(R.src==="par"||R.src==="cous")){const s=parBg119(n);if(s)return s;}}}catch(e){}return _b.apply(this,arguments);};}
+/* Part 3 — the person's file: 📜 Background (8 sentences) · 🧠 Character & personality (6) · 👤 Looks (4), for everyone in the Registry.
+   The texts are built from what the game already holds (the old background, the skills, the traits, the ties, the portrait's own settings),
+   so the words never disagree with the numbers or the face. Cached by person and week. */
+function pr119(n){let fe=false;try{fe=gender53(n)==="f";}catch(e){}const f=first25(n)||String(n).split(" ")[0];return {fe,f,He:fe?"She":"He",he:fe?"she":"he",His:fe?"Her":"His",his:fe?"her":"his",him:fe?"her":"him",himself:fe?"herself":"himself"};}
+function fill119(s,P){return String(s).replace(/\{He\}/g,P.He).replace(/\{he\}/g,P.he).replace(/\{His\}/g,P.His).replace(/\{his\}/g,P.his).replace(/\{him\}/g,P.him).replace(/\{himself\}/g,P.himself).replace(/\{f\}/g,P.f);}
+function plain119(t){let x=String(t||"");for(let i=0;i<3&&/&amp;/.test(x);i++)x=x.replace(/&amp;/g,"&");return x.replace(/<[^>]+>/g,"").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/📍/g,"").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\uFE0F?\s*/gu,"").replace(/\bhitmans\b/g,"hitmen").replace(/\s+/g," ").trim();}
+function split119(t){let S=[];try{S=sents76(t);}catch(e){}if(!S||!S.length)S=String(t).split(/(?<=[.!?])\s+(?=[A-Z“"])/);return S.map(s=>String(s).trim()).filter(s=>s.length>2);}
+function rr119(n,k){return rng((G&&G.seed)+"|"+k+"|"+n);}
+function pick119(r,a){return a[Math.floor(r()*a.length)];}
+function reRx119(s){return String(s).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
+function kind119(n){try{if(n==="Luis Virelli")return "luis";const W_=who24(n);if(W_.fam)return adult22(W_.fam)?"fam":"kid";const R=rg118(n),s=R&&R.src;
+	if(s==="crew"||(G.crew||[]).includes(n))return "ours";if(s==="off")return "off";if(s==="riv"||s==="tree")return "street";if(s==="pro"||s==="law"||s==="sp")return "pro";if(s==="par")return "par";if(s==="cous")return "cous";
+	if(s==="loc"||s==="wf")return "loc";if(s==="con"||s==="new32")return "con";return "other";}catch(e){return "other";}}
+function where119(n){try{const W_=who24(n);if(W_.fam||n==="Luis Virelli")return "Florence Avenue in South Los Angeles";const R=rg118(n);if(R){if(R.ctry&&R.ctry!==USA23&&R.city)return R.city+", "+R.ctry;const p=place118(R);if(p)return p;if(R.city)return R.city;}
+	const Rc=(G.recruits||{})[n];if(Rc&&Rc.home){const d=DISTRICTS.find(x=>x.id===Rc.home);if(d)return d.n+", Los Angeles";}}catch(e){}return "Los Angeles";}
+/* ---------- 📜 background, 8 sentences ---------- */
+const BGX119={
+	fam:{street:["{His} father left early; {his} mother worked two jobs and still made it to every court date.","{He} grew up the middle one of five, in two rooms, with an older brother already in the life.","{His} mother cleaned offices downtown at night, and {his} uncle taught {him} the corners by day."],
+		off:["{His} father was a union man and {his} mother taught third grade for thirty-one years.","{He} comes from a family of civil servants who believe in pensions, paperwork and Sunday roast.","{His} parents still live in the house {he} grew up in, and {he} visits every second Sunday."],
+		pro:["{His} parents scraped together the money for {his} schooling and never asked where {his} later money came from.","{He} is the only one in {his} family who left the old neighbourhood, and the family has not quite forgiven it.","{His} father was a tailor and taught {him} that the work is in the details nobody sees."],
+		ours:["{His} mother still lives on the same block and thinks {he} works in deliveries.","{He} has a younger sister {he} put through college with money {he} never explains.","{His} father did eleven years and came out quieter; {he} learned from that what not to do."],
+		other:["{He} has two brothers, one in the army and one nobody talks about.","{His} parents ran a small shop for twenty years before the rent killed it.","{He} grew up with a grandmother who prayed for {him} every evening and still does."]},
+	lev:{street:["{He} wants more corners and more respect, and a sit-down with the right offer could turn {him} either way.","{His} weak spot is {his} family: a man who threatens them gets a war, a man who protects them gets a friend.","Money moves {him}, but pride moves {him} faster: an insult in public is never forgotten."],
+		off:["{His} weak spot is money: a pension that will not cover the life {he} has grown used to.","{He} wants the next post up the ladder, and whoever helps {him} get it will be remembered.","Fear of scandal keeps {him} careful, and the right photograph would make {him} very cooperative."],
+		pro:["{He} wants steady work and no questions, and a family that pays on time is worth a great deal to {him}.","{His} lever is {his} pride in the work: hire {him} for the hard job and {he} will stay loyal.","An old debt from {his} first years in the trade is still open, and whoever settles it owns a favour."],
+		ours:["{He} wants a seat at a bigger table, and loyalty is the price {he} is ready to pay for it.","What {he} wants most is to be made, and {he} watches how the made men talk and dress.","{He} wants enough money to buy {his} mother a house, and that is what keeps {him} on the corner."],
+		con:["{He} wants to stay useful to the Virellis without ever being owned by them.","A favour owed both ways keeps {him} close, and {he} knows exactly how many {he} has left.","{He} would trade a name for a favour, but never for money."],
+		loc:["{He} wants a quiet street and a fair price, and {he} will remember who gave {him} either.","Money is tight for {him}, and a little help at the right time buys a lasting friend.","{He} keeps {his} eyes open and {his} mouth shut, unless the right person asks."],
+		par:["{He} wants the family respected at the parish, and the Virellis can give that.","What {he} values most is the name of {his} family, and nobody in the parish forgets a slight."],
+		cous:["{He} would open the doors of the old country for the family, if anyone asks in the right way.","What {he} wants is a visit from Los Angeles, and a little help for the town's feast."],
+		fam:["{He} wants the family to stay together, whatever the business costs.","What holds {him} is Nonna's table, and {he} would never put it at risk."],
+		kid:["The family wants {him} to finish school, and Nonna will make sure of it.","Everyone at the table expects {him} to be the one who goes to college."],
+		other:["{He} wants a better life than the one {he} was born into, and {he} is not fussy about the road.","{His} weak spot is a debt {he} cannot pay alone."]},
+	fill:["People on the street say {he} never forgets a face or a favour.","Those who know {him} say {he} keeps {his} word, even when it costs {him}.","Nobody can remember {him} ever arriving late or leaving early.","{He} keeps a small notebook and writes down every name {he} hears twice."]};
+const BG8C119=new Map();
+function bg8_119(n){const key=n+"|"+(G&&G.seed)+"|"+Math.floor((G.t||0)/7);if(BG8C119.has(key))return BG8C119.get(key);const P=pr119(n),K=kind119(n),r=rr119(n,"bg119");let raw="";try{raw=bg76(n);}catch(e){}
+	let S=split119(plain119(raw));const seen=new Set();S=S.filter(s=>{const k=s.toLowerCase().replace(/[^a-z]/g,"");if(!k||seen.has(k))return false;seen.add(k);return true;}).filter(s=>!/★|\$[\d,.]+ a job/.test(s));
+	S=S.map(s=>{const i=s.indexOf(":"),j=i>=0?s.indexOf(":",i+1):-1;return j>0?s.slice(0,j)+" —"+s.slice(j+1):s;});
+	/* the specialists' one-line notes are fragments: give them a subject, and her pronouns for a woman */
+	S=S.map(s=>{let t=s;if(/^(Learned|Works|Took|Left|Has|Counts|Trained|Speaks|Carries|Drove|Knows|Can|Was|Asks|Never|Engraved|Makes|Leaves|Is)\b/.test(t))t=P.He+" "+t.charAt(0).toLowerCase()+t.slice(1);
+		else if(/^Former /.test(t))t=P.He+" was once a "+t.slice(7).charAt(0).toLowerCase()+t.slice(8);else if(/^A former /.test(t))t=P.He+" is "+t.charAt(0).toLowerCase()+t.slice(1);
+		if(P.fe&&K!=="fam"&&K!=="luis")t=t.replace(/\bhis\b(?! father| son| brother)/g,"her").replace(/\bHis\b/g,"Her").replace(/\bhimself\b/g,"herself").replace(/\bhe\b/g,"she").replace(/\bHe\b/g,"She").replace(/\bhim\b/g,"her");
+		return t;});
+	if(P.fe)S=S.map(s=>s.replace(/travels as (\S+) /,(m,a)=>{const F=[...FEM53];return "travels as "+F[Math.floor(rr119(n,"al119")()*F.length)]+" ";}));
+	/* the name over and over: from the second time a sentence starts with it, he / she */
+	if(P.f&&P.f.length>1&&n!=="Luis Virelli"){const re=new RegExp("^"+reRx119(P.f)+"(?=[\\s'’])"),ob=new RegExp("\\b(with|to|about|for|on|at|from|by|of)\\s+"+reRx119(P.f)+"\\b","g");let seen1=0;
+		S=S.map((s,i)=>{let t=s;if(re.test(t)){seen1++;if(i>0&&seen1>1)t=t.replace(re,P.He).replace(new RegExp("^"+P.He+"[’']s\\b"),P.His);}const m=t.match(new RegExp("\\b"+reRx119(P.f)+"\\b","g"));if(m&&m.length>1||(i>0&&/^(He|She)\b/.test(t)))t=t.replace(ob,"$1 "+P.him);return t;});}
+	const has=rx=>S.some(s=>rx.test(s)),grp=K==="luis"||K==="fam"||K==="kid"?"fam":K==="street"?"street":K==="off"?"off":K==="pro"?"pro":K==="ours"?"ours":"other";
+	let born=null,fam=null;let age=0;try{age=Math.floor(age44(n));}catch(e){}const yr=dateOf(G.t||0).y-age;
+	if(!has(/\bborn\b|grew up|raised|came up|childhood|as a (boy|girl|child)|grandchild/i))born=fill119(`{He} was born in ${yr}${K==="kid"?"":" and"} grew up in ${where119(n)}.`,P).replace(" in "+yr+" grew"," in "+yr+" and grew");
+	if(!has(/\b(mother|father|parents|brother|sister|son|daughter|wife|husband|uncle|aunt|cousin|grandmother|grandparents|nonna|family)\b/i)&&K!=="kid")fam=fill119(pick119(r,BGX119.fam[grp]||BGX119.fam.other),P);
+	let tie=null;try{const T=(ties118(n)||[]).filter(t=>t&&t.x)[0];if(T){const h=plain119(how118(n,T));if(h)tie=/[.!?]$/.test(h)?h:h+".";}}catch(e){}
+	if(!tie&&K!=="kid"){try{const o=orgOf32(n);if(o){const on=orgName32(o)||o;tie=fill119(`Inside the ${on}, {he} knows who to call and who never to call.`,P);}}catch(e){}}
+	const lev=fill119(pick119(r,BGX119.lev[K]||BGX119.lev[grp]||BGX119.lev.other),P);
+	let out=S.slice(0,1);if(born)out.push(born);out=out.concat(S.slice(1));const tail=[tie,lev].filter(Boolean);
+	if(out.length+tail.length+(fam?1:0)<=8&&fam)out.push(fam);else if(fam&&out.length+tail.length<8)out.push(fam);
+	while(out.length+tail.length>8){if(born&&out.includes(born)&&out.length>3){out.splice(out.indexOf(born),1);born=null;continue;}out.splice(out.length-1,1);}
+	out=out.concat(tail);const F=BGX119.fill.slice();while(out.length<8){const x=fill119(F.splice(Math.floor(r()*F.length),1)[0]||"{He} keeps {his} own counsel.",P);out.splice(out.length-1,0,x);}
+	const res=out.slice(0,8).map(s=>plain119(s));BG8C119.set(key,res);if(BG8C119.size>800)BG8C119.delete(BG8C119.keys().next().value);return res;}
+/* ---------- 🧠 character & personality, 6 sentences ---------- */
+const SKB119={cha:["{He} can talk a room into a better mood, and people leave wanting to see {him} again.","{His} gift is charm: strangers tell {him} things they have not told their priests."],
+	neg:["At a table {he} is at {his} best: {he} hears the number behind the number and waits for it.","{He} bargains like a fishmonger at closing time and rarely leaves money on the table."],
+	itm:["{He} rarely has to raise {his} voice; one look tells people the conversation is over.","Fear is {his} tool, and {he} uses it the way a carpenter uses a hammer."],
+	str:["{He} is stronger than {he} looks and carries what two others would drag.","{His} strength is plain strength: doors, crates and men all move when {he} pushes."],
+	mel:["In a fight at close quarters {he} is fast, dirty and finished before the others start.","{He} fights with {his} hands better than most men fight with a bat."],
+	sho:["{He} shoots straight under pressure, which is rarer than people think.","{His} hands stay steady with a gun in them, and {he} never fires a shot more than needed."],
+	snk:["{He} can cross a crowded room without anyone remembering {he} was there.","Moving unseen is {his} trade: shadows, back doors and the hour nobody watches."],
+	loc:["No lock {he} has met has kept {him} out for long.","{He} opens locks the way other people open mail."],
+	exp:["{He} understands what makes things go bang, and respects it enough to be careful.","With wires and charges {he} is patient, exact and calm."],
+	drv:["Behind a wheel {he} is someone else: calm, fast and impossible to follow.","{He} drives like the road was built for {him}, and has lost every tail that tried."],
+	hak:["{He} gets into phones and computers the way a burglar gets into a window.","Screens and codes are {his} street; {he} reads data like other people read faces."],
+	chm:["{He} knows chemistry: what mixes, what burns and what sells.","In a lab {he} is careful and precise, and {his} batches come out clean."],
+	med:["{He} can stitch a wound and keep a man alive until morning without a hospital.","{His} medical hands have saved more than one man who could not go to a doctor."]};
+const SKW119={cha:"{His} weak side is people: {he} comes across cold, and it costs {him} friends.",neg:"Haggling is where {he} fails: {he} takes the first number and regrets it later.",itm:"{He} frightens nobody, and the hard cases can smell it.",
+	str:"Heavy work is not for {him}; {he} tires fast and knows it.",mel:"In a fist fight {he} is lost, and {he} avoids them for good reason.",sho:"With a gun {he} is a danger mostly to {himself}.",snk:"{He} is noticed wherever {he} goes, which is no use on a quiet job.",
+	loc:"A lock is a wall to {him}.",exp:"{He} should never be left alone with anything that can go bang.",drv:"Behind the wheel {he} is nervous and slow, and everybody else drives.",hak:"Computers are a mystery to {him}, and {he} is proud of it.",
+	chm:"Chemistry is beyond {him}; {he} could not tell a good batch from a bad one.",med:"{He} faints at the sight of blood, though {he} would deny it."};
+const KID119={cha:"{He} makes friends easily and is always the one who talks the teacher round.",neg:"{He} trades baseball cards like a banker and never loses on a deal.",str:"{He} is strong for {his} age and plays every sport the school offers.",
+	drv:"{He} knows every car on Florence Avenue by its engine.",hak:"{He} can fix any phone the family breaks.",med:"{He} wants to be a doctor and keeps a first-aid kit under {his} bed.",chm:"{He} wins the science fair every year."};
+const PRESS119={brave:["Under pressure {he} gets calm, which frightens the people beside {him} more than the noise.","{He} has stood {his} ground in two fights {he} could have walked away from."],
+	coward:["When the sirens come {he} is the first to look for the back door.","{He} folds under pressure, and a night in a cell would make {him} talk."],
+	solid:["{He} has sat through hard questions without giving up a single name.","Pressure makes {him} quieter, not weaker.","When things go wrong {he} thinks first and moves second, and it has saved lives.","Bad news makes {him} slow and careful, never loud."],
+	loose:["Put {him} in a cell for a night and {he} will start trading names by morning.","{He} talks when {he} drinks, and {he} drinks when {he} is scared.","Under pressure {he} gets loud and careless, and the careful people step away."]};
+const QUIRK119=["counts {his} change twice","never sits with {his} back to a door","eats the same lunch every day","hums old songs when {he} is nervous","keeps a photograph of {his} mother in {his} wallet",
+	"cannot pass a church without crossing {himself}","polishes {his} shoes every morning","remembers every birthday and forgets every name","bites {his} nails down to nothing","smokes only on Fridays",
+	"is never without a toothpick","calls everyone younger than {him} 'kid'","laughs a beat too late at every joke","always pays in cash","reads the obituaries first","keeps {his} watch five minutes fast"];
+function skills119(n){let o={};try{o=sk32(n)||{};}catch(e){}return SK32.map(([k])=>[k,+o[k]||0]).sort((a,b)=>b[1]-a[1]);}
+function traits119(n){let T={};try{T=tr44(n)||{};}catch(e){}return Object.entries(T).map(([k,l])=>[TRM44.get(k),l]).filter(x=>x[0]).sort((a,b)=>b[1]-a[1]);}
+const OP119={"Salvatore “Sal” Bianchi":"would take a bullet for Luis Virelli","Nina Russo":"trusts Luis Virelli more than {he} lets on"};
+function op119(n){if(n==="Luis Virelli")return "trusts nobody outside the family completely";if(OP119[n])return OP119[n];let v=0;try{v=rel44(n,"Luis Virelli").v;}catch(e){}try{if(who24(n).fam&&v>-10)return "loves Luis Virelli as family, whatever {he} says at the table";}catch(e){}
+	return v>=40?"speaks of Luis Virelli with real respect":v>=10?"likes Luis Virelli more than {he} lets on":v>-10?"has not made up {his} mind about Luis Virelli":v>-40?"does not much like Luis Virelli":"would not cross the street to help Luis Virelli";}
+const CH6C119=new Map();
+function ch6_119(n){const key=n+"|"+(G&&G.seed)+"|"+Math.floor((G.t||0)/7);if(CH6C119.has(key))return CH6C119.get(key);const P=pr119(n),K=kind119(n),r=rr119(n,"ch119"),Sk=skills119(n),T=traits119(n),nm=k=>(SK32.find(x=>x[0]===k)||["","",""])[2];
+	const roman=l=>["","I","II","III"][l]||"I",out=[];
+	if(K==="kid"){const k1=Sk.find(([k])=>KID119[k])||["cha"];out.push(fill119(KID119[k1[0]],P));const k2=Sk.find(([k])=>KID119[k]&&k!==k1[0])||["str"];out.push(fill119(KID119[k2[0]]||"{He} is curious about everything and asks too many questions.",P));
+		out.push(fill119("Homework is the daily battle, and Nonna wins it.",P));}
+	else{out.push(fill119(pick119(r,SKB119[Sk[0][0]])+"",P).replace(/\.$/,"")+` (${nm(Sk[0][0])} ${Math.round(Sk[0][1])}).`);
+		out.push(fill119("{He} is also good with "+({cha:"people",neg:"a deal",itm:"a hard look",str:"heavy work",mel:"{his} fists",sho:"a gun",snk:"shadows",loc:"locks",exp:"explosives",drv:"a car",hak:"computers",chm:"chemistry",med:"wounds"})[Sk[1][0]]+`, where {his} ${nm(Sk[1][0]).toLowerCase()} is ${Math.round(Sk[1][1])} of 10.`,P));
+		const w=Sk[Sk.length-1];out.push(fill119(SKW119[w[0]],P).replace(/\.$/,"")+` (${nm(w[0])} ${Math.round(w[1])}).`);}
+	const t0=T[0];out.push(t0?fill119(pick119(r,["The strongest trait in {his} nature is ","What everyone notices first in {his} character is ","At heart {his} trait is "]),P)+`${t0[0][2]} (${roman(t0[1])}): ${fill119(t0[0][6].charAt(0).toLowerCase()+t0[0][6].slice(1).replace(/\bthemselves\b/g,"{himself}").replace(/\bthem\b/g,"{him}").replace(/\btheir\b/g,"{his}").replace(/\bthey\b/g,"{he}"),P)}`.replace(/\.?$/,".")
+		:fill119("{His} character is still a closed book: no trait stands out yet.",P));
+	const has=k=>T.some(x=>x[0][0]===k);let loy=60;try{loy=v10LoyOf(n);}catch(e){}
+	if(K==="kid")out.push(fill119("{He} is still a child, and the family keeps {him} far from anything that is not school, church and Sunday lunch.",P));
+	else out.push(fill119(pick119(r,has("brave")?PRESS119.brave:has("coward")?PRESS119.coward:has("loyal")||loy>=75?PRESS119.solid:(has("gossip")||has("drinker")||loy<40)?PRESS119.loose:r()<.6?PRESS119.solid:PRESS119.loose),P));
+	out.push(fill119(`{He} ${pick119(r,QUIRK119)}, and {he} ${op119(n)}.`,P).replace("and {he}","and "+P.he));
+	const res=out.slice(0,6).map(s=>plain119(fill119(s,P)));CH6C119.set(key,res);if(CH6C119.size>800)CH6C119.delete(CH6C119.keys().next().value);return res;}
+/* ---------- 👤 looks, 4 sentences, read from the portrait's own settings (pp109) ---------- */
+const COL119=[["#1f1611","black"],["#120d0a","black"],["#1a120d","black"],["#241710","near-black"],["#2e1d12","dark brown"],["#3a2616","dark brown"],["#4a2f1a","chestnut"],["#6b4423","brown"],["#b98a3e","dark blond"],
+	["#8a3a1c","auburn"],["#b9b3aa","grey"],["#8f8a84","iron-grey"],["#d8d4cc","silver-white"],["#3a2416","dark brown"],["#4a3a28","hazel"],["#2a1a10","near-black"],["#56708a","grey-blue"],["#3a5a3a","green"],["#5a3a1a","amber"],
+	["#23232b","charcoal"],["#2b2f3a","navy-grey"],["#3a2f28","brown"],["#1f2a2a","dark green-grey"],["#3b3f4a","slate"],["#4a4038","taupe"],["#3a3a3a","dark grey"],["#3d4a2a","olive"],["#2f3340","dark blue"],["#4a2a2a","oxblood"],
+	["#17130f","black"],["#1c2a4a","police blue"],["#e9e6dc","white"],["#121212","black"],["#5a4a36","tan"],["#3f4f5a","blue-grey"],["#6a3a2e","rust"],["#4a5a3a","army green"],["#6e1a24","wine-red"],["#2a3a5a","navy"],
+	["#3a2a4a","plum"],["#1f3a34","bottle-green"],["#121216","black"],["#7a1022","dark red"],["#2a3a6a","royal blue"],["#5a1a1a","burgundy"],["#0f1420","midnight blue"],["#2a1d14","dark leather-brown"],["#8a6a1a","gold"]];
+function cn119(h){h=String(h||"").toLowerCase();const e=COL119.find(x=>x[0]===h);if(e)return e[1];const v=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16));if(!/^#[0-9a-f]{6}$/.test(h))return "dark";const a=v(h);let b=COL119[0],d=1e9;
+	COL119.forEach(c=>{const q=v(c[0]),z=(q[0]-a[0])**2+(q[1]-a[1])**2+(q[2]-a[2])**2;if(z<d){d=z;b=c;}});return b[1];}
+function skinW119(h){const v=[1,3,5].map(i=>parseInt(String(h).slice(i,i+2),16)||0),L=(.3*v[0]+.59*v[1]+.11*v[2]);return L>200?"fair":L>180?"light":L>160?"olive":L>135?"tan":L>105?"brown":"deep brown";}
+const HAIRW119={slick:"slicked-back",short:"short",buzz:"buzz-cut",bald:"",curly:"curly",long:"long",waves:"wavy",bob:"bob-cut",bun:""};
+/* body: height and build, seeded (new) */
+function body119(n){const r=rr119(n,"body119"),P=pp109(n),f=P.g==="f",kid=P.kid;let cm=f?152+Math.floor(r()*30):164+Math.floor(r()*35);if(kid)cm=Math.max(100,Math.min(cm,95+Math.floor((P.age||8)*6)));
+	const B=P.role==="street"||P.role==="biker"?["broad-shouldered","stocky","lean and wiry","heavy-set","built like a door"]:P.role==="suit"||P.role==="boss"||P.role==="office"?["trim","well-fed","slim","broad","compact"]:["slim","average","solid","wiry","heavy"];
+	const tall=cm>=190?["tall and heavy-shouldered","towering","long and lean"]:null;if(tall&&!f&&!kid&&r()<.6)return {cm,build:pick119(r,tall)};return {cm,build:kid?pick119(r,["slight","sturdy","small"]):f?pick119(r,cm>=172?["tall and straight-backed","athletic","long-limbed"]:cm<=158?["petite","small and quick","slight"]:["slender","athletic","full-figured","straight-backed"]):pick119(r,B)};}
+/* idea 3 — ink: gang members carry their gang's sign (the same mark as v118b's) */
+function ink119(n){try{const R=rg118(n),W_=who24(n);let org=null,set=null,top=false;
+	let F=null;try{F=find118b(n);}catch(e){}
+	if(F&&F.B&&(F.B.kind==="gang"||F.B.kind==="biker")){const B=F.B,i=F.i,s=i>=0?B.seats[i]:null,U=s&&B.units[s.u];org=B.n;set=U?(U.nm||U.st||null):null;top=i>=0&&isTop118b(B,i);}
+	else if(R&&R.src==="tree"&&R.ref){const B=tree118bOf(R.ref.b);if(B&&(B.kind==="gang"||B.kind==="biker")){org=B.n;const i=seatOf118b(B,R.ref.k),s=B.seats[i],U=s&&B.units[s.u];set=U?(U.nm||U.st||null):null;top=isTop118b(B,i);}}
+	else if(W_.riv){const F=FAC[W_.riv.fac];if(F&&(F.kind==="gang"||F.kind==="biker"))org=F.n;}
+	if(!org)return null;const r=rr119(n,"ink119");let tears=Math.floor(r()*r()*4);try{const V=G.v46b&&G.v46b.dl||[];tears=Math.max(tears,V.filter(e=>e&&e.k==="kill"&&String(e.who||"").includes(n)).length);}catch(e){}
+	return {org,set,tears:Math.min(3,tears),face:r()<.25||top&&r()<.5,hand:r()<.6};}catch(e){return null;}}
+/* idea 1 — a face people remember: +V119.strike risk a point on a job, gone under a disguise */
+function strike119(n){try{const P=pp109(n),b=body119(n),k=ink119(n),why=[];if(P.kid)return {p:0,why};if(b.cm>=193)why.push("very tall ("+b.cm+" cm)");if(b.cm<=154)why.push("very short ("+b.cm+" cm)");
+	if(k&&k.face)why.push("ink on the face");if((P.sc||0)>=2)why.push("old scars");if(cn119(P.hairC)==="auburn")why.push("red hair");return {p:Math.min(V119.strikeMax,why.length),why};}catch(e){return {p:0,why:[]};}}
+/* idea 2 — clothes rise with rank: 0 none · 1 lieutenant or made · 2 capo, commander, crown · 3 the High Command */
+function rank119(n){try{if(n==="Luis Virelli")return 3;const T=titles24(n).map(t=>t[1]).join(" ");if(/Underboss|Consigliere|High Command/i.test(T))return 3;if(/Capo|Commander|City Crown|Crown/i.test(T))return 2;
+	if((G.made||{})[n]||/Lieutenant/i.test(T))return 1;}catch(e){}return 0;}
+{const _p=pp109;pp109=function(n){const P=_p.apply(this,arguments);try{if(!P||P.kid||n==="Luis Virelli")return P;const k=rank119(n);if(!k)return P;const Q=Object.assign({},P);Q.rank119=k;
+	if(k===1&&(Q.cloth==="hood"||Q.cloth==="turtle")){Q.cloth="open";Q.clothC="#2a1d14";}
+	if(k>=2&&Q.g!=="f"){Q.cloth="suit";Q.clothC=k>=3?"#1d1d24":"#2b2f3a";Q.tieC=k>=3?"#8a6a1a":"#5a1a1a";}
+	if(k>=2&&Q.g==="f"&&Q.cloth!=="dress"){Q.cloth="dress";Q.clothC=k>=3?"#121216":"#6e1a24";Q.tieC=Q.clothC;}return Q;}catch(e){return P;}};}
+const ITEM119={boss:["a gold watch that was a gift from Nonna","a heavy signet ring","cufflinks shaped like small crosses"],suit:["a gold watch","a pinky ring","a silk pocket square","an old fountain pen in the breast pocket"],
+	office:["reading glasses on a cord","a lapel pin of the flag","a worn leather briefcase"],street:["a thin gold chain","a rosary around the neck","spotless white sneakers","a fitted cap pulled low"],biker:["a patched leather vest","a chain wallet","a skull ring on every finger"],
+	cop:["a badge clipped to the belt","mirrored sunglasses","a wedding ring worn thin"],lab:["latex-stained fingertips","safety glasses pushed up on the head"],priest:["a wooden crucifix","a breviary under the arm"],work:["work boots","a cap with a company logo","a pencil behind the ear"],kid:["a school backpack","scuffed sneakers"]};
+const VOICE119={ital:["the Italian-American cadence of Florence Avenue","a voice that drops to a whisper when it matters"],latino:["easy Spanglish and a low voice","the slow drawl of the Eastside"],black:["a deep, unhurried voice","the clipped speech of someone who grew up on a busy block"],
+	asian:["a soft voice that never needs to rise","quick, precise speech"],slav:["a heavy Eastern European accent","a flat voice that gives nothing away"],white:["a plain West Coast voice","a smoker's rasp"]};
+const WALK119=["walks like {he} owns the pavement","moves slowly and lets others wait","never seems to hurry and is always on time","{SMELL}","laughs loudly and often","stands very still when listening"];
+const LK4C119=new Map();
+function lk4_119(n){const key=n+"|"+(G&&G.seed)+"|"+Math.floor((G.t||0)/7);if(LK4C119.has(key))return LK4C119.get(key);const P=pr119(n),Q=pp109(n),b=body119(n),r=rr119(n,"lk119"),k=ink119(n),E=(()=>{try{return eth75(n);}catch(e){return "white";}})();
+	const age=Math.floor(Q.age||0),ti=Math.round(b.cm/2.54),ft=Math.floor(ti/12),inch=ti%12,look=Q.kid?"":pick119(r,["every one of {his} "+age+" years","younger than {his} "+age+" years","older than {his} "+age+" years","about "+age]);
+	const s1=Q.kid?fill119(`{He} is ${age}, ${b.cm} cm tall and ${b.build} for {his} age.`,P):fill119(`{He} stands ${b.cm} cm (${ft}′${inch}″), ${b.build}, and looks ${look}.`,P);
+	const hairC=cn119(Q.hairC),hw=Q.hair==="bald"?"a shaved head":Q.hair==="bun"?`${hairC} hair pinned in a bun`:`${HAIRW119[Q.hair]||""} ${hairC} hair`.trim(),beard={none:"",stubble:", a few days of stubble",full:", a full beard",goatee:", a goatee",moustache:", a moustache"}[Q.beard]||"",
+		gl=Q.glasses==="round"?", round glasses":Q.glasses==="aviator"?", aviator glasses":"",sc=(Q.sc||0)>=2?", and two old scars across the cheek and brow":(Q.sc||0)===1?", and a pale scar through one eyebrow":"";
+	const s2=fill119(`{He} has ${skinW119(Q.skin)} skin, ${hw}${beard}, ${cn119(Q.eye)} eyes${gl}${sc}.`,P).replace(", , ",", ");
+	const an=w=>(/^[aeiou]/i.test(w)?"an ":"a ")+w,cl={suit:`${an(cn119(Q.clothC))} suit${Q.tieC&&Q.tieC!==Q.clothC?" with a "+cn119(Q.tieC)+" tie":""}`,dress:`${an(cn119(Q.clothC))} dress`,hood:`${an(cn119(Q.clothC))} hoodie`,open:Q.role==="biker"?"a black leather jacket over a T-shirt":`an open ${cn119(Q.clothC)} jacket over a shirt`,turtle:`${an(cn119(Q.clothC))} turtleneck`}[Q.cloth]||"plain clothes";
+	const it=pick119(r,ITEM119[Q.role]||ITEM119.work),rk=Q.rank119?(Q.rank119>=2?" Since {his} rise {he} dresses for the room {he} sits in now.":" Since {he} moved up, the hoodie has given way to a proper jacket."):"";
+	const s3=fill119(`{He} wears ${cl}, with ${it}${Q.earring?" and small gold earrings":""}.`,P)+fill119(rk,P);
+	let s4;if(k){const bits=[`the ${k.org} letters on {his} ${k.hand?"hands":"forearms"}`];if(k.set)bits.push(`the mark of the ${k.set} set on {his} neck`);if(k.tears)bits.push(`${k.tears} teardrop${k.tears>1?"s":""} under one eye`);
+		if(k.face)bits.push("ink on the face that nobody forgets");s4=fill119(`The ink gives {him} away: ${bits.join(", ")}.`,P);}
+	else{let src="";try{const R=rg118(n);src=R?R.src:"";}catch(e){}const V=src==="cous"?["a Sicilian accent as thick as olive oil","the sing-song Italian of a small town"]:(VOICE119[E]||VOICE119.white);
+		const sm=Q.g==="f"?pick119(r,["a perfume nobody else wears","jasmine and coffee"]):Q.role==="street"||Q.role==="biker"?pick119(r,["motor oil and cheap cologne","smoke and leather"]):pick119(r,["cigars and aftershave","clean soap and starch"]);
+		s4=fill119(`What you notice first is ${pick119(r,V)}; {he} ${pick119(r,WALK119).replace("{SMELL}","smells faintly of "+sm)}.`,P);}
+	const res=[s1,s2,s3.replace(/\.\s*Since/,". Since").split(/(?<=\.)\s+(?=Since)/).join(" "),s4];
+	/* exactly four sentences: the rank line joins the clothes with a dash */
+	res[2]=res[2].replace(/\.\s+Since /," — since ").replace(/\.\s*$/,".");const out=res.map(s=>plain119(s));LK4C119.set(key,out);if(LK4C119.size>800)LK4C119.delete(LK4C119.keys().next().value);return out;}
+/* the risk on jobs (idea 1) */
+{const _r=risk92;risk92=function(T,p){const o=_r.apply(this,arguments);try{if(!p||!p.crew)return o;const ppl=[...new Set([].concat(p.crew||[],p.jobs||[]).filter(Boolean))];let pts=0,who=[];ppl.forEach(n=>{const s=strike119(n);if(s.p){pts+=s.p;who.push(n.split(" ")[0]);}});
+	if(!pts)return o;const dis=p.dis&&Object.values(p.dis).some(Boolean),v=dis?0:Math.min(6,pts*Math.round(V119.strike*100));const R=o.R.concat([[(dis?"Faces people remember — hidden by the disguise: ":"Faces people remember: ")+who.join(", "),v]]);
+	return Object.assign({},o,{R,v:clamp(Math.round(R.reduce((s,x)=>s+x[1],0)),5,95)});}catch(e){return o;}};}
+{const _r=riskOf;riskOf=function(act,tgt,team,leader){const R=_r.apply(this,arguments);try{const ppl=[...new Set([].concat(team||[],leader?[leader]:[]).filter(x=>typeof x==="string"))];let pts=0,who=[];
+	ppl.forEach(n=>{const s=strike119(n);if(s.p){pts+=s.p;who.push(n.split(" ")[0]);}});if(pts&&R&&R.lines){const v=Math.min(6,pts*Math.round(V119.strike*100));R.lines.push(["Faces people remember: "+who.join(", "),v]);R.risk=clamp(R.risk+v,3,95);}}catch(e){}return R;};}
+/* idea 3 — READ THE INK: someone we know in a set reads the marks of the others (free, once a month a set) */
+function v119Fix(){const V=G.v119||(G.v119={});V.ink=V.ink||{};V.log=V.log||[];V.seq=V.seq||0;return V;}
+function inkCan119(B,i){if(!B||(B.kind!=="gang"&&B.kind!=="biker"))return null;const s=B.seats[i];if(!s)return null;const V=v119Fix(),k=B.id+"|"+s.u,d=V.ink[k];if(d!=null&&Math.floor(G.t)-d<30)return {ok:0,why:"read again in "+(30-(Math.floor(G.t)-d))+" days"};
+	let any=false;B.seats.forEach((z,j)=>{if(!any&&z.u===s.u&&j!==i){const h=holder118b(B,j);if(h>=0&&known118b(B,h,j))any=true;}});return any?{ok:1}:{ok:0,why:"needs one face we know in this set"};}
+function inkGo119(id,i){const B=tree118bOf(id);if(!B)return;const c=inkCan119(B,i);if(!c||!c.ok)return toast("🖋️ "+(c?c.why:"no ink to read"));const V=v119Fix(),s=B.seats[i];V.ink[B.id+"|"+s.u]=Math.floor(G.t);
+	const got=learnSeat118b(B,i,"ink");V.seq++;V.log.unshift([Math.floor(G.t),"ink",B.id,i]);V.log=V.log.slice(0,40);toast(got?"🖋️ The ink names one more of the "+B.n+".":"🖋️ We knew that one already.");try{bump118b();}catch(e){}if(!MAPWIN)tree118b(id);}
+{const _w=ways118b;ways118b=function(B,i){const h=_w.apply(this,arguments);try{const c=inkCan119(B,i);if(!c)return h;const b=c.ok?`<button class="buy g ik119" data-ik119="${esc(B.id)}|${i}">🖋️ READ THE INK — free</button>`:`<div class="ik119 off"><span>🖋️</span><b>Read the ink: ${esc(c.why)}</b><i>the tattoos of a known face in the set name the others</i></div>`;
+	return h.replace('<div class="fw118b">',b+'<div class="fw118b">');}catch(e){return h;}};}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-ik119]");if(!t)return;e.preventDefault();e.stopPropagation();const [id,i]=t.dataset.ik119.split("|");if(MAPWIN){post(window.opener,{gg:"cmd",c:"ink119",a:[id,+i]});toast("Sent.");return;}inkGo119(id,+i);},true);
+try{CMDS.ink119=(id,i)=>inkGo119(id,i);}catch(e){}
+{const _r=role75;role75=function(n){const r=_r.apply(this,arguments);try{if(!BUILD118&&r==="work"){const R=rg118(n);if(R&&R.src==="law")return "suit";}}catch(e){}return r;};}
+/* ---------- the popup: three tabs, a download at the top right ---------- */
+function facts119(n){const out=[];try{const P=pp109(n),b=body119(n),R=rg118(n);let job="";try{job=rank25(n,who24(n))[1];}catch(e){}if(!job||job==="—")try{job=jobOf118(n)||"";}catch(e){}
+	let org="";try{const o=orgOf32(n);if(o)org=orgName32(o)||o;}catch(e){}let E="";try{E=(ETH76[eth75(n)]||"").replace(/^an? /,"");}catch(e){}
+	out.push(["Age",String(Math.floor(P.age||0))],["Gender",P.g==="f"?"woman":"man"],["Height",b.cm+" cm"],["Origin",R&&R.ctry&&R.ctry!==USA23?R.ctry:E||"—"],["Job",plain119(job)||"—"],["Lives",where119(n)]);if(org)out.push(["Answers to",org]);
+	const s=strike119(n);if(s.p)out.push(["Remembered",s.why.join(", ")]);}catch(e){}return out;}
+function text119(n){const F=facts119(n),bg=bg8_119(n),ch=ch6_119(n),lk=lk4_119(n),line="=".repeat(60);
+	return [line,n.toUpperCase(),line,F.map(([k,v])=>k+": "+v).join("\n"),"","BACKGROUND (8 sentences)",bg.join(" "),"","CHARACTER & PERSONALITY (6 sentences)",ch.join(" "),"","LOOKS (4 sentences)",lk.join(" "),""].join("\n");}
+function slug119(n){return String(n).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[“”"']/g,"").replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,"")||"person";}
+function dl119(name,txt){try{const b=new Blob([txt],{type:"text/plain;charset=utf-8"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;a.style.display="none";document.body.appendChild(a);a.click();
+	setTimeout(()=>{URL.revokeObjectURL(u);a.remove();},1500);DL119.last=name;DL119.size=txt.length;return true;}catch(e){toast("The download did not start: "+e.message);return false;}}
+const DL119={last:"",size:0};
+function known119(n){if(!n)return false;if(n==="Luis Virelli")return true;try{const W_=who24(n);if(W_.fam||W_.R||(G.crew||[]).includes(n))return true;if((G.met||{})[n])return true;const R=rg118(n);if(!R)return false;
+	if(met118(R))return true;if(R.src==="tree"&&R.ref){const B=tree118bOf(R.ref.b);if(B){const i=seatOf118b(B,R.ref.k);if(known118b(B,R.ref.k,i))return true;}}
+	if(R.src==="off"){const b=W2.bribes.find(x=>x.n===n);if(b&&(onPay(b.id)||(G.v41&&G.v41.kn&&G.v41.kn[b.id])))return true;}
+	if(R.src==="pro"||R.src==="law"||R.src==="pre"||R.src==="pool")return true;}catch(e){}return false;}
+function file119raw(n){const bg=bg8_119(n),ch=ch6_119(n),lk=lk4_119(n),F=facts119(n),kn=known119(n);
+	const para=(L,link)=>L.map((s,i)=>`<span class="sn119" data-i="${i+1}">${link?link76(s,n):esc(s)}</span>`).join(" ");
+	const T=[["bg","📜 Background",8,para(bg,1)],["ch","🧠 Character & personality",6,para(ch)],["lk","👤 Looks",4,para(lk)]];
+	const body=`<div class="g119"><div class="pi119"><span class="fc119p">${face75(n)}</span><dl class="fa119">${F.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+		<div class="kn119 ${kn?"y":"n"}">${kn?"🗂️ We know them":"❔ We do not know them yet — what we hear"}</div></div>
+		<div class="tx119 one119">${T.map(t=>`<section class="sc119" data-p119="${t[0]}"><h4>${t[1]}</h4><p>${t[3]}</p></section>`).join("")}</div></div>`;
+	const right=`<span class="dw119"><button class="dl119" data-dl119="${esc(n)}" data-tip="Download this person's character info as a text file (.txt): the facts, the background, the character and the looks.">⬇ CHARACTER INFO</button></span>`;
+	pop62("f119:"+n,{ic:"📜",kick:"THE PERSON'S FILE",title:esc(n),w:1500,cls:"pf119",right,body,foot:btn62("👤 Person page","","pg119")+btn62("Close","g","fx119")},1);
+	const m=$("#modal"),x=m.querySelector("#fx119");if(x)x.onclick=()=>m.querySelector("#alClose").click();const pg=m.querySelector("#pg119");if(pg)pg.onclick=()=>{try{prof24(n);}catch(e){}};}
+const file119=stack32(n=>file119raw(n),n=>"f119:"+n);
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-dl119]");if(!t)return;
+	e.preventDefault();const n=t.dataset.dl119;if(dl119(slug119(n)+"_character.txt",text119(n)))toast("⬇ "+n+": the character info is downloading.");});
+/* the 📜 buttons everywhere open the new file (before their own handlers) */
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-bg76],[data-bg109],.bgb49");if(!b)return;const n=b.dataset.bg76||b.dataset.bg109||PFN107;if(!n)return;
+	e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();file119(n);},true);
+/* ---------- idea 4: the hover card on any name — the full card for people we know, a basic one with rumours for the rest ---------- */
+const RUM119=["They say {he} {x}.","Word is {he} {x}.","Somebody at the bar swears {he} {x}.","The street has it that {he} {x}."];
+const FALSE119=["once owed money to the wrong family and paid it back in a week","has a second family in another city","was an informer once, years ago","keeps a fortune under the floor","knows a judge from school"];
+function rumours119(n){const P=pr119(n),r=rr119(n,"rum119"),bg=bg8_119(n),ch=ch6_119(n),out=[];
+	const true1=(bg[2]||bg[1]||"").replace(/^(He|She)\s+/,"").replace(/\.$/,""),t2=(ch[3]||"").replace(/^.*?:\s*/,"").replace(/\.$/,"");
+	if(true1)out.push(fill119(pick119(r,RUM119).replace("{x}",true1.charAt(0).toLowerCase()+true1.slice(1)),P));
+	out.push(fill119(pick119(r,RUM119).replace("{x}",r()<.5&&t2?"is "+t2.charAt(0).toLowerCase()+t2.slice(1):pick119(r,FALSE119)),P));return out.slice(0,V119.rumour);}
+function hcHtml119(n){const kn=known119(n),F=facts119(n),g=k=>(F.find(x=>x[0]===k)||[,""])[1];
+	const head=`<div class="h119"><span class="hf119">${face75(n)}</span><div><b>${esc(n)}</b><i>${esc(g("Job"))}</i><i>📍 ${esc(g("Lives"))}</i></div></div>`;
+	if(kn){const bg=bg8_119(n),ch=ch6_119(n),lk=lk4_119(n);
+		return head+`<div class="k119 y">🗂️ WE KNOW ${pr119(n).him.toUpperCase()} · ${esc(g("Age"))} · ${esc(g("Height"))}${g("Answers to")?" · "+esc(g("Answers to")):""}</div><p>📜 ${esc(bg.slice(0,V119.known.bg).join(" "))}</p><p>🧠 ${esc(ch.slice(0,V119.known.ch).join(" "))}</p><p>👤 ${esc(lk.slice(0,V119.known.lk).join(" "))}</p>
+			${g("Remembered")?`<p class="w119">⚠️ A face people remember: ${esc(g("Remembered"))} (+${Math.round(V119.strike*100)}% risk a point on a job, unless disguised).</p>`:""}<em>Click the name for the person page · 📜 for the full file</em>`;}
+	return head+`<div class="k119 n">❔ WE DO NOT KNOW ${pr119(n).him.toUpperCase()} — WHAT IS SAID</div>${rumours119(n).map(s=>`<p>🗣️ ${esc(s)}</p>`).join("")}<p>👤 ${esc(lk4_119(n)[0])}</p><em>Unconfirmed. Meet ${pr119(n).him}, ask around or pay for a file to know more.</em>`;}
+const HC119={t:0,h:0,n:"",el:null};
+function hc119(){let c=document.getElementById("hc119");if(!c){c=document.createElement("div");c.id="hc119";document.body.appendChild(c);c.addEventListener("pointerenter",()=>clearTimeout(HC119.h));c.addEventListener("pointerleave",()=>hide119());}return c;}
+function show119(el){const n=el.dataset.p24;if(!n)return;let html="";try{html=hcHtml119(n);}catch(e){return;}const c=hc119();c.innerHTML=html;c.className="on "+(known119(n)?"y":"n");HC119.n=n;
+	const R=el.getBoundingClientRect(),W=c.offsetWidth||520,H=c.offsetHeight||300;let x=R.right+14,y=R.top-10;if(x+W>innerWidth-8)x=Math.max(8,R.left-W-14);if(y+H>innerHeight-8)y=Math.max(8,innerHeight-H-8);c.style.left=x+"px";c.style.top=y+"px";}
+function hide119(){HC119.h=setTimeout(()=>{const c=document.getElementById("hc119");if(c)c.className="";HC119.n="";},180);}
+document.addEventListener("pointerover",e=>{const el=e.target.closest&&e.target.closest("[data-p24]");if(!el||el.closest("#hc119,[data-ps45b],#hc45b,#hc117,#hc53,#hc28,#tip"))return;if(HC119.el===el)return;HC119.el=el;clearTimeout(HC119.t);clearTimeout(HC119.h);
+	HC119.t=setTimeout(()=>{if(HC119.el===el&&el.isConnected)show119(el);},V119.hoverMs);},true);
+document.addEventListener("pointerout",e=>{const el=e.target.closest&&e.target.closest("[data-p24]");if(!el||el!==HC119.el)return;if(e.relatedTarget&&el.contains(e.relatedTarget))return;HC119.el=null;clearTimeout(HC119.t);hide119();},true);
+document.addEventListener("pointerdown",e=>{if(!(e.target.closest&&e.target.closest("#hc119"))){clearTimeout(HC119.t);const c=document.getElementById("hc119");if(c)c.className="";HC119.el=null;}},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const c=document.getElementById("hc119");if(c&&c.className){c.className="";HC119.el=null;}}},true);
+try{TUTOR["main|The person's file"]="Every person has a file: 📜 the background in eight sentences, 🧠 the character in six (from the real skills and traits) and 👤 the looks in four (read from the portrait itself). The three parts sit under each other in one box; ⬇ CHARACTER INFO at the top right downloads them as a text file. Hover a name: for people we know you get the full card, for strangers only what is said. A face people remember (very tall, ink on the face, scars, red hair) adds risk on a job unless the crew is disguised. Our people dress up as they rise. In a gang's tree, 🖋️ READ THE INK names one more of a set once we know a face in it.";}catch(e){}
+try{TUTOR["main|Place focus"]="Every place has a focus: one main (💊 dealing, ⚓ sea, ✈️ air, 🛂 border, ⚗️ labs, 🏭 warehouses, 🌾 farms, 💰 laundering) and up to two side focuses. The main gives +25% and a side +10% on the matching buildings [PROPOSED], and opens room for them. You see it on the city page and the district panel.";}catch(e){}
+/* ===== end v119 ===== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -38545,6 +38871,53 @@ body.rm103 .nd64.c117.p::before,body.rm103 #wo117 i,body.rm103 .cd117 s,body.rm1
 .bl118b>div .sg118b{position:static;width:20px;height:20px;font-size:12px}.bl118b>div .sg118b.us svg{width:18px;height:18px}
 .bl118b>div b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bl118b .r{color:#ff8a8a;font-weight:700}.bl118b .g{color:#8fd19e;font-weight:700}.bl118b .no{grid-template-columns:1fr;opacity:.8}
 /* end v118b css */
+/* v119: the places' focus, the person's file */
+.fb119{display:flex;align-items:center;gap:10px;margin:6px 0 8px;font-size:14px}.fb119>b{letter-spacing:.12em;color:#c9a24a;font-size:13px}
+.fw119{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}.fc119{padding:3px 10px;border-radius:12px;border:1px solid #c9a24a;background:#2a1d10;color:#f3e2b5;font-size:13.5px;white-space:nowrap}
+.fc119.s{border-color:#6b5a3a;background:#1d150c;color:#d9c79a}.fb119.dp119{margin:4px 10px}
+.pf119 .hd62{position:relative}.dw119{display:flex;gap:8px;margin-left:auto;margin-right:12px}.dl119{background:linear-gradient(#e1c06a,#b08a2e);color:#1a1208;border:1px solid #6b4f12;border-radius:6px;padding:8px 16px;font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap}
+.dl119.al{background:#2a1d10;color:#f3e2b5;border-color:#c9a24a}.dl119:hover{filter:brightness(1.1)}
+.g119{display:grid;grid-template-columns:330px 1fr;gap:22px;align-items:start}.pi119{display:flex;flex-direction:column;gap:10px}.fc119p svg,.fc119p .fc75{width:320px;height:400px;display:block;border:3px solid #c9a24a;border-radius:8px}
+.fa119{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:15px}.fa119 dt{color:#c9a24a;font-weight:700}.fa119 dd{margin:0;color:#f3e2b5}
+.kn119{padding:6px 10px;border-radius:6px;font-weight:700;font-size:14px}.kn119.y{background:#1f3a24;color:#cfe8c4;border:1px solid #4f8a46}.kn119.n{background:#3a1f1f;color:#f0c9c0;border:1px solid #9a3a2e}
+.tt119 i{font-style:normal;font-size:13px;opacity:.75;margin-left:6px}.tt119.on{background:#c9a24a;color:#1a1208;border-color:#c9a24a}
+.sn119{position:relative}
+.ik119{display:block;margin:6px 0}.ik119.off{display:flex;gap:8px;align-items:baseline;opacity:.85;font-size:14px}.ik119.off i{font-size:13px;opacity:.8}
+#hc119{position:fixed;z-index:99990;width:520px;max-width:90vw;padding:12px 14px;border-radius:10px;background:#140d09;color:#f3e2b5;border:2px solid #c9a24a;box-shadow:0 10px 40px #000a;font-size:14.5px;line-height:1.45;display:none;pointer-events:auto}
+#hc119.on{display:block}#hc119.n{border-color:#7a5a4a}#hc119 p{margin:6px 0}#hc119 em{display:block;margin-top:6px;font-size:13px;color:#c9a24a;font-style:normal}#hc119 .w119{color:#f0b9a0}
+.h119{display:flex;gap:12px;align-items:center}.hf119 svg,.hf119 .fc75{width:72px;height:90px;display:block;border:2px solid #c9a24a;border-radius:6px}.h119 b{display:block;font-size:17px}.h119 i{display:block;font-style:normal;font-size:13.5px;color:#d9c79a}
+.k119{margin-top:8px;padding:4px 8px;border-radius:5px;font-weight:700;font-size:13px;letter-spacing:.04em}.k119.y{background:#1f3a24;color:#cfe8c4}.k119.n{background:#3a1f1f;color:#f0c9c0}
+@media (prefers-reduced-motion:reduce){.dl119{transition:none}}
+/* end v119 css */
+.pf119 .hd62 .dw119{position:absolute;right:74px;top:50%;transform:translateY(-50%);margin:0;display:flex;gap:10px;z-index:2}
+.pf119 .hd62 .dw119 .dl119{position:static!important;width:auto!important;height:auto!important;min-width:0!important;left:auto!important;top:auto!important;display:inline-block!important;line-height:1.2!important}
+.pf119 .hd62 .dw119 .dl119:not(.al){color:#1a1208!important}
+/* v119: one box, the three parts under each other (owner) */
+.pf119 .one119{display:flex;flex-direction:column;gap:0;border:1px solid rgba(201,162,74,.45);border-radius:8px;background:rgba(20,12,8,.55);padding:6px 22px}
+.pf119 .sc119{padding:14px 0;border-top:1px solid rgba(201,162,74,.25)}.pf119 .sc119:first-child{border-top:0}
+.pf119 .sc119 h4{margin:0 0 6px;font:700 15px/1.2 Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:#d9b45a}
+.pf119 .sc119 p{margin:0;font-size:17px;line-height:1.55;color:#f1e3c2}
+.pf119 .hd62 .dw119{position:absolute;right:74px;top:50%;transform:translateY(-50%);margin:0;display:flex;gap:10px;z-index:2}
+.pf119 .hd62 .dw119 .dl119{position:static!important;width:auto!important;height:auto!important;min-width:0!important;left:auto!important;top:auto!important;display:inline-block!important;line-height:1.2!important}
+.pf119 .hd62 .dw119 .dl119:not(.al){color:#1a1208!important}
+/* v119: one box, the three parts under each other (owner) */
+.pf119 .one119{display:flex;flex-direction:column;gap:0;border:1px solid rgba(201,162,74,.45);border-radius:8px;background:rgba(20,12,8,.55);padding:6px 22px}
+.pf119 .sc119{padding:14px 0;border-top:1px solid rgba(201,162,74,.25)}.pf119 .sc119:first-child{border-top:0}
+.pf119 .sc119 h4{margin:0 0 6px;font:700 15px/1.2 Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:#d9b45a}
+.pf119 .sc119 p{margin:0;font-size:17px;line-height:1.55;color:#f1e3c2}
+.pf119 .hd62 .dw119{position:absolute;right:74px;top:50%;transform:translateY(-50%);margin:0;display:flex;gap:10px;z-index:2}
+.pf119 .hd62 .dw119 .dl119{position:static!important;width:auto!important;height:auto!important;min-width:0!important;left:auto!important;top:auto!important;display:inline-block!important;line-height:1.2!important}
+.pf119 .hd62 .dw119 .dl119:not(.al){color:#1a1208!important}
+/* v119: one box, the three parts under each other (owner) */
+.pf119 .one119{display:flex;flex-direction:column;gap:0;border:1px solid rgba(201,162,74,.45);border-radius:8px;background:rgba(20,12,8,.55);padding:6px 22px}
+.pf119 .sc119{padding:14px 0;border-top:1px solid rgba(201,162,74,.25)}.pf119 .sc119:first-child{border-top:0}
+.pf119 .sc119 h4{margin:0 0 6px;font:700 15px/1.2 Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:#d9b45a}
+.pf119 .sc119 p{margin:0;font-size:17px;line-height:1.55;color:#f1e3c2}
+.pf119 .hd62 .dw119{position:absolute;right:74px;top:50%;transform:translateY(-50%);margin:0;display:flex;gap:10px;z-index:2}
+.pf119 .hd62 .dw119 .dl119{position:static!important;width:auto!important;height:auto!important;min-width:0!important;left:auto!important;top:auto!important;display:inline-block!important;line-height:1.2!important}
+.pf119 .hd62 .dw119 .dl119:not(.al){color:#1a1208!important}.pf119 .tt119.on,.pf119 .tt119.on i{color:#1a1208!important}
+.pf119 .hd62 .dw119{position:absolute;right:74px;top:50%;transform:translateY(-50%);margin:0;display:flex;gap:10px;z-index:2}
+.pf119 .hd62 .dw119 .dl119{position:static!important;width:auto!important;height:auto!important;min-width:0!important;left:auto!important;top:auto!important;display:inline-block!important;line-height:1.2!important}
 
 
 </style>

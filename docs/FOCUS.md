@@ -1,5 +1,7 @@
 # The world's places and what each one is for (Session 64, a proposal)
 
+> **Status per place:** see `docs/PLACES.md` (generated from the game, ✅ FINISHED / 🔲 TO DO). This file keeps the reasoning; the focuses are built in v119 (`FOC119`) and the bugs below are fixed.
+
 Taken from the game as it is now (v118b): `cities90()`, `REGIONS`, `CA22`, `HUBS`, `DISTRICTS`.
 65 cities (2 with districts, 63 open) and 41 regions (jungles, mountains, ports, coasts).
 

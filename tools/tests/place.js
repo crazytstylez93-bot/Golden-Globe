@@ -21,10 +21,14 @@ const r=await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)
 		if(!proj.has(n)&&C.kind==="open"&&C.q)g.push("no project place");
 		if(!est.has(n)&&C.q)g.push("no estate place");
 		try{cityPop90(n);if(!document.querySelector("#modal.on .cy90"))g.push("no city page");$("#modal").classList.remove("on");}catch(e){g.push("city page: "+e.message);}
-		rows.push([n,C.kind,C.units.length,g]);if(g.length)gaps.push(n+": "+g.join("; "));});
+		let F=null;try{F=typeof focus119==="function"?focus119(n):null;}catch(e){}if(typeof focus119==="function"&&!F)g.push("no focus (v119, golden rule 23)");
+		const pl=(()=>{try{const x=PLACE90().find(z=>z.city===n||z.n===n)||{};return {cont:x.cont||"",ctry:x.ctry||"",prov:x.prov||""};}catch(e){return {};}})();
+		rows.push([n,C.kind,C.units.length,g,F?{m:F.m,s:F.s||[],src:F.src}:null,pl,!!C.q]);if(g.length)gaps.push(n+": "+g.join("; "));});
 	/* a safe house in an open city abroad and the conquest step */
 	try{const q=CQ29.find(z=>z.c==="Chicago"),id=districtsOf("Chicago")[0],n0=(G.own||[]).length;quiet13(()=>buyBuilding("apt",id));const o=(G.own||[])[n0];if(!o)gaps.push("Chicago: a safe house cannot be bought");else{o.ready=0;try{cqIx89.c=null;}catch(e){}if(!cqSteps29(q)[2][2])gaps.push("Chicago: the house step does not see the safe house");}}catch(e){gaps.push("buy: "+e.message);}
-	return {gaps,n:rows.length,open:rows.filter(x=>x[1]==="open").length,dist:rows.filter(x=>x[1]==="district").map(x=>x[0]+" "+x[2]).join(", ")};});
+	const R2=[];try{(typeof REGIONS!=="undefined"?REGIONS:[]).forEach(x=>{if(!M.get(x.city||x.n)&&!rows.some(r=>r[0]===(x.city||x.n))){let F=null;try{F=focus119(x.id);}catch(e){}R2.push([x.n,x.cont||"",x.country||x.ctry||"",F?{m:F.m,s:F.s||[]}:null]);}});}catch(e){}
+	return {rows,R2,gaps,n:rows.length,open:rows.filter(x=>x[1]==="open").length,dist:rows.filter(x=>x[1]==="district").map(x=>x[0]+" "+x[2]).join(", ")};});
+if(process.env.OUT)require('fs').writeFileSync(process.env.OUT,JSON.stringify({rows:r.rows,regions:r.R2}));
 r.gaps.forEach(g=>console.log("GAP  "+g));
 console.log("cities "+r.n+" ("+r.open+" open; district cities: "+r.dist+")");
 console.log("gaps "+r.gaps.length+(errs.length?" · page errors: "+errs.slice(0,3).join(" | "):""));
