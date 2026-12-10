@@ -17,7 +17,7 @@ The focus kinds: 💊 Dealing hub · ⚓ Sea connect · ✈️ Air connect · �
 | ✅ FINISHED | Phoenix | Arizona | 33.45, -112.07 | 🏭 Warehouses | ⚗️ 💊 | — | 0 |
 | ✅ FINISHED | Fresno (9 districts) | California | 36.74, -119.79 | 🌾 Farms | 🏭 | — | 0 |
 | ✅ FINISHED | Los Angeles (24 districts) | California | 34.05, -118.24 | 💊 Dealing hub | ⚓ ✈️ | — | 0 |
-| ✅ FINISHED | San Bernardino | California | 34.11, -117.29 | 🏭 Warehouses | ⚗️ | — | 0 |
+| ✅ FINISHED | San Bernardino (17 districts) | California | 34.11, -117.29 | 🏭 Warehouses | ⚗️ | — | 0 |
 | ✅ FINISHED | San Diego (21 districts) | California | 32.72, -117.16 | 🛂 Border | ⚓ ⚗️ | — | 0 |
 | ✅ FINISHED | San Francisco | California | 37.77, -122.42 | 💰 Laundering | ⚓ 💊 | — | 0 |
 | ✅ FINISHED | San Jose | California | 37.34, -121.89 | 💰 Laundering | ⚗️ | — | 0 |

@@ -12,7 +12,7 @@ const URL='file://'+path.resolve(__dirname,'../../GOLDEN_GLOBE.html');
 async function boot(ctx){const p=await ctx.newPage();p._errs=[];p.on('pageerror',e=>p._errs.push(e.message));await p.goto(URL);
 	await p.waitForFunction(()=>typeof G!=='undefined'&&G&&typeof PC120!=='undefined');await p.waitForTimeout(1500);
 	await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();});await p.waitForTimeout(500);return p;}
-const clean=p=>p.evaluate(()=>{const rc=document.querySelector('#rc112');if(rc)rc.remove();const m=document.querySelector('#modal');if(m&&m.classList.contains('on')){m.classList.remove('on');m.innerHTML="";}if(typeof STK32!=="undefined")STK32.length=0;});
+const clean=p=>p.evaluate(()=>{const rc=document.querySelector('#rc112');if(rc)rc.remove();const m=document.querySelector('#modal');if(m&&m.classList.contains('on')){m.classList.remove('on');m.innerHTML="";}if(typeof STK32!=="undefined")STK32.length=0;/* a front page (a city's opening headline) is a popup too */const pp=document.querySelector('#paper');if(pp&&pp.classList.contains('on'))pp.classList.remove('on');});
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:2560,height:H}});let p=await boot(ctx);
 const ALL=await p.evaluate(()=>Object.keys(PC120));const CITIES=process.env.CITY?process.env.CITY.split(",").map(s=>s.trim()):ALL;
 console.log("painted cities:",ALL.join(", "),"· checking:",CITIES.join(", "));

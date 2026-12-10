@@ -16,8 +16,8 @@ ok(pa&&inf&&Math.abs(inf.l-10-pa.r)<=3&&Math.abs(pa.t-inf.t)<=2&&Math.abs(pa.h-i
 r=await p.evaluate(()=>{const e=$("#path59"),cs=getComputedStyle(e),m=cs.backgroundImage.match(/rgb\((\d+), (\d+), (\d+)\)/);return {g:e.classList.contains("g78"),rgb:m?m.slice(1).map(Number):[0,0,0]};});
 ok(r.g&&r.rgb[0]>180&&r.rgb[1]>150&&r.rgb[2]<190,"and is gold ("+r.rgb.join(",")+")");
 ok(ms&&ms.r<=pa.l&&ms.l>=al.r-2&&Math.abs(ms.t-pa.t)<=2,"the Missions chip stands left of it, clear of the Needs-you row ("+Math.round(al.r)+" · "+Math.round(ms.l)+"–"+Math.round(ms.r)+")");
-r=await p.evaluate(()=>{for(let i=0;i<7;i++)alert({ic:"🧾",title:"Report "+i,lines:["x"]});renderAlerts();const more=Math.max(0,needs64().length-V64.max),rep=G.alerts.filter(a=>!a.story).length;return {txt:$("#plusN47").textContent,more,rep,vis:$("#plusN47").offsetParent!==null};});
-ok(r.vis&&+r.txt===r.more+r.rep&&r.rep>=7,"the ＋ shows how many wait behind it: "+r.txt+" = "+r.more+" needs + "+r.rep+" reports");
+r=await p.evaluate(()=>{for(let i=0;i<7;i++)alert({ic:"🧾",title:"Report "+i,lines:["x"]});/* v117: the ＋ is the Consigliere's desk — it counts what was put there (a closed report, a square's ✕) and the needs beyond the row; a new report that can wait is in the Log */G.alerts.filter(a=>!a.story).slice().forEach(a=>toDesk117("r:"+a.id,1));NC64.k="";renderAlerts();const more=Math.max(0,needs64().length-V64.max),rep=Object.keys(G.v117.desk).length;return {txt:$("#plusN47").textContent,more,rep,vis:$("#plusN47").offsetParent!==null};});
+ok(r.vis&&+r.txt===r.more+r.rep&&r.rep>=7,"the ＋ shows how many wait behind it: "+r.txt+" = "+r.more+" needs + "+r.rep+" reports on the desk");
 r=await p.evaluate(()=>({v:!!G.v78,rows:list78().filter(x=>/^row:/.test(x.id)).length,n:list78().length,chip:($("#ms78 i")||{textContent:"0"}).textContent}));
 ok(r.v&&r.rows===0,"what the family owns on day one is not a reward (no plan lines wait)");ok(+r.chip===r.n,"the chip's number is what waits ("+r.chip+")");
 

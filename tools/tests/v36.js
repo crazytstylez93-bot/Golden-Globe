@@ -13,7 +13,7 @@ const run=n=>p.evaluate(n=>{for(let i=0;i<n;i++){G.t+=1;dayTick(Math.floor(G.t))
 /* 1. a new game: three accounts, the month open */
 r=await p.evaluate(()=>({v:!!G.v36,cur:G.v36.cur,luis:G.v36.luis,secs:[/* v67: Overview is The Books */merged26("fin","The Books")[1][0],merged26("fin","The Plug")[1],merged26("ops","The Flow")[1]],tut:["fin|The Books","fin|The Plug","ops|Distribution","ops|Drug Prices"].every(k=>TUTOR[k])}));
 console.log(JSON.stringify(r.secs));ok(r.v&&r.cur&&r.cur.k===2025*12+10&&r.luis===0,"G.v36 with the month of November 2025 open, Luis at $0");
-ok(r.secs[0]==="The Books"&&r.secs[1].includes("Deal Book")&&r.secs[2].includes("Distribution")&&r.secs[2].includes("Drug Prices"),"sections: The Books first, Deal Book, Distribution, Drug Prices");ok(r.tut,"tutorial ⓘ on the four new sections");
+/* v103: The Flow lost Distribution (the owner's brief) */ok(r.secs[0]==="The Books"&&r.secs[1].includes("Deal Book")&&!r.secs[2].includes("Distribution")&&r.secs[2].includes("Drug Prices"),"sections: The Books first, Deal Book, Drug Prices in The Flow (Distribution left it in v103)");ok(r.tut,"tutorial ⓘ on the four new sections");
 /* 2. transfers */
 r=await p.evaluate(()=>{G.cash+=300000;const c0=clean(),d0=G.dirty;const a=xfer36("h2l",100000),b2=xfer36("l2h",30000),c=xfer36("h2o",50000),x=xfer36("h2l",1e12);
 	return {a,b2,c,luis:G.v36.luis,clean:c0-clean(),dirty:G.dirty-d0,x,tr:G.v36.cur.tr};});
@@ -66,9 +66,10 @@ r=await p.evaluate(()=>({m:G.v36.ord[0]&&G.v36.ord[0].m,led:G.v36.led.length,dea
 console.log(JSON.stringify(r),m0);ok(r.m===m0+1&&r.led===2&&r.ordE===1,"1 Jan: the order renewed itself; December closed with the order in it");
 r=await p.evaluate(()=>{const n=G.v36.ord.length,o=G.v36.ord[0];cancel36(o.id);return n-G.v36.ord.length;});ok(r===1,"cancel an order");
 /* 6. Distribution */
-t=await page("ops","Distribution");r=await p.evaluate(()=>({folds:$$("#v-ops details.dd36").length,usa:!!$("#v-ops details.dd36[data-o36='usa'][open]"),tba:/TBA/.test($("#v-ops").textContent),rep:/City power rankings/.test($("#v-ops").textContent)}));
+/* the demand report has had no tile since v103: it is drawn into the Operations view by hand, so its tables stay checked */
+const dist=()=>p.evaluate(()=>{showTab("ops");$("#v-ops").innerHTML=distPage36();distBind36();});await dist();r=await p.evaluate(()=>({folds:$$("#v-ops details.dd36").length,usa:!!$("#v-ops details.dd36[data-o36='usa'][open]"),tba:/TBA/.test($("#v-ops").textContent),rep:/City power rankings/.test($("#v-ops").textContent)}));
 ok(r.folds>30&&r.usa&&r.tba&&r.rep,"Distribution: USA open, "+r.folds+" folds (states, cities, LA districts), TBA, the California report");
-await p.evaluate(()=>{["s:California","c:Los Angeles"].forEach(k=>{G.ui.o36[k]=1;});renderPage("ops");});r=await p.evaluate(()=>$$("#v-ops [data-sm36]").length);ok(r>20,"Los Angeles opens into "+r+" districts");
+await p.evaluate(()=>{["s:California","c:Los Angeles"].forEach(k=>{G.ui.o36[k]=1;});});await dist();r=await p.evaluate(()=>$$("#v-ops [data-sm36]").length);ok(r>20,"Los Angeles opens into "+r+" districts");
 await p.screenshot({path:'shots/v36_distribution.png'});
 /* 7. Drug Prices */
 await p.evaluate(()=>{delete G.flags_qn;});t=await page("ops","Drug Prices");r=await p.evaluate(()=>({folds:$$("#v-ops details.dp36").length,lock:[...$$("#v-ops details.dp36 em")].filter(e=>/Not discovered/.test(e.textContent)).length,tr:/Crew Progression Tracker/.test($("#v-ops").textContent),sn:/Summary snapshot/.test($("#v-ops").textContent),gap:/Buy here, sell there/.test($("#v-ops").textContent),mx:/Profit matrix/.test($("#v-ops").textContent)}));

@@ -1176,3 +1176,29 @@ The 🔗 Links tab of the city page is one ladder, so the player sees what runs,
 - **⏳ Coming:** the links of `docs/CITY_PLAN.md` §5 that are not built stand under their rung as dashed chips with a tip (rung 3: a road learns, one lieutenant two towns, the washing city, officials talk, the cartel hears; rung 4: the crown's shadow, tribute upward, refuge, snitch chains).
 - **The map:** a locked city's hover card ends with "🔗 Opening it gives: …" (the first-contact discount, relatives of our people, the sister city, the local outfits, the echo).
 - No saved state, no new numbers (the ladder reads v121's).
+
+## v124 — San Bernardino (Session 66)
+
+The third painted city: the Inland Empire's warehouse and lab town at the foot of the Cajon Pass. Seventeen districts from the owner's poster.
+
+| District | Wealth | Focus | Who holds it first |
+|---|---|---|---|
+| Verdemont | mid | lab, warehouse | — |
+| Kendall Hills | mid | warehouse, deal | — |
+| University | mid | deal, wash | — |
+| Northpark | high | wash | — |
+| Wildwood Park | high | wash | — |
+| Del Rosa | mid | deal | Sureños |
+| Shandin Hills | mid | deal, wash | Delmann Heights Bloods |
+| Muscupiabe | poor | deal, lab | Delmann Heights Bloods |
+| Arrowview | low | deal | California Gardens Crips |
+| Perris Hill | low | deal | East Side Victoria |
+| San Gorgonio | low | air, warehouse (the old air base) | East Side Victoria |
+| Mount Vernon | poor | deal, warehouse | West Side Verdugo |
+| Downtown | low | deal, wash | West Side Verdugo |
+| Meadowbrook | poor | deal | California Gardens Crips, Bloods |
+| Valley College | low | warehouse, lab (the rail yards) | West Side Verdugo |
+| Orange Show | low | wash, deal (the fairgrounds) | Sureños |
+| South Pointe | mid | warehouse, wash (Hospitality Lane) | Crips |
+
+Every district shows three powers at 5 like every painted district (home outfits first, then the city's strongest). Links: I-10 to Los Angeles and Phoenix, SR-91 to Santa Ana (sister), I-15 to Las Vegas (sister); the Hells Angels and the Vagos keep their mother chapters here. Focus rows are [PROPOSED].

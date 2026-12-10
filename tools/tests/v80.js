@@ -16,11 +16,11 @@ await p.evaluate(()=>{G.cash+=5e7;G.dirty+=2e7;G.rep.respect=20;G.payroll=G.payr
 
 /* 1. the tabs */
 r=await p.evaluate(()=>({subs:SUBS.logistics.join("|"),m:MERGE26.logistics.map(m=>m[0]+":"+m[1].join(",")).join(" / "),menu:items54("logistics").map(x=>x[1]||x.t||x).join("|"),tut:["Fleet Shop","Cargo Runs","Contractors","Routes","Cash Runs","Map"].every(k=>!!TUTOR["logistics|"+k])}));
-ok(r.subs==="Map|Fleet Shop|Cash Runs|Cargo Runs|Routes","Logistics reads Map · Fleet Shop · Cash Runs · Cargo Runs · Routes ("+r.subs+")");
-ok(/Fleet Shop:Fleet \/ Cash Runs:Cash Runs \/ Cargo Runs:Cargo Runs,Contractors \/ Routes:Distribution$/.test(r.m)&&r.tut,"Cargo Runs holds the vehicles by job and the Contractors; Routes is Distribution alone; every tab has its tutorial");
+/* v103: Cash Runs + Cargo Runs + Contractors = Runs; the Map tab reads Network on screen */ok(r.subs==="Map|Fleet Shop|Runs|Routes","Logistics reads Map · Fleet Shop · Runs · Routes ("+r.subs+")");
+ok(/Fleet Shop:Fleet \/ Runs:Cash Runs,Cargo Runs,Contractors \/ Routes:Distribution$/.test(r.m)&&r.tut,"Runs holds Cash Runs, the vehicles by job and the Contractors; Routes is Distribution alone; every tab has its tutorial");
 await go("logistics","Map");
 r=await p.evaluate(()=>{const v=$("#v-logistics");return {links:v.querySelectorAll("[data-lgs23]").length,txt:/Cash runs|🏍️ Contractors|🧭 Distribution/.test(v.querySelector(".tb77")?v.querySelector(".tb77").innerText:""),map:!!v.querySelector("#lg23"),bar:[...v.querySelectorAll(".sub button")].map(x=>x.textContent.trim()).join("|")};});
-ok(r.links===0&&!r.txt&&r.map,"Logistics › Map: the five link buttons are gone, the map stays");ok(r.bar==="Map|Fleet Shop|Cash Runs|Cargo Runs|Routes","the sub-tab bar shows the five tabs in the owner's order");
+ok(r.links===0&&!r.txt&&r.map,"Logistics › Map: the five link buttons are gone, the map stays");ok(r.bar==="Network|Fleet Shop|Runs|Routes","the sub-tab bar shows the four tabs in the owner's order ("+r.bar+")");
 ok(await over()<=2,"the Map page is one view");
 
 /* 2. the Fleet Shop: the market only, heat right behind the vehicle */
@@ -43,9 +43,9 @@ await p.screenshot({path:'shots/v80_shop.png'});
 /* 3. Cargo Runs: the vehicles by the job they do, the same buy popup */
 await p.evaluate(()=>{["sedan","panel","muscle"].forEach(v=>{try{quiet13(()=>v10Buy(v));}catch(e){}});G.ui.g43="idle";});
 await go("logistics","Cargo Runs");
-r=await p.evaluate(()=>{const v=$("#v-logistics");return {sub:G.ui.sub.logistics,sec:G.ui.sec26["logistics|Cargo Runs"],groups:v.querySelectorAll(".gtb43").length,bk:!!v.querySelector('[data-gt43="bk"]'),filt:!!v.querySelector(".fl37"),cards:v.querySelectorAll(".vc43[data-f43]").length,add:!!v.querySelector('.vc43.add[data-pick43]'),market:v.querySelectorAll("[data-vb43]").length,
+r=await p.evaluate(()=>{const v=$("#v-logistics");return {sub:G.ui.sub.logistics,sec:G.ui.sec26["logistics|Runs"],groups:v.querySelectorAll(".gtb43").length,bk:!!v.querySelector('[data-gt43="bk"]'),filt:!!v.querySelector(".fl37"),cards:v.querySelectorAll(".vc43[data-f43]").length,add:!!v.querySelector('.vc43.add[data-pick43]'),market:v.querySelectorAll("[data-vb43]").length,
 	tiles:[...v.querySelectorAll("[data-sec26]")].map(x=>x.dataset.sec26).join("|"),fire:!!v.querySelector(".vc43 .fi80")};});
-ok(r.sub==="Cargo Runs"&&r.sec==="Cargo Runs"&&r.tiles==="Cargo Runs|Contractors","Cargo Runs sits next to Cash Runs, with Contractors as its second tile");
+ok(r.sub==="Runs"&&r.sec==="Cargo Runs"&&r.tiles==="Cash Runs|Cargo Runs|Contractors","Cargo Runs sits next to Cash Runs under Runs, with Contractors as the third tile");
 ok(r.groups===8&&r.bk&&r.filt&&r.cards>=3&&r.add&&r.market===0&&r.fire,"the seven job groups and the biker routes, the place filter, the vehicle cards with their heat, ＋ Buy for this job — and no market on the page");
 r=await p.evaluate(async()=>{$("#v-logistics [data-gt43='trap']").click();await new Promise(z=>setTimeout(z,200));const h=$("#v-logistics .gl43 h3").textContent;$("#v-logistics .vc43.add").click();await new Promise(z=>setTimeout(z,200));const pop=$("#modal .pk43"),o={h,pop:!!pop,title:pop?pop.querySelector("h3").textContent:"",buy:pop?pop.querySelectorAll("[data-vb43]").length:0,heat:pop?[...pop.querySelectorAll("th")].map(x=>x.textContent.trim())[1]:""};
 	if(pop){pop.querySelector("[data-vb43]").click();await new Promise(z=>setTimeout(z,200));o.win=!!$("#modal .fp43");}$("#modal").classList.remove("on");return o;});
@@ -146,11 +146,11 @@ r=await p.evaluate(async()=>{$("#modal").classList.remove("on");STK32.length=0;$
 	const d0=clean()+G.dirty;c.querySelector('[data-rw80="bribe"]').click();await new Promise(z=>setTimeout(z,300));o.paid=d0-(clean()+G.dirty);o.price=rtPrice26(4,"bribe");$("#modal").classList.remove("on");$("#modal").classList.add("on");
 	return o;});
 ok(r.pop&&r.cards===20&&r.fits&&r.kick==="1","World Routes is a popup with the twenty corridors as cards");
-ok(r.small&&r.ways===4&&r.cw<=700&&r.cw<r.w/2&&r.ch<500&&r.stk===1&&/Tijuana/.test(r.title),"a corridor opens a second, small popup with its four ways in ("+r.cw+" × "+r.ch+" px against "+r.w+" wide)");
+/* v105: a small popup is drawn up to 1.3× larger */ok(r.small&&r.ways===4&&r.cw<=910&&r.cw<r.w/2&&r.ch<650&&r.stk===1&&/Tijuana/.test(r.title),"a corridor opens a second, small popup with its four ways in ("+r.cw+" × "+r.ch+" px against "+r.w+" wide)");
 ok(r.paid===r.price,"a way in works from there (the customs bribe took "+r.paid+")");
 await closeAll();
 r=await p.evaluate(async()=>{const o={};manage("logistics","World Routes");await new Promise(z=>setTimeout(z,300));o.w=!!$("#modal.on .wr80p")&&G.ui.sub.logistics==="Routes"&&!!$("#v-logistics .v9flow");$("#modal").classList.remove("on");STK32.length=0;manage("logistics","Transport Planner");await new Promise(z=>setTimeout(z,300));o.t=!!$("#modal.on #tpKg");$("#modal").classList.remove("on");STK32.length=0;
-	manage("logistics","Shipments");await new Promise(z=>setTimeout(z,300));o.s=!!$("#modal.on .lg80p");$("#modal").classList.remove("on");STK32.length=0;manage("logistics","Fleet");o.f=G.ui.sub.logistics==="Fleet Shop";manage("logistics","Contractors");o.c=G.ui.sub.logistics==="Cargo Runs"&&G.ui.sec26["logistics|Cargo Runs"]==="Contractors";manage("logistics","Cash Runs");o.cv=G.ui.sub.logistics==="Cash Runs";return o;});
+	manage("logistics","Shipments");await new Promise(z=>setTimeout(z,300));o.s=!!$("#modal.on .lg80p");$("#modal").classList.remove("on");STK32.length=0;manage("logistics","Fleet");o.f=G.ui.sub.logistics==="Fleet Shop";manage("logistics","Contractors");o.c=G.ui.sub.logistics==="Runs"&&G.ui.sec26["logistics|Runs"]==="Contractors";manage("logistics","Cash Runs");o.cv=G.ui.sub.logistics==="Runs"&&G.ui.sec26["logistics|Runs"]==="Cash Runs";return o;});
 ok(r.w&&r.t&&r.s,"old links to World Routes, the Transport Planner and Shipments land on Distribution with the popup open");ok(r.f&&r.c&&r.cv,"old links to Fleet, Contractors and Cash Runs find their new place");
 
 /* 8. every Logistics page: one view, no page numbers, no errors */
@@ -170,7 +170,7 @@ ok(r.n===3&&r.tot===3&&/Phoenix/.test(r.rt),"PICK A ROAD gives a waiting route i
 /* 10. the map window */
 await closeAll();await p.evaluate(()=>showTab("map"));
 const [mw]=await Promise.all([ctx.waitForEvent('page'),p.evaluate(()=>openMapWindow())]);mw.on('pageerror',e=>errs.push("MAPWIN "+e.message));await mw.waitForFunction(()=>typeof G!=='undefined'&&G&&document.querySelector("#tabs button"));await mw.waitForTimeout(1500);
-r=await mw.evaluate(()=>({subs:SUBS.logistics.join("|"),heat:VBY.armsedan.stars,v:!!G.v80}));ok(r.subs==="Map|Fleet Shop|Cash Runs|Cargo Runs|Routes"&&r.heat===5&&r.v,"the map window knows the new tabs and the new heat");
+r=await mw.evaluate(()=>({subs:SUBS.logistics.join("|"),heat:VBY.armsedan.stars,v:!!G.v80}));ok(r.subs==="Map|Fleet Shop|Runs|Routes"&&r.heat===5&&r.v,"the map window knows the new tabs and the new heat");
 await mw.evaluate(()=>manage("logistics","World Routes"));await p.waitForTimeout(900);
 r=await p.evaluate(()=>({tab:G.ui.tab,sub:G.ui.sub.logistics,pop:!!$("#modal.on .wr80p")}));ok(r.tab==="logistics"&&r.sub==="Routes"&&r.pop,"a link from the map window opens Distribution with the World Routes popup on the main screen");
 console.log(errs.length?"PAGE ERRORS "+errs.slice(0,5).join(" || "):"no page errors");

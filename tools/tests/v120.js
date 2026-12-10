@@ -6,9 +6,9 @@ const URL='file://'+path.resolve(__dirname,'../../GOLDEN_GLOBE.html');
 await p.goto(URL);await p.waitForFunction(()=>typeof G!=='undefined'&&G&&typeof PC120!=='undefined');await p.waitForTimeout(1500);
 await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();});await p.waitForTimeout(600);
 console.log("the registry");
-let r=await p.evaluate(()=>({cities:Object.keys(PC120),fr:PC120.Fresno.zones.length,by:SD_BY55.size,fz:[...SD_BY55.values()].filter(z=>z.city==="Fresno").map(z=>z.n),
+let r=await p.evaluate(()=>({sum:Object.values(PC120).reduce((a,c)=>a+c.zones.length,0),cities:Object.keys(PC120),fr:PC120.Fresno.zones.length,by:SD_BY55.size,fz:[...SD_BY55.values()].filter(z=>z.city==="Fresno").map(z=>z.n),
 	u:unit28("fr_roose"),d:districtsOf("Fresno").length,kind:city90("Fresno").kind,pl:place39b({dist:"fr_down"}),st:streets91("fr_down"),foc:focus119("fr_mclane")}));
-T(r.cities.join()==="San Diego,Fresno","two painted cities: "+r.cities.join(", "));T(r.fr===9&&r.by===30,"Fresno has 9 districts, 30 painted districts in all");
+T(r.cities.slice(0,2).join()==="San Diego,Fresno"&&r.cities.length>=3,"the painted cities: "+r.cities.join(", "));T(r.fr===9&&r.by===r.sum&&r.by>=47,"Fresno has 9 districts, "+r.by+" painted districts in all");
 T(r.u.city==="Fresno"&&r.u.place==="ca_fr"&&r.u.prov==="California","a Fresno district sits in Fresno, California");T(r.d===9&&r.kind==="district","the place table: Fresno is a district city with 9 units");
 T(r.pl.city==="Fresno"&&r.pl.dist==="Downtown","the building file names Fresno › Downtown");T(r.st.includes("Fulton Street")&&r.st.length===8,"real streets: "+r.st.slice(0,3).join(", "));
 T(r.foc&&r.foc.m==="air","McLane's focus is the airport");
