@@ -24,3 +24,9 @@ with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as z:
             z.write(full, "GoldenGlobe/" + os.path.relpath(full, ROOT))
     z.writestr("GoldenGlobe/README.txt", README)
 print(OUT, os.path.getsize(OUT))
+# Session 71: the two files every chat carries must stay short (CLAUDE.md is loaded into every step).
+for name, cap, where in (("CLAUDE.md", 24000, "a version's code map goes into docs/CODE_MAP.md"),
+                         ("HANDOVER.md", 24000, "older states go into docs/HANDOVER_ARCHIVE.md, answered points into docs/OPEN_POINTS.md")):
+    size = os.path.getsize(os.path.join(ROOT, name))
+    if size > cap:
+        print("WARNING: %s is %d KB (keep it under %d KB: %s)" % (name, size // 1000, cap // 1000, where))

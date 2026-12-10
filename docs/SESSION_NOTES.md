@@ -1981,3 +1981,21 @@ After the fix the comparison says: 2,054 officials the same, 0 renamed, 100 new;
 **Seen, not changed:**
 - An official's background says "has held the post for N years" from its own roll; for the older seats it can still sit oddly with a young age.
 - The holdings' ladder (`h`) keeps its own gate: a branch seat needs its holding founded (a seat that does not exist yet).
+
+## Session 71 — the light docs: less usage a chat, no rule lost (2026-12-10; no game change, the game stays v129)
+
+**The owner:** "every time we do a session I feel like we use a lot of usage and it takes a lot of time although I switch chats often … what could help with using less usage?" → "okay do all of the fixes but make sure the rules and how I like my file stays good and also make sure the AI still knows what to do when doing things like making new cities and new people etc, the rules are there for a reason".
+
+**What cost the usage.** `CLAUDE.md` was 260 KB (about 65,000 tokens) and is loaded into every step of every chat; `HANDOVER.md` was 225 KB and read at every start; each version rewrote eight docs; the battery printed every check.
+
+**What was done (nothing deleted, everything moved verbatim):**
+- `CLAUDE.md` 260 → 20 KB: first thing every request, **what to read for which task** (14 kinds of task: rules, docs, code-map entries, tests), keep it cheap, the master file rule, how the file is built, the core by name, **the recipes** (painted city, hub, state or country, open city, the proof of golden rule 25, city link; pool of people, job, way to meet; position, seat, rank page, standing order; page, popup file, pay button, alert, lock, hint, story), **the traps**, the invariants, verification, the standing rules (verbatim).
+- `docs/CODE_MAP.md`: the whole Architecture section, version by version (139 entries, verbatim). `tools/codemap.py`: `v121` (one entry), a name or words (the sentences that name it, by version), `--list`, `--recipes`.
+- `docs/TESTS.md`: how to run, the two tiers, the groups, and what every test checks (verbatim). `tools/tests/run.js`: one line a test, failed checks only, logs in `shots/`, a failed test run once more alone; groups people · city · look · jobs · money · smoke · full · slow; `BOTH=1` for both heights.
+- `HANDOVER.md` 225 → 15 KB: where we are, start here, the newest open points, the files a chat needs, the short checklist, a short text for the new chat. `docs/HANDOVER_ARCHIVE.md` (older states, the roads ahead, the owner's lists, the old checklist and new-chat text), `docs/OPEN_POINTS.md` (the owner's check list back to v35), `docs/FILES.md` (the files table).
+- `GOLDEN_RULES.md`: whole; three dated lines (the short files, the short checklist, where "how the file grows" is described today). `tools/pack.py` warns when `CLAUDE.md` or `HANDOVER.md` passes 24 KB.
+
+**Checked:** every backticked name in the new `CLAUDE.md` exists in the game file; every line of the old `CLAUDE.md` and the old `HANDOVER.md` stands verbatim in one of the new files, but for twelve that were rewritten on purpose — the reading steps at the top of `CLAUDE.md`, its "each version is its own block" bullet (now "How the file is built") and five headings (a script compared the old files with the new ones line by line); `GOLDEN_RULES.md` has 10 lines added and none removed; `codemap.py` finds a version, a name and the recipes; `run.js place rete` passes (gaps 0; 17 / 17); `GOLDEN_GLOBE.html` is unchanged (same checksum as `main`).
+
+**Not done by a file:** the model and the effort are chosen by the owner in the app (the recommendation stands in `HANDOVER.md`).
+

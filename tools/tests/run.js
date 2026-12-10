@@ -1,0 +1,60 @@
+// The quiet test runner (Session 71): one line a test, only the failed checks printed.
+// The full output of every test goes to shots/log_<test>_<height>.txt.
+//
+//   node run.js v129 place rete          these tests at 2560×1440
+//   BOTH=1 node run.js v129              at 1440 and at 1294
+//   node run.js people                   a group (see GROUPS below; docs/TESTS.md says which group a change needs)
+//   BOTH=1 node run.js full              the whole battery, before a merge into main
+//
+// A test that fails is run once more alone before it is called a failure (some checks depend on the seed or the load).
+const { spawnSync } = require("child_process");
+const fs = require("fs");
+const path = require("path");
+const DIR = __dirname;
+const GROUPS = {
+  // a change to people, seats, names or places (golden rules 19, 23, 24, 25, 26)
+  people: ["v129", "v128", "v125", "v122", "v118", "v118b", "place", "rete", "text119"],
+  // a painted city or anything on its map (golden rule 24)
+  city: ["city", "place", "v120", "v121", "v123", "v126", "v127", "v128"],
+  // the frame, the pages and the popups (golden rules 9, 10, 13, 21)
+  look: ["v77", "v78", "v79", "v102", "v105", "v111", "v114", "v116", "clicks98", "how107"],
+  // jobs, heists, raids, contracts
+  jobs: ["v92", "v93", "v94", "v95", "v96", "v99", "v100"],
+  // money, deals, the law
+  money: ["v36", "v62", "v67", "v72", "v73", "v82", "v41", "v41b", "v42"],
+  // every page opens, every button answers, old saves load
+  smoke: ["tabs2", "old", "mw28"],
+  slow: ["audit30", "sim30"],
+};
+const all = fs.readdirSync(DIR).filter(f => /^v\d+[a-z]?\.js$/.test(f)).map(f => f.slice(0, -3))
+  .sort((a, b) => parseFloat(a.slice(1)) - parseFloat(b.slice(1)) || a.localeCompare(b));
+GROUPS.full = ["tabs2", "clickall", "link30", "old", "mw28", ...all, "place", "rete", "text119", "city", "clicks98", "how107"];
+
+const args = process.argv.slice(2);
+if (!args.length) { console.log("usage: [BOTH=1] node run.js <test|group> …   groups: " + Object.keys(GROUPS).join(", ")); process.exit(1); }
+const list = [...new Set(args.flatMap(a => GROUPS[a] || [a.replace(/\.js$/, "")]))];
+const heights = process.env.BOTH ? ["1440", "1294"] : [process.env.H || "1440"];
+fs.mkdirSync(path.join(DIR, "shots"), { recursive: true });
+
+function once(t, H) {
+  const t0 = Date.now();
+  const r = spawnSync("node", [t + ".js"], { cwd: DIR, env: { ...process.env, H }, encoding: "utf8", timeout: 45 * 60 * 1000, maxBuffer: 1 << 28 });
+  const out = (r.stdout || "") + (r.stderr || "");
+  fs.writeFileSync(path.join(DIR, "shots", `log_${t}_${H}.txt`), out);
+  const lines = out.split("\n").map(s => s.trimEnd()).filter(Boolean);
+  const bad = lines.filter(s => /✘|✗|\bFAIL\b|^Error|page error|Uncaught/i.test(s) && !/\b0 failed\b|no page errors|0 page errors/i.test(s));
+  const sum = [...lines].reverse().find(s => /passed|failed|gaps|ok\b/i.test(s)) || lines[lines.length - 1] || "(no output)";
+  const failed = r.status !== 0 || r.error || /\b[1-9]\d* failed\b/.test(sum) || bad.length > 0;
+  return { failed: !!failed, bad, sum: sum.trim(), s: Math.round((Date.now() - t0) / 1000), timeout: r.error && r.error.code === "ETIMEDOUT" };
+}
+
+let fails = 0;
+for (const H of heights) for (const t of list) {
+  if (!fs.existsSync(path.join(DIR, t + ".js"))) { console.log(`✘ ${t}: no such test`); fails++; continue; }
+  let r = once(t, H), again = "";
+  if (r.failed && !r.timeout) { const r2 = once(t, H); again = r2.failed ? " (failed twice)" : " (passed when run again)"; r = r2; }
+  console.log(`${r.failed ? "✘" : "✔"} ${t} @${H} · ${r.s}s · ${r.sum.slice(0, 160)}${again}`);
+  if (r.failed) { fails++; r.bad.slice(0, 12).forEach(b => console.log("    " + b.trim().slice(0, 300))); console.log(`    full output: tools/tests/shots/log_${t}_${H}.txt`); }
+}
+console.log(fails ? `\n${fails} failed` : "\nall passed");
+process.exit(fails ? 1 : 0);

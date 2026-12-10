@@ -1,0 +1,408 @@
+# Golden Globe — open points (the owner's check list)
+
+Things for the owner to judge in the game, newest first, and every [PROPOSED] number waiting for his word. Moved out of `HANDOVER.md` on 2026-12-10 (Session 71), verbatim. `HANDOVER.md` keeps only the points of the newest sessions; a point answered by the owner is ticked here with a dated line, never deleted. Search it by version (`grep -n "v122" docs/OPEN_POINTS.md`), never read it whole.
+
+- [ ] **Miami, Detroit and New York City (v127):** open the three painted maps — are the district outlines where you expect them (Springwells in Detroit; the five boroughs of New York)? The outfits that hold each district, the focus per district and the name mixes per state (Florida, Michigan, New York) are [PROPOSED].
+- [ ] **My rule first (v129, golden rule 26):** open Family & Crew › Bone 17 › Lieutenants and Commanders, and La Cattedrale › Capos — three cards a row, gold = ready and ambitious, green = ready, dashed = not ready with 👑 BY MY WORD. **My calls, say if you want them otherwise:** a seat given by word costs nothing extra (no loyalty loss, no envy of the men passed over — the person simply works at their own level); a man who is not made is sworn in at the seat without the ceremony (no $10,000, no +20 loyalty); with every city commanded the lieutenants' cards on Commanders carry no button until a seat is free.
+- [ ] **What still stops the hand (v129):** a child (Family Firewall), a person in hospital / prison / held ("the seat waits"), an outsider who does not want to join, money, a holding that is not founded, a city that is not open. Say if any of these should give way too.
+- [ ] **Names abroad (v129):** about 320 job-seekers abroad got a new name once (their old one carried a middle initial). The people who already lived abroad — locals and people with a job — keep their initials: renaming them would break golden rule 25. Say if you want them renamed anyway, once.
+- [ ] **New York as one map (v127, my call):** 35 districts on one painted map, the borough named first in each district's text — no borough level to click through. Say if you want the boroughs as a zoom level after all.
+- [ ] **The nine links (v128):** open a city page › 🔗 Links with a building there and with a crown — do the ten rows read right, and are the numbers right ([PROPOSED]: tribute $4,000 a building a month through the capo, the State Crown at three crowns, +10% laundering a city, −10% on a seat, 1% / 2% a run on a road, refuge +12%, a rat's 25%)? My calls: tribute only with a capo; the State Crown is a title on the capo, not a new seat; "gangs start warmer" and "his heat stays behind" are not built.
+- [ ] **Job-seekers who stay (v128):** ten in every city; the city page shows six and "＋N more looking for work" opens the rest. Say if six is too few or the window is one click too many.
+- [x] ~~**New York's streets (v127):**~~ fixed in v128: each borough names its own outfits first (New Springville Boys, Black Spades added).
+- [ ] **Santa Ana and San Jose (v126):** open both painted maps — are the district outlines where you expect them? The outfits that hold each district, the focus per district and Santa Ana's market (counted as the county seat's, about 800,000 people) are [PROPOSED].
+- [ ] **The 400 people of a state (v128, golden rule 25):** built with the split [PROPOSED] 150 officials / 120 recruits and job-seekers / 50 professionals / 40 specialists / 40 lawyers — Florida about 450, Michigan 412, New York about 470. The new officials are written with a middle initial ("Rolando J. Bermudez") so they can never take an older name. Say if the weight should lie elsewhere.
+- [x] ~~**Seen in v128, not changed:**~~ fixed in v129 (Session 70): the duplicate name's one-sided ties, the two stale checks in `v41.js` and `v118b.js`, the middle initials of job-seekers abroad, the four repeating national roles.
+- [ ] **Names of the new cities' people** come from a list of their own (125 Californian surnames: Latino, white, Asian, black). Sureños and La Eme have no Santa Ana chapter in their trees (an existing organisation never gains a city) — Santa Ana's streets are its six local outfits. Agree?
+- [ ] **Seen while testing v126, not changed (it was so before):** the page of a Virelli who is not in the crew (Sofia Virelli, Alessandro's wife, opened by name) reads "Legal world" and "You have never met", and her spouse box does not show Alessandro. A family member should read as family there. Say if you want it fixed in Session B.
+- [ ] **The one road (v113):** play the first five chapters — is the pace right? The kilos ([PROPOSED]: 3 · 12 · 40 kg, then 10 · 50 · 200 kg of our drug)? Anything to move between the acts?
+- [ ] **The living world (v125):** play three months — do you notice who came to town? Is the Rolodex the right place for "who do I know"? BY JOB in the seat picker — useful, or one row too many? The prices and chances are [PROPOSED].
+- [ ] **No deadlines (v125):** an ask waits for ever (new ones stop at eight waiting); a project request makes its project stand still while it waits; the oldest plain contracts leave quietly when more than six wait — right? Still timed, not asked for: temptations, the council's requests, opportunities, the yearly investor meeting (skips itself after 30 days), The List's 90 days, trade offers.
+- [x] **No story timers (v113):** quests' deadlines and the Consigliere's answer removed in v113b (the owner: "Yes remove the timers"); asks & tasks, project requests and contracts followed in v125.
+- [ ] **Story posters (v112):** the colours per kind — clear enough? The chips — too many on a busy choice? The receipt: 11 s right?
+- [ ] **A Close over a story** brings the story back (only its ✕ puts a candle story off) — agree?
+
+**Session 55 — v111b (check in the game)**
+- [ ] **Posters:** the kicker inside the painted title and the ✕ on the trade screens and stories — readable on every painting?
+- [ ] **Decide later:** a story from a candle can now be put off with ✕ (back to its candle, 2 days). Keep, or should every story be answered at once?
+- [ ] **Upgrade windows:** kept as two (a building's grades vs an HQ's defence) — agree?
+- [ ] Long lists still scroll inside a popup — seven at 1440 (building file rows, farm atlas, an office, a district's officials, AUTO-FILL, a body, a new crew), ten at 1294 (+ the trust document, MISSIONS, the road up): part 2 / 3.
+
+**Session 55 — v111 (check in the game)**
+- [ ] **The frame:** do the old boxes now look like the newer ones (kicker, title, ✕ corner, gold / red / plain feet)? Any kicker that names the wrong thing?
+- [ ] **The size:** small popups are now really 1.3× larger and tall ones smaller — too big anywhere? Five long lists still scroll at the smallest size (building file rows, farm atlas, an office, a district's officials, AUTO-FILL): part 2 lays them out again.
+- [ ] **Part 2 (v112):** start with the building file, or another kind first?
+
+**Session 54 — v110 (check in the game)**
+- [ ] **The person page:** is the free room gone? SOCIAL gold enough? The picture large enough?
+- [ ] **Closing:** Close shuts all; is ◀ BACK in the banner wanted, or only ◀ ▶ for people?
+- [ ] **The tree:** colours and the job line readable at the tree's zoom?
+- [x] **Popups:** in three parts (Session 55); part 1 built in v111.
+- [ ] **Words:** some social buttons still say "Warn him" / "Help his family" for a woman (the S40 labels are not gendered yet).
+
+**Session 53 — v109 (check in the game)**
+- [ ] **The faces:** style D everywhere (person page, tree, People, the picker, the Council) — any face that looks wrong (hair, age, clothes)?
+- [ ] **The backgrounds:** 📜 on Recruit, Lawyers, Specialists, Professionals, Poaching, The List, Prison List — do they fit? Affiliates and Gang Crews list sets, not people (their people are on Poaching).
+
+**Session 52 — v108 (check in the game)**
+- [ ] **The whisper:** right place (left of the clock)? Too often, too rarely (60 s apart, 6 an hour)? Quiet enough?
+- [ ] **Its words:** any hint that says the wrong thing on a page? GOT IT retires it; Codex › Start here › Tips & Tricks lists them all.
+- [x] **The portraits:** D, built in v109.
+
+**Session 51 — v107 (check in the game)**
+- [ ] **❓ HOW everywhere (v107b):** click any 🔒 or a grey button on any page or popup: the HOW popup opens with ways and GO ➜.
+- [ ] **The Organigram:** Pope · Council · Capos · Made men · Branches — right order? Capo California's region drop-down: enough?
+- [ ] **Bone 17 tree:** four crews a column — readable with many sets?
+- [ ] **HOW DO I GET THERE:** any lock or red button that still leaves you without a way? (Tell me the text it shows; one row adds it.)
+
+**Session 50 — v106 (check in the game)**
+- [ ] **The portraits:** which of the four styles (A La Luce, B La Banconota, C Il Manifesto, D L'Inchiostro)? Then v107 draws every face in it.
+- [ ] **The map box:** is 520 px the right width? Anything still double?
+- [ ] **The seat picker:** 20 a page, the tags, SORT / SHOW — readable enough now? Any drop-down of people that still shows the browser's list?
+
+**Session 49 — v105 (check in the game)**
+- [ ] **The person page:** does it look right now, with the goal and the little tree on the tiles and the matches in the spouse frame? Anything still more than a click away?
+- [ ] **Popups:** is 1.3× the right size for the small ones? The story posters: big enough, too big?
+- [ ] **The Holdings cards:** do the branch icons say enough, or do you want the money per branch there too?
+
+**Session 48 — v104 (check in the game)**
+- [ ] **The map:** the breadcrumb and START HERE — enough to find the start? The locked card after 3 s — right delay?
+- [ ] **Can do now:** is 50% the right line? Grouped by organisation clear?
+- [ ] **The Catalogue's cards and BUY:** quicker than the old list?
+- [x] **The next big thing:** the Session 48 ideas are off the list (the owner, 2026-12-10).
+
+**Session 48 — v103 (check in the game)**
+- [ ] **The groups:** open each tab — can you find everything? Anything you miss from its old place?
+- [ ] **The switches:** Recruiting's The List / Prison List chips, Law's VIEW and LEDGER drop-downs, Prices — clear enough?
+- [ ] **Start here:** is five steps right for a new player?
+
+**Session 48 — v102 (check in the game)**
+- [ ] **The frame:** click through a few tabs — do the two rows stay put? Are the rail words and the Needs-you words readable?
+- [ ] **Text size:** Menu › Text size 115% / 130% — which one do you play with?
+- [ ] **Mass:** after "LUIS GOES — EVERY SUNDAY", is the seal enough?
+
+**Session 48 — v101 (check in the game)**
+- [ ] **The tree:** zoom in, drag left and right, let the days run. Does it stay put?
+- [ ] **The Organigram:** large enough to click? Is ten made men on the chart right (＋N for the rest)?
+- [ ] **The review:** which of the recommendations to build first (see the Session 48 chat).
+
+
+**Session 47 — v100 (check in the game)**
+- [ ] **The plan's box column:** Missions › Jobs › Raids or Heists → PLAN. Are the boxes and their colours clear? Is the % on each box what you wanted? Anything missing from the column (crew and jobs stay on the board)?
+- [ ] **ON THE JOB and the %:** the 🪑 beside a place. Stamp readable? The % per name right?
+- [ ] **The Organigram left to right:** right order and size? Should the made men take more room?
+- [ ] **Convincing [PROPOSED]:** green at 60% interest; a talk +10 (+4 a charisma point over 5), a gift $5k family / $10k connection +25, a promise +40; convinced for 60 days; a failed way waits 7 days. Right?
+- [ ] **Legal 40% and asks every 21 days [PROPOSED]:** does Legal now climb at the pace you want?
+
+**Session 46 — v99 / v99b (check in the game)**
+- [ ] **Word of mouth and scouts:** are the odds right (8% a loyal man, two a month; a scout $1,500, 6–10 days, 3–5 names)? [PROPOSED]
+- [ ] **The try-out month:** ranges for 30 days in the skills, the person page and the seat picker. Long enough?
+- [ ] **The prison list:** bail $15k–$60k, county and lower state prisons only; WAIT pays the fee on release. Fair?
+- [ ] **Jail Breakout:** play one from BREAK OUT to the getaway. Is the manhunt (federal heat +3, district +8) too soft or too hard? Is a limit of two on the board right?
+- [ ] **Poaching:** 20% base, offers +0 / +12 / +25%, a crown harder, 1 in 10 a plant. Right?
+- [ ] **The 🪑 buttons:** heist places, the Organigram, guards, front jobs. Is any seat still without one?
+
+**Session 45 — v98 (check in the game)**
+- [ ] **Clicks:** play a big save at ×4 and click around the top (crests, sub-tabs, Needs you) while front pages come in. Any button still dead? Name it and the page.
+- [ ] **The seat picker:** the Wall's empty seats, The Flow's commander / lieutenant, a van's FILL AUTOMATICALLY → ONE OF OURS, a building's low seats, a bagging room, a new corner crew's leader. Right order and colours? [PROPOSED: 3 green, the ten best recruits, want below 25 = red]
+- [x] **Not yet on the picker:** guards, front jobs, heist roles, the Organigram's crown and capo menus, High Command. Done in v99b.
+- [ ] **The Flow:** the four arrows, the dots, the red bottleneck, the summary line. Readable now? The boxes small enough?
+- [ ] **The top row:** 6 squares, then ＋ [PROPOSED]. Right number?
+
+**Session 44 — v96 · v97 · v97b (check in the game)**
+- [ ] **Where to look (your questions 13, 14, 17):** the night plan = the map → zoom to a country with a glowing city (Italy, Japan, Texas…) → click the glowing city: the city page opens, the night plan is its left half. Focus = a warehouse or lab you own → its file → the 🧭 Focus row. Open cities = the glowing cities on a country map; a locked one shows the wax seal with what is missing.
+- [ ] **The jobs list (v96):** the strip under the last row (▼ NEXT, ▲, the wheel), raids by organisation after Gangs / Motor clubs / Cartels. The look you meant?
+- [ ] **Contracts in Quests (v96):** Missions › Quests › 📜 Contracts (list and detail, ASSIGN BEST). Keep them there, or fold them into the quests themselves?
+- [ ] **The chase (v96):** 13 moves a way; gold = combines, dim = clashes. Plates $3,000, the doctor $5,000, the motel $400 [PROPOSED]. OK?
+- [ ] **Shop earnings (v97) [PROPOSED]:** a front keeps what a real shop of its kind keeps — pizzeria 10%, barber 8%, restaurants 8–12%, clubs and hotels 15%, the law office 25%, farms 6–10%. A new game now earns about $16k a month from its fronts (was $108k) plus the $24k holding bonus; the early game leans on the street. Right, or a little more?
+- [ ] **The cut (v97) [PROPOSED]:** $750 · $2,400 · $6,500 a month by building size (×0.67 for a state or country). OK?
+- [ ] **The leftovers (v97) [PROPOSED]:** 50 kg / 500 kg a month; 2 crews or sets make a gang a partner (deals 5% better); the city's gang 7–30 days after an opening (heat +5, 35% a building shut 5 days); 17 more cities. Right numbers, and which countries next?
+- [ ] **Lag (v97b):** play a big save at ×8 on Finances, Family & Crew › Hearts and Bone 17 › Street Crews. Still lag anywhere? Name the page.
+
+**Session 42–43 — answered in Session 44** (the jobs 1–10 and the world 11–20; what was built is in SESSION_NOTES › Session 44). The points below stay for the record.
+
+**Session 42 — v92 the heists (check in the game)**
+- [ ] **The page:** Missions › Jobs › Heists: the list left (four sizes, LA / abroad), the board in the middle, the costs right with the total. The look you meant?
+- [ ] **Intel:** a medium job has 3 phases, a large one 5; each narrows the payout, lowers the risk 3 points and turns a ?? into a job. Enough phases?
+- [ ] **The chase:** run (nobody dies, half the bags) or fight (65% of the bags, but people may be hurt or killed). Only a man who talks brings a case. Right balance?
+- [ ] **Rides and gear (v92b):** the Rides tab: seats, a driver a vehicle, crates for the gear and the haul; the Gear tab: five parts with options. Are the vehicles and crate sizes right?
+- [ ] **Raids (v94):** 359 targets, the ally boxes, the cops or the gang's chase, THEY KNOW, framing with materials. The right cuts and chances?
+- [ ] **Heists / Raids pages (v94):** list · target · our jobs, the plan window with FILL THE REST. Is "Contracts" the right name for the old Board?
+- [ ] **Easier jobs (v95):** NEXT STEP on the card, the risk in the drop-downs, LAST CREW, Contracts in lines with ASSIGN BEST, leads, RAID OUR ENEMIES, the map pins. Is 3 days the right warning for a contract, and 1.5 damage the right cost of a raid in a war?
+- [ ] **Quests (v93):** 62 personal quests (made men, co-founders, branches), Missions › Quests as list and detail. Enough of them, and the right rewards?
+- [ ] **Contracts (v93):** 64 in all, opened by the Underworld name. The right mix on the board?
+- [ ] **Cards and evidence (v92c):** intel 1–10 with cards, job vehicles and clothes, weapons and heat, the Evidence Ledger and planting. Are the card numbers and the planting chances right?
+- [ ] **The chase (v92b):** run / fight / hide, then the moves. Enough moves, and the right ones?
+- [ ] **Fences:** jewels 55%, art 70%, gold 30%, goods 40%, bonds 50%, guns 45%, plants 45%, product 40%; 10 points less after 60 days [PROPOSED]. OK?
+
+**Session 42 — v91 the living world (check in the game)**
+- [ ] **Locals:** open a city page (Naples, Tokyo…) › 👥 People: twelve locals with names of the country, a job and a street; click one (six sentences, 🍷 MEET $2,450, opinion +8). Enough, or more per city?
+- [ ] **The night plan** left on the city page: streets as lights, our buildings gold, the locals as pins. Is it the look you meant?
+- [ ] **Focus:** a warehouse or lab file › 🧭 Focus: land (+50% trucks), sea (hidden dock), air (hidden hangar); S / M / L = 2 · 5 · 10 boats / 1 · 3 · 6 planes for $245,000 · $870,000 · $2,640,000 / $390,000 · $1,380,000 · $3,950,000 [PROPOSED]. OK?
+- [ ] **Sit-downs:** 3 buildings in a city → its cartel asks; 10 in a state or country → the three strongest. The cut $11,750 a building a month (city) / $7,900 (state or country) [PROPOSED]; a year's deal. OK?
+- [ ] **Not in v91 yet** (from the plan): the 50 kg / 500 kg a month triggers, the same deal with gangs for gang crews and affiliates, a rival's own gang arriving within 30 days, the gold / red rings on the glow, more cities per country. Which first?
+
+**Session 42 — v90 the place engine (check in the game)**
+- [ ] **Open cities:** zoom to a country with a conquest city (Japan, Italy, Texas…): it glows; click it for the city page. Enough on it, or more tabs first (v91 has the night plan with Control · Build · Officials · Jobs · Projects · Estates · People)?
+- [ ] **The gap seal:** click a locked continent, state or city. Is the list of what is missing clear?
+- [ ] **Safe houses abroad:** a conquest city needs "a house of our own"; abroad La Cattedrale may now buy a safe house in an open city (trap houses stay Bone 17's, in LA). OK?
+- [ ] **Crackdowns per city:** at 75 (heat above 45 pushes it, our buildings a little, paid officials pull it down) for 21 days, +8% risk there [PROPOSED]. OK?
+- [ ] **v91 opinion by distance** [PROPOSED, the owner left it to me]: a deal changes opinion ×1 for a street corner, ×0.6 a set's leader, ×0.35 a gang boss, ×0.2 a cartel's plaza boss, ×0.1 the cartel's top. OK?
+
+**Session 41 — v89 and the places (check in the game)**
+- [ ] **Speed:** play a big save at ×8 and open Family & Crew › Family and La Cattedrale. Still lag anywhere? Name the page.
+- [x] **Places:** the place engine is v90 (Session 42).
+
+**000000000000000000000. Session 40 — v87b and v88 (check in the game)**
+- [ ] **Hidden loads [PROPOSED]:** a car or van 25% of its space, a truck 6%, a boat 40%, a plane 100%; never more than the free room at the destination (at least 20% of its space). Right shares?
+- [ ] **Labs [PROPOSED]:** 1,500 · 6,000 · 20,000 kg by size. Enough?
+- [ ] **Rounds [PROPOSED]:** up to 6 trap houses a round, 30 minutes a stop, 1 hour to load, the road 1.3 × the straight line. The round always starts and ends at the warehouse.
+- [ ] **Guards:** our idle crew first (guards and enforcers, best shots first), then recruits from the list with the guard role (their fee, then on the wage roll). When nobody is free the place stays short. Right?
+- [ ] **Jobs [PROPOSED]:** small 5 places, medium 9, large 13; salaries $1,800 → $6,500 over six ranks. The titles come from real job lists (sources in SESSION_NOTES › Session 40).
+- [ ] **Projects [PROPOSED]:** shares small 10–20, medium 30–60, large 80–160, huge 200–400, mega 500–900; 2–7 investors a phase. Requests: 12% a month per stake, 30 days, solved = a month sooner, late = two months later.
+- [ ] **Families [PROPOSED]:** 14 parish families, 8 cousins in Sicily, Nonna's five best; an event costs $200–$2,000 and meets 2–3 singles (+12). Luis can go only while single; anyone single in the family of an age to marry can go too.
+
+**00000000000000000000. Session 39 — v87 the building files (check in the game)**
+- [ ] **My reading:** the top of every branch ladder is the Operational Manager that already exists in Holdings (5% of the branch's money, no salary); someone placed straight on a high job needs the skill for it. The family pizzerias share one ladder ("Virelli Pizzerias"). Right?
+- [ ] **The jobs [PROPOSED]:** seats 4 · 3 · 2 · 1, salaries $1,800 · $2,800 · $4,200 · $6,500, skill 0 · 3 · 5 · 7, 3 · 4 · 6 · 9 months before a promotion, locals fill up to 70% (some places stay free), one of ours +2% of the shop's revenue. Right sizes?
+- [ ] **The guards [PROPOSED]:** $1,500 to hire + the gear, $2,500 a month, 2–5 a building; a strike is stopped at defence ÷ 120 (at most 85%); a guarded front earns 15% less at war. Guards are men from the street (no names), not our crew — right?
+- [ ] **The fleet [PROPOSED]:** EMERGENCY $2,000 a vehicle, 7 days, 30 days' rest; escape cars −15% heat and −20% arrests each. The kilos a month come from v43's trips (a truck on a short LA run shows 90,000 kg a month — the cap is the stock, not the truck). Should a short run carry less?
+
+**0000000000000000000. Session 38 — v86 HQs (check in the game)**
+- [ ] **My reading:** the sub-tab key stays "Estate" (it reads HQs); a let estate is not an HQ (its teams go home); the old safe / trap houses and rental properties are behind 🏘️ Rental properties on the HQ page. Right?
+- [ ] **The teams [PROPOSED]:** 12 teams (fee · wage a month · 🛡️ ⚔️ 🕵️ · days): door men $5,000 · $6,000 · 8/0/0 · 3; armed patrol $12,000 · $14,000 · 16/4/0 · 5; lookouts $6,000 · $8,000 · 6/0/8 · 3; K-9 $10,000 · $9,000 · 10/2/2 · 5; raid lawyer $20,000 · $15,000 · 0/0/14 · 1; escort drivers $15,000 · $12,000 · 8/8/0 · 5; roof marksmen $25,000 · $16,000 · 14/10/0 · 7; strike team $40,000 · $30,000 · 6/28/0 · 7; wheelmen $30,000 · $18,000 · 4/14/0 · 5; counter-surveillance $30,000 · $20,000 · 2/0/18 · 7; private contractors $60,000 · $45,000 · 30/12/0 · 10; sicarios $120,000 · $60,000 · 10/40/0 · 14. An HQ holds 1–5 by class. Right sizes?
+- [ ] **The threats [PROPOSED]:** a gang threat a week 3% (+1.5% a hostile gang, at most +8%; 2% abroad) × the class, warned 3–8 days ahead; their strength 20 + 8 × class + up to 35; our chance 50% + defence − strength; a hit costs $5,000–10,000 × class in dirty cash, a team out 14 days and the house at ×0.7 for 20 days (Respect −1 at the family home). Police: on the 1st, federal heat ÷ 400 + 1.2% a criminal room (at most 25%); a warning (2 days) from cover 15; a fail seizes 8% of the dirty cash + $20,000 × class and a tenth of the stash.
+- [ ] **Attack [PROPOSED]:** STRIKE FIRST 40% + attack − strength (once a threat; heat +4 in the district); the quick reaction force answers an attack on our LA spots with attack ÷ 120 (at most 60%); violent LA missions −1 risk per 8 attack (at most −10). Should attack do more (raid a rival's house from the HQ)?
+
+**000000000000000000. Session 37 — v85 Open Projects by type (check in the game)**
+- [ ] **The board [PROPOSED]:** 6 at the start, at most 12, at most 2 new a quarter; a project shown is never larger than the growth level + 1; a removed project never comes back. Right sizes?
+- [ ] **People who fit [PROPOSED]:** 1% off a project a person whose job fits the type, at most 4%; shown up to 4 names on the card.
+- [ ] **The faster cook [PROPOSED]:** two phases; each wins back 25% of the kilos the purity costs (at 100%: ⅓ → ½ → ⅔ of the normal output; 50% and below unchanged).
+- [ ] **Portraits:** a small prop for the job (badge, stethoscope, gavel, pizza peel, wrench, hook, wings, ledger, briefcase, pin, cleaver, rosary, keys, glass, crate, flask). **Backgrounds:** three hand-written sentences per faction (22) and per rank (crown, commander, lieutenant) for the rival street people; the contacts already had theirs. Tell me the groups you want written next.
+- [ ] **Cash vans on the map:** a dashed green line from every trap house with cash waiting to where its van goes; it lights up while a van is on the road.
+
+**00000000000000000. Session 36 — v84 Vacations (check in the game)**
+- [x] **Who belongs where:** Family = Luis's partner and children; Friends = the wider family, family friends and our own people; Contacts = people met outside the organisation. **[DECIDED, Session 37 — kept as built]**
+- [x] **The numbers [DECIDED, Session 37]:** green at a score of 55, yellow within 30 below; a gift $3,000 × the package × the place's wealth; asking as the Don −3 loyalty; talk 30% + 8 a charm point above 5 (10–90%); cabin prices ×1 · 1.6 · 2.6 · 4.5 · 8 · 14.
+- [ ] **Kept from v43b:** the review page with CONFIRM after the window, the stand-ins while people are away, the end popup.
+
+**0000000000000000. Session 36 — v83 Labs and Activities (check in the game)**
+- [x] **Relation from a sale:** +1 · +2 · +3 · +4 a month of delivery for 25 · 50 · 75 · 100% (new, good stuff warms them even at 25%). **[DECIDED, owner, later in Session 36]**
+- [x] **The purity rows [DECIDED, Session 37]:** kilos ×4/3 · 1 · ⅔ · ⅓ of the lab's normal output; the cook's ★ needed 0 · 2 · 3 · 4; buyers pay ×0.7 · 1 · 1.35 · 1.8 and want ×0.8 · 1 · 1.25 · 1.5; street crews feel half.
+- [x] **The new research [DECIDED, Session 37]:** Better cut +4% price a phase, Yield +5% kilos a phase, Cheaper ingredients 8% back a phase, Packing +12% space, Smell-proof −20% stops, Brand stamp +8% price and +1 heat, Lab safety −1 heat a phase, Signature drug +10% price, +25% wanted, +1 relation; a phase costs 30 RP × its number and 1 kg × its number.
+- [x] **Idea 4 (a faster cook)** built in v85: Faster cook I–II (two phases) win back kilos at the top purity rows (at 100% ⅓ → ½ → ⅔). Idea 8 is kept for later.
+- [ ] **Activities:** GO runs at once only for a night you host alone or with random guests; the others open PLAN. Your Activities pictures came from an older copy of the file: unzip the new zip.
+
+**000000000000000. Session 35 — v82 Underworld, deals and Recruiting — answered 7 Dec 2026 (Session 36): yes to all**
+- [x] **The gang crew's cut:** 35% kept where ours keep 45%; home at relation −30 (25% a week). **[DECIDED]**
+- [x] **The bulk ladder:** 15 → 30 → 60 → 120 → 250 → 500 kg → 1 → 2 → 5 tons, a rung per deal seen through, capped by the Underworld name; gangs and clubs a 1 kg taste, then 3 · 6 · 12 · 25 · 50 kg a month; terms 3 / 6 / 12 months. **[DECIDED]**
+- [x] **The meeting-room moves:** toast $2,000 +2 · gift $10,000 × tier +5 · favour from 25 · slight −6 · threat −15 · walk-out −10 and 30 days closed · war from −60. **[DECIDED]**
+- [x] **My readings:** three rankings as three pages of one layout; "Meeting Rooms"; old Plug links open the Deal Book; **La Eme ranks but makes no deals — it only takes its cut (the renta) and enforces (the green light)**, as the game already does; Hired = working now or has done a job; muscle at skill 4 + level, out 7 days. **[DECIDED]**
+- [x] **Done in v85:** the in-game ⓘ texts of v82 still end in [PROPOSED] (the gang crews, the muscle, the deal sheet, the board's dotted line); drop the tag on the decided ones.
+- [x] **Done in v85 (22 removed):** `node tools/tests/reach.js` lists as replaced by v82: the v30 / v31 Affiliates pages, the v36 Deal Book page (`dealPage36` / `dealBind36`) and the v33 Activities page (`actPage33` / `actBind33`, `curTab33`); it also still lists leftovers of v80 / v81 (`fleetPage43`, `rosterPage65`, `calPage65`, `sitPage46`, `dinnerPage26` …). The old Rankings (v62 / v72), Who's Who (v66) and Street Crews (v39) pages are no longer shown but are not reported, because their names still appear elsewhere. Nothing was removed in this version: check `hubBox31` (still used by the City supply window) and pass `NOREG` / `KEEP` as the file's head says before `APPLY=1`.
+
+**00000000000000. Session 34 — v81 Family & Crew (check in the game)**
+- [ ] **The collection plate [PROPOSED]:** Nothing · $50 · $250 · $1,000 · $5,000 · $20,000 a Sunday (clean money). Each paid Sunday: Nonna +1 trust; from $250 Legal name +1 (+2, +3 at the top two); from $1,000 heat −1 (−2, −3) and one in three of the family at Mass +1 trust. Thanks once each: $500 · $5,000 · $25,000 (Luis at Mass counts double) · $100,000 (Public Image +1) · $500,000 (Honour +1, heat −10) · $2,000,000 (Public Image +2), and 4 · 13 · 26 · 52 Sundays in a row (two of them bring an introduction). Right sizes? Should a missed Sunday cost more than the row?
+- [ ] **"Pop up in Missions on top":** I put the quests and asks first in the 🎯 MISSIONS popup and a 📜 count on its chip; nothing opens by itself. Say so if you meant a popup that opens when a quest arrives.
+- [ ] **People — the order of the ranks:** High Command · Capos · City Crowns · Set Commanders · Lieutenants · Made men · Hustlers · Soldiers · Runners · Inside · Contacts · then the others (rival crowns, the law, politics, business, cartel contacts — closed at first). A made man with a Bone 17 post stands under that post. Right?
+- [ ] **Club sit-downs [PROPOSED]:** a good one opens the club's talks after 3 days, without the $10,000 and Respect 6. Should it do more (a cheaper cut, a first route)?
+- [ ] **The calendar** lists Mass, the dinner, the Board Feast, the books, the Don's decision, birthdays, nights, trips, weddings, quest deadlines and buildings that finish. Anything missing (court dates, deals that run out, loans)?
+- [ ] **Street Crews — ＋ ADD:** each type opens its own way to add (a new corner crew, baggers for a trap, a building to staff, a lieutenant or commander to appoint, raiders to train, scouts to send). Tell me the type where it is not what you expect.
+- [ ] **Made men only on the Organigram:** the soldiers of the old row are on People. ⬆ CAPO takes the first free capo chair; a third chair is still bought with ＋ A NEW CAPO.
+- [ ] **First sub-tab:** also a loaded save forgets where you stood inside a tab (it still opens on the map).
+
+**0000000000000. Session 33 — v80 Logistics (check in the game)**
+- [ ] **The biker numbers [PROPOSED]:** by the club's power 1–5: routes 2 / 3 / 4 / 5 / 6, kg a run 40 / 60 / 90 / 130 / 180, cut 2 / 3 / 4 / 5 / 6% of the cargo's wholesale worth. One run a week per route. Right sizes?
+- [ ] **Pulled over [PROPOSED]:** a club 1–12% a run before the payroll (strong clubs about 4–5% on average, weak ones about 11%); hired trucks 3% inside California and up to 18% across the country. Thirty payroll points in a state take 80% of the stops there away. Too kind, too hard?
+- [ ] **Hired trucks changed with it:** they used to lose 3% everywhere; now a long road costs them more. Say so if you want the trucks back at a flat 3%.
+- [ ] **Heat:** eleven vehicles moved by one or two fires (the armoured luxury sedan is now 5, the limousine 4, the trawler 1). The driver's car now counts on a cash run. Any vehicle that feels wrong?
+- [ ] **What bikers carry:** the weekly shipments from the LA stash to your other cities. Should a club also be able to carry something else (raw cargo, cash)?
+- [ ] **Old saves:** signed routes wait for a road — PICK A ROAD on Contractors.
+
+**000000000000. Session 32, third part — v79 (check in the game)**
+- [ ] **Clicks and lag:** every page should now answer the first click and the mouse should move freely from box to box. If one still does not, tell me the page and the button.
+- [ ] **The Map icon:** no hover menu. The level ladder opens with a click on the icon while the map is open — keep it that way, or take the ladder away altogether? The hover cards on the map itself (district card, seals) are unchanged: should they go too?
+- [ ] **Hall of Fame rewards [PROPOSED]:** bronze / silver / gold $5,000 / $20,000 / $75,000 and name +2 / +5 / +10; a person's plaque: bonus $1,000 / $4,000 / $12,000 (the house pays, not you), loyalty, and a favour (a new contact, a rival spot on the map, or material on a rival's man). Earner plaques at $100,000 / $300,000 / $750,000 a month for one corner. Right sizes?
+- [ ] **More plaques?** There are 139 on a new game (44 La Cattedrale, 32 Bone 17, 47 Holdings, 16 Our People) and eight more for every city you enter. Name what you still miss.
+- [ ] **Jobs:** Contracts, Intel and Reports are gone as pages — contract teams and envelopes are on the Board, Intel and Reports behind two buttons. Is anything missing there now?
+- [ ] **Open Projects:** 35 boxes a view on your screen, NEXT for the rest. Smaller boxes (more per view) or as it is?
+
+**00000000000. Session 32 (check in the game)**
+- [ ] **v78 rewards:** they now wait for your click (30 days, then the Consigliere collects). Are the new sums right — a plan line pays a quarter of its step's money shared over the lines; a chapter pays $20,000 × its number and Respect +1? [PROPOSED]
+- [ ] **v78 name boxes:** where a list is too long for the view its names are boxes above it (Open Projects, Drug Prices, Contacts …). A list of several hundred says "＋ n more — narrow the list". Tell me a page where you would rather have something else.
+- [x] **v78 Holdings:** the co-founders are one line each (the owner: "yes shrink the co-founders to one line"; done in v79).
+- [ ] **v78 left as it was:** the roster's "Show 60 more" button; the step rows on Missions › The Path are drawn at 75% to make room.
+- [ ] **v77 toolbar:** every page now opens with one line (📊 NUMBERS, drop-downs, search). Is there a page where a number should stay visible all the time instead of behind NUMBERS?
+- [ ] **v77 Path card:** ✕ folds it to the 🎯 seal; it never lies over the ＋ or the Needs-you row.
+- [ ] **v77 Recruit:** source tiles left, compact cards right — is this the layout you meant by "the boxes from before"?
+- [ ] **v77 clicks:** if a click still does nothing somewhere, tell me the page and the button; the real-mouse pass (812 clicks) found four causes and all are fixed.
+- [ ] **Next:** the check main tab by main tab. Noted for it: one number row still in the body of Missions › Hall of Fame, Logistics › Transport Planner and Routes, Finances › Monthly Overview; Logistics › Fleet's seven provider boxes; the red count badge over the last letter of the open sub-tab's name (ORGANISATION); the Path card's small heading wraps when it is narrow.
+- [ ] **Still unanswered from Session 31** (the points below): portraits, hand-written backgrounds, cash vans as map lines, the roster by rank.
+
+**0000000000. Session 31 (check in the game)**
+- [ ] **v76 portraits:** enough detail now? Are the right people scarred (gang, bikers, did time, cruel) and the family clean?
+- [ ] **v76 backgrounds:** six sentences, links. The generated ones (for people without a written story) — good enough, or should some groups get hand-written ones?
+- [ ] **v76 map:** kilos on the supply lines. Cash is only shown on corner lines (the only lines with a recorded take) — do you want cash vans drawn as lines too?
+- [ ] **v76 roster:** portraits and a rank badge. Is that the "rank card" you meant, or do you want the cards grouped by rank?
+- [ ] **Open Projects** already folds (▾ ▸); **Codex** already has coloured edges; a click already pins a map card. Tell me if you meant something else.
+
+**000000000. Session 30 (check in the game)**
+- [ ] **v74 Cargo:** is this the chart you meant? Is the "LA stash" box right as the place every trap house draws from?
+- [ ] **v74 rooms:** are the right organisations in each room (La Eme sits at The Table)? Are the actions enough, or do you want more deals started from the room?
+- [ ] **v75 portraits:** close enough to your picture? They are drawn by the game (flat cartoon, not painted). More detail is possible per job.
+- [ ] **v75 map window:** anything that still differs from the main map?
+- [x] **Still to build:** done in v76 (Session 31) — see the Session 31 points above.
+
+**00000000. Session 29 (check in the game)**
+- [ ] **v73 the Budget side by side:** is this what you meant by "Costs and Earnings side by side"? Are the OK / LOW / HIGH chips (against the period before, 80% / 120% [PROPOSED]) the right measure?
+- [ ] **v73 this month's bar:** spent · still to pay · free. Useful?
+- [ ] **v73 the chain I → V** on Farms, Labs, Research, and research as two chains. Right?
+- [ ] **v72 deal sheet:** buy, rent, hire, an envelope, a Deal Book offer — one click more, but you see the price and what you keep. Good, or too much for small things (hiring)?
+- [ ] **v72 Rankings:** size ladder and sort chips; the three meters in a gang's file. Clear?
+- [ ] **v72 eye-catchers:** wax seal, ink line under titles, smoke over the skyline, candle on the crest. Too much, too little?
+- [ ] **v71 one view:** walk the tabs — is anything still scrolling, or drawn too small to read? (The fitting never goes below 34% for a drawing; tell me the page.)
+- [ ] **v71 pages and tabs:** ◀ ▶ / the wheel for long lists and tabs for blocks — good, or should some page be laid out by hand instead?
+- [ ] **v71 Organigram:** small seat plates, Blood Rules behind a link. Right?
+- [ ] **v71 Find anything (🔍 or /):** does it find what you look for? What is missing from it?
+
+**0000000. Session 28 (check in the game)**
+- [ ] **v70 play the first hour** (a new game): does the Path always say what to do next? Is the HOW box right and enough?
+- [ ] **v70 Path rewards [PROPOSED]:** $10,000 a step in chapter 1 up to $6.5M. Felt, too much?
+- [ ] **v70 corner order [PROPOSED]:** from 1 kg a month at list price whenever crews are short. Too easy?
+- [ ] **v70 not tuned:** heat, monthly costs, the decision prices; years 2–20 (the autopilot stalls at chapter 2). Tell what feels wrong after playing.
+- [ ] **v69 one frame:** open a few old popups (a building, an organisation, the ledger, a person). Is the frame right everywhere?
+- [ ] **v69 Operations in five:** Business · Estate · Farms & Labs · The Flow · Stock. Good names?
+- [ ] **v69 left:** Relations as one table, the Connections Board and the two ledgers as tile popups, Cases as one list. Still wanted?
+
+**000000. Session 27 (check in the game)**
+- [ ] **v68 The Don's decision:** is the 12th right, and one a month enough? Read a few questions: is the tone right (20 in the pool; more are easy to add)?
+- [ ] **v68 prices [PROPOSED]:** about 1% and 4% of the money you hold, effects small (reputation ±3…12, loyalty ±1…5). Too light, too heavy?
+- [ ] **v68 the Consigliere** takes the free answer when a month turns unanswered. Or should the question wait for ever?
+- [ ] **v68 small rewards:** money counting up, the DEAL CLOSED / SOLD stamp, the gold flash on a Path step — too much, too little?
+- [ ] **v67 Finances:** four sub-tabs (The Books · Loans & Stocks · Law · Cases). Is LAUNDER on the Cattedrale box enough, or should Laundering be a popup?
+- [ ] **v67 the top bar:** Heat and People are back, each with a card. Is "the hottest place we work in" the right Heat number?
+- [ ] **v67 Reputation:** the tab is gone; the five traits now close the name's breakdown. Anything missed from the old Overview page?
+- [ ] **v67 not done:** Cases is still four tiles (board, rats and raids do not open from a case); the two ledgers are tiles, not popups — wanted in v69?
+
+**00000. Session 26 (check in the game)**
+- [ ] **v66 Streets:** Street Crews and Affiliates show one district (the DISTRICT drop-down; it starts on the district picked on the map). Right default? "Every district" is still there.
+- [ ] **v66 Who's Who:** the organisations roster — the two lines on a card, the order (strongest first), 60 at a time.
+- [ ] **v66 the district card on the map:** hover a district, click to pin, the three buttons; the ⚖️ Officials layer in the layer bar. Is 180 ms right, and is the card in the way of the district panel?
+- [ ] **v66 Officials** now sit in Finances › Bribes & Law. Relations is still four tiles (not one merged table) and the Connections Board is still a tile — wanted before v69?
+- [ ] **Recruit Well:** the ＋ box at the end of the recruit pool, with Back.
+- [ ] **v65b rhythm:** the family dinner every second month, the Board Feast once a quarter, asks due after 65 days [PROPOSED] — enough time now?
+- [ ] **v65 People:** is the roster the right landing page, are the two lines on a card the right ones, and is 60 cards at a time right? VIEW › Table still shows the old pages as they were.
+- [ ] **v65 Organisation:** the two pills (La Cattedrale / Bone 17) sit in the tile row — clear enough, or do you want two real sub-tabs?
+- [ ] **v65 Social life › Calendar:** only the next Sunday Mass is listed (every Sunday would fill the page). Missing anything on it?
+- [ ] **v65 Family:** Luis's own section is gone (the 👤 tile opens his person page); the members card row now shows on Organisation and Recruiting only.
+- [x] *(done in v66)* Recruit Well is the pool's ＋ box. The old tables keep their layout until the look pass (v69).
+
+**0000. Session 25 (check in the game)**
+- [ ] **v64 Needs you:** the top row — are three cards the right number, is the order right (debt · raid · La Eme · loan · story · council · the house needs · the Path), does GO land where you expect? Right click = later for 7 days: too long, too short? ＋ : the list and the reports fold.
+- [ ] **v64 the briefing on the 1st:** does it read at a glance? Is "the hottest place" the right heat number, and the newest street news the right rival line? The ledger popup no longer opens by itself — miss it?
+- [x] *(Session 26: needs only, done for Family & Crew; v66 and v67 do their tabs)* **Sub-tab badges and brass tiles** still count as before; v64 calmed the main screen only. Say if they should count needs only too (it would fit v65–v67, tab by tab).
+- [x] *(Session 26: kept; dated line in Hard rule 1)* **Nonna's Cuts** is a family company from day one since the ChatGPT update; Hard rule 1 names only the two pizzerias. Keep it (and add it to the rule) or make it a buy-out again?
+- [ ] v63: the ⭐ on the compact Estate boxes; the chapter popup in Missions › The Path › Chapters.
+
+**000. Session 23 (check in the game)**
+- [ ] **Open Projects:** Operations › Estate › Open Projects — the folds, ≤20 cards in LA (district menu), the card layout and the sheen; BUY IN → the receipt; 🤝 ask a contact (after joining one project); ✕ dismiss. Do the chain and the templates feel authentic? Are the finder's fee (2%) and the persuade chances right?
+- [ ] **The Path:** the pinned card at the top centre, GO, the step popup, Missions › The Path. Are the rewards right ($3,000 … $6M dirty, Underworld +4 … +25, seal ×3)?
+- [ ] **v60:** the Family tree and the Logistics map: is the top compact enough? Which page next for the frame?
+- [ ] **v61:** Missions in three sub-tabs; the Dossier pages in Codex › Story and the Press Room in Finances.
+- [x] v62 part 1 (Session 24): design language, project popups, The Budget, Risk & Heat, Codex A–Z.
+- [x] v62 part 2 (Session 24): power cards, household file, ledger in columns, person file ties, Vespara polish.
+- [x] Chat 1 (Session 25): v63 Clean-up + v64 The calm main screen.
+- [ ] **Next — chat 2: v65 Family & Crew**, then chats 3–5 (see "The road ahead"; the owner gave the go on 6 Dec 2026, so the open points below are listed in short but do not block v63).
+
+**00. Session 22 (check in the game)**
+- [ ] **The reorganisation plan** (`docs/REORG_PLAN.md`): the owner's go, or what to change. Start with v59 The Path.
+- [ ] **v58:** Operations › Estate / Farms / Labs / Research: are the boxes now the same as The Flow's? Open a mission report or a reward receipt and click a name. Hover the Map icon for the levels.
+- [ ] **ChatGPT changes to judge:** the rail is less see-through than golden rule 12 asks (alpha 0.42); the map oval no longer names the level; the compact Estate box shows no upgrade star; estates abroad can only be bought where the continent is opened.
+
+**0. Built in Session 21 (check in the game)**
+- [ ] **v54 hover menus:** hover each icon on the right rail: do the sub-tabs read well, is the menu easy to reach with the mouse, does every row go to the right page? The Map icon: the six levels. Drag the zoomed world and a continent.
+- [ ] **v53 zoom:** on the world map, wheel in over North America → the USA → California → LA → a district, then all the way out. Does the drill point (×2.5) feel right, or too early / late? Wheel over Europe (locked): the seal and the bounce. Click a rung on the ladder.
+- [ ] **v53 world panel:** open the oval: the four folds in the sketch's order, Continents and Filters closed; a continent row flies in; right-click a favourite to remove it.
+- [ ] **v53 number card:** hover Legal / Underworld in the top bar and a reputation bar in the panel — is the bulk right (this month, top 5, the line, the next stage, the fastest ways)? Click: the breakdown's four tabs. Which totals next (money, people, heat)?
+- [ ] **v53 family tree:** Family & Crew › Luis & Family › Family: − ＋ FIT 1:1 and drag; does the royal look with the tree crest match La Cattedrale's?
+- [ ] **v53b spouse picker:** open Luis → click the empty spouse box: who fits (the cousins first where the blood allows), 🔎 LOOK FOR A SPOUSE, the filters, PROFILE, 💍 PROPOSE (yes → the wedding day). Is anyone's gender guessed wrong (the ⚥ switch in the picker fixes it)?
+- [ ] **v53b social actions:** open one of ours → the social panel: 💍 The Heart · 🤝 Win them over (7) · 🗡️ Put them in their place (5) · ⚙️ Business & other. Do the effects and waits feel right?
+
+**0b. Built in Session 20 (check in the game)**
+- [x] **Marriages inside the family:** built (v51). Check: Family & Crew › Luis & Family › Hearts — a single adult's partner box lists 🩸 cousins; a brother never shows.
+- [ ] **v51 outcome popups:** 🗂️ blackmail a council member with two findings (photographs, an account) — does the six-sentence outcome read well and quote them? Frame without material (random lines); approach an official until one takes the envelope. Close goes back to the popup underneath.
+- [ ] **v52 the estate market:** Operations › Estate › 🏷️ Estate Market — filters, VIEW an estate (description, rooms, features, staff, areas), BUY one in LA and one abroad; 🏡 Our Homes — MAKE IT HOME, BACK TO FLORENCE, Rent out, ⬆ the upgrades (the cell, the vault), SELL. Does the popup match the sketch's feel? Does an estate abroad show in Reputation › Vacations › 🏡 Our Estates?
+
+**1. To verify in the running game (things the tests cannot judge)**
+- [ ] **v50 made men, promotions, ambition:** open one of ours → PROMOTE: do the three ladders read well, do the needs make sense (Soldier loyalty 50, Hustler ★2, Lieutenant ★3 + 55, Set Commander ★4 + 65, City Crown ★5 + 75; Capo ★3, High Command ★4 + 70)? Family & Crew › The Organisation › Made Men (＋ swear in). Play a few 1sts: Underworld › Connections › Ambitious (TAKE HIM IN, NO), keep a promise, break one. Is "he walks below 35 loyalty" too harsh?
+- [ ] **v49 the person page:** click names everywhere (crew, family, an official, a gang member, Luis): does it match the sketch? Hover the traits (three sentences each), open every panel (✕ / Esc close only the panel), the spouse and ◀ ▶, ✎ add and ⬇ download a picture. Is anything from the sketch missing?
+- [ ] **v47 / v48 the main screen and the look:** is the frame right on both monitors, do the crests, the alerts and the rail feel right; does every tab's touch read well (the owner's overlap check is done by script: 0 problems over 131 pages)?
+- [ ] **v43b Vacations:** Reputation › Vacations › Trips: click a place, try the six packages, pick days on the calendar, tick picks in each group (locked ones say which package opens them), watch who comes change (party picks pull the crew, family picks bring the children with their parents), ✕ / ＋ people, 🧾 REVIEW (land layout) → CONFIRM; a voyage (sea layout, the ship, picks per port); buy a home abroad in Our Estates and plan a stay; while a trip runs: the crew member says "on vacation" and cannot be sent on a mission; give someone a seat (Bone 17 crown) and see the 🪑 stand-in in the profile; the "Home from …" popup.
+- [ ] **v43 fleet, parking & places:** Logistics › Fleet (click a group, a vehicle, ＋ Buy for this job, the market tabs); buy a truck from a warehouse to a trap house; open a building file › 🅿️ Parking (＋ a garage, click a free space); buy a building and tick extra parking; a plane from a farm abroad to a lab (raw cargo on the 1st); 🥩 Nonna's Cuts by the pizzerias; Plan a night → the calendar → the start card and the end popup. Do the parking prices, the street risk and the trip cap feel right?
+- [x] **Same-name officials** — fixed in v49 (the seat travels with the name: `SEAT49` / `data-b49`). *Was:* with some seeds two payroll seats share a name; `who24(n)` then opens the first seat, so a prosecutor's profile can show another seat's actions. Fix with seat ids on names (`data-p24` → seat id) when the person page is rebuilt (v49). The v41 test now picks a unique name.
+- [ ] **v42 case sources:** cases follow what happened — 46 sources, six only after an event (corner pickup, missing person, assault, arson, cash van, SEC alert); a kidnap that went well brings a missing-person report 40%, a fire an arson investigator 50%. There is no beat-up / rough-up action yet: add it with v46 (Blood & the Circle), it opens an assault report.
+- [ ] **v42 cases & court:** 🗂️ blackmail a council member: click the findings to stack them (gold edge = fits) and watch the %; they are gone afterwards. Open a gang member's profile → 🔎 dig for dirt. Finances › Cases: open a file (how it was built, court, the lawyer and motions, the suspects and their links, frame into the spot), 🧷 the evidence board, Rats (grill), Raids & Taps (a raid warning with the cover popup, a sweep, anti-bug). Family & Crew › Recruiting › Lawyers (hire one, give them a case). The 📁 seals on the LA map. Do the numbers feel right?
+- [ ] **v41b:** 🎭 frame a deputy mayor (twelve ways; the escort and the affair are strongest on politicians); Family & Crew › Recruiting › Professionals (who you know, "Still out there"); open any profile → 👪 Family → pick who looks for it, play the days, then the relatives with city and country and 😠 / 🚐 / 🗡️ (children never). Do the prices and % feel right?
+- [ ] **v41 law & politics:** Finances › Bribes & Law — pick Europe (the later filters turn red TBA), open the Police Department block; 🔎 dig on a council member (a professional, the days, the colours), then 🗂️ blackmail with the material (four choices and their %), 🎭 frame a judge; the Bribe Ledger after a month; open a District attorney's profile: the file, the family, "A word about the family" and "Take a relative" (children are never touched). Are the numbers right?
+- [ ] **v40 the profile:** click any name (crew, an official, a known rival, a family portrait): does it match sketch 2? Try a red action (it says why and what makes them willing), Train / Mass / Bonus on one of ours, choose a boost in a slot, and Family & Crew › The Organisation › Asks & Tasks (ACCEPT a task, YES / LATER / NO on a promotion). Are the twelve actions per set the right ones? Do the levels (150 / 400 / 900 XP) and the boosts feel right? "📜 Old profile" and "🌳 Family card" still open the old ones.
+- [ ] **v39b building file:** click any building (The Flow, Estate, a 📍, the map): five stat buttons (each opens its + / −), the ID card, the rows of boxes (⬆ and ➕ open the right window and Close brings the file back), the inventory with its week stamp. Do the five colours and the movement feel right? Is anything missing from the sketch? "📜 Full file" still opens the old file.
+- [ ] **v39 Underworld:** Underworld › Power: Street Crews (filter a gang, pick the house, BUY / LEAN a crew — it becomes our corner crew with its own boss), Affiliates (sets of four, $1,000 a set a month, 📍 district; ⚔️ send a set to a war; in the mission planner tick a set for a hit), Connections (three tables, gift), the board (dashed gold = an independent's supplier). Deal Book: OPEN a buy offer, pick the 📍 drop-off, accept, watch "On the way". Are the suppliers of the independents right?
+- [ ] **v38 upgrades:** click ⬆ on any building (The Flow, Estate, the building file): ten type cards + six branch cards, group chips, BUY. Operations › Estate › Upgrades lists every building with its grade, work and cheapest next level. Do the costs feel right (a share of the building's price × 1 / 2 / 3.5) and the times (7 / 14 / 30 days, small jobs 60%)? Are the branch upgrades the right flavour?
+- [ ] **v37 trap houses & The Flow:** Operations › Street › The Flow — does one row per set read well (warehouse → house → rooms → runner → ranks → crews)? HIRE a bagging crew, add a runner, appoint a commander and a lieutenant, try the filters (Europe → red TBA). Logistics › Cash Runs: ＋ ADD DRIVER with a rule, then click his button. Do the numbers feel right: 30 / 50 / 80 kg hidden, 1.5 kg a bagger, 3 kg without baggers, −10% / −5% / +5% for the ranks, $500 a hand?
+- [ ] **v36 money and trade:** play to the 1st: does the monthly ledger popup read well (three tabs, pies), is "Across accounts & not itemised" clear? Finances › Overview › The Books (move money to Luis and back, Luis's draw). Underworld › The Plug › Deal Book (open a sheet, haggle, accept a sell deal, watch it renew on the 1st). Operations › Street › Distribution (open USA → California → Los Angeles) and Drug Prices.
+- [ ] **v35 business:** Operations › Catalogue (open a type, a box, BUY with a leader and security), Holdings (found Del Mare: two co-founders, sign the 📜 trust, appoint a Head of Board, buy a warehouse), the trust parchment (does it read well?), the Board Feast the Sunday before the dinner (one popup a month too many with the dinner a week later?), Holdings › Companies.
+- [ ] **v34 the powers:** Underworld › Who's Who › Gangs (open a file, click an ally, a rung, a district chip), La Eme's file (refuse the renta, then pay the arrears), Officials (open a rank: approach, blackmail, frame — does the replacement read well?).
+- [ ] **v33 social life:** Reputation › Standing & Activities › Activities (six levels), a party with chosen guests and an open one, the dinner popup on the first Sunday (is the talk fun, is one popup a month right, does it pause well?), the to-do list, and the Sunday Mass card bottom left (20 s, never pauses).
+- [ ] **v32 people:** open a few cards (Family & Crew › Luis & Family › Who We Know, the family tree, the Crew list): do the 13 skills look right per person, do the icons read well, does TALK / DINNER / FAVOUR / TALK THEM IN feel worth it, do the storylines make sense for each person? Click a name inside a card: it should open on top, and Close should return to the card under it.
+- [ ] **LA map feel:** everything that moves now sits on its own layer above the painting (`#mapFx30`) and every moving car is a green dot (owner, Session 11); police cars are still cars. Check that clicking police cars, crew medallions, envelopes and threats on the LA map still works for the owner, and that the green dots read well.
+- [ ] **The open page follows the game** (v31): it redraws each new day only while the mouse rests (0.9 s; 1.5 s after the wheel; never while a button is held, text is selected or a hover card is open) and keeps folds and scroll. Check it feels calm while reading and dragging.
+- [ ] **Long lists** (v31): sort, "Filter all N rows" and the chips work on every row; 150 shown at a time (Wall 150 faces, Organigram 60 oath cards). Check it reads well.
+- [ ] **Trap-house space is enforced** (v31; *since v37 the limit is what the baggers bag*): without baggers Luis's house passes on 3 kg a week (about 4 starter crews); a bagging crew ($2,000) adds ~6 kg. Check the early game does not feel blocked.
+- [ ] **Hub shipping** (v31): Underworld › Power › Affiliates › 🏙️ Other cities has a box per city (trucks from LA, AUTO). Check it is clear and the costs feel right.
+- [ ] **World map on a real GPU:** in headless Chromium the world map paints slowly for ~1.5 s after switching to it (software drawing; the game's own work is 20 ms). Check on the owner's screens.
+
+**2. Scale and speed (Session 11 measurements)**
+- [x] v31: a day at year 20 (20,504 people, 3,614 named crew) 56 → 17 ms (worst 43); Crews 1.9 s → 85 ms, Street Lines 0.15 s → 25 ms, Fill 0.5 s → 60 ms, Recruit ~0.13 s (the slowest page left); maps at ×8 world 60 fps, LA 52–57 fps (a day still costs a frame or two at ×8). Profile again with `node tools/tests/prof31.js <save.json>` (a save from `DUMP=… node sim30.js`).
+- [x] v31: the save is packed: 3.3 MB → 0.5 MB at year 20. The biggest parts are the case people (~1 MB plain) and the recruits (~0.7 MB) if it ever grows again.
+- [x] **`clickall` Holdings error** — fixed (Session 20): the Projects button called a tab that does not exist.
+- [x] **`v40.js` seed flakes** — fixed (Session 20): both checks no longer depend on the seed.
+- [ ] **The balance autopilot** got a v25+ strategy (Session 20) but still stalls at ~4 buildings in 5 years. Its findings are balance questions for the owner: rival strike-backs (~50 a year once gangs hate us) take a third or more of the income; Deal Book lots (10–20 kg a month minimum) are too big for a small empire; no clean money before the first front ($270,000+). Decide those first, then make the bot grow.
+
+**3. Numbers to judge after playing (all [PROPOSED])**
+- [ ] **v52 (all [PROPOSED], `V52`):** 36 listings, 1–3 months on the market, 40% in LA; kept = staff wages + 0.12% of the price a month; rent = the owner's rent profit; sale 90%; cash share: own heat +1 per $200,000, a money case from $250,000; upgrades 0.8–4% of the price, 7–45 days; caps fed −3 / own −5 a month, meeting −10%, mission −8%, seizure −8%, loyalty +3, trust +2.
+- [ ] **v51:** a wedding inside the bloodline Respect +1.
+- [ ] **v50 (all [PROPOSED], `V50`):** Soldier at loyalty 50; a promotion +8 loyalty to that organisation, +30 XP; the ambitious passed over −4; the organisation leaks at average loyalty under 40 (3+ members; heat +2 on the 1st); offers 1 + La Cattedrale's name ÷ 30 (at most 3) open at once, 55% each candidate, lapse after 60 days; promise 180 days, kept +10, broken −20 and Bone 17's name −3, he walks below 35; gifts $5,000–$45,000, Underworld name +4–9, an introduction, XP +40–100; Bone 17's name ÷ 10 added to the talk-them-in chance; ambition from the seed (35% none … 3% burning) + Natural leader / Greedy / Vain, − Lazy / Loyal.
+- [ ] **v49:** traits ease a boost by one skill point or rule it out (`TB49`); the tips quote the v44 numbers (clash −4, like +3, shared +2 a level).
+- [ ] **v43b (all [PROPOSED], `V43B` / `PT43B`):** packages 🪙 $40 a day a person, $0.05/km · 🧳 $110, $0.09 · 🥂 $300, $0.30 · 💎 $900, $0.90 · 👑 $2,500 + private jet $22/km · 🏛️ $8,000 + $45/km; up to 4 / 6 / 10 / 14 / 20 / 30 people; name 1 / 2 / 3 / 5 / 8 / 12; concierge $0 → $100,000; place wealth ×0.55 / 0.75 / 1 / 1.45 / 2.1; join at 55 points, charm pull 3 a point over 5 (cap 30), couple +35; cancel 50% back; spouse angry 30 days (−8 trust, 50%, 25% if trust 90+); something happens 4% a risk point (cap 60%); stand-in +40 xp × (1 + days/7), name +2, trust +3; homes from the PROP22 rows × wealth, upkeep the row's average × wealth, sold at 70%.
+- [ ] **v43 (all [PROPOSED], `V43`):** street spaces trap 2 / safe 2 / front 2 / HQ 2 / warehouse 1 / lab 1 / farm 2 / Florence house 2; extra spaces garage $15,000 (7 days), yard $40,000 (14), dock $120,000 (30), airstrip $250,000 (45), 4 extra of each; street: stolen 1.2% / searched 3% a week (heat +2); trips a month 30 ÷ round trip, at most 60; raw cargo loss 1% × heat ★; nights of level 5 / 6 last 2 / 3 days; 🥂 30 days on the map.
+- [ ] **v41 (all [PROPOSED], `V41`):** local heat ×0.6 for every rank, federal heat 0 / 0.5 / 1% for ranks 1 / 2 / 3; secrets 85% of those who take money, 65% of the clean ones; blackmail 25% + 12 × material − 7 × rank + 4 per hacker (quiet word +5 with the smallest finding and half price; resign +10; inside man −10, needs 6, free, cases −5 a month, 6% a month it comes out); material −5% price a point (at most −40%); the ledger is material from 6 months (+1 per 6, at most 4); 70 professionals (day rate $200 × ★^1.7, success 30 + 10 × ★, heat pull 0–4, loyalty → talks in a bar (100 − loyalty) ÷ 8 %); searches 5–30 days, $1,500–15,000 base, material +1 to +7; frame base 62% − 7 × rank (+5 per hacker), product −5, paper trail +2 per forger ★, scandal +12 (resign), our cops' sting +15, +2 a material point; a word about the family $5,000, 30% + Fear ÷ 2 − 6 × rank + 3 × material, 120 days free, cases −15; take a relative $20,000 × rank, 60% − 6 × rank + Fear ÷ 4, up to 60 days, cases −25, federal heat +0.05 × rank a day.
+- [ ] **v41b (all [PROPOSED], `V41B`):** frame ways: escort +6 (politicians +15, law +5), affair +6 (politicians +12), paper trail 0, money they never asked for 0 (law +6, politicians +4), gun 0 (law +8; Underworld name 150), drunk-driving stop +14 (law +10), tax audit +2, press leak 0 (material ×2), false witness −10; a professional +2% per ★ and 7 days of their rate. Introductions: nights 50%, dinner 20%, Mass 15%, Board Feast 30%, good job 10%, the 1st 35%; best ★ = 1 + name ÷ 120. Family search: a professional 7–14 days, $2,000 + rate × days, their % + 10; one of ours 14 days, $3,000, 25 + 6 × best skill. Family moves: threat $5,000 (35 + Fear ÷ 2 − 5 × rank), take $15,000 × rank (60 − 6 × rank + Fear ÷ 4, 60 days), kill $10,000 × rank (55 − 5 × rank + Fear ÷ 5); 30 days on guard after each.
+- [ ] **v42 (all [PROPOSED], `V42`):** material: fitting ×1.5, other ×0.5, +4% a point on witnesses and family threats; dig $2,500 (+ the professional's rate × 12), 5–16 days. Lawyers: retainer $1,500 × ★^1.8, bonus 3 × retainer, −(0.04 + 0.03 × ★)/day (×1.5 in speciality), dig 2% × ★ a day, suppress 20 + 8 × ★ % (+15 connection on payroll), delay 50 + 8 × ★ %, jury 8% × ★ hung, plea $40,000 × (step + 1)², cases at once 1 + ★ ÷ 2. Court needs 30 + 10 × step. Find the links $5,000 × (step + 1); lose evidence $10,000 × (step + 1), 60%; frame a rival $20,000 × (step + 1), 40 + Fear ÷ 4 − 5 × step; a man who confesses $50,000 × (step + 1), 75 − 5 × step. Raids 0.4% a day × step (+0.4% in a crackdown), 5–13 days' warning; losses: the house's product, 3% of dirty cash (5% at HQ / fronts, at most $2M), 40% arrest chance per crew member (2 at most). Taps 1% a day × (1 − 0.3 × anti-bug), +0.12/day, a recording every 20 days; sweep $8,000 + 2 days' rate, 60 + 8 × ★ %; anti-bug $25,000 / $60,000 / $150,000. Rats: trade partners 4% a month. Merge as in DESIGN §29. Buy back 60%.
+- [ ] **v40:** ★ level starts at 2; XP to level 3 / 4 / 5 = 150 / 400 / 900 (seats +10 a month each up to 3, best earner +15, missions as before, tasks +30 done / +10 failed, Train $10,000 = +80, Bonus +20, a promotion YES +25); a level adds +1 to the three best skills a level above 2; boost slots = level − 1. Skills in systems: mission risk (team averages, ±12; a medic 7+ −3), heist roles (half the skill), street sales (hustler talk ±1.5% a point from 5, lieutenant intimidation ±1%), laundering (hacking +3% a point above 5 at the fronts he owns or heads), labs (chemistry +2% a point above 5), haggling (Luis's negotiation ±1.5% a point). Boosts: +10% street output, −20% cash-run risk, −5 / −8 / −10 risk on missions, +1 heist role, +15% laundering, +10% lab output, +5% haggling, loyalty floor 60. Tasks: up to 6 new a month (30% per seated person), 2 promotion wants (six months in a seat or the best earner, 60%, again after 120 days); chance 50% + 7 a skill point from 5 + 5 a level; asks expire after 30 days (−2 / −4). Social: Bonus max($5,000, title pay), Donate $10,000, Help his family $3,000, Train $10,000. [PROPOSED]
+- [ ] **v39:** a rival crew: level 1–3 by its gang's strength in the district (5 / 7), sells 1.5 kg a week a level; price $12,000 × level × (1 + tier ÷ 5); buy chance 40 + relation ÷ 2 + Underworld ÷ 40 − 5 × level; lean needs street power at half theirs or Fear 25; a no = 30 days. Affiliate sets: 4 men a set, $1,000 a set a month; a war: +4 score a set a week (max 16), 25% a week to lose a man, win +6 / loss −4 loyalty; a hit: a set counts as one in the team, −4 risk a set (max −16), failure: 35% to lose 1–2 men, −4 loyalty. Independents' suppliers: Bloods, Latin Kings, Vineland Boys, Warlocks → Sinaloa; Crips, Gangster Disciples → CJNG; King Kobras → Triads. Drop-off road: same city 1 day, same state 2, US 4, abroad 12; 3% of loads of 4+ days lost.
+- [ ] **v38:** costs = building price × weight (0.08–0.25) × 1 / 2 / 3.5; 7 / 14 / 30 days (weight under 0.15: 60%); two jobs at a time; grade ★ 1 / ★★ 8 / ★★★ 20 levels; Hidden walls +25% stock a level, Back rooms +1 room, Scales +20% bagging, Cash hide 25% kept, Fortified −15% run risk, Quiet house −4 heat a level; caps in `CAP38`.
+- [ ] **v37:** hidden stock 30 / 50 / 80 kg (safe houses 60%, ⬆ Hidden walls +25% a level); rooms 1 / 1 / 2 (⬆ Back rooms +1 a level); a bagger 1.5 kg a week × skill; hustlers alone 3 kg (safe house 1.5); $500 a hand, $800 a month; ranks −10% / −5% / +5% from 3 crews; cash-run drivers × 1.15 … × 0.6 by driving, no driver once a week × 1.5.
+- [ ] **v36:** offers ~1 every 3 days (8 at the start), 90 days, buy price 78–98% of the wholesale tier, sell 95–115%; minimum 4–20 kg (buy) / 2–12 kg (sell), scale ×1.5–3.3; haggle 45% base, +5% per clean month (max +20%), +10% full scale, −6% a round, 5% a round; loyalty −$2,000 / kg after 3 months, bulk −3%; transport $800 / kg outside California; two misses end an order (−10), cancel −3; Luis's draw 0 / 5 / 10 / 20%.
+- [ ] **v35:** notary $25,000, Head of Board $25,000 once, Board Feast $1,500 a guest (+2 / +4 trust, Legal +2), leader +5% (labs +2% per science point), heat −1 for HQ / warehouse leaders, security 12% per tier above the minimum, the 10 / 5 split replacing the flat seat salaries.
+- [ ] **v34:** tribute $5,000 × tier (+6, protector +2), protector −4 per hit, arrears owed × 1.5 + $100,000, half renta $250,000, blackmail 58% − 6 × rank (a quarter of the price, 4% a month exposure), frame 62% − 7 × rank, promotion 60%, head counts on the rungs outside LA.
+- [ ] **v33:** level boundaries ($2,000 / 15,000 / 75,000 / 400,000 / 2M), name per night by level (0–1 … 15–30), 40 a month per side, open party +50%, shared night +5% (max +15%), Mass Legal +1, asks +3 / +1 / −2 over 35 days.
+- [ ] **v32:** contact actions (talk weekly +1–3, dinner $500 +4, favour at trust 70 −3, talk them in 5–90% with −4 on a no); storyline help $2,000 × chapter, +15 progress (max +60), trust +3, finished +8.
+- [ ] **v31:** hub trucks 900 km a day, $60 a kg, 3% loss, AUTO to 3 weeks (LA keeps 2), 30 days' grace for old saves; quiet autosave every 30 s.
+- [ ] **v30 affiliates:** prices (20,000 × strength, hubs 30,000), chances, 0.08 kg a man a week, our 55% cut, 30% of the gang per flip / four sets, growth to twice the size, loyalty (+3 supplied, −6 starved, −3 while their gang is in a coalition against us; a starved set leaves after about five months).
+- [ ] **v29:** CEO $25,000 / Padrone $15,000 (15 properties); trap-house space 4.5 / 6 / 7.5 kg a week, safe house 3, seats of 1.5 kg; warehouses 500 / 2,000 / 10,000 kg; auto-route; the 46 conquest cities and their cartels; the price pins. TBA to fill: districts of cities outside Los Angeles, estates outside Los Angeles, Farm Atlas places without buildable land.
+- [ ] **v28:** which filters each map level opens with (world = Empire + Logistics, LA = Empire + Street Crews, others = Empire); layer colours; whether "idle" buildings are too noisy in Problems.
+- [ ] **v27:** goals (168 steps, + 11 from v30) and rewards; robbery tiers by Underworld name (25 … 900) and loot; contract odds and frequency (the 2nd, up to 3); temptations once a month; seizure glow 60 days.
+
+**4. Older open points (kept from earlier handovers)**
+
+- **Audit (Session 9):** ✔ Bribes & Law fixed in v30 (0.5 → 0.08 s; the hacker discount was O(n²)); ✔ Warehouses / Recruit fixed by lazy menus and 150-row tables (v30); the Upgrades page is gone (v29: a button on every box). ✔ Temptations are gated by stage since v27. Still open: The autopilot still stalls at a few buildings (it overuses fall guys: 475 in 12 years; the bank overdraws without interest) — needs a v25-era strategy before the next balance pass. the v24–v26 systems still have no story beat of their own (v27 envelopes cover some).
+
+- **v26 to judge after playing (all [PROPOSED]):** the merged tabs (which sections belong together); the resting heat (projects 55–62, others ≤ 45 / ≤ 35); police cars from 60 (two from 80); route prices and odds; the first-Sunday dinner tile; the conquest steps per city.
+
+- **v25 to judge after playing (all [PROPOSED]):** the debt ladder pace (a step a week, +10% a week); who starts warm (Adri's Italians 28, Dominicans 22, F13 18, White Fence 10, 18th Street 6) and how cold strangers are; when known gangs start buying (Underworld 150 / 300); order prices; armament prices, protection and heat; the corner test (5% + control ÷ 10 a week); lab purity factors (×0.8–1.3); atlas prices and odds; press payroll prices; the reminder threshold (40 pre-made left).
+
+- **v23 to judge after playing (all [PROPOSED]):** first-contact cost, days and chance; reputation speed (1% of the gap a month, max ±8, event points max +25 a month with diminishing returns); old-age death rates (real life tables) and rival attacks on relatives (0.4% a month per gang at −60 or worse); the night quarter of each month.
+- **v24 to judge after playing (all [PROPOSED]):** corners per district and the rival share; the crew split (hustler 12%, dealers 6% each, lookout 4%, driver 5% of the gross inside the doc's 45%), lieutenant 5% / commander 3%; crew levels (8 / 26 weeks, +15% / +30%); deal sizes by name (10 / 25 / 100 / 300 kg) and trust; cartel −20% and bulk; middlemen +15%; pickup risk; 10% a week on overdue debt; loans (8 / 12 / 15% a year; Legal −300 / 150 / 400; earmarked within four months); gang loans 10% a month.
+- **Next (owner):** go over the tabs one by one, starting with a finished city (Los Angeles): tweak and optimise it. *(Session 20: a first pass by script is done — every page fast and clean, the map corner fixed; what the owner sees and wants changed is next.)*
+
+
