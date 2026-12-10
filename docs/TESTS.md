@@ -22,7 +22,7 @@ The full output of each test is in `tools/tests/shots/log_<test>_<height>.txt`. 
 
 | Group | Tests | Run it after a change to |
 |---|---|---|
-| `people` | v129, v128, v125, v122, v118, v118b, place, rete, text119 | people, names, seats, ranks, ties, the Registry (golden rules 19, 23, 25, 26) |
+| `people` | v130, v129, v128, v125, v122, v118, v118b, place, rete, text119 | people, names, seats, ranks, ties, the Registry (golden rules 19, 23, 25, 26) |
 | `city` | city, place, v120, v121, v123, v126, v127, v128 | a painted city, a place, the city page, the city links (golden rule 24) |
 | `look` | v77, v78, v79, v102, v105, v111, v114, v116, clicks98, how107 | a page, the frame, a popup, the fit (golden rules 9, 10, 21) |
 | `jobs` | v92, v93, v94, v95, v96, v99, v100 | heists, raids, contracts, quests, recruitment |

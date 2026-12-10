@@ -24,7 +24,7 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 | A new **open city** (one unit) | 18, 23, 25 | `docs/GENERATION.md` | v90, v91, v97 | `place`, `v90`, `v91` |
 | A new **state or country** | 18, 23, 25 | `docs/GENERATION.md`, `docs/PEOPLE.md` | v128, v129, v127, v126 | `place` (counts 400), `v128`, `v129` + the old-game comparison |
 | New **people**, a pool, a job, ties | 15, 16, 17, 19, 23, 25 | `docs/PEOPLE.md` | v118, v118b, v119, v125, v128 | group `people` |
-| A new **seat, rank or promotion** | 20, 26 | — | v98, v106, v122, v129, v50 | `v129`, `v122`, `v98`, `v106` |
+| A new **seat, rank or promotion** | 20, 26 | — | v98, v106, v122, v129, v130, v50 | `v130`, `v129`, `v122`, `v98`, `v106` |
 | A new **page, section or tab** | 9, 21; §3 one toolbar line, first sub-tab | `docs/TABS_GUIDE.md` (grep the tab) | v26, v71, v77, v78, v79, v81, v103 | group `look` |
 | A **popup** or a file | 10; §3 one design language | `docs/POPUPS.md` | v32, v62, v110, v111, v114 | `v111`, `v114`, `v110` |
 | The **map** or its frame | 7, 8, 13 | — | v47, v53, v75, v104, v106 | both windows: `v75`, `mw28`, the version's test |
@@ -70,7 +70,7 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 - **Map:** levels `G.ui.level` (world → cont → usa → state → city / painted city `"sd"` → region), `drawLevel`, `renderPanel`, `drawSpots`, zoom `Z53`; two windows: `MAPWIN`, `MAP47`, `CMDS`, `PAR75`.
 - **Places:** `PLACE90()`, `cities90()`, `place90`, `districtsOf`; painted cities `PC120` / `pcCity120`; focus `FOC119` / `FOCD119`; city page `cityPop90`; links `ROAD121`, `linksTab121`, `rows128`.
 - **People:** the Registry `reg118()` / `rg118(n)` (job tags `TAG118`), `draw118` + `meet118`, ties `ties118`, organisation trees `trees118b`, the monthly world `month125`, the engine `fill128`; names `nb118`, `LATE126N`, `LATE127`, `LATE129`; gender `gender53`, age `age44`, face `face75`, the file `file119`, the person page `pf40` / `lay49`.
-- **Seats:** the picker `seat98` (larger in v106), ranks `LAD50`, standing orders `soWhere122`, the hand `word129` / `pull129`, the rank pages `cands129` / `card129` / `seat129`.
+- **Seats:** the picker `seat98` (larger in v106), ranks `LAD50`, standing orders `soWhere122`, the hand `word129` / `pull129`, the rank pages `cands129` / `card129` / `seat129`, who never takes a seat `job130`, friends `friend130`.
 - **Buildings:** `SPECS`, `specFits`, `buyBuilding` (`o.ready`), the file `bf39b`, upgrades `UPG38`, HQs `st86`, guards and jobs `V87`.
 - **Money and law:** accounts `ACC36`, books `entry36` / `OUT14`, deals `gen36` / `sheet82`, payroll `W2.bribes` / `bprice` / seats `seats90`, cases `case17Add`, heat `heat90Daily`, the name in levels `pipe115` / `setName115`.
 - **Story and guidance:** `STORY` / `popup` (posters `build112`), the Path `LADDER113`, needs `needsAll64` / `KIND117`, HOW `NEED107` / `parse107`, the whisper `MIS108` / `TRICK108`.
@@ -92,7 +92,7 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 - Later people ride on a **copy** of `allPros41` / `sp46` / `lawyers42` (never pushed into them); each name has its own stream; a new organisation goes at the END (the trees are one name stream).
 
 **Seats (golden rules 20, 26)**
-- **A position** opens `seat98` — never a picker of its own. **A seat, rank or promotion:** the hand always works — a ready colour, a not-ready colour with what is missing, 👑 BY MY WORD (`word129`). **A rank page** = `cands129` + `card129` + `seat129`. **A standing order** = one `LT_SYS` row + one `LT_DO` function over `soWhere122` + its kind in `soKinds122`. **A seat that trains skills** = a `FIT98` row + a line in `seat122`.
+- **A position** opens `seat98` — never a picker of its own. **A seat, rank or promotion:** the hand always works — a ready colour, a not-ready colour with what is missing, 👑 BY MY WORD (`word129`). **A rank page** = `cands129` + `card129` + `seat129`. **A standing order** = one `LT_SYS` row + one `LT_DO` function over `soWhere122` + its kind in `soKinds122`. **A seat that trains skills** = a `FIT98` row + a line in `seat122`. **Who may be seated (v130):** a person with work of their own (`job130(n).no`: officials, specialists, professionals, lawyers, an ordinary job) never takes a seat; a new source of people that is ours to ask or is looking for work gets its key in `OK130`.
 
 **Screens**
 - **A page** needs nothing to fit (`fit71`); a panel that takes the height left = `.fill79[data-fill79]` + `FILL79[name]`; a drawing class → `DRAW71`; a row class that folds into the toolbar → `ZONE77` (+ `NUM77`); a card never boxed → `LEAF78`; a tree of nested `ul` → `TREES75`.
@@ -114,7 +114,7 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 
 - At the start Luis owns only the two family pizzerias (Hard rule 1).
 - A new place renames nobody (golden rule 25): `HUBS` and `DISTRICTS` are never appended, an existing organisation never gains a city, and people of a later place come from the late name book (`LATE126N`). Old saves must always load and upgrade by themselves; never ask for a new game.
-- My rule first (golden rule 26): no need (level, loyalty, the blood oath, a rung in between) blocks a seat or a promotion given by hand — it colours the card and words the button (👑 BY MY WORD). Only the Family Firewall, a person truly away, an outsider's will, money and a seat that does not exist decide.
+- My rule first (golden rule 26): no need (level, loyalty, the blood oath, a rung in between) blocks a seat or a promotion given by hand — it colours the card and words the button (👑 BY MY WORD). Only the Family Firewall, a person truly away, an outsider's will, money and a seat that does not exist decide (v130: a person with work of their own — an official, a specialist, a lawyer, an ordinary job — never takes a seat).
 - Only Bone 17 and La Cattedrale are drawn on the map (dots, lines, buildings); rivals live in the district panel.
 - Family Firewall: minors are family background only, never in crime (children of targets: threat words only, never acted on); no explicit sexual content in game text.
 - Projects are derived from the seed: never store a generated project list; store only the player's stakes (with a copy of their project in `stake.p`).

@@ -98,10 +98,13 @@ T(!r.no&&r.ways>=2&&r.meet&&/ARRANGE A MEETING/.test(r.t)&&/BY CHANCE/.test(r.t)
 await p.screenshot({path:'shots/v125_picker_how_'+H+'.png'});
 const who=(r.n||"").split("|")[1];
 r=await p.evaluate(()=>{const m0=clean()+G.dirty;document.querySelector('#modal [data-wy125^="meet|"]').click();return {paid:m0-(clean()+G.dirty)};});await p.waitForTimeout(600);
-const paid=r.paid;r=await p.evaluate(n=>{const P=document.querySelector('#modal.on .pop.st98'),row=[...P.querySelectorAll('.r125')].find(x=>x.querySelector('[data-p24]').dataset.p24===n);return {met:met118(rg118(n)),row:!!row,pick:row&&!!row.querySelector('[data-pj125]'),how:!!P.querySelector('.hw125')};},who);
-T(paid===2000&&r.met,"ARRANGE A MEETING: $2,000 paid, "+who+" knows us");T(r.row&&r.pick&&!r.how,"and the row now offers PICK");
-r=await p.evaluate(n=>{G.v44.rel[key44(n,"Luis Virelli")]=80;seat98(S125);const b=document.querySelector('#modal [data-pj125="'+CSS.escape(n)+'"]');const t=b&&b.textContent;if(b)b.click();return {t,put:window.PUT125,crew:G.crew.includes(n)};},who);await p.waitForTimeout(500);
-T(r.t==="PICK"&&r.put===who&&r.crew,"PICK seats a met stranger: "+who+" joined and took the seat");await shut();
+const paid=r.paid;r=await p.evaluate(n=>{const P=document.querySelector('#modal.on .pop.st98'),row=[...P.querySelectorAll('.r125')].find(x=>x.querySelector('[data-p24]').dataset.p24===n);return {met:met118(rg118(n)),row:!!row,pick:row&&!!row.querySelector('[data-pj125]'),no:row&&!!row.querySelector('.no130'),how:!!P.querySelector('.hw125')};},who);
+T(paid===2000&&r.met,"ARRANGE A MEETING: $2,000 paid, "+who+" knows us");T(r.row&&!r.pick&&r.no&&!r.how,"and the row reads ✕ NOT FOR A SEAT: a mechanic has his own work (v130)");
+let who2="";await p.click('#modal [data-jg125="st"]');await p.waitForTimeout(400);
+for(const job of ["recruit","muscle","dealer","smuggler","cracker"]){if(who2)break;await p.selectOption('#modal .js125',job).catch(()=>{});await p.waitForTimeout(500);
+	who2=await p.evaluate(()=>{const P=document.querySelector('#modal.on .pop.st98');const N=[...P.querySelectorAll('.r125.un [data-p24]')].map(q=>q.dataset.p24);const n=N.find(n=>!(job130(n)||{}).no&&!G.crew.includes(n));if(!n)return "";meet118(rg118(n),"a test",true);return n;});}
+r=await p.evaluate(n=>{G.v44.rel[key44(n,"Luis Virelli")]=80;seat98(S125);const b=document.querySelector('#modal [data-pj125="'+CSS.escape(n)+'"]');const t=b&&b.textContent;if(b)b.click();return {t,put:window.PUT125,crew:G.crew.includes(n)};},who2);await p.waitForTimeout(500);
+T(r.t==="PICK"&&r.put===who2&&r.crew,"PICK seats a met street stranger: "+who2+" joined and took the seat");await shut();
 r=await p.evaluate(()=>{const R=reg118();let x=null,f=null;for(const y of R.rows){if(y.src!=="wf"||y.city!=="Los Angeles"||y.out||met118(y))continue;const t=ties118(y.n).find(t=>t.k!=="enemy"&&t.good!==false&&R.ix.get(t.x)&&!R.ix.get(t.x).out);if(t){x=y;f=t.x;break;}}if(!x)return {no:1};
 	v118Fix().met[f]=Math.floor(G.t);G.v44.rel[key44(f,"Luis Virelli")]=90;const W=ways125(x).find(w=>w.k==="ask");if(!W)return {noW:1,f,x:x.n};let ok=false,tries=0;for(let d=0;d<12&&!ok;d++){G.v125.ask={};const t0=G.t;G.t=t0+d*40;ok=doWay125(x.n,"ask",f);tries++;G.t=t0;}
 	const cd=ways125(rg118(x.n)).find(w=>w.k==="ask");return {t:W.t,p:W.p,ok,tries,met:met118(rg118(x.n))};});

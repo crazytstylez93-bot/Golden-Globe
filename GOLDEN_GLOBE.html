@@ -30397,13 +30397,13 @@ function row98(x,kind,i){const tag={g:"🟢",o:"🟠",r:"🔴"}[x.c]||"⚪",fee=
 		<span class="ly98" data-tip="Loyalty (crew) or opinion of Luis (others)">❤️ ${x.loy}</span>${extra}
 		${kind==="rec"?`<button class="btn62" data-rf98="${esc(x.c.id)}" data-tip="Another face for this place: the next best recruit">🔄</button>`:""}<button class="btn62 ${x.c==="r"?"r":"g"}" data-pk98="${kind}|${i}">${x.c==="r"?"WON'T":kind==="rec"?"HIRE · PICK":"PICK"}</button></div>`;}
 function seat98(S,tab){G.ui.s98=Object.assign({t:"all",q:"",f:"all",skip:[]},(G.ui.s98&&G.ui.s98.id===S.id)?G.ui.s98:{},{id:S.id,role:S.role});const U=G.ui.s98;if(tab)U.t=tab;S.role=S.role||"any";
-	const L={fam:famL98(S),crew:crewL98(S),rec:recL98(S),con:conL98(S)};L.all=all107(L,S);/* v107: everyone first */let rows=L[U.t]||[];const q=norm98(U.q);if(q)rows=rows.filter(x=>norm98(x.n).includes(q));
+	const L={fam:famL98(S),crew:crewL98(S),rec:recL98(S),con:conL98(S)};L.all=all107(L,S);/* v107: everyone first */try{split130(L);}catch(e){L.fr=[];}/* v130: friends of the family */let rows=L[U.t]||[];const q=norm98(U.q);if(q)rows=rows.filter(x=>norm98(x.n).includes(q));
 	if(U.t==="con"&&U.f!=="all")rows=rows.filter(x=>U.f==="fr"?x.loy>=40:U.f==="am"?x.am>=3:U.f==="fit"?x.fit>=60:true);
-	const T=[["all","🌐 Everyone",L.all.length],["fam","👪 Family",L.fam.length],["crew","👥 Our people",L.crew.filter(x=>x.free).length],["rec","🎲 Recruits",L.rec.length],["con","🤝 Connections",L.con.length]];
+	const T=[["all","🌐 Everyone",L.all.length],["fam","👪 Family",L.fam.length],["crew","👥 Our people",L.crew.filter(x=>x.free).length],["fr","🍷 Friends of the family",(L.fr||[]).length],["rec","🎲 Recruits",L.rec.length],["con","🤝 Connections",L.con.length]];
 	const leg=U.t==="all"?`<span class="lg98">everyone — our people, family, recruits and connections: the best fit first, those with a job last</span>`:U.t==="fam"?`<span class="lg98">🟢 fits best · 🟠 already holds a position · 🔴 does not want it</span>`:U.t==="crew"?`<span class="lg98">best fit first · 🟠 busy</span>`:U.t==="rec"?`<span class="lg98">the ${V98.rec} best for this seat · 🔄 a new face · AUTO-FILL hires the best</span>`:`<span class="lg98">friends of the family: who wants it most and fits best first</span>`;
 	const body=`<div class="tb98">${T.map(([k,l,n])=>`<button class="btn62 ${U.t===k?"on":""}" data-t98="${k}">${l} <b>${n}</b></button>`).join("")}<input class="q98" placeholder="🔎 search a name" value="${esc(U.q)}">
-		${U.t==="con"?`<select class="f98">${[["all","Everyone"],["fr","Friends (40+)"],["am","Ambitious"],["fit","Fits well (60+)"]].map(([k,l])=>`<option value="${k}" ${U.f===k?"selected":""}>${l}</option>`).join("")}</select>`:""}
-		${U.t==="rec"?btn62("⚡ AUTO-FILL","g","af98"):""}</div>${leg}<div class="ls98">${rows.map((x,i)=>row98(x,x.k107&&U.t==="all"?x.k107:U.t,i)).join("")||`<div class="em98">${U.t==="rec"?(lk98()||"No recruit fits this seat this week — the list changes every week."):U.t==="fam"?"Nobody in the family is old enough.":"Nobody here yet."}</div>`}</div>`;
+		${U.t==="con"?`<select class="f98">${[["all","Everyone"],["am","Ambitious"],["fit","Fits well (60+)"]].map(([k,l])=>`<option value="${k}" ${U.f===k?"selected":""}>${l}</option>`).join("")}</select>`:""}
+		${U.t==="rec"?btn62("⚡ AUTO-FILL","g","af98"):""}</div>${leg}<div class="ls98">${rows.map((x,i)=>row98(x,x.k107&&U.t==="all"?x.k107:U.t==="fr"?"con":U.t,i)).join("")||`<div class="em98">${U.t==="rec"?(lk98()||"No recruit fits this seat this week — the list changes every week."):U.t==="fam"?"Nobody in the family is old enough.":"Nobody here yet."}</div>`}</div>`;
 	pop62("seat98:"+S.id,{ic:S.ic||"🪑",kick:"WHO TAKES THE SEAT",title:S.title,w:1560,cls:"st98",body,right:`<span class="sb98">${esc(S.sub||"")}</span>`},true);
 	const m=$("#modal"),re=t=>seat98(S,t||U.t);if(S.back){const x=$("#alClose");if(x){x.id="x98";x.onclick=()=>{try{S.back();}catch(e){m.classList.remove("on");}};}}
 	m.querySelectorAll("[data-t98]").forEach(b=>b.onclick=()=>{U.t=b.dataset.t98;re();});
@@ -37266,6 +37266,58 @@ TUTOR["crew|Commanders"]="The Set Commanders of Bone 17. Left: who commands whic
 TUTOR["crew|Capos"]="The capos of La Cattedrale. Left: who looks after which state (abroad: which country) — every building of ours in its cities earns 5% more, and the capo runs the state's 🧼 Laundering order (the dirty cash above the state's limit goes through the fronts in his state, he keeps 2% [PROPOSED]); click the card or ⚙️ ORDERS for the limit and ON / OFF. Right: your made men, three cards a row — a capo comes from them. "+TXT129+" Ready here means a made man of ★ level 3. Under it: the states with no capo — 🪑 opens the seat picker with everyone; a man who is not made is sworn in at the seat, by your word (no ceremony, so no gift of loyalty). Requests from the Council show above when one waits for your word.";
 TUTOR["main|My rule first"]="Golden rule 26: your word comes first, the game's rules after. Every seat and every rung can be given by hand — lieutenant, Set Commander, City Crown, capo, High Command, a branch's seats, the promotion window's rungs. The needs (★ level, loyalty, the blood oath) only colour the cards: green is ready, gold is ready and ambitious, a dashed card says what is missing and carries 👑 BY MY WORD. A man who is not made and takes a made man's seat is sworn in at the seat — no ceremony, no gift of loyalty. A man on another post leaves it. What still decides: the world itself (a man in hospital or in prison cannot come), money a thing costs, and how well the person then does the work — at their own level and loyalty. Children stay out of it, always.";
 /* ===== end v129 ===== */
+/* ===================== v130: a job decides the seat, friends of the family, the best-fit tag on every hover card (the owner, Session 71) ===================== */
+const V130={friend:70,lose:55,frInt:15};   /* [PROPOSED] trust that makes a friend of the family · where the tag is lost · the interest a friend adds */
+function v130Fix(){if(!G.v130)G.v130={};const V=G.v130;V.fr=V.fr||{};V.back=V.back||[];V.log=V.log||[];V.seq=V.seq||0;return V;}
+/* someone outside the family and the crew: the job, and why that job keeps them off a seat ("" = can take one) */
+const NO130={off:"holds an office — bought on the payroll, never hired",sp:"a specialist — hired for a job on the Specialists page, never for a seat",pro:"a professional — paid by the search, never for a seat",law:"a lawyer — retained on the Lawyers page, never for a seat"};
+/* sources that are ours to ask or are looking for work: old friends, family, cousins, recruits from the Well, job-seekers */
+const OK130={con:1,fam:1,cous:1,pre:1,pool:1,stay:1,new32:1};
+function job130(n){if(!n||!G||n==="Luis Virelli"||(G.fam22&&G.fam22.p[n])||G.crew.includes(n))return null;let x=null;try{x=rg118(n);}catch(e){}
+	if(!x){let b=null;try{b=W2.bribes.find(y=>y.n===n);}catch(e){}return b?{t:b.t||"Official",ic:"🏛️",no:NO130.off,src:"off",grp:"law"}:null;}
+	const T=TBY118[x.tag]||null,grp=T?T.grp:"";let t="";try{t=jobOf118(x)||"";}catch(e){}if(!t||t==="—")t=T?T.n:"";
+	let no=NO130[x.src]||"";
+	if(!no&&!OK130[x.src]&&grp&&grp!=="st"&&grp!=="fam"&&grp!=="ours")no="has "+(gender53(n)==="f"?"her":"his")+" own work"+(t?" as "+t.toLowerCase():"")+" — not looking for a seat";
+	return {t,ic:T?T.ic:"",no,src:x.src,grp};}
+/* friends of the family: met, outside the family, trust 70+ (kept until it falls under 55) */
+function bond130(n){try{return Math.round(trustOf32(n));}catch(e){return 0;}}
+function friend130(n){if(!n||!G||n==="Luis Virelli"||(G.fam22&&G.fam22.p[n]))return false;if(!(G.met||{})[n]&&!G.crew.includes(n))return false;
+	try{const k=kind40(n);if(k==="dead"||k==="minor")return false;}catch(e){}const b=bond130(n);return (G.v130&&G.v130.fr&&G.v130.fr[n]!=null)?b>=V130.lose:b>=V130.friend;}
+function scan130(day,quiet){const V=v130Fix(),S=new Set(Object.keys(G.met||{}));G.crew.forEach(n=>S.add(n));
+	S.forEach(n=>{const f=friend130(n);if(f&&V.fr[n]==null){V.fr[n]=day;if(!quiet){V.log.push([day,n,1]);try{alert({ic:"🍷",cat:"crew",title:"A friend of the family: "+short22(n),lines:[n+" trusts Luis ("+bond130(n)+"). Friends of the family have their own tab in every seat picker and take a seat more readily."]});}catch(e){}}}
+		else if(!f&&V.fr[n]!=null){delete V.fr[n];if(!quiet)V.log.push([day,n,0]);}});if(V.log.length>60)V.log.splice(0,V.log.length-60);}
+/* a save made before v130: someone who holds an office and was seated through the picker goes back to the office */
+function mig130(){const V=v130Fix();if(V.mig)return;V.mig=1;const day=Math.floor(G.t||0);
+	try{[...G.crew].forEach(n=>{if(n==="Luis Virelli"||(G.fam22&&G.fam22.p[n])||(G.recruits||{})[n]||(G.made||{})[n]||CONTACTS.some(c=>c[0]===n))return;const b=W2.bribes.find(y=>y.n===n);if(!b)return;
+		try{pull129(n);}catch(e){}G.crew=G.crew.filter(x=>x!==n);for(const k in G.staff||{})G.staff[k]=(G.staff[k]||[]).filter(x=>x!==n);if(G.crewState)delete G.crewState[n];V.back.push([day,n,b.t||""]);
+		try{alert({ic:"🏛️",cat:"crew",title:short22(n)+" went back to the office",lines:[n+" holds an office ("+(b.t||"official")+"). An official is bought on the payroll, never hired: the seat is free again and "+short22(n)+" stays a contact."]});}catch(e){}});}catch(e){}
+	try{scan130(day,true);}catch(e){}}
+/* the picker: who will not take a seat, who is a friend */
+function split130(L){const F=x=>x&&x.fr130&&!x.no130;L.fr=(L.con||[]).filter(F);L.con=(L.con||[]).filter(x=>!F(x));}
+{const _c=conL98;conL98=function(S){let L=_c.apply(this,arguments)||[];try{L.forEach(x=>{const J=job130(x.n);x.fr130=friend130(x.n);
+		if(J&&J.no&&!(S&&S.nj99)){x.no130=1;x.c="r";x.int100=0;x.why=J.no;return;}
+		if(x.fr130){x.loy=bond130(x.n);const v=Math.min(98,(x.int100!=null?x.int100:(x.want||0))+(conv100(x.n)?0:V130.frInt));x.int100=v;x.c=v>=V100C.green?"g":"o";x.why="friend of the family · "+(conv100(x.n)?"convinced":v>=V100C.green?"interested":"needs convincing · "+v+"%");}});
+	L=L.filter(x=>!x.no130).concat(L.filter(x=>x.no130));}catch(e){}return L;};}
+{const _a=all107;all107=function(L,S){let o=_a.apply(this,arguments);try{o=o.filter(x=>!x.no130).concat(o.filter(x=>x.no130));}catch(e){}return o;};}
+{const _j=joinUs98;joinUs98=function(n){try{const J=job130(n);if(J&&J.no&&!(CUR100&&CUR100.nj99)){toast(short22(n)+" "+J.no+".");return false;}}catch(e){}return _j.apply(this,arguments);};}
+{const _p=pick98;pick98=function(S,kind,x){if(x&&x.no130){toast(short22(x.n)+" "+x.why+".");return;}return _p.apply(this,arguments);};}
+{const _r=row98;row98=function(x,kind,i){let h=_r.apply(this,arguments);try{if(x&&x.no130)h=h.replace(/<button class="btn62[^"]*" data-pk98="[^"]+">[^<]*<\/button>/,`<span class="no130" data-ok107="1" data-tip="${esc(short22(x.n)+" "+x.why)}">✕ NOT FOR A SEAT</span>`);
+	else if(x&&x.fr130&&kind==="con")h=h.replace('data-tip="Loyalty (crew) or opinion of Luis (others)"','data-tip="Trust in Luis — a friend of the family at '+V130.friend+' or more"');}catch(e){}return h;};}
+{const _t=jtag106;jtag106=function(x){const h=_t.apply(this,arguments);try{if(x&&/No Job Listed/.test(h)){const J=job130(x.n);if(J&&J.t)return `<span class="jt106 o130" data-tip="${esc(short22(x.n))}'s own work — not a position with us">${J.ic||"💼"} ${esc(J.t)}</span>`;}}catch(e){}return h;};}
+{const _s=seat98;seat98=function(S,tab){const r=_s.apply(this,arguments);try{const U=G.ui.s98||{},lg=$("#modal .lg98");if(lg&&U.t==="fr")lg.innerHTML="🍷 friends of the family, the most willing first · 🟢 interested — PICK seats them · 🟠 needs convincing — 🤝 CONVINCE "+ii("A friend of the family is someone outside the family whom we have met and who trusts Luis: trust "+V130.friend+" or more (the tag is lost under "+V130.lose+"). The old friends — Sal, Adri's people — start there; anyone else earns it with the social actions on their page (a bottle, a name-day, praise), a kept promise or a favour. A friend adds "+V130.frInt+" to the interest in a seat. People with work of their own — officials, specialists, professionals, lawyers, anyone with an ordinary job — never take a seat: they stay under Connections, red. Recruits from the Well and job-seekers are looking for work, whatever their trade: they can always be asked. [PROPOSED]");else if(lg&&(U.t==="con"||U.t==="all")&&!(S&&S.nj99)&&!lg.querySelector(".lr130")){const e=lg.lastElementChild,q=document.createElement("span");q.className="lr130";q.textContent="· 🔴 work of their own (an office, a trade, a job) — never for a seat ";if(e)lg.insertBefore(q,e);else lg.appendChild(q);}}catch(e){}return r;};}
+{const _t=titles24;titles24=function(n){const out=_t.apply(this,arguments);try{if(friend130(n)&&Array.isArray(out))out.push(["🍷","Friend of the family",0]);}catch(e){}return out;};}
+/* the best-fit tag of the person page on every hover card (people we know; never a child) */
+function best130(n){try{const k=kind40(n);if(k==="minor"||k==="dead")return "";const B=best40(n);if(!B||B.length<2)return "";return `<div class="bt130" data-tip="Best used as — from the skills">${B[0][0]} <b>${esc(B[0][1])}</b><small> · then ${B[1][0]} ${esc(B[1][1])}</small></div>`;}catch(e){return "";}}
+{const _h=hcHtml119;hcHtml119=function(n){let h=_h.apply(this,arguments);try{if(known119(n)){const b=best130(n);if(b)h=h.replace('<div class="k119 y">',b+'<div class="k119 y">');}}catch(e){}return h;};}
+{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);try{if(!MAPWIN){mig130();if(day%7===0)scan130(day);}}catch(e){}return r;};}
+setTimeout(()=>{try{if(!MAPWIN&&typeof G!=="undefined"&&G)mig130();}catch(e){}},0);
+TUTOR["main|Friends of the family"]="<b>Friends of the family</b> have their own tab in every seat picker, right of Our people. A friend is someone outside the family whom we have met and who trusts Luis (trust "+V130.friend+" or more). <b>How:</b> the social actions on a person's page, kept promises and favours raise the trust. <b>Tip:</b> people with work of their own — an official, a specialist, a lawyer, a doctor — never take a seat; an official is bought on the payroll.";
+/* BY JOB (v125): someone with work of their own can be met, never seated */
+{const _j=jobRow125;jobRow125=function(S,r){let h=_j.apply(this,arguments);try{if(r&&!r.ours&&!r.fam&&!(S&&S.nj99)){const j=job130(r.n);if(j&&j.no){
+	if(r.met)h=h.replace(/<button class="btn62 [rg]" data-pj125="[^"]*">[^<]*<\/button>/,`<span class="no130" data-ok107="1" data-tip="${esc(short22(r.n)+" "+j.no+".")}">✕ NOT FOR A SEAT</span>`).replace('class="r98 r125 g"','class="r98 r125 r"').replace("🟢","🔴");
+	else h=h.replace(" · not met</small>"," · not met · not for a seat</small>");}}}catch(e){}return h;};}
+/* ===================== end v130 ===================== */
+
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -41204,6 +41256,13 @@ body:has(#modal.on) #ms78,body:has(#modal.on) #path59{z-index:39}
 .pr50 .rg50 .buy.w129{white-space:nowrap}
 .ap25 .st25 .buy.w129{font-size:12.5px}
 /* end v129 css */
+/* v130: a job decides the seat, friends of the family, the best-fit tag on every hover card */
+.jt106.o130{border-color:#7d6a4a;border-style:solid;color:#e6d7b0;background:#ffffff0a;font-weight:400;font-style:normal}
+.r98 .no130{display:inline-flex;align-items:center;padding:6px 12px;border:1px solid #5d5346;border-radius:6px;color:#a89c86;font:600 11px/1 "Courier New",monospace;letter-spacing:.08em;white-space:nowrap;background:#ffffff06}
+#hc119 .bt130{margin:6px 0 2px;padding:5px 9px;border:1px solid #7a2a2a;border-radius:5px;background:#5a1414aa;color:#f1e3c2;font-size:13px}
+#hc119 .bt130 small{color:#d9c9a4;font-size:12px}
+/* end v130 css */
+
 </style>
 </body>
 </html>
