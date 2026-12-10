@@ -1224,3 +1224,56 @@ Every district shows three powers at 5 like every painted district (home outfits
 **BY JOB in the seat picker:** one row under the tabs; the list below becomes that job's people; ❓ HOW opens under the row — never a new window.
 
 **No deadlines:** an ask, a project request and a contract wait for the player. A waiting request costs time on its project instead of a date.
+
+## v126 — her words, Santa Ana and San Jose, the late name book (Session 67)
+
+**Her words.** Every social and action button reads for the person on the page: *Warn her*, *Help her family*, *she becomes a made woman*; the tip and the line said afterwards follow. One function (`fem126`) turns he / him / his / himself; a label is turned only while that person's page is open.
+
+**Santa Ana (Orange County)** — a hub and the fourth painted city. Deal and wash: the county seat between the 5, the 22 and the 55, old Sureño neighbourhoods around a courthouse downtown, money in Floral Park and by South Coast Plaza. Market counted as the county seat's (about 800,000 people) [PROPOSED].
+
+| District | Wealth | Focus | Who holds it |
+|---|---|---|---|
+| Riverview | mid | Dealing hub | Natoma Boyz, F-Troop, Santa Nita |
+| Riverview West | low | Dealing hub, Laundering | Natoma Boyz, F-Troop, Santa Nita |
+| West Floral Park | high | Laundering | F-Troop, Santa Nita, Barrio Delhi |
+| Floral Park | rich | Laundering | F-Troop, Santa Nita, Barrio Delhi |
+| Park Santiago | high | Laundering, Dealing hub | F-Troop, Santa Nita, Barrio Delhi |
+| Washington Square | mid | Dealing hub | F-Troop, Santa Nita, Barrio Delhi |
+| Willard | poor | Dealing hub | F-Troop, Santa Nita, Barrio Delhi |
+| French Park | high | Laundering | F-Troop, Santa Nita, Barrio Delhi |
+| Logan | poor | Dealing hub, Warehouses | Logan Street, F-Troop, Santa Nita |
+| Downtown | low | Dealing hub, Laundering | Lopers, F-Troop, Santa Nita |
+| Lacy | poor | Dealing hub, Warehouses | Sureños, Logan Street, F-Troop |
+| Santa Anita | poor | Dealing hub | Santa Nita, F-Troop, Barrio Delhi |
+| Heninger Park | low | Dealing hub | Lopers, F-Troop, Santa Nita |
+| Madison Park | low | Dealing hub | Barrio Delhi, Sureños, F-Troop |
+| Centennial Park | low | Dealing hub, Warehouses | Santa Nita, F-Troop, Barrio Delhi |
+| Delhi | poor | Warehouses, Labs | Barrio Delhi, F-Troop, Santa Nita |
+| South Coast | high | Laundering, Air connect | F-Troop, Santa Nita, Barrio Delhi |
+
+Links: I-5 to Los Angeles and San Diego, SR-91 to San Bernardino (sister). 21 city seats and three officials a district.
+
+**San Jose** — the fifth painted city. Wash and lab: money in the north and the west, Norteño neighbourhoods in the east, the salt marsh at Alviso and farmland at Coyote.
+
+| District | Wealth | Focus | Who holds it |
+|---|---|---|---|
+| Alviso | low | Sea connect, Labs | San Jose Grande, El Hoyo Palmas, Varrio Horseshoe |
+| North San José | high | Laundering, Air connect | San Jose Grande, El Hoyo Palmas, Varrio Horseshoe |
+| Berryessa | mid | Dealing hub, Warehouses | Sureños Por Vida, San Jose Grande, El Hoyo Palmas |
+| Alum Rock | poor | Dealing hub | San Jose Grande, El Hoyo Palmas, Norteños |
+| West Valley | rich | Laundering | San Jose Grande, El Hoyo Palmas, Varrio Horseshoe |
+| Central | mid | Dealing hub, Laundering | San Jose Grande, Varrio Horseshoe, Sureños Por Vida |
+| Willow Glen | high | Laundering | Varrio Horseshoe, San Jose Grande, El Hoyo Palmas |
+| Evergreen | high | Laundering, Labs | El Hoyo Palmas, San Jose Grande, Varrio Horseshoe |
+| Cambrian / Pioneer | mid | Dealing hub, Laundering | San Jose Grande, El Hoyo Palmas, Varrio Horseshoe |
+| South San José | low | Warehouses, Dealing hub | Norteños, Tami Lee Gangsters, Sureños |
+| Edenvale | mid | Labs, Warehouses | Tami Lee Gangsters, San Jose Grande, El Hoyo Palmas |
+| Almaden | rich | Laundering | San Jose Grande, El Hoyo Palmas, Varrio Horseshoe |
+| Coyote | low | Farms, Labs | San Jose Grande, El Hoyo Palmas, Varrio Horseshoe |
+
+Links: US-101 to San Francisco and Los Angeles, SR-152 to Fresno (sister). 24 city seats and three officials a district.
+
+**The late name book (golden rule 25).** People who come with a place added from v126 on carry a surname from a list no older generator can produce — 125 surnames for California [PROPOSED mix: 40% Latino, 30% white, 18% Asian, 12% black]. The surname also gives an official's portrait its colour. Rules of the engine: a late hub is found by name and never listed in `HUBS`; late officials are named last; a newly painted city keeps its old turn in the world fill and its district people are made afterwards from the city's own stream. Checked by loading a game of the last commit in the new file: nobody renamed.
+
+**About 400 recruitable people for every new state or country** (golden rule 25.1) — the rule is written; the engine is Session C. The split [PROPOSED] and what a place holds today are in `docs/GENERATION.md` › People of a new place.
+

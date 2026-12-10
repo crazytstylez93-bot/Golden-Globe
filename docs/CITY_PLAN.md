@@ -9,17 +9,17 @@ Numbers in this file are **[PROPOSED]** until the owner says go.
 ## 1. Handover — paste this into the new chat
 
 > **Golden Globe — handover (Session 66 → 67).** Work branch `claude/adoring-mendel-8fcyas` (not merged; `main` = v118b). Built: **v120 painted district cities** (San Diego and Fresno, golden rule 24, `tools/tests/city.js`) and **v121 the city links** — tiers 0 and 1 of §5 on every city: roads and sister cities, the echo of a name, the state's word, real local outfits in San Diego and Fresno (85 organisations with trees), the clubs' mother chapters, sister chapters that remember, news, prices along the roads, heat on cargo lanes, family across the map, letters of introduction, the sister's free first step, the city page's 🔗 Links tab.
-> **San Bernardino is built (v124, 2026-12-10).** **The five posters still to build** are in `docs/reference/cities/*.webp`. The order: **Santa Ana → San Jose → Miami → Detroit → New York City**. Each follows golden rule 24 and §3 for that city, and brings its link rows in the same change: its roads (`ROAD121`), its sister (`SIS121` — already written for all six), its real outfits (`OUT121`, `GEN121`, `HOMEF121`) and a club founded there (`HOME121` — already written).
+> **San Bernardino (v124), Santa Ana and San Jose (v126, 2026-12-10) are built.** **The three posters still to build** are in `docs/reference/cities/*.webp`. The order: **Miami → Detroit → New York City** (Session B), then Session C (§6). Golden rule 25 applies: nobody is renamed, `HUBS` is never appended. Each follows golden rule 24 and §3 for that city, and brings its link rows in the same change: its roads (`ROAD121`), its sister (`SIS121` — already written for all six), its real outfits (`OUT121`, `GEN121`, `HOMEF121`) and a club founded there (`HOME121` — already written).
 > Read first: `GOLDEN_RULES.md` (rules 18, 19, 22, 23, 24), `HANDOVER.md`, `docs/CITY_PLAN.md`, `docs/GENERATION.md` §C.
 
 ## 2. What to check at the start of the new chat
 
 1. The opening reminder (golden rule 18): *"Shall we open a new place? We use the opening template. For a city: with districts or without districts?"*
-2. `git status` is clean on `claude/adoring-mendel-8fcyas`, and the last commit is Session 66's.
+2. `git status` is clean on `claude/adoring-mendel-8fcyas`, and the last commit is Session 67's (v126).
 3. Green before anything is touched (run from `tools/tests` after `mkdir -p shots`):
-   - `node city.js` — 138 passed (also `H=1294`);
+   - `node city.js` — 339 passed on five painted cities (also `H=1294`);
    - `node place.js` — gaps 0;
-   - `node v120.js` — 41 / 41, `node v121.js` — 99 / 99 (both also with `H=1294`).
+   - `node v120.js` — 41 / 41, `node v121.js` — 99 / 99, `node v126.js` — 62 / 62 (all also with `H=1294`).
 4. The poster of the city in hand is in `docs/reference/cities/` and is 1122 × 1402.
 5. Ask the owner only what the city needs (its districts, if the poster is unclear).
 6. At the end, follow golden rule 22: every promise checked line by line in the report.
@@ -33,8 +33,8 @@ Every one of them is today an **open city** (one unit). It becomes a **district 
 | ✅ | San Diego | 21 | Border city, Sinaloa, every district linked | — |
 | ✅ | Fresno | 9 | Farm city, every district linked | — |
 | ✅ | San Bernardino | 17 | Warehouse and lab city, every district linked; West Side Verdugo, Delmann Heights Bloods, California Gardens Crips and East Side Victoria hold it; the Hells Angels and the Vagos have their mother chapters here (v124) | — |
-| 2 | **Santa Ana (Orange County)** | **17**: Riverview, Riverview West, West Floral Park, Floral Park, Park Santiago, Washington Square, Willard, French Park, Logan, Downtown, Lacy, Santa Anita, Heninger Park, Madison Park, Centennial Park, Delhi, South Coast | Place `ca_oc`, conquest row (Sinaloa; "Orange County Sureño cliques, the Little Saigon crews"), focus deal + wash, 24 locals | **Not a hub**: no first-contact talks, no gangs, no tree people, no demand row, only 11 city seats (the others have 24–30). Make it a hub first. Its name clashes with Santa Ana, El Salvador in the map data: always use the full name. |
-| 3 | **San Jose** | **13**: Alviso, North San José, Berryessa, Alum Rock, West Valley, Central (with Japantown, Downtown, Rose Garden and Little Saigon as spots), Willow Glen, Evergreen, Cambrian / Pioneer, South San José, Edenvale, Almaden, Coyote | Hub, place `ca_sj`, conquest row (Sinaloa; "Norteño sets, Sureño cliques"), focus wash + lab, 24 seats; **existing master plans already ask for warehouses and an HQ in San Jose** ("the ghost-company legal branch") — they will count the districts through `has22` | The Norteños / Nuestra Familia are not an organisation of their own (NF only appears in Miami's gang list). Asian Boyz have San Jose chapters in their text. |
+| ✅ | Santa Ana (Orange County) | 17 | A hub (v126: found by name, never listed in `HUBS`), deal and wash city, every district linked; F-Troop, Santa Nita, Barrio Delhi, Lopers, Logan Street and the Natoma Boyz hold it; 21 city seats + 51 district seats | The country-wide names (Sureños, La Eme) keep their old cities: an existing organisation never gains a city (golden rule 25). Always use the full name (Santa Ana, El Salvador is in the map data). |
+| ✅ | San Jose | 13 | Wash and lab city, every district linked; San Jose Grande, El Hoyo Palmas, Varrio Horseshoe, the Norteños, the Tami Lee Gangsters and Sureños Por Vida hold it; US-101 to Los Angeles (v126) | — |
 | 4 | **Miami** | **14**: Model City, Little Haiti, Upper Eastside, Design District, Allapattah, Wynwood, Edgewater, Overtown, Flagami, Little Havana, Downtown, Brickell, Coral Way, Coconut Grove | Open city `oc_miami`, hub (Florida), conquest row (Gulf Cartel; "Zoe Pound, Latin Kings, Cuban crews"), focus sea + air, wash; 30 seats; 112 people with jobs | Florida must be open (`stateOpen`). Zoe Pound and the Cuban crews are only text. **People already tied to it:** the Cuban recruits (`CR25` xita) "came over by way of Miami", "a brother in Miami who runs a car shop", "drove for a Miami fence"; the story path **The Miami Pair**; the Miami River Crips in the gang lists. |
 | 5 | **Detroit** | **17**: Brightmoor, Grandmont Rosedale, Palmer Woods, Highland Park, Hamtramck, New Center, Woodbridge, Midtown, Eastern Market, West Village, Indian Village, East English Village, Jefferson Chalmers, Corktown, Mexicantown, Downtown, Belle Isle (one unlabelled strip west of Woodbridge: ask the owner) | Open city `oc_detroit`, hub (Michigan), conquest row (Bratva; "Young Boys Inc. heirs, Chaldean crews"), focus border + lab, deal (Windsor) | **The Detroit Highwaymen MC** are in our gang lists (founded here, 1954) — Detroit is their home. The Chaldean crews are only text. |
 | 6 | **New York City** | **35** in five boroughs — Manhattan 7 (Washington Heights, Harlem, Upper West Side, Midtown, Greenwich Village, Lower East Side, Financial District), the Bronx 7 (Riverdale, Fordham, Belmont, Pelham Bay, Mott Haven, Hunts Point, Throgs Neck), Queens 7 (Astoria, Long Island City, Jackson Heights, Flushing, Forest Hills, Jamaica, Rockaway Beach), Brooklyn 8 (Williamsburg, Bushwick, Downtown Brooklyn, Bedford-Stuyvesant, Crown Heights, Bay Ridge, Flatbush, Coney Island), Staten Island 6 (Port Richmond, St. George, New Springville, New Dorp, Great Kills, Tottenville) | Open city `oc_new_york_city`, hub (New York), conquest row ('Ndrangheta; "Trinitarios, DDP, the Five Families' heirs"), focus deal + sea, wash; 30 seats | 35 is above GENERATION's 8–24: **the boroughs as a level between the city and its districts** is my recommendation (zoom city → borough → neighbourhood). **People already tied to it:** the Dominican recruits (`CR25` xdom) "came to New York at fifteen … his people in New York can open doors on the East Coast"; "every analyst in New York now reads your books" (Image); Armenian Power's laundering "in New York City, Miami and Chicago"; the Latin Kings. The Five Families' heirs deserve an organisation (Cosa Nostra is in Sicily only). |
@@ -144,17 +144,18 @@ Every new map — a painted city, an open city or a whole state — links to the
 
 **Old maps got the same links** (LA, San Diego, Fresno and every open city) with v121.
 
-## 6. The order — two sessions (owner, 2026-12-10: "divide the city making in two sessions")
+## 6. The order — three sessions (owner, 2026-12-10: "Session A: do this. Then session B and after that the nine coming in session C combined with … Recruits in every US city")
 
-v121, the ladder (v123) and San Bernardino (v124) are built; the living world (v125) is built.
+**Session A — California's last two ✅ built in v126 (Session 67):** Santa Ana (a hub first) and San Jose.
 
-**Session A — California's last two:**
-1. **Santa Ana** — make it a hub first (§3: no first-contact talks, no gangs, no demand row, 11 seats), then paint it.
-2. **San Jose.**
+**Session B — the East and the South (next):**
+1. **Miami.**
+2. **Detroit** — with Springwells as its 18th district (the owner, 2026-12-09).
+3. **New York City.**
 
-**Session B — the East and the South:**
-3. **Miami.**
-4. **Detroit** — with Springwells as its 18th district (the owner, 2026-12-09).
-5. **New York City.**
+Each city is rows only (golden rule 24, step 9): its `PC120` row and zones, `ST120`, `FOCD119`, and its `ROAD121` / `SIS121` / `OUT121` / `GEN121` / `HOMEF121` / `HOME121` rows; `place.js` and `city.js` must pass for it at both heights. **And golden rule 25:** its people come from the late name book, and the old-game comparison must show nobody renamed. What Session A taught: a poster whose highways or river run off the picture needs `"frame": true` in `tools/measure_city.py`; none of the three is in the frozen hub table's way (all three are hubs already).
 
-Each city is rows only (golden rule 24, step 9): its `PC120` row and zones, `ST120`, `FOCD119`, and its `ROAD121` / `SIS121` / `OUT121` / `GEN121` / `HOMEF121` / `HOME121` rows; `place.js` and `city.js` must pass for it at both heights. Tiers 2 and 3 of the links (the nine ⏳ Coming chips on the ladder) come after Miami, when there are enough cities for them to matter.
+**Session C — the links and the people:**
+1. **The nine ⏳ Coming links** on the city-links ladder (§5, tiers 2 and 3: five under "A building here", four under "The crown"); each one leaves `SOON123` when it is built.
+2. **About ten more people looking for work in every city, who stay there** (golden rule 25.2): besides v125's three a month. HIRE on the city page in any open city; in the seat picker only where we hold a building.
+3. **The 400-people engine** (golden rule 25.1): one function that fills a new state or country with about 400 recruitable people — officials (the whole bribable section), recruits and job-seekers, professionals, specialists, lawyers — from the late name book, with `place.js` counting them. The split and today's numbers are in `docs/GENERATION.md` › People of a new place.

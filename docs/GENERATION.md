@@ -62,6 +62,7 @@ The bones are already there: borders for all seven continents and provinces for 
 | B3 | A conquest row for each main city, **with a build place of exactly the same name** | ✍ | `CQ29` |
 | B4 | Its gangs and the syndicate behind them (names, tiers, colours) | ✍ | `CQ29` gangs, `FAC` |
 | B5 | Local officials (police chief, customs, a minister, a judge) | 🔧 | needs a `ctry:` scope in `genBribes` / `bribeNeed` (code once) |
+| B5b | **About 400 recruitable people** for the new country (golden rule 25), with a page of the late name book in its language | ⚙ / ✍ | the Session C engine; `LATE126N` |
 | B6 | Its lock: opens with the continent today; its own lock is 🔧 (`G.ctry` + `drawCtry23`) | 🔧 | — |
 | B7 | Prices and demand: `pxIdx` works for any city name; a demand row only if there is source data | ⚙ / ✍ | `pxIdx`, `cityDemand` |
 | B8 | Holiday places, ports, farms, routes, relatives, specialists for this country | ✍ | A7–A10 |
@@ -73,7 +74,8 @@ The bones are already there: borders for all seven continents and provinces for 
 | # | What | Kind | Where |
 |---|---|---|---|
 | B1 | Borders (both tables) and city dots exist | ⚙ | `GEO21.states`, `GEO_WU.usa.states`, `CITY21` |
-| B2 | At least one hub city (state, population, drugs, profile, gangs with tiers and bikers). The first hub becomes the story-chain city. | ✍ | `HUBS` (append) |
+| B2 | At least one hub city (state, population, drugs, profile, gangs with tiers and bikers). The first hub becomes the story-chain city. **Never append `HUBS`** (golden rule 25: positional ids, seeded picks) — a new hub is a `LATE126` row, found by name and listed by `hubsAll126()`. | ✍ | `LATE126` (v126) |
+| B2b | **About 400 recruitable people** made by the engine for the new state: officials (the whole bribable section), recruits and job-seekers, professionals, specialists, lawyers — all from the late name book, so nobody who exists is renamed (golden rule 25). | ⚙ | the Session C engine; `place.js` counts them |
 | B3 | Then by itself: state and city officials, gang and biker organisations, prices, demand, the 10-step city story, projects, the locked list, gangs on the streets | ⚙ | `genBribes`, `orgs34`, `pxCities`, `cityDemand`, `CITY_STEPS`, `prjPlaces`, `lockPlaces85`, `hubGangs30` |
 | B4 | A conquest row for each hub (needed by conquest, affiliate sets, shipping distances, biker road risk) | ✍ | `CQ29` |
 | B5 | Build places outside the hub cities (only California has them) | 🔧 / ✍ | `CA22` is California only; a `ST22[state]` twin is code once |
@@ -184,10 +186,39 @@ Ask the owner first for a city: **with districts or without districts?**
 ```
 OPEN: <name> · level <continent | country | state | city> · parent <…>
 KIND (a city — ask the owner first): district city (painted, with districts) | open city (one unit, no districts)
-PLACE row: id · name · lon/lat · tags · wealth · population · kind   (append only: a new REGIONS / OC90 row, never in the middle of HUBS or DISTRICTS)
+PLACE row: id · name · lon/lat · tags · wealth · population · kind   (append only: a new REGIONS / OC90 row; HUBS and DISTRICTS are never touched — a new hub is a LATE126 row, golden rule 25)
 Generated (seeded): cities · officials (seats90: ids p90_<scope>_<role>_<i>) · gangs + cartel · locals (6 sentences each) · streets · prices · dish · saint
 Hand-written: syndicate / gang names and bosses · 3 lines of lore · the opening event
 Connected: conquest row (CQ29) · build place · routes / ports / airstrips · farms · holiday places · projects · estates
 Checked by place.js: 0 gaps
 Lively check: someone to meet · something to buy · somewhere to go · a job on the board · a headline
 ```
+
+---
+
+## People of a new place (golden rule 25; owner, Session 67)
+
+**What a place gets today (measured in Session 67, a new game):**
+
+| Place | Officials | Locals | Other people with a job | Professionals · specialists · lawyers | Looking for work |
+|---|---|---|---|---|---|
+| A US hub city, open (Detroit, Las Vegas) | 24 city seats | 24 | 54–56 | 4–6 · 2 · 5 | 3 a month |
+| A big US hub city (Miami, Chicago) | 24–30 city seats | 24 | 108–112 | 6 · 3 · 8 | 3 a month |
+| A painted city of 13–17 districts (Santa Ana, San Jose, San Bernardino) | 21–24 city seats + 3 a district (39–51) | 32–36 (someone of the street in every district) | 54 | 4 · 2 · 5 | 3 a month |
+| A US state | 28–34 state seats | — | — | — | — |
+| A city abroad (Naples, Tijuana) | 9–11 | 18 | about 30 (120 in London or Tokyo) | 4–12 · 1–3 · 0 | 3 a month |
+| A country | 5 country seats | — | — | — | — |
+
+So a state with one hub city holds about 130–210 people today (Florida: 28 state seats + Miami's 30 seats, 24 locals, 112 with a job, 17 experts), and a country with one city about 70. The owner's rule asks for **about 400 recruitable people for every new state or country**.
+
+**The rule for Session C (the engine — one function per new state / country, nothing hand-wired) [PROPOSED split]:**
+
+| Who | About | Where they show |
+|---|---|---|
+| Officials — the whole bribable section (state / country seats, every city's seats, district seats) | 150 | Finances › Law, the city page's Officials tab |
+| Recruits and job-seekers (about ten who stay in every city, plus the pool) | 120 | the city page's People tab (HIRE), the seat picker where we hold a building, The List |
+| Professionals | 50 | Recruiting › Professionals, by introduction |
+| Specialists | 40 | Recruiting › Specialists |
+| Lawyers | 40 | Recruiting › Lawyers |
+
+**How they are made so that nobody is renamed (built in v126, used by the engine):** a page of the late name book per language (`LATE126N`: surnames no older list holds), officials named last (`late126`), the place's own name stream (`rng(seed|…|<place>)`, never the shared counter), organisations appended at the end. `place.js` will count the people of every state / country opened after the rule and call fewer than 400 a gap.

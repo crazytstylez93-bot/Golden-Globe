@@ -1,6 +1,7 @@
 """Measure the district outlines on one of the owner's city posters (v120, Session 65).
 Works for any poster of the 1122 x 1402 kind (title, districts on a map, a landmark), with a config file:
   {"seeds": {"<district id>": [[x, y], ...]}, "cuts": [[[x, y], [x, y], ...], ...], "de": 14, "grow": 3}
+  "frame": true closes the picture's edge (a highway or river that runs off the poster is then filled like any line inside the city).
   pixel mode: add "mode": "pixel", "bg": [[x, y], ...] (samples of the outside), "far", "sigma", "open"; cuts split two neighbours of one colour.
 1. Split the poster into patches bounded by the painted borders (cream / gold lines, thin bright lines) and the manual cuts.
 2. Each district starts from the patches under its seed points; its colour is their mean colour.
@@ -116,7 +117,12 @@ if cfg.get("mode") == "pixel":
         keep = {cc[y, x] for (x, y) in SEEDS[k] if cc[y, x]}
         lbl[np.isin(cc, list(keep)) & (lbl == -1)] = i
 known = lbl >= 0
-inside = OUTL if "outline" in cfg else ndi.binary_fill_holes(ndi.binary_closing(known, iterations=4))
+if cfg.get("frame"):
+    # "frame": true — a highway or a river that runs off the picture is closed at the picture's edge, so it is filled like any other line inside the city
+    kf = ndi.binary_closing(known, iterations=4); kf[0, :] = kf[-1, :] = True; kf[:, 0] = kf[:, -1] = True
+    inside = ndi.binary_fill_holes(kf)
+else:
+    inside = OUTL if "outline" in cfg else ndi.binary_fill_holes(ndi.binary_closing(known, iterations=4))
 _, (jy, jx) = ndi.distance_transform_edt(~known, return_indices=True)
 full = np.where(inside, lbl[jy, jx], -1)
 res = {}

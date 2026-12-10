@@ -1842,3 +1842,27 @@ The owner: "Okay check the full file for bugs, wrong code, double code and lag".
 **The city page's People tab** ran off the page in Los Angeles (83 locals): it now shows 24 (18 on a 1,294 px screen), the ones we know first, with 📇 ＋N more people here → the Rolodex.
 
 **Tests:** `v125.js` 63 checks at 1440 and 1294; `rete.js` 17; `v36`, `v88`, `v95` brought in line.
+
+## Session 67 — v126: her words, Santa Ana and San Jose painted, a new place renames nobody (2026-12-10)
+
+**The owner:** "Some social buttons still say Warn him or Help his family for a woman. fix this and Session A: do this. Then session b and after that the nine coming in session C combined with … Recruits in every US city … make like 10 more in each city but they should stay there and when we make a new state/country you should put in the rules to automatically add around 400 people who are recruitable from there (from recruits to specialists to the whole bribable section! Very important)".
+
+**How it was read:** now = the gender fix, Session A (Santa Ana as a hub and painted, San Jose painted) and the new rule written down. Session B = Miami, Detroit, New York. Session C = the nine coming links + ten more job-seekers a city who stay + the 400-people engine.
+
+**Built (v126, a block before `boot();` and rows in place):**
+- **Her words.** `fem126(text, name)` turns he / him / his / himself and "a made man" for a woman; the `st40` wrapper (the button's reason and tip), the `say40` wrapper (the line said after), a getter on every `S40` label that reads the person whose page is open (`who126`); in place: the promotion ask, its alert line and the refused blood oath.
+- **Santa Ana is a hub.** First-contact talks, street prices, a demand row (counted for the county seat, about 800,000 people [PROPOSED]), 21 city seats (ten more, the seats every hub has: a deputy mayor, two deputy district attorneys, a National Guard supply sergeant, an airport ground supervisor, two police lieutenants, a deputy chief of police, two sheriff's deputies), six real outfits with trees: F-Troop, Santa Nita, Barrio Delhi, Lopers, Logan Street, Natoma Boyz.
+- **Santa Ana painted:** 17 districts traced from the owner's poster (the Santa Ana River and the freeways run off the picture: `tools/measure_city.py` got `"frame": true`), 136 real streets, a focus per district, 51 district officials.
+- **San Jose painted:** 13 districts, 104 real streets, a focus per district (Alviso sea and lab, North San José wash and the airport, Coyote farm and lab), 39 district officials; San Jose Grande, El Hoyo Palmas, Varrio Horseshoe, the Norteños, the Tami Lee Gangsters and Sureños Por Vida; US-101 to Los Angeles.
+- **The posters** moved from `docs/reference/cities/` to `images/maps/` whole.
+
+**What went wrong on the way, and the rule it made (golden rule 25.3):** a game started on the last commit, saved and loaded in the new file showed that the first build renamed people everywhere — five officials, hundreds of locals, most professionals and lawyers, five cartel trees. Three causes, all fixed:
+1. Santa Ana was appended to `HUBS`. Seeded generators pick with the table's length, so every pick after it moved. → `HUBS` is untouched; Santa Ana is a `LATE126` row that `HUBS.find` and `hubOf23` find by name and `hubsAll126()` lists for the player.
+2. The 100 new officials took names from the shared pool, and every later generator avoided those names. → the late name book `LATE126N`: 125 surnames that appear nowhere else in the file; the new officials are named last.
+3. A painted city moves to the front of the world fill, which shares one name counter. → `fillOrder126`: the city keeps its old turn; its district people are made after everyone else from the city's own stream.
+
+After the fix the comparison says: 2,054 officials the same, 0 renamed, 100 new; 89 old trees the same, 11 new; 63 of 65 cities' locals identical and the two new cities only gain people; every professional, specialist, lawyer, street person and cartel contact kept. **v124 (San Bernardino) had done the same without anyone noticing** — measured the same way: the commit before it against the commit of it, 62 cities' locals, most professionals and lawyers and five trees differ. v120 (Fresno) works by the same mechanism (not measured). It cannot be undone — games started since would shift again — but it cannot happen again.
+
+**Not built on purpose:** the country-wide names (Sureños, La Eme) have no Santa Ana chapter in their trees — an existing organisation never gains a city.
+
+**Tests:** `v126.js` (62 checks at 1440 and 1294), `place.js` gaps 0 over 101 districts, `city.js` on all five painted cities at both heights; `city.js` had a test bug (a city name with brackets read as a pattern).

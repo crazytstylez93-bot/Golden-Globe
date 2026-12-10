@@ -20,8 +20,8 @@ The focus kinds: 💊 Dealing hub · ⚓ Sea connect · ✈️ Air connect · �
 | ✅ FINISHED | San Bernardino (17 districts) | California | 34.11, -117.29 | 🏭 Warehouses | ⚗️ | — | 0 |
 | ✅ FINISHED | San Diego (21 districts) | California | 32.72, -117.16 | 🛂 Border | ⚓ ⚗️ | — | 0 |
 | ✅ FINISHED | San Francisco | California | 37.77, -122.42 | 💰 Laundering | ⚓ 💊 | — | 0 |
-| ✅ FINISHED | San Jose | California | 37.34, -121.89 | 💰 Laundering | ⚗️ | — | 0 |
-| ✅ FINISHED | Santa Ana (Orange County) | California | 33.75, -117.87 | 💊 Dealing hub | 💰 | — | 0 |
+| ✅ FINISHED | San Jose (13 districts) | California | 37.34, -121.89 | 💰 Laundering | ⚗️ | — | 0 |
+| ✅ FINISHED | Santa Ana (Orange County) (17 districts) | California | 33.75, -117.87 | 💊 Dealing hub | 💰 | — | 0 |
 | ✅ FINISHED | Miami | Florida | 25.76, -80.19 | ⚓ Sea connect | ✈️ 💰 | Florida Everglades | 0 |
 | ✅ FINISHED | Atlanta | Georgia | 33.75, -84.39 | 🏭 Warehouses | ✈️ 💊 | — | 0 |
 | ✅ FINISHED | Chicago | Illinois | 41.88, -87.63 | 🏭 Warehouses | 💊 | — | 0 |

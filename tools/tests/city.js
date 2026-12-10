@@ -42,7 +42,7 @@ for(const C of CITIES){
 	if(atlas)await atlas.evaluate(e=>e.click());else await p.evaluate(C=>enterSD55("",C),C);await p.waitForTimeout(900);
 	r=await p.evaluate(()=>({lv:G.ui.level,pc:G.ui.pc120,img:document.querySelector('#map2 image')?.getAttribute('href'),paths:document.querySelectorAll('#map2 path[data-zone55]').length,
 		crumbs:document.querySelector('#crumbs')?.textContent||"",name:name53().join(" ")}));
-	T(r.lv==="sd"&&r.pc===C,"the painted level opens on "+C);T(r.paths===NZ,`${r.paths} outlines drawn`);T(new RegExp(C).test(r.crumbs)&&new RegExp(ST).test(r.crumbs),"crumbs: "+r.crumbs.replace(/\s+/g," ").trim());
+	T(r.lv==="sd"&&r.pc===C,"the painted level opens on "+C);T(r.paths===NZ,`${r.paths} outlines drawn`);T(r.crumbs.includes(C)&&r.crumbs.includes(ST),"crumbs: "+r.crumbs.replace(/\s+/g," ").trim());
 	T(r.name==="CITY "+C,"the name card reads "+C);
 	// 3. the outlines against their labels: each label point is inside its own outline and no other
 	r=await p.evaluate(C=>{const s=document.querySelector('#map2'),pt=s.createSVGPoint(),bad=[],over=[];

@@ -141,6 +141,10 @@ For a new chat: one list per piece of the game, newest last. Details by version 
 - v125 (in place, v36): the demand report (Operations › Distribution) and its helpers removed.
 - v125: the city page's People tab shows at most 24 locals (18 on a low screen; the ones we know first) — Los Angeles had 83 and ran off the page; the rest are one click away in the Rolodex.
 - v125: officials with a five-sentence background got their sixth.
+- v126: Santa Ana (Orange County) is a hub (talks, prices, demand, 21 city seats, six real outfits) and painted — 17 districts; San Jose painted — 13 districts; 100 organisations, 101 districts in six district cities.
+- v126 (in place, v90 / v118): a new place renames nobody — `HUBS` is never appended (a late hub is a `LATE126` row found by name), late officials are named last from the late name book, a newly painted city keeps its old turn in the world fill.
+- v126: the social buttons read for a woman (Warn her · Help her family · a made woman), with their tips and the line said after.
+- v126: golden rule 25 — a new place brings its own people (about 400 for a new state or country) and renames nobody.
 - v90: golden rule 18 holds the opening template; every new chat starts with the reminder (with or without districts?).
 
 ## Golden rules added in these versions
@@ -189,3 +193,4 @@ One test per version in `tools/tests/` (`v63` … `v105`), plus the battery, `du
 - v123: `v123.js` (45 checks, also `H=1294`): the rungs from a locked city to the crown, NEXT and HOW, BUILD HERE, CONQUEST, the links and the ⏳ ones, five cities in one view, the map's hover card, the map window, the old save. `v121.js` and `city.js` check four rungs now.
 - v124: `place.js` 0 gaps over 71 districts, `city.js` on three painted cities at both heights; `v120.js`, `v121.js`, `v34.js` count the tables instead of fixed numbers.
 - v125: `v125.js` (63 checks, also `H=1294`) and `rete.js` (LA RETE, 17 checks; `LIST=1` prints the profession list). `v36.js`, `v88.js`, `v95.js` brought in line with the removals (the report gone, a request with no date, a contract with no date); `v65.js` (three People tiles) and `v106.js` (a stale check from before v122: the bagging row's button opens the crew, it hires nobody by itself).
+- v126: `v126.js` (62 checks, also `H=1294`): her words, the hub that is not listed, both cities district by district and on screen, the late name book (no old list holds a late surname), a fresh fill, the map window, the old save. `place.js` 0 gaps over 101 districts, `city.js` on five painted cities at both heights (a name with brackets was read as a pattern — fixed).
