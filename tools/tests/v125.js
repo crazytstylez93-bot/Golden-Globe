@@ -37,6 +37,8 @@ r=await p.evaluate(()=>{const V=G.v125,n=Object.keys(V.mv).find(n=>V.mv[n].k==="
 if(!r.skip){const nm=r.n;await days(40);r=await p.evaluate(n=>({back:!G.v125.mv[n],row:!(rg118(n)||{}).out,log:G.v125.log.some(x=>x[1].includes(n)&&/out of jail/.test(x[1]))}),nm);T(r.back&&r.row&&r.log,"a jailed man is back after his time: "+nm);}else T(true,"(nobody was jailed on this seed)");
 
 console.log("looking for work");
+/* a job-seeker lands on The List half the months: run on until one has (a seed can stay dry for three months) */
+for(let i=0;i<8;i++){if(await p.evaluate(()=>G.v99.ls.some(c=>/looking for work/.test(c.how||""))))break;await days(30);}
 r=await p.evaluate(()=>{const L=cityRecs125("Los Angeles"),L2=cityRecs125("Los Angeles"),R=reg118(),c=L[0];return {n:L.length,same:L===L2||JSON.stringify(L)===JSON.stringify(L2),ppl:L.every(c=>{const x=R.ix.get(c.n);return x&&x.city==="Los Angeles"&&["wf","loc","nc"].includes(x.src);}),
 	nums:L.every(c=>c.fee>0&&c.wage>0&&c.st.length===5&&c.roles.length&&FOCBY99[c.f]),home:L.every(c=>!!findPlace(c.home)),ls:G.v99.ls.filter(c=>/looking for work/.test(c.how||"")).length,al:(G.alerts||[]).filter(a=>/is looking for work/.test(a.title||"")).length+G.v125.log.length,
 	c:c&&{id:c.id,n:c.n,g:gender53(c.n),a:age44(c.n),fee:c.fee}};});
