@@ -5,9 +5,10 @@
    extPage26("tab","Section",…) that a LATER registration of the same section replaces. A name is live when its identifier appears
    anywhere outside dead candidates — strings, HTML attributes and comments count, so it errs on the side of keeping.
    NOREG="tab|Section,…"  keep the first registration of these sections: the later one still calls it through a captured
-                          ORIG26.pages[tab] (v39: "under|Deal Book,under|Affiliates"; v122: "fin|The Plug,fin|Deal Book,fin|Trade Deals,ops|The Flow,crew|Lieutenants,crew|Capos" —
-                          always pass all eight: NOREG="under|Deal Book,under|Affiliates,fin|The Plug,fin|Deal Book,fin|Trade Deals,ops|The Flow,crew|Lieutenants,crew|Capos").
-   KEEP="name,…"          names used only by the tests (v79: KEEP=count51,homeName52).
+                          ORIG26.pages[tab] (v39: "under|Deal Book,under|Affiliates"; v122: "fin|The Plug,fin|Deal Book,fin|Trade Deals,ops|The Flow";
+                          v129 replaced v122's Lieutenants and Capos pages, so those two are no longer kept —
+                          always pass all six: NOREG="under|Deal Book,under|Affiliates,fin|The Plug,fin|Deal Book,fin|Trade Deals,ops|The Flow").
+   KEEP="name,…"          names used only by the tests (KEEP=count51,homeName52,count128 — pass it with APPLY, or they are removed).
    After APPLY: run the whole battery. Code that an older version still runs through a wrapper is not dead and is never listed. */
 const fs=require('fs'),espree=require('/opt/node-tools/node_modules/espree');
 const P=process.argv[2]||'/home/user/Golden-Globe/GOLDEN_GLOBE.html';

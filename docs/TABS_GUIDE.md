@@ -1,4 +1,4 @@
-# Golden Globe — what every tab does (state at v36)
+# Golden Globe — what every tab does (the tables: state at v36; every later change is a paragraph below, newest first by tab)
 
 Taken from the running game: the real tabs and sub-tabs and each page's tutorial ⓘ. 12 main tabs, 85 sub-tabs. v25 added Connections, Recruit Well, Farm Atlas and Press Room; v22 added Holdings, Estate, Master Plans, Arrangements and Queen's Night, and rebuilt Family, Recruit, Organigram and Contractors.
 
@@ -46,6 +46,10 @@ New sections in v26: **Board** (everything you own as boxes by place), **Conques
 **v108 (Session 52) — every tab:** one quiet line at the bottom, left of the clock — the Consigliere's whisper (a page's first words, where to start, mistakes, the Path, tricks). Menu › Comfort: Normal · Quiet · Off. Codex › Start here › **Tips & Tricks** keeps them all.
 
 **v107b (Session 51) — every tab:** every 🔒 and every grey button opens ❓ HOW DO I GET THERE (what is missing, the ways, GO ➜).
+
+**v129 (Session 70) — the rank pages and my rule first:** Family & Crew › Bone 17 › **Lieutenants** and **Commanders** and La Cattedrale › **Capos** read the same: left, who holds the seat (a commander's and a capo's card carries the standing orders of his city or state; ⚙️ ORDERS opens them; ✕ asks first); right, who can be given it — three cards a row, **gold** = ready and ambitious, **green** = ready, **dashed** = not ready with what is missing and 👑 BY MY WORD; below, the places that need one (🪑 opens the seat picker with everyone). Commanders come from the lieutenants, capos from the made men. **Nothing blocks the Don's hand** (golden rule 26): the promotion window has PROMOTE or 👑 BY MY WORD on every rung, the appoint window has no 🔒, a man who is not made is sworn in at the seat. Finances › Law › Bribes & Law: every country now has 17 national offices in 15 kinds.
+
+**v122–v128 (Sessions 66–69) — in short:** the building file with THIS HOUSE NEEDS, The Flow by city, Trade Deals holds every running deal, Bone 17 = Bone 17 Tree · Commanders · Lieutenants · Street Crews, standing orders by state (capo) and city (commander), experience (v122); the city page's 🔗 Links tab as a ladder of four rungs (v123, complete in v128); People › Rolodex and the seat picker BY JOB (v125); eight painted cities besides Los Angeles (v120–v127); ten job-seekers who stay on every city page (v128). Details: `docs/BACKLOG.md` and `docs/DESIGN.md`.
 
 **v107 (Session 51) — Family & Crew and the Circle:** La Cattedrale › Organigram reads Pope · Council · Capos (Capo California, ＋ a new capo per state or country) · Made men · Branches, with − / ＋ between the tiers; La Cattedrale gains Lieutenants (the old list). Bone 17 opens on **Bone 17 Tree** (WHERE · crown · commander · lieutenants · crews with the hustler on top), then Street Crews. The Circle › Sit-downs: the organisations left, our four chairs, the table right. Any 🔒 or red button: ❓ HOW DO I GET THERE?
 
@@ -149,14 +153,15 @@ Family & Crew is everyone around Luis, from blood family to soldiers. A members 
 | Home | (moved in v52 to Operations › Estate › 🏡 Our Homes) |
 | Organigram | The High Command (blood oath, posts with bonuses) and the Bone 17 street ranks: City Crown, Set Commanders, Lieutenants. Oath candidates by loyalty, 60 at a time (v31). |
 | Quests | One personal quest per made man: three self-checking steps; finish = loyalty locked at 100 + a perk. |
-| Lieutenants | A made man runs Laundering, Street, Crews or Scouting with a standing order. |
+| Lieutenants | *(v129)* Who leads which set · who can be made a lieutenant (three cards a row: gold, green, dashed with 👑 BY MY WORD) · the sets that need one. *(Until v122: a made man ran Laundering, Street, Crews or Scouting with a standing order; the orders are the capos' and commanders' now.)* |
+| Commanders | *(v122b, v129)* The Set Commander of each city with the city's standing orders (Street, Crews, in Los Angeles Scouting) · the lieutenants who can be made one · the cities that need one. |
 | Asks & Tasks | (v40) The people in seats ask for things: tasks from their position (accept, pay, the days, success by skill, the reward) and promotion wants (YES / LATER / NO). Filters kind · organisation · person; Open asks, Running, What happened. |
 | The profile | (v40) Every name opens it (sketch 2): picture with the ★ level, street rep and loyalty, name and title, skills with "best used as", four boost slots, twelve social actions (ours · legal · other gangs; a family set for children), the Holding · Bone 17 · La Cattedrale boxes, the background. "📜 Old profile" opens the old one. |
 | The person page | (v49) Every name opens it (the owner's sketch): picture, name (social actions), title (their seat's page), ◀ ▶, spouse, skills with the traits as round icons (hover: three sentences — skills, boosts, people), Family / Relations, and STORY · FAMILY TREE · PROMOTE · HOLDINGS · BONE 17 · LA CATTEDRALE · ESTATE as panels over the page. "🗂️ Full card" = the v40 profile. |
 | The spouse picker & social actions | (v53b) A single person's spouse box opens 💍 Who fits (the best matches, family first where the blood allows; filters, sortable) with 🔎 LOOK FOR A SPOUSE (every single man or woman we know); 👤 PROFILE and 💍 PROPOSE (yes → courting → the wedding day). The social panel is divided: 💍 The Heart (propose) · 🤝 Win them over (7) · 🗡️ Put them in their place (5) · ⚙️ Business & other. |
 | Made Men | (v50) Every made man: his rung in La Cattedrale and Bone 17, ★, loyalty to each, ambition; 🎖️ promote (the three ladders with what the next rung needs); ＋ swear in a new one from the crew. |
 | Ambitious | (v50, Underworld › Connections) Offers on the table (TAKE HIM IN / NO), promises running and their days, every ambitious contact with his traits. |
-| Capos | A made man runs a district's business; raids need your OK, blood goes to the council. |
+| Capos | *(v129)* The capo of each state (abroad: country) with the state's 🧼 Laundering order · the made men who can be made one · the states that need one; a capo's buildings earn 5% more. *(Until v107: a made man ran a district's business.)* |
 | Inside | Fall guys in prison: family money, visits, yard protection, appeals, inmate recruits, flips. |
 | Crew | Everyone who works for you with status chips, skills, levels, badges and loyalty rings. Over 200 people: sort, "Filter all N rows" and the chips work on everyone, 150 rows shown at a time (v31). |
 | Street Crews | (v25) Pick only the leader: the seats fill from the pool; start house, product first, four armament tiers; change leader, fill seats, arm, move people. Corner crews as cards (hustler photo, level stars, members, shares), lieutenants and commanders, drivers, scouting crews, raid crews, transport crews. |

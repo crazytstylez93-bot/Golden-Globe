@@ -37,7 +37,8 @@ r=await p.evaluate(()=>{$("#v-crew").querySelector("[data-cpadd43c]").click();co
 	return {n,cap:G.v43c.capo[0],boost:fx38(lab).out||0,laBoost:fx38(trap).out||0,t,cr,la:G.b17r22.crown,rest:$("#v-crew").querySelectorAll(".cpr43c [data-cp43c],.cp107 select[data-cp43c]").length,busy:ltBusy().includes("Tony Russo")};});
 console.log(JSON.stringify(r));ok(r.n===2&&r.rest===2,"＋ adds a second capo seat");ok(r.cap.n==="Tony Russo"&&/San Diego|California/.test(r.cap.c)&&r.busy,"a made man takes the capo seat and looks after San Diego's state");
 ok(r.boost>=0.05&&r.laBoost>=0.05,"the capo's state earns more (+5% in San Diego and in LA — both California, v107)");ok(r.t.some(x=>/Capo of La Cattedrale/.test(x))&&r.cr.some(x=>/City Crown of San Diego/.test(x))&&r.la==="Ray Ortiz","titles: capo and City Crown of San Diego; Ray Ortiz is City Crown LA");
-r=await p.evaluate(()=>{const a=G.v43c.capo.length;do43c("capo",1,"Nick Moretti");return {same:G.v43c.capo[1].n};});ok(r.same!=="Nick Moretti","only made men take a capo seat");
+/* v129, golden rule 26: a man who is not made is sworn in at the seat; then the seat is opened again */
+r=await p.evaluate(()=>{const was=!!G.made["Nick Moretti"];do43c("capo",1,"Nick Moretti");const o={was,same:G.v43c.capo[1].n,made:!!G.made["Nick Moretti"]};do43c("capo",1,"");if(!was)delete G.made["Nick Moretti"];return o;});ok(!r.was&&r.same==="Nick Moretti"&&r.made,"my rule first (v129): a man who is not made takes the capo seat and is sworn in there");
 /* 4. the Wall's empty seats */
 await p.evaluate(()=>{do43c("crown","San Diego","");manage("crew","Wall");});await p.waitForTimeout(400);
 r=await p.evaluate(()=>{const S=seats26();return {crown:S.filter(x=>x.id.startsWith("crown|")).map(x=>x.id),cmd:S.filter(x=>x.id.startsWith("cmd|")).map(x=>x.id),lt:S.filter(x=>x.id.startsWith("lt|")).length,crews:(G.sc24.crews||[]).length,

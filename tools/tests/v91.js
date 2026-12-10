@@ -26,8 +26,8 @@ ok(r.f&&r.face&&r.d>=8&&r.d<=12&&r.paid===2450&&r.dis,"a local's file (portrait,
 /* 2. country officials */
 r=await p.evaluate(()=>{const A=W2.bribes.filter(b=>/^y:/.test(b.scope)).map(b=>b.id+"|"+b.n).join();genBribes();const B=W2.bribes.filter(b=>/^y:/.test(b.scope)).map(b=>b.id+"|"+b.n).join();
 	const it=W2.bribes.filter(b=>b.scope==="y:Italy");G.cont.eu={open:0,rep:0};const lock=bribeNeed(it[0]).some(w=>/continent/.test(w));
-	const ids=new Set(W2.bribes.map(b=>b.id)).size===W2.bribes.length;G.payroll=G.payroll||[];return {n:it.length,same:A===B&&A.length>0,lock,ids,form:it.every(b=>/^p90_y_italy_[a-z]+_\d+$/.test(b.id)),nm:it.every(b=>NM91.it[2].some(s=>b.n.endsWith(" "+s)))};});
-ok(r.n===5&&r.same&&r.ids&&r.form&&r.nm,"every country abroad has its officials: Italy "+r.n+" (ids p90_y_italy_…, Italian names, the same every time)");
+	const ids=new Set(W2.bribes.map(b=>b.id)).size===W2.bribes.length;G.payroll=G.payroll||[];const o5=it.filter(b=>!b.x129);return {n:o5.length,all:it.length,same:A===B&&A.length>0,lock,ids,form:o5.every(b=>/^p90_y_italy_[a-z]+_\d+$/.test(b.id)),nm:o5.every(b=>NM91.it[2].some(s=>b.n.endsWith(" "+s)))};});
+ok(r.n===5&&r.all===17&&r.same&&r.ids&&r.form&&r.nm,"every country abroad has its officials: Italy "+r.n+" of v91 (ids p90_y_italy_…, Italian names, the same every time) and "+r.all+" with v129's national offices");
 ok(r.lock,"a country's officials wait for the continent's connections");
 /* 3. the city page */
 r=await p.evaluate(()=>{cityPop90("Naples");const m=$("#modal .cy90"),R=m.getBoundingClientRect();const tabs=$$("#modal [data-t91]").length,pins=$$("#modal .np91 [data-l91o]").length;const out={tabs,pins,h:R.height,bot:R.bottom,txt:{}};

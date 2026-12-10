@@ -46,7 +46,7 @@ console.log(JSON.stringify(r));ok(r.d0>0&&r.mo>=2&&r.mon>=2&&r.rec>=r.n,"the Bri
 r=await p.evaluate(()=>{const b=W2.bribes.find(x=>x.role==="patrol"&&x.scope==="d:sla"&&onPay(x.id));G.v41.led[k41(b)].mo=12;return {w:mat41(b).filter(f=>f.s==="ledger").map(f=>f.w)[0]};});
 ok(r.w===2,"twelve months of envelopes is material +2");
 r=await p.evaluate(()=>{G.ui.sec26["fin|Law"]="Bribe Ledger";renderPage("fin");const v=$("#v-fin"),a=v.querySelectorAll("table tr").length;$$("#v-fin [data-lv41]")[1].click();const m=$$("#v-fin table tr").length;$$("#v-fin [data-lv41]")[2].click();const e=$$("#v-fin table tr").length;
-	return {a,m,e,t:/Bribe Ledger/.test(v.innerText),tut:!!TUTOR["fin|Bribe Ledger"]};});
+	return {a,m,e,t:G.ui.sec26["fin|Law"]==="Bribe Ledger"&&$$("#v-fin [data-lv41]").length>=3/* v129: since v103 the page sits behind the LEDGER drop-down, its name is not printed on it */,tut:!!TUTOR["fin|Bribe Ledger"]};});
 console.log(JSON.stringify(r));ok(r.t&&r.a>2&&r.m>2&&r.e>2&&r.tut,"Bribe Ledger page: per person, per month, every envelope");
 await p.evaluate(()=>{$$("#v-fin [data-lv41]")[0].click();});await p.screenshot({path:'shots/v41_ledger.png'});
 /* 8. Professionals: 70, ranked high → low */

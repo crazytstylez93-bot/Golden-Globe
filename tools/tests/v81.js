@@ -131,9 +131,11 @@ r=await p.evaluate(()=>{const v=$("#v-crew"),o=v.querySelector(".ops26");return 
 ok(/MADE MEN/.test(r.t)&&!/SOLDIERS/.test(r.t)&&r.not===0,"the bottom row reads MADE MEN: no soldiers, nobody who is not sworn ("+r.t+")");ok(r.men===r.made&&r.btn===r.men&&r.men>0,"every sworn man without a seat stands there with ⬆ CAPO ("+r.men+")");ok(await over()<=2&&r.vb-r.pa<90,"the Organigram is one view and the parchment runs down to the bottom");
 r=await p.evaluate(async()=>{const W=ms=>new Promise(z=>setTimeout(z,ms));$("#v-crew [data-mm81]").click();await W(450);const c=$("#v-crew .opr26").hidden,b1=$("#v-crew [data-mm81]").textContent;$("#v-crew [data-mm81]").click();await W(450);return {c,b1,o:!$("#v-crew .opr26").hidden,b2:$("#v-crew [data-mm81]").textContent};});
 ok(r.c&&r.b1==="＋"&&r.o&&r.b2==="−","the − beside MADE MEN closes the row and ＋ opens it again");
-r=await p.evaluate(async()=>{const W=ms=>new Promise(z=>setTimeout(z,ms)),c0=capos43c().length,b=$("#v-crew [data-capo81]"),n=b.dataset.capo81;b.click();await W(600);const not=G.crew.find(x=>x!=="Luis Virelli"&&!G.made[x]);G.v43c.capo.push({n:"",c:""});const i=G.v43c.capo.length-1;ACT43C.capo(i,not);
-	return {c0,c1:capos43c().length,is:capos43c().some(s=>s.n===n),left:!$('#v-crew [data-capo81="'+n.replace(/"/g,'\\"')+'"]'),refused:!G.v43c.capo[i].n};});
-ok(r.c1===r.c0+1&&r.is&&r.left,"⬆ CAPO seats the made man as a capo at once");ok(r.refused,"a man who is not sworn cannot be a capo");
+r=await p.evaluate(async()=>{const W=ms=>new Promise(z=>setTimeout(z,ms)),c0=capos43c().length,b=$("#v-crew [data-capo81]"),n=b.dataset.capo81;b.click();await W(600);const c1=capos43c().length,is=capos43c().some(s=>s.n===n),left=!$('#v-crew [data-capo81="'+n.replace(/"/g,'\\"')+'"]');
+	/* v129, golden rule 26: a man who is not sworn is sworn in at the seat; then the seat is taken away again */
+	const not=G.crew.find(x=>x!=="Luis Virelli"&&!G.made[x]&&!(G.crewState[x]&&G.crewState[x].st!=="idle"));G.v43c.capo.push({n:"",c:""});const i=G.v43c.capo.length-1;ACT43C.capo(i,not);const word=G.v43c.capo[i].n===not&&!!G.made[not];G.v43c.capo.splice(i,1);delete G.made[not];
+	return {c0,c1,is,left,word};});
+ok(r.c1===r.c0+1&&r.is&&r.left,"⬆ CAPO seats the made man as a capo at once");ok(r.word,"my rule first (v129): a man who is not sworn takes a capo seat and is sworn in there");
 
 /* 11. Street Crews by crew type */
 await p.evaluate(()=>{try{v10Buy(V10V[0].id);}catch(e){}});

@@ -11086,7 +11086,7 @@ const _ro25b=riskOf; riskOf=function(act,tgt,team,leader){const R=_ro25b(act,tgt
 const _sm25=startMission; startMission=function(act,tgt,team,leader,risk){const hw=typeof PLAN!=="undefined"&&PLAN&&PLAN.hw25;_sm25(act,tgt,team,leader,risk);if(hw&&hw.heat){G.heatSelf=(G.heatSelf||0)+hw.heat;log("ops",`${hw.l}: heat +${hw.heat}.`);}};
 /* the appoint board: three boxes, vacant seats glow */
 appoint24=function(n){const m=$("#modal"),R=G.b17r22,made=(G.made||{})[n],fam=G.fam22.p[n],inCrew=G.crew.includes(n);
-	const seat=(k,l,v,ok,why)=>`<div class="st25 ${v?"":"vac"}"><b>${esc(l)}</b><span class="small">${v?"held by "+esc(short22(v)):"VACANT"}${why&&!ok?" · "+esc(why):""}</span>${ok?`<button class="buy ${v?"r":"g"}" data-ap24="${k}">${v===n?"✔ YOURS":v?"REPLACE":"YES"}</button>`:`<span class="pill lock">🔒</span>`}</div>`;
+	const seat=(k,l,v,ok,why)=>`<div class="st25 ${v?"":"vac"}"><b>${esc(l)}</b><span class="small">${v?"held by "+esc(short22(v)):"VACANT"}${why&&!ok?" · "+esc(why):""}</span>${ok?`<button class="buy ${v?"r":"g"}" data-ap24="${k}">${v===n?"✔ YOURS":v?"REPLACE":"YES"}</button>`:`<button class="buy w129" data-ap24="${k}" data-ok107="1" data-tip="${esc("Not ready: "+why+". Your word comes first — "+short22(n)+" takes the seat anyway"+(why==="made men only"?", sworn in at the seat (no ceremony)":"")+".")}">👑 BY MY WORD</button>`/* v129 (in place) */}</div>`;
 	const b17=seat("crown|0","👑 City Crown",R.crown,inCrew,"crew only")+R.set.map((v,i)=>seat("set|"+i,"🏅 Set Commander "+(i+1),v,inCrew,"crew only")).join("")+R.lt.map((v,i)=>seat("lt|"+i,"🥈 Lieutenant "+(i+1),v,inCrew,"crew only")).join("");
 	const cat=HIGH_COMMAND.filter(([t])=>!t.startsWith("Gino")).map(([t])=>seat("hc|"+t,t,(G.hc||{})[t],!!made,"made men only")).join("");
 	const leg=seat("own|0","⚖️ Holding owner / CEO",G.hold22.owners.some(s=>s.n===n)?n:"",!!(fam||made),"family or made men")+seat("est|0","🏠 Asset landlord (estate)",G.est22.mgr.some(s=>s.n===n)?n:"",true);
@@ -11094,7 +11094,7 @@ appoint24=function(n){const m=$("#modal"),R=G.b17r22,made=(G.made||{})[n],fam=G.
 		<div class="apg25"><div class="apc25"><h4>🦴 BONE 17</h4>${b17}</div><div class="apc25"><h4>⛪ LA CATTEDRALE</h4>${cat}</div><div class="apc25"><h4>⚖️ LEGAL HOLDING & ASSET</h4>${leg}</div></div>
 		<div class="foot"><button class="btn ghost" id="apB" style="color:var(--ink2);border-color:#6b4a26">Back</button><button class="btn" id="alClose">Close</button></div></div>`;
 	$("#alClose").onclick=()=>m.classList.remove("on");$("#apB").onclick=()=>prof24(n);
-	$$("#modal [data-ap24]").forEach(b=>b.onclick=()=>{const [k,i]=b.dataset.ap24.split("|");if(k==="crown"||k==="set"||k==="lt")b17Assign22(k,+i,n);else if(k==="hc"){Object.keys(G.hc).forEach(x=>{if(G.hc[x]===n)delete G.hc[x];});G.hc[i]=n;log("ops",`⛪ ${n} is now ${i}.`);}else if(k==="own")holdAddOwner22(n);else if(k==="est")estAddMgr22(n);celebrate("APPOINTED");appoint24(n);});};
+	$$("#modal [data-ap24]").forEach(b=>b.onclick=()=>{const [k,i]=b.dataset.ap24.split("|");if(typeof word129==="function"&&k!=="own"&&k!=="est"&&!word129(n,k==="hc"?"made":"crew"))return;if(k==="crown"||k==="set"||k==="lt")b17Assign22(k,+i,n);else if(k==="hc"){Object.keys(G.hc).forEach(x=>{if(G.hc[x]===n)delete G.hc[x];});G.hc[i]=n;log("ops",`⛪ ${n} is now ${i}.`);}else if(k==="own")holdAddOwner22(n);else if(k==="est")estAddMgr22(n);celebrate("APPOINTED");appoint24(n);});};
 
 /* ================= the Recruit Well ================= */
 if(!NM.cub)NM.cub=[["Yoandri","Reinaldo","Osniel","Yasiel","Dayron","Lázaro","Maikel","Raidel","Yunieski","Dariel"],["Pérez","Hernández","González","Rodríguez","Fernández","Valdés","Castañeda","Borges","Quesada","Acosta"],["Guajiro","Mulo","Niño","Chispa","Bárbaro"]];
@@ -11588,11 +11588,11 @@ function wallPage26(){const F=G.ui.wf26||"free",ppl=G.crew.filter(n=>n!=="Luis V
 	h+=`<div class="v12f">${[["free","🟢 Free"],["made","🩸 Made men"],["busy","🎯 Busy"],["all","☰ Everyone"]].map(([k,l])=>`<button class="btn ${F===k?"gold":"ghost"}" data-wf26="${k}">${l} (${ppl.filter(fl[k]).length})</button>`).join("")}</div>`;
 	h+=`<div class="wl26"><div class="wf26">${L.map(n=>{const ini=String(n).replace(/[“”"].*?[“”"]/g,"").split(" ").filter(Boolean).map(w=>w[0]).slice(0,2).join(""),s=cs(n),free=crewStatus(n)==="idle";return `<div class="fc26 ${free?"":"busy"}" draggable="${free}" data-fc26="${esc(n)}" title="${esc(n)}">${picBox("person:"+n,`<span class="bi19">${esc(ini)}</span>`,"pw26")}<b>${esc(short22(n))}</b><span class="small">⚔️${s[0]} 🥷${s[1]} 🚗${s[2]} 🗣️${s[3]} · ❤️${Math.round(v10LoyOf(n))}</span>${free?"":`<span class="small muted">${esc(crewStatus(n))}</span>`}</div>`;}).join("")||`<p class="muted">Nobody here.</p>`}</div>
 		<div class="ws26"><h3>🪑 Empty seats (${S.length})</h3>${S.map(x=>`<div class="st26" data-st26="${x.k}|${esc(x.id)}"><b>${esc(x.l)}</b><span class="small">${esc(x.s)}</span></div>`).join("")||`<p class="muted">Every seat is taken.</p>`}</div></div>`;return h;}
-function drop26(n,key){const i=key.indexOf("|"),k=key.slice(0,i),id=key.slice(i+1);if(crewStatus(n)!=="idle"){toast(short22(n)+" is busy.");return;}
+function drop26(n,key){const i=key.indexOf("|"),k=key.slice(0,i),id=key.slice(i+1);if(crewStatus(n)!=="idle"&&!(typeof pull129==="function"&&!pull129(n)&&(k!=="b"&&k!=="c"||crewStatus(n)==="idle"))){toast(short22(n)+" is busy.");return;}/* v129 (in place): he leaves the post he holds */
 	if(k==="b"){const j=id.lastIndexOf("|");v9Assign(id.slice(0,j),n,id.slice(j+1));}
 	else if(k==="c"){const c=G.sc24.crews.find(x=>x.id===id),L=c&&lineOf25(c);if(!c)return;const bad=x=>!x||!G.crew.includes(x)||["dead","in prison","in custody","held"].includes(crewStatus(x));const j=c.dealers.findIndex(bad);if(j>=0)c.dealers[j]=n;else if(c.dealers.length<4)c.dealers.push(n);else if(bad(c.lookout))c.lookout=n;else{toast("No free seat.");return;}G.crewState[n]={st:"on the corner",until:1e9};if(L&&!L.crew.includes(n))L.crew.push(n);}
-	else if(k==="t"){const [s,ix]=id.split("|");if(!G.crew.includes(n)){toast("Crew only.");return;}b17Assign22(s,+ix,n);}
-	else if(k==="h"){if(!(G.made||{})[n]){toast("Made men only — take the blood oath first.");return;}Object.keys(G.hc).forEach(x=>{if(G.hc[x]===n)delete G.hc[x];});G.hc[id]=n;log("ops",`⛪ ${n} is now ${id}.`);}
+	else if(k==="t"){const [s,ix]=id.split("|");if(!G.crew.includes(n)&&!(typeof word129==="function"&&word129(n,"crew"))){toast("Crew only.");return;}b17Assign22(s,+ix,n);}
+	else if(k==="h"){if(!(G.made||{})[n]&&!(typeof word129==="function"&&word129(n,"made"))){toast("Made men only — take the blood oath first.");return;}/* v129 (in place): by the Don's word he is sworn in at the seat */Object.keys(G.hc).forEach(x=>{if(G.hc[x]===n)delete G.hc[x];});G.hc[id]=n;log("ops",`⛪ ${n} is now ${id}.`);}
 	celebrate("SEATED");renderAll();}
 function wallBind26(){$$("[data-wf26]").forEach(b=>b.onclick=()=>{G.ui.wf26=b.dataset.wf26;renderPage("crew");});picFill($("#v-crew"));
 	$$("[data-fc26]").forEach(f=>{f.addEventListener("dragstart",e=>{e.dataTransfer.setData("text/plain",f.dataset.fc26);f.classList.add("drag");});f.addEventListener("dragend",()=>f.classList.remove("drag"));f.addEventListener("dblclick",()=>prof24(f.dataset.fc26));});
@@ -25306,7 +25306,7 @@ TUTOR["crew|Family"]+=" THE COLLECTION PLATE (v81): on the Church Mass page you 
    button … doesn't work"; "you have room to make the window larger below"). The row lists the sworn men without a seat, each with ⬆ CAPO
    (the first empty capo seat, or a new one); only a sworn man can be a capo (ACT43C.capo refuses anyone else). The row has its own − / ＋,
    and the parchment runs down to the bottom of the page. ---------- */
-function capo81(n){if(!(G.made||{})[n]){toast("Made men only — take the blood oath first.");return;}const S=G.v43c.capo;let i=S.findIndex(s=>!capoOk43c(s.n));
+function capo81(n){/* v129 (in place): ACT43C.capo swears him in at the seat */const S=G.v43c.capo;let i=S.findIndex(s=>!capoOk43c(s.n));
 	if(i<0){S.push({n:"",c:""});G.v43c.seq++;i=S.length-1;}do43c("capo",i,n);renderPage("crew");}
 function orgRow81(v){const ops=v.querySelector(".pa26 .ops26");if(!ops||ops.dataset.v81)return;ops.dataset.v81=1;ops.querySelectorAll(".hn26.op").forEach(e=>e.remove());
 	const row=ops.querySelector(".opr26"),tl=ops.querySelector(".opl26");if(!row||!tl)return;const men=[...row.children],closed=!!G.ui.mm81;
@@ -28087,7 +28087,7 @@ function lateName126(r,g,used,st){const S=st&&LATE127[st];if(S){const u=r();let 
 /* v126 (in place): what was added from v126 on (late126) is named after everything else, from the late name book, so a new city never takes a name from a seat that already exists */
 function seats90(){const add=[],used=new Set(W2.bribes.map(b=>b.n)),L90=seatList90();L90.filter(S=>!S.late126).concat(L90.filter(S=>S.late126)).forEach(S=>{const r=rng(G.seed+"|p90|"+(S.key||S.scope)),pool=S.abroad?(ABROAD_N[S.cont]||[FIRST,LAST]):[FIRST,LAST],sl=slug90(S.scope)+(S.sfx||"")/* v128 (in place): the engine's seats carry their own id part */;
 	S.roles.forEach(([role,n])=>{const R=BROLES.find(x=>x.id===role);if(!R)return;for(let i=0;i<n;i++)add.push({id:"p90_"+sl+"_"+role+"_"+i,role,cat:R.cat,t:S.abroad&&TX90[role]?TX90[role]:R.t,rk:R.rk,scope:S.scope,place:S.place,
-		n:S.x128&&typeof nmI128==="function"?nmI128(r,used,S.st).n:S.late126&&!S.abroad?lateName126(r,null,used,S.st).n:(()=>{let n,k=0;do{n=typeof nm90==="function"?nm90(r,S,pool):pick(r,pool[0])+" "+pick(r,pool[1]);}while(used.has(n)&&++k<8);used.add(n);return n;})(),p:Math.round(R.p*(S.abroad?.7:1)*(.8+r()*.45)/500)*500,L:R.L,F:R.F,S:R.S,I:R.I,honest:r()<.12,v90:1});});});
+		n:S.x129&&typeof late129==="function"?late129(r,null,used,S.place).n:S.x128&&typeof nmI128==="function"?nmI128(r,used,S.st).n:S.late126&&!S.abroad?lateName126(r,null,used,S.st).n:(()=>{let n,k=0;do{n=typeof nm90==="function"?nm90(r,S,pool):pick(r,pool[0])+" "+pick(r,pool[1]);}while(used.has(n)&&++k<8);used.add(n);return n;})(),p:Math.round(R.p*(S.abroad?.7:1)*(.8+r()*.45)/500)*500,L:R.L,F:R.F,S:R.S,I:R.I,honest:r()<.12,v90:1});});});
 	W2.bribes.push(...add);if(typeof WI24!=="undefined")WI24.v++;return add.length;}
 const _gb90=genBribes;genBribes=function(){const r=_gb90.apply(this,arguments);try{seats90();}catch(e){console.warn("v90 seats",e);}return r;};
 try{if(W2.bribes.length&&!W2.bribes.some(b=>b.v90))seats90();}catch(e){}
@@ -28298,7 +28298,7 @@ function friends91(city){return locals91(city).filter(L=>op91(L)>=V91.friend).le
 SR90.ctry=[["minister",1],["polcmd",2],["prosgen",1],["portcl",1]];
 const _sl91=seatList90;seatList90=function(){const out=_sl91.apply(this,arguments),have=new Set(W2.bribes.map(b=>b.scope).concat(out.map(o=>o.scope))),cs=new Map();
 	cities90().forEach(C=>{if(C.kind==="open"&&C.ctry&&C.ctry!==USA23&&!cs.has(C.ctry))cs.set(C.ctry,C.cont);});
-	cs.forEach((cont,ct)=>{const s="y:"+ct;if(!have.has(s))out.push({scope:s,place:ct,cont,abroad:1,roles:SR90.ctry});});return out;};
+	cs.forEach((cont,ct)=>{const s="y:"+ct;if(!have.has(s)){out.push({scope:s,place:ct,cont,abroad:1,roles:SR90.ctry});/* v129 (in place): twelve more national seats a country, named last from the country's late page */if(SR90.ctry129)out.push({scope:s,key:"x129|"+s,sfx:"x129",late126:1,x129:1,place:ct,cont,abroad:1,roles:SR90.ctry129});}});return out;};
 try{if(W2.bribes.length){W2.bribes=W2.bribes.filter(b=>!b.v90);seats90();}}catch(e){}
 const _bn91=bribeNeed;bribeNeed=function(b){const w=_bn91.apply(this,arguments);if(b&&b.v90&&b.scope.startsWith("y:")){const C=[...cities90().values()].find(c=>c.ctry===b.scope.slice(2));if(C&&!contState(C.cont).open&&!w.includes("connections on that continent"))w.push("connections on that continent");}return w;};
 const _cv91=coverOf;coverOf=memo89("cov91",function(dist){const L=_cv91.apply(this,arguments);if(!dist||GEO.dist[dist])return L;const p=place90(dist);if(!p||!p.ctry||p.ctry===USA23)return L;const s="y:"+p.ctry;return L.concat(scB97(s).filter(b=>onPay(b.id)&&!L.includes(b)));},cpList89);
@@ -31446,7 +31446,7 @@ function open106(sel){const m=$("#modal"),inM=!!sel.closest("#modal"),role=role1
 	const restore=()=>{const x=STK32.pop();if(!x){m.classList.remove("on");return false;}m.innerHTML="";m.appendChild(x.f);m.className=x.cls.replace(/\bstk32\b/,"")+(STK32.length?" stk32":"");m.classList.add("on");return true;};
 	if(inM)push32("");
 	const S={id:"g106:"+(sel.getAttribute("data-st81")||sel.getAttribute("data-st")||sel.id||sel.name||title),ic:"🪑",title,sub:sub106(sel)||"",role,
-		put:n=>{if(ROLES[role]&&typeof v9Fits==="function"&&!v9Fits(n,role)){toast(short22(n)+" does not do this job.");return false;}if(sel.hasAttribute("data-ln13")&&!(G.made||{})[n]){toast(short22(n)+" is not a made man yet. Only a made man can run a system.");return false;}OK106=n;return true;},
+		put:n=>{/* v129 (in place): the hand pick is never refused — a recruit hired for another job does this one at his own skill */if(ROLES[role]&&typeof v9Fits==="function"&&!v9Fits(n,role))toast(short22(n)+" was not hired for this job — "+(gender53(n)==="f"?"she does it at her":"he does it at his")+" own skill.");OK106=n;return true;},
 		after:n=>{if(inM)restore();else m.classList.remove("on");if(OK106===n){const x=(!sel.isConnected&&find106(Q))||sel;set99(x,n);}OK106=null;},
 		back:inM?()=>restore():undefined};
 	seat98(S,"");}
@@ -36232,7 +36232,7 @@ next50=function(n,o){const r=rung50(n,o),L=LAD50[o].r;if(r>=L.length-1)return nu
 function rungs122(P){const n=P.dataset.n50;if(!n)return;P.classList.add("r122");["b","c","h"].forEach(o=>{const col=P.querySelector(".ld50.o-"+o);if(!col)return;const r=rung50(n,o);
 	[...col.querySelectorAll(".rg50")].forEach((el,i)=>{if(i<=r)return;const X=rungNeed122(n,o,i);if(!X)return;el.classList.remove("lock","go","no");el.classList.add(X.ok?"go":"no");
 		const sp=el.querySelector("span");if(sp){const sm=sp.querySelector("small");if(sm)sm.remove();sp.insertAdjacentHTML("beforeend",`<small>${X.need.map(x=>`<span class="${x[0]?"ok":"bad"}">${x[0]?"✓":"✗"} ${esc(x[1])}</span>`).join(" ")}</small>`);}
-		el.querySelectorAll("button").forEach(b=>b.remove());el.insertAdjacentHTML("beforeend",`<button class="buy ${X.ok?"g":"r"}" data-pm122="${o}|${i}"${i===r+1?` data-pm50="${o}"`:""}>${X.ok?"PROMOTE":"NOT YET"}</button>`);});});
+		el.querySelectorAll("button").forEach(b=>b.remove());el.insertAdjacentHTML("beforeend",`<button class="buy ${X.ok?"g":"w129"}" data-pm122="${o}|${i}"${i===r+1?` data-pm50="${o}"`:""}${X.ok?"":` data-ok107="1" data-tip="${esc("Not ready: "+X.need.filter(x=>!x[0]).map(x=>x[1]).join(", ")+". Your word comes first — the promotion goes through all the same.")}"`}>${X.ok?"PROMOTE":"👑 BY MY WORD"}</button>`/* v129 (in place): never NOT YET */);});});
 	P.querySelectorAll("[data-pm122]").forEach(b=>b.onclick=()=>{const [o,i]=b.dataset.pm122.split("|");do50("promote",n,o,+i);});}
 try{new MutationObserver(()=>{const P=$("#modal .pop.pr50:not(.r122)");if(P)try{rungs122(P);}catch(e){console.warn("v122 promote",e);}}).observe(document.getElementById("modal"),{childList:true,subtree:true});}catch(e){}
 /* ===== end v122 part 4 ===== */
@@ -36335,8 +36335,6 @@ function soPop122(kind,w,noPush){const cap=kind==="state",ks=soKinds122(kind,w),
 	m.querySelectorAll("[data-so122]").forEach(x=>x.onchange=()=>{const a=x.dataset.so122.split("|");soPut122(a[0],a[1],a[2],x.type==="number"?Math.max(0,Math.round(+x.value||0)):x.value);toast("Order updated — "+a[1]+".");re();});
 	m.querySelectorAll("[data-soo122]").forEach(b=>b.onclick=()=>{const a=b.dataset.soo122.split("|");soPut122(a[0],a[1],"on",soGet122(a[0],a[1]).on?0:1);re();});
 	m.querySelectorAll("[data-rp122]").forEach(b=>b.onclick=()=>ltReports122());const c=m.querySelector("#soc122");if(c)c.onclick=()=>$("#alClose").click();}
-function soWashBlock122(){const W=soWhere122("wash");
-	return `<section>${hh122("🧼 LAUNDERING BY STATE","One box a state. The state's capo washes the dirty cash above that state's limit through the fronts in his state, day by day, while they have room this month; he keeps "+Math.round(LT_CUT*100)+"% and his loyalty decides how many days he gets to it. Click a box: its limit and ON / OFF. A state with fronts and no capo washes nothing by itself. [PROPOSED numbers]",` <button class="btn ghost small ic82" data-rp122="1">📜 Reports</button>`)}<div class="ad50 la122">${W.map(z=>soBox122("state",z.w)).join("")}</div></section>`;}
 function soBind122(){const re=()=>setTimeout(()=>{if(G.ui.tab==="crew")renderPage("crew");},0);
 	$$("#v-crew [data-sob122]").forEach(b=>b.onclick=e=>{if(e.target.closest("[data-p24],[data-sw122],[data-scx122]"))return;const i=b.dataset.sob122.indexOf("|");soPop122(b.dataset.sob122.slice(0,i),b.dataset.sob122.slice(i+1));});
 	$$("#v-crew [data-sw122]").forEach(b=>b.onclick=e=>{e.stopPropagation();const i=b.dataset.sw122.indexOf("|"),k=b.dataset.sw122.slice(0,i),w=b.dataset.sw122.slice(i+1);
@@ -36355,22 +36353,9 @@ try{const B=merged26("crew","Bone 17");if(B&&!B[1].includes("Commanders")){B[1].
 	extPage26("crew","Commanders",cmdPage122,soBind122);TILE26["crew|Commanders"]=["🏅","Commanders","a Set Commander a city, and the city's standing orders"];if(typeof ICON26==="object"&&ICON26)ICON26.Commanders="🏅";}catch(e){console.warn("v122b tab",e);}
 TUTOR["crew|Commanders"]="The Set Commanders of Bone 17, one box a city. A commander runs every crew of his city (+3% cut) and the city's standing orders: Street (a starter line at every trap house that has none), Crews (idle people onto the building crews, Mondays) and — in Los Angeles — Scouting. Click a box for that city's own setting, budget and ON / OFF. A red box has no commander: nothing runs there until 🪑 seats one. Each commander keeps 2% of the money he handles; his loyalty decides how many days he gets to it. [PROPOSED numbers]";
 function ltSets122(){const crews=(G.sc24||{}).crews||[];return (G.own||[]).filter(o=>o.k==="trap"||o.k==="safe").map(o=>({o,n:crews.filter(c=>c.trap===o.id).length,lt:ltOf37(o)})).filter(x=>x.n>0||x.lt);}
-function ltCands122(held){const crews=(G.sc24||{}).crews||[];return G.crew.filter(n=>n!=="Luis Virelli"&&!held.has(n)&&!["dead","in prison"].includes(crewStatus(n))&&rung50(n,"b")<3&&rung50(n,"c")<2).map(n=>{const X=rungNeed122(n,"b",3);if(!X)return null;
-		const st=crewStatus(n);if(!crews.some(c=>c.hustler===n)&&st!=="idle")X.need.push([false,"busy now — "+st]);X.ok=X.need.every(x=>x[0]);return {n,X,f:fit98(n,"lead")};}).filter(Boolean).sort((a,b)=>(a.X.ok?0:1)-(b.X.ok?0:1)||b.f-a.f);}
 function face122(n){try{return `<span class="pf122">${face75(n)}</span>`;}catch(e){return av62(n);}}
 const P0_122={p:ORIG26.pages.crew,b:ORIG26.bind.crew};
 function hh122(t,tip,extra){return `<h4 class="hh122">${t} ${tip?ii(tip):""}${extra||""}</h4>`;}
-function ltPage122(){const S=ltSets122(),have=S.filter(x=>x.lt),open=S.filter(x=>!x.lt&&x.n>0).sort((a,b)=>b.n-a.n),held=new Set(have.map(x=>x.lt));
-	const extra=[...ltHave43c()].filter(n=>!held.has(n));extra.forEach(n=>held.add(n));const C=ltCands122(held),ready=C.filter(x=>x.X.ok).length,N=ltNeed43c();
-	let h=head10("crew","Family & Crew","Lieutenants: each runs one set — a trap house and its corner crews. His crews keep 5% more.");
-	h+=sum10([card10("🎖️","Lieutenants",have.length+extra.length,"ok"),card10("🏚️","Sets without one",open.length,open.length?"bad":"ok"),card10("🥈","Ready to be made one",ready,ready?"ok":""),card10("💊","Corner crews",N.crews)]);
-	const A=have.length||extra.length?`<div class="lg122">${have.map(x=>`<div class="lc122 g">${face122(x.lt)}<div><b class="pn24" data-p24="${esc(x.lt)}">${esc(x.lt)}</b><span>${x.o.ic} ${esc(nm29(x.o))} · 📍 ${esc(dn37(x.o.dist))}</span><span>${x.n} corner crew${x.n===1?"":"s"} · their cut +5% · loyalty ${Math.round(v10LoyOf(x.lt))}</span></div><button class="x122 in" data-lx122="${esc(x.o.id)}" data-tip="Step down">✕</button></div>`).join("")}${extra.map(n=>`<div class="lc122">${face122(n)}<div><b class="pn24" data-p24="${esc(n)}">${esc(n)}</b><span>Bone 17 lieutenant · no set of his own yet</span><span>loyalty ${Math.round(v10LoyOf(n))}</span></div></div>`).join("")}</div>`:`<p class="em122p">No lieutenant yet. Make one on the right — he takes the set with the most corner crews.</p>`;
-	const B=C.length?`<div class="ad50 la122 cut122">${C.map(({n,X,f})=>`<div class="ac50 ${X.ok?"g":"r"}"><b class="pn24" data-p24="${esc(n)}">${esc(short22(n))}</b><small>★ ${lv40(n)} · loyalty ${loyO50(n,"b")} · fit ${f}%</small>${X.ok?`<button class="buy g" data-ml122="${esc(n)}">🥈 MAKE LIEUTENANT</button>${open[0]?`<small>→ ${esc(nm29(open[0].o))}</small>`:""}`:`<span class="bad">${X.need.filter(x=>!x[0]).map(x=>esc(x[1])).join(" · ")}</span>`}</div>`).join("")}</div><p class="mo122c"></p>`:`<p class="em122p">Nobody in the crew can be made a lieutenant yet — recruit, and let them earn their ★.</p>`;
-	const D=open.length?`<div class="ad50 la122">${open.map(x=>`<div class="ac50 r"><b>${x.o.ic} ${esc(nm29(x.o))}</b><small>📍 ${esc(dn37(x.o.dist))} · ${x.n} corner crew${x.n===1?"":"s"} · no lieutenant</small><button class="buy g" data-lp122="${esc(x.o.id)}">🪑 PICK A LIEUTENANT</button></div>`).join("")}</div>`:`<p class="ok122">✓ Every set with corner crews has its lieutenant.</p>`;
-	h+=`<div class="pg122 fill79" data-fill79="pg122"><div class="gz122"><div class="r2-122"><section>${hh122("🎖️ THE LIEUTENANTS","A lieutenant runs one set: his corner crews keep 5% more of what they sell. Bone 17 needs one for every "+V43C.ltPer+" dealing crews. ✕ makes him step down (it asks first).")}${A}</section>
-		<section>${hh122("🥈 WHO CAN BE MADE A LIEUTENANT","Crew with ★ level 3 and loyalty 55 to Bone 17, who is free or already a hustler. Green: one click makes him lieutenant of the set that needs one most. Red: what he still lacks.")}${B}</section></div>
-		<div class="r2-122"><section>${hh122("🏚️ SETS THAT NEED A LIEUTENANT","A trap house with corner crews and nobody running it. PICK opens the seat picker for that house.")}${D}</section></div></div></div>`;
-	return h;}
 /* the panel takes the height left; candidate cards that do not fit wait behind "＋N more" (the ready ones come first) */
 Object.assign(V122,{pgZ:1.5});
 FILL79.pg122=function(p){const g=p.querySelector(".gz122"),c=[...p.querySelectorAll(".cut122 .ac50")],m=p.querySelector(".mo122c");if(g)g.style.zoom="";c.forEach(e=>e.style.display="");if(m)m.textContent="";let i=c.length;
@@ -36383,30 +36368,14 @@ function ltBind122(){try{P0_122.b("Lieutenants");}catch(e){}const re=()=>setTime
 	$$("#v-crew [data-ml122]").forEach(b=>b.onclick=()=>{do50("promote",b.dataset.ml122,"b",3);re();});
 	$$("#v-crew [data-lp122]").forEach(b=>b.onclick=()=>rankPop37(b.dataset.lp122,"lt"));
 	$$("#v-crew [data-lx122]").forEach(b=>b.onclick=()=>{const o=own37(b.dataset.lx122),n=o&&ltOf37(o);if(!n)return;ask98("Take "+esc(short22(n))+" off this set?","What we lose: the set at "+esc(nm29(o))+" has no lieutenant — its corner crews lose the +5% cut. He stays in the crew.",()=>{do37("lt",[o.id,""]);re();},"STEP DOWN");});}
-extPage26("crew","Lieutenants",ltPage122,ltBind122);
 TUTOR["crew|Lieutenants"]="The lieutenants of Bone 17. On top: who runs which set. Under it: who can be made a lieutenant — green cards are ready (one click), red cards say what is missing (★ level 3, loyalty 55, free or already a hustler). Then the sets that have corner crews and nobody running them. A lieutenant leads his crews and hustlers and nothing else: the standing orders are the capos' (Laundering, on Capos) and the Set Commanders' (Street, Crews, Scouting, on Commanders).";
 /* the Capos page: the capos, then the open states */
-function capoPick122(R){return seat98({id:"cp122|"+R,ic:"🎩",title:"Capo "+esc(R),sub:"a made man — the buildings in his cities earn "+Math.round(V43C.capoBoost*100)+"% more",role:"made",
-	put:n=>{if(!(G.made||{})[n]){toast("Made men only — take the blood oath first.");return false;}let j=G.v43c.capo.findIndex(s=>s.c===R);if(j<0){G.v43c.capo.push({n:"",c:R,d:-1e4});j=G.v43c.capo.length-1;}do43c("capo",j,n);return true;}});}
-function capoPage122(){const V=G.v43c,seats=(V.capo||[]).map((s,i)=>({s,i})),have=seats.filter(x=>capoOk43c(x.s.n)),R=regions107(),openR=R.filter(r=>!have.some(x=>x.s.c===r)),made=Object.keys(G.made||{}).filter(n=>G.made[n]&&n!=="Luis Virelli"&&G.crew.includes(n)&&!["dead","in prison"].includes(crewStatus(n))),
-		busy=new Set(have.map(x=>x.s.n)),free=made.filter(n=>!busy.has(n)),req=(G.req20||[]).filter(q=>q.st==="open"),oldC=Object.keys(G.rl20||{}).filter(d=>{try{return capo(d);}catch(e){return 0;}}),cs=r=>{try{return cities43c().filter(c=>reg107(c)===r);}catch(e){return [];}},pct=Math.round(V43C.capoBoost*100),best=free.concat(made.filter(n=>busy.has(n))).sort((a,b)=>(busy.has(a)?1:0)-(busy.has(b)?1:0)||fit98(b,"made")-fit98(a,"made"));
-	let h=head10("crew","Family & Crew","Capos: made men of La Cattedrale. Each looks after one state or country — every building of ours there earns more.");
-	h+=sum10([card10("🎩","Capos",have.length,"ok"),card10("🗺️","Open states",openR.length,openR.length?"bad":"ok"),card10("🩸","Made men free",free.length),card10("🗳️","Requests waiting",req.length,req.length?"bad":"")]);
-	if(req.length)h+=`<h3>🗳️ Waiting for your word</h3><div class="rq20">${req.map(q=>`<div class="card"><b>${q.council?"🗳️ Council":RQ_KIND[q.k].ic} ${esc(RQ_KIND[q.k].n)}</b> <span class="small">📍 ${esc(dn16(q.d))} · until ${fmtDate(q.exp,1)}</span><p class="small">${esc(rqWhy(q))}</p><button class="buy g" data-rqm="${q.id}">${q.council?"OPEN THE MEETING":"DECIDE"}</button></div>`).join("")}</div>`;
-	h+=`<div class="pg122 fill79" data-fill79="pg122"><div class="gz122"><section>${hh122("🎩 THE CAPOS","A capo looks after one state (abroad: one country). Every building of ours in its cities gives "+pct+"% more — output, take, revenue and yield. Only a made man can be a capo; a capo never stands on a corner. ✕ makes him step down (it asks first).")}`;
-	h+=(have.length?`<div class="lg122">${have.map(({s,i})=>{const c=cs(s.c);return `<div class="lc122 g">${face122(s.n)}<div><b class="pn24" data-p24="${esc(s.n)}">${esc(s.n)}</b><span>🎩 Capo ${esc(s.c||"— no state yet")}${s.d>0?" · since "+fmtDate(s.d,1):""}</span><span>${c.length?esc(c.join(", ")):"no city of ours there yet"} · buildings +${pct}% · loyalty ${Math.round(v10LoyOf(s.n))}</span></div><button class="x122 in" data-cx122="${i}" data-tip="Step down">✕</button></div>`;}).join("")}</div>`:`<p class="em122p">No capo yet. Pick one for an open state below${made.length?"":" — you need a made man first (Family &amp; Crew › Made Men)"}.</p>`)+"</section>";
-	h+=`<section>${hh122("🗺️ OPEN STATES","Every state or country where we own a building and no capo looks after it. The made men who fit best stand on the card: one click seats him. Only made men can take the seat.")}`;
-	h+=(openR.length?`<div class="ad50 la122">${openR.map(r=>{const c=cs(r);return `<div class="ac50 ${free.length?"g":"r"}"><b>🗺️ ${esc(r)}</b><small>${c.length?esc(c.join(", ")):"no city of ours there yet"}</small>${made.length?`${best.slice(0,3).map(n=>`<button class="buy g cs122" data-cs122="${esc(n)}" data-cr122="${esc(r)}" data-tip="${esc(n+" becomes Capo "+r+" — one click."+(busy.has(n)?" He holds another capo seat now and moves here.":""))}">🎩 ${esc(short22(n))} <i>fit ${fit98(n,"made")}%${busy.has(n)?" · moves":""}</i></button>`).join("")}${best.length>3?`<button class="btn ghost small" data-cp122="${esc(r)}">🪑 others…</button>`:""}`:`<span class="bad">no made man yet — swear one in first (Made Men)</span>`}</div>`;}).join("")}</div>`:`<p class="ok122">✓ Every state we work in has its capo.</p>`)+"</section>";
-	h+=soWashBlock122();
-	if(oldC.length)h+=`<section>${hh122("📍 DISTRICT CAPOS OF AN OLDER GAME","Before v122 a capo ran one district. Seats are by state now; these men keep their district until you free them.")}<div class="ad50 la122">${oldC.map(d=>`<div class="ac50"><b class="pn24" data-p24="${esc(capo(d))}">${esc(short22(capo(d)))}</b><small>📍 ${esc(dn16(d))}</small><button class="buy r" data-rx122="${esc(d)}">✕ FREE HIM</button></div>`).join("")}</div></section>`;
-	h+="</div></div>";
-	return h;}
+function capoPick122(){}
 function capoBind122(){try{P0_122.b("Capos");}catch(e){}soBind122();const re=()=>setTimeout(()=>{if(G.ui.tab==="crew")renderPage("crew");},0);
 	$$("#v-crew [data-cp122]").forEach(b=>b.onclick=()=>capoPick122(b.dataset.cp122));
 	$$("#v-crew [data-cs122]").forEach(b=>b.onclick=()=>{const R=b.dataset.cr122,n=b.dataset.cs122;if(!(G.made||{})[n])return;let j=G.v43c.capo.findIndex(s=>s.c===R);if(j<0){G.v43c.capo.push({n:"",c:R,d:-1e4});j=G.v43c.capo.length-1;}do43c("capo",j,n);capoClean122(G);re();});
 	$$("#v-crew [data-cx122]").forEach(b=>b.onclick=()=>{const i=+b.dataset.cx122,s=G.v43c.capo[i];if(!s||!s.n)return;ask98("Take "+esc(short22(s.n))+" off the seat?","What we lose: "+esc(s.c||"his state")+" has no capo — its buildings lose the +"+Math.round(V43C.capoBoost*100)+"%. He stays a made man.",()=>{do43c("capo",i,"");capoClean122(G);re();},"STEP DOWN");});
 	$$("#v-crew [data-rx122]").forEach(b=>b.onclick=()=>{const R=G.rl20[b.dataset.rx122];if(R)R.n="";re();});}
-extPage26("crew","Capos",capoPage122,capoBind122);
 TUTOR["crew|Capos"]="The capos of La Cattedrale. On top: who looks after which state (abroad: which country) — every building of ours in its cities earns 5% more. Under it: the open states, each with the made men who fit best — one click seats him; only a made man can take the seat. At the bottom 🧼 LAUNDERING BY STATE, one box a state: its capo washes the dirty cash above that state's limit through the fronts in his state and keeps 2% [PROPOSED]; click a box for its limit and ON / OFF; a state with fronts and no capo washes nothing by itself. Requests from the Council show above when one waits for your word.";
 /* ===== end v122 part 5 ===== */
 /* ===== v122: the owner's fixes (Session 66) — part 6, experience, potential, mentors; two alert comforts =====
@@ -36599,13 +36568,14 @@ function out125(n){const V=G&&G.v125;if(V&&V.mv&&V.mv[n])return V.mv[n].k;try{if
 const STABLE125=new Set(["loc","wf","off","riv","pro","sp","law","par","con","new32","pre","cous"]);
 {const _p=pkey118;pkey118=function(x){if(x&&(x.src==="nc"||x.src==="pool"))return "";if(x&&x.src==="par"&&x.ref&&(x.ref.gen===4||/^f125_/.test(String(x.ref.fam))))return "";return _p.apply(this,arguments);};}
 {const _w=wkey118;wkey118=function(x){if(x&&x.src==="pool")return "w:pool:"+(x.unit||"la");return _w.apply(this,arguments);};}
+function dup129(R,n){if(!R.dp129){R.dp129=new Set();R.rows.forEach(x=>{if(x.src!=="pre"&&x.src!=="crew"&&x.src!=="pool")R.dp129.add(x.n);});}return R.dp129.has(n);}
 pairOf118=function(key,n,salt){const R=reg118();if(!R||!key)return null;const pk=key+"|"+salt;let M=R.pair.get(pk);
-	if(!M){M=new Map();const place=key.slice(0,2)==="p:",pre=place||/^w:pre:/.test(key);let L;
+	if(!M){M=new Map();const place=key.slice(0,2)==="p:",pre=place||/^w:pre:/.test(key);let L,D;
 		if(key==="w:ours")L=G.crew.filter(x=>x!=="Luis Virelli"&&!G.fam22.p[x]);
-		else{const seen=new Set();L=[];for(const x of R.rows){if(x.minor||seen.has(x.n))continue;if(pre){if(!STABLE125.has(x.src))continue;if(x.src!=="pre"&&R.ix.get(x.n)!==x)continue;}else if(x.dead||R.ix.get(x.n)!==x)continue;
+		else{const seen=new Set();L=[];for(const x of R.rows){if(x.minor||seen.has(x.n))continue;if(pre){if(!STABLE125.has(x.src))continue;if(x.src!=="pre"&&R.ix.get(x.n)!==x)continue;if(x.src==="pre"&&R.ix.get(x.n)!==x&&dup129(R,x.n))(D=D||[]).push(x.n);/* v129 (in place): a hand-written recruit whose name a seeded person also carries — his pair was one-sided */}else if(x.dead||R.ix.get(x.n)!==x)continue;
 				if((place?pkey118(x):wkey118(x))!==key)continue;seen.add(x.n);L.push(x.n);}
 			L.sort((a,b)=>h118(pk+"|"+a)-h118(pk+"|"+b));}
-		for(let i=0;i+1<L.length;i+=2){M.set(L[i],L[i+1]);M.set(L[i+1],L[i]);}R.pair.set(pk,M);}
+		for(let i=0;i+1<L.length;i+=2){M.set(L[i],L[i+1]);M.set(L[i+1],L[i]);}if(D)D.forEach(d=>{const q=M.get(d);if(q){M.delete(d);M.delete(q);}});R.pair.set(pk,M);}
 	return M.get(n)||null;};
 {const _d=draw118;draw118=function(q,r){q=Object.assign({},q);try{const not=new Set(q.not||[]),V=G.v125;if(V)Object.keys(V.mv).forEach(n=>not.add(n));Object.keys((G.v46&&G.v46.dead)||{}).forEach(n=>not.add(n));q.not=not;
 	if(q.src&&(q.src.includes("wf")||q.src.includes("loc"))&&!q.src.includes("nc"))q.src=q.src.concat("nc");}catch(e){}return _d.call(this,q,r);};}
@@ -36880,7 +36850,9 @@ const INI128="ABCDEFGHJKLMNPRSTW";
 /* an official of the engine: first name, a middle initial, a late surname — no older name has this form, so it can never collide with one */
 function nmI128(r,used,st){let o=null,n="";for(let t=0;t<80;t++){o=lateName126(r,null,null,st);const w=o.n.split(" ");n=w[0]+" "+INI128[Math.floor(r()*INI128.length)]+". "+w.slice(1).join(" ");if(!used.has(n))break;}used.add(n);return {n,g:o.g,e:o.e};}
 /* everyone else: the state's page (or California's book) in the United States, the country's own names abroad */
-function nm128(r,used,st,ctry,cont,g){if(ctry&&ctry!==USA23&&!(st&&LATE127[st]))return un118(r,ctry,cont||"",g||null,used);let o=null;for(let t=0;t<40;t++){o=lateName126(r,g||null,null,st);if(!used.has(o.n))break;}
+function nm128(r,used,st,ctry,cont,g,key){if(ctry&&ctry!==USA23&&!(st&&LATE127[st])){const o=un118(r,ctry,cont||"",g||null,used);
+	/* v129 (in place): a middle initial abroad meant the country's small pool had run out — the name comes from the country's late page instead, on its own stream (job, street and age stay), unless the save already knows the old name */
+	try{if(key&&typeof late129==="function"&&/ [A-Z]{1,2}\. /.test(o.n)&&!known129(o.n)){used.delete(o.n);o.n=late129(rng(G.seed+"|n129|"+key),o.g,used,ctry).n;}}catch(e){}return o;}let o=null;for(let t=0;t<40;t++){o=lateName126(r,g||null,null,st);if(!used.has(o.n))break;}
 	if(used.has(o.n)){const w=o.n.split(" ");for(let t=0;t<60;t++){const c=w[0]+" "+INI128[Math.floor(r()*INI128.length)]+". "+w.slice(1).join(" ");if(!used.has(c)){o.n=c;break;}}}used.add(o.n);return o;}
 function states128(){return Object.keys(LATE127);}
 /* the pages that stood when the ten who stay were first made: a page written later names only the people it brings (golden rule 25 — the ten of a city are never renamed) */
@@ -36895,16 +36867,17 @@ const PAST128={dealer:"sold on a corner",muscle:"stood at doors and collected de
 const WHY128=["the plant that paid {his} rent closed in the spring","{his} last boss went away for eight years and took the work with him","a brother's hospital bills ate what {he} had put by","{he} came home from two years inside to find the old crew gone","the landlord doubled the rent on the first of the month","{his} cousin's garage burned and the insurance never paid","{he} is done taking orders from men who cannot count","the union card ran out and nobody renewed it"],
 	GOOD128=["{He} keeps {his} mouth shut and {his} hours","{He} shows up early and leaves when the work is done","{He} has never lost a package or a key","{He} knows every alley between here and the highway","{He} can read a room before {he} has crossed it","{He} learns a thing once and does not forget it"],
 	WANT128=["{He} wants steady money and a name people answer to.","{He} wants a car that starts and a boss who pays on Friday.","{He} wants enough to move {his} mother off the third floor.","{He} wants one good year and a clean debt book.","{He} wants a place at a table where the talk is serious.","{He} wants work that does not end when the season does."];
-function fill128(){const sd=G&&G.seed;if(F128&&F128.s===sd)return F128;const none={s:sd,ok:0,stay:[],pro:[],sp:[],law:[],byCity:new Map()};if(!G||fill128.busy||fill118.busy)return none;fill128.busy=1;const O={s:sd,ok:1,stay:[],pro:[],sp:[],law:[],byCity:new Map()};
+function fill128(){const sd=G&&G.seed;if(F128&&F128.s===sd)return F128;const none={s:sd,ok:0,stay:[],pro:[],sp:[],law:[],byCity:new Map()};if(!G||fill128.busy||fill118.busy||(typeof trees118b==="function"&&trees118b.busy))return none;/* v129 (in place): never from inside the tree build — the trees' names must be known first */fill128.busy=1;const O={s:sd,ok:1,stay:[],pro:[],sp:[],law:[],byCity:new Map()};
 	try{const F=fill118();if(!F||fill118.busy||BUILD118){fill128.busy=0;return none;}const used=new Set(),a=n=>{if(n)used.add(n);};
 		/* the names that are fixed by the seed (not the crew, the week's pool or newcomers: those change, and a name must not) */
 		try{const R0=reg118();if(R0)R0.rows.forEach(x=>{if(x.src!=="crew"&&x.src!=="pool"&&x.src!=="nc"&&x.src!=="stay"&&!(x.ref&&x.ref.x128))a(x.n);});}catch(e){}
+		try{const T=trees118b();if(!T){fill128.busy=0;return none;}Object.values(T.o).forEach(B=>{for(let k=0;k<B.base;k++){const P=pers118b(B,k);if(P&&P.n)a(P.n);}});}catch(e){}/* v129 (in place): the trees' own people, whatever the Registry held at that moment */
 		try{nb118().forEach(a);}catch(e){}W2.bribes.forEach(b=>a(b.n));try{Object.values(ORIGN118||{}).forEach(a);}catch(e){}
 		Object.values(F.loc||{}).forEach(L=>(L||[]).forEach(x=>a(x.n)));Object.values(F.wf||{}).forEach(L=>(L||[]).forEach(x=>a(x.n)));
 		const pros=allPros41().filter(p=>!p.x128),sps=sp46().filter(p=>!p.x128),laws=lawyers42().filter(p=>!p.x128);pros.forEach(p=>a(p.n));sps.forEach(p=>a(p.n));laws.forEach(p=>a(p.n));
 		try{W.people.forEach(p=>a(p.name));CONTACTS.forEach(c=>a(c[0]));PRE25.forEach(p=>a(p.n));Object.keys(NEW32||{}).forEach(a);}catch(e){}
 		const C9=cities90(),stOf=(city,C)=>C&&C.ctry&&C.ctry!==USA23&&!LATE127[reg107(city)]?"":reg107(city);
-		const mk=(city,C,r,i,rot)=>{const st0=stOf(city,C),o=nm128(r,used,rot||PG128.includes(st0)?st0:"",C.ctry,C.cont),tag=pick(r,STAG128),unit=pick(r,C.units);let street="";try{street=pick(r,streets91(unit));}catch(e){}
+		const mk=(city,C,r,i,rot)=>{const st0=stOf(city,C),o=nm128(r,used,rot||PG128.includes(st0)?st0:"",C.ctry,C.cont,null,city+"|"+i+(rot?"|r":"")),tag=pick(r,STAG128),unit=pick(r,C.units);let street="";try{street=pick(r,streets91(unit));}catch(e){}
 			return {id:"st128_"+slug90(city)+"_"+i,n:o.n,g:o.g,e:o.e||"",age:19+Math.floor(r()*23),city,unit,street,tag,rot:rot?1:0,x128:1};};
 		/* about ten in every city who stay */
 		C9.forEach((C,city)=>{const L=[];for(let i=0;i<V128.stay;i++)L.push(mk(city,C,rng(sd+"|st128|"+city+"|"+i),i,0));O.byCity.set(city,L);});
@@ -36928,7 +36901,7 @@ function fill128(){const sd=G&&G.seed;if(F128&&F128.s===sd)return F128;const non
 		if(!c||c.L!==L||c.n!==L.length||c.s!==G.seed||c.F!==F)c={L,n:L.length,s:G.seed,F,o:L.concat(F[key])};return c.o;}}}catch(e){console.warn("v128 "+key,e);}return L;};};
 	allPros41=hook(allPros41,"pro");sp46=hook(sp46,"sp");lawyers42=hook(lawyers42,"law");}
 /* the engine's officials: state seats and city seats until the state holds its share (ids p90_<scope>x128_<role>_<i>, named last) */
-const CTR128=["minister","polcmd","prosgen","portcl","polcmd"],CIA128=["cc","mayor","capt","chief","da","judge","clerk","dock","cargo","ground"],
+const CTR128=["mpab","polcmd","hcj","portcl","bordab","customsab","taxdir","pilot","colonel","coastab","airab","navyab","polcmd","mpab","portcl"]/* v129 (in place): fifteen places in the cycle, the one-of-a-kind offices (ministers, the prosecutor general, the police chief) stay with SR90.ctry / ctry129 */,CIA128=["cc","mayor","capt","chief","da","judge","clerk","dock","cargo","ground"],
 	STR128=["stasm","sdep","fbiag","stsen","atf","dea","sheriff","customs","weigh","trucker","appj","logoff","sgtng","usher","cglt"],
 	CIR128=["cc","plt","dda","sgtpd","clerk","judge","det","dmayor","patrol","dchief","bartender","concierge","dock","cargo","foreman","ground","crane"];
 {const _l=seatList90;seatList90=function(){const out=_l.apply(this,arguments);try{if(!W2.bribes.some(b=>X128.test(b.id))){const tally=(list,n)=>{const m=new Map();for(let i=0;i<n;i++){const k=list[i%list.length];m.set(k,(m.get(k)||0)+1);}return [...m];};
@@ -37019,8 +36992,6 @@ function ltSync128(){try{const M=(G.v37&&G.v37.lt)||{};Object.keys(M).forEach(id
 	try{return _s.apply(this,arguments);}finally{try{if(st&&(G.v37.lt||{})[oid]!==n)G.crewState[n]=st;ltSync128();}catch(e){}}};}
 function ltBlock128(){try{const S=ltSets122().filter(x=>!x.lt).map(x=>({o:x.o,C:lt2Cands128(x.o)})).filter(x=>x.C.length);if(!S.length)return "";
 	return `<section class="l2s128" data-ok107="1">${hh122("🛣️ ONE LIEUTENANT, TWO TOWNS")}<div class="l2g128">${S.map(x=>`<div class="ac50 g l2c128"><b>${esc(nm29(x.o))}</b><small>${esc(cityOfU128(x.o.dist))} has no lieutenant. A lieutenant of a city within ${V128.ltKm} km can lead this set as well.</small>${x.C.slice(0,3).map(n=>`<button class="btn62 g" data-l2128="${esc(x.o.id)}|${esc(n)}" data-tip="${esc(n+" leads "+ltSets128(n).map(o=>nm29(o)).join(", ")+" in "+cityOfU128(ltSets128(n)[0].dist)+", "+Math.round(km121(cityOfU128(ltSets128(n)[0].dist),cityOfU128(x.o.dist)))+" km away. One lieutenant can hold two sets in two towns, never more.")}">🎖️ ${esc(short22(n))} COVERS IT</button>`).join("")}</div>`).join("")}</div></section>`;}catch(e){return "";}}
-function ltPage128(){let h=ltPage122.apply(this,arguments);try{const b=ltBlock128();if(b&&h.includes('<div class="r2-122">'))h=h.replace('<div class="r2-122">',b+'<div class="r2-122">');}catch(e){}return h;}
-extPage26("crew","Lieutenants",ltPage128,ltBind122);
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-l2128]");if(!b)return;e.stopPropagation();e.preventDefault();const [oid,n]=b.dataset.l2128.split("|");setLt37(oid,n);const o=own37(oid);
 	if(o&&ltOf37(o)===n){toast("🎖️ "+short22(n)+" leads "+nm29(o)+" as well.");log128("🎖️ "+n+" leads a second set: "+nm29(o));}try{save();renderPage("crew");}catch(x){}},true);
 /* 5.3 the washing city: fronts in a place whose focus is washing launder more for every other city of ours in the state */
@@ -37086,6 +37057,215 @@ function rows128(n,rung,row,wide,chip){try{const day=Math.floor(G.t),st=reg107(n
 TUTOR["main|City links"]=(TUTOR["main|City links"]||"")+" Since v128 the upper rungs are complete. A BUILDING HERE: a road learns (each load from Los Angeles makes the next 1% safer, at most 15%, and 2% cheaper, at most 30%; forgotten after 60 days), one lieutenant may lead a second set in a city within 200 km, fronts in a washing city launder 10% more for every other city of ours in the state (at most 30%), the same official is 10% cheaper when his seat is on the payroll in another city of the state, and the rival cartel comes 20 days sooner to the cities one road from a house of ours. THE CROWN: a crowned city adds about 3 points a month to our name within 200 km, pays $4,000 a building each month through its region's capo, three crowns in a state make the State Crown (+5% for every building there), a man on the run can hide in a crowned city (escape +12%), and a rat has one chance in four to name a house in the sister city. All numbers [PROPOSED].";
 TUTOR["main|People of a new place"]="Every city has about ten people who are looking for work and stay until somebody hires them, next to the three names that change each month: the city page › People shows six and a button for the rest, and HIRE works in any open city. The seat picker's Recruits lists them only where we hold a building. A state that was opened with its own page of names (Florida, Michigan, New York) is filled by itself to about 400 people who can be hired or bought: about 150 officials, 120 recruits and job-seekers, 50 professionals, 40 specialists and 40 lawyers [PROPOSED]. Nobody who was already in the world changes name.";
 /* ===== end v128 ===== */
+/* ===== v129: my rule first, the rank pages in one layout, names and national seats abroad (the owner, Session 70) =====
+   Owner: "the commander thing should indeed take from luitenants who are ready to become a commander, but if i want i can install a
+   commander muyself always, no blocking for me, same for capo's, same for luitenants, same for everything. my rule first, then game
+   mechanics. a person who is ready to evolve becomes green, a person with ambition and is ready becomes gold … make the rows in three
+   people from left to right instead of two" — and on the four things left from v128: "1. ok 2. ok 3. ok make enough so you have room to
+   play with 4. okay do this but also do this for all countries".
+   · Golden rule 26: no need (★ level, loyalty, the blood oath, a role) blocks a seat or a rung any more. The needs colour the cards and
+     sort the suggestions; 👑 BY MY WORD seats anyone. State G.v129 (v129Fix, lazy: word {name: {d,k}}, log, seq).
+   · Lieutenants, Commanders and Capos share one layout: who holds the seat · who can be given it (three a row) · the places that need one.
+   · LATE129: a page of surnames for every language and four countries (765 surnames that stand nowhere else in the file) — the
+     job-seekers abroad who carried a middle initial, and the new national seats, are named from them.
+   · Every country holds about fifteen kinds of national office (SR90.ctry129, twelve new seats a country, named last).
+   Numbers are [PROPOSED]. */
+const V129={own:.35};
+const LATE129={
+ "es":{m:["Anselmo","Baltasar","Casimiro","Dámaso","Eladio","Fermín","Gonzalo","Heriberto","Isidro","Jacinto","Leandro","Marcelino","Nicanor","Octavio","Plácido","Remigio","Saturnino","Teodoro","Ulises","Venancio","Wenceslao","Abelardo","Bernabé","Cipriano"],
+	f:["Adoración","Brígida","Custodia","Dolores","Encarnación","Felisa","Genoveva","Herminia","Inmaculada","Jacinta","Leocadia","Milagros","Nieves","Obdulia","Purificación","Remedios","Socorro","Trinidad","Úrsula","Visitación","Amparo","Benita","Casilda","Eulalia"],
+	l:["Abarca","Alcántara","Almonacid","Amezcua","Anguiano","Arizmendi","Arriaga","Balderas","Barragán","Bejarano","Berrocal","Calatayud","Camarena","Carrasquillo","Casillas","Colmenares","Cuadrado","Echeverría","Encinas","Escalante","Espinosa","Fajardo","Gamboa","Granados","Guevara","Henríquez","Hinojosa","Jurado","Lizárraga","Loyola","Manzanares","Marroquín","Menchaca","Mondragón","Montemayor","Monterroso","Munguía","Narváez","Ocampo","Olmedo","Ontiveros","Palomares","Peñaloza","Pizarro","Quiroga","Regalado","Rentería","Requena","Rivadeneira","Rosales","Saavedra","Santillán","Sepúlveda","Solórzano","Tamayo","Ugarte","Valenzuela","Velasco","Villaseñor","Yáñez","Zúñiga","Zurita","Abascal","Aceituno","Albarracín","Alcocer","Almazán","Altamirano","Amador","Anaya","Aranda","Argüelles","Arteaga","Avendaño","Baeza","Barrientos","Benavides","Bracamontes","Buenrostro","Cabanillas","Calderón de la Barca","Cantú","Carbajal","Cárcamo","Castañón","Ceballos","Collazo","Cordero","Corral","Cuéllar","Dávalos","De la Garza","Del Valle","Farías","Gaitán","Garduño","Godínez","Guajardo","Higuera","Iglesias","Jáuregui","Manrique","Moncada","Nájera","Oropeza","Padrón","Palacios","Rebolledo","Resendiz","Robledo","Saucedo","Serna","Tafoya","Tovar","Treviño","Ulloa","Urbina","Vallejo","Villagómez","Zaragoza"]},
+ "en":{m:["Alistair","Barnaby","Clive","Desmond","Edmund","Fergus","Graham","Hamish","Ivor","Jasper","Kendrick","Lachlan","Malcolm","Nigel","Oswald","Percival","Quentin","Rupert","Stuart","Tobias","Angus","Bertram","Callum","Duncan"],
+	f:["Agatha","Beatrix","Cordelia","Daphne","Edith","Felicity","Gwendolyn","Harriet","Imogen","Josephine","Kirsten","Lavinia","Millicent","Nerys","Ottilie","Philippa","Rosalind","Sybil","Tabitha","Winifred","Annabel","Bronwyn","Clarissa","Dorothea"],
+	l:["Ackroyd","Aldridge","Ashcombe","Atherton","Babington","Barraclough","Battersby","Beauchamp","Bickerstaff","Birtwistle","Blenkinsop","Bosworth","Braithwaite","Brocklehurst","Calderwood","Carruthers","Cavendish","Chadwick","Cholmondeley","Clutterbuck","Cotterill","Cruickshank","Dalrymple","Darbyshire","Devereux","Dinsdale","Drinkwater","Eccleston","Fairclough","Fanshawe","Fothergill","Galbraith","Garside","Gillingham","Greenhalgh","Grimshaw","Hargreaves","Haythornthwaite","Hebblethwaite","Heseltine","Higginbotham","Holroyd","Illingworth","Ingleby","Jephson","Kettlewell","Kilbride","Lathbury","Leadbetter","Lethbridge","Longbottom","Macallister","Mainwaring","Makepeace","Micklethwaite","Molyneux","Murgatroyd","Nethercott","Oakeshott","Ollerenshaw","Osbaldeston","Pankhurst","Pettigrew","Postlethwaite","Quarmby","Rawnsley","Rigby","Rowbotham","Satterthwaite","Scrimgeour","Shuttleworth","Sidebottom","Smethurst","Stanhope","Tattersall","Thackeray","Thistlethwaite","Threlfall","Tolhurst","Trevelyan","Urquhart","Wainwright","Wetherby","Winterbottom","Wolstenholme","Wrigglesworth","Yeoman","Akhurst","Ballantyne","Coulthard","Drummond","Farquharson","MacGillivray","Ogilvie","Whitlam","Ainsworth","Arkwright","Barrowclough","Bellingham","Bramhall","Cadwallader","Cheesman","Colquhoun","Crowther","Dalziel","Duckworth","Earnshaw","Farthing","Gaskell","Goodfellow","Hawksworth","Ibbotson","Jowett","Kershaw","Lightfoot","Lockwood","Marchbanks","Nuttall","Oldroyd","Penhaligon","Ramsbottom","Sedgwick","Tunnicliffe","Umpleby","Varley","Wolfenden","Yeadon"]},
+ "South Africa":{m:["Sipho","Thabo","Bongani","Mandla","Sibusiso","Themba","Lungile","Kagiso","Tshepo","Vusi","Pieter","Hendrik","Johannes","Willem","Jacobus","Andries","Gerhardus","Schalk"],
+	f:["Nomvula","Thandiwe","Zanele","Lindiwe","Nokuthula","Busisiwe","Ayanda","Palesa","Lerato","Naledi","Annelie","Marietjie","Elmarie","Hester","Susanna","Magdalena","Wilhelmina","Aletta"],
+	l:["Dlamini","Mthembu","Khumalo","Ndlovu","Mkhize","Zulu","Sithole","Mahlangu","Ngcobo","Buthelezi","Shabalala","Molefe","Tshabalala","Radebe","Zungu","Cele","Gumede","Mabuza","Van der Merwe","Pretorius","Du Plessis","Coetzee","Van Niekerk","Swanepoel","Labuschagne","Oosthuizen","Terblanche","Steenkamp","Bezuidenhout","Liebenberg","Engelbrecht","Potgieter","Viljoen","Badenhorst","Groenewald","Strydom","Erasmus"]},
+ "Nigeria":{m:["Chinedu","Emeka","Obinna","Ikenna","Chukwuma","Babatunde","Olumide","Adebayo","Oluwaseun","Kayode","Tunde","Femi","Ibrahim","Musa","Aliyu","Sani","Yakubu","Danjuma"],
+	f:["Ngozi","Chioma","Adaeze","Ifeoma","Nkechi","Folasade","Yetunde","Omolara","Abimbola","Titilayo","Funmilayo","Bukola","Aisha","Hauwa","Zainab","Halima","Amina","Rakiya"],
+	l:["Onyekachi","Obiora","Anyanwu","Olawale","Adebisi","Oyelaran","Akinwale","Fashola","Ogunbanjo","Adewumi","Abubakar","Danladi","Garba","Shehu","Lawal","Bello","Usman","Tanko","Okereke","Ezeigbo","Nwachukwu","Oyelowo","Akintola","Babangida","Oladipo","Ikwuemesi","Umeh","Adesanya","Okpara","Iheanacho"]},
+ "Kenya":{m:["Kamau","Mwangi","Njoroge","Kiprono","Kipchoge","Otieno","Ochieng","Omondi","Wafula","Barasa","Mutua","Kioko","Baraka","Juma","Hamisi","Kiptoo"],
+	f:["Wanjiru","Njeri","Wambui","Nyambura","Akinyi","Atieno","Adhiambo","Chebet","Jepkosgei","Nafula","Nekesa","Mwende","Kalekye","Zawadi","Rehema","Wairimu"],
+	l:["Kariuki","Kimani","Gachanja","Waweru","Mugo","Macharia","Githinji","Kibet","Koech","Rotich","Cheruiyot","Kiplagat","Odhiambo","Onyango","Owino","Okello","Wekesa","Wanyama","Musyoka","Mutiso","Kilonzo","Nzioka","Muriuki","Gitau","Karanja","Ndung'u","Mbugua","Kipkemboi","Langat","Ruto","Oduor","Nyongesa","Makokha","Mwaniki","Thuku"]},
+ "pt":{m:["Adalberto","Benedito","Cláudio","Durval","Evaristo","Fabrício","Gilberto","Horácio","Ivanildo","Juvenal","Lourival","Moacir","Nelson","Osvaldo","Reginaldo","Sebastião","Valdemar","Wanderley","Zeferino","Aristides"],
+	f:["Aparecida","Benedita","Conceição","Dalva","Edileuza","Fátima","Gislaine","Iracema","Jandira","Lindalva","Marlene","Neide","Odete","Rosângela","Sueli","Terezinha","Valdirene","Zuleica","Ivone","Creusa"],
+	l:["Alencar","Andrada","Assunção","Azevedo","Bandeira","Bittencourt","Brandão","Camargo","Cavalcanti","Coutinho","Drummond de Andrade","Falcão","Figueiredo","Fontes","Guimarães","Lacerda","Linhares","Macedo","Magalhães","Marcondes","Mascarenhas","Meireles","Nascimento","Nóbrega","Paranhos","Pinheiro","Quaresma","Queiroz","Rebouças","Sampaio","Siqueira","Tavares","Valadares","Vasconcelos","Vilela","Xavier","Peçanha","Bulhões","Carvalhal","Sodré","Taques","Vidigal","Jaguaribe","Itapary","Paes Leme","Toledo Piza","Mesquita","Negreiros","Outeiro","Pestana","Saldanha","Trigueiros","Varejão","Zagalo"]},
+ "it":{m:["Achille","Baldassare","Calogero","Damiano","Ettore","Fiorenzo","Gaspare","Ignazio","Leopoldo","Manfredi","Nazario","Onofrio","Pasquale","Rosario","Sebastiano","Tancredi","Ubaldo","Vittorio","Zeno","Agostino"],
+	f:["Addolorata","Benedetta","Concetta","Donatella","Elvira","Filomena","Giuseppina","Immacolata","Loredana","Marisa","Nunzia","Ornella","Pasqualina","Rosalia","Serafina","Tiziana","Vincenza","Assunta","Carmela","Annunziata"],
+	l:["Abbatangelo","Acquaviva","Altavilla","Badalamenti","Barbagallo","Bevilacqua","Boccadifuoco","Buonarroti","Cacciatore","Calabrese","Cannavò","Capobianco","Castrogiovanni","Centofanti","Chiaramonte","Cucinotta","Dell'Utri","Delvecchio","Di Stefano","Fiorentino","Francavilla","Gambacorta","Garofalo","Giambrone","Guarnaccia","Iacobucci","Incorvaia","La Mantia","Lo Presti","Licata","Macaluso","Malatesta","Mangiaracina","Mastrogiacomo","Militello","Montalbano","Occhipinti","Pappalardo","Passalacqua","Pietrangeli","Randazzo","Sanfilippo","Scaglione","Schillaci","Spadafora","Tagliaferri","Tornatore","Trapani","Vaccarella","Ventimiglia","Zappalà","Zingaretti","Squarcialupi","Frescobaldi","Guicciardini","Pallavicino","Borromeo"]},
+ "nl":{m:["Adriaan","Barend","Cornelis","Diederik","Evert","Floris","Gerrit","Huibert","Jeroen","Klaas","Lambertus","Maarten","Nicolaas","Otto","Pepijn","Reinier","Sjoerd","Teun","Wouter","Joost"],
+	f:["Aaltje","Beatrijs","Cornelia","Dieuwertje","Femke","Geertruida","Hendrika","Ineke","Jantine","Katrijn","Lieke","Marijke","Neeltje","Petronella","Roos","Saskia","Trijntje","Willemijn","Annemiek","Maaike"],
+	l:["Aalbers","Bakhuizen","Boogaard","Brinkman","Couperus","Dijkstra","Duyvendak","Eikelenboom","Feenstra","Goudsmit","Haverkamp","Hoogendoorn","Huizinga","IJsselstein","Jorritsma","Kooiman","Kuijpers","Leeuwenhoek","Meulenbelt","Nieuwenhuis","Oosterbaan","Pelgrom","Quist","Rozendaal","Schimmelpenninck","Slingerland","Steenbergen","Terpstra","Uitdehaag","Veldkamp","Verschuren","Wijnaendts","Zandbergen","Zwaanswijk","Vandenbroucke","Timmermans","Wuyts","Goossens","Claessens","Verhaeghe","Lambrechts","Dewaele","Vermeulen","Maertens","Hendrickx","Coppens","Raeymaekers","Smeets","Bogaerts","Vandersteen"]},
+ "ru":{m:["Arkady","Bogdan","Gennady","Demyan","Yefim","Zakhar","Innokenty","Kirill","Lavrenty","Matvei","Nikifor","Ostap","Prokhor","Rodion","Saveliy","Timofei","Fyodor","Eduard","Yaroslav","Vsevolod"],
+	f:["Agrafena","Varvara","Galina","Darya","Yevdokia","Zinaida","Kapitolina","Larisa","Marfa","Nadezhda","Oksana","Pelageya","Raisa","Serafima","Taisiya","Ulyana","Faina","Lyudmila","Antonina","Klavdiya"],
+	l:["Abramtsev","Bessmertny","Vyazemsky","Golovanov","Dobrynin","Yermolaev","Zhavoronkov","Zubarev","Ignatiev","Kalashnik","Lopukhin","Myasnikov","Nekrasov","Ovchinnikov","Polunin","Razumovsky","Saltykov","Tolmachev","Ulanov","Filatov","Kharitonov","Tsvetkov","Chernyshev","Shuvalov","Shcherbakov","Yusupov","Yablokov","Bezborodko","Vorontsov","Golitsyn","Dolgorukov","Yelagin","Zagryazhsky","Kurakin","Lobanov","Meshchersky","Naryshkin","Obolensky","Potemkin","Rumyantsev","Stroganov","Trubetskoy","Ushakov","Sheremetev","Bagration","Davydov","Kutaisov","Miloradovich","Platov","Tuchkov"]},
+ "ja":{m:["Akihiko","Daisuke","Eiji","Fumio","Goro","Hideo","Isamu","Jiro","Katsuo","Masaru","Noboru","Osamu","Ryoichi","Shigeru","Tadashi","Yasuo","Kenzo","Minoru","Susumu","Teruo"],
+	f:["Akemi","Chiyoko","Etsuko","Fumiko","Hanae","Ikuko","Junko","Kazuko","Michiko","Nobuko","Reiko","Sachiko","Tomiko","Yoshiko","Kimiko","Setsuko","Haruko","Masako","Tamiko","Shizuka"],
+	l:["Akutagawa","Asakura","Chosokabe","Enomoto","Fukuzawa","Gotoda","Hachisuka","Hosokawa","Ichijo","Imagawa","Jinnouchi","Kikkawa","Kuroda","Maeda","Matsudaira","Mogami","Nabeshima","Nanbu","Oda","Ogasawara","Otomo","Ryuzoji","Sanada","Satake","Shimazu","Sogabe","Takenaka","Tachibana","Uesugi","Ukita","Yamanouchi","Yagyu","Asano","Ii","Sakakibara","Torii","Okubo","Itakura","Mizuno","Toda","Makino","Inaba","Hotta","Abe","Doi","Kutsuki","Wakizaka"]},
+ "th":{m:["Anan","Boonmee","Chaiwat","Decha","Ekkachai","Kittisak","Lamai","Manop","Narong","Pichit","Rangsan","Somchai","Thaksin","Udom","Wichai","Yuthana","Prasit","Surachai","Thongchai","Sakda"],
+	f:["Anong","Busaba","Chalita","Duangjai","Kanokwan","Lalita","Malee","Nittaya","Orawan","Pensri","Ratana","Sirikit","Thida","Usa","Wanida","Yupin","Pimchanok","Sunisa","Jintana","Kulap"],
+	l:["Aromdee","Boonyasak","Dechapanya","Ekkaphan","Hongsakul","Intarakamhaeng","Jantarasak","Kaewmanee","Limthongkul","Mahasuwan","Narkpraphai","Ongkharak","Phromwong","Rattanakosin","Saengthong","Tangsombat","Uthaisri","Wongsakul","Yodsuwan","Charoenpol","Srisawat","Thongdee","Pattanakul","Kittikachorn","Prachuab","Chanthaburi","Nakhonsawan","Somboonsuk","Thanarat","Veerasak","Rungrueang","Siriwat","Pongpanich","Kamolwat","Niamhom","Buaphan","Chomphoo"]},
+ "zh":{m:["Bao","Changming","Dewei","Enlai","Fuhua","Guoliang","Haitao","Jianguo","Kangsheng","Liwei","Mingzhe","Ningyuan","Pengfei","Qiang","Ronghua","Shaoqi","Tianyou","Weidong","Xiaoping","Yongkang"],
+	f:["Ailing","Baozhai","Chunhua","Dandan","Fenfang","Guiying","Huifang","Jiayi","Lanying","Meifeng","Ningjing","Peiyu","Qiuyue","Ruolan","Shuzhen","Tingting","Xiulan","Yanling","Zhilan","Xiaohong"],
+	l:["Ouyang","Sima","Zhuge","Shangguan","Situ","Murong","Huangfu","Linghu","Dongfang","Ximen","Nangong","Gongsun","Zhangsun","Yuwen","Xiahou","Duanmu","Baili","Chunyu","Tantai","Gongye","Zongzheng","Puyang","Shentu","Taishu","Zhongli","Yuchi","Helian","Tuoba","Wanyan","Yelü","Aisin","Fucha","Niohuru","Nara","Guwalgiya","Tunggiya","Magiya","Irgen","Hešeri","Borjigit","Qiao","Shao","Kuang","Zang","Ruan","Geng","Xuan","Yue"]},
+ "ar":{m:["Abdulaziz","Badr","Dhiyab","Faisal","Ghanim","Hamdan","Jassim","Khalfan","Majid","Nahyan","Obaid","Rashid","Saif","Tahnoun","Zayed","Sultan","Mansour","Hazza","Suhail","Thani"],
+	f:["Alia","Budoor","Dana","Fatima","Ghalia","Hessa","Jawaher","Latifa","Maitha","Noura","Rawdha","Salama","Shamma","Wadha","Mahra","Moza","Shaikha","Afra","Meera","Hind"],
+	l:["Al Qasimi","Al Sharqi","Al Mualla","Al Mazrouei","Al Ketbi","Al Dhaheri","Al Mansoori","Al Shamsi","Al Muhairi","Al Rumaithi","Al Qubaisi","Al Hameli","Al Marri","Al Kaabi","Al Zaabi","Al Ali","Al Hosani","Al Blooshi","Al Naqbi","Al Tayer","Al Gurg","Al Futtaim","Al Habtoor","Al Ghurair","Al Rostamani","Al Otaiba","Al Fahim","Al Masaood","Al Yousuf","Al Serkal","Al Owais","Al Mulla","Al Shafar","Bin Hendi","Bin Sulayem","Bin Dalmook","Bin Lahej","Bin Touq","Bin Kalban","Bin Byat","Bin Drai","Bin Ghalita","Bin Shabib","Al Abbar","Al Shaali"]},
+ "Morocco":{m:["Abdelkader","Brahim","Driss","Hassan","Idriss","Jamal","Khalid","Lahcen","Mustapha","Noureddine","Omar","Rachid","Said","Tarik","Youssef","Abdellatif","Mohamed","Aziz"],
+	f:["Aicha","Btissam","Fatima-Zahra","Ghizlane","Hafida","Ilham","Khadija","Latifa","Malika","Naima","Rachida","Saadia","Touria","Zineb","Hanane","Samira","Karima","Souad"],
+	l:["Benjelloun","El Fassi","Guessous","Kettani","Lahlou","Lamrani","Mernissi","Sebti","Skalli","Zniber","Benkirane","Bouayad","Cherkaoui","Filali","Hajji","Jettou","Laraki","Sefrioui","Slaoui","Amzil","Ait Baha","Oufkir","Azoulay","Benhima","Bensouda","Diouri","El Mandjra","Ghallab","Kabbaj","Mekouar","Naciri","Tahiri","Zemmouri"]},
+ "fr":{m:["Aurélien","Bastien","Cédric","Damien","Étienne","Fabrice","Gauthier","Hervé","Jérôme","Lucien","Mathurin","Norbert","Octave","Pascal","Raphaël","Sylvain","Thibault","Yannick","Armand","Baptiste"],
+	f:["Agnès","Bérénice","Capucine","Delphine","Élodie","Françoise","Geneviève","Hortense","Ginette","Joséphine","Léonie","Mathilde","Noémie","Odile","Perrine","Solange","Thérèse","Yvonne","Clémence","Marguerite"],
+	l:["Aubrac","Beaumarchais","Chateaubriand","Delacroix","Estienne","Fontenelle","Gaillard","Houellebecq","Jaurès","Lamartine","Maupassant","Montesquieu","Nerval","Peyrefitte","Queneau","Rochefoucauld","Saint-Exupéry","Tocqueville","Vauquelin","Yourcenar","Bellegarde","Courvoisier","Desrosiers","Ferrandier","Grandmaison","Lachapelle","Montmorency","Plantagenêt","Rocheblave","Villeneuve-Loubet","Boisvert","Charbonneau","Dutilleul","Faucheux","Guillemot","Larcher","Mercoeur","Pompignan","Roquefeuil","Tourneville"]}};
+/* surnames of one country inside a language (a third of that country's names) */
+const LX129={"Colombia":["Arboleda","Echandía","Betancur","Giraldo","Zuluaga","Botero","Londoño"],"Peru":["Ccori","Yupanqui","Tupayachi","Belaúnde","Chumpitaz","Aramburú"],"Argentina":["Iturralde","Etcheverry","Goyeneche","Larralde","Urquiza","Pueyrredón","Saralegui","Irigoyen"],"Spain":["Olazábal","Arrieta","Goicoechea","Urdangarín","Zubizarreta","Ibarretxe","Echenique","Azpilicueta","Legarreta","Mendieta","Olabarría","Aguirrezabala","Mendizábal"],"Canada":["Gagnon","Bouchard","Lévesque","Pelletier","Arsenault","Desjardins","Thibodeau"],"New Zealand":["Parata","Tamihana","Wharerau"]};
+/* ---------- 1. names abroad and the national seats ---------- */
+const LG129=new Map();   /* name → gender, for everyone named from a page of LATE129 (worked out again at every load; never stored) */
+function npage129(ctry){return LATE129[ctry]||LATE129[lang91(ctry)]||LATE129.en;}
+function late129(r,g,used,ctry){const P=npage129(ctry),X=LX129[ctry];g=g||(r()<.5?"m":"f");let n="";for(let t=0;t<80;t++){n=pick(r,P[g])+" "+pick(r,X&&r()<V129.own?X:P.l);if(!used||!used.has(n))break;}if(used)used.add(n);LG129.set(n,g);return {n,g};}
+{const _g=gender53;gender53=function(n){try{if(LG129.has(n)&&!(G&&G.v53b&&G.v53b.g&&G.v53b.g[n]))return LG129.get(n);}catch(e){}return _g.apply(this,arguments);};}
+/* a job-seeker abroad who carried a middle initial takes a name from his country's page — unless the save already knows him by the old one */
+let SV129=null;
+function known129(n){try{if(!SV129||SV129.s!==G.seed||SV129.t!==Math.floor(G.t))SV129={s:G.seed,t:Math.floor(G.t),x:JSON.stringify([G.crew,G.recruits,G.trust,G.crewState,(G.v118||{}).met,(G.v125||{}).was,(G.v125||{}).hd,(G.v99||{}).ls,(G.v44||{}).rel,(G.v91||{}).met,(G.v91||{}).op,(G.v100||{}).cv])};return SV129.x.includes(n);}catch(e){return false;}}
+/* the national seats: every country's capital holds about fifteen kinds of office, not four (ids p90_y_<country>x129_<role>_<i>, named last from the country's late page) */
+const NEWR129=[ /* id, category, title, scope, rank, price a month, local, federal, seizure, intel  [PROPOSED] */
+	["justmin","pol","Justice minister","k",5,350000,0,13,0,0],["finmin","pol","Finance minister","k",5,380000,0,7,12,0],["natpol","law","National police chief","k",5,240000,0,10,6,2],
+	["hcj","law","High court judge","k",5,200000,0,14,0,0],["bordab","law","Border police commander","k",4,100000,0,3,14,1],["coastab","mil","Coast guard commander","k",4,140000,0,4,16,0],
+	["taxdir","work","Tax office director","k",4,110000,0,5,8,0],["airab","work","Airport authority director","k",4,90000,0,2,14,0]];
+NEWR129.forEach(r=>{if(!BROLES.some(x=>x.id===r[0]))BROLES.push({id:r[0],cat:r[1],t:r[2],sc:r[3],rk:r[4],p:r[5],L:r[6],F:r[7],S:r[8],I:r[9]});});
+SR90.ctry129=[["justmin",1],["finmin",1],["natpol",1],["hcj",1],["bordab",1],["coastab",1],["taxdir",1],["airab",1],["customsab",1],["mpab",2],["interpol",1]];
+const X129=/x129_/;
+/* a national office is not held at twenty-four: the new officials are 44–65 (their names are new in this version, so nobody's age changes) */
+const XA129=new Set();
+{const _g=genBribes;genBribes=function(){const r=_g.apply(this,arguments);try{XA129.clear();W2.bribes.forEach(b=>{if(X129.test(b.id)){b.x129=1;XA129.add(b.n);}});}catch(e){}return r;};}
+{const _a=age44;age44=function(n){if(XA129.has(n)&&!(G.fam22&&G.fam22.p&&G.fam22.p[n])&&!G.crew.includes(n))return 44+hstr(n+"|a129")%22+Math.floor((G.t||0)/365.25);return _a.apply(this,arguments);};}
+/* the new seats tie among themselves: nobody else's pairs move */
+{const _p=pkey118;pkey118=function(x){if(x&&x.ref&&x.ref.x129)return "";return _p.apply(this,arguments);};}
+{const _w=wkey118;wkey118=function(x){if(x&&x.src==="off"&&x.ref&&x.ref.x129)return "w:o:x129|"+x.ref.scope;return _w.apply(this,arguments);};}
+
+/* ---------- 2. my rule first (golden rule 26): the Don's hand seats anyone; the rules only colour and suggest ---------- */
+function v129Fix(g){g=g||G;if(!g.v129)g.v129={word:{},log:[],seq:0};const V=g.v129;V.word=V.word||{};V.log=V.log||[];V.seq=V.seq||0;return V;}
+function log129(t){const V=v129Fix();V.log.unshift({d:Math.floor(G.t),t});V.log=V.log.slice(0,120);V.seq++;}
+/* by the Don's word: n is brought to what the seat asks. "crew": he joins us. "made": he is also sworn in at the seat — no ceremony, no gift of loyalty */
+function word129(n,kind){if(!n)return true;try{const f=G.fam22&&G.fam22.p&&G.fam22.p[n];if(f&&!adult22(f)){toast("A child stays out of it — the Family Firewall.");return false;}}catch(e){}
+	if(!G.crew.includes(n)){let ok=false;try{ok=joinUs98(n);}catch(e){}if(!ok){toast(short22(n)+" is not one of ours and will not join.");return false;}log129(`👑 By your word ${n} joined us for a seat.`);}
+	if(kind==="made"&&!(G.made||{})[n]){G.made=G.made||{};G.made[n]=1;v129Fix().word[n]={d:Math.floor(G.t),k:"made"};log129(`🩸 By your word ${n} was sworn in at the seat — no ceremony.`);try{log("ops",`🩸 ${n} was sworn in at the seat, by the Don's word.`);}catch(e){}toast("🩸 By your word: "+short22(n)+" is sworn in at the seat — no ceremony, so no gift of loyalty.");}
+	return true;}
+/* he leaves the post he holds (a building crew, a corner, a guard post). Returns "" when he is free, else why he cannot come (hospital, prison, a job: the world, not a rule) */
+function pull129(n){const st=crewStatus(n);if(st==="idle"||/^(lieutenant|commander)/.test(st))return "";if(["dead","in prison","in custody","held"].includes(st))return st;
+	try{for(const id in (G.staff||{})){if((G.staff[id]||[]).includes(n)){G.staff[id]=G.staff[id].filter(x=>x!==n);if(G.staffRole)delete G.staffRole[id+"|"+n];G.crewState[n]={st:"idle",until:0};try{hist(id,n+" left the crew — called up by the Don.");}catch(e){}return "";}}}catch(e){}
+	try{const c=((G.sc24||{}).crews||[]).find(c=>(c.dealers||[]).includes(n)||c.lookout===n||c.hustler===n);if(c){if(c.hustler===n)return "";c.dealers=c.dealers.filter(x=>x!==n);if(c.lookout===n)c.lookout="";try{const L=lineOf25(c);if(L&&L.crew)L.crew=L.crew.filter(x=>x!==n);}catch(e){}G.crewState[n]={st:"idle",until:0};return "";}}catch(e){}
+	try{const g=(G.v87||{}).gd||{};for(const b in g){if((g[b].w||[]).includes(n)){ACT122.gd(b,n);G.crewState[n]={st:"idle",until:0};return "";}}}catch(e){}
+	try{const J=(G.v87||{}).jb;if(J&&J.some(j=>j.n===n)){G.v87.jb=J.filter(j=>j.n!==n);G.crewState[n]={st:"idle",until:0};return "";}}catch(e){}
+	return st;}
+function wait129(n,w){return short22(n)+" is away ("+w+") — the seat waits until "+(gender53(n)==="f"?"she":"he")+" is back.";}
+function away129(n){const st=crewStatus(n);if(st==="idle"||/^(lieutenant|commander)/.test(st))return "";if(["dead","in prison","in custody","held"].includes(st))return st;
+	try{for(const id in (G.staff||{}))if((G.staff[id]||[]).includes(n))return "";}catch(e){}try{if(((G.sc24||{}).crews||[]).some(c=>(c.dealers||[]).includes(n)||c.lookout===n||c.hustler===n))return "";}catch(e){}
+	try{const g=(G.v87||{}).gd||{};for(const b in g)if((g[b].w||[]).includes(n))return "";}catch(e){}try{if(((G.v87||{}).jb||[]).some(j=>j.n===n))return "";}catch(e){}return st;}
+/* a rung's needs stay what they were; they no longer decide — X.rd129 says "ready", X.ok is true whenever the Don's hand moves him */
+let BYW129=0;
+{const _r=rungNeed122;rungNeed122=function(n,o,to){const X=_r.apply(this,arguments);if(X){X.rd129=X.need.every(x=>x[0]);if(BYW129)X.ok=true;}return X;};}
+{const _p=ACT50.promote;ACT50.promote=function(n,o,to){const r=rung50(n,o),t=to==null||!(+to>r+1)?r+1:+to,X=rungNeed122(n,o,t);
+	if(X&&!X.rd129){if(o!=="h"&&!word129(n,o==="c"&&t>=2?"made":"crew"))return;if(o==="b"&&t>=3){const w=pull129(n);if(w){toast(wait129(n,w));return;}}
+		v129Fix().word[n]={d:Math.floor(G.t),k:o+t};log129(`👑 By your word: ${n} → ${X.ic} ${X.t}, before ${gender53(n)==="f"?"she":"he"} was ready (${X.need.filter(x=>!x[0]).map(x=>x[1]).join(", ")}).`);}
+	BYW129++;try{return _p.apply(this,arguments);}finally{BYW129--;}};}
+{const _c=ACT43C.capo;ACT43C.capo=function(i,n){if(n&&!word129(n,"made"))return;return _c.apply(this,arguments);};}
+["crown","cmd"].forEach(k=>{const _f=ACT43C[k];ACT43C[k]=function(c,n){if(n&&!word129(n,"crew"))return;if(n){const w=pull129(n);if(w){toast(wait129(n,w));return;}}return _f.apply(this,arguments);};});
+{const _l=ACT43C.lt;ACT43C.lt=function(n){if(n&&!word129(n,"crew"))return;if(n){const w=pull129(n);if(w){toast(wait129(n,w));return;}}return _l.apply(this,arguments);};}
+{const _s=setLt37;setLt37=function(oid,n){if(n){if(!word129(n,"crew"))return;const w=pull129(n);if(w){toast(wait129(n,w));return;}}return _s.apply(this,arguments);};}
+capoPick122=function(R){return seat98({id:"cp122|"+R,ic:"🎩",title:"Capo "+esc(R),sub:"the buildings in his cities earn "+Math.round(V43C.capoBoost*100)+"% more — a man who is not made yet is sworn in at the seat, by your word",role:"made",
+	put:n=>{let j=G.v43c.capo.findIndex(s=>s.c===R);if(j<0){G.v43c.capo.push({n:"",c:R,d:-1e4});j=G.v43c.capo.length-1;}do43c("capo",j,n);try{capoClean122(G);}catch(e){}return true;}});};
+/* a High Command seat picked from the Organigram: a man who is not made is sworn in at the seat */
+document.addEventListener("change",e=>{const x=e.target;if(!x||!x.matches||!x.matches("select[data-hc]")||!x.value)return;try{if(!(G.made||{})[x.value]&&!word129(x.value,"made")){x.value="";e.stopImmediatePropagation();}}catch(er){}},true);
+
+/* ---------- 3. the three rank pages: who holds the seat · who can be given it (three a row: gold, green, not ready) · the places that need one ---------- */
+Object.assign(V129,{amb:3});
+function book129(n,o,to){try{const L=LAD50[o].r[to];addLy50(n,o,V50.promoLoy);try{xp40(n,V50.promoXp);}catch(e){}G.v50.hist.unshift({d:Math.floor(G.t),n,o,to:L[1]});G.v50.hist=G.v50.hist.slice(0,200);log50(`${LAD50[o].ic} ${n} → ${L[0]} ${L[1]}.`);passed50(n,o,to);keepAmb50(n);G.v50.seq++;}catch(e){}}
+function ltNames129(){const s=new Set();try{ltHave43c().forEach(n=>s.add(n));ltSets122().forEach(x=>{if(x.lt)s.add(x.lt);});}catch(e){}return s;}
+function cmdNames129(){const s=new Set();try{soCities122().forEach(c=>{const n=soCmd122(c);if(n)s.add(n);});}catch(e){}return s;}
+function ltCity129(n){try{const x=ltSets122().find(x=>x.lt===n);if(x)return cityOfU128(x.o.dist);}catch(e){}return "";}
+/* the candidates of a kind, the ready and ambitious first */
+function cands129(kind){const live=n=>n&&n!=="Luis Virelli"&&G.crew.includes(n)&&!["dead","in prison"].includes(crewStatus(n));let pool=[],o="b",to=3,role="lead";
+	if(kind==="lt"){const held=ltNames129(),cm=cmdNames129();pool=G.crew.filter(n=>live(n)&&!held.has(n)&&!cm.has(n)&&rung50(n,"b")<3&&rung50(n,"c")<2);}
+	else if(kind==="cmd"){const cm=cmdNames129();to=4;pool=[...ltNames129()].filter(n=>live(n)&&!cm.has(n)&&rung50(n,"b")<4);}
+	else{o="c";to=2;role="made";const busy=new Set(capos43c().map(s=>s.n));pool=Object.keys(G.made||{}).filter(n=>G.made[n]&&live(n)&&!busy.has(n)&&rung50(n,"c")<2);}
+	return pool.map(n=>{const X=rungNeed122(n,o,to);if(!X)return null;const aw=away129(n),rd=X.rd129&&!aw,am=amb50(n);return {n,X,rd,am,gold:rd&&am>=V129.amb,aw,f:fit98(n,role),ly:loyO50(n,o)};}).filter(Boolean)
+		.sort((a,b)=>(b.gold-a.gold)||(b.rd-a.rd)||(a.aw?1:0)-(b.aw?1:0)||b.f-a.f);}
+const KT129={lt:["🥈","MAKE LIEUTENANT","lieutenant"],cmd:["🏅","MAKE COMMANDER","Set Commander"],capo:["🎩","MAKE CAPO","capo"]};
+function card129(kind,c,where,wname){const K=KT129[kind],cls=c.gold?"gd":c.rd?"g":"n",lack=c.X.need.filter(x=>!x[0]).map(x=>esc(x[1])).concat(c.aw?["away now — "+esc(c.aw)]:[]),he=gender53(c.n)==="f"?"she":"he";
+	const tip=c.aw?c.n+" is "+c.aw+": the seat waits until "+he+" is back.":c.rd?c.n+" becomes "+K[2]+(wname?" of "+wname:"")+" — one click.":"Not ready: "+c.X.need.filter(x=>!x[0]).map(x=>x[1]).join(", ")+". Your word comes first: "+he+" takes the seat anyway and does the work at "+(he==="she"?"her":"his")+" own level.";
+	return `<div class="ac50 kc129 ${cls}" data-kc129="${cls}">${face122(c.n)}<div class="kb129"><b class="pn24" data-p24="${esc(c.n)}">${esc(short22(c.n))}</b><small>★ ${lv40(c.n)} · loyalty ${c.ly} · fit ${c.f}%</small>${c.gold?`<small class="rd129 gd">${ambIc50(c.am)} ready — and ${esc(ambTxt50(c.am).toLowerCase())}</small>`:c.rd?`<small class="rd129">✓ ready</small>`:`<span class="bad">${lack.join(" · ")}</span>`}${c.aw?"":where===null?`<small class="to129">every city has its commander — ✕ one first, then the seat is his</small>`:`<button class="buy ${c.rd?"g":"w129"}" data-mk129="${kind}|${esc(c.n)}|${esc(where||"")}" data-tip="${esc(tip)}">${c.rd?K[0]+" "+K[1]:"👑 BY MY WORD"}</button>`}${wname&&!c.aw?`<small class="to129">→ ${esc(wname)}</small>`:""}</div></div>`;}
+function legend129(){return `<p class="lg129"><span class="k gd"></span> ready and ambitious <span class="k g"></span> ready <span class="k n"></span> not ready yet — 👑 BY MY WORD seats that person anyway</p>`;}
+function candBlock129(kind,C,whereOf,none){return C.length?legend129()+`<div class="ad50 la122 cut122 cn129">${C.map(c=>{const w=whereOf(c);return card129(kind,c,w[0],w[1]);}).join("")}</div><p class="mo122c"></p>`:`<p class="em122p">${none}</p>`;}
+/* the seated man's card, with his place's standing orders on it */
+function seat129(kind,w,n,line,x){const cap=kind==="state",ks=w?soKinds122(kind,w):[];
+	return `<div class="lc122 g sc129${w?" sob122":""}"${w?` data-sob122="${kind}|${esc(w)}" data-tip="${esc("Click: the standing order"+(ks.length>1?"s":"")+" of "+w+" — setting, budget, ON / OFF.")}"`:""}>${face122(n)}<div><b class="pn24" data-p24="${esc(n)}">${esc(n)}</b><span>${line}</span><span>loyalty ${Math.round(v10LoyOf(n))} · gets to it ${Math.round(ltRel(n)*100)}% of the days${(v129Fix().word[n]||{}).k?" · 👑 by your word":""}</span>${ks.map(k=>soLine122(k,w,n)).join("")}</div>${w?`<button class="btn ghost small or129" data-sob122b="1">⚙️ ORDERS</button>`:""}<button class="x122 in" ${x} data-tip="Step down">✕</button></div>`;}
+const TXT129="Green: ready. Gold: ready, and ambitious — the one who wants it. A dashed card is not ready yet and says what is missing; 👑 BY MY WORD seats that person anyway. Your word comes first, the game's rules after: nothing blocks a seat, the person simply does the work at their own level and loyalty.";
+function ltPage129(){const S=ltSets122(),have=S.filter(x=>x.lt),open=S.filter(x=>!x.lt&&x.n>0).sort((a,b)=>b.n-a.n),held=new Set(have.map(x=>x.lt));
+	const extra=[...ltHave43c()].filter(n=>!held.has(n)),C=cands129("lt"),ready=C.filter(x=>x.rd).length,gold=C.filter(x=>x.gold).length,N=ltNeed43c();
+	let h=head10("crew","Family & Crew","Lieutenants: each runs one set — a trap house and its corner crews. His crews keep 5% more.");
+	h+=sum10([card10("🎖️","Lieutenants",have.length+extra.length,"ok"),card10("🏚️","Sets without one",open.length,open.length?"bad":"ok"),card10("🥈","Ready to be made one",ready,ready?"ok":""),card10("🔥","Ready and ambitious",gold,gold?"ok":""),card10("💊","Corner crews",N.crews)]);
+	const A=have.length||extra.length?`<div class="lg122">${have.map(x=>`<div class="lc122 g">${face122(x.lt)}<div><b class="pn24" data-p24="${esc(x.lt)}">${esc(x.lt)}</b><span>${x.o.ic} ${esc(nm29(x.o))} · 📍 ${esc(dn37(x.o.dist))}</span><span>${x.n} corner crew${x.n===1?"":"s"} · their cut +5% · loyalty ${Math.round(v10LoyOf(x.lt))}${(v129Fix().word[x.lt]||{}).k?" · 👑 by your word":""}</span></div><button class="x122 in" data-lx122="${esc(x.o.id)}" data-tip="Step down">✕</button></div>`).join("")}${extra.map(n=>`<div class="lc122">${face122(n)}<div><b class="pn24" data-p24="${esc(n)}">${esc(n)}</b><span>Bone 17 lieutenant · no set of his own yet</span><span>loyalty ${Math.round(v10LoyOf(n))}</span></div></div>`).join("")}</div>`:`<p class="em122p">No lieutenant yet. Make one on the right — he takes the set with the most corner crews.</p>`;
+	const B=candBlock129("lt",C,()=>open[0]?[open[0].o.id,nm29(open[0].o)]:["",""],"Nobody in the crew can be made a lieutenant — recruit first.");
+	const D=open.length?`<div class="ad50 la122 cn129">${open.map(x=>`<div class="ac50 r"><b>${x.o.ic} ${esc(nm29(x.o))}</b><small>📍 ${esc(dn37(x.o.dist))} · ${x.n} corner crew${x.n===1?"":"s"} · no lieutenant</small><button class="buy g" data-lp122="${esc(x.o.id)}">🪑 PICK A LIEUTENANT</button></div>`).join("")}</div>`:`<p class="ok122">✓ Every set with corner crews has its lieutenant.</p>`;
+	let two="";try{two=ltBlock128()||"";}catch(e){}
+	h+=`<div class="pg122 pg129 fill79" data-fill79="pg122"><div class="gz122"><div class="r2-122"><section>${hh122("🎖️ THE LIEUTENANTS","A lieutenant runs one set: his corner crews keep 5% more of what they sell. Bone 17 needs one for every "+V43C.ltPer+" dealing crews. ✕ makes him step down (it asks first).")}${A}</section>
+		<section>${hh122("🥈 WHO CAN BE MADE A LIEUTENANT","Everyone of the crew below lieutenant. Ready = ★ level 3 and loyalty 55 to Bone 17. "+TXT129+" One click gives the set that needs a lieutenant most.")}${B}</section></div>${two}
+		<div class="r2-122 one129"><section>${hh122("🏚️ SETS THAT NEED A LIEUTENANT","A trap house with corner crews and nobody running it. PICK opens the seat picker for that house — everyone can be picked there.")}${D}</section></div></div></div>`;
+	return h;}
+function cmdPage129(){const C0=soCities122(),have=C0.filter(c=>soCmd122(c)),open=C0.filter(c=>!soCmd122(c)),m=G.ltm||{},t=k=>m[k]||{},C=cands129("cmd"),ready=C.filter(x=>x.rd).length,gold=C.filter(x=>x.gold).length,crews=(G.sc24||{}).crews||[];
+	const nCr=c=>{try{return crews.filter(x=>{const o=own37(x.trap);return o&&cityOfU128(o.dist)===c;}).length;}catch(e){return 0;}};
+	let h=head10("crew","Family & Crew","Set Commanders: each runs the street arm of one city — its crews, and the city's standing orders.");
+	h+=sum10([card10("🏅","Commanders",have.length+" / "+C0.length,have.length===C0.length?"ok":"bad"),card10("🏙️","Cities without one",open.length,open.length?"bad":"ok"),card10("🎖️","Lieutenants ready",ready,ready?"ok":""),card10("🔥","Ready and ambitious",gold,gold?"ok":""),card10("💊","Lines opened",t("street").acts||0),card10("✂️","Their cut "+ii(Math.round(LT_CUT*100)+"% of the money each commander handles [PROPOSED]."),money((t("street").cut||0)+(t("crews").cut||0)+(t("scout").cut||0)),"bad")]);
+	const A=have.length?`<div class="lg122">${have.map(c=>seat129("city",c,soCmd122(c),`🏅 Set Commander of ${esc(c)} · ${nCr(c)} crew${nCr(c)===1?"":"s"} · their cut +3%`,`data-scx122="${esc(c)}"`)).join("")}</div>`:`<p class="em122p">No Set Commander yet. Make one on the right from your lieutenants, or 🪑 pick anyone on a city below.</p>`;
+	const B=candBlock129("cmd",C,c=>{const own=ltCity129(c.n),w=open.includes(own)?own:open.slice().sort((a,b)=>nCr(b)-nCr(a))[0]||"";return [w||null,w];},"No lieutenant yet — a Set Commander comes from the lieutenants (Lieutenants, next tab). 🪑 on a city below seats anyone all the same.");
+	const D=open.length?`<div class="ad50 la122 cn129">${open.map(c=>soBox122("city",c)).join("")}</div>`:`<p class="ok122">✓ Every city we work in has its Set Commander.</p>`;
+	h+=`<div class="pg122 pg129 fill79" data-fill79="pg122"><div class="gz122"><div class="r2-122"><section>${hh122("🏅 THE SET COMMANDERS","A Set Commander runs every crew of his city (+3% cut) and the city's standing orders: 💊 Street opens a starter line at every trap house that has none, 👥 Crews puts idle people on the city's building crews on Mondays, 🔭 Scouting (Los Angeles) scouts the gang we know least about. Click a card or ⚙️ ORDERS: the city's settings, budgets and ON / OFF. ✕ makes him step down (it asks first). [PROPOSED numbers]",` <button class="btn ghost small ic82" data-rp122="1">📜 Reports${(G.ltlog||[]).length?" · "+G.ltlog.length:""}</button>`)}${A}</section>
+		<section>${hh122("🏅 WHO CAN BE MADE A COMMANDER","Your lieutenants. Ready = ★ level 4 and loyalty 65 to Bone 17. "+TXT129+" One click gives the city named on the card; he leaves his set, which then needs a new lieutenant.")}${B}</section></div>
+		<div class="r2-122 one129"><section>${hh122("🏙️ CITIES THAT NEED A COMMANDER","Every city where we own a building and nobody commands the street: its standing orders do not run. 🪑 opens the seat picker — everyone can be picked there. Click a box: the city's orders can already be set up.")}${D}</section></div></div></div>`;
+	return h;}
+function capoPage129(){const V=G.v43c,seats=(V.capo||[]).map((s,i)=>({s,i})),have=seats.filter(x=>capoOk43c(x.s.n)),R=regions107(),openR=R.filter(r=>!have.some(x=>x.s.c===r)),C=cands129("capo"),ready=C.filter(x=>x.rd).length,gold=C.filter(x=>x.gold).length,
+		req=(G.req20||[]).filter(q=>q.st==="open"),oldC=Object.keys(G.rl20||{}).filter(d=>{try{return capo(d);}catch(e){return 0;}}),cs=r=>{try{return cities43c().filter(c=>reg107(c)===r);}catch(e){return [];}},pct=Math.round(V43C.capoBoost*100),wash=new Set(soWhere122("wash").map(z=>z.w));
+	let h=head10("crew","Family & Crew","Capos: made men of La Cattedrale. Each looks after one state or country — every building of ours there earns more.");
+	h+=sum10([card10("🎩","Capos",have.length,"ok"),card10("🗺️","Open states",openR.length,openR.length?"bad":"ok"),card10("🩸","Made men ready",ready,ready?"ok":""),card10("🔥","Ready and ambitious",gold,gold?"ok":""),card10("🗳️","Requests waiting",req.length,req.length?"bad":"")]);
+	if(req.length)h+=`<h3>🗳️ Waiting for your word</h3><div class="rq20">${req.map(q=>`<div class="card"><b>${q.council?"🗳️ Council":RQ_KIND[q.k].ic} ${esc(RQ_KIND[q.k].n)}</b> <span class="small">📍 ${esc(dn16(q.d))} · until ${fmtDate(q.exp,1)}</span><p class="small">${esc(rqWhy(q))}</p><button class="buy g" data-rqm="${q.id}">${q.council?"OPEN THE MEETING":"DECIDE"}</button></div>`).join("")}</div>`;
+	const A=have.length?`<div class="lg122">${have.map(({s,i})=>{const c=cs(s.c);return seat129("state",s.c&&(wash.has(s.c)||R.includes(s.c))?s.c:"",s.n,`🎩 Capo ${esc(s.c||"— no state yet")}${s.d>0?" · since "+fmtDate(s.d,1):""} · ${c.length?esc(c.join(", ")):"no city of ours there yet"} · buildings +${pct}%`,`data-cx122="${i}"`);}).join("")}</div>`:`<p class="em122p">No capo yet. Make one on the right from your made men, or 🪑 pick anyone on a state below.</p>`;
+	const B=candBlock129("capo",C,()=>[openR[0]||"",openR[0]||""],"No made man is free — swear one in (La Cattedrale › Made Men). 🪑 on a state below seats anyone all the same: by your word he is sworn in at the seat.");
+	const D=openR.length?`<div class="ad50 la122 cn129">${openR.map(r=>soBox122("state",r)).join("")}</div>`:`<p class="ok122">✓ Every state we work in has its capo.</p>`;
+	h+=`<div class="pg122 pg129 fill79" data-fill79="pg122"><div class="gz122"><div class="r2-122"><section>${hh122("🎩 THE CAPOS","A capo looks after one state (abroad: one country). Every building of ours in its cities gives "+pct+"% more — output, take, revenue and yield — and he runs the state's 🧼 Laundering order: the dirty cash above the state's limit goes through the fronts in his state, he keeps "+Math.round(LT_CUT*100)+"%. Click a card or ⚙️ ORDERS: the limit and ON / OFF. ✕ makes him step down (it asks first). [PROPOSED numbers]",` <button class="btn ghost small ic82" data-rp122="1">📜 Reports${(G.ltlog||[]).length?" · "+G.ltlog.length:""}</button>`)}${A}</section>
+		<section>${hh122("🎩 WHO CAN BE MADE A CAPO","Your made men without a capo seat. Ready = a made man of ★ level 3. "+TXT129+" One click gives the open state named on the card.")}${B}</section></div>
+		<div class="r2-122 one129"><section>${hh122("🗺️ STATES THAT NEED A CAPO","Every state or country where we own a building and no capo looks after it: no +"+pct+"%, and its laundering order does not run. 🪑 opens the seat picker — everyone can be picked there; a man who is not made is sworn in at the seat, by your word. Click a box: the state's order can already be set up.")}${D}</section></div>`;
+	if(oldC.length)h+=`<section>${hh122("📍 DISTRICT CAPOS OF AN OLDER GAME","Before v122 a capo ran one district. Seats are by state now; these men keep their district until you free them.")}<div class="ad50 la122">${oldC.map(d=>`<div class="ac50"><b class="pn24" data-p24="${esc(capo(d))}">${esc(short22(capo(d)))}</b><small>📍 ${esc(dn16(d))}</small><button class="buy r" data-rx122="${esc(d)}">✕ FREE HIM</button></div>`).join("")}</div></section>`;
+	h+="</div></div>";return h;}
+/* the hand that seats */
+const ACT129={
+	lt:(n,oid)=>{const b=rung50(n,"b");if(!word129(n,"crew"))return;const w=pull129(n);if(w){toast(wait129(n,w));return;}
+		const X=rungNeed122(n,"b",3);if(X&&!X.rd129){v129Fix().word[n]={d:Math.floor(G.t),k:"b3"};log129(`👑 By your word: ${n} → 🥈 Lieutenant.`);}
+		const o=oid&&own37(oid);if(o&&!ltOf37(o))quiet13(()=>setLt37(o.id,n));else ACT43C.lt(n);if(rung50(n,"b")>b){book129(n,"b",3);celebrate("PROMOTED");}},
+	cmd:(n,city)=>{if(!city){toast("Every city has its Set Commander — ✕ one first, or 🪑 on a city.");return;}const b=rung50(n,"b");if(!word129(n,"crew"))return;const X=rungNeed122(n,"b",4),aw=away129(n);if(aw){toast(wait129(n,aw));return;}
+		/* he leaves his set: it needs a new lieutenant */
+		try{ltSets122().forEach(x=>{if(x.lt===n)quiet13(()=>setLt37(x.o.id,""));});const R=G.b17r22;if(R&&R.lt)R.lt=R.lt.map(x=>x===n?"":x);}catch(e){}
+		const w=pull129(n);if(w){toast(wait129(n,w));return;}
+		if(X&&!X.rd129){v129Fix().word[n]={d:Math.floor(G.t),k:"b4"};log129(`👑 By your word: ${n} → 🏅 Set Commander of ${city}.`);}
+		ACT43C.cmd(city,n);if(soCmd122(city)===n&&rung50(n,"b")>b){book129(n,"b",4);celebrate("PROMOTED");}},
+	capo:(n,R)=>{const c=rung50(n,"c"),X=rungNeed122(n,"c",2);if(!word129(n,"made"))return;if(X&&!X.rd129){v129Fix().word[n]={d:Math.floor(G.t),k:"c2"};log129(`👑 By your word: ${n} → 🎩 Capo${R?" "+R:""}.`);}
+		let j=R?G.v43c.capo.findIndex(s=>s.c===R):G.v43c.capo.findIndex(s=>!capoOk43c(s.n));if(j<0){if(R){G.v43c.capo.push({n:"",c:R,d:-1e4});j=G.v43c.capo.length-1;}else{ACT43C.addCapo();j=G.v43c.capo.length-1;}}
+		ACT43C.capo(j,n);try{capoClean122(G);}catch(e){}if(rung50(n,"c")>c)book129(n,"c",2);}};
+function do129(k,...a){if(MAPWIN){post(window.opener,{gg:"cmd",c:"act129",a:[k,...a]});toast("Sent to the main window.");return;}const f=ACT129[k];if(!f)return;const r=f(...a);try{SC37=null;}catch(e){}try{renderAll();}catch(e){}return r;}
+if(typeof CMDS!=="undefined")CMDS.act129=(k,...a)=>{const f=ACT129[k];if(f){f(...a);try{SC37=null;}catch(e){}renderAll();}};
+function bind129(kind){try{if(kind==="lt")ltBind122();else if(kind==="capo")capoBind122();else soBind122();}catch(e){console.warn("v129 bind",e);}
+	const re=()=>setTimeout(()=>{if(G.ui.tab==="crew")renderPage("crew");},0);
+	$$("#v-crew [data-mk129]").forEach(b=>b.onclick=e=>{e.stopPropagation();const a=b.dataset.mk129.split("|");do129(a[0],a[1],a[2]||"");re();});
+	$$("#v-crew .sc129 .x122").forEach(b=>b.addEventListener("click",e=>e.stopPropagation()));}
+extPage26("crew","Lieutenants",ltPage129,()=>bind129("lt"));
+extPage26("crew","Commanders",cmdPage129,()=>bind129("cmd"));
+extPage26("crew","Capos",capoPage129,()=>bind129("capo"));
+{const _f=FILL79.pg122;FILL79.pg122=function(p){const r=_f.apply(this,arguments);try{const m=p.querySelector(".mo122c");if(m&&m.textContent&&p.classList.contains("pg129"))m.textContent=m.textContent.replace("who are not ready yet","— 🪑 PICK on a place below lists everyone");}catch(e){}return r;};}
+TUTOR["crew|Lieutenants"]="The lieutenants of Bone 17. Left: who runs which set. Right: who can be made a lieutenant, three cards a row. "+TXT129+" Ready here means ★ level 3 and loyalty 55. Under it: the sets that have corner crews and nobody running them — 🪑 opens the seat picker with everyone. A lieutenant leads his crews and hustlers and nothing else: the standing orders are the capos' (Laundering, on Capos) and the Set Commanders' (Street, Crews, Scouting, on Commanders).";
+TUTOR["crew|Commanders"]="The Set Commanders of Bone 17. Left: who commands which city, with the city's standing orders on the card — Street (a starter line at every trap house that has none), Crews (idle people onto the building crews, Mondays) and, in Los Angeles, Scouting; click the card or ⚙️ ORDERS for that city's setting, budget and ON / OFF. Right: your lieutenants, three cards a row — a commander comes from them. "+TXT129+" Ready here means ★ level 4 and loyalty 65. A lieutenant made commander leaves his set. Under it: the cities with no commander, where nothing runs until 🪑 seats one. Each commander keeps 2% of the money he handles; his loyalty decides how many days he gets to it. [PROPOSED numbers]";
+TUTOR["crew|Capos"]="The capos of La Cattedrale. Left: who looks after which state (abroad: which country) — every building of ours in its cities earns 5% more, and the capo runs the state's 🧼 Laundering order (the dirty cash above the state's limit goes through the fronts in his state, he keeps 2% [PROPOSED]); click the card or ⚙️ ORDERS for the limit and ON / OFF. Right: your made men, three cards a row — a capo comes from them. "+TXT129+" Ready here means a made man of ★ level 3. Under it: the states with no capo — 🪑 opens the seat picker with everyone; a man who is not made is sworn in at the seat, by your word (no ceremony, so no gift of loyalty). Requests from the Council show above when one waits for your word.";
+TUTOR["main|My rule first"]="Golden rule 26: your word comes first, the game's rules after. Every seat and every rung can be given by hand — lieutenant, Set Commander, City Crown, capo, High Command, a branch's seats, the promotion window's rungs. The needs (★ level, loyalty, the blood oath) only colour the cards: green is ready, gold is ready and ambitious, a dashed card says what is missing and carries 👑 BY MY WORD. A man who is not made and takes a made man's seat is sworn in at the seat — no ceremony, no gift of loyalty. A man on another post leaves it. What still decides: the world itself (a man in hospital or in prison cannot come), money a thing costs, and how well the person then does the work — at their own level and loyalty. Children stay out of it, always.";
+/* ===== end v129 ===== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -40986,6 +41166,44 @@ body:has(#modal.on) #ms78,body:has(#modal.on) #path59{z-index:39}
 .l2c128{display:flex;flex-direction:column;gap:5px;padding:9px 11px}
 .l2c128 small{font-size:13px}
 /* end v128 css */
+/* v129: my rule first — the rank pages in one layout (gold = ready and ambitious, green = ready, dashed = not ready), three cards a row */
+.pg129 .r2-122{grid-template-columns:minmax(0,1fr) minmax(0,1.75fr)}
+.pg129 .r2-122.one129{grid-template-columns:minmax(0,1fr)}
+.pg129 .lg122{grid-template-columns:repeat(auto-fill,minmax(380px,1fr))}
+.pg129 .ad50.cn129{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pg129 .ad50.cut122.cn129{align-items:stretch}
+.kc129{flex-direction:row!important;align-items:center;gap:12px!important;padding:10px 12px!important;border-width:2px!important;border-radius:9px!important;min-width:0}
+.kc129 .pf122{flex:0 0 66px;width:66px;height:66px;border-radius:8px;overflow:hidden;border:1px solid #6b5527;display:block}
+.kc129 .pf122 svg{width:100%;height:100%;display:block}
+.kc129 .kb129{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.kc129 .kb129>b{font-size:17px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kc129 .kb129 small{font-size:13.5px}
+.kc129 .kb129 .buy{align-self:flex-start;margin-top:2px}
+.kc129.g{background:linear-gradient(135deg,#22361b,#18261a)!important;border-color:#7fae4c!important}
+.kc129.g .kb129>b{color:#cfeab0}
+.kc129.g .rd129{color:#a9dc7f!important;font-weight:700}
+.kc129.gd{background:linear-gradient(135deg,#5a4513,#33270b 70%)!important;border-color:#f0cf6a!important;box-shadow:0 0 0 1px #8a6a1e inset,0 0 14px rgba(240,207,106,.22)}
+.kc129.gd .kb129>b{color:#ffe9a6}
+.kc129.gd .rd129{color:#ffd978!important;font-weight:700}
+.kc129.gd .buy.g{background:linear-gradient(#f3d67c,#c79a2c);color:#231803;border-color:#8a6a1e}
+.kc129.n{border-style:dashed!important;border-color:#7a6a4a!important;background:var(--panel2)}
+.kc129.n .bad{color:#e0b9a2;font-size:13.5px}
+.kc129 .to129{color:var(--ink2)}
+.buy.w129{background:#2b2418;color:#f0d79a;border:1px solid #b08d3c}
+.buy.w129:hover{filter:brightness(1.25)}
+.lg129{font-size:14px;color:var(--ink2);margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lg129 .k{display:inline-block;width:18px;height:14px;border-radius:3px;border:2px solid #7a6a4a;margin-left:10px}
+.lg129 .k:first-child{margin-left:0}
+.lg129 .k.gd{background:#5a4513;border-color:#f0cf6a}
+.lg129 .k.g{background:#22361b;border-color:#7fae4c}
+.lg129 .k.n{border-style:dashed}
+.sc129{align-items:flex-start}
+.sc129 .or129{position:absolute;right:44px;top:6px}
+.sc129>div{padding-right:120px}
+.sc129 .sol122{font-size:14px}
+.pr50 .rg50 .buy.w129{white-space:nowrap}
+.ap25 .st25 .buy.w129{font-size:12.5px}
+/* end v129 css */
 </style>
 </body>
 </html>

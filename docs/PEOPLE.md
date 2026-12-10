@@ -1,6 +1,6 @@
 # People pools — what we have and how to make it automatic
 
-*Study for the owner, Session 62 (2026-12-09): "what are the types of people pools we have and any ideas to make this automatic (adding people to everything by rng from pools and sub pools (specific specialities / jobs) and their profiles)". Counts measured in a new game (seed of the test battery). Nothing is built yet; the ideas wait for the owner's go.*
+*Study for the owner, Session 62 (2026-12-09): "what are the types of people pools we have and any ideas to make this automatic (adding people to everything by rng from pools and sub pools (specific specialities / jobs) and their profiles)". Counts measured in a new game (seed of the test battery). When this was written nothing was built; **today all three parts of §7 are built** (v118, v118b, v125), with the job-seekers who stay and the 400-people engine (v128) and the names abroad and national offices (v129) on top — see §7 and `docs/GENERATION.md`.*
 
 ## 1. The pools today
 

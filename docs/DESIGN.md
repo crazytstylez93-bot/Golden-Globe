@@ -1154,10 +1154,10 @@ What the owner saw while playing, fixed in one version. Numbers are [PROPOSED] (
 - **Deals.** Running deals are listed in Trade Deals only (Your trade deals: OPEN and CANCEL, which asks first); the Deal Book and The Plug show what is on offer.
 - **Missions.** The MISSIONS chip stays behind the open window. After COLLECT, closing the receipt returns to the list while a reward still waits.
 - **The Organigram** shows one capo seat, Capo California; a new seat is made only with ＋ A new capo.
-- **The promotion window.** Every rung above the one a person holds shows its own needs and its own button: PROMOTE when they are met (straight to that rung), NOT YET with the reasons otherwise.
-- **Lieutenants.** On top the lieutenants (✕ steps one down, after a question) and who can be made one — green cards with MAKE LIEUTENANT, red cards with the reason (level, loyalty, busy). Below, the sets that need a lieutenant and the standing orders. **Standing orders fill themselves:** each takes the most loyal free made man; there is no picking and no alert.
+- **The promotion window.** Every rung above the one a person holds shows its own needs and its own button: PROMOTE when they are met (straight to that rung), 👑 BY MY WORD otherwise, with what is missing in its tip *(v129, golden rule 26 — was NOT YET)*.
+- **Lieutenants.** *(the layout is v129's now — see "The three rank pages" at the end of this file.)* On top the lieutenants (✕ steps one down, after a question) and who can be made one — green cards with MAKE LIEUTENANT, red cards with the reason (level, loyalty, busy). Below, the sets that need a lieutenant and the standing orders. **Standing orders fill themselves:** each takes the most loyal free made man; there is no picking and no alert.
 - **Standing orders (v122b, the owner: "instead of lieutenants … laundering for each state by a capo and for the rest for each city by the commander of that city", then "each should have a by state / city box … the bars per state / city … as pop up and also remove this from the lieutenant tab").** Nobody is picked for an order. 🧼 Laundering: the capo of a state washes the dirty cash above the limit through the fronts in his state. 💊 Street (a starter line at every trap house that has none) and 👥 Crews (idle people onto the building crews, Mondays): the Set Commander of a city, at the buildings of his city. 🔭 Scouting (Mondays): the Set Commander of Los Angeles — gang intel exists for its districts only. **Where:** Family & Crew › La Cattedrale › Capos shows 🧼 LAUNDERING BY STATE with one box a state; Family & Crew › Bone 17 › **Commanders** (new tab, right of the Bone 17 Tree) shows one box a city. A box says who runs it, what he has there and one line an order (running · waiting · off); green = someone runs it, red = nobody (🪑 SEAT A CAPO / SET COMMANDER on the box opens the one seat picker). A click on a box opens its popup: the order bars of that state / city only — setting (the limit to keep, the product), the budget a month, this month, ON / OFF — so every state and city has its own. A place where nothing was set uses the old game-wide values. Each man keeps 2% of the money he handles and his loyalty decides how many days he gets to it (.55 + loyalty × .0045, at most 1) [PROPOSED, the v13 numbers]. Capos and commanders are never put on a corner or a crew by an order. Lieutenants only lead their crews and hustlers: the Lieutenants tab has no orders and sits in Bone 17, right of Commanders (Bone 17 Tree · Commanders · Lieutenants · Street Crews). Old saves: a picked man is freed, the settings stay.
-- **Capos.** On top the capos; below, the open states with the three best made men as one-click buttons (the picker behind "others…"). The districts table is gone; a district capo of an older game is listed with FREE HIM.
+- **Capos.** *(the layout is v129's now.)* On top the capos; below, the open states with the three best made men as one-click buttons (the picker behind "others…"). The districts table is gone; a district capo of an older game is listed with FREE HIM.
 - **Experience.** People learn by doing. A seat trains its skills every month (60 points shared over the seat's skills: a hustler charisma, negotiation, intimidation; a runner driving; a guard shooting and strength …; an idle person half). A heist, a raid, a breakout or a contract adds 15 · 25 · 40 · 60 points by size to the skill of the place a man held (half when it failed); a contract 20; an old mission 20. A level costs 40 points × the skill's level. **Potential** is how many levels experience can add to a skill: one, two or three, fixed per person and skill by the seed, shown as stars. **Mentors** work by themselves: the city's Set Commander teaches his lieutenants, the best capo teaches the made men — +50% on every skill where the mentor is better. The person page shows a gold line under each skill, the stars, and the count in the tip ("20 / 40 to Charisma 2 … this month +23 from the seat, +11 taught by …, about 1 month"); the header says "📈 83 xp a month · 🎓 mentor".
 - **Alerts after v122:** a debt's GO opens Finances › The Plug › Trade Deals (the ledger cards with PAY live there); a promise's GO lights the next rung's PROMOTE; the "no line" alert brings its flow line into view before it lights the empty corner.
 
@@ -1398,3 +1398,32 @@ Links: I-95 to Philadelphia, I-80 to Cleveland, I-87 to Montreal; sister city Mi
 **About 400 people for a state.** A state with its own page of names is filled by itself: about 150 officials (state seats and more city seats), 120 recruits and job-seekers, 50 professionals, 40 specialists, 40 lawyers [PROPOSED]. Florida holds about 450, Michigan 412, New York about 470. The new officials are written with a middle initial. Nobody who existed is renamed.
 
 **An estate in a painted city.** An estate bought in a city before it had districts keeps its file: it now stands in the city's first district.
+
+## v129 — my rule first, the three rank pages, names abroad (Session 70)
+
+**My rule first (golden rule 26).** The Don can put anyone on any seat and any rung at any time. A need (★ level, loyalty, the blood oath, a rung in between, the job someone was hired for) never blocks a click made by hand; it only colours the card and words the button.
+
+| Card | Means | Button |
+|---|---|---|
+| Gold | ready and ambitious (🔥, ambition 3 or more) | MAKE LIEUTENANT / COMMANDER / CAPO |
+| Green | ready | the same |
+| Dashed | not ready yet — the card says what is missing | 👑 BY MY WORD |
+
+- A man who is not made and takes a made man's seat (capo, High Command) is sworn in at the seat: no ceremony, no $10,000, no +20 loyalty. Someone not of the crew joins first. A man on a building crew, a corner, a guard post or a front job leaves it.
+- A seat given by word carries no extra penalty [PROPOSED]: the person does the work at their own level and loyalty.
+- **What still decides:** a child never (Family Firewall); a person in hospital, in prison or held waits ("the seat waits until he is back"); an outsider's own will to join; money; a seat that does not exist (a holding not founded, a city not open).
+- The same in the promotion window (every rung: PROMOTE or 👑 BY MY WORD), the appoint window (no 🔒), the Wall, the Organigram's menus and every seat picker.
+
+**The three rank pages** (Family & Crew › Bone 17 › Lieutenants · Commanders, La Cattedrale › Capos) read the same:
+
+| Part | Lieutenants | Commanders | Capos |
+|---|---|---|---|
+| Left — who holds the seat | a card a lieutenant with his set; ✕ asks first | a card a commander with his city's standing orders (Street, Crews, in Los Angeles Scouting); ⚙️ ORDERS | a card a capo with his state's 🧼 Laundering order; ⚙️ ORDERS |
+| Right — who can be given it, three cards a row, gold → green → dashed | everyone of the crew below lieutenant; ready = ★ 3 and loyalty 55 | **the lieutenants**; ready = ★ 4 and loyalty 65; he leaves his set | **the made men** without a capo seat; ready = a made man of ★ 3 |
+| Below — the places that need one | sets with corner crews and no lieutenant (🪑) · one lieutenant, two towns (v128) | cities with no commander: the red box with its orders and 🪑 | states (abroad: countries) with no capo: the red box and 🪑 |
+
+Cards that do not fit hide behind "＋ N more"; the seat picker (🪑) always offers everyone.
+
+**Names abroad.** Each language or country has its own late page of names (15 pages, 855 surnames that stand nowhere else in the file; six countries add their own surnames 35% of the time [PROPOSED]). A job-seeker abroad never carries a middle initial any more. The people who already lived abroad keep their names.
+
+**National offices.** Every country holds 17 national seats in 15 kinds of office: the ministers (interior, justice, finance), the national police chief and two police commanders, the prosecutor general, a high court judge, the port, border, coast guard, tax, airport and customs chiefs, two members of parliament and the Interpol liaison. The twelve new ones are 44–65 years old and are named last, from their country's page.

@@ -1,25 +1,27 @@
-# The painted cities — plan, audit and city links (Session 65; v121 built in Session 66)
+# The painted cities — plan, audit and city links (Session 65; all of it built by v128, Session 69)
 
 The owner's request (Session 65): "give me a handover text and what to check at the new chat and also the list of cities that we will do, make they are fully functional, filled and have everything linked correctly. Check the file for links to already existing cities and people and also give me ideas to link cities to each other by reputation and of course things you find out yourself, but these should be mostly background mechanics that go automatically, some always even when not unlocked, others only when unlocked. So we can make those rules in the map generation also (so you will need to make links to existing maps also)."
 
-Numbers in this file are **[PROPOSED]** until the owner says go.
+Numbers in this file are **[PROPOSED]**: they are built as written (v121–v128) and wait for the owner's judgement after playing.
 
 ---
 
-## 1. Handover — paste this into the new chat
+## 1. Handover
 
-> **Golden Globe — handover (Session 66 → 67).** Work branch `claude/adoring-mendel-8fcyas` (not merged; `main` = v118b). Built: **v120 painted district cities** (San Diego and Fresno, golden rule 24, `tools/tests/city.js`) and **v121 the city links** — tiers 0 and 1 of §5 on every city: roads and sister cities, the echo of a name, the state's word, real local outfits in San Diego and Fresno (85 organisations with trees), the clubs' mother chapters, sister chapters that remember, news, prices along the roads, heat on cargo lanes, family across the map, letters of introduction, the sister's free first step, the city page's 🔗 Links tab.
-> **All eight posters are built:** San Diego and Fresno (v120), San Bernardino (v124), Santa Ana and San Jose (v126), **Miami, Detroit and New York City (v127, 2026-12-10)**. `docs/reference/cities/` is empty. Next is **Session C** (§6): the nine ⏳ Coming links, about ten more job-seekers in every city who stay, and the 400-people engine. Golden rule 25 applies to every new place: nobody is renamed, `HUBS` is never appended, a new state brings its own page of the late name book (`LATE127`).
-> Read first: `GOLDEN_RULES.md` (rules 18, 19, 22, 23, 24), `HANDOVER.md`, `docs/CITY_PLAN.md`, `docs/GENERATION.md` §C.
+> **The text to paste into a new chat is in `HANDOVER.md` › "Text for the new chat"** (rewritten every session). The block that stood here was Session 66's and is out of date.
+>
+> **State (2026-12-10, Session 70, v129 — merged into `main`):** all eight posters are built — San Diego and Fresno (v120), San Bernardino (v124), Santa Ana and San Jose (v126), Miami, Detroit and New York City (v127). Sessions A, B and C of §6 are done: the nine links, ten job-seekers who stay in every city and the 400-people engine (v128). v129 added a late page of names per language abroad and fifteen kinds of national office in every country. `docs/reference/cities/` is empty: a new poster goes there first.
+> Golden rule 25 applies to every new place: nobody is renamed, `HUBS` is never appended, a new state brings its own page of the late name book (`LATE127`).
+> Read first: `GOLDEN_RULES.md` (rules 18, 19, 22–26), `HANDOVER.md`, this file, `docs/GENERATION.md`.
 
 ## 2. What to check at the start of the new chat
 
 1. The opening reminder (golden rule 18): *"Shall we open a new place? We use the opening template. For a city: with districts or without districts?"*
-2. `git status` is clean on `claude/adoring-mendel-8fcyas`, and the last commit is Session 68's (v127).
+2. `git status` is clean on `claude/adoring-mendel-8fcyas`, and the last commit is Session 70's (v129).
 3. Green before anything is touched (run from `tools/tests` after `mkdir -p shots`):
    - `node city.js` — 70 passed for each of the eight painted cities (also `H=1294`; `CITY=<name>` for one);
    - `node place.js` — gaps 0;
-   - `node v120.js` — 41 / 41, `node v121.js` — 99 / 99, `node v126.js` — 62 / 62, `node v127.js` — 111 / 111 (all also with `H=1294`).
+   - `node v120.js` — 41 / 41, `node v121.js` — 99 / 99, `node v126.js` — 62 / 62, `node v127.js` — 111 / 111 (all also with `H=1294`); `node v128.js` — 69 / 69 and `node v129.js` — 55 / 55.
 4. For a new painted city: the owner's poster (1122 × 1402) goes into `docs/reference/cities/` first.
 5. Ask the owner only what the city needs (its districts, if the poster is unclear).
 6. At the end, follow golden rule 22: every promise checked line by line in the report.
