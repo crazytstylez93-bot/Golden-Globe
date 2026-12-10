@@ -114,20 +114,20 @@ Most of these are **background mechanics that run by themselves**. They come in 
    - Detroit ↔ Chicago (I-94), and Detroit ↔ Windsor (the border). *(As built: Windsor is not a city on the map; Detroit's border road is the Ambassador Bridge towards Toronto.)*
    - Finishing the city story in one city gives the sister city's first step for free.
 
-### Tier 2 — OPEN (we own a building there)
+### Tier 2 — OPEN (we own a building there) ✅ built in v128 (Session 69)
 
-10. **A road learns.** Every run between two of our cities makes the next one a little cheaper and safer: [PROPOSED] −1 % risk a run, at most −15 %, forgotten after 60 days without a run. *Hook: `ship31`, `arrive80`, `chance80`.*
-11. **One lieutenant, two towns.** A lieutenant may cover trap houses in two of our cities within [PROPOSED] 150 km (Fresno and San Jose, San Bernardino and Santa Ana). *Hook: `ltNeed43c`.*
-12. **The washing city.** A city whose focus is wash (San Jose, Miami, Santa Ana) launders dirty money from all our cities in its state at its own rate. *Hook: `launderCap`, `focus119`.*
-13. **Officials talk.** An official on the payroll in one city makes the same role in the state's other cities [PROPOSED] 10 % cheaper: the union, the DA's office and the port authority know each other. *Hook: `bprice`, the `SR90` roles.*
-14. **The cartel hears.** Opening a city in a cartel's region brings its rival's arrival sooner in the neighbouring cities. *Hook: `arDaily97`.*
+10. **A road learns.** Every run between two of our cities makes the next one a little cheaper and safer: [PROPOSED] −1 % risk a run, at most −15 %, forgotten after 60 days without a run. *Hook: `ship31`, `arrive80`, `chance80`.* *(As built: on the loads from Los Angeles to a city — 1 % fewer stops and 2 % off the truck fee a run, at most 15 % / 30 %; `road128`, `learn128`.)*
+11. **One lieutenant, two towns.** A lieutenant may cover trap houses in two of our cities within [PROPOSED] 150 km (Fresno and San Jose, San Bernardino and Santa Ana). *Hook: `ltNeed43c`.* *(As built: 200 km, so that Fresno – San Jose (198 km) and Los Angeles – San Diego (179 km) are inside; two sets in two towns, never more; a block on the Lieutenants page — `lt2Ok128`, `ltBlock128`.)*
+12. **The washing city.** A city whose focus is wash (San Jose, Miami, Santa Ana) launders dirty money from all our cities in its state at its own rate. *Hook: `launderCap`, `focus119`.* *(As built: fronts in a place whose focus is washing launder 10 % more for every other city of ours in the state, at most 30 % — `wash128`.)*
+13. **Officials talk.** An official on the payroll in one city makes the same role in the state's other cities [PROPOSED] 10 % cheaper: the union, the DA's office and the port authority know each other. *Hook: `bprice`, the `SR90` roles.* *(As built: city and district seats; abroad the country counts as the state — `talk128`.)*
+14. **The cartel hears.** Opening a city in a cartel's region brings its rival's arrival sooner in the neighbouring cities. *Hook: `arDaily97`.* *(As built: 20 days sooner in the cities one road away, once a city — `hear128`.)*
 
-### Tier 3 — TAKEN (a City Crown)
+### Tier 3 — TAKEN (a City Crown) ✅ built in v128 (Session 69)
 
-15. **The crown's shadow.** A taken city adds [PROPOSED] +3 name a month to every city within 200 km, and their gangs start warmer.
-16. **Tribute upward.** A taken city pays a cut to the capo of its region (v107). Three taken cities in one state make a **State Crown** (a new seat, +5 % in that state).
-17. **Refuge.** A taken city is a safe place for a man on the run from another: the chase's "hide" can send him there, and his heat stays behind. *Hook: `chase92`.*
-18. **Snitch chains (the dark side).** A rat in one city can name our buildings in its sister city. *Hook: `ratSrc42`.*
+15. **The crown's shadow.** A taken city adds [PROPOSED] +3 name a month to every city within 200 km, and their gangs start warmer. *(As built: +9 on the echo of our Underworld name — the echo moves a third of the way a month; "gangs start warmer" is not built: the echo already warms first contact — `shadow128`.)*
+16. **Tribute upward.** A taken city pays a cut to the capo of its region (v107). Three taken cities in one state make a **State Crown** (a new seat, +5 % in that state). *(As built: $4,000 a building a month, paid only where the region has a capo, who gains loyalty; the State Crown is a title on that capo, not a new seat — `tribute128`, `stCrown128`.)*
+17. **Refuge.** A taken city is a safe place for a man on the run from another: the chase's "hide" can send him there, and his heat stays behind. *Hook: `chase92`.* *(As built: a HIDE move, +12 %; "his heat stays behind" is not built — the chase has no heat a man carries.)*
+18. **Snitch chains (the dark side).** A rat in one city can name our buildings in its sister city. *Hook: `ratSrc42`.* *(As built: once a rat, 25 %: heat +8 at one building of ours in the sister city, an alert and a headline — `rats128`.)*
 
 ### The rule for map generation (golden rule 24, step 9)
 
@@ -155,7 +155,7 @@ Every new map — a painted city, an open city or a whole state — links to the
 
 Each city is rows only (golden rule 24, step 9): its `PC120` row and zones, `ST120`, `FOCD119`, and its `ROAD121` / `SIS121` / `OUT121` / `GEN121` / `HOMEF121` / `HOME121` rows; `place.js` and `city.js` must pass for it at both heights. **And golden rule 25:** its people come from the late name book, and the old-game comparison must show nobody renamed. What Session A taught: a poster whose highways or river run off the picture needs `"frame": true` in `tools/measure_city.py`; none of the three is in the frozen hub table's way (all three are hubs already). **What Session B taught:** a new state needs its own page of the late name book (`LATE127`) before its city is painted; an outfit of a new culture needs a new name-pool key, never an old one; a city no recruit names needs a `KIN127` row; 35 districts fit one map.
 
-**Session C — the links and the people (next):**
+**Session C — the links and the people ✅ built in v128 (Session 69):** the nine links stand under their rungs (`SOON123` is empty); every city has ten job-seekers who stay; Florida (about 450), Michigan (412) and New York (about 470) are filled by the engine, and `place.js` counts them. **What a next session may take:** a new painted city (the owner's poster first), a new state (its page in `LATE127` — the engine then fills it by itself), or the first new country (its page; widen `CTR128`). The plan as it was written:
 1. **The nine ⏳ Coming links** on the city-links ladder (§5, tiers 2 and 3: five under "A building here", four under "The crown"); each one leaves `SOON123` when it is built.
 2. **About ten more people looking for work in every city, who stay there** (golden rule 25.2): besides v125's three a month. HIRE on the city page in any open city; in the seat picker only where we hold a building.
 3. **The 400-people engine** (golden rule 25.1): one function that fills a new state or country with about 400 recruitable people — officials (the whole bribable section), recruits and job-seekers, professionals, specialists, lawyers — from the late name book, with `place.js` counting them. The split and today's numbers are in `docs/GENERATION.md` › People of a new place.

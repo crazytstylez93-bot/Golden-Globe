@@ -39,10 +39,10 @@ if(!r.skip){const nm=r.n;await days(40);r=await p.evaluate(n=>({back:!G.v125.mv[
 console.log("looking for work");
 /* a job-seeker lands on The List half the months: run on until one has (a seed can stay dry for three months) */
 for(let i=0;i<8;i++){if(await p.evaluate(()=>G.v99.ls.some(c=>/looking for work/.test(c.how||""))))break;await days(30);}
-r=await p.evaluate(()=>{const L=cityRecs125("Los Angeles"),L2=cityRecs125("Los Angeles"),R=reg118(),c=L[0];return {n:L.length,same:L===L2||JSON.stringify(L)===JSON.stringify(L2),ppl:L.every(c=>{const x=R.ix.get(c.n);return x&&x.city==="Los Angeles"&&["wf","loc","nc"].includes(x.src);}),
+r=await p.evaluate(()=>{const L=cityRecs125("Los Angeles"),L2=cityRecs125("Los Angeles"),R=reg118(),c=L[0];return {n:L.filter(c=>!c.stay128).length,stay:L.filter(c=>c.stay128).length,same:L===L2||JSON.stringify(L)===JSON.stringify(L2),ppl:L.every(c=>{const x=R.ix.get(c.n);return x&&x.city==="Los Angeles"&&["wf","loc","nc","stay"].includes(x.src);}),
 	nums:L.every(c=>c.fee>0&&c.wage>0&&c.st.length===5&&c.roles.length&&FOCBY99[c.f]),home:L.every(c=>!!findPlace(c.home)),ls:G.v99.ls.filter(c=>/looking for work/.test(c.how||"")).length,al:(G.alerts||[]).filter(a=>/is looking for work/.test(a.title||"")).length+G.v125.log.length,
 	c:c&&{id:c.id,n:c.n,g:gender53(c.n),a:age44(c.n),fee:c.fee}};});
-T(r.n===3&&r.same&&r.ppl,"three people of Los Angeles look for work this month, real people of the city");T(r.nums&&r.home,"each has a fee, a wage, stats, a role and a home district");T(r.ls>=1,"one put a name on The List ("+r.ls+")");
+T(r.n===3&&r.stay>=10&&r.same&&r.ppl,"three people of Los Angeles look for work this month, real people of the city (and since v128 "+r.stay+" who stay)");T(r.nums&&r.home,"each has a fee, a wage, stats, a role and a home district");T(r.ls>=1,"one put a name on The List ("+r.ls+")");
 const c0=r.c;
 r=await p.evaluate(id=>{const c=findRec125(id),m0=clean()+G.dirty,ok=hire125(c,{quiet:1});return {ok,crew:G.crew.includes(c.n),paid:m0-(clean()+G.dirty),g:gender53(c.n),a:age44(c.n),src:(rg118(c.n)||{}).src,again:cityRecs125("Los Angeles").some(x=>x.n===c.n),home:(G.recruits[c.n]||{}).home};},c0.id);
 T(r.ok&&r.crew&&r.paid===c0.fee,"hired: in the crew, the fee paid ("+r.paid+")");T(r.g===c0.g&&r.a===c0.a,"the same gender and age after the hire ("+r.g+", "+r.a+")");T(!r.again,"and no longer offered");
@@ -54,7 +54,7 @@ await p.screenshot({path:'shots/v125_city_people_'+H+'.png'});
 r=await p.evaluate(()=>{const b=document.querySelector('#modal [data-hr125]'),id=b.dataset.hr125,c=findRec125(id);b.click();return {crew:G.crew.includes(c.n),gone:!document.querySelector('#modal [data-hr125="'+id+'"]')};});
 T(r.crew&&r.gone,"HIRE on the city page hires");await shut();
 r=await p.evaluate(()=>{hubOpen23&&0;const C=[...cities90().keys()].find(n=>n!=="Los Angeles"&&cityRecs125(n).length>=2&&city90(n).kind==="open");const u=city90(C).units[0];G.own.push({id:"t125b",spec:"trap",dist:u,ready:0,size:"S"});cityRecs125.c=null;
-	const P=recPool98({id:"x",role:"corner"}),mine=P.filter(x=>x.l125);G.own=G.own.filter(o=>o.id!=="t125b");return {C,n:mine.length,city:mine.every(x=>x.c.city===C)};});
+	const P=recPool98({id:"x",role:"corner"}),mine=P.filter(x=>x.l125);G.own=G.own.filter(o=>o.id!=="t125b");const there=mine.filter(x=>x.c.city===C);return {C,n:there.length,city:there.length>0&&mine.every(x=>x.c.city===C||x.c.city==="Los Angeles")};/* v128: the Los Angeles stayers are in the picker too */});
 T(r.n>=1&&r.city,"a building in "+r.C+" puts its job-seekers in the seat picker's Recruits ("+r.n+")");
 
 console.log("strangers become contacts");

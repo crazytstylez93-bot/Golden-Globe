@@ -29,8 +29,8 @@ T(/Gives:/.test(r.gives)&&/sister city Los Angeles/.test(r.gives)&&/local outfit
 T(r.btn[1]==="❓ HOW"&&!r.btn[2]&&!r.btn[3],"one ❓ HOW, on the next rung only");T(/First contact comes first/.test(r.lock[2])&&/Conquest 0 \/ 5/.test(r.lock[3]),"the later rungs say what they wait for");
 T(/Echo of our name/.test(r.rt[0])&&/👯 Los Angeles/.test(r.rt[0])&&/Logan Heights/.test(r.rt[0])&&/Tijuana/.test(r.rt[0])&&/state's word/.test(r.rt[0]),"rung 1 holds the echo, the state's word, the roads and the local outfits");
 T(/First contact/.test(r.rt[1])&&/→/.test(r.rt[1])&&/Letters of introduction/.test(r.rt[1])&&/cartel starts warmer/.test(r.rt[1])&&/Its people start/.test(r.rt[1]),"rung 2 holds first contact before and after, the letters, the cartel and the people");
-T(/cargo lanes/.test(r.rt[2])&&/Heat follows the cargo/.test(r.rt[2])&&/Flooding the street/.test(r.rt[2])&&r.soon[2]===5,"rung 3 holds the cargo links and five ⏳ coming ones");
-T(/City Crown/.test(r.rt[3])&&/sister's gift/.test(r.rt[3])&&/headline/.test(r.rt[3])&&r.soon[3]===4,"rung 4 holds the crown, the headline, the sister's gift and four ⏳ coming ones");
+T(/cargo lanes/.test(r.rt[2])&&/Heat follows the cargo/.test(r.rt[2])&&/Flooding the street/.test(r.rt[2])&&r.soon[2]===0&&/A road learns/.test(r.rt[2])&&/The cartel hears/.test(r.rt[2]),"rung 3 holds the cargo links and the five links built in v128 (nothing ⏳ coming)");
+T(/City Crown/.test(r.rt[3])&&/sister's gift/.test(r.rt[3])&&/headline/.test(r.rt[3])&&r.soon[3]===0&&/Tribute upward/.test(r.rt[3])&&/Snitch chains/.test(r.rt[3]),"rung 4 holds the crown, the headline, the sister's gift and the four links built in v128 (nothing ⏳ coming)");
 T(r.fit&&r.in&&!r.sc&&!r.over,"one view, nothing cut, no scrolling");T(!r.bad&&!r.small,"no undefined, nothing too small");T(r.hw===0,"the game's automatic HOW adds no second button ("+r.hw+")");T(r.tips>=14,"every link explains itself on hover ("+r.tips+" tips)");
 await p.screenshot({path:'shots/v123_san_diego_locked_'+H+'.png'});
 

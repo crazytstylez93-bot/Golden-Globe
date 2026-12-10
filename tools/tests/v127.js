@@ -14,7 +14,7 @@ const CITIES=[["Miami",14,"mia_downtown","oc_miami","Florida","miami"],["Detroit
 console.log("the hub table is untouched");
 r=await p.evaluate(()=>({len:HUBS.length,pc:Object.keys(PC120),zones:pcZones120().length,orgs:orgs34().size,trees:Object.keys(trees118b().o).length,out:OUT121.length}));
 T(r.len===21,"HUBS still has its 21 rows");T(r.pc.length===8&&r.pc.slice(-3).join()==="Miami,Detroit,New York City","eight painted cities: "+r.pc.join(", "));
-T(r.zones===144,"144 painted districts in all ("+r.zones+")");T(r.orgs===120&&r.trees===120,"120 organisations and 120 trees ("+r.orgs+", "+r.trees+")");
+T(r.zones===144,"144 painted districts in all ("+r.zones+")");T(r.orgs===122&&r.trees===122,"122 organisations and 122 trees — v127's 120 and v128's two ("+r.orgs+", "+r.trees+")");
 
 for(const [C,NZ,first,pl,ST,img] of CITIES){
 	console.log(C+" is painted");
@@ -68,14 +68,14 @@ r=await p.evaluate(()=>{const o={};const last=n=>String(n).split(" ").slice(-1)[
 	o.mix=Object.values(LATE127).every(S=>Math.abs(S.mix.reduce((a,x)=>a+x[1],0)-1)<1e-9&&S.mix.every(([k])=>S[k]&&S[k].m.length>=8&&S[k].f.length>=8&&S[k].l.length>=12));
 	const by={Florida:/^p90_d_mia_/,Michigan:/^p90_d_det_/,"New York":/^p90_d_nyc_/};o.n={};o.book=true;o.uniq=true;const late=[];
 	Object.keys(by).forEach(st=>{const L=W2.bribes.filter(b=>by[st].test(b.id));late.push(...L);o.n[st]=L.length;if(!L.every(b=>PG[st].has(last(b.n))))o.book=false;});o.uniq=new Set(late.map(b=>b.n)).size===late.length;
-	o.oldClean=W2.bribes.filter(b=>!late.includes(b)).every(b=>!ALL.has(last(b.n)));
+	o.oldClean=W2.bribes.filter(b=>!late.includes(b)&&!b.x128).every(b=>!ALL.has(last(b.n)));
 	const bg=[];Object.values(LATE127).forEach(S=>S.mix.forEach(([k])=>{const P=S[k];["m","f"].forEach(g=>P[g].forEach(n=>{if(gender53(n+" "+P.l[0])!==g)bg.push(n);}));}));o.bg=bg;
 	o.eth=late.every(b=>["latino","white","asian","black","ital","slav"].includes(eth75(b.n)));o.ethMix=[...new Set(late.map(b=>eth75(b.n)))].sort().join(",");
 	const mine={"Miami":"Florida","Detroit":"Michigan","New York City":"New York"};o.loc={};o.locOk=true;
 	Object.keys(mine).forEach(c=>{const x=locals91(c).filter(q=>q.x118),nw=x.filter(q=>PG[mine[c]].has(last(q.n)));o.loc[c]=nw.length+" new, "+(x.length-nw.length)+" earlier";if(nw.length<5)o.locOk=false;if(x.some(q=>ALL.has(last(q.n))&&!PG[mine[c]].has(last(q.n))))o.locOk=false;});
 	const others=[];cities90().forEach((C,c)=>{if(mine[c])return;if(locals91(c).some(q=>ALL.has(last(q.n))))others.push(c);});o.others=others;
 	o.ca=W2.bribes.filter(b=>/^p90_d_(sa|sj)_/.test(b.id)).every(b=>CA.has(last(b.n)));
-	o.pro=allPros41().some(q=>ALL.has(last(q.n)))||lawyers42().some(q=>ALL.has(last(q.n)))||sp46().some(q=>ALL.has(last(q.n)));
+	const o128=q=>!/^(p|sp|lw)128_/.test(q.id||"");/* v128: the engine's people come from their state's page on purpose */o.pro=allPros41().filter(o128).some(q=>ALL.has(last(q.n)))||lawyers42().filter(o128).some(q=>ALL.has(last(q.n)))||sp46().filter(o128).some(q=>ALL.has(last(q.n)));
 	const NEW=new Set(OUT121.filter(O=>["Miami","Detroit","New York City"].includes(O.city)&&!O.old).map(O=>O.id));const T=trees118b();let tl=0,nn=0;const used=new Set();let clash=0;
 	Object.keys(T.o).forEach(id=>{const B=T.o[id];B.ppl.forEach((P,i)=>{let n="";try{n=name118b(B,i);}catch(e){}if(!n)return;if(ALL.has(last(n))||CA.has(last(n)))tl++;});});o.treeLate=tl;
 	o.keys=[...orgs34().keys()];o.cul=["x121_zoe","x121_chaldean","x121_bath","x121_potato","x121_ghost","x121_rudaj","x121_westies","x121_corp"].map(id=>{const B=T.o[id];const e=[...new Set(B.ppl.filter(q=>q&&!q.pid).map(q=>q.e))].join("+");return id.slice(5)+":"+e;});
@@ -83,11 +83,11 @@ r=await p.evaluate(()=>{const o={};const last=n=>String(n).split(" ").slice(-1)[
 	o.order=fillOrder126().filter(x=>x[2]).map(x=>x[0]+(x[3]?"+":""));return o;});
 T(r.dup===0,"no surname stands on two pages, nor in California's ("+r.sizes+")");T(r.mix,"every page's mix adds up to 1 and every group has names enough");
 T(r.n.Florida===42&&r.n.Michigan===54&&r.n["New York"]===105,"201 new district officials: Florida "+r.n.Florida+", Michigan "+r.n.Michigan+", New York "+r.n["New York"]);
-T(r.book&&r.uniq,"each carries a surname from its own state's page, and no name twice");T(r.oldClean,"no older official has one");T(r.ca,"Santa Ana's and San Jose's officials keep California's page");
+T(r.book&&r.uniq,"each carries a surname from its own state's page, and no name twice");T(r.oldClean,"no older official has one (v128's engine seats aside)");T(r.ca,"Santa Ana's and San Jose's officials keep California's page");
 T(!r.bg.length,"every first name of the pages reads as its gender"+(r.bg.length?": "+r.bg.join(","):""));T(r.eth,"the faces get their colour from the surname ("+r.ethMix+")");
 T(r.locOk,"the district people come from their state's page — "+Object.entries(r.loc).map(x=>x[0]+": "+x[1]).join(" · "));
-T(!r.others.length,"no other city has one of these names"+(r.others.length?": "+r.others.slice(0,4).join(","):""));T(!r.pro,"no professional, lawyer or specialist has one");T(r.treeLate===0,"no tree has one (the outfits have their own pools)");
-{const i=r.keys.indexOf("x121_spv"),tail=r.keys.slice(i+1);T(i>0&&tail.length===20&&tail[0]==="x121_zoe"&&tail[19]==="x121_westies"&&tail.every(k=>/^x121_/.test(k)),"the twenty new outfits stand at the end of the list, after San Jose's");}
+T(!r.others.length,"no other city has one of these names"+(r.others.length?": "+r.others.slice(0,4).join(","):""));T(!r.pro,"no older professional, lawyer or specialist has one (v128's engine people aside)");T(r.treeLate===0,"no tree has one (the outfits have their own pools)");
+{const i=r.keys.indexOf("x121_spv"),tail=r.keys.slice(i+1,i+21);T(i>0&&tail.length===20&&tail[0]==="x121_zoe"&&tail[19]==="x121_westies"&&tail.every(k=>/^x121_/.test(k)),"the twenty new outfits stand at the end of the list, after San Jose's");}
 T(r.cul.join(" ")==="zoe:black chaldean:latino bath:ital potato:slav ghost:asian rudaj:white westies:white corp:latino","the outfits' people look like their own: "+r.cul.join(" "));
 T(r.order.join(" · ").indexOf("Miami")>=0&&r.order.length===5,"the five late cities keep their turn in the fill: "+r.order.join(" · "));
 r=await p.evaluate(()=>{const snap=()=>JSON.stringify([W2.bribes.map(b=>b.n),[...cities90().keys()].map(c=>locals91(c).map(x=>x.n))]);const a=snap();WF118=null;const b=snap();return a===b;});

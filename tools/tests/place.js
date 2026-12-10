@@ -45,9 +45,14 @@ const r=await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)
 	try{const q=CQ29.find(z=>z.c==="Chicago"),id=districtsOf("Chicago")[0],n0=(G.own||[]).length;quiet13(()=>buyBuilding("apt",id));const o=(G.own||[])[n0];if(!o)gaps.push("Chicago: a safe house cannot be bought");else{o.ready=0;try{cqIx89.c=null;}catch(e){}if(!cqSteps29(q)[2][2])gaps.push("Chicago: the house step does not see the safe house");}}catch(e){gaps.push("buy: "+e.message);}
 	const R2=[];try{(typeof REGIONS!=="undefined"?REGIONS:[]).forEach(x=>{if(!M.get(x.city||x.n)&&!rows.some(r=>r[0]===(x.city||x.n))){let F=null;try{F=focus119(x.id);}catch(e){}R2.push([x.n,x.cont||"",x.country||x.ctry||"",F?{m:F.m,s:F.s||[]}:null]);}});}catch(e){}
 	const geo=(GEO21.countries||[]).map(c=>[c.n,c.c]);const us={};Object.entries(CITY21||{}).forEach(([st,L])=>L.forEach(c=>{us[c[0]]=[c[2],c[1],st];}));
-	return {geo,us,rows,R2,gaps,n:rows.filter(x=>x[0]!=="__districts").length,open:rows.filter(x=>x[1]==="open").length,dist:rows.filter(x=>x[1]==="district").map(x=>x[0]+" "+x[2]).join(", ")};});
+	/* v128 (golden rule 25.1): a state opened with its own page of the late name book holds about 400 people who can be hired or bought */
+	const ppl=[];try{states128().forEach(st=>{const c=count128(st);ppl.push(c);if(!c.cities.length)gaps.push(st+": a page of names but no city");else if(c.tot<V128.need)gaps.push(st+": "+c.tot+" recruitable people, fewer than "+V128.need);
+		[["off","officials"],["rec","recruits and job-seekers"],["pro","professionals"],["sp","specialists"],["law","lawyers"]].forEach(([k,l])=>{if(c[k]<V128.split[k])gaps.push(st+": "+c[k]+" "+l+", fewer than "+V128.split[k]);});});
+		cities90().forEach((C,n)=>{const k=(fill128().byCity.get(n)||[]).filter(s=>!s.rot).length;if(k<V128.stay)gaps.push(n+": "+k+" job-seekers who stay, fewer than "+V128.stay);});}catch(e){gaps.push("people of a new place: "+e.message);}
+	return {ppl,geo,us,rows,R2,gaps,n:rows.filter(x=>x[0]!=="__districts").length,open:rows.filter(x=>x[1]==="open").length,dist:rows.filter(x=>x[1]==="district").map(x=>x[0]+" "+x[2]).join(", ")};});
 if(process.env.OUT)require('fs').writeFileSync(process.env.OUT,JSON.stringify({rows:r.rows.filter(x=>x[0]!=="__districts"),regions:r.R2,geo:r.geo,us:r.us}));
 r.gaps.forEach(g=>console.log("GAP  "+g));
 console.log("cities "+r.n+" ("+r.open+" open; district cities: "+r.dist+"; "+((r.rows.find(x=>x[0]==="__districts")||[])[1]||0)+" districts checked link by link)");
+(r.ppl||[]).forEach(c=>console.log("people of "+c.st+": "+c.tot+" ("+c.off+" officials, "+c.rec+" recruits and job-seekers, "+c.pro+" professionals, "+c.sp+" specialists, "+c.law+" lawyers)"));
 console.log("gaps "+r.gaps.length+(errs.length?" · page errors: "+errs.slice(0,3).join(" | "):""));
 await b.close();process.exit(r.gaps.length||errs.length?1:0);})();

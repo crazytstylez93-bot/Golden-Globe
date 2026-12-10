@@ -62,7 +62,7 @@ The bones are already there: borders for all seven continents and provinces for 
 | B3 | A conquest row for each main city, **with a build place of exactly the same name** | ✍ | `CQ29` |
 | B4 | Its gangs and the syndicate behind them (names, tiers, colours) | ✍ | `CQ29` gangs, `FAC` |
 | B5 | Local officials (police chief, customs, a minister, a judge) | 🔧 | needs a `ctry:` scope in `genBribes` / `bribeNeed` (code once) |
-| B5b | **About 400 recruitable people** for the new country (golden rule 25), with a page of the late name book in its language | ⚙ / ✍ | the Session C engine; `LATE126N` |
+| B5b | **About 400 recruitable people** for the new country (golden rule 25), with a page of the late name book in its language | ⚙ / ✍ | the v128 engine (`fill128`): write the page in `LATE127`, the rest is made by itself |
 | B6 | Its lock: opens with the continent today; its own lock is 🔧 (`G.ctry` + `drawCtry23`) | 🔧 | — |
 | B7 | Prices and demand: `pxIdx` works for any city name; a demand row only if there is source data | ⚙ / ✍ | `pxIdx`, `cityDemand` |
 | B8 | Holiday places, ports, farms, routes, relatives, specialists for this country | ✍ | A7–A10 |
@@ -211,7 +211,7 @@ Lively check: someone to meet · something to buy · somewhere to go · a job on
 
 So a state with one hub city holds about 130–210 people today (Florida: 28 state seats + Miami's 30 seats, 24 locals, 112 with a job, 17 experts), and a country with one city about 70. The owner's rule asks for **about 400 recruitable people for every new state or country**.
 
-**The rule for Session C (the engine — one function per new state / country, nothing hand-wired) [PROPOSED split]:**
+**The rule (the engine — one function per new state / country, nothing hand-wired; ✅ built in v128, see below) [PROPOSED split]:**
 
 | Who | About | Where they show |
 |---|---|---|
@@ -230,3 +230,18 @@ So a state with one hub city holds about 130–210 people today (Florida: 28 sta
 3. If no hand-written recruit names the city, give it family from Los Angeles by name in `KIN127` (`city.js` asks for a tie).
 4. A city of more than 24 districts (New York: 35) stays one map; a group above the district (the borough) is a field on the zone and the first words of its text.
 5. Then the proof of golden rule 25.4: the last commit's game loaded in the new file — 0 renamed.
+
+**The engine as built (v128, Session 69).** One fill per seed (`fill128()`), after the world's own fill, derived and never stored:
+
+| Who | How many | How they are made |
+|---|---|---|
+| Job-seekers who stay | 10 in every city (65 cities) | `st128_<city>_<i>`; a job (`STAG128`), a district, a street, six sentences (`bg128`), one local who speaks for them (`anchors128`) |
+| Extra job-seekers | until a state with a page holds 120 recruits | the same ids from 10 up, `rot:1`: two of them show a month |
+| Officials | until the state holds 150 (the hub's `x34_` seats come on top) | the `seatList90` wrapper: 40% state seats (`s:<state>`; a country `y:<country>`), the rest over its cities; ids `p90_<scope>x128_<role>_<i>`; a first name, a middle initial and a surname of the state's page; named last |
+| Professionals / specialists / lawyers | until 50 / 40 / 40 | `p128_<state>_<i>`, `sp128_<state>_<i>` (men, a nickname, a man's alias), `lw128_<state>_<i>`; they ride on a copy of the older lists |
+
+Counted by `count128(state)` → {off, rec, pro, sp, law, tot}; `place.js` prints a line a state and calls fewer than `V128.need` (400), or fewer than a share, a gap. Today: Florida about 450, Michigan 412, New York about 470.
+
+**To open a new state or country now:** write its page in `LATE127` (surnames that stand nowhere else in the file; first names `gender53` reads) — the engine fills it by itself. Then the old-game comparison of golden rule 25. For the first **country**: also widen `CTR128` (its national seats repeat four roles today) and check `TX90` for its titles. A page written later never renames the ten who stay in a city that already exists (`PG128`).
+
+**What the comparison must show after any change to people** (Session 69's scratch `compare128.js`): seats renamed 0, trees changed 0, locals of every city identical, Registry names gone 0, professionals / specialists / lawyers / cartel contacts / world-fill people all kept, and of a sample of people's ties 0 changed. Run `v118.js` as well: its "a fresh fill gives the same names" check finds a later version that leaks names into an older fill.

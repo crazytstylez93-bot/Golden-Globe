@@ -1893,3 +1893,47 @@ After the fix the comparison says: 2,054 officials the same, 0 renamed, 100 new;
 **Seen, not changed:** in New York the Trinitarios and the Bath Avenue Crew are named second and third in most districts with no home outfit (the strongest city-wide names fill what is left — the same rule as in every painted city). An estate bought in the city-wide place of Miami, Detroit or New York before this version keeps its listing; its place key is the old one (as for every earlier painted city).
 
 **Tests:** `v127.js` (111 checks at 1440 and 1294), `place.js` gaps 0 over 168 districts in nine district cities, `city.js` on all eight painted cities at both heights, the old-game comparison above, and the battery in `docs/BACKLOG.md`.
+
+## Session 69 — v128: New York's boroughs, estate keys, and Session C — the nine links, job-seekers who stay, the 400-people engine (2026-12-10)
+
+**The owner:** "Seen, not changed fix these and do session c then merge and give me the file back".
+
+**How it was read:** (1) fix the two "Seen, not changed" items of the v127 report; (2) Session C of `docs/CITY_PLAN.md` §6 — the nine ⏳ Coming links, about ten job-seekers in every city who stay, the engine that gives a new state or country about 400 recruitable people; (3) merge the work branch into `main`; (4) send the zip.
+
+**The two fixes:**
+- **New York's boroughs get their own names (in place, v121).** In a city of boroughs the outfits of the same borough come first when a district has no home outfit (`B128` / `inB128` in `pw121`), and two real outfits were added at the END of `OUT121`: the **New Springville Boys** (Staten Island: New Springville, New Dorp, Great Kills, Tottenville) and the **Black Spades** (the Bronx: Hunts Point, Throgs Neck); the Latin Kings got Bushwick, Jackson Heights and Port Richmond as homes. 122 organisations and trees.
+- **An estate bought in a city before it was painted** keeps a working place: an unknown `c90:<old place>` key resolves to the painted city's first district (a `place52` wrapper).
+
+**Session C, built (v128 — a block before `boot();`, state `G.v128`, numbers `V128` [PROPOSED]):**
+- **The nine links** stand as rows under their rungs on the city page's 🔗 Links tab; `SOON123` is empty.
+  - 🏚️ *A building here:* **A road learns** (every load from Los Angeles to a city: 1% fewer stops a run up to 15%, 2% off the truck fee up to 30%; forgotten after 60 days without a run) · **One lieutenant, two towns** (a lieutenant can lead a second set in another city of ours within 200 km; a block on the Lieutenants page) · **The washing city** (fronts where the focus is washing launder 10% more for every other city of ours in the state, at most 30%) · **Officials talk** (the same role on the payroll in another city of the state — abroad: the country — makes a city or district seat 10% cheaper) · **The cartel hears** (a building of ours brings the rival 20 days sooner to the cities one road away, once a city).
+  - 👑 *The crown:* **The crown's shadow** (a crowned city adds 9 to the echo of our Underworld name in every city within 200 km) · **Tribute upward** ($4,000 a building a month from a crowned city, paid through its region's capo, who gains loyalty; nothing without a capo) · **State Crown** (three crowns in one state: that capo wears it, every building of ours in the state works 5% better) · **Refuge** (a HIDE move of the chase: +12% in another city under our crown) · **Snitch chains** (a rat in a case can name a building of ours in the sister city: 25%, once a rat, heat +8 there, an alert and a headline).
+- **Ten job-seekers who stay in every city** (650 in 65 cities; 🎲 LOOKING FOR WORK shows six and "＋N more" opens them all in one window; HIRE on the city page in any open city; in the seat picker where we hold a building, Los Angeles included). Each has a job, a street, six sentences and a tie to a local of the town who speaks for them.
+- **The 400-people engine:** every state with a page of the late name book is topped up to the split [PROPOSED] 150 / 120 / 50 / 40 / 40. Today: **Florida about 450** (162 officials, 157 recruits and job-seekers, 50 professionals, 40 specialists, 40 lawyers), **Michigan 412** (162 / 120 / 50 / 40 / 40), **New York about 470** (163 / 177 / 50 / 40 / 40). 118 new seats (state seats and city seats, named last, with a middle initial so they can never take an older name), about 134 professionals, 112 specialists, 95 lawyers. `place.js` counts each state and calls fewer than 400 — or fewer than a share — a gap. **A country works the same way** once it has a page: checked with a throwaway page for Italy (455 people; national seats in `y:Italy`).
+
+**Found by the older tests and fixed before the commit (all mine, all in v128):**
+- the engine's people must ride on a **copy** of the older lists (`allPros41` / `sp46` / `lawyers42`): pushed into them, they changed the names the world's own fill takes on a fresh fill (three Tokyo names moved);
+- a local never vouches for two newcomers, and where a town has fewer locals than new people the rest know each other (Detroit); a local may now hold a fifth tie (the v118 test allows 1–5);
+- **in place (v118b):** a later tie pushed into the same cached list is not counted as one of a local's four (it made 40 local ↔ tree ties one-sided);
+- the engine's specialists get a man's name on the false passport (v118's later fix never sees them);
+- the Registry's wrappers ask for the Registry again while they work: the fill never starts from such an inner call (`RD128`) — it renamed 2–7 relatives in the first comparison — and a Registry built while the fill ran is dropped;
+- **a page of the name book written later never renames the ten who stay** (`PG128`: only the three pages that stood in v128 name them).
+
+**Golden rule 25, proven:** a game started on the last commit (v127), saved and loaded in the new file — 2,355 officials the same, **0 renamed**, 118 new; 120 trees the same, **0 changed**, 2 new; 65 cities' locals identical; **0 Registry names gone** (about 16,260 → 17,370); every older professional, specialist, lawyer, cartel contact and world-fill person kept; of about 860 sampled people's ties **0 changed** (about 55 only gained one); the old organisations keep their order.
+
+**My decisions (the owner may overrule):**
+- Tribute is paid only where the region has a capo (it is "tribute upward"); without one the row says so.
+- The State Crown is a title on the region's capo (a tenth row on the ladder), not a new seat on the Organigram.
+- The crown's shadow adds to the echo of our name; "their gangs start warmer" is not built (the echo already warms a city's first contact).
+- Refuge is a HIDE move with +12%; "his heat stays behind" is not built (the chase has no heat a man carries).
+- A road learns on the hub shipments from Los Angeles (the only cargo that travels city to city today).
+- The split counts as recruits: the city's locals, its people with a job, and its job-seekers. Officials come out near 162 because the hub's `x34_` seats are counted on top of the 150.
+- The engine's officials carry a middle initial ("Rolando J. Bermudez").
+
+**Seen, not changed:**
+- "Antonio Marino" is both a hand-written recruit and, on some seeds, a seeded professional (an old name clash): the ties of that recruit's group then show from one side only (2–3 pairs of about 12,000). It was so before v128.
+- `v118b.js` asks a year of days in under 8 s; on this machine today it takes 8.0–8.7 s in this file and 8.3–8.4 s in v127's. Not from v128 (its own day work: 6 ms in 120 days).
+- About half of the job-seekers abroad carry a middle initial: the country's name pool is small, and that is what the older engine does when a name is taken.
+- For a country, the national seats repeat four roles (minister, police commander, prosecutor, port): widen `CTR128` when the first country page is written.
+
+**Tests:** `v128.js` (69 checks at 1440 and 1294), `place.js` gaps 0 (168 districts; the three states counted), `city.js` on all eight painted cities at both heights, `rete.js`, `text119.js` (17,387 people), the old-game comparison above, and the battery in `docs/BACKLOG.md`.

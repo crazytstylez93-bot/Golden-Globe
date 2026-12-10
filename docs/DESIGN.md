@@ -1373,3 +1373,28 @@ Links: I-95 to Philadelphia, I-80 to Cleveland, I-87 to Montreal; sister city Mi
 **The late name book, a page a state (golden rule 25).** The 201 new district officials and the district people of the three cities carry surnames from their own state's page — Florida 111 surnames [PROPOSED mix: Cuban 48%, white 24%, Haitian 16%, black 12%], Michigan 115 [black 50%, Polish 14%, Arab and Chaldean 14%, white 12%, Latino 10%], New York 200 [Italian 16%, Dominican 14%, black 14%, Puerto Rican 10%, Jewish 10%, Caribbean 8%, Irish 8%, Chinese 8%, South American 7%, Russian and Ukrainian 5%]. The surname gives the portrait its colour. The outfits' trees have new name pools (Haitian, Chaldean, Irish, Italian-American, Russian, Chinese, Albanian, Cuban) with their own nicknames. Checked by loading a v126 game in the new file: 0 officials renamed, 0 trees changed, 0 names gone.
 
 **A building's address.** A building bought in a painted city stands on one of its own district's eight streets — the streets its locals live on (before v127 it was given a Los Angeles street). Buildings bought earlier keep their address.
+
+## v128 — the links finished, people who stay, 400 people a state (Session 69; Session C)
+
+**New York's boroughs.** Where no outfit has its home, a district names the outfits of its own borough first. Staten Island has the New Springville Boys, the Bronx the Black Spades.
+
+**The city-links ladder is complete.** Nothing is ⏳ coming any more; each link is a row under its rung with a tip that gives the numbers [PROPOSED].
+
+| Rung | Link | What it does |
+|---|---|---|
+| 🏚️ A building here | 🛣️ A road learns | Every load from Los Angeles to the city: 1% fewer stops and 2% off the truck fee for the next (at most 15% / 30%). Forgotten after 60 days without a run. |
+| | 🎖️ One lieutenant, two towns | A lieutenant can lead a second set in another city of ours within 200 km. Two sets, never more. Lieutenants page: 🛣️ ONE LIEUTENANT, TWO TOWNS. |
+| | 🧼 The washing city | Fronts where the focus is washing launder 10% more for every other city of ours in the state (at most 30%). |
+| | 💼 Officials talk | The same role on the payroll in another city of the state makes a city or district seat here 10% cheaper. |
+| | 🎴 The cartel hears | A building of ours brings the rival 20 days sooner to the cities one road away (once a city). |
+| 👑 The crown | 🌒 The crown's shadow | A crowned city adds 9 to the echo of our Underworld name in every city within 200 km. |
+| | 💰 Tribute upward | $4,000 a building a month from a crowned city, through its region's capo (who gains loyalty). No capo, no tribute. |
+| | 👑 State Crown | Three crowned cities in one state: the capo wears the State Crown and every building of ours in the state works 5% better. |
+| | 🏃 Refuge | In a chase, HIDE can send the man to another city under our crown: +12%. |
+| | 🐀 Snitch chains | A rat in a case can name a building of ours in the sister city: 25%, once a rat; heat +8 there. |
+
+**People who stay.** Every city has ten people looking for work who do not leave: a dealer, a driver, a mechanic, a nurse … each on a street of the city, with six sentences and one local who speaks for them. The city page's People tab shows six under 🎲 LOOKING FOR WORK and "＋N more looking for work" opens all of them in one window with HIRE. Three more names still change every month (v125).
+
+**About 400 people for a state.** A state with its own page of names is filled by itself: about 150 officials (state seats and more city seats), 120 recruits and job-seekers, 50 professionals, 40 specialists, 40 lawyers [PROPOSED]. Florida holds about 450, Michigan 412, New York about 470. The new officials are written with a middle initial. Nobody who existed is renamed.
+
+**An estate in a painted city.** An estate bought in a city before it had districts keeps its file: it now stands in the city's first district.
