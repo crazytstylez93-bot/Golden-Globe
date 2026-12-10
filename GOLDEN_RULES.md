@@ -114,6 +114,14 @@ Bone 17 and La Cattedrale are two separate organisations. The end goal is to com
     4. **The mechanics keep the needs.** What the game does by itself — who it proposes, the order of the candidates, AUTO-FILL, promotions it offers, the standing orders — still follows the needs. The lists come from the rung below (commanders from the lieutenants, capos from the made men); the seat picker (🪑, golden rule 20) offers everyone.
     5. **Every new seat, rank or promotion is built this way from the start:** a ready colour, a not-ready colour with what is missing, and a button that always works. *(v129: `word129`, `pull129`, the `rungNeed122` / `ACT50.promote` / `ACT43C` wrappers, `card129`; `tools/tests/v129.js`.)*
 
+27. **Ask for new people too — and every new person has a job from the two lists.** *(2026-12-10, Session 71, owner: "make a golden rule to also ask to make new people and from List 2 — Normal jobs on a person's profile or List 1 — The Well's jobs (the well should be provided also from the normal jobs, people who want to go into criminal activity i see it)")*
+    1. **The first answer of every chat asks two things:** the place question of golden rule 18, and then: **"Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs on a person's profile) or specialists (hitmen, lawyers …)? How many, and where?"**
+    2. **The two lists are the source.** List 1 = the jobs The Well offers a recruit for (the seats). List 2 = the normal jobs on a person's profile. Both stand in `docs/PEOPLE.md` › 9 with what each job is linked to. A new person always gets a job from one of them; a job that is missing is added to its list first (a row, its skills, the seat it suits) — never a person with a job that stands in neither list.
+    3. **The job makes the skills.** A job is linked to the skills it would really teach (a nurse → Medicine, a mechanic → Driving). A job that fits none of the thirteen skills says so in the list — that is allowed, an empty link by accident is not.
+    4. **The Well is fed from the normal jobs too.** People with a normal job who want to go into crime stand in The Well for the seats their job suits — next to the recruits of the sources.
+    5. **Enough of each.** At least 50 people for every job of List 1, and 100 for the everyday ones (dealer, lookout, driver, scout) [the owner's numbers]. A count below the floor is a gap to fill, like a gap in `place.js`.
+    6. Golden rules 19, 23 and 25 hold for every one of them: a place that exists, a tie seen from both sides, one age, a background — and nobody already in the game is renamed (the late name book, the old-game comparison).
+
 ## 3. How the owner likes the file
 
 - **Player pictures** (projects, later buildings and people) are kept in the browser's picture store (IndexedDB), never in the save, so the 5 MB browser limit never blocks a save. Save now confirms them; Export save carries them in the file; Import save restores them.

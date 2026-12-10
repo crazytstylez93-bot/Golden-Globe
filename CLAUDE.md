@@ -6,9 +6,9 @@ A single-file HTML management game: from a small-time hustler in South Los Angel
 
 ## First thing every request
 
-**The first message of every new chat** opens with the owner's reminder (golden rule 18, Session 42): *"Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?"*
+**The first message of every new chat** opens with the owner's reminder (golden rule 18, Session 42): *"Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?"* — and then the people question (golden rule 27, Session 71): *"Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or specialists? How many, and where?"* (the lists: `docs/PEOPLE.md` › 9).
 
-0. Read **`GOLDEN_RULES.md`** — whole, once a chat (the owner's rules and how he likes the file; rules 22–26 are the newest).
+0. Read **`GOLDEN_RULES.md`** — whole, once a chat (the owner's rules and how he likes the file; rules 22–27 are the newest).
 1. Read **`HANDOVER.md`** (short: the state, what is next, the newest open points, the after-each-version checklist).
 2. **Wait for the owner to name the task, then read only what that task needs** — the table below says what. Never read ahead, and never read whole: `docs/CODE_MAP.md`, `docs/SESSION_NOTES.md`, `docs/DECISIONS.md`, `docs/DESIGN.md`, `docs/TABS_GUIDE.md`, `docs/OPEN_POINTS.md`, `docs/HANDOVER_ARCHIVE.md` (search them by version, name or session).
 3. After the request: the checklist in `HANDOVER.md`. Never silently delete a decided rule; supersede it with a dated line.
@@ -23,7 +23,7 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 | A new **painted city** (districts) | 18, 24, 25 | `docs/CITY_PLAN.md`, `docs/GENERATION.md` (city) | v120, v121, v124, v126, v127 | group `city` at both heights + the old-game comparison |
 | A new **open city** (one unit) | 18, 23, 25 | `docs/GENERATION.md` | v90, v91, v97 | `place`, `v90`, `v91` |
 | A new **state or country** | 18, 23, 25 | `docs/GENERATION.md`, `docs/PEOPLE.md` | v128, v129, v127, v126 | `place` (counts 400), `v128`, `v129` + the old-game comparison |
-| New **people**, a pool, a job, ties | 15, 16, 17, 19, 23, 25 | `docs/PEOPLE.md` | v118, v118b, v119, v125, v128 | group `people` |
+| New **people**, a pool, a job, ties | 15, 16, 17, 19, 23, 25, 27 | `docs/PEOPLE.md` (› 9: the two job lists, the plan) | v118, v118b, v119, v125, v128 | group `people` |
 | A new **seat, rank or promotion** | 20, 26 | — | v98, v106, v122, v129, v130, v131, v50 | `v131`, `v130`, `v129`, `v122`, `v98`, `v106` |
 | A new **page, section or tab** | 9, 21; §3 one toolbar line, first sub-tab | `docs/TABS_GUIDE.md` (grep the tab) | v26, v71, v77, v78, v79, v81, v103 | group `look` |
 | A **popup** or a file | 10; §3 one design language | `docs/POPUPS.md` | v32, v62, v110, v111, v114 | `v111`, `v114`, `v110` |
