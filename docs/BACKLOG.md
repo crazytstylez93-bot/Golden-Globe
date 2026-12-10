@@ -135,6 +135,12 @@ For a new chat: one list per piece of the game, newest last. Details by version 
 - v123: the city-links ladder — the Links tab as four rungs (Always · First contact · A building here · The crown), what opens the next rung and what it gives, one button (HOW / BUILD HERE / CONQUEST), every link under its rung, nine ⏳ Coming links, the map's hover card says what opening a city gives.
 - v124 (in place, v72): the organisation file shows its three standing meters again (`orgFill72`; gone since the v114 / v115c file frame).
 - v124: San Bernardino painted — 17 districts from the owner's poster, real streets, a focus per district, four real outfits (89 organisations), the generic names lowered; rows only.
+- v125: the living world — on the 1st people come to town (the ticker names them), strangers are arrested, leave or die, a job-seeker lands on The List, a friend introduces someone; three real people looking for work in every city (the city page › People, the picker's Recruits); Mass, a clean job and a contract bring strangers; met strangers count as connections; the parish has births, weddings to outsiders and new families; BY JOB in the seat picker with ❓ HOW (arrange a meeting, ask a friend, by chance); Family & Crew › People › 📇 Rolodex (62 jobs in eight groups, red where we know nobody).
+- v125 (in place, v118): ties stay put — the weekly recruit pool no longer reshuffles who knows who; the week's recruits each know someone of their own street.
+- v125 (in place, v40 / v88 / v27 / v95 / v96): no deadlines on asks & tasks, project requests and contracts.
+- v125 (in place, v36): the demand report (Operations › Distribution) and its helpers removed.
+- v125: the city page's People tab shows at most 24 locals (18 on a low screen; the ones we know first) — Los Angeles had 83 and ran off the page; the rest are one click away in the Rolodex.
+- v125: officials with a five-sentence background got their sixth.
 - v90: golden rule 18 holds the opening template; every new chat starts with the reminder (with or without districts?).
 
 ## Golden rules added in these versions
@@ -182,3 +188,4 @@ One test per version in `tools/tests/` (`v63` … `v105`), plus the battery, `du
 - v122: `v122.js` (99 checks, also `H=1294`, `ONLY=<part>`): eight parts on fresh games — part 0, the file's clicks, The Flow, deals and missions, Lieutenants and Capos, experience and the alert comforts, the file's rows / FILL / Organigram / promotion window, the old save and the map window. Old tests brought in line: `v39`, `v39b`, `v43c`, `v77`, `v87`, `v117`.
 - v123: `v123.js` (45 checks, also `H=1294`): the rungs from a locked city to the crown, NEXT and HOW, BUILD HERE, CONQUEST, the links and the ⏳ ones, five cities in one view, the map's hover card, the map window, the old save. `v121.js` and `city.js` check four rungs now.
 - v124: `place.js` 0 gaps over 71 districts, `city.js` on three painted cities at both heights; `v120.js`, `v121.js`, `v34.js` count the tables instead of fixed numbers.
+- v125: `v125.js` (63 checks, also `H=1294`) and `rete.js` (LA RETE, 17 checks; `LIST=1` prints the profession list). `v36.js`, `v88.js`, `v95.js` brought in line with the removals (the report gone, a request with no date, a contract with no date); `v65.js` (three People tiles) and `v106.js` (a stale check from before v122: the bagging row's button opens the crew, it hires nobody by itself).

@@ -39,14 +39,16 @@ r=await p.evaluate(id=>{meetPop88(id);const n=$$("#modal [data-mt88]").length,c0
 ok(r.n===3&&r.add===1&&r.up===6&&r.done==="go","LUIS GOES: the organiser +6 and one investor joins our contacts");
 /* 4. requests */
 r=await p.evaluate(()=>{const V=G.v88,s=G.proj.stakes[0],day=Math.floor(G.t);let got=0;for(let i=0;i<40&&!V.rq.some(q=>!q.st);i++){monthly88(day+i*31);}
-	if(!V.rq.some(q=>!q.st))V.rq.push({id:"q"+(++V.seq),sid:s.id,k:"permit",d0:day,due:day+30});else got=1;const q=V.rq.find(x=>!x.st);
+	if(!V.rq.some(q=>!q.st))V.rq.push({id:"q"+(++V.seq),sid:s.id,k:"permit",d0:day});else got=1;const q=V.rq.find(x=>!x.st);
 	rqPop88(q.id);const W=$$("#modal [data-wy88]").map(b=>b.dataset.wy88+":"+(b.classList.contains("g")?"g":"r"));const b0=s.p.born,c0=G.cash+G.dirty;$('#modal [data-wy88="pay"]').click();
 	return {got,W,st:q.st,fast:b0-s.p.born,paid:c0-(G.cash+G.dirty),n:needs64().some(x=>x.id==="rq88:"+q.id)};});
 ok(r.got,"a request comes in the course of the months");
 ok(r.W.length>=3&&r.W.includes("pay:g")&&r.W.some(w=>/:r$/.test(w)),"the ways: "+r.W.join(", "));
 ok(r.st==="ok"&&r.fast===1&&r.paid>0&&!r.n,"paid: solved, the project a month sooner, gone from Needs you "+JSON.stringify(r));
-r=await p.evaluate(()=>{const V=G.v88,s=G.proj.stakes[0],day=Math.floor(G.t);V.rq.push({id:"q"+(++V.seq),sid:s.id,k:"union",d0:day,due:day+2});const b0=s.p.born;for(let i=0;i<4;i++){G.t+=1;dayTick(Math.floor(G.t));}$("#modal").classList.remove("on");return {st:V.rq[V.rq.length-1].st,late:s.p.born-b0};});
-ok(r.st==="late"&&r.late===2,"unsolved: two months late");
+/* v125 (the owner: no deadlines): a request has no date; while it waits the project stands still, a month for each month */
+r=await p.evaluate(()=>{const V=G.v88,s=G.proj.stakes[0],day=Math.floor(G.t);V.rq.push({id:"q"+(++V.seq),sid:s.id,k:"union",d0:day});const q=V.rq[V.rq.length-1],b0=s.p.born;for(let i=0;i<70;i++){G.t+=1;dayTick(Math.floor(G.t));}$("#modal").classList.remove("on");
+	const N=needsAll64().find(x=>x.id==="rq88:"+q.id);rqPop88(q.id);const tx=$("#modal .rq88p").textContent;$("#modal").classList.remove("on");q.st="gone";return {st:V.rq[V.rq.length-1].st,w:q.w,late:s.p.born-b0,need:!!N,sub:N&&N.s,nodate:/no date/.test(tx)&&!/\d+ days/.test(tx)};});
+ok(r.w>=2&&r.late===r.w&&r.need&&/waits/.test(r.sub||"")&&r.nodate,"unsolved after 70 days: still open, no date, the project stood still "+r.w+" months "+JSON.stringify(r));
 /* 5. the clipping */
 r=await p.evaluate(()=>{const s=G.proj.stakes[0];let k=0;s.p.born=PMON()-s.p.D-0.1;G.t=Math.ceil(G.t);while(dateOf(Math.floor(G.t)).d!==1&&k<40){G.t+=1;dayTick(Math.floor(G.t));k++;}G.t+=1;dayTick(Math.floor(G.t));
 	for(let i=0;i<35&&!s.opened;i++){G.t+=1;dayTick(Math.floor(G.t));}const c=G.v88.clip;return {op:!!s.opened,c:c.length};});

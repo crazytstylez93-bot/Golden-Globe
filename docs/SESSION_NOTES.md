@@ -1811,3 +1811,34 @@ The owner: "Okay check the full file for bugs, wrong code, double code and lag".
 - **Note for the next city:** a poster with dark ground around the city needs the `_bg` seeds from the start; districts painted in the same colour need a cut.
 - **Old tests cleaned (agreed leftover):** `v36` (The Flow lost Distribution in v103; the demand report is drawn by hand so its tables stay checked), `v37` (a lieutenant's seat opens the v98 seat picker), `v39` (Recruiting's order since v103), `v78` (the ＋ counts the desk since v117), `v80` (the v103 tab names, popup sizes since v105) were stale. `v72` was a **real bug**: since the file frame (v114 / v115c) the organisation file has no `.lines`, so its three standing meters `.ls72` were gone. Fixed in place in `orgFill72` (the meters go on top of the middle column `.mb114`, then `fit114`). `city.js` closes a shown front page before it clicks the districts (a city's opening headline covered the first label).
 - **Open point found:** Operations' demand report (`distPage36`, section `ops|Distribution`) has had no door since v103. Remove it or give it a door — the owner decides.
+
+### Session 66 — v125: the living world, no deadlines, the demand report gone (2026-12-10)
+
+**The owner:** "What is still to do: Start with 4, remove 5, in file remove 7, 8 remove to then devide the city making in two sessions" — read against the list of nine: 4 = the living world (Part 3 of the people plan), 5 = the Session 48 ideas, 7 = the deadlines on asks & tasks, project requests and contracts, 8 = Operations' demand report.
+
+**Built (v125, a block before `boot();`):**
+- **The Registry moves.** Newcomers are a new source (`nc`): 1–3 a month in Los Angeles, 0–2 in up to five more open cities; each has a district, a street, a job, an age, six sentences and a tie to someone already there (family or a friend), seen from both sides. Three strangers a month are arrested (back after 4–18 months), move away or die; they stay in the Registry marked `out`, so nothing else shifts. The ticker says who came to town and who left.
+- **Looking for work.** Every city has three real people of that city (18–45, a job that maps to a focus) who would work for us this month: on the city page's People tab with HIRE, in the seat picker's Recruits where we hold a building, and one of them may put a name on The List (alert). A hired local keeps the gender, age and face the world gave him. A released prison-list man nobody waited for puts his name on The List instead of vanishing.
+- **Strangers become contacts.** Sunday Mass (30%), a clean heist or raid (60%: an inside man of that city), a contract done (25%) and a friend's introduction (35% a month, one of his ties) each bring one new name through the one draw. Anyone we met counts as a connection (nights, the seat picker).
+- **The parish grows.** A married couple may have a child (10% a month, at most three), a single nobody of ours has met may marry an outsider of Los Angeles (a family tie on both sides), a new family moves in from another city (at most two, eight months apart). Stored events over the seeded families; the cousins in Sicily are untouched.
+- **BY JOB in the seat picker.** Eight group chips under the tabs; a group opens its jobs; a job lists ours, then the people we know, then strangers of the open cities. ❓ HOW opens under the row, inside the same window: 🤝 ARRANGE A MEETING ($2,000; $6,000 for law, politics, money and fame), 🗣️ ASK <a friend> TO INTRODUCE (free, 50% + what the friend thinks of Luis, once a month), 🎲 BY CHANCE.
+- **The Rolodex** (Family & Crew › People): 62 jobs in eight groups with known / all, red where we know nobody; the open job says what it is for and shows its people (large cards with a portrait when there are few); WHERE and SHOW.
+- **LA RETE test** `tools/tests/rete.js`: walks the whole Registry (15,500 people) source by source in a new game and four months later.
+
+**What the LA RETE test found (all fixed):** the week's recruits had no link (each now knows someone of his own street); 40% of newcomers had no tie (every newcomer has one now); two jobs nobody in the world held — Fence and Investor (a job nobody holds comes to Los Angeles first); 90 officials with a continent-wide seat had five sentences (a sixth added).
+
+**A v118 flaw found and fixed:** who knows who was paired from a sorted list of everyone in a place. The weekly recruit pool is part of that list, so every month about one person in six got a different friend or enemy. From v125 a place group is only the people who are always there (`STABLE125`), the dead keep their place, and our own people pair in the order they joined. A save's ties in Los Angeles districts change once, on the update.
+
+**Removed in the file (in place):**
+- Asks & tasks: no expiry, no loyalty loss for an ask that ran out; the Expires column is gone; no new asks while eight wait.
+- Project requests: no due date; the project stands still a month for every month the request waits; the card in Needs you says so.
+- Contracts: no days to decide; the oldest plain offers leave quietly when more than six wait; the "soon" card is gone.
+- Operations' demand report (`distPage36`, `report36`, `distBind36`) and seven helpers `reach.js` then listed.
+
+**Docs:** the Session 48 ideas are off the list; the painted cities go in two sessions (CITY_PLAN §6).
+
+**Not asked and not touched:** weekly temptations, the council's requests, opportunities, the yearly investor meeting (skips itself after 30 days), The List's 90 days, trade offers' expiry.
+
+**The city page's People tab** ran off the page in Los Angeles (83 locals): it now shows 24 (18 on a 1,294 px screen), the ones we know first, with 📇 ＋N more people here → the Rolodex.
+
+**Tests:** `v125.js` 63 checks at 1440 and 1294; `rete.js` 17; `v36`, `v88`, `v95` brought in line.

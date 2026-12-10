@@ -36,7 +36,7 @@ r=await p.evaluate(async()=>{manage("crew","People");await new Promise(r=>setTim
 	const c=v().querySelector(".pk81");if(c)c.click();o.pop=$("#modal").classList.contains("on")&&/Bianchi/.test($("#modal").textContent);$("#modal").classList.remove("on");try{STK32.length=0;}catch(e){}U.q="";
 	manage("crew","Who We Know");o.wk=G.ui.sub.crew+"/"+sec65();manage("crew","Wall");o.wall=sec65();manage("crew","People");o.landing=sec65();return o;});
 console.log(JSON.stringify(r));
-ok(r.sec==="Roster"&&r.tiles===2&&r.kinds>=5,"People opens on the roster: two tiles (v103: Roster + Wall), the kinds on the left");
+ok(r.sec==="Roster"&&r.tiles===3&&r.kinds>=5,"People opens on the roster: three tiles (v103: Roster + Wall; v125: Rolodex), the kinds on the left");
 ok(r.cards>=5&&r.ranks>=2,"cards under their ranks, every rank opened from its tile ("+r.cards+" cards, "+r.ranks+" ranks open)");
 ok(r.kC==="contact"&&r.nC>0&&r.found>=1&&/Bianchi/.test(r.name||""),"kind and search filter the roster");ok(r.pop,"a card opens the person page");
 ok(r.wk==="People/Who We Know"&&r.wall==="Wall"&&r.landing==="Roster","the old tables are still reached by name; People lands on the roster");

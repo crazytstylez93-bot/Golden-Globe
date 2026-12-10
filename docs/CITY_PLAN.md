@@ -144,6 +144,17 @@ Every new map — a painted city, an open city or a whole state — links to the
 
 **Old maps got the same links** (LA, San Diego, Fresno and every open city) with v121.
 
-## 6. Recommendation
+## 6. The order — two sessions (owner, 2026-12-10: "divide the city making in two sessions")
 
-v121, the ladder (v123) and San Bernardino (v124) are built. **Open Santa Ana next** — make it a hub first (§3: no first-contact talks, no gangs, no demand row, 11 seats) — then San Jose. Tiers 2 and 3 come after Miami, when there are enough cities for them to matter.
+v121, the ladder (v123) and San Bernardino (v124) are built; the living world (v125) is built.
+
+**Session A — California's last two:**
+1. **Santa Ana** — make it a hub first (§3: no first-contact talks, no gangs, no demand row, 11 seats), then paint it.
+2. **San Jose.**
+
+**Session B — the East and the South:**
+3. **Miami.**
+4. **Detroit** — with Springwells as its 18th district (the owner, 2026-12-09).
+5. **New York City.**
+
+Each city is rows only (golden rule 24, step 9): its `PC120` row and zones, `ST120`, `FOCD119`, and its `ROAD121` / `SIS121` / `OUT121` / `GEN121` / `HOMEF121` / `HOME121` rows; `place.js` and `city.js` must pass for it at both heights. Tiers 2 and 3 of the links (the nine ⏳ Coming chips on the ladder) come after Miami, when there are enough cities for them to matter.

@@ -1202,3 +1202,25 @@ The third painted city: the Inland Empire's warehouse and lab town at the foot o
 | South Pointe | mid | warehouse, wash (Hospitality Lane) | Crips |
 
 Every district shows three powers at 5 like every painted district (home outfits first, then the city's strongest). Links: I-10 to Los Angeles and Phoenix, SR-91 to Santa Ana (sister), I-15 to Las Vegas (sister); the Hells Angels and the Vagos keep their mother chapters here. Focus rows are [PROPOSED].
+
+## v125 — the living world (Session 66)
+
+**The month (the 1st).** Numbers [PROPOSED], `V125`:
+
+| What | How much |
+|---|---|
+| Newcomers | Los Angeles 1–3; up to five more open cities 0–2 each; at most 240 kept |
+| Who leaves | 3 strangers: arrested (street jobs, or 35%; back after 120–540 days), dead (over 62, half the time), else moved away |
+| A job-seeker on The List | 50% a month for each city we hold a building in |
+| People looking for work | 3 a city, 18–45, from the city's own people |
+| A friend's introduction | 35% a month; the friend thinks +5 or better of Luis |
+| Mass / a clean job / a contract | 30% / 60% / 25% to meet one new name |
+| Arrange a meeting | $2,000; $6,000 for law, politics, money, fame; the city must be open |
+| Ask a friend to introduce | free; 50% + opinion ÷ 2 (20–95%); once every 30 days a pair |
+| The parish | a child 10% a month a couple (22–40, at most 3); a wedding to an outsider when more than eight singles wait; a new family at most 2, eight months apart |
+
+**The Rolodex** (Family & Crew › People): left, the eight groups of jobs (Street · Law · Politics · Money · Trade · Care · Fame · Inside men), each job a box with *known / all*; red = we know nobody. Right, the open job: what it is for, then its people — gold ours, green known, dashed not met, struck out jailed / gone / dead. Few people → large cards with a portrait.
+
+**BY JOB in the seat picker:** one row under the tabs; the list below becomes that job's people; ❓ HOW opens under the row — never a new window.
+
+**No deadlines:** an ask, a project request and a contract wait for the player. A waiting request costs time on its project instead of a date.

@@ -47,14 +47,14 @@ r=await p.evaluate(()=>{const T=reg94().find(T=>T.dist&&!T.away&&org94(T).kind==
 console.log(JSON.stringify(r));ok(r.foe&&r.dd>=1.5&&r.line&&!r.other,"a raid on an enemy costs them their grip on the district (damage +"+r.dd+"); a raid on a gang we are not at war with does not");
 ok(r.strip&&r.btn&&r.open&&r.tab==="missions"&&r.same,"Underworld › Street War: 🗡️ RAID OUR ENEMIES opens the plan of an enemy's place");
 /* 6. Contracts in lines */
-r=await p.evaluate(()=>{for(let i=0;i<40&&G.v27.off.filter(x=>x.st==="offer").length<3;i++){G.t+=1;dayTick(Math.floor(G.t));}const j=G.v27.off.find(x=>x.st==="offer");if(!j)return {none:1};j.exp=G.t+2;
+r=await p.evaluate(()=>{for(let i=0;i<40&&G.v27.off.filter(x=>x.st==="offer").length<3;i++){G.t+=1;dayTick(Math.floor(G.t));}const j=G.v27.off.find(x=>x.st==="offer");if(!j)return {none:1};
 	manage("missions","Contracts");let v=$("#v-missions");const L=v.querySelectorAll(".ct96");let row=v.querySelector('.ct96[data-c96="'+j.id+'"]');const o={n:L.length,soon:row&&row.classList.contains("soon")};if(row)row.click();v=$("#v-missions");
 	o.cells=v.querySelectorAll(".cf96>div").length;o.txt=((v.querySelector(".qd93")||{}).textContent||"").replace(/\s+/g," ").slice(0,160);
 	const N=needsAll64().find(x=>x.id==="ct95:"+j.id);o.need=!!N;o.one=[...v.querySelectorAll(".ct96")].every(e=>e.getBoundingClientRect().height<60);
 	const ab=v.querySelector(".qd93 [data-ab95]");o.dis=ab&&ab.disabled;const n0=G.v27.jobs.length;if(ab&&!ab.disabled)ab.click();o.sent=G.v27.jobs.length>n0;o.st=j.st;
 	const vs=$("#v-missions");o.scroll=vs.scrollHeight>vs.clientHeight+2;return o;});
-ok(!r.none&&r.n>=1&&r.cells>=4&&r.one,"Contracts (v96: Quests › 📜 Contracts): "+r.n+" contracts, one row each (\""+r.txt+"\")");
-ok(r.soon&&r.need,"a contract with 2 days left lights up and is in Needs you");
+ok(!r.none&&r.n>=1&&r.cells>=3&&r.one,"Contracts (v96: Quests › 📜 Contracts): "+r.n+" contracts, one row each (\""+r.txt+"\")");
+/* v125 (the owner: no deadlines): a contract has no date */ok(!r.soon&&!r.need&&/no date/.test(r.txt)&&!/to decide/i.test(r.txt),"a contract has no date: nothing lights up, nothing in Needs you");
 ok(r.sent&&r.st!=="offer","ASSIGN BEST sends the best free team at once");
 /* 7. pins on the map */
 r=await p.evaluate(()=>{const P=planOf92(__T2);if(!P)return {none:1};showTab("map");G.ui.level="city";try{drawLevel();}catch(e){}drawSpots();const pins=document.querySelectorAll(".pn95").length;const pin=document.querySelector('.pn95[data-pn95="'+__T2+'"]');

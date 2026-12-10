@@ -160,14 +160,85 @@ The Registry (idea 1) makes the missing people from the seed, lazily per city: n
 4. **?? until known:** a person shows as ?? until we learn them (intel, an interrogation, a rat, a tie, a sit-down, a raid). The tree is uncovered seat by seat.
 5. **The tree** in the organisation's file, drawn like the Organigram, with the look of its kind.
 
-### Part 3 — v118c: the living world
-1. **Pools that move** each month: locals become recruits, released men join The List, the dead and the jailed leave, and a ticker line reads "Who came to town".
-2. **Recruits in every US city.**
-3. **Strangers:** people in each city we have not met. They become contacts through the ties, nights out, Mass and jobs.
-4. **The parish grows:** children are born and newcomers marry or move in.
-5. **Job chips in the seat picker**, with ❓ HOW to meet someone.
-6. **The profession list:** in this file and in the game (the Rolodex), everyone by job with what they are there for, and the gaps in red.
-7. **The LA RETE test** (`tools/tests/rete.js`).
+### Part 3 — the living world (planned as v118c; **built as v125**, Session 66, 2026-12-10)
+1. **Pools that move** each month — built: newcomers (source `nc`), people who are arrested, move away or die (marked `out`, never removed), a job-seeker on The List, a released prison-list man on The List, the ticker line "who came to town".
+2. **Recruits in every US city** — built: three real people of each city look for work each month (the city page › People › HIRE in any open city; the seat picker's Recruits in a city where we hold a building).
+3. **Strangers** — built: they become contacts through a friend's introduction (the ties), Sunday Mass, a clean job, a contract done, an arranged meeting or an asked introduction; anyone we met counts as a connection.
+4. **The parish grows** — built: children are born, a single marries an outsider, a new family moves in.
+5. **Job chips in the seat picker**, with ❓ HOW to meet someone — built (BY JOB, eight groups).
+6. **The profession list** — below, and in the game as Family & Crew › People › 📇 Rolodex (gaps in red).
+7. **The LA RETE test** (`tools/tests/rete.js`) — built; `LIST=1 node rete.js` prints the table below.
+
+**The profession list (a new game, seed of the test run; "Mostly from" = the pools, largest first: `tree` organisation trees, `wf` the cities' work force, `loc` locals, `off` officials, `pro` professionals, `sp` specialists, `law` lawyers, `par` the parish, `kin` family elsewhere, `pre` pre-made recruits, `con` contacts, `new32` dossier people, `cous` the cousins, `fam` the Virellis, `riv` rivals).** Group names are the picker's chips. The numbers change with the seed and with every month.
+
+|  | Job | Group | What they are for | People | Mostly from |
+| --- | --- | --- | --- | --- | --- |
+| 💊 | Dealer | Street | sells on a corner — a corner crew's hustler in waiting | 422 | pre, tree, con, fam |
+| 💪 | Muscle | Street | collects, guards and breaks legs — heists and raids need them | 1,899 | tree, pre, sp, con |
+| 🔫 | Shooter | Street | kills for money — the Blood popup and the wars | 503 | tree, sp |
+| 🚗 | Driver | Street | drives the getaway, the cash runs and the cargo | 180 | tree, pre |
+| 📦 | Smuggler | Street | moves product over borders and through the ports | 122 | tree, con, new32 |
+| 💍 | Fence | Street | buys what was stolen — the haul room | **0** — the first newcomers to Los Angeles take it |  |
+| 🖋️ | Forger | Street | makes papers, passports and plates | 38 | pro, sp |
+| 💻 | Hacker | Street | opens alarms, phones and records | 47 | pro |
+| 🔓 | Safecracker | Street | opens vaults — the heists | 2 | con, new32 |
+| 🧪 | Cook | Street | cooks product in a lab — purity | 22 | pre |
+| 🧹 | Cleaner | Street | makes bodies and evidence disappear | 14 | sp |
+| 🔫 | Gang member | Street | a name on a rival street — raids, wars and sit-downs | 4,079 | tree, riv |
+| 🎲 | Bookie | Street | runs the bets and the card rooms — laundering and dirt | 104 | tree |
+| 🔫 | Arms dealer | Street | sells guns and gear to crews, heists and wars | 127 | wf |
+| 👮 | Police officer | Law | patrols and raids, and can be bought — heat and cover | 465 | off, pro, fam, con |
+| 🕵️ | Detective | Law | works the cases — evidence and rats | 137 | off, loc |
+| 🦅 | Federal agent | Law | brings federal heat and RICO cases | 101 | off, con, fam, new32 |
+| ⚖️ | Prosecutor | Law | takes cases to court | 147 | off |
+| 🔨 | Judge | Law | decides cases, bail and sentences | 113 | off |
+| 💼 | Lawyer | Law | defends our people in court | 479 | law, wf, par, off |
+| 🔐 | Prison guard | Law | works inside the prisons — messages and breakouts | 127 | wf |
+| 🛃 | Customs officer | Law | watches the ports, airports and borders — seizures | 67 | off, cous |
+| 🕵️ | Private detective | Law | finds people and their secrets | 27 | pro |
+| 🏛️ | Politician | Politics | votes, permits and the mayor's ear | 697 | off, loc, con |
+| 📋 | Aide | Politics | knows the office's schedule and its gossip | 173 | off, pro, con, par |
+| ✊ | Union boss | Politics | runs the docks, the trucks and the building sites | 127 | wf |
+| 🏦 | Banker | Money | holds accounts and loans — laundering and bank heists | 133 | wf, con, new32, par |
+| 🧾 | Accountant | Money | keeps the books clean — laundering and holdings | 256 | wf, loc, pro, pre |
+| 📜 | Notary | Money | stamps deeds and trusts — estates and holdings | 65 | loc, new32 |
+| 🚢 | Import-export broker | Money | clears cargo — ports and world routes | 137 | loc, kin, con |
+| 🎰 | Casino boss | Money | runs card rooms and casinos — laundering and heists | 211 | wf, loc |
+| 💹 | Investor | Money | puts money into projects | **0** — the first newcomers to Los Angeles take it |  |
+| 🔧 | Mechanic | Trade | fixes cars and swaps plates — the fleet | 220 | wf, loc, kin, par |
+| 🚙 | Car dealer | Trade | sells cars with clean papers — the Fleet Shop | 139 | wf, kin |
+| 🏘️ | Estate agent | Trade | finds houses and buildings — the HQ Market | 131 | wf, par |
+| 🏗️ | Builder | Trade | builds and hides rooms — projects and upgrades | 146 | wf, par, kin, fam |
+| ⚓ | Dock worker | Trade | unloads the ships — ports and containers | 326 | off, wf, loc, kin |
+| 🚛 | Trucker | Trade | drives the long hauls across the states — cargo runs | 136 | wf, kin |
+| ✈️ | Pilot | Trade | flies private planes — air routes and escapes | 145 | wf, off |
+| 🛥️ | Ship captain | Trade | sails boats and freighters — sea routes and voyages | 186 | wf, off |
+| 🍸 | Bar or club owner | Trade | keeps a back room, a door and a place to talk | 280 | loc, off, kin, par |
+| 🛒 | Shopkeeper | Trade | butchers, bakers and pawnbrokers — the street's eyes | 91 | loc, kin, fam, par |
+| 🔑 | Landlord | Trade | rents rooms and buildings — leases and safe houses | 103 | loc, kin |
+| 🚕 | Taxi dispatcher | Trade | knows which car went where, and when | 50 | kin, off |
+| 🩺 | Doctor | Care | patches up the wounded without questions — hospital time | 208 | wf, loc |
+| 💉 | Nurse | Care | holds the hospital's doors and its records | 155 | wf, kin, par, cous |
+| ⚗️ | Chemist | Care | knows precursors and research — the labs | 151 | wf, sp |
+| ✝️ | Priest | Care | keeps the parish, the confessions and sanctuary | 77 | loc |
+| 📚 | Teacher | Care | knows every family on the street | 146 | wf, kin, par, fam |
+| 📰 | Journalist | Fame | writes the stories — the press can help or hurt | 229 | wf, loc, pro, cous |
+| 📸 | Photographer | Fame | takes pictures that become material | 28 | pro |
+| 💋 | Charmer | Fame | wins hearts and their secrets | 130 | loc, pro |
+| ⭐ | Celebrity | Fame | a name that opens doors — reputation | 127 | wf |
+| 🏆 | Athlete | Fame | a hero of the neighbourhood — reputation and bets | 231 | wf, loc, par, fam |
+| 🖼️ | Art dealer | Fame | deals in paintings and their papers — fences and heists | 127 | wf |
+| 🛡️ | Security guard | Inside men | works the night shift at a bank, a museum or a warehouse — heists | 149 | wf, off, con |
+| 🏦 | Bank manager | Inside men | knows the vault's schedule — bank heists start here | 127 | wf |
+| 💎 | Jeweller | Inside men | holds the stones and knows the safe — jewellery heists | 127 | wf |
+| 🏛️ | Curator | Inside men | knows the paintings and the alarms — museum heists | 127 | wf |
+| 🚚 | Armoured-truck driver | Inside men | knows the route and the stops — truck heists | 127 | wf |
+| 📻 | Dispatcher | Inside men | knows which truck carries the most, and when | 127 | wf |
+| 🏠 | Family | Family | blood — the dinner, the tree and the heart | 118 | par, fam, cous |
+| 🦴 | Soldier | Ours | one of ours — Bone 17 or La Cattedrale | 0 |  |
+| 👤 | Recruit | Street | wants work and does not ask what kind | 28 | con, new32 |
+
+**What the test found on its first run (fixed in v125):** the week's recruits had no link; 4 in 10 newcomers had no tie; nobody in the world was a Fence or an Investor; 90 officials had five sentences instead of six; and who-knows-who moved by itself each month (the weekly pool sat in the place groups).
 
 ## 8. The person's file: background, character, looks (Session 64, a proposal)
 

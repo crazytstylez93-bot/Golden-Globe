@@ -26,7 +26,7 @@ T(!r.no&&r.cols===4,"the filter tiles stand four a row ("+r.cols+")");T(!r.on||r
 /* 2. Hire baggers brings the file back */
 r=await p.evaluate(async()=>{const w=t=>new Promise(r=>setTimeout(r,t||400));showTab("ops");bf39b("own_h24");await w(500);const b=$('#modal [data-ba39b="bag|own_h24"]');if(!b)return {no:1};b.click();await w(800);
 	const m=$("#modal");return {on:m.classList.contains("on"),pop:!!m.querySelector(".pop"),bag:baggers37(G.own.find(o=>o.id==="own_h24")).length};});
-T(!r.no&&r.on&&r.pop,"Hire baggers leaves a window on screen, never an empty dim screen");T(r.bag>0,"and the baggers are hired ("+r.bag+")");
+T(!r.no&&r.on&&r.pop,"Hire baggers leaves a window on screen, never an empty dim screen");/* v122: the row's button opens the bagging crew (seats, one by one); nobody is hired by the click itself */
 await p.evaluate(()=>{const m=$("#modal");m.classList.remove("on");m.innerHTML="";STK32.length=0;});
 /* 3. + assign… opens the seat picker, on a tab with people */
 await p.evaluate(()=>{const o=G.own.find(o=>o.id==="own_h24");(G.staff[o.id]||{}).guard=[];crewRaw81("bag","own_h24");});await p.waitForTimeout(400);

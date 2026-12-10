@@ -100,7 +100,7 @@ Operations is everything you own and produce. It lists your buildings, split bet
 | Warehouses | Storage and garages, the hub of the chain; link them to trap houses; a crew lowers seizure risk. |
 | The Flow | (v37, replaces Street Lines) Filters All · Continent · Land/State · City · District (red TBA where nothing lies below). One row per set: warehouse or pickup → trap house (hidden kg per product, fixed by type) → bagging rooms (HIRE / FILL / ✕) → runner (＋ RUNNER buys a car and a driver) → ⭐ commander of the city + 🎖️ lieutenant of the set (red when a set of 3+ lacks them) → the crews, empty seats and ADD. A full house says "⚠ full — corners sell X%". |
 | Street Prices | Price index per drug and city; your sales, busts, the crackdown and shipments move LA's price. |
-| Distribution | (v36) What every market takes a month: USA → state → hub city → Los Angeles districts (your corners x / y in green), TBA where the files have no numbers; the dossier's 2025 California report (projected totals, observations, city power rankings). |
+| ~~Distribution~~ | (v36) The demand report — removed in v125 (the owner). |
 | Drug Prices | (v36) A fold per product: purity tiers (wholesale, street value, street price, multiplier, LA today), buy here / sell there between hub cities, the profit matrix of a crew line; the Crew Progression Tracker and the summary snapshot. |
 | Production | The whole chain at a glance, with the bottleneck step in red. |
 | Stash & Inventory | What you hold in LA and abroad; sell to a fence (50%) or a wholesale buyer (80%), ship stock home. |
@@ -168,6 +168,7 @@ Family & Crew is everyone around Luis, from blood family to soldiers. A members 
 | Hearts | (v44) Seven cards (couples, seeing each other, weddings booked, births rolled, households, the matchmaker, whispers), Nonna's card, filters Everything · Weddings · Seeing each other · Couples · Likes · Dislikes · The bone dice · Traits; CANCEL a booked wedding; SEE THE ROLL for every birth. |
 | Family | (v44: household tabs on top — ＋ a new household from single grown-ups, ✕ sends them back; Nonna's matchmaker card; a ＋ PARTNER box next to every single grown-up opens who fits and the wedding calendar; affair children have a grey card) (v32: icons 🩸 💍 ✝️ beside the names; new households — Rocco, Gio, Noah, Lina, Antonio) The family tree from Nonna down: click an adult for a legal role (no trust cost) or the crew (splits the family, Nonna reacts); minors greyed until 18; births, weddings and relatives from Italy; send for family from Italy. v53: the royal Virelli look with a tree crest, and zoom buttons (− ＋ ⤢ FIT 1:1, drag to pan). |
 | Contacts | Named people to meet ($100), build trust, recruit at 75+. |
+| Rolodex | (v125, Family & Crew › People) Everyone by job: 62 jobs in eight groups with known / all, red where we know nobody; the open job says what it is for and shows its people; WHERE (a city) and SHOW (everyone / people we know / not met). |
 | Who We Know | (v32, under Luis & Family) Everyone Luis knows by place → organisation → rank; ??? for people not met yet; filters and search; a chip opens the card. A contact's card has TALK, DINNER, ASK A FAVOUR and TALK THEM IN; every card shows 13 skills, and the inner circle has a 📖 story with HELP. Any name inside a popup opens on top; Close returns to the previous card. |
 
 ## ⚔️ Underworld
