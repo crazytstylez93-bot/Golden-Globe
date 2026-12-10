@@ -1795,3 +1795,9 @@ The owner: "Okay check the full file for bugs, wrong code, double code and lag".
 - **Golden rule 22:** the 25 lines of the plan, the five ideas (6, 7, 9, 12, 13) and the three corrections on The Flow are checked line by line at the top of the report.
 - **Next:** the city-links ladder on the Links tab (Always · First contact · A building here · The crown), then San Bernardino (golden rule 24, its real outfits in `OUT121`); Springwells as Detroit's 18th district when Detroit is built.
 
+### Session 66 — v123: the city-links ladder (2026-12-10)
+
+- **The owner:** "Okay do the next things, then make a list of what to do." The ladder was agreed the day before ("Ok for all").
+- **Built:** the Links tab as four rungs (Always · First contact · A building here · The crown): the strip, each rung's head (✔ / NEXT / 🔒, what opens it, what it gives, one button: ❓ HOW → 🏗️ BUILD HERE → 🏴 CONQUEST), every v121 link under its rung with a tip, nine ⏳ Coming chips for the links not built yet, the map's hover card of a locked city says what opening it gives. No saved state.
+- **Found while testing:** a list inside a paragraph fell out of it (the lock lines are a `div` now); the old v121 body of `linksTab121` emptied with `dup.js`.
+- **Tests:** `v123.js` 45 / 45 at 1440 and 1294; `v121.js` (99) and `city.js` brought in line (four rungs instead of five boxes); `dup.js` 0.

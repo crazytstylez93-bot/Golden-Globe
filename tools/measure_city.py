@@ -1,6 +1,7 @@
 """Measure the district outlines on one of the owner's city posters (v120, Session 65).
 Works for any poster of the 1122 x 1402 kind (title, districts on a map, a landmark), with a config file:
   {"seeds": {"<district id>": [[x, y], ...]}, "cuts": [[[x, y], [x, y], ...], ...], "de": 14, "grow": 3}
+  pixel mode: add "mode": "pixel", "bg": [[x, y], ...] (samples of the outside), "far", "sigma", "open"; cuts split two neighbours of one colour.
 1. Split the poster into patches bounded by the painted borders (cream / gold lines, thin bright lines) and the manual cuts.
 2. Each district starts from the patches under its seed points; its colour is their mean colour.
 3. A district grows into neighbouring patches whose colour is close to its own (Delta E < de; small patches a bit more),
@@ -106,7 +107,8 @@ if cfg.get("mode") == "pixel":
         arg[~OUTL] = -1
     else:
         arg[np.sqrt(best) > cfg.get("far", 22)] = -1
-    arg[cream | gold] = -1
+    if cfg.get("lines", True): arg[cream | gold] = -1   # "lines": false for a poster whose street grid is as bright as its borders
+    arg[ndi.binary_dilation(cut, iterations=cfg.get("cutw", 1))] = -1   # manual cuts also split two districts of one colour in pixel mode
     lbl = np.full((H, W), -1)
     for i, k in enumerate(ids):
         m = ndi.binary_opening(arg == i, iterations=cfg.get("open", 2))

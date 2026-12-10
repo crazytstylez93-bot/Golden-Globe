@@ -140,14 +140,14 @@ for(const C of CITIES){
 		const S=out.sis[0];if(S){V.news=[];V.pat={};const u=districtsOf(S)[0];G.heat=G.heat||{};const h0=G.heat[u]=20;news121(C,"A test headline from "+C+".","test");newsDaily121(day+V121.news.days-1);const early=!!V.pat[S];
 			newsDaily121(day+V121.news.days);out.news={early,pat:!!V.pat[S],heat:G.heat[u]-h0,to:(V.news[0]||{}).to||[]};}
 		// the Links tab
-		cityPop90(C,"lnk");const P=document.querySelector('#modal.on .pop'),bx=P?P.querySelectorAll('.lk121g .lb121').length:0,tx=P?P.textContent:"";out.tab={bx,bad:/undefined|NaN|\[object/.test(tx),fit:P?P.getBoundingClientRect().bottom<=innerHeight+1:false};
+		cityPop90(C,"lnk");const P=document.querySelector('#modal.on .pop'),bx=P?P.querySelectorAll('.lad123 .rg123').length:0,tx=P?P.textContent:"";out.tab={bx,bad:/undefined|NaN|\[object/.test(tx),fit:P?P.getBoundingClientRect().bottom<=innerHeight+1:false};
 		G.v121=JSON.parse(keep.v);G.rep23.pl=JSON.parse(keep.pl);G.heat=JSON.parse(keep.heat);if(G.v91&&keep.hl!=="null")G.v91.hl=JSON.parse(keep.hl);return out;},C);
 	T(r.roads>=2&&r.roadTxt,`${r.roads} roads lead out of ${C}, each to a city on the map with its road named`);
 	T(r.sis.length>=1,"a sister city: "+r.sis.join(", "));
 	T(r.echo>0,`the echo reaches it: a name of 400 in ${r.src} is heard here as +${r.echo}`);
 	T(r.tie>=1,C==="Los Angeles"?`${r.tie} family ties lead out of Los Angeles`:`${r.tie} family ties lead to it from Los Angeles and our people`);
 	T(r.news&&!r.news.early&&r.news.pat&&r.news.heat===1&&r.news.to.includes(r.sis[0]),"a headline from "+C+" reaches "+r.sis[0]+" a week later (heat +1, a patrol more), not a day sooner");
-	T(r.tab.bx===5&&!r.tab.bad&&r.tab.fit,"the city page's Links tab: five boxes, one view, no undefined");
+	T(r.tab.bx===4&&!r.tab.bad&&r.tab.fit,"the city page's Links tab: the ladder's four rungs, one view, no undefined");
 	await clean(p);
 	// 11. every tab of the game
 	for(const t of ["missions","circle","ops","logistics","crew","under","fin","codex","map"]){await p.evaluate(t=>{try{showTab(t);}catch(e){}},t);await p.waitForTimeout(150);}

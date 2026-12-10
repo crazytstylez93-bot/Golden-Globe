@@ -33436,7 +33436,7 @@ const SPEC114={
 	city(P,[n]){const C=city90(n);if(!C)return null;const pw=q114(P,".pw91"),tb=q114(P,".tb91"),cc=tb&&tb.querySelector(".cc91"),cq=(P.textContent.match(/Conquest\s*(\d)\s*\/\s*5/)||[])[1];let heat=0;try{heat=avgHeat90(n);}catch(e){}
 		const tabs=tb?[...tb.querySelectorAll("[data-t91]")]:[];const body=q114(P,".bd62");
 		return {picNode:pw,rings:[[cq!=null?cq/5*100:0,cq!=null?cq+"/5":"—","CONQUEST",RG114[0]],[heat,Math.round(heat),"HEAT",heat>=60?RG114[3]:heat>=35?RG114[2]:RG114[1]]],
-			facts:cc?[cc]:[],main:body?[...body.children].filter(x=>x!==tb):[],rail:tabs.map(b=>({b,s:{ctl:"status, the streets, conquest",build:"what we can build here",off:"who can be bought",jobs:"heists and raids in the city",prj:"projects to invest in",est:"houses for sale",ppl:"the locals and their streets",lnk:"roads, family, outfits, news"}[b.dataset.t91]||""}))
+			facts:cc?[cc]:[],main:body?[...body.children].filter(x=>x!==tb):[],rail:tabs.map(b=>({b,s:{ctl:"status, the streets, conquest",build:"what we can build here",off:"who can be bought",jobs:"heists and raids in the city",prj:"projects to invest in",est:"houses for sale",ppl:"the locals and their streets",lnk:"the ladder: what runs, what is next"}[b.dataset.t91]||""}))
 				.concat(rail114(foot114(P),b=>/map/i.test(b.textContent)))};},
 	holding(P,[hid]){const H=(H35||[]).find(h=>h.id===hid);if(!H)return null;const own=qa114(P,".shc35"),seated=own.filter(x=>!x.classList.contains("vac")).length,rows=qa114(P,".lines table tbody tr"),
 			open=rows.filter(r=>+((r.children[3]||{}).textContent||0)>0).length;
@@ -35656,36 +35656,7 @@ function daily121(day){if(MAPWIN||!G)return;const V=v121Fix();
 
 /* ---------- 12. the city page: 🔗 Links ---------- */
 const TAB121=[["lnk","🔗 Links"]];
-function linksTab121(n){const C=city90(n);if(!C)return "";const V=v121Fix(),day=Math.floor(G.t),E=V121.echo,pm=x=>(x>0?"+":"")+x,pc=x=>(x>0?"+":"")+Math.round(x*100)+"%",
-	row=(i,l,v,c,tip)=>`<div class="cr90 ${c||""}"${tip?` data-tip="${esc(tip)}"`:""}><span>${i}</span><b>${l}</b><i>${v}</i></div>`,box=(t,tip,body)=>`<div class="lb121"><h4>${t} ${tip?ii(tip):""}</h4>${body}</div>`;
-	/* roads */
-	const sis=sisters121(n),R=roads121(n).slice().sort((a,b)=>a.km-b.km).slice(0,6);
-	const b1=sis.map(s=>row("👯",`Sister city: <a class="lk121" data-c121="${esc(s.c)}">${esc(s.c)}</a>`,esc(s.road),told121(n)?"ok":"",s.story+" Finish the city story in one and the first step in the other is free."+(told121(s.c)?" "+s.c+"'s story is told.":""))).join("")
-		+(R.map(e=>row("🛣️",`<a class="lk121" data-c121="${esc(e.to)}">${esc(e.to)}</a>`,esc(e.road)+" · "+num(e.km)+" km"+(isOpen121(e.to)?"":" · 🔒"))).join("")||`<p class="small">No road: only the sea and the air reach ${esc(n)}.</p>`)
-		+(free121(n)?row("🎁","First step free","a gift from "+esc(free121(n).from),"ok"):"");
-	/* the word about us */
-	const e=echo121(n),S=echoSrc121(n).rows.slice(0,3),W=word121(n),h=hubOf23(n),open=isOpen121(n);let b2=row("📣","Echo of our name",`⚖️ ${pm(e.l)} · ☠ ${pm(e.u)}`,e.u>0?"ok":e.u<0?"bad":"","What other cities say about us here: 5% of a city's name within 200 km, 2% in the same state, 1% in the country, 0.3% on the continent, each month; a bad name travels half as fast again.");
-	b2+=S.map(s=>row("↪",`from ${esc(s.c)}`,`☠ ${pm(Math.round(s.u*10)/10)} · ⚖️ ${pm(Math.round(s.l*10)/10)} a month at ${(s.r*100).toFixed(s.r<.01?1:0)}%`)).join("");
-	b2+=row("🗣️",`The state's word (${esc(W.where||"—")})`,`level ${W.lv} · first contact −${Math.round(W.pct*100)}%`,W.lv?"ok":"");
-	if(h&&!open){const c0=TC121(h),K=cost121(h,c0);b2+=row("🤝","First contact",`${money(c0)} → <b>${money(K.v)}</b> (${pc(-K.d)}) · chance ${pm(chance121(n))}`,K.d>0?"ok":K.d<0?"bad":"");}
-	else b2+=row("🤝","First contact",open?"open":"no talks here: the city opens with its country","ok");
-	/* family */
-	const KN=kinIn121(n),mine=KN.filter(k=>k.ours),oth=KN.filter(k=>!k.ours&&k.met),nm=x=>`<a class="wn118${met118(rg118(x))?" met":""}" data-p24="${esc(x)}">${esc(x)}</a>`;
-	const b3=(mine.slice(0,6).map(k=>row("🧳",nm(k.b),`${esc(short22(k.a))}'s ${esc(k.rel)}`,"ok")).join("")+oth.slice(0,4).map(k=>row("✉️",nm(k.b),`${esc(k.rel)} of ${esc(short22(k.a))}, whom we know`)).join(""))
-		||`<p class="small">Nobody of ours has family in ${esc(n)} yet. ${KN.length} of its people have relatives in our other cities.</p>`;
-	/* the streets */
-	const outs=OUT121.filter(O=>O.city===n),clubs=Object.keys(HOME121).filter(id=>home121(id)===n),MR=memRows121(n).slice(0,4);
-	const b4=outs.map(O=>row(O.em,`<span class="ch34" data-o34="${esc(O.oid)}">${esc(O.n)}</span>`,"⚡".repeat(O.t)+(O.ban&&FAC[O.ban]?" · rides with the "+esc(FAC[O.ban].n):" · its own banner")+" · "+O.home.map(z=>esc((place90(z)||{n:z}).n)).slice(0,2).join(", "),"",O.x)).join("")
-		+clubs.map(id=>{const o=org34o(id);return o?row("🏍️",`<span class="ch34" data-o34="${esc(id)}">${esc(o.n)}</span>`,"mother chapter · "+esc(HOME121[id][1]),"","A hit on a club in its mother city counts double in every other chapter."):"";}).join("")
-		+MR.map(m=>row(m.v<0?"🩸":"🕊️",`<span class="ch34" data-o34="${esc(m.o.id)}">${esc(m.o.n)}</span>`,(m.v<0?"remembers a hit ":"remembers a kindness ")+pm(Math.round(m.v)),m.v<0?"bad":"ok")).join("")
-		||`<p class="small">The country-wide names hold these streets; no local outfit is written yet, and nobody here remembers us.</p>`;
-	/* news, prices, heat */
-	const NW=V.news.filter(x=>x.c===n||(x.to||[]).includes(n)||(!x.to&&reach121(x.c).includes(n))).slice(-4).reverse(),rp=ripple121(n,day),LN=lanes121(n),lh=laneHeat121(n);
-	const b5=(NW.map(x=>row("📰",x.c===n?"from here":"from "+esc(x.c),esc(x.t)+(x.to?"":" · arrives in "+Math.max(0,x.due-day)+" d"))).join("")||`<p class="small">No news on the road.</p>`)
-		+row("💊","Price ripple",rp?pc(rp)+" on the street today":"none",rp>0?"ok":rp<0?"bad":"","A seized load (+6%), a crackdown (+4%) or a flood of product (−6%) in a city reaches the cities one road away at half strength two weeks later, and two roads away at a quarter after four weeks.")
-		+row("🚚","Our cargo lanes",LN.length?LN.map(esc).join(", ")+(lh?" · heat +"+lh:""):"none",lh?"bad":"","A crackdown in a city raises the base heat of the cities our own loads tie it to: +5 a city, at most +15, while the lane was used in the last 30 days.")
-		+(V.pat[n]>day?row("🚓","One more patrol",`${V.pat[n]-day} days left`,"bad"):"");
-	return `<div class="lk121g">${box("🛣️ ROADS & SISTER CITY","Roads carry the news, the prices and the heat. A sister city shares a road and a story.",b1)}${box("📣 THE WORD ABOUT US","Runs by itself, even while the city is locked. [PROPOSED]",b2)}${box("🧳 FAMILY HERE","Relatives of our people are met the day the city opens and start "+V121.kin.warm+" points warmer. A contact we know elsewhere with family here writes one letter of introduction (three a city at most).",b3)}${box("🔫 THE STREETS","The real local outfits and the clubs founded here. A hit on a set is remembered by its sister sets: half in the same city, a quarter within 200 km, a tenth beyond; it fades 15% a month.",b4)}${box("📰 NEWS · PRICES · HEAT","A kill, a raid, a crackdown or a city taken is a headline within 400 km, and in the sister city, a week later: heat +1 and one more patrol for 30 days.",b5)}</div>`;}
+function linksTab121(){}
 {const _t=tab91;tab91=function(n,t){if(t==="lnk"){try{return linksTab121(n);}catch(e){console.warn("v121 links",e);return "<p>—</p>";}}return _t.apply(this,arguments);};}
 document.addEventListener("click",e=>{const x=e.target.closest&&e.target.closest("[data-c121]");if(!x)return;e.stopPropagation();e.preventDefault();try{cityPop90(x.dataset.c121,"lnk");}catch(err){}},true);
 try{TUTOR["main|City links"]="Cities talk to each other, and it runs by itself. Open a city's page and click 🔗 Links. THE WORD ABOUT US: each month a share of the name we earned in other cities arrives here (5% within 200 km, 2% in the same state, 1% in the country, 0.3% on the continent; a bad name travels half as fast again), and it makes first contact cheaper or dearer; each level of our Underworld name in the state takes another 5% off. FAMILY HERE: relatives of our people are met the day the city opens and start 20 points warmer; a contact we know elsewhere writes a letter of introduction. THE STREETS: the real local gangs, the clubs' mother chapters, and what their sister sets remember of us. NEWS, PRICES, HEAT: a big event is a headline within 400 km (and in the sister city) a week later, a seized load or a crackdown moves the prices along the roads, and a crackdown follows our own cargo. SISTER CITIES share a road and a story: finish the city story in one and the first step in the other is free. All numbers are [PROPOSED].";}catch(e){}
@@ -36271,9 +36242,96 @@ TUTOR["main|The building file"]="A building's file says what it needs. The red s
 {const k="main|Needs you";TUTOR[k]=(TUTOR[k]||"")+" 📂 LATER at the end of the row puts away everything that does not stop the clock, in one click — it waits on the desk behind ＋. When a house misses people and nobody of ours is free, the alert says so and its GO opens Recruiting. The standing orders (laundering, street lines, crews, scouting) take the most loyal free made man by themselves.";}
 /* ===== end v122 part 6 ===== */
 
-
-
-
+/* ===== v123: the city-links ladder (the owner, Session 66: "Ok for all") =====
+   The Links tab of the city page is one ladder of four rungs: Always · First contact · A building here · The crown.
+   The rung the city stands on is lit; every link sits under its rung — green or red when it runs (with its number), dim while the rung is
+   not reached (with what it will give); a locked rung says what opens it, the next one is marked NEXT. Links not built yet stand under
+   their rung as ⏳ COMING. The map's hover card of a locked city gains one line: what opening it gives. No saved state. */
+const V123={road:6,out:9,fam:5,news:3};
+const SOON123={3:[["🛣️","A road learns","Every run between two of our cities will make the next one a little cheaper and safer."],["🎖️","One lieutenant, two towns","A lieutenant will cover trap houses in two of our cities that lie close to each other."],["🧼","The washing city","A city whose focus is washing will launder for all our cities in its state."],["💼","Officials talk","An official on the payroll here will make the same seat cheaper in the state's other cities."],["🎴","The cartel hears","A house here will bring the rival cartel sooner to the cities next door."]],
+	4:[["🌒","The crown's shadow","A taken city will add to our name in every city within 200 km, each month."],["💰","Tribute upward","A taken city will pay its region's capo; three taken cities in one state will make a State Crown."],["🏃","Refuge","A man on the run from another city will be able to hide in a taken city."],["🐀","Snitch chains","A rat here will be able to name our buildings in the sister city."]]};
+const RUNG123=[["🌍","ALWAYS"],["🤝","FIRST CONTACT"],["🏚️","A BUILDING HERE"],["👑","THE CROWN"]];
+function own123(n){const C=city90(n);if(!C)return [];const U=C.units;return (G.own||[]).filter(o=>U.includes(o.dist));}
+function step123(n){let op=false;try{op=isOpen121(n);}catch(e){}if(!op)return 1;let cr="";try{cr=crown43c(n);}catch(e){}if(cr)return 4;return own123(n).length?3:2;}
+function miss123(n){try{return gaps90("city",n).filter(x=>!x[1]).map(x=>x[0]);}catch(e){return [];}}
+/* what opening a locked city gives — one short line (the map's hover card, the rung's tip) */
+function gives123(n){const out=[];try{const h=hubOf23(n);if(h&&!isOpen121(n)){const c0=TC121(h),K=cost121(h,c0);if(K.d)out.push("first contact "+(K.d>0?"−":"+")+Math.abs(Math.round(K.d*100))+"%");}
+		const k=kinIn121(n).filter(x=>x.ours).length;if(k)out.push(k+" relative"+(k>1?"s":"")+" of our people");const s=sisters121(n)[0];if(s)out.push("sister city "+s.c);
+		const o=OUT121.filter(O=>O.city===n).length;if(o)out.push(o+" local outfit"+(o>1?"s":""));const e=echo121(n);if(e.u)out.push("the echo of our name ☠ "+(e.u>0?"+":"")+e.u);}catch(e){}return out;}
+linksTab121=function(n){const C=city90(n);if(!C)return "";const V=v121Fix(),day=Math.floor(G.t),pm=x=>(x>0?"+":"")+x,pc=x=>(x>0?"+":"")+Math.round(x*100)+"%",
+	st=step123(n),open=st>=2,h=hubOf23(n),own=own123(n),K=V121.kin,q=C.q;let crown="";try{crown=crown43c(n)||"";}catch(e){}
+	const row=(ic,l,v,c,tip)=>`<div class="lr123 ${c||""}"${tip?` data-tip="${esc(tip)}"`:""}><span>${ic}</span><b>${l}</b><i>${v}</i></div>`,
+		wide=(ic,l,chips,tip)=>`<div class="lw123"${tip?` data-tip="${esc(tip)}"`:""}><span>${ic}</span><b>${l}</b><div>${chips}</div></div>`,
+		chip=(html,c,tip)=>`<span class="lc123 ${c||""}"${tip?` data-tip="${esc(tip)}"`:""}>${html}</span>`,
+		soon=i=>wide("⏳","Coming",SOON123[i].map(s=>chip(s[0]+" "+esc(s[1]),"sn",s[2]+" Not built yet.")).join(""),"These links are planned for this rung and are not in the game yet."),
+		cut=(t,m)=>{t=String(t||"");return t.length>m?t.slice(0,m-1).trim()+"…":t;};
+	/* ---- 1 · always ---- */
+	const e=echo121(n),S=echoSrc121(n).rows.slice(0,3),W=word121(n),rp=ripple121(n,day),KN=kinIn121(n),mine=KN.filter(k=>k.ours),oth=KN.filter(k=>!k.ours&&k.met),
+		NW=V.news.filter(x=>x.c===n||(x.to||[]).includes(n)||(!x.to&&reach121(x.c).includes(n))).slice(-V123.news).reverse(),
+		sis=sisters121(n),R=roads121(n).slice().sort((a,b)=>a.km-b.km).slice(0,V123.road),outs=OUT121.filter(O=>O.city===n),clubs=Object.keys(HOME121).filter(id=>home121(id)===n),MR=memRows121(n).slice(0,4);
+	const roadChips=sis.map(s=>chip(`👯 <a class="lk121" data-c121="${esc(s.c)}">${esc(s.c)}</a> · ${esc(s.road)}`,"gd",s.story+" Sister cities share a road and a story: finish the city story in one and the first step in the other is free."+(told121(s.c)?" "+s.c+"'s story is told.":""))).join("")
+			+R.filter(x=>!sis.some(s=>s.c===x.to)).map(x=>chip(`<a class="lk121" data-c121="${esc(x.to)}">${esc(x.to)}</a> · ${num(x.km)} km${isOpen121(x.to)?"":" 🔒"}`,"",x.road+" · "+num(x.km)+" km. Roads carry the news, the prices and the heat.")).join("")
+			||chip("no road: only the sea and the air reach it","sn"),
+		streetChips=outs.slice(0,V123.out).map(O=>chip(`${O.em} <span class="ch34" data-o34="${esc(O.oid)}">${esc(O.n)}</span> ${"⚡".repeat(O.t)}`,"",(O.x||"")+" "+(O.ban&&FAC[O.ban]?"Rides with the "+FAC[O.ban].n+".":"Its own banner.")+" Home: "+O.home.map(z=>(place90(z)||{n:z}).n).slice(0,3).join(", ")+".")).join("")
+			+clubs.map(id=>{const o=org34o(id);return o?chip(`🏍️ <span class="ch34" data-o34="${esc(id)}">${esc(o.n)}</span> · mother chapter`,"gd",HOME121[id][1]+" A hit on a club in its mother city counts double in every other chapter."):"";}).join("")
+			+MR.map(m=>chip(`${m.v<0?"🩸":"🕊️"} <span class="ch34" data-o34="${esc(m.o.id)}">${esc(m.o.n)}</span> ${pm(Math.round(m.v))}`,m.v<0?"bad":"ok",(m.v<0?"Remembers a hit on a sister set.":"Remembers a kindness.")+" It fades 15% a month.")).join("")
+			||chip("the country-wide names hold these streets","sn");
+	const r1=row("📣","Echo of our name",`⚖️ ${pm(e.l)} · ☠ ${pm(e.u)}`,e.u>0?"ok":e.u<0?"bad":"","What other cities say about us here: 5% of a city's name within 200 km, 2% in the same state, 1% in the country, 0.3% on the continent, each month; a bad name travels half as fast again."+(S.length?" Now: "+S.map(s=>"from "+s.c+" ☠ "+pm(Math.round(s.u*10)/10)+" a month").join(", ")+".":""))
+		+row("🗣️","The state's word",`${esc(W.where||"—")} · level ${W.lv}`,W.lv?"ok":"","Each level of our Underworld name in the state takes 5% off first contact in its cities (30% at most) and starts the city's cartel 3 points warmer.")
+		+row("📰","News on the road",NW.length?esc(cut(NW[0].t,46)):"none","",NW.length?NW.map(x=>(x.c===n?"From here: ":"From "+x.c+": ")+x.t+(x.to?"":" (arrives in "+Math.max(0,x.due-day)+" days)")).join(" · "):"A kill, a raid, a crackdown or a city taken is a headline within 400 km, and in the sister city, a week later: heat +1 and one more patrol for 30 days.")
+		+row("💊","Price ripple",rp?pc(rp)+" on the street":"none",rp>0?"ok":rp<0?"bad":"","A seized load (+6%), a crackdown (+4%) or a flood of product (−6%) in a city reaches the cities one road away at half strength two weeks later, and two roads away at a quarter after four weeks.")
+		+row("🧳","Family elsewhere",KN.length?KN.length+" ties to other cities":"none","","People here who have a relative in another city. A relative of one of ours is met the day the city opens.")
+		+(V.pat[n]>day?row("🚓","One more patrol",`${V.pat[n]-day} days left`,"bad","A headline about us reached this city."):"")
+		+wide("🛣️","Roads",roadChips)+wide("🔫","The streets",streetChips,"The real local outfits and the clubs founded here. A hit on a set is remembered by its sister sets: half in the same city, a quarter within 200 km, a tenth beyond.");
+	/* ---- 2 · first contact ---- */
+	let fc;if(open)fc=row("🤝","First contact","open","ok");else if(h){const c0=TC121(h),X=cost121(h,c0);fc=row("🤝","First contact",`${money(c0)} → <b>${money(X.v)}</b> (${pc(-X.d)}) · chance ${pm(chance121(n))}`,X.d>0?"ok":X.d<0?"bad":"","The echo of our name and the state's word make the first talks cheaper or dearer.");}
+		else fc=row("🤝","First contact","opens with its country","");
+	const nm=x=>`<a class="wn118${met118(rg118(x))?" met":""}" data-p24="${esc(x)}">${esc(short22(x))}</a>`,wrote=oth.filter(k=>V.intro[key44(k.a,k.b)]===2).length,can=Math.min(K.letters,oth.filter(k=>!V.intro[key44(k.a,k.b)]).length),
+		d0=clamp(Math.round(e.u/V121.echo.op),-V121.echo.opMax,V121.echo.opMax),warm=W.lv*V121.word.warm;
+	const r2=fc
+		+row("✉️","Letters of introduction",open?(wrote?wrote+" written":"none written"):(can?can+" contact"+(can>1?"s":"")+" can write one":"nobody yet"),open&&wrote||!open&&can?"ok":"","A contact we know elsewhere with family here writes one letter of introduction when the city opens: "+K.letters+" a city at most, once per tie.")
+		+row("🎴","The cartel starts warmer",q&&FAC[q.syn]?esc(FAC[q.syn].n)+" "+pm(warm):"no cartel behind these streets",warm>0?"ok":"","The state's word: "+V121.word.warm+" points for each level of our name in the state, given once, the day the city opens.")
+		+row("👥","Its people start",d0?pm(d0)+" towards us":"neutral",d0>0?"ok":d0<0?"bad":"","The locals start from the echo of our name: one point for every "+V121.echo.op+" of the echo, at most ±"+V121.echo.opMax+".")
+		+(mine.length?wide("🧳",open?"Family met · +"+K.warm:"Family here · +"+K.warm,mine.slice(0,V123.fam).map(k=>chip(nm(k.b)+" · "+esc(short22(k.a))+"'s "+esc(k.rel),"ok")).join("")+(mine.length>V123.fam?chip("＋"+(mine.length-V123.fam),"sn"):""),"Relatives of our people are met the day the city opens and start "+K.warm+" points warmer.")
+			:row("🧳","Family here","nobody of ours yet","","When one of our people has a relative here, he is met the day the city opens and starts "+K.warm+" points warmer."));
+	/* ---- 3 · a building here ---- */
+	const LN=lanes121(n),lh=laneHeat121(n),kg=Math.round((V.kgm&&V.kgm[n])||0),fl=!!(V.kgm&&V.kgm["f|"+n]),P=V121.px;
+	const r3=row("🏠","Our buildings",own.length?String(own.length):"none",own.length?"ok":"")
+		+row("🚚","Our cargo lanes",LN.length?LN.map(esc).join(", "):"none",LN.length?"ok":"","A load of ours from or to this city makes a lane for "+V121.lane.days+" days.")
+		+row("🌡️","Heat follows the cargo",lh?"+"+lh+" base heat":"quiet",lh?"bad":"","A crackdown in a city raises the base heat of the cities our own loads tie it to: +"+V121.lane.heat+" a city, at most +"+V121.lane.cap+".")
+		+row("🌊","Flooding the street",fl?"flooded · "+pc(P.flood)+" on the roads":num(kg)+" / "+num(P.floodKg)+" kg this month",fl?"bad":"",num(P.floodKg)+" kg sold here in one month pushes the street price down "+Math.abs(Math.round(P.flood*100))+"% once, and the roads carry it on.")
+		+soon(3);
+	/* ---- 4 · the crown ---- */
+	const stN=(()=>{try{const c=(G.cityOps||{})[n];return c?(c.step||0):0;}catch(e){return 0;}})(),told=told121(n),gf=free121(n);
+	const r4=row("👑","City Crown",crown?nm(crown):"vacant",crown?"ok":"")
+		+row("📰","A crown is a headline",crown?"told within "+V121.news.km+" km":"when the city is taken",crown?"ok":"","A city taken is news in the cities within "+V121.news.km+" km and in the sister city, a week later.")
+		+(sis.length?row("🎁","The sister's gift",gf?"first step free here · from "+esc(gf.from):told?"given: "+sis.map(s=>esc(s.c)).join(", ")+" starts free":n==="Los Angeles"?"when Los Angeles has its crown":"city story "+stN+" / "+CITY_STEPS.length,gf||told?"ok":"","Finish the city story in one sister city and the first step of the other is free."):"")
+		+soon(4);
+	/* ---- the rungs ---- */
+	const ms=open?[]:miss123(n),cq=q?(()=>{try{return cqSteps29(q).filter(s=>s[2]).length;}catch(x){return 0;}})():0,gv=open?[]:gives123(n);
+	const sub=[ "Runs by itself, even while the city is locked.",
+			open?(n==="Los Angeles"?"Home.":"Open"+(V.seen[n]!=null&&V.seen[n]>0?" since "+fmtDate(V.seen[n],1):"")+"."):"",
+			own.length?own.length+" building"+(own.length>1?"s":"")+" of ours here.":"",crown?esc(short22(crown))+" wears the crown.":""],
+		lock=["",ms.length?`<ul>${ms.map(t=>`<li>✘ ${esc(t)}</li>`).join("")}</ul>`:"Everything is ready: open the talks on the map.",
+			open?"Buy or build anything in "+esc(n)+".":"First contact comes first.",
+			(q?"Conquest "+cq+" / 5, then seat a City Crown.":"Seat a City Crown here.")],
+		btn=["",!open&&!MAPWIN?`<button class="btn62 gd62 sm107" data-hw123="${esc(n)}">❓ HOW</button>`:"",
+			open&&!own.length?`<button class="btn62 gd62 sm107" data-c123="build|${esc(n)}">🏗️ BUILD HERE</button>`:"",
+			open&&!crown&&q?`<button class="btn62 gd62 sm107" data-c123="cq|${esc(n)}">🏴 CONQUEST</button>`:""],
+		rows=[r1,r2,r3,r4];
+	const rung=i=>{const on=st>=i+1,nx=i===st,k=on?"on":nx?"nx":"lk";return `<div class="rg123 ${k}" data-rg123="${i+1}"><div class="rh123"><em>${on?"✔":i+1}</em><h4>${RUNG123[i][0]} ${RUNG123[i][1]}</h4>${on?`<p>${sub[i]}</p>`:`<div class="lp123">${nx?"<u>NEXT</u>":"🔒"} ${lock[i]}</div>${i===1&&gv.length?`<p class="gv123">Gives: ${esc(gv.slice(0,3).join(" · "))}</p>`:""}${btn[i]}`}</div><div class="rb123">${rows[i]}</div></div>`;};
+	return `<div class="lad123" data-ok107="1" data-n123="${esc(n)}"><div class="ls123">${RUNG123.map((r,i)=>`<span class="${st>=i+1?"on":i===st?"nx":""}">${st>=i+1?"✔":i+1} ${r[0]} ${r[1]}</span>`).join("<i>›</i>")}${ii("The ladder of city links. ALWAYS runs by itself, even while the city is locked. FIRST CONTACT is the talks in the city (or its country opening). A BUILDING HERE is any building of ours in the city. THE CROWN is the city taken and a City Crown seated. Green and red links run now, with their number; dim links show what their rung will give; ⏳ COMING links are planned and not in the game yet. All numbers are [PROPOSED].")}</div>${[0,1,2,3].map(rung).join("")}</div>`;};
+/* HOW for the first-contact rung: what is missing, as the HOW window's cards */
+function how123(n){const ms=miss123(n);let N=[];try{N=parse107(ms.join(". "));}catch(e){}if(ms.some(t=>/Connections made on/.test(t)))N.push({k:"trip",n:null});if(ms.some(t=>/A way in with/.test(t)))N.push({k:"rel",n:null});
+	if(ms.some(t=>/empire power/.test(t))){try{const w=look107("Empire power");if(w&&w.length)N.push({k:"look",n:null,w,where:w.where});}catch(e){}}
+	N.push({k:"city",n:null});const seen={};N=N.filter(x=>seen[x.k]?0:(seen[x.k]=1));try{return how107("First contact in "+n+": "+ms.join(". "),{N,act:"Open "+n});}catch(e){console.warn("v123",e);return false;}}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-hw123],[data-c123]");if(!t)return;e.stopPropagation();e.preventDefault();
+	try{if(t.dataset.hw123){how123(t.dataset.hw123);return;}const [k,n]=t.dataset.c123.split("|");if(k==="build"){const b=$("#modal [data-c90='build']");if(b&&city90(n)&&city90(n).kind==="open")b.click();else cityPop90(n,"build");}
+		else if(k==="cq"){const b=$("#modal [data-c90='cq']");if(b)b.click();else{const C=city90(n);G.ui.cq26=n;$("#modal").classList.remove("on");manage("missions","Conquest · "+CQC29[C.cont]);}}}catch(er){console.warn("v123",er);}},true);
+/* the map: a locked city's hover card says what opening it gives */
+{const _g=gapSeal90;gapSeal90=function(cx,cy,kind,n){const r=_g.apply(this,arguments);try{if(kind==="city"){const s=$("#seal53"),g=gives123(n);if(s&&g.length&&!s.querySelector(".gv123"))s.insertAdjacentHTML("beforeend",`<p class="gv123">🔗 Opening it gives: ${esc(g.slice(0,4).join(" · "))}</p>`);}}catch(e){}return r;};}
+try{const k="main|City links";TUTOR[k]=(TUTOR[k]||"")+" THE LADDER: the Links tab is four rungs — ALWAYS (runs by itself, even while the city is locked), FIRST CONTACT (the talks in the city), A BUILDING HERE (any building of ours there) and THE CROWN (the city taken, a City Crown seated). The rung the city stands on is lit and the next one is marked NEXT with what opens it; ❓ HOW takes you there. A green or red link runs now and shows its number; a dim link shows what its rung will give; ⏳ COMING links are planned and not in the game yet. On the map, a locked city's card also says what opening it gives.";}catch(e){}
+/* ===== end v123 ===== */
 
 boot();</script>
 <style id="lc-universal-theme">
@@ -40054,6 +40112,40 @@ body:has(#modal.on) #ms78,body:has(#modal.on) #path59{z-index:39}
 .so122p th{font-size:13px}
 .so122p input,.so122p select{font:inherit;font-size:16px}
 /* end v122 css */
+/* v123: the city-links ladder — four rungs on the Links tab */
+.lad123{display:flex;flex-direction:column;gap:8px;min-width:0}
+.ls123{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:700 13.5px/1.2 "Special Elite",ui-monospace,monospace;letter-spacing:.08em;color:#b9a88a}
+.ls123 span{padding:5px 12px;border:1px solid rgba(200,160,90,.3);border-radius:16px;background:rgba(20,14,8,.4)}
+.ls123 span.on{color:#16210f;background:linear-gradient(180deg,#b9dc9c,#7fb866);border-color:#9fd08a}
+.ls123 span.nx{color:#f1d58a;border-color:#e2c271;box-shadow:0 0 0 1px rgba(226,194,113,.35) inset}
+.ls123>i{font-style:normal;color:#8d7b5c}
+.rg123{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0 12px;border:1px solid rgba(200,160,90,.3);border-radius:6px;background:rgba(20,14,8,.35);padding:7px 10px}
+.rg123.on{border-color:rgba(159,208,138,.55)}.rg123.nx{border-color:#e2c271}
+.rh123{border-right:1px solid rgba(200,160,90,.22);padding-right:10px;min-width:0}
+.rh123 em{float:left;font-style:normal;width:26px;height:26px;border-radius:50%;margin:0 8px 2px 0;display:flex;align-items:center;justify-content:center;font:700 14px/1 Georgia,serif;background:rgba(200,160,90,.18);border:1px solid rgba(200,160,90,.5);color:#e6c46c}
+.rg123.on .rh123 em{background:#7fb866;border-color:#b9dc9c;color:#16210f}
+.rh123 h4{margin:3px 0 4px;font:700 14px/1.25 "Special Elite",ui-monospace,monospace;letter-spacing:.07em;color:#e6c46c}
+.rg123.lk .rh123 h4{color:#b9a88a}
+.rh123 p,.rh123 .lp123{margin:2px 0;font-size:13.5px;line-height:1.3;color:#d8c9a8;clear:left}
+.rh123 .lp123 u{text-decoration:none;font:700 12px/1 "Special Elite",ui-monospace,monospace;letter-spacing:.1em;color:#16110a;background:#e2c271;border-radius:3px;padding:2px 5px;margin-right:3px}
+.rh123 ul{list-style:none;margin:3px 0 0;padding:0}.rh123 li{font-size:13px;line-height:1.3;color:#e8a898;margin:1px 0}
+.rh123 .gv123{color:#9fd08a}
+.rh123 button{margin-top:5px;font-size:13px!important;padding:4px 10px!important}
+.rb123{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-content:start;min-width:0}
+.lr123{display:grid;grid-template-columns:22px minmax(0,auto) minmax(0,1fr);gap:6px;align-items:baseline;padding:3px 0;border-bottom:1px solid rgba(200,160,90,.14);font-size:14px;line-height:1.3;min-width:0}
+.lr123 b{font-weight:700;color:#efe2c4;overflow-wrap:anywhere}.lr123 i{font-style:normal;text-align:right;color:#d8c9a8;overflow-wrap:anywhere}
+.lr123.ok i{color:#9fd08a}.lr123.bad i{color:#e58a7a}
+.lw123{grid-column:1/-1;display:grid;grid-template-columns:22px 150px minmax(0,1fr);gap:6px;align-items:baseline;padding:4px 0 2px;font-size:14px;line-height:1.3;min-width:0}
+.lw123 b{font-weight:700;color:#efe2c4}.lw123>div{display:flex;flex-wrap:wrap;gap:4px 5px;min-width:0}
+.lc123{padding:2px 8px;border:1px solid rgba(200,160,90,.32);border-radius:12px;background:rgba(0,0,0,.25);font-size:13px;line-height:1.35;color:#e9dcc0;white-space:nowrap}
+.lc123.gd{border-color:#e2c271;color:#f1d58a}.lc123.ok{border-color:rgba(159,208,138,.6);color:#b9dc9c}.lc123.bad{border-color:rgba(229,138,122,.6);color:#e8a898}
+.lc123.sn{border-style:dashed;color:#b9a88a}
+.lc123 .lk121{color:inherit;cursor:pointer;text-decoration:underline dotted}.lc123 .ch34,.lc123 .wn118{cursor:pointer}
+.lc123 .ch34{border:0!important;background:none!important;padding:0!important;color:inherit}
+.rg123.lk .rb123,.rg123.nx .rb123{opacity:.62}
+.rg123.lk .lr123.ok i,.rg123.nx .lr123.ok i,.rg123.lk .lr123.bad i,.rg123.nx .lr123.bad i{color:#d8c9a8}
+#seal53 .gv123{margin:6px 0 0;font-size:13px;line-height:1.3;color:#2f5d22;font-weight:700}
+/* end v123 css */
 </style>
 </body>
 </html>

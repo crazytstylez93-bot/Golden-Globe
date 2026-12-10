@@ -126,16 +126,16 @@ T(r.paid===0&&r.used&&r.step===1&&!r.again,"the step is taken for nothing, once"
 
 console.log("the city page: 🔗 Links");
 for(const c of ["San Diego","Los Angeles","Fresno","Miami"]){await p.evaluate(c=>{$("#modal").classList.remove("on");STK32.length=0;cityPop90(c,"lnk");},c);await p.waitForTimeout(900);
-	r=await p.evaluate(()=>{const P=document.querySelector('#modal .pop'),g=P&&P.querySelector('.lk121g');if(!g)return {no:1,t:P?P.textContent.slice(0,200):""};const R=P.getBoundingClientRect(),B=[...g.querySelectorAll('.lb121')];
+	r=await p.evaluate(()=>{const P=document.querySelector('#modal .pop'),g=P&&P.querySelector('.lad123');if(!g)return {no:1,t:P?P.textContent.slice(0,200):""};const R=P.getBoundingClientRect(),B=[...g.querySelectorAll('.rg123')];
 		return {boxes:B.length,h:B.map(x=>x.querySelector('h4').textContent.trim().slice(0,14)),fit:R.bottom<=innerHeight+1&&R.top>=-1&&R.right<=innerWidth+1,in:B.every(x=>{const r=x.getBoundingClientRect();return r.bottom<=R.bottom+1&&r.right<=R.right+1&&r.height>20;}),
 			sc:[...P.querySelectorAll('*')].filter(x=>x.scrollHeight>x.clientHeight+3&&/auto|scroll/.test(getComputedStyle(x).overflowY)).length,bad:/undefined|NaN|\[object/.test(g.textContent),rail:[...P.querySelectorAll('[data-t91]')].map(x=>x.dataset.t91).includes("lnk"),t:g.textContent,small:[...g.querySelectorAll('*')].some(x=>x.children.length===0&&!x.classList.contains("ii")&&x.textContent.trim()&&parseFloat(getComputedStyle(x).fontSize)*(+getComputedStyle(P).zoom||1)<11.5)};});
-	T(!r.no&&r.boxes===5&&r.rail,c+": five boxes and the tab in the rail"+(r.no?" — "+r.t:""));T(r.fit&&r.in&&!r.sc,c+": one view, nothing cut, no scrolling");T(!r.bad&&!r.small,c+": no undefined, nothing too small");
-	if(c==="San Diego"){T(/Sister city: Los Angeles/.test(r.t)&&/Logan Heights/.test(r.t)&&/I-5/.test(r.t)&&/Tijuana/.test(r.t),"San Diego: the sister city, the roads and Logan Heights");T(/FAMILY HERE/.test(r.t)&&new RegExp(kn.x.split(" ")[0]).test(r.t),"San Diego: our man's relative is listed");}
+	T(!r.no&&r.boxes===4&&r.rail,c+": four rungs (v123's ladder) and the tab in the rail"+(r.no?" — "+r.t:""));T(r.fit&&r.in&&!r.sc,c+": one view, nothing cut, no scrolling");T(!r.bad&&!r.small,c+": no undefined, nothing too small");
+	if(c==="San Diego"){T(/👯 Los Angeles/.test(r.t)&&/Logan Heights/.test(r.t)&&/I-5/.test(r.t)&&/Tijuana/.test(r.t),"San Diego: the sister city, the roads and Logan Heights");T(/Family (here|met)/.test(r.t)&&new RegExp(kn.x.split(" ")[0]).test(r.t),"San Diego: our man's relative is listed");}
 	if(c==="Los Angeles")T(/Mongols MC/.test(r.t)&&/mother chapter/.test(r.t)&&/San Jose/.test(r.t),"Los Angeles: the Mongols' mother chapter and the cargo lane to San Jose");
 	if(c==="Miami")T(/First contact/.test(r.t)&&/→/.test(r.t)&&/Warlocks MC/.test(r.t)&&/New York City/.test(r.t),"Miami (locked): first contact before and after, the Warlocks, the sister city");
 	await p.screenshot({path:'shots/v121_links_'+c.replace(/\W+/g,"_")+'_'+H+'.png'});}
 await p.evaluate(()=>{const a=document.querySelector('#modal [data-c121]');if(a)a.click();});await p.waitForTimeout(700);
-T(await p.evaluate(()=>!!document.querySelector('#modal .lk121g')&&!/^Miami/.test((document.querySelector('#modal .pop h2,#modal .pop h3,#modal .pop .ti62')||{}).textContent||"")),"a click on a city in the Links opens that city's Links");
+T(await p.evaluate(()=>!!document.querySelector('#modal .lad123')&&!/^Miami/.test((document.querySelector('#modal .pop h2,#modal .pop h3,#modal .pop .ti62')||{}).textContent||"")),"a click on a city in the Links opens that city's Links");
 await p.evaluate(()=>{$("#modal").classList.remove("on");STK32.length=0;});
 T(await p.evaluate(()=>/City links|Cities talk/.test(TUTOR["main|City links"]||"")),"the tutorial explains the numbers");
 
@@ -148,8 +148,8 @@ T(!errs.length,"no page errors"+(errs.length?": "+errs.slice(0,3).join(" | "):""
 console.log("the map window");
 const [mw]=await Promise.all([ctx.waitForEvent('page'),p.evaluate(()=>openMapWindow())]);await mw.waitForLoadState();await mw.waitForFunction(()=>typeof G!=='undefined'&&G&&G.ui);await mw.waitForTimeout(1800);
 const merr=[];mw.on('pageerror',e=>merr.push(e.message));
-r=await mw.evaluate(()=>{cityPop90("San Diego","lnk");const g=document.querySelector('#modal .lk121g');return {g:!!g,t:g?g.textContent.slice(0,2000):"",pw:findPlace("sd_barrio").pw.map(x=>FAC[x[0]].n).join()};});
-T(r.g&&/Logan Heights/.test(r.t)&&/Sister city/.test(r.t),"the map window's city page has the Links");T(/Logan Heights/.test(r.pw),"and its districts show the real outfits");
+r=await mw.evaluate(()=>{cityPop90("San Diego","lnk");const g=document.querySelector('#modal .lad123');return {g:!!g,t:g?g.textContent.slice(0,2000):"",pw:findPlace("sd_barrio").pw.map(x=>FAC[x[0]].n).join()};});
+T(r.g&&/Logan Heights/.test(r.t)&&/👯/.test(r.t),"the map window's city page has the Links");T(/Logan Heights/.test(r.pw),"and its districts show the real outfits");
 await mw.evaluate(()=>{$("#modal").classList.remove("on");enterSD55("","San Diego");});await mw.waitForTimeout(700);await mw.evaluate(()=>selectSD55("sd_barrio"));await mw.waitForTimeout(600);
 T(await mw.evaluate(()=>/Who holds it/.test(document.querySelector('#dpanel')?.textContent||"")&&/Logan Heights/.test(document.querySelector('#dpanel .hd121')?.textContent||"")),"the district panel says who holds Barrio Logan");
 await mw.screenshot({path:'shots/v121_mapwin_'+H+'.png'});T(!merr.length,"no map-window errors"+(merr.length?": "+merr[0]:""));await mw.close();

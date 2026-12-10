@@ -1160,3 +1160,19 @@ What the owner saw while playing, fixed in one version. Numbers are [PROPOSED] (
 - **Capos.** On top the capos; below, the open states with the three best made men as one-click buttons (the picker behind "others…"). The districts table is gone; a district capo of an older game is listed with FREE HIM.
 - **Experience.** People learn by doing. A seat trains its skills every month (60 points shared over the seat's skills: a hustler charisma, negotiation, intimidation; a runner driving; a guard shooting and strength …; an idle person half). A heist, a raid, a breakout or a contract adds 15 · 25 · 40 · 60 points by size to the skill of the place a man held (half when it failed); a contract 20; an old mission 20. A level costs 40 points × the skill's level. **Potential** is how many levels experience can add to a skill: one, two or three, fixed per person and skill by the seed, shown as stars. **Mentors** work by themselves: the city's Set Commander teaches his lieutenants, the best capo teaches the made men — +50% on every skill where the mentor is better. The person page shows a gold line under each skill, the stars, and the count in the tip ("20 / 40 to Charisma 2 … this month +23 from the seat, +11 taught by …, about 1 month"); the header says "📈 83 xp a month · 🎓 mentor".
 - **Alerts after v122:** a debt's GO opens Finances › The Plug › Trade Deals (the ledger cards with PAY live there); a promise's GO lights the next rung's PROMOTE; the "no line" alert brings its flow line into view before it lights the empty corner.
+
+## v123 — the city-links ladder (Session 66)
+
+The 🔗 Links tab of the city page is one ladder, so the player sees what runs, what is locked and what opens it (the owner: "Ok for all").
+
+- **Four rungs:** 🌍 ALWAYS (runs by itself, even while the city is locked) · 🤝 FIRST CONTACT (the talks in the city, or its country opening) · 🏚️ A BUILDING HERE (any building of ours in the city) · 👑 THE CROWN (a City Crown seated). The strip on top and each rung's head show where the city stands: ✔ lit, **NEXT** (gold) or 🔒.
+- **What opens the next rung** stands in its head: the missing lines of the map's "what it takes" (a made man to send, the money, the talks; Florida's empire power for Miami; the continent's connections abroad), "Buy or build anything in X", "Conquest n / 5, then seat a City Crown". One button a ladder: ❓ HOW (the HOW window with those things as cards), then 🏗️ BUILD HERE, then 🏴 CONQUEST.
+- **Every link sits under its rung**, with a hover tip that explains it:
+  - ALWAYS: echo of our name, the state's word, news on the road, price ripple, family elsewhere, one more patrol; the roads (the sister city in gold) and the streets (local outfits, mother chapters, what they remember) as chips.
+  - FIRST CONTACT: first contact before → after, letters of introduction, the cartel starts warmer, its people start ±n, family met.
+  - A BUILDING HERE: our buildings, our cargo lanes, heat follows the cargo, flooding the street (kg this month / 150).
+  - THE CROWN: the City Crown, a crown is a headline, the sister's gift.
+- **Colours:** green = runs for us, red = runs against us, plain = runs; a rung not reached is dim and its rows say what it will give. "Gives:" under FIRST CONTACT sums it up in one line.
+- **⏳ Coming:** the links of `docs/CITY_PLAN.md` §5 that are not built stand under their rung as dashed chips with a tip (rung 3: a road learns, one lieutenant two towns, the washing city, officials talk, the cartel hears; rung 4: the crown's shadow, tribute upward, refuge, snitch chains).
+- **The map:** a locked city's hover card ends with "🔗 Opening it gives: …" (the first-contact discount, relatives of our people, the sister city, the local outfits, the echo).
+- No saved state, no new numbers (the ladder reads v121's).

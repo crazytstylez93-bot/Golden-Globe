@@ -80,6 +80,8 @@ Most of these are **background mechanics that run by themselves**. They come in 
 | **2 · OPEN** | we own a building in the city | shared roads, staff and money |
 | **3 · TAKEN** | the conquest's five steps (a City Crown) | the city works for its neighbours |
 
+**The ladder (v123, Session 66):** the city page's Links tab shows these four tiers as rungs — Always · First contact · A building here · The crown — with what opens the next one. A link that is not built yet (ideas 10–18) stands under its rung as ⏳ Coming; when one is built, take it out of `SOON123` and give it a row.
+
 ### Tier 0 — ALWAYS (the world talks)
 
 1. **The echo of a name.** Each month a city's earned name (Legal and Underworld apart) spills into other cities by distance:
