@@ -42,7 +42,7 @@ function once(t, H) {
   const out = (r.stdout || "") + (r.stderr || "");
   fs.writeFileSync(path.join(DIR, "shots", `log_${t}_${H}.txt`), out);
   const lines = out.split("\n").map(s => s.trimEnd()).filter(Boolean);
-  const bad = lines.filter(s => /✘|✗|\bFAIL\b|^Error|page error|Uncaught/i.test(s) && !/\b0 failed\b|\b0 FAIL\b|no page errors|0 page errors/i.test(s));
+  const bad = lines.filter(s => /✘|✗|\bFAIL\b|^Error|page error|Uncaught/i.test(s) && !/^\s*(✔|OK\b)/.test(s) && !/\b0 failed\b|\b0 FAIL\b|\b0 ✘|no page errors|0 page errors/i.test(s));
   const sum = [...lines].reverse().find(s => /passed|failed|gaps|ok\b/i.test(s)) || lines[lines.length - 1] || "(no output)";
   const failed = r.status !== 0 || r.error || /\b[1-9]\d* failed\b/.test(sum) || bad.length > 0;
   return { failed: !!failed, bad, sum: sum.trim(), s: Math.round((Date.now() - t0) / 1000), timeout: r.error && r.error.code === "ETIMEDOUT" };

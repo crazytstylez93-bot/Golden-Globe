@@ -64,7 +64,7 @@ T(/210, 58, 58/.test(r.c)&&/154, 90, 216/.test(r.b)&&/61, 138, 216/.test(r.h),"t
 await p.evaluate(()=>{const m=$("#modal");m.classList.remove("on");m.innerHTML="";STK32.length=0;crewRaw81("bag","own_h24");});await p.waitForTimeout(400);
 const s2=await p.$$('#modal select[data-st81]');await s2[s2.length-1].click();await p.waitForTimeout(600);
 await p.evaluate(()=>{const b=$('#modal [data-t98="rec"]');b&&b.click();});await p.waitForTimeout(400);
-const before=await p.evaluate(()=>G.crew.length);const pk=await p.$('#modal .r98 [data-pk98^="rec"]');if(pk){await pk.click();await p.waitForTimeout(900);}
+const before=await p.evaluate(()=>G.crew.length);/* v133: the best of The Well can live abroad (✈️ asks first, v131) — hire the first who needs no flight */const pk=await p.$('#modal .r98:not(:has(.fly131)) [data-pk98^="rec"]');if(pk){await pk.click();await p.waitForTimeout(900);}
 r=await p.evaluate(()=>({n:G.crew.length,pop:($("#modal .pop")||{}).className||"",on:$("#modal").classList.contains("on")}));
 T(pk&&r.n>before,"HIRE · PICK hires a recruit for the seat");T(r.on&&/cw81/.test(r.pop),"and the bagging crew's window comes back");
 await p.evaluate(()=>{const m=$("#modal");m.classList.remove("on");m.innerHTML="";STK32.length=0;});
