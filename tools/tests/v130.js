@@ -29,7 +29,7 @@ T(N.J.sal&&!N.J.sal.no,"Sal, a hand-written friend, can still be seated");
 r=await p.evaluate(([SEAT,N])=>{seat98(eval(SEAT),"con");$("#modal [data-t98='con']").click();const m=$("#modal");const rows=[...m.querySelectorAll(".r98")].map(x=>({n:(x.querySelector(".pn24")||{}).dataset.p24,no:!!x.querySelector(".no130"),btn:!!x.querySelector("button[data-pk98]"),why:(x.querySelector(".nm98 small")||{}).textContent,job:(x.querySelector(".jt106")||{}).textContent,red:x.classList.contains("r")}));
 	const tabs=[...m.querySelectorAll("[data-t98]")].map(b=>b.dataset.t98);const f=m.querySelector(".f98");return {rows,tabs,opts:f?[...f.options].map(o=>o.textContent):[],fits:m.querySelector(".pop").getBoundingClientRect().bottom<=innerHeight+1};},[SEAT,N]);
 const row=n=>r.rows.find(x=>x.n===n);
-T(r.tabs.join(",")==="all,fam,crew,fr,rec,con","the tabs: Everyone · Family · Our people · Friends of the family · Recruits · Connections ("+r.tabs.join(",")+")");
+T(r.tabs.join(",")==="rec,all,fam,crew,fr,con","the tabs: The Well (first since v131) · Everyone · Family · Our people · Friends of the family · Connections ("+r.tabs.join(",")+")");
 T(row(N.off)&&row(N.off).no&&!row(N.off).btn&&row(N.off).red,"the official's row is red with ✕ NOT FOR A SEAT and no PICK or CONVINCE");
 T(row(N.off)&&/office/.test(row(N.off).why),"…and says why: "+(row(N.off)&&row(N.off).why));
 T(row(N.off)&&row(N.off).job&&!/No Job Listed/.test(row(N.off).job),"the picker shows the official's own job: "+(row(N.off)&&row(N.off).job));
