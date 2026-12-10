@@ -6,7 +6,7 @@ A single-file HTML management game: from a small-time hustler in South Los Angel
 
 ## First thing every request
 
-**The first message of every new chat** opens with the owner's reminder (golden rule 18, Session 42): *"Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?"* — and then the people question (golden rule 27, Session 71): *"Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or specialists? How many, and where?"* (the lists: `docs/PEOPLE.md` › 9).
+**The first message of every new chat** opens with the owner's reminder (golden rule 18, Session 42): *"Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?"* — and then the people question (golden rule 27, Session 71): *"Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?"* (the lists: `docs/PEOPLE.md` › 9).
 
 0. Read **`GOLDEN_RULES.md`** — whole, once a chat (the owner's rules and how he likes the file; rules 22–27 are the newest).
 1. Read **`HANDOVER.md`** (short: the state, what is next, the newest open points, the after-each-version checklist).
@@ -23,7 +23,7 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 | A new **painted city** (districts) | 18, 24, 25 | `docs/CITY_PLAN.md`, `docs/GENERATION.md` (city) | v120, v121, v124, v126, v127 | group `city` at both heights + the old-game comparison |
 | A new **open city** (one unit) | 18, 23, 25 | `docs/GENERATION.md` | v90, v91, v97 | `place`, `v90`, `v91` |
 | A new **state or country** | 18, 23, 25 | `docs/GENERATION.md`, `docs/PEOPLE.md` | v128, v129, v127, v126 | `place` (counts 400), `v128`, `v129` + the old-game comparison |
-| New **people**, a pool, a job, ties | 15, 16, 17, 19, 23, 25, 27 | `docs/PEOPLE.md` (› 9: the two job lists, the plan) | v118, v118b, v119, v125, v128 | group `people` |
+| New **people**, a pool, a job, ties | 15, 16, 17, 19, 23, 25, 27 | `docs/PEOPLE.md` (› 9: the three job lists, the plan) | v118, v118b, v119, v125, v128, v132 | group `people` + `same25.js` |
 | A new **seat, rank or promotion** | 20, 26 | — | v98, v106, v122, v129, v130, v131, v50 | `v131`, `v130`, `v129`, `v122`, `v98`, `v106` |
 | A new **page, section or tab** | 9, 21; §3 one toolbar line, first sub-tab | `docs/TABS_GUIDE.md` (grep the tab) | v26, v71, v77, v78, v79, v81, v103 | group `look` |
 | A **popup** or a file | 10; §3 one design language | `docs/POPUPS.md` | v32, v62, v110, v111, v114 | `v111`, `v114`, `v110` |
@@ -70,7 +70,7 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 - **Map:** levels `G.ui.level` (world → cont → usa → state → city / painted city `"sd"` → region), `drawLevel`, `renderPanel`, `drawSpots`, zoom `Z53`; two windows: `MAPWIN`, `MAP47`, `CMDS`, `PAR75`.
 - **Places:** `PLACE90()`, `cities90()`, `place90`, `districtsOf`; painted cities `PC120` / `pcCity120`; focus `FOC119` / `FOCD119`; city page `cityPop90`; links `ROAD121`, `linksTab121`, `rows128`.
 - **People:** the Registry `reg118()` / `rg118(n)` (job tags `TAG118`), `draw118` + `meet118`, ties `ties118`, organisation trees `trees118b`, the monthly world `month125`, the engine `fill128`; names `nb118`, `LATE126N`, `LATE127`, `LATE129`; gender `gender53`, age `age44`, face `face75`, the file `file119`, the person page `pf40` / `lay49`.
-- **Seats:** the picker `seat98` (larger in v106), ranks `LAD50`, standing orders `soWhere122`, the hand `word129` / `pull129`, the rank pages `cands129` / `card129` / `seat129`, who never takes a seat `job130`, friends `friend130` / `bg131`, the trade `match131`, the flight `fly131`.
+- **Seats:** the picker `seat98` (larger in v106), ranks `LAD50`, standing orders `soWhere122`, the hand `word129` / `pull129`, the rank pages `cands129` / `card129` / `seat129`, who never takes a seat `job130`, friends `friend130` / `bg131`, the trade `match131`, the flight `fly131`; job skills `JOBSK132` / `jobSk132`.
 - **Buildings:** `SPECS`, `specFits`, `buyBuilding` (`o.ready`), the file `bf39b`, upgrades `UPG38`, HQs `st86`, guards and jobs `V87`.
 - **Money and law:** accounts `ACC36`, books `entry36` / `OUT14`, deals `gen36` / `sheet82`, payroll `W2.bribes` / `bprice` / seats `seats90`, cases `case17Add`, heat `heat90Daily`, the name in levels `pipe115` / `setName115`.
 - **Story and guidance:** `STORY` / `popup` (posters `build112`), the Path `LADDER113`, needs `needsAll64` / `KIND117`, HOW `NEED107` / `parse107`, the whisper `MIS108` / `TRICK108`.
@@ -83,11 +83,11 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 - **Hub** = one `LATE126` row (+ its seats in `seatList90`, its outfits in `OUT121`). **`HUBS` and `DISTRICTS` are never appended.**
 - **State or country** = its page in `LATE127` (surnames that stand nowhere else in the file; first names `gender53` reads right); the v128 engine fills it and `place.js` must count 400. A country needs a page in `LATE129` only if its language has none.
 - **Open city** = an appended `REGIONS` / `OC90` row and its `CQ29` row; a fixed focus in `FOC119`; `place.js` 0 gaps.
-- **Prove it renames nobody (rule 25):** start a game on the last commit's file (`git show HEAD:GOLDEN_GLOBE.html` into the scratchpad, with a link to `images/`), save it, load it in the new file — and load the new file in itself — and compare officials, trees, locals, the Registry, professionals, specialists, lawyers, cartel contacts and job-seekers by id → name: 0 changed.
+- **Prove it renames nobody (rule 25):** start a game on the last commit's file (`git show HEAD:GOLDEN_GLOBE.html` into the scratchpad, with a link to `images/`), save it, load it in the new file — and load the new file in itself — and compare officials, trees, locals, the Registry, professionals, specialists, lawyers, cartel contacts and job-seekers by id → name: 0 changed (`OLD=<old file> node tools/tests/same25.js`).
 - **City link** = one row in `rows128` (rungs 3 and 4) or in `linksTab121` (rungs 1 and 2).
 
 **People (golden rules 15, 19, 23)**
-- **A pool of people** = one source line in `reg118` (and its names in `nb118`); they then get a face, an age, texts and ties by themselves. **A job** = one `TAG118` row. **A way to meet people** = one `draw118` + `meet118` call.
+- **A pool of people** = one source line in `reg118` (and its names in `nb118`); they then get a face, an age, texts and ties by themselves. **A job** = one `TAG118` row (since v132: a `NEWJ132` row + its skills in `JOBSK132` + the seat it suits in `MATCH131` / `BLD131`; golden rule 27). **People with a normal job** = a `CITY132`-style count a city, written out (source `wk`, `fill132`, names from a page of surnames that stand nowhere else — `LATE132`, abroad `late129`). **A way to meet people** = one `draw118` + `meet118` call.
 - Every person: a place (an existing location), a job, a gender, one age, a background, a tie seen from both sides. `text119.js`, `rete.js` and `place.js` must pass.
 - Later people ride on a **copy** of `allPros41` / `sp46` / `lawyers42` (never pushed into them); each name has its own stream; a new organisation goes at the END (the trees are one name stream).
 
@@ -105,7 +105,7 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 - Nothing redraws or refits a page on a timer; read every height first, then change the page (v79, v116).
 - The top frame and some pages are zoomed: divide a measured rectangle by the zoom before using it as style pixels; a fixed element has no `offsetParent` (use `getClientRects()`).
 - In a `.fill79` panel use `h4`, never `h3` (`fit71` turns `h3` blocks into tabs). An own pager is never `.pg71` (`fit71` deletes those). Inside a `.bt49` tile use spans, never `i` / `em`.
-- A fill must not depend on what was built first (the trees, the Registry, the world fill): guards `fill118.busy`, `BUILD118`, `trees118b.busy`, `RD128`.
+- A fill must not depend on what was built first (the trees, the Registry, the world fill): guards `fill118.busy`, `BUILD118`, `trees118b.busy`, `RD128`, `RD132`. One name can stand in two sources: a test reads a row only when `R.ix.get(x.n)===x`.
 - Never change `FEM53` or an old name pool for a new page of names; never add a tie that v118b's `base` counts.
 - Tests set a name with `setName115(ax,n)` and read the bar `G.v115[ax]`, never `G.rep23`. "Close returns" is ◀ BACK (`back110()`) since v110.
 - A test file that contains a double-dollar selector call is patched from a script file, never from a shell heredoc.

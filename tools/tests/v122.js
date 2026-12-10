@@ -58,6 +58,8 @@ r=await p.evaluate(()=>!!document.querySelector("#modal.on .pop.bf39b"));T(r,"BA
 await p.click('#modal .bxr39b .vac122[data-vac122]');await p.waitForTimeout(600);
 r=await p.evaluate(()=>({pk:!!document.querySelector("#modal [data-pk98]"),n:document.querySelectorAll("#modal [data-pk98]").length,title:(document.querySelector("#modal h3")||{}).textContent}));T(r.pk,"the guard picker opens "+JSON.stringify(r));
 await shot(p,'pick122');
+/* v131: a simple seat opens on The Well when it holds someone for the seat (it depends on the seed) — the family stands under Everyone */
+await p.evaluate(()=>{const t=document.querySelector("#modal [data-t98='all']");if(t&&!t.classList.contains('on'))t.click();});await p.waitForTimeout(600);
 await p.evaluate(()=>{const r=[...document.querySelectorAll('#modal [data-pk98]')].find(x=>/Alessandro/.test((x.closest('[class*=rw98],.r98,div')||x).textContent)&&/PICK/.test(x.textContent))||[...document.querySelectorAll('#modal [data-pk98]')].find(x=>/^\s*PICK/.test(x.textContent));r.click();});await p.waitForTimeout(900);
 r=await p.evaluate(()=>({file:!!document.querySelector("#modal.on .pop.bf39b"),g:v9Staff("own_h24").filter(n=>v9RoleOf("own_h24",n)==="guard"),need:(document.querySelector("#modal .nd122")||{}).textContent,toast:document.querySelector("#toast").textContent.slice(-120)}));T(r.g.length===1&&r.file,"a guard is seated and the file is back "+JSON.stringify(r));
 // alert: MISSING + GO

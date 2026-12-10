@@ -36792,7 +36792,7 @@ function rolBind125(){const v=$("#v-crew");if(!v)return;const U=uiR125();v.query
 	const c=v.querySelector("[data-rc125]");if(c)c.onchange=()=>{U.c=c.value;renderPage("crew");};const s=v.querySelector("[data-rs125]");if(s)s.onchange=()=>{U.s=s.value;renderPage("crew");};try{picFill(v);}catch(e){}}
 FILL79.rol125=function(p){const g=p.querySelector(".rn125"),m=p.querySelector(".rm125");if(!g)return;const B=[...g.children].filter(x=>x.classList.contains("rx125"));B.forEach(x=>x.hidden=false);if(m)m.hidden=false;const bot=g.getBoundingClientRect().bottom+1;let hid=0;B.forEach(x=>{if(x.getBoundingClientRect().bottom>bot){x.hidden=true;hid++;}});
 	const more=(m?+m.dataset.more||0:0)+hid;if(m){m.hidden=!more;m.textContent="＋"+more+" more — pick a place under WHERE to see them";}};
-addSec26("crew","People","Rolodex");extPage26("crew","Rolodex",rolPage125,rolBind125);ICON26.Rolodex="📇";
+addSec26("crew","People","Rolodex");ICON26.Rolodex="📇";
 TILE26["crew|Rolodex"]="Everyone by job: who we know, who we do not, and the jobs where we know nobody";
 TUTOR["crew|Rolodex"]="The Rolodex lists every job the family can use — dealers, inside men, lawyers, doctors, pilots — and the people who hold it. Click a job on the left: the right side shows the names, ours first, then the people we know, then strangers. A red box is a job where we know nobody: open cities, go to nights out and Mass, do clean jobs, or ask a friend to introduce someone (the seat picker's ❓ HOW). WHERE narrows it to one city. The world moves on the 1st: people come to town, some are arrested or leave, children are born in the parish.";
 TUTOR["main|The living world, month by month"]="On the 1st of each month the world moves. New people come to the cities we are in (the ticker says who came to town), a few are arrested, move away or die, and someone looking for work may put a name on The List. A friend may introduce someone he knows. Every city where we hold a building has people looking for work (the city page › People, and the seat picker's Recruits). In the parish, children are born, a single nobody of ours has met may marry an outsider, and now and then a new family moves in. Numbers [PROPOSED]: up to 3 newcomers a month in Los Angeles and 2 in a city, 3 leave, a job-seeker 50% a month a city, an introduction 35% a month.";
@@ -36870,7 +36870,7 @@ const WHY128=["the plant that paid {his} rent closed in the spring","{his} last 
 function fill128(){const sd=G&&G.seed;if(F128&&F128.s===sd)return F128;const none={s:sd,ok:0,stay:[],pro:[],sp:[],law:[],byCity:new Map()};if(!G||fill128.busy||fill118.busy||(typeof trees118b==="function"&&trees118b.busy))return none;/* v129 (in place): never from inside the tree build — the trees' names must be known first */fill128.busy=1;const O={s:sd,ok:1,stay:[],pro:[],sp:[],law:[],byCity:new Map()};
 	try{const F=fill118();if(!F||fill118.busy||BUILD118){fill128.busy=0;return none;}const used=new Set(),a=n=>{if(n)used.add(n);};
 		/* the names that are fixed by the seed (not the crew, the week's pool or newcomers: those change, and a name must not) */
-		try{const R0=reg118();if(R0)R0.rows.forEach(x=>{if(x.src!=="crew"&&x.src!=="pool"&&x.src!=="nc"&&x.src!=="stay"&&!(x.ref&&x.ref.x128))a(x.n);});}catch(e){}
+		try{const R0=reg118();if(R0)R0.rows.forEach(x=>{if(x.src!=="crew"&&x.src!=="pool"&&x.src!=="nc"&&x.src!=="stay"&&x.src!=="wk"/* v132 (in place): the 1,000 come after this fill and never name it */&&!(x.ref&&x.ref.x128))a(x.n);});}catch(e){}
 		try{const T=trees118b();if(!T){fill128.busy=0;return none;}Object.values(T.o).forEach(B=>{for(let k=0;k<B.base;k++){const P=pers118b(B,k);if(P&&P.n)a(P.n);}});}catch(e){}/* v129 (in place): the trees' own people, whatever the Registry held at that moment */
 		try{nb118().forEach(a);}catch(e){}W2.bribes.forEach(b=>a(b.n));try{Object.values(ORIGN118||{}).forEach(a);}catch(e){}
 		Object.values(F.loc||{}).forEach(L=>(L||[]).forEach(x=>a(x.n)));Object.values(F.wf||{}).forEach(L=>(L||[]).forEach(x=>a(x.n)));
@@ -37384,6 +37384,166 @@ DEAL72.push(["#modal [data-fly131]",b=>{const n=b.dataset.fly131,S=CUR131,f=S&&n
 {const _h=hcHtml119;hcHtml119=function(n){let h=_h.apply(this,arguments);try{if(n&&friend130(n)&&!/fh131/.test(h))h=h.replace('<div class="k119 y">',`<div class="fh131">🍷 Friend of the family · trust ${bond130(n)}</div><div class="k119 y">`);}catch(e){}return h;};}
 TUTOR["main|The Well first"]="<b>Who takes the seat</b> opens on <b>⛲ The Well</b> for a simple seat: the people looking for work this week, the best for the seat first. <b>How to read a row:</b> name · age and origin · the job today · the fit (a gold bar ★ = the person's own trade, +"+V131.trade+") · the best skills · the loyalty. <b>✈️</b> in the corner means the person lives abroad: the trip costs "+money(V131.fly)+" inside a continent, "+money(V131.sea)+" across an ocean, and you confirm it before it is paid. <b>Tip:</b> a mechanic for a garage or a doctor for a clinic can be asked although they have work of their own. [PROPOSED]";
 /* ===================== end v131 ===================== */
+
+/* =====================================================================================================================
+   v132: THE JOB MAKES THE PERSON (the owner, Session 72: "add like 1000 people with normal jobs all over the world, like
+   300 in CALI and 400 in USA and 300 more over seas, and add 45 more normal jobs"; golden rule 27).
+   1. 45 new normal jobs (TAG118 rows; the group "work" in the BY JOB bar) with the seat each one suits.
+   2. The job makes the skills: JOBSK132 (job → skills), read by a sk32 wrapper — never for the crew, the family, a child,
+      a recruit of The Well (his source's numbers), a hand-written person (the written text) or a rival's rank.
+   3. 1,000 people with a normal job (source "wk"): 300 in California, 400 in the rest of the USA, 300 overseas — derived
+      from the seed (never stored), named after everyone else from their own pages, tied into the town from both sides.
+   4. Los Angeles' thin trades: the first 72 of its 140 take the jobs the city was short of.
+   Numbers [PROPOSED]: V132, JOBSK132, POOL132, CITY132, MIX132.
+   ===================================================================================================================== */
+const V132={jit:[-1,1],age:[21,62],la:72};   /* [PROPOSED] a job skill = its table value −1 … +1; working age; LA's fixed first rows */
+/* ---------- 1. the 45 jobs ---------- */
+const NEWJ132=["bartender|🍸|Bartender|pours and listens — hears what the bar hears|work|work","bouncer|🚪|Bouncer|holds the door of a club — knows who gets in|work|street","courier|📦|Courier|rides parcels through the city all day — the small runs|work|work",
+	"locksmith|🔑|Locksmith|opens any door without a key — heists and safe houses|work|work","paramedic|🚑|Paramedic|keeps the wounded alive on the way — hospital time|care|work","pharmacist|💊|Pharmacist|knows every pill behind the counter — pills and labs|care|lab",
+	"warehouse|🏭|Warehouse hand|loads and counts the pallets — stock and cargo|work|work","waiter|🍽️|Waiter|hears the talk at every table — the fronts|work|work","barber|💈|Barber|hears the street's news first — the fronts|work|work",
+	"farmhand|🌾|Farmhand|works the fields in every season — plantations|work|work","janitor|🧹|Janitor|holds the keys of the building at night — a way in|work|work","fisherman|🎣|Fisherman|knows the coast by night — small boats|work|work",
+	"cabbie|🚕|Taxi driver|drives the city day and night — the runs|work|work","busdriver|🚌|Bus driver|drives the big wheel on a fixed route — the fleet|work|work","delivery|🛵|Delivery rider|knocks on every door in the district — the small runs|work|street",
+	"electrician|💡|Electrician|knows how an alarm is wired — heists|work|work","plumber|🔧|Plumber|has seen the cellar of every building — ways in|work|work","welder|🔥|Welder|cuts steel and closes it again — vaults and hidden rooms|work|work",
+	"blaster|🧨|Demolition worker|knows how much powder moves a wall — explosives|work|work","firefighter|🚒|Firefighter|goes in where others run out — fires and rescues|work|work","veteran|🎖️|Army veteran|served and came home — guards and hard jobs|work|street",
+	"gunsmith|🔩|Gunsmith|repairs and cleans what shoots — the armoury|work|work","itech|🖥️|Computer technician|keeps other people's machines running — records and alarms|work|office","programmer|⌨️|Programmer|writes the code others trust — the books and the screens|work|office",
+	"bookkeeper|📒|Bookkeeper|keeps a small firm's ledger — the fronts' books|work|office","cashier|🧾|Cashier|counts the drawer all day — the fronts' tills|work|work","clerk|🗂️|Office clerk|knows which form goes to which desk — papers|work|office",
+	"salesman|🧳|Salesman|sells anything to anyone — the fronts|work|suit","vendor|🌭|Street vendor|works the same corner in every weather — the street's eyes|work|street","chef|🍳|Kitchen chef|runs a hot kitchen — restaurants|work|work",
+	"baker|🥖|Baker|is at the oven before dawn — bakeries|work|work","butcher|🔪|Butcher|knows a blade and a cold room — butcher shops|work|work","labtech|🔬|Lab technician|measures to the milligram — the labs|care|lab",
+	"vet|🐕|Veterinarian|stitches without questions — a quiet clinic|care|lab","dentist|🦷|Dentist|has a waiting room where people talk — a quiet clinic|care|lab","carer|🧓|Care worker|sits with the old and the sick — every family's story|care|work",
+	"boxer|🥊|Boxing trainer|teaches the neighbourhood to hit — muscle|work|street","coach|🏋️|Gym coach|knows who is strong and who only looks it — muscle|work|street","doorman|🛎️|Doorman|knows every face that belongs in the building — a way in|work|suit",
+	"hotelclerk|🏨|Hotel clerk|knows which guest pays in cash — rooms and names|work|suit","valet|🅿️|Parking valet|holds the keys of other people's cars — the fleet|work|work","towtruck|🚛|Tow-truck driver|has a locked car on the hook in a minute — the fleet|work|work",
+	"forklift|🏗️|Crane and forklift operator|moves a ton like a chair — docks and warehouses|work|work","deckhand|⚓|Deckhand|works the boats that come in after dark — sea routes|work|work","baggage|🛄|Baggage handler|knows which bags only pass by — airports|work|work"];
+const NEWID132=[];
+NEWJ132.forEach(s=>{const [id,ic,n,what,grp,face]=s.split("|");NEWID132.push(id);if(TBY118[id])return;const t={id,ic,n,what,grp,face};TAG118.push(t);TBY118[id]=t;});
+if(!GRP125.some(g=>g[0]==="work"))GRP125.push(["work","👷","Everyday work"]);
+HOOK118.work=["{He} works for a wage and has begun to count what the wage does not cover.","{He} sees who comes and goes all day, and nobody ever asks what {he} saw.","{He} has a cousin who wants work and does not ask what kind."];
+/* which seat a job suits (v131's exception: an ordinary job that matches the seat can be asked) */
+{const M={corner:["vendor"],dealer:["vendor","salesman","bartender"],hustler:["salesman","bartender"],runner:["courier","delivery","cabbie","baggage"],driver:["cabbie","busdriver","valet","towtruck","courier","paramedic"],
+	trucker:["busdriver","towtruck","forklift"],captain:["fisherman","deckhand"],bagger:["warehouse","cashier","pharmacist","baggage"],cook:["labtech","pharmacist"],presser:["labtech","pharmacist"],
+	guard:["bouncer","veteran","doorman"],enforcer:["bouncer","boxer","coach","butcher","veteran"],harvester:["farmhand","warehouse","forklift"],manager:["bookkeeper","clerk","bartender"],analyst:["itech","programmer","bookkeeper"],
+	lookout:["janitor","doorman","barber","waiter","valet","vendor","delivery","hotelclerk"],scout:["locksmith","janitor","electrician","cabbie"],front:["bartender","waiter","barber","baker","chef","hotelclerk","salesman","cashier"]};
+	Object.keys(M).forEach(k=>{const L=MATCH131[k]||(MATCH131[k]=[]);M[k].forEach(t=>{if(!L.includes(t))L.push(t);});});
+	[["clinic",["paramedic","pharmacist","vet","dentist","carer"]],["garage",["towtruck","valet"]],["restaurant",["bartender","waiter","chef","baker","butcher","bouncer"]],["lab",["labtech","pharmacist"]],["dock",["deckhand","fisherman","forklift"]],["airfield",["baggage"]]]
+		.forEach(([w,ts])=>{const row=BLD131.find(([re])=>re.test(w));if(row)ts.forEach(t=>{if(!row[1].includes(t))row[1].push(t);});});}
+
+/* ---------- 2. the job makes the skills ---------- */
+const JOBSK132={dealer:{cha:6,neg:6},muscle:{str:7,mel:6,itm:6},shooter:{sho:7,snk:5},driver:{drv:7},smuggler:{drv:6,snk:6},fence:{neg:6},hacker:{hak:8},cracker:{loc:8,exp:5},cook:{chm:7},cleaner:{snk:6,chm:5},gangster:{mel:5,sho:5,itm:5},bookie:{neg:6,cha:5},armsdealer:{neg:6,sho:5},
+	cop:{sho:6,itm:5,drv:5},detective:{itm:6,snk:5},fed:{sho:6,hak:5},prosecutor:{neg:7,cha:6},judge:{neg:7},lawyer:{neg:7,cha:6},guard:{itm:6,mel:5},customs:{itm:5},pi:{snk:7,loc:5},politician:{cha:7,neg:7},aide:{cha:6},union:{itm:6,neg:6},
+	banker:{neg:7},accountant:{neg:6,hak:5},notary:{neg:6},broker:{neg:7,cha:5},casino:{itm:6,neg:6},investor:{neg:6},mechanic:{drv:6,loc:5},cardealer:{cha:6,drv:5},agent:{cha:6,neg:6},builder:{str:6,exp:5},dock:{str:7},trucker:{drv:7,str:5},pilot:{drv:8},captain:{drv:7},
+	barowner:{cha:6,neg:5},shop:{neg:6},landlord:{neg:5},taxi:{drv:6},doctor:{med:8},nurse:{med:7},chemist:{chm:8},priest:{cha:6},teacher:{cha:5},journalist:{cha:6,snk:5},photographer:{snk:6},charmer:{cha:8},celebrity:{cha:7},athlete:{str:7},artdealer:{neg:6},
+	security:{sho:6,itm:5},bankmgr:{neg:6},jeweller:{loc:6},armoured:{drv:6,sho:6},soldier:{sho:5,itm:5},
+	bartender:{cha:6,neg:4},bouncer:{str:7,mel:6,itm:6},courier:{drv:6,snk:5},locksmith:{loc:8},paramedic:{med:7,drv:5},pharmacist:{chm:6,med:5},warehouse:{str:6},waiter:{cha:5,snk:4},barber:{cha:6},farmhand:{str:6},janitor:{snk:5,loc:4},fisherman:{str:5,drv:4},
+	cabbie:{drv:7},busdriver:{drv:6},delivery:{drv:5,snk:5},electrician:{loc:5,hak:4},plumber:{str:5,loc:4},welder:{str:5,exp:5},blaster:{exp:8,str:5},firefighter:{str:7,med:4,exp:4},veteran:{sho:7,str:6,med:4},gunsmith:{sho:6,loc:4},itech:{hak:7},programmer:{hak:8},
+	bookkeeper:{neg:6,hak:4},cashier:{neg:4,cha:4},clerk:{neg:4},salesman:{cha:7,neg:6},vendor:{cha:5,snk:5},butcher:{mel:6,str:5},labtech:{chm:7},vet:{med:7},dentist:{med:6},carer:{med:5,cha:4},boxer:{mel:8,str:7},coach:{str:7,mel:5},doorman:{cha:5,itm:4},
+	hotelclerk:{cha:5,neg:4},valet:{drv:6,snk:4},towtruck:{drv:6,loc:5},forklift:{drv:5,str:5},deckhand:{str:6,drv:4},baggage:{str:5,snk:5}};
+	/* no skill of the thirteen fits, on purpose: forger, recruit, curator, dispatcher, family, chef, baker */
+const SKC132=new Map(),NOSK132={pool:1,tree:1,riv:1,fam:1,crew:1,con:1,new32:1,pre:1,cous:1};   /* their numbers come from their own text, source or rank */
+function jobSk132(n){try{if(!n||!G||BUILD118||G.crew.includes(n)||(G.fam22&&G.fam22.p[n])||CREWSTATS[n])return null;const x=rg118(n);if(!x||x.minor||NOSK132[x.src])return null;return JOBSK132[x.tag]?x.tag:null;}catch(e){return null;}}
+{const _s=sk32;sk32=function(n){const b=_s.apply(this,arguments);try{const t=b&&jobSk132(n);if(!t)return b;const c=SKC132.get(n);if(c&&c.b===b&&c.t===t)return c.o;
+	const r=rng("sk132|"+n),J=JOBSK132[t],o=Object.assign({},b);Object.keys(J).forEach(k=>{const v=clamp(J[k]+V132.jit[0]+Math.floor(r()*(V132.jit[1]-V132.jit[0]+1)),1,10);if(v>o[k])o[k]=v;});
+	if(SKC132.size>6000)SKC132.clear();SKC132.set(n,{b,t,o});return o;}catch(e){return b;}};}
+
+/* ---------- 3. the 1,000 ---------- */
+/* a page of names of its own: surnames that stand nowhere else in the file (checked), so nobody can ever take an older name */
+const LATE132={white:{e:"white",m:"Dale Curtis Wayne Russell Glenn Travis Clint Brett Garrett Wade Cody Dustin Mitch Randall".split(" "),f:"Sharon Brenda Cheryl Tammy Kelly Heather Amber Crystal Shelby Kayla Paige Tara Lori Becky".split(" "),
+		l:"Bexley Carmody Hathaway Oakley Sheffield Vandermeer Zeller Blackwood Covington Fenwick Kingsley Merriweather Cromwell Stokely Hensley Colbert Farnsworth Guthrie Hendricks Nordstrom Purcell Stratton Thornbury Vickery Wexler Halvorsen Lindgren Haverford Lundgren Maddox Northrup Oswalt Pickering Schofield Upchurch Varner Westbrook".split(" ")},
+	latino:{e:"latino",m:"Arturo Gilberto Rogelio Fidel Abel Isidro Noé Leonel Ramiro Efraín Humberto Adán Octavio Baltazar".split(" "),f:"Yolanda Graciela Leticia Maricela Rocío Araceli Blanca Dolores Esperanza Lourdes Marisol Noemí Perla Xiomara".split(" "),
+		l:"Aguirre Cabrales Guardado Nevárez Olivares Palomino Saldaña Arredondo Barajas Magaña Naranjo Avalos Briseño Dueñas Enríquez Gastélum Meléndez Alcántar Bañuelos Cázares Delgadillo Iñiguez Monárrez Quiroz Rábago Terrazas Vizcarra Armenta Coronel Murillo Noriega Osuna Rubio Salcido Bojórquez Arvizu Gaxiola Peñuelas Urquídez Yépiz Ruelas Carrasco Barraza Cuevas Gurrola Lerma Mancillas Olague Preciado".split(" ")},
+	black:{e:"black",m:"Darnell Tyrone Marquis DeShawn Jamal Terrence Malik Reggie Lamar Andre Cedric Darius Kendall Rashad".split(" "),f:"Latoya Keisha Tamika Shanice Ebony Monique Aaliyah Imani Jasmine Nia Tasha Denise Patrice Renee".split(" "),
+		l:"Bellamy Caldwell Chatman Ellerbe Lattimore Mayweather Neely Odom Rucker Singletary Witherspoon Youngblood Easley Funderburk Gadsden Jernigan Ledbetter McCray Pinkney Ravenell Batiste Cheatham Durden Fauntleroy Goolsby Lockett Mobley Peebles Roundtree Stovall Thigpen".split(" ")},
+	asian:{e:"asian",m:"Minh Tuan Duc Jin Sung Hyun Wei Jun Kenji Hiro Danilo Rey Vinh Bao".split(" "),f:"Linh Mai Thuy Hana Eun Soo Mei Ying Yuki Aiko Marites Liza Joy Trang".split(" "),
+		l:"Ahn Bae Ryu Noh Chua Magsaysay Salonga Zhou Guo Luo Deng Feng Jiang Tsai Hsu Kuo Liang Thach Doan Nghiem Paek Gwak Maeng Sunwoo Jeon Lacson Catacutan Sumulong Ocampos Shimabukuro Kaneshiro Higa Oshiro Miyashiro Taira Arakaki".split(" ")},
+	ital:{e:"ital",m:"Carmine Rocco Dominic Gino Aldo Nunzio Vito Enzo Santo Pasquale Dario Fausto Italo Renato".split(" "),f:"Carmela Concetta Filomena Graziella Loredana Marisa Ornella Pina Rosalba Silvana Tina Assunta Donatella Ivana".split(" "),
+		l:"Abruzzese Bellomo Cangelosi Iannucci Mancuso Orlandi Pellegrino Scarpelli Tedesco Buccieri Castiglione Guarino Mastroianni Notaro Vaccaro Zingaro Bonadonna Cusimano Dimaggio Falcone Gambardella Imbriani Lucchese Maniscalco Nicolosi Ruggiero Scalise Zuccarello Amoruso Giacalone Provenzano".split(" ")},
+	slav:{e:"slav",m:"Armen Tigran Vahan Aram Oleg Yuri Bogdan Taras Pavel Marek Tomasz Andrzej Levon Garik".split(" "),f:"Anahit Lusine Narine Gayane Oksana Larysa Halyna Irina Agnieszka Dorota Katarzyna Siranush Zoya Ludmila".split(" "),
+		l:"Abramyan Bagdasarian Chakmakian Davtyan Gevorgyan Manukyan Nazarian Ohanian Vartanian Zakarian Bondarenko Chernenko Dovzhenko Gritsenko Kovalchuk Lysenko Melnyk Oliynyk Panchenko Rudenko Savchenko Tkachenko Belinsky Jankowski Pawlak Sikorski Simonyan Tumanyan Hovhannisyan Kocharyan Baghdasaryan Shevchuk Marchenko Polishchuk Wojcik Kaczmarek Mazur".split(" ")}};
+const MIX132={ca:[["latino",.38],["white",.28],["asian",.16],["black",.08],["slav",.06],["ital",.04]],us:[["white",.38],["black",.22],["latino",.22],["asian",.08],["ital",.06],["slav",.04]]};
+/* how many in which city — written out and never worked out from the list of cities: a city opened later brings its own people (golden rule 25) and moves none of these */
+const CITY132={"Los Angeles":140,"San Diego":45,"San Jose":28,"San Francisco":28,"Santa Ana (Orange County)":22,"San Bernardino":19,"Fresno":18,
+	"New York City":60,"Chicago":36,"Miami":34,"Houston":30,"Detroit":30,"Philadelphia":26,"Dallas":26,"Phoenix":24,"Las Vegas":24,"Atlanta":24,"San Antonio":20,"Austin":18,"El Paso":16,"Cleveland":16,"Charlotte":16,
+	"Tijuana":7,"Mexico City":7,"Guadalajara":7,"Monterrey":7,"Medellín":7,"Bogotá":7,"Cali":7,"Rio de Janeiro":7,"São Paulo":7,"Naples":7,"Palermo":7,"Milan":7,"Hong Kong":7,"Guangzhou":7,"Shanghai":7,"Lagos":7,"Cape Town":7,"Johannesburg":7,"Sydney":7,"Melbourne":7,"Auckland":7,
+	"Toronto":7,"Montreal":7,"Vancouver":7,"Lima":7,"Buenos Aires":7,"Rosario":7,"London":7,"Liverpool":7,"Madrid":7,"Barcelona":7,"Amsterdam":7,"Rotterdam":7,"Moscow":7,"Saint Petersburg":7,"Casablanca":7,"Tangier":7,"Tokyo":7,"Osaka":7,"Bangkok":7,"Pattaya":6,"Dubai":7,"Abu Dhabi":7};
+/* the jobs of the 1,000 and their weight; the first rows of two cities are fixed: LA takes what it was short of, New York City carries every new job once */
+const POOL132=NEWID132.map(id=>[id,{blaster:1,gunsmith:1,dentist:1,vet:1,boxer:1,coach:1,veteran:2,programmer:2,firefighter:2,fisherman:2,farmhand:2,deckhand:2}[id]||3]).concat([["mechanic",3],["trucker",3],["pilot",1],["captain",1],["dock",2],["builder",3],["taxi",1],["shop",2],["barowner",1],["nurse",3],["doctor",2],["chemist",1],["teacher",2],["accountant",2],["security",2],["journalist",1],["photographer",1],["agent",1],["cardealer",1],["landlord",1]]).filter(([t])=>TBY118[t]);
+const POOLW132=POOL132.reduce((a,x)=>a+x[1],0);
+const FIX132={"Los Angeles":Array.from({length:V132.la},(_,i)=>["trucker","pilot","mechanic","doctor","nurse","itech","programmer","paramedic","locksmith","cabbie","courier","janitor"][i%12]),"New York City":NEWID132.slice()};
+function name132(r,used,reg){const u=r();let a=0,M=MIX132[reg]||MIX132.us,k=M[M.length-1][0];for(const [x,w] of M){a+=w;if(u<a){k=x;break;}}const P=LATE132[k],g=r()<.5?"m":"f";let n="";for(let t=0;t<80;t++){n=pick(r,P[g])+" "+pick(r,P.l);if(!used.has(n))break;}used.add(n);return {n,g,e:P.e};}
+let F132=null,RD132=0;
+function fill132(){const sd=G&&G.seed;if(F132&&F132.s===sd)return F132;const none={s:sd,ok:0,list:[],byCity:new Map()};
+	if(!G||fill132.busy||fill128.busy||fill118.busy||BUILD118||(typeof trees118b==="function"&&trees118b.busy))return none;fill132.busy=1;
+	try{const F=fill128();if(!F||!F.ok)return none;const R0=reg118();if(!R0)return none;const used=new Set(),a=n=>{if(n)used.add(n);};
+		/* every name the seed fixes (not the crew, the pool or newcomers: those change, and a name must not) */
+		R0.rows.forEach(x=>{if(x.src!=="crew"&&x.src!=="pool"&&x.src!=="nc"&&x.src!=="wk")a(x.n);});[F.stay,F.pro,F.sp,F.law].forEach(L=>(L||[]).forEach(p=>a(p.n)));
+		try{const T=trees118b();if(!T)return none;Object.values(T.o).forEach(B=>{for(let k=0;k<B.base;k++){const P=pers118b(B,k);if(P&&P.n)a(P.n);}});}catch(e){}
+		try{nb118().forEach(a);}catch(e){}W2.bribes.forEach(b=>a(b.n));try{W.people.forEach(p=>a(p.name));CONTACTS.forEach(c=>a(c[0]));PRE25.forEach(p=>a(p.n));Object.keys(NEW32||{}).forEach(a);}catch(e){}
+		const C9=cities90(),O={s:sd,ok:1,list:[],byCity:new Map(),an:null};
+		Object.keys(CITY132).forEach(city=>{const C=C9.get(city);if(!C)return;const us=C.ctry===USA23,reg=us&&(C.prov==="California"||reg107(city)==="California")?"ca":"us",L=[],fx=FIX132[city]||[];
+			for(let i=0;i<CITY132[city];i++){const r=rng(sd+"|wk132|"+city+"|"+i),o=us?name132(r,used,reg):late129(r,null,used,C.ctry);let w=r()*POOLW132,tag=POOL132[POOL132.length-1][0];for(const [t,x] of POOL132){w-=x;if(w<0){tag=t;break;}}
+				if(fx[i]&&TBY118[fx[i]])tag=fx[i];const unit=pick(r,C.units&&C.units.length?C.units:[""]);let street="";try{street=pick(r,streets91(unit))||"";}catch(e){}
+				const p={id:"wk132_"+slug90(city)+"_"+i,n:o.n,g:o.g,e:o.e||"",age:V132.age[0]+Math.floor(r()*(V132.age[1]-V132.age[0]+1)),city,unit,street,tag,reg:us?reg:"ab",x132:1};L.push(p);O.list.push(p);}
+			O.byCity.set(city,L);});
+		return F132=O;}catch(e){console.warn("v132 fill",e);return none;}finally{fill132.busy=0;}}
+/* a tie into the town, seen from both sides: the next one of the 1,000 in the same city (a ring), and one of the town's job-seekers who stay (each of them once) */
+function anchors132(R,F){if(F.an)return F.an;const A=new Map(),add=(a,b,k)=>{let T=A.get(a);if(!T)A.set(a,T=[]);if(!T.some(t=>t[0]===b))T.push([b,k]);};let F8=null;try{F8=fill128();}catch(e){}
+	F.byCity.forEach((L,city)=>{const n=L.length;if(n>1)for(let i=0;i<(n===2?1:n);i++){const a=L[i].n,b=L[(i+1)%n].n;add(a,b,"friend");add(b,a,"friend");}
+		const S=((F8&&F8.byCity&&F8.byCity.get(city))||[]).filter(s=>!s.rot),m=Math.min(S.length,n),st=m?Math.max(1,Math.floor(n/m)):1;for(let j=0;j<m;j++){const a=L[(j*st)%n].n,b=S[j].n;add(a,b,"friend");add(b,a,"friend");}});
+	return F.an=A;}
+SRC118.add("wk");PKSRC125.add("wk");/* the picker's BY JOB lists them like the locals; job130 / match131 still decide who may sit */
+function regAdd132(R){const F=fill132();if(!F.ok)return;R.k132=1;const C9=cities90();
+	F.list.forEach(s=>{if(R.ix.has(s.n))return;const C=C9.get(s.city)||{},row={n:s.n,src:"wk",tag:s.tag,city:s.city,unit:s.unit,street:s.street,g:s.g,e:s.e,age:s.age,id:s.id,ref:s,ctry:C.ctry};
+		R.rows.push(row);R.ix.set(s.n,row);let L=R.byTag.get(row.tag);if(!L)R.byTag.set(row.tag,L=[]);L.push(row);});
+	try{Object.keys((G.v46&&G.v46.dead)||{}).forEach(n=>{const x=R.ix.get(n);if(x&&x.src==="wk")x.out="dead";});}catch(e){}
+	R.an132=anchors132(R,F);}
+/* the outermost Registry wrapper: the 1,000 come after everyone else, and never from an inner call of another fill */
+{const _r=reg118;reg118=function(){if(RD132)return _r.apply(this,arguments);RD132++;try{const R=_r.apply(this,arguments);
+	try{if(R&&!R.k132&&R.k128&&!BUILD118&&!fill132.busy&&!fill128.busy&&!fill118.busy)regAdd132(R);}catch(e){console.warn("v132 registry",e);}return R;}finally{RD132--;}};}
+{const _p=pkey118;pkey118=function(x){if(x&&x.src==="wk")return "";return _p.apply(this,arguments);};}
+{const _w=wkey118;wkey118=function(x){if(x&&x.src==="wk")return "w:t:"+x.tag+"|"+x.city+":x132";return _w.apply(this,arguments);};}
+{const _t=ties118;ties118=function(n){const L=_t.apply(this,arguments);try{const R=RG118;if(!R||!L||L.x132||BUILD118||!R.an132)return L;L.x132=1;
+	(R.an132.get(n)||[]).forEach(([x,k])=>{const r=R.ix.get(x);if(r&&!r.minor&&(r.src==="wk"||r.src==="stay")&&!L.some(t=>t.x===x))L.push(tie125(n,x,k,"an128",0,EVG118));});}catch(e){}return L;};}
+{const _j=jobOf118;jobOf118=function(x){if(x&&x.src==="wk"){const T=TBY118[x.tag]||TBY118.recruit;return T.n;}return _j.apply(this,arguments);};}
+{const _r=role75;role75=function(n){try{if(!BUILD118){const R=rg118(n);if(R&&R.src==="wk"){const T=TBY118[R.tag];if(T&&T.face)return T.face;}}}catch(e){}return _r.apply(this,arguments);};}
+/* six sentences for a person with a normal job */
+const KNOW132={bartender:"knows what every regular drinks and what each one owes",bouncer:"can tell at the door who will be trouble by midnight",courier:"knows every shortcut and every loading dock in the city",locksmith:"has not met a door that stayed shut for long",
+	paramedic:"has kept people breathing in the back of a moving van",pharmacist:"knows what every pill does and what it costs behind the counter",warehouse:"knows what comes in on which pallet and who signs for it",waiter:"hears the talk at every table and repeats none of it",
+	barber:"hears the news of the street before the papers do",farmhand:"knows a field's worth by the look of its soil",janitor:"holds the keys to rooms the owners have forgotten",fisherman:"knows the coast by night as well as by day",cabbie:"knows who goes where after dark, and who pays cash",
+	busdriver:"runs the same route so well that people set their watches by it",delivery:"knows which doors open and which ones only look back",electrician:"knows how an alarm is wired and where its power comes from",plumber:"has seen the cellar of half the buildings on the block",
+	welder:"can cut a steel door or close one for good",blaster:"knows how much powder moves a wall and how much only cracks it",firefighter:"has carried people down stairs that were no longer there",veteran:"|{He} served two tours in the army and still sits with {his} back to the wall.",
+	gunsmith:"can tell a pistol's history from the wear on its slide",itech:"keeps other people's machines running and sees what is on them",programmer:"writes the code that other people trust without reading",bookkeeper:"knows which numbers in a ledger are true and which are polite",
+	cashier:"counts a drawer faster than most people count their change",clerk:"knows which form goes to which desk, and whose desk is slow",salesman:"can sell a second car to a customer who came in for a tyre",vendor:"works the same corner in every weather and sees who passes",
+	chef:"runs a hot kitchen where nobody raises a voice twice",baker:"is at the oven while the rest of the street is asleep",butcher:"knows a carcass the way a tailor knows cloth",labtech:"measures to the milligram and writes everything down",vet:"stitches what bites and has learned not to ask how it happened",
+	dentist:"has a waiting room where people talk more than they should",carer:"sits with the old and the sick, and hears a family's whole story",boxer:"has taught half the neighbourhood's sons to keep their hands up",coach:"knows who trains to be strong and who trains to be seen",
+	doorman:"knows every face that belongs in the building and every one that does not",hotelclerk:"knows which guest pays in cash and which name is not the real one",valet:"has held the keys of cars worth more than the street {he} grew up on",towtruck:"can have a locked car on the hook in under a minute",
+	forklift:"moves a ton as gently as other people move a chair",deckhand:"has worked boats that come in after dark without lights",baggage:"knows which bags are checked and which ones only pass by",mechanic:"can hear what is wrong with an engine before the bonnet is open",
+	trucker:"has driven every interstate and knows where the scales are",pilot:"has landed on strips that are on no chart",captain:"knows which harbours ask questions and which do not",dock:"knows what is in a container by how the crane takes it",builder:"knows where a wall is hollow and why",
+	taxi:"knows which car went where, and when",shop:"knows what the street buys when money is short",barowner:"keeps a back room and never asks who is in it",nurse:"has worked more night shifts than {he} can count",doctor:"has stitched wounds at three in the morning and asked no questions",
+	chemist:"knows what two harmless things become when they meet",teacher:"knows every family on the street by its children",accountant:"can make a bad year look like a careful one",security:"knows when the doors open and who holds the second key",journalist:"knows more than {his} paper prints",
+	photographer:"has pictures nobody has asked for yet",agent:"knows which houses stand empty and who would rent them quietly",cardealer:"can put clean papers on a car before lunch",landlord:"knows who pays late and who pays in cash"},
+	DAY132=["{He} is up before the street and home before the late news.","{He} pays {his} rent on the first and owes nobody on the block.","{He} has two children at school and a second job on Saturdays.","{He} sends money to a mother who believes the work pays better than it does.",
+		"{He} has not missed a shift in three years, and nobody has thanked {him} for it.","{He} knows every face on {his} street and is known by all of them.","{He} eats at the same counter every Friday and tips more than {he} should.","{He} keeps a clean record and a short temper, in that order."],
+	MIND132=["{He} has never taken money {he} could not explain, and has begun to wonder what that bought {him}.","{He} would listen to an offer, if it came from somebody who keeps a promise.","{He} wants nothing to do with our kind of work, and says so politely.",
+		"{He} has done one favour for the wrong people already and was paid well for it.","{He} thinks the people in good suits and the people on the corner run the same business.","{He} would never steal, but {he} has stopped asking where a customer's money comes from.",
+		"{He} has a debt that honest work will not clear before {he} is old.","{He} has seen what happens to people who talk, and has decided to see nothing."],
+	WANT132=["{He} wants a place of {his} own one day, with {his} name over the door.","{He} wants the children to finish school without owing anyone.","{He} wants one year without a bill {he} cannot pay.","{He} wants to be asked, for once, what {he} thinks.","{He} wants a quieter street to grow old on.","{He} wants enough put by to say no to a boss."];
+function bg132(x){const T=TBY118[x.tag]||TBY118.recruit,fe=x.g==="f",r=rng(G.seed+"|bg132|"+x.n),P=s=>s.replace(/\{He\}/g,fe?"She":"He").replace(/\{he\}/g,fe?"she":"he").replace(/\{his\}/g,fe?"her":"his").replace(/\{him\}/g,fe?"her":"him");
+	const an=((RG118&&RG118.an132&&RG118.an132.get(x.n))||[])[0],yrs=Math.max(1,Math.min((x.age||30)-18,2+Math.floor(r()*14))),job=/^[A-Z]{2}/.test(T.n)?T.n:T.n.toLowerCase(),art=/^[aeiou]/i.test(job)&&!/^(uni|use|eu)/i.test(job)?"an":"a",K=KNOW132[x.tag]||"knows the work better than the people who pay for it";
+	return [`${x.n} lives on ${x.street||"a quiet street"} in ${place118({unit:x.unit,city:x.city})}.`,
+		K[0]==="|"?P(K.slice(1)):P(`{He} has worked as ${art} ${job} for ${yrs===1?"a year":yrs+" years"}, and ${K}.`),
+		P(pick(r,DAY132)),
+		an?P(`${short22(an[0])} is an old friend who would say a word for {him} if somebody asked.`):P(`{He} keeps to {his} own people in ${x.city}.`),
+		P(pick(r,MIND132)),P(pick(r,WANT132))].join(" ");}
+{const _b=bg76;bg76=function(n){try{if(!BUILD118){const R=rg118(n);if(R&&R.src==="wk")return bg132(R);}}catch(e){}return _b.apply(this,arguments);};}
+/* the Rolodex: 109 jobs no longer fit side by side — the groups are a row of buttons and one group shows at a time (in the page's HTML, so the first fit already sees it) */
+{const _p=rolPage125,_b=rolBind125;
+rolPage125=function(){let h=_p.apply(this,arguments);try{const U=uiR125(),GS=GRP125.filter(([g])=>TAG118.some(t=>t.grp===g)),parts=h.split('<div class="rgp125">');if(parts.length!==GS.length+1)return h;
+	const cur=GS.some(([g])=>g===U.g132)?U.g132:((TBY118[U.t]||{}).grp&&GS.some(([g])=>g===TBY118[U.t].grp)?TBY118[U.t].grp:GS[0][0]);
+	const bar=GS.map(([g,ic,l],i)=>{const gap=/class="rb125 [^"]*gap"/.test(parts[i+1]),n=TAG118.filter(t=>t.grp===g).length;return `<button class="btn62 rgb132 ${g===cur?"on":""} ${gap?"gap":""}" data-rg132="${g}" data-tip="${esc(l)}: ${n} jobs${gap?" — in red: a job where we know nobody":""}">${ic} ${esc(l)} <em>${n}</em></button>`;}).join("");
+	h=parts[0]+GS.map(([g],i)=>`<div class="rgp125" data-g132="${g}"${g===cur?"":" hidden"}>`+parts[i+1]).join("");
+	return h.replace('<div class="rg125">',`<div class="rg125 one132"><div class="rgs132">${bar}</div>`);}catch(e){return h;}};
+rolBind125=function(){_b.apply(this,arguments);try{const v=$("#v-crew");if(v)v.querySelectorAll("[data-rg132]").forEach(b=>b.onclick=()=>{const U=uiR125();U.g132=b.dataset.rg132;const f=TAG118.find(t=>t.grp===U.g132);if(f&&(TBY118[U.t]||{}).grp!==U.g132)U.t=f.id;renderPage("crew");});}catch(e){}};
+extPage26("crew","Rolodex",rolPage125,rolBind125);}
+TUTOR["main|The job makes the person"]="<b>A job gives its skills.</b> A nurse knows Medicine, a mechanic Driving and Lockpicking, a programmer Hacking: every job on a person's profile raises the skills it would really teach (its level, one up or down [PROPOSED]). A few jobs teach none of the thirteen skills — a baker, a curator — and say so. <b>Not changed by a job:</b> our own crew and the family (their numbers are theirs), a recruit of The Well (his source's numbers) and a rival's rank. <b>Everyday work:</b> 45 more jobs stand in the BY JOB bar under 👷 — bartenders, couriers, locksmiths, paramedics, programmers. <b>1,000 more people</b> hold a normal job: 300 in California, 400 in the rest of the USA, 300 overseas [PROPOSED]. A person with work of their own takes a seat only when the job matches it (a paramedic for a clinic, a tow-truck driver for a garage).";
+/* ===================== end v132 ===================== */
 
 boot();</script>
 <style id="lc-universal-theme">
@@ -41354,6 +41514,18 @@ body:has(#modal.on) #ms78,body:has(#modal.on) #path59{z-index:39}
 .pop.st98 .ls98{height:min(780px,calc(100vh - 446px))}
 #hc119 .fh131{margin:6px 0 0;padding:4px 8px;border:1px solid #8a5fc0;border-radius:5px;background:#24163a;color:#ead9ff;font-size:13px}
 /* end v131 css */
+/* v132: the Rolodex shows one job group at a time (109 jobs) */
+.rg125.one132{grid-template-columns:minmax(0,1fr)}
+.rg125.one132 .rgs132{display:flex;flex-wrap:wrap;gap:6px}
+.rg125.one132 .rgb132{font-size:15px;padding:7px 11px}
+.rg125.one132 .rgb132 em{font-style:normal;font-weight:700;color:#e7c66b;margin-left:4px}
+.rg125.one132 .rgb132.on{background:#8a6a2a;color:#fff}
+.rg125.one132 .rgb132.on em{color:#fff}
+.rg125.one132 .rgb132.gap{border-color:#b0483f}
+.rg125.one132 .rgp125[hidden]{display:none}
+.rg125.one132 .rgt125{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* end v132 css */
+
 
 </style>
 </body>

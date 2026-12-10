@@ -85,7 +85,7 @@ T(!r.no&&r.cards>=15&&r.in&&!r.sc&&!r.bad,"the Parish Families page holds the ne
 console.log("the seat picker: by job, and HOW to meet");
 await p.evaluate(()=>{window.PUT125=null;seat98({id:"t125",ic:"🪑",title:"A test seat",sub:"the test",role:"corner",put:n=>{window.PUT125=n;return true;}});});await p.waitForTimeout(700);
 r=await p.evaluate(()=>{const P=document.querySelector('#modal.on .pop.st98'),J=P&&P.querySelector('.jc125');return J?{g:J.querySelectorAll('[data-jg125]').length,sel:!!J.querySelector('.js125'),rows:P.querySelectorAll('.r98').length}:{no:1};});
-T(!r.no&&r.g===8&&!r.sel&&r.rows>0,"BY JOB: eight groups under the tabs, the list untouched until one is picked");
+T(!r.no&&r.g===9&&!r.sel&&r.rows>0,"BY JOB: nine groups under the tabs (v132: Everyday work), the list untouched until one is picked");
 await p.click('#modal [data-jg125="trade"]');await p.waitForTimeout(500);
 r=await p.evaluate(()=>{const s=document.querySelector('#modal .js125');return s?{n:s.options.length,t:[...s.options].slice(1,4).map(o=>o.textContent).join(" · ")}:{no:1};});T(!r.no&&r.n>=10,"a group opens its jobs: "+r.t);
 await p.selectOption('#modal .js125','mechanic');await p.waitForTimeout(700);
@@ -118,7 +118,7 @@ const rol=()=>p.evaluate(()=>{const v=document.querySelector('#v-crew'),g=v.quer
 		small:[...g.querySelectorAll('*')].filter(x=>x.children.length===0&&x.textContent.trim()&&parseFloat(getComputedStyle(x).fontSize)*z<11.5).length,tile:[...v.querySelectorAll('.tl26,.t26,[data-sec26]')].some(x=>/Rolodex/.test(x.textContent)),
 		k:[0,1,2,3].map(k=>g.querySelectorAll('.rx125.k'+k).length).join(","),tool:(v.querySelector('.rt125')||v).textContent.replace(/\s+/g," ").slice(0,500)};});
 r=await rol();
-T(!r.no&&r.boxes===62&&r.grp===8,"62 jobs in eight groups");T(r.gaps>0&&r.gaps<62,"jobs where we know nobody are red ("+r.gaps+")");T(r.head===r.on&&r.what&&r.names>0,"the open job says what it is for: "+r.head+" — "+String(r.what).slice(0,70));
+T(!r.no&&r.boxes===107&&r.grp===9,"107 jobs in nine groups (v132: one group shows at a time)");T(r.gaps>0&&r.gaps<107,"jobs where we know nobody are red ("+r.gaps+")");T(r.head===r.on&&r.what&&r.names>0,"the open job says what it is for: "+r.head+" — "+String(r.what).slice(0,70));
 T(r.in&&r.bot&&!r.sc,"one view, nothing cut, nothing scrolls");T(!r.bad&&!r.small,"no undefined, nothing too small");
 await p.screenshot({path:'shots/v125_rolodex_'+H+'.png'});
 await p.evaluate(()=>{document.querySelector('#v-crew [data-rt125="mechanic"]').click();});await p.waitForTimeout(900);r=await rol();
