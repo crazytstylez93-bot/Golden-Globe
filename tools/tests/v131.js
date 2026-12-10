@@ -85,8 +85,8 @@ console.log("A job that matches the seat");
 r=await p.evaluate(()=>{const R=reg118();const mech=R.rows.find(x=>x.tag==="mechanic"&&x.src==="wf"&&x.city==="Los Angeles"&&!x.out&&!x.minor);const off=R.rows.find(x=>x.src==="off"&&!x.out);G.met[mech.n]=1;G.met[off.n]=1;window.M131=mech.n;
 	seat98(SD);$("#modal [data-t98='con']").click();let P=$("#modal.on .pop.st98");const row=n=>[...P.querySelectorAll(".r98")].find(x=>x.querySelector(".pn24").dataset.p24===n);const a=row(mech.n),o=row(off.n);
 	const A={no:a?!!a.querySelector(".no130"):null,btn:a?!!a.querySelector("[data-pk98]"):null,gold:a?!!a.querySelector(".ft98.tr131"):null,offNo:o?!!o.querySelector(".no130"):null,j:(job130(mech.n)||{}).no||""};
-	seat98(SG);$("#modal [data-t98='con']").click();P=$("#modal.on .pop.st98");const a2=row(mech.n);A.guardNo=a2?!!a2.querySelector(".no130"):null;A.j2=(job130(mech.n)||{}).no||"";return A;});
-T(r.no===false&&r.btn&&r.gold&&!r.j,"a mechanic for the garage's driver seat can be asked: a button, a gold fit bar ★");T(r.offNo===true,"an official stays ✕ NOT FOR A SEAT even there");T(r.guardNo===true&&/own work/.test(r.j2),"for a guard post the same mechanic still has his own work");
+	seat98(SG);$("#modal [data-t98='con']").click();P=$("#modal.on .pop.st98");const a2=row(mech.n);A.guardNo=a2?!!a2.querySelector(".no130"):null;A.j2=(job130(mech.n)||{}).no||"";A.w2=!!(job130(mech.n)||{}).w133;return A;});
+T(r.no===false&&r.btn&&r.gold&&!r.j,"a mechanic for the garage's driver seat can be asked: a button, a gold fit bar ★");T(r.offNo===true,"an official stays ✕ NOT FOR A SEAT even there");T(r.w2?r.guardNo===false:r.guardNo===true&&/own work/.test(r.j2),r.w2?"this mechanic stands in The Well for a guard post too, so he can be asked (v133)":"for a guard post the same mechanic still has his own work");
 await shut();
 /* 7. old save, map window, errors */
 console.log("Old save and windows");

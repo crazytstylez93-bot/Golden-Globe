@@ -54,7 +54,7 @@ await p.screenshot({path:'shots/v125_city_people_'+H+'.png'});
 r=await p.evaluate(()=>{const b=document.querySelector('#modal [data-hr125]'),id=b.dataset.hr125,c=findRec125(id);b.click();return {crew:G.crew.includes(c.n),gone:!document.querySelector('#modal [data-hr125="'+id+'"]')};});
 T(r.crew&&r.gone,"HIRE on the city page hires");await shut();
 r=await p.evaluate(()=>{hubOpen23&&0;const C=[...cities90().keys()].find(n=>n!=="Los Angeles"&&cityRecs125(n).length>=2&&city90(n).kind==="open");const u=city90(C).units[0];G.own.push({id:"t125b",spec:"trap",dist:u,ready:0,size:"S"});cityRecs125.c=null;
-	const P=recPool98({id:"x",role:"corner"}),mine=P.filter(x=>x.l125);G.own=G.own.filter(o=>o.id!=="t125b");const there=mine.filter(x=>x.c.city===C);return {C,n:there.length,city:there.length>0&&mine.every(x=>x.c.city===C||x.c.city==="Los Angeles")};/* v128: the Los Angeles stayers are in the picker too */});
+	const P=recPool98({id:"x",role:"corner"}),mine=P.filter(x=>x.l125&&!x.far133);/* v133: the ✈️ rows from other cities fill the floor and are not this check's */G.own=G.own.filter(o=>o.id!=="t125b");const there=mine.filter(x=>x.c.city===C);return {C,n:there.length,city:there.length>0&&mine.every(x=>x.c.city===C||x.c.city==="Los Angeles")};/* v128: the Los Angeles stayers are in the picker too */});
 T(r.n>=1&&r.city,"a building in "+r.C+" puts its job-seekers in the seat picker's Recruits ("+r.n+")");
 
 console.log("strangers become contacts");
@@ -98,8 +98,8 @@ T(!r.no&&r.ways>=2&&r.meet&&/ARRANGE A MEETING/.test(r.t)&&/BY CHANCE/.test(r.t)
 await p.screenshot({path:'shots/v125_picker_how_'+H+'.png'});
 const who=(r.n||"").split("|")[1];
 r=await p.evaluate(()=>{const m0=clean()+G.dirty;document.querySelector('#modal [data-wy125^="meet|"]').click();return {paid:m0-(clean()+G.dirty)};});await p.waitForTimeout(600);
-const paid=r.paid;r=await p.evaluate(n=>{const P=document.querySelector('#modal.on .pop.st98'),row=[...P.querySelectorAll('.r125')].find(x=>x.querySelector('[data-p24]').dataset.p24===n);return {met:met118(rg118(n)),row:!!row,pick:row&&!!row.querySelector('[data-pj125]'),no:row&&!!row.querySelector('.no130'),how:!!P.querySelector('.hw125')};},who);
-T(paid===2000&&r.met,"ARRANGE A MEETING: $2,000 paid, "+who+" knows us");T(r.row&&!r.pick&&r.no&&!r.how,"and the row reads ✕ NOT FOR A SEAT: a mechanic has his own work (v130)");
+const paid=r.paid;r=await p.evaluate(n=>{const P=document.querySelector('#modal.on .pop.st98'),row=[...P.querySelectorAll('.r125')].find(x=>x.querySelector('[data-p24]').dataset.p24===n);return {met:met118(rg118(n)),row:!!row,pick:row&&!!row.querySelector('[data-pj125]'),no:row&&!!row.querySelector('.no130'),how:!!P.querySelector('.hw125'),well:!!(job130(n)||{}).w133};},who);
+T(paid===2000&&r.met,"ARRANGE A MEETING: $2,000 paid, "+who+" knows us");T(r.row&&!r.how&&(r.well?r.pick&&!r.no:!r.pick&&r.no),r.well?"and the row reads PICK: this mechanic stands in The Well and wants in (v133)":"and the row reads ✕ NOT FOR A SEAT: a mechanic has his own work (v130)");
 let who2="";await p.click('#modal [data-jg125="st"]');await p.waitForTimeout(400);
 for(const job of ["recruit","muscle","dealer","smuggler","cracker"]){if(who2)break;await p.selectOption('#modal .js125',job).catch(()=>{});await p.waitForTimeout(500);
 	who2=await p.evaluate(()=>{const P=document.querySelector('#modal.on .pop.st98');const N=[...P.querySelectorAll('.r125.un [data-p24]')].map(q=>q.dataset.p24);const n=N.find(n=>!(job130(n)||{}).no&&!G.crew.includes(n));if(!n)return "";meet118(rg118(n),"a test",true);return n;});}
