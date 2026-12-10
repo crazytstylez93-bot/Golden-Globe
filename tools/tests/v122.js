@@ -1,7 +1,7 @@
 // v122: the owner's play-test — the building file (THIS HOUSE NEEDS, crews, baggers, guards, drivers, one parking row with drag and drop, ✕ that asks first,
 // FILL THIS HOUSE, the heat box), The Flow (one box a city, every flow line starts with its Commander on top of its own drop points, crews two by two),
 // running deals in Trade Deals, the MISSIONS chip and the receipt, the Organigram's one capo, the promotion window, the Lieutenants and Capos pages,
-// standing orders run by the capos (per state) and the Set Commanders (per city), experience (seats, jobs, mentors, potential), the LATER button, "nobody is free — recruit".
+// standing orders: a box a state on Capos, a box a city on Commanders, the orders in a popup per place (v122b), experience (seats, jobs, mentors, potential), the LATER button, "nobody is free — recruit".
 // Run: node v122.js   (H=1294 for the lower screen; ONLY=flow to run one part)
 const {chromium}=require('playwright');const path=require('path');const fs=require('fs');
 const H=+(process.env.H||1440);let ok=0,bad=0;const T=(c,m)=>{if(c){ok++;console.log("  ✔",m);}else{bad++;console.log("  ✘",m);}};
@@ -19,7 +19,7 @@ let B;const fresh=async(withSetup)=>{const ctx=await B.newContext({viewport:{wid
 const PARTS=[];const part=(k,title,withSetup,fn)=>PARTS.push({k,title,withSetup,fn});
 
 part('zero','part 0: the house is one parking place, Later, a capo seat only takes a made man',false,async(p,ctx)=>{
-const res=await p.evaluate(new Function("return (async()=>{"+'const out=[];const T=(ok,t)=>out.push((ok?"ok  ":"FAIL ")+t);\nstoryShow=function(){};pause();\n// 5: the house\'s cars\nG.cash=5e6;G.dirty=5e6;\nconst H=G.own.find(o=>o.id==="own_h24");\nout.push("fleet "+JSON.stringify(G.fleet.map(f=>[f.v,f.g,f.p43])));\nconst S=spots43(H),S2=spots43("house");T(JSON.stringify(S)===JSON.stringify(S2),"one place "+JSON.stringify(S));\nT(fleetAt87("own_h24").length===G.fleet.filter(f=>f.g==="house"||f.g==="own_h24").length&&fleetAt87("own_h24").length>0,"fleetAt87 sees the cars "+fleetAt87("own_h24").length);\nconst R=rowsFor39b(H),fl=R.find(r=>/Fleet/.test(r[1])),pk=R.find(r=>/Parking/.test(r[1]));\nconst txt=h=>{const d=document.createElement("div");d.innerHTML=h;return d.textContent.replace(/\\s+/g," ");};\nout.push("FLEET ROW: "+txt(fl?fl[2]:"none").slice(0,200));out.push("PARK ROW: "+txt(pk?pk[2]:"none").slice(0,300));\nT(!fl,"the Fleet row is gone: parking holds the cars");\nT(pk&&(pk[2].match(/data-f43/g)||[]).length===1,"parking row shows the car");\nT(hosts43("car").filter(o=>o==="house"||o.id==="own_h24").length===1,"one host");\n// buy two more, one into each id\nconst n0=G.fleet.length;const cv=V10V.find(v=>v.c==="car"&&v.id!=="civic").id;v10Buy(cv,"house");v10Buy(cv,"own_h24");out.push("bought "+(G.fleet.length-n0)+" "+JSON.stringify(G.fleet.map(f=>[f.g,f.p43])));\nconst S3=spots43(H);T(S3.street.used+S3.gar.used===G.fleet.length,"used counts both ids "+JSON.stringify(S3));\nbf39b("own_h24");await new Promise(r=>setTimeout(r,400));\nconst m=document.querySelector("#modal");T(/3 vehicles/.test(m.textContent),"the file says 3 vehicles: "+(m.textContent.match(/\\d+ vehicles?[^A-Z]{0,30}/)||[""])[0]);\nT((m.innerHTML.match(/data-f43/g)||[]).length===3,"three cars in the Parking row");\nm.classList.remove("on");m.innerHTML="";STK32.length=0;\n// 9: Later\nconst x=needsAll64()[0];document.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true}));\nlater64(x.id);await new Promise(r=>setTimeout(r,300));\nT(!document.querySelector("#modal.on .hw107p"),"Later opens no HOW window");T(!needsAll64().some(z=>z.id===x.id)||true,"snoozed");\n// 10: the systems\n["Aunt Sofia Virelli"].forEach(n=>{});\nconst fam=["Test Made","Test Plain"];fam.forEach(n=>{G.crew.push(n);G.trust[n]=90;G.crewState[n]={st:"idle"};});out.push("crew "+G.crew.slice(0,6).join(","));\nconst a=fam[0];G.made=G.made||{};G.made[a]=1;G.lt=G.lt||{};\nmanage("crew","Lieutenants");await new Promise(r=>setTimeout(r,500));\nT(!document.querySelector("[data-ln13]"),"no picker of a man on the standing orders (v122b)");\nT(document.querySelectorAll("#v-crew .so122w .sw122").length===4,"four RUN BY chips: the capo of the state, the commander of the city");\nlet SP=null;{const _s98=seat98;seat98=function(x){SP=x;return _s98.apply(this,arguments);};capoPick122("California");seat98=_s98;}await new Promise(r=>setTimeout(r,400));T(!!SP&&/Capo California/.test(SP.title),"the red state chip\'s picker: "+(SP&&SP.title));\nif(SP){const r1=SP.put(fam[1]);T(r1===false&&!soCapo122("California"),"a man who is not made is refused as capo: "+(document.querySelector("#toast")||{}).textContent);SP.put(a);T(soCapo122("California")===a,"a made man takes the state: "+soCapo122("California"));}\nreturn out.join("\\n");\n'+"})()"));
+const res=await p.evaluate(new Function("return (async()=>{"+'const out=[];const T=(ok,t)=>out.push((ok?"ok  ":"FAIL ")+t);\nstoryShow=function(){};pause();\n// 5: the house\'s cars\nG.cash=5e6;G.dirty=5e6;\nconst H=G.own.find(o=>o.id==="own_h24");\nout.push("fleet "+JSON.stringify(G.fleet.map(f=>[f.v,f.g,f.p43])));\nconst S=spots43(H),S2=spots43("house");T(JSON.stringify(S)===JSON.stringify(S2),"one place "+JSON.stringify(S));\nT(fleetAt87("own_h24").length===G.fleet.filter(f=>f.g==="house"||f.g==="own_h24").length&&fleetAt87("own_h24").length>0,"fleetAt87 sees the cars "+fleetAt87("own_h24").length);\nconst R=rowsFor39b(H),fl=R.find(r=>/Fleet/.test(r[1])),pk=R.find(r=>/Parking/.test(r[1]));\nconst txt=h=>{const d=document.createElement("div");d.innerHTML=h;return d.textContent.replace(/\\s+/g," ");};\nout.push("FLEET ROW: "+txt(fl?fl[2]:"none").slice(0,200));out.push("PARK ROW: "+txt(pk?pk[2]:"none").slice(0,300));\nT(!fl,"the Fleet row is gone: parking holds the cars");\nT(pk&&(pk[2].match(/data-f43/g)||[]).length===1,"parking row shows the car");\nT(hosts43("car").filter(o=>o==="house"||o.id==="own_h24").length===1,"one host");\n// buy two more, one into each id\nconst n0=G.fleet.length;const cv=V10V.find(v=>v.c==="car"&&v.id!=="civic").id;v10Buy(cv,"house");v10Buy(cv,"own_h24");out.push("bought "+(G.fleet.length-n0)+" "+JSON.stringify(G.fleet.map(f=>[f.g,f.p43])));\nconst S3=spots43(H);T(S3.street.used+S3.gar.used===G.fleet.length,"used counts both ids "+JSON.stringify(S3));\nbf39b("own_h24");await new Promise(r=>setTimeout(r,400));\nconst m=document.querySelector("#modal");T(/3 vehicles/.test(m.textContent),"the file says 3 vehicles: "+(m.textContent.match(/\\d+ vehicles?[^A-Z]{0,30}/)||[""])[0]);\nT((m.innerHTML.match(/data-f43/g)||[]).length===3,"three cars in the Parking row");\nm.classList.remove("on");m.innerHTML="";STK32.length=0;\n// 9: Later\nconst x=needsAll64()[0];document.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true}));\nlater64(x.id);await new Promise(r=>setTimeout(r,300));\nT(!document.querySelector("#modal.on .hw107p"),"Later opens no HOW window");T(!needsAll64().some(z=>z.id===x.id)||true,"snoozed");\n// 10: the systems\n["Aunt Sofia Virelli"].forEach(n=>{});\nconst fam=["Test Made","Test Plain"];fam.forEach(n=>{G.crew.push(n);G.trust[n]=90;G.crewState[n]={st:"idle"};});out.push("crew "+G.crew.slice(0,6).join(","));\nconst a=fam[0];G.made=G.made||{};G.made[a]=1;G.lt=G.lt||{};\nmanage("crew","Lieutenants");await new Promise(r=>setTimeout(r,500));\nT(!document.querySelector("[data-ln13]"),"no picker of a man on the standing orders (v122b)");\nT(!document.querySelector("#v-crew .so122w")&&!/STANDING ORDERS/.test(document.querySelector("#v-crew").textContent),"the standing orders left the Lieutenants tab");\nlet SP=null;{const _s98=seat98;seat98=function(x){SP=x;return _s98.apply(this,arguments);};capoPick122("California");seat98=_s98;}await new Promise(r=>setTimeout(r,400));T(!!SP&&/Capo California/.test(SP.title),"the red state chip\'s picker: "+(SP&&SP.title));\nif(SP){const r1=SP.put(fam[1]);T(r1===false&&!soCapo122("California"),"a man who is not made is refused as capo: "+(document.querySelector("#toast")||{}).textContent);SP.put(a);T(soCapo122("California")===a,"a made man takes the state: "+soCapo122("California"));}\nreturn out.join("\\n");\n'+"})()"));
 res.split("\n").forEach(l=>{if(/^ok  /.test(l))T(true,l.slice(4));else if(/^FAIL /.test(l))T(false,l.slice(5));});
 });
 
@@ -157,7 +157,7 @@ let r=await p.evaluate(()=>{document.querySelector("#modal").classList.remove("o
  manage("crew","Lieutenants");const v=document.querySelector("#v-crew");
  out.h3=[...v.querySelectorAll(".hh122")].map(h=>h.textContent.trim().slice(0,34));out.cards=[...v.querySelectorAll(".la122 .ac50")].map(c=>c.className.replace("ac50","").trim()+":"+c.textContent.trim().slice(0,90));out.over=over71(v);return out;});
 
-T(r.h3.some(t=>/THE LIEUTENANTS/.test(t))&&r.h3.some(t=>/WHO CAN BE MADE/.test(t))&&r.h3.some(t=>/SETS THAT NEED/.test(t))&&r.h3.some(t=>/STANDING ORDERS/.test(t)),"the four parts in order");
+T(r.h3.some(t=>/THE LIEUTENANTS/.test(t))&&r.h3.some(t=>/WHO CAN BE MADE/.test(t))&&r.h3.some(t=>/SETS THAT NEED/.test(t))&&!r.h3.some(t=>/STANDING ORDERS/.test(t)),"the three parts in order, no standing orders on this tab");
 T(r.cards.some(c=>/^g:/.test(c)&&/MAKE LIEUTENANT/.test(c))&&r.cards.some(c=>/^r:/.test(c)&&/level|loyalty|busy/.test(c)),"green cards ready, red cards say what is missing");
 T(r.over<=2,"one view ("+r.over+")");
 await shot(p,'lt2a');
@@ -173,11 +173,10 @@ r=await p.evaluate(()=>({lt:ltSets122().filter(x=>x.lt).length,pick:!!document.q
 await p.evaluate(()=>{document.querySelector("#modal").classList.remove("on");STK32.length=0;});
 await p.click('#v-crew [data-lp122]');await p.waitForTimeout(600);r=await p.evaluate(()=>({pk:!!document.querySelector("#modal.on [data-pk98]"),t:(document.querySelector("#modal.on h3,#modal.on h2")||{}).textContent}));T(r.pk,"PICK A LIEUTENANT opens the seat picker "+JSON.stringify(r));
 await p.evaluate(()=>{document.querySelector("#modal").classList.remove("on");STK32.length=0;});
-// standing orders: nobody is picked; the capo of the state and the commander of the city run them (v122b)
+// standing orders: nobody is picked; they left this tab (v122b)
 r=await p.evaluate(()=>{const L=G.crew.filter(n=>n!=="Luis Virelli").slice(0,3);L.forEach(n=>{G.made[n]=1;G.trust[n]=90;});G.lt.wash.n=L[0];G.t+=1;quiet13(()=>dayTick(Math.floor(G.t)));manage("crew","Lieutenants");const v=document.querySelector("#v-crew");
- return {lt:Object.keys(LT_SYS).map(k=>G.lt[k].n),needs:needs13().filter(x=>x.ic==="🎖️").length,sel:v.querySelectorAll("[data-ln13]").length,chips:[...v.querySelectorAll(".so122w .sw122")].map(c=>c.className.replace("sw122","").trim()+":"+c.textContent.replace(/\s+/g," ").trim()),th:[...v.querySelectorAll(".so122w th")].map(t=>t.textContent.trim()).join("|"),over:over71(v)};});
-T(r.lt.every(x=>!x)&&r.needs===0&&r.sel===0,"nobody is picked for a standing order: no picker, no alert, an old pick is freed");
-T(r.chips.length===4&&/California/.test(r.chips[0])&&r.chips.slice(1).every(c=>/Los Angeles/.test(c))&&/Run by/.test(r.th)&&!/Lieutenant/.test(r.th)&&r.over<=2,"RUN BY: the state for Laundering, the city for the rest — "+r.chips.join(" | "));
+ return {lt:Object.keys(LT_SYS).map(k=>G.lt[k].n),needs:needs13().filter(x=>x.ic==="🎖️").length,sel:v.querySelectorAll("[data-ln13],[data-so122],[data-soo122]").length,over:over71(v)};});
+T(r.lt.every(x=>!x)&&r.needs===0&&r.sel===0&&r.over<=2,"nobody is picked for a standing order: no picker, no alert, an old pick is freed");
 // Capos
 r=await p.evaluate(()=>{manage("crew","Capos");const v=document.querySelector("#v-crew");return {h3:[...v.querySelectorAll(".hh122")].map(h=>h.textContent.trim().slice(0,30)),open:[...v.querySelectorAll("[data-cr122]")].map(b=>b.dataset.cr122),table:!!v.querySelector("[data-rl20]"),seats:G.v43c.capo.map(s=>s.c+":"+s.n),over:over71(v)};});
 T(!r.table&&r.over<=2,"Capos: California open with PICK A CAPO, no districts table, one view");
@@ -197,51 +196,79 @@ r=await p.evaluate(()=>{const m=Object.keys(G.made).find(n=>n!=="Luis Virelli"&&
 await p.click('#v-crew [data-rx122]');await p.waitForTimeout(400);r=await p.evaluate(()=>({n:G.rl20.compton.n,old:!!document.querySelector("#v-crew [data-rx122]")}));T(!r.n&&!r.old,"FREE HIM frees him");
 });
 
-part('orders','v122b: the standing orders at work — capos per state, commanders per city',false,async(p,ctx)=>{
+part('orders','v122b: the standing orders — a box a state on Capos, a box a city on Commanders, the orders in a popup per place',false,async(p,ctx)=>{
 const clr=()=>p.evaluate(()=>{const m=document.querySelector("#modal");m.classList.remove("on");m.innerHTML="";STK32.length=0;const pp=document.querySelector("#paper");if(pp)pp.classList.remove("on");popup=function(){};paper=function(){};storyShow=function(){};});
 let r=await p.evaluate(async()=>{const o={};storyShow=function(){};pause();document.querySelector("#modal").classList.remove("on");
  G.cash=9e6;G.dirty=600000;["Made One","Made Two","Cmd LA","Plain A","Plain B","Plain C","Plain D"].forEach(n=>{G.crew.push(n);G.trust[n]=100;G.crewState[n]={st:"idle"};});G.made=G.made||{};G.made["Made One"]=1;G.made["Made Two"]=1;
  let made=0;for(const S of SPECS){if(made>=2)break;try{const n0=G.own.length;quiet13(()=>buyBuilding(S.id,"sla"));if(G.own.length>n0){const b=G.own[G.own.length-1];b.ready=0;if(launderCap(b)>0)made++;else G.own.pop();}}catch(e){}}
  o.where0=soWhere122("wash").map(z=>[z.w,z.n,z.c]);const l0=(G.lines||[]).length;for(let i=0;i<8;i++){G.t+=1;dayTick(Math.floor(G.t));}
- o.log=(G.ltlog||[]).length;o.lines=(G.lines||[]).length-l0;o.dirty=G.dirty;o.needs=needs13().map(x=>x.ic+" "+x.t);return o;});
+ o.log=(G.ltlog||[]).length;o.lines=(G.lines||[]).length-l0;o.dirty=G.dirty;o.needs=needs13().map(x=>x.ic+" "+x.t);o.grp=merged26("crew","Bone 17")[1].join(",");return o;});
 T(r.where0.length===1&&r.where0[0][0]==="California"&&!r.where0[0][1]&&r.where0[0][2]===2,"two fronts in California, no capo");
 T(r.log===0&&r.lines===0&&r.dirty===600000,"no capo, no commander: no order runs");
 T(r.needs.some(x=>/^💊.*no Set Commander/.test(x)),"the line alert names the city with no commander: "+(r.needs.find(x=>/^💊/.test(x))||""));
-await clr();await p.evaluate(()=>manage("crew","Lieutenants"));await p.waitForTimeout(700);
-r=await p.evaluate(()=>[...document.querySelectorAll("#v-crew .sw122.r")].map(x=>x.textContent.trim()));T(r.length===4&&/California · no capo/.test(r[0])&&/Los Angeles · no Set Commander/.test(r[1]),"four red chips: "+r.join(" | "));
-await p.click('#v-crew .sw122.r[data-sw122^="street|"]');await p.waitForTimeout(600);
-T(/Set Commander of Los Angeles/.test(await p.evaluate(()=>(document.querySelector("#modal.on .pop")||{}).textContent||"")),"a red city chip opens the Set Commander's picker");
-await clr();await p.evaluate(()=>do43c("cmd","Los Angeles","Cmd LA"));await p.waitForTimeout(400);
-await p.click('#v-crew .sw122.r[data-sw122^="wash|"]');await p.waitForTimeout(600);
-T(/Capo California/.test(await p.evaluate(()=>(document.querySelector("#modal.on .pop")||{}).textContent||"")),"the red state chip opens the capo's picker");
+T(/Bone 17 Tree,Commanders/.test(r.grp),"Commanders is a tab of Bone 17: "+r.grp);
+// the Commanders tab
+await clr();await p.evaluate(()=>manage("crew","Commanders"));await p.waitForTimeout(700);
+r=await p.evaluate(()=>({sec:sec66("crew"),box:[...document.querySelectorAll("#v-crew .sob122")].map(x=>x.className.replace("ac50 sob122","").trim()+":"+x.textContent.replace(/\s+/g," ").trim()),over:over71(document.querySelector("#v-crew"))}));
+T(r.sec==="Commanders"&&r.box.length===1&&/^r:.*Los Angeles.*no Set Commander.*Street.*Crews.*Scouting/.test(r.box[0])&&r.over<=2,"Commanders: one red box for Los Angeles with its three orders — "+r.box[0].slice(0,150));
+await p.click('#v-crew .sob122 [data-sw122]');await p.waitForTimeout(600);
+T(/Set Commander of Los Angeles/.test(await p.evaluate(()=>(document.querySelector("#modal.on .pop")||{}).textContent||"")),"🪑 on the red city box opens the Set Commander's picker");
+await clr();await p.evaluate(()=>do43c("cmd","Los Angeles","Cmd LA"));await p.waitForTimeout(500);await p.mouse.move(1500,1250);
+r=await p.evaluate(()=>[...document.querySelectorAll("#v-crew .sob122")].map(x=>x.className.replace("ac50 sob122","").trim()+":"+x.textContent.replace(/\s+/g," ").trim()));
+T(r.length===1&&/^g:.*Los Angeles.*Cmd LA.*gets to it 100% of the days/.test(r[0]),"seated: the box is green with his name and reliability");
+await shot(p,'orders_cmd_'+H);
+// the city's popup
+await p.click('#v-crew .sob122',{position:{x:30,y:20}});await p.waitForTimeout(600);
+r=await p.evaluate(()=>{const m=document.querySelector("#modal.on .pop");return {t:m?m.querySelector("h3").textContent:"",th:m?[...m.querySelectorAll("th")].map(x=>x.textContent.trim()).join("|"):"",rows:m?[...m.querySelectorAll("tbody tr")].map(x=>x.cells[0].textContent.trim()).join("|"):"",fit:m?m.getBoundingClientRect().bottom<=innerHeight+1&&m.scrollHeight<=m.clientHeight+2:false,inp:m?m.querySelectorAll("[data-so122]").length:0};});
+T(/Los Angeles — Set Commander Cmd LA/.test(r.t)&&r.th==="Order|What is done|When|Setting|Budget a month|This month|Order is"&&/Street\|.*Crews\|.*Scouting/.test(r.rows)&&r.inp===3&&r.fit,"a click on the box opens the city's orders: "+r.t+" · "+r.rows);
+await shot(p,'orders_cmd_pop_'+H);
+await p.click('#modal.on [data-soo122="scout|Los Angeles"]');await p.waitForTimeout(500);
+T(await p.evaluate(()=>soGet122("scout","Los Angeles").on===0&&document.querySelector('#modal.on [data-soo122="scout|Los Angeles"]').textContent==="OFF"&&G.lt.scout.on===1),"OFF in the popup switches Scouting off for Los Angeles only");
+await p.evaluate(()=>{const x=document.querySelector('#modal.on [data-so122="street|Los Angeles|b"]');x.value="20000";x.dispatchEvent(new Event("change",{bubbles:true}));});await p.waitForTimeout(500);
+T(await p.evaluate(()=>soGet122("street","Los Angeles").b===20000&&soGet122("street","San Diego").b===50000&&document.querySelector('#modal.on [data-so122="street|Los Angeles|b"]').value==="20000"),"a budget is the city's own; another city keeps the default");
+await p.click('#modal.on #soc122');await p.waitForTimeout(400);T(await p.evaluate(()=>!document.querySelector("#modal").classList.contains("on")&&/Scouting OFF/.test(document.querySelector("#v-crew .sob122").textContent.replace(/\s+/g," "))),"Close; the box shows Scouting OFF");
+// the Capos tab
+await p.evaluate(()=>manage("crew","Capos"));await p.waitForTimeout(700);
+r=await p.evaluate(()=>[...document.querySelectorAll("#v-crew .sob122")].map(x=>x.className.replace("ac50 sob122","").trim()+":"+x.textContent.replace(/\s+/g," ").trim()));
+T(r.length===1&&/^r:.*California.*no capo.*2 fronts.*Laundering/.test(r[0]),"Capos: LAUNDERING BY STATE, one red box for California — "+r[0].slice(0,130));
+await p.click('#v-crew .sob122 [data-sw122]');await p.waitForTimeout(600);
+T(/Capo California/.test(await p.evaluate(()=>(document.querySelector("#modal.on .pop")||{}).textContent||"")),"🪑 on the red state box opens the capo's picker");
 await clr();
 r=await p.evaluate(()=>{let j=G.v43c.capo.findIndex(s=>s.c==="California");if(j<0){G.v43c.capo.push({n:"",c:"California",d:-1e4});j=G.v43c.capo.length-1;}do43c("capo",j,"Made One");
- const o={on:soOn122(),rel:[ltRel("Made One"),ltRel("Cmd LA")]},d0=G.dirty,l0=(G.lines||[]).length;for(let i=0;i<10;i++){G.t+=1;dayTick(Math.floor(G.t));}
+ const o={on:soOn122()},d0=G.dirty,l0=(G.lines||[]).length;for(let i=0;i<10;i++){G.t+=1;dayTick(Math.floor(G.t));}
  o.washed=d0-G.dirty;o.lines=(G.lines||[]).length-l0;o.log=(G.ltlog||[]).map(e=>e.k+"|"+e.n+"|"+e.w+"|"+e.x);o.names=Object.keys(LT_SYS).map(k=>G.lt[k].n);o.needs=needs13().map(x=>x.ic+" "+x.t);
- o.corner=JSON.stringify(G.lines||[])+JSON.stringify((G.sc24||{}).crews||[]);o.w=JSON.stringify((G.ltm.wash||{}).w||{});return o;});
-T(r.on===4,"with a capo and a commander all four orders run (reliability "+r.rel.join(" / ")+")");
+ o.corner=JSON.stringify(G.lines||[])+JSON.stringify((G.sc24||{}).crews||[]);o.w=JSON.stringify((G.ltm.wash||{}).w||{});o.sp=soSpent122("street","Los Angeles");return o;});
+T(r.on===3,"with a capo and a commander the three orders that are ON run (Scouting is OFF in Los Angeles): "+r.on);
 T(r.washed>0&&r.log.some(x=>/^wash\|Made One\|California\|washed/.test(x))&&/California/.test(r.w),"the Capo of California washed through California's fronts: "+r.w);
-T(r.lines>=1&&r.log.some(x=>/^street\|Cmd LA\|Los Angeles\|opened/.test(x)),"the Set Commander of Los Angeles opened a starter line");
+T(r.lines>=1&&r.log.some(x=>/^street\|Cmd LA\|Los Angeles\|opened/.test(x))&&r.sp>0&&r.sp<=20000,"the Set Commander of Los Angeles opened a starter line inside the city's budget ("+r.sp+")");
 T(r.log.some(x=>/^crews\|Cmd LA\|Los Angeles\|put/.test(x)),"… and filled the building crews of his city");
+T(!r.log.some(x=>/^scout/.test(x)),"Scouting stayed off");
 T(r.names.every(n=>!n)&&!r.needs.some(x=>/^🎖️|^💊/.test(x)),"nobody is picked; no lieutenant alert, no line alert where a commander works");
 T(!/Cmd LA|Made One/.test(r.corner),"the commander and the capo are not put on a corner themselves");
-await clr();await p.evaluate(()=>manage("crew","Lieutenants"));await p.waitForTimeout(700);await p.mouse.move(1200,700);
-r=await p.evaluate(()=>({g:[...document.querySelectorAll("#v-crew .sw122.g")].map(x=>x.textContent.replace(/\s+/g," ").trim()),red:document.querySelectorAll("#v-crew .sw122.r").length,over:over71(document.querySelector("#v-crew")),tip:document.querySelector("#v-crew .sw122.g").dataset.tip}));
-T(r.g.length===4&&r.red===0&&/Made One/.test(r.g[0])&&r.g.slice(1).every(x=>/Cmd LA/.test(x)),"four green chips: "+r.g.join(" | "));T(/capo of California — loyalty \d+: he gets to it \d+% of the days/.test(r.tip),"the chip's tip says who and how reliable");T(r.over<=2,"the Lieutenants page fits one view ("+r.over+")");
-await shot(p,'orders_lt_'+H);
-await p.click('#v-crew [data-soo122="street"]');await p.waitForTimeout(500);T(await p.evaluate(()=>G.lt.street.on===0&&document.querySelector('#v-crew [data-soo122="street"]').textContent==="OFF"),"ON / OFF switches an order");
-await p.evaluate(()=>{const x=document.querySelector('#v-crew [data-so122="wash|x"]');x.value="40000";x.dispatchEvent(new Event("change",{bubbles:true}));});await p.waitForTimeout(500);T(await p.evaluate(()=>G.lt.wash.x===40000),"the limit is one setting for every state");
-await p.click('#v-crew [data-rp122]');await p.waitForTimeout(500);
-r=await p.evaluate(()=>({t:[...document.querySelectorAll("#modal.on th")].map(x=>x.textContent.trim()).join("|"),rows:document.querySelectorAll("#modal.on tbody tr").length}));T(/Who\|Where/.test(r.t)&&r.rows>0,"Reports say who and where: "+r.t+" · "+r.rows+" rows");
-await clr();await p.evaluate(()=>manage("crew","Capos"));await p.waitForTimeout(700);await p.mouse.move(1200,1250);
-r=await p.evaluate(()=>{const s=[...document.querySelectorAll("#v-crew section")].find(s=>/LAUNDERING BY STATE/.test(s.textContent));return {c:[...s.querySelectorAll(".ac50")].map(c=>c.className+": "+c.textContent.replace(/\s+/g," ")),over:over71(document.querySelector("#v-crew"))};});
-T(r.c.length===1&&/ g: .*California.*Made One/.test(r.c[0])&&/washed this month \$[1-9]/.test(r.c[0])&&r.over<=2,"Capos: LAUNDERING BY STATE — "+r.c[0].slice(0,120));
+await clr();await p.evaluate(()=>manage("crew","Capos"));await p.waitForTimeout(700);await p.mouse.move(1500,1250);
+r=await p.evaluate(()=>({b:[...document.querySelectorAll("#v-crew .sob122")].map(x=>x.className.replace("ac50 sob122","").trim()+":"+x.textContent.replace(/\s+/g," ").trim()),over:over71(document.querySelector("#v-crew")),keep:!!document.querySelector("#v-crew .hh122 [data-so122]")}));
+T(r.b.length===1&&/^g:.*California.*Made One.*Laundering ON · \$[1-9][\d,]* washed this month/.test(r.b[0])&&r.over<=2&&!r.keep,"Capos: the green box says who washes and how much, one view, no setting in the header — "+r.b[0].slice(0,140));
 await shot(p,'orders_capo_'+H);
-r=await p.evaluate(async()=>{const j=G.v43c.capo.findIndex(s=>s.c==="California");do43c("capo",j,"");manage("crew","Capos");await new Promise(r=>setTimeout(r,600));const s=[...document.querySelectorAll("#v-crew section")].find(s=>/LAUNDERING BY STATE/.test(s.textContent));
- const d0=G.dirty=500000,l0=(G.ltlog||[]).filter(e=>e.k==="wash").length;G.laund={};for(let i=0;i<4;i++){G.t+=1;dayTick(Math.floor(G.t));}
- return {c:[...s.querySelectorAll(".ac50")].map(c=>c.className+": "+c.textContent.replace(/\s+/g," ")),btn:!!s.querySelector('[data-sw122^="wash|"]'),wash:(G.ltlog||[]).filter(e=>e.k==="wash").length-l0};});
-T(/ r: .*no capo/.test(r.c[0])&&r.btn&&r.wash===0,"the capo stepped down: a red card with SEAT A CAPO, and nobody washes");
-r=await p.evaluate(()=>{G.lt.wash.n="Made Two";const g=upgrade(JSON.parse(JSON.stringify(G)));return {n:g.lt.wash.n,x:g.lt.wash.x,on:g.lt.street.on};});T(r.n===""&&r.x===40000&&r.on===0,"an old save: the picked man is freed, the settings stay "+JSON.stringify(r));
+await p.click('#v-crew .sob122',{position:{x:30,y:20}});await p.waitForTimeout(600);
+r=await p.evaluate(()=>{const m=document.querySelector("#modal.on .pop");return {t:m?m.querySelector("h3").textContent:"",rows:m?[...m.querySelectorAll("tbody tr")].map(x=>x.cells[0].textContent.trim()).join("|"):"",inp:m?[...m.querySelectorAll("[data-so122]")].map(x=>x.dataset.so122).join(","):"",fit:m?m.getBoundingClientRect().bottom<=innerHeight+1:false};});
+T(/California — Capo Made One/.test(r.t)&&/^(Order\|)?🧼 ?Laundering$/.test(r.rows)&&r.inp==="wash|California|x"&&r.fit,"a click on the state opens its laundering order only: "+r.t+" · "+r.rows);
+await shot(p,'orders_capo_pop_'+H);
+await p.evaluate(()=>{const x=document.querySelector('#modal.on [data-so122="wash|California|x"]');x.value="40000";x.dispatchEvent(new Event("change",{bubbles:true}));});await p.waitForTimeout(500);
+T(await p.evaluate(()=>soGet122("wash","California").x===40000&&soGet122("wash","Nevada").x===25000&&G.lt.wash.x===25000),"the limit is California's own");
+await p.click('#modal.on [data-rp122]');await p.waitForTimeout(500);
+r=await p.evaluate(()=>({t:[...document.querySelectorAll("#modal.on th")].map(x=>x.textContent.trim()).join("|"),rows:document.querySelectorAll("#modal.on tbody tr").length}));T(/Who\|Where/.test(r.t)&&r.rows>0,"Reports say who and where: "+r.t+" · "+r.rows+" rows");
+await clr();
+// the Lieutenants tab is free of it
+r=await p.evaluate(()=>{manage("crew","Lieutenants");const v=document.querySelector("#v-crew");return {so:/STANDING ORDERS/.test(v.textContent),el:v.querySelectorAll("[data-so122],[data-soo122],.sob122,[data-ln13]").length,over:over71(v)};});
+T(!r.so&&r.el===0&&r.over<=2,"the Lieutenants tab has no standing orders");
+// the commander steps down
+await p.evaluate(()=>manage("crew","Commanders"));await p.waitForTimeout(600);await p.click('#v-crew [data-scx122]');await p.waitForTimeout(400);
+T(/What we lose/.test(await p.evaluate(()=>(document.querySelector("#modal.on .pop")||{}).textContent||"")),"✕ on the commander asks first");
+await p.evaluate(()=>{const b=[...document.querySelectorAll("#modal.on button")].find(b=>/STEP DOWN/.test(b.textContent));b.click();});await p.waitForTimeout(700);
+r=await p.evaluate(async()=>{const j=G.v43c.capo.findIndex(s=>s.c==="California");do43c("capo",j,"");const l0=(G.ltlog||[]).length;G.dirty=500000;G.laund={};for(let i=0;i<8;i++){G.t+=1;dayTick(Math.floor(G.t));}
+ manage("crew","Commanders");const a=document.querySelector("#v-crew .sob122").className;manage("crew","Capos");const b=document.querySelector("#v-crew .sob122").className;return {cmd:soCmd122("Los Angeles"),log:(G.ltlog||[]).length-l0,a,b};});
+T(!r.cmd&&r.log===0&&/ r$/.test(r.a)&&/ r$/.test(r.b),"both stepped down: red boxes again and nothing runs");
+r=await p.evaluate(()=>{G.lt.wash.n="Made Two";const g=upgrade(JSON.parse(JSON.stringify(G)));G.lt.wash.n="";return {n:g.lt.wash.n,so:JSON.stringify(g.v122.so)};});T(r.n===""&&/"wash\|California":\{"x":40000\}/.test(r.so)&&/"scout\|Los Angeles":\{"on":0\}/.test(r.so),"an old save: the picked man is freed; the per-place settings are saved "+r.so);
 });
 
 part('xp','experience, mentors, potential, the two alert comforts',true,async(p,ctx)=>{

@@ -7497,34 +7497,8 @@ function ltLog(k,text){const n=ltMan(k)||"";G.ltlog.push({d:Math.floor(G.t),k,n,
 function ltPayCut(k,amt){const c=Math.round(amt*LT_CUT);if(c<=0)return 0;const a=Math.min(c,G.dirty);G.dirty-=a;payClean(c-a);ltM(k).cut+=c;return c;}
 function ltBusy(){return Object.keys(LT_SYS).map(ltMan).filter(Boolean);}
 
-const LT_DO = {
-	wash(day){const L=G.lt.wash,over=Math.round(G.dirty-L.x);if(over<1000)return;
-		const fronts=(G.own||[]).filter(o=>launderLeft(o)>0).sort((a,b)=>launderLeft(b)-launderLeft(a));if(!fronts.length)return;
-		const before=G.dirty;let left=over,used=0;quiet13(()=>{fronts.forEach(o=>{if(left<=0)return;const b=G.dirty;launder(o.id,Math.min(left,launderLeft(o)));const d=b-G.dirty;if(d>0){left-=d;used++;}});});
-		const done=before-G.dirty;if(done<=0)return;const m=ltM("wash");m.acts++;m.amt+=done;const c=ltPayCut("wash",done);
-		ltLog("wash",`washed ${money(done)} through ${used} front${used>1?"s":""} (his cut ${money(c)}).`);},
-	street(day){const L=G.lt.street,m=ltM("street");
-		const trap=(G.own||[]).find(o=>o.k==="trap"&&v10Ready(o)&&!(G.lines||[]).some(l=>l.trap===o.id));if(!trap)return;
-		const I=lineInfo(L.prod,0,0),busy=ltBusy(),idle=G.crew.filter(n=>n!=="Luis Virelli"&&!busy.includes(n)&&crewStatus(n)==="idle");
-		if(idle.length<2){if(day%7===0)ltLog("street",`${sn13(trap)} has no line, but nobody is free to work the corner.`);return;}
-		if(m.spent+I.startup>L.b||clean()+G.dirty<I.startup){if(day%7===0)ltLog("street",`${sn13(trap)} has no line — the monthly budget or the cash is not enough (${money(I.startup)}).`);return;}
-		const n0=(G.lines||[]).length;quiet13(()=>startLine(trap.id,L.prod,0,0,idle.slice(0,2)));if((G.lines||[]).length===n0)return;
-		m.acts++;m.spent+=I.startup;m.amt+=I.startup;const c=ltPayCut("street",I.startup);
-		ltLog("street",`opened a ${PRODUCTS.find(p=>p.id===L.prod).n.toLowerCase()} line at ${sn13(trap)} with ${idle.slice(0,2).join(" and ")} (${money(I.startup)}, his cut ${money(c)}).`);},
-	crews(day){if(day%7)return;const m=ltM("crews"),busy=ltBusy();let put=0,where=[];
-		(G.own||[]).filter(o=>CREWT[o.k]&&v10Ready(o)).forEach(o=>{const C=CREWT[o.k],max=Object.values(C.slots).reduce((s,x)=>s+x,0),have=v9Staff(o.id).length;if(have>=max)return;
-			const keep={};busy.forEach(n=>{keep[n]=G.crewState[n];G.crewState[n]={st:"lieutenant",until:1e9};});
-			quiet13(()=>v10FillCrew(o.id));busy.forEach(n=>{if(keep[n])G.crewState[n]=keep[n];else delete G.crewState[n];});
-			const d=v9Staff(o.id).length-have;if(d>0){put+=d;where.push(sn13(o));}});
-		if(put){m.acts++;m.amt+=put;ltLog("crews",`put ${put} ${put>1?"people":"person"} on the crews of ${where.join(", ")}.`);}},
-	scout(day){if(day%7)return;const L=G.lt.scout,m=ltM("scout");
-		if(m.spent+LT_SCOUT_COST>L.b||clean()+G.dirty<LT_SCOUT_COST)return;
-		let best=null;DISTRICTS.filter(d=>d.pw&&d.pw.length).forEach(d=>d.pw.forEach(([f])=>{if(f==="bone17")return;const v=intelOf(d.id,f)+frac(G.seed,"lts",d.id,f,day)*3;if(v<100&&(!best||v<best.v))best={d,f,v};}));
-		if(!best)return;let x=Math.min(LT_SCOUT_COST,G.dirty);G.dirty-=x;payClean(LT_SCOUT_COST-x);m.spent+=LT_SCOUT_COST;m.acts++;
-		addIntel(best.d.id,best.f,15);const L2=locsOf(best.d.id,best.f).filter(l=>!G.known[l.id])[0];if(L2)G.known[L2.id]=1;G.heat[best.d.id]=clamp(G.heat[best.d.id]+1,0,100);
-		ltLog("scout",`scouted ${FAC[best.f].n} in ${best.d.n}: intel now ${intelOf(best.d.id,best.f)}%${L2?", found "+L2.name:""} (${money(LT_SCOUT_COST)}).`);}
-};
-function ltDaily(day){Object.keys(LT_DO).forEach(k=>{const n=ltMan(k);if(!n||!G.lt[k].on)return;if(frac(G.seed,"ltr",k,day)>ltRel(n))return;try{LT_DO[k](day);}catch(e){console.warn("lieutenant",k,e);}});}
+const LT_DO = {}; /* v122b: the orders are run by the capos and the Set Commanders — see soWhere122 in the v122 block */
+function ltDaily(){}
 
 /* ---------- the monthly briefing: one card on the 1st (pop-up + an alert tile), 3–5 items, each with a button ---------- */
 function lineNet13(l){const T=(G.own||[]).find(o=>o.id===l.trap);return lineInfo(l.prod,l.pur,l.tier).net*(1-rentaRate(l.dist))*(G.heat[l.dist]>70?.7:1)*(1+(T?v9Fill(T)*.1:0));}
@@ -34075,7 +34049,7 @@ function miss117(out){const V=G.v117,day=day117();
 		need117(out,"loy117","💔","wat",57,low.length===1?short22(low[0])+" is losing faith":low.length+" men are losing faith",`Loyalty under ${V117.loy}: they may quit, talk or change sides.`,low.slice(0,40).map(n=>it117("l:"+n,"💔",n,`loyalty ${Math.round(v10LoyOf(n))} — a gift, a talk, a step up`,{face:n,go:{pop:()=>prof24(n),sel:['#modal .so110','#modal [data-so110]'],txt:"Click: SOCIAL — win "+him53(n)+" back"}})));}catch(e){}
 	try{const D=dateOf(day);if(D.d>=V117.wageDay){const H=((G.v64||{}).hist||[]).slice(-1)[0],need=H?Math.round(H.out||0):0,have=Math.round(clean()+G.dirty);
 		if(need>0&&have<need)need117(out,"wage117","💵","hot",66,"Next month's bills are short",`Last month cost ${money(need)}; you hold ${money(have)}.`,[it117("w","💵",`${money(need-have)} short for the 1st`,`last month's bills ${money(need)} · you hold ${money(have)} — wages, payroll and rent are paid on the 1st`,{due:day+(dateOf(day).dim||30)-D.d+1,go:{tab:"fin",sec:"The Budget",txt:"Budget"}})]);}}catch(e){}
-	try{const E=Object.entries(V.es);need117(out,"seat117","🪑","wat",60,E.length===1?E[0][1].r+" is empty":E.length+" seats are empty",`Left empty by a death, an arrest or a man who left.`,E.map(([key,e])=>it117("s:"+key,"🪑",e.r,`${short22(e.was)} ${e.why} on ${fmtDate(e.d,1)} — the chair is empty`,{face:e.was,go:{tab:"crew",sec:key.startsWith("cp|")?"Capos":e.tab||"Organigram",sel:key.startsWith("cp|")?[`.view.page.on [data-cr122="${key.slice(3)}"]`,'.view.page.on [data-sw122^="wash|"]','.view.page.on [data-cp122]']:undefined,txt:key.startsWith("cp|")?"Click: seat the next capo":e.r.split(" · ")[0]}})));}catch(e){}
+	try{const E=Object.entries(V.es);need117(out,"seat117","🪑","wat",60,E.length===1?E[0][1].r+" is empty":E.length+" seats are empty",`Left empty by a death, an arrest or a man who left.`,E.map(([key,e])=>it117("s:"+key,"🪑",e.r,`${short22(e.was)} ${e.why} on ${fmtDate(e.d,1)} — the chair is empty`,{face:e.was,go:{tab:"crew",sec:key.startsWith("cp|")?"Capos":key.startsWith("cm|")?"Commanders":e.tab||"Organigram",sel:key.startsWith("cp|")?[`.view.page.on [data-cr122="${key.slice(3)}"]`,'.view.page.on [data-sw122^="state|"]','.view.page.on [data-cp122]']:key.startsWith("cm|")?[`.view.page.on [data-sw122="city|${key.slice(3)}"]`,'.view.page.on [data-sw122^="city|"]']:undefined,txt:key.startsWith("cp|")?"Click: seat the next capo":key.startsWith("cm|")?"Click: seat the next Set Commander":e.r.split(" · ")[0]}})));}catch(e){}
 	try{const N=(G.v45&&G.v45.nq)||{};const L=Object.entries(N).filter(([id,q])=>q&&q.d1!=null&&!q.done&&(G.own||[]).some(o=>o.id===id)).map(([id,q])=>{const o=(G.own||[]).find(z=>z.id===id);
 		return it117("n:"+id,"🔑",bN117(o),`${dN117(o.dist)} · the landlord wants us out by ${fmtDate(q.d1,1)}`,{bld:id,due:Math.round(q.d1),go:{pop:()=>nqPop45(id),sel:['#modal [data-an45]'],txt:"Click: answer the landlord"}});});
 		need117(out,"lease117","🔑","wat",63,L.length===1?"The landlord's notice":L.length+" landlord's notices","Answer before the day or we are out.",L);}catch(e){}
@@ -36055,10 +36029,13 @@ try{new MutationObserver(()=>{const P=$("#modal .pop.pr50:not(.r122)");if(P)try{
    below, the crews that need a lieutenant"; "Capos page: on top the capos, below the open states with a choice of capo; the districts table
    goes"; the standing orders (v13 systems) are run by the capos and the Set Commanders (v122b, below). No new saved state. */
 /* v122b — the standing orders are run by the seats (the owner, Session 66: "instead of lieutenants, the laundering needs to be done for each state
-   by a capo and for the rest for each city by the commander of that city, lieutenants focus on leading their crews and hustlers").
-   🧼 Laundering: the capo of a state, through the fronts in his state. 💊 Street · 👥 Crews: the Set Commander of a city, at the buildings of his
-   city. 🔭 Scouting: the Set Commander of Los Angeles (gang intel exists for its districts). One setting, budget and ON / OFF per order (G.lt[k]);
-   nobody is picked for an order any more (G.lt[k].n is emptied on load). A state without a capo / a city without a commander: the order does not run there. */
+   by a capo and for the rest for each city by the commander of that city, lieutenants focus on leading their crews and hustlers"; then: "if we have a
+   capos, commanders tab then each should have a by state / city box and when clicking on it the same laundering and other bars are per state / city
+   to be filled in … as pop up and also remove this from the lieutenant tab").
+   🧼 Laundering: the capo of a state, through the fronts in his state (Capos page). 💊 Street · 👥 Crews: the Set Commander of a city, at the buildings
+   of his city; 🔭 Scouting: the Set Commander of Los Angeles — gang intel exists for its districts (Commanders page). Every state / city is one box;
+   a click opens its orders: setting, budget and ON / OFF per place in G.v122.so {"<order>|<place>": {on,x,prod,b}} (what is not set = G.lt[k], the
+   old game-wide value). Nobody is picked for an order (G.lt[k].n is emptied on load). No capo / no commander: the order does not run there. */
 function soCity122(o){try{const u=unit28(o.dist);return (u&&u.city)||"Los Angeles";}catch(e){return "Los Angeles";}}
 function soState122(c){try{return reg107(c)||c||"";}catch(e){return c||"";}}
 function soCapo122(R){const x=((G.v43c||{}).capo||[]).find(x=>x&&x.c===R&&capoOk43c(x.n));return x?x.n:"";}
@@ -36070,73 +36047,100 @@ function soWhere122(k){const own=G.own||[],m=new Map(),add=(w,o)=>{if(!w)return;
 	if(k==="scout")return [{w:"Los Angeles",n:soCmd122("Los Angeles"),L:[],c:DISTRICTS.filter(d=>d.pw&&d.pw.length).length}];
 	own.forEach(o=>{if(k==="street"?o.k==="trap":!!CREWT[o.k])add(soCity122(o),o);});if(!m.size)add("Los Angeles");
 	return [...m].map(([w,L])=>({w,n:soCmd122(w),L,c:L.length}));}
-function soOn122(){return Object.keys(LT_SYS).filter(k=>G.lt[k]&&G.lt[k].on&&soWhere122(k).some(z=>z.n)).length;}
+function soAt122(k,w){return soWhere122(k).find(z=>z.w===w)||{w,n:k==="wash"?soCapo122(w):soCmd122(w),L:[],c:0};}
+function soCities122(){const s=new Set(["Los Angeles"]);soWhere122("street").forEach(z=>s.add(z.w));soWhere122("crews").forEach(z=>s.add(z.w));try{Object.keys((G.v43c||{}).cmd||{}).forEach(c=>{if(soCmd122(c))s.add(c);});}catch(e){}return [...s];}
+function soKinds122(kind,w){return kind==="state"?["wash"]:["street","crews"].concat(w==="Los Angeles"?["scout"]:[]);}
+function soGet122(k,w){const D=(G.lt||{})[k]||{},S=((G.v122||{}).so||{})[k+"|"+w]||{};return {on:S.on!=null?S.on:(D.on?1:0),x:S.x!=null?S.x:D.x,prod:S.prod||D.prod,b:S.b!=null?S.b:D.b};}
+function soPut122(k,w,f,v){const V=v122Fix();V.so=V.so||{};const key=k+"|"+w;V.so[key]=V.so[key]||{};V.so[key][f]=v;V.seq++;}
+function soSpent122(k,w){return (((G.ltm||{})[k]||{}).sp||{})[w]||0;}
+function soDone122(k,w){return (((G.ltm||{})[k]||{}).w||{})[w]||0;}
+function soRuns122(k,z){return !!z.n&&!!soGet122(k,z.w).on;}
+function soOn122(){return Object.keys(LT_SYS).filter(k=>soWhere122(k).some(z=>soRuns122(k,z))).length;}
 function soRoll122(k,w,n,day){return frac(G.seed,"ltr",k,w,day)<=ltRel(n);}
 function soLog122(k,n,w,text){G.ltlog=G.ltlog||[];G.ltlog.push({d:Math.floor(G.t),k,n,w,x:text});if(G.ltlog.length>120)G.ltlog.splice(0,G.ltlog.length-120);try{log("ops",LT_SYS[k].ic+" "+short22(n)+" · "+w+": "+text);}catch(e){}}
-function soAdd122(k,w,v){const m=ltM(k);m.w=m.w||{};m.w[w]=(m.w[w]||0)+v;}
+function soAdd122(k,w,v,cost){const m=ltM(k);m.w=m.w||{};m.w[w]=(m.w[w]||0)+v;if(cost){m.sp=m.sp||{};m.sp[w]=(m.sp[w]||0)+cost;}}
 function soNoLine122(o){return o.k==="trap"&&v10Ready(o)&&!(G.lines||[]).some(l=>l.trap===o.id);}
 function soShort122(o){return !!CREWT[o.k]&&v10Ready(o)&&v9Staff(o.id).length<Object.values(CREWT[o.k].slots).reduce((s,x)=>s+x,0);}
-LT_DO.wash=function(day){const L=G.lt.wash;let left=Math.round(G.dirty-L.x);if(left<1000)return;
-	soWhere122("wash").forEach(z=>{if(left<1000||!z.n||!soRoll122("wash",z.w,z.n,day))return;const fr=z.L.filter(o=>launderLeft(o)>0).sort((a,b)=>launderLeft(b)-launderLeft(a));if(!fr.length)return;
+LT_DO.wash=function(day){soWhere122("wash").forEach(z=>{if(!soRuns122("wash",z))return;let left=Math.round(G.dirty-(soGet122("wash",z.w).x||0));if(left<1000||!soRoll122("wash",z.w,z.n,day))return;
+		const fr=z.L.filter(o=>launderLeft(o)>0).sort((a,b)=>launderLeft(b)-launderLeft(a));if(!fr.length)return;
 		const before=G.dirty;let used=0;quiet13(()=>{fr.forEach(o=>{if(left<=0)return;const b=G.dirty;launder(o.id,Math.min(left,launderLeft(o)));const d=b-G.dirty;if(d>0){left-=d;used++;}});});
-		const done=before-G.dirty;if(done<=0)return;const m=ltM("wash");m.acts++;m.amt+=done;soAdd122("wash",z.w,done);const c=ltPayCut("wash",done);left-=c;
+		const done=before-G.dirty;if(done<=0)return;const m=ltM("wash");m.acts++;m.amt+=done;soAdd122("wash",z.w,done);const c=ltPayCut("wash",done);
 		soLog122("wash",z.n,z.w,`washed ${money(done)} through ${used} front${used>1?"s":""} (his cut ${money(c)}).`);});};
-LT_DO.street=function(day){const L=G.lt.street,m=ltM("street"),I=lineInfo(L.prod,0,0),keep=soKeep122();
-	soWhere122("street").forEach(z=>{if(!z.n||!soRoll122("street",z.w,z.n,day))return;const trap=z.L.find(soNoLine122);if(!trap)return;
+LT_DO.street=function(day){const m=ltM("street"),keep=soKeep122();
+	soWhere122("street").forEach(z=>{if(!soRuns122("street",z)||!soRoll122("street",z.w,z.n,day))return;const trap=z.L.find(soNoLine122);if(!trap)return;const C=soGet122("street",z.w),I=lineInfo(C.prod,0,0);
 		const idle=G.crew.filter(n=>n!=="Luis Virelli"&&!keep.has(n)&&crewStatus(n)==="idle");
 		if(idle.length<2){if(day%7===0)soLog122("street",z.n,z.w,`${sn13(trap)} has no line, but nobody is free to work the corner.`);return;}
-		if(m.spent+I.startup>L.b||clean()+G.dirty<I.startup){if(day%7===0)soLog122("street",z.n,z.w,`${sn13(trap)} has no line — the monthly budget or the cash is not enough (${money(I.startup)}).`);return;}
-		const n0=(G.lines||[]).length;quiet13(()=>startLine(trap.id,L.prod,0,0,idle.slice(0,2)));if((G.lines||[]).length===n0)return;
-		m.acts++;m.spent+=I.startup;m.amt+=I.startup;soAdd122("street",z.w,1);const c=ltPayCut("street",I.startup);
-		soLog122("street",z.n,z.w,`opened a ${PRODUCTS.find(p=>p.id===L.prod).n.toLowerCase()} line at ${sn13(trap)} with ${idle.slice(0,2).join(" and ")} (${money(I.startup)}, his cut ${money(c)}).`);});};
+		if(soSpent122("street",z.w)+I.startup>(C.b||0)||clean()+G.dirty<I.startup){if(day%7===0)soLog122("street",z.n,z.w,`${sn13(trap)} has no line — the city's monthly budget or the cash is not enough (${money(I.startup)}).`);return;}
+		const n0=(G.lines||[]).length;quiet13(()=>startLine(trap.id,C.prod,0,0,idle.slice(0,2)));if((G.lines||[]).length===n0)return;
+		m.acts++;m.spent+=I.startup;m.amt+=I.startup;soAdd122("street",z.w,1,I.startup);const c=ltPayCut("street",I.startup);
+		soLog122("street",z.n,z.w,`opened a ${PRODUCTS.find(p=>p.id===C.prod).n.toLowerCase()} line at ${sn13(trap)} with ${idle.slice(0,2).join(" and ")} (${money(I.startup)}, his cut ${money(c)}).`);});};
 LT_DO.crews=function(day){if(day%7)return;const m=ltM("crews"),keep=[...soKeep122()];
-	soWhere122("crews").forEach(z=>{if(!z.n||!soRoll122("crews",z.w,z.n,day))return;let put=0;const where=[];
+	soWhere122("crews").forEach(z=>{if(!soRuns122("crews",z)||!soRoll122("crews",z.w,z.n,day))return;let put=0;const where=[];
 		z.L.filter(soShort122).forEach(o=>{const have=v9Staff(o.id).length,kp={};keep.forEach(n=>{kp[n]=G.crewState[n];G.crewState[n]={st:"lieutenant",until:1e9};});
 			quiet13(()=>v10FillCrew(o.id));keep.forEach(n=>{if(kp[n])G.crewState[n]=kp[n];else delete G.crewState[n];});
 			const d=v9Staff(o.id).length-have;if(d>0){put+=d;where.push(sn13(o));}});
 		if(put){m.acts++;m.amt+=put;soAdd122("crews",z.w,put);soLog122("crews",z.n,z.w,`put ${put} ${put>1?"people":"person"} on the crews of ${where.join(", ")}.`);}});};
-{const _sc=LT_DO.scout;LT_DO.scout=function(day){const n=soCmd122("Los Angeles");if(!n||(day%7===0&&!soRoll122("scout","Los Angeles",n,day)))return;const L0=(G.ltlog||[]).length;_sc.apply(this,arguments);
-	const L=G.ltlog||[];for(let i=L0;i<L.length;i++)if(L[i].k==="scout"){L[i].n=n;L[i].w="Los Angeles";}};}
+LT_DO.scout=function(day){if(day%7)return;const w="Los Angeles",z=soAt122("scout",w),C=soGet122("scout",w),m=ltM("scout");if(!soRuns122("scout",z)||!soRoll122("scout",w,z.n,day))return;
+	if(soSpent122("scout",w)+LT_SCOUT_COST>(C.b||0)||clean()+G.dirty<LT_SCOUT_COST)return;
+	let best=null;DISTRICTS.filter(d=>d.pw&&d.pw.length).forEach(d=>d.pw.forEach(([f])=>{if(f==="bone17")return;const v=intelOf(d.id,f)+frac(G.seed,"lts",d.id,f,day)*3;if(v<100&&(!best||v<best.v))best={d,f,v};}));
+	if(!best)return;const x=Math.min(LT_SCOUT_COST,G.dirty);G.dirty-=x;payClean(LT_SCOUT_COST-x);m.spent+=LT_SCOUT_COST;m.acts++;soAdd122("scout",w,1,LT_SCOUT_COST);
+	addIntel(best.d.id,best.f,15);const L2=locsOf(best.d.id,best.f).filter(l=>!G.known[l.id])[0];if(L2)G.known[L2.id]=1;G.heat[best.d.id]=clamp(G.heat[best.d.id]+1,0,100);
+	soLog122("scout",z.n,w,`scouted ${FAC[best.f].n} in ${best.d.n}: intel now ${intelOf(best.d.id,best.f)}%${L2?", found "+L2.name:""} (${money(LT_SCOUT_COST)}).`);};
 function soMig122(g){try{if(!g||!g.lt)return;Object.keys(g.lt).forEach(k=>{if(g.lt[k]&&g.lt[k].n)g.lt[k].n="";});const V=g.v117;if(V)["seat","es"].forEach(f=>{if(V[f])Object.keys(V[f]).forEach(k=>{if(k.indexOf("lt|")===0)delete V[f][k];});});}catch(e){console.warn("v122b",e);}}
 {const _up=upgrade;upgrade=function(){const g=_up.apply(this,arguments);soMig122(g);return g;};}
 try{if(G)soMig122(G);}catch(e){}
-ltDaily=function(day){soMig122(G);Object.keys(LT_DO).forEach(k=>{if(!G.lt[k]||!G.lt[k].on)return;try{LT_DO[k](day);}catch(e){console.warn("standing order",k,e);}});};
+ltDaily=function(day){soMig122(G);Object.keys(LT_DO).forEach(k=>{try{LT_DO[k](day);}catch(e){console.warn("standing order",k,e);}});};
 /* the alerts: an order that runs somewhere keeps its alert only for the places it does not reach */
 function soNeeds122(L){return L.filter(x=>{if(!x||!x.b)return true;
 	if(x.ic==="🎖️"&&x.b[3]==="Lieutenants")return false;
-	if(x.ic==="💊"&&x.b[3]==="Street Lines"&&G.lt.street.on){const un=(G.own||[]).filter(o=>soNoLine122(o)&&!soCmd122(soCity122(o)));if(!un.length)return false;
-		const cs=[...new Set(un.map(soCity122))];x.t=`${un.length} trap house${un.length>1?"s have":" has"} no street line, and ${cs.join(", ")} ${cs.length>1?"have":"has"} no Set Commander to open one.`;return true;}
-	if(x.ic==="🧼"&&x.b[3]==="Laundering"&&G.lt.wash.on)return !soWhere122("wash").some(z=>z.n&&z.c>0);
-	if(x.ic==="👥"&&x.b[3]==="Crews"&&G.lt.crews.on){const W=soWhere122("crews").filter(z=>z.n);if(W.length)x.t=x.t.replace(/\.$/,"")+` — the Set Commander${W.length>1?"s fill":" fills"} ${W.map(z=>z.w).join(", ")} on Mondays.`;}
+	if(x.ic==="💊"&&x.b[3]==="Street Lines"){const un=(G.own||[]).filter(o=>soNoLine122(o)&&!soRuns122("street",soAt122("street",soCity122(o))));if(!un.length)return false;
+		const cs=[...new Set(un.map(soCity122).filter(c=>!soCmd122(c)))];x.t=`${un.length} trap house${un.length>1?"s have":" has"} no street line`+(cs.length?`, and ${cs.join(", ")} ${cs.length>1?"have":"has"} no Set Commander to open one.`:".");return true;}
+	if(x.ic==="🧼"&&x.b[3]==="Laundering")return !soWhere122("wash").some(z=>soRuns122("wash",z)&&z.c>0);
+	if(x.ic==="👥"&&x.b[3]==="Crews"){const W=soWhere122("crews").filter(z=>soRuns122("crews",z));if(W.length)x.t=x.t.replace(/\.$/,"")+` — the Set Commander${W.length>1?"s fill":" fills"} ${W.map(z=>z.w).join(", ")} on Mondays.`;}
 	return true;});}
 {const _n=needs13;needs13=function(){const L=_n.apply(this,arguments);try{return soNeeds122(L);}catch(e){console.warn("v122b needs",e);return L;}};}
-/* the table and its chips */
-const SOTX122={wash:"The capo of each state washes the dirty cash above the limit through the fronts in his state",street:"The Set Commander of each city opens a starter line at every trap house of his city that has none",
-	crews:"The Set Commander of each city puts idle people on the building crews of his city",scout:"The Set Commander of Los Angeles sends a scout to the district and gang we know least about"};
-const SOTIP122="Standing orders run by themselves — nobody is picked for them. 🧼 Laundering is done state by state by that state's capo, through the fronts in his state. 💊 Street and 👥 Crews are done city by city by that city's Set Commander. 🔭 Scouting is the Los Angeles commander's. A state with no capo or a city with no commander shows red: the order does not run there — click it to seat one. Each keeps "+Math.round(LT_CUT*100)+"% of the money he handles, and his loyalty decides how many days he gets to it (loyalty 70 → 87%, loyalty 100 → every day). [PROPOSED numbers] Lieutenants are not part of this: they lead their crews and hustlers.";
-function soWhat122(k,z){if(k==="wash")return z.c+" front"+(z.c===1?"":"s")+" in "+z.w+", room left this month "+money(z.L.reduce((s,o)=>s+launderLeft(o),0))+".";
-	if(k==="street"){const n=z.L.filter(soNoLine122).length;return z.c+" trap house"+(z.c===1?"":"s")+" in "+z.w+", "+n+" without a line.";}
-	if(k==="crews"){const n=z.L.filter(soShort122).length;return z.c+" building"+(z.c===1?"":"s")+" with a crew in "+z.w+", "+n+" short of people.";}
-	return z.c+" districts of Los Angeles with gangs to watch.";}
-function soChip122(k,z){const cap=k==="wash",ic=cap?"🎩":"🏅",role=cap?"capo":"Set Commander";
-	if(z.n)return `<span class="sw122 g" data-tip="${esc(z.n+", "+role+" of "+z.w+" — loyalty "+Math.round(v10LoyOf(z.n))+": he gets to it "+Math.round(ltRel(z.n)*100)+"% of the days. "+soWhat122(k,z))}">${esc(z.w)} · ${ic} <b class="pn24" data-p24="${esc(z.n)}">${esc(short22(z.n))}</b></span>`;
-	return `<button class="sw122 r" data-sw122="${k}|${esc(z.w)}" data-tip="${esc("No "+role+" in "+z.w+": this order does not run there. "+soWhat122(k,z)+" Click: seat a "+role+(cap?" (a made man).":"."))}">${esc(z.w)} · no ${role} 🪑</button>`;}
-function soTable122(){const tot=k=>(G.ltm||{})[k]||{};
-	const setting=k=>{const L=G.lt[k];if(k==="wash")return `<input type="number" step="5000" min="0" value="${L.x}" data-so122="wash|x" style="width:120px"> ${ii("Keep this much dirty. The capos leave it untouched for bribes, deals and line start-ups, and wash everything above it as long as the fronts in their state have room this month.")}`;
-		if(k==="street")return `<select data-so122="street|prod" data-no106="1">${LINE_PRODS.map(p=>`<option value="${p}" ${p===L.prod?"selected":""}>${esc(PRODUCTS.find(x=>x.id===p).n)}</option>`).join("")}</select> ${ii("Every line a commander opens is a starter line (2 people, lowest purity). Upgrade it yourself in Operations › The Flow.")}`;return "—";};
-	const budget=k=>{const L=G.lt[k];return L.b==null?"—":`<input type="number" step="1000" min="0" value="${L.b}" data-so122="${k}|b" style="width:110px"> <span class="small">${money(tot(k).spent||0)} used</span>`;};
-	const month=k=>{const m=tot(k);return k==="wash"?money(m.amt||0)+" washed":k==="street"?(m.acts||0)+" opened":k==="crews"?(m.amt||0)+" placed":(m.acts||0)+" run"+((m.acts||0)===1?"":"s");};
-	return T(["Order","What is done","When","Run by","Setting","Budget a month","This month","Order is"],Object.entries(LT_SYS).map(([k,S])=>{const L=G.lt[k];
-		return [`${S.ic} <b>${S.n}</b>`,esc(SOTX122[k]),esc(S.when),`<div class="swr122">${soWhere122(k).map(z=>soChip122(k,z)).join("")}</div>`,setting(k),budget(k),month(k),`<button class="buy ${L.on?"g":"r"}" data-soo122="${k}" data-tip="${L.on?"ON — click to keep this in your own hands":"OFF — click to let the "+(k==="wash"?"capos":"commanders")+" run it"}">${L.on?"ON":"OFF"}</button>`];}));}
-function soWashBlock122(){const L=G.lt.wash,W=soWhere122("wash"),m=(G.ltm||{}).wash||{};
-	return `<section>${hh122("🧼 LAUNDERING BY STATE","Each capo washes for his own state: the dirty cash above the limit goes through the fronts in his state, day by day, as long as they have room this month. He keeps "+Math.round(LT_CUT*100)+"% of what he washes; his loyalty decides how many days he gets to it. A state with fronts and no capo washes nothing by itself. [PROPOSED numbers]",` <label class="sl122">keep dirty <input type="number" step="5000" min="0" value="${L.x}" data-so122="wash|x"></label> <button class="buy ${L.on?"g":"r"}" data-soo122="wash">${L.on?"ON":"OFF"}</button> <button class="btn ghost small ic82" data-rp122="1">📜 Reports</button>`)}
-		<div class="ad50 la122">${W.map(z=>{const room=z.L.reduce((s,o)=>s+launderLeft(o),0),done=(m.w||{})[z.w]||0;return `<div class="ac50 ${z.n?"g":"r"}"><b>🗺️ ${esc(z.w)}</b>${z.n?`<small>🎩 <b class="pn24" data-p24="${esc(z.n)}">${esc(short22(z.n))}</b> · gets to it ${Math.round(ltRel(z.n)*100)}% of the days</small>`:`<span class="bad">no capo — nobody washes here by himself</span>`}<small>${z.c} front${z.c===1?"":"s"} · room left ${money(room)} · washed this month ${money(done)}</small>${z.n?"":`<button class="buy g" data-sw122="wash|${esc(z.w)}">🪑 SEAT A CAPO</button>`}</div>`;}).join("")}</div></section>`;}
+/* the boxes (one a state on Capos, one a city on Commanders) and the popup with that place's orders */
+const SOTX122={wash:"The capo washes the dirty cash above the limit through the fronts in his state",street:"The Set Commander opens a starter line at every trap house of his city that has none",
+	crews:"The Set Commander puts idle people on the building crews of his city",scout:"The Set Commander sends a scout to the district and gang we know least about"};
+const SOTIP122="Standing orders run by themselves — nobody is picked for them. 🧼 Laundering is the work of a state's capo, through the fronts in his state. 💊 Street, 👥 Crews and 🔭 Scouting (Los Angeles only: gang intel exists for its districts) are the work of a city's Set Commander. Every state and every city has its own setting, budget and ON / OFF. With no capo / no commander the order does not run there. Each man keeps "+Math.round(LT_CUT*100)+"% of the money he handles, and his loyalty decides how many days he gets to it (loyalty 70 → 87%, loyalty 100 → every day). [PROPOSED numbers] Lieutenants are not part of this: they lead their crews and hustlers.";
+function soWhat122(k,z){if(k==="wash")return z.c+" front"+(z.c===1?"":"s")+" · room left this month "+money(z.L.reduce((s,o)=>s+launderLeft(o),0));
+	if(k==="street"){const n=z.L.filter(soNoLine122).length;return z.c+" trap house"+(z.c===1?"":"s")+" · "+n+" without a line";}
+	if(k==="crews"){const n=z.L.filter(soShort122).length;return z.c+" building"+(z.c===1?"":"s")+" with a crew · "+n+" short of people";}
+	return z.c+" districts with gangs to watch";}
+function soMonth122(k,w){const d=soDone122(k,w);return k==="wash"?money(d)+" washed":k==="street"?d+" opened":k==="crews"?d+" placed":d+" run"+(d===1?"":"s");}
+function soLine122(k,w,n){const C=soGet122(k,w),S=LT_SYS[k];return `<small class="sol122 ${C.on?(n?"on":"wt"):"off"}">${S.ic} ${S.n} <b>${C.on?(n?"ON":"ON · waits"):"OFF"}</b> · ${soMonth122(k,w)} this month</small>`;}
+function soBox122(kind,w){const cap=kind==="state",ks=soKinds122(kind,w),n=cap?soCapo122(w):soCmd122(w),role=cap?"capo":"Set Commander",facts=ks.filter(k=>k!=="scout").map(k=>soWhat122(k,soAt122(k,w))).join(" · ");
+	return `<div class="ac50 sob122 ${n?"g":"r"}" data-sob122="${kind}|${esc(w)}" data-tip="${esc("Click: the standing order"+(ks.length>1?"s":"")+" of "+w+" — setting, budget, ON / OFF.")}"><b>${cap?"🗺️":"🏙️"} ${esc(w)}</b>${n?`<small>${cap?"🎩":"🏅"} <b class="pn24" data-p24="${esc(n)}">${esc(short22(n))}</b></small><small>loyalty ${Math.round(v10LoyOf(n))} · gets to it ${Math.round(ltRel(n)*100)}% of the days</small>`:`<span class="bad">no ${role} — the order${ks.length>1?"s do":" does"} not run here</span>`}<small>${facts}</small>${ks.map(k=>soLine122(k,w,n)).join("")}<span class="sof122">${n?(cap?"":`<button class="x122 in" data-scx122="${esc(w)}" data-tip="Step down">✕</button>`):`<button class="buy g" data-sw122="${kind}|${esc(w)}">🪑 SEAT A ${role.toUpperCase()}</button>`}<button class="btn ghost small" data-sob122b="1">⚙️ ORDERS</button></span></div>`;}
+function soPop122(kind,w,noPush){const cap=kind==="state",ks=soKinds122(kind,w),n=cap?soCapo122(w):soCmd122(w),role=cap?"Capo":"Set Commander";
+	const rows=ks.map(k=>{const S=LT_SYS[k],C=soGet122(k,w),id=k+"|"+w;
+		const set=k==="wash"?`<input type="number" step="5000" min="0" value="${C.x||0}" data-so122="${esc(id)}|x" style="width:130px"> ${ii("Keep this much dirty. He leaves it untouched for bribes, deals and line start-ups, and washes everything above it as long as the fronts in "+w+" have room this month.")}`
+			:k==="street"?`<select data-so122="${esc(id)}|prod" data-no106="1">${LINE_PRODS.map(p=>`<option value="${p}" ${p===C.prod?"selected":""}>${esc(PRODUCTS.find(x=>x.id===p).n)}</option>`).join("")}</select> ${ii("Every line he opens is a starter line (2 people, lowest purity). Upgrade it yourself in Operations › The Flow.")}`:"—";
+		const bud=k==="street"||k==="scout"?`<input type="number" step="1000" min="0" value="${C.b||0}" data-so122="${esc(id)}|b" style="width:120px"> <span class="small">${money(soSpent122(k,w))} used</span>`:"—";
+		return [`${S.ic} <b>${S.n}</b>`,esc(SOTX122[k]),esc(S.when),set,bud,soMonth122(k,w)+`<br><span class="small">${esc(soWhat122(k,soAt122(k,w)))}</span>`,`<button class="buy ${C.on?"g":"r"}" data-soo122="${esc(id)}" data-tip="${C.on?"ON — click to keep this in your own hands in "+esc(w):"OFF — click to let him run it in "+esc(w)}">${C.on?"ON":"OFF"}</button>`];});
+	pop62("so122",{ic:cap?"🧼":"🏅",kick:"STANDING ORDERS · "+(cap?"BY STATE":"BY CITY"),title:esc(w)+" — "+(n?role+" "+esc(short22(n)):"no "+role+" yet"),w:1760,cls:"so122p",
+		body:`<p class="sow122">${n?`${cap?"🎩":"🏅"} <b class="pn24" data-p24="${esc(n)}">${esc(n)}</b> runs ${ks.length>1?"these orders":"this order"} in ${esc(w)}: loyalty ${Math.round(v10LoyOf(n))} — he gets to it ${Math.round(ltRel(n)*100)}% of the days and keeps ${Math.round(LT_CUT*100)}% of the money he handles.`:`<span class="bad">No ${role} in ${esc(w)}: nothing below runs until one is seated</span> (🪑 on the box). You can already set it up.`} ${ii(SOTIP122)}</p>`+T(["Order","What is done","When","Setting","Budget a month","This month","Order is"],rows),
+		foot:`<button class="btn ghost" data-rp122="1">📜 Reports</button><button class="btn ghost" id="soc122">Close</button>`},noPush);
+	const m=$("#modal"),re=()=>{soPop122(kind,w,true);if(G.ui.tab==="crew")renderPage("crew");};
+	m.querySelectorAll("[data-so122]").forEach(x=>x.onchange=()=>{const a=x.dataset.so122.split("|");soPut122(a[0],a[1],a[2],x.type==="number"?Math.max(0,Math.round(+x.value||0)):x.value);toast("Order updated — "+a[1]+".");re();});
+	m.querySelectorAll("[data-soo122]").forEach(b=>b.onclick=()=>{const a=b.dataset.soo122.split("|");soPut122(a[0],a[1],"on",soGet122(a[0],a[1]).on?0:1);re();});
+	m.querySelectorAll("[data-rp122]").forEach(b=>b.onclick=()=>ltReports122());const c=m.querySelector("#soc122");if(c)c.onclick=()=>$("#alClose").click();}
+function soWashBlock122(){const W=soWhere122("wash");
+	return `<section>${hh122("🧼 LAUNDERING BY STATE","One box a state. The state's capo washes the dirty cash above that state's limit through the fronts in his state, day by day, while they have room this month; he keeps "+Math.round(LT_CUT*100)+"% and his loyalty decides how many days he gets to it. Click a box: its limit and ON / OFF. A state with fronts and no capo washes nothing by itself. [PROPOSED numbers]",` <button class="btn ghost small ic82" data-rp122="1">📜 Reports</button>`)}<div class="ad50 la122">${W.map(z=>soBox122("state",z.w)).join("")}</div></section>`;}
 function soBind122(){const re=()=>setTimeout(()=>{if(G.ui.tab==="crew")renderPage("crew");},0);
-	$$("#v-crew [data-so122]").forEach(x=>x.onchange=()=>{const [k,f]=x.dataset.so122.split("|");if(!G.lt[k])return;G.lt[k][f]=x.type==="number"?Math.max(0,Math.round(+x.value||0)):x.value;toast("Order updated.");re();});
-	$$("#v-crew [data-soo122]").forEach(b=>b.onclick=()=>{const k=b.dataset.soo122;if(!G.lt[k])return;G.lt[k].on=G.lt[k].on?0:1;re();});
-	$$("#v-crew [data-sw122]").forEach(b=>b.onclick=()=>{const i=b.dataset.sw122.indexOf("|"),k=b.dataset.sw122.slice(0,i),w=b.dataset.sw122.slice(i+1);
-		if(k==="wash")capoPick122(w);else seat98({id:"cm107|"+w,ic:"🏅",title:"Set Commander of "+esc(w),sub:"he runs every crew of the city (+3% cut) and its standing orders",role:"lead",put:n=>{do43c("cmd",w,n);return true;}});});
+	$$("#v-crew [data-sob122]").forEach(b=>b.onclick=e=>{if(e.target.closest("[data-p24],[data-sw122],[data-scx122]"))return;const i=b.dataset.sob122.indexOf("|");soPop122(b.dataset.sob122.slice(0,i),b.dataset.sob122.slice(i+1));});
+	$$("#v-crew [data-sw122]").forEach(b=>b.onclick=e=>{e.stopPropagation();const i=b.dataset.sw122.indexOf("|"),k=b.dataset.sw122.slice(0,i),w=b.dataset.sw122.slice(i+1);
+		if(k==="state")capoPick122(w);else seat98({id:"cm107|"+w,ic:"🏅",title:"Set Commander of "+esc(w),sub:"he runs every crew of the city (+3% cut) and its standing orders",role:"lead",put:n=>{do43c("cmd",w,n);return true;}});});
+	$$("#v-crew [data-scx122]").forEach(b=>b.onclick=e=>{e.stopPropagation();const w=b.dataset.scx122,n=soCmd122(w);if(!n)return;ask98("Take "+esc(short22(n))+" off "+esc(w)+"?","What we lose: "+esc(w)+" has no Set Commander — its crews lose his +3% cut and its standing orders stop. He stays in the crew.",()=>{do43c("cmd",w,"");re();},"STEP DOWN");});
 	$$("#v-crew [data-rp122]").forEach(b=>b.onclick=()=>ltReports122());}
+/* the Commanders page: one box a city */
+function cmdPage122(){const C=soCities122(),have=C.filter(c=>soCmd122(c)),m=G.ltm||{},t=k=>m[k]||{};
+	let h=head10("crew","Family & Crew","Set Commanders: each runs the street arm of one city — its crews, and the city's standing orders.");
+	h+=sum10([card10("🏅","Commanders",have.length+" / "+C.length,have.length===C.length?"ok":"bad"),card10("💊","Lines opened",t("street").acts||0),card10("👥","People placed",t("crews").amt||0),card10("🔭","Scout runs",t("scout").acts||0),card10("✂️","Their cut "+ii(Math.round(LT_CUT*100)+"% of the money each commander handles [PROPOSED]."),money((t("street").cut||0)+(t("crews").cut||0)+(t("scout").cut||0)),"bad")]);
+	h+=`<div class="pg122 fill79" data-fill79="pg122"><div class="gz122"><section>${hh122("🏅 THE SET COMMANDERS · BY CITY","One box a city where we own a building. The city's Set Commander runs its crews (+3% cut) and its standing orders: 💊 Street opens a starter line at every trap house of the city that has none, 👥 Crews puts idle people on the city's building crews on Mondays, 🔭 Scouting (Los Angeles) scouts the gang we know least about. Click a box: the city's settings, budgets and ON / OFF. Red box: no commander — 🪑 seats one. [PROPOSED numbers]",` <button class="btn ghost small ic82" data-rp122="1">📜 Reports${(G.ltlog||[]).length?" · "+G.ltlog.length:""}</button>`)}<div class="ad50 la122">${C.map(c=>soBox122("city",c)).join("")}</div></section></div></div>`;
+	return h;}
+try{const B=merged26("crew","Bone 17");if(B&&!B[1].includes("Commanders")){B[1].splice(B[1].indexOf("Bone 17 Tree")+1,0,"Commanders");OLDSUB26["crew|Commanders"]="Bone 17";}
+	extPage26("crew","Commanders",cmdPage122,soBind122);TILE26["crew|Commanders"]=["🏅","Commanders","a Set Commander a city, and the city's standing orders"];if(typeof ICON26==="object"&&ICON26)ICON26.Commanders="🏅";}catch(e){console.warn("v122b tab",e);}
+TUTOR["crew|Commanders"]="The Set Commanders of Bone 17, one box a city. A commander runs every crew of his city (+3% cut) and the city's standing orders: Street (a starter line at every trap house that has none), Crews (idle people onto the building crews, Mondays) and — in Los Angeles — Scouting. Click a box for that city's own setting, budget and ON / OFF. A red box has no commander: nothing runs there until 🪑 seats one. Each commander keeps 2% of the money he handles; his loyalty decides how many days he gets to it. [PROPOSED numbers]";
 function ltSets122(){const crews=(G.sc24||{}).crews||[];return (G.own||[]).filter(o=>o.k==="trap"||o.k==="safe").map(o=>({o,n:crews.filter(c=>c.trap===o.id).length,lt:ltOf37(o)})).filter(x=>x.n>0||x.lt);}
 function ltCands122(held){const crews=(G.sc24||{}).crews||[];return G.crew.filter(n=>n!=="Luis Virelli"&&!held.has(n)&&!["dead","in prison"].includes(crewStatus(n))&&rung50(n,"b")<3&&rung50(n,"c")<2).map(n=>{const X=rungNeed122(n,"b",3);if(!X)return null;
 		const st=crewStatus(n);if(!crews.some(c=>c.hustler===n)&&st!=="idle")X.need.push([false,"busy now — "+st]);X.ok=X.need.every(x=>x[0]);return {n,X,f:fit98(n,"lead")};}).filter(Boolean).sort((a,b)=>(a.X.ok?0:1)-(b.X.ok?0:1)||b.f-a.f);}
@@ -36146,14 +36150,13 @@ function hh122(t,tip,extra){return `<h4 class="hh122">${t} ${tip?ii(tip):""}${ex
 function ltPage122(){const S=ltSets122(),have=S.filter(x=>x.lt),open=S.filter(x=>!x.lt&&x.n>0).sort((a,b)=>b.n-a.n),held=new Set(have.map(x=>x.lt));
 	const extra=[...ltHave43c()].filter(n=>!held.has(n));extra.forEach(n=>held.add(n));const C=ltCands122(held),ready=C.filter(x=>x.X.ok).length,N=ltNeed43c();
 	let h=head10("crew","Family & Crew","Lieutenants: each runs one set — a trap house and its corner crews. His crews keep 5% more.");
-	h+=sum10([card10("🎖️","Lieutenants",have.length+extra.length,"ok"),card10("🏚️","Sets without one",open.length,open.length?"bad":"ok"),card10("🥈","Ready to be made one",ready,ready?"ok":""),card10("💊","Corner crews",N.crews),card10("⚙️","Standing orders running",soOn122()+" / "+Object.keys(LT_SYS).length)]);
+	h+=sum10([card10("🎖️","Lieutenants",have.length+extra.length,"ok"),card10("🏚️","Sets without one",open.length,open.length?"bad":"ok"),card10("🥈","Ready to be made one",ready,ready?"ok":""),card10("💊","Corner crews",N.crews)]);
 	const A=have.length||extra.length?`<div class="lg122">${have.map(x=>`<div class="lc122 g">${face122(x.lt)}<div><b class="pn24" data-p24="${esc(x.lt)}">${esc(x.lt)}</b><span>${x.o.ic} ${esc(nm29(x.o))} · 📍 ${esc(dn37(x.o.dist))}</span><span>${x.n} corner crew${x.n===1?"":"s"} · their cut +5% · loyalty ${Math.round(v10LoyOf(x.lt))}</span></div><button class="x122 in" data-lx122="${esc(x.o.id)}" data-tip="Step down">✕</button></div>`).join("")}${extra.map(n=>`<div class="lc122">${face122(n)}<div><b class="pn24" data-p24="${esc(n)}">${esc(n)}</b><span>Bone 17 lieutenant · no set of his own yet</span><span>loyalty ${Math.round(v10LoyOf(n))}</span></div></div>`).join("")}</div>`:`<p class="em122p">No lieutenant yet. Make one on the right — he takes the set with the most corner crews.</p>`;
 	const B=C.length?`<div class="ad50 la122 cut122">${C.map(({n,X,f})=>`<div class="ac50 ${X.ok?"g":"r"}"><b class="pn24" data-p24="${esc(n)}">${esc(short22(n))}</b><small>★ ${lv40(n)} · loyalty ${loyO50(n,"b")} · fit ${f}%</small>${X.ok?`<button class="buy g" data-ml122="${esc(n)}">🥈 MAKE LIEUTENANT</button>${open[0]?`<small>→ ${esc(nm29(open[0].o))}</small>`:""}`:`<span class="bad">${X.need.filter(x=>!x[0]).map(x=>esc(x[1])).join(" · ")}</span>`}</div>`).join("")}</div><p class="mo122c"></p>`:`<p class="em122p">Nobody in the crew can be made a lieutenant yet — recruit, and let them earn their ★.</p>`;
 	const D=open.length?`<div class="ad50 la122">${open.map(x=>`<div class="ac50 r"><b>${x.o.ic} ${esc(nm29(x.o))}</b><small>📍 ${esc(dn37(x.o.dist))} · ${x.n} corner crew${x.n===1?"":"s"} · no lieutenant</small><button class="buy g" data-lp122="${esc(x.o.id)}">🪑 PICK A LIEUTENANT</button></div>`).join("")}</div>`:`<p class="ok122">✓ Every set with corner crews has its lieutenant.</p>`;
-	const E=`<section class="so122w">${hh122("⚙️ STANDING ORDERS · THE CAPOS AND THE SET COMMANDERS",SOTIP122,` <button class="btn ghost small ic82" data-rp122="1">📜 Reports${(G.ltlog||[]).length?" · "+G.ltlog.length:""}</button>`)}${soTable122()}</section>`;
 	h+=`<div class="pg122 fill79" data-fill79="pg122"><div class="gz122"><div class="r2-122"><section>${hh122("🎖️ THE LIEUTENANTS","A lieutenant runs one set: his corner crews keep 5% more of what they sell. Bone 17 needs one for every "+V43C.ltPer+" dealing crews. ✕ makes him step down (it asks first).")}${A}</section>
 		<section>${hh122("🥈 WHO CAN BE MADE A LIEUTENANT","Crew with ★ level 3 and loyalty 55 to Bone 17, who is free or already a hustler. Green: one click makes him lieutenant of the set that needs one most. Red: what he still lacks.")}${B}</section></div>
-		<div class="r2-122"><section>${hh122("🏚️ SETS THAT NEED A LIEUTENANT","A trap house with corner crews and nobody running it. PICK opens the seat picker for that house.")}${D}</section></div>${E}</div></div>`;
+		<div class="r2-122"><section>${hh122("🏚️ SETS THAT NEED A LIEUTENANT","A trap house with corner crews and nobody running it. PICK opens the seat picker for that house.")}${D}</section></div></div></div>`;
 	return h;}
 /* the panel takes the height left; candidate cards that do not fit wait behind "＋N more" (the ready ones come first) */
 Object.assign(V122,{pgZ:1.5});
@@ -36165,10 +36168,10 @@ function ltReports122(){const L=(G.ltlog||[]).slice().reverse().slice(0,40);
 	pop62("rp122",{ic:"📜",kick:"STANDING ORDERS",title:"Reports",w:1100,body:L.length?T(["Date","Order","Who","Where","Report"],L.map(e=>[fmtDate(e.d,1),LT_SYS[e.k]?LT_SYS[e.k].ic+" "+LT_SYS[e.k].n:"",esc(e.n||""),esc(e.w||""),esc(e.x)])):`<p>No reports yet. The standing orders report here once a capo or a Set Commander runs them and time passes.</p>`});}
 function ltBind122(){try{P0_122.b("Lieutenants");}catch(e){}const re=()=>setTimeout(()=>{if(G.ui.tab==="crew")renderPage("crew");},0);
 	$$("#v-crew [data-ml122]").forEach(b=>b.onclick=()=>{do50("promote",b.dataset.ml122,"b",3);re();});
-	$$("#v-crew [data-lp122]").forEach(b=>b.onclick=()=>rankPop37(b.dataset.lp122,"lt"));soBind122();
+	$$("#v-crew [data-lp122]").forEach(b=>b.onclick=()=>rankPop37(b.dataset.lp122,"lt"));
 	$$("#v-crew [data-lx122]").forEach(b=>b.onclick=()=>{const o=own37(b.dataset.lx122),n=o&&ltOf37(o);if(!n)return;ask98("Take "+esc(short22(n))+" off this set?","What we lose: the set at "+esc(nm29(o))+" has no lieutenant — its corner crews lose the +5% cut. He stays in the crew.",()=>{do37("lt",[o.id,""]);re();},"STEP DOWN");});}
 extPage26("crew","Lieutenants",ltPage122,ltBind122);
-TUTOR["crew|Lieutenants"]="The lieutenants of Bone 17. On top: who runs which set. Under it: who can be made a lieutenant — green cards are ready (one click), red cards say what is missing (★ level 3, loyalty 55, free or already a hustler). Then the sets that have corner crews and nobody running them. At the bottom the standing orders — they are not the lieutenants' work: Laundering is done state by state by that state's capo, Street and Crews city by city by that city's Set Commander, Scouting by the Los Angeles commander. Green chip: who runs it there. Red chip: nobody does — click it to seat one. Each order has one setting, one budget and one ON / OFF switch; each man keeps 2% of the money he handles and his loyalty decides how many days he gets to it. [PROPOSED numbers]";
+TUTOR["crew|Lieutenants"]="The lieutenants of Bone 17. On top: who runs which set. Under it: who can be made a lieutenant — green cards are ready (one click), red cards say what is missing (★ level 3, loyalty 55, free or already a hustler). Then the sets that have corner crews and nobody running them. A lieutenant leads his crews and hustlers and nothing else: the standing orders are the capos' (Laundering, on Capos) and the Set Commanders' (Street, Crews, Scouting, on Commanders).";
 /* the Capos page: the capos, then the open states */
 function capoPick122(R){return seat98({id:"cp122|"+R,ic:"🎩",title:"Capo "+esc(R),sub:"a made man — the buildings in his cities earn "+Math.round(V43C.capoBoost*100)+"% more",role:"made",
 	put:n=>{if(!(G.made||{})[n]){toast("Made men only — take the blood oath first.");return false;}let j=G.v43c.capo.findIndex(s=>s.c===R);if(j<0){G.v43c.capo.push({n:"",c:R,d:-1e4});j=G.v43c.capo.length-1;}do43c("capo",j,n);return true;}});}
@@ -36191,7 +36194,7 @@ function capoBind122(){try{P0_122.b("Capos");}catch(e){}soBind122();const re=()=
 	$$("#v-crew [data-cx122]").forEach(b=>b.onclick=()=>{const i=+b.dataset.cx122,s=G.v43c.capo[i];if(!s||!s.n)return;ask98("Take "+esc(short22(s.n))+" off the seat?","What we lose: "+esc(s.c||"his state")+" has no capo — its buildings lose the +"+Math.round(V43C.capoBoost*100)+"%. He stays a made man.",()=>{do43c("capo",i,"");capoClean122(G);re();},"STEP DOWN");});
 	$$("#v-crew [data-rx122]").forEach(b=>b.onclick=()=>{const R=G.rl20[b.dataset.rx122];if(R)R.n="";re();});}
 extPage26("crew","Capos",capoPage122,capoBind122);
-TUTOR["crew|Capos"]="The capos of La Cattedrale. On top: who looks after which state (abroad: which country) — every building of ours in its cities earns 5% more. Under it: the open states, each with the made men who fit best — one click seats him; only a made man can take the seat. At the bottom 🧼 LAUNDERING BY STATE: each capo washes the dirty cash above the limit through the fronts in his own state and keeps 2% [PROPOSED]; a state with fronts and no capo washes nothing by itself. Requests from the Council show above when one waits for your word.";
+TUTOR["crew|Capos"]="The capos of La Cattedrale. On top: who looks after which state (abroad: which country) — every building of ours in its cities earns 5% more. Under it: the open states, each with the made men who fit best — one click seats him; only a made man can take the seat. At the bottom 🧼 LAUNDERING BY STATE, one box a state: its capo washes the dirty cash above that state's limit through the fronts in his state and keeps 2% [PROPOSED]; click a box for its limit and ON / OFF; a state with fronts and no capo washes nothing by itself. Requests from the Council show above when one waits for your word.";
 /* ===== end v122 part 5 ===== */
 /* ===== v122: the owner's fixes (Session 66) — part 6, experience, potential, mentors; two alert comforts =====
    Owner: "experience: a seat trains its skills each month; heists, raids and contracts give skill experience; a bar per skill on the person
@@ -40034,14 +40037,22 @@ body:has(#modal.on) #ms78,body:has(#modal.on) #path59{z-index:39}
 .fp122 .fq122 b{font-size:17px}.fp122 .fq122 small{font-size:14px;opacity:.9}.fp122 .fq122 em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
 .fp122 .fq122.no{border-style:dashed;opacity:.75}
 .fp122 .ft122{display:flex;gap:26px;flex-wrap:wrap;font-size:16px;padding-top:6px}.fp122 .ft122 .bad{color:#ff8a7a;font-weight:700}
-/* v122b: the standing orders' chips */
-.swr122{display:flex;flex-wrap:wrap;gap:6px}
-.sw122{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;border:1px solid;font:inherit;font-size:14px;white-space:nowrap;line-height:1.3}
-.sw122.g{border-color:#4d8f58;background:rgba(77,143,88,.2);color:#cdebd1}
-.sw122.r{border-color:#b0483c;background:rgba(176,72,60,.24);color:#ffc2b6;cursor:pointer}
-.sw122.r:hover{filter:brightness(1.25)}
-.hh122 .sl122{font:inherit;font-size:14px;font-weight:400;letter-spacing:0;margin-left:14px}
-.hh122 .sl122 input{width:120px}
+/* v122b: the standing orders — one box a state / city, the popup */
+.sob122{cursor:pointer;position:relative}
+.sob122:hover{filter:brightness(1.18)}
+.sob122 .sol122{display:block;font-size:15px}
+.sob122 .sol122 b{letter-spacing:.06em}
+.sob122 .sol122.on b{color:#8fdc9a}
+.sob122 .sol122.wt b{color:#e8c554}
+.sob122 .sol122.off b{color:#ff9a88}
+.sob122>small{display:block}
+.sob122 .sof122{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.sob122 .sof122 .x122.in{position:static}
+.so122p .sow122{font-size:17px;margin:0 0 12px}
+.so122p td{vertical-align:top;font-size:17px;padding:10px 8px}
+.so122p td .small{font-size:14px}
+.so122p th{font-size:13px}
+.so122p input,.so122p select{font:inherit;font-size:16px}
 /* end v122 css */
 </style>
 </body>
