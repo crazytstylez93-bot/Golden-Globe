@@ -206,7 +206,8 @@ let r=await p.evaluate(async()=>{const o={};storyShow=function(){};pause();docum
 T(r.where0.length===1&&r.where0[0][0]==="California"&&!r.where0[0][1]&&r.where0[0][2]===2,"two fronts in California, no capo");
 T(r.log===0&&r.lines===0&&r.dirty===600000,"no capo, no commander: no order runs");
 T(r.needs.some(x=>/^💊.*no Set Commander/.test(x)),"the line alert names the city with no commander: "+(r.needs.find(x=>/^💊/.test(x))||""));
-T(/Bone 17 Tree,Commanders/.test(r.grp),"Commanders is a tab of Bone 17: "+r.grp);
+T(/Bone 17 Tree,Commanders,Lieutenants,Street Crews/.test(r.grp),"Bone 17 = Bone 17 Tree · Commanders · Lieutenants · Street Crews: "+r.grp);
+T(await p.evaluate(()=>{manage("crew","Lieutenants");return G.ui.sub.crew==="Bone 17"&&!merged26("crew","La Cattedrale")[1].includes("Lieutenants");}),"the Lieutenants tab opens inside Bone 17 and left La Cattedrale");
 // the Commanders tab
 await clr();await p.evaluate(()=>manage("crew","Commanders"));await p.waitForTimeout(700);
 r=await p.evaluate(()=>({sec:sec66("crew"),box:[...document.querySelectorAll("#v-crew .sob122")].map(x=>x.className.replace("ac50 sob122","").trim()+":"+x.textContent.replace(/\s+/g," ").trim()),over:over71(document.querySelector("#v-crew"))}));
@@ -235,7 +236,7 @@ await p.click('#v-crew .sob122 [data-sw122]');await p.waitForTimeout(600);
 T(/Capo California/.test(await p.evaluate(()=>(document.querySelector("#modal.on .pop")||{}).textContent||"")),"🪑 on the red state box opens the capo's picker");
 await clr();
 r=await p.evaluate(()=>{let j=G.v43c.capo.findIndex(s=>s.c==="California");if(j<0){G.v43c.capo.push({n:"",c:"California",d:-1e4});j=G.v43c.capo.length-1;}do43c("capo",j,"Made One");
- const o={on:soOn122()},d0=G.dirty,l0=(G.lines||[]).length;for(let i=0;i<10;i++){G.t+=1;dayTick(Math.floor(G.t));}
+ const o={on:Object.keys(LT_SYS).filter(k=>soWhere122(k).some(z=>soRuns122(k,z))).length},d0=G.dirty,l0=(G.lines||[]).length;for(let i=0;i<10;i++){G.t+=1;dayTick(Math.floor(G.t));}
  o.washed=d0-G.dirty;o.lines=(G.lines||[]).length-l0;o.log=(G.ltlog||[]).map(e=>e.k+"|"+e.n+"|"+e.w+"|"+e.x);o.names=Object.keys(LT_SYS).map(k=>G.lt[k].n);o.needs=needs13().map(x=>x.ic+" "+x.t);
  o.corner=JSON.stringify(G.lines||[])+JSON.stringify((G.sc24||{}).crews||[]);o.w=JSON.stringify((G.ltm.wash||{}).w||{});o.sp=soSpent122("street","Los Angeles");return o;});
 T(r.on===3,"with a capo and a commander the three orders that are ON run (Scouting is OFF in Los Angeles): "+r.on);

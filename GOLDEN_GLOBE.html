@@ -7493,7 +7493,6 @@ const LT_SYS = {
 function ltMan(k){const n=(G.lt&&G.lt[k]||{}).n;return n&&G.made&&G.made[n]&&G.crew.includes(n)&&(G.crewState[n]||{}).st!=="dead"?n:null;}
 function ltRel(n){return Math.min(1,.55+v10LoyOf(n)*.0045);} /* loyalty 70 → 87% of the days he gets to it; 100 → every day */
 function ltM(k){G.ltm=G.ltm||{};return G.ltm[k]||(G.ltm[k]={acts:0,amt:0,cut:0,spent:0});}
-function ltLog(k,text){const n=ltMan(k)||"";G.ltlog.push({d:Math.floor(G.t),k,n,x:text});if(G.ltlog.length>120)G.ltlog.splice(0,G.ltlog.length-120);log("ops",LT_SYS[k].ic+" "+n.split(" ")[0]+": "+text);}
 function ltPayCut(k,amt){const c=Math.round(amt*LT_CUT);if(c<=0)return 0;const a=Math.min(c,G.dirty);G.dirty-=a;payClean(c-a);ltM(k).cut+=c;return c;}
 function ltBusy(){return Object.keys(LT_SYS).map(ltMan).filter(Boolean);}
 
@@ -32864,7 +32863,7 @@ const LADDER113=[
 		S113("Open a corner crew on your trap house",()=>[crews113().length,1],{respect:1},go113.crews,"Family & Crew › Bone 17 › Street Crews: pick the trap house, the men and the product. A crew needs product in the stash."),
 		S113("Sell your first kilo on the street",()=>[Math.min(1,kgT113()),1],{cred:2},go113.crews,"The crew sells from the stash every week. Keep a kilo in the stash: the first week's sales count.")]},
 	{n:"Block Hold",arc:"Bone 17 · Act I · The Street",ob:"Hold the block: a lieutenant, a raid on a rival spot, kilos every month.",steps:[
-		S113("Name a lieutenant for a trap house",()=>[lts113(),1],{respect:1},go113.lt,"Family & Crew › La Cattedrale › Lieutenants (or 🪑 on the Bone 17 Tree): a lieutenant answers for up to four crews and their trap house."),
+		S113("Name a lieutenant for a trap house",()=>[lts113(),1],{respect:1},go113.lt,"Family & Crew › Bone 17 › Lieutenants (or 🪑 on the Bone 17 Tree): a lieutenant answers for up to four crews and their trap house."),
 		S113("Scout a rival spot",()=>[W.locs.filter(L=>G.known[L.id]).length,1],{cred:1},go113.map,"Open the map, click a district next to yours and choose Scout in its panel. It costs a man a few days, no money."),
 		S113("Raid a rival spot",()=>[hs113("r|all")+cnt("ok_raid"),1],{cred:2,fear:1},go113.raid,"Missions › Jobs › Raids: a spot you scouted starts with its intel known. Pick it, ⚡ FILL THE REST, GO."),
 		S113("Buy a safe house",()=>[gangCount().s,1],{respect:1},go113.safe,"A safe house keeps the cash your vans bring in and hides your people. RENT one if the cash is short."),
@@ -36055,7 +36054,6 @@ function soPut122(k,w,f,v){const V=v122Fix();V.so=V.so||{};const key=k+"|"+w;V.s
 function soSpent122(k,w){return (((G.ltm||{})[k]||{}).sp||{})[w]||0;}
 function soDone122(k,w){return (((G.ltm||{})[k]||{}).w||{})[w]||0;}
 function soRuns122(k,z){return !!z.n&&!!soGet122(k,z.w).on;}
-function soOn122(){return Object.keys(LT_SYS).filter(k=>soWhere122(k).some(z=>soRuns122(k,z))).length;}
 function soRoll122(k,w,n,day){return frac(G.seed,"ltr",k,w,day)<=ltRel(n);}
 function soLog122(k,n,w,text){G.ltlog=G.ltlog||[];G.ltlog.push({d:Math.floor(G.t),k,n,w,x:text});if(G.ltlog.length>120)G.ltlog.splice(0,G.ltlog.length-120);try{log("ops",LT_SYS[k].ic+" "+short22(n)+" · "+w+": "+text);}catch(e){}}
 function soAdd122(k,w,v,cost){const m=ltM(k);m.w=m.w||{};m.w[w]=(m.w[w]||0)+v;if(cost){m.sp=m.sp||{};m.sp[w]=(m.sp[w]||0)+cost;}}
@@ -36139,6 +36137,8 @@ function cmdPage122(){const C=soCities122(),have=C.filter(c=>soCmd122(c)),m=G.lt
 	h+=`<div class="pg122 fill79" data-fill79="pg122"><div class="gz122"><section>${hh122("🏅 THE SET COMMANDERS · BY CITY","One box a city where we own a building. The city's Set Commander runs its crews (+3% cut) and its standing orders: 💊 Street opens a starter line at every trap house of the city that has none, 👥 Crews puts idle people on the city's building crews on Mondays, 🔭 Scouting (Los Angeles) scouts the gang we know least about. Click a box: the city's settings, budgets and ON / OFF. Red box: no commander — 🪑 seats one. [PROPOSED numbers]",` <button class="btn ghost small ic82" data-rp122="1">📜 Reports${(G.ltlog||[]).length?" · "+G.ltlog.length:""}</button>`)}<div class="ad50 la122">${C.map(c=>soBox122("city",c)).join("")}</div></section></div></div>`;
 	return h;}
 try{const B=merged26("crew","Bone 17");if(B&&!B[1].includes("Commanders")){B[1].splice(B[1].indexOf("Bone 17 Tree")+1,0,"Commanders");OLDSUB26["crew|Commanders"]="Bone 17";}
+	/* the owner: "place lieutenant tab also in the bone 17 tab to the right of Commanders" — lieutenants lead crews, they run no system any more (v107 had put them in La Cattedrale) */
+	{const B=merged26("crew","Bone 17"),L=merged26("crew","La Cattedrale");if(B&&B[1].indexOf("Lieutenants")!==B[1].indexOf("Commanders")+1){if(L)L[1]=L[1].filter(x=>x!=="Lieutenants");B[1]=B[1].filter(x=>x!=="Lieutenants");B[1].splice(B[1].indexOf("Commanders")+1,0,"Lieutenants");OLDSUB26["crew|Lieutenants"]="Bone 17";}}
 	extPage26("crew","Commanders",cmdPage122,soBind122);TILE26["crew|Commanders"]=["🏅","Commanders","a Set Commander a city, and the city's standing orders"];if(typeof ICON26==="object"&&ICON26)ICON26.Commanders="🏅";}catch(e){console.warn("v122b tab",e);}
 TUTOR["crew|Commanders"]="The Set Commanders of Bone 17, one box a city. A commander runs every crew of his city (+3% cut) and the city's standing orders: Street (a starter line at every trap house that has none), Crews (idle people onto the building crews, Mondays) and — in Los Angeles — Scouting. Click a box for that city's own setting, budget and ON / OFF. A red box has no commander: nothing runs there until 🪑 seats one. Each commander keeps 2% of the money he handles; his loyalty decides how many days he gets to it. [PROPOSED numbers]";
 function ltSets122(){const crews=(G.sc24||{}).crews||[];return (G.own||[]).filter(o=>o.k==="trap"||o.k==="safe").map(o=>({o,n:crews.filter(c=>c.trap===o.id).length,lt:ltOf37(o)})).filter(x=>x.n>0||x.lt);}
