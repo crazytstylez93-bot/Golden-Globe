@@ -30397,13 +30397,13 @@ function row98(x,kind,i){const tag={g:"🟢",o:"🟠",r:"🔴"}[x.c]||"⚪",fee=
 		<span class="ly98" data-tip="Loyalty (crew) or opinion of Luis (others)">❤️ ${x.loy}</span>${extra}
 		${kind==="rec"?`<button class="btn62" data-rf98="${esc(x.c.id)}" data-tip="Another face for this place: the next best recruit">🔄</button>`:""}<button class="btn62 ${x.c==="r"?"r":"g"}" data-pk98="${kind}|${i}">${x.c==="r"?"WON'T":kind==="rec"?"HIRE · PICK":"PICK"}</button></div>`;}
 function seat98(S,tab){G.ui.s98=Object.assign({t:"all",q:"",f:"all",skip:[]},(G.ui.s98&&G.ui.s98.id===S.id)?G.ui.s98:{},{id:S.id,role:S.role});const U=G.ui.s98;if(tab)U.t=tab;S.role=S.role||"any";
-	const L={fam:famL98(S),crew:crewL98(S),rec:recL98(S),con:conL98(S)};L.all=all107(L,S);/* v107: everyone first */let rows=L[U.t]||[];const q=norm98(U.q);if(q)rows=rows.filter(x=>norm98(x.n).includes(q));
+	const L={fam:famL98(S),crew:crewL98(S),rec:recL98(S),con:conL98(S)};L.all=all107(L,S);/* v107: everyone first */try{split130(L);}catch(e){L.fr=[];}/* v130: friends of the family */let rows=L[U.t]||[];const q=norm98(U.q);if(q)rows=rows.filter(x=>norm98(x.n).includes(q));
 	if(U.t==="con"&&U.f!=="all")rows=rows.filter(x=>U.f==="fr"?x.loy>=40:U.f==="am"?x.am>=3:U.f==="fit"?x.fit>=60:true);
-	const T=[["all","🌐 Everyone",L.all.length],["fam","👪 Family",L.fam.length],["crew","👥 Our people",L.crew.filter(x=>x.free).length],["rec","🎲 Recruits",L.rec.length],["con","🤝 Connections",L.con.length]];
+	const T=[["rec","⛲ The Well",L.rec.length],["all","🌐 Everyone",L.all.length],["fam","👪 Family",L.fam.length],["crew","👥 Our people",L.crew.filter(x=>x.free).length],["fr","🍷 Friends of the family",(L.fr||[]).length],["con","🤝 Connections",L.con.length]];/* v131: The Well first */
 	const leg=U.t==="all"?`<span class="lg98">everyone — our people, family, recruits and connections: the best fit first, those with a job last</span>`:U.t==="fam"?`<span class="lg98">🟢 fits best · 🟠 already holds a position · 🔴 does not want it</span>`:U.t==="crew"?`<span class="lg98">best fit first · 🟠 busy</span>`:U.t==="rec"?`<span class="lg98">the ${V98.rec} best for this seat · 🔄 a new face · AUTO-FILL hires the best</span>`:`<span class="lg98">friends of the family: who wants it most and fits best first</span>`;
 	const body=`<div class="tb98">${T.map(([k,l,n])=>`<button class="btn62 ${U.t===k?"on":""}" data-t98="${k}">${l} <b>${n}</b></button>`).join("")}<input class="q98" placeholder="🔎 search a name" value="${esc(U.q)}">
-		${U.t==="con"?`<select class="f98">${[["all","Everyone"],["fr","Friends (40+)"],["am","Ambitious"],["fit","Fits well (60+)"]].map(([k,l])=>`<option value="${k}" ${U.f===k?"selected":""}>${l}</option>`).join("")}</select>`:""}
-		${U.t==="rec"?btn62("⚡ AUTO-FILL","g","af98"):""}</div>${leg}<div class="ls98">${rows.map((x,i)=>row98(x,x.k107&&U.t==="all"?x.k107:U.t,i)).join("")||`<div class="em98">${U.t==="rec"?(lk98()||"No recruit fits this seat this week — the list changes every week."):U.t==="fam"?"Nobody in the family is old enough.":"Nobody here yet."}</div>`}</div>`;
+		${U.t==="con"?`<select class="f98">${[["all","Everyone"],["am","Ambitious"],["fit","Fits well (60+)"]].map(([k,l])=>`<option value="${k}" ${U.f===k?"selected":""}>${l}</option>`).join("")}</select>`:""}
+		${U.t==="rec"?btn62("⚡ AUTO-FILL","g","af98"):""}</div>${leg}<div class="ls98">${rows.map((x,i)=>row98(x,x.k107&&U.t==="all"?x.k107:U.t==="fr"?"con":U.t,i)).join("")||`<div class="em98">${U.t==="rec"?(lk98()||"No recruit fits this seat this week — the list changes every week."):U.t==="fam"?"Nobody in the family is old enough.":"Nobody here yet."}</div>`}</div>`;
 	pop62("seat98:"+S.id,{ic:S.ic||"🪑",kick:"WHO TAKES THE SEAT",title:S.title,w:1560,cls:"st98",body,right:`<span class="sb98">${esc(S.sub||"")}</span>`},true);
 	const m=$("#modal"),re=t=>seat98(S,t||U.t);if(S.back){const x=$("#alClose");if(x){x.id="x98";x.onclick=()=>{try{S.back();}catch(e){m.classList.remove("on");}};}}
 	m.querySelectorAll("[data-t98]").forEach(b=>b.onclick=()=>{U.t=b.dataset.t98;re();});
@@ -31515,7 +31515,7 @@ function log107(t){const V=G.v107;if(!V)return;V.log.unshift({d:Math.floor(G.t),
 function all107(L,S){const only=S&&S.only107&&S.only107.size?S.only107:null,seen=new Set(),out=[];if(only)seen.add("\u0000");[["crew",L.crew],["fam",L.fam],["con",L.con],["rec",L.rec]].forEach(([k,A])=>(A||[]).forEach(x=>{if(!x||!x.n||seen.has(x.n)||(only&&!only.has(x.n)))return;seen.add(x.n);x.k107=k;out.push(x);}));
 	return typeof srt106==="function"?srt106(out,"all"):out;}
 {const _w=wl106;wl106=function(x,k){return _w.call(this,x,k==="all"?(x&&x.k107)||k:k);};}
-{const _s=seat98;seat98=function(S,tab){if(!$("#modal.on .pop.st98")){tab="all";if(S&&!CUR107&&/^pk99:g\|/.test(String(S.id||""))){try{const C=gCand87b();CUR107=new Set([...C.crew,...C.pool.map(c=>c.n)]);}catch(e){}}if(S&&CUR107&&CUR107.size&&!S.only107)S.only107=CUR107;}CUR107=null;return _s.call(this,S,tab);};}
+{const _s=seat98;seat98=function(S,tab){if(!$("#modal.on .pop.st98")){tab=typeof first131==="function"?first131(S):"all";/* v131 */if(S&&!CUR107&&/^pk99:g\|/.test(String(S.id||""))){try{const C=gCand87b();CUR107=new Set([...C.crew,...C.pool.map(c=>c.n)]);}catch(e){}}if(S&&CUR107&&CUR107.size&&!S.only107)S.only107=CUR107;}CUR107=null;return _s.call(this,S,tab);};}
 /* a picker opened from a drop-down offers on Everyone only the people that seat accepts */
 let CUR107=null;
 function opts107(sel){const o=[...((sel&&sel.options)||[])].map(x=>x.value||"").filter(v=>v&&G.crewState&&(G.crewState[v]||(G.crew||[]).includes(v)||(G.fam22&&G.fam22.p&&G.fam22.p[v])));return o.length?new Set(o):null;}
@@ -36792,7 +36792,7 @@ function rolBind125(){const v=$("#v-crew");if(!v)return;const U=uiR125();v.query
 	const c=v.querySelector("[data-rc125]");if(c)c.onchange=()=>{U.c=c.value;renderPage("crew");};const s=v.querySelector("[data-rs125]");if(s)s.onchange=()=>{U.s=s.value;renderPage("crew");};try{picFill(v);}catch(e){}}
 FILL79.rol125=function(p){const g=p.querySelector(".rn125"),m=p.querySelector(".rm125");if(!g)return;const B=[...g.children].filter(x=>x.classList.contains("rx125"));B.forEach(x=>x.hidden=false);if(m)m.hidden=false;const bot=g.getBoundingClientRect().bottom+1;let hid=0;B.forEach(x=>{if(x.getBoundingClientRect().bottom>bot){x.hidden=true;hid++;}});
 	const more=(m?+m.dataset.more||0:0)+hid;if(m){m.hidden=!more;m.textContent="＋"+more+" more — pick a place under WHERE to see them";}};
-addSec26("crew","People","Rolodex");extPage26("crew","Rolodex",rolPage125,rolBind125);ICON26.Rolodex="📇";
+addSec26("crew","People","Rolodex");ICON26.Rolodex="📇";
 TILE26["crew|Rolodex"]="Everyone by job: who we know, who we do not, and the jobs where we know nobody";
 TUTOR["crew|Rolodex"]="The Rolodex lists every job the family can use — dealers, inside men, lawyers, doctors, pilots — and the people who hold it. Click a job on the left: the right side shows the names, ours first, then the people we know, then strangers. A red box is a job where we know nobody: open cities, go to nights out and Mass, do clean jobs, or ask a friend to introduce someone (the seat picker's ❓ HOW). WHERE narrows it to one city. The world moves on the 1st: people come to town, some are arrested or leave, children are born in the parish.";
 TUTOR["main|The living world, month by month"]="On the 1st of each month the world moves. New people come to the cities we are in (the ticker says who came to town), a few are arrested, move away or die, and someone looking for work may put a name on The List. A friend may introduce someone he knows. Every city where we hold a building has people looking for work (the city page › People, and the seat picker's Recruits). In the parish, children are born, a single nobody of ours has met may marry an outsider, and now and then a new family moves in. Numbers [PROPOSED]: up to 3 newcomers a month in Los Angeles and 2 in a city, 3 leave, a job-seeker 50% a month a city, an introduction 35% a month.";
@@ -36870,7 +36870,7 @@ const WHY128=["the plant that paid {his} rent closed in the spring","{his} last 
 function fill128(){const sd=G&&G.seed;if(F128&&F128.s===sd)return F128;const none={s:sd,ok:0,stay:[],pro:[],sp:[],law:[],byCity:new Map()};if(!G||fill128.busy||fill118.busy||(typeof trees118b==="function"&&trees118b.busy))return none;/* v129 (in place): never from inside the tree build — the trees' names must be known first */fill128.busy=1;const O={s:sd,ok:1,stay:[],pro:[],sp:[],law:[],byCity:new Map()};
 	try{const F=fill118();if(!F||fill118.busy||BUILD118){fill128.busy=0;return none;}const used=new Set(),a=n=>{if(n)used.add(n);};
 		/* the names that are fixed by the seed (not the crew, the week's pool or newcomers: those change, and a name must not) */
-		try{const R0=reg118();if(R0)R0.rows.forEach(x=>{if(x.src!=="crew"&&x.src!=="pool"&&x.src!=="nc"&&x.src!=="stay"&&!(x.ref&&x.ref.x128))a(x.n);});}catch(e){}
+		try{const R0=reg118();if(R0)R0.rows.forEach(x=>{if(x.src!=="crew"&&x.src!=="pool"&&x.src!=="nc"&&x.src!=="stay"&&x.src!=="wk"/* v132 (in place): the 1,000 come after this fill and never name it */&&!(x.ref&&x.ref.x128))a(x.n);});}catch(e){}
 		try{const T=trees118b();if(!T){fill128.busy=0;return none;}Object.values(T.o).forEach(B=>{for(let k=0;k<B.base;k++){const P=pers118b(B,k);if(P&&P.n)a(P.n);}});}catch(e){}/* v129 (in place): the trees' own people, whatever the Registry held at that moment */
 		try{nb118().forEach(a);}catch(e){}W2.bribes.forEach(b=>a(b.n));try{Object.values(ORIGN118||{}).forEach(a);}catch(e){}
 		Object.values(F.loc||{}).forEach(L=>(L||[]).forEach(x=>a(x.n)));Object.values(F.wf||{}).forEach(L=>(L||[]).forEach(x=>a(x.n)));
@@ -37266,6 +37266,422 @@ TUTOR["crew|Commanders"]="The Set Commanders of Bone 17. Left: who commands whic
 TUTOR["crew|Capos"]="The capos of La Cattedrale. Left: who looks after which state (abroad: which country) — every building of ours in its cities earns 5% more, and the capo runs the state's 🧼 Laundering order (the dirty cash above the state's limit goes through the fronts in his state, he keeps 2% [PROPOSED]); click the card or ⚙️ ORDERS for the limit and ON / OFF. Right: your made men, three cards a row — a capo comes from them. "+TXT129+" Ready here means a made man of ★ level 3. Under it: the states with no capo — 🪑 opens the seat picker with everyone; a man who is not made is sworn in at the seat, by your word (no ceremony, so no gift of loyalty). Requests from the Council show above when one waits for your word.";
 TUTOR["main|My rule first"]="Golden rule 26: your word comes first, the game's rules after. Every seat and every rung can be given by hand — lieutenant, Set Commander, City Crown, capo, High Command, a branch's seats, the promotion window's rungs. The needs (★ level, loyalty, the blood oath) only colour the cards: green is ready, gold is ready and ambitious, a dashed card says what is missing and carries 👑 BY MY WORD. A man who is not made and takes a made man's seat is sworn in at the seat — no ceremony, no gift of loyalty. A man on another post leaves it. What still decides: the world itself (a man in hospital or in prison cannot come), money a thing costs, and how well the person then does the work — at their own level and loyalty. Children stay out of it, always.";
 /* ===== end v129 ===== */
+/* ===================== v130: a job decides the seat, friends of the family, the best-fit tag on every hover card (the owner, Session 71) ===================== */
+const V130={friend:70,lose:55,frInt:15};   /* [PROPOSED] trust that makes a friend of the family · where the tag is lost · the interest a friend adds */
+function v130Fix(){if(!G.v130)G.v130={};const V=G.v130;V.fr=V.fr||{};V.back=V.back||[];V.log=V.log||[];V.seq=V.seq||0;return V;}
+/* someone outside the family and the crew: the job, and why that job keeps them off a seat ("" = can take one) */
+const NO130={off:"holds an office — bought on the payroll, never hired",sp:"a specialist — hired for a job on the Specialists page, never for a seat",pro:"a professional — paid by the search, never for a seat",law:"a lawyer — retained on the Lawyers page, never for a seat"};
+/* sources that are ours to ask or are looking for work: old friends, family, cousins, recruits from the Well, job-seekers */
+const OK130={con:1,fam:1,cous:1,pre:1,pool:1,stay:1,new32:1};
+function job130(n){if(!n||!G||n==="Luis Virelli"||(G.fam22&&G.fam22.p[n])||G.crew.includes(n))return null;let x=null;try{x=rg118(n);}catch(e){}
+	if(!x){let b=null;try{b=W2.bribes.find(y=>y.n===n);}catch(e){}return b?{t:b.t||"Official",ic:"🏛️",no:NO130.off,src:"off",grp:"law"}:null;}
+	const T=TBY118[x.tag]||null,grp=T?T.grp:"";let t="";try{t=jobOf118(x)||"";}catch(e){}if(!t||t==="—")t=T?T.n:"";
+	let no=NO130[x.src]||"";
+	if(!no&&!OK130[x.src]&&grp&&grp!=="st"&&grp!=="fam"&&grp!=="ours")no="has "+(gender53(n)==="f"?"her":"his")+" own work"+(t?" as "+t.toLowerCase():"")+" — not looking for a seat";
+	return {t,ic:T?T.ic:"",no,src:x.src,grp};}
+/* friends of the family: met, outside the family, trust 70+ (kept until it falls under 55) */
+function bond130(n){try{return Math.round(trustOf32(n));}catch(e){return 0;}}
+function friend130(n){if(!n||!G||n==="Luis Virelli"||(G.fam22&&G.fam22.p[n]))return false;if(!(G.met||{})[n]&&!G.crew.includes(n))return false;
+	try{const k=kind40(n);if(k==="dead"||k==="minor")return false;}catch(e){}const b=bond130(n);return (G.v130&&G.v130.fr&&G.v130.fr[n]!=null)?b>=V130.lose:b>=V130.friend;}
+function scan130(day,quiet){const V=v130Fix(),S=new Set(Object.keys(G.met||{}));G.crew.forEach(n=>S.add(n));
+	S.forEach(n=>{const f=friend130(n);if(f&&V.fr[n]==null){V.fr[n]=day;if(!quiet){V.log.push([day,n,1]);try{alert({ic:"🍷",cat:"crew",title:"A friend of the family: "+short22(n),lines:[n+" trusts Luis ("+bond130(n)+"). Friends of the family have their own tab in every seat picker and take a seat more readily."]});}catch(e){}}}
+		else if(!f&&V.fr[n]!=null){delete V.fr[n];if(!quiet)V.log.push([day,n,0]);}});if(V.log.length>60)V.log.splice(0,V.log.length-60);}
+/* a save made before v130: someone who holds an office and was seated through the picker goes back to the office */
+function mig130(){const V=v130Fix();if(V.mig)return;V.mig=1;const day=Math.floor(G.t||0);
+	try{[...G.crew].forEach(n=>{if(n==="Luis Virelli"||(G.fam22&&G.fam22.p[n])||(G.recruits||{})[n]||(G.made||{})[n]||CONTACTS.some(c=>c[0]===n))return;const b=W2.bribes.find(y=>y.n===n);if(!b)return;
+		try{pull129(n);}catch(e){}G.crew=G.crew.filter(x=>x!==n);for(const k in G.staff||{})G.staff[k]=(G.staff[k]||[]).filter(x=>x!==n);if(G.crewState)delete G.crewState[n];V.back.push([day,n,b.t||""]);
+		try{alert({ic:"🏛️",cat:"crew",title:short22(n)+" went back to the office",lines:[n+" holds an office ("+(b.t||"official")+"). An official is bought on the payroll, never hired: the seat is free again and "+short22(n)+" stays a contact."]});}catch(e){}});}catch(e){}
+	try{scan130(day,true);}catch(e){}}
+/* the picker: who will not take a seat, who is a friend */
+function split130(L){const F=x=>x&&x.fr130&&!x.no130;L.fr=(L.con||[]).filter(F);L.con=(L.con||[]).filter(x=>!F(x));}
+{const _c=conL98;conL98=function(S){let L=_c.apply(this,arguments)||[];try{L.forEach(x=>{const J=job130(x.n);x.fr130=friend130(x.n);
+		if(J&&J.no&&!(S&&S.nj99)){x.no130=1;x.c="r";x.int100=0;x.why=J.no;return;}
+		if(x.fr130){x.loy=bond130(x.n);const v=Math.min(98,(x.int100!=null?x.int100:(x.want||0))+(conv100(x.n)?0:V130.frInt));x.int100=v;x.c=v>=V100C.green?"g":"o";x.why="friend of the family · "+(conv100(x.n)?"convinced":v>=V100C.green?"interested":"needs convincing · "+v+"%");}});
+	L=L.filter(x=>!x.no130).concat(L.filter(x=>x.no130));}catch(e){}return L;};}
+{const _a=all107;all107=function(L,S){let o=_a.apply(this,arguments);try{o=o.filter(x=>!x.no130).concat(o.filter(x=>x.no130));}catch(e){}return o;};}
+{const _j=joinUs98;joinUs98=function(n){try{const J=job130(n);if(J&&J.no&&!(CUR100&&CUR100.nj99)){toast(short22(n)+" "+J.no+".");return false;}}catch(e){}return _j.apply(this,arguments);};}
+{const _p=pick98;pick98=function(S,kind,x){if(x&&x.no130){toast(short22(x.n)+" "+x.why+".");return;}return _p.apply(this,arguments);};}
+{const _r=row98;row98=function(x,kind,i){let h=_r.apply(this,arguments);try{if(x&&x.no130)h=h.replace(/<button class="btn62[^"]*" data-pk98="[^"]+">[^<]*<\/button>/,`<span class="no130" data-ok107="1" data-tip="${esc(short22(x.n)+" "+x.why)}">✕ NOT FOR A SEAT</span>`);
+	else if(x&&x.fr130&&kind==="con")h=h.replace('data-tip="Loyalty (crew) or opinion of Luis (others)"','data-tip="Trust in Luis — a friend of the family at '+V130.friend+' or more"');}catch(e){}return h;};}
+{const _t=jtag106;jtag106=function(x){const h=_t.apply(this,arguments);try{if(x&&/No Job Listed/.test(h)){const J=job130(x.n);if(J&&J.t)return `<span class="jt106 o130" data-tip="${esc(short22(x.n))}'s own work — not a position with us">${J.ic||"💼"} ${esc(J.t)}</span>`;}}catch(e){}return h;};}
+{const _s=seat98;seat98=function(S,tab){const r=_s.apply(this,arguments);try{const U=G.ui.s98||{},lg=$("#modal .lg98");if(lg&&U.t==="fr")lg.innerHTML="🍷 friends of the family, the most willing first · 🟢 interested — PICK seats them · 🟠 needs convincing — 🤝 CONVINCE "+ii("A friend of the family is someone outside the family whom we have met and who trusts Luis: trust "+V130.friend+" or more (the tag is lost under "+V130.lose+"). The old friends — Sal, Adri's people — start there; anyone else earns it with the social actions on their page (a bottle, a name-day, praise), a kept promise or a favour. A friend adds "+V130.frInt+" to the interest in a seat. People with work of their own — officials, specialists, professionals, lawyers, anyone with an ordinary job — never take a seat: they stay under Connections, red. Recruits from the Well and job-seekers are looking for work, whatever their trade: they can always be asked. [PROPOSED]");else if(lg&&(U.t==="con"||U.t==="all")&&!(S&&S.nj99)&&!lg.querySelector(".lr130")){const e=lg.lastElementChild,q=document.createElement("span");q.className="lr130";q.textContent="· 🔴 work of their own (an office, a trade, a job) — never for a seat ";if(e)lg.insertBefore(q,e);else lg.appendChild(q);}}catch(e){}return r;};}
+{const _t=titles24;titles24=function(n){const out=_t.apply(this,arguments);try{if(friend130(n)&&Array.isArray(out))out.push(["🍷","Friend of the family",0]);}catch(e){}return out;};}
+/* the best-fit tag of the person page on every hover card (people we know; never a child) */
+function best130(n){try{const k=kind40(n);if(k==="minor"||k==="dead")return "";const B=best40(n);if(!B||B.length<2)return "";return `<div class="bt130" data-tip="Best used as — from the skills">${B[0][0]} <b>${esc(B[0][1])}</b><small> · then ${B[1][0]} ${esc(B[1][1])}</small></div>`;}catch(e){return "";}}
+{const _h=hcHtml119;hcHtml119=function(n){let h=_h.apply(this,arguments);try{if(known119(n)){const b=best130(n);if(b)h=h.replace('<div class="k119 y">',b+'<div class="k119 y">');}}catch(e){}return h;};}
+{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);try{if(!MAPWIN){mig130();if(day%7===0)scan130(day);}}catch(e){}return r;};}
+setTimeout(()=>{try{if(!MAPWIN&&typeof G!=="undefined"&&G)mig130();}catch(e){}},0);
+TUTOR["main|Friends of the family"]="<b>Friends of the family</b> have their own tab in every seat picker, right of Our people. A friend is someone outside the family whom we have met and who trusts Luis (trust "+V130.friend+" or more). <b>How:</b> the social actions on a person's page, kept promises and favours raise the trust. <b>Tip:</b> people with work of their own — an official, a specialist, a lawyer, a doctor — never take a seat; an official is bought on the payroll.";
+/* BY JOB (v125): someone with work of their own can be met, never seated */
+{const _j=jobRow125;jobRow125=function(S,r){let h=_j.apply(this,arguments);try{if(r&&!r.ours&&!r.fam&&!(S&&S.nj99)){const j=job130(r.n);if(j&&j.no){
+	if(r.met)h=h.replace(/<button class="btn62 [rg]" data-pj125="[^"]*">[^<]*<\/button>/,`<span class="no130" data-ok107="1" data-tip="${esc(short22(r.n)+" "+j.no+".")}">✕ NOT FOR A SEAT</span>`).replace('class="r98 r125 g"','class="r98 r125 r"').replace("🟢","🔴");
+	else h=h.replace(" · not met</small>"," · not met · not for a seat</small>");}}}catch(e){}return h;};}
+/* ===================== end v130 ===================== */
+/* ===================== v131: The Well first, the trade counts in the fit, rows at a glance, ✈️ overseas, friends by background (the owner, Session 71) ===================== */
+const V131={trade:25,fly:4000,sea:9000};/* [PROPOSED] the trade for a seat: +25 fit · a flight inside a continent $4,000 · across an ocean $9,000 */
+function v131Fix(){if(!G.v131)G.v131={here:{},log:[]};if(!G.v131.here)G.v131.here={};if(!G.v131.log)G.v131.log=[];return G.v131;}
+let CUR131=null,IN131=0,PUT131=null,BG131=null;const RC131={k:"",m:null};
+/* 1. the fit: seven roles had no row of their own, and what a person does for a living did not count */
+[["trucker",{drv:4,str:1}],["pilot",{drv:3,itm:1,snk:1}],["captain",{drv:3,neg:1,str:1}],["analyst",{hak:3,neg:2}],["dealer",{cha:3,neg:2,snk:1}],["lookout",{snk:3,itm:1}],["scout",{snk:2,cha:2,loc:1}]].forEach(([k,w])=>{if(!FIT98[k])FIT98[k]=w;});
+const MATCH131={corner:["dealer"],dealer:["dealer"],hustler:["dealer","bookie","charmer"],runner:["driver","taxi","smuggler"],driver:["driver","taxi","mechanic","trucker"],trucker:["trucker","driver","dispatcher"],pilot:["pilot"],captain:["captain","dock","smuggler"],
+	bagger:["dealer","chemist"],cook:["cook","chemist"],presser:["cook","chemist"],guard:["muscle","shooter","security","guard","armoured"],enforcer:["muscle","shooter","gangster"],harvester:["builder","dock"],manager:["accountant","shop","barowner","bankmgr","agent"],
+	overseer:["muscle","builder","union"],analyst:["accountant","hacker","banker","broker"],lookout:["taxi","security","pi"],scout:["agent","pi","journalist","photographer"],front:["shop","barowner","agent","cardealer"],lead:["soldier"],made:["soldier"]};/* a rank of ours is the trade of our own soldiers only — never of a rival's gangster */
+const BLD131=[[/clinic|hospital|pharmac|doctor|medic/i,["doctor","nurse","chemist"]],[/garage|chop shop|auto|car wash|body shop|truck|mechanic/i,["mechanic","cardealer","trucker"]],[/\bbar\b|club|restaurant|pizz|caf[eé]|diner|bakery|butcher|store|market/i,["barowner","shop"]],
+	[/bank|laundr|account|exchange/i,["accountant","banker","notary","bankmgr"]],[/dock|\bport\b|marina|warehouse|pier/i,["dock","captain","dispatcher"]],[/\blab\b|kitchen|pill/i,["chemist","cook"]],[/casino|card room|betting/i,["casino","bookie"]],[/airstrip|airfield|hangar/i,["pilot"]]];
+function rec131(n){const k=Math.floor(G.t||0)+"|"+Object.keys(G.hired||{}).length;if(RC131.k!==k||!RC131.m){RC131.k=k;RC131.m=new Map();try{(v9Pool()||[]).forEach(c=>RC131.m.set(c.n,c));}catch(e){}}return RC131.m.get(n)||null;}
+function seatTxt131(S){return S?String((S.title||"")+" "+(S.sub||"")).replace(/<[^>]+>/g," "):"";}
+/* is this seat the person's own trade? a recruit offered for the role, a job tag that goes with the role, or a job that goes with the building */
+function match131(n,S,role){role=role||(S&&S.role)||"";try{const c=rec131(n);if(c&&c.roles&&role&&c.roles.includes(role))return true;const x=rg118(n),tag=x&&x.tag;if(!tag)return false;if((MATCH131[role]||[]).includes(tag))return true;
+	if(S){const t=seatTxt131(S);for(const [re,T] of BLD131)if(T.includes(tag)&&re.test(t))return true;}}catch(e){}return false;}
+{const _f=fit98;fit98=function(n,role){const f=_f.apply(this,arguments);try{const S=IN131&&CUR131&&CUR131.role===role?CUR131:null;if(f>0&&match131(n,S,role))return Math.min(100,f+V131.trade);}catch(e){}return f;};}
+/* a job that matches the seat is the exception to v130: a mechanic for the garage, a doctor for the clinic (never an official, a specialist, a professional or a lawyer) */
+{const _j=job130;job130=function(n){const j=_j.apply(this,arguments);try{if(j&&j.no&&!NO130[j.src]&&CUR131&&(IN131||$("#modal.on .pop.st98"))&&match131(n,CUR131)){j.no="";j.match=1;}}catch(e){}return j;};}
+let BACK131=null;/* the tab to come back to after 🤝 CONVINCE */
+function first131(S){try{if(BACK131&&S&&BACK131.id===S.id){const t=BACK131.t;BACK131=null;if(t)return t;}BACK131=null;if(!S||S.role==="lead"||S.role==="made"||S.nj99||/^pk99:(cr|jb|vd)\|/.test(String(S.id||"")))return "all";G.ui.s98=(G.ui.s98&&G.ui.s98.id===S.id)?G.ui.s98:{t:"all",q:"",f:"all",skip:[],id:S.id,role:S.role};return recL98(S).length?"rec":"all";}catch(e){return "all";}}
+{const _c=cvPop100;cvPop100=function(S,kind,x){try{BACK131=S?{id:S.id,t:(G.ui.s98&&G.ui.s98.id===S.id&&G.ui.s98.t)||""}:null;}catch(e){}return _c.apply(this,arguments);};}
+/* 2. where the seat is, where a person lives, who has to be flown in */
+function seatCity131(S){if(!S)return "Los Angeles";if(S.city)return S.city;try{for(const t of String(S.id||"").split(/[|:]/)){if(!t||t.length<2)continue;if(city90(t))return t;let o=null;try{o=gBld87(t);}catch(e){}const d=o&&(o.dist||o.d);if(d){const c=cityOf90(d);if(c)return c;}}}catch(e){}return "Los Angeles";}
+function home131(n){try{const V=G.v131;if(V&&V.here&&V.here[n])return V.here[n];const x=rg118(n);if(x&&x.city)return x.city;}catch(e){}return "Los Angeles";}
+function fly131(n,S){try{if(!n||G.crew.includes(n))return null;const a=home131(n),b=seatCity131(S),D={ctry:USA23,cont:"North America"},A=city90(a)||D,B=city90(b)||D;if(!A.ctry||!B.ctry||A.ctry===B.ctry)return null;const far=(A.cont||"")!==(B.cont||"");
+	return {n,city:a,ctry:A.ctry===USA23?"USA":A.ctry,to:b,cost:far?V131.sea:V131.fly,far};}catch(e){return null;}}
+/* 3. friends of the family by background: Luis's own circle and the friends written into the story are friends from the first day */
+function bg131(n){if(!BG131){BG131=new Set();try{CONTACTS.forEach(c=>{const v=(typeof NEW32!=="undefined"&&NEW32)?NEW32[c[0]]:null;if(v?/friend/i.test(String(v[3]||"")):true)BG131.add(c[0]);});}catch(e){}}return BG131.has(n);}
+{const _f=friend130;friend130=function(n){if(_f.apply(this,arguments))return true;try{if(!n||n==="Luis Virelli"||!bg131(n)||(G.fam22&&G.fam22.p[n]))return false;const k=kind40(n);if(k==="dead"||k==="minor")return false;return bond130(n)>=V130.lose;}catch(e){return false;}};}
+{const _k=known119;known119=function(n){return _k.apply(this,arguments)||(!!n&&bg131(n)&&friend130(n));};}
+{const _c=conL98;conL98=function(S){const M=G.met;try{const A=Object.assign({},M||{});bg131("");BG131.forEach(n=>{if(A[n]==null&&friend130(n))A[n]=1;});G.met=A;return _c.apply(this,arguments);}finally{G.met=M;}};}
+/* 4. a row tells it at a glance: age and origin, the job today, the fit (gold = the trade), loyalty, ✈️ abroad */
+const ETH131={ital:"Italian",latino:"Latino",black:"Black",asian:"Asian",asn:"Asian",slav:"East European",arm:"Armenian",white:"White"};
+function eth131(n){try{const c=CONTACTS.find(c=>c[0]===n);if(c&&c[1]&&typeof c[1]==="string")return c[1];const x=rg118(n);let e=(x&&x.e)||"";if(!ETH131[e])e=eth75(n)||"";return ETH131[e]||"";}catch(e){return "";}}
+function cell131(n){let a="";try{a=age44(n)||"";}catch(e){}const e=eth131(n);return `<span class="ae131" data-tip="${esc(short22(n)+": "+(a?a+" years old":"age not known")+(e?" · "+e:""))}"><b>${a||"?"}</b><small>${esc(e||"—")}</small></span>`;}
+function flyTag131(f){return f?`<span class="fly131" data-ok107="1" data-tip="${esc("Lives in "+f.city+", "+f.ctry+". Bringing "+short22(f.n)+" over costs "+money(f.cost)+" — you confirm it when you pick.")}">✈️ ${esc(f.ctry)}</span>`:"";}
+function dress131(h,n,S,job){h=h.replace(/(<span class="nm98">[\s\S]*?<\/small><\/span>)/,(m)=>m+cell131(n)+(job?jtag106({n}):""));
+	if(friend130(n))h=h.replace('class="pn24"','class="pn24 fr131"');
+	if(S&&match131(n,S))h=h.replace('<span class="ft98" data-tip="','<span class="ft98 tr131" data-tip="★ The trade for this seat: +'+V131.trade+'. ');
+	h=h.replace(/(<span class="ly98"[^>]*>[^<]*)(<\/span>)<span class="wn98"([^>]*)>want (\d+)<\/span>/,'$1<small class="w131">wants it $4</small>$2<span class="wn98" hidden$3>want $4</span>');
+	const f=S?fly131(n,S):null;if(f)h=h.replace(/(<div class="r98 [^"]*">)/,(m)=>m+flyTag131(f)).replace(/(<button class="btn62[^"]*" )(data-pk98=|data-pj125=)/,(m,a,b)=>a+'data-fly131="'+esc(n)+'" '+b);return h;}
+{const _r=row98;row98=function(x,kind,i){let h=_r.apply(this,arguments);try{if(x&&x.n)h=dress131(h,x.n,CUR131,0);}catch(e){}return h;};}
+{const _j=jobRow125;jobRow125=function(S,r){let h=_j.apply(this,arguments);try{if(r&&r.n)h=dress131(h,r.n,S||CUR131,1);}catch(e){}return h;};}
+/* the job box: a recruit shows what he is offered for, everyone else the work of today */
+{const _j=jtag106;jtag106=function(x){let h=_j.apply(this,arguments);try{const none=/No Job Listed/.test(h);if(x&&x.n&&(none||/jt106 o130/.test(h))){const c=G.crew.includes(x.n)?null:rec131(x.n);
+	if(c&&c.roles&&c.roles.length)h=`<span class="jt106 o130" data-tip="${esc("Looking for work through "+((RSRC.find(s=>s.id===c.src)||{}).n||"the Well")+(c.via?" — "+c.via+" vouches":"")+".")}">⛲ ${esc(c.roles.map(r=>(ROLES[r]||[0,r])[1]||r).join(" · "))}</span>`;
+	else{const R=rg118(x.n),C=CONTACTS.find(c=>c[0]===x.n);let t="";try{t=R?jobOf118(R)||"":"";}catch(e){}if(C&&C[3]&&typeof C[3]==="string")h=`<span class="jt106 o130" data-tip="${esc(short22(x.n)+": "+C[3])}">${esc(C[3])}</span>`;else if(none&&R&&t&&t!=="—"&&!/^family$/i.test(t)){const T=TBY118[R.tag]||{};h=`<span class="jt106 o130" data-tip="${esc(short22(x.n)+"'s work today")}">${T.ic||""} ${esc(t)}</span>`;}}}}catch(e){}return h;};}
+const HD131=`<div class="hd131"><span></span><span></span><span>Name</span><span>Age · origin</span><span>Job now</span><span>Fit here</span><span>Skills</span><span>Loyalty</span><span></span><span></span></div>`;
+{const _s=seat98;seat98=function(S,tab){CUR131=S;IN131++;let r;try{r=_s.apply(this,arguments);}finally{IN131--;}
+	try{const m=$("#modal"),P=m&&m.querySelector(".pop.st98"),ls=P&&P.querySelector(".ls98");if(ls&&!P.querySelector(".hh131")&&ls.querySelector(".r98"))ls.insertAdjacentHTML("beforebegin",`<div class="hh131" data-ok107="1">${HD131}${HD131}</div>`);
+		const U=G.ui.s98||{},lg=P&&P.querySelector(".lg98");if(lg&&U.t==="rec"&&!lg.querySelector(".lw131"))lg.insertAdjacentHTML("afterbegin",`<span class="lw131">⛲ The Well — people looking for work: </span>`);
+		const hl=P&&P.querySelector(".hh131 .hd131:last-child span:last-child");if(hl&&!hl.firstChild)hl.innerHTML=ii("Every row reads the same way: the name, the age and origin, the job today, how well the person fits this seat (10–100 from the skills the seat needs; a gold bar ★ means it is the person's own trade: +"+V131.trade+"), the best skills, the loyalty. ✈️ in the corner: the person lives abroad — the trip costs "+money(V131.fly)+" inside a continent and "+money(V131.sea)+" across an ocean, shown before you confirm. 🍷 after a name: a friend of the family. [PROPOSED]");}catch(e){}return r;};}
+/* 5. the flight: confirmed on the deal sheet, paid when the seat is taken */
+{const _q=put98;put98=function(S,n){const ok=_q.apply(this,arguments);if(ok)PUT131=n;return ok;};}
+{const _p=pick98;pick98=function(S,kind,x){let f=null;try{f=x&&x.n?fly131(x.n,S):null;}catch(e){}
+	if(f){const fee=kind==="rec"&&x.c?(x.c.fee||0):0;if(clean()+G.dirty<f.cost+fee){toast("✈️ Not enough money to bring "+short22(x.n)+" over from "+f.city+": "+money(f.cost+fee)+".");return;}}
+	PUT131=null;const r=_p.apply(this,arguments);try{if(f&&PUT131===x.n){payAny(f.cost);try{book14("rec99",f.cost);}catch(e){}const V=v131Fix();V.here[x.n]=f.to;V.log.push([Math.floor(G.t),x.n,f.city,f.to,f.cost]);if(V.log.length>60)V.log.splice(0,V.log.length-60);
+		toast("✈️ "+short22(x.n)+" flew in from "+f.city+" — "+money(f.cost)+".");try{renderAll();}catch(e){}}}catch(e){}return r;};}
+DEAL72.push(["#modal [data-fly131]",b=>{const n=b.dataset.fly131,S=CUR131,f=S&&n?fly131(n,S):null;if(!f)return null;const c=rec131(n),fee=c&&/HIRE/.test(b.textContent||"")?(c.fee||0):0;let job="";try{const R=rg118(n);job=R?jobOf118(R)||"":"";}catch(e){}
+	return {ic:"✈️",kick:"BRING OVER",title:short22(n),who:"from "+f.city+", "+f.ctry+" to "+f.to,lines:[["The trip",f.cost]].concat(fee?[["Hiring fee",fee]]:[]),pay:f.cost+fee,tiles:[["Lives in",f.city],["The seat",String(S.title||"").replace(/<[^>]+>/g,"")],["Work today",job||"—"]],ok:"BRING OVER"};}]);
+/* a friend's title is no position with us (seen in v130: it made a friend read as "holds a seat already") */
+{const _p=pos40;pos40=function(n){const P=_p.apply(this,arguments);try{if(Array.isArray(P)&&P.some(y=>y&&y.t==="Friend of the family"))return P.filter(y=>!(y&&y.t==="Friend of the family"));}catch(e){}return P;};}
+/* the hover card names a friend */
+{const _h=hcHtml119;hcHtml119=function(n){let h=_h.apply(this,arguments);try{if(n&&friend130(n)&&!/fh131/.test(h))h=h.replace('<div class="k119 y">',`<div class="fh131">🍷 Friend of the family · trust ${bond130(n)}</div><div class="k119 y">`);}catch(e){}return h;};}
+TUTOR["main|The Well first"]="<b>Who takes the seat</b> opens on <b>⛲ The Well</b> for a simple seat: the people looking for work this week, the best for the seat first. <b>How to read a row:</b> name · age and origin · the job today · the fit (a gold bar ★ = the person's own trade, +"+V131.trade+") · the best skills · the loyalty. <b>✈️</b> in the corner means the person lives abroad: the trip costs "+money(V131.fly)+" inside a continent, "+money(V131.sea)+" across an ocean, and you confirm it before it is paid. <b>Tip:</b> a mechanic for a garage or a doctor for a clinic can be asked although they have work of their own. [PROPOSED]";
+/* ===================== end v131 ===================== */
+
+/* =====================================================================================================================
+   v132: THE JOB MAKES THE PERSON (the owner, Session 72: "add like 1000 people with normal jobs all over the world, like
+   300 in CALI and 400 in USA and 300 more over seas, and add 45 more normal jobs"; golden rule 27).
+   1. 45 new normal jobs (TAG118 rows; the group "work" in the BY JOB bar) with the seat each one suits.
+   2. The job makes the skills: JOBSK132 (job → skills), read by a sk32 wrapper — never for the crew, the family, a child,
+      a recruit of The Well (his source's numbers), a hand-written person (the written text) or a rival's rank.
+   3. 1,000 people with a normal job (source "wk"): 300 in California, 400 in the rest of the USA, 300 overseas — derived
+      from the seed (never stored), named after everyone else from their own pages, tied into the town from both sides.
+   4. Los Angeles' thin trades: the first 72 of its 140 take the jobs the city was short of.
+   Numbers [PROPOSED]: V132, JOBSK132, POOL132, CITY132, MIX132.
+   ===================================================================================================================== */
+const V132={jit:[-1,1],age:[21,62],la:72};   /* [PROPOSED] a job skill = its table value −1 … +1; working age; LA's fixed first rows */
+/* ---------- 1. the 45 jobs ---------- */
+const NEWJ132=["bartender|🍸|Bartender|pours and listens — hears what the bar hears|work|work","bouncer|🚪|Bouncer|holds the door of a club — knows who gets in|work|street","courier|📦|Courier|rides parcels through the city all day — the small runs|work|work",
+	"locksmith|🔑|Locksmith|opens any door without a key — heists and safe houses|work|work","paramedic|🚑|Paramedic|keeps the wounded alive on the way — hospital time|care|work","pharmacist|💊|Pharmacist|knows every pill behind the counter — pills and labs|care|lab",
+	"warehouse|🏭|Warehouse hand|loads and counts the pallets — stock and cargo|work|work","waiter|🍽️|Waiter|hears the talk at every table — the fronts|work|work","barber|💈|Barber|hears the street's news first — the fronts|work|work",
+	"farmhand|🌾|Farmhand|works the fields in every season — plantations|work|work","janitor|🧹|Janitor|holds the keys of the building at night — a way in|work|work","fisherman|🎣|Fisherman|knows the coast by night — small boats|work|work",
+	"cabbie|🚕|Taxi driver|drives the city day and night — the runs|work|work","busdriver|🚌|Bus driver|drives the big wheel on a fixed route — the fleet|work|work","delivery|🛵|Delivery rider|knocks on every door in the district — the small runs|work|street",
+	"electrician|💡|Electrician|knows how an alarm is wired — heists|work|work","plumber|🔧|Plumber|has seen the cellar of every building — ways in|work|work","welder|🔥|Welder|cuts steel and closes it again — vaults and hidden rooms|work|work",
+	"blaster|🧨|Demolition worker|knows how much powder moves a wall — explosives|work|work","firefighter|🚒|Firefighter|goes in where others run out — fires and rescues|work|work","veteran|🎖️|Army veteran|served and came home — guards and hard jobs|work|street",
+	"gunsmith|🔩|Gunsmith|repairs and cleans what shoots — the armoury|work|work","itech|🖥️|Computer technician|keeps other people's machines running — records and alarms|work|office","programmer|⌨️|Programmer|writes the code others trust — the books and the screens|work|office",
+	"bookkeeper|📒|Bookkeeper|keeps a small firm's ledger — the fronts' books|work|office","cashier|🧾|Cashier|counts the drawer all day — the fronts' tills|work|work","clerk|🗂️|Office clerk|knows which form goes to which desk — papers|work|office",
+	"salesman|🧳|Salesman|sells anything to anyone — the fronts|work|suit","vendor|🌭|Street vendor|works the same corner in every weather — the street's eyes|work|street","chef|🍳|Kitchen chef|runs a hot kitchen — restaurants|work|work",
+	"baker|🥖|Baker|is at the oven before dawn — bakeries|work|work","butcher|🔪|Butcher|knows a blade and a cold room — butcher shops|work|work","labtech|🔬|Lab technician|measures to the milligram — the labs|care|lab",
+	"vet|🐕|Veterinarian|stitches without questions — a quiet clinic|care|lab","dentist|🦷|Dentist|has a waiting room where people talk — a quiet clinic|care|lab","carer|🧓|Care worker|sits with the old and the sick — every family's story|care|work",
+	"boxer|🥊|Boxing trainer|teaches the neighbourhood to hit — muscle|work|street","coach|🏋️|Gym coach|knows who is strong and who only looks it — muscle|work|street","doorman|🛎️|Doorman|knows every face that belongs in the building — a way in|work|suit",
+	"hotelclerk|🏨|Hotel clerk|knows which guest pays in cash — rooms and names|work|suit","valet|🅿️|Parking valet|holds the keys of other people's cars — the fleet|work|work","towtruck|🚛|Tow-truck driver|has a locked car on the hook in a minute — the fleet|work|work",
+	"forklift|🏗️|Crane and forklift operator|moves a ton like a chair — docks and warehouses|work|work","deckhand|⚓|Deckhand|works the boats that come in after dark — sea routes|work|work","baggage|🛄|Baggage handler|knows which bags only pass by — airports|work|work"];
+const NEWID132=[];
+NEWJ132.forEach(s=>{const [id,ic,n,what,grp,face]=s.split("|");NEWID132.push(id);if(TBY118[id])return;const t={id,ic,n,what,grp,face};TAG118.push(t);TBY118[id]=t;});
+if(!GRP125.some(g=>g[0]==="work"))GRP125.push(["work","👷","Everyday work"]);
+HOOK118.work=["{He} works for a wage and has begun to count what the wage does not cover.","{He} sees who comes and goes all day, and nobody ever asks what {he} saw.","{He} has a cousin who wants work and does not ask what kind."];
+/* which seat a job suits (v131's exception: an ordinary job that matches the seat can be asked) */
+{const M={corner:["vendor"],dealer:["vendor","salesman","bartender"],hustler:["salesman","bartender"],runner:["courier","delivery","cabbie","baggage"],driver:["cabbie","busdriver","valet","towtruck","courier","paramedic"],
+	trucker:["busdriver","towtruck","forklift"],captain:["fisherman","deckhand"],bagger:["warehouse","cashier","pharmacist","baggage"],cook:["labtech","pharmacist"],presser:["labtech","pharmacist"],
+	guard:["bouncer","veteran","doorman"],enforcer:["bouncer","boxer","coach","butcher","veteran"],harvester:["farmhand","warehouse","forklift"],manager:["bookkeeper","clerk","bartender"],analyst:["itech","programmer","bookkeeper"],
+	lookout:["janitor","doorman","barber","waiter","valet","vendor","delivery","hotelclerk"],scout:["locksmith","janitor","electrician","cabbie"],front:["bartender","waiter","barber","baker","chef","hotelclerk","salesman","cashier"]};
+	Object.keys(M).forEach(k=>{const L=MATCH131[k]||(MATCH131[k]=[]);M[k].forEach(t=>{if(!L.includes(t))L.push(t);});});
+	[["clinic",["paramedic","pharmacist","vet","dentist","carer"]],["garage",["towtruck","valet"]],["restaurant",["bartender","waiter","chef","baker","butcher","bouncer"]],["lab",["labtech","pharmacist"]],["dock",["deckhand","fisherman","forklift"]],["airfield",["baggage"]]]
+		.forEach(([w,ts])=>{const row=BLD131.find(([re])=>re.test(w));if(row)ts.forEach(t=>{if(!row[1].includes(t))row[1].push(t);});});}
+
+/* ---------- 2. the job makes the skills ---------- */
+const JOBSK132={dealer:{cha:6,neg:6},muscle:{str:7,mel:6,itm:6},shooter:{sho:7,snk:5},driver:{drv:7},smuggler:{drv:6,snk:6},fence:{neg:6},hacker:{hak:8},cracker:{loc:8,exp:5},cook:{chm:7},cleaner:{snk:6,chm:5},gangster:{mel:5,sho:5,itm:5},bookie:{neg:6,cha:5},armsdealer:{neg:6,sho:5},
+	cop:{sho:6,itm:5,drv:5},detective:{itm:6,snk:5},fed:{sho:6,hak:5},prosecutor:{neg:7,cha:6},judge:{neg:7},lawyer:{neg:7,cha:6},guard:{itm:6,mel:5},customs:{itm:5},pi:{snk:7,loc:5},politician:{cha:7,neg:7},aide:{cha:6},union:{itm:6,neg:6},
+	banker:{neg:7},accountant:{neg:6,hak:5},notary:{neg:6},broker:{neg:7,cha:5},casino:{itm:6,neg:6},investor:{neg:6},mechanic:{drv:6,loc:5},cardealer:{cha:6,drv:5},agent:{cha:6,neg:6},builder:{str:6,exp:5},dock:{str:7},trucker:{drv:7,str:5},pilot:{drv:8},captain:{drv:7},
+	barowner:{cha:6,neg:5},shop:{neg:6},landlord:{neg:5},taxi:{drv:6},doctor:{med:8},nurse:{med:7},chemist:{chm:8},priest:{cha:6},teacher:{cha:5},journalist:{cha:6,snk:5},photographer:{snk:6},charmer:{cha:8},celebrity:{cha:7},athlete:{str:7},artdealer:{neg:6},
+	security:{sho:6,itm:5},bankmgr:{neg:6},jeweller:{loc:6},armoured:{drv:6,sho:6},soldier:{sho:5,itm:5},
+	bartender:{cha:6,neg:4},bouncer:{str:7,mel:6,itm:6},courier:{drv:6,snk:5},locksmith:{loc:8},paramedic:{med:7,drv:5},pharmacist:{chm:6,med:5},warehouse:{str:6},waiter:{cha:5,snk:4},barber:{cha:6},farmhand:{str:6},janitor:{snk:5,loc:4},fisherman:{str:5,drv:4},
+	cabbie:{drv:7},busdriver:{drv:6},delivery:{drv:5,snk:5},electrician:{loc:5,hak:4},plumber:{str:5,loc:4},welder:{str:5,exp:5},blaster:{exp:8,str:5},firefighter:{str:7,med:4,exp:4},veteran:{sho:7,str:6,med:4},gunsmith:{sho:6,loc:4},itech:{hak:7},programmer:{hak:8},
+	bookkeeper:{neg:6,hak:4},cashier:{neg:4,cha:4},clerk:{neg:4},salesman:{cha:7,neg:6},vendor:{cha:5,snk:5},butcher:{mel:6,str:5},labtech:{chm:7},vet:{med:7},dentist:{med:6},carer:{med:5,cha:4},boxer:{mel:8,str:7},coach:{str:7,mel:5},doorman:{cha:5,itm:4},
+	hotelclerk:{cha:5,neg:4},valet:{drv:6,snk:4},towtruck:{drv:6,loc:5},forklift:{drv:5,str:5},deckhand:{str:6,drv:4},baggage:{str:5,snk:5}};
+	/* no skill of the thirteen fits, on purpose: forger, recruit, curator, dispatcher, family, chef, baker */
+const SKC132=new Map(),NOSK132={pool:1,tree:1,riv:1,fam:1,crew:1,con:1,new32:1,pre:1,cous:1};   /* their numbers come from their own text, source or rank */
+function jobSk132(n){try{if(!n||!G||BUILD118||G.crew.includes(n)||(G.fam22&&G.fam22.p[n])||CREWSTATS[n])return null;const x=rg118(n);if(!x||x.minor||NOSK132[x.src])return null;return JOBSK132[x.tag]?x.tag:null;}catch(e){return null;}}
+{const _s=sk32;sk32=function(n){const b=_s.apply(this,arguments);try{const t=b&&jobSk132(n);if(!t)return b;const c=SKC132.get(n);if(c&&c.b===b&&c.t===t)return c.o;
+	const r=rng("sk132|"+n),J=JOBSK132[t],o=Object.assign({},b);Object.keys(J).forEach(k=>{const v=clamp(J[k]+V132.jit[0]+Math.floor(r()*(V132.jit[1]-V132.jit[0]+1)),1,10);if(v>o[k])o[k]=v;});
+	if(SKC132.size>6000)SKC132.clear();SKC132.set(n,{b,t,o});return o;}catch(e){return b;}};}
+
+/* ---------- 3. the 1,000 ---------- */
+/* a page of names of its own: surnames that stand nowhere else in the file (checked), so nobody can ever take an older name */
+const LATE132={white:{e:"white",m:"Dale Curtis Wayne Russell Glenn Travis Clint Brett Garrett Wade Cody Dustin Mitch Randall".split(" "),f:"Sharon Brenda Cheryl Tammy Kelly Heather Amber Crystal Shelby Kayla Paige Tara Lori Becky".split(" "),
+		l:"Bexley Carmody Hathaway Oakley Sheffield Vandermeer Zeller Blackwood Covington Fenwick Kingsley Merriweather Cromwell Stokely Hensley Colbert Farnsworth Guthrie Hendricks Nordstrom Purcell Stratton Thornbury Vickery Wexler Halvorsen Lindgren Haverford Lundgren Maddox Northrup Oswalt Pickering Schofield Upchurch Varner Westbrook".split(" ")},
+	latino:{e:"latino",m:"Arturo Gilberto Rogelio Fidel Abel Isidro Noé Leonel Ramiro Efraín Humberto Adán Octavio Baltazar".split(" "),f:"Yolanda Graciela Leticia Maricela Rocío Araceli Blanca Dolores Esperanza Lourdes Marisol Noemí Perla Xiomara".split(" "),
+		l:"Aguirre Cabrales Guardado Nevárez Olivares Palomino Saldaña Arredondo Barajas Magaña Naranjo Avalos Briseño Dueñas Enríquez Gastélum Meléndez Alcántar Bañuelos Cázares Delgadillo Iñiguez Monárrez Quiroz Rábago Terrazas Vizcarra Armenta Coronel Murillo Noriega Osuna Rubio Salcido Bojórquez Arvizu Gaxiola Peñuelas Urquídez Yépiz Ruelas Carrasco Barraza Cuevas Gurrola Lerma Mancillas Olague Preciado".split(" ")},
+	black:{e:"black",m:"Darnell Tyrone Marquis DeShawn Jamal Terrence Malik Reggie Lamar Andre Cedric Darius Kendall Rashad".split(" "),f:"Latoya Keisha Tamika Shanice Ebony Monique Aaliyah Imani Jasmine Nia Tasha Denise Patrice Renee".split(" "),
+		l:"Bellamy Caldwell Chatman Ellerbe Lattimore Mayweather Neely Odom Rucker Singletary Witherspoon Youngblood Easley Funderburk Gadsden Jernigan Ledbetter McCray Pinkney Ravenell Batiste Cheatham Durden Fauntleroy Goolsby Lockett Mobley Peebles Roundtree Stovall Thigpen".split(" ")},
+	asian:{e:"asian",m:"Minh Tuan Duc Jin Sung Hyun Wei Jun Kenji Hiro Danilo Rey Vinh Bao".split(" "),f:"Linh Mai Thuy Hana Eun Soo Mei Ying Yuki Aiko Marites Liza Joy Trang".split(" "),
+		l:"Ahn Bae Ryu Noh Chua Magsaysay Salonga Zhou Guo Luo Deng Feng Jiang Tsai Hsu Kuo Liang Thach Doan Nghiem Paek Gwak Maeng Sunwoo Jeon Lacson Catacutan Sumulong Ocampos Shimabukuro Kaneshiro Higa Oshiro Miyashiro Taira Arakaki".split(" ")},
+	ital:{e:"ital",m:"Carmine Rocco Dominic Gino Aldo Nunzio Vito Enzo Santo Pasquale Dario Fausto Italo Renato".split(" "),f:"Carmela Concetta Filomena Graziella Loredana Marisa Ornella Pina Rosalba Silvana Tina Assunta Donatella Ivana".split(" "),
+		l:"Abruzzese Bellomo Cangelosi Iannucci Mancuso Orlandi Pellegrino Scarpelli Tedesco Buccieri Castiglione Guarino Mastroianni Notaro Vaccaro Zingaro Bonadonna Cusimano Dimaggio Falcone Gambardella Imbriani Lucchese Maniscalco Nicolosi Ruggiero Scalise Zuccarello Amoruso Giacalone Provenzano".split(" ")},
+	slav:{e:"slav",m:"Armen Tigran Vahan Aram Oleg Yuri Bogdan Taras Pavel Marek Tomasz Andrzej Levon Garik".split(" "),f:"Anahit Lusine Narine Gayane Oksana Larysa Halyna Irina Agnieszka Dorota Katarzyna Siranush Zoya Ludmila".split(" "),
+		l:"Abramyan Bagdasarian Chakmakian Davtyan Gevorgyan Manukyan Nazarian Ohanian Vartanian Zakarian Bondarenko Chernenko Dovzhenko Gritsenko Kovalchuk Lysenko Melnyk Oliynyk Panchenko Rudenko Savchenko Tkachenko Belinsky Jankowski Pawlak Sikorski Simonyan Tumanyan Hovhannisyan Kocharyan Baghdasaryan Shevchuk Marchenko Polishchuk Wojcik Kaczmarek Mazur".split(" ")}};
+const MIX132={ca:[["latino",.38],["white",.28],["asian",.16],["black",.08],["slav",.06],["ital",.04]],us:[["white",.38],["black",.22],["latino",.22],["asian",.08],["ital",.06],["slav",.04]]};
+/* how many in which city — written out and never worked out from the list of cities: a city opened later brings its own people (golden rule 25) and moves none of these */
+const CITY132={"Los Angeles":140,"San Diego":45,"San Jose":28,"San Francisco":28,"Santa Ana (Orange County)":22,"San Bernardino":19,"Fresno":18,
+	"New York City":60,"Chicago":36,"Miami":34,"Houston":30,"Detroit":30,"Philadelphia":26,"Dallas":26,"Phoenix":24,"Las Vegas":24,"Atlanta":24,"San Antonio":20,"Austin":18,"El Paso":16,"Cleveland":16,"Charlotte":16,
+	"Tijuana":7,"Mexico City":7,"Guadalajara":7,"Monterrey":7,"Medellín":7,"Bogotá":7,"Cali":7,"Rio de Janeiro":7,"São Paulo":7,"Naples":7,"Palermo":7,"Milan":7,"Hong Kong":7,"Guangzhou":7,"Shanghai":7,"Lagos":7,"Cape Town":7,"Johannesburg":7,"Sydney":7,"Melbourne":7,"Auckland":7,
+	"Toronto":7,"Montreal":7,"Vancouver":7,"Lima":7,"Buenos Aires":7,"Rosario":7,"London":7,"Liverpool":7,"Madrid":7,"Barcelona":7,"Amsterdam":7,"Rotterdam":7,"Moscow":7,"Saint Petersburg":7,"Casablanca":7,"Tangier":7,"Tokyo":7,"Osaka":7,"Bangkok":7,"Pattaya":6,"Dubai":7,"Abu Dhabi":7};
+/* the jobs of the 1,000 and their weight; the first rows of two cities are fixed: LA takes what it was short of, New York City carries every new job once */
+const POOL132=NEWID132.map(id=>[id,{blaster:1,gunsmith:1,dentist:1,vet:1,boxer:1,coach:1,veteran:2,programmer:2,firefighter:2,fisherman:2,farmhand:2,deckhand:2}[id]||3]).concat([["mechanic",3],["trucker",3],["pilot",1],["captain",1],["dock",2],["builder",3],["taxi",1],["shop",2],["barowner",1],["nurse",3],["doctor",2],["chemist",1],["teacher",2],["accountant",2],["security",2],["journalist",1],["photographer",1],["agent",1],["cardealer",1],["landlord",1]]).filter(([t])=>TBY118[t]);
+const POOLW132=POOL132.reduce((a,x)=>a+x[1],0);
+const FIX132={"Los Angeles":Array.from({length:V132.la},(_,i)=>["trucker","pilot","mechanic","doctor","nurse","itech","programmer","paramedic","locksmith","cabbie","courier","janitor"][i%12]),"New York City":NEWID132.slice()};
+function name132(r,used,reg){const u=r();let a=0,M=MIX132[reg]||MIX132.us,k=M[M.length-1][0];for(const [x,w] of M){a+=w;if(u<a){k=x;break;}}const P=LATE132[k],g=r()<.5?"m":"f";let n="";for(let t=0;t<80;t++){n=pick(r,P[g])+" "+pick(r,P.l);if(!used.has(n))break;}used.add(n);return {n,g,e:P.e};}
+let F132=null,RD132=0;
+function fill132(){const sd=G&&G.seed;if(F132&&F132.s===sd)return F132;const none={s:sd,ok:0,list:[],byCity:new Map()};
+	if(!G||fill132.busy||fill128.busy||fill118.busy||BUILD118||(typeof trees118b==="function"&&trees118b.busy))return none;fill132.busy=1;
+	try{const F=fill128();if(!F||!F.ok)return none;const R0=reg118();if(!R0)return none;const used=new Set(),a=n=>{if(n)used.add(n);};
+		/* every name the seed fixes (not the crew, the pool or newcomers: those change, and a name must not) */
+		R0.rows.forEach(x=>{if(x.src!=="crew"&&x.src!=="pool"&&x.src!=="nc"&&x.src!=="wk")a(x.n);});[F.stay,F.pro,F.sp,F.law].forEach(L=>(L||[]).forEach(p=>a(p.n)));
+		try{const T=trees118b();if(!T)return none;Object.values(T.o).forEach(B=>{for(let k=0;k<B.base;k++){const P=pers118b(B,k);if(P&&P.n)a(P.n);}});}catch(e){}
+		try{nb118().forEach(a);}catch(e){}W2.bribes.forEach(b=>a(b.n));try{W.people.forEach(p=>a(p.name));CONTACTS.forEach(c=>a(c[0]));PRE25.forEach(p=>a(p.n));Object.keys(NEW32||{}).forEach(a);}catch(e){}
+		const C9=cities90(),O={s:sd,ok:1,list:[],byCity:new Map(),an:null};
+		Object.keys(CITY132).forEach(city=>{const C=C9.get(city);if(!C)return;const us=C.ctry===USA23,reg=us&&(C.prov==="California"||reg107(city)==="California")?"ca":"us",L=[],fx=FIX132[city]||[];
+			for(let i=0;i<CITY132[city];i++){const r=rng(sd+"|wk132|"+city+"|"+i),o=us?name132(r,used,reg):late129(r,null,used,C.ctry);let w=r()*POOLW132,tag=POOL132[POOL132.length-1][0];for(const [t,x] of POOL132){w-=x;if(w<0){tag=t;break;}}
+				if(fx[i]&&TBY118[fx[i]])tag=fx[i];const unit=pick(r,C.units&&C.units.length?C.units:[""]);let street="";try{street=pick(r,streets91(unit))||"";}catch(e){}
+				const p={id:"wk132_"+slug90(city)+"_"+i,n:o.n,g:o.g,e:o.e||"",age:V132.age[0]+Math.floor(r()*(V132.age[1]-V132.age[0]+1)),city,unit,street,tag,reg:us?reg:"ab",x132:1};L.push(p);O.list.push(p);}
+			O.byCity.set(city,L);});
+		return F132=O;}catch(e){console.warn("v132 fill",e);return none;}finally{fill132.busy=0;}}
+/* a tie into the town, seen from both sides: the next one of the 1,000 in the same city (a ring), and one of the town's job-seekers who stay (each of them once) */
+function anchors132(R,F){if(F.an)return F.an;const A=new Map(),add=(a,b,k)=>{let T=A.get(a);if(!T)A.set(a,T=[]);if(!T.some(t=>t[0]===b))T.push([b,k]);};let F8=null;try{F8=fill128();}catch(e){}
+	F.byCity.forEach((L,city)=>{const n=L.length;if(n>1)for(let i=0;i<(n===2?1:n);i++){const a=L[i].n,b=L[(i+1)%n].n;add(a,b,"friend");add(b,a,"friend");}
+		const S=((F8&&F8.byCity&&F8.byCity.get(city))||[]).filter(s=>!s.rot),m=Math.min(S.length,n),st=m?Math.max(1,Math.floor(n/m)):1;for(let j=0;j<m;j++){const a=L[(j*st)%n].n,b=S[j].n;add(a,b,"friend");add(b,a,"friend");}});
+	return F.an=A;}
+SRC118.add("wk");PKSRC125.add("wk");/* the picker's BY JOB lists them like the locals; job130 / match131 still decide who may sit */
+function regAdd132(R){const F=fill132();if(!F.ok)return;R.k132=1;const C9=cities90();
+	F.list.forEach(s=>{if(R.ix.has(s.n))return;const C=C9.get(s.city)||{},row={n:s.n,src:"wk",tag:s.tag,city:s.city,unit:s.unit,street:s.street,g:s.g,e:s.e,age:s.age,id:s.id,ref:s,ctry:C.ctry};
+		R.rows.push(row);R.ix.set(s.n,row);let L=R.byTag.get(row.tag);if(!L)R.byTag.set(row.tag,L=[]);L.push(row);});
+	try{Object.keys((G.v46&&G.v46.dead)||{}).forEach(n=>{const x=R.ix.get(n);if(x&&x.src==="wk")x.out="dead";});}catch(e){}
+	R.an132=anchors132(R,F);}
+/* the outermost Registry wrapper: the 1,000 come after everyone else, and never from an inner call of another fill */
+{const _r=reg118;reg118=function(){if(RD132)return _r.apply(this,arguments);RD132++;try{const R=_r.apply(this,arguments);
+	try{if(R&&!R.k132&&R.k128&&!BUILD118&&!fill132.busy&&!fill128.busy&&!fill118.busy)regAdd132(R);}catch(e){console.warn("v132 registry",e);}return R;}finally{RD132--;}};}
+{const _p=pkey118;pkey118=function(x){if(x&&x.src==="wk")return "";return _p.apply(this,arguments);};}
+{const _w=wkey118;wkey118=function(x){if(x&&x.src==="wk")return "w:t:"+x.tag+"|"+x.city+":x132";return _w.apply(this,arguments);};}
+{const _t=ties118;ties118=function(n){const L=_t.apply(this,arguments);try{const R=RG118;if(!R||!L||L.x132||BUILD118||!R.an132)return L;L.x132=1;
+	(R.an132.get(n)||[]).forEach(([x,k])=>{const r=R.ix.get(x);if(r&&!r.minor&&(r.src==="wk"||r.src==="stay")&&!L.some(t=>t.x===x))L.push(tie125(n,x,k,"an128",0,EVG118));});}catch(e){}return L;};}
+{const _j=jobOf118;jobOf118=function(x){if(x&&x.src==="wk"){const T=TBY118[x.tag]||TBY118.recruit;return T.n;}return _j.apply(this,arguments);};}
+{const _r=role75;role75=function(n){try{if(!BUILD118){const R=rg118(n);if(R&&R.src==="wk"){const T=TBY118[R.tag];if(T&&T.face)return T.face;}}}catch(e){}return _r.apply(this,arguments);};}
+/* six sentences for a person with a normal job */
+const KNOW132={bartender:"knows what every regular drinks and what each one owes",bouncer:"can tell at the door who will be trouble by midnight",courier:"knows every shortcut and every loading dock in the city",locksmith:"has not met a door that stayed shut for long",
+	paramedic:"has kept people breathing in the back of a moving van",pharmacist:"knows what every pill does and what it costs behind the counter",warehouse:"knows what comes in on which pallet and who signs for it",waiter:"hears the talk at every table and repeats none of it",
+	barber:"hears the news of the street before the papers do",farmhand:"knows a field's worth by the look of its soil",janitor:"holds the keys to rooms the owners have forgotten",fisherman:"knows the coast by night as well as by day",cabbie:"knows who goes where after dark, and who pays cash",
+	busdriver:"runs the same route so well that people set their watches by it",delivery:"knows which doors open and which ones only look back",electrician:"knows how an alarm is wired and where its power comes from",plumber:"has seen the cellar of half the buildings on the block",
+	welder:"can cut a steel door or close one for good",blaster:"knows how much powder moves a wall and how much only cracks it",firefighter:"has carried people down stairs that were no longer there",veteran:"|{He} served two tours in the army and still sits with {his} back to the wall.",
+	gunsmith:"can tell a pistol's history from the wear on its slide",itech:"keeps other people's machines running and sees what is on them",programmer:"writes the code that other people trust without reading",bookkeeper:"knows which numbers in a ledger are true and which are polite",
+	cashier:"counts a drawer faster than most people count their change",clerk:"knows which form goes to which desk, and whose desk is slow",salesman:"can sell a second car to a customer who came in for a tyre",vendor:"works the same corner in every weather and sees who passes",
+	chef:"runs a hot kitchen where nobody raises a voice twice",baker:"is at the oven while the rest of the street is asleep",butcher:"knows a carcass the way a tailor knows cloth",labtech:"measures to the milligram and writes everything down",vet:"stitches what bites and has learned not to ask how it happened",
+	dentist:"has a waiting room where people talk more than they should",carer:"sits with the old and the sick, and hears a family's whole story",boxer:"has taught half the neighbourhood's sons to keep their hands up",coach:"knows who trains to be strong and who trains to be seen",
+	doorman:"knows every face that belongs in the building and every one that does not",hotelclerk:"knows which guest pays in cash and which name is not the real one",valet:"has held the keys of cars worth more than the street {he} grew up on",towtruck:"can have a locked car on the hook in under a minute",
+	forklift:"moves a ton as gently as other people move a chair",deckhand:"has worked boats that come in after dark without lights",baggage:"knows which bags are checked and which ones only pass by",mechanic:"can hear what is wrong with an engine before the bonnet is open",
+	trucker:"has driven every interstate and knows where the scales are",pilot:"has landed on strips that are on no chart",captain:"knows which harbours ask questions and which do not",dock:"knows what is in a container by how the crane takes it",builder:"knows where a wall is hollow and why",
+	taxi:"knows which car went where, and when",shop:"knows what the street buys when money is short",barowner:"keeps a back room and never asks who is in it",nurse:"has worked more night shifts than {he} can count",doctor:"has stitched wounds at three in the morning and asked no questions",
+	chemist:"knows what two harmless things become when they meet",teacher:"knows every family on the street by its children",accountant:"can make a bad year look like a careful one",security:"knows when the doors open and who holds the second key",journalist:"knows more than {his} paper prints",
+	photographer:"has pictures nobody has asked for yet",agent:"knows which houses stand empty and who would rent them quietly",cardealer:"can put clean papers on a car before lunch",landlord:"knows who pays late and who pays in cash"},
+	DAY132=["{He} is up before the street and home before the late news.","{He} pays {his} rent on the first and owes nobody on the block.","{He} has two children at school and a second job on Saturdays.","{He} sends money to a mother who believes the work pays better than it does.",
+		"{He} has not missed a shift in three years, and nobody has thanked {him} for it.","{He} knows every face on {his} street and is known by all of them.","{He} eats at the same counter every Friday and tips more than {he} should.","{He} keeps a clean record and a short temper, in that order."],
+	MIND132=["{He} has never taken money {he} could not explain, and has begun to wonder what that bought {him}.","{He} would listen to an offer, if it came from somebody who keeps a promise.","{He} wants nothing to do with our kind of work, and says so politely.",
+		"{He} has done one favour for the wrong people already and was paid well for it.","{He} thinks the people in good suits and the people on the corner run the same business.","{He} would never steal, but {he} has stopped asking where a customer's money comes from.",
+		"{He} has a debt that honest work will not clear before {he} is old.","{He} has seen what happens to people who talk, and has decided to see nothing."],
+	WANT132=["{He} wants a place of {his} own one day, with {his} name over the door.","{He} wants the children to finish school without owing anyone.","{He} wants one year without a bill {he} cannot pay.","{He} wants to be asked, for once, what {he} thinks.","{He} wants a quieter street to grow old on.","{He} wants enough put by to say no to a boss."];
+function bg132(x){const T=TBY118[x.tag]||TBY118.recruit,fe=x.g==="f",r=rng(G.seed+"|bg132|"+x.n),P=s=>s.replace(/\{He\}/g,fe?"She":"He").replace(/\{he\}/g,fe?"she":"he").replace(/\{his\}/g,fe?"her":"his").replace(/\{him\}/g,fe?"her":"him");
+	const an=((RG118&&RG118.an132&&RG118.an132.get(x.n))||[])[0],yrs=Math.max(1,Math.min((x.age||30)-18,2+Math.floor(r()*14))),job=/^[A-Z]{2}/.test(T.n)?T.n:T.n.toLowerCase(),art=/^[aeiou]/i.test(job)&&!/^(uni|use|eu)/i.test(job)?"an":"a",K=KNOW132[x.tag]||"knows the work better than the people who pay for it";
+	return [`${x.n} lives on ${x.street||"a quiet street"} in ${place118({unit:x.unit,city:x.city})}.`,
+		K[0]==="|"?P(K.slice(1)):P(`{He} has worked as ${art} ${job} for ${yrs===1?"a year":yrs+" years"}, and ${K}.`),
+		P(pick(r,DAY132)),
+		an?P(`${short22(an[0])} is an old friend who would say a word for {him} if somebody asked.`):P(`{He} keeps to {his} own people in ${x.city}.`),
+		P(pick(r,MIND132)),P(pick(r,WANT132))].join(" ");}
+{const _b=bg76;bg76=function(n){try{if(!BUILD118){const R=rg118(n);if(R&&R.src==="wk")return bg132(R);}}catch(e){}return _b.apply(this,arguments);};}
+/* the Rolodex: 109 jobs no longer fit side by side — the groups are a row of buttons and one group shows at a time (in the page's HTML, so the first fit already sees it) */
+{const _p=rolPage125,_b=rolBind125;
+rolPage125=function(){let h=_p.apply(this,arguments);try{const U=uiR125(),GS=GRP125.filter(([g])=>TAG118.some(t=>t.grp===g)),parts=h.split('<div class="rgp125">');if(parts.length!==GS.length+1)return h;
+	const cur=GS.some(([g])=>g===U.g132)?U.g132:((TBY118[U.t]||{}).grp&&GS.some(([g])=>g===TBY118[U.t].grp)?TBY118[U.t].grp:GS[0][0]);
+	const bar=GS.map(([g,ic,l],i)=>{const gap=/class="rb125 [^"]*gap"/.test(parts[i+1]),n=TAG118.filter(t=>t.grp===g).length;return `<button class="btn62 rgb132 ${g===cur?"on":""} ${gap?"gap":""}" data-rg132="${g}" data-tip="${esc(l)}: ${n} jobs${gap?" — in red: a job where we know nobody":""}">${ic} ${esc(l)} <em>${n}</em></button>`;}).join("");
+	h=parts[0]+GS.map(([g],i)=>`<div class="rgp125" data-g132="${g}"${g===cur?"":" hidden"}>`+parts[i+1]).join("");
+	return h.replace('<div class="rg125">',`<div class="rg125 one132"><div class="rgs132">${bar}</div>`);}catch(e){return h;}};
+rolBind125=function(){_b.apply(this,arguments);try{const v=$("#v-crew");if(v)v.querySelectorAll("[data-rg132]").forEach(b=>b.onclick=()=>{const U=uiR125();U.g132=b.dataset.rg132;const f=TAG118.find(t=>t.grp===U.g132);if(f&&(TBY118[U.t]||{}).grp!==U.g132)U.t=f.id;renderPage("crew");});}catch(e){}};
+extPage26("crew","Rolodex",rolPage125,rolBind125);}
+TUTOR["main|The job makes the person"]="<b>A job gives its skills.</b> A nurse knows Medicine, a mechanic Driving and Lockpicking, a programmer Hacking: every job on a person's profile raises the skills it would really teach (its level, one up or down [PROPOSED]). A few jobs teach none of the thirteen skills — a baker, a curator — and say so. <b>Not changed by a job:</b> our own crew and the family (their numbers are theirs), a recruit of The Well (his source's numbers) and a rival's rank. <b>Everyday work:</b> 45 more jobs stand in the BY JOB bar under 👷 — bartenders, couriers, locksmiths, paramedics, programmers. <b>1,000 more people</b> hold a normal job: 300 in California, 400 in the rest of the USA, 300 overseas [PROPOSED]. A person with work of their own takes a seat only when the job matches it (a paramedic for a clinic, a tow-truck driver for a garage).";
+/* ===================== end v132 ===================== */
+/* ===================== v133: The Well reads the world (the owner, Session 73; golden rules 20, 26, 27) =====================
+   People with a normal job who want to go into crime stand in The Well for the seats their trade and their skills suit;
+   a floor a job (50, 100 for dealer / lookout / driver / scout), filled from other cities where a city is short (✈️ and the price only from abroad, v131);
+   a recruit is offered for what he fits best; every source has a signature skill; counts a job, an alert, "why he fits".
+   Nothing new is stored but `r133` on a pool recruit whose jobs were read again, and the job in v125's `was` on a hire. */
+const V133={share:.12,age:[18,55],top:3,good:60,own:10,show:20,cards:18,floor:50,big:100,sig:[-1,1],st:[1.9,1.7,2,1.8,.15]};/* [PROPOSED] */
+const FLOOR133={dealer:V133.big,lookout:V133.big,driver:V133.big,scout:V133.big};
+function floor133(role){return FLOOR133[role]||V133.floor;}
+/* every source has a signature (raise only; `_or` = one of two, the name decides) [PROPOSED] */
+const SIG133={street:{cha:5,snk:5},prison:{itm:6,mel:6},italy:{itm:6,neg:5},dom:{drv:6,snk:5},vets:{sho:7,_or:["med","exp",6]},defect:{itm:5,snk:5},chem:{chm:8},farm:{str:6},biker:{drv:7,mel:5},church:{neg:6,cha:6},
+	halfway:{loc:5,snk:5},excop:{sho:6,itm:6},hacker:{hak:8,neg:5},smuggle:{drv:7,snk:6},poach:{sho:6,itm:5},family:{neg:5,cha:5},f13c:{cha:5,snk:5},adri:{itm:6,sho:5},butch:{mel:6,str:6},club:{itm:6,cha:5},undoc:{str:5,snk:5},lent:{sho:5,itm:5}};
+/* dealer, lookout, driver and scout join the sources (a source's own seats count a little more than a stranger's) */
+const SRCX133={street:["dealer","lookout"],halfway:["lookout","dealer"],f13c:["dealer","lookout","scout"],dom:["driver"],biker:["driver"],smuggle:["driver","scout"],club:["dealer","lookout"],excop:["scout","lookout"],vets:["scout","driver"],prison:["lookout"],defect:["scout","dealer"],poach:["scout"],adri:["driver"],italy:["driver"],undoc:["lookout"],butch:["driver"],church:["dealer"],hacker:["scout"],farm:["driver"]};
+const ES133={wk:1,stay:1,wf:1,nc:1,loc:1};
+/* an ordinary adult of the world: a normal job, no office, no rank above the street */
+function ord133(x){return !!x&&!!ES133[x.src]&&!x.minor&&!(x.src==="loc"&&x.ref&&x.ref.rk&&x.ref.rk!=="street");}
+/* a seat by name: [icon, name, what it does] (four everyday seats carry icon and name in one string) */
+const WHAT133={dealer:"Sells for a street crew",lookout:"Watches the street for a crew",driver:"Drives for a job crew",scout:"Finds the next place and the way in"};
+function rl133(r){const R=ROLES[r]||[];if(R[1])return [R[0],R[1],R[2]||WHAT133[r]||""];const t=String(R[0]||r),i=t.indexOf(" ");return i>0?[t.slice(0,i),t.slice(i+1),WHAT133[r]||""]:["🪑",t,WHAT133[r]||""];}
+function skn133(k){const S=SK32.find(z=>z[0]===k);return S?S[2]:k;}
+let POOL133={k:"",m:new Map()},LAST133=null;
+/* the recruit who is not hired yet, by name: the pool, the week's list, The List */
+function pool133(n){const P=G.pool22&&G.pool22.list,Ls=G.v99&&G.v99.ls,k=(G.seed||"")+"|"+Object.keys(G.hired||{}).length+"|"+((P&&P.length)||0)+"|"+((Ls&&Ls.length)||0)+"|"+((LAST133&&LAST133.length)||0)+"|"+Math.floor((G.t||0)/7);
+	if(POOL133.k!==k){const m=new Map();[P,LAST133,Ls].forEach(A=>(A||[]).forEach(c=>{if(c&&c.n&&c.st&&!m.has(c.n))m.set(c.n,c);}));POOL133={k,m};}return POOL133.m.get(n)||null;}
+const ST133=new Map(),SKC133=new Map();let IN133=0;
+/* the four numbers of a card (fight, stealth, driving, talk) from the thirteen skills */
+function st133(o){const a=(...k)=>k.reduce((s,q)=>s+(o[q]||1),0)/k.length,D=V133.st,q=(v,d)=>clamp(Math.round(v/d-D[4]),1,5);return [q(a("str","mel","sho"),D[0]),q(a("snk","loc"),D[1]),q(o.drv||1,D[2]),q(a("cha","neg"),D[3])];}
+function sig133(n,b,src){const S=SIG133[src];if(!S||!b)return b;const c=SKC133.get(n);if(c&&c.b===b&&c.s===src)return c.o;const r=rng("sig133|"+n),o=Object.assign({},b),J=V133.sig,v=x=>clamp(x+J[0]+Math.floor(r()*(J[1]-J[0]+1)),1,10);
+	Object.keys(S).forEach(k=>{if(k==="_or")return;const x=v(S[k]);if((o[k]||0)<x)o[k]=x;});if(S._or){const k=S._or[r()<.5?0:1],x=v(S._or[2]);if((o[k]||0)<x)o[k]=x;}SKC133.set(n,{b,s:src,o});return o;}
+/* the skills of someone who stands in The Well are the skills he has once hired: his card's four numbers, his source's signature, his job
+   (the base is asked "as if hired": the record exists only for the length of the call) */
+{const _s=sk32;sk32=function(n){if(IN133||!n||!G||BUILD118)return _s.apply(this,arguments);
+	try{if(ST133.s!==G.seed){ST133.clear();SKC133.clear();ST133.s=G.seed;}const RC=(G.recruits||{})[n];
+		if(G.crew.includes(n)){const b=_s.apply(this,arguments);return RC&&SIG133[RC.src]&&!((G.v125||{}).was||{})[n]?sig133(n,b,RC.src):b;}/* `CREWSTATS` holds every hired hand too: the recruit's record decides */
+		if(RC||(G.fam22&&G.fam22.p[n])||CREWSTATS[n])return _s.apply(this,arguments);
+		const c=pool133(n);let st=null,src="";
+		if(c){st=c.st;src=c.src;}else{const x=rg118(n);if(!ord133(x))return _s.apply(this,arguments);st=ST133.get(n);if(!st){st=st133(_s.apply(this,arguments));ST133.set(n,st);}}
+		let b;IN133=1;G.recruits=G.recruits||{};G.recruits[n]={st:st.slice(0,4),src:src||"street",x133:1};
+		try{b=_s.apply(this,arguments);}finally{delete G.recruits[n];IN133=0;}
+		return src?sig133(n,b,src):b;
+	}catch(e){IN133=0;try{if(G.recruits&&G.recruits[n]&&G.recruits[n].x133)delete G.recruits[n];}catch(e2){}return _s.apply(this,arguments);}};}
+/* a hire from the world keeps what his job taught him (v132 read the Registry, which now says "crew") */
+{const _j=jobSk132;jobSk132=function(n){const t=_j.apply(this,arguments);if(t||!n||!G)return t;try{if(G.crew.includes(n)&&(G.recruits||{})[n]&&!(G.fam22&&G.fam22.p[n])){const w=((G.v125||{}).was||{})[n];if(w&&w.tag&&JOBSK132[w.tag])return w.tag;}}catch(e){}return t;};}
+function rf133(o,role){const W=FIT98[role]||FIT98.any;let s=0,t=0;for(const k in W){s+=W[k]*(o[k]||1);t+=W[k];}return Math.round(s/Math.max(1,t)*10);}
+const RL133=new Map();
+/* the seats a person of the world stands for: his trade, or skills good enough — [[role, score, trade]] best first (all of them; The Well takes the first V133.top) */
+function roles133(n,tag){if(RL133.s!==G.seed){RL133.clear();RL133.s=G.seed;}let L=RL133.get(n);if(L)return L;const o=sk32(n);L=[];
+	Object.keys(ROLES).forEach(r=>{const f=rf133(o,r),tr=!!tag&&(MATCH131[r]||[]).includes(tag);if(tr||f>=V133.good)L.push([r,Math.min(100,f+(tr?V131.trade:0)),tr?1:0]);});
+	L.sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1));RL133.set(n,L);return L;}
+/* a recruit of a source: the three seats his own numbers fit best */
+function proles133(c){const o=sk32(c.n),S=RSRC.find(s=>s.id===c.src),own=new Set(((S&&S.roles)||[]).concat(SRCX133[c.src]||[]));return Object.keys(ROLES).map(r=>[r,rf133(o,r)+(own.has(r)?V133.own:0)]).sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1)).slice(0,V133.top).map(x=>x[0]);}
+{const _v=v9Pool;v9Pool=function(){const L=_v.apply(this,arguments);try{if(L&&L.length&&!BUILD118){LAST133=L;L.forEach(c=>{if(!c||c.r133||!c.st||!c.n)return;const R=RSRC.find(s=>s.id===c.src);c.r133=1;if(!R||R.story)return;c.roles=proles133(c);});}}catch(e){console.warn("v133 pool",e);}return L;};}
+/* The Well of the world, from the seed, the month and who we hired: never stored */
+let W133=null;
+function wkey133(){return G.seed+"|"+mk125(G.t)+"|"+G.crew.length+"|"+Object.keys((G.v125&&G.v125.hd)||{}).length;}
+function well133(){const k=wkey133();if(W133&&W133.k===k)return W133;const W={k,mem:new Map(),by:{},ok:false,ids:new Map(),cd:new Map(),rows:new Map(),city:new Map(),pl:new Set(),E:0};Object.keys(ROLES).forEach(r=>W.by[r]=[]);
+	if(BUILD118||well133.busy)return W;well133.busy=1;try{const R=reg118();if(!R){return W;}
+		const y=Math.floor(G.t/365.25),crew=new Set(G.crew),E=[],cnt={};Object.keys(ROLES).forEach(r=>cnt[r]=0);
+		R.rows.forEach(x=>{if(!ord133(x)||R.ix.get(x.n)!==x||x.out||x.dead||crew.has(x.n)||(G.recruits||{})[x.n])return;const a=(x.age||30)+y;if(a<V133.age[0]||a>V133.age[1])return;
+			const A=roles133(x.n,x.tag);if(!A.length)return;E.push({x,A,L:A.slice(0,V133.top),w:frac(G.seed,"want133",x.n),in:0});});
+		E.forEach(e=>{if(e.x.src==="stay"||e.w<V133.share){e.in=1;e.L.forEach(l=>cnt[l[0]]++);}});
+		/* the floor: the next most willing who have the seat among their best; then those who have it further down their list */
+		Object.keys(ROLES).forEach(r=>{let need=floor133(r)-cnt[r];if(need<=0)return;
+			E.filter(e=>!e.in&&e.L.some(l=>l[0]===r)).sort((a,b)=>a.w-b.w).slice(0,need).forEach(e=>{e.in=2;e.L.forEach(l=>cnt[l[0]]++);});need=floor133(r)-cnt[r];if(need<=0)return;
+			E.filter(e=>!e.L.some(l=>l[0]===r)&&e.A.some(l=>l[0]===r)).sort((a,b)=>(a.in?0:1)-(b.in?0:1)||a.w-b.w).slice(0,need).forEach(e=>{const l=e.A.find(z=>z[0]===r);if(!e.in){e.in=2;e.L.forEach(z=>cnt[z[0]]++);}e.L=e.L.concat([l]);cnt[r]++;});});
+		E.forEach(e=>{const c=e.x.city||"";if(!W.city.has(c))W.city.set(c,[]);W.city.get(c).push(e);if(!e.in)return;W.mem.set(e.x.n,e);e.L.forEach(l=>W.by[l[0]].push(e));});W.E=E.length;W.ok=true;W133=W;
+	}catch(e){console.warn("v133 well",e);}finally{well133.busy=0;}return W;}
+/* a candidate from the world reads himself: the card's numbers from his skills, the seats from his trade and skills, the job remembered on the hire */
+{const _c=cand125;cand125=function(x,mk){const c=_c.apply(this,arguments);try{if(c&&!BUILD118&&ord133(x)&&!pool133(x.n)){sk32(x.n);const st=ST133.get(x.n);
+		if(st){const sum=st.reduce((a,b)=>a+b,0);c.st=[...st,null];c.fee=Math.round((600+sum*sum*45)/100)*100;c.wage=Math.round((1200+sum*180)/100)*100;}
+		const A=roles133(x.n,x.tag);if(A.length)c.roles=A.slice(0,V133.top).map(l=>l[0]);c.w125=Object.assign({},c.w125,{tag:x.tag});c.tx="";/* no borrowed sentence: v99 would read skills from it after the hire — the job speaks (v132) */}}catch(e){console.warn("v133 cand",e);}return c;};}
+/* the people of one city for a seat: those who want it, then — up to the floor — the next most willing of the city who could do it */
+function local133(W,role,city){const key="lc|"+role+"|"+city;let L=W.rows.get(key);if(L)return L;const A=W.city.get(city)||[],has=e=>e.in&&e.L.some(l=>l[0]===role),ix=e=>e.A.findIndex(l=>l[0]===role);L=A.filter(has);
+	const need=floor133(role)-L.length;if(need>0)A.filter(e=>!has(e)&&ix(e)>=0).sort((a,b)=>ix(a)-ix(b)||a.w-b.w).slice(0,need).forEach(e=>{W.pl.add(e.x.n);L.push(e);});W.rows.set(key,L);return L;}
+function cand133(W,e){let c=W.cd.get(e.x.n);if(c)return c;const x=e.x,T=TBY118[x.tag];c=cand125(x,x.src==="stay"?"stay":"w133");c.roles=e.L.map(l=>l[0]);c.w133=e.in||3;
+	c.how=(T?"a "+T.n.toLowerCase():"someone")+" from "+x.city+" — "+(x.src==="stay"?"looking for work":"wants in");W.cd.set(x.n,c);W.ids.set(c.id,c);return c;}
+{const _f=findRec125;findRec125=function(id){const c=_f.apply(this,arguments);if(c)return c;try{if(/^c125_(w133|stay)_/.test(String(id))){const W=well133();let z=W.ids.get(id);if(!z)for(const e of W.mem.values()){const q=cand133(W,e);if(q.id===id){z=q;break;}}return z||null;}}catch(e){}return null;};}
+function poolBy133(){const o={};try{(v9Pool()||[]).forEach(c=>{if((G.hired||{})[c.id])return;const R=RSRC.find(s=>s.id===c.src);if(!R||R.story)return;try{if(R.lock&&R.lock())return;}catch(e){}(c.roles||[]).forEach(r=>o[r]=(o[r]||0)+1);});
+	((G.v99&&G.v99.ls)||[]).forEach(c=>(c.roles||[]).forEach(r=>o[r]=(o[r]||0)+1));}catch(e){}return o;}
+/* the seat picker: the people of the seat's city who want it; where the city is short of the floor, the best from elsewhere (✈️ and the price are v131's) */
+{const _p=recPool98;recPool98=function(S){const P=_p.apply(this,arguments);try{if(!S||!ROLES[S.role]||!Array.isArray(P))return P;const W=well133();if(!W.ok)return P;
+		const city=seatCity131(S),key=S.role+"|"+city+"|"+S.id+"|"+(IN131?1:0);let C=W.rows.get(key);
+		if(!C){const row=e=>{const c=cand133(W,e);return {c,n:c.n,fit:fit98(c.n,S.role),loy:c.loy,l125:1,w133:1};},srt=(a,b)=>b.fit-a.fit||b.loy-a.loy;
+			C={loc:local133(W,S.role,city).map(row),far:W.by[S.role].filter(e=>e.x.city!==city).map(row).sort(srt)};W.rows.set(key,C);}
+		const have=new Set(P.map(x=>x.n));let here=0;C.loc.forEach(x=>{if(have.has(x.n))return;have.add(x.n);P.push(x);here++;});
+		let need=floor133(S.role)-P.length,far=0;for(const x of C.far){if(need<=0)break;if(have.has(x.n))continue;have.add(x.n);x.far133=1;P.push(x);need--;far++;}
+		P.sort((a,b)=>b.fit-a.fit||b.loy-a.loy);P.here133=here;P.far133=far;P.city133=city;}catch(e){console.warn("v133 picker",e);}return P;};}
+{const _l=recL98;recL98=function(S){const U=G.ui.s98||{},skip=new Set(U.skip||[]);return recPool98(S).filter(x=>!skip.has(x.c.id)).slice(0,V133.show);};}
+/* why he fits: the skills the seat reads, his trade, where he comes from */
+function why133(n,role,c){try{const W=FIT98[role]||FIT98.any,o=sk32(n),ks=Object.keys(W).sort((a,b)=>W[b]-W[a]),sk=ks.slice(0,2).map(k=>skn133(k)+" "+Math.round(o[k]||1));
+	const x=rg118(n),tag=(c&&c.tag)||(x&&ord133(x)&&x.tag)||"",T=tag&&TBY118[tag],tr=!!T&&(MATCH131[role]||[]).includes(tag),src=c&&!c.w133&&!c.tag?RSRC.find(s=>s.id===c.src):null,he=gender53(n)==="f"?["She","her"]:["He","his"],RN=ROLES[role]?rl133(role)[1]:"this seat";
+	const short=(tr?T.ic+" "+he[1]+" trade · ":"")+sk.join(" · "),long="Why "+short22(n)+" fits "+RN+": the seat reads "+ks.map(k=>skn133(k)+" ×"+W[k]).join(", ")+". "+he[0]+" has "+ks.map(k=>skn133(k)+" "+Math.round(o[k]||1)).join(", ")+"."
+		+(tr?" +"+V131.trade+" for "+he[1]+" trade ("+T.n.toLowerCase()+").":"")+(c&&c.how?" "+c.how.charAt(0).toUpperCase()+c.how.slice(1)+".":src?" From "+src.n+".":"")+(c&&c.fee!=null?" "+money(c.fee||0)+" to hire · "+money(c.wage||0)+" a month.":"");
+	const row=c&&c.w133?(tr?T.ic+" "+he[1]+" trade":sk[0])+" · "+((x&&x.city)||c.city||""):src?sk[0]+" · "+src.n:short;return {short,long,tr,row};}catch(e){return null;}}
+{const _r=row98;row98=function(x,kind,i){let h=_r.apply(this,arguments);try{h=h.replace('class="r98 [object Object]"','class="r98"');
+	if(kind==="rec"&&x&&x.c){const w=why133(x.n,(G.ui.s98||{}).role,x.c);if(w)h=h.replace(/(<span class="nm98">[\s\S]*?)<small>[\s\S]*?<\/small>/,(m,a)=>a+`<small class="why133" data-tip="${esc(w.long)}">${esc(w.row)}</small>`);}}catch(e){}return h;};}
+{const _s=seat98;seat98=function(S,tab){const r=_s.apply(this,arguments);try{const m=$("#modal"),P=m&&m.querySelector(".pop.st98");if(P&&S&&ROLES[S.role]){const A=recPool98(S),b=P.querySelector('[data-t98="rec"] b');if(b)b.textContent=A.length;
+		const lg=P.querySelector(".lg98");if(lg&&(G.ui.s98||{}).t==="rec"&&!(G.ui.s98||{}).j125){const fl=floor133(S.role),far=A.far133||0;
+			lg.innerHTML=`⛲ The Well — <b>${A.length}</b> stand here for this seat (the floor is ${fl})${far?`: ${A.length-far} in ${esc(A.city133||"town")}, ${far} from other cities (✈️ and its price only from abroad)`:""} · the ${V133.show} best first · 🔄 a new face · AUTO-FILL hires the best`;}}}catch(e){}return r;};}
+/* someone who stands in The Well wants in: his own work no longer refuses the seat he stands for (v130's "never refused";
+   with a seat open: that seat only — a mechanic stands for the driver's seat, not for a guard post, v131) */
+function stands133(W,n,role,city){const key="st|"+role+"|"+city;let s=W.rows.get(key);if(!s){s=new Set();(W.by[role]||[]).forEach(e=>s.add(e.x.n));if(city)local133(W,role,city).forEach(e=>s.add(e.x.n));W.rows.set(key,s);}return s.has(n);}
+{const _j=job130;job130=function(n){const j=_j.apply(this,arguments);try{if(j&&W133&&W133.ok&&(W133.mem.has(n)||W133.pl.has(n))){const S=CUR131&&(IN131||$("#modal.on .pop.st98"))?CUR131:null;
+	if(S&&ROLES[S.role]?stands133(W133,n,S.role,seatCity131(S)||""):!S){if(j.no&&!NO130[j.src])j.no="";j.w133=1;}}}catch(e){}return j;};}
+
+/* ---------- Family & Crew › Recruiting › By Job: The Well counted by seat ---------- */
+function uiW133(){G.ui.w133=G.ui.w133||{r:"",c:"",p:0};return G.ui.w133;}
+function wellRows133(W,role,city){const key="pg|"+role+"|"+city;let L=W.rows.get(key);if(L)return L;L=(city?local133(W,role,city):(W.by[role]||[])).map(e=>({e,fit:fit98(e.x.n,role)})).sort((a,b)=>b.fit-a.fit||a.e.w-b.e.w);W.rows.set(key,L);return L;}
+function card133(W,r,role,ours){const e=r.e,x=e.x,c=cand133(W,e),T=TBY118[x.tag]||{ic:"",n:x.tag||""},w=why133(x.n,role,c)||{short:"",long:""},y=Math.floor(G.t/365.25),far=((city90(x.city)||{}).ctry||USA23)!==USA23;let et="";try{et=eth131(x.n)||"";}catch(e2){}
+	return `<div class="rx125 bg k2 wc133" data-tip="${esc(w.long)}">${picBox("person:"+x.n,"","pk125")}<span><b class="pn24" data-p24="${esc(x.n)}">${esc(short22(x.n))}</b><small>${T.ic} ${esc(T.n)} · ${(x.age||30)+y}${et?" · "+esc(et):""}</small><small>${far?"✈️":"📍"} ${esc(place118(x))}</small><em>${esc(w.short)}</em></span>
+		<span class="wf133"><b data-tip="How well ${esc(short22(x.n))} fits this seat, 10–100">${r.fit}</b><small>${money(c.fee)} · ${money(c.wage)}/mo</small><button class="btn62 g" data-tip="${esc("Hire "+x.n+" for "+money(c.fee)+" now and "+money(c.wage)+" a month.")}" data-hr125="${esc(c.id)}">HIRE</button></span></div>`;}
+function wellPage133(){const U=uiW133(),W=well133(),RK=Object.keys(ROLES),ours=ourCities125(),city=U.c&&ours.includes(U.c)?U.c:"",pool=poolBy133(),C={};
+	RK.forEach(r=>{const L=city?local133(W,r,city):(W.by[r]||[]),p=!city||city==="Los Angeles"?(pool[r]||0):0;C[r]={w:L.length,p,n:L.length+p,far:city?(W.by[r]||[]).filter(e=>e.x.city!==city).length:0,fl:floor133(r)};});
+	const short=RK.filter(r=>C[r].n<C[r].fl);if(!U.r||!ROLES[U.r])U.r=short[0]||"dealer";
+	const role=U.r,T=rl133(role),c=C[role],L=wellRows133(W,role,city),pages=Math.max(1,Math.ceil(L.length/V133.cards));U.p=clamp(U.p||0,0,pages-1);const view=L.slice(U.p*V133.cards,(U.p+1)*V133.cards),FW=FIT98[role]||FIT98.any;
+	const reads=Object.keys(FW).sort((a,b)=>FW[b]-FW[a]).map(k=>skn133(k)+" ×"+FW[k]).join(" · ");
+	let h=head10("crew","Family & Crew","The Well by job: everyone who would work for us, counted by the seat they fit. People with a normal job who want in stand here for the seats their trade and their skills suit; the recruits of our sources are counted with them.");
+	h+=`<div class="fb59a rt125"><span class="lb87">WHERE</span><select data-wc133="1" data-no106="1"><option value="">The whole world</option>${ours.map(n=>`<option value="${esc(n)}" ${city===n?"selected":""}>${esc(n)}</option>`).join("")}</select>
+		<span class="small">${W.mem.size.toLocaleString("en-US")} people with a normal job want in · the floor: ${V133.floor} a job, ${V133.big} for dealer, lookout, driver and scout · ${short.length?short.length+(city?" short in "+esc(city)+" (the rest from other cities)":" under the floor"):"every job stands above its floor"+(city?" in "+esc(city):"")}</span></div>`;
+	h+=`<div class="rol125 wl133 fill79" data-fill79="rol125"><div class="rg125 one132"><div class="rgp125"><h4>⛲ THE WELL BY JOB</h4><div class="rgt125 wt133">${RK.map(r=>{const x=C[r],gap=x.n<x.fl;
+			const N=rl133(r);return `<button class="rb125 ${role===r?"on":""} ${gap?"gap":""}" data-wr133="${r}" data-tip="${esc(N[1]+" — "+N[2]+". "+x.n+" stand in The Well"+(city?" in "+city:"")+" ("+x.w+" with a normal job, "+x.p+" recruits of our sources); the floor is "+x.fl+"."+(gap?(city?" "+city+" is short: the rest come from other cities.":" Under the floor."):""))}"><i>${N[0]}</i><b>${esc(N[1])}</b><em>${x.n}<small>/${x.fl}</small></em></button>`;}).join("")}</div></div></div>
+		<div class="rp125"><div class="rh125"><i>${T[0]}</i><div><b>${esc(T[1])}</b><span>${esc(T[2])} — the seat reads ${esc(reads)}</span></div><em class="${c.n<c.fl?"gap":""}">${c.n} in The Well · floor ${c.fl}</em></div>
+			<div class="ws133"><span>${L.length} with a normal job${city?" in "+esc(city)+(c.n<c.fl?" — "+Math.min(c.far,c.fl-c.n)+" more would come from other cities ("+c.far+" stand elsewhere)":""):" in the whole world"} · ${c.p} recruit${c.p===1?"":"s"} of our sources (📥 Recruit)</span>${pages>1?`<span>the ${V133.cards} best first — ${U.p+1} of ${pages}</span><button class="btn62" data-wn133="${pages}">▶ NEXT</button>`:""}</div>
+			<div class="rn125 big wn133">${view.map(r=>card133(W,r,role,ours)).join("")||`<p class="small">Nobody for this seat${city?" in "+esc(city):""} — pick The whole world under WHERE.</p>`}</div><div class="rm125" data-more="0" hidden></div></div></div>`;
+	return h;}
+function wellBind133(){const v=$("#v-crew");if(!v)return;const U=uiW133();v.querySelectorAll("[data-wr133]").forEach(b=>b.onclick=()=>{U.r=b.dataset.wr133;U.p=0;renderPage("crew");});
+	const s=v.querySelector("[data-wc133]");if(s)s.onchange=()=>{U.c=s.value;U.p=0;renderPage("crew");};const nx=v.querySelector("[data-wn133]");if(nx)nx.onclick=()=>{U.p=((U.p||0)+1)%Math.max(1,+nx.dataset.wn133||1);renderPage("crew");};}
+{const m=merged26("crew","Recruiting");if(m&&!m[1].includes("By Job")){const at=Math.max(m[1].indexOf("Recruit"),m[1].indexOf("Prison List"));/* after Recruit and its two chips (v103) */m[1].splice(at<0?m[1].length:at+1,0,"By Job");OLDSUB26["crew|By Job"]="Recruiting";}}
+extPage26("crew","By Job",wellPage133,wellBind133);ICON26["By Job"]="⛲";
+TUTOR["crew|By Job"]="The Well by job counts everyone who would work for us, seat by seat. People with a normal job who want to step over stand here for the three seats their trade and their skills fit best; the recruits of our sources (📥 Recruit) are counted with them. Every job keeps a floor: "+V133.floor+" people, "+V133.big+" for dealer, lookout, driver and scout — where too few want in, the next most willing are asked. A red box is a job under its floor. Pick a job to see its best people: the number is the fit for that seat (10–100), the line under the name says why. HIRE takes someone into the crew for the fee; seat them later, and anyone from another country comes by ✈️ at the price the seat picker shows. [PROPOSED: about one in eight people with a fitting job wants in; ages "+V133.age[0]+"–"+V133.age[1]+".]";
+TUTOR["main|The Well reads the world"]="Since v133 The Well is fed from the world: people with a normal job who want to go into crime stand in it for the seats their trade suits (a courier as a runner, a bouncer as a guard, a chemist as a cook). A recruit is offered for the three seats his own numbers fit best, and what you see in The Well is what you get after hiring: the card's four numbers, the signature of his source (chemists Chemistry, hackers Hacking, veterans Shooting and Medicine or Explosives, smugglers Driving) and what his job taught him. The seat picker's ⛲ The Well lists the people of the seat's city first and, where the city is short of the floor, the best from other cities — from another country with ✈️ and the price. Family & Crew › Recruiting › ⛲ By Job counts every job. [PROPOSED numbers: the floor "+V133.floor+" / "+V133.big+", the share who want in, the signatures.]";
+/* an alert under the floor (read from the count that exists: the alert never makes the world count itself) */
+KIND117.wl133={sp:"under",st:"FILLED",c:"n",v:["The Well runs dry for {a}, {L}. Nobody is left who wants that work.","{L}, we are short of people for {a} — a new city would bring more.","Nobody is standing at The Well for {a}, {L}."]};
+function short133(){const W=W133;if(!G||!W||!W.ok||W.k!==wkey133())return [];const pool=poolBy133();return Object.keys(ROLES).filter(r=>W.by[r].length+(pool[r]||0)<floor133(r)).map(r=>[r,W.by[r].length+(pool[r]||0)]);}
+{const _na=needsAll64;needsAll64=function(){const out=_na.apply(this,arguments);try{const S=short133();if(S.length)out.push({id:"wl133",ic:"⛲",lv:"wat",u:30,t:"The Well is short for "+S.slice(0,3).map(s=>rl133(s[0])[1]).join(", ")+(S.length>3?" and "+(S.length-3)+" more":""),s:"Fewer people than the floor want that work. Family & Crew › Recruiting › By Job shows who is left.",go:["tab","crew","By Job"]});}catch(e){}return out;};}
+{const _i=items117;items117=function(x){try{if(kOf117(x)==="wl133")return short133().map(([r,n])=>it117("wl133:"+r,rl133(r)[0],rl133(r)[1],n+" of "+floor133(r)+" in The Well",{go:{tab:"crew",sec:"By Job",sel:[`.view.page.on [data-wr133="${r}"]`],txt:"Click: see who is left for "+rl133(r)[1]}}));}catch(e){}return _i.apply(this,arguments);};}
+/* ===================== end v133 ===================== */
+
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -41204,6 +41620,67 @@ body:has(#modal.on) #ms78,body:has(#modal.on) #path59{z-index:39}
 .pr50 .rg50 .buy.w129{white-space:nowrap}
 .ap25 .st25 .buy.w129{font-size:12.5px}
 /* end v129 css */
+/* v130: a job decides the seat, friends of the family, the best-fit tag on every hover card */
+.jt106.o130{border-color:#7d6a4a;border-style:solid;color:#e6d7b0;background:#ffffff0a;font-weight:400;font-style:normal}
+.r98 .no130{display:inline-flex;align-items:center;padding:6px 12px;border:1px solid #5d5346;border-radius:6px;color:#a89c86;font:600 11px/1 "Courier New",monospace;letter-spacing:.08em;white-space:nowrap;background:#ffffff06}
+#hc119 .bt130{margin:6px 0 2px;padding:5px 9px;border:1px solid #7a2a2a;border-radius:5px;background:#5a1414aa;color:#f1e3c2;font-size:13px}
+#hc119 .bt130 small{color:#d9c9a4;font-size:12px}
+/* end v130 css */
+/* v131: The Well first, rows at a glance, the plane, the friend's glass */
+.pop.st98 .hh131{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin-top:6px}
+.pop.st98 .hd131,.pop.st98 .r98{grid-template-columns:24px 54px 180px 104px 132px 96px 114px 74px 1fr auto;gap:8px}
+.pop.st98 .hd131{display:grid;padding:0 13px;font:600 11px/1.2 "Courier New",monospace;letter-spacing:.1em;color:#d9bb6f;text-transform:uppercase;align-items:end}
+.pop.st98 .hd131 span{white-space:nowrap;overflow:hidden}
+.pop.st98 .hd131 span:nth-child(4),.pop.st98 .hd131 span:nth-child(6){text-align:center}
+.pop.st98 .r98>*{grid-row:1}
+.pop.st98 .r98>.tg98{grid-column:1}.pop.st98 .r98>.pic12{grid-column:2}.pop.st98 .r98>.nm98{grid-column:3}.pop.st98 .r98>.ae131{grid-column:4}.pop.st98 .r98>.jt106{grid-column:5}.pop.st98 .r98>.ft98{grid-column:6}.pop.st98 .r98>.sk98{grid-column:7}.pop.st98 .r98>.ly98{grid-column:8}.pop.st98 .r98>.dl100{grid-column:9;justify-self:end}
+.pop.st98 .r98>.btn62,.pop.st98 .r98>.no130{grid-column:10;justify-self:end}
+.pop.st98 .r98>.btn62[data-rf98]{grid-column:9;justify-self:end;padding:9px 9px}
+.pop.st98 .hd131 span:last-child{grid-column:10;justify-self:end;overflow:visible}
+.pop.st98 .r98>.jt106{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;justify-self:start}
+.pop.st98 .r98>.fly131{grid-row:auto}
+.r98 .ae131{display:flex;flex-direction:column;align-items:center;line-height:1.1;min-width:0}
+.r98 .ae131 b{font-size:19px;color:#f1e3c0}
+.r98 .ae131 small{font-size:12px;color:#e2d3ad;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.r98 .ly98{display:flex;flex-direction:column;line-height:1.15}
+.r98 .ly98 .w131{font-size:12px;color:#e2d3ad}
+.r98 .ft98.tr131{border-color:#f0cf6a;box-shadow:0 0 0 1px #f0cf6a}
+.r98 .ft98.tr131::after{content:"★";position:absolute;right:6px;top:0;font-size:12px;line-height:20px;color:#fff3c4}
+.r98 .fly131{position:absolute;top:-9px;right:14px;padding:2px 8px;border:1px solid #6fb3e0;border-radius:9px;background:#0f2233;color:#d6ecff;font:600 11px/1.3 "Courier New",monospace;letter-spacing:.06em;white-space:nowrap;z-index:2}
+.r98 .pn24.fr131::after{content:" 🍷";font-size:.8em}
+.pop.st98 .ls98{height:min(780px,calc(100vh - 446px))}
+#hc119 .fh131{margin:6px 0 0;padding:4px 8px;border:1px solid #8a5fc0;border-radius:5px;background:#24163a;color:#ead9ff;font-size:13px}
+/* end v131 css */
+/* v132: the Rolodex shows one job group at a time (109 jobs) */
+.rg125.one132{grid-template-columns:minmax(0,1fr)}
+.rg125.one132 .rgs132{display:flex;flex-wrap:wrap;gap:6px}
+.rg125.one132 .rgb132{font-size:15px;padding:7px 11px}
+.rg125.one132 .rgb132 em{font-style:normal;font-weight:700;color:#e7c66b;margin-left:4px}
+.rg125.one132 .rgb132.on{background:#8a6a2a;color:#fff}
+.rg125.one132 .rgb132.on em{color:#fff}
+.rg125.one132 .rgb132.gap{border-color:#b0483f}
+.rg125.one132 .rgp125[hidden]{display:none}
+.rg125.one132 .rgt125{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* end v132 css */
+/* v133: The Well by job (Family & Crew › Recruiting › By Job) and "why he fits" in the seat picker */
+.rol125.wl133{grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr)}
+.rol125.wl133 .rg125 .rgt125.wt133{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.wt133 .rb125{padding:9px 10px}
+.wt133 .rb125 b{font-size:16px}
+.ws133{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px;color:#e0d2ae}
+.ws133 .btn62{margin-left:auto;font-size:13px;padding:4px 12px}
+.rn125.big.wn133{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rx125.wc133{cursor:default;border-style:solid}
+.rx125.wc133>span:first-of-type{flex:1}
+.rx125.wc133 .pn24{cursor:pointer}
+.rx125.bg.wc133 em{color:#9fd17a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rx125.bg.wc133 .wf133{flex:none;align-items:flex-end;gap:3px}
+.wf133 b{font-size:22px;color:#f1d58a;line-height:1}
+.wf133 .btn62{font-size:13px;padding:4px 12px}
+.pop.st98 .r98 .why133{color:#cfe3b0}
+/* end v133 css */
+
+
 </style>
 </body>
 </html>

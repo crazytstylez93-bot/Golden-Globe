@@ -38,10 +38,10 @@ T(r.st,"a click on ＋ assign… opens WHO TAKES THE SEAT ("+r.title+")");T(!r.e
 await p.evaluate(()=>{const b=$('#modal [data-t98="fam"]');b&&b.click();});await p.waitForTimeout(500);
 r=await p.evaluate(()=>{const m=$("#modal"),R=[...m.querySelectorAll(".ls98 > .r98")],V=R.filter(x=>!x.hidden),P=m.querySelector(".pop").getBoundingClientRect();const hj=R.map(x=>x.classList.contains("hj106"));
 	return {n:R.length,v:V.length,pg:!!m.querySelector(".pg106 [data-pg106='1']"),last:hj.indexOf(true)<0||hj.slice(hj.indexOf(true)).every(Boolean),w:P.width,b:P.bottom,fs:parseFloat(getComputedStyle(m.querySelector(".r98 .nm98 b")).fontSize),
-		so:!!m.querySelector("[data-so106]"),sh:!!m.querySelector("[data-sh106]"),sj:[...m.querySelectorAll(".r98:not([hidden]) .jt106")].map(x=>parseFloat(getComputedStyle(x).fontSize)),tags:R.every(x=>x.querySelector(".jt106")),none:R.filter(x=>!x.classList.contains("hj106")).every(x=>/No Job Listed/.test(x.querySelector(".jt106").textContent)),held:R.filter(x=>x.classList.contains("hj106")).every(x=>/\bjt106 [cbh]\b/.test(x.querySelector(".jt106").className))};});
+		so:!!m.querySelector("[data-so106]"),sh:!!m.querySelector("[data-sh106]"),sj:[...m.querySelectorAll(".r98:not([hidden]) .jt106")].map(x=>parseFloat(getComputedStyle(x).fontSize)),tags:R.every(x=>x.querySelector(".jt106")),none:R.filter(x=>!x.classList.contains("hj106")).every(x=>{const j=x.querySelector(".jt106");return j&&(j.classList.contains("n")||j.classList.contains("o130"))&&j.textContent.trim().length>1;}),held:R.filter(x=>x.classList.contains("hj106")).every(x=>/\bjt106 [cbh]\b/.test(x.querySelector(".jt106").className))};});
 T(r.v===Math.min(20,r.n),"the family tab shows "+r.v+" of "+r.n+" (20 a page)");T(r.n<=20||r.pg,"NEXT 20 bottom right when there are more");T(r.last,"people with a job come last");
 T(r.w>=2000&&r.b<=H,"the picker is large and fits the view ("+Math.round(r.w)+" px wide, bottom "+Math.round(r.b)+")");T(r.fs>=18,"names read at "+r.fs+" px");T(r.so&&r.sh,"SORT and SHOW sit beside the search");
-T(r.tags&&r.sj.every(f=>f>=15),"every box carries a job tag at "+r.sj[0]+" px");T(r.none&&r.held,"a position wears its organisation's colour; the rest read No Job Listed");
+T(r.tags&&r.sj.every(f=>f>=15),"every box carries a job tag at "+r.sj[0]+" px");T(r.none&&r.held,"a position wears its organisation's colour; the rest show their own work or No Job Listed (v131)");
 if(r.pg){await p.click('#modal [data-pg106="1"]');await p.waitForTimeout(400);r=await p.evaluate(()=>[...document.querySelectorAll("#modal .ls98 > .r98")].findIndex(x=>!x.hidden));T(r===20,"NEXT 20 shows the next page");}
 await p.selectOption('#modal [data-so106]','name');await p.waitForTimeout(400);
 r=await p.evaluate(()=>{const N=[...document.querySelectorAll("#modal .ls98 > .r98:not(.hj106) .nm98 b")].map(x=>x.textContent);return {N,ok:N.every((x,i)=>!i||N[i-1].localeCompare(x)<=0),pg:[...document.querySelectorAll("#modal .ls98 > .r98")].findIndex(x=>!x.hidden)};});
@@ -64,7 +64,7 @@ T(/210, 58, 58/.test(r.c)&&/154, 90, 216/.test(r.b)&&/61, 138, 216/.test(r.h),"t
 await p.evaluate(()=>{const m=$("#modal");m.classList.remove("on");m.innerHTML="";STK32.length=0;crewRaw81("bag","own_h24");});await p.waitForTimeout(400);
 const s2=await p.$$('#modal select[data-st81]');await s2[s2.length-1].click();await p.waitForTimeout(600);
 await p.evaluate(()=>{const b=$('#modal [data-t98="rec"]');b&&b.click();});await p.waitForTimeout(400);
-const before=await p.evaluate(()=>G.crew.length);const pk=await p.$('#modal .r98 [data-pk98^="rec"]');if(pk){await pk.click();await p.waitForTimeout(900);}
+const before=await p.evaluate(()=>G.crew.length);/* v133: the best of The Well can live abroad (✈️ asks first, v131) — hire the first who needs no flight */const pk=await p.$('#modal .r98:not(:has(.fly131)) [data-pk98^="rec"]');if(pk){await pk.click();await p.waitForTimeout(900);}
 r=await p.evaluate(()=>({n:G.crew.length,pop:($("#modal .pop")||{}).className||"",on:$("#modal").classList.contains("on")}));
 T(pk&&r.n>before,"HIRE · PICK hires a recruit for the seat");T(r.on&&/cw81/.test(r.pop),"and the bagging crew's window comes back");
 await p.evaluate(()=>{const m=$("#modal");m.classList.remove("on");m.innerHTML="";STK32.length=0;});

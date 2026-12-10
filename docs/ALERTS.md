@@ -36,6 +36,7 @@ How it works today: **Needs you** squares (top left, conditions that stay until 
 | ⚖️ | A prison list | wat | the men | NOT IMPORTANT |
 | 👵 | Nonna has a match | wat | the two names | NOT IMPORTANT |
 | ⬇️ | Your name is slipping | hot/wat | points left, what falling closes | IMPORTANT (PAUSE when ≤ the warning) |
+| ⛲ | The Well is short for a job (v133: fewer people than the floor want that work) | wat | which jobs; Recruiting › By Job shows who is left | NOT IMPORTANT |
 
 ## 2. Reports (285 in the file, by part of the game)
 

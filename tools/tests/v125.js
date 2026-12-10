@@ -54,7 +54,7 @@ await p.screenshot({path:'shots/v125_city_people_'+H+'.png'});
 r=await p.evaluate(()=>{const b=document.querySelector('#modal [data-hr125]'),id=b.dataset.hr125,c=findRec125(id);b.click();return {crew:G.crew.includes(c.n),gone:!document.querySelector('#modal [data-hr125="'+id+'"]')};});
 T(r.crew&&r.gone,"HIRE on the city page hires");await shut();
 r=await p.evaluate(()=>{hubOpen23&&0;const C=[...cities90().keys()].find(n=>n!=="Los Angeles"&&cityRecs125(n).length>=2&&city90(n).kind==="open");const u=city90(C).units[0];G.own.push({id:"t125b",spec:"trap",dist:u,ready:0,size:"S"});cityRecs125.c=null;
-	const P=recPool98({id:"x",role:"corner"}),mine=P.filter(x=>x.l125);G.own=G.own.filter(o=>o.id!=="t125b");const there=mine.filter(x=>x.c.city===C);return {C,n:there.length,city:there.length>0&&mine.every(x=>x.c.city===C||x.c.city==="Los Angeles")};/* v128: the Los Angeles stayers are in the picker too */});
+	const P=recPool98({id:"x",role:"corner"}),mine=P.filter(x=>x.l125&&!x.far133);/* v133: the ✈️ rows from other cities fill the floor and are not this check's */G.own=G.own.filter(o=>o.id!=="t125b");const there=mine.filter(x=>x.c.city===C);return {C,n:there.length,city:there.length>0&&mine.every(x=>x.c.city===C||x.c.city==="Los Angeles")};/* v128: the Los Angeles stayers are in the picker too */});
 T(r.n>=1&&r.city,"a building in "+r.C+" puts its job-seekers in the seat picker's Recruits ("+r.n+")");
 
 console.log("strangers become contacts");
@@ -85,7 +85,7 @@ T(!r.no&&r.cards>=15&&r.in&&!r.sc&&!r.bad,"the Parish Families page holds the ne
 console.log("the seat picker: by job, and HOW to meet");
 await p.evaluate(()=>{window.PUT125=null;seat98({id:"t125",ic:"🪑",title:"A test seat",sub:"the test",role:"corner",put:n=>{window.PUT125=n;return true;}});});await p.waitForTimeout(700);
 r=await p.evaluate(()=>{const P=document.querySelector('#modal.on .pop.st98'),J=P&&P.querySelector('.jc125');return J?{g:J.querySelectorAll('[data-jg125]').length,sel:!!J.querySelector('.js125'),rows:P.querySelectorAll('.r98').length}:{no:1};});
-T(!r.no&&r.g===8&&!r.sel&&r.rows>0,"BY JOB: eight groups under the tabs, the list untouched until one is picked");
+T(!r.no&&r.g===9&&!r.sel&&r.rows>0,"BY JOB: nine groups under the tabs (v132: Everyday work), the list untouched until one is picked");
 await p.click('#modal [data-jg125="trade"]');await p.waitForTimeout(500);
 r=await p.evaluate(()=>{const s=document.querySelector('#modal .js125');return s?{n:s.options.length,t:[...s.options].slice(1,4).map(o=>o.textContent).join(" · ")}:{no:1};});T(!r.no&&r.n>=10,"a group opens its jobs: "+r.t);
 await p.selectOption('#modal .js125','mechanic');await p.waitForTimeout(700);
@@ -98,10 +98,13 @@ T(!r.no&&r.ways>=2&&r.meet&&/ARRANGE A MEETING/.test(r.t)&&/BY CHANCE/.test(r.t)
 await p.screenshot({path:'shots/v125_picker_how_'+H+'.png'});
 const who=(r.n||"").split("|")[1];
 r=await p.evaluate(()=>{const m0=clean()+G.dirty;document.querySelector('#modal [data-wy125^="meet|"]').click();return {paid:m0-(clean()+G.dirty)};});await p.waitForTimeout(600);
-const paid=r.paid;r=await p.evaluate(n=>{const P=document.querySelector('#modal.on .pop.st98'),row=[...P.querySelectorAll('.r125')].find(x=>x.querySelector('[data-p24]').dataset.p24===n);return {met:met118(rg118(n)),row:!!row,pick:row&&!!row.querySelector('[data-pj125]'),how:!!P.querySelector('.hw125')};},who);
-T(paid===2000&&r.met,"ARRANGE A MEETING: $2,000 paid, "+who+" knows us");T(r.row&&r.pick&&!r.how,"and the row now offers PICK");
-r=await p.evaluate(n=>{G.v44.rel[key44(n,"Luis Virelli")]=80;seat98(S125);const b=document.querySelector('#modal [data-pj125="'+CSS.escape(n)+'"]');const t=b&&b.textContent;if(b)b.click();return {t,put:window.PUT125,crew:G.crew.includes(n)};},who);await p.waitForTimeout(500);
-T(r.t==="PICK"&&r.put===who&&r.crew,"PICK seats a met stranger: "+who+" joined and took the seat");await shut();
+const paid=r.paid;r=await p.evaluate(n=>{const P=document.querySelector('#modal.on .pop.st98'),row=[...P.querySelectorAll('.r125')].find(x=>x.querySelector('[data-p24]').dataset.p24===n);return {met:met118(rg118(n)),row:!!row,pick:row&&!!row.querySelector('[data-pj125]'),no:row&&!!row.querySelector('.no130'),how:!!P.querySelector('.hw125'),well:!!(job130(n)||{}).w133};},who);
+T(paid===2000&&r.met,"ARRANGE A MEETING: $2,000 paid, "+who+" knows us");T(r.row&&!r.how&&(r.well?r.pick&&!r.no:!r.pick&&r.no),r.well?"and the row reads PICK: this mechanic stands in The Well and wants in (v133)":"and the row reads ✕ NOT FOR A SEAT: a mechanic has his own work (v130)");
+let who2="";await p.click('#modal [data-jg125="st"]');await p.waitForTimeout(400);
+for(const job of ["recruit","muscle","dealer","smuggler","cracker"]){if(who2)break;await p.selectOption('#modal .js125',job).catch(()=>{});await p.waitForTimeout(500);
+	who2=await p.evaluate(()=>{const P=document.querySelector('#modal.on .pop.st98');const N=[...P.querySelectorAll('.r125.un [data-p24]')].map(q=>q.dataset.p24);const n=N.find(n=>!(job130(n)||{}).no&&!G.crew.includes(n));if(!n)return "";meet118(rg118(n),"a test",true);return n;});}
+r=await p.evaluate(n=>{G.v44.rel[key44(n,"Luis Virelli")]=80;seat98(S125);const b=document.querySelector('#modal [data-pj125="'+CSS.escape(n)+'"]');const t=b&&b.textContent;if(b)b.click();return {t,put:window.PUT125,crew:G.crew.includes(n)};},who2);await p.waitForTimeout(500);
+T(r.t==="PICK"&&r.put===who2&&r.crew,"PICK seats a met street stranger: "+who2+" joined and took the seat");await shut();
 r=await p.evaluate(()=>{const R=reg118();let x=null,f=null;for(const y of R.rows){if(y.src!=="wf"||y.city!=="Los Angeles"||y.out||met118(y))continue;const t=ties118(y.n).find(t=>t.k!=="enemy"&&t.good!==false&&R.ix.get(t.x)&&!R.ix.get(t.x).out);if(t){x=y;f=t.x;break;}}if(!x)return {no:1};
 	v118Fix().met[f]=Math.floor(G.t);G.v44.rel[key44(f,"Luis Virelli")]=90;const W=ways125(x).find(w=>w.k==="ask");if(!W)return {noW:1,f,x:x.n};let ok=false,tries=0;for(let d=0;d<12&&!ok;d++){G.v125.ask={};const t0=G.t;G.t=t0+d*40;ok=doWay125(x.n,"ask",f);tries++;G.t=t0;}
 	const cd=ways125(rg118(x.n)).find(w=>w.k==="ask");return {t:W.t,p:W.p,ok,tries,met:met118(rg118(x.n))};});
@@ -115,7 +118,7 @@ const rol=()=>p.evaluate(()=>{const v=document.querySelector('#v-crew'),g=v.quer
 		small:[...g.querySelectorAll('*')].filter(x=>x.children.length===0&&x.textContent.trim()&&parseFloat(getComputedStyle(x).fontSize)*z<11.5).length,tile:[...v.querySelectorAll('.tl26,.t26,[data-sec26]')].some(x=>/Rolodex/.test(x.textContent)),
 		k:[0,1,2,3].map(k=>g.querySelectorAll('.rx125.k'+k).length).join(","),tool:(v.querySelector('.rt125')||v).textContent.replace(/\s+/g," ").slice(0,500)};});
 r=await rol();
-T(!r.no&&r.boxes===62&&r.grp===8,"62 jobs in eight groups");T(r.gaps>0&&r.gaps<62,"jobs where we know nobody are red ("+r.gaps+")");T(r.head===r.on&&r.what&&r.names>0,"the open job says what it is for: "+r.head+" — "+String(r.what).slice(0,70));
+T(!r.no&&r.boxes===107&&r.grp===9,"107 jobs in nine groups (v132: one group shows at a time)");T(r.gaps>0&&r.gaps<107,"jobs where we know nobody are red ("+r.gaps+")");T(r.head===r.on&&r.what&&r.names>0,"the open job says what it is for: "+r.head+" — "+String(r.what).slice(0,70));
 T(r.in&&r.bot&&!r.sc,"one view, nothing cut, nothing scrolls");T(!r.bad&&!r.small,"no undefined, nothing too small");
 await p.screenshot({path:'shots/v125_rolodex_'+H+'.png'});
 await p.evaluate(()=>{document.querySelector('#v-crew [data-rt125="mechanic"]').click();});await p.waitForTimeout(900);r=await rol();

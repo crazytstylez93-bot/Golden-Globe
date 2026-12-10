@@ -287,3 +287,171 @@ The Registry (idea 1) makes the missing people from the seed, lazily per city: n
 - **Clothes rise with rank and money.** The same man is drawn in a better suit after a promotion.
 - **Tattoos tell who someone belongs to.** A known tattoo reveals a ?? on a tree (a new FIND OUT way).
 - **A hover card** on any name shows the first sentence of each of the three texts.
+
+## 9. The two job lists and the plan in four sessions (the owner, Session 71, part 4 — golden rule 27)
+
+Measured in a fresh game at v131 (no game change). **These two lists are the source for every new person** (golden rule 27). A count is "people in the world / in Los Angeles".
+
+**How it works today (v131):** The Well is a stored pool (`G.pool22`): 15 people at the start, room for 25, never more than 150 (`poolCap22`); new faces on the 1st of the month; each comes from one random source (`RSRC`, 22) and is offered for the first 2–5 jobs of that source's list — not for what he is good at. A person's skills (`sk32`) come from the source's four numbers (fight, stealth, driving, talk) and from words in his text (`HINT32`); the job tag on a profile (`TAG118`) is not read, so a nurse has no Medicine. Only cook, ship captain, security guard and recruit show a link.
+
+### List 1 — The Well's jobs (the seats; `ROLES`, `FIT98`, `MATCH131`)
+
+| Job | Skills it reads (weight) | In The Well now | Hireable at the start | A matching normal job (world / LA) |
+|---|---|---|---|---|
+| Bagger | Chemistry 1, Sneaking 1, Lockpicking 1, Negotiation 1 | 9 | 6 | 626 / 415 |
+| Guard | Shooting 3, Strength 2, Melee 1, Intimidation 1 | 6 | 2 | 3,130 / 567 |
+| Runner | Driving 3, Sneaking 1 | 5 | 3 | 469 / 94 |
+| Corner crew | Charisma 2, Negotiation 2, Sneaking 1 | 4 | 3 | 472 / 410 |
+| Harvester | Strength 2, Sneaking 1 | 3 | 3 | 565 / 45 |
+| Enforcer | Strength 2, Melee 2, Intimidation 2, Shooting 1 | 3 | 2 | 7,008 / 1,308 |
+| Front manager | Negotiation 3, Charisma 2 | 2 | 0 | 959 / 137 |
+| Overseer | Intimidation 2, Negotiation 2, Charisma 1 | 1 | 0 | 2,434 / 561 |
+| Cook | Chemistry 4 | 1 | 0 | 202 / 27 |
+| Pill presser | Chemistry 3, Lockpicking 1 | 1 | 0 | 202 / 27 |
+| Trucker | Driving 4, Strength 1 | 0 | 0 | 542 / 96 |
+| Pilot | Driving 3, Intimidation 1, Sneaking 1 | 0 | 0 | 145 / 4 |
+| Captain | Driving 3, Negotiation 1, Strength 1 | 0 | 0 | 717 / 38 |
+| Analyst | Hacking 3, Negotiation 2 | 0 | 0 | 672 / 63 |
+| Dealer | Charisma 3, Negotiation 2, Sneaking 1 | 0 (no source offers it) | 0 | 472 / 410 |
+| Lookout | Sneaking 3, Intimidation 1 | 0 (no source offers it) | 0 | 316 / 9 |
+| Driver | Driving 4, Sneaking 1 | 0 (no source offers it) | 0 | 735 / 107 |
+| Scout | Sneaking 2, Charisma 2, Lockpicking 1 | 0 (no source offers it) | 0 | 456 / 18 |
+
+Rank and front seats that are not Well jobs: front (Charisma 2, Negotiation 2), lead (Charisma 3, Negotiation 2, Intimidation 2, Strength 1), made (Intimidation 2, Charisma 2, Negotiation 2, Shooting 1), hustler (Charisma 3, Negotiation 2, Intimidation 1). **No seat reads Explosives or Medicine; only the analyst reads Hacking.** The owner's floor: **50 of each, 100 for dealer, lookout, driver, scout** — none reaches it today.
+
+### List 2 — normal jobs on a person's profile (`TAG118`: 64 jobs before v132 — I had miscounted 65 — 17,598 people, 82 cities; since v132: 109 jobs, 18,640 people)
+
+"Should give" is [PROPOSED] (the owner confirms); "—" = none of the 13 skills fits. Today's link in bold where one exists.
+
+| Job | World / LA | Should give | Seat it matches (v131) |
+|---|---|---|---|
+| **Street** | | | |
+| Dealer | 472 / 410 | Charisma, Negotiation | corner, dealer, hustler, bagger |
+| Muscle | 2,128 / 537 | Strength, Melee, Intimidation | guard, enforcer, overseer |
+| Shooter | 560 / 15 | Shooting, Sneaking | guard, enforcer |
+| Driver | 246 / 88 | Driving | runner, driver, trucker |
+| Smuggler | 144 / 5 | Driving, Sneaking | runner, captain |
+| Fence | 25 / 1 | Negotiation | — |
+| Forger | 102 / 1 | — | — |
+| Hacker | 102 / 0 | Hacking | analyst |
+| Safecracker | 24 / 2 | Lockpicking, Explosives | — |
+| Cook | 48 / 22 | **Chemistry** (today too) | cook, presser |
+| Cleaner | 70 / 1 | Sneaking, Chemistry | — |
+| Gang member | 4,320 / 756 | Melee, Shooting, Intimidation | enforcer |
+| Bookie | 102 / 6 | Negotiation, Charisma | hustler |
+| Arms dealer | 127 / 4 | Negotiation, Shooting | — |
+| Recruit | 77 / 19 | — (**Sneaking, Lockpicking** a little today) | — |
+| **Law** | | | |
+| Police officer | 624 / 87 | Shooting, Intimidation, Driving | — |
+| Detective | 242 / 29 | Intimidation, Sneaking | — |
+| Federal agent | 112 / 8 | Shooting, Hacking | — |
+| Prosecutor | 154 / 5 | Negotiation, Charisma | — |
+| Judge | 159 / 4 | Negotiation | — |
+| Lawyer | 566 / 98 | Negotiation, Charisma | — |
+| Prison guard | 127 / 4 | Intimidation, Melee | guard |
+| Customs officer | 133 / 1 | Intimidation | — |
+| Private detective | 49 / 1 | Sneaking, Lockpicking | lookout, scout |
+| **Politics** | | | |
+| Politician | 902 / 102 | Charisma, Negotiation | — |
+| Aide | 185 / 7 | Charisma | — |
+| Union boss | 127 / 4 | Intimidation, Negotiation | overseer |
+| **Money** | | | |
+| Banker | 130 / 7 | Negotiation | analyst |
+| Accountant | 304 / 48 | Negotiation, Hacking | manager, analyst |
+| Notary | 84 / 6 | Negotiation | — |
+| Import-export broker | 136 / 8 | Negotiation, Charisma | analyst |
+| Casino boss | 240 / 12 | Intimidation, Negotiation | — |
+| Investor | 0 / 0 (nobody has it) | — | — |
+| **Trades** | | | |
+| Mechanic | 241 / 14 | Driving, Lockpicking | driver; a garage |
+| Car dealer | 135 / 4 | Charisma, Driving | front; a garage |
+| Estate agent | 131 / 8 | Charisma, Negotiation | manager, scout, front |
+| Builder | 179 / 20 | Strength, Explosives | harvester, overseer |
+| Dock worker | 386 / 25 | Strength | captain, harvester |
+| Trucker | 169 / 4 | Driving, Strength | driver, trucker |
+| Pilot | 145 / 4 | Driving | pilot |
+| Ship captain | 187 / 8 | **Driving** (today too) | captain |
+| Bar or club owner | 273 / 65 | Charisma, Negotiation | manager, front |
+| Shopkeeper | 124 / 12 | Negotiation | manager, front |
+| Landlord | 80 / 2 | Negotiation | — |
+| Taxi dispatcher | 79 / 1 | Driving | runner, driver, lookout |
+| **Care** | | | |
+| Doctor | 205 / 9 | Medicine | a clinic |
+| Nurse | 182 / 17 | Medicine | a clinic |
+| Chemist | 154 / 5 | Chemistry | bagger, cook, presser; a clinic, a lab |
+| Priest | 78 / 3 | Charisma | — |
+| Teacher | 147 / 11 | Charisma | — |
+| **Fame** | | | |
+| Journalist | 232 / 7 | Charisma, Sneaking | scout |
+| Photographer | 44 / 2 | Sneaking | scout |
+| Charmer | 157 / 8 | Charisma | hustler |
+| Celebrity | 127 / 4 | Charisma | — |
+| Athlete | 258 / 10 | Strength | — |
+| Art dealer | 127 / 4 | Negotiation | — |
+| **Inside people** | | | |
+| Security guard | 188 / 7 | **Shooting** (today too), Intimidation | guard, lookout |
+| Bank manager | 127 / 4 | Negotiation | manager |
+| Jeweller | 127 / 4 | Lockpicking | — |
+| Curator | 127 / 4 | — | — |
+| Armoured-truck driver | 127 / 4 | Driving, Shooting | guard |
+| Dispatcher | 127 / 4 | — | trucker |
+| **Ours** | | | |
+| Family | 114 / 109 | — | — |
+| Soldier | 0 / 0 (our own ranks) | Shooting, Intimidation | lead, made |
+
+**Two gaps the owner wants fixed:** Los Angeles is thin on working trades (4 truckers, 4 pilots, 14 mechanics, 9 doctors, 0 hackers); Medicine and Explosives have people who should carry them and no seat that reads them.
+
+### The plan — four sessions (the owner: "divide this in three sessions to do and also add a fourth one")
+
+The ten ideas were all accepted (1 ok · 2 "love it" · 3 "love it" · 4 ok · 5 "love it, and also people with the good skills from normal jobs that fit in here" · 6 ok · 7 ok, "100 more normal jobs" · 8 ok, "100 more older jobs" · 9 ok · 10 ok).
+
+**Session 72 — v132: the job makes the person** (people and jobs; golden rules 19, 23, 25, 27)
+- **45 new normal jobs** in List 2 (65 → 110): everyday work first — bartender, bouncer, courier, locksmith, paramedic, pharmacist, warehouse hand, waiter, barber, farmhand, janitor, fisherman … each a `TAG118` row with its skills and the seat it suits.
+- **The job makes the skills** (idea 1): one table job → skills for every job of List 2; `sk32` reads it. No name changes; fit numbers in an old save shift.
+- **1,000 new people with normal jobs:** 300 in California, 400 in the rest of the USA, 300 overseas — late name book, a place that exists, ties, the old-game comparison (0 renamed), `place.js`, `rete.js`, `text119.js`.
+- **Fix 1 — Los Angeles' thin trades:** part of California's 300 lifts every working trade in LA to a floor (truckers, pilots, mechanics, doctors, nurses, hackers, lookouts, scouts).
+
+**Session 73 — v133: The Well reads the world** (the picker; golden rules 20, 26, 27) — **built (below: After v133)**
+- **The Well is fed from the normal jobs** (idea 2): people with a normal job who want to go into crime stand in The Well for the seats their job suits.
+- **A floor a job** (idea 3): 50 of each, 100 for dealer, lookout, driver, scout; where the city is short, from other cities with ✈️ and the price.
+- **Jobs from his own skills** (idea 4): a recruit is offered for what he fits best, best first.
+- **Every source has a signature** (idea 5): chemists Chemistry, hackers Hacking, veterans Medicine or Explosives, smugglers Driving; dealer, lookout, driver, scout join the sources; people with the right skills from a normal job fit in here too.
+- **Counts and a reason** (idea 10): a chip a job in The Well's header, an alert under the floor, "why he fits" on the row.
+
+**Session 74 — v134: depth** (seats and time)
+- **Fix 2 — seats for the unused skills** (idea 6): a medic (Medicine) in a clinic or an HQ, a demolition man (Explosives) for raids, a locksmith (Lockpicking) for heists, a tech (Hacking) — each a `FIT98` + `MATCH131` row, built the golden rule 26 way.
+- **Normal jobs up to 100 more** (idea 7): 55 more on top of the 45 of v132 [my reading of "45 more" and "100 more" — say if you meant 145].
+- **100 past jobs** (idea 8, "older jobs"): "ex-army medic, now a bouncer" — a second, older job adds a second skill line; age lifts or lowers the level.
+- **Years on the job** (idea 9): a skill grows with time in a seat; the card reads "Driver · 3 years".
+
+**Session 75 — v135: more people, asked first** (golden rule 27)
+- The chat opens by asking how many more, and where: **recruits for List 1** (The Well), **people for List 2** (normal jobs) and **specialists** (hitmen, lawyers, forgers, hackers, doctors …) — then adds them the same way (late name book, the comparison, the floors).
+
+**Numbers of mine in this plan [PROPOSED]:** the floor in LA a trade (v132), the share of normal-job people who "want in" (v133), 55 + 45 = 100 normal jobs, what a past job adds.
+
+### After v132 (Session 72) — what is built, and the owner's three answers
+
+**The owner (Session 72):** "only 100 more normal jobs" (45 now, 55 in v134 — not 145); "older jobs" = past jobs: yes; and no fixed 100 for the everyday Well jobs — instead **List 3, the Experts**, joins the rule: every job everywhere is covered when people are made, and the normal jobs always far outnumber the experts.
+
+**List 3 — the Experts' jobs (measured at v132):** professionals 399 — Forensic accountant 50 · Wiretap technician 45 · Photographer 44 · The charmer 41 · Forger 40 · Ex-cop 39 · Private detective 38 · Hacker 37 · Records insider 36 · Journalist 29 (`PK41`). Specialists 268 — Hitman 49 · Cleaner 42 · Sniper 41 · Poisoner 39 · Forger 36 · Interrogator 33 · Kidnapper 28 (`SPK46`). Lawyers 383 (by speciality, `lawyers42`). Poaching: the rivals' own people (315 named, 6,597 in the trees). **Experts about 1,050; people with a normal job about 5,930** (groups trade, care, work, money, fame, inside) — keep that distance.
+
+**Built in v132:** the "should give" column of List 2 is now the game's table `JOBSK132` (a job's value, one up or down; raise only — nobody's skill goes down). Not touched by a job: the crew, the family, children, a recruit of The Well, hand-written people (sources `con`, `new32`, `pre`, `cous`) and the rivals' ranks (`riv`, `tree`). **No skill on purpose:** forger, recruit, curator, dispatcher, family, kitchen chef, baker.
+
+**The 45 new jobs** (group 👷 Everyday work, six of them in Care) — job: skills → the seat or building it suits:
+Bartender: Charisma 6, Negotiation 4 → dealer, hustler, manager, front; a bar · Bouncer: Strength 7, Melee 6, Intimidation 6 → guard, enforcer; a club · Courier: Driving 6, Sneaking 5 → runner, driver · Locksmith: Lockpicking 8 → scout · Paramedic: Medicine 7, Driving 5 → driver; a clinic · Pharmacist: Chemistry 6, Medicine 5 → bagger, cook, presser; a clinic, a lab · Warehouse hand: Strength 6 → bagger, harvester · Waiter: Charisma 5, Sneaking 4 → lookout, front · Barber: Charisma 6 → lookout, front · Farmhand: Strength 6 → harvester · Janitor: Sneaking 5, Lockpicking 4 → lookout, scout · Fisherman: Strength 5, Driving 4 → captain; a dock · Taxi driver: Driving 7 → runner, driver, scout · Bus driver: Driving 6 → driver, trucker · Delivery rider: Driving 5, Sneaking 5 → runner, lookout · Electrician: Lockpicking 5, Hacking 4 → scout · Plumber: Strength 5, Lockpicking 4 → — · Welder: Strength 5, Explosives 5 → — · Demolition worker: Explosives 8, Strength 5 → — (a seat in v134) · Firefighter: Strength 7, Medicine 4, Explosives 4 → — · Army veteran: Shooting 7, Strength 6, Medicine 4 → guard, enforcer · Gunsmith: Shooting 6, Lockpicking 4 → — · Computer technician: Hacking 7 → analyst · Programmer: Hacking 8 → analyst · Bookkeeper: Negotiation 6, Hacking 4 → manager, analyst · Cashier: Negotiation 4, Charisma 4 → bagger, front · Office clerk: Negotiation 4 → manager · Salesman: Charisma 7, Negotiation 6 → dealer, hustler, front · Street vendor: Charisma 5, Sneaking 5 → corner, dealer, lookout · Kitchen chef: — → front; a restaurant · Baker: — → front; a bakery · Butcher: Melee 6, Strength 5 → enforcer; a butcher shop · Lab technician: Chemistry 7 → cook, presser; a lab · Veterinarian: Medicine 7 → a clinic · Dentist: Medicine 6 → a clinic · Care worker: Medicine 5, Charisma 4 → a clinic · Boxing trainer: Melee 8, Strength 7 → enforcer · Gym coach: Strength 7, Melee 5 → enforcer · Doorman: Charisma 5, Intimidation 4 → guard, lookout · Hotel clerk: Charisma 5, Negotiation 4 → lookout, front · Parking valet: Driving 6, Sneaking 4 → driver, lookout; a garage · Tow-truck driver: Driving 6, Lockpicking 5 → driver, trucker; a garage · Crane and forklift operator: Driving 5, Strength 5 → trucker, harvester; a dock · Deckhand: Strength 6, Driving 4 → captain; a dock · Baggage handler: Strength 5, Sneaking 5 → runner, bagger; an airfield.
+
+**The 1,000 (source `wk`, derived from the seed, never stored):** California 300 — Los Angeles 140, San Diego 45, San Jose 28, San Francisco 28, Santa Ana 22, San Bernardino 19, Fresno 18. Rest of the USA 400 — New York City 60, Chicago 36, Miami 34, Houston 30, Detroit 30, Philadelphia 26, Dallas 26, Phoenix 24, Las Vegas 24, Atlanta 24, San Antonio 20, Austin 18, El Paso 16, Cleveland 16, Charlotte 16. Overseas 300 — seven in each of the 43 cities abroad (Pattaya six). Jobs by weight from the 45 new ones and 20 older trades (`POOL132`); no official, no street trade. **Los Angeles' thin trades (fix 1):** its first 72 are fixed — six each of trucker, pilot, mechanic, doctor, nurse, computer technician, programmer, paramedic, locksmith, taxi driver, courier, janitor; a sample game of LA counts 11 truckers, 10 pilots, 20 mechanics, 12 doctors, 22 nurses, 40 people with Hacking 6+, 70 with Medicine 6+ (the six of each are fixed; the older counts move with the seed). New York City's first 45 carry every new job once. **Names:** in the USA from `LATE132` — six cultures, 221 surnames that stood nowhere in the file, mixed by region (`MIX132`); abroad from the country's page (`late129`). **Ties:** the next of the 1,000 in the same city (a ring) and one of the town's job-seekers who stay — seen from both sides. **Proof (`same25.js`):** a game of the v131 file loaded in v132 — 34,600 entries by id → name, job and city: 0 changed, 0 gone.
+
+**Still to do from the plan:** Session 73 = v133 (The Well reads the world; the floor of 50 a Well job and more for the everyday ones), Session 74 = v134 (seats for Medicine, Explosives, Lockpicking, Hacking — fix 2; 55 more normal jobs; 100 past jobs; years on the job), Session 75 = v135 (more people, asked first — all three lists, normal jobs always the bulk).
+
+### After v133 (Session 73) — what is built
+
+**Who stands in The Well (measured on sample games):** about 3,600–3,800 ordinary adults (18–55; sources `wk`, `stay`, `wf`, `nc` and the street rank of `loc`) fit at least one seat — by their trade (`MATCH131`) or by a raw fit of 60 or more. About 1,000 of them want in: every job-seeker who stays (about 520) and 12 % of the others (about 310 of the world fill, 105 of the 1,000 with a normal job, 40 locals). Each stands for his three best seats. With the recruits of the sources every job is at or above its floor world-wide (pilot and presser exactly 50; scout about 100; driver about 280).
+
+**The floor:** 50 a job, 100 for dealer, lookout, driver, scout. Too few who want a job → the next most willing who fit it are asked until the floor stands. **A city:** the seat picker lists the seat's city first (who wants the seat, then the city's next most willing), then the best of other cities up to the floor; only someone from another country flies (✈️, v131's price). **Los Angeles is thin:** about 190 of its ordinary adults fit a seat, so a guard seat there reads "50 stand here: 12 in Los Angeles, 38 from other cities" — more Los Angeles people belong in Session 75.
+
+**A recruit's seats:** the three his own numbers fit best, his source's own seats with +10 (`SRCX133`: dealer, lookout, driver and scout joined the sources). **Signatures (`SIG133`, raise only):** street Charisma 5, Sneaking 5 · prison Intimidation 6, Melee 6 · Italy Intimidation 6, Negotiation 5 · Dominicans Driving 6, Sneaking 5 · veterans Shooting 7 and Medicine or Explosives 6 · defectors Intimidation 5, Sneaking 5 · chemists Chemistry 8 · farm Strength 6 · bikers Driving 7, Melee 5 · church Negotiation 6, Charisma 6 · hackers Hacking 8, Negotiation 5 · smugglers Driving 7, Sneaking 6 (the rest: `SIG133` in the game file). **What stands in The Well is what you get:** the skills and the fit are the same before and after hiring.
+
+**Where to see it:** Family & Crew › Recruiting › ⛲ By Job (counts a job, the best people, why each fits, HIRE); any seat › ⛲ The Well (the count, the city and the rest, the why-line on every row); the alert "The Well is short for …".
+
+**Still to do from the plan:** Session 74 = v134 (seats for Medicine, Explosives, Lockpicking, Hacking; 55 more normal jobs; 100 past jobs; years on the job), Session 75 = v135 (more people, asked first — all three lists, normal jobs always the bulk; Los Angeles first).

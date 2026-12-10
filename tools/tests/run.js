@@ -13,7 +13,7 @@ const path = require("path");
 const DIR = __dirname;
 const GROUPS = {
   // a change to people, seats, names or places (golden rules 19, 23, 24, 25, 26)
-  people: ["v129", "v128", "v125", "v122", "v118", "v118b", "place", "rete", "text119"],
+  people: ["v133","v132", "v131", "v130", "v129", "v128", "v125", "v122", "v118", "v118b", "place", "rete", "text119"],
   // a painted city or anything on its map (golden rule 24)
   city: ["city", "place", "v120", "v121", "v123", "v126", "v127", "v128"],
   // the frame, the pages and the popups (golden rules 9, 10, 13, 21)
@@ -42,7 +42,7 @@ function once(t, H) {
   const out = (r.stdout || "") + (r.stderr || "");
   fs.writeFileSync(path.join(DIR, "shots", `log_${t}_${H}.txt`), out);
   const lines = out.split("\n").map(s => s.trimEnd()).filter(Boolean);
-  const bad = lines.filter(s => /✘|✗|\bFAIL\b|^Error|page error|Uncaught/i.test(s) && !/\b0 failed\b|no page errors|0 page errors/i.test(s));
+  const bad = lines.filter(s => /✘|✗|\bFAIL\b|^Error|page error|Uncaught/i.test(s) && !/^\s*(✔|OK\b)/.test(s) && !/\b0 failed\b|\b0 FAIL\b|\b0 ✘|no page errors|0 page errors/i.test(s));
   const sum = [...lines].reverse().find(s => /passed|failed|gaps|ok\b/i.test(s)) || lines[lines.length - 1] || "(no output)";
   const failed = r.status !== 0 || r.error || /\b[1-9]\d* failed\b/.test(sum) || bad.length > 0;
   return { failed: !!failed, bad, sum: sum.trim(), s: Math.round((Date.now() - t0) / 1000), timeout: r.error && r.error.code === "ETIMEDOUT" };
