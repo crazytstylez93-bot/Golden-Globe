@@ -1866,3 +1866,30 @@ After the fix the comparison says: 2,054 officials the same, 0 renamed, 100 new;
 **Not built on purpose:** the country-wide names (Sureños, La Eme) have no Santa Ana chapter in their trees — an existing organisation never gains a city.
 
 **Tests:** `v126.js` (62 checks at 1440 and 1294), `place.js` gaps 0 over 101 districts, `city.js` on all five painted cities at both heights; `city.js` had a test bug (a city name with brackets read as a pattern).
+
+## Session 68 — v127: Miami, Detroit and New York City painted (Session B) (2026-12-10)
+
+**The owner:** "do session b" (and, after a usage limit: "Please continue from where you left off").
+
+**How it was read:** Session B of `docs/CITY_PLAN.md` §6 — Miami, Detroit (with Springwells as its 18th district, the owner's word of 2026-12-09) and New York City as painted district cities, rows only (golden rule 24), with golden rule 25: their people from the late name book and the old-game comparison showing nobody renamed. Session C is not started.
+
+**Built (v127 — rows in place, no new code block, no saved state):**
+- **Miami** — 14 districts traced from the owner's poster (Model City, Little Haiti, Upper Eastside, Design District, Allapattah, Wynwood, Edgewater, Overtown, Flagami, Little Havana, Downtown, Brickell, Coral Way, Coconut Grove), 112 real streets, a focus per district (the port Downtown, the river in Allapattah, the airport at Flagami, the banks of Brickell), 42 district officials. Its streets: Zoe Pound, The Corporation, the John Doe Boys, the International Posse, the Young Latin Organization and the Miami River Crips (the old row), with the Latin Kings, Bloods and Jamaican Posse at their real strength.
+- **Detroit** — 18 districts (the 17 labelled ones and Springwells), 144 real streets, a focus per district (the border at Mexicantown, Downtown, Jefferson Chalmers and Belle Isle; labs in Brightmoor and Highland Park; Eastern Market's warehouses), 54 district officials. Its streets: Young Boys Inc., the Chaldean Mafia, the Seven Mile Bloods, the Latin Counts, the Bagley Boys and Best Friends, with the Vice Lords, Gangster Disciples, Bloods and Latin Kings at their real strength. The Detroit Highwaymen's mother chapter already stood here (v121).
+- **New York City** — 35 districts in five boroughs on **one** painted map (Manhattan 7, the Bronx 7, Queens 7, Brooklyn 8, Staten Island 6), 280 real streets, a focus per district, 105 district officials. Its streets: the Trinitarios (the old row), Dominicans Don't Play, the Bath Avenue Crew, the Pleasant Avenue Crew, the Ozone Park Boys, the Ghost Shadows, the Flying Dragons, the Potato Bag Gang, the Rudaj Organization and the Westies, with the Latin Kings, Bloods, Crips, MS-13, Netas and Jamaican Posse at their real strength.
+- **The late name book has a page a state** (`LATE127`): Florida 111 surnames (Cuban 48%, white 24%, Haitian 16%, black 12%), Michigan 115 (black 50%, Polish 14%, Arab and Chaldean 14%, white 12%, Latino 10%), New York 200 (Italian 16%, Dominican 14%, black 14%, Puerto Rican 10%, Jewish 10%, Caribbean 8%, Irish 8%, Chinese 8%, South American 7%, Russian and Ukrainian 5%) — all [PROPOSED]; every surname stands nowhere else in the file nor on another page; every first name reads as its gender. California keeps `LATE126N`.
+- **New name pools for the outfits' trees** (new keys only, so no old tree moves): Haitian, Chaldean, Irish names and nicknames; Italian, Russian, Chinese, Albanian and Cuban crews with their own nicknames and faces.
+- **Family in Detroit:** no hand-written recruit named Detroit, so four Los Angeles recruits got a relative there by name (`KIN127`: a cousin with a shop, a brother who drives a truck, a sibling, a brother who is a mechanic). Miami and New York had ties already.
+- **The posters** moved from `docs/reference/cities/` (now empty) to `images/maps/`, whole.
+- **A building's address (in place, the v22 `buyBuilding`):** a building bought in a painted city stood on a Los Angeles street ("3767 El Segundo Blvd" in Midtown Manhattan — so it was in San Diego and every painted city since v55). It now stands on one of its own district's eight streets (`st127`). Buildings already bought keep their address.
+
+**Golden rule 25, proven:** a game started on the last commit (v126), saved and loaded in the new file: 2,154 officials the same, **0 renamed**, 201 new; 100 old trees the same, **0 changed**, 20 new; 62 cities' locals identical and Miami, Detroit and New York only gain people (24 → about 35, 39 and 55 by seed, all 24 old kept); 0 Registry names gone (about 15,700 → 16,200; run three times on three seeds, the last on the final file); every street person, professional, specialist, lawyer, cartel contact and world-fill job kept; the old organisations in their old order.
+
+**My decisions (the owner may overrule):**
+- New York is one map of 35 districts with the borough as a field on each district (shown first in the district panel), not a zoom level between city and district as `docs/CITY_PLAN.md` §3 once recommended: the poster is one picture, every district is large enough to click, and a new level would have been new code on every map system. `city.js` allows up to 40 districts now.
+- Belle Isle is a district like the others (the poster labels it).
+- Young Boys Inc.'s text speaks of young men, never of children (Family Firewall).
+
+**Seen, not changed:** in New York the Trinitarios and the Bath Avenue Crew are named second and third in most districts with no home outfit (the strongest city-wide names fill what is left — the same rule as in every painted city). An estate bought in the city-wide place of Miami, Detroit or New York before this version keeps its listing; its place key is the old one (as for every earlier painted city).
+
+**Tests:** `v127.js` (111 checks at 1440 and 1294), `place.js` gaps 0 over 168 districts in nine district cities, `city.js` on all eight painted cities at both heights, the old-game comparison above, and the battery in `docs/BACKLOG.md`.

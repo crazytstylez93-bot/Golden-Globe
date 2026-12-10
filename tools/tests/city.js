@@ -27,7 +27,7 @@ for(const C of CITIES){
 			fields:Z.filter(z=>!(z.n&&z.note&&z.path&&Array.isArray(z.t)&&z.t.length&&z.w>=1&&z.pop>=1&&isFinite(z.x)&&isFinite(z.y))).map(z=>z.id),
 			pw:Z.filter(z=>{try{return !(z.pw&&z.pw.length);}catch(e){return true;}}).map(z=>z.id),firstIn:ids.includes(P.first),
 			pl:!!findPlace(P.place),cq:!!CQ29.find(q=>q.c===C),kind:(city90(C)||{}).kind,units:districtsOf(C).length};},C);
-	T(r.n>=8&&r.n<=30,`${r.n} districts`);T(r.uniq&&r.inBy&&r.cityOk,"ids unique, every district in SD_BY55 with its city and place");
+	T(r.n>=8&&r.n<=40,`${r.n} districts`);T(r.uniq&&r.inBy&&r.cityOk,"ids unique, every district in SD_BY55 with its city and place");
 	T(!r.fields.length,"every district has a name, a note, an outline, tags, wealth, people and a label point"+(r.fields.length?": missing "+r.fields.join(","):""));
 	T(!r.pw.length,"every district has the powers that hold it"+(r.pw.length?": none in "+r.pw.join(","):""));
 	T(r.firstIn&&r.pl&&r.cq,"the first district, the old place and the conquest row exist");T(r.kind==="district"&&r.units===r.n,"the place table: a district city with "+r.units+" units");

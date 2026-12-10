@@ -221,4 +221,12 @@ So a state with one hub city holds about 130–210 people today (Florida: 28 sta
 | Specialists | 40 | Recruiting › Specialists |
 | Lawyers | 40 | Recruiting › Lawyers |
 
-**How they are made so that nobody is renamed (built in v126, used by the engine):** a page of the late name book per language (`LATE126N`: surnames no older list holds), officials named last (`late126`), the place's own name stream (`rng(seed|…|<place>)`, never the shared counter), organisations appended at the end. `place.js` will count the people of every state / country opened after the rule and call fewer than 400 a gap.
+**How they are made so that nobody is renamed (built in v126, used by the engine):** a page of the late name book per language (`LATE126N`: surnames no older list holds; **since v127 a page a state in `LATE127`** — Florida, Michigan, New York — with its own mix of groups, each group {e the face's colour, m, f, l}; a painted city in a new state needs its state's page first, and every surname on it must stand nowhere else in the file), officials named last (`late126`), the place's own name stream (`rng(seed|…|<place>)`, never the shared counter), organisations appended at the end. `place.js` will count the people of every state / country opened after the rule and call fewer than 400 a gap.
+
+**A painted city in a new state — what Session 68 (v127) added to the checklist:**
+
+1. The state's page in `LATE127` (about 110–200 surnames; the mix [PROPOSED] follows who lives there). Check every surname against the whole file and the other pages, and every first name against `gender53` — never change `FEM53` for it.
+2. An outfit whose people are of a culture no pool holds gets a **new** pool key in `NP118B` / `NK118B` / `EK118B` (v127 added `ht`, `chd`, `ir`, `ita`, `rus`, `chn`, `alb`, `cu`). Never reuse or change a key an old organisation uses.
+3. If no hand-written recruit names the city, give it family from Los Angeles by name in `KIN127` (`city.js` asks for a tie).
+4. A city of more than 24 districts (New York: 35) stays one map; a group above the district (the borough) is a field on the zone and the first words of its text.
+5. Then the proof of golden rule 25.4: the last commit's game loaded in the new file — 0 renamed.

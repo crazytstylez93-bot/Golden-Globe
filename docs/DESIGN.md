@@ -1277,3 +1277,99 @@ Links: US-101 to San Francisco and Los Angeles, SR-152 to Fresno (sister). 24 ci
 
 **About 400 recruitable people for every new state or country** (golden rule 25.1) — the rule is written; the engine is Session C. The split [PROPOSED] and what a place holds today are in `docs/GENERATION.md` › People of a new place.
 
+
+## v127 — Miami, Detroit and New York City (Session 68; Session B of the painted cities)
+
+Three more painted district cities, rows only — no new screen, no new rule for the player. Each opens as every painted city does: first contact in the hub, then OPEN THE CITY MAP in its state's panel. Nine district cities, 168 districts, 120 organisations with trees.
+
+**Miami** — the sixth painted city (Florida). Sea, air and wash: the port and the river, the airport behind Flagami, bank towers on Brickell, Calle Ocho, Little Haiti and Liberty City.
+
+| District | Wealth | Focus | Who holds it |
+|---|---|---|---|
+| Model City | poor | Dealing hub | John Doe Boys, Bloods, Zoe Pound |
+| Little Haiti | poor | Dealing hub | Zoe Pound, The Corporation, John Doe Boys |
+| Upper Eastside | high | Laundering, Dealing hub | Zoe Pound, The Corporation, John Doe Boys |
+| Design District | high | Laundering | Zoe Pound, The Corporation, John Doe Boys |
+| Allapattah | low | Warehouses, Sea connect | International Posse, Miami River Crips, Zoe Pound |
+| Wynwood | mid | Dealing hub, Laundering | Latin Kings, International Posse, Zoe Pound |
+| Edgewater | high | Laundering | Zoe Pound, The Corporation, John Doe Boys |
+| Overtown | poor | Dealing hub | Miami River Crips, Crips, Zoe Pound |
+| Flagami | low | Air connect, Dealing hub | The Corporation, Latin Kings, Zoe Pound |
+| Little Havana | low | Dealing hub, Laundering | The Corporation, Young Latin Organization, Zoe Pound |
+| Downtown | high | Sea connect, Laundering | Zoe Pound, The Corporation, John Doe Boys |
+| Brickell | rich | Laundering | Zoe Pound, The Corporation, John Doe Boys |
+| Coral Way | mid | Laundering, Dealing hub | Young Latin Organization, Zoe Pound, The Corporation |
+| Coconut Grove | rich | Sea connect, Laundering | Zoe Pound, The Corporation, John Doe Boys |
+
+Links: I-75 to Atlanta, I-95 to Charlotte; sister city New York City. 30 city seats and three officials a district (42). The Warlocks' mother chapter (v121).
+
+**Detroit** — the seventh painted city (Michigan), 18 districts with Springwells (the owner, 2026-12-09). Border and lab: the bridge and the tunnel to Windsor, the river, Eastern Market's warehouses, empty blocks in Brightmoor and Highland Park.
+
+| District | Wealth | Focus | Who holds it |
+|---|---|---|---|
+| Brightmoor | poor | Labs, Dealing hub | Vice Lords, Young Boys Inc., Chaldean Mafia |
+| Grandmont Rosedale | high | Laundering | Vice Lords, Young Boys Inc., Chaldean Mafia |
+| Palmer Woods | rich | Laundering | Chaldean Mafia, Young Boys Inc., Seven Mile Bloods |
+| Highland Park | poor | Labs, Warehouses | Chaldean Mafia, Gangster Disciples, Young Boys Inc. |
+| Hamtramck | low | Dealing hub, Warehouses | Gangster Disciples, Young Boys Inc., Chaldean Mafia |
+| New Center | mid | Laundering, Dealing hub | Young Boys Inc., Chaldean Mafia, Seven Mile Bloods |
+| East English Village | mid | Dealing hub, Air connect | Seven Mile Bloods, Young Boys Inc., Chaldean Mafia |
+| Jefferson Chalmers | low | Border, Sea connect | Crips, Young Boys Inc., Chaldean Mafia |
+| Indian Village | rich | Laundering | Young Boys Inc., Chaldean Mafia, Seven Mile Bloods |
+| West Village | mid | Laundering, Dealing hub | Best Friends, Young Boys Inc., Chaldean Mafia |
+| Eastern Market | low | Warehouses, Dealing hub | Best Friends, Young Boys Inc., Chaldean Mafia |
+| Midtown | mid | Dealing hub, Laundering | Young Boys Inc., Chaldean Mafia, Seven Mile Bloods |
+| Woodbridge | low | Dealing hub | Young Boys Inc., Chaldean Mafia, Seven Mile Bloods |
+| Springwells | poor | Warehouses, Labs | Latin Counts, Bagley Boys, Young Boys Inc. |
+| Corktown | mid | Laundering, Dealing hub | Bagley Boys, Young Boys Inc., Chaldean Mafia |
+| Mexicantown | low | Border, Dealing hub | Latin Counts, Latin Kings, Young Boys Inc. |
+| Downtown | high | Laundering, Border | Young Boys Inc., Chaldean Mafia, Seven Mile Bloods |
+| Belle Isle | mid | Border, Sea connect | Young Boys Inc., Chaldean Mafia, Seven Mile Bloods |
+
+Links: I-90 to Cleveland, I-94 to Chicago (sister city), the Ambassador Bridge at Windsor to Toronto. 24 city seats and three officials a district (54), the Detroit Highwaymen's mother chapter (v121). Four Los Angeles recruits have family here (`KIN127`).
+
+**New York City** — the eighth painted city (New York): **one map of 35 districts in five boroughs**. Deal, sea and wash. The borough stands first in every district's text; there is no borough level to click through.
+
+| District (borough) | Wealth | Focus | Who holds it |
+|---|---|---|---|
+| Washington Heights (Manhattan) | low | Dealing hub, Warehouses | Trinitarios, Dominicans Don't Play, Bath Avenue Crew |
+| Harlem (Manhattan) | low | Dealing hub, Laundering | Pleasant Avenue Crew, Trinitarios, Bath Avenue Crew |
+| Upper West Side (Manhattan) | rich | Laundering | Trinitarios, Bath Avenue Crew, Pleasant Avenue Crew |
+| Midtown (Manhattan) | rich | Laundering, Dealing hub | The Westies, Trinitarios, Bath Avenue Crew |
+| Greenwich Village (Manhattan) | rich | Laundering, Dealing hub | Trinitarios, Bath Avenue Crew, Pleasant Avenue Crew |
+| Lower East Side (Manhattan) | mid | Dealing hub, Laundering | Ghost Shadows, Trinitarios, Bath Avenue Crew |
+| Financial District (Manhattan) | rich | Laundering, Sea connect | Trinitarios, Bath Avenue Crew, Pleasant Avenue Crew |
+| Riverdale (The Bronx) | rich | Laundering | Trinitarios, Bath Avenue Crew, Pleasant Avenue Crew |
+| Fordham (The Bronx) | low | Dealing hub | Trinitarios, Bath Avenue Crew, Pleasant Avenue Crew |
+| Belmont (The Bronx) | mid | Laundering, Dealing hub | Pleasant Avenue Crew, Trinitarios, Bath Avenue Crew |
+| Pelham Bay (The Bronx) | mid | Dealing hub, Laundering | Rudaj Organization, Trinitarios, Bath Avenue Crew |
+| Mott Haven (The Bronx) | poor | Dealing hub, Labs | Dominicans Don't Play, Trinitarios, Bath Avenue Crew |
+| Hunts Point (The Bronx) | poor | Warehouses, Sea connect | Trinitarios, Bath Avenue Crew, Pleasant Avenue Crew |
+| Throgs Neck (The Bronx) | mid | Laundering, Sea connect | Rudaj Organization, Trinitarios, Bath Avenue Crew |
+| Astoria (Queens) | mid | Dealing hub, Laundering | Rudaj Organization, Trinitarios, Bath Avenue Crew |
+| Long Island City (Queens) | high | Warehouses, Labs | Trinitarios, Bath Avenue Crew, Pleasant Avenue Crew |
+| Jackson Heights (Queens) | low | Dealing hub, Air connect | Latin Kings, Trinitarios, Bath Avenue Crew |
+| Flushing (Queens) | mid | Laundering, Dealing hub | Flying Dragons, Trinitarios, Bath Avenue Crew |
+| Forest Hills (Queens) | high | Laundering | Ozone Park Boys, Trinitarios, Bath Avenue Crew |
+| Jamaica (Queens) | low | Air connect, Dealing hub | Ozone Park Boys, MS-13, Trinitarios |
+| Rockaway (Queens) | low | Sea connect, Dealing hub | Crips, Trinitarios, Bath Avenue Crew |
+| Williamsburg (Brooklyn) | high | Laundering, Labs | Trinitarios, Bath Avenue Crew, Pleasant Avenue Crew |
+| Bushwick (Brooklyn) | low | Labs, Dealing hub | Latin Kings, Trinitarios, Bath Avenue Crew |
+| Downtown Brooklyn (Brooklyn) | high | Sea connect, Laundering | Trinitarios, Bath Avenue Crew, Pleasant Avenue Crew |
+| Bedford-Stuyvesant (Brooklyn) | low | Dealing hub | Bloods, Trinitarios, Bath Avenue Crew |
+| Crown Heights (Brooklyn) | poor | Dealing hub | Bloods, Trinitarios, Bath Avenue Crew |
+| Bay Ridge (Brooklyn) | mid | Warehouses, Sea connect | Bath Avenue Crew, Trinitarios, Pleasant Avenue Crew |
+| Flatbush (Brooklyn) | low | Dealing hub, Warehouses | Crips, Trinitarios, Bath Avenue Crew |
+| Coney Island (Brooklyn) | low | Dealing hub, Laundering | Bath Avenue Crew, Potato Bag Gang, Trinitarios |
+| Port Richmond (Staten Island) | low | Sea connect, Warehouses | Trinitarios, Bath Avenue Crew, Pleasant Avenue Crew |
+| St. George (Staten Island) | mid | Laundering, Sea connect | Bloods, Trinitarios, Bath Avenue Crew |
+| New Springville (Staten Island) | mid | Warehouses, Laundering | Trinitarios, Bath Avenue Crew, Pleasant Avenue Crew |
+| New Dorp (Staten Island) | high | Laundering | Trinitarios, Bath Avenue Crew, Pleasant Avenue Crew |
+| Great Kills (Staten Island) | high | Sea connect, Laundering | Trinitarios, Bath Avenue Crew, Pleasant Avenue Crew |
+| Tottenville (Staten Island) | mid | Labs, Sea connect | Trinitarios, Bath Avenue Crew, Pleasant Avenue Crew |
+
+Links: I-95 to Philadelphia, I-80 to Cleveland, I-87 to Montreal; sister city Miami. 30 city seats and three officials a district (105). Where no outfit has its home, the strongest city-wide names are listed (the rule of every painted city).
+
+**The late name book, a page a state (golden rule 25).** The 201 new district officials and the district people of the three cities carry surnames from their own state's page — Florida 111 surnames [PROPOSED mix: Cuban 48%, white 24%, Haitian 16%, black 12%], Michigan 115 [black 50%, Polish 14%, Arab and Chaldean 14%, white 12%, Latino 10%], New York 200 [Italian 16%, Dominican 14%, black 14%, Puerto Rican 10%, Jewish 10%, Caribbean 8%, Irish 8%, Chinese 8%, South American 7%, Russian and Ukrainian 5%]. The surname gives the portrait its colour. The outfits' trees have new name pools (Haitian, Chaldean, Irish, Italian-American, Russian, Chinese, Albanian, Cuban) with their own nicknames. Checked by loading a v126 game in the new file: 0 officials renamed, 0 trees changed, 0 names gone.
+
+**A building's address.** A building bought in a painted city stands on one of its own district's eight streets — the streets its locals live on (before v127 it was given a Los Angeles street). Buildings bought earlier keep their address.

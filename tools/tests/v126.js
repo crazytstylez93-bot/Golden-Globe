@@ -77,13 +77,13 @@ r=await p.evaluate(([SA,SJ])=>{const o={};const L=new Set();Object.values(LATE12
 	const others=[];cities90().forEach((C,c)=>{if(c===SA||c===SJ)return;if(locals91(c).some(q=>L.has(last(q.n))))others.push(c);});o.others=others;
 	o.pro=allPros41().some(q=>L.has(last(q.n)))||lawyers42().some(q=>L.has(last(q.n)))||sp46().some(q=>L.has(last(q.n)));
 	const T=trees118b();let tl=0;Object.keys(T.o).forEach(id=>{if(/^x121_(ftroop|santanita|bdelhi|lopers|logansa|natoma|sjg|ehp|vhs|vtg|spv)$/.test(id))return;const B=T.o[id];B.ppl.forEach((P,i)=>{try{if(L.has(last(name118b(B,i))))tl++;}catch(e){}});});o.treeLate=tl;
-	o.order=fillOrder126().map(x=>x[0]+(x[2]?"*":"")).slice(-6);o.orgs=[...orgs34().keys()].slice(-11);return o;},[SA,SJ]);
+	o.order=fillOrder126().map(x=>x[0]+(x[2]?"*":"")).slice(-6);{const K=[...orgs34().keys()],i=K.indexOf("x121_ftroop");o.orgs=K.slice(i,i+11);o.after=K.slice(i+11).every(k=>/^x121_/.test(k));o.before=K.slice(0,i).filter(k=>/^x121_/.test(k)).length;}return o;},[SA,SJ]);
 T(r.late===100,"100 new officials ("+r.late+")");T(r.lateBook&&r.names,"each carries a late surname and no name twice");T(r.oldClean,"no old official has one");
 T(!r.bg.length,"every first name of the book reads as its gender"+(r.bg.length?": "+r.bg.join(","):""));T(r.eth,"the faces get their colour from the surname");
 T(r.sjNew>=5&&r.sjOld>=1,"San Jose's district people come from the book ("+r.sjNew+"), the earlier ones keep theirs ("+r.sjOld+")");
 T(!r.others.length,"no other city has a late name"+(r.others.length?": "+r.others.slice(0,4).join(","):""));T(!r.pro,"no professional, lawyer or specialist has one");T(r.treeLate===0,"no older tree has one");
 T(r.order.some(x=>x===SA+"*")&&r.order.some(x=>x===SJ+"*"),"both cities keep their old turn in the fill: …"+r.order.join(" · "));
-T(/x121_spv$/.test(r.orgs[r.orgs.length-1])&&r.orgs[0]==="x121_ftroop","the eleven new outfits stand at the end of the list");
+T(/x121_spv$/.test(r.orgs[r.orgs.length-1])&&r.orgs[0]==="x121_ftroop"&&r.after,"the eleven outfits of v126 stand in a row at the end of the old list (only later outfits follow)");
 r=await p.evaluate(()=>{const a=JSON.stringify([W2.bribes.map(b=>b.n),[...cities90().keys()].map(c=>locals91(c).map(x=>x.n))]);WF118=null;if(typeof REG118!=="undefined")try{REG118=null;}catch(e){}genBribes&&0;const b=JSON.stringify([W2.bribes.map(b=>b.n),[...cities90().keys()].map(c=>locals91(c).map(x=>x.n))]);return a===b;});
 T(r,"a fresh fill gives the same names");
 

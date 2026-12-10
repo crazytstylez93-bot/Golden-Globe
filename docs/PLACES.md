@@ -22,12 +22,12 @@ The focus kinds: 💊 Dealing hub · ⚓ Sea connect · ✈️ Air connect · �
 | ✅ FINISHED | San Francisco | California | 37.77, -122.42 | 💰 Laundering | ⚓ 💊 | — | 0 |
 | ✅ FINISHED | San Jose (13 districts) | California | 37.34, -121.89 | 💰 Laundering | ⚗️ | — | 0 |
 | ✅ FINISHED | Santa Ana (Orange County) (17 districts) | California | 33.75, -117.87 | 💊 Dealing hub | 💰 | — | 0 |
-| ✅ FINISHED | Miami | Florida | 25.76, -80.19 | ⚓ Sea connect | ✈️ 💰 | Florida Everglades | 0 |
+| ✅ FINISHED | Miami (14 districts) | Florida | 25.76, -80.19 | ⚓ Sea connect | ✈️ 💰 | Florida Everglades | 0 |
 | ✅ FINISHED | Atlanta | Georgia | 33.75, -84.39 | 🏭 Warehouses | ✈️ 💊 | — | 0 |
 | ✅ FINISHED | Chicago | Illinois | 41.88, -87.63 | 🏭 Warehouses | 💊 | — | 0 |
-| ✅ FINISHED | Detroit | Michigan | 42.33, -83.05 | 🛂 Border | ⚗️ 💊 | — | 0 |
+| ✅ FINISHED | Detroit (18 districts) | Michigan | 42.33, -83.05 | 🛂 Border | ⚗️ 💊 | — | 0 |
 | ✅ FINISHED | Las Vegas | Nevada | 36.17, -115.14 | 💰 Laundering | 💊 | — | 0 |
-| ✅ FINISHED | New York City | New York | 40.71, -74.01 | 💊 Dealing hub | ⚓ 💰 | — | 0 |
+| ✅ FINISHED | New York City (35 districts) | New York | 40.71, -74.01 | 💊 Dealing hub | ⚓ 💰 | — | 0 |
 | ✅ FINISHED | Charlotte | North Carolina | 35.23, -80.84 | 💰 Laundering | 💊 | — | 0 |
 | ✅ FINISHED | Cleveland | Ohio | 41.50, -81.69 | 💊 Dealing hub | ⚗️ | — | 0 |
 | ✅ FINISHED | Philadelphia | Pennsylvania | 39.95, -75.17 | 💊 Dealing hub | ⚓ | — | 0 |
