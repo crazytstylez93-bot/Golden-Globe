@@ -37725,6 +37725,166 @@ try{const s=LADDER113[0].steps[1],t="Buy a trap house — Luis's rented house on
  const _w=why24;why24=function(c,d){const r=_w.apply(this,arguments);try{if(is(c)&&r&&!rx.test(r[1]||""))return [r[0],[full(c),r[1]].filter(Boolean).join(" · ")];}catch(e){}return r;};
  const _s=supply25;supply25=function(){const r=_s.apply(this,arguments);try{((G.sc24||{}).crews||[]).forEach(c=>{if(is(c)){if(!rx.test(c.why||""))c.why=[full(c),c.why].filter(Boolean).join(" · ");}else if(rx.test(c.why||""))c.why=c.why.replace(rx,"");});}catch(e){}return r;};}
 /* ===================== end v133b ===================== */
+/* ===================== v134: depth (Session 74) =====================
+   The people plan, session 3 (docs/PEOPLE.md › 9; golden rules 20, 26, 27):
+   1. Four seats for the skills no seat read: a medic (Medicine), a demolition man (Explosives), a locksmith (Lockpicking), a tech (Hacking) —
+      four posts of the house on Family & Crew › Bone 17 › The Bench; each is a Well job with its floor.
+   2. 55 more normal jobs (164 in all: "only 100 more" than the first 64), two new groups in BY JOB.
+   3. 100 past jobs: an older person may have had another trade before — it adds a second skill line.
+   4. Years on the job: a trade or a seat held for years counts ("Driver · 3 years"). */
+const V134={heal:.5,jobK:1.5,techK:1,jobMax:10,past:[26,.022,.7],ago:10,yr:[2,10,20],sen:1,senMax:5,log:24}; /* [PROPOSED] */
+function v134Fix(g){g=g||G;if(!g.v134)g.v134={post:{},since:{},saved:0,log:[]};const V=g.v134;V.post=V.post||{};V.since=V.since||{};V.log=V.log||[];V.saved=V.saved||0;return V;}
+
+/* ---------- 1. four seats ---------- */
+Object.assign(ROLES,{medic:["🩺","Medic","Patches up the hurt — the house doctor"],demo:["🧨","Demolition man","Opens walls and doors on a raid"],locksmith:["🔐","Locksmith","Opens locks and safes on a heist"],tech:["📡","Tech","Kills cameras, alarms and phones on a job"]});
+Object.assign(FIT98,{medic:{med:4,cha:1},demo:{exp:4,str:1},locksmith:{loc:4,snk:1},tech:{hak:4,loc:1}});
+/* [key, icon, name, the skill it reads, what it does] */
+const POST134=[["medic","🩺","Medic","med","The house doctor: every hurt hand is back on their feet sooner."],["demo","🧨","Demolition man","exp","Walls, gates and doors: every raid runs a lower risk."],
+	["locksmith","🔐","Locksmith","loc","Locks, safes and vaults: every heist runs a lower risk."],["tech","📡","Tech","hak","Cameras, alarms and phones: every raid, heist and breakout runs a lower risk."]];
+function post134(k){const V=v134Fix(),n=V.post[k];if(!n)return null;if(!G.crew.includes(n)||crewStatus(n)==="dead"){delete V.post[k];return null;}return n;}
+function postOf134(n){const P=(G.v134||{}).post||{};return Object.keys(P).find(k=>P[k]===n)||null;}
+/* what a post gives today → {n, sk, v, on}: the medic's v is days healed a day more, the others' v is risk points off */
+function fx134(k){const n=post134(k);if(!n)return {n:null,sk:0,v:0,on:false};const P=POST134.find(p=>p[0]===k),sk=((sk32(n)||{})[P[3]])||1,st=crewStatus(n),on=st!=="hurt"&&st!=="dead"&&!/prison|jail|arrest/i.test(st);
+	let v=0;if(on)v=k==="medic"?+(V134.heal*sk/10).toFixed(2):Math.min(V134.jobMax,Math.max(0,Math.round((sk-3)*(k==="tech"?V134.techK:V134.jobK))));return {n,sk,v,on};}
+function log134(t){const V=v134Fix();V.log.unshift({d:Math.floor(G.t),t});if(V.log.length>V134.log)V.log.length=V134.log;}
+function setPost134(k,n){const V=v134Fix(),P=POST134.find(p=>p[0]===k);if(!P)return;if(n){const was=postOf134(n);if(was&&was!==k)delete V.post[was];V.post[k]=n;log134(P[1]+" "+n+" takes the post of "+P[2].toLowerCase()+".");}else{const o=V.post[k];delete V.post[k];if(o)log134(P[1]+" "+o+" steps down as "+P[2].toLowerCase()+".");}pass134();save();}
+/* the jobs: a row of the house's own specialist in the risk list */
+{const _r=risk92;risk92=function(T,p){const o=_r.apply(this,arguments);try{if(!T||!o||!o.R||!G.v134)return o;const R=o.R.slice();let d=0;const add=(k,lab)=>{const F=fx134(k);if(F.n&&F.v>0){R.push([lab+": "+F.n.split(" ")[0]+" ("+skn133(POST134.find(q=>q[0]===k)[3])+" "+F.sk+")",-F.v]);d+=F.v;}};
+	if(T.raid)add("demo","🧨 Our demolition man");else if(T.type!=="jail")add("locksmith","🔐 Our locksmith");add("tech","📡 Our tech");if(!d)return o;return Object.assign({},o,{R,v:clamp(o.v-d,5,95)});}catch(e){return o;}};}
+/* the medic: every day a hurt hand heals a part of a day more */
+function med134(){const F=fx134("medic");if(!F.n||!F.v)return 0;const V=v134Fix();let k=0;Object.keys(G.crewState||{}).forEach(n=>{const s=G.crewState[n];if(s&&s.st==="hurt"&&n!==F.n&&s.until>G.t+F.v){s.until-=F.v;k++;}});if(k)V.saved=+(V.saved+k*F.v).toFixed(2);return k;}
+/* a post is a position: the person page, the job tag, and v122's experience (a post trains its skill) */
+{const _p=pos40;pos40=function(n){const out=_p.apply(this,arguments)||[];try{const k=postOf134(n);if(k&&G.crew.includes(n)){const P=POST134.find(q=>q[0]===k);if(!out.some(x=>x.key==="bench:"+k))out.push({o:"b",ic:P[1],t:P[2]+" of the house",key:"bench:"+k,pay:0});}}catch(e){}return out;};}
+{const _s=seat122;seat122=function(n){const r=_s.apply(this,arguments);try{if(r&&!r.idle)return r;const k=postOf134(n);if(k&&G.crew.includes(n))return {r:k,t:POST134.find(q=>q[0]===k)[2].toLowerCase(),city:"Los Angeles"};}catch(e){}return r;};}
+
+/* the sources whose signature fits a new seat offer their men for it */
+[["vets","medic"],["vets","demo"],["hacker","tech"],["halfway","locksmith"],["chem","medic"]].forEach(([s,r])=>{const L=SRCX133[s]||(SRCX133[s]=[]);if(!L.includes(r))L.push(r);});
+
+/* ---------- 2. 55 more normal jobs ---------- */
+const NEWJ134=["carpenter|🪚|Carpenter|builds what a house needs — hidden rooms and false walls|craft|work","roofer|🏠|Roofer|works above the street all day — sees every yard|craft|work","painter|🖌️|House painter|is let into every home on the block — a way in|craft|work",
+	"bricklayer|🧱|Bricklayer|raises a wall in a day — building crews|craft|work","glazier|🪟|Glazier|takes a window out without a sound — a way in|craft|work","miner|⛏️|Miner|has set charges under a mountain — explosives|craft|work",
+	"machinist|⚙️|Machinist|turns any part on a lathe — the armoury|craft|work","railworker|🚆|Rail worker|knows the yards and the night trains — freight|craft|work","scrapdealer|♻️|Scrap dealer|buys metal and asks nothing — what must disappear|craft|work",
+	"tailor|🧵|Tailor|makes a man look like someone else — disguises|craft|work","printer|🖨️|Print-shop worker|knows paper, ink and a clean copy — papers|craft|work","alarmtech|🚨|Alarm installer|wired half the alarms in the district — heists|craft|work",
+	"radiotech|📻|Radio technician|listens to every band — scanners and phones|craft|work","lineman|🔌|Power lineman|can turn a block dark from one pole — heists and raids|craft|work","pyrotech|🎆|Pyrotechnician|makes a bang look like a show — explosives|craft|work",
+	"driller|🛢️|Rig driller|drills through rock for a living — vaults and walls|craft|work","boatmech|⛵|Boat mechanic|keeps the small boats running — sea routes|craft|work","aircraftmech|🛫|Aircraft mechanic|signs off what flies — airfields|craft|work",
+	"autobody|🚗|Body-shop painter|gives a car a new colour overnight — the fleet|craft|work",
+	"hairdresser|💇|Hairdresser|hears every secret under the dryer — the fronts|serve|work","beautician|💅|Beautician|knows who pays for whose nails — the fronts|serve|work","florist|💐|Florist|knows who sends flowers to whom — the fronts|serve|work",
+	"grocer|🥬|Grocer|gives credit to the whole street — the fronts|serve|work","newsagent|📰|Newsstand keeper|stands on the corner from dawn — the street's eyes|serve|street","laundry|🧺|Laundromat keeper|counts coins all day — a quiet front|serve|work",
+	"maid|🛏️|Hotel maid|has a key to every room — rooms and names|serve|work","receptionist|☎️|Receptionist|knows who came to see whom — offices|serve|office","travelagent|🧭|Travel agent|books a trip without a name — routes|serve|office",
+	"croupier|🎲|Croupier|deals and counts without looking — games|serve|suit","dj|🎧|DJ|fills a club and knows its back rooms — the clubs|serve|street","tattooist|🖋️|Tattoo artist|inks the sets and hears their stories — the street|serve|street",
+	"liquorstore|🍾|Liquor-store clerk|sells to the block until midnight — the street|serve|work","gasattendant|⛽|Gas-station attendant|sees every car that leaves town — the runs|serve|work","carwash|🧽|Car-wash worker|cleans what is left in other people's cars — the fleet|serve|work",
+	"foodtruck|🌮|Food-truck cook|parks on a new corner every day — the street|serve|work",
+	"surgeon|🏥|Surgeon|takes a bullet out and writes nothing down — a quiet clinic|care|lab","midwife|🤱|Midwife|is trusted in every house she enters — the families|care|work","physio|💆|Physiotherapist|gets a hurt man walking again — hospital time|care|lab",
+	"orderly|🩹|Hospital orderly|moves the beds and sees who lies in them — hospitals|care|work","mortician|⚰️|Mortician|asks no questions about the dead — a quiet door|care|suit","herbalist|🌿|Herbalist|knows what a plant does to a body — the labs|care|lab",
+	"bailbond|🔗|Bail bondsman|buys people out of a cell for a fee — the courts|money|suit","pawnbroker|💍|Pawnbroker|pays cash for anything with no story — the haul|money|work","moneychanger|💱|Money changer|turns one currency into another — washing|money|office",
+	"insurance|📑|Insurance agent|knows what every building is worth — fires and claims|money|suit","taxadviser|🧮|Tax adviser|makes a number look honest — the books|money|office",
+	"musician|🎸|Musician|plays every bar in town — the clubs|fame|street","actor|🎭|Actor|is someone else for a living — cons|fame|suit","model|👠|Model|is invited where money is — the parties|fame|suit",
+	"radiohost|🎙️|Radio host|is heard by the whole city every morning — the name|fame|suit","stuntman|🤸|Stunt driver|crashes cars and walks away — the getaway|fame|street",
+	"harbourpilot|🛥️|Harbour pilot|brings every ship past the breakwater — the port|trade|work","airtraffic|🗼|Air-traffic controller|sees every plane that is not on the list — airfields|trade|office","freightagent|🚢|Freight forwarder|writes the papers a container travels on — cargo|trade|office",
+	"surveyor|📐|Surveyor|measures land and reads old plans — the next place|trade|office"];
+const NEWID134=[];
+NEWJ134.forEach(s=>{const [id,ic,n,what,grp,face]=s.split("|");NEWID134.push(id);if(TBY118[id])return;const t={id,ic,n,what,grp,face};TAG118.push(t);TBY118[id]=t;});
+if(!GRP125.some(g=>g[0]==="craft"))GRP125.push(["craft","🛠️","Crafts & machines"]);
+if(!GRP125.some(g=>g[0]==="serve"))GRP125.push(["serve","🛎️","Service & shops"]);
+HOOK118.craft=["{He} is good with tools and tired of what an honest day pays.","{He} has been inside half the buildings of the district with a toolbox, and nobody looked twice.","{He} knows a man who needs work done quietly, and has done it before."];
+HOOK118.serve=["{He} smiles at customers all day and remembers every word they say.","{He} knows the faces of the street better than the patrol does.","{He} has been asked to keep a parcel behind the counter more than once."];
+Object.assign(JOBSK132,{carpenter:{str:5,loc:4},roofer:{str:6,snk:4},painter:{snk:5},bricklayer:{str:7},glazier:{loc:6,snk:4},miner:{exp:7,str:7},machinist:{loc:5,sho:4},railworker:{str:6,drv:4},scrapdealer:{neg:6,str:4},tailor:{cha:4},alarmtech:{hak:6,loc:6},radiotech:{hak:6},
+	lineman:{str:5,hak:4,exp:3},pyrotech:{exp:8},driller:{str:7,exp:5},boatmech:{drv:5,loc:5},aircraftmech:{drv:5,loc:5},autobody:{drv:4,loc:4},hairdresser:{cha:6},beautician:{cha:5},florist:{cha:5},grocer:{neg:5},newsagent:{snk:4,cha:4},laundry:{neg:4},maid:{snk:6,loc:3},
+	receptionist:{cha:5,neg:4},travelagent:{neg:5,cha:5},croupier:{neg:5,cha:5,snk:4},dj:{cha:6},tattooist:{cha:5,snk:3},liquorstore:{neg:4,itm:3},gasattendant:{snk:4,drv:3},carwash:{drv:3,snk:4},foodtruck:{cha:5,drv:4},surgeon:{med:9},midwife:{med:6,cha:4},physio:{med:5,str:4},
+	orderly:{str:5,med:4},mortician:{snk:5,chm:4},herbalist:{chm:5,med:4},bailbond:{neg:6,itm:5},pawnbroker:{neg:7,loc:4},moneychanger:{neg:6},insurance:{neg:6,cha:5},taxadviser:{neg:6,hak:4},musician:{cha:6},actor:{cha:7},model:{cha:6},radiohost:{cha:7,neg:4},stuntman:{drv:7,str:5},
+	harbourpilot:{drv:7},airtraffic:{hak:5,neg:4},freightagent:{neg:6,hak:3},surveyor:{snk:4,neg:4}}); /* no skill on purpose: printer */
+/* which seat a job suits — the four new seats first, then the 55 new jobs for the older seats */
+{const M={medic:["doctor","nurse","paramedic","pharmacist","vet","dentist","carer","surgeon","midwife","physio","orderly","herbalist"],demo:["blaster","welder","builder","cracker","firefighter","miner","pyrotech","driller"],
+	locksmith:["locksmith","cracker","jeweller","janitor","mechanic","gunsmith","glazier","alarmtech","machinist","maid"],tech:["hacker","itech","programmer","electrician","alarmtech","radiotech","lineman","airtraffic"],
+	corner:["foodtruck","liquorstore"],dealer:["croupier","foodtruck","liquorstore","dj","tattooist"],hustler:["croupier","bailbond","actor","radiohost"],runner:["gasattendant","carwash","railworker"],driver:["stuntman","autobody","carwash"],trucker:["railworker","freightagent"],
+	captain:["boatmech","harbourpilot"],pilot:["aircraftmech","airtraffic"],bagger:["herbalist","grocer","laundry"],cook:["herbalist"],guard:["bailbond"],enforcer:["miner","bricklayer","driller"],harvester:["bricklayer","miner","carpenter","roofer","orderly"],
+	manager:["grocer","pawnbroker","laundry","receptionist","taxadviser","insurance"],analyst:["taxadviser","moneychanger","freightagent","airtraffic","insurance","travelagent"],overseer:["bricklayer","bailbond"],
+	lookout:["roofer","painter","newsagent","maid","hairdresser","gasattendant","carwash","tattooist","radiotech"],scout:["glazier","surveyor","painter","maid","alarmtech","insurance","travelagent"],
+	front:["hairdresser","beautician","florist","grocer","laundry","tailor","dj","musician","model","receptionist","foodtruck","pawnbroker","scrapdealer"]};
+	Object.keys(M).forEach(k=>{const L=MATCH131[k]||(MATCH131[k]=[]);M[k].forEach(t=>{if(!L.includes(t))L.push(t);});});
+	[["clinic",["surgeon","midwife","physio","orderly","herbalist"]],["garage",["autobody","boatmech","aircraftmech","stuntman"]],["restaurant",["foodtruck","dj","musician"]],["lab",["herbalist"]],["dock",["boatmech","harbourpilot","freightagent","railworker"]],["airfield",["aircraftmech","airtraffic"]]]
+		.forEach(([w,ts])=>{const row=BLD131.find(([re])=>re.test(w));if(row)ts.forEach(t=>{if(!row[1].includes(t))row[1].push(t);});});}
+Object.assign(KNOW132,{carpenter:"can build a room that is on no plan",roofer:"knows every roof and every yard the street cannot see",painter:"has been let into more homes than the postman",bricklayer:"can close a doorway so that it was never there",
+	glazier:"can take out a pane without a sound and put it back",miner:"knows how much powder a wall needs and no more",machinist:"can make the part that is not for sale",railworker:"knows which wagon stands unwatched and for how long",
+	scrapdealer:"buys metal by the ton and never asks where it stood",tailor:"can make a stranger look like he belongs",printer:"knows paper and ink well enough to copy what is official",alarmtech:"knows where the wire runs because he pulled it himself",
+	radiotech:"hears what the patrol cars say to each other",lineman:"can turn a whole block dark from one pole",pyrotech:"knows how to make a bang go exactly where it should",driller:"has gone through harder rock than any vault wall",
+	boatmech:"keeps boats running that are not in any register",aircraftmech:"knows which small planes fly without a logbook",autobody:"can give a car a new colour and a new face overnight",hairdresser:"hears every secret of the street under the dryer",
+	beautician:"knows who pays for whose afternoon",florist:"knows who sends flowers to whom, and who must not know",grocer:"gives the whole street credit and knows who is short",newsagent:"stands on the corner from dawn and misses nothing",
+	laundry:"counts more small change in a day than a bank teller",maid:"has a key to every room and is seen by nobody",receptionist:"knows who came to see whom, and how long they stayed",travelagent:"can book a journey that leaves no name behind",
+	croupier:"counts a table faster than the players can cheat",dj:"knows every back room of every club in town",tattooist:"has inked half the sets and heard all their stories",liquorstore:"knows what the block drinks and who pays late",
+	gasattendant:"sees every car that leaves town at night",carwash:"finds what people forget in their cars",foodtruck:"parks on a new corner every day and knows them all",surgeon:"has taken out bullets that were never reported",
+	midwife:"is trusted in every house of the neighbourhood",physio:"gets a hurt man back on his feet in half the time",orderly:"knows who lies in which bed and who visits",mortician:"has buried secrets with the people who kept them",
+	herbalist:"knows what a leaf does to a body, good and bad",bailbond:"knows who sits in which cell and what it costs to open it",pawnbroker:"pays cash for anything and remembers every face",moneychanger:"turns one currency into another without a receipt",
+	insurance:"knows what every building is worth, standing or burnt",taxadviser:"can make any number look honest",musician:"has played every bar and knows who owns each one",actor:"can be anyone for an evening",model:"is invited wherever the money is",
+	radiohost:"is heard by the whole city before breakfast",stuntman:"can put a car anywhere at any speed",harbourpilot:"has brought every kind of ship past the breakwater",airtraffic:"sees the planes that are on no list",
+	freightagent:"writes the papers a container travels on",surveyor:"reads old plans and knows what lies under a street"});
+/* the pool for the people of v135 and later (never POOL132: a changed weight there would move the jobs of people who already live) */
+const POOL134=NEWID134.map(id=>[id,{surgeon:1,pyrotech:1,driller:1,airtraffic:1,harbourpilot:1,model:1,actor:1,radiohost:1,stuntman:1,miner:1,mortician:1}[id]||3]).filter(([t])=>TBY118[t]);
+
+/* ---------- 3. 100 past jobs ---------- */
+const PAST134=["army medic|med:7,sho:5","army sapper|exp:8,str:5","army driver|drv:7,sho:4","army radio operator|hak:6,snk:4","navy diver|str:6,exp:5","navy engine man|drv:5,loc:5","marine|sho:7,str:6","military policeman|itm:6,sho:5","paratrooper|sho:6,str:6","army cook|chm:4,str:4",
+	"police cadet|sho:5,itm:5","prison guard|itm:6,mel:5","border guard|itm:5,snk:4","night watchman|snk:5,itm:4","store detective|snk:6,itm:4","bodyguard|sho:6,str:6","bouncer|str:7,mel:6","debt collector|itm:7,neg:5","repo man|loc:6,drv:6","bounty hunter|sho:5,snk:6",
+	"amateur boxer|mel:8,str:6","wrestler|str:8,mel:6","street fighter|mel:7,itm:5","football player|str:7","rodeo rider|str:6,drv:4","circus acrobat|snk:6,str:5","stage magician|snk:6,cha:6","pickpocket|snk:8,loc:5","card sharp|neg:6,snk:6","street hustler|cha:6,neg:6",
+	"car thief|drv:6,loc:7","burglar|loc:7,snk:7","getaway driver|drv:8","street racer|drv:8","smuggler's mate|drv:5,snk:6","moonshiner|chm:6,drv:4","poacher|sho:6,snk:6","hunting guide|sho:7,snk:5","trapper|snk:6,str:5","gun-range instructor|sho:8",
+	"long-haul trucker|drv:7,str:4","taxi driver|drv:6","bus driver|drv:6","ambulance driver|drv:7,med:4","motorcycle courier|drv:7,snk:4","rally mechanic|drv:6,loc:5","crop-duster pilot|drv:7","bush pilot|drv:8","merchant sailor|drv:5,str:6","tugboat hand|drv:5,str:5",
+	"fishing skipper|drv:6,str:5","ferry mate|drv:5","dock foreman|str:6,itm:5","crane operator|str:5,drv:5","railway shunter|str:6,drv:4","coal miner|exp:6,str:7","quarry blaster|exp:8","tunnel digger|exp:6,str:7","oil-rig hand|str:7,exp:4","well driller|str:6,exp:5",
+	"fireworks maker|exp:7,chm:5","demolition labourer|exp:6,str:6","welder|str:5,exp:5","safe technician|loc:8","locksmith's apprentice|loc:7","alarm fitter|hak:5,loc:6","telephone engineer|hak:6","radio repairman|hak:6","television repairman|hak:5,loc:4","computer-shop clerk|hak:6,neg:4",
+	"bank teller|neg:6","pawn-shop clerk|neg:6,loc:4","used-car salesman|cha:7,neg:6","door-to-door salesman|cha:7","insurance adjuster|neg:6,snk:4","debt adviser|neg:6","bookmaker's runner|neg:5,snk:5","casino dealer|neg:5,cha:5","bingo caller|cha:6","auctioneer|cha:6,neg:6",
+	"nurse's aide|med:5","field medic|med:7","veterinary assistant|med:6","pharmacy assistant|chm:5,med:4","lab assistant|chm:6","brewery worker|chm:5,str:4","paint mixer|chm:5","pest controller|chm:5,snk:4","dental technician|med:4,loc:4","mortuary assistant|chm:4,snk:5",
+	"church sexton|cha:5,neg:4","union organiser|itm:6,neg:6","street preacher|cha:7","school teacher|cha:6","local reporter|cha:5,snk:5","wedding photographer|snk:5,cha:5","bartender|cha:6,neg:4","hotel porter|snk:5,cha:4","butcher|mel:6,str:5","farmhand|str:6"];
+const PASTSK134=PAST134.map(s=>{const o={};s.split("|")[1].split(",").forEach(p=>{const [k,v]=p.split(":");o[k]=+v;});return o;});
+const PASTN134=PAST134.map(s=>s.split("|")[0]);
+let PC134={s:null,m:new Map()};
+/* a person with a normal job: the years on the job and, for some, an older trade → {tag, y0, p:{i, ago}|null} or null. From the name alone, so it is the same before and after hiring. */
+function past134(n){try{if(!n||!G||BUILD118)return null;if(PC134.s!==G.seed){PC134={s:G.seed,m:new Map()};}const tag=jobSk132(n);if(!tag)return null;let c=PC134.m.get(n);if(c&&c.tag===tag)return c;
+	const yr=Math.floor((G.t||0)/365.25),a0=Math.max(18,(age44(n)||30)-yr),work=Math.max(1,a0-18),r=rng(G.seed+"|pj134|"+n),f1=r(),f2=r(),f3=r(),f4=r();let p=null,y0;
+	if(work>=4&&f1<clamp((a0-V134.past[0])*V134.past[1],0,V134.past[2])){const ago=clamp(1+Math.floor(f3*(work-2)),1,work-1);p={i:Math.floor(f2*PAST134.length)%PAST134.length,ago};y0=clamp(1+Math.floor(f4*ago),1,ago);}
+	else y0=clamp(1+Math.floor(f4*f4*work),1,work);
+	c={tag,y0,p,a0};PC134.m.set(n,c);return c;}catch(e){return null;}}
+function yrs134(n){const P=past134(n);return P?P.y0+Math.floor((G.t||0)/365.25):0;}
+function pastTxt134(n){const P=past134(n);if(!P||!P.p)return "";const ago=P.p.ago+Math.floor((G.t||0)/365.25);return PASTN134[P.p.i]+", "+ago+" year"+(ago===1?"":"s")+" ago";}
+/* the skills: years on the job lift or lower the job's own skills by a step; the older trade adds its line (raise only) */
+{const _s=sk32,C=new Map();let CK="";sk32=function(n){const o=_s.apply(this,arguments);try{if(!o||!n||BUILD118)return o;const P=past134(n);if(!P)return o;const yr=Math.floor((G.t||0)/365.25),ck=G.seed+"|"+yr;if(CK!==ck){C.clear();CK=ck;}
+	const c=C.get(n);if(c&&c.b===o)return c.o;const out=Object.assign({},o),J=JOBSK132[P.tag]||{},y=P.y0+yr,m=y<=V134.yr[0]?-1:y>=V134.yr[2]?2:y>=V134.yr[1]?1:0;
+	if(m)for(const k in J)out[k]=clamp((out[k]||1)+m,1,10);
+	if(P.p){const S=PASTSK134[P.p.i],d=P.p.ago+yr>V134.ago?2:1;for(const k in S){const v=Math.max(3,S[k]-d);if((out[k]||0)<v)out[k]=v;}}
+	C.set(n,{b:o,o:out});return out;}catch(e){return o;}};}
+/* the background text: one more sentence for someone with an older trade */
+{const _b=bg132;bg132=function(x){let s=_b.apply(this,arguments);try{const P=x&&x.n&&past134(x.n);if(P&&P.p&&typeof s==="string"){const fe=x.g==="f",nm=PASTN134[P.p.i],an=/^[aeiou]/i.test(nm)?"an":"a";s+=" Before that "+(fe?"she":"he")+" was "+an+" "+nm+"; some of it has stayed in the hands.";}}catch(e){}return s;};}
+
+/* ---------- 4. years on the job ---------- */
+/* our own people: since when someone holds the seat he holds (kept by the month and when a post changes) */
+function pass134(){const V=v134Fix(),day=Math.floor(G.t||0),keep={};(G.crew||[]).forEach(n=>{let S=null;try{S=seat122(n);}catch(e){}if(!S||S.idle||!S.r)return;const k=S.r+"|"+(S.t||""),R=V.since[n];keep[n]=R&&R.k===k?R:{k,d:day};});V.since=keep;V.at=day;}
+function since134(n){if(!n||!G||!G.crew||!G.crew.includes(n))return null;const V=v134Fix();if(V.at==null)pass134();const R=V.since[n];if(!R)return null;const days=Math.max(0,(G.t||0)-R.d);return {r:R.k.split("|")[0],days,y:Math.floor(days/365.25),m:Math.floor(days/30.44)};}
+function span134(days){const y=Math.floor(days/365.25),m=Math.floor(days/30.44);return y>=1?y+" year"+(y===1?"":"s"):m>=1?m+" month"+(m===1?"":"s"):"new";}
+{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);try{if(G.v134||dateOf(day).d===1){med134();if(dateOf(day).d===1||v134Fix().at==null)pass134();}}catch(e){console.warn("v134",e);}return r;};}
+/* a year in the same seat counts in the fit for that seat (the picker and the pages read fit98) */
+{const _f=fit98;fit98=function(n,role){const f=_f.apply(this,arguments);try{const S=since134(n);if(S&&S.y>0&&S.r===role)return Math.min(100,f+Math.min(V134.senMax,S.y*V134.sen));}catch(e){}return f;};}
+/* the job tag: "Driver · 3 years" for our own, "Locksmith · 6 years" for the world; the older trade in the hover line */
+{const _j=jtag106;jtag106=function(x){let h=_j.apply(this,arguments);try{if(!x||!x.n||typeof h!=="string"||/No Job Listed/.test(h)||/yr134/.test(h))return h;let t="",tip="";
+	if(G.crew.includes(x.n)){const S=since134(x.n);if(S&&S.m>=1)t=span134(S.days);}else{const y=yrs134(x.n);if(y){t=y+" year"+(y===1?"":"s");const p=pastTxt134(x.n);if(p)tip=" Before that: "+p+".";}}
+	if(!t)return h;const i=h.lastIndexOf("</span>");if(i<0)return h;h=h.slice(0,i)+` <small class="yr134">· ${t}</small>`+h.slice(i);if(tip)h=h.replace(/data-tip="([^"]*)"/,(m,a)=>`data-tip="${a}${esc(tip)}"`);return h;}catch(e){return h;}};}
+
+/* ---------- the page: Family & Crew › Bone 17 › The Bench ---------- */
+function benchPage134(){const V=v134Fix();if(V.at==null)pass134();
+	let h=head10("crew","Family & Crew","The Bench: four posts of the house for the skills nobody else uses — a medic, a demolition man, a locksmith and a tech. Whoever sits here works from home: they are not on the job's crew and cannot be caught there.");
+	const cards=POST134.map(([k,ic,nm,sk,what])=>{const F=fx134(k),n=F.n,S=n?since134(n):null,best=n?"":"reads "+skn133(sk);
+		const eff=!n?"VACANT — nothing changes":!F.on?"Laid up — no help until back":k==="medic"?(F.v?"Hurt hands heal "+Math.round(F.v*100)+"% faster":"Too green to help yet"):(F.v?"−"+F.v+" risk on "+(k==="demo"?"every raid":k==="locksmith"?"every heist":"every raid, heist and breakout"):"Too green to help yet (needs "+skn133(sk)+" 4)");
+		return `<div class="bp134 ${n?(F.on&&F.v?"on":"lo"):"vac"}"><div class="bh134"><i>${ic}</i><b>${esc(nm)}</b>${ii(what+" The post reads "+skn133(sk)+": "+(k==="medic"?"each point is "+Math.round(V134.heal*10)+"% faster healing":"each point above 3 takes "+(k==="tech"?V134.techK:V134.jobK)+" off the risk, up to "+V134.jobMax)+". A year on the post adds to the fit, and the post trains the skill (Experience). [PROPOSED]")}</div>
+			<div class="bw134">${n?`${picBox("person:"+n,"","pk125")}<span><b class="pn24" data-p24="${esc(n)}">${esc(short22(n))}</b><small>${skn133(sk)} <b>${F.sk}</b> · fit ${fit98(n,k)}</small><small>on the post: ${S?span134(S.days):"new"}</small></span>`:`<span class="vc134">VACANT</span><small>${best}</small>`}</div>
+			<div class="be134">${esc(eff)}</div>
+			<div class="bb134"><button class="buy g" data-bs134="${k}">${n?"CHANGE":"🪑 SEAT SOMEONE"}</button>${n?`<button class="buy r" data-bx134="${k}">STAND DOWN</button>`:""}</div></div>`;}).join("");
+	h+=`<div class="bg134">${cards}</div>`;
+	h+=`<h4>📒 The bench's book ${ii("What the four posts did. The medic's days are counted from the day the post was first filled.")}</h4>`+T(["When","What"],[[fmtDate(Math.floor(G.t),1),"🩺 Days of healing the medic has saved so far: <b>"+num(V.saved,1)+"</b>"]].concat(V.log.slice(0,8).map(l=>[fmtDate(l.d,1),esc(l.t)])));
+	return h;}
+function benchBind134(){const v=$("#v-crew");if(!v)return;v.querySelectorAll("[data-bs134]").forEach(b=>b.onclick=()=>{const k=b.dataset.bs134,P=POST134.find(q=>q[0]===k),back=()=>manage("crew","The Bench");
+		seat98({id:"v134:"+k,ic:P[1],title:P[2]+" of the house",sub:"The Bench — reads "+skn133(P[3]),role:k,put:n=>{setPost134(k,n);},after:back,back});});
+	v.querySelectorAll("[data-bx134]").forEach(b=>b.onclick=()=>{setPost134(b.dataset.bx134,null);renderPage("crew");});}
+addSec26("crew","Bone 17","The Bench");
+extPage26("crew","The Bench",benchPage134,benchBind134);ICON26["The Bench"]="🧰";
+TUTOR["crew|The Bench"]="The Bench holds four posts of the house, one for each skill no other seat uses. 🩺 The medic (Medicine): every hurt hand heals faster — "+Math.round(V134.heal*10)+"% for each point. 🧨 The demolition man (Explosives): every raid runs a lower risk. 🔐 The locksmith (Lockpicking): every heist runs a lower risk. 📡 The tech (Hacking): every raid, heist and breakout runs a lower risk. On a job the post shows as its own line in the risk list; it helps from a skill of 4 on ("+V134.jobK+" a point, the tech "+V134.techK+", at most "+V134.jobMax+"). SEAT SOMEONE opens the seat picker: The Well lists who stands for the post — doctors and nurses for the medic, miners and welders for the demolition man, locksmiths and alarm installers for the locksmith, programmers and technicians for the tech. By your word anyone of ours can sit. Someone laid up or locked up does not help until back. The post trains its skill like any seat. [PROPOSED numbers]";
+TUTOR["main|Depth"]="A trade leaves its mark. Years on the job: the first two years someone is still learning (the job's skills one lower), from ten years on they are one higher, from twenty two higher. An older trade: many people over 26 did something else before — an army medic who is a bouncer now keeps some Medicine; the hover line on the job says what and how long ago. Our own people: the job tag reads how long they have held their seat, and each full year in the same seat adds "+V134.sen+" to the fit for it (up to "+V134.senMax+"). [PROPOSED numbers]";
+/* ===================== end v134 ===================== */
 
 boot();</script>
 <style id="lc-universal-theme">
@@ -41741,6 +41901,26 @@ body:has(#modal.on) #ms78,body:has(#modal.on) #path59{z-index:39}
 #v-codex .sc103c .buy.hw107x{color:#fff}
 .tel25 .ts25{font-size:16px;letter-spacing:1.5px;max-width:100%;box-sizing:border-box}
 /* end v133b css */
+/* v134: The Bench — four posts of the house; the years on a job tag */
+.bg134{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:10px 0 16px}
+.bp134{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border:1px solid #6b5236;border-radius:10px;background:linear-gradient(#2a1c17,#1b120f);min-height:230px}
+.bp134.on{border-color:#4f9a6a;box-shadow:0 0 0 1px #4f9a6a44}
+.bp134.lo{border-color:#c98a3a}
+.bp134.vac{border-style:dashed}
+.bh134{display:flex;align-items:center;gap:10px}
+.bh134 i{font:normal 30px/1 serif}
+.bh134 b{font:700 20px Georgia,serif;color:#f3e3b4;flex:1}
+.bw134{display:flex;align-items:center;gap:12px;min-height:74px}
+.bw134>span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.bw134 small{font-size:13px;color:#e9d9b4}
+.bw134 .pn24{font:700 17px Georgia,serif;cursor:pointer}
+.vc134{font:700 15px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.14em;color:#ffb3a8}
+.be134{font:600 14px Georgia,serif;color:#f3e3b4;padding:6px 10px;border-radius:6px;background:#0000004d;border-left:3px solid #6b5236}
+.bp134.on .be134{border-left-color:#6fbf8a;color:#b9ecc9}
+.bp134.lo .be134{border-left-color:#c98a3a;color:#ffd9a0}
+.bb134{display:flex;gap:8px;margin-top:auto}
+.yr134{font-weight:400;font-size:.92em;opacity:.95;white-space:nowrap}
+/* end v134 css */
 
 
 </style>

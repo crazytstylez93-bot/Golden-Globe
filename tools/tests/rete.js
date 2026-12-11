@@ -37,6 +37,9 @@ const report=(r,label)=>{console.log(label+" — "+r.tot.toLocaleString("en-US")
 console.log("LA RETE");let r=await walk();report(r,"a new game");
 if(process.env.LIST){console.log("\n| | Job | Group | What they are for | People | Mostly from |\n|---|---|---|---|---|---|");r.tags.forEach(t=>console.log("| "+t[0]+" | "+t[1]+" | "+t[2]+" | "+t[3]+" | "+t[4].toLocaleString("en-US")+" | "+t[5]+" |"));}
 await p.evaluate(()=>{G.cash=5e6;G.dirty=5e6;for(let i=0;i<125;i++){G.t=Math.floor(G.t)+1;dayTick(Math.floor(G.t));$("#modal").classList.remove("on");STK32.length=0;}});
-r=await walk();const em=report(r,"four months later");T(!em.length,"after four months every job has someone in the world"+(em.length?" — still empty: "+em.map(t=>t[1]).join(", "):""));
+r=await walk();const em0=report(r,"four months later");
+/* v134 brings 55 jobs and no people; their people come with v135 (the owner, Session 74: "after that session 75 with new people in la"). Until V135 stands, those jobs may be empty. */
+const wait134=await p.evaluate(()=>typeof V135==="undefined"&&typeof NEWID134!=="undefined"?NEWID134.map(id=>TBY118[id].n):[]);const em=em0.filter(t=>!wait134.includes(t[1]));
+T(!em.length,"after four months every job has someone in the world"+(wait134.length?" (the 55 jobs of v134 wait for the people of v135: "+(em0.length-em.length)+" still empty)":"")+(em.length?" — still empty: "+em.map(t=>t[1]).join(", "):""));
 T(r.S.nc&&r.S.nc.n>=4,"newcomers arrived ("+((r.S.nc||{}).n||0)+") and each is linked");T(!errs.length,"no page errors"+(errs.length?": "+errs.slice(0,3).join(" | "):""));
 console.log(`\n${ok} passed, ${bad} failed`);await b.close();process.exit(bad?1:0);})();

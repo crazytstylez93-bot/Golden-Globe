@@ -90,7 +90,7 @@ const page=()=>p.evaluate(()=>{const v=document.querySelector('#v-crew'),P=v.que
 		tile:[...v.querySelectorAll('.tl26')].map(x=>x.innerText.replace(/\s+/g,' ')).join('|'),sel:(v.querySelector('[data-wc133]')||{}).value,ii:!!TUTOR["crew|By Job"]};});
 r=await page();
 T(!r.no&&/By Job/.test(r.tile)&&r.ii,"the page stands beside Recruit, with its ⓘ");
-T(r.tiles===18&&r.cut===0&&r.names.includes("Dealer")&&r.names.includes("Scout"),"eighteen job boxes, every name whole");
+T(r.tiles===22&&r.cut===0&&r.names.includes("Dealer")&&r.names.includes("Scout")&&r.names.includes("Medic")&&r.names.includes("Tech"),"twenty-two job boxes (v134: the four posts of The Bench), every name whole");
 T(r.gap===0&&/every job stands above its floor/.test(r.tool),"the whole world: no job under its floor ("+r.tool.slice(0,140)+")");
 T(r.cards>0&&r.cards<=18&&r.hire===r.cards&&r.why===r.cards,"the open job shows its best people as cards with HIRE and the reason ("+r.cards+" cards)");
 T(r.fits.every((f,i)=>!i||r.fits[i-1]>=f)&&/the seat reads/.test(r.head),"the best fit first; the header says what the seat reads: "+r.head.slice(0,110));
