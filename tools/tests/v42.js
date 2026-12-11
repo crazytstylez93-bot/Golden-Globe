@@ -4,7 +4,7 @@ const {chromium}=require('playwright');
 p.on('pageerror',e=>errs.push(e.message+' @'+(e.stack||'').split('\n')[1]));const warns=[];p.on('console',m=>{if(m.type()==='warning')warns.push(m.text().slice(0,200));});p.on('dialog',d=>d.dismiss().catch(()=>{}));
 await p.goto('file:///home/user/Golden-Globe/GOLDEN_GLOBE.html');await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(500);
 await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.remove("on");pause&&pause();storyShow=function(){};celebrate=function(){};paper=function(){};
-	G.cash+=5e7;G.dirty+=5e7;G.rep.respect=60;G.rep.fear=40;G.rep.image=40;G.rep23.L=(G.rep23.L||0)+500;G.rep23.U=(G.rep23.U||0)+500;["Tony Russo","Sal Greco","Mike Dunn","Ray Ortiz"].forEach(n=>{if(!G.crew.includes(n))G.crew.push(n);});});
+	G.cash+=5e7;G.dirty+=5e7;G.rep.respect=60;G.rep.fear=40;G.rep.image=40;G.rep23.L=(G.rep23.L||0)+500;G.rep23.U=(G.rep23.U||0)+500;["Tony Russo","Sal Greco","Mike Dunn","Ray Ortiz"].forEach(n=>{if(typeof v130Fix==="function")v130Fix().mig=1;/* a fresh test game is no save from before v130: mig130 must not send a test man who shares his name with an official of the seed "back to the office" */if(!G.crew.includes(n))G.crew.push(n);});});
 const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);let r;
 const run=n=>p.evaluate(n=>{for(let i=0;i<n;i++){G.t+=1;dayTick(Math.floor(G.t));}$("#modal").classList.remove("on");},n);
 /* 1. material: items with kinds, picked and stacked, fit counts more, used up */

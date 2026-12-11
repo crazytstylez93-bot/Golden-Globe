@@ -62,7 +62,7 @@ async function audit(p,opts={}){const only=(process.env.ONLY||"").split(",").fil
 		out.push({n:names[i],err,r});}
 	await p.evaluate(()=>{try{STK32.length=0;}catch(e){}const m=$("#modal");m.classList.remove("on");m.innerHTML="";});return out;}
 async function rich(p){await p.evaluate(()=>{G.cash=5e7;G.dirty=5e7;const h=G.own.find(o=>o.id==="own_h24");G.stash.coke=200;
-	["Tony Russo","Sal Greco"].forEach(n=>{if(!G.crew.includes(n))G.crew.push(n);for(const d of DISTRICTS){if(!GEO.dist[d.id]||!freeCorners24(d))continue;const k=G.sc24.crews.length;quiet13(()=>newCrew25(d.id,{hustler:n,house:h.id,prod:"coke",pur:0,tier:0,arm:0,veh:""}));if(G.sc24.crews.length>k)break;}});
+	["Tony Russo","Sal Greco"].forEach(n=>{if(typeof v130Fix==="function")v130Fix().mig=1;/* a fresh test game is no save from before v130: mig130 must not send a test man who shares his name with an official of the seed "back to the office" */if(!G.crew.includes(n))G.crew.push(n);for(const d of DISTRICTS){if(!GEO.dist[d.id]||!freeCorners24(d))continue;const k=G.sc24.crews.length;quiet13(()=>newCrew25(d.id,{hustler:n,house:h.id,prod:"coke",pur:0,tier:0,arm:0,veh:""}));if(G.sc24.crews.length>k)break;}});
 	["lab","wh","front","safe","trap"].forEach(k=>{const S=SPECS.find(s=>s.k===k&&specFits(s,"watts"))||SPECS.find(s=>s.k===k);if(S)try{quiet13(()=>buyBuilding(S.id,specFits(S,"watts")?"watts":"sla"));}catch(e){}});G.own.forEach(o=>o.ready=0);
 	for(let i=0;i<35;i++){G.t+=1;try{quiet13(()=>dayTick(Math.floor(G.t)));}catch(e){}}});}
 async function boot(H){const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:2560,height:H}});const p=await ctx.newPage();const errs=[];

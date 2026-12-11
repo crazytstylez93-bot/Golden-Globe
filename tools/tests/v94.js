@@ -10,7 +10,7 @@ const FILE='file:///home/user/Golden-Globe/GOLDEN_GLOBE.html';
 await p.goto(FILE);await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(600);
 await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.toggle("on",false);pause();/* v104: every target, not only Can do now */["r","h","j"].forEach(k=>{try{ui94(k).cn104=0;}catch(e){}});storyShow=function(){};celebrate=function(){};showDinner33=function(){};showFeast35=function(){};
 	G.cash+=900e6;G.dirty+=200e6;G.rep.fear=(G.rep.fear||0)+40;
-	["Tony Russo","Sal Greco","Mike Dunn","Ray Ortiz","Joey Bianchi","Nick Moretti","Carlo Ferri","Dino Vitale","Vito Calla","Paulie Nardo","Rocco Spina","Gino Fusco","Lenny Bruno","Frankie Russo"].forEach(n=>{if(!G.crew.includes(n))G.crew.push(n);G.trust[n]=90;});});
+	["Tony Russo","Sal Greco","Mike Dunn","Ray Ortiz","Joey Bianchi","Nick Moretti","Carlo Ferri","Dino Vitale","Vito Calla","Paulie Nardo","Rocco Spina","Gino Fusco","Lenny Bruno","Frankie Russo"].forEach(n=>{if(typeof v130Fix==="function")v130Fix().mig=1;/* a fresh test game is no save from before v130: mig130 must not send a test man who shares his name with an official of the seed "back to the office" */if(!G.crew.includes(n))G.crew.push(n);G.trust[n]=90;});});
 /* 1. the targets */
 r=await p.evaluate(()=>{const L=reg94(),o={n:L.length,hs:HS92.length,k:{},w:{},ty:{},bad:[],loc:0,mask:0};L.forEach(T=>{const K=org94(T).kind;o.k[K]=(o.k[K]||0)+1;o.w[scope94(T)]=(o.w[scope94(T)]||0)+1;o.ty[T.type]=1;
 		if(!T.raid||!T.org||!HSBY92[T.id]||!T.loot.length||!T.txt||T.txt.split(/(?<=[.!?])\s+/).length<2)o.bad.push(T.id);if(T.loc){o.loc++;if(!G.known[T.loc]&&/^\?\?\?\?/.test(T.n))o.mask++;}});

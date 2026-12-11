@@ -9,7 +9,7 @@ const open=async pg=>{await pg.goto(FILE);await pg.waitForFunction(()=>typeof G!
 	await pg.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.remove("on");pause();storyShow=function(){};celebrate=function(){};showDinner33=function(){};brief64=function(){};paper=function(){};});await pg.waitForTimeout(600);};
 await open(p);
 const shot=n=>p.screenshot({path:'shots/v84_'+n+'.png'});
-await p.evaluate(()=>{G.cash+=5e7;G.dirty+=5e8;["Tony Russo","Sal Greco","Mike Dunn","Ray Ortiz"].forEach(n=>{if(!G.crew.includes(n))G.crew.push(n);G.trust[n]=90;});});
+await p.evaluate(()=>{G.cash+=5e7;G.dirty+=5e8;["Tony Russo","Sal Greco","Mike Dunn","Ray Ortiz"].forEach(n=>{if(typeof v130Fix==="function")v130Fix().mig=1;/* a fresh test game is no save from before v130: mig130 must not send a test man who shares his name with an official of the seed "back to the office" */if(!G.crew.includes(n))G.crew.push(n);G.trust[n]=90;});});
 const sent=t=>(String(t).match(/[.!?](?=\s|$)/g)||[]).length;
 /* 1. the window */
 await p.evaluate(()=>{manage("rep","Trips");document.querySelector('#v-crew [data-pl43b="ibiza"]').click();});await p.waitForTimeout(250);

@@ -4,7 +4,7 @@ const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:2560,height:1440}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('dialog',d=>d.dismiss().catch(()=>{}));
 await p.goto('file:///home/user/Golden-Globe/GOLDEN_GLOBE.html');await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(600);
 await p.evaluate(rich=>{const c=document.querySelector('#modal .ch');if(c)c.click();document.querySelector("#modal").classList.toggle("on",false);pause&&pause();storyShow=function(){};try{showDinner33=function(){};}catch(e){}
-	if(rich){G.dirty=2e8;G.cash=G.cash||0;["Tony Russo","Sal Greco","Mike Dunn","Joey Bats","Carlo Fen","Vito Lanza","Nico Ferro"].forEach(n=>{if(!G.crew.includes(n))G.crew.push(n);G.trust[n]=70;});
+	if(rich){G.dirty=2e8;G.cash=G.cash||0;["Tony Russo","Sal Greco","Mike Dunn","Joey Bats","Carlo Fen","Vito Lanza","Nico Ferro"].forEach(n=>{if(typeof v130Fix==="function")v130Fix().mig=1;/* a fresh test game is no save from before v130: mig130 must not send a test man who shares his name with an official of the seed "back to the office" */if(!G.crew.includes(n))G.crew.push(n);G.trust[n]=70;});
 		try{const d=DISTRICTS[0].id;["trap","safe","front","warehouse","lab"].forEach(k=>{const sp=SPECS.find(s=>s.k===k);if(sp){const o=buyBuilding(sp,d);if(o)o.ready=0;}});}catch(e){}
 		for(let i=0;i<40;i++){G.t=Math.floor(G.t)+1;dayTick(Math.floor(G.t));}document.querySelector("#modal").classList.toggle("on",false);}},!!process.env.RICH);
 const res=await p.evaluate(()=>{const out=[];const fr=["#top","#tabs","#dock47"].map(s=>document.querySelector(s)).filter(Boolean);

@@ -4,7 +4,7 @@ const {chromium}=require('playwright');
 p.on('pageerror',e=>errs.push(e.message+' @'+(e.stack||'').split('\n')[1]));p.on('dialog',d=>d.dismiss().catch(()=>{}));
 await p.goto('file:///home/user/Golden-Globe/GOLDEN_GLOBE.html');await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(500);
 await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.remove("on");pause&&pause();storyShow=function(){};celebrate=function(){};paper=function(){};
-	G.dirty=5e6;["Tony Russo","Sal Greco","Mike Dunn","Joey Bats","Carlo Fen"].forEach(n=>{if(!G.crew.includes(n))G.crew.push(n);G.trust[n]=80;});G.hc=G.hc||{};G.hc["Underboss"]="Tony Russo";G.hc["Consigliere"]="Sal Greco";G.hc["Watchfather"]="Mike Dunn";});
+	G.dirty=5e6;["Tony Russo","Sal Greco","Mike Dunn","Joey Bats","Carlo Fen"].forEach(n=>{if(typeof v130Fix==="function")v130Fix().mig=1;/* a fresh test game is no save from before v130: mig130 must not send a test man who shares his name with an official of the seed "back to the office" */if(!G.crew.includes(n))G.crew.push(n);G.trust[n]=80;});G.hc=G.hc||{};G.hc["Underboss"]="Tony Russo";G.hc["Consigliere"]="Sal Greco";G.hc["Watchfather"]="Mike Dunn";});
 const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);let r;
 const days=n=>p.evaluate(n=>{for(let i=0;i<n;i++){G.t=Math.floor(G.t)+1;dayTick(Math.floor(G.t));}$("#modal").classList.remove("on");},n);
 const fits=()=>p.evaluate(()=>{const e=$("#modal .pop");if(!e)return false;const R=e.getBoundingClientRect();return R.left>=0&&R.top>=0&&R.right<=innerWidth+1&&R.bottom<=innerHeight+1;});

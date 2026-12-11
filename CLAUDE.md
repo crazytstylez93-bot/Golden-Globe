@@ -111,6 +111,7 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 - `CREWSTATS` holds every hired hand, not only the hand-written crew (ask `G.recruits[n]`); a candidate from the world carries no `tx` (`hire99` stores it and his file would change on hiring); skills in The Well equal skills after hiring (`v133.js` › 4).
 - A Path step is renamed in its template too (`step.t113`): `relabel113` writes every name from it. `dup.js` counts a function assigned a second time whole as a superseded body — change the old body in place instead.
 - A test file that contains a double-dollar selector call is patched from a script file, never from a shell heredoc.
+- A test that pushes a bare name into `G.crew` sets `v130Fix().mig=1` first (else `mig130` sends a namesake of an official "back to the office"); a new section of a sub-tab brings `v65.js` and `v81.js` in line.
 
 ## Invariants
 

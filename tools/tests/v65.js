@@ -26,7 +26,7 @@ ok(r.t==="Family|Dinner|Church Mass|Hearts|Ambitious|Parish Families"/* v82: Amb
 r=await p.evaluate(()=>{const v=()=>$("#v-crew"),T=()=>[...v().querySelectorAll(".tl26 b")].map(x=>x.textContent).join("|");const o={};manage("crew","Organigram");o.sw=v().querySelectorAll("[data-o65]").length;o.cs=G.ui.sub.crew;o.catt=T();
 	manage("crew","Lieutenants");o.bs=G.ui.sub.crew;o.b17=T();manage("crew","Made Men");o.back=G.ui.sub.crew+"/"+sec65();o.hot=tile26("crew","Made Men").hot;return o;});
 ok(r.sw===0&&r.cs==="La Cattedrale"&&r.catt==="Organigram|Capos|Made Men","La Cattedrale: "+r.catt);
-ok(r.bs==="Bone 17"&&r.b17==="Bone 17 Tree|Commanders|Lieutenants|Street Crews","Bone 17: "+r.b17);
+ok(r.bs==="Bone 17"&&r.b17==="Bone 17 Tree|Commanders|Lieutenants|Street Crews|The Bench"/* v134: the Bench is Bone 17's fifth section */,"Bone 17: "+r.b17);
 ok(r.back==="La Cattedrale/Made Men","an old link picks the right organisation");ok(!r.hot,"the Made Men tile is not red for a plain count");
 
 /* People (v81: by rank; tiles on the left, cards on the right — the details are in v81.js) */

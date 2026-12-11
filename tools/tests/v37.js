@@ -5,7 +5,7 @@ const {chromium}=require('playwright');
 p.on('pageerror',e=>errs.push(e.message+' @'+(e.stack||'').split('\n')[1]));p.on('dialog',d=>d.dismiss().catch(()=>{}));
 await p.goto('file:///home/user/Golden-Globe/GOLDEN_GLOBE.html');await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(500);
 await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.remove("on");pause();storyShow=function(){};pay59=function(){};/* v63: the Path's step rewards (v59) would hide what a hire costs */if(typeof showDinner33!=='undefined')showDinner33=function(){};if(typeof showFeast35!=='undefined')showFeast35=function(){};
-	G.cash+=5e6;G.dirty+=2e6;["Tony Russo","Sal Greco","Mike Dunn","Ray Ortiz","Vic Moreno","Lou Bianco"].forEach(n=>{if(!G.crew.includes(n))G.crew.push(n);});});
+	G.cash+=5e6;G.dirty+=2e6;["Tony Russo","Sal Greco","Mike Dunn","Ray Ortiz","Vic Moreno","Lou Bianco"].forEach(n=>{if(typeof v130Fix==="function")v130Fix().mig=1;/* a fresh test game is no save from before v130: mig130 must not send a test man who shares his name with an official of the seed "back to the office" */if(!G.crew.includes(n))G.crew.push(n);});});
 const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);let r;
 const page=(tab,s)=>p.evaluate(([tab,s])=>{G.ui.sub[tab]=OLDSUB26[tab+"|"+s]||s;G.ui.sec26=G.ui.sec26||{};G.ui.sec26[tab+"|"+G.ui.sub[tab]]=s;showTab(tab);renderPage(tab);return $("#v-"+tab).textContent;},[tab,s]);
 const run=n=>p.evaluate(n=>{for(let i=0;i<n;i++){G.t+=1;dayTick(Math.floor(G.t));}},n);

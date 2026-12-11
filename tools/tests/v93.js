@@ -8,7 +8,7 @@ const ctx=await b.newContext({viewport:{width:2560,height:1294}});const p=await 
 const FILE='file:///home/user/Golden-Globe/GOLDEN_GLOBE.html';
 await p.goto(FILE);await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(600);
 await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.toggle("on",false);pause();storyShow=function(){};celebrate=function(){};showDinner33=function(){};showFeast35=function(){};
-	G.cash+=900e6;G.dirty+=200e6;["Tony Russo","Sal Greco","Mike Dunn","Ray Ortiz","Joey Bianchi","Nick Moretti","Carlo Ferri","Dino Vitale"].forEach(n=>{if(!G.crew.includes(n))G.crew.push(n);G.trust[n]=90;});});
+	G.cash+=900e6;G.dirty+=200e6;["Tony Russo","Sal Greco","Mike Dunn","Ray Ortiz","Joey Bianchi","Nick Moretti","Carlo Ferri","Dino Vitale"].forEach(n=>{if(typeof v130Fix==="function")v130Fix().mig=1;/* a fresh test game is no save from before v130: mig130 must not send a test man who shares his name with an official of the seed "back to the office" */if(!G.crew.includes(n))G.crew.push(n);G.trust[n]=90;});});
 /* 1. the quests: 62 hand-written, four answers each, every word filled */
 r=await p.evaluate(()=>{const o={n:QA93.length,by:{made:0,head:0,branch:0},bad:[],qk:QK.length};const KIN=new Set(["heist","heistT","heistP","fence","own93","est","proj","legal","under","crews","made","hq","city","cool","mass","trip","wed","job","branch","hold","intel","hit","lead","leadin","ctl","pay","rest","choice"]);
 	const q={n:"Tony Russo",a:"",h:"vch",b:"piz",d:"sla",g:Object.keys(FAC).find(f=>FAC[f].kind==="gang"),step:0,base:{}};
