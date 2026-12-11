@@ -13,7 +13,7 @@ const path = require("path");
 const DIR = __dirname;
 const GROUPS = {
   // a change to people, seats, names or places (golden rules 19, 23, 24, 25, 26)
-  people: ["v135","v134","v133","v132", "v131", "v130", "v129", "v128", "v125", "v122", "v118", "v118b", "place", "rete", "text119"],
+  people: ["v136","v135","v134","v133","v132", "v131", "v130", "v129", "v128", "v125", "v122", "v118", "v118b", "place", "rete", "text119"],
   // a painted city or anything on its map (golden rule 24)
   city: ["city", "place", "v120", "v121", "v123", "v126", "v127", "v128"],
   // the frame, the pages and the popups (golden rules 9, 10, 13, 21)

@@ -80,7 +80,8 @@ r=await p.evaluate(([n,h])=>{do46("order",n,"kill","street","sp:"+h,"");const J=
 r=await p.evaluate(n=>({dead:!!G.v46.dead[n],k:kind40(n,who24(n)),hist:G.v46.hist[0]&&G.v46.hist[0].ok}),TG2);ok(r.dead&&r.k==="dead"&&r.hist,"a kill order: he is dead, the profile says so");
 /* firewall */
 r=await p.evaluate(()=>{const kid=Object.values(G.fam22.p).find(x=>!adult22(x));return kid?tg46(kid.n).why:"Family Firewall (no child in this seed)";});ok(/Firewall/.test(r),"Family Firewall: a child is never a target");
-r=await p.evaluate(()=>tg46("Tony Russo"));ok(!r.ok&&r.ours,"one of ours goes to the Council, not the Blood popup");
+/* since v130 an official never holds a seat: when the seed makes an official called Tony Russo the house sends our test man "back to the office" on the first night — so ask for a man who is still ours (v136) */
+r=await p.evaluate(()=>{const n=G.crew.find(x=>kind40(x,who24(x))==="ours")||"Tony Russo";return tg46(n);});ok(!r.ok&&r.ours,"one of ours goes to the Council, not the Blood popup");
 /* 6. rough-up */
 const TG3=await p.evaluate(()=>{const P=W.people.find(x=>!gone(x)&&!G.known[x.id]);G.known[P.id]=1;return P.name;});
 r=await p.evaluate(n=>{G.crew.forEach(c=>{if(G.crewState[c]&&G.crewState[c].st!=="dead")delete G.crewState[c];});const s=st40(n,"rough",who24(n),kind40(n,who24(n)));do46("rough",n);return {s:s[0],bc:G.v46.bc[n]!=null,warn:!!G.v46.warn[n],s2:st40(n,"rough",who24(n),kind40(n,who24(n)))[0]};},TG3);

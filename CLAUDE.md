@@ -23,7 +23,7 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 | A new **painted city** (districts) | 18, 24, 25 | `docs/CITY_PLAN.md`, `docs/GENERATION.md` (city) | v120, v121, v124, v126, v127 | group `city` at both heights + the old-game comparison |
 | A new **open city** (one unit) | 18, 23, 25 | `docs/GENERATION.md` | v90, v91, v97 | `place`, `v90`, `v91` |
 | A new **state or country** | 18, 23, 25 | `docs/GENERATION.md`, `docs/PEOPLE.md` | v128, v129, v127, v126 | `place` (counts 400), `v128`, `v129` + the old-game comparison |
-| New **people**, a pool, a job, ties | 15, 16, 17, 19, 23, 25, 27 | `docs/PEOPLE.md` (› 9: the three job lists, the plan) | v118, v118b, v119, v125, v128, v132, v133, v134, v135 | group `people` + `same25.js` |
+| New **people**, a pool, a job, ties | 15, 16, 17, 19, 23, 25, 27 | `docs/PEOPLE.md` (› 9: the three job lists, the plan) | v118, v118b, v119, v125, v128, v132, v133, v134, v135, v136 | group `people` + `same25.js` |
 | A new **seat, rank or promotion** | 20, 26 | — | v98, v106, v122, v129, v130, v131, v134, v50 | `v134`, `v131`, `v130`, `v129`, `v122`, `v98`, `v106` |
 | A new **page, section or tab** | 9, 21; §3 one toolbar line, first sub-tab | `docs/TABS_GUIDE.md` (grep the tab) | v26, v71, v77, v78, v79, v81, v103 | group `look` |
 | A **popup** or a file | 10; §3 one design language | `docs/POPUPS.md` | v32, v62, v110, v111, v114 | `v111`, `v114`, `v110` |

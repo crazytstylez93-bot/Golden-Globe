@@ -476,3 +476,11 @@ Bartender: Charisma 6, Negotiation 4 → dealer, hustler, manager, front; a bar 
 
 **Still to do:** Session 76 = v136 — 1,000 people in the California city hubs (the second row of `BATCH135`).
 
+### After v136 (Session 76) — 1,000 more people in the California city hubs; the plan is done
+
+**The order (`BATCH135`, key `b`):** San Diego 170 + 44 + 10 + 7 + 9 = 240 · San Jose 133 + 44 + 10 + 7 + 6 = 200 · San Francisco 133 + 44 + 10 + 7 + 6 = 200 · Santa Ana 89 + 22 + 10 + 3 + 6 = 130 · San Bernardino 79 + 22 + 10 + 3 + 6 = 120 · Fresno 69 + 22 + 10 + 3 + 6 = 110 (normal jobs + for The Well + professionals + specialists + lawyers). In all 673 + 198 + 129.
+
+**The world after v136 (a sample game):** about 20,200 people in the Registry; 2,311 of them come from the three orders of normal jobs (1,000 of v132, 440 of v135, 871 of v136 — the others' jobs come from the older sources); The Well about 1,400.
+
+**The four sessions of the plan are built** (v132, v133, v134, v135 + v136). More people later: one more row in `BATCH135` (golden rule 27: ask how many from each list, and where).
+

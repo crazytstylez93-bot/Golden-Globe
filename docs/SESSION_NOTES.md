@@ -2131,3 +2131,35 @@ After the fix the comparison says: 2,054 officials the same, 0 renamed, 100 new;
 
 **Checked:** `v135.js` 34 / 34 (the tables; the 500 — names, places, ages, jobs, kinds; ties from both sides and a background for all 500; the Well; 30 hires keep skills, age and gender; the five pages and five person pages; 35 days and a rebuild give the same 500; nothing in the save; an older save; the map window); the people group whole (with `rete` — every job has someone again, the v134 exemption fell away —, `place`, `text119`); the old-game comparison; `dup.js` 0 twice; `reach.js` only the three kept names.
 
+## Session 76 — v136: a thousand more people in the California city hubs (2026-12-11)
+
+**The owner (Session 74):** "… then session 76 put 1000 new people in teh california city hubs." The total and the place are his; the split is mine [PROPOSED].
+
+**Built — the second order of v135's engine (one appended row in `BATCH135`, key `b`):**
+
+| Hub | Normal jobs (List 2) | For The Well (List 1) | Professionals | Specialists | Lawyers | Sum |
+|---|---|---|---|---|---|---|
+| San Diego | 170 | 44 | 10 | 7 | 9 | 240 |
+| San Jose | 133 | 44 | 10 | 7 | 6 | 200 |
+| San Francisco | 133 | 44 | 10 | 7 | 6 | 200 |
+| Santa Ana (Orange County) | 89 | 22 | 10 | 3 | 6 | 130 |
+| San Bernardino | 79 | 22 | 10 | 3 | 6 | 120 |
+| Fresno | 69 | 22 | 10 | 3 | 6 | 110 |
+| **All six** | **673** | **198** | **60** | **30** | **39** | **1,000** |
+
+- **List 2:** in every hub each of v134's 55 jobs once, the rest from the wide pool of 129 everyday jobs. **List 1:** two for each of the 22 Well seats in the three large hubs, one in the three small ones — they want in and stand in The Well (a sample game: San Diego 81 people of its own in The Well, San Jose 73, San Francisco 65, San Bernardino 51, Fresno 45, Santa Ana 44; The Well of the world about 1,400). **List 3:** one professional of each of the ten kinds in every hub, every kind of specialist covered three times or more, a lawyer for every speciality in every hub.
+- Everyone has a district and a street of his own hub, an age, a gender, a background that names his city, the years on the job and for some an older trade, and a tie from both sides. Names from v135's page (the mix `ca`); with Los Angeles 1,500 of about 11,500 combinations are used.
+- **California after both orders (a sample game):** about 1,600 people with a normal job to about 370 experts.
+
+**Golden rule 25 proven:** a game of v135 loaded in v136 (`SKIP=none NEW="135b_" OLD=… node same25.js`): 0 of 19,164 changed — the 500 of Los Angeles among them —, nobody gone, no older list grew; 1,000 new.
+
+**Numbers of mine [PROPOSED]:** the six sums a hub (240 / 200 / 200 / 130 / 120 / 110) and the split inside each.
+
+**Older tests brought in line:** `v135.js` reads its own order (key `a`); both tests allow an expert we have met to be remembered by his id in the save (`G.v41.met` — the player's knowledge, not the person).
+
+**An old weak test found and fixed (`v46.js`, not caused by this version):** its check "one of ours goes to the Council" asked for the test man Tony Russo. Since v130 an official never holds a seat, and in about half of all seeds the world makes an official with that same name — the house then sends the test man "back to the office" on the first night and the check failed. Measured on the files of v133b, v134 and v136: the same in all three. The check now asks for a man who is still ours; five runs in a row pass.
+
+**Checked:** `v136.js` 25 / 25 (the order; every hub's counts, places, jobs and kinds; names and ids unique over both orders; ties from both sides and a background that names the city for all 1,000; the hubs' Well; 24 hires keep skills and age; the pages; 35 days and a rebuild give the same 1,500; an older save; the map window); `v135.js` 34 / 34; the people group whole; the money and smoke groups, `v46`; the old-game comparison; `dup.js` 0 twice; `reach.js` only the three kept names. **Before a merge into `main`:** the whole battery at both heights (`BOTH=1 node run.js full`) is still to run — nothing after v133 is merged.
+
+**The people plan (`docs/PEOPLE.md` › 9) is done:** v132 the job makes the person · v133 The Well reads the world · v134 depth · v135 and v136 more people.
+
