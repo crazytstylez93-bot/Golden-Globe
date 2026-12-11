@@ -1435,3 +1435,6 @@ Cards that do not fit hide behind "＋ N more"; the seat picker (🪑) always of
 - **Time in the seat** is kept for our own people by the month; it words the job tag and adds a little to the fit for the same seat. The skill itself still grows through v122's experience.
 - Numbers: `V134`, all [PROPOSED]; the ⓘ on The Bench and `TUTOR["main|Depth"]` explain them.
 
+### The split of a buy (v137)
+
+A kilo bought goes to the stash; a corner crew sells it. The line table of the source files gives a crew's month (kilos out, net to the house), and the net is 55 % of the street price — the other 45 % is the crew's (hustler, dealers, lookout, driver). From the house's share go a lieutenant's 5 % and a commander's 3 % where they stand over the corner, and La Eme's renta of 20 % where their people hold the street. **Left for La Cattedrale = the house's share − ranks − renta − the buying price** (and transport on a far deal). The split is shown wherever a buy starts (the deal sheet, the telegram card, the ask) and counts the purity our crews sell when a crew sells the product. The level of the crews that sell the product is counted in (+15 % / +30 %); a good or bad week comes on top and is not in it. A first deal is one delivery of 1 to 10 kg; a first lot by telegram is whole kilos, chosen with − and +.

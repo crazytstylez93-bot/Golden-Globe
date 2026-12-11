@@ -2169,3 +2169,51 @@ After the fix the comparison says: 2,054 officials the same, 0 renamed, 100 new;
 
 **The people plan (`docs/PEOPLE.md` › 9) is done:** v132 the job makes the person · v133 The Well reads the world · v134 depth · v135 and v136 more people.
 
+## Session 77 — v137: a first deal is 1–10 kg, every buy shows its split, a quieter street; the playtester (2026-12-11)
+
+**The owner:** "Do you think we should go on to unclog ver things? Does it add value?" → "Yes. Also keep on making a player who tests. We can keep the plzytester for later. So let it play for a while also. And the plug is easy but what I don't like is that all of them are test ones and only one kg, why not a one time between 1 and 10kg? Also when I want to start a deal I want to know how much the profit is between the buying price, the crew cut and What's left for la cattedrale."
+
+**Built (v137):**
+
+1. **A first deal is one delivery of 1 to 10 kg** (his number; it was a 1 kg "taste"). The Deal Book's sheet has the kilo bar from 1 to 10 (KILOS, ONCE), an ask at their table goes up to 10, and the word "taste" is gone from the pages (🤝 first deal, "First deals waiting"). **A first lot by telegram** is whole kilos too: they name a lot between 1 and 10 (it was 0.1 to 1 kg) and **− and + on the card** change it — ten kilos of cocaine up front is out of a beginner's reach. **One kilo of a first lot is handed over on trust** (no cash shown; paid by the date on the card) while no other buy is open [PROPOSED]: the playtester showed that with lots of whole kilos a new player could not buy anything before the first payday (first buy on day 30; before v137 on day 8). This supersedes "a gang's or club's first deal is a 1 kg taste" (Session 35, v82).
+2. **The split of a buy** — on the deal sheet (six number cards in the sheet's own look, following the price and kilo bars), on every telegram card and as one sentence in the ask: **you pay · the street pays · the crews keep (45 %) · ranks and renta · left for La Cattedrale · left a kilo**, and one line about the crews ("Your 2 Cocaine crews move 6 kg a month: this lot lasts about 1.7 months" / "No corner crew sells it yet"). Counted from the line table of the source files (one crew's month; the house's share is 55 % of the street price) with the level of the crews that sell the product (+15 % at level 2, +30 % at level 3), a lieutenant 5 % and a commander 3 % where they stand over the corner, La Eme's renta 20 % where their people hold the street. A sale says the whole sum is La Cattedrale's.
+3. **Fentanyl's kilo (a bug the split showed):** v25 counted 10,000 pills a kilo [PROPOSED], so a fentanyl crew ate 12 kg a month ($240,000 wholesale) to bring the house $66,000. The price list says $250,000 a kilo on the street at $1 a pill — 250,000 pills (500,000 / 750,000 / 1,000,000 at the higher purities). `needWk25` now reads that (`pillKg137`): a crew needs 0.48 kg a month and a kilo leaves about $90,000.
+4. **Adri's polite no** no longer cuts the way to the first kilo: Vic brings The Broker's Price 21 days later [PROPOSED] (the three other answers did so after 6–8 days). An old save that said no gets the visit once.
+5. **Street Talk** has six voices (the girl at the bar, the laundromat, a waitress, a night nurse, the flower widow, the hairdresser — all adults, all with the same Thursday run) and at least 30 days between two [PROPOSED]; it came about 50 times a year with one text.
+6. **An opportunity** ("an easy target", "a name and a habit") is announced once one hired hand stands in Bone 17 [PROPOSED]; before that it goes to the Log (the offer itself still stands in Missions › Offers).
+7. **Street money never stays below zero** while clean money can cover it (rank cuts and a crew's first package took it under by direct subtraction; seen −$967 to −$12,241). The Log says what was covered.
+
+**A correction of my own report (golden rule 22):** I told the owner the game raised 85 "Shipment dropped" alerts a year for cartels the player never dealt with. **That was a measuring error of the playtester** — it counted every call to `alert`, and v24 already sends those to the Log. They never reached the player; nothing was changed there. The playtester now counts an alert only when it lands in the list the player sees.
+
+**What the split shows about the numbers of the source files (not changed — for the owner to judge):**
+- Under La Eme's renta (South Los Angeles) at list price a kilo leaves: cocaine $15,600 (street cut) to $54,000 (pure) · heroin $21,600 to $34,800 · fentanyl $90,000 and far more · **methamphetamine +$600 at the street cut and a loss above it · crack +$1,200.** Meth and crack feed the crews and leave La Cattedrale next to nothing.
+- **The street pays for the cut the crew sells, not for the purity bought:** the stash holds a product without its purity, so a purer (dearer) kilo earns the same on a street-cut corner. The split says "Counted at … — the cut your crews sell". Worth a decision later (a stash by purity, or one price a product).
+- **A supplier's price climbs when debts are paid late** (`priceMul24`: up to +60 %): at $46,600 a kilo cocaine loses money under the renta. The scripted player ran into exactly this.
+
+**The playtester stays** (`tools/tests/pace.js` + `pace_bot.js`; the owner: "keep on making a player who tests"): `PLAYER=idle|story|path YEARS=n SEED=… PICK=first|second|last|seed OUT=file.json node pace.js`. New this session: the alert count (above); it sets a first lot's kilos, **reads the split and never takes a lot that leaves nothing**, buys six weeks of what its crews sell instead of everything it can pay; a hand for a **Master Plan step** (a house in the named district, a toast or a gift at their table, a contact talked into the business).
+
+**What it measured:**
+
+Four games of the scripted player on the Path (`PLAYER=path`), the same player on both files:
+
+| | v136, seed 1, bold answers, 3 years | **v137**, the same | v137, seed 1, the polite answers, 2 years | v137, seed 2, bold answers, 2 years |
+|---|---|---|---|---|
+| First buy | day 8 (0.3 kg) | **day 1** (1 kg on trust) | day 1 | day 30 |
+| Chapter 1 / chapter 2 reached | day 17 / day 82 | day 8 / day 120 | day 51 / day 101 | day 41 / day 79 |
+| Story decisions a month | 5.6 | **1.8** | 2.2 | 3.2 |
+| Street Talk a year | 55 | **11** | 10 | 10 |
+| Alerts that reach the player a month | 16.9 | **8.4** | 11.9 | 10.1 |
+| Opportunity alerts a year | 34 | 16 | 23 | 13 |
+| Money at the end (dirty + clean) | $1.06M + $0.61M | $0.89M + $1.40M | $1.05M + $0.86M | $0 + $0.07M |
+| Where it stands | step 12 of 99 | step 12 of 99 | step 12 of 99 | step 12 of 99 |
+
+- **All four stand at "Buy a front business"** (chapter 2, step 12 of 99) — the player has no hand for it yet; that is its limit, not the game's. Getting there took 80 to 120 days; the rest of each game it only kept its crews stocked. Nothing past step 12 is measured.
+- **The polite route is no dead end:** with the SAFE answers the first kilo still came on day 1 (a telegram), and The Broker's Price now follows on day 40 (day 19 + 21). Before v137 that chain (the price, Wax and Bibles, the proxy) never came after a polite no.
+- **Seed 2 is poor** ($65,000 after two years): its chapter asks for crack, and crack leaves about $1,200 a kilo under the renta — the split's finding, in play.
+- **A quieter game, not an empty one:** no month without something asked or done, but the longest quiet run inside a month grew from 12 to 25–30 days (Street Talk filled those days before). The days after step 12 are quiet because the player stands still.
+- **What I got wrong on the way (kept in the playtester's comments):** it over-bought (everything it could pay) and went broke; then a rule "only a lot that leaves a quarter of its price" starved its crews — an idle crew costs more than a thin kilo. It now buys six weeks of what its crews sell and any lot that leaves something. A window that stays open after an answer the player cannot pay was counted twelve times (NOTICE TO QUIT); it counts once now.
+- **A player who does nothing (v136, one year):** one story decision in the whole year, 12.7 alerts a month — **63 of the 152 were "Opportunity" alerts for a man with nobody to send** (these are the ones v137 holds back until a first hand is hired); 85 "Shipment dropped" lines went to the Log, not to him. Clean money grew from $1,040 to about $407,000 from the pizzerias alone.
+
+**Checked:** `v137.js` 40 / 40 at 1440 and at 1294 (a first deal's offers, sheet, words, the six cards add up and follow the bar, the sheet fits; the ask; the Deal Book in one view; a first lot's kilos, − and +, the card's split, one kilo on trust and 2 kg not; the split with a crew, its level, a lieutenant and the renta; a sale; fentanyl's pills and need; Adri and an old save; Street Talk's voices and its month; an opportunity with and without a hired hand; street money below zero; a save from before v137; 35 days without an error). Group `money` (v137, v36, v62, v67, v72, v73, v82 — brought in line —, v41, v41b, v42), `v31`, `v37`, `v74`, `v76` (the older tests that use telegrams and the crews' need), `smoke` (tabs2, old, mw28): pass on the final file (`v41` and `v42` passed when run again). `v111`, `v114` (the popups): pass — run before the first kilo on trust and the crews' level were added. `dup.js` 0 superseded (twice); `reach.js` lists only `count51`, `homeName52`, `count128`. Not run: the whole battery at both heights (it runs before a merge into `main`), `sim30`, `audit30`.
+
+**Numbers [PROPOSED] (table `V137`):** Vic's second visit after 21 days · Street Talk every 30 days at most · an opportunity announced from one hired hand on · one kilo of a first lot on trust. **The owner's:** a first deal and a first lot of 1 to 10 kg. **From the source files:** the house's share 55 %, the pills a kilo.

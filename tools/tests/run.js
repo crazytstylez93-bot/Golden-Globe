@@ -21,7 +21,7 @@ const GROUPS = {
   // jobs, heists, raids, contracts
   jobs: ["v92", "v93", "v94", "v95", "v96", "v99", "v100"],
   // money, deals, the law
-  money: ["v36", "v62", "v67", "v72", "v73", "v82", "v41", "v41b", "v42"],
+  money: ["v137", "v36", "v62", "v67", "v72", "v73", "v82", "v41", "v41b", "v42"],
   // every page opens, every button answers, old saves load
   smoke: ["tabs2", "old", "mw28"],
   slow: ["audit30", "sim30"],
