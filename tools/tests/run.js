@@ -19,7 +19,7 @@ const GROUPS = {
   // the frame, the pages and the popups (golden rules 9, 10, 13, 21)
   look: ["v133b", "v77", "v78", "v79", "v102", "v105", "v111", "v114", "v116", "clicks98", "how107"],
   // jobs, heists, raids, contracts
-  jobs: ["v92", "v93", "v94", "v95", "v96", "v99", "v100"],
+  jobs: ["v138", "v92", "v93", "v94", "v95", "v96", "v99", "v100"],
   // money, deals, the law
   money: ["v137", "v36", "v62", "v67", "v72", "v73", "v82", "v41", "v41b", "v42"],
   // every page opens, every button answers, old saves load

@@ -16839,7 +16839,7 @@ const COV42 = {
 const covL42=k=>COV42[k==="front"?"hq":k]||COV42.hq;
 function headsUp42(o){return payB97().some(b=>b.cat==="law"&&(b.scope==="d:"+o.dist||b.scope==="c:Los Angeles"||(near42(String(b.scope).slice(2),o.dist)&&b.scope.startsWith("d:"))));}
 function raidPlan42(day){const V=G.v42;openCases().forEach(c=>{if(c.stage<1||!c.o42)return;const o=own42(c.o42);if(!o||frozen42(o)==="seized"||V.raid.some(x=>x.o===o.id&&x.st==="set")||(c.rd42||0)>day-90)return;
-	const ch=V42.raidCh*c.stage+(G.cd14&&G.cd14.on>G.t?.004:0);if(rn17("rd42",c.id,day)>=ch)return;const d=day+5+Math.floor(rn17("rdd42",c.id,day)*9),hu=headsUp42(o);
+	const ch=(V42.raidCh*c.stage+(G.cd14&&G.cd14.on>G.t?.004:0))*(typeof cop138==="function"?cop138(o):1);if(rn17("rd42",c.id,day)>=ch)return;  /* v138: the police think twice about a guarded place, a flat in a block, a duplex */const d=day+5+Math.floor(rn17("rdd42",c.id,day)*9),hu=headsUp42(o);
 	const R={id:"r"+(++V.seq),o:o.id,c:c.id,t0:day,day:d,st:"set",hu:hu?1:0,cov:[]};V.raid.unshift(R);if(V.raid.length>60)V.raid.length=60;c.rd42=day;
 	if(hu){log42(`Heads-up: a raid on ${nmB42(o)} on ${fmtDate(d,1)}.`);if(!$("#modal").classList.contains("on"))coverPop42(R.id);else alert({ic:"📣",imp:1,cat:"law",title:`Heads-up: a raid on ${nmB42(o)}`,lines:[`Your people on the payroll: ${fmtDate(d,1)}, ${d-day} days from now. Finances › Cases › Raids & Taps → 🛡️ COVER.`]});}});}
 function covFx42(R){const L=covL42((own42(R.o)||{}).k),F={p:0,m:0,a:0,e:0};R.cov.forEach(id=>{const C=L.find(x=>x.id===id);if(!C)return;Object.entries(C.fx).forEach(([k,v])=>{if(v<0)F[k]=-1;else if(F[k]>=0)F[k]=1-(1-F[k])*(1-v);});});return F;}
@@ -38050,6 +38050,204 @@ function tick137(day){const V=v137Fix(),mi="o"+Math.floor(G.t/30)+"_";Object.key
 	if(G.dirty<0){const c=Math.min(-G.dirty,Math.max(0,clean()));if(c>0){payClean(c);G.dirty=Math.min(0,G.dirty+c);V.cover=(V.cover||0)+c;log("money",`💵 The street came up ${money(c)} short — paid from clean money.`);}}}
 {const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);try{if(!MAPWIN)tick137(day);}catch(e){console.warn("v137 tick",e);}return r;};}
 /* ===================== end v137 ===================== */
+/* ===================== v138: their eye on us — nobody hits us for being there: a gang of Los Angeles answers what we take from its corners, one step at a time, and only what it found by scouting (the owner, Session 78) ===================== */
+const V138={thr:[.12,.25,.4,.55],gap:[7,14],warGap:.5,calm:30,price:.03,priceMin:2000,priceUp:1.5,peace:30,due:[5,9],off:[5,10],off2:[10,20],hurt:[7,14],hurtLt:[14,30],kill:.35,killLt:[.3,.5,.6],
+	scout:[5,10],scoutMax:2,scoutWk:.6,find:{trap:.55,safe:.3,front:.5,wh:.25,lab:.15,farm:.1,hq:.2},form:{apt:{room:2,known:1.3,cop:.6,n:"a flat in a block"},dup:{room:1,known:1.15,cop:.8,n:"a duplex"},row:{room:0,known:1,cop:1,n:"a row house"}},
+	zKnown:.15,zCop:.15,up:{walls:.06,quiet:.08,look:.05,cams:.05,tunnel:.04,hidden:.08,papers:.05,seal:.05},gSeen:.04,heat:200,ctrl:.5,lvl:.1,person:.4,
+	see:{base:.2,lookout:.2,guard:.08,guardMax:.3,up:.1,scout:.2,friend:.15,max:.9,move:.1},push:{base:.55,lvl:.06,arm:.6,lookout:.05,lt:.05,guard:.3,hard:.05},hit:{base:.45,lvl:.05,sho:.03},run:{base:.4,sho:.05,lvl:.05},
+	lie:14,lieCost:2000,cop:.5,copMin:.25,own:0};
+const OWN138=["qp","gr","lg"];
+const STEP138=[["·","Quiet"],["💬","A price"],["👊","Pushing"],["🩸","Blood"],["💥","Strikes"],["⚔️","War"]];
+const KN138={warn:["💬","A warning with a price"],push:["👊","A push on a corner"],push2:["🩸","A hard push on a corner"],lt:["🎯","A move on a lieutenant"],cmd:["🎯","A move on a commander"],strike:["💥","A strike on a building"]};
+function v138Fix(){if(!G.v138)G.v138={o:{},fd:{},pk:{},sc:[],mv:[],low:{},back:[],next:0,seq:0,log:[]};const V=G.v138;["o","fd","pk","low"].forEach(k=>{V[k]=V[k]||{};});["sc","mv","back","log"].forEach(k=>{V[k]=V[k]||[];});return V;}
+function o138(f){const V=v138Fix();return V.o[f]=V.o[f]||{st:0,d:-99,low:0,paid:0,ref:0,pd:0};}
+function rnd138(r,a){return a[0]+Math.floor(r()*(a[1]-a[0]+1));}
+function lvl138(f,dist){const x=control(dist).find(x=>x.f===f);return x?x.l:0;}
+function log138(t){const V=v138Fix();V.log.unshift([Math.floor(G.t),t]);if(V.log.length>40)V.log.length=40;}
+/* what we take from a gang: our corners (and the crews we flipped from it) against the corners of its district, by its weight there */
+function wt138(f,D){const C=control(D.id).filter(x=>FAC[x.f]&&FAC[x.f].kind==="gang"),me=C.find(x=>x.f===f),top=C.reduce((m,x)=>Math.max(m,x.pct),0);return me&&top?Math.pow(me.pct/top,2):0;}  /* squared: the strongest gang of a district minds first */
+function take138(f){let v=0,d="";DISTRICTS.forEach(D=>{if(!D.pw.some(p=>p[0]===f))return;const w=wt138(f,D);if(!w)return;
+	const n=crewsIn24(D.id).reduce((s,c)=>s+(OWN138.includes(c.prod)?V138.own:1),0),fl=(((G.v39||{}).fl||{})[D.id+"|"+f]||[]).length,x=(n*w+fl)/Math.max(1,corners24(D));if(x>v){v=x;d=D.id;}});return {v,d};}
+function allow138(f){const t=take138(f).v;let a=V138.thr.filter(x=>t>=x).length;if(a&&relOf(f)<=V87.warRel)a=5;return a;}
+function price138(f){let s=0;DISTRICTS.forEach(D=>{if(!D.pw.some(p=>p[0]===f))return;const w=wt138(f,D);if(!w)return;crewsIn24(D.id).forEach(c=>{if(OWN138.includes(c.prod)&&!V138.own)return;const L=(G.lines||[]).find(l=>l.id===c.line),I=L?lineInfo(L.prod,L.pur,L.tier):{net:0};s+=(c.lm28||I.net)*w;});});
+	return Math.max(V138.priceMin,Math.round(s*V138.price/100)*100);}
+/* our buildings in Los Angeles (in a gang's districts), their form, and how easily they are found */
+function blds138(f){return bldIn87("Los Angeles").filter(id=>{const o=gBld87(id),D=o&&DISTRICTS.find(x=>x.id===o.dist);return !!D&&(!f||D.pw.some(p=>p[0]===f));});}
+function form138(o){if(!o||o.home)return null;const S=SPECS.find(x=>x.id===o.spec)||{};return V138.form[S.estate]||null;}
+function found138(id,f){const F=v138Fix().fd[id]||{};return F[f]||null;}
+function find138(id,f){const o=gBld87(id);if(!o)return 0;const F=form138(o);let p=(V138.find[o.k]||.3)*(F?F.known:1)*(1+V138.zKnown*(o.home?0:zOf87(o)));
+	p*=1+(((G.heat||{})[o.dist])||0)/V138.heat;const us=control(o.dist).find(x=>x.f==="bone17");p*=1-V138.ctrl*(us?us.pct:0)/100;p*=.7+V138.lvl*lvl138(f,o.dist);
+	if(!o.home)Object.keys(V138.up).forEach(u=>{const l=lv38(o,u);if(l)p*=Math.max(.3,1-V138.up[u]*l);});p*=1+V138.gSeen*gd87(id).n;return clamp(p,.05,.95);}
+{const _g=gSlots87;gSlots87=function(bid){const n=_g.apply(this,arguments);try{const F=form138(gBld87(bid));return n+(F?F.room:0);}catch(e){return n;}};}
+/* the police think twice: a flat in a block, a duplex with people, a big place, a heavy guard (in place: raidPlan42) */
+function cop138(o){try{if(!o)return 1;const F=form138(o);return clamp((F?F.cop:1)*(1-V138.zCop*zOf87(o))*(1-V138.cop*gHold87(o.id)),V138.copMin,1);}catch(e){return 1;}}
+/* who of ours a gang may look for: the lieutenants of its districts; in a war the commanders too. Never Luis. */
+function fam138(n){try{return FAMILY.some(f=>f[0]===n)||((G.recruits||{})[n]||{}).src==="family";}catch(e){return false;}}
+function ppl138(f,war){const out=[],S=G.sc24||{};Object.entries(S.lt||{}).forEach(([d,n])=>{const D=DISTRICTS.find(x=>x.id===d);if(n&&n!=="Luis Virelli"&&G.crew.includes(n)&&D&&D.pw.some(p=>p[0]===f))out.push({n,d,k:"lt"});});
+	if(war)Object.entries(S.cmd||{}).forEach(([n,ds])=>{if(n!=="Luis Virelli"&&G.crew.includes(n)&&ds&&ds.length&&!out.some(x=>x.n===n))out.push({n,d:ds[0],k:"cmd"});});return out;}
+/* do we see them: a lookout on the corner, guards and cameras at the door, our own scouts, a friendly gang in the district */
+function see138(f,dist,id){const S=V138.see;let p=S.base;if(crewsIn24(dist).some(c=>c.lookout&&G.crew.includes(c.lookout)))p+=S.lookout;if(id){const o=gBld87(id);p+=Math.min(S.guardMax,S.guard*gd87(id).n);if(o&&!o.home)p+=S.up*(lv38(o,"look")+lv38(o,"cams"));}
+	if(G.lt&&G.lt.scout&&G.lt.scout.n&&G.lt.scout.on)p+=S.scout;const D=DISTRICTS.find(x=>x.id===dist);if(D&&D.pw.some(q=>q[0]!==f&&FAC[q[0]]&&FAC[q[0]].kind==="gang"&&relOf(q[0])>=20))p+=S.friend;return Math.min(S.max,p);}
+/* ---- scouting: a gang that is angry looks for our buildings and our people ---- */
+function scout138(f,day){const V=v138Fix(),O=o138(f),r=rng(G.seed+"|sc138|"+f+"|"+day),live=V.sc.filter(s=>s.f===f&&!s.done);if(live.length>=V138.scoutMax)return null;const A=allow138(f);
+	const T=blds138(f).filter(id=>!found138(id,f)&&!live.some(s=>s.t===id)).map(id=>({k:"b",t:id,d:gBld87(id).dist}));
+	if(O.st>=2||A>=3)ppl138(f,A>=5).forEach(p=>{if(!(V.pk[p.n]||{})[f]&&!live.some(s=>s.t===p.n))T.push({k:"p",t:p.n,d:p.d});});
+	if(!T.length)return null;const t=pick(r,T),due=day+rnd138(r,V138.scout),sp=see138(f,t.d,t.k==="b"?t.t:null),s={id:"s"+(++V.seq),f,k:t.k,t:t.t,dist:t.d,d0:day,due,seeD:r()<sp?day+1+Math.floor(r()*Math.max(1,due-day-1)):0,seen:0,roll:r()};V.sc.push(s);return s;}
+function tName138(s){return s.k==="b"?gName87(s.t):s.t;}
+function scoutSeen138(s){s.seen=1;const nm=FAC[s.f].n;log138(`👁️ ${nm} watches ${tName138(s)}.`);
+	alert({ic:"👁️",imp:1,cat:"law",title:nm+" is watching "+tName138(s),lines:[s.k==="b"?`Our people saw the same car twice in ${dn37(s.dist)}. They want to know what the place is. If they find out, they can strike it.`:`Somebody asks questions about ${s.t} in ${dn37(s.dist)}. If they learn his ways, they can come for him.`,`Until about ${fmtDate(s.due,1)}: run them off, ${s.k==="b"?"guard the place":"let him lie low"} — or let them look.`]});}
+function scoutEnd138(s,day){const V=v138Fix();s.done=1;if(s.ran)return;const nm=FAC[s.f].n;
+	if(s.k==="b"){if(!gBld87(s.t))return;if(s.roll<find138(s.t,s.f)){(V.fd[s.t]=V.fd[s.t]||{})[s.f]={d:day,kn:s.seen?1:0};if(s.seen){log138(`👁️ ${nm} knows ${gName87(s.t)}.`);alert({ic:"👁️",imp:1,cat:"law",title:nm+" knows "+gName87(s.t),lines:["They watched long enough. From now on they can strike this place. A guard there stops most strikes."]});}}
+		else if(s.seen)alert({ic:"👁️",cat:"law",title:nm+" found nothing at "+gName87(s.t),lines:["They gave up watching. The place is still unknown to them."]});return;}
+	if(!G.crew.includes(s.t))return;if(!(V.low[s.t]>day)&&s.roll<V138.person*(.7+V138.lvl*lvl138(s.f,s.dist))){(V.pk[s.t]=V.pk[s.t]||{})[s.f]={d:day,kn:s.seen?1:0};if(s.seen){log138(`👁️ ${nm} knows the ways of ${s.t}.`);alert({ic:"👁️",imp:1,cat:"law",title:nm+" knows the ways of "+s.t,lines:["His car, his hours, his door. From now on they can come for him."]});}}
+	else if(s.seen)alert({ic:"👁️",cat:"law",title:nm+" lost "+s.t,lines:[V.low[s.t]>day?"He lay low and they never saw him.":"They asked around and learned nothing."]});}
+function best138(){let b="",v=-1;(G.crew||[]).forEach(n=>{if(n==="Luis Virelli"||crewStatus(n)!=="idle")return;const s=shoOf87b(n);if(s>v){v=s;b=n;}});return b?{n:b,s:v}:null;}
+function runCh138(s){const B=best138();return B?clamp(V138.run.base+V138.run.sho*B.s-V138.run.lvl*lvl138(s.f,s.dist),.1,.9):0;}
+function runOff138(sid){const V=v138Fix(),s=V.sc.find(x=>x.id===sid);if(!s||s.done)return;if(s.tried){toast("They are careful now. One try is all we get.");return;}const B=best138();if(!B){toast("Nobody of ours is free to do it.");return;}
+	s.tried=1;const nm=FAC[s.f].n;if(frac(G.seed,"run138",s.id)<runCh138(s)){s.ran=1;s.done=1;addRel(s.f,-2);G.rep.fear=(G.rep.fear||0)+1;G.heat[s.dist]=clamp((G.heat[s.dist]||0)+3,0,100);log138(`👊 ${B.n} ran ${nm}'s eyes off.`);
+		alert({ic:"👊",imp:1,cat:"ops",title:B.n+" ran them off",lines:[`${nm}'s man will not come back to ${dn37(s.dist)} soon. They learned nothing about ${tName138(s)}. Fear +1.`]});}
+	else alert({ic:"👁️",cat:"law",title:nm+"'s man slipped away",lines:[`${B.n} came too late. They keep watching ${tName138(s)}.`]});
+	$("#modal").classList.remove("on");renderAll();}
+function lieLow138(n){const V=v138Fix(),day=Math.floor(G.t);if(clean()+G.dirty<V138.lieCost){toast("Not enough money: "+money(V138.lieCost)+".");return;}payAny(V138.lieCost);book14("eye138",V138.lieCost);V.low[n]=day+V138.lie;log138(`🚗 ${n} lies low until ${fmtDate(V.low[n],1)}.`);
+	toast(`${n} lies low for ${V138.lie} days.`);$("#modal").classList.remove("on");renderAll();}
+Object.assign(OUT14,{eye138:"👁️ Prices paid to gangs, lying low"});
+/* ---- the ladder: one step at a time, never from nothing ---- */
+function live138(){return v138Fix().mv.filter(m=>!m.done);}
+function crew138(id){return ((G.sc24||{}).crews||[]).find(c=>c.id===id);}
+function men138(c){return [c.hustler,...(c.dealers||[]),c.lookout].filter(n=>n&&G.crew.includes(n)&&crewStatus(n)!=="hurt");}
+function pushCh138(m){const c=crew138(m.t);if(!c)return 0;const P=V138.push,A=ARM25[(G.v25&&G.v25.arm&&G.v25.arm[c.id])||0]||ARM25[0];let p=P.base+P.lvl*lvl138(m.f,c.dist)-P.arm*A.prot+(m.k==="push2"?P.hard:0);
+	if(c.lookout&&G.crew.includes(c.lookout))p-=P.lookout;const lt=(G.sc24.lt||{})[c.dist];if(lt&&G.crew.includes(lt)&&crewStatus(lt)!=="hurt")p-=P.lt;try{p-=P.guard*gHold87(c.trap);}catch(e){}return clamp(p,.1,.9);}
+function hitCh138(m){return clamp(V138.hit.base+V138.hit.lvl*lvl138(m.f,m.dist)-V138.hit.sho*shoOf87b(m.t),.1,.85);}
+function ch138(m){if(m.k==="push"||m.k==="push2")return pushCh138(m);if(m.k==="lt"||m.k==="cmd")return v138Fix().low[m.t]>m.due?0:hitCh138(m);if(m.k==="strike"){try{return 1-gHold87(m.t);}catch(e){return 1;}}return 0;}
+function mvName138(m){return m.k==="strike"?gName87(m.t):m.k==="push"||m.k==="push2"?((crew138(m.t)||{}).hustler||"a")+"'s corner":m.k==="warn"?"our corners":m.t;}
+function mkMove138(f,day){const V=v138Fix(),O=o138(f),r=rng(G.seed+"|mv138|"+f+"|"+day),A=allow138(f);if(!A)return null;
+	const top=Math.max(A,O.ref?Math.min(2,A+1):0);let st=O.pd&&A<5?1:Math.max(1,Math.min(O.st+1,top));
+	const T=take138(f),crews=T.d?crewsIn24(T.d).filter(c=>!(c.off138>day)&&men138(c).length):[],fb=blds138(f).filter(id=>found138(id,f)),pp=ppl138(f,st>=5).filter(p=>(V.pk[p.n]||{})[f]&&!(V.low[p.n]>day)&&crewStatus(p.n)!=="hurt"),lt=pp.filter(p=>p.k==="lt"),cm=pp.filter(p=>p.k==="cmd");
+	const want=st===1?["warn"]:st===2?["push"]:st===3?(r()<.5?["lt","push2"]:["push2","lt"]):st===4?(r()<.6?["strike","lt","push2"]:["lt","strike","push2"]):pick(r,[["cmd","strike","lt","push2"],["strike","cmd","lt","push2"],["lt","strike","push2"],["push2","strike","lt"]]);
+	let k="",t="",dist=T.d;for(const w of want){if(w==="warn"){k=w;break;}if((w==="push"||w==="push2")&&crews.length){k=w;t=pick(r,crews).id;break;}if(w==="lt"&&lt.length){const p=pick(r,lt);k=w;t=p.n;dist=p.d;break;}if(w==="cmd"&&cm.length){const p=pick(r,cm);k=w;t=p.n;dist=p.d;break;}if(w==="strike"&&fb.length){k=w;t=pick(r,fb);dist=gBld87(t).dist;break;}}
+	if(!k)return null;const due=day+rnd138(r,V138.due),seen=k==="warn"||r()<Math.min(V138.see.max,see138(f,dist,k==="strike"?t:null)+V138.see.move)?1:0,pr=price138(f);
+	const m={id:"m"+(++V.seq),f,st,k,t,dist,d0:day,due,seen,price:A>=5?0:k==="warn"?pr:Math.round(pr*V138.priceUp/100)*100,roll:r(),roll2:r(),roll3:r(),ans:""};V.mv.push(m);if(V.mv.length>60)V.mv.splice(0,V.mv.length-60);
+	V.next=due+Math.max(1,Math.round(rnd138(r,V138.gap)*(A>=5?V138.warGap:1)));const nm=FAC[f].n;
+	if(k==="strike"&&seen)thr138(m);
+	if(seen){log138(`${KN138[k][0]} ${nm}: ${KN138[k][1].toLowerCase()}, ${fmtDate(due,1)}.`);alert({ic:KN138[k][0],imp:1,cat:"law",title:nm+": "+KN138[k][1].toLowerCase(),lines:[say138(m),"Needs you has the answers."]});}
+	return m;}
+function thr138(m){G.threats=G.threats||[];if(G.threats.some(t=>t.v138===m.id))return;G.threats.push({id:"t138"+m.id,f:m.f,dist:m.dist,own:m.t,strike:m.due,made:m.d0,v138:m.id});try{drawWeather(true);}catch(e){}}
+function say138(m){const nm=FAC[m.f].n,D=dn37(m.dist),day=fmtDate(m.due,1);
+	return m.k==="warn"?`${nm} sent word: we sell on their blocks in ${D}. ${money(m.price)} by ${day} and they look away for ${V138.peace} days. No answer, and they push a corner.`
+		:m.k==="push"?`${nm} will try to push ${mvName138(m)} off in ${D} around ${day}. Fists and bats: men get hurt, the corner stands still for days.`
+		:m.k==="push2"?`${nm} comes for ${mvName138(m)} in ${D} around ${day}, and this time with guns. Men can die.`
+		:m.k==="strike"?`${nm} found ${gName87(m.t)} and will strike it around ${day}. Guards can drive them off.`
+		:`${nm} knows the ways of ${m.t} and will come for him around ${day}.`;}
+function hurt138(n,days){G.crewState[n]={st:"hurt",until:G.t+days};v138Fix().back.push([n,Math.floor(G.t)+days+1]);}
+function kill138(n,why){const S=G.sc24||{};Object.keys(S.lt||{}).forEach(d=>{if(S.lt[d]===n)delete S.lt[d];});if(S.cmd)delete S.cmd[n];Object.values(G.lt||{}).forEach(x=>{if(x&&x.n===n)x.n="";});
+	if((G.recruits||{})[n]&&typeof v9Leave==="function")v9Leave(n,why);else G.crew=G.crew.filter(x=>x!==n);G.crewState[n]={st:"dead",until:1e9};}
+function end138(m,res,day){const O=o138(m.f);m.done=1;m.res=res;O.st=Math.max(1,m.st);O.d=day;O.low=0;if(res!=="paid")O.pd=0;}
+function resolve138(m,day){const V=v138Fix(),O=o138(m.f),nm=FAC[m.f].n,D=dn37(m.dist);
+	if(m.k==="warn"){O.ref=1;end138(m,"refused",day);log138(`💬 ${nm}: no answer to their price.`);alert({ic:"💬",cat:"law",title:nm+" got no answer",lines:[`The day for their price passed. They will try to push a corner of ours in ${D}.`]});return;}
+	if(m.k==="strike"){const t=(G.threats||[]).find(x=>x.v138===m.id);if(!t){if(m.seen&&day<=m.due)thr138(m);else if(!m.seen&&gBld87(m.t)){const u={id:"t138"+m.id,f:m.f,dist:m.dist,own:m.t,strike:day,made:m.d0,v138:m.id,done:1};(G.threats=G.threats||[]).push(u);strikeBack(u,day);end138(m,"struck",day);}else end138(m,"struck",day);return;}if(t.done){end138(m,t.stopped?"stopped":"struck",day);}return;}
+	if(m.k==="push"||m.k==="push2"){const c=crew138(m.t);if(!c){end138(m,"gone",day);return;}
+		if(m.ans==="back"){end138(m,"back",day);log138(`🚶 ${nm} found the corner empty.`);alert({ic:"🚶",cat:"law",title:nm+" found the corner empty",lines:[`${c.hustler}'s crew stayed away as you said. Nobody is hurt; the corner sells again on ${fmtDate(c.off138,1)}.`]});return;}
+		if(m.roll<pushCh138(m)){const M=men138(c),r=rng(G.seed+"|hit138|"+m.id),n=Math.min(M.length,1+(r()<.5?1:0)),hurt=[],dead=[];for(let i=0;i<n;i++){const j=Math.floor(r()*M.length),x=M.splice(j,1)[0];
+				if(m.k==="push2"&&x!==c.hustler&&!fam138(x)&&r()<V138.kill)dead.push(x);else hurt.push(x);}
+			hurt.forEach(x=>hurt138(x,rnd138(r,V138.hurt)));dead.forEach(x=>kill138(x,"was killed by "+nm));c.off138=day+rnd138(r,m.k==="push2"?V138.off2:V138.off);G.heat[m.dist]=clamp((G.heat[m.dist]||0)+(dead.length?10:4),0,100);if(dead.length)addRel(m.f,-8);
+			end138(m,"pushed",day);log138(`${KN138[m.k][0]} ${nm} pushed ${c.hustler}'s corner off.`);
+			alert({ic:KN138[m.k][0],imp:1,cat:"law",title:nm+" pushed "+c.hustler+"'s corner off",lines:[`${D}: ${hurt.length?hurt.join(" and ")+(hurt.length>1?" are":" is")+" hurt. ":""}${dead.length?dead.join(" and ")+(dead.length>1?" are":" is")+" dead. ":""}The corner sells nothing until ${fmtDate(c.off138,1)}.`,m.seen?"":"They came without a word: nobody of ours saw it coming."].filter(Boolean)});
+			if(dead.length)try{paper(`SHOTS ON A ${D.toUpperCase()} CORNER`,`${dead.length>1?"Two men":"A man"} dead; police speak of "a dispute between groups".`);}catch(e){}}
+		else{G.rep.fear=(G.rep.fear||0)+1;addRel(m.f,-2);end138(m,"held",day);log138(`🛡️ ${c.hustler}'s crew held the corner against ${nm}.`);alert({ic:"🛡️",imp:1,cat:"ops",title:c.hustler+"'s crew held the corner",lines:[`${nm} came to ${D} and left with their own men bleeding. Fear +1.`]});}
+		return;}
+	/* a lieutenant or a commander */
+	const n=m.t;if(!G.crew.includes(n)){end138(m,"gone",day);return;}
+	if(V.low[n]>day){end138(m,"missed",day);log138(`🚗 ${nm} found nobody: ${n} lies low.`);alert({ic:"🚗",cat:"ops",title:nm+" found an empty house",lines:[`${n} lies low. They waited a night and left.`]});return;}
+	if(m.roll<hitCh138(m)){const kc=V138.killLt[Math.min(2,m.st-3)]||V138.killLt[0];
+		if(m.roll2<kc&&!fam138(n)){kill138(n,"was killed by "+nm);addRel(m.f,-12);G.heat[m.dist]=clamp((G.heat[m.dist]||0)+12,0,100);end138(m,"killed",day);log138(`☠ ${nm} killed ${n}.`);
+			alert({ic:"☠",imp:1,cat:"law",title:nm+" killed "+n,lines:[`They waited for him in ${D}. His seat is empty.`,m.seen?"":"Nobody of ours saw it coming."].filter(Boolean)});try{paper(`MAN SHOT DEAD IN ${D.toUpperCase()}`,"Detectives call it a targeted killing.");}catch(e){}}
+		else{hurt138(n,rnd138(rng(G.seed+"|hl138|"+m.id),V138.hurtLt));addRel(m.f,-6);end138(m,"hurt",day);log138(`🚑 ${nm} hurt ${n}.`);alert({ic:"🚑",imp:1,cat:"law",title:nm+" hurt "+n,lines:[`They caught him in ${D}. He is out until ${fmtDate(G.crewState[n].until,1)}.`,m.seen?"":"Nobody of ours saw it coming."].filter(Boolean)});}}
+	else{G.rep.fear=(G.rep.fear||0)+1;end138(m,"missed",day);log138(`🛡️ ${n} got away from ${nm}.`);alert({ic:"🛡️",imp:1,cat:"ops",title:n+" got away",lines:[`${nm} came for him in ${D} and missed. Fear +1.`]});}}
+/* the answers */
+function pay138(mid){const V=v138Fix(),m=V.mv.find(x=>x.id===mid),day=Math.floor(G.t);if(!m||m.done||!m.price)return;if(clean()+G.dirty<m.price){toast("Not enough money: "+money(m.price)+".");return;}
+	payAny(m.price);book14("eye138",m.price);const O=o138(m.f);m.ans="pay";m.done=1;m.res="paid";O.st=1;O.pd=1;O.ref=0;O.paid=day+V138.peace;O.d=day;V.sum=(V.sum||0)+m.price;addRel(m.f,2);
+	(G.threats||[]).forEach(t=>{if(t.v138===m.id&&!t.done){t.done=1;t.stopped=1;}});log138(`💵 ${FAC[m.f].n} took ${money(m.price)}: quiet until ${fmtDate(O.paid,1)}.`);
+	toast(`${FAC[m.f].n} took the money. Quiet until ${fmtDate(O.paid,1)}.`);$("#modal").classList.remove("on");try{drawWeather(true);}catch(e){}renderAll();}
+function back138(mid){const m=v138Fix().mv.find(x=>x.id===mid),c=m&&crew138(m.t);if(!m||m.done||!c)return;m.ans="back";c.off138=m.due+2;log138(`🚶 ${c.hustler}'s crew stays off the corner until ${fmtDate(c.off138,1)}.`);toast("The crew stays away until "+fmtDate(c.off138,1)+".");$("#modal").classList.remove("on");renderAll();}
+{const _r=resolveMission;resolveMission=function(m){const before=G.reports.length,r0=_r.apply(this,arguments);try{const r=G.reports[G.reports.length-1];if(G.reports.length!==before&&r&&r.ok&&m.tgt&&["raid","driveby","kidnap","kill","burn"].includes(m.act))
+	live138().forEach(x=>{if(x.f===m.tgt.f&&x.dist===m.tgt.dist&&x.k!=="warn"&&x.k!=="strike"){end138(x,"stopped",Math.floor(G.t));G.rep.fear=(G.rep.fear||0)+1;log138(`⚔️ Our hit came first: ${FAC[x.f].n} called it off.`);alert({ic:"🛡️",imp:1,cat:"ops",title:"Their move is off",lines:[`${FAC[x.f].n} lost the nerve. Our hit came first. Fear +1.`]});}});}catch(e){console.warn("v138 hit first",e);}return r0;};}
+/* a corner that was pushed off sells nothing and needs no kilos until it is back */
+function off138(c){return c&&c.off138>G.t;}
+{const _w=why24;why24=function(c,d){const r=_w.apply(this,arguments);try{if(off138(c))return [0,"▼ off the corner until "+fmtDate(c.off138,1)];}catch(e){}return r;};}
+{const _n=needWk25;needWk25=function(c){return off138(c)?0:_n.apply(this,arguments);};}
+{const _l=linesDaily;linesDaily=function(){let K=[];try{K=((G.sc24||{}).crews||[]).filter(off138).map(c=>(G.lines||[]).find(l=>l.id===c.line)).filter(Boolean).map(L=>[L,L.earned||0]);}catch(e){}const r=_l.apply(this,arguments);
+	try{K.forEach(([L,e])=>{const d=(L.earned||0)-e;if(d){G.dirty-=d;L.earned=e;}});}catch(e){}return r;};}
+/* the old counter-move (a gang that hates us strikes) now needs a place it found; payback after our hit follows our men home */
+{const _t=threatsDaily;threatsDaily=function(day){const V=v138Fix(),keep={},n0=(G.threats||[]).length;
+	try{laGangs().forEach(f=>{const v=G.rel[f];if(v<=-20&&!blds138(f).some(id=>found138(id,f))&&!(G.lastHit&&G.lastHit.f===f&&day-G.lastHit.day<=12)){keep[f]=v;G.rel[f]=-19;}});}catch(e){}
+	let r;try{r=_t.apply(this,arguments);}finally{Object.keys(keep).forEach(f=>{G.rel[f]=clamp(keep[f]+(G.rel[f]+19),-100,100);});}
+	try{(G.threats||[]).slice(n0).forEach(t=>{if(t.v138||!FAC[t.f])return;const pay=G.lastHit&&G.lastHit.f===t.f&&day-G.lastHit.day<=12;
+		if(pay){(V.fd[t.own]=V.fd[t.own]||{})[t.f]=V.fd[t.own][t.f]||{d:day,kn:1};return;}
+		if(found138(t.own,t.f))return;const F=blds138(t.f).filter(id=>found138(id,t.f));if(!F.length)return;const o0=(G.own||[]).find(x=>x.id===t.own),id=F.find(x=>gBld87(x).dist===t.dist)||F[0],o=gBld87(id),a=G.alerts[G.alerts.length-1];
+		if(a&&o0&&a.lines&&a.lines[0])a.lines=a.lines.map(l=>l.split(o0.name).join(o.name).split(dn37(t.dist)).join(dn37(o.dist)));t.own=id;t.dist=o.dist;(V.fd[id][t.f]||{}).kn=1;});}catch(e){console.warn("v138 threats",e);}
+	return r;};}
+/* ---- the day ---- */
+function tick138(day){const V=v138Fix();if(!G.sc24)return;
+	V.back=V.back.filter(([n,d])=>{if(d>day)return true;try{const c=G.sc24.crews.find(c=>c.hustler===n||(c.dealers||[]).includes(n)||c.lookout===n);if(c&&G.crew.includes(n)&&crewStatus(n)==="idle")G.crewState[n]={st:"on the corner",until:1e9};}catch(e){}return false;});
+	Object.keys(V.low).forEach(n=>{if(V.low[n]<=day)delete V.low[n];});
+	Object.keys(V.fd).forEach(id=>{if(!gBld87(id))delete V.fd[id];});Object.keys(V.pk).forEach(n=>{if(!G.crew.includes(n))delete V.pk[n];});
+	V.sc.forEach(s=>{if(s.done)return;if(s.seeD&&!s.seen&&day>=s.seeD)scoutSeen138(s);if(day>=s.due)scoutEnd138(s,day);});V.sc=V.sc.filter(s=>!s.done||day-s.due<30);
+	V.mv.forEach(m=>{if(m.done)return;if(m.k==="strike"){if(m.seen||day>=m.due)resolve138(m,day);}else if(day>=m.due)resolve138(m,day);});
+	const gangs=laGangs();
+	gangs.forEach(f=>{const O=V.o[f];if(!O||!O.st)return;const A=allow138(f);if(A<O.st){O.low=O.low||day;if(day-O.low>=V138.calm){O.st--;O.low=day;O.ref=0;if(!O.st)O.pd=0;}}else O.low=0;});
+	gangs.forEach(f=>{const A=allow138(f),O=V.o[f];if(!A&&!(O&&O.st))return;if(frac(G.seed,"scw138",f,day)<V138.scoutWk/7*(1+.25*A))scout138(f,day);});
+	if(day<(V.next||0)||live138().length)return;
+	const C=gangs.map(f=>({f,A:allow138(f),O:o138(f)})).filter(x=>x.A>0&&!(x.O.paid>day)&&(x.O.st<Math.max(x.A,x.O.ref?2:0)||x.O.pd||day-x.O.d>=V138.peace)).sort((a,b)=>b.A-a.A||relOf(a.f)-relOf(b.f));
+	for(const x of C){if(mkMove138(x.f,day))break;}}
+{const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);try{if(!MAPWIN)tick138(day);}catch(e){console.warn("v138 tick",e);}return r;};}
+/* ---- what the player sees: Needs you, two popups, the Street War page, the building file ---- */
+Object.assign(KIND117,{mv138:{sp:"sec",st:"ANSWERED",c:"i",v:["{a}, {L}. They told us the day; the answer is ours.","They are coming, {L}: {a}.","{a}. Pay, stand or strike first, {L}."]},sc138:{sp:"sec",st:"SEEN OFF",c:"n",v:["Somebody watches us, {L}: {a}.","Eyes on us, {L}. {a}.","{a}. What they find, they can hit."]}});
+try{Object.assign(SEL117,{mv138:["#modal [data-pay138]","#modal [data-a138]"],sc138:["#modal [data-a138]"]});Object.assign(TXT117,{mv138:"Click: pay, stand or strike first",sc138:"Click: run them off, or guard"});}catch(e){}
+{const _na=needsAll64;needsAll64=function(){const out=_na.apply(this,arguments);try{const day=Math.floor(G.t);live138().forEach(m=>{if(!m.seen||m.k==="strike")return;const left=Math.max(0,m.due-day);
+		out.push({id:"mv138:"+m.id,ic:KN138[m.k][0],lv:left<=3?"hot":"wat",u:92-Math.min(30,left)*1.5,t:FAC[m.f].n+": "+KN138[m.k][1].toLowerCase()+" — "+mvName138(m),s:`${fmtDate(m.due,1)}, ${left} day${left===1?"":"s"} from now, ${dn37(m.dist)}.${m.price?" Their price: "+money(m.price)+".":""}`,go:["mv138",m.id]});});
+	v138Fix().sc.forEach(s=>{if(s.done||!s.seen)return;const left=Math.max(0,s.due-day);out.push({id:"sc138:"+s.id,ic:"👁️",lv:"wat",u:60-left,t:FAC[s.f].n+" is watching "+tName138(s),s:`${dn37(s.dist)}, until about ${fmtDate(s.due,1)}. What they find, they can hit.`,go:["sc138",s.id]});});}catch(e){console.warn("v138 needs",e);}return out;};}
+{const _g=go64;go64=function(x){if(x&&x.go&&x.go[0]==="mv138"){$("#modal").classList.remove("on");return pop138(x.go[1]);}if(x&&x.go&&x.go[0]==="sc138"){$("#modal").classList.remove("on");return spop138(x.go[1]);}return _g.apply(this,arguments);};}
+function pips138(n){return `<span class="pp138" data-tip="${esc("Step "+n+" of 5: "+STEP138[n][1])}">${[1,2,3,4,5].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</span>`;}
+const HOW138="A gang answers what we take from it, never that we are there. WE TAKE = our corner crews (and the crews we flipped from it) against the corners of its district, by its weight there (the strongest gang minds first); Queen's Night is nobody's market. Steps: from "+V138.thr.map(x=>Math.round(x*100)+"%").join(" · ")+" → a price · a push (men hurt) · a hard push or a lieutenant (men can die) · a strike on a building or a lieutenant; a gang at war uses all of it and the commanders. One step at a time, one move every "+V138.gap[0]+"–"+V138.gap[1]+" days in the city. A paid price buys "+V138.peace+" days and keeps it at step 1; no answer lets them push. They can only hit what they FOUND: every week an angry gang scouts our buildings and our lieutenants. A trap house is found easily, a safe house, a warehouse or a lab hardly; a flat in a block is known sooner but has room for two more guards, a duplex for one; hidden walls, a quiet house, lookouts and cameras hide a place; guards are seen but stop the strike. A lookout on the corner, guards, cameras, our scouts and a friendly gang let us SEE them watch or come — then we can run them off, guard, lie low, pay, pull the crew back, or hit them first in that district (a raid, a drive-by, a kidnap or a kill). The police hold back too: a flat in a block ×"+V138.form.apt.cop+", a duplex ×"+V138.form.dup.cop+", a guarded place up to −"+Math.round(V138.cop*100)+"% raids. [PROPOSED]";
+function eye138(){const V=v138Fix(),day=Math.floor(G.t),rows=[];laGangs().forEach(f=>{const O=V.o[f]||{st:0},T=take138(f),A=allow138(f),fb=blds138().filter(id=>(found138(id,f)||{}).kn),sc=V.sc.filter(s=>s.f===f&&!s.done&&s.seen),m=live138().find(x=>x.f===f&&x.seen),pk=Object.keys(V.pk).filter(n=>(V.pk[n][f]||{}).kn);
+		if(!O.st&&!A&&!fb.length&&!sc.length&&!m)return;rows.push({f,O,T,A,fb,sc,m,pk});});
+	rows.sort((a,b)=>(b.O.st||0)-(a.O.st||0)||b.T.v-a.T.v);
+	const body=rows.length?T(["Gang","Step","We take","They found","Watching now","Their next move",""],rows.map(x=>[`${FAC[x.f].em||""} <b>${esc(FAC[x.f].n)}</b>`,pips138(x.O.st||0)+` <span>${STEP138[x.O.st||0][1]}</span>`+(x.O.paid>day?` <span class="ok" data-tip="Paid: quiet until ${fmtDate(x.O.paid,1)}">💵 paid</span>`:""),
+		x.T.v?`<span data-n="${x.T.v}" data-tip="${esc("Our corners against theirs in "+dn37(x.T.d)+". The next step comes at "+(V138.thr.find(t=>t>x.T.v)?Math.round(V138.thr.find(t=>t>x.T.v)*100)+"%":"a war")+".")}">${Math.round(x.T.v*100)}% · ${esc(dn37(x.T.d))}</span>`:"—",
+		x.fb.length||x.pk.length?`<span class="bad" data-tip="${esc("As far as we know: "+x.fb.map(gName87).concat(x.pk).join(" · "))}">${x.fb.length} building${x.fb.length===1?"":"s"}${x.pk.length?" · "+x.pk.length+" of ours":""}</span>`:`<span data-tip="Nothing that we know of.">—</span>`,
+		x.sc.length?x.sc.map(s=>`<button class="btn ghost" data-go138="s:${s.id}">👁️ ${esc(tName138(s))}</button>`).join(" "):"—",
+		x.m?`${KN138[x.m.k][0]} ${esc(KN138[x.m.k][1])} · ${fmtDate(x.m.due,1)}`:"—",x.m&&x.m.k!=="strike"?`<button class="buy g" data-go138="m:${x.m.id}">ANSWER</button>`:""]))
+		:`<div class="lockbox">🕊️ No gang has an eye on us. Take corners in a gang's district and it will.</div>`;
+	return `<h3>👁️ Their eye on us ${ii(HOW138)}</h3><div class="ey138">${body}</div>`;}
+{const _s=swPage;swPage=function(){const h=_s.apply(this,arguments);try{const i=h.indexOf("<h3>Wars");return i>=0?h.slice(0,i)+eye138()+h.slice(i):h+eye138();}catch(e){console.warn("v138 page",e);return h;}};}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-go138],[data-a138],[data-pay138],[data-low138],[data-arm138]");if(!b)return;
+	if(b.dataset.go138){const [k,id]=b.dataset.go138.split(":");return k==="m"?pop138(id):spop138(id);}
+	if(b.dataset.pay138)return pay138(b.dataset.pay138);if(b.dataset.arm138){const m=v138Fix().mv.find(x=>x.id===b.dataset.arm138);if(m&&crew138(m.t)){arm25(m.t,((G.v25.arm||{})[m.t]||0)+1);pop138(m.id);}return;}if(b.dataset.low138)return lieLow138(b.dataset.low138);
+	const [a,id]=b.dataset.a138.split(":"),V=v138Fix(),m=V.mv.find(x=>x.id===id),s=V.sc.find(x=>x.id===id);
+	if(a==="back")return back138(id);if(a==="run")return runOff138(id);if(a==="guard"){const t=s?s.t:m?(m.k==="strike"?m.t:(crew138(m.t)||{}).trap):"";if(t)guardOne87(t);return;}
+	if(a==="map"){const d=(m||s||{}).dist;$("#modal").classList.remove("on");try{if(mapOpen())post(MAPREF,{gg:"zoom",d});else{if(G.ui.tab!=="map")showTab("map");if(G.ui.level!=="city")setLevel("city");zoomTo(d);}}catch(e){}}});
+DEAL72.push(["#modal [data-pay138]",b=>{const m=v138Fix().mv.find(x=>x.id===b.dataset.pay138);if(!m||m.done)return null;return {ic:"💵",kick:m.k==="warn"?"THEIR PRICE":"CALL IT OFF",title:FAC[m.f].n,who:KN138[m.k][1]+" · "+dn37(m.dist),lines:[[m.k==="warn"?"Their price":"Their price, once they are on the way",m.price]],pay:m.price,tiles:[["Quiet for",V138.peace+" days"],["They stay at","Step 1 · a price"],["Then","they ask again"]],ok:"PAY"};}]);
+DEAL72.push(["#modal [data-arm138]",b=>{const m=v138Fix().mv.find(x=>x.id===b.dataset.arm138),c=m&&crew138(m.t);if(!c)return null;const cur=(G.v25.arm||{})[c.id]||0,nx=ARM25[cur+1];if(!nx)return null;return {ic:"🔫",kick:"ARM THE CREW",title:short22(c.hustler)+"'s crew",who:nx.gear,lines:[[nx.n+" gear",nx.cost-ARM25[cur].cost]],pay:nx.cost-ARM25[cur].cost,tiles:[["Now",ARM25[cur].n],["Then",nx.n],["A push gets through",Math.round(pushCh138(m)*100)+"% now"]],ok:"ARM"};}]);
+DEAL72.push(["#modal [data-low138]",b=>{const n=b.dataset.low138;return {ic:"🚗",kick:"LIE LOW",title:short22(n),who:"a motel, a driver, another car",lines:[["Two weeks out of sight",V138.lieCost]],pay:V138.lieCost,tiles:[["Out of sight",V138.lie+" days"],["They","cannot find or reach him"],["His seat","he keeps it"]],ok:"LIE LOW"};}]);
+function pop138(mid){const V=v138Fix(),m=V.mv.find(x=>x.id===mid);if(!m)return;const day=Math.floor(G.t),nm=FAC[m.f].n,O=o138(m.f),ch=Math.round(ch138(m)*100),person=m.k==="lt"||m.k==="cmd",corner=m.k==="push"||m.k==="push2";
+	const cards=[["WHO",`${FAC[m.f].em||""} ${esc(nm)}`],["STEP",`${m.st} · ${STEP138[m.st][1]}`],["WHEN",m.done?"over":`${fmtDate(m.due,1)} · ${Math.max(0,m.due-day)} d`],["WHERE",esc(dn37(m.dist))],["TARGET",esc(mvName138(m))],m.k==="warn"?["THEIR PRICE",money(m.price)]:["THEY GET THROUGH",`<span class="${ch>=50?"bad":"ok"}">${ch}%</span>`]];
+	const B=[];if(!m.done){if(m.price)B.push(btn62(`💵 ${m.k==="warn"?"PAY":"PAY THEM OFF"} ${money(m.price)}`,"gd62","",`data-pay138="${m.id}"`));
+		if(corner){B.push(btn62(m.ans==="back"?"🚶 THE CREW STAYS AWAY":"🚶 PULL THE CREW BACK","","",`data-a138="back:${m.id}" ${m.ans==="back"?"disabled":""} data-tip="Nobody gets hurt. The corner sells nothing until two days after their day, and they count it as theirs."`));{const cur=(G.v25.arm||{})[m.t]||0,nx=ARM25[cur+1];B.push(btn62(nx?`🔫 ${nx.n.toUpperCase()} GEAR ${money(nx.cost-ARM25[cur].cost)}`:"🔫 FULLY ARMED","","",nx?`data-arm138="${m.id}" data-tip="${esc("Heavier gear makes a push fail more often: "+nx.gear+".")}"`:"disabled"));}B.push(btn62("🛡️ GUARD THE HOUSE","","",`data-a138="guard:${m.id}"`));}
+		if(person)B.push(btn62(V.low[m.t]>day?"🚗 LIES LOW":"🚗 LIE LOW "+money(V138.lieCost),"","",V.low[m.t]>day?"disabled":`data-low138="${esc(m.t)}"`));
+		if(m.k!=="warn")B.push(btn62("⚔️ HIT THEM FIRST","rd62","",`data-a138="map:${m.id}" data-tip="${esc("A raid, a drive-by, a kidnap or a kill on "+nm+" in "+dn37(m.dist)+" that works before their day calls it off. The button opens the district.")}"`));}
+	pop62("mv138:"+m.id,{ic:KN138[m.k][0],kick:"THEIR EYE ON US · "+String(nm).toUpperCase(),title:KN138[m.k][1],w:1340,cls:"mv138p",right:`<span class="ii" data-tip="${esc(HOW138)}">i</span>`,
+		body:`<p class="sy138">${esc(say138(m))}</p><div class="or82 sp137 cd138">${cards.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join("")}</div><p class="sy138">${m.done?"This is over: "+esc(m.res||"")+".":m.k==="warn"?`Pay and ${esc(nm)} stays at a price and asks again in ${V138.peace} days. Say nothing and they try to push a corner. We take ${Math.round(take138(m.f).v*100)}% of their corners; fewer crews there and they calm down by themselves.`:corner?`${esc((crew138(m.t)||{}).hustler||"")}'s crew stands with ${esc((ARM25[(G.v25.arm||{})[m.t]||0]||ARM25[0]).n.toLowerCase())} gear${((crew138(m.t)||{}).lookout)?" and a lookout":""}.`:`${esc(m.t)}: shooting ${shoOf87b(m.t)}. Lying low makes them find an empty house.`}</p>`,
+		foot:B.join("")+`<button class="btn62" id="alClose">Close</button>`});}
+function spop138(sid){const V=v138Fix(),s=V.sc.find(x=>x.id===sid);if(!s)return;const day=Math.floor(G.t),nm=FAC[s.f].n,B=best138(),rc=Math.round(runCh138(s)*100),o=s.k==="b"?gBld87(s.t):null,F=o?form138(o):null,fc=s.k==="b"?Math.round(find138(s.t,s.f)*100):Math.round(V138.person*(.7+V138.lvl*lvl138(s.f,s.dist))*100);
+	const cards=[["WHO",`${FAC[s.f].em||""} ${esc(nm)}`],["WATCHING",esc(tName138(s))],["UNTIL ABOUT",s.done?"over":`${fmtDate(s.due,1)} · ${Math.max(0,s.due-day)} d`],["WHERE",esc(dn37(s.dist))],["THEY FIND OUT",`<span class="${fc>=50?"bad":"ok"}">${V.low[s.t]>day?0:fc}%</span>`],["RUN THEM OFF",B?`${rc}% · ${esc(short22(B.n))}`:"nobody free"]];
+	const btn=[];if(!s.done){btn.push(btn62(s.tried?"👊 TRIED":"👊 RUN THEM OFF","gd62","",s.tried||!B?"disabled":`data-a138="run:${s.id}"`));if(s.k==="b")btn.push(btn62("🛡️ GUARD IT","","",`data-a138="guard:${s.id}"`));else btn.push(btn62(V.low[s.t]>day?"🚗 LIES LOW":"🚗 LIE LOW "+money(V138.lieCost),"","",V.low[s.t]>day?"disabled":`data-low138="${esc(s.t)}"`));}
+	pop62("sc138:"+s.id,{ic:"👁️",kick:"THEIR EYE ON US · "+String(nm).toUpperCase(),title:"Watching "+esc(tName138(s)),w:1100,cls:"mv138p",right:`<span class="ii" data-tip="${esc(HOW138)}">i</span>`,
+		body:`<p class="sy138">${s.k==="b"?`${esc(nm)} wants to know what ${esc(gName87(s.t))} is${F?" — "+F.n:""}. A place they found can be struck; a guard stops most strikes${F&&F.room?", and this one has room for "+F.room+" more":""}.`:`${esc(nm)} asks about ${esc(s.t)}. A man whose ways they know can be hurt or killed; a man who lies low cannot be found.`}</p><div class="or82 sp137 cd138">${cards.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join("")}</div>`,
+		foot:btn.join("")+`<button class="btn62" id="alClose">Close</button>`});}
+{const _b=bf39b;bf39b=function(id){const r=_b.apply(this,arguments);try{const p=$("#modal .pop.bf39b"),g=p&&p.querySelector(".bfg39b"),o=gBld87(id);if(g&&o&&!g.querySelector(".fd138")){const K=Object.keys(v138Fix().fd[id]||{}).filter(f=>v138Fix().fd[id][f].kn&&FAC[f]),F=form138(o);
+	g.insertAdjacentHTML("afterbegin",(K.length?`<span class="ws87 fd138" data-tip="${esc("Found by "+K.map(f=>FAC[f].n).join(", ")+": they can strike this place. A guard stops most strikes.")}">👁️ FOUND</span>`:"")+(F?`<span class="gs87b fm138" data-tip="${esc("To a gang: found ×"+F.known+", room for "+F.room+" more guard"+(F.room===1?"":"s")+". To the police: raids ×"+F.cop+", and fewer still with a guard. [PROPOSED]")}">${F.n}</span>`:""));}}catch(e){}return r;};}
+try{TUTOR["under|Street War"]=(TUTOR["under|Street War"]||"")+" THEIR EYE ON US: "+HOW138;}catch(e){}
+/* ===================== end v138 ===================== */
 
 boot();</script>
 <style id="lc-universal-theme">
@@ -42103,6 +42301,19 @@ body:has(#modal.on) #ms78,body:has(#modal.on) #path59{z-index:39}
 .tel25 .tc137 b.ok{color:#8fd18a}
 .tel25 .tc137 b.bad{color:#ff8f80}
 /* end v137 css */
+/* v138: their eye on us — the step pips, the two popups, the seals in the building file */
+.pp138{display:inline-flex;gap:3px;vertical-align:middle;margin-right:6px}
+.pp138 i{width:9px;height:9px;border-radius:50%;border:1px solid #c9a24b;display:inline-block}
+.pp138 i.on{background:#c0281c;border-color:#ff8f80}
+.mv138p .sy138{font:16px/1.5 Georgia,serif;color:#f3e3b5;margin:4px 0 12px}
+.mv138p .cd138{grid-template-columns:repeat(6,1fr);margin-bottom:12px}
+.mv138p .cd138 b{font-size:16px}
+.mv138p .cd138 b span{font:inherit;letter-spacing:0;color:inherit}
+.mv138p .cd138 b span.bad{color:#ff8f80}
+.mv138p .cd138 b span.ok{color:#8fd18a}
+.mv138p .ft62{flex-wrap:wrap}
+.ey138 .lockbox{margin:6px 0}
+/* end v138 css */
 
 
 </style>

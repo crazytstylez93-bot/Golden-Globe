@@ -11,6 +11,7 @@ p.on('pageerror',e=>errs.push('PAGEERR '+e.message+' @'+(e.stack||'').split('\n'
 await p.goto('file://'+(process.env.FILE||path.resolve(__dirname,'../../GOLDEN_GLOBE.html')));await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(500);
 await p.addScriptTag({path:path.join(__dirname,'pace_bot.js')});
 await p.evaluate(([seed,player,pick])=>paceStart(seed,player,pick),[SEED,PLAYER,PICK]);
+if(process.env.PRE)await p.evaluate(x=>{(0,eval)(x);},process.env.PRE);   // PRE='<js>': run once after the start (a probe for a debugging run)
 const months=YEARS*12;let rec=null;
 for(let m=0;m<months;m++){rec=await p.evaluate(()=>paceMonth()).catch(e=>({error:e.message.slice(0,300)}));if(rec.error){console.log("ERROR in month "+(m+1)+": "+rec.error);break;}
 	if(!process.env.QUIET)console.log(rec.line);}

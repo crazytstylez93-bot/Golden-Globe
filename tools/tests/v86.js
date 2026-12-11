@@ -81,7 +81,7 @@ r=await p.evaluate(()=>{const o=G.v52.own[2],t=mk86(o,Math.floor(G.t),"gang");NC
 	return {N:!!N,go:N&&N.go[0],open:M.classList.contains("on")&&!!M.querySelector('[data-tb52="sec"]'),t52:G.ui.t52};});
 ok(r.N&&r.go==="hq86","a coming threat is a Needs-you card");ok(r.open&&r.t52==="sec","GO opens the HQ on its Security tab");
 /* 10. letting an HQ sends the teams home */
-r=await p.evaluate(()=>{$("#modal").classList.remove("on");const o=G.v52.own[3];const n=teams86(o).length;ACT52.use(o.id,"rent");const m=teams86(o).length;ACT86.hire(o.id,"door");return {n,m,h:teams86(o).length,isHQ:isHQ86(o)};});
+r=await p.evaluate(()=>{$("#modal").classList.remove("on");const o=G.v52.own[3];if(!teams86(o).length){G.cash=Math.max(G.cash,1e6);ACT86.hire(o.id,"door");}const n=teams86(o).length;ACT52.use(o.id,"rent");   /* v138: the HQ may have lost its teams on the way (an unpaid month, a hit) — the check is about letting */const m=teams86(o).length;ACT86.hire(o.id,"door");return {n,m,h:teams86(o).length,isHQ:isHQ86(o)};});
 ok(r.n>0&&r.m===0&&r.h===0&&!r.isHQ,"a let HQ sends its teams home and takes no new ones "+JSON.stringify(r));
 /* 11. a month of play, the page and the Our HQs page */
 r=await p.evaluate(()=>{for(let i=0;i<40;i++){G.t+=1;dayTick(Math.floor(G.t));}$("#modal").classList.remove("on");manage("ops","HQs");const a=$$("#v-ops .hc86").length;manage("crew","Our HQs");const t=$("#v-crew").textContent;return {a,our:/HQ/.test(t)};});
