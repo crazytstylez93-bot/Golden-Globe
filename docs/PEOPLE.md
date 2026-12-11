@@ -455,3 +455,32 @@ Bartender: Charisma 6, Negotiation 4 → dealer, hustler, manager, front; a bar 
 **Where to see it:** Family & Crew › Recruiting › ⛲ By Job (counts a job, the best people, why each fits, HIRE); any seat › ⛲ The Well (the count, the city and the rest, the why-line on every row); the alert "The Well is short for …".
 
 **Still to do from the plan:** Session 74 = v134 (seats for Medicine, Explosives, Lockpicking, Hacking; 55 more normal jobs; 100 past jobs; years on the job), Session 75 = v135 (more people, asked first — all three lists, normal jobs always the bulk; Los Angeles first).
+
+### After v134 (Session 74) — what is built
+
+**List 1 — four more Well jobs (22):** medic (Medicine ×4, Charisma ×1), demolition man (Explosives ×4, Strength ×1), locksmith (Lockpicking ×4, Sneaking ×1), tech (Hacking ×4, Lockpicking ×1) — the four posts of The Bench. Trades that suit them (`MATCH131`): medic — doctor, nurse, paramedic, pharmacist, vet, dentist, carer, surgeon, midwife, physiotherapist, orderly, herbalist; demolition man — blaster, welder, builder, safecracker, firefighter, miner, pyrotechnician, driller; locksmith — locksmith, safecracker, jeweller, janitor, mechanic, gunsmith, glazier, alarm installer, machinist, hotel maid; tech — hacker, computer technician, programmer, electrician, alarm installer, radio technician, lineman, air-traffic controller. A sample game: medic 66, demolition man 73, locksmith 118, tech 50 stand in The Well.
+
+**List 2 — 164 normal jobs** (64 + 45 of v132 + 55 of v134 — the owner's "only 100 more" is reached; no more job rows are planned). The 55 and their skills: `JOBSK132` in the file (`NEWJ134`); the weights for later people: `POOL134` (rare: surgeon, pyrotechnician, driller, air-traffic controller, harbour pilot, model, actor, radio host, stunt driver, miner, mortician — 1; the others 3).
+
+**Past jobs (100, `PAST134`):** army and navy (medic, sapper, driver, radio operator, diver, marine, military policeman, paratrooper …), the trades, the sea, the road, the stage, the church, the street. Who has one: a normal-job person older than 26 with at least four working years — 2.2 % a year above 26, at most 70 %; about 30 % of everyone with a normal job. What it gives: its skills one under their level (two under after ten years), never under 3, raise only.
+
+**Years on the job:** from the name (a stream of its own), 1 to the working years; a green hand (two years or less) −1 on the job's own skills, ten years +1, twenty +2. Our own: the time in the seat, +1 fit a full year in the same seat, at most +5.
+
+**Still to do from the plan:** Session 75 = v135 (about 500 new people in Los Angeles — the owner, Session 74), Session 76 = v136 (1,000 in the California city hubs).
+
+### After v135 (Session 75) — 500 more people in Los Angeles
+
+**The order (`BATCH135`, key `a`):** Los Angeles — List 2: 330 (55 new jobs × 3, then 165 from `POOL135`) · List 1: 110 (5 a Well seat, `in135`) · List 3: 60 (professionals 30 = 3 a kind, specialists 14 = 2 a kind, lawyers 16). **Los Angeles after it (a sample game):** 580 people with a normal job (140 before), about 160 experts with the 98 older lawyers; The Well of the city about 180 people (42 before), 7–37 locals a seat.
+
+**The page of names (`LATE135`):** white 44 surnames, Latino 70, Black 40, Asian 56, Italian 36, Armenian / Slavic 42 = 288; 20 + 20 first names a culture. The California hubs of v136 use the same page (the mix `ca`).
+
+**Still to do:** Session 76 = v136 — 1,000 people in the California city hubs (the second row of `BATCH135`).
+
+### After v136 (Session 76) — 1,000 more people in the California city hubs; the plan is done
+
+**The order (`BATCH135`, key `b`):** San Diego 170 + 44 + 10 + 7 + 9 = 240 · San Jose 133 + 44 + 10 + 7 + 6 = 200 · San Francisco 133 + 44 + 10 + 7 + 6 = 200 · Santa Ana 89 + 22 + 10 + 3 + 6 = 130 · San Bernardino 79 + 22 + 10 + 3 + 6 = 120 · Fresno 69 + 22 + 10 + 3 + 6 = 110 (normal jobs + for The Well + professionals + specialists + lawyers). In all 673 + 198 + 129.
+
+**The world after v136 (a sample game):** about 20,200 people in the Registry; 2,311 of them come from the three orders of normal jobs (1,000 of v132, 440 of v135, 871 of v136 — the others' jobs come from the older sources); The Well about 1,400.
+
+**The four sessions of the plan are built** (v132, v133, v134, v135 + v136). More people later: one more row in `BATCH135` (golden rule 27: ask how many from each list, and where).
+

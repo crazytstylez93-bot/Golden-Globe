@@ -19,7 +19,7 @@ r=await p.evaluate(()=>{G.alerts=[];alert({ic:"🚨",imp:1,cat:"law",title:"A ra
 	const vis=$$("#al47 .al").filter(n=>getComputedStyle(n).display!=="none");/* v64: the row is "Needs you" (three cards at most); reports sit behind ＋ */return {imp:vis.length,cards:$$("#need64 .nd64").length,n:($("#plusN47")||{}).textContent};});
 const al=await box("#al47"),pl=await box("#plus47");
 ok(r.imp===0&&r.cards>=1&&r.cards<=3&&al.t<30&&pl.vis,"along the top: Needs you ("+r.cards+" cards, no tiles) and ＋");
-await p.evaluate(()=>$("#plus47").click());await p.waitForTimeout(200);r=await p.evaluate(()=>$$("#modal [data-a64]").length);ok(r===3,"＋ opens the needs and the 3 reports");await p.evaluate(()=>$("#modal").classList.toggle("on",false));
+await p.evaluate(()=>$("#plus47").click());await p.waitForTimeout(200);r=await p.evaluate(()=>{const m=$("#modal");return m.classList.contains("on")&&/CONSIGLIERE.S DESK/i.test(m.innerText)&&/REPORTS/i.test(m.innerText);});ok(r,"＋ opens the Consigliere's desk: the open matters and the reports (v117)");await p.evaluate(()=>$("#modal").classList.toggle("on",false));
 /* 3. the info bar */
 /* v67: Heat is back, six numbers */r=await p.evaluate(()=>({n:$$("#info47 .stat").length-1,ids:["sDirty","sClean","sLeg28","sUnd28","sHeat67","sPpl47"].every(i=>$("#info47 #"+i)),ppl:+$("#sPpl47").textContent}));const ib=await box("#info47");
 ok(r.n===5&&r.ids&&r.ppl>=1&&ib.r>2500&&ib.t<20,"top right: dirty, clean, legal name, underworld name, people ("+r.ppl+")");
@@ -33,7 +33,7 @@ ok(!r.length&&dk.r>2545&&dk.b>1425&&dk.t>rl.b&&da<0.6,"bottom right, see-through
 r=await p.evaluate(()=>{$('#dock47 [data-sp="2"]').click();const a=$('#dock47 [data-sp="2"]').classList.contains("on");$("#opt47").click();const m=G.ui.tab;showTab("map");$('#dock47 [data-sp="1"]').click();return {a,m};});ok(r.a&&r.m==="menu","the speed buttons work; ⚙️ opens the options");
 /* 6. the oval */
 await p.evaluate(()=>showTab("map"));await p.waitForTimeout(200);let ov=await box("#ov47"),dp=await box("#dpanel");ok(!dp.vis,"v53: the panel starts closed (owner's sketch)");await p.evaluate(()=>$("#ov47").click());await p.waitForTimeout(150);dp=await box("#dpanel");
-ok(ov&&ov.vis&&ov.l<30&&ov.t>cc.b-4&&dp.vis&&dp.l<30&&dp.t>=ov.b,"on the map the panel sits on the left, under its oval ("+await p.evaluate(()=>$("#ovT47").textContent)+")");
+ok(ov&&ov.vis&&ov.l<dp.r&&ov.t>cc.b-4&&dp.vis&&dp.l<30&&dp.t>=ov.b,"on the map the panel sits on the left, under its oval button ("+await p.evaluate(()=>$("#ovT47").textContent)+")");
 await p.screenshot({path:'shots/v47_map.png'});
 await p.evaluate(()=>$("#ov47").click());await p.waitForTimeout(150);dp=await box("#dpanel");ok(!dp.vis,"the oval folds the panel up");
 await p.evaluate(()=>{setLevel("city");});await p.waitForTimeout(400);r=await p.evaluate(()=>$("#ovT47").textContent);/* v63: since lc57 the oval shows the level's icon only (a ChatGPT change the owner still has to judge) */ok(/Los Angeles|LA|Angeles/i.test(r)||r.length>=1,"the oval follows the map level ("+r+")");

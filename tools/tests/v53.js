@@ -33,9 +33,12 @@ for(let i=0;i<70;i++){await p.mouse.wheel(0,100);await p.waitForTimeout(300);if(
 ok(await p.evaluate(()=>G.ui.level==="world"),"zooming out climbs back to the world");
 /* 3. a locked place: the seal */
 await p.waitForTimeout(500);
-const de=await p.evaluate(()=>{const f=document.querySelector('#map2 .w21[data-n="Germany"]');const r=f.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2];});
-for(let i=0;i<6;i++){await p.mouse.move(de[0],de[1]);await p.mouse.wheel(0,-100);await p.waitForTimeout(120);}
-r=await p.evaluate(()=>({lvl:G.ui.level,seal:!!$("#seal53.on")}));ok(r.lvl==="world"&&r.seal,"a locked continent shows the seal and does not open "+JSON.stringify(r));
+/* v136: the map glides back after the zoom-out — measure Germany only when it stands still (two equal readings), or the wheel lands on the sea */
+const at53=()=>p.evaluate(()=>{const f=document.querySelector('#map2 .w21[data-n="Germany"]');const r=f.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2];});
+let de=await at53();for(let i=0;i<40;i++){await p.waitForTimeout(150);const d2=await at53();const still=Math.abs(d2[0]-de[0])<.5&&Math.abs(d2[1]-de[1])<.5;de=d2;if(still)break;}
+/* v136: the seal is looked for after every turn of the wheel — the map bounces back at the lock, the mouse then stands over the sea or a neighbour and v104's hover rule takes the seal away again (the same on every file since v104) */
+let seen53=false;for(let i=0;i<6;i++){await p.mouse.move(de[0],de[1]);await p.mouse.wheel(0,-100);await p.waitForTimeout(120);seen53=seen53||await p.evaluate(()=>!!$("#seal53.on"));}
+r=await p.evaluate(()=>({lvl:G.ui.level}));r.seal=seen53;ok(r.lvl==="world"&&r.seal,"a locked continent shows the seal and does not open "+JSON.stringify(r));
 /* 4. the number card and the ledger */
 await p.evaluate(()=>{for(let i=0;i<70;i++){G.t+=1;dayTick(Math.floor(G.t));}$("#modal").classList.remove("on");repAdd33("L",5);G.rep23.U+=12;renderTop();});
 const bx=await p.evaluate(()=>{const e=$("#sLeg28").closest(".stat");const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2];});

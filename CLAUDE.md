@@ -23,8 +23,8 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 | A new **painted city** (districts) | 18, 24, 25 | `docs/CITY_PLAN.md`, `docs/GENERATION.md` (city) | v120, v121, v124, v126, v127 | group `city` at both heights + the old-game comparison |
 | A new **open city** (one unit) | 18, 23, 25 | `docs/GENERATION.md` | v90, v91, v97 | `place`, `v90`, `v91` |
 | A new **state or country** | 18, 23, 25 | `docs/GENERATION.md`, `docs/PEOPLE.md` | v128, v129, v127, v126 | `place` (counts 400), `v128`, `v129` + the old-game comparison |
-| New **people**, a pool, a job, ties | 15, 16, 17, 19, 23, 25, 27 | `docs/PEOPLE.md` (› 9: the three job lists, the plan) | v118, v118b, v119, v125, v128, v132, v133 | group `people` + `same25.js` |
-| A new **seat, rank or promotion** | 20, 26 | — | v98, v106, v122, v129, v130, v131, v50 | `v131`, `v130`, `v129`, `v122`, `v98`, `v106` |
+| New **people**, a pool, a job, ties | 15, 16, 17, 19, 23, 25, 27 | `docs/PEOPLE.md` (› 9: the three job lists, the plan) | v118, v118b, v119, v125, v128, v132, v133, v134, v135, v136 | group `people` + `same25.js` |
+| A new **seat, rank or promotion** | 20, 26 | — | v98, v106, v122, v129, v130, v131, v134, v50 | `v134`, `v131`, `v130`, `v129`, `v122`, `v98`, `v106` |
 | A new **page, section or tab** | 9, 21; §3 one toolbar line, first sub-tab | `docs/TABS_GUIDE.md` (grep the tab) | v26, v71, v77, v78, v79, v81, v103 | group `look` |
 | A **popup** or a file | 10; §3 one design language | `docs/POPUPS.md` | v32, v62, v110, v111, v114 | `v111`, `v114`, `v110` |
 | The **map** or its frame | 7, 8, 13 | — | v47, v53, v75, v104, v106 | both windows: `v75`, `mw28`, the version's test |
@@ -70,7 +70,7 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 - **Map:** levels `G.ui.level` (world → cont → usa → state → city / painted city `"sd"` → region), `drawLevel`, `renderPanel`, `drawSpots`, zoom `Z53`; two windows: `MAPWIN`, `MAP47`, `CMDS`, `PAR75`.
 - **Places:** `PLACE90()`, `cities90()`, `place90`, `districtsOf`; painted cities `PC120` / `pcCity120`; focus `FOC119` / `FOCD119`; city page `cityPop90`; links `ROAD121`, `linksTab121`, `rows128`.
 - **People:** the Registry `reg118()` / `rg118(n)` (job tags `TAG118`), `draw118` + `meet118`, ties `ties118`, organisation trees `trees118b`, the monthly world `month125`, the engine `fill128`; names `nb118`, `LATE126N`, `LATE127`, `LATE129`; gender `gender53`, age `age44`, face `face75`, the file `file119`, the person page `pf40` / `lay49`.
-- **Seats:** the picker `seat98` (larger in v106), ranks `LAD50`, standing orders `soWhere122`, the hand `word129` / `pull129`, the rank pages `cands129` / `card129` / `seat129`, who never takes a seat `job130`, friends `friend130` / `bg131`, the trade `match131`, the flight `fly131`; job skills `JOBSK132` / `jobSk132`; The Well of the world `well133` / `cand133` / `roles133`, signatures `SIG133`.
+- **Seats:** the picker `seat98` (larger in v106), ranks `LAD50`, standing orders `soWhere122`, the hand `word129` / `pull129`, the rank pages `cands129` / `card129` / `seat129`, who never takes a seat `job130`, friends `friend130` / `bg131`, the trade `match131`, the flight `fly131`; job skills `JOBSK132` / `jobSk132`; The Well of the world `well133` / `cand133` / `roles133`, signatures `SIG133`; the house's posts `POST134` / `fx134`, past jobs `past134`, years `since134` / `yrs134`.
 - **Buildings:** `SPECS`, `specFits`, `buyBuilding` (`o.ready`), the file `bf39b`, upgrades `UPG38`, HQs `st86`, guards and jobs `V87`.
 - **Money and law:** accounts `ACC36`, books `entry36` / `OUT14`, deals `gen36` / `sheet82`, payroll `W2.bribes` / `bprice` / seats `seats90`, cases `case17Add`, heat `heat90Daily`, the name in levels `pipe115` / `setName115`.
 - **Story and guidance:** `STORY` / `popup` (posters `build112`), the Path `LADDER113`, needs `needsAll64` / `KIND117`, HOW `NEED107` / `parse107`, the whisper `MIS108` / `TRICK108`.
@@ -87,8 +87,8 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 - **City link** = one row in `rows128` (rungs 3 and 4) or in `linksTab121` (rungs 1 and 2).
 
 **People (golden rules 15, 19, 23)**
-- **A pool of people** = one source line in `reg118` (and its names in `nb118`); they then get a face, an age, texts and ties by themselves. **A job** = one `TAG118` row (since v132: a `NEWJ132` row + its skills in `JOBSK132` + the seat it suits in `MATCH131` / `BLD131`; golden rule 27). **People with a normal job** = a `CITY132`-style count a city, written out (source `wk`, `fill132`, names from a page of surnames that stand nowhere else — `LATE132`, abroad `late129`). **A way to meet people** = one `draw118` + `meet118` call. **A source of recruits** = its `RSRC` row + its signature in `SIG133` (+ own seats `SRCX133`); a Well job's floor = `FLOOR133`; who may stand in The Well = `ES133` (v133).
-- Every person: a place (an existing location), a job, a gender, one age, a background, a tie seen from both sides. `text119.js`, `rete.js` and `place.js` must pass.
+- **A pool of people** = one source line in `reg118` (and its names in `nb118`); they then get a face, an age, texts and ties by themselves. **A job** = one `TAG118` row (since v132: a `NEWJ132` row + its skills in `JOBSK132` + the seat it suits in `MATCH131` / `BLD131`; golden rule 27). **People with a normal job** = a `CITY132`-style count a city, written out (source `wk`, `fill132`, names from a page of surnames that stand nowhere else — `LATE132`, abroad `late129`). **A way to meet people** = one `draw118` + `meet118` call. **A source of recruits** = its `RSRC` row + its signature in `SIG133` (+ own seats `SRCX133`); a Well job's floor = `FLOOR133`; who may stand in The Well = `ES133` (v133). **A post of the house** = a `POST134` row + `ROLES`, `FIT98`, `MATCH131` + its case in `fx134`; **a past job** = one `PAST134` row; (v134). **More people in a city** = one appended row in `BATCH135` (a new key; all three lists: n normal jobs, well, pro, sp, law) — never a changed number in an older row; the comparison then runs `SKIP=none NEW="135<key>_"` (v135).
+- Every person: a place (an existing location), a job, a gender, one age, a background, a tie seen from both sides. `text119.js`, `rete.js` and `place.js` must pass. An older fill at work must never see later experts (the hooks return the plain list while a fill is busy).
 - Later people ride on a **copy** of `allPros41` / `sp46` / `lawyers42` (never pushed into them); each name has its own stream; a new organisation goes at the END (the trees are one name stream).
 
 **Seats (golden rules 20, 26)**
@@ -97,7 +97,7 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 **Screens**
 - **A page** needs nothing to fit (`fit71`); a panel that takes the height left = `.fill79[data-fill79]` + `FILL79[name]`; a drawing class → `DRAW71`; a row class that folds into the toolbar → `ZONE77` (+ `NUM77`); a card never boxed → `LEAF78`; a tree of nested `ul` → `TREES75`.
 - **A popup file** = one `SPEC114` row + its opener (or a `KIND114` selector). **A pay button** = one `DEAL72` row. **A list of organisations** uses `card82`; a long bar under a list is an `.ic82` chip.
-- **An alert** = a `KIND117` row (+ an `items117` case). **A lock** needs nothing if its text names its need; a new kind of need = one `NEED107` row + one line in `parse107`. **A hint** = one `MIS108` / `TRICK108` row. **A story with its own flair** = one `STX113B` row.
+- **An alert** = a `KIND117` row (+ an `items117` case). **A lock** needs nothing if its text names its need; a new kind of need = one `NEED107` row + one line in `parse107`. **A hint** = one `MIS108` / `TRICK108` row. **A hover text for an element that says nothing** = one `TIPS133B` row (a text cut with "…" needs nothing: `cut133b`). **A story with its own flair** = one `STX113B` row.
 
 ## Traps (each one cost a session)
 
@@ -109,7 +109,9 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 - Never change `FEM53` or an old name pool for a new page of names; never add a tie that v118b's `base` counts.
 - Tests set a name with `setName115(ax,n)` and read the bar `G.v115[ax]`, never `G.rep23`. "Close returns" is ◀ BACK (`back110()`) since v110.
 - `CREWSTATS` holds every hired hand, not only the hand-written crew (ask `G.recruits[n]`); a candidate from the world carries no `tx` (`hire99` stores it and his file would change on hiring); skills in The Well equal skills after hiring (`v133.js` › 4).
+- A Path step is renamed in its template too (`step.t113`): `relabel113` writes every name from it. `dup.js` counts a function assigned a second time whole as a superseded body — change the old body in place instead.
 - A test file that contains a double-dollar selector call is patched from a script file, never from a shell heredoc.
+- A test that pushes a bare name into `G.crew` sets `v130Fix().mig=1` first (else `mig130` sends a namesake of an official "back to the office"); a new section of a sub-tab brings `v65.js` and `v81.js` in line.
 
 ## Invariants
 

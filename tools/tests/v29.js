@@ -5,7 +5,7 @@ await p.goto('file:///home/user/Golden-Globe/GOLDEN_GLOBE.html');await p.waitFor
 const shot=async n=>{await p.waitForTimeout(350);await p.screenshot({path:'shots/v29_'+n+'.png'});};
 const page=async(t,s,sec)=>{await p.evaluate(([t,s,sec])=>{$("#modal").classList.remove("on");G.ui.sec26=G.ui.sec26||{};G.ui.sub[t]=s;if(sec)G.ui.sec26[t+"|"+s]=sec;showTab(t);renderPage(t);},[t,s,sec]);};
 const r=await p.evaluate(()=>{pause();storyShow=function(){};$('#modal').classList.remove('on');const o=[];G.cash+=5e7;G.dirty+=2e7;G.ui.sec26=G.ui.sec26||{};
- ["Tony Russo","Sal Greco","Mike Dunn","Ray Ortiz","Lou Bianchi","Vic Moreno","Nick Ferro","Joe Lupo"].forEach(n=>{if(!G.crew.includes(n))G.crew.push(n);});
+ ["Tony Russo","Sal Greco","Mike Dunn","Ray Ortiz","Lou Bianchi","Vic Moreno","Nick Ferro","Joe Lupo"].forEach(n=>{if(typeof v130Fix==="function")v130Fix().mig=1;/* a fresh test game is no save from before v130: mig130 must not send a test man who shares his name with an official of the seed "back to the office" */if(!G.crew.includes(n))G.crew.push(n);});
  G.cont=G.cont||{};["sa","eu"].forEach(c=>G.cont[c]={open:1,rep:20});
  const dists=DISTRICTS.filter(d=>GEO.dist[d.id]).map(d=>d.id);
  for(const k of ["trap","safe","wh","lab","front","hq"]){for(const d of dists.slice(0,4)){const S=SPECS.find(s=>s.k===k&&specFits(s,findPlace(d))[0]&&freeSlots(findPlace(d),k)>0);if(S)try{buyBuilding(S.id,d);}catch(e){}}}

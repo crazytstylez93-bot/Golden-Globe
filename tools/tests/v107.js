@@ -29,7 +29,7 @@ T(r.n===2&&r.c&&r.c!=="California","a new capo seat takes the next state or coun
 /* 2. the Bone 17 tree */
 r=await p.evaluate(async()=>{const w=t=>new Promise(r=>setTimeout(r,t||400));const h=G.own.find(o=>o.id==="own_h24");G.stash.coke=200;const c0=GEO.dist[h.dist];
 	const D=DISTRICTS.filter(d=>GEO.dist[d.id]).sort((a,b)=>Math.hypot(GEO.dist[a.id].cx-c0.cx,GEO.dist[a.id].cy-c0.cy)-Math.hypot(GEO.dist[b.id].cx-c0.cx,GEO.dist[b.id].cy-c0.cy));
-	["Tony Russo","Sal Greco","Mike Dunn","Ray Ortiz","Vic Moreno"].forEach(n=>{if(!G.crew.includes(n))G.crew.push(n);for(const d of D){if(!freeCorners24(d))continue;const k=G.sc24.crews.length;quiet13(()=>newCrew25(d.id,{hustler:n,house:h.id,prod:"coke",pur:0,tier:0,arm:0,veh:""}));if(G.sc24.crews.length>k)break;}});
+	["Tony Russo","Sal Greco","Mike Dunn","Ray Ortiz","Vic Moreno"].forEach(n=>{if(typeof v130Fix==="function")v130Fix().mig=1;/* a fresh test game is no save from before v130: mig130 must not send a test man who shares his name with an official of the seed "back to the office" */if(!G.crew.includes(n))G.crew.push(n);for(const d of D){if(!freeCorners24(d))continue;const k=G.sc24.crews.length;quiet13(()=>newCrew25(d.id,{hustler:n,house:h.id,prod:"coke",pur:0,tier:0,arm:0,veh:""}));if(G.sc24.crews.length>k)break;}});
 	manage("crew","Bone 17 Tree");await w(800);const v=$("#v-crew"),L=v.querySelector(".lr107.b17");if(!L)return {no:1};const R=v.getBoundingClientRect();
 	const heads=[...L.querySelectorAll(".lh107")].map(x=>x.textContent.trim().toUpperCase());const cw=[...L.querySelectorAll(".cw107")];
 	const top=cw[0]&&cw[0].querySelector(".ch107 em"),over=[...L.querySelectorAll(".cw107,.mo107")].filter(e=>e.getBoundingClientRect().right>R.right+2).length;

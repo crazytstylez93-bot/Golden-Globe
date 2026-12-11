@@ -1427,3 +1427,11 @@ Cards that do not fit hide behind "＋ N more"; the seat picker (🪑) always of
 **Names abroad.** Each language or country has its own late page of names (15 pages, 855 surnames that stand nowhere else in the file; six countries add their own surnames 35% of the time [PROPOSED]). A job-seeker abroad never carries a middle initial any more. The people who already lived abroad keep their names.
 
 **National offices.** Every country holds 17 national seats in 15 kinds of office: the ministers (interior, justice, finance), the national police chief and two police commanders, the prosecutor general, a high court judge, the port, border, coast guard, tax, airport and customs chiefs, two members of parliament and the Interpol liaison. The twelve new ones are 44–65 years old and are named last, from their country's page.
+
+## v134 — depth: the bench, past jobs, years (Session 74)
+
+- **The Bench** is the house's own four specialists, not seats in a building: one medic, one demolition man, one locksmith, one tech. They are never on a job's crew (no cut, no arrest, no wound from the job); their effect is a row in the job's risk list, so the player sees who helped and by how much. A post gives nothing while its holder is hurt or in prison. The medic shortens every wound (`until` moves closer each day).
+- **A trade leaves its mark.** The job's own skills follow the years in the trade (−1 / 0 / +1 / +2); an older trade adds a second, weaker line. Both come from the name alone (a stream of their own), so a card in The Well and the person after hiring are the same — v133's rule.
+- **Time in the seat** is kept for our own people by the month; it words the job tag and adds a little to the fit for the same seat. The skill itself still grows through v122's experience.
+- Numbers: `V134`, all [PROPOSED]; the ⓘ on The Bench and `TUTOR["main|Depth"]` explain them.
+

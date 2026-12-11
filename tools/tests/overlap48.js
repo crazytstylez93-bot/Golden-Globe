@@ -4,7 +4,7 @@ const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:2560,height:1440}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('dialog',d=>d.dismiss().catch(()=>{}));
 await p.goto('file:///home/user/Golden-Globe/GOLDEN_GLOBE.html');await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(600);
 await p.evaluate(rich=>{const c=document.querySelector('#modal .ch');if(c)c.click();document.querySelector("#modal").classList.toggle("on",false);pause&&pause();storyShow=function(){};try{showDinner33=function(){};}catch(e){}
-	if(rich){G.dirty=2e8;G.cash=G.cash||0;["Tony Russo","Sal Greco","Mike Dunn","Joey Bats","Carlo Fen","Vito Lanza","Nico Ferro"].forEach(n=>{if(!G.crew.includes(n))G.crew.push(n);G.trust[n]=70;});
+	if(rich){G.dirty=2e8;G.cash=G.cash||0;["Tony Russo","Sal Greco","Mike Dunn","Joey Bats","Carlo Fen","Vito Lanza","Nico Ferro"].forEach(n=>{if(typeof v130Fix==="function")v130Fix().mig=1;/* a fresh test game is no save from before v130: mig130 must not send a test man who shares his name with an official of the seed "back to the office" */if(!G.crew.includes(n))G.crew.push(n);G.trust[n]=70;});
 		try{const d=DISTRICTS[0].id;["trap","safe","front","warehouse","lab"].forEach(k=>{const sp=SPECS.find(s=>s.k===k);if(sp){const o=buyBuilding(sp,d);if(o)o.ready=0;}});}catch(e){}
 		for(let i=0;i<40;i++){G.t=Math.floor(G.t)+1;dayTick(Math.floor(G.t));}document.querySelector("#modal").classList.toggle("on",false);}},!!process.env.RICH);
 const res=await p.evaluate(()=>{const out=[];const fr=["#top","#tabs","#dock47"].map(s=>document.querySelector(s)).filter(Boolean);
@@ -13,7 +13,7 @@ const res=await p.evaluate(()=>{const out=[];const fr=["#top","#tabs","#dock47"]
 		for(let o=e;o&&o!==v;o=o.parentElement){if(getComputedStyle(o).backfaceVisibility==="hidden"){let x=1;for(let q=o;q&&q!==v;q=q.parentElement){const tf=getComputedStyle(q).transform;if(tf&&tf!=="none")x*=Math.sign(new DOMMatrix(tf).m11)||1;}if(x<0)return false;}}
 		for(let o=e.parentElement;o&&o!==v;o=o.parentElement){const c=getComputedStyle(o);if(/(auto|scroll|hidden)/.test(c.overflowX+c.overflowY)){const Q=o.getBoundingClientRect();if(R.bottom<=Q.top+1||R.top>=Q.bottom-1||R.right<=Q.left+1||R.left>=Q.right-1)return false;}}return true;});
 	/* known harmless pairs: the ⬆ button sits in the far corner of a box whose icon span is wide */
-	const OK=[[".up29",".ebi29, .sfb29 > span"]];
+	const OK=[[".up29",".ebi29, .sfb29 > span"],[".fb75",".lcbranchicon45, .lcbranchicon45 *"]];/* v133b: a fold button stands on its node by design (v75) */
 	const inter=(a,b)=>{const w=Math.min(a.right,b.right)-Math.max(a.left,b.left),h=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);return w>0&&h>0?w*h:0;};
 	const name=e=>e.tagName.toLowerCase()+(typeof e.className==="string"&&e.className?"."+e.className.trim().split(/\s+/)[0]:"")+"「"+(e.textContent||"").trim().slice(0,18)+"」";
 	const scan=(t,lab)=>{const v=document.querySelector("#v-"+t);if(!v)return;const V=v.getBoundingClientRect(),probs=[];

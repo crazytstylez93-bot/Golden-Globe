@@ -4,13 +4,13 @@ const {chromium}=require('playwright');
 p.on('pageerror',e=>errs.push(e.message+' @'+(e.stack||'').split('\n')[1]));p.on('dialog',d=>d.dismiss().catch(()=>{}));
 await p.goto('file:///home/user/Golden-Globe/GOLDEN_GLOBE.html');await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(500);
 await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.remove("on");pause&&pause();storyShow=function(){};celebrate=function(){};paper=function(){};
-	G.dirty=5e6;["Tony Russo","Sal Greco","Mike Dunn","Joey Bats","Carlo Fen"].forEach(n=>{if(!G.crew.includes(n))G.crew.push(n);G.trust[n]=80;});G.hc=G.hc||{};G.hc["Underboss"]="Tony Russo";G.hc["Consigliere"]="Sal Greco";G.hc["Watchfather"]="Mike Dunn";});
+	G.dirty=5e6;["Tony Russo","Sal Greco","Mike Dunn","Joey Bats","Carlo Fen"].forEach(n=>{if(typeof v130Fix==="function")v130Fix().mig=1;/* a fresh test game is no save from before v130: mig130 must not send a test man who shares his name with an official of the seed "back to the office" */if(!G.crew.includes(n))G.crew.push(n);G.trust[n]=80;});G.hc=G.hc||{};G.hc["Underboss"]="Tony Russo";G.hc["Consigliere"]="Sal Greco";G.hc["Watchfather"]="Mike Dunn";});
 const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);let r;
 const days=n=>p.evaluate(n=>{for(let i=0;i<n;i++){G.t=Math.floor(G.t)+1;dayTick(Math.floor(G.t));}$("#modal").classList.remove("on");},n);
 const fits=()=>p.evaluate(()=>{const e=$("#modal .pop");if(!e)return false;const R=e.getBoundingClientRect();return R.left>=0&&R.top>=0&&R.right<=innerWidth+1&&R.bottom<=innerHeight+1;});
 
 /* 1. specialists */
-r=await p.evaluate(()=>{const L=sp46().filter(s=>!s.x118&&!/^sp128_/.test(s.id));const k={};L.forEach(s=>k[s.k]=(k[s.k]||0)+1);return {n:L.length,k,same:sp46()===sp46(),ids:new Set(L.map(s=>s.id)).size};});
+r=await p.evaluate(()=>{const L=sp46().filter(s=>!s.x118&&!/^sp128_/.test(s.id)&&!s.x135);const k={};L.forEach(s=>k[s.k]=(k[s.k]||0)+1);return {n:L.length,k,same:sp46()===sp46(),ids:new Set(L.map(s=>s.id)).size};});
 ok(r.n===60&&r.ids===60&&r.k.hit===12&&r.k.frg===8,"60 specialists from the seed ("+JSON.stringify(r.k)+")");
 await p.evaluate(()=>manage("crew","Specialists"));await p.waitForTimeout(400);
 r=await p.evaluate(()=>({rows:$$("#v-crew table tbody tr").length,btn:$$("#v-crew [data-sa46^='hire|']").length,cards:$$("#v-crew .card").length,ii:!!$("#v-crew .ii, #v-crew [data-tip]")}));
@@ -80,7 +80,8 @@ r=await p.evaluate(([n,h])=>{do46("order",n,"kill","street","sp:"+h,"");const J=
 r=await p.evaluate(n=>({dead:!!G.v46.dead[n],k:kind40(n,who24(n)),hist:G.v46.hist[0]&&G.v46.hist[0].ok}),TG2);ok(r.dead&&r.k==="dead"&&r.hist,"a kill order: he is dead, the profile says so");
 /* firewall */
 r=await p.evaluate(()=>{const kid=Object.values(G.fam22.p).find(x=>!adult22(x));return kid?tg46(kid.n).why:"Family Firewall (no child in this seed)";});ok(/Firewall/.test(r),"Family Firewall: a child is never a target");
-r=await p.evaluate(()=>tg46("Tony Russo"));ok(!r.ok&&r.ours,"one of ours goes to the Council, not the Blood popup");
+/* since v130 an official never holds a seat: when the seed makes an official called Tony Russo the house sends our test man "back to the office" on the first night — so ask for a man who is still ours (v136) */
+r=await p.evaluate(()=>{const n=G.crew.find(x=>kind40(x,who24(x))==="ours")||"Tony Russo";return tg46(n);});ok(!r.ok&&r.ours,"one of ours goes to the Council, not the Blood popup");
 /* 6. rough-up */
 const TG3=await p.evaluate(()=>{const P=W.people.find(x=>!gone(x)&&!G.known[x.id]);G.known[P.id]=1;return P.name;});
 r=await p.evaluate(n=>{G.crew.forEach(c=>{if(G.crewState[c]&&G.crewState[c].st!=="dead")delete G.crewState[c];});const s=st40(n,"rough",who24(n),kind40(n,who24(n)));do46("rough",n);return {s:s[0],bc:G.v46.bc[n]!=null,warn:!!G.v46.warn[n],s2:st40(n,"rough",who24(n),kind40(n,who24(n)))[0]};},TG3);
