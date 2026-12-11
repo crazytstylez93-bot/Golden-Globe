@@ -28,12 +28,12 @@ T(r.past===100&&r.pu===100&&r.pbad===0&&r.tut,"100 past jobs, no name twice, eac
 
 console.log("2. The Well and the world");
 r=await p.evaluate(()=>{const t0=performance.now(),W=well133(),ms=Math.round(performance.now()-t0),C={};["medic","demo","locksmith","tech"].forEach(k=>C[k]=[...W.mem.values()].filter(e=>e.L.some(l=>l[0]===k)).length);
-	const R=reg118(),wk=R.rows.filter(x=>R.ix.get(x.n)===x&&jobSk132(x.n)),nw=wk.filter(x=>NEWID134.includes(jobSk132(x.n))).length;let pa=0,young=0,same=0,bad=[],txt=0,range=0;
+	const R=reg118(),wk=R.rows.filter(x=>R.ix.get(x.n)===x&&jobSk132(x.n)),nw=wk.filter(x=>NEWID134.includes(jobSk132(x.n))&&!(x.ref&&x.ref.x135)).length;let pa=0,young=0,same=0,bad=[],txt=0,range=0;
 	wk.forEach(x=>{const P=past134(x.n);if(!P)return;if(P.p){pa++;if(P.a0<=V134.past[0])young++;if(/Before that (he|she) was an? /.test(bg132(x)))txt++;const S=PASTSK134[P.p.i],s=sk32(x.n),d=P.p.ago+Math.floor(G.t/365.25)>V134.ago?2:1;for(const k in S)if(s[k]<Math.max(3,S[k]-d))bad.push(x.n);}
 		if(past134(x.n)===P)same++;const s=sk32(x.n);if(Object.keys(s).some(k=>s[k]<1||s[k]>10))range++;});
 	return {ms,ok:W.ok,C,wk:wk.length,nw,pa,young,txt,bad:bad.length,same,range,ex:wk.filter(x=>(past134(x.n)||{}).p).slice(0,2).map(x=>x.n+" ("+jobSk132(x.n)+", before: "+pastTxt134(x.n)+")").join("; ")};});
 T(r.ok&&Object.values(r.C).every(n=>n>=50),"The Well holds its floor for the four new seats: "+JSON.stringify(r.C)+" ("+r.ms+" ms)");
-T(r.nw===0,"v134 adds no people: nobody who lives today has one of the 55 new jobs ("+r.nw+") — they come with v135");
+T(r.nw===0,"v134 adds no people: on day one only the people of v135's orders have one of the 55 new jobs ("+r.nw+" others)");
 T(r.pa>r.wk*.12&&r.pa<r.wk*.5&&r.young===0,r.pa+" of "+r.wk+" people with a normal job had another trade before; nobody of "+26+" or younger");
 T(r.txt===r.pa&&r.bad===0,"each of them says so in the background text and keeps a part of the old skills — "+r.ex);
 T(r.same===r.wk&&r.range===0,"the same answer every time; every skill stays between 1 and 10");

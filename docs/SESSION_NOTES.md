@@ -2110,3 +2110,24 @@ After the fix the comparison says: 2,054 officials the same, 0 renamed, 100 new;
 
 **Checked:** `v134.js` 44 / 44 at 1440 and 1294 (the tables; The Well's four floors; 40 hires keep the skills their card showed; The Bench page and the picker; a heist, a raid and a breakout before and after; a hurt locksmith; the medic's days; STAND DOWN; a year on the post; By Job and the Rolodex groups in one view; a save from before v134; the map window); the people group whole; the jobs group whole; the look and smoke groups; the old-game comparison (`same25.js`) against v133b; `dup.js` 0 twice; `reach.js` only the three kept names.
 
+## Session 75 — v135: five hundred more people in Los Angeles (2026-12-11)
+
+**The owner (Session 74):** "… and after that session 75 with new people in la. like 500 new ones …". Golden rule 27 asks how many from each list; he gave the total and the place, so the split is mine [PROPOSED].
+
+**Built — 500 people in Los Angeles, all three lists:**
+- **List 2, normal jobs — 330.** Each of v134's 55 new jobs three times (165: the red boxes in the Rolodex are gone), the other 165 from a wide pool of all 129 everyday jobs (rare ones — a surgeon, a pilot, a pyrotechnician — weigh half).
+- **List 1, The Well's jobs — 110.** Five for each of the 22 seats: people with a normal job that suits the seat (a croupier for dealer, a glazier for scout, a paramedic for medic …) **who want in** — they stand in The Well from day one. Measured: Los Angeles' own Well grows from about 42 people to about 180; the thinnest seat had 1 local, now 7 or more.
+- **List 3, the experts — 60.** 30 professionals (three of each of the ten kinds — Los Angeles had 6 in all), 14 specialists (two of each of the seven kinds — it had 3), 16 lawyers (every speciality).
+- **Everyone** has a district and a street of Los Angeles, one age, a gender, a background of six sentences, the years on the job and for some an older trade (v134), and a tie seen from both sides: a ring among the newcomers, the town's ten job-seekers who stay, and every expert knows one newcomer. Names come from a page of their own — 288 surnames that stand nowhere else in the file, twenty men's and twenty women's first names for each of six cultures (Los Angeles' mix: Latino 42 %, white 24, Asian 14, Black 9, Armenian / Slavic 6, Italian 5).
+- **Nothing is stored:** the 500 come from the seed (`fill135`), so every save has them at once.
+
+**How it is built:** one engine for this and every later order — `BATCH135`, a list of orders (city → how many of each list). v136 appends the California city hubs as a second order; an order is never changed afterwards (that would move people). The experts ride on a copy of the older lists and are hidden from the older fills while those work (otherwise the v128 engine would count them and make fewer of its own). The newcomers pair among themselves in their own tie groups (`:x135`), so no older person's group changes.
+
+**In place:** `well133` (v133) — someone ordered for The Well (`in135`) wants in, like a job-seeker who stays.
+
+**Golden rule 25 proven:** a game of v134 loaded in v135 (`SKIP=none NEW="135a_" OLD=… node same25.js`): 0 of 18,655 changed (officials, trees, locals, the world fill, professionals, specialists, lawyers, cartel contacts, job-seekers, the 1,000 of v132), nobody gone, no older list grew; 500 new. `same25.js` learned `NEW=<regex>`: a key that matches is a person of this version.
+
+**Numbers of mine [PROPOSED]:** the split 330 / 110 / 60; three of each new job; five a Well seat; the experts' 30 / 14 / 16; ages 20–62 (19–50 for the Well's people); the mix of names for Los Angeles.
+
+**Checked:** `v135.js` 34 / 34 (the tables; the 500 — names, places, ages, jobs, kinds; ties from both sides and a background for all 500; the Well; 30 hires keep skills, age and gender; the five pages and five person pages; 35 days and a rebuild give the same 500; nothing in the save; an older save; the map window); the people group whole (with `rete` — every job has someone again, the v134 exemption fell away —, `place`, `text119`); the old-game comparison; `dup.js` 0 twice; `reach.js` only the three kept names.
+

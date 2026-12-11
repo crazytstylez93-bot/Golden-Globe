@@ -468,3 +468,11 @@ Bartender: Charisma 6, Negotiation 4 → dealer, hustler, manager, front; a bar 
 
 **Still to do from the plan:** Session 75 = v135 (about 500 new people in Los Angeles — the owner, Session 74), Session 76 = v136 (1,000 in the California city hubs).
 
+### After v135 (Session 75) — 500 more people in Los Angeles
+
+**The order (`BATCH135`, key `a`):** Los Angeles — List 2: 330 (55 new jobs × 3, then 165 from `POOL135`) · List 1: 110 (5 a Well seat, `in135`) · List 3: 60 (professionals 30 = 3 a kind, specialists 14 = 2 a kind, lawyers 16). **Los Angeles after it (a sample game):** 580 people with a normal job (140 before), about 160 experts with the 98 older lawyers; The Well of the city about 180 people (42 before), 7–37 locals a seat.
+
+**The page of names (`LATE135`):** white 44 surnames, Latino 70, Black 40, Asian 56, Italian 36, Armenian / Slavic 42 = 288; 20 + 20 first names a culture. The California hubs of v136 use the same page (the mix `ca`).
+
+**Still to do:** Session 76 = v136 — 1,000 people in the California city hubs (the second row of `BATCH135`).
+

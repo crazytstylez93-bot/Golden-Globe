@@ -24,7 +24,7 @@ T(r.noSk==="baker,chef,curator,dispatcher,family,forger,printer,recruit","every 
 T(r.seat.length<=12,"most new jobs suit a seat or a building ("+(45-r.seat.length)+" of 45; none for: "+r.seat.join(", ")+")");T(r.hook===3&&r.tutor,"the group has its lines and the ⓘ text exists");
 
 console.log("2. the 1,000");
-r=await p.evaluate(()=>{const R=reg118(),F=fill132(),C9=cities90(),W=R.rows.filter(x=>x.src==="wk"),o={ok:F.ok,n:W.length,list:F.list.length,reg:{ca:0,us:0,ab:0}};F.list.forEach(x=>o.reg[x.reg]++);
+r=await p.evaluate(()=>{const R=reg118(),F=fill132(),C9=cities90(),W=R.rows.filter(x=>x.src==="wk"&&!(x.ref&&x.ref.x135))/* v135: the later orders are counted by their own test */,o={ok:F.ok,n:W.length,list:F.list.length,reg:{ca:0,us:0,ab:0}};F.list.forEach(x=>o.reg[x.reg]++);
 	o.caOk=F.list.filter(x=>x.reg==="ca").every(x=>reg107(x.city)==="California");o.usOk=F.list.filter(x=>x.reg==="us").every(x=>C9.get(x.city).ctry===USA23&&reg107(x.city)!=="California");o.abOk=F.list.filter(x=>x.reg==="ab").every(x=>C9.get(x.city).ctry!==USA23);
 	o.city=W.filter(x=>!C9.has(x.city)).length;o.unit=W.filter(x=>!x.unit||!C9.get(x.city).units.includes(x.unit)).length;o.street=W.filter(x=>!x.street).length;o.tag=W.filter(x=>!TBY118[x.tag]).length;
 	o.off=W.filter(x=>["law","pol","st","fam","ours"].includes(TBY118[x.tag].grp)).length;o.g=W.filter(x=>gender53(x.n)!==x.g||(x.g!=="m"&&x.g!=="f")).length;o.age=W.filter(x=>{const a=age44(x.n);return !(a>=21&&a<=63)||a!==x.age+Math.floor(G.t/365.25);}).length;

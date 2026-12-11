@@ -36,11 +36,11 @@ r=await p.evaluate(()=>{const C=states128().map(count128),R=reg118(),X=W2.bribes
 	const late=new Set();Object.values(LATE127).forEach(S=>Object.values(S).forEach(P=>{if(P&&P.l)P.l.forEach(l=>late.add(l));}));
 	return {C,x:X.length,ini:X.every(b=>/^\S+ [A-Z]\. \S/.test(b.n)),ids:X.every(b=>/^p90_[sc]_.*x128_[a-z]+_\d+$/.test(b.id)),price:X.every(b=>b.p>0&&b.t&&b.role),lateSur:X.filter(b=>late.has(b.n.split(" ").slice(-1)[0])||late.has(b.n.split(" ").slice(2).join(" "))).length,
 		dup:mine.filter(x=>names.get(x.n)>1).length,off:chk("off"),pro:chk("pro"),sp:chk("sp"),law:chk("law"),stay:chk("stay"),pros:F.pro.length,sps:F.sp.length,laws:F.law.length,spM:F.sp.every(s=>gender53(s.n)==="m"),
-		last:allPros41().slice(-1)[0].x128===1&&sp46().slice(-1)[0].x128===1&&lawyers42().slice(-1)[0].x128===1,need:V128.need,met:F.pro.filter(q=>(G.v41.met||{})[q.id]).length};});
+		last:[allPros41(),sp46(),lawyers42()].every(L=>{const K=L.filter(q=>!q.x135)/* v135: a later order of people follows the engine's */;return K.slice(-1)[0].x128===1&&L.slice(0,K.length).every((q,i)=>q===K[i]);}),need:V128.need,met:F.pro.filter(q=>(G.v41.met||{})[q.id]).length};});
 for(const c of r.C)T(c.tot>=r.need&&c.off>=150&&c.rec>=120&&c.pro>=50&&c.sp>=40&&c.law>=40,c.st+" holds "+c.tot+" people: "+c.off+" officials, "+c.rec+" recruits and job-seekers, "+c.pro+" professionals, "+c.sp+" specialists, "+c.law+" lawyers");
 T(r.x>60&&r.ini&&r.ids&&r.price,r.x+" new officials, each with a middle initial, an id of its own and a price");T(r.lateSur===r.x,"every one carries a surname of its state's page");T(r.dup===0,"no new person shares a name with anyone");
 T(r.off&&r.pro&&r.sp&&r.law&&r.stay,"gender, age, six sentences and a tie for the new officials, professionals, specialists, lawyers and job-seekers");T(r.spM,"the new specialists are men, as the old ones");
-T(r.last,"the engine's people stand at the end of their lists ("+r.pros+" professionals, "+r.sps+" specialists, "+r.laws+" lawyers)");
+T(r.last,"the engine's people stand at the end of their lists, before the later orders of v135 ("+r.pros+" professionals, "+r.sps+" specialists, "+r.laws+" lawyers)");
 r=await p.evaluate(()=>{const snap=()=>JSON.stringify([W2.bribes.map(b=>b.n),allPros41().map(x=>x.n),sp46().map(x=>x.n),lawyers42().map(x=>x.n),fill128().stay.map(x=>x.n+x.unit+x.tag)]);const a=snap();F128=null;allPros41().x128=0;sp46().x128=0;lawyers42().x128=0;RG118=null;const b=snap();genBribes();const c=snap();return [a===b,a===c,W2.bribes.filter(x=>x.x128).length];});
 T(r[0]&&r[1],"a fresh fill and fresh seats give the same names ("+r[2]+" engine seats)");
 
