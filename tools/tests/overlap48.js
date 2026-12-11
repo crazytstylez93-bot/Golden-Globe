@@ -13,7 +13,7 @@ const res=await p.evaluate(()=>{const out=[];const fr=["#top","#tabs","#dock47"]
 		for(let o=e;o&&o!==v;o=o.parentElement){if(getComputedStyle(o).backfaceVisibility==="hidden"){let x=1;for(let q=o;q&&q!==v;q=q.parentElement){const tf=getComputedStyle(q).transform;if(tf&&tf!=="none")x*=Math.sign(new DOMMatrix(tf).m11)||1;}if(x<0)return false;}}
 		for(let o=e.parentElement;o&&o!==v;o=o.parentElement){const c=getComputedStyle(o);if(/(auto|scroll|hidden)/.test(c.overflowX+c.overflowY)){const Q=o.getBoundingClientRect();if(R.bottom<=Q.top+1||R.top>=Q.bottom-1||R.right<=Q.left+1||R.left>=Q.right-1)return false;}}return true;});
 	/* known harmless pairs: the ⬆ button sits in the far corner of a box whose icon span is wide */
-	const OK=[[".up29",".ebi29, .sfb29 > span"]];
+	const OK=[[".up29",".ebi29, .sfb29 > span"],[".fb75",".lcbranchicon45, .lcbranchicon45 *"]];/* v133b: a fold button stands on its node by design (v75) */
 	const inter=(a,b)=>{const w=Math.min(a.right,b.right)-Math.max(a.left,b.left),h=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);return w>0&&h>0?w*h:0;};
 	const name=e=>e.tagName.toLowerCase()+(typeof e.className==="string"&&e.className?"."+e.className.trim().split(/\s+/)[0]:"")+"「"+(e.textContent||"").trim().slice(0,18)+"」";
 	const scan=(t,lab)=>{const v=document.querySelector("#v-"+t);if(!v)return;const V=v.getBoundingClientRect(),probs=[];

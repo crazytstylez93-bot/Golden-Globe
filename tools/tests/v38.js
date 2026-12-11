@@ -30,22 +30,22 @@ r=await p.evaluate(()=>{const h=G.own.find(o=>o.id==="own_h24");buy38(h.id,"room
 console.log(JSON.stringify(r));ok(r.rooms===2,"Back rooms: a second bagging room");ok(r.row,"Fortified shows in the cash-run risk rows");
 /* 3. sell, heat, cash hide */
 r=await p.evaluate(()=>{const h=G.own.find(o=>o.id==="own_h24");h.up38.lv.night=2;h.up38.lv.quiet=3;h.up38.lv.stash=2;h.up38.lv.look=0;h.up38.lv.fort=0;G.v38.seq++;
-	const c={id:"x",trap:h.id,hustler:"Luis Virelli"},d=DISTRICTS.find(x=>x.id===h.dist);const w=why24(c,d);
+	const c={id:"x",trap:h.id,hustler:"Luis Virelli"},d=DISTRICTS.find(x=>x.id===h.dist);h.up38.lv.night=0;G.v38.seq++;const s0=fx38(h).sell||0;h.up38.lv.night=2;G.v38.seq++;const s1=fx38(h).sell||0;const w=why24(c,d);
 	G.heat[h.dist]=50;const h0=G.heat[h.dist];daily38(Math.floor(G.t));const h1=G.heat[h.dist];
 	G.cv14.held[h.id]=100000;const t={id:"tst38",own:h.id,dist:h.dist,f:Object.keys(FAC).find(k=>k!=="bone17"&&k!=="catt")};try{quiet13(()=>strikeBack(t,Math.floor(G.t)));}catch(e){}
-	return {why:w[1],h0,h1:+h1.toFixed(2),held:Math.round(G.cv14.held[h.id]||0)};});
-console.log(JSON.stringify(r));ok(/upgrades \+8%/.test(r.why),"Night shift: the house's crews sell 8% more");ok(Math.abs(r.h0-r.h1-0.72)<.01,"Quiet house ★★★: the district heat settles 12 lower (−0.72 a day)");
+	return {why:w[1],ds:+(s1-s0).toFixed(3),h0,h1:+h1.toFixed(2),held:Math.round(G.cv14.held[h.id]||0)};});
+console.log(JSON.stringify(r));ok(r.ds===.08&&/upgrades \+\d+%/.test(r.why),"Night shift ★★: the house's crews sell 8% more (on top of the district's focus, v119)");ok(Math.abs(r.h0-r.h1-0.72)<.01,"Quiet house ★★★: the district heat settles 12 lower (−0.72 a day)");
 ok(r.held===50000||r.held===100000,"Cash hide ★★: half the waiting cash survives a strike ("+r.held+")");
 /* 4. a front (branch upgrades), a warehouse, a farm */
 r=await p.evaluate(()=>{const fit=(spec)=>DISTRICTS.find(d=>GEO.dist[d.id]&&specFits(SPECS.find(S=>S.id===spec),d)[0]&&freeSlots(d,SPECS.find(S=>S.id===spec).k)>0);
 	const out={};["piz","linea"].forEach(s=>{const d=fit(s);if(!d)return;const n=G.own.length;quiet13(()=>buyBuilding(s,d.id));if(G.own.length===n)return;const o=G.own[G.own.length-1];o.ready=0;out[s]=o.id;});
 	const f=G.own.find(o=>o.id===out.piz),w=G.own.find(o=>o.id===out.linea);if(!f||!w)return {miss:out};
-	const L0=launderCap(f),cap0=v10Cap(w).car,st0=cap29(w).space,sz0=seizePct();
+	const L0=launderCap(f),cap0=v10Cap(w).car,st0=cap29(w).space,sz0=seizePct(),f0=fx38(w).store||0;
 	f.up38={lv:{cashb:2,"piz.oven":3,"piz.delivery":1},job:[]};w.up38={lv:{fleet:2,racks:1,papers:2},job:[]};G.v38.seq++;
-	const L1=launderCap(f),cap1=v10Cap(w),st1=cap29(w).space,sz1=seizePct(),bo=bonus38(f);
-	return {n:ups38(f).length,L0,L1,cap0,cap1,st0,st1,sz0,sz1,bo,fid:f.id};});
+	const L1=launderCap(f),cap1=v10Cap(w),st1=cap29(w).space,sz1=seizePct(),bo=bonus38(f),f1=fx38(w).store||0;
+	return {n:ups38(f).length,L0,L1,cap0,cap1,st0,st1,sz0,sz1,bo,fid:f.id,df:+(f1-f0).toFixed(3),want:Math.round(st0/(1+f0)*(1+f1))};});
 console.log(JSON.stringify(r));ok(r.n===16,"a pizzeria: 10 front upgrades + 6 Virelli Pizzerias upgrades");ok(r.L1===Math.round(r.L0*1.6),"Cash business ★★ + Cash delivery ★: washing +60%");
-ok(r.cap1&&r.cap1.car===r.cap0+2&&r.cap1.truck>=1,"Fleet bay ★★: +2 cars, +1 truck");ok(r.st1===Math.round(r.st0*1.25),"High racks: storage +25%");ok(r.sz1===Math.min(90,r.sz0+1),"Customs papers ★★: seizure protection +1%");ok(r.bo===Math.round(55000*.24),"Wood-fired ovens ★★★: revenue +24% ("+r.bo+" a month)");
+ok(r.cap1&&r.cap1.car===r.cap0+2&&r.cap1.truck>=1,"Fleet bay ★★: +2 cars, +1 truck");ok(r.df===.25&&Math.abs(r.st1-r.want)<=1,"High racks: storage +25% of the base (on top of the district's focus, v119: "+r.st0+" → "+r.st1+")");ok(r.sz1===Math.min(90,r.sz0+1),"Customs papers ★★: seizure protection +1%");ok(r.bo===Math.round(55000*.24),"Wood-fired ovens ★★★: revenue +24% ("+r.bo+" a month)");
 /* 5. the window */
 r=await p.evaluate(fid=>{upg29(fid);const n=$$("#modal .uc38").length,h5=$$("#modal .h5_38").length,w=$("#modal .up38m").getBoundingClientRect().width;$$("#modal [data-gg38]").find(b=>b.dataset.gg38==="Money").click();const m=$$("#modal .uc38").length;
 	$$("#modal [data-gg38]").find(b=>b.dataset.gg38==="All").click();const c0=G.v38.spent;$$("#modal [data-ub38]").find(b=>b.dataset.ub38==="piz.sunday").click();return {n,h5,w,m,bought:G.v38.spent>c0,job:G.own.find(o=>o.id===fid).up38.job.map(j=>j.u).join()};},r.fid);

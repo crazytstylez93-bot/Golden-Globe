@@ -9,7 +9,7 @@ const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);let r;
 const run=async n=>p.evaluate(n=>{for(let i=0;i<n;i++){G.t+=1;dayTick(Math.floor(G.t));}$("#modal").classList.remove("on");},n);
 /* 1. the start: one small professional per kind */
 r=await p.evaluate(()=>{const P=pros41();return {all:allPros41().filter(x=>!x.x118).length,known:P.length,kinds:new Set(P.map(x=>x.k)).size,maxSt:Math.max(...P.map(x=>x.st)),ids:allPros41().filter(x=>/^p41b_/.test(x.id)).length};});
-console.log(JSON.stringify(r));ok(r.all===100&&r.ids===30,"100 professionals from the seed (30 new; v118's world fill adds more)");ok(r.known===10&&r.kinds===10&&r.maxSt<=2,"you start knowing one small name per kind");
+console.log(JSON.stringify(r));ok(r.all>=100&&r.ids===30,"100 professionals from the seed and more with every later place ("+r.all+"; 30 new in v41b)");ok(r.known===10&&r.kinds===10&&r.maxSt<=2,"you start knowing one small name per kind");
 /* 2. the name decides how good the ones you meet are */
 r=await p.evaluate(()=>{const a0=allow41("det"),l0=allow41("acc");setName115("U",(G.rep23.U||0)+600);G.rep23.L=(G.rep23.L||0)+0;return {a0,l0,a1:allow41("det"),l1:allow41("acc"),U:repUnder().earned,L:repLegal().earned};});
 console.log(JSON.stringify(r));ok(r.a1>r.a0,"a bigger Underworld name meets better detectives ("+r.a0+"★ → "+r.a1+"★)");

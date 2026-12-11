@@ -97,7 +97,7 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 **Screens**
 - **A page** needs nothing to fit (`fit71`); a panel that takes the height left = `.fill79[data-fill79]` + `FILL79[name]`; a drawing class → `DRAW71`; a row class that folds into the toolbar → `ZONE77` (+ `NUM77`); a card never boxed → `LEAF78`; a tree of nested `ul` → `TREES75`.
 - **A popup file** = one `SPEC114` row + its opener (or a `KIND114` selector). **A pay button** = one `DEAL72` row. **A list of organisations** uses `card82`; a long bar under a list is an `.ic82` chip.
-- **An alert** = a `KIND117` row (+ an `items117` case). **A lock** needs nothing if its text names its need; a new kind of need = one `NEED107` row + one line in `parse107`. **A hint** = one `MIS108` / `TRICK108` row. **A story with its own flair** = one `STX113B` row.
+- **An alert** = a `KIND117` row (+ an `items117` case). **A lock** needs nothing if its text names its need; a new kind of need = one `NEED107` row + one line in `parse107`. **A hint** = one `MIS108` / `TRICK108` row. **A hover text for an element that says nothing** = one `TIPS133B` row (a text cut with "…" needs nothing: `cut133b`). **A story with its own flair** = one `STX113B` row.
 
 ## Traps (each one cost a session)
 
@@ -109,6 +109,7 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 - Never change `FEM53` or an old name pool for a new page of names; never add a tie that v118b's `base` counts.
 - Tests set a name with `setName115(ax,n)` and read the bar `G.v115[ax]`, never `G.rep23`. "Close returns" is ◀ BACK (`back110()`) since v110.
 - `CREWSTATS` holds every hired hand, not only the hand-written crew (ask `G.recruits[n]`); a candidate from the world carries no `tx` (`hire99` stores it and his file would change on hiring); skills in The Well equal skills after hiring (`v133.js` › 4).
+- A Path step is renamed in its template too (`step.t113`): `relabel113` writes every name from it. `dup.js` counts a function assigned a second time whole as a superseded body — change the old body in place instead.
 - A test file that contains a double-dollar selector call is patched from a script file, never from a shell heredoc.
 
 ## Invariants

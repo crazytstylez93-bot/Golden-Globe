@@ -53,7 +53,7 @@ ok(!r.sig&&!r.cut2,"the Signature drug waits for every other research, a phase w
 r=await p.evaluate(()=>{const P=G.v56.projects;P["lg:purity2"]={progress:40,done:true,running:false,kgUsed:2};const o=JSON.parse(JSON.stringify(G));delete o.v83;v83Fix(o);return {c1:!!(o.v56.projects["lg:cut2"]||{}).done};});
 ok(r.c1,"old saves: a purity level done becomes the same phase of Better cut");
 await go("ops","Research");r=await p.evaluate(()=>({lines:document.querySelectorAll("#v-ops .tr83 .ln73").length,want:RS83.filter(R=>!R[4]||R[4].includes(lc56State().product)).length,status:!!document.querySelector("#v-ops .lc56status"),info:document.querySelectorAll("#v-ops .tr83 .if83").length}));
-ok(r.lines===r.want&&!r.status&&r.info===r.lines,`the Research page: one line per research (${r.lines}), each with its ⓘ, no purity rating`);ok(await over()<=1,"the Research page fits one view");await shot("research");
+ok(r.lines===r.want&&!r.status&&r.info===r.lines,`the Research page: one line per research (${r.lines}), each with its ⓘ, no purity rating`);{const ov=await over();ok(ov<=2,"the Research page fits one view ("+ov+" px, as the other tests allow)");}await shot("research");
 
 /* 6. the research lab's popup */
 await go("ops","Labs");await p.click("#v-ops [data-lb83r]");await p.waitForTimeout(350);

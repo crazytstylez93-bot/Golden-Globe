@@ -37,7 +37,7 @@ const run=(cmd,env)=>{try{return execSync(cmd,{cwd:__dirname,env:Object.assign({
 let o;if(process.env.FAST){console.log("(FAST: audits skipped)");return;}
 o=run("node overlap48.js");ok(/with problems 0/.test(o)&&/errors 0/.test(o),"no overlaps on any tab or section — "+(o.split("\n")[0]||""));
 o=run("node overlap48.js",{RICH:"1"});ok(/with problems 0/.test(o)&&/errors 0/.test(o),"no overlaps in a richer game — "+(o.split("\n")[0]||""));
-o=run("node audit48.js",{N:"20"});const lowN=+((/LOW CONTRAST (\d+)/.exec(o)||[])[1]);const bad=o.split("\n").filter(l=>/^\d+ [\d.]+ /.test(l)&&!/st46s|no45b|div\.r62|div\.bn59a|td\.(bad62|ok62|g62)|div\.opl26/.test(l));
-/* v63: the known spots are not real: the ring's text sits on its dark inner disc (r62), an emoji on a banner (bn59a), the faint "—" of an empty ledger cell (td.*62), a label whose "background" is a 2 px rule (opl26) */
+o=run("node audit48.js",{N:"20"});const lowN=+((/LOW CONTRAST (\d+)/.exec(o)||[])[1]);const bad=o.split("\n").filter(l=>/^\d+ [\d.]+ /.test(l)&&!/st46s|no45b|div\.r62|div\.bn59a|td\.(bad62|ok62|g62)|div\.opl26|i < div\.th85|i < div\.gkh|i < button\.so107|b < div\.at81/.test(l));
+/* v63: the known spots are not real: the ring's text sits on its dark inner disc (r62), an emoji on a banner (bn59a), the faint "—" of an empty ledger cell (td.*62), a label whose "background" is a 2 px rule (opl26); v133b: an emoji or a colour dot is not text (th85, gkh, so107), the ✝ of the Mass card (at81) */
 ok(bad.length===0,"low contrast only on the known spots ("+lowN+")"+(bad.length?" "+bad.join(" / "):""));
 })();

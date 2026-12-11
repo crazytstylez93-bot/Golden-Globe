@@ -24075,7 +24075,7 @@ function box78(v,K,C,items){if(C.tagName==="TBODY"){items.forEach(e=>e.classList
 	B.forEach((b,i)=>{b.classList.toggle("on",i>=a&&i<a+n);b.classList.toggle("cur",i===first);b.onclick=ev=>{ev.stopPropagation();const tp=$("#tip");if(tp)tp.style.display="none";go(i);};});
 	let last=0;const Wh=C===v?v:host;Wh.dataset.w71=1;Wh.onwheel=e=>{if(e.ctrlKey)return;e.stopPropagation();e.preventDefault();const q=performance.now();if(q-last<V71.wheelMs)return;last=q;go(e.deltaY>0?Math.min(N-1,a+n):Math.max(0,a-n));};
 	return [ok&&fits(),n,items[first]];}
-const LEAF78=".cc59,.pc59a,.v9cand,.li62,.gl27,.cd65,.cs43c,.ch27,.stp78,.rl78,.pw62,.az62x,.wc66,.card65";
+const LEAF78=".cc59,.pc59a,.v9cand,.li62,.gl27,.cd65,.cs43c,.ch27,.stp78,.rl78,.pw62,.az62x,.wc66,.card65,.dpb36";
 pages71=function(v,K,C,items){items.forEach(e=>e.classList.remove("h71"));if(over71(v)<=2)return [true,items.length,items[0]];
 	/* never inside a single card: its lines are not a list */
 	if(C!==v&&C.tagName!=="TBODY"&&(C.closest(LEAF78)||(C.offsetHeight<=300&&items.every(e=>e.offsetHeight<56))))return [true,items.length,items[0]];
@@ -24102,9 +24102,12 @@ recFill77=function(){const rc=$("#v-crew .rc77");if(!rc||!rc.offsetHeight)return
 
 /* the meeting rooms: the whole list stands in its column (rows get lower, then two columns) */
 function room78(){const rm=$("#v-under .rm74");if(!rm)return;const box=rm.querySelector(".lr74"),rows=[...rm.querySelectorAll(".rw74")],lp=rm.querySelector(".lp74");if(!box||!rows.length)return;
-	const lay=()=>{if(!rm.isConnected)return;rows.forEach(r=>r.style.display="");if(lp)lp.style.display="none";rm.classList.add("all78");const H=box.clientHeight,N=rows.length;let cols=1,h=Math.floor((H-(N-1)*3)/N);
-		if(h<30){cols=2;h=Math.floor((H-(Math.ceil(N/2)-1)*3)/Math.ceil(N/2));}if(h<24){cols=3;h=Math.floor((H-(Math.ceil(N/3)-1)*3)/Math.ceil(N/3));}
-		box.style.setProperty("--rh",clamp(h,22,61)+"px");box.style.setProperty("--rc",cols);box.dataset.c=cols;box.classList.toggle("lo78",h<46);};
+	rows.forEach(r=>{if(r.dataset.tip)return;const b=r.querySelector("b"),s=r.querySelector("small");if(b)r.dataset.tip=b.textContent.trim()+(s&&s.textContent.trim()?" · "+s.textContent.trim():"");});
+	const lay=()=>{if(!rm.isConnected)return;rows.forEach(r=>r.style.display="");if(lp)lp.style.display="none";rm.classList.add("all78");const H=box.clientHeight,N=rows.length;let cols=1,h=0;
+		for(;cols<=V133B.cols;cols++){const per=Math.ceil(N/cols);h=Math.floor((H-(per-1)*3)/per);if(h>=(cols===1?30:cols===2?24:V133B.minH))break;}
+		if(cols>V133B.cols)cols=V133B.cols;
+		box.style.setProperty("--rh",clamp(h,18,61)+"px");box.style.setProperty("--rc",cols);box.dataset.c=cols;box.classList.toggle("lo78",h<46);
+		rm.classList.toggle("wide133b",cols>=3);rm.style.setProperty("--lw133b",(cols>=3?cols*V133B.col:330)+"px");};
 	lay();rm._lay74=lay;setTimeout(lay,120);const ls=rm.querySelector(".ls74");if(ls)ls.onwheel=null;}
 {const reg=k=>{const _b=()=>roomBind74(k);extPage26("under",k,()=>roomPage74(k),()=>{_b();try{room78();}catch(e){console.warn("v78",e);}});};Object.keys(ROOM74).forEach(reg);}
 
@@ -37681,6 +37684,47 @@ function short133(){const W=W133;if(!G||!W||!W.ok||W.k!==wkey133())return [];con
 {const _na=needsAll64;needsAll64=function(){const out=_na.apply(this,arguments);try{const S=short133();if(S.length)out.push({id:"wl133",ic:"⛲",lv:"wat",u:30,t:"The Well is short for "+S.slice(0,3).map(s=>rl133(s[0])[1]).join(", ")+(S.length>3?" and "+(S.length-3)+" more":""),s:"Fewer people than the floor want that work. Family & Crew › Recruiting › By Job shows who is left.",go:["tab","crew","By Job"]});}catch(e){}return out;};}
 {const _i=items117;items117=function(x){try{if(kOf117(x)==="wl133")return short133().map(([r,n])=>it117("wl133:"+r,rl133(r)[0],rl133(r)[1],n+" of "+floor133(r)+" in The Well",{go:{tab:"crew",sec:"By Job",sel:[`.view.page.on [data-wr133="${r}"]`],txt:"Click: see who is left for "+rl133(r)[1]}}));}catch(e){}return _i.apply(this,arguments);};}
 /* ===================== end v133 ===================== */
+/* ===================== v133b: the clarity pass (Session 73, part 2) =====================
+   Nothing new to play: what the sweep of all 138 pages found unclear is made clear.
+   1. A meeting room's list stands whole: as many columns as the list needs, a wider list, the whole name on hover.
+   2. A text cut with "…" names itself on hover — everywhere, by one listener (no page is rebuilt).
+   3. Buttons that said nothing say what they do; a dead button says why.
+   4. The Path's second step says that Luis's rented house counts. */
+const V133B={col:170,minH:22,cols:6}; /* [PROPOSED] a list column's width, a row's smallest height, the most columns */
+/* In place: room78 (v78) now takes as many columns as the list needs (up to V133B.cols), widens the list and gives every row its whole name for the hover. */
+
+/* hover texts: one table, one listener — an element that says nothing gets its line the first time the mouse stands on it */
+const TIPS133B=[
+	[".fo62b:disabled","Nothing is booked on this line yet — there is nothing to fold open."],
+	[".fo62b:not(:disabled)","Fold this line open or shut: every booking behind the number."],
+	['[data-bp36="last"]:disabled',"No month has closed yet. The books close on the 1st; then last month stands here."],
+	['[data-dn87]:disabled,[data-gdn87]:disabled,[data-gx87]:disabled',"Nobody stands guard here — there is no one to send home."],
+	['[data-azl62="#"]',"Names that begin with a number or a sign."],
+	['[data-xf36="h2l"]',"Move the amount from Virelli Cultural Holdings to Luis's own account."],
+	['[data-xf36="l2h"]',"Move the amount from Luis's own account into Virelli Cultural Holdings."],
+	['[data-xf36="h2o"]',"Move the amount from Virelli Cultural Holdings to La Cattedrale's offshore account."]];
+function tip133b(n){const t=$("#tip");if(!t||!n||!n.dataset.tip)return;if(typeof TIP47!=="undefined"&&TIP47.stick)return;t.innerHTML=esc(n.dataset.tip).replace(/\n/g,"<br>");t.style.display="block";const r=n.getBoundingClientRect();t.style.left=Math.max(6,Math.min(r.left,innerWidth-280))+"px";t.style.top=(r.bottom+8>innerHeight-120?r.top-8-t.offsetHeight:r.bottom+8)+"px";}
+function cut133b(x){/* the nearest of the element and its two parents that is cut with "…" and says nothing on hover */
+	for(let i=0;x&&x.nodeType===1&&i<3;i++,x=x.parentElement){if(x.scrollWidth>x.clientWidth+1){const c=getComputedStyle(x);if(c.textOverflow==="ellipsis"&&c.overflowX!=="visible")return x;}}return null;}
+document.addEventListener("mouseover",e=>{try{const x=e.target;if(!x||!x.closest)return;
+	if(x.id==="lgT"||x.closest("#lgT")){const g=x.closest("#lgT");if(!g.dataset.tip47)g.dataset.tip47="Legend — what the dots, lines and colours on the map mean. Click to fold it open or shut.";return;}
+	if(x.closest("#map,#map2,#mapFx30"))return;
+	for(const [sel,txt] of TIPS133B){const n=x.closest(sel);if(n&&!n.dataset.tip){n.dataset.tip=txt;tip133b(n);return;}}
+	if(x.closest("[data-tip],[data-tip47],[title]"))return;
+	const c=cut133b(x);if(c){const s=(c.textContent||"").trim().replace(/\s+/g," ");if(s){c.dataset.tip=s;c.dataset.cut133b=1;tip133b(c);}}}catch(err){}});
+/* the frame's own buttons (they stand in the page from the start) */
+{const sp={1:"×1 — the normal pace: a day is a day.",2:"×2 — the days pass twice as fast.",4:"×4 — the days pass four times as fast.",8:"×8 — the fastest: for a quiet month. A pop-up still stops the clock."};
+ document.querySelectorAll("#timectl button[data-sp]").forEach(b=>{if(!b.dataset.tip47)b.dataset.tip47=sp[b.dataset.sp]||("Speed ×"+b.dataset.sp);});
+ const p=$("#bplay");if(p&&!p.dataset.tip47){p.dataset.tip47="Play / pause (space)";p.removeAttribute("title");}
+ const l=$("#logbtn");if(l&&!l.dataset.tip47)l.dataset.tip47="The log — everything that happened, the newest first. The number counts what you have not read.";}
+/* The Path: the start's rented house on Florence Ave is a trap house, so the step is done on day one — it says so */
+try{const s=LADDER113[0].steps[1],t="Buy a trap house — Luis's rented house on Florence Ave counts";if(s&&/^Buy a trap house$/.test(s[0])){s[0]=t;if(s.t113)s.t113=t;/* relabel113 writes a step's name from its template */}}catch(e){console.warn("v133b",e);}
+/* a full trap house: v31 wrote "the trap house is full" into a crew's reason only when the line was empty — since v37 it never is,
+   so a crew that sold a tenth of its week said nothing. The reason now always leads the line (the numbers do not change). */
+{const full=c=>"▼ the trap house is full — sells "+Math.round(c.full31*100)+"% (more space or another house)",is=c=>c&&c.full31!=null&&c.full31<.995,rx=/▼ the trap house is full[^·]*( · )?/;
+ const _w=why24;why24=function(c,d){const r=_w.apply(this,arguments);try{if(is(c)&&r&&!rx.test(r[1]||""))return [r[0],[full(c),r[1]].filter(Boolean).join(" · ")];}catch(e){}return r;};
+ const _s=supply25;supply25=function(){const r=_s.apply(this,arguments);try{((G.sc24||{}).crews||[]).forEach(c=>{if(is(c)){if(!rx.test(c.why||""))c.why=[full(c),c.why].filter(Boolean).join(" · ");}else if(rx.test(c.why||""))c.why=c.why.replace(rx,"");});}catch(e){}return r;};}
+/* ===================== end v133b ===================== */
 
 boot();</script>
 <style id="lc-universal-theme">
@@ -41679,6 +41723,24 @@ body:has(#modal.on) #ms78,body:has(#modal.on) #path59{z-index:39}
 .wf133 .btn62{font-size:13px;padding:4px 12px}
 .pop.st98 .r98 .why133{color:#cfe3b0}
 /* end v133 css */
+/* v133b: the clarity pass — a meeting room's list stands whole; chips and badges that were faint or small */
+.rm74.wide133b{grid-template-columns:var(--lw133b,330px) minmax(0,1fr) 330px}
+.rm74.all78 .lr74[data-c="4"] .rw74 small,.rm74.all78 .lr74[data-c="5"] .rw74 small,.rm74.all78 .lr74[data-c="6"] .rw74 small{display:none}
+.rm74.wide133b .rw74{padding:2px 6px 5px;gap:5px;grid-template-columns:18px 1fr auto}
+.rm74.wide133b .rw74 i{font-size:14px}
+.rm74.wide133b .rw74 b{font-size:12.5px}
+.rm74.wide133b .rw74 u{left:6px;right:6px}
+.rm74.wide133b .tb74{grid-template-columns:minmax(0,1fr)}
+.rm74.wide133b .sd74{min-width:0}
+.rm74.wide133b .sd74 .se74{flex:1 1 0;min-width:0;max-width:150px;width:auto}
+.rl82,.rg82.w1 .rl82,.rg82.w2 .rl82{font-size:12px;padding:4px 7px;letter-spacing:.04em}
+.ch93.on{color:#fff8e6;background:#5e4612;border-color:#e3c46e}
+.tz85 u.on.far{opacity:.72;border-style:dashed;border-color:#120c08}
+.tz85 u{color:#8f7f66}
+.tr83 .ln73>.k62{margin-right:26px}
+#v-codex .sc103c .buy.hw107x{color:#fff}
+.tel25 .ts25{font-size:16px;letter-spacing:1.5px;max-width:100%;box-sizing:border-box}
+/* end v133b css */
 
 
 </style>

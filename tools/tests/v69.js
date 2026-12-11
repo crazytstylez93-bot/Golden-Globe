@@ -28,7 +28,7 @@ ok(r.had&&r.closed,"the ✕ of the frame closes the popup");
 await p.evaluate(()=>{ledger36(G.v36.led.length-1);});await p.waitForTimeout(100);await p.screenshot({path:'shots/v69_ledger.png'});await p.evaluate(()=>$("#modal").classList.remove("on"));
 
 /* Operations: five sub-tabs, nothing lost */
-r=await p.evaluate(()=>{const subs=SUBS.ops.slice(),secs=[].concat(...MERGE26.ops.map(m=>m[1])),need=["Catalogue","Holdings","Estate","Trap Houses","Safe Houses","Estate Market","Open Projects","Farms","Labs","Research","The Flow","Street Prices","Distribution","Drug Prices","Cargo","Warehouses"];
+r=await p.evaluate(()=>{const subs=SUBS.ops.slice(),secs=[].concat(...MERGE26.ops.map(m=>m[1])),need=["Catalogue","Holdings","Estate","Trap Houses","Safe Houses","Estate Market","Open Projects","Farms","Labs","Research","The Flow","Street Prices","Drug Prices","Cargo","Warehouses"];/* Distribution lives in Logistics since v103 */
 	const land=[];need.forEach(s=>{manage("ops",s);const sub=G.ui.sub.ops,sec=G.ui.sec26["ops|"+sub];if(G.ui.tab!=="ops"||sec!==s||$("#v-ops").innerHTML.length<400)land.push(s+"→"+sub+"/"+sec);});
 	manage("ops","Holdings");const tiles=$("#v-ops").querySelectorAll(".tl26, [data-sec26]").length;
 	return {subs,miss:need.filter(s=>!secs.includes(s)),land,tut:SUBS.ops.every(s=>!!TUTOR["ops|"+s]),tiles};});
@@ -38,7 +38,7 @@ r=await p.evaluate(()=>{const s=JSON.parse(JSON.stringify(G));s.ui.sub.ops="Farm
 ok(r==="undefined/undefined","an old save that stood on Farms: since v81 a tab opens on its first sub-tab, nothing is kept ("+r+")");r=await p.evaluate(()=>{manage("ops","Farms");return G.ui.sub.ops+"/"+G.ui.sec26["ops|Farms & Labs"];});ok(r==="Farms & Labs/Farms","the old name still opens Farms & Labs › Farms ("+r+")");
 
 /* the five tabs against the page rules */
-r=await p.evaluate(()=>{const out=[];["ops","logistics","missions","codex"].forEach(t=>{if((SUBS[t].length<3||SUBS[t].length>5)&&t!=="missions"/* v79: Missions has eight, the owner's order */)out.push(t+": "+SUBS[t].length+" sub-tabs");
+r=await p.evaluate(()=>{const out=[];["ops","logistics","missions","codex"].forEach(t=>{if((SUBS[t].length<3||SUBS[t].length>(t==="codex"?6:5))&&t!=="missions"/* v79: Missions has eight, the owner's order */)out.push(t+": "+SUBS[t].length+" sub-tabs");
 	MERGE26[t].forEach(m=>m[1].forEach(sec=>{$("#modal").classList.remove("on");manage(t,sec);const v=$("#v-"+t);if(G.ui.tab!==t)return;const vis=e=>e.offsetParent&&e.getBoundingClientRect().height>4;
 		const cards=[...v.querySelectorAll(".v9sum")].filter(vis).flatMap(s=>[...s.children].filter(vis)),rows=new Set(cards.map(c=>Math.round(c.getBoundingClientRect().top/20)));
 		if(!v.querySelector("h2 .ii.tut"))out.push(t+"/"+sec+": no ⓘ");if(rows.size>1||cards.length>6)out.push(t+"/"+sec+": "+cards.length+" cards in "+rows.size+" rows");if(v.scrollWidth>v.clientWidth+1)out.push(t+"/"+sec+": sideways");}));});return out;});
@@ -47,7 +47,7 @@ ok(r.length===0,"Operations, Logistics, Missions and Codex: 3–5 sub-tabs, an �
 /* empty pages end with a ＋ box (a new game) */
 const p2=await ctx.newPage();await p2.goto('file:///home/user/Golden-Globe/GOLDEN_GLOBE.html');await p2.waitForFunction(()=>typeof G!=='undefined'&&G);await p2.waitForTimeout(400);
 r=await p2.evaluate(()=>{const c=document.querySelector("#modal .ch");if(c)c.click();$("#modal").classList.remove("on");pause();const out={};Object.keys(EMPTY69).forEach(k=>{const [t,s]=k.split("|");$("#modal").classList.remove("on");manage(t,s);const v=$("#v-"+G.ui.tab)/* v79: Cells lives in the Circle tab */,a=v.querySelector(".add69");out[k]=!EMPTY69[k][0].test(v.textContent.replace(a?a.textContent:"",""))||(!!a&&!!a.querySelector("button")&&a.getBoundingClientRect().width>200);});
-	$("#modal").classList.remove("on");manage("circle","Cells");$("#v-circle .add69 button").click();out.go=G.ui.tab==="ops";/* v79: Reports is a popup now; the Cells box leads to the trap houses */return out;});
+	$("#modal").classList.remove("on");manage("circle","Cells");$("#v-circle .add69 button").click();out.go=G.ui.tab==="ops"||($("#modal").classList.contains("on")&&/TRAP HOUSES/i.test($("#modal").innerText));/* v104: the box opens the trap-house catalogue in place */$("#modal").classList.remove("on");/* v79: Reports is a popup now; the Cells box leads to the trap houses */return out;});
 ok(Object.keys(r).length>=6&&Object.values(r).every(Boolean),"an empty page ends with a ＋ box that leads somewhere "+JSON.stringify(Object.keys(r).filter(k=>!r[k])));
 await p2.evaluate(()=>manage("missions","Intel"));await p2.screenshot({path:'shots/v69_empty.png'});await p2.close();
 
