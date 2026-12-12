@@ -81,13 +81,13 @@ r=await p.evaluate(()=>{const o={},d0=Math.floor(G.t)+10;G.t=d0;const c0=G.sc24.
 	o.held={gone:!W.hd[hn],st:crewStatus(hn),file:cnt()-a,paid:money0-(clean()+G.dirty),al:G.alerts.some(x=>/The police found/.test(x.title))};
 	/* a supplier */G.v36=G.v36||{};G.v36.ord=G.v36.ord||[];G.v36.ord.push({id:"tx1",fac:"f13",side:"buy",prod:"coke",kg:1,m:2,miss:0});const r0=G.rel.f13;G.rel.f13=0;o.sup0=supCh140(G.v36.ord[G.v36.ord.length-1]);G.rel.f13=80;o.sup80=supCh140(G.v36.ord[G.v36.ord.length-1]);G.rel.f13=r0;
 	const svs=JSON.stringify(V140.sup);V140.sup.ch=1;V140.sup.max=1;let d=d0;while(dateOf(d).d!==1)d++;a=cnt();tick140(d);Object.assign(V140.sup,JSON.parse(svs));const cu=openCases().find(x=>x.tr140&&x.tr140.ev==="sup");o.sup={file:cnt()-a,kind:cu&&cu.kind,org:cu&&cu.tr140.org};G.v36.ord.pop();
-	/* our own acts */const tc=openCases().find(x=>x.tr140&&!x.tr140.us&&x.kind==="violent"),e0=tc.ev.length;const mine=case17Add("violent","A shootout of ours.",8,tc.dist,{wit:0});o.own={same:mine.id===tc.id,ev:tc.ev.length-e0,tr:!!mine.tr140};
+	/* our own acts */const tc=openCases().find(x=>x.tr140&&!x.tr140.us&&x.kind==="violent"),e0=tc.ev.length;const mine=case17Add("violent","A shootout of ours.",8,tc.dist,{wit:0});o.own={same:mine.id===tc.id,ev:tc.ev.length-e0,tr:!!(mine.tr140&&mine.tr140.act)};
 	const mu=case17Add("murder","A hit on Some Rival.",6,"sla",{vict:"Some Rival",wit:1});o.mu={tr:!!mu.tr140,kd:mu.tr140&&mu.tr140.kd,rows:Object.values(caseRows(mu))[0]};const ma=case17Add("murder","A hit, and a man of ours was caught.",12,D2,{vict:"Other Rival",arrested:["Tst Hit"],wit:0});o.ma=!!ma.tr140;return o;});
 T(r.h0===0&&r.h1===1&&r.hk==="violent","a man of ours hurt: the hospital reports the wound by chance (1 in 2) — then a violent-crime file with a trail");
 T(r.s1===1&&r.sInd===0&&r.fInd===1,"a strike that came through opens a file on the building: a trap house leads straight to the street, a front leads to its holding first");
 T(r.held.gone&&r.held.st==="idle"&&r.held.file===1&&r.held.paid===0&&r.held.al,"the police raid the house where a cartel holds one of ours: he is home without a ransom — and there is a file that asks why he was held");
 T(r.sup.file===1&&r.sup.kind==="drug"&&/Florencia/.test(r.sup.org)&&r.sup80<r.sup0,`a man of an organisation we trade with is picked up (a month: ${Math.round(r.sup0*100)} in 100, ${Math.round(r.sup80*100)} when they are friends): a drug file that reaches us only if he names the other side`);
-T(!r.own.same&&r.own.ev===0&&!r.own.tr,"an act of ours never lands in a file that has not found us: it gets its own file, as before");
+T(!r.own.same&&r.own.ev===0&&r.own.tr,"an act of ours never lands in a file that has not found us: it gets its own file — since v142 with a trail of its own");
 T(r.mu.tr&&r.mu.kd==="rival"&&r.mu.rows===0&&!r.ma,"every killing is investigated first — also one we ordered; only with a man of ours arrested on the spot the file knows us from the first day");
 
 console.log("6. the case page; a v139 save");

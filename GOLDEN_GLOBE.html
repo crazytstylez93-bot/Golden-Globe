@@ -8636,7 +8636,7 @@ function caseDetail17(c){const rows=c.rows||caseRows(c),d=Object.values(rows).re
 		<p><button class="buy ${c.stage>=1&&!(c.stall>G.t)?"g":"r"}" data-ca17="${c.id}|stall">⏸ PAY OFF THE LEAD · ${money(25000*Math.max(1,c.stage))} · 30 days</button></p><p><button class="buy ${c.stage>=3?"g":"r"}" data-ca17="${c.id}|lawyer">⚖️ LAWYERS · $100,000 · −20</button></p>
 		<p class="small">Fall guys (someone takes the blame) come in the next version.</p></div></div>`;
 	h+=`<h3>The people ${ii("Click a card to open the file: where, when, how they are involved, what happens if they disappear and what happens if it goes wrong. ★ = a major witness.")}</h3><div class="pg17">${ppl.map(pcard17).join("")}</div>`;
-	h+=`<h3 style="margin-top:12px">Evidence</h3>`+T(["Date","What they have","Weight"],c.ev.slice().reverse().map(e=>[fmtDate(e.d,1),e.known?esc(e.txt)+(e.st==="gone"?` <span class="muted">(gone)</span>`:""):`<span class="muted">???? — question someone in this case to find out</span>`,e.known?e.w:"?"]));
+	h+=`<h3 style="margin-top:12px">Evidence</h3>`+T(["Date","What they have","Weight"],c.ev.slice().reverse().map(e=>[fmtDate(e.d,1),e.known?(typeof pkIc142==="function"?pkIc142(e,c):"")+esc(e.txt)+(e.st==="gone"?` <span class="muted">(gone)</span>`:""):`<span class="muted">???? — question someone in this case to find out</span>`,e.known?e.w:"?"]));
 	h+=`<h3 style="margin-top:12px">In the papers ${ii("Every post raises your heat a little but tells you what the police are willing to say. Play on a post once: three options fit this case. Each can backfire.")}</h3>`+(M.length?`<div class="md17">${M.map(m=>`<div class="card"><em>${fmtDate(m.d,1)}</em><b>${esc(m.head)}</b><p>${esc(m.sub)}</p>${m.leak.length?`<p class="small good">What it tells you: ${esc(m.leak.join(" · "))}</p>`:""}
 		${m.used?`<p class="small muted">You played on it: ${esc((PLAY17.find(o=>o[0]===m.used)||["",""])[1])}</p>`:`<div class="pl17">${m.opts.map(o=>{const O=PLAY17.find(x=>x[0]===o);return `<button class="btn ghost" data-pl17="${m.id}|${o}" data-tip="${esc(Object.entries(O[5]).map(([k,v])=>k+" "+v).join(", ")+" · backfire "+O[6]+"%")}">${esc(O[1])} · ${O[4]?money(O[4]):"free"}</button>`;}).join("")}</div>`}</div>`).join("")}</div>`:`<p class="muted">Nothing in the papers yet.</p>`);
 	h+=`<h3 style="margin-top:12px">History</h3>`+T(["Date","What happened"],C17().log.filter(x=>x.c===c.id).slice().reverse().slice(0,30).map(x=>[fmtDate(x.d,1),esc(x.x)]));
@@ -16838,7 +16838,7 @@ const COV42 = {
 		CV42("fburn","🔥","The drying barn burns down","An accident with a heater. Everything inside is gone.",6000,1,{e:.4,p:-1}),CV42("ftruck","🚚","Truck the resin out","Into a horse trailer, under the hay.",5000,1,{p:.8})]};
 const covL42=k=>COV42[k==="front"?"hq":k]||COV42.hq;
 function headsUp42(o){return payB97().some(b=>b.cat==="law"&&(b.scope==="d:"+o.dist||b.scope==="c:Los Angeles"||(near42(String(b.scope).slice(2),o.dist)&&b.scope.startsWith("d:"))));}
-function raidPlan42(day){const V=G.v42;openCases().forEach(c=>{if(c.stage<1||!c.o42)return;const o=own42(c.o42);if(!o||frozen42(o)==="seized"||V.raid.some(x=>x.o===o.id&&x.st==="set")||(c.rd42||0)>day-90)return;
+function raidPlan42(day){const V=G.v42;openCases().forEach(c=>{if(c.stage<1||!c.o42||(typeof warrant142==="function"&&!warrant142(c)))return;const o=own42(c.o42);if(!o||frozen42(o)==="seized"||V.raid.some(x=>x.o===o.id&&x.st==="set")||(c.rd42||0)>day-90)return;
 	const ch=(V42.raidCh*c.stage+(G.cd14&&G.cd14.on>G.t?.004:0))*(typeof cop138==="function"?cop138(o):1);if(rn17("rd42",c.id,day)>=ch)return;  /* v138: the police think twice about a guarded place, a flat in a block, a duplex */const d=day+5+Math.floor(rn17("rdd42",c.id,day)*9),hu=headsUp42(o);
 	const R={id:"r"+(++V.seq),o:o.id,c:c.id,t0:day,day:d,st:"set",hu:hu?1:0,cov:[]};V.raid.unshift(R);if(V.raid.length>60)V.raid.length=60;c.rd42=day;
 	if(hu){log42(`Heads-up: a raid on ${nmB42(o)} on ${fmtDate(d,1)}.`);if(!$("#modal").classList.contains("on"))coverPop42(R.id);else alert({ic:"📣",imp:1,cat:"law",title:`Heads-up: a raid on ${nmB42(o)}`,lines:[`Your people on the payroll: ${fmtDate(d,1)}, ${d-day} days from now. Finances › Cases › Raids & Taps → 🛡️ COVER.`]});}});}
@@ -16875,7 +16875,7 @@ function abOf42(k){return G.v42.ab[k]||0;}
 function tapName42(T){return T.k==="type"?`every phone at your ${ABT42[T.ref].toLowerCase()}`:T.k==="hold"?"the holdings' office lines":`${T.ref}'s phone`;}
 function tapAb42(T){return T.k==="type"?abOf42(T.ref):abOf42("hq");}
 function tapEars42(){return pros41().some(p=>p.k==="tap")||payB97().some(b=>["fbi","dea","usatty","fedjudge"].includes(b.role));}
-function tapDaily42(day){const V=G.v42;openCases().forEach(c=>{if(c.stage<2||!["drug","money","general"].includes(c.kind)||V.tap.some(T=>T.st==="on"&&T.c===c.id))return;const o=own42(c.o42);
+function tapDaily42(day){const V=G.v42;openCases().forEach(c=>{if(c.stage<2||!["drug","money","general"].includes(c.kind)||V.tap.some(T=>T.st==="on"&&T.c===c.id)||(typeof tapOk142==="function"&&!tapOk142(c)))return;const o=own42(c.o42);
 		const T=o?{k:"type",ref:o.k==="front"?"front":o.k}:c.kind==="money"?{k:"hold",ref:"hold"}:{k:"person",ref:(sus42(c).find(s=>!s.fr&&s.n!=="Luis Virelli")||{n:"Luis Virelli"}).n};
 		if(rn17("tp42",c.id,day)>=V42.tapCh*(1-.3*tapAb42(T)))return;Object.assign(T,{id:"t"+(++V.seq),c:c.id,t0:day,st:"on",kn:tapEars42()?1:0,last:day});V.tap.unshift(T);if(V.tap.length>40)V.tap.length=40;clog17(c,"A wiretap is up.");
 		if(T.kn)alert({ic:"🎧",imp:1,cat:"law",title:"Heads-up: a wiretap",lines:[`They are listening to ${tapName42(T)} (${c.title}).`,"Finances › Cases › Raids & Taps → 🧹 SWEEP, or keep the talk off the phones."]});});
@@ -38612,6 +38612,190 @@ function strip141(){const L=[[],[],[]],seen=new Set();B139().forEach(x=>{const d
 {const _e=eye138;eye138=function(){let h=_e.apply(this,arguments);try{const s=strip141();if(s)h=h.replace("</h3>","</h3>"+s);}catch(e){}return h;};}
 try{TUTOR["under|Street War"]=(TUTOR["under|Street War"]||"")+" "+HOW141;}catch(e){}
 /* ===================== end v141 ===================== */
+/* ===================== v142 — THE PROOF, THE MONEY ON A FILE, THE DETECTIVE'S MOVES; EVERY KIND ON THE TRAIL (Session 82) =====================
+   The owner: one witness must not put people in jail; the police have to go and find evidence, more of it the higher a file stands —
+   with the money a file is given: a small file little, a developed file much. Looked at how real files are built.
+   1. THE PROOF. Everything in a file is one of seven kinds (PK142): a bystander's word, an insider's word, physical, pictures, records,
+      paper, the wire. A step needs kinds, not weight (miss142): a detective one lead; a task force two kinds, one of them not a person's
+      word; a grand jury three, one physical or paper and one a voice; RICO three, proof of the organisation and a second act. An insider's
+      word counts only when something that is not a person backs it. The progress bar stays as the paperwork: it stops at 95 while the
+      proof for the next step is missing. A raid needs a warrant (two kinds); a wiretap only after three ordinary ways were tried.
+   2. THE MONEY. Every file has a budget a month by its step (grant142): more with attention and with a dead or missing person in it,
+      less with the lead or other badges on our payroll. Every move, raid and tap is paid from it; half of what is left carries over.
+   3. THE DETECTIVE. The lead is a person with a nature (TRAIT142, from the seed; an official who refuses money is clean) — known once
+      he is scouted or we have somebody inside. He plans the next move (ACT142) with a date; we see it with a source near the file, or
+      pay to find out, and may answer it once before it lands (ANS142).
+   4. EVERY KIND ON THE TRAIL. A drug, robbery, money or violent file of our own acts no longer knows us from day one: it asks three
+      things like a killing does (v140) unless a file of that kind in that district already knows us.
+   In place: raidPlan42 (the warrant), tapDaily42 (the wiretap rule), caseDetail17 (the kind before a piece of evidence).
+   Numbers [PROPOSED]: V142. Per-file fields only (f142, fg142, fs142, n142, np142, tried142, ever142, done142, mg142; e.pk on a piece). */
+const V142={minW:3,cap:95,fund:[1500,8000,40000,120000,300000],carry:.5,att:.01,hot:1.5,pay:.5,law:.05,lawMax:.5,broke:.15,every:[21,14,10,7,5],
+	cost:{raid:12000,wire:60000,find:3000},tapNeed:3,tapDays:30,back:.08,backW:5,toss:20,more:.1,moreMax:3,
+	trait:[["stubborn",.25],["lazy",.2],["greedy",.25],["cowboy",.2],["clean",.1]]};
+const PK142={wit:["🗣️","a bystander's word"],ins:["🤫","an insider's word"],phy:["🔬","physical"],pic:["📹","pictures"],rec:["📱","records"],pap:["🧾","paper"],wire:["🎧","the wire"]};
+const THING142=["phy","pic","rec","pap","wire"];
+const TRAIT142={
+	stubborn:{ic:"🪨",l:"stubborn",say:"Does not let go: moves more often, and a file in these hands gathers dust at half the speed. The price is high.",every:.75,ch:1,dust:.5,price:1.5,take:-.1},
+	lazy:{ic:"🛋️",l:"lazy",say:"Waits for the file to solve itself: moves less often and finds less.",every:1.5,ch:.8,dust:1,price:.8,take:.1},
+	greedy:{ic:"💵",l:"greedy",say:"Has a price, and it is lower than most.",every:1,ch:1,dust:1,price:.7,take:.25},
+	cowboy:{ic:"🤠",l:"a cowboy",say:"Cuts corners: finds more and faster, but what a cowboy finds is easier for a lawyer to get thrown out.",every:.85,ch:1.25,dust:1,price:1,take:0,toss:1},
+	clean:{ic:"🧼",l:"clean",say:"Does not take money, and an offer is reported.",every:1,ch:1.1,dust:1,price:1,take:-1}};
+const ALLK142=["drug","murder","violent","robbery","money"];
+/* the detective's moves: st = from which step, cost = paid from the file, ch = chance, max = how often, k = the kinds of case, pk + w = what it adds */
+const ACT142={
+	canvass:{ic:"🚪",n:"Knocking on doors",st:0,cost:1000,ch:.4,max:2,k:["murder","violent","robbery","drug"],gives:"wit",hit:"A neighbour who saw something came forward."},
+	cams:{ic:"📹",n:"Pulling the cameras",st:0,cost:1500,ch:.45,max:1,k:["murder","violent","robbery","drug"],pk:"pic",w:8,hit:"Camera footage from the block: a car and two faces."},
+	lab:{ic:"🔬",n:"The lab",st:1,cost:6000,ch:.4,max:2,k:["murder","violent","robbery","drug"],pk:"phy",w:10,hit:c=>c.kind==="drug"?"The lab tied the product to one batch and one cook.":c.kind==="robbery"?"Prints on what the crew left behind.":"The lab matched a casing to a gun that was used before."},
+	phones:{ic:"📱",n:"Phone records",st:1,cost:8000,ch:.45,max:2,k:ALLK142,pk:"rec",w:8,hit:"Phone records: the same numbers at the same hours."},
+	bank:{ic:"🏦",n:"A subpoena for the books",st:1,cost:15000,ch:.5,max:2,k:["money","drug"],pk:"pap",w:10,hit:"Bank papers that do not match the tills."},
+	turn:{ic:"🤝",n:"Leaning on a man of ours",st:1,cost:10000,ch:.35,max:3,k:ALLK142,gives:"ins",hit:"sat down with them."},
+	buy:{ic:"🕶️",n:"A controlled buy",st:1,cost:12000,ch:.5,max:2,k:["drug"],pk:"wire",w:12,hit:"A buy on tape: marked money and a recorded sale."},
+	watch:{ic:"🚐",n:"A surveillance team",st:2,cost:25000,ch:.5,max:3,k:ALLK142,pk:"pic",w:10,hit:"A week of photographs: who comes, who goes, who gives the orders."}};
+function hand142(K){try{return G.crew.some(n=>n!=="Luis Virelli"&&crewStatus(n)!=="dead"&&K.includes(seat140(n).kind));}catch(e){return false;}}
+function lawOn142(c){try{return !!(c.law42&&G.v42&&G.v42.law&&G.v42.law[c.law42]);}catch(e){return false;}}
+function acc142(){try{return pros41().some(p=>p.k==="acc");}catch(e){return false;}}
+/* our answers: cost = our money, m = what is left of the move's chance, need = what we must have, risk = it can be noticed */
+const ANS142={
+	canvass:{ic:"🚶",n:"Our men walk the block first",cost:2000,m:c=>.4,risk:1,fx:c=>{G.rep.fear=(G.rep.fear||0)+1;if(G.heat&&G.heat[c.dist]!=null)G.heat[c.dist]=clamp(G.heat[c.dist]+2,0,100);},say:"Nobody on the block remembers anything. Fear +1, heat +2 there."},
+	cams:{ic:"🧽",n:"Wipe the recordings",cost:4000,m:c=>hand142(["hacker","tech"])?.15:.5,say:"A hacker or a tech of the house leaves hardly anything; without one we buy the tapes shop by shop."},
+	lab:{ic:"🗄️",n:"Reach the evidence room",cost:15000,m:c=>.3,need:c=>headsUp42({dist:c.dist})?"":"a badge on the payroll near that precinct",risk:1,say:"A paid badge loses a bag between the scene and the lab."},
+	phones:{ic:"🔥",n:"Burn the phones",cost:3000,m:c=>hand142(["tech","hacker"])?.25:.5,say:"New phones for everybody; a tech makes the old ones useless as well."},
+	bank:{ic:"📚",n:"The books are redone",cost:10000,m:c=>lawOn142(c)||acc142()?.35:.7,say:"An accountant we know, or the lawyer on the file, makes the papers match."},
+	turn:{ic:"🤲",n:"Take his problem away",cost:8000,m:c=>lawOn142(c)?.15:.3,say:"Whatever they hold over him is paid — or a lawyer sits down next to him."},
+	buy:{ic:"🚧",n:"Close the corners for a week",cost:6000,m:c=>.2,say:"No sale to a new face."},
+	watch:{ic:"🌙",n:"Lie low for the week",cost:5000,m:c=>.3,say:"Nobody meets, and nothing moves where they can see it."}};
+const HOW142="THE PROOF — a file does not climb on weight alone. Everything in it is one of seven kinds: a bystander's word, an insider's word, physical (a body, a weapon, product), pictures, records (phones), paper (bank, tax, company) and the wire. A DETECTIVE needs one lead. A TASK FORCE needs two kinds, one of them not a person's word. A GRAND JURY needs three: one physical or paper, and a voice (a witness, a backed insider or the wire). RICO needs three, proof of the organisation (an insider, the wire or paper) and a second act: another file of ours at the task-force step, or one merged into this file. An insider's word counts only when something that is not a person backs it. The bar is the paperwork: it stops at 95 while the proof is missing. A RAID needs a warrant: two kinds, and $12,000 from the file. A WIRETAP comes only after three ordinary ways were tried, costs the file $60,000 and runs 30 days. THE MONEY — a file gets a budget on the 1st by its step: $1,500, $8,000, $40,000, $120,000, $300,000; +1% for every point of attention, half as much again with a dead or missing person in it, half with the lead on our payroll, −5% for every badge we pay (at most half). Half of what is left carries over. A file without money waits. THE DETECTIVE — every lead has a nature (stubborn, lazy, greedy, a cowboy, clean); scout the lead or get somebody inside to learn it. The lead plans a move every 21, 14, 10, 7 or 5 days by the step. We see the move with a source near the file (the lead on our payroll, somebody inside, a badge in the district) or for $3,000, and may answer it once before it lands; 8 in 100 answers on the street are noticed. A new act of ours in the same file gives them new places to look. EVERY KIND ON THE TRAIL — a drug, robbery, money or violent file of our own acts asks three things first, like a killing; it knows us at once only when a file of that kind in that district already does. All numbers [PROPOSED].";
+
+/* ---------- 1. the proof ---------- */
+function on142(c){return !!c&&!c.closed&&c.kind!=="general"&&!(c.tr140&&!c.tr140.us);}
+function pk142(e,c){if(e.pk)return e.pk;const t=String(e.txt||"").toLowerCase();let k="";
+	if(/wiretap|recorded|undercover|on tape/.test(t))k="wire";
+	else if(/camera|footage|photo|plate|aerial|video/.test(t))k="pic";
+	else if(/phone|call record/.test(t))k="rec";
+	else if(/informant|talking to a detective|subpoenaed|confess|named who/.test(t))k="ins";
+	else if(/bank|deposit|irs|audit|tax|books|ledger|invoice|in cash|holding|company|account|power-bill|supplier's report/.test(t))k="pap";
+	else if(/reported|complain|tip|neighbour|saw |witness|statement|attempt on|tied to us|has not come home/.test(t))k="wit";
+	else{let S=null;try{if(c&&c.ev[0]===e&&c.src42)S=SRC42.find(s=>s.id===c.src42);}catch(x){}
+		k=S?(S[0]==="ci"?"ins":S[0]==="ucbuy"||S[0]==="wire"?"wire":S[6]==="p"?"wit":S[6]==="d"?"pap":S[6]==="t"?"pic":"phy"):c&&c.kind==="money"?"pap":"phy";}
+	e.pk=k;return k;}
+function pkIc142(e,c){try{const k=pk142(e,c);return `<span class="pki142" data-tip="${esc(PK142[k][1][0].toUpperCase()+PK142[k][1].slice(1))}">${PK142[k][0]}</span> `;}catch(x){return "";}}
+function kinds142(c){const K={},add=(k,w)=>{const x=K[k]||(K[k]={w:0,n:0});x.w+=w;x.n++;};
+	c.ev.forEach(e=>{if(e.st==="open"&&e.w>=V142.minW)add(pk142(e,c),e.w);});
+	c.ppl.map(per).forEach(p=>{if(!p||p.st!=="free")return;if(p.role==="witness")add("wit",p.w);else if(p.role==="rat")add("ins",p.w);});
+	try{if(G.v42.tap.some(T=>T.st==="on"&&T.c===c.id))add("wire",6);}catch(e){}return K;}
+function held142(c){const all=Object.keys(kinds142(c)),thing=all.some(k=>THING142.includes(k));return {all,thing,backed:thing?all:all.filter(k=>k!=="ins")};}
+function pattern142(c){return (c.mg142||0)>0||openCases().some(x=>x!==c&&x.stage>=2&&on142(x));}
+function miss142(c){if(!on142(c)||c.stage>=4)return [];const H=held142(c),B=H.backed,n=B.length,to=c.stage+1,M=[],has=L=>L.some(k=>B.includes(k)),more=k=>{if(n<k)M.push(k-n===1?"one more kind of proof":(k-n)+" more kinds of proof");};
+	if(to===1){if(!H.all.length)M.push("a lead: a witness, an informant or a piece of evidence");return M;}
+	if(to===2){more(2);if(!H.thing)M.push("something that is not a person's word (a weapon, a camera, records, paper)");}
+	if(to===3){more(3);if(!has(["phy","pap"]))M.push("something physical or on paper that proves the act");if(!has(["wit","ins","wire"]))M.push("a voice: a witness, a backed insider or the wire");}
+	if(to===4){more(3);if(!has(["ins","wire","pap"]))M.push("proof of the organisation: an insider, the wire or the paper trail");if(!pattern142(c))M.push("a second act: another file of ours at the task-force step, or one merged into this file");}
+	if(H.all.includes("ins")&&!H.thing&&!M.some(x=>/person's word/.test(x)))M.push("something that backs the insider's word");return M;}
+function warrant142(c){if(!on142(c))return true;return held142(c).backed.length>=2&&(c.f142||0)>=V142.cost.raid;}
+function tapOk142(c){if(!on142(c))return true;return Object.keys(c.ever142||{}).length>=V142.tapNeed&&(c.f142||0)>=V142.cost.wire;}
+{const _cd=cases17Daily;cases17Daily=function(day){try{openCases().forEach(c=>{if(on142(c)&&c.stage<4&&miss142(c).length){const d=Object.values(caseRows(c)).reduce((s,x)=>s+x,0);c.prog=Math.min(c.prog,V142.cap,99.5-Math.max(0,d));}});}catch(e){console.warn("v142 cap",e);}return _cd.apply(this,arguments);};}
+{const _mm=mergeMonthly42;mergeMonthly42=function(day){const O=openCases().map(c=>c.id);const r=_mm.apply(this,arguments);try{O.forEach(id=>{const g=caseOf(id);if(!g||g.closed!==day||!/^merged into /.test(g.why||""))return;const k=openCases().find(x=>"merged into "+x.title===g.why);if(k)k.mg142=(k.mg142||0)+1;});}catch(e){console.warn("v142 merge",e);}return r;};}
+
+/* ---------- 2. the money on a file ---------- */
+function hot142(c){return c.ppl.map(per).some(p=>p&&(p.st==="dead"||p.st==="held"));}
+function grant142(c){let g=V142.fund[clamp(c.stage,0,4)]*(1+V142.att*(c.att||0));if(hot142(c))g*=V142.hot;try{if(onCasePayroll(per(c.lead)))g*=V142.pay;}catch(e){}try{g*=1-Math.min(V142.lawMax,V142.law*invLaw());}catch(e){}return Math.round(g/100)*100;}
+function fund142(c,first){const g=grant142(c);c.f142=Math.round((first?0:(c.f142||0)*V142.carry)+g);c.fg142=g;c.fs142=c.stage;}
+function spend142(c,n){c.f142=Math.max(0,(c.f142||0)-n);}
+/* a warrant and a wiretap are paid from the file; a wiretap order runs out */
+function law142(day){try{G.v42.raid.forEach(R=>{if(R.st==="set"&&!R.p142&&R.t0>=day-1){R.p142=1;const c=caseOf(R.c);if(c&&on142(c)){spend142(c,V142.cost.raid);clog17(c,"A warrant was signed.");}}});
+	G.v42.tap.forEach(T=>{if(T.st!=="on")return;const c=caseOf(T.c);if(!T.p142&&T.t0>=day-1){T.p142=1;if(c&&on142(c))spend142(c,V142.cost.wire);}
+		if(T.p142&&day-T.t0>=V142.tapDays){T.st="off";if(c)clog17(c,"The wiretap order ran out after "+V142.tapDays+" days.");}});}catch(e){console.warn("v142 law",e);}}
+
+/* ---------- 3. the detective ---------- */
+function trait142(p){if(!p)return "lazy";let paid=false;try{paid=onCasePayroll(p);if(!paid&&p.bribe){const b=W2.bribes.find(x=>x.id===p.bribe);if(b&&(b.honest||(G.honest||{})[b.id]))return "clean";}}catch(e){}
+	let r=frac(G.seed,"tr142",p.name),k="lazy";for(const [id,w] of V142.trait){if(r<w){k=id;break;}r-=w;}return paid&&k==="clean"?"greedy":k;}
+function knowT142(p,c){try{return !!(p&&(p.known.home||onCasePayroll(p)||inside42(c)>0));}catch(e){return false;}}
+function srcs142(c){try{return !!(onCasePayroll(per(c.lead))||inside42(c)>0||headsUp42({dist:c.dist}));}catch(e){return false;}}
+function turnWho142(c){let best="",bv=0;try{G.crew.forEach(n=>{if(n==="Luis Virelli"||(G.fam22&&G.fam22.p&&G.fam22.p[n])||c.ppl.some(id=>(per(id)||{}).crew===n))return;const st=crewStatus(n);if(st==="dead"||st==="in custody")return;
+		const S=seat140(n);if((S.dist||"")!==c.dist&&!(c.team||[]).includes(n))return;const v=tellCop140(n);if(v>bv){bv=v;best=n;}});}catch(e){}return best;}
+function elig142(c){const T=c.tried142||{};return Object.keys(ACT142).filter(id=>{const A=ACT142[id];return c.stage>=A.st&&A.k.includes(c.kind)&&(T[id]||0)<A.max&&(id!=="turn"||!!turnWho142(c));});}
+function ch142(c,N){const A=ACT142[N.a],tr=TRAIT142[trait142(per(c.lead))];let ch=A.ch*tr.ch*(N.ans?N.m||1:1);if(N.a==="turn"){const n=turnWho142(c);ch*=n?clamp(tellCop140(n)/V140.tell.base,.1,1.4):0;}
+	try{if(onCasePayroll(per(c.lead)))ch*=V142.pay;}catch(e){}return clamp(ch,.02,.95);}
+function plan142(c,day){const E=elig142(c).filter(id=>ACT142[id].cost<=(c.f142||0));if(!E.length){c.n142=null;return null;}const T=c.tried142||{},lo=Math.min(...E.map(id=>T[id]||0)),P=E.filter(id=>(T[id]||0)===lo),id=P[Math.floor(frac(G.seed,"pl142",c.id,day)*P.length)],L=per(c.lead),tr=TRAIT142[trait142(L)];
+	const due=day+Math.max(2,Math.round(V142.every[clamp(c.stage,0,4)]*tr.every*(.8+.4*frac(G.seed,"due142",c.id,day))));c.n142={a:id,d0:day,due,kn:srcs142(c)?1:0,ans:0,m:1};
+	if(c.n142.kn&&c.stage>=1)alert({ic:ACT142[id].ic,cat:"law",title:`${c.title}: ${ACT142[id].n.toLowerCase()}`,lines:[`${L?L.name:"The lead"} plans it for ${fmtDate(due,1)} — ${due-day} days from now. Finances › Cases: answer it before it lands.`]});return c.n142;}
+function land142(c,day){const N=c.n142,A=N&&ACT142[N.a];c.n142=null;if(!A)return;if((c.f142||0)<A.cost){c.np142=day+3;return;}spend142(c,A.cost);(c.tried142=c.tried142||{})[N.a]=(c.tried142[N.a]||0)+1;(c.ever142=c.ever142||{})[N.a]=1;
+	const kn=N.kn||srcs142(c)?1:0,tr=TRAIT142[trait142(per(c.lead))],ok=frac(G.seed,"land142",c.id,N.a,day)<ch142(c,N);let t="";
+	if(ok){if(A.gives==="wit"){addWitnesses(c,1,"scene",c.dist);t=A.hit;}else if(A.gives==="ins"){const n=turnWho142(c);if(n){addRat(c,{crew:n,how:"The detectives held something over them — and they sat down to talk."});t=n+" "+A.hit;}}
+		else{t=typeof A.hit==="function"?A.hit(c):A.hit;c.ev.push({id:"e"+(++C17().seq),txt:t,w:A.w,known:kn,d:day,st:"open",pk:A.pk,a142:N.a,cw:tr.toss?1:0});}
+		if(t)c.att=clamp(c.att+2,0,100);}
+	let back=0;if(N.ans&&ANS142[N.a].risk&&frac(G.seed,"back142",c.id,N.a,day)<V142.back){back=1;c.ev.push({id:"e"+(++C17().seq),txt:"Somebody got there before the police did — and it was noticed.",w:V142.backW,known:1,d:day,st:"open",pk:"wit"});c.att=clamp(c.att+3,0,100);}
+	(c.done142=c.done142||[]).unshift({d:day,a:N.a,ok:ok&&t?1:0,kn,ans:N.ans?1:0,back});if(c.done142.length>8)c.done142.length=8;
+	if(kn){clog17(c,`${A.n}: ${ok&&t?t:"nothing came of it."}${back?" Our answer was noticed.":""}`);if(c.stage>=1&&(ok&&t||N.ans))alert({ic:A.ic,imp:ok&&t?1:0,cat:"law",title:`${c.title}: ${A.n.toLowerCase()} — ${ok&&t?"they found something":"nothing came of it"}`,lines:[ok&&t?t+" The file grows.":"The move cost the file "+money(A.cost)+" and brought nothing."+(N.ans?" Our answer held.":""),back?"But somebody noticed that we were there first: that is in the file now.":""].filter(Boolean)});}}
+function answer142(cid){const c=caseOf(cid),N=c&&c.n142,A=N&&ANS142[N.a];if(!c||!N||!A)return;if(N.ans){toast("Already answered.");return;}if(!(N.kn||srcs142(c))){toast("We do not know what they plan. Find out first.");return;}
+	const why=A.need?A.need(c):"";if(why){toast("Not yet: needs "+why+".");return;}if(!pay17(A.cost))return;N.ans=1;N.kn=1;N.m=A.m(c);try{if(A.fx)A.fx(c);}catch(e){}clog17(c,`Our answer to ${ACT142[N.a].n.toLowerCase()}: ${A.n.toLowerCase()}.`);toast(`${A.ic} ${A.n}: their chance is down to ${Math.round(ch142(c,N)*100)} in 100.`);renderAll();}
+function find142(cid){const c=caseOf(cid),N=c&&c.n142;if(!c||!N)return;if(N.kn||srcs142(c)){toast("We know it already.");return;}if(!pay17(V142.cost.find))return;N.kn=1;clog17(c,"Asked around: we know their next move.");toast(`🗣️ ${ACT142[N.a].n} — on ${fmtDate(N.due,1)}.`);renderAll();}
+function tick142(day){law142(day);openCases().forEach(c=>{if(!on142(c))return;
+	if(c.f142==null)fund142(c,1);else if(dateOf(day).d===1)fund142(c,0);else if(c.stage>(c.fs142||0)){const g=grant142(c);c.f142+=Math.max(0,g-(c.fg142||0));c.fg142=g;c.fs142=c.stage;}
+	if(c.stall>G.t)return;const N=c.n142;if(N){if(day>=N.due)land142(c,day);}else if(!(c.np142>day)){if(!plan142(c,day))c.np142=day+3;}});}
+{const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);try{if(!MAPWIN)tick142(day);}catch(e){console.warn("v142 tick",e);}return r;};}
+{const _cr=caseRows;caseRows=function(c){const rows=_cr.apply(this,arguments);try{if(on142(c)){const tr=TRAIT142[trait142(per(c.lead))],k="Nothing new: the file gathers dust";if(rows[k]&&tr.dust!==1)rows[k]*=tr.dust;
+		if(c.f142!=null&&c.f142<Math.min(...Object.values(ACT142).map(A=>A.cost))&&!(c.stall>G.t))rows["No money left on the file this month"]=-V142.broke;}}catch(e){}return rows;};}
+{const _bc=bribeChance17;bribeChance17=function(p){let ch=_bc.apply(this,arguments);try{if(p&&(p.role==="lead"||p.role==="inv")){const tr=TRAIT142[trait142(p)];ch=tr.take<=-1?.05:clamp(ch+tr.take,.05,.95);}}catch(e){}return ch;};}
+{const _bp=bribeCost17;bribeCost17=function(p){let n=_bp.apply(this,arguments);try{if(p&&(p.role==="lead"||p.role==="inv"))n=Math.round(n*TRAIT142[trait142(p)].price/500)*500;}catch(e){}return n;};}
+{const _sc=suppCh42;suppCh42=function(c){let v=_sc.apply(this,arguments);try{if(v){const E=c.ev.filter(e=>e.st==="open"&&e.known).sort((a,b)=>b.w-a.w)[0];if(E&&E.cw)v=clamp(v+V142.toss,5,95);}}catch(e){}return v;};}
+
+/* ---------- 4. every kind on the trail ---------- */
+const EV142={drug:"drug",robbery:"rob",violent:"viol",money:"money"};
+Object.assign(LK140,{drug:["What it is","Whose it is","Who stands behind it"],rob:["What was taken","Who did it","Who sent them"],viol:["What happened","Who did it","Why it was done"],money:["Which money","Whose company","Where it comes from"]});
+function known142(kind,dist,c){return openCases().some(x=>x!==c&&x.kind===kind&&x.dist===dist&&!(x.tr140&&!x.tr140.us));}
+{const _ca=case17Add;case17Add=function(kind,txt,w,dist,opt){const day=Math.floor(G.t),ev=EV142[kind],odd=typeof w==="string"&&dist==null,d0=odd?txt:(dist||"sla");let c0=null,T0=null,ids=null;
+	if(ev&&!TR140.on){c0=openCases().find(x=>x.kind===kind&&x.dist===d0&&x.tr140&&x.tr140.act&&!x.tr140.us&&x.stage<=3&&day-x.open<120)||null;if(c0){T0=c0.tr140;T0.us=-1;}}
+	try{if(!TR140.on)ids=new Set(C17().cases.map(x=>x.id));}catch(e){}
+	let c;try{c=_ca.apply(this,arguments);}finally{if(T0)T0.us=0;}
+	try{if(c&&ev&&!TR140.on){const o=opt&&typeof opt==="object"?opt:{};
+		if(c===c0){T0.more=Math.min(V142.moreMax,(T0.more||0)+1);T0.last=day;}
+		else if(!ids.has(c.id)&&!c.tr140&&!known142(kind,c.dist,c)){const arr=(o.arrested&&o.arrested[0])||"",n=arr||((c.ppl.map(per).find(p=>p&&p.crew)||{}).crew||""),S=n?seat140(n):{},ob=c.o42?own42(c.o42):null;
+			const ind=kind==="money"||(ob?["front","hq"].includes(ob.k):!!(KEN140[S.kind]||{}).legal)?1:0;
+			c.tr140={ev,act:1,n,kd:S.kind||"",by:"",bid:ob?ob.id:"",org:"",of:"",ind,arr:arr?1:0,d0:day,last:day,i:0,who:arr?0:rnd138(rng(G.seed+"|tr142|"+c.id),V140.link.who),L:[{d:0,t:""},{d:0,t:""},{d:0,t:""}],us:0,own:1,more:0};
+			log140(`📁 ${c.title}: a file is open. It does not point at us yet.`);alert({ic:"📁",cat:"law",title:"A file is open: "+c.title,lines:[`The police ask ${LK140[ev].map(x=>x.toLowerCase()).join(", ")}. It does not point at us yet${ind?"; the papers lead to a holding first":""}. Finances › Cases has the trail.`]});}
+		}
+		/* a new act of ours in a file that knows us: new places to look */
+		if(c&&ids&&ids.has(c.id)&&on142(c)&&!(opt&&opt.src42==="wire")){const T=c.tried142;if(T)Object.keys(T).forEach(k=>{if(T[k]>0)T[k]--;});}}catch(e){console.warn("v142 trail",e);}
+	return c;};}
+{const _lc=linkCh140;linkCh140=function(c){const T=c&&c.tr140;if(!T||!T.act)return _lc.apply(this,arguments);if(T.us)return 0;if(T.i===0)return 1;if(c.stall>G.t)return 0;const L=V140.link,K=KEN140[T.kd]||{};let p;
+	if(T.i===1)p=T.arr?L.paper:T.bid?(T.ind?L.paper:L.street):T.ev==="money"||K.legal?L.paper:L.street;
+	else{const wit=Math.min(L.witMax,c.ppl.map(per).filter(x=>x&&(x.role==="witness"||x.role==="rat")&&x.st==="free").length),ob=T.bid?gBld87(T.bid):null,ev=c.ev.filter(e=>e.st==="open"&&e.known).reduce((s,e)=>s+e.w,0);
+		p=L.why+L.wit*wit+(ob&&!["front","hq"].includes(ob.k)?L.dirty:0)+L.heat*((G.heat||{})[c.dist]||0)+L.ev*ev+V142.more*(T.more||0);if(T.ind)p*=L.ind;}
+	try{if(onCasePayroll(per(c.lead)))p*=L.pay;}catch(e){}try{if(lawOn142(c))p*=L.law;}catch(e){}return clamp(p,0,.95);};}
+{const _lt=linkTxt140;linkTxt140=function(c,i){const T=c&&c.tr140;if(!T||!T.act)return _lt.apply(this,arguments);const K=KEN140[T.kd]||{},ob=T.bid?gBld87(T.bid):null,S=T.n?seat140(T.n):{},H=hold140(ob?ob.spec||(ob.home?"piz":""):S.spec),hn=H?H.n:"a company of ours",dn=dn16(c.dist);
+	if(i===0)return T.ev==="drug"?(ob?`Product in ${gName87(T.bid)}, ${dn}.`:T.n?`${T.n} was carrying product in ${dn}.`:`Product on the street in ${dn}.`):T.ev==="rob"?`A robbery in ${dn}: what was taken, and how.`:T.ev==="money"?`Money in ${dn} that does not match the books.`:`A violent crime in ${dn}: the scene is worked.`;
+	if(i===1)return T.n?`${T.n}${K.l?", a "+K.l.split(" (")[0]:""} — ${K.legal?"on the books of "+hn:"the street says he runs with Bone 17"}.`:ob?(T.ind?`On paper it belongs to ${hn}.`:"A rented door under a straw name — the street says Bone 17."):T.ev==="money"?`The account belongs to ${hn}.`:"The street says they were men of Bone 17.";
+	return T.ev==="money"?`The money behind ${hn} comes from the street.`:T.ev==="drug"?(T.ind?`The shop is a front: what stands behind ${hn} sells the product.`:"The house answers to Bone 17 — and Bone 17 answers upward."):T.ind?`The reason was not the shop: it was what stands behind ${hn}.`:"The order came from inside Bone 17.";};}
+
+/* ---------- the file page ---------- */
+function strip142(c){if(!on142(c))return "";const day=Math.floor(G.t),H=held142(c),K=kinds142(c),M=miss142(c),L=per(c.lead),tk=trait142(L),TR=TRAIT142[tk],kt=L&&knowT142(L,c),N=c.n142,A=N&&ACT142[N.a],sn=N&&(N.kn||srcs142(c)),X=N&&ANS142[N.a];
+	const chip=k=>{const x=K[k],bk=H.backed.includes(k);return `<span class="pk142 ${x?(bk?"on":"half"):""}" data-tip="${esc(x?(bk?"They hold this: "+x.n+" piece"+(x.n>1?"s":"")+".":"They hold it, but an insider's word counts only when something that is not a person backs it."):"They do not hold this kind.")}">${PK142[k][0]} ${esc(PK142[k][1])}${x?" ×"+x.n:""}</span>`;};
+	let h=`<div class="st142"><div class="pf142p"><h4>⚖️ THE PROOF</h4> ${ii(HOW142)} ${Object.keys(PK142).map(chip).join("")} <button class="ic82" data-ways142="1">📋 HOW A FILE CLIMBS</button></div>`;
+	h+=`<p class="pf142n ${M.length?"lock":"ok"}">${c.stage>=4?"🏛️ The file stands at the last step: at 100 it goes to court.":M.length?`🔒 To become <em>${esc(CST[c.stage+1][0].toLowerCase())}</em> they still need: ${M.map(esc).join("; ")}. The paperwork stops at ${V142.cap}.`:`✔ They hold what <em>${esc(CST[c.stage+1][0].toLowerCase())}</em> needs: the file climbs as fast as the paperwork goes.`}</p>`;
+	const tried=(c.done142||[]).slice(0,4).map(d=>{const a=ACT142[d.a];return `<div><span>${fmtDate(d.d,1)} · ${d.kn?a.ic+" "+esc(a.n):"❔ a move we did not see"}${d.ans?" · answered":""}</span><b class="${d.ok?"bad":"good"}">${d.kn?(d.ok?"found something":"nothing"):"?"}</b></div>`;}).join("");
+	h+=`<div class="dt142"><div class="card"><h4>🕵️ ${esc(L?L.name:"Nobody yet")}</h4>
+		<p>${kt?`${TR.ic} <b>${esc(TR.l[0].toUpperCase()+TR.l.slice(1))}.</b> ${esc(TR.say)}`:`❔ <b>We do not know this one yet.</b> Scout the lead (the card below) or get somebody inside the file to learn what kind of detective this is.`}</p>
+		<p>💰 Money on the file: <b>${money(c.f142||0)}</b> of ${money(c.fg142||grant142(c))} this month ${ii("Every move, raid and wiretap is paid from the file. A new budget comes on the 1st; half of what is left carries over. [PROPOSED]")}</p></div>
+	<div class="card"><h4>⏳ The next move</h4>${c.stall>G.t?`<p>The lead is paid off: nothing moves until ${fmtDate(c.stall,1)}.</p>`:!N?`<p>${(c.f142||0)<1000?"The file has no money left: it waits for the 1st.":"Nothing is planned. They have tried what they can pay for; a new act of ours gives them new places to look."}</p>`:
+		sn?`<p>${A.ic} <b>${esc(A.n)}</b> on <b>${fmtDate(N.due,1)}</b> — in ${Math.max(0,N.due-day)} day${N.due-day===1?"":"s"}. It costs the file ${money(A.cost)}; chance <b>${Math.round(ch142(c,N)*100)} in 100</b>${A.pk||A.gives?" to add "+esc(PK142[A.pk||A.gives][1]):""}.</p>
+			${N.ans?`<p>${X.ic} <b>Answered:</b> ${esc(X.n.toLowerCase())}.</p>`:`<p><button class="buy ${X.need&&X.need(c)?"r":"g"}" data-an142="${c.id}">${X.ic} ${esc(X.n.toUpperCase())} · ${money(X.cost)}</button> ${ii(X.say+" Their chance falls to "+Math.round(ch142(c,{a:N.a,ans:1,m:X.m(c)})*100)+" in 100."+(X.need&&X.need(c)?" Needs "+X.need(c)+".":"")+(X.risk?" 8 in 100 it is noticed.":""))}</p>`}`:
+		`<p>❔ <b>Something is planned for ${fmtDate(N.due,1)}</b> — in ${Math.max(0,N.due-day)} day${N.due-day===1?"":"s"}. We have nobody near this file who tells us what.</p><p><button class="buy g" data-fo142="${c.id}">🗣️ FIND OUT · ${money(V142.cost.find)}</button></p>`}</div>
+	<div class="card"><h4>📋 What they tried</h4>${tried?`<div class="cdr14">${tried}</div>`:"<p>Nothing yet.</p>"}</div></div></div>`;
+	return h;}
+{const _cd=caseDetail17;caseDetail17=function(c){let h=_cd.apply(this,arguments);try{const s=strip142(c);if(s){let i=h.indexOf(`<div class="cs42">`);if(i<0)i=h.indexOf(`<div class="grid" style="margin:10px 0">`);h=i>=0?h.slice(0,i)+s+h.slice(i):h+s;}}catch(e){console.warn("v142 strip",e);}return h;};}
+function ways142(){const S=[["🚓 Patrol report","A complaint"],["🕵️ A detective","One lead: a witness, an informant or a piece of evidence"],["👮 A task force","Two kinds of proof, one of them not a person's word"],["⚖️ A grand jury","Three kinds: one physical or paper, and a voice (a witness, a backed insider or the wire)"],["🏛️ RICO","Three kinds, proof of the organisation (an insider, the wire or paper) and a second act"]];
+	const steps=S.map((s,i)=>[`<b>${s[0]}</b>`,esc(s[1]),money(V142.fund[i]),"every "+V142.every[i]+" days"]);
+	const moves=Object.keys(ACT142).map(id=>{const A=ACT142[id],X=ANS142[id];return [`${A.ic} <b>${esc(A.n)}</b>`,esc(CST[A.st][0]),money(A.cost),Math.round(A.ch*100)+" in 100",`${PK142[A.pk||A.gives][0]} ${esc(PK142[A.pk||A.gives][1])}`,`${X.ic} ${esc(X.n)} · ${money(X.cost)}`];});
+	moves.push(["🚨 <b>A raid</b>",esc(CST[1][0]),money(V142.cost.raid),"—","needs a warrant: two kinds of proof","🛡️ Cover (Raids & Taps)"],["🎧 <b>A wiretap</b>",esc(CST[2][0]),money(V142.cost.wire),"—","only after "+V142.tapNeed+" ordinary ways were tried; runs "+V142.tapDays+" days","🧹 Sweep (Raids & Taps)"]);
+	pop62("ways142",{ic:"⚖️",kick:"ONE WITNESS IS NOT A CASE",title:"How a file climbs",w:1500,cls:"mv138p who140",right:`<span class="ii" data-tip="${esc(HOW142)}">i</span>`,
+		body:`<div class="who140b">${T(["Step","What they need to get there","Money a month","A move"],steps)}<h4 class="h142">The detective's moves — and our answer</h4>${T(["Move","From","Costs the file","Chance","Adds","Our answer"],moves)}</div>`,foot:`<button class="btn62" id="alClose">Close</button>`});}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-ways142],[data-an142],[data-fo142]");if(!t)return;if(t.dataset.ways142)ways142();else if(t.dataset.an142)answer142(t.dataset.an142);else if(t.dataset.fo142)find142(t.dataset.fo142);});
+DEAL72.push(["[data-an142]",b=>{if(b.classList.contains("r"))return null;const c=caseOf(b.dataset.an142),N=c&&c.n142,X=N&&ANS142[N.a];if(!X||N.ans)return null;
+	return {ic:X.ic,kick:"ANSWER THEIR MOVE",title:X.n,who:c.title,lines:[[ACT142[N.a].n,X.cost]],pay:X.cost,tiles:[["Their chance","from "+Math.round(ch142(c,N)*100)+" to "+Math.round(ch142(c,{a:N.a,ans:1,m:X.m(c)})*100)+" in 100"],["It lands",fmtDate(N.due,1)],["Can be noticed",X.risk?"8 in 100":"no"]],ok:"DO IT"};}],
+	["[data-fo142]",b=>{const c=caseOf(b.dataset.fo142);if(!c||!c.n142)return null;return {ic:"🗣️",kick:"ASK AROUND",title:"What do they plan?",who:c.title,lines:[["A word from somebody who knows",V142.cost.find]],pay:V142.cost.find,tiles:[["It lands",fmtDate(c.n142.due,1)],["Then","we may answer it"],["Cheaper","a badge in the district"]],ok:"FIND OUT"};}]);
+try{TUTOR["fin|Cases"]=(TUTOR["fin|Cases"]||"")+" "+HOW142;}catch(e){}
+/* ===================== end v142 ===================== */
 
 boot();</script>
 <style id="lc-universal-theme">
@@ -42696,6 +42880,17 @@ p.ey139{font:15px/1.45 Georgia,serif;color:#f3e3b5;margin:10px 0 0}
 /* v141: the patrols line on Street War */
 p.ey139.pt141{margin:6px 0 10px}
 /* end v141 css */
+/* v142: the proof, the money on a file, the detective's moves */
+.pf142p{margin:8px 0 4px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.pk142{display:inline-block;padding:2px 9px;border:1px solid var(--line);border-radius:10px;color:var(--ink2);opacity:.7;white-space:nowrap}
+.pk142.on{opacity:1;border-color:var(--red);color:var(--ink);background:#3a1512}
+.pk142.half{opacity:1;border-style:dashed;border-color:var(--gold);color:var(--ink)}
+.pf142n{margin:2px 0 8px}.pf142n em{font-style:normal;font-weight:bold}.pf142n.lock{color:var(--gold2)}.pf142n.ok{color:#e58a7c}
+.dt142{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}
+.pf142p h4{margin:0;font-size:17px;letter-spacing:1px;color:var(--gold2)}.dt142 .card h4{margin:0 0 6px;font-size:17px;color:var(--gold2);font-weight:normal}.dt142 .card p{margin:6px 0}
+.pki142{cursor:help}
+.who140b h4.h142{margin:14px 0 6px;font-family:var(--display);letter-spacing:1px;color:var(--gold2);font-weight:normal}
+/* end v142 css */
 
 
 </style>

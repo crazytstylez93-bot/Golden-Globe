@@ -28,7 +28,7 @@ r=await p.evaluate(()=>{G.known=G.known||{};const P=W.people[3];G.known[P.id]=1;
 	prof24(P.name);const m=$("#modal");return {n:P.name,items:lev42(P.name).length,box:/WHAT YOU HAVE ON THEM/.test(m.textContent),chips:m.querySelectorAll(".lc42").length};});
 console.log(JSON.stringify(r));ok(r.items>0&&r.box&&r.chips>0,"dig for dirt: the finding shows in the profile");await p.waitForTimeout(400);await p.screenshot({path:'shots/v42_profile.png'});await p.evaluate(()=>$("#modal").classList.remove("on"));
 /* 3. cases: a source, suspects with links, finding links */
-r=await p.evaluate(()=>{const o=(G.own||[]).find(x=>x.k==="trap")||G.own[0];const c=case17Add("drug","An undercover buy at the corner.",10,o.dist,{o42:o.id});addWitnesses(c,2,"deal",o.dist);c.stage=1;c.team=["Tony Russo","Sal Greco"];c.sus42=null;const S=sus42(c);
+r=await p.evaluate(()=>{const o=(G.own||[]).find(x=>x.k==="trap")||G.own[0];const c=case17Add("drug","An undercover buy at the corner.",10,o.dist,{o42:o.id});delete c.tr140;/* v142: a file of our own act starts on the trail; this one already knows us */addWitnesses(c,2,"deal",o.dist);c.stage=1;c.team=["Tony Russo","Sal Greco"];c.sus42=null;const S=sus42(c);
 	const links=S.reduce((s,x)=>s+x.lk.length,0),kn0=S.reduce((s,x)=>s+x.lk.filter(y=>lkKnown42(c,y)).length,0);findLinks42(c.id);findLinks42(c.id);const kn1=sus42(c).reduce((s,x)=>s+x.lk.filter(y=>lkKnown42(c,y)).length,0);
 	return {id:c.id,src:c.src42,o:c.o42,sus:S.map(x=>x.n),links,kn0,kn1};});
 console.log(JSON.stringify(r));ok(r.src==="ucbuy"&&r.o,"a case knows how it was built (an undercover buy) and which building");ok(r.sus.length>=1&&r.links>=2,"suspects with links ("+r.sus.join(", ")+")");ok(r.kn1>r.kn0,"finding links reveals them ("+r.kn0+" → "+r.kn1+")");
@@ -66,17 +66,17 @@ console.log(JSON.stringify(r));ok(r.skip||r.fr,"a man who confesses takes a susp
 r=await p.evaluate(cid=>{const c=caseOf(cid);c.stage=4;c.prog=100;c.ev.forEach(e=>e.st="gone");c.ppl.map(per).forEach(p=>{if(p.role!=="lead")p.st="scared";});$("#modal").classList.remove("on");rico17(c);return {stage:c.stage,why:/Not enough evidence/.test(C17().log.filter(x=>x.c===cid).map(x=>x.x).join("|")),pop:$("#modal").classList.contains("on")};},CID);
 console.log(JSON.stringify(r));ok(r.stage===1&&r.why,"court: not enough evidence → dismissed");await p.evaluate(()=>$("#modal").classList.remove("on"));
 /* 8. proven buildings frozen; seized after a conviction; buy back */
-r=await p.evaluate(()=>{const o=(G.own||[]).find(x=>x.k==="front")||G.own[0];const c=case17Add("money","Deposits just under $10,000.",10,o.dist,{o42:o.id,src42:"struct"});case17Add("money","More deposits.",10,o.dist,{o42:o.id});c.stage=3;
+r=await p.evaluate(()=>{const o=(G.own||[]).find(x=>x.k==="front")||G.own[0];const c=case17Add("money","Deposits just under $10,000.",10,o.dist,{o42:o.id,src42:"struct"});case17Add("money","More deposits.",10,o.dist,{o42:o.id});delete c.tr140;c.stage=3;
 	const fz=frozen42(o);c.rc42=proven42(c);c.ricoOpen=0;c.stage=2;seizeFollow42();$("#modal").classList.remove("on");const sz=frozen42(o);buyBack42(o.id);return {fz,sz,after:frozen42(o),pr:c.rc42===undefined};});
 console.log(JSON.stringify(r));ok(r.fz==="frozen"&&r.sz==="seized"&&!r.after,"only proven buildings: frozen at the grand jury, seized on conviction, bought back");
 /* 9. raids: heads-up, covers, the raid */
 r=await p.evaluate(()=>{const o=(G.own||[]).find(x=>x.k==="trap");const law=W2.bribes.find(b=>b.cat==="law"&&b.scope==="d:"+o.dist)||W2.bribes.find(b=>b.cat==="law"&&b.scope==="c:Los Angeles");G.payroll=G.payroll||{};G.payroll[law.id]=Math.floor(G.t);
-	const c=case17Add("drug","Neighbours' complaints.",8,o.dist,{o42:o.id,src42:"nbr"});c.stage=2;c.rd42=-999;let t=0;while(!G.v42.raid.some(x=>x.o===o.id&&x.st==="set")&&t<400){raidPlan42(Math.floor(G.t)+t);t++;}
+	const c=case17Add("drug","Neighbours' complaints.",8,o.dist,{o42:o.id,src42:"nbr"});delete c.tr140;c.ev.push({id:"x142",txt:"Camera footage from the block.",w:8,known:1,d:0,st:"open"});c.f142=50000;/* v142: a raid needs a warrant (two kinds of proof) and money on the file */c.stage=2;c.rd42=-999;let t=0;while(!G.v42.raid.some(x=>x.o===o.id&&x.st==="set")&&t<400){raidPlan42(Math.floor(G.t)+t);t++;}
 	const R=G.v42.raid.find(x=>x.o===o.id&&x.st==="set");$("#modal").classList.remove("on");coverPop42(R.id);const m=$("#modal");const o2={hu:R.hu,opts:m.querySelectorAll(".cv42 .cc41").length};
 	R.day=Math.floor(G.t)+5;const L=covL42(o.k).filter(x=>x.d<=4).slice(0,3);L.forEach(x=>cover42(R.id,x.id));o2.cov=R.cov.length;$("#modal").classList.remove("on");R.day=Math.floor(G.t);raidDaily42(Math.floor(G.t));$("#modal").classList.remove("on");o2.done=R.st;return o2;});
 console.log(JSON.stringify(r));ok(r.hu===1&&r.opts>=8&&r.cov===3&&r.done==="done","a raid: heads-up, the cover popup, three covers, the raid runs");
 /* 10. taps, sweep, anti-bug */
-r=await p.evaluate(()=>{const c=openCases().find(x=>x.kind==="drug");c.stage=2;const t0=G.v42.tap.length;let d=0;while(G.v42.tap.length===t0&&d<800){tapDaily42(Math.floor(G.t)+d);d++;}const T=G.v42.tap[0];T.kn=1;abBuy42("trap");abBuy42("trap");
+r=await p.evaluate(()=>{const c=openCases().find(x=>x.kind==="drug");c.stage=2;openCases().forEach(x=>{if(x.kind==="drug"){x.ever142={a:1,b:1,c:1};x.f142=1e6;}});/* v142: a wiretap comes after three ordinary ways and is paid from the file */const t0=G.v42.tap.length;let d=0;while(G.v42.tap.length===t0&&d<800){tapDaily42(Math.floor(G.t)+d);d++;}const T=G.v42.tap[0];T.kn=1;abBuy42("trap");abBuy42("trap");
 	const tc=caseOf(T.c);tc.stall=0;const row=Object.keys(caseRows(tc)).some(k=>/wiretap|phones/.test(k));let s=0;while(T.st==="on"&&s<8){G.t+=1;sweep42(T.id);s++;}return {placed:G.v42.tap.length>t0,row,ab:abOf42("trap"),off:T.st};});
 console.log(JSON.stringify(r));ok(r.placed&&r.row&&r.ab===2&&r.off==="off","wiretap: placed, grows the file, anti-bug upgrades, a sweep pulls it");
 /* 11. rats: closeness and who told them; grill */
@@ -85,7 +85,7 @@ console.log(JSON.stringify(r));ok(r.n>0&&r.ch&&r.ch.length>=2&&r.done,"rats: how
 r=await p.evaluate(()=>{G.ui.sec26["fin|Cases"]="Rats";renderPage("fin");const a=/Who could talk next/.test($("#v-fin").innerText);G.ui.sec26["fin|Cases"]="Raids & Taps";renderPage("fin");const b=/Anti-bug/.test($("#v-fin").innerText);G.ui.sec26["fin|Cases"]="Evidence Board";renderPage("fin");const c=!!$("#v-fin .cs42");return {a,b,c,w:document.documentElement.scrollWidth};});
 console.log(JSON.stringify(r));ok(r.a&&r.b&&r.c&&r.w<=2560,"pages: Evidence Board, Rats, Raids & Taps");await p.screenshot({path:'shots/v42_raids.png'});
 /* 12. merge */
-r=await p.evaluate(()=>{const o=(G.own||[]).find(x=>x.k==="trap");const a=case17Add("drug","x",8,o.dist,{o42:o.id});const b2=case17Add("violent","y",8,o.dist,{});a.stage=1;b2.stage=1;a.sus42=[{n:"Tony X",why:"",fr:"",lk:[]}];b2.sus42=[{n:"Tony X",why:"",fr:"",lk:[]}];a.lk42={};b2.lk42={};
+r=await p.evaluate(()=>{const o=(G.own||[]).find(x=>x.k==="trap");const a=case17Add("drug","x",8,o.dist,{o42:o.id});const b2=case17Add("violent","y",8,o.dist,{});delete a.tr140;delete b2.tr140;a.stage=1;b2.stage=1;a.sus42=[{n:"Tony X",why:"",fr:"",lk:[]}];b2.sus42=[{n:"Tony X",why:"",fr:"",lk:[]}];a.lk42={};b2.lk42={};
 	const pc=merge42(a,b2);let d=0;while(!a.closed&&!b2.closed&&d<200){mergeMonthly42(Math.floor(G.t)+d);d++;}$("#modal").classList.remove("on");return {pc,merged:!!(a.closed||b2.closed)};});
 console.log(JSON.stringify(r));ok(r.pc>0&&r.merged,"cases with a shared suspect merge ("+r.pc+"%)");
 /* 13. map seals and the map window */

@@ -1468,3 +1468,13 @@ Nobody hits us for being there. **A gang answers what we take from it** — our 
 **Security against being known.** A whole apartment block is the strongest street house: many guards, a deep stash, and the police think three times — but everybody knows whose it is, and it heats its district.
 
 **Holding a district changes who walks it.** Under 60 % of a district nothing changes. From 60 % the police patrol it. From 80 % our own cars do: the police stay away, small gangs send words only, and what still comes is war — the gang of the district fights harder for it, a gang from outside pays for trying.
+
+### Proof, money and the detective (v142)
+
+**A file is built, not filled.** The police do not win by weight. Each step asks for kinds of proof that differ: a lead for a detective, something that is not a person for a task force, the act and a voice for a grand jury, the organisation and a second act for RICO. An insider's word alone is worth nothing. So the player can cut a file by taking away a kind — the only camera, the only paper — and one witness never puts anybody in jail.
+
+**The police have to go and look, and looking costs.** A file has money by its step; the lead spends it on moves with a date. We may see the move coming (a source near the file) and answer it once. A small file can do little; a file at RICO moves every five days with a deep purse. Draining a budget — making them pay for moves that find nothing — is a way to win.
+
+**The lead is somebody.** Stubborn, lazy, greedy, a cowboy or clean: it changes how often the file moves, what a bribe costs and whether a lawyer can throw the findings out.
+
+**Nothing of ours is known from the first day.** Every kind of file asks three things before it opens towards us, unless the police already hold a file of that kind in that district.
