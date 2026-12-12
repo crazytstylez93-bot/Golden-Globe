@@ -2321,3 +2321,16 @@ Four games of the scripted player on the Path (`PLAYER=path`), the same player o
 **Checks:** `v140.js` 28 passed at 1440 and 1294; `v139.js` 59, `v138.js` 56; groups `jobs` and `money`; `v46`, `v46b`, `v117`, `v64`, `smoke`; `dup.js` 0 (twice), `reach.js` the three known names. Not run: the whole battery, the playtester.
 
 **Numbers [PROPOSED]** (`V140`): all of the above.
+
+### Session 81, part 2 — v141: the block, and the patrols of a district we hold
+
+**The owner:** "i was talking about buying a trap house like an apartment block to get a high security possibility with more heat but less chance to get raided by cops or gangs. And also from now on from 60-80 we have cops patrolling and from 80-100 we have gang cars patrolling and raids by cops are very low because they are scared. But hits by gangs are higher (but only if we are at war with them in that district, other gangs from out that district might try if we are in war with them but that's crazy dangerous for them)". Asked which scale and which building, he chose: **our control of the district** (the Bone 17 % on the map) and **a whole block to buy**.
+
+**Built (v141):**
+- **The block** — a new trap house, `tblk` "Apartment block (the whole block)", in low to upper-middle areas ($650,000–$3.8M by the area; rented like every Bone 17 house). Room for 4 more guards (6 against a flat's 4 at the same size), 200 kg hidden, 12 kg a week of space. Everybody knows it: found 1.6 times sooner, heat +0.25 a day in its district up to 70 (shown in HEAT THIS HOUSE MAKES). The police raid it ×0.35; its guards stop a strike.
+- **The patrols** by our share of a district: under 60 % nothing changes. **60–80 %: the police patrol** — heat +0.3 a day up to 60, raids ×1.15, we see a move a little sooner (+10). **80–100 %: our own cars patrol** — police raids ×0.25, we see nearly every scout and move (+30), a gang that is not at war with us sends its word and nothing more. A gang at war that stands in the district hits harder (+15 in 100 on a push or a hit); a gang at war from outside takes a crazy risk (−30 in 100), and when it fails our cars catch it on the way out: it falls back a step, Fear +2.
+- Street War shows the line "🚓 Police patrols: … · 🚗 Our cars patrol: …" with its ⓘ.
+
+**Checks:** `v141.js` 14 passed at both heights; group `jobs`; `v35`, `v104`, `v37`, `v45`, `v87`, `v86`, `v39`, `v122`, `smoke`; `dup.js` 0 (twice), `reach.js` the three known names. Not run: the whole battery, the playtester, `lag97`.
+
+**Numbers [PROPOSED]** (`V141`): all of the above. **Not built:** the patrols are not drawn on the map; cartels ignore the patrols (only gangs are held back).

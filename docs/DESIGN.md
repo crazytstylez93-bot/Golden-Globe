@@ -1462,3 +1462,9 @@ Nobody hits us for being there. **A gang answers what we take from it** — our 
 **A file must find us.** A file that begins with something done to us, or with a killing, asks three things in turn — who he was, where he worked, why — and opens towards us only when the reason is found. Until then it does not climb. A man of the street leads straight to us; a name on paper leads to the holding first and gives a weaker file. The answers are the ones the case screens already have: the witnesses, the lead investigator, a lawyer, paying off the lead. A link not found in 45 days closes the file.
 
 **Still from day one:** drug, robbery, money and violent files that come from our own acts.
+
+### The block and the patrols (v141)
+
+**Security against being known.** A whole apartment block is the strongest street house: many guards, a deep stash, and the police think three times — but everybody knows whose it is, and it heats its district.
+
+**Holding a district changes who walks it.** Under 60 % of a district nothing changes. From 60 % the police patrol it. From 80 % our own cars do: the police stay away, small gangs send words only, and what still comes is war — the gang of the district fights harder for it, a gang from outside pays for trying.

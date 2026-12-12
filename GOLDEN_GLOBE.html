@@ -38577,6 +38577,38 @@ function who140(){const tk=k=>{const K=KEN140[k];return K.out||k==="kin"||k==="s
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-who140]");if(b)who140();});
 try{TUTOR["fin|Cases"]=(TUTOR["fin|Cases"]||"")+" "+HOW140;}catch(e){}
 /* ===================== end v140 ===================== */
+/* ===================== v141: the block, and the patrols of a district we hold ===================== */
+/* The owner (Session 81): a trap house can be a whole apartment block — room for a high security, more heat, and far fewer raids by police and
+   gangs. And by our control of a district: from 60 % the police patrol it; from 80 % our own cars patrol it, the police hardly raid (they are
+   scared), and only a gang we are at war with still comes — one that stands in the district hits harder, one from outside takes a crazy risk.
+   All numbers [PROPOSED]. */
+const V141={blk:{price:[null,[650000,1000000,"Worn apartment block"],[1200000,1900000,"Mid-rise apartment block"],[2400000,3800000,"Modern apartment block"],null,null],hold:200,room:4,cap:12,heat:.25,heatMax:70,form:{room:4,known:1.6,cop:.35,n:"a whole apartment block"}},
+	band:[60,80],b1:{heat:.3,heatMax:60,cop:1.15,see:.1},b2:{cop:.25,copMin:.05,see:.3,war:.15,out:-.3,lose:1,fear:2}};
+ESTATE_BY.blk=V141.blk.price;HOLD37.blk=V141.blk.hold;ROOM37.blk=V141.blk.room;TCAP29.blk=V141.blk.cap;V138.form.blk=V141.blk.form;
+if(!SPECS.some(s=>s.id==="tblk"))SPECS.push({id:"tblk",k:"trap",grp:"b17",n:"Apartment block (the whole block)",ic:"🏬",tx:"Trap house",estate:"blk",sec:"Mid-Level"});
+const BAND141=[["",""],["🚓","Police patrols"],["🚗","Our cars patrol"]];
+const HOW141="THE BLOCK — a trap house can be a whole apartment block (Build › Trap house): room for 4 more guards, 200 kg hidden, 12 kg a week of space; everybody knows it (found 1.6 times sooner, heat +0.25 a day in its district up to 70) but the police raid it about a third as often, and its guards stop a strike. PATROLS — by our share of a district (the Bone 17 % on the map): from 60 % the police patrol it (heat +0.3 a day up to 60, raids ×1.15, we see a move a little sooner); from 80 % our own cars patrol it: the police hardly raid (×0.25), we see nearly every scout and move, and a gang that is not at war with us sends no more than a word. A gang at war that stands in the district hits harder (+15 in 100); one from outside takes a crazy risk (−30 in 100) and, when it fails, our cars catch it on the way out: it falls back a step, Fear +2. All numbers [PROPOSED].";
+function pct141(dist){try{const us=control(dist).find(x=>x.f==="bone17");return us?us.pct:0;}catch(e){return 0;}}
+function band141(dist){if(!dist)return 0;const day=Math.floor(G.t);if(band141.d!==day||band141.s!==G.seed){band141.d=day;band141.s=G.seed;band141.m={};}const M=band141.m;if(M[dist]==null){const p=pct141(dist);M[dist]=p>=V141.band[1]?2:p>=V141.band[0]?1:0;}return M[dist];}
+function war141(f){return relOf(f)<=V87.warRel;}
+function mod141(m,dist){if(!m||m.c||band141(dist)!==2)return 0;return lvl138(m.f,dist)>0?V141.b2.war:V141.b2.out;}
+{const _c=cop138;cop138=function(o){const r=_c.apply(this,arguments);try{const b=o?band141(o.dist):0;return b===2?Math.max(V141.b2.copMin,r*V141.b2.cop):b===1?r*V141.b1.cop:r;}catch(e){return r;}};}
+{const _s=see138;see138=function(f,dist,id){const p=_s.apply(this,arguments),b=band141(dist);return Math.min(V138.see.max,p+(b===2?V141.b2.see:b===1?V141.b1.see:0));};}
+{const _p=pushCh138;pushCh138=function(m){const p=_p.apply(this,arguments),c=crew138(m.t);return c?clamp(p+mod141(m,c.dist),.05,.95):p;};}
+{const _h=hitCh138;hitCh138=function(m){return clamp(_h.apply(this,arguments)+mod141(m,m.dist),.05,.95);};}
+/* where our cars patrol, a gang that is not at war sends no more than its word */
+{const _m=mkMove138;mkMove138=function(f,day){try{const T=take138(f);if(T&&T.d&&band141(T.d)===2&&!war141(f)&&o138(f).st>=1)return null;}catch(e){}return _m.apply(this,arguments);};}
+{const _e=end138;end138=function(m,res,day){const r=_e.apply(this,arguments);try{if(m&&!m.c&&["missed","stopped","held"].includes(res)&&m.k!=="warn"&&band141(m.dist)===2&&!(lvl138(m.f,m.dist)>0)){const O=o138(m.f);O.st=Math.max(1,O.st-V141.b2.lose);G.rep.fear=(G.rep.fear||0)+V141.b2.fear;
+		log138(`🚗 Our cars caught ${FAC[m.f].n} on the way out of ${dn37(m.dist)}.`);alert({ic:"🚗",imp:1,cat:"ops",title:"Our cars caught "+FAC[m.f].n,lines:[`They came into ${dn37(m.dist)} from outside and failed. They fall back a step. Fear +${V141.b2.fear}.`]});}}catch(e){console.warn("v141 end",e);}return r;};}
+function tick141(day){const seen=new Set();B139().forEach(x=>{const d=x[1].id,o=gBld87(x[0]);if(o&&!o.home&&(SPECS.find(s=>s.id===o.spec)||{}).estate==="blk"&&(G.heat[d]||0)<V141.blk.heatMax)G.heat[d]=Math.min(V141.blk.heatMax,(G.heat[d]||0)+V141.blk.heat);
+	if(seen.has(d))return;seen.add(d);if(band141(d)===1&&(G.heat[d]||0)<V141.b1.heatMax)G.heat[d]=Math.min(V141.b1.heatMax,(G.heat[d]||0)+V141.b1.heat);});}
+{const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);try{if(!MAPWIN)tick141(day);}catch(e){console.warn("v141 tick",e);}return r;};}
+{const _h=heat122;heat122=function(o){const H=_h.apply(this,arguments);try{if(H&&H.R&&o&&(SPECS.find(x=>x.id===o.spec)||{}).estate==="blk"){const v=V141.blk.heat*30;H.R.unshift(["A whole block: everybody knows it (up to "+V141.blk.heatMax+")",v]);H.tot+=v;}}catch(e){}return H;};}
+function strip141(){const L=[[],[],[]],seen=new Set();B139().forEach(x=>{const d=x[1].id;if(seen.has(d))return;seen.add(d);const b=band141(d);if(b)L[b].push(`${esc(dn37(d))} ${Math.round(pct141(d))}%`);});if(!L[1].length&&!L[2].length)return "";
+	return `<p class="ey139 pt141">${[1,2].filter(b=>L[b].length).map(b=>`${BAND141[b][0]} <b>${BAND141[b][1]}:</b> ${L[b].join(", ")}`).join(" &nbsp;·&nbsp; ")} ${ii(HOW141)}</p>`;}
+{const _e=eye138;eye138=function(){let h=_e.apply(this,arguments);try{const s=strip141();if(s)h=h.replace("</h3>","</h3>"+s);}catch(e){}return h;};}
+try{TUTOR["under|Street War"]=(TUTOR["under|Street War"]||"")+" "+HOW141;}catch(e){}
+/* ===================== end v141 ===================== */
 
 boot();</script>
 <style id="lc-universal-theme">
@@ -42658,6 +42690,9 @@ p.ey139{font:15px/1.45 Georgia,serif;color:#f3e3b5;margin:10px 0 0}
 .lad15.tr140{margin-bottom:12px}.lad15.tr140>div.now:last-child{border-color:#c0392b}
 .who140b{max-height:68vh;overflow:auto}.who140b table{width:100%}.who140b td:nth-child(3){white-space:normal;line-height:1.35}.who140b td:nth-child(1){white-space:nowrap}
 /* end v140 css */
+/* v141: the patrols line on Street War */
+p.ey139.pt141{margin:6px 0 10px}
+/* end v141 css */
 
 
 </style>
