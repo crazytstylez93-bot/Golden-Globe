@@ -7,7 +7,7 @@ const {chromium}=require('playwright');
 const ctx=await b.newContext({viewport:{width:2560,height:1294}});const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message+' @'+(e.stack||'').split('\n')[1]));p.on('dialog',d=>d.accept().catch(()=>{}));
 const FILE='file:///home/user/Golden-Globe/GOLDEN_GLOBE.html';
 await p.goto(FILE);await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(600);
-await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.remove("on");pause();storyShow=function(){};celebrate=function(){};showDinner33=function(){};showFeast35=function(){};
+await p.evaluate(()=>{G=newState("GG-t92");start();/* a fixed seed (Session 84): which cards a target is dealt comes from the seed */const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.remove("on");pause();storyShow=function(){};celebrate=function(){};showDinner33=function(){};showFeast35=function(){};
 	G.cash+=900e6;G.dirty+=200e6;["Tony Russo","Sal Greco","Mike Dunn","Ray Ortiz","Joey Bianchi","Nick Moretti","Carlo Ferri","Dino Vitale","Vic Moreno","Lou Bianco","Ana Ruiz","Ben Cole","Carl Diaz","Dom Vitale"].forEach(n=>{if(typeof v130Fix==="function")v130Fix().mig=1;/* a fresh test game is no save from before v130: mig130 must not send a test man who shares his name with an official of the seed "back to the office" */if(!G.crew.includes(n))G.crew.push(n);G.trust[n]=90;});});
 /* 1. the targets */
 r=await p.evaluate(()=>{const o={n:HS92.length,sz:[0,1,2,3].map(s=>HS92.filter(T=>T.s===s).length),bad:[],ab:HS92.filter(T=>T.away).length,ids:new Set(HS92.map(T=>T.id)).size};

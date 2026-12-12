@@ -380,3 +380,11 @@ How it works today: **Needs you** squares (top left, conditions that stay until 
 | 🏥 | A man is back from hospital or prison and has no job | nothing | NOT IMPORTANT |
 | 🤝 | A promise to an ambitious man falls due within 7 days | only "a promise broken" afterwards | IMPORTANT |
 | 🗺️ | A rival takes control of a district where we work (checked weekly) | nothing (only a war's end) | IMPORTANT |
+
+**v138 (Session 78):** two new needs — `mv138` (a gang's move we saw coming: important; GO opens its popup, the pay and answer buttons light) and `sc138` (a scout we saw: normal; GO opens its popup). Their reports (a push, a strike, a man hurt or killed, a scout run off) are important alerts; a strike seen coming is the old `thr` need.
+
+**v139 (Session 79):** one new need — `hd139` (a cartel holds one of ours: hot until he talks, then watch; GO opens his popup, the RANSOM button lights). A cartel's move we saw coming rides on `mv138` (sicarios, like a strike, are a threat row of the old kind). Important alerts: a cartel's word, the squeeze, a man taken, a man who talked, a man home or dead, a load hit, sicarios' kill; Queen's Night reaching a phase in a city (important from "on the street").
+
+**v143 (Session 83):** two new needs — `cl143` (somebody of a file is gone and the family has not reported it yet: hot in the last two days; GO opens the clean-up popup, DO IT and LEAVE IT light) and `tk143` (one of ours, or a silenced witness, has a reason to talk and we heard of it: hot in the last three days; GO opens Finances › Cases on that file, the three buttons light). Important alerts: the detectives see our hand (a tied file), a body tied to a file, a reason to talk, somebody talks; normal: the story holds, somebody kept quiet.
+
+**v144 (Session 84):** one new need — `tr144` (a trial is running: hot in the last five days; GO opens Finances › Cases on that file, the trial line lights). Important alerts: a trial begins, the verdict (guilty, he walks, a mistrial, dismissed), a man took the prosecutors' deal; normal: a juror told the judge, the result of a leak, the result of a tip.

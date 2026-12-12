@@ -1435,3 +1435,66 @@ Cards that do not fit hide behind "＋ N more"; the seat picker (🪑) always of
 - **Time in the seat** is kept for our own people by the month; it words the job tag and adds a little to the fit for the same seat. The skill itself still grows through v122's experience.
 - Numbers: `V134`, all [PROPOSED]; the ⓘ on The Bench and `TUTOR["main|Depth"]` explain them.
 
+### The split of a buy (v137)
+
+A kilo bought goes to the stash; a corner crew sells it. The line table of the source files gives a crew's month (kilos out, net to the house), and the net is 55 % of the street price — the other 45 % is the crew's (hustler, dealers, lookout, driver). From the house's share go a lieutenant's 5 % and a commander's 3 % where they stand over the corner, and La Eme's renta of 20 % where their people hold the street. **Left for La Cattedrale = the house's share − ranks − renta − the buying price** (and transport on a far deal). The split is shown wherever a buy starts (the deal sheet, the telegram card, the ask) and counts the purity our crews sell when a crew sells the product. The level of the crews that sell the product is counted in (+15 % / +30 %); a good or bad week comes on top and is not in it. A first deal is one delivery of 1 to 10 kg; a first lot by telegram is whole kilos, chosen with − and +.
+
+### Their eye on us (v138 — the gangs of Los Angeles)
+
+Nobody hits us for being there. **A gang answers what we take from it** — our corner crews (and the crews we flipped from it) against the corners of its district, by its weight there — **one step at a time**: a price · a push (men hurt) · a hard push or a lieutenant (men can die) · a strike on a building or a lieutenant · war, with the commanders. **It hits only what it found:** an angry gang scouts our buildings and our lieutenants; a place is found by its kind, its form (a flat in a block and a duplex are known sooner, hold more guards and keep the police away), its upgrades, its guards, the district's heat and our hold on it. **We can see them** watch and come (a lookout, guards, cameras, our scouts, a friendly gang) and answer: pay, pull the crew back, arm it, guard, lie low, run them off, hit them first. What we do not see happens on its day. A paid price keeps a gang at step 1 for 30 days; less taken and it calms down a step every 30 days. Queen's Night is nobody's market (v139: known in phases a city; the cartels). Numbers `V138` [PROPOSED]; the ⓘ on Underworld › Streets › Street War tells it all.
+
+### The cartels, Queen's Night, the other cities (v139)
+
+**Whose market.** A city names its cartel. The cartel does not mind our corners (its gangs do): it counts **kilos** — what we sell in its cities in a month that did not come from it or its people. Buying from the cartel (or from a gang under its patron) takes those kilos off the count; an independent supplier is cheaper peace with nobody. The split of every buy says on whose count the kilos go.
+
+**The cartel's ladder (7 steps, by kilos a month):** a word with a plaza fee · our supply squeezed · an abduction · a hit on a load · sicarios at a found building or a lieutenant · a commander · war. One step at a time, slower than a gang (10–18 days) and harder: sicarios kill, a held man may not come home.
+
+**Information first.** A gang scouts; a cartel takes a man and asks him. **Nobody knows everything (v139b):** a corner man knows the house he sells from and one more door; a hustler three places and his lieutenant's ways; a lieutenant four, the hidden ones too, and his commander's ways; a commander five. He gives each away by chance (a loyal man less), to the cartel and to its gangs there, and we hear what he gave only when he is home. So a cartel climbs through our people: corner men first, then the lieutenant they named. The answers: lie low, arm the crew, a lookout, hit one of their gangs first, pay them off, or the ransom before he talks.
+
+**Queen's Night.** Our own drug is nobody's market until a city knows it — by the kilos we sold there: a rumour → on the street (the gangs count a corner by half) → wanted (in full; the cartel counts its kilos by half; the state hears of it) → a threat (the cartel counts every kilo and a man who talks gives the lab away).
+
+**The other cities.** A city with districts where we stand has its own gangs' ladder and its own clock; a city without districts is the cartel's matter only.
+
+### The trail: who knows what, and how a case finds us (v140)
+
+**Nobody knows everything.** What a person can give away — to a cartel that holds him or to the police — depends on where he stands: a number of places inside his own reach (the place he works in, his district, his city, his state, his branch, his holding), the ways of the next rung, the books, who did what. The table is `KEN140`; the game shows it under 👥 WHO KNOWS WHAT. A lawyer is shielded by privilege; a sworn man talks half as easily.
+
+**A file must find us.** A file that begins with something done to us, or with a killing, asks three things in turn — who he was, where he worked, why — and opens towards us only when the reason is found. Until then it does not climb. A man of the street leads straight to us; a name on paper leads to the holding first and gives a weaker file. The answers are the ones the case screens already have: the witnesses, the lead investigator, a lawyer, paying off the lead. A link not found in 45 days closes the file.
+
+**Still from day one:** drug, robbery, money and violent files that come from our own acts.
+
+### The block and the patrols (v141)
+
+**Security against being known.** A whole apartment block is the strongest street house: many guards, a deep stash, and the police think three times — but everybody knows whose it is, and it heats its district.
+
+**Holding a district changes who walks it.** Under 60 % of a district nothing changes. From 60 % the police patrol it. From 80 % our own cars do: the police stay away, small gangs send words only, and what still comes is war — the gang of the district fights harder for it, a gang from outside pays for trying.
+
+### Proof, money and the detective (v142)
+
+**A file is built, not filled.** The police do not win by weight. Each step asks for kinds of proof that differ: a lead for a detective, something that is not a person for a task force, the act and a voice for a grand jury, the organisation and a second act for RICO. An insider's word alone is worth nothing. So the player can cut a file by taking away a kind — the only camera, the only paper — and one witness never puts anybody in jail.
+
+**The police have to go and look, and looking costs.** A file has money by its step; the lead spends it on moves with a date. We may see the move coming (a source near the file) and answer it once. A small file can do little; a file at RICO moves every five days with a deep purse. Draining a budget — making them pay for moves that find nothing — is a way to win.
+
+**The lead is somebody.** Stubborn, lazy, greedy, a cowboy or clean: it changes how often the file moves, what a bribe costs and whether a lawyer can throw the findings out.
+
+**Nothing of ours is known from the first day.** Every kind of file asks three things before it opens towards us, unless the police already hold a file of that kind in that district.
+
+### The gone, the guarded and the talk (v143)
+
+**Nobody just disappears.** A person of a file who is killed or held is missed by somebody, and that somebody goes to the police. What the police make of it is one number the player can see and lower: the place cleaned, a story left behind. The reward of a good clean-up is that no file opens at all; the price is that whoever cleaned is one more person who knows — and stands in the file if it comes out.
+
+**Removing a witness is not free of the first file.** When the detectives see our hand the new file is tied to the first: more attention, a deeper purse, better guards on everybody left. The second one makes them sure. So the cheap answer to a witness (make them vanish) gets dearer every time it is used.
+
+**The longer we wait, the further away they are.** Protection follows the step: a hotel, a guarded house, another city, a new name in another state. Many witnesses are spread over several houses, some in other hubs. We have to find the door before we can reach anybody, and they are moved when the file climbs.
+
+**People talk for small reasons.** Not only fear and money turn a man: an unpaid tax bill, a parole slip, a towed car. Loyalty lowers the chance and never removes it. What counts is hearing about it in time — a badge near the file — and taking the problem away before the detectives do.
+
+### The board, the court and the two-sided moves (v144)
+
+**One look tells whom we own and what is gone.** The board is the picture of a file; the three marks are the three things the player did or can use: orange = this leads somewhere else (an official on two files is worth twice, a man of ours in two files is a risk twice), the cross = removed, the stamp = ours. A stamped person on a new file is good news, and the board says so.
+
+**A file ends in a room with twelve people.** Before v144 a file only climbed; now it comes to a head against one person long before RICO. The trial is a countdown with three places to work — the bench, the jury box, the witness list — and each has a price and a way to backfire. The cheapest way to win is still the oldest: a witness who does not take the stand takes the proof with them, and under the need the judge throws it out.
+
+**A conviction is a price, not a defeat.** Guilty costs a man for years and his family every month, and it closes the file: the prosecutors have their man. Not guilty protects him for good on that file. The fall guy of v18 stays the way to choose who pays.
+
+**The press and the police can be used — and both remember.** A leak costs the file weight and steps, and a reporter can name the source. A rival's crime turns the detectives away, and the street may learn who talked: the code has a price in relation and Honour.
