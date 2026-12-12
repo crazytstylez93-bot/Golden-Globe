@@ -1449,7 +1449,7 @@ Nobody hits us for being there. **A gang answers what we take from it** — our 
 
 **The cartel's ladder (7 steps, by kilos a month):** a word with a plaza fee · our supply squeezed · an abduction · a hit on a load · sicarios at a found building or a lieutenant · a commander · war. One step at a time, slower than a gang (10–18 days) and harder: sicarios kill, a held man may not come home.
 
-**Information first.** A gang scouts; a cartel takes a man and asks him. After two days he has given his district away — to the cartel and to its gangs there. The answers: lie low, arm the crew, a lookout, hit one of their gangs first, pay them off, or the ransom before he talks.
+**Information first.** A gang scouts; a cartel takes a man and asks him. **Nobody knows everything (v139b):** a corner man knows the house he sells from and one more door; a hustler three places and his lieutenant's ways; a lieutenant four, the hidden ones too, and his commander's ways; a commander five. He gives each away by chance (a loyal man less), to the cartel and to its gangs there, and we hear what he gave only when he is home. So a cartel climbs through our people: corner men first, then the lieutenant they named. The answers: lie low, arm the crew, a lookout, hit one of their gangs first, pay them off, or the ransom before he talks.
 
 **Queen's Night.** Our own drug is nobody's market until a city knows it — by the kilos we sold there: a rumour → on the street (the gangs count a corner by half) → wanted (in full; the cartel counts its kilos by half; the state hears of it) → a threat (the cartel counts every kilo and a man who talks gives the lab away).
 
