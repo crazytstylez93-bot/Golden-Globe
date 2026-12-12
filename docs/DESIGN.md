@@ -1454,3 +1454,11 @@ Nobody hits us for being there. **A gang answers what we take from it** — our 
 **Queen's Night.** Our own drug is nobody's market until a city knows it — by the kilos we sold there: a rumour → on the street (the gangs count a corner by half) → wanted (in full; the cartel counts its kilos by half; the state hears of it) → a threat (the cartel counts every kilo and a man who talks gives the lab away).
 
 **The other cities.** A city with districts where we stand has its own gangs' ladder and its own clock; a city without districts is the cartel's matter only.
+
+### The trail: who knows what, and how a case finds us (v140)
+
+**Nobody knows everything.** What a person can give away — to a cartel that holds him or to the police — depends on where he stands: a number of places inside his own reach (the place he works in, his district, his city, his state, his branch, his holding), the ways of the next rung, the books, who did what. The table is `KEN140`; the game shows it under 👥 WHO KNOWS WHAT. A lawyer is shielded by privilege; a sworn man talks half as easily.
+
+**A file must find us.** A file that begins with something done to us, or with a killing, asks three things in turn — who he was, where he worked, why — and opens towards us only when the reason is found. Until then it does not climb. A man of the street leads straight to us; a name on paper leads to the holding first and gives a weaker file. The answers are the ones the case screens already have: the witnesses, the lead investigator, a lawyer, paying off the lead. A link not found in 45 days closes the file.
+
+**Still from day one:** drug, robbery, money and violent files that come from our own acts.

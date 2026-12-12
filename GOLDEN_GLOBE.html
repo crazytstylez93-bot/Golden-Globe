@@ -38253,7 +38253,6 @@ const V139={ph:[.5,5,25,100],qw:[0,0,.5,1,1],qc:[0,0,0,.5,1],thr:[10,25,50,100,2
 	ab:{base:.6,lookout:.1,arm:.4,talk:2,hold:[4,8],hurt:[14,30],kill:.25,ransom:25000,ransomLt:60000},load:{share:.3,max:20},sicKill:.6,hit:.15,see:-.1,
 	know:{dealer:{n:2,k:["trap","front"]},hustler:{n:3,k:["trap","front","safe","wh"]},lt:{n:4,k:null},cmd:{n:5,k:null}},tell:{base:.85,loy:.005,step:.05,min:.2,max:.9}};
 /* v139b (the owner, Session 80): nobody knows everything — a held man knows a few places by what he is, and gives each away with a chance */
-const KNOW139={dealer:"A corner man knows the house he sells from and perhaps one more door on his block.",hustler:"A hustler knows his trap house, a place or two more in his district and his lieutenant's ways.",lt:"A lieutenant knows up to four of our places in his district — the hidden ones too — and his commander's ways.",cmd:"A commander knows up to five of our places across his districts and his lieutenants' ways."};
 const PH139=["Unknown","A rumour","On the street","Wanted","A threat"];
 const STEP139=[["·","Quiet"],["💬","A word"],["🧊","Supply squeezed"],["🕳️","Abductions"],["🚚","Loads hit"],["💀","Sicarios"],["👑","The top"],["⚔️","War"]];
 const K139=["word","squeeze","abduct","convoy"];
@@ -38304,12 +38303,11 @@ function abCh139(m){const c=((G.sc24||{}).crews||[]).find(c=>[c.hustler,...(c.de
 function mkMove139(x,day){const V=v138Fix(),O=o138(x),r=rng(G.seed+"|mv139|"+x+"|"+day),A=allow139(x);if(!A)return null;
 	const top=Math.max(A,O.ref?Math.min(2,A+1):0);const st=O.pd&&A<7?1:Math.max(1,Math.min(O.st+1,top));
 	const crews=crewsOf139(x),men=[];crews.forEach(c=>men138(c).forEach(n=>{if(n!=="Luis Virelli"&&!fam138(n)&&!(V.low[n]>day))men.push({n,d:c.dist});}));
-	const fb=blds138().filter(id=>fnd139(id,x)),P=[];Object.entries((G.sc24||{}).lt||{}).forEach(([d,n])=>{if(n&&n!=="Luis Virelli"&&G.crew.includes(n)&&synC139((unit28(d)||{}).city||"Los Angeles")===x&&knows139(n,x)&&!(V.low[n]>day)&&crewStatus(n)!=="hurt")P.push({n,d,k:"lt"});});
-	Object.entries((G.sc24||{}).cmd||{}).forEach(([n,ds])=>{if(n!=="Luis Virelli"&&G.crew.includes(n)&&ds&&ds.length&&knows139(n,x)&&!(V.low[n]>day)&&crewStatus(n)!=="hurt"&&synC139((unit28(ds[0])||{}).city||"Los Angeles")===x)P.push({n,d:ds[0],k:"cmd"});});
+	const fb=blds138().filter(id=>fnd139(id,x)),P=cands140(x,day);   /* v140 (in place): every rank and every worker in a found place, each from his own step */
 	const lt=P.filter(p=>p.k==="lt"),cm=P.filter(p=>p.k==="cmd"),qn4=cities139().some(c=>synC139(c)===x&&ph139(c)>=4),stash=Object.keys(G.stash||{}).filter(k=>G.stash[k]>0).sort((a,b)=>G.stash[b]-G.stash[a])[0];
 	const want=st===1?["word"]:st===2?["squeeze"]:st===3?["abduct"]:st===4?(r()<.5?["convoy","abduct"]:["abduct","convoy"]):st===5?pick(r,[["sic","lt","abduct"],["sic","lt","abduct"],["lt","sic","abduct"],["abduct","sic","lt"]]):st===6?pick(r,[["cmd","sic","lt","abduct"],["cmd","sic","lt","abduct"],["abduct","cmd","sic","lt"]]):pick(r,[["sic","cmd","lt","abduct"],["abduct","convoy","sic"],["cmd","lt","sic","abduct"],["convoy","sic","abduct"]]);
 	let k="",t="",dist=(crews[0]||{}).dist||((fb[0]&&gBld87(fb[0]))||{}).dist||DISTRICTS[0].id;
-	for(const w of want){if(w==="word"||w==="squeeze"){k=w;break;}if(w==="abduct"&&men.length){const top=st>=5?P.filter(q=>(q.k==="lt"||st>=6)&&!fam138(q.n)):[],p=top.length&&r()<.5?pick(r,top):pick(r,men);k=w;t=p.n;dist=p.d;break;}if(w==="convoy"&&stash){k=w;t=stash;break;}if(w==="sic"&&fb.length){const labs=qn4?fb.filter(id=>gBld87(id).k==="lab"):[];k=w;t=pick(r,labs.length?labs:fb);dist=gBld87(t).dist;break;}if(w==="lt"&&lt.length){const p=pick(r,lt);k=w;t=p.n;dist=p.d;break;}if(w==="cmd"&&cm.length){const p=pick(r,cm);k=w;t=p.n;dist=p.d;break;}}
+	for(const w of want){if(w==="word"||w==="squeeze"){k=w;break;}if(w==="abduct"){const top=P.filter(q=>q.st<=st);if(men.length||top.length){const p=top.length&&(!men.length||r()<.5)?pick(r,top):pick(r,men);k=w;t=p.n;dist=p.d;break;}}if(w==="convoy"&&stash){k=w;t=stash;break;}if(w==="sic"&&fb.length){const labs=qn4?fb.filter(id=>gBld87(id).k==="lab"):[];k=w;t=pick(r,labs.length?labs:fb);dist=gBld87(t).dist;break;}if(w==="lt"&&lt.length){const p=pick(r,lt);k=w;t=p.n;dist=p.d;break;}if(w==="cmd"&&cm.length){const p=pick(r,cm);k=w;t=p.n;dist=p.d;break;}}
 	if(!k)return null;const due=day+rnd138(r,V139.due),seen=k==="word"||k==="squeeze"||r()<clamp(see138(x,dist,k==="sic"?t:null)+V139.see,.05,V138.see.max)?1:0,fee=fee139(x);
 	const m={id:"m"+(++V.seq),f:x,c:1,st,k,t,dist,d0:day,due,seen,price:A>=7?0:k==="word"?fee:Math.round(fee*V139.feeUp/100)*100,roll:r(),roll2:r(),roll3:r(),ans:""};V.mv.push(m);if(V.mv.length>60)V.mv.splice(0,V.mv.length-60);
 	v139Fix().cn[x]=due+Math.max(1,Math.round(rnd138(r,V139.gap)*(A>=7?V139.warGap:1)));
@@ -38331,21 +38329,17 @@ function resolve139(m,day){const V=v138Fix(),W=v139Fix(),O=o138(m.f),nm=FAC[m.f]
 	/* an abduction */
 	const n=m.t;if(!G.crew.includes(n)){end138(m,"gone",day);return;}
 	if(V.low[n]>day){end138(m,"missed",day);log138(`🚗 ${nm} found nobody: ${n} lies low.`);alert({ic:"🚗",cat:"ops",title:nm+" found nobody",lines:[`${n} lies low. Their car waited two nights and left.`]});return;}
-	if(m.roll<abCh139(m)){const r=rng(G.seed+"|ab139|"+m.id),lt=Object.values((G.sc24||{}).lt||{}).includes(n)||!!((G.sc24||{}).cmd||{})[n];G.crewState[n]={st:"held",until:1e9};
-		W.hd[n]={f:m.f,d0:day,talk:day+V139.ab.talk,due:day+rnd138(r,V139.ab.hold),dist:m.dist,st:m.st,role:role139(n),ransom:lt?V139.ab.ransomLt:V139.ab.ransom,roll:r()};end138(m,"taken",day);log138(`🕳️ ${nm} took ${n}.`);
-		alert({ic:"🕳️",imp:1,cat:"law",title:nm+" took "+n,lines:[`A van in ${dn37(m.dist)}, and he was gone. In ${V139.ab.talk} days they will have asked him. ${KNOW139[role139(n)]} A ransom brings him home at once.`,m.seen?"":"Nobody of ours saw it coming."].filter(Boolean)});}
+	if(m.roll<abCh139(m)){const r=rng(G.seed+"|ab139|"+m.id);G.crewState[n]={st:"held",until:1e9};
+		W.hd[n]={f:m.f,d0:day,talk:day+V139.ab.talk,due:day+rnd138(r,V139.ab.hold),dist:m.dist,st:m.st,role:role139(n),ransom:ransom140(n),roll:r()};end138(m,"taken",day);log138(`🕳️ ${nm} took ${n}.`);
+		alert({ic:"🕳️",imp:1,cat:"law",title:nm+" took "+n,lines:[`A van in ${dn37(m.dist)}, and he was gone. In ${V139.ab.talk} days they will have asked him. ${kenSay140(role139(n))} A ransom brings him home at once.`,m.seen?"":"Nobody of ours saw it coming."].filter(Boolean)});}
 	else{G.rep.fear=(G.rep.fear||0)+1;end138(m,"missed",day);log138(`🛡️ ${n} got away from ${nm}.`);alert({ic:"🛡️",imp:1,cat:"ops",title:n+" got away",lines:[`${nm}'s men tried to take him in ${dn37(m.dist)} and failed. Fear +1.`]});}}
 /* a held man: he talks after two days, comes home hurt (or not at all), or is bought back */
-function role139(n){const S=G.sc24||{};if((S.cmd||{})[n])return "cmd";if(Object.values(S.lt||{}).includes(n))return "lt";return (S.crews||[]).some(c=>c.hustler===n)?"hustler":"dealer";}
-function mind139(n,h){const S=G.sc24||{},role=h.role||role139(n),K=V139.know[role]||V139.know.dealer,ds=role==="cmd"&&(S.cmd||{})[n]&&S.cmd[n].length?S.cmd[n]:[h.dist],c=(S.crews||[]).find(c=>[c.hustler,...(c.dealers||[]),c.lookout].includes(n)),own=c?c.trap:"";
-	const b=B139().filter(x=>ds.includes(x[1].id)&&(x[0]===own||!K.k||K.k.includes(gBld87(x[0]).k))).map(x=>x[0]).sort((a,z)=>(z===own)-(a===own)||frac(G.seed,"kn139",n,a)-frac(G.seed,"kn139",n,z)).slice(0,K.n);
-	if(!K.k&&ph139((unit28(h.dist)||{}).city||"Los Angeles")>=4){const lab=blds138().find(id=>gBld87(id).k==="lab"&&!b.includes(id));if(lab){if(b.length>=K.n)b.pop();b.push(lab);}}  /* where Queen's Night is made: only the ranks know */
-	let p=[];if(role==="hustler")p=[(S.lt||{})[h.dist]];else if(role==="lt")p=[Object.keys(S.cmd||{}).find(k=>(S.cmd[k]||[]).includes(h.dist))];else if(role==="cmd")p=ds.map(d=>(S.lt||{})[d]).slice(0,2);
-	return {role,b,p:[...new Set(p)].filter(x=>x&&x!==n&&x!=="Luis Virelli"&&G.crew.includes(x))};}
-function tellCh139(n,h){const T=V139.tell;return clamp(T.base-T.loy*loy99(n)+T.step*Math.max(0,(h.st||3)-3),T.min,T.max);}
+function role139(n){return seat140(n).kind||"dealer";}   /* v140 (in place): every kind of person, see KEN140 */
+function mind139(n,h){const M=ken140(n,h);return {role:M.kind,b:M.b,p:M.p.filter(x=>G.crew.includes(x))};}
+function tellCh139(n,h){const T=V139.tell;return clamp((T.base-T.loy*loy99(n)+T.step*Math.max(0,(h.st||3)-3))*((KEN140[h.role||role139(n)]||{}).oath?V140.tell.oath:1),T.min,T.max);}
 function told139(n,h,day){const V=v138Fix(),nm=FAC[h.f].n,city=(unit28(h.dist)||{}).city||"Los Angeles";h.told=1;const who=h.who=[h.f].concat(gangs139().filter(g=>syn139(g)===h.f&&cityOf139(g)===city)),M=mind139(n,h),p=tellCh139(n,h),says=x=>frac(G.seed,"tell139",n,h.d0,x)<p;
 	h.gave=M.b.filter(says);h.gaveP=M.p.filter(says);h.gave.forEach(id=>{const F=V.fd[id]=V.fd[id]||{};who.forEach(g=>{F[g]=F[g]||{d:day,kn:0};});});h.gaveP.forEach(x=>{const P=V.pk[x]=V.pk[x]||{};who.forEach(g=>{P[g]=P[g]||{d:day,kn:0};});});
-	log138(`🕳️ ${nm} has asked ${n}.`);alert({ic:"🕳️",imp:1,cat:"law",title:nm+" has asked "+n,lines:[`${KNOW139[M.role]} What he gave away — to them and to their gangs here — we hear when he is home.`]});}
+	log138(`🕳️ ${nm} has asked ${n}.`);alert({ic:"🕳️",imp:1,cat:"law",title:nm+" has asked "+n,lines:[`${kenSay140(M.role)} What he gave away — to them and to their gangs here — we hear when he is home.`]});}
 /* he is home: now we hear what he gave away */
 function heard139(n,h){const V=v138Fix(),who=h.who||[],b=(h.gave||[]).filter(id=>gBld87(id)),p=(h.gaveP||[]).filter(x=>G.crew.includes(x));b.forEach(id=>{const F=V.fd[id]||{};who.forEach(g=>{if(F[g])F[g].kn=1;});});p.forEach(x=>{const P=V.pk[x]||{};who.forEach(g=>{if(P[g])P[g].kn=1;});});
 	const L=b.map(gName87).concat(p.map(x=>"the ways of "+x));return !h.told?"":L.length?`He gave them ${L.join(", ")}. What they know, they can strike.`:"He gave them nothing.";}
@@ -38393,7 +38387,7 @@ function pop139(mid){const V=v138Fix(),m=V.mv.find(x=>x.id===mid);if(!m)return;c
 function hpop139(n){const W=v139Fix(),h=W.hd[n];if(!h)return;const day=Math.floor(G.t),nm=FAC[h.f].n;
 	const cards=[["WHO",`${FAC[h.f].em||""} ${esc(nm)}`],["THEY HOLD",esc(short22(n))],["SINCE",fmtDate(h.d0,1)],["THEY ASK HIM",h.told?`<span class="bad">they have asked him</span>`:`${fmtDate(h.talk,1)} · ${Math.max(0,h.talk-day)} d`],["HOME",`${fmtDate(h.due,1)} · ${Math.max(0,h.due-day)} d`],["RANSOM",money(h.ransom)]];
 	pop62("hd139:"+n,{ic:"🕳️",kick:"THE CARTEL · "+String(nm).toUpperCase(),title:"They hold "+esc(n),w:1340,cls:"mv138p",right:`<span class="ii" data-tip="${esc(HOW139)}">i</span>`,
-		body:`<p class="sy138">${h.told?`They have asked him. ${esc(KNOW139[h.role||role139(n)])} What he gave away we hear when he is home: they let him go, hurt, around ${fmtDate(h.due,1)}${h.st>=5?" — if they let him go":""}.`:`They have not asked him yet. ${esc(KNOW139[h.role||role139(n)])} With his loyalty (${Math.round(loy99(n))}) he gives each of them away about ${Math.round(tellCh139(n,h)*100)} times in 100. A ransom before ${fmtDate(h.talk,1)} brings him home unhurt, and they learn nothing.`}</p><div class="or82 sp137 cd138">${cards.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join("")}</div>`,
+		body:`<p class="sy138">${h.told?`They have asked him. ${esc(kenSay140(h.role||role139(n)))} What he gave away we hear when he is home: they let him go, hurt, around ${fmtDate(h.due,1)}${h.st>=5?" — if they let him go":""}.`:`They have not asked him yet. ${esc(kenSay140(h.role||role139(n)))} With his loyalty (${Math.round(loy99(n))}) he gives each of them away about ${Math.round(tellCh139(n,h)*100)} times in 100. A ransom before ${fmtDate(h.talk,1)} brings him home unhurt, and they learn nothing.`}</p><div class="or82 sp137 cd138">${cards.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join("")}</div>`,
 		foot:btn62("💵 RANSOM "+money(h.ransom),"gd62","",`data-rs139="${esc(n)}"`)+`<button class="btn62" id="alClose">Close</button>`});}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-rs139],[data-a139],[data-go139]");if(!b)return;if(b.dataset.go139)return hpop139(b.dataset.go139);if(b.dataset.rs139)return ransom139(b.dataset.rs139);const [a,id]=b.dataset.a139.split(":"),m=v138Fix().mv.find(x=>x.id===id);if(a==="split"&&m&&!m.done){m.ans="split";toast("Two cars instead of one.");pop139(id);}});
 DEAL72.push(["#modal [data-rs139]",b=>{const n=b.dataset.rs139,h=v139Fix().hd[n];if(!h)return null;return {ic:"🕳️",kick:"RANSOM",title:short22(n),who:"held by "+FAC[h.f].n,lines:[["Their price for him",h.ransom]],pay:h.ransom,tiles:[["Home","today, unhurt"],["He told them",h.told?"we hear it at home":"nothing yet"],["Held since",fmtDate(h.d0,1)]],ok:"PAY"};}]);
@@ -38404,6 +38398,185 @@ function line139(o){try{if(!o||o.side!=="buy")return "";const x=syn139(o.fac||o.
 {const _s=sp137;sp137=function(o,kg,ppk){const h=_s.apply(this,arguments);try{const t=line139(o);if(t&&typeof h==="string"){const i=h.lastIndexOf("</div>");if(i>=0)return h.slice(0,i)+`<p class="ey139">${t}</p>`+h.slice(i);}}catch(e){}return h;};}
 try{TUTOR["under|Street War"]=(TUTOR["under|Street War"]||"")+" "+HOW139;}catch(e){}
 /* ===================== end v139 ===================== */
+/* ===================== v140: the trail — who knows what, and how a case finds its way to us ===================== */
+/* The owner (Session 81): nobody knows everything — and that holds for EVERY kind of person who can be picked up and is linked to us: every rank of
+   Bone 17 (a commander is a city, not a district), La Cattedrale (made men for cities, capos for states, the High Command) and the holdings, the
+   hitmen, drivers, hackers, lawyers (a lawyer is shielded by privilege) and the rest. And: what is done to us opens a case too. A killing is
+   always investigated — who he was, where he worked, why — and only when the reason is found does the case open towards us; somebody who only
+   worked in a holding of ours leads to us indirectly. All numbers [PROPOSED]. */
+const V140={
+	ransom:{lt:60000,cmd:120000,crown:150000,made:120000,capo:250000,hc:500000,mgr:40000,head:80000,found:150000,hitman:40000,medic:40000,demo:40000,locksmith:40000,tech:40000,hacker:40000},
+	take:{work:4,lt:5,mgr:5,head:5,hitman:5,medic:5,demo:5,locksmith:5,tech:5,hacker:5,cmd:6,crown:6,made:6,found:6,capo:7,hc:7},
+	tell:{base:.6,loy:.006,oath:.5,min:.05,max:.85},
+	link:{who:[1,3],paper:.7,street:.35,out:.15,why:.2,wit:.1,witMax:3,dirty:.25,heat:.004,ev:.01,ind:.5,pay:.5,law:.6,priv:.25,cold:45},
+	w:{direct:12,indirect:6},hurt:.5,again:30,sup:{ch:.06,miss:.03,rel:.0006,min:.01,max:.15,talk:.35},found:.02};
+/* what a person of this kind knows: n places of the kinds k (none = every kind) inside sc — own (where he works), d district, c city, s state,
+   w everywhere, br his branch, hd his holding; up = whose ways; paper = the books; blood = who did what; priv = privilege; oath = sworn */
+const KEN140={
+	dealer:{ic:"💊",l:"corner man",n:2,k:["trap","front"],sc:"d",more:" — the house he sells from first"},
+	soldier:{ic:"👊",l:"soldier",n:1,k:["trap","front"],sc:"d"},
+	hustler:{ic:"🧃",l:"hustler",n:3,k:["trap","front","safe","wh"],sc:"d",up:["lt"]},
+	lt:{ic:"🥈",l:"lieutenant",n:4,sc:"d",up:["cmd"]},
+	cmd:{ic:"🏅",l:"Set Commander",n:5,sc:"c",up:["lt","lt","crown"]},
+	crown:{ic:"👑",l:"City Crown",n:6,sc:"c",up:["cmd","made"]},
+	made:{ic:"🩸",l:"made man",n:5,sc:"c",up:["capo","crown"],oath:1,blood:1},
+	capo:{ic:"🎩",l:"capo",n:6,sc:"s",up:["made","made","hc"],oath:1,paper:1,blood:1},
+	hc:{ic:"⚖️",l:"man of the High Command (Underboss, Consigliere and the other posts)",n:8,sc:"w",up:["capo","capo","hc"],oath:1,paper:1,blood:1},
+	mgr:{ic:"👔",l:"branch manager of a holding",n:3,sc:"br",up:["head"],paper:1,legal:1},
+	head:{ic:"🎩",l:"Head of Board of a branch",n:4,sc:"br",up:["mgr","found"],paper:1,legal:1},
+	found:{ic:"📜",l:"co-founder of a holding",n:5,sc:"hd",up:["head","head"],paper:1,legal:1},
+	manager:{ic:"🕴️",l:"front manager",n:1,sc:"own",up:["mgr"],paper:1,legal:1},
+	overseer:{ic:"👔",l:"overseer",n:2,sc:"d",up:["lt"]},
+	hitman:{ic:"🔫",l:"hitman (enforcer)",n:1,k:["safe"],sc:"c",up:["lt"],blood:1},
+	driver:{ic:"🚗",l:"driver",n:3,k:["wh","trap","safe","lab","farm"],sc:"c",more:" — the stops of his run"},
+	smuggler:{ic:"📦",l:"smuggler",n:2,k:["wh"],sc:"c"},
+	guard:{ic:"🛡️",l:"guard",n:1,sc:"own"},
+	bagger:{ic:"📦",l:"bagger",n:1,sc:"own"},
+	cook:{ic:"🧪",l:"cook",n:1,sc:"own"},
+	presser:{ic:"🧾",l:"pill presser",n:1,sc:"own"},
+	harvester:{ic:"🌾",l:"harvester",n:1,sc:"own"},
+	medic:{ic:"🩺",l:"medic of the house",n:1,k:["safe","hq"],sc:"c",up:["any","any"]},
+	demo:{ic:"🧨",l:"demolition man",n:1,k:["safe","wh","hq"],sc:"c",blood:1},
+	locksmith:{ic:"🔐",l:"locksmith",n:1,k:["safe","wh","hq"],sc:"c"},
+	tech:{ic:"📡",l:"tech of the house",n:3,k:["hq","safe","wh","lab"],sc:"c",paper:1},
+	hacker:{ic:"💻",l:"hacker",n:2,k:["hq","safe"],sc:"c",paper:1},
+	forger:{ic:"🖋️",l:"forger",n:1,k:["safe","hq"],sc:"c",paper:1},
+	cleaner:{ic:"🧹",l:"cleaner",n:1,k:["safe"],sc:"c",blood:1},
+	spec:{ic:"🧳",l:"hired specialist",n:0,blood:1,out:1,more:": he knows the job he did and the man who paid him"},
+	pro:{ic:"🕵️",l:"hired professional",n:0,paper:1,out:1,more:": he knows what he was asked to dig up"},
+	lawyer:{ic:"💼",l:"lawyer",n:0,paper:1,blood:1,priv:1,out:1},
+	official:{ic:"🏛️",a:"An",l:"official on the payroll",n:0,paper:1,out:1,legal:1,more:": he knows the envelope and who brought it"},
+	friend:{ic:"🍷",l:"friend of the family",n:1,k:["front"],sc:"c",out:1,legal:1},
+	kin:{ic:"👪",l:"relative with no post",n:1,k:["front"],sc:"c",legal:1,more:" — and nothing of the business"},
+	rival:{ic:"🔫",l:"man of another house",n:0,out:1,hide:1}};
+const ROLE140={corner:"dealer",runner:"driver",bagger:"bagger",cook:"cook",presser:"presser",guard:"guard",harvester:"harvester",manager:"manager",enforcer:"hitman",overseer:"overseer"};
+const TAG140={shooter:"hitman",driver:"driver",hacker:"hacker",forger:"forger",cleaner:"cleaner",smuggler:"smuggler",cook:"cook"};
+const KN140N={trap:"trap houses",front:"fronts",safe:"safe houses",wh:"warehouses",lab:"labs",hq:"HQs",farm:"farms"};
+const UP140={lt:["his lieutenant","his lieutenants"],cmd:["his commander","the commanders"],crown:["the City Crown","the City Crown"],made:["a made man of his city","the made men of his cities"],capo:["his capo","the capos"],hc:["a man of the High Command","the others of the High Command"],head:["the head of his branch","the heads of its branches"],mgr:["the manager of his branch","the managers"],found:["a co-founder","the co-founders"],any:["a man he patched up","the men he patched up"]};
+function kenSay140(k){const K=KEN140[k]||KEN140.dealer,SC={d:"in his district",c:"in his city",s:"across his state",w:"wherever we stand, never all of them",br:"of his branch",hd:"of his holding"};
+	const pl=!K.n?"none of our places":K.sc==="own"?"only the place he works in":`up to ${K.n} of our places ${SC[K.sc]||""}${K.k?" ("+K.k.map(x=>KN140N[x]).join(", ")+")":K.legal?"":" — the hidden ones too"}`;
+	const U=K.up||[],up=[...new Set(U)].map(u=>(UP140[u]||[])[U.filter(x=>x===u).length>1?1:0]).filter(Boolean);
+	return `${K.a||"A"} ${K.l} knows ${pl}${K.more||""}${up.length?(K.more&&K.more[0]===":"?";":",")+" and the ways of "+up.join(" and "):""}.${K.paper?" He knows the books.":""}${K.blood?" He knows who did what.":""}${K.priv?" What a client told him is shielded: no court can make him say it, and his files stay sealed.":""}${K.oath?" He is sworn: he talks half as easily.":""}`;}
+function cityD140(d){return d?((unit28(d)||{}).city||"Los Angeles"):"";}
+function hold140(spec){return H35.find(h=>(h.specs||[]).includes(spec))||null;}
+function workers140(id){const s=new Set();try{(G.staff[id]||[]).forEach(n=>s.add(n));}catch(e){}try{((gd87(id)||{}).w||[]).forEach(n=>s.add(n));}catch(e){}try{const D=(G.v37||{}).drv||{};if(D[id]&&D[id].n)s.add(D[id].n);}catch(e){}return [...s];}
+/* where a person stands with us → {kind, dist, city, prov, own (a building), spec (a branch), hid (a holding)} */
+function seat140(n){const o={kind:"",dist:"",city:"",prov:"",own:"",spec:"",hid:""};if(!n||n==="Luis Virelli"||!G)return o;
+	const S=G.sc24||{},R=G.b17r22||{},X=G.v43c||{},V7=G.v37||{},B=G.v35||{},R0=(G.recruits||{})[n]||{},bo=id=>{try{return gBld87(id);}catch(e){return null;}};
+	const c=(S.crews||[]).find(c=>c.hustler===n||(c.dealers||[]).includes(n)||c.lookout===n);let st="",role="",gd="",drv="";
+	try{for(const id in (G.staff||{}))if((G.staff[id]||[]).includes(n)){st=id;role=(G.staffRole||{})[id+"|"+n]||"";break;}}catch(e){}
+	try{const g=(G.v87||{}).gd||{};for(const b in g)if((g[b].w||[]).includes(n)){gd=b;break;}}catch(e){}
+	try{drv=Object.keys(V7.drv||{}).find(k=>V7.drv[k]&&V7.drv[k].n===n)||"";}catch(e){}
+	const ltD=Object.keys(S.lt||{}).find(d=>S.lt[d]===n)||"",ltB=Object.keys(V7.lt||{}).find(b=>V7.lt[b]===n)||"",sc=(S.cmd||{})[n];
+	const cmC=Object.keys(X.cmd||{}).find(k=>X.cmd[k]===n)||Object.keys(V7.cmd||{}).find(k=>V7.cmd[k]===n)||(sc?cityD140(sc[0])||"Los Angeles":"")||((R.set||[]).includes(n)?"Los Angeles":"");
+	const crC=R.crown===n?"Los Angeles":Object.keys(X.crown||{}).find(k=>X.crown[k]===n)||"",cp=(X.capo||[]).find(s=>s&&s.n===n);
+	const hid=Object.keys(B.hd||{}).find(h=>B.hd[h]&&(B.hd[h].f||[]).includes(n))||"",brH=Object.keys(B.br||{}).find(k=>B.br[k]&&B.br[k].head===n)||"",brM=Object.keys(B.br||{}).find(k=>B.br[k]&&B.br[k].mgr===n)||"";
+	o.own=c?c.trap:st||gd||drv||ltB||"";const ob=o.own?bo(o.own):null;o.dist=ltD||(c?c.dist:"")||(ob?ob.dist:"")||(sc&&sc[0])||R0.home||"";
+	o.city=crC||cmC||cityD140(o.dist)||"Los Angeles";o.prov=(cp&&cp.c)||((city90(o.city)||{}).prov)||"California";o.spec=brH||brM||(ob?ob.spec||(ob.home?"piz":""):"");o.hid=hid||((hold140(o.spec)||{}).id||"");
+	const inCrew=G.crew.includes(n),made=!!(G.made||{})[n];let post="",tag="";try{post=postOf134(n)||"";}catch(e){}
+	if(Object.values(G.hc||{}).includes(n))o.kind="hc";else if(cp&&made)o.kind="capo";else if(crC)o.kind="crown";else if(cmC)o.kind="cmd";else if(made)o.kind="made";else if(ltD||ltB)o.kind="lt";
+	else if(hid)o.kind="found";else if(brH)o.kind="head";else if(brM)o.kind="mgr";else if(c&&c.hustler===n)o.kind="hustler";else if(post&&KEN140[post])o.kind=post;
+	else if(c)o.kind="dealer";else if(drv)o.kind="driver";else if(gd)o.kind="guard";else if(st)o.kind=ROLE140[role]||"bagger";
+	else if(inCrew){try{const x=rg118(n);tag=x?x.tag:"";}catch(e){}const own=x=>x&&x!=="corner"?ROLE140[x]:"";o.kind=own((R0.roles||[])[0])||TAG140[tag]||own(((typeof CREWSTATS!=="undefined"&&CREWSTATS[n])||{}).role)||"soldier";}
+	else{try{const L=lawyers42().find(x=>x.n===n);if(L&&(G.v42||{}).law&&G.v42.law[L.id])o.kind="lawyer";}catch(e){}
+		if(!o.kind)try{const s=sp46().find(x=>x.n===n);if(s&&(spSt46(s.id)||{}).st==="here")o.kind="spec";}catch(e){}
+		if(!o.kind)try{const p=allPros41().find(x=>x.n===n);if(p&&((G.v41||{}).pro||{})[p.id])o.kind="pro";}catch(e){}
+		if(!o.kind)try{const b=W2.bribes.find(x=>x.n===n);if(b&&onPay(b.id)){o.kind="official";if(/^d:/.test(b.scope))o.dist=b.scope.slice(2);}}catch(e){}
+		if(!o.kind)try{const f=G.fam22&&G.fam22.p[n];if(f&&f.dd==null&&adult22(f))o.kind="kin";}catch(e){}
+		if(!o.kind)try{if(friend130(n))o.kind="friend";}catch(e){}}
+	return o;}
+/* what he knows → {kind, K, S, b [buildings], p [names], paper, blood, priv}. Nobody knows everything: n places at most, picked by his own seed */
+function ken140(n,h){h=h||{};const S=seat140(n),kind=h.role&&KEN140[h.role]?h.role:S.kind||"dealer",K=KEN140[kind]||KEN140.dealer,dist=(K.sc==="d"&&h.dist)||S.dist||h.dist||"",city=K.sc==="d"&&dist?cityD140(dist):S.city||cityD140(dist)||"Los Angeles",HS=(H35.find(x=>x.id===S.hid)||{specs:[]}).specs;
+	const inSc=x=>{const D=x[1].id;switch(K.sc){case "own":return x[0]===S.own;case "d":return D===dist;case "c":return cityD140(D)===city;case "s":return ((city90(cityD140(D))||{}).prov||"California")===S.prov;case "w":return true;
+		case "br":{const o=gBld87(x[0])||{};return !!S.spec&&(o.spec||(o.home?"piz":""))===S.spec;}case "hd":{const o=gBld87(x[0])||{};return HS.includes(o.spec||(o.home?"piz":""));}}return false;};
+	const b=K.n?B139().filter(x=>inSc(x)&&(x[0]===S.own||!K.k||K.k.includes((gBld87(x[0])||{}).k))).map(x=>x[0]).sort((a,z)=>(z===S.own)-(a===S.own)||frac(G.seed,"kn139",n,a)-frac(G.seed,"kn139",n,z)).slice(0,K.n):[];
+	try{if(K.n>=4&&!K.k&&!K.legal&&ph139(city)>=4){const lab=blds138().find(id=>gBld87(id).k==="lab"&&!b.includes(id));if(lab){if(b.length>=K.n)b.pop();b.push(lab);}}}catch(e){}  /* where Queen's Night is made: only the ranks know */
+	const p=[],SC=G.sc24||{},X=G.v43c||{},V7=G.v37||{},B=G.v35||{},ord=L=>L.filter(x=>x&&x!==n&&x!=="Luis Virelli"&&!p.includes(x)).sort((a,z)=>frac(G.seed,"up140",n,a)-frac(G.seed,"up140",n,z));
+	const pool=u=>{switch(u){case "lt":return K.sc==="d"?[(SC.lt||{})[dist]]:ord(Object.keys(SC.lt||{}).filter(d=>cityD140(d)===city).map(d=>SC.lt[d]));
+		case "cmd":return ord([(X.cmd||{})[city],(V7.cmd||{})[city]].concat(Object.keys(SC.cmd||{}).filter(k=>(SC.cmd[k]||[]).includes(dist)||(SC.cmd[k]||[]).some(d=>cityD140(d)===city))));
+		case "crown":return [city==="Los Angeles"?(G.b17r22||{}).crown:(X.crown||{})[city]];case "made":return ord(Object.keys(G.made||{}).filter(x=>G.crew.includes(x)));
+		case "capo":return ord((X.capo||[]).filter(s=>s&&s.n&&s.c===S.prov).map(s=>s.n).concat((X.capo||[]).filter(s=>s&&s.n).map(s=>s.n)));case "hc":return ord(Object.values(G.hc||{}));
+		case "head":return ord(kind==="found"?HS.map(s=>(B.br[s]||{}).head):[(B.br[S.spec]||{}).head]);case "mgr":return [(B.br[S.spec]||{}).mgr];case "found":return ord(((B.hd[S.hid]||{}).f)||[]);
+		case "any":return ord(G.crew.slice());}return [];};
+	(K.up||[]).forEach(u=>{const x=pool(u).find(x=>x&&x!==n&&x!=="Luis Virelli"&&!p.includes(x));if(x)p.push(x);});
+	return {kind,K,S,b,p,paper:!!K.paper,blood:!!K.blood,priv:!!K.priv};}
+function ransom140(n){return V140.ransom[seat140(n).kind]||V139.ab.ransom;}
+/* whom a cartel can take beyond the corner men: the ranks whose ways it knows, and whoever works in a place it found — each from his own step */
+function cands140(x,day){const V=v138Fix(),out=[],seen=new Set(),ok=n=>n&&n!=="Luis Virelli"&&G.crew.includes(n)&&!fam138(n)&&!(V.low[n]>day)&&!seen.has(n)&&!["hurt","dead","held","in prison","in custody"].includes(crewStatus(n));
+	const fb=blds138().filter(id=>fnd139(id,x)),fSpec=new Set(fb.map(id=>{const o=gBld87(id)||{};return o.spec||(o.home?"piz":"");})),first=city=>((B139().find(b=>cityD140(b[1].id)===city)||[0,{id:"sla"}])[1].id);
+	let PP=[];try{const X=G.v43c||{};PP=[...new Set(posPeople40().concat(Object.values(X.cmd||{}),Object.values(X.crown||{}),(X.capo||[]).map(s=>s&&s.n)))];}catch(e){}
+	PP.forEach(n=>{if(!ok(n))return;const S=seat140(n),T=V140.take[S.kind];if(!T)return;const K=KEN140[S.kind]||{};
+		if(!(K.legal?(S.kind==="found"?[...fSpec].some(s=>(hold140(s)||{}).id===S.hid):fSpec.has(S.spec)):knows139(n,x)))return;
+		if(!(S.kind==="hc"||(S.kind==="capo"?cities139().some(c=>synC139(c)===x&&((city90(c)||{}).prov||"California")===S.prov):synC139(S.city)===x)))return;
+		seen.add(n);out.push({n,d:S.dist||first(S.city),k:S.kind,st:T});});
+	fb.forEach(id=>{const o=gBld87(id);if(!o||synC139(cityD140(o.dist))!==x)return;workers140(id).forEach(n=>{if(!ok(n))return;const k=seat140(n).kind||"bagger";seen.add(n);out.push({n,d:o.dist,k,st:Math.max(V140.take.work,V140.take[k]||0)});});});
+	return out;}
+
+/* ---------- the trail ---------- */
+function v140Fix(){if(!G.v140)G.v140={seq:0,last:{},log:[]};const V=G.v140;V.last=V.last||{};V.log=V.log||[];return V;}
+const TR140={on:0};
+const LK140={kill:["Who he was","Where he worked","Why he died"],hurt:["Who he is","Where he works","Why he was shot"],strike:["What the place is","Whose it is","Why it was hit"],held:["Who he is","Where he works","Why they held him"],sup:["Who he is","Whose man he is","Who stood on the other side"]};
+const HOW140="THE TRAIL — a case that begins with something done to us, or with a killing, does not know us yet. The police must find three things, one after the other: who he was (always, in 1 to 3 days), where he worked, and why it happened. Only when the reason is found does the file open towards us — until then it does not climb and costs us nothing. Somebody on the books of a holding leads to us indirectly (the company first, a weaker file); a man of the street leads straight to us. Where he worked: about 70 in 100 a week for a name on paper, 35 for a man of the street, 15 for a hired outsider. Why: 20 in 100 a week, +10 for every witness who still talks, +25 when the place holds something illegal, more with heat and evidence; half for a name on paper, half with the lead on our payroll, less with our lawyer on the case; a lawyer's own files are sealed. A link not found in 45 days closes the file: the trail went cold. Answers: the witnesses (pay or scare), the lead, a lawyer, PAY OFF THE LEAD stops the trail too. All numbers [PROPOSED].";
+function tellCop140(n){try{const K=KEN140[seat140(n).kind]||{},T=V140.tell;if(K.priv)return 0;return clamp((T.base-T.loy*loy99(n))*(K.oath?T.oath:1),T.min,T.max);}catch(e){return V140.tell.min;}}
+function log140(t){const V=v140Fix();V.log.unshift([Math.floor(G.t),t]);if(V.log.length>40)V.log.length=40;}
+/* open a file that has to find us: ev kill | hurt | strike | held | sup; o {n, kind, dist, by, bid, org} */
+function trail140(ev,o){const V=v140Fix(),day=Math.floor(G.t),key=ev+"|"+(o.n||o.bid||o.org||"");if(V.last[key]&&day-V.last[key]<V140.again)return null;V.last[key]=day;
+	const K=KEN140[o.kind]||{},dist=o.dist||"sla",ob=o.bid?gBld87(o.bid):null,ind=ev==="strike"?(ob&&["front","hq"].includes(ob.k)?1:0):(K.legal?1:0),ck=ev==="kill"?"murder":ev==="sup"?"drug":"violent",by=o.by||"";
+	const title=ev==="kill"?"The killing of "+o.n:ev==="hurt"?"The shooting of "+o.n:ev==="strike"?"The attack on "+(ob?gName87(o.bid):"a building"):ev==="held"?"The kidnapping of "+o.n:"A man of "+(o.org||"theirs")+" picked up";
+	const txt=ev==="kill"?`${o.n} was found dead in ${dn16(dist)}.`:ev==="hurt"?`${o.n} came into a hospital with a gunshot wound.`:ev==="strike"?`Shots at a building in ${dn16(dist)}.`:ev==="held"?`${o.n} was found held in a house in ${dn16(dist)}.`:`A man of ${o.org||"theirs"} was picked up with product.`;
+	let c;TR140.on=1;try{c=case17Add(ck,txt,0,dist,{title:title+" — "+dn16(dist),vict:o.n||"",wit:ev==="sup"?0:null,att:ev==="kill"?12:6,act:ev==="strike"?"attack":"shooting"});}finally{TR140.on=0;}if(!c)return null;
+	c.tr140={ev,n:o.n||"",kd:o.kind||"",by,bid:o.bid||"",org:o.org||"",of:o.of||"",ind,d0:day,last:day,i:0,who:rnd138(rng(G.seed+"|tr140|"+c.id),V140.link.who),L:[{d:0,t:""},{d:0,t:""},{d:0,t:""}],us:0};
+	log140(`📁 ${title}: a file is open. It does not point at us yet.`);
+	alert({ic:"📁",cat:"law",title:"A file is open: "+title.toLowerCase(),lines:[`The police ask ${LK140[ev].map(x=>x.toLowerCase()).join(", ")}. It does not point at us yet${ind?"; the papers lead to a holding first":""}. Finances › Cases has the trail.`]});return c;}
+/* the chance a week that the next link is found */
+function linkCh140(c){const T=c.tr140,L=V140.link,K=KEN140[T.kd]||{};if(!T||T.us)return 0;if(T.i===0)return 1;if(c.stall>G.t)return 0;
+	let p;if(T.i===1)p=T.ev==="sup"||T.kd==="rival"?L.paper:T.ev==="strike"?(T.ind?L.paper:L.street):K.legal||K.priv?L.paper:K.out?L.out:L.street;
+	else{const ppl=c.ppl.map(per).filter(Boolean),wit=Math.min(L.witMax,ppl.filter(x=>(x.role==="witness"||x.role==="rat")&&x.st==="free").length),ob=T.bid?gBld87(T.bid):null,ev=c.ev.filter(e=>e.st==="open"&&e.known).reduce((s,e)=>s+e.w,0);
+		p=T.ev==="sup"?V140.sup.talk*(1-clamp(relOf(T.of)||0,0,100)/200):L.why+L.wit*wit+(ob&&!["front","hq"].includes(ob.k)?L.dirty:0)+L.heat*((G.heat||{})[c.dist]||0)+L.ev*ev;
+		if(T.ind)p*=L.ind;if(K.priv)p*=L.priv;}
+	try{if(onCasePayroll(per(c.lead)))p*=L.pay;}catch(e){}try{if(c.law42&&(G.v42||{}).law&&G.v42.law[c.law42])p*=L.law;}catch(e){}return clamp(p,0,.95);}
+function linkTxt140(c,i){const T=c.tr140,K=KEN140[T.kd]||{},ob=T.bid?gBld87(T.bid):null,S=T.n?seat140(T.n):{},H=hold140(ob?ob.spec||(ob.home?"piz":""):S.spec),hn=H?H.n:"a company of ours";
+	if(i===0)return T.ev==="strike"?(ob?`${gName87(T.bid)} in ${dn16(c.dist)}.`:"A building of ours."):T.ev==="sup"?`A man of ${T.org}.`:`${T.n}${K.l?", a "+K.l.split(" (")[0]:""}.`;
+	if(i===1)return T.ev==="sup"?`He carries for ${T.org}.`:T.ev==="strike"?(T.ind?`On paper it belongs to ${hn}.`:"A rented door under a straw name — the street says Bone 17."):T.kd==="rival"?"He ran with another house.":K.priv?"A lawyer's office; his client list is sealed.":K.legal?`On the books of ${hn}.`:K.out?"A hired hand from outside.":`The street says he ran with Bone 17.`;
+	return T.ev==="sup"?"He named who was on the other side of his deals: us.":T.own?(T.kd==="rival"?"A war over corners — with Bone 17.":"It came from inside the house he ran with."):T.ind?`The reason was not the shop: it was what stands behind ${hn}.`:`It was about the corners${T.by?" — "+T.by+" against Bone 17":""}.`;}
+function trailStep140(c,day){const T=c.tr140;if(!T||T.us||c.closed)return;
+	if(T.i===0){if(day<T.d0+T.who)return;}else{if(day-T.last>V140.link.cold){c.closed=day;c.why="the trail went cold";clog17(c,"Closed: the trail went cold before it reached anybody.");log140(`🧊 ${c.title}: the trail went cold.`);news16("police","📰",`${c.title.split(" — ")[0]}: detectives have no new leads.`,c.dist);return;}
+		const pw=linkCh140(c),pd=1-Math.pow(1-pw,1/7);if(!(frac(G.seed,"tr140",c.id,T.i,day)<pd))return;}
+	T.L[T.i]={d:day,t:linkTxt140(c,T.i)};clog17(c,"The trail: "+T.L[T.i].t);T.last=day;T.i++;
+	if(T.i>=3){T.us=day;const w=T.ind?V140.w.indirect:V140.w.direct;c.ev.push({id:"e"+(++C17().seq),txt:T.ind?`${T.n||"The place"}: the papers lead to a holding, and the reason leads to the house behind it.`:`${T.n||"The place"} is tied to us, and so is the reason.`,w,known:1,d:day,st:"open"});c.att=clamp(c.att+10,0,100);
+		let rat="";try{if(T.ev==="sup")addRat(c,{gang:T.org});else if(T.n&&T.ev!=="kill"&&G.crew.includes(T.n)&&frac(G.seed,"tell140",c.id,T.n)<tellCop140(T.n)){addRat(c,{crew:T.n,how:"Was asked why it happened to him — and said more than he should."});rat=T.n;}}catch(e){}
+		log140(`⚠ ${c.title}: the trail reached us.`);alert({ic:"⚠",imp:1,cat:"law",title:"The trail reached us: "+c.title.split(" — ")[0].toLowerCase(),lines:[T.L[2].t+(T.ind?" The file opens towards us through the holding — a weaker file.":" The file now opens towards us."),rat?rat+" talks to them. Finances › Cases has the file.":"From today it climbs like every case. Finances › Cases has the file."]});}}
+function trailStrip140(c){const T=c.tr140,ev=LK140[T.ev]||LK140.kill,ic=["🪪","🏢","❓","⚠"],st=i=>i<T.i||T.us?"past":i===T.i?"now":"";
+	const cells=ev.map((h,i)=>`<div class="${st(i)}"><span>${ic[i]}</span><b>${esc(h)}</b><em>${T.L[i].d?esc(T.L[i].t)+" · "+fmtDate(T.L[i].d,1):i===T.i?(i===0?"in a day or three":"about "+Math.round(linkCh140(c)*100)+" in 100 a week"):"not asked yet"}</em></div>`);
+	cells.push(`<div class="${T.us?"now":""}"><span>${ic[3]}</span><b>Us</b><em>${T.us?"the file opened towards us on "+fmtDate(T.us,1):T.ind?"through the holding — a weaker file":"when the reason is found"}</em></div>`);
+	return `<p class="tr140p"><b>🧭 THE TRAIL</b> ${ii(HOW140)} ${T.us?"The police found their way to us.":`The police do not know yet that this is ours. ${c.stall>G.t?"The lead is paid off: the trail stands still.":"A link not found in "+V140.link.cold+" days closes the file."}`} <button class="ic82" data-who140="1">👥 WHO KNOWS WHAT</button></p><div class="lad15 tr140">${cells.join("<i>→</i>")}</div>`;}
+{const _cr=caseRows;caseRows=function(c){if(c&&c.tr140&&!c.tr140.us)return {"The trail has not reached us":0};return _cr.apply(this,arguments);};}
+{const _cd=caseDetail17;caseDetail17=function(c){let h=_cd.apply(this,arguments);try{if(c&&c.tr140)h=h.replace("</h3>","</h3>"+trailStrip140(c));}catch(e){console.warn("v140 strip",e);}return h;};}
+/* a trail file is always its own file; an act of ours never lands in a file that has not found us; every killing is investigated first */
+{const _ca=case17Add;case17Add=function(kind,txt,w,dist,opt){const day=Math.floor(G.t),H=openCases().filter(x=>TR140.on?x.kind===kind:x.tr140&&!x.tr140.us);H.forEach(x=>{x.closed=-1;});let c;try{c=_ca.apply(this,arguments);}finally{H.forEach(x=>{delete x.closed;});}
+	try{if(c&&!TR140.on&&kind==="murder"&&!c.tr140&&c.open===day&&c.ev.length<=1&&!(opt&&opt.arrested)&&!c.ppl.some(id=>(per(id)||{}).crew)){const v=(opt&&opt.vict)||c.vict||"",S=v?seat140(v):{kind:""},kd=S.kind||"rival";
+		c.tr140={ev:"kill",n:v||"a man",kd,by:"",bid:"",org:"",ind:(KEN140[kd]||{}).legal?1:0,d0:day,last:day,i:0,who:rnd138(rng(G.seed+"|tr140|"+c.id),V140.link.who),L:[{d:0,t:""},{d:0,t:""},{d:0,t:""}],us:0,own:1};}}catch(e){console.warn("v140 murder",e);}
+	return c;};}
+/* what is done to us: a man of ours killed (always), hurt (a hospital reports a gunshot wound, by chance), a building struck */
+{const _k=kill138;kill138=function(n,why){let S=null;try{S=seat140(n);}catch(e){}const r=_k.apply(this,arguments);try{if(S)trail140("kill",{n,kind:S.kind||"soldier",dist:S.dist||"sla",by:String(why||"").replace(/^was killed by /,"")});}catch(e){console.warn("v140 kill",e);}return r;};}
+{const _h=hurt138;hurt138=function(n,days){const r=_h.apply(this,arguments);try{if(frac(G.seed,"hurt140",n,Math.floor(G.t))<V140.hurt){const S=seat140(n);trail140("hurt",{n,kind:S.kind||"soldier",dist:S.dist||"sla"});}}catch(e){console.warn("v140 hurt",e);}return r;};}
+{const _e=end138;end138=function(m,res,day){const r=_e.apply(this,arguments);try{if(m&&(m.k==="strike"||m.k==="sic")&&res==="struck"&&gBld87(m.t))trail140("strike",{bid:m.t,dist:gBld87(m.t).dist||m.dist,by:FAC[m.f]?FAC[m.f].n:""});}catch(e){console.warn("v140 strike",e);}return r;};}
+/* the month: a man of an organisation we trade with is picked up; the day: the police find a man of ours in the house where he is held */
+function supCh140(o){const S=V140.sup;return clamp(S.ch+S.miss*(o.miss||0)-S.rel*Math.max(0,relOf(o.fac)||0),S.min,S.max);}
+function tick140(day){const C=C17();openCases().forEach(c=>{if(c.tr140&&!c.tr140.us)trailStep140(c,day);});
+	try{const W=(G.v139||{}).hd||{};Object.keys(W).forEach(n=>{const h=W[n];if(!h||day<=h.d0||!(frac(G.seed,"fnd140",n,day)<V140.found))return;const nm=FAC[h.f]?FAC[h.f].n:"the cartel",S=seat140(n),was=h.told?heard139(n,h):"";delete W[n];
+		if(G.crew.includes(n)){delete G.crewState[n];v138Fix().back.push([n,day]);}log138(`🚓 The police found ${n} in a house of ${nm}.`);trail140("held",{n,kind:h.role||S.kind||"dealer",dist:h.dist||S.dist||"sla",by:nm});
+		alert({ic:"🚓",imp:1,cat:"law",title:"The police found "+n,lines:[`They raided a house of ${nm} and he was in it. He is home, and no ransom was paid — but now there is a file, and they ask him why he was held.`,was].filter(Boolean)});});}catch(e){console.warn("v140 held",e);}
+	if(dateOf(day).d===1&&day>0)try{const seen=new Set();((G.v36||{}).ord||[]).forEach(o=>{if(!o||!o.fac||!FAC[o.fac]||seen.has(o.fac)||!(o.m>0))return;seen.add(o.fac);if(frac(G.seed,"sup140",o.fac,day)<supCh140(o))trail140("sup",{org:FAC[o.fac].n,of:o.fac,dist:(o.dist&&findPlace(o.dist))?o.dist:"sla",kind:"rival"});});}catch(e){console.warn("v140 sup",e);}}
+{const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);try{if(!MAPWIN)tick140(day);}catch(e){console.warn("v140 tick",e);}return r;};}
+/* the table: who knows what */
+function who140(){const tk=k=>{const K=KEN140[k];return K.out||k==="kin"||k==="soldier"?"—":V140.take[k]?"from step "+V140.take[k]:k==="dealer"||k==="hustler"?"from step 3":"from step "+V140.take.work;};
+	const rows=Object.keys(KEN140).filter(k=>!KEN140[k].hide).map(k=>{const K=KEN140[k];return [`${K.ic} <b>${esc(K.l[0].toUpperCase()+K.l.slice(1))}</b>`,K.n?String(K.n):"—",esc(kenSay140(k).replace(/^An? .+? knows /,"").replace(/^./,c=>c.toUpperCase())),tk(k),tk(k)==="—"?"—":money(V140.ransom[k]||V139.ab.ransom)];});
+	pop62("who140",{ic:"👥",kick:"NOBODY KNOWS EVERYTHING",title:"Who knows what",w:1500,cls:"mv138p who140",right:`<span class="ii" data-tip="${esc("What a person can give away — to a cartel that holds him, or to the police — depends on where he stands with us. Places: how many of our buildings at most. A cartel takes: from which step of its ladder it may take such a person (a rank only once it knows his ways; a worker only in a place it found). Held by the police he talks by his loyalty: 60 in 100 less 0.6 a loyalty point, a sworn man half; a lawyer never. [PROPOSED]")}">i</span>`,
+		body:`<div class="who140b">${T(["Who","Places","Knows","A cartel takes","Ransom"],rows)}</div>`,foot:`<button class="btn62" id="alClose">Close</button>`});}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-who140]");if(b)who140();});
+try{TUTOR["fin|Cases"]=(TUTOR["fin|Cases"]||"")+" "+HOW140;}catch(e){}
+/* ===================== end v140 ===================== */
 
 boot();</script>
 <style id="lc-universal-theme">
@@ -42480,6 +42653,11 @@ body:has(#modal.on) #ms78,body:has(#modal.on) #path59{z-index:39}
 .ey139 td span.bad{color:#ff8f80}
 p.ey139{font:15px/1.45 Georgia,serif;color:#f3e3b5;margin:10px 0 0}
 /* end v139 css */
+/* v140: the trail on a case file, the table who knows what */
+.tr140p{margin:10px 0 6px;font-size:15px}.tr140p b{letter-spacing:.06em}.tr140p .ic82{margin-left:10px}
+.lad15.tr140{margin-bottom:12px}.lad15.tr140>div.now:last-child{border-color:#c0392b}
+.who140b{max-height:68vh;overflow:auto}.who140b table{width:100%}.who140b td:nth-child(3){white-space:normal;line-height:1.35}.who140b td:nth-child(1){white-space:nowrap}
+/* end v140 css */
 
 
 </style>
