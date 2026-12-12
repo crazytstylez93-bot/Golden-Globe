@@ -47,7 +47,8 @@ window.paceReport=function(){const M=P.months,S=[];const sum=k=>M.reduce((s,r)=>
 	S.push("the Path stands at chapter "+pathNow().ti+" ("+(LADDER[pathNow().ti]||{n:"the end"}).n+"), step "+pathNow().lad+" of "+LSTEPS.length+": "+pathNow().t);
 	S.push("money: dirty "+P.m0.dirty+" → "+money().dirty+" · clean "+P.m0.clean+" → "+money().clean);
 	try{if(typeof v138Fix==="function"){const V=v138Fix(),c={},rs={};V.mv.forEach(m=>{c[m.k]=(c[m.k]||0)+1;if(m.res)rs[m.res]=(rs[m.res]||0)+1;});const st=Object.entries(V.o).filter(([f,o])=>o.st).map(([f,o])=>f+" "+o.st).join(", ");
-		S.push("their eye on us: "+V.mv.length+" moves ("+(Object.entries(c).map(([k,n])=>k+" "+n).join(", ")||"none")+") · ended: "+(Object.entries(rs).map(([k,n])=>k+" "+n).join(", ")||"—")+" · unseen "+V.mv.filter(m=>!m.seen).length+" · scouts seen "+V.sc.filter(s=>s.seen).length+" · places they found "+Object.keys(V.fd).filter(id=>Object.keys(V.fd[id]).length).length+" · steps now: "+(st||"all quiet")+" · paid to gangs "+(V.sum||0));}}catch(e){}
+		S.push("their eye on us: "+V.mv.length+" moves ("+(Object.entries(c).map(([k,n])=>k+" "+n).join(", ")||"none")+") · ended: "+(Object.entries(rs).map(([k,n])=>k+" "+n).join(", ")||"—")+" · unseen "+V.mv.filter(m=>!m.seen).length+" · scouts seen "+V.sc.filter(s=>s.seen).length+" · places they found "+Object.keys(V.fd).filter(id=>Object.keys(V.fd[id]).length).length+" · steps now: "+(st||"all quiet")+" · paid to gangs and cartels "+(V.sum||0));
+		if(typeof v139Fix==="function"){const W=v139Fix();S.push("the cartels: "+(syns139().map(x=>FAC[x].n+" step "+((V.o[x]||{}).st||0)+", "+take139(x).v+" kg a month not theirs").join(" · ")||"none")+" · taken "+V.mv.filter(m=>m.res==="taken").length+" · ransoms paid "+(P.ransom||0)+" · Queen's Night: "+(Object.keys(W.qn).map(c=>c+" "+PH139[W.qn[c].ph].toLowerCase()).join(", ")||"nowhere"));}}}catch(e){}
 	const bl=Object.entries(P.blocked).sort((a,b)=>b[1]-a[1]).slice(0,12);if(bl.length)S.push("what held the player back (days): "+bl.map(([k,v])=>k+" "+v).join(" · "));
 	return {summary:S,months:M,ev:P.ev,steps:P.steps,chap:P.chap,acts:P.acts,blocked:P.blocked,d0:P.d0};};
 window.paceEv=ev;
@@ -107,7 +108,10 @@ window.paceEye=function(){if(typeof v138Fix!=="function")return;const V=v138Fix(
 	live138().forEach(m=>{if(!m.seen||m.done||m.ans)return;
 		if(m.price&&m.price<=have()*.15){const pr=m.price;pay138(m.id);did("paid "+FAC[m.f].n+" their price",pr);return;}
 		if(m.k==="push"||m.k==="push2"){const cur=(G.v25.arm||{})[m.t]||0,nx=ARM25[cur+1];if(nx&&cur<2&&nx.cost-ARM25[cur].cost<=have()*.2){arm25(m.t,cur+1);did("armed a crew against "+FAC[m.f].n);m.ans="arm";}else if(pushCh138(m)>.5){back138(m.id);did("pulled a crew back from "+FAC[m.f].n);}else m.ans="stand";}
-		if((m.k==="lt"||m.k==="cmd")&&!(V.low[m.t]>G.t)&&have()>=V138.lieCost){lieLow138(m.t);did(m.t+" lies low");}});
+		if((m.k==="lt"||m.k==="cmd"||m.k==="abduct")&&!(V.low[m.t]>G.t)&&have()>=V138.lieCost){lieLow138(m.t);did(m.t+" lies low");}
+		if(m.k==="convoy"){m.ans="split";did("split a load against "+FAC[m.f].n);}});
+	/* v139: a held man is bought back before he talks when the ransom is small against our money */
+	if(typeof v139Fix==="function"){const W=v139Fix();Object.keys(W.hd).forEach(n=>{const h=W.hd[n];if(!h.told&&h.ransom<=have()*.1){ransom139(n);did("paid the ransom for "+n,h.ransom);P.ransom=(P.ransom||0)+1;}});}
 	V.sc.forEach(s=>{if(s.seen&&!s.done&&!s.tried&&best138()){runOff138(s.id);did("tried to run "+FAC[s.f].n+"'s scout off");}});};
 window.paceUpkeep=function(){/* a debt is paid the day it is asked for */(dl24().deals||[]).filter(d=>d.owed>0).forEach(d=>{const a=Math.round(d.owed);try{if(pay24(d))did("paid "+a+" to "+d.sup,a);}catch(e){}});[...new Set(crews().map(c=>c.prod))].forEach(pr=>{if((G.stash[pr]||0)<Math.max(.2,monthKg(pr)*7/30))buy(pr,shortKg(pr));});};
 function dealKg(S,v,drug){const d=drug==="all"?null:drug,tgt=Array.isArray(v)?+v[1]:1,sh=d?shortKg(d,tgt/2):Math.max(0,tgt-Object.values(G.stash||{}).reduce((s,x)=>s+(x>0?x:0),0));const got=sh>0?buy(d,sh):1;const onIt=crews().filter(c=>!d||c.prod===d).length;

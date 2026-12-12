@@ -382,3 +382,5 @@ How it works today: **Needs you** squares (top left, conditions that stay until 
 | 🗺️ | A rival takes control of a district where we work (checked weekly) | nothing (only a war's end) | IMPORTANT |
 
 **v138 (Session 78):** two new needs — `mv138` (a gang's move we saw coming: important; GO opens its popup, the pay and answer buttons light) and `sc138` (a scout we saw: normal; GO opens its popup). Their reports (a push, a strike, a man hurt or killed, a scout run off) are important alerts; a strike seen coming is the old `thr` need.
+
+**v139 (Session 79):** one new need — `hd139` (a cartel holds one of ours: hot until he talks, then watch; GO opens his popup, the RANSOM button lights). A cartel's move we saw coming rides on `mv138` (sicarios, like a strike, are a threat row of the old kind). Important alerts: a cartel's word, the squeeze, a man taken, a man who talked, a man home or dead, a load hit, sicarios' kill; Queen's Night reaching a phase in a city (important from "on the street").

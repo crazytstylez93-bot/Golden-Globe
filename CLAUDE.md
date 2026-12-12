@@ -30,7 +30,7 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 | The **map** or its frame | 7, 8, 13 | — | v47, v53, v75, v104, v106 | both windows: `v75`, `mw28`, the version's test |
 | **Alerts**, Needs you | §3 an alert names the thing | `docs/ALERTS.md` | v64, v117 | `v117` |
 | **Story**, quests, the Path | §3 story pop-ups, no timers | — | v112, v113, v113b, v93 | `v112`, `v113`, `v93` |
-| **Jobs** (heists, raids, contracts), **rivals' moves** | 4 | — | v92, v94, v95, v96, v99, v138 | group `jobs` |
+| **Jobs** (heists, raids, contracts), **rivals' moves** | 4 | — | v92, v94, v95, v96, v99, v138, v139 | group `jobs` |
 | **Money, deals, law** | §3 a deal has an end date | — | v36, v72, v82, v137, v41, v42 | group `money` |
 | **The look** | 11, 21 | `docs/reference/v62/*.jpg`, `docs/reference/vespara/DESIGN_BRIEF.md` | v62, v102, v105 | group `look` |
 | **Bugs, lag, dead code** | §3 fast, nothing rebuilds a page | — | v89, v97b, v116 | `lag97`, `audit30`, `dup.js`, `reach.js` |
@@ -97,7 +97,7 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 **Screens**
 - **A page** needs nothing to fit (`fit71`); a panel that takes the height left = `.fill79[data-fill79]` + `FILL79[name]`; a drawing class → `DRAW71`; a row class that folds into the toolbar → `ZONE77` (+ `NUM77`); a card never boxed → `LEAF78`; a tree of nested `ul` → `TREES75`.
 - **A popup file** = one `SPEC114` row + its opener (or a `KIND114` selector). **A pay button** = one `DEAL72` row. **A place where a buy starts** shows its split (`sp137`; numbers `split137`, v137). **A list of organisations** uses `card82`; a long bar under a list is an `.ic82` chip.
-- **A rival's move** = a `KN138` kind + its case in `mkMove138` / `resolve138`; it hits only what `found138` knows; **a building form** = a `V138.form` row (v138). **An alert** = a `KIND117` row (+ an `items117` case). **A lock** needs nothing if its text names its need; a new kind of need = one `NEED107` row + one line in `parse107`. **A hint** = one `MIS108` / `TRICK108` row. **A hover text for an element that says nothing** = one `TIPS133B` row (a text cut with "…" needs nothing: `cut133b`). **A story with its own flair** = one `STX113B` row.
+- **A rival's move** = a `KN138` kind + its case in `mkMove138` / `resolve138`; it hits only what `found138` knows; **a building form** = a `V138.form` row (v138). **A cartel's move** = a kind in `mkMove139` + its case in `resolve139` (`K139`); kilos bought go through `buy139`, kilos sold through `add139`; no city or cartel by name (`synC139`, `D139()`, `gangs139()`) (v139). **An alert** = a `KIND117` row (+ an `items117` case). **A lock** needs nothing if its text names its need; a new kind of need = one `NEED107` row + one line in `parse107`. **A hint** = one `MIS108` / `TRICK108` row. **A hover text for an element that says nothing** = one `TIPS133B` row (a text cut with "…" needs nothing: `cut133b`). **A story with its own flair** = one `STX113B` row.
 
 ## Traps (each one cost a session)
 

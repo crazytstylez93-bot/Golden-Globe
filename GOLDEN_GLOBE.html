@@ -38066,13 +38066,13 @@ function lvl138(f,dist){const x=control(dist).find(x=>x.f===f);return x?x.l:0;}
 function log138(t){const V=v138Fix();V.log.unshift([Math.floor(G.t),t]);if(V.log.length>40)V.log.length=40;}
 /* what we take from a gang: our corners (and the crews we flipped from it) against the corners of its district, by its weight there */
 function wt138(f,D){const C=control(D.id).filter(x=>FAC[x.f]&&FAC[x.f].kind==="gang"),me=C.find(x=>x.f===f),top=C.reduce((m,x)=>Math.max(m,x.pct),0);return me&&top?Math.pow(me.pct/top,2):0;}  /* squared: the strongest gang of a district minds first */
-function take138(f){let v=0,d="";DISTRICTS.forEach(D=>{if(!D.pw.some(p=>p[0]===f))return;const w=wt138(f,D);if(!w)return;
-	const n=crewsIn24(D.id).reduce((s,c)=>s+(OWN138.includes(c.prod)?V138.own:1),0),fl=(((G.v39||{}).fl||{})[D.id+"|"+f]||[]).length,x=(n*w+fl)/Math.max(1,corners24(D));if(x>v){v=x;d=D.id;}});return {v,d};}
+function take138(f){let v=0,d="";D139().forEach(D=>{if(!D.pw.some(p=>p[0]===f))return;const w=wt138(f,D);if(!w)return;
+	const n=crewsIn24(D.id).reduce((s,c)=>s+own139(c),0),fl=(((G.v39||{}).fl||{})[D.id+"|"+f]||[]).length,x=(n*w+fl)/Math.max(1,corners24(D));if(x>v){v=x;d=D.id;}});return {v,d};}
 function allow138(f){const t=take138(f).v;let a=V138.thr.filter(x=>t>=x).length;if(a&&relOf(f)<=V87.warRel)a=5;return a;}
-function price138(f){let s=0;DISTRICTS.forEach(D=>{if(!D.pw.some(p=>p[0]===f))return;const w=wt138(f,D);if(!w)return;crewsIn24(D.id).forEach(c=>{if(OWN138.includes(c.prod)&&!V138.own)return;const L=(G.lines||[]).find(l=>l.id===c.line),I=L?lineInfo(L.prod,L.pur,L.tier):{net:0};s+=(c.lm28||I.net)*w;});});
+function price138(f){let s=0;D139().forEach(D=>{if(!D.pw.some(p=>p[0]===f))return;const w=wt138(f,D);if(!w)return;crewsIn24(D.id).forEach(c=>{const q=own139(c);if(!q)return;const L=(G.lines||[]).find(l=>l.id===c.line),I=L?lineInfo(L.prod,L.pur,L.tier):{net:0};s+=(c.lm28||I.net)*w*q;});});
 	return Math.max(V138.priceMin,Math.round(s*V138.price/100)*100);}
 /* our buildings in Los Angeles (in a gang's districts), their form, and how easily they are found */
-function blds138(f){return bldIn87("Los Angeles").filter(id=>{const o=gBld87(id),D=o&&DISTRICTS.find(x=>x.id===o.dist);return !!D&&(!f||D.pw.some(p=>p[0]===f));});}
+function blds138(f){const B=B139();return (f?B.filter(x=>x[1].pw.some(p=>p[0]===f)):B).map(x=>x[0]);}
 function form138(o){if(!o||o.home)return null;const S=SPECS.find(x=>x.id===o.spec)||{};return V138.form[S.estate]||null;}
 function found138(id,f){const F=v138Fix().fd[id]||{};return F[f]||null;}
 function find138(id,f){const o=gBld87(id);if(!o)return 0;const F=form138(o);let p=(V138.find[o.k]||.3)*(F?F.known:1)*(1+V138.zKnown*(o.home?0:zOf87(o)));
@@ -38083,11 +38083,11 @@ function find138(id,f){const o=gBld87(id);if(!o)return 0;const F=form138(o);let 
 function cop138(o){try{if(!o)return 1;const F=form138(o);return clamp((F?F.cop:1)*(1-V138.zCop*zOf87(o))*(1-V138.cop*gHold87(o.id)),V138.copMin,1);}catch(e){return 1;}}
 /* who of ours a gang may look for: the lieutenants of its districts; in a war the commanders too. Never Luis. */
 function fam138(n){try{return FAMILY.some(f=>f[0]===n)||((G.recruits||{})[n]||{}).src==="family";}catch(e){return false;}}
-function ppl138(f,war){const out=[],S=G.sc24||{};Object.entries(S.lt||{}).forEach(([d,n])=>{const D=DISTRICTS.find(x=>x.id===d);if(n&&n!=="Luis Virelli"&&G.crew.includes(n)&&D&&D.pw.some(p=>p[0]===f))out.push({n,d,k:"lt"});});
+function ppl138(f,war){const out=[],S=G.sc24||{};Object.entries(S.lt||{}).forEach(([d,n])=>{const D=D139().find(x=>x.id===d);if(n&&n!=="Luis Virelli"&&G.crew.includes(n)&&D&&D.pw.some(p=>p[0]===f))out.push({n,d,k:"lt"});});
 	if(war)Object.entries(S.cmd||{}).forEach(([n,ds])=>{if(n!=="Luis Virelli"&&G.crew.includes(n)&&ds&&ds.length&&!out.some(x=>x.n===n))out.push({n,d:ds[0],k:"cmd"});});return out;}
 /* do we see them: a lookout on the corner, guards and cameras at the door, our own scouts, a friendly gang in the district */
 function see138(f,dist,id){const S=V138.see;let p=S.base;if(crewsIn24(dist).some(c=>c.lookout&&G.crew.includes(c.lookout)))p+=S.lookout;if(id){const o=gBld87(id);p+=Math.min(S.guardMax,S.guard*gd87(id).n);if(o&&!o.home)p+=S.up*(lv38(o,"look")+lv38(o,"cams"));}
-	if(G.lt&&G.lt.scout&&G.lt.scout.n&&G.lt.scout.on)p+=S.scout;const D=DISTRICTS.find(x=>x.id===dist);if(D&&D.pw.some(q=>q[0]!==f&&FAC[q[0]]&&FAC[q[0]].kind==="gang"&&relOf(q[0])>=20))p+=S.friend;return Math.min(S.max,p);}
+	if(G.lt&&G.lt.scout&&G.lt.scout.n&&G.lt.scout.on)p+=S.scout;const D=D139().find(x=>x.id===dist);if(D&&D.pw.some(q=>q[0]!==f&&FAC[q[0]]&&FAC[q[0]].kind==="gang"&&relOf(q[0])>=20))p+=S.friend;return Math.min(S.max,p);}
 /* ---- scouting: a gang that is angry looks for our buildings and our people ---- */
 function scout138(f,day){const V=v138Fix(),O=o138(f),r=rng(G.seed+"|sc138|"+f+"|"+day),live=V.sc.filter(s=>s.f===f&&!s.done);if(live.length>=V138.scoutMax)return null;const A=allow138(f);
 	const T=blds138(f).filter(id=>!found138(id,f)&&!live.some(s=>s.t===id)).map(id=>({k:"b",t:id,d:gBld87(id).dist}));
@@ -38114,12 +38114,12 @@ Object.assign(OUT14,{eye138:"👁️ Prices paid to gangs, lying low"});
 /* ---- the ladder: one step at a time, never from nothing ---- */
 function live138(){return v138Fix().mv.filter(m=>!m.done);}
 function crew138(id){return ((G.sc24||{}).crews||[]).find(c=>c.id===id);}
-function men138(c){return [c.hustler,...(c.dealers||[]),c.lookout].filter(n=>n&&G.crew.includes(n)&&crewStatus(n)!=="hurt");}
+function men138(c){return [c.hustler,...(c.dealers||[]),c.lookout].filter(n=>n&&G.crew.includes(n)&&crewStatus(n)!=="hurt"&&!((G.v139||{}).hd||{})[n]);}
 function pushCh138(m){const c=crew138(m.t);if(!c)return 0;const P=V138.push,A=ARM25[(G.v25&&G.v25.arm&&G.v25.arm[c.id])||0]||ARM25[0];let p=P.base+P.lvl*lvl138(m.f,c.dist)-P.arm*A.prot+(m.k==="push2"?P.hard:0);
 	if(c.lookout&&G.crew.includes(c.lookout))p-=P.lookout;const lt=(G.sc24.lt||{})[c.dist];if(lt&&G.crew.includes(lt)&&crewStatus(lt)!=="hurt")p-=P.lt;try{p-=P.guard*gHold87(c.trap);}catch(e){}return clamp(p,.1,.9);}
-function hitCh138(m){return clamp(V138.hit.base+V138.hit.lvl*lvl138(m.f,m.dist)-V138.hit.sho*shoOf87b(m.t),.1,.85);}
-function ch138(m){if(m.k==="push"||m.k==="push2")return pushCh138(m);if(m.k==="lt"||m.k==="cmd")return v138Fix().low[m.t]>m.due?0:hitCh138(m);if(m.k==="strike"){try{return 1-gHold87(m.t);}catch(e){return 1;}}return 0;}
-function mvName138(m){return m.k==="strike"?gName87(m.t):m.k==="push"||m.k==="push2"?((crew138(m.t)||{}).hustler||"a")+"'s corner":m.k==="warn"?"our corners":m.t;}
+function hitCh138(m){return clamp(V138.hit.base+V138.hit.lvl*lvl138(m.f,m.dist)+(m.c?V139.hit:0)-V138.hit.sho*shoOf87b(m.t),.1,.85);}
+function ch138(m){if(m.k==="push"||m.k==="push2")return pushCh138(m);if(m.k==="lt"||m.k==="cmd")return v138Fix().low[m.t]>m.due?0:hitCh138(m);if(m.k==="strike"||m.k==="sic"){try{return 1-gHold87(m.t);}catch(e){return 1;}}return 0;}
+function mvName138(m){return m.k==="word"?"our kilos":m.k==="squeeze"?"our suppliers":m.k==="convoy"?"a load":m.k==="strike"||m.k==="sic"?gName87(m.t):m.k==="push"||m.k==="push2"?((crew138(m.t)||{}).hustler||"a")+"'s corner":m.k==="warn"?"our corners":m.t;}
 function mkMove138(f,day){const V=v138Fix(),O=o138(f),r=rng(G.seed+"|mv138|"+f+"|"+day),A=allow138(f);if(!A)return null;
 	const top=Math.max(A,O.ref?Math.min(2,A+1):0);let st=O.pd&&A<5?1:Math.max(1,Math.min(O.st+1,top));
 	const T=take138(f),crews=T.d?crewsIn24(T.d).filter(c=>!(c.off138>day)&&men138(c).length):[],fb=blds138(f).filter(id=>found138(id,f)),pp=ppl138(f,st>=5).filter(p=>(V.pk[p.n]||{})[f]&&!(V.low[p.n]>day)&&crewStatus(p.n)!=="hurt"),lt=pp.filter(p=>p.k==="lt"),cm=pp.filter(p=>p.k==="cmd");
@@ -38127,7 +38127,7 @@ function mkMove138(f,day){const V=v138Fix(),O=o138(f),r=rng(G.seed+"|mv138|"+f+"
 	let k="",t="",dist=T.d;for(const w of want){if(w==="warn"){k=w;break;}if((w==="push"||w==="push2")&&crews.length){k=w;t=pick(r,crews).id;break;}if(w==="lt"&&lt.length){const p=pick(r,lt);k=w;t=p.n;dist=p.d;break;}if(w==="cmd"&&cm.length){const p=pick(r,cm);k=w;t=p.n;dist=p.d;break;}if(w==="strike"&&fb.length){k=w;t=pick(r,fb);dist=gBld87(t).dist;break;}}
 	if(!k)return null;const due=day+rnd138(r,V138.due),seen=k==="warn"||r()<Math.min(V138.see.max,see138(f,dist,k==="strike"?t:null)+V138.see.move)?1:0,pr=price138(f);
 	const m={id:"m"+(++V.seq),f,st,k,t,dist,d0:day,due,seen,price:A>=5?0:k==="warn"?pr:Math.round(pr*V138.priceUp/100)*100,roll:r(),roll2:r(),roll3:r(),ans:""};V.mv.push(m);if(V.mv.length>60)V.mv.splice(0,V.mv.length-60);
-	V.next=due+Math.max(1,Math.round(rnd138(r,V138.gap)*(A>=5?V138.warGap:1)));const nm=FAC[f].n;
+	setNx139(cityOf139(f),due+Math.max(1,Math.round(rnd138(r,V138.gap)*(A>=5?V138.warGap:1))));const nm=FAC[f].n;
 	if(k==="strike"&&seen)thr138(m);
 	if(seen){log138(`${KN138[k][0]} ${nm}: ${KN138[k][1].toLowerCase()}, ${fmtDate(due,1)}.`);alert({ic:KN138[k][0],imp:1,cat:"law",title:nm+": "+KN138[k][1].toLowerCase(),lines:[say138(m),"Needs you has the answers."]});}
 	return m;}
@@ -38142,9 +38142,9 @@ function hurt138(n,days){G.crewState[n]={st:"hurt",until:G.t+days};v138Fix().bac
 function kill138(n,why){const S=G.sc24||{};Object.keys(S.lt||{}).forEach(d=>{if(S.lt[d]===n)delete S.lt[d];});if(S.cmd)delete S.cmd[n];Object.values(G.lt||{}).forEach(x=>{if(x&&x.n===n)x.n="";});
 	if((G.recruits||{})[n]&&typeof v9Leave==="function")v9Leave(n,why);else G.crew=G.crew.filter(x=>x!==n);G.crewState[n]={st:"dead",until:1e9};}
 function end138(m,res,day){const O=o138(m.f);m.done=1;m.res=res;O.st=Math.max(1,m.st);O.d=day;O.low=0;if(res!=="paid")O.pd=0;}
-function resolve138(m,day){const V=v138Fix(),O=o138(m.f),nm=FAC[m.f].n,D=dn37(m.dist);
+function resolve138(m,day){if(K139.includes(m.k))return resolve139(m,day);const V=v138Fix(),O=o138(m.f),nm=FAC[m.f].n,D=dn37(m.dist);
 	if(m.k==="warn"){O.ref=1;end138(m,"refused",day);log138(`💬 ${nm}: no answer to their price.`);alert({ic:"💬",cat:"law",title:nm+" got no answer",lines:[`The day for their price passed. They will try to push a corner of ours in ${D}.`]});return;}
-	if(m.k==="strike"){const t=(G.threats||[]).find(x=>x.v138===m.id);if(!t){if(m.seen&&day<=m.due)thr138(m);else if(!m.seen&&gBld87(m.t)){const u={id:"t138"+m.id,f:m.f,dist:m.dist,own:m.t,strike:day,made:m.d0,v138:m.id,done:1};(G.threats=G.threats||[]).push(u);strikeBack(u,day);end138(m,"struck",day);}else end138(m,"struck",day);return;}if(t.done){end138(m,t.stopped?"stopped":"struck",day);}return;}
+	if(m.k==="strike"||m.k==="sic"){const t=(G.threats||[]).find(x=>x.v138===m.id);if(!t){if(m.seen&&day<=m.due)thr138(m);else if(!m.seen&&gBld87(m.t)){const u={id:"t138"+m.id,f:m.f,dist:m.dist,own:m.t,strike:day,made:m.d0,v138:m.id,done:1};(G.threats=G.threats||[]).push(u);strikeBack(u,day);end138(m,"struck",day);}else end138(m,"struck",day);return;}if(t.done){end138(m,t.stopped?"stopped":"struck",day);}return;}
 	if(m.k==="push"||m.k==="push2"){const c=crew138(m.t);if(!c){end138(m,"gone",day);return;}
 		if(m.ans==="back"){end138(m,"back",day);log138(`🚶 ${nm} found the corner empty.`);alert({ic:"🚶",cat:"law",title:nm+" found the corner empty",lines:[`${c.hustler}'s crew stayed away as you said. Nobody is hurt; the corner sells again on ${fmtDate(c.off138,1)}.`]});return;}
 		if(m.roll<pushCh138(m)){const M=men138(c),r=rng(G.seed+"|hit138|"+m.id),n=Math.min(M.length,1+(r()<.5?1:0)),hurt=[],dead=[];for(let i=0;i<n;i++){const j=Math.floor(r()*M.length),x=M.splice(j,1)[0];
@@ -38165,12 +38165,12 @@ function resolve138(m,day){const V=v138Fix(),O=o138(m.f),nm=FAC[m.f].n,D=dn37(m.
 	else{G.rep.fear=(G.rep.fear||0)+1;end138(m,"missed",day);log138(`🛡️ ${n} got away from ${nm}.`);alert({ic:"🛡️",imp:1,cat:"ops",title:n+" got away",lines:[`${nm} came for him in ${D} and missed. Fear +1.`]});}}
 /* the answers */
 function pay138(mid){const V=v138Fix(),m=V.mv.find(x=>x.id===mid),day=Math.floor(G.t);if(!m||m.done||!m.price)return;if(clean()+G.dirty<m.price){toast("Not enough money: "+money(m.price)+".");return;}
-	payAny(m.price);book14("eye138",m.price);const O=o138(m.f);m.ans="pay";m.done=1;m.res="paid";O.st=1;O.pd=1;O.ref=0;O.paid=day+V138.peace;O.d=day;V.sum=(V.sum||0)+m.price;addRel(m.f,2);
+	payAny(m.price);book14("eye138",m.price);const O=o138(m.f);m.ans="pay";m.done=1;m.res="paid";O.st=1;O.pd=1;O.ref=0;O.sq=0;O.paid=day+V138.peace;O.d=day;V.sum=(V.sum||0)+m.price;addRel(m.f,2);
 	(G.threats||[]).forEach(t=>{if(t.v138===m.id&&!t.done){t.done=1;t.stopped=1;}});log138(`💵 ${FAC[m.f].n} took ${money(m.price)}: quiet until ${fmtDate(O.paid,1)}.`);
 	toast(`${FAC[m.f].n} took the money. Quiet until ${fmtDate(O.paid,1)}.`);$("#modal").classList.remove("on");try{drawWeather(true);}catch(e){}renderAll();}
 function back138(mid){const m=v138Fix().mv.find(x=>x.id===mid),c=m&&crew138(m.t);if(!m||m.done||!c)return;m.ans="back";c.off138=m.due+2;log138(`🚶 ${c.hustler}'s crew stays off the corner until ${fmtDate(c.off138,1)}.`);toast("The crew stays away until "+fmtDate(c.off138,1)+".");$("#modal").classList.remove("on");renderAll();}
 {const _r=resolveMission;resolveMission=function(m){const before=G.reports.length,r0=_r.apply(this,arguments);try{const r=G.reports[G.reports.length-1];if(G.reports.length!==before&&r&&r.ok&&m.tgt&&["raid","driveby","kidnap","kill","burn"].includes(m.act))
-	live138().forEach(x=>{if(x.f===m.tgt.f&&x.dist===m.tgt.dist&&x.k!=="warn"&&x.k!=="strike"){end138(x,"stopped",Math.floor(G.t));G.rep.fear=(G.rep.fear||0)+1;log138(`⚔️ Our hit came first: ${FAC[x.f].n} called it off.`);alert({ic:"🛡️",imp:1,cat:"ops",title:"Their move is off",lines:[`${FAC[x.f].n} lost the nerve. Our hit came first. Fear +1.`]});}});}catch(e){console.warn("v138 hit first",e);}return r0;};}
+	live138().forEach(x=>{if((x.c?syn139(m.tgt.f)===x.f:x.f===m.tgt.f&&x.dist===m.tgt.dist)&&!["warn","strike","word","squeeze","sic"].includes(x.k)){end138(x,"stopped",Math.floor(G.t));G.rep.fear=(G.rep.fear||0)+1;log138(`⚔️ Our hit came first: ${FAC[x.f].n} called it off.`);alert({ic:"🛡️",imp:1,cat:"ops",title:"Their move is off",lines:[`${FAC[x.f].n} lost the nerve. Our hit came first. Fear +1.`]});}});}catch(e){console.warn("v138 hit first",e);}return r0;};}
 /* a corner that was pushed off sells nothing and needs no kilos until it is back */
 function off138(c){return c&&c.off138>G.t;}
 {const _w=why24;why24=function(c,d){const r=_w.apply(this,arguments);try{if(off138(c))return [0,"▼ off the corner until "+fmtDate(c.off138,1)];}catch(e){}return r;};}
@@ -38179,7 +38179,7 @@ function off138(c){return c&&c.off138>G.t;}
 	try{K.forEach(([L,e])=>{const d=(L.earned||0)-e;if(d){G.dirty-=d;L.earned=e;}});}catch(e){}return r;};}
 /* the old counter-move (a gang that hates us strikes) now needs a place it found; payback after our hit follows our men home */
 {const _t=threatsDaily;threatsDaily=function(day){const V=v138Fix(),keep={},n0=(G.threats||[]).length;
-	try{laGangs().forEach(f=>{const v=G.rel[f];if(v<=-20&&!blds138(f).some(id=>found138(id,f))&&!(G.lastHit&&G.lastHit.f===f&&day-G.lastHit.day<=12)){keep[f]=v;G.rel[f]=-19;}});}catch(e){}
+	try{gangs139().forEach(f=>{const v=G.rel[f];if(v<=-20&&!blds138(f).some(id=>found138(id,f))&&!(G.lastHit&&G.lastHit.f===f&&day-G.lastHit.day<=12)){keep[f]=v;G.rel[f]=-19;}});}catch(e){}
 	let r;try{r=_t.apply(this,arguments);}finally{Object.keys(keep).forEach(f=>{G.rel[f]=clamp(keep[f]+(G.rel[f]+19),-100,100);});}
 	try{(G.threats||[]).slice(n0).forEach(t=>{if(t.v138||!FAC[t.f])return;const pay=G.lastHit&&G.lastHit.f===t.f&&day-G.lastHit.day<=12;
 		if(pay){(V.fd[t.own]=V.fd[t.own]||{})[t.f]=V.fd[t.own][t.f]||{d:day,kn:1};return;}
@@ -38192,24 +38192,24 @@ function tick138(day){const V=v138Fix();if(!G.sc24)return;
 	Object.keys(V.low).forEach(n=>{if(V.low[n]<=day)delete V.low[n];});
 	Object.keys(V.fd).forEach(id=>{if(!gBld87(id))delete V.fd[id];});Object.keys(V.pk).forEach(n=>{if(!G.crew.includes(n))delete V.pk[n];});
 	V.sc.forEach(s=>{if(s.done)return;if(s.seeD&&!s.seen&&day>=s.seeD)scoutSeen138(s);if(day>=s.due)scoutEnd138(s,day);});V.sc=V.sc.filter(s=>!s.done||day-s.due<30);
-	V.mv.forEach(m=>{if(m.done)return;if(m.k==="strike"){if(m.seen||day>=m.due)resolve138(m,day);}else if(day>=m.due)resolve138(m,day);});
-	const gangs=laGangs();
+	V.mv.forEach(m=>{if(m.done)return;if(m.k==="strike"||m.k==="sic"){if(m.seen||day>=m.due)resolve138(m,day);if(m.done&&m.k==="sic")after139(m,day);}else if(day>=m.due)resolve138(m,day);});
+	const gangs=gangs139();
 	gangs.forEach(f=>{const O=V.o[f];if(!O||!O.st)return;const A=allow138(f);if(A<O.st){O.low=O.low||day;if(day-O.low>=V138.calm){O.st--;O.low=day;O.ref=0;if(!O.st)O.pd=0;}}else O.low=0;});
 	gangs.forEach(f=>{const A=allow138(f),O=V.o[f];if(!A&&!(O&&O.st))return;if(frac(G.seed,"scw138",f,day)<V138.scoutWk/7*(1+.25*A))scout138(f,day);});
-	if(day<(V.next||0)||live138().length)return;
-	const C=gangs.map(f=>({f,A:allow138(f),O:o138(f)})).filter(x=>x.A>0&&!(x.O.paid>day)&&(x.O.st<Math.max(x.A,x.O.ref?2:0)||x.O.pd||day-x.O.d>=V138.peace)).sort((a,b)=>b.A-a.A||relOf(a.f)-relOf(b.f));
-	for(const x of C){if(mkMove138(x.f,day))break;}}
+	cities139().forEach(city=>{if(day<nx139(city)||live138().some(m=>!m.c&&cityOf139(m.f)===city))return;  /* one open move a city */
+		const C=gangs.filter(f=>cityOf139(f)===city).map(f=>({f,A:allow138(f),O:o138(f)})).filter(x=>x.A>0&&!(x.O.paid>day)&&(x.O.st<Math.max(x.A,x.O.ref?2:0)||x.O.pd||day-x.O.d>=V138.peace)).sort((a,b)=>b.A-a.A||relOf(a.f)-relOf(b.f));
+		for(const x of C){if(mkMove138(x.f,day))break;}});}
 {const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);try{if(!MAPWIN)tick138(day);}catch(e){console.warn("v138 tick",e);}return r;};}
 /* ---- what the player sees: Needs you, two popups, the Street War page, the building file ---- */
 Object.assign(KIND117,{mv138:{sp:"sec",st:"ANSWERED",c:"i",v:["{a}, {L}. They told us the day; the answer is ours.","They are coming, {L}: {a}.","{a}. Pay, stand or strike first, {L}."]},sc138:{sp:"sec",st:"SEEN OFF",c:"n",v:["Somebody watches us, {L}: {a}.","Eyes on us, {L}. {a}.","{a}. What they find, they can hit."]}});
 try{Object.assign(SEL117,{mv138:["#modal [data-pay138]","#modal [data-a138]"],sc138:["#modal [data-a138]"]});Object.assign(TXT117,{mv138:"Click: pay, stand or strike first",sc138:"Click: run them off, or guard"});}catch(e){}
-{const _na=needsAll64;needsAll64=function(){const out=_na.apply(this,arguments);try{const day=Math.floor(G.t);live138().forEach(m=>{if(!m.seen||m.k==="strike")return;const left=Math.max(0,m.due-day);
+{const _na=needsAll64;needsAll64=function(){const out=_na.apply(this,arguments);try{const day=Math.floor(G.t);live138().forEach(m=>{if(!m.seen||m.k==="strike"||m.k==="sic")return;const left=Math.max(0,m.due-day);
 		out.push({id:"mv138:"+m.id,ic:KN138[m.k][0],lv:left<=3?"hot":"wat",u:92-Math.min(30,left)*1.5,t:FAC[m.f].n+": "+KN138[m.k][1].toLowerCase()+" — "+mvName138(m),s:`${fmtDate(m.due,1)}, ${left} day${left===1?"":"s"} from now, ${dn37(m.dist)}.${m.price?" Their price: "+money(m.price)+".":""}`,go:["mv138",m.id]});});
 	v138Fix().sc.forEach(s=>{if(s.done||!s.seen)return;const left=Math.max(0,s.due-day);out.push({id:"sc138:"+s.id,ic:"👁️",lv:"wat",u:60-left,t:FAC[s.f].n+" is watching "+tName138(s),s:`${dn37(s.dist)}, until about ${fmtDate(s.due,1)}. What they find, they can hit.`,go:["sc138",s.id]});});}catch(e){console.warn("v138 needs",e);}return out;};}
 {const _g=go64;go64=function(x){if(x&&x.go&&x.go[0]==="mv138"){$("#modal").classList.remove("on");return pop138(x.go[1]);}if(x&&x.go&&x.go[0]==="sc138"){$("#modal").classList.remove("on");return spop138(x.go[1]);}return _g.apply(this,arguments);};}
 function pips138(n){return `<span class="pp138" data-tip="${esc("Step "+n+" of 5: "+STEP138[n][1])}">${[1,2,3,4,5].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</span>`;}
-const HOW138="A gang answers what we take from it, never that we are there. WE TAKE = our corner crews (and the crews we flipped from it) against the corners of its district, by its weight there (the strongest gang minds first); Queen's Night is nobody's market. Steps: from "+V138.thr.map(x=>Math.round(x*100)+"%").join(" · ")+" → a price · a push (men hurt) · a hard push or a lieutenant (men can die) · a strike on a building or a lieutenant; a gang at war uses all of it and the commanders. One step at a time, one move every "+V138.gap[0]+"–"+V138.gap[1]+" days in the city. A paid price buys "+V138.peace+" days and keeps it at step 1; no answer lets them push. They can only hit what they FOUND: every week an angry gang scouts our buildings and our lieutenants. A trap house is found easily, a safe house, a warehouse or a lab hardly; a flat in a block is known sooner but has room for two more guards, a duplex for one; hidden walls, a quiet house, lookouts and cameras hide a place; guards are seen but stop the strike. A lookout on the corner, guards, cameras, our scouts and a friendly gang let us SEE them watch or come — then we can run them off, guard, lie low, pay, pull the crew back, or hit them first in that district (a raid, a drive-by, a kidnap or a kill). The police hold back too: a flat in a block ×"+V138.form.apt.cop+", a duplex ×"+V138.form.dup.cop+", a guarded place up to −"+Math.round(V138.cop*100)+"% raids. [PROPOSED]";
-function eye138(){const V=v138Fix(),day=Math.floor(G.t),rows=[];laGangs().forEach(f=>{const O=V.o[f]||{st:0},T=take138(f),A=allow138(f),fb=blds138().filter(id=>(found138(id,f)||{}).kn),sc=V.sc.filter(s=>s.f===f&&!s.done&&s.seen),m=live138().find(x=>x.f===f&&x.seen),pk=Object.keys(V.pk).filter(n=>(V.pk[n][f]||{}).kn);
+const HOW138="A gang answers what we take from it, never that we are there. WE TAKE = our corner crews (and the crews we flipped from it) against the corners of its district, by its weight there (the strongest gang minds first); Queen's Night is nobody's market until a city knows it. Steps: from "+V138.thr.map(x=>Math.round(x*100)+"%").join(" · ")+" → a price · a push (men hurt) · a hard push or a lieutenant (men can die) · a strike on a building or a lieutenant; a gang at war uses all of it and the commanders. One step at a time, one move every "+V138.gap[0]+"–"+V138.gap[1]+" days in the city. A paid price buys "+V138.peace+" days and keeps it at step 1; no answer lets them push. They can only hit what they FOUND: every week an angry gang scouts our buildings and our lieutenants. A trap house is found easily, a safe house, a warehouse or a lab hardly; a flat in a block is known sooner but has room for two more guards, a duplex for one; hidden walls, a quiet house, lookouts and cameras hide a place; guards are seen but stop the strike. A lookout on the corner, guards, cameras, our scouts and a friendly gang let us SEE them watch or come — then we can run them off, guard, lie low, pay, pull the crew back, or hit them first in that district (a raid, a drive-by, a kidnap or a kill). The police hold back too: a flat in a block ×"+V138.form.apt.cop+", a duplex ×"+V138.form.dup.cop+", a guarded place up to −"+Math.round(V138.cop*100)+"% raids. [PROPOSED]";
+function eye138(){const V=v138Fix(),day=Math.floor(G.t),rows=[];gangs139().forEach(f=>{const O=V.o[f]||{st:0},T=take138(f),A=allow138(f),fb=blds138().filter(id=>(found138(id,f)||{}).kn),sc=V.sc.filter(s=>s.f===f&&!s.done&&s.seen),m=live138().find(x=>x.f===f&&x.seen),pk=Object.keys(V.pk).filter(n=>(V.pk[n][f]||{}).kn);
 		if(!O.st&&!A&&!fb.length&&!sc.length&&!m)return;rows.push({f,O,T,A,fb,sc,m,pk});});
 	rows.sort((a,b)=>(b.O.st||0)-(a.O.st||0)||b.T.v-a.T.v);
 	const body=rows.length?T(["Gang","Step","We take","They found","Watching now","Their next move",""],rows.map(x=>[`${FAC[x.f].em||""} <b>${esc(FAC[x.f].n)}</b>`,pips138(x.O.st||0)+` <span>${STEP138[x.O.st||0][1]}</span>`+(x.O.paid>day?` <span class="ok" data-tip="Paid: quiet until ${fmtDate(x.O.paid,1)}">💵 paid</span>`:""),
@@ -38218,18 +38218,18 @@ function eye138(){const V=v138Fix(),day=Math.floor(G.t),rows=[];laGangs().forEac
 		x.sc.length?x.sc.map(s=>`<button class="btn ghost" data-go138="s:${s.id}">👁️ ${esc(tName138(s))}</button>`).join(" "):"—",
 		x.m?`${KN138[x.m.k][0]} ${esc(KN138[x.m.k][1])} · ${fmtDate(x.m.due,1)}`:"—",x.m&&x.m.k!=="strike"?`<button class="buy g" data-go138="m:${x.m.id}">ANSWER</button>`:""]))
 		:`<div class="lockbox">🕊️ No gang has an eye on us. Take corners in a gang's district and it will.</div>`;
-	return `<h3>👁️ Their eye on us ${ii(HOW138)}</h3><div class="ey138">${body}</div>`;}
+	return `<h3>👁️ Their eye on us ${ii(HOW138)}</h3><div class="ey138">${body}</div>`+eye139();}
 {const _s=swPage;swPage=function(){const h=_s.apply(this,arguments);try{const i=h.indexOf("<h3>Wars");return i>=0?h.slice(0,i)+eye138()+h.slice(i):h+eye138();}catch(e){console.warn("v138 page",e);return h;}};}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-go138],[data-a138],[data-pay138],[data-low138],[data-arm138]");if(!b)return;
 	if(b.dataset.go138){const [k,id]=b.dataset.go138.split(":");return k==="m"?pop138(id):spop138(id);}
 	if(b.dataset.pay138)return pay138(b.dataset.pay138);if(b.dataset.arm138){const m=v138Fix().mv.find(x=>x.id===b.dataset.arm138);if(m&&crew138(m.t)){arm25(m.t,((G.v25.arm||{})[m.t]||0)+1);pop138(m.id);}return;}if(b.dataset.low138)return lieLow138(b.dataset.low138);
 	const [a,id]=b.dataset.a138.split(":"),V=v138Fix(),m=V.mv.find(x=>x.id===id),s=V.sc.find(x=>x.id===id);
-	if(a==="back")return back138(id);if(a==="run")return runOff138(id);if(a==="guard"){const t=s?s.t:m?(m.k==="strike"?m.t:(crew138(m.t)||{}).trap):"";if(t)guardOne87(t);return;}
+	if(a==="back")return back138(id);if(a==="run")return runOff138(id);if(a==="guard"){const t=s?s.t:m?(m.k==="strike"||m.k==="sic"?m.t:(crew138(m.t)||{}).trap):"";if(t)guardOne87(t);return;}
 	if(a==="map"){const d=(m||s||{}).dist;$("#modal").classList.remove("on");try{if(mapOpen())post(MAPREF,{gg:"zoom",d});else{if(G.ui.tab!=="map")showTab("map");if(G.ui.level!=="city")setLevel("city");zoomTo(d);}}catch(e){}}});
-DEAL72.push(["#modal [data-pay138]",b=>{const m=v138Fix().mv.find(x=>x.id===b.dataset.pay138);if(!m||m.done)return null;return {ic:"💵",kick:m.k==="warn"?"THEIR PRICE":"CALL IT OFF",title:FAC[m.f].n,who:KN138[m.k][1]+" · "+dn37(m.dist),lines:[[m.k==="warn"?"Their price":"Their price, once they are on the way",m.price]],pay:m.price,tiles:[["Quiet for",V138.peace+" days"],["They stay at","Step 1 · a price"],["Then","they ask again"]],ok:"PAY"};}]);
+DEAL72.push(["#modal [data-pay138]",b=>{const m=v138Fix().mv.find(x=>x.id===b.dataset.pay138);if(!m||m.done)return null;return {ic:"💵",kick:m.k==="warn"?"THEIR PRICE":m.k==="word"?"THE PLAZA FEE":"CALL IT OFF",title:FAC[m.f].n,who:KN138[m.k][1]+(m.c?"":" · "+dn37(m.dist)),lines:[[m.k==="warn"?"Their price":m.k==="word"?"Their fee for a month of our kilos":"Their price, once they are on the way",m.price]],pay:m.price,tiles:[["Quiet for",V138.peace+" days"],["They stay at",m.c?"Step 1 · a word":"Step 1 · a price"],["Then","they ask again"]],ok:"PAY"};}]);
 DEAL72.push(["#modal [data-arm138]",b=>{const m=v138Fix().mv.find(x=>x.id===b.dataset.arm138),c=m&&crew138(m.t);if(!c)return null;const cur=(G.v25.arm||{})[c.id]||0,nx=ARM25[cur+1];if(!nx)return null;return {ic:"🔫",kick:"ARM THE CREW",title:short22(c.hustler)+"'s crew",who:nx.gear,lines:[[nx.n+" gear",nx.cost-ARM25[cur].cost]],pay:nx.cost-ARM25[cur].cost,tiles:[["Now",ARM25[cur].n],["Then",nx.n],["A push gets through",Math.round(pushCh138(m)*100)+"% now"]],ok:"ARM"};}]);
 DEAL72.push(["#modal [data-low138]",b=>{const n=b.dataset.low138;return {ic:"🚗",kick:"LIE LOW",title:short22(n),who:"a motel, a driver, another car",lines:[["Two weeks out of sight",V138.lieCost]],pay:V138.lieCost,tiles:[["Out of sight",V138.lie+" days"],["They","cannot find or reach him"],["His seat","he keeps it"]],ok:"LIE LOW"};}]);
-function pop138(mid){const V=v138Fix(),m=V.mv.find(x=>x.id===mid);if(!m)return;const day=Math.floor(G.t),nm=FAC[m.f].n,O=o138(m.f),ch=Math.round(ch138(m)*100),person=m.k==="lt"||m.k==="cmd",corner=m.k==="push"||m.k==="push2";
+function pop138(mid){const V=v138Fix(),m=V.mv.find(x=>x.id===mid);if(!m)return;if(m.c)return pop139(mid);const day=Math.floor(G.t),nm=FAC[m.f].n,O=o138(m.f),ch=Math.round(ch138(m)*100),person=m.k==="lt"||m.k==="cmd",corner=m.k==="push"||m.k==="push2";
 	const cards=[["WHO",`${FAC[m.f].em||""} ${esc(nm)}`],["STEP",`${m.st} · ${STEP138[m.st][1]}`],["WHEN",m.done?"over":`${fmtDate(m.due,1)} · ${Math.max(0,m.due-day)} d`],["WHERE",esc(dn37(m.dist))],["TARGET",esc(mvName138(m))],m.k==="warn"?["THEIR PRICE",money(m.price)]:["THEY GET THROUGH",`<span class="${ch>=50?"bad":"ok"}">${ch}%</span>`]];
 	const B=[];if(!m.done){if(m.price)B.push(btn62(`💵 ${m.k==="warn"?"PAY":"PAY THEM OFF"} ${money(m.price)}`,"gd62","",`data-pay138="${m.id}"`));
 		if(corner){B.push(btn62(m.ans==="back"?"🚶 THE CREW STAYS AWAY":"🚶 PULL THE CREW BACK","","",`data-a138="back:${m.id}" ${m.ans==="back"?"disabled":""} data-tip="Nobody gets hurt. The corner sells nothing until two days after their day, and they count it as theirs."`));{const cur=(G.v25.arm||{})[m.t]||0,nx=ARM25[cur+1];B.push(btn62(nx?`🔫 ${nx.n.toUpperCase()} GEAR ${money(nx.cost-ARM25[cur].cost)}`:"🔫 FULLY ARMED","","",nx?`data-arm138="${m.id}" data-tip="${esc("Heavier gear makes a push fail more often: "+nx.gear+".")}"`:"disabled"));}B.push(btn62("🛡️ GUARD THE HOUSE","","",`data-a138="guard:${m.id}"`));}
@@ -38248,6 +38248,151 @@ function spop138(sid){const V=v138Fix(),s=V.sc.find(x=>x.id===sid);if(!s)return;
 	g.insertAdjacentHTML("afterbegin",(K.length?`<span class="ws87 fd138" data-tip="${esc("Found by "+K.map(f=>FAC[f].n).join(", ")+": they can strike this place. A guard stops most strikes.")}">👁️ FOUND</span>`:"")+(F?`<span class="gs87b fm138" data-tip="${esc("To a gang: found ×"+F.known+", room for "+F.room+" more guard"+(F.room===1?"":"s")+". To the police: raids ×"+F.cop+", and fewer still with a guard. [PROPOSED]")}">${F.n}</span>`:""));}}catch(e){}return r;};}
 try{TUTOR["under|Street War"]=(TUTOR["under|Street War"]||"")+" THEIR EYE ON US: "+HOW138;}catch(e){}
 /* ===================== end v138 ===================== */
+/* ===================== v139: the cartels, Queen's Night known in phases, the other cities — a cartel counts the kilos we sell in its cities that are not its own, takes our people to learn where we are, and climbs seven steps; our own drug is free until a city knows it (the owner, Session 79) ===================== */
+const V139={ph:[.5,5,25,100],qw:[0,0,.5,1,1],qc:[0,0,0,.5,1],thr:[10,25,50,100,200,400],gap:[10,18],warGap:.5,calm:30,fee:1200,feeMin:10000,feeUp:1.5,peace:30,due:[5,9],sq:.25,sqDays:30,
+	ab:{base:.6,lookout:.1,arm:.4,talk:2,hold:[4,8],hurt:[14,30],kill:.25,ransom:25000,ransomLt:60000},load:{share:.3,max:20},sicKill:.6,hit:.15,see:-.1};
+const PH139=["Unknown","A rumour","On the street","Wanted","A threat"];
+const STEP139=[["·","Quiet"],["💬","A word"],["🧊","Supply squeezed"],["🕳️","Abductions"],["🚚","Loads hit"],["💀","Sicarios"],["👑","The top"],["⚔️","War"]];
+const K139=["word","squeeze","abduct","convoy"];
+Object.assign(KN138,{word:["💬","A word from the cartel"],squeeze:["🧊","Our supply squeezed"],abduct:["🕳️","An abduction"],convoy:["🚚","A hit on a load"],sic:["💀","Sicarios at a building"]});
+function v139Fix(){if(!G.v139)G.v139={kg:{},kgl:{},buy:{},buyl:{},qn:{},hd:{},cn:{}};const V=G.v139;["kg","kgl","buy","buyl","qn","hd","cn"].forEach(k=>{V[k]=V[k]||{};});return V;}
+/* ---- the other cities: every district of a city where we stand or sell counts like a district of Los Angeles ---- */
+function sig139(){const O=G.own||[],V=G.v139||{};let r=0;for(let i=0;i<O.length;i++){const x=O[i].ready;if(x&&G.t<x)r++;}return G.seed+"|"+Math.floor(G.t)+"|"+O.length+"|"+r+"|"+(((G.sc24||{}).crews||[]).length)+"|"+Object.keys(V.kg||{}).length+"|"+Object.keys(V.kgl||{}).length;}
+function cities139(){const k=sig139();if(cities139.k===k)return cities139.v;cities139.k=k;return cities139.v=cities139x();}
+function B139(){const k=sig139();if(B139.k===k)return B139.v;const DD=D139(),ix=new Map(DD.map(d=>[d.id,d])),out=[];["piz1","piz2"].concat((G.own||[]).filter(o=>v10Ready(o)).map(o=>o.id)).forEach(id=>{const o=gBld87(id),D=o&&ix.get(o.dist);if(D)out.push([id,D]);});B139.k=k;return B139.v=out;}
+function cities139x(){const s=new Set(["Los Angeles"]);try{cities87().forEach(c=>s.add(c));}catch(e){}try{((G.sc24||{}).crews||[]).forEach(c=>{const u=unit28(c.dist);if(u&&u.city)s.add(u.city);});}catch(e){}const V=G.v139;if(V)[V.kg,V.kgl].forEach(K=>Object.keys(K||{}).forEach(c=>s.add(c)));return [...s];}
+function D139(){const cs=cities139().filter(c=>c!=="Los Angeles").sort().join("|");if(D139.k===cs&&D139.s===G.seed)return D139.v;const out=DISTRICTS.slice();cs.split("|").filter(Boolean).forEach(c=>{try{districtsOf(c).forEach(u=>{const P=findPlace(typeof u==="string"?u:u.id);if(P&&P.pw&&!out.includes(P))out.push(P);});}catch(e){}});
+	D139.k=cs;D139.s=G.seed;D139.g=null;return D139.v=out;}
+function gangs139(){const D=D139();if(D139.g)return D139.g.l;const m=new Map();D.forEach(d=>(d.pw||[]).forEach(p=>{if(FAC[p[0]]&&FAC[p[0]].kind==="gang"&&!m.has(p[0]))m.set(p[0],(unit28(d.id)||{}).city||"Los Angeles");}));D139.g={l:[...m.keys()],m};return D139.g.l;}
+function cityOf139(f){gangs139();return (D139.g&&D139.g.m.get(f))||"Los Angeles";}
+function nx139(c){const V=v138Fix();return c==="Los Angeles"?(V.next||0):((V.nx||{})[c]||0);}
+function setNx139(c,d){const V=v138Fix();if(c==="Los Angeles")V.next=d;else{V.nx=V.nx||{};V.nx[c]=d;}}
+/* ---- Queen's Night: a city gets to know it by the kilos we sold there; word travels inside a state ---- */
+function qn139(city){const V=v139Fix();return V.qn[city]=V.qn[city]||{tot:0,ph:0};}
+function ph139(city){const V=v139Fix(),Q=V.qn[city];let p=Q?Q.ph:0;if(p<1){const pr=(city90(city)||{}).prov;if(pr&&Object.keys(V.qn).some(c=>c!==city&&V.qn[c].ph>=3&&(city90(c)||{}).prov===pr))p=1;}return p;}
+function own139(c){let p=c.prod;if(!p){const L=(G.lines||[]).find(l=>l.id===c.line);p=L&&L.prod;}if(!OWN138.includes(p))return 1;try{return V139.qw[ph139((unit28(c.dist)||{}).city||"Los Angeles")]||0;}catch(e){return 0;}}
+function add139(city,prod,kg){kg=+kg||0;if(!city||!(kg>0))return;const V=v139Fix(),K=V.kg[city]=V.kg[city]||{c:0,q:0};if(!OWN138.includes(prod)){K.c=+(K.c+kg).toFixed(2);return;}
+	K.q=+(K.q+kg).toFixed(2);const Q=qn139(city);Q.tot=+(Q.tot+kg).toFixed(2);const n=V139.ph.filter(x=>Q.tot>=x).length;if(n>Q.ph){Q.ph=n;Q.d=Math.floor(G.t);const X=synC139(city);
+		log138(`👑 ${city} knows Queen's Night: ${PH139[n].toLowerCase()}.`);alert({ic:"👑",imp:n>=2,cat:"street",title:`Queen's Night in ${city}: ${PH139[n].toLowerCase()}`,lines:[n===1?"People talk about it. Nobody here sells anything like it, so nobody minds yet."
+			:n===2?"It is seen on the street now. The gangs of the city start to count our Queen's Night corners as corners taken from them (by half)."
+			:n===3?`Their buyers ask for it. The gangs count every Queen's Night corner in full${X?", and "+FAC[X].n+" starts to count its kilos (by half)":""}. Word reaches the other cities of the state.`
+			:`It eats their market. ${X?FAC[X].n:"The cartel"} counts every kilo of it as a kilo taken, and will want the place it is made.`]});}}
+function kg139(city){const V=v139Fix(),a=V.kg[city]||{c:0,q:0},b=V.kgl[city]||{c:0,q:0};return {c:Math.max(a.c,b.c),q:Math.max(a.q,b.q)};}
+{const _c=crewWeek24;crewWeek24=function(day){const r=_c.apply(this,arguments);try{if(!MAPWIN)((G.sc24&&G.sc24.crews)||[]).forEach(c=>{const L=(G.lines||[]).find(l=>l.id===c.line);if(L&&c.got25>0&&!off138(c))add139((unit28(c.dist)||{}).city||"Los Angeles",L.prod,c.got25);});}catch(e){console.warn("v139 kg",e);}return r;};}
+{const _s=ship31;ship31=function(city,prod,kg,auto){const r=_s.apply(this,arguments);try{if(!MAPWIN&&r>0)add139(city,prod,r);}catch(e){}return r;};}
+/* ---- whose kilos: the cartel a city names, what we bought from it, what we sold there ---- */
+function syn139(f){let k=f;for(let i=0;i<4&&k;i++){const F=FAC[k];if(!F)return "";if(F.kind==="syn")return k;k=F.patron;}return "";}
+function synC139(city){const q=(city90(city)||{}).q;return q&&FAC[q.syn]&&FAC[q.syn].kind==="syn"?q.syn:"";}
+function syns139(){const s=new Set();cities139().forEach(c=>{const x=synC139(c);if(x)s.add(x);});Object.keys(v138Fix().o).forEach(f=>{if(FAC[f]&&FAC[f].kind==="syn"&&v138Fix().o[f].st)s.add(f);});return [...s];}
+function buy139(sup,kg){const x=syn139(sup);if(!x||!(kg>0))return;const V=v139Fix();V.buy[x]=+((V.buy[x]||0)+kg).toFixed(2);}
+function bought139(x){const V=v139Fix();return Math.max(V.buy[x]||0,V.buyl[x]||0);}
+{const _d=drop24;drop24=function(d){const p=d&&d.prod,b=(G.stash||{})[p]||0;const r=_d.apply(this,arguments);try{const diff=((G.stash||{})[p]||0)-b;if(d&&d.side==="buy"&&diff>0)buy139(d.sup,diff);}catch(e){}return r;};}
+{const _r=run36;run36=function(o,first){const r=_r.apply(this,arguments);try{if(r&&o&&!MAPWIN){if(o.side==="buy")buy139(o.fac||o.org,o.kg);else{const c=(o.cities||[])[0];if(c&&syn139(o.fac||o.org)!==synC139(c))add139(c,o.prod,o.kg);}}}catch(e){}return r;};}
+{const _m=v10DealsMonthly;v10DealsMonthly=function(){const b=Object.assign({},G.stash||{}),L=(G.deals2||[]).slice();const r=_m.apply(this,arguments);try{L.forEach(d=>{if(d.side!=="buy")return;const diff=((G.stash||{})[d.prod]||0)-(b[d.prod]||0);if(diff>0){const kg=Math.min(d.kg,diff);buy139(d.f,kg);b[d.prod]=(b[d.prod]||0)+kg;}});}catch(e){}return r;};}
+{const _p=price36;price36=function(o,kg){const p=_p.apply(this,arguments);try{if(o&&o.side==="buy"&&sq139(o.fac||o.org))return Math.round(p*(1+V139.sq));}catch(e){}return p;};}
+function take139(x){const rows=[];let sold=0;cities139().forEach(c=>{if(synC139(c)!==x)return;const K=kg139(c),ph=ph139(c),v=K.c+K.q*V139.qc[ph];if(K.c||K.q)rows.push({city:c,c:K.c,q:K.q,ph,v});sold+=v;});const b=bought139(x);return {v:Math.max(0,+(sold-b).toFixed(1)),sold:+sold.toFixed(1),b,rows};}
+function allow139(x){const t=take139(x).v;let a=V139.thr.filter(n=>t>=n).length;if(a&&relOf(x)<=V87.warRel)a=7;return a;}
+function fee139(x){return Math.max(V139.feeMin,Math.round(take139(x).v*V139.fee/100)*100);}
+function fnd139(id,x){const F=v138Fix().fd[id]||{};return !!F[x]||Object.keys(F).some(g=>syn139(g)===x);}
+function knows139(n,x){const P=v138Fix().pk[n]||{};return !!P[x]||Object.keys(P).some(g=>syn139(g)===x);}
+/* ---- the cartel's ladder ---- */
+function crewsOf139(x){return ((G.sc24||{}).crews||[]).filter(c=>synC139((unit28(c.dist)||{}).city||"Los Angeles")===x&&!off138(c));}
+function abCh139(m){const c=((G.sc24||{}).crews||[]).find(c=>[c.hustler,...(c.dealers||[]),c.lookout].includes(m.t)),A=V139.ab;let p=A.base;if(c){const g=ARM25[(G.v25&&G.v25.arm&&G.v25.arm[c.id])||0]||ARM25[0];p-=A.arm*g.prot;if(c.lookout&&c.lookout!==m.t&&G.crew.includes(c.lookout))p-=A.lookout;}else p-=.03*shoOf87b(m.t);return clamp(p,.1,.85);}
+function mkMove139(x,day){const V=v138Fix(),O=o138(x),r=rng(G.seed+"|mv139|"+x+"|"+day),A=allow139(x);if(!A)return null;
+	const top=Math.max(A,O.ref?Math.min(2,A+1):0);const st=O.pd&&A<7?1:Math.max(1,Math.min(O.st+1,top));
+	const crews=crewsOf139(x),men=[];crews.forEach(c=>men138(c).forEach(n=>{if(n!=="Luis Virelli"&&!fam138(n)&&!(V.low[n]>day))men.push({n,d:c.dist});}));
+	const fb=blds138().filter(id=>fnd139(id,x)),P=[];Object.entries((G.sc24||{}).lt||{}).forEach(([d,n])=>{if(n&&n!=="Luis Virelli"&&G.crew.includes(n)&&synC139((unit28(d)||{}).city||"Los Angeles")===x&&knows139(n,x)&&!(V.low[n]>day)&&crewStatus(n)!=="hurt")P.push({n,d,k:"lt"});});
+	Object.entries((G.sc24||{}).cmd||{}).forEach(([n,ds])=>{if(n!=="Luis Virelli"&&G.crew.includes(n)&&ds&&ds.length&&knows139(n,x)&&!(V.low[n]>day)&&crewStatus(n)!=="hurt"&&synC139((unit28(ds[0])||{}).city||"Los Angeles")===x)P.push({n,d:ds[0],k:"cmd"});});
+	const lt=P.filter(p=>p.k==="lt"),cm=P.filter(p=>p.k==="cmd"),qn4=cities139().some(c=>synC139(c)===x&&ph139(c)>=4),stash=Object.keys(G.stash||{}).filter(k=>G.stash[k]>0).sort((a,b)=>G.stash[b]-G.stash[a])[0];
+	const want=st===1?["word"]:st===2?["squeeze"]:st===3?["abduct"]:st===4?["convoy","abduct"]:st===5?(r()<.6?["sic","lt","abduct"]:["lt","sic","abduct"]):st===6?["cmd","sic","lt","abduct"]:pick(r,[["sic","cmd","lt","abduct"],["abduct","convoy","sic"],["cmd","lt","sic","abduct"],["convoy","sic","abduct"]]);
+	let k="",t="",dist=(crews[0]||{}).dist||((fb[0]&&gBld87(fb[0]))||{}).dist||DISTRICTS[0].id;
+	for(const w of want){if(w==="word"||w==="squeeze"){k=w;break;}if(w==="abduct"&&men.length){const p=pick(r,men);k=w;t=p.n;dist=p.d;break;}if(w==="convoy"&&stash){k=w;t=stash;break;}if(w==="sic"&&fb.length){const labs=qn4?fb.filter(id=>gBld87(id).k==="lab"):[];k=w;t=pick(r,labs.length?labs:fb);dist=gBld87(t).dist;break;}if(w==="lt"&&lt.length){const p=pick(r,lt);k=w;t=p.n;dist=p.d;break;}if(w==="cmd"&&cm.length){const p=pick(r,cm);k=w;t=p.n;dist=p.d;break;}}
+	if(!k)return null;const due=day+rnd138(r,V139.due),seen=k==="word"||k==="squeeze"||r()<clamp(see138(x,dist,k==="sic"?t:null)+V139.see,.05,V138.see.max)?1:0,fee=fee139(x);
+	const m={id:"m"+(++V.seq),f:x,c:1,st,k,t,dist,d0:day,due,seen,price:A>=7?0:k==="word"?fee:Math.round(fee*V139.feeUp/100)*100,roll:r(),roll2:r(),roll3:r(),ans:""};V.mv.push(m);if(V.mv.length>60)V.mv.splice(0,V.mv.length-60);
+	v139Fix().cn[x]=due+Math.max(1,Math.round(rnd138(r,V139.gap)*(A>=7?V139.warGap:1)));
+	if(k==="sic"&&seen)thr138(m);
+	if(seen){log138(`${KN138[k][0]} ${FAC[x].n}: ${KN138[k][1].toLowerCase()}, ${fmtDate(due,1)}.`);alert({ic:KN138[k][0],imp:1,cat:"law",title:FAC[x].n+": "+KN138[k][1].toLowerCase(),lines:[say139(m),"Needs you has the answers."]});}
+	return m;}
+function say139(m){const nm=FAC[m.f].n,day=fmtDate(m.due,1),T=take139(m.f);
+	return m.k==="word"?`${nm} sent a man: we sell ${T.v} kg a month in their cities that did not come from them. Buy from them, or pay ${money(m.price)} by ${day} for ${V139.peace} quiet days. No answer, and they squeeze our supply.`
+		:m.k==="squeeze"?`${nm} tells every supplier that we are not friends. From ${day} every kilo we buy costs ${Math.round(V139.sq*100)}% more for ${V139.sqDays} days — unless we pay them off first.`
+		:m.k==="abduct"?`${nm} wants to know where we are. Around ${day} they will try to take ${m.t} off the street in ${dn37(m.dist)} and ask him. What he knows, they will know — and their gangs with them.`
+		:m.k==="convoy"?`${nm} knows a load of ours moves around ${day}. They will take what they can of the ${(PRODUCTS.find(p=>p.id===m.t)||{n:m.t}).n.toLowerCase()} in the stash.`
+		:m.k==="sic"?`${nm} sends sicarios to ${gName87(m.t)} around ${day}. They come to kill. Guards can drive them off.`
+		:`${nm} knows the ways of ${m.t} and will come for him around ${day}.`;}
+function resolve139(m,day){const V=v138Fix(),W=v139Fix(),O=o138(m.f),nm=FAC[m.f].n;
+	if(m.k==="word"){O.ref=1;end138(m,"refused",day);log138(`💬 ${nm}: no answer to their word.`);alert({ic:"💬",cat:"law",title:nm+" got no answer",lines:["The day for their plaza fee passed. They will squeeze our supply next."]});return;}
+	if(m.k==="squeeze"){O.sq=day+V139.sqDays;end138(m,"squeezed",day);log138(`🧊 ${nm} squeezes our supply until ${fmtDate(O.sq,1)}.`);alert({ic:"🧊",imp:1,cat:"law",title:nm+" squeezes our supply",lines:[`Every kilo we buy costs ${Math.round(V139.sq*100)}% more until ${fmtDate(O.sq,1)}.`]});return;}
+	if(m.k==="convoy"){const p=m.t,have=(G.stash||{})[p]||0;if(!(have>0)){end138(m,"empty",day);return;}let kg=Math.min(V139.load.max,have*V139.load.share);if(m.ans==="split")kg/=2;kg=Math.round(kg*10)/10;G.stash[p]=Math.round((have-kg)*10)/10;end138(m,"robbed",day);
+		log138(`🚚 ${nm} took ${kg} kg from a load.`);alert({ic:"🚚",imp:1,cat:"law",title:nm+" hit a load",lines:[`${kg} kg of ${(PRODUCTS.find(x=>x.id===p)||{n:p}).n.toLowerCase()} is gone.${m.ans==="split"?" The load was split: they found half of it.":""}`,m.seen?"":"Nobody of ours saw it coming."].filter(Boolean)});return;}
+	/* an abduction */
+	const n=m.t;if(!G.crew.includes(n)){end138(m,"gone",day);return;}
+	if(V.low[n]>day){end138(m,"missed",day);log138(`🚗 ${nm} found nobody: ${n} lies low.`);alert({ic:"🚗",cat:"ops",title:nm+" found nobody",lines:[`${n} lies low. Their car waited two nights and left.`]});return;}
+	if(m.roll<abCh139(m)){const r=rng(G.seed+"|ab139|"+m.id),lt=Object.values((G.sc24||{}).lt||{}).includes(n)||!!((G.sc24||{}).cmd||{})[n];G.crewState[n]={st:"held",until:1e9};
+		W.hd[n]={f:m.f,d0:day,talk:day+V139.ab.talk,due:day+rnd138(r,V139.ab.hold),dist:m.dist,st:m.st,ransom:lt?V139.ab.ransomLt:V139.ab.ransom,roll:r()};end138(m,"taken",day);log138(`🕳️ ${nm} took ${n}.`);
+		alert({ic:"🕳️",imp:1,cat:"law",title:nm+" took "+n,lines:[`A van in ${dn37(m.dist)}, and he was gone. In ${V139.ab.talk} days he will have told them what he knows. A ransom brings him home at once.`,m.seen?"":"Nobody of ours saw it coming."].filter(Boolean)});}
+	else{G.rep.fear=(G.rep.fear||0)+1;end138(m,"missed",day);log138(`🛡️ ${n} got away from ${nm}.`);alert({ic:"🛡️",imp:1,cat:"ops",title:n+" got away",lines:[`${nm}'s men tried to take him in ${dn37(m.dist)} and failed. Fear +1.`]});}}
+/* a held man: he talks after two days, comes home hurt (or not at all), or is bought back */
+function told139(n,h,day){const V=v138Fix(),nm=FAC[h.f].n,city=(unit28(h.dist)||{}).city||"Los Angeles";h.told=1;const who=[h.f].concat(gangs139().filter(g=>syn139(g)===h.f&&cityOf139(g)===city)),B=blds138().filter(id=>(gBld87(id)||{}).dist===h.dist);
+	B.forEach(id=>{const F=V.fd[id]=V.fd[id]||{};who.forEach(g=>{if(!F[g])F[g]={d:day,kn:1};else F[g].kn=1;});});let lt=((G.sc24||{}).lt||{})[h.dist];if(lt&&knows139(lt,h.f)){const c=Object.keys((G.sc24||{}).cmd||{}).find(k=>(G.sc24.cmd[k]||[]).includes(h.dist));lt=c||"";}
+	if(lt&&lt!==n&&lt!=="Luis Virelli"&&G.crew.includes(lt)){const P=V.pk[lt]=V.pk[lt]||{};who.forEach(g=>{P[g]=P[g]||{d:day,kn:1};});}else lt="";
+	let lab="";if(ph139(city)>=4){lab=blds138().find(id=>gBld87(id).k==="lab"&&!fnd139(id,h.f))||"";if(lab){(V.fd[lab]=V.fd[lab]||{})[h.f]={d:day,kn:1};B.push(lab);}}
+	log138(`🕳️ ${n} talked: ${nm} knows ${B.length} of our places in ${dn37(h.dist)}.`);alert({ic:"🕳️",imp:1,cat:"law",title:n+" talked",lines:[`${nm} and its gangs now know ${B.length?B.map(gName87).join(", "):"nothing new"}${lt?" and the ways of "+lt:""}${lab?" — and where Queen's Night is made":""}. What they know, they can strike.`]});}
+function free139(n,h,day){const W=v139Fix(),nm=FAC[h.f].n;delete W.hd[n];if(!G.crew.includes(n))return;
+	if(h.st>=5&&h.roll<V139.ab.kill&&!fam138(n)){kill138(n,"was killed by "+nm);addRel(h.f,-10);log138(`☠ ${nm} did not send ${n} home.`);alert({ic:"☠",imp:1,cat:"law",title:n+" did not come home",lines:[`${nm} kept him ${day-h.d0} days. He was found by the road.`]});return;}
+	delete G.crewState[n];hurt138(n,rnd138(rng(G.seed+"|fr139|"+n+"|"+day),V139.ab.hurt));log138(`🚑 ${n} is back from ${nm}, hurt.`);alert({ic:"🚑",imp:1,cat:"law",title:n+" is back",lines:[`${nm} let him go after ${day-h.d0} days. He is hurt until ${fmtDate(G.crewState[n].until,1)}.`]});}
+function ransom139(n){const W=v139Fix(),h=W.hd[n],day=Math.floor(G.t);if(!h)return;if(clean()+G.dirty<h.ransom){toast("Not enough money: "+money(h.ransom)+".");return;}payAny(h.ransom);book14("eye138",h.ransom);v138Fix().sum=(v138Fix().sum||0)+h.ransom;delete W.hd[n];if(G.crew.includes(n)){delete G.crewState[n];v138Fix().back.push([n,day]);}
+	log138(`💵 ${n} is home for ${money(h.ransom)}${h.told?"":" — before he talked"}.`);toast(`${n} is home${h.told?"":" — and he told them nothing"}.`);$("#modal").classList.remove("on");renderAll();}
+function after139(m,day){/* sicarios came through: they kill */try{if(m.res!=="struck")return;const nm=FAC[m.f].n,o=gBld87(m.t),r=rng(G.seed+"|sic139|"+m.id);if(!o||r()>=V139.sicKill)return;const g=(gd87(m.t).w||[]).filter(n=>G.crew.includes(n)&&!fam138(n)&&n!=="Luis Virelli"),c=crewsIn24(o.dist).flatMap(c=>[...(c.dealers||[]),c.lookout]).filter(n=>n&&G.crew.includes(n)&&!fam138(n)),P=g.length?g:c;if(!P.length)return;const n=pick(r,P);kill138(n,"was killed by "+nm);addRel(m.f,-10);
+	log138(`☠ ${nm}'s sicarios killed ${n}.`);alert({ic:"☠",imp:1,cat:"law",title:nm+"'s sicarios killed "+n,lines:[`They left him at ${gName87(m.t)}.`]});}catch(e){console.warn("v139 sic",e);}}
+/* the squeeze: every kilo that is not the cartel's own costs more */
+function sq139(sup){const day=Math.floor(G.t),O=(G.v138||{}).o||{},x=sup?syn139(sup):"";return Object.keys(O).some(f=>O[f].sq>day&&f!==x);}
+{const _p=priceMul24;priceMul24=function(){const m=_p.apply(this,arguments);try{if(sq139(""))return m*(1+V139.sq);}catch(e){}return m;};}
+function tick139(day){const W=v139Fix(),V=v138Fix();if(dateOf(day).d===1){W.kgl=W.kg;W.kg={};W.buyl=W.buy;W.buy={};}
+	Object.keys(W.hd).forEach(n=>{const h=W.hd[n];if(!G.crew.includes(n)){delete W.hd[n];return;}if(!h.told&&day>=h.talk)told139(n,h,day);if(day>=h.due)free139(n,h,day);});
+	const X=syns139();X.forEach(x=>{const O=V.o[x];if(!O||!O.st)return;const A=allow139(x);if(A<O.st){O.low=O.low||day;if(day-O.low>=V139.calm){O.st--;O.low=day;O.ref=0;if(!O.st)O.pd=0;}}else O.low=0;});
+	X.forEach(x=>{if(day<(W.cn[x]||0)||live138().some(m=>m.c&&m.f===x))return;const A=allow139(x),O=o138(x);if(!(A>0)||O.paid>day)return;if(!(O.st<Math.max(A,O.ref?2:0)||O.pd||day-O.d>=V139.peace))return;mkMove139(x,day);});}
+{const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);try{if(!MAPWIN)tick139(day);}catch(e){console.warn("v139 tick",e);}return r;};}
+/* ---- what the player sees ---- */
+Object.assign(KIND117,{hd139:{sp:"sec",st:"HOME",c:"i",v:["They hold one of ours, {L}: {a}.","{a}. Every day he is there he says more, {L}.","Bring him home, {L}: {a}."]}});
+try{Object.assign(SEL117,{hd139:["#modal [data-rs139]"]});Object.assign(TXT117,{hd139:"Click: pay the ransom"});}catch(e){}
+{const _na=needsAll64;needsAll64=function(){const out=_na.apply(this,arguments);try{const W=v139Fix(),day=Math.floor(G.t);Object.keys(W.hd).forEach(n=>{const h=W.hd[n],left=Math.max(0,h.due-day);out.push({id:"hd139:"+n,ic:"🕳️",lv:h.told?"wat":"hot",u:h.told?70:95,t:FAC[h.f].n+" holds "+n,s:h.told?`He has talked. They let him go around ${fmtDate(h.due,1)} — or a ransom of ${money(h.ransom)} now.`:`He talks on ${fmtDate(h.talk,1)}. A ransom of ${money(h.ransom)} brings him home before that.`,go:["hd139",n]});});}catch(e){console.warn("v139 needs",e);}return out;};}
+{const _g=go64;go64=function(x){if(x&&x.go&&x.go[0]==="hd139"){$("#modal").classList.remove("on");return hpop139(x.go[1]);}return _g.apply(this,arguments);};}
+const HOW139="THE CARTELS: every city names the cartel that holds it. It counts the kilos we sell there in a month that did not come from it (what we bought from it comes off); Queen's Night kilos count by half once a city wants it and in full once it is a threat. Steps from "+V139.thr.join(" · ")+" kg a month → a word with a plaza fee · our supply squeezed (every kilo +"+Math.round(V139.sq*100)+"% for "+V139.sqDays+" days) · an abduction · a hit on a load · sicarios at a building or a lieutenant · a commander · war. One step at a time, one move every "+V139.gap[0]+"–"+V139.gap[1]+" days. A cartel does not scout: it takes one of our men and asks him. After "+V139.ab.talk+" days he has told them every place of ours in his district and his lieutenant's ways, and the cartel's gangs know it too; he comes home hurt after "+V139.ab.hold[0]+"–"+V139.ab.hold[1]+" days (from step 5 he may not come home). A ransom brings him home at once — before he talked, they learn nothing. Sicarios kill. QUEEN'S NIGHT is nobody's market until a city knows it: by the kilos we sold there — "+V139.ph.map((x,i)=>PH139[i+1].toLowerCase()+" from "+x+" kg").join(", ")+"; once a city wants it, word reaches the other cities of the state. To the gangs a Queen's Night corner counts by half from 'on the street' and in full from 'wanted'. THE OTHER CITIES: every district of a city where we stand counts like a district of Los Angeles, each city with its own moves. [PROPOSED]";
+function qStrip139(){const V=v139Fix(),L=[...new Set(cities139().concat(Object.keys(V.qn)))].map(c=>({c,p:ph139(c),t:(V.qn[c]||{}).tot||0})).filter(x=>x.p||x.t);if(!L.length)return "";return `<div class="qn139"><b>👑 QUEEN'S NIGHT</b>${L.map(x=>`<span class="q139 p${x.p}" data-tip="${esc(x.c+": "+x.t+" kg sold so far. The next phase ("+(PH139[x.p+1]||"—")+") at "+(V139.ph[x.p]!=null?V139.ph[x.p]+" kg":"—")+".")}">${esc(x.c)} · ${PH139[x.p]}</span>`).join("")}</div>`;}
+function pips139(n){return `<span class="pp138" data-tip="${esc("Step "+n+" of 7: "+STEP139[n][1])}">${[1,2,3,4,5,6,7].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</span>`;}
+function eye139(){try{const V=v138Fix(),W=v139Fix(),day=Math.floor(G.t),rows=[];syns139().forEach(x=>{const O=V.o[x]||{st:0},Tk=take139(x),m=live138().find(q=>q.f===x&&q.seen),hd=Object.keys(W.hd).filter(n=>W.hd[n].f===x);if(!O.st&&!Tk.sold&&!m&&!hd.length)return;rows.push({x,O,Tk,m,hd});});
+	rows.sort((a,b)=>(b.O.st||0)-(a.O.st||0)||b.Tk.v-a.Tk.v);const nx=v=>V139.thr.find(t=>t>v);
+	const body=rows.length?T(["Cartel","Step","Its cities","Not their kilos","Bought from them","They hold","Their next move",""],rows.map(r=>[`${FAC[r.x].em||""} <b>${esc(FAC[r.x].n)}</b>`,pips139(r.O.st||0)+` <span>${STEP139[r.O.st||0][1]}</span>`+(r.O.paid>day?` <span class="ok" data-tip="Paid: quiet until ${fmtDate(r.O.paid,1)}">💵 paid</span>`:"")+(r.O.sq>day?` <span class="bad" data-tip="Every kilo that is not theirs costs ${Math.round(V139.sq*100)}% more until ${fmtDate(r.O.sq,1)}">🧊 squeezed</span>`:""),
+		esc(r.Tk.rows.map(c=>c.city).join(", ")||"—"),`<span data-n="${r.Tk.v}" class="${r.Tk.v>=V139.thr[0]?"bad":""}" data-tip="${esc("Sold in their cities in a month: "+r.Tk.sold+" kg ("+r.Tk.rows.map(c=>c.city+" "+c.c+" kg"+(c.q?" + "+c.q+" kg of Queen's Night, counted ×"+V139.qc[c.ph]:"")).join(" · ")+"), less what we bought from them. The next step comes at "+(nx(r.Tk.v)?nx(r.Tk.v)+" kg":"a war")+".")}">${r.Tk.v} kg a month</span>`,
+		`<span data-n="${r.Tk.b}">${r.Tk.b} kg</span>`,r.hd.length?r.hd.map(n=>`<button class="btn ghost" data-go139="${esc(n)}">🕳️ ${esc(short22(n))}</button>`).join(" "):"—",
+		r.m?`${KN138[r.m.k][0]} ${esc(KN138[r.m.k][1])} · ${fmtDate(r.m.due,1)}`:"—",r.m&&r.m.k!=="sic"?`<button class="buy g" data-go138="m:${r.m.id}">ANSWER</button>`:""]))
+		:`<div class="lockbox">🕊️ No cartel counts our kilos yet. Sell kilos in a city that are not its cartel's own, and it will.</div>`;
+	return `<h3>🏴 The cartels ${ii(HOW139)}</h3><div class="ey138 ey139">${qStrip139()}${body}</div>`;}catch(e){console.warn("v139 page",e);return "";}}
+function pop139(mid){const V=v138Fix(),m=V.mv.find(x=>x.id===mid);if(!m)return;const day=Math.floor(G.t),nm=FAC[m.f].n,T=take139(m.f),person=["abduct","lt","cmd"].includes(m.k),ch=m.k==="abduct"?Math.round((V.low[m.t]>m.due?0:abCh139(m))*100):["lt","cmd","sic"].includes(m.k)?Math.round(ch138(m)*100):null;
+	const cards=[["WHO",`${FAC[m.f].em||""} ${esc(nm)}`],["STEP",`${m.st} · ${STEP139[m.st][1]}`],["WHEN",m.done?"over":`${fmtDate(m.due,1)} · ${Math.max(0,m.due-day)} d`],["NOT THEIR KILOS",`${T.v} kg a month`],["BOUGHT FROM THEM",`${T.b} kg`],ch!=null?[m.k==="abduct"?"THEY TAKE HIM":"THEY GET THROUGH",`<span class="${ch>=50?"bad":"ok"}">${ch}%</span>`]:["THEIR FEE",m.price?money(m.price):"—"]];
+	const B=[];if(!m.done){if(m.price)B.push(btn62(`💵 ${m.k==="word"?"PAY THE PLAZA":"PAY THEM OFF"} ${money(m.price)}`,"gd62","",`data-pay138="${m.id}"`));
+		if(person)B.push(btn62(V.low[m.t]>day?"🚗 LIES LOW":"🚗 LIE LOW "+money(V138.lieCost),"","",V.low[m.t]>day?"disabled":`data-low138="${esc(m.t)}"`));
+		if(m.k==="convoy")B.push(btn62(m.ans==="split"?"🚚 THE LOAD IS SPLIT":"🚚 SPLIT THE LOAD","","",`data-a139="split:${m.id}" ${m.ans==="split"?"disabled":""} data-tip="Two cars instead of one: they find half of it."`));
+		if(m.k==="sic")B.push(btn62("🛡️ GUARD THE HOUSE","","",`data-a138="guard:${m.id}"`));
+		if(person||m.k==="convoy")B.push(btn62("⚔️ HIT THEM FIRST","rd62","",`data-a138="map:${m.id}" data-tip="${esc("A raid, a drive-by, a kidnap or a kill on one of "+nm+"'s gangs that works before their day calls it off. The button opens the district.")}"`));}
+	pop62("mv138:"+m.id,{ic:KN138[m.k][0],kick:"THE CARTEL · "+String(nm).toUpperCase(),title:KN138[m.k][1],w:1340,cls:"mv138p",right:`<span class="ii" data-tip="${esc(HOW139)}">i</span>`,
+		body:`<p class="sy138">${esc(say139(m))}</p><div class="or82 sp137 cd138">${cards.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join("")}</div><p class="sy138">${m.done?"This is over: "+esc(m.res||"")+".":T.rows.length?"They count: "+T.rows.map(r=>`${esc(r.city)} ${r.c} kg${r.q?" + "+r.q+" kg of Queen's Night ("+PH139[r.ph].toLowerCase()+")":""}`).join(" · ")+`. Every kilo we buy from ${esc(nm)} comes off their count.`:""}</p>`,
+		foot:B.join("")+`<button class="btn62" id="alClose">Close</button>`});}
+function hpop139(n){const W=v139Fix(),h=W.hd[n];if(!h)return;const day=Math.floor(G.t),nm=FAC[h.f].n;
+	const cards=[["WHO",`${FAC[h.f].em||""} ${esc(nm)}`],["THEY HOLD",esc(short22(n))],["SINCE",fmtDate(h.d0,1)],["HE TALKS",h.told?`<span class="bad">he has talked</span>`:`${fmtDate(h.talk,1)} · ${Math.max(0,h.talk-day)} d`],["HOME",`${fmtDate(h.due,1)} · ${Math.max(0,h.due-day)} d`],["RANSOM",money(h.ransom)]];
+	pop62("hd139:"+n,{ic:"🕳️",kick:"THE CARTEL · "+String(nm).toUpperCase(),title:"They hold "+esc(n),w:1340,cls:"mv138p",right:`<span class="ii" data-tip="${esc(HOW139)}">i</span>`,
+		body:`<p class="sy138">${h.told?`He told them what he knew about ${esc(dn37(h.dist))}. They let him go, hurt, around ${fmtDate(h.due,1)}${h.st>=5?" — if they let him go":""}.`:`He has not talked yet. On ${fmtDate(h.talk,1)} ${esc(nm)} and its gangs will know every place of ours in ${esc(dn37(h.dist))}. A ransom brings him home today, unhurt.`}</p><div class="or82 sp137 cd138">${cards.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join("")}</div>`,
+		foot:btn62("💵 RANSOM "+money(h.ransom),"gd62","",`data-rs139="${esc(n)}"`)+`<button class="btn62" id="alClose">Close</button>`});}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-rs139],[data-a139],[data-go139]");if(!b)return;if(b.dataset.go139)return hpop139(b.dataset.go139);if(b.dataset.rs139)return ransom139(b.dataset.rs139);const [a,id]=b.dataset.a139.split(":"),m=v138Fix().mv.find(x=>x.id===id);if(a==="split"&&m&&!m.done){m.ans="split";toast("Two cars instead of one.");pop139(id);}});
+DEAL72.push(["#modal [data-rs139]",b=>{const n=b.dataset.rs139,h=v139Fix().hd[n];if(!h)return null;return {ic:"🕳️",kick:"RANSOM",title:short22(n),who:"held by "+FAC[h.f].n,lines:[["Their price for him",h.ransom]],pay:h.ransom,tiles:[["Home","today, unhurt"],["He told them",h.told?"what he knew":"nothing yet"],["Held since",fmtDate(h.d0,1)]],ok:"PAY"};}]);
+/* the line under the split of a buy: whose count these kilos go on */
+function line139(o){try{if(!o||o.side!=="buy")return "";const x=syn139(o.fac||o.sup||o.org),H=syns139().map(s=>({s,T:take139(s)})).filter(h=>h.T.sold>0);if(!H.length)return "";const mine=H.find(h=>h.s===x);
+	if(mine)return `🤝 ${esc(FAC[x].n)} counts its own kilos: what we buy here comes off its count (now ${mine.T.v} kg a month not theirs; a word comes at ${V139.thr[0]} kg).`;const h=H.sort((a,b)=>b.T.v-a.T.v)[0];
+	return `👁️ Not ${esc(FAC[h.s].n)}'s kilos. It holds ${esc(h.T.rows.map(r=>r.city).join(", "))} and counts what we sell there that is not its own: now ${h.T.v} kg a month; a word comes at ${V139.thr[0]} kg.`;}catch(e){return "";}}
+{const _s=sp137;sp137=function(o,kg,ppk){const h=_s.apply(this,arguments);try{const t=line139(o);if(t&&typeof h==="string"){const i=h.lastIndexOf("</div>");if(i>=0)return h.slice(0,i)+`<p class="ey139">${t}</p>`+h.slice(i);}}catch(e){}return h;};}
+try{TUTOR["under|Street War"]=(TUTOR["under|Street War"]||"")+" "+HOW139;}catch(e){}
+/* ===================== end v139 ===================== */
 
 boot();</script>
 <style id="lc-universal-theme">
@@ -42314,6 +42459,16 @@ body:has(#modal.on) #ms78,body:has(#modal.on) #path59{z-index:39}
 .mv138p .ft62{flex-wrap:wrap}
 .ey138 .lockbox{margin:6px 0}
 /* end v138 css */
+/* v139: the cartels — the Queen's Night strip a city, the line under the split */
+.qn139{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 10px;font:14px Georgia,serif;color:#f3e3b5}
+.qn139 b{letter-spacing:.08em;color:#e8c97a}
+.q139{padding:3px 10px;border:1px solid #c9a24b;border-radius:14px;background:rgba(20,14,8,.6)}
+.q139.p2{border-color:#e8c97a;color:#ffe9a8}
+.q139.p3{border-color:#ff8f80;color:#ffb3a8}
+.q139.p4{border-color:#ff8f80;background:#5a1410;color:#fff}
+.ey139 td span.bad{color:#ff8f80}
+p.ey139{font:15px/1.45 Georgia,serif;color:#f3e3b5;margin:10px 0 0}
+/* end v139 css */
 
 
 </style>

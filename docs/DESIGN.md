@@ -1443,3 +1443,14 @@ A kilo bought goes to the stash; a corner crew sells it. The line table of the s
 
 Nobody hits us for being there. **A gang answers what we take from it** — our corner crews (and the crews we flipped from it) against the corners of its district, by its weight there — **one step at a time**: a price · a push (men hurt) · a hard push or a lieutenant (men can die) · a strike on a building or a lieutenant · war, with the commanders. **It hits only what it found:** an angry gang scouts our buildings and our lieutenants; a place is found by its kind, its form (a flat in a block and a duplex are known sooner, hold more guards and keep the police away), its upgrades, its guards, the district's heat and our hold on it. **We can see them** watch and come (a lookout, guards, cameras, our scouts, a friendly gang) and answer: pay, pull the crew back, arm it, guard, lie low, run them off, hit them first. What we do not see happens on its day. A paid price keeps a gang at step 1 for 30 days; less taken and it calms down a step every 30 days. Queen's Night is nobody's market (v139: known in phases a city; the cartels). Numbers `V138` [PROPOSED]; the ⓘ on Underworld › Streets › Street War tells it all.
 
+### The cartels, Queen's Night, the other cities (v139)
+
+**Whose market.** A city names its cartel. The cartel does not mind our corners (its gangs do): it counts **kilos** — what we sell in its cities in a month that did not come from it or its people. Buying from the cartel (or from a gang under its patron) takes those kilos off the count; an independent supplier is cheaper peace with nobody. The split of every buy says on whose count the kilos go.
+
+**The cartel's ladder (7 steps, by kilos a month):** a word with a plaza fee · our supply squeezed · an abduction · a hit on a load · sicarios at a found building or a lieutenant · a commander · war. One step at a time, slower than a gang (10–18 days) and harder: sicarios kill, a held man may not come home.
+
+**Information first.** A gang scouts; a cartel takes a man and asks him. After two days he has given his district away — to the cartel and to its gangs there. The answers: lie low, arm the crew, a lookout, hit one of their gangs first, pay them off, or the ransom before he talks.
+
+**Queen's Night.** Our own drug is nobody's market until a city knows it — by the kilos we sold there: a rumour → on the street (the gangs count a corner by half) → wanted (in full; the cartel counts its kilos by half; the state hears of it) → a threat (the cartel counts every kilo and a man who talks gives the lab away).
+
+**The other cities.** A city with districts where we stand has its own gangs' ladder and its own clock; a city without districts is the cartel's matter only.
