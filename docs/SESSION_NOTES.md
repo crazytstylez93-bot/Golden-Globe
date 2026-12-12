@@ -2410,3 +2410,5 @@ Four games of the scripted player on the Path (`PLAYER=path`), the same player o
 
 **Before the merge (Session 84, the owner: "merge and push"):** the whole battery at both heights. One test failed twice at each height: `v92.js` ("a way out lifts the escape"). The cause was the test, not the game: it started on the boot game with a random seed, and some seeds deal that heist no way-out card (alone it failed about one run in four). It now starts on a fixed game (`newState("GG-t92")`), as the newer tests do; 41 checks, the same result every run.
 
+**The merge (Session 84):** `BOTH=1 node run.js full` — the first run was stopped by the two-hour limit of the tool near the end of the second height (229 lines passed; only `v92` failed, see above); the 29 tests it had not reached at 1294 and the repaired `v92` were run after it: all passed. Five tests in the first run and one in the second "passed when run again". `audit30` at 1440: no errors. Then v137 to v144 were merged into `main` with a merge commit and pushed; the work branch stays for the next versions.
+
