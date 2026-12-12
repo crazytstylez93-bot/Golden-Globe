@@ -46,6 +46,11 @@ r=await p.evaluate(()=>{const N=[0,1,2,3,4,5].map(j=>{const n="Tst Man"+j;G.crew
 T(r.IN&&r.OUT&&r.calm===null&&r.word==="warn"&&r.war&&r.war!=="warn"&&r.free&&r.free!=="warn",`where our cars patrol, a gang that is not at war sends its word and nothing more; at war it comes (${r.war}); under 80 % it comes as before (${r.free})`);
 T(r.in>=.14&&r.in<=.16&&r.hit>=.14&&r.out<=-.2,`a gang at war that stands in the district hits harder (+${r.in}); one from outside takes a crazy risk (${r.out})`);
 T(r.fall===2&&r.fear===2&&r.al&&r.inFall===3,"an outside gang that fails is caught by our cars on the way out: it falls back a step, Fear +2 — a gang of the district is not");
+r=await p.evaluate(()=>{const day=Math.floor(G.t),V=v138Fix(),c=G.sc24.crews[0],o={},a0=allow139,st0=JSON.stringify(G.stash||{});allow139=function(){return 3;};Object.keys(G.stash||{}).forEach(k=>{G.stash[k]=0;});
+	const tryC=rel=>{V.mv.length=0;G.alerts=[];G.rel.sinaloa=rel;const O=o138("sinaloa");O.st=2;O.pd=0;O.ref=0;const m=mkMove139("sinaloa",day);return m?m.k:null;};
+	setPct(90);o.calm=tryC(-26);o.war=tryC(-80);setPct(50);o.free=tryC(-26);allow139=a0;G.stash=JSON.parse(st0);V.mv.length=0;G.rel.sinaloa=-26;
+	const m={id:"y1",f:"sinaloa",c:1,st:3,k:"abduct",t:c.dealers[0],dist:"sla"};setPct(50);const a=abCh139(m);setPct(90);o.ab=+(abCh139(m)-a).toFixed(2);return o;});
+T(r.calm===null&&r.war==="abduct"&&r.free==="abduct"&&r.ab>=.14&&r.ab<=.16,`the cartels are held to it like the gangs: where our cars patrol, a cartel that is not at war takes no man; at war it comes, and harder (+${r.ab}); under 80 % as before`);
 await go("under","Street War");
 r=await p.evaluate(()=>{const v=document.querySelector(".view.page.on"),P=v.querySelector(".pt141");return {txt:P?P.textContent:"",ii:!!(P&&P.querySelector(".ii")),tut:/THE BLOCK/.test(TUTOR["under|Street War"]||"")};});
 T(/Our cars patrol:/.test(r.txt)&&/90%/.test(r.txt)&&r.ii&&r.tut,`Street War names the patrolled districts: "${r.txt.trim().slice(0,60)}"`);

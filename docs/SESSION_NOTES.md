@@ -2334,3 +2334,11 @@ Four games of the scripted player on the Path (`PLAYER=path`), the same player o
 **Checks:** `v141.js` 14 passed at both heights; group `jobs`; `v35`, `v104`, `v37`, `v45`, `v87`, `v86`, `v39`, `v122`, `smoke`; `dup.js` 0 (twice), `reach.js` the three known names. Not run: the whole battery, the playtester, `lag97`.
 
 **Numbers [PROPOSED]** (`V141`): all of the above. **Not built:** the patrols are not drawn on the map; cartels ignore the patrols (only gangs are held back).
+
+### Session 81, part 3 — v141b: the cartels obey the patrols
+
+**The owner:** "the cartels should not ignore them, they are like the other gangs to be behaving."
+
+**Built (inside the v141 and v139 blocks):** where our cars patrol (80–100 %), a cartel that is not at war takes no man and sends no sicarios there — its word, the squeeze and a hit on a load on the road remain. A cartel at war in its own city comes, and harder (+15 in 100 on an abduction or a hit); a cartel outside its city would take the same crazy risk as a gang from outside. Test `v141.js` (15 checks, both heights); `v139.js` 59, `v140.js` 28, `v138.js` 56.
+
+**The owner also asked for a review of the cases** (one witness must not be enough; a dead witness is a second file tied to the first; a missing person; planted evidence that somebody left). Answered in the report; the design is proposed as v142 and waits for his word.
