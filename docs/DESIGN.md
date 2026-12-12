@@ -1478,3 +1478,13 @@ Nobody hits us for being there. **A gang answers what we take from it** — our 
 **The lead is somebody.** Stubborn, lazy, greedy, a cowboy or clean: it changes how often the file moves, what a bribe costs and whether a lawyer can throw the findings out.
 
 **Nothing of ours is known from the first day.** Every kind of file asks three things before it opens towards us, unless the police already hold a file of that kind in that district.
+
+### The gone, the guarded and the talk (v143)
+
+**Nobody just disappears.** A person of a file who is killed or held is missed by somebody, and that somebody goes to the police. What the police make of it is one number the player can see and lower: the place cleaned, a story left behind. The reward of a good clean-up is that no file opens at all; the price is that whoever cleaned is one more person who knows — and stands in the file if it comes out.
+
+**Removing a witness is not free of the first file.** When the detectives see our hand the new file is tied to the first: more attention, a deeper purse, better guards on everybody left. The second one makes them sure. So the cheap answer to a witness (make them vanish) gets dearer every time it is used.
+
+**The longer we wait, the further away they are.** Protection follows the step: a hotel, a guarded house, another city, a new name in another state. Many witnesses are spread over several houses, some in other hubs. We have to find the door before we can reach anybody, and they are moved when the file climbs.
+
+**People talk for small reasons.** Not only fear and money turn a man: an unpaid tax bill, a parole slip, a towed car. Loyalty lowers the chance and never removes it. What counts is hearing about it in time — a badge near the file — and taking the problem away before the detectives do.

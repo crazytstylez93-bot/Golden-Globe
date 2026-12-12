@@ -38697,7 +38697,7 @@ function tapOk142(c){if(!on142(c))return true;return Object.keys(c.ever142||{}).
 {const _mm=mergeMonthly42;mergeMonthly42=function(day){const O=openCases().map(c=>c.id);const r=_mm.apply(this,arguments);try{O.forEach(id=>{const g=caseOf(id);if(!g||g.closed!==day||!/^merged into /.test(g.why||""))return;const k=openCases().find(x=>"merged into "+x.title===g.why);if(k)k.mg142=(k.mg142||0)+1;});}catch(e){console.warn("v142 merge",e);}return r;};}
 
 /* ---------- 2. the money on a file ---------- */
-function hot142(c){return c.ppl.map(per).some(p=>p&&(p.st==="dead"||p.st==="held"));}
+function hot142(c){return c.ppl.map(per).some(p=>p&&(p.st==="dead"||p.st==="held")&&(!p.g143||p.g143.tie));}
 function grant142(c){let g=V142.fund[clamp(c.stage,0,4)]*(1+V142.att*(c.att||0));if(hot142(c))g*=V142.hot;try{if(onCasePayroll(per(c.lead)))g*=V142.pay;}catch(e){}try{g*=1-Math.min(V142.lawMax,V142.law*invLaw());}catch(e){}return Math.round(g/100)*100;}
 function fund142(c,first){const g=grant142(c);c.f142=Math.round((first?0:(c.f142||0)*V142.carry)+g);c.fg142=g;c.fs142=c.stage;}
 function spend142(c,n){c.f142=Math.max(0,(c.f142||0)-n);}
@@ -38796,6 +38796,260 @@ DEAL72.push(["[data-an142]",b=>{if(b.classList.contains("r"))return null;const c
 	["[data-fo142]",b=>{const c=caseOf(b.dataset.fo142);if(!c||!c.n142)return null;return {ic:"🗣️",kick:"ASK AROUND",title:"What do they plan?",who:c.title,lines:[["A word from somebody who knows",V142.cost.find]],pay:V142.cost.find,tiles:[["It lands",fmtDate(c.n142.due,1)],["Then","we may answer it"],["Cheaper","a badge in the district"]],ok:"FIND OUT"};}]);
 try{TUTOR["fin|Cases"]=(TUTOR["fin|Cases"]||"")+" "+HOW142;}catch(e){}
 /* ===================== end v142 ===================== */
+/* ===================== v143: the gone, the clean-up, the safe houses, the reasons to talk (Session 83) =====================
+   The owner: "when someone gets killed or disappears or kidnapped hire people to clean up the location or to plant false things like
+   the whole I-left-suddenly thing (a pop up to hire someone or not, the chance drop it gives and the total finding-out chance; this also
+   places these people in the case if someone ever found it out, as potential rats or witnesses depending on their loyalty)";
+   "the more witnesses the more safe houses (also on different locations, sometimes further away like in other city hubs) and the more
+   the case advances the more they are protected"; "people can be rats or start to talk even if loyal because of out-of-case stuff …
+   I need many many more that can be stupid things and there is a small % chance this happens".
+   1. THE GONE — a person of a file who is killed or held is missed (gone143). The family reports it (delay143); then the detectives see
+      our hand (sus143, one roll) and a file of its own opens, tied to the first (openFile143, tied143) — or they believe the story and a
+      detective can come back to it every month. A found body makes it a murder file (found143). A person let go comes home (home143).
+   2. THE CLEAN-UP — cleanPop143 / doClean143: the place and the story (STORY143), done by one of ours, a Cleaner on our books or an
+      outsider (BY143). If our hand is seen all the same the one who cleaned may stand in the file (expose143).
+   3. PROTECTION — lvl143 / safe143 by the step and the number of witnesses; a house is found with FIND143 / findHouse143.
+   4. REASONS TO TALK — WHY143 (32 small problems), talkMonth143 on the 1st, due143 ten days later, tkFix143 (pay, lawyer, move).
+   State: p.g143 {d0,how,rep,cl,told,file,tie,back,end}, p.sh143 (the house we know), p.ft143 (tries) on a person; c.tie143 {to,pid} and
+   c.sure143 on a file; G.v143 {seq,ev} (lazy, v143Fix) for the reasons. Numbers V143 [PROPOSED].
+   In place: hot142 (v142) — a dead or held person makes a file hot only once the police tie it. */
+const V143={miss:{base:6,adult:1,kids:1,min:2},
+	sus:{base:55,step:6,star:10,cop:25,kids:8,second:25,min:5,max:97,noWord:.75,kidsStory:.6,twoStory:.85},
+	scene:{own:-15,sp:-25,hire:-20},sceneCost:2000,by:{own:0,sp:4000,hire:10000},
+	back:.25,tieAtt:10,sureAtt:20,tieFund:.25,expose:{own:.5,sp:.2,hire:.35},talkBy:{sp:.15,hire:.45},
+	prot:[0,6,14,22,35],unk:20,far:10,famGone:30,scare:.4,findWeek:7,findL4:.5,tailSeen:.2,
+	talk:{base:.02,step:.25,min:.004,max:.05,wit:.03,days:10,hear:.5,perCase:1,perMonth:2,turn:.75,turnLoy:.5,turnMin:.25,witTurn:.8,law:4000,lawCh:.7,away:60}};
+const STORY143={
+	bag:{ic:"🧳",n:"A packed bag, the car gone",cost:1500,d:-10,days:2},
+	ticket:{ic:"🎫",n:"A ticket bought in their name",cost:2500,d:-10,days:2},
+	letter:{ic:"✉️",n:"A letter in their own hand",cost:6000,d:-15,days:5,need:()=>forger143()?"":"a forger (a professional, a specialist or one of the house)"},
+	money:{ic:"💸",n:"The account emptied, a card used far away",cost:8000,d:-12,days:3,need:()=>acc142()||hand142(["hacker","tech"])?"":"an accountant we know, a hacker or a tech of the house"}};
+const BY143={own:{ic:"🤝",n:"One of ours"},sp:{ic:"🧹",n:"A Cleaner on our books"},hire:{ic:"🧤",n:"An outside cleaner"}};
+const PROT143=[["🚪","at home, nobody at the door"],["🏨","a hotel under another name"],["🏠","a guarded house in the city"],["🚐","a guarded house in another city"],["🪪","a new name in another state"]];
+const FIND143={
+	pay:{ic:"👮",n:"Ask the payroll",cost:5000,ch:.7,need:(c,p)=>srcs142(c)?"":"a badge near this file (the lead paid, somebody inside, or a badge in the district)",say:"Somebody who signs the overtime sheets knows the address."},
+	hack:{ic:"💻",n:"Read the bookings",cost:12000,ch:.55,need:(c,p)=>hand142(["hacker","tech"])?"":"a hacker or a tech of the house",say:"Hotels, rented houses and marshals' cars are all booked somewhere."},
+	tail:{ic:"🚗",n:"Tail the detective",cost:4000,ch:.35,risk:1,need:()=>"",say:"The lead visits the witness. 20 in 100 a failed tail is seen: attention +3 and one more guard."},
+	call:{ic:"📞",n:"Wait for the call home",cost:2000,ch:.25,need:(c,p)=>p.known.fam?"":"the family scouted",say:"Sooner or later they call home. Somebody of ours listens at the family's door."}};
+const WHY143=[
+	["🧾","has not filed a tax return in ten years",15000],["📋","missed a parole meeting — one more and it is back inside",4000],["🔫","was stopped for a broken tail light with a gun under the seat",12000],
+	["🎰","owes a bookmaker more than a year's pay — and the detectives know the bookmaker",10000],["🚗","had the car towed over forty unpaid parking tickets; the search of the trunk was legal",3000],
+	["📑","is three years behind on support payments; a judge signed a warrant",9000],["🍺","was caught drunk at the wheel for the third time",8000],["🛂","has a visa that ran out years ago; one call ends it",12000],
+	["🏥","signed for a mother's hospital bills that nobody can pay",14000],["💳","used a card that belonged to somebody else at a gas station with a camera",5000],["🐕","let the dog bite a neighbour — a retired sergeant",3000],
+	["🎣","sold fish without a licence; the game warden wrote down everything in the truck",2000],["📦","signed for a parcel the customs dogs had already smelled",9000],["🧪","failed a drug test at the job the parole board found",4000],
+	["🏚️","is being evicted — and the marshal found things in the flat",7000],["📺","has stolen cable for years; the installer who found it has a cousin on the force",2000],["🪪","drove for six years on a brother's licence",5000],
+	["🥊","broke a man's jaw in a bar; the man forgets it for a price — or for a favour to the police",8000],["🎓","lied on a student-loan form, and it is a federal form",9000],["🚬","sold untaxed cigarettes out of the trunk to an officer in plain clothes",4000],
+	["🏦","cashed a dead aunt's pension checks for two years",12000],["🛠️","took scrap copper from a rail yard; rail police are federal",6000],["📱","bought a phone that was taken in a robbery and switched it on at home",3000],
+	["💍","has two marriages on paper and one divorce",5000],["🐓","kept fighting birds in the yard; the city inspector took pictures",4000],["🧯","took an insurance payout for a kitchen fire the inspector now calls arson",15000],
+	["🚤","was stopped in a boat with no papers and too many fuel cans",7000],["🗂️","worked off the books while drawing unemployment",6000],["🌿","grew more plants in the garage than the licence allows",5000],
+	["🎟️","sold forged tickets outside the arena",3000],["⚖️","never showed up for jury duty — a bench warrant, stupid as it sounds",2000],["🚙","lent the car to a cousin; the car was seen at a robbery",6000]];
+const HOW143="THE GONE — a person of a file who is killed or held is missed. The family goes to the police after 3 to 5 days (sooner with a big family; an officer is missed the same day). Then the detectives either see our hand — a file of its own opens, tied to the first: attention +10, more money on the first file, everybody left in it better guarded, and a second one makes them sure (+20) — or they believe the person left; then a detective can come back to it on the 1st of every month (a quarter of the chance; a stubborn one more, a lazy one less). A found body always makes it a murder file. A person we let go comes home and the missing-person file closes. THE CLEAN-UP — before the report: clean the place (one of ours −15, an outside cleaner −20, a Cleaner on our books −25) and leave a story (a bag −10, a ticket −10, a letter −15 with a forger, the account −12 with an accountant or a hacker; each also delays the report). A story is weaker without a letter (no word afterwards), with a family, and most with children at home. If the police see our hand all the same they may find who cleaned (one of ours 50 in 100, an outsider 35, a Cleaner 20): that person then stands in the file — talking, or silent for now, by loyalty. PROTECTION — grows with the step: a hotel, a guarded house in the city, a house in another city, at RICO a new name in another state; plain witnesses one step behind, everybody one step up after a failed attempt or a tied disappearance. Two people a house: more witnesses mean more houses, every second one in another city. A kidnap or a kill is harder by 6 / 14 / 22 / 35, +20 while we do not know the house, +10 in a city where we have nobody. Find a house on the person's card: the payroll, a hacker, a tail on the detective, the call home. REASONS TO TALK — on the 1st anybody of ours near a file from the detective step on, and a silenced witness, can get a small problem of their own (about 2 in 100 a month; loyalty lowers it, never to nothing). The detectives use it ten days later. If somebody near the file tells us in time: pay it away, send a lawyer (70 in 100) or send the person away for 60 days. All numbers [PROPOSED].";
+function v143Fix(){if(!G.v143)G.v143={seq:0,ev:[]};const V=G.v143;V.ev=V.ev||[];V.seq=V.seq||0;return V;}
+function forger143(){try{return freePro41("frg").length>0||spHere46("frg").length>0||hand142(["forger"]);}catch(e){return false;}}
+function nm143(p){return p.known&&p.known.name?p.name:"the witness";}
+
+/* ---------- 1. the gone ---------- */
+function fam143(p){return {a:p.fam&&p.fam.adults?p.fam.adults.length:0,k:p.fam&&p.fam.kids?1:0};}
+function delay143(p,cl){const F=fam143(p),M=V143.miss;let d=Math.max(M.min,M.base-F.a*M.adult-F.k*M.kids);if(cl&&cl.st)Object.keys(cl.st).forEach(k=>{if(STORY143[k])d+=STORY143[k].days;});return d;}
+function isGone143(p){return !!(p&&p.g143&&(p.st==="dead"||p.st==="held"));}
+function others143(c,p){return c.ppl.map(per).filter(q=>q&&q!==p&&isGone143(q)&&q.g143.told);}
+function tiedN143(c){return c.ppl.map(per).filter(q=>q&&q.g143&&q.g143.tie).length;}
+function sus143(p,cl){const c=caseOf(p.case),S=V143.sus,F=fam143(p),rows=[["A person of an open file is gone",S.base]];
+	if(c&&c.stage)rows.push([CST[c.stage][0]+" was counting on them",c.stage*S.step]);if(p.star)rows.push(["The best voice in the file",S.star]);if(p.cop)rows.push(["Law enforcement",S.cop]);if(F.k)rows.push(["Nobody believes they left the children",S.kids]);
+	if(c&&others143(c,p).length)rows.push(["Somebody else of this file is already missing",S.second]);
+	if(cl&&cl.kind&&cl.scene)rows.push(["The place was cleaned ("+BY143[cl.kind].n.toLowerCase()+")",V143.scene[cl.kind]]);
+	if(cl&&cl.kind&&cl.st){const K=Object.keys(cl.st).filter(k=>STORY143[k]);if(K.length){let t=0,f=1;const why=[];K.forEach(k=>{t+=STORY143[k].d;});
+		if(!cl.st.letter){f*=S.noWord;why.push("no word afterwards");}if(F.k){f*=S.kidsStory;why.push("children at home");}else if(F.a>=2){f*=S.twoStory;why.push("a family");}
+		rows.push(["The story: they left suddenly"+(why.length?" (weaker: "+why.join(", ")+")":""),Math.round(t*f)]);}}
+	return {p:clamp(rows.reduce((s,r)=>s+r[1],0),S.min,S.max),rows};}
+function gone143(p,how){const c=p&&caseOf(p.case);if(!p||!c)return null;const day=Math.floor(G.t);let g=p.g143;if(g){g.how=how;return g;}
+	g=p.g143={d0:day,how,rep:day+delay143(p,null),cl:null,told:0,file:"",tie:0,back:0};
+	if(p.cop&&how==="kill"){g.told=day;g.rep=day;const k=openCases().filter(x=>x!==c&&x.vict===p.name).pop();if(k){g.file=k.id;if(!k.tie143)k.tie143={to:c.id,pid:p.id};tied143(c,p,k,"cop");}}
+	return g;}
+function canClean143(p){const g=p&&p.g143,c=p&&caseOf(p.case);return !!(g&&!g.cl&&!g.told&&c&&!c.closed&&(p.st==="dead"||p.st==="held")&&Math.floor(G.t)<g.rep);}
+function fresh143(kind,txt,w,dist,opt){let k;const was=TR140.on;TR140.on=1;try{k=case17Add(kind,txt,w,dist,opt);}finally{TR140.on=was;}return k;}
+function openFile143(p,why){const g=p.g143,c=caseOf(p.case);if(!g||g.file||g.end||!c)return null;
+	const txt=why==="report"?`${p.name} has not come home — the family filed a missing-person report in ${dn16(p.dist)}.`:why==="second"?`${p.name} is missing as well: the detectives pulled the old report in ${dn16(p.dist)}.`:`A detective went back to the report on ${p.name}: nobody has heard a word since ${fmtDate(g.d0,1)||"the first day"}.`;
+	const k=fresh143("violent",txt,8,p.dist,{title:`Missing: ${p.name}`,vict:p.name,att:15,wit:0,src42:"missing"});if(!k)return null;
+	try{k.ev[k.ev.length-1].pk="wit";}catch(e){}k.tie143={to:c.id,pid:p.id};g.file=k.id;tied143(c,p,k,why);return k;}
+function tied143(c,p,k,why){const g=p.g143,day=Math.floor(G.t);if(!g||g.tie)return;g.tie=day;c.att=clamp(c.att+V143.tieAtt,0,100);
+	c.ppl.map(per).forEach(q=>{if(q&&q!==p&&q.st==="free"&&!q.cop)q.guard=Math.min(6,q.guard+1);});
+	clog17(c,`${p.name} is gone — and the detectives tie it to this file${k&&k!==c?" ("+k.title+")":""}.`);
+	let sure=0;if(tiedN143(c)>=2&&!c.sure143){c.sure143=day;sure=1;c.att=clamp(c.att+V143.sureAtt,0,100);clog17(c,"Two people of this file are gone: nobody at the precinct believes in chance any more.");}
+	try{if(c.f142!=null){const gr=grant142(c);c.f142+=Math.max(0,gr-(c.fg142||0));c.fg142=gr;}}catch(e){}
+	const ex=expose143(p,c);if(why==="cop")return;
+	alert({ic:"🕳️",imp:1,cat:"law",title:why==="body"?`${p.name}'s death is tied to ${c.title}`:`${p.name} is missing — the detectives see our hand`,
+		lines:[k&&k!==c?`${k.title}: a file of its own, tied to ${c.title}.`:`It stands in ${c.title} now.`,`${c.title}: attention +${V143.tieAtt}, more money on the file, and everybody left in it is guarded better.`,sure?`It is the second one of this file: they are sure now (attention +${V143.sureAtt}).`:"",ex].filter(Boolean)});}
+function expose143(p,c){const g=p.g143,cl=g&&g.cl;if(!cl||!cl.kind||cl.x)return "";cl.x=1;const nm=cl.by,when=`Around ${fmtDate(g.d0,1)||"the first day"}.`;
+	if(frac(G.seed,"exp143",p.id)>=V143.expose[cl.kind]){clog17(c,`The detectives see that somebody cleaned up after ${p.name} — not who.`);return "They see that somebody cleaned up. They do not know who.";}
+	if(cl.kind==="own"){if(!G.crew.includes(nm)||crewStatus(nm)==="dead"||c.ppl.some(id=>(per(id)||{}).crew===nm))return "";
+		if(frac(G.seed,"ext143",p.id,nm)<tellCop140(nm)){addRat(c,{crew:nm,when,how:`Cleaned up after ${p.name} was gone. The detectives found it out and offered a way out.`});cl.x=3;clog17(c,`${nm} cleaned up after ${p.name}: found out, and talking.`);return `${nm} cleaned up — the detectives found it out, and ${nm} talks.`;}
+		const q=mkPerson(c,"witness",{name:nm,crew:nm,w:10,knownName:1,home:1,knownWork:1,work:"one of your own",when,how:`Cleaned up after ${p.name} was gone. The detectives know it. So far not a word.`,dist:c.dist});q.st="scared";cl.x=4;
+		clog17(c,`${nm} cleaned up after ${p.name}: found out, silent so far.`);return `${nm} cleaned up — the detectives found it out. ${nm} says nothing, so far.`;}
+	const talk=frac(G.seed,"ext143",p.id,nm)<V143.talkBy[cl.kind];
+	if(cl.kind==="sp"&&!talk){cl.x=5;clog17(c,`The cleaner's work after ${p.name} was found; ${nm} had left the country.`);return `They found the cleaner's work — ${nm} was out of the country before they knocked.`;}
+	const q=mkPerson(c,"witness",{name:nm,star:talk,w:12,knownName:1,work:"a cleaner for hire",when,how:`Was paid to clean up after ${p.name} was gone${talk?" — and says who paid.":". Says nothing, so far."}`,dist:c.dist});if(!talk)q.st="scared";cl.x=talk?6:7;
+	clog17(c,`${nm}, the cleaner, was found${talk?" and talks":"; silent so far"}.`);return talk?`${nm}, the cleaner, was found — and talks.`:`${nm}, the cleaner, was found. Not a word, so far.`;}
+function report143(p,day){const g=p.g143,c=caseOf(p.case),S=sus143(p,g.cl);g.told=day;g.p=S.p;const old=others143(c,p).filter(q=>!q.g143.file&&!q.g143.end);
+	if(frac(G.seed,"sus143",p.id)*100<S.p){openFile143(p,"report");old.forEach(q=>openFile143(q,"second"));}
+	else{clog17(c,`${p.name} was reported missing. The police believe they left: no file.`);alert({ic:"🧳",cat:"law",title:`${p.name} was reported missing — the story holds`,lines:[`The family went to the police; the police believe ${p.name} left town. No file is open.`,`A detective can come back to it: on the 1st of every month, about ${Math.max(1,Math.round(S.p*V143.back))} in 100.`]});}}
+function home143(p){const g=p.g143,day=Math.floor(G.t),c=caseOf(p.case),k=g&&g.file?caseOf(g.file):null;
+	if(k&&!k.closed&&k.tie143&&k.tie143.pid===p.id&&k.kind==="violent"){k.closed=day;k.why="came home";clog17(k,`Closed: ${p.name} came home.`);if(c)clog17(c,`${p.name} came home: the missing-person file is closed.`);}delete p.g143;}
+{const _rl=release17;release17=function(pid,how){const p=per(pid),was=p&&p.st;const r=_rl.apply(this,arguments);try{if(p&&was==="held"&&p.st!=="held"&&p.st!=="dead"&&p.g143)home143(p);}catch(e){console.warn("v143 home",e);}return r;};}
+{const _k=killed17;killed17=function(p,how){const r=_k.apply(this,arguments);try{if(p&&p.st==="dead")gone143(p,"kill");}catch(e){console.warn("v143 gone",e);}return r;};}
+/* a found body: the missing-person file becomes the murder file; without one the new murder file is tied to the first */
+function found143(b,day){const p=per(b.pid),c=caseOf(b.case);if(!p||!c)return;const D=DISP17.find(d=>d.id===b.m);
+	const g=p.g143||(p.st==="dead"&&!c.closed?(p.g143={d0:b.since,how:"kill",rep:b.since,cl:null,told:b.since,file:"",tie:0,back:0}):null);if(!g)return;const M=g.file?caseOf(g.file):null;
+	if(b.st!=="found"&&D&&D.kind==="stage"&&!b.doubt){g.end="ruled";if(M&&!M.closed&&M.tie143&&M.kind==="violent"){M.closed=day;M.why="found: no crime";clog17(M,`Closed: ${b.name} was found; the police bought the story.`);}return;}
+	const k=openCases().filter(x=>x.kind==="murder"&&x.vict===b.name).pop();if(!k)return;
+	if(M&&M!==k&&!M.closed&&M.tie143){M.ev.forEach(e=>k.ev.push(e));M.ev=[];M.closed=day;M.why="merged into "+k.title;clog17(M,"Closed: the body was found. "+k.title+" takes it over.");if(!k.tie143&&k!==c)k.tie143=M.tie143;}
+	g.file=k.id;g.told=g.told||day;if(k!==c&&!k.tie143)k.tie143={to:c.id,pid:p.id};
+	if(!g.tie)tied143(c,p,k,"body");else clog17(c,`${b.name}'s body was found: the missing-person file is a murder file now.`);}
+{const _bd=bodies17Daily;bodies17Daily=function(day){const pre=[];
+	try{C17().bodies.forEach(b=>{const will=(b.st==="gone"||b.st==="road")&&b.found&&day>=b.found&&!b.fdone;if(!will&&b.st!=="wait")return;pre.push({b,st:b.st,fd:!!b.fdone});
+		if(will){const D=DISP17.find(d=>d.id===b.m),p=per(b.pid),g=p&&p.g143,k=g&&g.file&&caseOf(g.file);if(k&&!k.closed&&k.kind==="violent"&&k.tie143&&!(D&&D.kind==="stage"&&!b.doubt)){k.kind="murder";k.title=`The death of ${b.name}`;k.vict=b.name;}}});}catch(e){console.warn("v143 body",e);}
+	const r=_bd.apply(this,arguments);
+	try{pre.forEach(({b,st,fd})=>{if((b.fdone&&!fd)||(st==="wait"&&b.st==="found"))found143(b,day);});}catch(e){console.warn("v143 found",e);}return r;};}
+{const _g=grant142;grant142=function(c){let g=_g.apply(this,arguments);try{const n=tiedN143(c);if(n>1)g=Math.round(g*(1+V143.tieFund*Math.min(3,n-1))/100)*100;}catch(e){}return g;};}
+
+/* ---------- 2. the clean-up ---------- */
+const SEL143={pid:"",kind:"",own:"",scene:1,st:{}};
+function hands143(){try{const no=["dead","in custody","in prison","arrested","held","in hospital","hurt","abroad","sent away"],L=G.crew.filter(n=>n!=="Luis Virelli"&&!(G.fam22&&G.fam22.p&&G.fam22.p[n])&&!no.includes(crewStatus(n))).map(n=>[n,tellCop140(n)]);
+	return L.sort((a,b)=>a[1]-b[1]).slice(0,8);}catch(e){return [];}}
+function cleaners143(){try{return spFree46("cln");}catch(e){return [];}}
+function clSel143(){const S=SEL143,st={};Object.keys(STORY143).forEach(k=>{if(S.st[k]&&!(STORY143[k].need&&STORY143[k].need()))st[k]=1;});const any=!!(S.scene||Object.keys(st).length),SP=cleaners143();
+	return {kind:any?S.kind:"",by:!any?"":S.kind==="own"?S.own:S.kind==="sp"?(SP[0]||{}).n||"":"an outside cleaner",scene:S.scene?1:0,st};}
+function clCost143(cl){if(!cl.kind)return 0;let n=V143.by[cl.kind]+(cl.scene?V143.sceneCost:0);Object.keys(cl.st).forEach(k=>{n+=STORY143[k].cost;});return n;}
+function cleanPop143(pid,keep){const p=per(pid),c=p&&caseOf(p.case);if(!p||!c)return;if(!canClean143(p)){toast(p.g143&&p.g143.cl?"Already decided.":"Too late: it is with the police.");return;}
+	const S=SEL143,H=hands143(),SP=cleaners143(),g=p.g143,day=Math.floor(G.t);
+	if(S.pid!==pid)Object.assign(S,{pid,kind:H.length?"own":"hire",own:H.length?H[0][0]:"",scene:1,st:{bag:1}});
+	if(S.kind==="own"&&!H.length)S.kind="hire";if(S.kind==="sp"&&!SP.length)S.kind="hire";if(S.kind==="own"&&!H.some(h=>h[0]===S.own))S.own=H[0][0];
+	const cl=clSel143(),now=sus143(p,null),then=sus143(p,cl),cost=clCost143(cl),rep=g.d0+delay143(p,cl),F=fam143(p);
+	const tip=R=>R.rows.map(r=>r[0]+": "+(r[1]>0?"+":"")+r[1]).join("\n");
+	const who=[["own",H.length?`<select data-own143="1">${H.map(h=>`<option value="${esc(h[0])}" ${h[0]===S.own?"selected":""}>${esc(h[0])} · talks ${Math.round(h[1]*100)} in 100</option>`).join("")}</select>`:"Nobody of ours is free.",H.length],
+		["sp",SP.length?`${esc(SP[0].n)} · talks ${Math.round(V143.talkBy.sp*100)} in 100`:"Needs a Cleaner in Los Angeles (Family & Crew › Specialists).",SP.length],
+		["hire",`Knows the job, not the house · talks ${Math.round(V143.talkBy.hire*100)} in 100`,1]];
+	const cards=who.map(([k,sub,ok])=>`<div class="card ob143 ${S.kind===k?"on":""} ${ok?"":"lk"}" ${ok?`data-by143="${k}"`:""}><h4>${BY143[k].ic} ${esc(BY143[k].n)}</h4><p>${sub}</p><p>The place <b>${V143.scene[k]}</b> · fee <b>${money(V143.by[k])}</b> · found out <b>${Math.round(V143.expose[k]*100)} in 100</b></p></div>`).join("");
+	const tg=(k,on)=>`<button class="ic82 tg143 ${on?"on":""}" data-tg143="${k}">${on?"✔ YES":"NO"}</button>`;
+	const rows=[[tg("scene",S.scene),"🧽 <b>Clean the place</b> — blood, prints, the car, the neighbours' cameras",money(V143.sceneCost),String(V143.scene[S.kind]),"—"]].concat(Object.keys(STORY143).map(k=>{const X=STORY143[k],why=X.need?X.need():"";
+		return [why?`<span class="lk143">needs ${esc(why)}</span>`:tg(k,!!S.st[k]),`${X.ic} <b>${esc(X.n)}</b>`,money(X.cost),String(X.d),"+"+X.days+" days"];}));
+	const body=`<div class="who140b cl143"><p><b>${esc(nm143(p))}</b> — ${p.st==="dead"?"dead":"in our hands"} since ${fmtDate(g.d0,1)||"today"} · ${esc(c.title)}, ${esc(CST[c.stage][0].toLowerCase())} · family: ${F.a} adult${F.a===1?"":"s"}${F.k?" and children at home":""}. As it stands the family goes to the police around <b>${fmtDate(g.rep,1)}</b> and the detectives see our hand <b data-tip="${esc(tip(now))}">${now.p} in 100</b>.</p>
+		<h4 class="h142">Who does it</h4><div class="ob143w">${cards}</div>
+		<h4 class="h142">What is done</h4>${T(["Do it","What","Costs","Our hand seen","The report"],rows)}
+		<p class="sum143">With this: our hand is seen <b>${now.p}</b> → <b class="${then.p<now.p?"good":""}" data-tip="${esc(tip(then))}">${then.p} in 100</b> · the family reports it around <b>${fmtDate(rep,1)}</b> (${rep-day} day${rep-day===1?"":"s"} from now) · if they see our hand all the same, ${cl.kind?`${esc(cl.by)} may stand in the file`:"nobody else stands in the file"}.</p></div>`;
+	pop62("cl143",{ic:"🧽",kick:"NOBODY SAW THEM LEAVE",title:`After ${esc(nm143(p))}: clean up?`,w:1300,cls:"mv138p who140",right:`<span class="ii" data-tip="${esc(HOW143)}">i</span>`,body,
+		foot:`<button class="buy ${cost?"g":"r"}" data-cl143="${pid}">🧽 DO IT · ${money(cost)}</button> <button class="buy r" data-no143="${pid}">LEAVE IT AS IT IS</button> <button class="btn62" id="alClose">Not now</button>`},keep);}
+function doClean143(pid){const p=per(pid),c=p&&caseOf(p.case);if(!p||!c||!canClean143(p))return;if(SEL143.pid!==pid)return;const cl=clSel143(),cost=clCost143(cl);if(!cl.kind||!cost){toast("Choose what is done — or leave it as it is.");return;}
+	if(cl.kind==="own"&&!hands143().some(h=>h[0]===cl.by)){toast("Nobody of ours is free for it.");return;}if(cl.kind==="sp"&&!cl.by){toast("No Cleaner on our books is free.");return;}if(!pay17(cost))return;
+	const g=p.g143;if(cl.kind==="hire")cl.by=name17("cl143",p.id);cl.cost=cost;cl.d=Math.floor(G.t);g.cl=cl;g.rep=Math.max(g.rep,g.d0+delay143(p,cl));SEL143.pid="";
+	const did=[cl.scene?"the place cleaned":""].concat(Object.keys(cl.st).map(k=>STORY143[k].n.toLowerCase())).filter(Boolean).join(", ");clog17(c,`After ${p.name}: ${did} (${cl.by}).`);
+	$("#modal").classList.remove("on");toast(`🧽 Done: our hand is seen ${sus143(p,cl).p} in 100. The report comes around ${fmtDate(g.rep,1)}.`);renderAll();}
+function noClean143(pid){const p=per(pid);if(!p||!canClean143(p))return;p.g143.cl={kind:"",by:"",scene:0,st:{},cost:0,none:1};SEL143.pid="";$("#modal").classList.remove("on");toast("Left as it is.");renderAll();}
+{const _d=dispose17;dispose17=function(b,D,opt){const r=_d.apply(this,arguments);try{const p=per(b.pid);if(p&&D&&D.kind!=="stage"&&D.id!=="message"&&canClean143(p)&&!MAPWIN)setTimeout(()=>{try{if(!$("#modal").classList.contains("on")&&canClean143(p))cleanPop143(p.id);}catch(e){}},80);}catch(e){}return r;};}
+
+/* ---------- 3. protection ---------- */
+function lvl143(p,c){c=c||(p&&caseOf(p.case));if(!p||!c||c.closed||p.cop||p.st!=="free"||(p.role!=="witness"&&p.role!=="rat"))return 0;
+	let l=p.star||p.role==="rat"?c.stage:c.stage-1;if(c.missed>0||c.sure143||tiedN143(c)>0)l++;return clamp(l,0,4);}
+function safe143(p){const c=p&&caseOf(p.case),lv=lvl143(p,c);if(!lv)return {lv:0,h:0,loc:"",far:0,fc:"",key:"",kn:1};
+	const P=c.ppl.map(per).filter(q=>q&&lvl143(q,c)>0),h=Math.floor(Math.max(0,P.indexOf(p))/2),city=cityD140(c.dist)||"Los Angeles",hub=hubOf23(city),state=hub?hub.state:"";let loc="",far=0,fc="";
+	if(lv>=4){const S=[...new Set(HUBS.map(x=>x.state).filter(x=>x&&x!==state))];loc=S.length?S[Math.floor(frac(G.seed,"sh143s",c.id,h)*S.length)]:"another state";far=2;}
+	else if(lv===3||h%2===1){const H=HUBS.filter(x=>x.city!==city),x=H[Math.floor(frac(G.seed,"sh143h",c.id,h)*H.length)];loc=x?x.city:"another city";fc=loc;far=1;}
+	else{let D=[];try{D=districtsOf(city).filter(d=>d!==p.dist&&d!==c.dist);}catch(e){}loc=D.length?dn16(D[Math.floor(frac(G.seed,"sh143d",c.id,h,lv)*D.length)]):"the edge of "+city;}
+	const key=lv+"|"+h+"|"+loc;return {lv,h,loc,far,fc,key,kn:p.sh143===key?1:0};}
+{const _or=opRisk17;opRisk17=function(type,p,team){const R=_or.apply(this,arguments);try{const S=safe143(p),add=[];
+	if(S.lv&&(type==="kidnap"||type==="kill")){add.push(["Protected: "+PROT143[S.lv][1],V143.prot[S.lv]]);if(!S.kn)add.push(["Moved: you do not know where they are kept",V143.unk]);if(S.far===1&&!hubOpen23(S.fc))add.push(["Far from home: nobody of ours knows those streets",V143.far]);}
+	else if(S.lv>=4&&type==="relative")add.push(["The family went with them",V143.famGone]);
+	if(add.length){add.forEach(r=>R.rows.push(r));R.risk=clamp(R.rows.reduce((s,r)=>s+r[1],0),3,95);}}catch(e){}return R;};}
+{const _sc=scareChance17;scareChance17=function(p){let ch=_sc.apply(this,arguments);try{const S=safe143(p);if(S.lv&&!S.kn)ch=clamp(ch*V143.scare,.05,.95);}catch(e){}return ch;};}
+function fch143(p,way){return clamp(FIND143[way].ch*(safe143(p).lv>=4?V143.findL4:1),.02,.95);}
+function fwait143(p,way){const d=(p.ft143||{})[way];if(d==null)return 0;const n=V143.findWeek-(Math.floor(G.t)-d);return n>0?n:0;}
+function findHouse143(pid,way){const p=per(pid),c=p&&caseOf(p.case),F=FIND143[way];if(!p||!c||!F)return;const S=safe143(p);if(!S.lv||S.kn){toast("We know where they are.");return;}
+	const why=F.need(c,p);if(why){toast("Not yet: needs "+why+".");return;}const w=fwait143(p,way);if(w){toast("Tried this week. Again in "+w+" day"+(w===1?"":"s")+".");return;}if(!pay17(F.cost))return;
+	const day=Math.floor(G.t);(p.ft143=p.ft143||{})[way]=day;
+	if(frac(G.seed,"fh143",pid,way,day)<fch143(p,way)){p.sh143=S.key;clog17(c,`Found: ${p.name} is kept in ${S.loc} (${F.n.toLowerCase()}).`);toast(`🏠 Found: ${S.loc}.`);}
+	else{let t=F.ic+" Nothing this time.";if(F.risk&&frac(G.seed,"fhr143",pid,way,day)<V143.tailSeen){c.att=clamp(c.att+3,0,100);p.guard=Math.min(6,p.guard+1);t+=" And the tail was seen: one more guard.";clog17(c,"A car that followed the lead was noticed.");}toast(t);}
+	renderAll();try{if($("#modal").classList.contains("on")&&$("#modal .pf17"))pfile17(pid);}catch(e){}}
+function pfBlock143(p){const g=p.g143,c=caseOf(p.case);let h="";if(!c||c.closed)return "";
+	if(isGone143(p)&&g){h+=`<div class="sh143"><h4>🕳️ GONE SINCE ${esc(String(fmtDate(g.d0,1)||"the first day").toUpperCase())}</h4><p>${g.tie?"The detectives tie it to the file.":g.end?"Found; the police saw no crime.":g.told?"Reported missing. The police believe the story — a detective can come back to it.":`The family goes to the police around <b>${fmtDate(g.rep,1)}</b>.`}${g.cl&&g.cl.kind?` Cleaned up by ${esc(g.cl.by)}.`:""}</p>${canClean143(p)?`<p><button class="buy g" data-cp143="${p.id}">🧽 CLEAN UP · A STORY</button></p>`:""}</div>`;}
+	const S=safe143(p);if(S.lv){h+=`<div class="sh143"><h4>🛡️ PROTECTION ${ii(HOW143)}</h4><p>${PROT143[S.lv][0]} <b>${esc(PROT143[S.lv][1][0].toUpperCase()+PROT143[S.lv][1].slice(1))}</b> — ${S.kn?`we know it: <b>${esc(S.loc)}</b>.`:"we do not know where. A kidnap or a kill is much harder blind."} Harder by ${V143.prot[S.lv]}${S.kn?"":" + "+V143.unk}.</p>
+		${S.kn?"":`<p>${Object.keys(FIND143).map(k=>{const F=FIND143[k],why=F.need(c,p),w=fwait143(p,k);return `<button class="buy ${why||w?"r":"g"}" data-fh143="${p.id}|${k}" data-tip="${esc(F.say+(why?" Needs "+why+".":"")+(w?" Tried this week: again in "+w+" days.":""))}">${F.ic} ${esc(F.n.toUpperCase())} · ${money(F.cost)} · ${Math.round(fch143(p,k)*100)}%</button>`;}).join("")}</p>`}</div>`;}
+	return h;}
+{const _pf=pfile17;pfile17=function(pid){const r=_pf.apply(this,arguments);try{const p=per(pid),L=$("#modal .pf17 .lines");if(p&&L){const h=pfBlock143(p);if(h)L.insertAdjacentHTML("beforeend",h);}}catch(e){console.warn("v143 file",e);}return r;};}
+
+/* ---------- 4. reasons to talk ---------- */
+function lawAny143(){try{return Object.keys(G.v42.law||{}).length>0;}catch(e){return false;}}
+function tkCands143(c){const T=V143.talk,L=[],no=["dead","in custody","in prison","arrested","held","abroad","sent away"];
+	try{G.crew.forEach(n=>{if(n==="Luis Virelli"||(G.fam22&&G.fam22.p&&G.fam22.p[n])||no.includes(crewStatus(n))||c.ppl.some(id=>(per(id)||{}).crew===n))return;
+		if(!(c.team||[]).includes(n)&&(seat140(n).dist||"")!==c.dist)return;L.push({n,pid:"",ch:clamp(T.base*(1+T.step*c.stage)*(1.3-loy99(n)/100),T.min,T.max)});});}catch(e){}
+	c.ppl.map(per).forEach(q=>{if(q&&!q.cop&&(q.st==="scared"||q.st==="bribed")&&(q.role==="witness"||q.role==="rat"))L.push({n:q.name,pid:q.id,ch:T.wit});});return L;}
+function talkMonth143(day){const V=v143Fix(),T=V143.talk;let tot=0;V.ev=V.ev.filter(e=>e.st==="open"||day-e.due<60).slice(-40);
+	openCases().forEach(c=>{if(tot>=T.perMonth||!on142(c)||c.stage<1)return;let n=0;tkCands143(c).forEach(x=>{if(n>=T.perCase||tot>=T.perMonth||V.ev.some(e=>e.st==="open"&&e.n===x.n))return;
+		if(frac(G.seed,"tk143",c.id,x.n,day)>=x.ch)return;n++;tot++;newTalk143(c,x,day);});});}
+function newTalk143(c,x,day){const V=v143Fix(),T=V143.talk,w=Math.floor(frac(G.seed,"tkw143",c.id,x.n,day)*WHY143.length),kn=srcs142(c)||frac(G.seed,"tkh143",c.id,x.n,day)<T.hear?1:0;
+	const e={id:"t"+(++V.seq),n:x.n,pid:x.pid||"",c:c.id,w,d0:day,due:day+T.days,kn,st:"open",law:0};V.ev.push(e);
+	if(kn){clog17(c,`${x.n} has a problem of their own: the detectives will use it.`);alert({ic:"🗣️",imp:1,cat:"law",title:`${x.n} has a reason to talk`,lines:[`${x.n} ${WHY143[w][1]}.`,`The detectives on ${c.title} will use it around ${fmtDate(e.due,1)}. Finances › Cases: pay it away (${money(WHY143[w][2])}), send a lawyer${e.pid?"":" or send "+x.n+" away"}.`]});}return e;}
+function due143(e,day){const c=caseOf(e.c),T=V143.talk,W=WHY143[e.w];if(!c||c.closed){e.st="void";return;}
+	if(e.pid){const q=per(e.pid);if(!q||(q.st!=="scared"&&q.st!=="bribed")){e.st="void";return;}
+		if(frac(G.seed,"tkt143",e.id)<T.witTurn){e.st="talked";q.st="free";q.guard=Math.min(6,q.guard+1);if(q.crew){q.role="rat";q.star=true;q.w=Math.max(q.w,15);}clog17(c,`${q.name} ${W[1]} — and talks again, under protection.`);
+			alert({ic:"🗣️",imp:1,cat:"law",title:`${q.name} talks again`,lines:[`${q.name} ${W[1]}. The detectives took the problem away — for a statement, under protection.`,e.kn?"":"Nobody near the file told us in time."].filter(Boolean)});}
+		else{e.st="held";if(e.kn)clog17(c,`${q.name} had a problem of their own and kept quiet.`);}return;}
+	if(!G.crew.includes(e.n)||crewStatus(e.n)==="dead"||c.ppl.some(id=>(per(id)||{}).crew===e.n)){e.st="void";return;}if(crewStatus(e.n)==="sent away"){e.st="moved";return;}
+	if(frac(G.seed,"tkt143",e.id)<clamp(T.turn-T.turnLoy*loy99(e.n)/100,T.turnMin,.95)){e.st="talked";const q=addRat(c,{crew:e.n,when:"Since "+fmtDate(day,1)+".",how:`${e.n} ${W[1]}. The detectives made it go away — for a statement, under protection.`});if(q)q.guard=Math.max(q.guard,2);
+		alert({ic:"🗣️",imp:1,cat:"law",title:`${e.n} talks`,lines:[`${e.n} ${W[1]}. The detectives took the problem away; ${e.n} sits in ${c.title} now, under protection.`,e.kn?"":"Nobody near the file told us in time."].filter(Boolean)});}
+	else{e.st="held";if(e.kn){clog17(c,`${e.n} had a problem of their own and kept quiet.`);alert({ic:"🤐",cat:"law",title:`${e.n} kept quiet`,lines:[`${e.n} ${W[1]} — and said nothing about us.`]});}}}
+function tkFix143(id,how){const V=v143Fix(),e=V.ev.find(x=>x.id===id),c=e&&caseOf(e.c),T=V143.talk;if(!e||e.st!=="open"||!e.kn||!c)return;const W=WHY143[e.w];
+	if(how==="pay"){if(!pay17(W[2]))return;e.st="paid";clog17(c,`${e.n}'s problem was paid away.`);toast(`💵 ${e.n}: the problem is gone.`);}
+	else if(how==="law"){if(e.law){toast("The lawyer has been there already.");return;}if(!lawAny143()){toast("Not yet: needs a lawyer on our books (Bribes & Law › Lawyers).");return;}if(!pay17(T.law))return;e.law=1;
+		if(frac(G.seed,"tkl143",e.id)<T.lawCh){e.st="law";clog17(c,`A lawyer made ${e.n}'s problem go away.`);toast("⚖️ The lawyer made it go away.");}else toast("⚖️ The lawyer could not make it go away. Pay it, or move them.");}
+	else if(how==="move"){if(e.pid){toast("Not one of ours to send away.");return;}G.crewState[e.n]={st:"sent away",until:G.t+T.away};e.st="moved";clog17(c,`${e.n} was sent away for ${T.away} days.`);toast(`✈️ ${e.n} is away for ${T.away} days.`);}
+	renderAll();}
+function tick143(day){if(!G.cs17)return;const C=C17();
+	Object.values(C.ppl).forEach(p=>{if(p.st==="held"&&!p.g143){const c=caseOf(p.case);if(c&&!c.closed)gone143(p,"kidnap");}});
+	Object.values(C.ppl).forEach(p=>{const g=p.g143;if(!g||!isGone143(p)||g.end)return;const c=caseOf(p.case);if(!c||c.closed)return;
+		if(!g.told){if(day>=g.rep)report143(p,day);}
+		else if(!g.file&&dateOf(day).d===1&&g.back!==day&&g.told!==day){g.back=day;const tr=trait142(per(c.lead)),f=tr==="stubborn"?1.5:tr==="lazy"?.5:1;if(frac(G.seed,"bk143",p.id,day)<sus143(p,g.cl).p/100*V143.back*f)openFile143(p,"back");}});
+	if(G.v143)G.v143.ev.forEach(e=>{if(e.st==="open"&&day>=e.due)due143(e,day);});
+	if(dateOf(day).d===1&&day>0)talkMonth143(day);}
+{const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);try{if(!MAPWIN)tick143(day);}catch(e){console.warn("v143 tick",e);}return r;};}
+
+/* ---------- what the player sees ---------- */
+function strip143(c){if(!c||c.closed)return "";const P=c.ppl.map(per).filter(Boolean),gone=P.filter(p=>isGone143(p)),prot=P.filter(p=>lvl143(p,c)>0),E=G.v143?G.v143.ev.filter(e=>e.c===c.id&&e.st==="open"&&e.kn):[],
+	ties=openCases().filter(x=>x.tie143&&x.tie143.to===c.id),up=c.tie143?caseOf(c.tie143.to):null;if(!gone.length&&!prot.length&&!E.length&&!ties.length&&!up)return "";
+	const gr=gone.map(p=>{const g=p.g143;return `<div><span>${esc(nm143(p))} · ${p.st==="dead"?"dead":"in our hands"} since ${fmtDate(g.d0,1)||"the first day"}</span><b class="${g.tie?"bad":g.told||g.end?"good":""}">${g.tie?"tied to this file":g.end?"no crime seen":g.told?"reported — the story holds":"reported around "+fmtDate(g.rep,1)}</b></div>`;}).join("");
+	const cb=gone.filter(canClean143).map(p=>`<button class="buy g" data-cp143="${p.id}">🧽 CLEAN UP AFTER ${esc(nm143(p).toUpperCase())}</button>`).join(" ");
+	const tl=ties.map(x=>`<button class="ic82" data-cs143="${x.id}">📂 ${esc(x.title)}</button>`).join(" ");
+	const H={};prot.forEach(p=>{const S=safe143(p),x=H[S.key]||(H[S.key]={S,n:0,kn:0});x.n++;if(S.kn)x.kn=1;});const hs=Object.values(H).sort((a,b)=>b.S.lv-a.S.lv);
+	let h=`<div class="st143"><div class="pf142p"><h4>🕳️ THE GONE, THE GUARDED, THE TALK</h4> ${ii(HOW143)}</div><div class="dt142">`;
+	h+=`<div class="card"><h4>🕳️ Gone — and the files tied to it</h4>${up?`<p>This file is tied to <button class="ic82" data-cs143="${up.id}">📂 ${esc(up.title)}</button></p>`:""}${gr?`<div class="cdr14">${gr}</div>`:up?"":"<p>Nobody of this file is gone.</p>"}${cb?`<p>${cb}</p>`:""}${tl?`<p>Tied: ${tl}</p>`:""}</div>`;
+	h+=`<div class="card"><h4>🛡️ Protection</h4>${hs.length?`<div class="cdr14">${hs.map(x=>`<div><span>${PROT143[x.S.lv][0]} ${esc(PROT143[x.S.lv][1])} · ${x.n} ${x.n===1?"person":"people"}</span><b class="${x.kn?"good":"bad"}">${x.kn?esc(x.S.loc):"❔ not found"}</b></div>`).join("")}</div><p>${hs.length} house${hs.length===1?"":"s"} for ${prot.length}. Open a person's card below to look for the door.</p>`:`<p>Nobody is guarded yet. It grows with the step: a hotel, a guarded house, another city, a new name.</p>`}</div>`;
+	h+=`<div class="card tk143b"><h4>🗣️ Reasons to talk</h4>${E.length?E.map(e=>{const W=WHY143[e.w];return `<p>${W[0]} <b>${esc(e.n)}</b> ${esc(W[1])}. The detectives use it around <b>${fmtDate(e.due,1)}</b>.</p><p><button class="buy g" data-tk143="${e.id}|pay">💵 PAY IT AWAY · ${money(W[2])}</button><button class="buy ${e.law||!lawAny143()?"r":"g"}" data-tk143="${e.id}|law" data-tip="${esc(e.law?"The lawyer has been there already.":"A lawyer on our books argues it away: "+Math.round(V143.talk.lawCh*100)+" in 100."+(lawAny143()?"":" Needs a lawyer on our books."))}">⚖️ SEND A LAWYER · ${money(V143.talk.law)}</button>${e.pid?"":`<button class="buy g" data-tk143="${e.id}|move" data-tip="${esc("Away for "+V143.talk.away+" days: the detectives cannot reach them, and they do no work.")}">✈️ SEND THEM AWAY</button>`}</p>`;}).join(""):`<p>Nothing we know of. A small problem of their own can make anybody near this file talk — loyalty lowers the chance, never to nothing.</p>`}</div></div></div>`;
+	return h;}
+{const _cd=caseDetail17;caseDetail17=function(c){let h=_cd.apply(this,arguments);try{const s=strip143(c);if(s){let i=h.indexOf(`<div class="cs42">`);if(i<0)i=h.indexOf(`<div class="grid" style="margin:10px 0">`);h=i>=0?h.slice(0,i)+s+h.slice(i):h+s;}}catch(e){console.warn("v143 strip",e);}return h;};}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-cp143],[data-cl143],[data-no143],[data-by143],[data-tg143],[data-fh143],[data-tk143],[data-cs143]");if(!t||e.target.closest("select"))return;const d=t.dataset;
+	if(d.cp143)cleanPop143(d.cp143);else if(d.cl143){if(!t.classList.contains("r"))doClean143(d.cl143);else toast("Choose what is done — or leave it as it is.");}else if(d.no143)noClean143(d.no143);
+	else if(d.by143){SEL143.kind=d.by143;cleanPop143(SEL143.pid,1);}else if(d.tg143){if(d.tg143==="scene")SEL143.scene=SEL143.scene?0:1;else SEL143.st[d.tg143]=SEL143.st[d.tg143]?0:1;cleanPop143(SEL143.pid,1);}
+	else if(d.fh143){const [pid,w]=d.fh143.split("|");findHouse143(pid,w);}else if(d.tk143){const [id,w]=d.tk143.split("|");tkFix143(id,w);}else if(d.cs143){G.ui.c17=d.cs143;renderAll();}});
+document.addEventListener("change",e=>{const t=e.target;if(t&&t.dataset&&t.dataset.own143){SEL143.own=t.value;SEL143.kind="own";cleanPop143(SEL143.pid,1);}});
+DEAL72.push(["[data-cl143]",b=>{if(b.classList.contains("r"))return null;const p=per(b.dataset.cl143),c=p&&caseOf(p.case);if(!p||!c||!canClean143(p)||SEL143.pid!==p.id)return null;const cl=clSel143(),cost=clCost143(cl);if(!cost)return null;
+		const lines=[];if(V143.by[cl.kind])lines.push([BY143[cl.kind].n,V143.by[cl.kind]]);if(cl.scene)lines.push(["Clean the place",V143.sceneCost]);Object.keys(cl.st).forEach(k=>lines.push([STORY143[k].n,STORY143[k].cost]));
+		return {ic:"🧽",kick:"NOBODY SAW THEM LEAVE",title:"Clean up after "+nm143(p),who:c.title,lines,pay:cost,tiles:[["Our hand seen","from "+sus143(p,null).p+" to "+sus143(p,cl).p+" in 100"],["The report",fmtDate(p.g143.d0+delay143(p,cl),1)],["If it comes out",cl.by+" may stand in the file"]],ok:"DO IT"};}],
+	["[data-fh143]",b=>{if(b.classList.contains("r"))return null;const [pid,w]=b.dataset.fh143.split("|"),p=per(pid),F=FIND143[w];if(!p||!F)return null;const S=safe143(p);
+		return {ic:F.ic,kick:"FIND THE DOOR",title:F.n,who:nm143(p),lines:[[F.n,F.cost]],pay:F.cost,tiles:[["Chance",Math.round(fch143(p,w)*100)+" in 100"],["They are kept in",PROT143[S.lv][1]],["Again","in "+V143.findWeek+" days"]],ok:"TRY IT"};}],
+	["[data-tk143]",b=>{if(b.classList.contains("r"))return null;const [id,w]=b.dataset.tk143.split("|"),e=G.v143&&G.v143.ev.find(x=>x.id===id);if(!e||w==="move")return null;const W=WHY143[e.w],cost=w==="pay"?W[2]:V143.talk.law;
+		return {ic:w==="pay"?"💵":"⚖️",kick:"A REASON TO TALK",title:w==="pay"?"Pay the problem away":"Send a lawyer",who:e.n,lines:[[e.n+" "+W[1],cost]],pay:cost,tiles:[["The detectives use it",fmtDate(e.due,1)],["It works",w==="pay"?"always":Math.round(V143.talk.lawCh*100)+" in 100"],["Else",e.n+" may talk"]],ok:w==="pay"?"PAY":"SEND"};}]);
+Object.assign(KIND117,{cl143:{sp:"sec",st:"CLEAN",c:"i",v:["{a}, {L}. What the family finds, the police find.","Somebody is gone, {L}: {a}. Clean it, or let it lie.","{a}. The report comes by itself, {L}; the story does not."]},
+	tk143:{sp:"cons",st:"QUIET",c:"i",v:["{a}, {L}. A small thing — and the detectives love small things.","One of ours has a problem, {L}: {a}.","{a}. Pay it, send a lawyer or send them away, {L}."]}});
+try{Object.assign(SEL117,{cl143:["#modal [data-cl143]","#modal [data-no143]"],tk143:[".view.page.on [data-tk143]"]});Object.assign(TXT117,{cl143:"Click: clean up, or leave it",tk143:"Click: pay it away, send a lawyer or send them away"});}catch(e){}
+{const _na=needsAll64;needsAll64=function(){const out=_na.apply(this,arguments);try{if(G&&G.cs17){const day=Math.floor(G.t),n0=out.length;
+	Object.values(G.cs17.ppl||{}).forEach(p=>{if(!canClean143(p))return;const g=p.g143,left=Math.max(0,g.rep-day);out.push({id:"cl143:"+p.id,ic:"🧽",lv:left<=2?"hot":"wat",u:90-left*2,t:"Clean up after "+nm143(p)+"?",s:`Gone since ${fmtDate(g.d0,1)||"today"}. The family goes to the police around ${fmtDate(g.rep,1)}, ${left} day${left===1?"":"s"} from now: clean the place and leave a story, or let it lie.`,go:["cl143",p.id]});});
+	if(G.v143)G.v143.ev.forEach(e=>{if(e.st!=="open"||!e.kn)return;const c=caseOf(e.c);if(!c||c.closed)return;const left=Math.max(0,e.due-day);out.push({id:"tk143:"+e.id,ic:"🗣️",lv:left<=3?"hot":"wat",u:88-left*2,t:e.n+" has a reason to talk",s:`${e.n} ${WHY143[e.w][1]}. The detectives on ${c.title} use it around ${fmtDate(e.due,1)}.`,go:["tk143",e.c]});});
+	if(out.length>n0){const rk={p:0,i:1,n:2},r=x=>rk[x.c117]!=null?rk[x.c117]:1;out.slice(n0).forEach(x=>{try{x.it=items117(x);x.k117=kOf117(x);x.c117=cls117(x);x.due117=(x.it[0]||{}).due;x.sig117=sig117(x);}catch(e){x.it=x.it||[];}});out.sort((a,b)=>(r(a)-r(b))||((b.u||0)-(a.u||0)));}}}catch(e){console.warn("v143 needs",e);}return out;};}
+{const _g=go64;go64=function(x){if(x&&x.go&&x.go[0]==="cl143"){$("#modal").classList.remove("on");return cleanPop143(x.go[1]);}if(x&&x.go&&x.go[0]==="tk143"){$("#modal").classList.remove("on");G.ui.c17=x.go[1];return manage("fin","Cases");}return _g.apply(this,arguments);};}
+{const _i=items117;items117=function(x){try{const k=kOf117(x),r=String(x.id||"").slice(6);
+	if(k==="cl143"){const p=per(r);if(p&&p.g143)return [it117("cl143:"+r,"🧽",nm143(p),"reported around "+fmtDate(p.g143.rep,1),{due:p.g143.rep})];}
+	if(k==="tk143"){const e=G.v143&&G.v143.ev.find(z=>z.id===r);if(e)return [it117("tk143:"+r,WHY143[e.w][0],e.n,WHY143[e.w][1],{due:e.due})];}}catch(e){}return _i.apply(this,arguments);};}
+try{TUTOR["fin|Cases"]=(TUTOR["fin|Cases"]||"")+" "+HOW143;}catch(e){}
+/* ===================== end v143 ===================== */
 
 boot();</script>
 <style id="lc-universal-theme">
@@ -42891,6 +43145,19 @@ p.ey139.pt141{margin:6px 0 10px}
 .pki142{cursor:help}
 .who140b h4.h142{margin:14px 0 6px;font-family:var(--display);letter-spacing:1px;color:var(--gold2);font-weight:normal}
 /* end v142 css */
+/* v143: the gone, the clean-up, the safe houses, the reasons to talk */
+.st143{margin:10px 0}
+.ob143w{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}
+.ob143{cursor:pointer;border:2px solid var(--line)}
+.ob143.on{border-color:var(--gold)}
+.ob143.lk{cursor:default;border-style:dashed}
+.ob143 h4{margin:0 0 6px;font-size:17px;color:var(--gold2);font-weight:normal}.ob143 p{margin:6px 0}.ob143 select{max-width:100%}
+.tg143{min-width:78px}.tg143.on{border-color:var(--gold);color:var(--gold2)}
+.lk143{color:var(--gold2)}
+.sum143{margin:12px 0 0;font-size:16px}
+.sh143{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+.sh143 h4{margin:0 0 6px;color:var(--gold2);letter-spacing:1px}.sh143 .buy,.tk143b .buy{margin:2px 6px 2px 0}
+/* end v143 css */
 
 
 </style>

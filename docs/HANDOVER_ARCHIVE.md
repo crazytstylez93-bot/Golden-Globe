@@ -599,3 +599,7 @@ Every version: no sideways scrolling at 2560 (Golden Rule, Session 18), old save
 ## Session 81, v140 (moved here in Session 82)
 
 **The game (Session 81, v140; on the work branch, not in `main`):** **the trail — who knows what, and how a case finds its way to us.** One table for every kind of person linked to us (`KEN140`, 36 kinds: every rank of Bone 17, La Cattedrale and the holdings, the workers, the trades, the hired outsiders): each knows a few places inside his own reach and the ways of the next rung; a commander is a city, a capo a state; a lawyer is shielded. A cartel takes a rank only from its own step. A file that begins with something done to us — or with any killing — does not know us: who he was → where he worked → why → us; a name on paper leads through the holding (a weaker file); cold after 45 days. Test `v140.js`; the session note "Session 81"; code map v140.
+
+## Session 81, v141 (moved here in Session 83)
+
+**The game (Session 81, v141; on the work branch, not in `main`):** **the block, and the patrols of a district we hold.** A trap house can be a whole apartment block (`tblk`: more guards, a deep stash, known and hot, far fewer raids). By our share of a district: 60–80 % the police patrol, 80–100 % our own cars (raids ×0.25; a gang not at war sends only its word; at war: inside harder, outside at a crazy risk). Test `v141.js`; the session note "Session 81, part 2"; code map v141.

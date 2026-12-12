@@ -186,3 +186,5 @@ About 188 popups open in `#modal` (two full-screen ones use their own layer: the
 | Small generic boxes | `pop37` · `pop60` · `lc56Modal` · `win59a` | AL |
 
 Not in `#modal` (hover cards and floating cards, listed for completeness): the Organigram card `#hc45b`, the crew sheet `#hc81`, the HOW light `#hl107b`, the map box `#mb106`, the seal `#fx68`, Mass `#ch33`, the calendar card `#cal43c`, the Path card `#path59`, the MISSIONS chip `#ms78`.
+
+**v143 (Session 83):** `cl143` — the clean-up popup (`cleanPop143`, `pop62`, class `mv138p who140`, 1300 wide): a line of facts, WHO DOES IT (three cards, the chosen one with a gold border), WHAT IS DONE (a table with YES / NO chips), one line with the chance before and after, the day of the report and who may stand in the file; foot: DO IT (the deal sheet), LEAVE IT AS IT IS, Not now. A toggle redraws the popup in place (`noPush`). The person's card (`pfile17`) gets one or two blocks under its lines (`.sh143`): GONE SINCE, PROTECTION with the four FIND buttons.
