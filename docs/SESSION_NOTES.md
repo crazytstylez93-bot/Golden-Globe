@@ -2407,3 +2407,6 @@ Four games of the scripted player on the Path (`PLAYER=path`), the same player o
 **Numbers [PROPOSED]** (`V144`, `LEAK144`): all of the above.
 
 **Not built:** a trial of a gang soldier or of a fall guy; an appeal; jurors as people of the Registry; a juror picked by hand; the rival actually charged after a tip; the press following a trial day by day.
+
+**Before the merge (Session 84, the owner: "merge and push"):** the whole battery at both heights. One test failed twice at each height: `v92.js` ("a way out lifts the escape"). The cause was the test, not the game: it started on the boot game with a random seed, and some seeds deal that heist no way-out card (alone it failed about one run in four). It now starts on a fixed game (`newState("GG-t92")`), as the newer tests do; 41 checks, the same result every run.
+
