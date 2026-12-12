@@ -1488,3 +1488,13 @@ Nobody hits us for being there. **A gang answers what we take from it** — our 
 **The longer we wait, the further away they are.** Protection follows the step: a hotel, a guarded house, another city, a new name in another state. Many witnesses are spread over several houses, some in other hubs. We have to find the door before we can reach anybody, and they are moved when the file climbs.
 
 **People talk for small reasons.** Not only fear and money turn a man: an unpaid tax bill, a parole slip, a towed car. Loyalty lowers the chance and never removes it. What counts is hearing about it in time — a badge near the file — and taking the problem away before the detectives do.
+
+### The board, the court and the two-sided moves (v144)
+
+**One look tells whom we own and what is gone.** The board is the picture of a file; the three marks are the three things the player did or can use: orange = this leads somewhere else (an official on two files is worth twice, a man of ours in two files is a risk twice), the cross = removed, the stamp = ours. A stamped person on a new file is good news, and the board says so.
+
+**A file ends in a room with twelve people.** Before v144 a file only climbed; now it comes to a head against one person long before RICO. The trial is a countdown with three places to work — the bench, the jury box, the witness list — and each has a price and a way to backfire. The cheapest way to win is still the oldest: a witness who does not take the stand takes the proof with them, and under the need the judge throws it out.
+
+**A conviction is a price, not a defeat.** Guilty costs a man for years and his family every month, and it closes the file: the prosecutors have their man. Not guilty protects him for good on that file. The fall guy of v18 stays the way to choose who pays.
+
+**The press and the police can be used — and both remember.** A leak costs the file weight and steps, and a reporter can name the source. A rival's crime turns the detectives away, and the street may learn who talked: the code has a price in relation and Honour.

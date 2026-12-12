@@ -39051,6 +39051,252 @@ try{Object.assign(SEL117,{cl143:["#modal [data-cl143]","#modal [data-no143]"],tk
 try{TUTOR["fin|Cases"]=(TUTOR["fin|Cases"]||"")+" "+HOW143;}catch(e){}
 /* ===================== end v143 ===================== */
 
+/* ===================== v144: THE BOARD'S THREE MARKS, THE TRIAL OF ONE PERSON, THE LEAK AND THE TIP =====================
+   1. The evidence board (v42) and the cards of a file carry three marks: an ORANGE border on a person, a suspect or a piece
+      that also stands in another open file (the ↗ chip opens that file), a RED CROSS over what was removed (dead, in our hands,
+      off the case, evidence gone) and a STAMP on whoever we own: BRIBED (on the ledger), BLACKMAILED (an envelope), PAID (a
+      bought witness). The board also pins the law on the file and the evidence that is gone.
+   2. A ripe file goes to court against ONE person: "The People v. <one of ours>" from the task-force step once the court's proof
+      is there, "United States v. Virelli" when RICO stands at 100. The trial takes weeks: the judge, the twelve and the witness
+      list are things to work on; a man can take the fall (v18); the accused can be bailed out and can take the prosecutors' deal.
+   3. A leak to the press burns a file; a tip hands the police a rival's crime (two-sided: the street may learn who talked).
+   State, all lazy and on the file: c.tr144 (the running trial), c.past144, c.dj144, c.tw144, c.tn144, c.vd144, c.lk144, c.tp144;
+   on a person p.sk144 / p.out144. Nothing in newState. Numbers: V144 [PROPOSED]. */
+const V144={gone:6,
+	tr:{st:2,prog:60,days:28,again:90,att:10,base:50,slope:35,min:8,max:96,law:4,taint:10,
+		judge:{hang:10,book:0,soft:-8,paid:-25,bm:-30,sent:.6},
+		buy:20000,fedX:3,look:15000,lookN:4,hold:.45,leanM:.5,leanHeat:2,tellAtt:15,tellW:5,tellP:5,
+		recuse:10000,recCh:40,strikeC:8000,strike:30,strikeW:.4,bail:25000,
+		flipDay:7,flipLoy:45,flipMax:.4,spent:.5,resp:2,img:1},
+	leak:{wait:30,base:55,jrn:20,st:5,bad:.15,badAtt:15,badW:5,notes:20,notesAtt:15,scare:.5,lead:15,still:14,burn:25,burnAtt:20,burnW:.4},
+	tip:{wait:60,cost:5000,base:30,intel:.5,fit:10,st:6,prog:25,att:10,fund:.5,learn:.35,rel:25,hon:3,failAtt:8,failProg:5}};
+const STAMP144={bm:"BLACKMAILED",br:"BRIBED",pd:"PAID"};
+const JT144={hang:["🪢","a hanging judge","gives the prosecutors what they ask"],book:["📖","by the book","no favours to either table"],soft:["🕊️","lenient","does not like long sentences"]};
+const JK144={m:["💵","takes money"],f:["😨","can be frightened"],s:["🧱","straight: reports any approach"]};
+const XX144=`<svg class="xx144" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M5,9 C28,26 60,58 95,92"/><path d="M95,7 C68,33 38,64 6,94"/></svg>`;
+const HOW144="The marks: an orange border means this person, suspect or piece also stands in another open file (the ↗ chip opens it). A red cross lies over what was removed: dead, in our hands, off the case, evidence gone. A stamp shows whom we own: BRIBED (on the ledger), BLACKMAILED (we hold an envelope), PAID (a bought witness). The court: from the task-force step, when the proof reaches what the court needs and the file stands at "+V144.tr.prog+" or more, one of ours who is a suspect is charged — The People v. him. At RICO 100 it is United States v. Virelli. A trial takes "+V144.tr.days+" days. Guilty starts at "+V144.tr.base+" in 100 when the proof just reaches the need and moves with the proof, the judge (on our ledger −"+(-V144.tr.judge.paid)+", blackmailed −"+(-V144.tr.judge.bm)+"), our lawyer and what the jury read. Every juror who is ours can hang the jury ("+Math.round(V144.tr.hold*100)+" in 100 each); a juror who is not for sale tells the judge. Proof under the need on the last day: the judge throws it out. Guilty: the man goes inside and the file closes. Not guilty: he walks and can never be tried on this file again. A leak to the press costs the file proof and steps, once every "+V144.leak.wait+" days; it can come back on us. Handing the police a rival's crime turns the file away from us, but the street may learn who talked: relation −"+V144.tip.rel+", Honour −"+V144.tip.hon+". [PROPOSED]";
+
+/* ---------- 1. the three marks ---------- */
+function bm144(id){try{return !!(id&&((G.v34&&G.v34.bm&&G.v34.bm[id])||(G.v41&&G.v41.bm&&G.v41.bm[id])));}catch(e){return false;}}
+function stamp144(p){if(!p)return "";try{if(p.bribe&&bm144(p.bribe))return "bm";if(p.bribe&&onPay(p.bribe))return "br";if(p.st==="bribed")return p.cop?"br":"pd";}catch(e){}return "";}
+function cross144(p){return !!p&&(p.st==="dead"||p.st==="held"||p.st==="gone");}
+const LK144={k:"",m:{}};
+function links144(c){if(!c)return {};const O=openCases().filter(x=>x!==c),key=c.id+"|"+C17().seq+"|"+O.length+"|"+Math.floor(G.t);if(LK144.k===key)return LK144.m;
+	const m={},add=(id,x)=>{if(!x||x===c||x.closed)return;const L=m[id]||(m[id]=[]);if(!L.includes(x.id))L.push(x.id);},P=c.ppl.map(per).filter(Boolean),S=(c.sus42||[]).map((s,i)=>[s.n,"s"+i]).filter(s=>s[0]!=="Luis Virelli");
+	O.forEach(x=>{const Q=x.ppl.map(per).filter(Boolean),N=(x.team||[]).concat((x.sus42||[]).map(s=>s.n));
+		P.forEach(p=>{if(Q.some(q=>(p.crew&&q.crew===p.crew)||(p.bribe&&q.bribe===p.bribe)||(q.name===p.name&&p.known.name&&q.known.name)))add(p.id,x);});
+		S.forEach(s=>{if(N.includes(s[0])||Q.some(q=>q.crew===s[0]))add(s[1],x);});
+		c.ev.forEach(e=>{if(e.o42&&(x.o42===e.o42||x.ev.some(y=>y.o42===e.o42)))add(e.id,x);});
+		if(x.tie143&&x.tie143.to===c.id){add("file",x);if(x.tie143.pid)add(x.tie143.pid,x);}});
+	P.forEach(p=>{if(p.g143&&p.g143.file)add(p.id,caseOf(p.g143.file));});
+	if(c.tie143)add("file",caseOf(c.tie143.to));
+	LK144.k=key;LK144.m=m;return m;}
+function chip144(id){const x=caseOf(id);return x?`<span class="go144" data-go144="${x.id}" data-tip="${esc("Also in this file: "+x.title+". Click to open it.")}">↗ ${esc(x.title)}</span>`:"";}
+function dress144(c){const B=$("#modal .bd42 #cb42");if(!c||!B)return;const L=links144(c),cols=B.querySelectorAll(".col42"),stT={sup:"thrown out",gone:"gone",lost:"lost"};
+	const law=c.ppl.map(per).filter(p=>p&&(p.role==="lead"||p.role==="inv"));
+	if(law.length&&cols[0])cols[0].insertAdjacentHTML("beforeend",`<h4>The law on the file</h4>`+law.map(p=>`<div class="bc42 p l144" data-bc42="${p.id}"><i>${p.role==="lead"?"👮":"🕵️"}</i><b>${esc(p.known.name?p.name:"????")}</b><small>${p.role==="lead"?"leads the file":"investigator"} · ${esc({free:"on the case",gone:"off the case",dead:"dead",held:"in our hands",bribed:"paid off",scared:"scared silent",turned:"works for us"}[p.st]||p.st)}</small></div>`).join(""));
+	const X=c.ev.filter(e=>e.st!=="open").slice(-V144.gone);
+	if(X.length&&cols[2]){if(!cols[2].querySelector(".bc42")){const n=cols[2].querySelector("p");if(n)n.remove();}
+		cols[2].insertAdjacentHTML("beforeend",X.map(e=>`<div class="bc42 e x144" data-bc42="${e.id}"><i>🧾</i><b>${esc(e.known?String(e.txt).slice(0,60):"???? evidence")}</b><small>${esc(stT[e.st]||"removed")}</small></div>`).join(""));}
+	B.querySelectorAll(".bc42").forEach(el=>{const id=el.dataset.bc42,p=c.ppl.includes(id)?per(id):null;
+		if(p){if(cross144(p))el.classList.add("x144");const s=stamp144(p);if(s){el.classList.add("st144");el.insertAdjacentHTML("beforeend",`<span class="sp144 ${s}">${STAMP144[s]}</span>`);}}
+		if(el.classList.contains("x144"))el.insertAdjacentHTML("beforeend",XX144);
+		const to=L[id];if(to&&to.length){el.classList.add("or144");el.insertAdjacentHTML("beforeend",to.slice(0,2).map(chip144).join(""));}});
+	B.querySelectorAll(".bc42.l144").forEach(x=>x.onclick=()=>pfile17(x.dataset.bc42));
+	const pop=$("#modal .bd42"),lg=[...pop.querySelectorAll("p.small")].find(x=>/Red string/.test(x.textContent)),h=`<p class="lg144"><span class="k144 or">ORANGE</span> also stands in another file: ↗ opens it <span class="k144 x">✖</span> removed: dead, in our hands, off the case, evidence gone <span class="sp144 br">BRIBED</span> on our ledger <span class="sp144 bm">BLACKMAILED</span> we hold an envelope <span class="sp144 pd">PAID</span> a bought witness <span class="k144 rs">RED STRING</span> a link we know ${ii(HOW144)}</p>`;
+	if(lg)lg.outerHTML=h;else pop.querySelector(".lines").insertAdjacentHTML("beforeend",h);
+	const hp=pop.querySelector(".head p");if(hp){if(c.tr144)hp.insertAdjacentHTML("beforeend",` · ⚖️ ${esc(tt144(c))}: the verdict around ${fmtDate(c.tr144.due,1)}`);if(L.file)hp.insertAdjacentHTML("beforeend",` · tied: ${L.file.map(chip144).join(" ")}`);}
+	const ft=pop.querySelector(".foot span");if(ft)ft.insertAdjacentHTML("afterend",`<button class="btn" data-cs144="${c.id}">📂 Open the file</button>`);}
+{const _b=board42;board42=function(cid){const r=_b.apply(this,arguments);try{dress144(caseOf(cid));}catch(e){console.warn("v144 board",e);}return r;};}
+{const _pc=pcard17;pcard17=function(p){let h=_pc.apply(this,arguments);try{const c=p&&caseOf(p.case);if(c&&!c.closed){const L=links144(c)[p.id],s=stamp144(p),x=cross144(p);
+		if(L||s||x){h=h.replace('class="pc17 ','class="pc17 '+(L?"or144 ":"")+(x?"x144 ":"")+(s?"st144 ":""));
+			h=h.replace(/<\/div>\s*$/,(s?`<span class="sp144 ${s}">${STAMP144[s]}</span>`:"")+(x?XX144:"")+(L?chip144(L[0]):"")+"</div>");}}}catch(e){console.warn("v144 card",e);}return h;};}
+{const _pf=pfile17;pfile17=function(pid){const r=_pf.apply(this,arguments);try{const p=per(pid),c=p&&caseOf(p.case),B=$("#modal .pf17 .lines");if(p&&c&&!c.closed&&B){const L=links144(c)[p.id],s=stamp144(p);
+		if(L||s)B.insertAdjacentHTML("beforeend",`<div class="sh143 al144"><h4>🧷 ON THE BOARD</h4>${s?`<p><span class="sp144 in ${s}">${STAMP144[s]}</span> ${s==="bm"?"We hold an envelope on this one.":s==="br"?"On our ledger: this one works for us inside the file.":"A bought witness: the money keeps them quiet while it lasts."}</p>`:""}${L?`<p>Also stands in: ${L.map(chip144).join(" ")}</p>`:""}</div>`);}}catch(e){console.warn("v144 file",e);}return r;};}
+
+/* ---------- 2. the trial of one person ---------- */
+function tt144(c){const t=c&&c.tr144;if(!t)return "";return t.fed?"United States v. Virelli":"The People v. "+String(t.who).replace(/[“”"].*?[“”"]\s*/g,"");}
+function accused144(c){try{const S=sus42(c).filter(s=>s.n!=="Luis Virelli"&&!s.fr&&G.crew.includes(s.n)&&!(c.dj144||[]).includes(s.n)&&!(G.fam22&&G.fam22.p&&G.fam22.p[s.n])&&!c.ppl.some(id=>(per(id)||{}).crew===s.n)&&crewStatus(s.n)==="idle");
+	if(!S.length)return "";return S.slice().sort((a,b)=>susW42(c,b)-susW42(c,a))[0].n;}catch(e){return "";}}
+function ripe144(c,day){return on142(c)&&!c.tr144&&c.stage>=V144.tr.st&&c.stage<4&&c.prog>=V144.tr.prog&&(c.tw144||0)<=day&&!(c.stall>G.t)&&proof42(c)>=need42(c)&&!!accused144(c);}
+function judges144(c,fed){let L=[];try{const city=cityD140(c.dist)||"Los Angeles";L=W2.bribes.filter(b=>fed?b.role==="fedjudge":b.role==="judge"&&b.scope==="c:"+city);if(!L.length&&!fed)L=W2.bribes.filter(b=>b.role==="judge"&&b.scope==="c:Los Angeles");}catch(e){}return L;}
+function pickJ144(c,fed,k,not){const L=judges144(c,fed).filter(b=>b.id!==not);if(!L.length)return {id:"",n:name17("jd144",c.id,k)};const b=L[Math.floor(frac(G.seed,"jd144",c.id,c.tn144||0,k)*L.length)];return {id:b.id,n:b.n};}
+function jd144(c){const t=c.tr144,T=V144.tr.judge,r=frac(G.seed,"jt144",t.j||t.jn),k=r<.3?"hang":r<.75?"book":"soft",bm=bm144(t.j),paid=!bm&&!!t.j&&onPay(t.j);let honest=false;
+	try{const b=W2.bribes.find(x=>x.id===t.j);honest=!!(b&&(b.honest||(G.honest||{})[b.id]));}catch(e){}
+	return {id:t.j,n:t.jn,k,bm,paid,honest,d:bm?T.bm:paid?T.paid:T[k]};}
+function mkJur144(c,n,i,k){const r=frac(G.seed,"jr144",c.id,n,i,k||0);return {t:r<.25?"m":r<.5?"f":"s",st:"",kn:0,job:JOBS17[Math.floor(frac(G.seed,"jj144",c.id,n,i,k||0)*JOBS17.length)].replace("{d}",dn16(c.dist))};}
+function jkn144(c,j){return !!(j.kn||j.st||c.jury42);}
+function odds144(c){const t=c.tr144,T=V144.tr,pf=proof42(c),nd=need42(c),rows=[];let p=T.base+T.slope*(pf/Math.max(1,nd)-1);rows.push(["The proof: "+pf+" of the "+nd+" the court needs",Math.round(p)]);
+	const J=jd144(c);if(J.d){p+=J.d;rows.push(["The judge: "+(J.bm?"blackmailed":J.paid?"on our ledger":JT144[J.k][1]),J.d]);}
+	let x=null;try{x=law42(c.law42);}catch(e){}if(x){const d=-T.law*(x.st||1);p+=d;rows.push(["Our lawyer",d]);}
+	if(t.told){const d=T.tellP*t.told;p+=d;rows.push(["A juror told the judge",d]);}
+	if(t.taint){p-=T.taint;rows.push(["The jury read the papers",-T.taint]);}
+	const n=t.jur.filter(j=>j.st).length,h1=1-Math.pow(1-T.hold,n),h2=c.jury42?clamp(V42.jury*c.jury42,0,60)/100:0;
+	return {p:Math.round(clamp(p,T.min,T.max)),hung:Math.round((1-(1-h1)*(1-h2))*100),rows,pf,nd,n,J};}
+function start144(c,who,fed){const day=Math.floor(G.t),T=V144.tr;c.tn144=(c.tn144||0)+1;const J=pickJ144(c,fed,0,""),t=c.tr144={who,fed:fed?1:0,d0:day,due:day+T.days,j:J.id,jn:J.n,jur:[],n:c.tn144};
+	for(let i=0;i<12;i++)t.jur.push(mkJur144(c,t.n,i,0));
+	if(!fed)G.crewState[who]={st:"in custody",until:t.due+1};
+	c.att=clamp((c.att||0)+T.att,0,100);clog17(c,`Trial: ${tt144(c)}. Judge ${J.n}. The verdict comes around ${fmtDate(t.due,1)}.`);
+	news16("police","📰",`${tt144(c)}: a jury is seated in the ${CK[c.kind][1].toLowerCase()} in ${dn16(c.dist)}.`,c.dist);
+	alert({ic:"⚖️",imp:1,cat:"law",title:tt144(c),lines:[fed?"The federal case comes to court. Twelve people will decide what happens to everything we built.":`${who} is charged in ${c.title} and sits in custody.`,`Judge ${J.n}. The verdict comes around ${fmtDate(t.due,1)}: until then the judge, the twelve and the witness list are things to work on. Finances › Cases has the file.`]});
+	return t;}
+function end144(c,res){const t=c.tr144;if(!t)return;try{const s=G.crewState[t.who];if(!t.fed&&s&&s.st==="in custody")delete G.crewState[t.who];}catch(e){}
+	(c.past144=c.past144||[]).unshift({who:t.who,fed:t.fed,res,d:Math.floor(G.t)});c.past144.length=Math.min(c.past144.length,5);delete c.tr144;}
+function convict144(c,who,y){const F=F18(),day=Math.floor(G.t),P=prison18(pickPrison18(c,y)),days=served18(P,y);
+	const d={id:"f"+(++F.seq),n:who,kind:"crew",gang:"",case:c.id,law:0,years:y,prison:P.id,start:day,out:day+days,mo:monthly18(P),po:payout18(P,y),loy:v10LoyOf(who),st:"inside",paid:0,missed:0,prot:0,visit:0,owed:0,believed:1,nextOffer:day+90,tr144:1};F.deals.push(d);
+	G.crewState[who]={st:"in prison",until:d.out};const R=(G.recruits||{})[who];if(R&&R.wage){d.wage=R.wage;R.wage=0;}
+	c.ppl.map(per).forEach(p=>{if(p&&p.crew===who)p.st="gone";});flog18(`${who} was convicted in ${c.title}: ${y} years at ${P.n}.`);return {d,P,days};}
+function walk144(c,why){c.stage=1;c.prog=0;c.ev.forEach(e=>e.st="gone");clog17(c,"Court: "+why);try{win42(c,1);}catch(e){}
+	alert({ic:"⚖️",imp:1,cat:"law",title:`${c.title}: dismissed`,lines:[why,"The file goes back to a detective's drawer."]});try{celebrate("CASE DISMISSED");}catch(e){}}
+function verdict144(c){const t=c.tr144;if(!t)return "";const O=odds144(c),T=V144.tr,day=Math.floor(G.t),nm=tt144(c),who=t.who,fed=t.fed;
+	const res=O.pf<O.nd?"thrown":frac(G.seed,"vh144",c.id,t.n)*100<O.hung?"hung":frac(G.seed,"vg144",c.id,t.n)*100<O.p?"guilty":"free";
+	const why=res==="thrown"?`The judge throws it out: ${O.pf} of the ${O.nd} the court needs.`:res==="hung"?`A hung jury: ${O.n?O.n+" of the twelve would not move":"the twelve could not agree"}.`:res==="free"?"Not guilty.":"Guilty.";
+	if(fed){end144(c,res);if(res==="guilty"){c.vd144=day;c.prog=100;clog17(c,nm+": guilty. What is left is the sentence.");alert({ic:"🏛️",imp:1,cat:"law",title:nm+": guilty",lines:["The twelve took four hours. Your lawyer lays out what is left."]});try{rico17(c);}catch(e){}}else walk144(c,nm+" — "+why);return res;}
+	if(res==="guilty"){const y=Math.max(1,Math.round(sentence18(c,c.law42?1:0)*(O.J.paid||O.J.bm?T.judge.sent:1)*2)/2);end144(c,res);const X=convict144(c,who,y);
+		c.closed=day;c.why=who+" convicted";c.ppl.map(per).forEach(p=>{if(p&&p.st==="free")p.st="gone";});G.rep.image=(G.rep.image||0)-T.img;clog17(c,`${nm}: guilty, ${y} years. The file is closed.`);
+		news16("police","📰",`${String(who).replace(/[“”"].*?[“”"]\s*/g,"")} is found guilty in the ${CK[c.kind][1].toLowerCase()} in ${dn16(c.dist)}; ${y} years.`,c.dist);
+		alert({ic:"⚖️",imp:1,cat:"law",title:nm+": guilty",lines:[`${y} years at ${X.P.n}; out in about ${Math.round(X.days/30.44)} months. The prosecutors have their man: ${c.title} is closed.`,`His family gets ${money(X.d.mo)} a month; ${money(X.d.po)} when he walks out. Family & Crew › Inside keeps track.`]});return res;}
+	end144(c,res);
+	if(res==="hung"){c.tw144=day+T.again;c.prog=Math.min(c.prog,50);clog17(c,`${nm}: ${why} A mistrial; a new trial is possible from ${fmtDate(c.tw144,1)}.`);
+		alert({ic:"⚖️",imp:1,cat:"law",title:nm+": a mistrial",lines:[why,`${who} is out. The prosecutors can try again from ${fmtDate(c.tw144,1)} if they still hold the proof.`]});return res;}
+	(c.dj144=c.dj144||[]).push(who);c.stage=Math.max(1,c.stage-1);c.prog=0;c.ev.forEach(e=>{if(e.st==="open"&&e.w>0)e.w=Math.max(1,Math.round(e.w*T.spent));});G.rep.respect=(G.rep.respect||0)+T.resp;try{win42(c,1);}catch(e){}
+	clog17(c,`${nm}: ${why} He can never be tried on this file again; the proof shown in court is worth half.`);
+	alert({ic:"⚖️",imp:1,cat:"law",title:nm+": he walks",lines:[why,`${who} walks out of the courtroom and can never be tried on this file again. The file falls back to ${CST[c.stage][0].toLowerCase()}; what was shown in court is worth half. Respect +${T.resp}.`]});try{celebrate("NOT GUILTY");}catch(e){}return res;}
+function flip144(c,day){const t=c.tr144,T=V144.tr;t.fl=1;if(t.fed||(G.made||{})[t.who])return 0;let ch=clamp((T.flipLoy-v10LoyOf(t.who))/100,0,T.flipMax);if(t.bail)ch*=.5;if(c.law42)ch*=.5;
+	if(!(ch>0)||frac(G.seed,"fl144",c.id,t.n)>=ch)return 0;const who=t.who;end144(c,"deal");c.tw144=day+T.again;addRat(c,{crew:who,when:"Since "+fmtDate(day,1)+", in the middle of his own trial.",how:"Took the prosecutors' deal: his own charges for what he knows about us."});
+	G.crewState[who]={st:"in custody",until:day+T.again};clog17(c,`${who} took the prosecutors' deal. He is a witness now.`);
+	alert({ic:"🐀",imp:1,cat:"law",title:`${who} took the deal`,lines:[`A week in a cell was enough: ${who} talks to the prosecutors and the charges against him are dropped.`,"He stands in the file as a rat, under guard. Low loyalty, no bail and no lawyer made it likely."]});return 1;}
+function tick144(day){const T=V144.tr;C17().cases.forEach(c=>{if(c.closed){if(c.tr144)end144(c,"closed");return;}
+	if(c.vd144&&(c.stage<4||c.prog<100))delete c.vd144;const t=c.tr144;
+	if(!t){if(ripe144(c,day)){const who=accused144(c);if(who)start144(c,who,0);}return;}
+	if(!t.fed&&(!G.crew.includes(t.who)||crewStatus(t.who)==="dead")){clog17(c,`${tt144(c)}: the accused is gone; the trial ends.`);end144(c,"void");return;}
+	if(c.stall>G.t){t.due++;const s=G.crewState[t.who];if(!t.fed&&s&&s.st==="in custody")s.until=t.due+1;return;}
+	if(!t.fl&&day>=t.d0+T.flipDay&&flip144(c,day))return;
+	if(day>=t.due)verdict144(c);});}
+{const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);try{if(!MAPWIN&&G&&G.cs17)tick144(day);}catch(e){console.warn("v144 tick",e);}return r;};}
+{const _r=rico17;rico17=function(c){try{if(c&&!c.closed&&!MAPWIN){
+		if(c.vd144){const j=c.jury42;c.jury42=0;try{return _r.apply(this,arguments);}finally{c.jury42=j;}}
+		if(c.tr144)return;
+		if(c.stage>=4&&on142(c)&&proof42(c)>=need42(c)){start144(c,"Luis Virelli",1);return;}}}catch(e){console.warn("v144 rico",e);}
+	return _r.apply(this,arguments);};}
+{const _l=lvl143;lvl143=function(p,c){let l=_l.apply(this,arguments);try{c=c||(p&&caseOf(p.case));if(p&&c&&c.tr144&&!c.closed&&!p.cop&&p.st==="free"&&(p.role==="witness"||p.role==="rat"))l=Math.min(4,l+1);}catch(e){}return l;};}
+/* the things to work on */
+function jur144(cid,how){const c=caseOf(cid),t=c&&c.tr144;if(!t)return;const T=V144.tr,day=Math.floor(G.t),want=how==="buy"?"m":"f",F=t.jur.map((j,i)=>({j,i})).filter(x=>!x.j.st);
+	let x=F.find(y=>jkn144(c,y.j)&&y.j.t===want);
+	if(!x){const U=F.filter(y=>!jkn144(c,y.j));if(!U.length){toast(how==="buy"?"No juror is left who takes money.":"No juror is left who can be frightened.");return;}x=U[Math.floor(frac(G.seed,"ja144",c.id,t.n,t.tries||0)*U.length)];}
+	if(how==="buy"&&!pay17(T.buy*(t.fed?T.fedX:1)))return;t.tries=(t.tries||0)+1;
+	const ok=x.j.t===want||(how==="lean"&&x.j.t==="m"&&frac(G.seed,"jl144",c.id,t.n,t.tries)<T.leanM);
+	if(how==="lean")G.heatSelf=(G.heatSelf||0)+T.leanHeat;
+	if(ok){x.j.st=how;x.j.kn=1;clog17(c,`${tt144(c)}: juror ${x.i+1} (${x.j.job}) is ours — ${how==="buy"?"paid":"frightened"}.`);toast(`🪑 Juror ${x.i+1} is ours.`);}
+	else{t.told=(t.told||0)+1;c.att=clamp((c.att||0)+T.tellAtt,0,100);c.ev.push({id:"e"+(++C17().seq),txt:"A juror reported an approach to the judge",w:T.tellW,known:1,d:day,st:"open",pk:"wit"});
+		t.jur[x.i]=mkJur144(c,t.n,x.i,t.tries);clog17(c,`${tt144(c)}: juror ${x.i+1} told the judge about an approach. An alternate takes the chair.`);
+		alert({ic:"🪑",imp:0,cat:"law",title:"A juror told the judge",lines:[`Juror ${x.i+1} (${x.j.job}) was ${JK144[x.j.t][1].replace(/:.*/,"")} and reported the approach. An alternate takes the chair; the judge is angry (guilty +${T.tellP}), attention +${T.tellAtt}, and it is one more piece in the file.`]});}
+	renderAll();}
+function look144(cid){const c=caseOf(cid),t=c&&c.tr144;if(!t)return;const U=t.jur.filter(j=>!jkn144(c,j));if(!U.length){toast("We know all twelve.");return;}if(!pay17(V144.tr.look))return;
+	for(let k=0;k<V144.tr.lookN&&U.length;k++)U.splice(Math.floor(frac(G.seed,"lj144",c.id,t.n,t.looks||0,k)*U.length),1)[0].kn=1;t.looks=(t.looks||0)+1;clog17(c,`${tt144(c)}: we looked into the jury.`);toast("🔎 We know more of the twelve.");renderAll();}
+function recCh144(c){let x=null;try{x=law42(c.law42);}catch(e){}return x?clamp(V144.tr.recCh+8*(x.st||1),5,90):0;}
+function recuse144(cid){const c=caseOf(cid),t=c&&c.tr144;if(!t)return;if(t.rec){toast("Asked already: once a trial.");return;}const ch=recCh144(c);if(!ch){toast("Not yet: needs a lawyer on the file.");return;}if(!pay17(V144.tr.recuse))return;t.rec=1;
+	if(frac(G.seed,"rc144",c.id,t.n)*100<ch){const old=t.jn,J=pickJ144(c,t.fed,1,t.j);t.j=J.id;t.jn=J.n;clog17(c,`${tt144(c)}: Judge ${old} steps aside; Judge ${J.n} takes the trial.`);toast(`🧑‍⚖️ Judge ${J.n} takes the trial.`);}
+	else{clog17(c,`${tt144(c)}: the motion for another judge was refused.`);toast("Refused: the judge stays.");}renderAll();}
+function skCh144(c,p){let x=null;try{x=law42(c.law42);}catch(e){}return x?clamp(V144.tr.strike+8*(x.st||1)-(p.star?10:0),5,90):0;}
+function strike144(pid){const p=per(pid),c=p&&caseOf(p.case),t=c&&c.tr144;if(!t||p.st!=="free")return;if(p.sk144){toast("Tried already.");return;}const ch=skCh144(c,p);if(!ch){toast("Not yet: needs a lawyer on the file.");return;}if(!pay17(V144.tr.strikeC))return;p.sk144=1;
+	if(frac(G.seed,"sk144",pid,t.n)*100<ch){p.out144=1;p.w=Math.max(1,Math.round(p.w*V144.tr.strikeW));clog17(c,`${tt144(c)}: most of ${p.name}'s word is struck from the record.`);toast("📜 Struck: their word weighs "+p.w+" now.");}
+	else{clog17(c,`${tt144(c)}: the motion against ${p.name}'s word was refused.`);toast("Refused: the witness stays on the list.");}renderAll();}
+function bailC144(c){return V144.tr.bail*(c.stage+1);}
+function bail144(cid){const c=caseOf(cid),t=c&&c.tr144;if(!t||t.fed||t.bail)return;if(!pay17(bailC144(c)))return;t.bail=1;const s=G.crewState[t.who];if(s&&s.st==="in custody")delete G.crewState[t.who];clog17(c,`${tt144(c)}: bail posted. ${t.who} is out until the verdict.`);toast(`💵 ${t.who} is out until the verdict.`);renderAll();}
+
+/* ---------- 3. the leak and the tip ---------- */
+const LEAK144={
+	notes:{ic:"📓",n:"The detective's notes",cost:8000,say:"A copy of the case notes reaches a reporter. Every name in the file is printed: we learn them all, and a witness without a guard reads their own name in the paper.",
+		need:c=>inside42(c)>0?"":"somebody inside the file (a bought, turned or frightened witness, or a lead on our ledger)",
+		fx(c,day){const L=V144.leak;let n=0,q=0;c.ppl.map(per).forEach(p=>{if(!p)return;if(!p.known.name){p.known.name=1;n++;}if(!p.cop&&p.st==="free"&&lvl143(p,c)<2&&frac(G.seed,"ln144",p.id,day)<L.scare){p.st="scared";q++;}});c.ev.forEach(e=>{if(!e.known){e.known=1;n++;}});
+			c.prog=Math.max(0,c.prog-L.notes);c.att=clamp((c.att||0)+L.notesAtt,0,100);return `Printed. ${n} thing${n===1?"":"s"} we did not know ${n===1?"is":"are"} in the paper; ${q} witness${q===1?"":"es"} went quiet. The file −${L.notes}, attention +${L.notesAtt}.`;}},
+	lead:{ic:"🧺",n:"The lead's dirty laundry",cost:12000,say:"Old complaints, a drinking problem, a favour for a cousin. The lead is taken off the file and the next one starts reading from page one.",
+		need:c=>{const p=per(c.lead);return !p||p.st!=="free"?"a lead who is on the case":knowT142(p,c)?"":"to know the lead (scout the lead, or have somebody inside the file)";},
+		fx(c,day){const L=V144.leak,old=per(c.lead),R=LEADR[clamp(c.stage,0,4)];old.st="gone";const p=mkPerson(c,"lead",{name:R[0]+" "+name17("ld144",c.id,day),cop:1,w:6+c.stage*4,guard:c.stage,work:R[2],when:"Took the case on "+fmtDate(day,1)+", after the papers.",how:"Leads the investigation: decides who is questioned and what goes to the prosecutors.",bribe:"",knownName:1,knownWork:1});c.lead=p.id;
+			c.prog=Math.max(0,c.prog-L.lead);c.stall=Math.max(c.stall||0,G.t+L.still);return `${old.name} is off the file; ${p.name} takes it and reads for ${L.still} days. The file −${L.lead}.`;}},
+	burn:{ic:"🔥",n:"Burn the file in public",cost:25000,say:"A long story: paid witnesses, planted proof, a task force that wanted a headline. Everything they hold weighs less in any court.",
+		need:()=>freePro41("jrn").length?"":"a free journalist (Family & Crew › Recruiting › Professionals)",
+		fx(c){const L=V144.leak;let n=0;c.ev.forEach(e=>{if(e.st==="open"&&e.w>0){e.w=Math.max(1,Math.round(e.w*(1-L.burnW)));n++;}});c.prog=Math.max(0,c.prog-L.burn);c.att=clamp((c.att||0)+L.burnAtt,0,100);return `The story ran on page one. ${n} piece${n===1?"":"s"} of evidence weigh${n===1?"s":""} ${Math.round(L.burnW*100)}% less; the file −${L.burn}, attention +${L.burnAtt}.`;}}};
+function lwait144(c){return Math.max(0,(c.lk144||-999)+V144.leak.wait-Math.floor(G.t));}
+function lch144(c){const L=V144.leak;let j=0;try{j=freePro41("jrn").length;}catch(e){}return Math.round(clamp(L.base+(j?L.jrn:0)-L.st*c.stage,10,95));}
+function leakPop144(cid){const c=caseOf(cid);if(!c||c.closed)return;const w=lwait144(c),ch=lch144(c);
+	const cards=Object.keys(LEAK144).map(k=>{const X=LEAK144[k],why=X.need(c),no=why||w;return `<div class="card ob143 ${no?"lk":""}"><h4>${X.ic} ${esc(X.n)}</h4><p>${esc(X.say)}</p><p>${why?`<span class="lk143">Needs ${esc(why)}.</span>`:`It runs <b>${ch} in 100</b> · it comes back on us <b>${Math.round(V144.leak.bad*100)} in 100</b>`}</p>
+		<p><button class="buy ${no?"r":"g"}" data-lk144="${c.id}|${k}" data-tip="${esc(why?"Needs "+why+".":w?"The papers had their story: again in "+w+" days.":X.say)}">${X.ic} LEAK IT · ${money(X.cost)}</button></p></div>`;}).join("");
+	pop62("lk144",{ic:"📰",kick:"THE PRESS",title:`A leak on ${esc(c.title)}`,w:1300,cls:"mv138p who140",right:`<span class="ii" data-tip="${esc(HOW144)}">i</span>`,
+		body:`<div class="who140b"><p><b>${esc(c.title)}</b> — ${esc(CST[c.stage][0].toLowerCase())}, the file at ${Math.round(c.prog)}, attention ${Math.round(c.att||0)}.${c.tr144?` ${esc(tt144(c))} is in court: a story that runs also reaches the twelve (guilty −${V144.tr.taint}).`:""} One story every ${V144.leak.wait} days${w?`: the next from <b>${fmtDate(Math.floor(G.t)+w,1)}</b>`:""}. A free journalist (Recruiting › Professionals) carries it to the right desk: +${V144.leak.jrn}.</p>
+			<div class="ob143w">${cards}</div><p class="sum143">If the reporter names the source: attention +${V144.leak.badAtt} and one more piece in the file.</p></div>`,
+		foot:`<button class="btn62" id="alClose">Not now</button>`});}
+function leak144(cid,k){const c=caseOf(cid),X=LEAK144[k],L=V144.leak,day=Math.floor(G.t);if(!c||c.closed||!X)return;const w=lwait144(c);if(w){toast("The papers had their story: again in "+w+" day"+(w===1?"":"s")+".");return;}
+	const why=X.need(c);if(why){toast("Not yet: needs "+why+".");return;}if(!pay17(X.cost))return;c.lk144=day;let txt;
+	if(frac(G.seed,"lk144",c.id,k,day)*100<lch144(c)){txt=X.fx(c,day);if(c.tr144)c.tr144.taint=1;clog17(c,`Leak — ${X.n.toLowerCase()}: ${txt}`);news16("police","📰",`A leak shakes the ${CK[c.kind][1].toLowerCase()} case in ${dn16(c.dist)}.`,c.dist);}
+	else{txt="The paper did not run it. The money is gone.";clog17(c,`Leak — ${X.n.toLowerCase()}: the paper did not run it.`);}
+	if(frac(G.seed,"lkb144",c.id,k,day)<L.bad){c.att=clamp((c.att||0)+L.badAtt,0,100);c.ev.push({id:"e"+(++C17().seq),txt:"A reporter named where the leak came from",w:L.badW,known:1,d:day,st:"open",pk:"pap"});txt+=` And the reporter named the source: attention +${L.badAtt}, one more piece in the file.`;clog17(c,"The leak was traced back to us.");}
+	$("#modal").classList.remove("on");alert({ic:X.ic,imp:0,cat:"law",title:"The leak: "+X.n.toLowerCase(),lines:[txt]});toast(X.ic+" "+txt);renderAll();}
+function rivals144(c){try{return control(c.dist).filter(x=>x.f!=="bone17"&&x.f!=="catt"&&FAC[x.f]).slice(0,6);}catch(e){return [];}}
+function tch144(c,f){const P=V144.tip;return Math.round(clamp(P.base+P.intel*Math.min(100,intelOf(c.dist,f))+(["violent","murder","drug","robbery"].includes(c.kind)?P.fit:0)-P.st*c.stage,5,90));}
+function twait144(c){return Math.max(0,(c.tp144||-999)+V144.tip.wait-Math.floor(G.t));}
+function tipPop144(cid){const c=caseOf(cid);if(!c||c.closed)return;const R=rivals144(c),w=twait144(c),P=V144.tip,no=c.sus?"They already look at "+fn16(c.sus)+".":w?"The detectives are still chewing on the last tip: again in "+w+" days.":"";
+	const cards=R.map(x=>{const F=FAC[x.f],it=Math.round(intelOf(c.dist,x.f));return `<div class="card ob143 ${no?"lk":""}"><h4>${F.em||"🎯"} ${esc(fn16(x.f))}</h4><p>Holds ${Math.round(x.pct)}% of ${esc(dn16(c.dist))} · what we know of them here: <b>${it}</b> · relation <b>${String(Math.round(relOf(x.f))).replace("-","−")}</b></p><p>The detectives believe it <b>${tch144(c,x.f)} in 100</b></p>
+		<p><button class="buy ${no?"r":"g"}" data-tg144="${c.id}|${x.f}" data-tip="${esc(no||"An unsigned letter and a pay phone: a crime of theirs that fits this file.")}">🎯 HAND THEM OVER · ${money(P.cost)}</button></p></div>`;}).join("");
+	pop62("tp144",{ic:"🎯",kick:"A RIVAL'S CRIME",title:`Somebody else did it: ${esc(c.title)}`,w:1300,cls:"mv138p who140",right:`<span class="ii" data-tip="${esc(HOW144)}">i</span>`,
+		body:`<div class="who140b"><p>We hand the detectives a rival's crime that fits <b>${esc(c.title)}</b>. If they believe it the file turns away from us: −${P.prog}, attention −${P.att}, half its money goes to the new trail and the move they planned is dropped. What we know about the rival in ${esc(dn16(c.dist))} makes it believable; a far-grown file is harder to turn (−${P.st} a step).</p>
+			${R.length?`<div class="ob143w">${cards}</div>`:`<p class="lk143">No rival holds ground in ${esc(dn16(c.dist))}: there is nobody to hand over.</p>`}
+			<p class="sum143">Talking to the police is against the code. The street learns who talked <b>${Math.round(P.learn*100)} in 100</b>: relation −${P.rel} with them, Honour −${P.hon}. If the detectives see through it: attention +${P.failAtt}, the file +${P.failProg}.</p></div>`,
+		foot:`<button class="btn62" id="alClose">Not now</button>`});}
+function tip144(cid,f){const c=caseOf(cid),P=V144.tip,day=Math.floor(G.t);if(!c||c.closed||!FAC[f])return;if(c.sus){toast("They already look at "+fn16(c.sus)+".");return;}const w=twait144(c);if(w){toast("Again in "+w+" day"+(w===1?"":"s")+".");return;}
+	if(!pay17(P.cost))return;c.tp144=day;const ok=frac(G.seed,"tp144",c.id,f,day)*100<tch144(c,f),seen=frac(G.seed,"tpl144",c.id,f,day)<P.learn*(ok?1:.5);let txt;
+	if(ok){c.sus=f;c.prog=Math.max(0,c.prog-P.prog);c.att=clamp((c.att||0)-P.att,0,100);if(c.f142!=null)c.f142=Math.round(c.f142*P.fund);delete c.n142;txt=`The detectives took it: they look at ${fn16(f)} now. The file −${P.prog}, attention −${P.att}.`;
+		clog17(c,`A tip: the detectives look at ${fn16(f)} (−${P.prog}).`);news16("police","📰",`Detectives question members of ${fn16(f)} in the ${CK[c.kind][1].toLowerCase()} in ${dn16(c.dist)}.`,c.dist);}
+	else{c.att=clamp((c.att||0)+P.failAtt,0,100);c.prog=Math.min(100,c.prog+P.failProg);txt=`The detectives saw through it: a tip that fits too well. Attention +${P.failAtt}, the file +${P.failProg}.`;clog17(c,"A tip about "+fn16(f)+" was not believed.");}
+	if(seen){addRel(f,-P.rel);G.rep.honour=(G.rep.honour||0)-P.hon;txt+=` And ${fn16(f)} know who talked: relation −${P.rel}, Honour −${P.hon}.`;clog17(c,fn16(f)+" learned who sent the police.");try{news16("street","🗣️",`${fn16(f)} say Bone 17 talked to the police.`,c.dist);}catch(e){}}
+	$("#modal").classList.remove("on");alert({ic:"🎯",imp:0,cat:"law",title:ok?"They look at "+fn16(f):"The tip was not believed",lines:[txt]});toast("🎯 "+txt);renderAll();}
+
+/* ---------- what the player sees ---------- */
+function strip144(c){if(!c||c.closed||!on142(c))return "";const t=c.tr144,day=Math.floor(G.t),T=V144.tr,pf=proof42(c),nd=need42(c),lw=lwait144(c);
+	let h=`<div class="st144"><div class="pf142p"><h4>⚖️ THE COURT, THE PRESS, THE RIVALS</h4> ${ii(HOW144)} <button class="ic82" data-lp144="${c.id}" data-tip="${esc(lw?"The papers had their story: again in "+lw+" days.":"Three stories that cost the file proof and steps.")}">📰 LEAK TO THE PRESS</button> <button class="ic82" data-tp144="${c.id}" data-tip="${esc(c.sus?"They already look at "+fn16(c.sus)+".":"Hand the detectives a rival's crime that fits this file.")}">🎯 HAND THEM A RIVAL</button> <button class="ic82" data-bd42="${c.id}">🧷 THE BOARD</button></div>`;
+	if(!t){const who=c.stage>=T.st&&c.stage<4?accused144(c):"",last=(c.past144||[])[0],RES={guilty:"guilty",free:"not guilty",thrown:"thrown out",hung:"a hung jury",deal:"he took the prosecutors' deal",closed:"the file closed first",void:"ended"};
+		h+=`<p class="pf142n ${c.stage>=T.st&&pf>=nd?"ok":"lock"}">${c.stage>=4?`🏛️ At 100 this file goes to court as United States v. Virelli — if they hold the proof (${pf} of ${nd}).`:c.stage<T.st?`⚖️ No court yet. From the task-force step a file goes to trial against one of ours, once the court's proof is there (now ${pf} of ${nd}).`:pf<nd?`⚖️ The prosecutors cannot go to court yet: they hold ${pf} of the ${nd} a court needs.`:(c.tw144||0)>day?`⚖️ After the mistrial the prosecutors can try again from ${fmtDate(c.tw144,1)}.`:!who?`⚖️ They hold the proof (${pf} of ${nd}), but nobody of ours stands in this file as a suspect they can charge.`:`⚖️ Ripe: they hold ${pf} of ${nd}. When the file stands at ${T.prog} at this step, <em>${esc(who)}</em> is charged.`}${last?` Last time: ${esc(last.fed?"United States v. Virelli":"The People v. "+last.who)} — ${RES[last.res]||last.res} (${fmtDate(last.d,1)}).`:""}</p></div>`;return h;}
+	const O=odds144(c),J=O.J,left=Math.max(0,t.due-day),tip=O.rows.map(r=>r[0]+": "+(r===O.rows[0]?r[1]:(r[1]>0?"+":"−")+Math.abs(r[1]))).join("\n"),kn=t.jur.filter(j=>jkn144(c,j)),free=t.jur.filter(j=>!j.st),cost=T.buy*(t.fed?T.fedX:1);
+	const tgt=k=>free.some(j=>jkn144(c,j)&&j.t===k),unk=free.filter(j=>!jkn144(c,j)).length,jb=k=>tgt(k)?"We know one who "+(k==="m"?"takes money":"can be frightened")+": a sure thing.":unk?"Blind: one of the "+unk+" we do not know. One in four "+(k==="m"?"takes money":"can be frightened")+"; a straight one tells the judge.":"Needs a juror who "+(k==="m"?"takes money":"can be frightened")+": none is left.";
+	const W=c.ppl.map(per).filter(p=>p&&p.st==="free"&&p.role!=="lead"&&p.role!=="inv"),sm=stamp144({bribe:J.id});
+	h+=`<p class="pf142n lock tr144h">⚖️ <em>${esc(tt144(c))}</em> — the verdict comes around <b>${fmtDate(t.due,1)}</b> (${left} day${left===1?"":"s"})${c.stall>G.t?", and the clock stands still while the file is delayed":""}. If the twelve voted today: guilty <b data-tip="${esc(tip)}">${O.pf<O.nd?"0":O.p} in 100</b>, a hung jury <b>${O.hung} in 100</b>${O.pf<O.nd?` — under the ${O.nd} the court needs the judge throws it out`:""}.
+		${t.fed?"":t.bail?` ${esc(t.who)} is out on bail.`:` <button class="buy g" data-bl144="${c.id}" data-tip="${esc("He is out until the verdict, works, and is half as likely to take the prosecutors' deal.")}">💵 POST BAIL · ${money(bailC144(c))}</button>`}</p><div class="dt142">`;
+	h+=`<div class="card jd144"><h4>🧑‍⚖️ The judge</h4><p><b>Judge ${esc(J.n)}</b>${sm?` <span class="sp144 in ${sm}">${STAMP144[sm]}</span>`:""} — ${JT144[J.k][0]} ${esc(JT144[J.k][1])}: ${esc(JT144[J.k][2])}.${J.bm||J.paid?` Ours: guilty −${-J.d}, and a sentence comes out at ${Math.round(T.judge.sent*100)}%.`:J.honest?" Honest: money is no use here.":J.id?" On the ledger of Bribes & Law this judge is worth guilty −"+(-T.judge.paid)+"; with an envelope −"+(-T.judge.bm)+".":" A visiting judge: not on any ledger."}</p>
+		<p>${J.id&&!J.bm&&!J.paid?`<button class="ic82" data-bl144go="1">📒 BRIBES & LAW</button> `:""}<button class="buy ${t.rec||!recCh144(c)?"r":"g"}" data-rc144="${c.id}" data-tip="${esc(t.rec?"Asked already: once a trial.":recCh144(c)?"A motion that this judge steps aside. Once a trial.":"Needs a lawyer on the file.")}">⚖️ ASK FOR ANOTHER JUDGE · ${money(T.recuse)}${recCh144(c)?" · "+recCh144(c)+"%":""}</button></p></div>`;
+	h+=`<div class="card"><h4>🪑 The twelve</h4><div class="jr144">${t.jur.map((j,i)=>{const k=jkn144(c,j);return `<span class="jt144 ${j.st?"ours":""}" data-tip="${esc("Juror "+(i+1)+": "+j.job+". "+(j.st?"Ours: "+(j.st==="buy"?"paid":"frightened")+".":k?JK144[j.t][1]+".":"We do not know this one."))}">${j.st?"✔":k?JK144[j.t][0]:"❔"}</span>`;}).join("")}</div>
+		<p>${O.n} of the twelve ${O.n===1?"is":"are"} ours; we know ${kn.length}.${c.jury42?" The jury consultant reads them all.":""}</p>
+		<p><button class="buy ${tgt("m")||unk?"g":"r"}" data-bj144="${c.id}|buy" data-tip="${esc(jb("m"))}">💵 BUY A JUROR · ${money(cost)}</button><button class="buy ${tgt("f")||unk?"g":"r"}" data-bj144="${c.id}|lean" data-tip="${esc(jb("f")+" Words only. Heat +"+T.leanHeat+".")}">😨 LEAN ON A JUROR</button><button class="buy ${unk?"g":"r"}" data-lj144="${c.id}" data-tip="${esc(unk?"A private eye learns what "+Math.min(unk,T.lookN)+" more of them are made of.":"We know all twelve.")}">🔎 LOOK INTO THE JURY · ${money(T.look)}</button></p></div>`;
+	h+=`<div class="card"><h4>📜 The witness list</h4>${W.length?`<div class="cdr14">${W.map(p=>{const lv=lvl143(p,c),ch=skCh144(c,p);return `<div><span>${p.role==="rat"?"🐀":p.star?"⭐":"🗣️"} <a class="lnk" data-pf17="${p.id}">${esc(p.known.name?p.name:"????")}</a> · weighs ${p.w}${p.out144?" (struck)":""} · ${lv?PROT143[lv][0]+" "+esc(PROT143[lv][1]):"no guard"}</span><b><button class="ic82 ${p.sk144||!ch?"off144":""}" data-sk144="${p.id}" data-tip="${esc(p.sk144?"Tried already.":ch?"A motion to strike their word: "+ch+" in 100, "+money(T.strikeC)+". It then weighs "+Math.round(T.strikeW*100)+"% of what it did.":"Needs a lawyer on the file.")}">⚖️ STRIKE</button></b></div>`;}).join("")}</div>`:"<p>Nobody is left to take the stand.</p>"}
+		<p>They hold <b>${O.pf}</b> of the <b>${O.nd}</b> the court needs. A witness who does not take the stand takes their weight with them; during a trial every one of them is guarded a level higher.</p></div></div></div>`;
+	return h;}
+{const _cd=caseDetail17;caseDetail17=function(c){let h=_cd.apply(this,arguments);try{const s=strip144(c);if(s){let i=h.indexOf(`<div class="st142">`);if(i<0)i=h.indexOf(`<div class="st143">`);if(i<0)i=h.indexOf(`<div class="cs42">`);if(i<0)i=h.indexOf(`<div class="grid" style="margin:10px 0">`);h=i>=0?h.slice(0,i)+s+h.slice(i):h+s;}}catch(e){console.warn("v144 strip",e);}return h;};}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-go144]");if(!t)return;e.stopPropagation();e.preventDefault();const id=t.dataset.go144,c=caseOf(id);if(!c)return;
+	if($("#modal").classList.contains("on")&&$("#modal .bd42")){board42(id);return;}$("#modal").classList.remove("on");G.ui.c17=id;if($(".view.page.on [data-go144]")||$(".view.page.on .st144"))renderAll();else manage("fin","Cases");},true);
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-cs144],[data-lp144],[data-tp144],[data-lk144],[data-tg144],[data-bj144],[data-lj144],[data-rc144],[data-sk144],[data-bl144],[data-bl144go]");if(!t)return;const d=t.dataset;
+	if(d.cs144){$("#modal").classList.remove("on");G.ui.c17=d.cs144;manage("fin","Cases");}else if(d.lp144)leakPop144(d.lp144);else if(d.tp144)tipPop144(d.tp144);
+	else if(d.lk144){const [id,k]=d.lk144.split("|");leak144(id,k);}else if(d.tg144){const [id,f]=d.tg144.split("|");tip144(id,f);}
+	else if(d.bj144){const [id,k]=d.bj144.split("|");jur144(id,k);}else if(d.lj144)look144(d.lj144);else if(d.rc144)recuse144(d.rc144);else if(d.sk144)strike144(d.sk144);else if(d.bl144)bail144(d.bl144);else if(d.bl144go)manage("fin","Bribes & Law");});
+DEAL72.push(["[data-lk144]",b=>{if(b.classList.contains("r"))return null;const [id,k]=b.dataset.lk144.split("|"),c=caseOf(id),X=LEAK144[k];if(!c||!X)return null;
+		return {ic:X.ic,kick:"THE PRESS",title:X.n,who:c.title,lines:[[X.n,X.cost]],pay:X.cost,tiles:[["It runs",lch144(c)+" in 100"],["It comes back on us",Math.round(V144.leak.bad*100)+" in 100"],["Again","in "+V144.leak.wait+" days"]],ok:"LEAK IT"};}],
+	["[data-tg144]",b=>{if(b.classList.contains("r"))return null;const [id,f]=b.dataset.tg144.split("|"),c=caseOf(id);if(!c||!FAC[f])return null;
+		return {ic:"🎯",kick:"A RIVAL'S CRIME",title:"Hand over "+fn16(f),who:c.title,lines:[["A go-between and a pay phone",V144.tip.cost]],pay:V144.tip.cost,tiles:[["They believe it",tch144(c,f)+" in 100"],["The street learns it",Math.round(V144.tip.learn*100)+" in 100"],["Then","relation −"+V144.tip.rel+", Honour −"+V144.tip.hon]],ok:"SEND IT"};}],
+	["[data-bj144]",b=>{if(b.classList.contains("r"))return null;const [id,k]=b.dataset.bj144.split("|"),c=caseOf(id),t=c&&c.tr144;if(!t||k!=="buy")return null;const cost=V144.tr.buy*(t.fed?V144.tr.fedX:1);
+		return {ic:"💵",kick:"THE TWELVE",title:"Buy a juror",who:tt144(c),lines:[["An envelope for one of the twelve",cost]],pay:cost,tiles:[["One of ours hangs the jury",Math.round(V144.tr.hold*100)+" in 100"],["A straight one","tells the judge"],["Then","guilty +"+V144.tr.tellP+", attention +"+V144.tr.tellAtt]],ok:"SEND IT"};}],
+	["[data-lj144]",b=>{if(b.classList.contains("r"))return null;const c=caseOf(b.dataset.lj144);if(!c||!c.tr144)return null;return {ic:"🔎",kick:"THE TWELVE",title:"Look into the jury",who:tt144(c),lines:[["A private eye, a week of work",V144.tr.look]],pay:V144.tr.look,tiles:[["We learn",V144.tr.lookN+" more jurors"],["Risk","none"],["Then","a sure buy or a sure scare"]],ok:"LOOK"};}],
+	["[data-rc144]",b=>{if(b.classList.contains("r"))return null;const c=caseOf(b.dataset.rc144);if(!c||!c.tr144)return null;return {ic:"⚖️",kick:"THE JUDGE",title:"Ask for another judge",who:tt144(c),lines:[["The motion",V144.tr.recuse]],pay:V144.tr.recuse,tiles:[["Granted",recCh144(c)+" in 100"],["Once","a trial"],["Then","a new name on the bench"]],ok:"FILE IT"};}],
+	["[data-sk144]",b=>{if(b.classList.contains("off144"))return null;const p=per(b.dataset.sk144),c=p&&caseOf(p.case);if(!c||!c.tr144)return null;return {ic:"📜",kick:"THE WITNESS LIST",title:"Strike a witness's word",who:p.known.name?p.name:"????",lines:[["The motion",V144.tr.strikeC]],pay:V144.tr.strikeC,tiles:[["Granted",skCh144(c,p)+" in 100"],["Their word weighs",p.w+" → "+Math.max(1,Math.round(p.w*V144.tr.strikeW))],["Once","a witness"]],ok:"FILE IT"};}],
+	["[data-bl144]",b=>{const c=caseOf(b.dataset.bl144);if(!c||!c.tr144)return null;return {ic:"💵",kick:"BAIL",title:"Post bail for "+c.tr144.who,who:tt144(c),lines:[["Bail",bailC144(c)]],pay:bailC144(c),tiles:[["He is out","until the verdict"],["The prosecutors' deal","half as likely"],["The money","stays with the court"]],ok:"POST IT"};}]);
+Object.assign(KIND117,{tr144:{sp:"cons",st:"COURT",c:"i",v:["{a}, {L}. Twelve strangers — and every one of them has a price or a fear.","We are in court, {L}: {a}. The judge, the twelve, the witness list.","{a}. Work on it before the verdict, {L}."]}});
+try{Object.assign(SEL117,{tr144:[".view.page.on .tr144h"]});Object.assign(TXT117,{tr144:"Click: work on the judge, the twelve and the witness list"});}catch(e){}
+{const _na=needsAll64;needsAll64=function(){const out=_na.apply(this,arguments);try{if(G&&G.cs17){const day=Math.floor(G.t),n0=out.length;
+	openCases().forEach(c=>{const t=c.tr144;if(!t)return;const left=Math.max(0,t.due-day),O=odds144(c);out.push({id:"tr144:"+c.id,ic:"⚖️",lv:left<=5?"hot":"wat",u:92-left,t:tt144(c)+": the verdict in "+left+" day"+(left===1?"":"s"),s:`${c.title}. If the twelve voted today: guilty ${O.pf<O.nd?0:O.p} in 100, a hung jury ${O.hung} in 100. The judge, the twelve and the witness list are things to work on.`,go:["tr144",c.id]});});
+	if(out.length>n0){const rk={p:0,i:1,n:2},r=x=>rk[x.c117]!=null?rk[x.c117]:1;out.slice(n0).forEach(x=>{try{x.it=items117(x);x.k117=kOf117(x);x.c117=cls117(x);x.due117=(x.it[0]||{}).due;x.sig117=sig117(x);}catch(e){x.it=x.it||[];}});out.sort((a,b)=>(r(a)-r(b))||((b.u||0)-(a.u||0)));}}}catch(e){console.warn("v144 needs",e);}return out;};}
+{const _g=go64;go64=function(x){if(x&&x.go&&x.go[0]==="tr144"){$("#modal").classList.remove("on");G.ui.c17=x.go[1];return manage("fin","Cases");}return _g.apply(this,arguments);};}
+{const _i=items117;items117=function(x){try{if(kOf117(x)==="tr144"){const c=caseOf(String(x.id||"").slice(6));if(c&&c.tr144)return [it117("tr144:"+c.id,"⚖️",tt144(c),"the verdict around "+fmtDate(c.tr144.due,1),{due:c.tr144.due})];}}catch(e){}return _i.apply(this,arguments);};}
+try{TUTOR["fin|Cases"]=(TUTOR["fin|Cases"]||"")+" "+HOW144;}catch(e){}
+/* ===================== end v144 ===================== */
+
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -43158,6 +43404,31 @@ p.ey139.pt141{margin:6px 0 10px}
 .sh143{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
 .sh143 h4{margin:0 0 6px;color:var(--gold2);letter-spacing:1px}.sh143 .buy,.tk143b .buy{margin:2px 6px 2px 0}
 /* end v143 css */
+/* v144: the board's three marks, the trial of one person, the leak and the tip */
+.bc42.or144,.pc17.or144{box-shadow:0 0 0 3px #e8872a,2px 3px 8px rgba(0,0,0,.5)}
+.bc42.x144,.pc17.x144,.bc42.st144,.pc17.st144{opacity:1;filter:none}
+.bc42.x144>i,.bc42.x144>b,.bc42.x144>small,.pc17.x144>.ini15,.pc17.x144>b,.pc17.x144>em,.pc17.x144>span.small{opacity:.5}
+.xx144{position:absolute;left:4px;top:4px;width:calc(100% - 8px);height:calc(100% - 8px);pointer-events:none;z-index:3}
+.xx144 path{fill:none;stroke:#d5261c;stroke-width:5;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.sp144{position:absolute;right:6px;top:5px;z-index:4;padding:1px 6px;border:2px solid currentColor;border-radius:3px;font:bold 11px var(--type);letter-spacing:1.5px;transform:rotate(-7deg);background:rgba(20,14,10,.8);pointer-events:none;white-space:nowrap}
+.sp144.br{color:#7fc46a}.sp144.bm{color:#c79bff}.sp144.pd{color:var(--gold2)}
+.bc42.st144{padding-right:128px}.bc42.st144:has(.sp144.br){padding-right:94px}.bc42.st144:has(.sp144.pd){padding-right:74px}
+.pc17 .sp144{position:static;transform:rotate(-4deg);margin-top:3px}
+.sp144.in,.lg144 .sp144{position:static;display:inline-block;transform:rotate(-3deg);margin:0 4px}
+.go144{grid-column:1/-1;justify-self:start;margin-top:4px;padding:1px 9px;border:1px solid #e8872a;border-radius:10px;background:#2a1a0c;color:#ffb866;font:13px var(--serif);cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;position:relative;z-index:5}
+.go144:hover{background:#3b240f;color:#ffd9a3}
+.cb42 .col42 h4+.bc42{margin-top:0}.cb42 .col42 .bc42+h4{margin-top:14px}
+.lg144{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:12px 0 0}
+.k144{display:inline-block;padding:1px 8px;border-radius:3px;font:bold 11px var(--type);letter-spacing:1.5px;margin-left:10px}
+.k144.or{box-shadow:0 0 0 2px #e8872a;color:#ffb866;margin-left:2px}.k144.x{color:#ff5a4d;font-size:16px;padding:0 4px}.k144.rs{border-bottom:3px solid #b5281f;border-radius:0;color:var(--ink)}
+.st144{margin:10px 0}
+.st144 .buy{margin:2px 6px 2px 0}
+.jr144{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:6px 0}
+.jt144{display:flex;align-items:center;justify-content:center;height:36px;border:1px solid var(--line);border-radius:4px;background:var(--panel2);font-size:19px}
+.jt144.ours{border-color:#7fc46a;background:#16260f;color:#9fe08a;font-weight:bold}
+.off144{opacity:.5}
+.al144 .go144{display:inline-block;vertical-align:middle;margin:0 4px 0 0}
+/* end v144 css */
 
 
 </style>
