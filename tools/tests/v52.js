@@ -32,7 +32,7 @@ r=await p.evaluate(()=>{const m=$("#modal.on .pop.es52");if(!m)return {};const t
 console.log(JSON.stringify(r));ok(r.tabs&&r.tabs.length>=5,"the estate popup has its tabs: "+(r.tabs||[]).join(", "));ok(r.over,"the popup does not scroll sideways");
 await p.evaluate(()=>{G.ui.t52="desc";});await p.screenshot({path:'shots/v52_popup.png'});
 /* 3. buying an LA estate and one abroad, keep, rent, the 1st */
-r=await p.evaluate(()=>{$("#modal").classList.remove("on");G.cash=5e9;G.dirty=0;try{Object.keys(CONT_INFO).forEach(c=>{contState(c).open=true;});}catch(e){}const L=market52().filter(x=>typeof lcMarketOpen!=="function"||lcMarketOpen(x)),la=L.filter(isLA52).sort((a,b)=>b.tier-a.tier)[0],ab=L.filter(x=>!isLA52(x)&&pl43b(x.key.slice(2))).sort((a,b)=>b.price-a.price)[0];
+r=await p.evaluate(()=>{$("#modal").classList.remove("on");G.cash=5e9;G.dirty=0;try{Object.keys(CONT_INFO).forEach(c=>{contState(c).open=true;});}catch(e){}/* v151: a month's market may hold no open estate at a resort abroad (it depends on the seed) - step the months until it does */let L,la,ab;for(let k=0;k<60;k++){L=market52().filter(x=>typeof lcMarketOpen!=="function"||lcMarketOpen(x));la=L.filter(isLA52).sort((a,b)=>b.tier-a.tier)[0];ab=L.filter(x=>!isLA52(x)&&pl43b(x.key.slice(2))).sort((a,b)=>b.price-a.price)[0];if(la&&ab)break;G.t+=30;}
 	const c0=clean();const a=ACT52.buy(la.id),w=ACT52.buy(ab.id);const paid=c0-clean();
 	const h=G.v43b.homes.find(x=>x.v52===w);return {a,w,paid:Math.round(paid),want:la.price+ab.price,gone:!findL52(la.id),abroad:!!h,upk:h&&h.upk,heat:G.heatSelf||0};});
 console.log(JSON.stringify(r));ok(r.a&&r.w&&Math.abs(r.paid-r.want)<2,"buying pays the asking price in clean money");ok(r.gone,"a bought listing leaves the market");

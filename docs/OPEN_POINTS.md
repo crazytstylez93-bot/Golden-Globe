@@ -431,6 +431,7 @@ Things for the owner to judge in the game, newest first, and every [PROPOSED] nu
 
 ## Moved from HANDOVER.md in Session 88
 
+- [x] ~~**Merge v145 to v151**~~ — done in Session 88 on the owner's word (the whole battery first; the session note "Session 88, fifth part"); the next versions stand on the work branch again until he says so.
 - [x] ~~**Merge v137 to v144**~~ — done in Session 84 on the owner's word; the next versions stand on the work branch again until he says so.
 - [x] ~~**Eleven old tests fail on `main` too**~~ — done in v133b (Session 73, part 2): all eleven pass; ten were out of date, two real faults were found and fixed (the Kingpins list cut off; a full trap house that said nothing on the crew's line).
 - [x] ~~**The people plan — my three readings**~~ — answered (Session 72): only 100 more normal jobs in all; "older jobs" = past jobs; no fixed 100 — the experts' lists join golden rule 27 and the normal jobs stay the bulk.
