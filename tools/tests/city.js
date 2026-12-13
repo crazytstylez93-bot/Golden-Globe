@@ -38,7 +38,7 @@ for(const C of CITIES){
 	// 2. the map: open from the state panel
 	await clean(p);
 	// v148: a painted city abroad opens from its province (no first-contact talks: it is open with its continent)
-	if(CTRY)await p.evaluate(([CTRY,ST,PLACE])=>{showTab("map");go23("prov:"+CTRY+"|"+ST);G.ui.selPlace23=PLACE;G.ui.dp47=1;try{fold47();}catch(e){}renderPanel();},[CTRY,ST,PLACE]);
+	if(CTRY)await p.evaluate(([CTRY,ST,PLACE])=>{{/* v151: a city on a continent that is closed at the start (South America) — its connections are made first */const k=(unit28(PLACE)||{}).cont||"na";G.cont=G.cont||{};if(!contState(k).open)G.cont[k]={open:1,rep:20};}showTab("map");go23("prov:"+CTRY+"|"+ST);G.ui.selPlace23=PLACE;G.ui.dp47=1;try{fold47();}catch(e){}renderPanel();},[CTRY,ST,PLACE]);
 	else await p.evaluate(([C,ST])=>{G.hub23[C]=1;showTab("map");G.ui.selState=ST;G.ui.selCity21=C;G.ui.dp47=1;setLevel("state");try{fold47();}catch(e){}renderPanel();},[C,ST]);await p.waitForTimeout(600);
 	const atlas=await p.$(`#dpanel [data-sd-atlas="${C}"]`);T(!!atlas,(CTRY?"the province panel":"the state panel")+" offers OPEN THE CITY MAP");
 	if(atlas)await atlas.evaluate(e=>e.click());else await p.evaluate(C=>enterSD55("",C),C);await p.waitForTimeout(900);
@@ -133,8 +133,8 @@ for(const C of CITIES){
 	r=await p.evaluate(C=>{const keep={v:JSON.stringify(G.v121||null),pl:JSON.stringify(G.rep23.pl||{}),heat:JSON.stringify(G.heat||{}),hl:JSON.stringify((G.v91&&G.v91.hl)||null)};
 		const V=v121Fix(),day=Math.floor(G.t),out={};
 		const R=roads121(C);out.roads=R.length;out.roadTxt=R.every(x=>x.to&&city90(x.to)&&x.road&&!/undefined|NaN/.test(x.road));out.sis=sisters121(C).map(s=>s.c);
-		// the echo: a name made in another city reaches this one (for Los Angeles: from San Diego)
-		const SRC=C==="Los Angeles"?"San Diego":"Los Angeles";G.rep23.pl=G.rep23.pl||{};G.rep23.pl["h:"+SRC]={l:0,u:400};V.echo={};for(let i=0;i<6;i++)echoMonthly121();out.echo=echo121(C).u;out.src=SRC;
+		// the echo: a name made in another city reaches this one (for Los Angeles: from San Diego; outside North America: from a city of its continent)
+		const SRC=C==="Los Angeles"?"San Diego":city90(C).cont!=="na"?[...cities90()].find(([n,X])=>n!==C&&X.cont===city90(C).cont)[0]/* v151: a name echoes inside a continent — for a city of another continent the name is made in a city of its own */:"Los Angeles";G.rep23.pl=G.rep23.pl||{};G.rep23.pl["h:"+SRC]={l:0,u:400};V.echo={};for(let i=0;i<6;i++)echoMonthly121();out.echo=echo121(C).u;out.src=SRC;
 		// a tie leads to it from Los Angeles (for Los Angeles: a tie leads out of it)
 		const RG=reg118();let tie=0;if(RG&&RG.k121)RG.k121.forEach((L,a)=>{const ra=RG.ix.get(a);if(!ra)return;L.forEach(k=>{const rb=RG.ix.get(k.x);if(!rb)return;
 			if(C==="Los Angeles"?(ra.city===C&&rb.city!==C):(rb.city===C&&(ra.city==="Los Angeles"||ours121(a))))tie++;});});out.tie=tie;

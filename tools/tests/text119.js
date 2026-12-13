@@ -16,7 +16,7 @@ const r=await p.evaluate(LIM=>{const R=reg118(),bad=[],W={"one":1,"two":2,"three
 		all.forEach(z=>{if((z.match(/:/g)||[]).length>1)add("colons",z.slice(0,80));});
 		if(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(J))add("emoji",J.match(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u)[0]);
 		if(/★|\$[\d,.]+ a job,|, from [^.]*: /.test(J))add("statline",J.match(/★|\$[\d,.]+ a job,|, from [^.]*: /)[0]);
-		const am=J.match(/(?<![\p{L}.])a (?=[aeiou])\p{L}+/iu);if(am&&!/\ba (one|uni|use|eu|ur)/i.test(am[0]))add("article",am[0]);
+		const am=J.replace(/(\d|Calle |Pasaje |Carrera |Avenida |Camino |Diagonal |Transversal |Rua )A(?= )/g,m=>m.slice(0,-1)+"Á")/* v151: a lettered street (Calle A, Carrera 10A) is no article */.match(/(?<![\p{L}.])a (?=[aeiou])\p{L}+/iu);if(am&&!/\ba (one|uni|use|eu|ur)/i.test(am[0]))add("article",am[0]);
 		const ag=Math.floor(age44(x.n)),pa=Math.floor(pp109(x.n).age||0);if(!x.minor&&Math.abs(ag-pa)>1)add("age-face",[ag,pa]);
 		const ms=[...J.matchAll(/\b(?:is|aged|turned|of (?:his|her))\s+(\d{1,2}|[a-z]+(?:-[a-z]+)?)(?=[\s,;.])(?!\s+of\b)(?:\s+years?)?/g)];
 		ms.forEach(mm=>{const v=/^\d+$/.test(mm[1])?+mm[1]:wnum(mm[1]);if(v!=null&&v>=10&&v<=99&&Math.abs(v-ag)>1&&/years|^is \d|^is [a-z]+-?[a-z]*$/.test(mm[0]))add("age-text",[mm[0],ag]);});
