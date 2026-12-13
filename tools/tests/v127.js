@@ -12,9 +12,9 @@ await p.evaluate(()=>{$("#modal").classList.remove("on");STK32.length=0;const x=
 const CITIES=[["Miami",14,"mia_downtown","oc_miami","Florida","miami"],["Detroit",18,"det_downtown","oc_detroit","Michigan","detroit"],["New York City",35,"nyc_midtown","oc_new_york_city","New York","new_york"]];let r;
 
 console.log("the hub table is untouched");
-r=await p.evaluate(()=>({len:HUBS.length,pc:Object.keys(PC120),zones:pcZones120().length,orgs:orgs34().size,trees:Object.keys(trees118b().o).length,out:OUT121.length}));
-T(r.len===21,"HUBS still has its 21 rows");T(r.pc.length===8&&r.pc.slice(-3).join()==="Miami,Detroit,New York City","eight painted cities: "+r.pc.join(", "));
-T(r.zones===144,"144 painted districts in all ("+r.zones+")");T(r.orgs===266&&r.trees===266,"266 organisations and 266 trees — v127's 120, v128's two and the 144 of the farm towns (v147) ("+r.orgs+", "+r.trees+")");
+r=await p.evaluate(()=>({len:HUBS.length,pc:Object.keys(PC120),zones:Object.keys(PC120).slice(0,8).reduce((n,c)=>n+PC120[c].zones.length,0),orgs:orgs34().size,trees:Object.keys(trees118b().o).length,out:OUT121.length}));
+T(r.len===21,"HUBS still has its 21 rows");T(r.pc.length>=8&&r.pc.slice(5,8).join()==="Miami,Detroit,New York City","the first eight painted cities end with Miami, Detroit and New York City (later ones follow them): "+r.pc.join(", "));
+T(r.zones===144,"144 painted districts in the first eight ("+r.zones+")");T(r.orgs===266&&r.trees===266,"266 organisations and 266 trees — v127's 120, v128's two and the 144 of the farm towns (v147) ("+r.orgs+", "+r.trees+")");
 
 for(const [C,NZ,first,pl,ST,img] of CITIES){
 	console.log(C+" is painted");

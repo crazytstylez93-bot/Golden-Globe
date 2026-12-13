@@ -21,12 +21,12 @@ r=await p.evaluate(TOWNS=>{const o={bad:[],over:[],few:[]};const farm=allPlaces2
 	farm.forEach(c=>{const W=TOWNS[c]||{carts:[],outs:[]},L=carts147(c),q=(city90(c)||{}).q,own=OUT121.filter(O=>O.city===c),mine=OUT121.filter(O=>O.v===147&&O.city===c).map(O=>O.n);
 		if(!q||L[0]!==q.syn||L.join()!==W.carts.join()||L.some(k=>!FAC[k]||FAC[k].kind!=="syn")||new Set(L).size!==L.length)o.bad.push(c+" "+L.join("/"));
 		if(own.length>V147.max||own.length>=o.la)o.over.push(c+" "+own.length);if(own.length<3||mine.join("|")!==W.outs.join("|"))o.few.push(c+" "+own.length);});
-	o.max=Math.max(...farm.map(c=>OUT121.filter(O=>O.city===c).length));o.names=OUT121.filter(O=>O.v===147).every(O=>OUT121.filter(x=>x.n===O.n).length===1&&!Object.keys(FAC).some(k=>k!==O.oid&&FAC[k].n===O.n));o.home=OUT121.filter(O=>O.v===147).every(O=>Array.isArray(O.home)&&!O.home.length&&O.x&&O.em&&O.t>=2&&O.t<=5);return o;},TOWNS);
+	o.max=Math.max(...farm.map(c=>OUT121.filter(O=>O.city===c).length));o.names=OUT121.filter(O=>O.v===147).every(O=>OUT121.filter(x=>x.n===O.n).length===1&&!Object.keys(FAC).some(k=>k!==O.oid&&FAC[k].n===O.n));o.home=OUT121.filter(O=>O.v===147).every(O=>Array.isArray(O.home)&&(PC120[O.city]?O.home.every(d=>pcCity120(d)===O.city):!O.home.length)/* v148: a painted town's outfits have come home */&&O.x&&O.em&&O.t>=2&&O.t<=5);return o;},TOWNS);
 T(r.farm===34&&!r.notIn.length&&r.syn===14,"34 towns have land for a plantation, and the table names each of them ("+r.notIn.join(", ")+")");
 T(!r.bad.length,"each names its cartels from the game's own fourteen, no cartel twice, the first one the cartel it had ("+r.bad.slice(0,4).join(" ; ")+")");
 T(r.rows===144&&r.towns===33&&!r.few.length,"144 outfits in 33 towns, each town with three or more of its own (Fresno keeps its four) ("+r.few.slice(0,4).join(" ; ")+")");
 T(!r.over.length&&r.max<=10&&r.max<r.la,"no town has more than ten, and each has fewer than Los Angeles ("+r.max+" at most · Los Angeles "+r.la+")");
-T(r.names&&r.home,"no outfit's name stands twice, each has an emblem, a line, a strength of 2–5 and no home district yet");
+T(r.names&&r.home,"no outfit's name stands twice, each has an emblem, a line, a strength of 2–5 and no home district until its town is painted");
 
 console.log("2. they are organisations with people");
 r=await p.evaluate(()=>{const o={bad:[]};const K=[...orgs34().keys()],T=trees118b();o.orgs=K.length;o.trees=Object.keys(T.o).length;o.last=K.slice(-144).every(k=>/^x147_/.test(k))&&!K.slice(0,-144).some(k=>/^x147_/.test(k));o.before=K[K.length-145];

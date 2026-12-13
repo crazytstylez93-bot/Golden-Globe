@@ -1,0 +1,5 @@
+{
+"about": "v148: Ciudad Victoria and Morelia painted. New: the district seats (p90_d_cv_… / p90_d_mor_…), one person of the street a district (the locals after the city's old eighteen) and the relatives of KIN127's new rows. same25.js counts a key that matches `key` as a person of this version; `val` never matches.",
+"key": "^official\\|p90_d_(cv|mor)_|^registry\\|off\\|p90_d_(cv|mor)_|^local\\|(Ciudad Victoria|Morelia)\\|(1[89]|[2-9]\\d)$|^registry\\|loc\\|l91_(ciudad_victoria|morelia)_(1[89]|[2-9]\\d)$|^registry\\|kin\\|k121_(218|219|237|262|306|312)$|^p90_d_(cv|mor)_|^l91_(ciudad_victoria|morelia)_(1[89]|[2-9]\\d)$|^k121_(218|219|237|262|306|312)$",
+"val": "(?!)"
+}

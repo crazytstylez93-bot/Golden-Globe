@@ -41,7 +41,7 @@ T(!r.dup.length&&r.asCity.length===25&&r.foc==="farm,farm,sea","no name stands t
 
 console.log("2. the Farm Atlas");
 r=await p.evaluate(ATLAS=>{const o={got:{},bad:[]};manage("ops","Farms");W25.atlas.forEach(A=>{G.ui.fb29=A.id;const d=document.createElement("div");d.innerHTML=farmBuild29();const h=d.querySelector("h4.ph2"),t=d.querySelector("p.tba29");
-		const at=h?h.textContent.split("built at ")[1]:t?"TBA":"?";o.got[A.id]=at;if(at!==ATLAS[A.id])o.bad.push(A.id+": "+at);});G.ui.fb29=null;
+		const at=h?h.textContent.split("built at ")[1]:t?"TBA":"?";o.got[A.id]=at;if(at.split(", ").pop()/* v148: a painted city is told as "District, City" */!==ATLAS[A.id])o.bad.push(A.id+": "+at);});G.ui.fb29=null;
 	const d=document.createElement("div");d.innerHTML=farmBuild29();o.cards=d.querySelectorAll(".fab29").length;o.tba=[...d.querySelectorAll(".fab29.tba b")].map(x=>x.textContent).join();return o;},ATLAS);
 T(r.cards===22&&!r.bad.length,"each of the 22 Atlas places is built at a real city of its own country; Albania at Tirana ("+r.bad.join(", ")+")");
 T(r.tba==="","nothing is TBA since v146: the Petén is built at Guatemala City, not in Cuba ("+r.tba+")");

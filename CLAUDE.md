@@ -20,7 +20,7 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 
 | The task | Golden rules | Docs | Code map entries | Tests |
 |---|---|---|---|---|
-| A new **painted city** (districts) | 18, 24, 25 | `docs/CITY_PLAN.md`, `docs/GENERATION.md` (city) | v120, v121, v124, v126, v127 | group `city` at both heights + the old-game comparison |
+| A new **painted city** (districts) | 18, 24, 25 | `docs/CITY_PLAN.md`, `docs/GENERATION.md` (city) | v120, v121, v124, v126, v127, v148 | group `city` at both heights + the old-game comparison |
 | A new **open city** (one unit) | 18, 23, 25 | `docs/GENERATION.md` | v90, v91, v97, v146, v147 | `place`, `v146`, `v147`, `v90` |
 | A new **state or country** | 18, 23, 25 | `docs/GENERATION.md`, `docs/PEOPLE.md` | v128, v129, v127, v126 | `place` (counts 400), `v128`, `v129` + the old-game comparison |
 | New **people**, a pool, a job, ties | 15, 16, 17, 19, 23, 25, 27 | `docs/PEOPLE.md` (› 9: the three job lists, the plan) | v118, v118b, v119, v125, v128, v132, v133, v134, v135, v136 | group `people` + `same25.js` |
@@ -39,7 +39,7 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 
 - **Name first, read after.** One task a chat. Read what the table above names for it and nothing more.
 - **Search the game file narrowly.** `GOLDEN_GLOBE.html` is 8.5 MB with lines up to 550 KB: always `grep -o '.\{0,120\}name.\{0,200\}'` or `grep -n … | cut -c1-300`; never print a whole match, never read near the data block.
-- **Tests print one line each:** `node tools/tests/run.js …` (only failed checks shown; full output in `tools/tests/shots/log_*.txt`). While working: the version's own test and the group its change touches. The whole battery at both heights (`BOTH=1 node run.js full`) once, before a merge into `main`.
+- **Tests print one line each:** `node tools/tests/run.js …` (only failed checks shown; full output in `tools/tests/shots/log_*.txt`). Tiers: see Verification.
 - **Check by measuring, not by looking.** A test reads sizes and texts in the page. Screenshots: only the changed screens, once at the end, each looked at once.
 - **Docs after a version** — always: the session note, `docs/BACKLOG.md`, the entry in `docs/CODE_MAP.md`, the top of `HANDOVER.md`. Only when it applies: `docs/DECISIONS.md` (the owner decided something, or a [PROPOSED] number was set), `docs/DESIGN.md` (a system's design changed), `docs/TABS_GUIDE.md` (a tab, sub-tab or section was added, moved or renamed), `GOLDEN_RULES.md` (a rule is new or changed), this file (a recipe, trap or working rule), reference pictures (a new look). Details: `HANDOVER.md` › After each version.
 - **Short reports**, a recommendation instead of options.
@@ -79,7 +79,7 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 ## Recipes — "a new X is …" (the full text: `python3 tools/codemap.py --recipes`)
 
 **Places (golden rules 18, 24, 25)**
-- **Painted city** = the poster whole as `images/maps/<city>.webp` → trace with `tools/measure_city.py` and prove every label point sits in its own outline only → one `PC120` row + its zones + eight real streets a district in `ST120` + a focus a district in `FOCD119` (v120) → its links: roads `ROAD121`, sister `SIS121`, real outfits at the END of `OUT121` (+ `GEN121`, `HOMEF121`), a mother chapter `HOME121` (v121). No city by name in code (`pcCity120` / `unit28` / `place90`). In a new state: also the state's page in `LATE127`, a NEW pool key for an outfit of a new culture, a `KIN127` row when no recruit names the city (v127).
+- **Painted city** = the poster whole as `images/maps/<city>.webp` → trace with `tools/measure_city.py` and prove every label point sits in its own outline only → one `PC120` row + its zones + eight real streets a district in `ST120` + a focus a district in `FOCD119` (v120) → its links: roads `ROAD121`, sister `SIS121`, real outfits at the END of `OUT121` (+ `GEN121`, `HOMEF121`), a mother chapter `HOME121` (v121). No city by name in code (`pcCity120` / `unit28` / `place90`). In a new state: also the state's page in `LATE127`, a NEW pool key for an outfit of a new culture, a `KIN127` row when no recruit names the city (v127). **Abroad (v148):** `ctry`, `cont` in the row, `country`, `cont` in the zones; a late city: a second surname page `Z146.get(c).x`, `home` of its v147 outfits.
 - **Hub** = one `LATE126` row (+ its seats in `seatList90`, its outfits in `OUT121`). **`HUBS` and `DISTRICTS` are never appended.**
 - **State or country** = its page in `LATE127` (surnames that stand nowhere else in the file; first names `gender53` reads right); the v128 engine fills it and `place.js` must count 400. A country needs a page in `LATE129` only if its language has none.
 - **Open city** = a `Z146` row (16 surnames found nowhere else) + a `CQ146` / `NEW146` row + `FOC119`; `place.js` 0 gaps; `NEWF=same146.json` (v146). **Its outfit** = a row at the END of `OUT121` (`v:147`, `nk:"z"`, `pat`; `home` with its map) + `CART147`; `NEWF=same147.json` (v147).
@@ -126,7 +126,7 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 
 ## Verification
 
-- Headless Chromium (Playwright is preinstalled; `require('playwright')`), open `file:///…/GOLDEN_GLOBE.html` at 2560×1440, click the opening story away (`#modal .ch`), check for page errors on every tab and sub-tab, screenshot the changed screens.
+- Headless Chromium (Playwright is preinstalled), open `file:///…/GOLDEN_GLOBE.html` at 2560×1440, click the opening story away (`#modal .ch`), check for page errors on every tab and sub-tab, screenshot the changed screens.
 - Give a test game money and progress in the console: `G.cash`, `G.rep`, `buyBuilding(spec,dist)` (then `o.ready=0`), `startLine`, `v10Buy`, `prjJoin`, then run days with `G.t+=1; dayTick(Math.floor(G.t))`.
 - Test the map window: `openMapWindow()` → the new page (`ctx.waitForEvent('page')`). Golden rule 13: a change to the map or its frame is checked in both windows (see `tools/tests/v75.js`).
 - Old saves: delete the newest version's fields from a saved `G`, put it in localStorage, reload.
