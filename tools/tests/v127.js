@@ -80,7 +80,7 @@ r=await p.evaluate(()=>{const o={};const last=n=>String(n).split(" ").slice(-1)[
 	Object.keys(T.o).forEach(id=>{const B=T.o[id];B.ppl.forEach((P,i)=>{let n="";try{n=name118b(B,i);}catch(e){}if(!n)return;if(ALL.has(last(n))||CA.has(last(n)))tl++;});});o.treeLate=tl;
 	o.keys=[...orgs34().keys()];o.cul=["x121_zoe","x121_chaldean","x121_bath","x121_potato","x121_ghost","x121_rudaj","x121_westies","x121_corp"].map(id=>{const B=T.o[id];const e=[...new Set(B.ppl.filter(q=>q&&!q.pid).map(q=>q.e))].join("+");return id.slice(5)+":"+e;});
 	o.old=["x_trinitarios"].map(id=>{const B=T.o[id];return B?[...new Set(B.ppl.filter(q=>q&&!q.pid).map(q=>q.e))].join("+"):"none";});
-	o.order=fillOrder126().filter(x=>x[2]).map(x=>x[0]+(x[3]?"+":""));return o;});
+	o.order=fillOrder126().filter(x=>x[2]&&(typeof Z146==="undefined"||!Z146.has(x[0]))/* v146: the late cities come after them */).map(x=>x[0]+(x[3]?"+":""));return o;});
 T(r.dup===0,"no surname stands on two pages, nor in California's ("+r.sizes+")");T(r.mix,"every page's mix adds up to 1 and every group has names enough");
 T(r.n.Florida===42&&r.n.Michigan===54&&r.n["New York"]===105,"201 new district officials: Florida "+r.n.Florida+", Michigan "+r.n.Michigan+", New York "+r.n["New York"]);
 T(r.book&&r.uniq,"each carries a surname from its own state's page, and no name twice");T(r.oldClean,"no older official has one (v128's engine seats aside)");T(r.ca,"Santa Ana's and San Jose's officials keep California's page");

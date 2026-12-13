@@ -1,6 +1,8 @@
 // v145 (Session 85): the painting message only on a painted city, the farm places are real cities.
 // 1. every build place with room for a plantation carries the name and the point of a real city; the ids, the room and the count of places
 //    and cities are what they were. 2. the Farm Atlas builds each place in its own country (the Petén: TBA; Albania: at Bari).
+//    Since v146 (Session 86) the 25 are full cities, the Atlas regions without a city got one (Acapulco, Ciudad Victoria, Guatemala City, Tirana;
+//    the Madonie at Palermo) and nothing is TBA: the tables below say so.
 // 3. a painting that does not load is told only on its own painted city — never on the world, a continent, a country or a state — in both
 //    windows (golden rule 13). 4. a save from before loads by itself.   Run: node v145.js   (H=1294)
 const {chromium}=require('playwright');const path=require('path');
@@ -13,10 +15,10 @@ const REAL={mx_sinaloa:["Culiacán","Mexico",-107.39,24.8],mx_michoacan:["Moreli
 	it_abruzzo:["Pescara","Italy",14.21,42.46],it_apulia:["Bari","Italy",16.87,41.12],it_campania:["Avellino","Italy",14.79,40.91],my_cameron:["Ipoh","Malaysia",101.08,4.6],
 	ph_luzon:["Manila","Philippines",120.98,14.6],ph_mindanao:["Davao","Philippines",125.46,7.19],mm_shan:["Taunggyi","Myanmar",97.04,20.79],ae_dubai:["Al Ain","United Arab Emirates",55.74,24.21],
 	gw_bissau:["Bissau","Guinea-Bissau",-15.6,11.86],au_qld:["Cairns","Australia",145.77,-16.92],pg_high:["Mount Hagen","Papua New Guinea",144.23,-5.86]};
-const CITIES=["Vancouver","Bogotá","Tangier","Fresno"];// the cities that had room for a plantation before
+const CITIES=["Vancouver","Bogotá","Tangier","Fresno","Acapulco","Ciudad Victoria","Guatemala City","Tirana","Palermo"];// the cities that had room for a plantation before, and the five of v146
 // the Farm Atlas: place → where it is built
-const ATLAS={col:"Pereira",bol:"Cochabamba",per:"Cusco",ama:"Manaus",par:"Pedro Juan Caballero",sin:"Culiacán",mich:"Morelia",gue:"Morelia",tam:"Morelia",gua:"TBA",dom:"Santiago de los Caballeros",
-	jam:"Kingston",cal:"Reggio Calabria",sic:"Reggio Calabria",cam:"Avellino",alb:"Bari",mor:"Tangier",mya:"Taunggyi",phi:"Davao",mal:"Ipoh",flo:"Homestead",uae:"Al Ain"};
+const ATLAS={col:"Pereira",bol:"Cochabamba",per:"Cusco",ama:"Manaus",par:"Pedro Juan Caballero",sin:"Culiacán",mich:"Morelia",gue:"Acapulco",tam:"Ciudad Victoria",gua:"Guatemala City",dom:"Santiago de los Caballeros",
+	jam:"Kingston",cal:"Reggio Calabria",sic:"Palermo",cam:"Avellino",alb:"Tirana",mor:"Tangier",mya:"Taunggyi",phi:"Davao",mal:"Ipoh",flo:"Homestead",uae:"Al Ain"};
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:2560,height:H}});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('dialog',d=>d.dismiss().catch(()=>{}));
 p.on('console',m=>{if(m.type()==='warning'&&/v145/.test(m.text()))errs.push(m.text());});
 const URL='file://'+path.resolve(__dirname,'../../GOLDEN_GLOBE.html');
@@ -28,21 +30,21 @@ r=await p.evaluate(([REAL,CITIES])=>{const P=allPlaces23(),o={n:P.length,cities:
 	const names=Object.values(REAL).map(x=>x[0]).concat(CITIES);o.notReal=farm.filter(x=>!names.includes(x.n)).map(x=>x.n);
 	o.old=P.filter(x=>Object.values(WAS145).some(w=>w[1]===x.n)).map(x=>x.n);o.was=Object.keys(WAS145).length;
 	o.wrong=Object.keys(REAL).filter(id=>{const R=REAL[id],q=findPlace(id),u=unit28(id),k=place90(id);
-		return !q||q.n!==R[0]||u.ctry!==R[1]||Math.abs(q.lon-R[2])>.01||Math.abs(q.lat-R[3])>.01||!k||k.kind!=="region"||(id!=="py_pjc"&&(!WAS145[id]||WAS145[id][0]!==R[0]));});
+		return !q||q.n!==R[0]||u.ctry!==R[1]||Math.abs(q.lon-R[2])>.01||Math.abs(q.lat-R[3])>.01||!k||k.kind==="region"/* v146: a city */||(id!=="py_pjc"&&(!WAS145[id]||WAS145[id][0]!==R[0]));});
 	o.room=Object.keys(REAL).filter(id=>((slotsFor(findPlace(id))||{}).farm||0)!==(id==="py_pjc"?1:2));
 	const c={};P.forEach(x=>c[x.n]=(c[x.n]||0)+1);o.dup=Object.keys(c).filter(k=>c[k]>1);o.asCity=Object.values(REAL).map(x=>x[0]).filter(n=>cities90().has(n));
 	o.foc=["mx_sinaloa","cu_country","it_calabria"].map(id=>focus119(id).m).join();return o;},[REAL,CITIES]);
-T(r.farm===29&&!r.notReal.length&&!r.old.length&&r.was===24,"29 places have room for a plantation and every one is a real city; no landscape name is left ("+r.notReal.concat(r.old).join(", ")+")");
+T(r.farm===34&&!r.notReal.length&&!r.old.length&&r.was===24,"34 places have room for a plantation and every one is a real city; no landscape name is left ("+r.notReal.concat(r.old).join(", ")+")");
 T(!r.wrong.length,"each of the 25 stands under its old id on the real point of its city, in the right country ("+r.wrong.join(", ")+")");
-T(!r.room.length&&r.n===96&&r.cities===65,"the room for plantations, the 96 places and the 65 cities are what they were ("+r.room.join(", ")+" · "+r.n+" · "+r.cities+")");
-T(!r.dup.length&&!r.asCity.length&&r.foc==="farm,farm,sea","no name stands twice, none of them is a second city of the game, and the focus is still read by id ("+r.foc+")");
+T(!r.room.length&&r.n===100&&r.cities===94,"the room for plantations is what it was; 100 places and 94 cities since v146 ("+r.room.join(", ")+" · "+r.n+" · "+r.cities+")");
+T(!r.dup.length&&r.asCity.length===25&&r.foc==="farm,farm,sea","no name stands twice, all 25 are cities of the game since v146, and the focus is still read by id ("+r.foc+" · "+r.asCity.length+")");
 
 console.log("2. the Farm Atlas");
 r=await p.evaluate(ATLAS=>{const o={got:{},bad:[]};manage("ops","Farms");W25.atlas.forEach(A=>{G.ui.fb29=A.id;const d=document.createElement("div");d.innerHTML=farmBuild29();const h=d.querySelector("h4.ph2"),t=d.querySelector("p.tba29");
 		const at=h?h.textContent.split("built at ")[1]:t?"TBA":"?";o.got[A.id]=at;if(at!==ATLAS[A.id])o.bad.push(A.id+": "+at);});G.ui.fb29=null;
 	const d=document.createElement("div");d.innerHTML=farmBuild29();o.cards=d.querySelectorAll(".fab29").length;o.tba=[...d.querySelectorAll(".fab29.tba b")].map(x=>x.textContent).join();return o;},ATLAS);
-T(r.cards===22&&!r.bad.length,"each of the 22 Atlas places is built at a real city of its own country; Albania at Bari ("+r.bad.join(", ")+")");
-T(/Guatemala/.test(r.tba)&&!/,/.test(r.tba),"only the Petén has no land yet (TBA) — it is not built in Cuba ("+r.tba+")");
+T(r.cards===22&&!r.bad.length,"each of the 22 Atlas places is built at a real city of its own country; Albania at Tirana ("+r.bad.join(", ")+")");
+T(r.tba==="","nothing is TBA since v146: the Petén is built at Guatemala City, not in Cuba ("+r.tba+")");
 
 console.log("3. the painting message");
 const fail=pg=>pg.evaluate(()=>{document.querySelector("#map image").dispatchEvent(new Event("error"));});

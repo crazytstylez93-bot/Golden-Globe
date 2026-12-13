@@ -16,7 +16,9 @@ WORLD={
  ("Mexico","Morelia",19.70,-101.19,"lab","farm","Michoacán: Tierra Caliente's meth and limes"),
  ("Mexico","Manzanillo",19.05,-104.32,"sea","wh","Mexico's busiest Pacific port: the precursors come in here"),
  ("Mexico","Ciudad Juárez",31.69,-106.42,"border","wh","The crossing into El Paso"),
- ("Guatemala","Guatemala City",14.63,-90.51,"wh","air","Where the loads from the south are stored and split"),
+ ("Mexico","Acapulco",16.86,-99.88,"farm","sea","Guerrero: the poppy of the sierra comes down to the bay (v146, the Farm Atlas)"),
+ ("Mexico","Ciudad Victoria",23.74,-99.14,"farm","wh","Tamaulipas' capital under the Sierra Madre (v146, the Farm Atlas)"),
+ ("Guatemala","Guatemala City",14.63,-90.51,"wh","air,farm","Where the loads from the south are stored and split"),
  ("Honduras","San Pedro Sula",15.50,-88.03,"air","wh","The narco planes land in the plantations around it"),
  ("El Salvador","San Salvador",13.69,-89.22,"deal","wh","The maras' city"),
  ("Nicaragua","Managua",12.13,-86.25,"wh","sea","The Pan-American Highway north"),
@@ -84,6 +86,7 @@ WORLD={
  ("Portugal","Porto",41.15,-8.61,"sea","","The northern port"),
  ("Italy","Milan",45.46,9.19,"wash","deal","Money and the north's market"),
  ("Italy","Naples",40.85,14.27,"deal","sea","The Camorra's city"),
+ ("Italy","Avellino",40.91,14.79,"farm","","Irpinia's hill town behind Naples (v145; a full city since v146)"),
  ("Italy","Palermo",38.12,13.36,"sea","wash","The Cosa Nostra"),
  ("Italy","Rome",41.90,12.50,"wash","deal","The capital"),
  ("Italy","Reggio Calabria",38.11,15.65,"sea","farm","The 'Ndrangheta; Gioia Tauro's port and the Aspromonte"),
@@ -177,6 +180,7 @@ WORLD={
  ("Saudi Arabia","Jeddah",21.49,39.19,"sea","deal","Captagon's biggest buyers"),
  ("Israel","Tel Aviv",32.09,34.78,"wash","deal","The money"),
  ("United Arab Emirates","Dubai",25.20,55.27,"wash","air,sea","The gold and the money"),
+ ("United Arab Emirates","Al Ain",24.21,55.74,"farm","sea","The oasis city: the bio-domes in the desert (v145; a full city since v146)"),
  ("United Arab Emirates","Abu Dhabi",24.45,54.38,"wash","","The capital"),
  ("Kazakhstan","Almaty",43.24,76.95,"wh","border","The northern route"),
  ("Tajikistan","Dushanbe",38.56,68.79,"border","wh","Over the Panj from Afghanistan"),
@@ -193,16 +197,10 @@ WORLD={
  ("Fiji","Suva",-18.14,178.44,"sea","","The Pacific stopover"),
 ],
 }
-# v145 (Session 85, the owner: "so they are real cities"): a region with room for a plantation carries its city's name in the game
-# (the key = the game's name of the build place). Homestead, Avellino and Al Ain are the towns next to a city that already stands.
-REGION_CITY={"Culiacán":"Culiacán","Morelia":"Morelia","Port of Manzanillo":"Manzanillo","Homestead":"Miami",
- "Pinar del Río":"Pinar del Río","Santiago de los Caballeros":"Santiago de los Caballeros","Kingston":"Kingston",
- "Pereira":"Pereira","Port of Buenaventura":"Buenaventura","Manaus":"Manaus","Port of Santos":"Santos",
- "Cusco":"Cusco","Cochabamba":"Cochabamba","Pedro Juan Caballero":"Pedro Juan Caballero",
- "Reggio Calabria":"Reggio Calabria","Genoa":"Genoa","Florence":"Florence","Pescara":"Pescara",
- "Port of Rotterdam":"Rotterdam","Port of Antwerp":"Antwerp","Galician coast":"Vigo","Ipoh":"Ipoh","Manila":"Manila",
- "Davao":"Davao","Taunggyi":"Taunggyi","Al Ain":"Dubai","Bissau":"Bissau","Mombasa":"Mombasa",
- "Cairns":"Cairns","Mount Hagen":"Mount Hagen","Bari":"Bari","Avellino":"Naples"}
+# A region of the game that is no city yet → the real city that takes it in. Since v146 (Session 86) the 25 build places with room for a
+# plantation are cities of their own (Culiacán … Mount Hagen; Homestead, Avellino, Al Ain): they stand in WORLD or among the US cities.
+REGION_CITY={"Port of Manzanillo":"Manzanillo","Port of Buenaventura":"Buenaventura","Port of Santos":"Santos",
+ "Port of Rotterdam":"Rotterdam","Port of Antwerp":"Antwerp","Galician coast":"Vigo","Mombasa":"Mombasa"}
 # Session 64, the owner: "all countries have their hub cities" — one hub for every country left (the capital, or the port the trade runs through).
 # Antarctica and the French Southern Lands have no cities (POLAR).
 MORE={

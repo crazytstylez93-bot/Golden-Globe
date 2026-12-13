@@ -21,7 +21,7 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 | The task | Golden rules | Docs | Code map entries | Tests |
 |---|---|---|---|---|
 | A new **painted city** (districts) | 18, 24, 25 | `docs/CITY_PLAN.md`, `docs/GENERATION.md` (city) | v120, v121, v124, v126, v127 | group `city` at both heights + the old-game comparison |
-| A new **open city** (one unit) | 18, 23, 25 | `docs/GENERATION.md` | v90, v91, v97 | `place`, `v90`, `v91` |
+| A new **open city** (one unit) | 18, 23, 25 | `docs/GENERATION.md` | v90, v91, v97, v146 | `place`, `v146`, `v90`, `v91` |
 | A new **state or country** | 18, 23, 25 | `docs/GENERATION.md`, `docs/PEOPLE.md` | v128, v129, v127, v126 | `place` (counts 400), `v128`, `v129` + the old-game comparison |
 | New **people**, a pool, a job, ties | 15, 16, 17, 19, 23, 25, 27 | `docs/PEOPLE.md` (› 9: the three job lists, the plan) | v118, v118b, v119, v125, v128, v132, v133, v134, v135, v136 | group `people` + `same25.js` |
 | A new **seat, rank or promotion** | 20, 26 | — | v98, v106, v122, v129, v130, v131, v134, v50 | `v134`, `v131`, `v130`, `v129`, `v122`, `v98`, `v106` |
@@ -40,7 +40,7 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 - **Name first, read after.** One task a chat. Read what the table above names for it and nothing more.
 - **Search the game file narrowly.** `GOLDEN_GLOBE.html` is 8.5 MB with lines up to 550 KB: always `grep -o '.\{0,120\}name.\{0,200\}'` or `grep -n … | cut -c1-300`; never print a whole match, never read near the data block.
 - **Tests print one line each:** `node tools/tests/run.js …` (only failed checks are shown; full output in `tools/tests/shots/log_*.txt`). While working: the version's own test and the group its change touches. The whole battery at both heights (`BOTH=1 node run.js full`) once, before a merge into `main`.
-- **Check by measuring, not by looking.** A test reads sizes and texts in the page. Screenshots: only the changed screens, taken once at the end for the owner, each looked at once.
+- **Check by measuring, not by looking.** A test reads sizes and texts in the page. Screenshots: only the changed screens, once at the end, each looked at once.
 - **Docs after a version** — always: the session note, `docs/BACKLOG.md`, the entry in `docs/CODE_MAP.md`, the top of `HANDOVER.md`. Only when it applies: `docs/DECISIONS.md` (the owner decided something, or a [PROPOSED] number was set), `docs/DESIGN.md` (a system's design changed), `docs/TABS_GUIDE.md` (a tab, sub-tab or section was added, moved or renamed), `GOLDEN_RULES.md` (a rule is new or changed), this file (a recipe, trap or working rule), reference pictures (a new look). Details: `HANDOVER.md` › After each version.
 - **Short reports**, a recommendation instead of options.
 
@@ -82,7 +82,7 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 - **Painted city** = the poster whole as `images/maps/<city>.webp` → trace with `tools/measure_city.py` and prove every label point sits in its own outline only → one `PC120` row + its zones + eight real streets a district in `ST120` + a focus a district in `FOCD119` (v120) → its links: roads `ROAD121`, sister `SIS121`, real outfits at the END of `OUT121` (+ `GEN121`, `HOMEF121`), a mother chapter `HOME121` (v121). No city by name in code (`pcCity120` / `unit28` / `place90`). In a new state: also the state's page in `LATE127`, a NEW pool key for an outfit of a new culture, a `KIN127` row when no recruit names the city (v127).
 - **Hub** = one `LATE126` row (+ its seats in `seatList90`, its outfits in `OUT121`). **`HUBS` and `DISTRICTS` are never appended.**
 - **State or country** = its page in `LATE127` (surnames that stand nowhere else in the file; first names `gender53` reads right); the v128 engine fills it and `place.js` must count 400. A country needs a page in `LATE129` only if its language has none.
-- **Open city** = an appended `REGIONS` / `OC90` row and its `CQ29` row; a fixed focus in `FOC119`; `place.js` 0 gaps. A build place is named after a real city (v145).
+- **Open city** = a `Z146` row (16 surnames found nowhere else) + a `CQ146` / `NEW146` row + `FOC119`; `place.js` 0 gaps; compare with `NEWF=same146.json` (v146).
 - **Prove it renames nobody (rule 25):** start a game on the last commit's file (`git show HEAD:GOLDEN_GLOBE.html` into the scratchpad, with a link to `images/`), save it, load it in the new file — and load the new file in itself — and compare officials, trees, locals, the Registry, professionals, specialists, lawyers, cartel contacts and job-seekers by id → name: 0 changed (`OLD=<old file> node tools/tests/same25.js`).
 - **City link** = one row in `rows128` (rungs 3 and 4) or in `linksTab121` (rungs 1 and 2).
 
@@ -127,7 +127,7 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 ## Verification
 
 - Headless Chromium (Playwright is preinstalled; `require('playwright')`), open `file:///…/GOLDEN_GLOBE.html` at 2560×1440, click the opening story away (`#modal .ch`), check for page errors on every tab and sub-tab, screenshot the changed screens.
-- Give a test game money and progress through the console: `G.cash`, `G.rep`, `buyBuilding(spec,dist)` (then `o.ready=0`), `startLine`, `v10Buy`, `prjJoin`, then run days with `G.t+=1; dayTick(Math.floor(G.t))`.
+- Give a test game money and progress in the console: `G.cash`, `G.rep`, `buyBuilding(spec,dist)` (then `o.ready=0`), `startLine`, `v10Buy`, `prjJoin`, then run days with `G.t+=1; dayTick(Math.floor(G.t))`.
 - Test the map window: `openMapWindow()` → the new page (`ctx.waitForEvent('page')`). Golden rule 13: a change to the map or its frame is checked in both windows (see `tools/tests/v75.js`).
 - Old saves: delete the newest version's fields from a saved `G`, put it in localStorage, reload.
 - `G` is a script-level `let`, not `window.G`: wait with `typeof G!=='undefined'`.

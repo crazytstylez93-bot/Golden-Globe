@@ -28037,8 +28037,50 @@ function PLACE90(){const k=REGIONS.length+"|"+CA22.length+"|"+pcZones120().lengt
 let PI90=null;
 function place90(id){const L=PLACE90();if(!PI90||PI90.L!==L){PI90=new Map(L.map(p=>[p.id,p]));PI90.L=L;}return PI90.get(id)||null;}
 /* the cities: a district city has many units, an open city one */
+/* v146 (in place): the late cities. A city opened from v146 on (the farm places that became cities, and the new ones) is made after every older city, on its own streams, and its people carry a surname from the city's own sixteen — surnames that stand nowhere else in the file — so nobody who exists can be renamed (golden rule 25). Z146: city → {k country, lg language of the first names, l its surnames}. First names: the language's page of LATE129, or FN146 for a language that has none */
+const Z146=new Map([
+	["Culiacán",{k:"Mexico",lg:"es",l:"Acedo Agramonte Aguayo Aguinaga Albarran Aldana Alderete Antunez Apodaca Arciniega Arenas Argueta Asencio Badillo Ballesteros Barcenas".split(" ")}],
+	["Morelia",{k:"Mexico",lg:"es",l:"Berrios Bolanos Briones Calvillo Canales Carmona Carreon Casares Cavazos Colunga Guillen Linares Longoria Lujan Montalvo Ojeda".split(" ")}],
+	["Acapulco",{k:"Mexico",lg:"es",l:"Pelayo Perales Posada Reynoso Salcedo Saldivar Samaniego Tellez Tijerina Villalpando Zarate Abrego Adorno Alaniz Albornoz Alcazar".split(" ")}],
+	["Ciudad Victoria",{k:"Mexico",lg:"es",l:"Aldaco Alejo Alvear Ancira Andujar Ardila Aristizabal Armendariz Astorga Atencio Avelar Ayon Bahena Balbuena Balcazar Bedolla".split(" ")}],
+	["Pinar del Río",{k:"Cuba",lg:"es",l:"Bobadilla Bohorquez Botello Buendia Cabello Campuzano Canizales Capetillo Carballo Cardoza Carrizales Castrejon Cerna Chairez Chaparro Chavira".split(" ")}],
+	["Santiago de los Caballeros",{k:"Dominican Rep.",lg:"es",l:"Cobos Compean Cornejo Corrales Cubillos Diosdado Echavarria Eguia Enciso Erazo Escalera Escarcega Escoto Espindola Esqueda Estupinan".split(" ")}],
+	["Pereira",{k:"Colombia",lg:"es",l:"Fabela Fraire Fregoso Galarza Gaona Garcilazo Gavilanes Gomar Grajales Guadarrama Guizar Hermosillo Illescas Iturbe Jacobo Jaquez".split(" ")}],
+	["Cusco",{k:"Peru",lg:"es",l:"Labastida Lagunas Lazcano Lechuga Lizama Loaiza Luevano Lupercio Machuca Mancilla Marrufo Melgar Mendiola Mendivil Miramontes Mojica".split(" ")}],
+	["Cochabamba",{k:"Bolivia",lg:"es",l:"Molinar Monreal Montiel Mujica Nolasco Obregon Ocana Olguin Ornelas Paniagua Pastrana Perea Pichardo Pinedo Quijada Quinonez".split(" ")}],
+	["Pedro Juan Caballero",{k:"Paraguay",lg:"es",l:"Quintanar Quirarte Rascon Rebollar Recinos Rendon Retana Riojas Ruvalcaba Salmeron Samano Sanabria Santoyo Sarabia Sifuentes Siqueiros".split(" ")}],
+	["Guatemala City",{k:"Guatemala",lg:"es",l:"Arriaza Barillas Cifuentes Colindres Morataya Orantes Pivaral Sagastume Samayoa Solares Urizar Villatoro Zuleta Ajpop Batz Caal".split(" ")}],
+	["Reggio Calabria",{k:"Italy",lg:"it",l:"Arcuri Barreca Cuzzocrea Falcomata Foti Gangemi Iaria Lagana Malara Marciano Minniti Nucera Polimeni Pratico Quattrone Scordo".split(" ")}],
+	["Genoa",{k:"Italy",lg:"it",l:"Parodi Bruzzone Canepa Dellepiane Gaggero Ghiglione Bacigalupo Canessa Cavanna Ferrando Garbarino Lagomarsino Odone Oneto Pastorino Queirolo".split(" ")}],
+	["Florence",{k:"Italy",lg:"it",l:"Bandinelli Biagiotti Buonamici Ceccherini Fantechi Fantoni Guidotti Lastrucci Maccioni Magherini Manetti Niccolai Nencini Pampaloni Pecchioli Pratesi".split(" ")}],
+	["Pescara",{k:"Italy",lg:"it",l:"Cipollone Mammarella Ciavattella Marcotullio Odoardi Sborgia Toppi Verrocchio Zuccarini Colangelo Iezzi Mancinelli Masciarelli Rapposelli Sablone Trabucco".split(" ")}],
+	["Bari",{k:"Italy",lg:"it",l:"Lorusso Loiacono Losito Lassandro Laterza Introna Ladisa Lacarra Milella Minervini Mongelli Pascazio Petruzzelli Sciacovelli Signorile Spizzico".split(" ")}],
+	["Avellino",{k:"Italy",lg:"it",l:"Iannaccone Ciampa Petruzziello Preziosi Spagnuolo Barbarisi Urciuoli Picariello Matarazzo Cucciniello Colella Iandolo Carpenito Aurigemma Sellitto Zarrella".split(" ")}],
+	["Manaus",{k:"Brazil",lg:"pt",l:"Bezerra Cavalcante Cordeiro Dantas Esteves Frota Gadelha Garcez Gouveia Holanda Leitao Lobato Marinho Noronha Paiva Peixoto".split(" ")}],
+	["Bissau",{k:"Guinea-Bissau",lg:"gw",l:"Djalo Embalo Sanha Seidi Balde Camara Mane Indjai Nhaga Cassama Sambu Ture Sanca Biai Quade Nanque".split(" ")}],
+	["Kingston",{k:"Jamaica",lg:"jm",l:"Bogle Dacres Ffrench Golding Grange Hylton Lindo Pinnock Shearer Tulloch Wint Whyte Beckford Brathwaite Cargill Chevannes".split(" ")}],
+	["Homestead",{k:"United States of America",lg:"us",l:"Ackley Baggett Barfield Blanton Brannon Chancey Cothran Dampier Dykes Faircloth Gaskins Geiger Godwin Harrell Lanier Mims".split(" ")}],
+	["Cairns",{k:"Australia",lg:"au",l:"Anning Collinson Fearnley Grafton Loridan Mulgrave Yorkey Byrnes Entsch Fairweather Hambling Jago Kehoe Mackey Pyne Quaid".split(" ")}],
+	["Mount Hagen",{k:"Papua New Guinea",lg:"pg",l:"Kuman Wingti Pora Kapal Raim Kundi Rumints Waipek Wamp Kopi Kaiglo Korowa Nolpi Punde Timbi Yaka".split(" ")}],
+	["Manila",{k:"Philippines",lg:"tl",l:"Agoncillo Dimagiba Magbanua Panganiban Gatchalian Lumibao Maglaya Malonzo Manansala Tuazon Batungbakal Calimlim Capulong Dimayuga Gatmaitan Laxamana".split(" ")}],
+	["Davao",{k:"Philippines",lg:"tl",l:"Lacsamana Liwanag Malabanan Mangubat Matibag Pagdanganan Sumabat Tanglao Villaroman Yumul Dalisay Alonto Dimaporo Lucman Pendatun Sinsuat".split(" ")}],
+	["Ipoh",{k:"Malaysia",lg:"ms",l:"Cheah Yeoh Looi Thong Moey Choong Liew Chooi Ngeow Khoo Loke Foong Leow Teoh Quah Chuah".split(" ")}],
+	["Taunggyi",{k:"Myanmar",lg:"my",l:"Hseng Kham Leng Noom Yawd Sarm Hsai Murng Leun Zarni Thura Htet Naing Lwin Myint Hlaing".split(" ")}],
+	["Al Ain",{k:"United Arab Emirates",lg:"ar",l:"Neyadi Darmaki Ameri Khaili Shehhi Balushi Marar Mheiri Sayari Yahyaei Jaberi Marzooqi Menhali Rashdi".split(" ")}],
+	["Tirana",{k:"Albania",lg:"sq",l:"Gjoni Gjoka Prifti Bregu Doda Lleshi Hysa Marku Ndreu Kurti Murati Tafa Zeneli Hasani Kastrati Kryeziu".split(" ")}]]);
+const FN146={tl:{m:"Rodel Jomar Renato Danilo Rogelio Reynaldo Arnel Edwin Marlon Jericho Crisanto Isagani Bayani Dante Efren Wilfredo".split(" "),f:"Maricel Marites Rowena Imelda Corazon Jocelyn Analyn Rosalinda Luzviminda Maribel Remedios Erlinda Ligaya Marilou Nenita Perla".split(" ")},
+	ms:{m:"Weng Kit Meng Huat Seng Keong Chee Kok Boon Hock Yew Wai Soon Teck Fook Kheng".split(" "),f:"Mei Ling Hui Siew Yoke Lai Kuan Pei Suet Fong Yin Lian Swee Geok Bee Choo".split(" ")}/* Ipoh: a Chinese-Malaysian town */,
+	jm:{m:"Delroy Winston Devon Garfield Orville Everton Clive Lloyd Courtney Errol Desmond Neville Trevor Glenroy Lascelles Leroy".split(" "),f:"Marcia Beverley Sharon Donna Paulette Novlette Yvonne Claudette Shanique Latoya Tamara Nadine Simone Carlene Lorna Hyacinth".split(" ")},
+	us:{m:"Wayne Dale Earl Randy Travis Hector Ramon Luis Darnell Tyrone Cody Jesse Clay Rusty Javier Marcus".split(" "),f:"Tammy Brenda Rhonda Crystal Misty Yolanda Rosa Carmen Latasha Keisha Amber Kayla Darlene Sheila Marisol Tonya".split(" ")},
+	au:{m:"Shane Darren Craig Brett Wayne Dean Glenn Scott Jason Trent Mick Lachlan Kane Rhys Mitch Damien".split(" "),f:"Kylie Sharon Narelle Tracey Leanne Kerry Jodie Renee Belinda Karen Tanya Michelle Donna Kellie Raelene Simone".split(" ")},
+	pg:{m:"Kila Peni Tau Mathias Jacob Elias Simon Philemon Wari Kepa Paias Luther Moses Akilas Benny Timothy".split(" "),f:"Mary Ruth Dorcas Agnes Rhoda Lynette Kessy Janet Monica Betty Helen Josephine Grace Naomi Esther Margaret".split(" ")},
+	gw:{m:"Mamadu Braima Umaro Malam Aladje Bubacar Saico Iaia Quintino Domingos Carlos Armando Fernando Baciro Suleimane Tcherno".split(" "),f:"Fatumata Aissatu Cadi Mariama Djenabu Binta Satu Nhima Adja Maimuna Cadidjatu Quinta Domingas Teresa Augusta Nene".split(" ")},
+	my:{m:"Sai Khun Aung Kyaw Zaw Htun Thein Nay Ko Min Tin Saw Ye Bo Hla Than".split(" "),f:"Nang Khin Aye Hnin Thida Mya Su Ei Nilar Sandar Yin Moe Cho Thin Ohn Wah".split(" ")},
+	sq:{m:"Arben Besnik Dritan Erion Fatmir Ilir Klodian Lulzim Mentor Agron Bashkim Edmond Florian Gentian Altin Sokol".split(" "),f:"Albana Besa Drita Elira Flutura Genta Jonida Kaltrina Lindita Mirela Teuta Valbona Anila Blerta Entela Ermira".split(" ")}};
+function zc146(x){if(Z146.has(x))return x;for(const [c,Z] of Z146)if(Z.k===x)return c;return "";}
+function nm146(r,g,used,city){const Z=Z146.get(zc146(city));let P=FN146[Z.lg];if(!P)try{P=LATE129[Z.lg]||LATE129.en;}catch(e){}g=g||(r()<.5?"m":"f");let n="";for(let t=0;t<160;t++){n=pick(r,P[g])+" "+pick(r,Z.l);if(!used||!used.has(n))break;}if(used)used.add(n);try{LG129.set(n,g);}catch(e){}return {n,g,e:""};}
 function cities90(){const L=PLACE90();if(cities90.c&&cities90.L===L)return cities90.c;const M=new Map();
-	L.forEach(p=>{if(p.lv==="region")return;if(PC120[p.city]&&p.lv==="city")return;let C=M.get(p.city);if(!C)M.set(p.city,C={n:p.city,cont:p.cont,ctry:p.ctry,prov:p.prov,kind:p.city==="Los Angeles"||PC120[p.city]?"district":"open",units:[]});C.units.push(p.id);});
+	[0,1].forEach(z=>L.forEach(p=>{if(p.lv==="region"||(Z146.has(p.city)?1:0)!==z)return;/* v146 (in place): a late city stands after every older one */if(PC120[p.city]&&p.lv==="city")return;let C=M.get(p.city);if(!C)M.set(p.city,C={n:p.city,cont:p.cont,ctry:p.ctry,prov:p.prov,kind:p.city==="Los Angeles"||PC120[p.city]?"district":"open",units:[]});C.units.push(p.id);}));
 	CQ29.forEach(q=>{const C=M.get(q.c);if(C)C.q=q;});cities90.L=L;return cities90.c=M;}
 function city90(n){return cities90().get(n)||null;}
 function districtsOf(city){const C=city90(city);return C?C.units.slice():[];}
@@ -28088,9 +28130,9 @@ const LATE127={"Florida":{mix:[["cuban",0.48],["haitian",0.16],["black",0.12],["
 function lateName126(r,g,used,st){const S=st&&LATE127[st];if(S){const u=r();let a=0,k=S.mix[S.mix.length-1][0];for(const [x,w] of S.mix){a+=w;if(u<a){k=x;break;}}const P=S[k];g=g||(r()<.5?"m":"f");let n="";for(let t=0;t<60;t++){n=pick(r,P[g])+" "+pick(r,P.l);if(!used||!used.has(n))break;}if(used)used.add(n);return {n,g,e:P.e};}
 	const u=r(),k=u<.40?"latino":u<.70?"white":u<.88?"asian":"black",P=LATE126N[k];g=g||(r()<.5?"m":"f");let n="";for(let t=0;t<60;t++){n=pick(r,P[g])+" "+pick(r,P.l);if(!used||!used.has(n))break;}if(used)used.add(n);return {n,g,e:k};}
 /* v126 (in place): what was added from v126 on (late126) is named after everything else, from the late name book, so a new city never takes a name from a seat that already exists */
-function seats90(){const add=[],used=new Set(W2.bribes.map(b=>b.n)),L90=seatList90();L90.filter(S=>!S.late126).concat(L90.filter(S=>S.late126)).forEach(S=>{const r=rng(G.seed+"|p90|"+(S.key||S.scope)),pool=S.abroad?(ABROAD_N[S.cont]||[FIRST,LAST]):[FIRST,LAST],sl=slug90(S.scope)+(S.sfx||"")/* v128 (in place): the engine's seats carry their own id part */;
+function seats90(){const add=[],used=new Set(W2.bribes.map(b=>b.n)),L90=seatList90();L90.filter(S=>!S.late126&&!S.z146).concat(L90.filter(S=>S.late126&&!S.z146)).concat(L90.filter(S=>S.z146))/* v146 (in place): the seats of a late city and of its country are named last */.forEach(S=>{const r=rng(G.seed+"|p90|"+(S.key||S.scope)),pool=S.abroad?(ABROAD_N[S.cont]||[FIRST,LAST]):[FIRST,LAST],sl=slug90(S.scope)+(S.sfx||"")/* v128 (in place): the engine's seats carry their own id part */;
 	S.roles.forEach(([role,n])=>{const R=BROLES.find(x=>x.id===role);if(!R)return;for(let i=0;i<n;i++)add.push({id:"p90_"+sl+"_"+role+"_"+i,role,cat:R.cat,t:S.abroad&&TX90[role]?TX90[role]:R.t,rk:R.rk,scope:S.scope,place:S.place,
-		n:S.x129&&typeof late129==="function"?late129(r,null,used,S.place).n:S.x128&&typeof nmI128==="function"?nmI128(r,used,S.st).n:S.late126&&!S.abroad?lateName126(r,null,used,S.st).n:(()=>{let n,k=0;do{n=typeof nm90==="function"?nm90(r,S,pool):pick(r,pool[0])+" "+pick(r,pool[1]);}while(used.has(n)&&++k<8);used.add(n);return n;})(),p:Math.round(R.p*(S.abroad?.7:1)*(.8+r()*.45)/500)*500,L:R.L,F:R.F,S:R.S,I:R.I,honest:r()<.12,v90:1});});});
+		n:S.z146?nm146(r,null,used,S.z146).n:S.x129&&typeof late129==="function"?late129(r,null,used,S.place).n:S.x128&&typeof nmI128==="function"?nmI128(r,used,S.st).n:S.late126&&!S.abroad?lateName126(r,null,used,S.st).n:(()=>{let n,k=0;do{n=typeof nm90==="function"?nm90(r,S,pool):pick(r,pool[0])+" "+pick(r,pool[1]);}while(used.has(n)&&++k<8);used.add(n);return n;})(),p:Math.round(R.p*(S.abroad?.7:1)*(.8+r()*.45)/500)*500,L:R.L,F:R.F,S:R.S,I:R.I,honest:r()<.12,v90:1});});});
 	W2.bribes.push(...add);if(typeof WI24!=="undefined")WI24.v++;return add.length;}
 const _gb90=genBribes;genBribes=function(){const r=_gb90.apply(this,arguments);try{seats90();}catch(e){console.warn("v90 seats",e);}return r;};
 try{if(W2.bribes.length&&!W2.bribes.some(b=>b.v90))seats90();}catch(e){}
@@ -28271,8 +28313,9 @@ const JOB91=[["⛪","parish priest","church","street"],["🍷","bar owner","biz"
 function locals91(city){const C=city90(city);if(!C)return [];const key=G.seed+"|"+city;locals91.c=locals91.c||new Map();const h=locals91.c.get(key);if(h)return h;const r=rng(G.seed+"|lc91|"+city),q=C.q,
 	pool=C.ctry===USA23?[FIRST,LAST]:(ABROAD_N[C.cont]||[FIRST,LAST]),seats=W2.bribes.filter(b=>b.scope==="c:"+city||b.scope==="y:"+C.ctry||C.units.some(u=>b.scope==="d:"+u)),out=[];
 	const port=C.units.some(u=>{const p=findPlace(u);return p&&(p.t||[]).some(t=>t==="port"||t==="coast");});
+	const U146=Z146.has(city)?new Set(seats.map(b=>b.n)):null;/* v146 (in place): a late city's locals carry its own surnames */
 	for(let i=0;i<V91.locals;i++){let J=JOB91[Math.floor(r()*JOB91.length)];if(J[2]==="port"&&!port)J=JOB91[1];const unit=C.units[Math.floor(r()*C.units.length)],st=streets91(unit),f=q&&FAC[q.syn]?q.syn:(C.kind==="district"&&city==="Los Angeles"?"eme":null);
-		const nm=nm91(r,C.ctry,C.cont),n=nm.n,knows=seats.length?seats[Math.floor(r()*seats.length)]:null;
+		const nm=U146?nm146(r,null,U146,city):nm91(r,C.ctry,C.cont),n=nm.n,knows=seats.length?seats[Math.floor(r()*seats.length)]:null;
 		const jb=J[1].split("|"),job=nm.g==="f"&&jb[1]?jb[1]:jb[0];out.push({id:"l91_"+slug90(city)+"_"+i,n,city,unit,street:st[Math.floor(r()*st.length)],ic:J[0],job,kind:J[2],rk:J[3],g:nm.g,f:J[2]==="street"||J[2]==="port"?f:null,knows:knows?knows.n:"",age:24+Math.floor(r()*48),seed:Math.floor(r()*1e6)});}
 	locals91.c.set(key,out);return out;}
 function loc91(id){const m=/^l91_(.+)_(\d+)$/.exec(id||"");if(!m)return null;for(const [n] of cities90()){if(slug90(n)===m[1])return locals91(n)[+m[2]]||null;}return null;}
@@ -34409,7 +34452,7 @@ function un118(r,ctry,cont,g,used){let o=null;for(let t=0;t<14;t++){o=nm118(r,ct
 let WF118=null,LOC118="";
 function age118(r,tag){const R={athlete:[20,36],celebrity:[22,58],pilot:[28,60],nurse:[23,60],security:[22,62],dealer:[19,40],judge:[45,72],bankmgr:[32,62],curator:[34,68],priest:[30,78]}[tag]||[24,66];return R[0]+Math.floor(r()*(R[1]-R[0]+1));}
 /* v126 (in place): a city painted from v126 on keeps its old turn in the fill, and its district people come from the city's own name stream, after everyone else — so painting a city renames nobody in another city (PC120 rows with w118 are the three painted before) */
-function fillOrder126(){const seen=new Set(),out=[],M=cities90(),old={};PLACE90().forEach(p=>{if(p.lv==="region")return;const P=PC120[p.city],late=!!(P&&!P.w118);if(late&&p.lv==="city")(old[p.city]=old[p.city]||[]).push(p.id);if(late?p.lv!=="city":(P&&p.lv==="city"))return;if(seen.has(p.city))return;seen.add(p.city);const C=M.get(p.city);if(C)out.push([p.city,C,late,0]);});
+function fillOrder126(){const seen=new Set(),out=[],M=cities90(),old={};PLACE90().forEach(p=>{if(p.lv==="region"||Z146.has(p.city)/* v146 (in place): made last, on its own streams */)return;const P=PC120[p.city],late=!!(P&&!P.w118);if(late&&p.lv==="city")(old[p.city]=old[p.city]||[]).push(p.id);if(late?p.lv!=="city":(P&&p.lv==="city"))return;if(seen.has(p.city))return;seen.add(p.city);const C=M.get(p.city);if(C)out.push([p.city,C,late,0]);});
 	M.forEach((C,city)=>{if(!seen.has(city))out.push([city,C,true,1]);});out.forEach(x=>x[4]=old[x[0]]||null);return out;}
 function fill118(){const sd=G&&G.seed;if(WF118&&WF118.s===sd)return WF118;if(fill118.busy)return {s:sd,loc:{},wf:{},pro:[],sp:[],law:[]};fill118.busy=1;try{rl118();}catch(e){console.warn("v118 locals",e);}
 	const O={s:sd,loc:{},wf:{},pro:[],sp:[],law:[]};try{const used=new Set(nb118());const r0=rng(sd+"|wf118");let ni=0;const nr0=()=>rng(sd+"|n118|"+(++ni));let r=r0,nr=nr0,lateOn=0;const later=[],own126=city=>{lateOn=1;r=rng(sd+"|wf118|"+city);let n2=0;nr=()=>rng(sd+"|n118|"+city+"|"+(++n2));};
@@ -34417,7 +34460,7 @@ function fill118(){const sd=G&&G.seed;if(WF118&&WF118.s===sd)return WF118;if(fil
 	const pros=allPros41().filter(p=>!p.x118),sps=sp46().filter(p=>!p.x118),laws=lawyers42().filter(p=>!p.x118);let pi=0,si=0,li=0;
 	fillOrder126().forEach(([city,C,late,own,oldU])=>{const asOpen=late&&!own;if(own)own126(city);else{lateOn=0;r=r0;nr=nr0;}const sz=asOpen?(BIG118.has(city)?3:C.ctry===USA23?2:1):size118(city),slug=slug90(city),units=C.units||[],ctry=C.ctry,cont=C.cont,us=ctry===USA23;
 		const port=(asOpen&&oldU?oldU:units).some(u=>{const p=findPlace(u);return p&&(p.t||[]).some(t=>t==="port"||t==="coast");});
-		const un126=g=>lateOn&&us?lateName126(nr(),g,used,(PC120[city]||{}).state):un118(nr(),ctry,cont,g,used);
+		const un126=g=>Z146.has(city)?nm146(nr(),g,used,city)/* v146 (in place) */:lateOn&&us?lateName126(nr(),g,used,(PC120[city]||{}).state):un118(nr(),ctry,cont,g,used);
 		const st=u=>{const S=streets91(u);return S[Math.floor(r()*S.length)];},unitOf=()=>units[Math.floor(r()*units.length)]||units[0];
 		/* locals: Los Angeles 3 in every district; the other cities up to their number */
 		LOC118="raw";const L0=locals91(city);LOC118="";const ex=[];let k=L0.length;const mk=(u,B)=>{let J=B?B[Math.floor(r()*B.length)]:JOB91[Math.floor(r()*JOB91.length)];if(J[2]==="port"&&!port)J=JOB91[1];const g=r()<.5?"m":"f",nm=un126(g),jb=J[1].split("|");
@@ -34739,7 +34782,7 @@ function newP118b(B,rk,r,used,city,dist){const key=lad118b(B)[rk][0],A=AGE118B[k
 	const n=un118b(r,k,g,used,nick);return {n,g,e:EK118B[k]||"",age:A[0]+Math.floor(r()*(A[1]-A[0]+1)),sc:r(),city:city||B.city,dist:dist||"",ctry:B.kind==="syn"?CTRY118B[B.cul]:(city90(city||B.city)||{}).ctry||USA23};}
 /* ---------- the trees: built once per seed, in a fixed order (names never change between sessions) ---------- */
 let T118B=null,VER118B=0;
-function synCities118b(){const M={};try{cities90().forEach((C,c)=>{if(C.q&&C.q.syn)(M[C.q.syn]=M[C.q.syn]||[]).push(c);});}catch(e){}return M;}
+function synCities118b(){const M={};try{cities90().forEach((C,c)=>{if(C.q&&C.q.syn&&!Z146.has(c)/* v146 (in place): an organisation that exists never gains a city (golden rule 25) */)(M[C.q.syn]=M[C.q.syn]||[]).push(c);});}catch(e){}return M;}
 /* a set or a chapter sits in a real place: its LA district, a San Diego zone, or the open city's own unit, on one of its real streets (v91) */
 function where118b(city,dist,key){let L=[];try{L=districtsOf(city)||[];}catch(e){}if(!dist&&L.length){const P=L.map(id=>DISTRICTS.find(x=>x.id===id)||(typeof SD_BY55!=="undefined"&&SD_BY55.get(id))||{id,t:[]}),
 	rough=P.filter(x=>(x.t||[]).some(t=>/poor|industrial|port/.test(t))),Q=rough.length?rough:P;dist=Q[Math.floor(h118("wh118b|"+key+"|"+city)*Q.length)].id;}
@@ -35812,7 +35855,7 @@ const KTAG121={m:["mechanic","shop","barowner","trucker","taxi","builder","dock"
 const KCTRY121={Mexican:"Mexico",Dominican:"Dominican Republic",Guatemalan:"Mexico",Salvadoran:"Mexico",Honduran:"Mexico"};
 function kinRule121(p){const b=String(p.bio||"");if(/brother in Miami/.test(b))return {city:"Miami",rel:"brother",tag:"mechanic",ctry:"Cuba"};if(/by way of Miami/.test(b))return {city:"Miami",rel:"cousin",ctry:"Cuba"};
 	if(/people in New York/.test(b))return {city:"New York City",rel:"uncle",ctry:"Dominican Republic",tag:"broker"};if(/came to New York/.test(b))return {city:"New York City",rel:"sib",ctry:"Dominican Republic"};
-	if(p.from&&p.from!=="Los Angeles"&&city90(p.from)){const C=city90(p.from);return {city:p.from,rel:"any",ctry:C.ctry!==USA23?C.ctry:KCTRY121[p.nat]||USA23};}
+	if(p.from&&p.from!=="Los Angeles"&&city90(p.from)&&!Z146.has(p.from)/* v146 (in place): a late city adds no relative under an old name */){const C=city90(p.from);return {city:p.from,rel:"any",ctry:C.ctry!==USA23?C.ctry:KCTRY121[p.nat]||USA23};}
 	/* v127: a city no hand-written background names gets its ties from Los Angeles here (golden rule 24, step 9): family that went north for the car plants and stayed */
 	if(KIN127[p.n])return Object.assign({ctry:USA23},KIN127[p.n]);return null;}
 const KIN127={"Mike Coleman":{city:"Detroit",rel:"cousin",tag:"shop"},"Curtis “Hammer” Coleman":{city:"Detroit",rel:"brother",tag:"trucker"},"Paul Coleman":{city:"Detroit",rel:"sib"},"Andre Novak":{city:"Detroit",rel:"brother",tag:"mechanic"}};
@@ -36862,7 +36905,7 @@ function states128(){return Object.keys(LATE127);}
 const PG128=["Florida","Michigan","New York"];
 /* a page of the late name book may be a US state or a country: a country's national seats stand in the scope y:<country> */
 function us128(st){try{let us=true;cities90().forEach((C,n)=>{if(reg107(n)===st&&C.ctry&&C.ctry!==USA23)us=false;});return us;}catch(e){return true;}}
-function citiesIn128(st){const out=[];try{cities90().forEach((C,n)=>{if(reg107(n)===st)out.push(n);});}catch(e){}return out;}
+function citiesIn128(st){const out=[];try{cities90().forEach((C,n)=>{if(reg107(n)===st&&!(Z146.has(n)&&PG128.includes(st))/* v146 (in place): a late city never moves the people of a state that was filled before */)out.push(n);});}catch(e){}return out;}
 
 /* ---------- 2. the fill: once per seed, in a fixed order, after the v118 world fill ---------- */
 const STAG128=["dealer","dealer","muscle","muscle","driver","driver","shooter","mechanic","cook","dock","builder","security","trucker","taxi","cleaner","nurse","recruit","recruit","fence","hacker","cracker","forger","smuggler"].filter(t=>TAGF125[t]&&TBY118[t]);
@@ -36880,7 +36923,7 @@ function fill128(){const sd=G&&G.seed;if(F128&&F128.s===sd)return F128;const non
 		const pros=allPros41().filter(p=>!p.x128),sps=sp46().filter(p=>!p.x128),laws=lawyers42().filter(p=>!p.x128);pros.forEach(p=>a(p.n));sps.forEach(p=>a(p.n));laws.forEach(p=>a(p.n));
 		try{W.people.forEach(p=>a(p.name));CONTACTS.forEach(c=>a(c[0]));PRE25.forEach(p=>a(p.n));Object.keys(NEW32||{}).forEach(a);}catch(e){}
 		const C9=cities90(),stOf=(city,C)=>C&&C.ctry&&C.ctry!==USA23&&!LATE127[reg107(city)]?"":reg107(city);
-		const mk=(city,C,r,i,rot)=>{const st0=stOf(city,C),o=nm128(r,used,rot||PG128.includes(st0)?st0:"",C.ctry,C.cont,null,city+"|"+i+(rot?"|r":"")),tag=pick(r,STAG128),unit=pick(r,C.units);let street="";try{street=pick(r,streets91(unit));}catch(e){}
+		const mk=(city,C,r,i,rot)=>{const st0=stOf(city,C),o=Z146.has(city)&&!rot?nm146(r,null,used,city)/* v146 (in place) */:nm128(r,used,rot||PG128.includes(st0)?st0:"",C.ctry,C.cont,null,city+"|"+i+(rot?"|r":"")),tag=pick(r,STAG128),unit=pick(r,C.units);let street="";try{street=pick(r,streets91(unit));}catch(e){}
 			return {id:"st128_"+slug90(city)+"_"+i,n:o.n,g:o.g,e:o.e||"",age:19+Math.floor(r()*23),city,unit,street,tag,rot:rot?1:0,x128:1};};
 		/* about ten in every city who stay */
 		C9.forEach((C,city)=>{const L=[];for(let i=0;i<V128.stay;i++)L.push(mk(city,C,rng(sd+"|st128|"+city+"|"+i),i,0));O.byCity.set(city,L);});
@@ -39322,6 +39365,76 @@ function noMap145(city){NOMAP145[city]=1;try{show145();}catch(e){}}
 	if(im){im.addEventListener("error",()=>noMap145(c));im.addEventListener("load",()=>{if(NOMAP145[c]){delete NOMAP145[c];show145();}});}show145();}catch(e){console.warn("v145 painting",e);}return r;};}
 try{show145();}catch(e){}
 /* ===================== end v145 ===================== */
+/* ===================== v146: THE FARM PLACES ARE FULL CITIES — FOUR NEW CITIES, TWO NEW COUNTRIES ===================== */
+/* The owner (Session 86), on v145's "what is not done": "do this". 1. The 25 build places with a real name become open cities: a city row each
+   (CQ29: the conquest steps, the city page, officials, locals, people with jobs, professionals, the ten who stay), and room for a safe house, a trap house and a front
+   next to the land they had. 2. The five Farm Atlas regions without a city get one: Acapulco (Guerrero), Ciudad Victoria (Tamaulipas), Palermo gains farm land (the Madonie),
+   Guatemala City and Tirana open two new countries (a page each in the late name book; the v128 engine fills them to about 400 people). 3. Prices in the renamed places
+   are the prices of before (pxBase by the old name). 4. A save from before takes the city's name in its old log lines and alerts (once).
+   Golden rule 25: every person of these cities is named from the city's own sixteen surnames (Z146, in place before cities90) after everyone older, so nobody is renamed.
+   In place (see the code map): Z146 / FN146 / nm146 / zc146 before cities90; cities90, fillOrder126, fill118, locals91, seats90, fill128, citiesIn128. */
+const V146={tags:["urban-poor","urban-mid","commercial"]/* what a town has that a landscape had not: housing and a shopping street */};
+/* 1. the 25: id → [the gangs of the city, its cartel, the country, the state (United States only)] */
+const CQ146={mx_sinaloa:["the Sinaloa Cartel's own city — Los Chapitos and the Mayiza","sinaloa","Mexico"],mx_michoacan:["the Jalisco cells and the last Knights Templar","cjng","Mexico"],
+	fl_glades:["the farm-road crews, Sureño sets off Krome Avenue","gulf","United States of America","Florida"],cu_country:["the tobacco-road smugglers and the boatmen of the north coast","gulf","Cuba"],
+	dr_hills:["the Cibao crews, the old Trinitarios","sinaloa","Dominican Rep."],jm_blue:["the Kingston posses — the garrisons of Tivoli and Spanglers","gulf","Jamaica"],
+	co_cloud:["La Cordillera, the coffee-belt offices","sinaloa","Colombia"],br_manaus:["the Família do Norte, the Comando Vermelho's river men","pcc","Brazil"],
+	pe_andes:["the valley clans and their mule trains","sinaloa","Peru"],bo_chapare:["the Chapare family clans, buyers from São Paulo","pcc","Bolivia"],
+	py_pjc:["the border clans, the PCC's frontier cells","pcc","Paraguay"],it_calabria:["the 'ndrine of the Aspromonte","ndr","Italy"],it_liguria:["the 'Ndrangheta's Ligurian locali, the port brokers","ndr","Italy"],
+	it_amiata:["the Camorra's Tuscan money men, the workshops of Prato","camorra","Italy"],it_abruzzo:["the Adriatic clans, Camorra cousins on the coast","camorra","Italy"],
+	it_apulia:["the Bari clans of the old town, the boats from Durrës","albanian","Italy"],it_campania:["the hill clans of Irpinia","camorra","Italy"],
+	my_cameron:["the old Ipoh lodges of the triads","triads","Malaysia"],ph_luzon:["the Bilibid gangs, the 14K's partners in Binondo","triads","Philippines"],ph_mindanao:["the Davao drug groups, buyers from Osaka","yakuza","Philippines"],
+	mm_shan:["the Wa brokers, the militias of the Shan hills","triads","Myanmar"],ae_dubai:["the oasis brokers, the Bratva's desert investors","bratva","United Arab Emirates"],
+	gw_bissau:["the colonels' cocaine men, brokers from across the ocean","pcc","Guinea-Bissau"],au_qld:["the outlaw motorcycle clubs of the far north","ndr","Australia"],pg_high:["the highland raskols","ndr","Papua New Guinea"]};
+/* 2. the four new cities: [id, city, continent, country, lon, lat, wealth, people, more tags, focus, gangs, cartel] — real cities at the Farm Atlas's own points (golden rule 23) */
+const NEW146=[["oc_acapulco","Acapulco","na","Mexico",-99.88,16.86,2,3,"mountain coast port airport","farm|sea","the port gangs of the bay, the poppy bosses of the sierra","blo"],
+	["oc_ciudad_victoria","Ciudad Victoria","na","Mexico",-99.14,23.74,2,2,"mountain rural-agri","farm|wh","the plaza bosses of Tamaulipas","gulf"],
+	["oc_guatemala_city","Guatemala City","na","Guatemala",-90.51,14.63,2,4,"mountain airport","wh|air,farm","the transportistas, the landowners who rent airstrips by the night","sinaloa"],
+	["oc_tirana","Tirana","eu","Albania",19.82,41.33,2,3,"mountain","deal|farm","the clans of the south — Lazarat's growers","albanian"]];
+try{Object.keys(CQ146).forEach(id=>{const R=REGIONS.find(r=>r.id===id),[g,syn,k,st]=CQ146[id];if(!R)return;V146.tags.forEach(t=>{if(!R.t.includes(t))R.t.push(t);});
+		if(!CQ29.some(q=>q.c===R.n))CQ29.push({c:R.n,cont:R.cont,k,st:st||"",lon:R.lon,lat:R.lat,g,syn:FAC[syn]?syn:"sinaloa",hq:false});if(FOC119[id]&&!FOC119[R.n])FOC119[R.n]=FOC119[id];});
+	NEW146.forEach(([id,c,cont,k,lon,lat,w,pop,x,foc,g,syn])=>{if(!CQ29.some(q=>q.c===c))CQ29.push({c,cont,k,st:"",lon,lat,g,syn:FAC[syn]?syn:"sinaloa",hq:false});
+		if(!REGIONS.some(r=>r.id===id||r.n===c))REGIONS.push({id,n:c,country:k,cont,lon,lat,t:["urban-poor","urban-mid","commercial","nightlife","industrial"].concat(x.split(" ")),w,pop,pw:[],oc90:1});FOC119[c]=foc;});
+	/* Sicily's Madonie: Palermo, ringed by its mountains, has land for a plantation */
+	const P=REGIONS.find(r=>r.n==="Palermo");if(P&&!P.t.includes("mountain"))P.t.push("mountain");FOC119["Palermo"]="wash|sea,farm";
+}catch(e){console.warn("v146 places",e);}
+/* languages and streets of the new countries */
+Object.assign(LANG91,{"Dominican Rep.":"es",Guatemala:"es",Jamaica:"en","Papua New Guinea":"en","Guinea-Bissau":"pt",Philippines:"tl",Malaysia:"ms",Myanmar:"my",Albania:"sq"});
+Object.assign(ST91,{tl:["Rizal Avenue","Mabini Street","Bonifacio Street","Quezon Boulevard","Magsaysay Avenue","Roxas Boulevard","Del Pilar Street","Luna Street","Aguinaldo Highway","Osmeña Street","Burgos Street","Legazpi Street","San Pedro Street","Claveria Street","Recto Avenue","Escolta"],
+	ms:["Jalan Sultan Idris Shah","Jalan Bandar Timah","Jalan Dato Maharajalela","Jalan Panglima","Jalan Leong Sin Nam","Jalan Yang Kalsom","Jalan Raja Musa Aziz","Jalan Sultan Iskandar","Jalan Laxamana","Jalan Tun Sambanthan","Jalan Pasir Puteh","Jalan Kampar","Jalan Gopeng","Jalan Kuala Kangsar","Lorong Bijeh Timah","Jalan Market"],
+	my:["Bogyoke Aung San Road","Merchant Street","Pagoda Road","Circular Road","Market Street","Station Road","Thitsar Street","Mingalar Street","Yadanar Road","Shwe Nyaung Road","Sao San Tun Street","Nan Thar Street","Kan Road","Hospital Road","Zay Street","Myoma Road"],
+	sq:["Rruga e Kavajës","Rruga e Durrësit","Rruga e Elbasanit","Bulevardi Zogu I","Rruga Myslym Shyri","Rruga e Dibrës","Rruga Bardhyl","Rruga Hoxha Tahsim","Rruga Muhamet Gjollesha","Rruga Sami Frashëri","Rruga Ismail Qemali","Rruga Pjetër Bogdani","Rruga Qemal Stafa","Rruga e Barrikadave","Rruga Fortuzi","Rruga Mine Peza"]});
+/* 3. the two new countries: their pages of the late name book (surnames that stand nowhere else in the file). Guatemala's mix [PROPOSED]: 58% ladino, 42% Maya */
+LATE127["Guatemala"]={mix:[["ladino",0.58],["maya",0.42]],
+	ladino:{e:"latino",m:"Otto Alvaro Byron Edgar Erwin Marvin Selvin Rigoberto Estuardo Mynor".split(" "),f:"Blanca Lorena Mirna Dora Aura Karla Lesbia Vilma Thelma Sandra".split(" "),l:"Dardon Giron Herrarte Najarro Paiz Neutze Tobar Zetina Folgar Gramajo Lainfiesta Zelada Arevalo Molina Barrios Ponce Batres Aycinena Pavon Larrazabal Beltranena Novella Gutierrez Botran Leal Trabanino Vielman Alejos Canella Dubon Gereda Minondo Ogaldez Pinto Rodas Toriello Viteri Zaldana Cofino Yaeggy".split(" ")},
+	maya:{e:"latino",m:"Juan Pedro Domingo Tomas Mateo Diego Santos Baltazar Gaspar Pascual".split(" "),f:"Juana Petrona Catarina Manuela Tomasa Dominga Candelaria Micaela Francisca Magdalena".split(" "),l:"Chub Ixcoy Maquin Sacul Tiul Tzul Xol Choc Chiquin Cucul Cholom Coyoy Tzoc Xitumul Yaxcal Mucia Sipac Tuyuc Chavajay Quiej Ajanel Cumatz Saquic Pirir Sotz Tepaz Yool Xicay Cuxil Chitay Sacalxot Ical Quej Ajcip Baquiax Tzunun Pacay Cojti Otzoy Sirin Tzep Ixchop Bocel Guarcas Xiloj Ixquiac Tacam Xuya Chacach".split(" ")}};
+LATE127["Albania"]={mix:[["shqip",1]],shqip:{e:"white",m:FN146.sq.m,f:FN146.sq.f,l:"Rexhepi Ahmeti Beqiri Dema Elezi Gega Haxhiu Isufi Jaho Kadiu Lamaj Mema Nika Paja Qosja Rrapi Sinani Toska Vata Xhaferi Ymeri Zaimi Balla Biba Braho Dedja Dibra Disha Fejzo Gjergji Gjika Hila Malaj Mici Molla Myftari Ngjela Peza Pirro Plaku Rira Sako Stafa Tola Troka Vangjeli Veliu Xhani Zhupa Agolli Bushati Duro Golemi Hajdari Idrizi Jakupi Karaj Laci Mucaj Nushi Pasha Ruci Skura Xhafa Zeqiri".split(" ")}};
+const PG146=["Guatemala","Albania"];
+/* a first name of these pages is not in the old gender lists: everyone named from them is marked (worked out again at every load; never stored) */
+{const mark=(o,st)=>{try{if(o&&o.n&&o.g&&PG146.includes(st))LG129.set(o.n,o.g);}catch(e){}return o;};
+	const _a=lateName126;lateName126=function(r,g,used,st){return mark(_a.apply(this,arguments),st);};
+	const _b=nmI128;nmI128=function(r,used,st){return mark(_b.apply(this,arguments),st);};
+	const _c=nm128;nm128=function(r,used,st){return mark(_c.apply(this,arguments),st);};}
+/* 4. the seats: a late city's own seats, and the seats of a country that has only late cities, are named last from the city's own surnames (z146). A town in the
+   United States that is no hub gets its city hall here (the base list makes one for hubs and for cities abroad). The engine's seats (x128) keep their page */
+{const _l=seatList90;seatList90=function(){const out=_l.apply(this,arguments);try{const M=cities90(),old=new Set(),have=new Set(W2.bribes.map(b=>b.scope).concat(out.map(S=>S.scope)));M.forEach((C,n)=>{if(!Z146.has(n))old.add(C.ctry);});
+		Z146.forEach((Z,c)=>{const C=M.get(c);if(!C||C.ctry!==USA23||have.has("c:"+c))return;const P=findPlace(C.units[0]),t=new Set(P?P.t:[]);out.push({scope:"c:"+c,place:c,cont:C.cont,roles:SR90.city.concat(t.has("port")||t.has("coast")?SR90.port:[])});});
+		out.forEach(S=>{if(S.x128)return;const p=String(S.scope),k=p.slice(2);if(p.startsWith("c:")&&Z146.has(k))S.z146=k;else if(p.startsWith("y:")&&!old.has(k)&&zc146(k)){S.z146=zc146(k);if(/\.$/.test(S.place))S.place=PLN146[S.place]||S.place.replace(/\.$/,"");/* the map's short name ends in a full stop: a text would read "Rep.." */}});}catch(e){console.warn("v146 seats",e);}return out;};}
+const PLN146={"Dominican Rep.":"Dominican Republic"};
+/* 5. prices as before: a street price is seeded by the place's name — a renamed place asks under the name it had */
+const OLD146={};Object.keys(WAS145).forEach(id=>{OLD146[WAS145[id][0]]=WAS145[id][1];});
+{const _p=pxBase;pxBase=function(city){if(OLD146[city]){const a=Array.prototype.slice.call(arguments);a[0]=OLD146[city];return _p.apply(this,a);}return _p.apply(this,arguments);};}
+/* 6. a save from before: its log lines, alerts and notes take the city's name, once (the Farm Atlas keeps its own names: they are regions, not places) */
+function v146Fix(g){g=g||G;if(!g.v146)g.v146={txt:0};return g.v146;}
+function text146(g){let n=0;try{if(!g||v146Fix(g).txt)return 0;const keep=[];try{W25.atlas.forEach(A=>keep.push(A.n));}catch(e){}const pairs=Object.keys(WAS145).map(id=>[WAS145[id][1],WAS145[id][0]]).sort((a,b)=>b[0].length-a[0].length);
+		const fix=s=>{if(s.length<7||!pairs.some(p=>s.includes(p[0])))return s;let t=s;keep.forEach((k,i)=>{t=t.split(k).join("\u0001"+i+"\u0002");});pairs.forEach(([a,b])=>{t=t.split("the "+a).join(b).split(a).join(b);/* "in the Blue Mountains" → "in Kingston" */});keep.forEach((k,i)=>{t=t.split("\u0001"+i+"\u0002").join(k);});return t;};
+		const seen=new Set(),walk=(o,d)=>{if(!o||typeof o!=="object"||d>9||seen.has(o))return;seen.add(o);(Array.isArray(o)?o.map((x,i)=>i):Object.keys(o)).forEach(k=>{const v=o[k];if(typeof v==="string"){const t=fix(v);if(t!==v){o[k]=t;n++;}}else if(v&&typeof v==="object")walk(v,d+1);});};
+		Object.keys(g).forEach(k=>{if(k!=="ui"&&k!=="v146")walk(g[k],0);});v146Fix(g).txt=1;}catch(e){console.warn("v146 text",e);}return n;}
+{const _up=upgrade;upgrade=function(){const g=_up.apply(this,arguments);text146(g);return g;};}
+try{if(typeof G!=="undefined"&&G)text146(G);}catch(e){}
+PLM28=null;PL90=null;try{cities90.c=null;}catch(e){}try{cqIx89.c=null;}catch(e){}
+TUTOR["main|The living world"]=(TUTOR["main|The living world"]||"")+"\nThe farm towns are full cities since v146: Culiacán, Morelia, Homestead, Pinar del Río, Kingston, Pereira, Manaus, Cusco, Cochabamba, Reggio Calabria, Genoa, Florence, Bari, Manila and the others each have a city page, officials to buy, locals and people looking for work — next to the land for a plantation. New cities: Acapulco (Guerrero), Ciudad Victoria (Tamaulipas), Guatemala City and Tirana; Palermo has land for a plantation now (the Madonie). Street prices in a renamed town are the ones it had under its old name. The mix of names in Guatemala (58% ladino, 42% Maya) is [PROPOSED].";
+/* ===================== end v146 ===================== */
 
 boot();</script>
 <style id="lc-universal-theme">

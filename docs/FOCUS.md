@@ -1,6 +1,6 @@
 # The world's places and what each one is for (Session 64, a proposal)
 
-> **Status per place:** see `docs/PLACES.md` (generated from the game, ✅ FINISHED / 🔲 TO DO). This file keeps the reasoning; the focuses are built in v119 (`FOC119`) and the bugs below are fixed. Since v145 a region with room for a plantation carries the name of its real city (Sierra of Sinaloa → Culiacán; the list: `WAS145`, the session note "Session 85"); the names below are the old ones.
+> **Status per place:** see `docs/PLACES.md` (generated from the game, ✅ FINISHED / 🔲 TO DO). This file keeps the reasoning; the focuses are built in v119 (`FOC119`) and the bugs below are fixed. Since v145 a region with room for a plantation carries the name of its real city (Sierra of Sinaloa → Culiacán; the list: `WAS145`, the session note "Session 85"); the names below are the old ones. Since v146 they are full cities and `FOC119` holds each under its city's name too; new: Acapulco farm|sea, Ciudad Victoria farm|wh, Guatemala City wh|air,farm, Tirana deal|farm; Palermo wash|sea,farm.
 
 Taken from the game as it is now (v118b): `cities90()`, `REGIONS`, `CA22`, `HUBS`, `DISTRICTS`.
 65 cities (2 with districts, 63 open) and 41 regions (jungles, mountains, ports, coasts).
