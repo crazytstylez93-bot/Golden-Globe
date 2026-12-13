@@ -193,14 +193,16 @@ WORLD={
  ("Fiji","Suva",-18.14,178.44,"sea","","The Pacific stopover"),
 ],
 }
-REGION_CITY={"Sierra of Sinaloa":"Culiacán","Tierra Caliente":"Morelia","Port of Manzanillo":"Manzanillo","Florida Everglades":"Miami",
- "Cuban countryside":"Pinar del Río","Cordillera Central":"Santiago de los Caballeros","Blue Mountains":"Kingston",
- "Cloud forest of Risaralda":"Pereira","Port of Buenaventura":"Buenaventura","Amazon outskirts, Manaus":"Manaus","Port of Santos":"Santos",
- "Andean highlands, Cusco":"Cusco","Chapare":"Cochabamba","Pedro Juan Caballero":"Pedro Juan Caballero",
- "Aspromonte & Gioia Tauro":"Reggio Calabria","Ligurian valleys":"Genoa","Monte Amiata":"Florence","Abruzzo hills":"Pescara",
- "Port of Rotterdam":"Rotterdam","Port of Antwerp":"Antwerp","Galician coast":"Vigo","Cameron Highlands":"Ipoh","Luzon lowlands":"Manila",
- "Mindanao":"Davao","Shan State (Golden Triangle)":"Taunggyi","Dubai bio-domes":"Dubai","Bissagos coast":"Bissau","Mombasa":"Mombasa",
- "Queensland rainforest":"Cairns","PNG highlands":"Mount Hagen","Gargano & the Apulian coast":"Bari","Irpinia hills":"Naples"}
+# v145 (Session 85, the owner: "so they are real cities"): a region with room for a plantation carries its city's name in the game
+# (the key = the game's name of the build place). Homestead, Avellino and Al Ain are the towns next to a city that already stands.
+REGION_CITY={"Culiacán":"Culiacán","Morelia":"Morelia","Port of Manzanillo":"Manzanillo","Homestead":"Miami",
+ "Pinar del Río":"Pinar del Río","Santiago de los Caballeros":"Santiago de los Caballeros","Kingston":"Kingston",
+ "Pereira":"Pereira","Port of Buenaventura":"Buenaventura","Manaus":"Manaus","Port of Santos":"Santos",
+ "Cusco":"Cusco","Cochabamba":"Cochabamba","Pedro Juan Caballero":"Pedro Juan Caballero",
+ "Reggio Calabria":"Reggio Calabria","Genoa":"Genoa","Florence":"Florence","Pescara":"Pescara",
+ "Port of Rotterdam":"Rotterdam","Port of Antwerp":"Antwerp","Galician coast":"Vigo","Ipoh":"Ipoh","Manila":"Manila",
+ "Davao":"Davao","Taunggyi":"Taunggyi","Al Ain":"Dubai","Bissau":"Bissau","Mombasa":"Mombasa",
+ "Cairns":"Cairns","Mount Hagen":"Mount Hagen","Bari":"Bari","Avellino":"Naples"}
 # Session 64, the owner: "all countries have their hub cities" — one hub for every country left (the capital, or the port the trade runs through).
 # Antarctica and the French Southern Lands have no cities (POLAR).
 MORE={

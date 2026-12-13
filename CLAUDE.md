@@ -2,14 +2,14 @@
 
 A single-file HTML management game: from a small-time hustler in South Los Angeles to a global cartel. You play Luis Virelli. **Bone 17** is the street arm and **La Cattedrale** is the cartel it answers to; they are separate organisations. **Virelli Cultural Holdings** is the legal face. Style: The Godfather, vintage night-map look.
 
-**This file is loaded into every step of every chat. Keep it near 20 KB** (`tools/pack.py` warns past 24 KB) (it was 260 KB once). A version's code map goes into `docs/CODE_MAP.md`, never here; only a recipe, a trap or a working rule that every later session must know gets one line here.
+**This file is loaded into every step of every chat. Keep it near 20 KB** (`tools/pack.py` warns past 24 KB). A version's code map goes into `docs/CODE_MAP.md`, never here; only a recipe, a trap or a working rule that every later session must know gets one line here.
 
 ## First thing every request
 
 **The first message of every new chat** opens with the owner's reminder (golden rule 18, Session 42): *"Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?"* — and then the people question (golden rule 27, Session 71): *"Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?"* (the lists: `docs/PEOPLE.md` › 9).
 
 0. Read **`GOLDEN_RULES.md`** — whole, once a chat (the owner's rules and how he likes the file; rules 22–27 are the newest).
-1. Read **`HANDOVER.md`** (short: the state, what is next, the newest open points, the after-each-version checklist).
+1. Read **`HANDOVER.md`** (short: the state, what is next, open points, the checklist).
 2. **Wait for the owner to name the task, then read only what that task needs** — the table below says what. Never read ahead, and never read whole: `docs/CODE_MAP.md`, `docs/SESSION_NOTES.md`, `docs/DECISIONS.md`, `docs/DESIGN.md`, `docs/TABS_GUIDE.md`, `docs/OPEN_POINTS.md`, `docs/HANDOVER_ARCHIVE.md` (search them by version, name or session).
 3. After the request: the checklist in `HANDOVER.md`. Never silently delete a decided rule; supersede it with a dated line.
 4. **Golden rule 22:** before the report, check every promise made in the session line by line — done and how it was checked, or not done and why. The report opens with that list; nothing is quietly dropped or counted differently.
@@ -82,7 +82,7 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 - **Painted city** = the poster whole as `images/maps/<city>.webp` → trace with `tools/measure_city.py` and prove every label point sits in its own outline only → one `PC120` row + its zones + eight real streets a district in `ST120` + a focus a district in `FOCD119` (v120) → its links: roads `ROAD121`, sister `SIS121`, real outfits at the END of `OUT121` (+ `GEN121`, `HOMEF121`), a mother chapter `HOME121` (v121). No city by name in code (`pcCity120` / `unit28` / `place90`). In a new state: also the state's page in `LATE127`, a NEW pool key for an outfit of a new culture, a `KIN127` row when no recruit names the city (v127).
 - **Hub** = one `LATE126` row (+ its seats in `seatList90`, its outfits in `OUT121`). **`HUBS` and `DISTRICTS` are never appended.**
 - **State or country** = its page in `LATE127` (surnames that stand nowhere else in the file; first names `gender53` reads right); the v128 engine fills it and `place.js` must count 400. A country needs a page in `LATE129` only if its language has none.
-- **Open city** = an appended `REGIONS` / `OC90` row and its `CQ29` row; a fixed focus in `FOC119`; `place.js` 0 gaps.
+- **Open city** = an appended `REGIONS` / `OC90` row and its `CQ29` row; a fixed focus in `FOC119`; `place.js` 0 gaps. A build place is named after a real city (v145).
 - **Prove it renames nobody (rule 25):** start a game on the last commit's file (`git show HEAD:GOLDEN_GLOBE.html` into the scratchpad, with a link to `images/`), save it, load it in the new file — and load the new file in itself — and compare officials, trees, locals, the Registry, professionals, specialists, lawyers, cartel contacts and job-seekers by id → name: 0 changed (`OLD=<old file> node tools/tests/same25.js`).
 - **City link** = one row in `rows128` (rungs 3 and 4) or in `linksTab121` (rungs 1 and 2).
 

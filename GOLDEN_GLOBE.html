@@ -2596,7 +2596,7 @@ function buildMap(){
 	svgDefs(svg);
 	el("rect",{x:-3000,y:-3000,width:8000,height:8000,fill:"#0d1013"},svg);
 	const img=el("image",{href:MAP_LA_IMG,x:0,y:0,width:MAP_W,height:MAP_H,preserveAspectRatio:"none"},svg);
-	img.addEventListener("error",()=>{const n=$("#nomap");n.style.display="block";n.innerHTML="🗺️ The painted map was not found.<br><br>Keep the <b>images</b> folder from the zip next to <b>GOLDEN_GLOBE.html</b> (the painting is <b>images/maps/los_angeles.webp</b>) and reload.";});
+	img.addEventListener("error",()=>{try{noMap145("Los Angeles");}catch(e){}});/* v145 (in place): told only on the painted city */
 	/* our own crest over the painted city seal */
 	const cr=el("g",{transform:"translate(886,21) scale(2.56)","pointer-events":"none"},svg);
 	cr.innerHTML=`<circle cx="32" cy="32" r="31.6" fill="#120a07"/>`+crestSVG();
@@ -4256,45 +4256,45 @@ function proj(lon,lat){return [2.596*lon+480.7,249.9-2.965*lat];}
 laWorldXY=function(){return proj(-118.24,34.05);};
 /* regions abroad: [id, name, country, continent, lon, lat, types, wealth, population, extra] */
 const REGIONS = [
-	["mx_sinaloa","Sierra of Sinaloa","Mexico","na",-107.4,25.8,["mountain","rural-agri"],1,1],
+	["mx_sinaloa","Culiacán","Mexico","na",-107.39,24.8,["mountain","rural-agri"],1,1],
 	["mx_tijuana","Tijuana","Mexico","na",-117.0,32.5,["border","urban-poor","industrial"],2,4],
-	["mx_michoacan","Tierra Caliente","Mexico (Michoacán)","na",-101.9,19.0,["rural-agri","tropical-jungle"],1,2],
+	["mx_michoacan","Morelia","Mexico (Michoacán)","na",-101.19,19.7,["rural-agri","tropical-jungle"],1,2],
 	["mx_manzanillo","Port of Manzanillo","Mexico","na",-104.3,19.05,["port","industrial"],2,2],
-	["fl_glades","Florida Everglades","United States of America","na",-80.9,25.9,["tropical-jungle","coast"],2,1],
-	["cu_country","Cuban countryside","Cuba","na",-79.5,22.0,["tropical-jungle","rural-agri"],1,2],
-	["dr_hills","Cordillera Central","Dominican Republic","na",-70.7,19.0,["tropical-jungle","mountain"],1,2],
-	["jm_blue","Blue Mountains","Jamaica","na",-76.6,18.05,["mountain","tropical-jungle"],2,1],
-	["co_cloud","Cloud forest of Risaralda","Colombia","sa",-75.9,5.0,["tropical-jungle","mountain"],1,1],
+	["fl_glades","Homestead","United States of America","na",-80.48,25.47,["tropical-jungle","coast"],2,1],
+	["cu_country","Pinar del Río","Cuba","na",-83.7,22.42,["tropical-jungle","rural-agri"],1,2],
+	["dr_hills","Santiago de los Caballeros","Dominican Republic","na",-70.7,19.45,["tropical-jungle","mountain"],1,2],
+	["jm_blue","Kingston","Jamaica","na",-76.79,17.97,["mountain","tropical-jungle"],2,1],
+	["co_cloud","Pereira","Colombia","sa",-75.69,4.81,["tropical-jungle","mountain"],1,1],
 	["co_medellin","Medellín","Colombia","sa",-75.0,7.2,["urban-mid","commercial","industrial"],2,4],
 	["co_buenaventura","Port of Buenaventura","Colombia","sa",-77.6,3.6,["port","coast"],1,2],
-	["br_manaus","Amazon outskirts, Manaus","Brazil","sa",-60.0,-3.1,["tropical-jungle","rural-agri"],1,2],
+	["br_manaus","Manaus","Brazil","sa",-60.02,-3.12,["tropical-jungle","rural-agri"],1,2],
 	["br_santos","Port of Santos","Brazil","sa",-46.3,-24.0,["port","industrial"],3,3],
 	["br_rio","Rio de Janeiro","Brazil","sa",-43.2,-22.9,["urban-mid","nightlife","port"],3,5],
-	["pe_andes","Andean highlands, Cusco","Peru","sa",-72.0,-13.5,["mountain","rural-agri"],1,1],
-	["bo_chapare","Chapare","Bolivia","sa",-65.5,-16.9,["tropical-jungle","rural-agri"],1,1],
-	["py_pjc","Pedro Juan Caballero","Paraguay","sa",-55.7,-22.5,["border","rural-agri"],1,2],
-	["it_calabria","Aspromonte & Gioia Tauro","Italy (Calabria)","eu",16.0,38.3,["mountain","port"],2,2],
-	["it_liguria","Ligurian valleys","Italy","eu",8.9,44.4,["mountain"],3,1],
-	["it_amiata","Monte Amiata","Italy (Tuscany)","eu",11.6,42.9,["mountain","rural-agri"],3,1],
-	["it_abruzzo","Abruzzo hills","Italy","eu",13.9,42.2,["mountain"],2,1],
+	["pe_andes","Cusco","Peru","sa",-71.97,-13.53,["mountain","rural-agri"],1,1],
+	["bo_chapare","Cochabamba","Bolivia","sa",-66.16,-17.39,["tropical-jungle","rural-agri"],1,1],
+	["py_pjc","Pedro Juan Caballero","Paraguay","sa",-55.73,-22.55,["border","rural-agri"],1,2],
+	["it_calabria","Reggio Calabria","Italy (Calabria)","eu",15.65,38.11,["mountain","port"],2,2],
+	["it_liguria","Genoa","Italy","eu",8.93,44.41,["mountain"],3,1],
+	["it_amiata","Florence","Italy (Tuscany)","eu",11.26,43.77,["mountain","rural-agri"],3,1],
+	["it_abruzzo","Pescara","Italy","eu",14.21,42.46,["mountain"],2,1],
 	["it_naples","Naples","Italy","eu",14.3,40.85,["urban-poor","port","nightlife"],2,5],
 	["nl_rdam","Port of Rotterdam","Netherlands","eu",4.5,51.9,["port","industrial"],4,3],
 	["be_antw","Port of Antwerp","Belgium","eu",4.4,51.0,["port","industrial"],4,3],
 	["es_galicia","Galician coast","Spain","eu",-8.5,42.9,["coast","port"],2,2],
-	["my_cameron","Cameron Highlands","Malaysia","as",101.4,4.5,["mountain","tropical-jungle"],2,1],
-	["ph_luzon","Luzon lowlands","Philippines","as",120.6,15.5,["tropical-jungle","rural-agri"],1,3],
-	["ph_mindanao","Mindanao","Philippines","as",125.0,7.5,["tropical-jungle","mountain"],1,2],
+	["my_cameron","Ipoh","Malaysia","as",101.08,4.6,["mountain","tropical-jungle"],2,1],
+	["ph_luzon","Manila","Philippines","as",120.98,14.6,["tropical-jungle","rural-agri"],1,3],
+	["ph_mindanao","Davao","Philippines","as",125.46,7.19,["tropical-jungle","mountain"],1,2],
 	["hk","Hong Kong","China","as",114.2,22.3,["port","urban-rich","commercial"],5,5],
 	["cn_guangzhou","Guangzhou","China","as",113.3,23.6,["industrial","urban-mid"],3,5],
-	["mm_shan","Shan State (Golden Triangle)","Myanmar","as",97.7,21.0,["mountain","tropical-jungle"],1,1],
-	["ae_dubai","Dubai bio-domes","United Arab Emirates","as",55.3,25.2,["desert","commercial","port"],5,3,{dome:1}],
+	["mm_shan","Taunggyi","Myanmar","as",97.04,20.79,["mountain","tropical-jungle"],1,1],
+	["ae_dubai","Al Ain","United Arab Emirates","as",55.74,24.21,["desert","commercial","port"],5,3,{dome:1}],
 	["ng_lagos","Lagos","Nigeria","af",3.4,6.45,["port","urban-poor"],1,5],
-	["gw_bissau","Bissagos coast","Guinea-Bissau","af",-15.6,11.3,["coast","tropical-jungle"],1,1],
+	["gw_bissau","Bissau","Guinea-Bissau","af",-15.6,11.86,["coast","tropical-jungle"],1,1],
 	["za_cape","Cape Town","South Africa","af",18.4,-33.9,["port","urban-mid"],3,3],
 	["ke_mombasa","Mombasa","Kenya","af",39.7,-4.05,["port","coast"],2,3],
 	["au_sydney","Sydney","Australia","oc",151.2,-33.9,["urban-rich","port","nightlife"],5,5],
-	["au_qld","Queensland rainforest","Australia","oc",145.7,-16.9,["tropical-jungle"],2,1],
-	["pg_high","PNG highlands","Papua New Guinea","oc",145.3,-6.1,["tropical-jungle","mountain"],1,1],
+	["au_qld","Cairns","Australia","oc",145.77,-16.92,["tropical-jungle"],2,1],
+	["pg_high","Mount Hagen","Papua New Guinea","oc",144.23,-5.86,["tropical-jungle","mountain"],1,1],
 	["nz_akl","Auckland","New Zealand","oc",174.8,-36.85,["port","urban-mid"],4,3]
 ].map(r=>({id:r[0],n:r[1],country:r[2],cont:r[3],lon:r[4],lat:r[5],t:r[6],w:r[7],pop:r[8],pw:[],...(r[9]||{})}));
 const REGION_VIEW = {na:[-122,8,-60,35],sa:[-85,-40,-30,14],eu:[-12,35,22,56],as:[50,-2,130,30],af:[-20,-36,45,14],oc:[110,-42,180,0]};
@@ -9863,7 +9863,7 @@ const CA22 = [
 if(CITY21["California"]&&!CITY21["California"].some(c=>c[0]==="Santa Ana (Orange County)"))CITY21["California"].push(["Santa Ana (Orange County)",-117.87,33.75]);
 const _fp22=findPlace; findPlace=function(id){return _fp22(id)||CA22.find(x=>x.id===id);};
 /* Apulia and Campania (for the master plan's groves) */
-[["it_apulia","Gargano & the Apulian coast","Italy (Apulia)","eu",15.9,41.75,["mountain","coast","port"],2,2],["it_campania","Irpinia hills","Italy (Campania)","eu",15.1,41.0,["mountain","rural-agri"],2,1]].forEach(r=>{if(!REGIONS.some(x=>x.id===r[0]))REGIONS.push({id:r[0],n:r[1],country:r[2],cont:r[3],lon:r[4],lat:r[5],t:r[6],w:r[7],pop:r[8],pw:[]});});
+[["it_apulia","Bari","Italy (Apulia)","eu",16.87,41.12,["mountain","coast","port"],2,2],["it_campania","Avellino","Italy (Campania)","eu",14.79,40.91,["mountain","rural-agri"],2,1]].forEach(r=>{if(!REGIONS.some(x=>x.id===r[0]))REGIONS.push({id:r[0],n:r[1],country:r[2],cont:r[3],lon:r[4],lat:r[5],t:r[6],w:r[7],pop:r[8],pw:[]});});
 function caByName22(n){return CA22.find(c=>c.n===n);}
 /* the state map: open California cities show what you own; the panel gets a build list */
 const _ds22=drawState21; drawState21=function(s){_ds22(s);const st=G.ui.selState||"California";if(st!=="California"||!stateOpen(st))return;
@@ -12801,7 +12801,7 @@ function specCards29(kind,place){const d=findPlace(place);if(!d)return `<p class
 	<p class="small">${ok?`<span class="ok">✔ ${esc(why)}</span>`:`<span class="bad">✘ ${esc(why)}</span>`}</p><button class="buy ${can?"g":"r"}" data-bc29="${S.id}|${place}">＋ BUY ${cost!=null?money(cost):""}</button></div>`;}).join("")}</div>`;}
 function kindBuild29(kind){const P=pkState29(kind),pl=pkPlace29(P);return `<h3 style="margin-top:14px">＋ Build a new one ${ii("Pick a continent, a country, a city (and a district in Los Angeles). Locked places open when your people find connections there. TBA: the map has no detail there yet. You choose the CEO who holds it when you buy.")}</h3>${pickHtml29(kind,P)}${pl?specCards29(kind,pl):`<p class="small">Pick a city${P.city==="Los Angeles"?" and a district":""} above.</p>`}`;}
 function farmBuild29(){if(typeof W25==="undefined")return kindBuild29("farm");const sel=G.ui.fb29,regs=allPlaces23().filter(r=>r.lon!=null&&!r.ca22);
-	const near=A=>regs.map(r=>[r,Math.hypot(r.lon-A.lon,r.lat-A.lat)]).filter(([r,d])=>d<9||String(r.country||"").startsWith(A.c.slice(0,6))).sort((a,b)=>a[1]-b[1]).map(x=>x[0]).filter(r=>(slotsFor(findPlace(r.id))?.farm||0)>0)[0];
+	const near=A=>regs.map(r=>[r,Math.hypot(r.lon-A.lon,r.lat-A.lat)]).filter(([r,d])=>d<8/* v145 (in place): 8°, as atlasOwn29 counts */||String(r.country||"").startsWith(A.c.slice(0,6))).sort((a,b)=>a[1]-b[1]).map(x=>x[0]).filter(r=>(slotsFor(findPlace(r.id))?.farm||0)>0)[0];
 	let h=`<h3 style="margin-top:14px">＋ Build a new plantation ${ii("The Farm Atlas places: where a cartel grows its crop. Pick one; the plantation is built at the nearest place your people can buy. Secured land (Farm Atlas) is 25% cheaper and harvests 10% more. TBA: no buildable land mapped near it yet.")}</h3><div class="fag29">`;
 	h+=W25.atlas.map(A=>{const r=near(A),own=atlasOwn29(A),sec=G.v25.fa[A.id],open=r&&contState(r.cont).open;return `<div class="fab29 ${sel===A.id?"on":""} ${own?"own":""} ${!r?"tba":!open?"lk":""}" data-fb29="${esc(A.id)}"><b>${own?"🌾":"🔴"} ${esc(A.n)}</b><span class="small">${esc(A.c)} · ${esc(FAC[A.syn]?FAC[A.syn].n:"")}</span><span class="small">${!r?"TBA":!open?"🔒 find connections on the continent":"🏗️ at "+esc(r.n)}${sec?" · land ✔":""}</span></div>`;}).join("")+`</div>`;
 	const A=W25.atlas.find(x=>x.id===sel);if(A){const r=near(A);h+=r?`<h4 class="ph2" style="color:#e6c46c">🌾 ${esc(A.n)} — built at ${esc(r.n)}</h4>`+specCards29("farm",r.id):`<p class="tba29">${esc(A.n)}: TBA — no buildable land mapped here yet.</p>`;}
@@ -39296,6 +39296,32 @@ try{Object.assign(SEL117,{tr144:[".view.page.on .tr144h"]});Object.assign(TXT117
 {const _i=items117;items117=function(x){try{if(kOf117(x)==="tr144"){const c=caseOf(String(x.id||"").slice(6));if(c&&c.tr144)return [it117("tr144:"+c.id,"⚖️",tt144(c),"the verdict around "+fmtDate(c.tr144.due,1),{due:c.tr144.due})];}}catch(e){}return _i.apply(this,arguments);};}
 try{TUTOR["fin|Cases"]=(TUTOR["fin|Cases"]||"")+" "+HOW144;}catch(e){}
 /* ===================== end v144 ===================== */
+/* ===================== v145: THE PAINTING MESSAGE ONLY ON A PAINTED CITY, THE FARM PLACES ARE REAL CITIES ===================== */
+/* the owner, Session 85: "that pop up of image is stupid, I don't have pictures of countries/states" · "look at every location for the farms so they are real cities so we can make regions" */
+/* 1. the farm places. Every build place with room for a plantation carries the name and the point of a real city (the world plan, tools/world_plan.py; three the plan gives to a city that already stands in the game take the real town next to it: Homestead, Avellino, Al Ain [PROPOSED]). In place: the REGIONS rows (name, lon, lat). The ids never change, so a save, the master plan and the Farm Atlas find them as before. Pedro Juan Caballero stands on its real point (it fell on the Brazilian side of the line). In place (v29 `farmBuild29`): an Atlas place is built in its own country or within 8° (it was 9°: the Petén would be built in Cuba). WAS145: id → [the city, the landscape it was called before v145] */
+const WAS145={mx_sinaloa:["Culiacán","Sierra of Sinaloa"],mx_michoacan:["Morelia","Tierra Caliente"],fl_glades:["Homestead","Florida Everglades"],cu_country:["Pinar del Río","Cuban countryside"],
+	dr_hills:["Santiago de los Caballeros","Cordillera Central"],jm_blue:["Kingston","Blue Mountains"],co_cloud:["Pereira","Cloud forest of Risaralda"],br_manaus:["Manaus","Amazon outskirts, Manaus"],
+	pe_andes:["Cusco","Andean highlands, Cusco"],bo_chapare:["Cochabamba","Chapare"],it_calabria:["Reggio Calabria","Aspromonte & Gioia Tauro"],it_liguria:["Genoa","Ligurian valleys"],
+	it_amiata:["Florence","Monte Amiata"],it_abruzzo:["Pescara","Abruzzo hills"],it_apulia:["Bari","Gargano & the Apulian coast"],it_campania:["Avellino","Irpinia hills"],
+	my_cameron:["Ipoh","Cameron Highlands"],ph_luzon:["Manila","Luzon lowlands"],ph_mindanao:["Davao","Mindanao"],mm_shan:["Taunggyi","Shan State (Golden Triangle)"],
+	ae_dubai:["Al Ain","Dubai bio-domes"],gw_bissau:["Bissau","Bissagos coast"],au_qld:["Cairns","Queensland rainforest"],pg_high:["Mount Hagen","PNG highlands"]};
+/* a building bought before v145 carries the landscape's name in its own name: it takes the city's */
+function names145(g){let n=0;try{((g&&g.own)||[]).forEach(o=>{const W=o&&WAS145[o.dist];if(W&&typeof o.name==="string"&&o.name.includes(W[1])){o.name=o.name.split(W[1]).join(W[0]);n++;}});}catch(e){console.warn("v145 names",e);}return n;}
+{const _up=upgrade;upgrade=function(){const g=_up.apply(this,arguments);names145(g);return g;};}
+try{if(G)names145(G);}catch(e){}
+/* 2. the painting message. A painting that does not load is told only where it is missed: on the painted city itself, with that city's own file — never on the world, a continent, a country or a state (they are drawn, not painted). In place: `buildMap`'s error handler calls noMap145 */
+const NOMAP145={};
+function lvl145(){const l=typeof G!=="undefined"&&G&&G.ui&&G.ui.level;return l==="city"?"Los Angeles":l==="sd"?pcCur120():"";}
+function file145(city){return city==="Los Angeles"?MAP_LA_IMG:(PC120[city]||{}).img||"";}
+function show145(){const n=$("#nomap");if(!n)return;const c=lvl145();if(!c||!NOMAP145[c]){n.style.display="none";return;}
+	n.style.display="block";n.innerHTML="🗺️ The painted map of "+esc(c)+" was not found.<br><br>Keep the <b>images</b> folder from the zip next to <b>GOLDEN_GLOBE.html</b> (the painting is <b>"+esc(file145(c))+"</b>) and reload.";}
+function noMap145(city){NOMAP145[city]=1;try{show145();}catch(e){}}
+{const _sl=setLevel;setLevel=function(){const r=_sl.apply(this,arguments);try{show145();}catch(e){}return r;};}
+{const _dl=drawLevel;drawLevel=function(){const r=_dl.apply(this,arguments);try{show145();}catch(e){}return r;};}
+{const _sg=sdGeometry55;sdGeometry55=function(){const r=_sg.apply(this,arguments);try{const im=$("#map2 image"),c=pcCur120();
+	if(im){im.addEventListener("error",()=>noMap145(c));im.addEventListener("load",()=>{if(NOMAP145[c]){delete NOMAP145[c];show145();}});}show145();}catch(e){console.warn("v145 painting",e);}return r;};}
+try{show145();}catch(e){}
+/* ===================== end v145 ===================== */
 
 boot();</script>
 <style id="lc-universal-theme">

@@ -2,6 +2,10 @@
 
 Everything that stood in `HANDOVER.md` before 2026-12-10 (Session 71) and is history: the state of every earlier session, the roads ahead (all built), the owner's lists (built). Moved here verbatim; nothing was deleted. Search it, never read it whole. The full notes of each version are in `docs/SESSION_NOTES.md`.
 
+## Earlier state (Session 76 — v136; moved here in Session 85)
+
+**The game (Session 76, v136; in `main`):** **1,000 more people in the California city hubs** — San Diego 240, San Jose 200, San Francisco 200, Santa Ana 130, San Bernardino 120, Fresno 110: 673 with a normal job (each of the 55 newest jobs once a hub), 198 for The Well (every seat in every hub), 129 experts (one professional of each kind a hub, 30 specialists, 39 lawyers). The second row of `BATCH135`; nothing stored. The old-game comparison: 0 of 19,164 changed. Test `v136.js` (25 checks). **The people plan of `docs/PEOPLE.md` › 9 is done.** Details: the session note "Session 76"; code map v136.
+
 ## Earlier state (Session 77 — v137; moved here in Session 79)
 
 **The game (Session 77, v137; on the work branch, not in `main`):** **a first deal is one delivery of 1 to 10 kg** (the owner's number; it was a 1 kg "taste") — the Deal Book's sheet and ask, and a first lot by telegram with − and + on the card (one kilo on trust). **Every buy shows its split** (the deal sheet, the telegram card, the ask): you pay · the street pays · the crews keep 45 % · ranks and renta · **left for La Cattedrale**. Fentanyl's kilo is the price list's pills (a crew ate 12 kg a month). A polite no at Adri's brings Vic back after 21 days; Street Talk has six voices and a month between two; an opportunity is announced once a hired hand stands in Bone 17; street money never stays below zero while clean money covers it. **The playtester** (`tools/tests/pace.js`, a scripted player that measures the pace) stays and plays further. Test `v137.js` (40 checks, both heights). Details: the session note "Session 77"; code map v137.
