@@ -17,10 +17,10 @@ r=await p.evaluate(()=>{const P=PC120["New York City"],by={};P.zones.forEach(z=>
 	const nm=f=>{const O=OUT121.find(o=>o.oid===f);return O?O.n:(FAC[f]||{n:f}).n;},top=Object.fromEntries(Object.entries(by).map(([b,L])=>{const c={};L.forEach(w=>w.forEach(f=>c[nm(f)]=(c[nm(f)]||0)+1));return [b,Object.keys(c).sort((x,y)=>c[y]-c[x])];}));
 	const homeIn=(f,b)=>(homes121(f,"New York City")||[]).some(h=>SD_BY55.get(h).boro===b);
 	return {top,ok:Object.entries(by).every(([b,L])=>L.every(w=>w.length===3&&homeIn(w[0],b))),si:by["Staten Island"].filter(w=>nm(w[0])==="New Springville Boys").length,bath:by["Staten Island"].concat(by["The Bronx"],by["Queens"],by["Manhattan"]).filter(w=>w.some(f=>nm(f)==="Bath Avenue Crew")).length,
-		trin:by["Brooklyn"].concat(by["Staten Island"],by["Queens"]).filter(w=>w.some(f=>nm(f)==="Trinitarios")).length,orgs:orgs34().size,trees:Object.keys(trees118b().o).length,tail:[...orgs34().keys()].slice(-2).join()};});
+		trin:by["Brooklyn"].concat(by["Staten Island"],by["Queens"]).filter(w=>w.some(f=>nm(f)==="Trinitarios")).length,orgs:orgs34().size,trees:Object.keys(trees118b().o).length,tail:[...orgs34().keys()].filter(k=>!/^x147_/.test(k)/* v147: the farm towns' outfits come after them */).slice(-2).join()};});
 T(r.ok,"every district's first name has a home in its own borough");T(r.si===4,"the New Springville Boys come first in their four Staten Island districts ("+r.si+")");
 T(r.bath===0,"the Bath Avenue Crew is named in Brooklyn only");T(r.trin===0,"the Trinitarios are named in Manhattan and the Bronx only");
-T(r.orgs===122&&r.trees===122&&r.tail==="x121_springville,x121_spades","122 organisations and trees; the two new outfits stand last ("+r.tail+")");
+T(r.orgs===266&&r.trees===266&&r.tail==="x121_springville,x121_spades","266 organisations and trees; the two outfits of v128 stand last before the farm towns' (v147) ("+r.tail+")");
 console.log("    "+Object.entries(r.top).map(([b,L])=>b+": "+L.slice(0,4).join(", ")).join("\n    "));
 
 console.log("an estate bought before its city was painted keeps a place");

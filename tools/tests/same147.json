@@ -1,0 +1,5 @@
+{
+"about": "v147: the 144 outfits of the farm towns (ids x147_…) and their people. same25.js counts a key that matches `key` as a person of this version; `val` never matches (the people are told by their tree's id).",
+"key": "^tree\\|x147_|^registry\\|tree\\|t118b:x147_|^t118b:x147_",
+"val": "(?!)"
+}

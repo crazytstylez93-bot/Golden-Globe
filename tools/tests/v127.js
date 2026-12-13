@@ -14,7 +14,7 @@ const CITIES=[["Miami",14,"mia_downtown","oc_miami","Florida","miami"],["Detroit
 console.log("the hub table is untouched");
 r=await p.evaluate(()=>({len:HUBS.length,pc:Object.keys(PC120),zones:pcZones120().length,orgs:orgs34().size,trees:Object.keys(trees118b().o).length,out:OUT121.length}));
 T(r.len===21,"HUBS still has its 21 rows");T(r.pc.length===8&&r.pc.slice(-3).join()==="Miami,Detroit,New York City","eight painted cities: "+r.pc.join(", "));
-T(r.zones===144,"144 painted districts in all ("+r.zones+")");T(r.orgs===122&&r.trees===122,"122 organisations and 122 trees — v127's 120 and v128's two ("+r.orgs+", "+r.trees+")");
+T(r.zones===144,"144 painted districts in all ("+r.zones+")");T(r.orgs===266&&r.trees===266,"266 organisations and 266 trees — v127's 120, v128's two and the 144 of the farm towns (v147) ("+r.orgs+", "+r.trees+")");
 
 for(const [C,NZ,first,pl,ST,img] of CITIES){
 	console.log(C+" is painted");

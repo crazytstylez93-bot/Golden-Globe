@@ -39,7 +39,7 @@ r=await p.evaluate(()=>{const o={bad:[],out:[],dup:[],gm:[],n:0};const R=reg118(
 			if(seen.has(x.n))o.dup.push(x.n);seen.set(x.n,1);if(x.g&&gender53(x.n)!==x.g)o.gm.push(x.n+" "+x.g);}
 		else if(all.has(sur)&&!inZ&&!(x.src==="off"&&/^p90_y_/.test(id))&&!["crew","pool","nc"].includes(x.src))o.out.push(x.src+" "+x.n+" @"+x.city);});
 	const K=[...cities90().keys()],F=fillOrder126();o.last=K.slice(-29).every(c=>Z146.has(c))&&F.slice(-29).every(x=>Z146.has(x[0])&&x[2]&&x[3]);
-	const SC=synCities118b();o.syn=Object.keys(SC).filter(k=>SC[k].some(c=>Z146.has(c)));o.tree=R.rows.filter(x=>(x.src==="tree"||x.src==="kin")&&Z146.has(x.city)).length;
+	const SC=synCities118b();o.syn=Object.keys(SC).filter(k=>SC[k].some(c=>Z146.has(c)));o.tree=R.rows.filter(x=>(x.src==="tree"||x.src==="kin")&&Z146.has(x.city)&&!/^x147_/.test(x.org||"")/* v147: the town's own outfits are new organisations */).length;
 	const L=seatList90.call?W2.bribes.filter(x=>/^p90_y_/.test(x.id)):[];o.y=[...new Set(L.map(x=>x.scope))].length;return o;});
 T(r.n>2000&&!r.bad.length,r.n+" people the seed makes in the late cities: each carries a surname of the city's own sixteen or of its country's page ("+r.bad.slice(0,5).join(" ; ")+")");
 T(!r.out.length&&!r.twice.length,"nobody anywhere else carries one of those surnames, and no surname stands in two cities ("+r.out.slice(0,5).concat(r.twice.slice(0,5)).join(" ; ")+")");

@@ -24112,7 +24112,7 @@ function room78(){const rm=$("#v-under .rm74");if(!rm)return;const box=rm.queryS
 {const reg=k=>{const _b=()=>roomBind74(k);extPage26("under",k,()=>roomPage74(k),()=>{_b();try{room78();}catch(e){console.warn("v78",e);}});};Object.keys(ROOM74).forEach(reg);}
 
 /* the Encyclopedia: ALL on a long list opens the first letter (the letter row is the index) */
-{const _az=azPage62;const az78=function(){const U=G.ui.az62=G.ui.az62||{k:"all",l:"",q:""};if(!U.l&&!(U.q||"").trim()){try{const A=az62().filter(x=>U.k==="all"||x.k===U.k);if(A.length>V78.az){const L=A.map(x=>letter62(x.n)).sort();U.l=L[0]||"";}}catch(e){}}return _az.apply(this,arguments);};
+{const _az=azPage62;const az78=function(){const U=G.ui.az62=G.ui.az62||{k:"all",l:"",q:""};if(!U.l&&!(U.q||"").trim()){try{const A=az62().filter(x=>U.k==="all"||x.k===U.k);if(A.length>V78.az){const L=A.map(x=>letter62(x.n)).sort();U.l=L.find(l=>l!=="#")||L[0]||"";/* v147 (in place): a name without a letter ("585") does not make "#" the first page */}}catch(e){}}return _az.apply(this,arguments);};
  azPage62=az78;extPage26("codex","A–Z",az78,azBind62);}
 
 let TP78=0,NOH78=0;
@@ -25592,7 +25592,7 @@ function city82(o,r){let c=(o.cities||[]).map(x=>x[0]);if(o.fac&&FAC[o.fac]&&FAC
 gen36=function(day,want){const V=G.v36,r=rng(G.seed+"|o82|"+(++V.seq)),des=designer82();want=want||null;
 	const side=want?want.side:(des.length&&r()<.4?"sell":"buy");if(side==="sell"&&!des.length)return null;
 	let o=want?org34o(want.org):null;
-	if(!o){const A=[...orgs34().values()].filter(x=>ok82(x,side)),P=A.filter(plug82),B=A.filter(x=>!plug82(x));
+	if(!o){const A=[...orgs34().values()].filter(x=>ok82(x,side)&&!far147(x)/* v147 (in place): no offer from a town we do not stand in */),P=A.filter(plug82),B=A.filter(x=>!plug82(x));
 		if(P.length&&r()<.3)o=pick(r,P);
 		else if(B.length){/* the small ones knock first: a low tier and a place we can reach weigh more */const W=B.map(x=>(6-Math.min(5,x.tier||1))*((x.cities||[]).some(c=>c[0]==="Los Angeles"||stateOpen((HUBS.find(h=>h.city===c[0])||{}).state||""))||(x.fac&&laDist34(x.fac).length)?3:1)),tot=W.reduce((s,w)=>s+w,0);let t=r()*tot,i=0;while(i<B.length-1&&(t-=W[i])>0)i++;o=B[i];}
 		else o=P.length?pick(r,P):null;}
@@ -28212,7 +28212,7 @@ function cityPop90(n){const C=city90(n);if(!C)return;const q=C.q,op=open90(n),U=
 		<div class="cl90"><p class="ck90">${esc(kd)} · ${esc(C.ctry===USA23?(C.prov||"")+", United States":C.ctry||"")}</p>
 			${row("🔓","Status",op?"open":"locked",op?"ok":"bad")}${row("🔥","Heat",Math.round(ho)+(cd?" · crackdown":""),ho>=60||cd?"bad":"")}${row("🚓","Patrols",pat+" cars a night",cd?"bad":"")}
 			${row("💼","Officials on the payroll",paid.length+" / "+seats.length)}${row("🏠","Our buildings",own.length)}${row("🏗️","Projects",prj)}${row("🏘️","Estates for sale",est)}
-			${q?row("🏴","The streets",esc(q.g)):""}${q&&FAC[q.syn]?row("🎴","The cartel behind them",esc(FAC[q.syn].n)+" · relation "+relOf(q.syn)):""}</div>
+			${q?row("🏴","The streets",esc(q.g)):""}${cart147(n,q,row)/* v147 (in place): every cartel that fits the town, and the town's own outfits */}</div>
 		<div class="cm90">${q?`<h4>🏴 Conquest ${steps.filter(s=>s[2]).length}/5 ${ii("The five steps that take a city: first contact, a plug, a house of our own, the payroll, a name. Every conquest city has a place to build since v90. [PROPOSED]")}</h4><div class="cs90">${steps.map(s=>`<div class="${s[2]?"ok":""}"><span>${s[0]}</span><b>${esc(s[1])}</b><i>${s[2]?"✔ done":esc(s[3])}</i></div>`).join("")}</div>`:""}
 			${op?"":`<h4>🔒 What it takes</h4><ul class="gp90">${gp.map(([t,o])=>`<li class="${o?"ok":"no"}">${o?"✔":"✘"} ${esc(t)}</li>`).join("")}</ul>`}
 			${C.kind==="district"?`<h4>🗺️ The districts</h4><div class="dl90">${U.map(id=>{const p=place90(id);return `<span>${esc(p?p.n:id)} <i>🔥${Math.round(G.heat[id]||0)}</i></span>`;}).join("")}</div>`:""}</div></div>`;
@@ -34757,15 +34757,17 @@ const XP118B={lat:{m:["Alejandro","Arturo","Beto","Carlos","Eduardo","Efraín","
 	asn:{m:["Tuan","Minh","Hung","Vinh","Kevin","Danny","Jimmy","Tony","Sophal","Visal","Johnny","Eddie","Bao","Long","Sam"],l:["Nguyen","Tran","Le","Pham","Huynh","Phan","Vu","Dang","Bui","Do","Chea","Sok","Kim","Park","Lee","Wong","Chan","Lam","Ly","Vang"]}};
 const PL118B={};
 function pool118b(k){if(PL118B[k])return PL118B[k];const u=a=>[...new Set(a)];let P;
+	if(k[1]===":"){/* v147 (in place): the book of a late city (v146) — its sixteen surnames, its language's first names */const Z=Z146.get(k.slice(2));let F=FN146[Z.lg];if(!F)try{F=LATE129[Z.lg]||LATE129.en;}catch(e){}return PL118B[k]={m:F.m,f:F.f,l:Z.l};}
+	if(NPZ147[k])return PL118B[k]=NPZ147[k];/* v147 (in place): a book of its own */
 	switch(k){case "lat":{const a=NAMEPOOL.lat,e=NM91.es,x=XP118B.lat;P={m:u(a.f.concat(e[0],x.m)),f:e[1],l:u(a.l.concat(e[2],x.l))};break;}
 		case "blk":{const a=NAMEPOOL.blk,x=XP118B.blk;P={m:u(a.f.concat(x.m)),f:BWF118,l:u(a.l.concat(x.l))};break;}case "asn":{const a=NAMEPOOL.asn,x=XP118B.asn;P={m:u(a.f.concat(x.m)),f:AWF118,l:u(a.l.concat(x.l))};break;}
 		case "arm":{const a=NAMEPOOL.arm;P={m:a.f,f:NP118B.arm.f,l:a.l};break;}case "wht":{const e=NM91.en,b=NAMEPOOL.bik,x=XP118B.wht;P={m:u(e[0].concat(b.f,x.m)),f:e[1],l:u(e[2].concat(b.l,x.l))};break;}
 		case "ba":case "sr":case "ng":case "ht":case "chd":case "ir":P=NP118B[k];break;case "alb":P=NP118B.ba;break;case "cu":P=pool118b("lat");break;
-		default:{const L={mx:"es",pt:"pt",it:"it",ru:"ru",jp:"ja",cn:"zh",ita:"it",rus:"ru",chn:"zh"}[k]||"en",N=NM91[L]||NM91.en;P={m:N[0],f:N[1],l:N[2]};}}
+		default:{const L={mx:"es",pt:"pt",it:"it",ru:"ru",jp:"ja",cn:"zh",ita:"it",rus:"ru",chn:"zh",col:"es"/* v147 */}[k]||"en",N=NM91[L]||NM91.en;P={m:N[0],f:N[1],l:N[2]};}}
 	return PL118B[k]=P;}
 /* a unique name: first, a street name when the world uses one, last; then a middle initial */
 /* a woman's nickname: "El Chino" → "La China", "El Pelón" → "La Pelona" */
-function fem118b(k){if(!/^El /.test(k||""))return k;return "La "+k.slice(3).replace(/ón$/,"ona").replace(/or$/,"ora").replace(/o$/,"a");}
+function fem118b(k){if(/^(il|lo) /.test(k||""))return "la "+k.replace(/^(il|lo) /,"").replace(/iere$/,"iera").replace(/o$/,"a");if(/^Abu /.test(k||""))return "Umm "+k.slice(4);/* v147 (in place): the Italian and the Arabic street names of a woman */if(!/^El /.test(k||""))return k;return "La "+k.slice(3).replace(/ón$/,"ona").replace(/or$/,"ora").replace(/o$/,"a");}
 function un118b(r,k,g,used,nick){const P=pool118b(k),NK=nick?NK118B[nick.k]:null;
 	for(let t=0;t<24;t++){const f=pick(r,g==="f"?P.f:P.m),l=pick(r,P.l),kk0=NK&&r()<nick.p?pick(r,NK):"",kk=g==="f"?fem118b(kk0):kk0,n=kk?f+" “"+kk+"” "+l:f+" "+l;if(!used.has(n)){used.add(n);return n;}}
 	const f=pick(r,g==="f"?P.f:P.m),l=pick(r,P.l),I="ABCDEFGHJKLMNPRSTW";for(let t=0;t<90;t++){const n=f+" "+I[Math.floor(r()*18)]+(t>45?I[Math.floor(r()*18)]:"")+". "+l;if(!used.has(n)){used.add(n);return n;}}
@@ -34773,13 +34775,18 @@ function un118b(r,k,g,used,nick){const P=pool118b(k),NK=nick?NK118B[nick.k]:null
 const EK118B={lat:"latino",blk:"black",asn:"asian",wht:"white",arm:"white",/* v127: new keys for the new outfits */ita:"ital",rus:"slav",chn:"asian",alb:"white",ht:"black",chd:"latino",ir:"white",cu:"latino"};
 /* v127: which street names a new outfit's people carry (the older keys keep theirs) */
 const NKX127={ita:"ita",rus:"rus",chn:"asn",alb:"alb",ht:"ht",chd:"chd",ir:"ir",cu:"cu"};
+/* v147 (in place, Session 87): the street names of the farm towns' own outfits by the town's language, and the face that goes with them [PROPOSED] */
+const ZNK147={es:"zes",it:"zit",pt:"zbr",gw:"zgw",jm:"zjm",us:"wht",au:"zau",pg:"zpg",tl:"ztl",ms:"zms",my:"zmy",ar:"zar",sq:"alb"},ZE147={es:"latino",it:"ital",pt:"latino",gw:"black",jm:"black",us:"white",au:"white",pg:"black",tl:"asian",ms:"asian",my:"asian",sq:"white"};
+Object.assign(NK118B,{zes:"El Gallo|El Tigre|El Chato|El Toro|El Flaco|El Güero|El Compa|El Diablo|El Zurdo|El Pelón|El Brujo|El Chino|El Gordo|El Cuervo|El Lobo|El Chacal|El Payaso|El Fantasma|La Sombra|El Primo|El Tuerto|El Mudo|El Ruso|El Changuito|El Pollo|El Cholo|El Borrego|El Canelo|El Chueco|El Pirata|El Coyote|El Alacrán|El Panadero|El Licenciado|El Ingeniero|El Viejo|El Tío|El Moreno|El Barbas|El Cejas|El Chaparro|El Greñas|El Sapo|El Músico|El Carnicero".split("|"),zit:"il Lupo|il Biondo|il Rosso|lo Zoppo|il Gatto|il Corto|il Nano|il Vecchio|il Pazzo|il Tedesco|il Turco|il Moro|il Riccio|il Secco|il Muto|il Guercio|il Macellaio|lo Zio|il Bello|il Nero|il Santo|lo Sfregiato|il Piccolo|il Lungo|il Marinaio|il Capraro|il Ragioniere|il Geometra|la Tigre|Faccia d'Angelo|Mano di Pietra|Occhi di Ghiaccio|Sandokan|Centolire|Mezzanotte|Tempesta".split("|"),zbr:"Baixinho|Gordo|Magrão|Careca|Alemão|Cabeção|Paulista|Coroa|Pezão|Tio|Gringo|Sombra|Piloto|Mano|Bigode|Dentinho|Russo|Japa|Formiga|Pitbull|Marreta|Bala|Fumaça|Jacaré|Tubarão|Gato|Índio|Mineiro|Cearense|Barqueiro".split("|"),zgw:"Baixinho|Gordo|Careca|Coroa|Tio|Sombra|Piloto|Bigode|Formiga|Marreta|Bala|Fumaça|Jacaré|Tubarão|Gato|Coronel|Capitão|Almirante|Doutor|Patrão|Comandante|Pescador".split("|"),zjm:"Bigga|Blacka|Shotta|Natty|Fowl|Rooster|Ninja|Bussa|Pepsi|Chubby|Dread|Killa|Fyah|Stamma|Teacha|Prento|Juvi|Bogle|Gully|Yardie|Tuffy|Sky|Kirky|Ras|Country|Mackerel|Bully|Screechie|Likkle Man|Don Man".split("|"),zau:"Bluey|Macca|Dazza|Shorty|Tiny|Gonzo|Sparra|Stretch|Bear|Donk|Animal|Snake|Knuckles|Grub|Wombat|Dingo|Croc|Tank|Spanner|Rusty|Nugget|Bull|Wingnut|Diesel|Sarge|Mongrel|Jacko|Thommo|Robbo|Davo|Gazza|Wazza".split("|"),zpg:"Pukpuk|Muruk|Tarangau|Kumul|Blakbokis|Rokrok|Bikman|Rambo|Bush Knife|Sixpack|Kapul|Kokomo|Snek|Tumbuna|Lapun|Liklik|Longpela|Strongpela|Paia|Mauswara|Wantok|Kiap".split("|"),ztl:"Boy|Jun|Totoy|Tisoy|Kulot|Pogi|Bulldog|Tata|Bunso|Tikboy|Bungal|Payat|Taba|Kalbo|Pango|Singkit|Bossing|Kuya|Dodong|Bayawak|Agila|Tigre|Kidlat|Bato|Buwaya|Pusa|Daga|Bakal|Balisong|Kamao|Demonyo|Hapon|Bisaya".split("|"),zms:"Botak|Fei Lo|Tai Lo|Sai Lo|Ah Beng|Ah Long|Lo Fu|Ma Lau|Hak Zai|Ngau Zai|Sei Ngan|Gou Lo|Ai Zai|Panjang|Kecik|Hitam|Gemuk|Kepala|Lung Zai|Se Zai|Siu Lung|Taugeh|Kopi|Ah Pek|Towkay".split("|"),zmy:"Bo Gyi|Ko Gyi|Ko Lay|Kyar|Mway|Sin|Linn Yone|Nga Pu|Phoe Wa|Shwe|Sein|Ngwe|Mee|Thway|Kyauk|Than|Moe|Khun|Sao|Lao Da|Lao San|Xiao Hu".split("|"),zar:"Abu Saif|Abu Layth|Abu Fahd|Abu Hadi|Abu Nimr|Abu Saqr|Abu Rashid|Abu Sultan|al-Tawil|al-Saqr|al-Dhib|al-Sayyad|al-Hakim|al-Ustaz|al-Hajj|al-Shayib|al-Najjar|al-Haddad|al-Bahri|al-Jabali|al-Badawi|al-Baluchi|al-Omani|al-Kabir|al-Saghir".split("|"),zma:"Dib|Chrif|Lmaalem|Rifi|Tanjawi|Tetouani|Jebli|Bahri|Tawil|Sghir|Lkbir|Zerwal|Lasfar|Haj|Fqih|Lmoudir|Moul Lbhar|Ould Lhaj".split("|"),zng:"Airlord|Eagle|Ostrich|Dove|Ibaka|Falcon|Hawk|Bishop|Oga|Baba|Chairman|Don|Capone|Scorpion|Smallie|Biggie".split("|")});Object.assign(NKX127,{col:"zes",mar:"zma"});Object.assign(EK118B,{col:"latino"});
+const NPZ147={mar:{m:"Youssef Rachid Karim Mourad Abdelilah Hicham Said Nabil Samir Driss Mustapha Redouane Jamal Anouar Soufiane Brahim".split(" "),f:"Khadija Naima Samira Latifa Zineb Malika Hafida Souad".split(" "),l:"Bennani|Tazi|Chaoui|El Amrani|Ouazzani|Benali|El Khattabi|Haddou|Akhrif|Bakkali|El Ouariachi|Aberkane|Azzouzi|Boutahar|Ziani|El Idrissi|Temsamani|Bouzid|Ahardane|El Mesbahi".split("|")}};
 /* one new person for a seat: P {n, g, e, age, sc, city, dist, ctry} */
 function newP118b(B,rk,r,used,city,dist){const key=lad118b(B)[rk][0],A=AGE118B[key]||[22,50],fem=B.kind==="biker"||B.kind==="broker"?0:(FEM118B[key]||0),g=r()<fem?"f":"m";
-	let k=B.nk,nick=null;if(B.kind==="gang"){if(k==="mix"){const u=r();k=u<.45?"lat":u<.8?"blk":"wht";}nick={k:k==="arm"?"arm":k==="asn"?"asn":k==="lat"?"lat":k==="blk"?"blk":NKX127[k]||"wht",p:.85};}
+	let k=B.nk,nick=null,O7=null;if(B.kind==="gang"){if(k==="mix"){const u=r();k=u<.45?"lat":u<.8?"blk":"wht";}nick={k:k==="arm"?"arm":k==="asn"?"asn":k==="lat"?"lat":k==="blk"?"blk":NKX127[k]||"wht",p:.85};
+		O7=FAC[B.id]&&FAC[B.id].o147||null;if(O7)nick={k:O7.nq||(k[1]===":"?ZNK147[Z146.get(k.slice(2)).lg]||"wht":nick.k),p:1};/* v147 (in place): a farm town's outfit — every member carries a street name, so no name can equal a townsman's (golden rule 25) */}
 	else if(B.kind==="biker"){const u=r();k=B.nk==="latmix"&&u<.4?"lat":"wht";nick={k:"wht",p:.9};}
 	else if(B.kind==="broker"){k="lat";nick={k:"lat",p:.8};}
 	else{k=B.cul;nick=B.cul==="mx"?{k:"mx",p:.5}:null;}
-	const n=un118b(r,k,g,used,nick);return {n,g,e:EK118B[k]||"",age:A[0]+Math.floor(r()*(A[1]-A[0]+1)),sc:r(),city:city||B.city,dist:dist||"",ctry:B.kind==="syn"?CTRY118B[B.cul]:(city90(city||B.city)||{}).ctry||USA23};}
+	const n=un118b(r,k,g,used,nick);if(O7)try{LG129.set(n,g);}catch(e){}return {n,g,e:EK118B[k]||(O7&&O7.e)||(k[1]===":"?ZE147[Z146.get(k.slice(2)).lg]||"":""),age:A[0]+Math.floor(r()*(A[1]-A[0]+1)),sc:r(),city:city||B.city,dist:dist||"",ctry:B.kind==="syn"?CTRY118B[B.cul]:(city90(city||B.city)||{}).ctry||USA23};}
 /* ---------- the trees: built once per seed, in a fixed order (names never change between sessions) ---------- */
 let T118B=null,VER118B=0;
 function synCities118b(){const M={};try{cities90().forEach((C,c)=>{if(C.q&&C.q.syn&&!Z146.has(c)/* v146 (in place): an organisation that exists never gains a city (golden rule 25) */)(M[C.q.syn]=M[C.q.syn]||[]).push(c);});}catch(e){}return M;}
@@ -35738,7 +35745,154 @@ const OUT121=[
 	{id:"x121_westies",city:"New York City",n:"The Westies",t:3,ban:"",em:"☘️",c:"#2e7d4f",home:["nyc_midtown"],nk:"ir",x:"The Irish mob of Hell's Kitchen: never more than twenty men, and the West Side docks and the Families both learned to step around them."},
 	/* v128: Staten Island and the Bronx get names of their own (appended at the END: golden rule 25) */
 	{id:"x121_springville",city:"New York City",n:"New Springville Boys",t:3,ban:"",em:"🎳",c:"#4a5d3a",home:["nyc_newspring","nyc_newdorp","nyc_greatkills","nyc_tottenville"],nk:"ita",x:"Staten Island sons of made men who began with safes and bank night-deposit boxes; the island's bridges are long, and they have never needed to cross one for work."},
-	{id:"x121_spades",city:"New York City",n:"Black Spades",t:3,ban:"",em:"🧥",c:"#3a3a44",home:["nyc_hunts","nyc_throgs"],nk:"blk",x:"The oldest name of the Bronx's housing projects: denim jackets in the seventies, and the grandsons of those jackets on the same benches now."}];
+	{id:"x121_spades",city:"New York City",n:"Black Spades",t:3,ban:"",em:"🧥",c:"#3a3a44",home:["nyc_hunts","nyc_throgs"],nk:"blk",x:"The oldest name of the Bronx's housing projects: denim jackets in the seventies, and the grandsons of those jackets on the same benches now."},
+	/* v147 (Session 87): the farm towns' own outfits — real names of each town, at most ten a town, no home district yet (the maps come first);
+	   nk "z" = the town's own book of names (v146), pat = the cartel it answers to, b = a crew named after a real place because no documented name was found.
+	   Appended at the END: golden rule 25 */
+	{id:"x147_chapitos",city:"Culiacán",n:"Los Chapitos",t:5,ban:"",em:"🐓",c:"#7a2e2e",home:[],nk:"z",v:147,pat:"sinaloa",x:"The sons' half of the Sinaloa Cartel: the city centre, the fentanyl presses and the young gunmen who answer the phone at any hour."},
+	{id:"x147_mayiza",city:"Culiacán",n:"La Mayiza",t:5,ban:"",em:"🎩",c:"#2e4a7a",home:[],nk:"z",v:147,pat:"sinaloa",x:"The old man's half: ranchers, pilots and the south of the city — fewer songs about them, more land in their name."},
+	{id:"x147_antrax",city:"Culiacán",n:"Los Ántrax",t:4,ban:"",em:"☠️",c:"#3b6b4a",home:[],nk:"z",v:147,pat:"sinaloa",x:"The armed wing that made Culiacán's nights famous: black trucks, gold rifles and funerals with a brass band."},
+	{id:"x147_ninis",city:"Culiacán",n:"Los Ninis",t:4,ban:"",em:"🔫",c:"#6b5a2e",home:[],nk:"z",v:147,pat:"sinaloa",x:"Boys who neither study nor work — the Chapitos' street gunmen, fast, loud and buried young."},
+	{id:"x147_damaso",city:"Culiacán",n:"Los Dámaso",t:3,ban:"",em:"⚖️",c:"#5a3b6b",home:[],nk:"z",v:147,x:"What is left of the licenciado's faction: lost the war of 2017 and kept a few quarters and long memories."},
+	{id:"x147_mazatlecos",city:"Culiacán",n:"Los Mazatlecos",t:3,ban:"",em:"🌊",c:"#2e6b6b",home:[],nk:"z",v:147,pat:"blo",x:"The Beltrán Leyva's gunmen from the coast, holding the road north of the city against everyone."},
+	{id:"x147_nfm",city:"Morelia",n:"La Nueva Familia Michoacana",t:5,ban:"",em:"✝️",c:"#7a4a2e",home:[],nk:"z",v:147,x:"Preachers with rifles: the Tierra Caliente's own cartel, taxing limes, avocados and anyone who drives a truck."},
+	{id:"x147_templarios",city:"Morelia",n:"Los Caballeros Templarios",t:4,ban:"",em:"🛡️",c:"#4a4a55",home:[],nk:"z",v:147,x:"The Knights Templar: a code of honour printed in a booklet, and the iron mines to pay for it."},
+	{id:"x147_viagras",city:"Morelia",n:"Los Viagras",t:4,ban:"",em:"💊",c:"#6b2e4a",home:[],nk:"z",v:147,x:"Seven brothers who began as self-defence men and kept the checkpoints when the war was over."},
+	{id:"x147_cunidos",city:"Morelia",n:"Cárteles Unidos",t:4,ban:"",em:"🤝",c:"#3a5d3a",home:[],nk:"z",v:147,pat:"sinaloa",x:"Every local name against Jalisco under one flag — an alliance that holds exactly as long as the shooting does."},
+	{id:"x147_troya",city:"Morelia",n:"Los Blancos de Troya",t:3,ban:"",em:"🐎",c:"#55402e",home:[],nk:"z",v:147,x:"Apatzingán's own: white trucks, drone bombs and a grudge against every outsider."},
+	{id:"x147_correa",city:"Morelia",n:"Los Correa",t:3,ban:"",em:"🌲",c:"#2e3f5a",home:[],nk:"z",v:147,pat:"cjng",x:"The loggers' clan of the eastern hills — timber, then guns for Jalisco, on the road to the capital."},
+	{id:"x147_cida",city:"Acapulco",n:"Cártel Independiente de Acapulco",t:5,ban:"",em:"⚓",c:"#7a2e2e",home:[],nk:"z",v:147,x:"Born when the Beltrán Leyva broke: the port's own cartel, living off every taxi, bar and beach chair."},
+	{id:"x147_rusos",city:"Acapulco",n:"Los Rusos",t:4,ban:"",em:"🪆",c:"#2e4a7a",home:[],nk:"z",v:147,x:"CIDA's rivals for the Costera — no Russians among them, only a name that stuck."},
+	{id:"x147_barredora",city:"Acapulco",n:"La Barredora",t:4,ban:"",em:"🧹",c:"#3b6b4a",home:[],nk:"z",v:147,pat:"blo",x:"\"The sweeper\": Beltrán Leyva orphans who swept the bay's corners clean of everyone else."},
+	{id:"x147_ardillos",city:"Acapulco",n:"Los Ardillos",t:4,ban:"",em:"🐿️",c:"#6b5a2e",home:[],nk:"z",v:147,x:"The squirrels of the mountain: a political family's gunmen, holding the poppy villages above the port."},
+	{id:"x147_tlacos",city:"Acapulco",n:"Los Tlacos",t:3,ban:"",em:"⛏️",c:"#5a3b6b",home:[],nk:"z",v:147,pat:"cjng",x:"The Cártel de la Sierra: gold-mine guards turned bosses of the high road."},
+	{id:"x147_gunidos",city:"Acapulco",n:"Guerreros Unidos",t:3,ban:"",em:"🚌",c:"#2e6b6b",home:[],nk:"z",v:147,pat:"blo",x:"A Beltrán Leyva splinter with heroin in the luggage holds of passenger buses going north."},
+	{id:"x147_zve",city:"Ciudad Victoria",n:"Zetas Vieja Escuela",t:5,ban:"",em:"🎖️",c:"#7a4a2e",home:[],nk:"z",v:147,x:"The old school of the Zetas: deserters' discipline, and the state capital as their last fortress."},
+	{id:"x147_cdn",city:"Ciudad Victoria",n:"Cártel del Noreste",t:4,ban:"",em:"🧭",c:"#4a4a55",home:[],nk:"z",v:147,x:"The Treviño family's Zetas from Nuevo Laredo, pushing south down Highway 85."},
+	{id:"x147_pjmendez",city:"Ciudad Victoria",n:"Columna Armada Pedro J. Méndez",t:4,ban:"",em:"🌵",c:"#6b2e4a",home:[],nk:"z",v:147,pat:"gulf",x:"A column of ranchers in arms from the citrus towns north of the city: they call it self-defence, their neighbours call it the Gulf."},
+	{id:"x147_gbravo",city:"Ciudad Victoria",n:"Grupo Bravo",t:3,ban:"",em:"🐂",c:"#3a5d3a",home:[],nk:"z",v:147,x:"A Vieja Escuela faction that answers to nobody: the prison, the bus station and the taxi ranks."},
+	{id:"x147_escorpiones",city:"Ciudad Victoria",n:"Los Escorpiones",t:3,ban:"",em:"🦂",c:"#55402e",home:[],nk:"z",v:147,pat:"gulf",x:"The Gulf Cartel's old bodyguard from Matamoros, sent wherever the family is losing."},
+	{id:"x147_mendoza",city:"Guatemala City",n:"Los Mendoza",t:5,ban:"",em:"🐄",c:"#2e3f5a",home:[],nk:"z",v:147,pat:"sinaloa",x:"Cattlemen of the Petén and Izabal: ranches as large as counties, each with an airstrip nobody asked a permit for."},
+	{id:"x147_lorenzana",city:"Guatemala City",n:"Los Lorenzana",t:4,ban:"",em:"🍉",c:"#7a2e2e",home:[],nk:"z",v:147,pat:"sinaloa",x:"The melon growers of Zacapa — the patriarch's trucks carried fruit to the border for forty years, and more than fruit."},
+	{id:"x147_huistas",city:"Guatemala City",n:"Los Huistas",t:4,ban:"",em:"⛰️",c:"#2e4a7a",home:[],nk:"z",v:147,pat:"sinaloa",x:"The border clan of Huehuetenango: every mule path into Chiapas, and the mayors along them."},
+	{id:"x147_raperos",city:"Guatemala City",n:"Solo Raperos",t:3,ban:"",em:"🎤",c:"#3b6b4a",home:[],nk:"z",v:147,x:"A clique of the capital's zones: the extortion calls to every bus line begin in their cell block."},
+	{id:"x147_lpc",city:"Guatemala City",n:"Little Psycho Criminal",t:3,ban:"",em:"🌀",c:"#6b5a2e",home:[],nk:"z",v:147,x:"Zone 18's own clique — the neighbourhood pays its \"rent\" on Fridays."},
+	{id:"x147_lsyndicate",city:"Homestead",n:"Latin Syndicate",t:3,ban:"",em:"🔱",c:"#5a3b6b",home:[],nk:"lat",v:147,x:"A Miami-Dade Latino gang of the nineties that never quite died: its last sets sit in the farm towns of the south."},
+	{id:"x147_igangsters",city:"Homestead",n:"Imperial Gangsters",t:3,ban:"",em:"👑",c:"#2e6b6b",home:[],nk:"lat",v:147,x:"A Chicago crown that travelled south: pink and black, and a chapter in the trailer parks off US 1."},
+	{id:"x147_kromesur",city:"Homestead",n:"Krome Avenue Sureños",t:3,ban:"",em:"🚜",c:"#7a4a2e",home:[],nk:"lat",v:147,pat:"gulf",b:1,x:"Sons of the field workers: a blue rag, the packing houses and the long straight road through the nurseries."},
+	{id:"x147_lacoloma",city:"Pinar del Río",n:"Los Lancheros de La Coloma",t:3,ban:"",em:"🚤",c:"#4a4a55",home:[],nk:"z",v:147,pat:"gulf",b:1,x:"Fast-boat men of the south-coast fishing port: people north to Yucatán, parcels back."},
+	{id:"x147_esperanza",city:"Pinar del Río",n:"Los de Puerto Esperanza",t:2,ban:"",em:"🎣",c:"#6b2e4a",home:[],nk:"z",v:147,b:1,x:"A north-coast village where every family has a cousin in Florida and a boat that goes out without nets."},
+	{id:"x147_vegueros",city:"Pinar del Río",n:"Los Vegueros",t:2,ban:"",em:"🍂",c:"#3a5d3a",home:[],nk:"z",v:147,b:1,x:"Tobacco growers of Vuelta Abajo who sell the state its leaf and the black market the cigars."},
+	{id:"x147_amorypaz",city:"Santiago de los Caballeros",n:"Amor y Paz",t:4,ban:"",em:"☮️",c:"#55402e",home:[],nk:"z",v:147,x:"\"Love and peace\": a nation of the barrios that is neither — the largest of the Cibao."},
+	{id:"x147_los42",city:"Santiago de los Caballeros",n:"Los 42",t:4,ban:"",em:"🎱",c:"#2e3f5a",home:[],nk:"z",v:147,x:"A nation born in the capital's alleys with chapters in every Santiago barrio."},
+	{id:"x147_dorados",city:"Santiago de los Caballeros",n:"Los Dorados",t:3,ban:"",em:"🥇",c:"#7a2e2e",home:[],nk:"z",v:147,x:"The golden ones: motorbike couriers for whoever lands a load on the north coast."},
+	{id:"x147_mercenarios",city:"Santiago de los Caballeros",n:"Los Mercenarios",t:3,ban:"",em:"🗡️",c:"#2e4a7a",home:[],nk:"z",v:147,x:"A small nation that hires out — collections, guard work, the occasional lesson."},
+	{id:"x147_metalicos",city:"Santiago de los Caballeros",n:"Los Metálicos",t:3,ban:"",em:"🔩",c:"#3b6b4a",home:[],nk:"z",v:147,x:"A nation of the southern barrios: scrap yards by day, stripped cars by night."},
+	{id:"x147_shower",city:"Kingston",n:"Shower Posse",t:5,ban:"",em:"🚿",c:"#6b5a2e",home:[],nk:"z",v:147,x:"Tivoli Gardens' own: they \"showered\" their enemies with bullets, and the whole of West Kingston votes as the don says."},
+	{id:"x147_spanglers",city:"Kingston",n:"Spanglers Posse",t:4,ban:"",em:"🎺",c:"#5a3b6b",home:[],nk:"z",v:147,x:"Matthews Lane, the other party's garrison: the downtown markets pay them, not the city."},
+	{id:"x147_clansman",city:"Kingston",n:"Clansman",t:4,ban:"",em:"🧣",c:"#2e6b6b",home:[],nk:"z",v:147,x:"Spanish Town's extortion machine: every bus, every stall, every building site."},
+	{id:"x147_oneorder",city:"Kingston",n:"One Order",t:4,ban:"",em:"☝️",c:"#7a4a2e",home:[],nk:"z",v:147,x:"Clansman's blood rivals for the same bus park, on the other party's side of the gully."},
+	{id:"x147_fatherless",city:"Kingston",n:"Fatherless Crew",t:3,ban:"",em:"🕯️",c:"#4a4a55",home:[],nk:"z",v:147,x:"Waterhouse orphans of the gang wars, grown up with nothing to lose."},
+	{id:"x147_cordillera",city:"Pereira",n:"La Cordillera",t:5,ban:"",em:"☕",c:"#6b2e4a",home:[],nk:"z",v:147,pat:"sinaloa",x:"The coffee belt's own office since the Medellín years: every corner sale in Pereira and Dosquebradas, run like a franchise."},
+	{id:"x147_rastrojos",city:"Pereira",n:"Los Rastrojos",t:4,ban:"",em:"🌾",c:"#3a5d3a",home:[],nk:"z",v:147,x:"Heirs of the Norte del Valle cartel — beaten, scattered, and still in the cane towns down the road."},
+	{id:"x147_flacos",city:"Pereira",n:"Los Flacos",t:3,ban:"",em:"🦴",c:"#55402e",home:[],nk:"z",v:147,x:"Cartago's thin men: collectors and hired guns for the valley's old money."},
+	{id:"x147_rebeldes",city:"Pereira",n:"Los Rebeldes",t:3,ban:"",em:"🏴",c:"#2e3f5a",home:[],nk:"z",v:147,x:"A splinter that left La Cordillera with its client list."},
+	{id:"x147_fdn",city:"Manaus",n:"Família do Norte",t:5,ban:"",em:"🛶",c:"#7a2e2e",home:[],nk:"z",v:147,x:"The North's own family: the Solimões route from Peru and Colombia was theirs before São Paulo ever looked at a map."},
+	{id:"x147_cvam",city:"Manaus",n:"Comando Vermelho do Amazonas",t:5,ban:"",em:"🚩",c:"#2e4a7a",home:[],nk:"z",v:147,x:"Rio's red command on the river: it swallowed half the Família and most of the city's prisons."},
+	{id:"x147_cdnam",city:"Manaus",n:"Cartel do Norte",t:3,ban:"",em:"🧊",c:"#3b6b4a",home:[],nk:"z",v:147,x:"A split from the Família that kept the eastern zone and the ice factories at the port."},
+	{id:"x147_rda",city:"Manaus",n:"Revolucionários do Amazonas",t:3,ban:"",em:"✊",c:"#6b5a2e",home:[],nk:"z",v:147,x:"The newest letters on the walls of the north zone — young, armed and answering to nobody yet."},
+	{id:"x147_quispe",city:"Cusco",n:"Clan Quispe Palomino",t:4,ban:"",em:"🌿",c:"#5a3b6b",home:[],nk:"z",v:147,x:"The last column of the Shining Path, long since a family business: they tax every kilo that leaves the valley of the three rivers."},
+	{id:"x147_pichari",city:"Cusco",n:"Los Mochileros de Pichari",t:3,ban:"",em:"🎒",c:"#2e6b6b",home:[],nk:"z",v:147,pat:"sinaloa",b:1,x:"Backpackers of another kind: young men who carry twenty kilos over the passes on foot, in columns of thirty."},
+	{id:"x147_convencion",city:"Cusco",n:"Los Arrieros de La Convención",t:3,ban:"",em:"🫏",c:"#7a4a2e",home:[],nk:"z",v:147,b:1,x:"Mule drivers of the jungle province: coca leaf down, kerosene and acid up."},
+	{id:"x147_limalobo",city:"Cochabamba",n:"Clan Lima Lobo",t:4,ban:"",em:"🐺",c:"#4a4a55",home:[],nk:"z",v:147,pat:"pcc",x:"A lowland family with ranches, small planes and buyers in São Paulo."},
+	{id:"x147_pcu",city:"Cochabamba",n:"Primer Cartel Uruguayo",t:4,ban:"",em:"⚽",c:"#6b2e4a",home:[],nk:"z",v:147,x:"A footballer-fugitive's company: Chapare paste flown out to Paraguay and shipped to Europe in containers."},
+	{id:"x147_chaparenos",city:"Cochabamba",n:"Los Chapareños",t:3,ban:"",em:"🍃",c:"#3a5d3a",home:[],nk:"z",v:147,b:1,x:"Family clans of the coca valley: the leaf is legal, the pits where it is stamped into paste are not."},
+	{id:"x147_rotela",city:"Pedro Juan Caballero",n:"Clan Rotela",t:5,ban:"",em:"🐊",c:"#55402e",home:[],nk:"z",v:147,x:"Paraguay's own: crack for the home market, and the country's prisons as their office."},
+	{id:"x147_pavao",city:"Pedro Juan Caballero",n:"Clan Pavão",t:4,ban:"",em:"🦚",c:"#2e3f5a",home:[],nk:"z",v:147,x:"The peacock's people: a Brazilian baron's frontier firm, run for years from a prison cell with a library."},
+	{id:"x147_insfran",city:"Pedro Juan Caballero",n:"Clan Insfrán",t:4,ban:"",em:"✈️",c:"#7a2e2e",home:[],nk:"z",v:147,x:"Pastors, cattle and aeroplanes: cocaine through the Chaco to the river ports."},
+	{id:"x147_rafaat",city:"Pedro Juan Caballero",n:"Clan Rafaat",t:3,ban:"",em:"👔",c:"#2e4a7a",home:[],nk:"z",v:147,x:"The old \"king of the border\" died in an ambush with an anti-aircraft gun; his family kept the shops and the grudges."},
+	{id:"x147_destefano",city:"Reggio Calabria",n:"Cosca De Stefano",t:5,ban:"",em:"🦅",c:"#3b6b4a",home:[],nk:"z",v:147,pat:"ndr",x:"Archi's first family: the winners of two wars, at home in the city's lodges and offices."},
+	{id:"x147_condello",city:"Reggio Calabria",n:"Cosca Condello",t:5,ban:"",em:"👁️",c:"#6b5a2e",home:[],nk:"z",v:147,pat:"ndr",x:"\"The Supreme\" ran the city from hiding for eighteen years; the family still holds the northern quarters."},
+	{id:"x147_libri",city:"Reggio Calabria",n:"Cosca Libri",t:4,ban:"",em:"📚",c:"#5a3b6b",home:[],nk:"z",v:147,pat:"ndr",x:"Cannavò and the hills behind the city: builders, and every public contract that pours concrete."},
+	{id:"x147_tegano",city:"Reggio Calabria",n:"Cosca Tegano",t:4,ban:"",em:"🏛️",c:"#2e6b6b",home:[],nk:"z",v:147,pat:"ndr",x:"The De Stefanos' in-laws and peacemakers — Archi's quiet half."},
+	{id:"x147_serraino",city:"Reggio Calabria",n:"Cosca Serraino",t:3,ban:"",em:"🌄",c:"#7a4a2e",home:[],nk:"z",v:147,pat:"ndr",x:"The mountain's family: San Sperato, Cardeto, and the timber of the Aspromonte."},
+	{id:"x147_labate",city:"Reggio Calabria",n:"Cosca Labate",t:3,ban:"",em:"🍽️",c:"#4a4a55",home:[],nk:"z",v:147,pat:"ndr",x:"Gebbione and the south of the city — they call them \"Ti Mangiu\": I eat you."},
+	{id:"x147_locgenova",city:"Genoa",n:"Locale di Genova",t:4,ban:"",em:"⚓",c:"#6b2e4a",home:[],nk:"z",v:147,pat:"ndr",x:"The 'Ndrangheta's chamber in the city: a greengrocer was its boss, and the port its reason."},
+	{id:"x147_lavagna",city:"Genoa",n:"Locale di Lavagna",t:3,ban:"",em:"🪨",c:"#3a5d3a",home:[],nk:"z",v:147,pat:"ndr",x:"A Riviera town council dissolved for mafia: refuse contracts, beach concessions and votes."},
+	{id:"x147_gullace",city:"Genoa",n:"Cosca Raso-Gullace-Albanese",t:3,ban:"",em:"🏗️",c:"#55402e",home:[],nk:"z",v:147,pat:"ndr",x:"Cittanova's families in Liguria: earth-moving, quarries and the motorway sites."},
+	{id:"x147_fiandaca",city:"Genoa",n:"Clan Fiandaca",t:3,ban:"",em:"🎰",c:"#2e3f5a",home:[],nk:"z",v:147,pat:"cosa",x:"Cosa Nostra's old outpost from Gela: gaming halls and loans in the alleys behind the port."},
+	{id:"x147_terracciano",city:"Florence",n:"Clan Terracciano",t:4,ban:"",em:"🧵",c:"#7a2e2e",home:[],nk:"z",v:147,pat:"camorra",x:"A Camorra family settled in the textile plain since the seventies: loans, night clubs and rag money."},
+	{id:"x147_zhang",city:"Florence",n:"Clan Zhang",t:4,ban:"",em:"🚚",c:"#2e4a7a",home:[],nk:"chn",v:147,pat:"triads",x:"The boss of the Chinese road hauliers: whoever moves a parcel between the workshops of Prato pays him."},
+	{id:"x147_casalesitos",city:"Florence",n:"Casalesi di Toscana",t:3,ban:"",em:"🧱",c:"#3b6b4a",home:[],nk:"z",v:147,pat:"camorra",x:"The Casalesi's builders in Versilia: cement, sub-contracts and firms that burn when they do not sell."},
+	{id:"x147_ciarelli",city:"Pescara",n:"Clan Ciarelli",t:4,ban:"",em:"🐴",c:"#6b5a2e",home:[],nk:"z",v:147,x:"A family of the Rancitelli estate: horses, loans and the heroin of the \"Ferro di Cavallo\" blocks."},
+	{id:"x147_spinelli",city:"Pescara",n:"Clan Spinelli",t:4,ban:"",em:"💍",c:"#5a3b6b",home:[],nk:"z",v:147,x:"Related by marriage to half the estate: cocaine for the Adriatic's summer."},
+	{id:"x147_dirocco",city:"Pescara",n:"Clan Di Rocco",t:3,ban:"",em:"🏚️",c:"#2e6b6b",home:[],nk:"z",v:147,x:"The third name on the same stairwells — usury, and houses taken in payment."},
+	{id:"x147_strisciuglio",city:"Bari",n:"Clan Strisciuglio",t:5,ban:"",em:"🌙",c:"#7a4a2e",home:[],nk:"z",v:147,x:"\"La Luna\": the largest clan of the city, in every quarter north of the railway."},
+	{id:"x147_capriati",city:"Bari",n:"Clan Capriati",t:5,ban:"",em:"🏰",c:"#4a4a55",home:[],nk:"z",v:147,x:"Lords of Bari Vecchia: the old town's alleys, the port gate and the feast of the saint."},
+	{id:"x147_parisi",city:"Bari",n:"Clan Parisi",t:5,ban:"",em:"🎶",c:"#6b2e4a",home:[],nk:"z",v:147,x:"Japigia's family — the boss is a singer's father, and the quarter sings along."},
+	{id:"x147_mercante",city:"Bari",n:"Clan Mercante-Diomede",t:4,ban:"",em:"⚖️",c:"#3a5d3a",home:[],nk:"z",v:147,x:"Libertà and the courts district: an old alliance against the Capriati."},
+	{id:"x147_dicosola",city:"Bari",n:"Clan Di Cosola",t:3,ban:"",em:"🌳",c:"#55402e",home:[],nk:"z",v:147,x:"Ceglie and Carbonara: the villages swallowed by the city, and the olive land between."},
+	{id:"x147_palermiti",city:"Bari",n:"Clan Palermiti",t:3,ban:"",em:"🛵",c:"#2e3f5a",home:[],nk:"z",v:147,pat:"albanian",x:"The Parisi's cousins in Japigia: scooters, cocaine, and friends across the water in Durrës."},
+	{id:"x147_cava",city:"Avellino",n:"Clan Cava",t:5,ban:"",em:"⛰️",c:"#7a2e2e",home:[],nk:"z",v:147,pat:"camorra",x:"Quindici's first family: thirty years of feud in one mountain village."},
+	{id:"x147_graziano",city:"Avellino",n:"Clan Graziano",t:5,ban:"",em:"🩸",c:"#2e4a7a",home:[],nk:"z",v:147,pat:"camorra",x:"Quindici's other family — the feud once sent even the women out with guns."},
+	{id:"x147_partenio",city:"Avellino",n:"Nuovo Clan Partenio",t:4,ban:"",em:"🔨",c:"#3b6b4a",home:[],nk:"z",v:147,pat:"camorra",x:"The city's own cartel of usury and rigged property auctions."},
+	{id:"x147_genovese",city:"Avellino",n:"Clan Genovese",t:4,ban:"",em:"🌰",c:"#6b5a2e",home:[],nk:"z",v:147,pat:"camorra",x:"The founders of the Partenio clan: the hazelnut trade and every building site of the valley."},
+	{id:"x147_pagnozzi",city:"Avellino",n:"Clan Pagnozzi",t:3,ban:"",em:"🛣️",c:"#5a3b6b",home:[],nk:"z",v:147,pat:"camorra",x:"The Caudina valley, on the road to Benevento — with a branch as far as Rome."},
+	{id:"x147_portanuova",city:"Palermo",n:"Mandamento di Porta Nuova",t:5,ban:"",em:"🚪",c:"#2e6b6b",home:[],nk:"ita",v:147,pat:"cosa",nq:"zit",x:"The old centre: the markets of Ballarò and the Capo, and the protection money of every shutter."},
+	{id:"x147_brancaccio",city:"Palermo",n:"Mandamento di Brancaccio",t:5,ban:"",em:"🏭",c:"#7a4a2e",home:[],nk:"ita",v:147,pat:"cosa",nq:"zit",x:"The industrial east: warehouses, hired killers and a priest they murdered on his birthday."},
+	{id:"x147_pagliarelli",city:"Palermo",n:"Mandamento di Pagliarelli",t:4,ban:"",em:"🏢",c:"#4a4a55",home:[],nk:"ita",v:147,pat:"cosa",nq:"zit",x:"Around the prison of the same name: the families that tried to call the commission back to life."},
+	{id:"x147_sanlorenzo",city:"Palermo",n:"Mandamento di San Lorenzo",t:4,ban:"",em:"🍋",c:"#6b2e4a",home:[],nk:"ita",v:147,pat:"cosa",nq:"zit",x:"The north-west: villas, lemon gardens and the building boom that buried them."},
+	{id:"x147_resuttana",city:"Palermo",n:"Mandamento di Resuttana",t:3,ban:"",em:"🏟️",c:"#3a5d3a",home:[],nk:"ita",v:147,pat:"cosa",nq:"zit",x:"The stadium, the fair and the good shops of Via Libertà."},
+	{id:"x147_noce",city:"Palermo",n:"Mandamento della Noce",t:3,ban:"",em:"🌰",c:"#55402e",home:[],nk:"ita",v:147,pat:"cosa",nq:"zit",x:"A small quarter and the commission's old favourite."},
+	{id:"x147_eiye",city:"Palermo",n:"Eiye di Ballarò",t:3,ban:"",em:"🐦",c:"#2e3f5a",home:[],nk:"ng",v:147,pat:"blackaxe",nq:"zng",e:"black",x:"A Nigerian confraternity in the old market: the families allow it, at a price."},
+	{id:"x147_wahkee",city:"Ipoh",n:"Wah Kee",t:4,ban:"",em:"🀄",c:"#7a2e2e",home:[],nk:"z",v:147,pat:"triads",x:"The oldest society of the tin towns: gambling dens above the coffee shops, and loans by the day."},
+	{id:"x147_siosamong",city:"Ipoh",n:"Sio Sam Ong",t:4,ban:"",em:"👑",c:"#2e4a7a",home:[],nk:"z",v:147,pat:"triads",x:"\"The Three Little Emperors\": a Penang society with the syabu trade of the north."},
+	{id:"x147_angbinhoay",city:"Ipoh",n:"Ang Bin Hoay",t:3,ban:"",em:"🔴",c:"#3b6b4a",home:[],nk:"z",v:147,pat:"triads",x:"The \"red people's society\" — a century old, outlawed for as long."},
+	{id:"x147_sputnik",city:"Manila",n:"Sigue Sigue Sputnik",t:5,ban:"",em:"🛰️",c:"#6b5a2e",home:[],nk:"z",v:147,x:"The largest gang of the national penitentiary: the tattoo is for life, and so is the phone number."},
+	{id:"x147_commando",city:"Manila",n:"Sigue Sigue Commando",t:4,ban:"",em:"🎖️",c:"#5a3b6b",home:[],nk:"z",v:147,x:"Sputnik's rival cell block: shabu sold by phone from inside the walls."},
+	{id:"x147_bahalana",city:"Manila",n:"Bahala Na Gang",t:4,ban:"",em:"🎲",c:"#2e6b6b",home:[],nk:"z",v:147,x:"\"Come what may\": born in Sampaloc in the forties, older than most of the city's police stations."},
+	{id:"x147_bcj",city:"Manila",n:"Batang City Jail",t:4,ban:"",em:"⛓️",c:"#7a4a2e",home:[],nk:"z",v:147,x:"The \"children of the city jail\": every block of the Manila jail, and the streets its men go home to."},
+	{id:"x147_tbs",city:"Manila",n:"True Brown Style",t:3,ban:"",em:"🧢",c:"#4a4a55",home:[],nk:"z",v:147,x:"A street gang with a California accent: fraternities' rumbles, then guns for hire."},
+	{id:"x147_kuratong",city:"Davao",n:"Kuratong Baleleng",t:4,ban:"",em:"🎋",c:"#6b2e4a",home:[],nk:"z",v:147,x:"Begun as an army-backed militia in Mindanao; when the war ended it robbed banks instead."},
+	{id:"x147_oxo",city:"Davao",n:"OXO",t:3,ban:"",em:"⭕",c:"#3a5d3a",home:[],nk:"z",v:147,x:"The \"Original Ex-convict Organization\": the Visayan speakers' brotherhood behind bars."},
+	{id:"x147_batangmindanao",city:"Davao",n:"Batang Mindanao",t:3,ban:"",em:"🏝️",c:"#55402e",home:[],nk:"z",v:147,x:"The southerners' prison gang — a man from the island looks for them first on his first night inside."},
+	{id:"x147_uwsa",city:"Taunggyi",n:"Wa Army Brokers",t:5,ban:"",em:"🐃",c:"#2e3f5a",home:[],nk:"z",v:147,pat:"triads",x:"Buyers for the strongest army of the hills: yaba by the million pills, paid in tin, rubber and silence."},
+	{id:"x147_pna",city:"Taunggyi",n:"Pa-O National Army",t:4,ban:"",em:"🧅",c:"#7a2e2e",home:[],nk:"z",v:147,x:"The militia of the hills around the city: garlic, cheroot leaf and a toll gate on every road."},
+	{id:"x147_rcss",city:"Taunggyi",n:"Shan State Army South",t:4,ban:"",em:"🐯",c:"#2e4a7a",home:[],nk:"z",v:147,x:"An army with a flag, a new-year parade and a tax on everything that crosses to Thailand."},
+	{id:"x147_kaungkha",city:"Taunggyi",n:"Kaungkha Militia",t:3,ban:"",em:"🧪",c:"#3b6b4a",home:[],nk:"z",v:147,pat:"triads",x:"A government-friendly militia whose valley held the largest drug laboratories ever raided in Asia."},
+	{id:"x147_kinahan",city:"Al Ain",n:"Kinahan Cartel",t:5,ban:"",em:"🥊",c:"#6b5a2e",home:[],nk:"ir",v:147,x:"A Dublin family in exile among the towers: boxing promoters on paper, Europe's cocaine wholesalers in fact."},
+	{id:"x147_mocro",city:"Al Ain",n:"Mocro Maffia",t:4,ban:"",em:"🧿",c:"#5a3b6b",home:[],nk:"mar",v:147,x:"Moroccan-Dutch port crews whose bosses bought villas on the Gulf — Antwerp's and Rotterdam's cocaine, ordered from a sun lounger."},
+	{id:"x147_buraimi",city:"Al Ain",n:"Buraimi Road Men",t:2,ban:"",em:"🐪",c:"#2e6b6b",home:[],nk:"z",v:147,pat:"bratva",b:1,x:"Drivers who know every track across the border by the oasis: gold, cash and whatever a broker wants moved."},
+	{id:"x147_natchuto",city:"Bissau",n:"Rede Na Tchuto",t:4,ban:"",em:"⚓",c:"#7a4a2e",home:[],nk:"z",v:147,x:"An admiral's network: the navy's boats met the planes from Brazil on the island airstrips."},
+	{id:"x147_seidiba",city:"Bissau",n:"Rede Seidi Bá",t:4,ban:"",em:"📦",c:"#4a4a55",home:[],nk:"z",v:147,pat:"pcc",x:"A businessman's network that landed tonnes in rice sacks — the largest seizure in the country's history was his."},
+	{id:"x147_bijagos",city:"Bissau",n:"Os Homens dos Bijagós",t:3,ban:"",em:"🏝️",c:"#6b2e4a",home:[],nk:"z",v:147,b:1,x:"Fishermen of the eighty-eight islands: a canoe, a GPS and a parcel dropped from the air."},
+	{id:"x147_rebels",city:"Cairns",n:"Rebels MC",t:5,ban:"",em:"🏍️",c:"#3a5d3a",home:[],nk:"z",v:147,x:"Australia's largest outlaw club; the far-north chapter rides the cane roads and sells what the trawlers bring."},
+	{id:"x147_comanchero",city:"Cairns",n:"Comanchero MC",t:4,ban:"",em:"🌵",c:"#55402e",home:[],nk:"z",v:147,x:"The most violent patch in the country — its bosses live abroad and order by encrypted phone."},
+	{id:"x147_odins",city:"Cairns",n:"Odin's Warriors MC",t:3,ban:"",em:"🪓",c:"#2e3f5a",home:[],nk:"z",v:147,x:"A Queensland club of the cane and mining towns: small, local and long-memoried."},
+	{id:"x147_uhlans",city:"Cairns",n:"Black Uhlans MC",t:3,ban:"",em:"🐴",c:"#7a2e2e",home:[],nk:"z",v:147,x:"Old money among the clubs: property, tattoo parlours and very little noise."},
+	{id:"x147_bomai",city:"Mount Hagen",n:"Bomai",t:3,ban:"",em:"🪶",c:"#2e4a7a",home:[],nk:"z",v:147,x:"A raskol gang of highlanders: holdups on the Highlands Highway, and betel-nut money in the settlements."},
+	{id:"x147_g585",city:"Mount Hagen",n:"585",t:3,ban:"",em:"🔢",c:"#3b6b4a",home:[],nk:"z",v:147,x:"A raskol gang named for a rifle calibre nobody can quite explain; home-made guns and real ones."},
+	{id:"x147_kaiwe",city:"Mount Hagen",n:"Kaiwe Market Boys",t:2,ban:"",em:"🥬",c:"#6b5a2e",home:[],nk:"z",v:147,b:1,x:"The crowd of the town's big market: marijuana from the Wahgi valley, traded south for guns."},
+	{id:"x147_bello",city:"Tirana",n:"Kompania Bello",t:5,ban:"",em:"🚢",c:"#5a3b6b",home:[],nk:"z",v:147,pat:"albanian",x:"A company of Albanian wholesalers who bought at the source in Ecuador and cut the Italians out of their own trade."},
+	{id:"x147_shullazi",city:"Tirana",n:"Banda e Shullazit",t:4,ban:"",em:"🥋",c:"#2e6b6b",home:[],nk:"z",v:147,x:"The capital's extortion firm: builders paid, or the site stopped."},
+	{id:"x147_durresi",city:"Tirana",n:"Banda e Durrësit",t:4,ban:"",em:"⚓",c:"#7a4a2e",home:[],nk:"z",v:147,pat:"albanian",x:"The port city's gang of the nineties wars — the survivors own the beach hotels."},
+	{id:"x147_capja",city:"Tirana",n:"Klani Çapja",t:4,ban:"",em:"🩸",c:"#4a4a55",home:[],nk:"z",v:147,x:"Elbasan's first family in a blood feud that has run for twenty years across three countries."},
+	{id:"x147_copja",city:"Tirana",n:"Klani Çopja",t:3,ban:"",em:"🗡️",c:"#6b2e4a",home:[],nk:"z",v:147,x:"Elbasan's other family: fewer men every year, and no thought of stopping."},
+	{id:"x147_lazarati",city:"Tirana",n:"Banda e Lazaratit",t:4,ban:"",em:"🌿",c:"#3a5d3a",home:[],nk:"z",v:147,pat:"albanian",x:"The village that grew nine hundred tonnes of cannabis a year and shot at the police helicopters."},
+	{id:"x147_redscorpions",city:"Vancouver",n:"Red Scorpions",t:5,ban:"",em:"🦂",c:"#55402e",home:[],nk:"wht",v:147,x:"Formed in a youth jail: dial-a-dope lines across the Lower Mainland and a war for every one of them."},
+	{id:"x147_ungang",city:"Vancouver",n:"United Nations",t:5,ban:"",em:"🌐",c:"#2e3f5a",home:[],nk:"asn",v:147,pat:"sinaloa",x:"Every origin welcome, hence the name: helicopters of BC bud south, cocaine back."},
+	{id:"x147_isoldiers",city:"Vancouver",n:"Independent Soldiers",t:4,ban:"",em:"🎖️",c:"#7a2e2e",home:[],nk:"wht",v:147,x:"Began on the south slope of the city; today a patch with chapters in the interior."},
+	{id:"x147_wolfpack",city:"Vancouver",n:"Wolfpack Alliance",t:4,ban:"",em:"🐺",c:"#2e4a7a",home:[],nk:"wht",v:147,pat:"sinaloa",x:"Not a gang but a pact between members of several: the buyers' club for Mexican cocaine."},
+	{id:"x147_bigcircle",city:"Vancouver",n:"Big Circle Boys",t:4,ban:"",em:"⭕",c:"#3b6b4a",home:[],nk:"chn",v:147,pat:"triads",x:"Former Red Guards from Guangzhou: heroin, then chemicals, always through the port."},
+	{id:"x147_clangolfo",city:"Bogotá",n:"Clan del Golfo",t:5,ban:"",em:"🐆",c:"#6b5a2e",home:[],nk:"col",v:147,pat:"sinaloa",x:"The country's largest army of traffickers; in the capital it sends accountants, not gunmen."},
+	{id:"x147_trenaragua",city:"Bogotá",n:"Tren de Aragua",t:4,ban:"",em:"🚂",c:"#5a3b6b",home:[],nk:"col",v:147,x:"A Venezuelan prison gang that followed the migrants: the south of the city, by the hour and by the fear."},
+	{id:"x147_satanas",city:"Bogotá",n:"Los Satanás",t:3,ban:"",em:"😈",c:"#2e6b6b",home:[],nk:"col",v:147,x:"Extortion by video: a shopkeeper pays, or the next film is of his shutters."},
+	{id:"x147_sayayines",city:"Bogotá",n:"Los Sayayines",t:3,ban:"",em:"🥷",c:"#7a4a2e",home:[],nk:"col",v:147,x:"The guards of the old \"Bronx\", the drug market three blocks from the president's palace."},
+	{id:"x147_boyacos",city:"Bogotá",n:"Los Boyacos",t:3,ban:"",em:"💎",c:"#4a4a55",home:[],nk:"col",v:147,x:"Emerald men from the mountains next door — the stones, the lots of San Victorino and what hides between."},
+	{id:"x147_pascuales",city:"Bogotá",n:"Los Pascuales",t:3,ban:"",em:"🚛",c:"#6b2e4a",home:[],nk:"col",v:147,x:"A family of the south-west: cargo thefts, then the wholesale market's cocaine."},
+	{id:"x147_binlouidane",city:"Tangier",n:"Réseau Bin Louidane",t:4,ban:"",em:"🚤",c:"#3a5d3a",home:[],nk:"mar",v:147,x:"A baron of the strait: fast boats from the coves east of the city, and half a police force on his list."},
+	{id:"x147_elnene",city:"Tangier",n:"Réseau El Nene",t:4,ban:"",em:"🌊",c:"#55402e",home:[],nk:"mar",v:147,x:"\"The kid\" crossed the strait in eight minutes; his network still does."},
+	{id:"x147_erramach",city:"Tangier",n:"Réseau Erramach",t:3,ban:"",em:"🌿",c:"#2e3f5a",home:[],nk:"mar",v:147,pat:"camorra",x:"A Tetouan network whose trial showed judges and officers on the payroll: Rif resin for the Costa del Sol."}];
 /* how strong the country-wide names really are in a city that has its own outfits (the rest: 2 at most) */
 const GEN121={"San Diego":{"Sureños (umbrella)":4,"Bloods":3,"Crips":3,"MS-13":2,"Florencia 13":2,"18th Street":2},"Fresno":{"Sureños (umbrella)":3,"Nuestra Familia":4,"Crips":2,"Tiny Rascals (TRG)":3},
 	"San Bernardino":{"Sureños (umbrella)":4,"Bloods":3,"Crips":3,"MS-13":2,"Florencia 13":2,"18th Street":2},
@@ -35756,7 +35910,7 @@ const HOMEF121={"trg|Fresno":["fr_mclane"],"sur|Fresno":["fr_sw","fr_west"],"sur
 	"lk|New York City":["nyc_bushwick","nyc_jackson","nyc_portrich"],"bloods|New York City":["nyc_bedstuy","nyc_crown","nyc_stgeorge"],"crips|New York City":["nyc_flatbush","nyc_rockaway"],"ms13|New York City":["nyc_jamaica"]};
 const HID121={},OUTBY121={};
 function oid121(O){return O.id||HN34[O.n.toLowerCase()]||"x_"+slug34(O.n);}
-OUT121.forEach(O=>{const id=oid121(O);O.oid=id;OUTBY121[id+"|"+O.city]=O;if(!FAC[id]){Object.defineProperty(FAC,id,{value:{n:O.n,c:O.c,kind:"gang",tier:O.t,patron:O.ban==="sur"?"eme":null,em:O.em,motto:O.x,hid121:1},enumerable:false,configurable:true,writable:true});HID121[id]=1;}});
+OUT121.forEach(O=>{const id=oid121(O);O.oid=id;OUTBY121[id+"|"+O.city]=O;if(!FAC[id]){Object.defineProperty(FAC,id,{value:{n:O.n,c:O.c,kind:"gang",tier:O.t,patron:O.ban==="sur"?"eme":O.pat&&FAC[O.pat]?O.pat:null/* v147 (in place): a farm town's outfit answers to its cartel */,em:O.em,motto:O.x,hid121:1,o147:O.v===147?O:null},enumerable:false,configurable:true,writable:true});HID121[id]=1;}});
 /* the hub lists: the real outfits first, the country-wide names at their real strength (h.gangs0 keeps the old list; orgs34 reads it, in place) */
 function gangs121(h){const rows=OUT121.filter(O=>O.city===h.city);if(!rows.length)return h.gangs;const G0=h.gangs0||h.gangs,gen=GEN121[h.city]||{},by={};rows.forEach(O=>{by[O.n]=O;});
 	const out=[];rows.filter(O=>!O.old).forEach(O=>out.push([O.n,O.t]));G0.forEach(g=>{if(g[2])return;const O=by[g[0]];out.push([g[0],O?O.t:gen[g[0]]!=null?gen[g[0]]:Math.min(g[1]||1,2)]);});
@@ -35779,7 +35933,7 @@ function home121(id){const h=HOME121[id];return h&&h[0]&&city90(h[0])?h[0]:"";}
 	Object.keys(HOME121).forEach(id=>{const o=M.get(id),h=home121(id);if(!o||!h)return;const c=o.cities.find(x=>x[0]===h);if(c)c[1]=Math.min(5,c[1]+1);o.home121=h;});
 	}catch(e){console.warn("v121 orgs",e);}return M;};}
 try{O34=null;}catch(e){}
-{const _e=eth118b;eth118b=function(o){const O=o&&OUT121.find(x=>x.oid===o.id&&!x.old);if(O)return O.nk;return _e.apply(this,arguments);};}
+{const _e=eth118b;eth118b=function(o){const O=o&&OUT121.find(x=>x.oid===o.id&&!x.old);if(O)return O.nk==="z"?"z:"+O.city:O.nk;/* v147 (in place): "z" = the town's own book */return _e.apply(this,arguments);};}
 /* a set in a painted city lives in its home district */
 function homes121(id,city){const O=OUTBY121[id+"|"+city];return O?O.home:HOMEF121[id+"|"+city]||null;}
 {const _w=where118b;where118b=function(city,dist,key){if(!dist){const H=homes121(key,city);if(H&&H.length)return _w.call(this,city,H[0],key);}return _w.apply(this,arguments);};}
@@ -36529,7 +36683,7 @@ linksTab121=function(n){const C=city90(n);if(!C)return "";const V=v121Fix(),day=
 	const roadChips=sis.map(s=>chip(`👯 <a class="lk121" data-c121="${esc(s.c)}">${esc(s.c)}</a> · ${esc(s.road)}`,"gd",s.story+" Sister cities share a road and a story: finish the city story in one and the first step in the other is free."+(told121(s.c)?" "+s.c+"'s story is told.":""))).join("")
 			+R.filter(x=>!sis.some(s=>s.c===x.to)).map(x=>chip(`<a class="lk121" data-c121="${esc(x.to)}">${esc(x.to)}</a> · ${num(x.km)} km${isOpen121(x.to)?"":" 🔒"}`,"",x.road+" · "+num(x.km)+" km. Roads carry the news, the prices and the heat.")).join("")
 			||chip("no road: only the sea and the air reach it","sn"),
-		streetChips=outs.slice(0,V123.out).map(O=>chip(`${O.em} <span class="ch34" data-o34="${esc(O.oid)}">${esc(O.n)}</span> ${"⚡".repeat(O.t)}`,"",(O.x||"")+" "+(O.ban&&FAC[O.ban]?"Rides with the "+FAC[O.ban].n+".":"Its own banner.")+" Home: "+O.home.map(z=>(place90(z)||{n:z}).n).slice(0,3).join(", ")+".")).join("")
+		streetChips=outs.slice(0,V123.out).map(O=>chip(`${O.em} <span class="ch34" data-o34="${esc(O.oid)}">${esc(O.n)}</span> ${"⚡".repeat(O.t)}`,"",(O.x||"")+" "+(O.ban&&FAC[O.ban]?"Rides with the "+FAC[O.ban].n+".":"Its own banner.")+(O.home.length?" Home: "+O.home.map(z=>(place90(z)||{n:z}).n).slice(0,3).join(", ")+".":""/* v147 (in place): an outfit of a town without districts */))).join("")
 			+clubs.map(id=>{const o=org34o(id);return o?chip(`🏍️ <span class="ch34" data-o34="${esc(id)}">${esc(o.n)}</span> · mother chapter`,"gd",HOME121[id][1]+" A hit on a club in its mother city counts double in every other chapter."):"";}).join("")
 			+MR.map(m=>chip(`${m.v<0?"🩸":"🕊️"} <span class="ch34" data-o34="${esc(m.o.id)}">${esc(m.o.n)}</span> ${pm(Math.round(m.v))}`,m.v<0?"bad":"ok",(m.v<0?"Remembers a hit on a sister set.":"Remembers a kindness.")+" It fades 15% a month.")).join("")
 			||chip("the country-wide names hold these streets","sn");
@@ -39435,6 +39589,33 @@ try{if(typeof G!=="undefined"&&G)text146(G);}catch(e){}
 PLM28=null;PL90=null;try{cities90.c=null;}catch(e){}try{cqIx89.c=null;}catch(e){}
 TUTOR["main|The living world"]=(TUTOR["main|The living world"]||"")+"\nThe farm towns are full cities since v146: Culiacán, Morelia, Homestead, Pinar del Río, Kingston, Pereira, Manaus, Cusco, Cochabamba, Reggio Calabria, Genoa, Florence, Bari, Manila and the others each have a city page, officials to buy, locals and people looking for work — next to the land for a plantation. New cities: Acapulco (Guerrero), Ciudad Victoria (Tamaulipas), Guatemala City and Tirana; Palermo has land for a plantation now (the Madonie). Street prices in a renamed town are the ones it had under its old name. The mix of names in Guatemala (58% ladino, 42% Maya) is [PROPOSED].";
 /* ===================== end v146 ===================== */
+/* ===================== v147: THE FARM TOWNS' OWN OUTFITS AND THE CARTELS THAT FIT THEM ===================== */
+/* Session 87. Every town with land for a plantation (34) names the cartels that fit it — from the game's own fourteen — and has its own real outfits:
+   144 in 33 towns, at most ten a town (Fresno keeps the four it had). The outfits are rows at the END of OUT121 (in place); they have people (a tree of
+   eleven each), a relation, a house to raid and a page — and no home district yet: the owner paints the maps first. A town's first cartel is the one it
+   had (q.syn: the trees, the prices and the moves read that one); the others are named on the city page and as the patron of the outfits that answer to them.
+   Which cartels fit and how strong an outfit is: [PROPOSED]. */
+const V147={max:10/* outfits a town at most [owner, Session 87] */};
+const CART147={"Culiacán":["sinaloa","blo","cjng"],"Morelia":["cjng","sinaloa"],"Acapulco":["blo","cjng","sinaloa"],"Ciudad Victoria":["gulf","cjng"],"Guatemala City":["sinaloa","cjng","gulf"],"Homestead":["gulf","sinaloa"],"Pinar del Río":["gulf","sinaloa"],"Santiago de los Caballeros":["sinaloa","cjng"],"Kingston":["gulf","sinaloa"],"Pereira":["sinaloa","cjng","ndr"],"Manaus":["pcc","ndr"],"Cusco":["sinaloa","pcc"],"Cochabamba":["pcc","sinaloa"],"Pedro Juan Caballero":["pcc","ndr"],"Reggio Calabria":["ndr","albanian"],"Genoa":["ndr","albanian","cosa"],"Florence":["camorra","triads","ndr"],"Pescara":["camorra","albanian"],"Bari":["albanian","camorra","ndr"],"Avellino":["camorra","ndr"],"Palermo":["cosa","blackaxe","ndr"],"Ipoh":["triads","yakuza"],"Manila":["triads","sinaloa","yakuza"],"Davao":["yakuza","triads"],"Taunggyi":["triads"],"Al Ain":["bratva","camorra","ndr"],"Bissau":["pcc","ndr","blackaxe"],"Cairns":["ndr","triads","sinaloa"],"Mount Hagen":["ndr","triads"],"Tirana":["albanian","ndr"],"Vancouver":["triads","sinaloa"],"Bogotá":["sinaloa","cjng","ndr","albanian"],"Tangier":["albanian","camorra"],"Fresno":["sinaloa","cjng"]};
+function carts147(n){const q=(city90(n)||{}).q,L=(CART147[n]||[]).filter(k=>FAC[k]&&FAC[k].kind==="syn");if(q&&FAC[q.syn]&&!L.includes(q.syn))L.unshift(q.syn);return L;}
+/* the city page (called in place from cityPop90): the cartels that fit, the town's own outfits */
+function cart147(n,q,row){if(!q||!FAC[q.syn])return "";const L=carts147(n),O=OUT121.filter(x=>x.city===n&&!x.old),rl=k=>{const v=relOf(k);return (v>0?"+":"")+v;};
+	let h=L.length>1?row("🎴","The cartels that fit here "+ii("The cartels of our own list that buy, sell or grow in this town. The first one is the cartel behind its streets: its people sit here, its prices rule and its moves start here. The others have buyers and friends in town — an outfit that answers to one of them shows it on its page. Which cartels fit a town is [PROPOSED]."),L.map((k,i)=>`<span class="ch34" data-o34="${esc(k)}">${esc(FAC[k].n)}</span> <em class="rl147">${rl(k)}</em>`).map(x=>`<span class="it147">${x}</span>`).join(""),"w147")
+		:row("🎴","The cartel behind them",esc(FAC[q.syn].n)+" · relation "+relOf(q.syn));
+	if(O.length)h+=row("🔪","Its own outfits · "+O.length+" "+ii("The real local outfits of this town: each has its own people, a relation with us and a house that can be raided. ⚡ is its strength in town (1–5). They hold no district yet — the town is one unit until its map is painted. An outfit joins the Underworld\'s lists (the Kingpins room, the rankings, the connections, the offers of a deal) once we have a building in its town or its relation with us has moved. At most "+V147.max+" a town. Strengths are [PROPOSED]."),O.slice().sort((a,b)=>b.t-a.t).map(x=>`<span class="ch34" data-o34="${esc(x.oid)}" title="${esc(x.x||"")}">${x.em} ${esc(x.n)}</span> <em class="rl147">⚡${x.t}</em>`).map(x=>`<span class="it147">${x}</span>`).join(""),"w147");
+	return h;}
+/* the Underworld's lists hold the outfits we can reach: one of a farm town joins them — the Kingpins room, the rankings, the connections, the cartels' boards,
+   the offers of a deal — when we stand in its town (a building of ours there) or when its relation with us has moved; until then it is found on its
+   town's page and in the roster. (The lists were made for the 97 gangs of before: 241 do not fit a view.) */
+function near147(O){try{const C=city90(O.city);return !!C&&((G.own||[]).some(o=>C.units.includes(o.dist))||relOf(O.oid)!==0);}catch(e){return false;}}
+function far147(o){const F=o&&FAC[o.id];return !!(F&&F.o147)&&!near147(F.o147);}
+{const _l=list74;list74=function(k){const L=_l.apply(this,arguments);if(k!=="Kingpins")return L;const sel=((G.ui.t74||{})[k]||{}).sel;return L.filter(o=>!far147(o)||o.id===sel/* the one we asked to the table from its own page */);};}
+{const _r=rows39;rows39=function(){return _r.apply(this,arguments).filter(o=>!far147(o));};}
+TUTOR["under|Kingpins"]=(TUTOR["under|Kingpins"]||"")+"\nAn outfit of a farm town (Culiacán, Kingston, Bari …) sits at this table once we have a building in its town or its relation with us has moved; before that it is found on its town's page.";
+try{O34=null;}catch(e){}try{RK94K="";}catch(e){}
+TUTOR["main|The living world"]=(TUTOR["main|The living world"]||"")+"\nSince v147 every town with land for a plantation names the cartels that fit it and has its own outfits — real names of the town, at most ten, fewer than Los Angeles has: open the city page. They hold no district yet (the towns get their maps first). Which cartels fit a town and how strong an outfit is are [PROPOSED].";
+/* ===================== end v147 ===================== */
+
 
 boot();</script>
 <style id="lc-universal-theme">
@@ -43568,6 +43749,14 @@ p.ey139.pt141{margin:6px 0 10px}
 .off144{opacity:.5}
 .al144 .go144{display:inline-block;vertical-align:middle;margin:0 4px 0 0}
 /* end v144 css */
+/* v147: the city page — the cartels that fit a town and its own outfits take the row's whole width */
+.cr90.w147{grid-template-columns:24px minmax(0,.62fr) minmax(0,2fr)!important;align-items:start}
+.cr90.w147 i{text-align:left;line-height:1.55}
+.cr90.w147 .rl147{font-style:normal;font-weight:400;font-size:12px;opacity:.85;white-space:nowrap}
+.cr90.w147 .it147{display:block;max-width:100%;white-space:normal;margin:0 0 3px 0}
+.cr90.w147 .ch34{white-space:normal;display:inline}
+/* end v147 css */
+
 
 
 </style>

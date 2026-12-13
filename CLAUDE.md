@@ -21,7 +21,7 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 | The task | Golden rules | Docs | Code map entries | Tests |
 |---|---|---|---|---|
 | A new **painted city** (districts) | 18, 24, 25 | `docs/CITY_PLAN.md`, `docs/GENERATION.md` (city) | v120, v121, v124, v126, v127 | group `city` at both heights + the old-game comparison |
-| A new **open city** (one unit) | 18, 23, 25 | `docs/GENERATION.md` | v90, v91, v97, v146 | `place`, `v146`, `v90`, `v91` |
+| A new **open city** (one unit) | 18, 23, 25 | `docs/GENERATION.md` | v90, v91, v97, v146, v147 | `place`, `v146`, `v147`, `v90` |
 | A new **state or country** | 18, 23, 25 | `docs/GENERATION.md`, `docs/PEOPLE.md` | v128, v129, v127, v126 | `place` (counts 400), `v128`, `v129` + the old-game comparison |
 | New **people**, a pool, a job, ties | 15, 16, 17, 19, 23, 25, 27 | `docs/PEOPLE.md` (› 9: the three job lists, the plan) | v118, v118b, v119, v125, v128, v132, v133, v134, v135, v136 | group `people` + `same25.js` |
 | A new **seat, rank or promotion** | 20, 26 | — | v98, v106, v122, v129, v130, v131, v134, v50 | `v134`, `v131`, `v130`, `v129`, `v122`, `v98`, `v106` |
@@ -39,7 +39,7 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 
 - **Name first, read after.** One task a chat. Read what the table above names for it and nothing more.
 - **Search the game file narrowly.** `GOLDEN_GLOBE.html` is 8.5 MB with lines up to 550 KB: always `grep -o '.\{0,120\}name.\{0,200\}'` or `grep -n … | cut -c1-300`; never print a whole match, never read near the data block.
-- **Tests print one line each:** `node tools/tests/run.js …` (only failed checks are shown; full output in `tools/tests/shots/log_*.txt`). While working: the version's own test and the group its change touches. The whole battery at both heights (`BOTH=1 node run.js full`) once, before a merge into `main`.
+- **Tests print one line each:** `node tools/tests/run.js …` (only failed checks shown; full output in `tools/tests/shots/log_*.txt`). While working: the version's own test and the group its change touches. The whole battery at both heights (`BOTH=1 node run.js full`) once, before a merge into `main`.
 - **Check by measuring, not by looking.** A test reads sizes and texts in the page. Screenshots: only the changed screens, once at the end, each looked at once.
 - **Docs after a version** — always: the session note, `docs/BACKLOG.md`, the entry in `docs/CODE_MAP.md`, the top of `HANDOVER.md`. Only when it applies: `docs/DECISIONS.md` (the owner decided something, or a [PROPOSED] number was set), `docs/DESIGN.md` (a system's design changed), `docs/TABS_GUIDE.md` (a tab, sub-tab or section was added, moved or renamed), `GOLDEN_RULES.md` (a rule is new or changed), this file (a recipe, trap or working rule), reference pictures (a new look). Details: `HANDOVER.md` › After each version.
 - **Short reports**, a recommendation instead of options.
@@ -48,7 +48,7 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 
 `GOLDEN_GLOBE.html` is the single game file. **The name never changes.**
 
-- `docs/reference/vespara/VESPARA_GALAXY_DATA.html` is the owner's other project, kept as a **look reference only**: it is not a game file. Never edit it, link it or count it as a second master; search it, never read it whole.
+- `docs/reference/vespara/VESPARA_GALAXY_DATA.html` is the owner's other project, kept as a **look reference only**. Never edit it, link it or count it as a second master; search it, never read it whole.
 - Every task modifies it **in place** with exact-string patches. Never create a new HTML file, renamed copy, backup or `_NEW` / `_FINAL` variant; history lives in Git. If a task truly needs another HTML file, stop and ask.
 - Works offline from `file://`. Pictures are never embedded: the map paintings live in `images/`; player pictures live in IndexedDB.
 
@@ -82,7 +82,7 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 - **Painted city** = the poster whole as `images/maps/<city>.webp` → trace with `tools/measure_city.py` and prove every label point sits in its own outline only → one `PC120` row + its zones + eight real streets a district in `ST120` + a focus a district in `FOCD119` (v120) → its links: roads `ROAD121`, sister `SIS121`, real outfits at the END of `OUT121` (+ `GEN121`, `HOMEF121`), a mother chapter `HOME121` (v121). No city by name in code (`pcCity120` / `unit28` / `place90`). In a new state: also the state's page in `LATE127`, a NEW pool key for an outfit of a new culture, a `KIN127` row when no recruit names the city (v127).
 - **Hub** = one `LATE126` row (+ its seats in `seatList90`, its outfits in `OUT121`). **`HUBS` and `DISTRICTS` are never appended.**
 - **State or country** = its page in `LATE127` (surnames that stand nowhere else in the file; first names `gender53` reads right); the v128 engine fills it and `place.js` must count 400. A country needs a page in `LATE129` only if its language has none.
-- **Open city** = a `Z146` row (16 surnames found nowhere else) + a `CQ146` / `NEW146` row + `FOC119`; `place.js` 0 gaps; compare with `NEWF=same146.json` (v146).
+- **Open city** = a `Z146` row (16 surnames found nowhere else) + a `CQ146` / `NEW146` row + `FOC119`; `place.js` 0 gaps; `NEWF=same146.json` (v146). **Its outfit** = a row at the END of `OUT121` (`v:147`, `nk:"z"`, `pat`; `home` with its map) + `CART147`; `NEWF=same147.json` (v147).
 - **Prove it renames nobody (rule 25):** start a game on the last commit's file (`git show HEAD:GOLDEN_GLOBE.html` into the scratchpad, with a link to `images/`), save it, load it in the new file — and load the new file in itself — and compare officials, trees, locals, the Registry, professionals, specialists, lawyers, cartel contacts and job-seekers by id → name: 0 changed (`OLD=<old file> node tools/tests/same25.js`).
 - **City link** = one row in `rows128` (rungs 3 and 4) or in `linksTab121` (rungs 1 and 2).
 
@@ -133,7 +133,6 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 - `G` is a script-level `let`, not `window.G`: wait with `typeof G!=='undefined'`.
 - **Run tests through the quiet runner** (from `tools/tests/`): `node run.js v129 place` or a group — `people`, `city`, `look`, `jobs`, `money`, `smoke`, `full`, `slow`; `BOTH=1` adds the 1294 height. A failed test is run once more alone before it is called a bug — and then fixed, never left. What each test checks: `docs/TESTS.md` (search it).
 - **Two tiers.** While working: the version's own test (both heights when the layout changed) and the group its change touches. Before a merge into `main`: `BOTH=1 node run.js full`, plus `audit30` after a big change. A version that moves a page brings the older tests in line in the same version.
-- Golden rule 25: a change that adds people runs the old-game comparison (Recipes).
 
 ## Standing rules (details in docs/SESSION_NOTES.md and GOLDEN_RULES.md)
 
