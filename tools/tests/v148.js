@@ -25,7 +25,7 @@ r=await p.evaluate(NEW=>{const o={bad:[],n:Object.keys(PC120).length,ab:Object.k
 			if(pcCity120(z.id)!==C||SD_BY55.get(z.id)!==z||!z.note||!z.t.length||!(z.w>=1&&z.w<=5)||!(z.pop>=1))o.bad.push(z.id+" row");});
 		return {C,img:P.img,w:P.w,h:P.h,z:Z.length,first:Z.some(z=>z.id===P.first),ctry:P.ctry,cont:P.cont,state:P.state,st:st.length,stU:new Set(st).size,ids:new Set(Z.map(z=>z.id)).size};});
 	const all=Object.values(PC120).flatMap(P=>P.zones.map(z=>z.id));o.dupId=all.length-new Set(all).size;o.hubs=HUBS.length;o.dist=DISTRICTS.length;return o;},NEW);
-T(r.n===10&&r.ab.join()===NEW.join(),"ten painted cities; the two new ones are the first with a country of their own ("+r.n+" · "+r.ab.join(", ")+")");
+T(r.n>=10&&r.ab.slice(0,2).join()===NEW.join(),"ten painted cities or more; the two of v148 are the first with a country of their own ("+r.n+" · "+r.ab.join(", ")+")");
 T(r.c.every(c=>c.z===15&&c.ids===15&&c.first&&c.ctry==="Mexico"&&c.cont==="na"&&c.w===1122&&c.h===1402)&&!r.dupId,"fifteen districts each on the poster's own size, a first district, no district id twice in the game");
 T(r.c.every(c=>fs.existsSync(path.resolve(__dirname,'../..',c.img))&&fs.statSync(path.resolve(__dirname,'../..',c.img)).size>2e5),"the posters stand whole in images/maps ("+r.c.map(c=>c.img).join(", ")+")");
 T(!r.bad.length,"every label point lies in its own outline and in no other; every district has eight streets, a focus, tags and a note ("+r.bad.slice(0,4).join(" ; ")+")");
@@ -66,9 +66,9 @@ r=await p.evaluate(NEW=>{const o={bad:[],n:0};NEW.forEach(C=>{const own=OUT121.f
 			(O.home||[]).forEach(d=>{const pw=SD_BY55.get(d).pw;if(!pw.some(x=>x[0]===O.oid))o.bad.push(O.oid+" not named at home "+d);});});
 		PC120[C].zones.forEach(z=>{const pw=z.pw;if(!pw||!pw.length||pw.some(x=>!ids.has(x[0])&&!FAC[x[0]])||pw.some(x=>!(x[1]>0)))o.bad.push(z.id+" pw "+JSON.stringify(pw));});
 		const held=new Set(own.flatMap(O=>O.home));if(held.size<10)o.bad.push(C+" only "+held.size+" home districts");});
-	o.other=OUT121.filter(O=>O.v===147&&!NEW.includes(O.city)).every(O=>!O.home.length);return o;},NEW);
+	o.other=OUT121.filter(O=>O.v===147&&!PC120[O.city]).every(O=>!O.home.length);return o;},NEW);
 T(!r.bad.length&&r.n===11,"all eleven outfits of the two cities have home districts in their own city, and each home district names its outfit ("+r.n+" · "+r.bad.slice(0,3).join(" ; ")+")");
-T(r.other,"the outfits of the other farm towns have no home district yet");
+T(r.other,"the outfits of a farm town without a map have no home district yet");
 
 console.log("4. seats and people");
 r=await p.evaluate(NEW=>{const o={bad:[]};const R=reg118(),all=W2.bribes;o.c=NEW.map(C=>{const P=PC120[C],sl=slug90(C),Z=Z146.get(C),D=all.filter(b=>P.zones.some(z=>b.scope==="d:"+z.id)),hall=all.filter(b=>b.scope==="c:"+C);
@@ -88,7 +88,7 @@ T(r.c.every(c=>c.kin===3),"three family ties lead to each city ("+r.c.map(c=>c.k
 console.log("5. links");
 r=await p.evaluate(NEW=>{const o={};o.c=NEW.map(C=>{const roads=ROAD121.filter(x=>x[0]===C||x[1]===C),sis=SIS121.filter(x=>x[0]===C||x[1]===C);return {C,roads:roads.length,to:roads.map(x=>x[0]===C?x[1]:x[0]),named:roads.every(x=>x[2]&&x[2].length>5),real:roads.every(x=>!!city90(x[0]===C?x[1]:x[0])),sis:sis.map(x=>x[0]===C?x[1]:x[0]),story:sis.every(x=>(x[4]||"").length>40)};});
 	cityPop90("Morelia","lnk");const P=document.querySelector('#modal.on .pop');o.tab=P?{t:/Guadalajara/.test(P.textContent)&&/15D/.test(P.textContent),bad:/undefined|NaN|\[object/.test(P.textContent),fit:P.getBoundingClientRect().bottom<=innerHeight+1}:null;document.querySelector("#modal").classList.remove("on");return o;},NEW);
-T(r.c.every(c=>c.roads===2&&c.named&&c.real&&c.sis.length===1&&c.story),"two named roads a city to cities on the map, and a sister city with its story ("+r.c.map(c=>c.C+" → "+c.to.join(", ")+" · sister "+c.sis.join()).join(" ; ")+")");
+T(r.c.every(c=>c.roads>=2&&c.named&&c.real&&c.sis.length===1&&c.story),"two named roads a city to cities on the map, and a sister city with its story ("+r.c.map(c=>c.C+" → "+c.to.join(", ")+" · sister "+c.sis.join()).join(" ; ")+")");
 T(r.tab&&r.tab.t&&!r.tab.bad&&r.tab.fit,"the city page's Links tab names the road and fits the view");
 
 console.log("6. a save loads by itself");

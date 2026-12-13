@@ -1,0 +1,5 @@
+{
+"about": "v149: Acapulco and Culiacán painted. New: the district seats (p90_d_aca_… / p90_d_cul_…), the people of the street of the new districts (the locals after the city's old eighteen) and the relatives of KIN127's new rows. same25.js counts a key that matches `key` as a person of this version; `val` never matches.",
+"key": "^official\\|p90_d_(aca|cul)_|^registry\\|off\\|p90_d_(aca|cul)_|^local\\|(Acapulco|Culiacán)\\|(1[89]|[2-9]\\d)$|^registry\\|loc\\|l91_(acapulco|culiacan)_(1[89]|[2-9]\\d)$|^registry\\|kin\\|k121_(137|226|230|247|281|299)$|^p90_d_(aca|cul)_|^l91_(acapulco|culiacan)_(1[89]|[2-9]\\d)$|^k121_(137|226|230|247|281|299)$",
+"val": "(?!)"
+}

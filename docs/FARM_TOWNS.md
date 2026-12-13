@@ -1,11 +1,11 @@
 # The farm towns — every country with land for a plantation, and its cities
 
-Made in Session 87 (v147) for the owner, who paints a map for each city. **22 countries, 34 cities; 31 still need a map** (painted: Fresno; Ciudad Victoria and Morelia since v148).
+Made in Session 87 (v147) for the owner, who paints a map for each city. **22 countries, 34 cities; 29 still need a map** (painted: Fresno; Ciudad Victoria and Morelia since v148; Acapulco and Culiacán since v149).
 A town is one unit until its map is painted; a painted map brings districts, eight real streets a district, and a home district for each outfit below (`docs/CITY_PLAN.md`, golden rules 18, 24, 25).
 
 | Country | Cities |
 |---|---|
-| Mexico | Culiacán, Morelia (painted), Acapulco, Ciudad Victoria (painted) |
+| Mexico | Culiacán (painted), Morelia (painted), Acapulco (painted), Ciudad Victoria (painted) |
 | United States | Homestead, Fresno (painted) |
 | Cuba | Pinar del Río |
 | Dominican Republic | Santiago de los Caballeros |
