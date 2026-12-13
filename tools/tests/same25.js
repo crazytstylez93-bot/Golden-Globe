@@ -8,6 +8,7 @@ const {chromium}=require('playwright');const path=require('path');
 const OLD=process.env.OLD,NEW=path.resolve(__dirname,'../../GOLDEN_GLOBE.html'),SKIP=(process.env.SKIP||"wk").split(","),NEWF=process.env.NEWF?JSON.parse(require("fs").readFileSync(path.resolve(__dirname,process.env.NEWF),"utf8")):null,NEWRE=NEWF?new RegExp(NEWF.key):process.env.NEW?new RegExp(process.env.NEW):null,NEWV=NEWF&&NEWF.val?new RegExp(NEWF.val):null;
 //       SKIP=none NEWF=same146.json node same25.js   = the people of new cities: a key that matches the file's "key", or a row whose value (name|job|city) matches its "val" — v146
 //       SKIP=none NEW="135a_" node same25.js   = nothing is skipped; a key that matches NEW is a person of this version (counted, not "an older list grew") — v135
+const ALL=process.env.ALL?999:6; // ALL=1 lists every changed and every missing key
 if(!OLD){console.log("set OLD=<path of the last commit's GOLDEN_GLOBE.html>");process.exit(2);}
 let ok=0,bad=0;const T=(c,m)=>{if(c){ok++;console.log("  ✔",m);}else{bad++;console.log("  ✘",m);}};
 const snap=SKIPS=>{const o={};const put=(k,v)=>{o[k]=String(v);};
@@ -32,7 +33,7 @@ console.log("  the old game (seed "+seed+"): "+kinds(A));
 p=await open(NEW,store);const seed2=await p.evaluate(()=>G.seed);T(seed2===seed,"the new file loads the old save (seed "+seed2+")");
 if(NEWRE&&process.env.NEW)await p.evaluate(s=>{window.NEW135=s;},process.env.NEW);if(NEWV)await p.evaluate(s=>{window.NEWV146=s.val;window.NEWK146=s.key;},NEWF);
 const B=await p.evaluate(snap,SKIP);let d=diff(A,B);if(NEWRE){const isN=k=>NEWRE.test(k)||!!(NEWV&&NEWV.test(B[k]||""));const nw=d.add.filter(isN);d.add=d.add.filter(k=>!isN(k));const c={};nw.forEach(k=>{const t=k.split("|")[0]+(k.split("|")[0]==="registry"?"|"+k.split("|")[1]:"");c[t]=(c[t]||0)+1;});console.log("  people of this version ("+nw.length+" keys): "+JSON.stringify(c));}
-T(!d.ch.length,"nobody is renamed, re-jobbed or moved: "+d.ch.length+" changed "+d.ch.slice(0,6).join(" ; "));T(!d.gone.length,"nobody is gone: "+d.gone.length+" "+d.gone.slice(0,6).join(" ; "));T(!d.add.length,"no older list grew: "+d.add.length+" "+d.add.slice(0,6).join(" ; "));
+T(!d.ch.length,"nobody is renamed, re-jobbed or moved: "+d.ch.length+" changed "+d.ch.slice(0,ALL).join(" ; "));T(!d.gone.length,"nobody is gone: "+d.gone.length+" "+d.gone.slice(0,ALL).join(" ; "));T(!d.add.length,"no older list grew: "+d.add.length+" "+d.add.slice(0,6).join(" ; "));
 const extra=await p.evaluate(S=>{const R=reg118(),c={};R.rows.forEach(x=>{if(S.includes(x.src))c[x.src]=(c[x.src]||0)+1;});return c;},SKIP);console.log("  new in this version: "+JSON.stringify(extra));
 await p.evaluate(()=>{save();});await p.reload();await p.waitForFunction(()=>typeof G!=='undefined'&&G&&typeof reg118==='function');await p.waitForTimeout(1500);await p.evaluate(()=>{$("#modal").classList.remove("on");STK32.length=0;});
 if(NEWRE&&process.env.NEW)await p.evaluate(s=>{window.NEW135=s;},process.env.NEW);if(NEWV)await p.evaluate(s=>{window.NEWV146=s.val;window.NEWK146=s.key;},NEWF);

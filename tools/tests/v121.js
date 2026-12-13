@@ -17,7 +17,7 @@ let r=await p.evaluate(()=>{const us=[];cities90().forEach((C,n)=>{if(C.ctry===U
 T(r.la.length>=4&&r.la.includes("San Diego I-5")&&r.la.includes("Fresno SR-99")&&new Set(r.la).size===r.la.length,"Los Angeles has its roads ("+r.la.length+"; US-101 to San Jose since v126): "+r.la.join(", "));
 T(r.us.every(x=>x[1]>0),"every US city is on a road ("+r.us.length+" cities)");T(r.none.length<=5/* v146: Manaus (the Amazon) and Bissau stand as far from every other city as Lagos and Auckland */,"cities with no road (islands): "+(r.none.join(", ")||"none"));T(r.sym,"every road runs both ways");
 T(r.hop.join()==="1,2,2,9","one road to San Diego, two to Tijuana, two from Fresno to San Francisco, none near Miami");T(r.km[0]>150&&r.km[0]<210&&r.km[1]>350&&r.km[1]<420,"distances: LA–San Diego "+r.km[0]+" km, Detroit–Chicago "+r.km[1]+" km");
-T(r.sis[0]==="Los Angeles: San Diego"&&r.sis[2]==="Fresno: San Jose"&&/Santa Ana.*Las Vegas|Las Vegas.*Santa Ana/.test(r.sis[4])&&r.sis[5]==="Miami: New York City"&&r.sis[6]==="Detroit: Chicago","sister cities: "+r.sis.slice(0,7).join(" · "));
+T(r.sis[0]==="Los Angeles: San Diego"&&r.sis[2]==="Fresno: San Jose"&&/Santa Ana.*Las Vegas|Las Vegas.*Santa Ana/.test(r.sis[4])&&/^Miami: New York City( \+|$)/.test(r.sis[5])/* v150: a later painted city may take Miami for a sister too */&&r.sis[6]==="Detroit: Chicago","sister cities: "+r.sis.slice(0,7).join(" · "));
 
 console.log("the real local outfits");
 r=await p.evaluate(()=>{const O=[...orgs34().values()],ids=O.map(o=>o.id),nw=O.filter(o=>o.loc121),T0=trees118b();
