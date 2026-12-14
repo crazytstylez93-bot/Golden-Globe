@@ -2,6 +2,10 @@
 
 Everything that stood in `HANDOVER.md` before 2026-12-10 (Session 71) and is history: the state of every earlier session, the roads ahead (all built), the owner's lists (built). Moved here verbatim; nothing was deleted. Search it, never read it whole. The full notes of each version are in `docs/SESSION_NOTES.md`.
 
+## Earlier state (Session 87 — v147; moved here in Session 89)
+
+**The game (Session 87, v147; in `main`):** **the farm towns' own outfits and the cartels that fit them.** Each of the 34 towns with land for a plantation names its cartels (from our fourteen; the first is the one it had) and has its own real outfits: 144 in 33 towns, at most 7 (Fresno keeps its four) — rows at the END of `OUT121` (`v:147`), each with eleven people, a relation, a raid house and a page; **no home district yet: the owner paints the maps first** (`docs/FARM_TOWNS.md`). An outfit joins the Underworld's lists only when we stand in its town or its relation has moved (`far147`). Every member carries a street name, so no name can equal a townsman's; the comparison: 0 changed (`OLD=… SKIP=none NEWF=same147.json node same25.js`). Test `v147.js`; the session note "Session 87"; code map v147.
+
 ## Earlier state (Session 76 — v136; moved here in Session 85)
 
 **The game (Session 76, v136; in `main`):** **1,000 more people in the California city hubs** — San Diego 240, San Jose 200, San Francisco 200, Santa Ana 130, San Bernardino 120, Fresno 110: 673 with a normal job (each of the 55 newest jobs once a hub), 198 for The Well (every seat in every hub), 129 experts (one professional of each kind a hub, 30 specialists, 39 lawyers). The second row of `BATCH135`; nothing stored. The old-game comparison: 0 of 19,164 changed. Test `v136.js` (25 checks). **The people plan of `docs/PEOPLE.md` › 9 is done.** Details: the session note "Session 76"; code map v136.
