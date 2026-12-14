@@ -1,0 +1,5 @@
+{
+"about": "v152: Reggio Calabria, Palermo and Avellino painted. Run it against v151's file (the last commit before v152). The key holds the new people: the district seats (p90_d_<city>_…), the people of the street of the new districts (the locals after each city's old eighteen) and the relatives of KIN127's six new rows (Palermo's recruits keep the relatives they had). `val` never matches.",
+"key": "^official\\|p90_d_(rc|pal|av)_|^registry\\|off\\|p90_d_(rc|pal|av)_|^local\\|(Reggio Calabria|Palermo|Avellino)\\|(1[89]|[2-9]\\d)$|^registry\\|loc\\|l91_(reggio_calabria|palermo|avellino)_(1[89]|[2-9]\\d)$|^registry\\|kin\\|k121_(73|127|162|326|475|599)$|^p90_d_(rc|pal|av)_|^l91_(reggio_calabria|palermo|avellino)_(1[89]|[2-9]\\d)$|^k121_(73|127|162|326|475|599)$",
+"val": "(?!)"
+}
