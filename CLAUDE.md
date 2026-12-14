@@ -101,7 +101,7 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 
 ## Traps (each one cost a session)
 
-- Never make a job that changes the world a `scope89`; memoised readers hand out copies; a wrapper added after a `scope89(...)` line runs outside that scope (v157: the alert check).
+- Never make a job that changes the world a `scope89`; memoised readers hand out copies.
 - Nothing redraws or refits a page on a timer; read every height first, then change the page (v79, v116).
 - The top frame and some pages are zoomed: divide a measured rectangle by the zoom before using it as style pixels; a fixed element has no `offsetParent` (use `getClientRects()`).
 - In a `.fill79` panel use `h4`, never `h3` (`fit71` turns `h3` blocks into tabs). An own pager is never `.pg71` (`fit71` deletes those). Inside a `.bt49` tile use spans, never `i` / `em`.
