@@ -2686,3 +2686,27 @@ Six lines "passed when run again": `v41` (at both heights), `v52`, `v89`, `v81`,
 
 **For the next chat.** No poster waits. v152 to v156 are on the work branch; `main` holds everything through v151 — merge on the owner's word (`BOTH=1 node run.js full` first). Seven farm towns still need a map (`docs/FARM_TOWNS.md`).
 
+## Session 89, sixth part — the merge of v152 to v156 (2026-12-14)
+
+**The owner:** "Run the full battery and merge then give me the zip file" — and, while it ran: "ok go on, merge and give me the zip when done, then also give me a handover text for a new chat".
+
+**Before the merge — the whole battery at both heights, three times** (the 141 tests of `full` without the group `city`, the two heights side by side; the group `city` and `audit30` at the end, on the final file). The first run found a real slowdown, the second a real old flaw; three tests were brought in line.
+
+**Run 1 (v156's file, `204b69f`).** At 1440: 139 passed; `v89` failed twice ("a day takes 35.7 ms", limit 30; "five alerts in one day: the Needs-you row drawn 3 times"), `clicks98` failed twice (a section tile's click — alone three of three, nothing changed). At 1294: 140 passed; `v89` failed twice (39.9 ms). Passed when run again at 1294: `v44`, `v62`, `v68`, `v86`, `v93`, `text119`, `clicks98`.
+
+- **A day's speed — a real slowdown of v152 to v156, repaired in place (`pcZones120`, v120).** A profile against `main`'s file (v151): `PLACE90` asks `pcZones120()` for the length of its list thousands of times a day, and the list was built anew each time — 4 ms a day with eighteen painted cities, 8 ms with thirty-five (a quarter of the day). The list is now kept on the function while no row and no zone was added (eleven callers, all only read it). A day alone on this machine: `main`'s file 23–36 ms, v156 before 28–39, after 18–27. (The machine is about two and a half times slower than the "≈10 ms alone" in the test's text.)
+
+**Run 2 (after the first repair, `ea91995`).** At 1440: 140 passed; `v108` failed twice ("standing still: the Path's next step" — the whisper runs on the real clock; alone 50 of 50, at both heights). At 1294: 139 passed; `v62` failed twice ("ask a contact: the answer NO"), `v89` failed twice (31.6 ms beside the battery; alone 21.5, 21.1, 20.3 — and once more "the Needs-you row drawn 3 times"). Passed when run again: `clicks98`, `v64`, `v68` (1440); `v108`, `v41`, `v82`, `v84`, `v86` (1294).
+
+- **The Needs-you row drawn once for every late alert — a real flaw since v93, on `main`'s file too (1 game in 8 there, 3 in 8 here), repaired in place (next to v89's `dayTick` wrapper).** v89 holds `renderAlerts` until its own `dayTick` wrapper ends; every later version wraps `dayTick` outside it, so the monthly alerts of `start93`, `month125` and `monthAlert118b` each drew the row again. A `boot` wrapper gives the outermost `dayTick` the same hold once — at boot every version has wrapped, also the ones to come. One draw a day on 100 days of ten games.
+- `v62.js` "ask a contact" — the test, not the game: the answer is a seeded roll of 95% at best, and the test read a NO receipt when the roll missed. It asks the first contact whose roll says yes (ten runs of ten).
+
+**Run 3 (the final game file, `4ce99da`).** At 1440: **141 passed, 0 failed.** At 1294: 140 passed; `v111` failed twice ("every opener gave a popup — none: alert list"). Passed when run again: `v82`, `v84`, `v111`, `clicks98` (1440); `v108`, `v118`, `v131`, `v137` (1294) — my probes ran beside this run.
+
+- `v111` "alert list" — the test, not the game, and not the alert hold (probed on the file from before it: the same): reports expire in real time (`expireAlerts`, from the frame), and beside the battery the popup walk reached that opener after the last report had gone. `pops111.js`: the opener makes a report when none is left, as the opener "alert" does since v117.
+
+**On the final file, alone (the machine free):** `v89`, `v111`, `v62`, `v108` at both heights — all passed (a day 19.3 and 18.4 ms; the row drawn once). The group `city` at both heights: 20 lines each, all passed — the walk of all thirty-five painted cities **2,368 passed, 0 failed at 1440 and at 1294**, `place` 0 gaps, `v120` to `v156`. `audit30` (the heavy game): no errors. The old-game comparison, v156's file before the repairs → the final file: 0 changed, 0 gone, 0 new (26,196 people). `text119` 26,197 and 26,192 people, `rete` 17. `dup.js` 0 twice; `reach.js` lists only the three kept names.
+
+**Said plainly.** Not run: `sim30` (twenty years; it is not part of `full`). `text119`'s first miss at 1294 in run 1 was not caught (it passed at both heights in runs 2 and 3). Tests on the real clock (`v108`'s whisper, a section tile's click in `clicks98`) pass alone and can miss beside a battery of two heights on this machine — an open point, no fault of the game. A save needs nothing: the two repairs keep no state.
+
+**The merge.** v152 to v156 merged into `main` with a merge commit and pushed; the work branch stays for the next versions (next: v157).

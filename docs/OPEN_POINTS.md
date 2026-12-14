@@ -437,6 +437,8 @@ Things for the owner to judge in the game, newest first, and every [PROPOSED] nu
 
 ## Moved from HANDOVER.md in Session 88
 
+- [x] ~~**Merge v152 to v156**~~ — done in Session 89 on the owner's word (the whole battery three times, two repairs in place; the session note "Session 89, sixth part"); the next versions stand on the work branch again until he says so.
+- [ ] **Tests on the real clock miss beside a full battery (tests, not the game; Session 89):** `v108` (the whisper's "standing still"), a section tile's click in `clicks98`, and — on a slow machine — `v89`'s day (18–27 ms alone here, limit 30) pass alone and can fail twice when two heights run side by side. Run the two heights one after the other, or give those tests a clock of their own.
 - [x] ~~**Merge v145 to v151**~~ — done in Session 88 on the owner's word (the whole battery first; the session note "Session 88, fifth part"); the next versions stand on the work branch again until he says so.
 - [x] ~~**Merge v137 to v144**~~ — done in Session 84 on the owner's word; the next versions stand on the work branch again until he says so.
 - [x] ~~**Eleven old tests fail on `main` too**~~ — done in v133b (Session 73, part 2): all eleven pass; ten were out of date, two real faults were found and fixed (the Kingpins list cut off; a full trap house that said nothing on the crew's line).
