@@ -89,7 +89,7 @@ T(r.locOk,"the district people come from their state's page — "+Object.entries
 T(!r.others.length,"no other city has one of these names"+(r.others.length?": "+r.others.slice(0,4).join(","):""));T(!r.pro,"no older professional, lawyer or specialist has one (v128's engine people aside)");T(r.treeLate===0,"no tree has one (the outfits have their own pools)");
 {const i=r.keys.indexOf("x121_spv"),tail=r.keys.slice(i+1,i+21);T(i>0&&tail.length===20&&tail[0]==="x121_zoe"&&tail[19]==="x121_westies"&&tail.every(k=>/^x121_/.test(k)),"the twenty new outfits stand at the end of the list, after San Jose's");}
 T(r.cul.join(" ")==="zoe:black chaldean:latino bath:ital potato:slav ghost:asian rudaj:white westies:white corp:latino","the outfits' people look like their own: "+r.cul.join(" "));
-T(r.order.join(" · ").indexOf("Miami")>=0&&r.order.filter(c=>c!=="Bogotá").length===5&&r.order.length<=6,"the five late cities of the United States keep their turn in the fill (and Bogotá since v151): "+r.order.join(" · "));
+T(r.order.join(" · ").indexOf("Miami")>=0&&r.order.filter(c=>c!=="Bogotá"&&c!=="Palermo"&&c!=="Tangier").length===5&&r.order.length<=8,"the five late cities of the United States keep their turn in the fill (and Bogotá since v151, Palermo since v152, Tangier since v154 — an older open city that got its map): "+r.order.join(" · "));
 r=await p.evaluate(()=>{const snap=()=>JSON.stringify([W2.bribes.map(b=>b.n),[...cities90().keys()].map(c=>locals91(c).map(x=>x.n))]);const a=snap();WF118=null;const b=snap();return a===b;});
 T(r,"a fresh fill gives the same names");
 

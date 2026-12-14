@@ -20,7 +20,7 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 
 | The task | Golden rules | Docs | Code map entries | Tests |
 |---|---|---|---|---|
-| A new **painted city** (districts) | 18, 24, 25 | `docs/CITY_PLAN.md`, `docs/GENERATION.md` (city) | v120, v121, v124, v126, v127, v148, v151 | group `city` at both heights + the old-game comparison |
+| A new **painted city** (districts) | 18, 24, 25 | `docs/CITY_PLAN.md`, `docs/GENERATION.md` (city) | v120, v121, v124, v126, v127, v148, v151, v152, v153 | group `city` at both heights + the old-game comparison |
 | A new **open city** (one unit) | 18, 23, 25 | `docs/GENERATION.md` | v90, v91, v97, v146, v147 | `place`, `v146`, `v147`, `v90` |
 | A new **state or country** | 18, 23, 25 | `docs/GENERATION.md`, `docs/PEOPLE.md` | v128, v129, v127, v126 | `place` (counts 400), `v128`, `v129` + the old-game comparison |
 | New **people**, a pool, a job, ties | 15, 16, 17, 19, 23, 25, 27 | `docs/PEOPLE.md` (› 9: the three job lists, the plan) | v118, v118b, v119, v125, v128, v132, v133, v134, v135, v136 | group `people` + `same25.js` |

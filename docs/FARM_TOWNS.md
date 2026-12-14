@@ -1,6 +1,6 @@
 # The farm towns — every country with land for a plantation, and its cities
 
-Made in Session 87 (v147) for the owner, who paints a map for each city. **22 countries, 34 cities; 24 still need a map** (painted: Fresno; Ciudad Victoria and Morelia since v148; Acapulco and Culiacán since v149; Kingston, Pinar del Río and Santiago de los Caballeros since v150; Pereira and Manaus since v151 — Bogotá, painted in v151 too, is an older city and not on this list of towns to paint).
+Made in Session 87 (v147) for the owner, who paints a map for each city. **22 countries, 34 cities; 7 still need a map** (none of them has a poster yet) (painted: Fresno; Ciudad Victoria and Morelia since v148; Acapulco and Culiacán since v149; Kingston, Pinar del Río and Santiago de los Caballeros since v150; Pereira and Manaus since v151; Reggio Calabria, Avellino and Palermo since v152; Bari, Pescara, Florence and Genoa since v153; Tirana, Tangier and Bissau since v154; Manila, Davao and Ipoh since v155; Al Ain, Taunggyi, Cairns and Mount Hagen since v156 — Bogotá, painted in v151 too, is an older city and not on this list of towns to paint).
 A town is one unit until its map is painted; a painted map brings districts, eight real streets a district, and a home district for each outfit below (`docs/CITY_PLAN.md`, golden rules 18, 24, 25).
 
 | Country | Cities |
@@ -17,16 +17,16 @@ A town is one unit until its map is painted; a painted map brings districts, eig
 | Bolivia | Cochabamba |
 | Paraguay | Pedro Juan Caballero |
 | Canada | Vancouver |
-| Italy | Reggio Calabria, Genoa, Florence, Pescara, Bari, Avellino, Palermo |
-| Albania | Tirana |
-| Morocco | Tangier |
-| Guinea-Bissau | Bissau |
-| United Arab Emirates | Al Ain |
-| Malaysia | Ipoh |
-| Philippines | Manila, Davao |
-| Myanmar | Taunggyi |
-| Australia | Cairns |
-| Papua New Guinea | Mount Hagen |
+| Italy | Reggio Calabria (painted), Genoa (painted), Florence (painted), Pescara (painted), Bari (painted), Avellino (painted), Palermo (painted) |
+| Albania | Tirana (painted) |
+| Morocco | Tangier (painted) |
+| Guinea-Bissau | Bissau (painted) |
+| United Arab Emirates | Al Ain (painted) |
+| Malaysia | Ipoh (painted) |
+| Philippines | Manila (painted), Davao (painted) |
+| Myanmar | Taunggyi (painted) |
+| Australia | Cairns (painted) |
+| Papua New Guinea | Mount Hagen (painted) |
 
 ## City by city
 

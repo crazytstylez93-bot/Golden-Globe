@@ -1,0 +1,5 @@
+{
+"about": "v155: Manila, Davao and Ipoh painted. Run it against v154's file (the last commit before v155). The key holds the new people: the district seats (p90_d_<city>_…), the people of the street of the new districts (the locals after each city's old eighteen) and the relatives of KIN127's nine new rows. `val` never matches.",
+"key": "^official\\|p90_d_(ma|da|ip)_|^registry\\|off\\|p90_d_(ma|da|ip)_|^local\\|(Manila|Davao|Ipoh)\\|(1[89]|[2-9]\\d)$|^registry\\|loc\\|l91_(manila|davao|ipoh)_(1[89]|[2-9]\\d)$|^p90_d_(ma|da|ip)_|^l91_(manila|davao|ipoh)_(1[89]|[2-9]\\d)$|^registry\\|kin\\|k121_(41|64|78|138|142|155|336|390|422)$|^k121_(41|64|78|138|142|155|336|390|422)$",
+"val": "(?!)"
+}

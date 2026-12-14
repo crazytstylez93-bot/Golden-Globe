@@ -36,7 +36,7 @@ const LIST=`(()=>{const own=k=>(G.own||[]).find(o=>o.k===k&&o.id&&o.id!=="own_h2
 	["stakes list",()=>listPop59a("stk")],["the table",()=>tableRaw82&&tableRaw82(org.id)],
 	["organisation",()=>org34(org.id)],["rung",()=>rank34(org.id,0)],["office",()=>offRole34(BROLES[0].id)],["blood",()=>blood46(cr[0],"kill")],
 	["telegram",()=>telegraph23("Chicago",["A line.","Another."],true)],["before the council",()=>chargePop46(cr[0])],
-	["alert list",()=>v9AlertList((G.alerts||[]).map(a=>a.id))],["briefing old",()=>{briefOpen13();}],["briefing",()=>brief64&&brief64()],["needs",()=>more64()],["decision history",()=>hist68&&hist68()],
+	["alert list",()=>{/* reports expire in real time (expireAlerts, from the frame): on a slow or busy machine the walk reaches this opener after the last one has gone - make one, as the opener "alert" does */if(!(G.alerts||[]).length)alert({ic:"📌",title:"A test report",lines:["One line."],cat:"misc"});v9AlertList((G.alerts||[]).map(a=>a.id));}],["briefing old",()=>{briefOpen13();}],["briefing",()=>brief64&&brief64()],["needs",()=>more64()],["decision history",()=>hist68&&hist68()],
 	["how",()=>how107("Needs Respect 3")],
 	["dinner",()=>showDinner33()],["plan activity",()=>{const a=(ACT33||[])[0];a&&plan33(a.id||a[0]);}],["calendar",()=>cal81()],
 	["vacation",()=>bld43b("trip",PL43B[0].id||PL43B[0].k||PL43B[0][0])],

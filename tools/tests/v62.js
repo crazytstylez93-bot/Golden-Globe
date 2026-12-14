@@ -16,7 +16,8 @@ ok(r.frame&&r.ring&&r.tl===5&&r.st>=2&&r.go,"the project window (v88): the frame
 r=await p.evaluate(()=>{$("#pjGo").click();return {h:$("#modal.on .p62 .hd62 h3")?.textContent,stamp:$("#modal.on .stp62")?.textContent,lines:$$("#modal.on .rl62 .ln62").length,ppl:$$("#modal.on .pp62>div").length};});
 ok(r.h==="Shares bought"&&r.stamp==="PAID"&&r.lines>=5&&r.ppl>0,"JOIN ends with the receipt: "+r.stamp+", "+r.lines+" lines, "+r.ppl+" new contacts");
 r=await p.evaluate(()=>{Object.values(G.proj.contacts).forEach(c=>{c.rel=95;c.rk=4;});$("#modal").classList.remove("on");const y=prjAll().find(z=>prjPhase(z.p,PMON())<3&&z.p.size==="small"&&!prjMine(z.p.id).length&&prjFree(z.p,prjPhase(z.p,PMON()))>2);
-	askPop59a(y.p.id);const rows=$$("#modal .ar62").length;$("#modal [data-ago59a]").click();return {rows,h:$("#modal.on .p62 .hd62 h3")?.textContent,stamp:$("#modal.on .stp62")?.textContent};});
+	askPop59a(y.p.id);const rows=$$("#modal .ar62").length;/* the answer is a seeded roll (95% at best): ask the first contact whose roll says yes, so the receipt read below is the YES one on every seed */
+	const bs=[...document.querySelectorAll("#modal [data-ago59a]")],yes=bs.find(b=>{const cid=b.dataset.ago59a.split("|")[0],c=G.proj.contacts[cid];return c&&rng(G.seed+"|ask59a|"+y.p.id+"|"+cid+"|"+Math.floor(G.t))()*100<chance59a(c);})||bs[0];yes.click();return {rows,h:$("#modal.on .p62 .hd62 h3")?.textContent,stamp:$("#modal.on .stp62")?.textContent};});
 ok(r.rows>0&&r.h==="Shares bought"&&r.stamp==="YES","ask a contact: "+r.rows+" rows, the answer "+r.stamp);
 /* 3. The Budget */
 const src=fs.readFileSync('audit30.js','utf8');const setup=src.slice(src.indexOf("const r=await p.evaluate(()=>{")+"const r=await p.evaluate(()=>{".length,src.indexOf("return {own:G.own.length"));

@@ -1,0 +1,5 @@
+{
+"about": "v156: Al Ain, Taunggyi, Cairns and Mount Hagen painted. Run it against v155's file (the last commit before v156). The key holds the new people: the district seats (p90_d_<city>_…), the people of the street of the new districts (the locals after each city's old eighteen) and the relatives of KIN127's twelve new rows. `val` never matches.",
+"key": "^official\\|p90_d_(aa|tg|ca|mh)_|^registry\\|off\\|p90_d_(aa|tg|ca|mh)_|^local\\|(Al Ain|Taunggyi|Cairns|Mount Hagen)\\|(1[89]|[2-9]\\d)$|^registry\\|loc\\|l91_(al_ain|al-ain|alain|taunggyi|cairns|mount_hagen|mount-hagen|mounthagen)_(1[89]|[2-9]\\d)$|^p90_d_(aa|tg|ca|mh)_|^l91_(al_ain|al-ain|alain|taunggyi|cairns|mount_hagen|mount-hagen|mounthagen)_(1[89]|[2-9]\\d)$|^registry\\|kin\\|k121_(0|28|62|163|180|184|319|377|489|613|647|678)$|^k121_(0|28|62|163|180|184|319|377|489|613|647|678)$",
+"val": "(?!)"
+}

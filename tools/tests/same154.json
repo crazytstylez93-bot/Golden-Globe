@@ -1,0 +1,5 @@
+{
+"about": "v154: Tirana, Tangier and Bissau painted. Run it against v153's file (the last commit before v154). The key holds the new people: the district seats (p90_d_<city>_…), the people of the street of the new districts (the locals after each city's old eighteen) and the relatives of KIN127's nine new rows. `val` never matches.",
+"key": "^official\\|p90_d_(ti|ta|bi)_|^registry\\|off\\|p90_d_(ti|ta|bi)_|^local\\|(Tirana|Tangier|Bissau)\\|(1[89]|[2-9]\\d)$|^registry\\|loc\\|l91_(tirana|tangier|bissau)_(1[89]|[2-9]\\d)$|^p90_d_(ti|ta|bi)_|^l91_(tirana|tangier|bissau)_(1[89]|[2-9]\\d)$|^registry\\|kin\\|k121_(3|10|17|123|182|196|407|478|482)$|^k121_(3|10|17|123|182|196|407|478|482)$",
+"val": "(?!)"
+}

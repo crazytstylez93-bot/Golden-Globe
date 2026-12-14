@@ -2,6 +2,10 @@
 
 Everything that stood in `HANDOVER.md` before 2026-12-10 (Session 71) and is history: the state of every earlier session, the roads ahead (all built), the owner's lists (built). Moved here verbatim; nothing was deleted. Search it, never read it whole. The full notes of each version are in `docs/SESSION_NOTES.md`.
 
+## Earlier state (Session 87 — v147; moved here in Session 89)
+
+**The game (Session 87, v147; in `main`):** **the farm towns' own outfits and the cartels that fit them.** Each of the 34 towns with land for a plantation names its cartels (from our fourteen; the first is the one it had) and has its own real outfits: 144 in 33 towns, at most 7 (Fresno keeps its four) — rows at the END of `OUT121` (`v:147`), each with eleven people, a relation, a raid house and a page; **no home district yet: the owner paints the maps first** (`docs/FARM_TOWNS.md`). An outfit joins the Underworld's lists only when we stand in its town or its relation has moved (`far147`). Every member carries a street name, so no name can equal a townsman's; the comparison: 0 changed (`OLD=… SKIP=none NEWF=same147.json node same25.js`). Test `v147.js`; the session note "Session 87"; code map v147.
+
 ## Earlier state (Session 76 — v136; moved here in Session 85)
 
 **The game (Session 76, v136; in `main`):** **1,000 more people in the California city hubs** — San Diego 240, San Jose 200, San Francisco 200, Santa Ana 130, San Bernardino 120, Fresno 110: 673 with a normal job (each of the 55 newest jobs once a hub), 198 for The Well (every seat in every hub), 129 experts (one professional of each kind a hub, 30 specialists, 39 lawyers). The second row of `BATCH135`; nothing stored. The old-game comparison: 0 of 19,164 changed. Test `v136.js` (25 checks). **The people plan of `docs/PEOPLE.md` › 9 is done.** Details: the session note "Session 76"; code map v136.
@@ -627,3 +631,9 @@ Every version: no sideways scrolling at 2560 (Golden Rule, Session 18), old save
 **The game (Sessions 82–83, v142, v143; in `main`):** a file climbs on kinds of proof, has a budget a month and a lead with a nature who plans moves we may answer (v142); a killed or held person is missed — the clean-up popup, the tied file, protection by the step, 32 small reasons to talk (v143). Tests `v142.js`, `v143.js`; the session notes "Session 82", "Session 83". **A test's own file starts on the trail: `delete c.tr140` (or the test's `file()` helper); `see(100)` / `see(0)` force v143's roll.** The block and the patrols (v141): `docs/HANDOVER_ARCHIVE.md` › "Session 81, v141".
 
 **The game (Sessions 78–80, v138, v139, v139b; in `main`):** the gangs answer what we take from their corners and hit only what they found (v138); the cartels count the kilos that are not theirs and climb seven steps, Queen's Night is known in phases a city, every city counts (v139); a held man gives away only his part, by chance (v139b). Tests `v138.js`, `v139.js`. The paragraphs: `docs/HANDOVER_ARCHIVE.md` › "Sessions 78–79". Before: the archive › "Session 76", "Session 77".
+
+## Sessions 84–86, the handover's short paragraphs on v144 to v146 (moved here in Session 89)
+
+**The game (Sessions 85–86, v145, v146; in `main`):** the 24 landscapes with room for a plantation carry a real city's name (`WAS145`; the ids never change) and are full cities (65 → 94 cities); new: Acapulco, Ciudad Victoria, Guatemala City, Tirana; Guatemala and Albania hold 400 people each. **A late city (`Z146`) names its people from sixteen surnames of its own and is made last; the cartels' trees and the recruits' families never reach into it** (`NEWF=same146.json`). Tests `v145.js`, `v146.js`; the session notes "Session 85", "Session 86"; the archive › "Sessions 84–86".
+
+**The game (Session 84, v144; in `main`):** the board's three marks (orange border, red cross, a stamp), the trial of one person, the leak and the tip. Test `v144.js`; the session note "Session 84"; the archive › "Sessions 84–86". **In a test: `trial(name)` makes a running trial, `force(100)` / `force(0)` the verdict; with many files the page folds a file into a tab.**
