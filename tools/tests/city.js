@@ -22,7 +22,7 @@ for(const C of CITIES){
 	console.log("\n══ "+C+" ══");
 	// 1. the registry and the picture
 	let r=await p.evaluate(C=>{const P=PC120[C],Z=P.zones,ids=Z.map(z=>z.id);
-		return {img:P.img,w:P.w,h:P.h,state:P.state,place:P.place,first:P.first,n:Z.length,uniq:new Set(ids).size===ids.length,
+		return {img:P.img,w:P.w,h:P.h,state:P.state,ctry:P.ctry||"",place:P.place,first:P.first,n:Z.length,uniq:new Set(ids).size===ids.length,
 			inBy:Z.every(z=>SD_BY55.get(z.id)===z||SD_BY55.get(z.id)?.id===z.id),cityOk:Z.every(z=>z.city===C&&z.pl120===P.place),
 			fields:Z.filter(z=>!(z.n&&z.note&&z.path&&Array.isArray(z.t)&&z.t.length&&z.w>=1&&z.pop>=1&&isFinite(z.x)&&isFinite(z.y))).map(z=>z.id),
 			pw:Z.filter(z=>{try{return !(z.pw&&z.pw.length);}catch(e){return true;}}).map(z=>z.id),firstIn:ids.includes(P.first),
@@ -34,15 +34,17 @@ for(const C of CITIES){
 	T(fs.existsSync(path.resolve(__dirname,'../..',r.img)),"the picture is in the folder: "+r.img);
 	const sz=await p.evaluate(src=>new Promise(res=>{const i=new Image();i.onload=()=>res([i.width,i.height]);i.onerror=()=>res(null);i.src=src;}),r.img);
 	T(sz&&sz[0]===r.w&&sz[1]===r.h,`the picture loads at its size (${sz&&sz.join(" × ")})`);
-	const NZ=r.n,ST=r.state,FIRST=r.first,PLACE=r.place,IMG=r.img;
+	const NZ=r.n,ST=r.state,CTRY=r.ctry,FIRST=r.first,PLACE=r.place,IMG=r.img;
 	// 2. the map: open from the state panel
 	await clean(p);
-	await p.evaluate(([C,ST])=>{G.hub23[C]=1;showTab("map");G.ui.selState=ST;G.ui.selCity21=C;G.ui.dp47=1;setLevel("state");try{fold47();}catch(e){}renderPanel();},[C,ST]);await p.waitForTimeout(600);
-	const atlas=await p.$(`#dpanel [data-sd-atlas="${C}"]`);T(!!atlas,"the state panel offers OPEN THE CITY MAP");
+	// v148: a painted city abroad opens from its province (no first-contact talks: it is open with its continent)
+	if(CTRY)await p.evaluate(([CTRY,ST,PLACE])=>{{/* v151: a city on a continent that is closed at the start (South America) — its connections are made first */const k=(unit28(PLACE)||{}).cont||"na";G.cont=G.cont||{};if(!contState(k).open)G.cont[k]={open:1,rep:20};}showTab("map");go23("prov:"+CTRY+"|"+ST);G.ui.selPlace23=PLACE;G.ui.dp47=1;try{fold47();}catch(e){}renderPanel();},[CTRY,ST,PLACE]);
+	else await p.evaluate(([C,ST])=>{G.hub23[C]=1;showTab("map");G.ui.selState=ST;G.ui.selCity21=C;G.ui.dp47=1;setLevel("state");try{fold47();}catch(e){}renderPanel();},[C,ST]);await p.waitForTimeout(600);
+	const atlas=await p.$(`#dpanel [data-sd-atlas="${C}"]`);T(!!atlas,(CTRY?"the province panel":"the state panel")+" offers OPEN THE CITY MAP");
 	if(atlas)await atlas.evaluate(e=>e.click());else await p.evaluate(C=>enterSD55("",C),C);await p.waitForTimeout(900);
 	r=await p.evaluate(()=>({lv:G.ui.level,pc:G.ui.pc120,img:document.querySelector('#map2 image')?.getAttribute('href'),paths:document.querySelectorAll('#map2 path[data-zone55]').length,
 		crumbs:document.querySelector('#crumbs')?.textContent||"",name:name53().join(" ")}));
-	T(r.lv==="sd"&&r.pc===C,"the painted level opens on "+C);T(r.paths===NZ,`${r.paths} outlines drawn`);T(r.crumbs.includes(C)&&r.crumbs.includes(ST),"crumbs: "+r.crumbs.replace(/\s+/g," ").trim());
+	T(r.lv==="sd"&&r.pc===C,"the painted level opens on "+C);T(r.paths===NZ,`${r.paths} outlines drawn`);T(r.crumbs.includes(C)&&r.crumbs.includes(CTRY||ST),"crumbs: "+r.crumbs.replace(/\s+/g," ").trim());
 	T(r.name==="CITY "+C,"the name card reads "+C);
 	// 3. the outlines against their labels: each label point is inside its own outline and no other
 	r=await p.evaluate(C=>{const s=document.querySelector('#map2'),pt=s.createSVGPoint(),bad=[],over=[];
@@ -70,11 +72,11 @@ for(const C of CITIES){
 	T(acts>0&&!p._errs.length,`${acts} panel actions clicked without errors`+(p._errs.length?": "+p._errs.slice(0,2).join(" | "):""));
 	await p.screenshot({path:`shots/city_${C.replace(/\W+/g,"_")}_${H}.png`});
 	// 5. one building of every kind that fits somewhere in the city
-	r=await p.evaluate(C=>{const P=PC120[C],T0=[],_t=toast;toast=m=>T0.push(String(m));const n0=G.own.length,kinds={},put={};
+	r=await p.evaluate(C=>{const P=PC120[C],T0=[],_t=toast;toast=m=>T0.push(String(m));const n0=G.own.length,kinds={},put={};if(P.ctry){/* v148: abroad a farm needs a known crop and land rights */G.flags_qn=1;G.deals=G.deals||{};(CONT_INFO[P.cont||"na"].offers||[]).forEach(o=>{if(o.kind==="land")G.deals[o.id]=G.deals[o.id]||1;});}
 		SPECS.forEach(S=>{if(kinds[S.k])return;for(const z of P.zones){let f;try{f=specFits(S,z)[0];}catch(e){f=0;}if(!f)continue;const n=G.own.length;try{quiet13(()=>buyBuilding(S.id,z.id));}catch(e){T0.push("ERR "+e.message);}
 			if(G.own.length>n){kinds[S.k]=S.id;put[S.k]=z.id;break;}}});
 		toast=_t;const mine=G.own.slice(n0);mine.forEach(o=>o.ready=0);return {kinds:Object.keys(kinds),put,n:mine.length,err:T0.filter(x=>/ERR/.test(x)),ids:mine.map(o=>o.id)};},C);
-	T(r.n>=5&&!r.err.length,`${r.n} buildings bought: ${r.kinds.join(", ")}`+(r.err.length?" · "+r.err[0]:""));
+	T(r.n>=(CTRY?3:5)/* v148: abroad only La Cattedrale builds (HQ, warehouse, lab, farm) */&&!r.err.length,`${r.n} buildings bought: ${r.kinds.join(", ")}`+(r.err.length?" · "+r.err[0]:""));
 	const foc=await p.evaluate(C=>(focus119(C)||{}).m,C);if(foc==="farm")T(r.kinds.includes("farm"),"a farm city has a district where a farm fits");
 	if(foc==="lab")T(r.kinds.includes("lab"),"a lab city has a district where a lab fits");
 	const IDS=r.ids;
@@ -126,13 +128,13 @@ for(const C of CITIES){
 		enterSD55(FIRST);const fk=favKey23();enterSD55("",ALL.find(x=>x!==C)||C);go23(fk);const fav=G.ui.pc120===C&&G.ui.sdDistrict===FIRST;
 		enterSD55("",C);ladGo53(3);const up=G.ui.level;G.ui.selCity21=C;ladGo53(4);return {out,fav,fk,up,lv:G.ui.level,pc:G.ui.pc120};},[C,ALL,FIRST]);
 	T(!r.out.length,"switching with every other painted city and back"+(r.out.length?": fails with "+r.out.join(", "):""));T(r.fav,"a favourite ("+r.fk+") brings the district back");
-	T(r.up==="state"&&r.lv==="sd"&&r.pc===C,"the ladder goes up to the state and back into "+C);
+	T(r.up===(CTRY?"prov":"state")&&r.lv==="sd"&&r.pc===C,"the ladder goes up to the "+(CTRY?"province":"state")+" and back into "+C);
 	// 10b. the city links (v121): its road, the echo, a tie from Los Angeles, a headline to its sister city, the Links tab
 	r=await p.evaluate(C=>{const keep={v:JSON.stringify(G.v121||null),pl:JSON.stringify(G.rep23.pl||{}),heat:JSON.stringify(G.heat||{}),hl:JSON.stringify((G.v91&&G.v91.hl)||null)};
 		const V=v121Fix(),day=Math.floor(G.t),out={};
 		const R=roads121(C);out.roads=R.length;out.roadTxt=R.every(x=>x.to&&city90(x.to)&&x.road&&!/undefined|NaN/.test(x.road));out.sis=sisters121(C).map(s=>s.c);
-		// the echo: a name made in another city reaches this one (for Los Angeles: from San Diego)
-		const SRC=C==="Los Angeles"?"San Diego":"Los Angeles";G.rep23.pl=G.rep23.pl||{};G.rep23.pl["h:"+SRC]={l:0,u:400};V.echo={};for(let i=0;i<6;i++)echoMonthly121();out.echo=echo121(C).u;out.src=SRC;
+		// the echo: a name made in another city reaches this one (for Los Angeles: from San Diego; outside North America: from a city of its continent)
+		const SRC=C==="Los Angeles"?"San Diego":city90(C).cont!=="na"?[...cities90()].find(([n,X])=>n!==C&&X.cont===city90(C).cont)[0]/* v151: a name echoes inside a continent — for a city of another continent the name is made in a city of its own */:"Los Angeles";G.rep23.pl=G.rep23.pl||{};G.rep23.pl["h:"+SRC]={l:0,u:400};V.echo={};for(let i=0;i<6;i++)echoMonthly121();out.echo=echo121(C).u;out.src=SRC;
 		// a tie leads to it from Los Angeles (for Los Angeles: a tie leads out of it)
 		const RG=reg118();let tie=0;if(RG&&RG.k121)RG.k121.forEach((L,a)=>{const ra=RG.ix.get(a);if(!ra)return;L.forEach(k=>{const rb=RG.ix.get(k.x);if(!rb)return;
 			if(C==="Los Angeles"?(ra.city===C&&rb.city!==C):(rb.city===C&&(ra.city==="Los Angeles"||ours121(a))))tie++;});});out.tie=tie;

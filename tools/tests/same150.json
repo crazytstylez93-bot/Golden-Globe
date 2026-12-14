@@ -1,0 +1,5 @@
+{
+"about": "v150: Kingston, Pinar del Río and Santiago de los Caballeros painted. New: the district seats (p90_d_kin_… / p90_d_pin_… / p90_d_san_…), the people of the street of the new districts (the locals after the city's old eighteen) and the relatives of KIN127's new rows. same25.js counts a key that matches `key` as a person of this version; `val` never matches.",
+"key": "^official\\|p90_d_(kin|pin|san)_|^registry\\|off\\|p90_d_(kin|pin|san)_|^local\\|(Kingston|Pinar del Río|Santiago de los Caballeros)\\|(1[89]|[2-9]\\d)$|^registry\\|loc\\|l91_(kingston|pinar_del_rio|santiago_de_los_caballeros)_(1[89]|[2-9]\\d)$|^registry\\|kin\\|k121_(334|460|604|624|651|654|664|670|705)$|^p90_d_(kin|pin|san)_|^l91_(kingston|pinar_del_rio|santiago_de_los_caballeros)_(1[89]|[2-9]\\d)$|^k121_(334|460|604|624|651|654|664|670|705)$",
+"val": "(?!)"
+}

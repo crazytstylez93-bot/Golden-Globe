@@ -12,9 +12,9 @@ await p.evaluate(()=>{$("#modal").classList.remove("on");STK32.length=0;const x=
 const CITIES=[["Miami",14,"mia_downtown","oc_miami","Florida","miami"],["Detroit",18,"det_downtown","oc_detroit","Michigan","detroit"],["New York City",35,"nyc_midtown","oc_new_york_city","New York","new_york"]];let r;
 
 console.log("the hub table is untouched");
-r=await p.evaluate(()=>({len:HUBS.length,pc:Object.keys(PC120),zones:pcZones120().length,orgs:orgs34().size,trees:Object.keys(trees118b().o).length,out:OUT121.length}));
-T(r.len===21,"HUBS still has its 21 rows");T(r.pc.length===8&&r.pc.slice(-3).join()==="Miami,Detroit,New York City","eight painted cities: "+r.pc.join(", "));
-T(r.zones===144,"144 painted districts in all ("+r.zones+")");T(r.orgs===122&&r.trees===122,"122 organisations and 122 trees — v127's 120 and v128's two ("+r.orgs+", "+r.trees+")");
+r=await p.evaluate(()=>({len:HUBS.length,pc:Object.keys(PC120),zones:Object.keys(PC120).slice(0,8).reduce((n,c)=>n+PC120[c].zones.length,0),orgs:orgs34().size,trees:Object.keys(trees118b().o).length,out:OUT121.length}));
+T(r.len===21,"HUBS still has its 21 rows");T(r.pc.length>=8&&r.pc.slice(5,8).join()==="Miami,Detroit,New York City","the first eight painted cities end with Miami, Detroit and New York City (later ones follow them): "+r.pc.join(", "));
+T(r.zones===144,"144 painted districts in the first eight ("+r.zones+")");T(r.orgs===266&&r.trees===266,"266 organisations and 266 trees — v127's 120, v128's two and the 144 of the farm towns (v147) ("+r.orgs+", "+r.trees+")");
 
 for(const [C,NZ,first,pl,ST,img] of CITIES){
 	console.log(C+" is painted");
@@ -80,7 +80,7 @@ r=await p.evaluate(()=>{const o={};const last=n=>String(n).split(" ").slice(-1)[
 	Object.keys(T.o).forEach(id=>{const B=T.o[id];B.ppl.forEach((P,i)=>{let n="";try{n=name118b(B,i);}catch(e){}if(!n)return;if(ALL.has(last(n))||CA.has(last(n)))tl++;});});o.treeLate=tl;
 	o.keys=[...orgs34().keys()];o.cul=["x121_zoe","x121_chaldean","x121_bath","x121_potato","x121_ghost","x121_rudaj","x121_westies","x121_corp"].map(id=>{const B=T.o[id];const e=[...new Set(B.ppl.filter(q=>q&&!q.pid).map(q=>q.e))].join("+");return id.slice(5)+":"+e;});
 	o.old=["x_trinitarios"].map(id=>{const B=T.o[id];return B?[...new Set(B.ppl.filter(q=>q&&!q.pid).map(q=>q.e))].join("+"):"none";});
-	o.order=fillOrder126().filter(x=>x[2]).map(x=>x[0]+(x[3]?"+":""));return o;});
+	o.order=fillOrder126().filter(x=>x[2]&&(typeof Z146==="undefined"||!Z146.has(x[0]))/* v146: the late cities come after them */).map(x=>x[0]+(x[3]?"+":""));return o;});
 T(r.dup===0,"no surname stands on two pages, nor in California's ("+r.sizes+")");T(r.mix,"every page's mix adds up to 1 and every group has names enough");
 T(r.n.Florida===42&&r.n.Michigan===54&&r.n["New York"]===105,"201 new district officials: Florida "+r.n.Florida+", Michigan "+r.n.Michigan+", New York "+r.n["New York"]);
 T(r.book&&r.uniq,"each carries a surname from its own state's page, and no name twice");T(r.oldClean,"no older official has one (v128's engine seats aside)");T(r.ca,"Santa Ana's and San Jose's officials keep California's page");
@@ -89,7 +89,7 @@ T(r.locOk,"the district people come from their state's page — "+Object.entries
 T(!r.others.length,"no other city has one of these names"+(r.others.length?": "+r.others.slice(0,4).join(","):""));T(!r.pro,"no older professional, lawyer or specialist has one (v128's engine people aside)");T(r.treeLate===0,"no tree has one (the outfits have their own pools)");
 {const i=r.keys.indexOf("x121_spv"),tail=r.keys.slice(i+1,i+21);T(i>0&&tail.length===20&&tail[0]==="x121_zoe"&&tail[19]==="x121_westies"&&tail.every(k=>/^x121_/.test(k)),"the twenty new outfits stand at the end of the list, after San Jose's");}
 T(r.cul.join(" ")==="zoe:black chaldean:latino bath:ital potato:slav ghost:asian rudaj:white westies:white corp:latino","the outfits' people look like their own: "+r.cul.join(" "));
-T(r.order.join(" · ").indexOf("Miami")>=0&&r.order.length===5,"the five late cities keep their turn in the fill: "+r.order.join(" · "));
+T(r.order.join(" · ").indexOf("Miami")>=0&&r.order.filter(c=>c!=="Bogotá").length===5&&r.order.length<=6,"the five late cities of the United States keep their turn in the fill (and Bogotá since v151): "+r.order.join(" · "));
 r=await p.evaluate(()=>{const snap=()=>JSON.stringify([W2.bribes.map(b=>b.n),[...cities90().keys()].map(c=>locals91(c).map(x=>x.n))]);const a=snap();WF118=null;const b=snap();return a===b;});
 T(r,"a fresh fill gives the same names");
 

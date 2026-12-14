@@ -428,3 +428,10 @@ Things for the owner to judge in the game, newest first, and every [PROPOSED] nu
 ## Moved from HANDOVER.md in Session 82
 
 - [ ] **The split and the first deals (v137):** open Finances › The Plug › Deal Book — a telegram card (− and +, the split) and an offer's sheet (move the kilo bar). **My calls, say if you want them otherwise [PROPOSED]:** a telegram names a lot between 1 and 10 kg and you change it with − and + (ten kilos of cocaine up front is out of a beginner's reach); one kilo of a first lot is handed over on trust while no other buy is open (else a new player buys nothing before the first payday); Vic comes back 21 days after a polite no; Street Talk once in 30 days at most; an opportunity is announced from one hired hand on. **To decide, the split shows it:** under La Eme's renta methamphetamine and crack leave next to nothing a kilo (+$600 / +$1,200 at list price, a loss at a dearer price); the street pays for the cut the crew sells, not for the purity you buy (the stash keeps no purity); a supplier's price climbs up to +60 % when debts are paid late.
+
+## Moved from HANDOVER.md in Session 88
+
+- [x] ~~**Merge v145 to v151**~~ — done in Session 88 on the owner's word (the whole battery first; the session note "Session 88, fifth part"); the next versions stand on the work branch again until he says so.
+- [x] ~~**Merge v137 to v144**~~ — done in Session 84 on the owner's word; the next versions stand on the work branch again until he says so.
+- [x] ~~**Eleven old tests fail on `main` too**~~ — done in v133b (Session 73, part 2): all eleven pass; ten were out of date, two real faults were found and fixed (the Kingpins list cut off; a full trap house that said nothing on the crew's line).
+- [x] ~~**The people plan — my three readings**~~ — answered (Session 72): only 100 more normal jobs in all; "older jobs" = past jobs; no fixed 100 — the experts' lists join golden rule 27 and the normal jobs stay the bulk.
