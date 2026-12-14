@@ -28059,6 +28059,8 @@ addEventListener("message",()=>{IN89++;});
 let DT89=0,AL89=0;
 const _ra89=renderAlerts;renderAlerts=function(){if(DT89){AL89=1;return;}return _ra89.apply(this,arguments);};
 const _dt89=dayTick;dayTick=function(d){DT89++;try{return _dt89.apply(this,arguments);}finally{if(--DT89===0&&AL89){AL89=0;try{renderAlerts();}catch(e){}}}};
+/* v156, in place: the hold covers the whole day. Versions after v89 wrap dayTick outside the wrapper above, so their monthly alerts (start93, month125, monthAlert118b) each drew the Needs-you row again; at boot — when every version has wrapped — the outermost dayTick gets the same hold. */
+{const _b89=boot;boot=function(){if(!dayTick.h89){const _d=dayTick;dayTick=function(d){DT89++;try{return _d.apply(this,arguments);}finally{if(--DT89===0&&AL89){AL89=0;try{renderAlerts();}catch(e){}}}};dayTick.h89=1;}return _b89.apply(this,arguments);};}
 
 /* who24's index (in place, line of who24): a seat that changes holder makes it rebuild */
 ["clear34","seats34","genBribes"].forEach(n=>{const f=(0,eval)(n);if(typeof f!=="function")return;const w=function(){WI24.v++;try{return f.apply(this,arguments);}finally{WI24.v++;}};window.__w89=w;(0,eval)(n+"=window.__w89");});delete window.__w89;
