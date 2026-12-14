@@ -1,6 +1,6 @@
 # The farm towns — every country with land for a plantation, and its cities
 
-Made in Session 87 (v147) for the owner, who paints a map for each city. **22 countries, 34 cities; 14 still need a map** (seven of them have their poster in `docs/reference/cities/`: Manila, Davao, Ipoh — v155; Al Ain, Taunggyi, Cairns, Mount Hagen — v156) (painted: Fresno; Ciudad Victoria and Morelia since v148; Acapulco and Culiacán since v149; Kingston, Pinar del Río and Santiago de los Caballeros since v150; Pereira and Manaus since v151; Reggio Calabria, Avellino and Palermo since v152; Bari, Pescara, Florence and Genoa since v153; Tirana, Tangier and Bissau since v154 — Bogotá, painted in v151 too, is an older city and not on this list of towns to paint).
+Made in Session 87 (v147) for the owner, who paints a map for each city. **22 countries, 34 cities; 11 still need a map** (four of them have their poster in `docs/reference/cities/`: Al Ain, Taunggyi, Cairns, Mount Hagen — v156) (painted: Fresno; Ciudad Victoria and Morelia since v148; Acapulco and Culiacán since v149; Kingston, Pinar del Río and Santiago de los Caballeros since v150; Pereira and Manaus since v151; Reggio Calabria, Avellino and Palermo since v152; Bari, Pescara, Florence and Genoa since v153; Tirana, Tangier and Bissau since v154; Manila, Davao and Ipoh since v155 — Bogotá, painted in v151 too, is an older city and not on this list of towns to paint).
 A town is one unit until its map is painted; a painted map brings districts, eight real streets a district, and a home district for each outfit below (`docs/CITY_PLAN.md`, golden rules 18, 24, 25).
 
 | Country | Cities |
@@ -22,8 +22,8 @@ A town is one unit until its map is painted; a painted map brings districts, eig
 | Morocco | Tangier (painted) |
 | Guinea-Bissau | Bissau (painted) |
 | United Arab Emirates | Al Ain |
-| Malaysia | Ipoh |
-| Philippines | Manila, Davao |
+| Malaysia | Ipoh (painted) |
+| Philippines | Manila (painted), Davao (painted) |
 | Myanmar | Taunggyi |
 | Australia | Cairns |
 | Papua New Guinea | Mount Hagen |
