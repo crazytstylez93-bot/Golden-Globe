@@ -21226,7 +21226,7 @@ for(const zone of [...FR_ZONES120,...SB_ZONES124,...SA_ZONES126,...SJ_ZONES126,.
 /* a city name, a zone id or the city's old place id → the painted city, or "" */
 function pcCity120(x){if(!x)return "";if(PC120[x])return x;const z=SD_BY55.get(x);if(z)return z.city;for(const c in PC120)if(PC120[c].place===x)return c;return "";}
 function pcCur120(){const c=typeof G!=="undefined"&&G&&G.ui&&G.ui.pc120;return PC120[c]?c:SD55;}
-function pcZones120(){return Object.values(PC120).flatMap(p=>p.zones);}
+function pcZones120(){/* v156, in place: the list is kept while no row and no zone was added (PLACE90 asks for it thousands of times a day; with 35 painted cities building it anew cost a quarter of a day) */let k=0,n=0;for(const c in PC120){k++;n+=PC120[c].zones.length;}const key=k+"|"+n,f=pcZones120;if(f.c&&f.k===key)return f.c;f.k=key;return f.c=Object.values(PC120).flatMap(p=>p.zones);}
 function pcAll120(){return Object.keys(PC120);}
 function districts55(city) {
     return PC120[city] ? PC120[city].zones : city === "Los Angeles" ? DISTRICTS.filter(d => GEO.dist[d.id]) : [];
