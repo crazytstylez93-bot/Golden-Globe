@@ -12718,7 +12718,8 @@ const _pb29=PAGE_BIND.ops; PAGE_BIND.ops=function(s){if(_pb29)_pb29(s);try{addUp
 /* storage: trap houses hold what their corners sell in two weeks; warehouses by size [PROPOSED] */
 const TCAP29={apt:4.5,row:6,sfh:7.5,town:6,lux:9};
 function cap29(o){if(!o)return null;const level=x=>x.up19?.b==="B"?x.up19.t||0:0,house=x=>{const s=SPECS.find(s=>s.id===x.spec)||{};return typeof hold37==="function"?hold37(x):((x.k==="safe"?3:TCAP29[s.estate]||6)+level(x)*1.5)*2;},whBase=x=>{const s=SPECS.find(s=>s.id===x.spec)||{};return ([500,2000,10000]["SML".indexOf(s.s)]||500)*(1+level(x)*.5);},wh=x=>whBase(x)*(typeof fx38==="function"?1+cap38("store",fx38(x).store):1),sum=st=>Object.values(st||{}).reduce((a,v)=>a+Math.max(0,+v||0),0);
- if(o.k==="trap"||o.k==="safe"){const space=house(o),crews=G.sc24?.crews||[],demand=x=>crews.filter(c=>c.trap===x.id).reduce((a,c)=>a+needWk25(c),0),pool=sourceOf(o),same=x=>sourceOf(x)===pool,houses=G.own.filter(x=>["trap","safe"].includes(x.k)&&v10Ready(x)&&same(x)),need=demand(o),allNeed=houses.reduce((a,x)=>a+demand(x),0),allSpace=houses.reduce((a,x)=>a+house(x),0),stock=sum(pool);return {space,wk:space/2,need,out:need*4.3,used:!v10Ready(o)?0:allNeed?stock*need/allNeed:allSpace?stock*space/allSpace:0};}
+ if(o.k==="trap"||o.k==="safe"){const space=house(o),crews=G.sc24?.crews||[],demand=x=>crews.filter(c=>c.trap===x.id).reduce((a,c)=>a+needWk25(c),0),pool=sourceOf(o),same=x=>sourceOf(x)===pool,need=demand(o),T=(()=>{/* v157 (in place): the pool's totals are the same for every house of the pool — kept for a read-only scope */const M=M89.d?(M89.c.get("m157|pool29")||(M89.c.set("m157|pool29",new Map()),M89.c.get("m157|pool29"))):null,c=M&&M.get(pool);if(c)return c;
+		const houses=G.own.filter(x=>["trap","safe"].includes(x.k)&&v10Ready(x)&&same(x)),r={allNeed:houses.reduce((a,x)=>a+demand(x),0),allSpace:houses.reduce((a,x)=>a+house(x),0),stock:sum(pool)};if(M)M.set(pool,r);return r;})(),allNeed=T.allNeed,allSpace=T.allSpace,stock=T.stock;return {space,wk:space/2,need,out:need*4.3,used:!v10Ready(o)?0:allNeed?stock*need/allNeed:allSpace?stock*space/allSpace:0};}
  if(o.k==="wh"){const space=whBase(o),pool=sourceOf(o),ws=G.own.filter(x=>x.k==="wh"&&v10Ready(x)&&sourceOf(x)===pool),total=ws.reduce((a,x)=>a+wh(x),0),stock=sum(pool);return {space,used:v10Ready(o)&&total?stock*wh(o)/total:0,out:0,wk:0,need:0};}return null;}
 </script>
 <script>
@@ -40372,6 +40373,34 @@ Object.assign(KIN127,{"Nora Novak":{city:"Al Ain",rel:"cousin",tag:"mechanic",ct
 try{HOP121.clear();}catch(e){}
 TUTOR["main|Painted cities"]=(TUTOR["main|Painted cities"]||"")+"\nSince v156 Al Ain (15 districts), Taunggyi (15), Cairns (15) and Mount Hagen (10) are painted too — the first painted cities of the Emirates, Myanmar, Australia and Papua New Guinea; the last two are the first of Oceania and open with that continent's connections. Their districts are held by the city's own outfits — the exiles' cartels of Al Ain, the militias of Taunggyi, the motorcycle clubs of Cairns, Mount Hagen's raskol gangs — and La Cattedrale builds there. The Farm Atlas builds the Emirates' plantation on the walled farms of Mezyad, Shan's on the terraces of Mingalar Oo, Queensland's in the cane of Freshwater and the Highlands' in the coffee gardens of Ogelbeng.";
 /* ===================== end v156 ===================== */
+/* ===================== v157: the large game's day (Session 90, the owner: "Fix large game lag") =====================
+   No saved state. A day of a heavy game (400 buildings) spent half its time in the daily alert check: miss117 ran AFTER the memo scope of needsAll64
+   had closed, and asked every house's space, which asks every other house (house × house). Now the whole alert check is one read-only scope and the
+   space look-ups are kept for that scope only (by the building itself, never by a lookalike). Nothing the game decides changes: the same save played
+   on the old and the new file ends in the same world. */
+function m157(name,fn,copy){return function(o){if(!M89.d||arguments.length!==1||!o||typeof o!=="object"||o.id==null)return fn.apply(this,arguments);
+	const k="m157|"+name+"|"+o.id,e=M89.c.get(k);if(e&&e.o===o)return copy?copy(e.v):e.v;const v=fn.apply(this,arguments);M89.c.set(k,{o,v});return copy?copy(v):v;};}
+const CP157=v=>v&&typeof v==="object"?Object.assign({},v):v;
+cap29=m157("cap29",cap29,CP157);hold37=m157("hold37",hold37);fx38=m157("fx38",fx38);sourceOf=m157("sourceOf",sourceOf);
+needsAll64=scope89(needsAll64);
+/* The ties (v118): a pair group read every row of the Registry once for each group it was asked for, every day (the Registry is made again each day).
+   Now the rows are sorted into their groups once per Registry (gx157), and a group's pairs are drawn from its own list, in the same order, with the
+   same rules (the first row of a name, the dead and the minors left out, the v129 repair of a doubled name) — the pairs are the very same (v157.js). */
+const PO157=pairOf118;
+function gx157(R,mode){let X=R.gx157;if(!X||X.n!==R.rows.length||X.s!==R.ix.size)X=R.gx157={n:R.rows.length,s:R.ix.size};if(X[mode])return X[mode];
+	const pre=mode!=="w",kf=mode==="p"?pkey118:wkey118,G2=new Map(),pd=X.pd||(pre?new Map():null);let i=-1;
+	for(const x of R.rows){i++;if(x.minor||!x.n)continue;
+		if(pre){if(!STABLE125.has(x.src))continue;const own=R.ix.get(x.n)===x;if(x.src!=="pre"&&!own)continue;if(x.src==="pre"&&!own&&!pd.has(x.n)&&dup129(R,x.n))pd.set(x.n,i);}
+		else if(x.dead||R.ix.get(x.n)!==x)continue;
+		const k=kf(x);if(!k)continue;let g=G2.get(k);if(!g)G2.set(k,g={L:[],at:new Map()});if(g.at.has(x.n))continue;g.at.set(x.n,i);g.L.push(x.n);}
+	if(pre)X.pd=pd;return X[mode]=G2;}
+pairOf118=function(key,n,salt){const R=reg118();if(!R||!key||key==="w:ours"||BUILD118)return PO157.apply(this,arguments);const pk=key+"|"+salt;let M=R.pair.get(pk);
+	if(!M){const place=key.slice(0,2)==="p:",pre=place||/^w:pre:/.test(key),g=gx157(R,place?"p":pre?"wp":"w").get(key);M=new Map();
+		if(g){const L=g.L.slice().sort((a,b)=>h118(pk+"|"+a)-h118(pk+"|"+b));for(let i=0;i+1<L.length;i+=2){M.set(L[i],L[i+1]);M.set(L[i+1],L[i]);}
+			if(pre){const pd=R.gx157.pd;if(pd&&pd.size)g.L.forEach(d=>{const a=pd.get(d);if(a!=null&&a<=g.at.get(d)){const q=M.get(d);if(q){M.delete(d);M.delete(q);}}});}}
+		R.pair.set(pk,M);}
+	return M.get(n)||null;};
+/* ===================== end v157 ===================== */
 
 
 

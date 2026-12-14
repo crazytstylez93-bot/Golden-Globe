@@ -2,6 +2,10 @@
 
 Everything that stood in `HANDOVER.md` before 2026-12-10 (Session 71) and is history: the state of every earlier session, the roads ahead (all built), the owner's lists (built). Moved here verbatim; nothing was deleted. Search it, never read it whole. The full notes of each version are in `docs/SESSION_NOTES.md`.
 
+## Earlier state (Session 88 — v148 to v151; moved here in Session 90)
+
+**The game (Session 88, v148 to v151; in `main`):** **ten of the owner's posters are painted cities abroad: Ciudad Victoria, Morelia (v148), Acapulco, Culiacán (v149), Kingston, Pinar del Río, Santiago de los Caballeros (v150), Bogotá, Pereira, Manaus (v151)** (Bogotá 19 districts, the others 15; eight real streets and a focus a district; eighteen painted cities). A `PC120` row may carry `ctry` / `cont` (crumbs, ladder, province panel, breadcrumb and Farm Atlas follow). Abroad La Cattedrale builds, Bone 17 does not. The 50 outfits of v147 in the ten cities have their home districts; the district seats are named from a second page of surnames (`Z146.get(city).x`); the comparisons: 0 changed (`same151.json` against v147's file, eight seeds). Tests `v148.js`–`v151.js`, `city.js`; session notes "Session 88"; code map v148–v151.
+
 ## Earlier state (Session 87 — v147; moved here in Session 89)
 
 **The game (Session 87, v147; in `main`):** **the farm towns' own outfits and the cartels that fit them.** Each of the 34 towns with land for a plantation names its cartels (from our fourteen; the first is the one it had) and has its own real outfits: 144 in 33 towns, at most 7 (Fresno keeps its four) — rows at the END of `OUT121` (`v:147`), each with eleven people, a relation, a raid house and a page; **no home district yet: the owner paints the maps first** (`docs/FARM_TOWNS.md`). An outfit joins the Underworld's lists only when we stand in its town or its relation has moved (`far147`). Every member carries a street name, so no name can equal a townsman's; the comparison: 0 changed (`OLD=… SKIP=none NEWF=same147.json node same25.js`). Test `v147.js`; the session note "Session 87"; code map v147.

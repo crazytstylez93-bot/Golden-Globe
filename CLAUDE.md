@@ -33,7 +33,7 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 | **Jobs** (heists, raids, contracts), **rivals' moves** | 4 | — | v92, v94, v95, v96, v99, v138–v144 | group `jobs` |
 | **Money, deals, law** | §3 a deal has an end date | — | v36, v72, v82, v137, v41, v42, v140, v142–v144 (cases) | groups `money`, `jobs` |
 | **The look** | 11, 21 | `docs/reference/v62/*.jpg`, `docs/reference/vespara/DESIGN_BRIEF.md` | v62, v102, v105 | group `look` |
-| **Bugs, lag, dead code** | §3 fast, nothing rebuilds a page | — | v89, v97b, v116 | `lag97`, `audit30`, `dup.js`, `reach.js` |
+| **Bugs, lag, dead code** | §3 fast, nothing rebuilds a page | — | v89, v97b, v116, v157 | `lag97`, `audit30`, `dup.js`, `reach.js` |
 
 ## Keep it cheap (the owner, Session 71)
 
@@ -101,7 +101,7 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 
 ## Traps (each one cost a session)
 
-- Never make a job that changes the world a `scope89`; memoised readers hand out copies.
+- Never make a job that changes the world a `scope89`; memoised readers hand out copies; a wrapper added after a `scope89(...)` line runs outside that scope (v157: the alert check).
 - Nothing redraws or refits a page on a timer; read every height first, then change the page (v79, v116).
 - The top frame and some pages are zoomed: divide a measured rectangle by the zoom before using it as style pixels; a fixed element has no `offsetParent` (use `getClientRects()`).
 - In a `.fill79` panel use `h4`, never `h3` (`fit71` turns `h3` blocks into tabs). An own pager is never `.pg71` (`fit71` deletes those). Inside a `.bt49` tile use spans, never `i` / `em`.
