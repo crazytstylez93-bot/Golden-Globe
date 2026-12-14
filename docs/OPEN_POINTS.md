@@ -2,6 +2,8 @@
 
 Things for the owner to judge in the game, newest first, and every [PROPOSED] number waiting for his word. Moved out of `HANDOVER.md` on 2026-12-10 (Session 71), verbatim. `HANDOVER.md` keeps only the points of the newest sessions; a point answered by the owner is ticked here with a dated line, never deleted. Search it by version (`grep -n "v122" docs/OPEN_POINTS.md`), never read it whole.
 
+- [x] ~~**Resort estates are rarer in the market (seen at the merge of v145–v151):** the pool grew 268 → 412 places; a reserved share?~~ — decided 2026-12-14 (Session 89, the owner: "you do the resort estates"): **no reserved share**, no new number; the owner can overrule.
+- [x] ~~**Which Bari poster?**~~ — decided 2026-12-14 (Session 89, the owner: "do the poster you want for bari"): poster A, Santo Spirito in the corner (v153).
 - [x] ~~**Merge?**~~ — done (Session 76): v133b, v134, v135 and v136 are in `main`; the whole battery at both heights ran first.
 - [ ] **The 1,000 of the hubs (v136):** **my split, say if you want it otherwise [PROPOSED]:** San Diego 240, San Jose 200, San Francisco 200, Santa Ana 130, San Bernardino 120, Fresno 110; in each about two thirds normal jobs, a fifth for The Well, the rest experts (ten professionals a hub). They show in the Rolodex and in any seat's ⛲ The Well; By Job's WHERE lists a hub once we stand in it.
 - [ ] **Owner checks (older, still open):** the road's pace and kilos (v113 [PROPOSED]); the flair texts — the right tone?; the daily reputation amounts, the 40% monthly cap and the level floors (v115 [PROPOSED]).

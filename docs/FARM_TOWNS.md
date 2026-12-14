@@ -1,6 +1,6 @@
 # The farm towns — every country with land for a plantation, and its cities
 
-Made in Session 87 (v147) for the owner, who paints a map for each city. **22 countries, 34 cities; 21 still need a map** (painted: Fresno; Ciudad Victoria and Morelia since v148; Acapulco and Culiacán since v149; Kingston, Pinar del Río and Santiago de los Caballeros since v150; Pereira and Manaus since v151; Reggio Calabria, Avellino and Palermo since v152 — Bogotá, painted in v151 too, is an older city and not on this list of towns to paint).
+Made in Session 87 (v147) for the owner, who paints a map for each city. **22 countries, 34 cities; 17 still need a map** (painted: Fresno; Ciudad Victoria and Morelia since v148; Acapulco and Culiacán since v149; Kingston, Pinar del Río and Santiago de los Caballeros since v150; Pereira and Manaus since v151; Reggio Calabria, Avellino and Palermo since v152; Bari, Pescara, Florence and Genoa since v153 — Bogotá, painted in v151 too, is an older city and not on this list of towns to paint).
 A town is one unit until its map is painted; a painted map brings districts, eight real streets a district, and a home district for each outfit below (`docs/CITY_PLAN.md`, golden rules 18, 24, 25).
 
 | Country | Cities |
@@ -17,7 +17,7 @@ A town is one unit until its map is painted; a painted map brings districts, eig
 | Bolivia | Cochabamba |
 | Paraguay | Pedro Juan Caballero |
 | Canada | Vancouver |
-| Italy | Reggio Calabria (painted), Genoa, Florence, Pescara, Bari, Avellino (painted), Palermo (painted) |
+| Italy | Reggio Calabria (painted), Genoa (painted), Florence (painted), Pescara (painted), Bari (painted), Avellino (painted), Palermo (painted) |
 | Albania | Tirana |
 | Morocco | Tangier |
 | Guinea-Bissau | Bissau |

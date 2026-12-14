@@ -1,0 +1,5 @@
+{
+"about": "v153: Bari, Pescara, Florence and Genoa painted. Run it against v152's file (the last commit before v153). The key holds the new people: the district seats (p90_d_<city>_…), the people of the street of the new districts (the locals after each city's old eighteen) and the relatives of KIN127's twelve new rows. `val` never matches.",
+"key": "^official\\|p90_d_(ba|pe|fi|ge)_|^registry\\|off\\|p90_d_(ba|pe|fi|ge)_|^local\\|(Bari|Pescara|Florence|Genoa)\\|(1[89]|[2-9]\\d)$|^registry\\|loc\\|l91_(bari|pescara|florence|genoa)_(1[89]|[2-9]\\d)$|^p90_d_(ba|pe|fi|ge)_|^l91_(bari|pescara|florence|genoa)_(1[89]|[2-9]\\d)$|^registry\\|kin\\|k121_(22|33|94|95|99|103|110|121|134|136|181|571)$|^k121_(22|33|94|95|99|103|110|121|134|136|181|571)$",
+"val": "(?!)"
+}
