@@ -33,7 +33,7 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 | **Jobs** (heists, raids, contracts), **rivals' moves** | 4 | — | v92, v94, v95, v96, v99, v138–v144 | group `jobs` |
 | **Money, deals, law** | §3 a deal has an end date | — | v36, v72, v82, v137, v41, v42, v140, v142–v144 (cases) | groups `money`, `jobs` |
 | **The look** | 11, 21 | `docs/reference/v62/*.jpg`, `docs/reference/vespara/DESIGN_BRIEF.md` | v62, v102, v105 | group `look` |
-| **Bugs, lag, dead code** | §3 fast, nothing rebuilds a page | — | v89, v97b, v116 | `lag97`, `audit30`, `dup.js`, `reach.js` |
+| **Bugs, lag, dead code** | §3 fast, nothing rebuilds a page | — | v89, v97b, v116, v157 | `lag97`, `audit30`, `dup.js`, `reach.js` |
 
 ## Keep it cheap (the owner, Session 71)
 

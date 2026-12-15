@@ -159,6 +159,7 @@ For a new chat: one list per piece of the game, newest last. Details by version 
 - v79: the open page fits only when it changed (the lag and the lost clicks).
 - v89: the speed pass — a memo per read-only job, the top bar only on change, alerts once a day, the tree measured once; 93 KB of double code removed (`dup.js`, `reach.js`). A heavy day 44 → 19 ms.
 - v97b: the lag pass over the whole file — a heavy day 30 → 10 ms, the 1st 117 → 50 ms (a seat index instead of scanning thousands of seats; the ready buildings once a moment); Finances and Logistics no longer freeze every 1.5 s while the clock runs; Street Crews 1.1 → 0.2 s, Hearts and Laundering about half. Profile: `tools/tests/lag97.js`.
+- v157 (Session 90): **the large game's day** — the daily alert check is one read-only scope again and works out each house's space once (it asked every other house for each house); the ties draw a group from an index made once per Registry instead of reading all 27,000 rows for each group. lag97's heavy game: a day 101 → 47 ms (median), the 1st of the month 1,755 → 755 ms; the same world after 30 and 40 days on the old and the new file.
 
 ## Places
 - v89: `docs/GENERATION.md` — what to generate when a continent, a country or US state, or a city and its districts opens; sizes; the place engine.

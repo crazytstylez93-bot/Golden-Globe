@@ -2710,3 +2710,29 @@ Six lines "passed when run again": `v41` (at both heights), `v52`, `v89`, `v81`,
 **Said plainly.** Not run: `sim30` (twenty years; it is not part of `full`). `text119`'s first miss at 1294 in run 1 was not caught (it passed at both heights in runs 2 and 3). Tests on the real clock (`v108`'s whisper, a section tile's click in `clicks98`) pass alone and can miss beside a battery of two heights on this machine — an open point, no fault of the game. A save needs nothing: the two repairs keep no state.
 
 **The merge.** v152 to v156 merged into `main` with a merge commit and pushed; the work branch stays for the next versions (next: v157).
+
+## Session 90 — v157: the large game's day (2026-12-14)
+
+**The owner:** "Fix large game lag" (the open point of Session 79: a heavy day of about 235 ms, `bfOwn39b` the hottest line).
+
+**Measured first** (`lag97`'s heavy game: 401 buildings, 556 men, 231 houses, 400 seats on the payroll; saved once and played again on each file, so every number compares the same world): a day 101 ms median, 168 ms average; **the 1st of the month 1,755 ms** (v116: 42 ms) — the stall a player feels. `bfOwn39b` no longer shows (Session 89's repairs took it away); the day had two new hot spots.
+
+**1. The alert check.** `miss117` (v117: "a building is almost full") asked every house its space, and each house's space adds up the need and the room of every house in its pool — house × house × crews, every day. v89 made `needsAll64` a read-only scope, but the v117 wrapper and every later one run after that scope has closed. v157: `needsAll64=scope89(needsAll64)` again at the outermost; `cap29`, `hold37`, `fx38` and `sourceOf` are kept for the scope (`m157`: by the building object itself, `cap29` handed out as a copy); **in place**, the first `cap29` reads a pool's totals once per scope. The alert check: about 50 → 4 ms a day.
+
+**2. The ties.** Every opinion read (`rel44`, `tieOf118`) asks `pairOf118` for the person's place and work groups; each group not yet asked that day read all 27,000 rows of the Registry (with five wrapped key functions a row), and the Registry is made again every day. On the 1st (the hearts, the introductions, the suitors) that was about a second. v157: the rows are sorted into their groups once per Registry (`gx157`), and a group draws from its own list with the same rules. **Proved, not assumed:** every one of the 7,065 groups (× 2 salts, 66,644 pairs) of the heavy game and of a new game was drawn by the old and the new function — 0 different (old 187 s, new 0.4 s for all of them).
+
+**After** (the same heavy save): a day 101 → 47 ms median, 168 → 90 average; the 1st 1,755 → 755 ms. **The same world:** the heavy save played 40 days on v156's file and on v157's gives the same `G` (hash `884bac4033` on both, checked again after each of the two changes); `v157.js` repeats it for 30 days (`b47f7a5e5d` on both).
+
+**Left as it is, said plainly.** The Registry is still made again every day (about 10 ms) and after newcomers on the 1st (40–75 ms a time): making it last longer could change who is drawn (golden rule 25). The first day after loading a heavy save takes about 0.6 s (the Registry and the world fill). What is left of a day is spread thin (nothing above 12 ms: the cases, the rivals' moves, the master plans). No screen changed, so no screenshot.
+
+**Checks (on the final file):** `v157.js` 10 passed at 1440 and at 1294 (a fixed seed with doubled names), and with `SAVE` / `OLD`: the heavy save, 30 days on v156's and v157's file, the same world. `v117`, `v64`, group `smoke` (tabs2, old, mw28) and group `people` (v136 … v118b, `place` 0 gaps, `rete` 17, `text119` 26,189 people): all passed. `dup.js` 0 twice; `reach.js` lists only the three kept names. **`lag97`** (a fresh heavy game, alone): a day 72 ms on average, 52 median, the 1st 460 ms (Session 79: about 235 ms a day); no errors. **Seen, not changed (not this task):** all 139 pages together take 15.9 s in that game (v116: 9.0 s for 135 pages), and the clock at ×1 runs at about 32 frames a second there — a page pass is a session of its own.
+
+## Session 90, second part — the merge of v157 (2026-12-15)
+
+**The owner:** "Run battery and merge".
+
+**The battery, the whole of `full` at both heights** (the 1440 pass alone first; the 1294 pass beside its end, then alone; the runner's single run would not fit in two hours): **1440 — 143 tests, all passed**, three after one miss (`v75`, `v86`, `v133`); `city` 2,368 passed, `place` 0 gaps, `text119` 26,200 people, `clickall` 139 pages and 3,727 clicks. **1294 — 142 of 143 passed**, three after one miss (`v93`, the known open point; `v133`; `text119`, 26,208 people), `city` 2,368 passed; `v108` failed twice.
+
+**Were the misses v157's?** Each was run again alone, on v157's file and on v156's (the last commit before v157): `v75` and `v86` 0 misses in 4 runs on either file (they miss only on a busy machine); `v133` misses 1 run in 4 on **both** files, always "the job is remembered on the hire" (a mechanic); `v108` misses 1 run in 2 at 1294 on **both** files, even alone, always "standing still: the Path's next step" (a whisper on the real clock). So none comes from v157; the three old flaws are in `docs/OPEN_POINTS.md` › "Found in Session 90".
+
+**`audit30`** (the heavy game, alone): no errors. **`dup.js`** 0, **`reach.js`** only the three kept names (Session 90, first part). **The merge.** v157 merged into `main` with a merge commit and pushed; the work branch stays for the next versions (next: v158).
