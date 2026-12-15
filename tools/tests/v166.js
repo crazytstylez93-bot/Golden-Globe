@@ -79,7 +79,7 @@ T(r.grew>0&&r.kb<120,"  120 days post "+r.grew+" times by themselves; the Feed w
 await p.evaluate(()=>{const S=JSON.parse(JSON.stringify(G));delete S.v166;localStorage.setItem(SAVE_KEY,JSON.stringify(S));});
 await p.reload();await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(900);
 r=await p.evaluate(()=>{const c=document.querySelector("#modal .ch");if(c)c.click();$("#modal").classList.remove("on");pause();save=function(){};const o={no:!G.v166};
-	paper("SHOTS FIRED AFTER THE LOAD","Fine.","Los Angeles");o.post=!!G.v166&&G.v166.posts.length===1;manage("dossier","Front Pages");o.page=!!document.querySelector(".fd166");return o;});
+	paper("SHOTS FIRED AFTER THE LOAD","Fine.","Los Angeles");o.post=!!G.v166&&G.v166.posts.filter(x=>x.src==="paper").length===1;manage("dossier","Front Pages");o.page=!!document.querySelector(".fd166");return o;});
 T(r.no&&r.post&&r.page,"  an old save without the Feed loads and posts "+JSON.stringify(r));
 const [mw]=await Promise.all([ctx.waitForEvent('page'),p.evaluate(()=>openMapWindow())]);const merr=[];mw.on('pageerror',e=>merr.push(e.message));
 await mw.waitForLoadState();await mw.waitForFunction(()=>typeof G!=='undefined'&&G&&G.ui);await mw.waitForTimeout(1500);

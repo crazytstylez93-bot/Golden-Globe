@@ -41225,14 +41225,22 @@ function size166(t){t=String(t||"").toUpperCase();if(/INTERPOL|INTERNATIONAL|WOR
 function pf166(sz,k,id){const f=frac(G.seed,"pf166",id);if(sz==="street")return k==="drug"||k==="police"?"corner":f<.5?"chirp":"corner";if(sz==="city")return "city";if(sz==="state")return "wire";return "disp";}
 function post166(o){if(!G||(typeof MAPWIN!=="undefined"&&MAPWIN))return null;const V=v166Fix();const id=++V.seq,t=(o.h||"")+" "+(o.t||"");
 	const sz=o.sz||"city",k=o.k||topic166(t),p={id,d:o.d!=null?o.d:Math.floor(G.t),pf:o.pf||pf166(sz,k,id),sz,c:o.c||"Los Angeles",ic:o.ic||"",h:o.h||"",t:o.t||"",k,us:o.us!=null?o.us:(us166(t)?1:0)};
-	if(o.by!=null&&o.by>=0)p.by=o.by;if(o.pid)p.pid=o.pid;if(o.who)p.who=o.who;if(o.it&&o.it.length)p.it=o.it.slice(0,4);if(o.src)p.src=o.src;
+	if(o.by!=null&&o.by>=0)p.by=o.by;if(o.pid)p.pid=o.pid;if(o.who)p.who=o.who;if(o.it&&o.it.length)p.it=o.it.slice(0,4);if(o.src)p.src=o.src;if(o.re)p.re=o.re;
 	V.posts.push(p);if(V.posts.length>V166.keep)V.posts.splice(0,V.posts.length-V166.keep);return p;}
 /* the sources: where the world already speaks */
 let SEAT166=null;
 {const _e=ev161;ev161=function(b){SEAT166=b;try{return _e.apply(this,arguments);}finally{SEAT166=null;}};}
 function seatSz166(b){let g="";try{g=govOf162(b)||"";}catch(e){}const k=String(b.scope||"").slice(0,1);if(g==="c:"+USA23)return k==="n"||k==="s"?"state":"city";return g?"world":"city";}
 {const _p=paper;paper=function(head,sub,city){const r=_p.apply(this,arguments);try{const L=G&&G.papers,q=L&&L[L.length-1];if(q&&q.head===head){const sz=SEAT166?seatSz166(SEAT166):size166(head+" "+sub);
-	post166({h:head,t:sub,c:sz==="world"&&SEAT166?String(SEAT166.place||q.city):q.city||city,sz,by:sz==="city"?q.by:null,pid:q.id,src:"paper"});}}catch(e){console.warn("v166",e);}return r;};}
+	const np=post166({h:head,t:sub,c:sz==="world"&&SEAT166?String(SEAT166.place||q.city):q.city||city,sz,by:sz==="city"?q.by:null,pid:q.id,src:"paper"});if(np&&!SEAT166)echo166(np);}}catch(e){console.warn("v166",e);}return r;};}
+/* the street answers a city story: one seeded reaction on a social platform (text from ECHO166; nothing new is told) */
+const ECHO166={shots:["Sirens all over {p} right now. Anybody know what happened?","Heard shots near {p}. Everybody stay inside tonight.","Whole block lit up blue. Again."],
+	police:["Cops on every corner in {p} tonight. Something's going on.","Three cruisers just flew past the laundromat.","They're stopping every car on the boulevard. Take the long way."],
+	drug:["Prices on the corner went crazy this week.","Whatever they're selling in {p} lately, people can't stop talking about it.","Saw the news. Everybody on the block already knew."],
+	death:["Candles on the steps tonight. Rest easy.","{p} lost another one."],mood:["{p} doesn't feel the same lately.","New faces on the block. Nobody knows whose."],
+	money:["Who is buying up {p}? Asking for my rent.","Another new place opened. Cash only, of course."],talk:["Did everybody see this?","Not surprised. Not even a little.","This is all anyone in {p} is talking about."]};
+function echo166(np){if(np.sz!=="city"||!ECHO166[np.k]&&np.k!=="talk")return null;const L=ECHO166[np.k]||ECHO166.talk,f=frac(G.seed,"echo166",np.id),pf=f<.4?"chirp":f<.6?"loop":f<.75?"snap":"corner";
+	return post166({pf,sz:"street",c:np.c,ic:np.ic,t:L[Math.floor(frac(G.seed,"echt166",np.id)*L.length)].replace("{p}",place166(np)),k:np.k,us:np.us,src:"echo",re:np.id});}
 {const _l=logA164;logA164=function(o){const r=_l.apply(this,arguments);try{if(o&&o.line){const tf=/task force/i.test(o.line),own=o.s>=66;
 	if(o.head)post166({ic:o.ic,h:o.head,t:o.sub,sz:tf?"state":own?"street":"city",pf:tf?"wire":own?"block":"city",src:"v164",k:tf?"police":"mood"});}}catch(e){console.warn("v166",e);}return r;};}
 {const _f=fpMake164;fpMake164=function(day){const ed=_f.apply(this,arguments);try{if(ed)post166({d:day,pf:"city",sz:"city",ic:"🗞️",h:"THE MONTH ON THE STREET: "+ed.head,t:ed.sub,it:(ed.items||[]).map(i=>(i.ic||"▪")+" "+i.t),k:"digest",src:"month"});}catch(e){console.warn("v166",e);}return ed;};}
@@ -41290,7 +41298,7 @@ function card166(p,full){const P=PF166[p.pf]||PF166.chirp,news=P.k==="news",N=nu
 	const C=full?comments166(p):[],cm=C.length?`<div class="cm166">${C.map(c=>`<div class="c166${c.clue?" cl166":""}"><span class="av166" style="--h:${c.hue}">${esc(c.av)}</span><div><b>${esc(c.h)}</b> ${link76(c.t)}<span class="cl">♥ ${c.l}</span></div></div>`).join("")}</div>`:"";
 	return `<div class="po166 pf-${p.pf}" data-po166="${p.id}" style="--pc:${P.c}">${head}${body}${it}${pic}${st}${cm}</div>`;}
 /* --- 4. the pop-up: the post instead of the spinning newspaper --- */
-function popOk166(p){return p.pf!=="hush"&&!!V166.pop[p.sz]&&(p.src==="paper"||p.us||p.k==="digest"||p.src==="v164"||p.src==="v165"&&p.sz!=="street"||p.src==="v163"&&p.sz==="state");}
+function popOk166(p){return p.src==="paper"&&p.pf!=="hush"&&!!V166.pop[p.sz];}
 function pop166(){const V=G&&G.v166;if(!V||(typeof MAPWIN!=="undefined"&&MAPWIN))return false;if($("#modal").classList.contains("on"))return false;
 	const L=V.posts.filter(p=>p.id>V.seen&&popOk166(p));const last=V.posts.length?V.posts[V.posts.length-1].id:0;if(!L.length){V.seen=last;return false;}
 	V.seen=last;const p=L[L.length-1];let n=$("#paper");if(!n){n=document.createElement("div");n.id="paper";document.body.appendChild(n);}
