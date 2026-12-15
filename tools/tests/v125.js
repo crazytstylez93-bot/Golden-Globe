@@ -14,7 +14,8 @@ await p.evaluate(()=>{G.cash=5e6;G.dirty=5e6;G.secPerDay=1e9;});
 const days=n=>p.evaluate(n=>{for(let i=0;i<n;i++){G.t=Math.floor(G.t)+1;dayTick(Math.floor(G.t));$("#modal").classList.remove("on");STK32.length=0;}},n);
 
 console.log("the month: who came to town, who left");
-let r=await p.evaluate(()=>{const R0=reg118(),n0=R0.rows.length,probe=R0.rows.filter(x=>x.src==="wf"&&x.city==="Los Angeles").slice(0,40).map(x=>[x.n,ties118(x.n).filter(t=>t.ctx!=="pl125").map(t=>t.x+"|"+t.k).join(",")]);window.PROBE=probe;return {n0};});
+/* v161: an official's career hands his seat, and the ties to it, to a new holder (as v34 does for a man killed or framed); this check is about the month's newcomers, so the careers rest while it runs */
+let r=await p.evaluate(()=>{try{career161=function(){};}catch(e){}const R0=reg118(),n0=R0.rows.length,probe=R0.rows.filter(x=>x.src==="wf"&&x.city==="Los Angeles").slice(0,40).map(x=>[x.n,ties118(x.n).filter(t=>t.ctx!=="pl125").map(t=>t.x+"|"+t.k).join(",")]);window.PROBE=probe;return {n0};});
 await days(95);
 r=await p.evaluate(()=>{const V=G.v125,R=reg118(),nc=V.nc,rows=nc.map(c=>R.ix.get(c.n)),la=nc.filter(c=>c.city==="Los Angeles"),hl=G.v91.hl.filter(h=>/who came to town/.test(h.t));
 	const same=window.PROBE.filter(([n,t])=>{const now=ties118(n).filter(x=>x.ctx!=="nc125"&&x.ctx!=="wed125"&&x.ctx!=="pl125").map(x=>x.x+"|"+x.k).join(",");return now===t;}).length;

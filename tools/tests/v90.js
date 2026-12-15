@@ -12,9 +12,9 @@ const FILE='file:///home/user/Golden-Globe/GOLDEN_GLOBE.html';
 await p.goto(FILE);await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(600);
 await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.remove("on");pause();storyShow=function(){};celebrate=function(){};showDinner33=function(){};showFeast35=function(){};brief64=function(){};paper=function(){};
 	G.cash+=80e6;G.dirty+=20e6;["respect","trust","honor","fear","influence"].forEach(k=>G.rep[k]=60);});await p.waitForTimeout(300);
-/* 2. seats */
+/* 2. seats (v162: the governments' seats carry v90 too, with ids of their own g162_…; they are counted by v162.js) */
 r=await p.evaluate(()=>{const A=W2.bribes.map(b=>b.id+"|"+b.n),old=W2.bribes.filter(b=>!b.v90),pos=old.filter(b=>/^b\d+$/.test(b.id)).every((b,i)=>b.id==="b"+i);genBribes();const B=W2.bribes.map(b=>b.id+"|"+b.n);
-	const nw=W2.bribes.filter(b=>b.v90),ids=new Set(W2.bribes.map(b=>b.id));return {same:A.join()===B.join(),pos,n:nw.length,uniq:ids.size===W2.bribes.length,form:nw.every(b=>/^p90_[a-z0-9_]+_[a-z]+_\d+$/.test(b.id)),
+	const nw=W2.bribes.filter(b=>b.v90&&!b.g162),ids=new Set(W2.bribes.map(b=>b.id));return {same:A.join()===B.join(),pos,n:nw.length,uniq:ids.size===W2.bribes.length,form:nw.every(b=>/^p90_[a-z0-9_]+_[a-z]+_\d+$/.test(b.id)),
 		tokyo:nw.filter(b=>b.scope==="c:Tokyo").length,sd:nw.filter(b=>b.scope.startsWith("d:sd_")).length,sa:nw.filter(b=>b.scope==="c:"+OC23.city).length};});
 ok(r.same&&r.pos&&r.uniq,"the seats are the same after a second generation, the old ids keep their places, every id is unique");
 ok(r.n>200&&r.form&&r.tokyo>=8&&r.sd>=60&&r.sa>=8,"new seats with stable ids p90_<scope>_<role>_<i>: "+r.n+" (Tokyo "+r.tokyo+", San Diego's districts "+r.sd+", Santa Ana "+r.sa+")");

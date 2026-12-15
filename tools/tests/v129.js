@@ -1,4 +1,5 @@
 // v129: my rule first (golden rule 26) — no need blocks a seat or a rung; Lieutenants, Commanders and Capos in one layout with
+// v162: the cabinets' new seats (g162) are counted by v162.js, not here.
 // gold / green / dashed cards three a row; the late pages of names abroad; about fifteen kinds of national office in every country;
 // the tie of a duplicate name.
 // Run: node v129.js   (H=1294 for the lower screen)
@@ -17,7 +18,7 @@ r=await p.evaluate(()=>{const o={};const P=Object.keys(LATE129);o.pages=P.length
 	o.small=P.filter(k=>LATE129[k].l.length<30||LATE129[k].m.length<16||LATE129[k].f.length<16);
 	const last=n=>{const w=String(n).split(" ");for(let i=1;i<w.length;i++){const t=w.slice(i).join(" ");if(S.has(t))return t;}return "";};
 	const X=W2.bribes.filter(b=>b.x129),old=W2.bribes.filter(b=>!b.x129);o.x=X.length;o.ctry=new Set(X.map(b=>b.scope)).size;const ZS=new Set();if(typeof Z146!=="undefined")Z146.forEach(z=>z.l.forEach(l=>ZS.add(l)));/* v146: a country that has only late cities names its seats from its city's own surnames */o.late=X.filter(b=>last(b.n)||ZS.has(String(b.n).split(" ").slice(-1)[0])).length;o.oldLate=old.filter(b=>last(b.n)).map(b=>b.n).slice(0,5);
-	const per={};W2.bribes.filter(b=>/^y:/.test(b.scope)).forEach(b=>{(per[b.scope]=per[b.scope]||[]).push(b.role);});o.kinds=Math.min(...Object.values(per).map(L=>new Set(L).size));o.seats=Math.min(...Object.values(per).map(L=>L.length));o.nCtry=Object.keys(per).length;
+	const per={};W2.bribes.filter(b=>/^y:/.test(b.scope)&&!b.g162).forEach(b=>{(per[b.scope]=per[b.scope]||[]).push(b.role);});o.kinds=Math.min(...Object.values(per).map(L=>new Set(L).size));o.seats=Math.min(...Object.values(per).map(L=>L.length));o.nCtry=Object.keys(per).length;
 	const nm=W2.bribes.map(b=>b.n),cnt=new Map();nm.forEach(n=>cnt.set(n,(cnt.get(n)||0)+1));o.dup=X.filter(b=>cnt.get(b.n)>1).length;o.ids=X.every(b=>/^p90_y_[a-z_]+x129_[a-z]+_\d$/.test(b.id));o.price=X.every(b=>b.p>0&&b.rk>=3);
 	o.g=X.every(b=>gender53(b.n)===LG129.get(b.n));
 	/* nobody outside the late pages carries a late surname */

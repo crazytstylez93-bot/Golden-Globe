@@ -25,7 +25,7 @@ r=await p.evaluate(()=>{const L=locals91("Naples")[1],o0=op91(L),c0=clean()+G.di
 ok(r.f&&r.face&&r.d>=8&&r.d<=12&&r.paid===2450&&r.dis,"a local's file (portrait, six sentences); MEET costs $2,450, opinion +8 or more (v97: nearer the street, warmer), then waits a month "+JSON.stringify(r));
 /* 2. country officials */
 r=await p.evaluate(()=>{const A=W2.bribes.filter(b=>/^y:/.test(b.scope)).map(b=>b.id+"|"+b.n).join();genBribes();const B=W2.bribes.filter(b=>/^y:/.test(b.scope)).map(b=>b.id+"|"+b.n).join();
-	const it=W2.bribes.filter(b=>b.scope==="y:Italy");G.cont.eu={open:0,rep:0};const lock=bribeNeed(it[0]).some(w=>/continent/.test(w));
+	const it=W2.bribes.filter(b=>b.scope==="y:Italy"&&!b.g162);/* v162: the cabinets' new seats are counted by v162.js */G.cont.eu={open:0,rep:0};const lock=bribeNeed(it[0]).some(w=>/continent/.test(w));
 	const ids=new Set(W2.bribes.map(b=>b.id)).size===W2.bribes.length;G.payroll=G.payroll||[];const o5=it.filter(b=>!b.x129);return {n:o5.length,all:it.length,same:A===B&&A.length>0,lock,ids,form:o5.every(b=>/^p90_y_italy_[a-z]+_\d+$/.test(b.id)),nm:o5.every(b=>NM91.it[2].some(s=>b.n.endsWith(" "+s)))};});
 ok(r.n===5&&r.all===17&&r.same&&r.ids&&r.form&&r.nm,"every country abroad has its officials: Italy "+r.n+" of v91 (ids p90_y_italy_…, Italian names, the same every time) and "+r.all+" with v129's national offices");
 ok(r.lock,"a country's officials wait for the continent's connections");

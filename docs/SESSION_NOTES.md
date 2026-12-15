@@ -2750,3 +2750,57 @@ Six lines "passed when run again": `v41` (at both heights), `v52`, `v89`, `v81`,
 **The popups.** A new audit, `tools/tests/pops160.js`, opens all 141 popups of the popup audit and clicks one of every kind of clickable thing in each (tabs, names, links, buttons): 443 answered, 0 errors, 6 did nothing. Two were real and are fixed: a trap house's "what it needs" chips (🎒 baggers, 💊 a corner crew, 🚗 runners) had no click — v122 drew them after the file bound its buttons; and the calendar's "＋ N more" had no click at all — it now opens the entries that did not fit. The other four were the audit clicking a sit-down or a notice it had already answered (the game ignores a second answer, rightly) and a drop-down (a select answers on change). After the fixes: 0 did nothing.
 
 **Tests run** (no battery, the owner's word): `v158`, `v159`, `v160` at both heights; `look` (12), `v103`, `v59`, `v79`, `v81`, `v70`, `v95`, `v65`, `v112`, `v93`, `v108`, `v113`, `how107`, `v46`, `v46b`, `v106`, `v76`, `v111` — all passed.
+
+## Session 91 — v161: the actors live (2026-12-15; the owner: "split in 5 sessions and start with the first one")
+
+**The plan.** `docs/WORLD_PLAN.md` is five sessions now (v161 the actors live · v162 governments, structure and meter · v163 governments bite and change + the battery and a merge · v164 the street breathes · v165 people live on and remember + the proof).
+
+**Officials' careers.** On the 1st of a month each of the 4,606 seats may change hands, in its own month of the year: retirement (by age: 2 % under 62, 15 % to 67, 50 % past it), a scandal (1.5 %, more for a man on our payroll when federal heat is high), a transfer (3 %, appointed seats only), and on the 1st of December the elected seats whose year it is (`ELEC161`) lose the vote one time in four. The seat goes through v34's own `seat34`: a man a rank or two below (often ours: 50 % when one of ours stands there) or a stranger with a name nobody holds. A man of ours who falls takes the payroll with him and an alert names him; a big seat makes the paper. Nothing is stored beyond v34's seats. Measured: about 6 % of the seats a year (in 18 months: 136 transfers, 111 retirements, 80 lost votes, 78 scandals), at most 57 in a month (cap 60 with the vote).
+
+**The underworld fights itself.** What was there: v16's wars in Los Angeles (weekly, backing a side, guns, truce, a lost boss as a 14-day pause) and v118b's six hits a month between outfits in every city, with the tree's seats refilled. What v161 adds: (1) a war between two gangs of another city we work in — rolled on the 1st (20 % a city, one a city, three in all), then run by v16's own weekly tick, so the Street War page, Needs you, backing and guns work there; (2) the war's momentum moves a painted district's control (a rival shrinks, never vanishes: momentum stops at −0.6); (3) when v16 says a gang lost its boss in a war, the man is named — the highest of the outfit's set in that district, never the head of the whole outfit (first try took five heads in two years) — and v118b fills the chair after its delay.
+
+**Lag.** The heavy game's 1st of the month: `career161` about 50 ms, `war161` 1 ms; the run-to-run noise is ±100 ms (paired runs 762/813, 850/901, 927/952, 829/808). About 6 %, within the plan's 10 %; the median day unchanged.
+
+**Tests.** `v161.js` (15 checks, both heights). Note: a seed played twice in one page may give a refilled seat another outsider's name (v118b remembers the names of the page); a reload starts clean — the test compares the wars without that name.
+
+
+## Session 92 — v162: governments, the structure and the meter (2026-12-15; the owner: "Start Session 92", on my proposal: eight seats a country, the blocs of the plan, the meter display only)
+
+**What was there.** 4,606 officials in `W2.bribes`; 32 countries already held 17 national seats each (v128/v129: a minister, justice, finance, police, prosecutor, judges, customs, borders …), the US its federal agencies. Most of a cabinet therefore existed: v162 adds only the missing seats — a head of government, defence, the central bank, intelligence in each of the 32 countries (128), the US chain (president, vice president, attorney general, treasury, homeland security, defence, the Fed: 7), three seats a bloc (24) and five world seats (UN secretary-general and drug office, Interpol's secretary general and president, FATF's president): **164 new people, not the ~500 first guessed.**
+
+**The names.** Eighteen new pages of surnames (`GN162`), each surname checked to stand nowhere else in the file and to be no real politician's name; first names from the pages `LATE129` has (`GF162` where it has none). Each seat its own stream: adding a later seat renames nobody (`same25`: 0 changed, `same162.json`).
+
+**The structure.** Derived, never stored: 44 governments (33 countries with the US, 8 blocs, 3 world bodies). Every official — today's and the new — answers to a cabinet seat of his own government (`up162`); the person page says so, the popup lists the cabinet with holder, age, price and who is ours.
+
+**The meter.** −100…+100 a government, display only (v163 makes it bite): payroll there by rank, our legal name there, heat, open cases, projects, the papers; a bloc is its members' mean plus its own payroll, a world body the mean of all plus its payroll (FATF: dirty cash, Interpol: every case). On the country panel (map, both windows), the city page, the person page and a folded box at the top of Who's Who › Officials.
+
+**Found on the way.** (1) v34 re-applied stored seat changes before v90/v128/v129 added their seats, so after a reload a career change (v161) on those seats was lost; the outermost `genBribes` wrapper now runs `seats34()` last. (2) `bioGen25` wrote "in Dominican Rep.." — fixed in place (a place that ends in a full stop gets no second one). (3) v125's "nobody else's ties moved" failed since v161 (38/40 on v161, 40/40 on v160): a career hands the seat's ties to the new holder, as v34 already did for a killed official; the test now rests the careers. (4) v129 counted the new national seats; it now counts without `g162`.
+
+**Lag.** The heavy game's 1st of the month, v161 against v162 in pairs: 970/1070, 826/907, 951/972 ms — about +7 % (164 more seats for the careers and ages; within the plan's 10 %). The meter is made only when a screen shows it, once a day (`RP162`).
+
+**Clean.** `dup.js` 0 (twice); `reach.js` removed v34's first `extPage26("under","Officials",…)` (v162 registers the wrapped page) and lists only the three kept names.
+
+**Tests.** `v162.js` (15 checks, both heights), group `people`.
+
+## Session 93 — v163: governments bite and change (2026-12-15; the owner: "Start Session 93")
+
+**What was there to bite on.** The Plug's drops already roll a pickup risk (`pickupRisk24`: heat, car, size, escort); hub loads already travel for days (`ship31`, rolled on arrival by v80's `truck80` / `chance80`); washing goes through `launder` (10 % fee); trips and voyages go abroad (`v43b`, places with their country); cases name men (`c.team`, `c.sus42`); v161 hands seats over (`seat34`). v163 wraps these and adds nothing a player must click.
+
+**The bites.** Customs: the US meter (+1 point of pickup risk for every 10 below zero), a US border crackdown (+6), the supplier's own country. Ports: a storm shuts a port for days (loads wait and go on); a country under −60 shuts its ports to us and seizes a load kept out three weeks. The road: v80's chance of a stop +4 in a US border crackdown. The banks: FATF's grey list (+5 % on a wash, +10 % on the black list); a US banking clampdown freezes washing while the US meter is under −40. Extradition: a man named in an open case is arrested where he lands (25 % with a treaty, more when that country dislikes us); Luis gets only his lawyer's warning. The ambassador warns once when a country falls to "watched" or lower.
+
+**The change.** Every country votes on its own seeded calendar (terms 3–6 years; the US in January after the vote). Half the time the government changes: a new head and about 60 % of the cabinet, strangers all — a man of ours in it is lost — and the new government's meter is pulled halfway to zero and comes back over a year. A minister of ours (rank 4+) can fall when a case of ours in his country reaches stage 2 ("named in the case …").
+
+**The world calendar.** Worked out from the seed, never stored: storms at 21 ports in their seasons, border and banking clampdowns; the month's news on the 1st (only what touches us), the line at the top of the Governments box, each government's popup ("⚖️ What it does to you") and the country panel line.
+
+**A choice of mine.** A new game already stands at about −25 with Washington (v162 counts the heat of the district we work in), so the bank freeze needs −40, not zero; customs start at +3. [PROPOSED] like every number of `V163`.
+
+**Lag.** v163's own work on the heavy game's 1st: `tick163` 8–16 ms (elections 6–7, ambassadors 3–4, the calendar under 1), the `rep162` wrapper 2–3 ms. Whole-day runs of the same file scatter by ±150 ms (one run 1,945); twelve pairs, v162 against v163, in both orders: median 975 → 1,065 ms (about +9 %, within the plan's 10 %).
+
+**Tests.** `v163.js` (12 checks, both heights), group `money`.
+
+**The battery** (`BOTH=1 node run.js full`, the two heights run side by side; 149 tests each). Failed first, all fixed or proven and passed alone:
+- `v48` (1440): a Start here button that is neither "now" nor ready (v159) had no background and took the browser's grey — contrast 3.1. Fixed with CSS in the v163 block.
+- `v90`, `v91` (1440), `v154` (1440): they counted v162's four new seats a country as their own (the seats carry `v90` and a `y:` scope). The tests now leave `g162` seats to `v162.js` — the people group of Session 92 did not include them.
+- `v128` (1440): after a reload the clock ran ~2 s and could reach the 1st, where v161's careers hand seats to new names; the test now saves the game paused.
+- `v108` (both heights): "standing still longer: a trick" got the Path's hint while two batteries loaded the CPU (the test fakes clock ages); it fails the same way on main's v160 file under load and passes alone at both heights (50/50).
+All other runs passed; every re-run passes. `audit30`: no errors (649 s). Merged into `main` after it.

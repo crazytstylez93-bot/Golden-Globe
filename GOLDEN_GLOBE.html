@@ -8134,7 +8134,7 @@ function warTick16(w,day){const A=G.ai16,r=rng(G.seed+"|wt|"+w.id+"|"+day);w.wee
 	if(r()<.6){const win=delta>0?w.a:w.b,los=win===w.a?w.b:w.a;newsT16("warTick",{d:dn16(w.d[0]),n:ca+cb,w:fn16(win),l:fn16(los)},w.d[0]);}
 	[[w.a,0],[w.b,1]].forEach(([f,i])=>{if(w.cas[i]>=8&&!w["ld_"+f]&&r()<.15){w["ld_"+f]=1;A.succ[f]=day+14;home16(f).forEach(d=>A.m[d+"|"+f]=clamp((A.m[d+"|"+f]||0)-.15,-.6,.8));newsT16("leader",{a:fn16(f),d:dn16(w.d[0])},w.d[0]);}});
 	if(Math.abs(w.score)>=100||w.weeks>=w.len){w.end=day;const truce=Math.abs(w.score)<30,win=w.score>0?w.a:w.b,los=win===w.a?w.b:w.a;w.win=truce?"":win;
-		if(!truce){w.d.forEach(d=>{A.m[d+"|"+win]=clamp((A.m[d+"|"+win]||0)+.15,-.6,.8);A.m[d+"|"+los]=clamp((A.m[d+"|"+los]||0)-.2,-.6,.8);if(!DISTRICTS.find(x=>x.id===d).pw.some(p=>p[0]===win))A.inv[d+"|"+win]=Math.min(2.5,(A.inv[d+"|"+win]||0)+.5);});
+		if(!truce){w.d.forEach(d=>{A.m[d+"|"+win]=clamp((A.m[d+"|"+win]||0)+.15,-.6,.8);A.m[d+"|"+los]=clamp((A.m[d+"|"+los]||0)-.2,-.6,.8);if(!w.c161&&!DISTRICTS.find(x=>x.id===d).pw.some(p=>p[0]===win))A.inv[d+"|"+win]=Math.min(2.5,(A.inv[d+"|"+win]||0)+.5);});
 			if(w.back===win&&w.d[0]){G.b17power[w.d[0]]=(G.b17power[w.d[0]]||0)+1.5;alert({ic:"🤝",imp:1,cat:"ops",title:fn16(win)+" won — and remember who helped",lines:[`Bone 17 gets a share of ${dn16(w.d[0])}: +1.5 power there. ${fn16(win)} relation +10.`]});addRel(win,10);}}
 		addR16(w.a,w.b,truce?10:-10);newsT16("warEnd",{d:dn16(w.d[0]),w:fn16(truce?w.a:win),l:fn16(truce?w.b:los)},w.d[0]);}}
 function expand16(f,r,day){const A=G.ai16,homes=home16(f),opts=[];homes.forEach(h=>nb16(h).forEach(d=>{if(homes.includes(d))return;const c=control(d),b=c.find(x=>x.f==="bone17");if(b&&b.pct>45)return;opts.push(d);}));
@@ -11020,7 +11020,7 @@ function bioGen25(n){const f=first25(n),r=rng((G?G.seed:"")+"|bio25|"+n),p=a=>pi
 			`Nonna keeps a close eye on ${f}, as she does on everyone.`,minor?`Everyone at the table expects big things from ${f} one day.`:`${f} would do almost anything for the family, and the family knows it.`,
 			`To the neighbourhood ${f} is simply one of the Virellis, and that is protection enough.`].join(" ");}
 	const off=W2.bribes.find(b=>b.n===n);if(off){const yrs=3+Math.floor(r()*25);
-		return [`${n} serves as ${off.t.replace("🕶 ","")} in ${off.place}.`,`${f} has held the post for ${yrs} years and knows exactly how the place works.`,
+		return [`${n} serves as ${off.t.replace("🕶 ","")} in ${String(off.place).replace(/\.$/,"")}.`/* v162 (in place): a place that ends in a full stop ("Dominican Rep.") gets no second one */,`${f} has held the post for ${yrs} years and knows exactly how the place works.`,
 			off.honest?`${f} has a reputation for being honest, and so far it has held.`:`${f} has a reputation for being practical, which in ${off.place} means open to a conversation.`,
 			p(["A mortgage, two children in private school and a spouse with expensive taste make every month a little tight.","A divorce left the bank account thinner than the title suggests.","An elderly parent in a care home costs more than the salary covers.","A love of horse racing has never quite paid for itself."]),
 			p(["Lunch is always at the same restaurant, at the same table, at the same hour.","Weekends are for golf with people who matter.","The office door stays closed whenever the phone rings twice."]),
@@ -14202,8 +14202,7 @@ function bind34(){const tab=G.ui.tab||"under";$$("[data-f34]").forEach(b=>b.oncl
 	const s=$("[data-fc34]");if(s)s.onchange=()=>{uiF34().c=s.value;renderPage(tab);};
 	[["#gq34","q"],["#oq34p","q2"]].forEach(([sel,k])=>{const q=$(sel);if(!q)return;let t=0;q.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{uiF34()[k]=q.value;renderPage(tab);const n=$(sel);if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length);}},300);};});}
 extPage26("under","Gangs",gangPage34,bind34);extPage26("under","Syndicates",synPage34,bind34);extPage26("under","Biker Clubs",bikerPage34,bind34);
-addSec26("under","Who's Who","Officials");extPage26("under","Officials",offPage34,bind34);
-Object.assign(ICON26,{Officials:"🏛️"});
+addSec26("under","Who's Who","Officials");Object.assign(ICON26,{Officials:"🏛️"});
 TILE26["under|Officials"]=()=>{const n=payB97().length;return [n+" on payroll",false,"officials on your payroll"];};
 TILE26["under|Syndicates"]=()=>{const w=G.v34&&G.v34.renta.st==="war";return [w?"Eme: war":"14 + La Eme",w,w?"La Eme put a green light on Bone 17":""];};
 TILE26["under|Gangs"]=()=>{const e=Object.keys(FAC).filter(f=>FAC[f].kind==="gang"&&relOf(f)<=-40).length;return [[...orgs34().values()].filter(o=>o.kind==="gang").length+" gangs",e>0,e+" hostile"];};
@@ -35139,7 +35138,7 @@ function hit118b(T,by,vic,via,city,r,day,N){const B=T.o[vic];if(!B)return;const 
 	if(N.n<V118BB.news&&(city==="Los Angeles"||kn)&&G.ai16){N.n++;try{news16("street","🗣️",`${(org34o(by)||{}).n} hit the ${B.n} in ${city}: a ${title118b(B,B.seats[i].r)} ${why==="taken"?"was taken":"is dead"}${via&&org34o(via)?" — the "+org34o(via).n+" are behind it, people say":""}.`);}catch(e){}}}
 /* a week of a gang war (v16) leaves its dead on both trees */
 {const _w=warTick16;warTick16=function(w,day){const x=_w.apply(this,arguments);try{if(!MAPWIN&&w&&!w.end){[[w.a,w.b],[w.b,w.a]].forEach(([f,o])=>{const B=tree118bOf(f);if(!B||frac(G.seed,"wt118b",w.id+"|"+f+"|"+day)>=V118BB.war)return;
-	const us=(w.d||[]).map(d=>unitAt118b(B,"Los Angeles",d)).filter(u=>u>=0),S=B.seats.map((s,i)=>i).filter(i=>{const k=holder118b(B,i);if(k<0||tier118b(B,i)===0)return false;const Q=pers118b(B,k);return Q&&!Q.pid&&(us.length?us.includes(B.seats[i].u):seatCity118b(B,i)==="Los Angeles");});
+	const wc=w.c161||"Los Angeles",us=(w.d||[]).map(d=>unitAt118b(B,wc,d)).filter(u=>u>=0),S=B.seats.map((s,i)=>i).filter(i=>{const k=holder118b(B,i);if(k<0||tier118b(B,i)===0)return false;const Q=pers118b(B,k);return Q&&!Q.pid&&(us.length?us.includes(B.seats[i].u):seatCity118b(B,i)===wc);});
 	if(S.length)blood118b(B,S[Math.floor(frac(G.seed,"wi118b",w.id+"|"+f+"|"+day)*S.length)],"killed",tree118bOf(o)?o:"","",day);});}}catch(e){}return x;};}
 /* the sign of who did it: ours (Bone 17 on the street, La Cattedrale over a cartel) or the outfit's own */
 function sign118b(by,B){if(!by)return "";if(by==="us"){const c=B&&(B.kind==="syn"||B.kind==="broker");return `<span class="sg118b us ${c?"ct":"bn"}">${c?SVG47.catt:SVG47.b17}</span>`;}
@@ -40488,6 +40487,427 @@ function more160(root){const hid=[...root.querySelectorAll(".cc81 [data-ce81]")]
 	document.querySelectorAll("#modal [data-cm160]").forEach(b=>b.onclick=()=>evGo81(CE81[+b.dataset.cm160]));}
 {const _cb=calBind81;calBind81=function(root){const r=_cb.apply(this,arguments);try{root.querySelectorAll(".cc81 .ce81.mo").forEach(mo=>mo.onclick=()=>more160(root));}catch(e){}return r;};}
 /* ===================== end v160 ===================== */
+/* ===================== v161 — the officials' careers (Session 91, the living world 1 of 5: "officials have careers — promotion, retirement, a lost
+   election, a scandal; a bought man may rise with us or a stranger takes his seat") =====================
+   No saved state, no new page: v34's seat machinery (seat34 — a seat is never empty; a man a rank or two below steps up 60 % of the time, the payroll
+   follows our man up, the old holder goes to the officials' "gone" list, an alert names both) gets new reasons. Once a year, in the seat's own month
+   (seeded), each holder rolls: he retires (more likely past 62 and 67), falls in a scandal (more likely when he is ours and the feds are warm) or, if
+   appointed, is transferred away. On the 1st of December the seats whose vote fell in November change hands when their holder loses. When a seat
+   above empties, our own man below is the one who steps up half the time. Numbers V161 [PROPOSED]. Alerts only when it touches us (ours, introduced,
+   met) or the seat is high (rank 5+, also in the paper); the rest is one line a month. A new holder's name is checked against the world. */
+const V161={ret:[.02,.15,.5],age:[62,67],sc:.015,scFed:.0005,tr:.03,rise:.5,lose:.25,cap:20,capVote:40,big:5,fresh:365};
+/* elected seats: [the cycle in years, how its year is set] — e: every even year · m: the midterm (2026, 2030 …) · c: the city's own year · s: the state's own year · x: the seat's class */
+const ELEC161={nbc:[4,"c"],cc:[4,"c"],mayor:[4,"c"],da:[4,"c"],sheriff:[4,"s"],stasm:[2,"e"],congress:[2,"e"],stsen:[4,"x"],ltgov:[4,"m"],gov:[4,"m"],ag:[4,"m"],senator:[6,"x"]};
+let CAR161=0,NOLOW161=0;
+function md161(a,c){return ((a%c)+c)%c;}
+function elect161(b,y){const E=ELEC161[b.role];if(!E)return false;const [c,k]=E;
+	if(k==="e")return y%2===0;if(k==="m")return y%4===2;
+	if(k==="x"){const off=Math.floor(frac(G.seed,"el161",b.id)*(c/2))*2;return y%2===0&&md161(y-2026-off,c)===0;}
+	const off=Math.floor(frac(G.seed,"el161",b.scope)*c);return md161(y-2025-off,c)===0;}
+function month161(b){return Math.floor(frac(G.seed,"car161m",b.id)*12);}
+/* why a seat empties this year, or "" */
+function roll161(b,y){const r=frac(G.seed,"car161",b.id,b.n,y);if(r>=V161.ret[2]+V161.sc+V161.tr+.05)return "";let a=45;try{a=age44(b.n)||45;}catch(e){}
+	const pr=a>=V161.age[1]?V161.ret[2]:a>=V161.age[0]?V161.ret[1]:V161.ret[0],ps=V161.sc+(onPay(b.id)?(G.heatFed||0)*V161.scFed:0),pt=ELEC161[b.role]?0:V161.tr;
+	return r<pr?"retired":r<pr+ps?"resigned in a scandal":r<pr+ps+pt?"transferred away":"";}
+/* when a seat above empties, our own man below steps up half the time */
+{const _l=lower34;lower34=function(b,r){if(NOLOW161)return null;const x=_l.apply(this,arguments);if(!CAR161)return x;
+	try{if(x&&onPay(x.id))return x;const a=agOf34(b.role);if(!a)return x;const i=a.r.indexOf(b.role),ours=W2.bribes.filter(c=>c.id!==b.id&&onPay(c.id)&&near34(c.scope,b.scope)&&[a.r[i-1],a.r[i-2]].includes(c.role));
+		if(ours.length&&r()<V161.rise)return ours[Math.floor(r()*ours.length)];}catch(e){}return x;};}
+/* a new holder's name is not one the world already has */
+{const _n=newName34;newName34=function(b,r){let n=_n(b,r);try{const R=reg118(),has=x=>(R&&R.ix.has(x))||W2.bribes.some(c=>c.n===x);for(let i=0;i<8&&has(n);i++)n=_n(b,r);}catch(e){}return n;};}
+const TXT161={"retired":"retired","resigned in a scandal":"gone after a scandal","transferred away":"transferred away","lost the election":"out — he lost the November vote"};
+function ev161(b,why,day){const V=G.v34,was=onPay(b.id),old=b.n,touch=was||(G.bintro||{})[b.id]||(G.met||{})[old];let s=null;
+	CAR161=1;NOLOW161=why==="lost the election"?1:0;try{s=seat34(b.id,why);}finally{CAR161=0;NOLOW161=0;}if(!s)return null;
+	if(why==="lost the election"){s.from="won the November vote";if(V.seat[b.id])V.seat[b.id].from=s.from;const g=V.gone.find(x=>x.id===b.id&&x.n===old);if(g)g.from=s.from;}
+	if(why==="resigned in a scandal"&&was)G.heatFed=(G.heatFed||0)+3;
+	if(touch||s.ours||b.rk>=V161.big)seatAlert34(s,TXT161[why]||why);
+	if(b.rk>=V161.big)try{paper(`${String(b.t).replace(/^\S+ /,"").toUpperCase()} ${why==="lost the election"?"LOSES":"OUT"}: ${old.toUpperCase()}`,`${s.nn} takes the seat in ${b.place} — ${s.from}.`,cityOfScope118(b.scope)||"Los Angeles");}catch(e){}
+	return s;}
+function career161(day){if(MAPWIN||!G||!W2||!W2.bribes)return;const D=dateOf(day);if(D.d!==1)return;v34Fix(G);
+	const V=G.v34,y=D.y,dec=D.m===11,A=W2.bribes.slice(),k0=Math.floor(frac(G.seed,"car161s",y,D.m)*A.length),L=A.slice(k0).concat(A.slice(0,k0)),done=[];let n=0,nv=0;
+	for(const b of L){const S=V.seat[b.id];if(S&&day-S.t<V161.fresh)continue;
+		if(dec&&nv<V161.capVote&&elect161(b,y)&&frac(G.seed,"vote161",b.id,b.n,y)<V161.lose){const s=ev161(b,"lost the election",day);if(s){nv++;done.push(s);}continue;}
+		if(n>=V161.cap||month161(b)!==D.m)continue;const why=roll161(b,y);if(!why)continue;const s=ev161(b,why,day);if(s){n++;done.push(s);}}
+	if(done.length)log34(`🗳️ ${["January","February","March","April","May","June","July","August","September","October","November","December"][D.m]}: ${done.length} seat${done.length>1?"s":""} changed hands — ${done.slice(0,6).map(s=>s.b.t.replace(/^\S+ /,"")+" in "+s.b.place).join(", ")}${done.length>6?" …":""}.`);
+	return done;}
+{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);try{career161(day);}catch(e){console.warn("v161",e);}return r;};}
+TUTOR["under|Officials"]+="\n🗳️ Careers (v161): once a year, in each seat's own month, its holder may retire (more likely past 62), fall in a scandal (more likely when he is yours and the feds are warm) or be transferred. Elected seats change hands on the 1st of December when their holder loses the November vote. A seat is never empty: someone a rank below steps up — your own man half the time — or a stranger comes in. If your man rises, the payroll follows him at the new seat's price; if he goes, the new holder is not yours.";
+TUTOR["fin|under:Officials"]=TUTOR["under|Officials"];
+/* ---------- v161 part 2: the underworld fights itself in every city we work in ---------- */
+/* v16 runs the wars of Los Angeles every week (turn16 / warTick16) and v118b sends the month's hits between outfits in every city.
+   v161 adds: a war between two gangs of another city we work in (rolled on the 1st, then run by v16's own weekly tick, so the
+   Street War page, Needs you, backing a side and selling guns all work there), the war's momentum moves a painted city's district,
+   and a boss who falls in a war is a named man of the outfit's set there (his chair is fought over and filled by v118b; the head of a whole outfit falls only to a hit). */
+const W161={war:.2,open:3,hostile:0,len:[6,12]};
+function dists161(city){return D139().filter(d=>d.pw&&d.pw.length>1&&((unit28(d.id)||{}).city===city));}
+function war161(day){if(MAPWIN||!G||!G.ai16)return;const D=dateOf(day);if(D.d!==1)return;const A=G.ai16,open=A.wars.filter(w=>!w.end&&w.c161);if(open.length>=W161.open)return 0;
+	let n=0;cities139().filter(c=>c!=="Los Angeles").sort().forEach(city=>{if(open.length+n>=W161.open||A.wars.some(w=>!w.end&&w.c161===city))return;
+		if(frac(G.seed,"war161",city,D.y,D.m)>=W161.war)return;const r=rng(G.seed+"|war161|"+city+"|"+D.y+"|"+D.m),P=[];
+		dists161(city).forEach(d=>{const gs=d.pw.map(p=>p[0]).filter(f=>FAC[f]&&FAC[f].kind==="gang");for(let x=0;x<gs.length;x++)for(let y=x+1;y<gs.length;y++){const a=gs[x],b=gs[y];if(warBetween(a,b))continue;const v=rx118b(a,b);if(v>W161.hostile)continue;P.push({a,b,d:d.id,w:10-v});}});
+		if(!P.length)return;let u=r()*P.reduce((t,p)=>t+p.w,0),p=P[P.length-1];for(const q of P){u-=q.w;if(u<=0){p=q;break;}}
+		const [a,b]=r()<.5?[p.a,p.b]:[p.b,p.a],wr={id:"w"+(++A.seq),a,b,d:[p.d],start:day,score:0,cas:[0,0],weeks:0,len:W161.len[0]+Math.floor(r()*(W161.len[1]-W161.len[0]+1)),c161:city};
+		A.wars.push(wr);addR16(a,b,-15);newsT16("warStart",{a:fn16(a),b:fn16(b),d:dn16(p.d)+", "+city},p.d);n++;});return n;}
+/* v16's limit of three wars is for Los Angeles: a war elsewhere does not take one of its places */
+{const _s=startWar16;startWar16=function(){const A=G.ai16,all=A.wars;if(!all.some(w=>w.c161))return _s.apply(this,arguments);A.wars=all.filter(w=>!w.c161);
+	try{return _s.apply(this,arguments);}finally{const add=A.wars.filter(w=>!all.includes(w));A.wars=all.concat(add);}};}
+/* a painted city's district reads its outfits' level; the war's momentum (v16, decays by itself every week) now moves it too.
+   A rival never vanishes: the momentum stops at -0.6 and a power never drops below v16's floor. */
+{const _c=control;control=function(dist){const rows=_c(dist);if(!G||!G.ai16||!SD_BY55.has(dist))return rows;let ch=0;
+	rows.forEach(x=>{if(x.f==="bone17")return;const m=G.ai16.m[dist+"|"+x.f];if(m){x.p=Math.max(.05,x.p*(1+m));ch=1;}});
+	if(ch){const tot=rows.reduce((t,x)=>t+x.p,0)||1;rows.forEach(x=>x.pct=x.p/tot*100);rows.sort((a,b)=>b.p-a.p);}return rows;};}
+/* the boss who falls in a war is a man of the tree: his seat opens, the outfit fights over the chair (v16 succ), v118b names who takes it */
+function top161(B,city,dist){const ok=i=>{if(tier118b(B,i)===0)return false;const k=holder118b(B,i);if(k<0)return false;const Q=pers118b(B,k);return Q&&!Q.pid&&!Q.cid;};
+	const u=unitAt118b(B,city,dist),S=B.seats.map((s,i)=>i).filter(ok),L=S.filter(i=>B.seats[i].u===u&&u>=0),C=S.filter(i=>seatCity118b(B,i)===city);
+	const pick=X=>X.sort((x,y)=>B.seats[x].r-B.seats[y].r||x-y)[0];return L.length?pick(L):C.length?pick(C):-1;}
+{const _w=warTick16;warTick16=function(w,day){const was=w&&[w.a,w.b].map(f=>!!w["ld_"+f]),x=_w.apply(this,arguments);
+	try{if(!MAPWIN&&w&&was)[w.a,w.b].forEach((f,j)=>{if(was[j]||!w["ld_"+f])return;const B=tree118bOf(f);if(!B)return;const i=top161(B,w.c161||"Los Angeles",w.d[0]);if(i<0)return;
+		const o=j?w.a:w.b,n=name118b(B,holder118b(B,i));vacate118b(B,i,"killed",day,tree118bOf(o)?o:"","");w["lf_"+f]=n;
+		log("street","✝ "+n+" ("+title118b(B,B.seats[i].r)+" of the "+fn16(f)+") fell in the war with the "+fn16(o)+" in "+dn16(w.d[0])+". The chair is empty.");
+});}catch(e){console.warn("v161 war",e);}return x;};}
+{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);try{war161(day);}catch(e){console.warn("v161 war",e);}return r;};}
+TUTOR["under|Street War"]=(TUTOR["under|Street War"]||"")+"\n⚔️ Every city (v161): the gangs of every other city we work in go to war with each other too — a seeded roll on the 1st, at most one war a city and three in all [PROPOSED]; such a war runs like one in Los Angeles (back a side, sell guns, call a truce) and its momentum moves who holds the district. When v16 says a gang lost its boss in a war, the man is named: the highest of the outfit's set in that district (never the outfit's own head — he falls only to a hit); the chair is fought over and the tree shows who takes it. A rival never vanishes — it shrinks.";
+/* ===================== end v161 ===================== */
+/* ===================== v162: governments — the structure and the meter (Session 92) ===================== */
+/* The second of the five sessions of docs/WORLD_PLAN.md. Every country the game has officials in (32 and the United States) has a
+   government: the cabinet seats it already had (interior, justice, finance, the national police, the prosecutor general…) plus four
+   new seats a country (the head of government, defence, the central bank, intelligence), the US federal chain (seven new seats on
+   top of the FBI, DEA, CIA and the Supreme Court), eight blocs and three world bodies. The new seats are officials like any other
+   (W2.bribes, the Registry, the payroll, the careers of v161) and are added AFTER every older seat, from their own stream, with
+   surnames that stand nowhere else in the file (golden rule 25: nobody who exists is renamed). A meter −100 … +100 per government
+   is worked out from what the game already knows (display only; the effects are v163). Nothing is stored. */
+const GN162={"es": "Montealegre Valderrama Benavente Arismendi Candamo Echegaray Garcilaso Ibarguen Olaechea Riofrio Santisteban Ugarteche Zubiaur Dorregaray Elguera Hurtado Juaristi Lastarria Recavarren Vivanco Zevallos Achaval Bengoechea Castellanos Insunza Landivar Olavide Rengifo Solorzano Torrico Urquidi Villacorta Zaldumbide Aramburu Bustillo Chirinos Diez-Canseco Egusquiza Herencia Loayza Nadal Oyague Raygada Trelles Urdanivia Valdeavellano Aliaga Carrion Denegri Gildemeister Ledgard", "en": "Whitcombe Ashdown Cuthbertson Hazeldine Jessop Lambourne Nettleship Openshaw Pickersgill Quennell Rushworth Sowerby Upjohn Vavasour Wigglesworth Yeardley Bulstrode Copplestone Dewhurst Entwhistle Brackenbury Fotheringham Loxley Northcote Quarrington Rothwell Dunsford Eversleigh Glanville Hepworth Moberly Netherwood Ravenscroft Stainforth Treadwell Westbury Courtenay Elphinstone Farquhar Greville Iredale Kinnaird", "us": "Pemberly Cabotson Lowellyn Endicott Peabody Brewster Hutchinson Dearborn Prentiss Ellington Stockwell Hammond Lockridge Mayhew Easterbrook Gainsborough Harrington", "pt": "Albergaria Barbalho Cerqueira Fagundes Gondim Hasselmann Itaboraí Meirelles Ottoni Pimentel Taunay Uchoa Varnhagen Zuquim Junqueira Damasceno", "it": "Abbiati Castiglioni Dellacasa Fumagalli Gualtieri Mazzanti Orsolini Quaglieri Sforzini", "zh": "Rongqiu Huyan Wenren Taishi Jinggu Yuan", "nl": "Verhoeven Zuiderveld Oosterhuis Blankenstein Vanderhorst Rietveld Wijnberg Kuipersma Groenewoud", "ru": "Pozharsky Odoevsky Prozorovsky Repnin Shcherbatov Urusov Volkonsky Zasekin Buturlin Gagarinov Bestuzhev", "ja": "Hosomi Kujira Mibu Rokkaku Sagara Takatsukasa Yamauchi Nambu Akizuki Sōma Kujo Nijo", "th": "Sonakul Snidvongs Devakula Navarat Bunnag Xuto Chakrabandhu Chulanont Ratanakul Srisompong Thanapornsin Wongsuwan Chaiyasan", "ar": "Al-Gergawi Al-Hammadi Al-Khoori Al-Yammahi", "ma": "Bargach Benslimane Guedira Benabdeljalil Sqalli", "ng": "Oyediran Nnamani Adebanjo Ogunlesi Akinwande Ndukwe Ezeife Ikimi Odumegwu", "za": "Hlongwane Kgosana Nkoana Maseko", "sq": "Toptani Kruja Biçaku Dukagjini", "ms": "Kadir Shahril Noordin Anuar Kamaruddin Mustapa Anwarul", "tl": "Lagdameo Yulo Malvar Macaraig Pamintuan Lacuesta", "my": "Thwin Zeyar Thaung Minkhaung Natshin Tinzar Hlaingbwe Pyinsa"};
+const GF162={"us": {"m": "William Charles Richard Edward George Harold Walter Arthur Henry Raymond", "f": "Margaret Elizabeth Catherine Eleanor Victoria Caroline Katherine Abigail Josephine Madeline"}, "sq": {"m": "Arben Besnik Dritan Edmond Fatos Genc Ilir Kujtim Luan Mentor", "f": "Anila Blerina Drita Elona Flutura Greta Ilda Jonida Lindita Mirela"}, "ms": {"m": "Ahmad Azman Faizal Hafiz Ismail Kamal Mohd Rahim Syed Zainal", "f": "Aishah Farah Halimah Nurul Rosmah Salmah Siti Suraya Zarina Zubaidah"}, "tl": {"m": "Ramon Ferdinand Emilio Benigno Gregorio Manuel Rodrigo Teodoro Jose Ernesto", "f": "Corazon Gloria Imelda Leonor Luzviminda Maria Rosario Teresita Victoria Josefina"}, "my": {"m": "Aung Kyaw Min Soe Thant Thura Win Zaw Htun Nyan", "f": "Aye Khin Ma May Nilar Su Thandar Thida Yin Zin"}};
+const V162={fem:.3,age:{top:[50,25],seat:[45,22]},pay:{6:10,5:5,4:5,3:2,2:2,1:2},payCap:40,name:20,nameCap:40,heat:.4,heatFed:.2,heatCap:40,cas:5,casCap:25,prj:5,prjCap:25,ppr:2,pprCap:20,dirty:2.5e6,dirtyCap:40,
+	word:[[60,"a friend of the government","ok"],[20,"useful","ok"],[-20,"unknown",""],[-60,"watched","bad"],[-101,"an enemy of the state","bad"]]};
+const NEWR162=[ /* id, category, title, scope, rank, price a month, local, federal, seizure, intel  [PROPOSED] */
+	["hog","pol","Head of government","k",6,900000,0,15,10,3],["defmin","mil","Defence minister","k",5,400000,0,6,14,2],["cbgov","work","Central bank governor","k",5,450000,0,8,0,0],["intel","law","Intelligence chief","k",5,380000,0,8,4,6],
+	["uspres","pol","President of the United States","n",6,3000000,0,30,10,5],["usvp","pol","Vice President","n",6,2000000,0,20,6,3],["usag","law","US Attorney General","n",6,1500000,0,25,4,4],["ustreas","pol","Secretary of the Treasury","n",6,1200000,0,12,6,0],
+	["usdhs","law","Secretary of Homeland Security","n",6,1200000,0,14,16,2],["usdef","mil","Secretary of Defense","n",6,1000000,0,6,10,2],["usfed","work","Chair of the Federal Reserve","n",6,900000,0,8,0,0],
+	["blocsg","pol","Secretary general of a bloc","k",6,600000,0,10,4,2],["blocsec","mil","Security chief of a bloc","k",5,300000,0,6,10,3],["blocjus","law","Police and justice coordinator of a bloc","k",5,300000,0,10,6,4],
+	["unsg","pol","UN Secretary-General","k",6,2000000,0,15,4,2],["unodc","law","Executive Director, UN Office on Drugs and Crime","k",6,800000,0,12,10,4],["ipsg","law","Interpol Secretary General","k",6,900000,0,20,6,6],["ippres","law","Interpol President","k",6,700000,0,14,4,4],["fatf","work","President of the Financial Action Task Force","k",6,800000,0,10,0,0]];
+NEWR162.forEach(r=>{if(!BROLES.some(x=>x.id===r[0]))BROLES.push({id:r[0],cat:r[1],t:r[2],sc:r[3],rk:r[4],p:r[5],L:r[6],F:r[7],S:r[8],I:r[9]});});
+OFF34.push({id:"gov",ic:"🎩",n:"Cabinets",per:"the head of government, defence, the central bank and intelligence of every country",r:["intel","cbgov","defmin","hog"]},{id:"usg",ic:"🦅",n:"The US cabinet",per:"Washington",r:["usfed","usdef","usdhs","ustreas","usag","usvp","uspres"]},
+	{id:"blk",ic:"🤝",n:"Blocs",per:"NATO, the EU, the African Union and five more",r:["blocjus","blocsec","blocsg"]},{id:"wld",ic:"🌐",n:"World bodies",per:"the UN, Interpol, the money watchdog",r:["fatf","unodc","ippres","ipsg","unsg"]});
+/* the countries and the page of names each one reads (surnames: GN162; first names: the country's page of v129, or GF162) */
+const CK162={"Mexico":"es","Colombia":"es","Peru":"es","Argentina":"es","Spain":"es","Guatemala":"es","Cuba":"es","Dominican Rep.":"es","Bolivia":"es","Paraguay":"es","Brazil":"pt","Guinea-Bissau":"pt","Italy":"it","China":"zh","Netherlands":"nl","Russia":"ru","Japan":"ja","Thailand":"th",
+	"United Arab Emirates":"ar","Morocco":"ma","Nigeria":"ng","South Africa":"za","Australia":"en","New Zealand":"en","Canada":"en","United Kingdom":"en","Jamaica":"en","Papua New Guinea":"en","Albania":"sq","Malaysia":"ms","Philippines":"tl","Myanmar":"my"};
+const FK162={es:"es",pt:"pt",it:"it",zh:"zh",nl:"nl",ru:"ru",ja:"ja",th:"th",ar:"ar",ma:"Morocco",ng:"Nigeria",za:"South Africa",en:"en"};
+/* the head of government's title [PROPOSED: the office that runs the government; a ceremonial head of state is left out] */
+const HOG162={"Mexico":"President","Colombia":"President","Peru":"President","Argentina":"President","Spain":"Prime Minister","Guatemala":"President","Cuba":"President","Dominican Rep.":"President","Bolivia":"President","Paraguay":"President","Brazil":"President","Guinea-Bissau":"President",
+	"Italy":"Prime Minister","China":"Premier","Netherlands":"Prime Minister","Russia":"President","Japan":"Prime Minister","Thailand":"Prime Minister","United Arab Emirates":"Prime Minister","Morocco":"Head of Government","Nigeria":"President","South Africa":"President",
+	"Australia":"Prime Minister","New Zealand":"Prime Minister","Canada":"Prime Minister","United Kingdom":"Prime Minister","Jamaica":"Prime Minister","Papua New Guinea":"Prime Minister","Albania":"Prime Minister","Malaysia":"Prime Minister","Philippines":"President","Myanmar":"Prime Minister"};
+const BLOC162=[
+	{id:"nato",n:"NATO",ic:"🛡️",full:"the North Atlantic alliance",cont:"eu",m:[USA23,"Canada","United Kingdom","Italy","Spain","Netherlands","Albania"],t:["Secretary General","Supreme Allied Commander","Assistant Secretary General for Intelligence and Security"]},
+	{id:"eu",n:"European Union",ic:"⭐",full:"the European Union",cont:"eu",m:["Italy","Spain","Netherlands"],t:["President of the Commission","High Representative for Security","Director of Europol"]},
+	{id:"au",n:"African Union",ic:"🌍",full:"the African Union",cont:"af",m:["Nigeria","South Africa","Morocco","Guinea-Bissau"],t:["Chairperson of the Commission","Commissioner for Peace and Security","Head of AFRIPOL"]},
+	{id:"asean",n:"ASEAN",ic:"🌏",full:"the Association of Southeast Asian Nations",cont:"as",m:["Thailand","Malaysia","Philippines","Myanmar"],t:["Secretary-General","Chair of the Defence Ministers' Meeting","Head of ASEANAPOL"]},
+	{id:"oas",n:"Organization of American States",ic:"🌎",full:"the Organization of American States",cont:"na",m:[USA23,"Canada","Mexico","Colombia","Brazil","Peru","Argentina","Guatemala","Dominican Rep.","Jamaica","Bolivia","Paraguay"],t:["Secretary General","Secretary for Multidimensional Security","Head of the Drug Abuse Control Commission"]},
+	{id:"mercosur",n:"Mercosur",ic:"🤝",full:"the Southern Common Market",cont:"sa",m:["Brazil","Argentina","Paraguay","Bolivia"],t:["Director of the Secretariat","Coordinator for Security","Head of the Customs Committee"]},
+	{id:"arab",n:"Arab League",ic:"🏜️",full:"the League of Arab States",cont:"af",m:["United Arab Emirates","Morocco"],t:["Secretary-General","Head of the Council of Interior Ministers","Head of the Anti-Narcotics Bureau"]},
+	{id:"pif",n:"Pacific Islands Forum",ic:"🌊",full:"the Pacific Islands Forum",cont:"oc",m:["Australia","New Zealand","Papua New Guinea"],t:["Secretary General","Regional Security Adviser","Head of the Customs Organisation"]}];
+const WORLD162=[{id:"un",n:"United Nations",ic:"🌐",cont:"na",s:["unsg","unodc"]},{id:"interpol",n:"Interpol",ic:"🚨",cont:"eu",s:["ipsg","ippres"]},{id:"fatf",n:"Financial Action Task Force",ic:"🏦",cont:"eu",s:["fatf"]}];
+const CAB162={ctry:["hog","minister","justmin","finmin","defmin","cbgov","intel","natpol"],more:["prosgen","hcj","interpol","customsab","bordab","coastab","taxdir","airab"],
+	usa:["uspres","usvp","usag","ustreas","usdhs","usdef","usfed"],usmore:["fbidir","deaadm","ciadd","scotus","senator","congress"]};
+/* who answers to whom: a seat's role → the cabinet seat above it [PROPOSED] */
+const UP162={law:"minister",pol:"hog",mil:"defmin",work:"finmin",ct:"justmin"},UPUS162={law:"usag",pol:"uspres",mil:"usdef",work:"ustreas",ct:"usag",bd:"usdhs"};
+function slug162(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,"_");}
+function first162(k){const P=FK162[k]&&LATE129[FK162[k]];if(P)return P;const F=GF162[k]||GF162.us;return {m:F.m.split(" "),f:F.f.split(" ")};}
+function ctrys162(){return Object.keys(CK162).filter(c=>W2.bribes.some(b=>b.scope==="y:"+c));}
+function kPlace162(c){const b=W2.bribes.find(x=>x.scope==="k:"+c);return b?b.place:(CNAME21&&CNAME21[c])||c;}
+/* the new seats: named after everyone, one surname a person from a page that holds names nobody else has */
+function seats162(){if(!W2||!W2.bribes||!W2.bribes.length||W2.bribes.some(b=>b.g162)||!G||!G.seed)return 0;
+	const used=new Set(W2.bribes.map(b=>b.n)),sn=new Set(),add=[],L={};Object.keys(GN162).forEach(k=>L[k]=GN162[k].split(" "));
+	const nm=(keys,r)=>{for(const k of keys.concat(["en","es","us"])){const S=(L[k]||[]).filter(s=>!sn.has(s));if(!S.length)continue;const s=S[Math.floor(r()*S.length)];sn.add(s);const g=r()<V162.fem?"f":"m",F=first162(k);let n="";
+		for(let t=0;t<20;t++){n=pick(r,F[g])+" "+s;if(!used.has(n))break;}used.add(n);try{LG129.set(n,g);}catch(e){}return n;}return "";};
+	const seat=(gov,role,t,scope,place,keys)=>{const R=BROLES.find(x=>x.id===role);if(!R)return;const r=rng(G.seed+"|g162|"+gov+"|"+role);const n=nm(keys,r);if(!n)return;
+		add.push({id:"g162_"+slug162(gov)+"_"+role,role,cat:R.cat,t:t||R.t,rk:R.rk,scope,place,n,p:Math.round(R.p*(.8+r()*.45)/500)*500,L:R.L,F:R.F,S:R.S,I:R.I,honest:r()<.25,v90:1,g162:1,gov});};
+	ctrys162().forEach(c=>{const k=CK162[c];seat("c:"+c,"hog",HOG162[c]||"Head of government","y:"+c,c,[k]);["defmin","cbgov","intel"].forEach(role=>seat("c:"+c,role,"","y:"+c,c,[k]));});
+	CAB162.usa.forEach(role=>seat("c:"+USA23,role,"","n:usa","United States",["us"]));
+	BLOC162.forEach(B=>["blocsg","blocsec","blocjus"].forEach((role,i)=>{const r=rng(G.seed+"|g162k|"+B.id+"|"+role),m=B.m.slice().sort((a,b)=>frac(G.seed,"g162m",B.id,role,a)-frac(G.seed,"g162m",B.id,role,b)),
+		keys=m.map(c=>c===USA23?"us":CK162[c]).filter(Boolean);seat("b:"+B.id,role,B.t[i],"k:"+B.cont,kPlace162(B.cont),keys);}));
+	WORLD162.forEach(Wb=>Wb.s.forEach(role=>{const keys=["es","en","it","nl","pt","us"].sort((a,b)=>frac(G.seed,"g162w",Wb.id,role,a)-frac(G.seed,"g162w",Wb.id,role,b));seat("w:"+Wb.id,role,"","k:"+Wb.cont,kPlace162(Wb.cont),keys);}));
+	W2.bribes.push(...add);if(typeof WI24!=="undefined")WI24.v++;AG162.k="";return add.length;}
+/* … and the seats a career, a hit or a frame changed are read again for every seat (v34 read them before the v90 seats were made: a changed v90 seat came back after a reload) */
+{const _g=genBribes;genBribes=function(){const r=_g.apply(this,arguments);try{seats162();}catch(e){console.warn("v162 seats",e);}try{seats34();}catch(e){}return r;};}
+try{seats162();}catch(e){}
+/* one age: a seat of v162 is held by someone 45–66 (the head of government 50–74), and the years go by */
+const AG162={k:"",m:new Map()};
+function ages162(){const V=G&&G.v34,k=W2.bribes.length+"|"+(V?(V.gone||[]).length+":"+Object.keys(V.seat||{}).length:"");if(AG162.k===k)return AG162.m;AG162.k=k;AG162.m=new Map();
+	W2.bribes.forEach(b=>{if(b.g162)AG162.m.set(b.n,b.rk>=6&&/^(hog|uspres|usvp|unsg|blocsg)$/.test(b.role)?V162.age.top:V162.age.seat);});return AG162.m;}
+{const _a=age44;age44=function(n){try{const A=ages162().get(n);if(A&&!(G.fam22&&G.fam22.p&&G.fam22.p[n])&&!G.crew.includes(n))return A[0]+hstr(n+"|a162")%A[1]+Math.floor((G.t||0)/365.25);}catch(e){}return _a.apply(this,arguments);};}
+/* the new seats tie among themselves: nobody else's pairs move */
+{const _p=pkey118;pkey118=function(x){if(x&&x.ref&&x.ref.g162)return "";return _p.apply(this,arguments);};}
+{const _w=wkey118;wkey118=function(x){if(x&&x.src==="off"&&x.ref&&x.ref.g162)return "w:o:g162|"+x.ref.gov;return _w.apply(this,arguments);};}
+/* v161: a head of government is never "transferred away" (elections are v163) */
+{const _r=roll161;roll161=function(b,y){const x=_r.apply(this,arguments);return b&&b.g162&&x==="transferred away"?"":x;};}
+
+/* ---------- the governments (derived, never stored) ---------- */
+function ctryOf162(d){try{const u=unit28(d);return u&&u.ctry||"";}catch(e){return "";}}
+function ctryOfCity162(c){const C=city90(c);return C?C.ctry:"";}
+/* the government a seat answers to: its own (v162), its country (y:, a city, a district, a state, Washington); a continental seat none */
+function govOf162(b){if(!b)return "";if(b.gov)return b.gov;const s=b.scope||"",k=s.slice(0,1),v=s.slice(2);
+	if(k==="y")return "c:"+v;if(k==="n"||k==="s")return "c:"+USA23;if(k==="c"){const c=ctryOfCity162(v);return c?"c:"+c:"";}if(k==="d"){const c=ctryOf162(v);return c?"c:"+c:"";}return "";}
+let GV162=null;
+function govs162(){const k=G.seed+"|"+W2.bribes.length;if(GV162&&GV162.k===k)return GV162.l;const l=[],by=new Map();
+	const C=ctrys162().concat([USA23]);C.forEach(c=>l.push({id:"c:"+c,kind:"ctry",n:c,ic:c===USA23?"🦅":"🏛️",c}));BLOC162.forEach(B=>l.push({id:"b:"+B.id,kind:"bloc",n:B.n,ic:B.ic,B,m:B.m}));WORLD162.forEach(Wb=>l.push({id:"w:"+Wb.id,kind:"world",n:Wb.n,ic:Wb.ic,Wb}));
+	l.forEach(g=>{g.seats=[];by.set(g.id,g);});W2.bribes.forEach(b=>{const g=by.get(govOf162(b));if(g)g.seats.push(b);});GV162={k,l,by};return l;}
+function gov162(id){govs162();return GV162.by.get(id)||null;}
+function blocsOf162(c){return BLOC162.filter(B=>B.m.includes(c));}
+function seatOf162(g,role){return g.seats.find(b=>b.role===role)||null;}
+function head162(g){return seatOf162(g,g.kind==="ctry"?(g.c===USA23?"uspres":"hog"):g.kind==="bloc"?"blocsg":g.Wb.s[0]);}
+/* who a seat answers to (the cabinet seat above it in its own government) */
+function up162(b){const g=gov162(govOf162(b));if(!g||g.kind!=="ctry")return null;const us=g.c===USA23,a=agOf34(b.role)||{},top=us?["uspres"]:["hog"];if(top.includes(b.role))return null;
+	if(us&&b.role==="usvp")return seatOf162(g,"uspres");const key=a.id==="ct"||a.id==="fc"?"ct":a.id==="bd"?"bd":b.cat;const r=(us?UPUS162:UP162)[key]||(us?"uspres":"hog");
+	const x=seatOf162(g,r===b.role?(us?"uspres":"hog"):r);return x&&x.id!==b.id?x:seatOf162(g,us?"uspres":"hog");}
+
+/* ---------- the meter: −100 … +100 a government, worked out once a day [PROPOSED weights in V162] ---------- */
+const RP162={d:-1,m:new Map()};
+function word162(v){return V162.word.find(w=>v>=w[0]);}
+function facts162(){const F={own:new Map(),cas:new Map(),prj:new Map(),ppr:new Map()},inc=(M,c,v)=>{if(c)M.set(c,(M.get(c)||[]).concat([v]));};
+	(G.own||[]).forEach(o=>inc(F.own,ctryOf162(o.dist),G.heat[o.dist]||0));
+	try{C17().cases.forEach(c=>{if(!c.closed)inc(F.cas,ctryOf162(c.dist)||USA23,1);});}catch(e){}
+	try{(G.proj.stakes||[]).forEach(s=>{if(s.st==="sold")return;const P=prjPlace(s.p.place),c=P&&(P.ctry||P.country||ctryOfCity162(P.city||P.n||""))||USA23;inc(F.prj,c,1);});}catch(e){}
+	const now=Math.floor(G.t);(G.papers||[]).forEach(p=>{if(now-p.d<=365)inc(F.ppr,p.city?ctryOfCity162(p.city)||USA23:USA23,1);});return F;}
+function rep162(id){const day=Math.floor(G.t||0);if(RP162.d!==day||RP162.s!==G.seed){RP162.d=day;RP162.s=G.seed;RP162.m=new Map();RP162.F=null;}if(RP162.m.has(id))return RP162.m.get(id);
+	const g=gov162(id);if(!g)return {v:0,parts:[]};let out;const F=RP162.F||(RP162.F=facts162());
+	if(g.kind==="ctry"){const c=g.c,P=[];let pay=0;g.seats.forEach(b=>{if(onPay(b.id))pay+=V162.pay[b.rk]||2;});P.push(["💼 Officials of this government on your payroll",Math.min(V162.payCap,pay)]);
+		let nm=0;try{nm=clamp(Math.round(aggCtry23(c).l/V162.name),-V162.nameCap,V162.nameCap);}catch(e){}P.push(["⚖️ Your legal name here",nm]);
+		const H=F.own.get(c)||[];let ht=H.length?H.reduce((s,x)=>s+x,0)/H.length*V162.heat:0;if(c===USA23)ht+=(G.heatFed||0)*V162.heatFed;P.push(["🔥 Heat where you work",-Math.min(V162.heatCap,Math.round(ht))]);
+		P.push(["📁 Open police cases",-Math.min(V162.casCap,(F.cas.get(c)||[]).length*V162.cas)]);P.push(["🏛️ Virelli Cultural Holdings' projects",Math.min(V162.prjCap,(F.prj.get(c)||[]).length*V162.prj)]);
+		P.push(["📰 In the papers this year",-Math.min(V162.pprCap,(F.ppr.get(c)||[]).length*V162.ppr)]);out={v:clamp(P.reduce((s,p)=>s+p[1],0),-100,100),parts:P};}
+	else if(g.kind==="bloc"){const P=g.m.map(c=>[c===USA23?"🦅 The United States":"🏛️ "+c,rep162("c:"+c).v]);let pay=0;g.seats.forEach(b=>{if(onPay(b.id))pay+=V162.pay[b.rk]||2;});
+		const v=Math.round(P.reduce((s,p)=>s+p[1],0)/Math.max(1,P.length));out={v:clamp(v+Math.min(V162.payCap,pay),-100,100),parts:P.concat([["💼 The bloc's own officials on your payroll",Math.min(V162.payCap,pay)]]),avg:1};}
+	else{const all=govs162().filter(x=>x.kind==="ctry"),P=[];const mean=Math.round(all.reduce((s,x)=>s+rep162(x.id).v,0)/all.length);P.push(["🌍 The mean of every government's meter",mean]);
+		let pay=0;g.seats.forEach(b=>{if(onPay(b.id))pay+=V162.pay[b.rk]||2;});P.push(["💼 Its own officials on your payroll",Math.min(V162.payCap,pay)]);
+		if(g.Wb.id==="fatf")P.push(["💰 Dirty money on hand",-Math.min(V162.dirtyCap,Math.round((G.dirty||0)/V162.dirty))]);
+		if(g.Wb.id==="interpol")P.push(["📁 Open police cases everywhere",-Math.min(V162.casCap,[...F.cas.values()].reduce((s,x)=>s+x.length,0)*V162.cas)]);
+		out={v:clamp(P.reduce((s,p)=>s+p[1],0),-100,100),parts:P};}
+	RP162.m.set(id,out);return out;}
+/* the chip: the number and its word */
+function chip162(id){const R=rep162(id),w=word162(R.v);return `<span class="gm162 ${w[2]}" data-gv162="${esc(id)}" title="${esc("Your name with this government: "+(R.v>0?"+":"")+R.v+" — "+w[1])}"><i style="${R.v>=0?`left:50%;width:${R.v/2}%`:`right:50%;width:${-R.v/2}%`}"></i><b>${R.v>0?"+":""}${R.v}</b></span>`;}
+function pn162(b){return b?`<b class="pn24" data-p24="${esc(b.n)}">${esc(b.n)}</b>`:"—";}
+
+/* ---------- the popup: a government ---------- */
+function pop162(id){const g=gov162(id);if(!g)return;const R=rep162(id),w=word162(R.v),us=g.kind==="ctry"&&g.c===USA23;
+	let body=`<div class="gv162m"><div class="gb162"><i style="${R.v>=0?`left:50%;width:${R.v/2}%`:`right:50%;width:${-R.v/2}%`}"></i><span class="z162"></span></div><b class="${w[2]}">${R.v>0?"+":""}${R.v} — ${esc(w[1])}</b></div>`;
+	body+=`<div class="gv162c"><div>${T([R.avg?"Member":"What counts","Points"],R.parts.map(p=>[R.avg&&/^🏛️ |^🦅 /.test(p[0])?`<a class="lnk" data-gv162="c:${esc(p[0].replace(/^🏛️ /,"").replace(/^🦅 The United States$/,USA23))}">${esc(p[0])}</a>`:esc(p[0]),`<b class="${p[1]>0?"ok":p[1]<0?"bad":""}">${p[1]>0?"+":""}${p[1]}</b>`]))}</div>`;
+	let rows=[],more=[];
+	if(g.kind==="ctry"){(us?CAB162.usa.concat(CAB162.usmore):CAB162.ctry).forEach(r=>{const S=g.seats.filter(b=>b.role===r).slice(0,r==="senator"||r==="congress"?2:1);S.forEach(b=>rows.push(b));});(us?[]:CAB162.more).forEach(r=>{const b=seatOf162(g,r);if(b)more.push(b);});}
+	else rows=g.seats.slice();
+	const row=b=>{const u=up162(b);return [esc(b.t),pn162(b),age44(b.n),money(bprice(b)),u?pn162(u):"—",onPay(b.id)?`<b class="ok">💼 yours</b>`:""];};
+	body+=`<div>${T(["Seat","Holder","Age","Price / month","Answers to",""],rows.concat(more).slice(0,18).map(row))}</div></div>`;
+	if(g.kind==="ctry"){const bl=blocsOf162(g.c);const n=g.seats.length,py=g.seats.filter(b=>onPay(b.id)).length;
+		body+=`<p class="gv162p">${bl.length?"Member of "+bl.map(B=>`<a class="lnk" data-gv162="b:${B.id}">${B.ic} ${esc(B.n)}</a>`).join(" · ")+". ":""}${num(n)} officials answer to this government${py?`, <b class="ok">${py} of them on your payroll</b>`:""}.</p>`;}
+	else if(g.kind==="bloc")body+=`<p class="gv162p">${esc(g.B.full.replace(/^the /,"The "))}: ${g.m.map(c=>`<a class="lnk" data-gv162="c:${esc(c)}">${esc(c===USA23?"the United States":c)}</a>`).join(", ")}. The meter is the mean of its members' meters and its own officials on your payroll.</p>`;
+	else body+=`<p class="gv162p">It watches every country the game knows. The meter starts from the mean of every government's meter.</p>`;
+	pop62("gov162",{ic:g.ic,kick:g.kind==="ctry"?"THE GOVERNMENT":g.kind==="bloc"?"THE BLOC":"THE WORLD BODY",title:esc(us?"The United States":g.n),body,foot:`<span class="gv162n">${esc(HOW162)}</span><button class="btn gold" data-gv162o="1">💼 OFFICIALS</button>`,w:1180,cls:"gv162"});}
+const HOW162="A meter from −100 to +100 [PROPOSED weights]: officials on your payroll, your legal name, the heat where you work, open cases, Virelli Cultural Holdings' projects and the papers. Shown only — what a government does with it comes later.";
+document.addEventListener("click",e=>{const x=e.target.closest&&e.target.closest("[data-gv162],[data-gv162o]");if(!x)return;e.preventDefault();e.stopPropagation();
+	if(x.dataset.gv162o){$("#modal").classList.remove("on");manage("under","Officials");return;}pop162(x.dataset.gv162);},true);
+
+/* ---------- where it shows: the Officials page, the country panel, the city page, an official's own page ---------- */
+function govBox162(){const L=govs162(),row=g=>{const h=head162(g),py=g.seats.filter(b=>onPay(b.id)).length;return [`${g.ic} <a class="lnk" data-gv162="${esc(g.id)}"><b>${esc(g.kind==="ctry"&&g.c===USA23?"The United States":g.n)}</b></a>`,g.kind==="ctry"?"Country":g.kind==="bloc"?"Bloc":"World body",
+		h?pn162(h)+` <span class="gv162t">${esc(h.t)}</span>`:"—",num(g.seats.length),py?`<b class="ok">${py}</b>`:"0",chip162(g.id),`<button class="buy g" data-gv162="${esc(g.id)}">OPEN</button>`];};
+	const S=L.slice().sort((a,b)=>({world:0,bloc:1,ctry:2})[a.kind]-({world:0,bloc:1,ctry:2})[b.kind]||(a.c===USA23?-1:b.c===USA23?1:0)||a.n.localeCompare(b.n));
+	return `<details class="lb33 gv162d"><summary><span class="li33">🏛️</span><b>Governments</b><span>${L.filter(g=>g.kind==="ctry").length} countries, ${BLOC162.length} blocs, ${WORLD162.length} world bodies — and your name with each</span><em>${L.length}</em></summary>${T(["Government","Kind","Head","Seats","Yours","Your name",""],S.map(row))}</details>`;}
+{const _o=offPage34;offPage34=function(){const h=_o.apply(this,arguments);try{const i=h.indexOf('<div class="lv33">');if(i>=0)return h.slice(0,i+18)+govBox162()+h.slice(i+18);}catch(e){console.warn("v162",e);}return h;};}
+extPage26("under","Officials",offPage34,bind34);
+function panel162(c){const g=gov162("c:"+c);if(!g)return "";const h=head162(g),bl=blocsOf162(c);
+	return `<div class="gv162x"><div class="kv"><span>🏛️ Government</span><div>${h?pn162(h)+" · "+esc(h.t):"—"}</div></div><div class="kv"><span>Your name</span><div>${chip162(g.id)}</div></div>${bl.length?`<div class="kv"><span>Blocs</span><div>${bl.map(B=>`<a class="lnk" data-gv162="b:${B.id}">${B.ic} ${esc(B.n)}</a>`).join(" · ")}</div></div>`:""}<p><button class="btn gold" data-gv162="${esc(g.id)}">🏛️ THE GOVERNMENT</button></p></div>`;}
+{const _c=ctryPanel23;ctryPanel23=function(){const h=_c.apply(this,arguments);try{return h+panel162(G.ui.selCtry23);}catch(e){return h;}};}
+{const _u=usaPanel23;usaPanel23=function(){const h=_u.apply(this,arguments);try{return h+panel162(USA23);}catch(e){return h;}};}
+{const _p=cityPop90;cityPop90=function(n){const r=_p.apply(this,arguments);try{const c=ctryOfCity162(n),g=gov162("c:"+c),bd=$("#modal .cy90 .bd62");if(g&&bd&&!bd.querySelector(".gv162y")){const h=head162(g);
+	bd.insertAdjacentHTML("beforeend",`<div class="gv162y">🏛️ <a class="lnk" data-gv162="${esc(g.id)}"><b>${esc(c===USA23?"The United States":c)}</b></a> · ${h?esc(h.t)+" "+pn162(h):""} · your name ${chip162(g.id)}${blocsOf162(c).map(B=>` <a class="lnk" data-gv162="b:${B.id}">${B.ic} ${esc(B.n)}</a>`).join("")}</div>`);try{prof24Scan&&prof24Scan(bd);}catch(e){}}}catch(e){console.warn("v162 city",e);}return r;};}
+/* an official's own page: his government and who he answers to */
+function post162(n){const pop=$("#modal .pop.pf49");if(!pop||pop.querySelector(".gv162o"))return;const b=(who24(n)||{}).off;if(!b)return;const g=gov162(govOf162(b));if(!g)return;const u=up162(b),at=pop.querySelector(".bgb49");
+	const html=`<div class="gv162o">🏛️ <a class="lnk" data-gv162="${esc(g.id)}">${esc(g.kind==="ctry"&&g.c===USA23?"The United States":g.n)}</a>${u?` · answers to ${pn162(u)} <span class="gv162t">${esc(u.t)}</span>`:""}</div>`;
+	if(at)at.insertAdjacentHTML("beforebegin",html);else{const hd=pop.querySelector(".bd62,.lines")||pop;hd.insertAdjacentHTML("afterbegin",html);}}
+{const _l=lay49;lay49=function(n){const r=_l.apply(this,arguments);try{post162(n);}catch(e){console.warn("v162",e);}return r;};}
+TUTOR["under|Officials"]+="\n🏛️ Governments (v162): every country the game has officials in has a government — its cabinet (the head of government, interior, justice, finance, defence, the central bank, intelligence, the national police), the US federal chain from the President down, eight blocs (NATO, the EU, the African Union, ASEAN, the OAS, Mercosur, the Arab League, the Pacific Islands Forum) and three world bodies (the UN, Interpol, the money watchdog). Every official answers to his government; an official's page says to whom. The meter −100 … +100 is your name with each one [PROPOSED weights]: officials on your payroll, your legal name, the heat where you work, open cases, the holdings' projects, the papers. It only shows for now.";
+TUTOR["fin|under:Officials"]=TUTOR["under|Officials"];
+/* ===================== end v162 ===================== */
+/* ===================== v163: governments bite and change (Session 93) ===================== */
+/* The meter of v162 now does things. Customs search the Plug's loads harder; a port shuts for a storm or for a government turned against
+   you; the money watchdog's grey list makes washing dearer and a banking clampdown freezes it; a man named in a case is picked up on a trip
+   and handed to the Americans; an ambassador warns when a country turns. Governments change: seeded elections bring a new government that
+   knows less of you (the meter is pulled toward zero and comes back over a year), and a minister of yours falls when a case reaches him.
+   A seeded world calendar (storms at ports, border and banking clampdowns) is worked out from the seed, never stored.
+   Lazy state G.v163 (v163Fix, never in newState): bd {gov: band of the meter}, el {gov: the day of its new government}, fz {key: told}, seq, log. */
+const V163={ /* how hard each effect bites [PROPOSED] */
+	cus:{per:10,cap:10,friend:2,friend2:4,border:6,home:3,homeEnemy:5,homeB:3},	/* customs: pickup-risk points at a drop of bought kilos */
+	road:{border:4,enemy:3},						/* points on v80's chance of a stop on the road, a run */
+	port:{enemy:-61,seize:21},						/* a country under −60 shuts its ports; a load kept out 21 days is seized */
+	grey:{watched:-21,enemy:-61,w:.05,e:.10},				/* the money watchdog: grey list +5 % on a wash, black list +10 % */
+	frz:{us:-40},								/* a US banking clampdown freezes washing while the US meter is under this */
+	ex:{treaty:.25,other:.10,none:.15,low:50,friend:20,cut:.5,max:.8,hold:60,fed:2},	/* extradition on a trip */
+	amb:{from:3},								/* an ambassador speaks when his country falls to "watched" (band 3) or lower */
+	el:{change:.5,cab:.6,reset:.5,days:365},				/* an election: the government changes half the time, 60 % of its cabinet goes */
+	min:{rk:4,st:[0,0,.03,.06,.1],cap:.25,max:2,fed:2},			/* a minister of yours named in a case: the chance a month by the case's stage */
+	cal:{border:.05,borderUS:.10,bank:.03,bankUS:.05}			/* the world calendar: a clampdown's chance a month */
+};
+const MN163=["January","February","March","April","May","June","July","August","September","October","November","December"];
+/* the ports the calendar can shut: city, what strikes, the chance a month in season, the months (0 = January) [PROPOSED] */
+const PORT163=[["Houston","hurricane",.10,[5,6,7,8,9,10]],["Miami","hurricane",.14,[5,6,7,8,9,10]],["New York City","hurricane",.03,[7,8,9]],["Philadelphia","hurricane",.02,[7,8,9]],
+	["Los Angeles","winter storm",.02,[0,1,2,11]],["San Diego","winter storm",.02,[0,1,2,11]],["San Francisco","winter storm",.03,[0,1,2,11]],
+	["Hong Kong","typhoon",.12,[5,6,7,8,9]],["Tokyo","typhoon",.08,[7,8,9]],["Bangkok","flood",.05,[8,9,10]],["Sydney","storm",.03,[0,1,2]],["Melbourne","storm",.02,[5,6,7]],
+	["Auckland","cyclone",.03,[0,1,2]],["London","winter storm",.03,[10,11,0,1]],["Amsterdam","winter storm",.03,[10,11,0,1]],["Naples","storm",.02,[10,11,0]],["Palermo","storm",.02,[10,11,0]],
+	["Lagos","flood",.04,[5,6,8,9]],["Casablanca","storm",.02,[11,0,1]],["Dubai","sandstorm",.02,[2,3,4]],["Buenos Aires","storm",.02,[8,9,10]]];
+/* a head of government's term in years; the rest 4 [PROPOSED] */
+const TERM163={"Mexico":6,"Russia":6,"Philippines":6,"China":5,"Italy":5,"United Kingdom":5,"South Africa":5,"Peru":5,"Cuba":5,"Jamaica":5,"Bolivia":5,"Paraguay":5,"Malaysia":5,"Myanmar":5,
+	"Guinea-Bissau":5,"Papua New Guinea":5,"United Arab Emirates":5,"Morocco":5,"Australia":3,"New Zealand":3};
+/* a supplier's home country (the cartels' own rows) */
+const SUPC163=new Map();try{SYN.forEach(s=>SUPC163.set(s[0],String(s[2]).split(/ \(| \//)[0].trim()));}catch(e){}
+
+function v163Fix(){if(!G.v163)G.v163={bd:{},el:{},fz:{},seq:0,log:[]};const V=G.v163;V.bd=V.bd||{};V.el=V.el||{};V.fz=V.fz||{};V.log=V.log||[];V.seq=V.seq||0;return V;}
+function log163(x){const V=v163Fix();V.log.push({d:Math.floor(G.t),x});if(V.log.length>60)V.log.splice(0,V.log.length-60);}
+function us163(c){return c==="United States"||c==="USA"?USA23:c;}
+function rv163(c){c=us163(c);return gov162("c:"+c)?rep162("c:"+c).v:0;}
+function band163(v){return Math.max(0,V162.word.findIndex(w=>v>=w[0]));}
+function cty163(city){const q=q31(city);return us163((q&&q.k)||ctryOfCity162(city)||USA23);}
+
+/* ---------- the world calendar: worked out from the seed, never stored ---------- */
+const CAL163=new Map();
+function cal163(y,m){const k=G.seed+"|"+y+"|"+m;if(CAL163.has(k))return CAL163.get(k);const L=[],dim=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+	PORT163.forEach(([city,kind,p,mo])=>{if(!mo.includes(m)||frac(G.seed,"st163",city,y,m)>=p)return;const d0=1+Math.floor(frac(G.seed,"st163d",city,y,m)*(dim-4)),len=4+Math.floor(frac(G.seed,"st163l",city,y,m)*7);
+		L.push({k:"storm",kind,city,ctry:cty163(city),d0,d1:Math.min(dim,d0+len-1)});});
+	govs162().filter(g=>g.kind==="ctry").forEach(g=>{const us=g.c===USA23;
+		if(frac(G.seed,"bd163",g.c,y,m)<(us?V163.cal.borderUS:V163.cal.border))L.push({k:"border",ctry:g.c,d0:1,d1:dim});
+		if(frac(G.seed,"bk163",g.c,y,m)<(us?V163.cal.bankUS:V163.cal.bank))L.push({k:"bank",ctry:g.c,d0:1,d1:dim});});
+	if(CAL163.size>48)CAL163.clear();CAL163.set(k,L);return L;}
+function now163(day){const D=dateOf(day);return cal163(D.y,D.m).filter(e=>D.d>=e.d0&&D.d<=e.d1);}
+function on163(k,ctry,day,city){if(day==null)day=Math.floor(G.t);return now163(day).find(e=>e.k===k&&(city?e.city===city:e.ctry===ctry))||null;}
+function cn163(c){return c===USA23?"the United States":c;}
+function txt163(e){const M=MN163[dateOf(Math.floor(G.t)).m];
+	if(e.k==="storm")return `🌀 A ${e.kind} at ${e.city}: the port is shut ${e.d0}–${e.d1} ${M}; loads to ${e.city}${e.city==="Los Angeles"?" and abroad":""} wait.`;
+	if(e.k==="border")return `🛂 A border crackdown in ${cn163(e.ctry)} all ${M}: every load is searched${e.ctry===USA23?" — the Plug's drops are riskier, trucks are stopped more":" — loads leaving it are riskier"}.`;
+	return `🏦 A banking clampdown in ${cn163(e.ctry)} all ${M}: the banks report every wash${e.ctry===USA23?" — washing freezes while the United States' meter is under −40":""}.`;}
+/* the events of a month that touch us: home, the countries we ship to, buy from, hold buildings in */
+function mine163(){const S=new Set([USA23]);try{hubCities31().forEach(c=>S.add(cty163(c)));}catch(e){}try{dl24().deals.forEach(d=>{if(d.left>0&&SUPC163.get(d.sup))S.add(SUPC163.get(d.sup));});}catch(e){}
+	try{(G.own||[]).forEach(o=>{const c=ctryOf162(o.dist);if(c)S.add(c);});}catch(e){}return S;}
+
+/* ---------- 1. customs at the Plug's drops (pickup risk) ---------- */
+function cus163(d,day){const rows=[];if(!d||d.side!=="buy")return {n:0,rows};const us=rv163(USA23);
+	if(us<0)rows.push([`🦅 The United States' meter (${us})`,Math.min(V163.cus.cap,Math.round(-us/V163.cus.per))]);else if(us>=60)rows.push(["🦅 Friends at US customs",-V163.cus.friend2]);else if(us>=20)rows.push(["🦅 Friends at US customs",-V163.cus.friend]);
+	if(on163("border",USA23,day))rows.push(["🛂 A border crackdown in the United States",V163.cus.border]);
+	const hc=SUPC163.get(d.sup);if(hc&&gov162("c:"+hc)){const v=rv163(hc);if(v<-60)rows.push([`🏛️ ${hc} is against you`,V163.cus.homeEnemy]);else if(v<-20)rows.push([`🏛️ ${hc} watches you`,V163.cus.home]);
+		if(on163("border",hc,day))rows.push([`🛂 A border crackdown in ${hc}`,V163.cus.homeB]);}
+	return {n:rows.reduce((s,r)=>s+r[1],0),rows};}
+{const _pr=pickupRisk24;pickupRisk24=function(d){const r=_pr.apply(this,arguments);if(!G||typeof r!=="number"||!d||d.side!=="buy")return r;let c=0;try{c=cus163(d).n;}catch(e){}return c?clamp(r+c,1,60):r;};}
+
+/* ---------- 2. ports: a load to a shut port waits; a country against you seizes it after three weeks ---------- */
+function port163(city,day){const st=on163("storm",null,day,city);if(st)return {why:`a ${st.kind} shut the port of ${city}`,k:"storm"};
+	const c=cty163(city);if(c===USA23)return null;const la=on163("storm",null,day,"Los Angeles");if(la)return {why:`a ${la.kind} shut the port of Los Angeles`,k:"storm"};
+	if(gov162("c:"+c)&&rv163(c)<=V163.port.enemy)return {why:`${c} shut its ports to your cargo`,k:"enemy"};return null;}
+{const _h=hubDaily31;hubDaily31=function(day){if(MAPWIN||!G||!G.v31||!G.v31.ship.length)return _h.apply(this,arguments);const V=G.v31,held=[],lost=[];
+	try{V.ship.forEach(s=>{if(s.at>day)return;const P=port163(s.city,day);if(!P)return;s.at=day+1;s.w163=(s.w163||0)+1;if(P.k==="enemy"&&s.w163>=V163.port.seize)lost.push(s);else if(s.w163===1)held.push([s,P]);});
+		if(lost.length){V.ship=V.ship.filter(s=>!lost.includes(s));lost.forEach(s=>V.log.push({d:day,x:`⚓ Seized at the port: ${num(s.kg,1)} kg ${pn31(s.prod).toLowerCase()} for ${s.city}.`}));
+			alert({ic:"⚓",imp:1,cat:"law",title:"A load seized at a closed port",lines:[`${lost.map(s=>`${num(s.kg,1)} kg ${pn31(s.prod).toLowerCase()} for ${s.city}`).join(", ")}: three weeks outside a port that no longer lets your cargo in — the customs took it.`,"Raise your name with that government (its popup on the Officials page) before you ship there again."]});}
+		if(held.length)alert({ic:"🌀",imp:0,cat:"ops",title:"Loads wait outside a shut port",lines:held.slice(0,4).map(([s,P])=>`${num(s.kg,1)} kg ${pn31(s.prod).toLowerCase()} for ${s.city}: ${P.why}. It waits and goes on when the port opens.`)});}catch(e){console.warn("v163",e);}
+	return _h.apply(this,arguments);};}
+/* a stop on the road: v80's chance a run (trucks and the bikers' routes) gains points in a US border crackdown or with Washington against you */
+function road163(day){const R=[];try{if(on163("border",USA23,day))R.push(["🛂 A border crackdown in the United States (v163)",V163.road.border]);if(rv163(USA23)<=V163.port.enemy)R.push(["🦅 Washington against you (v163)",V163.road.enemy]);}catch(e){}return R;}
+function addRd163(R){if(!R||!G)return R;const A=road163(Math.floor(G.t));if(!A.length)return R;return Object.assign({},R,{p:Math.round((R.p+A.reduce((s,x)=>s+x[1],0))*10)/10,rows:(R.rows||[]).concat(A)});}
+{const _t=truck80;truck80=function(){return addRd163(_t.apply(this,arguments));};}
+{const _c=chance80;chance80=function(c,city){const R=_c.apply(this,arguments);return R&&R.p?addRd163(R):R;};}
+
+/* ---------- 3. the money watchdog's grey list, and a frozen bank ---------- */
+function grey163(){const v=rep162("w:fatf").v;return v<=V163.grey.enemy?V163.grey.e:v<=V163.grey.watched?V163.grey.w:0;}
+function frz163(day){const b=on163("bank",USA23,day);return b&&rv163(USA23)<V163.frz.us?b:null;}
+{const _la=launder;launder=function(id,amt){if(MAPWIN||!G)return _la.apply(this,arguments);const day=Math.floor(G.t),D=dateOf(day);
+	if(frz163(day)){const W=v163Fix(),k="frz|"+D.y+"|"+D.m;toast("🧊 The bank froze your washing — a banking clampdown in the United States.");
+		if(!W.fz[k]){W.fz[k]=1;alert({ic:"🧊",imp:1,cat:"money",title:"The bank froze your washing",lines:[`A banking clampdown in the United States all ${MN163[D.m]}, and your name in Washington is under −40 (${rv163(USA23)}): no wash goes through until it ends.`,"Officials of the US government on your payroll lift the meter (Officials › 🏛️ Governments)."]});}return;}
+	const before=((G.laund||{})[id])||0,r=_la.apply(this,arguments),d=(((G.laund||{})[id])||0)-before,x=grey163();
+	if(d>0&&x>0){const fee=Math.round(d*x);G.bank-=fee;log("money",`🏳️ The grey list: the bank kept ${money(fee)} more of a wash (${Math.round(x*100)} %).`);toast(`🏳️ Grey-listed: the bank kept ${money(fee)} more.`);}return r;};}
+
+/* ---------- 4. extradition: a man named in an open case is picked up where he lands ---------- */
+function sus163(){const S=new Set();try{openCases().forEach(c=>{if(c.stage<1)return;(c.team||[]).forEach(n=>S.add(n));(c.sus42||[]).forEach(x=>S.add(x.n));if(c.sus)S.add(c.sus);});}catch(e){}return S;}
+function exr163(c){c=us163(c);if(!c||c===USA23)return 0;const g=gov162("c:"+c);if(!g)return V163.ex.none;const tr=blocsOf162(c).some(B=>B.m.includes(USA23));
+	let p=tr?V163.ex.treaty:V163.ex.other;const v=rv163(c);if(v<0)p*=1+(-v)/V163.ex.low;else if(v>=V163.ex.friend)p*=V163.ex.cut;return Math.min(V163.ex.max,Math.round(p*100)/100);}
+function trip163(t){try{if(t.k==="voy"){const R=VY43B.find(v=>v[0]===t.pid);return R?[...new Set(R[4].split(" ").map(id=>(pl43b(id)||{}).c).filter(Boolean).map(us163))]:[];}const P=pl43b(t.pid);return P?[us163(P.c)]:[];}catch(e){return [];}}
+function ex163(t,day){const C=trip163(t).filter(c=>c!==USA23);if(!C.length)return [];const S=sus163();if(!S.size)return [];const [wc,wp]=C.map(c=>[c,exr163(c)]).sort((a,b)=>b[1]-a[1])[0],took=[];
+	t.who.forEach(n=>{if(!S.has(n))return;if(n==="Luis Virelli"){if(wp>=.2)alert({ic:"✈️",imp:1,cat:"law",title:`Your lawyer about ${wc}`,lines:[`You are named in an open case, and ${wc} hands such men to the Americans (${Math.round(wp*100)} %). You travel on the family's papers and come home — this time.`]});return;}
+		if(frac(G.seed,"ex163",t.id,n)<wp){took.push(n);G.crewState[n]={st:"arrested",until:day+V163.ex.hold};}});
+	if(!took.length)return [];t.who=t.who.filter(n=>!took.includes(n));if(!t.who.length)t.st="off";G.v43b.ver++;G.heatFed=(G.heatFed||0)+V163.ex.fed*took.length;
+	alert({ic:"✈️",imp:1,cat:"law",title:`Picked up in ${wc}`,lines:[`${took.join(", ")} — named in an open case at home — ${took.length>1?"were":"was"} arrested at the airport in ${wc} and handed to the US marshals (${Math.round(wp*100)} % in a country ${blocsOf162(wc).some(B=>B.m.includes(USA23))?"that shares a treaty with Washington":"that owes Washington a favour"}).`,`Held for ${V163.ex.hold} days; the federal heat rises by ${V163.ex.fed*took.length}.`]});
+	log163(`✈️ ${took.join(", ")} picked up in ${wc}.`);return took;}
+{const _s=start43b;start43b=function(t,day){const r=_s.apply(this,arguments);if(MAPWIN||!G||!t||t.st!=="on")return r;try{ex163(t,day);}catch(e){console.warn("v163",e);}return r;};}
+
+/* ---------- 5. governments change: elections, a new government, a minister named in a case ---------- */
+function term163(c){return TERM163[c]||4;}
+function elMonth163(c){return c===USA23?0:Math.floor(frac(G.seed,"elm163",c)*12);}
+function elYear163(c,y){if(c===USA23)return md161(y,4)===1;const T=term163(c),off=Math.floor(frac(G.seed,"ely163",c)*T);return md161(y-2026-off,T)===0;}
+function nextEl163(c,day){const D=dateOf(day),m=elMonth163(c);for(let y=D.y;y<D.y+8;y++)if(elYear163(c,y)&&(y>D.y||m>D.m))return {y,m};return null;}
+function ev163(b,why,txt,from,day,stranger){const was=onPay(b.id),old=b.n,touch=was||(G.bintro||{})[b.id]||(G.met||{})[old];let s=null;
+	CAR161=1;NOLOW161=stranger?1:0;try{s=seat34(b.id,why);}finally{CAR161=0;NOLOW161=0;}if(!s)return null;
+	if(from){s.from=from;const S=G.v34.seat[b.id];if(S)S.from=from;const g=G.v34.gone.find(x=>x.id===b.id&&x.n===old);if(g)g.from=from;}
+	if(touch||s.ours||b.rk>=V161.big)seatAlert34(s,txt);return s;}
+function el163(day){const D=dateOf(day),W=v163Fix(),out=[];
+	govs162().filter(g=>g.kind==="ctry").forEach(g=>{const c=g.c;if(D.m!==elMonth163(c)||!elYear163(c,D.y))return;const h=head162(g);if(!h)return;
+		if(frac(G.seed,"vote163",c,D.y)>=V163.el.change){log163(`🗳️ ${cn163(c)}: ${h.n} keeps the government.`);return;}
+		const was=h.n,v0=rv163(c),s=ev163(h,"lost the election","out — the government lost the vote","the new government",day,1);if(!s)return;W.el[g.id]=day;
+		const lost=[];let mine=0;(c===USA23?CAB162.usa:CAB162.ctry).forEach(r=>{const b=seatOf162(g,r);if(!b||b===h)return;if(frac(G.seed,"cab163",b.id,D.y)>=V163.el.cab)return;const ours=onPay(b.id);
+			const x=ev163(b,"left with the old government","gone with the old government","named by the new government",day,1);if(x){lost.push(x);if(ours&&!x.ours)mine++;}});
+		out.push({c,was,nn:s.nn,lost:lost.length});log163(`🗳️ ${cn163(c)}: a new government — ${s.nn} for ${was}; ${lost.length} of the cabinet go.`);
+		if(c===USA23||v0||g.seats.some(b=>onPay(b.id))||mine)alert({ic:"🗳️",imp:1,cat:"law",title:`A new government in ${cn163(c)}`,lines:[`${was} is out; ${s.nn} leads ${cn163(c)} now, and ${lost.length} of the cabinet changed${mine?` — ${mine} of them were yours`:""}.`,
+			`A new government knows less of you: its meter (${v0>0?"+":""}${v0}) is pulled halfway to zero and comes back over a year.`]});});
+	return out;}
+{const _r=rep162;rep162=function(id){const R=_r.apply(this,arguments);if(!G||!G.v163||!R||!/^c:/.test(id))return R;const d0=G.v163.el[id];if(d0==null)return R;const age=Math.floor(G.t)-d0;
+	if(age<0||age>=V163.el.days)return R;const f=V163.el.reset*(1-age/V163.el.days),v=Math.round(R.v*(1-f));if(v===R.v)return R;
+	return {v,parts:R.parts.concat([[`🗳️ A new government since ${fmtDate(d0,1)} — it knows less of you`,v-R.v]]),avg:R.avg};};}
+function min163(day){const D=dateOf(day),W=new Map(),out=[];
+	openCases().forEach(c=>{const w=V163.min.st[Math.min(4,c.stage)]||0;if(!w)return;const k=ctryOf162(c.dist)||USA23,x=W.get(k)||{w:0,c:null};x.w+=w;if(!x.c||c.stage>x.c.stage)x.c=c;W.set(k,x);});
+	for(const [c,x] of W){const g=gov162("c:"+c);if(!g)continue;const p=Math.min(V163.min.cap,x.w);
+		for(const b of g.seats){if(out.length>=V163.min.max)break;if(!onPay(b.id)||b.rk<V163.min.rk||frac(G.seed,"min163",b.id,b.n,D.y,D.m)>=p)continue;
+			const old=b.n,s=ev163(b,"named in a case",`named in the case “${x.c.title}” — the payments to him came out`,"",day,0);if(!s)continue;out.push(s);
+			if(c===USA23)G.heatFed=(G.heatFed||0)+V163.min.fed;log163(`📁 ${old} (${b.t}, ${b.place}) fell: named in the case “${x.c.title}”.`);}}
+	return out;}
+
+/* ---------- 6. the ambassador's warning ---------- */
+function amb163(day,first){const W=v163Fix(),out=[];govs162().filter(g=>g.kind==="ctry"&&g.c!==USA23).forEach(g=>{const v=rv163(g.c),b=band163(v),o=W.bd[g.id];W.bd[g.id]=b;
+	if(o==null||first||b<=o||b<V163.amb.from)return;out.push(g.c);
+	alert({ic:"🎩",imp:1,cat:"law",title:`A warning from the embassy of ${g.c}`,lines:[`The ambassador of ${g.c} asked for a word on behalf of ${(head162(g)||{}).n||"his government"}: "${b>=4?"My government now treats your people as enemies of the state.":"My government is watching your people."}" The meter stands at ${v} — ${word162(v)[1]}.`,
+		`${b>=4?"Its ports are shut to your cargo; ":""}loads leaving ${g.c} are searched harder, and a man of yours named in a case who lands there may be handed to the Americans (${Math.round(exr163(g.c)*100)} %).`]});});
+	return out;}
+
+/* ---------- the 1st of the month ---------- */
+function tick163(day){if(MAPWIN||!G||!W2||!W2.bribes)return;const D=dateOf(day);if(D.d!==1)return;const W=v163Fix(),first=!Object.keys(W.bd).length;
+	el163(day);min163(day);amb163(day,first);
+	const M=mine163(),L=cal163(D.y,D.m).filter(e=>M.has(e.ctry));if(L.length)alert({ic:"🌍",imp:0,cat:"law",title:`The world in ${MN163[D.m]}`,lines:L.slice(0,6).map(txt163)});
+	Object.keys(W.fz).forEach(k=>{const [,y,m]=k.split("|");if((D.y-y)*12+(D.m-m)>12)delete W.fz[k];});}
+{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);try{tick163(day);}catch(e){console.warn("v163",e);}return r;};}
+
+/* ---------- the screens: what a government does to you ---------- */
+function bites163(id){const g=gov162(id),day=Math.floor(G.t),R=[];if(!g)return R;
+	if(g.kind==="ctry"){const c=g.c,us=c===USA23;
+		if(us){const k=cus163({side:"buy"},day);R.push(["🛂 Customs on the Plug's drops",k.n?`${k.n>0?"+":""}${k.n} points of pickup risk`+(k.rows.length?" — "+k.rows.map(r=>r[0]).join(", "):""):"nothing extra",k.n>0?"bad":k.n<0?"ok":""]);
+			const F=frz163(day),b=on163("bank",USA23,day);R.push(["🏦 The banks",F?"washing frozen until the clampdown ends":b?"a clampdown, but your name holds: washing goes on":"washing goes on",F?"bad":""]);}
+		else{let n=0;const v=rv163(c);if(v<-60)n+=V163.cus.homeEnemy;else if(v<-20)n+=V163.cus.home;if(on163("border",c,day))n+=V163.cus.homeB;
+			R.push(["🛂 Customs on loads leaving it",n?`+${n} points of pickup risk on a drop from its cartels`:"nothing extra",n?"bad":""]);
+			const P=v<=V163.port.enemy;R.push(["⚓ Its ports",P?`shut to your cargo — a load kept out ${V163.port.seize} days is seized`:"open",P?"bad":"ok"]);
+			const x=exr163(c);R.push(["✈️ Extradition",`${Math.round(x*100)} % that a man of yours named in an open case is handed to the Americans when he lands${blocsOf162(c).some(B=>B.m.includes(USA23))?" (a treaty with Washington)":""}`,x>=.3?"bad":""]);}
+		const st=now163(day).filter(e=>e.k==="storm"&&e.ctry===c);st.forEach(e=>R.push(["🌀 A storm",`the port of ${e.city} is shut until the ${e.d1}th`,"bad"]));
+		const N=nextEl163(c,day),E=G.v163&&G.v163.el[id];R.push(["🗳️ The next government",`${N?`${MN163[N.m]} ${N.y}`:"—"} (a term of ${c===USA23?4:term163(c)} years; it changes half the time)${E!=null&&day-E<V163.el.days?` · new since ${fmtDate(E,1)}`:""}`,""]);
+		const L=cal163(dateOf(day).y,dateOf(day).m).filter(e=>e.ctry===c&&e.k!=="storm");L.forEach(e=>R.push([e.k==="border"?"🛂 This month":"🏦 This month",txt163(e).replace(/^\S+ /,""),"bad"]));}
+	else if(g.kind==="world"&&g.Wb.id==="fatf"){const x=grey163();R.push(["🏳️ The grey list",x?`you are ${x>=V163.grey.e?"black":"grey"}-listed: every wash costs ${Math.round(x*100)} % more`:"not listed — washing costs what it costs",x?"bad":"ok"]);}
+	else if(g.kind==="world"&&g.Wb.id==="interpol"){R.push(["✈️ Red notices","a man named in an open case is picked up abroad — each country's own chance stands in its popup",""]);}
+	return R;}
+function box163(id){const R=bites163(id);if(!R.length)return "";return `<div class="gv163"><h4>⚖️ What it does to you</h4>${T(["","Now"],R.map(r=>[esc(r[0]),`<span class="${r[2]}">${esc(r[1])}</span>`]))}</div>`;}
+const HOW163="A meter from −100 to +100 [PROPOSED weights]: officials on your payroll, your legal name, the heat where you work, open cases, Virelli Cultural Holdings' projects and the papers. Since v163 it bites: customs, ports, the grey list, extradition, an ambassador's warning — and a new government knows less of you.";
+{const _p=pop162;pop162=function(id){const r=_p.apply(this,arguments);try{const B=[...document.querySelectorAll(".gv162 .bd62")].pop();if(B){const h=box163(id);if(h)B.insertAdjacentHTML("beforeend",h);}
+	const f=[...document.querySelectorAll(".gv162 .gv162n")].pop();if(f)f.textContent=HOW163;}catch(e){console.warn("v163",e);}return r;};}
+function line163(c){const g=gov162("c:"+c);if(!g)return "";const day=Math.floor(G.t),N=nextEl163(c,day),o=[];
+	if(c!==USA23){const v=rv163(c);o.push(v<=V163.port.enemy?`<b class="bad">⚓ ports shut to you</b>`:"⚓ ports open");o.push(`✈️ extradition ${Math.round(exr163(c)*100)} %`);}
+	else{const k=cus163({side:"buy"},day).n;o.push(`🛂 customs ${k>0?"+":""}${k}`);if(frz163(day))o.push(`<b class="bad">🧊 washing frozen</b>`);}
+	now163(day).filter(e=>e.ctry===c).forEach(e=>o.push(`<b class="bad">${e.k==="storm"?"🌀 "+esc(e.city):e.k==="border"?"🛂 border crackdown":"🏦 banking clampdown"}</b>`));
+	if(N)o.push(`🗳️ ${MN163[N.m].slice(0,3)} ${N.y}`);return `<div class="gv163y" data-gv162="c:${esc(c)}">${o.join(" · ")}</div>`;}
+{const _pn=panel162;panel162=function(c){const h=_pn.apply(this,arguments);if(!h)return h;try{return h+line163(c);}catch(e){return h;}};}
+{const _gb=govBox162;govBox162=function(){const h=_gb.apply(this,arguments);try{const D=dateOf(Math.floor(G.t)),L=cal163(D.y,D.m);if(!L.length)return h;
+	const t=`<p class="gv163w">🌍 ${MN163[D.m]}: ${L.slice(0,8).map(e=>`<a class="lnk" data-gv162="c:${esc(e.ctry)}">${esc(e.k==="storm"?`a ${e.kind} at ${e.city}`:e.k==="border"?`a border crackdown in ${cn163(e.ctry)}`:`a banking clampdown in ${cn163(e.ctry)}`)}</a>`).join(" · ")}${L.length>8?" …":""}</p>`;
+	const i=h.indexOf("</summary>");return i<0?h:h.slice(0,i+10)+t+h.slice(i+10);}catch(e){return h;}};}
+TUTOR["under|Officials"]+="\n⚖️ Governments bite (v163): under −20 a country searches loads leaving it harder and may hand a man of yours named in an open case to the Americans when he lands; under −60 it shuts its ports to your cargo (a load kept out three weeks is seized). The United States' own meter moves customs at the Plug's drops; the money watchdog's grey list makes every wash dearer, and a US banking clampdown freezes washing while your name in Washington is under −40. A government changes at its election half the time — a new one knows less of you; a minister of yours falls when a case of yours reaches stage 2. The world calendar (storms at ports, border and banking clampdowns) stands at the top of the 🏛️ Governments box.";
+TUTOR["fin|under:Officials"]=TUTOR["under|Officials"];
+/* ===================== end v163 ===================== */
+
 
 
 
@@ -44672,6 +45092,27 @@ p.ey139.pt141{margin:6px 0 10px}
 /* v160: the calendar's more */
 .cm160{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:70vh}
 /* end v160 css */
+/* v162: governments */
+.gm162{position:relative;display:inline-block;width:120px;height:18px;vertical-align:middle;background:#1d1410;border:1px solid #5a4632;border-radius:3px;cursor:pointer;overflow:hidden}
+.gm162 i{position:absolute;top:0;bottom:0;background:#7d9a4c}.gm162.bad i{background:#a8323a}.gm162:not(.ok):not(.bad) i{background:#b08d4a}
+.gm162 b{position:relative;display:block;text-align:center;font-size:13px;line-height:18px;color:#f3e6c8}
+.gv162m{display:flex;align-items:center;gap:18px;margin:4px 0 12px}.gv162m>b{font-size:20px}
+.gb162{position:relative;flex:1;height:22px;background:#1d1410;border:1px solid #5a4632;border-radius:4px;overflow:hidden}.gb162 i{position:absolute;top:0;bottom:0;background:#b08d4a}.gb162 .z162{position:absolute;left:50%;top:0;bottom:0;border-left:2px solid #e9d3a1}
+.gv162c{display:grid;grid-template-columns:minmax(320px,1fr) 2fr;gap:16px;align-items:start}
+.gv162p,.gv162n{color:#e9d3a1;font-size:15px}.gv162t{color:#c9a24a;font-size:13px}
+.gv162x{margin-top:10px;border-top:1px solid #5a4632;padding-top:8px}
+.gv162y,.gv162o{margin:8px 0;padding:6px 10px;border:1px solid #5a4632;border-radius:4px;background:rgba(201,162,74,.08);font-size:15px}
+/* end v162 css */
+/* v163: governments bite */
+.gv163{margin-top:14px;border-top:1px solid #5a4632;padding-top:8px}.gv163 h4{margin:0 0 6px}
+.gv163 .bad,.gv163y .bad,.gv163w .bad{color:#e88a78}.gv163 .ok{color:#a9c97e}
+.gv163y{margin:6px 0;padding:6px 10px;border:1px solid #5a4632;border-radius:4px;font-size:14px;line-height:1.5;cursor:pointer}
+.gv163w{margin:6px 0 10px;line-height:1.6;font-size:15px;color:#e9d3a1}
+/* v163 fixes v159: a Start here button that is neither "now" nor ready took the browser's grey (v48: contrast 3.1) */
+.sh159 .buy:not(.g):not(.ok159),.hd159 .buy{background:linear-gradient(#4a3524,#2c1f15);border-color:#8a6a3e;color:#f0dfb8}
+.sh159 .buy:not(.g):not(.ok159):hover,.hd159 .buy:hover{background:linear-gradient(#5a412c,#36261a)}
+/* end v163 css */
+
 
 
 
