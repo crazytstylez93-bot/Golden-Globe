@@ -443,3 +443,7 @@ Things for the owner to judge in the game, newest first, and every [PROPOSED] nu
 - [x] ~~**Merge v137 to v144**~~ — done in Session 84 on the owner's word; the next versions stand on the work branch again until he says so.
 - [x] ~~**Eleven old tests fail on `main` too**~~ — done in v133b (Session 73, part 2): all eleven pass; ten were out of date, two real faults were found and fixed (the Kingpins list cut off; a full trap house that said nothing on the crew's line).
 - [x] ~~**The people plan — my three readings**~~ — answered (Session 72): only 100 more normal jobs in all; "older jobs" = past jobs; no fixed 100 — the experts' lists join golden rule 27 and the normal jobs stay the bulk.
+
+## Found in Session 90 (the battery before the merge of v157)
+- [ ] **Three old flaws of the tests, seen on v156's file as on v157's (not the game's speed work):** `v133` › "the job is remembered on the hire and what it taught stays" misses about 1 run in 4 (a mechanic: Liam M. Murphy, Kenny Lim — on both files); `v108` › "standing still: the Path's next step" misses 1 run in 2 at 1294 **even alone** (2 runs on each file — so not only beside a battery, as Session 89 thought); `text119` missed once at 1294 and passed again (the seed of that run was not kept, as in Session 89). Each wants a session of its own: find the seed or the clock that makes it miss, then fix the game or the test.
+
