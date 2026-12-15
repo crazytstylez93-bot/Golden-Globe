@@ -21,7 +21,7 @@
 0. **Open with the two reminders** (golden rules 18 and 27): "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" — then: "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?"
 1. Read `GOLDEN_RULES.md` and this file. `CLAUDE.md` is loaded by itself.
 2. **Wait for the owner to name the task; then read only what `CLAUDE.md` › "What to read for which task" names for it.** If he names none, tell him in short what the open points below are and what you recommend, then wait for his go.
-3. The next version is **v161**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 91**. No poster waits; seven farm towns need a map.
+3. **The plan for the next ten sessions is `docs/WORLD_PLAN.md`** (the living world and governments, agreed in Session 90): Session 91 = v161, officials have careers. The next version is **v161**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 91**. No poster waits; seven farm towns need a map.
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
