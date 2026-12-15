@@ -41539,6 +41539,158 @@ function crownsBox167(){const V=G.v167;if(!V||!V.cr||!Object.keys(V.cr).length)r
 			!up?`<span class="pill bad">gone</span>`:V.ct&&V.ct[c.org]===key?`<span class="pill ok">our contact</span>`:""];}))}</div>`;}
 TUTOR["ops|Street Fame"]=HOW167+" OUR CONTACTS: when you take a designer-drug deal in the Plug, one head of the buyer becomes your contact — a gang's District Crown, a cartel's regional lieutenant (the one over several plazas), a club's chapter president. Through a contact others reach you: "+Math.round(V167.crown.p*100)+" % a month (+"+Math.round(V167.crown.rung*100)+" % a rung of the city's fame), mostly of the same outfit; the offer waits in the Plug "+V167.crown.exp+" days.";
 /* ===================== end v167 ===================== */
+/* ===================== v168: the hunters (Session 98, the third of docs/FAME_PLAN.md) =====================
+   Where a designer drug is known, people start to hunt it, each for a reward of their own: a detective (a file with our name in it),
+   a journalist (the story), a rival (our corners and buyers), a victim's family (a name for the police). Every hunter is a person who
+   already lives in the city — an officer of the payroll list, a journalist or a townsman of the Registry, a head of a rival outfit;
+   nobody is made up. On the 1st each hunter makes a move (an undercover buy, an informant, a post on The Corner, a hospital visit…),
+   gains leads and progress; at 100 the hunt pays off — a case file, a front page, a rival's move, a family at the police station.
+   We hunt back from the hunter's file: remove, bribe, blackmail, frame another outfit, falsify the evidence, a false lead. */
+const V168={max:8,keep:30,minR:{det:2,jrn:2,riv:1,fam:1},born:{det:.08,jrn:.07,riv:.06,fam:.5},
+	gain:{det:4,jrn:5,riv:4,fam:3},rung:2,heat:6,roll:6,stamp:{bone17:4,rival:-4,own:6},seen:{det:.25,jrn:1,riv:.35,fam:1},share:10,
+	pay:{det:{w:18,att:25},jrn:{heat:6,fame:3,share:15},riv:{heat:4},fam:{w:10,att:15}},back:.5,gap:30,
+	ans:{rm:{cost:{det:40000,jrn:30000,riv:25000,fam:20000},ch:.75,heat:{det:25,jrn:15,riv:10,fam:12},fail:20},
+		bribe:{cost:{det:60000,jrn:40000,riv:30000,fam:20000},ch:{det:.55,jrn:.45,riv:.6,fam:.5},greedy:.85,clean:.05,quiet:365,fail:15},
+		bm:{cost:{det:15000,jrn:10000,riv:10000,fam:5000},ch:.35,dirt:.25,quiet:540,fail:10,rel:-10},
+		frame:{cost:20000,ch:.55,cool:10,rel:-15,fail:15},fake:{cost:25000,ch:{det:.5,jrn:.55},badge:.2,cut:40,fail:10},lead:{cost:6000,cut:20,max:2}}};
+const HK168={det:{ic:"🕵️",n:"Detective",goal:"to put the {d} of {c} in a file with our name on it",win:"a file at the police"},
+	jrn:{ic:"📰",n:"Journalist",goal:"to print who sells {d} in {c}",win:"the story of the year"},
+	riv:{ic:"🔫",n:"Rival",goal:"to find whose {d} takes the buyers in {c}, and take the trade",win:"our corners and our buyers"},
+	fam:{ic:"🕯️",n:"A victim's family",goal:"to find who sold the {d} that killed someone they loved in {c}",win:"a name for the police"}};
+const MV168={det:[["made an undercover buy on one of our corners","buy"],["turned a street buyer into an informant","inf"],["pulled the hospital records of the overdoses",""],["sat in a car outside a corner for three nights",""],["sent a bag to the crime lab",""]],
+	jrn:[["asked on The Corner who cooks the {d}","post"],["talked to a nurse at the emergency ward",""],["bought a bag to have it tested","post"],["followed a runner for an afternoon",""],["called the precinct for a comment",""]],
+	riv:[["sent a hang-around to buy from our corners",""],["asked their own dealers where the {d} comes from",""],["had one of our runners followed",""],["leaned on a buyer for a name",""]],
+	fam:[["posted a photograph and a question on Chirp","post"],["walked the corners with a photograph",""],["went to the police with what they found","cop"],["asked at the hospital who else was brought in",""]]};
+const ANS168={rm:{ic:"🗡️",n:"Remove",say:"A hit: the hunt ends with the hunter. A murder file opens where it happens — a badge brings the whole department."},
+	bribe:{ic:"💼",n:"Bribe",say:"Money for silence. A clean officer reports it; a greedy one takes it. Bought quiet lasts a year, then the hunt may wake again at half."},
+	bm:{ic:"🕵️",n:"Blackmail",say:"Dirt for silence. A hacker or a tech of the house finds more. Quiet for a year and a half — and a grudge."},
+	frame:{ic:"🎭",n:"Frame another outfit",say:"The trail is laid to another gang or club of the city: the hunter goes after them, our heat there cools, they will hate us if they learn."},
+	fake:{ic:"🧪",n:"Falsify the evidence",say:"The bag at the lab, the notes, the pictures are changed: the hunt falls back. A badge on our payroll near there helps; if it is found, the tampering is itself evidence."},
+	lead:{ic:"🧭",n:"A false lead",say:"A whisper sends the hunter the wrong way: the hunt falls back and loses a month. It works twice."}};
+const HOW168="THE HUNTERS: where one of our designer drugs is known (🏙️ the city talks for a detective or a journalist, 🏚️ on the street for a rival or a family after an overdose), people start to hunt it — each a real person of that city, each for a reward of their own. On the 1st every hunter makes a move and comes closer (the fame, the heat, the stamp: 🦴 Bone 17 makes it easier for the police, a rival's mark sends them to the rival first). A journalist and a family hunt in public; a detective or a rival we see only by chance — or at once with a badge of that city on our payroll. At 100 the hunt pays off: a file at the police, a front page, a rival's move, a family at the station. We hunt back from the hunter's file: remove, bribe, blackmail, frame another outfit, falsify the evidence, a false lead — through the deal sheet, one answer a month. [PROPOSED numbers]";
+function v168Fix(){const V=G.v168||(G.v168={h:[],seq:0,log:[]});V.h=V.h||[];V.seq=V.seq||0;V.log=V.log||[];return V;}
+function log168(t){const V=v168Fix();V.log.push({d:Math.floor(G.t),t});if(V.log.length>60)V.log.splice(0,V.log.length-60);}
+function dist168(city){try{return distIn167(city)||"sla";}catch(e){return "sla";}}
+function txt168(s,h){return String(s).split("{d}").join(dn167(h.dr)).split("{c}").join(h.c);}
+function taken168(n){const V=G.v168;return !!(V&&V.h.some(h=>h.n===n&&(h.st==="hunt"||h.st==="bought"||h.st==="quiet")));}
+function alive168(n){try{const m=(v125Fix().mv||{})[n];return !(m&&m.k==="dead");}catch(e){return true;}}
+const ROLE168={det:"detective",sgtpd:"police sergeant",plt:"police lieutenant",capt:"police captain",dchief:"deputy chief of police",dea:"DEA agent",fbiag:"FBI agent",sheriff:"sheriff"};
+function roleN168(b){return ROLE168[b.role]||"officer";}
+function bOf168(h){return h&&String(h.ref).startsWith("b:")?W2.bribes.find(x=>x.id===h.ref.slice(2))||null:null;}
+/* who can hunt: people of the city, never made up */
+function cand168(k,d,city,day){const r=x=>frac(G.seed,"hc168",k,d,city,day,x);
+	if(k==="det"){let D=[];try{D=districtsOf(city)||[];}catch(e){}const S=new Set(D.map(x=>"d:"+x));let L=W2.bribes.filter(b=>(b.role==="det"||b.role==="sgtpd")&&S.has(b.scope));
+		if(!L.length)L=W2.bribes.filter(b=>["det","plt","capt","dchief"].includes(b.role)&&b.scope==="c:"+city);
+		if(!L.length){const g=geo167(city);L=W2.bribes.filter(b=>["dea","fbiag","sheriff"].includes(b.role)&&g.prov&&b.scope==="s:"+g.prov);}
+		L=L.filter(b=>!onPay(b.id)&&!taken168(b.n)&&alive168(b.n));if(!L.length)return null;const b=L[Math.floor(r(1)*L.length)];return {n:b.n,ref:"b:"+b.id,t:roleN168(b)};}
+	if(k==="riv"){const O=[...orgs34().values()].filter(o=>o.fac!=="bone17"&&(okind167(o)==="gang"||okind167(o)==="biker"));const A=[];
+		O.forEach(o=>heads167(o.id).forEach(x=>{if(x.city===city&&!taken168(x.n)&&head167(x.key))A.push([o,x]);}));if(!A.length)return null;const [o,x]=A[Math.floor(r(2)*A.length)];return {n:x.n,ref:x.key,t:x.t+" of the "+o.n,org:o.id};}
+	const R=reg118();if(!R)return null;const met=(typeof v118Fix==="function"&&v118Fix().met)||{};
+	const L=R.rows.filter(x=>x.city===city&&!x.minor&&!x.dead&&(k==="jrn"?x.tag==="journalist":["loc","stay","wk","wf"].includes(x.src))&&R.ix.get(x.n)===x&&!met[x.n]&&!G.crew.includes(x.n)&&!taken168(x.n)&&alive168(x.n));
+	const A=k==="fam"?L.filter(x=>{try{return age44(x.n)>=25;}catch(e){return false;}}):L;if(!A.length)return null;const x=A[Math.floor(r(3)*A.length)];return {n:x.n,ref:"r:"+x.n,t:k==="jrn"?"journalist":"family of a victim"};}
+function od168(city,day){const V=G.v167;return !!(V&&V.log.some(x=>x.d===day&&x.t.startsWith("🚑 "+city+":")));}
+function copHere168(city){try{let D=[];try{D=districtsOf(city)||[];}catch(e){}const S=new Set(D.map(x=>"d:"+x).concat(["c:"+city]));return W2.bribes.some(b=>onPay(b.id)&&S.has(b.scope)&&/^(det|sgtpd|patrol|plt|capt|dchief|chief)$/.test(b.role));}catch(e){return false;}}
+function seen168(h,day,why){if(h.kn)return;h.kn=1;h.seen=day;const K=HK168[h.k];log168(`${K.ic} ${h.n} hunts our ${dn167(h.dr)} in ${h.c}.`);
+	alert({ic:K.ic,cat:"law",title:`${short22(h.n)} hunts our ${dn167(h.dr)} in ${h.c}`,lines:[`${h.n}, ${h.t}: ${txt168(K.goal,h)}.${why?" "+why:""} Open the hunter's file in Operations › Farms & Labs › Street Fame › 🕵️ The hunters.`]});}
+function born168(day){const V=v168Fix(),F=(G.v167&&G.v167.f)||{};let open=V.h.filter(h=>h.st==="hunt").length;
+	for(const d of DR167){for(const city of Object.keys(F[d]||{})){const R=rung167(d,city);if(R<1)continue;
+		for(const k of ["det","jrn","riv","fam"]){if(open>=V168.max)return;if(R<V168.minR[k])continue;if(V.h.some(h=>h.k===k&&h.c===city&&h.dr===d&&h.st==="hunt"))continue;
+			const ch=k==="fam"?(od168(city,day)?V168.born.fam:0):V168.born[k]*R;if(!(ch>0)||frac(G.seed,"hb168",k,d,city,day)>=ch)continue;
+			const x=cand168(k,d,city,day);if(!x)continue;const h={id:"h"+(++V.seq),k,n:x.n,ref:x.ref,t:x.t,org:x.org||"",dr:d,c:city,d0:day,p:0,ld:0,st:"hunt",seen:0,kn:0,L:[],a:{},fl:0,la:-999};
+			V.h.push(h);open++;log168(`${HK168[k].ic} a ${HK168[k].n.toLowerCase()} starts on ${dn167(d)} in ${city}.`);
+			if(k==="jrn"||k==="fam"||(k==="det"&&copHere168(city)))seen168(h,day,k==="det"?"A badge of ours in the city told us.":"");}}}}
+function step168(h,day){const K=HK168[h.k];if(h.k==="det"){const b=bOf168(h);if(b&&onPay(b.id)){h.st="paid";h.end=day;log168(`💼 ${h.n} is on our payroll now: the hunt stops.`);return;}}
+	if(String(h.ref).startsWith("r:")&&!alive168(h.n)){h.st="gone";h.end=day;return;}if(String(h.ref).match(/^[pt]:/)&&!head167(h.ref)){h.st="gone";h.end=day;return;}
+	if(h.slow&&h.slow>day){h.L.push({d:day,t:"chased the false lead and found nothing"});if(h.L.length>6)h.L.shift();return;}
+	const R=rung167(h.dr,h.c),dist=dist168(h.c),heat=(G.heat&&G.heat[dist])||0,st=drugStamps167(h.dr);let adj=0;
+	if(h.k==="det"||h.k==="fam"){if(st.includes("bone17"))adj+=V168.stamp.bone17;else if(st.some(s=>kind167(s)==="rival"))adj+=V168.stamp.rival;}
+	if(h.k==="riv"){const o=org34o(h.org);if(o&&o.fac&&st.includes(o.fac))adj+=V168.stamp.own;}
+	const g=Math.max(1,Math.round(V168.gain[h.k]+R*V168.rung+heat/100*V168.heat+adj+V168.roll*frac(G.seed,"hg168",h.id,day)));const p0=h.p;h.p=Math.min(100,h.p+g);h.ld++;
+	const M=MV168[h.k],mv=M[Math.floor(frac(G.seed,"hm168",h.id,day)*M.length)],t=txt168(mv[0],h);h.L.push({d:day,t});if(h.L.length>6)h.L.shift();
+	if(mv[1]==="post")try{post166({src:"v168",pf:h.k==="fam"?"chirp":"corner",sz:"street",c:h.c,who:h.n,h:"",t:h.k==="fam"?`Somebody sold ${dn167(h.dr)} to someone I loved in ${h.c}. Somebody knows who. Message me.`:`Who cooks the ${dn167(h.dr)} going around ${h.c}? Writing a piece. Sources protected.`});}catch(e){}
+	if(mv[1]==="cop")v168Fix().h.forEach(x=>{if(x.k==="det"&&x.st==="hunt"&&x.c===h.c&&x.dr===h.dr)x.p=Math.min(99,x.p+V168.share);});
+	if(!h.kn&&frac(G.seed,"hs168",h.id,day)<V168.seen[h.k])seen168(h,day,h.k==="det"?"Our people noticed the questions.":"Word came back to us.");
+	if(h.kn&&p0<75&&h.p>=75&&h.p<100)alert({ic:K.ic,cat:"law",title:`${short22(h.n)} is close on our ${dn167(h.dr)}`,lines:[`${h.n} ${t}: ${h.p} % of the way, ${h.ld} leads. Answer from the hunter's file before the hunt pays off.`]});
+	if(h.p>=100)pay168(h,day);}
+/* the hunt pays off */
+function pay168(h,day){const K=HK168[h.k],dist=dist168(h.c),dn=dn167(h.dr);h.st="won";h.end=day;h.p=100;log168(`${K.ic} ${h.n} got there: ${K.win}.`);let line="";
+	if(h.k==="det"){const c=case17Add("drug",`${h.n} (${h.t}) tied the ${dn} sold in ${h.c} to our people: ${h.ld} leads — undercover buys, an informant, the hospital records.`,V168.pay.det.w,dist,{title:`The ${dn} hunt — ${h.c}`,att:V168.pay.det.att});h.cid=c&&c.id;line=`A file at the police: ${c?c.title:"the "+dn+" hunt"}.`;
+		try{post166({src:"v168",pf:"block",sz:"street",c:h.c,h:`POLICE CLOSE IN ON THE ${dn.toUpperCase()} TRADE`,t:`Detectives say months of work in ${h.c} have produced names.`});}catch(e){}}
+	else if(h.k==="jrn"){heatAdd46(dist,V168.pay.jrn.heat);try{const F=G.v167.f[h.dr];F[h.c]=+((F[h.c]||0)+V168.pay.jrn.fame).toFixed(2);check167(h.dr,h.c);}catch(e){}
+		v168Fix().h.forEach(x=>{if(x.k==="det"&&x.st==="hunt"&&x.c===h.c)x.p=Math.min(99,x.p+V168.pay.jrn.share);});line=`A front page in ${h.c}: heat there, the drug better known, every detective on it closer.`;
+		try{post166({src:"v168",pf:"city",sz:"city",c:h.c,who:h.n,h:`WHO SELLS ${dn.toUpperCase()} IN ${h.c.toUpperCase()}?`,t:`${h.n} follows the ${dn} from the corner to the people behind it.`});}catch(e){}}
+	else if(h.k==="riv"){heatAdd46(dist,V168.pay.riv.heat);const o=org34o(h.org);try{if(o&&o.fac&&G.v138&&FAC[o.fac]&&FAC[o.fac].kind==="gang")mkMove138(o.fac,day);}catch(e){}try{addRel(o&&o.fac||h.org,-10);}catch(e){}line=`${o?o.n:"They"} know our corners in ${h.c} now: expect a move.`;
+		try{post166({src:"v168",pf:"hush",sz:"street",c:h.c,who:"one of ours",t:`${short22(h.n)}'s people were on our corner asking about the ${dn}. They know.`});}catch(e){}}
+	else{const c=case17Add("drug",`${h.n} brought the police a name: who sold the ${dn} in ${h.c}.`,V168.pay.fam.w,dist,{title:`A family asks — ${h.c}`,att:V168.pay.fam.att});h.cid=c&&c.id;line=`A family at the police station: ${c?c.title:"a new file"}.`;
+		try{post166({src:"v168",pf:"chirp",sz:"street",c:h.c,who:h.n,t:`I gave the police a name today. For the one I lost to ${dn}.`});}catch(e){}}
+	alert({ic:K.ic,cat:"law",title:`${short22(h.n)}'s hunt paid off`,lines:[`${h.n} (${h.t}) — ${K.win}. ${line}`]});}
+function back168(h,day){if((h.st==="bought"||h.st==="quiet")&&h.until&&h.until<=day){h.st="hunt";h.p=Math.round(h.p*V168.back);h.until=0;log168(`${HK168[h.k].ic} ${h.n} hunts again.`);
+	if(h.kn)alert({ic:HK168[h.k].ic,cat:"law",title:`${short22(h.n)} hunts again`,lines:[`The quiet we bought from ${h.n} is over: the hunt for our ${dn167(h.dr)} in ${h.c} goes on at ${h.p} %.`]});}}
+function tick168(day){if(MAPWIN||!G||!G.v167||dateOf(day).d!==1)return;const V=v168Fix();V.h.forEach(h=>back168(h,day));V.h.filter(h=>h.st==="hunt"&&h.d0<day).forEach(h=>step168(h,day));born168(day);
+	const done=V.h.filter(h=>!["hunt","bought","quiet"].includes(h.st));if(done.length>V168.keep){const cut=new Set(done.slice(0,done.length-V168.keep).map(h=>h.id));V.h=V.h.filter(h=>!cut.has(h.id));}}
+{const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);try{tick168(day);}catch(e){console.warn("v168 tick",e);}return r;};}
+/* we hunt back */
+function frameOrg168(h){const O=[...orgs34().values()].filter(o=>o.id!==h.org&&o.fac!=="bone17"&&(okind167(o)==="gang"||okind167(o)==="biker")&&heads167(o.id).some(x=>x.city===h.c));return O.length?O[Math.floor(frac(G.seed,"hf168",h.id)*O.length)]:null;}
+function cost168(h,a){const A=V168.ans[a];return typeof A.cost==="number"?A.cost:A.cost[h.k];}
+function chance168(h,a){const A=V168.ans[a];if(a==="rm")return A.ch;if(a==="lead")return 1;
+	if(a==="bribe"){if(h.k==="det"){const b=bOf168(h),t=trait142({bribe:b?b.id:"",name:h.n});return t==="clean"?A.clean:t==="greedy"?A.greedy:A.ch.det;}return A.ch[h.k];}
+	if(a==="bm")return Math.min(.9,A.ch+(hand142(["hacker","tech"])?A.dirt:0));if(a==="frame")return frameOrg168(h)?A.ch:0;
+	if(a==="fake"){const c=A.ch[h.k];if(c==null)return 0;return Math.min(.9,c+(h.k==="det"&&(()=>{try{return headsUp42({dist:dist168(h.c)});}catch(e){return false;}})()?A.badge:0));}return 0;}
+function why168(h,a){if(h.st!=="hunt"&&!(a==="rm"&&(h.st==="bought"||h.st==="quiet")))return "the hunt is not on";if(!h.kn)return "we do not know this hunter yet";
+	if(Math.floor(G.t)-h.la<V168.gap)return "one answer a month: again on "+fmtDate(h.la+V168.gap,1);if(a==="fake"&&V168.ans.fake.ch[h.k]==null)return "there is no evidence to change";
+	if(a==="frame"&&!frameOrg168(h))return "no other outfit in "+h.c+" to point at";if(a==="lead"&&h.fl>=V168.ans.lead.max)return "a false lead works twice";return "";}
+function kill168(h,day){const r=String(h.ref);try{if(r.startsWith("b:")){const b=bOf168(h);if(b)ev161(b,"was found dead",day);}
+	else if(r.startsWith("r:"))v125Fix().mv[h.n]={k:"dead",d:day,until:0,c:h.c,why:"killed"};
+	else if(r.startsWith("p:"))G.ppl[r.slice(2)]="dead";
+	else{const m=/^t:(.+)#(\d+)$/.exec(r);const B=m&&tree118bOf(m[1]);if(B)vacate118b(B,seatOf118b(B,+m[2]),"killed",day,"us");}}catch(e){console.warn("v168 kill",e);}}
+function answer168(id,a){const V=v168Fix(),h=V.h.find(x=>x.id===id),A=V168.ans[a];if(!h||!A||why168(h,a))return null;const amt=cost168(h,a);if(clean()+G.dirty<amt){toast("Not enough money: "+money(amt)+" needed.");return null;}payAny(amt);try{book14("other",amt);}catch(e){}
+	const day=Math.floor(G.t),dist=dist168(h.c),dn=dn167(h.dr),K=HK168[h.k];
+	const n=h.a[a]=(h.a[a]||0)+1,ok=frac(G.seed,"an168",h.id,a,n)<chance168(h,a);h.la=day;let say="";
+	if(a==="rm"){if(ok){kill168(h,day);h.st="gone";h.end=day;heatAdd46(dist,A.heat[h.k]);
+			case17Add("murder",`${h.n}, the ${h.t} who hunted our ${dn}, was found dead in ${h.c}.`,h.k==="det"?20:14,dist,{vict:h.n,title:`The death of ${h.n}`,att:h.k==="det"?60:35,wit:1});say=`${h.n} hunts no more. A murder file opens in ${h.c}.`;}
+		else{h.p=Math.min(99,h.p+A.fail);heatAdd46(dist,Math.round(A.heat[h.k]/2));say=`The hit failed and ${h.n} knows it: the hunt jumps ahead.`;}}
+	else if(a==="bribe"){if(ok){h.st="bought";h.until=day+A.quiet;say=`${h.n} took the money. Quiet until ${fmtDate(h.until,1)}.`;}
+		else{h.p=Math.min(99,h.p+A.fail);if(h.k==="det"||h.k==="fam")case17Add("drug",`${h.n} reported a bribe offer from our people in ${h.c}.`,10,dist,{title:`The ${dn} hunt — ${h.c}`});say=`${h.n} refused${h.k==="det"||h.k==="fam"?" and went to the police with it":""}.`;}}
+	else if(a==="bm"){if(ok){h.st="quiet";h.until=day+A.quiet;try{if(h.org)addRel(org34o(h.org).fac||h.org,A.rel);}catch(e){}say=`${h.n} has a secret we keep. Quiet until ${fmtDate(h.until,1)}.`;}
+		else{h.p=Math.min(99,h.p+A.fail);say=`There was nothing on ${h.n} that holds: the hunt goes on, angrier.`;}}
+	else if(a==="frame"){const o=frameOrg168(h);if(ok&&o){h.st="framed";h.tgt=o.id;h.end=day;heatAdd46(dist,-A.cool);try{addRel(o.fac||o.id,A.rel);}catch(e){}say=`${h.n} now hunts the ${o.n}. Our heat in ${h.c} cools.`;
+			try{post166({src:"v168",pf:"corner",sz:"street",c:h.c,h:"",t:`Word is the ${o.n} cook the ${dn} in ${h.c}. Everybody knows it.`});}catch(e){}}
+		else{h.p=Math.min(99,h.p+A.fail);try{if(o)addRel(o.fac||o.id,A.rel);}catch(e){}say=`${h.n} did not buy it${o?", and the "+o.n+" heard who tried":""}.`;}}
+	else if(a==="fake"){if(ok){h.p=Math.max(0,h.p-A.cut);say=`The evidence changed: ${h.n}'s hunt falls back to ${h.p} %.`;}
+		else{h.p=Math.min(99,h.p+A.fail);case17Add("drug",`Evidence in the ${dn} hunt in ${h.c} was tampered with — the lab says so.`,12,dist,{title:`The ${dn} hunt — ${h.c}`});say=`The tampering was found: it is evidence now.`;}}
+	else if(a==="lead"){h.p=Math.max(0,h.p-A.cut);h.fl++;h.slow=day+31;say=`${h.n} follows our whisper: back to ${h.p} %, and next month is lost.`;}
+	h.L.push({d:day,t:`${ANS168[a].ic} ${ANS168[a].n.toLowerCase()}: ${ok?"it worked":"it failed"}`});if(h.L.length>6)h.L.shift();log168(`${ANS168[a].ic} ${ANS168[a].n} on ${h.n}: ${ok?"it worked":"it failed"}.`);
+	try{toast(`${ANS168[a].ic} ${ANS168[a].n} — ${short22(h.n)}: ${say}`);}catch(e){}return {ok,say};}
+DEAL72.push(["[data-hu168]",b=>{const [id,a]=String(b.dataset.hu168).split("|"),h=v168Fix().h.find(x=>x.id===id);if(!h||!ANS168[a]||why168(h,a))return null;const amt=cost168(h,a),c=chance168(h,a);
+	return {ic:ANS168[a].ic,kick:"WE HUNT BACK",title:`${ANS168[a].n} — ${h.n}`,lines:[[ANS168[a].n+" · "+HK168[h.k].n.toLowerCase(),amt]],pay:amt,tiles:[["Chance",Math.round(c*100)+" %"],["The hunt now",h.p+" %"],["What it does",ANS168[a].say]],ok:"DO IT"};}]);
+/* the hunter's file */
+function bar168(p){return `<span class="hb168"><i style="width:${Math.max(0,Math.min(100,p))}%"></i></span> <b>${p} %</b>`;}
+function stN168(h){return {hunt:"🔎 hunting",won:"🏁 paid off",gone:"✝ gone",bought:"💼 bought until "+fmtDate(h.until,1),quiet:"🤐 quiet until "+fmtDate(h.until,1),framed:"🎭 hunts the "+((org34o(h.tgt)||{}).n||"others"),paid:"💼 on our payroll"}[h.st]||h.st;}
+function hpop168(id,noPush){const h=v168Fix().h.find(x=>x.id===id);if(!h||!h.kn)return;const K=HK168[h.k];
+	const rows=[["Hunts",`${di167(h.dr)} ${esc(dn167(h.dr))} in ${esc(h.c)}`],["Wants",esc(txt168(K.goal,h))],["The reward",esc(K.win)],["Since",fmtDate(h.d0,1)+" · we know since "+fmtDate(h.seen,1)],["Leads",String(h.ld)],["How far",bar168(h.p)],["Now",esc(stN168(h))]];
+	const body=`<p class="lead">${ii(HOW168)} ${esc(h.n)} — ${esc(h.t)}.</p><div class="hf168"><div>${rows.map(([k,v])=>`<div class="kv"><span>${k}</span><div>${v}</div></div>`).join("")}</div>
+		<div><h4>The last moves</h4>${h.L.length?`<ul class="hl168">${h.L.slice().reverse().map(x=>`<li><b>${fmtDate(x.d,1)}</b> ${esc(x.t)}</li>`).join("")}</ul>`:`<p>Nothing yet.</p>`}</div></div>
+		<h4>We hunt back</h4><div class="ha168">${Object.keys(ANS168).map(a=>{const w=why168(h,a),c=chance168(h,a),amt=cost168(h,a);
+			return `<button class="an168 ${w?"no":""}" data-hu168="${esc(h.id+"|"+a)}" ${w?"disabled":""}><b>${ANS168[a].ic}</b><span><b>${esc(ANS168[a].n)} · ${money(amt)}</b><small>${w?"✖ "+esc(w):"Chance "+Math.round(c*100)+" % — "+esc(ANS168[a].say)}</small></span></button>`;}).join("")}</div>`;
+	pop62("hn168",{ic:K.ic,kick:"THE HUNTER · "+K.n.toUpperCase(),title:esc(h.n),right:bar168(h.p),body,foot:btn62("◀ BACK","","bk168")+btn62("CLOSE","","cl168"),w:1200},noPush);}
+function huntBox168(){const V=G.v168;if(!V||!V.h.length)return "";const S=V.h.filter(h=>h.kn),U=V.h.filter(h=>!h.kn&&h.st==="hunt").length;
+	return `<h3>🕵️ The hunters</h3><div class="card dc167">${U?`<p class="hu168">🔎 ${U} more ${U>1?"hunters":"hunter"} we do not know yet ${ii("A detective or a rival hunts quietly: we see them by chance, or at once with a badge of that city on our payroll.")}</p>`:""}
+		${S.length?T(["Hunter","Who","Drug","City","How far","Leads","Now","Since"],S.slice().sort((a,b)=>(a.st==="hunt"?0:1)-(b.st==="hunt"?0:1)||b.p-a.p).map(h=>[`${HK168[h.k].ic} <button class="lk168" data-hp168="${esc(h.id)}">${esc(h.n)}</button>`,esc(h.t),`${di167(h.dr)} ${esc(dn167(h.dr))}`,esc(h.c),bar168(h.p),String(h.ld),esc(stN168(h)),fmtDate(h.d0,1)])):""}</div>`;}
+{const _c=crownsBox167;crownsBox167=function(){return _c.apply(this,arguments)+huntBox168();};}
+TUTOR["ops|Street Fame"]=TUTOR["ops|Street Fame"]+" "+HOW168;
+/* the district panel: who hunts in this city */
+function pnl168(){if(!G||!G.v168||!G.ui)return;const l=G.ui.level,id=l==="city"&&G.ui.dsub==="info"?G.ui.sel:l==="sd"?G.ui.sdDistrict:null;if(!id)return;const db=document.querySelector("#dpanel .db");if(!db||db.querySelector(".hn168p"))return;
+	const city=(unit28(id)||{}).city||"Los Angeles",L=G.v168.h.filter(h=>h.c===city&&h.st==="hunt");if(!L.length)return;const S=L.filter(h=>h.kn),U=L.length-S.length;const el=document.createElement("div");el.className="kv hn168p";
+	el.innerHTML=`<span>🕵️ Hunters</span><div>${S.map(h=>`${HK168[h.k].ic} <button class="lk168" data-hp168="${esc(h.id)}">${esc(short22(h.n))}</button> <span class="small">${di167(h.dr)} ${h.p} %</span>`).join(" · ")}${U?`${S.length?" · ":""}🔎 ${U} unknown`:""} ${ii("Who hunts our designer drugs in "+city+". Open a hunter to answer: Operations › Farms & Labs › Street Fame › 🕵️ The hunters.")}</div>`;
+	const m=db.querySelector(".fm167")||db.querySelector(".md164");if(m)m.insertAdjacentElement("afterend",el);else db.insertBefore(el,db.firstChild);}
+{const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{pnl168();}catch(e){}return r;};}
+{const _o=popOk166;popOk166=function(p){return _o(p)||(p.src==="v168"&&p.pf==="city");};}
+document.addEventListener("click",e=>{if(!G||MAPWIN)return;const t=e.target.closest&&e.target.closest("[data-hp168],[data-hu168],#bk168,#cl168");if(!t)return;
+	if(t.dataset.hp168){hpop168(t.dataset.hp168);return;}
+	if(t.dataset.hu168){const [id,a]=t.dataset.hu168.split("|");if(answer168(id,a)){try{if(G.ui.tab==="ops")renderPage("ops");}catch(x){}hpop168(id,1);}return;}
+	if(t.id==="bk168"){try{back110();}catch(x){$("#modal").classList.remove("on");}return;}
+	if(t.id==="cl168"){$("#modal").classList.remove("on");try{STK32.length=0;}catch(x){}}});
+/* ===================== end v168 ===================== */
 
 
 
@@ -45814,6 +45966,19 @@ p.ey139.pt141{margin:6px 0 10px}
 .fm167 b{color:#f0c96a}
 .cr167{display:inline-block;margin-top:3px;font-size:13px;color:#e8c872}
 /* end v167 css */
+/* v168: the hunters */
+.hb168{display:inline-block;width:120px;height:8px;border:1px solid #6a4f36;border-radius:5px;vertical-align:middle;overflow:hidden;background:#1d1412}
+.hb168 i{display:block;height:100%;background:linear-gradient(90deg,#c9a24a,#b23a2e)}
+.hf168{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+.hf168 .kv{display:grid;grid-template-columns:120px 1fr;gap:8px;padding:4px 0;border-bottom:1px dashed #3a2e20;font-size:15px}
+.hl168{margin:0;padding-left:18px;font-size:15px;line-height:1.5}
+.ha168{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:8px;margin:8px 0}
+.an168{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#1d1412;border:1px solid #3f7a44;border-radius:8px;padding:8px 10px;color:#efe2c8;cursor:pointer;font:inherit}
+.an168>b{font-size:26px;line-height:1}.an168 span{display:flex;flex-direction:column;gap:3px}.an168 small{font-size:14px;color:#d6c4a2;line-height:1.35}
+.an168.no{border-color:#7a3a32;opacity:.75;cursor:default}
+.lk168{background:none;border:0;padding:0;color:#f0c96a;font:inherit;cursor:pointer;text-decoration:underline dotted}
+.hu168{margin:4px 0 8px;font-size:15px}
+/* end v168 css */
 
 
 
