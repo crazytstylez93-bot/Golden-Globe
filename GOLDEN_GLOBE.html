@@ -40401,6 +40401,37 @@ pairOf118=function(key,n,salt){const R=reg118();if(!R||!key||key==="w:ours"||BUI
 		R.pair.set(pk,M);}
 	return M.get(n)||null;};
 /* ===================== end v157 ===================== */
+/* ===================== v158: a charge is brought against our own people only (Session 90, the owner, with a picture of the picker: "bringing charges can only be against
+   La Cattedrale and Bone 17 employees (so give these two tabs and order them by rank high to low (no people in rank is empty currently)") =====================
+   No saved state. The Council's drop-down opened the general seat picker (The Well, family, friends of the family…), though the Council judges only one of
+   ours (chargePop46). Now one button opens the charge picker: ⛪ La Cattedrale (High Command, Capo, Made man; associates stand under Bone 17) and 🦴 Bone 17
+   (City Crown down to Runner), every rank high to low, an empty rank says so; the people are those the Council may judge (ours46). A click brings the charge. */
+const V158={many:24};
+function ppl158(o){const by=LAD50[o].r.map(()=>[]);let M=[];try{M=members50(o);}catch(e){}
+	M.filter(n=>{try{return ours46(n);}catch(e){return false;}}).forEach(n=>{let r=-1;try{r=rung50(n,o);}catch(e){}if(o==="c"&&r<1)return;if(r>=0&&r<by.length)by[r].push(n);});
+	by.forEach(L=>L.sort((a,b)=>a.localeCompare(b)));return by;}
+function chip158(n,o){let a="",l="";try{a=age44(n);}catch(e){}try{l=loyO50(n,o);}catch(e){}const open=(G.v46.ch||[]).some(x=>x.n===n&&x.st==="open");
+	return `<button class="ch158${open?" op":""}" data-cg158="${esc(n)}" title="${open?"Already before the Council — click to convene":"Bring a charge against "+esc(n)}"><span class="fc158">${(()=>{try{return face75(n);}catch(e){return av62(n);}})()}</span><span class="tx158"><b>${esc(n)}</b><small>${a!==""?a+" · ":""}❤ ${l}${open?" · ⚖️ open":""}</small></span></button>`;}
+function pop158(tab,q,more,re){tab=tab||"c";q=q||"";more=more||{};const by=ppl158(tab),L=LAD50[tab],cnt=o=>ppl158(o).reduce((t,x)=>t+x.length,0),ql=q.toLowerCase();
+	const tabs=["c","b"].map(o=>`<button class="tb158${o===tab?" on":""}" data-tb158="${o}">${LAD50[o].ic} ${LAD50[o].n} <b>${cnt(o)}</b></button>`).join("");
+	let body=`<div class="hd158">${tabs}<input class="q158" id="q158" placeholder="🔎 search a name" value="${esc(q)}"></div><div class="rk158">`;
+	for(let r=L.r.length-1;r>=0;r--){const R=L.r[r];if(tab==="c"&&r===0){body+=`<div class="rr158"><div class="rh158">${R[0]} ${esc(R[1])} <small>—</small></div><p class="em158">An associate works for us without the oath: they stand under 🦴 Bone 17 by their street rank.</p></div>`;continue;}
+		let P=by[r].filter(n=>!ql||n.toLowerCase().includes(ql));const all=P.length,cut=!more[r]&&all>V158.many;if(cut)P=P.slice(0,V158.many);
+		body+=`<div class="rr158"><div class="rh158">${R[0]} ${esc(R[1])} <small>${all}</small></div>`+(all?`<div class="gr158">${P.map(n=>chip158(n,tab)).join("")}${cut?`<button class="mo158" data-mo158="${r}">＋ ${all-V158.many} more</button>`:""}</div>`:`<p class="em158">${q?"Nobody of that name at this rank.":"Nobody holds this rank yet."}</p>`)+`</div>`;}
+	body+=`</div>`;
+	const m=pop62("chg158",{ic:"⚖️",kick:"Blood Rule IV · the Council judges one of ours",title:"Bring a charge against…",body,w:1500,cls:"p158",foot:`<span class="small">Only La Cattedrale and Bone 17 come before the Council — highest rank first. ❤ = loyalty to that house.</span><span class="bt43"><button class="btn" id="cl158">Close</button></span>`},!!re);
+	const c=$("#cl158");if(c)c.onclick=()=>m.classList.remove("on");
+	m.querySelectorAll("[data-tb158]").forEach(b=>b.onclick=()=>pop158(b.dataset.tb158,"",{},1));
+	m.querySelectorAll("[data-mo158]").forEach(b=>b.onclick=()=>{more[+b.dataset.mo158]=1;pop158(tab,q,more,1);});
+	m.querySelectorAll("[data-cg158]").forEach(b=>b.onclick=()=>chargePop46(b.dataset.cg158));
+	const i=$("#q158");if(i){i.oninput=()=>{clearTimeout(pop158.t);pop158.t=setTimeout(()=>{pop158(tab,i.value,more,1);const j=$("#q158");if(j){j.focus();j.setSelectionRange(j.value.length,j.value.length);}},250);};}
+	return m;}
+{const _p=cncPage46;cncPage46=function(){const h=_p.apply(this,arguments);return h.replace(/<div class="v12f"><select id="cn46n">[\s\S]*?<\/select><button class="buy g" id="cn46go">[^<]*<\/button><\/div>/,`<div class="v12f"><button class="buy g" id="cn158">⚖️ BRING A CHARGE AGAINST… <small>La Cattedrale · Bone 17</small></button></div>`);};}
+{const _b=cncBind46;cncBind46=function(){_b.apply(this,arguments);const b=$("#cn158");if(b)b.onclick=()=>pop158("c");};}
+extPage26("missions","The Council",cncPage46,cncBind46);
+TUTOR["missions|The Council"]=(TUTOR["missions|The Council"]||"")+"\nSince v158 BRING A CHARGE AGAINST… opens our own people only: ⛪ La Cattedrale and 🦴 Bone 17, each rank from the highest down (an empty rank says so). Click a name to pick the charge.";
+TUTOR["circle|The Council"]=TUTOR["missions|The Council"];
+/* ===================== end v158 ===================== */
 
 
 
@@ -44546,6 +44577,28 @@ p.ey139.pt141{margin:6px 0 10px}
 .cr90.w147 .it147{display:block;max-width:100%;white-space:normal;margin:0 0 3px 0}
 .cr90.w147 .ch34{white-space:normal;display:inline}
 /* end v147 css */
+/* v158: the charge picker — two houses, ranks high to low */
+.p158 .hd158{display:flex;gap:8px;align-items:center;margin:0 0 10px}
+.p158 .tb158{font:600 15px var(--serif,serif);padding:7px 16px;border:1px solid rgba(201,162,74,.45);background:rgba(40,20,16,.7);color:#e9dcc0;border-radius:6px;cursor:pointer}
+.p158 .tb158.on{background:linear-gradient(#c9a24a,#9c7a2e);color:#1c120c;border-color:#e2c47a}
+.p158 .tb158 b{margin-left:6px;font-size:13px;opacity:.85}
+.p158 .q158{margin-left:auto;min-width:260px;padding:7px 10px;background:rgba(20,10,8,.8);border:1px solid rgba(201,162,74,.4);color:#e9dcc0;border-radius:6px;font-size:14px}
+.p158 .rr158{border-top:1px solid rgba(201,162,74,.22);padding:8px 0}
+.p158 .rh158{font:700 16px var(--serif,serif);color:#e2c47a;margin:0 0 6px}
+.p158 .rh158 small{font:600 13px monospace;color:#c9b48a;margin-left:6px}
+.p158 .em158{margin:0;color:#b9a888;font-style:italic;font-size:14px}
+.p158 .gr158{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px}
+.p158 .ch158{display:flex;align-items:center;gap:8px;text-align:left;padding:4px 8px;background:rgba(40,20,16,.65);border:1px solid rgba(201,162,74,.28);border-radius:6px;color:#e9dcc0;cursor:pointer;transition:transform .15s}
+.p158 .ch158:hover{transform:translateY(-2px);border-color:#e2c47a}
+.p158 .ch158.op{border-color:#a8323a}
+.p158 .fc158{width:38px;height:38px;flex:none;overflow:hidden;border-radius:50%;display:block}
+.p158 .fc158 svg{width:38px;height:38px}
+.p158 .tx158{display:flex;flex-direction:column;min-width:0}
+.p158 .tx158 b{font:600 14px var(--serif,serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p158 .tx158 small{font-size:12px;color:#c9b48a}
+.p158 .mo158{padding:4px 8px;background:transparent;border:1px dashed rgba(201,162,74,.5);color:#e2c47a;border-radius:6px;cursor:pointer;font-size:13px}
+@media (prefers-reduced-motion:reduce){.p158 .ch158{transition:none}.p158 .ch158:hover{transform:none}}
+/* end v158 css */
 
 
 
