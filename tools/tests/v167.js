@@ -8,6 +8,8 @@
 // 6. a new drug from the same source starts with a quarter of the other's fame; links and the fingerprint card.
 // 7. the stamp changes in the lab (the STAMP button in the purity popup): fame −15 %, the history, the next batch carries it.
 // 8. a burial: the 🪦 button opens the deal sheet; BURY IT pays and halves the fame there; the rung falls back; a Hush post.
+// 10. contacts (the owner): a gang's District Crown, a cartel's regional lieutenant, a club's chapter president becomes our contact on a
+//    designer-drug deal; through each, another head of the same kind reaches us with an offer.
 // 9. screens: Operations › Farms & Labs › Street Fame, the lab card's stamp, the district panel's line; an old save; the map window; no errors.
 const {chromium}=require('playwright');const path=require('path');
 const URL='file://'+path.resolve(__dirname,'../../GOLDEN_GLOBE.html');
@@ -85,6 +87,20 @@ r=await p.evaluate(()=>{shut167();manage("ops","Labs");const st=[...document.que
 T(/🦴 Bone 17/.test(r.st)&&/Gold Rocks/.test(r.pn)&&/×/.test(r.pn),"9 the lab card shows its stamp ("+r.st+"); the district panel names the fame ("+r.pn.slice(0,80)+")");
 await p.screenshot({path:path.resolve(__dirname,'shots/v167_panel_'+(process.env.H||1440)+'.png')});
 await p.evaluate(()=>{manage("ops","Street Fame");});await p.waitForTimeout(400);await p.screenshot({path:path.resolve(__dirname,'shots/v167_page_'+(process.env.H||1440)+'.png')});
+/* 10 */
+r=await p.evaluate(()=>{shut167();const o={},O=[...orgs34().values()],day=Math.floor(G.t),ko=open82;open82=()=>true;G.stash.gr=(G.stash.gr||0)+900;A167.length=0;
+	["gang","syn","biker"].forEach(k=>{const g=O.find(x=>okind167(x)===k&&heads167(x.id).length&&ok82(x,"sell"));const z={org:g&&g.id};if(g){const of=gen36(day,{org:g.id,side:"sell",prod:"gr"});
+		if(of){z.cr=of.cr167;z.t=of.crt167;z.row=/class="cr167"/.test(offRow82(of)[0])&&offRow82(of)[0].includes(CK167[k].ic);G.v36.off.push(of);z.acc=!!accept36(of.id,of.min);z.ct=(G.v167.ct||{})[g.id]===of.cr167;
+			z.al=A167.some(a=>(a.title||"").includes("is our contact in the "+g.n));z.over=k!=="syn"||((G.v167.cr[of.cr167]||{}).over||[]).length>0;}}o[k]=z;});
+	const keep=V167.crown.p;V167.crown.p=1;const n0=G.v36.off.length,p0=P167().length;A167.length=0;tickCrown167(day+1);V167.crown.p=keep;open82=ko;
+	const N=G.v36.off.slice(n0);o.ref=N.length;o.via=N.every(x=>x.via167&&x.cr167&&!G.v167.cr[x.cr167]&&x.exp===day+1+V167.crown.exp);o.hush=P167().slice(p0).filter(x=>x.pf==="hush").length;o.al=A167.filter(a=>/wants in — through/.test(a.title||"")).length;
+	const x=N[0];if(x){x.d=day;o.acc2=!!accept36(x.id,x.min);o.two=Object.keys(G.v167.cr).length;o.first=G.v167.ct[x.org]!==x.cr167||Object.keys(G.v167.ct).length>=3;}
+	manage("ops","Street Fame");const t=[...document.querySelectorAll("#v-ops button")].find(b=>/Our contacts/.test(b.textContent));if(t)t.click();o.box=document.querySelectorAll("#v-ops .dc167 tr").length;o.tab=!!t;return o;});
+const k10=["gang","syn","biker"].map(k=>k+":"+(r[k].org||"-")+(r[k].cr?" "+r[k].t:""));
+T(["gang","syn","biker"].every(k=>r[k].cr&&r[k].row&&r[k].acc&&r[k].ct&&r[k].al&&r[k].over),"10 a designer-drug deal in the Plug makes a head our contact: "+k10.join(", "));
+T(r.ref>=3&&r.via&&r.hush>=3&&r.al>=3,"  through each contact another head reaches us: "+r.ref+" new offers via our contacts, Hush posts, alerts");
+T(r.acc2&&r.two>=4&&r.tab&&r.box>=5,"  a referred deal adds the head to Our contacts (Street Fame › 🤝 Our contacts, "+r.box+" rows)");
+await p.evaluate(()=>{const x=$("#paper");if(x)x.classList.remove("on");document.querySelectorAll("#rc112,#fx112").forEach(e=>e.style.display="none");});await p.waitForTimeout(300);await p.screenshot({path:path.resolve(__dirname,'shots/v167_contacts_'+(process.env.H||1440)+'.png')});
 await p.evaluate(()=>{const S=JSON.parse(JSON.stringify(G));delete S.v167;localStorage.setItem(SAVE_KEY,JSON.stringify(S));});
 await p.reload();await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(900);
 r=await p.evaluate(()=>{const c=document.querySelector("#modal .ch");if(c)c.click();$("#modal").classList.remove("on");pause();save=function(){};const o={no:!G.v167};add139("Los Angeles","gr",3);o.f=!!G.v167&&G.v167.f.gr["Los Angeles"]>0;manage("ops","Street Fame");o.page=document.querySelectorAll(".dc167").length>0;return o;});
