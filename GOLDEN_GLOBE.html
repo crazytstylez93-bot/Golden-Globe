@@ -30653,7 +30653,7 @@ document.addEventListener("pointerup",e=>{const t=CR98.t;CR98.t=null;if(!t||t.is
 	const u=hit98(document.elementFromPoint(e.clientX,e.clientY));if(!u||u===t||sig98(u)!==CR98.sig)return;CR98.got=0;CR98.u=u;
 	setTimeout(()=>{if(!CR98.got&&u.isConnected){CR98.n++;u.click();}CR98.u=null;},0);},true);
 /* ---------- 12. the front page never eats a click: a click on it closes it and goes through to what lies under it ---------- */
-document.addEventListener("click",e=>{const n=document.getElementById("paper");if(!n||!n.classList.contains("on")||!n.contains(e.target)||e.target.closest("[data-rc25]"))return;
+document.addEventListener("click",e=>{const n=document.getElementById("paper");if(!n||!n.classList.contains("on")||!n.contains(e.target)||e.target.closest("[data-rc25],[data-fd166]")||n.classList.contains("p166w")&&e.target.closest("a,.lk76,[data-pl76]"))return;
 	e.stopPropagation();e.preventDefault();n.classList.remove("on");clearTimeout(paperTimer);const u=document.elementFromPoint(e.clientX,e.clientY);if(u&&!n.contains(u)){const h=hit98(u)||u;try{h.click();}catch(x){}}},true);
 /* ===== end v98 ===== */
 /* ===== v99: recruitment — word of mouth, the try-out month, scouts and the list, the prison list and Jail Breakout, poaching (Session 46).
@@ -40521,7 +40521,7 @@ function ev161(b,why,day){const V=G.v34,was=onPay(b.id),old=b.n,touch=was||(G.bi
 	if(why==="lost the election"){s.from="won the November vote";if(V.seat[b.id])V.seat[b.id].from=s.from;const g=V.gone.find(x=>x.id===b.id&&x.n===old);if(g)g.from=s.from;}
 	if(why==="resigned in a scandal"&&was)G.heatFed=(G.heatFed||0)+3;
 	if(touch||s.ours||b.rk>=V161.big)seatAlert34(s,TXT161[why]||why);
-	if(b.rk>=V161.big)try{paper(`${String(b.t).replace(/^\S+ /,"").toUpperCase()} ${why==="lost the election"?"LOSES":"OUT"}: ${old.toUpperCase()}`,`${s.nn} takes the seat in ${b.place} — ${s.from}.`,cityOfScope118(b.scope)||"Los Angeles");}catch(e){}
+	if(b.rk>=V161.big)try{paper(`${String(b.t).replace(/^[^A-Za-z]+/,"").toUpperCase()} ${why==="lost the election"?"LOSES":"OUT"}: ${old.toUpperCase()}`,`${s.nn} takes the seat in ${b.place} — ${s.from}.`,cityOfScope118(b.scope)||"Los Angeles");}catch(e){}
 	return s;}
 function career161(day){if(MAPWIN||!G||!W2||!W2.bribes)return;const D=dateOf(day);if(D.d!==1)return;v34Fix(G);
 	const V=G.v34,y=D.y,dec=D.m===11,A=W2.bribes.slice(),k0=Math.floor(frac(G.seed,"car161s",y,D.m)*A.length),L=A.slice(k0).concat(A.slice(0,k0)),done=[];let n=0,nv=0;
@@ -41166,6 +41166,163 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 	if(t.dataset.rt165){const [k,x]=t.dataset.rt165.split("|");n=x;ok=retire165(x,k==="go");}else if(t.dataset.ak165){n=t.dataset.ak165;ok=answer165(n,true);}else if(t.dataset.an165){n=t.dataset.an165.split("|")[1];ok=answer165(n,false);}
 	if(ok){const b=t.closest(".mm165");if(b){const h=box165(n);if(h)b.outerHTML=h;else b.remove();}}});
 /* ===================== end v165 ===================== */
+/* ===================== v166 — the Feed (Session 96) =====================
+   The first of the five sessions of docs/FAME_PLAN.md (the owner, Session 95: "change the paper version of pop ups to social
+   media version with invented social platforms and logo's and comments. But also sites for news"; we do not post ourselves;
+   the whole living world posts there). Every platform and site is invented.
+   1. Platforms PF166: five social (Chirp, Snaplane, The Corner, LoopTV, Hush — Hush is the private line of our own people)
+      and four news sites (The Block Report, the city's own site, Pacific Wire, Continental Dispatch), each with a CSS/SVG logo.
+   2. Posts: one store G.v166.posts (capped); a post is made where the world already speaks — paper() (every newspaper story),
+      the v164 log (moods, task forces) and its month (fpMake164: the month's digest on the city site), the v163 log
+      (governments), the v165 log (our people's lives). Its size (street, city, state, world) picks the platform.
+   3. Each post draws its own handles, likes, reposts, views and 3–6 comments in seeded voices from its id (nothing stored but
+      the post); a post about us carries a clue or two (a rival who hints, a cop who asks for tips).
+   4. The pop-up: the newspaper that spun in (checkPapers / gazette25) is now the post, on its platform; a reporter's byline
+      still opens the Press Room (INVESTIGATE).
+   5. The page: Codex › Story › Front Pages is the Feed (the key stays "Front Pages", so every route reaches it; the tile reads
+      "The Feed"): filters by platform and size, a table of posts, the chosen post with its comments.
+   State G.v166 (v166Fix: posts, seq, seen, sel). Numbers V166 [PROPOSED]. ===== */
+const V166={keep:240,cm:[3,6],reach:{street:[3,90],city:[60,2400],state:[400,14000],world:[3000,120000]},pop:{street:0,city:1,state:1,world:1},us:.6};
+const PF166={
+	chirp:{n:"Chirp",k:"social",c:"#3d9ad1",tag:"short posts"},
+	snap:{n:"Snaplane",k:"social",c:"#d4588c",tag:"pictures"},
+	corner:{n:"The Corner",k:"forum",c:"#8b8f58",tag:"an anonymous forum"},
+	loop:{n:"LoopTV",k:"video",c:"#df4b3e",tag:"clips"},
+	hush:{n:"Hush",k:"chat",c:"#7a68d0",tag:"our own people, private"},
+	block:{n:"The Block Report",k:"news",c:"#c98a3a",sz:"street",tag:"the neighbourhood's own news"},
+	city:{n:"",k:"news",c:"#b23a2e",sz:"city",tag:"the city's paper, online"},
+	wire:{n:"Stateline",k:"news",c:"#2f6f8f",sz:"state",tag:"state and national news"},
+	disp:{n:"Continental Dispatch",k:"news",c:"#58703c",sz:"world",tag:"the international wire"}};
+const SZ166={street:["🏚️","The street"],city:["🏙️","The city"],state:["🗺️","The state"],world:["🌍","The world"]};
+function v166Fix(){if(!G.v166)G.v166={posts:[],seq:0,seen:0,sel:0};const V=G.v166;V.posts=V.posts||[];V.seq=V.seq||0;V.seen=V.seen||0;return V;}
+function title166(s){return String(s||"").toLowerCase().replace(/(^|[\s\-'])([a-zà-ÿ])/g,(m,a,b)=>a+b.toUpperCase());}
+function site166(p){if(p.pf!=="city")return PF166[p.pf].n;const J=p.by!=null&&p.by>=0&&typeof W25!=="undefined"?W25.press[p.by]:null;
+	if(J)return J.paper;const m=typeof MASTHEAD!=="undefined"&&MASTHEAD[p.c];return m?title166(m):(p.c||"Los Angeles")+" Daily Chronicle";}
+/* --- 1. the logos (drawn, invented) --- */
+function logo166(pf,p){const P=PF166[pf]||PF166.chirp,c=P.c,s=`<svg class="lg166" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="${c}"/>`;
+	if(pf==="chirp")return s+`<path d="M6 17c4 1 8-1 9-6 1 3 4 4 7 3-2 3-5 5-9 5-3 0-5-1-7-2z" fill="#fff"/><circle cx="17" cy="10" r="1.3" fill="#fff"/></svg>`;
+	if(pf==="snap")return s+`<rect x="6" y="9" width="16" height="12" rx="3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="14" cy="15" r="3.4" fill="none" stroke="#fff" stroke-width="2"/><rect x="10" y="6.5" width="6" height="3" rx="1" fill="#fff"/></svg>`;
+	if(pf==="corner")return s+`<path d="M8 20V8h12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="17" cy="17" r="2.2" fill="#fff"/></svg>`;
+	if(pf==="loop")return s+`<circle cx="14" cy="14" r="8" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="40 10"/><path d="M12 10.5l6 3.5-6 3.5z" fill="#fff"/></svg>`;
+	if(pf==="hush")return s+`<path d="M6 8h16v10H12l-4 4v-4H6z" fill="#fff"/><rect x="12" y="12" width="4" height="4" rx="1" fill="${c}"/><path d="M12.6 12v-1.3a1.4 1.4 0 0 1 2.8 0V12" fill="none" stroke="${c}" stroke-width="1.2"/></svg>`;
+	const ini=(pf==="city"?site166(p||{pf:"city",c:"Los Angeles"}):P.n).split(/\s+/).filter(w=>!/^(the|of|and)$/i.test(w)).map(w=>w[0]).join("").slice(0,2).toUpperCase();
+	return `<svg class="lg166 nw166" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="3" fill="#f1e6cc"/><rect x="2" y="2" width="24" height="24" rx="2" fill="none" stroke="${c}" stroke-width="1.6"/><text x="14" y="18.5" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="700" fill="${c}">${esc(ini)}</text></svg>`;}
+/* --- 2. the posts --- */
+function topic166(t){t=String(t||"").toUpperCase();
+	if(/TASK FORCE|FEDS|FEDERAL|POLICE|ARREST|RAID|SWEEP|STING|CRACKDOWN|SEARCH|COPS|DETECTIVE|TALKED/.test(t))return "police";
+	if(/SHOT|SHOTS|GUN|KILLED|MURDER|DEAD|BODY|DRIVE-BY|WAR/.test(t))return "shots";
+	if(/DIED|FUNERAL|OLD AGE|FAILING|HOSPITAL|BURIED/.test(t))return "death";
+	if(/MARRIED|WEDDING|💍/.test(t))return "love";
+	if(/BORN|SON|DAUGHTER|👶/.test(t))return "birth";
+	if(/ELECTION|GOVERNMENT|MINISTER|PRESIDENT|VOTE|CABINET|PARLIAMENT|PRIME/.test(t))return "gov";
+	if(/PRICE|UP \d|DOWN \d|COCAINE|HEROIN|METH|FENT|CRACK|POWDER|ROCKS|LIQUID GOLD|KILO|DRUG|SHIPMENT/.test(t))return "drug";
+	if(/CRIME WAVE|GENTRIF|CHURCH|NEIGHBOU?RHOOD|RENT|MOOD/.test(t))return "mood";
+	if(/MONEY|MILLION|BUSINESS|BANK|RIBBON|OPEN|SOCIETY|TABLE|PAID/.test(t))return "money";
+	return "talk";}
+function us166(t){return /BONE 17|VIRELLI|CATTEDRALE|LUIS /i.test(String(t||""));}
+function size166(t){t=String(t||"").toUpperCase();if(/INTERPOL|INTERNATIONAL|WORLD|EUROPE|ABROAD|EXTRADIT|EMBASSY|AMBASSADOR|UNITED NATIONS/.test(t))return "world";
+	if(/FEDERAL|FEDS|FBI|DEA|TASK FORCE|GOVERNOR|STATE |CALIFORNIA|CONGRESS|SENATE|WASHINGTON/.test(t))return "state";return "city";}
+function pf166(sz,k,id){const f=frac(G.seed,"pf166",id);if(sz==="street")return k==="drug"||k==="police"?"corner":f<.5?"chirp":"corner";if(sz==="city")return "city";if(sz==="state")return "wire";return "disp";}
+function post166(o){if(!G||(typeof MAPWIN!=="undefined"&&MAPWIN))return null;const V=v166Fix();const id=++V.seq,t=(o.h||"")+" "+(o.t||"");
+	const sz=o.sz||"city",k=o.k||topic166(t),p={id,d:o.d!=null?o.d:Math.floor(G.t),pf:o.pf||pf166(sz,k,id),sz,c:o.c||"Los Angeles",ic:o.ic||"",h:o.h||"",t:o.t||"",k,us:o.us!=null?o.us:(us166(t)?1:0)};
+	if(o.by!=null&&o.by>=0)p.by=o.by;if(o.pid)p.pid=o.pid;if(o.who)p.who=o.who;if(o.it&&o.it.length)p.it=o.it.slice(0,4);if(o.src)p.src=o.src;
+	V.posts.push(p);if(V.posts.length>V166.keep)V.posts.splice(0,V.posts.length-V166.keep);return p;}
+/* the sources: where the world already speaks */
+let SEAT166=null;
+{const _e=ev161;ev161=function(b){SEAT166=b;try{return _e.apply(this,arguments);}finally{SEAT166=null;}};}
+function seatSz166(b){let g="";try{g=govOf162(b)||"";}catch(e){}const k=String(b.scope||"").slice(0,1);if(g==="c:"+USA23)return k==="n"||k==="s"?"state":"city";return g?"world":"city";}
+{const _p=paper;paper=function(head,sub,city){const r=_p.apply(this,arguments);try{const L=G&&G.papers,q=L&&L[L.length-1];if(q&&q.head===head){const sz=SEAT166?seatSz166(SEAT166):size166(head+" "+sub);
+	post166({h:head,t:sub,c:sz==="world"&&SEAT166?String(SEAT166.place||q.city):q.city||city,sz,by:sz==="city"?q.by:null,pid:q.id,src:"paper"});}}catch(e){console.warn("v166",e);}return r;};}
+{const _l=logA164;logA164=function(o){const r=_l.apply(this,arguments);try{if(o&&o.line){const tf=/task force/i.test(o.line),own=o.s>=66;
+	if(o.head)post166({ic:o.ic,h:o.head,t:o.sub,sz:tf?"state":own?"street":"city",pf:tf?"wire":own?"block":"city",src:"v164",k:tf?"police":"mood"});}}catch(e){console.warn("v166",e);}return r;};}
+{const _f=fpMake164;fpMake164=function(day){const ed=_f.apply(this,arguments);try{if(ed)post166({d:day,pf:"city",sz:"city",ic:"🗞️",h:"THE MONTH ON THE STREET: "+ed.head,t:ed.sub,it:(ed.items||[]).map(i=>(i.ic||"▪")+" "+i.t),k:"digest",src:"month"});}catch(e){console.warn("v166",e);}return ed;};}
+{const _l=log163;log163=function(x){const r=_l.apply(this,arguments);try{const m=/^(\S+)\s+([^:]+):\s*(.*)$/.exec(String(x||""));if(m){const us=/United States|USA/.test(m[2]);
+	post166({ic:m[1],h:(m[2]+": "+m[3].split(" — ")[0]).replace(/\.$/,"").toUpperCase(),t:m[3],sz:us?"state":"world",pf:us?"wire":"disp",c:m[2],k:"gov",src:"v163"});}}catch(e){console.warn("v166",e);}return r;};}
+{const _l=log165;log165=function(t){const r=_l.apply(this,arguments);try{const s=String(t||""),ic=s.slice(0,2).trim(),rest=s.replace(/^\S+\s*/,"");let o=null;
+	if(/^🪑/.test(s)){const n=rest.replace(/ asked to retire.*$/,"");o={pf:"hush",sz:"street",who:n,t:"Boss, I need a word. My knees are done and my family wants me home. I would like to step away — whenever you say.",k:"talk"};}
+	else if(/^🤫/.test(s)){const n=rest.replace(/ tipped us off.*$/,"");o={pf:"hush",sz:"street",who:n,t:"Heads up: the police were about to sit on our corners. Move what you have. You did right by me once.",k:"police"};}
+	else if(/^🙏/.test(s)&&/asked/.test(s)){const n=rest.replace(/ asked .*$/,"");o={pf:"hush",sz:"street",who:n,t:"I hate to ask. It's family. I wrote you the details — open my file when you have a minute.",k:"money"};}
+	else if(/^💍/.test(s))o={pf:"snap",sz:"street",ic:"💍",t:rest.replace(" married ",", married to ")+" — the parish was full and the bride wore her grandmother's lace. #justmarried",k:"love"};
+	else if(/^👶/.test(s))o={pf:"snap",sz:"street",ic:"👶",t:rest.replace(" born to ",", born to ")+". Welcome to the world, little one.",k:"birth"};
+	else if(/^🕊️/.test(s))o={pf:"snap",sz:"street",ic:"🕊️",t:rest.replace(" retired","")+"'s farewell dinner — forty years of stories at one table. Enjoy the quiet.",k:"money"};
+	else if(/^🕯️/.test(s)&&/takes the seat/.test(s))o={pf:"city",sz:"city",ic:"🕯️",h:("OBITUARY: "+rest.replace(/;.*$/,"")).toUpperCase(),t:rest.replace(/^[^;]*;\s*/,"").replace(/^./,c=>c.toUpperCase())+".",k:"death"};
+	else if(/^🕯️/.test(s))o={pf:"block",sz:"street",ic:"🕯️",t:rest+". The neighbourhood lit candles on the steps.",k:"death"};
+	else if(/^🐀/.test(s))o={pf:"corner",sz:"street",ic:"🐀",h:"Somebody has been talking",t:"Word is one of the old faces sat down with the police this month. Nobody is saying who. Everybody is guessing.",k:"police"};
+	if(o){o.src="v165";post166(o);}}catch(e){console.warn("v166",e);}return r;};}
+/* --- 3. voices: handles, numbers, comments (seeded from the post's id; nothing stored) --- */
+const H166A=["sunset","eastside","westside","valley","mama","papi","just","real","oldhead","night","gold","lowkey","south","harbor","block","late","quiet","angel","corner","chef"],
+	H166B=["watcher","rider","truth","mom","dad","reporter","fan","boss","lady","kid","poet","barber","nurse","driver","tia","uncle","saint","ghost","cook","teacher"];
+const CM166={
+	police:["Helicopters over {p} all night again.","Took them long enough.","They only show up when the cameras do.","My cousin says they went through every car on the block.","Watch them arrest the small fish and call it a win.","Whole street was taped off by 6am.","Stay safe out there, everyone.","Who pays for all these overtime hours? Us."],
+	shots:["Heard it from my kitchen. Five, maybe six.","Not again. Not on this street.","Praying for the family.","Kids walk this way to school. Enough.","Every summer it's the same.","Somebody knows something. Somebody always does.","The candles are still there from last time."],
+	death:["Rest easy.","He fixed my father's roof for free once. Good man.","Old school. They don't make them like that anymore.","The whole parish will be there.","Forty years on that block. End of an era."],
+	love:["Congratulations!! 💐","She looks beautiful.","About time 😂","That's the most people I've seen in that church since Easter.","Wishing you a lifetime of happiness."],
+	birth:["Welcome to the world, little one 💛","Those cheeks!","Congrats to the whole family.","Another one for the parish choir."],
+	gov:["Same promises, different suit.","Watch the money, not the speeches.","Finally some change.","Give it six months.","Turnout was a joke.","My uncle says this changes nothing for us."],
+	drug:["Everybody on the corner says the same thing.","Prices like this? Somebody's short.","Stay away from the new stuff, it's not what they say it is.","Ask anyone at the clubs on a Friday.","My rent went up and so did everything else.","Wait a month. It always comes back."],
+	mood:["The neighbourhood isn't what it was.","New coffee shop, new rent, same problems.","Candles in every window on our street.","At least the church is full again.","Feels different walking home lately."],
+	money:["Must be nice.","Where does that kind of money come from? Just asking.","Good for the neighbourhood, I guess.","Who paid for all this?","My cousin works the kitchen there."],
+	talk:["Facts.","Who else heard this?","Wild.","Not surprised.","Following this.","Say less."],
+	digest:["Read the whole thing. Wild month.","Good roundup.","They missed the best part.","Every month the same names.","Saving this."]};
+const CLUE166=[["rival","Funny how it always happens near {p}. Just saying.","🧢"],["rival","Everybody knows whose corners those are. Nobody says it.","🧢"],["cop","Anyone with information is asked to call the tip line. You can stay anonymous.","🛡️"],["press","Tips? My messages are open.","📰"],["rival","Ask who's been buying the whole block.","🧢"],["cop","We are aware of the posts. We are looking into it.","🛡️"]];
+function voice166(p,i){const r=(s)=>frac(G.seed,"v166",p.id,i,s);const a=H166A[Math.floor(r("a")*H166A.length)],b=H166B[Math.floor(r("b")*H166B.length)],n=Math.floor(r("n")*99);
+	return {h:"@"+a+"_"+b+(n>40?n:""),av:a[0].toUpperCase()+b[0].toUpperCase(),hue:Math.floor(r("h")*360)};}
+function num166(p){const R=V166.reach[p.sz]||V166.reach.city,f=frac(G.seed,"rch166",p.id),v=Math.round(R[0]+f*f*(R[1]-R[0])),b=p.us?1.4:1;
+	const views=Math.round(v*b*(p.pf==="loop"?6:p.k==="digest"?2:3)),likes=Math.round(views*(.04+frac(G.seed,"lk166",p.id)*.08)),re=Math.round(likes*(.05+frac(G.seed,"rp166",p.id)*.2));return {views,likes,re};}
+function place166(p){const D=(G.own||[]).find(o=>o.dist)||null,d=D&&findPlace(D.dist);return d?d.n:p.c||"the city";}
+function comments166(p){if(p.pf==="hush")return [];const n=V166.cm[0]+Math.floor(frac(G.seed,"cmn166",p.id)*(V166.cm[1]-V166.cm[0]+1)),L=CM166[p.k]||CM166.talk,used=new Set(),out=[],pl=place166(p);
+	for(let i=0;i<n;i++){let j=Math.floor(frac(G.seed,"cm166",p.id,i)*L.length);for(let k=0;k<L.length&&used.has(j);k++)j=(j+1)%L.length;if(used.has(j))break;used.add(j);
+		const v=voice166(p,i);out.push({h:v.h,av:v.av,hue:v.hue,t:L[j].replace("{p}",pl),l:Math.floor(frac(G.seed,"cml166",p.id,i)*(p.sz==="street"?40:400))});}
+	if(p.us&&frac(G.seed,"clue166",p.id)<V166.us){const c=CLUE166[Math.floor(frac(G.seed,"cl166",p.id)*CLUE166.length)],v=voice166(p,9);
+		out.splice(1,0,{h:c[0]==="cop"?"@CityPolice_Tips":c[0]==="press"?"@"+(p.by!=null&&typeof W25!=="undefined"&&W25.press[p.by]?W25.press[p.by].n.replace(/\s+/g,""):"desk_"+v.h.slice(1,6)):v.h,av:c[2],hue:v.hue,t:c[1].replace("{p}",pl),l:Math.floor(frac(G.seed,"cll166",p.id)*900),clue:c[0]});}
+	return out;}
+function ago166(d){const n=Math.floor(G.t)-d;return n<=0?"today":n===1?"yesterday":n<31?n+" days ago":fmtDate(d);}
+function k166(n){return n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,"")+"M":n>=1e3?(n/1e3).toFixed(1).replace(/\.0$/,"")+"K":String(n);}
+/* --- the card --- */
+function card166(p,full){const P=PF166[p.pf]||PF166.chirp,news=P.k==="news",N=num166(p),J=p.by!=null&&p.by>=0&&typeof W25!=="undefined"?W25.press[p.by]:null;
+	const who=p.pf==="hush"?esc(p.who||"one of ours"):news?(J?esc(J.n)+" · "+esc(J.beat||"")+" desk":"Staff"):esc(voice166(p,"op").h),
+		head=`<div class="ph166">${logo166(p.pf,p)}<div class="pw166"><b>${esc(site166(p))}</b><span>${who} · ${ago166(p.d)}${p.c&&p.sz!=="street"?" · "+esc(p.c):""}</span></div><span class="sz166" title="${esc(SZ166[p.sz][1])}">${SZ166[p.sz][0]}</span></div>`;
+	const body=news?`${p.h?`<div class="hl166">${esc(p.ic||"")} ${link76(p.h)}</div>`:""}${p.t?`<div class="tx166">${link76(p.t)}</div>`:""}`
+		:`<div class="tx166">${p.h?`<b>${esc(p.ic||"")} ${link76(p.h)}</b><br>`:p.ic?esc(p.ic)+" ":""}${link76(p.t||p.h)}</div>`;
+	const pic=(p.pf==="snap"||p.pf==="loop"||news&&p.sz!=="street")?`<div class="pc166 ${p.pf==="loop"?"vd166":""}" style="--h:${Math.floor(frac(G.seed,"pic166",p.id)*360)}">${p.pf==="loop"?"<i>▶</i>":""}<span>${esc(p.ic||SZ166[p.sz][0])}</span></div>`:"";
+	const it=p.it&&p.it.length?`<ul class="it166">${p.it.map(x=>`<li>${link76(x)}</li>`).join("")}</ul>`:"";
+	const st=p.pf==="hush"?`<div class="st166">🔒 private · read</div>`:`<div class="st166"><span>♥ ${k166(N.likes)}</span><span>⟲ ${k166(N.re)}</span><span>👁 ${k166(N.views)}</span>${J?`<button class="btn ghost" data-rc25="${esc(J.n)}">INVESTIGATE ▶</button>`:""}</div>`;
+	const C=full?comments166(p):[],cm=C.length?`<div class="cm166">${C.map(c=>`<div class="c166${c.clue?" cl166":""}"><span class="av166" style="--h:${c.hue}">${esc(c.av)}</span><div><b>${esc(c.h)}</b> ${link76(c.t)}<span class="cl">♥ ${c.l}</span></div></div>`).join("")}</div>`:"";
+	return `<div class="po166 pf-${p.pf}" data-po166="${p.id}" style="--pc:${P.c}">${head}${body}${it}${pic}${st}${cm}</div>`;}
+/* --- 4. the pop-up: the post instead of the spinning newspaper --- */
+function popOk166(p){return p.pf!=="hush"&&!!V166.pop[p.sz]&&(p.src==="paper"||p.us||p.k==="digest"||p.src==="v164"||p.src==="v165"&&p.sz!=="street"||p.src==="v163"&&p.sz==="state");}
+function pop166(){const V=G&&G.v166;if(!V||(typeof MAPWIN!=="undefined"&&MAPWIN))return false;if($("#modal").classList.contains("on"))return false;
+	const L=V.posts.filter(p=>p.id>V.seen&&popOk166(p));const last=V.posts.length?V.posts[V.posts.length-1].id:0;if(!L.length){V.seen=last;return false;}
+	V.seen=last;const p=L[L.length-1];let n=$("#paper");if(!n){n=document.createElement("div");n.id="paper";document.body.appendChild(n);}
+	n.classList.remove("big25");n.classList.add("p166w");n.innerHTML=card166(p,true)+`<div class="pft166"><button class="btn gold" data-fd166="${p.id}">📱 OPEN THE FEED</button><span>${L.length>1?"+"+(L.length-1)+" more since you last looked":""}</span></div>`;
+	n.classList.remove("on");void n.offsetWidth;n.classList.add("on");
+	n.onclick=e=>{const rc=e.target.closest("[data-rc25]"),fd=e.target.closest("[data-fd166]");if(e.target.closest("a,.lk76,[data-pl76]"))return;n.classList.remove("on");
+		if(rc){G.ui.pr25=rc.dataset.rc25;manage("dossier","Press Room");}else if(fd){V.sel=+fd.dataset.fd166;manage("dossier","Front Pages");}};
+	clearTimeout(paperTimer);paperTimer=setTimeout(()=>n.classList.remove("on"),14000);return true;}
+{const _c=checkPapers;checkPapers=function(){if(!G)return;if(typeof MAPWIN!=="undefined"&&MAPWIN)return _c.apply(this,arguments);
+	if(paperSeen===null){_c.apply(this,arguments);if(G.v166)G.v166.seen=G.v166.posts.length?G.v166.posts[G.v166.posts.length-1].id:0;return;}
+	const L=G.papers||[];if(L.length)paperSeen=L[L.length-1].id;try{pop166();}catch(e){console.warn("v166",e);}};}
+/* --- 5. the page --- */
+const HOW166="The Feed: the world talks about what happens — on Chirp (short posts), Snaplane (pictures), The Corner (an anonymous forum), LoopTV (clips), and on the news sites: The Block Report (one neighbourhood), the city's paper online, Stateline (state and national) and Continental Dispatch (the world). The bigger the news, the bigger the site. Hush is the private line of our own people. We never post: we read — and some comments are clues (a rival who hints, a cop who asks for tips, a reporter who wants a source). Every platform and site is invented. [PROPOSED numbers]";
+function feedPage166(){const V=v166Fix(),f=G.ui.f166||"all",z=G.ui.z166||"all";const ok=p=>(f==="all"||(f==="social"?PF166[p.pf].k!=="news":f==="news"?PF166[p.pf].k==="news":p.pf===f))&&(z==="all"||p.sz===z);
+	const L=V.posts.filter(ok).slice().reverse(),sel=L.find(p=>p.id===V.sel)||L[0],all=V.posts,mo=all.filter(p=>Math.floor(G.t)-p.d<31);
+	const chip=(k,lab,n,cur,attr)=>`<button class="btn ${k===cur?"gold":"ghost"}" data-${attr}="${k}">${lab}${n!=null?` <span class="small">${n}</span>`:""}</button>`;
+	const fil=`<div class="fl166">${chip("all","All",all.length,f,"f166")}${chip("social","Social",all.filter(p=>PF166[p.pf].k!=="news").length,f,"f166")}${chip("news","News",all.filter(p=>PF166[p.pf].k==="news").length,f,"f166")}${Object.keys(PF166).map(k=>{const n=all.filter(p=>p.pf===k).length;return n?chip(k,logo166(k,{pf:k,c:"Los Angeles"})+" "+esc(k==="city"?"City sites":PF166[k].n),n,f,"f166"):"";}).join("")}</div>
+		<div class="fl166">${chip("all","Every size",null,z,"z166")}${Object.keys(SZ166).map(k=>chip(k,SZ166[k][0]+" "+SZ166[k][1],all.filter(p=>p.sz===k).length,z,"z166")).join("")}</div>`;
+	const cards=`<div class="fn166">${[["📅 This month",mo.length],["⭐ About us",all.filter(p=>p.us).length],["🔒 Hush",all.filter(p=>p.pf==="hush").length]].map(([a,b])=>`<span>${a} <b>${b}</b></span>`).join("")}</div>`;
+	const tab=L.length?T(["When","Where","Post"],L.slice(0,120).map(p=>[`<span data-sort="${p.d}">${fmtDate(p.d,1)}</span>`,`<span class="wh166">${logo166(p.pf,p)} ${esc(site166(p))}</span>`,`<button class="lk166${sel&&p.id===sel.id?" on":""}" data-p166="${p.id}">${p.us?"⭐ ":""}${esc(p.ic||"")} ${esc((p.h||p.t||"").slice(0,110))}</button>`])):lockbox("Nothing posted yet. The first posts come with the first news — a shooting, an arrest, the 1st of the month.");
+	return `<h2>Dossier</h2><p class="lead">📱 The Feed — what the street, the city and the world are saying. ${ii(HOW166)}</p>`+subBar("dossier")+(typeof fpBox164==="function"?fpBox164()||"":"")+fil+cards+`<div class="fd166"><div class="fdl166">${tab}</div><div class="fdr166">${sel?card166(sel,true):""}</div></div>`;}
+extPage26("dossier","Front Pages",feedPage166);
+ICON26["Front Pages"]="📱";ICON26["dossier:Front Pages"]="📱";
+TUTOR["dossier|Front Pages"]=HOW166;
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-p166],[data-f166],[data-z166]");if(!t||!G)return;const V=v166Fix();
+	if(t.dataset.p166){V.sel=+t.dataset.p166;const box=document.querySelector(".fdr166"),p=V.posts.find(x=>x.id===V.sel);if(box&&p){box.innerHTML=card166(p,true);document.querySelectorAll(".lk166.on").forEach(x=>x.classList.remove("on"));t.classList.add("on");}return;}
+	if(t.dataset.f166){G.ui.f166=t.dataset.f166;V.sel=0;}else if(t.dataset.z166){G.ui.z166=t.dataset.z166;V.sel=0;}
+	try{renderPage(G.ui.tab||"codex");}catch(x){}});
+/* the tile reads "The Feed" (the key stays Front Pages) */
+function relabel166(){document.querySelectorAll('[data-sec26$="Front Pages"] b').forEach(b=>{if(b.textContent==="Front Pages")b.textContent="The Feed";});}
+{const _r=renderPage;renderPage=function(){const r=_r.apply(this,arguments);try{relabel166();}catch(e){}return r;};}
+/* ===================== end v166 ===================== */
 
 
 
@@ -45391,6 +45548,35 @@ p.ey139.pt141{margin:6px 0 10px}
 .mm165 h4{margin:0 0 4px}.mm165 .ok{color:#a9c97e}.mm165 .bad{color:#e88a78}
 .rt165{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0}
 /* end v165 css */
+/* v166: the Feed */
+#paper.p166w{width:min(640px,92vw);padding:0;background:transparent;border:0;box-shadow:none;transform:translateX(-50%) scale(.96)}
+#paper.p166w.on{transform:translateX(-50%) scale(1)}
+.po166{background:#15100b;border:1px solid #4a3a28;border-top:4px solid var(--pc);border-radius:10px;padding:12px 14px;color:#eadbc0;font-size:15px;line-height:1.5;text-align:left}
+.po166 .ph166{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.lg166{width:30px;height:30px;flex:none;display:inline-block;vertical-align:middle}
+.wh166 .lg166,.fl166 .lg166{width:20px;height:20px}
+.pw166{display:flex;flex-direction:column;line-height:1.25;flex:1;min-width:0}
+.pw166 b{color:#f3e4c4;font-size:16px}.pw166 span{color:#bfa983;font-size:13px}
+.sz166{font-size:20px}
+.hl166{font-family:Georgia,"Times New Roman",serif;font-size:21px;font-weight:700;color:#f6ead0;line-height:1.25;margin:2px 0 6px}
+.tx166{color:#e6d6b6}
+.it166{margin:6px 0 2px 20px;padding:0;color:#e6d6b6}
+.pc166{margin:8px 0;height:120px;border-radius:8px;background:linear-gradient(135deg,hsl(var(--h) 35% 30%),hsl(calc(var(--h) + 40) 30% 14%));display:flex;align-items:center;justify-content:center;font-size:44px;position:relative}
+.pc166.vd166 i{position:absolute;right:14px;bottom:10px;font-style:normal;font-size:26px;color:#fff;opacity:.9}
+.st166{display:flex;gap:18px;align-items:center;color:#bfa983;font-size:14px;margin-top:6px}.st166 .btn{margin-left:auto}
+.cm166{border-top:1px solid #3a2e20;margin-top:8px;padding-top:8px;display:flex;flex-direction:column;gap:7px}
+.c166{display:flex;gap:8px;font-size:14px;align-items:flex-start;color:#e0cfae}.c166 b{color:#ecd29d}.c166 .cl{color:#b39a72;font-size:13px;margin-left:6px}
+.c166.cl166{background:rgba(201,162,74,.10);border-radius:6px;padding:4px 6px}
+.av166{width:26px;height:26px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;background:hsl(var(--h) 40% 35%)}
+.po166.pf-hush{background:#17121f}
+.pft166{display:flex;align-items:center;gap:10px;justify-content:space-between;color:#e9d3a1;background:#15100b;border:1px solid #4a3a28;border-top:0;border-radius:0 0 10px 10px;padding:8px 12px;margin-top:-6px}
+.fl166{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.fn166{display:flex;gap:22px;margin:6px 2px;font-size:16px;color:#e6d6b6}.fn166 b{color:#f0c96a}
+.fd166{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:8px}
+.lk166{background:none;border:0;color:#ecd9b0;text-align:left;cursor:pointer;font:inherit;padding:0}.lk166.on{color:#f0c96a;text-decoration:underline}
+.wh166{white-space:nowrap;display:inline-flex;gap:6px;align-items:center}
+@media (prefers-reduced-motion:reduce){#paper.p166w{transition:none!important;animation:none!important}}
+/* end v166 css */
 
 
 

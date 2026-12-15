@@ -17,7 +17,7 @@ const GROUPS = {
   // a painted city or anything on its map (golden rule 24)
   city: ["city", "place", "v120", "v121", "v123", "v126", "v127", "v128", "v145","v146","v147","v148","v149","v150","v151","v152","v153","v154","v155","v156"],
   // the frame, the pages and the popups (golden rules 9, 10, 13, 21)
-  look: ["v159","v133b", "v77", "v78", "v79", "v102", "v105", "v111", "v114", "v116", "clicks98", "how107"],
+  look: ["v166","v159","v133b", "v77", "v78", "v79", "v102", "v105", "v111", "v114", "v116", "clicks98", "how107"],
   // jobs, heists, raids, contracts
   jobs: ["v164", "v144", "v143", "v142", "v141", "v140", "v139", "v138", "v92", "v93", "v94", "v95", "v96", "v99", "v100"],
   // money, deals, the law
