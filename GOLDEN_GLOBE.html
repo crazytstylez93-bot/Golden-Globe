@@ -41331,6 +41331,165 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 function relabel166(){document.querySelectorAll('[data-sec26$="Front Pages"] b').forEach(b=>{if(b.textContent==="Front Pages")b.textContent="The Feed";});}
 {const _r=renderPage;renderPage=function(){const r=_r.apply(this,arguments);try{relabel166();}catch(e){}return r;};}
 /* ===================== end v166 ===================== */
+/* ===================== v167: the drug's fame (Session 97, the second of docs/FAME_PLAN.md) =====================
+   Each designer drug (Queens Powder, Gold Rocks, Liquid Gold) becomes known place by place on four rungs: on the street of a city →
+   the city talks → known across the state (or country) → known across the continent. It fills with the kilos we sell there (v139's
+   add139 counts them), purity, our clubs, overdoses and word that travels inside a state. It never cools by itself: only a paid burial
+   (bloggers, an editor, a PR firm) brings it down. Fame is also good: price and demand follow the rung. Every rung is a Feed moment.
+   A lab's stamp (chosen when it opens, changeable later: the next batch carries it) is part of the heat. A fingerprint card per drug,
+   forensic links between drugs, and a new drug from the same source starts higher. Lazy state G.v167. */
+const V167={rung:[1,10,40,150],pt:1,pur:[.8,1,1.15,1.3],spread:.05,od:{q:2,p:.06,pt:4,heat:2},club:.05,
+	px:[0,.04,.10,.18,.28],dm:[0,.05,.15,.30,.50],seed:.25,bury:{c:[25000,60000],p:250000,k:900000,cut:.5},
+	stamp:{bone17:{f:1.25,heat:1},catt:{f:1,px:.05},rival:{f:.9,learn:[0,.03,.06,.12,.2],heat:5}},change:.15,keepB:24};
+const DR167=["qp","gr","lg"];
+const RUNG167=[["▫️","Unknown"],["🏚️","On the street"],["🏙️","The city talks"],["🗺️","Known across the state"],["🌍","Known across the continent"]];
+function v167Fix(){if(!G.v167)G.v167={f:{},m:{},mk:{},st:{},sh:{},b:{},lr:{},bur:[],log:[]};const V=G.v167;["f","m","mk","st","sh","b","lr"].forEach(k=>V[k]=V[k]||{});V.bur=V.bur||[];V.log=V.log||[];return V;}
+function dn167(d){return (typeof PX_SHORT!=="undefined"&&PX_SHORT[d])||d;}
+function di167(d){const r=LC56_PRODUCTS.find(x=>x[0]===d);return r?r[2]:"💊";}
+function log167(t){const V=v167Fix();V.log.push({d:Math.floor(G.t),t});if(V.log.length>60)V.log.splice(0,V.log.length-60);}
+function geo167(city){const C=(typeof city90==="function"&&city90(city))||{};const u=city==="Los Angeles"?{prov:"California",ctry:USA23,cont:"na"}:{};return {prov:C.prov||u.prov||C.ctry||"",ctry:C.ctry||u.ctry||"",cont:C.cont||u.cont||"na"};}
+function contN167(k){return (typeof CONT52!=="undefined"&&CONT52[k])||k;}
+/* --- stamps --- */
+function kind167(k){return k==="bone17"?"bone17":k==="catt"?"catt":"rival";}
+function stampN167(k){return k==="bone17"?"Bone 17":k==="catt"?"The Church (La Cattedrale)":FAC[k]?FAC[k].n:k;}
+function stampIc167(k){return k==="catt"?"⛪":FAC[k]&&FAC[k].em?FAC[k].em:"🏷️";}
+function stamps167(){let g=[];try{g=gangs139();}catch(e){}return ["bone17","catt"].concat(g.filter(f=>f!=="bone17"&&f!=="catt"&&FAC[f]));}
+function stampOf167(o){const V=G.v167;return (V&&V.st[o.id])||"bone17";}
+function stampTip167(k){const K=kind167(k),S=V167.stamp[K];return K==="bone17"?`The bone: buyers learn it fast (fame ×${S.f}), and it points at Bone 17 — heat +${S.heat} a month in our hottest district of a city where the drug talks.`
+	:K==="catt"?`The Church: the cartel's mark sells as quality (price +${Math.round(S.px*100)} %), no street heat on Bone 17 — but it ties the drug to La Cattedrale for whoever reads it.`
+	:`${stampN167(k)}'s mark: the police look at them first (no heat on us from the stamp), the word grows slower (×${S.f}) — and if they learn of it they come for the lab (a chance each month by the drug's fame).`;}
+function drugStamps167(d){const V=v167Fix(),B=(V.b[d]||[]).slice(-3),s=new Set(B.map(x=>x.s));if(!s.size)(G.own||[]).filter(o=>o.k==="lab"&&o.make===d).forEach(o=>s.add(stampOf167(o)));return [...s];}
+function fmul167(d){const S=drugStamps167(d);if(!S.length)return 1;return S.reduce((a,k)=>a+V167.stamp[kind167(k)].f,0)/S.length;}
+function setStamp167(id,k){const o=(G.own||[]).find(x=>x.id===id&&x.k==="lab");if(!o||!stamps167().includes(k))return false;const V=v167Fix(),old=stampOf167(o);if(old===k&&V.st[id])return false;
+	const first=!V.st[id]&&!(V.sh[id]||[]).length;V.st[id]=k;(V.sh[id]=V.sh[id]||[]).push({d:Math.floor(G.t),from:first?"":old,to:k});if(V.sh[id].length>12)V.sh[id].shift();
+	if(!first&&DR167.includes(o.make)){const F=V.f[o.make]||{};Object.keys(F).forEach(c=>F[c]=+(F[c]*(1-V167.change)).toFixed(2));
+		alert({ic:"🏷️",cat:"ops",title:`${o.name.split(" — ")[0]}: a new stamp — ${stampN167(k)}`,lines:[`The next batch of ${dn167(o.make)} carries ${stampIc167(k)} instead of ${stampIc167(old)}. Buyers who knew the old stamp hesitate: its fame falls by ${Math.round(V167.change*100)} % everywhere.`,"Both stamps stay tied to this lab for anyone who reads the batches."]});}
+	try{hist(id,first?`Stamp: ${stampN167(k)}.`:`Stamp changed: ${stampN167(old)} → ${stampN167(k)}.`);}catch(e){}return true;}
+/* --- fame: points, rungs, news --- */
+function sum167(d,key,val){const F=(G.v167&&G.v167.f[d])||{};let s=0;Object.keys(F).forEach(c=>{if(geo167(c)[key]===val)s+=F[c];});return s;}
+function rung167(d,city){const F=(G.v167&&G.v167.f[d])||{},A=F[city]||0;if(!(A>0))return 0;const g=geo167(city);if(g.cont&&sum167(d,"cont",g.cont)>=V167.rung[3])return 4;if(g.prov&&sum167(d,"prov",g.prov)>=V167.rung[2])return 3;return A>=V167.rung[1]?2:A>=V167.rung[0]?1:0;}
+function best167(d){const F=(G.v167&&G.v167.f[d])||{};return Object.keys(F).reduce((m,c)=>Math.max(m,rung167(d,c)),0);}
+function gain167(d,city,pts){const V=v167Fix();if(!V.f[d]||!Object.keys(V.f[d]).length){V.f[d]={};seedNew167(d);}const F=V.f[d];F[city]=+((F[city]||0)+pts).toFixed(2);check167(d,city);}
+function sold167(d,city,kg){if(!DR167.includes(d)||!city||!(kg>0))return;const V=v167Fix(),M=V.m[d]=V.m[d]||{};M[city]=+((M[city]||0)+kg).toFixed(2);
+	gain167(d,city,kg*V167.pt*fmul167(d)*V167.pur[clamp(Math.round(q83(d)),0,3)]);}
+function seedNew167(d){const V=v167Fix(),L=links167(d).filter(l=>Object.keys(V.f[l.d]||{}).length);if(!L.length)return;const F=V.f[d];let n=0;
+	L.forEach(l=>Object.entries(V.f[l.d]).forEach(([c,a])=>{const v=+(a*V167.seed).toFixed(2);if(v>(F[c]||0)){F[c]=v;n++;}}));
+	if(n){const why=L[0].why[0];log167(`${di167(d)} ${dn167(d)} starts known in ${n} ${n===1?"city":"cities"}: ${why}.`);alert({ic:di167(d),cat:"street",title:`${dn167(d)} is not new to the street`,lines:[`The street links it to ${L.map(l=>dn167(l.d)).join(" and ")} — ${why}. It starts with a quarter of that fame in ${n} ${n===1?"city":"cities"}.`]});}}
+function marks167(d,city){const g=geo167(city),A=((G.v167.f[d]||{})[city])||0,out=[];if(A>=V167.rung[0])out.push([1,"s:"+city,city]);if(A>=V167.rung[1])out.push([2,"c:"+city,city]);
+	if(g.prov&&sum167(d,"prov",g.prov)>=V167.rung[2])out.push([3,"p:"+g.prov,g.prov]);if(g.cont&&sum167(d,"cont",g.cont)>=V167.rung[3])out.push([4,"k:"+g.cont,contN167(g.cont)]);return out;}
+function check167(d,city){const V=v167Fix(),K=V.mk[d]=V.mk[d]||{};marks167(d,city).forEach(([lv,key,pl])=>{if(K[key]!=null)return;K[key]=Math.floor(G.t);news167(d,lv,pl,city);});}
+const NEWS167={1:["corner","street",(D,c)=>`Anyone tried the new ${D} around ${c}?`,(D,c)=>`Word on the corners: it is not like anything else out there. Everybody is asking where to get it.`],
+	2:["city","city",(D,c)=>`${D.toUpperCase()} IS THE TALK OF ${c.toUpperCase()}`,(D,c)=>`Clubs, corners and kitchens: all of ${c} has heard the name, and the price is climbing.`],
+	3:["wire","state",(D,c)=>`${D.toUpperCase()} SPREADS ACROSS ${c.toUpperCase()}`,(D,c)=>`City after city, the same name. Police across ${c} say they have never seen a drug travel this fast.`],
+	4:["disp","world",(D,c)=>`${D.toUpperCase()}: A ${c.toUpperCase()} PHENOMENON`,(D,c)=>`From one coast to the other, ${D} has a reputation of its own. Nobody can say who makes it.`]};
+function news167(d,lv,pl,city){const N=NEWS167[lv],D=dn167(d);log167(`${di167(d)} ${D}: ${RUNG167[lv][1].toLowerCase()} — ${pl}.`);
+	try{if(typeof post166==="function")post166({src:"v167",pf:N[0],sz:N[1],ic:di167(d),h:N[2](D,pl),t:N[3](D,pl),c:lv>=3?pl:city,k:"drug",us:0});}catch(e){}
+	alert({ic:di167(d),imp:lv>=2,cat:"street",title:`${D}: ${RUNG167[lv][1].toLowerCase()} — ${pl}`,lines:[[0,"People ask for it by name. The first buyers pay a little more.","The city knows it: price and demand rise there.","The whole state knows it: every city of it pays more.","The continent knows it: the highest price — and the most eyes."][lv],`Price ×${(1+V167.px[lv]).toFixed(2)} · demand ×${(1+V167.dm[lv]).toFixed(2)} where it holds. Only a paid burial brings it down (Operations › Farms & Labs › Street Fame).`]});}
+function recheck167(d){const V=v167Fix(),K=V.mk[d]||{},keep=new Set();Object.keys(V.f[d]||{}).forEach(c=>marks167(d,c).forEach(m=>keep.add(m[1])));Object.keys(K).forEach(k=>{if(!keep.has(k))delete K[k];});}
+/* --- links and the fingerprint --- */
+function labsOf167(d){const V=v167Fix(),ids=new Set((V.b[d]||[]).map(x=>x.l));(G.own||[]).filter(o=>o.k==="lab"&&o.make===d).forEach(o=>ids.add(o.id));return [...ids].map(id=>(G.own||[]).find(o=>o.id===id)).filter(Boolean);}
+function chem167(o){try{const L=(G.v35&&G.v35.lead||{})[o.id];if(L)return L;const P=lc56People(o)||[];return P[0]||"";}catch(e){return "";}}
+function links167(d){const out=[];DR167.filter(x=>x!==d).forEach(x=>{const why=[];if((d==="qp")!==(x==="qp"))why.push("cooked from the same Queens Powder");
+	const la=labsOf167(d).map(o=>o.id),lb=labsOf167(x).map(o=>o.id),sl=la.filter(i=>lb.includes(i));if(sl.length)why.push("made in the same lab");
+	const sa=drugStamps167(d),sb=drugStamps167(x),ss=sa.filter(k=>sb.includes(k));if(ss.length)why.push("the same stamp "+ss.map(stampIc167).join(""));
+	const ca=labsOf167(d).map(chem167).filter(Boolean),cb=labsOf167(x).map(chem167).filter(Boolean),cs=ca.filter(n=>cb.includes(n));if(cs.length)why.push("the same chemist");
+	if(why.length&&(x==="qp"?productKnown56("qp"):labsOf167(x).length||Object.keys((G.v167&&G.v167.f[x])||{}).length))out.push({d:x,why});});return out;}
+function fp167(d){const V=v167Fix(),labs=labsOf167(d),farms=(G.own||[]).filter(o=>o.k==="farm"),conts=[...new Set(farms.map(o=>(findPlace(o.dist)||{}).cont).filter(Boolean))].map(contN167);
+	const top=Object.entries(V.f[d]||{}).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
+	return {src:conts.length?"Queens Powder from our farms in "+conts.join(", "):"Queens Powder bought or held",labs:labs.map(o=>o.name.split(" — ")[0]+" ("+((unit28(o.dist)||{}).city||"?")+")"),
+		chem:[...new Set(labs.map(chem167).filter(Boolean))],pur:pct83(q83(d))+" %",st:(d==="qp"?[]:[...new Set((V.b[d]||[]).map(x=>x.s).concat(labs.map(stampOf167)))]),
+		route:[conts[0]||"abroad",labs[0]?((unit28(labs[0].dist)||{}).city||"the lab"):(d==="qp"?"the stash":"—"),top.join(", ")||"not sold yet"].join(" → "),batches:(V.b[d]||[]).length};}
+/* --- what fame does: price and demand --- */
+function pxF167(d,city){const r=rung167(d,city);let f=1+V167.px[r];if(r&&drugStamps167(d).includes("catt"))f*=1+V167.stamp.catt.px;return f;}
+{const _p=price36;price36=function(o,kg){const p=_p.apply(this,arguments);try{if(o&&o.side==="sell"&&DR167.includes(o.prod)&&G.v167)return Math.round(p*pxF167(o.prod,(o.cities||[])[0]||"Los Angeles"));}catch(e){}return p;};}
+{const _g=gen36;gen36=function(day,want){const o=_g.apply(this,arguments);try{if(o&&o.side==="sell"&&DR167.includes(o.prod)&&G.v167&&!o.taste){const r=rung167(o.prod,(o.cities||[])[0]||"Los Angeles");if(r)o.scale=Math.max(o.min||0,Math.round(o.scale*(1+V167.dm[r])));o.f167=r;}}catch(e){}return o;};}
+{const _s=salePrice;salePrice=function(prod,ch){const p=_s.apply(this,arguments);try{if(DR167.includes(prod)&&G.v167)return Math.round(p*pxF167(prod,"Los Angeles"));}catch(e){}return p;};}
+/* --- the sources --- */
+{const _a=add139;add139=function(city,prod,kg){const r=_a.apply(this,arguments);try{if(!MAPWIN)sold167(prod,city,+kg||0);}catch(e){console.warn("v167",e);}return r;};}
+{const _m=monthlyProduction;monthlyProduction=function(){const r=_m.apply(this,arguments);try{if(!MAPWIN){const V=v167Fix(),day=Math.floor(G.t);(G.own||[]).filter(o=>o.k==="lab"&&DR167.includes(o.make)&&v10Ready(o)).forEach(o=>{
+	if(!V.st[o.id])setStamp167(o.id,"bone17");const B=V.b[o.make]=V.b[o.make]||[];B.push({d:day,l:o.id,s:stampOf167(o)});if(B.length>V167.keepB)B.splice(0,B.length-V167.keepB);});}}catch(e){console.warn("v167",e);}return r;};}
+{const _b=buyNow35;buyNow35=function(sp,pl,st){const o=_b.apply(this,arguments);try{if(o&&o.k==="lab"&&!MAPWIN){const k=PKS167.sp===sp&&PKS167.k?PKS167.k:"bone17";setStamp167(o.id,k);PKS167={sp:"",k:""};}}catch(e){console.warn("v167",e);}return o;};}
+/* --- the month --- */
+function clubs167(city){return (G.own||[]).filter(o=>o.spec==="club"&&v10Ready(o)&&((unit28(o.dist)||{}).city||"")===city).length;}
+function distIn167(city){const mine=ourDists164().filter(id=>((unit28(id)||{}).city||"")===city&&G.heat&&G.heat[id]!=null);if(mine.length)return mine.sort((a,b)=>G.heat[b]-G.heat[a])[0];let L=[];try{L=districtsOf(city)||[];}catch(e){}return L.find(id=>G.heat&&G.heat[id]!=null)||null;}
+function tick167(day){if(MAPWIN||!G||!G.v167||dateOf(day).d!==1)return;const V=G.v167;let C=[];try{C=cities139();}catch(e){}
+	DR167.forEach(d=>{const F=V.f[d];if(!F)return;const cs=Object.keys(F);
+		/* word travels inside a state */
+		cs.filter(c=>F[c]>=V167.rung[1]).forEach(c=>{const g=geo167(c);C.filter(x=>x!==c&&geo167(x).prov===g.prov).forEach(x=>{F[x]=+((F[x]||0)+F[c]*V167.spread).toFixed(2);});});
+		/* our clubs */
+		Object.keys(F).forEach(c=>{const n=clubs167(c);if(n)F[c]=+(F[c]*(1+V167.club*n)).toFixed(2);});
+		/* overdoses: the purest batches */
+		const M=V.m[d]||{},q=q83(d);if(q>=V167.od.q)Object.keys(M).forEach(c=>{if(!(M[c]>0))return;if(frac(G.seed,"od167",d,c,day)>=V167.od.p*(1+q-V167.od.q))return;F[c]=+((F[c]||0)+V167.od.pt+M[c]*.1).toFixed(2);
+			const h=distIn167(c);if(h)heatAdd46(h,V167.od.heat);log167(`🚑 ${c}: an overdose cluster on ${dn167(d)}.`);
+			try{post166({src:"v167",pf:"block",sz:"street",ic:"🚑",h:`Three taken to hospital after a night on ${dn167(d)}`,t:`Paramedics in ${c} say all three are adults and stable. The street says the batch was stronger than anything before it.`,c,k:"drug"});}catch(e){}
+			alert({ic:"🚑",cat:"street",title:`An overdose cluster in ${c} (${dn167(d)})`,lines:[`The batch is ${pct83(q)} % pure. Three adults in hospital, all stable — and everybody talks: fame +${V167.od.pt}, heat +${V167.od.heat}${h?" in "+(findPlace(h)||{}).n:""}.`]});});
+		/* the stamp is part of the heat */
+		if(best167(d)>=2)drugStamps167(d).forEach(k=>{const K=kind167(k);
+			if(K==="bone17"){const c=Object.keys(F).sort((a,b)=>F[b]-F[a])[0],h=c&&distIn167(c);if(h)heatAdd46(h,V167.stamp.bone17.heat);}
+			else if(K==="rival"&&!V.lr[k]&&frac(G.seed,"lr167",k,day)<V167.stamp.rival.learn[best167(d)]){V.lr[k]=day;const labs=labsOf167(d).filter(o=>stampOf167(o)===k);labs.forEach(o=>heatAdd46(o.dist,V167.stamp.rival.heat));
+				log167(`${stampIc167(k)} ${stampN167(k)} learned that ${dn167(d)} carries their mark.`);try{mkMove138(k,day);}catch(e){}
+				alert({ic:stampIc167(k),imp:1,cat:"street",title:`${stampN167(k)} know we sell under their mark`,lines:[`${dn167(d)} carries their ${stampIc167(k)} stamp. They tipped off the police on ${labs.length?labs.map(o=>o.name.split(" — ")[0]).join(", "):"the lab"} (heat +${V167.stamp.rival.heat}) and they will come for it. Change the stamp in the lab to stop the next batch from carrying it.`]});}});
+		Object.keys(F).forEach(c=>check167(d,c));V.m[d]={};});}
+{const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);try{tick167(day);}catch(e){console.warn("v167 tick",e);}return r;};}
+/* --- burial --- */
+function buryCost167(sc,lv){return sc==="k"?V167.bury.k:sc==="p"?V167.bury.p:V167.bury.c[Math.max(0,Math.min(1,lv-1))];}
+function buryWho167(sc){return sc==="k"?"a PR firm on three continents":sc==="p"?"a PR firm and two editors":"bloggers and an editor";}
+function bury167(d,sc,key){const V=v167Fix(),F=V.f[d]||{};let cs=[];if(sc==="c")cs=F[key]!=null?[key]:[];else cs=Object.keys(F).filter(c=>geo167(c)[sc==="p"?"prov":"cont"]===key);if(!cs.length)return false;
+	const lv=sc==="c"?rung167(d,key):sc==="p"?3:4,amt=buryCost167(sc,lv);if(clean()+G.dirty<amt){toast("Not enough money: "+money(amt)+" needed.");return false;}payAny(amt);try{book14("other",amt);}catch(e){}
+	cs.forEach(c=>F[c]=+(F[c]*V167.bury.cut).toFixed(2));recheck167(d);V.bur.push({d:Math.floor(G.t),dr:d,sc,k:key,amt});if(V.bur.length>40)V.bur.shift();
+	const pl=sc==="k"?contN167(key):key;log167(`🪦 ${dn167(d)} buried in ${pl} (${money(amt)}).`);
+	try{post166({src:"v167",pf:"hush",sz:"street",who:"our fixer",t:`It's handled. ${buryWho167(sc).replace(/^./,c=>c.toUpperCase())} owe us now. ${dn167(d)} drops out of the talk in ${pl}.`,k:"money"});}catch(e){}
+	toast(`${dn167(d)} buried in ${pl}: its fame there halves.`);return true;}
+DEAL72.push(["[data-bu167]",b=>{const [d,sc,key]=String(b.dataset.bu167).split("|");if(!d)return null;const lv=sc==="c"?rung167(d,key):sc==="p"?3:4,amt=buryCost167(sc,lv),pl=sc==="k"?contN167(key):key;
+	return {ic:"🪦",kick:"BURY THE NAME",title:`${dn167(d)} — ${pl}`,lines:[[buryWho167(sc),amt]],pay:amt,tiles:[["Fame there","halves"],["The rung","falls back where it no longer holds"],["Price","follows the rung down"]],ok:"BURY IT"};}]);
+/* --- the stamp: on opening (the buy popup) and in the lab --- */
+let PKS167={sp:"",k:""};
+function inject167(){const p=$("#modal .pop.by35");if(!p)return;const su=p.querySelector(".su35");if(!su||su.querySelector(".stp167"))return;const sp=(p.dataset.who32||"").replace(/^b35:/,""),S=SPECS.find(x=>x.id===sp);if(!S||S.k!=="lab")return;
+	if(PKS167.sp!==sp)PKS167={sp,k:"bone17"};const lab=document.createElement("label");lab.innerHTML=`🏷️ Stamp ${ii(HOWST167)}`;const sp_=document.createElement("span");sp_.className="stp167";
+	const draw=()=>{sp_.innerHTML=stamps167().map(k=>`<button type="button" class="sg62 ${PKS167.k===k?"on":""}" data-ps167="${esc(k)}" data-tip="${esc(stampTip167(k))}">${stampIc167(k)} ${esc(stampN167(k))}</button>`).join("");
+		sp_.querySelectorAll("[data-ps167]").forEach(x=>x.onclick=e=>{e.preventDefault();PKS167.k=x.dataset.ps167;draw();});};draw();su.appendChild(lab);su.appendChild(sp_);}
+{const _k=keep35;keep35=function(){const r=_k.apply(this,arguments);try{inject167();}catch(e){console.warn("v167 buy",e);}return r;};}
+const HOWST167="The stamp is pressed into every batch the lab makes: the gang icons, Bone 17's bone or the Church of La Cattedrale. It is part of the heat — the bone makes the name fast and points at Bone 17; the Church sells as quality and ties the drug to the cartel; a rival's mark sends the police to them, until they learn of it. Change it in the lab later: the next batch carries the new stamp (buyers who knew the old one hesitate). [PROPOSED]";
+function stampPop167(id,noPush){const o=(G.own||[]).find(x=>x.id===id&&x.k==="lab");if(!o)return;const cur=stampOf167(o),H=(v167Fix().sh[id]||[]).slice().reverse();
+	const body=`<p class="lead">${ii(HOWST167)} The next batch of ${esc(dn167(o.make||"meth"))} carries the stamp you pick here.</p><div class="sk167">${stamps167().map(k=>`<button class="stc167 ${k===cur?"on":""}" data-sp167="${esc(id+"|"+k)}"><b>${stampIc167(k)}</b><span><b>${esc(stampN167(k))}</b><small>${esc(stampTip167(k))}</small></span></button>`).join("")}</div>`
+		+(H.length?`<h4>🏷️ The lab's stamps</h4>`+T(["Since","From","To"],H.map(x=>[fmtDate(x.d,1),x.from?stampIc167(x.from)+" "+esc(stampN167(x.from)):"— (opened)",stampIc167(x.to)+" "+esc(stampN167(x.to))])):"");
+	pop62("st167",{ic:"🏷️",kick:"THE STAMP · "+esc(o.name.split(" — ")[0]),title:"The mark on every batch",right:`<b>${stampIc167(cur)}</b>`,body,foot:btn62("◀ BACK","","bk167")+btn62("CLOSE","","cl167"),w:1100},noPush);}
+{const _p=purPop83;purPop83=function(id){const r=_p.apply(this,arguments);try{const f=document.querySelector("#modal #fl83");const o=(G.own||[]).find(x=>x.id===id);if(f&&o&&!document.querySelector("#modal [data-so167]"))f.insertAdjacentHTML("beforebegin",`<button class="btn62" data-so167="${esc(id)}">🏷️ STAMP ${stampIc167(stampOf167(o))}</button>`);}catch(e){}return r;};}
+{const _c=pcard83;pcard83=function(o){const h=_c.apply(this,arguments);try{const k=stampOf167(o);return h.replace('<span class="bd83',`<small class="st167">🏷️ ${stampIc167(k)} ${esc(stampN167(k))}</small><span class="bd83`);}catch(e){return h;}};}
+/* --- the page: Operations › Farms & Labs › Street Fame --- */
+const HOW167="STREET FAME: each designer drug becomes known city by city on four rungs — 🏚️ on the street (a city at "+V167.rung[0]+"), 🏙️ the city talks ("+V167.rung[1]+"), 🗺️ known across the state (its cities together "+V167.rung[2]+"), 🌍 known across the continent ("+V167.rung[3]+"). A kilo sold is a point (× purity, × the stamp); our clubs, overdoses and word inside a state add to it. Fame is good: price and demand rise with the rung. It never cools by itself — only a burial (bloggers and an editor, a PR firm) halves it where you pay. Every rung reaches the Feed. The fingerprint card shows what a hunter could read: the source, the labs, the chemist, the purity, the stamps, the route; drugs that share any of it are linked, and a new drug from the same source starts with a quarter of the other's fame. [PROPOSED numbers]";
+function ladder167(d){const K=(G.v167&&G.v167.mk[d])||{},ks=Object.keys(K);return `<div class="ld167">${[1,2,3,4].map(lv=>{const p=ks.filter(k=>k.startsWith("scpk"[lv-1]+":")).map(k=>k.slice(2));return `<span class="${p.length?"on":""}" data-tip="${esc(RUNG167[lv][1]+(p.length?": "+p.map(x=>lv===4?contN167(x):x).join(", "):" — not yet"))}">${RUNG167[lv][0]} <b>${esc(RUNG167[lv][1])}</b><i>${p.length?p.length===1?esc(lv===4?contN167(p[0]):p[0]):p.length+" places":"—"}</i></span>`;}).join("")}</div>`;}
+function card167(d){const V=v167Fix(),F=V.f[d]||{},b=best167(d),P=fp167(d),L=links167(d),cs=Object.keys(F).sort((a,b)=>F[b]-F[a]);
+	const rows=cs.map(c=>{const r=rung167(d,c),g=geo167(c);return [`<b>${esc(c)}</b> <span class="small">${esc(g.prov||"")}</span>`,`<span data-sort="${F[c]}">${num(F[c],1)}</span>`,`${RUNG167[r][0]} ${esc(RUNG167[r][1])}`,`×${pxF167(d,c).toFixed(2)}`,`×${(1+V167.dm[r]).toFixed(2)}`,
+		r?`<button class="btn ghost" data-bu167="${esc(d+"|c|"+c)}" data-tip="${esc("Bloggers and an editor: halve the fame in "+c+" for "+money(buryCost167("c",r)))}">🪦 ${money(buryCost167("c",r))}</button>`:""];});
+	const wide=[...new Set(cs.map(c=>geo167(c).prov).filter(Boolean))].filter(p=>sum167(d,"prov",p)>=V167.rung[2]).map(p=>`<button class="btn ghost" data-bu167="${esc(d+"|p|"+p)}">🪦 ${esc(p)} · ${money(V167.bury.p)}</button>`)
+		.concat([...new Set(cs.map(c=>geo167(c).cont))].filter(k=>sum167(d,"cont",k)>=V167.rung[3]).map(k=>`<button class="btn ghost" data-bu167="${esc(d+"|k|"+k)}">🪦 ${esc(contN167(k))} · ${money(V167.bury.k)}</button>`));
+	const fpc=`<div class="fp167"><h4>🔎 The fingerprint</h4><div class="kv"><span>Source</span><div>${esc(P.src)}</div></div><div class="kv"><span>Labs</span><div>${P.labs.length?P.labs.map(esc).join(" · "):d==="qp"?"none: it is the powder itself":"none yet"}</div></div>
+		<div class="kv"><span>Chemist</span><div>${P.chem.length?link76(P.chem.join(", ")):"—"}</div></div><div class="kv"><span>Purity</span><div>${P.pur}</div></div><div class="kv"><span>Stamps</span><div>${P.st.length?P.st.map(k=>stampIc167(k)+" "+esc(stampN167(k))).join(" · "):"—"}</div></div>
+		<div class="kv"><span>Route</span><div>${esc(P.route)}</div></div><div class="kv"><span>Linked to</span><div>${L.length?L.map(l=>`<span class="lk167" data-tip="${esc(l.why.join("; "))}">${di167(l.d)} ${esc(dn167(l.d))} <i>${esc(l.why.join(" · "))}</i></span>`).join(" "):"nothing yet"}</div></div></div>`;
+	return `<h3>${di167(d)} ${esc(dn167(d))}</h3><div class="card dc167"><div class="dh167"><span class="rb167 r${b}">${RUNG167[b][0]} ${esc(RUNG167[b][1])}</span>${wide.length?`<span class="wb167">${wide.join(" ")}</span>`:""}</div>${ladder167(d)}
+		<div class="dg167"><div>${rows.length?T(["City","Fame","Rung","Price","Demand","Bury"],rows):lockbox("Not sold anywhere yet. Fame comes with the first kilos sold (trade deals, drops, our sets, the trucks to the hubs).")}</div>${fpc}</div></div>`;}
+function fame167(){const V=v167Fix(),known=DR167.filter(d=>{try{return productKnown56(d);}catch(e){return false;}});
+	const head=`<h2>Operations</h2><p class="lead">👑 Street Fame — how far each of our drugs is known, what it earns, and what a hunter could read from it. ${ii(HOW167)}</p>`+subBar("ops");
+	if(!known.length)return head+lockbox("Locked until the story discovers the golden resin: Queens Powder, Gold Rocks and Liquid Gold are ours to make.");
+	const B=V.bur.slice(-6).reverse();return head+known.map(card167).join("")+(B.length?`<h4>🪦 Buried</h4>`+T(["When","Drug","Where","Paid"],B.map(x=>[fmtDate(x.d,1),esc(dn167(x.dr)),esc(x.sc==="k"?contN167(x.k):x.k),money(x.amt)])):"");}
+addSec26("ops","Farms & Labs","Street Fame");extPage26("ops","Street Fame",fame167);
+ICON26["Street Fame"]="👑";ICON26["ops:Street Fame"]="👑";TUTOR["ops|Street Fame"]=HOW167;
+document.addEventListener("click",e=>{if(!G||MAPWIN)return;const t=e.target.closest&&e.target.closest("[data-bu167],[data-sp167],[data-so167],#bk167,#cl167");if(!t)return;
+	if(t.dataset.bu167){const [d,sc,key]=t.dataset.bu167.split("|");if(bury167(d,sc,key))try{renderPage(G.ui.tab||"ops");}catch(x){}return;}
+	if(t.dataset.so167){stampPop167(t.dataset.so167);return;}
+	if(t.dataset.sp167){const [id,k]=t.dataset.sp167.split("|");if(setStamp167(id,k))toast("The next batch carries "+stampIc167(k)+" "+stampN167(k)+".");stampPop167(id,1);return;}
+	if(t.id==="bk167"){try{back110();}catch(x){$("#modal").classList.remove("on");}return;}
+	if(t.id==="cl167"){$("#modal").classList.remove("on");try{STK32.length=0;}catch(x){}}});
+/* --- the district panel: which of our drugs the city knows --- */
+function pnl167(){if(!G||!G.v167||!G.ui)return;const l=G.ui.level,id=l==="city"&&G.ui.dsub==="info"?G.ui.sel:l==="sd"?G.ui.sdDistrict:null;if(!id)return;const db=document.querySelector("#dpanel .db");if(!db||db.querySelector(".fm167"))return;
+	const city=(unit28(id)||{}).city||"Los Angeles",L=DR167.map(d=>[d,rung167(d,city)]).filter(x=>x[1]>0);if(!L.length)return;const el=document.createElement("div");el.className="kv fm167";
+	el.innerHTML=`<span>👑 Fame</span><div>${L.map(([d,r])=>`<b>${di167(d)} ${esc(dn167(d))}</b> ${RUNG167[r][0]} ${esc(RUNG167[r][1].toLowerCase())} <span class="small">×${pxF167(d,city).toFixed(2)}</span>`).join(" · ")} ${ii("How far our drugs are known in "+city+": the rung lifts price and demand. Operations › Farms & Labs › Street Fame.")}</div>`;
+	const m=db.querySelector(".md164");if(m)m.insertAdjacentElement("afterend",el);else db.insertBefore(el,db.firstChild);}
+{const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{pnl167();}catch(e){}return r;};}
+/* the Feed: a rung pops up like a paper story */
+{const _o=popOk166;popOk166=function(p){return _o(p)||(p.src==="v167"&&p.pf!=="hush"&&p.sz!=="street");};}
+/* ===================== end v167 ===================== */
 
 
 
@@ -45585,6 +45744,26 @@ p.ey139.pt141{margin:6px 0 10px}
 .wh166{white-space:nowrap;display:inline-flex;gap:6px;align-items:center}
 @media (prefers-reduced-motion:reduce){#paper.p166w{transition:none!important;animation:none!important}}
 /* end v166 css */
+/* v167: the drug's fame */
+.dc167{margin:8px 0 12px;padding:10px 12px}
+.dh167{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:20px;margin-bottom:6px}
+.rb167{font-size:15px;padding:3px 10px;border-radius:12px;border:1px solid #5a3f32;color:#e6d6b6}
+.rb167.r2{border-color:#c9a24a;color:#f0c96a}.rb167.r3{border-color:#e2a24a;color:#ffcf7a}.rb167.r4{border-color:#e07050;color:#ffb08a;background:rgba(224,112,80,.12)}
+.wb167{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.ld167{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 8px}
+.ld167>span{display:flex;flex-direction:column;gap:2px;padding:6px 10px;border:1px solid #4a3a28;border-radius:8px;color:#a8977a;font-size:15px}
+.ld167>span.on{border-color:#c9a24a;color:#efe2c8;background:rgba(201,162,74,.10)}.ld167 b{font-size:15px}.ld167 i{font-style:normal;font-size:14px;color:#d6c4a2}
+.dg167{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;align-items:start}
+.fp167{border:1px solid #4a3a28;border-radius:8px;padding:8px 10px;font-size:15px}.fp167 .kv{display:grid;grid-template-columns:110px 1fr;gap:8px;padding:3px 0;border-bottom:1px dashed #3a2e20}
+.lk167{display:inline-block;margin:2px 6px 2px 0;padding:2px 8px;border:1px solid #6a4f36;border-radius:10px}.lk167 i{font-style:normal;color:#d6c4a2;font-size:13px}
+.st167{color:#e9d3a1}
+.stp167{display:flex;flex-wrap:wrap;gap:6px}
+.sk167{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:8px;margin:8px 0}
+.stc167{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#1d1412;border:1px solid #5a3f32;border-radius:8px;padding:8px 10px;color:#efe2c8;cursor:pointer;font:inherit}
+.stc167>b{font-size:28px;line-height:1}.stc167 span{display:flex;flex-direction:column;gap:3px}.stc167 small{font-size:14px;color:#d6c4a2;line-height:1.35}
+.stc167.on{border-color:#c9a24a;background:rgba(201,162,74,.14)}
+.fm167 b{color:#f0c96a}
+/* end v167 css */
 
 
 
