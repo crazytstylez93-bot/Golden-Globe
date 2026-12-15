@@ -40907,6 +40907,149 @@ function line163(c){const g=gov162("c:"+c);if(!g)return "";const day=Math.floor(
 TUTOR["under|Officials"]+="\n⚖️ Governments bite (v163): under −20 a country searches loads leaving it harder and may hand a man of yours named in an open case to the Americans when he lands; under −60 it shuts its ports to your cargo (a load kept out three weeks is seized). The United States' own meter moves customs at the Plug's drops; the money watchdog's grey list makes every wash dearer, and a US banking clampdown freezes washing while your name in Washington is under −40. A government changes at its election half the time — a new one knows less of you; a minister of yours falls when a case of yours reaches stage 2. The world calendar (storms at ports, border and banking clampdowns) stands at the top of the 🏛️ Governments box.";
 TUTOR["fin|under:Officials"]=TUTOR["under|Officials"];
 /* ===================== end v163 ===================== */
+/* ===================== v164 — the street breathes (Session 94) =====================
+   The world moves on its own between the player's moves, with no new tab:
+   1. Task forces (tf164): on the 1st of a month with no task force and no cool-down, a federal task force may form in Los Angeles.
+      It picks the organisation that holds the hottest streets (hot164: control() share × district heat, + open cases for Bone 17,
+      + a running war for a rival), runs 3–6 months and goes home. Against a rival: its power in Los Angeles is cut (facPower wrapper)
+      and street prices rise (its supply is cut). Against Bone 17: heat climbs every day where we own a building and every pickup is riskier
+      (pickupRisk24 wrapper).
+   2. District moods (md164): every district, region and painted-city zone may fall into a mood for 3–8 months — 🔥 a crime wave,
+      🏗️ gentrification or ⛪ the church. The weights come from the place (poor streets, wealth, heat, a war, a task force that left a
+      hole, a wave that just ended). A mood feeds heat (a daily nudge), rent (monthlyBuildings wrapper: revenue and upkeep of our
+      buildings there), recruits (cand133 wrapper: The Well's fee in that city) and street demand (prices).
+   3. Prices (pxf164): pxIdx and pxHist follow a season per drug, the kilos the cartels moved into a city (G.v139.kg / kgl), the
+      city's moods and a task force on a rival.
+   4. The front page (fp164): on the 1st the Los Angeles paper prints the month — the lead from what happened (task forces, our own
+      headlines, governments, moods, price moves, the gangs' news), four short items under the fold. Twelve editions are kept in
+      G.v164.fp and shown in Dossier › Press › Front Pages. Nothing goes into G.papers (v162 counts those against our name).
+   5. Screens: the front page (ORIG26.pages.dossier wrapper: Codex › Story › Front Pages), a mood / task-force line in the district panel (renderPanel wrapper, both
+      windows), alerts when a task force starts or ends and when a mood starts where we own a building or in Los Angeles.
+   State G.v164 (v164Fix: md {place:{k,d,u}}, ex {place:{k,u}}, tf, tfl, cool, fp, seq, log, rent). Numbers V164 [PROPOSED]. ===== */
+const V164={tf:{p:.35,min:3,max:6,cool:2,cut:.2,heat:.25,risk:5,px:.04,cases:10,wars:8},
+	md:{p:.012,min:3,max:8,heat:{wave:.3,gent:-.12,church:-.15},rent:{wave:-.10,gent:.12,church:-.05},cost:{wave:0,gent:.10,church:0},fee:{wave:-.20,gent:.10,church:.15},px:{wave:.04,gent:.02,church:-.03},back:180,cap:90,floor:5},
+	px:{sup:.10,ref:20,seas:{coke:[.06,11],heroin:[.05,0],meth:[.04,6],fent:[.04,1],crack:[.03,10],qp:[.05,6],gr:[.05,7],lg:[.05,5]}},
+	fp:{keep:12,move:.08,items:4}};
+const MD164={wave:{ic:"🔥",n:"Crime wave",t:"the corners are busy and the police with them"},gent:{ic:"🏗️",n:"Gentrification",t:"new money moves in; rents and prices climb"},church:{ic:"⛪",n:"The church",t:"the pulpits call the block back; fewer kids on the corners"}};
+function v164Fix(){if(!G.v164)G.v164={md:{},ex:{},tf:null,tfl:[],cool:0,fp:[],seq:0,log:[],rent:null};const V=G.v164;V.md=V.md||{};V.ex=V.ex||{};V.tfl=V.tfl||[];V.fp=V.fp||[];V.log=V.log||[];V.seq=V.seq||0;if(V.tf===undefined)V.tf=null;V.cool=V.cool||0;return V;}
+function logA164(o){const V=v164Fix();o.d=o.d==null?Math.floor(G.t):o.d;V.log.push(o);if(V.log.length>80)V.log.splice(0,V.log.length-80);}
+function nm164(f){return f==="bone17"?"Bone 17":(typeof fn16==="function"?fn16(f):f);}
+function mk164(day){const D=dateOf(day);return D.y*12+D.m;}
+/* --- the places a mood can take: Los Angeles districts, the open places, the painted-city zones (fixed lists, built once) --- */
+let PL164=null;
+function pl164(){if(PL164)return PL164;const L=[],seen=new Set(),add=(r,city)=>{if(!r||!r.id||seen.has(r.id))return;seen.add(r.id);L.push({r,city});};
+	DISTRICTS.forEach(d=>add(d,"Los Angeles"));
+	allPlaces23().forEach(r=>{let p=null;try{p=place90(r.id);}catch(e){}add(r,(p&&p.city)||r.n);});
+	pcZones120().forEach(z=>{let p=null;try{p=place90(z.id);}catch(e){}add(z,(p&&p.city)||"");});
+	PL164=L;return L;}
+/* the share of a city's places in each mood (rebuilt when a mood starts or ends) */
+let CS164={V:null,k:-1,m:new Map()};
+function cs164(city){const V=v164Fix();if(CS164.V!==V||CS164.k!==V.seq){const m=new Map(),tot=new Map();pl164().forEach(x=>tot.set(x.city,(tot.get(x.city)||0)+1));
+		pl164().forEach(x=>{const M=V.md[x.r.id];if(!M)return;let o=m.get(x.city);if(!o)m.set(x.city,o={wave:0,gent:0,church:0});o[M.k]+=1/tot.get(x.city);});CS164={V,k:V.seq,m};}
+	return CS164.m.get(city)||null;}
+function sh164(s){return Math.min(1,s*2);}
+/* --- 2. the moods --- */
+function wt164(r,tfF,wars){const V=G.v164,t=new Set(r.t||[]),h=(G.heat&&G.heat[r.id])||0,w=r.w||2,ex=V.ex[r.id];
+	const wave=1+(t.has("urban-poor")?2:0)+(h>=50?2:0)+(wars.has(r.id)?3:0)+(tfF&&(r.pw||[]).some(x=>x[0]===tfF)?2:0);
+	const gent=Math.max(0,(w>=2?1:0)+(w>=3?1:0)+(t.has("commercial")||t.has("urban-mid")||t.has("urban-rich")?1:0)-(h>=50?1:0));
+	const church=1+(t.has("urban-poor")?1:0)+(ex&&ex.k==="wave"?3:0);
+	return {wave,gent,church};}
+function mdMonth164(day){const V=v164Fix(),mk=mk164(day),out={start:[],end:[]};
+	Object.keys(V.md).forEach(id=>{const M=V.md[id];if(M.u<=day){delete V.md[id];V.ex[id]={k:M.k,u:day};out.end.push({id,k:M.k});}});
+	Object.keys(V.ex).forEach(id=>{if(day-V.ex[id].u>V164.md.back)delete V.ex[id];});
+	const tfF=V.tf&&V.tf.f!=="bone17"?V.tf.f:(V.tfl[0]&&V.tfl[0].f!=="bone17"&&day-V.tfl[0].end<62?V.tfl[0].f:null),wars=new Set();
+	((G.ai16&&G.ai16.wars)||[]).forEach(w=>{if(!w.win)(w.d||[]).forEach(d=>wars.add(d));});
+	pl164().forEach(({r,city})=>{if(V.md[r.id])return;const w=wt164(r,tfF,wars),s=w.wave+w.gent+w.church;if(!s)return;
+		if(frac(G.seed,"md164",r.id,mk)>=V164.md.p*s/3)return;const x=frac(G.seed,"mdk164",r.id,mk)*s,k=x<w.wave?"wave":x<w.wave+w.gent?"gent":"church";
+		const n=V164.md.min+Math.floor(frac(G.seed,"mdn164",r.id,mk)*(V164.md.max-V164.md.min+1));V.md[r.id]={k,d:day,u:day+Math.round(n*30.44)};out.start.push({id:r.id,r,city,k,n});});
+	if(out.start.length||out.end.length)V.seq++;
+	return out;}
+function mdDay164(){const V=G.v164;if(!V||!G.heat)return;const C=V164.md;
+	for(const id in V.md){const h=G.heat[id];if(h==null)continue;const dx=C.heat[V.md[id].k]||0;G.heat[id]=dx>0?(h>=C.cap?h:Math.min(C.cap,h+dx)):(h<=C.floor?h:Math.max(C.floor,h+dx));}}
+function left164(u){return Math.max(1,Math.round((u-Math.floor(G.t))/30.44));}
+/* --- 1. task forces --- */
+function hot164(){const sc={};DISTRICTS.forEach(d=>{const h=(G.heat&&G.heat[d.id])||0;let rows=[];try{rows=control(d.id);}catch(e){}rows.forEach(x=>{sc[x.f]=(sc[x.f]||0)+(x.pct||0)/100*h;});});
+	let oc=0;try{oc=openCases().length;}catch(e){}sc.bone17=(sc.bone17||0)+oc*V164.tf.cases;
+	((G.ai16&&G.ai16.wars)||[]).forEach(w=>{if(w.win)return;[w.a,w.b].forEach(f=>{if(f)sc[f]=(sc[f]||0)+V164.tf.wars;});});
+	return Object.entries(sc).map(([f,v])=>({f,v:Math.round(v)})).sort((a,b)=>b.v-a.v||(a.f<b.f?-1:1));}
+function tfMonth164(day){const V=v164Fix(),mk=mk164(day),out={};
+	if(V.tf&&V.tf.u<=day){const T=V.tf;V.tfl.unshift(Object.assign({},T,{end:day}));if(V.tfl.length>8)V.tfl.length=8;V.tf=null;V.cool=day+Math.round(V164.tf.cool*30.44);out.end=T;}
+	if(!V.tf&&day>=V.cool&&frac(G.seed,"tf164",mk)<V164.tf.p){const H=hot164();if(H.length&&H[0].v>0){const n=V164.tf.min+Math.floor(frac(G.seed,"tfn164",mk)*(V164.tf.max-V164.tf.min+1));
+		V.tf={f:H[0].f,d:day,u:day+Math.round(n*30.44),n,v:H[0].v,next:H[1]?H[1].f:null};out.start=V.tf;}}
+	return out;}
+function tfOn164(){return G&&G.v164&&G.v164.tf&&G.v164.tf.u>G.t?G.v164.tf:null;}
+function ourDists164(){return [...new Set((G.own||[]).map(o=>o.dist).filter(Boolean))];}
+function tfDay164(){const T=tfOn164();if(!T||T.f!=="bone17"||!G.heat)return;ourDists164().forEach(id=>{const h=G.heat[id];if(h==null)return;if(h<V164.md.cap)G.heat[id]=Math.min(V164.md.cap,h+V164.tf.heat);});}
+{const _fp=facPower;facPower=function(dist,f){const b=_fp.apply(this,arguments);const T=tfOn164();return T&&T.f===f&&typeof b==="number"?Math.max(.05,b*(1-V164.tf.cut)):b;};}
+{const _pr=pickupRisk24;pickupRisk24=function(d){const r=_pr.apply(this,arguments);if(typeof r!=="number")return r;const T=tfOn164();return T&&T.f==="bone17"?clamp(r+V164.tf.risk,1,60):r;};}
+/* --- 3. prices: season, supply, moods, a task force --- */
+const MON164=new Map();
+function seas164(drug,day){const s=V164.px.seas[drug];if(!s)return 1;day=Math.floor(day);let m=MON164.get(day);if(m==null){if(MON164.size>4000)MON164.clear();m=dateOf(day).m;MON164.set(day,m);}return 1+s[0]*Math.cos((m-s[1])/12*6.283);}
+function sup164(city,drug){const V=G.v139;if(!V||!V.kg)return 1;const own=typeof OWN138!=="undefined"&&OWN138.includes(drug),q=K=>K?(own?K.q:K.c)||0:0;
+	const kg=(q(V.kg[city])+q(V.kgl&&V.kgl[city]))/2;return kg>0?1-V164.px.sup*Math.min(1,kg/V164.px.ref):1;}
+function pxf164(city,drug,day){if(!G)return 1;let f=seas164(drug,day)*sup164(city,drug);const S=cs164(city);if(S)for(const k in S)if(S[k])f*=1+V164.md.px[k]*sh164(S[k]);
+	const T=tfOn164();if(T&&T.f!=="bone17"&&city==="Los Angeles")f*=1+V164.tf.px;return f;}
+{const _px=pxIdx;pxIdx=function(city,drug,day){const v=_px.apply(this,arguments);try{return clamp(v*pxf164(city||"Los Angeles",drug,day==null?Math.floor(G.t):day),.5,1.7);}catch(e){return v;}};}
+{const _ph=pxHist;pxHist=function(city,drug,n){const out=_ph.apply(this,arguments);if(city==="Los Angeles"||!Array.isArray(out))return out;try{const d=Math.floor(G.t),L=out.length;return out.map((v,i)=>clamp(v*pxf164(city,drug,d-(L-1-i)),.5,1.7));}catch(e){return out;}};}
+function why164(city,drug){const w=[],s=seas164(drug,G.t);if(Math.abs(s-1)>=.02)w.push(s>1?"the season":"a slow season");if(sup164(city,drug)<.98)w.push("the cartels' kilos");const S=cs164(city);if(S&&S.wave)w.push("the crime wave");if(S&&S.gent)w.push("new money");const T=tfOn164();if(T&&T.f!=="bone17"&&city==="Los Angeles")w.push("the task force");return w;}
+/* --- rent: our buildings in a district with a mood --- */
+{const _mb=monthlyBuildings;monthlyBuildings=function(){const r=_mb.apply(this,arguments);try{const V=G.v164;if(!V||!Array.isArray(r))return r;let rv=0,cs=0,n=0;
+	(G.own||[]).forEach(o=>{const M=V.md[o.dist];if(!M||o.rented)return;if(typeof v10Ready==="function"&&!v10Ready(o))return;if(typeof frozen42==="function"&&frozen42(o))return;
+		const S=SPECS.find(x=>x.id===o.spec),d=findPlace(o.dist);if(!S||!d)return;const m=specMonthly(S,d);const a=Math.round((m.rev||0)*(V164.md.rent[M.k]||0)),b=Math.round((m.cost||0)*(V164.md.cost[M.k]||0));if(a||b){rv+=a;cs+=b;n++;}});
+	V.rent={d:Math.floor(G.t),rv,cs,n};if(rv||cs){G.cash+=rv-cs;r[0]+=rv;r[1]+=cs;if(G.v36&&G.v36.cur&&G.v36.cur.inc)G.v36.cur.inc.bld=(G.v36.cur.inc.bld||0)+rv;}}catch(e){console.warn("v164",e);}return r;};}
+/* --- recruits: The Well's fee follows the city's mood --- */
+{const _cd=cand133;cand133=function(W,e){const had=!!(W&&W.cd&&e&&e.x&&W.cd.get(e.x.n));const c=_cd.apply(this,arguments);
+	try{if(!had&&c&&!c.md164&&G.v164){const S=cs164(e.x.city);if(S){let f=0,k=null,top=0;for(const q in S){if(!S[q])continue;f+=V164.md.fee[q]*sh164(S[q]);if(S[q]>top){top=S[q];k=q;}}
+		if(k&&f&&c.fee>0){c.fee=Math.max(0,Math.round(c.fee*(1+f)));c.md164=k;c.how=(c.how||"")+" · "+MD164[k].ic+" "+MD164[k].n.toLowerCase()+" in "+e.x.city;}}}}catch(e2){}return c;};}
+/* --- 4. the front page --- */
+function fpMake164(day){const V=v164Fix(),last=V.fp[0],from=last?last.d+1:day-31,C=[],put=(s,ic,head,sub,line)=>C.push({s,ic,head,sub,line:line||head});
+	V.log.forEach(x=>{if(x.d>=from&&x.d<=day&&x.s)put(x.s,x.ic,x.head,x.sub,x.line);});
+	let seat=0;(G.papers||[]).forEach(p=>{if(p.d<from||p.d>day)return;const sw=/^[A-Z .'-]+ OUT: /.test(p.head||"");if(sw&&seat++)return;put(sw?45:70,"📰",p.head,p.sub,p.sub||p.head);});
+	((G.v163&&G.v163.log)||[]).forEach(x=>{if(x.d<from||x.d>day)return;const m=/^(\S+)\s+([^:]+):\s*(.*)$/.exec(x.x||"");if(m)put(/keeps the government/.test(m[3])?30:60,m[1],(m[2]+": "+m[3].split(" — ")[0]).replace(/\.$/,"").toUpperCase(),m[3],m[2]+": "+m[3]);});
+	try{const h=G.px14&&G.px14.h,mv=[];PX_DRUGS.slice(0,5).forEach(k=>{const a=pxIdx("Los Angeles",k,day),H=h&&h[k],b=H&&H.length>30?H[H.length-31]:pxIdx("Los Angeles",k,day-30);if(b>0&&Math.abs(a/b-1)>=V164.fp.move)mv.push([k,a/b-1]);});
+		mv.sort((x,y)=>Math.abs(y[1])-Math.abs(x[1])).slice(0,2).forEach(([k,ch])=>{const P=PRODUCTS.find(p=>p.id===k),n=P?P.n:k,pc=Math.round(Math.abs(ch)*100),w=why164("Los Angeles",k);put(50,ch>0?"📈":"📉",`${n.toUpperCase()} ${ch>0?"UP":"DOWN"} ${pc} % ON THE STREET`,w.length?"The corners blame "+w.join(", ")+".":"Nobody on the corners can say why.",`${n} ${ch>0?"up":"down"} ${pc} % on the street`);});}catch(e){}
+	((G.ai16&&G.ai16.news)||[]).forEach(x=>{if(x.d>=from&&x.d<=day&&x.k==="street")put(40,x.ic||"🗣️",null,null,x.txt);});
+	C.sort((a,b)=>b.s-a.s);const lead=C.find(x=>x.head),seen=new Set(),items=[];if(lead)seen.add(lead.line);
+	C.forEach(x=>{if(x===lead||seen.has(x.line)||items.length>=V164.fp.items)return;seen.add(x.line);items.push({ic:x.ic,t:x.line});});
+	const D=dateOf(day-1),ed={d:day,ym:MN163[D.m]+" "+D.y,head:lead?lead.head:"A QUIET MONTH ON THE STREETS",sub:lead?lead.sub||"":"Nothing the desk could print above the fold. The corners kept their own counsel.",ic:lead?lead.ic:"🗞️",items};
+	V.fp.unshift(ed);if(V.fp.length>V164.fp.keep)V.fp.length=V164.fp.keep;return ed;}
+/* --- the month: task force, moods, the front page --- */
+function tick164(day){if(MAPWIN||!G)return;mdDay164();tfDay164();if(dateOf(day).d!==1)return;const V=v164Fix();
+	const T=tfMonth164(day),M=mdMonth164(day),mine=new Set(ourDists164()),lg164=o=>{o.d=day;return logA164(o);};
+	if(T.end){const e=T.end,us=e.f==="bone17";lg164({ic:"🚔",s:us?90:80,head:us?"FEDS PACK UP THE BONE 17 TASK FORCE":`TASK FORCE ON THE ${nm164(e.f).toUpperCase()} WINDS DOWN`,sub:us?"After "+e.n+" months the agents go home. Nobody in the office will say what they found.":"After "+e.n+" months the agents go home. The corners they emptied will not stay empty.",line:"The task force on "+nm164(e.f)+" goes home"});
+		alert({ic:"🚔",imp:0,cat:us?"law":"street",title:"The task force on "+nm164(e.f)+" goes home",lines:[us?"The heat it brought stays where it is and cools on its own; pickups are back to normal.":"Their power in Los Angeles is back to full; street prices settle."]});}
+	if(T.start){const s=T.start,us=s.f==="bone17";lg164({ic:"🚔",s:100,head:us?"FEDERAL TASK FORCE TARGETS BONE 17":`FEDERAL TASK FORCE TARGETS THE ${nm164(s.f).toUpperCase()}`,sub:us?"Agents from three agencies move into the districts where the crew does business. "+s.n+" months, the memo says.":`Agents from three agencies move on the ${nm164(s.f)}. ${s.n} months, the memo says.`,line:"A federal task force on "+nm164(s.f)});
+		alert(us?{ic:"🚔",imp:1,cat:"law",title:"A federal task force is after Bone 17",lines:[`For ${s.n} months, until ${fmtDate(s.u)}: heat climbs ${V164.tf.heat} a day in every district where we own a building, and every pickup is ${V164.tf.risk} points riskier.`,"Why us: we hold the hottest streets in Los Angeles"+(s.next?` (ahead of the ${nm164(s.next)})`:"")+".","What helps: keep the heat down — pay the police, sit still, let a district cool."]}
+			:{ic:"🚔",imp:0,cat:"street",title:"A task force hunts the "+nm164(s.f),lines:[`For ${s.n} months, until ${fmtDate(s.u)}: their power in Los Angeles is cut by ${Math.round(V164.tf.cut*100)} % — a good time to take their corners.`,`Street prices in Los Angeles rise ${Math.round(V164.tf.px*100)} % while their supply is cut.`]});}
+	const big=[];M.start.forEach(x=>{const K=MD164[x.k],la=x.city==="Los Angeles",ours=mine.has(x.id);
+		lg164({ic:K.ic,s:ours?66:la?(x.k==="wave"?62:35):(x.k==="wave"?25:0),head:la||ours?`${K.n.toUpperCase()} IN ${String(x.r.n).toUpperCase()}`:null,sub:la||ours?`${x.r.n}: ${K.t}.`:null,line:`${K.n} in ${x.r.n}${x.city&&x.city!==x.r.n&&!la?" ("+x.city+")":""}`,id:x.id,k:x.k});
+		if(la||ours)big.push(x);});
+	if(big.length)alert({ic:"🏙️",imp:0,cat:"street",title:"The mood changes in "+(big.length>1?big.length+" districts":big[0].r.n),lines:big.slice(0,5).map(x=>`${MD164[x.k].ic} ${x.r.n}: ${MD164[x.k].n.toLowerCase()} for ${x.n} months — ${fx164(x.k)}`)});
+	const ed=fpMake164(day);log("street","🗞️ The front page for "+ed.ym+": "+ed.head);}
+function fx164(k){const C=V164.md,p=v=>(v>0?"+":"")+Math.round(v*100)+" %";return [`heat ${C.heat[k]>0?"climbs":"cools"}`,`rent ${p(C.rent[k])}`,`recruits ${p(C.fee[k])} fee`,`street prices ${p(C.px[k])}`].join(", ");}
+{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);try{tick164(day);}catch(e){console.warn("v164",e);}return r;};}
+/* --- 5. screens --- */
+const HOW164="The street moves by itself. 🔥 A crime wave, 🏗️ gentrification or ⛪ the church takes a district for 3–8 months: a crime wave adds heat every day, cuts the rent of our buildings there 10 % and makes recruits in that city up to 20 % cheaper; gentrification cools heat, lifts rent 12 % (upkeep 10 %) and recruits cost more; the church cools heat, rent −5 %, recruits +15 %. A federal task force picks the organisation with the hottest streets in Los Angeles and stays 3–6 months: on a rival it cuts their power 20 % and lifts street prices 4 %; on Bone 17 it adds heat where we own buildings and makes pickups riskier. Street prices also follow the season of each drug and the kilos the cartels moved into a city. On the 1st the paper prints the month. [PROPOSED numbers]";
+function line164(id){const V=G.v164;if(!V)return "";const M=V.md[id],T=tfOn164(),h=[];
+	if(M){const K=MD164[M.k];h.push(`<div class="kv"><span>${K.ic} Mood</span><div><b>${K.n}</b> · ${left164(M.u)} month${left164(M.u)>1?"s":""} left ${ii(K.n+": "+K.t+". "+fx164(M.k)+".")}</div></div>`);}
+	if(T){const d=findPlace(id),here=T.f==="bone17"?(G.own||[]).some(o=>o.dist===id):((d&&d.pw)||[]).some(x=>x[0]===T.f);if(here)h.push(`<div class="kv"><span>🚔 Task force</span><div>on <b>${esc(nm164(T.f))}</b> · until ${fmtDate(T.u)}</div></div>`);}
+	return h.join("");}
+function pnl164(){if(!G||!G.v164||!G.ui)return;const l=G.ui.level,id=l==="city"&&G.ui.dsub==="info"?G.ui.sel:l==="sd"?G.ui.sdDistrict:null;if(!id)return;const db=document.querySelector("#dpanel .db");if(!db||db.querySelector(".md164"))return;
+	const h=line164(id);if(!h)return;const el=document.createElement("div");el.className="md164";el.innerHTML=h;db.insertBefore(el,db.firstChild);}
+{const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{pnl164();}catch(e){}return r;};}
+function paper164(x,on){const mast=(typeof MASTHEAD!=="undefined"&&MASTHEAD["Los Angeles"])||"LOS ANGELES DAILY CHRONICLE";
+	return `<div class="fpp164${on?" on":""}" data-fpd164="${x.d}"><div class="mast">${esc(mast)}</div><div class="dl"><span>${fmtDate(x.d)}</span><span>THE MONTH OF ${esc(x.ym.toUpperCase())}</span><span>TEN CENTS</span></div><div class="hl">${esc(x.ic||"")} ${esc(x.head)}</div><div class="sb">${esc(x.sub||"")}</div>${x.items.length?`<ul class="fpl164">${x.items.map(i=>`<li>${esc(i.ic||"▪")} ${esc(i.t)}</li>`).join("")}</ul>`:""}</div>`;}
+function fpBox164(){const V=v164Fix(),x=V.fp[0];
+	return `<div class="card fpb164w"><b>🗞️ The month on the street</b> ${ii(HOW164)}${x?`<span class="fpm164">${esc(x.ym)}</span><span class="fph164">${esc(x.ic||"")} ${esc(x.head)}</span><button class="btn gold" data-fpo164="1">📰 READ THE FRONT PAGE</button>`:`<span class="fpm164">The first front page comes out on the 1st of next month.</span>`}</div>`;}
+function fpPop164(d){const V=v164Fix(),L=V.fp;if(!L.length)return;const sel=L.find(x=>x.d===d)||L[0];
+	const body=`<div class="fp164">${L.length>1?`<div class="fpe164">${L.map(x=>`<button class="fpb164${x===sel?" on":""}" data-fp164="${x.d}">${esc(x.ym)}</button>`).join("")}</div>`:""}${L.map(x=>paper164(x,x===sel)).join("")}</div>`;
+	const m=pop62("fp164",{ic:"🗞️",kick:"THE MONTH ON THE STREET",title:"The front page "+ii(HOW164),body,w:980,foot:"<span></span>"+btn62("Close","","cl164")});const c=m.querySelector("#cl164");if(c)c.onclick=()=>m.classList.remove("on");}
+{const P=typeof ORIG26!=="undefined"&&ORIG26.pages.dossier?ORIG26.pages:PAGES,_pd=P.dossier;P.dossier=function(s){const h=_pd.apply(this,arguments);try{if(s==="Front Pages"&&h.indexOf('class="card fpb164w"')<0){const box=fpBox164();let i=h.indexOf('class="card sb20"');
+		if(i>=0){const j=h.indexOf('<span class="small">',i),k=j>=0?h.indexOf("</div>",j):-1;if(k>=0)return h.slice(0,k+6)+box+h.slice(k+6);}
+		i=h.indexOf('<div class="tg26">');if(i>=0){const k=h.indexOf("</div>",i);return h.slice(0,k+6)+box+h.slice(k+6);}return h+box;}}catch(e){console.warn("v164",e);}return h;};}
+document.addEventListener("click",e=>{const o=e.target.closest&&e.target.closest("[data-fpo164]");if(o){fpPop164();return;}const b=e.target.closest&&e.target.closest("[data-fp164]");if(!b)return;const box=b.closest(".fp164");if(!box)return;
+	box.querySelectorAll(".fpb164").forEach(x=>x.classList.toggle("on",x===b));box.querySelectorAll(".fpp164").forEach(x=>x.classList.toggle("on",x.dataset.fpd164===b.dataset.fp164));});
+/* ===================== end v164 ===================== */
 
 
 
@@ -45112,6 +45255,21 @@ p.ey139.pt141{margin:6px 0 10px}
 .sh159 .buy:not(.g):not(.ok159),.hd159 .buy{background:linear-gradient(#4a3524,#2c1f15);border-color:#8a6a3e;color:#f0dfb8}
 .sh159 .buy:not(.g):not(.ok159):hover,.hd159 .buy:hover{background:linear-gradient(#5a412c,#36261a)}
 /* end v163 css */
+/* v164: the street breathes */
+.fpb164w{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:8px 14px}.fpm164{color:#c9a24a}.fph164{flex:1;font:20px Georgia,serif;color:#f0dfb8;letter-spacing:.5px}
+.fpe164{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.fpp164{background:#efe3c4;border:1px solid #b9a77a;padding:14px 22px 16px;font-family:Georgia,serif;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+#modal .fpp164 :is(div,span,li,b){color:#1b140d!important;font-family:Georgia,serif}
+.fpp164 .mast{text-align:center;font-weight:700;letter-spacing:3px;font-size:40px}.fpp164 .dl{display:flex;justify-content:space-between;border-top:2px solid #1b140d;border-bottom:1px solid #1b140d;padding:3px 0;font-size:13px}
+.fpp164 .hl{font-weight:700;line-height:1.05;margin-top:10px;font-size:42px}.fpp164 .sb{font-style:italic;font-size:19px;margin:6px 0}
+.fpb164{background:linear-gradient(#4a3524,#2c1f15);border:1px solid #8a6a3e;color:#f0dfb8;border-radius:4px;padding:4px 10px;font-size:14px;cursor:pointer}
+.fpb164.on{background:linear-gradient(#b08d4a,#7a5f2c);color:#1b140d;border-color:#e0c27a}
+.fpp164{display:none}.fpp164.on{display:block}
+.fpl164{margin:10px 0 0;padding:8px 0 0 22px;border-top:1px solid #1b140d;columns:2;column-gap:28px;font:16px Georgia,serif}
+.fpl164 li{color:#1b140d!important;margin:0 0 6px;break-inside:avoid}
+.md164{margin:0 0 8px;padding:6px 10px;border:1px solid #5a4632;border-radius:4px;background:rgba(201,162,74,.08);font-size:14px}
+.md164 .kv{margin:2px 0}
+/* end v164 css */
 
 
 
