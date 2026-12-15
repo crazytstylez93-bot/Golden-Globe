@@ -41050,6 +41050,122 @@ function fpPop164(d){const V=v164Fix(),L=V.fp;if(!L.length)return;const sel=L.fi
 document.addEventListener("click",e=>{const o=e.target.closest&&e.target.closest("[data-fpo164]");if(o){fpPop164();return;}const b=e.target.closest&&e.target.closest("[data-fp164]");if(!b)return;const box=b.closest(".fp164");if(!box)return;
 	box.querySelectorAll(".fpb164").forEach(x=>x.classList.toggle("on",x===b));box.querySelectorAll(".fpp164").forEach(x=>x.classList.toggle("on",x.dataset.fpd164===b.dataset.fp164));});
 /* ===================== end v164 ===================== */
+/* ===================== v165 — people live on and remember (Session 95) =====================
+   The last of the five sessions of docs/WORLD_PLAN.md. v125 already marries and baptises the parish families, brings newcomers
+   and sends strangers away; v161 retires officials. v165 adds what was missing, on the 1st of the month only:
+   1. Our men grow old (age44 wrapper: a hired man is older by the years since he was hired) and ask to retire from 60
+      (retAsk165): the choice stands in his file — 🕊️ LET HIM GO (he leaves the crew and his seats, and remembers it kindly) or
+      🙏 ONE MORE YEAR (he stays, loyalty −5, and remembers that; he asks again a year later). Nothing decides it for you.
+   2. Old age (old165): a seated official of 72 or more may grow frail — an alert first, always — and dies two to four months
+      later; his seat changes hands through v161 (ev161 "died of old age"). A stranger of 75 or more in our cities may die of old
+      age (v125's mv, "dead": the ties stay). Our own men never die of old age: they retire.
+   3. Our men marry and have children (fam165): a single man of ours, 24–50, may marry a single stranger of his city (stored in
+      v125's par.wed, so the tie shows from both sides); a married man may have a child — family background only, a name in his file.
+   4. Memory (mem165): favours and slights a person remembers — we gave him work, we let him retire, we granted his ask (favours);
+      we threw him out, his wages went unpaid, we cut him from the payroll, we kept him from retiring, we refused his ask (slights).
+   5. The month's turn (turn165): one person a month whose memory weighs — a tip (heat −6 where it is hottest), an ask (money for
+      a family matter: GRANT through the deal sheet, or REFUSE), or a betrayal (heat +8, and federal heat if he sat in an office).
+   6. Screens: a box in the person's file (lay49 wrapper: what he remembers, his family, his retirement, his ask) and alerts.
+   State G.v165 (v165Fix: mem, rt, fr, kids, ask, gone, log, seq). Numbers V165 [PROPOSED]. ===== */
+const V165={ret:{age:60,p:.03,cap:.35,again:365,max:1,loy:5},old:{off:72,pOff:.01,capOff:.12,due:[60,120],maxOff:3,str:75,pStr:.008,capStr:.15,maxStr:3},
+	fam:{wed:[24,50],pWed:.02,gap:8,pKid:.04,kidAfter:300,kidMax:3,kidAge:[22,48]},
+	mem:{hire:1,go:2,grant:2,out:2,unpaid:2,cut:1,keep:1,refuse:1},turn:{tip:.35,ask:.25,bad:.25,tipNet:2,askNet:1,badNet:-2,tipHeat:6,badHeat:8,fed:2,amt:[2000,12000]}};
+function v165Fix(){if(!G.v165)G.v165={mem:{},rt:{},fr:{},kids:{},ask:{},gone:{},log:[],seq:0};const V=G.v165;["mem","rt","fr","kids","ask","gone"].forEach(k=>V[k]=V[k]||{});V.log=V.log||[];V.seq=V.seq||0;return V;}
+function log165(t){const V=v165Fix();V.log.push({d:Math.floor(G.t),t});if(V.log.length>60)V.log.splice(0,V.log.length-60);}
+function mk165(day){const D=dateOf(day);return D.y*12+D.m;}
+function ym165(d){const D=dateOf(d);return MN163[D.m].slice(0,3)+" "+D.y;}
+function he165(n){return gender53(n)==="f"?"she":"he";}
+function his165(n){return gender53(n)==="f"?"her":"his";}
+/* --- 1. our men grow old --- */
+{const _a=age44;age44=function(n){const a=_a.apply(this,arguments);try{const R=G&&(G.recruits||{})[n];if(R&&R.day!=null&&typeof a==="number"&&!(typeof fp44==="function"&&fp44(n)))return a+Math.max(0,Math.floor((G.t-R.day)/365.25));}catch(e){}return a;};}
+function ours165(){return (G.crew||[]).filter(n=>n!=="Luis Virelli"&&(G.recruits||{})[n]&&crewStatus(n)!=="dead");}
+function retAsk165(day){const V=v165Fix(),mk=mk165(day);let n0=0;
+	ours165().forEach(n=>{if(n0>=V165.ret.max||V.rt[n]&&(V.rt[n].st==="ask"||day-V.rt[n].d<V165.ret.again))return;const a=age44(n);if(a<V165.ret.age)return;
+		const p=Math.min(V165.ret.cap,V165.ret.p*(a-V165.ret.age+1));if(frac(G.seed,"ret165",n,mk)>=p)return;V.rt[n]={st:"ask",d:day,a};n0++;
+		alert({ic:"🪑",imp:1,cat:"crew",title:short22(n)+" asks to retire",lines:[`${n}, ${a}, wants to step away from the business. Open ${his165(n)} file to answer: let ${gender53(n)==="f"?"her":"him"} go, or ask for one more year.`,"Nothing happens until you answer."]});log165("🪑 "+n+" asked to retire ("+a+")");});}
+function retire165(n,go){const V=v165Fix(),R=V.rt[n];if(!R||R.st!=="ask")return false;const day=Math.floor(G.t);
+	if(go){try{unseat46(n);}catch(e){}try{pull129(n);}catch(e){}v9Leave(n,"retired");R.st="gone";R.out=day;V.gone[n]={k:"retired",d:day};mem165(n,"f",V165.mem.go,"let go to retire");log165("🕊️ "+n+" retired");toast(short22(n)+" retired. "+he165(n).replace(/^./,c=>c.toUpperCase())+" will not forget it.");}
+	else{R.st="kept";R.d=day;try{addTrust32(n,-V165.ret.loy);}catch(e){}mem165(n,"s",V165.mem.keep,"kept on one more year");log165("🙏 "+n+" stays one more year");toast(short22(n)+" stays one more year.");}
+	try{renderAll();}catch(e){}return true;}
+/* --- 2. old age --- */
+function old165(day){const V=v165Fix(),mk=mk165(day),out={fr:[],dead:[],str:[]};
+	Object.keys(V.fr).forEach(id=>{const F=V.fr[id];if(F.st!=="frail"||F.due>day)return;const b=W2.bribes.find(x=>x.id===id);if(!b||b.n!==F.n){F.st="moved";return;}
+		let s=null;try{s=ev161(b,"died of old age",day);}catch(e){console.warn("v165",e);}F.st="dead";F.end=day;if(s){out.dead.push([F.n,b]);log165("🕯️ "+F.n+" died of old age; "+s.nn+" takes the seat");}});
+	let nf=0;const k0=Math.floor(frac(G.seed,"old165s",mk)*W2.bribes.length),L=W2.bribes.slice(k0).concat(W2.bribes.slice(0,k0));
+	for(const b of L){if(nf>=V165.old.maxOff)break;if(V.fr[b.id]&&V.fr[b.id].n===b.n)continue;let a=0;try{a=age44(b.n);}catch(e){}if(a<V165.old.off)continue;
+		const p=Math.min(V165.old.capOff,V165.old.pOff*(a-V165.old.off+1));if(frac(G.seed,"fr165",b.id,b.n,mk)>=p)continue;
+		const due=day+V165.old.due[0]+Math.floor(frac(G.seed,"frd165",b.id,mk)*(V165.old.due[1]-V165.old.due[0]+1));V.fr[b.id]={n:b.n,a,d:day,due,st:"frail"};nf++;out.fr.push(b);
+		const touch=onPay(b.id)||(G.met||{})[b.n]||(G.bintro||{})[b.id];
+		alert({ic:"🕯️",imp:onPay(b.id)?1:0,cat:"law",title:`${short22(b.n)} is failing`,lines:[`${b.n}, ${a}, ${String(b.t).toLowerCase()} (${b.place}), is in hospital. The doctors give ${his165(b.n)} until ${ym165(due)}.`,onPay(b.id)?"On our payroll: the seat will change hands. Who sits there next is not ours unless our own man is a rank below.":touch?"We know this official; the seat will change hands.":"The seat will change hands."]});}
+	const R=reg118();if(R){const cities=new Set(["Los Angeles"].concat(typeof ourCities125==="function"?ourCities125():[])),y=Math.floor(day/365.25),V125m=v125Fix().mv,met=v118Fix().met;let ns=0;
+		for(const x of R.rows){if(ns>=V165.old.maxStr)break;if(!cities.has(x.city)||R.ix.get(x.n)!==x||x.out||x.minor||V125m[x.n]||met[x.n]!=null||(G.crew||[]).includes(x.n)||(G.recruits||{})[x.n])continue;
+			if(!["wf","loc","stay","wk","nc"].includes(x.src))continue;const a=(x.age||40)+y;if(a<V165.old.str)continue;
+			if(frac(G.seed,"str165",x.n,mk)>=Math.min(V165.old.capStr,V165.old.pStr*(a-V165.old.str+1)))continue;V125m[x.n]={k:"dead",d:day,until:0,c:x.city,why:"old age"};ns++;out.str.push(x);}
+		if(out.str.length){out.str.forEach(x=>{try{v91Fix().hl.push({d:day,c:x.city,t:"🕯️ "+x.city+": "+x.n+" died of old age, "+((x.age||40)+y)+"."});}catch(e){}});log165("🕯️ "+out.str.map(x=>x.n).join(", ")+" died of old age");}}
+	return out;}
+/* --- 3. our men marry and have children --- */
+const KIDF165=["Sofia","Isabella","Lucia","Gianna","Valentina","Camila","Elena","Mia","Daniela","Rosa","Ana","Chiara"],KIDM165=["Mateo","Luca","Gabriel","Nico","Daniel","Marco","Diego","Leo","Santiago","Adrian","Tomas","Rafael"];
+function sur165(n){return String(n).replace(/[“"][^”"]*[”"]\s*/g,"").trim().split(/\s+/).slice(-1)[0];}
+function wedOf165(n){const W=((G.v125||{}).par||{}).wed||{};if(W[n])return W[n];for(const a in W)if(W[a].to===n)return {to:a,d:W[a].d};return null;}
+function fam165(day){const V=v165Fix(),mk=mk165(day),R=reg118(),P=v125Fix().par,y=Math.floor(day/365.25),out={wed:[],kid:[]};if(!R)return out;
+	const taken=new Set();Object.keys(P.wed).forEach(a=>{taken.add(a);taken.add(P.wed[a].to);});const met=v118Fix().met;
+	ours165().forEach(n=>{if(out.wed.length)return;if(taken.has(n)||(typeof fp44==="function"&&fp44(n)))return;const a=age44(n);if(a<V165.fam.wed[0]||a>V165.fam.wed[1])return;
+		if(frac(G.seed,"wed165",n,mk)>=V165.fam.pWed)return;const me=R.ix.get(n),city=(me&&me.city)||"Los Angeles",g=gender53(n);
+		const C=R.rows.filter(x=>x.city===city&&R.ix.get(x.n)===x&&!x.out&&!x.minor&&["wf","loc","stay","wk"].includes(x.src)&&x.g&&x.g!==g&&!taken.has(x.n)&&met[x.n]==null&&!(G.crew||[]).includes(x.n)&&Math.abs((x.age||30)+y-a)<=V165.fam.gap);
+		if(!C.length)return;const x=C[Math.floor(frac(G.seed,"wedw165",n,mk)*C.length)];P.wed[n]={to:x.n,d:day};taken.add(n);taken.add(x.n);out.wed.push([n,x.n]);
+		alert({ic:"💍",imp:0,cat:"crew",title:short22(n)+" married "+short22(x.n),lines:[`${n} married ${x.n} (${x.tag?TBY118[x.tag]?TBY118[x.tag].n.toLowerCase():x.tag:"of "+city}) at the parish. Bone 17 sent flowers.`]});log165("💍 "+n+" married "+x.n);});
+	ours165().forEach(n=>{if(out.kid.length)return;const W=wedOf165(n);if(!W||day-W.d<V165.fam.kidAfter)return;const K=V.kids[n]||[];if(K.length>=V165.fam.kidMax)return;const a=age44(n);if(a<V165.fam.kidAge[0]||a>V165.fam.kidAge[1])return;
+		if(K.length&&day-K[K.length-1].d<V165.fam.kidAfter)return;if(frac(G.seed,"kid165",n,mk)>=V165.fam.pKid)return;const g=frac(G.seed,"kidg165",n,mk)<.5?"m":"f",L=g==="m"?KIDM165:KIDF165;
+		const i0=Math.floor(frac(G.seed,"kidn165",n,mk)*L.length),sn=sur165(n);let f=null;for(let i=0;i<L.length&&!f;i++){const c=L[(i0+i)%L.length];if(!K.some(k=>k.f===c)&&!R.ix.has(c+" "+sn))f=c;}if(!f)return;K.push({g,f,d:day,mo:W.to});V.kids[n]=K;out.kid.push([n,f,g]);
+		alert({ic:"👶",imp:0,cat:"crew",title:`${short22(n)} has a ${g==="m"?"son":"daughter"}`,lines:[`${f} ${sur165(n)}, born ${fmtDate(day)} to ${n} and ${W.to}. Family only: a child never comes near the business.`]});log165("👶 "+f+" "+sur165(n)+" born to "+n);});
+	return out;}
+/* --- 4. memory --- */
+function mem165(n,k,amt,t){if(!n||!G)return;const V=v165Fix(),M=V.mem[n]=V.mem[n]||{f:0,s:0,ev:[]};M[k]=(M[k]||0)+amt;M.ev.push({d:Math.floor(G.t),k,t});if(M.ev.length>5)M.ev.splice(0,M.ev.length-5);}
+function net165(n){const M=(G.v165&&G.v165.mem[n]);return M?(M.f||0)-(M.s||0):0;}
+{const _h=hire99;hire99=function(c,o){const r=_h.apply(this,arguments);try{if(r!==false&&c&&(G.crew||[]).includes(c.n))mem165(c.n,"f",V165.mem.hire,"given work by us");}catch(e){}return r;};}
+{const _l=v9Leave;v9Leave=function(n,why){const r=_l.apply(this,arguments);try{const w=String(why||"");if(/thrown out|banished|judged/.test(w))mem165(n,"s",V165.mem.out,"thrown out by us");else if(/wages unpaid/.test(w))mem165(n,"s",V165.mem.unpaid,"wages left unpaid");}catch(e){}return r;};}
+{const _d=dropPay;dropPay=function(id){const b=(W2.bribes||[]).find(x=>x.id===id),was=onPay(id);const r=_d.apply(this,arguments);try{if(b&&was)mem165(b.n,"s",V165.mem.cut,"cut from our payroll");}catch(e){}return r;};}
+/* --- 5. the month's turn: a tip, an ask or a betrayal --- */
+function alive165(n){if(!n)return false;const s=(G.crewState||{})[n];if(s&&s.st==="dead")return false;const m=G.v125&&G.v125.mv[n];if(m&&m.k==="dead")return false;if(G.v46&&G.v46.dead&&(Array.isArray(G.v46.dead)?G.v46.dead.includes(n):G.v46.dead[n]))return false;return true;}
+function hotD165(){const mine=typeof ourDists164==="function"?ourDists164():[],L=(mine.length?mine:DISTRICTS.map(d=>d.id)).filter(id=>G.heat&&G.heat[id]!=null);return L.sort((a,b)=>G.heat[b]-G.heat[a])[0]||null;}
+function why165(n){const M=G.v165.mem[n];return M&&M.ev.length?M.ev.slice(-2).map(e=>e.t+" ("+ym165(e.d)+")").join("; "):"";}
+function turn165(day){const V=v165Fix(),mk=mk165(day),T=V165.turn,L=Object.keys(V.mem).filter(alive165).sort();if(!L.length)return null;
+	const pick=(arr,salt)=>arr.length?arr[Math.floor(frac(G.seed,salt,mk)*arr.length)]:null,u=frac(G.seed,"turn165",mk);
+	const tips=L.filter(n=>net165(n)>=T.tipNet),bads=L.filter(n=>net165(n)<=T.badNet),asks=L.filter(n=>net165(n)>=T.askNet&&!(V.ask[n]&&V.ask[n].st==="open"));
+	const dn=id=>{const d=findPlace(id);return d?d.n:id;};
+	if(u<T.bad&&bads.length){const n=pick(bads,"bad165"),id=hotD165(),M=V.mem[n],off=(W2.bribes||[]).some(b=>b.n===n)||(V34gone165(n));if(id)G.heat[id]=clamp(G.heat[id]+T.badHeat,0,100);if(off)G.heatFed=(G.heatFed||0)+T.fed;M.s=Math.max(0,M.s-2);
+		alert({ic:"🐀",imp:1,cat:"law",title:short22(n)+" talked",lines:[`${n} has not forgotten: ${why165(n)}. ${he165(n).replace(/^./,c=>c.toUpperCase())} told the police what ${he165(n)} knows.`,`Heat +${T.badHeat} in ${id?dn(id):"the city"}${off?`, federal heat +${T.fed}`:""}.`]});log165("🐀 "+n+" talked");return {k:"bad",n};}
+	if(u<T.bad+T.tip&&tips.length){const n=pick(tips,"tip165"),id=hotD165(),M=V.mem[n];if(id)G.heat[id]=clamp(G.heat[id]-T.tipHeat,0,100);M.f=Math.max(0,M.f-1);
+		alert({ic:"🤫",imp:0,cat:"law",title:short22(n)+" tips you off",lines:[`${n} remembers: ${why165(n)}. The police were about to sit on ${id?dn(id):"our corners"}; we moved what we had in time.`,`Heat −${T.tipHeat} in ${id?dn(id):"the city"}.`]});log165("🤫 "+n+" tipped us off");return {k:"tip",n};}
+	if(u<T.bad+T.tip+T.ask&&asks.length){const n=pick(asks,"ask165"),amt=Math.round((T.amt[0]+frac(G.seed,"aska165",n,mk)*(T.amt[1]-T.amt[0]))/500)*500,what=["for "+his165(n)+" daughter's wedding","for "+his165(n)+" mother's hospital bills","to keep "+his165(n)+" brother's shop open","for a lawyer for "+his165(n)+" nephew","to bury "+his165(n)+" father"][Math.floor(frac(G.seed,"askw165",n,mk)*5)];
+		V.ask[n]={st:"open",d:day,amt,what};alert({ic:"🙏",imp:0,cat:"crew",title:short22(n)+" asks a favour",lines:[`${n} asks for ${money(amt)} ${what}. Open ${his165(n)} file to answer.`,"Granted, it is remembered as a favour; refused, as a slight."]});log165("🙏 "+n+" asked "+money(amt));return {k:"ask",n};}
+	return null;}
+function V34gone165(n){try{return ((G.v34||{}).gone||[]).some(g=>g.n===n);}catch(e){return false;}}
+function answer165(n,yes){const V=v165Fix(),A=V.ask[n];if(!A||A.st!=="open")return false;if(yes){if(clean()+G.dirty<A.amt){toast("Not enough money: "+money(A.amt)+" needed.");return false;}payAny(A.amt);book14("other",A.amt);A.st="granted";mem165(n,"f",V165.mem.grant,"helped with "+money(A.amt));}
+	else{A.st="refused";mem165(n,"s",V165.mem.refuse,"an ask refused");}A.end=Math.floor(G.t);log165((yes?"🤝 granted ":"✋ refused ")+n+"'s ask");toast(yes?"Paid. "+short22(n)+" will remember it.":short22(n)+" will remember this.");try{renderAll();}catch(e){}return true;}
+DEAL72.push(["#modal [data-ak165]",b=>{const n=b.dataset.ak165,A=G.v165&&G.v165.ask[n];if(!A||A.st!=="open")return null;
+	return {ic:"🙏",kick:"A FAVOUR",title:short22(n)+" — "+A.what,who:n,lines:[["The favour",A.amt]],pay:A.amt,tiles:[["Remembered","a favour (+"+V165.mem.grant+")"],["Refused","a slight (+"+V165.mem.refuse+")"],["Asked",ym165(A.d)]],ok:"GRANT IT"};}]);
+/* --- the month --- */
+function tick165(day){if(MAPWIN||!G||!W2||!W2.bribes)return;if(dateOf(day).d!==1)return;v165Fix();
+	try{retAsk165(day);}catch(e){console.warn("v165",e);}try{old165(day);}catch(e){console.warn("v165",e);}try{fam165(day);}catch(e){console.warn("v165",e);}try{turn165(day);}catch(e){console.warn("v165",e);}}
+{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);try{tick165(day);}catch(e){console.warn("v165",e);}return r;};}
+/* --- 6. the person's file --- */
+const HOW165="People remember. A favour — work given, a retirement granted, an ask paid — and a slight — thrown out, wages unpaid, cut from the payroll, kept from retiring, an ask refused. On the 1st one person whose memory weighs may act: two favours more than slights → a tip (heat −6 where it is hottest); one more → an ask for money; two slights more → a betrayal (heat +8, federal heat +2 for an official). Our men grow older every year from the day they joined; from 60 they may ask to retire. An official of 72 or more may grow frail — always an alert first — and die two to four months later. [PROPOSED numbers]";
+function box165(n){const V=G.v165;if(!V)return "";const M=V.mem[n],R=V.rt[n],A=V.ask[n],W=wedOf165(n),K=V.kids[n],F=Object.values(V.fr).find(x=>x.n===n&&x.st==="frail"),h=[];
+	if(R&&R.st==="ask")h.push(`<div class="rt165">🪑 <b>Asks to retire</b> (${R.a}, since ${ym165(R.d)}) <button class="btn gold" data-rt165="go|${esc(n)}">🕊️ LET ${gender53(n)==="f"?"HER":"HIM"} GO</button> <button class="btn ghost" data-rt165="keep|${esc(n)}">🙏 ONE MORE YEAR</button></div>`);
+	if(A&&A.st==="open")h.push(`<div class="rt165">🙏 <b>Asks ${money(A.amt)}</b> ${esc(A.what)} <button class="btn gold" data-ak165="${esc(n)}">GRANT</button> <button class="btn ghost" data-an165="no|${esc(n)}">REFUSE</button></div>`);
+	if(F)h.push(`<div>🕯️ <b>Failing</b> — in hospital, the doctors give ${his165(n)} until ${ym165(F.due)}</div>`);
+	if(W||(K&&K.length))h.push(`<div>💍 ${W?"Married to <b>"+esc(W.to)+"</b> since "+ym165(W.d):""}${K&&K.length?(W?" · ":"")+"👶 "+K.map(k=>esc(k.f)+" ("+ym165(k.d)+")").join(", "):""}</div>`);
+	if(M&&(M.f||M.s||M.ev.length))h.push(`<div>🧠 Remembers: <b class="ok">${M.f||0} favour${M.f===1?"":"s"}</b> · <b class="bad">${M.s||0} slight${M.s===1?"":"s"}</b> — ${M.ev.slice(-3).reverse().map(e=>esc(e.t)+" ("+ym165(e.d)+")").join("; ")}</div>`);
+	if(V.gone[n])h.push(`<div>🕊️ Retired ${ym165(V.gone[n].d)}</div>`);
+	return h.length?`<div class="mm165"><h4>🧠 Lives on ${ii(HOW165)}</h4>${h.join("")}</div>`:"";}
+/* the box heads both tabs of the file's FAMILY · RELATIONS frame (famTab49 / relTab49 wrappers), so a tab switch keeps it */
+{const _f=famTab49;famTab49=function(n){const r=_f.apply(this,arguments);try{if(!MAPWIN)return box165(n)+r;}catch(e){console.warn("v165",e);}return r;};
+ const _r=relTab49;relTab49=function(n){const r=_r.apply(this,arguments);try{if(!MAPWIN)return box165(n)+r;}catch(e){console.warn("v165",e);}return r;};}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-rt165],[data-ak165],[data-an165]");if(!t||MAPWIN)return;let n="",ok=false;
+	if(t.dataset.rt165){const [k,x]=t.dataset.rt165.split("|");n=x;ok=retire165(x,k==="go");}else if(t.dataset.ak165){n=t.dataset.ak165;ok=answer165(n,true);}else if(t.dataset.an165){n=t.dataset.an165.split("|")[1];ok=answer165(n,false);}
+	if(ok){const b=t.closest(".mm165");if(b){const h=box165(n);if(h)b.outerHTML=h;else b.remove();}}});
+/* ===================== end v165 ===================== */
 
 
 
@@ -45270,6 +45386,11 @@ p.ey139.pt141{margin:6px 0 10px}
 .md164{margin:0 0 8px;padding:6px 10px;border:1px solid #5a4632;border-radius:4px;background:rgba(201,162,74,.08);font-size:14px}
 .md164 .kv{margin:2px 0}
 /* end v164 css */
+/* v165: people live on and remember */
+.mm165{flex:none;margin:0 0 6px;padding:8px 12px;border:1px solid #5a4632;border-radius:4px;background:rgba(201,162,74,.08);font-size:15px;line-height:1.6;color:#e9d3a1}
+.mm165 h4{margin:0 0 4px}.mm165 .ok{color:#a9c97e}.mm165 .bad{color:#e88a78}
+.rt165{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0}
+/* end v165 css */
 
 
 
