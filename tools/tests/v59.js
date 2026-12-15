@@ -41,7 +41,7 @@ r=await p.evaluate(()=>{manage("logistics","Map");const v=$("#v-logistics"),w=v.
 ok(r.v60&&r.mw>2000&&r.float,`Logistics map full width (${r.mw} px), the panel floats on it`);
 /* ---- v61: Missions + Dossier ---- */
 r=await p.evaluate(()=>({subs:SUBS.missions.join("|"),dos:$('#tabs button[data-tab="dossier"]')?getComputedStyle($('#tabs button[data-tab="dossier"]')).display:"none",codex:SUBS.codex[0],c2:SUBS.codex[1]}));
-/* v79: eight sub-tabs; the Circle is its own tab */ok(r.subs==="The Path|Jobs|Quests|Expansion|Records"/* v103: five groups */&&r.dos==="none"&&r.codex==="Start here"&&r.c2==="Encyclopedia","Missions in five groups; Dossier off the rail; Codex › Start here · Encyclopedia");
+/* v79: eight sub-tabs; the Circle is its own tab */ok(r.subs==="Start here|The Path|Jobs|Quests|Expansion|Records"/* v103: five groups; v159: Start here first */&&r.dos==="none"&&r.codex==="Start here"&&r.c2==="Encyclopedia","Missions in five groups; Dossier off the rail; Codex › Start here · Encyclopedia");
 for(const [t,s,want] of [["dossier","Hall of Fame","missions"],["dossier","Journal","codex"],["dossier","Press Room","codex"],["missions","Goals · Labs","missions"],["missions","Board","missions"],["missions","Conquest · Europe","missions"]]){
 	r=await p.evaluate(([t,s])=>{manage(t,s);const v=$("#v-"+G.ui.tab);return {tab:G.ui.tab,h:v.innerHTML.length,sel:!!v.querySelector(".sel61 select")};},[t,s]);ok(r.tab===want&&r.h>800,`manage(${t}, ${s}) → ${r.tab}${r.sel?" (drop-down)":""}`);}
 console.log(errs.length?"FAIL errors "+errs.slice(0,5).join(" | "):"no errors");await b.close();})();

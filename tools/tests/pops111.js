@@ -70,7 +70,7 @@ async function boot(H){const b=await chromium.launch();const ctx=await b.newCont
 	await p.goto('file:///'+path.resolve(__dirname,'../../GOLDEN_GLOBE.html'));await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(900);
 	for(let i=0;i<4;i++){const c=await p.$('#modal .ch');if(c)await c.click().catch(()=>{});await p.waitForTimeout(250);}
 	await p.evaluate(()=>{pause();save=function(){};storyShow=function(){};const m=$("#modal");m.classList.remove("on");m.innerHTML="";});return {b,p,errs};}
-module.exports={audit,rich,boot};
+module.exports={audit,rich,boot,LIST};
 if(require.main===module)(async()=>{const H=+(process.env.H||1440);const {b,p,errs}=await boot(H);await rich(p);fs.mkdirSync('shots/pops111',{recursive:true});
 	const A=await audit(p,{shots:!!process.env.SHOTS});const cnt={};let none=0;
 	for(const a of A){if(!a.r){none++;console.log("--   "+a.n.padEnd(20)+" (no popup) "+a.err);continue;}const r=a.r;cnt[r.kind]=(cnt[r.kind]||0)+1;

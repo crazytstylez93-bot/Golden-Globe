@@ -19129,7 +19129,7 @@ function cncPage46(){const V=G.v46,open=V.ch.filter(c=>c.st==="open"),done=V.ch.
 	h+=`<h3>📜 Judgements</h3>`+(done.length?T(["Day","Accused","Charge","Sentence"],done.slice(0,40).map(c=>{const C=CHG46.find(x=>x[0]===c.c)||CHG46[0],V_=VERD46.find(x=>x[0]===c.v);return [fmtDate(c.d,1),`<b class="pn24" data-p24="${esc(c.n)}">${esc(c.n)}</b>`,C[1]+" "+esc(C[2]),V_?V_[1]+" "+esc(V_[2]):"🕊️ Freed"];})):`<p class="small">No judgement yet.</p>`);
 	return h;}
 function cncBind46(){v10Common("missions");$$("#v-missions [data-cn46]").forEach(b=>b.onclick=()=>council46(b.dataset.cn46));const g=$("#cn46go");if(g)g.onclick=()=>{const n=$("#cn46n").value;if(n)chargePop46(n);else toast("Pick who is accused.");};}
-extPage26("missions","The Council",cncPage46,cncBind46);
+/* v158 registers the Council again, after its wrapper (Session 90: the first registration removed in place) */
 
 /* sit-down tables: an oval table per gang and per cartel; their leaders stay ???? until a sit-down or a prisoner names them */
 const R46={gang:["Shot-caller","Set commander","Lieutenant"],broker:["Carnal","Shot-caller inside","Emissary"],syn:["The boss","Underboss","Captain"],biker:["President","Chapter president","Officer"]};
@@ -23892,7 +23892,7 @@ function labC76(){const g=document.getElementById("gF28");if(!g||G.ui.level!=="c
  const _m=draw28m2;draw28m2=function(){const r=_m.apply(this,arguments);try{lab76(document.querySelector("#map2 #f28"));}catch(e){}return r;};}
 /* after every page: the pieces above find their page by what is on it */
 function post76(id){const v=$("#v-"+id);if(!v)return 0;let ch=0;
-	if(id==="missions"){const go=v.querySelector("#cn46go");if(go&&!v.querySelector(".cc76")){(go.closest(".v12f")||go).insertAdjacentHTML("afterend",chairs76());ch=1;}if(jobCards76(v))ch=1;}
+	if(id==="missions"){const go=v.querySelector("#cn46go,#cn158");/* v158: the charge button took the drop-down's place (Session 90, in place) */if(go&&!v.querySelector(".cc76")){(go.closest(".v12f")||go).insertAdjacentHTML("afterend",chairs76());ch=1;}if(jobCards76(v))ch=1;}
 	if(id==="ops"){if(holdFolds76(v))ch=1;cargo76(v);}
 	return ch;}
 {const _rp=renderPage;renderPage=function(id){const r=_rp.apply(this,arguments);try{if(!MAPWIN&&post76(id))fit71(id,1);}catch(e){console.warn("v76",e);}return r;};}
@@ -31233,7 +31233,6 @@ TUTOR["main|The frame"]="Since v102 every tab has two fixed rows: the sub-tabs o
 /* ===== v103: the tabs regrouped (owner's brief, Session 48) — Missions in five, Operations' Projects and Prices, Logistics' Network and Runs,
    Recruiting's Muscle and Experts, People = Roster + Wall, Law's one Bribes & Law and one Ledgers, Press Room in the Codex, Codex › Start here,
    Menu: reduced motion and the tutorials again, the hidden rail entries gone ===== */
-const V103={steps:5};
 /* the new groups: [sub-tab, [sections]] — a section key never changes, so every old page, wrapper and link still finds it */
 const M103={
 	missions:[["The Path",["The Path","dossier:Chapters"]],["Jobs",["Raids","Heists","Jail Breakout"]],["Quests",["crew:Quests","Contracts","crew:Asks & Tasks"]],["Expansion",["Conquest","Master Plans"]],["Records",["Goals","dossier:Hall of Fame","dossier:The Ledger"]]],
@@ -31295,14 +31294,7 @@ extPage26("missions","Contracts",()=>{const U=ui93();U.w="ct";const sv=G.ui.sub.
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('#v-missions [data-sec26="Contracts"],#v-missions [data-sec26="crew:Quests"]');if(!b)return;try{const U=ui93();if(b.dataset.sec26==="Contracts")U.w="ct";else if(U.w==="ct")U.w="all";}catch(x){}},true);
 {const _p=PAGES.missions;PAGES.missions=function(s){try{if(!MAPWIN&&G.ui.sub.missions==="Quests"){G.ui.sec26=G.ui.sec26||{};const k="missions|Quests",c=G.ui.sec26[k],w=ui93().w;if(c==="crew:Quests"&&w==="ct")G.ui.sec26[k]="Contracts";else if(c==="Contracts"&&w!=="ct")G.ui.sec26[k]="crew:Quests";}}catch(e){}return _p.apply(this,arguments);};}
 
-/* Codex › Start here: the first five steps of the Path, each with its HOW and a GO to its page */
-function start103(){const done=G.lad||0,L=LSTEPS.slice(0,V103.steps);let h="";
-	h+=`<div class="st103">${L.map((S,i)=>{const st=i<done?"dn":i===done?"on":"lk",how=(HOW70.find(x=>x[0].test(S.g[0]))||[0,""])[1],R=rewTxt59(rew59(S));
-		return `<div class="sc103c ${st}"><i class="n103">${i<done?"✔":i+1}</i><div class="tx103"><b>${esc(S.g[0])}</b>${how?`<span class="hw103">${esc(how.split(/(?<=\.)\s/)[0])}</span>${ii(how)}`:""}<small>Reward: ${esc(R)}</small></div>
-			${i<done?`<em class="dn103">DONE</em>`:`<button class="buy ${i===done?"g":""}" data-go103="${i}">${i===done?"GO →":"LATER"}</button>`}</div>`;}).join("")}</div>`;
-	return h;}
-extPage26("codex","Start here",start103,()=>{$$("#v-codex [data-go103]").forEach(b=>b.onclick=()=>{const S=LSTEPS[+b.dataset.go103];if(S)go59(S.g[0]);});});
-TUTOR["codex|Start here"]="The first five steps of the Path, in order: what to do, how, and what it pays. GO opens the page where the step is done. The same steps run on in Missions › The Path.";
+/* Codex › Start here: since v159 the fifteen Path cards of Missions › Start here (Session 90: start103 and V103 removed in place) */
 
 /* old names, both windows: manage and showTab */
 {const _m=manage;manage=function(tab,sub){try{if(G&&G.ui){G.ui.sec26=G.ui.sec26||{};
@@ -31999,7 +31991,7 @@ Object.assign(NEED107,{
 		["🧭","The Path","The Path's steps are the fastest goals.","missions","The Path",null,"the road"]]},
 	path:{ic:"🧭",n:"The step before",have:null,ok:null,where:"Missions › The Path",ways:[
 		["🧭","The step now","Do the Path's current step first; the next one opens after it.",null,null,null,"one at a time",()=>{let c=null;try{c=cur59();}catch(e){}if(c&&c.S)go59(c.S.t||c.S.n||"");else manage("missions","The Path");}],
-		["📖","Start here","The first steps, in order.","codex","Start here",".sc103c:not(.lk)","the order"]]},
+		["📖","Start here","The first steps, in order.","codex","Start here",".sh159","the order"]]},
 	join:{ic:"🤝",n:"One of ours",have:null,ok:null,where:"their page: ⚖️ Offer a seat",ways:[
 		["🤝","Bring them in","On their page: ⚖️ Offer a seat — or 🤝 CONVINCE in the seat picker.",null,null,null,"join us",o=>o&&o.who?back107('[data-a40="seat"],[data-a40="deal"]',"Offer a seat"):null],
 		["👥","Our own people","Boosts work at once on a man of ours.","crew","People",null,"our own"]]},
@@ -32034,7 +32026,7 @@ function look107(t){t=String(t||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").
 const NOLK107=/^[\s◀▶▲▼‹›«»·…⏴⏵]*$|^(STAND DOWN|Last month|This month|🎯 TRACKED)\b|keep it that way|the rows (before|after)|locked — what opens them|hide the \d+ locked/i;
 const SKIP107=".pv96,.nx96,[data-pg106],[data-pv96],[data-nx96],.pg71 *,.pg77 *,.pg106 *,#find71 *,.hw107p *,#hl107b,[data-a40],[data-bp36],[data-lco62],.ic82,.ac82,.ac82 *,.mb79,.mb79 *";/* v113b: a locked project box opens its card on the left (the card says why) */
 /* a reason for a lock that does not say one */
-const WHY107=[[".sc103c.lk","Do the step before first: the steps open in order."],["[data-ab95]","Not enough free people for this contract."],["#bgo46",e=>{const p=e.closest(".pop");const x=p&&p.querySelector(".bl46c span,.rq35.no");return x?x.textContent:"";}],
+const WHY107=[["[data-ab95]","Not enough free people for this contract."],["#bgo46",e=>{const p=e.closest(".pop");const x=p&&p.querySelector(".bl46c span,.rq35.no");return x?x.textContent:"";}],
 	[".nd73.lock",e=>{const b=e.querySelector("b"),m=(e.textContent||"").match(/(\d[\d,]*)\s*\/\s*(\d[\d,]*)\s*RP/);return "Research: "+(b?b.textContent:"this")+" needs "+(m?m[2]:"more")+" research points — a lab set to research earns them, and the rank before must be done first.";}],
 	[".st77",e=>{const s=e.textContent||"",i=s.lastIndexOf("🔒");return i>=0?s.slice(i+2):"";}]];
 function why107(e){let t=e.dataset.tip||e.getAttribute("title")||"";
@@ -40401,6 +40393,101 @@ pairOf118=function(key,n,salt){const R=reg118();if(!R||!key||key==="w:ours"||BUI
 		R.pair.set(pk,M);}
 	return M.get(n)||null;};
 /* ===================== end v157 ===================== */
+/* ===================== v158: a charge is brought against our own people only (Session 90, the owner, with a picture of the picker: "bringing charges can only be against
+   La Cattedrale and Bone 17 employees (so give these two tabs and order them by rank high to low (no people in rank is empty currently)") =====================
+   No saved state. The Council's drop-down opened the general seat picker (The Well, family, friends of the family…), though the Council judges only one of
+   ours (chargePop46). Now one button opens the charge picker: ⛪ La Cattedrale (High Command, Capo, Made man; associates stand under Bone 17) and 🦴 Bone 17
+   (City Crown down to Runner), every rank high to low, an empty rank says so; the people are those the Council may judge (ours46). A click brings the charge. */
+const V158={many:24};
+function ppl158(o){const by=LAD50[o].r.map(()=>[]);let M=[];try{M=members50(o);}catch(e){}
+	M.filter(n=>{try{return ours46(n);}catch(e){return false;}}).forEach(n=>{let r=-1;try{r=rung50(n,o);}catch(e){}if(o==="c"&&r<1)return;if(r>=0&&r<by.length)by[r].push(n);});
+	by.forEach(L=>L.sort((a,b)=>a.localeCompare(b)));return by;}
+function chip158(n,o){let a="",l="";try{a=age44(n);}catch(e){}try{l=loyO50(n,o);}catch(e){}const open=(G.v46.ch||[]).some(x=>x.n===n&&x.st==="open");
+	return `<button class="ch158${open?" op":""}" data-cg158="${esc(n)}" title="${open?"Already before the Council — click to convene":"Bring a charge against "+esc(n)}"><span class="fc158">${(()=>{try{return face75(n);}catch(e){return av62(n);}})()}</span><span class="tx158"><b>${esc(n)}</b><small>${a!==""?a+" · ":""}❤ ${l}${open?" · ⚖️ open":""}</small></span></button>`;}
+function pop158(tab,q,more,re){tab=tab||"c";q=q||"";more=more||{};const by=ppl158(tab),L=LAD50[tab],cnt=o=>ppl158(o).reduce((t,x)=>t+x.length,0),ql=q.toLowerCase();
+	const tabs=["c","b"].map(o=>`<button class="tb158${o===tab?" on":""}" data-tb158="${o}">${LAD50[o].ic} ${LAD50[o].n} <b>${cnt(o)}</b></button>`).join("");
+	let body=`<div class="hd158">${tabs}<input class="q158" id="q158" placeholder="🔎 search a name" value="${esc(q)}"></div><div class="rk158">`;
+	for(let r=L.r.length-1;r>=0;r--){const R=L.r[r];if(tab==="c"&&r===0){body+=`<div class="rr158"><div class="rh158">${R[0]} ${esc(R[1])} <small>—</small></div><p class="em158">An associate works for us without the oath: they stand under 🦴 Bone 17 by their street rank.</p></div>`;continue;}
+		let P=by[r].filter(n=>!ql||n.toLowerCase().includes(ql));const all=P.length,cut=!more[r]&&all>V158.many;if(cut)P=P.slice(0,V158.many);
+		body+=`<div class="rr158"><div class="rh158">${R[0]} ${esc(R[1])} <small>${all}</small></div>`+(all?`<div class="gr158">${P.map(n=>chip158(n,tab)).join("")}${cut?`<button class="mo158" data-mo158="${r}">＋ ${all-V158.many} more</button>`:""}</div>`:`<p class="em158">${q?"Nobody of that name at this rank.":"Nobody holds this rank yet."}</p>`)+`</div>`;}
+	body+=`</div>`;
+	const m=pop62("chg158",{ic:"⚖️",kick:"Blood Rule IV · the Council judges one of ours",title:"Bring a charge against…",body,w:1500,cls:"p158",foot:`<span class="small">Only La Cattedrale and Bone 17 come before the Council — highest rank first. ❤ = loyalty to that house.</span><span class="bt43"><button class="btn" id="cl158">Close</button></span>`},!!re);
+	const c=$("#cl158");if(c)c.onclick=()=>m.classList.remove("on");
+	m.querySelectorAll("[data-tb158]").forEach(b=>b.onclick=()=>pop158(b.dataset.tb158,"",{},1));
+	m.querySelectorAll("[data-mo158]").forEach(b=>b.onclick=()=>{more[+b.dataset.mo158]=1;pop158(tab,q,more,1);});
+	m.querySelectorAll("[data-cg158]").forEach(b=>b.onclick=()=>chargePop46(b.dataset.cg158));
+	const i=$("#q158");if(i){i.oninput=()=>{clearTimeout(pop158.t);pop158.t=setTimeout(()=>{pop158(tab,i.value,more,1);const j=$("#q158");if(j){j.focus();j.setSelectionRange(j.value.length,j.value.length);}},250);};}
+	return m;}
+{const _p=cncPage46;cncPage46=function(){const h=_p.apply(this,arguments);return h.replace(/<div class="v12f"><select id="cn46n">[\s\S]*?<\/select><button class="buy g" id="cn46go">[^<]*<\/button><\/div>/,`<div class="v12f"><button class="buy g" id="cn158">⚖️ BRING A CHARGE AGAINST… <small>La Cattedrale · Bone 17</small></button></div>`);};}
+{const _b=cncBind46;cncBind46=function(){_b.apply(this,arguments);const b=$("#cn158");if(b)b.onclick=()=>pop158("c");};}
+extPage26("missions","The Council",cncPage46,cncBind46);
+TUTOR["missions|The Council"]=(TUTOR["missions|The Council"]||"")+"\nSince v158 BRING A CHARGE AGAINST… opens our own people only: ⛪ La Cattedrale and 🦴 Bone 17, each rank from the highest down (an empty rank says so). Click a name to pick the charge.";
+TUTOR["circle|The Council"]=TUTOR["missions|The Council"];
+/* ===================== end v158 ===================== */
+/* ===================== v159: Start here opens Missions (Session 90, the owner: "Start here should be the first tab in the mission tab instead of the path and make sure
+   you have many start here available and that they build on each other (wich completes the rest also)") =====================
+   No saved state; numbers V159 [PROPOSED]. Missions › 🧭 Start here is the first sub-tab (The Path second): the next fifteen steps of the Path from where you stand,
+   across the chapter lines, each with its progress, its reward and GO. They ARE the Path's steps (LSTEPS, G.lad): a step done here is the Path's step done, the
+   chapter's seal and the reward come as before, and work done ahead counts the moment the step before it is done (checkGoal). The Codex's Start here shows the same. */
+const V159={n:15};
+function st159(i){const S=LSTEPS[i];let v=0,n=1;try{[v,n]=S.g[1]();}catch(e){}v=+v||0;n=+n||1;return {S,v,n,ok:v>=n,pc:Math.max(0,Math.min(100,Math.round(v/n*100)))};}
+function page159(){const done=Math.min(G.lad||0,LSTEPS.length),tot=LSTEPS.length,from=done,to=Math.min(tot,from+V159.n);
+	const cur=LSTEPS[done],ch=cur?LADDER[cur.ti]:null,chSteps=cur?LSTEPS.filter(x=>x.ti===cur.ti):[],chDone=cur?chSteps.filter(x=>LSTEPS.indexOf(x)<done).length:0;
+	let h=`<div class="hd159"><span class="ch159">${cur?`📜 Chapter ${cur.ti+1} · ${esc(ch.n)} <small>${chDone} of ${chSteps.length}</small>`:"📜 Every chapter is done"}</span><span class="dn159">✔ ${done} of ${tot} steps done</span><button class="buy" data-path159="1">🎯 The whole Path →</button></div>`;
+	if(!cur)return h+`<p class="al159">Every step of the Path is done. The world answers to La Cattedrale.</p>`;
+	h+=`<div class="st159">`;let lastT=-1;
+	for(let i=from;i<to;i++){const X=st159(i),S=X.S,how=(HOW70.find(x=>x[0].test(S.g[0]))||[0,""])[1];let R="";try{R=rewTxt59(rew59(S));}catch(e){}
+		const now=i===done,cls=now?"on":X.ok?"rd":"";const newCh=S.ti!==lastT&&i!==from;lastT=S.ti;
+		h+=`<div class="sh159 ${cls}">${newCh?`<em class="nc159">Chapter ${S.ti+1} · ${esc(LADDER[S.ti].n)}</em>`:""}<div class="tp159"><i class="n159">${i+1}</i><b>${esc(S.g[0])}</b></div>
+			${how?`<span class="hw159">${esc(how.split(/(?<=\.)\s/)[0])} ${ii(how)}</span>`:""}
+			<div class="br159"><span style="width:${X.pc}%"></span><small>${num(Math.min(X.v,X.n))} / ${num(X.n)}</small></div>
+			<small class="rw159">Reward: ${esc(R)}</small>
+			<button class="buy ${now?"g":X.ok?"ok159":""}" data-go159="${i}">${now?"GO →":X.ok?"✔ READY":"GO →"}</button></div>`;}
+	return h+`</div>`;}
+function bind159(root){const r=root||document;r.querySelectorAll("[data-go159]").forEach(b=>b.onclick=()=>{const S=LSTEPS[+b.dataset.go159];if(S)go59(S.g[0]);});
+	r.querySelectorAll("[data-path159]").forEach(b=>b.onclick=()=>manage("missions","The Path"));}
+/* Missions: Start here first */
+(()=>{const M=MERGE26.missions;if(!M.some(m=>m[0]==="Start here"))M.unshift(["Start here",["Start here"]]);if(!SUBS.missions.includes("Start here"))SUBS.missions.unshift("Start here");OLDSUB26["missions|Start here"]="Start here";})();
+extPage26("missions","Start here",page159,()=>bind159($("#v-missions")));
+extPage26("codex","Start here",page159,()=>bind159($("#v-codex")));
+/* a new game opens Missions on Start here (the newState default was The Path); a loaded file opens on the first sub-tab by v81 */
+{const _ns159=newState;newState=function(){const o=_ns159.apply(this,arguments);try{if(o&&o.ui){o.ui.sub=o.ui.sub||{};o.ui.sub.missions="Start here";}}catch(e){}return o;};}
+TUTOR["missions|Start here"]="🧭 Start here: the next fifteen steps of the Path, from where you stand. The gold card is the step the Path waits for; GO opens the page where it is done. Every card can be worked on now — a card already met shows ✔ READY and counts the moment the steps before it are done. Done steps are the Path's steps: the chapter's seal and its reward come as before. 🎯 The whole Path shows every chapter.";
+TUTOR["codex|Start here"]=TUTOR["missions|Start here"];
+/* ===================== end v159 ===================== */
+/* ===================== v160 — the money check (Session 90, the owner: "check when buying things from the plug or buildings that deals
+   automatically bring in the correct profit, rent also and check the project tab for the same") =====================
+   Measured in a game: every building pays what its row promises to the dollar, the rent of a rented house leaves on the 1st as agreed, a project
+   stake pays its yield as promised, a Plug deal drops its kilos and bills them. One promise was wrong: the street line's figure (lineNet13, read by
+   the money pages, a building's net and the best earner) left out the crew's supply — the kilos it really gets, the full trap house included
+   (v25, v31) — and the crew's level, the price index and the upgrades; on a crowded house it promised four times what came in. It now promises
+   what the day pays. The daily payout itself keeps its old weights (LD160), so the world does not change. No saved state. */
+let LD160=0;
+{const _l=linesDaily;linesDaily=function(){LD160++;try{return _l.apply(this,arguments);}finally{LD160--;}};}
+const LN160=lineNet13;
+function ln160(l){const raw=LN160(l);if(!l)return raw;if(l.paused>G.t)return 0;
+	const I=lineInfo(l.prod,l.pur,l.tier),hf=(G.heat[l.dist]>70?.7:1),rr=rentaRate(l.dist),o=(G.own||[]).find(x=>x.id===l.trap);
+	let k=0;try{k=(v10HC("Flow Bishop")?.05:0)+(v10HC("The Brick Saint")?.03:0)+((G.fleet||[]).some(x=>{const g=v10Own(x.g);return VBY[x.v]&&VBY[x.v].c==="car"&&g&&g!=="house"&&g.dist===l.dist;})?.05:0);}catch(e){}
+	const A=raw+I.net*(1-rr)*hf*k;let held=A;
+	try{if(o&&G.cv14){held=A*lineFactor14(l);if(o.k==="trap"&&o.up38)held*=1+(cap38("take",fx38(o).take)||0);}}catch(e){}
+	const c=((G.sc24||{}).crews||[]).find(x=>x.line===l.id);let B=0,s=1;
+	if(c){try{if(off138(c))return 0;}catch(e){}B=I.net*((LVLB24[(c.lvl||1)-1]||0)+((c.fx||1)-1));if(supplyOn25())s=c.sup25==null?1:c.sup25;}
+	return Math.max(0,held+B-(1-s)*(A+B));}
+lineNet13=function(l){if(LD160)return LN160(l);try{return ln160(l);}catch(e){return LN160(l);}};
+/* a rented house's file names its rent */
+{const _m=month39b;month39b=function(o){const r=_m.apply(this,arguments);try{if(o&&o.rented&&o.rent45&&r&&r.rows){const x=r.rows.find(w=>/Rented/.test(w[0]));if(x){x[1]=-o.rent45;x[2]=1;x[0]="🔑 Rent (paid on the 1st · no upkeep)";r.net=(r.net||0)-o.rent45;}}}catch(e){}return r;};}
+/* the popup click audit (tools/tests/pops160.js): two buttons that did nothing.
+   1. a trap house's file: the "what this house needs" chips of v122 (🎒 baggers, 💊 a corner crew, 🚗 runners) carry the file's link but are drawn
+      after the file binds its buttons — they now do what the file's own buttons do (and Close brings the file back). */
+document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("#modal [data-ba39b]");if(!t||t.onclick)return;
+	const [k,...a]=String(t.dataset.ba39b).split("|");if(!["bag","crew","run"].includes(k))return;e.stopPropagation();e.preventDefault();
+	try{if(!MAPWIN){const P=$("#modal .pop.bf39b");if(P){P._r35=()=>bf39b(a[0]);P._r35s=-1;push32("");}}do39b(k,...a);}catch(x){console.warn("v160 needs",x);}},true);
+/* 2. the calendar's "＋ N more" opens the entries that did not fit, each going where its own entry goes */
+function more160(root){const hid=[...root.querySelectorAll(".cc81 [data-ce81]")].filter(b=>b.hidden).map(b=>+b.dataset.ce81).filter(i=>CE81[i]);if(!hid.length)return;
+	pop62("cal160",{ic:"📅",kick:"THE CALENDAR",title:hid.length+" more on the calendar",body:`<div class="cm160">${hid.map(i=>{const x=CE81[i];return `<button class="ce81 ${esc(x.lv||"")}" data-cm160="${i}"><i>${x.ic||"📅"}</i><b>${esc(x.t||"")}</b><small>${esc(fmtDate(x.d,1))}</small><span>${esc(x.s||"")}</span></button>`;}).join("")}</div>`});
+	document.querySelectorAll("#modal [data-cm160]").forEach(b=>b.onclick=()=>evGo81(CE81[+b.dataset.cm160]));}
+{const _cb=calBind81;calBind81=function(root){const r=_cb.apply(this,arguments);try{root.querySelectorAll(".cc81 .ce81.mo").forEach(mo=>mo.onclick=()=>more160(root));}catch(e){}return r;};}
+/* ===================== end v160 ===================== */
 
 
 
@@ -43084,17 +43171,6 @@ body.v47 .view.page .lc-header .sec102 .sl103 span{font:700 10px/1 "Courier New"
 body.v47 .view.page .lc-header .sec102 .sl103 select{font:600 14px var(--serif,Georgia),serif;min-height:31px;padding:3px 8px;background:#2d211b;color:#e9d7bb;border:1px solid #947747;border-radius:4px}
 body.v47 .view.page .lc-header .sec102 .sc103{font:600 14px var(--serif,Georgia),serif!important}
 #v-ops [data-lc60market],#v-ops .lc60marketrow{display:none!important}
-#v-codex .st103{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:6px}
-#v-codex .sc103c{display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid #6b5236;border-radius:8px;background:linear-gradient(#2a1c17,#1b120f);min-height:220px}
-#v-codex .sc103c.on{border-color:#e2c271;box-shadow:0 0 0 1px #e2c27155,0 0 18px #e2c27122}
-#v-codex .sc103c.dn{opacity:.75}#v-codex .sc103c.lk{opacity:.85}
-#v-codex .sc103c .n103{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 18px Georgia,serif;font-style:normal;background:#7a2a30;border:2px solid #c9a24a;color:#f3e6c8}
-#v-codex .sc103c.dn .n103{background:#3f6a2a;border-color:#9fd07a}
-#v-codex .sc103c .tx103{display:flex;flex-direction:column;gap:6px;flex:1}
-#v-codex .sc103c .tx103 b{font:600 18px var(--serif,Georgia),serif;color:#f3e6c8}
-#v-codex .sc103c .hw103{color:#d8c6ae}
-#v-codex .sc103c small{color:#c9b89a}
-#v-codex .sc103c .dn103{font-style:normal;color:#9fd07a;font-weight:700;letter-spacing:1px}
 .tu103 .tx103p{font-size:16px;line-height:1.5}
 body.rm103 *,body.rm103 *::before,body.rm103 *::after{animation:none!important;transition:none!important}
 /* end v103 css */
@@ -44419,7 +44495,7 @@ body:has(#modal.on) #ms78,body:has(#modal.on) #path59{z-index:39}
 .tz85 u.on.far{opacity:.72;border-style:dashed;border-color:#120c08}
 .tz85 u{color:#8f7f66}
 .tr83 .ln73>.k62{margin-right:26px}
-#v-codex .sc103c .buy.hw107x{color:#fff}
+.sh159 .buy.hw107x{color:#fff}
 .tel25 .ts25{font-size:16px;letter-spacing:1.5px;max-width:100%;box-sizing:border-box}
 /* end v133b css */
 /* v134: The Bench — four posts of the house; the years on a job tag */
@@ -44546,6 +44622,56 @@ p.ey139.pt141{margin:6px 0 10px}
 .cr90.w147 .it147{display:block;max-width:100%;white-space:normal;margin:0 0 3px 0}
 .cr90.w147 .ch34{white-space:normal;display:inline}
 /* end v147 css */
+/* v158: the charge picker — two houses, ranks high to low */
+.p158 .hd158{display:flex;gap:8px;align-items:center;margin:0 0 10px}
+.p158 .tb158{font:600 15px var(--serif,serif);padding:7px 16px;border:1px solid rgba(201,162,74,.45);background:rgba(40,20,16,.7);color:#e9dcc0;border-radius:6px;cursor:pointer}
+.p158 .tb158.on{background:linear-gradient(#c9a24a,#9c7a2e);color:#1c120c;border-color:#e2c47a}
+.p158 .tb158 b{margin-left:6px;font-size:13px;opacity:.85}
+.p158 .q158{margin-left:auto;min-width:260px;padding:7px 10px;background:rgba(20,10,8,.8);border:1px solid rgba(201,162,74,.4);color:#e9dcc0;border-radius:6px;font-size:14px}
+.p158 .rr158{border-top:1px solid rgba(201,162,74,.22);padding:8px 0}
+.p158 .rh158{font:700 16px var(--serif,serif);color:#e2c47a;margin:0 0 6px}
+.p158 .rh158 small{font:600 13px monospace;color:#c9b48a;margin-left:6px}
+.p158 .em158{margin:0;color:#b9a888;font-style:italic;font-size:14px}
+.p158 .gr158{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px}
+.p158 .ch158{display:flex;align-items:center;gap:8px;text-align:left;padding:4px 8px;background:rgba(40,20,16,.65);border:1px solid rgba(201,162,74,.28);border-radius:6px;color:#e9dcc0;cursor:pointer;transition:transform .15s}
+.p158 .ch158:hover{transform:translateY(-2px);border-color:#e2c47a}
+.p158 .ch158.op{border-color:#a8323a}
+.p158 .fc158{width:38px;height:38px;flex:none;overflow:hidden;border-radius:50%;display:block}
+.p158 .fc158 svg{width:38px;height:38px}
+.p158 .tx158{display:flex;flex-direction:column;min-width:0}
+.p158 .tx158 b{font:600 14px var(--serif,serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p158 .tx158 small{font-size:12px;color:#c9b48a}
+.p158 .mo158{padding:4px 8px;background:transparent;border:1px dashed rgba(201,162,74,.5);color:#e2c47a;border-radius:6px;cursor:pointer;font-size:13px}
+@media (prefers-reduced-motion:reduce){.p158 .ch158{transition:none}.p158 .ch158:hover{transform:none}}
+/* end v158 css */
+/* v159: Start here — fifteen steps of the Path */
+.hd159{display:flex;align-items:center;gap:18px;margin:2px 0 10px}
+.hd159 .ch159{font:600 20px var(--serif,Georgia),serif;color:#e2c47a}
+.hd159 .ch159 small{font:600 14px monospace;color:#c9b48a;margin-left:6px}
+.hd159 .dn159{color:#9fd07a;font-weight:600}
+.hd159 [data-path159]{margin-left:auto}
+.st159{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.sh159{position:relative;display:flex;flex-direction:column;gap:7px;padding:12px 14px;border:1px solid #6b5236;border-radius:8px;background:linear-gradient(#2a1c17,#1b120f)}
+.sh159.on{border-color:#e2c271;box-shadow:0 0 0 1px #e2c27155,0 0 18px #e2c27122}
+.sh159.rd{border-color:#6f9a4e}
+.sh159 .nc159{position:absolute;top:-9px;left:10px;font:600 12px monospace;font-style:normal;color:#1c120c;background:#c9a24a;padding:1px 8px;border-radius:9px}
+.sh159 .tp159{display:flex;gap:10px;align-items:flex-start}
+.sh159 .n159{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 15px Georgia,serif;font-style:normal;background:#7a2a30;border:2px solid #c9a24a;color:#f3e6c8}
+.sh159.rd .n159{background:#3f6a2a;border-color:#9fd07a}
+.sh159 .tp159 b{font:600 16px var(--serif,Georgia),serif;color:#f3e6c8;line-height:1.25}
+.sh159 .hw159{color:#d8c6ae;font-size:14px;line-height:1.35}
+.sh159 .br159{position:relative;height:18px;border-radius:9px;background:#140c0a;border:1px solid #5a4430;overflow:hidden}
+.sh159 .br159 span{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#9c7a2e,#e2c47a)}
+.sh159.rd .br159 span{background:linear-gradient(90deg,#3f6a2a,#9fd07a)}
+.sh159 .br159 small{position:relative;display:block;text-align:center;font:600 12px monospace;color:#f3e6c8;line-height:18px}
+.sh159 .rw159{color:#c9b89a;font-size:13px}
+.sh159 .buy{margin-top:auto}
+.sh159 .buy.ok159{background:#3f6a2a;border-color:#9fd07a;color:#f3e6c8}
+.al159{font:600 20px var(--serif,Georgia),serif;color:#e2c271;margin:18px 0}
+/* end v159 css */
+/* v160: the calendar's more */
+.cm160{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:70vh}
+/* end v160 css */
 
 
 

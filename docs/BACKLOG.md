@@ -151,6 +151,7 @@ For a new chat: one list per piece of the game, newest last. Details by version 
 - v81: **Quests** is the fifth sub-tab, right of Master Plans (the capos' quests and Asks & Tasks on one tab); The Circle › **Sit-downs** has a third table, Motor Clubs — a good sit-down opens that club's talks three days later without the $10,000.
 
 ## Codex
+- v159 (Session 90): Codex › Start here shows the fifteen Path cards of Missions › Start here (the five-step page of v103 removed).
 - v62: A–Z with coloured edges per kind (already there; nothing changed since).
 - v71: the search index covers every page.
 - v85: checked page by page (Encyclopedia, Story, Codex search): no errors, no empty pages.
@@ -160,6 +161,9 @@ For a new chat: one list per piece of the game, newest last. Details by version 
 - v89: the speed pass — a memo per read-only job, the top bar only on change, alerts once a day, the tree measured once; 93 KB of double code removed (`dup.js`, `reach.js`). A heavy day 44 → 19 ms.
 - v97b: the lag pass over the whole file — a heavy day 30 → 10 ms, the 1st 117 → 50 ms (a seat index instead of scanning thousands of seats; the ready buildings once a moment); Finances and Logistics no longer freeze every 1.5 s while the clock runs; Street Crews 1.1 → 0.2 s, Hearts and Laundering about half. Profile: `tools/tests/lag97.js`.
 - v157 (Session 90): **the large game's day** — the daily alert check is one read-only scope again and works out each house's space once (it asked every other house for each house); the ties draw a group from an index made once per Registry instead of reading all 27,000 rows for each group. lag97's heavy game: a day 101 → 47 ms (median), the 1st of the month 1,755 → 755 ms; the same world after 30 and 40 days on the old and the new file.
+- v160 (Session 90): **the money check** — buildings, rent, project stakes and Plug drops pay what they promise (measured); the street line's figure now counts the crew's supply, a full trap house, the crew's level and the price index (it promised four times too much on a crowded house); a rented house's file names its rent; a popup click audit (`pops160`) found two dead buttons, fixed.
+- v158 (Session 90): The Council charges only our own — La Cattedrale and Bone 17 by rank, one button and its own picker.
+- v159 (Session 90): Missions opens on 🧭 Start here, fifteen chained steps of the Path.
 
 ## Places
 - v89: `docs/GENERATION.md` — what to generate when a continent, a country or US state, or a city and its districts opens; sizes; the place engine.

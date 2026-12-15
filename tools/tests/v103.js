@@ -12,7 +12,7 @@ await p.evaluate(()=>{pause();save=function(){};storyShow=function(){};showDinne
 let r=await p.evaluate(()=>({m:SUBS.missions.join("|"),mq:MERGE26.missions.find(x=>x[0]==="Quests")[1].join("|"),ops:MERGE26.ops[0][1].join("|"),lg:SUBS.logistics.join("|"),
 	runs:MERGE26.logistics.find(x=>x[0]==="Runs")[1].join("|"),rec:SUBS.crew.join("|"),codex:SUBS.codex.join("|"),story:MERGE26.codex.find(x=>x[0]==="Story")[1].join("|"),
 	law:MERGE26.fin.find(x=>x[0]==="Law")[1].join("|"),prod:MERGE26.codex.some(x=>x[0]==="Products"),rail:[...$$("#tabs button[data-tab]")].map(b=>b.dataset.tab).join(" ")}));
-T(r.m==="The Path|Jobs|Quests|Expansion|Records","Missions = The Path · Jobs · Quests · Expansion · Records ("+r.m+")");
+T(r.m==="Start here|The Path|Jobs|Quests|Expansion|Records"/* v159: Start here first */,"Missions = Start here · The Path · Jobs · Quests · Expansion · Records ("+r.m+")");
 T(/Contracts/.test(r.mq)&&/Asks & Tasks/.test(r.mq),"Quests holds Quests, Contracts, Asks & Tasks");T(/Open Projects/.test(r.ops),"Business holds Catalogue · Holdings · Projects");
 T(/Runs/.test(r.lg)&&!/Cash Runs|Cargo Runs/.test(r.lg)&&/Cash Runs\|Cargo Runs\|Contractors/.test(r.runs),"Logistics has Runs [Cash, Cargo, Contractors]");
 T(/^Start here\|Encyclopedia\|Story/.test(r.codex)&&r.prod,"Codex starts with Start here and keeps Products, World, How to Play ("+r.codex+")");T(/Press Room/.test(r.story),"Press Room sits in Codex › Story");
@@ -59,9 +59,9 @@ T(/Law\|under:Officials/.test(r.off),"Officials → Law");T(/^codex\|codex\|Stor
 T(/Recruiting\|The List/.test(r.tl),"The List → Recruiting");T(/People\|Who We Know/.test(r.wk),"Who We Know still opens under People");T(/Law\|Bribe Ledger/.test(r.led),"Ledgers → the Bribe Ledger");
 T(r.find,"Codex › Search opens Find anything");T(/^logistics/.test(r.dist),"Operations › Distribution → Logistics ("+r.dist+")");
 /* 6. Start here */
-r=await p.evaluate(async()=>{const w=()=>new Promise(r=>setTimeout(r,80));manage("codex","Start here");await w();const C=[...$$("#v-codex .sc103c")];const g=$("#v-codex [data-go103].g")||$("#v-codex [data-go103]");
-	const n=C.length,how=C.every(c=>c.textContent.length>60);g.click();await w();return {n,how,tab:G.ui.tab,first:SUBS.codex[0],open:G.ui.sub.codex};});
-T(r.n===5&&r.how,"Start here shows five steps with their HOW");T(r.tab!=="codex","GO takes you to the step's page ("+r.tab+")");T(r.first==="Start here","Start here is the Codex's first sub-tab");
+r=await p.evaluate(async()=>{const w=()=>new Promise(r=>setTimeout(r,80));manage("codex","Start here");await w();/* v159: the Codex's Start here shows the fifteen Path cards of Missions › Start here */const C=[...$$("#v-codex .sh159")];const g=$("#v-codex [data-go159]");
+	const n=C.length,how=C.every(c=>c.textContent.length>40);g.click();await w();return {n,how,tab:G.ui.tab,first:SUBS.codex[0],open:G.ui.sub.codex};});
+T(r.n===15&&r.how,"Start here shows fifteen steps of the Path (v159)");T(r.tab!=="codex","GO takes you to the step's page ("+r.tab+")");T(r.first==="Start here","Start here is the Codex's first sub-tab");
 /* 7. Menu › Comfort */
 r=await p.evaluate(async()=>{const w=()=>new Promise(r=>setTimeout(r,80));showTab("menu");await w();const a=$("[data-rm103]");a.click();await w();const on=document.body.classList.contains("rm103");
 	const kept=localStorage.getItem("gg-rm103");$("[data-rm103]").click();await w();const off=!document.body.classList.contains("rm103");return {a:!!a,on,kept,off,rp:!!$('[data-tu103="replay"]')};});
@@ -77,6 +77,6 @@ r=await p.evaluate(async()=>{pause();const w=()=>new Promise(r=>setTimeout(r,80)
 T(r.missions&&r.logistics&&r.codex,"an old save with old sub-tab names opens on real ones");
 const [mw]=await Promise.all([ctx.waitForEvent('page'),p.evaluate(()=>openMapWindow())]);const mErr=[];mw.on('pageerror',e=>mErr.push(e.message));await mw.waitForTimeout(2600);
 r=await mw.evaluate(()=>({rail:[...document.querySelectorAll("#tabs button[data-tab]")].map(b=>b.dataset.tab).join(" "),subs:SUBS.missions.join("|")}));
-T(!/\b(rep|proj|dossier)\b/.test(r.rail),"the map window's rail has no hidden entries");T(r.subs==="The Path|Jobs|Quests|Expansion|Records","the map window knows the new groups");
+T(!/\b(rep|proj|dossier)\b/.test(r.rail),"the map window's rail has no hidden entries");T(r.subs==="Start here|The Path|Jobs|Quests|Expansion|Records","the map window knows the new groups");
 T(!mErr.length,"no errors in the map window "+mErr.join(" | "));T(!errs.length,"no page errors "+errs.slice(0,3).join(" | "));
 console.log(`\n${ok} passed, ${bad} failed`);await b.close();process.exit(bad?1:0);})();
