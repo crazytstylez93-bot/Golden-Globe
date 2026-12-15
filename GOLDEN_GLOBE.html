@@ -41674,7 +41674,7 @@ function hpop168(id,noPush){const h=v168Fix().h.find(x=>x.id===id);if(!h||!h.kn)
 			return `<button class="an168 ${w?"no":""}" data-hu168="${esc(h.id+"|"+a)}" ${w?"disabled":""}><b>${ANS168[a].ic}</b><span><b>${esc(ANS168[a].n)} · ${money(amt)}</b><small>${w?"✖ "+esc(w):"Chance "+Math.round(c*100)+" % — "+esc(ANS168[a].say)}</small></span></button>`;}).join("")}</div>`;
 	pop62("hn168",{ic:K.ic,kick:"THE HUNTER · "+K.n.toUpperCase(),title:esc(h.n),right:bar168(h.p),body,foot:btn62("◀ BACK","","bk168")+btn62("CLOSE","","cl168"),w:1200},noPush);}
 function huntBox168(){const V=G.v168;if(!V||!V.h.length)return "";const S=V.h.filter(h=>h.kn),U=V.h.filter(h=>!h.kn&&h.st==="hunt").length;
-	return `<h3>🕵️ The hunters</h3><div class="card dc167">${U?`<p class="hu168">🔎 ${U} more ${U>1?"hunters":"hunter"} we do not know yet ${ii("A detective or a rival hunts quietly: we see them by chance, or at once with a badge of that city on our payroll.")}</p>`:""}
+	return `<h3>🕵️ The hunters</h3><div class="card hc168">${U?`<p class="hu168">🔎 ${U} more ${U>1?"hunters":"hunter"} we do not know yet ${ii("A detective or a rival hunts quietly: we see them by chance, or at once with a badge of that city on our payroll.")}</p>`:""}
 		${S.length?T(["Hunter","Who","Drug","City","How far","Leads","Now","Since"],S.slice().sort((a,b)=>(a.st==="hunt"?0:1)-(b.st==="hunt"?0:1)||b.p-a.p).map(h=>[`${HK168[h.k].ic} <button class="lk168" data-hp168="${esc(h.id)}">${esc(h.n)}</button>`,esc(h.t),`${di167(h.dr)} ${esc(dn167(h.dr))}`,esc(h.c),bar168(h.p),String(h.ld),esc(stN168(h)),fmtDate(h.d0,1)])):""}</div>`;}
 {const _c=crownsBox167;crownsBox167=function(){return _c.apply(this,arguments)+huntBox168();};}
 TUTOR["ops|Street Fame"]=TUTOR["ops|Street Fame"]+" "+HOW168;
@@ -45978,6 +45978,7 @@ p.ey139.pt141{margin:6px 0 10px}
 .an168.no{border-color:#7a3a32;opacity:.75;cursor:default}
 .lk168{background:none;border:0;padding:0;color:#f0c96a;font:inherit;cursor:pointer;text-decoration:underline dotted}
 .hu168{margin:4px 0 8px;font-size:15px}
+.hc168{margin:8px 0 12px;padding:10px 12px}
 /* end v168 css */
 
 

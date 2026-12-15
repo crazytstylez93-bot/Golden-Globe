@@ -62,7 +62,7 @@ T(r.btn===6&&r.kv===7&&r.bar&&r.dis==="","6 the hunter's file: who, what, the re
 await p.screenshot({path:path.resolve(__dirname,'shots/v168_file_'+(process.env.H||1440)+'.png')});
 await p.evaluate(()=>{shut168();manage("ops","Street Fame");});await p.waitForTimeout(500);
 await p.evaluate(()=>{const t=[...document.querySelectorAll("#v-ops button")].find(b=>/The hunters/.test(b.textContent));if(t)t.click();});await p.waitForTimeout(400);
-r=await p.evaluate(()=>({rows:document.querySelectorAll("#v-ops .dc167 [data-hp168]").length,how:/THE HUNTERS/.test(TUTOR["ops|Street Fame"])}));
+r=await p.evaluate(()=>({rows:document.querySelectorAll("#v-ops .hc168 [data-hp168]").length,how:/THE HUNTERS/.test(TUTOR["ops|Street Fame"])}));
 T(r.rows>=3&&r.how,"  Street Fame › 🕵️ The hunters lists them ("+r.rows+"); the ⓘ explains the hunt");
 await p.evaluate(()=>{const x=$("#paper");if(x)x.classList.remove("on");document.querySelectorAll("#rc112,#fx112").forEach(e=>e.style.display="none");});
 await p.screenshot({path:path.resolve(__dirname,'shots/v168_list_'+(process.env.H||1440)+'.png')});
