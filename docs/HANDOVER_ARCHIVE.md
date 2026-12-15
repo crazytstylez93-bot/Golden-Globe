@@ -668,3 +668,7 @@ Every version: no sideways scrolling at 2560 (Golden Rule, Session 18), old save
 ## Session 94 (moved from the handover in Session 97)
 
 **The game (Session 94, v164; in `main`):** **the street breathes** (the fourth of the five sessions of `docs/WORLD_PLAN.md`). Districts, places and painted-city zones fall into moods for 3–8 months — 🔥 a crime wave, 🏗️ gentrification, ⛪ the church — that move heat, the rent of our buildings, The Well's fee and street prices; a federal task force picks the organisation with the hottest streets of Los Angeles for 3–6 months (a rival loses a fifth of its power and prices rise; on Bone 17 heat and riskier pickups); prices follow each drug's season and the cartels' kilos; on the 1st the paper prints the month (Codex › Story › Front Pages). Session notes "Session 94".
+
+## Session 95 (moved from the handover in Session 98)
+
+**The game (Session 95, v165; in `main`):** **people live on and remember** (the last of the five sessions of `docs/WORLD_PLAN.md`). Our men grow old and from 60 ask to retire (🕊️ LET HIM GO / 🙏 ONE MORE YEAR, in their file); officials of 72+ grow frail with an alert first and die of old age (the seat changes hands); strangers of 75+ in our cities die of old age; our men marry strangers of their city and have children (family only); people remember favours and slights, and on the 1st one of them may tip us, ask a favour (GRANT through the deal sheet or REFUSE) or betray us. The box heads the FAMILY · RELATIONS frame of the person's file. Session notes "Session 95".

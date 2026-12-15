@@ -257,7 +257,7 @@ The Dossier is the story of your reign. Story Paths shows which roads your A/B/C
 | The Ledger | Debts and monthly obligations both ways. |
 | Blood Rules | The six rules of La Cattedrale. |
 | Press Room | (v25) Twenty named reporters: their stories, investigate them, feed them a story, put them on the payroll, watch them. |
-| Street Fame (Operations › Farms & Labs) | (v167) How far each designer drug is known: one tab per drug, the four rungs, the cities with their fame, price and demand, 🪦 a burial through the deal sheet, the fingerprint card and its links; 🤝 Our contacts (the heads who buy from us and who brought whom). |
+| Street Fame (Operations › Farms & Labs) | (v167) How far each designer drug is known: one tab per drug, the four rungs, the cities with their fame, price and demand, 🪦 a burial through the deal sheet, the fingerprint card and its links; 🤝 Our contacts (the heads who buy from us and who brought whom); (v168) 🕵️ The hunters — who hunts which drug in which city, how far, and the hunter's file with our six answers. |
 | The Feed (key: Front Pages) | (v166) What the world posts: the invented social platforms (Chirp, Snaplane, The Corner, LoopTV, Hush for our own people) and news sites (The Block Report, the city's paper, Stateline, Continental Dispatch); filters by platform and by size, the post in full with its comments; v164's month banner on top. The pop-up of the news is a post since v166. |
 | Hall of Fame | 41 achievements (bronze/silver/gold) and records. |
 | Epilogue | The four endings at the Sovereign World Order. |
