@@ -165,6 +165,7 @@ For a new chat: one list per piece of the game, newest last. Details by version 
 - v158 (Session 90): The Council charges only our own — La Cattedrale and Bone 17 by rank, one button and its own picker.
 - v159 (Session 90): Missions opens on 🧭 Start here, fifteen chained steps of the Path.
 - v161 (Session 91): **the actors live** — officials retire, fall in scandals, are transferred and lose November votes (our man often rises, the payroll follows); gangs of our other cities go to war with each other (v16's machinery); a war's fallen boss is a named man.
+- v162 (Session 92): **governments, the structure and the meter** — every country's cabinet of eight, the US chain (president to the Fed), eight blocs and three world bodies (UN, Interpol, FATF); 164 new office-holders from new pages of surnames; every official answers to a cabinet seat; a reputation −100…+100 a government (display only) on the country panel, the city page, the person page and Who's Who › Officials, a popup a government. Next: v163, governments bite and change.
 
 ## Places
 - v89: `docs/GENERATION.md` — what to generate when a continent, a country or US state, or a city and its districts opens; sizes; the place engine.

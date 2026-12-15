@@ -2763,3 +2763,21 @@ Six lines "passed when run again": `v41` (at both heights), `v52`, `v89`, `v81`,
 
 **Tests.** `v161.js` (15 checks, both heights). Note: a seed played twice in one page may give a refilled seat another outsider's name (v118b remembers the names of the page); a reload starts clean — the test compares the wars without that name.
 
+
+## Session 92 — v162: governments, the structure and the meter (2026-12-15; the owner: "Start Session 92", on my proposal: eight seats a country, the blocs of the plan, the meter display only)
+
+**What was there.** 4,606 officials in `W2.bribes`; 32 countries already held 17 national seats each (v128/v129: a minister, justice, finance, police, prosecutor, judges, customs, borders …), the US its federal agencies. Most of a cabinet therefore existed: v162 adds only the missing seats — a head of government, defence, the central bank, intelligence in each of the 32 countries (128), the US chain (president, vice president, attorney general, treasury, homeland security, defence, the Fed: 7), three seats a bloc (24) and five world seats (UN secretary-general and drug office, Interpol's secretary general and president, FATF's president): **164 new people, not the ~500 first guessed.**
+
+**The names.** Eighteen new pages of surnames (`GN162`), each surname checked to stand nowhere else in the file and to be no real politician's name; first names from the pages `LATE129` has (`GF162` where it has none). Each seat its own stream: adding a later seat renames nobody (`same25`: 0 changed, `same162.json`).
+
+**The structure.** Derived, never stored: 44 governments (33 countries with the US, 8 blocs, 3 world bodies). Every official — today's and the new — answers to a cabinet seat of his own government (`up162`); the person page says so, the popup lists the cabinet with holder, age, price and who is ours.
+
+**The meter.** −100…+100 a government, display only (v163 makes it bite): payroll there by rank, our legal name there, heat, open cases, projects, the papers; a bloc is its members' mean plus its own payroll, a world body the mean of all plus its payroll (FATF: dirty cash, Interpol: every case). On the country panel (map, both windows), the city page, the person page and a folded box at the top of Who's Who › Officials.
+
+**Found on the way.** (1) v34 re-applied stored seat changes before v90/v128/v129 added their seats, so after a reload a career change (v161) on those seats was lost; the outermost `genBribes` wrapper now runs `seats34()` last. (2) `bioGen25` wrote "in Dominican Rep.." — fixed in place (a place that ends in a full stop gets no second one). (3) v125's "nobody else's ties moved" failed since v161 (38/40 on v161, 40/40 on v160): a career hands the seat's ties to the new holder, as v34 already did for a killed official; the test now rests the careers. (4) v129 counted the new national seats; it now counts without `g162`.
+
+**Lag.** The heavy game's 1st of the month, v161 against v162 in pairs: 970/1070, 826/907, 951/972 ms — about +7 % (164 more seats for the careers and ages; within the plan's 10 %). The meter is made only when a screen shows it, once a day (`RP162`).
+
+**Clean.** `dup.js` 0 (twice); `reach.js` removed v34's first `extPage26("under","Officials",…)` (v162 registers the wrapped page) and lists only the three kept names.
+
+**Tests.** `v162.js` (15 checks, both heights), group `people`.

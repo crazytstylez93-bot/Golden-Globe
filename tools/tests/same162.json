@@ -1,0 +1,5 @@
+{
+"about": "v162: the 164 new seats of the governments (ids g162_…). same25.js counts a key or a Registry row id that matches `key` as a person of this version. (`val` matches nobody: same25 reads `key` only when a `val` is given.)",
+"key": "g162_",
+"val": "^ never $"
+}
