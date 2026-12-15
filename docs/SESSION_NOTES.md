@@ -2781,3 +2781,26 @@ Six lines "passed when run again": `v41` (at both heights), `v52`, `v89`, `v81`,
 **Clean.** `dup.js` 0 (twice); `reach.js` removed v34's first `extPage26("under","Officials",…)` (v162 registers the wrapped page) and lists only the three kept names.
 
 **Tests.** `v162.js` (15 checks, both heights), group `people`.
+
+## Session 93 — v163: governments bite and change (2026-12-15; the owner: "Start Session 93")
+
+**What was there to bite on.** The Plug's drops already roll a pickup risk (`pickupRisk24`: heat, car, size, escort); hub loads already travel for days (`ship31`, rolled on arrival by v80's `truck80` / `chance80`); washing goes through `launder` (10 % fee); trips and voyages go abroad (`v43b`, places with their country); cases name men (`c.team`, `c.sus42`); v161 hands seats over (`seat34`). v163 wraps these and adds nothing a player must click.
+
+**The bites.** Customs: the US meter (+1 point of pickup risk for every 10 below zero), a US border crackdown (+6), the supplier's own country. Ports: a storm shuts a port for days (loads wait and go on); a country under −60 shuts its ports to us and seizes a load kept out three weeks. The road: v80's chance of a stop +4 in a US border crackdown. The banks: FATF's grey list (+5 % on a wash, +10 % on the black list); a US banking clampdown freezes washing while the US meter is under −40. Extradition: a man named in an open case is arrested where he lands (25 % with a treaty, more when that country dislikes us); Luis gets only his lawyer's warning. The ambassador warns once when a country falls to "watched" or lower.
+
+**The change.** Every country votes on its own seeded calendar (terms 3–6 years; the US in January after the vote). Half the time the government changes: a new head and about 60 % of the cabinet, strangers all — a man of ours in it is lost — and the new government's meter is pulled halfway to zero and comes back over a year. A minister of ours (rank 4+) can fall when a case of ours in his country reaches stage 2 ("named in the case …").
+
+**The world calendar.** Worked out from the seed, never stored: storms at 21 ports in their seasons, border and banking clampdowns; the month's news on the 1st (only what touches us), the line at the top of the Governments box, each government's popup ("⚖️ What it does to you") and the country panel line.
+
+**A choice of mine.** A new game already stands at about −25 with Washington (v162 counts the heat of the district we work in), so the bank freeze needs −40, not zero; customs start at +3. [PROPOSED] like every number of `V163`.
+
+**Lag.** v163's own work on the heavy game's 1st: `tick163` 8–16 ms (elections 6–7, ambassadors 3–4, the calendar under 1), the `rep162` wrapper 2–3 ms. Whole-day runs of the same file scatter by ±150 ms (one run 1,945); twelve pairs, v162 against v163, in both orders: median 975 → 1,065 ms (about +9 %, within the plan's 10 %).
+
+**Tests.** `v163.js` (12 checks, both heights), group `money`.
+
+**The battery** (`BOTH=1 node run.js full`, the two heights run side by side; 149 tests each). Failed first, all fixed or proven and passed alone:
+- `v48` (1440): a Start here button that is neither "now" nor ready (v159) had no background and took the browser's grey — contrast 3.1. Fixed with CSS in the v163 block.
+- `v90`, `v91` (1440), `v154` (1440): they counted v162's four new seats a country as their own (the seats carry `v90` and a `y:` scope). The tests now leave `g162` seats to `v162.js` — the people group of Session 92 did not include them.
+- `v128` (1440): after a reload the clock ran ~2 s and could reach the 1st, where v161's careers hand seats to new names; the test now saves the game paused.
+- `v108` (both heights): "standing still longer: a trick" got the Path's hint while two batteries loaded the CPU (the test fakes clock ages); it fails the same way on main's v160 file under load and passes alone at both heights (50/50).
+All other runs passed; every re-run passes. `audit30`: no errors (649 s). Merged into `main` after it.

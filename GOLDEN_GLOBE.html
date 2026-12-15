@@ -40726,6 +40726,187 @@ function post162(n){const pop=$("#modal .pop.pf49");if(!pop||pop.querySelector("
 TUTOR["under|Officials"]+="\n🏛️ Governments (v162): every country the game has officials in has a government — its cabinet (the head of government, interior, justice, finance, defence, the central bank, intelligence, the national police), the US federal chain from the President down, eight blocs (NATO, the EU, the African Union, ASEAN, the OAS, Mercosur, the Arab League, the Pacific Islands Forum) and three world bodies (the UN, Interpol, the money watchdog). Every official answers to his government; an official's page says to whom. The meter −100 … +100 is your name with each one [PROPOSED weights]: officials on your payroll, your legal name, the heat where you work, open cases, the holdings' projects, the papers. It only shows for now.";
 TUTOR["fin|under:Officials"]=TUTOR["under|Officials"];
 /* ===================== end v162 ===================== */
+/* ===================== v163: governments bite and change (Session 93) ===================== */
+/* The meter of v162 now does things. Customs search the Plug's loads harder; a port shuts for a storm or for a government turned against
+   you; the money watchdog's grey list makes washing dearer and a banking clampdown freezes it; a man named in a case is picked up on a trip
+   and handed to the Americans; an ambassador warns when a country turns. Governments change: seeded elections bring a new government that
+   knows less of you (the meter is pulled toward zero and comes back over a year), and a minister of yours falls when a case reaches him.
+   A seeded world calendar (storms at ports, border and banking clampdowns) is worked out from the seed, never stored.
+   Lazy state G.v163 (v163Fix, never in newState): bd {gov: band of the meter}, el {gov: the day of its new government}, fz {key: told}, seq, log. */
+const V163={ /* how hard each effect bites [PROPOSED] */
+	cus:{per:10,cap:10,friend:2,friend2:4,border:6,home:3,homeEnemy:5,homeB:3},	/* customs: pickup-risk points at a drop of bought kilos */
+	road:{border:4,enemy:3},						/* points on v80's chance of a stop on the road, a run */
+	port:{enemy:-61,seize:21},						/* a country under −60 shuts its ports; a load kept out 21 days is seized */
+	grey:{watched:-21,enemy:-61,w:.05,e:.10},				/* the money watchdog: grey list +5 % on a wash, black list +10 % */
+	frz:{us:-40},								/* a US banking clampdown freezes washing while the US meter is under this */
+	ex:{treaty:.25,other:.10,none:.15,low:50,friend:20,cut:.5,max:.8,hold:60,fed:2},	/* extradition on a trip */
+	amb:{from:3},								/* an ambassador speaks when his country falls to "watched" (band 3) or lower */
+	el:{change:.5,cab:.6,reset:.5,days:365},				/* an election: the government changes half the time, 60 % of its cabinet goes */
+	min:{rk:4,st:[0,0,.03,.06,.1],cap:.25,max:2,fed:2},			/* a minister of yours named in a case: the chance a month by the case's stage */
+	cal:{border:.05,borderUS:.10,bank:.03,bankUS:.05}			/* the world calendar: a clampdown's chance a month */
+};
+const MN163=["January","February","March","April","May","June","July","August","September","October","November","December"];
+/* the ports the calendar can shut: city, what strikes, the chance a month in season, the months (0 = January) [PROPOSED] */
+const PORT163=[["Houston","hurricane",.10,[5,6,7,8,9,10]],["Miami","hurricane",.14,[5,6,7,8,9,10]],["New York City","hurricane",.03,[7,8,9]],["Philadelphia","hurricane",.02,[7,8,9]],
+	["Los Angeles","winter storm",.02,[0,1,2,11]],["San Diego","winter storm",.02,[0,1,2,11]],["San Francisco","winter storm",.03,[0,1,2,11]],
+	["Hong Kong","typhoon",.12,[5,6,7,8,9]],["Tokyo","typhoon",.08,[7,8,9]],["Bangkok","flood",.05,[8,9,10]],["Sydney","storm",.03,[0,1,2]],["Melbourne","storm",.02,[5,6,7]],
+	["Auckland","cyclone",.03,[0,1,2]],["London","winter storm",.03,[10,11,0,1]],["Amsterdam","winter storm",.03,[10,11,0,1]],["Naples","storm",.02,[10,11,0]],["Palermo","storm",.02,[10,11,0]],
+	["Lagos","flood",.04,[5,6,8,9]],["Casablanca","storm",.02,[11,0,1]],["Dubai","sandstorm",.02,[2,3,4]],["Buenos Aires","storm",.02,[8,9,10]]];
+/* a head of government's term in years; the rest 4 [PROPOSED] */
+const TERM163={"Mexico":6,"Russia":6,"Philippines":6,"China":5,"Italy":5,"United Kingdom":5,"South Africa":5,"Peru":5,"Cuba":5,"Jamaica":5,"Bolivia":5,"Paraguay":5,"Malaysia":5,"Myanmar":5,
+	"Guinea-Bissau":5,"Papua New Guinea":5,"United Arab Emirates":5,"Morocco":5,"Australia":3,"New Zealand":3};
+/* a supplier's home country (the cartels' own rows) */
+const SUPC163=new Map();try{SYN.forEach(s=>SUPC163.set(s[0],String(s[2]).split(/ \(| \//)[0].trim()));}catch(e){}
+
+function v163Fix(){if(!G.v163)G.v163={bd:{},el:{},fz:{},seq:0,log:[]};const V=G.v163;V.bd=V.bd||{};V.el=V.el||{};V.fz=V.fz||{};V.log=V.log||[];V.seq=V.seq||0;return V;}
+function log163(x){const V=v163Fix();V.log.push({d:Math.floor(G.t),x});if(V.log.length>60)V.log.splice(0,V.log.length-60);}
+function us163(c){return c==="United States"||c==="USA"?USA23:c;}
+function rv163(c){c=us163(c);return gov162("c:"+c)?rep162("c:"+c).v:0;}
+function band163(v){return Math.max(0,V162.word.findIndex(w=>v>=w[0]));}
+function cty163(city){const q=q31(city);return us163((q&&q.k)||ctryOfCity162(city)||USA23);}
+
+/* ---------- the world calendar: worked out from the seed, never stored ---------- */
+const CAL163=new Map();
+function cal163(y,m){const k=G.seed+"|"+y+"|"+m;if(CAL163.has(k))return CAL163.get(k);const L=[],dim=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+	PORT163.forEach(([city,kind,p,mo])=>{if(!mo.includes(m)||frac(G.seed,"st163",city,y,m)>=p)return;const d0=1+Math.floor(frac(G.seed,"st163d",city,y,m)*(dim-4)),len=4+Math.floor(frac(G.seed,"st163l",city,y,m)*7);
+		L.push({k:"storm",kind,city,ctry:cty163(city),d0,d1:Math.min(dim,d0+len-1)});});
+	govs162().filter(g=>g.kind==="ctry").forEach(g=>{const us=g.c===USA23;
+		if(frac(G.seed,"bd163",g.c,y,m)<(us?V163.cal.borderUS:V163.cal.border))L.push({k:"border",ctry:g.c,d0:1,d1:dim});
+		if(frac(G.seed,"bk163",g.c,y,m)<(us?V163.cal.bankUS:V163.cal.bank))L.push({k:"bank",ctry:g.c,d0:1,d1:dim});});
+	if(CAL163.size>48)CAL163.clear();CAL163.set(k,L);return L;}
+function now163(day){const D=dateOf(day);return cal163(D.y,D.m).filter(e=>D.d>=e.d0&&D.d<=e.d1);}
+function on163(k,ctry,day,city){if(day==null)day=Math.floor(G.t);return now163(day).find(e=>e.k===k&&(city?e.city===city:e.ctry===ctry))||null;}
+function cn163(c){return c===USA23?"the United States":c;}
+function txt163(e){const M=MN163[dateOf(Math.floor(G.t)).m];
+	if(e.k==="storm")return `🌀 A ${e.kind} at ${e.city}: the port is shut ${e.d0}–${e.d1} ${M}; loads to ${e.city}${e.city==="Los Angeles"?" and abroad":""} wait.`;
+	if(e.k==="border")return `🛂 A border crackdown in ${cn163(e.ctry)} all ${M}: every load is searched${e.ctry===USA23?" — the Plug's drops are riskier, trucks are stopped more":" — loads leaving it are riskier"}.`;
+	return `🏦 A banking clampdown in ${cn163(e.ctry)} all ${M}: the banks report every wash${e.ctry===USA23?" — washing freezes while the United States' meter is under −40":""}.`;}
+/* the events of a month that touch us: home, the countries we ship to, buy from, hold buildings in */
+function mine163(){const S=new Set([USA23]);try{hubCities31().forEach(c=>S.add(cty163(c)));}catch(e){}try{dl24().deals.forEach(d=>{if(d.left>0&&SUPC163.get(d.sup))S.add(SUPC163.get(d.sup));});}catch(e){}
+	try{(G.own||[]).forEach(o=>{const c=ctryOf162(o.dist);if(c)S.add(c);});}catch(e){}return S;}
+
+/* ---------- 1. customs at the Plug's drops (pickup risk) ---------- */
+function cus163(d,day){const rows=[];if(!d||d.side!=="buy")return {n:0,rows};const us=rv163(USA23);
+	if(us<0)rows.push([`🦅 The United States' meter (${us})`,Math.min(V163.cus.cap,Math.round(-us/V163.cus.per))]);else if(us>=60)rows.push(["🦅 Friends at US customs",-V163.cus.friend2]);else if(us>=20)rows.push(["🦅 Friends at US customs",-V163.cus.friend]);
+	if(on163("border",USA23,day))rows.push(["🛂 A border crackdown in the United States",V163.cus.border]);
+	const hc=SUPC163.get(d.sup);if(hc&&gov162("c:"+hc)){const v=rv163(hc);if(v<-60)rows.push([`🏛️ ${hc} is against you`,V163.cus.homeEnemy]);else if(v<-20)rows.push([`🏛️ ${hc} watches you`,V163.cus.home]);
+		if(on163("border",hc,day))rows.push([`🛂 A border crackdown in ${hc}`,V163.cus.homeB]);}
+	return {n:rows.reduce((s,r)=>s+r[1],0),rows};}
+{const _pr=pickupRisk24;pickupRisk24=function(d){const r=_pr.apply(this,arguments);if(!G||typeof r!=="number"||!d||d.side!=="buy")return r;let c=0;try{c=cus163(d).n;}catch(e){}return c?clamp(r+c,1,60):r;};}
+
+/* ---------- 2. ports: a load to a shut port waits; a country against you seizes it after three weeks ---------- */
+function port163(city,day){const st=on163("storm",null,day,city);if(st)return {why:`a ${st.kind} shut the port of ${city}`,k:"storm"};
+	const c=cty163(city);if(c===USA23)return null;const la=on163("storm",null,day,"Los Angeles");if(la)return {why:`a ${la.kind} shut the port of Los Angeles`,k:"storm"};
+	if(gov162("c:"+c)&&rv163(c)<=V163.port.enemy)return {why:`${c} shut its ports to your cargo`,k:"enemy"};return null;}
+{const _h=hubDaily31;hubDaily31=function(day){if(MAPWIN||!G||!G.v31||!G.v31.ship.length)return _h.apply(this,arguments);const V=G.v31,held=[],lost=[];
+	try{V.ship.forEach(s=>{if(s.at>day)return;const P=port163(s.city,day);if(!P)return;s.at=day+1;s.w163=(s.w163||0)+1;if(P.k==="enemy"&&s.w163>=V163.port.seize)lost.push(s);else if(s.w163===1)held.push([s,P]);});
+		if(lost.length){V.ship=V.ship.filter(s=>!lost.includes(s));lost.forEach(s=>V.log.push({d:day,x:`⚓ Seized at the port: ${num(s.kg,1)} kg ${pn31(s.prod).toLowerCase()} for ${s.city}.`}));
+			alert({ic:"⚓",imp:1,cat:"law",title:"A load seized at a closed port",lines:[`${lost.map(s=>`${num(s.kg,1)} kg ${pn31(s.prod).toLowerCase()} for ${s.city}`).join(", ")}: three weeks outside a port that no longer lets your cargo in — the customs took it.`,"Raise your name with that government (its popup on the Officials page) before you ship there again."]});}
+		if(held.length)alert({ic:"🌀",imp:0,cat:"ops",title:"Loads wait outside a shut port",lines:held.slice(0,4).map(([s,P])=>`${num(s.kg,1)} kg ${pn31(s.prod).toLowerCase()} for ${s.city}: ${P.why}. It waits and goes on when the port opens.`)});}catch(e){console.warn("v163",e);}
+	return _h.apply(this,arguments);};}
+/* a stop on the road: v80's chance a run (trucks and the bikers' routes) gains points in a US border crackdown or with Washington against you */
+function road163(day){const R=[];try{if(on163("border",USA23,day))R.push(["🛂 A border crackdown in the United States (v163)",V163.road.border]);if(rv163(USA23)<=V163.port.enemy)R.push(["🦅 Washington against you (v163)",V163.road.enemy]);}catch(e){}return R;}
+function addRd163(R){if(!R||!G)return R;const A=road163(Math.floor(G.t));if(!A.length)return R;return Object.assign({},R,{p:Math.round((R.p+A.reduce((s,x)=>s+x[1],0))*10)/10,rows:(R.rows||[]).concat(A)});}
+{const _t=truck80;truck80=function(){return addRd163(_t.apply(this,arguments));};}
+{const _c=chance80;chance80=function(c,city){const R=_c.apply(this,arguments);return R&&R.p?addRd163(R):R;};}
+
+/* ---------- 3. the money watchdog's grey list, and a frozen bank ---------- */
+function grey163(){const v=rep162("w:fatf").v;return v<=V163.grey.enemy?V163.grey.e:v<=V163.grey.watched?V163.grey.w:0;}
+function frz163(day){const b=on163("bank",USA23,day);return b&&rv163(USA23)<V163.frz.us?b:null;}
+{const _la=launder;launder=function(id,amt){if(MAPWIN||!G)return _la.apply(this,arguments);const day=Math.floor(G.t),D=dateOf(day);
+	if(frz163(day)){const W=v163Fix(),k="frz|"+D.y+"|"+D.m;toast("🧊 The bank froze your washing — a banking clampdown in the United States.");
+		if(!W.fz[k]){W.fz[k]=1;alert({ic:"🧊",imp:1,cat:"money",title:"The bank froze your washing",lines:[`A banking clampdown in the United States all ${MN163[D.m]}, and your name in Washington is under −40 (${rv163(USA23)}): no wash goes through until it ends.`,"Officials of the US government on your payroll lift the meter (Officials › 🏛️ Governments)."]});}return;}
+	const before=((G.laund||{})[id])||0,r=_la.apply(this,arguments),d=(((G.laund||{})[id])||0)-before,x=grey163();
+	if(d>0&&x>0){const fee=Math.round(d*x);G.bank-=fee;log("money",`🏳️ The grey list: the bank kept ${money(fee)} more of a wash (${Math.round(x*100)} %).`);toast(`🏳️ Grey-listed: the bank kept ${money(fee)} more.`);}return r;};}
+
+/* ---------- 4. extradition: a man named in an open case is picked up where he lands ---------- */
+function sus163(){const S=new Set();try{openCases().forEach(c=>{if(c.stage<1)return;(c.team||[]).forEach(n=>S.add(n));(c.sus42||[]).forEach(x=>S.add(x.n));if(c.sus)S.add(c.sus);});}catch(e){}return S;}
+function exr163(c){c=us163(c);if(!c||c===USA23)return 0;const g=gov162("c:"+c);if(!g)return V163.ex.none;const tr=blocsOf162(c).some(B=>B.m.includes(USA23));
+	let p=tr?V163.ex.treaty:V163.ex.other;const v=rv163(c);if(v<0)p*=1+(-v)/V163.ex.low;else if(v>=V163.ex.friend)p*=V163.ex.cut;return Math.min(V163.ex.max,Math.round(p*100)/100);}
+function trip163(t){try{if(t.k==="voy"){const R=VY43B.find(v=>v[0]===t.pid);return R?[...new Set(R[4].split(" ").map(id=>(pl43b(id)||{}).c).filter(Boolean).map(us163))]:[];}const P=pl43b(t.pid);return P?[us163(P.c)]:[];}catch(e){return [];}}
+function ex163(t,day){const C=trip163(t).filter(c=>c!==USA23);if(!C.length)return [];const S=sus163();if(!S.size)return [];const [wc,wp]=C.map(c=>[c,exr163(c)]).sort((a,b)=>b[1]-a[1])[0],took=[];
+	t.who.forEach(n=>{if(!S.has(n))return;if(n==="Luis Virelli"){if(wp>=.2)alert({ic:"✈️",imp:1,cat:"law",title:`Your lawyer about ${wc}`,lines:[`You are named in an open case, and ${wc} hands such men to the Americans (${Math.round(wp*100)} %). You travel on the family's papers and come home — this time.`]});return;}
+		if(frac(G.seed,"ex163",t.id,n)<wp){took.push(n);G.crewState[n]={st:"arrested",until:day+V163.ex.hold};}});
+	if(!took.length)return [];t.who=t.who.filter(n=>!took.includes(n));if(!t.who.length)t.st="off";G.v43b.ver++;G.heatFed=(G.heatFed||0)+V163.ex.fed*took.length;
+	alert({ic:"✈️",imp:1,cat:"law",title:`Picked up in ${wc}`,lines:[`${took.join(", ")} — named in an open case at home — ${took.length>1?"were":"was"} arrested at the airport in ${wc} and handed to the US marshals (${Math.round(wp*100)} % in a country ${blocsOf162(wc).some(B=>B.m.includes(USA23))?"that shares a treaty with Washington":"that owes Washington a favour"}).`,`Held for ${V163.ex.hold} days; the federal heat rises by ${V163.ex.fed*took.length}.`]});
+	log163(`✈️ ${took.join(", ")} picked up in ${wc}.`);return took;}
+{const _s=start43b;start43b=function(t,day){const r=_s.apply(this,arguments);if(MAPWIN||!G||!t||t.st!=="on")return r;try{ex163(t,day);}catch(e){console.warn("v163",e);}return r;};}
+
+/* ---------- 5. governments change: elections, a new government, a minister named in a case ---------- */
+function term163(c){return TERM163[c]||4;}
+function elMonth163(c){return c===USA23?0:Math.floor(frac(G.seed,"elm163",c)*12);}
+function elYear163(c,y){if(c===USA23)return md161(y,4)===1;const T=term163(c),off=Math.floor(frac(G.seed,"ely163",c)*T);return md161(y-2026-off,T)===0;}
+function nextEl163(c,day){const D=dateOf(day),m=elMonth163(c);for(let y=D.y;y<D.y+8;y++)if(elYear163(c,y)&&(y>D.y||m>D.m))return {y,m};return null;}
+function ev163(b,why,txt,from,day,stranger){const was=onPay(b.id),old=b.n,touch=was||(G.bintro||{})[b.id]||(G.met||{})[old];let s=null;
+	CAR161=1;NOLOW161=stranger?1:0;try{s=seat34(b.id,why);}finally{CAR161=0;NOLOW161=0;}if(!s)return null;
+	if(from){s.from=from;const S=G.v34.seat[b.id];if(S)S.from=from;const g=G.v34.gone.find(x=>x.id===b.id&&x.n===old);if(g)g.from=from;}
+	if(touch||s.ours||b.rk>=V161.big)seatAlert34(s,txt);return s;}
+function el163(day){const D=dateOf(day),W=v163Fix(),out=[];
+	govs162().filter(g=>g.kind==="ctry").forEach(g=>{const c=g.c;if(D.m!==elMonth163(c)||!elYear163(c,D.y))return;const h=head162(g);if(!h)return;
+		if(frac(G.seed,"vote163",c,D.y)>=V163.el.change){log163(`🗳️ ${cn163(c)}: ${h.n} keeps the government.`);return;}
+		const was=h.n,v0=rv163(c),s=ev163(h,"lost the election","out — the government lost the vote","the new government",day,1);if(!s)return;W.el[g.id]=day;
+		const lost=[];let mine=0;(c===USA23?CAB162.usa:CAB162.ctry).forEach(r=>{const b=seatOf162(g,r);if(!b||b===h)return;if(frac(G.seed,"cab163",b.id,D.y)>=V163.el.cab)return;const ours=onPay(b.id);
+			const x=ev163(b,"left with the old government","gone with the old government","named by the new government",day,1);if(x){lost.push(x);if(ours&&!x.ours)mine++;}});
+		out.push({c,was,nn:s.nn,lost:lost.length});log163(`🗳️ ${cn163(c)}: a new government — ${s.nn} for ${was}; ${lost.length} of the cabinet go.`);
+		if(c===USA23||v0||g.seats.some(b=>onPay(b.id))||mine)alert({ic:"🗳️",imp:1,cat:"law",title:`A new government in ${cn163(c)}`,lines:[`${was} is out; ${s.nn} leads ${cn163(c)} now, and ${lost.length} of the cabinet changed${mine?` — ${mine} of them were yours`:""}.`,
+			`A new government knows less of you: its meter (${v0>0?"+":""}${v0}) is pulled halfway to zero and comes back over a year.`]});});
+	return out;}
+{const _r=rep162;rep162=function(id){const R=_r.apply(this,arguments);if(!G||!G.v163||!R||!/^c:/.test(id))return R;const d0=G.v163.el[id];if(d0==null)return R;const age=Math.floor(G.t)-d0;
+	if(age<0||age>=V163.el.days)return R;const f=V163.el.reset*(1-age/V163.el.days),v=Math.round(R.v*(1-f));if(v===R.v)return R;
+	return {v,parts:R.parts.concat([[`🗳️ A new government since ${fmtDate(d0,1)} — it knows less of you`,v-R.v]]),avg:R.avg};};}
+function min163(day){const D=dateOf(day),W=new Map(),out=[];
+	openCases().forEach(c=>{const w=V163.min.st[Math.min(4,c.stage)]||0;if(!w)return;const k=ctryOf162(c.dist)||USA23,x=W.get(k)||{w:0,c:null};x.w+=w;if(!x.c||c.stage>x.c.stage)x.c=c;W.set(k,x);});
+	for(const [c,x] of W){const g=gov162("c:"+c);if(!g)continue;const p=Math.min(V163.min.cap,x.w);
+		for(const b of g.seats){if(out.length>=V163.min.max)break;if(!onPay(b.id)||b.rk<V163.min.rk||frac(G.seed,"min163",b.id,b.n,D.y,D.m)>=p)continue;
+			const old=b.n,s=ev163(b,"named in a case",`named in the case “${x.c.title}” — the payments to him came out`,"",day,0);if(!s)continue;out.push(s);
+			if(c===USA23)G.heatFed=(G.heatFed||0)+V163.min.fed;log163(`📁 ${old} (${b.t}, ${b.place}) fell: named in the case “${x.c.title}”.`);}}
+	return out;}
+
+/* ---------- 6. the ambassador's warning ---------- */
+function amb163(day,first){const W=v163Fix(),out=[];govs162().filter(g=>g.kind==="ctry"&&g.c!==USA23).forEach(g=>{const v=rv163(g.c),b=band163(v),o=W.bd[g.id];W.bd[g.id]=b;
+	if(o==null||first||b<=o||b<V163.amb.from)return;out.push(g.c);
+	alert({ic:"🎩",imp:1,cat:"law",title:`A warning from the embassy of ${g.c}`,lines:[`The ambassador of ${g.c} asked for a word on behalf of ${(head162(g)||{}).n||"his government"}: "${b>=4?"My government now treats your people as enemies of the state.":"My government is watching your people."}" The meter stands at ${v} — ${word162(v)[1]}.`,
+		`${b>=4?"Its ports are shut to your cargo; ":""}loads leaving ${g.c} are searched harder, and a man of yours named in a case who lands there may be handed to the Americans (${Math.round(exr163(g.c)*100)} %).`]});});
+	return out;}
+
+/* ---------- the 1st of the month ---------- */
+function tick163(day){if(MAPWIN||!G||!W2||!W2.bribes)return;const D=dateOf(day);if(D.d!==1)return;const W=v163Fix(),first=!Object.keys(W.bd).length;
+	el163(day);min163(day);amb163(day,first);
+	const M=mine163(),L=cal163(D.y,D.m).filter(e=>M.has(e.ctry));if(L.length)alert({ic:"🌍",imp:0,cat:"law",title:`The world in ${MN163[D.m]}`,lines:L.slice(0,6).map(txt163)});
+	Object.keys(W.fz).forEach(k=>{const [,y,m]=k.split("|");if((D.y-y)*12+(D.m-m)>12)delete W.fz[k];});}
+{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);try{tick163(day);}catch(e){console.warn("v163",e);}return r;};}
+
+/* ---------- the screens: what a government does to you ---------- */
+function bites163(id){const g=gov162(id),day=Math.floor(G.t),R=[];if(!g)return R;
+	if(g.kind==="ctry"){const c=g.c,us=c===USA23;
+		if(us){const k=cus163({side:"buy"},day);R.push(["🛂 Customs on the Plug's drops",k.n?`${k.n>0?"+":""}${k.n} points of pickup risk`+(k.rows.length?" — "+k.rows.map(r=>r[0]).join(", "):""):"nothing extra",k.n>0?"bad":k.n<0?"ok":""]);
+			const F=frz163(day),b=on163("bank",USA23,day);R.push(["🏦 The banks",F?"washing frozen until the clampdown ends":b?"a clampdown, but your name holds: washing goes on":"washing goes on",F?"bad":""]);}
+		else{let n=0;const v=rv163(c);if(v<-60)n+=V163.cus.homeEnemy;else if(v<-20)n+=V163.cus.home;if(on163("border",c,day))n+=V163.cus.homeB;
+			R.push(["🛂 Customs on loads leaving it",n?`+${n} points of pickup risk on a drop from its cartels`:"nothing extra",n?"bad":""]);
+			const P=v<=V163.port.enemy;R.push(["⚓ Its ports",P?`shut to your cargo — a load kept out ${V163.port.seize} days is seized`:"open",P?"bad":"ok"]);
+			const x=exr163(c);R.push(["✈️ Extradition",`${Math.round(x*100)} % that a man of yours named in an open case is handed to the Americans when he lands${blocsOf162(c).some(B=>B.m.includes(USA23))?" (a treaty with Washington)":""}`,x>=.3?"bad":""]);}
+		const st=now163(day).filter(e=>e.k==="storm"&&e.ctry===c);st.forEach(e=>R.push(["🌀 A storm",`the port of ${e.city} is shut until the ${e.d1}th`,"bad"]));
+		const N=nextEl163(c,day),E=G.v163&&G.v163.el[id];R.push(["🗳️ The next government",`${N?`${MN163[N.m]} ${N.y}`:"—"} (a term of ${c===USA23?4:term163(c)} years; it changes half the time)${E!=null&&day-E<V163.el.days?` · new since ${fmtDate(E,1)}`:""}`,""]);
+		const L=cal163(dateOf(day).y,dateOf(day).m).filter(e=>e.ctry===c&&e.k!=="storm");L.forEach(e=>R.push([e.k==="border"?"🛂 This month":"🏦 This month",txt163(e).replace(/^\S+ /,""),"bad"]));}
+	else if(g.kind==="world"&&g.Wb.id==="fatf"){const x=grey163();R.push(["🏳️ The grey list",x?`you are ${x>=V163.grey.e?"black":"grey"}-listed: every wash costs ${Math.round(x*100)} % more`:"not listed — washing costs what it costs",x?"bad":"ok"]);}
+	else if(g.kind==="world"&&g.Wb.id==="interpol"){R.push(["✈️ Red notices","a man named in an open case is picked up abroad — each country's own chance stands in its popup",""]);}
+	return R;}
+function box163(id){const R=bites163(id);if(!R.length)return "";return `<div class="gv163"><h4>⚖️ What it does to you</h4>${T(["","Now"],R.map(r=>[esc(r[0]),`<span class="${r[2]}">${esc(r[1])}</span>`]))}</div>`;}
+const HOW163="A meter from −100 to +100 [PROPOSED weights]: officials on your payroll, your legal name, the heat where you work, open cases, Virelli Cultural Holdings' projects and the papers. Since v163 it bites: customs, ports, the grey list, extradition, an ambassador's warning — and a new government knows less of you.";
+{const _p=pop162;pop162=function(id){const r=_p.apply(this,arguments);try{const B=[...document.querySelectorAll(".gv162 .bd62")].pop();if(B){const h=box163(id);if(h)B.insertAdjacentHTML("beforeend",h);}
+	const f=[...document.querySelectorAll(".gv162 .gv162n")].pop();if(f)f.textContent=HOW163;}catch(e){console.warn("v163",e);}return r;};}
+function line163(c){const g=gov162("c:"+c);if(!g)return "";const day=Math.floor(G.t),N=nextEl163(c,day),o=[];
+	if(c!==USA23){const v=rv163(c);o.push(v<=V163.port.enemy?`<b class="bad">⚓ ports shut to you</b>`:"⚓ ports open");o.push(`✈️ extradition ${Math.round(exr163(c)*100)} %`);}
+	else{const k=cus163({side:"buy"},day).n;o.push(`🛂 customs ${k>0?"+":""}${k}`);if(frz163(day))o.push(`<b class="bad">🧊 washing frozen</b>`);}
+	now163(day).filter(e=>e.ctry===c).forEach(e=>o.push(`<b class="bad">${e.k==="storm"?"🌀 "+esc(e.city):e.k==="border"?"🛂 border crackdown":"🏦 banking clampdown"}</b>`));
+	if(N)o.push(`🗳️ ${MN163[N.m].slice(0,3)} ${N.y}`);return `<div class="gv163y" data-gv162="c:${esc(c)}">${o.join(" · ")}</div>`;}
+{const _pn=panel162;panel162=function(c){const h=_pn.apply(this,arguments);if(!h)return h;try{return h+line163(c);}catch(e){return h;}};}
+{const _gb=govBox162;govBox162=function(){const h=_gb.apply(this,arguments);try{const D=dateOf(Math.floor(G.t)),L=cal163(D.y,D.m);if(!L.length)return h;
+	const t=`<p class="gv163w">🌍 ${MN163[D.m]}: ${L.slice(0,8).map(e=>`<a class="lnk" data-gv162="c:${esc(e.ctry)}">${esc(e.k==="storm"?`a ${e.kind} at ${e.city}`:e.k==="border"?`a border crackdown in ${cn163(e.ctry)}`:`a banking clampdown in ${cn163(e.ctry)}`)}</a>`).join(" · ")}${L.length>8?" …":""}</p>`;
+	const i=h.indexOf("</summary>");return i<0?h:h.slice(0,i+10)+t+h.slice(i+10);}catch(e){return h;}};}
+TUTOR["under|Officials"]+="\n⚖️ Governments bite (v163): under −20 a country searches loads leaving it harder and may hand a man of yours named in an open case to the Americans when he lands; under −60 it shuts its ports to your cargo (a load kept out three weeks is seized). The United States' own meter moves customs at the Plug's drops; the money watchdog's grey list makes every wash dearer, and a US banking clampdown freezes washing while your name in Washington is under −40. A government changes at its election half the time — a new one knows less of you; a minister of yours falls when a case of yours reaches stage 2. The world calendar (storms at ports, border and banking clampdowns) stands at the top of the 🏛️ Governments box.";
+TUTOR["fin|under:Officials"]=TUTOR["under|Officials"];
+/* ===================== end v163 ===================== */
 
 
 
@@ -44922,6 +45103,15 @@ p.ey139.pt141{margin:6px 0 10px}
 .gv162x{margin-top:10px;border-top:1px solid #5a4632;padding-top:8px}
 .gv162y,.gv162o{margin:8px 0;padding:6px 10px;border:1px solid #5a4632;border-radius:4px;background:rgba(201,162,74,.08);font-size:15px}
 /* end v162 css */
+/* v163: governments bite */
+.gv163{margin-top:14px;border-top:1px solid #5a4632;padding-top:8px}.gv163 h4{margin:0 0 6px}
+.gv163 .bad,.gv163y .bad,.gv163w .bad{color:#e88a78}.gv163 .ok{color:#a9c97e}
+.gv163y{margin:6px 0;padding:6px 10px;border:1px solid #5a4632;border-radius:4px;font-size:14px;line-height:1.5;cursor:pointer}
+.gv163w{margin:6px 0 10px;line-height:1.6;font-size:15px;color:#e9d3a1}
+/* v163 fixes v159: a Start here button that is neither "now" nor ready took the browser's grey (v48: contrast 3.1) */
+.sh159 .buy:not(.g):not(.ok159),.hd159 .buy{background:linear-gradient(#4a3524,#2c1f15);border-color:#8a6a3e;color:#f0dfb8}
+.sh159 .buy:not(.g):not(.ok159):hover,.hd159 .buy:hover{background:linear-gradient(#5a412c,#36261a)}
+/* end v163 css */
 
 
 
