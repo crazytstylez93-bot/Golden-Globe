@@ -117,6 +117,7 @@ Missions is where you send people to do the dirty work, and you never play the j
 
 | Sub-tab | What it is for |
 |---|---|
+| 🧭 Start here (v159) | The first sub-tab (Session 90, the owner): the next fifteen steps of the Path from where you stand, across the chapter lines — the gold card is the step the Path waits for, a step already met shows ✔ READY and counts the moment the steps before it are done; each card has its HOW, its progress, its reward and GO. 🎯 The whole Path opens The Path. The Codex's Start here shows the same cards. |
 | The Path (v113) | The one road: 20 chapters in four acts — Bone 17 takes the street (1–5), La Cattedrale (6–10), the States (11–15), the World (16–20). Each chapter opens with a poster (the objective, four choices) and has 3–7 steps with GO and HOW. The Master Plans' steps are on it. Stories never open by themselves: they wait as candles. |
 | Master Plans (v113) | Seven steps each: Los Angeles (Bone 17: lieutenants, the Set Commander, the City Crown), La Cattedrale Ascends (the cartel: HQ, Council, made men, the research lab, the Capo of California) and every city (a port and the border have their own fourth step). A city's next story poster comes when its plan moves. |
 | Quests (v113b) | No deadline: a quest waits until you are ready ("no deadline — when you are ready"); nothing fails by the calendar. The Don's decision waits for your answer too. |
@@ -315,3 +316,5 @@ The Menu is the housekeeping page. The game saves itself every in-game week, and
 **v142, v143 (Sessions 82, 83) — Finances › Cases › a file:** between the steps and "What moves the file" stand two parts, each one box when the page folds: ⚖️ THE PROOF (v142: the seven kinds, what the next step needs, the detective, the next move, what they tried; 📋 HOW A FILE CLIMBS) and 🕳️ THE GONE, THE GUARDED, THE TALK (v143: who is gone and the tied files, the safe houses, the reasons to talk with their three buttons). No new tab or sub-tab.
 
 **v144 (Session 84) — Finances › Cases › a file:** a third part stands first, before ⚖️ THE PROOF: ⚖️ THE COURT, THE PRESS, THE RIVALS (one line and three chips — 📰 LEAK TO THE PRESS, 🎯 HAND THEM A RIVAL, 🧷 THE BOARD; during a trial three cards: the judge, the twelve, the witness list). No new tab or sub-tab. The person cards of the file carry the board's marks.
+
+**v158–v160 (Session 90):** Missions opens on **🧭 Start here** (fifteen chained Path steps; The Path second). The Circle › The Council: the drop-down is one button **⚖️ BRING A CHARGE AGAINST…** — a picker with two tabs, ⛪ La Cattedrale and 🦴 Bone 17, every rank from the highest down (an empty rank says "Nobody holds this rank yet."), a search, ＋ more; a name opens the charge. The calendar's **＋ N more** opens the entries that did not fit.

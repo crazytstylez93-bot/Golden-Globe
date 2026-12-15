@@ -97,7 +97,7 @@ r=await p.evaluate(id=>{const d=G.dirty;$('#modal [data-vd46="fine1"]').click();
 await p.evaluate(()=>$("#modal").classList.remove("on"));
 r=await p.evaluate(()=>{const id=do46("charge","Carlo Fen","late");const c=G.v46.ch.find(x=>x.id===id);c.pope=1;ACT46.verdict(id,"fineM");const f=G.v46.fine["Carlo Fen"];const id2=do46("charge","Carlo Fen","talk");const c2=G.v46.ch.find(x=>x.id===id2);c2.pope=1;ACT46.verdict(id2,"banish");return {f:!!f,gone:!G.crew.includes("Carlo Fen")};});
 ok(r.f&&r.gone,"a monthly fine, then banishment");
-await p.evaluate(()=>manage("missions","The Council"));await p.waitForTimeout(300);r=await p.evaluate(()=>({done:$$("#v-circle table tbody tr").length,sel:!!$("#cn46n")}));ok(r.sel&&r.done>=2,"Missions › The Council: bring a charge, the judgements");
+await p.evaluate(()=>manage("missions","The Council"));await p.waitForTimeout(300);r=await p.evaluate(()=>({done:$$("#v-circle table tbody tr").length,sel:!!$("#cn158")/* v158: the charge button */}));ok(r.sel&&r.done>=2,"Missions › The Council: bring a charge, the judgements");
 /* 8. sit-downs */
 await p.evaluate(()=>manage("missions","Sit-downs"));await p.waitForTimeout(400);
 r=await p.evaluate(()=>({t:$$("#v-circle .sd46").length,q:$$("#v-circle .st46s.q").length,sel:$$("#v-circle .cc107 .cb107").length,ls:$$("#v-circle .so107").length}));console.log(JSON.stringify(r));ok(r.t>=1&&r.ls>=3&&r.q>=1&&r.sel===4,"Sit-downs (v107): the gangs in a list, the chosen oval table, ???? for unknown leaders, four chairs for us ("+r.ls+" in the list)");

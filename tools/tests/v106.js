@@ -69,7 +69,12 @@ r=await p.evaluate(()=>({n:G.crew.length,pop:($("#modal .pop")||{}).className||"
 T(pk&&r.n>before,"HIRE · PICK hires a recruit for the seat");T(r.on&&/cw81/.test(r.pop),"and the bagging crew's window comes back");
 await p.evaluate(()=>{const m=$("#modal");m.classList.remove("on");m.innerHTML="";STK32.length=0;});
 /* 5. the Council and the Sit-downs pick through the picker */
-for(const [sec,q] of [["The Council","#cn46n"],["Sit-downs","#v-circle select"]]){
+/* v158: the Council brings a charge through its own picker (La Cattedrale and Bone 17 by rank), not the general seat picker */
+await p.evaluate(()=>manage("circle","The Council"));await p.waitForTimeout(500);
+r=await p.evaluate(()=>{const b=$("#cn158");if(!b)return null;b.click();const M=$("#modal.on .pop");return {sel:!!$("#cn46n"),tabs:M?M.querySelectorAll("[data-tb158]").length:0};});
+T(r&&!r.sel&&r.tabs===2,"The Council: BRING A CHARGE AGAINST… opens the charge picker (La Cattedrale · Bone 17), no drop-down");
+await p.evaluate(()=>{const m=$("#modal");m.classList.remove("on");m.innerHTML="";STK32.length=0;});
+for(const [sec,q] of [["Sit-downs","#v-circle select"]]){
 	await p.evaluate(s=>manage("circle",s),sec);await p.waitForTimeout(500);const el=await p.$(q);if(!el){T(false,sec+": a person drop-down");continue;}
 	const isP=await el.evaluate(s=>isP106(s));if(!isP){T(true,sec+": no drop-down of people on this game (skipped)");continue;}
 	await el.click();await p.waitForTimeout(500);r=await p.evaluate(()=>!!$("#modal.on .pop.st98"));T(r,sec+": the drop-down opens the seat picker");
