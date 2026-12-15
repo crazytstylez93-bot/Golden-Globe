@@ -88,7 +88,7 @@ T(r.gone&&r.badge,"  remove: the journalist dies in the world, a murder file ope
 T(r.frame,"  frame: the rival now hunts the "+r.fo+"; a Corner post");
 r=await p.evaluate(()=>{const o={},kb=JSON.stringify(V168.born);V168.born={det:1,jrn:0,riv:0,fam:0};G.v168.h.forEach(h=>{if(h.k==="det")h.c="Elsewhere";});born168(Math.floor(G.t));V168.born=JSON.parse(kb);
 	const D=H("det");D.kn=1;D.seen=D.seen||1;D.p=60;D.la=-999;const kc=JSON.stringify(V168.ans.fake.ch);V168.ans.fake.ch={det:1,jrn:1};answer168(D.id,"fake");o.ok=D.p===20;
-	D.la=-999;V168.ans.fake.ch={det:0,jrn:0};const C=C17(),n0=C.cases.reduce((s,c)=>s+c.ev.length,0);answer168(D.id,"fake");V168.ans.fake.ch=JSON.parse(kc);o.fail=D.p===30&&C.cases.some(c=>c.ev.some(e=>/tampered/.test(e.txt)));
+	D.la=-999;V168.ans.fake.ch={det:0,jrn:0};const kbg=V168.ans.fake.badge;V168.ans.fake.badge=0;const C=C17(),n0=C.cases.reduce((s,c)=>s+c.ev.length,0);answer168(D.id,"fake");V168.ans.fake.ch=JSON.parse(kc);V168.ans.fake.badge=kbg;o.fail=D.p===30&&C.cases.some(c=>c.ev.some(e=>/tampered/.test(e.txt)));
 	D.la=-999;D.fl=2;o.lead=/twice/.test(why168(D,"lead"));return o;});
 T(r.ok&&r.fail&&r.lead,"  falsify: −40, or the tampering becomes evidence; a false lead works twice");
 /* 8 */
