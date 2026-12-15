@@ -164,6 +164,7 @@ For a new chat: one list per piece of the game, newest last. Details by version 
 - v160 (Session 90): **the money check** — buildings, rent, project stakes and Plug drops pay what they promise (measured); the street line's figure now counts the crew's supply, a full trap house, the crew's level and the price index (it promised four times too much on a crowded house); a rented house's file names its rent; a popup click audit (`pops160`) found two dead buttons, fixed.
 - v158 (Session 90): The Council charges only our own — La Cattedrale and Bone 17 by rank, one button and its own picker.
 - v159 (Session 90): Missions opens on 🧭 Start here, fifteen chained steps of the Path.
+- v161 (Session 91): **the actors live** — officials retire, fall in scandals, are transferred and lose November votes (our man often rises, the payroll follows); gangs of our other cities go to war with each other (v16's machinery); a war's fallen boss is a named man.
 
 ## Places
 - v89: `docs/GENERATION.md` — what to generate when a continent, a country or US state, or a city and its districts opens; sizes; the place engine.

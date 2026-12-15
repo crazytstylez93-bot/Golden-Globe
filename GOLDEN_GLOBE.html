@@ -8134,7 +8134,7 @@ function warTick16(w,day){const A=G.ai16,r=rng(G.seed+"|wt|"+w.id+"|"+day);w.wee
 	if(r()<.6){const win=delta>0?w.a:w.b,los=win===w.a?w.b:w.a;newsT16("warTick",{d:dn16(w.d[0]),n:ca+cb,w:fn16(win),l:fn16(los)},w.d[0]);}
 	[[w.a,0],[w.b,1]].forEach(([f,i])=>{if(w.cas[i]>=8&&!w["ld_"+f]&&r()<.15){w["ld_"+f]=1;A.succ[f]=day+14;home16(f).forEach(d=>A.m[d+"|"+f]=clamp((A.m[d+"|"+f]||0)-.15,-.6,.8));newsT16("leader",{a:fn16(f),d:dn16(w.d[0])},w.d[0]);}});
 	if(Math.abs(w.score)>=100||w.weeks>=w.len){w.end=day;const truce=Math.abs(w.score)<30,win=w.score>0?w.a:w.b,los=win===w.a?w.b:w.a;w.win=truce?"":win;
-		if(!truce){w.d.forEach(d=>{A.m[d+"|"+win]=clamp((A.m[d+"|"+win]||0)+.15,-.6,.8);A.m[d+"|"+los]=clamp((A.m[d+"|"+los]||0)-.2,-.6,.8);if(!DISTRICTS.find(x=>x.id===d).pw.some(p=>p[0]===win))A.inv[d+"|"+win]=Math.min(2.5,(A.inv[d+"|"+win]||0)+.5);});
+		if(!truce){w.d.forEach(d=>{A.m[d+"|"+win]=clamp((A.m[d+"|"+win]||0)+.15,-.6,.8);A.m[d+"|"+los]=clamp((A.m[d+"|"+los]||0)-.2,-.6,.8);if(!w.c161&&!DISTRICTS.find(x=>x.id===d).pw.some(p=>p[0]===win))A.inv[d+"|"+win]=Math.min(2.5,(A.inv[d+"|"+win]||0)+.5);});
 			if(w.back===win&&w.d[0]){G.b17power[w.d[0]]=(G.b17power[w.d[0]]||0)+1.5;alert({ic:"🤝",imp:1,cat:"ops",title:fn16(win)+" won — and remember who helped",lines:[`Bone 17 gets a share of ${dn16(w.d[0])}: +1.5 power there. ${fn16(win)} relation +10.`]});addRel(win,10);}}
 		addR16(w.a,w.b,truce?10:-10);newsT16("warEnd",{d:dn16(w.d[0]),w:fn16(truce?w.a:win),l:fn16(truce?w.b:los)},w.d[0]);}}
 function expand16(f,r,day){const A=G.ai16,homes=home16(f),opts=[];homes.forEach(h=>nb16(h).forEach(d=>{if(homes.includes(d))return;const c=control(d),b=c.find(x=>x.f==="bone17");if(b&&b.pct>45)return;opts.push(d);}));
@@ -35139,7 +35139,7 @@ function hit118b(T,by,vic,via,city,r,day,N){const B=T.o[vic];if(!B)return;const 
 	if(N.n<V118BB.news&&(city==="Los Angeles"||kn)&&G.ai16){N.n++;try{news16("street","🗣️",`${(org34o(by)||{}).n} hit the ${B.n} in ${city}: a ${title118b(B,B.seats[i].r)} ${why==="taken"?"was taken":"is dead"}${via&&org34o(via)?" — the "+org34o(via).n+" are behind it, people say":""}.`);}catch(e){}}}
 /* a week of a gang war (v16) leaves its dead on both trees */
 {const _w=warTick16;warTick16=function(w,day){const x=_w.apply(this,arguments);try{if(!MAPWIN&&w&&!w.end){[[w.a,w.b],[w.b,w.a]].forEach(([f,o])=>{const B=tree118bOf(f);if(!B||frac(G.seed,"wt118b",w.id+"|"+f+"|"+day)>=V118BB.war)return;
-	const us=(w.d||[]).map(d=>unitAt118b(B,"Los Angeles",d)).filter(u=>u>=0),S=B.seats.map((s,i)=>i).filter(i=>{const k=holder118b(B,i);if(k<0||tier118b(B,i)===0)return false;const Q=pers118b(B,k);return Q&&!Q.pid&&(us.length?us.includes(B.seats[i].u):seatCity118b(B,i)==="Los Angeles");});
+	const wc=w.c161||"Los Angeles",us=(w.d||[]).map(d=>unitAt118b(B,wc,d)).filter(u=>u>=0),S=B.seats.map((s,i)=>i).filter(i=>{const k=holder118b(B,i);if(k<0||tier118b(B,i)===0)return false;const Q=pers118b(B,k);return Q&&!Q.pid&&(us.length?us.includes(B.seats[i].u):seatCity118b(B,i)===wc);});
 	if(S.length)blood118b(B,S[Math.floor(frac(G.seed,"wi118b",w.id+"|"+f+"|"+day)*S.length)],"killed",tree118bOf(o)?o:"","",day);});}}catch(e){}return x;};}
 /* the sign of who did it: ours (Bone 17 on the street, La Cattedrale over a cartel) or the outfit's own */
 function sign118b(by,B){if(!by)return "";if(by==="us"){const c=B&&(B.kind==="syn"||B.kind==="broker");return `<span class="sg118b us ${c?"ct":"bn"}">${c?SVG47.catt:SVG47.b17}</span>`;}
@@ -40488,6 +40488,87 @@ function more160(root){const hid=[...root.querySelectorAll(".cc81 [data-ce81]")]
 	document.querySelectorAll("#modal [data-cm160]").forEach(b=>b.onclick=()=>evGo81(CE81[+b.dataset.cm160]));}
 {const _cb=calBind81;calBind81=function(root){const r=_cb.apply(this,arguments);try{root.querySelectorAll(".cc81 .ce81.mo").forEach(mo=>mo.onclick=()=>more160(root));}catch(e){}return r;};}
 /* ===================== end v160 ===================== */
+/* ===================== v161 — the officials' careers (Session 91, the living world 1 of 5: "officials have careers — promotion, retirement, a lost
+   election, a scandal; a bought man may rise with us or a stranger takes his seat") =====================
+   No saved state, no new page: v34's seat machinery (seat34 — a seat is never empty; a man a rank or two below steps up 60 % of the time, the payroll
+   follows our man up, the old holder goes to the officials' "gone" list, an alert names both) gets new reasons. Once a year, in the seat's own month
+   (seeded), each holder rolls: he retires (more likely past 62 and 67), falls in a scandal (more likely when he is ours and the feds are warm) or, if
+   appointed, is transferred away. On the 1st of December the seats whose vote fell in November change hands when their holder loses. When a seat
+   above empties, our own man below is the one who steps up half the time. Numbers V161 [PROPOSED]. Alerts only when it touches us (ours, introduced,
+   met) or the seat is high (rank 5+, also in the paper); the rest is one line a month. A new holder's name is checked against the world. */
+const V161={ret:[.02,.15,.5],age:[62,67],sc:.015,scFed:.0005,tr:.03,rise:.5,lose:.25,cap:20,capVote:40,big:5,fresh:365};
+/* elected seats: [the cycle in years, how its year is set] — e: every even year · m: the midterm (2026, 2030 …) · c: the city's own year · s: the state's own year · x: the seat's class */
+const ELEC161={nbc:[4,"c"],cc:[4,"c"],mayor:[4,"c"],da:[4,"c"],sheriff:[4,"s"],stasm:[2,"e"],congress:[2,"e"],stsen:[4,"x"],ltgov:[4,"m"],gov:[4,"m"],ag:[4,"m"],senator:[6,"x"]};
+let CAR161=0,NOLOW161=0;
+function md161(a,c){return ((a%c)+c)%c;}
+function elect161(b,y){const E=ELEC161[b.role];if(!E)return false;const [c,k]=E;
+	if(k==="e")return y%2===0;if(k==="m")return y%4===2;
+	if(k==="x"){const off=Math.floor(frac(G.seed,"el161",b.id)*(c/2))*2;return y%2===0&&md161(y-2026-off,c)===0;}
+	const off=Math.floor(frac(G.seed,"el161",b.scope)*c);return md161(y-2025-off,c)===0;}
+function month161(b){return Math.floor(frac(G.seed,"car161m",b.id)*12);}
+/* why a seat empties this year, or "" */
+function roll161(b,y){const r=frac(G.seed,"car161",b.id,b.n,y);if(r>=V161.ret[2]+V161.sc+V161.tr+.05)return "";let a=45;try{a=age44(b.n)||45;}catch(e){}
+	const pr=a>=V161.age[1]?V161.ret[2]:a>=V161.age[0]?V161.ret[1]:V161.ret[0],ps=V161.sc+(onPay(b.id)?(G.heatFed||0)*V161.scFed:0),pt=ELEC161[b.role]?0:V161.tr;
+	return r<pr?"retired":r<pr+ps?"resigned in a scandal":r<pr+ps+pt?"transferred away":"";}
+/* when a seat above empties, our own man below steps up half the time */
+{const _l=lower34;lower34=function(b,r){if(NOLOW161)return null;const x=_l.apply(this,arguments);if(!CAR161)return x;
+	try{if(x&&onPay(x.id))return x;const a=agOf34(b.role);if(!a)return x;const i=a.r.indexOf(b.role),ours=W2.bribes.filter(c=>c.id!==b.id&&onPay(c.id)&&near34(c.scope,b.scope)&&[a.r[i-1],a.r[i-2]].includes(c.role));
+		if(ours.length&&r()<V161.rise)return ours[Math.floor(r()*ours.length)];}catch(e){}return x;};}
+/* a new holder's name is not one the world already has */
+{const _n=newName34;newName34=function(b,r){let n=_n(b,r);try{const R=reg118(),has=x=>(R&&R.ix.has(x))||W2.bribes.some(c=>c.n===x);for(let i=0;i<8&&has(n);i++)n=_n(b,r);}catch(e){}return n;};}
+const TXT161={"retired":"retired","resigned in a scandal":"gone after a scandal","transferred away":"transferred away","lost the election":"out — he lost the November vote"};
+function ev161(b,why,day){const V=G.v34,was=onPay(b.id),old=b.n,touch=was||(G.bintro||{})[b.id]||(G.met||{})[old];let s=null;
+	CAR161=1;NOLOW161=why==="lost the election"?1:0;try{s=seat34(b.id,why);}finally{CAR161=0;NOLOW161=0;}if(!s)return null;
+	if(why==="lost the election"){s.from="won the November vote";if(V.seat[b.id])V.seat[b.id].from=s.from;const g=V.gone.find(x=>x.id===b.id&&x.n===old);if(g)g.from=s.from;}
+	if(why==="resigned in a scandal"&&was)G.heatFed=(G.heatFed||0)+3;
+	if(touch||s.ours||b.rk>=V161.big)seatAlert34(s,TXT161[why]||why);
+	if(b.rk>=V161.big)try{paper(`${String(b.t).replace(/^\S+ /,"").toUpperCase()} ${why==="lost the election"?"LOSES":"OUT"}: ${old.toUpperCase()}`,`${s.nn} takes the seat in ${b.place} — ${s.from}.`,cityOfScope118(b.scope)||"Los Angeles");}catch(e){}
+	return s;}
+function career161(day){if(MAPWIN||!G||!W2||!W2.bribes)return;const D=dateOf(day);if(D.d!==1)return;v34Fix(G);
+	const V=G.v34,y=D.y,dec=D.m===11,A=W2.bribes.slice(),k0=Math.floor(frac(G.seed,"car161s",y,D.m)*A.length),L=A.slice(k0).concat(A.slice(0,k0)),done=[];let n=0,nv=0;
+	for(const b of L){const S=V.seat[b.id];if(S&&day-S.t<V161.fresh)continue;
+		if(dec&&nv<V161.capVote&&elect161(b,y)&&frac(G.seed,"vote161",b.id,b.n,y)<V161.lose){const s=ev161(b,"lost the election",day);if(s){nv++;done.push(s);}continue;}
+		if(n>=V161.cap||month161(b)!==D.m)continue;const why=roll161(b,y);if(!why)continue;const s=ev161(b,why,day);if(s){n++;done.push(s);}}
+	if(done.length)log34(`🗳️ ${["January","February","March","April","May","June","July","August","September","October","November","December"][D.m]}: ${done.length} seat${done.length>1?"s":""} changed hands — ${done.slice(0,6).map(s=>s.b.t.replace(/^\S+ /,"")+" in "+s.b.place).join(", ")}${done.length>6?" …":""}.`);
+	return done;}
+{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);try{career161(day);}catch(e){console.warn("v161",e);}return r;};}
+TUTOR["under|Officials"]+="\n🗳️ Careers (v161): once a year, in each seat's own month, its holder may retire (more likely past 62), fall in a scandal (more likely when he is yours and the feds are warm) or be transferred. Elected seats change hands on the 1st of December when their holder loses the November vote. A seat is never empty: someone a rank below steps up — your own man half the time — or a stranger comes in. If your man rises, the payroll follows him at the new seat's price; if he goes, the new holder is not yours.";
+TUTOR["fin|under:Officials"]=TUTOR["under|Officials"];
+/* ---------- v161 part 2: the underworld fights itself in every city we work in ---------- */
+/* v16 runs the wars of Los Angeles every week (turn16 / warTick16) and v118b sends the month's hits between outfits in every city.
+   v161 adds: a war between two gangs of another city we work in (rolled on the 1st, then run by v16's own weekly tick, so the
+   Street War page, Needs you, backing a side and selling guns all work there), the war's momentum moves a painted city's district,
+   and a boss who falls in a war is a named man of the outfit's set there (his chair is fought over and filled by v118b; the head of a whole outfit falls only to a hit). */
+const W161={war:.2,open:3,hostile:0,len:[6,12]};
+function dists161(city){return D139().filter(d=>d.pw&&d.pw.length>1&&((unit28(d.id)||{}).city===city));}
+function war161(day){if(MAPWIN||!G||!G.ai16)return;const D=dateOf(day);if(D.d!==1)return;const A=G.ai16,open=A.wars.filter(w=>!w.end&&w.c161);if(open.length>=W161.open)return 0;
+	let n=0;cities139().filter(c=>c!=="Los Angeles").sort().forEach(city=>{if(open.length+n>=W161.open||A.wars.some(w=>!w.end&&w.c161===city))return;
+		if(frac(G.seed,"war161",city,D.y,D.m)>=W161.war)return;const r=rng(G.seed+"|war161|"+city+"|"+D.y+"|"+D.m),P=[];
+		dists161(city).forEach(d=>{const gs=d.pw.map(p=>p[0]).filter(f=>FAC[f]&&FAC[f].kind==="gang");for(let x=0;x<gs.length;x++)for(let y=x+1;y<gs.length;y++){const a=gs[x],b=gs[y];if(warBetween(a,b))continue;const v=rx118b(a,b);if(v>W161.hostile)continue;P.push({a,b,d:d.id,w:10-v});}});
+		if(!P.length)return;let u=r()*P.reduce((t,p)=>t+p.w,0),p=P[P.length-1];for(const q of P){u-=q.w;if(u<=0){p=q;break;}}
+		const [a,b]=r()<.5?[p.a,p.b]:[p.b,p.a],wr={id:"w"+(++A.seq),a,b,d:[p.d],start:day,score:0,cas:[0,0],weeks:0,len:W161.len[0]+Math.floor(r()*(W161.len[1]-W161.len[0]+1)),c161:city};
+		A.wars.push(wr);addR16(a,b,-15);newsT16("warStart",{a:fn16(a),b:fn16(b),d:dn16(p.d)+", "+city},p.d);n++;});return n;}
+/* v16's limit of three wars is for Los Angeles: a war elsewhere does not take one of its places */
+{const _s=startWar16;startWar16=function(){const A=G.ai16,all=A.wars;if(!all.some(w=>w.c161))return _s.apply(this,arguments);A.wars=all.filter(w=>!w.c161);
+	try{return _s.apply(this,arguments);}finally{const add=A.wars.filter(w=>!all.includes(w));A.wars=all.concat(add);}};}
+/* a painted city's district reads its outfits' level; the war's momentum (v16, decays by itself every week) now moves it too.
+   A rival never vanishes: the momentum stops at -0.6 and a power never drops below v16's floor. */
+{const _c=control;control=function(dist){const rows=_c(dist);if(!G||!G.ai16||!SD_BY55.has(dist))return rows;let ch=0;
+	rows.forEach(x=>{if(x.f==="bone17")return;const m=G.ai16.m[dist+"|"+x.f];if(m){x.p=Math.max(.05,x.p*(1+m));ch=1;}});
+	if(ch){const tot=rows.reduce((t,x)=>t+x.p,0)||1;rows.forEach(x=>x.pct=x.p/tot*100);rows.sort((a,b)=>b.p-a.p);}return rows;};}
+/* the boss who falls in a war is a man of the tree: his seat opens, the outfit fights over the chair (v16 succ), v118b names who takes it */
+function top161(B,city,dist){const ok=i=>{if(tier118b(B,i)===0)return false;const k=holder118b(B,i);if(k<0)return false;const Q=pers118b(B,k);return Q&&!Q.pid&&!Q.cid;};
+	const u=unitAt118b(B,city,dist),S=B.seats.map((s,i)=>i).filter(ok),L=S.filter(i=>B.seats[i].u===u&&u>=0),C=S.filter(i=>seatCity118b(B,i)===city);
+	const pick=X=>X.sort((x,y)=>B.seats[x].r-B.seats[y].r||x-y)[0];return L.length?pick(L):C.length?pick(C):-1;}
+{const _w=warTick16;warTick16=function(w,day){const was=w&&[w.a,w.b].map(f=>!!w["ld_"+f]),x=_w.apply(this,arguments);
+	try{if(!MAPWIN&&w&&was)[w.a,w.b].forEach((f,j)=>{if(was[j]||!w["ld_"+f])return;const B=tree118bOf(f);if(!B)return;const i=top161(B,w.c161||"Los Angeles",w.d[0]);if(i<0)return;
+		const o=j?w.a:w.b,n=name118b(B,holder118b(B,i));vacate118b(B,i,"killed",day,tree118bOf(o)?o:"","");w["lf_"+f]=n;
+		log("street","✝ "+n+" ("+title118b(B,B.seats[i].r)+" of the "+fn16(f)+") fell in the war with the "+fn16(o)+" in "+dn16(w.d[0])+". The chair is empty.");
+});}catch(e){console.warn("v161 war",e);}return x;};}
+{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);try{war161(day);}catch(e){console.warn("v161 war",e);}return r;};}
+TUTOR["under|Street War"]=(TUTOR["under|Street War"]||"")+"\n⚔️ Every city (v161): the gangs of every other city we work in go to war with each other too — a seeded roll on the 1st, at most one war a city and three in all [PROPOSED]; such a war runs like one in Los Angeles (back a side, sell guns, call a truce) and its momentum moves who holds the district. When v16 says a gang lost its boss in a war, the man is named: the highest of the outfit's set in that district (never the outfit's own head — he falls only to a hit); the chair is fought over and the tree shows who takes it. A rival never vanishes — it shrinks.";
+/* ===================== end v161 ===================== */
+
 
 
 
