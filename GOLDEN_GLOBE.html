@@ -14016,11 +14016,11 @@ function newName34(b,r){const cont=b.scope.startsWith("k:")?b.scope.slice(2):nul
 function seat34(id,why){const V=G.v34,b=W2.bribes.find(x=>x.id===id);if(!b)return null;const r=rng(G.seed+"|seat34|"+id+"|"+(++V.seq)),old=b.n,t=Math.floor(G.t),low=r()<.6?lower34(b,r):null;let nn,h,from,ours=0;
 	if(low){nn=low.n;h=!!(low.honest||(G.honest||{})[low.id]);from=`promoted from ${low.t.toLowerCase()} (${low.place})`;ours=onPay(low.id)&&!V.bm[low.id];
 		const ln=newName34(low,r);V.gone.unshift({t,n:low.n,id:low.id,role:low.t,place:low.place,why:"promoted",nn:ln,from:"hired"});
-		V.seat[low.id]={n:ln,h:r()<.15,t,from:"hired to replace "+low.n,why:"promoted",k:((V.seat[low.id]||{}).k||0)+1};clear34(low.id);low.n=ln;low.honest=V.seat[low.id].h;}
+		V.seat[low.id]={n:ln,h:r()<.15,t,from:"hired to replace "+low.n,why:"promoted",k:((V.seat[low.id]||{}).k||0)+1};clear34(low.id);try{if(ORIGN118[low.id]==null)ORIGN118[low.id]=low.n;}catch(e){}low.n=ln;low.honest=V.seat[low.id].h;}
 	else{nn=newName34(b,r);h=r()<.15;const sts=[...new Set((typeof HUBS!=="undefined"?HUBS:[]).map(x=>x.state))].filter(s=>s!==stOf34(b.scope));
 		from=b.scope.startsWith("n:")||b.scope.startsWith("k:")?"appointed from outside":"transferred from "+(sts.length?pick(r,sts):"another state");}
 	V.seat[id]={n:nn,h,t,from,why,k:((V.seat[id]||{}).k||0)+1};V.gone.unshift({t,n:old,id,role:b.t,place:b.place,why,nn,from});if(V.gone.length>150)V.gone.length=150;
-	clear34(id);b.n=nn;b.honest=h;if(ours){G.payroll[id]=t;}
+	clear34(id);try{if(ORIGN118[id]==null)ORIGN118[id]=old;}catch(e){}b.n=nn;b.honest=h;if(ours){G.payroll[id]=t;}
 	log34(`${b.t}, ${b.place}: ${old} (${why}) → ${nn}, ${from}.`);return {old,nn,from,ours,b};}
 function clear34(id){if(G.payroll)delete G.payroll[id];if(G.honest)delete G.honest[id];if(G.bintro)delete G.bintro[id];delete G.v34.bm[id];if(typeof BPD30!=="undefined"&&BPD30)BPD30.d=-1;}
 function seatAlert34(s,txt){if(!s)return;alert({ic:"🪑",imp:s.b.rk>=4?1:0,cat:"law",title:`New ${s.b.t.toLowerCase()} in ${s.b.place}`,lines:[`${s.old} is ${txt}. ${s.nn} takes the seat — ${s.from}.`,s.ours?"Good news: your man moved up — still on your payroll, at the new seat's price.":"The new holder is not on your payroll."]});}
@@ -16103,7 +16103,7 @@ const Q41 = [["Nothing","#6f6a62"],["Small","#4f8a46"],["Good","#3d7fc4"],["Stro
 const ORIG41 = [["usa","Los Angeles"],["usa","New York City"],["usa","Miami"],["usa","Chicago"],["usa","Las Vegas"],["na","Mexico City"],["na","Tijuana"],["sa","Bogotá"],["sa","São Paulo"],["sa","Buenos Aires"],
 	["eu","London"],["eu","Naples"],["eu","Marseille"],["eu","Amsterdam"],["eu","Berlin"],["eu","Belgrade"],["as","Hong Kong"],["as","Manila"],["as","Bangkok"],["af","Lagos"],["af","Johannesburg"],["oc","Sydney"]];
 let PRO41C=null;
-function pros41(){const sd=typeof G!=="undefined"&&G?G.seed:0;if(PRO41C&&PRO41C.s===sd)return PRO41C.L;const r=rng(sd+"|pro41"),L=[],used=new Set(W2.bribes.map(b=>b.n));
+function pros41(){const sd=typeof G!=="undefined"&&G?G.seed:0;if(PRO41C&&PRO41C.s===sd)return PRO41C.L;const r=rng(sd+"|pro41"),L=[],used=new Set(W2.bribes.map(b=>typeof gen118==="function"?gen118(b):b.n));
 	PK41.forEach(([k,ic,l])=>{for(let i=0;i<7;i++){const o=pick(r,ORIG41),pool=o[0]==="usa"?[FIRST,LAST]:ABROAD_N[o[0]];let n="",t=0;do{n=pick(r,pool[0])+" "+pick(r,pool[1]);}while(used.has(n)&&t++<20);used.add(n);
 		const st=Math.min(5,1+Math.floor(Math.pow(r(),1.25)*5));
 		L.push({id:"p41_"+L.length,k,ic,kl:l,n,from:o[1],st,rate:Math.round(200*Math.pow(st,1.7)*(.8+r()*.4)/50)*50,loy:clamp(Math.round(30+r()*55+st*3),25,98),hp:clamp(Math.round(r()*4-st*.4+1),0,4),sc:clamp(30+st*10+Math.round((r()-.5)*16),20,95)});}});
@@ -28226,7 +28226,7 @@ const LATE127={"Florida":{mix:[["cuban",0.48],["haitian",0.16],["black",0.12],["
 function lateName126(r,g,used,st){const S=st&&LATE127[st];if(S){const u=r();let a=0,k=S.mix[S.mix.length-1][0];for(const [x,w] of S.mix){a+=w;if(u<a){k=x;break;}}const P=S[k];g=g||(r()<.5?"m":"f");let n="";for(let t=0;t<60;t++){n=pick(r,P[g])+" "+pick(r,P.l);if(!used||!used.has(n))break;}if(used)used.add(n);return {n,g,e:P.e};}
 	const u=r(),k=u<.40?"latino":u<.70?"white":u<.88?"asian":"black",P=LATE126N[k];g=g||(r()<.5?"m":"f");let n="";for(let t=0;t<60;t++){n=pick(r,P[g])+" "+pick(r,P.l);if(!used||!used.has(n))break;}if(used)used.add(n);return {n,g,e:k};}
 /* v126 (in place): what was added from v126 on (late126) is named after everything else, from the late name book, so a new city never takes a name from a seat that already exists */
-function seats90(){const add=[],used=new Set(W2.bribes.map(b=>b.n)),L90=seatList90();L90.filter(S=>!S.late126&&!S.z146).concat(L90.filter(S=>S.late126&&!S.z146)).concat(L90.filter(S=>S.z146&&!S.zx148)).concat(L90.filter(S=>S.zx148))/* v146 (in place): the seats of a late city and of its country are named last; v148: its district seats after those */.forEach(S=>{const r=rng(G.seed+"|p90|"+(S.key||S.scope)),pool=S.abroad?(ABROAD_N[S.cont]||[FIRST,LAST]):[FIRST,LAST],sl=slug90(S.scope)+(S.sfx||"")/* v128 (in place): the engine's seats carry their own id part */;
+function seats90(){const add=[],used=new Set(W2.bribes.map(b=>typeof gen118==="function"?gen118(b):b.n)),L90=seatList90();L90.filter(S=>!S.late126&&!S.z146).concat(L90.filter(S=>S.late126&&!S.z146)).concat(L90.filter(S=>S.z146&&!S.zx148)).concat(L90.filter(S=>S.zx148))/* v146 (in place): the seats of a late city and of its country are named last; v148: its district seats after those */.forEach(S=>{const r=rng(G.seed+"|p90|"+(S.key||S.scope)),pool=S.abroad?(ABROAD_N[S.cont]||[FIRST,LAST]):[FIRST,LAST],sl=slug90(S.scope)+(S.sfx||"")/* v128 (in place): the engine's seats carry their own id part */;
 	S.roles.forEach(([role,n])=>{const R=BROLES.find(x=>x.id===role);if(!R)return;for(let i=0;i<n;i++)add.push({id:"p90_"+sl+"_"+role+"_"+i,role,cat:R.cat,t:S.abroad&&TX90[role]?TX90[role]:R.t,rk:R.rk,scope:S.scope,place:S.place,
 		n:S.z146?nm146(r,null,used,S.z146,S.zx148).n:S.x129&&typeof late129==="function"?late129(r,null,used,S.place).n:S.x128&&typeof nmI128==="function"?nmI128(r,used,S.st).n:S.late126&&!S.abroad?lateName126(r,null,used,S.st).n:(()=>{let n,k=0;do{n=typeof nm90==="function"?nm90(r,S,pool):pick(r,pool[0])+" "+pick(r,pool[1]);}while(used.has(n)&&++k<8);used.add(n);return n;})(),p:Math.round(R.p*(S.abroad?.7:1)*(.8+r()*.45)/500)*500,L:R.L,F:R.F,S:R.S,I:R.I,honest:r()<.12,v90:1});});});
 	W2.bribes.push(...add);if(typeof WI24!=="undefined")WI24.v++;return add.length;}
@@ -40616,7 +40616,7 @@ function ctrys162(){return Object.keys(CK162).filter(c=>W2.bribes.some(b=>b.scop
 function kPlace162(c){const b=W2.bribes.find(x=>x.scope==="k:"+c);return b?b.place:(CNAME21&&CNAME21[c])||c;}
 /* the new seats: named after everyone, one surname a person from a page that holds names nobody else has */
 function seats162(){if(!W2||!W2.bribes||!W2.bribes.length||W2.bribes.some(b=>b.g162)||!G||!G.seed)return 0;
-	const used=new Set(W2.bribes.map(b=>b.n)),sn=new Set(),add=[],L={};Object.keys(GN162).forEach(k=>L[k]=GN162[k].split(" "));
+	const used=new Set(W2.bribes.map(b=>typeof gen118==="function"?gen118(b):b.n)),sn=new Set(),add=[],L={};Object.keys(GN162).forEach(k=>L[k]=GN162[k].split(" "));
 	const nm=(keys,r)=>{for(const k of keys.concat(["en","es","us"])){const S=(L[k]||[]).filter(s=>!sn.has(s));if(!S.length)continue;const s=S[Math.floor(r()*S.length)];sn.add(s);const g=r()<V162.fem?"f":"m",F=first162(k);let n="";
 		for(let t=0;t<20;t++){n=pick(r,F[g])+" "+s;if(!used.has(n))break;}used.add(n);try{LG129.set(n,g);}catch(e){}return n;}return "";};
 	const seat=(gov,role,t,scope,place,keys)=>{const R=BROLES.find(x=>x.id===role);if(!R)return;const r=rng(G.seed+"|g162|"+gov+"|"+role);const n=nm(keys,r);if(!n)return;
@@ -41691,6 +41691,149 @@ document.addEventListener("click",e=>{if(!G||MAPWIN)return;const t=e.target.clos
 	if(t.id==="bk168"){try{back110();}catch(x){$("#modal").classList.remove("on");}return;}
 	if(t.id==="cl168"){$("#modal").classList.remove("on");try{STK32.length=0;}catch(x){}}});
 /* ===================== end v168 ===================== */
+/* ===================== v169: the web to Luis (Session 99, the fourth of docs/FAME_PLAN.md) =====================
+   Who knows whom, from the corner dealer to the underboss, and Luis on top, who on paper is only the owner of the holdings.
+   The web is derived from the seed and today's ranks, never stored: a man knows his boss, the men beside and under him in
+   his city, sometimes a name further up (the ladder is not always followed), and a Bone 17 commander knows one man of
+   La Cattedrale. When one of ours is arrested he is questioned once: loyalty, the blood oath and his memory of us (v165)
+   decide whether he talks. If he talks he gives one to three names in any order; each name opens a side track of the case.
+   On the 1st a named man may be picked up in turn, and then he is questioned: the case branches. Our answers on a track:
+   someone below takes the fall (v18's prison deal), a lawyer for the named man, his family paid to recant, or silence. */
+const V169={talk:{base:.5,loy:.008,oath:.4,fam:.5,mem:.02,high:.7,min:.05,max:.85},names:3,peers:2,under:2,jump:.3,luis:.3,
+	w:{base:4,rk:2},arrest:.2,stage:.15,law:.5,hold:30,cold:6,keep:80,
+	ans:{fall:{base:45,loy:.8,oath:20,mem:2,gap:8,cred:85,up:2500,refuse:5,obs:1},
+		law:{cost:15000,rk:5000},buy:{cost:10000,rk:4000,base:.4,loy:.006,oath:.2},
+		kill:{cost:25000,ch:.65,heat:12,fear:3,att:15}}};
+const RK169=["Corner dealer","Runner","Soldier","Lieutenant","Commander","Made man","Capo","Consigliere","Underboss","Owner of the holdings, on paper"];
+function pro169(n){const f=gender53(n)==="f";return {his:f?"her":"his",him:f?"her":"him",he:f?"she":"he"};}
+const ANS169={fall:{ic:"🙋",n:"Someone takes the fall",say:"a man below him confesses to it: the track closes if they believe him"},
+	law:{ic:"⚖️",n:"A lawyer for him",say:"halves the chance he is picked up on this track"},
+	buy:{ic:"🤐",n:"Pay the talker's family",say:"the talker takes his words back: the track closes"},
+	kill:{ic:"🗡️",n:"Silence the talker",say:"no witness at the trial: every track he opened dies — a murder file opens"}};
+const HOW169="THE WEB TO LUIS: every one of our men knows a few others — his boss, the men beside and under him in his city, sometimes a name further up, and a Bone 17 commander knows one man of La Cattedrale. Only the consigliere and the underboss (and some capos) know Luis; on paper Luis is the owner of the holdings, a clean businessman. When one of ours is arrested he is questioned once: low loyalty and grudges (v165 memory) make him talk; the blood oath and a family we paid keep him quiet. Each name he gives opens a side track in his case; on the 1st a named man may be picked up and questioned in turn. Answer on the track: someone below takes the fall, a lawyer, pay the talker's family, or silence him.";
+function v169Fix(){if(!G.v169)G.v169={tr:[],q:{},fam:{},seq:0,log:[],link:null,luis:null};const V=G.v169;["tr","log"].forEach(k=>{if(!Array.isArray(V[k]))V[k]=[];});["q","fam"].forEach(k=>{if(!V[k]||typeof V[k]!=="object")V[k]={};});if(!V.seq)V.seq=0;return V;}
+function log169(t){const V=v169Fix();V.log.push({d:Math.floor(G.t),t});if(V.log.length>40)V.log.splice(0,V.log.length-40);}
+/* the ladder: -1 not one of ours, 0 corner dealer … 8 underboss, 9 Luis */
+function rk169(n){if(!n||!G)return -1;if(n==="Luis Virelli")return 9;const H=G.hc||{};for(const p in H)if(H[p]===n)return p==="Underboss"?8:7;
+	let c=-1,b=-1;try{c=rung50(n,"c");}catch(e){}if(c>=2)return 6;if(c===1)return 5;try{b=rung50(n,"b");}catch(e){}
+	if(b>=4)return 4;if(b===3)return 3;if(b===2)return 2;if(b<0)return -1;if(((G.sc24||{}).crews||[]).some(x=>(x.dealers||[]).includes(n)))return 0;return b>=1?2:1;}
+function city169(n){if(n==="Luis Virelli")return "Los Angeles";try{return seat140(n).city||"Los Angeles";}catch(e){return "Los Angeles";}}
+function dist169(n){try{return seat140(n).dist||"sla";}catch(e){return "sla";}}
+function rkN169(r,city){if(r===5)return "Made man of "+(city||"Los Angeles");if(r===6){let s="";try{s=geo167(city||"Los Angeles").prov;}catch(e){}return "Capo of "+(s||"California");}return RK169[r]||"—";}
+/* our men today, with rank and city: rebuilt once a day */
+function men169(){const day=Math.floor(G.t),K=men169.k;if(K&&K.day===day&&K.g===G&&K.len===G.crew.length)return K.L;const s=new Set();
+	G.crew.forEach(n=>{if(n!=="Luis Virelli"&&crewStatus(n)!=="dead")s.add(n);});Object.keys(G.made||{}).forEach(n=>{if(crewStatus(n)!=="dead")s.add(n);});Object.values(G.hc||{}).forEach(n=>n&&s.add(n));
+	const L=[];s.forEach(n=>{const r=rk169(n);if(r>=0)L.push({n,rk:r,c:city169(n)});});men169.k={day,g:G,len:G.crew.length,L};return L;}
+function pick169(A,key,k){return A.map(x=>({x,f:frac(G.seed,"wb169",key,x.n)})).sort((a,b)=>a.f-b.f).slice(0,k).map(o=>o.x);}
+/* whom a man truly knows: derived, never stored */
+function knows169(n){const r=rk169(n);if(r<0||r>=9)return [];const M=men169().filter(x=>x.n!==n),c=city169(n),P=pro169(n),out=[],add=(x,w)=>{if(x&&!out.some(o=>o.n===x.n))out.push({n:x.n,rk:x.rk,c:x.c,w});};
+	if(r>=7){add({n:"Luis Virelli",rk:9,c:"Los Angeles"},"the man at the top");}
+	else if(r===6&&frac(G.seed,"wb169l",n)<V169.luis)add({n:"Luis Virelli",rk:9,c:"Los Angeles"},"met the man at the top");
+	const hu=r===0&&((G.sc24||{}).crews||[]).find(x=>(x.dealers||[]).includes(n)),hb=hu&&M.find(x=>x.n===hu.hustler);
+	if(hb)add(hb,P.his+" boss");else{const u1=M.filter(x=>x.rk===r+1&&x.c===c),u2=M.filter(x=>x.rk===r+2&&x.c===c),u3=M.filter(x=>x.rk===r+1);pick169(u1.length?u1:u2.length?u2:u3,"b|"+n,1).forEach(x=>add(x,P.his+" boss"));}
+	pick169(M.filter(x=>x.rk===r&&x.c===c),"p|"+n,V169.peers).forEach(x=>add(x,"works beside "+P.him));
+	pick169(M.filter(x=>x.rk===r-1&&x.c===c),"u|"+n,V169.under).forEach(x=>add(x,"works under "+P.him));
+	if(frac(G.seed,"wb169j",n)<V169.jump)pick169(M.filter(x=>x.rk>=r+2&&x.rk<=r+3),"j|"+n,1).forEach(x=>add(x,"a name further up — the ladder was skipped"));
+	const LK="the link between Bone 17 and La Cattedrale",cross=x=>r===4?x.rk===5||x.rk===6:(r===5||r===6)&&x.rk===4;
+	if(r>=4&&r<=6){const o=out.find(cross);if(o)o.w+=" — "+LK;else pick169(M.filter(cross),"k|"+n,1).forEach(x=>add(x,LK));}
+	return out;}
+/* will he talk? */
+function talk169(n){const T=V169.talk,V=v169Fix(),day=Math.floor(G.t),r=rk169(n);let ch=T.base-(v10LoyOf(n)-50)*T.loy;
+	if((G.made||{})[n])ch*=T.oath;if((V.fam[n]||0)>day)ch*=T.fam;try{ch-=net165(n)*T.mem;}catch(e){}if(r>=5)ch*=T.high;return clamp(ch,T.min,T.max);}
+const HELD169=["arrested","in custody","in prison","dead","held","abroad","sent away","in hospital"];
+function held169(n){return HELD169.includes(crewStatus(n));}
+function open169(t){return t.st==="open"||t.st==="arrested"||t.st==="paper";}
+/* questioned once per arrest */
+function ask169(n,day){const V=v169Fix(),r=rk169(n);if(r<0||r>=9)return null;const ch=talk169(n),ok=frac(G.seed,"wb169t",n,day)<ch;
+	if(!ok){log169(`🤐 ${n} (${rkN169(r,city169(n))}) said nothing in the interview room.`);return {talk:0};}
+	const named=new Set(V.tr.filter(open169).map(t=>t.n)),K=knows169(n).filter(x=>!named.has(x.n));if(!K.length){log169(`🗣️ ${n} talked, but gave them nothing they did not know.`);return {talk:1,names:[]};}
+	const k=Math.min(K.length,1+Math.floor(frac(G.seed,"wb169k",n,day)*V169.names)),pickd=K.map(x=>({x,f:frac(G.seed,"wb169o",n,x.n,day)})).sort((a,b)=>a.f-b.f).slice(0,k).map(o=>o.x);
+	const dist=dist169(n),city=city169(n),out=[];
+	pickd.forEach(x=>{const w=V169.w.base+V169.w.rk*x.rk,c=case17Add("drug",`${n} gave a name in the interview room: ${x.n}, ${rkN169(x.rk,x.c)} — "${x.w}".`,w,dist,{title:`The talker — ${short22(n)}`,arrested:[n],att:4});
+		const e=c&&c.ev[c.ev.length-1],t={id:"w"+(++V.seq),n:x.n,rk:x.rk,c:x.c,by:n,brk:r,w:x.w,cid:c?c.id:"",ev:e?e.id:"",d:day,st:x.rk>=9?"paper":"open",law:0};V.tr.push(t);out.push(t);
+		if(x.rk>=9&&!V.luis){V.luis={d:day,by:n,cid:t.cid};alert({ic:"🎩",imp:1,cat:"law",title:"Luis Virelli's name is in a file",lines:[`${n} told the detectives that Luis Virelli is the man at the top.`,`On paper Luis owns Virelli Cultural Holdings and nothing else — a clean businessman. One man's word is not a case; more names and proof are.`]});}
+		if(r<=4&&x.rk>=5&&x.rk<9&&!V.link){V.link={d:day,by:n,n:x.n,cid:t.cid};if(c)c.att=clamp(c.att+V169.ans.kill.att,0,100);alert({ic:"🔗",imp:1,cat:"law",title:"The police see the link",lines:[`${n} of Bone 17 named ${x.n}, ${rkN169(x.rk,x.c)}.`,`For the first time the police see that Bone 17 answers to La Cattedrale.`]});}});
+	while(V.tr.length>V169.keep){const i=V.tr.findIndex(t=>!open169(t));if(i<0)break;V.tr.splice(i,1);}
+	const names=out.map(t=>short22(t.n)+" ("+rkN169(t.rk,t.c).toLowerCase()+")").join(", ");log169(`🗣️ ${n} talked: ${names}.`);
+	try{post166({src:"v169",pf:"hush",sz:"street",c:city,who:"one of ours",t:`${short22(n)} talked in the interview room. He gave them ${names}.`});}catch(e){}
+	alert({ic:"🕸️",imp:1,cat:"law",title:`${n} talked`,lines:[`In the interview room ${n} gave them ${out.length} name${out.length>1?"s":""}: ${names}.`,`Each name is a side track of the case "${(caseOf(out[0].cid)||{}).title||"—"}" (Finances › Cases): answer it there.`]});
+	return {talk:1,names:out};}
+/* every day: anyone of ours newly arrested is questioned once; on the 1st the named men may be picked up */
+function tick169(day){const V=v169Fix();for(const n in (G.crewState||{})){const s=G.crewState[n];if(!s||(s.st!=="arrested"&&s.st!=="in custody")||!(s.until>G.t))continue;const key=n+"|"+s.until;if(V.q[key]!=null)continue;V.q[key]=day;if(rk169(n)>=0)ask169(n,day);}
+	if(dateOf(day).d!==1||day<=0)return;
+	for(const k in V.q)if(day-V.q[k]>400)delete V.q[k];
+	V.tr.forEach(t=>{if(t.st!=="open"&&t.st!=="arrested")return;if(rk169(t.n)<0||crewStatus(t.n)==="dead"){t.st="cold";t.end=day;return;}
+		if(day-t.d>V169.cold*30.44){t.st="cold";t.end=day;log169(`❄️ The track on ${t.n} went cold.`);return;}
+		if(t.st!=="open"||held169(t.n))return;const c=caseOf(t.cid),p=V169.arrest*(1+((c&&c.stage)||0)*V169.stage)*(t.law?V169.law:1);
+		if(frac(G.seed,"wb169a",t.id,day)<p){t.st="arrested";t.at=day;G.crewState[t.n]={st:"arrested",until:day+V169.hold};if(c)clog17(c,`${t.n} was picked up on ${t.by}'s word.`);
+			log169(`🚔 ${t.n} was picked up on ${short22(t.by)}'s word.`);alert({ic:"🚔",imp:1,cat:"law",title:`${t.n} was picked up`,lines:[`${short22(t.by)} gave his name; now he sits in the interview room himself. What he knows is the next branch.`]});}});}
+{const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);try{tick169(day);}catch(e){console.warn("v169 tick",e);}return r;};}
+/* the answers on a track */
+function below169(t){return men169().filter(x=>x.rk<t.rk&&x.n!==t.by&&x.n!==t.n&&!held169(x.n)&&crewStatus(x.n)!=="hurt"&&G.crew.includes(x.n)&&!F18().deals.some(d=>d.n===x.n&&["inside","trial"].includes(d.st)));}
+function will169(m,t){const A=V169.ans.fall;let w=A.base+(v10LoyOf(m)-50)*A.loy+((G.made||{})[m]?A.oath:0);try{w+=net165(m)*A.mem;}catch(e){}return clamp(Math.round(w),5,95);}
+function cred169(m,t){return clamp(V169.ans.fall.cred-(t.rk-Math.max(0,rk169(m)))*V169.ans.fall.gap,10,90);}
+function cost169(t,a){const A=V169.ans[a];if(a==="fall")return A.up*(1+t.rk);if(a==="law")return A.cost+A.rk*t.rk;if(a==="buy")return A.cost+A.rk*t.rk;return A.cost;}
+function why169(t,a){if(!open169(t))return "this track is closed";const tk=crewStatus(t.by)==="dead"||!men169().some(x=>x.n===t.by);
+	if(a==="fall"&&!below169(t).length)return "nobody below him is free to take it";if(a==="law"&&t.law)return "he already has a lawyer";if(a==="law"&&t.rk>=9)return "Luis has the holdings' lawyers";
+	if((a==="buy"||a==="kill")&&tk)return "the talker is gone";if(a==="buy"&&(v169Fix().fam[t.by]||0)>Math.floor(G.t))return "his family is already paid";return "";}
+function chance169(t,a,m){if(a==="fall")return m?will169(m,t)/100*cred169(m,t)/100:0;if(a==="law")return 1;
+	if(a==="buy"){const A=V169.ans.buy;return clamp(A.base+(v10LoyOf(t.by)-50)*A.loy+((G.made||{})[t.by]?A.oath:0),.05,.95);}return V169.ans.kill.ch;}
+function shut169(t,st,day){t.st=st;t.end=day;const c=caseOf(t.cid);if(c){const e=c.ev.find(x=>x.id===t.ev);if(e)e.st="gone";}if(st!=="arrested"&&crewStatus(t.n)==="arrested"&&t.at)G.crewState[t.n]={st:"idle",until:0};}
+function answer169(id,a,m){const V=v169Fix(),t=V.tr.find(x=>x.id===id);if(!t||!ANS169[a]||why169(t,a))return null;const day=Math.floor(G.t),c=caseOf(t.cid),dist=dist169(t.by);
+	if(a==="fall"&&!below169(t).some(x=>x.n===m))return null;const amt=cost169(t,a);if(clean()+G.dirty<amt){toast("Not enough money: "+money(amt)+" needed.");return null;}payAny(amt);try{book14("law",amt);}catch(e){}
+	let say="",ok=1;
+	if(a==="fall"){const A=V169.ans.fall,will=frac(G.seed,"wb169w",t.id,m,day)*100<will169(m,t);
+		if(!will){ok=0;addTrust32(m,-A.refuse);try{mem165(m,"s",1,"asked to take the fall for "+short22(t.n));}catch(e){}say=`${short22(m)} refused to take it. He will remember he was asked.`;}
+		else{const bel=frac(G.seed,"wb169c",t.id,m,day)*100<cred169(m,t),cs=c||{id:t.cid,stage:0,kind:"drug"},y=bel?sentence18(cs,0):A.obs,P=prison18(bel?pickPrison18(cs,y):"mcj"),days=served18(P,y),F=F18();
+			const d={id:"f"+(++F.seq),n:m,kind:"crew",gang:"",case:t.cid,law:0,years:y,prison:P.id,start:day,out:day+days,mo:monthly18(P),po:payout18(P,y),loy:v10LoyOf(m),st:"inside",paid:0,missed:0,prot:0,visit:0,owed:0,believed:bel?1:0,nextOffer:day+90,for169:t.n};F.deals.push(d);
+			G.crewState[m]={st:"in prison",until:d.out};const R=(G.recruits||{})[m];if(R&&R.wage){d.wage=R.wage;R.wage=0;}try{mem165(m,"f",2,"took the fall for "+short22(t.n));}catch(e){}
+			if(bel){t.fg=m;shut169(t,"fall",day);if(c)clog17(c,`${m} confessed to what ${t.by} put on ${t.n}. The track is closed.`);say=`${short22(m)} took it for ${short22(t.n)}: ${y} years at ${P.n}. The track is closed.`;}
+			else{ok=0;if(c)c.prog=Math.min(100,c.prog+5);if(c)clog17(c,`${m} tried to take the blame for ${t.n}; nobody believed him.`);say=`They did not believe ${short22(m)}: ${y} year for obstruction, and the track stays open.`;}
+			try{flog18(`${m} went in for ${t.n} — ${y} years at ${P.n}${bel?"":" (not believed)"}.`);}catch(e){}}}
+	else if(a==="law"){t.law=1;if(t.st==="arrested"&&frac(G.seed,"wb169r",t.id,day)<.5){G.crewState[t.n]={st:"idle",until:0};t.st="open";say=`The lawyer got ${short22(t.n)} out on bail; the track stays open.`;}else say=`${short22(t.n)} has a lawyer now: half the chance of a pickup.`;}
+	else if(a==="buy"){ok=frac(G.seed,"wb169b",t.id,day)<chance169(t,"buy");V.fam[t.by]=day+365;
+		if(ok){shut169(t,"recant",day);if(c)clog17(c,`${t.by} took back what he said about ${t.n}.`);say=`${short22(t.by)}'s family took the money; he took his words back. The track is closed.`;}
+		else{if(c)c.att=clamp(c.att+5,0,100);say=`${short22(t.by)}'s family took the money, but he stands by his words.`;}}
+	else if(a==="kill"){const A=V169.ans.kill;ok=frac(G.seed,"wb169x",t.id,day)<A.ch;heatAdd46(dist,ok?A.heat:Math.round(A.heat/2));
+		if(ok){const who=t.by;G.crewState[who]={st:"dead",until:1e9};G.crew=G.crew.filter(x=>x!==who);V.tr.forEach(x=>{if(x.by===who&&open169(x))shut169(x,"dead",day);});Object.values(G.recruits||{}).forEach(R=>{if(R&&R.loy!=null)R.loy=Math.max(0,R.loy-A.fear);});
+			case17Add("murder",`${who}, who talked to the police, was found dead.`,16,dist,{vict:who,title:`The death of ${who}`,att:40,wit:0});men169.k=null;say=`${short22(who)} will not testify. Every track he opened is dead; a murder file opens, and our men saw what happens to a talker.`;}
+		else{if(c){c.att=clamp(c.att+A.att,0,100);c.prog=Math.min(100,c.prog+5);}say=`The hit on ${short22(t.by)} failed. He is under guard now, and angrier.`;}}
+	log169(`${ANS169[a].ic} ${ANS169[a].n} — ${t.n}: ${ok?"it worked":"it failed"}.`);try{toast(`${ANS169[a].ic} ${say}`);}catch(e){}return {ok,say};}
+DEAL72.push(["[data-wb169]",b=>{const [id,a,m]=String(b.dataset.wb169).split("|"),t=v169Fix().tr.find(x=>x.id===id);if(!t||!ANS169[a]||a==="fall"&&!m||why169(t,a))return null;const amt=cost169(t,a),c=chance169(t,a,m);
+	return {ic:ANS169[a].ic,kick:"THE WEB",title:`${ANS169[a].n} — ${t.n}`,lines:[[ANS169[a].n+(m?" · "+short22(m):""),amt]],pay:amt,tiles:[["Chance",Math.round(c*100)+" %"],["Named by",short22(t.by)],["What it does",ANS169[a].say]],ok:"DO IT"};}]);
+/* the screens: the web in a case */
+function stN169(t){return {open:"🔎 open",arrested:"🚔 picked up",paper:"🎩 on paper only",fall:"🙋 "+short22(t.fg||"")+" took the fall",recant:"🤐 taken back",dead:"🗡️ the talker is dead",cold:"❄️ cold"}[t.st]||t.st;}
+function btns169(t){return Object.keys(ANS169).map(a=>{const w=why169(t,a);if(a==="fall")return `<button class="wa169 ${w?"no":""}" data-wf169="${esc(t.id)}" ${w?"disabled":""} title="${esc(w||ANS169[a].say)}">${ANS169[a].ic} ${w?"✖ "+esc(w):esc(ANS169[a].n)+" · "+money(cost169(t,a))}</button>`;
+	return `<button class="wa169 ${w?"no":""}" data-wb169="${esc(t.id+"|"+a)}" ${w?"disabled":""} title="${esc(w||ANS169[a].say)}">${ANS169[a].ic} ${w?"✖ "+esc(w):esc(ANS169[a].n)+" · "+money(cost169(t,a))+(a==="law"?"":" · "+Math.round(chance169(t,a)*100)+" %")}</button>`;}).join("");}
+function web169(c){const V=G.v169;if(!V)return "";const L=V.tr.filter(t=>t.cid===c.id);if(!L.length)return "";const by=[...new Set(L.map(t=>t.by))];
+	return `<h3 class="wbh169">🕸️ The web ${ii(HOW169)}</h3><div class="wb169">${V.link&&V.link.cid===c.id?`<p class="wl169">🔗 The police see the link: Bone 17 answers to La Cattedrale (${esc(short22(V.link.by))} named ${esc(short22(V.link.n))}, ${fmtDate(V.link.d,1)}).</p>`:""}
+		${by.map(b=>{const T=L.filter(t=>t.by===b),r=T[0].brk;return `<div class="wt169"><div class="wh169">🗣️ <b>${esc(b)}</b> <span>${esc(rkN169(r,city169(b)))}</span> talked on ${fmtDate(T[0].d,1)}</div>
+			${T.map(t=>`<div class="wr169 ${open169(t)?"":"shut"}"><div class="wn169"><b>${esc(t.n)}</b> <span>${esc(rkN169(t.rk,t.c))}</span><small>${esc(t.w)} · ${esc(stN169(t))}</small>${t.rk>=9?`<small>On paper: the owner of Virelli Cultural Holdings, a clean businessman.</small>`:""}</div><div class="wa169s">${open169(t)?btns169(t):""}</div></div>`).join("")}</div>`;}).join("")}</div>`;}
+{const _cd=caseDetail17;caseDetail17=function(c){let h=_cd.apply(this,arguments);try{const s=web169(c);if(s){const i=h.indexOf(`<h3>The people`);h=i>=0?h.slice(0,i)+s+h.slice(i):h+s;}}catch(e){console.warn("v169 web",e);}return h;};}
+/* who takes the fall: the picker */
+function fpop169(id,noPush){const t=v169Fix().tr.find(x=>x.id===id);if(!t)return;const B=below169(t).map(x=>({...x,wl:will169(x.n,t),cr:cred169(x.n,t)})).sort((a,b)=>b.wl*b.cr-a.wl*a.cr);const amt=cost169(t,"fall");
+	const body=`<p class="lead">${ii("Anyone below the named man can take the fall for him, by loyalty: willing = 45 % + (loyalty − 50) × 0.8, +20 with the blood oath, ±2 for each favour or slight he remembers. Believed = 85 % − 8 % for every rung between them. If they do not believe him he still goes in for 1 year (obstruction) and the track stays open. His family is paid every month as for any fall guy (Finances › Cases).")} ${esc(t.by)} named ${esc(t.n)} (${esc(rkN169(t.rk,t.c))}). Who takes it for him?</p>
+		<div class="wf169">${B.length?B.map(x=>`<button class="wp169" data-wb169="${esc(t.id+"|fall|"+x.n)}"><b>${esc(x.n)}</b><span>${esc(rkN169(x.rk,x.c))} · ${esc(x.c)}</span><small>willing ${x.wl} % · believed ${x.cr} % · loyalty ${v10LoyOf(x.n)}${(G.made||{})[x.n]?" · 🩸 oath":""}</small></button>`).join(""):"<p>Nobody below him is free.</p>"}</div>`;
+	pop62("wf169",{ic:"🙋",kick:"THE WEB · SOMEONE TAKES THE FALL",title:esc(t.n),right:money(amt),body,foot:btn62("◀ BACK","","bk169")+btn62("CLOSE","","cl169"),w:1100},noPush);}
+/* the person's file: rank, whom he knows, what he said */
+function pf169(n){const r=rk169(n);if(r<0)return "";const V=G.v169||{tr:[]},c=city169(n),K=knows169(n),said=V.tr.filter(t=>t.by===n),named=V.tr.filter(t=>t.n===n);
+	const head=r>=9?`<p><b>Luis Virelli</b> — on paper the owner of Virelli Cultural Holdings, a clean businessman.${V.luis?` His name is in a file since ${fmtDate(V.luis.d,1)} (${esc(short22(V.luis.by))} gave it).`:" No file names him."}</p>`
+		:`<p><b>${esc(rkN169(r,c))}</b> · ${esc(c)} · talks under questioning: ${Math.round(talk169(n)*100)} % ${ii("Base 50 % − 0.8 % for every point of loyalty over 50; ×0.4 with the blood oath; ×0.5 when we paid his family; −2 % for every favour he remembers, +2 % for every slight; ×0.7 from made man up.")}</p>`;
+	return head+(K.length?`<h4>Truly knows</h4>`+T(["Name","Rank","City","How"],K.map(x=>[esc(x.n),esc(rkN169(x.rk,x.c)),esc(x.c),esc(x.w)])):(r<9?"<p>Knows nobody of ours by name.</p>":""))+
+		(said.length?`<h4>Told the police</h4>`+T(["Date","Name","Now"],said.map(t=>[fmtDate(t.d,1),esc(t.n),esc(stN169(t))])):"")+(named.length?`<h4>Named by</h4>`+T(["Date","By","Now"],named.map(t=>[fmtDate(t.d,1),esc(t.by),esc(stN169(t))])):"");}
+function post169(n){const pop=$("#modal .pop.pf49");if(!pop||pop.querySelector(".wo169"))return;const r=rk169(n);if(r<0)return;const st=pop.querySelector(".st49");if(!st)return;
+	const d=document.createElement("div");d.dataset.pn49="wb169";d.dataset.t49="🕸️ THE WEB";d.innerHTML=pf169(n);st.appendChild(d);const V=G.v169||{tr:[]},nm=V.tr.filter(t=>t.n===n&&open169(t)).length;
+	const html=`<div class="wo169">🕸️ <b>${esc(r>=9?"The owner of the holdings, on paper":rkN169(r,city169(n)))}</b> · knows ${knows169(n).length} of ours${nm?` · <span class="bad">named in ${nm} open track${nm>1?"s":""}</span>`:""} <button class="btn ghost" data-wo169="1">THE WEB</button></div>`;
+	const at=pop.querySelector(".bgb49");if(at)at.insertAdjacentHTML("beforebegin",html);else(pop.querySelector(".lines")||pop).insertAdjacentHTML("afterbegin",html);}
+{const _l=lay49;lay49=function(n){const r=_l.apply(this,arguments);try{if(!MAPWIN)post169(n);}catch(e){console.warn("v169",e);}return r;};}
+TUTOR["fin|Cases"]=(TUTOR["fin|Cases"]||"")+" "+HOW169;
+document.addEventListener("click",e=>{if(!G||MAPWIN)return;const t=e.target.closest&&e.target.closest("[data-wf169],[data-wb169],[data-wo169],#bk169,#cl169");if(!t)return;
+	if(t.dataset.wo169){const p=t.closest(".pop");if(p&&p._open49)p._open49("wb169");return;}
+	if(t.dataset.wf169){fpop169(t.dataset.wf169);return;}
+	if(t.dataset.wb169){const [id,a,m]=t.dataset.wb169.split("|");if(answer169(id,a,m)){if(a==="fall"){try{back110();}catch(x){$("#modal").classList.remove("on");}}try{renderAll();}catch(x){}}return;}
+	if(t.id==="bk169"){try{back110();}catch(x){$("#modal").classList.remove("on");}return;}
+	if(t.id==="cl169"){$("#modal").classList.remove("on");return;}});
+/* ===================== end v169 ===================== */
 
 
 
@@ -45980,6 +46123,27 @@ p.ey139.pt141{margin:6px 0 10px}
 .hu168{margin:4px 0 8px;font-size:15px}
 .hc168{margin:8px 0 12px;padding:10px 12px}
 /* end v168 css */
+/* v169: the web to Luis */
+.wb169{margin:12px 0 14px;padding:10px 12px;border:1px solid #5a4630;border-radius:8px;background:#150f0d}
+.wl169{margin:0 0 8px;color:#f0c96a}
+.wt169{margin:8px 0;padding:6px 0 0;border-top:1px dashed #3d3026}
+.wh169{font-size:16px;color:#efe2c8;margin-bottom:4px}
+.wh169 span{color:#d6c4a2;margin:0 6px}
+.wr169{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:6px 0 6px 26px;border-left:2px solid #7a3a32;margin-left:8px}
+.wr169.shut{border-left-color:#3f7a44;opacity:.8}
+.wn169{display:flex;flex-direction:column;gap:2px;min-width:260px}
+.wn169 span{color:#f0c96a}
+.wn169 small{font-size:14px;color:#d6c4a2}
+.wa169s{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.wa169{background:#1d1412;border:1px solid #3f7a44;border-radius:6px;padding:5px 9px;color:#efe2c8;cursor:pointer;font:inherit;font-size:14px}
+.wa169.no{border-color:#7a3a32;opacity:.75;cursor:default}
+.wf169{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px;margin-top:8px}
+.wp169{display:flex;flex-direction:column;gap:3px;text-align:left;background:#1d1412;border:1px solid #3f7a44;border-radius:8px;padding:8px 10px;color:#efe2c8;cursor:pointer;font:inherit}
+.wp169 span{color:#f0c96a}
+.wp169 small{font-size:14px;color:#d6c4a2}
+.wo169{margin:6px 0;font-size:15px;color:#efe2c8}
+.wo169 .btn{margin-left:6px;padding:2px 8px}
+/* end v169 css */
 
 
 

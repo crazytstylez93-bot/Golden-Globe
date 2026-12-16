@@ -13,7 +13,7 @@ const path = require("path");
 const DIR = __dirname;
 const GROUPS = {
   // a change to people, seats, names or places (golden rules 19, 23, 24, 25, 26)
-  people: ["v165","v162","v158","v157","v136","v135","v134","v133","v132", "v131", "v130", "v129", "v128", "v125", "v122", "v118", "v118b", "place", "rete", "text119"],
+  people: ["v169","v165","v162","v158","v157","v136","v135","v134","v133","v132", "v131", "v130", "v129", "v128", "v125", "v122", "v118", "v118b", "place", "rete", "text119"],
   // a painted city or anything on its map (golden rule 24)
   city: ["city", "place", "v120", "v121", "v123", "v126", "v127", "v128", "v145","v146","v147","v148","v149","v150","v151","v152","v153","v154","v155","v156"],
   // the frame, the pages and the popups (golden rules 9, 10, 13, 21)
@@ -21,7 +21,7 @@ const GROUPS = {
   // jobs, heists, raids, contracts
   jobs: ["v164", "v144", "v143", "v142", "v141", "v140", "v139", "v138", "v92", "v93", "v94", "v95", "v96", "v99", "v100"],
   // money, deals, the law
-  money: ["v168","v167","v163","v161","v160","v137", "v36", "v62", "v67", "v72", "v73", "v82", "v41", "v41b", "v42"],
+  money: ["v169","v168","v167","v163","v161","v160","v137", "v36", "v62", "v67", "v72", "v73", "v82", "v41", "v41b", "v42"],
   // every page opens, every button answers, old saves load
   smoke: ["tabs2", "old", "mw28"],
   slow: ["audit30", "sim30"],

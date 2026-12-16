@@ -672,3 +672,7 @@ Every version: no sideways scrolling at 2560 (Golden Rule, Session 18), old save
 ## Session 95 (moved from the handover in Session 98)
 
 **The game (Session 95, v165; in `main`):** **people live on and remember** (the last of the five sessions of `docs/WORLD_PLAN.md`). Our men grow old and from 60 ask to retire (🕊️ LET HIM GO / 🙏 ONE MORE YEAR, in their file); officials of 72+ grow frail with an alert first and die of old age (the seat changes hands); strangers of 75+ in our cities die of old age; our men marry strangers of their city and have children (family only); people remember favours and slights, and on the 1st one of them may tip us, ask a favour (GRANT through the deal sheet or REFUSE) or betray us. The box heads the FAMILY · RELATIONS frame of the person's file. Session notes "Session 95".
+
+## Session 96 (moved from the handover in Session 99)
+
+**The game (Session 96, v166; on the work branch):** **the Feed** (the first of the five sessions of `docs/FAME_PLAN.md`). The paper pop-ups are posts now: the world posts on invented platforms — Chirp, Snaplane, The Corner, LoopTV, Hush (our own people, private) and the news sites The Block Report, the city's paper online, Stateline, Continental Dispatch — the size of the news picks the site; 3–6 seeded comments in invented handles, some of them clues; the street answers a city story. Codex › Story › **The Feed** (filters by platform and size). We never post. Session notes "Session 96".
