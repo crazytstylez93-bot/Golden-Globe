@@ -9192,7 +9192,7 @@ const _qd20b=qDaily; qDaily=function(day){const before={};Object.values(G.q19).f
 /* laundering makes a tenth of the own heat it did (a busy laundry pinned own heat at 100) [PROPOSED, backtest] */
 const _la20b=launder; launder=function(id,amt){const hs=G.heatSelf;_la20b(id,amt);if(G.heatSelf>hs)G.heatSelf=hs+(G.heatSelf-hs)/10;};
 /* the save stays small in long games: old case people, closed cases, building histories, departed recruits [backtest] */
-function prune20(){const now=Math.floor(G.t),C=G.cs17;if(C){const closed=C.cases.filter(c=>c.closed&&now-c.closed>365);const keep=C.cases.filter(c=>!c.closed||now-c.closed<=365);
+function prune20(){const now=Math.floor(G.t),C=G.cs17,MEM=self.MEM170||365/* v170 (in place): the police keep a closed file two years */;if(C){const closed=C.cases.filter(c=>c.closed&&now-c.closed>MEM);const keep=C.cases.filter(c=>!c.closed||now-c.closed<=MEM);
 	const drop=new Set(closed.slice(0,Math.max(0,closed.length-20)).map(c=>c.id));C.cases=C.cases.filter(c=>!drop.has(c.id));
 	Object.keys(C.ppl).forEach(id=>{const p=C.ppl[id];if(!C.cases.some(c=>c.id===p.case))delete C.ppl[id];});C.ops=C.ops.filter(o=>!o.done||now-o.t1<30);C.media=C.media.filter(m=>C.cases.some(c=>c.id===m.c)).slice(-120);}
 	Object.keys(G.hist||{}).forEach(k=>{if(G.hist[k].length>40)G.hist[k]=G.hist[k].slice(-40);if(!(G.own||[]).some(o=>o.id===k)&&k.startsWith("own"))delete G.hist[k];});
@@ -14016,11 +14016,11 @@ function newName34(b,r){const cont=b.scope.startsWith("k:")?b.scope.slice(2):nul
 function seat34(id,why){const V=G.v34,b=W2.bribes.find(x=>x.id===id);if(!b)return null;const r=rng(G.seed+"|seat34|"+id+"|"+(++V.seq)),old=b.n,t=Math.floor(G.t),low=r()<.6?lower34(b,r):null;let nn,h,from,ours=0;
 	if(low){nn=low.n;h=!!(low.honest||(G.honest||{})[low.id]);from=`promoted from ${low.t.toLowerCase()} (${low.place})`;ours=onPay(low.id)&&!V.bm[low.id];
 		const ln=newName34(low,r);V.gone.unshift({t,n:low.n,id:low.id,role:low.t,place:low.place,why:"promoted",nn:ln,from:"hired"});
-		V.seat[low.id]={n:ln,h:r()<.15,t,from:"hired to replace "+low.n,why:"promoted",k:((V.seat[low.id]||{}).k||0)+1};clear34(low.id);low.n=ln;low.honest=V.seat[low.id].h;}
+		V.seat[low.id]={n:ln,h:r()<.15,t,from:"hired to replace "+low.n,why:"promoted",k:((V.seat[low.id]||{}).k||0)+1};clear34(low.id);try{if(ORIGN118[low.id]==null)ORIGN118[low.id]=low.n;}catch(e){}low.n=ln;low.honest=V.seat[low.id].h;}
 	else{nn=newName34(b,r);h=r()<.15;const sts=[...new Set((typeof HUBS!=="undefined"?HUBS:[]).map(x=>x.state))].filter(s=>s!==stOf34(b.scope));
 		from=b.scope.startsWith("n:")||b.scope.startsWith("k:")?"appointed from outside":"transferred from "+(sts.length?pick(r,sts):"another state");}
 	V.seat[id]={n:nn,h,t,from,why,k:((V.seat[id]||{}).k||0)+1};V.gone.unshift({t,n:old,id,role:b.t,place:b.place,why,nn,from});if(V.gone.length>150)V.gone.length=150;
-	clear34(id);b.n=nn;b.honest=h;if(ours){G.payroll[id]=t;}
+	clear34(id);try{if(ORIGN118[id]==null)ORIGN118[id]=old;}catch(e){}b.n=nn;b.honest=h;if(ours){G.payroll[id]=t;}
 	log34(`${b.t}, ${b.place}: ${old} (${why}) → ${nn}, ${from}.`);return {old,nn,from,ours,b};}
 function clear34(id){if(G.payroll)delete G.payroll[id];if(G.honest)delete G.honest[id];if(G.bintro)delete G.bintro[id];delete G.v34.bm[id];if(typeof BPD30!=="undefined"&&BPD30)BPD30.d=-1;}
 function seatAlert34(s,txt){if(!s)return;alert({ic:"🪑",imp:s.b.rk>=4?1:0,cat:"law",title:`New ${s.b.t.toLowerCase()} in ${s.b.place}`,lines:[`${s.old} is ${txt}. ${s.nn} takes the seat — ${s.from}.`,s.ours?"Good news: your man moved up — still on your payroll, at the new seat's price.":"The new holder is not on your payroll."]});}
@@ -16103,7 +16103,7 @@ const Q41 = [["Nothing","#6f6a62"],["Small","#4f8a46"],["Good","#3d7fc4"],["Stro
 const ORIG41 = [["usa","Los Angeles"],["usa","New York City"],["usa","Miami"],["usa","Chicago"],["usa","Las Vegas"],["na","Mexico City"],["na","Tijuana"],["sa","Bogotá"],["sa","São Paulo"],["sa","Buenos Aires"],
 	["eu","London"],["eu","Naples"],["eu","Marseille"],["eu","Amsterdam"],["eu","Berlin"],["eu","Belgrade"],["as","Hong Kong"],["as","Manila"],["as","Bangkok"],["af","Lagos"],["af","Johannesburg"],["oc","Sydney"]];
 let PRO41C=null;
-function pros41(){const sd=typeof G!=="undefined"&&G?G.seed:0;if(PRO41C&&PRO41C.s===sd)return PRO41C.L;const r=rng(sd+"|pro41"),L=[],used=new Set(W2.bribes.map(b=>b.n));
+function pros41(){const sd=typeof G!=="undefined"&&G?G.seed:0;if(PRO41C&&PRO41C.s===sd)return PRO41C.L;const r=rng(sd+"|pro41"),L=[],used=new Set(W2.bribes.map(b=>typeof gen118==="function"?gen118(b):b.n));
 	PK41.forEach(([k,ic,l])=>{for(let i=0;i<7;i++){const o=pick(r,ORIG41),pool=o[0]==="usa"?[FIRST,LAST]:ABROAD_N[o[0]];let n="",t=0;do{n=pick(r,pool[0])+" "+pick(r,pool[1]);}while(used.has(n)&&t++<20);used.add(n);
 		const st=Math.min(5,1+Math.floor(Math.pow(r(),1.25)*5));
 		L.push({id:"p41_"+L.length,k,ic,kl:l,n,from:o[1],st,rate:Math.round(200*Math.pow(st,1.7)*(.8+r()*.4)/50)*50,loy:clamp(Math.round(30+r()*55+st*3),25,98),hp:clamp(Math.round(r()*4-st*.4+1),0,4),sc:clamp(30+st*10+Math.round((r()-.5)*16),20,95)});}});
@@ -28226,7 +28226,7 @@ const LATE127={"Florida":{mix:[["cuban",0.48],["haitian",0.16],["black",0.12],["
 function lateName126(r,g,used,st){const S=st&&LATE127[st];if(S){const u=r();let a=0,k=S.mix[S.mix.length-1][0];for(const [x,w] of S.mix){a+=w;if(u<a){k=x;break;}}const P=S[k];g=g||(r()<.5?"m":"f");let n="";for(let t=0;t<60;t++){n=pick(r,P[g])+" "+pick(r,P.l);if(!used||!used.has(n))break;}if(used)used.add(n);return {n,g,e:P.e};}
 	const u=r(),k=u<.40?"latino":u<.70?"white":u<.88?"asian":"black",P=LATE126N[k];g=g||(r()<.5?"m":"f");let n="";for(let t=0;t<60;t++){n=pick(r,P[g])+" "+pick(r,P.l);if(!used||!used.has(n))break;}if(used)used.add(n);return {n,g,e:k};}
 /* v126 (in place): what was added from v126 on (late126) is named after everything else, from the late name book, so a new city never takes a name from a seat that already exists */
-function seats90(){const add=[],used=new Set(W2.bribes.map(b=>b.n)),L90=seatList90();L90.filter(S=>!S.late126&&!S.z146).concat(L90.filter(S=>S.late126&&!S.z146)).concat(L90.filter(S=>S.z146&&!S.zx148)).concat(L90.filter(S=>S.zx148))/* v146 (in place): the seats of a late city and of its country are named last; v148: its district seats after those */.forEach(S=>{const r=rng(G.seed+"|p90|"+(S.key||S.scope)),pool=S.abroad?(ABROAD_N[S.cont]||[FIRST,LAST]):[FIRST,LAST],sl=slug90(S.scope)+(S.sfx||"")/* v128 (in place): the engine's seats carry their own id part */;
+function seats90(){const add=[],used=new Set(W2.bribes.map(b=>typeof gen118==="function"?gen118(b):b.n)),L90=seatList90();L90.filter(S=>!S.late126&&!S.z146).concat(L90.filter(S=>S.late126&&!S.z146)).concat(L90.filter(S=>S.z146&&!S.zx148)).concat(L90.filter(S=>S.zx148))/* v146 (in place): the seats of a late city and of its country are named last; v148: its district seats after those */.forEach(S=>{const r=rng(G.seed+"|p90|"+(S.key||S.scope)),pool=S.abroad?(ABROAD_N[S.cont]||[FIRST,LAST]):[FIRST,LAST],sl=slug90(S.scope)+(S.sfx||"")/* v128 (in place): the engine's seats carry their own id part */;
 	S.roles.forEach(([role,n])=>{const R=BROLES.find(x=>x.id===role);if(!R)return;for(let i=0;i<n;i++)add.push({id:"p90_"+sl+"_"+role+"_"+i,role,cat:R.cat,t:S.abroad&&TX90[role]?TX90[role]:R.t,rk:R.rk,scope:S.scope,place:S.place,
 		n:S.z146?nm146(r,null,used,S.z146,S.zx148).n:S.x129&&typeof late129==="function"?late129(r,null,used,S.place).n:S.x128&&typeof nmI128==="function"?nmI128(r,used,S.st).n:S.late126&&!S.abroad?lateName126(r,null,used,S.st).n:(()=>{let n,k=0;do{n=typeof nm90==="function"?nm90(r,S,pool):pick(r,pool[0])+" "+pick(r,pool[1]);}while(used.has(n)&&++k<8);used.add(n);return n;})(),p:Math.round(R.p*(S.abroad?.7:1)*(.8+r()*.45)/500)*500,L:R.L,F:R.F,S:R.S,I:R.I,honest:r()<.12,v90:1});});});
 	W2.bribes.push(...add);if(typeof WI24!=="undefined")WI24.v++;return add.length;}
@@ -30653,7 +30653,7 @@ document.addEventListener("pointerup",e=>{const t=CR98.t;CR98.t=null;if(!t||t.is
 	const u=hit98(document.elementFromPoint(e.clientX,e.clientY));if(!u||u===t||sig98(u)!==CR98.sig)return;CR98.got=0;CR98.u=u;
 	setTimeout(()=>{if(!CR98.got&&u.isConnected){CR98.n++;u.click();}CR98.u=null;},0);},true);
 /* ---------- 12. the front page never eats a click: a click on it closes it and goes through to what lies under it ---------- */
-document.addEventListener("click",e=>{const n=document.getElementById("paper");if(!n||!n.classList.contains("on")||!n.contains(e.target)||e.target.closest("[data-rc25]"))return;
+document.addEventListener("click",e=>{const n=document.getElementById("paper");if(!n||!n.classList.contains("on")||!n.contains(e.target)||e.target.closest("[data-rc25],[data-fd166]")||n.classList.contains("p166w")&&e.target.closest("a,.lk76,[data-pl76]"))return;
 	e.stopPropagation();e.preventDefault();n.classList.remove("on");clearTimeout(paperTimer);const u=document.elementFromPoint(e.clientX,e.clientY);if(u&&!n.contains(u)){const h=hit98(u)||u;try{h.click();}catch(x){}}},true);
 /* ===== end v98 ===== */
 /* ===== v99: recruitment — word of mouth, the try-out month, scouts and the list, the prison list and Jail Breakout, poaching (Session 46).
@@ -40521,7 +40521,7 @@ function ev161(b,why,day){const V=G.v34,was=onPay(b.id),old=b.n,touch=was||(G.bi
 	if(why==="lost the election"){s.from="won the November vote";if(V.seat[b.id])V.seat[b.id].from=s.from;const g=V.gone.find(x=>x.id===b.id&&x.n===old);if(g)g.from=s.from;}
 	if(why==="resigned in a scandal"&&was)G.heatFed=(G.heatFed||0)+3;
 	if(touch||s.ours||b.rk>=V161.big)seatAlert34(s,TXT161[why]||why);
-	if(b.rk>=V161.big)try{paper(`${String(b.t).replace(/^\S+ /,"").toUpperCase()} ${why==="lost the election"?"LOSES":"OUT"}: ${old.toUpperCase()}`,`${s.nn} takes the seat in ${b.place} — ${s.from}.`,cityOfScope118(b.scope)||"Los Angeles");}catch(e){}
+	if(b.rk>=V161.big)try{paper(`${String(b.t).replace(/^[^A-Za-z]+/,"").toUpperCase()} ${why==="lost the election"?"LOSES":"OUT"}: ${old.toUpperCase()}`,`${s.nn} takes the seat in ${b.place} — ${s.from}.`,cityOfScope118(b.scope)||"Los Angeles");}catch(e){}
 	return s;}
 function career161(day){if(MAPWIN||!G||!W2||!W2.bribes)return;const D=dateOf(day);if(D.d!==1)return;v34Fix(G);
 	const V=G.v34,y=D.y,dec=D.m===11,A=W2.bribes.slice(),k0=Math.floor(frac(G.seed,"car161s",y,D.m)*A.length),L=A.slice(k0).concat(A.slice(0,k0)),done=[];let n=0,nv=0;
@@ -40616,7 +40616,7 @@ function ctrys162(){return Object.keys(CK162).filter(c=>W2.bribes.some(b=>b.scop
 function kPlace162(c){const b=W2.bribes.find(x=>x.scope==="k:"+c);return b?b.place:(CNAME21&&CNAME21[c])||c;}
 /* the new seats: named after everyone, one surname a person from a page that holds names nobody else has */
 function seats162(){if(!W2||!W2.bribes||!W2.bribes.length||W2.bribes.some(b=>b.g162)||!G||!G.seed)return 0;
-	const used=new Set(W2.bribes.map(b=>b.n)),sn=new Set(),add=[],L={};Object.keys(GN162).forEach(k=>L[k]=GN162[k].split(" "));
+	const used=new Set(W2.bribes.map(b=>typeof gen118==="function"?gen118(b):b.n)),sn=new Set(),add=[],L={};Object.keys(GN162).forEach(k=>L[k]=GN162[k].split(" "));
 	const nm=(keys,r)=>{for(const k of keys.concat(["en","es","us"])){const S=(L[k]||[]).filter(s=>!sn.has(s));if(!S.length)continue;const s=S[Math.floor(r()*S.length)];sn.add(s);const g=r()<V162.fem?"f":"m",F=first162(k);let n="";
 		for(let t=0;t<20;t++){n=pick(r,F[g])+" "+s;if(!used.has(n))break;}used.add(n);try{LG129.set(n,g);}catch(e){}return n;}return "";};
 	const seat=(gov,role,t,scope,place,keys)=>{const R=BROLES.find(x=>x.id===role);if(!R)return;const r=rng(G.seed+"|g162|"+gov+"|"+role);const n=nm(keys,r);if(!n)return;
@@ -41166,6 +41166,756 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 	if(t.dataset.rt165){const [k,x]=t.dataset.rt165.split("|");n=x;ok=retire165(x,k==="go");}else if(t.dataset.ak165){n=t.dataset.ak165;ok=answer165(n,true);}else if(t.dataset.an165){n=t.dataset.an165.split("|")[1];ok=answer165(n,false);}
 	if(ok){const b=t.closest(".mm165");if(b){const h=box165(n);if(h)b.outerHTML=h;else b.remove();}}});
 /* ===================== end v165 ===================== */
+/* ===================== v166 — the Feed (Session 96) =====================
+   The first of the five sessions of docs/FAME_PLAN.md (the owner, Session 95: "change the paper version of pop ups to social
+   media version with invented social platforms and logo's and comments. But also sites for news"; we do not post ourselves;
+   the whole living world posts there). Every platform and site is invented.
+   1. Platforms PF166: five social (Chirp, Snaplane, The Corner, LoopTV, Hush — Hush is the private line of our own people)
+      and four news sites (The Block Report, the city's own site, Pacific Wire, Continental Dispatch), each with a CSS/SVG logo.
+   2. Posts: one store G.v166.posts (capped); a post is made where the world already speaks — paper() (every newspaper story),
+      the v164 log (moods, task forces) and its month (fpMake164: the month's digest on the city site), the v163 log
+      (governments), the v165 log (our people's lives). Its size (street, city, state, world) picks the platform.
+   3. Each post draws its own handles, likes, reposts, views and 3–6 comments in seeded voices from its id (nothing stored but
+      the post); a post about us carries a clue or two (a rival who hints, a cop who asks for tips).
+   4. The pop-up: the newspaper that spun in (checkPapers / gazette25) is now the post, on its platform; a reporter's byline
+      still opens the Press Room (INVESTIGATE).
+   5. The page: Codex › Story › Front Pages is the Feed (the key stays "Front Pages", so every route reaches it; the tile reads
+      "The Feed"): filters by platform and size, a table of posts, the chosen post with its comments.
+   State G.v166 (v166Fix: posts, seq, seen, sel). Numbers V166 [PROPOSED]. ===== */
+const V166={keep:240,cm:[3,6],reach:{street:[3,90],city:[60,2400],state:[400,14000],world:[3000,120000]},pop:{street:0,city:1,state:1,world:1},us:.6};
+const PF166={
+	chirp:{n:"Chirp",k:"social",c:"#3d9ad1",tag:"short posts"},
+	snap:{n:"Snaplane",k:"social",c:"#d4588c",tag:"pictures"},
+	corner:{n:"The Corner",k:"forum",c:"#8b8f58",tag:"an anonymous forum"},
+	loop:{n:"LoopTV",k:"video",c:"#df4b3e",tag:"clips"},
+	hush:{n:"Hush",k:"chat",c:"#7a68d0",tag:"our own people, private"},
+	block:{n:"The Block Report",k:"news",c:"#c98a3a",sz:"street",tag:"the neighbourhood's own news"},
+	city:{n:"",k:"news",c:"#b23a2e",sz:"city",tag:"the city's paper, online"},
+	wire:{n:"Stateline",k:"news",c:"#2f6f8f",sz:"state",tag:"state and national news"},
+	disp:{n:"Continental Dispatch",k:"news",c:"#58703c",sz:"world",tag:"the international wire"}};
+const SZ166={street:["🏚️","The street"],city:["🏙️","The city"],state:["🗺️","The state"],world:["🌍","The world"]};
+function v166Fix(){if(!G.v166)G.v166={posts:[],seq:0,seen:0,sel:0};const V=G.v166;V.posts=V.posts||[];V.seq=V.seq||0;V.seen=V.seen||0;return V;}
+function title166(s){return String(s||"").toLowerCase().replace(/(^|[\s\-'])([a-zà-ÿ])/g,(m,a,b)=>a+b.toUpperCase());}
+function site166(p){if(p.pf!=="city")return PF166[p.pf].n;const J=p.by!=null&&p.by>=0&&typeof W25!=="undefined"?W25.press[p.by]:null;
+	if(J)return J.paper;const m=typeof MASTHEAD!=="undefined"&&MASTHEAD[p.c];return m?title166(m):(p.c||"Los Angeles")+" Daily Chronicle";}
+/* --- 1. the logos (drawn, invented) --- */
+function logo166(pf,p){const P=PF166[pf]||PF166.chirp,c=P.c,s=`<svg class="lg166" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="${c}"/>`;
+	if(pf==="chirp")return s+`<path d="M6 17c4 1 8-1 9-6 1 3 4 4 7 3-2 3-5 5-9 5-3 0-5-1-7-2z" fill="#fff"/><circle cx="17" cy="10" r="1.3" fill="#fff"/></svg>`;
+	if(pf==="snap")return s+`<rect x="6" y="9" width="16" height="12" rx="3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="14" cy="15" r="3.4" fill="none" stroke="#fff" stroke-width="2"/><rect x="10" y="6.5" width="6" height="3" rx="1" fill="#fff"/></svg>`;
+	if(pf==="corner")return s+`<path d="M8 20V8h12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="17" cy="17" r="2.2" fill="#fff"/></svg>`;
+	if(pf==="loop")return s+`<circle cx="14" cy="14" r="8" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="40 10"/><path d="M12 10.5l6 3.5-6 3.5z" fill="#fff"/></svg>`;
+	if(pf==="hush")return s+`<path d="M6 8h16v10H12l-4 4v-4H6z" fill="#fff"/><rect x="12" y="12" width="4" height="4" rx="1" fill="${c}"/><path d="M12.6 12v-1.3a1.4 1.4 0 0 1 2.8 0V12" fill="none" stroke="${c}" stroke-width="1.2"/></svg>`;
+	const ini=(pf==="city"?site166(p||{pf:"city",c:"Los Angeles"}):P.n).split(/\s+/).filter(w=>!/^(the|of|and)$/i.test(w)).map(w=>w[0]).join("").slice(0,2).toUpperCase();
+	return `<svg class="lg166 nw166" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="3" fill="#f1e6cc"/><rect x="2" y="2" width="24" height="24" rx="2" fill="none" stroke="${c}" stroke-width="1.6"/><text x="14" y="18.5" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="700" fill="${c}">${esc(ini)}</text></svg>`;}
+/* --- 2. the posts --- */
+function topic166(t){t=String(t||"").toUpperCase();
+	if(/TASK FORCE|FEDS|FEDERAL|POLICE|ARREST|RAID|SWEEP|STING|CRACKDOWN|SEARCH|COPS|DETECTIVE|TALKED/.test(t))return "police";
+	if(/SHOT|SHOTS|GUN|KILLED|MURDER|DEAD|BODY|DRIVE-BY|WAR/.test(t))return "shots";
+	if(/DIED|FUNERAL|OLD AGE|FAILING|HOSPITAL|BURIED/.test(t))return "death";
+	if(/MARRIED|WEDDING|💍/.test(t))return "love";
+	if(/BORN|SON|DAUGHTER|👶/.test(t))return "birth";
+	if(/ELECTION|GOVERNMENT|MINISTER|PRESIDENT|VOTE|CABINET|PARLIAMENT|PRIME/.test(t))return "gov";
+	if(/PRICE|UP \d|DOWN \d|COCAINE|HEROIN|METH|FENT|CRACK|POWDER|ROCKS|LIQUID GOLD|KILO|DRUG|SHIPMENT/.test(t))return "drug";
+	if(/CRIME WAVE|GENTRIF|CHURCH|NEIGHBOU?RHOOD|RENT|MOOD/.test(t))return "mood";
+	if(/MONEY|MILLION|BUSINESS|BANK|RIBBON|OPEN|SOCIETY|TABLE|PAID/.test(t))return "money";
+	return "talk";}
+function us166(t){return /BONE 17|VIRELLI|CATTEDRALE|LUIS /i.test(String(t||""));}
+function size166(t){t=String(t||"").toUpperCase();if(/INTERPOL|INTERNATIONAL|WORLD|EUROPE|ABROAD|EXTRADIT|EMBASSY|AMBASSADOR|UNITED NATIONS/.test(t))return "world";
+	if(/FEDERAL|FEDS|FBI|DEA|TASK FORCE|GOVERNOR|STATE |CALIFORNIA|CONGRESS|SENATE|WASHINGTON/.test(t))return "state";return "city";}
+function pf166(sz,k,id){const f=frac(G.seed,"pf166",id);if(sz==="street")return k==="drug"||k==="police"?"corner":f<.5?"chirp":"corner";if(sz==="city")return "city";if(sz==="state")return "wire";return "disp";}
+function post166(o){if(!G||(typeof MAPWIN!=="undefined"&&MAPWIN))return null;const V=v166Fix();const id=++V.seq,t=(o.h||"")+" "+(o.t||"");
+	const sz=o.sz||"city",k=o.k||topic166(t),p={id,d:o.d!=null?o.d:Math.floor(G.t),pf:o.pf||pf166(sz,k,id),sz,c:o.c||"Los Angeles",ic:o.ic||"",h:o.h||"",t:o.t||"",k,us:o.us!=null?o.us:(us166(t)?1:0)};
+	if(o.by!=null&&o.by>=0)p.by=o.by;if(o.pid)p.pid=o.pid;if(o.who)p.who=o.who;if(o.it&&o.it.length)p.it=o.it.slice(0,4);if(o.src)p.src=o.src;if(o.re)p.re=o.re;
+	V.posts.push(p);if(V.posts.length>V166.keep)V.posts.splice(0,V.posts.length-V166.keep);return p;}
+/* the sources: where the world already speaks */
+let SEAT166=null;
+{const _e=ev161;ev161=function(b){SEAT166=b;try{return _e.apply(this,arguments);}finally{SEAT166=null;}};}
+function seatSz166(b){let g="";try{g=govOf162(b)||"";}catch(e){}const k=String(b.scope||"").slice(0,1);if(g==="c:"+USA23)return k==="n"||k==="s"?"state":"city";return g?"world":"city";}
+{const _p=paper;paper=function(head,sub,city){const r=_p.apply(this,arguments);try{const L=G&&G.papers,q=L&&L[L.length-1];if(q&&q.head===head){const sz=SEAT166?seatSz166(SEAT166):size166(head+" "+sub);
+	const np=post166({h:head,t:sub,c:sz==="world"&&SEAT166?String(SEAT166.place||q.city):q.city||city,sz,by:sz==="city"?q.by:null,pid:q.id,src:"paper"});if(np&&!SEAT166)echo166(np);}}catch(e){console.warn("v166",e);}return r;};}
+/* the street answers a city story: one seeded reaction on a social platform (text from ECHO166; nothing new is told) */
+const ECHO166={shots:["Sirens all over {p} right now. Anybody know what happened?","Heard shots near {p}. Everybody stay inside tonight.","Whole block lit up blue. Again."],
+	police:["Cops on every corner in {p} tonight. Something's going on.","Three cruisers just flew past the laundromat.","They're stopping every car on the boulevard. Take the long way."],
+	drug:["Prices on the corner went crazy this week.","Whatever they're selling in {p} lately, people can't stop talking about it.","Saw the news. Everybody on the block already knew."],
+	death:["Candles on the steps tonight. Rest easy.","{p} lost another one."],mood:["{p} doesn't feel the same lately.","New faces on the block. Nobody knows whose."],
+	money:["Who is buying up {p}? Asking for my rent.","Another new place opened. Cash only, of course."],talk:["Did everybody see this?","Not surprised. Not even a little.","This is all anyone in {p} is talking about."]};
+function echo166(np){if(np.sz!=="city"||!ECHO166[np.k]&&np.k!=="talk")return null;const L=ECHO166[np.k]||ECHO166.talk,f=frac(G.seed,"echo166",np.id),pf=f<.4?"chirp":f<.6?"loop":f<.75?"snap":"corner";
+	return post166({pf,sz:"street",c:np.c,ic:np.ic,t:L[Math.floor(frac(G.seed,"echt166",np.id)*L.length)].replace("{p}",place166(np)),k:np.k,us:np.us,src:"echo",re:np.id});}
+{const _l=logA164;logA164=function(o){const r=_l.apply(this,arguments);try{if(o&&o.line){const tf=/task force/i.test(o.line),own=o.s>=66;
+	if(o.head)post166({ic:o.ic,h:o.head,t:o.sub,sz:tf?"state":own?"street":"city",pf:tf?"wire":own?"block":"city",src:"v164",k:tf?"police":"mood"});}}catch(e){console.warn("v166",e);}return r;};}
+{const _f=fpMake164;fpMake164=function(day){const ed=_f.apply(this,arguments);try{if(ed)post166({d:day,pf:"city",sz:"city",ic:"🗞️",h:"THE MONTH ON THE STREET: "+ed.head,t:ed.sub,it:(ed.items||[]).map(i=>(i.ic||"▪")+" "+i.t),k:"digest",src:"month"});}catch(e){console.warn("v166",e);}return ed;};}
+{const _l=log163;log163=function(x){const r=_l.apply(this,arguments);try{const m=/^(\S+)\s+([^:]+):\s*(.*)$/.exec(String(x||""));if(m){const us=/United States|USA/.test(m[2]);
+	post166({ic:m[1],h:(m[2]+": "+m[3].split(" — ")[0]).replace(/\.$/,"").toUpperCase(),t:m[3],sz:us?"state":"world",pf:us?"wire":"disp",c:m[2],k:"gov",src:"v163"});}}catch(e){console.warn("v166",e);}return r;};}
+{const _l=log165;log165=function(t){const r=_l.apply(this,arguments);try{const s=String(t||""),ic=s.slice(0,2).trim(),rest=s.replace(/^\S+\s*/,"");let o=null;
+	if(/^🪑/.test(s)){const n=rest.replace(/ asked to retire.*$/,"");o={pf:"hush",sz:"street",who:n,t:"Boss, I need a word. My knees are done and my family wants me home. I would like to step away — whenever you say.",k:"talk"};}
+	else if(/^🤫/.test(s)){const n=rest.replace(/ tipped us off.*$/,"");o={pf:"hush",sz:"street",who:n,t:"Heads up: the police were about to sit on our corners. Move what you have. You did right by me once.",k:"police"};}
+	else if(/^🙏/.test(s)&&/asked/.test(s)){const n=rest.replace(/ asked .*$/,"");o={pf:"hush",sz:"street",who:n,t:"I hate to ask. It's family. I wrote you the details — open my file when you have a minute.",k:"money"};}
+	else if(/^💍/.test(s))o={pf:"snap",sz:"street",ic:"💍",t:rest.replace(" married ",", married to ")+" — the parish was full and the bride wore her grandmother's lace. #justmarried",k:"love"};
+	else if(/^👶/.test(s))o={pf:"snap",sz:"street",ic:"👶",t:rest.replace(" born to ",", born to ")+". Welcome to the world, little one.",k:"birth"};
+	else if(/^🕊️/.test(s))o={pf:"snap",sz:"street",ic:"🕊️",t:rest.replace(" retired","")+"'s farewell dinner — forty years of stories at one table. Enjoy the quiet.",k:"money"};
+	else if(/^🕯️/.test(s)&&/takes the seat/.test(s))o={pf:"city",sz:"city",ic:"🕯️",h:("OBITUARY: "+rest.replace(/;.*$/,"")).toUpperCase(),t:rest.replace(/^[^;]*;\s*/,"").replace(/^./,c=>c.toUpperCase())+".",k:"death"};
+	else if(/^🕯️/.test(s))o={pf:"block",sz:"street",ic:"🕯️",t:rest+". The neighbourhood lit candles on the steps.",k:"death"};
+	else if(/^🐀/.test(s))o={pf:"corner",sz:"street",ic:"🐀",h:"Somebody has been talking",t:"Word is one of the old faces sat down with the police this month. Nobody is saying who. Everybody is guessing.",k:"police"};
+	if(o){o.src="v165";post166(o);}}catch(e){console.warn("v166",e);}return r;};}
+/* --- 3. voices: handles, numbers, comments (seeded from the post's id; nothing stored) --- */
+const H166A=["sunset","eastside","westside","valley","mama","papi","just","real","oldhead","night","gold","lowkey","south","harbor","block","late","quiet","angel","corner","chef"],
+	H166B=["watcher","rider","truth","mom","dad","reporter","fan","boss","lady","kid","poet","barber","nurse","driver","tia","uncle","saint","ghost","cook","teacher"];
+const CM166={
+	police:["Helicopters over {p} all night again.","Took them long enough.","They only show up when the cameras do.","My cousin says they went through every car on the block.","Watch them arrest the small fish and call it a win.","Whole street was taped off by 6am.","Stay safe out there, everyone.","Who pays for all these overtime hours? Us."],
+	shots:["Heard it from my kitchen. Five, maybe six.","Not again. Not on this street.","Praying for the family.","Kids walk this way to school. Enough.","Every summer it's the same.","Somebody knows something. Somebody always does.","The candles are still there from last time."],
+	death:["Rest easy.","He fixed my father's roof for free once. Good man.","Old school. They don't make them like that anymore.","The whole parish will be there.","Forty years on that block. End of an era."],
+	love:["Congratulations!! 💐","She looks beautiful.","About time 😂","That's the most people I've seen in that church since Easter.","Wishing you a lifetime of happiness."],
+	birth:["Welcome to the world, little one 💛","Those cheeks!","Congrats to the whole family.","Another one for the parish choir."],
+	gov:["Same promises, different suit.","Watch the money, not the speeches.","Finally some change.","Give it six months.","Turnout was a joke.","My uncle says this changes nothing for us."],
+	drug:["Everybody on the corner says the same thing.","Prices like this? Somebody's short.","Stay away from the new stuff, it's not what they say it is.","Ask anyone at the clubs on a Friday.","My rent went up and so did everything else.","Wait a month. It always comes back."],
+	mood:["The neighbourhood isn't what it was.","New coffee shop, new rent, same problems.","Candles in every window on our street.","At least the church is full again.","Feels different walking home lately."],
+	money:["Must be nice.","Where does that kind of money come from? Just asking.","Good for the neighbourhood, I guess.","Who paid for all this?","My cousin works the kitchen there."],
+	talk:["Facts.","Who else heard this?","Wild.","Not surprised.","Following this.","Say less."],
+	digest:["Read the whole thing. Wild month.","Good roundup.","They missed the best part.","Every month the same names.","Saving this."]};
+const CLUE166=[["rival","Funny how it always happens near {p}. Just saying.","🧢"],["rival","Everybody knows whose corners those are. Nobody says it.","🧢"],["cop","Anyone with information is asked to call the tip line. You can stay anonymous.","🛡️"],["press","Tips? My messages are open.","📰"],["rival","Ask who's been buying the whole block.","🧢"],["cop","We are aware of the posts. We are looking into it.","🛡️"]];
+function voice166(p,i){const r=(s)=>frac(G.seed,"v166",p.id,i,s);const a=H166A[Math.floor(r("a")*H166A.length)],b=H166B[Math.floor(r("b")*H166B.length)],n=Math.floor(r("n")*99);
+	return {h:"@"+a+"_"+b+(n>40?n:""),av:a[0].toUpperCase()+b[0].toUpperCase(),hue:Math.floor(r("h")*360)};}
+function num166(p){const R=V166.reach[p.sz]||V166.reach.city,f=frac(G.seed,"rch166",p.id),v=Math.round(R[0]+f*f*(R[1]-R[0])),b=p.us?1.4:1;
+	const views=Math.round(v*b*(p.pf==="loop"?6:p.k==="digest"?2:3)),likes=Math.round(views*(.04+frac(G.seed,"lk166",p.id)*.08)),re=Math.round(likes*(.05+frac(G.seed,"rp166",p.id)*.2));return {views,likes,re};}
+function place166(p){const D=(G.own||[]).find(o=>o.dist)||null,d=D&&findPlace(D.dist);return d?d.n:p.c||"the city";}
+function comments166(p){if(p.pf==="hush")return [];const n=V166.cm[0]+Math.floor(frac(G.seed,"cmn166",p.id)*(V166.cm[1]-V166.cm[0]+1)),L=CM166[p.k]||CM166.talk,used=new Set(),out=[],pl=place166(p);
+	for(let i=0;i<n;i++){let j=Math.floor(frac(G.seed,"cm166",p.id,i)*L.length);for(let k=0;k<L.length&&used.has(j);k++)j=(j+1)%L.length;if(used.has(j))break;used.add(j);
+		const v=voice166(p,i);out.push({h:v.h,av:v.av,hue:v.hue,t:L[j].replace("{p}",pl),l:Math.floor(frac(G.seed,"cml166",p.id,i)*(p.sz==="street"?40:400))});}
+	if(p.us&&frac(G.seed,"clue166",p.id)<V166.us){const c=CLUE166[Math.floor(frac(G.seed,"cl166",p.id)*CLUE166.length)],v=voice166(p,9);
+		out.splice(1,0,{h:c[0]==="cop"?"@CityPolice_Tips":c[0]==="press"?"@"+(p.by!=null&&typeof W25!=="undefined"&&W25.press[p.by]?W25.press[p.by].n.replace(/\s+/g,""):"desk_"+v.h.slice(1,6)):v.h,av:c[2],hue:v.hue,t:c[1].replace("{p}",pl),l:Math.floor(frac(G.seed,"cll166",p.id)*900),clue:c[0]});}
+	return out;}
+function ago166(d){const n=Math.floor(G.t)-d;return n<=0?"today":n===1?"yesterday":n<31?n+" days ago":fmtDate(d);}
+function k166(n){return n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,"")+"M":n>=1e3?(n/1e3).toFixed(1).replace(/\.0$/,"")+"K":String(n);}
+/* --- the card --- */
+function card166(p,full){const P=PF166[p.pf]||PF166.chirp,news=P.k==="news",N=num166(p),J=p.by!=null&&p.by>=0&&typeof W25!=="undefined"?W25.press[p.by]:null;
+	const who=p.pf==="hush"?esc(p.who||"one of ours"):news?(J?esc(J.n)+" · "+esc(J.beat||"")+" desk":"Staff"):esc(voice166(p,"op").h),
+		head=`<div class="ph166">${logo166(p.pf,p)}<div class="pw166"><b>${esc(site166(p))}</b><span>${who} · ${ago166(p.d)}${p.c&&p.sz!=="street"?" · "+esc(p.c):""}</span></div><span class="sz166" title="${esc(SZ166[p.sz][1])}">${SZ166[p.sz][0]}</span></div>`;
+	const body=news?`${p.h?`<div class="hl166">${esc(p.ic||"")} ${link76(p.h)}</div>`:""}${p.t?`<div class="tx166">${link76(p.t)}</div>`:""}`
+		:`<div class="tx166">${p.h?`<b>${esc(p.ic||"")} ${link76(p.h)}</b><br>`:p.ic?esc(p.ic)+" ":""}${link76(p.t||p.h)}</div>`;
+	const pic=(p.pf==="snap"||p.pf==="loop"||news&&p.sz!=="street")?`<div class="pc166 ${p.pf==="loop"?"vd166":""}" style="--h:${Math.floor(frac(G.seed,"pic166",p.id)*360)}">${p.pf==="loop"?"<i>▶</i>":""}<span>${esc(p.ic||SZ166[p.sz][0])}</span></div>`:"";
+	const it=p.it&&p.it.length?`<ul class="it166">${p.it.map(x=>`<li>${link76(x)}</li>`).join("")}</ul>`:"";
+	const st=p.pf==="hush"?`<div class="st166">🔒 private · read</div>`:`<div class="st166"><span>♥ ${k166(N.likes)}</span><span>⟲ ${k166(N.re)}</span><span>👁 ${k166(N.views)}</span>${J?`<button class="btn ghost" data-rc25="${esc(J.n)}">INVESTIGATE ▶</button>`:""}</div>`;
+	const C=full?comments166(p):[],cm=C.length?`<div class="cm166">${C.map(c=>`<div class="c166${c.clue?" cl166":""}"><span class="av166" style="--h:${c.hue}">${esc(c.av)}</span><div><b>${esc(c.h)}</b> ${link76(c.t)}<span class="cl">♥ ${c.l}</span></div></div>`).join("")}</div>`:"";
+	return `<div class="po166 pf-${p.pf}" data-po166="${p.id}" style="--pc:${P.c}">${head}${body}${it}${pic}${st}${cm}</div>`;}
+/* --- 4. the pop-up: the post instead of the spinning newspaper --- */
+function popOk166(p){return p.src==="paper"&&p.pf!=="hush"&&!!V166.pop[p.sz];}
+function pop166(){const V=G&&G.v166;if(!V||(typeof MAPWIN!=="undefined"&&MAPWIN))return false;if($("#modal").classList.contains("on"))return false;
+	const L=V.posts.filter(p=>p.id>V.seen&&popOk166(p));const last=V.posts.length?V.posts[V.posts.length-1].id:0;if(!L.length){V.seen=last;return false;}
+	V.seen=last;const p=L[L.length-1];let n=$("#paper");if(!n){n=document.createElement("div");n.id="paper";document.body.appendChild(n);}
+	n.classList.remove("big25");n.classList.add("p166w");n.innerHTML=card166(p,true)+`<div class="pft166"><button class="btn gold" data-fd166="${p.id}">📱 OPEN THE FEED</button><span>${L.length>1?"+"+(L.length-1)+" more since you last looked":""}</span></div>`;
+	n.classList.remove("on");void n.offsetWidth;n.classList.add("on");
+	n.onclick=e=>{const rc=e.target.closest("[data-rc25]"),fd=e.target.closest("[data-fd166]");if(e.target.closest("a,.lk76,[data-pl76]"))return;n.classList.remove("on");
+		if(rc){G.ui.pr25=rc.dataset.rc25;manage("dossier","Press Room");}else if(fd){V.sel=+fd.dataset.fd166;manage("dossier","Front Pages");}};
+	clearTimeout(paperTimer);paperTimer=setTimeout(()=>n.classList.remove("on"),14000);return true;}
+{const _c=checkPapers;checkPapers=function(){if(!G)return;if(typeof MAPWIN!=="undefined"&&MAPWIN)return _c.apply(this,arguments);
+	if(paperSeen===null){_c.apply(this,arguments);if(G.v166)G.v166.seen=G.v166.posts.length?G.v166.posts[G.v166.posts.length-1].id:0;return;}
+	const L=G.papers||[];if(L.length)paperSeen=L[L.length-1].id;try{pop166();}catch(e){console.warn("v166",e);}};}
+/* --- 5. the page --- */
+const HOW166="The Feed: the world talks about what happens — on Chirp (short posts), Snaplane (pictures), The Corner (an anonymous forum), LoopTV (clips), and on the news sites: The Block Report (one neighbourhood), the city's paper online, Stateline (state and national) and Continental Dispatch (the world). The bigger the news, the bigger the site. Hush is the private line of our own people. We never post: we read — and some comments are clues (a rival who hints, a cop who asks for tips, a reporter who wants a source). Every platform and site is invented. [PROPOSED numbers]";
+function feedPage166(){const V=v166Fix(),f=G.ui.f166||"all",z=G.ui.z166||"all";const ok=p=>(f==="all"||(f==="social"?PF166[p.pf].k!=="news":f==="news"?PF166[p.pf].k==="news":p.pf===f))&&(z==="all"||p.sz===z);
+	const L=V.posts.filter(ok).slice().reverse(),sel=L.find(p=>p.id===V.sel)||L[0],all=V.posts,mo=all.filter(p=>Math.floor(G.t)-p.d<31);
+	const chip=(k,lab,n,cur,attr)=>`<button class="btn ${k===cur?"gold":"ghost"}" data-${attr}="${k}">${lab}${n!=null?` <span class="small">${n}</span>`:""}</button>`;
+	const fil=`<div class="fl166">${chip("all","All",all.length,f,"f166")}${chip("social","Social",all.filter(p=>PF166[p.pf].k!=="news").length,f,"f166")}${chip("news","News",all.filter(p=>PF166[p.pf].k==="news").length,f,"f166")}${Object.keys(PF166).map(k=>{const n=all.filter(p=>p.pf===k).length;return n?chip(k,logo166(k,{pf:k,c:"Los Angeles"})+" "+esc(k==="city"?"City sites":PF166[k].n),n,f,"f166"):"";}).join("")}</div>
+		<div class="fl166">${chip("all","Every size",null,z,"z166")}${Object.keys(SZ166).map(k=>chip(k,SZ166[k][0]+" "+SZ166[k][1],all.filter(p=>p.sz===k).length,z,"z166")).join("")}</div>`;
+	const cards=`<div class="fn166">${[["📅 This month",mo.length],["⭐ About us",all.filter(p=>p.us).length],["🔒 Hush",all.filter(p=>p.pf==="hush").length]].map(([a,b])=>`<span>${a} <b>${b}</b></span>`).join("")}</div>`;
+	const tab=L.length?T(["When","Where","Post"],L.slice(0,120).map(p=>[`<span data-sort="${p.d}">${fmtDate(p.d,1)}</span>`,`<span class="wh166">${logo166(p.pf,p)} ${esc(site166(p))}</span>`,`<button class="lk166${sel&&p.id===sel.id?" on":""}" data-p166="${p.id}">${p.us?"⭐ ":""}${esc(p.ic||"")} ${esc((p.h||p.t||"").slice(0,110))}</button>`])):lockbox("Nothing posted yet. The first posts come with the first news — a shooting, an arrest, the 1st of the month.");
+	return `<h2>Dossier</h2><p class="lead">📱 The Feed — what the street, the city and the world are saying. ${ii(HOW166)}</p>`+subBar("dossier")+(typeof fpBox164==="function"?fpBox164()||"":"")+fil+cards+`<div class="fd166"><div class="fdl166">${tab}</div><div class="fdr166">${sel?card166(sel,true):""}</div></div>`;}
+extPage26("dossier","Front Pages",feedPage166);
+ICON26["Front Pages"]="📱";ICON26["dossier:Front Pages"]="📱";
+TUTOR["dossier|Front Pages"]=HOW166;
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-p166],[data-f166],[data-z166]");if(!t||!G)return;const V=v166Fix();
+	if(t.dataset.p166){V.sel=+t.dataset.p166;const box=document.querySelector(".fdr166"),p=V.posts.find(x=>x.id===V.sel);if(box&&p){box.innerHTML=card166(p,true);document.querySelectorAll(".lk166.on").forEach(x=>x.classList.remove("on"));t.classList.add("on");}return;}
+	if(t.dataset.f166){G.ui.f166=t.dataset.f166;V.sel=0;}else if(t.dataset.z166){G.ui.z166=t.dataset.z166;V.sel=0;}
+	try{renderPage(G.ui.tab||"codex");}catch(x){}});
+/* the tile reads "The Feed" (the key stays Front Pages) */
+function relabel166(){document.querySelectorAll('[data-sec26$="Front Pages"] b').forEach(b=>{if(b.textContent==="Front Pages")b.textContent="The Feed";});}
+{const _r=renderPage;renderPage=function(){const r=_r.apply(this,arguments);try{relabel166();}catch(e){}return r;};}
+/* ===================== end v166 ===================== */
+/* ===================== v167: the drug's fame (Session 97, the second of docs/FAME_PLAN.md) =====================
+   Each designer drug (Queens Powder, Gold Rocks, Liquid Gold) becomes known place by place on four rungs: on the street of a city →
+   the city talks → known across the state (or country) → known across the continent. It fills with the kilos we sell there (v139's
+   add139 counts them), purity, our clubs, overdoses and word that travels inside a state. It never cools by itself: only a paid burial
+   (bloggers, an editor, a PR firm) brings it down. Fame is also good: price and demand follow the rung. Every rung is a Feed moment.
+   A lab's stamp (chosen when it opens, changeable later: the next batch carries it) is part of the heat. A fingerprint card per drug,
+   forensic links between drugs, and a new drug from the same source starts higher. Lazy state G.v167. */
+const V167={rung:[1,10,40,150],pt:1,pur:[.8,1,1.15,1.3],spread:.05,od:{q:2,p:.06,pt:4,heat:2},club:.05,
+	px:[0,.04,.10,.18,.28],dm:[0,.05,.15,.30,.50],seed:.25,bury:{c:[25000,60000],p:250000,k:900000,cut:.5},
+	stamp:{bone17:{f:1.25,heat:1},catt:{f:1,px:.05},rival:{f:.9,learn:[0,.03,.06,.12,.2],heat:5}},change:.15,keepB:24};
+const DR167=["qp","gr","lg"];
+const RUNG167=[["▫️","Unknown"],["🏚️","On the street"],["🏙️","The city talks"],["🗺️","Known across the state"],["🌍","Known across the continent"]];
+function v167Fix(){if(!G.v167)G.v167={f:{},m:{},mk:{},st:{},sh:{},b:{},lr:{},bur:[],log:[]};const V=G.v167;["f","m","mk","st","sh","b","lr"].forEach(k=>V[k]=V[k]||{});V.bur=V.bur||[];V.log=V.log||[];return V;}
+function dn167(d){return (typeof PX_SHORT!=="undefined"&&PX_SHORT[d])||d;}
+function di167(d){const r=LC56_PRODUCTS.find(x=>x[0]===d);return r?r[2]:"💊";}
+function log167(t){const V=v167Fix();V.log.push({d:Math.floor(G.t),t});if(V.log.length>60)V.log.splice(0,V.log.length-60);}
+function geo167(city){const C=(typeof city90==="function"&&city90(city))||{};const u=city==="Los Angeles"?{prov:"California",ctry:USA23,cont:"na"}:{};return {prov:C.prov||u.prov||C.ctry||"",ctry:C.ctry||u.ctry||"",cont:C.cont||u.cont||"na"};}
+function contN167(k){return (typeof CONT52!=="undefined"&&CONT52[k])||k;}
+/* --- stamps --- */
+function kind167(k){return k==="bone17"?"bone17":k==="catt"?"catt":"rival";}
+function stampN167(k){return k==="bone17"?"Bone 17":k==="catt"?"The Church (La Cattedrale)":FAC[k]?FAC[k].n:k;}
+function stampIc167(k){return k==="catt"?"⛪":FAC[k]&&FAC[k].em?FAC[k].em:"🏷️";}
+function stamps167(){let g=[];try{g=gangs139();}catch(e){}return ["bone17","catt"].concat(g.filter(f=>f!=="bone17"&&f!=="catt"&&FAC[f]));}
+function stampOf167(o){const V=G.v167;return (V&&V.st[o.id])||"bone17";}
+function stampTip167(k){const K=kind167(k),S=V167.stamp[K];return K==="bone17"?`The bone: buyers learn it fast (fame ×${S.f}), and it points at Bone 17 — heat +${S.heat} a month in our hottest district of a city where the drug talks.`
+	:K==="catt"?`The Church: the cartel's mark sells as quality (price +${Math.round(S.px*100)} %), no street heat on Bone 17 — but it ties the drug to La Cattedrale for whoever reads it.`
+	:`${stampN167(k)}'s mark: the police look at them first (no heat on us from the stamp), the word grows slower (×${S.f}) — and if they learn of it they come for the lab (a chance each month by the drug's fame).`;}
+function drugStamps167(d){const V=v167Fix(),B=(V.b[d]||[]).slice(-3),s=new Set(B.map(x=>x.s));if(!s.size)(G.own||[]).filter(o=>o.k==="lab"&&o.make===d).forEach(o=>s.add(stampOf167(o)));return [...s];}
+function fmul167(d){const S=drugStamps167(d);if(!S.length)return 1;return S.reduce((a,k)=>a+V167.stamp[kind167(k)].f,0)/S.length;}
+function setStamp167(id,k){const o=(G.own||[]).find(x=>x.id===id&&x.k==="lab");if(!o||!stamps167().includes(k))return false;const V=v167Fix(),old=stampOf167(o);if(old===k&&V.st[id])return false;
+	const first=!V.st[id]&&!(V.sh[id]||[]).length;V.st[id]=k;(V.sh[id]=V.sh[id]||[]).push({d:Math.floor(G.t),from:first?"":old,to:k});if(V.sh[id].length>12)V.sh[id].shift();
+	if(!first&&DR167.includes(o.make)){const F=V.f[o.make]||{};Object.keys(F).forEach(c=>F[c]=+(F[c]*(1-V167.change)).toFixed(2));
+		alert({ic:"🏷️",cat:"ops",title:`${o.name.split(" — ")[0]}: a new stamp — ${stampN167(k)}`,lines:[`The next batch of ${dn167(o.make)} carries ${stampIc167(k)} instead of ${stampIc167(old)}. Buyers who knew the old stamp hesitate: its fame falls by ${Math.round(V167.change*100)} % everywhere.`,"Both stamps stay tied to this lab for anyone who reads the batches."]});}
+	try{hist(id,first?`Stamp: ${stampN167(k)}.`:`Stamp changed: ${stampN167(old)} → ${stampN167(k)}.`);}catch(e){}return true;}
+/* --- fame: points, rungs, news --- */
+function sum167(d,key,val){const F=(G.v167&&G.v167.f[d])||{};let s=0;Object.keys(F).forEach(c=>{if(geo167(c)[key]===val)s+=F[c];});return s;}
+function rung167(d,city){const F=(G.v167&&G.v167.f[d])||{},A=F[city]||0;if(!(A>0))return 0;const g=geo167(city);if(g.cont&&sum167(d,"cont",g.cont)>=V167.rung[3])return 4;if(g.prov&&sum167(d,"prov",g.prov)>=V167.rung[2])return 3;return A>=V167.rung[1]?2:A>=V167.rung[0]?1:0;}
+function best167(d){const F=(G.v167&&G.v167.f[d])||{};return Object.keys(F).reduce((m,c)=>Math.max(m,rung167(d,c)),0);}
+function gain167(d,city,pts){const V=v167Fix();if(!V.f[d]||!Object.keys(V.f[d]).length){V.f[d]={};seedNew167(d);}const F=V.f[d];F[city]=+((F[city]||0)+pts).toFixed(2);check167(d,city);}
+function sold167(d,city,kg){if(!DR167.includes(d)||!city||!(kg>0))return;const V=v167Fix(),M=V.m[d]=V.m[d]||{};M[city]=+((M[city]||0)+kg).toFixed(2);
+	gain167(d,city,kg*V167.pt*fmul167(d)*V167.pur[clamp(Math.round(q83(d)),0,3)]);}
+function seedNew167(d){const V=v167Fix(),L=links167(d).filter(l=>Object.keys(V.f[l.d]||{}).length);if(!L.length)return;const F=V.f[d];let n=0;
+	L.forEach(l=>Object.entries(V.f[l.d]).forEach(([c,a])=>{const v=+(a*V167.seed).toFixed(2);if(v>(F[c]||0)){F[c]=v;n++;}}));
+	if(n){const why=L[0].why[0];log167(`${di167(d)} ${dn167(d)} starts known in ${n} ${n===1?"city":"cities"}: ${why}.`);alert({ic:di167(d),cat:"street",title:`${dn167(d)} is not new to the street`,lines:[`The street links it to ${L.map(l=>dn167(l.d)).join(" and ")} — ${why}. It starts with a quarter of that fame in ${n} ${n===1?"city":"cities"}.`]});}}
+function marks167(d,city){const g=geo167(city),A=((G.v167.f[d]||{})[city])||0,out=[];if(A>=V167.rung[0])out.push([1,"s:"+city,city]);if(A>=V167.rung[1])out.push([2,"c:"+city,city]);
+	if(g.prov&&sum167(d,"prov",g.prov)>=V167.rung[2])out.push([3,"p:"+g.prov,g.prov]);if(g.cont&&sum167(d,"cont",g.cont)>=V167.rung[3])out.push([4,"k:"+g.cont,contN167(g.cont)]);return out;}
+function check167(d,city){const V=v167Fix(),K=V.mk[d]=V.mk[d]||{};marks167(d,city).forEach(([lv,key,pl])=>{if(K[key]!=null)return;K[key]=Math.floor(G.t);news167(d,lv,pl,city);});}
+const NEWS167={1:["corner","street",(D,c)=>`Anyone tried the new ${D} around ${c}?`,(D,c)=>`Word on the corners: it is not like anything else out there. Everybody is asking where to get it.`],
+	2:["city","city",(D,c)=>`${D.toUpperCase()} IS THE TALK OF ${c.toUpperCase()}`,(D,c)=>`Clubs, corners and kitchens: all of ${c} has heard the name, and the price is climbing.`],
+	3:["wire","state",(D,c)=>`${D.toUpperCase()} SPREADS ACROSS ${c.toUpperCase()}`,(D,c)=>`City after city, the same name. Police across ${c} say they have never seen a drug travel this fast.`],
+	4:["disp","world",(D,c)=>`${D.toUpperCase()}: A ${c.toUpperCase()} PHENOMENON`,(D,c)=>`From one coast to the other, ${D} has a reputation of its own. Nobody can say who makes it.`]};
+function news167(d,lv,pl,city){const N=NEWS167[lv],D=dn167(d);log167(`${di167(d)} ${D}: ${RUNG167[lv][1].toLowerCase()} — ${pl}.`);
+	try{if(typeof post166==="function")post166({src:"v167",pf:N[0],sz:N[1],ic:di167(d),h:N[2](D,pl),t:N[3](D,pl),c:lv>=3?pl:city,k:"drug",us:0});}catch(e){}
+	alert({ic:di167(d),imp:lv>=2,cat:"street",title:`${D}: ${RUNG167[lv][1].toLowerCase()} — ${pl}`,lines:[[0,"People ask for it by name. The first buyers pay a little more.","The city knows it: price and demand rise there.","The whole state knows it: every city of it pays more.","The continent knows it: the highest price — and the most eyes."][lv],`Price ×${(1+V167.px[lv]).toFixed(2)} · demand ×${(1+V167.dm[lv]).toFixed(2)} where it holds. Only a paid burial brings it down (Operations › Farms & Labs › Street Fame).`]});}
+function recheck167(d){const V=v167Fix(),K=V.mk[d]||{},keep=new Set();Object.keys(V.f[d]||{}).forEach(c=>marks167(d,c).forEach(m=>keep.add(m[1])));Object.keys(K).forEach(k=>{if(!keep.has(k))delete K[k];});}
+/* --- links and the fingerprint --- */
+function labsOf167(d){const V=v167Fix(),ids=new Set((V.b[d]||[]).map(x=>x.l));(G.own||[]).filter(o=>o.k==="lab"&&o.make===d).forEach(o=>ids.add(o.id));return [...ids].map(id=>(G.own||[]).find(o=>o.id===id)).filter(Boolean);}
+function chem167(o){try{const L=(G.v35&&G.v35.lead||{})[o.id];if(L)return L;const P=lc56People(o)||[];return P[0]||"";}catch(e){return "";}}
+function links167(d){const out=[];DR167.filter(x=>x!==d).forEach(x=>{const why=[];if((d==="qp")!==(x==="qp"))why.push("cooked from the same Queens Powder");
+	const la=labsOf167(d).map(o=>o.id),lb=labsOf167(x).map(o=>o.id),sl=la.filter(i=>lb.includes(i));if(sl.length)why.push("made in the same lab");
+	const sa=drugStamps167(d),sb=drugStamps167(x),ss=sa.filter(k=>sb.includes(k));if(ss.length)why.push("the same stamp "+ss.map(stampIc167).join(""));
+	const ca=labsOf167(d).map(chem167).filter(Boolean),cb=labsOf167(x).map(chem167).filter(Boolean),cs=ca.filter(n=>cb.includes(n));if(cs.length)why.push("the same chemist");
+	if(why.length&&(x==="qp"?productKnown56("qp"):labsOf167(x).length||Object.keys((G.v167&&G.v167.f[x])||{}).length))out.push({d:x,why});});return out;}
+function fp167(d){const V=v167Fix(),labs=labsOf167(d),farms=(G.own||[]).filter(o=>o.k==="farm"),conts=[...new Set(farms.map(o=>(findPlace(o.dist)||{}).cont).filter(Boolean))].map(contN167);
+	const top=Object.entries(V.f[d]||{}).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
+	return {src:conts.length?"Queens Powder from our farms in "+conts.join(", "):"Queens Powder bought or held",labs:labs.map(o=>o.name.split(" — ")[0]+" ("+((unit28(o.dist)||{}).city||"?")+")"),
+		chem:[...new Set(labs.map(chem167).filter(Boolean))],pur:pct83(q83(d))+" %",st:(d==="qp"?[]:[...new Set((V.b[d]||[]).map(x=>x.s).concat(labs.map(stampOf167)))]),
+		route:[conts[0]||"abroad",labs[0]?((unit28(labs[0].dist)||{}).city||"the lab"):(d==="qp"?"the stash":"—"),top.join(", ")||"not sold yet"].join(" → "),batches:(V.b[d]||[]).length};}
+/* --- what fame does: price and demand --- */
+function pxF167(d,city){const r=rung167(d,city);let f=1+V167.px[r];if(r&&drugStamps167(d).includes("catt"))f*=1+V167.stamp.catt.px;return f;}
+{const _p=price36;price36=function(o,kg){const p=_p.apply(this,arguments);try{if(o&&o.side==="sell"&&DR167.includes(o.prod)&&G.v167)return Math.round(p*pxF167(o.prod,(o.cities||[])[0]||"Los Angeles"));}catch(e){}return p;};}
+{const _g=gen36;gen36=function(day,want){const o=_g.apply(this,arguments);try{if(o&&o.side==="sell"&&DR167.includes(o.prod)&&G.v167&&!o.taste){const r=rung167(o.prod,(o.cities||[])[0]||"Los Angeles");if(r)o.scale=Math.max(o.min||0,Math.round(o.scale*(1+V167.dm[r])));o.f167=r;}}catch(e){}return o;};}
+{const _s=salePrice;salePrice=function(prod,ch){const p=_s.apply(this,arguments);try{if(DR167.includes(prod)&&G.v167)return Math.round(p*pxF167(prod,"Los Angeles"));}catch(e){}return p;};}
+/* --- the sources --- */
+{const _a=add139;add139=function(city,prod,kg){const r=_a.apply(this,arguments);try{if(!MAPWIN)sold167(prod,city,+kg||0);}catch(e){console.warn("v167",e);}return r;};}
+{const _m=monthlyProduction;monthlyProduction=function(){const r=_m.apply(this,arguments);try{if(!MAPWIN){const V=v167Fix(),day=Math.floor(G.t);(G.own||[]).filter(o=>o.k==="lab"&&DR167.includes(o.make)&&v10Ready(o)).forEach(o=>{
+	if(!V.st[o.id])setStamp167(o.id,"bone17");const B=V.b[o.make]=V.b[o.make]||[];B.push({d:day,l:o.id,s:stampOf167(o)});if(B.length>V167.keepB)B.splice(0,B.length-V167.keepB);});}}catch(e){console.warn("v167",e);}return r;};}
+{const _b=buyNow35;buyNow35=function(sp,pl,st){const o=_b.apply(this,arguments);try{if(o&&o.k==="lab"&&!MAPWIN){const k=PKS167.sp===sp&&PKS167.k?PKS167.k:"bone17";setStamp167(o.id,k);PKS167={sp:"",k:""};}}catch(e){console.warn("v167",e);}return o;};}
+/* --- the month --- */
+function clubs167(city){return (G.own||[]).filter(o=>o.spec==="club"&&v10Ready(o)&&((unit28(o.dist)||{}).city||"")===city).length;}
+function distIn167(city){const mine=ourDists164().filter(id=>((unit28(id)||{}).city||"")===city&&G.heat&&G.heat[id]!=null);if(mine.length)return mine.sort((a,b)=>G.heat[b]-G.heat[a])[0];let L=[];try{L=districtsOf(city)||[];}catch(e){}return L.find(id=>G.heat&&G.heat[id]!=null)||null;}
+function tick167(day){if(MAPWIN||!G||!G.v167||dateOf(day).d!==1)return;const V=G.v167;try{tickCrown167(day);}catch(e){console.warn("v167 contacts",e);}let C=[];try{C=cities139();}catch(e){}
+	DR167.forEach(d=>{const F=V.f[d];if(!F)return;const cs=Object.keys(F);
+		/* word travels inside a state */
+		cs.filter(c=>F[c]>=V167.rung[1]).forEach(c=>{const g=geo167(c);C.filter(x=>x!==c&&geo167(x).prov===g.prov).forEach(x=>{F[x]=+((F[x]||0)+F[c]*V167.spread).toFixed(2);});});
+		/* our clubs */
+		Object.keys(F).forEach(c=>{const n=clubs167(c);if(n)F[c]=+(F[c]*(1+V167.club*n)).toFixed(2);});
+		/* overdoses: the purest batches */
+		const M=V.m[d]||{},q=q83(d);if(q>=V167.od.q)Object.keys(M).forEach(c=>{if(!(M[c]>0))return;if(frac(G.seed,"od167",d,c,day)>=V167.od.p*(1+q-V167.od.q))return;F[c]=+((F[c]||0)+V167.od.pt+M[c]*.1).toFixed(2);
+			const h=distIn167(c);if(h)heatAdd46(h,V167.od.heat);log167(`🚑 ${c}: an overdose cluster on ${dn167(d)}.`);
+			try{post166({src:"v167",pf:"block",sz:"street",ic:"🚑",h:`Three taken to hospital after a night on ${dn167(d)}`,t:`Paramedics in ${c} say all three are adults and stable. The street says the batch was stronger than anything before it.`,c,k:"drug"});}catch(e){}
+			alert({ic:"🚑",cat:"street",title:`An overdose cluster in ${c} (${dn167(d)})`,lines:[`The batch is ${pct83(q)} % pure. Three adults in hospital, all stable — and everybody talks: fame +${V167.od.pt}, heat +${V167.od.heat}${h?" in "+(findPlace(h)||{}).n:""}.`]});});
+		/* the stamp is part of the heat */
+		if(best167(d)>=2)drugStamps167(d).forEach(k=>{const K=kind167(k);
+			if(K==="bone17"){const c=Object.keys(F).sort((a,b)=>F[b]-F[a])[0],h=c&&distIn167(c);if(h)heatAdd46(h,V167.stamp.bone17.heat);}
+			else if(K==="rival"&&!V.lr[k]&&frac(G.seed,"lr167",k,day)<V167.stamp.rival.learn[best167(d)]){V.lr[k]=day;const labs=labsOf167(d).filter(o=>stampOf167(o)===k);labs.forEach(o=>heatAdd46(o.dist,V167.stamp.rival.heat));
+				log167(`${stampIc167(k)} ${stampN167(k)} learned that ${dn167(d)} carries their mark.`);try{mkMove138(k,day);}catch(e){}
+				alert({ic:stampIc167(k),imp:1,cat:"street",title:`${stampN167(k)} know we sell under their mark`,lines:[`${dn167(d)} carries their ${stampIc167(k)} stamp. They tipped off the police on ${labs.length?labs.map(o=>o.name.split(" — ")[0]).join(", "):"the lab"} (heat +${V167.stamp.rival.heat}) and they will come for it. Change the stamp in the lab to stop the next batch from carrying it.`]});}});
+		Object.keys(F).forEach(c=>check167(d,c));V.m[d]={};});}
+{const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);try{tick167(day);}catch(e){console.warn("v167 tick",e);}return r;};}
+/* --- burial --- */
+function buryCost167(sc,lv){return sc==="k"?V167.bury.k:sc==="p"?V167.bury.p:V167.bury.c[Math.max(0,Math.min(1,lv-1))];}
+function buryWho167(sc){return sc==="k"?"a PR firm on three continents":sc==="p"?"a PR firm and two editors":"bloggers and an editor";}
+function bury167(d,sc,key){const V=v167Fix(),F=V.f[d]||{};let cs=[];if(sc==="c")cs=F[key]!=null?[key]:[];else cs=Object.keys(F).filter(c=>geo167(c)[sc==="p"?"prov":"cont"]===key);if(!cs.length)return false;
+	const lv=sc==="c"?rung167(d,key):sc==="p"?3:4,amt=buryCost167(sc,lv);if(clean()+G.dirty<amt){toast("Not enough money: "+money(amt)+" needed.");return false;}payAny(amt);try{book14("other",amt);}catch(e){}
+	cs.forEach(c=>F[c]=+(F[c]*V167.bury.cut).toFixed(2));recheck167(d);V.bur.push({d:Math.floor(G.t),dr:d,sc,k:key,amt});if(V.bur.length>40)V.bur.shift();
+	const pl=sc==="k"?contN167(key):key;log167(`🪦 ${dn167(d)} buried in ${pl} (${money(amt)}).`);
+	try{post166({src:"v167",pf:"hush",sz:"street",who:"our fixer",t:`It's handled. ${buryWho167(sc).replace(/^./,c=>c.toUpperCase())} owe us now. ${dn167(d)} drops out of the talk in ${pl}.`,k:"money"});}catch(e){}
+	toast(`${dn167(d)} buried in ${pl}: its fame there halves.`);return true;}
+DEAL72.push(["[data-bu167]",b=>{const [d,sc,key]=String(b.dataset.bu167).split("|");if(!d)return null;const lv=sc==="c"?rung167(d,key):sc==="p"?3:4,amt=buryCost167(sc,lv),pl=sc==="k"?contN167(key):key;
+	return {ic:"🪦",kick:"BURY THE NAME",title:`${dn167(d)} — ${pl}`,lines:[[buryWho167(sc),amt]],pay:amt,tiles:[["Fame there","halves"],["The rung","falls back where it no longer holds"],["Price","follows the rung down"]],ok:"BURY IT"};}]);
+/* --- the stamp: on opening (the buy popup) and in the lab --- */
+let PKS167={sp:"",k:""};
+function inject167(){const p=$("#modal .pop.by35");if(!p)return;const su=p.querySelector(".su35");if(!su||su.querySelector(".stp167"))return;const sp=(p.dataset.who32||"").replace(/^b35:/,""),S=SPECS.find(x=>x.id===sp);if(!S||S.k!=="lab")return;
+	if(PKS167.sp!==sp)PKS167={sp,k:"bone17"};const lab=document.createElement("label");lab.innerHTML=`🏷️ Stamp ${ii(HOWST167)}`;const sp_=document.createElement("span");sp_.className="stp167";
+	const draw=()=>{sp_.innerHTML=stamps167().map(k=>`<button type="button" class="sg62 ${PKS167.k===k?"on":""}" data-ps167="${esc(k)}" data-tip="${esc(stampTip167(k))}">${stampIc167(k)} ${esc(stampN167(k))}</button>`).join("");
+		sp_.querySelectorAll("[data-ps167]").forEach(x=>x.onclick=e=>{e.preventDefault();PKS167.k=x.dataset.ps167;draw();});};draw();su.appendChild(lab);su.appendChild(sp_);}
+{const _k=keep35;keep35=function(){const r=_k.apply(this,arguments);try{inject167();}catch(e){console.warn("v167 buy",e);}return r;};}
+const HOWST167="The stamp is pressed into every batch the lab makes: the gang icons, Bone 17's bone or the Church of La Cattedrale. It is part of the heat — the bone makes the name fast and points at Bone 17; the Church sells as quality and ties the drug to the cartel; a rival's mark sends the police to them, until they learn of it. Change it in the lab later: the next batch carries the new stamp (buyers who knew the old one hesitate). [PROPOSED]";
+function stampPop167(id,noPush){const o=(G.own||[]).find(x=>x.id===id&&x.k==="lab");if(!o)return;const cur=stampOf167(o),H=(v167Fix().sh[id]||[]).slice().reverse();
+	const body=`<p class="lead">${ii(HOWST167)} The next batch of ${esc(dn167(o.make||"meth"))} carries the stamp you pick here.</p><div class="sk167">${stamps167().map(k=>`<button class="stc167 ${k===cur?"on":""}" data-sp167="${esc(id+"|"+k)}"><b>${stampIc167(k)}</b><span><b>${esc(stampN167(k))}</b><small>${esc(stampTip167(k))}</small></span></button>`).join("")}</div>`
+		+(H.length?`<h4>🏷️ The lab's stamps</h4>`+T(["Since","From","To"],H.map(x=>[fmtDate(x.d,1),x.from?stampIc167(x.from)+" "+esc(stampN167(x.from)):"— (opened)",stampIc167(x.to)+" "+esc(stampN167(x.to))])):"");
+	pop62("st167",{ic:"🏷️",kick:"THE STAMP · "+esc(o.name.split(" — ")[0]),title:"The mark on every batch",right:`<b>${stampIc167(cur)}</b>`,body,foot:btn62("◀ BACK","","bk167")+btn62("CLOSE","","cl167"),w:1100},noPush);}
+{const _p=purPop83;purPop83=function(id){const r=_p.apply(this,arguments);try{const f=document.querySelector("#modal #fl83");const o=(G.own||[]).find(x=>x.id===id);if(f&&o&&!document.querySelector("#modal [data-so167]"))f.insertAdjacentHTML("beforebegin",`<button class="btn62" data-so167="${esc(id)}">🏷️ STAMP ${stampIc167(stampOf167(o))}</button>`);}catch(e){}return r;};}
+{const _c=pcard83;pcard83=function(o){const h=_c.apply(this,arguments);try{const k=stampOf167(o);return h.replace('<span class="bd83',`<small class="st167">🏷️ ${stampIc167(k)} ${esc(stampN167(k))}</small><span class="bd83`);}catch(e){return h;}};}
+/* --- the page: Operations › Farms & Labs › Street Fame --- */
+const HOW167="STREET FAME: each designer drug becomes known city by city on four rungs — 🏚️ on the street (a city at "+V167.rung[0]+"), 🏙️ the city talks ("+V167.rung[1]+"), 🗺️ known across the state (its cities together "+V167.rung[2]+"), 🌍 known across the continent ("+V167.rung[3]+"). A kilo sold is a point (× purity, × the stamp); our clubs, overdoses and word inside a state add to it. Fame is good: price and demand rise with the rung. It never cools by itself — only a burial (bloggers and an editor, a PR firm) halves it where you pay. Every rung reaches the Feed. The fingerprint card shows what a hunter could read: the source, the labs, the chemist, the purity, the stamps, the route; drugs that share any of it are linked, and a new drug from the same source starts with a quarter of the other's fame. [PROPOSED numbers]";
+function ladder167(d){const K=(G.v167&&G.v167.mk[d])||{},ks=Object.keys(K);return `<div class="ld167">${[1,2,3,4].map(lv=>{const p=ks.filter(k=>k.startsWith("scpk"[lv-1]+":")).map(k=>k.slice(2));return `<span class="${p.length?"on":""}" data-tip="${esc(RUNG167[lv][1]+(p.length?": "+p.map(x=>lv===4?contN167(x):x).join(", "):" — not yet"))}">${RUNG167[lv][0]} <b>${esc(RUNG167[lv][1])}</b><i>${p.length?p.length===1?esc(lv===4?contN167(p[0]):p[0]):p.length+" places":"—"}</i></span>`;}).join("")}</div>`;}
+function card167(d){const V=v167Fix(),F=V.f[d]||{},b=best167(d),P=fp167(d),L=links167(d),cs=Object.keys(F).sort((a,b)=>F[b]-F[a]);
+	const rows=cs.map(c=>{const r=rung167(d,c),g=geo167(c);return [`<b>${esc(c)}</b> <span class="small">${esc(g.prov||"")}</span>`,`<span data-sort="${F[c]}">${num(F[c],1)}</span>`,`${RUNG167[r][0]} ${esc(RUNG167[r][1])}`,`×${pxF167(d,c).toFixed(2)}`,`×${(1+V167.dm[r]).toFixed(2)}`,
+		r?`<button class="btn ghost" data-bu167="${esc(d+"|c|"+c)}" data-tip="${esc("Bloggers and an editor: halve the fame in "+c+" for "+money(buryCost167("c",r)))}">🪦 ${money(buryCost167("c",r))}</button>`:""];});
+	const wide=[...new Set(cs.map(c=>geo167(c).prov).filter(Boolean))].filter(p=>sum167(d,"prov",p)>=V167.rung[2]).map(p=>`<button class="btn ghost" data-bu167="${esc(d+"|p|"+p)}">🪦 ${esc(p)} · ${money(V167.bury.p)}</button>`)
+		.concat([...new Set(cs.map(c=>geo167(c).cont))].filter(k=>sum167(d,"cont",k)>=V167.rung[3]).map(k=>`<button class="btn ghost" data-bu167="${esc(d+"|k|"+k)}">🪦 ${esc(contN167(k))} · ${money(V167.bury.k)}</button>`));
+	const fpc=`<div class="fp167"><h4>🔎 The fingerprint</h4><div class="kv"><span>Source</span><div>${esc(P.src)}</div></div><div class="kv"><span>Labs</span><div>${P.labs.length?P.labs.map(esc).join(" · "):d==="qp"?"none: it is the powder itself":"none yet"}</div></div>
+		<div class="kv"><span>Chemist</span><div>${P.chem.length?link76(P.chem.join(", ")):"—"}</div></div><div class="kv"><span>Purity</span><div>${P.pur}</div></div><div class="kv"><span>Stamps</span><div>${P.st.length?P.st.map(k=>stampIc167(k)+" "+esc(stampN167(k))).join(" · "):"—"}</div></div>
+		<div class="kv"><span>Route</span><div>${esc(P.route)}</div></div><div class="kv"><span>Linked to</span><div>${L.length?L.map(l=>`<span class="lk167" data-tip="${esc(l.why.join("; "))}">${di167(l.d)} ${esc(dn167(l.d))} <i>${esc(l.why.join(" · "))}</i></span>`).join(" "):"nothing yet"}</div></div></div>`;
+	return `<h3>${di167(d)} ${esc(dn167(d))}</h3><div class="card dc167"><div class="dh167"><span class="rb167 r${b}">${RUNG167[b][0]} ${esc(RUNG167[b][1])}</span>${wide.length?`<span class="wb167">${wide.join(" ")}</span>`:""}</div>${ladder167(d)}
+		<div class="dg167"><div>${rows.length?T(["City","Fame","Rung","Price","Demand","Bury"],rows):lockbox("Not sold anywhere yet. Fame comes with the first kilos sold (trade deals, drops, our sets, the trucks to the hubs).")}</div>${fpc}</div></div>`;}
+function fame167(){const V=v167Fix(),known=DR167.filter(d=>{try{return productKnown56(d);}catch(e){return false;}});
+	const head=`<h2>Operations</h2><p class="lead">👑 Street Fame — how far each of our drugs is known, what it earns, and what a hunter could read from it. ${ii(HOW167)}</p>`+subBar("ops");
+	if(!known.length)return head+lockbox("Locked until the story discovers the golden resin: Queens Powder, Gold Rocks and Liquid Gold are ours to make.");
+	const B=V.bur.slice(-6).reverse();return head+known.map(card167).join("")+(B.length?`<h4>🪦 Buried</h4>`+T(["When","Drug","Where","Paid"],B.map(x=>[fmtDate(x.d,1),esc(dn167(x.dr)),esc(x.sc==="k"?contN167(x.k):x.k),money(x.amt)])):"")+crownsBox167();}
+addSec26("ops","Farms & Labs","Street Fame");extPage26("ops","Street Fame",fame167);
+ICON26["Street Fame"]="👑";ICON26["ops:Street Fame"]="👑";TUTOR["ops|Street Fame"]=HOW167;
+document.addEventListener("click",e=>{if(!G||MAPWIN)return;const t=e.target.closest&&e.target.closest("[data-bu167],[data-sp167],[data-so167],#bk167,#cl167");if(!t)return;
+	if(t.dataset.bu167){const [d,sc,key]=t.dataset.bu167.split("|");if(bury167(d,sc,key))try{renderPage(G.ui.tab||"ops");}catch(x){}return;}
+	if(t.dataset.so167){stampPop167(t.dataset.so167);return;}
+	if(t.dataset.sp167){const [id,k]=t.dataset.sp167.split("|");if(setStamp167(id,k))toast("The next batch carries "+stampIc167(k)+" "+stampN167(k)+".");stampPop167(id,1);return;}
+	if(t.id==="bk167"){try{back110();}catch(x){$("#modal").classList.remove("on");}return;}
+	if(t.id==="cl167"){$("#modal").classList.remove("on");try{STK32.length=0;}catch(x){}}});
+/* --- the district panel: which of our drugs the city knows --- */
+function pnl167(){if(!G||!G.v167||!G.ui)return;const l=G.ui.level,id=l==="city"&&G.ui.dsub==="info"?G.ui.sel:l==="sd"?G.ui.sdDistrict:null;if(!id)return;const db=document.querySelector("#dpanel .db");if(!db||db.querySelector(".fm167"))return;
+	const city=(unit28(id)||{}).city||"Los Angeles",L=DR167.map(d=>[d,rung167(d,city)]).filter(x=>x[1]>0);if(!L.length)return;const el=document.createElement("div");el.className="kv fm167";
+	el.innerHTML=`<span>👑 Fame</span><div>${L.map(([d,r])=>`<b>${di167(d)} ${esc(dn167(d))}</b> ${RUNG167[r][0]} ${esc(RUNG167[r][1].toLowerCase())} <span class="small">×${pxF167(d,city).toFixed(2)}</span>`).join(" · ")} ${ii("How far our drugs are known in "+city+": the rung lifts price and demand. Operations › Farms & Labs › Street Fame.")}</div>`;
+	const m=db.querySelector(".md164");if(m)m.insertAdjacentElement("afterend",el);else db.insertBefore(el,db.firstChild);}
+{const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{pnl167();}catch(e){}return r;};}
+/* the Feed: a rung pops up like a paper story */
+{const _o=popOk166;popOk166=function(p){return _o(p)||(p.src==="v167"&&p.pf!=="hush"&&p.sz!=="street");};}
+/* --- our contacts (the owner, Session 97): when an outfit buys a designer drug from us through the Plug, one of its heads becomes our
+   contact — a gang: a District Crown (outside Los Angeles: a shot caller of the city); a cartel: a regional lieutenant, the one over
+   several plazas; a motorcycle club: a chapter president. Through that contact other heads of the same kind — of the same outfit,
+   or of another one — reach us with offers of their own. --- */
+V167.crown={p:.25,rung:.08,same:.7,exp:30};
+const CK167={gang:{ic:"👑",t:"District Crown",w:"gang"},syn:{ic:"🎖️",t:"regional lieutenant",w:"cartel"},biker:{ic:"🏍️",t:"chapter president",w:"club"}};
+function okind167(org){const o=typeof org==="string"?org34o(org):org;if(!o)return "";if(o.kind==="syn")return "syn";if(o.kind==="biker")return "biker";if(o.kind==="broker")return "";return o.fac&&FAC[o.fac]&&FAC[o.fac].kind==="gang"?"gang":"";}
+function crowns167(f){try{return (W.people||[]).filter(P=>P.fac===f&&P.rank==="crown"&&!gone(P));}catch(e){return [];}}
+function distN167(id){return ((findPlace(id)||{}).n)||id;}
+/* every head of an outfit who can be our contact: {key, n, city, dist, t, over} */
+function heads167(oid){const o=org34o(oid),k=okind167(o);if(!k)return [];
+	if(k==="gang"){const L=crowns167(o.fac).map(P=>({key:"p:"+P.id,n:P.name,city:(unit28(P.dist)||{}).city||"Los Angeles",dist:P.dist,t:CK167.gang.t}));if(L.length)return L;}
+	const B=tree118bOf(oid);if(!B)return [];const r=k==="gang"?0:1,out=[];
+	B.seats.forEach((s,i)=>{if(s.r!==r)return;const h=holder118b(B,i);if(h<0)return;const P=pers118b(B,h);if(!P||!P.n)return;const U=B.units[s.u]||{};
+		const over=k==="syn"?[...new Set(B.seats.map((x,j)=>x.p===i&&x.r===2?(B.units[x.u]||{}).city:"").filter(Boolean))]:[];
+		out.push({key:"t:"+B.id+"#"+h,n:P.n,city:U.city||P.city||"",dist:U.dist||"",t:k==="gang"?"shot caller":title118b(B,r)||CK167[k].t,over});});return out;}
+function head167(key){if(!key)return null;if(key.startsWith("p:")){const P=(W.people||[]).find(x=>x.id===key.slice(2));return P&&!gone(P)?P:null;}
+	const m=/^t:(.+)#(\d+)$/.exec(key);if(!m)return null;const B=tree118bOf(m[1]);if(!B)return null;const h=+m[2];return seatOf118b(B,h)>=0?pers118b(B,h):null;}
+function headFor167(oid,city,salt){const V=v167Fix(),L=heads167(oid);if(!L.length)return null;const ct=V.ct&&V.ct[oid];if(ct&&!salt){const x=L.find(y=>y.key===ct);if(x)return x;}
+	const H=L.filter(x=>x.city===city),A=H.length?H:L;return A[Math.floor(frac(G.seed,"cr167",oid,city,salt||0)*A.length)];}
+function over167(c){return !!(c.over&&c.over.some(x=>x!==c.city));}
+function where167(c){return c.dist?distN167(c.dist):c.city||"";}
+{const _g=gen36;gen36=function(day,want){const o=_g.apply(this,arguments);try{if(o&&o.side==="sell"&&DR167.includes(o.prod)&&!o.cr167&&okind167(o.org)){const x=headFor167(o.org,(o.cities||[])[0]||"Los Angeles");if(x){o.cr167=x.key;o.crn167=x.n;o.crt167=x.t;}}}catch(e){}return o;};}
+{const _a=accept36;accept36=function(id,kg){const o=(G.v36&&G.v36.off||[]).find(x=>x.id===id),r=_a.apply(this,arguments);try{if(r&&o&&o.cr167&&!MAPWIN)meet167(o.org,o.cr167,o.via167||"");}catch(e){console.warn("v167 contact",e);}return r;};}
+function meet167(oid,key,via){const V=v167Fix();V.ct=V.ct||{};V.cr=V.cr||{};const o=org34o(oid),k=okind167(o);if(!o||!k)return;const x=heads167(oid).find(y=>y.key===key);if(!x)return;
+	if(!V.cr[key]){V.cr[key]={n:x.n,org:oid,k,t:x.t,city:x.city,dist:x.dist,over:x.over||[],d:Math.floor(G.t),via:via||""};
+		try{if(key.startsWith("p:")){if(G.known)G.known[key.slice(2)]=1;}else{v118bFix().kn[key.slice(2)]=Math.floor(G.t);bump118b();}}catch(e){}}
+	if(!V.ct[oid]){V.ct[oid]=key;const C=CK167[k],ov=over167(x)?` Over ${x.over.join(", ")}.`:"";log167(`${C.ic} ${x.n}, ${x.t} of the ${o.n} in ${where167(x)}, is our contact.`);
+		alert({ic:C.ic,cat:"street",title:`${short22(x.n)} is our contact in the ${o.n}`,lines:[`The ${x.t} of ${where167(x)} buys our designer drug and vouches for us.${ov} Through this contact others can reach us — of the same ${C.w}, or of another ${C.w}. Their offers come to the Plug.`]});}}
+/* another outfit of the same kind: a gang of the same city, a cartel, a club (one of the same city first) */
+function peer167(oid,city,day){const k=okind167(oid),L=[...orgs34().values()].filter(x=>x.id!==oid&&x.fac!=="bone17"&&okind167(x)===k&&ok82(x,"sell"));if(!L.length)return null;
+	const H=L.filter(x=>heads167(x.id).some(y=>y.city===city)),A=k==="gang"?H:H.length?H:L;if(!A.length)return null;return A[Math.floor(frac(G.seed,"crg167",oid,day)*A.length)].id;}
+function tickCrown167(day){const V=G.v167;if(!V||!V.ct)return;Object.keys(V.ct).forEach(oid=>{const key=V.ct[oid],c=(V.cr||{})[key];if(!c||!head167(key))return;const city=c.city||"Los Angeles";
+	const fr=Math.max(0,...DR167.map(d=>rung167(d,city)));if(frac(G.seed,"crt167",oid,day)>=V167.crown.p+V167.crown.rung*fr)return;
+	let o2=oid;if(frac(G.seed,"crs167",oid,day)>=V167.crown.same)o2=peer167(oid,city,day)||oid;
+	const L=heads167(o2).filter(x=>!V.cr[x.key]);if(!L.length)return;const H=L.filter(x=>x.city===city),A=H.length?H:L,Q=A[Math.floor(frac(G.seed,"crn167",oid,day)*A.length)],O2=org34o(o2);
+	const prod=DR167.filter(d=>{try{return productKnown56(d)&&d!=="qp";}catch(e){return false;}}).sort((a,b)=>best167(b)-best167(a))[0]||"gr";
+	let of=null;try{of=gen36(day,{org:o2,side:"sell",prod});}catch(e){}if(!of||of.org!==o2)return;of.cr167=Q.key;of.crn167=Q.n;of.crt167=Q.t;of.via167=c.n;of.exp=day+V167.crown.exp;G.v36.off.push(of);
+	const C=CK167[okind167(O2)]||CK167.gang;log167(`${C.ic} ${Q.n} (${Q.t}, ${O2.n}) heard of us from ${c.n}.`);
+	try{post166({src:"v167",pf:"hush",sz:"street",who:c.n,t:`I gave your name to ${Q.n}${o2!==oid?" of the "+O2.n:""}, the ${Q.t} of ${where167(Q)}, who wants what we have. The offer is on your table.`,k:"money"});}catch(e){}
+	alert({ic:C.ic,cat:"street",title:`${short22(Q.n)} wants in — through ${short22(c.n)}`,lines:[`The ${Q.t} of ${where167(Q)} (${O2.em||""} ${O2.n}) heard of our ${dn167(prod)} from our contact. The offer waits in the Plug for ${V167.crown.exp} days.`]});});}
+{const _r=offRow82;offRow82=function(o){const R=_r.apply(this,arguments);try{if(o&&o.crn167){const C=CK167[okind167(o.org)]||CK167.gang;R[0]+=`<br><span class="cr167" data-tip="${esc(`Our contact in this ${C.w}: the ${o.crt167||C.t}. Through this contact others can reach us.`)}">${C.ic} ${esc(o.crn167)}${o.via167?` · via ${esc(o.via167)}`:""}</span>`;}}catch(e){}return R;};}
+{const _r=ordRow82;ordRow82=function(o){const R=_r.apply(this,arguments);try{if(o&&o.crn167){const C=CK167[okind167(o.org)]||CK167.gang;R[0]+=`<br><span class="cr167">${C.ic} ${esc(o.crn167)}</span>`;}}catch(e){}return R;};}
+function crownsBox167(){const V=G.v167;if(!V||!V.cr||!Object.keys(V.cr).length)return "";const L=Object.entries(V.cr).sort((a,b)=>a[1].d-b[1].d);
+	return `<h3>🤝 Our contacts</h3><div class="card dc167">${T(["Contact","Rank","Outfit","Where","Since","Through",""],L.map(([key,c])=>{const O=org34o(c.org)||{},C=CK167[c.k]||CK167.gang,up=!!head167(key);
+		const vk=c.via?Object.keys(V.cr).find(y=>V.cr[y].n===c.via)||"":"",nm=(k2,n)=>k2.startsWith("p:")?link76(n):esc(n);
+		return [`${C.ic} ${nm(key,c.n)}`,esc(c.t),`${O.em||""} ${esc(O.n||c.org)}`,esc(where167(c))+(over167(c)?`<br><small>over ${esc(c.over.join(", "))}</small>`:""),fmtDate(c.d,1),c.via?nm(vk,c.via):"the first deal",
+			!up?`<span class="pill bad">gone</span>`:V.ct&&V.ct[c.org]===key?`<span class="pill ok">our contact</span>`:""];}))}</div>`;}
+TUTOR["ops|Street Fame"]=HOW167+" OUR CONTACTS: when you take a designer-drug deal in the Plug, one head of the buyer becomes your contact — a gang's District Crown, a cartel's regional lieutenant (the one over several plazas), a club's chapter president. Through a contact others reach you: "+Math.round(V167.crown.p*100)+" % a month (+"+Math.round(V167.crown.rung*100)+" % a rung of the city's fame), mostly of the same outfit; the offer waits in the Plug "+V167.crown.exp+" days.";
+/* ===================== end v167 ===================== */
+/* ===================== v168: the hunters (Session 98, the third of docs/FAME_PLAN.md) =====================
+   Where a designer drug is known, people start to hunt it, each for a reward of their own: a detective (a file with our name in it),
+   a journalist (the story), a rival (our corners and buyers), a victim's family (a name for the police). Every hunter is a person who
+   already lives in the city — an officer of the payroll list, a journalist or a townsman of the Registry, a head of a rival outfit;
+   nobody is made up. On the 1st each hunter makes a move (an undercover buy, an informant, a post on The Corner, a hospital visit…),
+   gains leads and progress; at 100 the hunt pays off — a case file, a front page, a rival's move, a family at the police station.
+   We hunt back from the hunter's file: remove, bribe, blackmail, frame another outfit, falsify the evidence, a false lead. */
+const V168={max:8,keep:30,minR:{det:2,jrn:2,riv:1,fam:1},born:{det:.08,jrn:.07,riv:.06,fam:.5},
+	gain:{det:4,jrn:5,riv:4,fam:3},rung:2,heat:6,roll:6,stamp:{bone17:4,rival:-4,own:6},seen:{det:.25,jrn:1,riv:.35,fam:1},share:10,
+	pay:{det:{w:18,att:25},jrn:{heat:6,fame:3,share:15},riv:{heat:4},fam:{w:10,att:15}},back:.5,gap:30,
+	ans:{rm:{cost:{det:40000,jrn:30000,riv:25000,fam:20000},ch:.75,heat:{det:25,jrn:15,riv:10,fam:12},fail:20},
+		bribe:{cost:{det:60000,jrn:40000,riv:30000,fam:20000},ch:{det:.55,jrn:.45,riv:.6,fam:.5},greedy:.85,clean:.05,quiet:365,fail:15},
+		bm:{cost:{det:15000,jrn:10000,riv:10000,fam:5000},ch:.35,dirt:.25,quiet:540,fail:10,rel:-10},
+		frame:{cost:20000,ch:.55,cool:10,rel:-15,fail:15},fake:{cost:25000,ch:{det:.5,jrn:.55},badge:.2,cut:40,fail:10},lead:{cost:6000,cut:20,max:2}}};
+const HK168={det:{ic:"🕵️",n:"Detective",goal:"to put the {d} of {c} in a file with our name on it",win:"a file at the police"},
+	jrn:{ic:"📰",n:"Journalist",goal:"to print who sells {d} in {c}",win:"the story of the year"},
+	riv:{ic:"🔫",n:"Rival",goal:"to find whose {d} takes the buyers in {c}, and take the trade",win:"our corners and our buyers"},
+	fam:{ic:"🕯️",n:"A victim's family",goal:"to find who sold the {d} that killed someone they loved in {c}",win:"a name for the police"}};
+const MV168={det:[["made an undercover buy on one of our corners","buy"],["turned a street buyer into an informant","inf"],["pulled the hospital records of the overdoses",""],["sat in a car outside a corner for three nights",""],["sent a bag to the crime lab",""]],
+	jrn:[["asked on The Corner who cooks the {d}","post"],["talked to a nurse at the emergency ward",""],["bought a bag to have it tested","post"],["followed a runner for an afternoon",""],["called the precinct for a comment",""]],
+	riv:[["sent a hang-around to buy from our corners",""],["asked their own dealers where the {d} comes from",""],["had one of our runners followed",""],["leaned on a buyer for a name",""]],
+	fam:[["posted a photograph and a question on Chirp","post"],["walked the corners with a photograph",""],["went to the police with what they found","cop"],["asked at the hospital who else was brought in",""]]};
+const ANS168={rm:{ic:"🗡️",n:"Remove",say:"A hit: the hunt ends with the hunter. A murder file opens where it happens — a badge brings the whole department."},
+	bribe:{ic:"💼",n:"Bribe",say:"Money for silence. A clean officer reports it; a greedy one takes it. Bought quiet lasts a year, then the hunt may wake again at half."},
+	bm:{ic:"🕵️",n:"Blackmail",say:"Dirt for silence. A hacker or a tech of the house finds more. Quiet for a year and a half — and a grudge."},
+	frame:{ic:"🎭",n:"Frame another outfit",say:"The trail is laid to another gang or club of the city: the hunter goes after them, our heat there cools, they will hate us if they learn."},
+	fake:{ic:"🧪",n:"Falsify the evidence",say:"The bag at the lab, the notes, the pictures are changed: the hunt falls back. A badge on our payroll near there helps; if it is found, the tampering is itself evidence."},
+	lead:{ic:"🧭",n:"A false lead",say:"A whisper sends the hunter the wrong way: the hunt falls back and loses a month. It works twice."}};
+const HOW168="THE HUNTERS: where one of our designer drugs is known (🏙️ the city talks for a detective or a journalist, 🏚️ on the street for a rival or a family after an overdose), people start to hunt it — each a real person of that city, each for a reward of their own. On the 1st every hunter makes a move and comes closer (the fame, the heat, the stamp: 🦴 Bone 17 makes it easier for the police, a rival's mark sends them to the rival first). A journalist and a family hunt in public; a detective or a rival we see only by chance — or at once with a badge of that city on our payroll. At 100 the hunt pays off: a file at the police, a front page, a rival's move, a family at the station. We hunt back from the hunter's file: remove, bribe, blackmail, frame another outfit, falsify the evidence, a false lead — through the deal sheet, one answer a month. [PROPOSED numbers]";
+function v168Fix(){const V=G.v168||(G.v168={h:[],seq:0,log:[]});V.h=V.h||[];V.seq=V.seq||0;V.log=V.log||[];return V;}
+function log168(t){const V=v168Fix();V.log.push({d:Math.floor(G.t),t});if(V.log.length>60)V.log.splice(0,V.log.length-60);}
+function dist168(city){try{return distIn167(city)||"sla";}catch(e){return "sla";}}
+function txt168(s,h){return String(s).split("{d}").join(dn167(h.dr)).split("{c}").join(h.c);}
+function taken168(n){const V=G.v168;return !!(V&&V.h.some(h=>h.n===n&&(h.st==="hunt"||h.st==="bought"||h.st==="quiet")));}
+function alive168(n){try{const m=(v125Fix().mv||{})[n];return !(m&&m.k==="dead");}catch(e){return true;}}
+const ROLE168={det:"detective",sgtpd:"police sergeant",plt:"police lieutenant",capt:"police captain",dchief:"deputy chief of police",dea:"DEA agent",fbiag:"FBI agent",sheriff:"sheriff"};
+function roleN168(b){return ROLE168[b.role]||"officer";}
+function bOf168(h){return h&&String(h.ref).startsWith("b:")?W2.bribes.find(x=>x.id===h.ref.slice(2))||null:null;}
+/* who can hunt: people of the city, never made up */
+function cand168(k,d,city,day){const r=x=>frac(G.seed,"hc168",k,d,city,day,x);
+	if(k==="det"){let D=[];try{D=districtsOf(city)||[];}catch(e){}const S=new Set(D.map(x=>"d:"+x));let L=W2.bribes.filter(b=>(b.role==="det"||b.role==="sgtpd")&&S.has(b.scope));
+		if(!L.length)L=W2.bribes.filter(b=>["det","plt","capt","dchief"].includes(b.role)&&b.scope==="c:"+city);
+		if(!L.length){const g=geo167(city);L=W2.bribes.filter(b=>["dea","fbiag","sheriff"].includes(b.role)&&g.prov&&b.scope==="s:"+g.prov);}
+		L=L.filter(b=>!onPay(b.id)&&!taken168(b.n)&&alive168(b.n));if(!L.length)return null;const b=L[Math.floor(r(1)*L.length)];return {n:b.n,ref:"b:"+b.id,t:roleN168(b)};}
+	if(k==="riv"){const O=[...orgs34().values()].filter(o=>o.fac!=="bone17"&&(okind167(o)==="gang"||okind167(o)==="biker"));const A=[];
+		O.forEach(o=>heads167(o.id).forEach(x=>{if(x.city===city&&!taken168(x.n)&&head167(x.key))A.push([o,x]);}));if(!A.length)return null;const [o,x]=A[Math.floor(r(2)*A.length)];return {n:x.n,ref:x.key,t:x.t+" of the "+o.n,org:o.id};}
+	const R=reg118();if(!R)return null;const met=(typeof v118Fix==="function"&&v118Fix().met)||{};
+	const L=R.rows.filter(x=>x.city===city&&!x.minor&&!x.dead&&(k==="jrn"?x.tag==="journalist":["loc","stay","wk","wf"].includes(x.src))&&R.ix.get(x.n)===x&&!met[x.n]&&!G.crew.includes(x.n)&&!taken168(x.n)&&alive168(x.n));
+	const A=k==="fam"?L.filter(x=>{try{return age44(x.n)>=25;}catch(e){return false;}}):L;if(!A.length)return null;const x=A[Math.floor(r(3)*A.length)];return {n:x.n,ref:"r:"+x.n,t:k==="jrn"?"journalist":"family of a victim"};}
+function od168(city,day){const V=G.v167;return !!(V&&V.log.some(x=>x.d===day&&x.t.startsWith("🚑 "+city+":")));}
+function copHere168(city){try{let D=[];try{D=districtsOf(city)||[];}catch(e){}const S=new Set(D.map(x=>"d:"+x).concat(["c:"+city]));return W2.bribes.some(b=>onPay(b.id)&&S.has(b.scope)&&/^(det|sgtpd|patrol|plt|capt|dchief|chief)$/.test(b.role));}catch(e){return false;}}
+function seen168(h,day,why){if(h.kn)return;h.kn=1;h.seen=day;const K=HK168[h.k];log168(`${K.ic} ${h.n} hunts our ${dn167(h.dr)} in ${h.c}.`);
+	alert({ic:K.ic,cat:"law",title:`${short22(h.n)} hunts our ${dn167(h.dr)} in ${h.c}`,lines:[`${h.n}, ${h.t}: ${txt168(K.goal,h)}.${why?" "+why:""} Open the hunter's file in Operations › Farms & Labs › Street Fame › 🕵️ The hunters.`]});}
+function born168(day){const V=v168Fix(),F=(G.v167&&G.v167.f)||{};let open=V.h.filter(h=>h.st==="hunt").length;
+	for(const d of DR167){for(const city of Object.keys(F[d]||{})){const R=rung167(d,city);if(R<1)continue;
+		for(const k of ["det","jrn","riv","fam"]){if(open>=V168.max)return;if(R<V168.minR[k])continue;if(V.h.some(h=>h.k===k&&h.c===city&&h.dr===d&&h.st==="hunt"))continue;
+			const ch=k==="fam"?(od168(city,day)?V168.born.fam:0):V168.born[k]*R;if(!(ch>0)||frac(G.seed,"hb168",k,d,city,day)>=ch)continue;
+			const x=cand168(k,d,city,day);if(!x)continue;const h={id:"h"+(++V.seq),k,n:x.n,ref:x.ref,t:x.t,org:x.org||"",dr:d,c:city,d0:day,p:0,ld:0,st:"hunt",seen:0,kn:0,L:[],a:{},fl:0,la:-999};
+			V.h.push(h);open++;log168(`${HK168[k].ic} a ${HK168[k].n.toLowerCase()} starts on ${dn167(d)} in ${city}.`);
+			if(k==="jrn"||k==="fam"||(k==="det"&&copHere168(city)))seen168(h,day,k==="det"?"A badge of ours in the city told us.":"");}}}}
+function step168(h,day){const K=HK168[h.k];if(h.k==="det"){const b=bOf168(h);if(b&&onPay(b.id)){h.st="paid";h.end=day;log168(`💼 ${h.n} is on our payroll now: the hunt stops.`);return;}}
+	if(String(h.ref).startsWith("r:")&&!alive168(h.n)){h.st="gone";h.end=day;return;}if(String(h.ref).match(/^[pt]:/)&&!head167(h.ref)){h.st="gone";h.end=day;return;}
+	if(h.slow&&h.slow>day){h.L.push({d:day,t:"chased the false lead and found nothing"});if(h.L.length>6)h.L.shift();return;}
+	const R=rung167(h.dr,h.c),dist=dist168(h.c),heat=(G.heat&&G.heat[dist])||0,st=drugStamps167(h.dr);let adj=0;
+	if(h.k==="det"||h.k==="fam"){if(st.includes("bone17"))adj+=V168.stamp.bone17;else if(st.some(s=>kind167(s)==="rival"))adj+=V168.stamp.rival;}
+	if(h.k==="riv"){const o=org34o(h.org);if(o&&o.fac&&st.includes(o.fac))adj+=V168.stamp.own;}
+	const g=Math.max(1,Math.round(V168.gain[h.k]+R*V168.rung+heat/100*V168.heat+adj+V168.roll*frac(G.seed,"hg168",h.id,day)));const p0=h.p;h.p=Math.min(100,h.p+g);h.ld++;
+	const M=MV168[h.k],mv=M[Math.floor(frac(G.seed,"hm168",h.id,day)*M.length)],t=txt168(mv[0],h);h.L.push({d:day,t});if(h.L.length>6)h.L.shift();
+	if(mv[1]==="post")try{post166({src:"v168",pf:h.k==="fam"?"chirp":"corner",sz:"street",c:h.c,who:h.n,h:"",t:h.k==="fam"?`Somebody sold ${dn167(h.dr)} to someone I loved in ${h.c}. Somebody knows who. Message me.`:`Who cooks the ${dn167(h.dr)} going around ${h.c}? Writing a piece. Sources protected.`});}catch(e){}
+	if(mv[1]==="cop")v168Fix().h.forEach(x=>{if(x.k==="det"&&x.st==="hunt"&&x.c===h.c&&x.dr===h.dr)x.p=Math.min(99,x.p+V168.share);});
+	if(!h.kn&&frac(G.seed,"hs168",h.id,day)<V168.seen[h.k])seen168(h,day,h.k==="det"?"Our people noticed the questions.":"Word came back to us.");
+	if(h.kn&&p0<75&&h.p>=75&&h.p<100)alert({ic:K.ic,cat:"law",title:`${short22(h.n)} is close on our ${dn167(h.dr)}`,lines:[`${h.n} ${t}: ${h.p} % of the way, ${h.ld} leads. Answer from the hunter's file before the hunt pays off.`]});
+	if(h.p>=100)pay168(h,day);}
+/* the hunt pays off */
+function pay168(h,day){const K=HK168[h.k],dist=dist168(h.c),dn=dn167(h.dr);h.st="won";h.end=day;h.p=100;log168(`${K.ic} ${h.n} got there: ${K.win}.`);let line="";
+	if(h.k==="det"){const c=case17Add("drug",`${h.n} (${h.t}) tied the ${dn} sold in ${h.c} to our people: ${h.ld} leads — undercover buys, an informant, the hospital records.`,V168.pay.det.w,dist,{title:`The ${dn} hunt — ${h.c}`,att:V168.pay.det.att});h.cid=c&&c.id;line=`A file at the police: ${c?c.title:"the "+dn+" hunt"}.`;
+		try{post166({src:"v168",pf:"block",sz:"street",c:h.c,h:`POLICE CLOSE IN ON THE ${dn.toUpperCase()} TRADE`,t:`Detectives say months of work in ${h.c} have produced names.`});}catch(e){}}
+	else if(h.k==="jrn"){heatAdd46(dist,V168.pay.jrn.heat);try{const F=G.v167.f[h.dr];F[h.c]=+((F[h.c]||0)+V168.pay.jrn.fame).toFixed(2);check167(h.dr,h.c);}catch(e){}
+		v168Fix().h.forEach(x=>{if(x.k==="det"&&x.st==="hunt"&&x.c===h.c)x.p=Math.min(99,x.p+V168.pay.jrn.share);});line=`A front page in ${h.c}: heat there, the drug better known, every detective on it closer.`;
+		try{post166({src:"v168",pf:"city",sz:"city",c:h.c,who:h.n,h:`WHO SELLS ${dn.toUpperCase()} IN ${h.c.toUpperCase()}?`,t:`${h.n} follows the ${dn} from the corner to the people behind it.`});}catch(e){}}
+	else if(h.k==="riv"){heatAdd46(dist,V168.pay.riv.heat);const o=org34o(h.org);try{if(o&&o.fac&&G.v138&&FAC[o.fac]&&FAC[o.fac].kind==="gang")mkMove138(o.fac,day);}catch(e){}try{addRel(o&&o.fac||h.org,-10);}catch(e){}line=`${o?o.n:"They"} know our corners in ${h.c} now: expect a move.`;
+		try{post166({src:"v168",pf:"hush",sz:"street",c:h.c,who:"one of ours",t:`${short22(h.n)}'s people were on our corner asking about the ${dn}. They know.`});}catch(e){}}
+	else{const c=case17Add("drug",`${h.n} brought the police a name: who sold the ${dn} in ${h.c}.`,V168.pay.fam.w,dist,{title:`A family asks — ${h.c}`,att:V168.pay.fam.att});h.cid=c&&c.id;line=`A family at the police station: ${c?c.title:"a new file"}.`;
+		try{post166({src:"v168",pf:"chirp",sz:"street",c:h.c,who:h.n,t:`I gave the police a name today. For the one I lost to ${dn}.`});}catch(e){}}
+	alert({ic:K.ic,cat:"law",title:`${short22(h.n)}'s hunt paid off`,lines:[`${h.n} (${h.t}) — ${K.win}. ${line}`]});}
+function back168(h,day){if((h.st==="bought"||h.st==="quiet")&&h.until&&h.until<=day){h.st="hunt";h.p=Math.round(h.p*V168.back);h.until=0;log168(`${HK168[h.k].ic} ${h.n} hunts again.`);
+	if(h.kn)alert({ic:HK168[h.k].ic,cat:"law",title:`${short22(h.n)} hunts again`,lines:[`The quiet we bought from ${h.n} is over: the hunt for our ${dn167(h.dr)} in ${h.c} goes on at ${h.p} %.`]});}}
+function tick168(day){if(MAPWIN||!G||!G.v167||dateOf(day).d!==1)return;const V=v168Fix();V.h.forEach(h=>back168(h,day));V.h.filter(h=>h.st==="hunt"&&h.d0<day).forEach(h=>step168(h,day));born168(day);
+	const done=V.h.filter(h=>!["hunt","bought","quiet"].includes(h.st));if(done.length>V168.keep){const cut=new Set(done.slice(0,done.length-V168.keep).map(h=>h.id));V.h=V.h.filter(h=>!cut.has(h.id));}}
+{const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);try{tick168(day);}catch(e){console.warn("v168 tick",e);}return r;};}
+/* we hunt back */
+function frameOrg168(h){const O=[...orgs34().values()].filter(o=>o.id!==h.org&&o.fac!=="bone17"&&(okind167(o)==="gang"||okind167(o)==="biker")&&heads167(o.id).some(x=>x.city===h.c));return O.length?O[Math.floor(frac(G.seed,"hf168",h.id)*O.length)]:null;}
+function cost168(h,a){const A=V168.ans[a];return typeof A.cost==="number"?A.cost:A.cost[h.k];}
+function chance168(h,a){const A=V168.ans[a];if(a==="rm")return A.ch;if(a==="lead")return 1;
+	if(a==="bribe"){if(h.k==="det"){const b=bOf168(h),t=trait142({bribe:b?b.id:"",name:h.n});return t==="clean"?A.clean:t==="greedy"?A.greedy:A.ch.det;}return A.ch[h.k];}
+	if(a==="bm")return Math.min(.9,A.ch+(hand142(["hacker","tech"])?A.dirt:0));if(a==="frame")return frameOrg168(h)?A.ch:0;
+	if(a==="fake"){const c=A.ch[h.k];if(c==null)return 0;return Math.min(.9,c+(h.k==="det"&&(()=>{try{return headsUp42({dist:dist168(h.c)});}catch(e){return false;}})()?A.badge:0));}return 0;}
+function why168(h,a){if(h.st!=="hunt"&&!(a==="rm"&&(h.st==="bought"||h.st==="quiet")))return "the hunt is not on";if(!h.kn)return "we do not know this hunter yet";
+	if(Math.floor(G.t)-h.la<V168.gap)return "one answer a month: again on "+fmtDate(h.la+V168.gap,1);if(a==="fake"&&V168.ans.fake.ch[h.k]==null)return "there is no evidence to change";
+	if(a==="frame"&&!frameOrg168(h))return "no other outfit in "+h.c+" to point at";if(a==="lead"&&h.fl>=V168.ans.lead.max)return "a false lead works twice";return "";}
+function kill168(h,day){const r=String(h.ref);try{if(r.startsWith("b:")){const b=bOf168(h);if(b)ev161(b,"was found dead",day);}
+	else if(r.startsWith("r:"))v125Fix().mv[h.n]={k:"dead",d:day,until:0,c:h.c,why:"killed"};
+	else if(r.startsWith("p:"))G.ppl[r.slice(2)]="dead";
+	else{const m=/^t:(.+)#(\d+)$/.exec(r);const B=m&&tree118bOf(m[1]);if(B)vacate118b(B,seatOf118b(B,+m[2]),"killed",day,"us");}}catch(e){console.warn("v168 kill",e);}}
+function answer168(id,a){const V=v168Fix(),h=V.h.find(x=>x.id===id),A=V168.ans[a];if(!h||!A||why168(h,a))return null;const amt=cost168(h,a);if(clean()+G.dirty<amt){toast("Not enough money: "+money(amt)+" needed.");return null;}payAny(amt);try{book14("other",amt);}catch(e){}
+	const day=Math.floor(G.t),dist=dist168(h.c),dn=dn167(h.dr),K=HK168[h.k];
+	const n=h.a[a]=(h.a[a]||0)+1,ok=frac(G.seed,"an168",h.id,a,n)<chance168(h,a);h.la=day;let say="";
+	if(a==="rm"){if(ok){kill168(h,day);h.st="gone";h.end=day;heatAdd46(dist,A.heat[h.k]);
+			case17Add("murder",`${h.n}, the ${h.t} who hunted our ${dn}, was found dead in ${h.c}.`,h.k==="det"?20:14,dist,{vict:h.n,title:`The death of ${h.n}`,att:h.k==="det"?60:35,wit:1});say=`${h.n} hunts no more. A murder file opens in ${h.c}.`;}
+		else{h.p=Math.min(99,h.p+A.fail);heatAdd46(dist,Math.round(A.heat[h.k]/2));say=`The hit failed and ${h.n} knows it: the hunt jumps ahead.`;}}
+	else if(a==="bribe"){if(ok){h.st="bought";h.until=day+A.quiet;say=`${h.n} took the money. Quiet until ${fmtDate(h.until,1)}.`;}
+		else{h.p=Math.min(99,h.p+A.fail);if(h.k==="det"||h.k==="fam")case17Add("drug",`${h.n} reported a bribe offer from our people in ${h.c}.`,10,dist,{title:`The ${dn} hunt — ${h.c}`});say=`${h.n} refused${h.k==="det"||h.k==="fam"?" and went to the police with it":""}.`;}}
+	else if(a==="bm"){if(ok){h.st="quiet";h.until=day+A.quiet;try{if(h.org)addRel(org34o(h.org).fac||h.org,A.rel);}catch(e){}say=`${h.n} has a secret we keep. Quiet until ${fmtDate(h.until,1)}.`;}
+		else{h.p=Math.min(99,h.p+A.fail);say=`There was nothing on ${h.n} that holds: the hunt goes on, angrier.`;}}
+	else if(a==="frame"){const o=frameOrg168(h);if(ok&&o){h.st="framed";h.tgt=o.id;h.end=day;heatAdd46(dist,-A.cool);try{addRel(o.fac||o.id,A.rel);}catch(e){}say=`${h.n} now hunts the ${o.n}. Our heat in ${h.c} cools.`;
+			try{post166({src:"v168",pf:"corner",sz:"street",c:h.c,h:"",t:`Word is the ${o.n} cook the ${dn} in ${h.c}. Everybody knows it.`});}catch(e){}}
+		else{h.p=Math.min(99,h.p+A.fail);try{if(o)addRel(o.fac||o.id,A.rel);}catch(e){}say=`${h.n} did not buy it${o?", and the "+o.n+" heard who tried":""}.`;}}
+	else if(a==="fake"){if(ok){h.p=Math.max(0,h.p-A.cut);say=`The evidence changed: ${h.n}'s hunt falls back to ${h.p} %.`;}
+		else{h.p=Math.min(99,h.p+A.fail);case17Add("drug",`Evidence in the ${dn} hunt in ${h.c} was tampered with — the lab says so.`,12,dist,{title:`The ${dn} hunt — ${h.c}`});say=`The tampering was found: it is evidence now.`;}}
+	else if(a==="lead"){h.p=Math.max(0,h.p-A.cut);h.fl++;h.slow=day+31;say=`${h.n} follows our whisper: back to ${h.p} %, and next month is lost.`;}
+	h.L.push({d:day,t:`${ANS168[a].ic} ${ANS168[a].n.toLowerCase()}: ${ok?"it worked":"it failed"}`});if(h.L.length>6)h.L.shift();log168(`${ANS168[a].ic} ${ANS168[a].n} on ${h.n}: ${ok?"it worked":"it failed"}.`);
+	try{toast(`${ANS168[a].ic} ${ANS168[a].n} — ${short22(h.n)}: ${say}`);}catch(e){}return {ok,say};}
+DEAL72.push(["[data-hu168]",b=>{const [id,a]=String(b.dataset.hu168).split("|"),h=v168Fix().h.find(x=>x.id===id);if(!h||!ANS168[a]||why168(h,a))return null;const amt=cost168(h,a),c=chance168(h,a);
+	return {ic:ANS168[a].ic,kick:"WE HUNT BACK",title:`${ANS168[a].n} — ${h.n}`,lines:[[ANS168[a].n+" · "+HK168[h.k].n.toLowerCase(),amt]],pay:amt,tiles:[["Chance",Math.round(c*100)+" %"],["The hunt now",h.p+" %"],["What it does",ANS168[a].say]],ok:"DO IT"};}]);
+/* the hunter's file */
+function bar168(p){return `<span class="hb168"><i style="width:${Math.max(0,Math.min(100,p))}%"></i></span> <b>${p} %</b>`;}
+function stN168(h){return {hunt:"🔎 hunting",won:"🏁 paid off",gone:"✝ gone",bought:"💼 bought until "+fmtDate(h.until,1),quiet:"🤐 quiet until "+fmtDate(h.until,1),framed:"🎭 hunts the "+((org34o(h.tgt)||{}).n||"others"),paid:"💼 on our payroll"}[h.st]||h.st;}
+function hpop168(id,noPush){const h=v168Fix().h.find(x=>x.id===id);if(!h||!h.kn)return;const K=HK168[h.k];
+	const rows=[["Hunts",`${di167(h.dr)} ${esc(dn167(h.dr))} in ${esc(h.c)}`],["Wants",esc(txt168(K.goal,h))],["The reward",esc(K.win)],["Since",fmtDate(h.d0,1)+" · we know since "+fmtDate(h.seen,1)],["Leads",String(h.ld)],["How far",bar168(h.p)],["Now",esc(stN168(h))]];
+	const body=`<p class="lead">${ii(HOW168)} ${esc(h.n)} — ${esc(h.t)}.</p><div class="hf168"><div>${rows.map(([k,v])=>`<div class="kv"><span>${k}</span><div>${v}</div></div>`).join("")}</div>
+		<div><h4>The last moves</h4>${h.L.length?`<ul class="hl168">${h.L.slice().reverse().map(x=>`<li><b>${fmtDate(x.d,1)}</b> ${esc(x.t)}</li>`).join("")}</ul>`:`<p>Nothing yet.</p>`}</div></div>
+		<h4>We hunt back</h4><div class="ha168">${Object.keys(ANS168).map(a=>{const w=why168(h,a),c=chance168(h,a),amt=cost168(h,a);
+			return `<button class="an168 ${w?"no":""}" data-hu168="${esc(h.id+"|"+a)}" ${w?"disabled":""}><b>${ANS168[a].ic}</b><span><b>${esc(ANS168[a].n)} · ${money(amt)}</b><small>${w?"✖ "+esc(w):"Chance "+Math.round(c*100)+" % — "+esc(ANS168[a].say)}</small></span></button>`;}).join("")}</div>`;
+	pop62("hn168",{ic:K.ic,kick:"THE HUNTER · "+K.n.toUpperCase(),title:esc(h.n),right:bar168(h.p),body,foot:btn62("◀ BACK","","bk168")+btn62("CLOSE","","cl168"),w:1200},noPush);}
+function huntBox168(){const V=G.v168;if(!V||!V.h.length)return "";const S=V.h.filter(h=>h.kn),U=V.h.filter(h=>!h.kn&&h.st==="hunt").length;
+	return `<h3>🕵️ The hunters</h3><div class="card hc168">${U?`<p class="hu168">🔎 ${U} more ${U>1?"hunters":"hunter"} we do not know yet ${ii("A detective or a rival hunts quietly: we see them by chance, or at once with a badge of that city on our payroll.")}</p>`:""}
+		${S.length?T(["Hunter","Who","Drug","City","How far","Leads","Now","Since"],S.slice().sort((a,b)=>(a.st==="hunt"?0:1)-(b.st==="hunt"?0:1)||b.p-a.p).map(h=>[`${HK168[h.k].ic} <button class="lk168" data-hp168="${esc(h.id)}">${esc(h.n)}</button>`,esc(h.t),`${di167(h.dr)} ${esc(dn167(h.dr))}`,esc(h.c),bar168(h.p),String(h.ld),esc(stN168(h)),fmtDate(h.d0,1)])):""}</div>`;}
+{const _c=crownsBox167;crownsBox167=function(){return _c.apply(this,arguments)+huntBox168();};}
+TUTOR["ops|Street Fame"]=TUTOR["ops|Street Fame"]+" "+HOW168;
+/* the district panel: who hunts in this city */
+function pnl168(){if(!G||!G.v168||!G.ui)return;const l=G.ui.level,id=l==="city"&&G.ui.dsub==="info"?G.ui.sel:l==="sd"?G.ui.sdDistrict:null;if(!id)return;const db=document.querySelector("#dpanel .db");if(!db||db.querySelector(".hn168p"))return;
+	const city=(unit28(id)||{}).city||"Los Angeles",L=G.v168.h.filter(h=>h.c===city&&h.st==="hunt");if(!L.length)return;const S=L.filter(h=>h.kn),U=L.length-S.length;const el=document.createElement("div");el.className="kv hn168p";
+	el.innerHTML=`<span>🕵️ Hunters</span><div>${S.map(h=>`${HK168[h.k].ic} <button class="lk168" data-hp168="${esc(h.id)}">${esc(short22(h.n))}</button> <span class="small">${di167(h.dr)} ${h.p} %</span>`).join(" · ")}${U?`${S.length?" · ":""}🔎 ${U} unknown`:""} ${ii("Who hunts our designer drugs in "+city+". Open a hunter to answer: Operations › Farms & Labs › Street Fame › 🕵️ The hunters.")}</div>`;
+	const m=db.querySelector(".fm167")||db.querySelector(".md164");if(m)m.insertAdjacentElement("afterend",el);else db.insertBefore(el,db.firstChild);}
+{const _rp=renderPanel;renderPanel=function(){const r=_rp.apply(this,arguments);try{pnl168();}catch(e){}return r;};}
+{const _o=popOk166;popOk166=function(p){return _o(p)||(p.src==="v168"&&p.pf==="city");};}
+document.addEventListener("click",e=>{if(!G||MAPWIN)return;const t=e.target.closest&&e.target.closest("[data-hp168],[data-hu168],#bk168,#cl168");if(!t)return;
+	if(t.dataset.hp168){hpop168(t.dataset.hp168);return;}
+	if(t.dataset.hu168){const [id,a]=t.dataset.hu168.split("|");if(answer168(id,a)){try{if(G.ui.tab==="ops")renderPage("ops");}catch(x){}hpop168(id,1);}return;}
+	if(t.id==="bk168"){try{back110();}catch(x){$("#modal").classList.remove("on");}return;}
+	if(t.id==="cl168"){$("#modal").classList.remove("on");try{STK32.length=0;}catch(x){}}});
+/* ===================== end v168 ===================== */
+/* ===================== v169: the web to Luis (Session 99, the fourth of docs/FAME_PLAN.md) =====================
+   Who knows whom, from the corner dealer to the underboss, and Luis on top, who on paper is only the owner of the holdings.
+   The web is derived from the seed and today's ranks, never stored: a man knows his boss, the men beside and under him in
+   his city, sometimes a name further up (the ladder is not always followed), and a Bone 17 commander knows one man of
+   La Cattedrale. When one of ours is arrested he is questioned once: loyalty, the blood oath and his memory of us (v165)
+   decide whether he talks. If he talks he gives one to three names in any order; each name opens a side track of the case.
+   On the 1st a named man may be picked up in turn, and then he is questioned: the case branches. Our answers on a track:
+   someone below takes the fall (v18's prison deal), a lawyer for the named man, his family paid to recant, or silence. */
+const V169={talk:{base:.5,loy:.008,oath:.4,fam:.5,mem:.02,high:.7,min:.05,max:.85},names:3,peers:2,under:2,jump:.3,luis:.3,
+	w:{base:4,rk:2},arrest:.2,stage:.15,law:.5,hold:30,cold:6,keep:80,
+	ans:{fall:{base:45,loy:.8,oath:20,mem:2,gap:8,cred:85,up:2500,refuse:5,obs:1},
+		law:{cost:15000,rk:5000},buy:{cost:10000,rk:4000,base:.4,loy:.006,oath:.2},
+		kill:{cost:25000,ch:.65,heat:12,fear:3,att:15}}};
+const RK169=["Corner dealer","Runner","Soldier","Lieutenant","Commander","Made man","Capo","Consigliere","Underboss","Owner of the holdings, on paper"];
+function pro169(n){const f=gender53(n)==="f";return {his:f?"her":"his",him:f?"her":"him",he:f?"she":"he"};}
+const ANS169={fall:{ic:"🙋",n:"Someone takes the fall",say:"a man below him confesses to it: the track closes if they believe him"},
+	law:{ic:"⚖️",n:"A lawyer for him",say:"halves the chance he is picked up on this track"},
+	buy:{ic:"🤐",n:"Pay the talker's family",say:"the talker takes his words back: the track closes"},
+	kill:{ic:"🗡️",n:"Silence the talker",say:"no witness at the trial: every track he opened dies — a murder file opens"}};
+const HOW169="THE WEB TO LUIS: every one of our men knows a few others — his boss, the men beside and under him in his city, sometimes a name further up, and a Bone 17 commander knows one man of La Cattedrale. Only the consigliere and the underboss (and some capos) know Luis; on paper Luis is the owner of the holdings, a clean businessman. When one of ours is arrested he is questioned once: low loyalty and grudges (v165 memory) make him talk; the blood oath and a family we paid keep him quiet. Each name he gives opens a side track in his case; on the 1st a named man may be picked up and questioned in turn. Answer on the track: someone below takes the fall, a lawyer, pay the talker's family, or silence him.";
+function v169Fix(){if(!G.v169)G.v169={tr:[],q:{},fam:{},seq:0,log:[],link:null,luis:null};const V=G.v169;["tr","log"].forEach(k=>{if(!Array.isArray(V[k]))V[k]=[];});["q","fam"].forEach(k=>{if(!V[k]||typeof V[k]!=="object")V[k]={};});if(!V.seq)V.seq=0;return V;}
+function log169(t){const V=v169Fix();V.log.push({d:Math.floor(G.t),t});if(V.log.length>40)V.log.splice(0,V.log.length-40);}
+/* the ladder: -1 not one of ours, 0 corner dealer … 8 underboss, 9 Luis */
+function rk169(n){if(!n||!G)return -1;if(n==="Luis Virelli")return 9;const H=G.hc||{};for(const p in H)if(H[p]===n)return p==="Underboss"?8:7;
+	let c=-1,b=-1;try{c=rung50(n,"c");}catch(e){}if(c>=2)return 6;if(c===1)return 5;try{b=rung50(n,"b");}catch(e){}
+	if(b>=4)return 4;if(b===3)return 3;if(b===2)return 2;if(b<0)return -1;if(((G.sc24||{}).crews||[]).some(x=>(x.dealers||[]).includes(n)))return 0;return b>=1?2:1;}
+function city169(n){if(n==="Luis Virelli")return "Los Angeles";try{return seat140(n).city||"Los Angeles";}catch(e){return "Los Angeles";}}
+function dist169(n){try{return seat140(n).dist||"sla";}catch(e){return "sla";}}
+function rkN169(r,city){if(r===5)return "Made man of "+(city||"Los Angeles");if(r===6){let s="";try{s=geo167(city||"Los Angeles").prov;}catch(e){}return "Capo of "+(s||"California");}return RK169[r]||"—";}
+/* our men today, with rank and city: rebuilt once a day */
+function men169(){const day=Math.floor(G.t),K=men169.k;if(K&&K.day===day&&K.g===G&&K.len===G.crew.length)return K.L;const s=new Set();
+	G.crew.forEach(n=>{if(n!=="Luis Virelli"&&crewStatus(n)!=="dead")s.add(n);});Object.keys(G.made||{}).forEach(n=>{if(crewStatus(n)!=="dead")s.add(n);});Object.values(G.hc||{}).forEach(n=>n&&s.add(n));
+	const L=[];s.forEach(n=>{const r=rk169(n);if(r>=0)L.push({n,rk:r,c:city169(n)});});men169.k={day,g:G,len:G.crew.length,L};return L;}
+function pick169(A,key,k){return A.map(x=>({x,f:frac(G.seed,"wb169",key,x.n)})).sort((a,b)=>a.f-b.f).slice(0,k).map(o=>o.x);}
+/* whom a man truly knows: derived, never stored */
+function knows169(n){const r=rk169(n);if(r<0||r>=9)return [];const M=men169().filter(x=>x.n!==n),c=city169(n),P=pro169(n),out=[],add=(x,w)=>{if(x&&!out.some(o=>o.n===x.n))out.push({n:x.n,rk:x.rk,c:x.c,w});};
+	if(r>=7){add({n:"Luis Virelli",rk:9,c:"Los Angeles"},"the man at the top");}
+	else if(r===6&&frac(G.seed,"wb169l",n)<V169.luis)add({n:"Luis Virelli",rk:9,c:"Los Angeles"},"met the man at the top");
+	const hu=r===0&&((G.sc24||{}).crews||[]).find(x=>(x.dealers||[]).includes(n)),hb=hu&&M.find(x=>x.n===hu.hustler);
+	if(hb)add(hb,P.his+" boss");else{const u1=M.filter(x=>x.rk===r+1&&x.c===c),u2=M.filter(x=>x.rk===r+2&&x.c===c),u3=M.filter(x=>x.rk===r+1);pick169(u1.length?u1:u2.length?u2:u3,"b|"+n,1).forEach(x=>add(x,P.his+" boss"));}
+	pick169(M.filter(x=>x.rk===r&&x.c===c),"p|"+n,V169.peers).forEach(x=>add(x,"works beside "+P.him));
+	pick169(M.filter(x=>x.rk===r-1&&x.c===c),"u|"+n,V169.under).forEach(x=>add(x,"works under "+P.him));
+	if(frac(G.seed,"wb169j",n)<V169.jump)pick169(M.filter(x=>x.rk>=r+2&&x.rk<=r+3),"j|"+n,1).forEach(x=>add(x,"a name further up — the ladder was skipped"));
+	const LK="the link between Bone 17 and La Cattedrale",cross=x=>r===4?x.rk===5||x.rk===6:(r===5||r===6)&&x.rk===4;
+	if(r>=4&&r<=6){const o=out.find(cross);if(o)o.w+=" — "+LK;else pick169(M.filter(cross),"k|"+n,1).forEach(x=>add(x,LK));}
+	return out;}
+/* will he talk? */
+function talk169(n){const T=V169.talk,V=v169Fix(),day=Math.floor(G.t),r=rk169(n);let ch=T.base-(v10LoyOf(n)-50)*T.loy;
+	if((G.made||{})[n])ch*=T.oath;if((V.fam[n]||0)>day)ch*=T.fam;try{ch-=net165(n)*T.mem;}catch(e){}if(r>=5)ch*=T.high;return clamp(ch,T.min,T.max);}
+const HELD169=["arrested","in custody","in prison","dead","held","abroad","sent away","in hospital"];
+function held169(n){return HELD169.includes(crewStatus(n));}
+function open169(t){return t.st==="open"||t.st==="arrested"||t.st==="paper";}
+/* questioned once per arrest */
+function ask169(n,day){const V=v169Fix(),r=rk169(n);if(r<0||r>=9)return null;const ch=talk169(n),ok=frac(G.seed,"wb169t",n,day)<ch;
+	if(!ok){log169(`🤐 ${n} (${rkN169(r,city169(n))}) said nothing in the interview room.`);return {talk:0};}
+	const named=new Set(V.tr.filter(open169).map(t=>t.n)),K=knows169(n).filter(x=>!named.has(x.n));if(!K.length){log169(`🗣️ ${n} talked, but gave them nothing they did not know.`);return {talk:1,names:[]};}
+	const k=Math.min(K.length,1+Math.floor(frac(G.seed,"wb169k",n,day)*V169.names)),pickd=K.map(x=>({x,f:frac(G.seed,"wb169o",n,x.n,day)})).sort((a,b)=>a.f-b.f).slice(0,k).map(o=>o.x);
+	const dist=dist169(n),city=city169(n),out=[];
+	pickd.forEach(x=>{const w=V169.w.base+V169.w.rk*x.rk,c=case17Add("drug",`${n} gave a name in the interview room: ${x.n}, ${rkN169(x.rk,x.c)} — "${x.w}".`,w,dist,{title:`The talker — ${short22(n)}`,arrested:[n],att:4});
+		const e=c&&c.ev[c.ev.length-1],t={id:"w"+(++V.seq),n:x.n,rk:x.rk,c:x.c,by:n,brk:r,w:x.w,cid:c?c.id:"",ev:e?e.id:"",d:day,st:x.rk>=9?"paper":"open",law:0};V.tr.push(t);out.push(t);
+		if(x.rk>=9&&!V.luis){V.luis={d:day,by:n,cid:t.cid};alert({ic:"🎩",imp:1,cat:"law",title:"Luis Virelli's name is in a file",lines:[`${n} told the detectives that Luis Virelli is the man at the top.`,`On paper Luis owns Virelli Cultural Holdings and nothing else — a clean businessman. One man's word is not a case; more names and proof are.`]});}
+		if(r<=4&&x.rk>=5&&x.rk<9&&!V.link){V.link={d:day,by:n,n:x.n,cid:t.cid};if(c)c.att=clamp(c.att+V169.ans.kill.att,0,100);alert({ic:"🔗",imp:1,cat:"law",title:"The police see the link",lines:[`${n} of Bone 17 named ${x.n}, ${rkN169(x.rk,x.c)}.`,`For the first time the police see that Bone 17 answers to La Cattedrale.`]});}});
+	while(V.tr.length>V169.keep){const i=V.tr.findIndex(t=>!open169(t));if(i<0)break;V.tr.splice(i,1);}
+	const names=out.map(t=>short22(t.n)+" ("+rkN169(t.rk,t.c).toLowerCase()+")").join(", ");log169(`🗣️ ${n} talked: ${names}.`);
+	try{post166({src:"v169",pf:"hush",sz:"street",c:city,who:"one of ours",t:`${short22(n)} talked in the interview room. He gave them ${names}.`});}catch(e){}
+	alert({ic:"🕸️",imp:1,cat:"law",title:`${n} talked`,lines:[`In the interview room ${n} gave them ${out.length} name${out.length>1?"s":""}: ${names}.`,`Each name is a side track of the case "${(caseOf(out[0].cid)||{}).title||"—"}" (Finances › Cases): answer it there.`]});
+	return {talk:1,names:out};}
+/* every day: anyone of ours newly arrested is questioned once; on the 1st the named men may be picked up */
+function tick169(day){const V=v169Fix();for(const n in (G.crewState||{})){const s=G.crewState[n];if(!s||(s.st!=="arrested"&&s.st!=="in custody")||!(s.until>G.t))continue;const key=n+"|"+s.until;if(V.q[key]!=null)continue;V.q[key]=day;if(rk169(n)>=0)ask169(n,day);}
+	if(dateOf(day).d!==1||day<=0)return;
+	for(const k in V.q)if(day-V.q[k]>400)delete V.q[k];
+	V.tr.forEach(t=>{if(t.st!=="open"&&t.st!=="arrested")return;if(rk169(t.n)<0||crewStatus(t.n)==="dead"){t.st="cold";t.end=day;return;}
+		if(day-t.d>V169.cold*30.44){t.st="cold";t.end=day;log169(`❄️ The track on ${t.n} went cold.`);return;}
+		if(t.st!=="open"||held169(t.n))return;const c=caseOf(t.cid),p=V169.arrest*(1+((c&&c.stage)||0)*V169.stage)*(t.law?V169.law:1);
+		if(frac(G.seed,"wb169a",t.id,day)<p){t.st="arrested";t.at=day;G.crewState[t.n]={st:"arrested",until:day+V169.hold};if(c)clog17(c,`${t.n} was picked up on ${t.by}'s word.`);
+			log169(`🚔 ${t.n} was picked up on ${short22(t.by)}'s word.`);alert({ic:"🚔",imp:1,cat:"law",title:`${t.n} was picked up`,lines:[`${short22(t.by)} gave his name; now he sits in the interview room himself. What he knows is the next branch.`]});}});}
+{const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);try{tick169(day);}catch(e){console.warn("v169 tick",e);}return r;};}
+/* the answers on a track */
+function below169(t){return men169().filter(x=>x.rk<t.rk&&x.n!==t.by&&x.n!==t.n&&!held169(x.n)&&crewStatus(x.n)!=="hurt"&&G.crew.includes(x.n)&&!F18().deals.some(d=>d.n===x.n&&["inside","trial"].includes(d.st)));}
+function will169(m,t){const A=V169.ans.fall;let w=A.base+(v10LoyOf(m)-50)*A.loy+((G.made||{})[m]?A.oath:0);try{w+=net165(m)*A.mem;}catch(e){}return clamp(Math.round(w),5,95);}
+function cred169(m,t){return clamp(V169.ans.fall.cred-(t.rk-Math.max(0,rk169(m)))*V169.ans.fall.gap,10,90);}
+function cost169(t,a){const A=V169.ans[a];if(a==="fall")return A.up*(1+t.rk);if(a==="law")return A.cost+A.rk*t.rk;if(a==="buy")return A.cost+A.rk*t.rk;return A.cost;}
+function why169(t,a){if(!open169(t))return "this track is closed";const tk=crewStatus(t.by)==="dead"||!men169().some(x=>x.n===t.by);
+	if(a==="fall"&&!below169(t).length)return "nobody below him is free to take it";if(a==="law"&&t.law)return "he already has a lawyer";if(a==="law"&&t.rk>=9)return "Luis has the holdings' lawyers";
+	if((a==="buy"||a==="kill")&&tk)return "the talker is gone";if(a==="buy"&&(v169Fix().fam[t.by]||0)>Math.floor(G.t))return "his family is already paid";return "";}
+function chance169(t,a,m){if(a==="fall")return m?will169(m,t)/100*cred169(m,t)/100:0;if(a==="law")return 1;
+	if(a==="buy"){const A=V169.ans.buy;return clamp(A.base+(v10LoyOf(t.by)-50)*A.loy+((G.made||{})[t.by]?A.oath:0),.05,.95);}return V169.ans.kill.ch;}
+function shut169(t,st,day){t.st=st;t.end=day;const c=caseOf(t.cid);if(c){const e=c.ev.find(x=>x.id===t.ev);if(e)e.st="gone";}if(st!=="arrested"&&crewStatus(t.n)==="arrested"&&t.at)G.crewState[t.n]={st:"idle",until:0};}
+function answer169(id,a,m){const V=v169Fix(),t=V.tr.find(x=>x.id===id);if(!t||!ANS169[a]||why169(t,a))return null;const day=Math.floor(G.t),c=caseOf(t.cid),dist=dist169(t.by);
+	if(a==="fall"&&!below169(t).some(x=>x.n===m))return null;const amt=cost169(t,a);if(clean()+G.dirty<amt){toast("Not enough money: "+money(amt)+" needed.");return null;}payAny(amt);try{book14("law",amt);}catch(e){}
+	let say="",ok=1;
+	if(a==="fall"){const A=V169.ans.fall,will=frac(G.seed,"wb169w",t.id,m,day)*100<will169(m,t);
+		if(!will){ok=0;addTrust32(m,-A.refuse);try{mem165(m,"s",1,"asked to take the fall for "+short22(t.n));}catch(e){}say=`${short22(m)} refused to take it. He will remember he was asked.`;}
+		else{const bel=frac(G.seed,"wb169c",t.id,m,day)*100<cred169(m,t),cs=c||{id:t.cid,stage:0,kind:"drug"},y=bel?sentence18(cs,0):A.obs,P=prison18(bel?pickPrison18(cs,y):"mcj"),days=served18(P,y),F=F18();
+			const d={id:"f"+(++F.seq),n:m,kind:"crew",gang:"",case:t.cid,law:0,years:y,prison:P.id,start:day,out:day+days,mo:monthly18(P),po:payout18(P,y),loy:v10LoyOf(m),st:"inside",paid:0,missed:0,prot:0,visit:0,owed:0,believed:bel?1:0,nextOffer:day+90,for169:t.n};F.deals.push(d);
+			G.crewState[m]={st:"in prison",until:d.out};const R=(G.recruits||{})[m];if(R&&R.wage){d.wage=R.wage;R.wage=0;}try{mem165(m,"f",2,"took the fall for "+short22(t.n));}catch(e){}
+			if(bel){t.fg=m;shut169(t,"fall",day);if(c)clog17(c,`${m} confessed to what ${t.by} put on ${t.n}. The track is closed.`);say=`${short22(m)} took it for ${short22(t.n)}: ${y} years at ${P.n}. The track is closed.`;}
+			else{ok=0;if(c)c.prog=Math.min(100,c.prog+5);if(c)clog17(c,`${m} tried to take the blame for ${t.n}; nobody believed him.`);say=`They did not believe ${short22(m)}: ${y} year for obstruction, and the track stays open.`;}
+			try{flog18(`${m} went in for ${t.n} — ${y} years at ${P.n}${bel?"":" (not believed)"}.`);}catch(e){}}}
+	else if(a==="law"){t.law=1;if(t.st==="arrested"&&frac(G.seed,"wb169r",t.id,day)<.5){G.crewState[t.n]={st:"idle",until:0};t.st="open";say=`The lawyer got ${short22(t.n)} out on bail; the track stays open.`;}else say=`${short22(t.n)} has a lawyer now: half the chance of a pickup.`;}
+	else if(a==="buy"){ok=frac(G.seed,"wb169b",t.id,day)<chance169(t,"buy");V.fam[t.by]=day+365;
+		if(ok){shut169(t,"recant",day);if(c)clog17(c,`${t.by} took back what he said about ${t.n}.`);say=`${short22(t.by)}'s family took the money; he took his words back. The track is closed.`;}
+		else{if(c)c.att=clamp(c.att+5,0,100);say=`${short22(t.by)}'s family took the money, but he stands by his words.`;}}
+	else if(a==="kill"){const A=V169.ans.kill;ok=frac(G.seed,"wb169x",t.id,day)<A.ch;heatAdd46(dist,ok?A.heat:Math.round(A.heat/2));
+		if(ok){const who=t.by;G.crewState[who]={st:"dead",until:1e9};G.crew=G.crew.filter(x=>x!==who);V.tr.forEach(x=>{if(x.by===who&&open169(x))shut169(x,"dead",day);});Object.values(G.recruits||{}).forEach(R=>{if(R&&R.loy!=null)R.loy=Math.max(0,R.loy-A.fear);});
+			case17Add("murder",`${who}, who talked to the police, was found dead.`,16,dist,{vict:who,title:`The death of ${who}`,att:40,wit:0});men169.k=null;say=`${short22(who)} will not testify. Every track he opened is dead; a murder file opens, and our men saw what happens to a talker.`;}
+		else{if(c){c.att=clamp(c.att+A.att,0,100);c.prog=Math.min(100,c.prog+5);}say=`The hit on ${short22(t.by)} failed. He is under guard now, and angrier.`;}}
+	log169(`${ANS169[a].ic} ${ANS169[a].n} — ${t.n}: ${ok?"it worked":"it failed"}.`);try{toast(`${ANS169[a].ic} ${say}`);}catch(e){}return {ok,say};}
+DEAL72.push(["[data-wb169]",b=>{const [id,a,m]=String(b.dataset.wb169).split("|"),t=v169Fix().tr.find(x=>x.id===id);if(!t||!ANS169[a]||a==="fall"&&!m||why169(t,a))return null;const amt=cost169(t,a),c=chance169(t,a,m);
+	return {ic:ANS169[a].ic,kick:"THE WEB",title:`${ANS169[a].n} — ${t.n}`,lines:[[ANS169[a].n+(m?" · "+short22(m):""),amt]],pay:amt,tiles:[["Chance",Math.round(c*100)+" %"],["Named by",short22(t.by)],["What it does",ANS169[a].say]],ok:"DO IT"};}]);
+/* the screens: the web in a case */
+function stN169(t){return {open:"🔎 open",arrested:"🚔 picked up",paper:"🎩 on paper only",fall:"🙋 "+short22(t.fg||"")+" took the fall",recant:"🤐 taken back",dead:"🗡️ the talker is dead",cold:"❄️ cold"}[t.st]||t.st;}
+function btns169(t){return Object.keys(ANS169).map(a=>{const w=why169(t,a);if(a==="fall")return `<button class="wa169 ${w?"no":""}" data-wf169="${esc(t.id)}" ${w?"disabled":""} title="${esc(w||ANS169[a].say)}">${ANS169[a].ic} ${w?"✖ "+esc(w):esc(ANS169[a].n)+" · "+money(cost169(t,a))}</button>`;
+	return `<button class="wa169 ${w?"no":""}" data-wb169="${esc(t.id+"|"+a)}" ${w?"disabled":""} title="${esc(w||ANS169[a].say)}">${ANS169[a].ic} ${w?"✖ "+esc(w):esc(ANS169[a].n)+" · "+money(cost169(t,a))+(a==="law"?"":" · "+Math.round(chance169(t,a)*100)+" %")}</button>`;}).join("");}
+function web169(c){const V=G.v169;if(!V)return "";const L=V.tr.filter(t=>t.cid===c.id);if(!L.length)return "";const by=[...new Set(L.map(t=>t.by))];
+	return `<h3 class="wbh169">🕸️ The web ${ii(HOW169)}</h3><div class="wb169">${V.link&&V.link.cid===c.id?`<p class="wl169">🔗 The police see the link: Bone 17 answers to La Cattedrale (${esc(short22(V.link.by))} named ${esc(short22(V.link.n))}, ${fmtDate(V.link.d,1)}).</p>`:""}
+		${by.map(b=>{const T=L.filter(t=>t.by===b),r=T[0].brk;return `<div class="wt169"><div class="wh169">🗣️ <b>${esc(b)}</b> <span>${esc(rkN169(r,city169(b)))}</span> talked on ${fmtDate(T[0].d,1)}</div>
+			${T.map(t=>`<div class="wr169 ${open169(t)?"":"shut"}"><div class="wn169"><b>${esc(t.n)}</b> <span>${esc(rkN169(t.rk,t.c))}</span><small>${esc(t.w)} · ${esc(stN169(t))}</small>${t.rk>=9?`<small>On paper: the owner of Virelli Cultural Holdings, a clean businessman.</small>`:""}</div><div class="wa169s">${open169(t)?btns169(t):""}</div></div>`).join("")}</div>`;}).join("")}</div>`;}
+{const _cd=caseDetail17;caseDetail17=function(c){let h=_cd.apply(this,arguments);try{const s=web169(c);if(s){const i=h.indexOf(`<h3>The people`);h=i>=0?h.slice(0,i)+s+h.slice(i):h+s;}}catch(e){console.warn("v169 web",e);}return h;};}
+/* who takes the fall: the picker */
+function fpop169(id,noPush){const t=v169Fix().tr.find(x=>x.id===id);if(!t)return;const B=below169(t).map(x=>({...x,wl:will169(x.n,t),cr:cred169(x.n,t)})).sort((a,b)=>b.wl*b.cr-a.wl*a.cr);const amt=cost169(t,"fall");
+	const body=`<p class="lead">${ii("Anyone below the named man can take the fall for him, by loyalty: willing = 45 % + (loyalty − 50) × 0.8, +20 with the blood oath, ±2 for each favour or slight he remembers. Believed = 85 % − 8 % for every rung between them. If they do not believe him he still goes in for 1 year (obstruction) and the track stays open. His family is paid every month as for any fall guy (Finances › Cases).")} ${esc(t.by)} named ${esc(t.n)} (${esc(rkN169(t.rk,t.c))}). Who takes it for him?</p>
+		<div class="wf169">${B.length?B.map(x=>`<button class="wp169" data-wb169="${esc(t.id+"|fall|"+x.n)}"><b>${esc(x.n)}</b><span>${esc(rkN169(x.rk,x.c))} · ${esc(x.c)}</span><small>willing ${x.wl} % · believed ${x.cr} % · loyalty ${v10LoyOf(x.n)}${(G.made||{})[x.n]?" · 🩸 oath":""}</small></button>`).join(""):"<p>Nobody below him is free.</p>"}</div>`;
+	pop62("wf169",{ic:"🙋",kick:"THE WEB · SOMEONE TAKES THE FALL",title:esc(t.n),right:money(amt),body,foot:btn62("◀ BACK","","bk169")+btn62("CLOSE","","cl169"),w:1100},noPush);}
+/* the person's file: rank, whom he knows, what he said */
+function pf169(n){const r=rk169(n);if(r<0)return "";const V=G.v169||{tr:[]},c=city169(n),K=knows169(n),said=V.tr.filter(t=>t.by===n),named=V.tr.filter(t=>t.n===n);
+	const head=r>=9?`<p><b>Luis Virelli</b> — on paper the owner of Virelli Cultural Holdings, a clean businessman.${V.luis?` His name is in a file since ${fmtDate(V.luis.d,1)} (${esc(short22(V.luis.by))} gave it).`:" No file names him."}</p>`
+		:`<p><b>${esc(rkN169(r,c))}</b> · ${esc(c)} · talks under questioning: ${Math.round(talk169(n)*100)} % ${ii("Base 50 % − 0.8 % for every point of loyalty over 50; ×0.4 with the blood oath; ×0.5 when we paid his family; −2 % for every favour he remembers, +2 % for every slight; ×0.7 from made man up.")}</p>`;
+	return head+(K.length?`<h4>Truly knows</h4>`+T(["Name","Rank","City","How"],K.map(x=>[esc(x.n),esc(rkN169(x.rk,x.c)),esc(x.c),esc(x.w)])):(r<9?"<p>Knows nobody of ours by name.</p>":""))+
+		(said.length?`<h4>Told the police</h4>`+T(["Date","Name","Now"],said.map(t=>[fmtDate(t.d,1),esc(t.n),esc(stN169(t))])):"")+(named.length?`<h4>Named by</h4>`+T(["Date","By","Now"],named.map(t=>[fmtDate(t.d,1),esc(t.by),esc(stN169(t))])):"");}
+function post169(n){const pop=$("#modal .pop.pf49");if(!pop||pop.querySelector(".wo169"))return;const r=rk169(n);if(r<0)return;const st=pop.querySelector(".st49");if(!st)return;
+	const d=document.createElement("div");d.dataset.pn49="wb169";d.dataset.t49="🕸️ THE WEB";d.innerHTML=pf169(n);st.appendChild(d);const V=G.v169||{tr:[]},nm=V.tr.filter(t=>t.n===n&&open169(t)).length;
+	const html=`<div class="wo169">🕸️ <b>${esc(r>=9?"The owner of the holdings, on paper":rkN169(r,city169(n)))}</b> · knows ${knows169(n).length} of ours${nm?` · <span class="bad">named in ${nm} open track${nm>1?"s":""}</span>`:""} <button class="btn ghost" data-wo169="1">THE WEB</button></div>`;
+	const at=pop.querySelector(".bgb49");if(at)at.insertAdjacentHTML("beforebegin",html);else(pop.querySelector(".lines")||pop).insertAdjacentHTML("afterbegin",html);}
+{const _l=lay49;lay49=function(n){const r=_l.apply(this,arguments);try{if(!MAPWIN)post169(n);}catch(e){console.warn("v169",e);}return r;};}
+TUTOR["fin|Cases"]=(TUTOR["fin|Cases"]||"")+" "+HOW169;
+document.addEventListener("click",e=>{if(!G||MAPWIN)return;const t=e.target.closest&&e.target.closest("[data-wf169],[data-wb169],[data-wo169],#bk169,#cl169");if(!t)return;
+	if(t.dataset.wo169){const p=t.closest(".pop");if(p&&p._open49)p._open49("wb169");return;}
+	if(t.dataset.wf169){fpop169(t.dataset.wf169);return;}
+	if(t.dataset.wb169){const [id,a,m]=t.dataset.wb169.split("|");if(answer169(id,a,m)){if(a==="fall"){try{back110();}catch(x){$("#modal").classList.remove("on");}}try{renderAll();}catch(x){}}return;}
+	if(t.id==="bk169"){try{back110();}catch(x){$("#modal").classList.remove("on");}return;}
+	if(t.id==="cl169"){$("#modal").classList.remove("on");return;}});
+/* ===================== end v169 ===================== */
+/* ===================== v170: the police's memory and RICO (Session 100, the fifth of docs/FAME_PLAN.md) =====================
+   At first nobody knows where a drug comes from: a new gang. Every case — open, or closed and kept in the police's memory —
+   every name a man of ours gives (v169), a detective's hunt (v168) and the stamp on our drugs (v167) grow the police's picture
+   in three pieces: who sells it (Bone 17), who stands behind Bone 17 (La Cattedrale), where the money goes (the holdings).
+   The picture never fades. A closed file is kept two years and reopened when new evidence links to it. A RICO case needs the
+   whole picture AND one owner the money can be tied to: holdings spread over founded companies with their own co-founders and
+   Heads of Board cut the money trail — then no case climbs past the grand jury, and Luis stays clean. */
+const V170={mem:730,reo:{ch:.35,gap:90,prog:25,att:15,pic:5},
+	pic:{ev:.25,money:.6,open:2,closed:.5,tf:3,gj:4,lo:3,hi:6,link:40,luis:25,det:10,stamp:{b:2,c:2}},
+	spread:{rico:.6,hold:.4,fnd:.3,br:.3},row:.04,reoRow:.05};
+self.MEM170=V170.mem;
+const PST170=[["❓","A new gang","They see a drug and corners, not who runs them."],["🦴","Bone 17","They know Bone 17 sells it."],["⛪","La Cattedrale","They know Bone 17 answers to La Cattedrale."],["🏛️","The holdings","They follow the money to Virelli's companies."]];
+const HOW170="THE POLICE'S PICTURE: at first the police see a new gang. Evidence in every case (open, or closed and kept two years in their memory), the names our men give in the interview room, a detective's hunt and the stamp on our drugs fill three pieces: who sells it (Bone 17), who stands behind Bone 17 (La Cattedrale: a made man named, the Church stamp, files at the task-force step), and where the money goes (the holdings: money files, files at the grand jury, Luis named). The picture never fades; each stage known makes every file climb a little faster. A closed file is reopened when new evidence in its district links to it. RICO needs the whole picture AND one owner the money can be tied to: spread the holdings (Operations › Business › Paper Trail) and no file climbs past the grand jury — Luis stays a clean businessman.";
+const HOWP170="THE PAPER TRAIL: a RICO case needs one owner the money can be tied to. Spread counts 40 % for the holdings founded and signed (of five), 30 % for the different co-founders on paper across them, 30 % for the branches in use that have a Head of Board and an Operational Manager. From 60 % the trail splits at the holdings: no file climbs past the grand jury, whatever the police know. Spread also slows the money piece of the police's picture.";
+function v170Fix(){if(!G.v170)G.v170={k:[0,0,0],st:0,last:-1,reo:[],log:[],f:{}};const V=G.v170;if(!Array.isArray(V.k)||V.k.length!==3)V.k=[0,0,0];["reo","log"].forEach(k=>{if(!Array.isArray(V[k]))V[k]=[];});if(!V.f||typeof V.f!=="object")V.f={};return V;}
+function log170(t){const V=v170Fix();V.log.push({d:Math.floor(G.t),t});if(V.log.length>30)V.log.splice(0,V.log.length-30);}
+/* the paper trail: how far the holdings are spread (0–1) */
+function spread170(){const S=V170.spread,day=Math.floor(G.t),K=spread170.k;if(K&&K.day===day&&K.g===G&&K.n===(G.own||[]).length)return K.v;let v=0,parts={hold:0,fnd:0,br:0,signed:0,names:0,brIn:0,brOk:0};
+	try{const H=(G.v35&&G.v35.hd)||{},sg=H35.filter(h=>H[h.id]&&H[h.id].sign),names=new Set();sg.forEach(h=>(H[h.id].f||[]).forEach(n=>{if(n&&n!=="Luis Virelli")names.add(n);}));
+		parts.signed=sg.length;parts.names=names.size;parts.hold=sg.length/H35.length;parts.fnd=sg.length?Math.min(1,names.size/(2*sg.length)):0;
+		const B=(G.v35&&G.v35.br)||{},inH=s=>H35.some(h=>h.specs.includes(s)),specs=[...new Set(legal22().map(c=>c.spec).filter(inH))];parts.brIn=specs.length;parts.brOk=specs.filter(s=>B[s]&&B[s].head&&B[s].mgr).length;parts.br=specs.length?parts.brOk/specs.length:0;
+		v=S.hold*parts.hold+S.fnd*parts.fnd+S.br*parts.br;}catch(e){}
+	spread170.k={day,g:G,n:(G.own||[]).length,v,parts};return v;}
+function stg170(){const k=(G.v170||{k:[0,0,0]}).k;return k[0]<100?0:k[1]<100?1:k[2]<100?2:3;}
+function rico170(){return stg170()>=3&&spread170()<V170.spread.rico;}
+function add170(i,amt,why){if(!(amt>0))return;const V=v170Fix(),b=V.k[i];V.k[i]=Math.min(100,b+amt);if(why&&V.k[i]-b>=1)log170(`${["🦴","⛪","🏛️"][i]} +${Math.round(V.k[i]-b)} ${why}`);}
+/* a stage reached: an alert and a post (only once each) */
+function rise170(day){const V=v170Fix(),s=stg170();if(s<=V.st)return;for(let i=V.st+1;i<=s;i++){const P=PST170[i];log170(`${P[0]} The police's picture: ${P[1]}.`);
+		alert({ic:P[0],imp:1,cat:"law",title:`The police know: ${P[1]}`,lines:[P[2],i>=3?(spread170()<V170.spread.rico?"With the money tied to one owner, a file can now climb to RICO. Spread the holdings (Operations › Business › Paper Trail).":"The holdings are spread: the money trail splits there, and no file climbs to RICO."):"Every file climbs a little faster now (Finances › Cases › Police Picture)."]});
+		try{post166({src:"v170",pf:i>=2?"wire":"block",sz:i>=2?"state":"city",c:"Los Angeles",h:i===1?"POLICE: BONE 17 BEHIND THE NEW DRUGS":i===2?"INVESTIGATORS LINK STREET GANG TO OLDER ORGANISATION":"FEDERAL AGENTS EXAMINE COMPANY RECORDS",t:i===1?"Detectives say the corners belong to one street gang.":i===2?"Sources describe a structure above the street gang, with its own ranks.":"Prosecutors are said to be reading the filings of several Los Angeles companies."});}catch(e){}}
+	V.st=s;}
+/* every piece of evidence: the picture, and an old file may be reopened */
+function reo170(c,txt,day){const V=v170Fix(),R=V170.reo;if(!c)return null;const C=C17();
+	const old=C.cases.filter(x=>x!==c&&x.closed&&x.dist===c.dist&&day-x.closed<=V170.mem&&!(x.reoD!=null&&day-x.reoD<R.gap));if(!old.length)return null;
+	const o=old.sort((a,b)=>(b.closed||0)-(a.closed||0))[0];if(frac(G.seed,"reo170",o.id,c.id,c.ev.length,day)>=R.ch)return null;
+	o.closed=0;o.reo=(o.reo||0)+1;o.reoD=day;o.why="";o.prog=Math.max(o.prog||0,R.prog);o.att=clamp((o.att||0)+R.att,0,100);o.ev.push({id:"e"+(++C.seq),txt:"Linked to new evidence: "+txt,w:6,known:1,d:day,st:"open"});
+	try{clog17(o,`Reopened: new evidence in ${dn16(o.dist)} links to this old file.`);}catch(e){}V.reo.push({d:day,cid:o.id,by:c.id});if(V.reo.length>30)V.reo.shift();add170(0,R.pic,"an old file reopened");
+	log170(`🗄️ ${o.title} reopened.`);alert({ic:"🗄️",imp:1,cat:"law",title:`An old file is reopened: ${o.title}`,lines:[`The police remember. New evidence in ${dn16(o.dist)} links to a file they had closed.`,"Finances › Cases (Show: Open)."]});
+	try{post166({src:"v170",pf:"block",sz:"city",c:(unit28(o.dist)||{}).city||"Los Angeles",h:"COLD CASE REOPENED",t:`Detectives return to an old file in ${dn16(o.dist)} after new evidence.`});}catch(e){}return o;}
+{const _a=case17Add;case17Add=function(kind,txt,w,dist,opt){const c=_a.apply(this,arguments);try{if(c&&G){const day=Math.floor(G.t),P=V170.pic;
+	if(kind==="money")add170(2,(w||0)*P.money*(1-spread170()),"a money file");else add170(0,(w||0)*P.ev,"");reo170(c,txt,day);}}catch(e){console.warn("v170 case",e);}return c;};}
+/* the 1st: what every file, name, hunt and stamp told them this month */
+function tick170(day){const V=v170Fix(),P=V170.pic,sp=1-spread170(),C=C17(),last=V.last<0?day-31:V.last;
+	C.cases.forEach(c=>{if(!c.closed){add170(0,P.open*(c.stage+1),"");if(c.stage>=2)add170(1,P.tf*(c.stage-1),"");if(c.stage>=3)add170(2,P.gj*(c.stage-2)*sp,"");}else if(day-c.closed<=V170.mem)add170(0,P.closed,"");});
+	const W=G.v169;if(W){W.tr.filter(t=>t.d>last&&t.d<=day).forEach(t=>{if(t.rk>=9)return;if(t.rk>=5)add170(1,P.hi*(t.rk-4),"a name of La Cattedrale");else add170(0,P.lo,"a name of Bone 17");});
+		if(W.link&&!V.f.link){V.f.link=1;V.f.linkD=day;add170(1,P.link,"the link from Bone 17 to La Cattedrale");}if(W.luis&&!V.f.luis){V.f.luis=1;V.f.luisD=day;add170(2,P.luis*sp,"Luis named in the interview room");}}
+	const H=G.v168;if(H)H.h.filter(h=>h.k==="det"&&h.st==="won"&&h.end>last&&h.end<=day).forEach(h=>{add170(0,P.det,"a detective's hunt paid off");add170(1,P.det/2,"");});
+	try{DR167.forEach(d=>{const r=best167(d);if(!r)return;drugStamps167(d).forEach(s=>{const k=kind167(s);if(k==="bone17")add170(0,P.stamp.b*r,"the Bone 17 stamp");else if(k==="catt")add170(1,P.stamp.c*r,"the Church stamp");});});}catch(e){}
+	V.last=day;rise170(day);}
+{const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);try{if(dateOf(day).d===1&&day>0)tick170(day);}catch(e){console.warn("v170 tick",e);}return r;};}
+/* the cap: RICO needs the whole picture and one owner; every stage known makes a file climb faster */
+{const _cc=caseCap20;caseCap20=function(){const c=_cc.apply(this,arguments);return c>=4&&!rico170()?3:c;};}
+function capWhy170(){return stg170()<3?"the police do not see the holdings yet":"the holdings are spread — the money trail splits there";}
+{const _cr=caseRows;caseRows=function(c){const r=_cr.apply(this,arguments);try{if(!c.closed){const s=stg170();if(s)r[`What the police already know: ${PST170[s][1]}`]=V170.row*s;if(c.reo)r["An old file, reopened"]=V170.reoRow;
+	if(c.stage===3&&!rico170()){const k=Object.keys(r).find(x=>/^Capped at /.test(x));if(k)delete r[k];r[`No RICO: ${capWhy170()}`]=0;}}}catch(e){}return r;};}
+/* the screens: Finances › Cases › Police Picture */
+function bar170(v){return `<span class="pb170"><i style="width:${Math.max(0,Math.min(100,v))}%"></i></span> <b>${Math.round(v)}</b>`;}
+function picBox170(){const V=v170Fix(),s=stg170(),sp=spread170(),C=C17();const R=V.reo.slice().reverse().map(x=>caseOf(x.cid)).filter(Boolean);
+	const mem=C.cases.filter(c=>c.closed&&Math.floor(G.t)-c.closed<=V170.mem);
+	let h=head10("fin","Finances","Police Picture: what the police know about who stands behind the drugs, the files they keep, and whether a RICO case can be built.");
+	h+=sum10([card10(PST170[s][0],"They know",PST170[s][1],s>=2?"bad":s?"":"ok"),card10("🗄️","Closed files kept",mem.length,""),card10("🔁","Reopened",V.reo.length,V.reo.length?"bad":"ok"),card10("📜","Paper trail",Math.round(sp*100)+" %",sp>=V170.spread.rico?"ok":"bad"),card10("🏛️","RICO",rico170()?"possible":"blocked",rico170()?"bad":"ok")]);
+	h+=`<div class="card ps170"><h4>The picture ${ii(HOW170)}</h4><div class="pl170">${PST170.map((P,i)=>`<div class="${i<s?"past":i===s?"now":""}"><span>${P[0]}</span><b>${esc(P[1])}</b><em>${esc(P[2])}</em>${i?`<div>${bar170(V.k[i-1])}</div>`:""}</div>`).join("<i>→</i>")}</div>
+		<p class="pr170">${rico170()?"🏛️ <b>RICO is possible:</b> the police see the holdings and the money ties to one owner. A file at the grand jury can climb to RICO.":stg170()>=3?"📜 <b>No RICO:</b> the police see the holdings, but they are spread — the money trail splits there. Luis stays a clean businessman.":"📜 <b>No RICO yet:</b> the police do not see the holdings. Files stop at the grand jury."}</p></div>`;
+	h+=`<div class="grid"><div class="card"><h4>What filled it lately</h4>${V.log.length?`<ul class="pg170">${V.log.slice(-10).reverse().map(x=>`<li><b>${fmtDate(x.d,1)}</b> ${esc(x.t)}</li>`).join("")}</ul>`:"<p>Nothing yet.</p>"}</div>
+		<div class="card"><h4>Files they remember ${ii("A closed file is kept "+Math.round(V170.mem/365)+" years. New evidence in its district may reopen it: 35 % for each new piece, at most once in 90 days.")}</h4>${mem.length||R.length?T(["File","Where","Closed","Reopened"],[...new Set([...R,...mem])].slice(0,12).map(c=>[`${CK[c.kind][0]} <button class="lk168" data-co170="${esc(c.id)}">${esc(c.title)}</button>`,esc(dn16(c.dist)),c.closed?fmtDate(c.closed,1):"open again",c.reo?"🔁 ×"+c.reo:"—"])):"<p>No closed file yet.</p>"}</div></div>`;
+	return h;}
+/* Operations › Business › Paper Trail */
+function paper170(){spread170();const sp=spread170(),P=spread170.k.parts,H=(G.v35&&G.v35.hd)||{},B=(G.v35&&G.v35.br)||{},S=V170.spread;
+	let h=head10("ops","Operations","Paper Trail: how far the holdings are spread — the more names and companies on paper, the less the money ties to Luis.");
+	h+=sum10([card10("📜","Spread",Math.round(sp*100)+" %",sp>=S.rico?"ok":"bad"),card10("🏢","Holdings founded",P.signed+" / "+H35.length,""),card10("✍️","Co-founders on paper",P.names,""),card10("👔","Branches with a head and a manager",P.brOk+" / "+P.brIn,""),card10("🏛️","RICO",rico170()?"possible":"blocked",rico170()?"bad":"ok")]);
+	h+=`<div class="card ps170"><h4>The money trail ${ii(HOWP170)}</h4><p><span class="pb170 w170"><i style="width:${Math.round(sp*100)}%"></i><u style="left:${S.rico*100}%"></u></span> <b>${Math.round(sp*100)} %</b> · from ${S.rico*100} % no file climbs to RICO</p>
+		<p>Holdings founded ${Math.round(P.hold*100)} % × 40 · different co-founders ${Math.round(P.fnd*100)} % × 30 · branches with a head and a manager ${Math.round(P.br*100)} % × 30</p>
+		<p class="pr170">${sp>=S.rico?"📜 The trail splits at the holdings: Luis is, on paper, a businessman with a share in five companies.":"📜 The money still ties to one owner: found the holdings with different co-founders, and give every branch a Head of Board and a manager."}</p></div>`;
+	h+=T(["Holding","Founded","Co-founders on paper","Branches in use","With head and manager"],H35.map(x=>{const d=H[x.id]||{},sp2=[...new Set(legal22().map(c=>c.spec).filter(s=>x.specs.includes(s)))];
+		return [`${x.ic} ${esc(x.n)}`,d.sign?"✔ signed":"✖ not yet",esc((d.f||[]).filter(Boolean).join(", ")||"—"),String(sp2.length),String(sp2.filter(s=>B[s]&&B[s].head&&B[s].mgr).length)];}));
+	return h;}
+addSec26("fin","Cases","Police Picture");addSec26("ops","Business","Paper Trail");
+extPage26("fin","Police Picture",picBox170);Object.assign(ICON26,{"Police Picture":"🧠","Paper Trail":"📜"});extPage26("ops","Paper Trail",paper170);
+TUTOR["fin|Police Picture"]=HOW170;TUTOR["ops|Paper Trail"]=HOWP170;TUTOR["fin|Cases"]=(TUTOR["fin|Cases"]||"")+" "+HOW170;
+{const _o=popOk166;popOk166=function(p){return _o(p)||(p.src==="v170"&&(p.pf==="wire"||p.h==="COLD CASE REOPENED"));};}
+document.addEventListener("click",e=>{if(!G||MAPWIN)return;const t=e.target.closest&&e.target.closest("[data-co170]");if(!t)return;G.ui.c17=t.dataset.co170;const c=caseOf(G.ui.c17);if(c){const F=G.ui.cf17||(G.ui.cf17={show:"open",kind:"all"});F.show=c.closed?"closed":"open";}manage("fin","Cases");});
+/* ===================== end v170 ===================== */
 
 
 
@@ -45391,6 +46141,109 @@ p.ey139.pt141{margin:6px 0 10px}
 .mm165 h4{margin:0 0 4px}.mm165 .ok{color:#a9c97e}.mm165 .bad{color:#e88a78}
 .rt165{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0}
 /* end v165 css */
+/* v166: the Feed */
+#paper.p166w{width:min(640px,92vw);padding:0;background:transparent;border:0;box-shadow:none;transform:translateX(-50%) scale(.96)}
+#paper.p166w.on{transform:translateX(-50%) scale(1)}
+.po166{background:#15100b;border:1px solid #4a3a28;border-top:4px solid var(--pc);border-radius:10px;padding:12px 14px;color:#eadbc0;font-size:15px;line-height:1.5;text-align:left}
+.po166 .ph166{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.lg166{width:30px;height:30px;flex:none;display:inline-block;vertical-align:middle}
+.wh166 .lg166,.fl166 .lg166{width:20px;height:20px}
+.pw166{display:flex;flex-direction:column;line-height:1.25;flex:1;min-width:0}
+.pw166 b{color:#f3e4c4;font-size:16px}.pw166 span{color:#bfa983;font-size:13px}
+.sz166{font-size:20px}
+.hl166{font-family:Georgia,"Times New Roman",serif;font-size:21px;font-weight:700;color:#f6ead0;line-height:1.25;margin:2px 0 6px}
+.tx166{color:#e6d6b6}
+.it166{margin:6px 0 2px 20px;padding:0;color:#e6d6b6}
+.pc166{margin:8px 0;height:120px;border-radius:8px;background:linear-gradient(135deg,hsl(var(--h) 35% 30%),hsl(calc(var(--h) + 40) 30% 14%));display:flex;align-items:center;justify-content:center;font-size:44px;position:relative}
+.pc166.vd166 i{position:absolute;right:14px;bottom:10px;font-style:normal;font-size:26px;color:#fff;opacity:.9}
+.st166{display:flex;gap:18px;align-items:center;color:#bfa983;font-size:14px;margin-top:6px}.st166 .btn{margin-left:auto}
+.cm166{border-top:1px solid #3a2e20;margin-top:8px;padding-top:8px;display:flex;flex-direction:column;gap:7px}
+.c166{display:flex;gap:8px;font-size:14px;align-items:flex-start;color:#e0cfae}.c166 b{color:#ecd29d}.c166 .cl{color:#b39a72;font-size:13px;margin-left:6px}
+.c166.cl166{background:rgba(201,162,74,.10);border-radius:6px;padding:4px 6px}
+.av166{width:26px;height:26px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;background:hsl(var(--h) 40% 35%)}
+.po166.pf-hush{background:#17121f}
+.pft166{display:flex;align-items:center;gap:10px;justify-content:space-between;color:#e9d3a1;background:#15100b;border:1px solid #4a3a28;border-top:0;border-radius:0 0 10px 10px;padding:8px 12px;margin-top:-6px}
+.fl166{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.fn166{display:flex;gap:22px;margin:6px 2px;font-size:16px;color:#e6d6b6}.fn166 b{color:#f0c96a}
+.fd166{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:8px}
+.lk166{background:none;border:0;color:#ecd9b0;text-align:left;cursor:pointer;font:inherit;padding:0}.lk166.on{color:#f0c96a;text-decoration:underline}
+.wh166{white-space:nowrap;display:inline-flex;gap:6px;align-items:center}
+@media (prefers-reduced-motion:reduce){#paper.p166w{transition:none!important;animation:none!important}}
+/* end v166 css */
+/* v167: the drug's fame */
+.dc167{margin:8px 0 12px;padding:10px 12px}
+.dh167{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:20px;margin-bottom:6px}
+.rb167{font-size:15px;padding:3px 10px;border-radius:12px;border:1px solid #5a3f32;color:#e6d6b6}
+.rb167.r2{border-color:#c9a24a;color:#f0c96a}.rb167.r3{border-color:#e2a24a;color:#ffcf7a}.rb167.r4{border-color:#e07050;color:#ffb08a;background:rgba(224,112,80,.12)}
+.wb167{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.ld167{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 8px}
+.ld167>span{display:flex;flex-direction:column;gap:2px;padding:6px 10px;border:1px solid #4a3a28;border-radius:8px;color:#a8977a;font-size:15px}
+.ld167>span.on{border-color:#c9a24a;color:#efe2c8;background:rgba(201,162,74,.10)}.ld167 b{font-size:15px}.ld167 i{font-style:normal;font-size:14px;color:#d6c4a2}
+.dg167{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;align-items:start}
+.fp167{border:1px solid #4a3a28;border-radius:8px;padding:8px 10px;font-size:15px}.fp167 .kv{display:grid;grid-template-columns:110px 1fr;gap:8px;padding:3px 0;border-bottom:1px dashed #3a2e20}
+.lk167{display:inline-block;margin:2px 6px 2px 0;padding:2px 8px;border:1px solid #6a4f36;border-radius:10px}.lk167 i{font-style:normal;color:#d6c4a2;font-size:13px}
+.st167{color:#e9d3a1}
+.stp167{display:flex;flex-wrap:wrap;gap:6px}
+.sk167{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:8px;margin:8px 0}
+.stc167{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#1d1412;border:1px solid #5a3f32;border-radius:8px;padding:8px 10px;color:#efe2c8;cursor:pointer;font:inherit}
+.stc167>b{font-size:28px;line-height:1}.stc167 span{display:flex;flex-direction:column;gap:3px}.stc167 small{font-size:14px;color:#d6c4a2;line-height:1.35}
+.stc167.on{border-color:#c9a24a;background:rgba(201,162,74,.14)}
+.fm167 b{color:#f0c96a}
+.cr167{display:inline-block;margin-top:3px;font-size:13px;color:#e8c872}
+/* end v167 css */
+/* v168: the hunters */
+.hb168{display:inline-block;width:120px;height:8px;border:1px solid #6a4f36;border-radius:5px;vertical-align:middle;overflow:hidden;background:#1d1412}
+.hb168 i{display:block;height:100%;background:linear-gradient(90deg,#c9a24a,#b23a2e)}
+.hf168{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+.hf168 .kv{display:grid;grid-template-columns:120px 1fr;gap:8px;padding:4px 0;border-bottom:1px dashed #3a2e20;font-size:15px}
+.hl168{margin:0;padding-left:18px;font-size:15px;line-height:1.5}
+.ha168{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:8px;margin:8px 0}
+.an168{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#1d1412;border:1px solid #3f7a44;border-radius:8px;padding:8px 10px;color:#efe2c8;cursor:pointer;font:inherit}
+.an168>b{font-size:26px;line-height:1}.an168 span{display:flex;flex-direction:column;gap:3px}.an168 small{font-size:14px;color:#d6c4a2;line-height:1.35}
+.an168.no{border-color:#7a3a32;opacity:.75;cursor:default}
+.lk168{background:none;border:0;padding:0;color:#f0c96a;font:inherit;cursor:pointer;text-decoration:underline dotted}
+.hu168{margin:4px 0 8px;font-size:15px}
+.hc168{margin:8px 0 12px;padding:10px 12px}
+/* end v168 css */
+/* v169: the web to Luis */
+.wb169{margin:12px 0 14px;padding:10px 12px;border:1px solid #5a4630;border-radius:8px;background:#150f0d}
+.wl169{margin:0 0 8px;color:#f0c96a}
+.wt169{margin:8px 0;padding:6px 0 0;border-top:1px dashed #3d3026}
+.wh169{font-size:16px;color:#efe2c8;margin-bottom:4px}
+.wh169 span{color:#d6c4a2;margin:0 6px}
+.wr169{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:6px 0 6px 26px;border-left:2px solid #7a3a32;margin-left:8px}
+.wr169.shut{border-left-color:#3f7a44;opacity:.8}
+.wn169{display:flex;flex-direction:column;gap:2px;min-width:260px}
+.wn169 span{color:#f0c96a}
+.wn169 small{font-size:14px;color:#d6c4a2}
+.wa169s{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.wa169{background:#1d1412;border:1px solid #3f7a44;border-radius:6px;padding:5px 9px;color:#efe2c8;cursor:pointer;font:inherit;font-size:14px}
+.wa169.no{border-color:#7a3a32;opacity:.75;cursor:default}
+.wf169{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px;margin-top:8px}
+.wp169{display:flex;flex-direction:column;gap:3px;text-align:left;background:#1d1412;border:1px solid #3f7a44;border-radius:8px;padding:8px 10px;color:#efe2c8;cursor:pointer;font:inherit}
+.wp169 span{color:#f0c96a}
+.wp169 small{font-size:14px;color:#d6c4a2}
+.wo169{margin:6px 0;font-size:15px;color:#efe2c8}
+.wo169 .btn{margin-left:6px;padding:2px 8px}
+/* end v169 css */
+/* v170: the police's memory and RICO */
+.ps170{margin:8px 0 12px;padding:10px 12px}
+.pl170{display:flex;align-items:stretch;gap:8px;margin:6px 0 10px}
+.pl170>div{flex:1;display:flex;flex-direction:column;gap:3px;padding:8px 10px;border:1px solid #3d3026;border-radius:8px;background:#150f0d;opacity:.7}
+.pl170>div.past{border-color:#7a3a32;opacity:1}
+.pl170>div.now{border-color:#f0c96a;opacity:1}
+.pl170>div>span{font-size:24px;line-height:1}
+.pl170>div>em{font-style:normal;font-size:14px;color:#d6c4a2}
+.pl170>i{align-self:center;font-style:normal;color:#d6c4a2}
+.pb170{display:inline-block;vertical-align:middle;width:140px;height:9px;border-radius:5px;background:#2a1f1a;position:relative;overflow:hidden}
+.pb170>i{position:absolute;left:0;top:0;bottom:0;background:#b0453a}
+.pb170.w170{width:360px;overflow:visible}
+.pb170.w170>i{background:#3f7a44;border-radius:5px}
+.pb170.w170>u{position:absolute;top:-3px;bottom:-3px;width:2px;background:#f0c96a}
+.pr170{margin:6px 0 0;color:#efe2c8}
+.pg170{margin:0;padding-left:18px}
+.pg170 li{margin:2px 0}
+/* end v170 css */
 
 
 

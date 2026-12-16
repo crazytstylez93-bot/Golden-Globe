@@ -52,9 +52,9 @@ r=await p.evaluate(async()=>{qStart("Marco Virelli");const Q=Array.isArray(G.q19
 	const P=$("#modal > .pop"),t=P.textContent;const o={st:P.classList.contains("story69"),blank:/\s,[\s.]|\ba \,|\s\.\s/.test(t)};$("#modal").classList.remove("on");$("#modal").innerHTML="";return o;});
 T(r.st&&!r.blank,"a quest's choice opens as a poster with every word filled");
 /* 7. the front page */
-r=await p.evaluate(async()=>{paper("Shots on Florence Avenue","Police say the night was quiet until it wasn't.");checkPapers();await new Promise(r=>setTimeout(r,800));const P=$("#paper"),cl=P.querySelector(".cl"),bg=getComputedStyle(P).backgroundImage;
-	return {cream:/246, 239, 218|f6efda/i.test(bg),fs:cl?parseFloat(getComputedStyle(cl).fontSize):0,w:P.getBoundingClientRect().width};});
-T(r.cream,"the front page is newsprint");T(r.fs>=14&&r.w>1000,"its columns read at "+r.fs+" px on a "+Math.round(r.w)+" px page");
+r=await p.evaluate(async()=>{paper("Shots on Florence Avenue","Police say the night was quiet until it wasn't.");checkPapers();await new Promise(r=>setTimeout(r,800));const P=$("#paper"),c=P.querySelector(".po166 .tx166")||P.querySelector(".po166 .hl166");
+	return {post:P.classList.contains("p166w")&&!!P.querySelector(".po166"),fs:c?parseFloat(getComputedStyle(c).fontSize):0,w:P.getBoundingClientRect().width};});
+T(r.post,"the news pops up as a post (v166: the Feed replaced the newsprint)");T(r.fs>=14&&r.w>=600,"its text reads at "+r.fs+" px on a "+Math.round(r.w)+" px card");
 await p.evaluate(()=>{const P=$("#paper");if(P)P.classList.remove("on");});
 /* 8. old save, map window */
 await p.evaluate(()=>{localStorage.setItem(SAVE_KEY,JSON.stringify(G));});await p.reload();await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(900);
