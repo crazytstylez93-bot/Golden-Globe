@@ -32571,7 +32571,7 @@ const ORI109=[[/Mexico|Colombia|Brazil|Venezuela|Peru|Argentina|Chile|Ecuador|Gu
 	[/Italy|Palermo|Naples|Napoli|Rome|Milan|Calabria|Sicily|Florence|Bari|Catania/,"ital"],[/Ukraine|Russia|Poland|Serbia|Bulgaria|Romania|Belarus|Czech|Croatia|Albania|Odesa|Kyiv|Moscow|Warsaw|Belgrade|Sofia|Bucharest|Armenia|Georgia|Yerevan|Tbilisi/,"slav"],
 	[/Japan|China|Hong Kong|Taiwan|Korea|Vietnam|Philippines|Thailand|Indonesia|Malaysia|Singapore|Cambodia|Tokyo|Osaka|Shanghai|Manila|Bangkok|Seoul|Jakarta|Saigon|Macau/,"asian"],
 	[/Nigeria|Ghana|Kenya|Senegal|South Africa|Jamaica|Haiti|Ethiopia|Congo|Lagos|Accra|Nairobi|Dakar|Johannesburg|Kingston|Port-au-Prince/,"black"]];
-function ori109(n){try{const p=sp46().find(x=>x.n===n)||allPros41().find(x=>x.n===n)||lawyers42().find(x=>x.n===n);if(!p||!p.from)return "";for(const [re,e] of ORI109)if(re.test(p.from))return e;return "white";}catch(e){return "";}}
+function ori109(n){try{/* v172 (in place): the same three lists asked in the same order; while kinAdd121 runs a list is looked up in an index of itself (self.OX172) */const X=self.OX172,f=(L,k)=>{if(!X||!Array.isArray(L))return L.find(x=>x.n===n);let e=X[k];if(!e||e.L!==L||e.n!==L.length){if(L.some(x=>!x))return L.find(x=>x.n===n);e=X[k]={L,n:L.length,m:new Map()};L.forEach(x=>{if(!e.m.has(x.n))e.m.set(x.n,x);});}return e.m.get(n);};const p=f(sp46(),"a")||f(allPros41(),"b")||f(lawyers42(),"c");if(!p||!p.from)return "";for(const [re,e] of ORI109)if(re.test(p.from))return e;return "white";}catch(e){return "";}}
 {const _e=eth75;eth75=function(n){const r=_e.apply(this,arguments);try{const o=ori109(n);if(o&&o!=="white")return o;}catch(e){}return r;};}
 (function boot109b(){const go=()=>{if(typeof G==="undefined"||!G||!$("#v-crew"))return setTimeout(go,300);obs109();};go();})();
 /* ===== end v109 ===== */
@@ -38750,17 +38750,17 @@ function workers140(id){const s=new Set();try{(G.staff[id]||[]).forEach(n=>s.add
 /* where a person stands with us → {kind, dist, city, prov, own (a building), spec (a branch), hid (a holding)} */
 function seat140(n){const o={kind:"",dist:"",city:"",prov:"",own:"",spec:"",hid:""};if(!n||n==="Luis Virelli"||!G)return o;
 	const S=G.sc24||{},R=G.b17r22||{},X=G.v43c||{},V7=G.v37||{},B=G.v35||{},R0=(G.recruits||{})[n]||{},bo=id=>{try{return gBld87(id);}catch(e){return null;}};
-	const c=(S.crews||[]).find(c=>c.hustler===n||(c.dealers||[]).includes(n)||c.lookout===n);let st="",role="",gd="",drv="";
-	try{for(const id in (G.staff||{}))if((G.staff[id]||[]).includes(n)){st=id;role=(G.staffRole||{})[id+"|"+n]||"";break;}}catch(e){}
-	try{const g=(G.v87||{}).gd||{};for(const b in g)if((g[b].w||[]).includes(n)){gd=b;break;}}catch(e){}
+	const IX=self.IX172,c=IX&&IX.cw?IX.cw.get(n):(S.crews||[]).find(c=>c.hustler===n||(c.dealers||[]).includes(n)||c.lookout===n);let st="",role="",gd="",drv="";
+	try{const X=self.IX172&&self.IX172.st;/* v172 (in place): an index of the same search while turnWho142 runs (the game stands still in it) */if(X){const id=X.get(n);if(id!==undefined){st=id;role=(G.staffRole||{})[id+"|"+n]||"";}}else for(const id in (G.staff||{}))if((G.staff[id]||[]).includes(n)){st=id;role=(G.staffRole||{})[id+"|"+n]||"";break;}}catch(e){}
+	try{const X=self.IX172&&self.IX172.gd;if(X){const b=X.get(n);if(b!==undefined)gd=b;}else{const g=(G.v87||{}).gd||{};for(const b in g)if((g[b].w||[]).includes(n)){gd=b;break;}}}catch(e){}
 	try{drv=Object.keys(V7.drv||{}).find(k=>V7.drv[k]&&V7.drv[k].n===n)||"";}catch(e){}
 	const ltD=Object.keys(S.lt||{}).find(d=>S.lt[d]===n)||"",ltB=Object.keys(V7.lt||{}).find(b=>V7.lt[b]===n)||"",sc=(S.cmd||{})[n];
 	const cmC=Object.keys(X.cmd||{}).find(k=>X.cmd[k]===n)||Object.keys(V7.cmd||{}).find(k=>V7.cmd[k]===n)||(sc?cityD140(sc[0])||"Los Angeles":"")||((R.set||[]).includes(n)?"Los Angeles":"");
 	const crC=R.crown===n?"Los Angeles":Object.keys(X.crown||{}).find(k=>X.crown[k]===n)||"",cp=(X.capo||[]).find(s=>s&&s.n===n);
-	const hid=Object.keys(B.hd||{}).find(h=>B.hd[h]&&(B.hd[h].f||[]).includes(n))||"",brH=Object.keys(B.br||{}).find(k=>B.br[k]&&B.br[k].head===n)||"",brM=Object.keys(B.br||{}).find(k=>B.br[k]&&B.br[k].mgr===n)||"";
+	const hid=(IX&&IX.hd?IX.hd.get(n):Object.keys(B.hd||{}).find(h=>B.hd[h]&&(B.hd[h].f||[]).includes(n)))||"",brH=(IX&&IX.bh?IX.bh.get(n):Object.keys(B.br||{}).find(k=>B.br[k]&&B.br[k].head===n))||"",brM=(IX&&IX.bm?IX.bm.get(n):Object.keys(B.br||{}).find(k=>B.br[k]&&B.br[k].mgr===n))||"";
 	o.own=c?c.trap:st||gd||drv||ltB||"";const ob=o.own?bo(o.own):null;o.dist=ltD||(c?c.dist:"")||(ob?ob.dist:"")||(sc&&sc[0])||R0.home||"";
 	o.city=crC||cmC||cityD140(o.dist)||"Los Angeles";o.prov=(cp&&cp.c)||((city90(o.city)||{}).prov)||"California";o.spec=brH||brM||(ob?ob.spec||(ob.home?"piz":""):"");o.hid=hid||((hold140(o.spec)||{}).id||"");
-	const inCrew=G.crew.includes(n),made=!!(G.made||{})[n];let post="",tag="";try{post=postOf134(n)||"";}catch(e){}
+	const inCrew=self.IX172&&self.IX172.cr?self.IX172.cr.has(n):G.crew.includes(n),made=!!(G.made||{})[n];let post="",tag="";try{post=postOf134(n)||"";}catch(e){}
 	if(Object.values(G.hc||{}).includes(n))o.kind="hc";else if(cp&&made)o.kind="capo";else if(crC)o.kind="crown";else if(cmC)o.kind="cmd";else if(made)o.kind="made";else if(ltD||ltB)o.kind="lt";
 	else if(hid)o.kind="found";else if(brH)o.kind="head";else if(brM)o.kind="mgr";else if(c&&c.hustler===n)o.kind="hustler";else if(post&&KEN140[post])o.kind=post;
 	else if(c)o.kind="dealer";else if(drv)o.kind="driver";else if(gd)o.kind="guard";else if(st)o.kind=ROLE140[role]||"bagger";
@@ -38998,8 +38998,8 @@ function trait142(p){if(!p)return "lazy";let paid=false;try{paid=onCasePayroll(p
 	let r=frac(G.seed,"tr142",p.name),k="lazy";for(const [id,w] of V142.trait){if(r<w){k=id;break;}r-=w;}return paid&&k==="clean"?"greedy":k;}
 function knowT142(p,c){try{return !!(p&&(p.known.home||onCasePayroll(p)||inside42(c)>0));}catch(e){return false;}}
 function srcs142(c){try{return !!(onCasePayroll(per(c.lead))||inside42(c)>0||headsUp42({dist:c.dist}));}catch(e){return false;}}
-function turnWho142(c){let best="",bv=0;try{G.crew.forEach(n=>{if(n==="Luis Virelli"||(G.fam22&&G.fam22.p&&G.fam22.p[n])||c.ppl.some(id=>(per(id)||{}).crew===n))return;const st=crewStatus(n);if(st==="dead"||st==="in custody")return;
-		const S=seat140(n);if((S.dist||"")!==c.dist&&!(c.team||[]).includes(n))return;const v=tellCop140(n);if(v>bv){bv=v;best=n;}});}catch(e){}return best;}
+function turnWho142(c){let best="",bv=0;const ix0=self.IX172;try{/* v172 (in place): who of ours stands in the file, asked once (the same answer as a search of the file for each name); the posts of our people are looked up in an index while it runs */let inC=null;self.IX172=typeof ix172==="function"?ix172():null;G.crew.forEach(n=>{if(n==="Luis Virelli"||(G.fam22&&G.fam22.p&&G.fam22.p[n]))return;if(!inC){inC=new Set();c.ppl.forEach(id=>{const q=per(id);if(q&&q.crew!=null)inC.add(q.crew);});}if(inC.has(n))return;const st=crewStatus(n);if(st==="dead"||st==="in custody")return;
+		const S=seat140(n);if((S.dist||"")!==c.dist&&!(c.team||[]).includes(n))return;const v=tellCop140(n);if(v>bv){bv=v;best=n;}});}catch(e){}finally{self.IX172=ix0;}return best;}
 function elig142(c){const T=c.tried142||{};return Object.keys(ACT142).filter(id=>{const A=ACT142[id];return c.stage>=A.st&&A.k.includes(c.kind)&&(T[id]||0)<A.max&&(id!=="turn"||!!turnWho142(c));});}
 function ch142(c,N){const A=ACT142[N.a],tr=TRAIT142[trait142(per(c.lead))];let ch=A.ch*tr.ch*(N.ans?N.m||1:1);if(N.a==="turn"){const n=turnWho142(c);ch*=n?clamp(tellCop140(n)/V140.tell.base,.1,1.4):0;}
 	try{if(onCasePayroll(per(c.lead)))ch*=V142.pay;}catch(e){}return clamp(ch,.02,.95);}
@@ -41923,6 +41923,35 @@ document.addEventListener("click",e=>{if(!G||MAPWIN)return;const t=e.target.clos
 /* the seat table changes only through seat34: ages162 reads its size again only then */
 {const _s=seat34;seat34=function(){try{return _s.apply(this,arguments);}finally{self.SEATV171=(self.SEATV171||0)+1;}};}
 /* ===================== end v171 ===================== */
+/* ===================== v172: a big game stays fast, part two (Session 102) =====================
+   Measured on a year-9 game (Session 102): the map draws 54 frames a second while the game stands still and a save holds the game for 0.05–0.08 s,
+   so what slows a long game is the work of a day, and the biggest part of that is the Registry, built again whenever a seat in an organisation changes
+   (up to nine times on the 1st). Each cut below gives the same answers as before, so the game comes out the same (tools/tests/v172.js proves it):
+   1. tagTxt118 remembers its answer for a text: it reads only the text and RX118, a fixed table of case-blind patterns.
+   2. cityOfScope118 remembers a scope's city (below).
+   3. turnWho142 (in place) asks once which of our people stand in the file, not once for each name (as tkCands143 in v171),
+      and seat140 (in place) reads an index of the crew, the staff and the guards while it runs.
+   4. ori109 (in place) reads an index of the specialists, professionals and lawyers while a Registry's relatives are made. */
+const V172={on:1};
+{const _t=tagTxt118,M=new Map();tagTxt118=function(t,dflt){if(!V172.on||(t!=null&&typeof t!=="string")||(dflt!=null&&typeof dflt!=="string"))return _t.apply(this,arguments);
+	const k=(t||"")+"\u0001"+(dflt||"");let v=M.get(k);if(v===undefined){v=_t.call(this,t,dflt);M.set(k,v);}return v;};}
+/* 2. cityOfScope118 remembers the city of a scope once it has one: a district never changes city (DISTRICTS, the painted cities and the places of the world only grow);
+      an empty answer is asked again, as a place opened later can still give it a city. */
+{const _c=cityOfScope118,M=new Map();cityOfScope118=function(sc){if(!V172.on||typeof sc!=="string")return _c.apply(this,arguments);const h=M.get(sc);if(h!==undefined)return h;const v=_c.call(this,sc);if(v)M.set(sc,v);return v;};}
+/* 3. the index seat140 reads (self.IX172, a window field: seat140 may be asked before this block has run) while turnWho142 runs: who is in the crew, and the first corner crew, building (staff, guards), hidden holding (founders) and branch (head, manager)
+      that holds a name, in the order the old search went through them. A list it cannot index as the search would read it (anything but a list, or a guard post without one) is searched as before. */
+function ix172(){try{if(!V172.on||!G)return null;}catch(e){return null;}const X={cr:new Set(G.crew)};
+	try{const S=G.staff||{},m=new Map();let ok=true;for(const id in S){const L=S[id];if(L==null)continue;if(!Array.isArray(L)){ok=false;break;}L.forEach(n=>{if(!m.has(n))m.set(n,id);});}if(ok)X.st=m;}catch(e){}
+	try{const g=(G.v87||{}).gd||{},m=new Map();let ok=true;for(const b in g){const w=g[b]&&g[b].w;if(!g[b]||(w!=null&&!Array.isArray(w))){ok=false;break;}(w||[]).forEach(n=>{if(!m.has(n))m.set(n,b);});}if(ok)X.gd=m;}catch(e){}
+	try{const L=(G.sc24||{}).crews||[],m=new Map();let ok=Array.isArray(L);if(ok)for(const c of L){if(!c||(c.dealers!=null&&!Array.isArray(c.dealers))){ok=false;break;}[c.hustler,...(c.dealers||[]),c.lookout].forEach(n=>{if(!m.has(n))m.set(n,c);});}if(ok)X.cw=m;}catch(e){}
+	try{const B=G.v35||{},H=B.hd||{},m=new Map();let ok=true;for(const h of Object.keys(H)){const x=H[h];if(!x)continue;if(x.f!=null&&!Array.isArray(x.f)){ok=false;break;}(x.f||[]).forEach(n=>{if(!m.has(n))m.set(n,h);});}if(ok)X.hd=m;
+		const R=B.br||{},bh=new Map(),bm=new Map();for(const k of Object.keys(R)){const x=R[k];if(!x)continue;if(!bh.has(x.head))bh.set(x.head,k);if(!bm.has(x.mgr))bm.set(x.mgr,k);}X.bh=bh;X.bm=bm;}catch(e){}
+	return X;}
+/* 4. while a Registry's relatives are made (kinAdd121: nothing in it renames a specialist, a professional or a lawyer), ori109 looks a name up in an index
+      of each of the three lists it is handed, made the first time it searches that list (the first one of a name, as the search finds it). The lists are
+      asked for exactly when and as often as before. */
+{const _k=kinAdd121;kinAdd121=function(R){if(!R||R.k121)return _k.apply(this,arguments);let on=0;try{on=V172.on;}catch(e){}const o0=self.OX172;try{self.OX172=on?{}:null;return _k.apply(this,arguments);}finally{self.OX172=o0;}};}
+/* ===================== end v172 ===================== */
 
 
 
