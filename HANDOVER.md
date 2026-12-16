@@ -1,10 +1,10 @@
-# Golden Globe — Handover (Session 101; the game is at v171 on the work branch; **`main` holds everything through v170**)
+# Golden Globe — Handover (Session 101; the game is at v171; **`main` holds everything through v171**)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**The game (Session 101, v171 — newest; on the work branch, not in `main`):** **a big game stays fast.** The long-game crash is measured and answered: `sim30` ran a year without a pause, so the browser never collected (a player's clock pauses); `sim30` now pauses after each day. The same results, cheaper (`frac`, `ages162`, `sus42`, the pairing sort, `tkCands143`): a year-9 game's day 555 → 427 ms, its 1st 5.5 → 2.0 s. A bug fixed: a story pop-up's previews put the game back to the moment of its poster (a day that passed was lost). Found, for the owner: an open case grows without end (one holds 1,828 pieces of evidence at year 9). Session notes "Session 101".
+**The game (Session 101, v171 — newest; in `main`, merged without the full battery on the owner's word; bundling old case evidence was measured and left out: at most 7% of a save, and per-piece actions would change cases):** **a big game stays fast.** The long-game crash is measured and answered: `sim30` ran a year without a pause, so the browser never collected (a player's clock pauses); `sim30` now pauses after each day. The same results, cheaper (`frac`, `ages162`, `sus42`, the pairing sort, `tkCands143`): a year-9 game's day 555 → 427 ms, its 1st 5.5 → 2.0 s. A bug fixed: a story pop-up's previews put the game back to the moment of its poster (a day that passed was lost). Found, for the owner: an open case grows without end (one holds 1,828 pieces of evidence at year 9). Session notes "Session 101".
 
 **The game (Session 100, v170; in `main`):** **the police's memory and RICO** (the fifth and last of `docs/FAME_PLAN.md`). The police's picture in four stages (a new gang → Bone 17 → La Cattedrale → the holdings), filled by every file (open or kept two years after closing), the names from the interview room, the hunts and the stamps; a closed file reopens on new evidence in its district; RICO only with the whole picture and one owner — the paper trail (holdings founded with their own co-founders, branches with a head and a manager) splits the money from 60 %. Finances › Cases › 🧠 Police Picture, Operations › Business › 📜 Paper Trail. Numbers in `V170` [PROPOSED].
 
@@ -87,7 +87,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 > Start your first answer with the two reminders: "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" and "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?" (golden rule 27)
 >
-> Golden Globe (Session 102). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds everything through v170. Work happens on the session's work branch; merge only on my word.
+> Golden Globe (Session 102). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds everything through v171. Work happens on the session's work branch; merge only on my word.
 >
 > Read `GOLDEN_RULES.md` and `HANDOVER.md`, then nothing more until you know the task: `CLAUDE.md` says what to read for it.
 >
