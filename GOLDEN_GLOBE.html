@@ -2402,7 +2402,7 @@ function lerp(a,b,t){return a+(b-a)*t;}
 /* seeded randomness — never Math.random for game systems */
 function hstr(s){let h=2166136261>>>0;s=String(s);for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return h;}
 function rng(seed){let a=hstr(seed);return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
-function frac(){return rng([...arguments].join("|"))();}
+function frac(){/* v171 (in place): the same hash of the arguments joined by "|" (null and undefined as nothing, as join does) and the same first draw — without the array, the string and the closure */let h=2166136261>>>0;for(let j=0;j<arguments.length;j++){if(j){h^=124;h=Math.imul(h,16777619)>>>0;}const v=arguments[j];if(v==null)continue;const s=typeof v==="string"?v:String(v);for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}}let a=h|0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}
 function pick(r,arr){return arr[Math.floor(r()*arr.length)];}
 const REDUCED = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -16732,7 +16732,7 @@ function sus42(c){if(!c.sus42){const S=[],add=(n,why)=>{if(n&&!S.some(x=>x.n===n
 	c.ppl.forEach(id=>{if(L[id])return;const p=per(id);if(!p)return;L[id]=1;if(p.role==="lead"||p.role==="inv"){S.forEach(s=>s.lk.push({t:"c",r:id,k:0}));return;}
 		const n=1+(r(id)<.4?1:0);for(let i=0;i<n&&i<S.length;i++)S[Math.floor(r(id+i)*S.length)].lk.push({t:"p",r:id,k:0});});
 	c.ev.forEach(e=>{if(L[e.id])return;L[e.id]=1;S[Math.floor(r(e.id)*S.length)].lk.push({t:"e",r:e.id,k:0});});
-	S.forEach(s=>s.lk=s.lk.filter((x,i,a)=>a.findIndex(y=>y.t===x.t&&y.r===x.r)===i));return S;}
+	/* v171 (in place): the same de-duplication (first one kept, same order) with a set instead of a search per link */S.forEach(s=>{const m={};s.lk=s.lk.filter(x=>{const q=m[x.t]||(m[x.t]=new Set());if(q.has(x.r))return false;q.add(x.r);return true;});});return S;}
 function lkLive42(c,x){if(x.t==="e"){const e=c.ev.find(y=>y.id===x.r);return e&&e.st==="open"?e.w:0;}const p=per(x.r);if(!p)return 0;if(x.t==="c")return p.st==="free"&&!onCasePayroll(p)?6+c.stage*2:0;return p.st==="free"?p.w:0;}
 function lkKnown42(c,x){if(x.k)return true;const p=x.t!=="e"?per(x.r):null;if(onCasePayroll(per(c.lead)))return true;if(p&&["bribed","turned"].includes(p.st))return true;return false;}
 function lkName42(c,x){if(x.t==="e"){const e=c.ev.find(y=>y.id===x.r);return e?(e.known?e.txt:"???? evidence"):"—";}const p=per(x.r);return p?(p.known.name?p.name:"????")+" — "+({lead:"lead investigator",inv:"investigator",witness:p.star?"★ witness":"witness",rat:"rat"}[p.role]||p.role):"—";}
@@ -32907,7 +32907,7 @@ function build112(o){if(DRY112||MAPWIN)return;{const r=$("#rc112");if(r)r.remove
 	const ppl=people112(P);if(ppl.length)P.querySelector(".story").insertAdjacentHTML("beforeend",`<div class="pp112"><h4>IN THIS STORY</h4><div class="pr112">${ppl.map(n=>`<button class="pf112" data-p24="${esc(n)}" data-tip="${esc(n)} — open the person page">${face112(n)}<b>${esc(name112(n))}</b><small>${esc(who112(n))}</small></button>`).join("")}</div></div>`);
 	const h4=P.querySelector(".choices h4");if(h4)h4.textContent=k==="quest"?"YOUR ANSWER — AND WHAT IT GIVES":"CHOOSE — AND SEE WHAT EACH WAY GIVES";
 	const foot=P.querySelector(":scope > .foot");if(foot&&!foot.querySelector(".jr112")){const n=(G.journal||[]).length;const sp=foot.querySelector("span");if(sp)sp.insertAdjacentHTML("afterend",`<button class="jr112" data-jr112="1">📖 THE STORY SO FAR${n?" ("+n+")":""}</button>`);}
-	const js=JSON.stringify(G),a=snap112(G),have=clean()+G.dirty;
+	/* v171 (in place): each preview takes its snapshot when it runs (it was taken when the poster was built: a day that passed in between was put back by dry112) */const have=clean()+G.dirty;
 	const btns=[...P.querySelectorAll(".choices .ch")];
 	btns.forEach((b,i)=>{const c=o.choices[i];if(!c)return;const tag=b.querySelector("b");if(tag){tag.textContent=tag.textContent.replace(/^[\s🟩🟧🟥🟨⬛⬜]+/u,"");}
 		b.insertAdjacentHTML("afterbegin",`<span class="sl112 ${c.k||""}" data-r="0"><i>${esc(String(c.k||"?").toUpperCase())}</i></span>`);
@@ -32918,7 +32918,7 @@ function build112(o){if(DRY112||MAPWIN)return;{const r=$("#rc112");if(r)r.remove
 	fit112(P);
 	/* the dry runs, one choice a frame, so the poster shows at once */
 	let i=0;const step=()=>{if(!P.isConnected||P.dataset.done112)return;const b=btns[i],c=o.choices[i];if(!b||!c){lock112(P,btns);fit112(P);return;}
-		let R=null;try{R=read112(()=>c.fx(),js,a);}catch(e){console.warn("v112 read",e);}b._r112=R;
+		let R=null;try{const js=JSON.stringify(G),a=snap112(G);R=read112(()=>c.fx(),js,a);}catch(e){console.warn("v112 read",e);}b._r112=R;
 		const rw=b.querySelector(".rw112");if(rw)rw.innerHTML=chips112(R);const sl=b.querySelector(".sl112");if(sl){const rk=risk112(R);sl.dataset.r=rk;sl.dataset.tip=["Low risk: nothing on the line.","Some risk: heat or a grudge.","Risky: several things can go wrong.","Very risky: heat, enemies and the dice."][rk];}
 		if(R&&R.pay>have+.5){b._lk112="Needs "+money(R.pay)+" — you hold "+money(have)+".";}
 		i++;setTimeout(step,0);};setTimeout(step,0);}
@@ -39266,7 +39266,7 @@ function pfBlock143(p){const g=p.g143,c=caseOf(p.case);let h="";if(!c||c.closed)
 /* ---------- 4. reasons to talk ---------- */
 function lawAny143(){try{return Object.keys(G.v42.law||{}).length>0;}catch(e){return false;}}
 function tkCands143(c){const T=V143.talk,L=[],no=["dead","in custody","in prison","arrested","held","abroad","sent away"];
-	try{G.crew.forEach(n=>{if(n==="Luis Virelli"||(G.fam22&&G.fam22.p&&G.fam22.p[n])||no.includes(crewStatus(n))||c.ppl.some(id=>(per(id)||{}).crew===n))return;
+	try{/* v171 (in place): the crew already in the file, read once (was a search of the file for every man) */const inC=new Set();c.ppl.forEach(id=>{const q=per(id);if(q&&q.crew!=null)inC.add(q.crew);});G.crew.forEach(n=>{if(n==="Luis Virelli"||(G.fam22&&G.fam22.p&&G.fam22.p[n])||no.includes(crewStatus(n))||inC.has(n))return;
 		if(!(c.team||[]).includes(n)&&(seat140(n).dist||"")!==c.dist)return;L.push({n,pid:"",ch:clamp(T.base*(1+T.step*c.stage)*(1.3-loy99(n)/100),T.min,T.max)});});}catch(e){}
 	c.ppl.map(per).forEach(q=>{if(q&&!q.cop&&(q.st==="scared"||q.st==="bribed")&&(q.role==="witness"||q.role==="rat"))L.push({n:q.name,pid:q.id,ch:T.wit});});return L;}
 function talkMonth143(day){const V=v143Fix(),T=V143.talk;let tot=0;V.ev=V.ev.filter(e=>e.st==="open"||day-e.due<60).slice(-40);
@@ -40387,7 +40387,7 @@ function gx157(R,mode){let X=R.gx157;if(!X||X.n!==R.rows.length||X.s!==R.ix.size
 	if(pre)X.pd=pd;return X[mode]=G2;}
 pairOf118=function(key,n,salt){const R=reg118();if(!R||!key||key==="w:ours"||BUILD118)return PO157.apply(this,arguments);const pk=key+"|"+salt;let M=R.pair.get(pk);
 	if(!M){const place=key.slice(0,2)==="p:",pre=place||/^w:pre:/.test(key),g=gx157(R,place?"p":pre?"wp":"w").get(key);M=new Map();
-		if(g){const L=g.L.slice().sort((a,b)=>h118(pk+"|"+a)-h118(pk+"|"+b));for(let i=0;i+1<L.length;i+=2){M.set(L[i],L[i+1]);M.set(L[i+1],L[i]);}
+		if(g){/* v171 (in place): each name hashed once, then the same stable sort on the same numbers (was two hashes a comparison) */const L=g.L.map(x=>[h118(pk+"|"+x),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);for(let i=0;i+1<L.length;i+=2){M.set(L[i],L[i+1]);M.set(L[i+1],L[i]);}
 			if(pre){const pd=R.gx157.pd;if(pd&&pd.size)g.L.forEach(d=>{const a=pd.get(d);if(a!=null&&a<=g.at.get(d)){const q=M.get(d);if(q){M.delete(d);M.delete(q);}}});}}
 		R.pair.set(pk,M);}
 	return M.get(n)||null;};
@@ -40632,7 +40632,7 @@ function seats162(){if(!W2||!W2.bribes||!W2.bribes.length||W2.bribes.some(b=>b.g
 try{seats162();}catch(e){}
 /* one age: a seat of v162 is held by someone 45–66 (the head of government 50–74), and the years go by */
 const AG162={k:"",m:new Map()};
-function ages162(){const V=G&&G.v34,k=W2.bribes.length+"|"+(V?(V.gone||[]).length+":"+Object.keys(V.seat||{}).length:"");if(AG162.k===k)return AG162.m;AG162.k=k;AG162.m=new Map();
+function ages162(){const V=G&&G.v34;/* v171 (in place): the seat count is read again only when the table is new or seat34 ran (it was Object.keys on every age lookup: 735 ms on a big 1st) */let c=0;if(V){const S=V.seat||{};if(AG162.s!==S||AG162.sv!==(self.SEATV171||0)){AG162.s=S;AG162.sv=self.SEATV171||0;AG162.c=Object.keys(S).length;}c=AG162.c;}const k=W2.bribes.length+"|"+(V?(V.gone||[]).length+":"+c:"");if(AG162.k===k)return AG162.m;AG162.k=k;AG162.m=new Map();
 	W2.bribes.forEach(b=>{if(b.g162)AG162.m.set(b.n,b.rk>=6&&/^(hog|uspres|usvp|unsg|blocsg)$/.test(b.role)?V162.age.top:V162.age.seat);});return AG162.m;}
 {const _a=age44;age44=function(n){try{const A=ages162().get(n);if(A&&!(G.fam22&&G.fam22.p&&G.fam22.p[n])&&!G.crew.includes(n))return A[0]+hstr(n+"|a162")%A[1]+Math.floor((G.t||0)/365.25);}catch(e){}return _a.apply(this,arguments);};}
 /* the new seats tie among themselves: nobody else's pairs move */
@@ -41916,6 +41916,13 @@ TUTOR["fin|Police Picture"]=HOW170;TUTOR["ops|Paper Trail"]=HOWP170;TUTOR["fin|C
 {const _o=popOk166;popOk166=function(p){return _o(p)||(p.src==="v170"&&(p.pf==="wire"||p.h==="COLD CASE REOPENED"));};}
 document.addEventListener("click",e=>{if(!G||MAPWIN)return;const t=e.target.closest&&e.target.closest("[data-co170]");if(!t)return;G.ui.c17=t.dataset.co170;const c=caseOf(G.ui.c17);if(c){const F=G.ui.cf17||(G.ui.cf17={show:"open",kind:"all"});F.show=c.closed?"closed":"open";}manage("fin","Cases");});
 /* ===================== end v170 ===================== */
+/* ===================== v171: a big game stays fast (Session 101) =====================
+   Measured in Session 101 (tools/tests/mem171.js): the long game died in year 11 because sim30 ran 365 days without a pause (the browser
+   could not collect); the game's own clock pauses between steps. What a big game (16,000 people) truly paid: a 1st of 3–8 s, a day of
+   0.3–0.7 s, 50 MB of garbage a day. This block and its in-place changes make the same work cheaper; no result changes. */
+/* the seat table changes only through seat34: ages162 reads its size again only then */
+{const _s=seat34;seat34=function(){try{return _s.apply(this,arguments);}finally{self.SEATV171=(self.SEATV171||0)+1;}};}
+/* ===================== end v171 ===================== */
 
 
 
