@@ -9192,7 +9192,7 @@ const _qd20b=qDaily; qDaily=function(day){const before={};Object.values(G.q19).f
 /* laundering makes a tenth of the own heat it did (a busy laundry pinned own heat at 100) [PROPOSED, backtest] */
 const _la20b=launder; launder=function(id,amt){const hs=G.heatSelf;_la20b(id,amt);if(G.heatSelf>hs)G.heatSelf=hs+(G.heatSelf-hs)/10;};
 /* the save stays small in long games: old case people, closed cases, building histories, departed recruits [backtest] */
-function prune20(){const now=Math.floor(G.t),C=G.cs17;if(C){const closed=C.cases.filter(c=>c.closed&&now-c.closed>365);const keep=C.cases.filter(c=>!c.closed||now-c.closed<=365);
+function prune20(){const now=Math.floor(G.t),C=G.cs17,MEM=self.MEM170||365/* v170 (in place): the police keep a closed file two years */;if(C){const closed=C.cases.filter(c=>c.closed&&now-c.closed>MEM);const keep=C.cases.filter(c=>!c.closed||now-c.closed<=MEM);
 	const drop=new Set(closed.slice(0,Math.max(0,closed.length-20)).map(c=>c.id));C.cases=C.cases.filter(c=>!drop.has(c.id));
 	Object.keys(C.ppl).forEach(id=>{const p=C.ppl[id];if(!C.cases.some(c=>c.id===p.case))delete C.ppl[id];});C.ops=C.ops.filter(o=>!o.done||now-o.t1<30);C.media=C.media.filter(m=>C.cases.some(c=>c.id===m.c)).slice(-120);}
 	Object.keys(G.hist||{}).forEach(k=>{if(G.hist[k].length>40)G.hist[k]=G.hist[k].slice(-40);if(!(G.own||[]).some(o=>o.id===k)&&k.startsWith("own"))delete G.hist[k];});
@@ -41834,6 +41834,88 @@ document.addEventListener("click",e=>{if(!G||MAPWIN)return;const t=e.target.clos
 	if(t.id==="bk169"){try{back110();}catch(x){$("#modal").classList.remove("on");}return;}
 	if(t.id==="cl169"){$("#modal").classList.remove("on");return;}});
 /* ===================== end v169 ===================== */
+/* ===================== v170: the police's memory and RICO (Session 100, the fifth of docs/FAME_PLAN.md) =====================
+   At first nobody knows where a drug comes from: a new gang. Every case — open, or closed and kept in the police's memory —
+   every name a man of ours gives (v169), a detective's hunt (v168) and the stamp on our drugs (v167) grow the police's picture
+   in three pieces: who sells it (Bone 17), who stands behind Bone 17 (La Cattedrale), where the money goes (the holdings).
+   The picture never fades. A closed file is kept two years and reopened when new evidence links to it. A RICO case needs the
+   whole picture AND one owner the money can be tied to: holdings spread over founded companies with their own co-founders and
+   Heads of Board cut the money trail — then no case climbs past the grand jury, and Luis stays clean. */
+const V170={mem:730,reo:{ch:.35,gap:90,prog:25,att:15,pic:5},
+	pic:{ev:.25,money:.6,open:2,closed:.5,tf:3,gj:4,lo:3,hi:6,link:40,luis:25,det:10,stamp:{b:2,c:2}},
+	spread:{rico:.6,hold:.4,fnd:.3,br:.3},row:.04,reoRow:.05};
+self.MEM170=V170.mem;
+const PST170=[["❓","A new gang","They see a drug and corners, not who runs them."],["🦴","Bone 17","They know Bone 17 sells it."],["⛪","La Cattedrale","They know Bone 17 answers to La Cattedrale."],["🏛️","The holdings","They follow the money to Virelli's companies."]];
+const HOW170="THE POLICE'S PICTURE: at first the police see a new gang. Evidence in every case (open, or closed and kept two years in their memory), the names our men give in the interview room, a detective's hunt and the stamp on our drugs fill three pieces: who sells it (Bone 17), who stands behind Bone 17 (La Cattedrale: a made man named, the Church stamp, files at the task-force step), and where the money goes (the holdings: money files, files at the grand jury, Luis named). The picture never fades; each stage known makes every file climb a little faster. A closed file is reopened when new evidence in its district links to it. RICO needs the whole picture AND one owner the money can be tied to: spread the holdings (Operations › Business › Paper Trail) and no file climbs past the grand jury — Luis stays a clean businessman.";
+const HOWP170="THE PAPER TRAIL: a RICO case needs one owner the money can be tied to. Spread counts 40 % for the holdings founded and signed (of five), 30 % for the different co-founders on paper across them, 30 % for the branches in use that have a Head of Board and an Operational Manager. From 60 % the trail splits at the holdings: no file climbs past the grand jury, whatever the police know. Spread also slows the money piece of the police's picture.";
+function v170Fix(){if(!G.v170)G.v170={k:[0,0,0],st:0,last:-1,reo:[],log:[],f:{}};const V=G.v170;if(!Array.isArray(V.k)||V.k.length!==3)V.k=[0,0,0];["reo","log"].forEach(k=>{if(!Array.isArray(V[k]))V[k]=[];});if(!V.f||typeof V.f!=="object")V.f={};return V;}
+function log170(t){const V=v170Fix();V.log.push({d:Math.floor(G.t),t});if(V.log.length>30)V.log.splice(0,V.log.length-30);}
+/* the paper trail: how far the holdings are spread (0–1) */
+function spread170(){const S=V170.spread,day=Math.floor(G.t),K=spread170.k;if(K&&K.day===day&&K.g===G&&K.n===(G.own||[]).length)return K.v;let v=0,parts={hold:0,fnd:0,br:0,signed:0,names:0,brIn:0,brOk:0};
+	try{const H=(G.v35&&G.v35.hd)||{},sg=H35.filter(h=>H[h.id]&&H[h.id].sign),names=new Set();sg.forEach(h=>(H[h.id].f||[]).forEach(n=>{if(n&&n!=="Luis Virelli")names.add(n);}));
+		parts.signed=sg.length;parts.names=names.size;parts.hold=sg.length/H35.length;parts.fnd=sg.length?Math.min(1,names.size/(2*sg.length)):0;
+		const B=(G.v35&&G.v35.br)||{},inH=s=>H35.some(h=>h.specs.includes(s)),specs=[...new Set(legal22().map(c=>c.spec).filter(inH))];parts.brIn=specs.length;parts.brOk=specs.filter(s=>B[s]&&B[s].head&&B[s].mgr).length;parts.br=specs.length?parts.brOk/specs.length:0;
+		v=S.hold*parts.hold+S.fnd*parts.fnd+S.br*parts.br;}catch(e){}
+	spread170.k={day,g:G,n:(G.own||[]).length,v,parts};return v;}
+function stg170(){const k=(G.v170||{k:[0,0,0]}).k;return k[0]<100?0:k[1]<100?1:k[2]<100?2:3;}
+function rico170(){return stg170()>=3&&spread170()<V170.spread.rico;}
+function add170(i,amt,why){if(!(amt>0))return;const V=v170Fix(),b=V.k[i];V.k[i]=Math.min(100,b+amt);if(why&&V.k[i]-b>=1)log170(`${["🦴","⛪","🏛️"][i]} +${Math.round(V.k[i]-b)} ${why}`);}
+/* a stage reached: an alert and a post (only once each) */
+function rise170(day){const V=v170Fix(),s=stg170();if(s<=V.st)return;for(let i=V.st+1;i<=s;i++){const P=PST170[i];log170(`${P[0]} The police's picture: ${P[1]}.`);
+		alert({ic:P[0],imp:1,cat:"law",title:`The police know: ${P[1]}`,lines:[P[2],i>=3?(spread170()<V170.spread.rico?"With the money tied to one owner, a file can now climb to RICO. Spread the holdings (Operations › Business › Paper Trail).":"The holdings are spread: the money trail splits there, and no file climbs to RICO."):"Every file climbs a little faster now (Finances › Cases › Police Picture)."]});
+		try{post166({src:"v170",pf:i>=2?"wire":"block",sz:i>=2?"state":"city",c:"Los Angeles",h:i===1?"POLICE: BONE 17 BEHIND THE NEW DRUGS":i===2?"INVESTIGATORS LINK STREET GANG TO OLDER ORGANISATION":"FEDERAL AGENTS EXAMINE COMPANY RECORDS",t:i===1?"Detectives say the corners belong to one street gang.":i===2?"Sources describe a structure above the street gang, with its own ranks.":"Prosecutors are said to be reading the filings of several Los Angeles companies."});}catch(e){}}
+	V.st=s;}
+/* every piece of evidence: the picture, and an old file may be reopened */
+function reo170(c,txt,day){const V=v170Fix(),R=V170.reo;if(!c)return null;const C=C17();
+	const old=C.cases.filter(x=>x!==c&&x.closed&&x.dist===c.dist&&day-x.closed<=V170.mem&&!(x.reoD!=null&&day-x.reoD<R.gap));if(!old.length)return null;
+	const o=old.sort((a,b)=>(b.closed||0)-(a.closed||0))[0];if(frac(G.seed,"reo170",o.id,c.id,c.ev.length,day)>=R.ch)return null;
+	o.closed=0;o.reo=(o.reo||0)+1;o.reoD=day;o.why="";o.prog=Math.max(o.prog||0,R.prog);o.att=clamp((o.att||0)+R.att,0,100);o.ev.push({id:"e"+(++C.seq),txt:"Linked to new evidence: "+txt,w:6,known:1,d:day,st:"open"});
+	try{clog17(o,`Reopened: new evidence in ${dn16(o.dist)} links to this old file.`);}catch(e){}V.reo.push({d:day,cid:o.id,by:c.id});if(V.reo.length>30)V.reo.shift();add170(0,R.pic,"an old file reopened");
+	log170(`🗄️ ${o.title} reopened.`);alert({ic:"🗄️",imp:1,cat:"law",title:`An old file is reopened: ${o.title}`,lines:[`The police remember. New evidence in ${dn16(o.dist)} links to a file they had closed.`,"Finances › Cases (Show: Open)."]});
+	try{post166({src:"v170",pf:"block",sz:"city",c:(unit28(o.dist)||{}).city||"Los Angeles",h:"COLD CASE REOPENED",t:`Detectives return to an old file in ${dn16(o.dist)} after new evidence.`});}catch(e){}return o;}
+{const _a=case17Add;case17Add=function(kind,txt,w,dist,opt){const c=_a.apply(this,arguments);try{if(c&&G){const day=Math.floor(G.t),P=V170.pic;
+	if(kind==="money")add170(2,(w||0)*P.money*(1-spread170()),"a money file");else add170(0,(w||0)*P.ev,"");reo170(c,txt,day);}}catch(e){console.warn("v170 case",e);}return c;};}
+/* the 1st: what every file, name, hunt and stamp told them this month */
+function tick170(day){const V=v170Fix(),P=V170.pic,sp=1-spread170(),C=C17(),last=V.last<0?day-31:V.last;
+	C.cases.forEach(c=>{if(!c.closed){add170(0,P.open*(c.stage+1),"");if(c.stage>=2)add170(1,P.tf*(c.stage-1),"");if(c.stage>=3)add170(2,P.gj*(c.stage-2)*sp,"");}else if(day-c.closed<=V170.mem)add170(0,P.closed,"");});
+	const W=G.v169;if(W){W.tr.filter(t=>t.d>last&&t.d<=day).forEach(t=>{if(t.rk>=9)return;if(t.rk>=5)add170(1,P.hi*(t.rk-4),"a name of La Cattedrale");else add170(0,P.lo,"a name of Bone 17");});
+		if(W.link&&!V.f.link){V.f.link=1;V.f.linkD=day;add170(1,P.link,"the link from Bone 17 to La Cattedrale");}if(W.luis&&!V.f.luis){V.f.luis=1;V.f.luisD=day;add170(2,P.luis*sp,"Luis named in the interview room");}}
+	const H=G.v168;if(H)H.h.filter(h=>h.k==="det"&&h.st==="won"&&h.end>last&&h.end<=day).forEach(h=>{add170(0,P.det,"a detective's hunt paid off");add170(1,P.det/2,"");});
+	try{DR167.forEach(d=>{const r=best167(d);if(!r)return;drugStamps167(d).forEach(s=>{const k=kind167(s);if(k==="bone17")add170(0,P.stamp.b*r,"the Bone 17 stamp");else if(k==="catt")add170(1,P.stamp.c*r,"the Church stamp");});});}catch(e){}
+	V.last=day;rise170(day);}
+{const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);try{if(dateOf(day).d===1&&day>0)tick170(day);}catch(e){console.warn("v170 tick",e);}return r;};}
+/* the cap: RICO needs the whole picture and one owner; every stage known makes a file climb faster */
+{const _cc=caseCap20;caseCap20=function(){const c=_cc.apply(this,arguments);return c>=4&&!rico170()?3:c;};}
+function capWhy170(){return stg170()<3?"the police do not see the holdings yet":"the holdings are spread — the money trail splits there";}
+{const _cr=caseRows;caseRows=function(c){const r=_cr.apply(this,arguments);try{if(!c.closed){const s=stg170();if(s)r[`What the police already know: ${PST170[s][1]}`]=V170.row*s;if(c.reo)r["An old file, reopened"]=V170.reoRow;
+	if(c.stage===3&&!rico170()){const k=Object.keys(r).find(x=>/^Capped at /.test(x));if(k)delete r[k];r[`No RICO: ${capWhy170()}`]=0;}}}catch(e){}return r;};}
+/* the screens: Finances › Cases › Police Picture */
+function bar170(v){return `<span class="pb170"><i style="width:${Math.max(0,Math.min(100,v))}%"></i></span> <b>${Math.round(v)}</b>`;}
+function picBox170(){const V=v170Fix(),s=stg170(),sp=spread170(),C=C17();const R=V.reo.slice().reverse().map(x=>caseOf(x.cid)).filter(Boolean);
+	const mem=C.cases.filter(c=>c.closed&&Math.floor(G.t)-c.closed<=V170.mem);
+	let h=head10("fin","Finances","Police Picture: what the police know about who stands behind the drugs, the files they keep, and whether a RICO case can be built.");
+	h+=sum10([card10(PST170[s][0],"They know",PST170[s][1],s>=2?"bad":s?"":"ok"),card10("🗄️","Closed files kept",mem.length,""),card10("🔁","Reopened",V.reo.length,V.reo.length?"bad":"ok"),card10("📜","Paper trail",Math.round(sp*100)+" %",sp>=V170.spread.rico?"ok":"bad"),card10("🏛️","RICO",rico170()?"possible":"blocked",rico170()?"bad":"ok")]);
+	h+=`<div class="card ps170"><h4>The picture ${ii(HOW170)}</h4><div class="pl170">${PST170.map((P,i)=>`<div class="${i<s?"past":i===s?"now":""}"><span>${P[0]}</span><b>${esc(P[1])}</b><em>${esc(P[2])}</em>${i?`<div>${bar170(V.k[i-1])}</div>`:""}</div>`).join("<i>→</i>")}</div>
+		<p class="pr170">${rico170()?"🏛️ <b>RICO is possible:</b> the police see the holdings and the money ties to one owner. A file at the grand jury can climb to RICO.":stg170()>=3?"📜 <b>No RICO:</b> the police see the holdings, but they are spread — the money trail splits there. Luis stays a clean businessman.":"📜 <b>No RICO yet:</b> the police do not see the holdings. Files stop at the grand jury."}</p></div>`;
+	h+=`<div class="grid"><div class="card"><h4>What filled it lately</h4>${V.log.length?`<ul class="pg170">${V.log.slice(-10).reverse().map(x=>`<li><b>${fmtDate(x.d,1)}</b> ${esc(x.t)}</li>`).join("")}</ul>`:"<p>Nothing yet.</p>"}</div>
+		<div class="card"><h4>Files they remember ${ii("A closed file is kept "+Math.round(V170.mem/365)+" years. New evidence in its district may reopen it: 35 % for each new piece, at most once in 90 days.")}</h4>${mem.length||R.length?T(["File","Where","Closed","Reopened"],[...new Set([...R,...mem])].slice(0,12).map(c=>[`${CK[c.kind][0]} <button class="lk168" data-co170="${esc(c.id)}">${esc(c.title)}</button>`,esc(dn16(c.dist)),c.closed?fmtDate(c.closed,1):"open again",c.reo?"🔁 ×"+c.reo:"—"])):"<p>No closed file yet.</p>"}</div></div>`;
+	return h;}
+/* Operations › Business › Paper Trail */
+function paper170(){spread170();const sp=spread170(),P=spread170.k.parts,H=(G.v35&&G.v35.hd)||{},B=(G.v35&&G.v35.br)||{},S=V170.spread;
+	let h=head10("ops","Operations","Paper Trail: how far the holdings are spread — the more names and companies on paper, the less the money ties to Luis.");
+	h+=sum10([card10("📜","Spread",Math.round(sp*100)+" %",sp>=S.rico?"ok":"bad"),card10("🏢","Holdings founded",P.signed+" / "+H35.length,""),card10("✍️","Co-founders on paper",P.names,""),card10("👔","Branches with a head and a manager",P.brOk+" / "+P.brIn,""),card10("🏛️","RICO",rico170()?"possible":"blocked",rico170()?"bad":"ok")]);
+	h+=`<div class="card ps170"><h4>The money trail ${ii(HOWP170)}</h4><p><span class="pb170 w170"><i style="width:${Math.round(sp*100)}%"></i><u style="left:${S.rico*100}%"></u></span> <b>${Math.round(sp*100)} %</b> · from ${S.rico*100} % no file climbs to RICO</p>
+		<p>Holdings founded ${Math.round(P.hold*100)} % × 40 · different co-founders ${Math.round(P.fnd*100)} % × 30 · branches with a head and a manager ${Math.round(P.br*100)} % × 30</p>
+		<p class="pr170">${sp>=S.rico?"📜 The trail splits at the holdings: Luis is, on paper, a businessman with a share in five companies.":"📜 The money still ties to one owner: found the holdings with different co-founders, and give every branch a Head of Board and a manager."}</p></div>`;
+	h+=T(["Holding","Founded","Co-founders on paper","Branches in use","With head and manager"],H35.map(x=>{const d=H[x.id]||{},sp2=[...new Set(legal22().map(c=>c.spec).filter(s=>x.specs.includes(s)))];
+		return [`${x.ic} ${esc(x.n)}`,d.sign?"✔ signed":"✖ not yet",esc((d.f||[]).filter(Boolean).join(", ")||"—"),String(sp2.length),String(sp2.filter(s=>B[s]&&B[s].head&&B[s].mgr).length)];}));
+	return h;}
+addSec26("fin","Cases","Police Picture");addSec26("ops","Business","Paper Trail");
+extPage26("fin","Police Picture",picBox170);Object.assign(ICON26,{"Police Picture":"🧠","Paper Trail":"📜"});extPage26("ops","Paper Trail",paper170);
+TUTOR["fin|Police Picture"]=HOW170;TUTOR["ops|Paper Trail"]=HOWP170;TUTOR["fin|Cases"]=(TUTOR["fin|Cases"]||"")+" "+HOW170;
+{const _o=popOk166;popOk166=function(p){return _o(p)||(p.src==="v170"&&(p.pf==="wire"||p.h==="COLD CASE REOPENED"));};}
+document.addEventListener("click",e=>{if(!G||MAPWIN)return;const t=e.target.closest&&e.target.closest("[data-co170]");if(!t)return;G.ui.c17=t.dataset.co170;const c=caseOf(G.ui.c17);if(c){const F=G.ui.cf17||(G.ui.cf17={show:"open",kind:"all"});F.show=c.closed?"closed":"open";}manage("fin","Cases");});
+/* ===================== end v170 ===================== */
 
 
 
@@ -46144,6 +46226,24 @@ p.ey139.pt141{margin:6px 0 10px}
 .wo169{margin:6px 0;font-size:15px;color:#efe2c8}
 .wo169 .btn{margin-left:6px;padding:2px 8px}
 /* end v169 css */
+/* v170: the police's memory and RICO */
+.ps170{margin:8px 0 12px;padding:10px 12px}
+.pl170{display:flex;align-items:stretch;gap:8px;margin:6px 0 10px}
+.pl170>div{flex:1;display:flex;flex-direction:column;gap:3px;padding:8px 10px;border:1px solid #3d3026;border-radius:8px;background:#150f0d;opacity:.7}
+.pl170>div.past{border-color:#7a3a32;opacity:1}
+.pl170>div.now{border-color:#f0c96a;opacity:1}
+.pl170>div>span{font-size:24px;line-height:1}
+.pl170>div>em{font-style:normal;font-size:14px;color:#d6c4a2}
+.pl170>i{align-self:center;font-style:normal;color:#d6c4a2}
+.pb170{display:inline-block;vertical-align:middle;width:140px;height:9px;border-radius:5px;background:#2a1f1a;position:relative;overflow:hidden}
+.pb170>i{position:absolute;left:0;top:0;bottom:0;background:#b0453a}
+.pb170.w170{width:360px;overflow:visible}
+.pb170.w170>i{background:#3f7a44;border-radius:5px}
+.pb170.w170>u{position:absolute;top:-3px;bottom:-3px;width:2px;background:#f0c96a}
+.pr170{margin:6px 0 0;color:#efe2c8}
+.pg170{margin:0;padding-left:18px}
+.pg170 li{margin:2px 0}
+/* end v170 css */
 
 
 

@@ -676,3 +676,7 @@ Every version: no sideways scrolling at 2560 (Golden Rule, Session 18), old save
 ## Session 96 (moved from the handover in Session 99)
 
 **The game (Session 96, v166; on the work branch):** **the Feed** (the first of the five sessions of `docs/FAME_PLAN.md`). The paper pop-ups are posts now: the world posts on invented platforms — Chirp, Snaplane, The Corner, LoopTV, Hush (our own people, private) and the news sites The Block Report, the city's paper online, Stateline, Continental Dispatch — the size of the news picks the site; 3–6 seeded comments in invented handles, some of them clues; the street answers a city story. Codex › Story › **The Feed** (filters by platform and size). We never post. Session notes "Session 96".
+
+## Session 97 (moved from the handover in Session 100)
+
+**The game (Session 97, v167; on the work branch):** **the drug's fame** (the second of `docs/FAME_PLAN.md`). Queens Powder, Gold Rocks and Liquid Gold become known city by city on four rungs (on the street, the city talks, the state, the continent); price and demand follow; it never cools — only a paid burial halves it (🪦, the deal sheet); every rung reaches the Feed. Lab stamps (Bone 17, the Church, any gang) picked in the buy popup and changed in the lab; the stamp is part of the heat; a designer-drug deal makes a District Crown / a cartel's regional lieutenant / a club president our contact, and through them others reach us; a fingerprint card per drug and links between drugs. Operations › Farms & Labs › **Street Fame**; the district panel. Session notes "Session 97".

@@ -8,7 +8,7 @@ const H=+(process.env.H||1440);let ok=0,bad=0,r;const T=(c,m)=>{if(c){ok++;conso
 const URL='file://'+path.resolve(__dirname,'../../GOLDEN_GLOBE.html');
 const open=async()=>{await p.goto(URL);await p.waitForFunction(()=>typeof G!=='undefined'&&G&&typeof V140!=='undefined');await p.waitForTimeout(600);
 	await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();document.querySelector("#modal").classList.remove("on");pause();celebrate=function(){};showDinner33=function(){};brief64=function(){};paper=function(){};});await p.waitForTimeout(700);};
-await open();await p.evaluate(()=>{G=newState("GG-t140");start();const c=document.querySelector("#modal .ch");if(c)c.click();document.querySelector("#modal").classList.remove("on");pause();});await p.waitForTimeout(400);
+await open();await p.evaluate(()=>{G=newState("GG-t140");start();if(typeof V170!=="undefined")V170.reo.ch=0;/* v170: an old file reopened by new evidence is tested in v170.js */const c=document.querySelector("#modal .ch");if(c)c.click();document.querySelector("#modal").classList.remove("on");pause();});await p.waitForTimeout(400);
 const shut=()=>p.evaluate(()=>{const m=document.querySelector("#modal");m.classList.remove("on");try{STK32.length=0;}catch(e){}const t=document.querySelector("#tip");if(t)t.style.display="none";});
 const go=async(t,s)=>{await shut();await p.evaluate(([t,s])=>manage(t,s),[t,s]);await p.waitForTimeout(450);};
 const over=()=>p.evaluate(()=>{const v=document.querySelector(".view.page.on");return v?Math.round(v.scrollHeight-v.clientHeight):0;});
