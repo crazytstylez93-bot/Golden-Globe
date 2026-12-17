@@ -42469,6 +42469,74 @@ TUTOR["main|Painted cities"]=(TUTOR["main|Painted cities"]||"")+"\n\n🦴 Bone 1
 TRICK108.push({id:"ch177",ic:"🦴",t:"Abroad, Bone 17 follows La Cattedrale: once La Cattedrale holds a building in a painted city, Bone 17 may buy houses and put corners in its districts. Their product comes from our buildings on that continent."});
 /* ===================== end v177 ===================== */
 
+/* ===================== v178: need bubbles — what needs you, on the thing itself (Session 107) =====================
+   A small bubble stands over a building, a corner or a district that needs something (the needs the game already names, v117);
+   a click opens the fix. Above the city the bubbles of a place bundle on its seal. On / off in the ⚠️ Problems box. Nothing is stored but G.ui.bb178. */
+const V178={r:13,up:30,tail:7};
+const HELP178="A bubble stands over every building, corner or district that needs you: empty seats, a trap house without a corner, a corner without product, a full store, heat, a threat, a landlord's notice. Click one and the fix opens. Zoomed out, the bubbles of a place gather on its seal with their number. Switch them off here whenever the map should be quiet.";
+function on178(){return !!(G&&G.ui&&G.ui.bb178!==0);}
+/* every need item that names a building, a corner or a district */
+function anchors178(){const out=[],own=new Map((G.own||[]).map(o=>[o.id,o])),crews=((G.sc24||{}).crews)||[],I=new Map(data28()[0].map(x=>[x.id,x]));
+	all117().forEach(X=>(X.it||[]).forEach((it,i)=>{let dist=null,xy=null,key="";const k=String(it.k||"");
+		if(it.bld&&own.has(it.bld)){const o=own.get(it.bld);dist=o.dist;xy=o.x!=null?[o.x,o.y]:null;key="b:"+o.id;}
+		else if(/^c:/.test(k)){const id=k.slice(2),c=crews.find(c=>String(c.id)===id||c.n===id);if(!c)return;dist=c.dist;const m=I.get("c:"+c.id);xy=m&&m.xy||null;key="c:"+c.id;}
+		else if(/^h:/.test(k)){dist=k.slice(2);key="d:"+dist;}
+		else return;
+		let u=null;try{u=unit28(dist);}catch(e){}if(!u||!findPlace(dist))return;out.push({X,i,it,dist,xy,key,u});}));
+	return out;}
+/* the bubbles of the level on screen: one a thing in a city, one a place above it */
+function groups178(){const l=G.ui.level,M=new Map(),add=(k,p,n,a)=>{if(!p)return;if(!M.has(k))M.set(k,{k,p,n,L:[]});M.get(k).L.push(a);};
+	anchors178().forEach(a=>{
+		if(l==="city"){if(!a.u.la)return;const D=GEO.dist[a.dist];add(a.key,a.xy||(D?[D.cx,D.cy]:null),a.it.t,a);}
+		else if(l==="sd"){const z=SD_BY55.get(a.dist);if(!z||z.city!==pcCur120())return;if(a.key[0]==="b"&&z.id!==G.ui.sdDistrict)add("z:"+z.id,[z.x,z.y-30],z.n,a);else add(a.key,a.xy||[z.x,z.y-30],a.key[0]==="d"?z.n:a.it.t,a);}
+		else{if(!inScope28(a.u))return;const [k,n]=grp28(a.u);let p=null;const s=document.querySelector('#map2 #f28 .sl28[data-go28="'+String(k).replace(/"/g,'\\"')+'"]'),m=s&&/translate\(([-\d.]+),([-\d.]+)\)/.exec(s.getAttribute("transform")||"");
+			if(m)p=[+m[1],+m[2]];else{try{p=pos28(a.u);}catch(e){}}add("g:"+k,p,n,a);}});
+	return [...M.values()];}
+function ic178(a){return (a.it.bld?a.X.ic:"")||a.it.ic||a.X.ic||"❗";}/* on a building the need's sign says more than the building's */
+function say178(g){if(g.L.length===1){const it=g.L[0].it;return it.t+(it.s?" — "+it.s:"");}return g.L.length+" things need you: "+g.n;}
+function draw178(force){const lv=G&&G.ui&&G.ui.level;if(!lv)return;const svg=$(lv==="city"?"#map":"#map2");if(!svg)return;
+	const other=lv==="city"?$("#map2 #bb178"):document.querySelector("#map #bb178");if(other)other.remove();
+	let g=svg.querySelector("#bb178");if(!on178()||G.ui.tab&&G.ui.tab!=="map"&&!MAPWIN){if(g)g.remove();draw178.G=[];draw178.sig="";return;}
+	const L=groups178(),ctm=(svg.getScreenCTM&&svg.getScreenCTM())||{a:1},sc=1/(ctm.a||1),sig=lv+"|"+sc.toFixed(4)+"|"+(G.ui.sdDistrict||"")+"|"+L.map(x=>x.k+":"+x.p[0].toFixed(0)+","+x.p[1].toFixed(0)+":"+x.L.map(a=>a.it.k).join("+")).join("~");
+	if(!force&&g&&g.isConnected&&draw178.sig===sig)return;draw178.sig=sig;draw178.G=L;if(g)g.remove();if(!L.length)return;
+	g=document.createElementNS(NS,"g");g.id="bb178";svg.appendChild(g);const R=V178.r,U=V178.up,up=lv==="city"||lv==="sd"?0:6;
+	g.innerHTML=L.map((x,i)=>{const n=x.L.length,hot=x.L.some(a=>a.X.lv==="hot"||a.it.due!=null),ic=ic178(x.L[0]);
+		return `<g class="bb178 ${hot?"hot":""}" data-bb178="${i}" role="button" transform="translate(${x.p[0].toFixed(1)},${x.p[1].toFixed(1)})"><g transform="scale(${sc.toFixed(5)})"><g class="bi178" style="animation-delay:${-(i%7)*.37}s">
+			<path class="bt178" d="M-4 ${-U+R-2} L4 ${-U+R-2} L0 ${-U+R+V178.tail} Z" transform="translate(${up?10:0},${up?-4:0})"/><circle class="bc178" cx="${up?10:0}" cy="${-U-(up?4:0)}" r="${R}"/>
+			<text class="bx178" x="${up?10:0}" y="${-U+5-(up?4:0)}" text-anchor="middle">${ic}</text>
+			${n>1?`<circle class="bn178" cx="${(up?10:0)+R-2}" cy="${-U-R+3-(up?4:0)}" r="7.5"/><text class="bm178" x="${(up?10:0)+R-2}" y="${-U-R+6.5-(up?4:0)}" text-anchor="middle">${n>99?"99":n}</text>`:""}
+		</g></g><title>${esc(say178(x))}</title></g>`;}).join("");}
+/* the click: one need goes straight to its fix; several open a short list */
+function fix178(a){close178();if(!a)return;try{if(MAPWIN)go117({id117:a.X.id,ix117:a.i});else if(a.it.go)go117(a.it.go);else go64(a.X);}catch(e){console.warn("v178",e);}}
+function close178(){const c=document.getElementById("bl178");if(c)c.remove();}
+function open178(i,ev){const g=(draw178.G||[])[i];if(!g)return;if(g.L.length===1)return fix178(g.L[0]);close178();
+	const c=document.createElement("div");c.id="bl178";c.innerHTML=`<div class="bh178"><b>💬 ${g.L.length} things need you</b><span>${esc(g.n)}</span><button class="by178" data-bq178="1" title="Close">✕</button></div><div class="bs178">`+
+		g.L.map((a,j)=>`<div class="br178" data-bg178="${i}|${j}"><span class="bi">${ic178(a)}</span><div><b>${esc(a.it.t)}</b><small>${esc(a.it.s||"")}</small></div><button class="btn62 gd62">GO</button></div>`).join("")+`</div>`;
+	document.body.appendChild(c);const w=c.offsetWidth,h=c.offsetHeight,x=ev?ev.clientX:innerWidth/2,y=ev?ev.clientY:innerHeight/2;c.style.left=Math.max(8,Math.min(x+14,innerWidth-w-8))+"px";c.style.top=Math.max(8,Math.min(y-20,innerHeight-h-8))+"px";}
+document.addEventListener("click",e=>{if(!G||!e.target.closest)return;let x=e.target.closest("[data-bg178]");
+	if(x){e.stopPropagation();const [i,j]=x.dataset.bg178.split("|").map(Number),g=(draw178.G||[])[i];fix178(g&&g.L[j]);return;}
+	if(e.target.closest("[data-bq178]")){e.stopPropagation();close178();return;}
+	x=e.target.closest("[data-bb178]");if(x){e.stopPropagation();e.preventDefault();return;}/* opened on pointerup, below */
+	x=e.target.closest("[data-bt178]");if(x){e.stopPropagation();G.ui.bb178=on178()?0:1;try{draw178(1);put178();}catch(err){console.warn("v178",err);}return;}
+	if(!e.target.closest("#bl178")&&performance.now()-(open178.t||0)>400)close178();},true);
+/* the map captures the pointer for panning, so a bubble is clicked through pointerup + elementFromPoint (like the districts and the candles) */
+{let dn=null;document.addEventListener("pointerdown",e=>{dn=[e.clientX,e.clientY];},true);
+document.addEventListener("pointerup",e=>{if(!dn||!draw178.G||!draw178.G.length||Math.abs(e.clientX-dn[0])+Math.abs(e.clientY-dn[1])>5)return;const t=document.elementFromPoint(e.clientX,e.clientY),x=t&&t.closest&&t.closest("[data-bb178]");if(!x)return;
+	e.stopPropagation();const i=+x.dataset.bb178,ev={clientX:e.clientX,clientY:e.clientY};open178.t=performance.now();setTimeout(()=>open178(i,ev),0);},true);}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close178();});
+/* drawn with the map's own drawing, and again when the needs change (never on a timer of its own) */
+{const _c=draw28c;draw28c=function(){const r=_c.apply(this,arguments);try{draw178();}catch(e){console.warn("v178",e);}return r;};}
+{const _m=draw28m2;draw28m2=function(){const r=_m.apply(this,arguments);try{draw178(1);}catch(e){console.warn("v178",e);}return r;};}
+{const _p=drawSDPins55;drawSDPins55=function(){const r=_p.apply(this,arguments);try{draw178(1);}catch(e){console.warn("v178",e);}return r;};}
+{const _d=draw64;draw64=function(){const r=_d.apply(this,arguments);try{if(G&&G.ui&&G.ui.tab==="map")draw178();}catch(e){console.warn("v178",e);}return r;};}
+/* the switch: one row at the top of the ⚠️ Problems box */
+function put178(){const f=$("#fly28"),k=G&&G.ui.fly28;if(!f||!f.classList.contains("on")||k!=="prob")return;f.querySelectorAll(".bbr178").forEach(e=>e.remove());const hd=f.querySelector(".fh28");if(!hd)return;const on=on178(),n=(draw178.G||[]).reduce((s,g)=>s+g.L.length,0);
+	hd.insertAdjacentHTML("afterend",`<div class="fcs28 ovr176 bbr178"><span class="ovk176">💬 Need bubbles</span><button class="ch28 ovc176 ${on?"on":""}" data-bt178="1" style="--c176:#ffb25c">${on?"ON":"OFF"}</button><span class="bq178">${on?(n?n+" on this map":"nothing needs you here 🍷"):"the map is quiet"}</span>${ii(HELP178)}</div>`);try{positionFilter56();}catch(e){}}
+{const _f=fly28;fly28=function(){const r=_f.apply(this,arguments);try{put178();}catch(e){console.warn("v178",e);}return r;};}
+TUTOR["map|Filters"]+="\n💬 Need bubbles: a bubble over a building, a corner or a district that needs you — click it and the fix opens. Zoomed out they gather on the place's seal with their number. The switch is the first row of ⚠️ Problems.";
+TRICK108.push({id:"tip178",ic:"💬",t:"A bubble on the map marks a building or corner that needs you. Click the bubble: the fix opens right there. Too busy? ⚠️ Problems switches the bubbles off.",sel:'.fbx28[data-fb28="prob"]',lb:"⚠️ Problems"});
+/* ===================== end v178 ===================== */
+
 
 
 
@@ -46837,6 +46905,31 @@ p.ey139.pt141{margin:6px 0 10px}
 @keyframes in176{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.ova176,#ov176 .ovl176{animation:none}}
 /* end v176 css */
+/* v178: need bubbles */
+#bb178 .bb178{cursor:pointer}
+#bb178 .bc178{fill:#f6ead0;stroke:#7a4a1e;stroke-width:1.6}
+#bb178 .bt178{fill:#f6ead0;stroke:#7a4a1e;stroke-width:1.2;stroke-linejoin:round}
+#bb178 .hot .bc178,#bb178 .hot .bt178{stroke:#c0281c;stroke-width:2}
+#bb178 .bx178{font-size:15px;pointer-events:none}
+#bb178 .bn178{fill:#c0281c;stroke:#f6ead0;stroke-width:1.2}
+#bb178 .bm178{font:bold 10px Georgia,serif;fill:#fff;pointer-events:none}
+#bb178 .bi178{animation:bob178 2.8s ease-in-out infinite}
+#bb178 .bb178:hover .bc178{fill:#fff7e0}
+@keyframes bob178{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){#bb178 .bi178{animation:none}}
+#bl178{position:fixed;z-index:9000;width:430px;max-height:60vh;display:flex;flex-direction:column;background:#1a100b;border:1px solid #c9a24a;border-radius:10px;box-shadow:0 12px 40px #000c;color:#f3e2b5;font-family:Georgia,serif}
+#bl178 .bh178{display:flex;align-items:baseline;gap:10px;padding:10px 12px;border-bottom:1px solid #5a3f28}
+#bl178 .bh178 b{font-size:15px}#bl178 .bh178 span{flex:1;color:#e6c46c;font-size:13px}
+#bl178 .by178{background:none;border:0;color:#f3e2b5;font-size:15px;cursor:pointer}
+#bl178 .bs178{overflow:auto;padding:4px 0}
+#bl178 .br178{display:flex;align-items:center;gap:10px;padding:7px 12px;cursor:pointer}
+#bl178 .br178:hover{background:#2a1a10}
+#bl178 .br178 .bi{font-size:20px;width:26px;text-align:center}
+#bl178 .br178 div{flex:1;min-width:0}
+#bl178 .br178 b{display:block;font-size:14px}
+#bl178 .br178 small{display:block;font-size:12.5px;color:#e9d9b0}
+.bbr178 .bq178{font-size:13px;color:#f3e2b5}
+/* end v178 css */
 
 
 

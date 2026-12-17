@@ -714,3 +714,5 @@ Reading tip: convert with `pandoc -t gfm --wrap=none` into the scratchpad and gr
 
 **Session 106, second part (v177) — Bone 17's chapters abroad.** The owner: "ok start v177" (after: "I think we should consider going worldwide with bone 17 … so we can ocupy districts there also"). Built with these calls of mine (to judge after playing): a chapter may open once La Cattedrale holds one building in that painted city (it stays open if that building is later lost while Bone 17 still has a house there); a city without districts gets no chapter; a chapter's corners sell from our buildings on their own continent, never the LA stash, at the line's own price. No new number.
 
+**Session 107 (v178) — need bubbles.** The owner: "Start v178". My calls [PROPOSED], to judge after playing: on by default; the switch in ⚠️ Problems; a bubble 26 px wide; one bubble a thing with a number; a click on one need goes straight to the fix, on more it opens a list; a bundle above the city lists its needs and does not drill down; which needs show = every v117 need that names a building, a corner or a district.
+

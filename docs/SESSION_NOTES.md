@@ -2990,3 +2990,19 @@ Every area of the map in view — continent, country, state / province, city (a 
 
 **Open / said plainly.** A corner abroad sells at the line's own price (the source files give no price a city); its customers come from the district. Open cities abroad have no districts, so no chapter. Nothing new is drawn: a chapter shows as its buildings, its share in the district panel and the Bone 17 colouring. No number is new (no [PROPOSED] value in v177).
 
+## Session 107 — v178: need bubbles (the owner: "Start v178")
+
+**What it is.** The third session of `docs/LIVING_PLAN.md`. A small bubble stands on the map over every building, corner or district that needs something; a click opens the fix. Nothing new is asked of the game: the bubbles are the needs it already names for the row "Needs you" (v117) — every need item that carries a building (`it.bld`), a corner (`c:<crew>`) or a district (`h:<district>`).
+- **What gets a bubble today:** empty seats in a building (👥), a trap house without a corner (💊), a corner without product (📦), a store almost full (📦), heat in a district (🔥), a threat against a building (⚠️), a building without guards at war (🛡️), a landlord's notice (🔑), a building abroad with nowhere to send its goods (v173). A need that names no place (dirty cash, a story, Nonna's match) gets none.
+- **One bubble a thing.** More needs on one building: one bubble with their number; the click opens a short list with a GO a row. One need: the click goes straight to the fix (the same GO as the alert's: the building's file with the spot lit, or the page).
+- **Zoomed out** the bubbles of a place are one bubble on its seal with their number (painted city: one a district, except the chosen district, which shows its buildings; state, country, continent, world: one a place). A click lists them; it does not drill down.
+- **The switch** is the first row of the ⚠️ Problems box (💬 Need bubbles ON / OFF, with the number on this map). On by default; only `G.ui.bb178` is stored.
+- **Cheap:** drawn with the map's own drawing (wrappers of `draw28c`, `draw28m2`, `drawSDPins55`) and when the needs row is drawn (`draw64`), behind a signature — nothing redraws while nothing changes; the bob is a CSS transform and stops under reduced motion. `lag97` 533 ms.
+- **A click through the map:** the Los Angeles map captures the pointer, so a bubble is opened on pointer-up with `elementFromPoint`, like the districts and the candles; the chosen district does not change.
+
+**Checked.** `v178.js` 24/24 at 1440 and 1294; `v117`, `v64`, `v75`, `mw28`, `v28`, `v53`, `v104`, `v106`, `v176`, `v177`, `lag97` at 1440; the group `look` at both heights (all passed but `clicks98` at 1440, see below); `smoke`; `dup.js` 0 twice; `reach.js` only the three kept names.
+
+**An intermittent test, not solved.** In the `look` group `clicks98` failed twice at 1440 ("tab under → crew": the click on Underworld after the Family pages left the Family tab on). Run alone it failed again on the v177 commit and on the v176 commit, and passed on `main` — four failures in a quarter of an hour. Then it passed six times in a row on the v178 file (and at 1294 in the group) and could not be caught with a logging copy. It runs the live clock, so it depends on the game's seed or the hour; whether v176 plays a part is not known.
+
+**Open / said plainly.** The needs list refreshes every 2.5 seconds at most (v64's cache), so a bubble can stand a moment after its need is met. On the world map the bubble of North America stands behind the open panel (fold the panel). In the map window a click sends the fix to the main window (as every GO does there). The bubble for a seat chosen by hand (scientist, lieutenant, commander) comes with v180, as planned.
+

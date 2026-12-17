@@ -716,3 +716,7 @@ Every version: no sideways scrolling at 2560 (Golden Rule, Session 18), old save
 ## Moved from HANDOVER.md in Session 106 (second part)
 
 **The game (Session 104, v174; in `main`):** **ports & landings** (part B): berths (open with a port official on the payroll), coves, airstrips, drop points at sea; Operations › Stock › Ports & Landings. Session notes "Session 104".
+
+## Moved from HANDOVER.md in Session 107
+
+**The game (Session 105, v175; in `main`, merged without the full battery on the owner's word):** **sea & air routes** (overseas logistics, part C — the three-part plan is built). From a berth, a cove or an airstrip abroad: a container ship, a mother ship with speedboats, or a cargo plane, home to the LA stash (by van) or to another continent; it leaves at 100 kg, is paid a run, and every leg can be seized. Logistics › Routes › Sea & Air Routes and a builder popup; explained by ⓘ, an alert, the whisper, the HOW. Session notes "Session 105".
