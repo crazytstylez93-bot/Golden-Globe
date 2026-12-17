@@ -41952,6 +41952,154 @@ function ix172(){try{if(!V172.on||!G)return null;}catch(e){return null;}const X=
       asked for exactly when and as often as before. */
 {const _k=kinAdd121;kinAdd121=function(R){if(!R||R.k121)return _k.apply(this,arguments);let on=0;try{on=V172.on;}catch(e){}const o0=self.OX172;try{self.OX172=on?{}:null;return _k.apply(this,arguments);}finally{self.OX172=o0;}};}
 /* ===================== end v172 ===================== */
+/* ===================== v173: each building abroad holds its own stock (Session 103; overseas logistics, part A) =====================
+   The owner (Session 103): "when going overseas to build farms … how do I link it to a lab, warehouse …" — then "starts session a … everything is explained".
+   Before v173 every building on a continent poured into one pile (G.stock[cont]) and every lab cooked from it: a link changed nothing.
+   1. The pile stays the total of the continent (everything that sells, ships home or counts reads it as before); on top of it each farm, lab and
+      warehouse abroad holds its own goods (G.v173.h[building] = {product: kg}), and goods on the road (G.v173.tr) are part of the total too.
+      Production (monthlyProduction) writes into the building that made it: a lab cooks only from what it holds itself.
+   2. A link (o.to, set with v10Link) is real: once a day a building sends what it makes along its link by truck — it arrives after days that follow
+      the distance; a link only reaches a building on the same continent (home to Los Angeles stays the old ship-home way).
+   3. Room: a farm holds two harvests, a lab and a warehouse their room (cap29); a full farm or lab lets the rest spoil; a truck only takes what
+      fits at the other end. What the total holds and no building does (a deal delivered abroad, an old save's pile) goes to a lab that cooks with it first, then a warehouse.
+   4. Taken from the total by a sale or a shipment home: from the buildings that send home first, then warehouses, labs, farms.
+   5. An old save: the pile is split over its buildings by room, and a farm or lab with no link is linked as it worked before (the nearest lab
+      that cooks the powder, else the nearest warehouse) — told in one alert.
+   6. Screens: the 🔗 chip on every card abroad (Farms, Labs, Warehouses) and a row in the building file open "Where it sends"; "📦 Where it is"
+      on Stock abroad; the country panel on the map lists where each kind can be built.
+   7. Explained (golden rules › tutorial ⓘ, alerts that name the thing): the pages' ⓘ, an ⓘ in every popup, the alert 🔗 with GO that lights the chip,
+      the whisper. Numbers V173 [PROPOSED]. */
+const V173={on:1,farm:2,kmDay:600,dflt:2,min:1,tol:.05,full:.95};
+let PX173=null,K173=0;
+function v173Fix(){if(!G.v173){const old=Object.values(G.stock||{}).some(s=>Object.values(s||{}).some(v=>+v>V173.tol));G.v173={h:{},tr:[],seq:0,mig:old?0:1,log:[]};}return G.v173;}
+function own173(id){return (G.own||[]).find(x=>x.id===id)||null;}
+function cont173(o){try{const d=findPlace(o.dist);return d&&d.cont?d.cont:"";}catch(e){return "";}}
+function ab173(o){return !!(o&&(o.k==="farm"||o.k==="lab"||o.k==="wh")&&cont173(o));}
+function bld173(c){return (G.own||[]).filter(o=>ab173(o)&&cont173(o)===c);}
+function conts173(){return [...new Set((G.own||[]).filter(ab173).map(cont173))];}
+function pn173(k){const P=(typeof PRODUCTS!=="undefined"?PRODUCTS:[]).find(p=>p&&(p.id===k||p[0]===k));return P?(P.n||P[1]):k;}
+function hOf173(id){const V=v173Fix();return V.h[id]||(V.h[id]={});}
+function held173(id){const h=(G.v173&&G.v173.h[id])||{};return Object.values(h).reduce((a,v)=>a+Math.max(0,+v||0),0);}
+function in173(id){return (G.v173?G.v173.tr:[]).filter(x=>x.t===id).reduce((a,x)=>a+x.kg,0);}
+function room173(o){try{if(o.k==="farm"){const S=SPECS.find(s=>s.id===o.spec)||{};return V173.farm*(S.yld||0);}const C=cap29(o);return C&&C.space?C.space:0;}catch(e){return 0;}}
+function free173(o){return Math.max(0,room173(o)-held173(o.id)-in173(o.id));}
+function name173(o){return o?String(o.name||"").split(" — ")[0]:"";}
+function at173(o){try{const d=findPlace(o.dist);return d?d.n:"";}catch(e){return "";}}
+function ll173(o){try{const p=findPlace(o.dist);if(p&&p.lat!=null)return [p.lat,p.lon];const q=place90(o.dist);if(q){for(const k of [q.city,q.id,q.unit]){const r=k&&findPlace(k);if(r&&r.lat!=null)return [r.lat,r.lon];}}}catch(e){}return null;}
+function km173(a,b){const A=ll173(a),B=ll173(b);if(!A||!B)return null;const R=6371,r=Math.PI/180,dl=(B[0]-A[0])*r,dn=(B[1]-A[1])*r,x=Math.sin(dl/2)**2+Math.cos(A[0]*r)*Math.cos(B[0]*r)*Math.sin(dn/2)**2;return Math.round(2*R*Math.asin(Math.sqrt(x)));}
+function days173(a,b){if(a.dist===b.dist)return 1;const k=km173(a,b);return k==null?V173.dflt:1+Math.floor(k/V173.kmDay);}
+/* the building a link reaches by truck (same continent), "home" for a link to Los Angeles, or null */
+function tgt173(o){if(!o||!o.to)return null;if(o.to==="stash")return "home";const t=own173(o.to);if(!t)return null;if(ab173(t))return cont173(t)===cont173(o)?t:null;try{return GEO.dist[t.dist]?"home":null;}catch(e){return null;}}
+/* what a building sends along its link */
+function sends173(o,t){const h=(G.v173&&G.v173.h[o.id])||{};if(o.k==="farm")return ["qp"];if(o.k==="lab"){const mk=o.make||"meth";return Object.keys(h).filter(k=>k===mk||(k!=="qp"&&k!=="coke"));}
+	if(o.k==="wh"){if(t&&t.k==="lab"){const mk=t.make||"meth";return mk==="gr"||mk==="lg"?["qp"]:mk==="crack"?["coke"]:[];}return Object.keys(h);}return [];}
+function input173(o,p){const mk=o.make||"meth";return (p==="qp"&&(mk==="gr"||mk==="lg"))||(p==="coke"&&mk==="crack");}
+function uses173(o,p){if(o.k==="lab"){const mk=o.make||"meth";return p===mk||(p==="qp"&&(mk==="gr"||mk==="lg"))||(p==="coke"&&mk==="crack");}return o.k==="farm"&&p==="qp";}
+function rank173(B,p){const g=o=>tgt173(o)==="home"?0:o.k==="wh"?1:o.k==="lab"?2:3,h=o=>+((G.v173.h[o.id]||{})[p])||0;return B.slice().sort((a,b)=>g(a)-g(b)||h(b)-h(a)||String(a.id).localeCompare(String(b.id)));}
+/* the total and the buildings agree: what the total lost is taken from the buildings, what it holds besides goes into one */
+function rec173(c){const V=v173Fix(),P=stockOf(c),B=bld173(c),keys=new Set(Object.keys(P));B.forEach(o=>Object.keys(V.h[o.id]||{}).forEach(k=>keys.add(k)));V.tr.forEach(x=>{if(x.c===c)keys.add(x.p);});
+	keys.forEach(p=>{const pool=Math.max(0,+P[p]||0);let have=0;B.forEach(o=>{have+=Math.max(0,+((V.h[o.id]||{})[p])||0);});V.tr.forEach(x=>{if(x.c===c&&x.p===p)have+=x.kg;});
+		if(have>pool+V173.tol){let cut=have-pool;for(const o of rank173(B,p)){const h=V.h[o.id];if(!h||!(h[p]>0))continue;const k=Math.min(h[p],cut);h[p]-=k;cut-=k;if(h[p]<=V173.tol)delete h[p];if(cut<=V173.tol)break;}
+			if(cut>V173.tol)V.tr.forEach(x=>{if(cut>V173.tol&&x.c===c&&x.p===p){const k=Math.min(x.kg,cut);x.kg-=k;cut-=k;}});V.tr=V.tr.filter(x=>x.kg>V173.tol);}
+		else if(pool>have+V173.tol){let left=pool-have;const by=A=>A.sort((a,b)=>free173(b)-free173(a)||String(a.id).localeCompare(String(b.id))),I=by(B.filter(o=>o.k==="lab"&&v10Ready(o)&&input173(o,p))),W=by(B.filter(o=>o.k==="wh"&&v10Ready(o))),U=by(B.filter(o=>o.k!=="wh"&&uses173(o,p)&&!I.includes(o)));
+			for(const o of I.concat(W,U)){if(left<=V173.tol)break;const k=Math.min(left,free173(o));if(k<=V173.tol)continue;const h=hOf173(o.id);h[p]=(+h[p]||0)+k;left-=k;}}});}
+function loose173(c){const V=v173Fix(),P=stockOf(c),out={};Object.keys(P).forEach(p=>{let have=0;bld173(c).forEach(o=>{have+=Math.max(0,+((V.h[o.id]||{})[p])||0);});V.tr.forEach(x=>{if(x.c===c&&x.p===p)have+=x.kg;});const l=(+P[p]||0)-have;if(l>V173.tol)out[p]=l;});return out;}
+/* production writes into the building that made it (the total moves with it) */
+function px173(o){const P=stockOf(cont173(o)),h=hOf173(o.id);return new Proxy(h,{set(t,k,v){const d=(+v||0)-(+t[k]||0);t[k]=+v||0;P[k]=(+P[k]||0)+d;return true;},deleteProperty(t,k){P[k]=(+P[k]||0)-(+t[k]||0);delete t[k];return true;}});}
+{const _s=sourceOf;sourceOf=function(o){const M=PX173;if(M&&o&&ab173(o)){let x=M.get(o.id);if(!x){x=px173(o);M.set(o.id,x);}return x;}return _s.apply(this,arguments);};}
+/* a full farm or lab: what does not fit spoils */
+function spill173(c,L){const V=v173Fix(),P=stockOf(c);bld173(c).filter(o=>o.k!=="wh").forEach(o=>{const room=room173(o),h=V.h[o.id]||{};let over=held173(o.id)-room;if(over<=V173.tol||!room)return;
+	const ks=Object.keys(h).sort((a,b)=>(a===(o.make||"")?0:1)-(b===(o.make||"")?0:1));let lost=0;for(const k of ks){if(over<=V173.tol)break;const x=Math.min(h[k],over);h[k]-=x;P[k]=Math.max(0,(+P[k]||0)-x);over-=x;lost+=x;if(h[k]<=V173.tol)delete h[k];}
+	if(lost>0){hist(o.id,`Full: ${num(lost,1)} kg spoiled — there was no room for it. Link it on, or build a warehouse.`);L.push([o.ic+" "+name173(o),num(lost,1)+" kg spoiled ("+at173(o)+")"]);}});}
+{const _m=monthlyProduction;monthlyProduction=function(){let on=0;try{on=V173.on&&G&&(G.own||[]).some(ab173);}catch(e){}if(!on)return _m.apply(this,arguments);
+	try{conts173().forEach(rec173);}catch(e){console.warn("v173 rec",e);}const p0=PX173;PX173=new Map();let r;try{r=_m.apply(this,arguments);}finally{PX173=p0;}
+	try{const L=[];conts173().forEach(c=>{spill173(c,L);rec173(c);});if(L.length)alert({ic:"🌾",imp:1,cat:"ops",title:"Spoiled abroad: no room",lines:["A farm or lab abroad was full, so part of what it made spoiled. Link it on to a lab or a warehouse (🔗 on its card), or give it room."],table:L});}catch(e){console.warn("v173 spill",e);}return r;};}
+/* the old save: a farm or lab with no link is linked as it worked before */
+function mig173(){const V=v173Fix(),L=[];if(V.mig)return;V.mig=1;
+	(G.own||[]).filter(o=>ab173(o)&&o.k!=="wh"&&!o.to).forEach(o=>{const c=cont173(o),B=bld173(c).filter(x=>x.id!==o.id),near=A=>A.sort((a,b)=>(km173(o,a)||0)-(km173(o,b)||0)||String(a.id).localeCompare(String(b.id)))[0];
+		const t=o.k==="farm"?(near(B.filter(x=>x.k==="lab"&&(x.make==="gr"||x.make==="lg")))||near(B.filter(x=>x.k==="wh"))):near(B.filter(x=>x.k==="wh"));
+		if(t){o.to=t.id;hist(o.id,"Linked to "+name173(t)+" ("+at173(t)+") when each building abroad began to hold its own stock.");L.push([o.ic+" "+name173(o),"→ "+t.ic+" "+name173(t)+" ("+at173(t)+")"]);}});
+	conts173().forEach(rec173);
+	if(L.length)alert({ic:"🔗",imp:1,cat:"ops",title:"Your buildings abroad now hold their own stock",lines:["Each farm, lab and warehouse abroad keeps its own goods now, and a link sends them on by truck. The pile was split over your buildings; these had no link and were linked as they worked before — change any of them with 🔗 on its card."],table:L});}
+/* the day: trucks arrive, the total and the buildings agree, trucks leave */
+function daily173(day){if(!(G.own||[]).some(ab173)&&!G.v173)return;const V=v173Fix();mig173();
+	Object.keys(V.h).forEach(id=>{const o=own173(id);if(!o||!ab173(o))delete V.h[id];});
+	V.tr=V.tr.filter(x=>{if(x.d1>day)return true;const t=own173(x.t);if(t&&ab173(t)&&cont173(t)===x.c){const h=hOf173(t.id);h[x.p]=(+h[x.p]||0)+x.kg;hist(t.id,`A truck from ${name173(own173(x.f))||"a building of ours"} arrived: ${num(x.kg,1)} kg ${pn173(x.p)}.`);}return false;});
+	conts173().forEach(c=>{rec173(c);bld173(c).forEach(o=>{const t=tgt173(o);if(!t||t==="home"||!v10Ready(o)||!v10Ready(t))return;if(V.tr.some(x=>x.f===o.id))return;
+		const h=V.h[o.id]||{};let room=free173(t);const d=days173(o,t),sent=[];
+		sends173(o,t).forEach(p=>{const k=Math.min(+h[p]||0,room);if(k<V173.min)return;h[p]-=k;if(h[p]<=V173.tol)delete h[p];room-=k;V.tr.push({id:++V.seq,f:o.id,t:t.id,c,p,kg:k,d0:day,d1:day+d});sent.push(num(k,1)+" kg "+pn173(p));});
+		if(sent.length)hist(o.id,`Sent ${sent.join(", ")} to ${name173(t)} (${at173(t)}) by truck — ${d} day${d>1?"s":""} on the road.`);});});}
+{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);try{if(V173.on&&!(typeof MAPWIN!=="undefined"&&MAPWIN)&&G)daily173(day);}catch(e){console.warn("v173 day",e);}return r;};}
+/* a link only reaches a building on the same continent (or home to Los Angeles, the old way) */
+{const _t=v10LinkTargets;v10LinkTargets=function(o){const L=_t.apply(this,arguments);try{if(V173.on&&ab173(o)){const c=cont173(o);return L.filter(x=>x&&(x.id==="stash"||(ab173(x)?cont173(x)===c:!!GEO.dist[x.dist])));}}catch(e){}return L;};}
+{const _l=v10Link;v10Link=function(id){K173++;return _l.apply(this,arguments);};}
+
+/* ---------- the screens ---------- */
+function tx173(){return "How it works: each farm, lab and warehouse abroad holds its own goods. A link sends what a building makes on to one building on the same continent, by truck, once a day — it arrives after 1 day plus 1 for every "+V173.kmDay+" km. A farm sends its Queens Powder; a lab sends what it cooks and keeps its input; a warehouse sends everything on, or only what a lab cooks with when it is linked to a lab. A truck only takes what fits at the other end. A lab cooks only from what it holds itself. A farm holds "+V173.farm+" harvests; a full farm or lab lets the rest spoil. A sale or a shipment home takes from the buildings that send home first, then warehouses, labs, farms. Goods that arrive on the continent without a building (a deal) go to a lab that cooks with them, else to the warehouse with the most room. [PROPOSED: "+V173.farm+" harvests, "+V173.kmDay+" km a day, the trucks are ours and free; the ports, ships and sea drops come next.]";}
+function chip173(o){const t=tgt173(o),h=held173(o.id),r=room173(o),hr=` · 📦 ${num(h,0)}/${num(r,0)} kg`;
+	if(t==="home")return `<span class="lk173" data-lk173o="${esc(o.id)}" data-tip="Sends home to Los Angeles by your own planes and boats — click to change">🔗 → 🚢 home${hr}</span>`;
+	if(t)return `<span class="lk173" data-lk173o="${esc(o.id)}" data-tip="Sends to ${esc(name173(t))} in ${esc(at173(t))} — click to change">🔗 → ${t.ic} ${esc(at173(t))} · ${days173(o,t)} d${hr}</span>`;
+	return `<span class="lk173 no" data-lk173o="${esc(o.id)}" data-tip="${o.k==="wh"?"Keeps everything here — click to send it on":"Not linked: what it makes stays here until it is full — click to choose where it sends"}">🔗 ${o.k==="wh"?"keeps it":"not linked"}${hr}</span>`;}
+function deco173(root){(root||document).querySelectorAll("[data-lc57farm],[data-lb83p],.eb29[data-oid29]").forEach(el=>{const id=el.dataset.lc57farm||el.dataset.lb83p||el.dataset.oid29,o=own173(id);if(!o||!ab173(o)||el.querySelector(".lk173"))return;el.insertAdjacentHTML("beforeend",chip173(o));});}
+{const _r=renderPage;renderPage=function(id){const r=_r.apply(this,arguments);try{if(id==="ops"&&G.own.some(ab173))deco173(document.querySelector(".view.page.on")||document);}catch(e){}return r;};}
+function lk173(id,noPush){const o=own173(id);if(!o||!ab173(o))return;const c=cont173(o);try{rec173(c);}catch(e){}const V=v173Fix(),h=V.h[o.id]||{},t=tgt173(o),r=room173(o),hd=held173(o.id);
+	const prod=Object.keys(h).filter(k=>h[k]>V173.tol).map(k=>`${num(h[k],1)} kg ${esc(pn173(k))}`).join(" · ")||"nothing yet";
+	const T=v10LinkTargets(o),card=x=>{if(x.id==="stash")return `<div class="tg click op173${o.to==="stash"?" on":""}" data-lk173="${esc(o.id)}|stash"><span>by your own planes and boats, monthly — the old way</span><b>🚢 Home: the LA stash</b></div>`;
+		if(!ab173(x))return `<div class="tg click op173${o.to===x.id?" on":""}" data-lk173="${esc(o.id)}|${esc(x.id)}"><span>home to Los Angeles by your own planes and boats, monthly</span><b>🚢 ${x.ic} ${esc(name173(x))}</b></div>`;
+		const d=days173(o,x),f=free173(x),k=km173(o,x);return `<div class="tg click op173${o.to===x.id?" on":""}" data-lk173="${esc(o.id)}|${esc(x.id)}"><span>${esc(at173(x))}${k!=null?" · "+num(k,0)+" km":""} · 🚚 ${d} day${d>1?"s":""} · room ${num(f,0)} kg${v10Ready(x)?"":" · not ready yet"}</span><b>${x.ic} ${esc(name173(x))}</b></div>`;};
+	const out=V.tr.filter(x=>x.f===o.id),inn=V.tr.filter(x=>x.t===o.id),from=(G.own||[]).filter(x=>x.to===o.id&&ab173(x)),day=Math.floor(G.t);
+	const road=A=>A.map(x=>`<li>🚚 ${num(x.kg,1)} kg ${esc(pn173(x.p))} ${x.f===o.id?"→ "+esc(name173(own173(x.t))):"from "+esc(name173(own173(x.f)))} · ${Math.max(0,x.d1-day)} day${x.d1-day===1?"":"s"} left</li>`).join("");
+	const body=`<div class="lk173p"><div class="kv"><span>📦 Holds ${ii("What this building holds itself. It never sends more than fits at the other end; a full farm or lab lets the rest spoil.")}</span><div>${prod} · <b>${num(hd,0)} / ${num(r,0)} kg</b></div></div>
+	<div class="kv"><span>🔗 Sends to</span><div>${t==="home"?"🚢 home to Los Angeles":t?`${t.ic} ${esc(name173(t))} (${esc(at173(t))}) · 🚚 ${days173(o,t)} day${days173(o,t)>1?"s":""}`:o.to?"⚠️ a building on another continent — nothing moves (ships come with the routes)":o.k==="wh"?"nowhere — it keeps everything":"⚠️ nowhere — it fills up, then spoils"}</div></div>
+	${from.length?`<div class="kv"><span>⬅ Comes in from</span><div>${from.map(x=>`${x.ic} ${esc(name173(x))} (${esc(at173(x))})`).join(" · ")}</div></div>`:""}
+	${out.length||inn.length?`<h4>On the road</h4><ul class="rd173">${road(out.concat(inn))}</ul>`:""}
+	<h4>Choose where it sends ${ii(tx173())}</h4><div class="gr173">${T.map(card).join("")}<div class="tg click op173${!o.to?" on":""}" data-lk173="${esc(o.id)}|"><span>${o.k==="wh"?"a store of its own":"what it makes waits here"}</span><b>✖ Keep it here</b></div></div>
+	${T.length?"":`<p>${lockbox("No other farm, lab or warehouse of ours on this continent yet. Build one in Operations, or click a country on the map to see where each kind fits.")}</p>`}
+	<p><button class="btn62" data-wh173="${esc(c)}">📦 Everything on this continent</button></p></div>`;
+	pop62("lk173:"+o.id,{ic:"🔗",kick:"WHERE IT SENDS",title:o.ic+" "+esc(name173(o))+" · "+esc(at173(o)),body,w:1180},noPush);}
+function where173(c,noPush){try{rec173(c);}catch(e){}const V=v173Fix(),B=bld173(c),day=Math.floor(G.t),L=loose173(c),pr=h=>Object.keys(h||{}).filter(k=>h[k]>V173.tol).map(k=>`${num(h[k],1)} ${esc(pn173(k))}`).join(" · ")||"—";
+	const rows=B.map(o=>{const t=tgt173(o);return `<tr><td><a href="#" data-lk173o="${esc(o.id)}">${o.ic} ${esc(name173(o))}</a></td><td>${esc(at173(o))}</td><td>${pr(V.h[o.id])}</td><td>${num(held173(o.id),0)} / ${num(room173(o),0)}</td><td>${t==="home"?"🚢 home":t?"→ "+t.ic+" "+esc(at173(t)):o.k==="wh"?"keeps it":"⚠️ not linked"}</td></tr>`;}).join("");
+	const road=V.tr.filter(x=>x.c===c).map(x=>`<tr><td>🚚 on the road</td><td>${esc(at173(own173(x.f)))} → ${esc(at173(own173(x.t)))}</td><td>${num(x.kg,1)} ${esc(pn173(x.p))}</td><td>${Math.max(0,x.d1-day)} d left</td><td></td></tr>`).join("");
+	const ls=Object.keys(L).length?`<tr><td>📦 not in a building</td><td>waiting on the continent</td><td>${pr(L)}</td><td></td><td>goes to a lab that cooks with it, else a warehouse with room</td></tr>`:"";
+	let cn=c;try{cn=CNAME21[c]||c;}catch(e){}
+	pop62("wh173:"+c,{ic:"📦",kick:"WHERE THE GOODS ARE",title:esc(cn),body:`<p>Every building of ours on ${esc(cn)}, what it holds and where it sends it. ${ii(tx173())}</p><table class="tb173"><tr><th>Building</th><th>Where</th><th>Holds (kg)</th><th>Full</th><th>Sends to</th></tr>${rows}${road}${ls}</table>`,w:1300},noPush);}
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-lk173o],[data-lk173],[data-wh173]");if(!a)return;e.stopPropagation();e.preventDefault();
+	if(a.dataset.lk173o){lk173(a.dataset.lk173o);return;}if(a.dataset.wh173){where173(a.dataset.wh173);return;}
+	const [id,to]=a.dataset.lk173.split("|");v10Link(id,to||null);try{toast(to?"🔗 Linked.":"🔗 It keeps what it makes now.");}catch(x){}lk173(id,true);},true);
+/* the building file: one row */
+{const _r=rowsFor39b;rowsFor39b=function(o){const R=_r.apply(this,arguments);try{if(ab173(o))R.push(["🔗","Sends to",`<button class="bx91" data-lk173o="${esc(o.id)}">${chip173(o).replace(/<[^>]+>/g,"").replace(/^🔗 /,"")}</button>`]);}catch(e){}return R;};}
+/* Stock abroad: where it is */
+{const _f=v10ForeignStock;v10ForeignStock=function(){let h=_f.apply(this,arguments);try{h=h.replace(/(<button class="btn gold" data-shiphome="([a-z]+)">🚢 Ship home<\/button>)/g,'$1 <button class="btn" data-wh173="$2" data-tip="Which building holds it, what is on the road">📦 Where it is</button>');}catch(e){}return h;};}
+/* the country panel: where each kind fits */
+function build173(cn){const pl=(placesIn23(cn)||[]).filter(r=>r&&r.cont);if(!pl.length)return "";const K=[["farm","🌾 Farm"],["lab","⚗️ Lab"],["wh","🏦 Warehouse"]];
+	const line=([k,n])=>{const S=SPECS.find(s=>s.k===k&&s.s==="S")||SPECS.find(s=>s.k===k);if(!S)return "";const fit=[],why=[];pl.forEach(r=>{try{const f=specFits(S,r);if(f[0]&&freeSlots(r,k))fit.push(r);else why.push(f[1]||"no free slot");}catch(e){}});
+		return `<div class="kv bd173"><span>${n}</span><div>${fit.length?fit.map(r=>`<span class="tg click" data-place23="${esc(r.id)}"><b>📍 ${esc(r.n)}</b></span>`).join(" "):"none here now: "+esc(why[0]||"no place fits")}</div></div>`;};
+	const mine=(G.own||[]).filter(o=>ab173(o)&&(findPlace(o.dist)||{}).country===cn);
+	return `<h4 class="h173">🏗️ Build in ${esc(cn)} ${ii("Where each kind of building can stand in this country right now. A farm needs jungle or mountain land and the land rights of the continent; a lab needs farmland (a small one an industrial area); a warehouse an industrial area, a port or an airport. Click a place to open it and buy. In a city with districts you pick the district on its own map. Then link them with 🔗 on their cards: farm → lab → warehouse.")}</h4>${K.map(line).join("")}${mine.length?`<p><button class="btn" data-wh173="${esc(cont173(mine[0]))}">📦 Where the goods are (${mine.length} building${mine.length>1?"s":""} here)</button></p>`:""}`;}
+{const _c=ctryPanel23;ctryPanel23=function(){let h=_c.apply(this,arguments);try{h+=build173(G.ui.selCtry23);}catch(e){console.warn("v173 ctry",e);}return h;};}
+
+/* ---------- explained ---------- */
+/* what needs the player: a farm or lab with nowhere to send, a full one, a lab with nothing to cook (read once a day and after a link changes) */
+let N173={k:"",L:[]};
+function need173(){if(!G||!G.v173)return [];const k=Math.floor(G.t)+"|"+G.own.length+"|"+G.v173.seq+"|"+K173;if(N173.k===k)return N173.L;const V=G.v173,L=[];
+	(G.own||[]).filter(o=>ab173(o)&&v10Ready(o)).forEach(o=>{const t=tgt173(o),hd=held173(o.id),r=room173(o);
+		if(o.k!=="wh"&&!t&&hd>=V173.min)L.push({o,w:"no link: "+num(hd,0)+" kg wait here"+(r&&hd>=r*V173.full?" — full, the rest spoils":"")});
+		else if(o.k!=="wh"&&r&&hd>=r*V173.full)L.push({o,w:"full ("+num(hd,0)+" / "+num(r,0)+" kg): the next "+(o.k==="farm"?"harvest":"batch")+" spoils"});
+		else if(o.k==="lab"&&uses173(o,"qp")&&!((V.h[o.id]||{}).qp>V173.tol)&&!in173(o.id)&&!(G.own||[]).some(x=>x.to===o.id))L.push({o,w:"nothing to cook: no farm or warehouse sends it Queens Powder"});});
+	N173={k,L};return L;}
+function sec173(o){return o.k==="farm"?"Farms":o.k==="lab"?"Labs":"Warehouses";}
+KIND117.lk173={sp:"under",st:"LINKED",c:"i",v:["{L}, {a} has nowhere to send what it makes. Give it a road.","What we grow abroad waits on the farm, {L}. Link it to a lab.","{a} is filling up, {L}. Send it on before it spoils."]};
+{const _na=needsAll64;needsAll64=function(){const out=_na.apply(this,arguments);try{const L=need173();if(L.length)out.push({id:"lk173",ic:"🔗",lv:"wat",u:25,t:L.length===1?name173(L[0].o)+" abroad: "+L[0].w.split(":")[0]:L.length+" buildings abroad need a link",s:"Each building abroad holds its own goods; a link sends them on by truck. 🔗 on its card chooses where it sends.",go:["tab","ops",sec173(L[0].o)]});}catch(e){}return out;};}
+{const _i=items117;items117=function(x){try{if(kOf117(x)==="lk173")return need173().map(({o,w})=>it117("lk173:"+o.id,o.ic,name173(o),at173(o)+" · "+w,{bld:o.id,go:{tab:"ops",sec:sec173(o),sel:[`.view.page.on [data-lk173o="${o.id}"]`],txt:"Click: choose where it sends"}}));}catch(e){}return _i.apply(this,arguments);};}
+MIS108.push({id:"lk173",ic:"🔗",when:()=>need173().some(x=>x.o.k!=="wh"&&!tgt173(x.o)),t:()=>{const x=need173().find(x=>x.o.k!=="wh"&&!tgt173(x.o));return `${name173(x.o)} in ${at173(x.o)} has nowhere to send what it makes — it waits there until the building is full, then spoils. 🔗 on its card links it to a lab or a warehouse on the same continent.`;},
+	go:()=>{const x=need173().find(x=>x.o.k!=="wh"&&!tgt173(x.o));if(!x)return;manage("ops",sec173(x.o));setTimeout(()=>spot107(`.view.page.on [data-lk173o="${x.o.id}"]`,"Choose where it sends"),350);}});
+(()=>{const add=(k,t)=>{TUTOR[k]=(TUTOR[k]?TUTOR[k]+"\n":"")+t;};
+	add("ops|Farms","🔗 Abroad (since v173) every farm holds its own harvest: the 🔗 on its card says where it sends it (a lab that cooks Queens Powder, or a warehouse on the same continent) and how full it is. Not linked, the harvest waits on the farm; a farm holds "+V173.farm+" harvests, then the rest spoils.");
+	add("ops|Labs","🔗 Abroad (since v173) a lab cooks only from what it holds itself: link a farm to it (🔗 on the farm's card), and use the 🔗 on the lab's card to send what it cooks on to a warehouse.");
+	add("ops|Warehouses","🔗 Abroad (since v173) a warehouse holds its own goods: deals delivered on the continent land in a lab that cooks with them, else in the warehouse with the most room. 🔗 on its card sends everything on to another warehouse, or to a lab what the lab cooks with. 📦 Where it is (Stock abroad) shows every building and every truck.");
+	add("ops|Building file","🔗 Sends to (a farm, lab or warehouse abroad): where it sends what it makes, by truck, and how full it is.");
+	try{TUTOR["ops|Farms & Labs"]=TUTOR["ops|Farms & Labs"]+"\n"+TUTOR["ops|Farms"].split("\n").pop();}catch(e){}})();
+/* ===================== end v173 ===================== */
 
 
 
@@ -46280,6 +46428,20 @@ p.ey139.pt141{margin:6px 0 10px}
 .pg170{margin:0;padding-left:18px}
 .pg170 li{margin:2px 0}
 /* end v170 css */
+/* v173: each building abroad holds its own stock */
+.lk173{display:block;margin-top:4px;padding:2px 7px;border:1px solid #b8913a;border-radius:9px;background:rgba(184,145,58,.14);color:#f0dfb4;font-size:12px;line-height:1.35;cursor:pointer;white-space:normal;text-align:left}
+.lk173:hover{background:rgba(184,145,58,.3)}
+.lk173.no{border-color:#9b3b2e;background:rgba(155,59,46,.22);color:#f3d2c4}
+.lk173p .kv{margin:4px 0}
+.gr173{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:8px;margin:6px 0 10px}
+.op173.on{outline:2px solid #e6c46c;background:rgba(230,196,108,.16)}
+.rd173{margin:4px 0 8px 18px;padding:0}
+.tb173{width:100%;border-collapse:collapse}
+.tb173 th,.tb173 td{padding:5px 8px;border-bottom:1px solid rgba(184,145,58,.3);text-align:left}
+.tb173 th{color:#e6c46c}
+.h173{margin:10px 0 4px}
+.bd173 .tg{display:inline-block;margin:2px 4px 2px 0}
+/* end v173 css */
 
 
 
