@@ -704,3 +704,11 @@ Every version: no sideways scrolling at 2560 (Golden Rule, Session 18), old save
 ## Session 103 (the long paragraph; shortened in the handover in Session 104)
 
 **The game (Session 103, v173; on the work branch, not in `main`):** **each building abroad holds its own stock** (overseas logistics, part A of three). A farm, lab and warehouse abroad keep their own goods; the 🔗 on each card links it to a building on the same continent and trucks carry the goods (days by distance); a lab cooks only what it holds; a full farm or lab spoils. The map's country panel lists where a farm, a lab and a warehouse can be built. Explained by ⓘ, an alert whose GO lights the 🔗, the whisper. Next: part B (a port berth, an airstrip, a cove landing, a drop point at sea), part C (routes with legs). Session notes "Session 103".
+
+## Session 104 (the long paragraph; shortened in the handover in Session 105)
+
+**The game (Session 104, v174 — newest; on the work branch, not in `main`):** **ports & landings** (overseas logistics, part B of three). A rented port berth opens only with a port official of the place on the payroll; a cove landing on open coast; an airstrip on farmland or desert; a drop point at sea lists our coves and berths within 150 km. Abroad they hold goods and take part in the 🔗 links. Operations › Stock › Ports & Landings, the map card and the country panel list them. Explained by ⓘ, an alert whose GO lights the row, the whisper, the HOW. Next: part C (routes with legs). Session notes "Session 104".
+
+## Session 103 (moved from the handover in Session 105)
+
+**The game (Session 103, v173; on the work branch, not in `main`):** **each building abroad holds its own stock** (part A): trucks carry goods along the 🔗 links on one continent; a lab cooks only what it holds; the country panel lists where to build. Session notes "Session 103".

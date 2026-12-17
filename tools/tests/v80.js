@@ -17,7 +17,7 @@ await p.evaluate(()=>{G.cash+=5e7;G.dirty+=2e7;G.rep.respect=20;G.payroll=G.payr
 /* 1. the tabs */
 r=await p.evaluate(()=>({subs:SUBS.logistics.join("|"),m:MERGE26.logistics.map(m=>m[0]+":"+m[1].join(",")).join(" / "),menu:items54("logistics").map(x=>x[1]||x.t||x).join("|"),tut:["Fleet Shop","Cargo Runs","Contractors","Routes","Cash Runs","Map"].every(k=>!!TUTOR["logistics|"+k])}));
 /* v103: Cash Runs + Cargo Runs + Contractors = Runs; the Map tab reads Network on screen */ok(r.subs==="Map|Fleet Shop|Runs|Routes","Logistics reads Map · Fleet Shop · Runs · Routes ("+r.subs+")");
-ok(/Fleet Shop:Fleet \/ Runs:Cash Runs,Cargo Runs,Contractors \/ Routes:Distribution$/.test(r.m)&&r.tut,"Runs holds Cash Runs, the vehicles by job and the Contractors; Routes is Distribution alone; every tab has its tutorial");
+ok(/Fleet Shop:Fleet \/ Runs:Cash Runs,Cargo Runs,Contractors \/ Routes:Distribution,Sea & Air Routes$/.test(r.m)&&r.tut,"Runs holds Cash Runs, the vehicles by job and the Contractors; Routes is Distribution and (since v175) Sea & Air Routes; every tab has its tutorial");
 await go("logistics","Map");
 r=await p.evaluate(()=>{const v=$("#v-logistics");return {links:v.querySelectorAll("[data-lgs23]").length,txt:/Cash runs|🏍️ Contractors|🧭 Distribution/.test(v.querySelector(".tb77")?v.querySelector(".tb77").innerText:""),map:!!v.querySelector("#lg23"),bar:[...v.querySelectorAll(".sub button")].map(x=>x.textContent.trim()).join("|")};});
 ok(r.links===0&&!r.txt&&r.map,"Logistics › Map: the five link buttons are gone, the map stays");ok(r.bar==="Network|Fleet Shop|Runs|Routes","the sub-tab bar shows the four tabs in the owner's order ("+r.bar+")");
@@ -131,7 +131,7 @@ ok(r.n>=3&&/Mongols MC/.test(r.txt)&&/Los Angeles → Houston/.test(r.txt)&&/pul
 /* 7. Routes: Distribution with four boxes that open popups */
 await go("logistics","Distribution");
 r=await p.evaluate(()=>{const v=$("#v-logistics"),bx=[...v.querySelectorAll(".bx80 [data-pop80]")];return {sub:G.ui.sub.logistics,n:bx.length,names:bx.map(x=>x.dataset.pop80).join("|"),vals:bx.map(x=>x.querySelector("em").textContent).join("|"),tiles:v.querySelectorAll("[data-sec26]").length,flow:!!v.querySelector(".v9flow")};});
-ok(r.sub==="Routes"&&r.flow&&r.tiles===0,"Routes is the Distribution page, without section tiles");ok(r.n===4&&r.names==="Transport Planner|Routes|Shipments|World Routes","four boxes on it: "+r.names+" ("+r.vals+")");
+ok(r.sub==="Routes"&&r.flow&&r.tiles===2,"Routes opens on the Distribution page; since v175 two section tiles (Distribution, Sea & Air Routes) "+r.tiles);ok(r.n===4&&r.names==="Transport Planner|Routes|Shipments|World Routes","four boxes on it: "+r.names+" ("+r.vals+")");
 ok(await over()<=2,"Distribution with its boxes is one view");
 await p.screenshot({path:'shots/v80_routes.png'});
 for(const s of ["Transport Planner","Routes","Shipments"]){

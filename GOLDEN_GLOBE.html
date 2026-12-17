@@ -42209,6 +42209,135 @@ MIS108.push({id:"pt174",ic:"⚓",when:()=>need174().some(x=>berth174(x.o)),t:()=
 	add("ops|Stock","⚓ Ports & Landings (since v174): berths, coves, airstrips and drop points at sea — open or closed, what they hold, where they can stand.");
 	add("ops|Warehouses","⚓ Abroad (since v174) a berth, a cove or an airstrip holds goods like a warehouse: link to one with 🔗. Ops › Stock › Ports & Landings lists them.");})();
 /* ===================== end v174 ===================== */
+/* ===================== v175: sea & air routes — legs from our points abroad, home or to another continent (Session 105, part C of three) ===================== */
+/* Numbers [PROPOSED]. A route starts at a berth, a cove or an airstrip abroad that holds goods (v173 ledger) and ends at a point of ours on another continent or at home in Los Angeles. */
+const V175={on:1,min:100,laLL:[33.75,-118.25],kmNone:5000,boatRisk:6,heatLA:25,fed:3,self:3,
+	leg:{ship:{n:"Container ship",ic:"🚢",cap:12000,cost:150000,kmDay:700,port:3,risk:4,w:"at sea"},
+		mother:{n:"Mother ship",ic:"🛳️",cap:3000,cost:90000,kmDay:500,port:1,risk:6,w:"at sea"},
+		boat:{n:"Speedboats",ic:"🚤",cap:3000,cost:15000,days:1,risk:4,w:"running in to the coast"},
+		plane:{n:"Cargo plane",ic:"✈️",cap:1500,cost:80000,kmDay:5000,port:1,risk:7,w:"in the air"},
+		van:{n:"Van",ic:"🚐",cap:1e9,cost:2000,days:1,risk:1,w:"on the road to the stash"}}};
+function v175Fix(){return G.v175||(G.v175={rt:[],run:[],seq:0,log:[]});}
+function log175(t){const V=v175Fix();V.log.push({d:Math.floor(G.t),t});if(V.log.length>40)V.log.splice(0,V.log.length-40);}
+function home175(o){try{return !!(o&&GEO.dist[o.dist]);}catch(e){return false;}}
+function cont175(o){return !o?"":home175(o)?"home":cont173(o);}
+function ll175(o){return home175(o)?V175.laLL:ll173(o);}
+function km175(a,b){const A=ll175(a),B=ll175(b);if(!A||!B)return null;const R=6371,r=Math.PI/180,dl=(B[0]-A[0])*r,dn=(B[1]-A[1])*r,x=Math.sin(dl/2)**2+Math.cos(A[0]*r)*Math.cos(B[0]*r)*Math.sin(dn/2)**2;return Math.round(2*R*Math.asin(Math.sqrt(x)));}
+function wn175(o){return o?(home175(o)?at173(o)+", Los Angeles":at173(o)):"";}
+/* what a start can do and where it can go */
+function kinds175(o){if(!o||!ab173(o))return [];const S=sp174(o);return S.port174?["ship","mother"]:S.cove174?["mother"]:o.k==="strip"?["plane"]:[];}
+function ends175(o,k){const c=cont175(o);return (G.own||[]).filter(x=>x.id!==o.id&&cont175(x)&&cont175(x)!==c&&(k==="ship"?berth174(x):k==="mother"?x.k==="drop":x.k==="strip"));}
+function cove175(d){const R=reach174(d).filter(r=>v10Ready(r.x)&&open174(r.x));return R.length?R[0]:null;}
+function shut175(o){if(!o||home175(o))return "";try{const c=String((findPlace(o.dist)||{}).country||"").replace(/\s*\(.*\)$/,"");if(c&&c!==USA23&&rv163(c)<=V163.port.enemy)return c;}catch(e){}return "";}
+/* "" when the route can run now; else what it needs, in words the HOW reads */
+function why175(f,k,d){if(!f||!d)return "The start or the end of this route is gone";
+	if(!v10Ready(f))return wn175(f)+" is not ready yet — opens on "+fmtDate(f.ready);if(!v10Ready(d))return wn175(d)+" is not ready yet — opens on "+fmtDate(d.ready);
+	if(berth174(f)&&!open174(f))return lock174(findPlace(f.dist));if(k==="ship"&&!open174(d))return lock174(findPlace(d.dist));
+	if(k==="mother"&&!cove175(d))return "Needs a cove or a berth of ours within "+V174.boatKm+" km of the drop point at "+wn175(d)+" (the speedboats' reach)";
+	const s=shut175(f)||shut175(d);if(s)return "The ports of "+s+" are shut to us — the government there is our enemy (Finances › Law raises the meter)";return "";}
+function risk175(t,km,a){const l=V175.leg[t];let r=l.risk;if(t==="boat")r+=(km||0)/V174.boatKm*V175.boatRisk;if(t==="van"){try{r+=((G.heat||{})[a.dist]||0)/V175.heatLA;}catch(e){}}
+	r=r*(1-seizePct()/100)*(1+(G.heatFed||0)/100);return Math.round(Math.min(60,Math.max(.5,r))*10)/10;}
+function legs175(f,k,d){const L=[],K=V175.leg,mk=(t,a,b,km)=>{const l=K[t],days=l.days||(l.port+Math.ceil((km==null?V175.kmNone:km)/l.kmDay));return {t,a:a.id,b:b==="stash"?"stash":b.id,km:km==null?null:Math.round(km),days,cost:l.cost,risk:risk175(t,km,a)};};
+	if(!f||!d)return L;
+	if(k==="ship"){L.push(mk("ship",f,d,km175(f,d)));if(home175(d))L.push(mk("van",d,"stash",0));}
+	else if(k==="mother"){L.push(mk("mother",f,d,km175(f,d)));const c=cove175(d);if(c){L.push(mk("boat",d,c.x,c.k));if(home175(c.x))L.push(mk("van",c.x,"stash",0));}}
+	else if(k==="plane")L.push(mk("plane",f,d,km175(f,d)));
+	return L;}
+function odds175(L){return Math.round((1-L.reduce((a,l)=>a*(1-l.risk/100),1))*1000)/10;}
+function inb175(id){return (G.v175?G.v175.run:[]).filter(x=>!x.done&&x.L.length&&x.L[x.L.length-1].b===id).reduce((a,x)=>a+x.kg,0);}
+function load175(f,L){const h=(G.v173&&G.v173.h[f.id])||{};let cap=Math.min(...L.map(l=>V175.leg[l.t].cap));const last=L[L.length-1];
+	if(last&&last.b!=="stash"){const t=own173(last.b);cap=Math.min(cap,t?Math.max(0,free173(t)-inb175(t.id)):0);}
+	const out={};let left=cap;Object.keys(h).filter(p=>h[p]>V173.tol).sort((a,b)=>h[b]-h[a]||a.localeCompare(b)).forEach(p=>{const k=Math.floor(Math.min(h[p],left)*10)/10;if(k>V173.tol){out[p]=k;left-=k;}});return out;}
+function sum175(o){return Object.values(o||{}).reduce((a,v)=>a+(+v||0),0);}
+function pkg175(o){return Object.keys(o||{}).map(p=>`${num(o[p],0)} kg ${pn173(p)}`).join(", ");}
+/* a route: make, send, step, land */
+function mk175(f,k,d){const V=v175Fix(),F=own173(f),D=own173(d);if(!F||!D||!kinds175(F).includes(k)||!ends175(F,k).some(x=>x.id===d))return null;if(V.rt.some(r=>r.f===f&&r.k===k&&r.d===d))return null;
+	const r={id:"rt"+(++V.seq),f,k,d,on:1,n:`${at173(F)} → ${wn175(D)}`,day:Math.floor(G.t),kg:0,lost:0,runs:0};V.rt.push(r);hist(F.id,`A route starts here: ${V175.leg[k].n} to ${wn175(D)}.`);log175("New route: "+r.n);K173++;return r;}
+function go175(r,day,hand){const V=v175Fix(),f=own173(r.f),d=own173(r.d),w=why175(f,r.k,d);if(w)return w;if(V.run.some(x=>x.r===r.id&&!x.done))return "A run of this route is still on the way";
+	try{rec173(cont173(f));}catch(e){}const L=legs175(f,r.k,d);if(!L.length||(r.k==="mother"&&L.length<2))return "The route has no way in";
+	const ld=load175(f,L),kg=sum175(ld);if(kg<(hand?V173.min:V175.min))return hand?wn175(f)+" holds nothing to send"+(L[L.length-1].b!=="stash"?" (or the end has no room)":""):"waits";
+	const cost=L.reduce((a,l)=>a+l.cost,0);if(clean()+G.dirty<cost)return "Not enough money: "+money(cost)+" a run";
+	const x=Math.min(cost,G.dirty);G.dirty-=x;payClean(cost-x);
+	const h=hOf173(f.id),P=stockOf(cont173(f));Object.keys(ld).forEach(p=>{h[p]=(+h[p]||0)-ld[p];if(h[p]<=V173.tol)delete h[p];P[p]=Math.max(0,(+P[p]||0)-ld[p]);});
+	V.run.push({id:++V.seq,r:r.id,n:r.n,p:ld,kg,L,i:0,d0:day,t1:day+L[0].days,cost});r.runs=(r.runs||0)+1;K173++;
+	hist(f.id,`Sent ${pkg175(ld)} on the route to ${wn175(d)}: ${L.map(l=>V175.leg[l.t].n.toLowerCase()).join(" → ")}, ${money(cost)}.`);log175(`${r.n}: ${num(kg,0)} kg left (${money(cost)}).`);return "";}
+function step175(x,day){const V=v175Fix(),l=x.L[x.i],K=V175.leg[l.t],r=V.rt.find(z=>z.id===x.r);
+	if(frac(G.seed,"r175",x.id,x.i)*100<l.risk){x.done=1;if(r)r.lost=(r.lost||0)+x.kg;G.heatSelf=(G.heatSelf||0)+V175.self;G.heatFed=(G.heatFed||0)+V175.fed;
+		const at=own173(l.t==="boat"?l.b:l.a);try{if(at&&home175(at)&&G.heat&&G.heat[at.dist]!=null)G.heat[at.dist]=clamp(G.heat[at.dist]+6,0,100);}catch(e){}
+		V.last={d:day,r:x.r,kg:x.kg,t:l.t};log175(`${x.n}: seized on the ${K.n.toLowerCase()} — ${num(x.kg,0)} kg lost.`);
+		alert({ic:"🚨",imp:1,cat:"law",title:"Seized: "+x.n,lines:[`${pkg175(x.p)} was taken on the ${K.n.toLowerCase()} leg${at?" near "+wn175(at):""}. The goods and the ${money(x.cost)} are gone.`,`The chance of this leg was ${l.risk} %. Officials on the payroll lower every leg; federal heat raises it (Logistics › Routes › Sea & Air Routes ⓘ).`]});return;}
+	x.i++;if(x.i<x.L.length){x.t1=day+x.L[x.i].days;return;}
+	x.done=1;const last=x.L[x.L.length-1];if(r)r.kg=(r.kg||0)+x.kg;
+	if(last.b==="stash"){G.stash=G.stash||{};Object.keys(x.p).forEach(p=>{G.stash[p]=(G.stash[p]||0)+x.p[p];});}
+	else{const t=own173(last.b);if(t){const h=hOf173(t.id),P=stockOf(cont173(t));Object.keys(x.p).forEach(p=>{h[p]=(+h[p]||0)+x.p[p];P[p]=(+P[p]||0)+x.p[p];});hist(t.id,`Landed from ${x.n.split(" → ")[0]}: ${pkg175(x.p)}.`);}}
+	K173++;log175(`${x.n}: ${num(x.kg,0)} kg landed.`);alert({ic:V175.leg[x.L[0].t].ic,imp:1,cat:"ship",title:`Landed: ${num(x.kg,0)} kg — ${x.n}`,lines:[`${pkg175(x.p)} ${last.b==="stash"?"is in the LA stash":"waits at "+wn175(own173(last.b))+" (its 🔗 sends it on)"}.`]});}
+function daily175(day){if(!G.v175)return;const V=G.v175;V.run.forEach(x=>{let n=0;while(!x.done&&day>=x.t1&&n++<8)step175(x,day);});V.run=V.run.filter(x=>!x.done);
+	V.rt.forEach(r=>{if(!own173(r.f)||!own173(r.d)){r.on=0;return;}if(r.on)go175(r,day,false);});}
+{const _d=dayTick;dayTick=function(day){const out=_d.apply(this,arguments);try{if(V175.on&&!MAPWIN)daily175(day);}catch(e){console.warn("v175",e);}return out;};}
+/* the state of a route in words */
+function st175(r){const V=v175Fix(),x=V.run.find(z=>z.r===r.id&&!z.done),f=own173(r.f),d=own173(r.d),day=Math.floor(G.t);
+	if(x){const l=x.L[x.i],K=V175.leg[l.t];return {c:"go",t:`${K.ic} ${K.w} — leg ${x.i+1} of ${x.L.length}, ${Math.max(0,x.t1-day)} d left · ${num(x.kg,0)} kg`};}
+	if(!f||!d)return {c:"no",t:"⚠️ the start or the end is gone"};if(!r.on)return {c:"off",t:"⏸ paused"};
+	const w=why175(f,r.k,d);if(w)return {c:"no",t:"🔒 "+w};const hd=held173(f.id),cost=legs175(f,r.k,d).reduce((a,l)=>a+l.cost,0);
+	if(hd>=V175.min&&clean()+G.dirty<cost)return {c:"no",t:"🔒 Not enough money: "+money(cost)+" a run"};
+	return {c:"ok",t:`✅ ready — leaves when ${wn175(f)} holds ${V175.min} kg (now ${num(hd,0)})`};}
+function chain175(L){return L.map(l=>{const K=V175.leg[l.t];return `<span class="lg175">${K.ic} ${K.n} · ${l.days} d · ${l.risk} %</span>`;}).join(" → ");}
+function tx175(){const K=V175.leg,row=k=>`${K[k].n} ${K[k].cap<1e8?"up to "+num(K[k].cap,0)+" kg, ":""}${money(K[k].cost)} a run, ${K[k].days?K[k].days+" day":K[k].port+" days in port + 1 day a "+num(K[k].kmDay,0)+" km"}, ${K[k].risk} % to be seized`;
+	return "How it works: a route starts at a berth, a cove or an airstrip of ours abroad and ends at a point of ours on another continent, or at home in Los Angeles. A berth sends a container ship to another berth, or a mother ship to a drop point at sea; a cove sends a mother ship; an airstrip a cargo plane to another airstrip. At a drop point our speedboats take the bales to the nearest cove or berth of ours within "+V174.boatKm+" km; at home a van brings it all to the LA stash; abroad it waits at the landing point, and its 🔗 sends it on. A route leaves by itself when its start holds "+V175.min+" kg and nothing of it is on the way (SEND NOW sends any amount); each run is paid when it leaves, from dirty money first. Every leg can be seized: the chance below, lower with officials on our payroll (Finances › Bribes & Law), higher with federal heat; speedboats +"+V175.boatRisk+" % over the full "+V174.boatKm+" km, the van + the heat of the district. A seizure loses that run's goods and money and adds heat. A berth at either end must be open (a port official on the payroll); ports shut to us by a hostile government stop the route. Legs: "+["ship","mother","boat","plane","van"].map(row).join("; ")+". [PROPOSED: every number here.]";}
+/* the route builder: from one start, every end it can reach */
+let RB175="";
+function rb175(id,noPush){const f=own173(id);if(!f)return;RB175=f.id;const V=v175Fix(),K=kinds175(f),hd=(G.v173&&G.v173.h[f.id])||{};
+	const mine=V.rt.filter(r=>r.f===f.id),row=r=>{const s=st175(r);return `<div class="kv rt175" data-rt175="${esc(r.id)}"><span>${V175.leg[r.k].ic} ${esc(r.n)}</span><div><span class="${s.c==="no"?"sh174":""}">${esc(s.t)}</span> ${btns175(r)}</div></div>`;};
+	const card=(k,d)=>{const L=legs175(f,k,d),w=why175(f,k,d),have=mine.some(r=>r.k===k&&r.d===d.id),cost=L.reduce((a,l)=>a+l.cost,0),days=L.reduce((a,l)=>a+l.days,0);
+		return `<div class="tg op175${have?" on":" click"}"${have?"":` data-mk175="${esc(f.id)}|${k}|${esc(d.id)}"`}><span>${chain175(L)}<br>${days} days · ${money(cost)} a run · ${odds175(L)} % a run is seized${w?`<br><b class="sh174">🔒 ${esc(w)}</b>`:""}</span><b>${have?"✔ ":""}${d.ic} ${esc(wn175(d))}</b></div>`;};
+	const sec=k=>{const E=ends175(f,k);return `<h4>${V175.leg[k].ic} ${V175.leg[k].n} ${ii(k==="ship"?"To a berth of ours on another continent, or Carson's at home. The berth at both ends needs a port official on the payroll.":k==="mother"?"To a drop point of ours at sea; speedboats then take the bales to the nearest cove or berth within "+V174.boatKm+" km.":"To an airstrip of ours on another continent. Los Angeles has no land for an airstrip.")}</h4>`+(E.length?`<div class="gr173">${E.map(d=>card(k,d)).join("")}</div>`:`<p>None yet: ${k==="ship"?"rent a berth on another continent or at home (Carson)":k==="mother"?"place a drop point off a coast on another continent or at home, with a cove or berth of ours within "+V174.boatKm+" km":"build an airstrip on another continent"} — Operations › Stock › Ports & Landings.</p>`);};
+	const body=`<div class="lk173p"><div class="kv"><span>📦 Holds</span><div>${pkg175(hd)||"nothing yet"} · <b>${num(held173(f.id),0)} / ${num(room173(f),0)} kg</b></div></div>
+	${mine.length?`<h4>Routes from here</h4>${mine.map(row).join("")}`:""}${K.length?K.map(sec).join(""):lockbox("Only a berth, a cove or an airstrip abroad starts a route.")}<p>${ii(tx175())} A click on an end makes the route; it then runs by itself.</p></div>`;
+	pop62("rb175:"+f.id,{ic:"🧭",kick:"SEA & AIR ROUTES",title:esc(name173(f))+" — "+esc(wn175(f)),body,w:1300},noPush);}
+function btns175(r){const go=!v175Fix().run.some(x=>x.r===r.id&&!x.done);return `${go?`<button class="btn g" data-go175="${esc(r.id)}">SEND NOW</button>`:""} <button class="btn" data-on175="${esc(r.id)}">${r.on?"⏸ PAUSE":"▶ RUN"}</button> <button class="btn r" data-rm175="${esc(r.id)}">✖</button>`;}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-rb175],[data-mk175],[data-go175],[data-on175],[data-rm175]");if(!t)return;e.preventDefault();e.stopPropagation();const V=v175Fix(),D=t.dataset;
+	const back=f=>{const m=$("#modal");if(m&&m.classList.contains("on")&&f&&RB175===f)rb175(f,true);renderAll();};
+	if(D.rb175)return rb175(D.rb175);
+	if(D.mk175){const [f,k,d]=D.mk175.split("|"),r=mk175(f,k,d);if(r){toast("Route made: "+r.n+". It leaves when the start holds "+V175.min+" kg.");go175(r,Math.floor(G.t),false);}return back(f);}
+	const r=V.rt.find(z=>z.id===(D.go175||D.on175||D.rm175));if(!r)return;
+	if(D.go175){const w=go175(r,Math.floor(G.t),true);if(w)toast(w.replace(/^waits$/,"Nothing to send yet"));else toast("Sent: "+r.n);}
+	else if(D.on175){r.on=r.on?0:1;toast(r.on?"The route runs again.":"The route is paused.");}
+	else if(D.rm175){V.rt=V.rt.filter(z=>z!==r);toast("Route removed. A run on the way still lands.");}
+	back(r.f);},true);
+/* Logistics › Routes › Sea & Air Routes */
+function starts175(){return (G.own||[]).filter(o=>kinds175(o).length);}
+function page175(){const V=v175Fix(),day=Math.floor(G.t),head=`<h2>Logistics</h2><p class="lead">🧭 Sea & Air Routes — our goods from a berth, a cove or an airstrip abroad, home to Los Angeles or to another continent, leg by leg. ${ii(tx175())}</p>`+subBar("logistics");
+	const onw=V.run.filter(x=>!x.done),R=V.rt;
+	const sum=`<div class="v9sum">${[["🧭","Routes",R.filter(r=>r.on).length+(R.some(r=>!r.on)?" · ⏸ "+R.filter(r=>!r.on).length:"")],["🌊","On the way",num(onw.reduce((a,x)=>a+x.kg,0),0)+" kg · "+onw.length+" run"+(onw.length===1?"":"s")],["📦","Landed",num(R.reduce((a,r)=>a+(r.kg||0),0),0)+" kg"],["🚨","Seized",num(R.reduce((a,r)=>a+(r.lost||0),0),0)+" kg"]].map(([i,t,v])=>`<div class="card"><span class="muted small">${i} ${t}</span><b>${v}</b></div>`).join("")}</div>`;
+	const tb=R.length?T(["Route","Legs","State","Runs","Landed","Seized",""],R.map(r=>{const s=st175(r),f=own173(r.f),d=own173(r.d),x=onw.find(z=>z.r===r.id);return [`${V175.leg[r.k].ic} <a href="#" data-rb175="${esc(r.f)}">${esc(r.n)}</a>`,x?chain175(x.L):f&&d?chain175(legs175(f,r.k,d)):"—",`<span data-rt175="${esc(r.id)}" class="${s.c==="no"?"sh174":""}">${esc(s.t)}</span>`,r.runs||0,num(r.kg||0,0)+" kg",num(r.lost||0,0)+" kg",btns175(r)];}))
+		:`<p class="pt174e">No route yet. Click a start below: a berth, a cove or an airstrip of ours abroad. ${ii(tx175())}</p>`;
+	const S=starts175();const st=S.length?`<div class="gr173">${S.map(o=>`<div class="tg click" data-rb175="${esc(o.id)}"><span>${num(held173(o.id),0)} kg here · ${V.rt.filter(r=>r.f===o.id).length} route${V.rt.filter(r=>r.f===o.id).length===1?"":"s"}</span><b>${o.ic} ${esc(wn175(o))}</b></div>`).join("")}</div>`:`<p class="lk174">🔒 Needs a berth, a cove or an airstrip of ours abroad first — Operations › Stock › Ports & Landings.</p>`;
+	const K=V175.leg,leg=T(["Leg","Holds","A run","Days","Seized"],Object.keys(K).map(k=>[`${K[k].ic} ${K[k].n}`,K[k].cap<1e8?num(K[k].cap,0)+" kg":"all of it",money(K[k].cost),K[k].days?K[k].days+" day":`${K[k].port} in port + 1 a ${num(K[k].kmDay,0)} km`,K[k].risk+" %"+(k==="boat"?" + up to "+V175.boatRisk:k==="van"?" + district heat":"")]));
+	const lg=V.log.slice(-6).reverse();
+	return head+sum+tb+`<h4 class="h173">🚩 Start a route ${ii("Every berth, cove and airstrip of ours abroad. Click one: it lists every end it can reach, with the legs, the days, the price of a run and the chance it is seized.")}</h4>`+st
+		+`<h4 class="h173">⚖️ The legs ${ii("What each leg carries, costs and risks. The chance shown on a route already counts our officials on the payroll and the federal heat. [PROPOSED]")}</h4>`+leg
+		+(lg.length?`<h4 class="h173">📜 Latest</h4><ul class="rd173">${lg.map(x=>`<li>${fmtDate(x.d)} · ${esc(x.t)}</li>`).join("")}</ul>`:"");}
+addSec26("logistics","Routes","Sea & Air Routes");extPage26("logistics","Sea & Air Routes",page175);ICON26["Sea & Air Routes"]="🧭";ICON26["logistics:Sea & Air Routes"]="🧭";
+TILE26["logistics|Sea & Air Routes"]=()=>[v175Fix().rt.length];
+/* Ports & Landings: a start shows its routes; a home point the routes that land there */
+{const _l=link174;link174=function(o){const h=_l.apply(this,arguments);try{if(kinds175(o).length){const n=v175Fix().rt.filter(r=>r.f===o.id).length;return h+` <button class="btn" data-rb175="${esc(o.id)}">🧭 ${n?n+" route"+(n>1?"s":""):"Make a route"}</button>`;}
+	if(G.v175){const n=G.v175.rt.filter(r=>r.d===o.id).length;if(n)return h+` · 🧭 ${n} route${n>1?"s":""} land here`;}}catch(e){}return h;};}
+/* explained: the alert, the whisper, the tutorial */
+let N175={k:"",L:[]};
+function need175(){if(!G||!G.v175)return [];const k=Math.floor(G.t)+"|"+G.own.length+"|"+Object.keys(G.payroll||{}).length+"|"+G.v175.seq+"|"+K173;if(N175.k===k)return N175.L;const L=[];
+	G.v175.rt.forEach(r=>{if(!r.on)return;const f=own173(r.f);if(!f||held173(f.id)<V175.min)return;if(G.v175.run.some(x=>x.r===r.id&&!x.done))return;const s=st175(r);if(s.c==="no")L.push({r,w:s.t.replace(/^🔒 /,"")});});
+	N175={k,L};return L;}
+function idle175(){if(!G||!G.own)return null;return starts175().find(o=>held173(o.id)>=V175.min&&!tgt173(o)&&!(G.v175&&G.v175.rt.some(r=>r.f===o.id)))||null;}
+KIND117.rt175={sp:"under",st:"ROUTES",c:"i",v:["{L}, the route from {a} is stuck. The goods sit on the dock.","Nothing moves on {a}, {L}. Something is missing.","{a} waits, {L}. The ships don't sail on their own."]};
+{const _na=needsAll64;needsAll64=function(){const out=_na.apply(this,arguments);try{const L=need175();if(L.length)out.push({id:"rt175",ic:"🧭",lv:"wat",u:25,t:L.length===1?"Route stuck: "+L[0].r.n:L.length+" routes are stuck",s:"A route leaves when its start holds "+V175.min+" kg — but this one is blocked: "+L[0].w,go:["tab","logistics","Sea & Air Routes"]});}catch(e){}return out;};}
+{const _i=items117;items117=function(x){try{if(kOf117(x)==="rt175")return need175().map(({r,w})=>it117("rt175:"+r.id,V175.leg[r.k].ic,r.n,w,{bld:r.f,go:{tab:"logistics",sec:"Sea & Air Routes",sel:[`.view.page.on [data-rt175="${r.id}"]`],txt:"Stuck: "+w.slice(0,60)}}));}catch(e){}return _i.apply(this,arguments);};}
+MIS108.push({id:"rt175",ic:"🧭",when:()=>!!idle175(),t:()=>{const o=idle175();return `${num(held173(o.id),0)} kg wait at ${name173(o)} in ${at173(o)} and nothing takes them anywhere. A route — a container ship, a mother ship with speedboats, or a plane — brings them home to Los Angeles or to another continent. 🧭 on its row makes one.`;},
+	go:()=>{const o=idle175();if(!o)return;manage("ops","Ports & Landings");setTimeout(()=>spot107(`.view.page.on [data-rb175="${o.id}"]`,"Make a route from here"),350);}});
+(()=>{const add=(k,t)=>{TUTOR[k]=(TUTOR[k]?TUTOR[k]+"\n":"")+t;};
+	TUTOR["logistics|Sea & Air Routes"]="Sea & Air Routes: every route of ours from a berth, a cove or an airstrip abroad, leg by leg — what is on the way, what landed, what was seized — every start that can make one, and the legs' numbers.\n"+tx175();
+	add("logistics|Routes","🧭 Sea & Air Routes (since v175): routes from our berths, coves and airstrips abroad — container ships, mother ships with speedboats, planes — home or to another continent, a risk on every leg.");
+	add("ops|Ports & Landings","🧭 Since v175 a berth, a cove or an airstrip abroad starts a route (🧭 on its row): home to Los Angeles or to another continent.");})();
+/* ===================== end v175 ===================== */
 
 
 
@@ -46557,6 +46686,12 @@ p.ey139.pt141{margin:6px 0 10px}
 .lk174{display:inline-block;margin-top:3px;color:var(--red,#d98476);font-size:13px;white-space:normal}
 .pt174e{color:var(--ink2,#d6c4a2)}
 /* end v174 css */
+/* v175: sea & air routes */
+.lg175{display:inline-block;padding:1px 7px;border:1px solid var(--line,#5a3f32);border-radius:10px;white-space:nowrap;margin:1px 0}
+.op175 .lg175{font-size:13px}
+.op175.on{border-color:var(--green,#a8b878)}
+.rt175 .btn{margin-left:4px}
+/* end v175 css */
 
 
 
