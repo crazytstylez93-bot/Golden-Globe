@@ -42345,13 +42345,15 @@ MIS108.push({id:"rt175",ic:"🧭",when:()=>!!idle175(),t:()=>{const o=idle175();
    Every area of the map in view (continent, country, state / province, city, district) is tinted in the
    organisation's or the drug's own colour — the more is ours, the stronger, never past V176.op1 — and
    carries its number under its name. Nothing is stored but the kilos sold a place (G.v176, lazy). */
-const V176={op0:.14,op1:.6,open:8,des:.5,top:5,dy:54};
-const HELP176={emp:"Colour the map by how much of each area is ours. Bone 17's hold is its share of the street's power in a district; a city, a state, a country or a continent is the average of what lies in it, counted by people. La Cattedrale's hold of a city is the conquest steps done there (five steps, 20% each); inside a city only the districts where it has a building are coloured. The stronger the colour, the more is ours — never more than 60%, so the map always shows through. One colouring at a time. [PROPOSED: an open city counts as 8 districts of its size.]",
-	crew:"Colour the map by a drug: what we moved there against what the place takes in a month, and the share. The kilos are the larger of last month and this month so far. A district shows what our corner crews sold there; a city also counts Trade Deals, drops and trucks. Where the files give no market (outside the 22 hub cities), the market is Los Angeles's, scaled by the place's size; the designer drugs count half there. [PROPOSED estimates]"};
+const V176={op0:.14,op1:.6,open:8,des:.5,top:5,dy:54,ground:.5};
+const HELP176={emp:"Colour the map by how present each organisation is. Presence is half ground, half market, and nothing on the ground and no kilo sold is 0%. Bone 17's ground is its share of the street's power in a district (its trap houses, safe houses, estates, fronts and corner crews against the gangs there); its market is what its corner crews sell there against what the district takes in a month. La Cattedrale's ground is its buildings (headquarters, warehouses, labs, farms, ports and landings) against the room the district has for them; its market is every kilo of ours that lands there: the Bone 17 crews, the drops, and the large deals. A large deal is spread over the client's districts by how much of each district the client holds, so it colours where the client really sells. A city, a state, a country or a continent is the average of what lies in it, counted by people. The stronger the colour, the more is ours, never more than 60%, so the map always shows through. One colouring at a time. [PROPOSED: ground and market weigh the same; an open city counts as 8 districts of its size.]",
+	crew:"Colour the map by a drug: what we move there against what the place takes in a month, and the share. The kilos are the larger of last month and this month so far. A district counts what our corner crews sold there, its part of every drop to the city, and its part of every large deal: a deal is spread over the client's districts by how much of each the client holds. Where the files give no market (outside the 22 hub cities), the market is Los Angeles's, scaled by the place's size; the designer drugs count half there. [PROPOSED estimates]"};
 function v176Fix(){if(!G.v176)G.v176={m:{},l:{}};return G.v176;}
 function cnt176(key,prod,kg){kg=+kg||0;if(!(kg>0)||!prod)return;const V=v176Fix(),K=V.m[key]=V.m[key]||{};K[prod]=+((K[prod]||0)+kg).toFixed(2);}
 function kg176(key,prod){const V=G.v176;if(!V)return 0;return Math.max((V.m[key]||{})[prod]||0,(V.l[key]||{})[prod]||0);}
-{const _a=add139;add139=function(city,prod,kg){const r=_a.apply(this,arguments);try{if(!MAPWIN&&city)cnt176("c:"+city,prod,kg);}catch(e){}return r;};}
+/* what is sold where: a corner crew by its district, a drop by its city, a large deal by its client (and the cities the deal names) */
+{const _r=run36;run36=function(o,first){const r=_r.apply(this,arguments);try{if(r&&o&&!MAPWIN&&o.side!=="buy")cnt176("x:"+(o.fac||o.org||"")+"|"+(o.cities||[]).join(";"),o.prod,o.kg);}catch(e){console.warn("v176 deal",e);}return r;};}
+{const _s=ship31;ship31=function(city,prod,kg,auto){const r=_s.apply(this,arguments);try{if(!MAPWIN&&r>0&&city)cnt176("s:"+city,prod,r);}catch(e){}return r;};}
 {const _c=crewWeek24;crewWeek24=function(day){const r=_c.apply(this,arguments);try{if(!MAPWIN)((G.sc24&&G.sc24.crews)||[]).forEach(c=>{const L=(G.lines||[]).find(l=>l.id===c.line);if(L&&c.got25>0&&!off138(c))cnt176("d:"+c.dist,L.prod,c.got25);});}catch(e){console.warn("v176 kg",e);}return r;};}
 {const _d=dayTick;dayTick=function(day){try{if(!MAPWIN&&G.v176&&dateOf(day).d===1){G.v176.l=G.v176.m;G.v176.m={};}}catch(e){}return _d.apply(this,arguments);};}
 /* every city once: its place, its units (districts, or itself) and their weight by people */
@@ -42364,15 +42366,30 @@ function mkt176(C,prod){const d=v10Demand(C.n,prod);if(d>0)return d;const LA=tre
 function name176(ov){return ov==="b17"?"Bone 17":ov==="catt"?"La Cattedrale":(PRODUCTS.find(p=>p.id===String(ov).slice(2))||{n:""}).n;}
 function col176(ov){return ov==="b17"?COL28.b17:ov==="catt"?COL28.catt:(PCOL[String(ov).slice(2)]||COL28.crew);}
 function unit176(ov){const P=PRODUCTS.find(p=>p.id===String(ov).slice(2));return P&&P.unit==="ml"?"L":"kg";}
-/* city → {v %, a sold, b market, u: the same a unit} */
-const calc176=scope89(function(ov){const T=tree176(),out=new Map();
-	if(ov==="b17")T.forEach(C=>{const u=C.units.map(id=>{let p=0;try{const r=control(id).find(x=>x.f==="bone17");p=r&&r.pct||0;}catch(e){}return {id,v:p};});out.set(C.n,{v:u.reduce((s,x,i)=>s+x.v*C.w[i],0)/C.W,u});});
-	else if(ov==="catt"){const has=new Set((G.own||[]).filter(o=>(KIND28[o.k]||[])[2]==="catt").map(o=>o.dist));
-		T.forEach(C=>{let v=0;try{if(C.q){const S=cqSteps29(C.q);v=S.filter(s=>s[2]).length/S.length*100;}}catch(e){}out.set(C.n,{v,u:C.units.map(id=>({id,v:C.open||has.has(id)?v:0}))});});}
-	else{const prod=ov.slice(2);T.forEach(C=>{const b=mkt176(C,prod),a=kg176("c:"+C.n,prod);
-		out.set(C.n,{a,b,v:b>0?Math.min(100,a/b*100):0,u:C.units.map((id,i)=>{const bb=b*C.w[i]/C.W,aa=C.open?a:kg176("d:"+id,prod);return {id,a:aa,b:bb,v:bb>0?Math.min(100,aa/bb*100):0};})});});}
+/* a client's hold of a unit: its own share of the street there, plus the gangs that answer to it */
+function share176(id,f){let p=0;try{control(id).forEach(r=>{if(r.f===f||(FAC[r.f]||{}).patron===f)p+=r.pct||0;});}catch(e){}return p/100;}
+/* unit → kilos of ours that land there (one product, or all of them): crews, drops by people, deals by the client's hold */
+function sold176(prod){const T=tree176(),V=G.v176,S=new Map(),by=new Map(T.map(C=>[C.n,C]));if(!V)return S;const add=(id,kg)=>{if(kg>0)S.set(id,(S.get(id)||0)+kg);},
+	P=prod?[prod]:PRODUCTS.map(p=>p.id);new Set([...Object.keys(V.m),...Object.keys(V.l)]).forEach(k=>{const t=k.slice(0,2),rest=k.slice(2);if(t==="c:")return;P.forEach(p=>{const kg=kg176(k,p);if(!(kg>0))return;
+		if(t==="d:")return add(rest,kg);
+		if(t==="s:"){const C=by.get(rest);if(C)C.units.forEach((u,i)=>add(u,kg*C.w[i]/C.W));return;}
+		if(t!=="x:")return;const cut=rest.lastIndexOf("|"),f=rest.slice(0,cut),Cs=rest.slice(cut+1).split(";").map(n=>by.get(n)).filter(Boolean);
+		const wOf=L=>{const W=[];L.forEach(C=>{const m=mkt176(C,p);C.units.forEach((u,i)=>{const w=share176(u,f)*m*C.w[i]/C.W;if(w>0)W.push([u,w]);});});return W;};
+		let W=wOf(Cs);if(!W.length&&!Cs.length)W=wOf(T);if(!W.length)Cs.forEach(C=>C.units.forEach((u,i)=>W.push([u,C.w[i]/C.W/Cs.length])));
+		const tot=W.reduce((a,x)=>a+x[1],0);if(tot>0)W.forEach(([u,w])=>add(u,kg*w/tot));});});return S;}
+function room176(id){const d=findPlace(id);if(!d||!d.t)return 0;if(!room176.K)room176.K=[...new Set(SPECS.filter(S=>S.grp==="catt").map(S=>S.k))];let n=0;try{const R=slotsFor(d);room176.K.forEach(k=>n+=+R[k]||0);}catch(e){}return n;}
+/* city → {v %, a sold, b market, u: the same a unit}; a hold also carries g (ground) and k (market), both 0–100 */
+const calc176=scope89(function(ov){const T=tree176(),out=new Map(),hold=ov==="b17"||ov==="catt",prod=hold?null:ov.slice(2),G0=V176.ground;
+	if(hold){const all=sold176(null),crew=new Map(),has=new Map();(G.own||[]).forEach(o=>{if(o.grp==="catt")has.set(o.dist,(has.get(o.dist)||0)+1);});
+		if(G.v176)T.forEach(C=>C.units.forEach(u=>{let n=0;PRODUCTS.forEach(p=>n+=kg176("d:"+u,p.id));if(n>0)crew.set(u,n);}));
+		T.forEach(C=>{const mk=PRODUCTS.reduce((a,p)=>a+mkt176(C,p.id),0),u=C.units.map((id,i)=>{const b=mk*C.w[i]/C.W,a=(ov==="b17"?crew:all).get(id)||0,k=b>0?Math.min(100,a/b*100):0;let g=0,r=1;
+				if(ov==="b17"){try{const x=control(id).find(x=>x.f==="bone17");g=x&&x.pct||0;}catch(e){}}else{r=room176(id);const n=has.get(id)||0;g=r>0?Math.min(100,n/r*100):n?100:0;}
+				return {id,g,k,a,b,v:r>0?g*G0+k*(1-G0):k};});
+			out.set(C.n,{v:u.reduce((s,x,i)=>s+x.v*C.w[i],0)/C.W,g:u.reduce((s,x,i)=>s+x.g*C.w[i],0)/C.W,k:u.reduce((s,x,i)=>s+x.k*C.w[i],0)/C.W,u});});}
+	else{const S=sold176(prod);T.forEach(C=>{const b=mkt176(C,prod),u=C.units.map((id,i)=>{const bb=b*C.w[i]/C.W,aa=S.get(id)||0;return {id,a:aa,b:bb,v:bb>0?Math.min(100,aa/bb*100):0};}),a=u.reduce((s,x)=>s+x.a,0);
+		out.set(C.n,{a,b,v:b>0?Math.min(100,a/b*100):0,u});});}
 	return out;});
-function agg176(ov,D,Cs){if(ov==="b17"||ov==="catt"){let s=0,w=0;Cs.forEach(C=>{s+=D.get(C.n).v*C.pts;w+=C.pts;});return {v:w?s/w:0};}
+function agg176(ov,D,Cs){if(ov==="b17"||ov==="catt"){let s=0,g=0,k=0,w=0;Cs.forEach(C=>{const d=D.get(C.n);s+=d.v*C.pts;g+=d.g*C.pts;k+=d.k*C.pts;w+=C.pts;});return w?{v:s/w,g:g/w,k:k/w}:{v:0,g:0,k:0};}
 	let a=0,b=0;Cs.forEach(C=>{const d=D.get(C.n);a+=d.a;b+=d.b;});return {a,b,v:b>0?Math.min(100,a/b*100):0};}
 /* the areas of the map in view: name, value, where its shapes are, where its number stands, what lies in it */
 function areas176(ov,D){const l=G.ui.level,T=tree176(),A=[],us=k=>k===USA23?"United States":k,
@@ -42395,9 +42412,9 @@ function els176(s,l,a){if(a.unit)return l==="sd"?[...s.querySelectorAll("path.sd
 function pc176(v){return v>0&&v<1?"<1%":Math.round(v)+"%";}
 function q176(x){return x>=100?num(Math.round(x)):String(Math.round(x*10)/10);}
 function say176(ov,a){return ov==="b17"||ov==="catt"?pc176(a.v):`${q176(a.a)} / ${q176(a.b)} ${unit176(ov)} · ${pc176(a.v)}`;}
-function tip176(a){const ov=G.ui.ov176,hold=ov==="b17"||ov==="catt";let h=`<b>${esc(a.n)}</b><br>${esc(name176(ov))}${hold?" holds ":": "}${say176(ov,a)}${hold?"":" a month"}`;
+function tip176(a){const ov=G.ui.ov176,hold=ov==="b17"||ov==="catt";let h=`<b>${esc(a.n)}</b><br>${esc(name176(ov))}${hold?" is present for ":": "}${say176(ov,a)}${hold?` — ground ${pc176(a.g||0)} · market ${pc176(a.k||0)}`:" a month"}`;
 	const K=(a.kids||[]).filter(k=>k.v>0||k.a>0).sort((x,y)=>hold?y.v-x.v:y.a-x.a).slice(0,V176.top);K.forEach(k=>h+=`<br>· ${esc(k.n)} — ${say176(ov,k)}`);
-	if(!K.length&&(a.kids||[]).length)h+=`<br>Nothing of ours in it yet.`;if(a.deep&&ov==="catt"&&!(a.v>0))h+=`<br>No building of La Cattedrale stands here.`;return h;}
+	if(!K.length&&(a.kids||[]).length)h+=`<br>Nothing of ours in it yet.`;if(a.deep&&hold&&!(a.v>0))h+=`<br>No building here and no kilo sold.`;return h;}
 /* the drawing: tinted copies of the area's own shapes (they sit right behind it, under every label) and one group of numbers */
 function draw176(force){if(!G||G.ui.tab!=="map")return;const ov=G.ui.ov176||null;if(!ov&&!draw176.on)return;const l=G.ui.level,la=l==="city",s=$(la?"#map":"#map2");if(!s)return;
 	const sig=[ov,l,G.ui.selCont,G.ui.selCtry23,G.ui.selProv23,G.ui.selState,l==="sd"?pcCur120():"",Math.floor(G.t),(G.own||[]).length].join("|"),old=s.querySelector("#ov176");
@@ -42416,7 +42433,7 @@ function draw176(force){if(!G||G.ui.tab!=="map")return;const ov=G.ui.ov176||null
 {const _c=draw28c;draw28c=function(){const r=_c.apply(this,arguments);try{draw176();}catch(e){console.warn("v176",e);}return r;};}
 /* the chips: a row at the top of the two drop-downs the map already has */
 function total176(ov){const D=calc176(ov),Cs=tree176().filter(C=>inScope28({cont:C.cont,ctry:C.ctry,prov:C.prov,city:C.n,la:C.n===CQ29[0].c}));return Cs.length?agg176(ov,D,Cs):null;}
-function row176(k){const ov=G.ui.ov176,L=k==="emp"?[["b17","🦴 Bone 17's hold"],["catt","⛪ La Cattedrale's hold"]]:PRODUCTS.filter(P=>productKnown56(P.id)).sort((a,b)=>(b.qn?1:0)-(a.qn?1:0)).map(P=>["p:"+P.id,"💊 "+esc(P.n)]);
+function row176(k){const ov=G.ui.ov176,L=k==="emp"?[["b17","🦴 Bone 17's presence"],["catt","⛪ La Cattedrale's presence"]]:PRODUCTS.filter(P=>productKnown56(P.id)).sort((a,b)=>(b.qn?1:0)-(a.qn?1:0)).map(P=>["p:"+P.id,"💊 "+esc(P.n)]);
 	let h=`<div class="fcs28 ovr176"><span class="ovk176">🎨 Colour the map</span>${L.map(([id,lab])=>`<button class="ch28 ovc176 ${ov===id?"on":""}" data-ov176="${id}" style="--c176:${col176(id)}">${lab}</button>`).join("")}${ii(HELP176[k])}</div>`;
 	if(ov&&L.some(x=>x[0]===ov)){const t=total176(ov);if(t)h+=`<div class="ovs176" style="--c176:${col176(ov)}"><b>${esc(name176(ov))}</b> in ${esc(lvlName28())}: <b>${say176(ov,t)}</b></div>`;}
 	return h;}
@@ -42430,7 +42447,7 @@ document.addEventListener("mousemove",e=>{if(!draw176.on||draw176.raf)return;dra
 	if(e.target&&e.target.closest&&e.target.closest("#map,#map2"))for(const g of document.querySelectorAll("#ov176 .ovl176")){const r=g.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom){hit=g;break;}}
 	const t=$("#tip"),a=hit&&(draw176.A||[])[+hit.dataset.ovl176];if(a){if(draw176.tip!==hit){t.innerHTML=tip176(a);draw176.tip=hit;}t.style.display="block";t.style.left=Math.max(6,Math.min(e.clientX+16,innerWidth-400))+"px";t.style.top=Math.max(6,e.clientY-16-t.offsetHeight)+"px";}
 	else if(draw176.tip){t.style.display="none";draw176.tip=null;}});});
-TUTOR["map|Filters"]+="\n🎨 Colour the map: 👑 Empire can tint every area by Bone 17's or La Cattedrale's hold, 💊 Street Crews by a drug — what we move there against what the place takes. One at a time; click the lit chip to switch it off.";
+TUTOR["map|Filters"]+="\n🎨 Colour the map: 👑 Empire can tint every area by how present Bone 17 or La Cattedrale is there (its buildings and its kilos), 💊 Street Crews by a drug — what we move there against what the place takes. One at a time; click the lit chip to switch it off.";
 TRICK108.push({id:"ov176",ic:"🎨",t:"On the map, open 👑 Empire or 💊 Street Crews and pick 🎨 Colour the map: every area shows how much of it is ours, or how much of a drug we move there.",sel:'.fbx28[data-fb28="emp"]',lb:"👑 Empire"});
 /* ===================== end v176 ===================== */
 
