@@ -4314,7 +4314,7 @@ const _specFits=specFits;
 specFits=function(S,d){
 	if(d.cont){
 		if(!contState(d.cont).open) return [0,"No connections on this continent yet"];
-		if(S.grp==="b17") return [0,"Bone 17 is LA's street arm — abroad, only La Cattedrale builds"];
+		if(S.grp==="b17"){const w=typeof no177==="function"?no177(d):"Bone 17 is LA's street arm — abroad, only La Cattedrale builds";if(w)return [0,w];}/* v177 (in place): a Bone 17 chapter builds in a painted city abroad */
 		if(S.k==="farm"){
 			if(!productKnown56("qp")) return [0,"You have never heard of a crop worth farming here"];
 			if(d.dome) return landRights(d.cont)?[1,"Bio-dome farm (+50% cost) in the desert"]:[0,"Needs plantation land rights on this continent (negotiate a land deal)"];
@@ -4474,7 +4474,7 @@ renderPanel=function(){
 	if(G.ui.level!=="region") return _renderPanel();
 	const P=$("#dpanel"), c=G.ui.selContR, C=GEO_WU.world.continents.find(x=>x.id===c), r=REGIONS.find(x=>x.id===G.ui.selRegion&&x.cont===c);
 	let b=`<p><a href="#" data-lv="world">← World</a></p>`;
-	if(!r){b+=`<h3 class="ph">${esc(C.name)}</h3><p>Pick a region. ${landRights(c)?"🌾 You hold plantation land rights here.":"🌾 No plantation land rights yet (negotiate a land deal on the world map)."}${ii("Abroad only La Cattedrale builds: HQs, warehouses, labs and — with land rights and the Queen's Night — farms.")}</p>`+REGIONS.filter(x=>x.cont===c).map(x=>`<div class="tg click" data-reg="${x.id}"><span>${esc(x.country)} · ${x.t.map(t=>RTYPE[t]).join(", ")}</span><b>${esc(x.n)}</b></div>`).join("");}
+	if(!r){b+=`<h3 class="ph">${esc(C.name)}</h3><p>Pick a region. ${landRights(c)?"🌾 You hold plantation land rights here.":"🌾 No plantation land rights yet (negotiate a land deal on the world map)."}${ii("Abroad La Cattedrale builds first: HQs, warehouses, labs and — with land rights and the Queen's Night — farms. Where a city has districts and La Cattedrale holds a building in it, Bone 17 opens a chapter and builds its houses and fronts there too.")}</p>`+REGIONS.filter(x=>x.cont===c).map(x=>`<div class="tg click" data-reg="${x.id}"><span>${esc(x.country)} · ${x.t.map(t=>RTYPE[t]).join(", ")}</span><b>${esc(x.n)}</b></div>`).join("");}
 	else{
 		const mine=(G.own||[]).filter(o=>o.dist===r.id),st=stockOf(c),tot=Object.values(st).reduce((x,y)=>x+y,0);
 		b+=`<h3 style="margin:2px 0;color:var(--gold2)">${esc(r.n)}</h3><p class="small">${esc(r.country)} · ${r.t.map(t=>RTYPE[t]).join(", ")} · ${"💰".repeat(r.w)}</p>`;
@@ -11460,7 +11460,7 @@ function supply25(){if(!G.sc24||!G.v25)return;const byP={};G.sc24.crews.forEach(
 		const left=G.stash[p]||0;if(left>0&&left<=OVER25*tot){const w=L.slice().sort((a,b)=>(a.earnW||0)-(b.earnW||0))[0],n=needWk25(w),x=Math.min(left,n*.5);if(x>0){G.stash[p]=Math.round((left-x)*1000)/1000;w.sup25=Math.min(1.5,(w.sup25||0)+x/n);w.got25=(w.got25||0)+x;w.extra25=x;}}
 		L.forEach(c=>{if(c.sup25<1&&c.sup25<.05)c.why="▼ no product in the stash";});});}
 const _cw25d=crewWeek24; crewWeek24=function(day){_cw25d(day);if(!supplyOn25())return;(G.sc24.crews||[]).forEach(c=>{const s=c.sup25==null?1:c.sup25;if(s!==1){c.earnM+=Math.round(c.earnW*(s-1));c.earnW=Math.round(c.earnW*s);}});
-	supply25();const dry=G.sc24.crews.filter(c=>c.sup25<.05);if(dry.length)alert({ic:"📦",imp:1,cat:"ops",title:`${dry.length} corner crew${dry.length>1?"s":""} without product`,lines:[dry.map(c=>short22(c.hustler)+" ("+(PRODUCTS.find(p=>p.id===c.prod)||{n:c.prod}).n+")").join(", ")+" — they earn nothing until the stash is filled (The Plug)."]});};
+	supply25();const dry=G.sc24.crews.filter(c=>c.sup25<.05);if(dry.length)alert({ic:"📦",imp:1,cat:"ops",title:`${dry.length} corner crew${dry.length>1?"s":""} without product`,lines:[dry.map(c=>short22(c.hustler)+" ("+(PRODUCTS.find(p=>p.id===c.prod)||{n:c.prod}).n+")").join(", ")+" — they earn nothing until "+(typeof dry177==="function"?dry177(dry):"the stash is filled (The Plug)")+"."]});};
 const _ld25d=linesDaily; linesDaily=function(){const before=new Map((G.lines||[]).map(l=>[l.id,l.earned]));_ld25d();if(!supplyOn25()||!G.sc24)return;
 	G.sc24.crews.forEach(c=>{const s=c.sup25==null?1:c.sup25;if(s===1)return;const L=(G.lines||[]).find(l=>l.id===c.line);if(!L)return;const d=L.earned-(before.get(L.id)||0);if(!d)return;const x=Math.round(d*(s-1));G.dirty+=x;L.earned+=x;});};
 /* a new crew starts with its first week of product (taken from the stash when it opens) */
@@ -11629,7 +11629,7 @@ Object.assign(ICON26,{Conquest:"🏴",Cards:"🃏",Dinner:"🍝","World Routes":
 const AB148=new Map();function abroad148(c){if(AB148.has(c))return AB148.get(c);let v=false;try{const C=city90(c);v=!!(C&&C.ctry!==USA23);}catch(e){return false;}AB148.set(c,v);return v;}
 function cqSteps26(Q){const X=typeof cqIx89==="function"?cqIx89():null/* v89: one index for all 46 cities */,ab=abroad148(Q.c),own=ab?(X&&X.any?X.any.has(Q.c):(G.own||[]).some(o=>unit28(o.dist).city===Q.c)):X?X.st.has(Q.c):(G.own||[]).some(o=>{return ["safe","trap"].includes(o.k)&&unit28(o.dist).city===Q.c;}),hub=typeof hubOpen23==="function"&&hubOf23(Q.c)?hubOpen23(Q.c):((G.dl24&&dl24().ci[Q.syn])||0)>=15;
 	return [["🤝","First contact",hub,hubOf23(Q.c)?"open the city by first-contact talks (map)":"meet one of the "+FAC[Q.syn].n+"'s people (The Plug)"],["📦","A plug",relOf(Q.syn)>0||!!access24(Q.syn),"positive relations with the "+FAC[Q.syn].n+", or a way in"],
-		["🏚️","A house of your own",own,ab?"a building of La Cattedrale there (abroad, Bone 17 does not build)":"buy a safe or trap house there"],["💼","The payroll",X?X.pay.has(Q.c):payB97().some(b=>(b.scope==="c:"+Q.c||b.place===Q.c)),"an official of "+Q.c+" on the payroll"],["⭐","A name",(typeof standOf==="function"?standOf("c:"+Q.c):0)>=20,"standing 20 in "+Q.c+" (Activities)"]];}
+		["🏚️","A house of your own",own,ab?"a building of La Cattedrale there (then Bone 17 may open its chapter in the city's districts)":"buy a safe or trap house there"],["💼","The payroll",X?X.pay.has(Q.c):payB97().some(b=>(b.scope==="c:"+Q.c||b.place===Q.c)),"an official of "+Q.c+" on the payroll"],["⭐","A name",(typeof standOf==="function"?standOf("c:"+Q.c):0)>=20,"standing 20 in "+Q.c+" (Activities)"]];}
 
 
 
@@ -42450,6 +42450,24 @@ document.addEventListener("mousemove",e=>{if(!draw176.on||draw176.raf)return;dra
 TUTOR["map|Filters"]+="\n🎨 Colour the map: 👑 Empire can tint every area by how present Bone 17 or La Cattedrale is there (its buildings and its kilos), 💊 Street Crews by a drug — what we move there against what the place takes. One at a time; click the lit chip to switch it off.";
 TRICK108.push({id:"ov176",ic:"🎨",t:"On the map, open 👑 Empire or 💊 Street Crews and pick 🎨 Colour the map: every area shows how much of it is ours, or how much of a drug we move there.",sel:'.fbx28[data-fb28="emp"]',lb:"👑 Empire"});
 /* ===================== end v176 ===================== */
+
+/* ===================== v177: Bone 17 worldwide — chapters in the painted cities abroad (Session 107) ===================== */
+function catt177(){const k=(G.own||[]).length+"|"+Math.floor(G.t);if(catt177.k===k&&catt177.G===G)return catt177.c;const c={catt:new Set(),b17:new Set()};(G.own||[]).forEach(o=>{const z=SD_BY55.get(o.dist);if(!z||!PC120[z.city]||!PC120[z.city].ctry)return;if(o.grp==="catt")c.catt.add(z.city);else if(o.grp==="b17")c.b17.add(z.city);});catt177.k=k;catt177.G=G;return catt177.c=c;}
+function chap177(city){const c=catt177();return c.catt.has(city)||c.b17.has(city);}
+function no177(d){const z=d&&SD_BY55.get(d.id);if(!z)return "Bone 17 holds streets — here there are no districts, so only La Cattedrale builds";return chap177(z.city)?"":"Bone 17 has no chapter in "+z.city+" yet — La Cattedrale must hold a building there first";}
+function v177Fix(){if(!G.v177)G.v177={ch:{}};if(!G.v177.ch)G.v177.ch={};return G.v177;}
+function cont177(dist){try{const d=findPlace(dist);return d&&d.cont&&SD_BY55.has(dist)?d.cont:"";}catch(e){return "";}}
+function cname177(k){return CONT52[k]||k;}
+function dry177(L){const ab=[...new Set((L||[]).map(c=>cont177(c.dist)).filter(Boolean))],home=(L||[]).some(c=>!cont177(c.dist));const a=ab.length?"our buildings in "+ab.map(cname177).join(" and ")+" hold product (a chapter's corners sell what a lab or warehouse on their own continent holds)":"";return [home?"the stash is filled (The Plug)":"",a].filter(Boolean).join(", and until ");}
+/* a chapter's corners sell from the stock of our buildings on their own continent (v173), never from the LA stash */
+{const _s=supply25;supply25=function(){if(!G.sc24||!G.v25)return _s.apply(this,arguments);const all=G.sc24.crews||[],by=new Map();all.forEach(c=>{const k=cont177(c.dist);if(!by.has(k))by.set(k,[]);by.get(k).push(c);});if(!all.length||(by.size===1&&by.has("")))return _s.apply(this,arguments);
+	const st=G.stash;try{by.forEach((L,k)=>{G.sc24.crews=L;G.stash=k?stockOf(k):st;_s();if(k)L.forEach(c=>{if(c.why)c.why=c.why.replace("no product in the stash","no product in our buildings in "+cname177(k));});});}finally{G.sc24.crews=all;G.stash=st;}};}
+/* the day a chapter may open, the player hears it once a city */
+function news177(){const V=v177Fix(),c=catt177();c.catt.forEach(city=>{if(V.ch[city]!=null)return;V.ch[city]=Math.floor(G.t);alert({ic:"🦴",cat:"ops",title:"Bone 17 may open a chapter in "+city,lines:["La Cattedrale holds a building in "+city+". Bone 17 can now buy its safe houses, trap houses and fronts in the city's districts, put corner crews on them and take the districts from the outfits that hold them. A chapter's corners sell what our buildings on that continent hold, not the LA stash."]});});}
+{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);try{if(!MAPWIN)news177();}catch(e){console.warn("v177",e);}return r;};}
+TUTOR["main|Painted cities"]=(TUTOR["main|Painted cities"]||"")+"\n\n🦴 Bone 17 worldwide: Bone 17 is no longer only LA's street arm. In a painted city abroad La Cattedrale goes first; the day it holds one building there, Bone 17 may open a chapter: its safe houses, trap houses and fronts in every district where they fit, corner crews on its trap houses, and the districts taken from the city's outfits like at home. A chapter's corners sell what our buildings on their continent hold (a lab or a warehouse there), never the LA stash. Its city crown, commander and lieutenants are seated by hand on the same pages as LA's. A city without districts stays La Cattedrale's alone.";
+TRICK108.push({id:"ch177",ic:"🦴",t:"Abroad, Bone 17 follows La Cattedrale: once La Cattedrale holds a building in a painted city, Bone 17 may buy houses and put corners in its districts. Their product comes from our buildings on that continent."});
+/* ===================== end v177 ===================== */
 
 
 

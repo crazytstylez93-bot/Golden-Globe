@@ -712,3 +712,7 @@ Every version: no sideways scrolling at 2560 (Golden Rule, Session 18), old save
 ## Session 103 (moved from the handover in Session 105)
 
 **The game (Session 103, v173; on the work branch, not in `main`):** **each building abroad holds its own stock** (part A): trucks carry goods along the 🔗 links on one continent; a lab cooks only what it holds; the country panel lists where to build. Session notes "Session 103".
+
+## Moved from HANDOVER.md in Session 106 (second part)
+
+**The game (Session 104, v174; in `main`):** **ports & landings** (part B): berths (open with a port official on the payroll), coves, airstrips, drop points at sea; Operations › Stock › Ports & Landings. Session notes "Session 104".

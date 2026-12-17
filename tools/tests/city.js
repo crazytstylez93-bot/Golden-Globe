@@ -77,6 +77,10 @@ for(const C of CITIES){
 			if(G.own.length>n){kinds[S.k]=S.id;put[S.k]=z.id;break;}}});
 		toast=_t;const mine=G.own.slice(n0);mine.forEach(o=>o.ready=0);return {kinds:Object.keys(kinds),put,n:mine.length,err:T0.filter(x=>/ERR/.test(x)),ids:mine.map(o=>o.id)};},C);
 	T(r.n>=(CTRY?3:5)/* v148: abroad only La Cattedrale builds (HQ, warehouse, lab, farm) */&&!r.err.length,`${r.n} buildings bought: ${r.kinds.join(", ")}`+(r.err.length?" · "+r.err[0]:""));
+	if(CTRY){/* v177: with La Cattedrale in the city, Bone 17's chapter buys a safe house, a trap house and a front */
+		const r7=await p.evaluate(C=>{const P=PC120[C],o={};["safe","trap","front"].forEach(k=>{for(const S of SPECS.filter(S=>S.grp==="b17"&&S.k===k)){const z=P.zones.find(z=>specFits(S,z)[0]);if(!z)continue;const n=G.own.length;try{quiet13(()=>buyBuilding(S.id,z.id));}catch(e){o[k]="ERR "+e.message;}if(G.own.length>n){G.own[n].ready=0;o[k]=G.own[n].grp;break;}}});
+			o.every=P.zones.every(z=>{const B=SPECS.filter(S=>S.grp==="b17").map(S=>specFits(S,z));return B.some(x=>x[0])||B.every(x=>/^No (housing|shopping)/.test(x[1]));})/* a district of fields or docks has no housing: nothing of Bone 17 fits there, and it says so */;return o;},C);
+		T(r7.safe==="b17"&&r7.trap==="b17"&&r7.front==="b17"&&r7.every,"v177: Bone 17's chapter buys a safe house, a trap house and a front, and fits in every district that has housing or shops"+JSON.stringify(r7));}
 	const foc=await p.evaluate(C=>(focus119(C)||{}).m,C);if(foc==="farm")T(r.kinds.includes("farm"),"a farm city has a district where a farm fits");
 	if(foc==="lab")T(r.kinds.includes("lab"),"a lab city has a district where a lab fits");
 	const IDS=r.ids;
