@@ -6,7 +6,7 @@ A single-file HTML management game: from a small-time hustler in South Los Angel
 
 ## First thing every request
 
-**The first message of every new chat** opens with the owner's reminder (golden rule 18, Session 42): *"Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?"* — and then the people question (golden rule 27, Session 71): *"Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?"* (the lists: `docs/PEOPLE.md` › 9).
+**The first message of every new chat** opens with the owner's reminder (golden rule 18, Session 42): *"Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?"* — and then the people question (golden rule 27): *"Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?"* (the lists: `docs/PEOPLE.md` › 9).
 
 0. Read **`GOLDEN_RULES.md`** — whole, once a chat (the owner's rules and how he likes the file; rules 22–27 are the newest).
 1. Read **`HANDOVER.md`** (short: the state, what is next, open points, the checklist).
@@ -31,11 +31,11 @@ Look a version or a name up with `python3 tools/codemap.py v121` / `python3 tool
 | **Alerts**, Needs you | §3 an alert names the thing | `docs/ALERTS.md` | v64, v117 | `v117` |
 | **Story**, quests, the Path | §3 story pop-ups, no timers | — | v112, v113, v113b, v93 | `v112`, `v113`, `v93` |
 | **Jobs** (heists, raids, contracts), **rivals' moves** | 4 | — | v92, v94, v95, v96, v99, v138–v144 | group `jobs` |
-| **Money, deals, law** | §3 a deal has an end date | — | v36, v72, v82, v137, v41, v42, v140, v142–v144 (cases) | groups `money`, `jobs` |
+| **Money, deals, law** | §3 a deal has an end date | — | v36, v72, v82, v137, v41, v42, v140, v142–v144 (cases), v173–v175 (abroad) | groups `money`, `jobs` |
 | **The look** | 11, 21 | `docs/reference/v62/*.jpg`, `docs/reference/vespara/DESIGN_BRIEF.md` | v62, v102, v105 | group `look` |
 | **Bugs, lag, dead code** | §3 fast, nothing rebuilds a page | — | v89, v97b, v116, v157 | `lag97`, `audit30`, `dup.js`, `reach.js` |
 
-## Keep it cheap (the owner, Session 71)
+## Keep it cheap (Session 71)
 
 - **Name first, read after.** One task a chat. Read what the table above names for it and nothing more.
 - **Search the game file narrowly.** `GOLDEN_GLOBE.html` is 9 MB with lines up to 550 KB: always `grep -o '.\{0,120\}name.\{0,200\}'` or `grep -n … | cut -c1-300`; never print a whole match, never read near the data block.
