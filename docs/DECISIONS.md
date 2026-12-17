@@ -716,3 +716,5 @@ Reading tip: convert with `pandoc -t gfm --wrap=none` into the scratchpad and gr
 
 **Session 107 (v178) — need bubbles.** The owner: "Start v178". My calls [PROPOSED], to judge after playing: on by default; the switch in ⚠️ Problems; a bubble 26 px wide; one bubble a thing with a number; a click on one need goes straight to the fix, on more it opens a list; a bundle above the city lists its needs and does not drill down; which needs show = every v117 need that names a building, a corner or a district.
 
+**Session 108 (v179) — buildings show their state.** The owner: "Start v179". My calls [PROPOSED], to judge after playing: on by default; the switch in 🏭 Operations; lit / dark / ring / tape as the four states, smoke for a lab and a truck for a warehouse; the moments 🎀 3 days, 📦 2 days, 🚧 while shut; a moment's click opens the file and pays nothing.
+

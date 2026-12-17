@@ -3006,3 +3006,18 @@ Every area of the map in view — continent, country, state / province, city (a 
 
 **Open / said plainly.** The needs list refreshes every 2.5 seconds at most (v64's cache), so a bubble can stand a moment after its need is met. On the world map the bubble of North America stands behind the open panel (fold the panel). In the map window a click sends the fix to the main window (as every GO does there). The bubble for a seat chosen by hand (scientist, lieutenant, commander) comes with v180, as planned.
 
+## Session 108 — v179: buildings show their state (the owner: "Start v179")
+
+**What it is.** The fourth session of `docs/LIVING_PLAN.md`. On a city map (Los Angeles and every painted city) each building pin shows what the game already knows of it. Nothing new is measured.
+- **Lit** (a warm ring that breathes): it works. A working **lab smokes**; a **warehouse** shows a small **truck** while goods are on the road to or from it (v173).
+- **Dark** (the pin is dimmed): a trap house with no corner, or whose corners have nothing to sell; any building whose main seat is empty or a lab that stands idle (`stat28`).
+- **A turning dashed ring:** still being built (`o.ready`). **Yellow tape:** shut after a hit (`o.hit91`).
+- **Moments — the only marks that take a click**, so the map never fills: 🎀 just opened (3 days), 📦 a fresh batch or harvest (2 days, from the building's own history), 🚧 shut (as long as it is). The click opens the building's file; the mark's hover says what happened.
+- The state marks take no pointer: a click on a building still opens its file as before. Marks follow the pins — a pin the filters hide has none.
+- **The switch** is the first row of the 🏭 Operations box (🏙️ Living buildings ON / OFF, with the count: lit · dark · being built · shut). On by default; only `G.ui.st179` is stored.
+- **Cheap:** drawn after the map's own drawing (`drawSpots`, `draw28c`, `drawSDPins55`) behind a signature; opacity and transform only; reduced motion stops it. `lag97` passed.
+
+**Checked.** `v179.js` 20/20 at 1440 and 1294; `v178`, `v176`, `v177`, `v75`, `mw28`, `v28`, `v53`, `v104`, `v106`, `lag97`, `clicks98`, `tabs2`, `old` at 1440 (all passed — `clicks98`, the intermittent one of Session 107, passed again); `dup.js` 0 twice; `reach.js` only the three kept names.
+
+**Open / said plainly.** The marks are as large as the pins, so on the whole-city view they are small; zoom into a district to read them. Fronts, safe houses and headquarters have no picture of their own beyond lit and dark; a farm has none beyond lit, dark and its 📦. A moment's click opens the file — it gives no reward of its own (a reward would be a new number; the owner's to decide). Above the city (state, country, world) nothing is shown: there the pins are seals. In the test the working lab and the truck are set by hand (a stubbed `stat28`, a truck pushed into `G.v173.tr`), not grown by playing.
+

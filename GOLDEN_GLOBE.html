@@ -42537,6 +42537,63 @@ TUTOR["map|Filters"]+="\n💬 Need bubbles: a bubble over a building, a corner o
 TRICK108.push({id:"tip178",ic:"💬",t:"A bubble on the map marks a building or corner that needs you. Click the bubble: the fix opens right there. Too busy? ⚠️ Problems switches the bubbles off.",sel:'.fbx28[data-fb28="prob"]',lb:"⚠️ Problems"});
 /* ===================== end v178 ===================== */
 
+/* ===================== v179: buildings show their state — lit, dark, smoke, a truck, tape (Session 108) =====================
+   Every building pin on a city map shows what the game already knows of it: working (lit; a lab smokes, a warehouse has its truck),
+   dark (nobody works there, or its corners are dry), being built, shut after a hit. A small mark that can be clicked stands on it only
+   at a moment (just opened · a fresh batch · shut). On / off in the 🏭 Operations box. Nothing is stored but G.ui.st179. */
+const V179={fresh:3,batch:2};
+const HELP179="Every building on a city map shows how it is doing. Lit: it works (a lab smokes, a warehouse with goods on the road shows its truck). Dark: nobody works there, or its corners have nothing to sell. A turning dashed ring: still being built. Yellow tape: shut after a hit. A small mark you can click stands on a building only for a moment: 🎀 it just opened, 📦 a fresh batch or harvest, 🚧 it is shut — the click opens its file.";
+function on179(){return !!(G&&G.ui&&G.ui.st179!==0);}
+/* what the game already knows of one building: {s: build | shut | dark | work, x: smoke | truck | "", mo: [sign, words] | null, why} */
+function state179(o){const day=Math.floor(G.t),r={s:"work",x:"",mo:null,why:"working"};
+	if(o.hit91>G.t){r.s="shut";r.why="shut after a hit until "+fmtDate(Math.ceil(o.hit91),1);r.mo=["🚧","Shut after a hit until "+fmtDate(Math.ceil(o.hit91),1)+" — open its file (guards keep them off next time)"];return r;}
+	if(o.ready&&G.t<o.ready){r.s="build";r.why="being built until "+fmtDate(Math.ceil(o.ready),1);return r;}
+	let st="work";try{st=stat28(o);}catch(e){}
+	if(o.k==="trap"){const C=((G.sc24||{}).crews||[]).filter(c=>c.trap===o.id);if(!C.length){r.s="dark";r.why="no corner sells from it";}else if(C.every(c=>c.sup25!=null&&c.sup25<.05)){r.s="dark";r.why="its corners have nothing to sell";}}
+	else if(st==="idle"){r.s="dark";r.why=o.k==="lab"?"the lab stands idle":"nobody works here";}
+	if(r.s==="work"){if(o.k==="lab")r.x="smoke";else if(o.k==="wh"){let tr=false;try{tr=!!(G.v173&&(G.v173.tr||[]).some(t=>t.f===o.id||t.t===o.id));}catch(e){}if(tr){r.x="truck";r.why="working — goods on the road";}}}
+	if(o.ready>0&&G.t>=o.ready&&G.t-o.ready<V179.fresh)r.mo=["🎀","Just opened — open its file and put people in it"];
+	else if(o.k==="lab"||o.k==="farm"){const h=(G.hist[o.id]||[]).slice(-1)[0];if(h&&day-h.d<V179.batch&&/^(Cooked [1-9]|Harvest)/.test(h.t))r.mo=["📦",h.t+" — open its file"];}
+	return r;}
+/* the pins that are on screen now (the filters decide which), with their place and size */
+function pins179(){const lv=G.ui.level,out=[],own=new Map((G.own||[]).map(o=>[o.id,o]));
+	if(lv==="city"){let z=1;try{z=zoomK();}catch(e){}const R=clamp(5.2/Math.pow(z,.55),1.6,6)*1.7;$$("#gSpots .loc[data-home]").forEach(n=>{const o=own.get(n.dataset.home);if(o&&o.x!=null)out.push({o,x:o.x,y:o.y,R});});}
+	else if(lv==="sd")$$('#sdPins55 .sd-pin55[data-sd-action^="file|"]').forEach(n=>{const o=own.get(n.dataset.sdAction.slice(5)),m=/translate\(([-\d.]+)[ ,]([-\d.]+)\)/.exec(n.getAttribute("transform")||"");if(o&&m)out.push({o,x:+m[1],y:+m[2],R:10});});
+	return out;}
+function draw179(force){const lv=G&&G.ui&&G.ui.level;if(!lv)return;const svg=$(lv==="city"?"#map":"#map2"),old=document.querySelectorAll("#st179");
+	const anchor=lv==="city"?$("#gSpots"):lv==="sd"?$("#sdPins55"):null;if(!svg||!anchor||!on179()){old.forEach(g=>g.remove());draw179.sig="";draw179.P=[];return;}
+	const P=pins179().map(p=>Object.assign(p,{st:state179(p.o)})),sig=lv+"|"+P.map(p=>p.o.id+":"+p.st.s+p.st.x+(p.st.mo?p.st.mo[0]:"")+":"+p.x.toFixed(0)+","+p.y.toFixed(0)+":"+p.R.toFixed(2)).join("~");
+	const cur=old.length===1&&old[0].previousElementSibling===anchor?old[0]:null;if(!force&&cur&&draw179.sig===sig)return;
+	old.forEach(g=>g.remove());draw179.sig=sig;draw179.P=P;if(!P.length)return;const g=document.createElementNS(NS,"g");g.id="st179";anchor.after(g);
+	g.innerHTML=P.map((p,i)=>{const R=p.R,f=n=>(R*n).toFixed(2),s=p.st;let h="";
+		if(s.s==="work"){h+=`<circle class="lit179" r="${f(1.55)}" stroke-width="${f(.3)}" style="animation-delay:${-(i%5)*.6}s"/>`;
+			if(s.x==="smoke")h+=[0,1,2].map(j=>`<circle class="smk179" cx="${f(.25+j*.12)}" cy="${f(-1.25)}" r="${f(.34+j*.06)}" style="--R:${R.toFixed(2)};animation-delay:${-(j*.9)}s"/>`).join("");
+			if(s.x==="truck")h+=`<text class="trk179" x="${f(1.25)}" y="${f(1.15)}" font-size="${f(1.05)}" text-anchor="middle" style="--R:${R.toFixed(2)}">🚚</text>`;}
+		else if(s.s==="dark")h+=`<circle class="drk179" r="${f(1.38)}"/>`;
+		else if(s.s==="build")h+=`<circle class="drk179 half" r="${f(1.38)}"/><circle class="scf179" r="${f(1.6)}" stroke-width="${f(.28)}" stroke-dasharray="${f(.55)} ${f(.45)}"/>`;
+		else if(s.s==="shut")h+=`<circle class="drk179 half" r="${f(1.38)}"/><path class="tpb179" d="M${f(-1.5)} ${f(-.75)} L${f(1.5)} ${f(.75)} M${f(-1.5)} ${f(.75)} L${f(1.5)} ${f(-.75)}" stroke-width="${f(.5)}"/><path class="tpy179" d="M${f(-1.5)} ${f(-.75)} L${f(1.5)} ${f(.75)} M${f(-1.5)} ${f(.75)} L${f(1.5)} ${f(-.75)}" stroke-width="${f(.36)}" stroke-dasharray="${f(.42)} ${f(.42)}"/>`;
+		if(s.mo)h+=`<g class="mo179" data-mo179="${esc(p.o.id)}" role="button" transform="translate(${f(-1.35)},${f(-1.35)})"><circle r="${f(.82)}" stroke-width="${f(.14)}"/><text y="${f(.36)}" font-size="${f(1)}" text-anchor="middle">${s.mo[0]}</text><title>${esc((p.o.name||"").split(" — ")[0]+" · "+s.mo[1])}</title></g>`;
+		return `<g class="st179 s-${s.s}" data-st179="${esc(p.o.id)}" transform="translate(${p.x.toFixed(1)},${p.y.toFixed(1)})">${h}</g>`;}).join("");}
+/* a moment's mark is clicked through pointerup + elementFromPoint (the map captures the pointer); the click opens the building's file */
+{let dn=null;document.addEventListener("pointerdown",e=>{dn=[e.clientX,e.clientY];},true);
+document.addEventListener("pointerup",e=>{if(!dn||!draw179.P||!draw179.P.length||Math.abs(e.clientX-dn[0])+Math.abs(e.clientY-dn[1])>5)return;const t=document.elementFromPoint(e.clientX,e.clientY),x=t&&t.closest&&t.closest("[data-mo179]");if(!x)return;
+	e.stopPropagation();const id=x.dataset.mo179;draw179.t=performance.now();setTimeout(()=>{try{$("#tip").style.display="none";openLocation(id);}catch(err){console.warn("v179",err);}},0);},true);}
+document.addEventListener("click",e=>{if(!G||!e.target.closest)return;if(e.target.closest("[data-mo179]")){e.stopPropagation();e.preventDefault();return;}
+	const x=e.target.closest("[data-bt179]");if(x){e.stopPropagation();G.ui.st179=on179()?0:1;try{draw179(1);put179();}catch(err){console.warn("v179",err);}}},true);
+/* drawn with the pins: after the map's own drawing, never on a timer of its own */
+{const _s=drawSpots;drawSpots=function(){const r=_s.apply(this,arguments);try{draw179();}catch(e){console.warn("v179",e);}return r;};}
+{const _c=draw28c;draw28c=function(){const r=_c.apply(this,arguments);try{draw179();}catch(e){console.warn("v179",e);}return r;};}
+{const _p=drawSDPins55;drawSDPins55=function(){const r=_p.apply(this,arguments);try{draw179(1);}catch(e){console.warn("v179",e);}return r;};}
+{const _m=draw28m2;draw28m2=function(){const r=_m.apply(this,arguments);try{draw179();}catch(e){console.warn("v179",e);}return r;};}
+/* the switch: one row at the top of the 🏭 Operations box */
+function count179(){const c={work:0,dark:0,build:0,shut:0};(draw179.P||[]).forEach(p=>c[p.st.s]++);return c;}
+function put179(){const f=$("#fly28"),k=G&&G.ui.fly28;if(!f||!f.classList.contains("on")||k!=="ops")return;f.querySelectorAll(".str179").forEach(e=>e.remove());const hd=f.querySelector(".fh28");if(!hd)return;const on=on179(),c=count179(),n=(draw179.P||[]).length;
+	hd.insertAdjacentHTML("afterend",`<div class="fcs28 ovr176 str179"><span class="ovk176">🏙️ Living buildings</span><button class="ch28 ovc176 ${on?"on":""}" data-bt179="1" style="--c176:#ffd76a">${on?"ON":"OFF"}</button><span class="sq179">${!on?"the pins stand still":n?`${c.work} lit · ${c.dark} dark${c.build?` · ${c.build} being built`:""}${c.shut?` · ${c.shut} shut`:""}`:"open a city map to see them"}</span>${ii(HELP179)}</div>`);try{positionFilter56();}catch(e){}}
+{const _f=fly28;fly28=function(){const r=_f.apply(this,arguments);try{put179();}catch(e){console.warn("v179",e);}return r;};}
+TUTOR["map|Filters"]+="\n🏙️ Living buildings: on a city map every building shows how it is doing — lit when it works (a lab smokes, a warehouse shows its truck), dark when nobody works there or its corners are dry, a dashed ring while it is built, yellow tape when it is shut after a hit. A small mark to click (🎀 just opened, 📦 a fresh batch, 🚧 shut) stands on it only for a moment. The switch is the first row of 🏭 Operations.";
+TRICK108.push({id:"tip179",ic:"🏙️",t:"Look at your buildings on the city map: a lit one works, a dark one does not — nobody works there, or its corners are dry. A small mark on a building can be clicked; it is only there for a moment.",sel:'.fbx28[data-fb28="ops"]',lb:"🏭 Operations"});
+/* ===================== end v179 ===================== */
+
 
 
 
@@ -46930,6 +46987,26 @@ p.ey139.pt141{margin:6px 0 10px}
 #bl178 .br178 small{display:block;font-size:12.5px;color:#e9d9b0}
 .bbr178 .bq178{font-size:13px;color:#f3e2b5}
 /* end v178 css */
+/* v179: buildings show their state */
+#st179{pointer-events:none}
+#st179 .lit179{fill:none;stroke:#ffd76a;opacity:.3;animation:lit179 3s ease-in-out infinite}
+#st179 .drk179{fill:#05070b;opacity:.62}
+#st179 .drk179.half{opacity:.4}
+#st179 .smk179{fill:#d9d4c7;opacity:0;animation:smk179 2.7s linear infinite}
+#st179 .trk179{animation:trk179 1.6s ease-in-out infinite}
+#st179 .scf179{fill:none;stroke:#f3e2b5;transform-box:fill-box;transform-origin:center;animation:scf179 9s linear infinite}
+#st179 .tpb179{stroke:#15110a;stroke-linecap:butt;fill:none}
+#st179 .tpy179{stroke:#f2c200;stroke-linecap:butt;fill:none}
+#st179 .mo179{pointer-events:auto;cursor:pointer}
+#st179 .mo179 circle{fill:#f6ead0;stroke:#7a4a1e}
+#st179 .mo179:hover circle{fill:#fff7e0}
+@keyframes lit179{0%,100%{opacity:.22}50%{opacity:.85}}
+@keyframes smk179{0%{opacity:0;transform:translateY(0)}15%{opacity:.75}100%{opacity:0;transform:translateY(calc(var(--R)*-1.7px))}}
+@keyframes trk179{0%,100%{transform:translateX(0)}50%{transform:translateX(calc(var(--R)*.3px))}}
+@keyframes scf179{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#st179 .lit179,#st179 .smk179,#st179 .trk179,#st179 .scf179{animation:none}#st179 .lit179{opacity:.6}#st179 .smk179{opacity:.5}}
+.str179 .sq179{font-size:13px;color:#f3e2b5}
+/* end v179 css */
 
 
 

@@ -720,3 +720,7 @@ Every version: no sideways scrolling at 2560 (Golden Rule, Session 18), old save
 ## Moved from HANDOVER.md in Session 107
 
 **The game (Session 105, v175; in `main`, merged without the full battery on the owner's word):** **sea & air routes** (overseas logistics, part C — the three-part plan is built). From a berth, a cove or an airstrip abroad: a container ship, a mother ship with speedboats, or a cargo plane, home to the LA stash (by van) or to another continent; it leaves at 100 kg, is paid a run, and every leg can be seized. Logistics › Routes › Sea & Air Routes and a builder popup; explained by ⓘ, an alert, the whisper, the HOW. Session notes "Session 105".
+
+## Moved from HANDOVER.md in Session 108
+
+**The game (Session 106, v176; on the work branch, not in `main`):** **the hold and the market on the map** — the first session of the new plan `docs/LIVING_PLAN.md` (The Living Empire). 🎨 Colour the map: two chips at the top of the 👑 Empire drop-down (Bone 17's presence, La Cattedrale's presence: half its buildings, half its kilos) and one a known drug at the top of 💊 Street Crews. Every area from continent to district is tinted in its own colour (never past 60 %) with its number under its name; one at a time; both windows. Kilos sold are counted by city and district (`G.v176`). Session notes "Session 106".
