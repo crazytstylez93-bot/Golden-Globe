@@ -10,7 +10,7 @@ const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);let r;
 
 r=await p.evaluate(()=>{const secs=[].concat(...MERGE26.ops.map(m=>m[1])),land={};["Production","Stash & Inventory","Stash","Cargo"].forEach(s=>{manage("ops",s);land[s]=G.ui.sub.ops+"/"+G.ui.sec26["ops|Stock"];});
 	return {subs:SUBS.ops.join(" · "),gone:!secs.includes("Production")&&!secs.includes("Stash & Inventory"),stock:MERGE26.ops.find(m=>m[0]==="Stock")[1].join(","),land,tut:!!TUTOR["ops|Cargo"],tiles:$("#v-ops").textContent.includes("Production")};});
-ok(r.subs==="Business · The Flow · Estate · Farms & Labs · Stock","Operations: "+r.subs);ok(r.gone&&r.stock==="Cargo,Warehouses"&&!r.tiles,"Production and Stash are gone; Stock = "+r.stock);
+ok(r.subs==="Business · The Flow · Estate · Farms & Labs · Stock","Operations: "+r.subs);ok(r.gone&&r.stock==="Cargo,Warehouses,Ports & Landings"/* v174 */&&!r.tiles,"Production and Stash are gone; Stock = "+r.stock);
 ok(Object.values(r.land).every(v=>v==="Stock/Cargo")&&r.tut,"the old names land on Cargo, which has its ⓘ");
 
 /* an empty chart: ＋ boxes */
