@@ -696,3 +696,11 @@ Every version: no sideways scrolling at 2560 (Golden Rule, Session 18), old save
 ## Session 101 (moved from the handover in Session 103)
 
 **The game (Session 101, v171; in `main`, merged without the full battery on the owner's word; bundling old case evidence was measured and left out: at most 7% of a save, and per-piece actions would change cases):** **a big game stays fast.** The long-game crash is measured and answered: `sim30` ran a year without a pause, so the browser never collected (a player's clock pauses); `sim30` now pauses after each day. The same results, cheaper (`frac`, `ages162`, `sus42`, the pairing sort, `tkCands143`): a year-9 game's day 555 → 427 ms, its 1st 5.5 → 2.0 s. A bug fixed: a story pop-up's previews put the game back to the moment of its poster (a day that passed was lost). Found, for the owner: an open case grows without end (one holds 1,828 pieces of evidence at year 9). Session notes "Session 101".
+
+## Session 102 (moved from the handover in Session 104)
+
+**The game (Session 102, v172; in `main`, after the full battery at both heights):** **a big game stays fast, part two.** The four slow places measured on a year-9 game: saving (0.05–0.08 s: fine), the world map (54 frames a second paused: fine), the daily people list and the 1st — made cheaper with the same answers (the police's check 3× faster, a Registry build 19%, the 1st about 6%). Session notes "Session 102".
+
+## Session 103 (the long paragraph; shortened in the handover in Session 104)
+
+**The game (Session 103, v173; on the work branch, not in `main`):** **each building abroad holds its own stock** (overseas logistics, part A of three). A farm, lab and warehouse abroad keep their own goods; the 🔗 on each card links it to a building on the same continent and trucks carry the goods (days by distance); a lab cooks only what it holds; a full farm or lab spoils. The map's country panel lists where a farm, a lab and a warehouse can be built. Explained by ⓘ, an alert whose GO lights the 🔗, the whisper. Next: part B (a port berth, an airstrip, a cove landing, a drop point at sea), part C (routes with legs). Session notes "Session 103".

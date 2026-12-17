@@ -41974,6 +41974,8 @@ let PX173=null,K173=0;
 function v173Fix(){if(!G.v173){const old=Object.values(G.stock||{}).some(s=>Object.values(s||{}).some(v=>+v>V173.tol));G.v173={h:{},tr:[],seq:0,mig:old?0:1,log:[]};}return G.v173;}
 function own173(id){return (G.own||[]).find(x=>x.id===id)||null;}
 function cont173(o){try{const d=findPlace(o.dist);return d&&d.cont?d.cont:"";}catch(e){return "";}}
+/* a store: a warehouse; since v174 (in place) also a berth, a cove or an airstrip — what it holds waits there by right */
+function wh173(o){return !!o&&(o.k==="wh"||o.k==="dock"||o.k==="strip");}
 function ab173(o){return !!(o&&(o.k==="farm"||o.k==="lab"||o.k==="wh")&&cont173(o));}
 function bld173(c){return (G.own||[]).filter(o=>ab173(o)&&cont173(o)===c);}
 function conts173(){return [...new Set((G.own||[]).filter(ab173).map(cont173))];}
@@ -42001,14 +42003,14 @@ function rec173(c){const V=v173Fix(),P=stockOf(c),B=bld173(c),keys=new Set(Objec
 	keys.forEach(p=>{const pool=Math.max(0,+P[p]||0);let have=0;B.forEach(o=>{have+=Math.max(0,+((V.h[o.id]||{})[p])||0);});V.tr.forEach(x=>{if(x.c===c&&x.p===p)have+=x.kg;});
 		if(have>pool+V173.tol){let cut=have-pool;for(const o of rank173(B,p)){const h=V.h[o.id];if(!h||!(h[p]>0))continue;const k=Math.min(h[p],cut);h[p]-=k;cut-=k;if(h[p]<=V173.tol)delete h[p];if(cut<=V173.tol)break;}
 			if(cut>V173.tol)V.tr.forEach(x=>{if(cut>V173.tol&&x.c===c&&x.p===p){const k=Math.min(x.kg,cut);x.kg-=k;cut-=k;}});V.tr=V.tr.filter(x=>x.kg>V173.tol);}
-		else if(pool>have+V173.tol){let left=pool-have;const by=A=>A.sort((a,b)=>free173(b)-free173(a)||String(a.id).localeCompare(String(b.id))),I=by(B.filter(o=>o.k==="lab"&&v10Ready(o)&&input173(o,p))),W=by(B.filter(o=>o.k==="wh"&&v10Ready(o))),U=by(B.filter(o=>o.k!=="wh"&&uses173(o,p)&&!I.includes(o)));
-			for(const o of I.concat(W,U)){if(left<=V173.tol)break;const k=Math.min(left,free173(o));if(k<=V173.tol)continue;const h=hOf173(o.id);h[p]=(+h[p]||0)+k;left-=k;}}});}
+		else if(pool>have+V173.tol){let left=pool-have;const by=A=>A.sort((a,b)=>free173(b)-free173(a)||String(a.id).localeCompare(String(b.id))),I=by(B.filter(o=>o.k==="lab"&&v10Ready(o)&&input173(o,p))),W=by(B.filter(o=>o.k==="wh"&&v10Ready(o))),Pt=by(B.filter(o=>wh173(o)&&o.k!=="wh"&&v10Ready(o)))/* v174 (in place): berths and airstrips take the rest after the warehouses */,U=by(B.filter(o=>o.k!=="wh"&&uses173(o,p)&&!I.includes(o)));
+			for(const o of I.concat(W,Pt,U)){if(left<=V173.tol)break;const k=Math.min(left,free173(o));if(k<=V173.tol)continue;const h=hOf173(o.id);h[p]=(+h[p]||0)+k;left-=k;}}});}
 function loose173(c){const V=v173Fix(),P=stockOf(c),out={};Object.keys(P).forEach(p=>{let have=0;bld173(c).forEach(o=>{have+=Math.max(0,+((V.h[o.id]||{})[p])||0);});V.tr.forEach(x=>{if(x.c===c&&x.p===p)have+=x.kg;});const l=(+P[p]||0)-have;if(l>V173.tol)out[p]=l;});return out;}
 /* production writes into the building that made it (the total moves with it) */
 function px173(o){const P=stockOf(cont173(o)),h=hOf173(o.id);return new Proxy(h,{set(t,k,v){const d=(+v||0)-(+t[k]||0);t[k]=+v||0;P[k]=(+P[k]||0)+d;return true;},deleteProperty(t,k){P[k]=(+P[k]||0)-(+t[k]||0);delete t[k];return true;}});}
 {const _s=sourceOf;sourceOf=function(o){const M=PX173;if(M&&o&&ab173(o)){let x=M.get(o.id);if(!x){x=px173(o);M.set(o.id,x);}return x;}return _s.apply(this,arguments);};}
 /* a full farm or lab: what does not fit spoils */
-function spill173(c,L){const V=v173Fix(),P=stockOf(c);bld173(c).filter(o=>o.k!=="wh").forEach(o=>{const room=room173(o),h=V.h[o.id]||{};let over=held173(o.id)-room;if(over<=V173.tol||!room)return;
+function spill173(c,L){const V=v173Fix(),P=stockOf(c);bld173(c).filter(o=>!wh173(o)).forEach(o=>{const room=room173(o),h=V.h[o.id]||{};let over=held173(o.id)-room;if(over<=V173.tol||!room)return;
 	const ks=Object.keys(h).sort((a,b)=>(a===(o.make||"")?0:1)-(b===(o.make||"")?0:1));let lost=0;for(const k of ks){if(over<=V173.tol)break;const x=Math.min(h[k],over);h[k]-=x;P[k]=Math.max(0,(+P[k]||0)-x);over-=x;lost+=x;if(h[k]<=V173.tol)delete h[k];}
 	if(lost>0){hist(o.id,`Full: ${num(lost,1)} kg spoiled — there was no room for it. Link it on, or build a warehouse.`);L.push([o.ic+" "+name173(o),num(lost,1)+" kg spoiled ("+at173(o)+")"]);}});}
 {const _m=monthlyProduction;monthlyProduction=function(){let on=0;try{on=V173.on&&G&&(G.own||[]).some(ab173);}catch(e){}if(!on)return _m.apply(this,arguments);
@@ -42039,7 +42041,7 @@ function tx173(){return "How it works: each farm, lab and warehouse abroad holds
 function chip173(o){const t=tgt173(o),h=held173(o.id),r=room173(o),hr=` · 📦 ${num(h,0)}/${num(r,0)} kg`;
 	if(t==="home")return `<span class="lk173" data-lk173o="${esc(o.id)}" data-tip="Sends home to Los Angeles by your own planes and boats — click to change">🔗 → 🚢 home${hr}</span>`;
 	if(t)return `<span class="lk173" data-lk173o="${esc(o.id)}" data-tip="Sends to ${esc(name173(t))} in ${esc(at173(t))} — click to change">🔗 → ${t.ic} ${esc(at173(t))} · ${days173(o,t)} d${hr}</span>`;
-	return `<span class="lk173 no" data-lk173o="${esc(o.id)}" data-tip="${o.k==="wh"?"Keeps everything here — click to send it on":"Not linked: what it makes stays here until it is full — click to choose where it sends"}">🔗 ${o.k==="wh"?"keeps it":"not linked"}${hr}</span>`;}
+	return `<span class="lk173 no" data-lk173o="${esc(o.id)}" data-tip="${wh173(o)?"Keeps everything here — click to send it on":"Not linked: what it makes stays here until it is full — click to choose where it sends"}">🔗 ${wh173(o)?"keeps it":"not linked"}${hr}</span>`;}
 function deco173(root){(root||document).querySelectorAll("[data-lc57farm],[data-lb83p],.eb29[data-oid29]").forEach(el=>{const id=el.dataset.lc57farm||el.dataset.lb83p||el.dataset.oid29,o=own173(id);if(!o||!ab173(o)||el.querySelector(".lk173"))return;el.insertAdjacentHTML("beforeend",chip173(o));});}
 {const _r=renderPage;renderPage=function(id){const r=_r.apply(this,arguments);try{if(id==="ops"&&G.own.some(ab173))deco173(document.querySelector(".view.page.on")||document);}catch(e){}return r;};}
 function lk173(id,noPush){const o=own173(id);if(!o||!ab173(o))return;const c=cont173(o);try{rec173(c);}catch(e){}const V=v173Fix(),h=V.h[o.id]||{},t=tgt173(o),r=room173(o),hd=held173(o.id);
@@ -42050,15 +42052,15 @@ function lk173(id,noPush){const o=own173(id);if(!o||!ab173(o))return;const c=con
 	const out=V.tr.filter(x=>x.f===o.id),inn=V.tr.filter(x=>x.t===o.id),from=(G.own||[]).filter(x=>x.to===o.id&&ab173(x)),day=Math.floor(G.t);
 	const road=A=>A.map(x=>`<li>🚚 ${num(x.kg,1)} kg ${esc(pn173(x.p))} ${x.f===o.id?"→ "+esc(name173(own173(x.t))):"from "+esc(name173(own173(x.f)))} · ${Math.max(0,x.d1-day)} day${x.d1-day===1?"":"s"} left</li>`).join("");
 	const body=`<div class="lk173p"><div class="kv"><span>📦 Holds ${ii("What this building holds itself. It never sends more than fits at the other end; a full farm or lab lets the rest spoil.")}</span><div>${prod} · <b>${num(hd,0)} / ${num(r,0)} kg</b></div></div>
-	<div class="kv"><span>🔗 Sends to</span><div>${t==="home"?"🚢 home to Los Angeles":t?`${t.ic} ${esc(name173(t))} (${esc(at173(t))}) · 🚚 ${days173(o,t)} day${days173(o,t)>1?"s":""}`:o.to?"⚠️ a building on another continent — nothing moves (ships come with the routes)":o.k==="wh"?"nowhere — it keeps everything":"⚠️ nowhere — it fills up, then spoils"}</div></div>
+	<div class="kv"><span>🔗 Sends to</span><div>${t==="home"?"🚢 home to Los Angeles":t?`${t.ic} ${esc(name173(t))} (${esc(at173(t))}) · 🚚 ${days173(o,t)} day${days173(o,t)>1?"s":""}`:o.to?"⚠️ a building on another continent — nothing moves (ships come with the routes)":wh173(o)?"nowhere — it keeps everything":"⚠️ nowhere — it fills up, then spoils"}</div></div>
 	${from.length?`<div class="kv"><span>⬅ Comes in from</span><div>${from.map(x=>`${x.ic} ${esc(name173(x))} (${esc(at173(x))})`).join(" · ")}</div></div>`:""}
 	${out.length||inn.length?`<h4>On the road</h4><ul class="rd173">${road(out.concat(inn))}</ul>`:""}
-	<h4>Choose where it sends ${ii(tx173())}</h4><div class="gr173">${T.map(card).join("")}<div class="tg click op173${!o.to?" on":""}" data-lk173="${esc(o.id)}|"><span>${o.k==="wh"?"a store of its own":"what it makes waits here"}</span><b>✖ Keep it here</b></div></div>
+	<h4>Choose where it sends ${ii(tx173())}</h4><div class="gr173">${T.map(card).join("")}<div class="tg click op173${!o.to?" on":""}" data-lk173="${esc(o.id)}|"><span>${o.k==="wh"?"a store of its own":wh173(o)?"it waits here for a ship or a plane":"what it makes waits here"}</span><b>✖ Keep it here</b></div></div>
 	${T.length?"":`<p>${lockbox("No other farm, lab or warehouse of ours on this continent yet. Build one in Operations, or click a country on the map to see where each kind fits.")}</p>`}
 	<p><button class="btn62" data-wh173="${esc(c)}">📦 Everything on this continent</button></p></div>`;
 	pop62("lk173:"+o.id,{ic:"🔗",kick:"WHERE IT SENDS",title:o.ic+" "+esc(name173(o))+" · "+esc(at173(o)),body,w:1180},noPush);}
 function where173(c,noPush){try{rec173(c);}catch(e){}const V=v173Fix(),B=bld173(c),day=Math.floor(G.t),L=loose173(c),pr=h=>Object.keys(h||{}).filter(k=>h[k]>V173.tol).map(k=>`${num(h[k],1)} ${esc(pn173(k))}`).join(" · ")||"—";
-	const rows=B.map(o=>{const t=tgt173(o);return `<tr><td><a href="#" data-lk173o="${esc(o.id)}">${o.ic} ${esc(name173(o))}</a></td><td>${esc(at173(o))}</td><td>${pr(V.h[o.id])}</td><td>${num(held173(o.id),0)} / ${num(room173(o),0)}</td><td>${t==="home"?"🚢 home":t?"→ "+t.ic+" "+esc(at173(t)):o.k==="wh"?"keeps it":"⚠️ not linked"}</td></tr>`;}).join("");
+	const rows=B.map(o=>{const t=tgt173(o);return `<tr><td><a href="#" data-lk173o="${esc(o.id)}">${o.ic} ${esc(name173(o))}</a></td><td>${esc(at173(o))}</td><td>${pr(V.h[o.id])}</td><td>${num(held173(o.id),0)} / ${num(room173(o),0)}</td><td>${t==="home"?"🚢 home":t?"→ "+t.ic+" "+esc(at173(t)):wh173(o)?"keeps it":"⚠️ not linked"}</td></tr>`;}).join("");
 	const road=V.tr.filter(x=>x.c===c).map(x=>`<tr><td>🚚 on the road</td><td>${esc(at173(own173(x.f)))} → ${esc(at173(own173(x.t)))}</td><td>${num(x.kg,1)} ${esc(pn173(x.p))}</td><td>${Math.max(0,x.d1-day)} d left</td><td></td></tr>`).join("");
 	const ls=Object.keys(L).length?`<tr><td>📦 not in a building</td><td>waiting on the continent</td><td>${pr(L)}</td><td></td><td>goes to a lab that cooks with it, else a warehouse with room</td></tr>`:"";
 	let cn=c;try{cn=CNAME21[c]||c;}catch(e){}
@@ -42083,16 +42085,16 @@ function build173(cn){const pl=(placesIn23(cn)||[]).filter(r=>r&&r.cont);if(!pl.
 let N173={k:"",L:[]};
 function need173(){if(!G||!G.v173)return [];const k=Math.floor(G.t)+"|"+G.own.length+"|"+G.v173.seq+"|"+K173;if(N173.k===k)return N173.L;const V=G.v173,L=[];
 	(G.own||[]).filter(o=>ab173(o)&&v10Ready(o)).forEach(o=>{const t=tgt173(o),hd=held173(o.id),r=room173(o);
-		if(o.k!=="wh"&&!t&&hd>=V173.min)L.push({o,w:"no link: "+num(hd,0)+" kg wait here"+(r&&hd>=r*V173.full?" — full, the rest spoils":"")});
-		else if(o.k!=="wh"&&r&&hd>=r*V173.full)L.push({o,w:"full ("+num(hd,0)+" / "+num(r,0)+" kg): the next "+(o.k==="farm"?"harvest":"batch")+" spoils"});
+		if(!wh173(o)&&!t&&hd>=V173.min)L.push({o,w:"no link: "+num(hd,0)+" kg wait here"+(r&&hd>=r*V173.full?" — full, the rest spoils":"")});
+		else if(!wh173(o)&&r&&hd>=r*V173.full)L.push({o,w:"full ("+num(hd,0)+" / "+num(r,0)+" kg): the next "+(o.k==="farm"?"harvest":"batch")+" spoils"});
 		else if(o.k==="lab"&&uses173(o,"qp")&&!((V.h[o.id]||{}).qp>V173.tol)&&!in173(o.id)&&!(G.own||[]).some(x=>x.to===o.id))L.push({o,w:"nothing to cook: no farm or warehouse sends it Queens Powder"});});
 	N173={k,L};return L;}
 function sec173(o){return o.k==="farm"?"Farms":o.k==="lab"?"Labs":"Warehouses";}
 KIND117.lk173={sp:"under",st:"LINKED",c:"i",v:["{L}, {a} has nowhere to send what it makes. Give it a road.","What we grow abroad waits on the farm, {L}. Link it to a lab.","{a} is filling up, {L}. Send it on before it spoils."]};
 {const _na=needsAll64;needsAll64=function(){const out=_na.apply(this,arguments);try{const L=need173();if(L.length)out.push({id:"lk173",ic:"🔗",lv:"wat",u:25,t:L.length===1?name173(L[0].o)+" abroad: "+L[0].w.split(":")[0]:L.length+" buildings abroad need a link",s:"Each building abroad holds its own goods; a link sends them on by truck. 🔗 on its card chooses where it sends.",go:["tab","ops",sec173(L[0].o)]});}catch(e){}return out;};}
 {const _i=items117;items117=function(x){try{if(kOf117(x)==="lk173")return need173().map(({o,w})=>it117("lk173:"+o.id,o.ic,name173(o),at173(o)+" · "+w,{bld:o.id,go:{tab:"ops",sec:sec173(o),sel:[`.view.page.on [data-lk173o="${o.id}"]`],txt:"Click: choose where it sends"}}));}catch(e){}return _i.apply(this,arguments);};}
-MIS108.push({id:"lk173",ic:"🔗",when:()=>need173().some(x=>x.o.k!=="wh"&&!tgt173(x.o)),t:()=>{const x=need173().find(x=>x.o.k!=="wh"&&!tgt173(x.o));return `${name173(x.o)} in ${at173(x.o)} has nowhere to send what it makes — it waits there until the building is full, then spoils. 🔗 on its card links it to a lab or a warehouse on the same continent.`;},
-	go:()=>{const x=need173().find(x=>x.o.k!=="wh"&&!tgt173(x.o));if(!x)return;manage("ops",sec173(x.o));setTimeout(()=>spot107(`.view.page.on [data-lk173o="${x.o.id}"]`,"Choose where it sends"),350);}});
+MIS108.push({id:"lk173",ic:"🔗",when:()=>need173().some(x=>!wh173(x.o)&&!tgt173(x.o)),t:()=>{const x=need173().find(x=>!wh173(x.o)&&!tgt173(x.o));return `${name173(x.o)} in ${at173(x.o)} has nowhere to send what it makes — it waits there until the building is full, then spoils. 🔗 on its card links it to a lab or a warehouse on the same continent.`;},
+	go:()=>{const x=need173().find(x=>!wh173(x.o)&&!tgt173(x.o));if(!x)return;manage("ops",sec173(x.o));setTimeout(()=>spot107(`.view.page.on [data-lk173o="${x.o.id}"]`,"Choose where it sends"),350);}});
 (()=>{const add=(k,t)=>{TUTOR[k]=(TUTOR[k]?TUTOR[k]+"\n":"")+t;};
 	add("ops|Farms","🔗 Abroad (since v173) every farm holds its own harvest: the 🔗 on its card says where it sends it (a lab that cooks Queens Powder, or a warehouse on the same continent) and how full it is. Not linked, the harvest waits on the farm; a farm holds "+V173.farm+" harvests, then the rest spoils.");
 	add("ops|Labs","🔗 Abroad (since v173) a lab cooks only from what it holds itself: link a farm to it (🔗 on the farm's card), and use the 🔗 on the lab's card to send what it cooks on to a warehouse.");
@@ -42100,6 +42102,113 @@ MIS108.push({id:"lk173",ic:"🔗",when:()=>need173().some(x=>x.o.k!=="wh"&&!tgt1
 	add("ops|Building file","🔗 Sends to (a farm, lab or warehouse abroad): where it sends what it makes, by truck, and how full it is.");
 	try{TUTOR["ops|Farms & Labs"]=TUTOR["ops|Farms & Labs"]+"\n"+TUTOR["ops|Farms"].split("\n").pop();}catch(e){}})();
 /* ===================== end v173 ===================== */
+/* ===================== v174: ports & landings — the berth, the cove, the airstrip and the drop point at sea (Session 104, part B of three) ===================== */
+/* Numbers [PROPOSED]: prices, what each point holds, the 150 km a speedboat runs from a drop point. No state of its own: a point is a row of G.own; what it holds lives in the v173 ledger. */
+const V174={on:1,room:{berthS:3000,berthM:12000,coveS:800,stripS:1000,stripM:4000,dropS:0},boatKm:150,drop:2,PORT:["portcl","portmin","customsab","customs","dock","crane","foreman"]};
+[{id:"berthS",k:"dock",grp:"catt",s:"S",n:"Port berth (rented)",ic:"⚓",prop:120000,setup:30000,sec:"Basic Guard",oh:45000,rev:0,ours:1,port174:1},
+ {id:"berthM",k:"dock",grp:"catt",s:"M",n:"Container berth (rented)",ic:"🚢",prop:400000,setup:100000,sec:"Mid-Level",oh:120000,rev:0,ours:1,port174:1},
+ {id:"coveS",k:"dock",grp:"catt",s:"S",n:"Cove landing",ic:"🏝️",prop:90000,setup:40000,sec:"Basic Guard",oh:12000,rev:0,ours:1,cove174:1},
+ {id:"stripS",k:"strip",grp:"catt",s:"S",n:"Dirt airstrip",ic:"🛬",prop:250000,setup:150000,sec:"Basic Guard",oh:20000,rev:0,ours:1},
+ {id:"stripM",k:"strip",grp:"catt",s:"M",n:"Paved airstrip with hangar",ic:"✈️",prop:900000,setup:400000,sec:"Mid-Level",oh:60000,rev:0,ours:1},
+ {id:"dropS",k:"drop",grp:"catt",s:"S",n:"Drop point at sea",ic:"🌊",prop:30000,setup:20000,sec:"None",oh:8000,rev:0,ours:1}].forEach(S=>{if(!SPECS.some(x=>x.id===S.id))SPECS.push(S);});
+BUILD_DAYS.dock={S:14,M:30};BUILD_DAYS.strip={S:30,M:60};BUILD_DAYS.drop=5;
+CPOW.dock=[1,2,3];CPOW.strip=[1,2,3];CPOW.drop=[1,1,1];
+BKIND.drop={n:"Drop point at sea",ic:"🌊",short:"Drop point"};BICON.drop="🌊";
+Object.assign(KN38,{dock:"Berth or cove",strip:"Airstrip",drop:"Drop point"});
+Object.assign(LGK23,{dock:"⚓",strip:"🛬",drop:"🌊"});
+function sp174(o){return (o&&SPECS.find(s=>s.id===o.spec))||{};}
+function pt174(o){return !!o&&(o.k==="dock"||o.k==="strip");}
+function berth174(o){return !!sp174(o).port174;}
+function tags174(d){return new Set((d&&d.t)||[]);}
+/* the port officials on our payroll whose reach covers a place: a country, a city, a state, a continent or the district itself */
+let PAY174={k:"",L:[]};
+function paid174(){const k=Math.floor(G.t)+"|"+Object.keys(G.payroll||{}).length;if(PAY174.k!==k){let B=[];try{B=payB97();}catch(e){}PAY174={k,L:B.filter(b=>V174.PORT.includes(b.role))};}return PAY174.L;}
+function scope174(d){const S=new Set();if(!d)return S;const cn=String(d.country||"").replace(/\s*\(.*\)$/,"");if(cn)S.add("y:"+cn);if(d.n)S.add("c:"+d.n);if(d.cont)S.add("k:"+d.cont);if(d.id)S.add("d:"+d.id);if(d.state)S.add("s:"+d.state);
+	try{if(!d.cont&&GEO.dist[d.id]){S.add("c:Los Angeles");S.add("s:California");}}catch(e){}return S;}
+function port174(d){const S=scope174(d);return paid174().filter(b=>S.has(b.scope));}
+function where174(d){if(!d)return "";try{if(!d.cont&&GEO.dist[d.id])return "Los Angeles";}catch(e){}return String(d.country||d.n||"").replace(/\s*\(.*\)$/,"");}
+function lock174(d){return `Needs a port official of ${where174(d)} on the payroll — a port clerk, the port minister, a customs chief or officer, a dock worker, a crane operator or a foreman (Finances › Law › Bribes & Law)`;}
+function open174(o){return !berth174(o)||port174(findPlace(o.dist)).length>0;}
+/* the kind rules: a drop point needs open coast; a berth a port and a port official; a cove open coast */
+{const _su=suit;suit=function(d,k){if(k==="drop")return tags174(d).has("coast")?[1,"Open sea off this coast: a spot where a mother ship drops bales for our speedboats"]:[0,"No open sea here (a drop point needs a coast)"];return _su.apply(this,arguments);};}
+{const _sl=slotsFor;slotsFor=function(d){const r=_sl.apply(this,arguments);if(!r||!d)return r;return Object.assign({},r,{drop:tags174(d).has("coast")?V174.drop:0});};}
+{const _sf=specFits;specFits=function(S,d){const r=_sf.apply(this,arguments);if(!V174.on||!S||!d||!r||!r[0])return r;
+	if(S.port174&&!tags174(d).has("port"))return [0,"A berth needs a port — here there is only open coast (a cove landing fits)"];
+	if(S.cove174&&!tags174(d).has("coast"))return [0,"A cove landing needs open coast — a port is too watched for it (rent a berth)"];
+	if(S.port174&&!port174(d).length)return [0,lock174(d)];
+	if(S.cove174)return [1,"Open coast: our speedboats land here at night, nobody to pay"];
+	return r;};}
+/* points abroad join the v173 network: they hold goods like a warehouse and send them on by truck */
+{const _ab=ab173;ab173=function(o){return _ab.apply(this,arguments)||!!(o&&pt174(o)&&cont173(o));};}
+{const _rm=room173;room173=function(o){if(o&&(pt174(o)||o.k==="drop"))return V174.room[o.spec]||0;return _rm.apply(this,arguments);};}
+{const _fr=free173;free173=function(o){if(o&&berth174(o)&&!open174(o))return 0;return _fr.apply(this,arguments);};}
+{const _se=sends173;sends173=function(o,t){if(o&&pt174(o))return _se.call(this,Object.assign({},o,{k:"wh"}),t);return _se.apply(this,arguments);};}
+{const _lt=v10LinkTargets;v10LinkTargets=function(o){
+	if(V174.on&&o&&(pt174(o)||o.k==="drop")){const c=cont173(o);if(!c||o.k==="drop")return [];return (G.own||[]).filter(x=>x.id!==o.id&&(x.k==="wh"||x.k==="lab"||pt174(x))&&ab173(x)&&cont173(x)===c);}
+	const L=_lt.apply(this,arguments);try{if(V174.on&&o&&ab173(o)){const c=cont173(o);(G.own||[]).filter(x=>pt174(x)&&x.id!==o.id&&cont173(x)===c&&!L.includes(x)).forEach(x=>L.push(x));}}catch(e){}return L;};}
+{const _ch=chip173;chip173=function(o){const h=_ch.apply(this,arguments);if(o&&berth174(o)&&!open174(o))return h.replace('class="lk173','class="lk173 sh174').replace("🔗 ","🔒 closed · 🔗 ");return h;};}
+/* the drop point: our coves and berths a speedboat reaches from it */
+function reach174(o){const out=[];let la=false;try{la=!!GEO.dist[o.dist];}catch(e){}
+	(G.own||[]).filter(x=>x.k==="dock"&&x.id!==o.id).forEach(x=>{let k=null,lx=false;try{lx=!!GEO.dist[x.dist];}catch(e){}if(x.dist===o.dist||(la&&lx))k=0;else k=km173(o,x);if(k!=null&&k<=V174.boatKm)out.push({x,k});});
+	return out.sort((a,b)=>a.k-b.k||String(a.x.id).localeCompare(String(b.x.id)));}
+function rows174(){return (G.own||[]).filter(o=>pt174(o)||o.k==="drop");}
+function kindN174(o){const S=sp174(o);return S.port174?"Berth":S.cove174?"Cove landing":o.k==="strip"?"Airstrip":"Drop point at sea";}
+function tx174(){const R=V174.room;return "How it works: a berth is rented in a port. It is open only while a port official of that country, city or state is on our payroll — a port clerk, the port minister, a customs chief or officer, a dock worker, a crane operator or a foreman (Finances › Law › Bribes & Law). Without one it is closed: it keeps what it holds but takes nothing in. A cove landing stands on an open coast and needs nobody. An airstrip needs farmland or desert. Abroad, berths, coves and airstrips hold goods like a warehouse: link a farm, a lab or a warehouse to one with 🔗, and one can send on to a warehouse, a lab or another point by truck. A drop point is a spot at sea off a coast where a mother ship drops bales; our speedboats bring them to a cove or a berth of ours within "+V174.boatKm+" km. They hold: a berth "+num(R.berthS,0)+" kg, a container berth "+num(R.berthM,0)+", a cove "+num(R.coveS,0)+", a dirt airstrip "+num(R.stripS,0)+", a paved airstrip "+num(R.stripM,0)+"; a drop point holds nothing. The ships, planes and speedboats that use them come with the routes in the next part. [PROPOSED: the prices, what each holds, "+V174.boatKm+" km.]";}
+function state174(o){const d=findPlace(o.dist);if(!v10Ready(o))return `<span data-pt174="${esc(o.id)}">🏗️ ready on ${fmtDate(o.ready)}</span>`;
+	if(berth174(o)){const P=port174(d);return P.length?`<span data-pt174="${esc(o.id)}">✅ open — ${esc(P[0].n)} looks away (${esc(P[0].role==="portcl"?"port clerk":P[0].role==="portmin"?"port minister":P[0].role==="customsab"?"customs chief":P[0].role==="customs"?"customs":P[0].role==="dock"?"dock worker":P[0].role==="crane"?"crane operator":"foreman")})</span>`
+		:`<span data-pt174="${esc(o.id)}" class="sh174">🔒 closed</span> <button class="btn62 gd62" data-how107="${esc(lock174(d))}">❓ HOW</button>`;}
+	if(o.k==="drop"){const R=reach174(o);return R.length?`<span data-pt174="${esc(o.id)}">🚤 in reach: ${R.slice(0,3).map(r=>`${r.x.ic} ${esc(at173(r.x))}${r.k?" ("+num(r.k,0)+" km)":""}`).join(" · ")}</span>`:`<span data-pt174="${esc(o.id)}" class="sh174">⚠️ no cove or berth of ours within ${V174.boatKm} km</span>`;}
+	return `<span data-pt174="${esc(o.id)}">✅ ${sp174(o).cove174?"open coast — nobody to pay":"ready"}</span>`;}
+function link174(o){if(o.k==="drop")return "a spot at sea — it holds nothing";if(ab173(o))return chip173(o);return "🏠 home side: ships and planes from abroad land here once the routes run";}
+/* where each kind could stand now: LA's districts and every place abroad */
+function spots174(id){const S=SPECS.find(s=>s.id===id);if(!S)return {fit:[],why:""};const P=DISTRICTS.concat((allPlaces23()||[]).filter(r=>r&&r.cont)),fit=[],why=[];
+	P.forEach(d=>{try{if(!suit(d,S.k)[0])return;const f=specFits(S,d);if(f[0]&&freeSlots(d,S.k))fit.push(d);else why.push([d,f[0]?"no free slot":f[1]]);}catch(e){}});return {fit,why};}
+function build174(){return [["berthS","⚓ Berth"],["coveS","🏝️ Cove landing"],["stripS","🛬 Airstrip"],["dropS","🌊 Drop point"]].map(([id,n])=>{const {fit,why}=spots174(id),pay=why.filter(w=>/payroll/.test(w[1]));
+	return `<div class="kv bd173"><span>${n}</span><div>${fit.length?fit.slice(0,14).map(d=>`<span class="tg click" data-map174="${esc(d.id)}"><b>📍 ${esc(d.n)}</b></span>`).join(" ")+(fit.length>14?` <span>+${fit.length-14} more</span>`:""):"none now"}${pay.length?`<br><span class="lk174">🔒 ${pay.length} port${pay.length>1?"s":""} where a berth opens once a port official there is on our payroll: ${pay.slice(0,6).map(w=>esc(w[0].n)).join(", ")}${pay.length>6?" …":""}</span>`:""}</div></div>`;}).join("");}
+function page174(){const L=rows174(),head=`<h2>Operations</h2><p class="lead">⚓ Ports & Landings — where our goods meet the sea and the sky: berths in a port, coves on an open coast, airstrips on farmland or in the desert, and drop points at sea. ${ii(tx174())}</p>`+subBar("ops");
+	const B=L.filter(berth174),C=L.filter(o=>sp174(o).cove174),A=L.filter(o=>o.k==="strip"),D=L.filter(o=>o.k==="drop"),shut=B.filter(o=>v10Ready(o)&&!open174(o)).length,lone=D.filter(o=>!reach174(o).length).length;
+	const sum=`<div class="v9sum">${[["⚓","Berths",B.length+(shut?" · 🔒 "+shut+" closed":"")],["🏝️","Cove landings",C.length],["🛬","Airstrips",A.length],["🌊","Drop points at sea",D.length+(lone?" · ⚠️ "+lone+" out of reach":"")],["📦","They hold",num(L.reduce((a,o)=>a+held173(o.id),0),0)+" kg"]].map(([i,t,v])=>`<div class="card"><span class="muted small">${i} ${t}</span><b>${v}</b></div>`).join("")}</div>`;
+	const tb=L.length?T(["Point","Kind","Where","State","Holds and sends"],L.map(o=>[`${o.ic} ${esc(name173(o))}`,kindN174(o),`${esc(at173(o))} <button class="lnk" data-map174="${esc(o.dist)}">📍</button>`,state174(o),link174(o)])):`<p class="pt174e">None yet. Build one from a place on the map (its card › ⚓ Ports & landings) or click a place below. ${ii(tx174())}</p>`;
+	return head+sum+tb+`<h4 class="h173">🏗️ Where they can stand now ${ii("Every place where each kind fits today and has a free spot — Los Angeles's districts and the places abroad on a continent we have connections on. Click one to open it on the map and buy. A berth needs a port and a port official there on our payroll; a cove needs open coast; an airstrip farmland or desert; a drop point a coast.")}</h4>`+build174();}
+addSec26("ops","Stock","Ports & Landings");extPage26("ops","Ports & Landings",page174);ICON26["Ports & Landings"]="⚓";ICON26["ops:Ports & Landings"]="⚓";
+TILE26["ops|Ports & Landings"]=()=>[rows174().length];
+/* a 📍 from a management page opens a place abroad on the map too (showOnMap knew Los Angeles only) */
+function goPlace174(id){const r=(allPlaces23()||[]).find(z=>z.id===id);if(!r)return false;if(!MAPWIN)showTab("map");const g=placeGeo23(r);G.ui.selCtry23=g.c;G.ui.selProv23=g.p;G.ui.selPlace23=r.id;
+	if(r.ca22){G.ui.selState="California";G.ui.selCity21=r.n;setLevel("state");}else setLevel(g.c===USA23?"usa":"prov");return true;}
+{const _so=showOnMap;showOnMap=function(dist,pv){try{if(V174.on&&dist&&!(GEO.dist&&GEO.dist[dist])&&!pcCity120(dist)&&!(!MAPWIN&&mapOpen())&&goPlace174(dist))return;}catch(e){}return _so.apply(this,arguments);};}
+document.addEventListener("click",e=>{const x=e.target.closest&&e.target.closest("[data-map174]");if(!x)return;e.preventDefault();showOnMap(x.dataset.map174);},true);
+/* the map's place card: a section for the points (the cartel's own section lists hq, warehouse, lab and farm only) */
+function sec174(d){const K=["dock","strip","drop"].filter(k=>{try{return suit(d,k)[0];}catch(e){return false;}});if(!K.length)return "";const money_=clean()+G.dirty;let h="";
+	K.forEach(k=>{const [,kwhy]=suit(d,k),fs=freeSlots(d,k),tot=slotsFor(d)[k]||0,mine=ownIn(d.id,k).length;
+		h+=`<div class="bk"><span>${BICON[k]} <b>${BKIND[k].n}</b> <span class="pill ok">fits</span>${ii(kwhy)}</span><span class="small">${mine?"yours "+mine+" · ":""}free ${fs}/${tot}</span></div>`;
+		SPECS.filter(S=>S.k===k).forEach(S=>{const [ok,why]=specFits(S,d),c=specCost(S,d),m=specMonthly(S,d),can=ok&&c!=null&&fs>0&&money_>=c;
+			h+=`<div class="bs ${ok?"":"no"}"><span class="bi">${S.ic}</span><span class="bn"><b>${esc(S.n)}</b> <span class="pill">${S.s}</span> ${ok?`<span class="pill ok">fits</span>`:`<span class="pill lock">no</span>`}${ii((ok?"Fits: ":"Does not fit: ")+why+"\n"+tx174()+"\n(Price is our proposal — not in the docs.)")}<br>
+			<span class="small">${c!=null?money(c):"—"} · −${money(m.cost)} a month · ${specPower(S)}⚡ · ${V174.room[S.id]?"holds "+num(V174.room[S.id],0)+" kg":"holds nothing — a spot at sea"}</span>${ok?"":`<br><span class="lk174">🔒 ${esc(why)}</span>`}</span>
+			${ok&&c!=null?`<button class="buy ${can?"g":"r"}" data-buy="${S.id}" title="${can?"Buy now":"Not enough money or no free slot"}">BUY</button>`:""}</div>`;});});
+	return h;}
+{const _bt=buildTab;buildTab=function(d){let h=_bt.apply(this,arguments);try{if(!V174.on||!d)return h;const s=sec174(d);if(!s)return h;let la=false;try{la=isLA22(d);}catch(e){}
+	if(la){const box=`<details class="ls23" data-pt174s="1"><summary><b>⚓ Ports & landings — sea and air</b></summary>${s}</details>`,cf=(()=>{try{return crewFold24(d);}catch(e){return "";}})();return cf&&h.endsWith(cf)?h.slice(0,h.length-cf.length)+box+cf:h+box;}
+	return h+`<h4 class="bh" data-pt174s="1">⚓ PORTS & LANDINGS — sea and air ${ii(tx174())}</h4>`+s;}catch(e){return h;}};}
+/* the country panel's "Build in …" list gains the four points */
+{const _b=build173;build173=function(cn){const h=_b.apply(this,arguments);if(!h||!V174.on)return h;try{const pl=(placesIn23(cn)||[]).filter(r=>r&&r.cont);
+	const line=([id,n])=>{const S=SPECS.find(s=>s.id===id);const fit=[],why=[],near=[];pl.forEach(r=>{try{const f=specFits(S,r);if(f[0]&&freeSlots(r,S.k))fit.push(r);else (suit(r,S.k)[0]?near:why).push(f[0]?"no free slot":f[1]);}catch(e){}});
+		return `<div class="kv bd173"><span>${n}</span><div>${fit.length?fit.map(r=>`<span class="tg click" data-place23="${esc(r.id)}"><b>📍 ${esc(r.n)}</b></span>`).join(" "):"none here now: "+esc(near[0]||why[0]||"no place fits")}</div></div>`;};
+	const add=[["berthS","⚓ Berth"],["coveS","🏝️ Cove landing"],["stripS","🛬 Airstrip"],["dropS","🌊 Drop point"]].map(line).join("");const i=h.indexOf("<p><button class=\"btn\" data-wh173");return i>=0?h.slice(0,i)+add+h.slice(i):h+add;}catch(e){return h;}};}
+/* explained: the alert, the whisper, the tutorial */
+let N174={k:"",L:[]};
+function need174(){if(!G||!G.own)return [];const k=Math.floor(G.t)+"|"+G.own.length+"|"+Object.keys(G.payroll||{}).length;if(N174.k===k)return N174.L;const L=[];
+	rows174().filter(o=>v10Ready(o)).forEach(o=>{if(berth174(o)&&!open174(o))L.push({o,w:"closed: no port official of "+where174(findPlace(o.dist))+" on our payroll"});else if(o.k==="drop"&&!reach174(o).length)L.push({o,w:"no cove or berth of ours within "+V174.boatKm+" km"});});
+	N174={k,L};return L;}
+KIND117.pt174={sp:"under",st:"PORTS",c:"i",v:["{L}, the berth at {a} is shut. Nobody at the port looks away for us.","A drop point with no boat to reach it, {L}. Build a cove near {a}.","{a} waits, {L}. Somebody at the port has to be ours first."]};
+{const _na=needsAll64;needsAll64=function(){const out=_na.apply(this,arguments);try{const L=need174();if(L.length)out.push({id:"pt174",ic:"⚓",lv:"wat",u:25,t:L.length===1?name173(L[0].o)+": "+L[0].w.split(":")[0]:L.length+" ports or landings stand idle",s:"A berth opens only while a port official there is on our payroll; a drop point needs a cove or a berth of ours within "+V174.boatKm+" km.",go:["tab","ops","Ports & Landings"]});}catch(e){}return out;};}
+{const _i=items117;items117=function(x){try{if(kOf117(x)==="pt174")return need174().map(({o,w})=>it117("pt174:"+o.id,o.ic,name173(o),at173(o)+" · "+w,{bld:o.id,go:{tab:"ops",sec:"Ports & Landings",sel:[`.view.page.on [data-pt174="${o.id}"]`],txt:berth174(o)?"Closed: put a port official on the payroll":"Build a cove or a berth within reach"}}));}catch(e){}return _i.apply(this,arguments);};}
+MIS108.push({id:"pt174",ic:"⚓",when:()=>need174().some(x=>berth174(x.o)),t:()=>{const x=need174().find(x=>berth174(x.o));return `The berth at ${at173(x.o)} is closed — nobody at that port is on our payroll. Put a port clerk, a customs officer or a dock worker of ${where174(findPlace(x.o.dist))} on it in Finances › Law › Bribes & Law, and it opens.`;},
+	go:()=>{const x=need174().find(x=>berth174(x.o));if(!x)return;manage("ops","Ports & Landings");setTimeout(()=>spot107(`.view.page.on [data-pt174="${x.o.id}"]`,"Closed: it needs a port official on the payroll"),350);}});
+(()=>{const add=(k,t)=>{TUTOR[k]=(TUTOR[k]?TUTOR[k]+"\n":"")+t;};
+	TUTOR["ops|Ports & Landings"]="Ports & Landings: every berth, cove landing, airstrip and drop point at sea we hold, whether it is open, what it holds and where it sends it, and below it every place where one can stand today.\n"+tx174();
+	add("ops|Stock","⚓ Ports & Landings (since v174): berths, coves, airstrips and drop points at sea — open or closed, what they hold, where they can stand.");
+	add("ops|Warehouses","⚓ Abroad (since v174) a berth, a cove or an airstrip holds goods like a warehouse: link to one with 🔗. Ops › Stock › Ports & Landings lists them.");})();
+/* ===================== end v174 ===================== */
 
 
 
@@ -46442,6 +46551,12 @@ p.ey139.pt141{margin:6px 0 10px}
 .h173{margin:10px 0 4px}
 .bd173 .tg{display:inline-block;margin:2px 4px 2px 0}
 /* end v173 css */
+/* v174: ports & landings */
+.sh174{color:var(--red,#d98476)}
+.lk173.sh174{border-color:var(--red,#d98476)}
+.lk174{display:inline-block;margin-top:3px;color:var(--red,#d98476);font-size:13px;white-space:normal}
+.pt174e{color:var(--ink2,#d6c4a2)}
+/* end v174 css */
 
 
 
