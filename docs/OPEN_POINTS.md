@@ -473,3 +473,7 @@ Things for the owner to judge in the game, newest first, and every [PROPOSED] nu
 ## Moved from HANDOVER.md in Session 108
 
 - [ ] **The cartels (v139):** grow past ten kilos a month from an independent supplier, or set `G.v139.kg["Los Angeles"]={c:60,q:0}` in the console, and open Underworld › Streets › Street War. **My calls, say if you want them otherwise [PROPOSED]:** the steps at 10 · 25 · 50 · 100 · 200 · 400 kg a month; the plaza fee $1,200 a kilo-month; the squeeze +25 % for 30 days; they ask him after 2 days; what he knows by rank (2 · 3 · 4 · 5 places) and the chance he gives it away (85 % less half his loyalty); the ransom $25,000 / $60,000; Queen's Night phases at 0.5 · 5 · 25 · 100 kg sold in a city; word travels inside a state (not "one road away"). **Not built:** the cartel asking for the recipe, a cook as a target, gang moves in a city without districts. HIT THEM FIRST is not tested by a real mission. **v138's calls still to confirm:** the four thresholds, the price (3 %), 30 days of quiet, a move every 7–14 days, the found chances.
+
+## Moved from HANDOVER.md in Session 109
+
+- [ ] **Governments (v162, Session 92):** open a country on the world map (the panel's ▼) or Who's Who › Officials › 🏛️ Governments, click a meter. **My calls [PROPOSED]:** the blocs and their members, the titles, the weights of the meter (`docs/DECISIONS.md`, Session 92).

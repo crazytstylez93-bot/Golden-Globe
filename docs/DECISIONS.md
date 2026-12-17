@@ -718,3 +718,5 @@ Reading tip: convert with `pandoc -t gfm --wrap=none` into the scratchpad and gr
 
 **Session 108 (v179) — buildings show their state.** The owner: "Start v179". My calls [PROPOSED], to judge after playing: on by default; the switch in 🏭 Operations; lit / dark / ring / tape as the four states, smoke for a lab and a truck for a warehouse; the moments 🎀 3 days, 📦 2 days, 🚧 while shut; a moment's click opens the file and pays nothing.
 
+**Session 109 (v180) — blueprints and district policies.** The owner: "Start v180". My calls [PROPOSED], to judge after playing: a blueprint = upgrades by level + a lab's product + filled low seats (not guards, vehicles, corner crews or front jobs — named people stay by hand); the upgrades build themselves, a step only when it costs no more than half of what we hold (`V180.keep` .5); the seats of the hand = a set's lieutenant and its city's commander (from three crews), a lab's scientist — one cook's chair is kept free for him; one policy a district; 🤫 quiet −10% money, −0.6 heat a day; 📣 push +12%, +0.5 heat a day; 🤝 locals 2 seats a month at half the fee; 🕊️ no blood −5% money, half the heat of a hit, nobody hurt.
+

@@ -724,3 +724,7 @@ Every version: no sideways scrolling at 2560 (Golden Rule, Session 18), old save
 ## Moved from HANDOVER.md in Session 108
 
 **The game (Session 106, v176; on the work branch, not in `main`):** **the hold and the market on the map** — the first session of the new plan `docs/LIVING_PLAN.md` (The Living Empire). 🎨 Colour the map: two chips at the top of the 👑 Empire drop-down (Bone 17's presence, La Cattedrale's presence: half its buildings, half its kilos) and one a known drug at the top of 💊 Street Crews. Every area from continent to district is tinted in its own colour (never past 60 %) with its number under its name; one at a time; both windows. Kilos sold are counted by city and district (`G.v176`). Session notes "Session 106".
+
+## Moved from HANDOVER.md in Session 109
+
+**The game (Session 106, v177; on the work branch, not in `main`):** **Bone 17 worldwide.** In a painted city abroad La Cattedrale goes first; once it holds a building there, Bone 17 opens a chapter: safe houses, trap houses, fronts and corner crews in the districts, the districts taken like at home, a crown for the city. A chapter's corners sell from our buildings on their continent, never the LA stash. Session notes "Session 106, second part".

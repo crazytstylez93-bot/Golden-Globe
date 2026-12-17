@@ -42594,6 +42594,128 @@ TUTOR["map|Filters"]+="\n🏙️ Living buildings: on a city map every building 
 TRICK108.push({id:"tip179",ic:"🏙️",t:"Look at your buildings on the city map: a lit one works, a dark one does not — nobody works there, or its corners are dry. A small mark on a building can be clicked; it is only there for a moment.",sel:'.fbx28[data-fb28="ops"]',lb:"🏭 Operations"});
 /* ===================== end v179 ===================== */
 
+/* ===================== v180: blueprints and district policies (Session 109) =====================
+   The owner (Session 106, ideas 10 and 4): copy a building's settings and paste them on another, for every type — the seats only his hand
+   fills (a lieutenant, a commander, a scientist) stay open and each gets its own bubble (v178) until filled; a district takes one policy.
+   Blueprint = the upgrades (by level), a lab's product and the low seats (AUTO-FILL). The upgrades are built by themselves, a step when a
+   work crew is free and the step costs no more than V180.keep of what we hold. State G.v180 (v180Fix, lazy): bp {building: {k, n, up, fill}},
+   pol {district: policy}, clip (the copied blueprint). Numbers V180 / POL180 [PROPOSED]. */
+const V180={keep:.5,locN:2,locFee:.5,nbHeat:.5};
+const POL180={
+	quiet:{ic:"🤫",n:"Keep it quiet",sell:-.10,heat:-.6,t:"The corners sell with their heads down: 10% less money, and the district's heat falls by 0.6 a day more."},
+	push:{ic:"📣",n:"Push hard",sell:.12,heat:.5,t:"Every corner works the whole block: 12% more money, and the district's heat rises by 0.5 a day."},
+	loc:{ic:"🤝",n:"Recruit locals",sell:0,heat:0,t:"On the 1st of the month up to 2 empty low seats in our buildings here are filled from the recruits by themselves, for half the fee."},
+	calm:{ic:"🕊️",n:"No blood",sell:-.05,heat:0,t:"When a rival hits us here nobody stands in the way: nobody of ours is hurt and the hit makes half the heat — but the corners earn 5% less, because the street sees we do not answer."}};
+const HELP180B="BLUEPRINT. 📋 COPY takes this house's settings: its upgrades (with their levels), a lab's product, and that its low seats are filled. 📌 PASTE lays them over another house of the same type — or over every other one at once. The low seats are filled at once (our own free people first, then recruits; the deal sheet shows the fees). The upgrades are then built by themselves, one step whenever a work crew is free and the step costs no more than half of what you hold; ✕ stops it. A branch's own upgrades only go to a house of the same branch. The seats only your hand fills — a lieutenant, a commander, a scientist — stay open, each with its own bubble on the map until you fill it. [PROPOSED]";
+const HELP180P="DISTRICT POLICY. One policy a district where we hold a building or a corner; click it again to lift it. "+Object.values(POL180).map(p=>p.ic+" "+p.n+": "+p.t).join(" ")+" [PROPOSED]";
+function v180Fix(){if(!G.v180)G.v180={bp:{},pol:{},clip:null};const V=G.v180;V.bp=V.bp||{};V.pol=V.pol||{};return V;}
+function pol180(d){const k=G&&G.v180&&G.v180.pol?G.v180.pol[d]:"";return k&&POL180[k]?k:"";}
+function ours180(){const S=new Set();(G.own||[]).forEach(o=>{if(o.dist&&!o.home)S.add(o.dist);});(((G.sc24||{}).crews)||[]).forEach(c=>{if(c.dist)S.add(c.dist);});return [...S].filter(d=>findPlace(d));}
+function do180(k,...a){if(MAPWIN){post(window.opener,{gg:"cmd",c:"act180",a:[k,...a]});toast("Sent to the management screen.");return;}const f=ACT180[k];if(f)return f(...a);}
+/* ---------- the blueprint ---------- */
+function cur180(o,id){let l=lv38(o,id);((o.up38&&o.up38.job)||[]).forEach(j=>{if(j.u===id&&j.l>l)l=j.l;});return l;}
+function kind180(o){const S=SPECS.find(x=>x.id===o.spec);return String({trap:"trap house",safe:"safe house",wh:"warehouse",lab:"lab",farm:"farm",front:"front",hq:"headquarters"}[o.k]||(S&&S.n)||"building").toLowerCase();}
+function todo180(o,B){const out=[];if(!o||!B||o.k!==B.k)return out;ups38(o).forEach(({u})=>{const want=Math.min(3,(B.up||{})[u[0]]||0);for(let l=cur180(o,u[0])+1;l<=want;l++)out.push({u,l,c:cost38(o,u,l)});});return out;}
+function hand180(o){const L=[];if(!o||!v10Ready(o))return L;
+	if(o.k==="trap"){let n=0;try{n=G.sc24.crews.filter(c=>c.trap===o.id).length;}catch(e){}
+		if(n>=RANK37.min){let lt="x",cm="x",city="";try{lt=ltOf37(o);}catch(e){}try{city=unit28(o.dist).city;cm=cmd43c(city);}catch(e){}
+			if(!lt)L.push({k:"lt",ic:"🎖️",t:"a lieutenant",s:`no lieutenant on the set — its ${n} crews earn ${Math.round(-RANK37.lt*100)}% less`});
+			if(!cm&&city)L.push({k:"cmd",ic:"⭐",t:"a commander for "+city,city,s:`no commander for ${city} — every set there earns ${Math.round(-RANK37.cmd*100)}% less`});}}
+	if(o.k==="lab"){let P=null;try{P=labPur25(o);}catch(e){}if(P&&!P.science)L.push({k:"sci",ic:"🧪",t:"a scientist",s:"no scientist on the cooking crew — purity and output stay low"});}
+	return L;}
+function seats180(o){let P=[];try{P=afPlan43c("b:"+o.id).filter(x=>x.n);}catch(e){return [];}
+	if(o.k==="lab"){let sci=0;try{sci=labPur25(o).science;}catch(e){}const C=P.filter(x=>x.r==="cook");   /* one cook's chair is kept for the scientist */
+		if(!sci&&C.length&&v9Staff(o.id).filter(n=>v9RoleOf(o.id,n)==="cook").length+C.length>=CREWT.lab.slots.cook)P.splice(P.indexOf(C[C.length-1]),1);}
+	return P;}
+function fill180(o,max,mul){let P=seats180(o);if(max!=null)P=P.slice(0,max);const fee=Math.round(P.reduce((s,x)=>s+x.fee,0)*(mul==null?1:mul));if(!P.length||clean()+G.dirty<fee)return {n:0,fee:0,who:[]};
+	if(fee){payAny(fee);try{book14("hire",fee);}catch(e){}}const who=[];P.forEach(x=>{let w=x.n;if(x.c)w=poolTake25(x.c,x.r,x.wage);if(!w)return;v9Assign(o.id,w,x.r);if(v9RoleOf(o.id,w)===x.r)who.push(w);});
+	if(who.length)try{SC37=null;}catch(e){}return {n:who.length,fee,who};}
+function targets180(id){const B=G.v180&&G.v180.clip;if(!B)return [];return (G.own||[]).filter(o=>o.k===B.k&&o.id!==B.from&&!o.home&&(id==null||o.id===id));}
+function plan180(o){const B=G.v180&&G.v180.clip,T=todo180(o,B);let S=[];if(v10Ready(o))S=seats180(o);const mk=B&&B.make&&o.k==="lab"&&(o.make||"meth")!==B.make?B.make:"";
+	return {T,up:T.reduce((s,x)=>s+x.c,0),S,fee:S.reduce((s,x)=>s+x.fee,0),wage:S.reduce((s,x)=>s+x.wage,0),mk,H:hand180(o),any:T.length||S.length||mk?1:0};}
+function work180(o){const V=v180Fix(),P=V.bp[o.id];if(!P||!v10Ready(o))return;
+	if(P.fill){P.fill=0;try{const f=fill180(o);if(f.n)hist(o.id,`Blueprint: ${f.n} seat${f.n>1?"s":""} filled${f.fee?" for "+money(f.fee):""}.`);}catch(e){console.warn("v180 fill",e);}}
+	const seen=new Set();for(const s of todo180(o,P)){if(seen.has(s.u[0]))continue;seen.add(s.u[0]);if(why38(o,s.u))continue;if(s.c>(clean()+G.dirty)*V180.keep)continue;if(!buy38(o.id,s.u[0]))break;}
+	if(!todo180(o,P).length){delete V.bp[o.id];hist(o.id,"Blueprint: the last work is ordered.");alert({ic:"📌",cat:"ops",title:"Blueprint laid — "+nm29(o),lines:[`Every upgrade from the blueprint of ${P.n} is built or being built.`]});}}
+const ACT180={
+	copy:id=>{const o=own38(id);if(!o)return;const up={};ups38(o).forEach(({u})=>{const l=cur180(o,u[0]);if(l)up[u[0]]=l;});v180Fix().clip={k:o.k,spec:o.spec,from:o.id,n:nm29(o),up,make:o.k==="lab"?(o.make||"meth"):""};
+		toast(`📋 Copied: ${nm29(o)} — ${Object.keys(up).length} upgrade${Object.keys(up).length===1?"":"s"}${o.k==="lab"?", "+pn98(o.make||"meth"):""}, the low seats.`);},
+	paste:id=>{const V=v180Fix(),B=V.clip;let n=0;targets180(id).forEach(o=>{const P=plan180(o);if(!P.any)return;n++;
+			if(P.mk){let ok=1;try{ok=productKnown56(P.mk);}catch(e){}if(ok){o.make=P.mk;hist(o.id,"Blueprint: switched to "+pn98(P.mk)+".");}}
+			hist(o.id,`Blueprint of ${B.n} laid over it.`);V.bp[o.id]={k:B.k,n:B.n,up:Object.assign({},B.up),fill:1};try{work180(o);}catch(e){console.warn("v180",e);}});
+		toast(n?`📌 Blueprint of ${B.n} laid over ${n} building${n>1?"s":""}.`:"Nothing to lay over — it already matches the blueprint.");try{renderAll();}catch(e){}},
+	stop:id=>{const V=v180Fix();if(V.bp[id]){delete V.bp[id];hist(id,"Blueprint stopped — what is being built is finished, nothing new is started.");}},
+	pol:(d,k)=>{const V=v180Fix();if(!findPlace(d))return;if(!k||V.pol[d]===k||!POL180[k])delete V.pol[d];else V.pol[d]=k;try{renderPanel();}catch(e){}},
+	polCity:(c,k)=>{const V=v180Fix();ours180().forEach(d=>{let u=null;try{u=unit28(d);}catch(e){}if(!u||u.city!==c)return;if(!k||!POL180[k])delete V.pol[d];else V.pol[d]=k;});try{renderPanel();}catch(e){}}};
+try{CMDS.act180=(k,...a)=>{const f=ACT180[k];if(f)f(...a);};}catch(e){}
+function strip180(){const p=$("#modal .pop.bf39b");if(!p||!G)return;const id=fileId122(),o=id&&own38(id);p.querySelectorAll(".bp180").forEach(e=>e.remove());if(!o||o.home||!(UPG38[o.k]||CREWT[o.k]))return;
+	const B=G.v180&&G.v180.clip,P=G.v180&&G.v180.bp?G.v180.bp[id]:null,oth=B&&B.from===id?targets180().length:0,H=hand180(o),left=P?todo180(o,P).length:0;
+	const h=`<b>BLUEPRINT ${ii(HELP180B)}</b><button class="bb180" data-bp180="copy|${esc(id)}" data-tip="Take this house's upgrades, product and filled low seats — to lay over another ${esc(kind180(o))}.">📋 COPY THIS HOUSE</button>`
+		+(B&&B.k===o.k&&B.from!==id?`<button class="bb180 g" data-bp180="paste|${esc(id)}" data-tip="Lay the settings of ${esc(B.n)} over this house — the sheet shows what it does and costs.">📌 PASTE ${esc(B.n)}</button>`:"")
+		+(oth?`<button class="bb180 g" data-bp180="all|${esc(id)}" data-tip="Lay this house's settings over every other ${esc(kind180(o))} we hold — the sheet shows what it does and costs.">📌 PASTE ON EVERY OTHER ${esc(kind180(o).toUpperCase())} (${oth})</button>`:"")
+		+(B&&B.k!==o.k?`<span class="bn180">📋 holds ${esc(B.n)} — another type</span>`:"")
+		+(P?`<span class="bq180" data-tip="The upgrades from the blueprint of ${esc(P.n)} are built by themselves: a step when a work crew is free and it costs no more than half of what you hold.">🏗️ BUILDING TO ${esc(String(P.n).toUpperCase())} · ${left} step${left===1?"":"s"} left <u data-bp180="stop|${esc(id)}" role="button" data-tip="Stop — what is being built is finished, nothing new is started">✕</u></span>`:"")
+		+H.map(x=>`<button class="bb180 h" data-bp180="hand|${esc(id)}|${x.k}" data-tip="${esc(x.s)} — a blueprint never fills this seat: it is yours to give.">${x.ic} ${esc(x.t.toUpperCase())} — BY YOUR HAND</button>`).join("");
+	const d=document.createElement("div");d.className="bp180";d.innerHTML=h;const nd=p.querySelector(".nd122"),R=p.querySelector(".bfr39b");
+	if(nd&&nd.parentNode)nd.parentNode.insertBefore(d,nd.nextSibling);else if(R&&R.parentNode)R.parentNode.insertBefore(d,R);}
+{const _b=bf39b;bf39b=function(id){const r=_b.apply(this,arguments);try{strip180();}catch(e){console.warn("v180 file",e);}return r;};}
+function handGo180(id,k){const o=own38(id);if(!o)return;if(k==="lt"||k==="cmd"){rankPop37(id,k);return;}openLocation(id);}
+DEAL72.push(["[data-bp180^=\"paste|\"],[data-bp180^=\"all|\"]",b=>{const [k,id]=String(b.dataset.bp180).split("|"),B=G.v180&&G.v180.clip;if(!B)return null;const L=targets180(k==="all"?null:id).map(o=>[o,plan180(o)]).filter(z=>z[1].any);if(!L.length)return null;
+	const fee=L.reduce((s,z)=>s+z[1].fee,0),up=L.reduce((s,z)=>s+z[1].up,0),st=L.reduce((s,z)=>s+z[1].S.length,0),ups=L.reduce((s,z)=>s+z[1].T.length,0),wage=L.reduce((s,z)=>s+z[1].wage,0),H=[...new Set(L.flatMap(z=>z[1].H.map(h=>h.t)))];
+	return {ic:"📌",kick:"BLUEPRINT",title:"The settings of "+B.n,who:L.length===1?"over "+nm29(L[0][0]):"over "+L.length+" buildings",lines:[["Fees for "+st+" seat"+(st===1?"":"s")+", now",fee]],pay:fee,
+		tiles:[["Upgrades, built by themselves",ups?ups+" · "+money(up)+" as they start":"none to build"],["Wages a month",wage?"−"+money(wage):"—"],["Left to your hand",H.length?H.join(", "):"nothing"]],ok:"LAY THE BLUEPRINT"};}]);
+document.addEventListener("click",e=>{const t=e.target;if(!G||!t||!t.closest)return;const b=t.closest("[data-bp180]");
+	if(b){e.stopPropagation();e.preventDefault();const [k,id,x]=String(b.dataset.bp180).split("|");
+		if(k==="hand"){handGo180(id,x);return;}do180(k==="all"?"paste":k,k==="all"?null:id);if(!MAPWIN)try{strip180();}catch(z){}return;}
+	const p=t.closest("[data-pl180]");
+	if(p){e.stopPropagation();e.preventDefault();const [k,d,x]=String(p.dataset.pl180).split("|");if(k==="all"){polPop180();return;}do180(k==="city"?"polCity":"pol",d,x||"");if($("#modal .pp180"))polPop180(1);return;}},true);
+/* ---------- the three seats of your hand as needs (each thing with its building: a v178 bubble) ---------- */
+KIND117.lt180={sp:"under",st:"SEATED",c:"n",v:["{a} runs three corners and nobody runs them, {L}. A set wants a lieutenant.","A set without a lieutenant leaks money, {L}. Put a man on {a}."]};
+KIND117.cmd180={sp:"under",st:"SEATED",c:"n",v:["The city has sets and no commander, {L}. Name one.","Somebody must answer for the whole city, {L}. Give it a commander."]};
+KIND117.sci180={sp:"under",st:"SEATED",c:"n",v:["{a} cooks without a scientist, {L}. Hired hands make weak product.","A lab is only as good as its scientist, {L}. {a} has none."]};
+function needs180(out){const L={lt:[],cmd:[],sci:[]},seen=new Set();
+	(G.own||[]).forEach(o=>{if(o.k!=="trap"&&o.k!=="lab")return;hand180(o).forEach(h=>{if(h.k==="cmd"){if(seen.has(h.city))return;seen.add(h.city);}
+		const go=h.k==="sci"?{pop:()=>openLocation(o.id),sel:[`#modal [data-vac122="${o.id}|cook"]`,`#modal .bp180 [data-bp180^="hand|"]`],txt:"Seat a scientist on the cooking crew"}:{pop:()=>rankPop37(o.id,h.k),txt:"Your hand names "+h.t};
+		L[h.k].push(it117(h.k+"180:"+o.id,h.ic,bN117(o),`${dN117(o.dist)} · ${h.s}`,{bld:o.id,go}));});});
+	need117(out,"lt180","🎖️","wat",57,L.lt.length===1?"A set has no lieutenant":L.lt.length+" sets have no lieutenant",L.lt.map(i=>i.t).join(", "),L.lt);
+	need117(out,"cmd180","⭐","wat",57,L.cmd.length===1?"A city has no commander":L.cmd.length+" cities have no commander",L.cmd.map(i=>i.t).join(", "),L.cmd);
+	need117(out,"sci180","🧪","wat",56,L.sci.length===1?"A lab has no scientist":L.sci.length+" labs have no scientist",L.sci.map(i=>i.t).join(", "),L.sci);}
+{const _m=miss117;miss117=function(out){const r=_m.apply(this,arguments);try{needs180(out);}catch(e){console.warn("v180 needs",e);}return r;};}
+{const _i=items117;items117=function(x){if(x&&/^(lt|cmd|sci)180$/.test(String(x.id)))return x.it117||[];return _i.apply(this,arguments);};}
+/* ---------- the district's policy ---------- */
+function chips180(d,cur,city){return Object.entries(POL180).map(([k,P])=>`<button class="pc180${cur===k?" on":""}" data-pl180="${city?"city":"pol"}|${esc(d)}|${k}" data-tip="${esc(P.n+". "+P.t+(cur===k?" Click to lift it.":""))}">${P.ic} ${esc(P.n)}</button>`).join("");}
+function pnl180(){if(!G||!G.ui)return;const P=$("#dpanel");if(!P)return;P.querySelectorAll(".pl180").forEach(e=>e.remove());const l=G.ui.level,id=l==="city"?G.ui.sel:l==="sd"?G.ui.sdDistrict:null;if(!id||!ours180().includes(id))return;
+	const d=document.createElement("div");d.className="pl180";d.innerHTML=`<b>POLICY ${ii(HELP180P)}</b>${chips180(id,pol180(id))}<button class="pc180 all" data-pl180="all" data-tip="Every district of ours and its policy, on one sheet.">📜 ALL</button>`;
+	const db=P.querySelector(".db")||P,c=db.querySelector(".dc106");if(c&&c.parentNode===db)db.insertBefore(d,c.nextSibling);else db.insertBefore(d,db.firstChild);}   /* the panel's own header (.dh) is hidden since v106: the strip goes under the district card */
+{const _r=renderPanel;renderPanel=function(){const r=_r.apply(this,arguments);try{pnl180();}catch(e){console.warn("v180 panel",e);}return r;};}
+function polPop180(again){const D=ours180(),by=new Map();D.forEach(d=>{let c="";try{c=unit28(d).city||"";}catch(e){}if(!by.has(c))by.set(c,[]);by.get(c).push(d);});
+	const crews=d=>(((G.sc24||{}).crews)||[]).filter(c=>c.dist===d).length,blds=d=>(G.own||[]).filter(o=>o.dist===d&&!o.home).length;
+	const body=`<p>One policy a district; click it again to lift it. The chips in a city's own line set every district of ours there at once. ${ii(HELP180P)}</p>`+([...by.entries()].map(([c,L])=>`<div class="pg180"><div class="pr180 hd"><b>${esc(c||"—")}</b><span>${L.length} district${L.length===1?"":"s"}</span><em>${chips180(c,"",1)}<button class="pc180" data-pl180="city|${esc(c)}|" data-tip="Lift every policy in ${esc(c)}.">✕ none</button></em></div>`
+		+L.map(d=>`<div class="pr180"><b>${esc((findPlace(d)||{n:d}).n)}</b><span>${blds(d)} building${blds(d)===1?"":"s"} · ${crews(d)} corner${crews(d)===1?"":"s"} · heat ${Math.round((G.heat||{})[d]||0)}</span><em>${chips180(d,pol180(d))}</em></div>`).join("")+`</div>`).join("")||`<p>We hold no building and no corner yet.</p>`);
+	pop62("pol180",{ic:"📜",kick:"THE STREET'S ORDERS",title:"District policies",w:1180,cls:"pp180",body},!!again);}
+{const _w=why24;why24=function(c,d){const r=_w.apply(this,arguments);try{const k=d&&pol180(d.id),P=k&&POL180[k];if(P&&P.sell&&r&&r.length){r[0]=clamp(r[0]*(1+P.sell),.4,1.8);r[1]=(r[1]?r[1]+" · ":"")+(P.sell>0?"▲ ":"▼ ")+P.ic+" "+P.n.toLowerCase();}}catch(e){}return r;};}
+{const _s=strikeBack;strikeBack=function(t){const calm=t&&G&&pol180(t.dist)==="calm",h0=calm?(G.heat||{})[t.dist]:0,s0=calm?G.heatSelf:0,C0=calm?JSON.stringify(G.crewState||{}):"";const r=_s.apply(this,arguments);
+	if(calm)try{const h1=G.heat[t.dist];if(h1>h0)G.heat[t.dist]=h0+(h1-h0)*V180.nbHeat;if(G.heatSelf>s0)G.heatSelf=s0+(G.heatSelf-s0)*V180.nbHeat;const old=JSON.parse(C0);let n=0;
+		Object.keys(G.crewState||{}).forEach(w=>{const a=G.crewState[w],b=old[w];if(a&&a.st==="hurt"&&!(b&&b.st==="hurt")){if(b)G.crewState[w]=b;else delete G.crewState[w];n++;}});
+		if(t.own)hist(t.own,`🕊️ No blood: nobody stood in their way — ${n?"nobody was hurt":"nobody hurt"}, half the heat.`);}catch(e){console.warn("v180 calm",e);}return r;};}
+function locals180(){const V=v180Fix(),by={};Object.keys(V.pol).forEach(d=>{if(V.pol[d]!=="loc")return;let left=V180.locN;const who=[];let fee=0;
+		(G.own||[]).filter(o=>o.dist===d&&!o.home&&CREWT[o.k]&&v10Ready(o)).forEach(o=>{if(left<=0)return;const f=fill180(o,left,V180.locFee);left-=f.n;fee+=f.fee;who.push(...f.who);if(f.n)hist(o.id,`🤝 Recruit locals: ${f.who.join(", ")} took a seat.`);});
+		if(who.length)by[d]={who,fee};});
+	Object.entries(by).forEach(([d,x])=>alert({ic:"🤝",cat:"ops",title:`Locals took ${x.who.length} seat${x.who.length>1?"s":""} — ${(findPlace(d)||{n:d}).n}`,lines:[`${x.who.join(", ")}.${x.fee?" Fees: "+money(x.fee)+" (half).":""}`]}));}
+function day180(day){const V=G.v180;if(!V)return;Object.keys(V.bp||{}).forEach(id=>{const o=own38(id);if(!o){delete V.bp[id];return;}try{work180(o);}catch(e){console.warn("v180 work",e);}});
+	Object.keys(V.pol||{}).forEach(d=>{const P=POL180[V.pol[d]];if(!P){delete V.pol[d];return;}if(P.heat&&G.heat&&G.heat[d]!=null)G.heat[d]=clamp(G.heat[d]+P.heat,0,100);});
+	if(dateOf(day).d===1&&day>0)try{locals180();}catch(e){console.warn("v180 locals",e);}}
+{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);try{if(!MAPWIN)day180(day);}catch(e){console.warn("v180 day",e);}return r;};}
+/* the fly-out: the policies in 🏭 Operations */
+function put180(){const f=$("#fly28"),k=G&&G.ui.fly28;if(!f||!f.classList.contains("on")||k!=="ops")return;f.querySelectorAll(".plr180").forEach(e=>e.remove());const hd=f.querySelector(".fh28");if(!hd)return;const n=Object.keys((G.v180&&G.v180.pol)||{}).length,m=Object.keys((G.v180&&G.v180.bp)||{}).length;
+	const d=document.createElement("div");d.className="fcs28 ovr176 plr180";d.innerHTML=`<span class="ovk176">📜 District policies ${ii(HELP180P)}</span><button class="ch28 ovc176" data-pl180="all">${n} SET</button><span class="ovk176">📌 ${m} blueprint${m===1?"":"s"} at work ${ii(HELP180B)}</span>`;
+	const a=f.querySelector(".str179")||hd;a.parentNode.insertBefore(d,a.nextSibling);}
+{const _f=fly28;fly28=function(){const r=_f.apply(this,arguments);try{put180();}catch(e){console.warn("v180 fly",e);}return r;};}
+TUTOR["main|Blueprints"]=HELP180B;
+TUTOR["main|District policies"]=HELP180P;
+try{TRICK108.push({id:"tip180",t:"A house you like? 📋 COPY it in its file and 📌 PASTE it over the next one: the upgrades build themselves and the low seats fill. A district takes one policy — 🤫 quiet, 📣 push, 🤝 locals or 🕊️ no blood — in its panel on the map."});}catch(e){}
+/* ===================== end v180 ===================== */
+
 
 
 
@@ -47007,6 +47129,33 @@ p.ey139.pt141{margin:6px 0 10px}
 @media (prefers-reduced-motion:reduce){#st179 .lit179,#st179 .smk179,#st179 .trk179,#st179 .scf179{animation:none}#st179 .lit179{opacity:.6}#st179 .smk179{opacity:.5}}
 .str179 .sq179{font-size:13px;color:#f3e2b5}
 /* end v179 css */
+/* v180: blueprints and district policies */
+.bp180{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;margin-bottom:9px;border:1px solid #c9a14a;border-radius:8px;background:linear-gradient(90deg,#c9a14a33,#0002)}
+.bp180>b{font-size:14px;letter-spacing:.1em;color:#f3dc9a;margin-right:4px}
+.bb180{font:inherit;font-size:14px;padding:5px 12px;border-radius:14px;border:1px solid #c9a14a;background:#2a2110;color:#f3dc9a;cursor:pointer}
+.bb180:hover{background:#c9a14a;color:#1a1408}
+.bb180.g{border-color:#4f9d69;background:#12281a;color:#b9ecc8}
+.bb180.g:hover{background:#4f9d69;color:#fff}
+.bb180.h{border-color:#d0463a;background:#2a1210;color:#ffe3dc;margin-left:auto}
+.bb180.h+.bb180.h{margin-left:0}
+.bb180.h:hover{background:#b02a20;color:#fff}
+.bq180,.bn180{font-size:14px;color:#f3dc9a;padding:5px 10px;border:1px dashed #c9a14a;border-radius:14px}
+.bn180{border-color:#7a6a45;color:#cbbd96}
+.bq180 u{text-decoration:none;cursor:pointer;margin-left:8px;color:#ffb3a6;font-weight:700}
+.pl180{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 10px;padding:7px 10px;border:1px solid #4a3d22;border-radius:8px;background:#0003;font-size:14px}
+.pl180>b{letter-spacing:.12em;color:#c9a24a;font-size:13px;margin-right:4px}
+.pc180{font:inherit;font-size:13px;padding:3px 9px;border-radius:12px;border:1px solid #6b5a33;background:#1d170c;color:#e9dcb8;cursor:pointer;white-space:nowrap}
+.pc180:hover{border-color:#c9a14a;color:#fff}
+.pc180.on{background:#c9a14a;border-color:#f3dc9a;color:#1a1408;font-weight:700}
+.pc180.all{margin-left:auto}
+.pp180 .pg180{margin:0 0 12px;border:1px solid #4a3d22;border-radius:8px;overflow:hidden}
+.pp180 .pr180{display:grid;grid-template-columns:260px 300px 1fr;gap:12px;align-items:center;padding:7px 12px;border-top:1px solid #4a3d2266;font-size:15px}
+.pp180 .pr180.hd{background:#c9a14a22;border-top:0}
+.pp180 .pr180.hd>b{color:#f3dc9a;letter-spacing:.06em}
+.pp180 .pr180>span{color:#d8cba6}
+.pp180 .pr180>em{font-style:normal;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.pp180 .bd62{max-height:70vh;overflow:auto}
+/* end v180 css */
 
 
 
