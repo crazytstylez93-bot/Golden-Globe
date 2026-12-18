@@ -3091,3 +3091,5 @@ Every area of the map in view — continent, country, state / province, city (a 
 **A test made steady (`v108.js`).** At 1294 it failed now and then in two checks ("the Path's next step", "a trick") — on the last commit's game too (1 of 6). The game's own whisper clock could fire in the 200 ms the test waits and show a hint before the test had set its scene. The test now clears that hint once the scene is set; 10 of 10 runs at 1294 pass.
 
 **Checked.** `v182.js` 16/16 at both heights; at both heights also `v181`, `clicks98`, `clickall`, `tabs2`, `mw28`, `old`, `lag97`, `v98`, `v108`, `v112`, `v113`, `v117`, `v64`, `v50`, `v122`, `v180`; the groups `jobs` and `money` at 1440; `dup.js` 0 twice; `reach.js` the three names. The full battery was not run.
+
+**Merged (the owner: "Merge v181 and v182 into main").** `main` fast-forwarded to the work branch: it holds everything through v182. The full battery was not run before this merge (the owner was told).
