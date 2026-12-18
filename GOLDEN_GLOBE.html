@@ -30655,6 +30655,17 @@ document.addEventListener("pointerup",e=>{const t=CR98.t;CR98.t=null;if(!t||t.is
 /* ---------- 12. the front page never eats a click: a click on it closes it and goes through to what lies under it ---------- */
 document.addEventListener("click",e=>{const n=document.getElementById("paper");if(!n||!n.classList.contains("on")||!n.contains(e.target)||e.target.closest("[data-rc25],[data-fd166]")||n.classList.contains("p166w")&&e.target.closest("a,.lk76,[data-pl76]"))return;
 	e.stopPropagation();e.preventDefault();n.classList.remove("on");clearTimeout(paperTimer);const u=document.elementFromPoint(e.clientX,e.clientY);if(u&&!n.contains(u)){const h=hit98(u)||u;try{h.click();}catch(x){}}},true);
+/* ---------- 13. Session 109 (in place): a timed layer (the front page, the whisper) that slides in between the press and the release no longer eats
+   the click — the browser then sends the click to neither the button nor the layer. The pressed button gets it; a front page closes as on any click.
+   The other way round too: a front page that leaves under a pressed mouse lets the click through to what lies under it. ---------- */
+const LAY98={t:null,p:0,w:null,hit:0,x:0,y:0,at:0,n:0};
+document.addEventListener("pointerdown",e=>{LAY98.t=null;LAY98.p=0;if(e.button!==0)return;const pa=document.getElementById("paper");LAY98.p=pa&&pa.classList.contains("on")&&pa.contains(e.target)?1:0;LAY98.t=LAY98.p?null:hit98(e.target);LAY98.x=e.clientX;LAY98.y=e.clientY;LAY98.at=performance.now();},true);
+document.addEventListener("click",e=>{if(LAY98.w&&e.target&&LAY98.w.contains(e.target))LAY98.hit=1;},true);
+document.addEventListener("pointerup",e=>{const t=LAY98.t,was=LAY98.p;LAY98.t=null;LAY98.p=0;if(e.button!==0||Math.hypot(e.clientX-LAY98.x,e.clientY-LAY98.y)>8||performance.now()-LAY98.at>2000)return;
+	const u=document.elementFromPoint(e.clientX,e.clientY);if(!u)return;const pa=document.getElementById("paper");
+	if(was){/* the front page left under the mouse */if(pa&&pa.contains(u))return;const h=hit98(u);if(!h||h.tagName==="SELECT")return;LAY98.w=h;LAY98.hit=0;setTimeout(()=>{if(!LAY98.hit&&h.isConnected){LAY98.n++;h.click();}LAY98.w=null;},0);return;}
+	if(!t||!t.isConnected||t.tagName==="SELECT"||t.contains(u))return;const lay=u.closest("#paper,#wh108");if(!lay||lay.contains(t))return;LAY98.w=t;LAY98.hit=0;
+	setTimeout(()=>{if(!LAY98.hit&&t.isConnected){LAY98.n++;if(lay.id==="paper"&&lay.classList.contains("on")){lay.classList.remove("on");try{clearTimeout(paperTimer);}catch(x){}}t.click();}LAY98.w=null;},0);},true);
 /* ===== end v98 ===== */
 /* ===== v99: recruitment — word of mouth, the try-out month, scouts and the list, the prison list and Jail Breakout, poaching (Session 46).
    The owner: "1 word of mouth · 2 a try-out month, the skills as a range · 3 send a scout from Recruiting, a popup of the people found, recruit now or

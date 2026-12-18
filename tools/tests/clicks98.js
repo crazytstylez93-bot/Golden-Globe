@@ -4,7 +4,12 @@ const {chromium}=require('playwright');(async()=>{const W=+(process.env.W||2560)
 p.on('dialog',d=>d.dismiss());const errs=[];p.on('pageerror',e=>errs.push(e.message+" @"+(e.stack||"").split("\n")[1]));
 let ok=0,fail=0;const T=(c,m)=>{if(c)ok++;else fail++;console.log((c?"OK   ":"FAIL ")+m);};
 await p.goto('file:///'+require('path').resolve(__dirname,'../../GOLDEN_GLOBE.html'));await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(800);
-await p.click('#modal .ch').catch(()=>{});await p.waitForTimeout(300);
+await p.click('#modal .ch').catch(()=>{});if(process.env.DEBUG98)await p.evaluate(()=>{const L=window.__L={};const sg=e=>e?(e.tagName+"#"+e.id+"."+String(e.className).slice(0,30)+"|"+(e.textContent||"").trim().slice(0,30)):null;
+ document.addEventListener("pointerdown",e=>{L.d=sg(e.target);L.dh=hit98(e.target);L.ds=L.dh?sig98(L.dh):"";L.c=null;L.u=null;L.m=document.querySelector('#modal').classList.contains('on');L.td=Math.round(performance.now());},true);
+ document.addEventListener("pointerup",e=>{L.u=sg(e.target);L.conn=L.dh?L.dh.isConnected:null;const h=hit98(document.elementFromPoint(e.clientX,e.clientY));L.us=h?sig98(h):"";L.tu=Math.round(performance.now());},true);
+ document.addEventListener("click",e=>{L.c=(L.c||"")+" > "+sg(e.target)+(e.isTrusted?"":"(js)");},true);
+ window.__dump=()=>JSON.stringify({d:L.d,u:L.u,c:L.c,ds:L.ds,us:L.us,conn:L.conn,m:L.m,dt:L.tu-L.td,cr:CR98.n,lay:LAY98.n,modal:document.querySelector('#modal').classList.contains('on'),mt:document.querySelector('#modal').textContent.trim().slice(0,60),tab:G.ui.tab,sub:(G.ui.sub||{})[G.ui.tab],day:Math.floor(G.t)});});
+if(process.env.DEBUG98)await p.evaluate(()=>{window.__fr=0;const f=()=>{window.__fr++;requestAnimationFrame(f);};requestAnimationFrame(f);});await p.waitForTimeout(300);
 if(process.env.HEAVY)await p.evaluate(()=>{pause();save=function(){};storyShow=function(){};storyDaily=function(){};openMapWindow=function(){};$('#modal').classList.remove('on');
  G.cash+=5e9;G.bank+=5e9;G.dirty+=1e9;G.rep.respect=60;G.rep.fear=40;G.rep.image=40;G.rep.honour=30;G.rep.cred=40;
  const places=[...DISTRICTS.filter(d=>GEO.dist[d.id]).map(d=>d.id),...REGIONS.map(r=>r.id)];let n0=G.own.length;
@@ -16,22 +21,31 @@ const hclick=async(x,y)=>{await p.mouse.move(x,y,{steps:4});await p.waitForTimeo
 const pos=sel=>p.evaluate(sel=>{const e=document.querySelector(sel);if(!e)return null;const Q=e.getBoundingClientRect();if(Q.width<2||Q.height<2)return null;const R=e.getBoundingClientRect();return [R.left+R.width/2,R.top+R.height/2];},sel);
 const closeM=()=>p.evaluate(()=>{const m=document.querySelector('#modal');if(m.classList.contains('on')){m.classList.remove('on');return 1;}return 0;});
 /* what a page must never have: an invisible layer on top, an empty message spilling out of its box */
-const audit=where=>p.evaluate(where=>{const out=[];try{const g=ghost98();if(g.length)out.push("ghost layer "+g.slice(0,2).join(","));}catch(e){}
+/* Session 109: a layer that is fading in (the whisper #wh108, the front page #paper: clickable at once, opacity 0 → 1 in .35 s) is not a ghost —
+   only a layer still invisible and on top after its own fades have ended counts. This race made the test fail now and then. */
+const audit=async where=>{const g1=await p.evaluate(()=>{try{return ghost98();}catch(e){return [];}});let g=[];
+ if(g1.length){/* wait for the fades themselves, not for the clock: frames are scarce while the game runs */await p.evaluate(g=>Promise.race([new Promise(r=>setTimeout(r,4000)),Promise.all(g.map(x=>{const e=document.querySelector(x.split(" ")[0]);return e?Promise.all(e.getAnimations().map(a=>a.finished.catch(()=>0))):0;}))]),g1);await p.waitForTimeout(120);/* a second whisper can start its own fade right then: a layer with a fade still running is not a ghost either */const g2=await p.evaluate(()=>{try{return ghost98().filter(x=>{let e=null;try{e=document.querySelector(x.split(" ")[0]);}catch(q){}return !e||!e.getAnimations().some(a=>a.playState==="running");});}catch(e){return [];}});const id=x=>x.split(" ")[0];g=g2.filter(x=>g1.some(y=>id(y)===id(x)));if(g.length&&process.env.DEBUG98)console.log("     dbg98 "+where+" "+JSON.stringify(await p.evaluate(g=>g.map(x=>{const e=document.querySelector(x.split(" ")[0]);if(!e)return x;const cs=getComputedStyle(e);return {x,cls:e.className,op:cs.opacity,pe:cs.pointerEvents,vis:cs.visibility,tr:cs.transitionDuration,an:e.getAnimations().map(a=>[a.playState,Math.round(a.currentTime),a.transitionProperty||a.animationName]),fr:window.__fr,t:Math.round(performance.now()),hid:document.hidden,txt:e.textContent.slice(0,60)};}),g)));}
+ return p.evaluate(([where,g])=>{const out=[];if(g.length)out.push("ghost layer "+g.slice(0,2).join(","));
  document.querySelectorAll('.view.page.on .em59a,.view.page.on .nil85,.view.page.on .empty69,.view.page.on .em98').forEach(e=>{if(e.offsetParent&&e.scrollHeight>e.clientHeight+3)out.push("text spills out of "+e.className+" '"+e.textContent.trim().slice(0,30)+"'");});
- return out.map(x=>where+": "+x);},where);
+ return out.map(x=>where+": "+x);},[where,g]);};
+/* Session 109: the game runs — a popup of its own (the Monthly Briefing on the 1st) can open just before a click, and the click then lands on it.
+   That is the game working; the test closes the popup and clicks once more. */
+let retried=0;const landed=async(x,y,good)=>{await hclick(x,y);if(await good())return true;if(await closeM()){retried++;await p.waitForTimeout(150);await hclick(x,y);return await good();}return false;};
 const bad=[],miss=[];
 const tabs=await p.evaluate(()=>[...document.querySelectorAll('#tabs button[data-tab]')].filter(b=>b.offsetParent).map(b=>b.dataset.tab));
-for(const t of tabs){if(t==="map"||t==="menu")continue;await closeM();const tp=await pos(`#tabs button[data-tab="${t}"]`);if(!tp){miss.push("tab "+t);continue;}await hclick(...tp);
- const now=await p.evaluate(()=>G.ui.tab);if(now!==t){bad.push("tab "+t+" → "+now);continue;}
+for(const t of tabs){if(t==="map"||t==="menu")continue;await closeM();const tp=await pos(`#tabs button[data-tab="${t}"]`);if(!tp){miss.push("tab "+t);continue;}await landed(tp[0],tp[1],()=>p.evaluate(t=>G.ui.tab===t,t));
+ const now=await p.evaluate(()=>G.ui.tab);if(now!==t){bad.push("tab "+t+" → "+now);if(process.env.DEBUG98)console.log("     dbg98 tab "+t+" "+await p.evaluate(()=>window.__dump()));continue;}
  const subs=await p.evaluate(()=>SUBS[G.ui.tab]||[]);
  for(const s of subs){await closeM();const xy=await p.evaluate(s=>{const v=document.querySelector('.view.page.on');const nm=(typeof SUBNM103!=="undefined"&&SUBNM103[G.ui.tab+"|"+s])||s;const e=[...v.querySelectorAll('button')].find(b=>b.textContent.trim()===nm&&!b.classList.contains('tl26')&&b.offsetParent);if(!e)return null;const R=e.getBoundingClientRect();return [R.left+R.width/2,R.top+R.height/2];},s);
-  if(!xy){miss.push("sub "+t+"|"+s);continue;}await hclick(...xy);const n=await p.evaluate(()=>G.ui.tab+"|"+(G.ui.sub||{})[G.ui.tab]);if(n!==t+"|"+s){bad.push("sub "+t+"|"+s+" → "+n);continue;}
+  if(!xy){miss.push("sub "+t+"|"+s);continue;}await landed(xy[0],xy[1],()=>p.evaluate(k=>G.ui.tab+"|"+(G.ui.sub||{})[G.ui.tab]===k,t+"|"+s));const n=await p.evaluate(()=>G.ui.tab+"|"+(G.ui.sub||{})[G.ui.tab]);if(n!==t+"|"+s){bad.push("sub "+t+"|"+s+" → "+n);if(process.env.DEBUG98)console.log("     dbg98 SUB "+await p.evaluate(()=>window.__dump()));if(process.env.DEBUG98)console.log("     dbg98 sub "+t+"|"+s+" "+JSON.stringify(await p.evaluate(([x,y,s])=>{const u=document.elementFromPoint(x,y),v=document.querySelector('.view.page.on');const nm=(typeof SUBNM103!=="undefined"&&SUBNM103[G.ui.tab+"|"+s])||s;const e=v&&[...v.querySelectorAll('button')].find(b=>b.textContent.trim()===nm&&!b.classList.contains('tl26')&&b.offsetParent);const R=e&&e.getBoundingClientRect();
+ return {at:[Math.round(x),Math.round(y)],top:u&&(u.tagName+"#"+u.id+"."+String(u.className).slice(0,40)),txt:u&&u.textContent.trim().slice(0,40),now:R?[Math.round(R.left+R.width/2),Math.round(R.top+R.height/2)]:null,modal:document.querySelector('#modal').classList.contains('on'),mt:document.querySelector('#modal').textContent.trim().slice(0,80),paper:document.getElementById('paper').classList.contains('on'),cr:CR98.n,lay:LAY98.n,tab:G.ui.tab,day:Math.floor(G.t),view:v&&v.id};},[xy[0],xy[1],s])));continue;}
   bad.push(...await audit(t+"|"+s));
   const secs=await p.evaluate(()=>[...document.querySelectorAll('.view.page.on .tl26')].length);
   for(let i=0;i<secs;i++){await closeM();const xy2=await p.evaluate(i=>{const e=document.querySelectorAll('.view.page.on .tl26')[i];if(!e||!e.offsetParent)return null;const R=e.getBoundingClientRect();return [R.left+R.width/2,R.top+R.height/2,e.dataset.sec26||""];},i);if(!xy2)continue;
-   await hclick(xy2[0],xy2[1]);const st=await p.evaluate(([t,s])=>(G.ui.sec26||{})[t+"|"+s],[t,s]);
-   if(xy2[2]&&st!==xy2[2])bad.push("section "+t+"|"+s+"|"+xy2[2]+" → "+st);else bad.push(...await audit(t+"|"+s+"|"+xy2[2]));}}}
+   await landed(xy2[0],xy2[1],()=>p.evaluate(([k,w])=>!w||(G.ui.sec26||{})[k]===w,[t+"|"+s,xy2[2]]));const st=await p.evaluate(([t,s])=>(G.ui.sec26||{})[t+"|"+s],[t,s]);
+   if(xy2[2]&&st!==xy2[2]){bad.push("section "+t+"|"+s+"|"+xy2[2]+" → "+st);if(process.env.DEBUG98)console.log("     dbg98 sec "+xy2[2]+" "+await p.evaluate(()=>window.__dump()));}else bad.push(...await audit(t+"|"+s+"|"+xy2[2]));}}}
 T(!bad.length,"every tab, sub-tab and section clicks, no ghost layer, no spilled text"+(bad.length?" "+JSON.stringify(bad.slice(0,12)):""));
+if(retried)console.log("     (a popup of the game opened under a click "+retried+"×: closed, clicked again)");
 if(miss.length)console.log("     (no button found, skipped: "+miss.slice(0,10).join(" · ")+")");
 /* the Menu */
 await closeM();const mp=await pos('#opt47')||await pos('#tabs button[data-tab="menu"]');if(mp){await hclick(...mp);T(await p.evaluate(()=>G.ui.tab==="menu"&&/v9[89]|v1\d\d/.test(document.querySelector('#v-menu').innerText)),"the Menu opens and shows v98");
@@ -44,6 +58,18 @@ const pp=await p.evaluate(()=>{const n=document.getElementById("paper");if(!n||!
  if(!e)return {none:1,P:[P.left,P.top,P.right,P.bottom].map(Math.round),subs:[...document.querySelectorAll('.view.page.on button')].filter(b=>b.offsetParent&&(SUBS.missions||[]).includes(b.textContent.trim())).map(b=>{const R=b.getBoundingClientRect();return b.textContent.trim()+"@"+Math.round(R.left)+","+Math.round(R.top);})};const R=e.getBoundingClientRect();return [R.left+R.width/2,R.top+R.height/2,e.textContent.trim()];});
 if(pp&&!pp.none){await hclick(pp[0],pp[1]);T(await p.evaluate(s=>!document.getElementById("paper").classList.contains("on")&&G.ui.sub.missions===s,pp[2]),"a click on the front page closes it and opens "+pp[2]+" under it");}
 else console.log("     (the front page covers no sub-tab here: "+JSON.stringify(pp)+")");
+/* Session 109: a timed layer that slides in between the press and the release does not eat the click (LAY98) — the second cause of the failures now and then */
+{const sub=async()=>{await closeM();await p.evaluate(()=>{document.getElementById("paper").classList.remove("on");G.ui.sub.missions=SUBS.missions[0];showTab("missions");});await p.waitForTimeout(400);
+  return p.evaluate(()=>{const e=[...document.querySelectorAll('.view.page.on button')].filter(b=>b.offsetParent&&(SUBS.missions||[]).includes(b.textContent.trim())&&b.textContent.trim()!==G.ui.sub.missions)[0];if(!e)return null;const R=e.getBoundingClientRect();return [R.left+R.width/2,R.top+R.height/2,e.textContent.trim()];});};
+ const over=(id,xy)=>p.evaluate(([id,x,y])=>{const n=document.getElementById(id);if(!n)return 0;n.dataset.old98=n.style.cssText;n.style.cssText+=";left:"+x+"px;top:"+(y-30)+"px;right:auto;bottom:auto;transform:translateX(-50%);opacity:1;transition:none";n.classList.add("on");const u=document.elementFromPoint(x,y);return u&&n.contains(u)?1:0;},[id,xy[0],xy[1]]);
+ const back=id=>p.evaluate(id=>{const n=document.getElementById(id);if(n&&n.dataset.old98!==undefined){n.style.cssText=n.dataset.old98;delete n.dataset.old98;}if(n&&id!=="paper")n.classList.remove("on");},id);
+ let xy=await sub();if(xy){await p.mouse.move(xy[0],xy[1],{steps:4});await p.mouse.down();await p.waitForTimeout(40);const on=await over("paper",xy);await p.waitForTimeout(60);await p.mouse.up();await p.waitForTimeout(350);
+  const r=await p.evaluate(()=>({s:G.ui.sub.missions,on:document.getElementById("paper").classList.contains("on")}));await back("paper");T(on&&r.s===xy[2]&&!r.on,"the front page slides in under a pressed mouse: "+xy[2]+" still opens and the page closes "+JSON.stringify(r));}
+ xy=await sub();if(xy){await over("paper",xy);await p.waitForTimeout(80);await p.mouse.move(xy[0],xy[1],{steps:4});await p.mouse.down();await p.waitForTimeout(40);await p.evaluate(()=>document.getElementById("paper").classList.remove("on"));await back("paper");await p.waitForTimeout(450);await p.mouse.up();await p.waitForTimeout(350);
+  const s2=await p.evaluate(()=>G.ui.sub.missions);T(s2===xy[2],"the front page leaves under a pressed mouse: the click reaches "+xy[2]+" ("+s2+")");}
+ xy=await sub();if(xy&&await p.evaluate(()=>!!document.getElementById("wh108"))){await p.mouse.move(xy[0],xy[1],{steps:4});await p.mouse.down();await p.waitForTimeout(40);const on=await over("wh108",xy);await p.waitForTimeout(60);await p.mouse.up();await p.waitForTimeout(350);
+  const s3=await p.evaluate(()=>G.ui.sub.missions);await back("wh108");T(on&&s3===xy[2],"the whisper slides in under a pressed mouse: "+xy[2]+" still opens ("+s3+")");}
+ else console.log("     (no whisper bar yet: skipped)");}
 /* the main popups open with a human click on their button, and ✕ closes them */
 await p.evaluate(()=>showTab("missions"));await p.waitForTimeout(300);
 const pops=[["#path59","the Path card"],["#need64 .nd64:last-of-type","a Needs-you square"],["#plus47","＋ more"],["#cal81","the date box"],["#ms78","the Missions chip"],["#crest47 [data-c47], #crest47 > *","a crest"]];
