@@ -1,7 +1,7 @@
-// Write docs/PICTURE_PROMPTS.md: every banner picture of v181 in its main group, in batches of ten, each with a six-sentence prompt.
+// Write docs/PICTURE_PROMPTS.md: every banner picture (v181, v182) in its main group, in batches of five (N=… for another size), each with a six-sentence prompt.
 // The list comes from the game itself (cat181), so a new building or chapter gets its prompt by running this again:  node tools/picture_prompts.js
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
-const ROOT=path.resolve(__dirname,'..');
+const ROOT=path.resolve(__dirname,'..');const N=+(process.env.N||5);
 const K2={trap:"Make it feel watched and tense: bars on the windows, a lookout, people who come and go quickly.",
  safe:"Make it look ordinary and forgettable from the street, with one small sign that someone is lying low inside.",
  front:"Show an honest family business at the front and a hint of the other business in the back.",
@@ -35,11 +35,11 @@ function prompt(g,r){const k=r.k;let a,b,c;
  else{a="Paint this moment: "+dot(r.d);b="It marks \""+r.n.toLowerCase()+"\" in the life of a crime family, a moment the player will remember.";c="Make it feel like a still from a film, with one clear centre of attention and nothing gory.";}
  return [up(a),b,c,L4,L5,L6].join(" ");}
 (async()=>{const b=await chromium.launch();const p=await b.newPage();await p.goto('file://'+path.join(ROOT,'GOLDEN_GLOBE.html'));await p.waitForFunction(()=>typeof G!=='undefined'&&G);
- const C=await p.evaluate(()=>cat181().map(g=>({g:g.g,t:g.t,rows:g.rows.map(r=>{const m=/^b_(.+)$/.exec(r.k),S=m&&SPECS.find(s=>s.id.toLowerCase()===m[1]);return {k:r.k,n:r.n,d:r.d,kind:S?S.k:""};})})));await b.close();
- const n=C.reduce((a,g)=>a+g.rows.length,0);let batches=0;C.forEach(g=>batches+=Math.ceil(g.rows.length/10));
- let md="# Golden Globe — the picture prompts (v181)\n\n**"+n+" pictures, in "+C.length+" main groups and "+batches+" batches of ten.** Each prompt is six sentences and stands on its own: paste one prompt, get one picture. Sentences 1 to 3 say what to paint; sentences 4 to 6 are the same in every prompt on purpose, so all pictures look like one game.\n\nSave each picture as WebP, 1920×1080, under the file name above its prompt, into `images/banners/`. Written by `node tools/picture_prompts.js` from the game's own list.\n\n## The main groups\n\n| Group | Pictures | Batches | Shown |\n|---|---|---|---|\n";
- let bn=0;const first=[];C.forEach(g=>{const k=Math.ceil(g.rows.length/10);first.push(bn+1);md+="| "+g.t.replace(/\s*\(.*\)$/,"")+" | "+g.rows.length+" | "+(k>1?(bn+1)+"–"+(bn+k):(bn+1))+" | "+(/rank|mom/.test(g.g)?"from v182":"now")+" |\n";bn+=k;});
- md+="\n**Order to make them in:** batch 1 first (ten pictures dress every building in the game), then batches 2 and 3, then the chapters and stories, then each building's own picture.\n";
- bn=0;C.forEach(g=>{md+="\n---\n\n# "+g.t+"\n";for(let i=0;i<g.rows.length;i+=10){bn++;const part=g.rows.slice(i,i+10);md+="\n## Batch "+bn+" — "+g.t.replace(/^\d+ · /,"").replace(/\s*\(.*\)$/,"")+" ("+(i+1)+"–"+(i+part.length)+" of "+g.rows.length+")\n";
-   part.forEach((r,j)=>{md+="\n**"+(i+j+1)+". "+r.n+"** — `"+r.k+".webp`\n\n> "+prompt(g.g,r)+"\n";});}});
+ const C=await p.evaluate(()=>cat181().map(g=>({g:g.g,t:g.t,rows:g.rows.map(r=>{const m=/^b_(.+)$/.exec(r.k),S=m&&SPECS.find(s=>s.id.toLowerCase()===m[1]);return {k:r.k,n:r.n,d:r.d,soon:r.soon?1:0,kind:S?S.k:""};})})));await b.close();
+ const n=C.reduce((a,g)=>a+g.rows.length,0);let batches=0;C.forEach(g=>batches+=Math.ceil(g.rows.length/N));
+ let md="# Golden Globe — the picture prompts (v181, v182)\n\n**"+n+" pictures, in "+C.length+" main groups and "+batches+" batches of "+N+".** Each prompt is six sentences and stands on its own: paste one prompt, get one picture. Sentences 1 to 3 say what to paint; sentences 4 to 6 are the same in every prompt on purpose, so all pictures look like one game.\n\nSave each picture as WebP, 1920×1080, under the file name above its prompt, into `images/banners/`. Written by `node tools/picture_prompts.js` from the game's own list.\n\n## The main groups\n\n| Group | Pictures | Batches | Shown |\n|---|---|---|---|\n";
+ let bn=0;const first=[];C.forEach(g=>{const k=Math.ceil(g.rows.length/N);const later=g.rows.filter(r=>r.soon).length;first.push(bn+1);md+="| "+g.t.replace(/\s*\(.*\)$/,"")+" | "+g.rows.length+" | "+(k>1?(bn+1)+"–"+(bn+k):(bn+1))+" | "+(later?(later===g.rows.length?"later":"now ("+later+" later)"):"now")+" |\n";bn+=k;});
+ md+="\n**Order to make them in:** batches 1 and 2 first (ten pictures dress every building in the game), then the ranks and moments (they show as cards), then the chapters and stories, then each building's own picture.\n";
+ bn=0;C.forEach(g=>{md+="\n---\n\n# "+g.t+"\n";for(let i=0;i<g.rows.length;i+=N){bn++;const part=g.rows.slice(i,i+N);md+="\n## Batch "+bn+" — "+g.t.replace(/^\d+ · /,"").replace(/\s*\(.*\)$/,"")+" ("+(i+1)+"–"+(i+part.length)+" of "+g.rows.length+")\n";
+   part.forEach((r,j)=>{md+="\n**"+(i+j+1)+". "+r.n+(r.soon?" (no card yet)":"")+"** — `"+r.k+".webp`\n\n> "+prompt(g.g,r)+"\n";});}});
  fs.writeFileSync(path.join(ROOT,'docs','PICTURE_PROMPTS.md'),md);console.log(n+" prompts, "+batches+" batches → docs/PICTURE_PROMPTS.md ("+md.length+" chars)");})();

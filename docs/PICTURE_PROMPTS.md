@@ -1,6 +1,6 @@
-# Golden Globe — the picture prompts (v181)
+# Golden Globe — the picture prompts (v181, v182)
 
-**206 pictures, in 9 main groups and 23 batches of ten.** Each prompt is six sentences and stands on its own: paste one prompt, get one picture. Sentences 1 to 3 say what to paint; sentences 4 to 6 are the same in every prompt on purpose, so all pictures look like one game.
+**206 pictures, in 9 main groups and 43 batches of 5.** Each prompt is six sentences and stands on its own: paste one prompt, get one picture. Sentences 1 to 3 say what to paint; sentences 4 to 6 are the same in every prompt on purpose, so all pictures look like one game.
 
 Save each picture as WebP, 1920×1080, under the file name above its prompt, into `images/banners/`. Written by `node tools/picture_prompts.js` from the game's own list.
 
@@ -8,23 +8,23 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 | Group | Pictures | Batches | Shown |
 |---|---|---|---|
-| 1 · A picture for each kind of building | 30 | 1–3 | now |
-| 2 · Each building its own picture | 39 | 4–7 | now |
-| 3 · The holdings | 5 | 8 | now |
-| 4 · The Path — one for each chapter | 20 | 9–10 | now |
-| 5 · The stories | 28 | 11–13 | now |
-| 6 · Any story with no picture of its own | 13 | 14–15 | now |
-| 7 · The other files and popups | 27 | 16–18 | now |
-| 8 · Ranks — the moment someone rises | 14 | 19–20 | from v182 |
-| 9 · Moments | 30 | 21–23 | from v182 |
+| 1 · A picture for each kind of building | 30 | 1–6 | now |
+| 2 · Each building its own picture | 39 | 7–14 | now |
+| 3 · The holdings | 5 | 15 | now |
+| 4 · The Path — one for each chapter | 20 | 16–19 | now |
+| 5 · The stories | 28 | 20–25 | now |
+| 6 · Any story with no picture of its own | 13 | 26–28 | now |
+| 7 · The other files and popups | 27 | 29–34 | now |
+| 8 · Ranks — the moment someone rises | 14 | 35–37 | now |
+| 9 · Moments | 30 | 38–43 | now (5 later) |
 
-**Order to make them in:** batch 1 first (ten pictures dress every building in the game), then batches 2 and 3, then the chapters and stories, then each building's own picture.
+**Order to make them in:** batches 1 and 2 first (ten pictures dress every building in the game), then the ranks and moments (they show as cards), then the chapters and stories, then each building's own picture.
 
 ---
 
 # 1 · A picture for each kind of building (make these first — every building shows one at once)
 
-## Batch 1 — A picture for each kind of building (1–10 of 30)
+## Batch 1 — A picture for each kind of building (1–5 of 30)
 
 **1. Trap house** — `k_trap.webp`
 
@@ -46,6 +46,8 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 > Paint a warehouse of a crime family: a big warehouse interior at night, rows of crates and pallets, a truck backed up to the open dock, men unloading under hanging lamps. Show the size of the place and the work at night: crates, pallets, trucks and men who do not look at us. It stands for every place of this kind, so keep it typical rather than special. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
 
+## Batch 2 — A picture for each kind of building (6–10 of 30)
+
 **6. Laboratory** — `k_lab.webp`
 
 > Paint a laboratory of a crime family: a hidden drug laboratory inside a farm building, steel tables, glassware and barrels, masked workers under harsh white light. Show the farm as the cover and the laboratory as the secret inside it. It stands for every place of this kind, so keep it typical rather than special. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
@@ -66,7 +68,7 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 > Paint a drop point at sea of a crime family: open sea at night, a dark mother ship, fast speedboats taking bales on board under a low moon. Show the dark sea, a few small lights and the speed of the boats. It stands for every place of this kind, so keep it typical rather than special. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
 
-## Batch 2 — A picture for each kind of building (11–20 of 30)
+## Batch 3 — A picture for each kind of building (11–15 of 30)
 
 **11. Front business · small** — `k_front_s.webp`
 
@@ -88,6 +90,8 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 > Paint a headquarters of a crime family: a grand dark-wood office, a long table with leather chairs, a crucifix and oil portraits on the wall, cigar smoke under a green lamp. Show old money and quiet power: dark wood, leather, brass and religious art. It is the medium-sized version of such a place: busy, well run, clearly earning. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
 
+## Batch 4 — A picture for each kind of building (16–20 of 30)
+
 **16. Headquarters · large** — `k_hq_l.webp`
 
 > Paint a headquarters of a crime family: a grand dark-wood office, a long table with leather chairs, a crucifix and oil portraits on the wall, cigar smoke under a green lamp. Show old money and quiet power: dark wood, leather, brass and religious art. It is the large, impressive version of such a place: rich, crowded with activity, the pride of the organisation. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
@@ -108,7 +112,7 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 > Paint a laboratory of a crime family: a hidden drug laboratory inside a farm building, steel tables, glassware and barrels, masked workers under harsh white light. Show the farm as the cover and the laboratory as the secret inside it. It is the small, modest version of such a place: few people, simple means, easy to overlook. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
 
-## Batch 3 — A picture for each kind of building (21–30 of 30)
+## Batch 5 — A picture for each kind of building (21–25 of 30)
 
 **21. Laboratory · medium** — `k_lab_m.webp`
 
@@ -129,6 +133,8 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 **25. Plantation · large** — `k_farm_l.webp`
 
 > Paint a plantation of a crime family: a hidden plantation in green hills at dawn, rows of plants under camouflage nets, a watchman with a rifle on a ridge. Show land hidden from the air: camouflage nets, steep green hills and no road in sight. It is the large, impressive version of such a place: rich, crowded with activity, the pride of the organisation. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
+
+## Batch 6 — A picture for each kind of building (26–30 of 30)
 
 **26. Port · small** — `k_dock_s.webp`
 
@@ -154,7 +160,7 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 # 2 · Each building its own picture
 
-## Batch 4 — Each building its own picture (1–10 of 39)
+## Batch 7 — Each building its own picture (1–5 of 39)
 
 **1. Apartment (safe house)** — `b_apt.webp`
 
@@ -176,6 +182,8 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 > Paint this place: a trap row house on a South LA street at night, people coming and going at the side door, a lookout on the steps. Make it feel watched and tense: bars on the windows, a lookout, people who come and go quickly. It is one particular place with its own character, different from any other building of its kind; its name, Row house, must not be written anywhere in the picture. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
 
+## Batch 8 — Each building its own picture (6–10 of 39)
+
 **6. Duplex (2 units) (trap house)** — `b_tdup.webp`
 
 > Paint this place: a trap duplex: one door for buyers, one for the crew, bars on the windows, a pit bull behind the fence. Make it feel watched and tense: bars on the windows, a lookout, people who come and go quickly. It is one particular place with its own character, different from any other building of its kind; its name, Duplex, must not be written anywhere in the picture. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
@@ -196,7 +204,7 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 > Paint this place: La Pace Eternal, a funeral home: polished coffins, lilies, a hearse at the side door at night. Show an honest family business at the front and a hint of the other business in the back. It is one particular place with its own character, different from any other building of its kind; its name, La Pace Eternal, must not be written anywhere in the picture. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
 
-## Batch 5 — Each building its own picture (11–20 of 39)
+## Batch 9 — Each building its own picture (11–15 of 39)
 
 **11. Silk Vice** — `b_silk.webp`
 
@@ -218,6 +226,8 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 > Paint this place: Meridiana Law Offices: dark wood, shelves of law books, a brass sundial, a lawyer closing a folder. Show old money and quiet power: dark wood, leather, brass and religious art. It is one particular place with its own character, different from any other building of its kind; its name, Meridiana Law Offices, must not be written anywhere in the picture. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
 
+## Batch 10 — Each building its own picture (16–20 of 39)
+
 **16. San Sepolcro Church** — `b_church.webp`
 
 > Paint this place: San Sepolcro Church: a candle-lit nave at night, a priest, men in dark coats in the back pews. Show old money and quiet power: dark wood, leather, brass and religious art. It is one particular place with its own character, different from any other building of its kind; its name, San Sepolcro Church, must not be written anywhere in the picture. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
@@ -238,7 +248,7 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 > Paint this place: SuiteSupply Co.: a hotel-supply warehouse, linen carts and sealed boxes, a van loading. Show the size of the place and the work at night: crates, pallets, trucks and men who do not look at us. It is one particular place with its own character, different from any other building of its kind; its name, SuiteSupply Co., must not be written anywhere in the picture. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
 
-## Batch 6 — Each building its own picture (21–30 of 39)
+## Batch 11 — Each building its own picture (21–25 of 39)
 
 **21. Oliva Blu Logistics** — `b_oliva.webp`
 
@@ -260,6 +270,8 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 > Paint this place: Anatra Lago Ponds: a duck farm by a pond at dusk, a low shed with a light on and a faint chemical haze. Show the farm as the cover and the laboratory as the secret inside it. It is one particular place with its own character, different from any other building of its kind; its name, Anatra Lago Ponds, must not be written anywhere in the picture. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
 
+## Batch 12 — Each building its own picture (26–30 of 39)
+
 **26. Gallina Interna Poultry** — `b_gallina.webp`
 
 > Paint this place: Gallina Interna Poultry: a poultry barn, and behind a false wall a small lab with glassware. Show the farm as the cover and the laboratory as the secret inside it. It is one particular place with its own character, different from any other building of its kind; its name, Gallina Interna Poultry, must not be written anywhere in the picture. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
@@ -280,7 +292,7 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 > Paint this place: a small hidden plantation: a clearing in the hills, a few rows under camouflage nets, one tin hut. Show land hidden from the air: camouflage nets, steep green hills and no road in sight. It is one particular place with its own character, different from any other building of its kind; its name, Small hidden plantation, must not be written anywhere in the picture. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
 
-## Batch 7 — Each building its own picture (31–39 of 39)
+## Batch 13 — Each building its own picture (31–35 of 39)
 
 **31. Medium hidden plantation** — `b_farmm.webp`
 
@@ -302,6 +314,8 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 > Paint this place: a container berth: a big container ship under gantry cranes, stacks of containers, floodlights and rain. Show water, steel and the great size of the ships against small human figures. It is one particular place with its own character, different from any other building of its kind; its name, Container berth, must not be written anywhere in the picture. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
 
+## Batch 14 — Each building its own picture (36–39 of 39)
+
 **36. Cove landing** — `b_coves.webp`
 
 > Paint this place: a hidden cove under cliffs at night, speedboats on the sand, men carrying bales by torchlight. Show water, steel and the great size of the ships against small human figures. It is one particular place with its own character, different from any other building of its kind; its name, Cove landing, must not be written anywhere in the picture. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
@@ -322,7 +336,7 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 # 3 · The holdings
 
-## Batch 8 — The holdings (1–5 of 5)
+## Batch 15 — The holdings (1–5 of 5)
 
 **1. Virelli Cultural Holdings** — `h_vch.webp`
 
@@ -348,7 +362,7 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 # 4 · The Path — one for each chapter
 
-## Batch 9 — The Path — one for each chapter (1–10 of 20)
+## Batch 16 — The Path — one for each chapter (1–5 of 20)
 
 **1. Chapter 1 · Corner Crew** — `story_c113_0.webp`
 
@@ -370,6 +384,8 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 > Paint the opening picture of Chapter 5, called "Full City Lock": One Set Commander over Los Angeles, eight crews, forty kilos a month. It is the street years: young men, South Los Angeles corners, cheap cars and trap houses. Show hunger and a first taste of power. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
 
+## Batch 17 — The Path — one for each chapter (6–10 of 20)
+
 **6. Chapter 6 · The Crypt** — `story_c113_5.webp`
 
 > Paint the opening picture of Chapter 6, called "The Crypt": Found La Cattedrale: an HQ, the first chairs of the Council, made men. It is the cartel's founding years: candle-lit rooms, the Council, laboratories and land abroad. Show a street crew turning into a secret order. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
@@ -390,7 +406,7 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 > Paint the opening picture of Chapter 10, called "State Cartel": Become the State Cartel: a state official, a rival cartel's depot, a governor. It is the cartel's founding years: candle-lit rooms, the Council, laboratories and land abroad. Show a street crew turning into a secret order. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
 
-## Batch 10 — The Path — one for each chapter (11–20 of 20)
+## Batch 18 — The Path — one for each chapter (11–15 of 20)
 
 **11. Chapter 11 · Multi-State** — `story_c113_10.webp`
 
@@ -411,6 +427,8 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 **15. Chapter 15 · Global** — `story_c113_14.webp`
 
 > Paint the opening picture of Chapter 15, called "Global": Five continents, ten million washed, a large heist. It is the years of spreading out: maps, highways, state lines, politicians and ports. Show an organisation that has outgrown one city. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
+
+## Batch 19 — The Path — one for each chapter (16–20 of 20)
 
 **16. Chapter 16 · Hyper-Cartel** — `story_c113_15.webp`
 
@@ -436,7 +454,7 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 # 5 · The stories
 
-## Batch 11 — The stories (1–10 of 28)
+## Batch 20 — The stories (1–5 of 28)
 
 **1. The Clip** — `story_clip.webp`
 
@@ -458,6 +476,8 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 > Paint this scene from a crime story: a mechanic's garage, a car bumper with a hollow inside, an open box of church candles and bibles on the workbench, a mechanic holding one candle up to the lamp. Show the people of the scene from a little distance, from the side or from behind, so that no face becomes a portrait. Catch the one moment before something is decided: it should feel like a still from a film. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
 
+## Batch 21 — The stories (6–10 of 28)
+
 **6. War by Proxy** — `story_proxy.webp`
 
 > Paint this scene from a crime story: two groups of young men facing each other across a South Los Angeles street at dusk, a funeral wreath on a fence between them. Show the people of the scene from a little distance, from the side or from behind, so that no face becomes a portrait. Catch the one moment before something is decided: it should feel like a still from a film. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
@@ -478,7 +498,7 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 > Paint this scene from a crime story: a man in a pressed shirt standing calmly on the porch of a run-down house, two silent men behind him at the kerb, the crew watching from inside. Show the people of the scene from a little distance, from the side or from behind, so that no face becomes a portrait. Catch the one moment before something is decided: it should feel like a still from a film. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
 
-## Batch 12 — The stories (11–20 of 28)
+## Batch 22 — The stories (11–15 of 28)
 
 **11. Payback** — `story_payback.webp`
 
@@ -500,6 +520,8 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 > Paint this scene from a crime story: a detective in a raincoat eating a slice at the pizzeria counter, a waitress pouring coffee, a business card left under his plate. Show the people of the scene from a little distance, from the side or from behind, so that no face becomes a portrait. Catch the one moment before something is decided: it should feel like a still from a film. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
 
+## Batch 23 — The stories (16–20 of 28)
+
 **16. The Federal File** — `story_feds.webp`
 
 > Paint this scene from a crime story: a woman in a street phone booth at night speaking low into the receiver, a courthouse with lit windows behind her, a thick folder under her arm. Show the people of the scene from a little distance, from the side or from behind, so that no face becomes a portrait. Catch the one moment before something is decided: it should feel like a still from a film. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
@@ -520,7 +542,7 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 > Paint this scene from a crime story: the pizzeria at closing time, a man pulling the steel shutter down as a car stops outside, sparks on the metal. Show the people of the scene from a little distance, from the side or from behind, so that no face becomes a portrait. Catch the one moment before something is decided: it should feel like a still from a film. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
 
-## Batch 13 — The stories (21–28 of 28)
+## Batch 24 — The stories (21–25 of 28)
 
 **21. A New Name** — `story_tierup.webp`
 
@@ -542,6 +564,8 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 > Paint this scene from a crime story: Sunday dinner, the grandmother putting down the ladle before the sauce reaches the plates, the whole table gone silent. Show the people of the scene from a little distance, from the side or from behind, so that no face becomes a portrait. Catch the one moment before something is decided: it should feel like a still from a film. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
 
+## Batch 25 — The stories (26–28 of 28)
+
 **26. The Last Sunday of Mamma Lupa** — `story_mlupa23.webp`
 
 > Paint this scene from a crime story: a long line of women in black outside a church, a closed butcher shop with a wreath on its door. Show the people of the scene from a little distance, from the side or from behind, so that no face becomes a portrait. Catch the one moment before something is decided: it should feel like a still from a film. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
@@ -558,7 +582,7 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 # 6 · Any story with no picture of its own (by mood, then by kind)
 
-## Batch 14 — Any story with no picture of its own (1–10 of 13)
+## Batch 26 — Any story with no picture of its own (1–5 of 13)
 
 **1. Any story · rain** — `mood_rain.webp`
 
@@ -580,6 +604,8 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 > Paint a back room thick with cigar smoke, cards and glasses on the table. This picture is used for any story with this mood, so show the mood itself and no particular person. It lies partly behind a title, so leave the lower left calm and dark. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
 
+## Batch 27 — Any story with no picture of its own (6–10 of 13)
+
 **6. Any story · night** — `mood_night.webp`
 
 > Paint a quiet city street at night, lit windows, a parked car. This picture is used for any story with this mood, so show the mood itself and no particular person. It lies partly behind a title, so leave the lower left calm and dark. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
@@ -600,7 +626,7 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 > Paint a messenger waiting in a doorway with a folded note. This picture is used for every story of this kind that has no picture of its own, so keep it general. It lies partly behind a title, so leave the lower left calm and dark. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
 
-## Batch 15 — Any story with no picture of its own (11–13 of 13)
+## Batch 28 — Any story with no picture of its own (11–13 of 13)
 
 **11. Trouble** — `kind_trouble.webp`
 
@@ -618,7 +644,7 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 # 7 · The other files and popups (shown behind them)
 
-## Batch 16 — The other files and popups (1–10 of 27)
+## Batch 29 — The other files and popups (1–5 of 27)
 
 **1. A holding's papers** — `pop_holding.webp`
 
@@ -640,6 +666,8 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 > Paint a line of men in dark coats on a rooftop over a lit city. This picture lies dimmed behind a screen of text and buttons, so keep it simple, with a few large calm shapes. It stands for "guards of a city" in a crime family's daily business, shown without any blood or gore. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
 
+## Batch 30 — The other files and popups (6–10 of 27)
+
 **6. A city** — `pop_city.webp`
 
 > Paint a wide night skyline seen from a hill, a river of car lights, the first neon coming on. This picture lies dimmed behind a screen of text and buttons, so keep it simple, with a few large calm shapes. It stands for "a city" in a crime family's daily business, shown without any blood or gore. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
@@ -660,7 +688,7 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 > Paint a specialist's workshop: tools laid out in order, a safe door open, blueprints on the wall. This picture lies dimmed behind a screen of text and buttons, so keep it simple, with a few large calm shapes. It stands for "a specialist" in a crime family's daily business, shown without any blood or gore. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
 
-## Batch 17 — The other files and popups (11–20 of 27)
+## Batch 31 — The other files and popups (11–15 of 27)
 
 **11. The family** — `pop_famcard.webp`
 
@@ -682,6 +710,8 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 > Paint police breaking down a door at dawn, torches, blue lights on wet asphalt. This picture lies dimmed behind a screen of text and buttons, so keep it simple, with a few large calm shapes. It stands for "a police raid" in a crime family's daily business, shown without any blood or gore. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
 
+## Batch 32 — The other files and popups (16–20 of 27)
+
 **16. An interrogation** — `pop_intg.webp`
 
 > Paint a bare interrogation room, a steel table, one lamp, a man waiting. This picture lies dimmed behind a screen of text and buttons, so keep it simple, with a few large calm shapes. It stands for "an interrogation" in a crime family's daily business, shown without any blood or gore. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
@@ -702,7 +732,7 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 > Paint a street corner at night under one lamp, three young men, a car slowing down. This picture lies dimmed behind a screen of text and buttons, so keep it simple, with a few large calm shapes. It stands for "a corner crew" in a crime family's daily business, shown without any blood or gore. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
 
-## Batch 18 — The other files and popups (21–27 of 27)
+## Batch 33 — The other files and popups (21–25 of 27)
 
 **21. A hit** — `pop_hit.webp`
 
@@ -724,6 +754,8 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 > Paint cupped hands holding a burning saint's card, a pricked finger, candles and a dagger on the table. This picture lies dimmed behind a screen of text and buttons, so keep it simple, with a few large calm shapes. It stands for "the blood oath" in a crime family's daily business, shown without any blood or gore. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
 
+## Batch 34 — The other files and popups (26–27 of 27)
+
 **26. The Council** — `pop_council.webp`
 
 > Paint the Council's long table by candlelight in a crypt, high-backed chairs, faces in shadow. This picture lies dimmed behind a screen of text and buttons, so keep it simple, with a few large calm shapes. It stands for "the council" in a crime family's daily business, shown without any blood or gore. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
@@ -734,9 +766,9 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 ---
 
-# 8 · Ranks — the moment someone rises (cards come with the next version)
+# 8 · Ranks — the moment someone rises (a moment card)
 
-## Batch 19 — Ranks — the moment someone rises (1–10 of 14)
+## Batch 35 — Ranks — the moment someone rises (1–5 of 14)
 
 **1. Bone 17 · Runner** — `rank_b_0.webp`
 
@@ -758,6 +790,8 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 > Paint the moment someone rises to the rank of Set Commander in Bone 17: a man at a table over a city map, lieutenants standing around him. It happens on the street among a young crew, proud and loud. Show the pride of the one who rises and the respect of those who watch, with every face in half shadow. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
 
+## Batch 36 — Ranks — the moment someone rises (6–10 of 14)
+
 **6. Bone 17 · City Crown** — `rank_b_5.webp`
 
 > Paint the moment someone rises to the rank of City Crown in Bone 17: a gold crown-shaped ring put on a finger, the city skyline behind. It happens on the street among a young crew, proud and loud. Show the pride of the one who rises and the respect of those who watch, with every face in half shadow. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
@@ -778,7 +812,7 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 > Paint the moment someone rises to the rank of High Command in La Cattedrale: three men at the head of the Council table beside the Don's chair. It happens behind closed doors among sworn men, solemn and quiet, with candles and old ritual. Show the pride of the one who rises and the respect of those who watch, with every face in half shadow. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
 
-## Batch 20 — Ranks — the moment someone rises (11–14 of 14)
+## Batch 37 — Ranks — the moment someone rises (11–14 of 14)
 
 **11. Holdings · Staff** — `rank_h_0.webp`
 
@@ -798,9 +832,9 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 ---
 
-# 9 · Moments (cards come with the next version)
+# 9 · Moments (a moment card)
 
-## Batch 21 — Moments (1–10 of 30)
+## Batch 38 — Moments (1–5 of 30)
 
 **1. Crew of the month** — `m_crewmonth.webp`
 
@@ -822,7 +856,9 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 > Paint this moment: a highway sign shape without letters at a state line, a convoy of dark cars crossing at dawn. It marks "a new state" in the life of a crime family, a moment the player will remember. Make it feel like a still from a film, with one clear centre of attention and nothing gory. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
 
-**6. A new country** — `m_country.webp`
+## Batch 39 — Moments (6–10 of 30)
+
+**6. A new country (no card yet)** — `m_country.webp`
 
 > Paint this moment: a small plane landing on a foreign strip, a local boss waiting with his men. It marks "a new country" in the life of a crime family, a moment the player will remember. Make it feel like a still from a film, with one clear centre of attention and nothing gory. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
 
@@ -830,7 +866,7 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 > Paint this moment: the Sunday family dinner: a long table, pasta, wine, the whole family talking at once. It marks "the family dinner" in the life of a crime family, a moment the player will remember. Make it feel like a still from a film, with one clear centre of attention and nothing gory. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
 
-**8. The feast** — `m_feast.webp`
+**8. The feast (no card yet)** — `m_feast.webp`
 
 > Paint this moment: a street feast with strings of lights, a saint's statue carried through the crowd. It marks "the feast" in the life of a crime family, a moment the player will remember. Make it feel like a still from a film, with one clear centre of attention and nothing gory. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
 
@@ -842,13 +878,13 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 > Paint this moment: the Consigliere laying the month's papers on the Don's desk. It marks "the monthly briefing" in the life of a crime family, a moment the player will remember. Make it feel like a still from a film, with one clear centre of attention and nothing gory. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
 
-## Batch 22 — Moments (11–20 of 30)
+## Batch 40 — Moments (11–15 of 30)
 
-**11. The front page** — `m_paper.webp`
+**11. The front page (no card yet)** — `m_paper.webp`
 
 > Paint this moment: a newspaper thrown on a doorstep at dawn (no readable text). It marks "the front page" in the life of a crime family, a moment the player will remember. Make it feel like a still from a film, with one clear centre of attention and nothing gory. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
 
-**12. Where it begins** — `m_newgame.webp`
+**12. Where it begins (no card yet)** — `m_newgame.webp`
 
 > Paint this moment: a young man in an apron locking up the family pizzeria at night, looking down the street. It marks "where it begins" in the life of a crime family, a moment the player will remember. Make it feel like a still from a film, with one clear centre of attention and nothing gory. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
 
@@ -863,6 +899,8 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 **15. A raid on a rival** — `m_raid_win.webp`
 
 > Paint this moment: our men walking out of a rival's house with crates, the door hanging off. It marks "a raid on a rival" in the life of a crime family, a moment the player will remember. Make it feel like a still from a film, with one clear centre of attention and nothing gory. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
+
+## Batch 41 — Moments (16–20 of 30)
 
 **16. A raid beaten back** — `m_raid_lost.webp`
 
@@ -884,7 +922,7 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 > Paint this moment: a courtroom, a man led away, a woman in black weeping. It marks "guilty" in the life of a crime family, a moment the player will remember. Make it feel like a still from a film, with one clear centre of attention and nothing gory. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
 
-## Batch 23 — Moments (21–30 of 30)
+## Batch 42 — Moments (21–25 of 30)
 
 **21. A lab is raided** — `m_bust.webp`
 
@@ -906,6 +944,8 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 > Paint this moment: two bosses at a restaurant table, bodyguards at the walls, a truce. It marks "a sit-down" in the life of a crime family, a moment the player will remember. Make it feel like a still from a film, with one clear centre of attention and nothing gory. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
 
+## Batch 43 — Moments (26–30 of 30)
+
 **26. A funeral** — `m_funeral.webp`
 
 > Paint this moment: black umbrellas round a grave in the rain. It marks "a funeral" in the life of a crime family, a moment the player will remember. Make it feel like a still from a film, with one clear centre of attention and nothing gory. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
@@ -922,6 +962,6 @@ Save each picture as WebP, 1920×1080, under the file name above its prompt, int
 
 > Paint this moment: an envelope passed under a table to a man in uniform. It marks "bought" in the life of a crime family, a moment the player will remember. Make it feel like a still from a film, with one clear centre of attention and nothing gory. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.
 
-**30. The end** — `m_gameover.webp`
+**30. The end (no card yet)** — `m_gameover.webp`
 
 > Paint this moment: an empty chair at the head of the table, a hat left on it. It marks "the end" in the life of a crime family, a moment the player will remember. Make it feel like a still from a film, with one clear centre of attention and nothing gory. Night or dusk, warm lamp light against deep shadow, a little smoke or mist in the air. Paint it as a vintage oil-painted film poster of a 1970s crime drama in the mood of The Godfather, in dark espresso brown, bordeaux red and antique gold, wide 16:9 format (1920×1080). Keep the main subject in the middle third with darker edges, and paint no text, letters, logos, watermark, flags or recognisable real faces.

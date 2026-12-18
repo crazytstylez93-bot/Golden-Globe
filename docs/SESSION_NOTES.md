@@ -3068,3 +3068,26 @@ Every area of the map in view — continent, country, state / province, city (a 
 
 **The prompt book (the owner: "give me in the main groups and then groups of 10 … a 6 sentence for each one so i can seperately promp these pictures").** `docs/PICTURE_PROMPTS.md`: the 206 pictures in their 9 main groups and 23 batches of ten, each with a six-sentence prompt that stands on its own (sentences 1–3: what to paint; 4–6: the shared light, style and rules, the same in every prompt on purpose). Written by `node tools/picture_prompts.js` from the game's own list. For it the 28 stories got a hand-written scene each (`STX181`, in the v181 block) instead of their first lines. `v181.js`: the large-view check allows a tall stand-in (it failed at 1294 on the stand-in's shape, not on the game). **Wider run, both heights:** `v181`, `v180`, `v114`, `v112`, `v113`, `v111`, `v110`, `v62`, `v35`, `v122`, `tabs2`, `clickall`, `mw28`, `old`, `lag97`, `clicks98` passed at 1440 and at 1294 (`v181` at 1294 after the check for the tall stand-in was corrected); `dup.js` 0 twice, `reach.js` the three names.
 
+## Session 111 — v182: moment cards (the owner: "do v182 and then give me per 5 prompts to make the pictures")
+
+**What it is.** When something worth a picture happens, a card slides in at the top of the screen: the moment's picture from `images/banners/` (or, while that picture is not painted, a drawn scene with the moment's icon), a caption and three buttons — 🔍 LARGE, 🎞️ MOMENTS, ✕. The game never stops for it: a click on the card closes it and still lands on what lies under it. The last 60 moments are kept in Menu › Moments, where the cards can be switched off (the album still fills).
+
+**Which moments.** Two sources, no new event of its own:
+- **The alerts the game raises already** — `PAT182` reads an alert's title: best earner of the month, a corner taken, a new city, a State Crown, the blood oath, Sunday dinner, the Monthly Briefing, the parish mass, a police raid, a seizure, a shipment landed, war, a sit-down, an arrest, a release, a trial won or lost, a death, a wedding, a birth, a raid won or lost, a heist won or lost, a new contact in an office.
+- **The ladders** — once a day `ranks182` compares every crew member's rung (`rung50`) in Bone 17, La Cattedrale and the Holdings with yesterday's: a rise gives the rank's own card ("Julio Méndez — Made man"). The first look only takes stock (an old save gets no flood of cards). The first corner crew gives `m_firstcorner`.
+
+**Rules kept.** No timer and no page rebuild (the card is one fixed element; it leaves on a click or when the next one comes). Nothing in the map window. State `G.v182` {log, rk, cr, off} through `v182Fix()`; an old save loads by itself. The blood oath is not shown twice (its alert and the ladder: a two-day window).
+
+**In place.** v98 section 13 (`LAY98`) knows `#mo182` beside `#paper` and `#wh108`: a card that slides in under a pressed mouse does not eat the click.
+
+**The list.** `cat181` is wrapped: the 14 ranks and the 25 hooked moments are no longer "later". Five moments have a picture row but no card yet: a new country, the parish feast, the newspaper, a new game, the end of the game.
+
+**The prompt book.** `tools/picture_prompts.js` now writes batches of five (`N=10` gives the old size): 206 prompts in 9 groups and 43 batches — 30 → six batches, 14 → 5, 5, 4.
+
+**Numbers [PROPOSED].** 60 moments kept; the card 780 px wide, 140 px from the top; the two-day window for the oath.
+
+**A fault found by the wider run and fixed.** The first build caught the click on the card and handed it on by code. `clicks98` at 1294 failed twice: a Feed post lay under the card, the hand-on reached the post and the section tab behind was never clicked. Now the card takes no mouse at all (only its three buttons do) and a click falls through by itself; the listener only closes the card. `clicks98` passes again.
+
+**A test made steady (`v108.js`).** At 1294 it failed now and then in two checks ("the Path's next step", "a trick") — on the last commit's game too (1 of 6). The game's own whisper clock could fire in the 200 ms the test waits and show a hint before the test had set its scene. The test now clears that hint once the scene is set; 10 of 10 runs at 1294 pass.
+
+**Checked.** `v182.js` 16/16 at both heights; at both heights also `v181`, `clicks98`, `clickall`, `tabs2`, `mw28`, `old`, `lag97`, `v98`, `v108`, `v112`, `v113`, `v117`, `v64`, `v50`, `v122`, `v180`; the groups `jobs` and `money` at 1440; `dup.js` 0 twice; `reach.js` the three names. The full battery was not run.

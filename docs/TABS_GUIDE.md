@@ -283,7 +283,7 @@ The Codex is the reference book, so the playing pages stay clean. It holds the p
 | Guide | Every ⓘ text in one place. |
 
 ## ⚙️ Menu
-The Menu is the housekeeping page. The game saves itself every in-game week, and here you can save now, export a save file (with your pictures) and import one. You set how many seconds a day lasts at ×1 (normal is 4 s). New game starts over on 1 November 2025, and About shows the version and the seed. The version line now says v22. **Pictures (v181):** a card with 🖼️ Picture book — every painted picture the game can show (a tile each, found or not), ⬇ THE LIST (the file names and what to paint) and 🔍 LOOK AGAIN after putting new pictures into `images/banners/`.
+The Menu is the housekeeping page. The game saves itself every in-game week, and here you can save now, export a save file (with your pictures) and import one. You set how many seconds a day lasts at ×1 (normal is 4 s). New game starts over on 1 November 2025, and About shows the version and the seed. The version line now says v22. **Pictures (v181):** a card with 🖼️ Picture book — every painted picture the game can show (a tile each, found or not), ⬇ THE LIST (the file names and what to paint) and 🔍 LOOK AGAIN after putting new pictures into `images/banners/`. **Moments (v182):** 🎞️ MOMENTS opens the album of the last 60 moment cards (a promotion, the blood oath, best earner of the month, a corner taken …) and the switch that turns the cards off.
 
 ---
 

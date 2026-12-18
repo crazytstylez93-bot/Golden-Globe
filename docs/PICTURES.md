@@ -1,4 +1,4 @@
-# Golden Globe — the banner pictures (v181, Session 110)
+# Golden Globe — the banner pictures (v181, v182)
 
 The game shows a painted picture where one is in the folder `images/banners/`, and draws the scene itself where none is. This file is the list of what to paint: **206 pictures**. The same list, always up to date, is in the game: **Menu › Pictures › ⬇ THE LIST**.
 
@@ -19,7 +19,7 @@ The game shows a painted picture where one is in the folder `images/banners/`, a
 - **A story poster:** the picture stands in the art band (taller where the screen has room) and dimmed behind the poster: the story's own picture (`story_…`), else by mood (`mood_…`), else by kind (`kind_…`).
 - **Every other file or popup of group 7:** dimmed behind it (`pop_…`).
 - **A click on a picture** opens it large.
-- **Groups 8 and 9 (ranks and moments)** are in the list so they can be painted now; their cards — a promotion, the blood oath, crew of the month, a district held — come with the next version (v182).
+- **Groups 8 and 9 (ranks and moments)** show as **moment cards** (v182): a card with the picture slides in at the top of the screen when the moment happens, and Menu › 🎞️ Moments keeps the last 60. A row marked *(no card yet)* can be painted now; its card comes later.
 
 ## 1 · A picture for each kind of building (make these first — every building shows one at once)
 
@@ -218,7 +218,7 @@ The game shows a painted picture where one is in the folder `images/banners/`, a
 | `pop_council.webp` | The Council | the Council's long table by candlelight in a crypt, high-backed chairs, faces in shadow |
 | `pop_creq.webp` | Before the Council | one man standing before the seated Council, hat in hand |
 
-## 8 · Ranks — the moment someone rises (cards come with the next version)
+## 8 · Ranks — the moment someone rises (a moment card)
 
 | File | What it is | What to paint |
 |---|---|---|
@@ -237,7 +237,7 @@ The game shows a painted picture where one is in the folder `images/banners/`, a
 | `rank_h_2.webp` | Holdings · Head of Board | a board room, a man taking the chair at the head of a polished table |
 | `rank_h_3.webp` | Holdings · Co-founder | two signatures on a trust deed, a wax seal pressed into it |
 
-## 9 · Moments (cards come with the next version)
+## 9 · Moments (a moment card)
 
 | File | What it is | What to paint |
 |---|---|---|
@@ -246,13 +246,13 @@ The game shows a painted picture where one is in the folder `images/banners/`, a
 | `m_district.webp` | A district is ours | a whole neighbourhood at night with our lookouts on every corner, seen from a rooftop |
 | `m_city.webp` | A new city opens | arriving in a new city at night: a car on a bridge, the skyline ahead |
 | `m_state.webp` | A new state | a highway sign shape without letters at a state line, a convoy of dark cars crossing at dawn |
-| `m_country.webp` | A new country | a small plane landing on a foreign strip, a local boss waiting with his men |
+| `m_country.webp` | A new country *(no card yet)* | a small plane landing on a foreign strip, a local boss waiting with his men |
 | `m_dinner.webp` | The family dinner | the Sunday family dinner: a long table, pasta, wine, the whole family talking at once |
-| `m_feast.webp` | The feast | a street feast with strings of lights, a saint's statue carried through the crowd |
+| `m_feast.webp` | The feast *(no card yet)* | a street feast with strings of lights, a saint's statue carried through the crowd |
 | `m_mass.webp` | Sunday Mass | the church seen from above, the family in the front benches, candles |
 | `m_briefing.webp` | The monthly briefing | the Consigliere laying the month's papers on the Don's desk |
-| `m_paper.webp` | The front page | a newspaper thrown on a doorstep at dawn (no readable text) |
-| `m_newgame.webp` | Where it begins | a young man in an apron locking up the family pizzeria at night, looking down the street |
+| `m_paper.webp` | The front page *(no card yet)* | a newspaper thrown on a doorstep at dawn (no readable text) |
+| `m_newgame.webp` | Where it begins *(no card yet)* | a young man in an apron locking up the family pizzeria at night, looking down the street |
 | `m_heist_win.webp` | A heist goes right | a crew laughing in a van, bags of money open |
 | `m_heist_lost.webp` | A heist goes wrong | a getaway car with a door open, alarm lights, a mask on the ground |
 | `m_raid_win.webp` | A raid on a rival | our men walking out of a rival's house with crates, the door hanging off |
@@ -270,5 +270,5 @@ The game shows a painted picture where one is in the folder `images/banners/`, a
 | `m_wedding.webp` | A wedding | a wedding on church steps, rice in the air |
 | `m_birth.webp` | A child is born | a newborn in a christening gown held by the grandmother |
 | `m_bribe.webp` | Bought | an envelope passed under a table to a man in uniform |
-| `m_gameover.webp` | The end | an empty chair at the head of the table, a hat left on it |
+| `m_gameover.webp` | The end *(no card yet)* | an empty chair at the head of the table, a hat left on it |
 

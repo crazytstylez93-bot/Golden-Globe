@@ -30664,8 +30664,8 @@ document.addEventListener("click",e=>{if(LAY98.w&&e.target&&LAY98.w.contains(e.t
 document.addEventListener("pointerup",e=>{const t=LAY98.t,was=LAY98.p;LAY98.t=null;LAY98.p=0;if(e.button!==0||Math.hypot(e.clientX-LAY98.x,e.clientY-LAY98.y)>8||performance.now()-LAY98.at>2000)return;
 	const u=document.elementFromPoint(e.clientX,e.clientY);if(!u)return;const pa=document.getElementById("paper");
 	if(was){/* the front page left under the mouse */if(pa&&pa.contains(u))return;const h=hit98(u);if(!h||h.tagName==="SELECT")return;LAY98.w=h;LAY98.hit=0;setTimeout(()=>{if(!LAY98.hit&&h.isConnected){LAY98.n++;h.click();}LAY98.w=null;},0);return;}
-	if(!t||!t.isConnected||t.tagName==="SELECT"||t.contains(u))return;const lay=u.closest("#paper,#wh108");if(!lay||lay.contains(t))return;LAY98.w=t;LAY98.hit=0;
-	setTimeout(()=>{if(!LAY98.hit&&t.isConnected){LAY98.n++;if(lay.id==="paper"&&lay.classList.contains("on")){lay.classList.remove("on");try{clearTimeout(paperTimer);}catch(x){}}t.click();}LAY98.w=null;},0);},true);
+	if(!t||!t.isConnected||t.tagName==="SELECT"||t.contains(u))return;const lay=u.closest("#paper,#wh108,#mo182")/* v182 (in place): the moment card */;if(!lay||lay.contains(t))return;LAY98.w=t;LAY98.hit=0;
+	setTimeout(()=>{if(!LAY98.hit&&t.isConnected){LAY98.n++;if((lay.id==="paper"||lay.id==="mo182")&&lay.classList.contains("on")){lay.classList.remove("on");if(lay.id==="paper")try{clearTimeout(paperTimer);}catch(x){}}t.click();}LAY98.w=null;},0);},true);
 /* ===== end v98 ===== */
 /* ===== v99: recruitment — word of mouth, the try-out month, scouts and the list, the prison list and Jail Breakout, poaching (Session 46).
    The owner: "1 word of mouth · 2 a try-out month, the skills as a range · 3 send a scout from Recruiting, a popup of the people found, recruit now or
@@ -42876,6 +42876,57 @@ function scan181(){const keys=rows181().map(r=>r.k).filter(k=>HAVE181[k]!==1);le
 		if(last){last.insertAdjacentHTML("beforebegin",`<div class="card"><h3>Pictures ${ii(HELP181)}</h3><p class="small">Painted pictures for buildings, stories and popups, from the folder images/banners/.</p><p><button class="btn" id="mPic181">🖼️ Picture book</button></p></div>`);}}
 		const b=$("#mPic181");if(b)b.onclick=()=>book181();}catch(e){console.warn("v181",e);}return r;};}
 /* ===================== end v181 ===================== */
+/* ===================== v182: moment cards (Session 111) =====================
+   The owner: "getting promoted to made men, capo, corner crews, best hustler of the month story path development thingies" — and "do v182".
+   A moment is a thing worth a picture: someone rises a rank, a crew is the best of the month, a corner is taken, a city opens, a wedding,
+   an arrest, a shipment lands. The game already says these in an alert; v182 listens to `alert` (titles in `PAT182`) and watches the rank
+   ladders once a day (`ranks182`), and shows a card: the painted picture of v181 (or a drawn night scene with the moment's sign where no
+   picture is yet), the title and the line. The card lies top centre like the front page; it never stops the game: a click on it closes it and
+   goes through to what lies under it, 🔍 opens the picture large, 📖 opens the album of the last moments. Menu › Pictures › 🎞️ Moments: the
+   album and the switch. State `G.v182` (lazy): log, rk (the rungs last seen), cr (corner crews last seen), off. Main window only; nothing on a timer. */
+const V182={log:60,w:780};
+const PAT182=[[/^Best earner:/,"m_crewmonth"],[/^Corner taken:/,"m_district"],[/^(A new city:|Bone 17 may open a chapter in)/,"m_city"],[/^State Crown of/,"m_state"],[/ took the blood oath$/,"rank_c_1"],
+	[/^Sunday dinner/,"m_dinner"],[/^Monthly briefing/,"m_briefing"],[/^The parish remembers/,"m_mass"],[/^(Police raid:|LAPD busted|Immigration raid|LAPD sweep)/,"m_bust"],
+	[/^(Seized|Shipment seized|A load seized|A truck was stopped|A delivery was stopped|Our cars caught)/,"m_seized"],[/^(Landed:|Shipment landed:)/,"m_landed"],[/^War with/,"m_war"],[/^(A sit-down with|We work with the)/,"m_peace"],
+	[/( was picked up$|^Picked up in|^A warrant for)/,"m_arrest"],[/( is home$|^He is back$|^Vincent walks out$| is back from )/,"m_release"],[/(: dismissed$| walked$)/,"m_trial_won"],[/ took the deal$/,"m_trial_lost"],
+	[/( died in | is dead$|'s body was found$)/,"m_funeral"],[/^(A Virelli wedding|A wedding):/,"m_wedding"],[/^A new Virelli:/,"m_birth"],[/^(We struck first:|Raid on )/,"m_raid_win"],[/^Beaten back at/,"m_raid_lost"],
+	[/^Stolen:/,"m_heist_win"],[/^(It went wrong|The snatch went wrong)/,"m_heist_lost"],[/ is our contact in the /,"m_bribe"]];
+const HOOK182=new Set(PAT182.map(x=>x[1]).concat(["m_firstcorner"]));
+const HELP182="A moment card shows when something worth a picture happens: someone rises a rank, a crew is the best of the month, a corner is taken, a city opens, a wedding, an arrest, a shipment lands. It never stops the game: a click on the card closes it and goes on to whatever lies under it. 🔍 shows the picture large, 📖 the album of the last "+V182.log+" moments. With no painted picture yet the card draws a night scene with the moment's sign; put the picture of the list in images/banners/ and it shows instead.";
+TUTOR["main|Moments"]=HELP182;
+function v182Fix(){if(!G.v182||typeof G.v182!=="object")G.v182={log:[],rk:null,cr:null,off:0};const V=G.v182;if(!Array.isArray(V.log))V.log=[];return V;}
+function key182(title){const t=String(title||"");const p=PAT182.find(x=>x[0].test(t));return p?p[1]:"";}
+function art182(key,ic){return HAVE181[key]===1?`<img class="ma182" alt="" draggable="false" src="${url181(key)}">`:`<div class="md182"><span>${esc(ic||"🎞️")}</span></div>`;}
+function moment182(key,ic,title,line){if(!key||MAPWIN||DRY112)return;const V=v182Fix(),m={k:key,ic:ic||"🎞️",t:String(title||name181(key)),x:String(line||""),d:Math.floor(G.t)};
+	V.log.push(m);if(V.log.length>V182.log)V.log.splice(0,V.log.length-V182.log);if(V.off)return;card182(m);}
+function card182(m){let n=document.getElementById("mo182");if(!n){n=document.createElement("div");n.id="mo182";document.body.appendChild(n);}
+	const pic=HAVE181[m.k]===1;n.dataset.k182=m.k;
+	n.innerHTML=`${art182(m.k,m.ic)}<div class="mc182"><small>A MOMENT · ${esc(fmtDate(m.d,1))}</small><b>${esc(m.t)}</b>${m.x?`<span>${esc(m.x)}</span>`:""}</div><div class="mb182">${pic?`<button type="button" data-mo182="big" data-tip="The picture, large">🔍</button>`:""}<button type="button" data-mo182="album" data-tip="The album: the last moments">📖</button><button type="button" data-mo182="x" data-tip="Close">✕</button></div>`;
+	n.classList.remove("on");void n.offsetWidth;n.classList.add("on");}
+function shut182(){const n=document.getElementById("mo182");if(n)n.classList.remove("on");}
+/* a click on the card closes it and goes through to what lies under it (the front page's rule, v98 › 12); its three buttons act */
+// the card takes no mouse (CSS): a click falls through it to what lies under it by itself; here it only closes the card. Its buttons do take the mouse.
+document.addEventListener("click",e=>{const n=document.getElementById("mo182");if(!n||!n.classList.contains("on")||!e.target||!e.target.closest)return;
+	const b=e.target.closest("#mo182 [data-mo182]");if(b){e.stopPropagation();e.preventDefault();const k=n.dataset.k182;n.classList.remove("on");if(b.dataset.mo182==="big")look181(k);else if(b.dataset.mo182==="album")album182();return;}
+	const R=n.getBoundingClientRect();if(e.clientX>=R.left&&e.clientX<=R.right&&e.clientY>=R.top&&e.clientY<=R.bottom)n.classList.remove("on");},true);
+/* the alerts that are moments */
+{const _a=alert;alert=function(o){const r=_a.apply(this,arguments);try{if(o&&o.title&&!DRY112&&!MAPWIN){const k=key182(o.title);if(k)moment182(k,o.ic,o.title,(o.lines||[])[0]);}}catch(e){console.warn("v182",e);}return r;};}
+/* the ladders and the first corner crew, once a day: what rose since yesterday (the first look only takes stock) */
+function ranks182(){if(MAPWIN||DRY112||!G.crew)return;const V=v182Fix(),first=!V.rk,now={};if(typeof v50Fix==="function")v50Fix();
+	G.crew.forEach(n=>{["b","c","h"].forEach(o=>{let r=-1;try{r=rung50(n,o);}catch(e){}if(r<0)return;const id=n+"|"+o;now[id]=r;const was=first?r:(V.rk[id]===undefined?(o==="b"?0:-1):V.rk[id]);
+		if(r>was&&r>0){const L=LAD50[o],R=L&&L.r[r];if(R&&!(o==="c"&&r===1&&V.log.some(m=>m.k==="rank_c_1"&&Math.floor(G.t)-m.d<=2&&m.t.indexOf(n)===0)))moment182("rank_"+o+"_"+r,R[0],n+" — "+R[1],L.n+": "+R[2]);}});});
+	V.rk=now;const c=((G.sc24||{}).crews||[]).length;if(V.cr!==null&&V.cr!==undefined&&!V.cr&&c>0)moment182("m_firstcorner","🏴","The first corner crew","Three men, one trap house and a kilo that comes from somewhere. Everything after this is more corners.");V.cr=c;}
+{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);try{ranks182();}catch(e){console.warn("v182",e);}return r;};}
+/* the album */
+function album182(again){const V=v182Fix(),L=V.log.slice().reverse();
+	const body=`<div class="bh181"><span class="bn181"><b>${num(L.length,0)}</b> moment${L.length===1?"":"s"} kept (the last ${V182.log})</span> ${ii(HELP182)}<span class="bs181">${btn62(V.off?"🎞️ CARDS ARE OFF — SWITCH ON":"🎞️ CARDS ARE ON — SWITCH OFF",V.off?"g":"","tog182")}</span></div>
+		<div class="bw181">${L.length?`<div class="bg-181 al182">${L.map(m=>{const ok=HAVE181[m.k]===1;return `<div class="tl181 ${ok?"y":"n"}" ${ok?`data-lb181="${esc(m.k)}"`:""} data-tip="${esc(m.x||m.t)}">${ok?`<img alt="" loading="lazy" draggable="false" src="${url181(m.k)}">`:`<span class="no181">${esc(m.ic)}</span>`}<b>${esc(m.t)}</b><small>${esc(fmtDate(m.d,1))}</small></div>`;}).join("")}</div>`:`<p class="em182">No moment yet. The first one comes when somebody rises, a crew is the best of the month or a corner is taken.</p>`}</div>`;
+	pop62("album182",{ic:"🎞️",kick:"MENU · PICTURES",title:"Moments",w:1760,cls:"bk-181 ab182",body},again);const t=$("#tog182");if(t)t.onclick=()=>{V.off=V.off?0:1;if(V.off)shut182();album182(true);};}
+{const _pb=PAGE_BIND.menu;PAGE_BIND.menu=function(){const r=_pb?_pb.apply(this,arguments):undefined;try{const b=$("#mPic181");if(b&&!$("#mMo182")){b.insertAdjacentHTML("afterend",` <button class="btn ghost" id="mMo182">🎞️ Moments</button>`);}const m=$("#mMo182");if(m)m.onclick=()=>album182();}catch(e){console.warn("v182",e);}return r;};}
+/* the list: the moments that now have a card are no longer "soon" */
+{const _c=cat181;cat181=function(){const C=_c.apply(this,arguments);C.forEach(g=>{if(g.g==="rank"||g.g==="mom"){g.t=g.t.replace(" (cards come with the next version)","").replace("Ranks — the moment someone rises","Ranks — the moment someone rises (a moment card)").replace("9 · Moments","9 · Moments (a moment card)");
+	g.rows.forEach(r=>{if(g.g==="rank"||HOOK182.has(r.k))delete r.soon;});}});return C;};}
+/* ===================== end v182 ===================== */
 
 
 
@@ -47343,6 +47394,28 @@ p.ey139.pt141{margin:6px 0 10px}
 .tl181.sn b::after{content:" · soon";color:#a48a5a;font-weight:400}
 @media (prefers-reduced-motion:reduce){.im181{transition:none}}
 /* end v181 css */
+/* v182: moment cards */
+#mo182{position:fixed;left:50%;top:140px;z-index:34;width:min(780px,92vw);border:3px solid #c9a24a;border-radius:10px;overflow:hidden;background:#120c0a;box-shadow:0 18px 50px #000d,0 0 0 1px #000;cursor:pointer;
+	transform:translateX(-50%) translateY(-18px) scale(.96);opacity:0;transition:transform .4s cubic-bezier(.2,1.2,.4,1),opacity .3s}
+#mo182.on{transform:translateX(-50%);opacity:1}
+#mo182{pointer-events:none}
+#mo182 .mb182 button{pointer-events:auto}
+#mo182:not(.on){pointer-events:none!important;visibility:hidden;transition:transform .4s,opacity .3s,visibility 0s linear .3s}
+#mo182 .ma182,#mo182 .md182{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+#mo182 .md182{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 38%,#5a1714 0,#2a100d 42%,#0d0807 100%)}
+#mo182 .md182 span{font-size:150px;line-height:1;filter:drop-shadow(0 8px 18px #000)}
+#mo182 .mc182{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 16px;background:linear-gradient(transparent,#0b0706f2 46%);display:flex;flex-direction:column;gap:3px;color:#f0e2bd}
+#mo182 .mc182 small{letter-spacing:.22em;font-size:13px;color:#e0b84f;font-family:ui-monospace,Consolas,monospace}
+#mo182 .mc182 b{font:700 30px/1.15 Georgia,"Times New Roman",serif;color:#fff3d2;text-shadow:0 2px 8px #000}
+#mo182 .mc182 span{font-size:17px;line-height:1.35;color:#ead9b0}
+#mo182 .mb182{position:absolute;right:10px;top:10px;display:flex;gap:6px}
+#mo182 .mb182 button{width:38px;height:38px;border-radius:50%;border:1px solid #c9a24a;background:#1a110cdd;color:#f0e2bd;font-size:17px;cursor:pointer}
+#mo182 .mb182 button:hover{background:#5a1714}
+body.fs81b #mo182{visibility:hidden!important}
+.ab182 .em182{font-size:17px;color:#ead9b0;padding:18px 4px}
+.al182 .tl181 .no181{font-size:44px;opacity:1}
+@media (prefers-reduced-motion:reduce){#mo182{transition:none}}
+/* end v182 css */
 
 
 

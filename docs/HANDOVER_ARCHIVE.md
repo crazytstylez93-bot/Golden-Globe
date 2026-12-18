@@ -736,3 +736,11 @@ Every version: no sideways scrolling at 2560 (Golden Rule, Session 18), old save
 ## Moved from HANDOVER.md in Session 109
 
 **The game (Session 106, v177; on the work branch, not in `main`):** **Bone 17 worldwide.** In a painted city abroad La Cattedrale goes first; once it holds a building there, Bone 17 opens a chapter: safe houses, trap houses, fronts and corner crews in the districts, the districts taken like at home, a crown for the city. A chapter's corners sell from our buildings on their continent, never the LA stash. Session notes "Session 106, second part".
+
+## Session 109 (v180) — moved here in Session 111
+
+**The game (Session 109, v180; in `main`):** **blueprints and district policies** — `docs/LIVING_PLAN.md` is done. A building's file has a BLUEPRINT strip: 📋 COPY its settings (upgrades by level, a lab's product, filled low seats), 📌 PASTE them over another of its type or over every other one; the upgrades then build themselves. The seats of the hand (lieutenant, commander, scientist) stay open, each a need with its bubble. A district of ours takes one policy in its panel on the map (🤫 quiet, 📣 push, 🤝 locals, 🕊️ no blood). Session notes "Session 109".
+
+## Session 110 (v181) — the state line, moved here in Session 111
+
+**The game (Session 110, v181 — newest; on the work branch, not in `main`):** **banner pictures.** Painted pictures from `images/banners/` (1920×1080 WebP, made outside the game) show in every building's file (the picture box and dimmed behind the file), in story posters and behind the popup files; a click opens one large; Menu › Pictures has the picture book, the list of 206 pictures to paint (`docs/PICTURES.md`) and LOOK AGAIN. Where no picture is, the game draws as before. **The folder is still empty** (the owner makes the pictures; put them in and run `python3 tools/pictures.py`). **Next: v182, the moment cards** (a promotion, the blood oath, crew of the month, a district held — their pictures are in the list already).

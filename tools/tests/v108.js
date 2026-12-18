@@ -53,13 +53,13 @@ await reset();await p.evaluate(()=>{manage("ops","Labs");st108().s["page:ops|Lab
 T(r.on&&r.g==="idle"&&/Add lab/i.test(r.t),"standing still: where to start ("+r.t+")");
 await p.click('#wh108 [data-w108="go"]');await p.waitForTimeout(400);r=await p.evaluate(()=>{const e=$(".hl107");return e?e.textContent.trim().slice(0,30):"";});T(/Add lab/i.test(r),"SHOW ME lights the button ("+r+")");
 /* 7. the Path */
-await reset();await p.evaluate(()=>{manage("ops","Farms");});await p.waitForTimeout(200);await p.evaluate(()=>{tick108();st108().s["page:ops|Farms"]={n:9,t:"x",g:"page"};});await ago(35000,35000);r=await tick();
+await reset();await p.evaluate(()=>{manage("ops","Farms");});await p.waitForTimeout(200);await p.evaluate(()=>{tick108();st108().s["page:ops|Farms"]={n:9,t:"x",g:"page"};hide108();RT108.last=-1e9;RT108.hr=[];RT108.used=false;RT108.lk=null;});await ago(35000,35000);r=await tick();
 const step=await p.evaluate(()=>cur59().S.g[0]);T(r.on&&r.g==="path"&&r.t.includes(step),"standing still: the Path's next step ("+r.t+") "+await p.evaluate(()=>JSON.stringify({i:cur59().i,lad:G.lad,ks:Object.entries(st108().s).filter(([k])=>/^(path|idle|page:ops)/.test(k)).map(([k,v])=>k+"="+v.n+"/"+(v.got||0)),m:mode108(),RT:{in:Date.now()-RT108.in,last:Date.now()-RT108.last}})));
 await p.click('#wh108 [data-w108="go"]');await p.waitForTimeout(700);r=await p.evaluate(()=>key108());T(r!=="ops|Farms","GO follows the Path ("+r+")");
 await reset();await p.evaluate(()=>manage("missions","The Path"));await p.waitForTimeout(300);await p.evaluate(()=>{tick108();st108().s["path:"+cur59().i].n=0;st108().s["page:"+key108()]={n:9,t:"x",g:"page"};});await ago(35000,35000);r=await tick();T(r.g!=="path","…but not on Missions ("+(r.id||"none")+" on "+await p.evaluate(()=>key108())+")");
 /* 8. a trick */
-await reset();await p.evaluate(()=>{manage("ops","Farms");});await p.waitForTimeout(200);await p.evaluate(()=>{RT108.in=Date.now();tick108();const c=cur59();st108().s["path:"+c.i]={n:9,t:"x",g:"path"};const v="page:"+key108();st108().s[v]={n:9,t:"x",g:"page"};st108().s["idle:"+key108()]={n:9,t:"x",g:"idle"};});
-await ago(50000,50000);r=await tick();T(r.on&&r.g==="trick","standing still longer: a trick ("+r.t.slice(0,50)+")");
+await reset();await p.evaluate(()=>{manage("ops","Farms");});await p.waitForTimeout(200);await p.evaluate(()=>{RT108.in=Date.now();tick108();const c=cur59();st108().s["path:"+c.i]={n:9,t:"x",g:"path"};const v="page:"+key108();st108().s[v]={n:9,t:"x",g:"page"};st108().s["idle:"+key108()]={n:9,t:"x",g:"idle"};hide108();RT108.last=-1e9;RT108.hr=[];RT108.used=false;RT108.lk=null;});
+await ago(50000,50000);r=await tick();T(r.on&&r.g==="trick","standing still longer: a trick ("+r.t.slice(0,50)+") "+await p.evaluate(()=>JSON.stringify({i:cur59().i,key:key108(),page:RT108.page,ks:Object.entries(st108().s).filter(([k])=>/^(path|idle|page:ops)/.test(k)).map(([k,v])=>k+"="+v.n+"/"+(v.got||0)),day:Math.floor(G.t),play:G.playing})));
 /* 9. the same lock twice */
 await reset();await p.evaluate(()=>{how107("Needs Respect 3",{act:"Meet"});how107("Needs Respect 3",{act:"Meet"});const m=$("#modal");m.classList.remove("on");m.innerHTML="";STK32.length=0;});r=await tick();
 T(r.on&&r.id==="lock:track"&&/TRACK IT/.test(r.t),"the same lock twice: TRACK IT");
