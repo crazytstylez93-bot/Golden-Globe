@@ -42726,6 +42726,128 @@ TUTOR["main|Blueprints"]=HELP180B;
 TUTOR["main|District policies"]=HELP180P;
 try{TRICK108.push({id:"tip180",t:"A house you like? 📋 COPY it in its file and 📌 PASTE it over the next one: the upgrades build themselves and the low seats fill. A district takes one policy — 🤫 quiet, 📣 push, 🤝 locals or 🕊️ no blood — in its panel on the map."});}catch(e){}
 /* ===================== end v180 ===================== */
+/* ===================== v181: banner pictures (Session 110) =====================
+   The owner: "pop ups … with pictures in them to make it immersive … big enough … for all building types (from estates to bone 17 locations
+   to la cattedrale locations to holding branch buildings) … promoted to made men, capo, corner crews, best hustler of the month, story path".
+   Painted pictures live beside the file in images/banners/<key>.webp (never embedded, never saved). One format for all: 1920×1080, the subject
+   in the middle, no text. The list of files that are there is images/banners/pictures.js (window.PICS181); a picture found by 🔍 LOOK AGAIN is
+   remembered by name in localStorage "gg181". A missing picture changes nothing: the drawn art stays. No timers, no saved state.
+   A building's file: the painting in the picture box and, dimmed, behind the whole file; a story poster: in the art band (taller) and behind
+   the poster; any other popup file: behind it. A click on a picture opens it large. Menu › Pictures: the picture book and the list to paint.
+   The moments (a promotion, crew of the month, a district held …) are in the list already; their cards come with the next version. */
+const V181={dir:"images/banners/",ext:".webp",w:1920,h:1080,art:380,lsKey:"gg181"};
+const STYLE181="Wide cinematic painting, 16:9 (1920×1080). Vintage oil-painted film poster look, 1970s crime drama in the mood of The Godfather. Night or dusk, warm lamp light against deep shadow. Colours: dark espresso brown, bordeaux red, antique gold. The main subject in the middle third of the picture, the edges darker. No text, no letters, no logos, no watermark, no real people's faces, no flags.";
+const HAVE181={};
+function url181(k){return V181.dir+k+V181.ext;}
+function keep181(){try{localStorage.setItem(V181.lsKey,JSON.stringify(Object.keys(HAVE181).filter(k=>HAVE181[k]===1)));}catch(e){}}
+function know181(list){[].concat(list||[]).forEach(k=>{k=String(k||"").replace(/\.webp$/i,"");if(k&&HAVE181[k]===undefined)HAVE181[k]=1;});}
+function pick181(chain){return (chain||[]).find(k=>k&&HAVE181[k]===1)||"";}
+function mk181(key,cls){const im=document.createElement("img");im.className="im181 "+(cls||"");im.alt="";im.draggable=false;im.dataset.k181=key;
+	im.onload=()=>{im.classList.add("ok");};im.onerror=()=>{HAVE181[key]=0;keep181();const P=im.closest(".ha181,.hp181");if(P){P.classList.remove("ha181","hp181");delete P.dataset.lb181;}im.remove();};im.src=url181(key);return im;}
+try{know181(JSON.parse(localStorage.getItem(V181.lsKey)||"[]"));}catch(e){}
+try{const sc=document.createElement("script");sc.src=V181.dir+"pictures.js";sc.onload=()=>{try{know181(window.PICS181);}catch(e){}};sc.onerror=()=>{};document.head.appendChild(sc);}catch(e){}
+/* ---- the list: what there is to paint ---- */
+const KN181={trap:["Trap house","a run-down house on a South Los Angeles block at night, barred windows with a dim light behind them, a lookout on the porch, a car idling at the kerb"],
+	safe:["Safe house","a plain, quiet house on a sleepy street, curtains drawn, one lamp on, a single car in the drive — nothing to see"],
+	front:["Front business","a small family shop front at night with a warm lit window, the street wet, a man counting cash in the back room seen through a half-open door"],
+	hq:["Headquarters","a grand dark-wood office, a long table with leather chairs, a crucifix and oil portraits on the wall, cigar smoke under a green lamp"],
+	wh:["Warehouse","a big warehouse interior at night, rows of crates and pallets, a truck backed up to the open dock, men unloading under hanging lamps"],
+	lab:["Laboratory","a hidden drug laboratory inside a farm building, steel tables, glassware and barrels, masked workers under harsh white light"],
+	farm:["Plantation","a hidden plantation in green hills at dawn, rows of plants under camouflage nets, a watchman with a rifle on a ridge"],
+	dock:["Port","a container port at night, cranes and stacked containers, a freighter at the quay, a foreman with a clipboard under a floodlight"],
+	strip:["Airstrip","a remote airstrip at dusk, a small propeller cargo plane, oil drums and a pickup truck, men carrying bales"],
+	drop:["Drop point at sea","open sea at night, a dark mother ship, fast speedboats taking bales on board under a low moon"]};
+const SZ181={S:"small and modest",M:"medium-sized, busy",L:"large and impressive"};
+const SPX181={apt:"a small apartment in a tired stucco block, a mattress, a table, a duffel bag — a place to lie low",row:"a narrow row house on a working street, blinds closed, a quiet place for the crew to sleep",dup:"a two-unit duplex with two front doors, one lit, one dark",
+	tapt:"a trap apartment: a cramped kitchen with scales, small bags and a money counter, a lookout at the window",trow:"a trap row house on a South LA street at night, people coming and going at the side door, a lookout on the steps",tdup:"a trap duplex: one door for buyers, one for the crew, bars on the windows, a pit bull behind the fence",tblk:"a whole apartment block held by the crew, lookouts on the roof and the stairwells, a courtyard lit by one lamp",
+	piz:"the Virelli family pizzeria: red-check tablecloths, a brick oven glowing, family photographs on the wall, the back office door ajar",cuts:"Nonna's Cuts, an old-fashioned barber shop: chrome chairs, a striped pole, men talking low in the mirror",saints:"Saints & Statues, a shop of religious statues and candles, plaster saints on shelves, crates in the back",
+	pace:"La Pace Eternal, a funeral home: polished coffins, lilies, a hearse at the side door at night",silk:"Silk Vice, a velvet-and-neon gentlemen's club entrance at night, a doorman, a line of cars (no nudity)",club:"Club Santo Nero, a packed nightclub: a balcony table over the dance floor, bottles, bodyguards",hotel:"an Éclypse hotel: a marble lobby with a chandelier, a bellboy, a man in a suite doorway",
+	atel:"Atelier di Giacomo e Figli, a master tailor's workshop: bolts of cloth, a suit on a mannequin, a hidden door behind the mirror",merid:"Meridiana Law Offices: dark wood, shelves of law books, a brass sundial, a lawyer closing a folder",church:"San Sepolcro Church: a candle-lit nave at night, a priest, men in dark coats in the back pews",monarch:"The Monarch Hotel: a grand old hotel front at night, a penthouse light, limousines under the awning",
+	linea:"Linea Bianca Cold Storage: a refrigerated warehouse, breath in the cold air, white crates on steel racks",truffo:"Truffo Nero Imports: a delicatessen importer's store room, wooden crates stamped (no letters), truffles and oil jars",suite:"SuiteSupply Co.: a hotel-supply warehouse, linen carts and sealed boxes, a van loading",oliva:"Oliva Blu Logistics: a logistics yard, blue trucks in a row, olive-oil drums on pallets",formag:"Formaggio Credente Co.: a cheese ageing cellar, great wheels on wooden shelves, a hidden hatch in the floor",notte:"Notte Bianca Distributors: a night distribution depot, vans leaving in the dark, a dispatcher's lit window",fedele:"Fedele Wines: a vast wine cellar of barrels under stone vaults, a tasting table, crates ready to ship",
+	anatra:"Anatra Lago Ponds: a duck farm by a pond at dusk, a low shed with a light on and a faint chemical haze",gallina:"Gallina Interna Poultry: a poultry barn, and behind a false wall a small lab with glassware",capra:"Capra Nera Farms: a goat farm in dry hills, black goats, a barn with blacked-out windows and a generator",porco:"Porco Vero Feed Yards: feed silos and pig yards at night, tanker trucks, a guarded mixing shed",terra:"Terra Gorda Cattle Range: a huge cattle ranch under a wide sky, a long modern shed far from the road, a private track",
+	farmS:"a small hidden plantation: a clearing in the hills, a few rows under camouflage nets, one tin hut",farmM:"a medium hidden plantation on terraced slopes, drying racks, workers, a mule track",farmL:"a large hidden plantation filling a valley, drying sheds, armed watchmen, trucks under the trees",
+	berthS:"a small rented berth in a working harbour at night, one coaster tied up, a crane, a customs hut with a light on",berthM:"a container berth: a big container ship under gantry cranes, stacks of containers, floodlights and rain",coveS:"a hidden cove under cliffs at night, speedboats on the sand, men carrying bales by torchlight",
+	stripS:"a dirt airstrip cut into scrubland, a small plane landing in dust at dusk, a pickup with its lights on",stripM:"a paved private airstrip with a hangar, a twin-engine cargo plane, fuel truck and guards",dropS:"a drop point at sea: bales floating with marker lights, a mother ship moving off, speedboats closing in"};
+const POPK181={holding:["A holding's papers","a lawyer's desk with company papers, a brass seal and a fountain pen under a green lamp"],buy:["Buying a property","an estate agent handing over a ring of keys on a dark street, a For Sale board without letters"],
+	fleet:["The vehicles","a garage at night: vans, a truck and two dark saloons in a row, a mechanic wiping his hands"],guards:["The guards","armed guards at an iron gate at night, one with a dog, a guard hut with a lamp"],cityguards:["Guards of a city","a line of men in dark coats on a rooftop over a lit city"],
+	city:["A city","a wide night skyline seen from a hill, a river of car lights, the first neon coming on"],spouse:["A marriage","a wedding photograph in a silver frame on a mantelpiece, two rings and a rosary beside it"],promote:["A promotion","a hand laid on a young man's shoulder at a long table, the others watching"],
+	appoint:["An appointment","an empty high-backed chair at the head of a table, a glass of wine poured for whoever takes it"],spec:["A specialist","a specialist's workshop: tools laid out in order, a safe door open, blueprints on the wall"],famcard:["The family","a wall of family photographs in old frames, a candle under them"],
+	ledger:["The books","an open ledger, stacks of banknotes in rubber bands, an adding machine and an ashtray"],deal:["A deal","two men shaking hands over an open briefcase in the back of a restaurant"],board:["The detective's board","a police cork board with photographs joined by red string, a detective's shadow across it"],
+	raid:["A police raid","police breaking down a door at dawn, torches, blue lights on wet asphalt"],intg:["An interrogation","a bare interrogation room, a steel table, one lamp, a man waiting"],fall:["A fall guy","a man in handcuffs taking the blame on courthouse steps, cameras flashing"],
+	contract:["A contract","a photograph face down and a thick envelope on a kitchen table, a hand reaching for it"],conq:["Taking a city","a city map on a table with pins and a knife stuck in one district, men leaning over it"],corner:["A corner crew","a street corner at night under one lamp, three young men, a car slowing down"],
+	hit:["A hit","an alley at night, a muzzle flash reflected in a puddle, a figure running"],op:["An operation","a plan spread on a table: a floor plan, wristwatches, masks and gloves"],body:["Getting rid of it","a car with its boot open at the edge of the desert at night, a shovel"],office:["An official's office","a public official's office, a flag stand without flag detail, a fat envelope sliding across the desk"],
+	blood:["The blood oath","cupped hands holding a burning saint's card, a pricked finger, candles and a dagger on the table"],council:["The Council","the Council's long table by candlelight in a crypt, high-backed chairs, faces in shadow"],creq:["Before the Council","one man standing before the seated Council, hat in hand"]};
+const MOODX181={rain:"heavy rain on a night street, reflections of neon, a man under an umbrella",cops:"a street lit by blue police lights, an unmarked car, two detectives",church:"a church interior full of candles, an old woman praying",sea:"a harbour at night, waves against the quay, a ship's lamp",smoke:"a back room thick with cigar smoke, cards and glasses on the table",night:"a quiet city street at night, lit windows, a parked car",fire:"a building burning at night, figures watching from across the street"};
+const KINDX181={main:["Main story","the Don at a window over the night city, his back to us"],fam:["Family story","a Sunday family table, the grandmother at its head, children's chairs empty"],quest:["A quest","a messenger waiting in a doorway with a folded note"],trouble:["Trouble","a threatening letter pinned to a door with a knife"],tempt:["A temptation","a hand hovering over a stack of money and a glass of whisky"],don:["The Don decides","a ringed hand on the arm of a leather chair, a signet ring catching the light"]};
+const RKX181={Runner:"a boy running a paper bag down an alley at dusk",Soldier:"a young man being handed a pistol wrapped in cloth by an older one",Hustler:"a young man standing over his own corner, his crew behind him, counting his first big roll",Lieutenant:"a man given the keys of a trap house, the crew lined up on the steps",
+	"Set Commander":"a man at a table over a city map, lieutenants standing around him","City Crown":"a gold crown-shaped ring put on a finger, the city skyline behind",Associate:"a first handshake with the family in a restaurant back room",
+	"Made man":"the blood oath: a burning saint's card in his cupped hands, the family around him in candlelight","Capo":"a man taking his own chair at the long table, the others raising their glasses","High Command":"three men at the head of the Council table beside the Don's chair",
+	Staff:"a new worker tying an apron in a shop at opening time",Manager:"a manager handed the keys and the cash-book of a branch","Head of Board":"a board room, a man taking the chair at the head of a polished table","Co-founder":"two signatures on a trust deed, a wax seal pressed into it"};
+const MOM181=[["m_crewmonth","Crew of the month","the best hustler of the month: his crew lifting him on their shoulders in front of the trap house, a gold chain put round his neck"],["m_firstcorner","The first corner","the very first corner crew: three young men under a street lamp at 54th and Normandie"],
+	["m_district","A district is ours","a whole neighbourhood at night with our lookouts on every corner, seen from a rooftop"],["m_city","A new city opens","arriving in a new city at night: a car on a bridge, the skyline ahead"],["m_state","A new state","a highway sign shape without letters at a state line, a convoy of dark cars crossing at dawn"],
+	["m_country","A new country","a small plane landing on a foreign strip, a local boss waiting with his men"],["m_dinner","The family dinner","the Sunday family dinner: a long table, pasta, wine, the whole family talking at once"],["m_feast","The feast","a street feast with strings of lights, a saint's statue carried through the crowd"],
+	["m_mass","Sunday Mass","the church seen from above, the family in the front benches, candles"],["m_briefing","The monthly briefing","the Consigliere laying the month's papers on the Don's desk"],["m_paper","The front page","a newspaper thrown on a doorstep at dawn (no readable text)"],["m_newgame","Where it begins","a young man in an apron locking up the family pizzeria at night, looking down the street"],
+	["m_heist_win","A heist goes right","a crew laughing in a van, bags of money open"],["m_heist_lost","A heist goes wrong","a getaway car with a door open, alarm lights, a mask on the ground"],["m_raid_win","A raid on a rival","our men walking out of a rival's house with crates, the door hanging off"],["m_raid_lost","A raid beaten back","our crew retreating down a street under fire"],
+	["m_arrest","An arrest","one of ours in handcuffs pushed into a police car, the block watching"],["m_release","Out of prison","a prison gate at dawn, a man with a paper bag, a car waiting"],["m_trial_won","Not guilty","a courtroom, the accused embracing his lawyer"],["m_trial_lost","Guilty","a courtroom, a man led away, a woman in black weeping"],
+	["m_bust","A lab is raided","police in masks carrying glassware out of a barn"],["m_seized","A shipment lost","customs officers cutting open a container, bales on the quay"],["m_landed","A shipment lands","bales stacked high in a warehouse, the boss nodding"],["m_war","War","a rival's car burning in the street at night"],["m_peace","A sit-down","two bosses at a restaurant table, bodyguards at the walls, a truce"],
+	["m_funeral","A funeral","black umbrellas round a grave in the rain"],["m_wedding","A wedding","a wedding on church steps, rice in the air"],["m_birth","A child is born","a newborn in a christening gown held by the grandmother"],["m_bribe","Bought","an envelope passed under a table to a man in uniform"],["m_gameover","The end","an empty chair at the head of the table, a hat left on it"]];
+function first181(s){try{let t=s.text;if(typeof t==="function")t=t({});t=[].concat(t||[])[0];t=typeof t==="function"?"":String(t||"");return t.replace(/\s+/g," ").slice(0,220);}catch(e){return "";}}
+function cat181(){const G1=[],G2=[],seen=new Set();
+	Object.keys(KN181).forEach(k=>{G1.push({k:"k_"+k,n:KN181[k][0],d:KN181[k][1]});});
+	SPECS.forEach(S=>{if(!S.s||!KN181[S.k])return;const key="k_"+S.k+"_"+S.s.toLowerCase();if(seen.has(key))return;seen.add(key);G1.push({k:key,n:KN181[S.k][0]+" · "+({S:"small",M:"medium",L:"large"})[S.s],d:KN181[S.k][1]+" — "+SZ181[S.s]});});
+	SPECS.forEach(S=>{if(!KN181[S.k])return;G2.push({k:"b_"+S.id.toLowerCase(),n:S.n+(S.grp==="b17"&&(S.k==="trap"||S.k==="safe")?" ("+KN181[S.k][0].toLowerCase()+")":""),d:SPX181[S.id]||KN181[S.k][1]});});
+	const H=(typeof H35!=="undefined"?H35:[]).map(h=>({k:"h_"+h.id,n:h.n,d:"the head office of "+h.n+" ("+h.what+"): a brass plate without letters by a heavy door, a lit office window above"}));
+	const St=[],Ch=[];Object.keys(STORY).forEach(i=>{const s=STORY[i];if(!s||!s.id)return;let t=s.title;try{if(typeof t==="function")t=/^c113_/.test(s.id)?t({}):"";}catch(e){t="";}t=String(t||"").replace(/\s+—\s*$/,"").trim();
+		const m=/^c113_(\d+)$/.exec(s.id);if(m){const L=LADDER[+m[1]]||{};Ch.push({k:"story_"+s.id,n:"Chapter "+(+m[1]+1)+" · "+(L.n||""),d:(L.arc?L.arc+". ":"")+(L.ob||"")});}
+		else St.push({k:"story_"+s.id,n:t||s.id,d:first181(s)||"a scene from this story"});});
+	const Md=Object.keys(MOODX181).map(k=>({k:"mood_"+k,n:"Any story · "+k,d:MOODX181[k]})).concat(Object.keys(KINDX181).map(k=>({k:"kind_"+k,n:KINDX181[k][0],d:KINDX181[k][1]})));
+	const Pp=Object.keys(POPK181).map(k=>({k:"pop_"+k,n:POPK181[k][0],d:POPK181[k][1]}));
+	const Rk=[];Object.keys(LAD50).forEach(a=>{LAD50[a].r.forEach((r,i)=>{Rk.push({k:"rank_"+a+"_"+i,n:LAD50[a].n+" · "+r[1],d:RKX181[r[1]]||("the moment someone becomes "+r[1]+": "+r[2]),soon:1});});});
+	const Mo=MOM181.map(m=>({k:m[0],n:m[1],d:m[2],soon:1}));
+	return [{g:"kinds",t:"1 · A picture for each kind of building (make these first — every building shows one at once)",rows:G1},{g:"build",t:"2 · Each building its own picture",rows:G2},{g:"hold",t:"3 · The holdings",rows:H},
+		{g:"chap",t:"4 · The Path — one for each chapter",rows:Ch},{g:"story",t:"5 · The stories",rows:St},{g:"mood",t:"6 · Any story with no picture of its own (by mood, then by kind)",rows:Md},{g:"pop",t:"7 · The other files and popups (shown behind them)",rows:Pp},
+		{g:"rank",t:"8 · Ranks — the moment someone rises (cards come with the next version)",rows:Rk},{g:"mom",t:"9 · Moments (cards come with the next version)",rows:Mo}];}
+function rows181(){return cat181().reduce((a,g)=>a.concat(g.rows),[]);}
+function name181(key){const r=rows181().find(x=>x.k===key);return r?r.n:key;}
+function text181(){const C=cat181();let n=0;C.forEach(g=>n+=g.rows.length);
+	return "GOLDEN GLOBE — THE PICTURES ("+n+")\n\nHow: make each picture "+V181.w+"×"+V181.h+" (16:9), save it as WebP under the file name given, and put it in the folder images/banners/ next to GOLDEN_GLOBE.html.\nThen: Menu › Pictures › LOOK AGAIN. A missing picture changes nothing — the game shows what it draws itself.\n\nTHE STYLE (paste this before every picture):\n"+STYLE181+"\n\n"+
+		C.map(g=>"== "+g.t+" ==\n"+g.rows.map(r=>r.k+V181.ext+"  —  "+r.n+": "+r.d).join("\n")).join("\n\n")+"\n";}
+/* ---- showing them ---- */
+function bChain181(o){if(!o)return [];const S=SPECS.find(x=>x.id===o.spec)||{};return ["b_"+String(o.spec).toLowerCase(),S.s?"k_"+o.k+"_"+S.s.toLowerCase():"","k_"+o.k].filter(Boolean);}
+function back181(P,key){if(!P||!key||P.querySelector(":scope > .bg181"))return;const im=mk181(key,"bg181"),ks=P.children;if(ks.length>1)P.insertBefore(im,ks[ks.length-1]);else P.appendChild(im);P.classList.add("bk181");}
+function dress181(P){try{if(!P||P.dataset.d181)return;const k=P.dataset.f114;if(!k)return;P.dataset.d181="1";let ch=[],box=0;
+		if(k==="bf"||k==="piz"||k==="lab"){const id=(P.dataset.who32||"").replace(/^b39b:/,"")||String((P._a114||ARG114[k]||[])[0]||"");ch=bChain181(own38(id));box=1;}
+		else if(k==="holding"){const id=String((P._a114||ARG114[k]||[])[0]||"");ch=[(typeof H35!=="undefined"&&H35.some(h=>h.id===id))?"h_"+id:"","pop_holding"];box=1;}
+		else ch=["pop_"+k];
+		const key=pick181(ch);if(!key)return;const pi=P.querySelector(".pi114");
+		if(box&&pi&&!pi.classList.contains("pn114")){const im=mk181(key,"pc181"),sv=pi.querySelector(":scope > svg");if(sv)sv.after(im);else pi.prepend(im);pi.classList.add("hp181");pi.dataset.lb181=key;pi.dataset.tip="Click: the picture, large";}
+		back181(P,key);}catch(e){console.warn("v181",e);}}
+{const _a=apply114;apply114=function(P){const r=_a.apply(this,arguments);if(P&&P.dataset&&P.dataset.f114)dress181(P);return r;};}
+function story181(o){const P=$("#modal > .pop.k112"),A=P&&P.querySelector(":scope > .art");if(!A||!o||A.querySelector(".ar181"))return;const tm=mood112(o.title||""),mood=tm!=="night"?tm:mood112([].concat(o.text||[]).join(" "));
+	const key=pick181(["story_"+o.id,"mood_"+mood,"kind_"+(P.dataset.k112||"main")]);if(!key)return;const im=mk181(key,"ar181"),sv=A.querySelector(":scope > svg");
+	if(sv){const z=getComputedStyle(sv).zIndex;if(z!=="auto")im.style.zIndex=z;sv.after(im);}else A.prepend(im);A.classList.add("ha181");A.dataset.lb181=key;A.dataset.tip="Click: the picture, large";back181(P,key);
+	/* the band grows into the room the poster leaves on this screen, never past it (a poster already zoomed down keeps its band) */
+	try{if(!P.style.zoom){const room=Math.floor(innerHeight*V112.fill-P.scrollHeight),h=A.offsetHeight,add=Math.max(0,Math.min(V181.art-h,room));if(add>8)A.style.height=(h+add)+"px";}}catch(e){}}
+{const _b=build112;build112=function(o){const r=_b.apply(this,arguments);try{story181(o);}catch(e){console.warn("v181",e);}return r;};}
+function look181(key){if(!key||HAVE181[key]!==1)return;pop62("lb181",{ic:"🖼️",kick:"THE PICTURE",title:esc(name181(key)),w:1760,cls:"lb181",body:`<img class="big181" alt="" draggable="false" src="${url181(key)}">`});}
+document.addEventListener("click",e=>{const t=e.target&&e.target.closest?e.target.closest("[data-lb181]"):null;if(!t||e.target.closest("button,a,select,input,[data-p24],.rg114,.kt112,[data-tl181]"))return;look181(t.dataset.lb181);});
+/* ---- the picture book (Menu › Pictures) ---- */
+const HELP181="Painted pictures make a building's file, a story and a popup come alive. Each picture is a file in the folder images/banners/ beside the game: "+V181.w+"×"+V181.h+", WebP, under the name the list gives. The game looks for a building's own picture first, then the picture of its kind and size, then of its kind — so ten pictures already dress every building. A picture that is not there changes nothing: the game draws the scene itself. ⬇ THE LIST gives every file name with what to paint and the style to keep them alike; 🔍 LOOK AGAIN finds pictures you have just put in the folder.";
+TUTOR["main|Pictures"]=HELP181;
+function book181(again){const C=cat181();let n=0,y=0;C.forEach(g=>g.rows.forEach(r=>{n++;if(HAVE181[r.k]===1)y++;}));
+	const body=`<div class="bh181"><span class="bn181"><b>${num(y,0)}</b> of ${num(n,0)} pictures are in the folder</span> ${ii(HELP181)}<span class="bs181">${btn62("🔍 LOOK AGAIN","","scan181")} ${btn62("⬇ THE LIST","g","list181")}</span></div>
+		<div class="bw181">${C.map(g=>{const h=g.rows.filter(r=>HAVE181[r.k]===1).length;return `<h4>${esc(g.t)} <em>${h} / ${g.rows.length}</em></h4><div class="bg-181">${g.rows.map(r=>{const ok=HAVE181[r.k]===1;
+			return `<div class="tl181 ${ok?"y":"n"}${r.soon?" sn":""}" ${ok?`data-lb181="${esc(r.k)}"`:""} data-tip="${esc(r.d)}">${ok?`<img alt="" loading="lazy" draggable="false" src="${url181(r.k)}">`:`<span class="no181">🖼️</span>`}<b>${esc(r.n)}</b><small>${esc(r.k+V181.ext)}</small></div>`;}).join("")}</div>`;}).join("")}</div>`;
+	pop62("book181",{ic:"🖼️",kick:"MENU · PICTURES",title:"The picture book",w:1760,cls:"bk-181",body},again);
+	const s=$("#scan181"),l=$("#list181");if(s)s.onclick=()=>scan181();if(l)l.onclick=()=>{dl119("golden_globe_pictures.txt",text181());};}
+function scan181(){const keys=rows181().map(r=>r.k).filter(k=>HAVE181[k]!==1);let left=keys.length,found=0;const b=$("#scan181");if(b){b.disabled=true;b.textContent="🔍 LOOKING…";}
+	const done=()=>{if(--left>0)return;keep181();if($("#modal.on .bk-181"))book181(true);toast(found?found+" new picture"+(found===1?"":"s")+" found":"No new pictures in images/banners/");};
+	if(!keys.length){left=1;done();return;}
+	keys.forEach(k=>{const im=new Image();im.onload=()=>{HAVE181[k]=1;found++;done();};im.onerror=()=>{HAVE181[k]=0;done();};im.src=url181(k);});}
+{const _pb=PAGE_BIND.menu;PAGE_BIND.menu=function(){const r=_pb?_pb.apply(this,arguments):undefined;try{const v=$("#v-menu");if(v&&!v.querySelector("#mPic181")){const cs=v.querySelectorAll(".card"),last=cs[cs.length-1];
+		if(last){last.insertAdjacentHTML("beforebegin",`<div class="card"><h3>Pictures ${ii(HELP181)}</h3><p class="small">Painted pictures for buildings, stories and popups, from the folder images/banners/.</p><p><button class="btn" id="mPic181">🖼️ Picture book</button></p></div>`);}}
+		const b=$("#mPic181");if(b)b.onclick=()=>book181();}catch(e){console.warn("v181",e);}return r;};}
+/* ===================== end v181 ===================== */
 
 
 
@@ -47167,6 +47289,32 @@ p.ey139.pt141{margin:6px 0 10px}
 .pp180 .pr180>em{font-style:normal;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
 .pp180 .bd62{max-height:70vh;overflow:auto}
 /* end v180 css */
+/* v181: banner pictures */
+.im181{opacity:0;transition:opacity .5s ease;pointer-events:none;user-select:none}
+.im181.ok{opacity:1}
+.pop.bk181{isolation:isolate}
+.bg181{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;z-index:-1;border-radius:inherit;filter:saturate(.9)}
+.bg181.ok{opacity:.22}.pop.k112 > .bg181.ok{opacity:.14}
+.pi114.hp181{cursor:zoom-in}
+.pc181{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.pi114.hp181 .rg114{background:linear-gradient(transparent,#0b0706e6 55%)}
+.art.ha181{cursor:zoom-in}
+.ar181{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.art.ha181 h3,.art.ha181 > span{text-shadow:0 2px 6px #000,0 0 18px #000}
+.pop.lb181 .bd62{padding:10px;text-align:center}
+.big181{display:block;max-width:100%;max-height:calc(100vh - 190px);margin:0 auto;border:3px solid #c9a24a;border-radius:8px;box-shadow:0 12px 40px #000}
+.bh181{display:flex;align-items:center;gap:12px;margin:0 0 10px}.bh181 .bn181{font-size:18px}.bh181 .bn181 b{color:#e0b84f;font-size:24px}.bh181 .bs181{margin-left:auto;display:flex;gap:10px}
+.bw181{max-height:calc(100vh - 300px);overflow:auto;padding-right:6px}
+.bw181 h4{margin:16px 0 8px;font-size:16px;letter-spacing:.06em;color:#e7d3a1;border-bottom:1px solid #6a4a20;padding-bottom:4px}.bw181 h4 em{float:right;font-style:normal;color:#c9a24a}
+.bg-181{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:10px}
+.tl181{border:1px solid #6a4a20;border-radius:8px;background:#1a110c;padding:6px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.tl181 img,.tl181 .no181{display:grid;place-items:center;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:5px;background:#0f0a08;font-size:26px}
+.tl181.n .no181{opacity:.45;border:1px dashed #6a4a20;box-sizing:border-box}
+.tl181.y{border-color:#c9a24a;cursor:zoom-in}
+.tl181 b{font-size:14px;color:#f0e2bd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tl181 small{font-size:12px;color:#c9a96a;font-family:ui-monospace,Consolas,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl181.sn b::after{content:" · soon";color:#a48a5a;font-weight:400}
+@media (prefers-reduced-motion:reduce){.im181{transition:none}}
+/* end v181 css */
 
 
 

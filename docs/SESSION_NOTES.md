@@ -3048,3 +3048,21 @@ Every area of the map in view — continent, country, state / province, city (a 
 
 `clicks98.js` has three new checks (16 in all): the front page slides in under a pressed mouse, leaves under one, the whisper slides in — all three fail on the file before the fix (shown). `DEBUG98=1` prints the state of a click that does not land. **Checked:** 20 runs side by side (ten at a time, both heights) after the last change: 20 passed.
 
+## Session 110 — v181: banner pictures (the owner: "pop ups … with pictures in them to make it immersive … big enough … for all building types … promoted to made men, capo, corner crews, best hustler of the month … dont think small")
+
+**Built.** Painted pictures beside the file, in `images/banners/<key>.webp` — never embedded, never saved. One format for all (1920×1080, the subject in the middle, no text).
+- **A building's file** (all 39 buildings: estates, Bone 17's houses, La Cattedrale's buildings, the holdings' branches, ports and strips): the picture fills the picture box (`.pc181` in `.pi114`) and lies dimmed behind the whole file (`.bg181`). The chain: its own (`b_<spec>`) → kind and size (`k_<kind>_<s|m|l>`) → kind (`k_<kind>`). A holding: `h_<id>`.
+- **A story poster:** the picture in the art band (`.ar181`; the band grows into the room the screen leaves, up to 380 px, never past it) and behind the poster: `story_<id>` → `mood_<mood>` → `kind_<kind>`.
+- **Any other popup file** (`SPEC114` kinds): behind it (`pop_<kind>`).
+- **A click on a picture** opens it large (`look181`, a `pop62` on the stack — ◀ BACK returns).
+- **Menu › Pictures:** the picture book (`book181`: a tile a picture, found or not, the count), ⬇ THE LIST (`text181`: every file name, what to paint, the style) and 🔍 LOOK AGAIN (`scan181`).
+- **The list** (`cat181`): 206 pictures in nine groups (kinds 30 · build 39 · hold 5 · chap 20 · story 28 · mood 13 · pop 27 · rank 14 · mom 30); built from the game's own data (`SPECS`, `H35`, `LADDER`, `STORY`, `LAD50`), so a new building or chapter gets its row by itself. `docs/PICTURES.md` is the same list for the owner.
+- **Which pictures are there:** `images/banners/pictures.js` (`window.PICS181`, written by `tools/pictures.py`) and, for pictures found by LOOK AGAIN, their names in localStorage `gg181`. The game asks only for a picture it knows is there: with no pictures nothing is requested and nothing fails. A named picture that is gone: the drawn art stays and the name is forgotten.
+- No timers, no state in the save (`G.v181` does not exist), nothing in place.
+
+**My calls [PROPOSED].** One 16:9 format for everything (the picture box shows its middle); the backdrop's strength (.22 behind a file, .14 behind a story); the band's 380 px; lower-case file names; the descriptions of what to paint (mine, from the names and the stories' first lines).
+
+**Not built — said plainly.** The **moments** the owner asked for (promoted to made man, capo, a corner crew, best hustler of the month, a district held, a city opened) have their pictures in the list (groups 8 and 9, 44 files, marked "soon") but **no card shows them yet**: that is v182. **No pictures exist yet** — the folder is empty; every check and screenshot used a city poster as a stand-in. A story's band stays near 260 px on a long story (the poster already fills the screen); the large view is the click.
+
+**Checked.** `v181.js` 20/20 (see the report for the wider run).
+

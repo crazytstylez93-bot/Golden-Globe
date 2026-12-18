@@ -2,6 +2,14 @@
 
 Everything that stood in `HANDOVER.md` before 2026-12-10 (Session 71) and is history: the state of every earlier session, the roads ahead (all built), the owner's lists (built). Moved here verbatim; nothing was deleted. Search it, never read it whole. The full notes of each version are in `docs/SESSION_NOTES.md`.
 
+## Earlier state (Session 108 — v179; moved here in Session 110)
+
+**The game (Session 108, v179; in `main`):** **buildings show their state.** On a city map a pin is lit when it works (a lab smokes, a warehouse shows its truck), dark when nobody works there or its corners are dry, ringed while built, taped when shut after a hit; a mark to click stands on it only at a moment (🎀 opened, 📦 a batch, 🚧 shut). The switch is the first row of 🏭 Operations. Session notes "Session 108".
+
+## Earlier state (Session 107 — v178; moved here in Session 110)
+
+**The game (Session 107, v178; in `main`):** **need bubbles.** A bubble on the map over every building, corner or district that needs you (the needs of v117: empty seats, no corner, no product, a full store, heat, a threat, a notice); a click opens the fix, more needs open a short list; zoomed out they gather on the place with their number. The switch is the first row of ⚠️ Problems. Session notes "Session 107".
+
 ## Earlier state (Session 90 — v158 to v160; moved here in Session 94)
 
 **The game (Session 90, v158 to v160; in `main`):** **The Council charges only our own** (v158): one button, ⚖️ BRING A CHARGE AGAINST…, two tabs (La Cattedrale, Bone 17), every rank from the highest down. **Missions opens on 🧭 Start here** (v159): fifteen Path steps from where you stand, chained (a step met ahead counts the moment the one before it is done); the Codex shows the same. **The money check** (v160): buildings, rent, project stakes and Plug drops pay what they promise (measured); the street line's figure now counts the crew's supply, a full trap house, its level and the price index; a rented house's file names its rent; `pops160.js` clicked every kind of button in 141 popups — two dead buttons fixed (a trap house's needs chips, the calendar's ＋ more). Dead code from v158 / v159 removed; v76's chairs back at the Council. Details: `docs/SESSION_NOTES.md` › "Session 90, third part".
