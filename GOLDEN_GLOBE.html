@@ -42791,6 +42791,34 @@ const MOM181=[["m_crewmonth","Crew of the month","the best hustler of the month:
 	["m_arrest","An arrest","one of ours in handcuffs pushed into a police car, the block watching"],["m_release","Out of prison","a prison gate at dawn, a man with a paper bag, a car waiting"],["m_trial_won","Not guilty","a courtroom, the accused embracing his lawyer"],["m_trial_lost","Guilty","a courtroom, a man led away, a woman in black weeping"],
 	["m_bust","A lab is raided","police in masks carrying glassware out of a barn"],["m_seized","A shipment lost","customs officers cutting open a container, bales on the quay"],["m_landed","A shipment lands","bales stacked high in a warehouse, the boss nodding"],["m_war","War","a rival's car burning in the street at night"],["m_peace","A sit-down","two bosses at a restaurant table, bodyguards at the walls, a truce"],
 	["m_funeral","A funeral","black umbrellas round a grave in the rain"],["m_wedding","A wedding","a wedding on church steps, rice in the air"],["m_birth","A child is born","a newborn in a christening gown held by the grandmother"],["m_bribe","Bought","an envelope passed under a table to a man in uniform"],["m_gameover","The end","an empty chair at the head of the table, a hat left on it"]];
+const STX181={clip:["The Clip","a group of young people on a South Los Angeles street corner all looking at one glowing phone, one of them laughing, a spray-painted wall behind them"],
+	window:["Glass on the Floor","the family pizzeria at two in the morning, its front window smashed, a brick among the broken glass on the checked floor, an old man in a vest holding a broom"],
+	adri:["Adri's Warehouse","a warehouse of orange crates and diesel drums, a heavy man sitting on a crate with a ledger on his knee who does not stand up, a young man led in by a driver"],
+	price:["The Broker's Price","a diner table, a coffee cup lifted to show a number scribbled on the napkin under it (not readable), two men leaning in"],
+	wax:["Wax and Bibles","a mechanic's garage, a car bumper with a hollow inside, an open box of church candles and bibles on the workbench, a mechanic holding one candle up to the lamp"],
+	proxy:["War by Proxy","two groups of young men facing each other across a South Los Angeles street at dusk, a funeral wreath on a fence between them"],
+	nonna:["Nonna Notices","a small kitchen, a grandmother holding on to a plate of gnocchi she has just set down, looking hard at a young man in new shoes"],
+	angelo:["Angelo Wants In","a delivery van behind a pizzeria at night, a young man leaning on it with his arms folded, another facing him under the back-door lamp"],
+	paolo:["Paolo's Offer","a pizzeria after closing, chairs on the tables, an uncle sliding the cash-book across the counter beside the open register"],
+	renta:["The Renta Collector","a man in a pressed shirt standing calmly on the porch of a run-down house, two silent men behind him at the kerb, the crew watching from inside"],
+	payback:["Payback","two cars rolling slowly past a house at night with their windows down, a photograph pinned to the front door"],
+	tip:["Street Talk","a laundromat at night, a woman folding a sheet without looking up, through the window a van parked behind a tyre shop"],
+	machete:["Out of Chino","a prison gate in hard morning light, a broad man walking out with a paper bag, an old car waiting far down the road"],
+	destiny:["Destiny's Invitation","a velvet rope outside a Hollywood club at night, a young woman holding it open, rich guests behind her, two unsmiling men in suits who do not dance"],
+	detective:["A Detective Sniffing","a detective in a raincoat eating a slice at the pizzeria counter, a waitress pouring coffee, a business card left under his plate"],
+	feds:["The Federal File","a woman in a street phone booth at night speaking low into the receiver, a courthouse with lit windows behind her, a thick folder under her arm"],
+	crypt:["The Crypt","a crypt under a chapel: twelve high-backed chairs and one empty throne of black wood, a young man lighting the candles himself"],
+	state1:["Across the State Line","a single truck crossing a desert state line at night, its headlights on an empty highway, a signpost without letters"],
+	abroad:["A Voice from Abroad","a man alone in a dark office holding a telephone receiver, a world map on the wall behind him, a cigar burning in the ashtray"],
+	war:["They Came to the Pizzeria","the pizzeria at closing time, a man pulling the steel shutter down as a car stops outside, sparks on the metal"],
+	tierup:["A New Name","a young man in a new suit stepping out of a car in front of a restaurant, the men at the door taking their hats off to him"],
+	citystep:["A new step in a city","a rooftop at night over a strange city, three men looking down at the lit streets, one pointing"],
+	cousin:["Frankie Asks","a thin young man waiting behind the pizzeria with his cap in his hands as if at a funeral"],
+	loyal:["A word in private","a trusted man asking for more, face to face with his boss in the back room, one lamp between them, the door closed"],
+	nonna22:["Nonna Knows","Sunday dinner, the grandmother putting down the ladle before the sauce reaches the plates, the whole table gone silent"],
+	mlupa23:["The Last Sunday of Mamma Lupa","a long line of women in black outside a church, a closed butcher shop with a wreath on its door"],
+	tgt23:["They Came for one of ours","a young man with stitches on his brow sitting on the front steps at night, a fresh mark sprayed on the wall across the street (no letters)"],
+	aff44:["Whispers at the Table","a Sunday family table, one chair pushed back, two people at the far ends who will not look at each other, the sauce untouched"]};
 function first181(s){try{let t=s.text;if(typeof t==="function")t=t({});t=[].concat(t||[])[0];t=typeof t==="function"?"":String(t||"");return t.replace(/\s+/g," ").slice(0,220);}catch(e){return "";}}
 function cat181(){const G1=[],G2=[],seen=new Set();
 	Object.keys(KN181).forEach(k=>{G1.push({k:"k_"+k,n:KN181[k][0],d:KN181[k][1]});});
@@ -42799,7 +42827,7 @@ function cat181(){const G1=[],G2=[],seen=new Set();
 	const H=(typeof H35!=="undefined"?H35:[]).map(h=>({k:"h_"+h.id,n:h.n,d:"the head office of "+h.n+" ("+h.what+"): a brass plate without letters by a heavy door, a lit office window above"}));
 	const St=[],Ch=[];Object.keys(STORY).forEach(i=>{const s=STORY[i];if(!s||!s.id)return;let t=s.title;try{if(typeof t==="function")t=/^c113_/.test(s.id)?t({}):"";}catch(e){t="";}t=String(t||"").replace(/\s+—\s*$/,"").trim();
 		const m=/^c113_(\d+)$/.exec(s.id);if(m){const L=LADDER[+m[1]]||{};Ch.push({k:"story_"+s.id,n:"Chapter "+(+m[1]+1)+" · "+(L.n||""),d:(L.arc?L.arc+". ":"")+(L.ob||"")});}
-		else St.push({k:"story_"+s.id,n:t||s.id,d:first181(s)||"a scene from this story"});});
+		else{const X=STX181[s.id];St.push({k:"story_"+s.id,n:X?X[0]:(t||s.id),d:X?X[1]:(first181(s)||"a scene from this story")});}});
 	const Md=Object.keys(MOODX181).map(k=>({k:"mood_"+k,n:"Any story · "+k,d:MOODX181[k]})).concat(Object.keys(KINDX181).map(k=>({k:"kind_"+k,n:KINDX181[k][0],d:KINDX181[k][1]})));
 	const Pp=Object.keys(POPK181).map(k=>({k:"pop_"+k,n:POPK181[k][0],d:POPK181[k][1]}));
 	const Rk=[];Object.keys(LAD50).forEach(a=>{LAD50[a].r.forEach((r,i)=>{Rk.push({k:"rank_"+a+"_"+i,n:LAD50[a].n+" · "+r[1],d:RKX181[r[1]]||("the moment someone becomes "+r[1]+": "+r[2]),soon:1});});});

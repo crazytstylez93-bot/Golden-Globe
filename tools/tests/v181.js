@@ -44,7 +44,7 @@ T(r.bg&&r.op>.05&&r.op<.4&&r.cover[0]&&r.cover[1]&&r.top&&r.ring&&!/bg181/.test(
 /* 5 */
 const xy=await p.evaluate(()=>{const R=document.querySelector('#modal .pi114').getBoundingClientRect();return [R.left+R.width/2,R.top+60];});await p.mouse.click(xy[0],xy[1]);await p.waitForTimeout(700);
 r=await p.evaluate(()=>{const P=document.querySelector('#modal.on .pop.lb181'),im=P&&P.querySelector('.big181'),R=im&&im.getBoundingClientRect();return {open:!!P,w:R?Math.round(R.width):0,h:R?Math.round(R.height):0,fit:R?R.bottom<=innerHeight:false,nat:im?im.naturalWidth:0};});
-T(r.open&&r.nat>0&&r.w>=900&&r.fit,"a click on the picture opens it large "+JSON.stringify(r));
+T(r.open&&r.nat>0&&(r.w>=900||r.h>=700)/* the stand-in is a tall poster: the view is as large as the screen lets it be */&&r.fit,"a click on the picture opens it large "+JSON.stringify(r));
 await p.evaluate(()=>back110());await p.waitForTimeout(600);r=await p.evaluate(()=>{const P=document.querySelector('#modal.on .pop');return {bf:!!P&&P.classList.contains('bf39b'),pic:!!P&&!!P.querySelector('.pc181')};});T(r.bf&&r.pic,"◀ back returns to the file, the picture still there "+JSON.stringify(r));
 /* 4 */
 r=await p.evaluate(()=>{HAVE181.b_trow=1;openLocation(G.own[0].id);const a=document.querySelector('#modal .pi114').dataset.lb181;delete HAVE181.b_trow;

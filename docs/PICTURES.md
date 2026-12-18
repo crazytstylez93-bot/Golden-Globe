@@ -139,34 +139,34 @@ The game shows a painted picture where one is in the folder `images/banners/`, a
 
 | File | What it is | What to paint |
 |---|---|---|
-| `story_clip.webp` | The Clip | By Monday the video from the kickback is on every phone between Slauson and Manchester. Twelve seconds: you laughing, a bottle in the air, and behind you, a Florencia 13 tag somebody spray-painted over that morning. |
-| `story_window.webp` | Glass on the Floor | A brick comes through the front window of the pizzeria at two in the morning. Nobody hurt. A message is scratched into the paint of the door, and it is not addressed to Uncle Paolo. |
-| `story_adri.webp` | Adri's Warehouse | Vic drives you to a warehouse off Alameda that smells of diesel and oranges. Adri Romano sits on a crate with a ledger on his knee and does not stand up. |
-| `story_price.webp` | The Broker's Price | Vic sets a coffee cup in front of you with a number written on the napkin underneath. A kilo, wholesale, from his people. "For a friend of Adri's, this is the friend price. For a stranger, there is no price." |
-| `story_wax.webp` | Wax and Bibles | Rook the mechanic shows you a bumper with a hollow inside, then a box of church candles with the wax poured around something that is not a wick. "Dogs smell gasoline and wax," he says. "Not what is under it." |
-| `story_proxy.webp` | War by Proxy | Florencia 13 and Bloods have been circling each other in South LA for months. One shooting, one funeral, and the whole district goes hot. |
-| `story_nonna.webp` | Nonna Notices | Nonna puts a plate of gnocchi in front of you and does not let go of it. "New shoes. New phone. Your friends drive cars that cost more than this house," she says. "I raised you. Do not lie to me in my kitchen." |
-| `story_angelo.webp` | Angelo Wants In | Angelo locks the delivery van and leans on it, arms folded. "I drive this street every night. I see your friends. I am not stupid, cugino." |
-| `story_paolo.webp` | Paolo's Offer | After closing, Paolo counts the register twice, then slides the book across the counter. "Elena says the numbers on this place could be bigger," he says, not looking at you. "Catering. Weddings. Invoices." |
-| `story_renta.webp` | The Renta Collector | A man in a pressed shirt stops by your trap house in South Los Angeles. He speaks for Florencia 13 and for the people above them. "Everybody pays renta. Ten percent. It keeps the street quiet." |
-| `story_payback.webp` | Payback | Two cars roll past your trap house slow, windows down. Nobody shoots. Not this time. Then a third car stops, and a man you have never seen puts a photo of the pizzeria on your door. |
-| `story_tip.webp` | Street Talk | The woman who runs the laundromat across from your place in South Los Angeles folds a sheet and does not look up. "Same van, every Thursday, round the back of the tyre shop. They carry bags in and come out with nothing." |
-| `story_machete.webp` | Out of Chino | Mateo "Machete" Garza walks out of the state prison at Chino with a paper bag and a list of people who forgot him. You are not on the list. He wants to keep it that way. |
-| `story_destiny.webp` | Destiny's Invitation | Destiny sends a photo of a velvet rope and an address in Hollywood. "Real people tonight, Luis. Producers, a councilman's cousin, two guys from Miami who don't dance. Wear the good shirt." |
-| `story_detective.webp` | A Detective Sniffing | A detective from the gang unit buys a slice at the pizzeria every day for a week. He pays in cash, leaves a big tip and asks Serena how business is. On Friday he leaves his card under the plate. |
-| `story_feds.webp` | The Federal File | Giulia, the clerk at the courthouse, calls from a payphone. "There is a grand jury," she says. "I saw a folder with your company's name on it. Not your name. Not yet." |
-| `story_crypt.webp` | The Crypt | Beneath the chapel there is a crypt with twelve chairs and one empty throne of black wood. You light the candles yourself. La Cattedrale is born tonight — not as a gang, but as a church that never prays. |
-| `story_state1.webp` | Across the State Line | The first truck crosses into undefined at night. The driver calls once — "landed" — and hangs up. You have people in a place where nobody knows your mother's name. |
-| `story_abroad.webp` | A Voice from Abroad | The phone number has too many digits. The man on the other end speaks slowly, as if the line were tapped — which it is. "We heard of the young Italian in Los Angeles. We have product. You have streets." |
-| `story_war.webp` | They Came to the Pizzeria | Gulf Cartel (CDG) have had enough. A car stops outside the pizzeria at closing time. Sal sees it first and pulls the shutter down. The shots hit the metal, not the glass. |
-| `story_tierup.webp` | A New Name | a scene from this story |
-| `story_citystep.webp` | citystep | a scene from this story |
-| `story_cousin.webp` | Frankie Asks | Frankie waits for you behind the pizzeria, cap in his hands like he is at a funeral. Twenty-eight, three jobs lost this year, a girlfriend who stopped answering. |
-| `story_loyal.webp` | loyal | [object Object] wants more than a corner. "Give me something that is mine. A post. People under me. Or I find someone who will." |
-| `story_nonna22.webp` | nonna22 | Sunday dinner. Nonna puts down the ladle before the sauce reaches the plates. |
-| `story_mlupa23.webp` | The Last Sunday of Mamma Lupa | They close the butcher shop for a week. The line outside San Sepolcro runs to Florence Avenue: cops' mothers, gang mothers, every grandmother she ever gave a free cut of veal. |
-| `story_tgt23.webp` | tgt23 | undefined came home with stitches and a story. On the wall across the street someone sprayed the a rival gang's mark. |
-| `story_aff44.webp` | aff44 | Sunday. The sauce is late and nobody mentions it. sits at the far end of the table and does not look at once. |
+| `story_clip.webp` | The Clip | a group of young people on a South Los Angeles street corner all looking at one glowing phone, one of them laughing, a spray-painted wall behind them |
+| `story_window.webp` | Glass on the Floor | the family pizzeria at two in the morning, its front window smashed, a brick among the broken glass on the checked floor, an old man in a vest holding a broom |
+| `story_adri.webp` | Adri's Warehouse | a warehouse of orange crates and diesel drums, a heavy man sitting on a crate with a ledger on his knee who does not stand up, a young man led in by a driver |
+| `story_price.webp` | The Broker's Price | a diner table, a coffee cup lifted to show a number scribbled on the napkin under it (not readable), two men leaning in |
+| `story_wax.webp` | Wax and Bibles | a mechanic's garage, a car bumper with a hollow inside, an open box of church candles and bibles on the workbench, a mechanic holding one candle up to the lamp |
+| `story_proxy.webp` | War by Proxy | two groups of young men facing each other across a South Los Angeles street at dusk, a funeral wreath on a fence between them |
+| `story_nonna.webp` | Nonna Notices | a small kitchen, a grandmother holding on to a plate of gnocchi she has just set down, looking hard at a young man in new shoes |
+| `story_angelo.webp` | Angelo Wants In | a delivery van behind a pizzeria at night, a young man leaning on it with his arms folded, another facing him under the back-door lamp |
+| `story_paolo.webp` | Paolo's Offer | a pizzeria after closing, chairs on the tables, an uncle sliding the cash-book across the counter beside the open register |
+| `story_renta.webp` | The Renta Collector | a man in a pressed shirt standing calmly on the porch of a run-down house, two silent men behind him at the kerb, the crew watching from inside |
+| `story_payback.webp` | Payback | two cars rolling slowly past a house at night with their windows down, a photograph pinned to the front door |
+| `story_tip.webp` | Street Talk | a laundromat at night, a woman folding a sheet without looking up, through the window a van parked behind a tyre shop |
+| `story_machete.webp` | Out of Chino | a prison gate in hard morning light, a broad man walking out with a paper bag, an old car waiting far down the road |
+| `story_destiny.webp` | Destiny's Invitation | a velvet rope outside a Hollywood club at night, a young woman holding it open, rich guests behind her, two unsmiling men in suits who do not dance |
+| `story_detective.webp` | A Detective Sniffing | a detective in a raincoat eating a slice at the pizzeria counter, a waitress pouring coffee, a business card left under his plate |
+| `story_feds.webp` | The Federal File | a woman in a street phone booth at night speaking low into the receiver, a courthouse with lit windows behind her, a thick folder under her arm |
+| `story_crypt.webp` | The Crypt | a crypt under a chapel: twelve high-backed chairs and one empty throne of black wood, a young man lighting the candles himself |
+| `story_state1.webp` | Across the State Line | a single truck crossing a desert state line at night, its headlights on an empty highway, a signpost without letters |
+| `story_abroad.webp` | A Voice from Abroad | a man alone in a dark office holding a telephone receiver, a world map on the wall behind him, a cigar burning in the ashtray |
+| `story_war.webp` | They Came to the Pizzeria | the pizzeria at closing time, a man pulling the steel shutter down as a car stops outside, sparks on the metal |
+| `story_tierup.webp` | A New Name | a young man in a new suit stepping out of a car in front of a restaurant, the men at the door taking their hats off to him |
+| `story_citystep.webp` | A new step in a city | a rooftop at night over a strange city, three men looking down at the lit streets, one pointing |
+| `story_cousin.webp` | Frankie Asks | a thin young man waiting behind the pizzeria with his cap in his hands as if at a funeral |
+| `story_loyal.webp` | A word in private | a trusted man asking for more, face to face with his boss in the back room, one lamp between them, the door closed |
+| `story_nonna22.webp` | Nonna Knows | Sunday dinner, the grandmother putting down the ladle before the sauce reaches the plates, the whole table gone silent |
+| `story_mlupa23.webp` | The Last Sunday of Mamma Lupa | a long line of women in black outside a church, a closed butcher shop with a wreath on its door |
+| `story_tgt23.webp` | They Came for one of ours | a young man with stitches on his brow sitting on the front steps at night, a fresh mark sprayed on the wall across the street (no letters) |
+| `story_aff44.webp` | Whispers at the Table | a Sunday family table, one chair pushed back, two people at the far ends who will not look at each other, the sauce untouched |
 
 ## 6 · Any story with no picture of its own (by mood, then by kind)
 
