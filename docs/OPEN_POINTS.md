@@ -477,3 +477,7 @@ Things for the owner to judge in the game, newest first, and every [PROPOSED] nu
 ## Moved from HANDOVER.md in Session 109
 
 - [ ] **Governments (v162, Session 92):** open a country on the world map (the panel's ▼) or Who's Who › Officials › 🏛️ Governments, click a meter. **My calls [PROPOSED]:** the blocs and their members, the titles, the weights of the meter (`docs/DECISIONS.md`, Session 92).
+
+## Moved from `HANDOVER.md` in Session 112
+
+- [ ] **Governments bite (v163, Session 93):** open a government's popup (Officials › 🏛️ Governments) › ⚖️ What it does to you; the month's world line stands at the top of that box. **My calls [PROPOSED]:** every number of `V163` and the election years (`docs/DECISIONS.md`, Session 93) — the plan left them to the owner.

@@ -12,6 +12,8 @@ const {chromium}=require('playwright');const path=require('path');const fs=requi
 const URL='file://'+path.resolve(__dirname,'../../GOLDEN_GLOBE.html');const PIC=fs.readFileSync(path.resolve(__dirname,'../../images/maps/los_angeles.webp'));
 (async()=>{const H=+(process.env.H||1440);const b=await chromium.launch();let ok=0,bad=0;const T=(c,m)=>{if(c)ok++;else{bad++;console.log("FAIL "+m);}};
 const open=async(have,miss)=>{const ctx=await b.newContext({viewport:{width:2560,height:H}});const asked=[],failed=[],errs=[];
+ /* Session 112: the folder now holds real pictures - this test brings its own, so it serves itself an empty list (the real folder: v183.js) */
+ await ctx.route(u=>/images\/banners\/pictures\.js/.test(u.href),r=>r.fulfill({status:200,contentType:'text/javascript',body:'window.PICS181=[];'}));
  await ctx.route(u=>/images\/banners\/.*\.webp/.test(u.href),r=>{const k=r.request().url().replace(/.*\/|\.webp.*/g,"");asked.push(k);if((miss||[]).includes(k))r.abort();else r.fulfill({status:200,contentType:'image/webp',body:PIC});});
  if(have)await ctx.addInitScript(h=>{try{if(!sessionStorage.getItem("s181")){localStorage.setItem("gg181",JSON.stringify(h));sessionStorage.setItem("s181","1");}}catch(e){}},have);
  const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));p.on('requestfailed',r=>failed.push(r.url().slice(-50)));
@@ -39,7 +41,7 @@ await shut(p);
 r=await p.evaluate(()=>{openLocation(G.own[0].id);return 1;});await p.waitForTimeout(900);
 r=await p.evaluate(()=>{const P=document.querySelector('#modal .pop'),pi=P.querySelector('.pi114'),im=pi.querySelector('.pc181'),bg=P.querySelector(':scope > .bg181'),bt=P.querySelector('.rl114 .bt114'),q=bt.getBoundingClientRect(),u=document.elementFromPoint(q.left+q.width/2,q.top+q.height/2),rg=pi.querySelector('.rg114');
  return {key:pi.dataset.lb181,im:!!im&&im.naturalWidth>0&&im.classList.contains('ok'),box:[pi.clientWidth,pi.clientHeight],imb:im?[im.offsetWidth,im.offsetHeight]:null,bg:!!bg&&bg.classList.contains('ok'),op:bg?+getComputedStyle(bg).opacity:1,cover:bg?[bg.offsetWidth>=P.clientWidth-2,bg.offsetHeight>=P.clientHeight-2]:null,top:!!u&&(u===bt||bt.contains(u)),ring:!!rg&&rg.getBoundingClientRect().height>20,last:P.lastElementChild.className,first:P.firstElementChild.className};});
-T(r.key==="k_trap"&&r.im&&r.imb&&r.imb[0]>=r.box[0]-1&&r.imb[1]>=r.box[1]-1&&r.box[0]>=380&&r.box[1]>=440,"a trap house's file: the picture of its kind fills the picture box "+JSON.stringify(r));
+T(r.key==="k_trap"&&r.im&&r.imb&&r.imb[0]>=r.box[0]-1&&Math.abs(r.imb[0]/r.imb[1]-16/9)<.02/* v183: the picture whole at 16:9, the rings under it */&&r.box[0]>=560&&r.box[1]>=r.imb[1],"a trap house's file: the picture of its kind fills the picture box "+JSON.stringify(r));
 T(r.bg&&r.op>.05&&r.op<.4&&r.cover[0]&&r.cover[1]&&r.top&&r.ring&&!/bg181/.test(r.last+r.first),"the same picture dimmed behind the whole file; the buttons and the rings stay on top "+JSON.stringify(r));
 /* 5 */
 const xy=await p.evaluate(()=>{const R=document.querySelector('#modal .pi114').getBoundingClientRect();return [R.left+R.width/2,R.top+60];});await p.mouse.click(xy[0],xy[1]);await p.waitForTimeout(700);

@@ -42934,6 +42934,69 @@ function album182(again){const V=v182Fix(),L=V.log.slice().reverse();
 
 
 
+/* ===================== v183 (Session 112): the painted picture whole, and a text of its own =====================
+   A file with a painted picture shows it whole (16:9) in a wider left column; the rings stand under the picture, never on it;
+   the building's own two sentences stand right under the picture, large enough to read. No saved state. */
+const V183={col:600};
+const CAP183={
+	apt:"A walk-up flat in a brick block where the neighbours know each other's shopping bags. Nobody counts who climbs the stairs, and behind one door there is a bed, a bag and a way out the back.",
+	row:"A narrow brick house on a working street, with flower boxes on the sills and a saint by the door. The neighbours talk on the steps, and the rooms upstairs keep whoever must not be found.",
+	dup:"Two front doors under one roof on a quiet street of lawns and parked cars. One half is lived in for show, the other holds product, cash and a spare bed.",
+	tapt:"One flat on the third floor of a tired corner block by the bus stop. Product comes up the back stairs, is bagged at the kitchen table and leaves in pockets.",
+	trow:"A worn row house with peeling paint and the blinds always down. Buyers knock at dusk, the crew bags in the back room and the corner is fed from here.",
+	tdup:"An old two-door house under a bare tree, one side for the crew and one for the trade. The lights burn late and a car is always parked out front.",
+	tblk:"A whole block of flats where most doors belong to ordinary families. The crew holds the rest, from the stairwells and the roof to the man at the door.",
+	piz:"The family's pizzeria, with checked tablecloths on the pavement and the ovens glowing inside. Nonna's recipes, Paolo's ovens — and the back room where Bone 17 began.",
+	cuts:"Nonna's butcher shop, with hams in the window and a queue every Saturday. It is family business, with honest meat and honest scales, and nothing else passes over this counter.",
+	saints:"Plaster saints, candles and rosaries behind a bordeaux shop front near the church. The whole parish buys here, and the till rings up more devotion than the shelves could hold.",
+	pace:"A funeral home of stone and brick with a black car always waiting at the kerb. Grief pays in cash, and nobody audits the dead.",
+	silk:"A lounge behind dark awnings where the doorman knows every regular by name. The champagne is real, the receipts are generous and the back tables hear things.",
+	club:"Club Santo Nero fills an old brick hall with violet light and a queue around the corner. A thousand guests a night make a till that can swallow almost anything.",
+	hotel:"A tall modern hotel with a lit canopy and cars pulling in at all hours. Empty rooms are sold on paper every night, and the full ones host the meetings that need a neutral floor.",
+	atel:"A tailor's shop of carved stone, with suits in the window and a brass plate by the door. Fittings are by appointment, and the room behind the mirrors is where the family first sat down to decide.",
+	merid:"Law offices behind dark stone and tall windows on a tree-lined street. Clients come and go with briefcases, and on the upper floor the family's orders are written down as advice.",
+	church:"San Sepolcro, with its bell tower, its rose window and steps full of parishioners. The family prays here on Sunday and meets in the cloister rooms the rest of the week.",
+	monarch:"A grand hotel of red brick and white stone under a gilded canopy. The top floor is never for sale, because it is the family's table, guarded by men dressed as porters.",
+	linea:"A cold store with a row of loading doors and white vans in the yard. Pallets come in frozen and go out frozen, and some carry more than the label says.",
+	truffo:"A small importer of oils and truffles in a tin-sided shed under the olive trees. The boxes are wheeled to the truck by hand, and a few are heavier than fine food should be.",
+	suite:"A supplier of hotel linen with one dock door and cages of white sheets in the yard. Laundry travels everywhere without a second look, which is the whole point.",
+	oliva:"A logistics yard with a line of docks and trucks leaving on the hour. Every trailer has its papers, and the papers say olive oil.",
+	formag:"An ageing hall where wheels of cheese stand on shelves up to the roof. Men in white coats turn them one by one, and the cool rooms at the back hold stock of another kind.",
+	notte:"A distributor's depot with numbered doors and trucks loading through the night. What rolls out before dawn is on the shelves by morning and on the corners by evening.",
+	fedele:"A wine warehouse stacked high with cases, with forklifts humming down the aisles. The bottles go to every restaurant in the city, and the crates are deep enough for more than wine.",
+	anatra:"A duck farm by a misty pond, with stone sheds behind a wooden gate. The birds are real and so is the smell, which covers the small cook working in the last shed.",
+	gallina:"Long poultry houses at the end of a muddy lane, with a silo and a locked gate. Thousands of hens make noise enough to hide a lab that nobody visits.",
+	capra:"A goat farm of stone barns under green hills, with milk cans by the door and a tractor in the yard. The dairy room is spotless, and the room behind it is cleaner still.",
+	porco:"Feed yards with tall silos, a farm office and trucks coming for the pigs. Deliveries of sacks and drums surprise no one here, and the cooks work behind the mill.",
+	terra:"A cattle range of red barns and open pasture that runs to the hills. The herd grazes in front, and the big lab stands far behind the last barn, where no road goes.",
+	farmS:"A stone hut and a few fenced acres on a hillside under old olive trees. Queen's Night grows there in neat gold rows between the honest crops.",
+	farmM:"A farmhouse and its sheds in a wide valley of gold fields. Enough Queen's Night for a season grows here, and a tractor works the rows like any other harvest.",
+	farmL:"An estate of barns, tanks and fields that reach the mountains. Queen's Night covers the whole valley, and the resin leaves by the truckload.",
+	berthS:"A rented berth on a small harbour quay, with one crane and one shed. A coaster ties up, a few pallets come ashore and the harbour master looks at the sea.",
+	berthM:"A container berth under tall cranes, with a ship alongside at sunset. Among thousands of boxes, ours are the ones nobody opens.",
+	coveS:"A hidden cove of pale rock with a boathouse and a stone landing. A small boat comes in on the evening tide, and the cliffs keep the secret.",
+	stripS:"A dirt strip in dry country with a tin hangar and a wind sock. A light plane lands at sunrise, unloads in minutes and is gone before the dust settles.",
+	stripM:"A paved strip with a lit hangar and a twin-engine plane on the apron. It flies as a charter company, with a flight plan for every cargo.",
+	dropS:"Open sea at dusk and a lone motor yacht holding its position. The cargo goes over the side on a buoy, and another boat finds it in the dark."};
+const HCAP183={
+	vch:"The marble lobby of Virelli Cultural Holdings, the board over every front, from the pizzerias and the butcher to the club and the hotels. On paper it is restaurants and nightlife, and its books turn street money into clean money.",
+	vat:"Virelli Administrative Trust keeps the family's seats of power under one roof, from the tailor and the law offices to the church and the grand hotel. Its lobby is quiet marble and its filings are flawless.",
+	dmi:"Del Mare Import Group runs the warehouses, from cold storage and fine foods to linen, cheese and wine. Its lobby looks out on the cranes of the port, where its cargo comes in.",
+	sva:"Sangue Verde Agrotek owns the farms, from the duck ponds to the cattle range. Its green marble lobby speaks of agriculture and never of the sheds behind the barns.",
+	vcn:"Virelli Construction builds the estate and the legal projects, with scale models in the lobby and a crane on the wall. Every permit is in order, and every contract is won."};
+/* the text of its own: a building's two sentences replace the line of its kind; a holding gains its two sentences above its papers */
+function cap183(P){const k=P.dataset.f114;
+	if(k==="bf"||k==="piz"){const id=(P.dataset.who32||"").replace(/^b39b:/,"")||String((P._a114||ARG114[k]||[])[0]||""),o=own38(id),t=CAP183[o&&o.spec]||(k==="piz"?CAP183.piz:""),p=P.querySelector(".bfd39b p");if(t&&p)p.textContent=t;}
+	else if(k==="holding"){const id=String((P._a114||ARG114[k]||[])[0]||""),t=HCAP183[id],fa=P.querySelector(".fa114");if(t&&fa&&!fa.querySelector(".hc183")){const d=document.createElement("div");d.className="bfd39b hc183";const p=document.createElement("p");p.textContent=t;d.appendChild(p);fa.prepend(d);}}}
+/* the picture whole: only where a painted picture stands in the picture box */
+function wide183(P){try{if(!P||!P.dataset||!P.dataset.f114||P.dataset.w183)return;P.dataset.w183="1";cap183(P);
+		const pi=P.querySelector(".pi114.hp181"),im=pi&&pi.querySelector(":scope > .pc181");if(!im)return;P.classList.add("w183");P.style.setProperty("--c183",V183.col+"px");
+		const d=P.querySelector(".fa114 .bfd39b");if(d){d.classList.add("cp183");pi.after(d);}
+		im.addEventListener("error",()=>{P.classList.remove("w183");try{fit114(P);}catch(e){}});
+		fit114(P);}catch(e){console.warn("v183",e);}}
+{const _a=apply114;apply114=function(P){const r=_a.apply(this,arguments);if(P&&P.dataset&&P.dataset.f114)wide183(P);return r;};}
+/* ===================== end v183 ===================== */
+
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -47416,6 +47479,21 @@ body.fs81b #mo182{visibility:hidden!important}
 .al182 .tl181 .no181{font-size:44px;opacity:1}
 @media (prefers-reduced-motion:reduce){#mo182{transition:none}}
 /* end v182 css */
+/* v183: the painted picture whole */
+#modal .pop.fl114.w183 > .g114{grid-template-columns:var(--c183,600px) minmax(0,1fr) 300px}
+#modal .pop.w183 .pi114.hp181 > .ps114{display:none}
+#modal .pop.w183 .pi114.hp181 > .pc181{position:static;display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+#modal .pop.w183 .pi114.hp181 > .rg114{position:static;background:linear-gradient(180deg,#1c120d,#120c0a);border-top:2px solid #c9a24a;padding:10px 8px 8px}
+#modal .pop.w183 .cp183{display:block;margin:0;padding:4px 4px 4px 16px;border:0;border-left:3px solid #c9a24a;border-radius:0;background:none}
+#modal .pop.w183 .cp183 > span{display:none}
+#modal .pop.w183 .cp183 p{margin:0;font:400 18px/1.55 Georgia,"Times New Roman",serif;color:#f0e2bd;text-shadow:0 1px 3px #000}
+#modal .pop.w183 .fa114{font-size:16px}
+#modal .pop.w183 .fa114 .idr39b{font-size:16px;grid-template-columns:170px 1fr;padding:7px 0}
+#modal .pop.w183 .fa114 .idr39b > span{font-size:13px}
+.hc183 p{margin:0;font-size:15px;line-height:1.5}
+/* the same picture behind the file: soft and dim, so its signs and faces never read through the text */
+#modal .pop.w183 > .bg181.ok{opacity:.2;filter:blur(16px) saturate(.85)}
+/* end v183 css */
 
 
 
