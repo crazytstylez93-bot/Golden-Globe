@@ -23,7 +23,7 @@ T(r.pw>=400,"the whole picture is large enough to read ("+r.pw+" px wide, band "
 await p.evaluate(()=>{const m=document.querySelector('#modal .ch');if(m)m.click();document.querySelector('#modal').classList.remove('on');});
 /* 2 */
 await p.evaluate(()=>{G.story=G.story||{q:[],last:-99,done:{}};});
-const ids=await p.evaluate(()=>({st:Object.keys(STX181),ch:STORY.filter(s=>/^c113_/.test(s.id)).map(s=>s.id)}));
+const ids=await p.evaluate(()=>({st:Object.keys(STX181).filter(k=>k!=="open"),ch:STORY.filter(s=>/^c113_/.test(s.id)).map(s=>s.id)}));
 T(ids.st.length===28&&ids.ch.length===20,"28 stories and 20 chapters have a picture of their own in the list "+ids.st.length+" / "+ids.ch.length);
 const miss=ids.st.concat(ids.ch).map(i=>"story_"+i).filter(k=>!files.includes(k));T(!miss.length,"their pictures are in the folder "+miss.join(","));
 const badS=[];let chN=0;

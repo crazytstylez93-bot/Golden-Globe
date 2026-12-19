@@ -2,7 +2,7 @@
 
 Group 1 was restarted from picture 1 on 19 December 2026 after the owner rejected the previous visual interpretation. Old Group 1 art is superseded and excluded from this count. The earlier b_piz.webp was replaced after review because its storefront sign was too large and the interior overexposed. The replacement occupies the same Group 2 slot, not an additional picture. Corrections replace existing slots rather than adding to the total.
 
-## Progress — 135/206 generated (65.5%)
+## Progress — 206/206 generated (100.0%)
 
 | Group | Category | Generated | Total | Batch range |
 |---:|---|---:|---:|---|
@@ -12,9 +12,9 @@ Group 1 was restarted from picture 1 on 19 December 2026 after the owner rejecte
 | 4 | The Path — Chapters | 20 | 20 | 16–19 |
 | 5 | Stories | 28 | 28 | 20–25 |
 | 6 | Stories without individual pictures | 13 | 13 | 26–28 |
-| 7 | Other files and popups | 0 | 27 | 29–34 |
-| 8 | Ranks | 0 | 14 | 35–37 |
-| 9 | Moments | 0 | 30 | 38–43 |
+| 7 | Other files and popups | 27 | 27 | 29–34 |
+| 8 | Ranks | 14 | 14 | 35–37 |
+| 9 | Moments | 30 | 30 | 38–43 |
 
 ## Art direction — applies to every new image
 
@@ -292,91 +292,91 @@ All holdings have a ground-floor visitor reception and directory, one designated
 | 12 | 28 | A temptation | `kind_tempt.webp` | Generated — visually/technically checked; awaiting owner review |
 | 13 | 28 | The Don decides | `kind_don.webp` | Generated — visually/technically checked; awaiting owner review |
 
-### Group 7 — Other files and popups (0/27)
+### Group 7 — Other files and popups (27/27)
 
 | # | Batch | Picture | File | Status |
 |---:|---:|---|---|---|
-| 1 | 29 | A holding's papers | `pop_holding.webp` | Pending |
-| 2 | 29 | Buying a property | `pop_buy.webp` | Pending |
-| 3 | 29 | The vehicles | `pop_fleet.webp` | Pending |
-| 4 | 29 | The guards | `pop_guards.webp` | Pending |
-| 5 | 29 | Guards of a city | `pop_cityguards.webp` | Pending |
-| 6 | 30 | A city | `pop_city.webp` | Pending |
-| 7 | 30 | A marriage | `pop_spouse.webp` | Pending |
-| 8 | 30 | A promotion | `pop_promote.webp` | Pending |
-| 9 | 30 | An appointment | `pop_appoint.webp` | Pending |
-| 10 | 30 | A specialist | `pop_spec.webp` | Pending |
-| 11 | 31 | The family | `pop_famcard.webp` | Pending |
-| 12 | 31 | The books | `pop_ledger.webp` | Pending |
-| 13 | 31 | A deal | `pop_deal.webp` | Pending |
-| 14 | 31 | The detective's board | `pop_board.webp` | Pending |
-| 15 | 31 | A police raid | `pop_raid.webp` | Pending |
-| 16 | 32 | An interrogation | `pop_intg.webp` | Pending |
-| 17 | 32 | A fall guy | `pop_fall.webp` | Pending |
-| 18 | 32 | A contract | `pop_contract.webp` | Pending |
-| 19 | 32 | Taking a city | `pop_conq.webp` | Pending |
-| 20 | 32 | A corner crew | `pop_corner.webp` | Pending |
-| 21 | 33 | A hit | `pop_hit.webp` | Pending |
-| 22 | 33 | An operation | `pop_op.webp` | Pending |
-| 23 | 33 | Getting rid of it | `pop_body.webp` | Pending |
-| 24 | 33 | An official's office | `pop_office.webp` | Pending |
-| 25 | 33 | The blood oath | `pop_blood.webp` | Pending |
-| 26 | 34 | The Council | `pop_council.webp` | Pending |
-| 27 | 34 | Before the Council | `pop_creq.webp` | Pending |
+| 1 | 29 | A holding's papers | `pop_holding.webp` | Generated — visually/technically checked; awaiting owner review |
+| 2 | 29 | Buying a property | `pop_buy.webp` | Generated — visually/technically checked; awaiting owner review |
+| 3 | 29 | The vehicles | `pop_fleet.webp` | Generated — visually/technically checked; awaiting owner review |
+| 4 | 29 | The guards | `pop_guards.webp` | Generated — visually/technically checked; awaiting owner review |
+| 5 | 29 | Guards of a city | `pop_cityguards.webp` | Generated — visually/technically checked; awaiting owner review |
+| 6 | 30 | A city | `pop_city.webp` | Generated — visually/technically checked; awaiting owner review |
+| 7 | 30 | A marriage | `pop_spouse.webp` | Generated — visually/technically checked; awaiting owner review |
+| 8 | 30 | A promotion | `pop_promote.webp` | Generated — visually/technically checked; awaiting owner review |
+| 9 | 30 | An appointment | `pop_appoint.webp` | Generated — visually/technically checked; awaiting owner review |
+| 10 | 30 | A specialist | `pop_spec.webp` | Generated — visually/technically checked; awaiting owner review |
+| 11 | 31 | The family | `pop_famcard.webp` | Generated — visually/technically checked; awaiting owner review |
+| 12 | 31 | The books | `pop_ledger.webp` | Generated — visually/technically checked; awaiting owner review |
+| 13 | 31 | A deal | `pop_deal.webp` | Generated — visually/technically checked; awaiting owner review |
+| 14 | 31 | The detective's board | `pop_board.webp` | Generated — visually/technically checked; awaiting owner review |
+| 15 | 31 | A police raid | `pop_raid.webp` | Generated — visually/technically checked; awaiting owner review |
+| 16 | 32 | An interrogation | `pop_intg.webp` | Generated — visually/technically checked; awaiting owner review |
+| 17 | 32 | A fall guy | `pop_fall.webp` | Generated — visually/technically checked; awaiting owner review |
+| 18 | 32 | A contract | `pop_contract.webp` | Generated — visually/technically checked; awaiting owner review |
+| 19 | 32 | Taking a city | `pop_conq.webp` | Generated — visually/technically checked; awaiting owner review |
+| 20 | 32 | A corner crew | `pop_corner.webp` | Generated — visually/technically checked; awaiting owner review |
+| 21 | 33 | A hit | `pop_hit.webp` | Generated — visually/technically checked; awaiting owner review |
+| 22 | 33 | An operation | `pop_op.webp` | Generated — visually/technically checked; awaiting owner review |
+| 23 | 33 | Getting rid of it | `pop_body.webp` | Generated — visually/technically checked; awaiting owner review |
+| 24 | 33 | An official's office | `pop_office.webp` | Generated — visually/technically checked; awaiting owner review |
+| 25 | 33 | The blood oath | `pop_blood.webp` | Generated — visually/technically checked; awaiting owner review |
+| 26 | 34 | The Council | `pop_council.webp` | Generated — visually/technically checked; awaiting owner review |
+| 27 | 34 | Before the Council | `pop_creq.webp` | Generated — visually/technically checked; awaiting owner review |
 
-### Group 8 — Ranks (0/14)
-
-| # | Batch | Picture | File | Status |
-|---:|---:|---|---|---|
-| 1 | 35 | Bone 17 · Runner | `rank_b_0.webp` | Pending |
-| 2 | 35 | Bone 17 · Soldier | `rank_b_1.webp` | Pending |
-| 3 | 35 | Bone 17 · Hustler | `rank_b_2.webp` | Pending |
-| 4 | 35 | Bone 17 · Lieutenant | `rank_b_3.webp` | Pending |
-| 5 | 35 | Bone 17 · Set Commander | `rank_b_4.webp` | Pending |
-| 6 | 36 | Bone 17 · City Crown | `rank_b_5.webp` | Pending |
-| 7 | 36 | La Cattedrale · Associate | `rank_c_0.webp` | Pending |
-| 8 | 36 | La Cattedrale · Made man | `rank_c_1.webp` | Pending |
-| 9 | 36 | La Cattedrale · Capo | `rank_c_2.webp` | Pending |
-| 10 | 36 | La Cattedrale · High Command | `rank_c_3.webp` | Pending |
-| 11 | 37 | Holdings · Staff | `rank_h_0.webp` | Pending |
-| 12 | 37 | Holdings · Manager | `rank_h_1.webp` | Pending |
-| 13 | 37 | Holdings · Head of Board | `rank_h_2.webp` | Pending |
-| 14 | 37 | Holdings · Co-founder | `rank_h_3.webp` | Pending |
-
-### Group 9 — Moments (0/30)
+### Group 8 — Ranks (14/14)
 
 | # | Batch | Picture | File | Status |
 |---:|---:|---|---|---|
-| 1 | 38 | Crew of the month | `m_crewmonth.webp` | Pending |
-| 2 | 38 | The first corner | `m_firstcorner.webp` | Pending |
-| 3 | 38 | A district is ours | `m_district.webp` | Pending |
-| 4 | 38 | A new city opens | `m_city.webp` | Pending |
-| 5 | 38 | A new state | `m_state.webp` | Pending |
-| 6 | 39 | A new country (no card yet) | `m_country.webp` | Pending |
-| 7 | 39 | The family dinner | `m_dinner.webp` | Pending |
-| 8 | 39 | The feast (no card yet) | `m_feast.webp` | Pending |
-| 9 | 39 | Sunday Mass | `m_mass.webp` | Pending |
-| 10 | 39 | The monthly briefing | `m_briefing.webp` | Pending |
-| 11 | 40 | The front page (no card yet) | `m_paper.webp` | Pending |
-| 12 | 40 | Where it begins (no card yet) | `m_newgame.webp` | Pending |
-| 13 | 40 | A heist goes right | `m_heist_win.webp` | Pending |
-| 14 | 40 | A heist goes wrong | `m_heist_lost.webp` | Pending |
-| 15 | 40 | A raid on a rival | `m_raid_win.webp` | Pending |
-| 16 | 41 | A raid beaten back | `m_raid_lost.webp` | Pending |
-| 17 | 41 | An arrest | `m_arrest.webp` | Pending |
-| 18 | 41 | Out of prison | `m_release.webp` | Pending |
-| 19 | 41 | Not guilty | `m_trial_won.webp` | Pending |
-| 20 | 41 | Guilty | `m_trial_lost.webp` | Pending |
-| 21 | 42 | A lab is raided | `m_bust.webp` | Pending |
-| 22 | 42 | A shipment lost | `m_seized.webp` | Pending |
-| 23 | 42 | A shipment lands | `m_landed.webp` | Pending |
-| 24 | 42 | War | `m_war.webp` | Pending |
-| 25 | 42 | A sit-down | `m_peace.webp` | Pending |
-| 26 | 43 | A funeral | `m_funeral.webp` | Pending |
-| 27 | 43 | A wedding | `m_wedding.webp` | Pending |
-| 28 | 43 | A child is born | `m_birth.webp` | Pending |
-| 29 | 43 | Bought | `m_bribe.webp` | Pending |
-| 30 | 43 | The end (no card yet) | `m_gameover.webp` | Pending |
+| 1 | 35 | Bone 17 · Runner | `rank_b_0.webp` | Generated — visually/technically checked; awaiting owner review |
+| 2 | 35 | Bone 17 · Soldier | `rank_b_1.webp` | Generated — visually/technically checked; awaiting owner review |
+| 3 | 35 | Bone 17 · Hustler | `rank_b_2.webp` | Generated — visually/technically checked; awaiting owner review |
+| 4 | 35 | Bone 17 · Lieutenant | `rank_b_3.webp` | Generated — visually/technically checked; awaiting owner review |
+| 5 | 35 | Bone 17 · Set Commander | `rank_b_4.webp` | Generated — visually/technically checked; awaiting owner review |
+| 6 | 36 | Bone 17 · City Crown | `rank_b_5.webp` | Generated — visually/technically checked; awaiting owner review |
+| 7 | 36 | La Cattedrale · Associate | `rank_c_0.webp` | Generated — visually/technically checked; awaiting owner review |
+| 8 | 36 | La Cattedrale · Made man | `rank_c_1.webp` | Generated — visually/technically checked; awaiting owner review |
+| 9 | 36 | La Cattedrale · Capo | `rank_c_2.webp` | Generated — visually/technically checked; awaiting owner review |
+| 10 | 36 | La Cattedrale · High Command | `rank_c_3.webp` | Generated — visually/technically checked; awaiting owner review |
+| 11 | 37 | Holdings · Staff | `rank_h_0.webp` | Generated — visually/technically checked; awaiting owner review |
+| 12 | 37 | Holdings · Manager | `rank_h_1.webp` | Generated — visually/technically checked; awaiting owner review |
+| 13 | 37 | Holdings · Head of Board | `rank_h_2.webp` | Generated — visually/technically checked; awaiting owner review |
+| 14 | 37 | Holdings · Co-founder | `rank_h_3.webp` | Generated — visually/technically checked; awaiting owner review |
+
+### Group 9 — Moments (30/30)
+
+| # | Batch | Picture | File | Status |
+|---:|---:|---|---|---|
+| 1 | 38 | Crew of the month | `m_crewmonth.webp` | Generated — visually/technically checked; awaiting owner review |
+| 2 | 38 | The first corner | `m_firstcorner.webp` | Generated — visually/technically checked; awaiting owner review |
+| 3 | 38 | A district is ours | `m_district.webp` | Generated — visually/technically checked; awaiting owner review |
+| 4 | 38 | A new city opens | `m_city.webp` | Generated — visually/technically checked; awaiting owner review |
+| 5 | 38 | A new state | `m_state.webp` | Generated — visually/technically checked; awaiting owner review |
+| 6 | 39 | A new country (no card yet) | `m_country.webp` | Generated — visually/technically checked; awaiting owner review |
+| 7 | 39 | The family dinner | `m_dinner.webp` | Generated — visually/technically checked; awaiting owner review |
+| 8 | 39 | The feast (no card yet) | `m_feast.webp` | Generated — visually/technically checked; awaiting owner review |
+| 9 | 39 | Sunday Mass | `m_mass.webp` | Generated — visually/technically checked; awaiting owner review |
+| 10 | 39 | The monthly briefing | `m_briefing.webp` | Generated — visually/technically checked; awaiting owner review |
+| 11 | 40 | The front page (no card yet) | `m_paper.webp` | Generated — visually/technically checked; awaiting owner review |
+| 12 | 40 | Where it begins (no card yet) | `m_newgame.webp` | Generated — visually/technically checked; awaiting owner review |
+| 13 | 40 | A heist goes right | `m_heist_win.webp` | Generated — visually/technically checked; awaiting owner review |
+| 14 | 40 | A heist goes wrong | `m_heist_lost.webp` | Generated — visually/technically checked; awaiting owner review |
+| 15 | 40 | A raid on a rival | `m_raid_win.webp` | Generated — visually/technically checked; awaiting owner review |
+| 16 | 41 | A raid beaten back | `m_raid_lost.webp` | Generated — visually/technically checked; awaiting owner review |
+| 17 | 41 | An arrest | `m_arrest.webp` | Generated — visually/technically checked; awaiting owner review |
+| 18 | 41 | Out of prison | `m_release.webp` | Generated — visually/technically checked; awaiting owner review |
+| 19 | 41 | Not guilty | `m_trial_won.webp` | Generated — visually/technically checked; awaiting owner review |
+| 20 | 41 | Guilty | `m_trial_lost.webp` | Generated — visually/technically checked; awaiting owner review |
+| 21 | 42 | A lab is raided | `m_bust.webp` | Generated — visually/technically checked; awaiting owner review |
+| 22 | 42 | A shipment lost | `m_seized.webp` | Generated — visually/technically checked; awaiting owner review |
+| 23 | 42 | A shipment lands | `m_landed.webp` | Generated — visually/technically checked; awaiting owner review |
+| 24 | 42 | War | `m_war.webp` | Generated — visually/technically checked; awaiting owner review |
+| 25 | 42 | A sit-down | `m_peace.webp` | Generated — visually/technically checked; awaiting owner review |
+| 26 | 43 | A funeral | `m_funeral.webp` | Generated — visually/technically checked; awaiting owner review |
+| 27 | 43 | A wedding | `m_wedding.webp` | Generated — visually/technically checked; awaiting owner review |
+| 28 | 43 | A child is born | `m_birth.webp` | Generated — visually/technically checked; awaiting owner review |
+| 29 | 43 | Bought | `m_bribe.webp` | Generated — visually/technically checked; awaiting owner review |
+| 30 | 43 | The end (no card yet) | `m_gameover.webp` | Generated — visually/technically checked; awaiting owner review |
 
 
 ## Group 1 restart generation and verification log
@@ -473,12 +473,37 @@ All finished story banners match STX181, MOODX181 and KINDX181; names and file f
 
 **Group 6 complete: 13/13.**
 
-## Next batch (Batch 29 of 43) — Group 7: Other files and popups
 
-| # | Picture | Filename |
-|---:|---|---|
-| 1 | A holding's papers | `pop_holding.webp` |
-| 2 | Buying a property | `pop_buy.webp` |
-| 3 | The vehicles | `pop_fleet.webp` |
-| 4 | The guards | `pop_guards.webp` |
-| 5 | Guards of a city | `pop_cityguards.webp` |
+## Groups 7–8 generation log
+
+- Batch 29: 5/5 verified banners.
+- Batch 30: 5/5 verified banners.
+- Batch 31: 5/5 verified banners.
+- Batch 32: 5/5 verified banners.
+- Batch 33: 5/5 verified banners.
+- Batch 34: 2/2 verified banners.
+- Batch 35: 5/5 verified banners.
+- Batch 36: 5/5 verified banners.
+- Batch 37: 4/4 verified banners.
+
+All finished popup and rank assets follow the exact POPK181 and LAD50/RKX181 keys and scene themes, with original modern 2026 visual treatments. Tense fictional scenes are symbolic or portray aftermath rather than operational details. Generic backgrounds use no invented company branding. Rank 0 images are catalog assets; ranks182 currently emits cards for promotions to rung > 0, not entry ranks, and PAT182 handles the made-man oath. No HTML changes.
+
+**Group 7 complete: 27/27.**
+
+**Group 8 complete: 14/14.**
+
+
+## Group 9 generation log
+
+- Batch 38: 5/5 verified banners.
+- Batch 39: 5/5 verified banners.
+- Batch 40: 5/5 verified banners.
+- Batch 41: 5/5 verified banners.
+- Batch 42: 5/5 verified banners.
+- Batch 43: 5/5 verified banners.
+
+Moments artwork follows MOM181. 25 keys have existing event hooks (24 PAT182 alert patterns and the ranks182 first-crew watcher); five are catalog-only: m_country, m_feast, m_paper, m_newgame, m_gameover. Symbolic and aftermath views are used for sensitive fictional events rather than procedural depictions. HTML unchanged.
+
+**Group 9 complete: 30/30. All nine groups complete: 206/206.**
+
+All 206 files decoded successfully as 1920 × 1080 WebP; all exact filenames match the master list and all byte hashes are unique. Owner visual review remains available.

@@ -10,6 +10,7 @@ const {chromium}=require('playwright');const path=require('path');const fs=requi
 const URL='file://'+path.resolve(__dirname,'../../GOLDEN_GLOBE.html');const PIC=fs.readFileSync(path.resolve(__dirname,'../../images/maps/los_angeles.webp'));
 (async()=>{const H=+(process.env.H||1440);const b=await chromium.launch();let ok=0,bad=0;const T=(c,m)=>{if(c)ok++;else{bad++;console.log("FAIL "+m);}};
 const ctx=await b.newContext({viewport:{width:2560,height:H}});const errs=[];
+await ctx.route(u=>/images\/banners\/pictures\.js/.test(u.href),r=>r.fulfill({status:200,contentType:'text/javascript',body:'window.PICS181=[];'}));/* the test brings its own pictures (the folder is full since Session 112) */
 await ctx.route(u=>/images\/banners\/.*\.webp/.test(u.href),r=>r.fulfill({status:200,contentType:'image/webp',body:PIC}));
 const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));
 await p.goto(URL);await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(700);
