@@ -2524,7 +2524,7 @@ function genWorld(){
 					W.locs.push(L);W.byDist[d.id].push(L);
 				}
 			});
-			genPeople(d,f,lvl,ldr,rng(G.seed+"|ppl|"+d.id+"|"+f));
+			genPeople(d,f,lvl,ldr,rng(sd186()+"|ppl|"+d.id+"|"+f));/* v186 (in place) */
 		});
 	});
 }
@@ -18131,7 +18131,7 @@ sk32=function(n){const o=skBase40(n);if(!G||!G.v40)return o;const L=lv40(n);if(L
 function spouse44(n){const p=fp44(n);if(p&&p.sp&&alive44(p.sp))return p.sp;const s=G.v44.sp[n];if(s&&alive44(s))return s;if(!p&&G.crew.includes(n)===false){}return "";}
 function outsideWed44(n){if(fp44(n)||G.v44.sp[n])return false;try{const F=famOf41(n);return !!(F&&F.some(x=>x.rel==="Spouse"));}catch(e){return false;}}
 function adult44(n){const p=fp44(n);if(p)return adult22(p);const s=G.v44.su[n];if(s)return true;return true;}
-function age44(n){const p=fp44(n);if(p)return age22(p);const s=G.v44.su[n];if(s)return s.age+Math.floor((G.t-s.d)/365.25);const R=(G.recruits||{})[n];if(R&&R.age)return R.age;return 22+Math.floor(frac(G.seed,"age44",n)*24);}
+function age44(n){const p=fp44(n);if(p)return age22(p);const s=G.v44.su[n];if(s)return s.age+Math.floor((G.t-s.d)/365.25);const R=(G.recruits||{})[n];if(R&&R.age)return R.age;return 22+Math.floor(frac(sd186(),"age44",n)/* v186 (in place) */*24);}
 function single44(n){return n!=="" && alive44(n)&&adult44(n)&&!spouse44(n)&&!outsideWed44(n);}
 function dating44(n){const D=G.v44.dt;for(const k in D){const x=D[k];if(x.a===n)return x.b;if(x.b===n)return x.a;}return "";}
 function anc44(n,depth){const out=new Set(),P=G.fam22.p;let cur=[n];for(let i=0;i<depth;i++){const nx=[];cur.forEach(c=>{const p=P[c];(p&&p.par||[]).forEach(x=>{if(!out.has(x)){out.add(x);nx.push(x);}});});cur=nx;}return out;}
@@ -32327,7 +32327,7 @@ function defs109(){if(document.getElementById("defs109"))return;const ink="#120c
 	<radialGradient id="dk109"><stop offset="0" stop-color="#3a140c" stop-opacity=".35"/><stop offset="1" stop-color="#3a140c" stop-opacity="0"/></radialGradient>
 	<symbol id="city109" viewBox="0 0 600 750">${city}</symbol></defs>`;document.body.appendChild(s);}
 /* the person → the drawing's inputs */
-function pp109(n){let R;try{R=rng((G.seed||"")+"|ink109|"+n);}catch(e){let s=0;for(const c of String(n))s=(s*31+c.charCodeAt(0))>>>0;R=()=>(s=(s*1664525+1013904223)>>>0)/4294967296;}
+function pp109(n){let R;try{R=rng(sd186()+"|ink109|"+n)/* v186 (in place) */;}catch(e){let s=0;for(const c of String(n))s=(s*31+c.charCodeAt(0))>>>0;R=()=>(s=(s*1664525+1013904223)>>>0)/4294967296;}
 	const pk=a=>a[Math.floor(R()*a.length)],E=eth75(n),role=role75(n),kid=role==="kid";let g="m",age=22+Math.floor(R()*38);try{g=gender53(n);const p=G.fam22.p[n];if(p)age=age22(p);else{const a=age44(n);if(a>0)age=Math.floor(a);}}catch(e){}
 	const f=g==="f",skin=pk(SKIN75[E]||SKIN75.white),grey=age>=58||(age>=46&&R()<.4);
 	const hairC=grey?pk(["#b9b3aa","#8f8a84","#d8d4cc"]):E==="white"||E==="slav"?pk(["#3a2616","#6b4423","#b98a3e","#8a3a1c","#1f1611"]):E==="ital"?pk(["#1f1611","#2e1d12","#4a2f1a"]):pk(["#120d0a","#1a120d","#241710"]);
@@ -34932,7 +34932,7 @@ function build1_118b(o,used,nr,SC){const kind=kind118b(o),B={id:o.id,kind,n:o.n,
 	B.base=B.ppl.length;return B;}
 function trees118b(){const sd=G&&G.seed;if(!sd)return null;if(T118B&&T118B.s===sd)return T118B;if(trees118b.busy)return null;trees118b.busy=1;const t0=performance.now(),T={s:sd,o:{},ms:0};
 	try{const used=new Set(nb118());try{const F=fill118();Object.values(F.loc).forEach(L=>L.forEach(x=>used.add(x.n)));Object.values(F.wf).forEach(L=>L.forEach(x=>used.add(x.n)));[F.pro,F.sp,F.law].forEach(L=>L.forEach(x=>used.add(x.n)));}catch(e){}
-		W.people.forEach(p=>used.add(p.name));cc24().forEach(c=>used.add(c.n));let ni=0;const nr=()=>rng(sd+"|t118b|"+(++ni)),SC=synCities118b();
+		W.people.forEach(p=>used.add(p.name));cc24().forEach(c=>used.add(c.n));let ni=0;const nr=()=>rng(sd186()+"|t118b|"+(++ni))/* v186 (in place): the same people in every new game */,SC=synCities118b();
 		orgs34().forEach(o=>{try{T.o[o.id]=build1_118b(o,used,nr,SC);}catch(e){console.warn("v118b tree",o.id,e);}});}
 	finally{trees118b.busy=0;}T.ms=Math.round(performance.now()-t0);return (T118B=T);}
 function tree118bOf(id){const T=trees118b();return T?T.o[id]||null:null;}
@@ -35313,7 +35313,7 @@ function pr119(n){let fe=false;try{fe=gender53(n)==="f";}catch(e){}const f=first
 function fill119(s,P){return String(s).replace(/\{He\}/g,P.He).replace(/\{he\}/g,P.he).replace(/\{His\}/g,P.His).replace(/\{his\}/g,P.his).replace(/\{him\}/g,P.him).replace(/\{himself\}/g,P.himself).replace(/\{f\}/g,P.f);}
 function plain119(t){let x=String(t||"");for(let i=0;i<3&&/&amp;/.test(x);i++)x=x.replace(/&amp;/g,"&");return x.replace(/<[^>]+>/g,"").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/📍/g,"").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\uFE0F?\s*/gu,"").replace(/\bhitmans\b/g,"hitmen").replace(/\s+/g," ").trim();}
 function split119(t){let S=[];try{S=sents76(t);}catch(e){}if(!S||!S.length)S=String(t).split(/(?<=[.!?])\s+(?=[A-Z“"])/);return S.map(s=>String(s).trim()).filter(s=>s.length>2);}
-function rr119(n,k){return rng((G&&G.seed)+"|"+k+"|"+n);}
+function rr119(n,k){return rng(sd186()+"|"+k+"|"+n)/* v186 (in place) */;}
 function pick119(r,a){return a[Math.floor(r()*a.length)];}
 function reRx119(s){return String(s).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
 function kind119(n){try{if(n==="Luis Virelli")return "luis";const W_=who24(n);if(W_.fam)return adult22(W_.fam)?"fam":"kid";const R=rg118(n),s=R&&R.src;
@@ -43064,33 +43064,35 @@ function poolDesc185(k){const m=/^pool_([a-z]+)_([a-z]+)_([mf])(?:_([ymo]))?$/.e
 function desc185(p){const n=p.n;let L=[],a="";try{L=lk4_119(n)||[];}catch(e){}try{a=age44(n);}catch(e){}return n+" — "+p.r+(a?", "+a:"")+". "+L.join(" ");}
 function groups185(){const R=reg118(),T=trees118b(),seen=new Set(),by=s=>R.rows.filter(x=>x.src===s&&!seen.has(x.n)&&(seen.add(x.n),1));
 	const adult=x=>{try{return age44(x.n)>=V185.adult;}catch(e){return true;}};
-	const fam=by("fam").filter(adult).map(x=>({n:x.n,r:x.n==="Luis Virelli"?"the boss — you":"the Virelli family"}));
+	const fam=by("fam").map(x=>({n:x.n,r:x.n==="Luis Virelli"?"the boss — you":"the Virelli family"}));
 	const con=by("con").concat(by("new32")).filter(adult).map(x=>({n:x.n,r:x.src==="con"?"a contact of the family":"one of the first recruits"}));
 	const all=[],pools={},heads=[];R.rows.forEach(x=>{if((x.src!=="tree"&&x.src!=="riv")||seen.has(x.n))return;seen.add(x.n);const B=T.o[x.org];if(!B)return;let r=B.n,top=0;
 		try{const f=find118b(x.n);if(f&&f.B&&f.B.seats[f.i]){const s=f.B.seats[f.i],u=f.B.units[s.u]||{};r=title118b(f.B,s.r)+" · "+B.n+(u.nm?" · "+u.nm:"");top=s.r===0||(s.r===1&&B.kind!=="gang")?1:0;}}catch(e){}
 		const pk=poolKey185(x,T),p={n:x.n,r:r+(x.city?" ("+x.city+")":""),pk,kind:B.kind==="broker"?"syn":B.kind};all.push(p);if(top)heads.push(p);if(pk)pools[pk]=(pools[pk]||0)+1;});
 	const pl=Object.keys(pools).sort((a,b)=>pools[b]-pools[a]).map(k=>({k,c:pools[k],have:(POOL185[k]||[]).length,want:Math.max(2,Math.min(V185.max,Math.round(pools[k]/60)))}));
-	return {fam,con,heads,all,pools:pl};}
+	const par=by("pre").filter(adult).map(x=>({n:x.n,r:"the parish"+(x.ref&&x.ref.via?" — through "+x.ref.via:"")}));
+	return {fam,con,heads,all,par,pools:pl};}
+const KIND185={gang:"the gangs",biker:"the motorcycle clubs",syn:"organised crime"};
 function text185(){const Gp=groups185(),L=[];const sec=(t,rows)=>{L.push("","=== "+t+" ("+rows.length+") ===");rows.forEach(p=>{L.push(slug185(p.n)+V185.ext+" | "+desc185(p)+(p.pk?" | pool: "+p.pk:""));});};
 	L.push("GOLDEN GLOBE — people's pictures. Folder images/people/, "+V185.w+"×"+V185.h+" WebP (5:6), head and shoulders. Then run tools/pictures.py or press LOOK AGAIN.");
-	sec("The Virelli family — the same in every game",Gp.fam);sec("Contacts and first recruits — the same in every game",Gp.con);
+	sec("The Virelli family tree",Gp.fam);sec("Friends: contacts and first recruits",Gp.con);["gang","biker","syn"].forEach(k=>sec("The leadership — "+KIND185[k],Gp.heads.filter(p=>p.kind===k)));sec("The parish families",Gp.par);
 	L.push("","=== The pools — pictures shared by the people of the gangs, the clubs and the syndicates (new names in every game) ===");
 	Gp.pools.forEach(p=>{L.push(p.k+"_01"+V185.ext+" … _"+String(p.want).padStart(2,"0")+" | "+p.c+" people in this game | "+poolDesc185(p.k));});
-	["gang","biker","syn"].forEach(k=>sec("This game only — "+({gang:"the gangs",biker:"the motorcycle clubs",syn:"organised crime"})[k],Gp.all.filter(p=>p.kind===k)));return L.join("\n");}
+	["gang","biker","syn"].forEach(k=>sec("Everyone — "+KIND185[k],Gp.all.filter(p=>p.kind===k)));return L.join("\n");}
 
 /* ---------- the picture book's two new views ---------- */
-const HELP185="People's pictures are files in the folder images/people/ beside the game: "+V185.w+"×"+V185.h+" (5:6), WebP. A person's own picture carries the name, small letters, an underscore for everything else (nonna_mamma_lupa_virelli.webp). The family, the contacts and the first recruits are the same in every game. The people of the gangs, the clubs and the syndicates get new names in every new game, so they take a picture from a pool by kind, origin, gender and age: pool_gang_latino_m_y_01.webp, _02 … — any number, the game deals them out by name. A picture you upload on a person's own page still lies on top. After adding files: run tools/pictures.py, or press LOOK AGAIN. The hold cards: on the 1st of a month a city whose hold passes "+V185.steps.join(" · ")+" % shows a card, and the first house in a new city, state, country or continent shows one too.";
+const HELP185="People's pictures are files in the folder images/people/ beside the game: "+V185.w+"×"+V185.h+" (5:6), WebP. A person's own picture carries the name, small letters, an underscore for everything else (nonna_mamma_lupa_virelli.webp). The family, the friends, the parish and — in every game started from v186 on — the leaders and people of the gangs, the clubs and the syndicates are the same people in every game, so a picture by name stays right. A game started before v186 keeps its own people; they, and anyone without a picture of their own, take one from a pool by kind, origin, gender and age: pool_gang_latino_m_y_01.webp, _02 … — any number, the game deals them out by name. A picture you upload on a person's own page still lies on top. After adding files: run tools/pictures.py, or press LOOK AGAIN. The hold cards: on the 1st of a month a city whose hold passes "+V185.steps.join(" · ")+" % shows a card, and the first house in a new city, state, country or continent shows one too.";
 function bld185(){const have=k=>HAVE181[k]===1,tile=(k,n,d,fb,cls)=>{const ok=have(k),use=ok?k:(fb||[]).find(have)||"";
 		return `<div class="tl181 ${ok?"y":"n"}${!ok&&use?" fb185":""} ${cls||""}" ${use?`data-lb181="${esc(use)}"`:""} data-tip="${esc(d)}">${use?`<img alt="" loading="lazy" draggable="false" src="${url181(use)}">`:`<span class="no181">🖼️</span>`}<b>${esc(n)}</b><small>${esc(k+V181.ext)}${!ok&&use?" · now "+esc(use):""}</small></div>`;};
 	return Object.keys(KN181).map(k=>{const S=SPECS.filter(s=>s.k===k),sz=["S","M","L"].filter(z=>S.some(s=>s.s===z)),own=S.filter(s=>have("b_"+s.id.toLowerCase())).length;
 		return `<section class="ks185"><h4>${esc(KN181[k][0])} <em>${own} / ${S.length} own pictures</em></h4><div class="bg-181">${tile("k_"+k,"The kind",KN181[k][1],[],"kd185")}${sz.map(z=>tile("k_"+k+"_"+z.toLowerCase(),({S:"Small",M:"Medium",L:"Large"})[z],KN181[k][1]+" — "+SZ181[z],["k_"+k],"kd185")).join("")}${S.map(s=>tile("b_"+s.id.toLowerCase(),s.n,SPX181[s.id]||KN181[k][1],(s.s?["k_"+k+"_"+s.s.toLowerCase()]:[]).concat(["k_"+k]))).join("")}</div></section>`;}).join("");}
 function ppl185(){const Gp=groups185(),t=(k,n,r,d)=>{const ok=HAVEP185[k]===1;return `<div class="tl181 pt185 ${ok?"y":"n"}" data-tip="${esc(d)}">${ok?`<img alt="" loading="lazy" draggable="false" src="${urlP185(k)}">`:`<span class="no181">👤</span>`}<b>${esc(n)}</b><small class="rl185">${esc(r)}</small><small>${esc(k+V185.ext)}</small></div>`;};
 	const sec=(h,rows)=>`<h4>${esc(h)} <em>${rows.filter(p=>HAVEP185[slug185(p.n)]===1).length} / ${rows.length}</em></h4><div class="bg-181 pg185">${rows.map(p=>t(slug185(p.n),p.n,p.r,p.r)).join("")}</div>`;
-	return sec("1 · The Virelli family — the same in every game",Gp.fam)+sec("2 · Contacts and first recruits — the same in every game",Gp.con)
-		+`<h4>3 · The pools — the gangs, the clubs and the syndicates (new names in every game) <em>${Gp.pools.filter(p=>p.have).length} / ${Gp.pools.length}</em></h4><div class="bg-181 pg185">${Gp.pools.map(p=>{const f=(POOL185[p.k]||[])[0];
+	return sec("1 · The Virelli family tree",Gp.fam)+sec("2 · Friends: contacts and first recruits",Gp.con)+["gang","biker","syn"].map((k,i)=>sec((3+i)+" · The leadership — "+KIND185[k],Gp.heads.filter(p=>p.kind===k))).join("")+sec("6 · The parish families",Gp.par)
+		+`<h4>7 · The pools — everyone else of the gangs, the clubs and the syndicates <em>${Gp.pools.filter(p=>p.have).length} / ${Gp.pools.length}</em></h4><div class="bg-181 pg185">${Gp.pools.map(p=>{const f=(POOL185[p.k]||[])[0];
 			return `<div class="tl181 pt185 ${f?"y":"n"}" data-tip="${esc(poolDesc185(p.k))}">${f?`<img alt="" loading="lazy" draggable="false" src="${urlP185(f)}">`:`<span class="no181">👥</span>`}<b>${p.have} of ${p.want} · ${num(p.c,0)} people</b><small>${esc(p.k+"_01"+V185.ext)}</small></div>`;}).join("")}</div>`
-		+sec("4 · This game's heads of the organisations — these names live in this game only",Gp.heads);}
-function scanP185(){const Gp=groups185(),keys=[];Gp.fam.concat(Gp.con,Gp.heads).forEach(p=>keys.push(slug185(p.n)));Gp.pools.forEach(p=>{for(let i=1;i<=V185.max;i++){const s=String(i).padStart(2,"0");keys.push(p.k+"_"+s,p.k.replace(/_[ymo]$/,"")+"_"+s);}});
+;}
+function scanP185(){const Gp=groups185(),keys=[];Gp.fam.concat(Gp.con,Gp.heads,Gp.par).forEach(p=>keys.push(slug185(p.n)));Gp.pools.forEach(p=>{for(let i=1;i<=V185.max;i++){const s=String(i).padStart(2,"0");keys.push(p.k+"_"+s,p.k.replace(/_[ymo]$/,"")+"_"+s);}});
 	const todo=[...new Set(keys)].filter(k=>k&&HAVEP185[k]!==1);let left=todo.length,found=0;const fresh=[];
 	const done=()=>{if(--left>0)return;knowP185(fresh);keepP185();if($("#modal.on .bk-181"))book181(true);toast(found?found+" new portrait"+(found===1?"":"s")+" found":"No new pictures in "+V185.dir);};
 	if(!todo.length){left=1;done();return;}
@@ -43133,6 +43135,19 @@ function watch185(day){if(MAPWIN||DRY112)return;const V=v185Fix(),first=!V.pl;if
 	if(top){const s=V185.steps[top.st-1];moment182("m_hold_"+s,"◐",(s>=100?"The whole of ":s>=75?"Three quarters of ":s>=50?"Half of ":"A quarter of ")+top.city,"Our hold on "+top.city+" has passed "+s+" % — the ground and the market together (the map: ◐ the hold).");}}
 {const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);try{watch185(day);}catch(e){console.warn("v185 watch",e);}return r;};}
 /* ===================== end v185 ===================== */
+/* ===================== v186: the same people in every new game (Session 112) =====================
+   The owner: "the leadership trees of the gangs, the MCs and organised crime should have pictures, by who the people are in their profile".
+   Until now the people of the organisation trees, the street bosses and every person's look lines were dealt by the game's seed: a new game
+   had new leaders, so a portrait by name fitted one save only. A game started from v186 on draws these from one fixed seed (`V186.seed`):
+   the trees' names (`trees118b`), the street bosses (`genPeople`), the look and face streams (`rr119`, `pp109`) and the fallback age
+   (`age44`) — five changes in place, each `sd186()` for `G.seed`. A name the game's own townspeople already carry is still passed over,
+   so a few of the thousands can differ from game to game. A running save keeps its own people (golden rule 25): `G.v186.fix` is 0 for
+   every state that did not come fresh from `newState()` in this window, and is stored the first time it is asked. */
+const V186={seed:"GG-EVERY-GAME"};let NEW186=null;
+{const _n=newState;newState=function(){const o=_n.apply(this,arguments);NEW186=o;return o;};}
+function v186Fix(){if(!G.v186||typeof G.v186!=="object")G.v186={fix:G===NEW186?1:0};return G.v186;}
+function sd186(){try{if(G&&v186Fix().fix)return V186.seed;}catch(e){}return (G&&G.seed)||"";}
+/* ===================== end v186 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */

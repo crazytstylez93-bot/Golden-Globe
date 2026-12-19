@@ -33,12 +33,12 @@ T(r.inside&&r.own>=38,"the view stays inside the screen; "+r.own+" buildings sho
 /* 2 */
 r=await p.evaluate(()=>{document.querySelector('[data-v185="ppl"]').click();const P=document.querySelector('#modal .bk-181'),W=P.querySelector('.bw181');const Gp=groups185();
  const minors=reg118().rows.filter(x=>x.src==="fam"&&age44(x.n)<18).map(x=>x.n);const names=[...W.querySelectorAll('.tl181 b')].map(b=>b.textContent);const t=text185();
- return {h:W.querySelectorAll('h4').length,fam:Gp.fam.length,con:Gp.con.length,pools:Gp.pools.length,heads:Gp.heads.length,all:Gp.all.length,minors:minors.length,leak:minors.filter(n=>names.includes(n)||t.includes(slug185(n)+".webp")),
+ return {h:W.querySelectorAll('h4').length,fam:Gp.fam.length,con:Gp.con.length,pools:Gp.pools.length,heads:Gp.heads.length,par:Gp.par.length,all:Gp.all.length,minors:minors.length,leak:minors.filter(n=>names.includes(n)||t.includes(slug185(n)+".webp")),
   tiles:W.querySelectorAll('.tl181').length,luis:names.includes("Luis Virelli"),file:[...W.querySelectorAll('.tl181 small')].some(s=>s.textContent==="nonna_mamma_lupa_virelli.webp"),
   ii:P.querySelectorAll('.bh181 .ii, .bh181 [data-ii], .bh181 .i').length,slug:[slug185("Julián “Taxas” Portíllo"),slug185("Nonna “Mamma Lupa” Virelli"),slug185("  O'Neil-Smith Jr. ")],btn:document.querySelector('#list181').textContent,inside:P.getBoundingClientRect().bottom<=innerHeight+1,
-  txt:[/=== The Virelli family/.test(t),/pool_gang_latino_m_y_01\.webp/.test(t),/This game only — the motorcycle clubs/.test(t),t.split("\n").length],poolTxt:poolDesc185("pool_syn_it_f_m"),d:desc185(Gp.fam[1])};});
-T(r.h===4&&r.tiles===r.fam+r.con+r.pools+r.heads,"people: four groups, a tile each ("+[r.fam,r.con,r.pools,r.heads].join(" + ")+" = "+r.tiles+")");
-T(r.fam===32-r.minors&&r.minors===5&&!r.leak.length&&r.luis,"the family's adults only: "+r.fam+" of 32, no minor on the page or in the descriptions "+JSON.stringify(r.leak));
+  txt:[/=== The Virelli family tree/.test(t),/pool_gang_latino_m_y_01\.webp/.test(t),/The leadership — the motorcycle clubs/.test(t)&&/Everyone — organised crime/.test(t),t.split("\n").length],poolTxt:poolDesc185("pool_syn_it_f_m"),d:desc185(Gp.fam[1])};});
+T(r.h===7&&r.tiles===r.fam+r.con+r.pools+r.heads+r.par,"people: seven groups, a tile each ("+[r.fam,r.con,r.heads,r.par,r.pools].join(" + ")+" = "+r.tiles+")");
+T(r.fam===32&&r.luis&&r.par>=700,"the family tree whole ("+r.fam+"), the parish "+r.par);
 T(r.con>=51&&r.pools>=20&&r.heads>=100&&r.all>=8000,"contacts and first recruits "+r.con+", pools "+r.pools+", heads "+r.heads+", everyone of the organisations "+r.all);
 T(r.slug[0]==="julian_taxas_portillo"&&r.slug[1]==="nonna_mamma_lupa_virelli"&&r.slug[2]==="o_neil_smith_jr"&&r.file,"a file name is the name in small letters with underscores "+JSON.stringify(r.slug));
 T(/DESCRIPTIONS/.test(r.btn)&&r.txt[0]&&r.txt[1]&&r.txt[2]&&r.txt[3]>8000&&r.inside,"⬇ DESCRIPTIONS gives the family, the pools and this game's people ("+r.txt[3]+" lines)");
