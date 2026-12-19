@@ -2,16 +2,16 @@
 
 Group 1 was restarted from picture 1 on 19 December 2026 after the owner rejected the previous visual interpretation. Old Group 1 art is superseded and excluded from this count. The earlier b_piz.webp was replaced after review because its storefront sign was too large and the interior overexposed. The replacement occupies the same Group 2 slot, not an additional picture. Corrections replace existing slots rather than adding to the total.
 
-## Progress — 74/206 generated (35.9%)
+## Progress — 135/206 generated (65.5%)
 
 | Group | Category | Generated | Total | Batch range |
 |---:|---|---:|---:|---|
 | 1 | Building types | 30 | 30 | 1–6 |
 | 2 | Individual buildings | 39 | 39 | 7–14 |
 | 3 | Holdings | 5 | 5 | 15–15 |
-| 4 | The Path — Chapters | 0 | 20 | 16–19 |
-| 5 | Stories | 0 | 28 | 20–25 |
-| 6 | Stories without individual pictures | 0 | 13 | 26–28 |
+| 4 | The Path — Chapters | 20 | 20 | 16–19 |
+| 5 | Stories | 28 | 28 | 20–25 |
+| 6 | Stories without individual pictures | 13 | 13 | 26–28 |
 | 7 | Other files and popups | 0 | 27 | 29–34 |
 | 8 | Ranks | 0 | 14 | 35–37 |
 | 9 | Moments | 0 | 30 | 38–43 |
@@ -216,81 +216,81 @@ All holdings have a ground-floor visitor reception and directory, one designated
 | 4 | 15 | Sangue Verde Agrotek | `h_sva.webp` | Generated — visually/technically checked; awaiting owner review |
 | 5 | 15 | Virelli Construction | `h_vcn.webp` | Generated — visually/technically checked; awaiting owner review |
 
-### Group 4 — The Path — Chapters (0/20)
+### Group 4 — The Path — Chapters (20/20)
 
 | # | Batch | Picture | File | Status |
 |---:|---:|---|---|---|
-| 1 | 16 | Chapter 1 · Corner Crew | `story_c113_0.webp` | Pending |
-| 2 | 16 | Chapter 2 · Block Hold | `story_c113_1.webp` | Pending |
-| 3 | 16 | Chapter 3 · District Edge | `story_c113_2.webp` | Pending |
-| 4 | 16 | Chapter 4 · Power Play | `story_c113_3.webp` | Pending |
-| 5 | 16 | Chapter 5 · Full City Lock | `story_c113_4.webp` | Pending |
-| 6 | 17 | Chapter 6 · The Crypt | `story_c113_5.webp` | Pending |
-| 7 | 17 | Chapter 7 · The Seed | `story_c113_6.webp` | Pending |
-| 8 | 17 | Chapter 8 · The Alchemist | `story_c113_7.webp` | Pending |
-| 9 | 17 | Chapter 9 · A Second State | `story_c113_8.webp` | Pending |
-| 10 | 17 | Chapter 10 · State Cartel | `story_c113_9.webp` | Pending |
-| 11 | 18 | Chapter 11 · Multi-State | `story_c113_10.webp` | Pending |
-| 12 | 18 | Chapter 12 · National | `story_c113_11.webp` | Pending |
-| 13 | 18 | Chapter 13 · Multi-National | `story_c113_12.webp` | Pending |
-| 14 | 18 | Chapter 14 · Continental | `story_c113_13.webp` | Pending |
-| 15 | 18 | Chapter 15 · Global | `story_c113_14.webp` | Pending |
-| 16 | 19 | Chapter 16 · Hyper-Cartel | `story_c113_15.webp` | Pending |
-| 17 | 19 | Chapter 17 · Shadow Empire | `story_c113_16.webp` | Pending |
-| 18 | 19 | Chapter 18 · Phantom State | `story_c113_17.webp` | Pending |
-| 19 | 19 | Chapter 19 · Cartel Dominion | `story_c113_18.webp` | Pending |
-| 20 | 19 | Chapter 20 · Sovereign World Order | `story_c113_19.webp` | Pending |
+| 1 | 16 | Chapter 1 · Corner Crew | `story_c113_0.webp` | Generated — visually/technically checked; awaiting owner review |
+| 2 | 16 | Chapter 2 · Block Hold | `story_c113_1.webp` | Generated — visually/technically checked; awaiting owner review |
+| 3 | 16 | Chapter 3 · District Edge | `story_c113_2.webp` | Generated — visually/technically checked; awaiting owner review |
+| 4 | 16 | Chapter 4 · Power Play | `story_c113_3.webp` | Generated — visually/technically checked; awaiting owner review |
+| 5 | 16 | Chapter 5 · Full City Lock | `story_c113_4.webp` | Generated — visually/technically checked; awaiting owner review |
+| 6 | 17 | Chapter 6 · The Crypt | `story_c113_5.webp` | Generated — visually/technically checked; awaiting owner review |
+| 7 | 17 | Chapter 7 · The Seed | `story_c113_6.webp` | Generated — visually/technically checked; awaiting owner review |
+| 8 | 17 | Chapter 8 · The Alchemist | `story_c113_7.webp` | Generated — visually/technically checked; awaiting owner review |
+| 9 | 17 | Chapter 9 · A Second State | `story_c113_8.webp` | Generated — visually/technically checked; awaiting owner review |
+| 10 | 17 | Chapter 10 · State Cartel | `story_c113_9.webp` | Generated — visually/technically checked; awaiting owner review |
+| 11 | 18 | Chapter 11 · Multi-State | `story_c113_10.webp` | Generated — visually/technically checked; awaiting owner review |
+| 12 | 18 | Chapter 12 · National | `story_c113_11.webp` | Generated — visually/technically checked; awaiting owner review |
+| 13 | 18 | Chapter 13 · Multi-National | `story_c113_12.webp` | Generated — visually/technically checked; awaiting owner review |
+| 14 | 18 | Chapter 14 · Continental | `story_c113_13.webp` | Generated — visually/technically checked; awaiting owner review |
+| 15 | 18 | Chapter 15 · Global | `story_c113_14.webp` | Generated — visually/technically checked; awaiting owner review |
+| 16 | 19 | Chapter 16 · Hyper-Cartel | `story_c113_15.webp` | Generated — visually/technically checked; awaiting owner review |
+| 17 | 19 | Chapter 17 · Shadow Empire | `story_c113_16.webp` | Generated — visually/technically checked; awaiting owner review |
+| 18 | 19 | Chapter 18 · Phantom State | `story_c113_17.webp` | Generated — visually/technically checked; awaiting owner review |
+| 19 | 19 | Chapter 19 · Cartel Dominion | `story_c113_18.webp` | Generated — visually/technically checked; awaiting owner review |
+| 20 | 19 | Chapter 20 · Sovereign World Order | `story_c113_19.webp` | Generated — visually/technically checked; awaiting owner review |
 
-### Group 5 — Stories (0/28)
-
-| # | Batch | Picture | File | Status |
-|---:|---:|---|---|---|
-| 1 | 20 | The Clip | `story_clip.webp` | Pending |
-| 2 | 20 | Glass on the Floor | `story_window.webp` | Pending |
-| 3 | 20 | Adri's Warehouse | `story_adri.webp` | Pending |
-| 4 | 20 | The Broker's Price | `story_price.webp` | Pending |
-| 5 | 20 | Wax and Bibles | `story_wax.webp` | Pending |
-| 6 | 21 | War by Proxy | `story_proxy.webp` | Pending |
-| 7 | 21 | Nonna Notices | `story_nonna.webp` | Pending |
-| 8 | 21 | Angelo Wants In | `story_angelo.webp` | Pending |
-| 9 | 21 | Paolo's Offer | `story_paolo.webp` | Pending |
-| 10 | 21 | The Renta Collector | `story_renta.webp` | Pending |
-| 11 | 22 | Payback | `story_payback.webp` | Pending |
-| 12 | 22 | Street Talk | `story_tip.webp` | Pending |
-| 13 | 22 | Out of Chino | `story_machete.webp` | Pending |
-| 14 | 22 | Destiny's Invitation | `story_destiny.webp` | Pending |
-| 15 | 22 | A Detective Sniffing | `story_detective.webp` | Pending |
-| 16 | 23 | The Federal File | `story_feds.webp` | Pending |
-| 17 | 23 | The Crypt | `story_crypt.webp` | Pending |
-| 18 | 23 | Across the State Line | `story_state1.webp` | Pending |
-| 19 | 23 | A Voice from Abroad | `story_abroad.webp` | Pending |
-| 20 | 23 | They Came to the Pizzeria | `story_war.webp` | Pending |
-| 21 | 24 | A New Name | `story_tierup.webp` | Pending |
-| 22 | 24 | A new step in a city | `story_citystep.webp` | Pending |
-| 23 | 24 | Frankie Asks | `story_cousin.webp` | Pending |
-| 24 | 24 | A word in private | `story_loyal.webp` | Pending |
-| 25 | 24 | Nonna Knows | `story_nonna22.webp` | Pending |
-| 26 | 25 | The Last Sunday of Mamma Lupa | `story_mlupa23.webp` | Pending |
-| 27 | 25 | They Came for one of ours | `story_tgt23.webp` | Pending |
-| 28 | 25 | Whispers at the Table | `story_aff44.webp` | Pending |
-
-### Group 6 — Stories without individual pictures (0/13)
+### Group 5 — Stories (28/28)
 
 | # | Batch | Picture | File | Status |
 |---:|---:|---|---|---|
-| 1 | 26 | Any story · rain | `mood_rain.webp` | Pending |
-| 2 | 26 | Any story · cops | `mood_cops.webp` | Pending |
-| 3 | 26 | Any story · church | `mood_church.webp` | Pending |
-| 4 | 26 | Any story · sea | `mood_sea.webp` | Pending |
-| 5 | 26 | Any story · smoke | `mood_smoke.webp` | Pending |
-| 6 | 27 | Any story · night | `mood_night.webp` | Pending |
-| 7 | 27 | Any story · fire | `mood_fire.webp` | Pending |
-| 8 | 27 | Main story | `kind_main.webp` | Pending |
-| 9 | 27 | Family story | `kind_fam.webp` | Pending |
-| 10 | 27 | A quest | `kind_quest.webp` | Pending |
-| 11 | 28 | Trouble | `kind_trouble.webp` | Pending |
-| 12 | 28 | A temptation | `kind_tempt.webp` | Pending |
-| 13 | 28 | The Don decides | `kind_don.webp` | Pending |
+| 1 | 20 | The Clip | `story_clip.webp` | Generated — visually/technically checked; awaiting owner review |
+| 2 | 20 | Glass on the Floor | `story_window.webp` | Generated — visually/technically checked; awaiting owner review |
+| 3 | 20 | Adri's Warehouse | `story_adri.webp` | Generated — visually/technically checked; awaiting owner review |
+| 4 | 20 | The Broker's Price | `story_price.webp` | Generated — visually/technically checked; awaiting owner review |
+| 5 | 20 | Wax and Bibles | `story_wax.webp` | Generated — visually/technically checked; awaiting owner review |
+| 6 | 21 | War by Proxy | `story_proxy.webp` | Generated — visually/technically checked; awaiting owner review |
+| 7 | 21 | Nonna Notices | `story_nonna.webp` | Generated — visually/technically checked; awaiting owner review |
+| 8 | 21 | Angelo Wants In | `story_angelo.webp` | Generated — visually/technically checked; awaiting owner review |
+| 9 | 21 | Paolo's Offer | `story_paolo.webp` | Generated — visually/technically checked; awaiting owner review |
+| 10 | 21 | The Renta Collector | `story_renta.webp` | Generated — visually/technically checked; awaiting owner review |
+| 11 | 22 | Payback | `story_payback.webp` | Generated — visually/technically checked; awaiting owner review |
+| 12 | 22 | Street Talk | `story_tip.webp` | Generated — visually/technically checked; awaiting owner review |
+| 13 | 22 | Out of Chino | `story_machete.webp` | Generated — visually/technically checked; awaiting owner review |
+| 14 | 22 | Destiny's Invitation | `story_destiny.webp` | Generated — visually/technically checked; awaiting owner review |
+| 15 | 22 | A Detective Sniffing | `story_detective.webp` | Generated — visually/technically checked; awaiting owner review |
+| 16 | 23 | The Federal File | `story_feds.webp` | Generated — visually/technically checked; awaiting owner review |
+| 17 | 23 | The Crypt | `story_crypt.webp` | Generated — visually/technically checked; awaiting owner review |
+| 18 | 23 | Across the State Line | `story_state1.webp` | Generated — visually/technically checked; awaiting owner review |
+| 19 | 23 | A Voice from Abroad | `story_abroad.webp` | Generated — visually/technically checked; awaiting owner review |
+| 20 | 23 | They Came to the Pizzeria | `story_war.webp` | Generated — visually/technically checked; awaiting owner review |
+| 21 | 24 | A New Name | `story_tierup.webp` | Generated — visually/technically checked; awaiting owner review |
+| 22 | 24 | A new step in a city | `story_citystep.webp` | Generated — visually/technically checked; awaiting owner review |
+| 23 | 24 | Frankie Asks | `story_cousin.webp` | Generated — visually/technically checked; awaiting owner review |
+| 24 | 24 | A word in private | `story_loyal.webp` | Generated — visually/technically checked; awaiting owner review |
+| 25 | 24 | Nonna Knows | `story_nonna22.webp` | Generated — visually/technically checked; awaiting owner review |
+| 26 | 25 | The Last Sunday of Mamma Lupa | `story_mlupa23.webp` | Generated — visually/technically checked; awaiting owner review |
+| 27 | 25 | They Came for one of ours | `story_tgt23.webp` | Generated — visually/technically checked; awaiting owner review |
+| 28 | 25 | Whispers at the Table | `story_aff44.webp` | Generated — visually/technically checked; awaiting owner review |
+
+### Group 6 — Stories without individual pictures (13/13)
+
+| # | Batch | Picture | File | Status |
+|---:|---:|---|---|---|
+| 1 | 26 | Any story · rain | `mood_rain.webp` | Generated — visually/technically checked; awaiting owner review |
+| 2 | 26 | Any story · cops | `mood_cops.webp` | Generated — visually/technically checked; awaiting owner review |
+| 3 | 26 | Any story · church | `mood_church.webp` | Generated — visually/technically checked; awaiting owner review |
+| 4 | 26 | Any story · sea | `mood_sea.webp` | Generated — visually/technically checked; awaiting owner review |
+| 5 | 26 | Any story · smoke | `mood_smoke.webp` | Generated — visually/technically checked; awaiting owner review |
+| 6 | 27 | Any story · night | `mood_night.webp` | Generated — visually/technically checked; awaiting owner review |
+| 7 | 27 | Any story · fire | `mood_fire.webp` | Generated — visually/technically checked; awaiting owner review |
+| 8 | 27 | Main story | `kind_main.webp` | Generated — visually/technically checked; awaiting owner review |
+| 9 | 27 | Family story | `kind_fam.webp` | Generated — visually/technically checked; awaiting owner review |
+| 10 | 27 | A quest | `kind_quest.webp` | Generated — visually/technically checked; awaiting owner review |
+| 11 | 28 | Trouble | `kind_trouble.webp` | Generated — visually/technically checked; awaiting owner review |
+| 12 | 28 | A temptation | `kind_tempt.webp` | Generated — visually/technically checked; awaiting owner review |
+| 13 | 28 | The Don decides | `kind_don.webp` | Generated — visually/technically checked; awaiting owner review |
 
 ### Group 7 — Other files and popups (0/27)
 
@@ -439,21 +439,46 @@ Guarded apartment complex: `b_tblk.webp` is the large whole-block trap asset; po
 ## Groups 3–4 generation log
 
 - Batch 15: 5/5 verified holding banners.
-- Batch 16: 0/5 verified Path banners.
-- Batch 17: 0/5 verified Path banners.
-- Batch 18: 0/5 verified Path banners.
-- Batch 19: 0/5 verified Path banners.
+- Batch 16: 5/5 verified Path banners.
+- Batch 17: 5/5 verified Path banners.
+- Batch 18: 5/5 verified Path banners.
+- Batch 19: 5/5 verified Path banners.
 
 All finished banners match the actual H35 holding IDs or CH113 / LADDER113 chapter IDs in GOLDEN_GLOBE(2).html; names and file format checked, distinct from all earlier groups. No HTML changes. Holding illustrations show real corporate reception/administration headquarters, branch directories in H35 order, and executive office access; individual upper-floor branch offices are not artificially exposed in one picture. Branch emblem variants are painted interpretations of the existing artwork. The 20 Path banners are 2026 narrative illustrations, not instructional depictions. The CHX113B chapter scenes and LADDER113 chapter names/arc are the references; no invented chapter names, UI, or title text in banners.
 
+- Chapter 8 (The Alchemist): original windowed display-room rendition rejected; replaced by a private, solid-walled research-room scene. Same slot, not an extra image.
+
 **Group 3 complete: 5/5.**
 
-## Next batch (Batch 16 of 43) — Group 4: The Path — Chapters
+**Group 4 complete: 20/20.**
+
+
+## Groups 5–6 generation log
+
+- Batch 20: 5/5 verified story banners.
+- Batch 21: 5/5 verified story banners.
+- Batch 22: 5/5 verified story banners.
+- Batch 23: 5/5 verified story banners.
+- Batch 24: 5/5 verified story banners.
+- Batch 25: 3/3 verified story banners.
+- Batch 26: 5/5 verified story banners.
+- Batch 27: 5/5 verified story banners.
+- Batch 28: 3/3 verified story banners.
+
+All finished story banners match STX181, MOODX181 and KINDX181; names and file format checked, distinct from all earlier groups. The pictures follow the story atmosphere with recognizable recurring characters where references exist and fictional scene interpretations otherwise. Explicitly non-instructional storytelling. No HTML changes.
+
+**Integration note:** The existing story181 selector prefers story_<id>, then mood_<value>, then kind_<type>. MOODX181 advertises church and fire; mood112 currently emits candle for church-related words and smoke for fire-related words. Preserve the exact checklist filenames mood_church.webp and mood_fire.webp. The Group 6 Claude brief explains the visual-only alias and explicit fire fallback routing; no additional files or altered mechanics.
+
+**Group 5 complete: 28/28.**
+
+**Group 6 complete: 13/13.**
+
+## Next batch (Batch 29 of 43) — Group 7: Other files and popups
 
 | # | Picture | Filename |
 |---:|---|---|
-| 1 | Chapter 1 · Corner Crew | `story_c113_0.webp` |
-| 2 | Chapter 2 · Block Hold | `story_c113_1.webp` |
-| 3 | Chapter 3 · District Edge | `story_c113_2.webp` |
-| 4 | Chapter 4 · Power Play | `story_c113_3.webp` |
-| 5 | Chapter 5 · Full City Lock | `story_c113_4.webp` |
+| 1 | A holding's papers | `pop_holding.webp` |
+| 2 | Buying a property | `pop_buy.webp` |
+| 3 | The vehicles | `pop_fleet.webp` |
+| 4 | The guards | `pop_guards.webp` |
+| 5 | Guards of a city | `pop_cityguards.webp` |

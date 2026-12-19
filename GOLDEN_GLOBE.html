@@ -42852,7 +42852,7 @@ function dress181(P){try{if(!P||P.dataset.d181)return;const k=P.dataset.f114;if(
 		back181(P,key);}catch(e){console.warn("v181",e);}}
 {const _a=apply114;apply114=function(P){const r=_a.apply(this,arguments);if(P&&P.dataset&&P.dataset.f114)dress181(P);return r;};}
 function story181(o){const P=$("#modal > .pop.k112"),A=P&&P.querySelector(":scope > .art");if(!A||!o||A.querySelector(".ar181"))return;const tm=mood112(o.title||""),mood=tm!=="night"?tm:mood112([].concat(o.text||[]).join(" "));
-	const key=pick181(["story_"+o.id,"mood_"+mood,"kind_"+(P.dataset.k112||"main")]);if(!key)return;const im=mk181(key,"ar181"),sv=A.querySelector(":scope > svg");
+	const key=pick181(chain184(o,mood,P.dataset.k112||"main"));if(!key)return;const im=mk181(key,"ar181"),sv=A.querySelector(":scope > svg");
 	if(sv){const z=getComputedStyle(sv).zIndex;if(z!=="auto")im.style.zIndex=z;sv.after(im);}else A.prepend(im);A.classList.add("ha181");A.dataset.lb181=key;A.dataset.tip="Click: the picture, large";back181(P,key);
 	/* the band grows into the room the poster leaves on this screen, never past it (a poster already zoomed down keeps its band) */
 	try{if(!P.style.zoom){const room=Math.floor(innerHeight*V112.fill-P.scrollHeight),h=A.offsetHeight,add=Math.max(0,Math.min(V181.art-h,room));if(add>8)A.style.height=(h+add)+"px";}}catch(e){}}
@@ -42996,6 +42996,32 @@ function wide183(P){try{if(!P||!P.dataset||!P.dataset.f114||P.dataset.w183)retur
 		fit114(P);}catch(e){console.warn("v183",e);}}
 {const _a=apply114;apply114=function(P){const r=_a.apply(this,arguments);if(P&&P.dataset&&P.dataset.f114)wide183(P);return r;};}
 /* ===================== end v183 ===================== */
+
+/* ===================== v184 (Session 112): a story's picture whole, and the right one =====================
+   1. A poster with a painted picture shows it whole (16:9) at the right of its band; the band behind it is the same picture, soft and dark, so the title stays readable.
+   2. The chain of pictures (in place in story181): the story's own, then its mood — a church story reaches mood_church, a fire mood_fire — then its kind;
+      a story with no mood of its own shows the picture of its kind before the plain night street.
+   3. The first poster of a session gets its picture too: the list of pictures can arrive after the poster is drawn. No saved state. */
+const V184={pad:12};
+const FIRE184=/\b(on fire|set fire|sets fire|a fire|the fire|blaze|flames?|burning|arson|torched|firebomb\w*)\b/i;
+function chain184(o,mood,kind){const raw=String(o&&o.id),base=raw.replace(/-\d+$/,""),own=["story_"+raw].concat(base!==raw?["story_"+base]:[]),k="kind_"+kind;/* a story in steps (a city's ten steps) carries "-<step>": it shows its story's picture */
+	if(mood==="night")return own.concat([k,"mood_night"]);
+	let m=["mood_"+mood];if(mood==="candle")m=["mood_church","mood_candle"];
+	else if(mood==="smoke"&&FIRE184.test([o&&o.title||""].concat(o&&o.text||[]).join(" ")))m=["mood_fire","mood_smoke"];
+	return own.concat(m,[k]);}
+let LAST184=null;
+function whole184(){const P=$("#modal > .pop.k112"),A=P&&P.querySelector(":scope > .art.ha181");if(!A||A.querySelector(".wh184"))return;const key=A.dataset.lb181;if(!key||HAVE181[key]!==1)return;
+	const h=A.offsetHeight,w=Math.round((h-2*V184.pad)*16/9);if(w<200)return;/* the band's height is set; its width is not yet (the poster widens after it is built) */
+	const im=mk181(key,"wh184");im.addEventListener("error",()=>{A.classList.remove("w184");});A.appendChild(im);A.style.setProperty("--pw184",w+"px");A.style.setProperty("--pd184",V184.pad+"px");A.classList.add("w184");
+	requestAnimationFrame(()=>grow184(P));}
+/* once the poster has its final width, the band takes the room the screen still leaves: one frame after the build and after a fit, once a poster */
+function grow184(P){try{const A=P&&P.querySelector(":scope > .art.w184");if(!A||!A.isConnected||P.style.zoom||A.dataset.g184)return;const room=Math.floor(innerHeight*V112.fill-P.scrollHeight),h=A.offsetHeight,add=Math.max(0,Math.min(V181.art-h,room));
+		if(add>8){A.dataset.g184="1";A.style.height=(h+add)+"px";A.style.setProperty("--pw184",Math.round((h+add-2*V184.pad)*16/9)+"px");}}catch(e){}}
+{const _f=fit112;fit112=function(P){const r=_f.apply(this,arguments);grow184(P);return r;};}
+{const _b=build112;build112=function(o){const r=_b.apply(this,arguments);try{if(o)LAST184=o;whole184();}catch(e){console.warn("v184",e);}return r;};}
+{const _k=know181;know181=function(){const r=_k.apply(this,arguments);
+	try{const P=$("#modal.on > .pop.k112"),A=P&&P.querySelector(":scope > .art");if(A&&LAST184&&!A.classList.contains("ha181")&&!A.querySelector(".ar181")){story181(LAST184);whole184();}}catch(e){console.warn("v184",e);}return r;};}
+/* ===================== end v184 ===================== */
 
 boot();</script>
 <style id="lc-universal-theme">
@@ -47494,6 +47520,15 @@ body.fs81b #mo182{visibility:hidden!important}
 /* the same picture behind the file: soft and dim, so its signs and faces never read through the text */
 #modal .pop.w183 > .bg181.ok{opacity:.2;filter:blur(16px) saturate(.85)}
 /* end v183 css */
+/* v184: a story's picture whole */
+#modal .pop.k112 > .art.w184 > .ar181{filter:blur(14px) brightness(.72) saturate(.95);transform:scale(1.12)}
+/* a poster that can be put off has its ✕ in the band's corner: the picture stands left of it, never under it */
+#modal .pop.k112 > .art.w184:has(> .x111){--xr184:46px}
+#modal .pop.k112 > .art.w184 > .wh184{position:absolute;right:calc(var(--pd184,12px) + var(--xr184,0px));top:var(--pd184,12px);height:calc(100% - 2*var(--pd184,12px));width:var(--pw184);max-width:50%;object-fit:cover;z-index:5;
+	border:2px solid #c9a24a;border-radius:6px;box-shadow:0 0 0 1px #000,0 8px 22px #000c;box-sizing:border-box}
+#modal .pop.k112 > .art.w184 h3{max-width:calc(100% - var(--pw184) - 44px - var(--xr184,0px))}
+#modal .pop.k112 > .art.w184 .when{right:calc(var(--pw184) + 30px + var(--xr184,0px))!important}
+/* end v184 css */
 
 
 
