@@ -69,7 +69,7 @@ r=await p.evaluate(()=>{const V=v190Fix();if(!V.acc.Italy)open190("Italy");docum
  const iv=v.querySelector('[data-iv190="Italy"]');iv.click();out.off=V.acc.Italy.inv===0;V.acc.Italy.inv=1;V.inv.length=0;const R=rows187();out.pics=R.length;out.all=["story_subpoena","story_ribbon_clinic","story_ribbon_hall","story_ribbon_school","story_ribbon_church"].every(k=>R.some(x=>x.k===k&&x.d.length>40));return out;});
 T(r.rows>=2&&r.send>=1&&r.lend>=1&&r.prj>=4&&r.from>=1&&r.off&&r.tut&&r.ic,"Finances › The Books › Banks Abroad: a row a country with SEND, LEND and the invoices switch; the four projects, one payable from the account");
 T(r.fit&&r.wide,"the page fits one view");
-T(r.pics===108&&r.all,"each of the five pop-ups has its own picture row ("+r.pics+" rows)");
+T(r.pics===109&&r.all,"each of the five pop-ups has its own picture row ("+r.pics+" rows)");
 if(process.env.SHOT){await p.waitForTimeout(600);await p.evaluate(()=>manage("fin","Banks Abroad"));await p.waitForTimeout(600);await p.screenshot({path:path.resolve(__dirname,'../../docs/reference/v62/v190_abroad.jpg'),type:'jpeg',quality:82});}
 
 console.log("7. an old save");

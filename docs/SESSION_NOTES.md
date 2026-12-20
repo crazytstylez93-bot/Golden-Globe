@@ -3278,3 +3278,20 @@ Every area of the map in view — continent, country, state / province, city (a 
 
 **Tests.** `v193.js` 23 checks at both heights (group `money`). Run on this file: `v193` at 1440 and 1294; `v192`, `v191`, `v190`, `v189`, `v67`, `v65`, `v81`, `v90` at 1440 passed; `dup.js` 0 twice; `reach.js` clean. The `money` and `look` groups were not run again on v193 — they run on the plan's last version (v194).
 
+### Session 112, thirteenth part — v194: the world (part 3 of `docs/NONPROFIT_PLAN.md`; the plan is complete)
+
+**What it is.** The third row of a non-profit's file (`more194`): 🏛️ The lobbying desk, 👁️ The watchdog, 🌍 Chapters. A card's line gains the grant, the watchdog's eyes and the chapters (`line194`).
+
+**The rules [PROPOSED, all in `V194`, `GRANT194`].**
+- **The lobbying desk** (`N.gr` {k, m, end, aud, d}): one grant a non-profit — City 8,000 a month (size City, a district or city official on our payroll), State 40,000 (size State, a state official), Federal 200,000 (size National, a federal official). The dinners cost 10% of the year and are spent either way (the deal sheet); the chance is 30% + half its trust + 10% for each further official, 90% at most; a lost bid waits 90 days. A grant runs 12 months, lands clean in the bank on the 1st, and explains as much again in anonymous gifts. At half time an auditor comes: trust 50 and no greedy cut, or the grant is gone and a money case (weight 8) opens.
+- **The watchdog** (`N.wd` 0–3): on a 1st with trust under 35 it steps up — a reporter (a headline, an alert), then the charity board's audit (anonymous gifts explain half, the grant is frozen), then a money file (`case189`, weight 10; back to the reporter). Trust 60 steps it down one a month. A benefit under watch that goes well is good press (`run193` wrapper).
+- **Chapters abroad** (`N.ch` [{c, d}]): a National non-profit opens 2, an International one 5, each in a country where we hold a bank account (`G.v190.acc`); 100,000, paid from that account if it can, else clean; +15% donors each (`cap192`).
+- **Relief appeals** (`relPop194`, the story pop-up "After the Storm", once an event): a storm of the world calendar in a country with a chapter — or in a city where a non-profit stands — raises 2 months of the size of the non-profits there. Four answers: a full appeal (10% to us, trust +5, image +3) · the appeal and a suitcase (our dirty cash rides in for 5%, to the account in that country when there is one; trust −5) · skim it (60% to us, trust −15, a reporter) · a quiet cheque of 10,000 from clean money (image +1). Each appeal leaves 2 knowledge.
+- **The international table** (`table194`, once): an International non-profit with 2 chapters — in every country with a chapter the government stands 5 closer (`rv163` wrapper) and its banks answer a prosecutor 10 points less readily (`ans190` wrapper); image +5.
+
+**In place.** v192: `cap192` (+ `chUp194`), `line192` (× `wdCut194`), `flush192` (the relief queue), `pop192` (`more194`, `bind194`); v193: `line193` (+ `line194`).
+
+**My calls, for the owner to weigh:** every number; a chapter is a line in the file, not a house on the map; "slower banks" is built as "their banks answer a prosecutor less readily"; the cheque leaves clean money only; one new picture row (the relief pop-up) — group 20 is 109 rows, the whole list 328.
+
+**Tests.** `v194.js` 21 checks at both heights (group `money`). Older tests brought in line: `v185` (328), `v187` (counts `SX194`), `v189`, `v190`, `v192` (109). RUNLINE
+

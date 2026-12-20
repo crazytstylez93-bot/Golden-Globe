@@ -20,7 +20,7 @@ The Virelli Foundation (the mother): three programmes, anonymous gifts explained
 7. **Projects as a ladder.** Each non-profit its own projects (a clinic wing, scholarships, a shelter, a museum hall): a finished one raises the size's cap, calms its district and unlocks a bigger benefit.
 8. **The donor circle.** People of the Registry become patrons at benefits: a monthly gift, a door they open, lost in a scandal.
 
-## Part 3 — the world (next: v194)
+## Part 3 — the world (v194) — **built** (Session 112; how: `docs/SESSION_NOTES.md` › "v194"). **The plan is complete: all ten ideas stand.**
 
 4. **The lobbying desk.** Favours with officials on our payroll win city, state and federal grants: clean money every month for a year, with an end date and an auditor.
 10. **The watchdog and the press.** One trust meter a non-profit, a journalist, an audit, then a money file; real work raises it. (Part 1 holds the simple form: trust, the question in the paper.)

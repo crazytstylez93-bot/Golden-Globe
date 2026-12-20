@@ -43762,9 +43762,9 @@ function setBoard192(id,k,n){const N=np192(id),P=BOARD192.find(p=>p[0]===k);if(!
 function seatBoard192(id,k){const N=np192(id),P=BOARD192.find(p=>p[0]===k);if(!N||!P)return;const back=()=>{manage("fin","Non-Profits");pop192(id);};seat98({id:"v192:"+id+":"+k,ic:P[1],title:P[2]+" — "+N.nm,sub:"The board of a non-profit — reads "+skn133(P[3]),role:k,put:n=>{setBoard192(id,k,n);},after:back,back});}
 {const _t=titles24;titles24=function(n){const out=_t.apply(this,arguments);try{if(Array.isArray(out)&&G.v192){const s=seatOf192(n);if(s){const P=BOARD192.find(p=>p[0]===s.k);out.push([P[1],P[2]+" of "+s.N.nm,0]);}}}catch(e){}return out;};}
 /* --- the two streams --- */
-function cap192(N){return Math.round(TIER192[N.t][1]*(1+capUp193(N)));}/* v193 (in place): finished projects raise the size */
+function cap192(N){return Math.round(TIER192[N.t][1]*(1+capUp193(N)+chUp194(N)));}/* v194 (in place): chapters abroad raise it too *//* v193 (in place): finished projects raise the size */
 /* dirty money this non-profit explains a month: its size's floor + what real donors gave last month, more with a treasurer */
-function line192(N){const T=bd192(N,"treas192");return Math.round((TIER192[N.t][2]+V192.ratio*(N.last||0))*(1+(T.on?V192.treas*T.sk:0)));}
+function line192(N){const T=bd192(N,"treas192");return Math.round((TIER192[N.t][2]+V192.ratio*(N.last||0))*(1+(T.on?V192.treas*T.sk:0))*wdCut194(N));}/* v194 (in place): under the charity board's audit it explains half */
 function adm192(N){const T=bd192(N,"treas192");return Math.max(V192.admMin,V192.adm-(T.on?V192.admTreas*T.sk:0));}
 function give192(id,amt){const N=np192(id);if(!N)return false;amt=Math.min(Math.round(+amt||0),Math.floor(G.dirty));if(!(amt>0)){toast("Nothing to give.");return false;}const line=line192(N),over=Math.max(0,N.in+amt-line)-Math.max(0,N.in-line);
 	G.dirty-=amt;N.pot+=amt;N.in+=amt;if(over>0){N.tr=Math.max(0,N.tr-over/Math.max(3000,line)*V192.overTr);log192(`${N.nm} took ${money(over)} more than it can explain: trust falls.`);}
@@ -43833,7 +43833,7 @@ function beqPop192(){const V=v192Fix(),B=V.beq;if(!B)return;const C=CAUSE192.fin
 		choices:[A_("In her name","Open the "+B.sur+" Bequest: a non-profit with her name, trust "+WAY192[4][4][0]+" from the first day. Choose its district within "+V192.beqDays+" days (Finances › Non-Profits).",()=>{log192(`Mrs. ${B.sur}'s will waits for a district.`);}),
 			B_("Into the Foundation","The money joins the mother's programmes: "+money(Math.round(B.amt/2))+" lands clean, image +1.",()=>{G.bank+=Math.round(B.amt/2);try{G.rep.image+=1;}catch(e){}V.beq=null;log192(`Mrs. ${B.sur}'s money joined the Foundation.`);}),
 			C_("Give it to the parish","Every dollar to the Father, in front of everybody. Image +3.",()=>{try{G.rep.image+=3;}catch(e){}V.beq=null;log192(`Mrs. ${B.sur}'s money went to the parish.`);})]});}
-function flush192(){if(MAPWIN||!G||!G.v192)return;const V=v192Fix();if(!V.q.length||$("#modal").classList.contains("on"))return;const x=V.q.shift();try{if(x.k==="scan")scanPop192(x);else if(x.k==="beq")beqPop192();}catch(e){console.warn("v192 pop",e);}}
+function flush192(){if(MAPWIN||!G||!G.v192)return;const V=v192Fix();if(!V.q.length||$("#modal").classList.contains("on"))return;const x=V.q.shift();try{if(x.k==="scan")scanPop192(x);else if(x.k==="beq")beqPop192();else if(x.k==="rel")relPop194(x);/* v194 (in place) */}catch(e){console.warn("v192 pop",e);}}
 function daily192(day){if(!G.v192&&!mother192())return;const V=v192Fix();if(V.beq&&V.beq.until<day)V.beq=null;if(dateOf(day).d===1&&day>0)month192(day);flush192();}
 {const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);if(MAPWIN)return r;try{daily192(day);}catch(e){console.warn("v192",e);}return r;};}
 /* --- the page: Finances › The Books › Non-Profits --- */
@@ -43872,13 +43872,13 @@ function pop192(id){const N=np192(id);if(!N)return;const C=causeOf192(N),line=li
 		<div><b>💰 Anonymous gifts</b><span>explains ${money(line)} a month · ${money(left)} left · ${Math.round(adm192(N)*100)}% kept · ${money(N.pot)} waiting</span>
 			<span><input type="number" min="0" step="1000" id="ga192" value="${Math.min(Math.floor(G.dirty),left)}" style="width:130px"> <button class="btn gold" id="gg192">GIVE</button></span></div>
 		<div><b>⬆ The next size</b><span>${N.t>=TIER192.length-1?"International: as large as a charity gets.":T[0]+": up to "+money(T[1])+" a month from real donors"}</span>
-			<span>${g?`<span class="lk192">🔒 ${esc(g)}</span>`:`<button class="buy g" data-gw192="${N.id}">⬆ ${esc(T[0].toUpperCase())} ${money(T[3])}</button>`}</span></div></div>${more193(N)}`;
+			<span>${g?`<span class="lk192">🔒 ${esc(g)}</span>`:`<button class="buy g" data-gw192="${N.id}">⬆ ${esc(T[0].toUpperCase())} ${money(T[3])}</button>`}</span></div></div>${more193(N)}${more194(N)}`;
 	pop62("np192:"+id,{ic:C[1],kick:"A NON-PROFIT OF THE FOUNDATION",title:esc(N.nm),body,foot:`<button class="buy r" data-cl192="1" data-tip="Wind it up. Gifts still waiting are lost.">✕ WIND IT UP</button>${btn62("CLOSE")}`,w:1240,cls:"po192"});
 	const M=s=>$$("#modal "+s),again=()=>{try{renderPage("fin");}catch(e){}pop192(id);};
 	M("[data-bs192]").forEach(b=>b.onclick=()=>seatBoard192(id,b.dataset.bs192));M("[data-bx192]").forEach(b=>b.onclick=()=>{setBoard192(id,b.dataset.bx192,null);again();});
 	M("[data-sk192]").forEach(b=>b.onclick=()=>{N.sk=+b.dataset.sk192;save();again();});const gg=$("#modal #gg192");if(gg)gg.onclick=()=>{give192(id,+($("#modal #ga192")||{}).value||0);again();};
 	M("[data-gw192]").forEach(b=>b.onclick=()=>{if(grow192(id))again();});M("[data-pm192]").forEach(b=>b.onclick=()=>{$("#modal").classList.remove("on");showOnMap(b.dataset.pm192);});
-	try{bind193(N,again);}catch(e){console.warn("v193 bind",e);}M("[data-cl192]").forEach(b=>b.onclick=()=>{close192(id);$("#modal").classList.remove("on");try{renderPage("fin");}catch(e){}});}
+	try{bind193(N,again);bind194(N,again);}catch(e){console.warn("v193 bind",e);}M("[data-cl192]").forEach(b=>b.onclick=()=>{close192(id);$("#modal").classList.remove("on");try{renderPage("fin");}catch(e){}});}
 function bind192(){try{v10Common("fin");}catch(e){}$$("#v-fin [data-np192]").forEach(b=>b.onclick=()=>pop192(b.dataset.np192));
 	$$("#v-fin [data-nw192]").forEach(b=>b.onclick=()=>{open192(b.dataset.nw192,($("#nc192")||{}).value,($("#nd192")||{}).value);try{renderPage("fin");}catch(e){}});}
 addSec26("fin","The Books","Non-Profits");
@@ -43961,7 +43961,7 @@ const HOW193=()=>`🎪 The benefit calendar: in a non-profit's file choose a ben
 📚 Knowledge: every benefit leaves knowledge of its cause in its city (more with each finished project). Each point makes the next benefit ${Math.round(V193.knK*100)}% of a first one larger — up to ${V193.capX} months of the non-profit's size. Knowledge also calms the district and lifts the image.
 🏗️ Projects: four rungs a non-profit (${PRJ193.map(p=>money(p[0])).join(" → ")}): each holds more donors (+${PRJ193.map(p=>Math.round(p[2]*100)+"%").join(" / +")}), calms its district for good and unlocks a larger benefit.
 💎 Patrons: from knowledge ${V193.patK} a benefit can win a patron — an adult of that city: a gift every month and a door (trust, a quiet block, an editor). ${V193.patBase} and one more a size. They leave when the paper asks, unless they are friends of the family. [PROPOSED numbers]`;
-function line193(N){const so=N.so,B=so&&BEN193.find(b=>b[0]===so.k),lv=(N.pj&&N.pj.lv)||0,np=(N.pat||[]).length;return `<small>${B?`${B[1]} every ${so.ev} mo · next ${fmtDate(so.next)}`:`<span class="lk192">🎪 no benefit set</span>`}</small><small>📚 ${kn193(N)} · 🏗️ ${lv}/4${N.pj&&N.pj.d1?" (building)":""} · 💎 ${np}</small>`;}
+function line193(N){const so=N.so,B=so&&BEN193.find(b=>b[0]===so.k),lv=(N.pj&&N.pj.lv)||0,np=(N.pat||[]).length;return `<small>${B?`${B[1]} every ${so.ev} mo · next ${fmtDate(so.next)}`:`<span class="lk192">🎪 no benefit set</span>`}</small><small>📚 ${kn193(N)} · 🏗️ ${lv}/4${N.pj&&N.pj.d1?" (building)":""} · 💎 ${np}${line194(N)}</small>`;}
 function cal193(){cal193.n=0;if(!G.v192)return "";const L=G.v192.np.filter(N=>N.so).sort((a,b)=>a.so.next-b.so.next).slice(0,3);cal193.n=L.length;if(!L.length)return "";
 	return `<div class="fr188 lg188 cl193"><span><b>📅 Next benefits</b> ${ii(HOW193())}</span><span>${L.map(N=>{const B=BEN193.find(b=>b[0]===N.so.k);return `${fmtDate(N.so.next)} — ${B[1]} ${esc(B[2])}, ${esc(N.nm)} (≈ ${money(est193(N,B,N.so.ev,N.so.dist).r)})`;}).join("<br>")}</span><span></span></div>`;}
 function more193(N){const so=N.so||{},D=dists192(),lv=(N.pj&&N.pj.lv)||0,pn=prjNeed193(N),cur=BEN193.find(b=>b[0]===so.k)||BEN193.filter(b=>!benNeed193(N,b)).slice(-1)[0]||BEN193[0],E=est193(N,cur,so.ev||6,so.dist||N.dist),K=kn193(N,so.dist||N.dist);
@@ -43979,6 +43979,87 @@ MIS108.push({id:"so193",ic:"🎪",not:"fin|Non-Profits",when:()=>{try{return !!(
 	go:()=>{const N=G.v192.np.find(N=>!N.so);manage("fin","Non-Profits");if(N)setTimeout(()=>spot107(`.view.page.on [data-np192="${N.id}"]`,"Open its file and set a benefit"),350);}});
 TUTOR["fin|Non-Profits"]=HOW192()+"\n"+HOW193();
 /* ===================== end v193 ===================== */
+/* ===================== v194: the world — part 3 of docs/NONPROFIT_PLAN.md =====================
+   The lobbying desk (a grant a non-profit: clean money every month for a year, an auditor at half time), the watchdog (three steps from a
+   reporter to a money file), chapters abroad where we hold a bank account, relief appeals after a storm of the world calendar, and a seat at
+   the international table. [PROPOSED numbers in V194]
+   State: on the non-profit N.gr {k,m,end,aud,d}, N.gt, N.wd, N.ch [{c,d}]; G.v192.rel {key:1}, G.v192.table.
+   In place (v192): cap192, line192, flush192; (v193): line193; pop192 (the third row). */
+const V194={grMonths:12,grFee:.1,grBase:30,grTrust:.5,grOff:10,grMax:90,grGap:90,audTrust:50,audW:8,wdAt:35,wdOk:60,wdCut:.5,wdW:10,press:50000,chCost:100000,chUp:.15,chMax:[0,0,0,2,5],relX:2,relFee:.05,relTr:15,relKn:2,relGive:10000,tableRv:5,tableAns:10,tableCh:2};
+/* key, icon, name, the size it needs, clean money a month, whose scope decides it */
+const GRANT194=[["city","🏛️","City grant",1,8000,/^[dc]:/,"a district or city official"],["state","🏛️","State grant",2,40000,/^s:/,"a state official"],["fed","🦅","Federal grant",3,200000,/^n:/,"a federal official"]];
+const WD194=["Nobody is looking.","A reporter is asking questions.","The state's charity board audits it: anonymous gifts explain half, grants are frozen.","The file goes to the financial unit."];
+/* --- the lobbying desk --- */
+function offs194(GR){try{return payB97().filter(b=>GR[5].test(String(b.scope||"")));}catch(e){return [];}}
+function grFee194(GR){return Math.round(GR[4]*V194.grMonths*V194.grFee);}
+function grCh194(N,GR){return Math.round(Math.min(V194.grMax,V194.grBase+N.tr*V194.grTrust+V194.grOff*Math.max(0,offs194(GR).length-1)));}
+function lobbyNeed194(N,GR){const day=Math.floor(G.t);if(N.gr)return "One grant a non-profit: this one runs until "+fmtDate(N.gr.end);if(N.t<GR[3])return TIER192[GR[3]][0]+" size";if(!offs194(GR).length)return "On our payroll: "+GR[6]+" (Finances › Law)";if((N.wd||0)>=2)return "Not while the charity board audits it";
+	if(N.gt!=null&&day-N.gt<V194.grGap)return "Refused: ask again after "+fmtDate(N.gt+V194.grGap);if(clean()<grFee194(GR))return "Clean money: "+money(grFee194(GR));return "";}
+function lobby194(id,k){const N=np192(id),GR=GRANT194.find(g=>g[0]===k);if(!N||!GR)return null;const why=lobbyNeed194(N,GR);if(why){toast("🔒 "+why);return null;}const day=Math.floor(G.t),fee=grFee194(GR),ch=grCh194(N,GR),O=offs194(GR)[0];payClean(fee);try{book14("law",fee);}catch(e){}
+	if(frac(G.seed,"gr194",N.id,day)*100<ch){N.gr={k,m:GR[4],end:day+V194.grMonths*30,aud:day+V194.grMonths*15,d:day};log192(`${N.nm} wins a ${GR[2].toLowerCase()}: ${money(GR[4])} a month until ${fmtDate(N.gr.end)}.`);
+		alert({ic:GR[1],imp:1,cat:"money",title:`${N.nm} wins a ${GR[2].toLowerCase()}`,lines:[`${O.n} spoke for it in the right room. ${money(GR[4])} of public money a month until ${fmtDate(N.gr.end)} — clean, and it explains as much again in gifts.`,`An auditor comes on ${fmtDate(N.gr.aud)}: trust ${V194.audTrust} or more and no greedy cut, or the grant is gone.`]});try{renderAll();}catch(e){}return true;}
+	N.gt=day;log192(`${N.nm}: the ${GR[2].toLowerCase()} is refused.`);alert({ic:GR[1],cat:"money",title:`${N.nm}: the ${GR[2].toLowerCase()} is refused`,lines:[`${O.n} spoke for it, and the committee chose another. The ${money(fee)} of dinners is spent. Ask again after ${fmtDate(day+V194.grGap)}.`]});try{renderAll();}catch(e){}return false;}
+/* --- the watchdog --- */
+function wdCut194(N){return (N.wd||0)>=2?V194.wdCut:1;}
+function watch194(N,day){const w=N.wd||0;if(N.tr<V194.wdAt){N.wd=Math.min(3,w+1);
+		if(N.wd===1){try{post166({ic:"📰",h:("Who pays for "+N.nm+"?").toUpperCase(),t:"A reporter has asked the charity for its donor list. It has not answered.",src:"v194"});}catch(e){}alert({ic:"👁️",imp:1,cat:"money",title:`A reporter is asking about ${N.nm}`,lines:["Trust is under "+V194.wdAt+". Next month the state's charity board comes; the month after, the file goes to the financial unit. Real work, an honest cut and a public face bring trust back."]});}
+		else if(N.wd===2)alert({ic:"👁️",imp:1,cat:"money",title:`The charity board audits ${N.nm}`,lines:["While they sit in its office it explains half the anonymous gifts and its grant is frozen. Trust "+V194.wdOk+" sends them home."]});
+		else{case189(`${N.nm}: the charity board's audit found gifts without a giver.`,V194.wdW);N.wd=1;log192(`${N.nm}: the audit's file went to the financial unit.`);alert({ic:"👁️",imp:1,cat:"law",title:`${N.nm}: the audit becomes a money file`,lines:["The charity board has sent its findings to the financial unit. The reporter starts again from the beginning."]});}}
+	else if(N.tr>=V194.wdOk&&w>0){N.wd=w-1;if(!N.wd)log192(`${N.nm}: nobody is looking any more.`);}}
+{const _r=run193;run193=function(N,day){const R=_r.apply(this,arguments);try{if(R&&R.raised>=V194.press)post166({ic:"📰",h:(N.nm+" raises "+money(R.raised)).toUpperCase(),t:"A full room, an open hand: the neighbourhood's own charity had its best night yet.",src:"v194"});}catch(e){}return R;};}
+/* --- chapters abroad, and the seat at the table --- */
+function chUp194(N){return ((N.ch||[]).length)*V194.chUp;}
+function chIn194(c){return !!(G&&G.v192&&G.v192.np.some(N=>(N.ch||[]).some(x=>x.c===c)));}
+function chNeed194(N,c){const A=G.v190&&G.v190.acc&&G.v190.acc[c];if(N.t<3)return "National size";if((N.ch||[]).length>=V194.chMax[N.t])return V194.chMax[N.t]+" chapters at this size";if(!A)return "An account in "+c+" (Banks Abroad)";if((N.ch||[]).some(x=>x.c===c))return "It has a chapter there";
+	let f="";try{f=frozen190(c);}catch(e){}if(f)return "The account in "+c+" is frozen";if(A.bal<V194.chCost&&clean()<V194.chCost)return money(V194.chCost)+" in that account, or clean at home";return "";}
+function openCh194(id,c){const N=np192(id);if(!N)return false;const why=chNeed194(N,c);if(why){toast("🔒 "+why);return false;}const A=G.v190.acc[c],day=Math.floor(G.t),from=A.bal>=V194.chCost;if(from)A.bal-=V194.chCost;else{payClean(V194.chCost);try{book14("other",V194.chCost);}catch(e){}}
+	N.ch=N.ch||[];N.ch.push({c,d:day});try{G.rep.image+=2;}catch(e){}log192(`${N.nm} opens a chapter in ${c}${from?", paid from the account there":""}.`);
+	alert({ic:"🌍",imp:1,cat:"money",title:`${N.nm} opens in ${c}`,lines:[`An office, a local director and the family's name in another alphabet${from?" — paid from the account there, money that never came home":""}. It holds ${Math.round(V194.chUp*100)}% more donors; after a storm in ${c} it can call a relief appeal. Image +2.`]});table194(day);try{renderAll();}catch(e){}return true;}
+function table194(day){const V=v192Fix();if(V.table||!V.np.some(N=>N.t>=4&&(N.ch||[]).length>=V194.tableCh))return !!V.table;V.table=Math.max(1,day==null?Math.floor(G.t):day);try{G.rep.image+=5;}catch(e){}log192("The family takes a seat at the international charity table.");
+	alert({ic:"🕊️",imp:1,cat:"money",title:"A seat at the international table",lines:[`An international charity with chapters in ${V194.tableCh} countries is invited where ministers sit. In every country with a chapter its government stands ${V194.tableRv} closer to us and its banks answer a prosecutor ${V194.tableAns} points less readily. Image +5.`]});return true;}
+{const _r=rv163;rv163=function(c){let v=_r.apply(this,arguments);try{if(G&&G.v192&&G.v192.table&&chIn194(us163(c)))v=Math.min(100,v+V194.tableRv);}catch(e){}return v;};}
+{const _a=ans190;ans190=function(c){let v=_a.apply(this,arguments);try{if(G&&G.v192&&G.v192.table&&chIn194(c))v=Math.max(5,v-V194.tableAns);}catch(e){}return v;};}
+/* --- a relief appeal after a storm of the world calendar --- */
+function relWho194(ctry,city){return v192Fix().np.filter(N=>(N.ch||[]).some(x=>x.c===ctry)||city193(N.dist)===city);}
+function relPop194(x){const V=v192Fix(),W=relWho194(x.c,x.city);if(!W.length)return;const pool=Math.round(W.reduce((t,N)=>t+cap192(N),0)*V194.relX/1000)*1000,A=G.v190&&G.v190.acc&&G.v190.acc[x.c],move=Math.min(Math.floor(G.dirty),pool),names=W.slice(0,2).map(N=>N.nm).join(" and ")+(W.length>2?" and "+(W.length-2)+" more":"");
+	const give=(cut,tr)=>{const kept=Math.round(pool*cut);G.bank+=kept;V.img+=pool-kept;W.forEach(N=>{N.tr=Math.max(0,Math.min(100,N.tr+tr));N.last=(N.last||0)+Math.round(pool/W.length*V193.lineK);if(!V.kn||typeof V.kn!=="object")V.kn={};const k=N.c+"|"+city193(N.dist);V.kn[k]=Math.round(((V.kn[k]||0)+V194.relKn)*10)/10;});return kept;};
+	popup({id:"relief194",title:"After the Storm",when:fmtDate(G.t)+" · "+x.city,
+		text:[`The ${x.kind||"storm"} has gone through ${x.city} and left the roofs in the street. The television shows the same three pictures all day. ${names} ${W.length===1?"has":"have"} people there, and every telephone in the office is ringing.`,
+			`An appeal now would raise about ${money(pool)}. In a week like this nobody counts what goes into a relief fund.`],
+		choices:[A_("A full appeal","Every dollar counted in the open: "+money(Math.round(pool*V192.skim[0]))+" to the Holdings, the rest is blankets and roofs. Trust +5, image +3.",()=>{give(V192.skim[0],5);try{G.rep.image+=3;}catch(e){}log192(`A relief appeal for ${x.city}: ${money(pool)}.`);}),
+			B_("The appeal, and a suitcase","The same appeal — and "+money(move)+" of our own cash rides in with the gifts ("+Math.round(V194.relFee*100)+"%) "+(A?"to the account in "+x.c:"and lands clean")+". Trust −5.",()=>{give(V192.skim[0],-5);G.dirty-=move;const net=Math.round(move*(1-V194.relFee));if(A)A.bal+=net;else G.bank+=net;G.launderedTotal=(G.launderedTotal||0)+move;try{G.rep.image+=2;}catch(e){}log192(`A relief appeal for ${x.city}: ${money(pool)}, and ${money(move)} of our own.`);}),
+			C_("Skim the appeal",money(Math.round(pool*V192.skim[2]))+" to the Holdings. Trust −"+V194.relTr+", and a reporter starts counting blankets.",()=>{give(V192.skim[2],-V194.relTr);W.forEach(N=>{N.wd=Math.min(3,(N.wd||0)+1);});log192(`The relief appeal for ${x.city} was skimmed.`);}),
+			D_("Send a cheque",money(V194.relGive)+" from the family, quietly. Image +1.",()=>{payClean(V194.relGive);try{book14("other",V194.relGive);}catch(e){}try{G.rep.image+=1;}catch(e){}log192(`A cheque for ${x.city}.`);})]});}
+/* --- the days --- */
+function daily194(day){if(!G.v192||!G.v192.np.length)return;const V=G.v192,D=dateOf(day);
+	if(D.d===1&&day>0)V.np.slice().forEach(N=>{watch194(N,day);const g=N.gr;if(!g)return;const GR=GRANT194.find(x=>x[0]===g.k);
+		if(g.aud&&g.aud<=day){g.aud=0;if(N.tr<V194.audTrust||N.sk===2){delete N.gr;N.tr=Math.max(0,N.tr-10);case189(`${N.nm}: a public grant spent on the family's own companies.`,V194.audW);log192(`${N.nm}: the auditor ended the grant.`);alert({ic:GR[1],imp:1,cat:"law",title:`${N.nm}: the auditor ends the grant`,lines:[(N.sk===2?"A greedy cut":"Trust under "+V194.audTrust)+": the auditor did not like what he read. The grant is gone, trust −10, and a piece for the money file."]});return;}
+			N.tr=Math.min(100,N.tr+5);alert({ic:GR[1],cat:"money",title:`${N.nm}: the auditor signs`,lines:["Two days with the ledgers and a cup of coffee with the Father. The grant runs on; trust +5."]});}
+		if(g.end<=day){delete N.gr;log192(`${N.nm}: the ${GR[2].toLowerCase()} has run its year.`);alert({ic:GR[1],imp:1,cat:"money",title:`${N.nm}: the ${GR[2].toLowerCase()} has run its year`,lines:["The year is over and the money stops. The lobbying desk in its file can ask again."]});return;}
+		if((N.wd||0)>=2)return;const kept=Math.round(g.m*V192.skim[N.sk]);G.bank+=kept;V.img+=g.m-kept;N.last=(N.last||0)+g.m;});
+	try{now163(day).forEach(e=>{if(e.k!=="storm"||!e.city)return;const key=D.y+"|"+D.m+"|"+e.city;if(!V.rel||typeof V.rel!=="object")V.rel={};if(V.rel[key])return;let c="";try{c=e.ctry||cty163(e.city);}catch(x){}if(!relWho194(c,e.city).length)return;V.rel[key]=1;V.q.push({k:"rel",c,city:e.city,kind:e.kind});});}catch(e){}
+	flush192();}
+{const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);if(MAPWIN)return r;try{daily194(day);}catch(e){console.warn("v194",e);}return r;};}
+/* --- screens: the card, the third row of the file --- */
+const HOW194=()=>`🏛️ The lobbying desk: a non-profit asks for one grant — ${GRANT194.map(g=>g[2]+" "+money(g[4])+" a month ("+TIER192[g[3]][0]+", "+g[6]+" on our payroll)").join("; ")}. The dinners cost ${Math.round(V194.grFee*100)}% of the year; the chance is ${V194.grBase}% + half its trust + ${V194.grOff}% for each further official, ${V194.grMax}% at most. A grant runs ${V194.grMonths} months, is clean, and explains as much again in gifts. At half time an auditor comes: trust ${V194.audTrust} and no greedy cut, or it is gone.
+👁️ The watchdog: on a 1st with trust under ${V194.wdAt} it steps up — a reporter, then the charity board's audit (gifts explain half, grants frozen), then a money file. Trust ${V194.wdOk} steps it down.
+🌍 Chapters abroad: a National non-profit opens a chapter where we hold a bank account (${money(V194.chCost)}, paid from that account if it can): +${Math.round(V194.chUp*100)}% donors each. After a storm there — or in a city of ours — a relief appeal raises ${V194.relX} months of its size in a week.
+🕊️ An International non-profit with ${V194.tableCh} chapters takes a seat at the international table: those governments stand ${V194.tableRv} closer, their banks answer a prosecutor less readily. [PROPOSED numbers]`;
+function line194(N){const a=[];if(N.gr)a.push("🏛️ "+money(N.gr.m)+"/mo");if(N.wd)a.push("👁️".repeat(N.wd));if((N.ch||[]).length)a.push("🌍 "+N.ch.length);return a.length?" · "+a.join(" · "):"";}
+function more194(N){const g=N.gr,GR=g&&GRANT194.find(x=>x[0]===g.k),acc=Object.keys((G.v190&&G.v190.acc)||{}),w=N.wd||0;
+	return `<div class="pr192 pr194"><div><b>🏛️ The lobbying desk ${ii(HOW194())}</b>${g?`<span>${GR[1]} ${esc(GR[2])}: <b>${money(g.m)}</b> a month until ${fmtDate(g.end)}${w>=2?` · <span class="bad">frozen by the audit</span>`:""}</span><span>${g.aud?"the auditor comes "+fmtDate(g.aud):"the auditor has signed"}</span>`
+			:GRANT194.map(X=>{const why=lobbyNeed194(N,X);return `<span>${X[1]} ${esc(X[2])} · ${money(X[4])}/mo ${why?`<span class="lk192">🔒 ${esc(why)}</span>`:`<button class="buy g" data-lb194="${X[0]}" data-tip="${grCh194(N,X)}% that the committee says yes. The dinners are spent either way.">LOBBY ${money(grFee194(X))} · ${grCh194(N,X)}%</button>`}</span>`;}).join("")}</div>
+		<div><b>👁️ The watchdog ${"●".repeat(w)}${"○".repeat(3-w)}</b><span class="${w?"bad":"good"}">${esc(WD194[w])}</span><span>On a 1st with trust under ${V194.wdAt} it steps up; trust ${V194.wdOk} steps it down.</span></div>
+		<div><b>🌍 Chapters ${(N.ch||[]).length}${N.t>=3?" / "+V194.chMax[N.t]:""}</b>${(N.ch||[]).map(x=>`<span>🌍 ${esc(x.c)} · since ${fmtDate(x.d)}</span>`).join("")}${N.t<3?`<span class="lk192">🔒 National size</span>`:acc.filter(c=>!(N.ch||[]).some(x=>x.c===c)).slice(0,3).map(c=>{const why=chNeed194(N,c);return `<span>${why?`<span class="lk192">🔒 ${esc(why)}</span>`:`<button class="buy g" data-ch194="${esc(c)}">🌍 OPEN IN ${esc(c.toUpperCase())} ${money(V194.chCost)}</button>`}</span>`;}).join("")||((N.ch||[]).length?"":`<span class="lk192">🔒 An account abroad (Banks Abroad)</span>`)}${G.v192.table?`<span class="good">🕊️ A seat at the international table</span>`:""}</div></div>`;}
+function bind194(N,again){$$("#modal [data-lb194]").forEach(b=>b.onclick=()=>{lobby194(N.id,b.dataset.lb194);again();});$$("#modal [data-ch194]").forEach(b=>b.onclick=()=>{if(openCh194(N.id,b.dataset.ch194))again();});}
+DEAL72.push(["#modal [data-lb194]",b=>{const GR=GRANT194.find(g=>g[0]===b.dataset.lb194);if(!GR)return null;const c=grFee194(GR);return {ic:GR[1],kick:"THE LOBBYING DESK",title:GR[2],lines:[["Dinners, a consultant and a table at the fundraiser",c]],pay:c,tiles:[["If it is granted",money(GR[4])+" a month"],["For",V194.grMonths+" months"],["Spent","either way"]],ok:"ASK FOR IT"};}]);
+MIS108.push({id:"gr194",ic:"🏛️",not:"fin|Non-Profits",when:()=>{try{return !!(G.v192&&G.v192.np.some(N=>!N.gr&&GRANT194.some(X=>!lobbyNeed194(N,X))));}catch(e){return false;}},t:()=>{const N=G.v192.np.find(N=>!N.gr&&GRANT194.some(X=>!lobbyNeed194(N,X)));return `${N.nm} is large enough for public money, and a man on our payroll sits in the right room. A grant is clean money every month for a year.`;},
+	go:()=>{const N=G.v192.np.find(N=>!N.gr&&GRANT194.some(X=>!lobbyNeed194(N,X)));manage("fin","Non-Profits");if(N)setTimeout(()=>spot107(`.view.page.on [data-np192="${N.id}"]`,"Open its file: the lobbying desk"),350);}});
+TUTOR["fin|Non-Profits"]=HOW192()+"\n"+HOW193()+"\n"+HOW194();
+const SX194={relief194:["After the Storm","a coastal town the morning after a hurricane, roofs in the street, a line of neighbours passing boxes from a truck with a charity's banner, a priest and a man in a good coat carrying one box between them"]};
+{const _c=chain184;chain184=function(o,mood,kind){const c=_c.apply(this,arguments);try{const id=String(o&&o.id||"");if(SX194[id]&&!c.includes("story_"+id))c.unshift("story_"+id);}catch(e){}return c;};}
+{const _r=rows187;rows187=function(){return _r.apply(this,arguments).concat(Object.keys(SX194).map(k=>({k:"story_"+k,n:"Non-profits · "+SX194[k][0],d:SX194[k][1]})));};}
+/* ===================== end v194 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -48580,6 +48661,10 @@ body.fs81b #mo182{visibility:hidden!important}
 .po192 .pr193 .dim193{opacity:.6}
 #v-fin .cl193 > span:nth-child(2){line-height:1.5}
 /* end v193 css */
+/* v194: the world */
+.po192 .pr194 .buy{white-space:normal;text-align:left}
+.po192 .pr192{margin-top:10px}
+/* end v194 css */
 
 
 
