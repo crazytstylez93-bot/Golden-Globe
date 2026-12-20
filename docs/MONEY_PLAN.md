@@ -27,7 +27,7 @@ cash run → front (placement) → shell / foundation, kept by the money men (la
 4. **Feast days and fundraisers.** Calendar events (the Saint's feast, a block party, the pizzeria's anniversary) give a front one honest busy week — washing is safer then; sponsoring lifts the neighbourhood.
 5. **The audit visit.** A tax inspector announces a visit to a front: send a hand to prepare the books (a sent mission), bribe him, or close the tap for a month. A failed visit opens the money case with that front as proof.
 
-## Part 2 — shells and the money men (v189)
+## Part 2 — shells and the money men (v189) — **built** (Session 112; how: `docs/SESSION_NOTES.md` › "v189")
 
 1. **The Virelli Foundation.** A non-profit under the holdings (scholarships, a soup kitchen, church restoration). Dirty money enters as anonymous donations and leaves as grants to our own shells and fronts. A strong lift of image; a foundation scandal is the worst headline.
 2. **Three money posts.** Accountant, notary, corporate lawyer — posts of the house (`POST134`, the one seat picker), filled from people already in the game. Each has a weakness from the profile that a detective can pull on.
