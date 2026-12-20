@@ -2,7 +2,7 @@
 
 Written by `node tools/people_prompts.js` from the game itself (v185, Session 112). The first tracker (`docs/PICTURE_TRACKER.md`, groups 1–9) is complete: 206 / 206 pictures are in `images/banners/`. This tracker continues with batch 44. The description of every picture below: `docs/PICTURES_2.md`.
 
-## Progress — 0/1794 generated (0.0%)
+## Progress — 0/1799 generated (0.0%)
 
 | Group | Category | Generated | Total | Batch range | Folder |
 |---:|---|---:|---:|---|---|
@@ -16,7 +16,7 @@ Written by `node tools/people_prompts.js` from the game itself (v185, Session 11
 | 17 | Pool for everyone else — the gangs | 0 | 101 | 348–368 | `images/people/` |
 | 18 | Pool for everyone else — the motorcycle clubs | 0 | 27 | 369–374 | `images/people/` |
 | 19 | Pool for everyone else — organised crime | 0 | 64 | 375–387 | `images/people/` |
-| 20 | Every pop-up its own picture: the quests, the home, a new city's steps (v187) | 0 | 101 | 388–408 | `images/banners/` |
+| 20 | Every pop-up its own picture: the quests, the home, a new city's steps (v187) | 0 | 106 | 388–409 | `images/banners/` |
 
 ## Art direction — applies to every new image
 
@@ -1780,7 +1780,7 @@ Written by `node tools/people_prompts.js` from the game itself (v185, Session 11
 | 63 | 387 | Organised crime · Nigerian · woman · 50+ · 1 of 2 | `pool_syn_ng_f_o_01.webp` | Pending |
 | 64 | 387 | Organised crime · Nigerian · woman · 50+ · 2 of 2 | `pool_syn_ng_f_o_02.webp` | Pending |
 
-### Group 20 — Every pop-up its own picture: the quests, the home, a new city's steps (v187) (0/101)
+### Group 20 — Every pop-up its own picture: the quests, the home, a new city's steps (v187) (0/106)
 
 | # | Batch | Picture | File | Status |
 |---:|---:|---|---|---|
@@ -1885,6 +1885,11 @@ Written by `node tools/people_prompts.js` from the game itself (v185, Session 11
 | 99 | 407 | The money men · The Detective Buys Lunch | `story_lean.webp` | Pending |
 | 100 | 407 | The money men · The Foundation in the Paper | `story_scandal.webp` | Pending |
 | 101 | 408 | The money men · The Foundation's Gala | `story_gala.webp` | Pending |
+| 102 | 408 | Abroad · A Letter Rogatory | `story_subpoena.webp` | Pending |
+| 103 | 408 | A ribbon · The Virelli Free Clinic | `story_ribbon_clinic.webp` | Pending |
+| 104 | 408 | A ribbon · The Youth Sports Hall | `story_ribbon_hall.webp` | Pending |
+| 105 | 408 | A ribbon · The School Wing | `story_ribbon_school.webp` | Pending |
+| 106 | 409 | A ribbon · San Sepolcro Restored | `story_ribbon_church.webp` | Pending |
 
 ## Next batch (Batch 44 of 387) — Group 10: New story and moment pictures
 

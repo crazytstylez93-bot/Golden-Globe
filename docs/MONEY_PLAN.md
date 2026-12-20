@@ -35,7 +35,7 @@ cash run → front (placement) → shell / foundation, kept by the money men (la
 4. **Shell chains.** front → shell → shell → holding: each hop a fee and days, each adds to the paper trail. The Paper Trail page draws the chain and shows where it is thin.
 5. **The gala.** Once a year the Foundation's gala: officials and patrons attend, a place to meet a judge, a banker, a journalist; a large wash passes as tickets — and the journalist who follows shell companies may be in the room.
 
-## Part 3 — abroad and integration (v190)
+## Part 3 — abroad and integration (v190) — **built** (Session 112; how: `docs/SESSION_NOTES.md` › "v190"). The plan is complete.
 
 1. **Banks in countries we already reach.** An account opens only where we hold a house or a contact, through the lawyer; each country its secrecy, fee and speed; its government meter (v163) can freeze it.
 2. **Trade invoices.** The sea and air routes (v175) carry paper as well: an overpriced invoice moves money over a border; a seized shipment exposes the invoice.
