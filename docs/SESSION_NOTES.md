@@ -3310,3 +3310,15 @@ Every area of the map in view — continent, country, state / province, city (a 
 
 **Tests.** `v192.js` now 38 checks (the fixed seats, the link, the face's resignation rule in the need text). Run: `BOTH=1` `v192`, `v193`, `v194`, `v191`, `v189`, `v190`, `v134`, `v131` all passed (`v190` needed the runner's second try at both heights; four runs alone were clean — cause not caught); `dup.js` 0 twice; `reach.js` clean. **The full battery on v195** (`BOTH=1 node run.js full`, the owner: "Run battery and merge"): 181 tests at 1440 and at 1294, all passed, none failed. The first run was stopped by the two-hour limit after 270 passes; the 92 still owed at 1294 ran in a second run. `v174` and `v175` at 1294 passed on the runner's second try. **Merged into `main`.**
 
+### Session 112, fifteenth part — the first 230 pictures of round 2 (no new version; the game stays v195)
+
+**The owner** sent seven zips ("436 pictures": the 206 of round 1 again + 230 new) and his round-2 tracker. Checked before anything went in: 436 files, every checksum of the owner's own list right, the 206 old ones byte for byte the same as the repo's, every portrait 1000 × 1200.
+
+**In the folders now.** `images/banners/`: 219 (the 13 of group 10: `story_open`, `m_first_city`, `m_first_state`, `m_cont_<na·sa·eu·af·as·oc>`, `m_hold_<25·50·75·100>`). `images/people/`: 217 — group 11 the Virelli family tree 32 / 32, group 12 friends 51 / 51, group 13 the leadership of organised crime 26 / 26, group 14 the leadership of the motorcycle clubs 108 / 108. `python3 tools/pictures.py` wrote both lists. No code changed: v185 already shows a file named `<slug185(name)>.webp`.
+
+**Checked in the game.** Every one of the 217 file names is the name of a person the game asks for (`groups185()`); the picture book's people view counts 217 and shows 32 / 32 and 51 / 51. One leader, Caio C. Ferreira, carries his middle initial only in some games (the known 3 % of v186: a townsman of the game's own seed has the name) — in those games he wears his picture, in the others a drawn face.
+
+**Still to paint (the owner's tracker, kept as `docs/PICTURE_TRACKER_ROUND_2_OWNER.md`):** groups 15–19 (1,463) and group 20 (109 story pop-ups, `docs/PICTURE_TRACKER_2.md`).
+
+**Tests.** `v185.js` now 30 checks: it counts the real folder first (217, Luis wears his), then tests on an empty table as before. RUNPICS
+

@@ -46,13 +46,15 @@ T(/fictional adult woman, 30–49, Italian/.test(r.poolTxt)&&/stands \d+ cm/.tes
 /* 3 */
 r=await p.evaluate(async()=>{const R=reg118(),T_=trees118b();const tr=R.rows.filter(x=>x.src==="tree");const inP=k=>tr.filter(x=>poolKey185(x,T_)===k);
  const A=inP("pool_gang_latino_m_y"),B=inP("pool_gang_black_m_y"),C=tr.filter(x=>/^pool_biker_white_m_/.test(poolKey185(x,T_)));
+ /* the folder is no longer empty (217 pictures since Session 112): count it, then test on an empty table */const real={n:(window.PPL185||[]).length,luis:/images\/people\/luis_virelli\.webp/.test(face75("Luis Virelli")),all:(window.PPL185||[]).every(k=>HAVEP185[k]===1)};Object.keys(HAVEP185).forEach(k=>delete HAVEP185[k]);Object.keys(POOL185).forEach(k=>delete POOL185[k]);POOLN185=0;
  const before=face75("Elena Virelli"),b2=face75(A[0].n);knowP185(["elena_virelli","pool_gang_latino_m_y_01","pool_gang_latino_m_y_02","pool_biker_white_m_01"]);
  const f=face75("Elena Virelli"),g=A.slice(0,60).map(x=>face75(x.n)),picks=new Set(g.map(s=>(/pool_[a-z_0-9]+/.exec(s)||[""])[0]));
  const o={before:/<image/.test(before)||/<image/.test(b2),own:/images\/people\/elena_virelli\.webp/.test(f)&&/class="fc75/.test(f)&&/viewBox="0 0 100 120"/.test(f),other:/<image/.test(face75("Marco Virelli")),
   pool:g.every(s=>/pool_gang_latino_m_y_0[12]\.webp/.test(s)),two:picks.size,same:face75(A[0].n)===g[0],notB:B.slice(0,20).some(x=>/<image/.test(face75(x.n))),
   bandless:C.slice(0,30).every(x=>/pool_biker_white_m_01\.webp/.test(face75(x.n))),bands:new Set(C.map(x=>poolKey185(x,T_))).size,box:/elena_virelli\.webp/.test(picBox("person:Elena Virelli"))};
  book181(true);const t=[...document.querySelectorAll('#modal .bk-181 .tl181.pt185')].find(x=>/elena_virelli\.webp/.test(x.textContent));const im=t&&t.querySelector('img');if(im&&!im.complete)await new Promise(q=>{im.onload=q;setTimeout(q,3000);});
- o.tile=!!(im&&im.naturalWidth>0);o.cnt=document.querySelector('#modal .bk-181 .bn181').textContent;return o;});
+ o.tile=!!(im&&im.naturalWidth>0);o.cnt=document.querySelector('#modal .bk-181 .bn181').textContent;o.real=real;return o;});
+T(r.real.n>=217&&r.real.luis&&r.real.all,"the folder's own pictures are known at the start and Luis wears his ("+r.real.n+" files)");
 T(!r.before&&r.own&&!r.other&&r.box,"a person's own picture replaces the drawn face (and in a portrait box); nobody else changes");
 T(r.pool&&r.two===2&&r.same&&!r.notB,"a pool's pictures go to the people of that pool only, dealt out by name, the same one every time (two pictures used: "+r.two+")");
 T(r.bandless&&r.bands>=2,"a pool picture without an age letter serves every age of its pool ("+r.bands+" ages)");
