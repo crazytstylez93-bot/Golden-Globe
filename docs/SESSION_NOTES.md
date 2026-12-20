@@ -3293,5 +3293,20 @@ Every area of the map in view — continent, country, state / province, city (a 
 
 **My calls, for the owner to weigh:** every number; a chapter is a line in the file, not a house on the map; "slower banks" is built as "their banks answer a prosecutor less readily"; the cheque leaves clean money only; one new picture row (the relief pop-up) — group 20 is 109 rows, the whole list 328.
 
-**Tests.** `v194.js` 21 checks at both heights (group `money`). Older tests brought in line: `v185` (328), `v187` (counts `SX194`), `v189`, `v190`, `v192` (109). RUNLINE
+**Tests.** `v194.js` 21 checks at both heights (group `money`). Older tests brought in line: `v185` (328), `v187` (counts `SX194`), `v189`, `v190`, `v192` (109). Run on this file: `v194` at both heights; `BOTH=1 money`: all passed but one check of `v192` at 1294 (the will's 60 days — the test left an older will standing; fixed in the test in v195); the `look` group with `v117`, `v108`, `v187`, `v185`, `v67`, `v65`, `v81` at 1440: all passed; `dup.js` 0 twice; `reach.js` clean.
+
+### Session 112, fourteenth part — v195: the board is the house's own
+
+**The owner:** "Chair should always be luis (or the one leading la cattedrale), then the treasurer should be the notary of la cattedrale and the face we can chose of course."
+
+**What changed.** A non-profit's board is no longer three seats to give. 🎩 **Chair** = the head of La Cattedrale (`don195()` — Luis), on every non-profit at once. 🧾 **Treasurer** = Il Notaio of the High Command (`v10HC("Il Notaio")`), on every non-profit at once; while that seat is empty no non-profit has a treasurer, and the file shows 🪑 SEAT IL NOTAIO (to Family & Crew › Organigram). 🌟 **Public face** = chosen as before (`seat98`), one face a person. Their pages say "Chair / Treasurer of the Foundation's non-profits (n)".
+- The question in the paper: it is the **public face** who resigns now (the Don never does).
+- A step up to State size asks for Il Notaio seated and a public face.
+- An old save: a chair or treasurer given by hand before is simply no longer read (nothing is deleted, nothing breaks).
+
+**In place (v192):** `bd192` (reads `fixed195(k)`), `seatOf192` (the face only), `setBoard192` (refuses a fixed seat), `BOARD192` texts, `pop192` (`seatLine195`, `[data-go195]`), `scanPop192`, `growNeed192`, `open192`'s alert, `HOW192`. The block: `don195`, `fixed195`, `seatLine195`, a `titles24` wrapper; CSS `/* v195 */`.
+
+**My calls:** "the one leading La Cattedrale" is one function (`don195`) that says Luis today — a later succession changes that one line; the effects of the two seats read the Don's Charisma and Il Notaio's Negotiation as before.
+
+**Tests.** `v192.js` now 38 checks (the fixed seats, the link, the face's resignation rule in the need text). Run: `BOTH=1` `v192`, `v193`, `v194`, `v191`, `v189`, `v190`, `v134`, `v131` all passed (`v190` needed the runner's second try at both heights; four runs alone were clean — cause not caught); `dup.js` 0 twice; `reach.js` clean. **Not run on v195: the `money` and `look` groups whole, and the full battery (owed before a merge).**
 

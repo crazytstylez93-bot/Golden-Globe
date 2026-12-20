@@ -37,16 +37,19 @@ T(r.imgUp===1,"real work lifts the image (+1 every $50,000)");
 
 console.log("3. the board");
 r=await p.evaluate(()=>{const out={},V=G.v192,N=V.np[0],M=V.np[1];v130Fix().mig=1;["Test Chair","Test Purse","Test Face"].forEach(n=>{if(!G.crew.includes(n))G.crew.push(n);});const SK=sk32;sk32=n=>/^Test /.test(n)?{cha:5,neg:5,hak:1}:SK(n);
- const l0=line192(N),a0=adm192(N);setBoard192(N.id,"treas192","Test Purse");out.line=line192(N)/l0;out.adm=a0-adm192(N);setBoard192(N.id,"chair192","Test Chair");setBoard192(N.id,"face192","Test Face");
- out.t=titles24("Test Chair").map(x=>x[1]).join("|");setBoard192(M.id,"chair192","Test Chair");out.moved=!N.b.chair192&&M.b.chair192==="Test Chair";setBoard192(N.id,"chair192","Test Chair");out.back=!M.b.chair192;
- N.tr=50;N.sk=1;N.don=1000;const X=JSON.parse(JSON.stringify(N));month192(Math.floor(G.t));out.tr=N.tr;out.don=N.don;const b=N.b;N.b={};N.tr=50;N.don=1000;N.last=X.last;month192(Math.floor(G.t));out.don0=N.don;out.tr0=N.tr;N.b=b;
- manage("fin","Non-Profits");const c=document.querySelector('#v-fin [data-np192="'+N.id+'"]');out.card=!!c;c.click();const P=document.querySelector('#modal.on .po192');out.pop=!!P;out.seats=P?P.querySelectorAll('[data-bs192]').length:0;out.down=P?P.querySelectorAll('[data-bx192]').length:0;out.skim=P?P.querySelectorAll('[data-sk192]').length:0;
- P.querySelector('[data-bx192="face192"]').click();out.stood=!N.b.face192&&!!document.querySelector('#modal.on .po192');setBoard192(N.id,"face192","Test Face");
+ G.hc=G.hc||{};delete G.hc["Il Notaio"];out.vac=bd192(N,"treas192").n===null;const l0=line192(N),a0=adm192(N);setBoard192(N.id,"treas192","Test Chair");out.noSet=!(N.b&&N.b.treas192);G.hc["Il Notaio"]="Test Purse";out.line=line192(N)/l0;out.adm=a0-adm192(N);setBoard192(N.id,"chair192","Test Chair");setBoard192(N.id,"face192","Test Face");
+ out.fix=[bd192(N,"chair192").n,bd192(M,"chair192").n,bd192(N,"treas192").n,bd192(M,"treas192").n,!(N.b&&N.b.chair192)].join("|");out.tl=titles24("Luis Virelli").map(x=>x[1]).join("|");out.tp=titles24("Test Purse").map(x=>x[1]).join("|");
+ out.t=titles24("Test Face").map(x=>x[1]).join("|");setBoard192(M.id,"face192","Test Face");out.moved=!N.b.face192&&M.b.face192==="Test Face";setBoard192(N.id,"face192","Test Face");out.back=!M.b.face192;
+ N.tr=50;N.sk=1;N.don=1000;const X=JSON.parse(JSON.stringify(N));month192(Math.floor(G.t));out.tr=N.tr;out.don=N.don;const b=N.b,FX=fixed195;N.b={};fixed195=k=>k==="face192"?undefined:null;N.tr=50;N.don=1000;N.last=X.last;month192(Math.floor(G.t));out.don0=N.don;out.tr0=N.tr;N.b=b;fixed195=FX;
+ manage("fin","Non-Profits");const c=document.querySelector('#v-fin [data-np192="'+N.id+'"]');out.card=!!c;c.click();const P=document.querySelector('#modal.on .po192');out.pop=!!P;out.seats=P?P.querySelectorAll('[data-bs192]').length:0;out.down=P?P.querySelectorAll('[data-bx192]').length:0;out.skim=P?P.querySelectorAll('[data-sk192]').length:0;out.fx=P?P.querySelectorAll('.fx195').length:0;out.fxt=P?[...P.querySelectorAll('.fx195')].map(e=>e.textContent).join('|'):'';
+ delete G.hc['Il Notaio'];pop192(N.id);{const Q=document.querySelector('#modal.on .po192');out.go=Q.querySelectorAll('[data-go195]').length;Q.querySelector('[data-go195]').click();out.went=G.ui.tab+'/'+(document.querySelector('#modal.on')?'open':'closed');G.hc['Il Notaio']='Test Purse';manage('fin','Non-Profits');pop192(N.id);}
+ document.querySelector('#modal.on .po192 [data-bx192="face192"]').click();out.stood=!N.b.face192&&!!document.querySelector('#modal.on .po192');setBoard192(N.id,"face192","Test Face");
  document.querySelector('#modal [data-bs192="face192"]').click();out.picker=!!document.querySelector('#modal.on')&&/Public face/.test(document.querySelector('#modal').textContent);document.querySelector('#modal').classList.remove('on');window.SK192=SK;return out;});
 T(Math.abs(r.line-1.15)<.01&&Math.abs(r.adm-.025)<1e-9,"a treasurer explains more (3% a point) and keeps less of the grants");
-T(/Chair of /.test(r.t)&&r.moved&&r.back,"a board seat stands on the person's page; one board seat a person ("+r.t+")");
+T(/Public face of /.test(r.t)&&r.moved&&r.back,"the public face stands on the person's page; one face a person ("+r.t+")");
+T(r.vac&&r.noSet&&r.fix==="Luis Virelli|Luis Virelli|Test Purse|Test Purse|true"&&/Chair of the Foundation/.test(r.tl)&&/Treasurer of the Foundation/.test(r.tp),"v195: the Don chairs every non-profit, Il Notaio is every treasurer, neither seat can be given ("+r.fix+")");
 T(r.tr===51.5&&r.tr0===50&&r.don>r.don0,"a public face raises trust every month, a chair brings donors faster ("+r.tr+", "+Math.round(r.don)+" > "+Math.round(r.don0)+")");
-T(r.card&&r.pop&&r.seats===3&&r.down===3&&r.skim===3&&r.stood,"a card opens the file: three seats, STAND DOWN, three cuts; the file stays open");
+T(r.card&&r.pop&&r.seats===1&&r.down===1&&r.skim===3&&r.stood&&r.fx===2&&/head of La Cattedrale/.test(r.fxt)&&r.go===1&&/^crew\/closed/.test(r.went),"a card opens the file: one seat to give, two fixed, SEAT IL NOTAIO leads to the Organigram ("+r.went+" "+r.fxt+")");
 T(r.picker,"a seat opens the one picker (seat98)");
 
 console.log("4. the five sizes");
@@ -55,7 +58,7 @@ r=await p.evaluate(()=>{const out={},V=G.v192,N=V.np[0],day=Math.floor(G.t);N.tr
  N.td=day-400;N.tr=85;N.don=500000;const A=G.v190;G.v190=undefined;out.n8=growNeed192(N);G.v190=A;v190Fix().acc.Italy={bal:0,d:day,m:0,inv:0,frz:0};out.n9=growNeed192(N);grow192(N.id);out.t4=N.t;out.cap4=cap192(N);out.top=growNeed192(N);delete G.v190.acc.Italy;document.querySelector('#modal').classList.remove('on');return out;});
 T(/2 months/.test(r.n1)&&/Trust 50/.test(r.n2)&&/80%/.test(r.n3)&&r.n4==="","a step up needs months, trust and donors at 80%");
 T(r.ok&&r.paid===30000&&r.t===1&&r.cap===25000&&r.img===1,"Parish → City: $30,000, up to $25,000 a month, image +1");
-T(/full board/.test(r.n5)&&r.n6===""&&/Three non-profits/.test(r.n7)&&r.t3===3,"State wants a full board, National three non-profits");
+T(/public face/i.test(r.n5)&&r.n6===""&&/Three non-profits/.test(r.n7)&&r.t3===3,"State wants a public face (and Il Notaio), National three non-profits");
 T(/account abroad/.test(r.n8)&&r.n9===""&&r.t4===4&&r.cap4===3000000&&/As large/.test(r.top),"International wants an account abroad: up to $3,000,000 a month "+JSON.stringify([r.n8,r.n9,r.t4,r.cap4,r.top]));
 
 console.log("5. the scandal and the bequest");
@@ -63,7 +66,7 @@ r=await p.evaluate(()=>{const out={},V=G.v192,N=V.np[2],off=()=>document.querySe
  out.q=V.q.filter(x=>x.k==="scan"&&x.id===N.id).length;flush192();const P=document.querySelector('#modal.on .pop');out.title=P&&P.querySelector('h3').textContent;out.ch=document.querySelectorAll('#modal .ch').length;out.key=chain184({id:"scandal192"},"night","story")[0];
  const n0=V.np.length;[...document.querySelectorAll('#modal .ch')][2].click();off();out.closed=V.np.length===n0-1;month192(Math.floor(G.t));out.gap=!V.q.some(x=>x.k==="scan");
  const S=V.np[1];S.skel=Math.floor(G.t);S.tr=70;V.q.length=0;month192(Math.floor(G.t));out.skel=V.q.some(x=>x.why==="skel")&&Math.round(S.tr)<=50;out.skelD=[V.q,S.tr,S.id];V.q.length=0;
- frac=function(a,b){return b==="beq192"?0:F.apply(this,arguments);};month192(Math.floor(G.t));frac=F;out.beq=V.beq&&{a:V.beq.amt,s:V.beq.sur,u:V.beq.until-Math.floor(G.t)};flush192();const B=document.querySelector('#modal.on .pop');out.bt=B&&B.querySelector('h3').textContent;out.need=need192("beq");[...document.querySelectorAll('#modal .ch')][0].click();off();
+ V.beq=null;frac=function(a,b){return b==="beq192"?0:F.apply(this,arguments);};month192(Math.floor(G.t));frac=F;out.beq=V.beq&&{a:V.beq.amt,s:V.beq.sur,u:V.beq.until-Math.floor(G.t)};flush192();const B=document.querySelector('#modal.on .pop');out.bt=B&&B.querySelector('h3').textContent;out.need=need192("beq");[...document.querySelectorAll('#modal .ch')][0].click();off();
  const Z=open192("beq","youth",dists192()[0]);out.z=Z&&{nm:Z.nm,tr:Z.tr,last:Z.last,don:Z.don};out.used=!V.beq;off();const R=rows187();out.rows=R.length;out.pics=["story_scandal192","story_bequest192"].every(k=>R.some(x=>x.k===k&&x.d.length>40));return out;});
 T(r.q===1&&r.title==="A Question About a Charity"&&r.ch===4&&r.key==="story_scandal192","trust under 25: a question in the paper, four answers, its own picture");
 T(r.closed&&r.gap,"wound up quietly it is gone; no second question at once");
