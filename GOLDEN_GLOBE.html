@@ -22340,7 +22340,7 @@ function ledCols62(){const V=G.v36,U=G.ui.lc62=G.ui.lc62||{n:6,o:{}},M=V.led.sli
 	h+=`<tr class="rs62"><td class="lb62">Result, all three</td>${M.map(m=>{const r=Object.values(m.A).reduce((s,X)=>s+X.e-X.s,0);return `<td class="${r<0?"bad62":"ok62"}">${money(r)}</td>`;}).join("")}</tr></tbody></table></div>`;
 	return h;}
 {const _bp=booksPage36;booksPage36=function(){let h=_bp.apply(this,arguments);try{const a=h.indexOf("<h3>📚 The ledger, month by month</h3>");if(a<0)return h;let b=h.indexOf("<h3>📜 Transfers</h3>",a);if(b<0)b=h.length;h=h.slice(0,a)+ledCols62()+h.slice(b);}catch(e){console.warn("v62 ledger",e);}return h;};}
-extPage26("fin","The Books",booksPage36,booksBind36);
+extPage26("fin","The Books",()=>booksPage36(),booksBind36);/* v191 (in place): by name, so a later wrapper needs no second registration */
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-lco62],[data-lcn62]");if(!t||!G)return;const U=G.ui.lc62=G.ui.lc62||{n:6,o:{}};
 	if(t.dataset.lco62){const k=t.dataset.lco62;U.o[k]=!U.o[k];}else U.n=+t.dataset.lcn62;renderPage("fin");});
 
@@ -43365,7 +43365,7 @@ function case189(text,w){let c=null;try{const L=fx189("coun189");if(L.on)w=Math.
 /* --- 2. the three money posts --- */
 function post189(k){const V=v189Fix(),n=V.post[k];if(!n)return null;if(!G.crew.includes(n)||crewStatus(n)==="dead"){delete V.post[k];return null;}return n;}
 function fx189(k){const n=post189(k);if(!n)return {n:null,sk:0,on:false};const P=POST189.find(p=>p[0]===k),sk=((sk32(n)||{})[P[3]])||1,st=crewStatus(n),on=st!=="hurt"&&st!=="dead"&&!/prison|jail|arrest/i.test(st);return {n,sk,on};}
-function setPost189(k,n){const V=v189Fix(),P=POST189.find(p=>p[0]===k);if(!P)return;if(n){Object.keys(V.post).forEach(q=>{if(V.post[q]===n&&q!==k)delete V.post[q];});V.post[k]=n;log189(P[1]+" "+n+" takes the post of "+P[2].toLowerCase()+".");}
+function setPost189(k,n){const V=v189Fix(),P=POST189.find(p=>p[0]===k);if(!P)return;if(n){Object.keys(V.post).forEach(q=>{if(V.post[q]===n&&q!==k)delete V.post[q];});try{const w=postOf134(n);if(w)setPost134(w,null);}catch(e){}/* v191 (in place): one post a person — a money man leaves The Bench */V.post[k]=n;log189(P[1]+" "+n+" takes the post of "+P[2].toLowerCase()+".");}
 	else{const o=V.post[k];delete V.post[k];if(o)log189(P[1]+" "+o+" steps down as "+P[2].toLowerCase()+".");}try{spread170.k=null;}catch(e){}save();}
 function weak189(n){return WEAK189[Math.floor(frac(G.seed,"weak189",n)*WEAK189.length)];}
 function bookSk189(){const F=fx189("acct189");return F.on?F.sk:0;}
@@ -43399,7 +43399,7 @@ function nomPop189(sid){const V=v189Fix(),s=V.sh.find(x=>x.id===sid);if(!s)retur
 	$$("#modal [data-nm189]").forEach(b=>b.onclick=()=>{sign189(sid,b.dataset.nm189);$("#modal").classList.remove("on");try{manage("fin","Shells & Foundation");}catch(e){}});}
 function send189(amt){const V=v189Fix(),day=Math.floor(G.t),H=hops189();if(!H.length){toast("No shell with a name on its paper: the chain has no hop.");return false;}if(!fronts188().length){toast("The chain starts at a front's invoices: no front yet.");return false;}
 	amt=Math.min(Math.round(+amt||0),Math.floor(G.dirty),capLeft189());if(!(amt>0)){toast(capLeft189()>0?"Nothing to send.":"The chain is full for this month.");return false;}const fee=Math.round(amt*feeHop189()*H.length),arr=day+daysHop189()*H.length;
-	G.dirty-=amt;V.sm+=amt;V.run.push({amt,net:amt-fee,arr,h:H.length});H.forEach(s=>{if((s.fr||0)>=V189.frAsk)s.seen=(s.seen||0)+amt;});G.heatSelf+=amt/V189.heat;log189(`${money(amt)} sent through ${H.length} shell${H.length===1?"":"s"}: ${money(amt-fee)} lands ${fmtDate(arr)}.`);
+	G.dirty-=amt;chain191(amt);/* v191 (in place): one helper for everything that uses the chain — the room, the heat, the fronts' books */V.run.push({amt,net:amt-fee,arr,h:H.length});log189(`${money(amt)} sent through ${H.length} shell${H.length===1?"":"s"}: ${money(amt-fee)} lands ${fmtDate(arr)}.`);
 	toast(`🏢 ${money(amt)} is on its way: ${money(amt-fee)} lands clean on ${fmtDate(arr)}.`);try{renderAll();}catch(e){}return true;}
 function arrive189(day){const V=v189Fix(),L=V.run.filter(r=>r.arr<=day);if(!L.length)return;V.run=V.run.filter(r=>r.arr>day);const net=L.reduce((t,r)=>t+r.net,0),amt=L.reduce((t,r)=>t+r.amt,0);G.bank+=net;G.launderedTotal=(G.launderedTotal||0)+amt;
 	alert({ic:"🏢",cat:"money",title:`${money(net)} came out of the chain`,lines:[`${money(amt)} went in at the fronts' invoices and came back as a consulting fee to the Holdings.`]});}
@@ -43414,7 +43414,7 @@ function turn189(s){const V=v189Fix(),w=V189.witW+Math.min(V189.witMax,Math.roun
 	alert({ic:"🧾",imp:1,cat:"money",title:`${short22(s.nom)} talked: ${s.nm} is burned`,lines:[`The name on the paper sat down with a detective and told him about the envelope. The company is struck off, and a money file carries the statement.`,"Finances › Cases."]});}
 function nomAsk189(x){const V=v189Fix(),s=V.sh.find(z=>z.id===x.id);if(!s||!s.nom)return;const n=s.nom,f=short22(n);
 	popup({id:"nominee189",title:"The Name on the Paper",when:fmtDate(G.t)+" · "+s.nm,
-		text:[`${n} stands in the doorway of the pizzeria with a letter from the financial unit, folded and unfolded so many times that it is soft. It asks ${he189(n,"{him}")} to explain a company ${he189(n,"{he}")} is the director of.`,
+		text:[`${n} stands in the doorway of the pizzeria with a letter signed by ${det191()}, folded and unfolded so many times that it is soft. It asks ${he189(n,"{him}")} to explain a company ${he189(n,"{he}")} is the director of.`,
 			he189(n,`"I signed because it was you who asked," {he} says. "Nobody told me a detective could read my name."`)],
 		choices:[A_("Double the envelope",money(V189.env*2)+" a month from now on. The fear goes down a long way.",()=>{s.env=2;s.fr=Math.max(0,s.fr-40);log189(`${n}'s envelope is doubled.`);}),
 			B_("A seat at the family table","Sunday dinner at Nonna's, and a walk afterwards. "+((s.loy||0)>=0?"It calms "+he189(n,"{him}")+".":"It calms "+he189(n,"{him}")+" a little — "+he189(n,"{he}")+" was never close to us."),()=>{s.fr=Math.max(0,s.fr-((s.loy||0)>=0?25:10));log189(`${n} ate at the family table.`);}),
@@ -43425,7 +43425,7 @@ function leanTick189(day){const V=v189Fix();if(!moneyCase189()||day-(V.leanLast=
 	const x=L[Math.floor(frac(G.seed,"lean189w",day)*L.length)];V.leanLast=day;V.q.push({k:"lean",p:x[0],n:x[1]});}
 function leanPop189(x){const V=v189Fix(),n=post189(x.p);if(!n||n!==x.n)return;const P=POST189.find(p=>p[0]===x.p),W=weak189(n),loy=Math.max(5,Math.min(95,Math.round(v10LoyOf(n))));
 	popup({id:"lean189",title:"The Detective Buys Lunch",when:fmtDate(G.t)+" · a diner on Figueroa",
-		text:[`${n}, our ${P[2].toLowerCase()}, has been seen twice in the same booth with a detective of the financial unit. ${he189(n,"{he}").replace(/^./,c=>c.toUpperCase())} ${he189(n,W[1])}, and the detective knows it: ${he189(n,W[2])}.`,
+		text:[`${n}, our ${P[2].toLowerCase()}, has been seen twice in the same booth with ${det191()}. ${he189(n,"{he}").replace(/^./,c=>c.toUpperCase())} ${he189(n,W[1])}, and the detective knows it: ${he189(n,W[2])}.`,
 			"Nothing has been said yet. But a man who is offered a way out thinks about the door."],
 		choices:[A_("Make the weakness go away",money(V189.leanPay)+". The detective has nothing left to offer, now or later.",()=>{payAny(V189.leanPay);try{book14("law",V189.leanPay);}catch(e){}V.weak[n]=1;log189(`${n}'s trouble is paid away.`);}),
 			B_("Trust "+he189(n,"{him}"),loy+"% that "+he189(n,"{he}")+" holds (loyalty). If not, "+he189(n,"{he}")+" talks about the books.",()=>{if(frac(G.seed,"hold189",n,Math.floor(G.t))*100<loy){log189(`${n} sent the detective away.`);try{bump([n],3);}catch(e){}}
@@ -43561,10 +43561,13 @@ function openCost190(){try{return fx189("coun189").on?V190.open:V190.openNoLaw;}
 function open190(c){const V=v190Fix();if(V.acc[c]||!ctrs190().includes(c))return false;const k=openCost190();if(clean()<k){toast("Not enough clean money: "+money(k)+" — an account is opened by a lawyer, from the Holdings.");return false;}payClean(k);try{book14("law",k);}catch(e){}
 	V.acc[c]={bal:0,d:Math.floor(G.t),m:0,inv:1,frz:0};log190(`An account in ${c} (${money(k)}).`);toast(`🌍 An account in ${c} is open.`);try{renderAll();}catch(e){}return true;}
 function abroad190(){return Object.values(v190Fix().acc).reduce((t,a)=>t+(a.bal||0),0);}
-function dep190(c,amt){const V=v190Fix(),A=V.acc[c];if(!A)return false;const fz=frozen190(c);if(fz){toast(`🧊 ${c}: ${fz}. Nothing moves.`);return false;}amt=Math.min(Math.round(+amt||0),Math.floor(G.dirty),Math.max(0,V190.cap-A.m));if(!(amt>0)){toast(A.m>=V190.cap?"That bank takes no more this month.":"Nothing to send.");return false;}
-	const B=bank190(c),net=Math.round(amt*(1-B.fee)),arr=Math.floor(G.t)+B.days;G.dirty-=amt;A.m+=amt;V.mv.push({c,net,arr});log190(`${money(amt)} carried to ${c}: ${money(net)} booked ${fmtDate(arr)}.`);toast(`🌍 ${money(amt)} is on its way to ${c}.`);try{renderAll();}catch(e){}return true;}
-function loan190(c,amt){const V=v190Fix(),A=V.acc[c];if(!A)return false;const fz=frozen190(c);if(fz){toast(`🧊 ${c}: ${fz}. Nothing moves.`);return false;}amt=Math.min(Math.round(+amt||0),Math.floor(A.bal));if(!(amt>0)){toast("Nothing to lend.");return false;}
-	const B=bank190(c),net=Math.round(amt*(1-V190.loanFee)),arr=Math.floor(G.t)+B.days;A.bal-=amt;V.mv.push({home:1,c,net,amt,arr});log190(`A loan of ${money(amt)} from ${c} to the Holdings: lands ${fmtDate(arr)}.`);toast(`🏦 The bank in ${c} lends the Holdings ${money(amt)}.`);try{renderAll();}catch(e){}return true;}
+function dep190(c,amt){const V=v190Fix(),A=V.acc[c];if(!A)return false;const fz=frozen190(c);if(fz){toast(`🧊 ${c}: ${fz}. Nothing moves.`);return false;}/* v191 (in place): cash crosses a border only through the shell chain — its fee, its days, its room of the month, its mark on the fronts' books */
+	const H=hops191();if(!H.length){toast("Cash crosses no border in a suitcase: it rides as an invoice on a route, or goes through a shell with a name on its paper (Shells & Foundation).");return false;}
+	amt=Math.min(Math.round(+amt||0),Math.floor(G.dirty),Math.max(0,V190.cap-A.m),capLeft189());if(!(amt>0)){toast(A.m>=V190.cap?"That bank takes no more this month.":capLeft189()<=0?"The chain is full for this month.":"Nothing to send.");return false;}
+	const B=bank190(c),net=Math.round(amt*(1-feeTo191(c))),arr=Math.floor(G.t)+daysTo191(c);G.dirty-=amt;A.m+=amt;chain191(amt);V.mv.push({c,net,arr});log190(`${money(amt)} sent through the chain to ${c}: ${money(net)} booked ${fmtDate(arr)}.`);toast(`🌍 ${money(amt)} is on its way to ${c}.`);try{renderAll();}catch(e){}return true;}
+function loan190(c,amt){const V=v190Fix(),A=V.acc[c];if(!A)return false;const fz=frozen190(c);if(fz){toast(`🧊 ${c}: ${fz}. Nothing moves.`);return false;}/* v191 (in place): the Holdings can only explain so much debt a month — the wider the paper trail, the more */
+	amt=Math.min(Math.round(+amt||0),Math.floor(A.bal),loanLeft191());if(!(amt>0)){toast(loanLeft191()<=0?"The Holdings can explain no more loans this month: a wider paper trail explains more (Paper Trail).":"Nothing to lend.");return false;}
+	const B=bank190(c),net=Math.round(amt*(1-V190.loanFee)),arr=Math.floor(G.t)+B.days;A.bal-=amt;V.lm=(V.lm||0)+amt;V.mv.push({home:1,c,net,amt,arr});log190(`A loan of ${money(amt)} from ${c} to the Holdings: lands ${fmtDate(arr)}.`);toast(`🏦 The bank in ${c} lends the Holdings ${money(amt)}.`);try{renderAll();}catch(e){}return true;}
 function arrive190(day){const V=v190Fix(),L=V.mv.filter(m=>m.arr<=day);if(!L.length)return;V.mv=V.mv.filter(m=>m.arr>day);L.forEach(m=>{if(m.home){G.bank+=m.net;G.launderedTotal=(G.launderedTotal||0)+(m.amt||m.net);
 			alert({ic:"🏦",cat:"money",title:`A loan of ${money(m.net)} landed`,lines:[`A bank in ${m.c} lent it to the Holdings against nothing at all. On paper it is debt: no inspector asks where a loan comes from.`]});}
 		else if(V.acc[m.c])V.acc[m.c].bal+=m.net;});}
@@ -43609,31 +43612,37 @@ function subPop190(x){const V=v190Fix(),L=Object.keys(V.acc).filter(c=>V.acc[c].
 function flush190(){if(MAPWIN||!G)return;const V=v190Fix();if(!V.q.length||$("#modal").classList.contains("on"))return;const x=V.q.shift();try{if(x.k==="sub")subPop190(x);else if(x.k==="rib")ribbon190(x.p);}catch(e){console.warn("v190 pop",e);}}
 function daily190(day){if(!G.v190)return;const V=v190Fix(),D=dateOf(day);arrive190(day);
 	PRJ190.forEach(P=>{const X=V.prj[P[0]];if(X&&!X.done&&X.d1<=day){X.done=day;try{if(G.heat&&G.heat[X.dist]!=null)G.heat[X.dist]=clamp(G.heat[X.dist]-V190.calmNow,0,100);}catch(e){}log190(`${P[2]} opens.`);V.q.push({k:"rib",p:P[0]});}});
-	if(D.d===1&&day>0){Object.values(V.acc).forEach(a=>{a.m=0;});const n=prjDone190().length;if(n){G.bank+=V190.prjInc*n;}subTick190(day);}
+	if(D.d===1&&day>0){Object.values(V.acc).forEach(a=>{a.m=0;});V.lm=0;const n=prjDone190().length;if(n){G.bank+=V190.prjInc*n;}subTick190(day);}
 	flush190();}
 {const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);if(MAPWIN)return r;try{daily190(day);}catch(e){console.warn("v190",e);}return r;};}
 /* --- the page: Finances › The Books › Banks Abroad --- */
-const HOW190="The last layer: money that has left the country.\n🌍 An account opens in a country we already reach — a house of ours there, a hub, a running deal with its cartel — through the corporate lawyer ($20,000; $40,000 without one). Each country has its secrecy, its fee and its days. Dirty money carried there ($250,000 a bank each month) is neither dirty nor clean: it is abroad.\n📦 Trade invoices: with INVOICES ON, every run of a sea or air route to or from that country carries an overpriced invoice ($150 a kilo, up to $300,000, 1%). If the load is seized, so is the invoice: the money is gone and a money file opens.\n🏦 The loan back: the account lends to the Holdings (2%). It lands clean and marks no books.\n🏥 Good-guy projects of the Foundation: paid clean, or straight from an account abroad. When one opens: a ribbon to cut, image, a calmer district for good, $1,500 a month and $20,000 more gifts a month that the Foundation can explain.\n🧊 A government that treats us as an enemy, or a banking clampdown, freezes the account. And when a money file reaches the grand jury, the prosecutor writes to the banks: each answers by its secrecy and by how its government stands to us. [PROPOSED numbers]";
+const HOW190=()=>`The last layer: money that has left the country.
+🌍 An account opens in a country we already reach — a house of ours there, a hub, a running deal with its cartel — through the corporate lawyer (${money(V190.open)}; ${money(V190.openNoLaw)} without one). Each country has its secrecy, its fee and its days.
+🏢 Cash crosses no border in a suitcase. It goes through the shell chain (Shells & Foundation): it pays the chain's fee and the bank's, takes the chain's days and the bank's, and uses the chain's room of the month (${money(V190.cap)} a bank at most). The fronts' books show it, like every invoice of the chain. Money abroad is neither dirty nor clean: it is abroad.
+📦 Trade invoices: with INVOICES ON, every run of a sea or air route to or from that country carries an overpriced invoice (${money(V190.invRate)} a kilo, up to ${money(V190.invCap)}, ${Math.round(V190.invFee*100)}%) — the only money that reaches a bank without a shell. If the load is seized, so is the invoice: the money is gone and a money file opens.
+🏦 The loan back: the account lends to the Holdings (${Math.round(V190.loanFee*100)}%). It lands clean — but the Holdings can only explain so much debt a month: ${money(V191.loanBase)}, and up to ${money(V191.loanBase+V191.loanTrail)} with a full paper trail (Operations › Paper Trail). A project paid straight from an account does not count.
+🏥 Good-guy projects of the Foundation: paid clean, or straight from an account abroad. When one opens: a ribbon to cut, image, a calmer district for good, ${money(V190.prjInc)} a month and ${money(V190.prjLine)} more gifts a month that the Foundation can explain. 📍 shows it on the map; its district's panel names it.
+🧊 A government that treats us as an enemy, or a banking clampdown, freezes the account. And when a money file reaches the grand jury, the prosecutor writes to the banks: each answers by its secrecy and by how its government stands to us. [PROPOSED numbers]`;
 function page190(){const V=v190Fix(),day=Math.floor(G.t),C=ctrs190(),way=V.mv.reduce((t,m)=>t+m.net,0),inv=V.inv.reduce((t,z)=>t+z.amt,0),fz=Object.keys(V.acc).filter(c=>frozen190(c)).length,fn=!!(G.v189&&G.v189.fn&&G.v189.fn.on!=null),D=prjDists190();
 	let h=head10("fin","Finances","Banks Abroad: accounts in the countries we already reach, invoices that ride on the routes, loans that come home clean — and the Foundation's buildings with the family's name on a plaque.");
-	h+=sum10([card10("💰","Dirty cash",money(G.dirty),"bad"),card10("🌍","Abroad",money(abroad190())),card10("⏳","On its way",money(way)),card10("📦","Invoices at sea",money(inv)),card10("🧊","Accounts frozen",fz+" / "+Object.keys(V.acc).length,fz?"bad":""),card10("🏥","Projects open",prjDone190().length+" / "+PRJ190.length)]);
-	h+=C.length?T(["Country","Its government","Secrecy","Fee","Days","Balance","State","Carry dirty money there","The loan back","Invoices"],C.map(c=>{const A=V.acc[c],B=bank190(c),f=frozen190(c);let rv=0;try{rv=rv163(c);}catch(e){}
+	h+=sum10([card10("💰","Dirty cash",money(G.dirty),"bad"),card10("🌍","Abroad",money(abroad190())),card10("⏳","On its way",money(way)),card10("📦","Invoices at sea",money(inv)),card10("🧊","Accounts frozen",fz+" / "+Object.keys(V.acc).length,fz?"bad":""),card10("🏦","Loans this month",money(V.lm||0)+" / "+money(loanCap191()),loanLeft191()<=0?"bad":""),card10("🏥","Projects open",prjDone190().length+" / "+PRJ190.length)]);
+	h+=C.length?T(["Country","Its government","Secrecy","Fee","Days","Balance","State","Send dirty money there (through the chain)","The loan back","Invoices"],C.map(c=>{const A=V.acc[c],B=bank190(c),f=frozen190(c);let rv=0;try{rv=rv163(c);}catch(e){}
 		return [`🌍 ${esc(c)}`,`<span class="${rv<0?"bad":rv>=20?"good":""}" data-tip="How this government stands to us (${rv}). At ${V190.frzAt} or below it freezes the account; a friendly one answers a prosecutor less readily.">${rv>0?"+":""}${rv}</span>`,`<span data-tip="${ans190(c)}% that this bank answers a prosecutor's letter.">${B.sec}</span>`,Math.round(B.fee*100)+"%",String(B.days),A?`<b>${money(A.bal)}</b>`:"—",
-			!A?`<button class="buy g" data-ao190="${esc(c)}">🌍 OPEN ${money(openCost190())}</button>`:f?`<span class="pill" data-tip="${esc(f)}">🧊 frozen</span>`:`<span class="pill ok">open</span>`,
-			A&&!f?`<input type="number" min="0" step="1000" value="${Math.min(Math.floor(G.dirty),Math.max(0,V190.cap-A.m))}" data-da190="${esc(c)}" style="width:120px"> <button class="btn gold" data-dp190="${esc(c)}">SEND</button>`:"—",
-			A&&!f?`<input type="number" min="0" step="1000" value="${Math.floor(A.bal)}" data-la190="${esc(c)}" style="width:120px"> <button class="btn gold" data-ln190="${esc(c)}">LEND</button>`:"—",
+			!A?`<button class="buy g" data-ao190="${esc(c)}">🌍 OPEN ${money(openCost190())}</button>`:f?`<span class="pill" data-fz191="${esc(c)}" data-tip="${esc(f)}">🧊 frozen</span>`:`<span class="pill ok">open</span>`,
+			A&&!f?(hops191().length?`<input type="number" min="0" step="1000" value="${Math.min(Math.floor(G.dirty),Math.max(0,V190.cap-A.m),capLeft189())}" data-da190="${esc(c)}" style="width:120px"> <button class="btn gold" data-dp190="${esc(c)}" data-tip="Through ${hops191().length} shell${hops191().length===1?"":"s"}: ${Math.round(feeTo191(c)*1000)/10}% in all, booked in ${daysTo191(c)} days.">SEND</button>`:`<button class="btn ghost" data-go191="Shells & Foundation" data-tip="Cash crosses no border in a suitcase: it needs a shell with a name on its paper. Invoices on a route need none.">🏢 needs a shell</button>`):"—",
+			A&&!f?`<input type="number" min="0" step="1000" value="${Math.min(Math.floor(A.bal),loanLeft191())}" data-la190="${esc(c)}" style="width:120px"> <button class="btn gold" data-ln190="${esc(c)}">LEND</button>`:"—",
 			A?`<button class="buy ${A.inv?"r":"g"}" data-iv190="${esc(c)}" data-tip="Every run of a sea or air route to or from ${esc(c)} carries an overpriced invoice into this account. A seized load exposes it.">${A.inv?"📦 ON":"📦 OFF"}</button>`:"—"];}))
-		:lockbox("No country reached yet. An account opens where we already stand: a house of ours abroad, a hub, or a running deal with a cartel (Finances › The Plug).");
+		:lockbox("No country reached yet. An account opens where we already stand: a house of ours abroad, a hub, or a running deal with a cartel (Finances › The Plug).")+`<p><button class="btn gold" data-go191="The Plug">GO · The Plug</button></p>`;
 	const rich=Object.keys(V.acc).filter(c=>!frozen190(c)).sort((a,b)=>V.acc[b].bal-V.acc[a].bal)[0];
 	h+=`<div class="rw188 rw190"><div class="card bx188"><b>🏥 The Foundation builds ${ii("Four buildings with the family's name on a plaque. Paid from the clean money — or straight from an account abroad, as a loan nobody will call in. When one opens: a ribbon-cutting, image +"+V190.prjImg+", its district "+V190.calm+" calmer for good, "+money(V190.prjInc)+" a month, and the Foundation explains "+money(V190.prjLine)+" more gifts a month.")}</b>`
 		+(fn?(D.length>1?`<div class="fr188"><span>Where</span><span><select id="pd190">${D.map(d=>`<option value="${esc(d)}">${esc((findPlace(d)||{}).n||d)}</option>`).join("")}</select></span><span></span></div>`:""):`<div class="fr188"><span>The Foundation builds them: found the Virelli Foundation first (Shells & Foundation).</span><span></span><span></span></div>`)
-		+PRJ190.map(P=>{const X=V.prj[P[0]];return `<div class="fr188"><span data-tip="${esc(P[5])}">${P[1]} ${esc(P[2])}</span><span>${X?(X.done?"open since "+fmtDate(X.done):"ready "+fmtDate(X.d1))+" · "+esc((findPlace(X.dist)||{}).n||""):money(P[3])+" · "+P[4]+" days"}</span><span>${X?`<span class="pill ${X.done?"ok":""}">${X.done?"✔ the plaque is up":"🏗️ building"}</span>`:fn?`<button class="buy g" data-pb190="${P[0]}">BUILD · clean</button>${rich&&V.acc[rich].bal>=P[3]?` <button class="buy g" data-pa190="${P[0]}|${esc(rich)}" data-tip="The account in ${esc(rich)} lends the whole sum to the Foundation.">BUILD · from ${esc(rich)}</button>`:""}`:""}</span></div>`;}).join("")+`</div>`;
+		+PRJ190.map(P=>{const X=V.prj[P[0]];return `<div class="fr188"><span data-tip="${esc(P[5])}">${P[1]} ${esc(P[2])}</span><span>${X?(X.done?"open since "+fmtDate(X.done):"ready "+fmtDate(X.d1))+" · "+esc((findPlace(X.dist)||{}).n||"")+` <button class="lnk" data-map="${esc(X.dist)}" data-tip="Show it on the map">📍</button>`:money(P[3])+" · "+P[4]+" days"}</span><span>${X?`<span class="pill ${X.done?"ok":""}">${X.done?"✔ the plaque is up":"🏗️ building"}</span>`:fn?`<button class="buy g" data-pb190="${P[0]}">BUILD · clean</button>${rich&&V.acc[rich].bal>=P[3]?` <button class="buy g" data-pa190="${P[0]}|${esc(rich)}" data-tip="The account in ${esc(rich)} lends the whole sum to the Foundation.">BUILD · from ${esc(rich)}</button>`:""}`:""}</span></div>`;}).join("")+`</div>`;
 	h+=`<div class="card bx188"><b>📦 Paper on the move ${ii("Money on its way to or from a bank, invoices riding on a route, and what the banks did.")}</b>`
 		+(V.mv.length||V.inv.length?V.mv.slice(0,3).map(m=>`<div class="fr188 lg188"><span>${fmtDate(m.arr)}</span><span>${m.home?"🏦 a loan of "+money(m.net)+" from "+esc(m.c)+" lands clean":"🌍 "+money(m.net)+" is booked in "+esc(m.c)}</span><span></span></div>`).join("")+V.inv.slice(0,2).map(z=>`<div class="fr188 lg188"><span>at sea</span><span>📦 ${money(z.amt)} invoiced with ${esc(z.n)} → ${esc(z.c)}</span><span></span></div>`).join(""):`<div class="fr188"><span>Nothing is on its way.</span><span></span><span></span></div>`)
 		+V.log.slice(0,4).map(l=>`<div class="fr188 lg188"><span>${fmtDate(l.d)}</span><span>${esc(l.t)}</span><span></span></div>`).join("")+`</div></div>`;
 	return h;}
 function bind190(){try{v10Common("fin");}catch(e){}const re=()=>{try{renderPage("fin");}catch(e){}},q=(s,f)=>$$("#v-fin "+s).forEach(b=>b.onclick=()=>f(b));
-	q("[data-ao190]",b=>{open190(b.dataset.ao190);});
+	q("[data-ao190]",b=>{open190(b.dataset.ao190);});q("[data-map]",b=>{showOnMap(b.dataset.map);});
 	q("[data-dp190]",b=>{const c=b.dataset.dp190,i=[...$$("#v-fin [data-da190]")].find(x=>x.dataset.da190===c);dep190(c,+(i&&i.value||0));re();});
 	q("[data-ln190]",b=>{const c=b.dataset.ln190,i=[...$$("#v-fin [data-la190]")].find(x=>x.dataset.la190===c);loan190(c,+(i&&i.value||0));re();});
 	q("[data-iv190]",b=>{const A=v190Fix().acc[b.dataset.iv190];if(A){A.inv=A.inv?0:1;save();}re();});
@@ -43641,7 +43650,7 @@ function bind190(){try{v10Common("fin");}catch(e){}const re=()=>{try{renderPage(
 	q("[data-pa190]",b=>{const [k,c]=b.dataset.pa190.split("|");start190(k,($("#pd190")||{}).value,c);re();});}
 addSec26("fin","The Books","Banks Abroad");
 extPage26("fin","Banks Abroad",page190,bind190);ICON26["Banks Abroad"]="🌍";
-TUTOR["fin|Banks Abroad"]=HOW190;
+/* v191 (in place): the text reads V191, so it is set in the v191 block */
 DEAL72.push(["#v-fin [data-ao190]",b=>{const c=String(b.dataset.ao190),k=openCost190(),B=bank190(c);return {ic:"🌍",kick:"AN ACCOUNT ABROAD",title:"A bank in "+c,lines:[["The lawyer's journey and the bank's opening fee",k]],pay:k,tiles:[["Secrecy",String(B.sec)],["Fee",Math.round(B.fee*100)+"%"],["Days",String(B.days)]],ok:"OPEN IT"};}]);
 DEAL72.push(["#v-fin [data-pb190]",b=>{const P=PRJ190.find(p=>p[0]===b.dataset.pb190);if(!P)return null;return {ic:P[1],kick:"THE FOUNDATION BUILDS",title:P[2],lines:[["Land, stone and the builders",P[3]]],pay:P[3],tiles:[["Ready in",P[4]+" days"],["Image","+"+V190.prjImg+" at the ribbon"],["Paid from","the clean money"]],ok:"BUILD IT"};}]);
 /* each pop-up its own picture (v187) */
@@ -43653,6 +43662,64 @@ const SX190={subpoena:["A Letter Rogatory","a marble bank hall in a foreign city
 {const _c=chain184;chain184=function(o,mood,kind){const c=_c.apply(this,arguments);try{const m=/^(subpoena190|ribbon190_(\w+))$/.exec(String(o&&o.id||""));if(m){const k="story_"+(m[2]?"ribbon_"+m[2]:"subpoena");if(SX190[k.slice(6)]&&!c.includes(k))c.unshift(k);}}catch(e){}return c;};}
 {const _r=rows187;rows187=function(){return _r.apply(this,arguments).concat(Object.keys(SX190).map(k=>({k:"story_"+k,n:(/^ribbon_/.test(k)?"A ribbon · ":"Abroad · ")+SX190[k][0],d:SX190[k][1]})));};}
 /* ===================== end v190 ===================== */
+/* ===================== v191: the linking pass =====================
+   The money plan (v188–v190) tied to the rest of the house. [PROPOSED numbers in V191]
+   In place (v190): dep190 (through the chain only), loan190 + daily190 (a monthly room by the paper trail), page190, bind190, HOW190.
+   In place (v189): send189 (chain191), setPost189 (leaves The Bench), nomAsk189 + leanPop189 (the detective by name). */
+const V191={loanBase:60000,loanTrail:540000,hint:50000};
+function hops191(){try{return G&&G.v189?hops189():[];}catch(e){return [];}}
+function feeTo191(c){return bank190(c).fee+feeHop189()*hops191().length;}
+function daysTo191(c){return bank190(c).days+daysHop189()*hops191().length;}
+/* everything that uses the chain: its room of the month, the heat, and the invoices on the fronts' books (the teller counts them) */
+function chain191(amt){const V=v189Fix();V.sm+=amt;hops189().forEach(s=>{if((s.fr||0)>=V189.frAsk)s.seen=(s.seen||0)+amt;});G.heatSelf+=amt/V189.heat;
+	try{const W=v188Fix(),F=fronts188();if(F.length){const part=amt/F.length;F.forEach(o=>{W.mw[o.id]=(W.mw[o.id]||0)+part;});teller188();}}catch(e){console.warn("v191 books",e);}}
+function loanCap191(){let v=0;try{v=spread170();}catch(e){}return Math.round((V191.loanBase+V191.loanTrail*Math.max(0,Math.min(1,v)))/1000)*1000;}
+function loanLeft191(){return Math.max(0,loanCap191()-((G.v190&&G.v190.lm)||0));}
+/* the lead detective of the open money file, by name */
+function det191(){try{const C=C17(),c=C.cases.find(x=>!x.closed&&x.kind==="money");if(c){const p=Object.values(C.ppl||{}).find(p=>p.case===c.id&&p.role==="lead"&&p.st!=="dead");if(p&&p.name)return p.name;}}catch(e){}return "a detective of the financial unit";}
+/* --- LA RETE: the post, the weakness and the name on the paper stand on the person's own page --- */
+function shellOf191(n){return G&&G.v189?(G.v189.sh||[]).find(s=>s.nom===n)||null:null;}
+function postOf191(n){if(!G||!G.v189)return null;const P=G.v189.post||{};return Object.keys(P).find(k=>P[k]===n)||null;}
+{const _t=titles24;titles24=function(n){const out=_t.apply(this,arguments);try{if(Array.isArray(out)&&G.v189){const k=postOf191(n);if(k){const P=POST189.find(p=>p[0]===k);out.push([P[1],P[2]+" of the house",0]);if(!G.v189.weak[n]){const W=weak189(n);out.push(["🩹","A weakness a detective could use: "+he189(n,W[2]),0]);}}
+		const s=shellOf191(n);if(s)out.push(["✍️","Director on paper — "+s.nm+((s.fr||0)>=V189.frAsk?" (frightened)":""),0]);}}catch(e){}return out;};}
+{const _s=setPost134;setPost134=function(k,n){try{if(n&&G.v189){const q=postOf191(n);if(q){delete G.v189.post[q];log189(n+" leaves the money post for The Bench.");try{spread170.k=null;}catch(e){}}}}catch(e){}return _s.apply(this,arguments);};}
+/* who knows what (v140): a money man knows the paper, a nominee knows one company's name */
+KEN140.money191=Object.assign({},KEN140.lawyer,{ic:"🧮",l:"money man of the house"});
+KEN140.nominee191=Object.assign({},KEN140.friend,{ic:"✍️",l:"director on paper"});
+{const _s=seat140;seat140=function(n){const o=_s.apply(this,arguments);try{if(G&&G.v189&&(!o.kind||o.kind==="kin"||o.kind==="friend"||o.kind==="soldier")){if(postOf191(n))o.kind="money191";else if(shellOf191(n))o.kind="nominee191";}}catch(e){}return o;};}
+/* --- the map: a Foundation building is named in its district's panel (both windows) --- */
+function go191(sec){if(MAPWIN){post(window.opener,{gg:"cmd",c:"go191",a:[sec]});toast("Sent to the management screen.");return;}manage("fin",sec);}
+CMDS.go191=sec=>go191(sec);
+function prjIn191(d){if(!G||!G.v190)return [];return PRJ190.filter(P=>{const X=G.v190.prj[P[0]];return X&&X.dist===d;}).map(P=>({P,X:G.v190.prj[P[0]]}));}
+function pnl191(){if(!G||!G.ui)return;const P=$("#dpanel");if(!P)return;P.querySelectorAll(".pl191").forEach(e=>e.remove());const l=G.ui.level,id=l==="city"?G.ui.sel:l==="sd"?G.ui.sdDistrict:null;if(!id)return;const L=prjIn191(id);if(!L.length)return;
+	const d=document.createElement("div");d.className="pl191";d.innerHTML=`<b>🕊️ THE VIRELLI FOUNDATION</b>`+L.map(({P,X})=>`<button class="pf191" data-fp191="${P[0]}" data-tip="${esc(P[5]||"")} — the Foundation's building, with the family's name on a plaque. Click: its page.">${P[1]} ${esc(P[2])} · ${X.done?"open since "+fmtDate(X.done):"🏗️ ready "+fmtDate(X.d1)}</button>`).join("");
+	const db=P.querySelector(".db")||P,c=db.querySelector(".pl180")||db.querySelector(".dc106");if(c&&c.parentNode===db)db.insertBefore(d,c.nextSibling);else db.insertBefore(d,db.firstChild);}
+{const _r=renderPanel;renderPanel=function(){const r=_r.apply(this,arguments);try{pnl191();}catch(e){console.warn("v191 panel",e);}return r;};}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-fp191],[data-go191]");if(!t)return;e.preventDefault();go191(t.dataset.go191||"Banks Abroad");});
+/* --- The Books: the money that is in none of the three accounts --- */
+function away191(){const o={ab:0,way:0,ch:0,fn:0,inv:0};try{if(G.v190){o.ab=abroad190();G.v190.mv.forEach(m=>{o.way+=m.net;});G.v190.inv.forEach(z=>{o.inv+=z.amt;});}if(G.v189){G.v189.run.forEach(r=>{o.ch+=r.net;});o.fn=(G.v189.fn&&G.v189.fn.pot)||0;}}catch(e){}o.all=o.ab+o.way+o.ch+o.fn+o.inv;return o;}
+function line191(){const o=away191();if(!(o.all>0)&&!(G.v190&&Object.keys(G.v190.acc).length))return "";const c=(ic,l,v,sec,tip)=>`<button class="ic82 aw191" data-go191="${sec}" data-tip="${esc(tip)}">${ic} ${l} <b>${money(v)}</b></button>`;
+	return `<div class="ln191"><b>In none of the three accounts: ${money(o.all)}</b>${c("🌍","Abroad",o.ab,"Banks Abroad","In our accounts abroad: neither dirty nor clean until a loan brings it home.")}${c("⏳","On its way",o.way+o.inv,"Banks Abroad","Between a bank and us, or riding as an invoice on a route.")}${c("🏢","In the chain",o.ch,"Shells & Foundation","Moving from shell to shell: it lands clean on its day.")}${c("🕊️","At the Foundation",o.fn,"Shells & Foundation","Anonymous gifts that come back as grants on the 1st.")}</div>`;}
+{const _b=booksPage36;booksPage36=function(){let h=_b.apply(this,arguments);try{const l=line191();if(l){const i=h.indexOf('<div class="v9filt">');h=i>=0?h.slice(0,i)+l+h.slice(i):h+l;}}catch(e){console.warn("v191 books",e);}return h;};}
+/* --- Needs you: a frightened name on the paper, a frozen account --- */
+function need191(){const o={nm:[],fz:[]};try{if(G.v189)o.nm=G.v189.sh.filter(s=>s.nom&&(s.fr||0)>=V189.frAsk);if(G.v190)o.fz=Object.keys(G.v190.acc).filter(c=>G.v190.acc[c].bal>0&&frozen190(c));}catch(e){}return o;}
+KIND117.nm191={sp:"fin",st:"CALMED",c:"i",v:["{a} is frightened, {L}. A frightened name on the paper talks.","{L}, {a} has a letter from the financial unit. Calm the name or change it.","The shell stands still while {a} shakes, {L}."]};
+KIND117.fz191={sp:"fin",st:"THAWED",c:"n",v:["Our money in {a} is frozen, {L}. Nothing moves there.","{L}, the account in {a} is locked. Mend it with that government, or wait.","{a} holds our money and will not let go, {L}."]};
+{const _na=needsAll64;needsAll64=function(){const out=_na.apply(this,arguments);try{const N=need191();
+		if(N.nm.length)out.push({id:"nm191",ic:"✍️",lv:"wat",u:30,t:N.nm.length===1?short22(N.nm[0].nom)+" is frightened":N.nm.length+" names on the paper are frightened",s:"A frightened nominee stops the shell and may talk to the detective. A double envelope, a seat at the table or another name.",go:["tab","fin","Shells & Foundation"]});
+		if(N.fz.length)out.push({id:"fz191",ic:"🧊",lv:"wat",u:15,t:N.fz.length===1?"The account in "+N.fz[0]+" is frozen":N.fz.length+" accounts abroad are frozen",s:frozen190(N.fz[0])+". Nothing moves until it thaws.",go:["tab","fin","Banks Abroad"]});}catch(e){}return out;};}
+{const _i=items117;items117=function(x){try{const k=kOf117(x);if(k==="nm191")return need191().nm.map(s=>it117("nm191:"+s.id,"✍️",short22(s.nom),s.nm+" · fear "+Math.round(s.fr||0),{go:{tab:"fin",sec:"Shells & Foundation",sel:[`.view.page.on [data-sn189="${s.id}"]`],txt:"Change the name — or wait for the knock and choose"}}));
+		if(k==="fz191")return need191().fz.map(c=>it117("fz191:"+c,"🧊",c,money(G.v190.acc[c].bal)+" · "+frozen190(c),{go:{tab:"fin",sec:"Banks Abroad",sel:[`.view.page.on [data-fz191="${c}"]`],txt:"Frozen: "+frozen190(c)}}));}catch(e){}return _i.apply(this,arguments);};}
+/* --- the Consigliere's whisper --- */
+MIS108.push({id:"sh191",ic:"🏢",not:"fin|Shells & Foundation",when:()=>!!(G.v189&&G.v189.sh.some(s=>!s.nom)),t:()=>{const s=G.v189.sh.find(s=>!s.nom);return `${s.nm} has no name on its paper. A shell without a director moves nothing: ask somebody who owes us to sign.`;},
+	go:()=>{const s=G.v189.sh.find(s=>!s.nom);manage("fin","Shells & Foundation");if(s)setTimeout(()=>spot107(`.view.page.on [data-sn189="${s.id}"]`,"Put a name on the paper"),350);}});
+MIS108.push({id:"ab191",ic:"🌍",not:"fin|Banks Abroad",when:()=>{try{return G.dirty>=V191.hint&&hops191().length>0&&!(G.v190&&Object.keys(G.v190.acc).length)&&ctrs190().length>0;}catch(e){return false;}},t:()=>`${money(G.dirty)} in dirty cash, a shell that holds, and ${ctrs190().length===1?"a country":ctrs190().length+" countries"} we already reach. An account abroad keeps money out of every American file — and lends it back clean.`,
+	go:()=>{manage("fin","Banks Abroad");setTimeout(()=>spot107(".view.page.on [data-ao190]","Open an account here"),350);}});
+TUTOR["fin|Banks Abroad"]=HOW190();
+(()=>{const add=(k,t)=>{TUTOR[k]=(TUTOR[k]?TUTOR[k]+"\n":"")+t;};
+	add("fin|Shells & Foundation","🔗 Linked (v191): money sent through the chain stands on the fronts' books of the month, so the bank's teller counts it too. A money man holds one post — taking a money post leaves The Bench and the other way round. His post and his weakness, and a nominee's company, stand on their own pages.");
+	add("fin|The Books","🌍 Money abroad, on its way, in the shell chain or waiting at the Foundation is in none of the three accounts: the line above the filters counts it, and each chip opens its page.");})();
+/* ===================== end v191 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -48216,6 +48283,15 @@ body.fs81b #mo182{visibility:hidden!important}
 #v-fin .rw190{grid-template-columns:1fr 1fr}
 #v-fin .rw190 select{max-width:260px}
 /* end v190 css */
+/* v191: the linking pass */
+#dpanel .pl191{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0;padding:6px 8px;border:1px solid rgba(214,178,94,.35);border-radius:8px;background:rgba(214,178,94,.06)}
+#dpanel .pl191 b{font-size:12px;letter-spacing:.08em;color:#e8cf8a}
+#dpanel .pl191 .pf191{font:inherit;font-size:13px;color:#f3ead2;background:rgba(0,0,0,.35);border:1px solid rgba(214,178,94,.4);border-radius:14px;padding:3px 10px;cursor:pointer}
+#dpanel .pl191 .pf191:hover{border-color:#e8cf8a}
+#v-fin .ln191{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+#v-fin .ln191>b{color:#e8cf8a;margin-right:4px}
+#v-fin .ln191 .aw191{cursor:pointer}
+/* end v191 css */
 
 
 

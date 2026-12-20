@@ -49,3 +49,7 @@ cash run → front (placement) → shell / foundation, kept by the money men (la
 - Old saves load by themselves; a save that never touches the new parts plays as before, except that a wash far over a front's believable volume can now be noticed.
 - Every pop-up of these parts gets its own picture row (the owner, Session 112).
 - The Foundation is the spine: the charity plate (part 1) feeds it, it is founded in part 2, its good-guy projects come in part 3.
+
+## After the plan — the linking pass (v191) — **built** (Session 112)
+
+The audit of the three parts found that banks abroad undercut the fronts and the chain, that the chain did not touch the fronts' books, and that the new people, buildings and money were not tied to the person page, the map, The Books and Needs you. v191 fixed that list (how: `docs/SESSION_NOTES.md` › "v191").
