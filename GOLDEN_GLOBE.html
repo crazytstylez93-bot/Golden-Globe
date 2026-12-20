@@ -16367,7 +16367,7 @@ function proPage41(){const V=G.v41,F=uiP41(),q=(F.q||"").toLowerCase(),PL=pros41
 	const nm=id=>{const P=pro41(id);return P?`<b class="pn24" data-p24="${esc(P.n)}">${esc(P.n)}</b>`:"—";},tb=id=>{const b=bb41(id);return b?who41(b):"—";};
 	if(run.length)h+=`<h3>🔎 Searches running</h3>`+T(["Target","Search","Professional","Started","Ends","Chance","Cost"],run.map(x=>{const S=SR41.find(s=>s.id===x.s),P=pro41(x.p),b=bb41(x.b);
 		return [tb(x.b),`${S.ic} ${esc(S.n)}`,nm(x.p),fmtDate(x.t0,1),fmtDate(x.t1,1),b&&P?srchCh41(S,P,b)+"%":"—",money(x.cost)];}));
-	const L=PL.filter(p=>(!F.k||p.k===F.k)&&p.st>=+F.s&&(!q||(p.n+" "+p.from).toLowerCase().includes(q)));
+	const L=PL.filter(p=>(!F.k||p.k===F.k)&&p.st>=+F.s&&(!q||(p.n+" "+p.from).toLowerCase().includes(q))).sort((a,b)=>b.st-a.st);/* v188: later professionals stand in the list unsorted — the list is ranked high → low */
 	h+=`<h3>🕵️ The professionals ${ii("Ranked high → low. ★ quality (1–5), day rate, loyalty (low loyalty talks in bars: someone learns you are digging), heat pull (your own heat per job — unknown until you have used them once) and their own success %. Hire one for a search: the search's base price + the day rate × the days.")}</h3>`;
 	h+=T(["Name","Kind","★","From","Day rate","Loyalty","Heat pull","Success","Jobs","Status",""],L.map(p=>{const R=V.pro[p.id]||{},b=busy41(p.id),x=b?run.find(y=>y.p===p.id):null;
 		return [nm(p.id),`${p.ic} ${esc(p.kl)}`,`<span class="st41">${"★".repeat(p.st)}</span>`,esc(p.from),money(p.rate),`<span class="${p.loy<50?"bad":p.loy>=75?"ok":""}">${p.loy}</span>`,R.kn?"🔥 +"+p.hp:`<span data-tip="Unknown until you hire them once">❔</span>`,p.sc+"%",R.jobs?`${R.ok||0} / ${R.jobs}`:"—",
@@ -43175,6 +43175,155 @@ function rows187(){const R=[];Object.keys(SX187).forEach(k=>R.push({k:"story_"+k
 	Object.keys(QARCH).forEach(a=>{if(QX187[a])R.push({k:"story_q_"+a,n:"A personal quest · "+QARCH[a].n,d:QX187[a]});});return R;}
 {const _c=cat181;cat181=function(){const C=_c.apply(this,arguments);try{const g=C.find(x=>x.g==="story");if(g){const have=new Set(g.rows.map(r=>r.k));rows187().forEach(r=>{if(!have.has(r.k))g.rows.push(r);});}}catch(e){console.warn("v187",e);}return C;};}
 /* ===================== end v187 ===================== */
+
+/* ===================== v188 (Session 112): the wash leaves a trail — part 1 of docs/MONEY_PLAN.md =====================
+   Until now a wash never drew a case. Now each front has a volume its books can explain; what is washed over it marks the books, and marked books bring the bank's report,
+   the tax inspector and at last a money file. The plain wash stays: under the believable volume nothing changes.
+   1. Believable books — bel188(o); the mark 0–100 a front (mark188). 2. The bank teller's report (a sudden month). 3. The charity plate (a front's collection).
+   4. Feast days (FEAST188; a sponsored feast makes its month busy). 5. The inspector's visit (aud188).
+   State G.v188 through v188Fix() (lazy, never in newState). Numbers V188 [PROPOSED]. */
+const V188={base:.6,plate:.15,busy:.25,spread:.2,mgr:.05,odd:60,warn:50,caseAt:100,after:40,decay:10,caseW:10,
+	give:.05,giveImg:2000,spikeMin:150000,spikeX:2,telCh:.5,telPay:.04,telMin:5000,telDays:365,telW:8,telMark:10,
+	audAt:30,audDiv:150,audGap:90,audDays:10,audW:12,audFine:.1,bribe:.2,bribeMin:5000,bribeW:14,prep:45,prepMgr:15,prepBook:8,prepMax:90,
+	lead:5,feastBase:5000,feastFront:2000,feastWin:30};
+/* month (1–12), day, key, name, the alert's line, the poster's text */
+const FEAST188=[[3,19,"joseph","Saint Joseph's Table","Long tables of bread and oranges for anyone who is hungry.","The tables run the length of the street: bread baked in the shape of a staff, oranges, fava beans, and a seat for anyone who walks by hungry. The old women decide who sits where."],
+	[4,12,"easter","The Easter Fair","A fair in the churchyard after the last Mass.","After the last Mass the churchyard fills with stalls, a brass band two notes out of tune, and children hunting painted eggs between the graves of their great-grandparents."],
+	[7,4,"block","The Block Party","The street closed to cars, a grill on every corner.","The street is closed to cars from noon. A grill smokes on every corner, somebody's uncle has brought speakers the size of a door, and the fire hydrant is open for the heat."],
+	[8,15,"ferragosto","Ferragosto","The summer feast: a procession, then fireworks.","The statue goes out on eight shoulders in the heat of the afternoon and comes back by candlelight. After dark the fireworks start, and the whole parish looks up at once."],
+	[9,19,"sepolcro","The Feast of San Sepolcro","The parish's own saint: lights across the street, the statue carried out.","Strings of lights cross the street from roof to roof. The Saint is carried out with banknotes pinned to his ribbons, and every shop on the block keeps its door open until midnight."],
+	[11,1,"anniv","The Pizzeria's Anniversary","The family's first oven was lit on this day.","The first oven was lit on this day. Tonight the slices are free until they run out, the old photographs hang in the window, and people who have not spoken in years share a table."],
+	[12,20,"natale","The Christmas Market","Stalls and a crib in the square before Christmas.","Stalls of chestnuts and wooden toys ring the square, a crib stands under the tree with a real straw roof, and the choir sings on the church steps with their breath in the air."]];
+function v188Fix(){if(!G.v188||typeof G.v188!=="object")G.v188={};const V=G.v188;[["odd",{}],["plate",{}],["mw",{}],["shut",{}],["fest",{}],["told",{}],["hist",[]],["q",[]],["log",[]]].forEach(([k,d])=>{if(V[k]==null||typeof V[k]!=="object")V[k]=d;});
+	if(typeof V.given!=="number")V.given=0;if(typeof V.gm!=="number")V.gm=0;return V;}
+function fronts188(){return (G.own||[]).filter(o=>{try{return launderCap(o)>0;}catch(e){return false;}});}
+function mk188(day){const D=dateOf(day);return D.y+"|"+D.m;}
+function log188(t){const V=v188Fix();V.log.unshift({d:Math.floor(G.t),t});if(V.log.length>30)V.log.length=30;}
+/* a feast's next day on or after `day` */
+function next188(F,day){const K=next188.k||(next188.k=new Map()),key=F[2]+"|"+day;if(K.has(key))return K.get(key);if(K.size>400)K.clear();let r=-1;for(let i=0;i<372;i++){const D=dateOf(day+i);if(D.m+1===F[0]&&D.d===F[1]){r=day+i;break;}}K.set(key,r);return r;}
+function fkey188(F,fd){return F[2]+"|"+dateOf(fd).y;}
+/* a sponsored feast that falls in this month makes it a busy one */
+function busy188(day){const V=v188Fix(),D=dateOf(day);return FEAST188.find(F=>F[0]===D.m+1&&V.fest[F[2]+"|"+D.y])||null;}
+function share188(o,day){const V=v188Fix();let x=V188.base;if(V.plate[o.id])x+=V188.plate;if(busy188(day==null?Math.floor(G.t):day))x+=V188.busy;try{x+=V188.spread*spread170();}catch(e){}try{if(v9Fill(o))x+=V188.mgr;}catch(e){}return Math.min(1,x);}
+/* what a front's books can explain this month */
+function bel188(o,day){return Math.round(launderCap(o)*share188(o,day));}
+function odd188(id){return Math.max(0,Math.min(100,Math.round(v188Fix().odd[id]||0)));}
+function word188(o){const m=odd188(o.id);if(shut188(o))return "closed for the visit";return m>=V188.warn?"look odd":m>0?"a little thick":"in order";}
+function shut188(o){return v188Fix().shut[o.id]===mk188(Math.floor(G.t));}
+function risk188(){const m=Math.max(0,...fronts188().map(o=>odd188(o.id)));return {m,w:m>=60?"high":m>=30?"medium":"low",c:m>=60?"bad":m>=30?"":"good"};}
+function case188(o,text,w){let c=null;try{c=case17Add("money",text,w,(o&&o.dist)||"dtla",{});if(c&&o)c.f188=o.id;}catch(e){console.warn("v188 case",e);}return c;}
+function fn188(o){return String(o.name||"").split(" — ")[0];}
+function mark188(o,pts){const V=v188Fix(),a=V.odd[o.id]||0;let b=Math.max(0,Math.min(120,a+pts));V.odd[o.id]=b;
+	if(pts>0&&a<V188.warn&&b>=V188.warn&&b<V188.caseAt)alert({ic:"📒",imp:1,cat:"money",title:`The books of ${fn188(o)} look odd`,lines:[`More went through the till than the trade can explain (${money(bel188(o))} this month).`,"Wash under that, start a charity plate or sponsor a feast — or the tax inspector comes to look. Finances › The Books › Laundering."]});
+	if(b>=V188.caseAt){V.odd[o.id]=V188.after;case188(o,`The books of ${fn188(o)} do not match its trade: more cash than customers.`,V188.caseW);log188(`A money file on the books of ${fn188(o)}.`);
+		alert({ic:"🧾",imp:1,cat:"money",title:`A money file on ${fn188(o)}`,lines:["The till took more than the tables could have paid, month after month. Somebody added it up.","Finances › Cases."]});}}
+let AUTO188=0;
+{const _la=launder;launder=function(id,amt){if(MAPWIN||!G)return _la.apply(this,arguments);const o=(G.own||[]).find(x=>x.id===id);if(!o)return _la.apply(this,arguments);const V=v188Fix();
+	if(shut188(o)){if(!AUTO188)toast(`🚪 ${fn188(o)} washes nothing this month: the tap is closed for the inspector's visit.`);return;}
+	const before=((G.laund||{})[id])||0,bel=bel188(o);if(AUTO188)amt=Math.min(amt,Math.max(0,bel-before));if(!(amt>0))return;
+	const r=_la.call(this,id,amt),d=(((G.laund||{})[id])||0)-before;if(d<=0)return r;V.mw[id]=(V.mw[id]||0)+d;
+	const over=Math.max(0,before+d-bel)-Math.max(0,before-bel);if(over>0)mark188(o,over/Math.max(1,launderCap(o))*V188.odd);
+	if(V.plate[id]){const g=Math.min(Math.round(d*V188.give),Math.max(0,clean()));if(g>0){payClean(g);try{book14("other",g);}catch(e){}V.given+=g;V.gm+=g;}}
+	try{teller188();}catch(e){console.warn("v188 teller",e);}return r;};}
+{const _w=LT_DO.wash;if(_w)LT_DO.wash=function(){AUTO188=1;try{return _w.apply(this,arguments);}finally{AUTO188=0;}};}
+/* --- 2. the bank teller's report: a month far above the months before --- */
+function tellerN188(){try{const R=reg118().rows.filter(x=>x.tag==="banker"&&!x.dead&&!x.minor&&x.src!=="fam"&&x.src!=="con"&&x.src!=="new32"&&/Los Angeles/.test(x.city||""));if(R.length)return R[Math.floor(frac(G.seed,"tel188n")*R.length)].n;}catch(e){}return "";}
+function teller188(){const V=v188Fix(),day=Math.floor(G.t),T=Object.values(V.mw).reduce((t,x)=>t+x,0),avg=V.hist.length?V.hist.reduce((t,x)=>t+x,0)/V.hist.length:0;
+	if(V.telM===mk188(day)||T<V188.spikeMin||T<=V188.spikeX*avg)return;V.telM=mk188(day);
+	if(V.tel&&V.tel.until>day){log188(`${V.tel.n||"The teller"} looked away from a ${money(T)} month.`);return;}
+	if(frac(G.seed,"tel188",V.telM)>=V188.telCh)return;V.q.push({k:"tel",T});flush188();}
+function telPop188(x){const V=v188Fix(),n=tellerN188()||"a teller at the branch",T=x.T,pay=Math.max(V188.telMin,Math.round(T*V188.telPay/1000)*1000),big=fronts188().slice().sort((a,b)=>(V.mw[b.id]||0)-(V.mw[a.id]||0))[0];
+	popup({id:"teller188",title:"The Teller's Form",when:fmtDate(G.t)+" · the bank on Florence Avenue",
+		text:[`${money(T)} in small bills through the same branch in one month. ${n} has counted every deposit, and the bank has a form for months like this one.`,
+			"The form is filled in. It lies in the out-tray until five o'clock, when the courier comes. A form like this goes to people who read slowly and forget nothing."],
+		choices:[A_("Wash smaller from now on","Nothing is paid. The form goes out thin: the books of "+(big?fn188(big):"the largest front")+" are marked (+"+V188.telMark+").",()=>{if(big)mark188(big,V188.telMark);log188("The teller's form went out thin.");}),
+			B_("An envelope for the teller",money(pay)+" from the dirty money. For a year the forms of this branch are lost before five.",()=>{payAny(pay);try{book14("law",pay);}catch(e){}V.tel={n:tellerN188(),until:Math.floor(G.t)+V188.telDays};log188(`${V.tel.n||"The teller"} is ours until ${fmtDate(V.tel.until)}.`);}),
+			C_("Let the form go","Nothing is paid. A money file opens on the deposits.",()=>{case188(big,`A bank report on ${money(T)} in cash deposits in one month.`,V188.telW);log188("The teller's form reached the task force.");})]});}
+/* --- 5. the inspector's visit --- */
+function hand188(o){let ch=V188.prep,n="";try{if(v9Fill(o))ch+=V188.prepMgr;}catch(e){}try{const w=owner22(o.id);if(w){n=w;ch+=V188.prepBook*(skills22(w).books||0);}}catch(e){}return {n,ch:Math.min(V188.prepMax,Math.round(ch))};}
+function audPop188(){const V=v188Fix(),A=V.aud,o=A&&(G.own||[]).find(x=>x.id===A.id);if(!o){V.aud=null;return;}const H=hand188(o),br=Math.max(V188.bribeMin,Math.round(launderCap(o)*V188.bribe/1000)*1000),bch=Math.max(40,Math.round(90-(G.heatFed||0)/2)),m=odd188(o.id);
+	popup({id:"audit188",title:"The Inspector Writes",when:fmtDate(G.t)+" · "+fn188(o),
+		text:[`A letter on state paper: an inspector of the tax board will visit ${fn188(o)} on ${fmtDate(A.day)} and wishes to see the till rolls, the supplier invoices and the last twelve months of deposits.`,
+			"He is said to count the chairs, then the napkins, then the flour — and to do the sum in his head before he opens a single book."],
+		choices:[A_("Prepare the books",(H.n?H.n+" sits":"Whoever we have sits")+" with the ledgers until the visit: "+H.ch+"% that every page agrees.",()=>{A.st="prep";A.ch=H.ch;}),
+			B_("Close the tap for the month",fn188(o)+" washes nothing until the month is out. He finds a quiet shop and honest books.",()=>{A.st="shut";A.ch=100;V.shut[o.id]=mk188(Math.floor(G.t));if(dateOf(A.day).m!==dateOf(Math.floor(G.t)).m)V.shut2=o.id;}),
+			C_("An envelope for the inspector",money(br)+". "+bch+"% that he takes it — if not, the offer is on record.",()=>{payAny(br);try{book14("law",br);}catch(e){}A.st="bribe";A.ch=bch;}),
+			D_("Let him come","Nothing is done: "+Math.max(5,100-m)+"% that the books hold as they are.",()=>{A.st="none";A.ch=Math.max(5,100-m);})]});}
+function audEnd188(day){const V=v188Fix(),A=V.aud;if(!A||day<A.day)return;const o=(G.own||[]).find(x=>x.id===A.id);V.aud=null;V.audLast=day;if(!o)return;const ch=A.ch==null?Math.max(5,100-odd188(o.id)):A.ch,ok=frac(G.seed,"aud188",A.id,A.day)*100<ch,nm=fn188(o);
+	if(ok){V.odd[o.id]=Math.max(0,(V.odd[o.id]||0)-(A.st==="prep"?35:A.st==="shut"?30:20));log188(`The inspector found the books of ${nm} in order.`);
+		alert({ic:"✅",imp:1,cat:"money",title:`The inspector found nothing at ${nm}`,lines:[A.st==="bribe"?"He counted the envelope instead of the napkins.":A.st==="shut"?"A quiet month, honest books. He signed and left.":"Every page agreed with the one before it. He signed and left."]});return;}
+	if(A.st==="bribe"){case188(o,`An inspector of the tax board reported an offer of money at ${nm}.`,V188.bribeW);log188(`The inspector reported our envelope at ${nm}.`);
+		alert({ic:"🧾",imp:1,cat:"money",title:`The inspector reported the envelope at ${nm}`,lines:["He wrote the amount down and handed it to his chief. A money file is open.","Finances › Cases."]});return;}
+	const fine=Math.min(Math.round(launderCap(o)*V188.audFine),Math.max(0,clean()));if(fine>0){payClean(fine);try{book14("law",fine);}catch(e){}}V.odd[o.id]=30;
+	case188(o,`The tax inspector's visit to ${nm}: the books did not match the trade.`,V188.audW);log188(`The inspector's visit to ${nm} failed.`);
+	alert({ic:"🧾",imp:1,cat:"money",title:`The inspector's sum did not come out at ${nm}`,lines:[`A fine of ${money(fine)}, and his report went to the task force: a money file is open with ${nm} as its proof.`,"Finances › Cases."]});}
+/* --- 4. feast days --- */
+function feastCost188(){return V188.feastBase+V188.feastFront*fronts188().length;}
+function feasts188(day){return FEAST188.map(F=>{const fd=next188(F,day);return {F,fd,k:fkey188(F,fd),in:fd-day};}).filter(x=>x.fd>=0).sort((a,b)=>a.fd-b.fd);}
+function sponsor188(k){const V=v188Fix(),day=Math.floor(G.t),x=feasts188(day).find(z=>z.k===k);if(!x||V.fest[k]||x.in<1)return false;if(x.in>V188.feastWin){toast("Too early: the parish plans a feast a month ahead.");return false;}const c=feastCost188();
+	if(clean()<c){toast("Not enough clean money: "+money(c)+" — a feast is paid from the Holdings.");return false;}payClean(c);try{book14("other",c);}catch(e){}V.fest[k]=day;V.given+=c;log188(`Sponsored ${x.F[3]} (${money(c)}).`);
+	toast(`🎉 ${x.F[3]} is ours to give: ${fmtDate(x.fd)}.`);try{renderAll();}catch(e){}return true;}
+function feastPop188(F,day){const V=v188Fix();popup({id:"feast188_"+F[2],title:F[3],when:fmtDate(day)+" · the parish",
+	text:[F[5],"A banner over the street thanks the Virelli family in gold letters. The Father finds you in the crowd, takes both your hands and says, loud enough for the street: \"Without this family there is no feast.\""],
+	choices:[A_("Stand at the back","Let the Father do the thanking. Image +2.",()=>{G.rep.image+=2;}),
+		B_("Say a few words","A speech from the church steps. Image +3, and your face is in the paper: own heat +1.",()=>{G.rep.image+=3;G.heatSelf+=1;}),
+		C_("Send Nonna in your place","She cuts the ribbon; you watch from the car. Image +1, the family's trust +2.",()=>{G.rep.image+=1;try{bump(FAMILY.map(f=>f[0]),2);}catch(e){}})]});}
+function flush188(){if(MAPWIN||!G)return;const V=v188Fix();if(!V.q.length||$("#modal").classList.contains("on"))return;const x=V.q.shift();try{if(x.k==="tel")telPop188(x);else if(x.k==="aud")audPop188();else if(x.k==="feast"){const F=FEAST188.find(f=>f[2]===x.f);if(F)feastPop188(F,x.d);}}catch(e){console.warn("v188 pop",e);}}
+function daily188(day){const V=v188Fix(),D=dateOf(day);
+	if(D.d===1&&day>0){const T=Object.values(V.mw).reduce((t,x)=>t+x,0);V.hist.push(T);if(V.hist.length>3)V.hist.shift();
+		fronts188().forEach(o=>{if((V.mw[o.id]||0)<=bel188(o,day-1)&&V.odd[o.id]>0)V.odd[o.id]=Math.max(0,V.odd[o.id]-V188.decay);});
+		if(V.gm>=V188.giveImg){G.rep.image+=1;log188(`The plates gave ${money(V.gm)} last month: image +1.`);}V.gm=0;V.mw={};
+		if(V.shut2){V.shut[V.shut2]=mk188(day);V.shut2=null;}
+		if(!V.aud&&day-(V.audLast==null?-999:V.audLast)>=V188.audGap){const o=fronts188().slice().sort((a,b)=>odd188(b.id)-odd188(a.id))[0];
+			if(o&&odd188(o.id)>=V188.audAt&&frac(G.seed,"audit188",day)<odd188(o.id)/V188.audDiv){V.aud={id:o.id,day:day+V188.audDays,st:"told"};V.q.push({k:"aud"});}}}
+	audEnd188(day);
+	if(fronts188().length)FEAST188.forEach(F=>{const fd=next188(F,day),k=fkey188(F,fd);if(fd<0)return;
+		if(fd-day===V188.lead&&!V.fest[k]&&!V.told[k]){V.told[k]=1;alert({ic:"🎉",cat:"money",title:`${F[3]} is in ${V188.lead} days`,lines:[F[4],`Sponsor it (${money(feastCost188())}, clean) and the whole month is a busy one for every front: the books explain more. Finances › The Books › Laundering.`]});}
+		if(fd===day&&V.fest[k]&&!V.told[k+"|p"]){V.told[k+"|p"]=1;V.q.push({k:"feast",f:F[2],d:day});}});
+	flush188();}
+{const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);if(MAPWIN)return r;try{daily188(day);}catch(e){console.warn("v188",e);}return r;};}
+/* --- the page: Finances › The Books › Laundering --- */
+const HOW188="Turn dirty money into clean money through your fronts — and keep the books believable.\nA front washes up to its monthly revenue (fee 10%; less with a manager, hackers, Il Notaio or a CEO with Clean Books). But its books can explain only a part of that: 60% by themselves, more with a 🕯️ charity plate (+15%), in the month of a sponsored 🎉 feast (+25%), with a manager in the front (+5%) and with a wide paper trail (up to +20%; Operations › Business › Paper Trail).\nWhat you wash over that marks the books (0–100). At 50 they look odd; from 30 the tax inspector may announce a visit; at 100 a money file opens with the front as its proof. A month under the line wipes 10 off.\nA month far above the months before can bring the bank teller's form. A charity plate gives 5% of what the front washes to the parish — it lifts your image.\nTip: WASH WHAT THE BOOKS EXPLAIN is always safe. The standing order that washes by itself never goes over the line. [PROPOSED numbers]";
+function meter188(o){const m=odd188(o.id);return `<span class="mt188 ${m>=V188.warn?"b":m>=V188.audAt?"m":""}" data-tip="The books of ${esc(fn188(o))}: ${m} of 100. From ${V188.audAt} the inspector may come, at ${V188.warn} they look odd, at ${V188.caseAt} a money file opens. A month under the line wipes ${V188.decay} off."><i style="width:${m}%"></i></span> <b class="${m>=V188.warn?"bad":""}">${word188(o)}</b>`;}
+function page188(){const V=v188Fix(),day=Math.floor(G.t),F=(G.own||[]).filter(o=>launderCap(o)>0||o.k==="front"),left=F.reduce((t,o)=>t+launderLeft(o),0),room=F.reduce((t,o)=>t+(shut188(o)?0:Math.min(launderLeft(o),Math.max(0,bel188(o)-((G.laund||{})[o.id]||0)))),0),R=risk188(),B=busy188(day);
+	let h=head10("fin","Finances","Fronts wash dirty cash up to their monthly revenue — but only what the books can explain is safe. Fee 10%; less with a front manager, Il Notaio and hackers.");
+	h+=sum10([card10("💰","Dirty cash",money(G.dirty),"bad"),card10("📒","The books explain (left)",money(room)),card10("🧼","Can still wash this month",money(left)),card10("✅","Washed so far",money(G.launderedTotal||0)),card10("🧾","Case risk",R.w,R.c),card10("🕯️","Given to the parish",money(V.given))]);
+	h+=`<p><button class="buy g" id="wb188" data-tip="Every front washes up to what its books can explain this month. Nothing is marked.">🧼 WASH WHAT THE BOOKS EXPLAIN ${money(Math.min(room,G.dirty))}</button> <button class="buy r" id="wa188" data-tip="Every front washes up to its full revenue. What goes over the believable volume marks the books.">🧼 WASH ALL ${money(Math.min(left,G.dirty))}</button> ${ii(HOW188)}</p>`;
+	h+=F.length?T(["Front","District","Revenue / month","The books explain","Washed this month","The books","Fee","Wash","Charity plate"],F.map(o=>{const fee=Math.max(0,10-(v9Fill(o)?3*v9Fill(o):0)-v10FeeCut(o)*100),w=(G.laund||{})[o.id]||0,bel=bel188(o),safe=Math.min(launderLeft(o),Math.floor(G.dirty),Math.max(0,bel-w));
+		return [`${o.ic} ${esc(o.name)} <button class="lnk" data-pin188="${o.id}" data-tip="Open the file">📍</button>`,esc((findPlace(o.dist)||{}).n||""),money(launderCap(o)),`<span data-tip="${Math.round(share188(o)*100)}% of the revenue: 60% by itself${V.plate[o.id]?", +15% the charity plate":""}${B?", +25% "+esc(B[3]):""} — and the manager and the paper trail.">${money(bel)}</span>`,`<b class="${w>bel?"bad":""}">${money(w)}</b>`,meter188(o),fee.toFixed(0)+"%",
+			shut188(o)?`<span class="pill">🚪 closed for the visit</span>`:v10Ready(o)?`<input type="number" min="0" step="1000" value="${safe}" data-wamt="${o.id}" style="width:120px"> <button class="btn gold" data-w188="${o.id}">Wash</button>`:v10Status(o),
+			`<button class="buy ${V.plate[o.id]?"r":"g"}" data-pl188="${o.id}" data-tip="A collection for the parish at the till: the books explain 15% more, and 5% of what this front washes goes to the parish from the clean money (image +1 in a month with ${money(V188.giveImg)} given).">${V.plate[o.id]?"🕯️ ON — take it away":"🕯️ START A PLATE"}</button>`];})):lockbox("No front yet. Buy one from the map or Operations.");
+	const fs=feasts188(day).slice(0,4),c=feastCost188();
+	h+=`<div class="rw188"><div class="card bx188"><b>🎉 Feast days ${ii("The parish's feasts. Sponsor one (from the clean money, up to a month ahead) and its whole month is a busy one for every front: the books explain 25% more. On the day the street thanks the family.")}</b>${fs.map(x=>`<div class="fr188"><span>${esc(x.F[3])}</span><span>${fmtDate(x.fd)}${x.in===0?" · today":" · in "+x.in+" days"}</span>${V.fest[x.k]?`<span class="pill ok">✔ ours</span>`:x.in<1?`<span class="pill">today — too late to sponsor</span>`:x.in>V188.feastWin?`<span class="pill">opens a month ahead</span>`:`<button class="buy g" data-fs188="${x.k}">SPONSOR ${money(c)}</button>`}</div>`).join("")}</div>`
+		+`<div class="card bx188"><b>🧾 The inspector and the bank ${ii("From a mark of 30 the tax inspector may announce a visit on the 1st (never twice within 90 days). A month far above the months before can bring the bank teller's form.")}</b>`
+		+(V.aud?(()=>{const o=(G.own||[]).find(x=>x.id===V.aud.id);return `<div class="fr188"><span>The inspector visits ${esc(o?fn188(o):"a front")}</span><span>${fmtDate(V.aud.day)}</span><span class="pill">${({told:"not answered",prep:"the books are being prepared",shut:"the tap is closed",bribe:"an envelope is out",none:"we let him come"})[V.aud.st]||""}</span></div>`;})():`<div class="fr188"><span>No visit is announced.</span><span></span><span></span></div>`)
+		+`<div class="fr188"><span>The bank teller</span><span>${V.tel&&V.tel.until>day?esc(V.tel.n||"the teller")+" is ours":"nobody at the branch is ours"}</span><span>${V.tel&&V.tel.until>day?"until "+fmtDate(V.tel.until):""}</span></div>`
+		+V.log.slice(0,3).map(l=>`<div class="fr188 lg188"><span>${fmtDate(l.d)}</span><span>${esc(l.t)}</span><span></span></div>`).join("")+`</div></div>`;
+	return h;}
+function bind188(){try{v10Common("fin");}catch(e){}const re=()=>{try{renderPage("fin");}catch(e){}};
+	const wb=$("#wb188");if(wb)wb.onclick=()=>{AUTO188=1;try{fronts188().forEach(o=>{if(G.dirty>0)launder(o.id,Math.min(launderLeft(o),G.dirty));});}finally{AUTO188=0;}re();};
+	const wa=$("#wa188");if(wa)wa.onclick=()=>{fronts188().forEach(o=>{if(G.dirty>0&&launderLeft(o)>0)launder(o.id,Math.min(launderLeft(o),G.dirty));});re();};
+	$$("#v-fin [data-w188]").forEach(b=>b.onclick=()=>{const i=$(`#v-fin [data-wamt="${b.dataset.w188}"]`);launder(b.dataset.w188,+(i&&i.value||0));re();});
+	$$("#v-fin [data-pl188]").forEach(b=>b.onclick=()=>{plate188(b.dataset.pl188);re();});
+	$$("#v-fin [data-fs188]").forEach(b=>b.onclick=()=>{sponsor188(b.dataset.fs188);});
+	$$("#v-fin [data-pin188]").forEach(b=>b.onclick=()=>{try{openLocation(b.dataset.pin188);}catch(e){}});}
+function plate188(id){const V=v188Fix(),o=(G.own||[]).find(x=>x.id===id);if(!o)return;if(V.plate[id])delete V.plate[id];else V.plate[id]=1;toast(V.plate[id]?`🕯️ A plate for the parish stands at the till of ${fn188(o)}.`:`The plate at ${fn188(o)} is taken away.`);}
+extPage26("fin","Laundering",page188,bind188);
+TUTOR["fin|Laundering"]=HOW188;
+DEAL72.push(["#v-fin [data-fs188]",b=>{const k=String(b.dataset.fs188),x=feasts188(Math.floor(G.t)).find(z=>z.k===k);if(!x)return null;const c=feastCost188();
+	return {ic:"🎉",kick:"A FEAST FROM THE FAMILY",title:x.F[3]+" — "+fmtDate(x.fd),lines:[["The parish committee",V188.feastBase],["Stalls, lights and bread — "+fronts188().length+" front"+(fronts188().length===1?"":"s"),c-V188.feastBase]],pay:c,tiles:[["The books","explain 25% more all month"],["On the day","the street thanks the family"],["Paid from","the clean money"]],ok:"SPONSOR IT"};}]);
+/* the meter on the front's own file */
+{const _b=bf39b;bf39b=function(id){const r=_b.apply(this,arguments);try{const P=$("#modal .pop.bf39b"),o=P&&(G.own||[]).find(x=>x.id===id),fa=P&&P.querySelector(".fa114");if(o&&fa&&!MAPWIN&&launderCap(o)>0&&!fa.querySelector(".bk188")){
+		fa.insertAdjacentHTML("beforeend",`<div class="idr39b bk188"><span>The books</span><b>${meter188(o)} · explain ${money(bel188(o))} a month</b></div>`);try{slim186();}catch(e){}}}catch(e){console.warn("v188 file",e);}return r;};}
+/* each of these pop-ups its own picture (v187) */
+const SX188={teller:["The Teller's Form","a bank counter after closing, a woman teller sliding a filled form into a wire out-tray, stacks of small bills banded on the desk beside her"],audit:["The Inspector Writes","a tax inspector in a grey suit sitting alone at a table of a small restaurant, counting the napkins, a closed ledger in front of him"],
+	feast_joseph:["Saint Joseph's Table","long tables down a neighbourhood street piled with bread and oranges, old women serving, a statue of a saint with a staff at the head"],feast_easter:["The Easter Fair","a churchyard fair in spring light, stalls and a small brass band, children running between old gravestones with painted eggs"],
+	feast_block:["The Block Party","a South Los Angeles street closed to cars in summer heat, grills smoking on the corners, an open hydrant, neighbours dancing"],feast_ferragosto:["Ferragosto","a saint's statue carried on eight shoulders through a street at dusk, candles in every hand, the first firework opening above the roofs"],
+	feast_sepolcro:["The Feast of San Sepolcro","strings of lights across a street from roof to roof, a saint's statue with banknotes pinned to its ribbons, every shop door open at night"],feast_anniv:["The Pizzeria's Anniversary","the family pizzeria at night with old photographs in its window, a queue down the pavement, slices handed out at the door"],
+	feast_natale:["The Christmas Market","a small square with stalls of chestnuts and wooden toys, a crib with a straw roof under a lit tree, a choir on the church steps"]};
+{const _c=chain184;chain184=function(o,mood,kind){const c=_c.apply(this,arguments);try{const m=/^(teller|audit|feast)188(?:_(\w+))?$/.exec(String(o&&o.id||""));if(m){const k="story_"+m[1]+(m[2]?"_"+m[2]:"");if(SX188[k.slice(6)]&&!c.includes(k))c.unshift(k);}}catch(e){}return c;};}
+{const _r=rows187;rows187=function(){return _r.apply(this,arguments).concat(Object.keys(SX188).map(k=>({k:"story_"+k,n:(/^feast_/.test(k)?"A feast · ":"The books · ")+SX188[k][0],d:SX188[k][1]})));};}
+/* ===================== end v188 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -47702,6 +47851,18 @@ body.fs81b #mo182{visibility:hidden!important}
 /* v186: seven menu cards — the whispers line folds inside its card */
 #v-menu .wm108{flex-wrap:wrap;white-space:normal}
 /* end v186 css */
+/* v188: the wash leaves a trail */
+.mt188{display:inline-block;width:110px;height:12px;border:1px solid #c9a24a88;border-radius:6px;background:#1c120d;vertical-align:middle;overflow:hidden}
+.mt188 > i{display:block;height:100%;background:#5e9e4a}
+.mt188.m > i{background:#c9a24a}
+.mt188.b > i{background:#b8402e}
+#v-fin .rw188{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+#v-fin .bx188{padding:12px 16px}
+#v-fin .bx188 > b{display:block;font-size:17px;color:#e8d5a0;margin-bottom:6px}
+#v-fin .fr188{display:grid;grid-template-columns:1.2fr 1fr auto;gap:12px;align-items:center;padding:6px 0;border-top:1px solid #c9a24a33;font-size:15px}
+#v-fin .fr188.lg188{grid-template-columns:150px 1fr auto;color:#d8c69a}
+.idr39b.bk188 > b{font-weight:400}
+/* end v188 css */
 
 
 

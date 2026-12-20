@@ -226,7 +226,7 @@ Finances is the money and the law. The Monthly Overview gives income and costs a
 | The Books | (v36) Three accounts kept apart — ⛪ La Cattedrale offshore (dirty), ⚖️ Holdings (clean), 👑 Luis (own): pies and tables of income and costs this month or last, the transfer bar (offshore → Holdings only through laundering), Luis's monthly draw, the ledger month by month. On the 1st the monthly ledger opens as a large popup with the same three tabs. |
 | Monthly Overview | Expected and actual income and costs, 6-month history, where the money went (20 categories). |
 | Dirty Cash | Cash that cannot be shown; buying with it raises heat. |
-| Laundering | Wash dirty cash through fronts up to their monthly revenue; Wash all. |
+| Laundering | *(v188)* A row a front: revenue, what the books explain, washed this month, the books' meter, the fee, the amount (the safe one is offered), 🕯️ the charity plate. WASH WHAT THE BOOKS EXPLAIN (safe) and WASH ALL (red). Below: 🎉 Feast days (SPONSOR) and 🧾 The inspector and the bank. *(Until v188: wash up to the monthly revenue; Wash all.)* |
 | Loans | Bank loans (small, medium, large — the bigger ones for the legal business) and gang loans. |
 | Real Estate & Investments | Serrano Vista and other long investments that pay back clean. |
 | Stock Market | 16 companies, dividends, shorts, insider-trading risk, the Virelli IPO. |

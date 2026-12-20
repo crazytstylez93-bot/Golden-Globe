@@ -22,7 +22,7 @@ await p.evaluate(()=>{const m=document.querySelector('#modal .ch');if(m)m.click(
 r=await p.evaluate(()=>{book181();const P=document.querySelector('#modal .bk-181');const v=[...P.querySelectorAll('.vb185')].map(b=>b.textContent+(b.classList.contains('on')?"*":""));
  return {v,tiles:P.querySelectorAll('.bw181 .tl181').length,rows:rows181().length,txt:P.querySelector('.bn181').textContent,mom:rows181().filter(x=>/^m_(first|cont|hold)_/.test(x.k)).length};});
 T(r.v.length===3&&/ALL PICTURES\*/.test(r.v[0]),"the picture book has three views, all pictures first "+JSON.stringify(r.v));
-T(r.tiles===r.rows&&r.rows===307&&r.mom===12,"all pictures: one tile a row, twelve new moment rows ("+r.tiles+" / "+r.rows+", "+r.mom+")");
+T(r.tiles===r.rows&&r.rows===316&&r.mom===12,"all pictures: one tile a row, twelve new moment rows ("+r.tiles+" / "+r.rows+", "+r.mom+")");
 r=await p.evaluate(()=>{HAVE181.b_piz=0;document.querySelector('[data-v185="bld"]').click();const P=document.querySelector('#modal .bk-181'),W=P.querySelector('.bw181');
  const kinds=Object.keys(KN181),S=SPECS.filter(s=>KN181[s.k]);const sz=new Set(S.filter(s=>s.s).map(s=>s.k+s.s));const piz=[...W.querySelectorAll('.tl181')].find(t=>/b_piz\.webp/.test(t.textContent));
  const o={h:W.querySelectorAll('h4').length,kinds:kinds.length,tiles:W.querySelectorAll('.tl181').length,want:kinds.length+sz.size+S.length,on:P.querySelector('.vb185.on').dataset.v185,

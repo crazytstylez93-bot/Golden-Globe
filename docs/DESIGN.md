@@ -249,6 +249,7 @@ Cocaine, heroin, meth, fentanyl (pills), crack, plus the fictional **Queen's Nig
 
 ### 7.3 Money
 - **Dirty cash** (street profit, raids, deals) vs **clean cash** (fronts, rent, investments). Dirty money is laundered through fronts, real estate and later shell companies and crypto. Laundering capacity is limited per front (its monthly revenue) [PROPOSED].
+- **The wash leaves a trail (v188; numbers [PROPOSED]).** A front's books explain only a part of its revenue (60 %; more with a charity plate, a sponsored feast, a manager, a wide paper trail). Washing over that marks the books; marked books bring the bank teller's form, the tax inspector and at last a money file. The chain to come — shells, the Foundation, banks abroad — is `docs/MONEY_PLAN.md`.
 - **Street lines** (CREWS doc): Starter 💊 → Solid 💊💊 crews per product and purity. Startup cost, monthly output, street price, crew payout 45%, net profit. Lines have no extra staff cost.
 - **Production crews:** cooking, pill-press prepping, division (bagging) and security, each with staff and overhead costs.
 - **Bribes:** LAPD patrol duo $7.5k, Vice/Gang detective $22.5k, District Sergeant $35k, City Narcotics Liaison $65k, DEA field agent $95k per month. Border agents $15–30k (San Diego plan).

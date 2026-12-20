@@ -3162,3 +3162,26 @@ Every area of the map in view — continent, country, state / province, city (a 
 
 **The money plan.** The owner brought another assistant's list on laundering and asked to check it against the file. Found: it was written from an old copy — the three accounts (v36), the holdings (v35), the paper trail (v170), the freeze and the grey list (v163) and the detective's money proofs (v142) are all there; and washing never opens a money case, so today it is too safe. He then asked for five ideas a part and took all fifteen: **`docs/MONEY_PLAN.md`** (part 1 = v188 the wash leaves a trail, part 2 = v189 shells, the Foundation and the money men, part 3 = v190 abroad and integration).
 
+### Session 112, seventh part — v188: the wash leaves a trail (part 1 of `docs/MONEY_PLAN.md`; the owner: "yes all of them, first the picture thing, then 1")
+
+**Why.** Washing never drew a case: it only warmed our own heat, at a tenth since v20. So a front was a free tap. Now the tap has a line.
+
+**The five ideas, as built** (numbers `V188`, all [PROPOSED]):
+1. **Believable books.** `bel188(o)`: a front's books explain 60 % of its revenue by themselves, + 15 % with a charity plate, + 25 % in the month of a sponsored feast, + 5 % with a manager in the front, + up to 20 % with the paper trail (`spread170`). What is washed over that marks the books (0–100): the share of the revenue over the line × 60. At 50 an alert names the front; at 100 a money piece goes into the files with the front as its proof (`c.f188`) and the mark falls to 40. A month under the line wipes 10 off. The meter stands on the Laundering page and on the front's own file.
+2. **The bank teller's form.** A month of 150,000 or more that is over twice the mean of the last three: on a seeded 50 % the poster "The Teller's Form" — wash smaller (the largest front + 10), an envelope (4 % of the month, at least 5,000: a banker of the Registry is ours for a year and the forms are lost), or let it go (a money piece, weight 8).
+3. **The charity plate.** A button a front: the books explain 15 % more; 5 % of what that front washes goes to the parish from the clean money; a month with 2,000 given lifts the image by 1. "Given to the parish" is counted for the Foundation of part 2.
+4. **Feast days.** Seven a year (`FEAST188`: Saint Joseph's Table, the Easter Fair, the Block Party, Ferragosto, the Feast of San Sepolcro, the Pizzeria's Anniversary, the Christmas Market). Five days ahead an alert; SPONSOR (5,000 + 2,000 a front, clean, up to a month ahead, through the deal sheet) makes the feast's whole month a busy one; on the day a poster with three answers (image + 2 / + 3 and own heat + 1 / + 1 and the family's trust + 2).
+5. **The inspector.** On the 1st, a front marked 30 or more draws a visit on mark / 150 (never twice in 90 days), ten days ahead: the poster "The Inspector Writes" — prepare the books (45 % + 15 with a manager + 8 a level of the CEO's Clean Books, at most 90), close the tap for the month (he finds nothing), an envelope (20 % of the revenue; 90 % − half the federal heat that he takes it, else the offer is on record: weight 14), or let him come (100 − the mark). A failed visit: a fine of 10 % of the revenue, a money piece (weight 12), the mark at 30.
+
+**Kept as it was:** `launder` is wrapped, not rewritten; every older fee and capacity wrapper works. Under the line nothing changes for the player. The standing order that washes by itself (`LT_DO.wash`) and the button WASH WHAT THE BOOKS EXPLAIN never go over the line (`AUTO188`); WASH ALL does and says so. The amount offered in a row is the safe one.
+
+**Linked:** the cases go through `case17Add("money", …)` — so the police picture (v170), the detective's proofs (v142) and the file board see them; the teller is a person of the Registry (tag `banker`, Los Angeles); the paper trail lifts the line; each of the nine pop-ups has its own picture row (group 20 is now 97).
+
+**My calls, for the owner to weigh:** the inspector has no name (no new person was made); a feast is sponsored for all fronts at once, not one front; the whole month of a feast is busy, not one week; sponsoring on the day itself is too late.
+
+**Not built here (parts 2 and 3):** the Foundation, the money posts, nominees, shells, the gala; banks abroad, invoices, the loan back, good-guy projects, the prosecutor.
+
+**Tests.** `v188.js` 26 checks at both heights (group `money`). Also passed: the `money` group at 1440 (all but `v41`, below), `v48`, `v87`, `v114`, `v117`, `v122`, `v163`, `v170`, `v72`, `v67`, `lag97`, `v181`; `v185`, `v187`, `v87`, `v48` at both heights; `dup.js` 0 twice; `reach.js` the three names. Brought in line: `v187.js` and `v185.js` (nine more picture rows: 97 and 316). **Not run: the full battery** — it is owed before the next merge.
+
+**An old bug found on the way (`v41.js`):** Crew › Recruiting › Professionals says "ranked high → low", but professionals of later versions stood unsorted behind the first hundred, so the list was out of order whenever the seed made a 2★ one of them known. **In place (v41):** the list is sorted by ★. **Still open:** `v41.js` has three other checks that fail by seed about one run in ten (the Bribe Ledger's months, a search's findings, a word about the family); each passes alone on a rerun and none touches v188 — in `docs/OPEN_POINTS.md`.
+

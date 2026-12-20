@@ -19,7 +19,7 @@ So the list was right about the fronts and the projects, missed the accounts, th
 
 cash run → front (placement) → shell / foundation, kept by the money men (layering) → an account abroad → loan back, projects, the Private bank (integration) → the Holdings. The risk of a money case falls with the quality of the chain and never reaches zero; the simple wash through a front always stays.
 
-## Part 1 — the wash leaves a trail (v188)
+## Part 1 — the wash leaves a trail (v188) — **built** (Session 112; how: `docs/SESSION_NOTES.md` › "v188")
 
 1. **Believable books.** A front can explain a volume (its real trade). Under it nothing shows; over it the front's file gets a "books look odd" mark that grows into a money case. The meter stands on the front's own file.
 2. **The bank teller's report.** A large or sudden wash can bring a report: a story pop-up with choices (pay the teller, wash smaller, let it go to the detective). The teller is a person of the Registry who can go on the payroll.

@@ -1839,3 +1839,12 @@ A person's description is the game's own file text: the role, the age, then how 
 | 405 | `story_q_b_wedding.webp` | A personal quest · The wedding contract | a long wedding table in a garden, a tall cake, a caterer in a white jacket pouring wine and listening |
 | 405 | `story_q_b_tax.webp` | A personal quest · The tax man | a man sitting down heavily at a kitchen table with an opened official letter, his reading glasses pushed up |
 | 405 | `story_q_b_heir.webp` | A personal quest · Who takes over | an old shopkeeper holding a ring of keys in his open palm, three people standing in front of him |
+| 405 | `story_teller.webp` | The books · The Teller's Form | a bank counter after closing, a woman teller sliding a filled form into a wire out-tray, stacks of small bills banded on the desk beside her |
+| 405 | `story_audit.webp` | The books · The Inspector Writes | a tax inspector in a grey suit sitting alone at a table of a small restaurant, counting the napkins, a closed ledger in front of him |
+| 406 | `story_feast_joseph.webp` | A feast · Saint Joseph's Table | long tables down a neighbourhood street piled with bread and oranges, old women serving, a statue of a saint with a staff at the head |
+| 406 | `story_feast_easter.webp` | A feast · The Easter Fair | a churchyard fair in spring light, stalls and a small brass band, children running between old gravestones with painted eggs |
+| 406 | `story_feast_block.webp` | A feast · The Block Party | a South Los Angeles street closed to cars in summer heat, grills smoking on the corners, an open hydrant, neighbours dancing |
+| 406 | `story_feast_ferragosto.webp` | A feast · Ferragosto | a saint's statue carried on eight shoulders through a street at dusk, candles in every hand, the first firework opening above the roofs |
+| 406 | `story_feast_sepolcro.webp` | A feast · The Feast of San Sepolcro | strings of lights across a street from roof to roof, a saint's statue with banknotes pinned to its ribbons, every shop door open at night |
+| 407 | `story_feast_anniv.webp` | A feast · The Pizzeria's Anniversary | the family pizzeria at night with old photographs in its window, a queue down the pavement, slices handed out at the door |
+| 407 | `story_feast_natale.webp` | A feast · The Christmas Market | a small square with stalls of chestnuts and wooden toys, a crib with a straw roof under a lit tree, a choir on the church steps |

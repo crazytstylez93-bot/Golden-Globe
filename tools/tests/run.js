@@ -21,7 +21,7 @@ const GROUPS = {
   // jobs, heists, raids, contracts
   jobs: ["v170","v164", "v144", "v143", "v142", "v141", "v140", "v139", "v138", "v92", "v93", "v94", "v95", "v96", "v99", "v100"],
   // money, deals, the law
-  money: ["v175","v174","v173", "v172","v171","v170","v169","v168","v167","v163","v161","v160","v137", "v36", "v62", "v67", "v72", "v73", "v82", "v41", "v41b", "v42"],
+  money: ["v188","v175","v174","v173", "v172","v171","v170","v169","v168","v167","v163","v161","v160","v137", "v36", "v62", "v67", "v72", "v73", "v82", "v41", "v41b", "v42"],
   // every page opens, every button answers, old saves load
   smoke: ["tabs2", "old", "mw28"],
   slow: ["audit30", "sim30"],
