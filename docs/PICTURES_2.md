@@ -1747,3 +1747,95 @@ A person's description is the game's own file text: the role, the age, then how 
 | 387 | `pool_syn_ng_f_o_01.webp` | Organised crime · Nigerian · woman · 50+ · 1 of 2 | Portrait of a fictional adult woman, 50 and older, Nigerian: a member of an organised-crime family, soberly and expensively dressed. Head and shoulders, looking at or just past the viewer, a night street or a dim room out of focus behind; an ordinary believable face, no real insignia, no letters. (about 1 people of a game share this pool) |
 | 387 | `pool_syn_ng_f_o_02.webp` | Organised crime · Nigerian · woman · 50+ · 2 of 2 | Portrait of a fictional adult woman, 50 and older, Nigerian: a member of an organised-crime family, soberly and expensively dressed. Head and shoulders, looking at or just past the viewer, a night street or a dim room out of focus behind; an ordinary believable face, no real insignia, no letters. (about 1 people of a game share this pool; make this face clearly different from the others of the pool) |
 
+## Group 20 — Every pop-up its own picture: the quests, the home, a new city's steps (v187) · `images/banners/`
+
+| Batch | File | Picture | Description |
+|---:|---|---|---|
+| 388 | `story_qn.webp` | The Golden Resin | a land deal signed under a tin roof in heavy rain, an old grower leading a man past jasmine to shrubs with white night flowers |
+| 388 | `story_bl.webp` | They found out | a car parked across from a safe house at night, a young man walking over from it with a folded note in his hand |
+| 388 | `story_rico.webp` | United States v. Virelli | a federal courtroom, a thick indictment on the prosecutor's table, the defendant's chair still empty, marshals at the doors |
+| 388 | `story_citystep_0.webp` | A new city · step 1 · Soft Entry | a quiet street in a new city in the early morning, one rented shopfront with paper over its windows, a man unlocking it |
+| 388 | `story_citystep_1.webp` | A new city · step 2 · The First Corner | a street corner in a new city at dusk, two young men taking their place under a lamp, a car rolling slowly by |
+| 389 | `story_citystep_2.webp` | A new city · step 3 · A Lieutenant on the Street | a man in a long coat walking a new city's main street, shopkeepers nodding to him from their doors |
+| 389 | `story_citystep_3.webp` | A new city · step 4 · First Friends | a restaurant back table in a new city, a councilman and a police captain raising their glasses with a man in a dark suit |
+| 389 | `story_citystep_4.webp` | A new city · step 5 · The Set Commander | a rooftop over a harbour city at night, a commander standing over a map held down with glasses, his men around him |
+| 389 | `story_citystep_5.webp` | A new city · step 6 · The City Crown | a banquet hall with one long table, every head turned to the man standing at its end with his glass raised |
+| 389 | `story_citystep_6.webp` | A new city · step 7 · The City Is Ours | a city skyline at sunrise seen from a hill, a small group of men in coats looking down on it |
+| 390 | `story_home_0.webp` | At home · Nonna will not move | an old grandmother in her kitchen chair with her arms crossed, moving boxes stacked around her, a young man crouched in front of her |
+| 390 | `story_home_1.webp` | At home · The housewarming | a housewarming in a bright new living room, an aunt carrying a ficus, cousins with wine, one stranger standing by the door |
+| 390 | `story_home_2.webp` | At home · A reporter at the gate | a woman with a camera leaning on a parked car outside a villa gate at morning, a gardener looking over the hedge at her |
+| 390 | `story_home_3.webp` | At home · The neighbours complain | a neat suburban street at night, two black cars at a kerb, a neighbour watching from behind a curtain |
+| 390 | `story_home_4.webp` | At home · A wedding in the garden | a wedding in a villa garden, a bride and groom under an arch of flowers, the whole family at long tables |
+| 391 | `story_home_5.webp` | At home · Mateo's birthday | a child's birthday table in a garden, a cake shaped like a fire truck with six candles, the family around it, one chair at the head still empty |
+| 391 | `story_home_6.webp` | At home · A car across the street | a grey sedan parked across from a villa at night, two men inside it, a curtain held a little open in the house |
+| 391 | `story_home_7.webp` | At home · Paolo asks the question | an old uncle standing at the tall window of a new house with his back to the room, his nephew a few steps behind him |
+| 391 | `story_q_revenge.webp` | A personal quest · Old blood | two men at a kitchen table at night, one sliding an old photograph of a street soldier across the oilcloth, a single bulb over them |
+| 391 | `story_q_crew.webp` | A personal quest · A crew of his own | a young man standing on the porch of an empty house with the keys in his hand, three friends waiting on the steps below him |
+| 392 | `story_q_brother.webp` | A personal quest · The missing brother | a young man pinning a photograph of his missing brother to a wall of flyers by a bus stop at dusk, a gang mural behind him |
+| 392 | `story_q_debt.webp` | A personal quest · An old debt | a loan shark counting bills on the hood of a car outside a small house, an old mother watching from behind the screen door |
+| 392 | `story_q_name.webp` | A personal quest · A clean name | a man in a clean shirt hanging a blank brass plate beside the door of a small shop, his family watching from the pavement |
+| 392 | `story_q_honour.webp` | A personal quest · His father's honour | an old man sitting alone on a bench while young men across the street laugh at him, his grown son standing behind him with clenched hands |
+| 392 | `story_q_church.webp` | A personal quest · A promise to the Saint | a young man with a bandaged shoulder kneeling before a saint's statue in a side chapel, an envelope of money laid at its feet |
+| 393 | `story_q_block.webp` | A personal quest · The old block | a grown man looking down a South Los Angeles block from the kerb, a child's bicycle lying on the same pavement where he once rode |
+| 393 | `story_q_m_score.webp` | A personal quest · The score he dreams of | an armoured depot behind a wire fence at dawn, a man on the far pavement with a paper cup watching the gate open |
+| 393 | `story_q_m_fence.webp` | A personal quest · The fence who cheated his father | a cluttered pawn shop, an old fence laughing behind the counter over a tray of watches, a quiet young man waiting his turn |
+| 393 | `story_q_m_wheel.webp` | A personal quest · Behind the wheel | a tuned old car idling under a freeway bridge at night, a driver with both hands on the wheel, the road ahead empty and wet |
+| 393 | `story_q_m_brother.webp` | A personal quest · The brother inside | a prison visiting room, two brothers with their palms against the glass, a guard's shadow on the wall |
+| 394 | `story_q_m_bank.webp` | A personal quest · The bank that took the house | a stone bank front in morning light, a man across the street looking up at the blank name over the door, an old house key in his hand |
+| 394 | `story_q_m_corner.webp` | A personal quest · The corner where he started | a street corner by a liquor store at dusk, strangers standing where he once stood, a man watching them from a parked car |
+| 394 | `story_q_m_cell.webp` | A personal quest · The cellmate's debt | a thin older man with a paper bag outside a bus station, a younger man crossing the street towards him with an envelope |
+| 394 | `story_q_m_saint.webp` | A personal quest · The candle for the dead | the steps of a neighbourhood clinic at night, one candle burning in a glass on the lowest step, a man standing over it with his hat in his hand |
+| 394 | `story_q_m_italy.webp` | A personal quest · The village above the sea | a small Calabrian piazza above the sea, a man in a good suit standing alone by the fountain, old villagers watching from a cafe |
+| 395 | `story_q_m_casino.webp` | A personal quest · The house always wins | a back-room card table under a green lamp, a pile of chips in the middle, a man who has lost everything pushing his chair back |
+| 395 | `story_q_m_cops.webp` | A personal quest · The detective who knows his face | a detective's cork board covered in photographs and string, one face in the middle circled in red, a cold coffee beside it |
+| 395 | `story_q_m_wedding.webp` | A personal quest · A wedding to remember | a parish hall dressed for a wedding, long tables with white cloths and flowers, a brother straightening the last chair |
+| 395 | `story_q_m_crew.webp` | A personal quest · Men of his own | a man at the head of a garage table with five young men standing around him, a hand-drawn map of corners between them |
+| 395 | `story_q_m_port.webp` | A personal quest · The night at the port | the cranes of a container port at night, one unmarked container lowered under floodlights, an old dock worker watching from the fence |
+| 396 | `story_q_m_debt2.webp` | A personal quest · The shark's paper | a loan shark's back office, a metal box of signed papers open on the desk, a lighter lying beside it |
+| 396 | `story_q_m_art.webp` | A personal quest · The painting in the church | a large old painting of a saint hanging in a rich man's hall, a man in work clothes standing before it with his cap off |
+| 396 | `story_q_m_snitch.webp` | A personal quest · The man who talked | a man stepping out of a phone booth at night and turning up his collar, another man watching him from a dark doorway |
+| 396 | `story_q_m_gym.webp` | A personal quest · The boxing gym | an old boxing gym with one ring and torn posters, a trainer holding the pads for a boy, a closing notice taped to the glass door |
+| 396 | `story_q_m_border.webp` | A personal quest · The cousin at the border | a family with two suitcases waiting at a border fence at dawn, a car with its lights on standing on the other side |
+| 397 | `story_q_m_truck.webp` | A personal quest · The truck that never stops | an armoured truck on an empty freeway at noon seen from an overpass, a man on the overpass holding a stopwatch |
+| 397 | `story_q_m_teacher.webp` | A personal quest · The teacher who believed | a worn classroom with cracked walls, an old teacher at the blackboard, a grown former pupil in a suit standing in the doorway |
+| 397 | `story_q_m_vault.webp` | A personal quest · The vault on Spring Street | a round steel vault door under a cellar arch, thick with dust, the beam of a torch on its wheel |
+| 397 | `story_q_m_lab.webp` | A personal quest · The chemist's apprentice | a clean hidden laboratory, an old cook in a mask holding a glass flask to the light, a young apprentice watching closely |
+| 397 | `story_q_m_rival.webp` | A personal quest · The rival's son | a quinceanera party in a decorated yard, a gang leader's son laughing with his friends, a humiliated guest standing apart by the gate |
+| 398 | `story_q_m_hq.webp` | A personal quest · A roof over the soldiers | a walled house with a steel gate at night, two men on watch on the roof, a warm light in one window |
+| 398 | `story_q_m_city.webp` | A personal quest · A city of our own | a man with one suitcase stepping off a night bus in a strange city, its lit skyline behind the empty station |
+| 398 | `story_q_h_board.webp` | A personal quest · A real board | a new boardroom with a long polished table and twelve empty chairs, a secretary laying out folders, a man at the window |
+| 398 | `story_q_h_audit.webp` | A personal quest · The auditor's letter | a desk with one opened letter under a lamp, an accountant in shirtsleeves reading it, shelves of ledgers behind him |
+| 398 | `story_q_h_expand.webp` | A personal quest · Room to grow | an architect's model of a city block on a table, a man's hand setting one more small building into it |
+| 399 | `story_q_h_name.webp` | A personal quest · The name in the paper | a press photographer's flash at a handshake on the steps of an office building, a man in a fine suit smiling for it |
+| 399 | `story_q_h_heir.webp` | A personal quest · The heir | an older man and a young one at one desk late at night, the older showing a ledger line with his finger |
+| 399 | `story_q_h_rival.webp` | A personal quest · A shark in the water | two lawyers in grey suits laying a thin offer on a desk, the owner across from them not touching it |
+| 399 | `story_q_h_union.webp` | A personal quest · The union hall | a union hall with rows of folding chairs, workers raising their hands, a man in a good coat listening from the back wall |
+| 399 | `story_q_h_gala.webp` | A personal quest · The Saint's gala | a charity gala in a mansion garden under strings of lights, round tables, guests in evening dress, one table nearest the stage still empty |
+| 400 | `story_q_h_bank.webp` | A personal quest · A bank that says yes | a banker rising from his desk to shake a client's hand, a signed contract between them, marble columns behind |
+| 400 | `story_q_h_estate.webp` | A personal quest · The house on the hill | a great house on a hill at the end of a long drive at sunset, a family portrait being carried in through the front door |
+| 400 | `story_q_h_ledger.webp` | A personal quest · The second ledger | two ledgers side by side on a table, one open under the lamp, the other being locked into a small steel box |
+| 400 | `story_q_h_shipping.webp` | A personal quest · Our own ships | a cargo ship at a quay in morning light, a man in a coat on the dock looking up at its bow, gulls over the water |
+| 400 | `story_q_h_school.webp` | A personal quest · The scholarship | ten students in graduation gowns on university steps, their families below them, a benefactor standing modestly at the side |
+| 401 | `story_q_h_cousin.webp` | A personal quest · The cousin's company | a small workshop with its shutter half down, two cousins talking over a table of unpaid bills |
+| 401 | `story_q_h_quiet.webp` | A personal quest · The quiet year | a grandmother asleep in a garden chair in the afternoon sun, a folded newspaper on her lap, the family at a table behind her |
+| 401 | `story_q_h_crown.webp` | A personal quest · Above the others | five brass door plates without letters on a wall, one larger and brighter than the others, a hand polishing it |
+| 401 | `story_q_b_open.webp` | A personal quest · Another door | an empty shop on a corner with a paper sign in its window, a man measuring the doorway with his arms spread |
+| 401 | `story_q_b_inspect.webp` | A personal quest · The inspector | a city inspector with a clipboard smiling in a restaurant kitchen, the cook watching him with folded arms |
+| 402 | `story_q_b_staff.webp` | A personal quest · Good people | the staff of a small restaurant at the family meal before opening, the owner serving them himself |
+| 402 | `story_q_b_robbed.webp` | A personal quest · Robbed | an open empty till on a shop counter at night, a chair knocked over, the owner standing in the doorway looking down the street |
+| 402 | `story_q_b_supplier.webp` | A personal quest · The supplier | a delivery truck at a back door, a supplier holding out an invoice, the shopkeeper reading it with a hard face |
+| 402 | `story_q_b_star.webp` | A personal quest · A star on the door | a queue on the pavement outside a small restaurant in the evening, a critic at the window table writing in a notebook |
+| 402 | `story_q_b_books.webp` | A personal quest · Clean books | a bookkeeper at a back-office desk at night with an adding machine, a long paper tape curling to the floor |
+| 403 | `story_q_b_rent.webp` | A personal quest · The landlord | a landlord in a camel coat pointing up at a building front, the shopkeeper beside him holding the lease |
+| 403 | `story_q_b_sunday.webp` | A personal quest · Sunday lunch | long tables in a parish hall on a Sunday, a priest blessing the bread, families passing the plates |
+| 403 | `story_q_b_train.webp` | A personal quest · Teach the young | a cook guiding the hands of two young apprentices at a kitchen bench, flour in the air |
+| 403 | `story_q_b_delivery.webp` | A personal quest · Deliveries | three delivery vans lined up behind a shop at night with their doors open, drivers loading boxes |
+| 403 | `story_q_b_fire.webp` | A personal quest · The fire | a scorched back door in an alley in the grey morning, a burnt matchbook on the wet ground, the owner crouching over it |
+| 404 | `story_q_b_recipe.webp` | A personal quest · The old recipe | an old notebook open on a kitchen table, handwritten pages and a pressed flower, a hand turning a page |
+| 404 | `story_q_b_compet.webp` | A personal quest · The competitor | a bright new shop across the street with balloons at its door, seen through the window of the old family place |
+| 404 | `story_q_b_award.webp` | A personal quest · Business of the year | a small brass plaque being hung on a shop wall, the staff applauding, three shopkeepers in their Sunday suits looking on |
+| 404 | `story_q_b_franchise.webp` | A personal quest · Abroad | a shop sign without letters being raised on a street in a foreign city, a man below it with a suitcase |
+| 404 | `story_q_b_robbery.webp` | A personal quest · The till that fills | a shop at closing time, a full cash drawer under the lamp, the manager looking at it with one hand on the light switch |
+| 405 | `story_q_b_wedding.webp` | A personal quest · The wedding contract | a long wedding table in a garden, a tall cake, a caterer in a white jacket pouring wine and listening |
+| 405 | `story_q_b_tax.webp` | A personal quest · The tax man | a man sitting down heavily at a kitchen table with an opened official letter, his reading glasses pushed up |
+| 405 | `story_q_b_heir.webp` | A personal quest · Who takes over | an old shopkeeper holding a ring of keys in his open palm, three people standing in front of him |

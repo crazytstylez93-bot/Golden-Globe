@@ -42,7 +42,7 @@ r=await p.evaluate(()=>({own:chain184({id:"x"},"rain","fam").join(),church:chain
  step:chain184({id:"citystep-3"},"rain","main").join(),
  sack:chain184({id:"x",title:"Paolo",text:["You could fire him, or open fire. Smoke in the room."]},"smoke","main").join(),
  night:chain184({id:"x",title:"A quiet word",text:["Nothing."]},"night","don").join()}));
-T(r.own==="story_x,mood_rain,kind_fam"&&r.church==="story_x,mood_church,mood_candle,kind_fam"&&r.fire==="story_x,mood_fire,mood_smoke,kind_trouble"&&r.smoke==="story_x,mood_smoke,kind_main"&&r.sack==="story_x,mood_smoke,kind_main"&&r.night==="story_x,kind_don,mood_night"&&r.step==="story_citystep-3,story_citystep,mood_rain,kind_main",
+T(r.own==="story_x,mood_rain,kind_fam"&&r.church==="story_x,mood_church,mood_candle,kind_fam"&&r.fire==="story_x,mood_fire,mood_smoke,kind_trouble"&&r.smoke==="story_x,mood_smoke,kind_main"&&r.sack==="story_x,mood_smoke,kind_main"&&r.night==="story_x,kind_don,mood_night"&&r.step==="story_citystep_3,story_citystep-3,story_citystep,mood_rain,kind_main",
  "the chain: own, then the mood (church, fire), then the kind; no mood -> the kind before the night "+JSON.stringify(r));
 /* 4 */
 r=await p.evaluate(()=>{const moods=Object.keys(MOODX181).map(k=>"mood_"+k),kinds=Object.keys(KINDX181).map(k=>"kind_"+k);const reach={};

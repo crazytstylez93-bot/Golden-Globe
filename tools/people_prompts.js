@@ -8,10 +8,11 @@ const read=async b=>{const ctx=await b.newContext({viewport:{width:2560,height:1
  const o=await p.evaluate(()=>{const Gp=groups185(),R=reg118(),T=trees118b();const d=p=>{let L=[],a="";try{L=lk4_119(p.n)||[];}catch(e){}try{a=age44(p.n);}catch(e){}return {n:p.n,f:slug185(p.n)+V185.ext,r:p.r,a,L,d:"",k:p.kind||""};};
   const riv=R.rows.filter(x=>x.src==="riv").map(x=>{const B=T.o[x.org]||{};let r=B.n||"";try{const f=find118b(x.n);if(f&&f.B.seats[f.i]){const s=f.B.seats[f.i],u=f.B.units[s.u]||{};r=title118b(f.B,s.r)+" · "+B.n+(u.nm?" · "+u.nm:"");}}catch(e){}return d({n:x.n,r:r+(x.city?" ("+x.city+")":"")});});
   const ban=rows181().filter(r=>HAVE181[r.k]!==1&&(r.k==="story_open"||/^m_(first|cont|hold)_/.test(r.k))).map(r=>({n:r.n,f:r.k+V181.ext,d:r.d}));
+  const own=rows187().filter(r=>HAVE181[r.k]!==1).map(r=>({n:r.n,f:r.k+V181.ext,d:r.d}));
   const idle=rows181().filter(r=>r.soon&&HAVE181[r.k]===1).map(r=>r.n+" (`"+r.k+V181.ext+"`)");
   const fam=Gp.fam.map(p=>{const o=d(p),F=FAMILY.find(f=>f[0]===p.n);if(F&&F[3])o.who=String(F[3]).replace(/^You\. /,"The player's own character. ");return o;});
   const heads=Gp.heads.map(p=>{const o=d(p);o.k=p.kind;return o;}),par=Gp.par.map(d);
-  return {fam,con:Gp.con.map(d),heads,par,riv,ban,idle,pools:Gp.pools.map(p=>({k:p.k,c:p.c,want:p.want,d:poolDesc185(p.k)})),all:Gp.all.length,minors:R.rows.filter(x=>x.src==="fam"&&age44(x.n)<V185.adult).length,size:V185.w+" × "+V185.h,have:Object.keys(HAVE181).filter(k=>HAVE181[k]===1).length};});
+  return {fam,con:Gp.con.map(d),heads,par,riv,ban,own,idle,pools:Gp.pools.map(p=>({k:p.k,c:p.c,want:p.want,d:poolDesc185(p.k)})),all:Gp.all.length,minors:R.rows.filter(x=>x.src==="fam"&&age44(x.n)<V185.adult).length,size:V185.w+" × "+V185.h,have:Object.keys(HAVE181).filter(k=>HAVE181[k]===1).length};});
  await ctx.close();return o;};
 (async()=>{const b=await chromium.launch();const A=await read(b),B=await read(b);await b.close();
 const inB=new Set(B.riv.map(x=>x.n));const boss=A.riv.filter(x=>inB.has(x.n));
@@ -34,13 +35,15 @@ const groups=[
  {t:"The parish families",dir:"images/people/",rows:A.par},
  {t:"Pool for everyone else — the gangs",dir:"images/people/",rows:poolRows("gang")},
  {t:"Pool for everyone else — the motorcycle clubs",dir:"images/people/",rows:poolRows("biker")},
- {t:"Pool for everyone else — organised crime",dir:"images/people/",rows:poolRows("syn")}];
+ {t:"Pool for everyone else — organised crime",dir:"images/people/",rows:poolRows("syn")},
+ {t:"Every pop-up its own picture: the quests, the home, a new city's steps (v187)",dir:"images/banners/",rows:A.own}];
 let batch=43,total=0;groups.forEach((g,i)=>{g.no=10+i;g.b0=batch+1;g.rows.forEach((r,j)=>{if(j%5===0)batch++;r.b=batch;});g.b1=batch;total+=g.rows.length;});
 const T=[];T.push("# GOLDEN GLOBE — Picture tracker 2 (after the first 206)","",
 "Written by `node tools/people_prompts.js` from the game itself (v185, Session 112). The first tracker (`docs/PICTURE_TRACKER.md`, groups 1–9) is complete: "+A.have+" / 206 pictures are in `images/banners/`. This tracker continues with batch 44. The description of every picture below: `docs/PICTURES_2.md`.","",
 "## Progress — 0/"+total+" generated (0.0%)","","| Group | Category | Generated | Total | Batch range | Folder |","|---:|---|---:|---:|---|---|");
 groups.forEach(g=>T.push("| "+g.no+" | "+g.t+" | 0 | "+g.rows.length+" | "+g.b0+"–"+g.b1+" | `"+g.dir+"` |"));
 T.push("","## Art direction — applies to every new image","",
+"- **Group 20 (banners, v187):** as group 10 — 1920 × 1080 WebP in `images/banners/`. The owner: every story with a pop-up has its own picture. A personal quest is told about whoever asks for it, so its picture shows the scene and no particular face. Until a picture is made the pop-up shows what it showed before (its mood or its kind).",
 "- **Group 10 (banners):** as groups 1–9 — 1920 × 1080 WebP, 16:9, exact filenames in `images/banners/`, the same 2026 Italian-American painted look; espresso, bordeaux, antique gold.",
 "- **Groups 11–19 (portraits):** "+A.size+" WebP (5:6, upright), head and shoulders, the face in the upper middle, exact filenames in `images/people/`. The same painted look as the banners; a night street or a dim room out of focus behind. No text, no real insignia, no real person's likeness.",
 "- **Named people (groups 11–16):** one picture each, under the person's name. The family, the friends and the parish are hand-written. **The leaders (groups 13–15) are the same people in every game started from v186 on** — each on the same seat, with the same name, age, height, skin and hair; a game started earlier keeps its own people and shows pool pictures instead. Listed is every leader both test games seat alike ("+heads.length+"; "+dropped+" more can change with a game's townspeople). A leadership is: the boss and the lieutenants of a syndicate, a club's national president and its chapter presidents, a gang's set leaders.",
@@ -51,7 +54,7 @@ T.push("","## Art direction — applies to every new image","",
 "## What the look over the game found","",
 "- **Has a picture row now (group 10):** the opening story (until `story_open.webp` is made it shows `m_newgame.webp`); the first house in a new city, in a new state and on each continent (a new country uses `m_country.webp` of group 9); the hold in a city passing 25 · 50 · 75 · 100 %.",
 "- **Made, but still without a card in the game:** "+(A.idle.join(", ")||"none")+".",
-"- **Would be worth a picture later (no file name yet — each needs a small version first):** one picture a city for the city page (94 cities; now all share `pop_city.webp`), one a country and a continent for the map's panels, the side stories raised outside the story list (the quests, the home visits, the RICO case, the blood feud), the products of the Plug, the vehicles of the fleet, an emblem for each rival organisation.","",
+"- **Would be worth a picture later (no file name yet — each needs a small version first):** one picture a city for the city page (94 cities; now all share `pop_city.webp`), one a country and a continent for the map's panels, the products of the Plug, the vehicles of the fleet, an emblem for each rival organisation.","",
 "## Full checklist — preserve the exact order","");
 groups.forEach(g=>{T.push("### Group "+g.no+" — "+g.t+" (0/"+g.rows.length+")","","| # | Batch | Picture | File | Status |","|---:|---:|---|---|---|");g.rows.forEach((r,i)=>T.push("| "+(i+1)+" | "+r.b+" | "+r.n.replace(/\|/g,"/")+" | `"+r.f+"` | Pending |"));T.push("");});
 const g0=groups.find(g=>g.rows.length);T.push("## Next batch (Batch "+g0.b0+" of "+batch+") — Group "+g0.no+": "+g0.t,"","| # | Picture | Filename |","|---:|---|---|");g0.rows.filter(r=>r.b===g0.b0).forEach((r,i)=>T.push("| "+(i+1)+" | "+r.n+" | `"+r.f+"` |"));

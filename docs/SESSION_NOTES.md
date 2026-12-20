@@ -3150,3 +3150,15 @@ Every area of the map in view — continent, country, state / province, city (a 
 
 **Merged:** v183–v186 into `main`. Next version: v187.
 
+### Session 112, sixth part — v187: every pop-up its own picture; the money plan (the owner: "each story should have their own pictures if they have pop ups")
+
+**The question behind it.** I had asked whether a story with no mood may show the picture of its kind before the plain night street (my call in v184). The owner's answer settles it another way: every story with a pop-up has its own picture. The 48 written stories had one. The **made** pop-ups did not — they shared a mood or a kind.
+
+**v187.** Each made pop-up now asks for its own picture first (`own187` in a `chain184` wrapper) and has a row in the picture list (`rows187` in a `cat181` wrapper, group "The stories"): the 70 personal quest storylines (`story_q_<storyline>`), the 8 home events (`story_home_<n>`), the 7 steps of a new city (`story_citystep_<step>`), the blackmail (`story_bl`), the indictment (`story_rico`) and the Golden Resin (`story_qn`) — **88 rows**, each with a scene to paint (`QX187`, `HX187`, `CX187`, `SX187`). A quest is told about whoever asks for it, so its scene shows no particular face. Until a picture is made, a pop-up shows what it showed before. No saved state. The opening story's row is v185's (`story_open`, group 10).
+
+**The table.** Group 20 (88 pictures, batches 388–405) is appended to `docs/PICTURE_TRACKER_2.md` and `docs/PICTURES_2.md`; groups 10–19 stay exactly as the owner received them (a fresh run of `tools/people_prompts.js` moves two or three leaders, so the tool's output was spliced, not copied whole). Two documents for him: the start-here tracker again and `GROUP_20 …`.
+
+**Tests.** `v187.js` 10 checks, both heights. Brought in line: `v181.js` passes again with file names without a hyphen (the city steps are `story_citystep_<n>`), `v184.js` (the chain of a story in steps), `v185.js` (307 tiles). **`v93.js` had an old flaw:** about one run in eight (also on the file before v187) its "late twice" quest was one whose step was already met, so no miss was counted — it now picks a quest whose step is open (12 clean runs). `v112`, `v113`, `v182`, `v183` pass at both heights; `dup.js` 0 twice; `reach.js` the three names. No screenshots: nothing looks different until a picture is made.
+
+**The money plan.** The owner brought another assistant's list on laundering and asked to check it against the file. Found: it was written from an old copy — the three accounts (v36), the holdings (v35), the paper trail (v170), the freeze and the grey list (v163) and the detective's money proofs (v142) are all there; and washing never opens a money case, so today it is too safe. He then asked for five ideas a part and took all fifteen: **`docs/MONEY_PLAN.md`** (part 1 = v188 the wash leaves a trail, part 2 = v189 shells, the Foundation and the money men, part 3 = v190 abroad and integration).
+

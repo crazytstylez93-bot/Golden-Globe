@@ -2,7 +2,7 @@
 
 Written by `node tools/people_prompts.js` from the game itself (v185, Session 112). The first tracker (`docs/PICTURE_TRACKER.md`, groups 1–9) is complete: 206 / 206 pictures are in `images/banners/`. This tracker continues with batch 44. The description of every picture below: `docs/PICTURES_2.md`.
 
-## Progress — 0/1693 generated (0.0%)
+## Progress — 0/1781 generated (0.0%)
 
 | Group | Category | Generated | Total | Batch range | Folder |
 |---:|---|---:|---:|---|---|
@@ -16,9 +16,11 @@ Written by `node tools/people_prompts.js` from the game itself (v185, Session 11
 | 17 | Pool for everyone else — the gangs | 0 | 101 | 348–368 | `images/people/` |
 | 18 | Pool for everyone else — the motorcycle clubs | 0 | 27 | 369–374 | `images/people/` |
 | 19 | Pool for everyone else — organised crime | 0 | 64 | 375–387 | `images/people/` |
+| 20 | Every pop-up its own picture: the quests, the home, a new city's steps (v187) | 0 | 88 | 388–405 | `images/banners/` |
 
 ## Art direction — applies to every new image
 
+- **Group 20 (banners, v187):** as group 10 — 1920 × 1080 WebP in `images/banners/`. The owner: every story with a pop-up has its own picture. A personal quest is told about whoever asks for it, so its picture shows the scene and no particular face. Until a picture is made the pop-up shows what it showed before (its mood or its kind).
 - **Group 10 (banners):** as groups 1–9 — 1920 × 1080 WebP, 16:9, exact filenames in `images/banners/`, the same 2026 Italian-American painted look; espresso, bordeaux, antique gold.
 - **Groups 11–19 (portraits):** 1000 × 1200 WebP (5:6, upright), head and shoulders, the face in the upper middle, exact filenames in `images/people/`. The same painted look as the banners; a night street or a dim room out of focus behind. No text, no real insignia, no real person's likeness.
 - **Named people (groups 11–16):** one picture each, under the person's name. The family, the friends and the parish are hand-written. **The leaders (groups 13–15) are the same people in every game started from v186 on** — each on the same seat, with the same name, age, height, skin and hair; a game started earlier keeps its own people and shows pool pictures instead. Listed is every leader both test games seat alike (689; 12 more can change with a game's townspeople). A leadership is: the boss and the lieutenants of a syndicate, a club's national president and its chapter presidents, a gang's set leaders.
@@ -31,7 +33,7 @@ Written by `node tools/people_prompts.js` from the game itself (v185, Session 11
 
 - **Has a picture row now (group 10):** the opening story (until `story_open.webp` is made it shows `m_newgame.webp`); the first house in a new city, in a new state and on each continent (a new country uses `m_country.webp` of group 9); the hold in a city passing 25 · 50 · 75 · 100 %.
 - **Made, but still without a card in the game:** The feast (`m_feast.webp`), The front page (`m_paper.webp`), Where it begins (`m_newgame.webp`), The end (`m_gameover.webp`).
-- **Would be worth a picture later (no file name yet — each needs a small version first):** one picture a city for the city page (94 cities; now all share `pop_city.webp`), one a country and a continent for the map's panels, the side stories raised outside the story list (the quests, the home visits, the RICO case, the blood feud), the products of the Plug, the vehicles of the fleet, an emblem for each rival organisation.
+- **Would be worth a picture later (no file name yet — each needs a small version first):** one picture a city for the city page (94 cities; now all share `pop_city.webp`), one a country and a continent for the map's panels, the products of the Plug, the vehicles of the fleet, an emblem for each rival organisation.
 
 ## Full checklist — preserve the exact order
 
@@ -1777,6 +1779,99 @@ Written by `node tools/people_prompts.js` from the game itself (v185, Session 11
 | 62 | 387 | Organised crime · Russian · woman · 18–29 · 2 of 2 | `pool_syn_ru_f_y_02.webp` | Pending |
 | 63 | 387 | Organised crime · Nigerian · woman · 50+ · 1 of 2 | `pool_syn_ng_f_o_01.webp` | Pending |
 | 64 | 387 | Organised crime · Nigerian · woman · 50+ · 2 of 2 | `pool_syn_ng_f_o_02.webp` | Pending |
+
+### Group 20 — Every pop-up its own picture: the quests, the home, a new city's steps (v187) (0/88)
+
+| # | Batch | Picture | File | Status |
+|---:|---:|---|---|---|
+| 1 | 388 | The Golden Resin | `story_qn.webp` | Pending |
+| 2 | 388 | They found out | `story_bl.webp` | Pending |
+| 3 | 388 | United States v. Virelli | `story_rico.webp` | Pending |
+| 4 | 388 | A new city · step 1 · Soft Entry | `story_citystep_0.webp` | Pending |
+| 5 | 388 | A new city · step 2 · The First Corner | `story_citystep_1.webp` | Pending |
+| 6 | 389 | A new city · step 3 · A Lieutenant on the Street | `story_citystep_2.webp` | Pending |
+| 7 | 389 | A new city · step 4 · First Friends | `story_citystep_3.webp` | Pending |
+| 8 | 389 | A new city · step 5 · The Set Commander | `story_citystep_4.webp` | Pending |
+| 9 | 389 | A new city · step 6 · The City Crown | `story_citystep_5.webp` | Pending |
+| 10 | 389 | A new city · step 7 · The City Is Ours | `story_citystep_6.webp` | Pending |
+| 11 | 390 | At home · Nonna will not move | `story_home_0.webp` | Pending |
+| 12 | 390 | At home · The housewarming | `story_home_1.webp` | Pending |
+| 13 | 390 | At home · A reporter at the gate | `story_home_2.webp` | Pending |
+| 14 | 390 | At home · The neighbours complain | `story_home_3.webp` | Pending |
+| 15 | 390 | At home · A wedding in the garden | `story_home_4.webp` | Pending |
+| 16 | 391 | At home · Mateo's birthday | `story_home_5.webp` | Pending |
+| 17 | 391 | At home · A car across the street | `story_home_6.webp` | Pending |
+| 18 | 391 | At home · Paolo asks the question | `story_home_7.webp` | Pending |
+| 19 | 391 | A personal quest · Old blood | `story_q_revenge.webp` | Pending |
+| 20 | 391 | A personal quest · A crew of his own | `story_q_crew.webp` | Pending |
+| 21 | 392 | A personal quest · The missing brother | `story_q_brother.webp` | Pending |
+| 22 | 392 | A personal quest · An old debt | `story_q_debt.webp` | Pending |
+| 23 | 392 | A personal quest · A clean name | `story_q_name.webp` | Pending |
+| 24 | 392 | A personal quest · His father's honour | `story_q_honour.webp` | Pending |
+| 25 | 392 | A personal quest · A promise to the Saint | `story_q_church.webp` | Pending |
+| 26 | 393 | A personal quest · The old block | `story_q_block.webp` | Pending |
+| 27 | 393 | A personal quest · The score he dreams of | `story_q_m_score.webp` | Pending |
+| 28 | 393 | A personal quest · The fence who cheated his father | `story_q_m_fence.webp` | Pending |
+| 29 | 393 | A personal quest · Behind the wheel | `story_q_m_wheel.webp` | Pending |
+| 30 | 393 | A personal quest · The brother inside | `story_q_m_brother.webp` | Pending |
+| 31 | 394 | A personal quest · The bank that took the house | `story_q_m_bank.webp` | Pending |
+| 32 | 394 | A personal quest · The corner where he started | `story_q_m_corner.webp` | Pending |
+| 33 | 394 | A personal quest · The cellmate's debt | `story_q_m_cell.webp` | Pending |
+| 34 | 394 | A personal quest · The candle for the dead | `story_q_m_saint.webp` | Pending |
+| 35 | 394 | A personal quest · The village above the sea | `story_q_m_italy.webp` | Pending |
+| 36 | 395 | A personal quest · The house always wins | `story_q_m_casino.webp` | Pending |
+| 37 | 395 | A personal quest · The detective who knows his face | `story_q_m_cops.webp` | Pending |
+| 38 | 395 | A personal quest · A wedding to remember | `story_q_m_wedding.webp` | Pending |
+| 39 | 395 | A personal quest · Men of his own | `story_q_m_crew.webp` | Pending |
+| 40 | 395 | A personal quest · The night at the port | `story_q_m_port.webp` | Pending |
+| 41 | 396 | A personal quest · The shark's paper | `story_q_m_debt2.webp` | Pending |
+| 42 | 396 | A personal quest · The painting in the church | `story_q_m_art.webp` | Pending |
+| 43 | 396 | A personal quest · The man who talked | `story_q_m_snitch.webp` | Pending |
+| 44 | 396 | A personal quest · The boxing gym | `story_q_m_gym.webp` | Pending |
+| 45 | 396 | A personal quest · The cousin at the border | `story_q_m_border.webp` | Pending |
+| 46 | 397 | A personal quest · The truck that never stops | `story_q_m_truck.webp` | Pending |
+| 47 | 397 | A personal quest · The teacher who believed | `story_q_m_teacher.webp` | Pending |
+| 48 | 397 | A personal quest · The vault on Spring Street | `story_q_m_vault.webp` | Pending |
+| 49 | 397 | A personal quest · The chemist's apprentice | `story_q_m_lab.webp` | Pending |
+| 50 | 397 | A personal quest · The rival's son | `story_q_m_rival.webp` | Pending |
+| 51 | 398 | A personal quest · A roof over the soldiers | `story_q_m_hq.webp` | Pending |
+| 52 | 398 | A personal quest · A city of our own | `story_q_m_city.webp` | Pending |
+| 53 | 398 | A personal quest · A real board | `story_q_h_board.webp` | Pending |
+| 54 | 398 | A personal quest · The auditor's letter | `story_q_h_audit.webp` | Pending |
+| 55 | 398 | A personal quest · Room to grow | `story_q_h_expand.webp` | Pending |
+| 56 | 399 | A personal quest · The name in the paper | `story_q_h_name.webp` | Pending |
+| 57 | 399 | A personal quest · The heir | `story_q_h_heir.webp` | Pending |
+| 58 | 399 | A personal quest · A shark in the water | `story_q_h_rival.webp` | Pending |
+| 59 | 399 | A personal quest · The union hall | `story_q_h_union.webp` | Pending |
+| 60 | 399 | A personal quest · The Saint's gala | `story_q_h_gala.webp` | Pending |
+| 61 | 400 | A personal quest · A bank that says yes | `story_q_h_bank.webp` | Pending |
+| 62 | 400 | A personal quest · The house on the hill | `story_q_h_estate.webp` | Pending |
+| 63 | 400 | A personal quest · The second ledger | `story_q_h_ledger.webp` | Pending |
+| 64 | 400 | A personal quest · Our own ships | `story_q_h_shipping.webp` | Pending |
+| 65 | 400 | A personal quest · The scholarship | `story_q_h_school.webp` | Pending |
+| 66 | 401 | A personal quest · The cousin's company | `story_q_h_cousin.webp` | Pending |
+| 67 | 401 | A personal quest · The quiet year | `story_q_h_quiet.webp` | Pending |
+| 68 | 401 | A personal quest · Above the others | `story_q_h_crown.webp` | Pending |
+| 69 | 401 | A personal quest · Another door | `story_q_b_open.webp` | Pending |
+| 70 | 401 | A personal quest · The inspector | `story_q_b_inspect.webp` | Pending |
+| 71 | 402 | A personal quest · Good people | `story_q_b_staff.webp` | Pending |
+| 72 | 402 | A personal quest · Robbed | `story_q_b_robbed.webp` | Pending |
+| 73 | 402 | A personal quest · The supplier | `story_q_b_supplier.webp` | Pending |
+| 74 | 402 | A personal quest · A star on the door | `story_q_b_star.webp` | Pending |
+| 75 | 402 | A personal quest · Clean books | `story_q_b_books.webp` | Pending |
+| 76 | 403 | A personal quest · The landlord | `story_q_b_rent.webp` | Pending |
+| 77 | 403 | A personal quest · Sunday lunch | `story_q_b_sunday.webp` | Pending |
+| 78 | 403 | A personal quest · Teach the young | `story_q_b_train.webp` | Pending |
+| 79 | 403 | A personal quest · Deliveries | `story_q_b_delivery.webp` | Pending |
+| 80 | 403 | A personal quest · The fire | `story_q_b_fire.webp` | Pending |
+| 81 | 404 | A personal quest · The old recipe | `story_q_b_recipe.webp` | Pending |
+| 82 | 404 | A personal quest · The competitor | `story_q_b_compet.webp` | Pending |
+| 83 | 404 | A personal quest · Business of the year | `story_q_b_award.webp` | Pending |
+| 84 | 404 | A personal quest · Abroad | `story_q_b_franchise.webp` | Pending |
+| 85 | 404 | A personal quest · The till that fills | `story_q_b_robbery.webp` | Pending |
+| 86 | 405 | A personal quest · The wedding contract | `story_q_b_wedding.webp` | Pending |
+| 87 | 405 | A personal quest · The tax man | `story_q_b_tax.webp` | Pending |
+| 88 | 405 | A personal quest · Who takes over | `story_q_b_heir.webp` | Pending |
 
 ## Next batch (Batch 44 of 387) — Group 10: New story and moment pictures
 
