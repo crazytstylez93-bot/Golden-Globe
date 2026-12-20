@@ -5,7 +5,7 @@ const {chromium}=require('playwright');const fs=require('fs');
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:2560,height:1440}});const p=await ctx.newPage();const errs=[];
 p.on('pageerror',e=>errs.push(e.message+' @'+(e.stack||'').split('\n')[1]));p.on('dialog',d=>d.dismiss().catch(()=>{}));
 await p.goto('file:///home/user/Golden-Globe/GOLDEN_GLOBE.html');await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(500);
-await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.remove("on");pause();storyShow=function(){};celebrate=function(){};showDinner33=function(){};brief64=function(){};G.cash+=5e7;});
+await p.evaluate(()=>{/* the drawn portraits are tested: empty the table of painted pictures (217 since Session 112) */Object.keys(HAVEP185).forEach(k=>delete HAVEP185[k]);Object.keys(POOL185).forEach(k=>delete POOL185[k]);POOLN185=0;const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.remove("on");pause();storyShow=function(){};celebrate=function(){};showDinner33=function(){};brief64=function(){};G.cash+=5e7;});
 const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);let r;const go=async(t,s,sec)=>{await p.evaluate(([t,s,sec])=>{$("#modal").classList.remove("on");G.ui.sub[t]=s;G.ui.sec26=G.ui.sec26||{};if(sec)G.ui.sec26[t+"|"+s]=sec;showTab(t);},[t,s,sec]);await p.waitForTimeout(450);};
 
 /* portraits */
