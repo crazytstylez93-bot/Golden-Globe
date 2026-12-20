@@ -3320,5 +3320,22 @@ Every area of the map in view — continent, country, state / province, city (a 
 
 **Still to paint (the owner's tracker, kept as `docs/PICTURE_TRACKER_ROUND_2_OWNER.md`):** groups 15–19 (1,463) and group 20 (109 story pop-ups, `docs/PICTURE_TRACKER_2.md`).
 
-**Tests.** `v185.js` now 30 checks: it counts the real folder first (217, Luis wears his), then tests on an empty table as before. RUNPICS
+**Tests.** `v185.js` now 30 checks: it counts the real folder first (217, Luis wears his), then tests on an empty table as before. Run with the pictures in place: `v185` at both heights, `v181`–`v184`, `v186`, `v187`, and the `people`, `look` and `smoke` groups with `v75`, `mw28` at 1440 — all passed.
+
+### Session 112, sixteenth part — v196: everyone is the same in every new game
+
+**The owner:** "make sure that people in a new game always stay the same. So they do not change. But only recruitment pools change of course but from already made people."
+
+**What was found (measured, two new games side by side).** v186 had fixed the organisations, the street bosses and the family: 9,535 of 26,353 people. The officials, townspeople, professionals, specialists, lawyers, parish families, cousins, kin, the world's fill — 16,800 people — still came from each game's own seed. And about a quarter of the monthly recruitment pool were freshly invented people (the sources without a ready-made list: ex-cops, hackers, defectors, poached hands, smugglers …).
+
+**What was built.**
+- **One place decides** (`hstr` and `frac`, in place): a draw whose name stands in `PT196` (56 names — `bribes`, `p90`, `lc91`, `wf118`, `n118`, `st128`, `wk132`, `tr44`, `bg…`, `face75`, `role75` …) reads the fixed seed `V186.seed` in a game started on v196 (`G.v196.fix`, set like v186's: only a state fresh from `newState()` in this window). Every other draw — deals, events, rivals' moves, who is offered when — stays the game's own. No cache key changed (they still hold `G.seed`), so nothing rebuilds more often.
+- **The recruitment pool** (`genCand22`, in place; its body is now `mkCand22`): which source sends a recruit, and when, is the game's own; but the n-th recruit of a source is always the same person (`rng(V186.seed+"|rc196|"+source+"|"+n)`, counter `G.v196.rc`). The ready-made recruits (`PRE25`, 716) and The Well were already people of the list.
+- **Old saves** (also a game started on v186–v195): `fix` is 0 — they keep the people of their own seed, name for name (`same25.js` against the last commit: 0 changed, 0 gone).
+
+**Measured after.** Two new games: 26,355 of 26,355 people equal in name, city, district, street, job, organisation and id; of a sample of 15 a source, face, look, ties, file, skills, traits, past jobs, background and the whole person page equal (3,720 values, 0 differ).
+
+**My calls:** the pictures' one varying leader (Caio C. Ferreira) is fixed with this — the townsman whose name collided is now the same in every game; a person's clothes (`role75`) are fixed too, where v186 had left them.
+
+**Tests.** `v196.js` 9 checks at both heights (group `people`). RUN196
 

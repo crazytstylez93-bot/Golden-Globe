@@ -6,7 +6,7 @@ A single-file HTML management game: from a small-time hustler in South Los Angel
 
 ## First thing every request
 
-**The first message of every new chat** opens with the owner's reminder (golden rule 18, Session 42): *"Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?"* — and then the people question (golden rule 27): *"Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?"* (the lists: `docs/PEOPLE.md` › 9).
+**The first message of every new chat** opens with the owner's reminder (golden rule 18): *"Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?"* — and then the people question (golden rule 27): *"Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?"* (the lists: `docs/PEOPLE.md` › 9).
 
 0. Read **`GOLDEN_RULES.md`** — whole, once a chat (the owner's rules and how he likes the file; rules 22–27 are the newest).
 1. Read **`HANDOVER.md`** (short: the state, what is next, open points, the checklist).
@@ -35,7 +35,7 @@ Look a version or a name up: `python3 tools/codemap.py v121` / `… seat98` (`--
 | **The look** | 11, 21 | `docs/reference/v62/*.jpg`, `docs/reference/vespara/DESIGN_BRIEF.md` | v62, v102, v105 | group `look` |
 | **Bugs, lag, dead code** | §3 fast, nothing rebuilds a page | — | v89, v97b, v116, v157 | `lag97`, `audit30`, `dup.js`, `reach.js` |
 
-## Keep it cheap (Session 71)
+## Keep it cheap
 
 - **Name first, read after.** One task a chat. Read what the table above names for it and nothing more.
 - **Search the game file narrowly.** `GOLDEN_GLOBE.html` is 9 MB with lines up to 550 KB: always `grep -o '.\{0,120\}name.\{0,200\}'` or `grep -n … | cut -c1-300`; never print a whole match, never read near the data block.
@@ -87,7 +87,7 @@ Look a version or a name up: `python3 tools/codemap.py v121` / `… seat98` (`--
 - **City link** = one row in `rows128` (rungs 3 and 4) or in `linksTab121` (rungs 1 and 2).
 
 **People (golden rules 15, 19, 23)**
-- **A pool of people** = one source line in `reg118` (and its names in `nb118`); they then get a face, an age, texts and ties by themselves. **A job** = one `TAG118` row (since v132: a `NEWJ132` row + its skills in `JOBSK132` + the seat it suits in `MATCH131` / `BLD131`; golden rule 27). **People with a normal job** = a `CITY132`-style count a city, written out (source `wk`, `fill132`, names from a page of surnames that stand nowhere else — `LATE132`, abroad `late129`). **A way to meet people** = one `draw118` + `meet118` call. **A source of recruits** = its `RSRC` row + its signature in `SIG133` (+ own seats `SRCX133`); a Well job's floor = `FLOOR133`; who may stand in The Well = `ES133` (v133). **A post of the house** = a `POST134` row + `ROLES`, `FIT98`, `MATCH131` + its case in `fx134`; **a past job** = one `PAST134` row; (v134). **More people in a city** = one appended row in `BATCH135` (a new key; all three lists: n normal jobs, well, pro, sp, law) — never a changed number in an older row; the comparison then runs `SKIP=none NEW="135<key>_"` (v135).
+- **A pool of people** = one source line in `reg118` (its names in `nb118`, its draw in `PT196`); they then get a face, an age, texts and ties by themselves. **A job** = one `TAG118` row (since v132: a `NEWJ132` row + its skills in `JOBSK132` + the seat it suits in `MATCH131` / `BLD131`; golden rule 27). **People with a normal job** = a `CITY132`-style count a city, written out (source `wk`, `fill132`, names from a page of surnames that stand nowhere else — `LATE132`, abroad `late129`). **A way to meet people** = one `draw118` + `meet118` call. **A source of recruits** = its `RSRC` row + its signature in `SIG133` (+ own seats `SRCX133`); a Well job's floor = `FLOOR133`; who may stand in The Well = `ES133` (v133). **A post of the house** = a `POST134` row + `ROLES`, `FIT98`, `MATCH131` + its case in `fx134`; **a past job** = one `PAST134` row; (v134). **More people in a city** = one appended row in `BATCH135` (a new key; all three lists: n normal jobs, well, pro, sp, law) — never a changed number in an older row; the comparison then runs `SKIP=none NEW="135<key>_"` (v135).
 - Every person: a place (an existing location), a job, a gender, one age, a background, a tie seen from both sides. `text119.js`, `rete.js` and `place.js` must pass. An older fill at work must never see later experts (the hooks return the plain list while a fill is busy).
 - Later people ride on a **copy** of `allPros41` / `sp46` / `lawyers42` (never pushed into them); each name has its own stream; a new organisation goes at the END (the trees are one name stream).
 
@@ -138,7 +138,7 @@ Look a version or a name up: `python3 tools/codemap.py v121` / `… seat98` (`--
 ## Standing rules (details in docs/SESSION_NOTES.md and GOLDEN_RULES.md)
 
 - **LA RETE** (golden rule 19, the code name): every new person goes into an existing location and is linked to its organisation, contacts, cargo, missions, deals and family tree; when the owner types LA RETE, run the LA RETE check.
-- **English only.** Commit and push to the work branch when a version is finished (Session 19); merge into main only when the owner asks. If a tool fails twice, stop and say so.
+- **English only.** Commit and push to the work branch when a version is finished; merge into main only when the owner asks. If a tool fails twice, stop and say so.
 - The owner writes fast with typos ("hoover" = hover). Read for intent.
 - The 7 Word-file folders are the source of truth for data; read them with `pandoc -t gfm --wrap=none` into the scratchpad and grep. `STORY/` is tone only. `docs/reference/la_map_style_reference.png` is the approved map look — never trace it or use the real city seal.
 - Every page: the Bribes & Law pattern (filters, summary cards, sortable sticky tables, green/red buttons) and one tutorial ⓘ (`TUTOR`). No grey small print. Since v77 the filters and number cards of a page fold into one toolbar line by themselves (golden rules › How the owner likes the file). Since v78 no list has page numbers: a list too long for the view becomes a grid of name boxes on the same view. Since v79 nothing may redraw or refit a page on a timer (a rebuild under the mouse loses the click). Since v81 a main tab always opens on its first sub-tab (never store or restore where the player stood inside a tab). Since v82 lists of the same kind share one layout (kinds differ by look), every deal has an end date and comes back to a table, and a long bar under a list is a chip in the title row.

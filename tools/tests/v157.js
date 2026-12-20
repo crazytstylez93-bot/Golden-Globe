@@ -13,7 +13,7 @@ let ok=0,bad=0;const T=(c,m)=>{if(c){ok++;console.log("✔ "+m);}else{bad++;cons
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:2560,height:+(process.env.H||1440)}});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
 const boot=async()=>{await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(500);await p.evaluate(()=>{const c=document.querySelector("#modal .ch");if(c)c.click();document.querySelector("#modal").classList.remove("on");pause();});};
 await p.goto(FILE);await boot();
-await p.evaluate(s=>{G=newState(s);start();const c=document.querySelector("#modal .ch");if(c)c.click();document.querySelector("#modal").classList.remove("on");pause();},process.env.SEED||"GG-t157b");await p.waitForTimeout(400);   // a fixed seed: the same game every run (it holds doubled names)
+await p.evaluate(s=>{G=newState(s);G.v196={fix:0};/* v196: this test needs the people of its own seed (they hold doubled names), as an older save has them */start();const c=document.querySelector("#modal .ch");if(c)c.click();document.querySelector("#modal").classList.remove("on");pause();},process.env.SEED||"GG-t157b");await p.waitForTimeout(400);   // a fixed seed: the same game every run (it holds doubled names)
 const g=await p.evaluate(()=>{save=function(){};storyShow=function(){};storyDaily=function(){};openMapWindow=function(){};celebrate=function(){};
 	G.cash+=5e9;G.bank+=5e9;G.dirty+=1e9;if(G.rep23){G.rep23.U=700;G.rep23.L=600;}
 	const places=[...DISTRICTS.filter(d=>GEO.dist[d.id]).map(d=>d.id),...REGIONS.map(r=>r.id)];const n0=G.own.length;
