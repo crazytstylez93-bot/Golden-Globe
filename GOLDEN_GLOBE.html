@@ -42937,7 +42937,7 @@ function album182(again){const V=v182Fix(),L=V.log.slice().reverse();
 /* ===================== v183 (Session 112): the painted picture whole, and a text of its own =====================
    A file with a painted picture shows it whole (16:9) in a wider left column; the rings stand under the picture, never on it;
    the building's own two sentences stand right under the picture, large enough to read. No saved state. */
-const V183={col:600};
+const V183={col:600,narrow:[520,440]};
 const CAP183={
 	apt:"A walk-up flat in a brick block where the neighbours know each other's shopping bags. Nobody counts who climbs the stairs, and behind one door there is a bed, a bag and a way out the back.",
 	row:"A narrow brick house on a working street, with flower boxes on the sills and a saint by the door. The neighbours talk on the steps, and the rooms upstairs keep whoever must not be found.",
@@ -43147,6 +43147,9 @@ const V186={seed:"GG-EVERY-GAME"};let NEW186=null;
 {const _n=newState;newState=function(){const o=_n.apply(this,arguments);NEW186=o;return o;};}
 function v186Fix(){if(!G.v186||typeof G.v186!=="object")G.v186={fix:G===NEW186?1:0};return G.v186;}
 function sd186(){try{if(G&&v186Fix().fix)return V186.seed;}catch(e){}return (G&&G.seed)||"";}
+/* a building's file too tall for the view (its later rows — orders, the blueprint — stand under a wide picture): the picture column steps narrower until the file fits */
+function slim186(){const P=$("#modal .pop.bf39b.w183");if(!P)return;for(const w of V183.narrow){const a=P.getBoundingClientRect();if(a.bottom<=innerHeight&&a.top>=0)break;P.style.setProperty("--c183",w+"px");try{fit114(P);}catch(e){}}}
+{const _b=bf39b;bf39b=function(id){const r=_b.apply(this,arguments);try{slim186();}catch(e){console.warn("v186 file",e);}return r;};}
 /* ===================== end v186 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
@@ -47672,6 +47675,9 @@ body.fs81b #mo182{visibility:hidden!important}
 .tl181 small.rl185{font-family:inherit;color:#d9c7a0}
 .pp185 image{pointer-events:none}
 /* end v185 css */
+/* v186: seven menu cards — the whispers line folds inside its card */
+#v-menu .wm108{flex-wrap:wrap;white-space:normal}
+/* end v186 css */
 
 
 
