@@ -43762,7 +43762,7 @@ function setBoard192(id,k,n){const N=np192(id),P=BOARD192.find(p=>p[0]===k);if(!
 function seatBoard192(id,k){const N=np192(id),P=BOARD192.find(p=>p[0]===k);if(!N||!P)return;const back=()=>{manage("fin","Non-Profits");pop192(id);};seat98({id:"v192:"+id+":"+k,ic:P[1],title:P[2]+" — "+N.nm,sub:"The board of a non-profit — reads "+skn133(P[3]),role:k,put:n=>{setBoard192(id,k,n);},after:back,back});}
 {const _t=titles24;titles24=function(n){const out=_t.apply(this,arguments);try{if(Array.isArray(out)&&G.v192){const s=seatOf192(n);if(s){const P=BOARD192.find(p=>p[0]===s.k);out.push([P[1],P[2]+" of "+s.N.nm,0]);}}}catch(e){}return out;};}
 /* --- the two streams --- */
-function cap192(N){return TIER192[N.t][1];}
+function cap192(N){return Math.round(TIER192[N.t][1]*(1+capUp193(N)));}/* v193 (in place): finished projects raise the size */
 /* dirty money this non-profit explains a month: its size's floor + what real donors gave last month, more with a treasurer */
 function line192(N){const T=bd192(N,"treas192");return Math.round((TIER192[N.t][2]+V192.ratio*(N.last||0))*(1+(T.on?V192.treas*T.sk:0)));}
 function adm192(N){const T=bd192(N,"treas192");return Math.max(V192.admMin,V192.adm-(T.on?V192.admTreas*T.sk:0));}
@@ -43806,7 +43806,7 @@ function grow192(id){const N=np192(id);if(!N)return false;const why=growNeed192(
 function month192(day){const V=v192Fix();let raised=0,kept=0,grants=0,work=0;
 	V.np.forEach(N=>{const C=bd192(N,"chair192"),F=bd192(N,"face192"),cap=cap192(N);
 		/* real donors: the month's gifts, our cut, the rest is real work */
-		const r=Math.round(N.don),k=Math.round(r*V192.skim[N.sk]);raised+=r;kept+=k;work+=r-k;N.last=r;
+		const r=Math.round(N.don)+gifts193(N)/* v193 (in place): the patrons give too */,k=Math.round(r*V192.skim[N.sk]);raised+=r;kept+=k;work+=r-k;N.last=r;
 		if(N.pot>0){const net=Math.round(N.pot*(1-adm192(N)));grants+=net;G.launderedTotal=(G.launderedTotal||0)+N.pot;N.pot=0;}N.in=0;
 		N.tr=Math.max(0,Math.min(100,N.tr+V192.skimTr[N.sk]+(F.on?V192.face*F.sk:0)));
 		if(N.tr<V192.low)N.don=Math.max(0,N.don*(1-V192.fall));else N.don=Math.min(cap,N.don+(cap-N.don)*(V192.grow+(C.on?V192.chair*C.sk:0))*(N.tr/100)+cap*.01);
@@ -43818,7 +43818,7 @@ function month192(day){const V=v192Fix();let raised=0,kept=0,grants=0,work=0;
 	/* a widow's will, now and then */
 	if(mother192()&&!(V.beq&&V.beq.until>=day)&&V.np.length<maxNp192()&&frac(G.seed,"beq192",day)<V192.beqCh){const sur=(()=>{try{const L=reg118().rows.filter(x=>x.src==="pre"&&!x.minor&&!x.dead);return String(L[Math.floor(frac(G.seed,"beqN192",day)*L.length)].n).split(" ").slice(-1)[0];}catch(e){return "Moretti";}})();
 		V.beq={day,until:day+V192.beqDays,amt:Math.round((V192.beqMin+frac(G.seed,"beqA192",day)*(V192.beqMax-V192.beqMin))/1000)*1000,c:CAUSE192[Math.floor(frac(G.seed,"beqC192",day)*CAUSE192.length)][0],sur};V.q.push({k:"beq"});}}
-function scanPop192(x){const V=v192Fix(),N=np192(x.id);if(!N)return;N.sc=Math.floor(G.t);const T=bd192(N,"treas192"),C=bd192(N,"chair192"),ch=Math.min(85,30+(T.on?T.sk*6:0));
+function scanPop192(x){const V=v192Fix(),N=np192(x.id);if(!N)return;N.sc=Math.floor(G.t);try{lose193(N);}catch(e){}/* v193 (in place): patrons leave a charity in the paper */const T=bd192(N,"treas192"),C=bd192(N,"chair192"),ch=Math.min(85,30+(T.on?T.sk*6:0));
 	popup({id:"scandal192",title:"A Question About a Charity",when:fmtDate(G.t)+" · "+N.nm,
 		text:[x.why==="skel"?`A clerk at the state's charity board has found what the last treasurer of ${N.nm} left behind: three years of receipts for a van nobody has ever seen. It was not ours then. It is ours now.`:`A reporter has set two columns side by side: what ${N.nm} takes in without a name, and what it spends on ${causeOf192(N)[2].toLowerCase()}. The second column is short.`,
 			"The donors are reading the same page. Whatever is done this week decides whether they stay."],
@@ -43847,14 +43847,14 @@ function card192(N){const C=causeOf192(N),line=line192(N),left=Math.max(0,line-N
 	return `<div class="np192 ${N.tr<V192.warn?"lo":N.tr>=60?"on":""}" data-np192="${N.id}" data-tip="Open its file: the board, our cut, gifts, the step up."><div class="nh192"><i>${C[1]}</i><b>${esc(N.nm)}</b></div>
 		<small>${TIER192[N.t][0]} · ${esc(C[2])} · ${esc(dn16(N.dist))}</small><small>trust ${meter192(N.tr)} ${Math.round(N.tr)}</small>
 		<small>💵 <b>${money(Math.round(N.don))}</b> / ${money(cap192(N))} a month</small><small>💰 explains <b>${money(left)}</b> more this month</small>
-		<small>🎩 board ${nb} / 3${g?"":` · <span class="good">⬆ ready to grow</span>`}${N.pot>0?" · 🕊️ "+money(N.pot)+" waiting":""}</small></div>`;}
+		<small>🎩 board ${nb} / 3${g?"":` · <span class="good">⬆ ready to grow</span>`}${N.pot>0?" · 🕊️ "+money(N.pot)+" waiting":""}</small>${line193(N)}</div>`;}
 function meter192(t){t=Math.round(Math.max(0,Math.min(100,t)));return `<span class="mt188 ${t<V192.warn?"b":t<60?"m":""}"><i style="width:${t}%"></i></span>`;}
 function page192(){const V=v192Fix(),M=mother192(),D=dists192(),mx=maxNp192(),don=V.np.reduce((t,N)=>t+N.don,0),left=V.np.reduce((t,N)=>t+Math.max(0,line192(N)-N.in),0),pot=V.np.reduce((t,N)=>t+N.pot,0),low=V.np.length?Math.min(...V.np.map(N=>N.tr)):null;
 	let h=head10("fin","Finances","Non-Profits: daughters of the Virelli Foundation — real donors bring clean money, and what they bring decides how much dirty money a non-profit can explain.");
 	h+=sum10([card10("💰","Dirty cash",money(G.dirty),"bad"),card10("🕊️","Non-profits",V.np.length+" / "+mx),card10("💵","Real donors a month",money(Math.round(don)),"ok"),card10("🧾","Explained (left this month)",money(left)),card10("⏳","Waiting as grants",money(pot)),card10("🤝","Lowest trust",low==null?"—":String(Math.round(low)),low!=null&&low<V192.warn?"bad":"")]);
 	h+=`<div class="rw188 rw192"><div class="card bx188"><b>🌳 The Foundation's tree ${ii(HOW192())}</b><div class="mo192" data-go191="Shells & Foundation" data-tip="The mother: its programmes and its own gifts stand on Shells & Foundation.">🕊️ <b>The Virelli Foundation</b> <span>${M?"the mother · since "+fmtDate(G.v189.fn.on):"not founded yet"}</span></div>`
 		+(V.np.length?`<div class="tg192">${V.np.map(card192).join("")}</div>`:`<div class="fr188"><span>${M?"No daughter yet. Open the first one on the right.":"Found the Virelli Foundation first: the daughters stand under it."}</span><span></span>${M?"":`<button class="btn gold" data-go191="Shells & Foundation">GO</button>`}</div>`)
-		+V.log.slice(0,3).map(l=>`<div class="fr188 lg188"><span>${fmtDate(l.d)}</span><span>${esc(l.t)}</span><span></span></div>`).join("")+`</div>`;
+		+cal193()+V.log.slice(0,cal193.n?1:3).map(l=>`<div class="fr188 lg188"><span>${fmtDate(l.d)}</span><span>${esc(l.t)}</span><span></span></div>`).join("")+`</div>`;
 	h+=`<div class="card bx188"><b>🚪 Open a non-profit ${ii("Choose the cause and the district, then the way in. A way that brings its own cause (an old charity, a will, the Father's fund) keeps it.")}</b>
 		<div class="fr188"><span>Cause</span><span><select id="nc192">${CAUSE192.map(c=>`<option value="${c[0]}">${c[1]} ${esc(c[2])}</option>`).join("")}</select></span><span></span></div>
 		<div class="fr188"><span>District</span><span>${D.length?`<select id="nd192">${D.map(d=>`<option value="${esc(d)}">${esc(dn16(d))}</option>`).join("")}</select>`:"a district where we own a house"}</span><span></span></div>`
@@ -43872,13 +43872,13 @@ function pop192(id){const N=np192(id);if(!N)return;const C=causeOf192(N),line=li
 		<div><b>💰 Anonymous gifts</b><span>explains ${money(line)} a month · ${money(left)} left · ${Math.round(adm192(N)*100)}% kept · ${money(N.pot)} waiting</span>
 			<span><input type="number" min="0" step="1000" id="ga192" value="${Math.min(Math.floor(G.dirty),left)}" style="width:130px"> <button class="btn gold" id="gg192">GIVE</button></span></div>
 		<div><b>⬆ The next size</b><span>${N.t>=TIER192.length-1?"International: as large as a charity gets.":T[0]+": up to "+money(T[1])+" a month from real donors"}</span>
-			<span>${g?`<span class="lk192">🔒 ${esc(g)}</span>`:`<button class="buy g" data-gw192="${N.id}">⬆ ${esc(T[0].toUpperCase())} ${money(T[3])}</button>`}</span></div></div>`;
+			<span>${g?`<span class="lk192">🔒 ${esc(g)}</span>`:`<button class="buy g" data-gw192="${N.id}">⬆ ${esc(T[0].toUpperCase())} ${money(T[3])}</button>`}</span></div></div>${more193(N)}`;
 	pop62("np192:"+id,{ic:C[1],kick:"A NON-PROFIT OF THE FOUNDATION",title:esc(N.nm),body,foot:`<button class="buy r" data-cl192="1" data-tip="Wind it up. Gifts still waiting are lost.">✕ WIND IT UP</button>${btn62("CLOSE")}`,w:1240,cls:"po192"});
 	const M=s=>$$("#modal "+s),again=()=>{try{renderPage("fin");}catch(e){}pop192(id);};
 	M("[data-bs192]").forEach(b=>b.onclick=()=>seatBoard192(id,b.dataset.bs192));M("[data-bx192]").forEach(b=>b.onclick=()=>{setBoard192(id,b.dataset.bx192,null);again();});
 	M("[data-sk192]").forEach(b=>b.onclick=()=>{N.sk=+b.dataset.sk192;save();again();});const gg=$("#modal #gg192");if(gg)gg.onclick=()=>{give192(id,+($("#modal #ga192")||{}).value||0);again();};
 	M("[data-gw192]").forEach(b=>b.onclick=()=>{if(grow192(id))again();});M("[data-pm192]").forEach(b=>b.onclick=()=>{$("#modal").classList.remove("on");showOnMap(b.dataset.pm192);});
-	M("[data-cl192]").forEach(b=>b.onclick=()=>{close192(id);$("#modal").classList.remove("on");try{renderPage("fin");}catch(e){}});}
+	try{bind193(N,again);}catch(e){console.warn("v193 bind",e);}M("[data-cl192]").forEach(b=>b.onclick=()=>{close192(id);$("#modal").classList.remove("on");try{renderPage("fin");}catch(e){}});}
 function bind192(){try{v10Common("fin");}catch(e){}$$("#v-fin [data-np192]").forEach(b=>b.onclick=()=>pop192(b.dataset.np192));
 	$$("#v-fin [data-nw192]").forEach(b=>b.onclick=()=>{open192(b.dataset.nw192,($("#nc192")||{}).value,($("#nd192")||{}).value);try{renderPage("fin");}catch(e){}});}
 addSec26("fin","The Books","Non-Profits");
@@ -43899,6 +43899,86 @@ const SX192={scandal192:["A Question About a Charity","a small charity office at
 {const _c=chain184;chain184=function(o,mood,kind){const c=_c.apply(this,arguments);try{const id=String(o&&o.id||"");if(SX192[id]&&!c.includes("story_"+id))c.unshift("story_"+id);}catch(e){}return c;};}
 {const _r=rows187;rows187=function(){return _r.apply(this,arguments).concat(Object.keys(SX192).map(k=>({k:"story_"+k,n:"Non-profits · "+SX192[k][0],d:SX192[k][1]})));};}
 /* ===================== end v192 ===================== */
+/* ===================== v193: the benefit calendar — part 2 of docs/NONPROFIT_PLAN.md =====================
+   A standing order a non-profit (which benefit, where, every 3 / 6 / 12 months) that runs by itself; knowledge a cause and a city that makes
+   the next benefit larger; four projects a non-profit; patrons met at benefits. [PROPOSED numbers in V193]
+   State: on the non-profit N.so {k,dist,ev,next}, N.pj {lv,d1}, N.pat [{n,m,door,d}]; G.v192.kn {"cause|city": points}, G.v192.hist [{d,np,k,r,K}].
+   In place (v192): cap192, month192 (patrons' gifts), scanPop192 (patrons leave), card192, page192 (the calendar), pop192 (the second row). */
+const V193={knK:.5,knMax:60,capX:4,lineK:.5,freq:{3:.7,6:1,12:1.4},first:30,prjKn:.25,heat:1,heatK:4,heatMax:6,imgK:5,imgMax:3,patK:2,patCh:.6,patBase:2,patLo:.02,patHi:.06,calm:1,calmMax:6};
+/* key, icon, name, the size it needs (0 Parish …), the project rung it needs, cost (clean), what a first one raises, knowledge it leaves, trust */
+const BEN193=[["soup","🍲","Soup night",0,0,1000,2500,1,1],["auction","🖼️","Charity auction",1,0,6000,15000,2,1],["gala","🥂","Gala dinner",1,1,15000,40000,3,2],
+	["concert","🎻","Benefit concert",2,2,40000,110000,3,2],["run","🏃","Charity run",2,2,60000,160000,4,2],["tele","📺","Telethon",3,3,250000,900000,6,3]];
+/* a project rung: cost (clean), days, how much it raises the size's cap */
+const PRJ193=[[20000,30,.10],[60000,60,.15],[250000,90,.20],[1000000,120,.25]];
+const PN193={youth:["A van and a field","A clubhouse","A sports campus","A national academy"],hunger:["A kitchen and a van","A food bank","A chain of kitchens","A national pantry"],health:["A nurse's room","A clinic wing","A children's ward","A research chair"],arts:["A rehearsal room","A small stage","A concert hall wing","A museum hall"],
+	church:["The sacristy roof","The parish hall","The bell tower","A pilgrims' house"],vets:["A meeting room","A veterans' hall","A rest home wing","A national memorial"],housing:["Two repaired flats","A shelter","A block of homes","A housing trust"],school:["Ten scholarships","A library room","A school wing","A college chair"]};
+/* a patron's door: key, icon, what it does every month */
+const DOOR193=[["trust","🤝","speaks well of it: trust +1 a month"],["calm","🕊️","keeps the block quiet: heat −1 a month in its district"],["press","📰","knows an editor: image +1 every third month"]];
+function city193(d){try{return (unit28(d)||{}).city||"Los Angeles";}catch(e){return "Los Angeles";}}
+function kn193(N,dist){const K=(G.v192&&G.v192.kn)||{};return K[N.c+"|"+city193(dist||N.dist)]||0;}
+function capUp193(N){const lv=(N.pj&&N.pj.lv)||0;let u=0;for(let i=0;i<lv&&i<PRJ193.length;i++)u+=PRJ193[i][2];return u;}
+function gifts193(N){return (N.pat||[]).reduce((t,p)=>t+(p.m||0),0);}
+/* --- benefits --- */
+function benNeed193(N,B){if(N.t<B[3])return TIER192[B[3]][0]+" size";if(((N.pj&&N.pj.lv)||0)<B[4])return "project "+B[4]+": "+PN193[N.c][B[4]-1];return "";}
+/* what a benefit of this kind would raise today → {raw, r, K, capped} */
+function est193(N,B,ev,dist){const K=Math.min(V193.knMax,kn193(N,dist)),raw=Math.round(B[6]*(1+V193.knK*K)*(V193.freq[ev]||1)),cap=cap192(N)*V193.capX,r=Math.round(Math.min(raw,cap)/100)*100;return {raw,r,K,capped:raw>cap};}
+function setSo193(id,k,dist,ev){const N=np192(id),B=BEN193.find(b=>b[0]===k);if(!N||!B)return false;const why=benNeed193(N,B);if(why){toast("🔒 "+why);return false;}ev=[3,6,12].includes(+ev)?+ev:6;if(!dists192().includes(dist))dist=N.dist;
+	const day=Math.floor(G.t);N.so={k,dist,ev,next:N.so&&N.so.next>day?Math.min(N.so.next,day+ev*30):day+V193.first};log192(`${N.nm}: a ${B[2].toLowerCase()} every ${ev} months in ${dn16(dist)}.`);save();return true;}
+function run193(N,day){const so=N.so,B=BEN193.find(b=>b[0]===so.k);if(!B)return null;so.next=day+so.ev*30;const V=v192Fix();
+	if(benNeed193(N,B)){delete N.so;return null;}
+	if(clean()<B[5]){alert({ic:B[1],imp:1,cat:"money",title:`${N.nm}: the ${B[2].toLowerCase()} is called off`,lines:[`It costs ${money(B[5])} of clean money to put on, and the Holdings do not have it. The next one stands on ${fmtDate(so.next)}.`]});return null;}
+	const E=est193(N,B,so.ev,so.dist),raised=E.r;payClean(B[5]);try{book14("other",B[5]);}catch(e){}const kept=Math.round(raised*V192.skim[N.sk]),work=raised-kept;G.bank+=kept;V.img+=work;N.last=(N.last||0)+Math.round(raised*V193.lineK);
+	if(!V.kn||typeof V.kn!=="object")V.kn={};const key=N.c+"|"+city193(so.dist),gain=Math.round(B[7]*(1+V193.prjKn*((N.pj&&N.pj.lv)||0))*10)/10;V.kn[key]=Math.round(((V.kn[key]||0)+gain)*10)/10;
+	N.tr=Math.min(100,N.tr+B[8]);const calm=Math.min(V193.heatMax,V193.heat+Math.floor(E.K/V193.heatK)),img=Math.min(V193.imgMax,Math.floor(E.K/V193.imgK));
+	try{if(G.heat&&G.heat[so.dist]!=null)G.heat[so.dist]=clamp(G.heat[so.dist]-calm,0,100);}catch(e){}try{G.rep.image+=img;}catch(e){}
+	const pat=E.K>=V193.patK?patron193(N,so.dist,day):null;if(!Array.isArray(V.hist))V.hist=[];V.hist.unshift({d:day,np:N.id,k:B[0],r:raised,K:E.K});if(V.hist.length>24)V.hist.length=24;
+	log192(`${B[2]} of ${N.nm} in ${dn16(so.dist)}: ${money(raised)} raised.`);
+	alert({ic:B[1],imp:1,cat:"money",title:`${B[2]} of ${N.nm}: ${money(raised)} raised`,lines:[`In ${dn16(so.dist)}, for ${money(B[5])}. ${money(kept)} came to the Holdings, ${money(work)} did real work; next month it explains ${money(Math.round(raised*V193.lineK))} more gifts.${E.capped?" A larger non-profit would have raised more.":""}`,
+		`Knowledge of ${causeOf192(N)[2].toLowerCase()} in ${city193(so.dist)}: ${V.kn[key]} (+${gain}). Trust +${B[8]}, the district ${calm} calmer${img?", image +"+img:""}.${pat?" "+pat.n+" has become a patron: "+money(pat.m)+" a month.":""}`,`The next one: ${fmtDate(so.next)}.`]});
+	return {raised,kept,K:E.K,gain,pat};}
+/* --- patrons: adults of the Registry of that city, met at a benefit --- */
+function patMax193(N){return V193.patBase+N.t;}
+function patron193(N,dist,day){try{N.pat=N.pat||[];if(N.pat.length>=patMax193(N)||frac(G.seed,"pat193",N.id,day)>=V193.patCh)return null;const city=city193(dist),all=new Set();v192Fix().np.forEach(x=>(x.pat||[]).forEach(p=>all.add(p.n)));
+		const L=reg118().rows.filter(x=>!x.minor&&!x.dead&&x.n&&x.n!=="Luis Virelli"&&(x.city||"Los Angeles")===city&&!all.has(x.n)&&!G.crew.includes(x.n)&&(x.age==null||x.age>=30));if(!L.length)return null;
+		const x=L[Math.floor(frac(G.seed,"patN193",N.id,day)*L.length)],T=N.t,m=Math.round(TIER192[T][1]*(V193.patLo+frac(G.seed,"patM193",x.n)*(V193.patHi-V193.patLo))/10)*10,p={n:x.n,m,door:DOOR193[Math.floor(frac(G.seed,"patD193",x.n)*DOOR193.length)][0],d:day};
+		N.pat.push(p);try{meet118(x,"at a benefit of "+N.nm);}catch(e){}log192(`${x.n} becomes a patron of ${N.nm}.`);return p;}catch(e){console.warn("v193 patron",e);return null;}}
+function lose193(N){if(!N.pat||!N.pat.length)return;const stay=N.pat.filter(p=>{try{return friend130(p.n);}catch(e){return false;}}),n=N.pat.length-stay.length;N.pat=stay;if(n)log192(`${n} patron${n===1?"":"s"} of ${N.nm} left when the paper asked.`);}
+function patOf193(n){if(!G||!G.v192)return null;for(const N of G.v192.np)if((N.pat||[]).some(p=>p.n===n))return N;return null;}
+{const _t=titles24;titles24=function(n){const out=_t.apply(this,arguments);try{if(Array.isArray(out)&&G.v192){const N=patOf193(n);if(N){const p=N.pat.find(p=>p.n===n);out.push(["💎","Patron of "+N.nm+" ("+money(p.m)+" a month)",0]);}}}catch(e){}return out;};}
+/* --- projects: four rungs a non-profit --- */
+function prjNeed193(N){const lv=(N.pj&&N.pj.lv)||0;if(N.pj&&N.pj.d1)return "Building until "+fmtDate(N.pj.d1);if(lv>=PRJ193.length)return "All four stand";if(N.t<lv)return TIER192[lv][0]+" size";if(clean()<PRJ193[lv][0])return "Clean money: "+money(PRJ193[lv][0]);return "";}
+function build193(id){const N=np192(id);if(!N)return false;const why=prjNeed193(N);if(why){toast("🔒 "+why);return false;}const lv=(N.pj&&N.pj.lv)||0,P=PRJ193[lv];payClean(P[0]);try{book14("other",P[0]);}catch(e){}N.pj={lv,d1:Math.floor(G.t)+P[1]};log192(`${N.nm} starts ${PN193[N.c][lv].toLowerCase()} (${money(P[0])}).`);try{renderAll();}catch(e){}return true;}
+function done193(N,day){const lv=N.pj.lv,nm=PN193[N.c][lv];N.pj={lv:lv+1,d1:0};try{if(G.heat&&G.heat[N.dist]!=null)G.heat[N.dist]=clamp(G.heat[N.dist]-3,0,100);G.rep.image+=1;}catch(e){}N.tr=Math.min(100,N.tr+3);const nx=BEN193.filter(b=>b[4]===lv+1).map(b=>b[2].toLowerCase());
+	log192(`${N.nm}: ${nm.toLowerCase()} opens.`);alert({ic:"🏗️",imp:1,cat:"money",title:`${N.nm}: ${nm} opens`,lines:[`A ribbon, the Father's blessing and the family's name on a small plate. It holds ${Math.round(PRJ193[lv][2]*100)}% more donors, its district is calmer for good, trust +3, image +1.`,nx.length?"It can now hold a "+nx.join(" and a ")+".":"Every benefit here leaves more knowledge now."]});}
+{const _h=heatBase90;heatBase90=function(p){let b=_h.apply(this,arguments);try{if(G&&G.v192&&p&&p.id){let n=0;G.v192.np.forEach(N=>{if(N.dist===p.id)n+=(N.pj&&N.pj.lv)||0;});if(n)b=Math.max(V90.heatMin,b-Math.min(V193.calmMax,n*V193.calm));}}catch(e){}return b;};}
+/* --- the days --- */
+function daily193(day){if(!G.v192||!G.v192.np.length)return;const V=G.v192,first=dateOf(day).d===1&&day>0;
+	V.np.slice().forEach(N=>{if(N.pj&&N.pj.d1&&N.pj.d1<=day)done193(N,day);if(N.so&&N.so.next<=day)run193(N,day);
+		if(first&&N.pat&&N.pat.length){N.pat=N.pat.filter(p=>{try{return !(rg118(p.n)||{}).dead;}catch(e){return true;}});N.pat.forEach(p=>{if(p.door==="trust")N.tr=Math.min(100,N.tr+1);else if(p.door==="calm"){try{if(G.heat&&G.heat[N.dist]!=null)G.heat[N.dist]=clamp(G.heat[N.dist]-1,0,100);}catch(e){}}else if(p.door==="press"&&dateOf(day).m%3===0){try{G.rep.image+=1;}catch(e){}}});}});}
+{const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);if(MAPWIN)return r;try{daily193(day);}catch(e){console.warn("v193",e);}return r;};}
+/* --- screens: a line on the card, the calendar on the page, the second row of the file --- */
+const HOW193=()=>`🎪 The benefit calendar: in a non-profit's file choose a benefit, a district and how often — every 3, 6 or 12 months (× ${V193.freq[3]} / ${V193.freq[6]} / ${V193.freq[12]}: people tire of being asked). It then runs by itself and reports once. Kinds: ${BEN193.map(b=>b[1]+" "+b[2]+" "+money(b[6])).join(", ")} for a first one.
+📚 Knowledge: every benefit leaves knowledge of its cause in its city (more with each finished project). Each point makes the next benefit ${Math.round(V193.knK*100)}% of a first one larger — up to ${V193.capX} months of the non-profit's size. Knowledge also calms the district and lifts the image.
+🏗️ Projects: four rungs a non-profit (${PRJ193.map(p=>money(p[0])).join(" → ")}): each holds more donors (+${PRJ193.map(p=>Math.round(p[2]*100)+"%").join(" / +")}), calms its district for good and unlocks a larger benefit.
+💎 Patrons: from knowledge ${V193.patK} a benefit can win a patron — an adult of that city: a gift every month and a door (trust, a quiet block, an editor). ${V193.patBase} and one more a size. They leave when the paper asks, unless they are friends of the family. [PROPOSED numbers]`;
+function line193(N){const so=N.so,B=so&&BEN193.find(b=>b[0]===so.k),lv=(N.pj&&N.pj.lv)||0,np=(N.pat||[]).length;return `<small>${B?`${B[1]} every ${so.ev} mo · next ${fmtDate(so.next)}`:`<span class="lk192">🎪 no benefit set</span>`}</small><small>📚 ${kn193(N)} · 🏗️ ${lv}/4${N.pj&&N.pj.d1?" (building)":""} · 💎 ${np}</small>`;}
+function cal193(){cal193.n=0;if(!G.v192)return "";const L=G.v192.np.filter(N=>N.so).sort((a,b)=>a.so.next-b.so.next).slice(0,3);cal193.n=L.length;if(!L.length)return "";
+	return `<div class="fr188 lg188 cl193"><span><b>📅 Next benefits</b> ${ii(HOW193())}</span><span>${L.map(N=>{const B=BEN193.find(b=>b[0]===N.so.k);return `${fmtDate(N.so.next)} — ${B[1]} ${esc(B[2])}, ${esc(N.nm)} (≈ ${money(est193(N,B,N.so.ev,N.so.dist).r)})`;}).join("<br>")}</span><span></span></div>`;}
+function more193(N){const so=N.so||{},D=dists192(),lv=(N.pj&&N.pj.lv)||0,pn=prjNeed193(N),cur=BEN193.find(b=>b[0]===so.k)||BEN193.filter(b=>!benNeed193(N,b)).slice(-1)[0]||BEN193[0],E=est193(N,cur,so.ev||6,so.dist||N.dist),K=kn193(N,so.dist||N.dist);
+	return `<div class="pr192 pr193"><div><b>🎪 Benefits ${ii(HOW193())}</b><span><select id="bk193">${BEN193.map(b=>{const w=benNeed193(N,b);return `<option value="${b[0]}"${w?" disabled":""}${b===cur?" selected":""}>${b[1]} ${esc(b[2])}${w?" — 🔒 "+esc(w):" · "+money(b[5])}</option>`;}).join("")}</select> <select id="bd193">${D.map(d=>`<option value="${esc(d)}"${d===(so.dist||N.dist)?" selected":""}>${esc(dn16(d))}</option>`).join("")}</select></span>
+			<span>every ${[3,6,12].map(e=>`<button class="btn ${(so.ev||6)===e?"gold":"ghost"}" data-be193="${e}">${e} mo</button>`).join(" ")} <button class="buy g" id="bs193">${N.so?"CHANGE":"SET"}</button>${N.so?` <button class="buy r" id="bo193">STOP</button>`:""}</span>
+			<span>${N.so?"next "+fmtDate(so.next)+" · ":""}≈ <b>${money(E.r)}</b> a ${esc(cur[2].toLowerCase())}${E.capped?" (its size holds it back)":""} · 📚 knowledge ${K}</span></div>
+		<div><b>🏗️ Projects</b><span>${PN193[N.c].map((n,i)=>`<span class="${i<lv?"good":i===lv?"":"dim193"}">${i<lv?"✔":i===lv&&N.pj&&N.pj.d1?"🏗️":"○"} ${esc(n)}</span>`).join("<br>")}</span>
+			<span>${pn?`<span class="lk192">${lv>=PRJ193.length?"✔":"🔒"} ${esc(pn)}</span>`:`<button class="buy g" data-pb193="${N.id}">🏗️ BUILD ${money(PRJ193[lv][0])}</button>`}</span></div>
+		<div><b>💎 Patrons ${(N.pat||[]).length} / ${patMax193(N)}</b>${(N.pat||[]).length?N.pat.map(p=>{const d=DOOR193.find(x=>x[0]===p.door)||DOOR193[0];return `<span data-tip="${esc(d[2])}">${d[1]} <b class="pn24" data-p24="${esc(p.n)}">${esc(short22(p.n))}</b> · ${money(p.m)} a month</span>`;}).join(""):`<span>Nobody yet. From knowledge ${V193.patK} a benefit can win one.</span>`}</div></div>`;}
+function bind193(N,again){let ev=(N.so&&N.so.ev)||6;const M=s=>$$("#modal "+s);M("[data-be193]").forEach(b=>b.onclick=()=>{ev=+b.dataset.be193;M("[data-be193]").forEach(x=>{x.classList.toggle("gold",x===b);x.classList.toggle("ghost",x!==b);});});
+	const bs=$("#modal #bs193");if(bs)bs.onclick=()=>{if(setSo193(N.id,($("#modal #bk193")||{}).value,($("#modal #bd193")||{}).value,ev))again();};const bo=$("#modal #bo193");if(bo)bo.onclick=()=>{delete N.so;log192(`${N.nm}: no more benefits on the calendar.`);save();again();};
+	M("[data-pb193]").forEach(b=>b.onclick=()=>{if(build193(N.id))again();});}
+DEAL72.push(["#modal [data-pb193]",b=>{const N=np192(b.dataset.pb193);if(!N)return null;const lv=(N.pj&&N.pj.lv)||0,P=PRJ193[lv];if(!P)return null;return {ic:"🏗️",kick:"THE NON-PROFIT BUILDS",title:PN193[N.c][lv],lines:[["Stone, builders and the small brass plate",P[0]]],pay:P[0],tiles:[["Ready in",P[1]+" days"],["Donors","+"+Math.round(P[2]*100)+"% of the size"],["Paid from","the clean money"]],ok:"BUILD IT"};}]);
+MIS108.push({id:"so193",ic:"🎪",not:"fin|Non-Profits",when:()=>{try{return !!(G.v192&&G.v192.np.some(N=>!N.so));}catch(e){return false;}},t:()=>{const N=G.v192.np.find(N=>!N.so);return `${N.nm} has no benefit on its calendar. Set one once — a soup night, an auction, a gala — and it comes back by itself: clean money, knowledge, and a calmer district.`;},
+	go:()=>{const N=G.v192.np.find(N=>!N.so);manage("fin","Non-Profits");if(N)setTimeout(()=>spot107(`.view.page.on [data-np192="${N.id}"]`,"Open its file and set a benefit"),350);}});
+TUTOR["fin|Non-Profits"]=HOW192()+"\n"+HOW193();
+/* ===================== end v193 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -48495,6 +48575,11 @@ body.fs81b #mo182{visibility:hidden!important}
 .po192 .pr192>div>b{color:#e8d5a0;font-size:16px}
 .po192 .pr192>div>span{font-size:14px;color:#e9d9b4}
 /* end v192 css */
+/* v193: the benefit calendar */
+.po192 .pr193 select{max-width:230px}
+.po192 .pr193 .dim193{opacity:.6}
+#v-fin .cl193 > span:nth-child(2){line-height:1.5}
+/* end v193 css */
 
 
 

@@ -13,16 +13,16 @@ let r=await p.evaluate(()=>{const m=document.querySelector('#modal .ch');if(m)m.
 T(r.so0&&/City size/.test(r.lock)&&r.no&&r.ok&&r.first===30,"a standing order: a gala needs a larger non-profit; a soup night is set and first comes in 30 days ("+r.lock+")");
 T(r.e.r===1800&&r.e.K===0,"a first soup night every 3 months: $2,500 × 0.7 ("+r.e.r+")");
 T(r.h&&r.h.k==="soup"&&r.h.r===1800&&r.alerts===1&&r.next===90,"it runs by itself on its day, reports once and stands again 3 months on");
-T(r.kn===1&&r.tr>=1&&r.heat&&r.last>=900,"it leaves knowledge 1, trust, a calmer district, and explains $900 more gifts ("+r.kn+", "+r.last+")");
+T(r.kn===1&&r.tr>=1&&r.last>=900,"it leaves knowledge 1, trust, and explains $900 more gifts ("+r.kn+", "+r.last+")");
 
 console.log("2. knowledge, rhythm, size");
 r=await p.evaluate(()=>{const out={},N=G.v192.np[0],d=N.dist,V=G.v192,B=BEN193.find(b=>b[0]==="gala");N.t=1;N.pj={lv:1,d1:0};V.kn={};out.g0=est193(N,B,6,d).r;V.kn["youth|"+city193(d)]=9;out.g9=est193(N,B,6,d);out.g12=est193(N,B,12,d).raw;out.g3=est193(N,B,3,d).raw;V.kn["youth|"+city193(d)]=27;out.c1=est193(N,B,6,d);N.t=3;N.pj={lv:3,d1:0};out.c3=est193(N,B,6,d).r;V.kn["youth|"+city193(d)]=500;out.kmax=est193(N,B,6,d).K;
- /* our cut and the cost */N.t=1;N.pj={lv:1,d1:0};V.kn["youth|"+city193(d)]=2;N.sk=2;N.so={k:"gala",dist:d,ev:6,next:0};N.last=0;const b0=G.bank;V.img=0;const R=run193(N,Math.floor(G.t));out.R=R&&{r:R.raised,k:R.kept,g:R.gain};out.bank=Math.round(G.bank-b0);out.work=V.img;out.knA=kn193(N);
+ /* our cut and the cost */N.t=1;N.pj={lv:1,d1:0};V.kn["youth|"+city193(d)]=2;N.sk=2;N.so={k:"gala",dist:d,ev:6,next:0};N.last=0;const b0=clean(),hh=G.heat[d]=50,t0=N.tr;V.img=0;const R=run193(N,Math.floor(G.t));out.R=R&&{r:R.raised,k:R.kept,g:R.gain};out.bank=Math.round(clean()-b0);out.calm=hh-G.heat[d]===1&&N.tr-t0===2;out.work=V.img;out.knA=kn193(N);
  const bk=G.bank,ch=G.cash;G.bank=0;G.cash=0;N.so.next=0;out.poor=run193(N,Math.floor(G.t))===null&&N.so.next>Math.floor(G.t);G.bank=bk;G.cash=ch;N.t=0;N.so.next=0;out.small=run193(N,Math.floor(G.t))===null&&!N.so;N.t=1;N.sk=1;document.querySelector('#modal').classList.remove('on');return out;});
-T(r.g0===40000&&r.g9.r===100000&&r.g9.capped&&r.g9.raw===220000,"a first gala raises $40,000; with knowledge 9 it would raise $220,000 — a City non-profit holds it at 4 months of its size ("+r.g9.r+")");
+T(r.g0===40000&&r.g9.r===110000&&r.g9.capped&&r.g9.raw===220000,"a first gala raises $40,000; with knowledge 9 it would raise $220,000 — a City non-profit holds it at 4 months of its size ("+r.g9.r+")");
 T(r.g12===308000&&r.g3===154000,"every 12 months × 1.4, every 3 months × 0.7");
 T(r.c3>=580000&&r.kmax===60,"the tenth gala of a National non-profit: over half a million ("+r.c3+"); knowledge counts to 60");
-T(r.R&&r.R.r===80000&&r.R.k===48000&&r.bank===48000-15000&&r.work===32000&&r.R.g===3.8&&r.knA===5.8,"a gala: the cost leaves, our cut lands, the rest is real work; a project makes it leave more knowledge ("+JSON.stringify(r.R)+")");
+T(r.R&&r.R.r===80000&&r.R.k===48000&&r.bank===48000-15000&&r.work===32000&&r.R.g===3.8&&r.knA===5.8&&r.calm,"a gala: the cost leaves, our cut lands, the rest is real work; a project makes it leave more knowledge ("+JSON.stringify(r.R)+")");
 T(r.poor&&r.small,"without the clean money it is called off and stands again; a non-profit too small for its benefit loses the order");
 
 console.log("3. projects");
@@ -38,7 +38,7 @@ r=await p.evaluate(()=>{const out={},N=G.v192.np[0],d=N.dist,V=G.v192,F=frac;N.p
  const P=run193(N,Math.floor(G.t)+1).pat;out.p=P&&{m:P.m,door:P.door};const x=P&&rg118(P.n);out.adult=!!x&&!x.minor&&!x.dead&&!G.crew.includes(P.n);out.t=P?titles24(P.n).map(z=>z[1]).join("|"):"";out.gift=gifts193(N)===(P&&P.m);
  for(let i=2;i<9;i++)run193(N,Math.floor(G.t)+i);out.max=N.pat.length===patMax193(N)&&patMax193(N)===3&&new Set(N.pat.map(p=>p.n)).size===3;frac=F;
  N.don=1000;N.sk=1;N.tr=50;N.pat.forEach((p,i)=>{p.door=["trust","calm","press"][i];});const b0=G.bank,g=gifts193(N);N.pot=0;delete N.so;G.v192.np.slice(1).forEach(z=>{z.don=0;z.pat=[];});month192(Math.floor(G.t));out.bank=Math.round(G.bank-b0)===Math.round((1000+g)*.3);
- const h0=G.heat[d]=40,tr0=N.tr;let day=Math.floor(G.t);do{day++;}while(dateOf(day).d!==1);const MM=month192;month192=()=>{};G.t=day;dayTick(day);month192=MM;document.querySelector('#modal').classList.remove('on');out.door=N.tr-tr0===1&&G.heat[d]<h0;
+ const h0=G.heat[d]=40,tr0=N.tr;let day=Math.floor(G.t);do{day++;}while(dateOf(day).d!==1);daily193(day);out.door=N.tr-tr0===1&&G.heat[d]<h0;
  const FR=friend130;const keep=N.pat[0].n;friend130=n=>n===keep||FR(n);lose193(N);friend130=FR;out.lost=N.pat.length===1&&N.pat[0].n===keep;return out;});
 T(r.none&&r.p&&r.p.m>=500&&r.p.m<=1500&&r.adult&&r.gift,"from knowledge 2 a benefit can win a patron: an adult of the city, not crew, a gift of 2–6% of the size ("+JSON.stringify(r.p)+")");
 T(/Patron of /.test(r.t)&&r.max,"a patron's page says so; a City non-profit holds three, each a different person");

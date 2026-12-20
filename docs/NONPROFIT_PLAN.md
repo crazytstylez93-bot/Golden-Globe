@@ -13,14 +13,14 @@ The Virelli Foundation (the mother): three programmes, anonymous gifts explained
 3. **Two streams.** Real donors give clean money (our cut comes to the Holdings, the rest does real work and lifts the image); what they gave last month decides how much dirty money the non-profit explains this month.
 9. **The board.** Chair, treasurer, public face — three seats a daughter through the one seat picker.
 
-## Part 2 — the calendar and knowledge (next: v193)
+## Part 2 — the calendar and knowledge (v193) — **built** (Session 112; how: `docs/SESSION_NOTES.md` › "v193")
 
 5. **The benefit calendar.** A standing order a non-profit: which benefit (soup night, auction, gala, concert, marathon, telethon), which district, every 3, 6 or 12 months. It runs by itself; one result card.
 6. **Knowledge makes benefits bigger.** Every benefit leaves knowledge, kept a cause and a city; it sets the cap of the next one (a first gala 40,000, the tenth millions).
 7. **Projects as a ladder.** Each non-profit its own projects (a clinic wing, scholarships, a shelter, a museum hall): a finished one raises the size's cap, calms its district and unlocks a bigger benefit.
 8. **The donor circle.** People of the Registry become patrons at benefits: a monthly gift, a door they open, lost in a scandal.
 
-## Part 3 — the world (v194)
+## Part 3 — the world (next: v194)
 
 4. **The lobbying desk.** Favours with officials on our payroll win city, state and federal grants: clean money every month for a year, with an end date and an auditor.
 10. **The watchdog and the press.** One trust meter a non-profit, a journalist, an audit, then a money file; real work raises it. (Part 1 holds the simple form: trust, the question in the paper.)

@@ -3261,3 +3261,20 @@ Every area of the map in view — continent, country, state / province, city (a 
 
 **Tests.** `v192.js` 37 checks at both heights (group `money`). Brought in line: `v187.js`, `v185.js` (327 rows), `v189.js` and `v190.js` (108 rows), `v67.js` (25 Finance sections). Run on this file: `v192` 37 ok at 1440 and 1294; the `money` group at both heights: all passed; `v187`, `v185`, `v189`, `v190`, `v191`, `v67`, `v65`, `v81`, `v78` at 1440 passed; `dup.js` 0 twice; `reach.js` only the three kept names. The `look` group was still running at the commit (its result: the next note). **Not run: the full battery** (started on v191, stopped by me when v192 changed the file) — owed before a merge.
 
+### Session 112, twelfth part — v193: the benefit calendar (part 2 of `docs/NONPROFIT_PLAN.md`)
+
+**The `look` group on v192** (owed by the note above): all passed at 1440, with `v117`, `v108`, `v134`, `v130`, `v131`, `v140`.
+
+**What it is.** The second row of a non-profit's file (`more193`): 🎪 Benefits, 🏗️ Projects, 💎 Patrons. A card shows its benefit, knowledge, rungs and patrons; the page lists the next three benefits (`cal193`).
+
+**The rules [PROPOSED, all in `V193`, `BEN193`, `PRJ193`].**
+- **A standing order a non-profit** (`N.so` {k, dist, ev, next}): which benefit, which district of ours, every 3 / 6 / 12 months. The first comes 30 days after it is set; then it runs by itself (`run193` in a `dayTick` wrapper) and reports once. Without the clean money for its cost it is called off and stands again.
+- **Six benefits** (size needed · rung needed · cost · what a first one raises · knowledge · trust): soup night (Parish · 0 · 1,000 · 2,500 · 1 · 1), charity auction (City · 0 · 6,000 · 15,000 · 2 · 1), gala dinner (City · 1 · 15,000 · 40,000 · 3 · 2), benefit concert (State · 2 · 40,000 · 110,000 · 3 · 2), charity run (State · 2 · 60,000 · 160,000 · 4 · 2), telethon (National · 3 · 250,000 · 900,000 · 6 · 3).
+- **Knowledge** (`G.v192.kn["cause|city"]`): raised = first × (1 + 0.5 × knowledge, counted to 60) × the rhythm (× 0.7 / 1 / 1.4), never more than 4 months of the non-profit's size. Each benefit leaves its knowledge × (1 + 25% a finished rung). Knowledge also calms the district (1 + a point every 4, to 6) and lifts the image (a point every 5, to 3). The money: the cost leaves clean, our cut of the raised lands in the bank, the rest is real work, and half of it explains more anonymous gifts until the 1st.
+- **Projects** (`N.pj` {lv, d1}): four rungs a cause (`PN193`) — 20,000 / 30 days / +10% donors; 60,000 / 60 / +15%; 250,000 / 90 / +20%; 1,000,000 / 120 / +25%. A rung needs the size of its number, one at a time. Opening: trust +3, image +1, heat −3 at once and the district's resting heat −1 for good (to −6).
+- **Patrons** (`N.pat` [{n, m, door, d}]): from knowledge 2 a benefit wins one with a 60% chance — an adult of the Registry of that city, 30 or older, not crew, not already a patron; a gift of 2–6% of the size every month (counted with the real donors) and a door (trust +1 a month · heat −1 a month · image +1 every third month). 2 and one more a size. When the paper asks, they leave, except friends of the family. Their page says "Patron of …".
+
+**My calls, for the owner to weigh:** every number; "areas" are districts where we own a house; a benefit in another district still belongs to its non-profit; a patron is met (`meet118`) but gets no written tie in the Registry's ties; no new story pop-up (reports only), so no new picture.
+
+**Tests.** `v193.js` 23 checks at both heights (group `money`). Run on this file: `v193` at 1440 and 1294; `v192`, `v191`, `v190`, `v189`, `v67`, `v65`, `v81`, `v90` at 1440 passed; `dup.js` 0 twice; `reach.js` clean. The `money` and `look` groups were not run again on v193 — they run on the plan's last version (v194).
+
