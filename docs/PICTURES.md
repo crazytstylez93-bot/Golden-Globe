@@ -1,6 +1,6 @@
 # Golden Globe — the banner pictures (v181, v182)
 
-The game shows a painted picture where one is in the folder `images/banners/`, and draws the scene itself where none is. This file is the list of what to paint: **206 pictures**. The same list, always up to date, is in the game: **Menu › Pictures › ⬇ THE LIST**.
+The game shows a painted picture where one is in the folder `images/banners/`, and draws the scene itself where none is. This file is the list of what to paint: **206 pictures** — all in the folder since Session 112. **What comes after them (13 more banners and the people's portraits, v185): `docs/PICTURES_2.md` and the checklist `docs/PICTURE_TRACKER_2.md`.** The same list, always up to date, is in the game: **Menu › Pictures › ⬇ THE LIST**.
 
 ## How
 

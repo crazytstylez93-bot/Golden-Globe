@@ -2524,7 +2524,7 @@ function genWorld(){
 					W.locs.push(L);W.byDist[d.id].push(L);
 				}
 			});
-			genPeople(d,f,lvl,ldr,rng(G.seed+"|ppl|"+d.id+"|"+f));
+			genPeople(d,f,lvl,ldr,rng(sd186()+"|ppl|"+d.id+"|"+f));/* v186 (in place) */
 		});
 	});
 }
@@ -18131,7 +18131,7 @@ sk32=function(n){const o=skBase40(n);if(!G||!G.v40)return o;const L=lv40(n);if(L
 function spouse44(n){const p=fp44(n);if(p&&p.sp&&alive44(p.sp))return p.sp;const s=G.v44.sp[n];if(s&&alive44(s))return s;if(!p&&G.crew.includes(n)===false){}return "";}
 function outsideWed44(n){if(fp44(n)||G.v44.sp[n])return false;try{const F=famOf41(n);return !!(F&&F.some(x=>x.rel==="Spouse"));}catch(e){return false;}}
 function adult44(n){const p=fp44(n);if(p)return adult22(p);const s=G.v44.su[n];if(s)return true;return true;}
-function age44(n){const p=fp44(n);if(p)return age22(p);const s=G.v44.su[n];if(s)return s.age+Math.floor((G.t-s.d)/365.25);const R=(G.recruits||{})[n];if(R&&R.age)return R.age;return 22+Math.floor(frac(G.seed,"age44",n)*24);}
+function age44(n){const p=fp44(n);if(p)return age22(p);const s=G.v44.su[n];if(s)return s.age+Math.floor((G.t-s.d)/365.25);const R=(G.recruits||{})[n];if(R&&R.age)return R.age;return 22+Math.floor(frac(sd186(),"age44",n)/* v186 (in place) */*24);}
 function single44(n){return n!=="" && alive44(n)&&adult44(n)&&!spouse44(n)&&!outsideWed44(n);}
 function dating44(n){const D=G.v44.dt;for(const k in D){const x=D[k];if(x.a===n)return x.b;if(x.b===n)return x.a;}return "";}
 function anc44(n,depth){const out=new Set(),P=G.fam22.p;let cur=[n];for(let i=0;i<depth;i++){const nx=[];cur.forEach(c=>{const p=P[c];(p&&p.par||[]).forEach(x=>{if(!out.has(x)){out.add(x);nx.push(x);}});});cur=nx;}return out;}
@@ -32327,7 +32327,7 @@ function defs109(){if(document.getElementById("defs109"))return;const ink="#120c
 	<radialGradient id="dk109"><stop offset="0" stop-color="#3a140c" stop-opacity=".35"/><stop offset="1" stop-color="#3a140c" stop-opacity="0"/></radialGradient>
 	<symbol id="city109" viewBox="0 0 600 750">${city}</symbol></defs>`;document.body.appendChild(s);}
 /* the person → the drawing's inputs */
-function pp109(n){let R;try{R=rng((G.seed||"")+"|ink109|"+n);}catch(e){let s=0;for(const c of String(n))s=(s*31+c.charCodeAt(0))>>>0;R=()=>(s=(s*1664525+1013904223)>>>0)/4294967296;}
+function pp109(n){let R;try{R=rng(sd186()+"|ink109|"+n)/* v186 (in place) */;}catch(e){let s=0;for(const c of String(n))s=(s*31+c.charCodeAt(0))>>>0;R=()=>(s=(s*1664525+1013904223)>>>0)/4294967296;}
 	const pk=a=>a[Math.floor(R()*a.length)],E=eth75(n),role=role75(n),kid=role==="kid";let g="m",age=22+Math.floor(R()*38);try{g=gender53(n);const p=G.fam22.p[n];if(p)age=age22(p);else{const a=age44(n);if(a>0)age=Math.floor(a);}}catch(e){}
 	const f=g==="f",skin=pk(SKIN75[E]||SKIN75.white),grey=age>=58||(age>=46&&R()<.4);
 	const hairC=grey?pk(["#b9b3aa","#8f8a84","#d8d4cc"]):E==="white"||E==="slav"?pk(["#3a2616","#6b4423","#b98a3e","#8a3a1c","#1f1611"]):E==="ital"?pk(["#1f1611","#2e1d12","#4a2f1a"]):pk(["#120d0a","#1a120d","#241710"]);
@@ -34932,7 +34932,7 @@ function build1_118b(o,used,nr,SC){const kind=kind118b(o),B={id:o.id,kind,n:o.n,
 	B.base=B.ppl.length;return B;}
 function trees118b(){const sd=G&&G.seed;if(!sd)return null;if(T118B&&T118B.s===sd)return T118B;if(trees118b.busy)return null;trees118b.busy=1;const t0=performance.now(),T={s:sd,o:{},ms:0};
 	try{const used=new Set(nb118());try{const F=fill118();Object.values(F.loc).forEach(L=>L.forEach(x=>used.add(x.n)));Object.values(F.wf).forEach(L=>L.forEach(x=>used.add(x.n)));[F.pro,F.sp,F.law].forEach(L=>L.forEach(x=>used.add(x.n)));}catch(e){}
-		W.people.forEach(p=>used.add(p.name));cc24().forEach(c=>used.add(c.n));let ni=0;const nr=()=>rng(sd+"|t118b|"+(++ni)),SC=synCities118b();
+		W.people.forEach(p=>used.add(p.name));cc24().forEach(c=>used.add(c.n));let ni=0;const nr=()=>rng(sd186()+"|t118b|"+(++ni))/* v186 (in place): the same people in every new game */,SC=synCities118b();
 		orgs34().forEach(o=>{try{T.o[o.id]=build1_118b(o,used,nr,SC);}catch(e){console.warn("v118b tree",o.id,e);}});}
 	finally{trees118b.busy=0;}T.ms=Math.round(performance.now()-t0);return (T118B=T);}
 function tree118bOf(id){const T=trees118b();return T?T.o[id]||null:null;}
@@ -35313,7 +35313,7 @@ function pr119(n){let fe=false;try{fe=gender53(n)==="f";}catch(e){}const f=first
 function fill119(s,P){return String(s).replace(/\{He\}/g,P.He).replace(/\{he\}/g,P.he).replace(/\{His\}/g,P.His).replace(/\{his\}/g,P.his).replace(/\{him\}/g,P.him).replace(/\{himself\}/g,P.himself).replace(/\{f\}/g,P.f);}
 function plain119(t){let x=String(t||"");for(let i=0;i<3&&/&amp;/.test(x);i++)x=x.replace(/&amp;/g,"&");return x.replace(/<[^>]+>/g,"").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/📍/g,"").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\uFE0F?\s*/gu,"").replace(/\bhitmans\b/g,"hitmen").replace(/\s+/g," ").trim();}
 function split119(t){let S=[];try{S=sents76(t);}catch(e){}if(!S||!S.length)S=String(t).split(/(?<=[.!?])\s+(?=[A-Z“"])/);return S.map(s=>String(s).trim()).filter(s=>s.length>2);}
-function rr119(n,k){return rng((G&&G.seed)+"|"+k+"|"+n);}
+function rr119(n,k){return rng(sd186()+"|"+k+"|"+n)/* v186 (in place) */;}
 function pick119(r,a){return a[Math.floor(r()*a.length)];}
 function reRx119(s){return String(s).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
 function kind119(n){try{if(n==="Luis Virelli")return "luis";const W_=who24(n);if(W_.fam)return adult22(W_.fam)?"fam":"kid";const R=rg118(n),s=R&&R.src;
@@ -42852,7 +42852,7 @@ function dress181(P){try{if(!P||P.dataset.d181)return;const k=P.dataset.f114;if(
 		back181(P,key);}catch(e){console.warn("v181",e);}}
 {const _a=apply114;apply114=function(P){const r=_a.apply(this,arguments);if(P&&P.dataset&&P.dataset.f114)dress181(P);return r;};}
 function story181(o){const P=$("#modal > .pop.k112"),A=P&&P.querySelector(":scope > .art");if(!A||!o||A.querySelector(".ar181"))return;const tm=mood112(o.title||""),mood=tm!=="night"?tm:mood112([].concat(o.text||[]).join(" "));
-	const key=pick181(["story_"+o.id,"mood_"+mood,"kind_"+(P.dataset.k112||"main")]);if(!key)return;const im=mk181(key,"ar181"),sv=A.querySelector(":scope > svg");
+	const key=pick181(chain184(o,mood,P.dataset.k112||"main"));if(!key)return;const im=mk181(key,"ar181"),sv=A.querySelector(":scope > svg");
 	if(sv){const z=getComputedStyle(sv).zIndex;if(z!=="auto")im.style.zIndex=z;sv.after(im);}else A.prepend(im);A.classList.add("ha181");A.dataset.lb181=key;A.dataset.tip="Click: the picture, large";back181(P,key);
 	/* the band grows into the room the poster leaves on this screen, never past it (a poster already zoomed down keeps its band) */
 	try{if(!P.style.zoom){const room=Math.floor(innerHeight*V112.fill-P.scrollHeight),h=A.offsetHeight,add=Math.max(0,Math.min(V181.art-h,room));if(add>8)A.style.height=(h+add)+"px";}}catch(e){}}
@@ -42934,6 +42934,223 @@ function album182(again){const V=v182Fix(),L=V.log.slice().reverse();
 
 
 
+/* ===================== v183 (Session 112): the painted picture whole, and a text of its own =====================
+   A file with a painted picture shows it whole (16:9) in a wider left column; the rings stand under the picture, never on it;
+   the building's own two sentences stand right under the picture, large enough to read. No saved state. */
+const V183={col:600,narrow:[520,440]};
+const CAP183={
+	apt:"A walk-up flat in a brick block where the neighbours know each other's shopping bags. Nobody counts who climbs the stairs, and behind one door there is a bed, a bag and a way out the back.",
+	row:"A narrow brick house on a working street, with flower boxes on the sills and a saint by the door. The neighbours talk on the steps, and the rooms upstairs keep whoever must not be found.",
+	dup:"Two front doors under one roof on a quiet street of lawns and parked cars. One half is lived in for show, the other holds product, cash and a spare bed.",
+	tapt:"One flat on the third floor of a tired corner block by the bus stop. Product comes up the back stairs, is bagged at the kitchen table and leaves in pockets.",
+	trow:"A worn row house with peeling paint and the blinds always down. Buyers knock at dusk, the crew bags in the back room and the corner is fed from here.",
+	tdup:"An old two-door house under a bare tree, one side for the crew and one for the trade. The lights burn late and a car is always parked out front.",
+	tblk:"A whole block of flats where most doors belong to ordinary families. The crew holds the rest, from the stairwells and the roof to the man at the door.",
+	piz:"The family's pizzeria, with checked tablecloths on the pavement and the ovens glowing inside. Nonna's recipes, Paolo's ovens — and the back room where Bone 17 began.",
+	cuts:"Nonna's butcher shop, with hams in the window and a queue every Saturday. It is family business, with honest meat and honest scales, and nothing else passes over this counter.",
+	saints:"Plaster saints, candles and rosaries behind a bordeaux shop front near the church. The whole parish buys here, and the till rings up more devotion than the shelves could hold.",
+	pace:"A funeral home of stone and brick with a black car always waiting at the kerb. Grief pays in cash, and nobody audits the dead.",
+	silk:"A lounge behind dark awnings where the doorman knows every regular by name. The champagne is real, the receipts are generous and the back tables hear things.",
+	club:"Club Santo Nero fills an old brick hall with violet light and a queue around the corner. A thousand guests a night make a till that can swallow almost anything.",
+	hotel:"A tall modern hotel with a lit canopy and cars pulling in at all hours. Empty rooms are sold on paper every night, and the full ones host the meetings that need a neutral floor.",
+	atel:"A tailor's shop of carved stone, with suits in the window and a brass plate by the door. Fittings are by appointment, and the room behind the mirrors is where the family first sat down to decide.",
+	merid:"Law offices behind dark stone and tall windows on a tree-lined street. Clients come and go with briefcases, and on the upper floor the family's orders are written down as advice.",
+	church:"San Sepolcro, with its bell tower, its rose window and steps full of parishioners. The family prays here on Sunday and meets in the cloister rooms the rest of the week.",
+	monarch:"A grand hotel of red brick and white stone under a gilded canopy. The top floor is never for sale, because it is the family's table, guarded by men dressed as porters.",
+	linea:"A cold store with a row of loading doors and white vans in the yard. Pallets come in frozen and go out frozen, and some carry more than the label says.",
+	truffo:"A small importer of oils and truffles in a tin-sided shed under the olive trees. The boxes are wheeled to the truck by hand, and a few are heavier than fine food should be.",
+	suite:"A supplier of hotel linen with one dock door and cages of white sheets in the yard. Laundry travels everywhere without a second look, which is the whole point.",
+	oliva:"A logistics yard with a line of docks and trucks leaving on the hour. Every trailer has its papers, and the papers say olive oil.",
+	formag:"An ageing hall where wheels of cheese stand on shelves up to the roof. Men in white coats turn them one by one, and the cool rooms at the back hold stock of another kind.",
+	notte:"A distributor's depot with numbered doors and trucks loading through the night. What rolls out before dawn is on the shelves by morning and on the corners by evening.",
+	fedele:"A wine warehouse stacked high with cases, with forklifts humming down the aisles. The bottles go to every restaurant in the city, and the crates are deep enough for more than wine.",
+	anatra:"A duck farm by a misty pond, with stone sheds behind a wooden gate. The birds are real and so is the smell, which covers the small cook working in the last shed.",
+	gallina:"Long poultry houses at the end of a muddy lane, with a silo and a locked gate. Thousands of hens make noise enough to hide a lab that nobody visits.",
+	capra:"A goat farm of stone barns under green hills, with milk cans by the door and a tractor in the yard. The dairy room is spotless, and the room behind it is cleaner still.",
+	porco:"Feed yards with tall silos, a farm office and trucks coming for the pigs. Deliveries of sacks and drums surprise no one here, and the cooks work behind the mill.",
+	terra:"A cattle range of red barns and open pasture that runs to the hills. The herd grazes in front, and the big lab stands far behind the last barn, where no road goes.",
+	farmS:"A stone hut and a few fenced acres on a hillside under old olive trees. Queen's Night grows there in neat gold rows between the honest crops.",
+	farmM:"A farmhouse and its sheds in a wide valley of gold fields. Enough Queen's Night for a season grows here, and a tractor works the rows like any other harvest.",
+	farmL:"An estate of barns, tanks and fields that reach the mountains. Queen's Night covers the whole valley, and the resin leaves by the truckload.",
+	berthS:"A rented berth on a small harbour quay, with one crane and one shed. A coaster ties up, a few pallets come ashore and the harbour master looks at the sea.",
+	berthM:"A container berth under tall cranes, with a ship alongside at sunset. Among thousands of boxes, ours are the ones nobody opens.",
+	coveS:"A hidden cove of pale rock with a boathouse and a stone landing. A small boat comes in on the evening tide, and the cliffs keep the secret.",
+	stripS:"A dirt strip in dry country with a tin hangar and a wind sock. A light plane lands at sunrise, unloads in minutes and is gone before the dust settles.",
+	stripM:"A paved strip with a lit hangar and a twin-engine plane on the apron. It flies as a charter company, with a flight plan for every cargo.",
+	dropS:"Open sea at dusk and a lone motor yacht holding its position. The cargo goes over the side on a buoy, and another boat finds it in the dark."};
+const HCAP183={
+	vch:"The marble lobby of Virelli Cultural Holdings, the board over every front, from the pizzerias and the butcher to the club and the hotels. On paper it is restaurants and nightlife, and its books turn street money into clean money.",
+	vat:"Virelli Administrative Trust keeps the family's seats of power under one roof, from the tailor and the law offices to the church and the grand hotel. Its lobby is quiet marble and its filings are flawless.",
+	dmi:"Del Mare Import Group runs the warehouses, from cold storage and fine foods to linen, cheese and wine. Its lobby looks out on the cranes of the port, where its cargo comes in.",
+	sva:"Sangue Verde Agrotek owns the farms, from the duck ponds to the cattle range. Its green marble lobby speaks of agriculture and never of the sheds behind the barns.",
+	vcn:"Virelli Construction builds the estate and the legal projects, with scale models in the lobby and a crane on the wall. Every permit is in order, and every contract is won."};
+/* the text of its own: a building's two sentences replace the line of its kind; a holding gains its two sentences above its papers */
+function cap183(P){const k=P.dataset.f114;
+	if(k==="bf"||k==="piz"){const id=(P.dataset.who32||"").replace(/^b39b:/,"")||String((P._a114||ARG114[k]||[])[0]||""),o=own38(id),t=CAP183[o&&o.spec]||(k==="piz"?CAP183.piz:""),p=P.querySelector(".bfd39b p");if(t&&p)p.textContent=t;}
+	else if(k==="holding"){const id=String((P._a114||ARG114[k]||[])[0]||""),t=HCAP183[id],fa=P.querySelector(".fa114");if(t&&fa&&!fa.querySelector(".hc183")){const d=document.createElement("div");d.className="bfd39b hc183";const p=document.createElement("p");p.textContent=t;d.appendChild(p);fa.prepend(d);}}}
+/* the picture whole: only where a painted picture stands in the picture box */
+function wide183(P){try{if(!P||!P.dataset||!P.dataset.f114||P.dataset.w183)return;P.dataset.w183="1";cap183(P);
+		const pi=P.querySelector(".pi114.hp181"),im=pi&&pi.querySelector(":scope > .pc181");if(!im)return;P.classList.add("w183");P.style.setProperty("--c183",V183.col+"px");
+		const d=P.querySelector(".fa114 .bfd39b");if(d){d.classList.add("cp183");pi.after(d);}
+		im.addEventListener("error",()=>{P.classList.remove("w183");try{fit114(P);}catch(e){}});
+		fit114(P);}catch(e){console.warn("v183",e);}}
+{const _a=apply114;apply114=function(P){const r=_a.apply(this,arguments);if(P&&P.dataset&&P.dataset.f114)wide183(P);return r;};}
+/* ===================== end v183 ===================== */
+
+/* ===================== v184 (Session 112): a story's picture whole, and the right one =====================
+   1. A poster with a painted picture shows it whole (16:9) at the right of its band; the band behind it is the same picture, soft and dark, so the title stays readable.
+   2. The chain of pictures (in place in story181): the story's own, then its mood — a church story reaches mood_church, a fire mood_fire — then its kind;
+      a story with no mood of its own shows the picture of its kind before the plain night street.
+   3. The first poster of a session gets its picture too: the list of pictures can arrive after the poster is drawn. No saved state. */
+const V184={pad:12};
+const FIRE184=/\b(on fire|set fire|sets fire|a fire|the fire|blaze|flames?|burning|arson|torched|firebomb\w*)\b/i;
+function chain184(o,mood,kind){const raw=String(o&&o.id),base=raw.replace(/-\d+$/,""),own=["story_"+raw].concat(base!==raw?["story_"+base]:[]),k="kind_"+kind;/* a story in steps (a city's ten steps) carries "-<step>": it shows its story's picture */
+	if(mood==="night")return own.concat([k,"mood_night"]);
+	let m=["mood_"+mood];if(mood==="candle")m=["mood_church","mood_candle"];
+	else if(mood==="smoke"&&FIRE184.test([o&&o.title||""].concat(o&&o.text||[]).join(" ")))m=["mood_fire","mood_smoke"];
+	return own.concat(m,[k]);}
+let LAST184=null;
+function whole184(){const P=$("#modal > .pop.k112"),A=P&&P.querySelector(":scope > .art.ha181");if(!A||A.querySelector(".wh184"))return;const key=A.dataset.lb181;if(!key||HAVE181[key]!==1)return;
+	const h=A.offsetHeight,w=Math.round((h-2*V184.pad)*16/9);if(w<200)return;/* the band's height is set; its width is not yet (the poster widens after it is built) */
+	const im=mk181(key,"wh184");im.addEventListener("error",()=>{A.classList.remove("w184");});A.appendChild(im);A.style.setProperty("--pw184",w+"px");A.style.setProperty("--pd184",V184.pad+"px");A.classList.add("w184");
+	requestAnimationFrame(()=>grow184(P));}
+/* once the poster has its final width, the band takes the room the screen still leaves: one frame after the build and after a fit, once a poster */
+function grow184(P){try{const A=P&&P.querySelector(":scope > .art.w184");if(!A||!A.isConnected||P.style.zoom||A.dataset.g184)return;const room=Math.floor(innerHeight*V112.fill-P.scrollHeight),h=A.offsetHeight,add=Math.max(0,Math.min(V181.art-h,room));
+		if(add>8){A.dataset.g184="1";A.style.height=(h+add)+"px";A.style.setProperty("--pw184",Math.round((h+add-2*V184.pad)*16/9)+"px");}}catch(e){}}
+{const _f=fit112;fit112=function(P){const r=_f.apply(this,arguments);grow184(P);return r;};}
+{const _b=build112;build112=function(o){const r=_b.apply(this,arguments);try{if(o)LAST184=o;whole184();}catch(e){console.warn("v184",e);}return r;};}
+{const _k=know181;know181=function(){const r=_k.apply(this,arguments);
+	try{const P=$("#modal.on > .pop.k112"),A=P&&P.querySelector(":scope > .art");if(A&&LAST184&&!A.classList.contains("ha181")&&!A.querySelector(".ar181")){story181(LAST184);whole184();}}catch(e){console.warn("v184",e);}return r;};}
+/* ===================== end v184 ===================== */
+
+/* ===================== v185: people's pictures, buildings by type, first houses and the hold (Session 112) =====================
+   The owner: "make a people pictures page for when I add people. And a pictures map for the buildings by type … the opening story should have
+   a picture … first developments in cities, states, continents, the % going up and giving a pop-up with a picture".
+   1. People's pictures live in images/people/ (5:6, WebP). A person's own picture is <name>.webp (`slug185`); the people of the gangs, the clubs
+      and the syndicates are named anew by every game's seed, so they take a picture from a POOL by kind, origin, gender and age
+      (`pool_gang_latino_m_y_01.webp` — `poolKey185`, picked by the name's hash). `face75` is wrapped: where a file is in the folder the drawn
+      face gives way to it — everywhere a face is drawn; a picture the player uploads himself still lies on top (`picBox`).
+      The list of files is images/people/people.js (window.PPL185, written by tools/pictures.py) and localStorage `gg185` (🔍 LOOK AGAIN).
+   2. The picture book gains three views (`VIEW185`): 🖼️ all pictures (v181), 🏠 buildings by type (`bld185`), 👤 people (`ppl185`).
+   3. The opening story gets its own row (`story_open`); until that picture is made it shows `m_newgame` (a `chain184` wrapper).
+   4. First houses and the hold (`watch185`, a `dayTick` wrapper): the first house in a new city, state, country or continent gives a moment
+      card (the largest step only), and on the 1st a city whose hold passes 25 · 50 · 75 · 100 % gives one (`V185.steps`, [PROPOSED]).
+      State `G.v185` (lazy): pl (places seen), hd (the step last shown, a city). Main window only; nothing on a timer. */
+const V185={dir:"images/people/",ext:".webp",w:1000,h:1200,adult:18,steps:[25,50,75,100],max:12,lsKey:"gg185",bands:[["y",30,"18–29"],["m",50,"30–49"],["o",999,"50 and older"]]};
+const HAVEP185=Object.create(null),POOL185=Object.create(null);let POOLN185=0,VIEW185="all";
+function slug185(n){return String(n||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,"");}
+function knowP185(list){(Array.isArray(list)?list:[]).forEach(k=>{k=String(k);if(HAVEP185[k]===1)return;HAVEP185[k]=1;const m=/^(pool_[a-z0-9_]+?)_(\d+)$/.exec(k);if(!m)return;POOLN185++;
+	[m[1],m[1].replace(/_[ymo]$/,"")].forEach((p,i,a)=>{if(i&&a[0]===p)return;(POOL185[p]=POOL185[p]||[]).push(k);});});}
+function keepP185(){try{localStorage.setItem(V185.lsKey,JSON.stringify(Object.keys(HAVEP185).filter(k=>HAVEP185[k]===1)));}catch(e){}}
+function urlP185(k){return V185.dir+k+V185.ext;}
+function band185(age){age=+age||0;return (V185.bands.find(b=>age<b[1])||V185.bands[0])[0];}
+/* the pool a seeded person of an organisation belongs to: "" for everyone else */
+function poolKey185(x,T){if(!x||(x.src!=="tree"&&x.src!=="riv"))return "";const B=T&&T.o&&T.o[x.org];if(!B)return "";let g=x.g,age=x.age,e=x.e;
+	if(!g){try{g=gender53(x.n);}catch(er){g="m";}}if(age==null){try{age=age44(x.n);}catch(er){age=30;}}
+	const base=B.kind==="syn"||B.kind==="broker"?"pool_syn_"+(B.cul||"mx"):"pool_"+B.kind+"_"+(e||"any");return base+"_"+(g==="f"?"f":"m")+"_"+band185(age);}
+function pic185(n){if(!n)return "";const s=slug185(n);if(HAVEP185[s]===1)return s;if(!POOLN185)return "";
+	try{if(BUILD118||fill118.busy||trees118b.busy)return "";const k=poolKey185(rg118(n),trees118b());if(!k)return "";const L=POOL185[k]||POOL185[k.replace(/_[ymo]$/,"")];return L&&L.length?L[hstr("p185|"+n)%L.length]:"";}catch(e){return "";}}
+{const _f=face75;face75=function(n){let k="";try{k=pic185(n);}catch(e){}
+	if(k)return `<svg class="fc75 d76 pp185" data-ink109="1" viewBox="0 0 100 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="${esc(urlP185(k))}" x="0" y="0" width="100" height="120" preserveAspectRatio="xMidYMid slice"/></svg>`;
+	return _f.apply(this,arguments);};}
+try{knowP185(JSON.parse(localStorage.getItem(V185.lsKey)||"[]"));}catch(e){}
+try{const sc=document.createElement("script");sc.src=V185.dir+"people.js";sc.onload=()=>{try{knowP185(window.PPL185);}catch(e){}};sc.onerror=()=>{};document.head.appendChild(sc);}catch(e){}
+
+/* ---------- who needs a portrait ---------- */
+const POOLX185={gang:"a member of a street crew",biker:"a member of a motorcycle club, in a plain leather or denim vest with no club name on it",syn:"a member of an organised-crime family, soberly and expensively dressed"};
+const ORIG185={latino:"Latino",black:"Black",white:"white",asian:"East or South-East Asian",ital:"Italian-American",slav:"Slavic",any:"of any origin",it:"Italian",mx:"Mexican",ru:"Russian",cn:"Chinese",jp:"Japanese",ba:"Albanian",pt:"Brazilian",sr:"Serbian",ng:"Nigerian"};
+function poolDesc185(k){const m=/^pool_([a-z]+)_([a-z]+)_([mf])(?:_([ymo]))?$/.exec(k);if(!m)return "";const b=V185.bands.find(x=>x[0]===m[4]);
+	return "Portrait of a fictional adult "+(m[3]==="f"?"woman":"man")+(b?", "+b[2]:"")+", "+(ORIG185[m[2]]||m[2])+": "+(POOLX185[m[1]]||"")+". Head and shoulders, looking at or just past the viewer, a night street or a dim room out of focus behind; an ordinary believable face, no real insignia, no letters.";}
+function desc185(p){const n=p.n;let L=[],a="";try{L=lk4_119(n)||[];}catch(e){}try{a=age44(n);}catch(e){}return n+" — "+p.r+(a?", "+a:"")+". "+L.join(" ");}
+function groups185(){const R=reg118(),T=trees118b(),seen=new Set(),by=s=>R.rows.filter(x=>x.src===s&&!seen.has(x.n)&&(seen.add(x.n),1));
+	const adult=x=>{try{return age44(x.n)>=V185.adult;}catch(e){return true;}};
+	const fam=by("fam").map(x=>({n:x.n,r:x.n==="Luis Virelli"?"the boss — you":"the Virelli family"}));
+	const con=by("con").concat(by("new32")).filter(adult).map(x=>({n:x.n,r:x.src==="con"?"a contact of the family":"one of the first recruits"}));
+	const all=[],pools={},heads=[];R.rows.forEach(x=>{if((x.src!=="tree"&&x.src!=="riv")||seen.has(x.n))return;seen.add(x.n);const B=T.o[x.org];if(!B)return;let r=B.n,top=0;
+		try{const f=find118b(x.n);if(f&&f.B&&f.B.seats[f.i]){const s=f.B.seats[f.i],u=f.B.units[s.u]||{};r=title118b(f.B,s.r)+" · "+B.n+(u.nm?" · "+u.nm:"");top=s.r===0||(s.r===1&&B.kind!=="gang")?1:0;}}catch(e){}
+		const pk=poolKey185(x,T),p={n:x.n,r:r+(x.city?" ("+x.city+")":""),pk,kind:B.kind==="broker"?"syn":B.kind};all.push(p);if(top)heads.push(p);if(pk)pools[pk]=(pools[pk]||0)+1;});
+	const pl=Object.keys(pools).sort((a,b)=>pools[b]-pools[a]).map(k=>({k,c:pools[k],have:(POOL185[k]||[]).length,want:Math.max(2,Math.min(V185.max,Math.round(pools[k]/60)))}));
+	const par=by("pre").filter(adult).map(x=>({n:x.n,r:"the parish"+(x.ref&&x.ref.via?" — through "+x.ref.via:"")}));
+	return {fam,con,heads,all,par,pools:pl};}
+const KIND185={gang:"the gangs",biker:"the motorcycle clubs",syn:"organised crime"};
+function text185(){const Gp=groups185(),L=[];const sec=(t,rows)=>{L.push("","=== "+t+" ("+rows.length+") ===");rows.forEach(p=>{L.push(slug185(p.n)+V185.ext+" | "+desc185(p)+(p.pk?" | pool: "+p.pk:""));});};
+	L.push("GOLDEN GLOBE — people's pictures. Folder images/people/, "+V185.w+"×"+V185.h+" WebP (5:6), head and shoulders. Then run tools/pictures.py or press LOOK AGAIN.");
+	sec("The Virelli family tree",Gp.fam);sec("Friends: contacts and first recruits",Gp.con);["gang","biker","syn"].forEach(k=>sec("The leadership — "+KIND185[k],Gp.heads.filter(p=>p.kind===k)));sec("The parish families",Gp.par);
+	L.push("","=== The pools — pictures shared by the people of the gangs, the clubs and the syndicates (new names in every game) ===");
+	Gp.pools.forEach(p=>{L.push(p.k+"_01"+V185.ext+" … _"+String(p.want).padStart(2,"0")+" | "+p.c+" people in this game | "+poolDesc185(p.k));});
+	["gang","biker","syn"].forEach(k=>sec("Everyone — "+KIND185[k],Gp.all.filter(p=>p.kind===k)));return L.join("\n");}
+
+/* ---------- the picture book's two new views ---------- */
+const HELP185="People's pictures are files in the folder images/people/ beside the game: "+V185.w+"×"+V185.h+" (5:6), WebP. A person's own picture carries the name, small letters, an underscore for everything else (nonna_mamma_lupa_virelli.webp). The family, the friends, the parish and — in every game started from v186 on — the leaders and people of the gangs, the clubs and the syndicates are the same people in every game, so a picture by name stays right. A game started before v186 keeps its own people; they, and anyone without a picture of their own, take one from a pool by kind, origin, gender and age: pool_gang_latino_m_y_01.webp, _02 … — any number, the game deals them out by name. A picture you upload on a person's own page still lies on top. After adding files: run tools/pictures.py, or press LOOK AGAIN. The hold cards: on the 1st of a month a city whose hold passes "+V185.steps.join(" · ")+" % shows a card, and the first house in a new city, state, country or continent shows one too.";
+function bld185(){const have=k=>HAVE181[k]===1,tile=(k,n,d,fb,cls)=>{const ok=have(k),use=ok?k:(fb||[]).find(have)||"";
+		return `<div class="tl181 ${ok?"y":"n"}${!ok&&use?" fb185":""} ${cls||""}" ${use?`data-lb181="${esc(use)}"`:""} data-tip="${esc(d)}">${use?`<img alt="" loading="lazy" draggable="false" src="${url181(use)}">`:`<span class="no181">🖼️</span>`}<b>${esc(n)}</b><small>${esc(k+V181.ext)}${!ok&&use?" · now "+esc(use):""}</small></div>`;};
+	return Object.keys(KN181).map(k=>{const S=SPECS.filter(s=>s.k===k),sz=["S","M","L"].filter(z=>S.some(s=>s.s===z)),own=S.filter(s=>have("b_"+s.id.toLowerCase())).length;
+		return `<section class="ks185"><h4>${esc(KN181[k][0])} <em>${own} / ${S.length} own pictures</em></h4><div class="bg-181">${tile("k_"+k,"The kind",KN181[k][1],[],"kd185")}${sz.map(z=>tile("k_"+k+"_"+z.toLowerCase(),({S:"Small",M:"Medium",L:"Large"})[z],KN181[k][1]+" — "+SZ181[z],["k_"+k],"kd185")).join("")}${S.map(s=>tile("b_"+s.id.toLowerCase(),s.n,SPX181[s.id]||KN181[k][1],(s.s?["k_"+k+"_"+s.s.toLowerCase()]:[]).concat(["k_"+k]))).join("")}</div></section>`;}).join("");}
+function ppl185(){const Gp=groups185(),t=(k,n,r,d)=>{const ok=HAVEP185[k]===1;return `<div class="tl181 pt185 ${ok?"y":"n"}" data-tip="${esc(d)}">${ok?`<img alt="" loading="lazy" draggable="false" src="${urlP185(k)}">`:`<span class="no181">👤</span>`}<b>${esc(n)}</b><small class="rl185">${esc(r)}</small><small>${esc(k+V185.ext)}</small></div>`;};
+	const sec=(h,rows)=>`<h4>${esc(h)} <em>${rows.filter(p=>HAVEP185[slug185(p.n)]===1).length} / ${rows.length}</em></h4><div class="bg-181 pg185">${rows.map(p=>t(slug185(p.n),p.n,p.r,p.r)).join("")}</div>`;
+	return sec("1 · The Virelli family tree",Gp.fam)+sec("2 · Friends: contacts and first recruits",Gp.con)+["gang","biker","syn"].map((k,i)=>sec((3+i)+" · The leadership — "+KIND185[k],Gp.heads.filter(p=>p.kind===k))).join("")+sec("6 · The parish families",Gp.par)
+		+`<h4>7 · The pools — everyone else of the gangs, the clubs and the syndicates <em>${Gp.pools.filter(p=>p.have).length} / ${Gp.pools.length}</em></h4><div class="bg-181 pg185">${Gp.pools.map(p=>{const f=(POOL185[p.k]||[])[0];
+			return `<div class="tl181 pt185 ${f?"y":"n"}" data-tip="${esc(poolDesc185(p.k))}">${f?`<img alt="" loading="lazy" draggable="false" src="${urlP185(f)}">`:`<span class="no181">👥</span>`}<b>${p.have} of ${p.want} · ${num(p.c,0)} people</b><small>${esc(p.k+"_01"+V185.ext)}</small></div>`;}).join("")}</div>`
+;}
+function scanP185(){const Gp=groups185(),keys=[];Gp.fam.concat(Gp.con,Gp.heads,Gp.par).forEach(p=>keys.push(slug185(p.n)));Gp.pools.forEach(p=>{for(let i=1;i<=V185.max;i++){const s=String(i).padStart(2,"0");keys.push(p.k+"_"+s,p.k.replace(/_[ymo]$/,"")+"_"+s);}});
+	const todo=[...new Set(keys)].filter(k=>k&&HAVEP185[k]!==1);let left=todo.length,found=0;const fresh=[];
+	const done=()=>{if(--left>0)return;knowP185(fresh);keepP185();if($("#modal.on .bk-181"))book181(true);toast(found?found+" new portrait"+(found===1?"":"s")+" found":"No new pictures in "+V185.dir);};
+	if(!todo.length){left=1;done();return;}
+	todo.forEach(k=>{const im=new Image();im.onload=()=>{fresh.push(k);found++;done();};im.onerror=()=>done();im.src=urlP185(k);});}
+{const _b=book181;book181=function(again){const r=_b.apply(this,arguments);try{const P=$("#modal .bk-181"),H=P&&P.querySelector(".bh181"),W=P&&P.querySelector(".bw181");if(!H||!W||H.querySelector(".vw185"))return r;
+		H.insertAdjacentHTML("afterbegin",`<span class="vw185">${[["all","🖼️ ALL PICTURES"],["bld","🏠 BUILDINGS BY TYPE"],["ppl","👤 PEOPLE"]].map(v=>`<button class="vb185${VIEW185===v[0]?" on":""}" data-v185="${v[0]}">${v[1]}</button>`).join("")}</span>`);
+		H.querySelectorAll("[data-v185]").forEach(b=>{b.onclick=()=>{VIEW185=b.dataset.v185;book181(true);};});
+		if(VIEW185==="bld"){W.innerHTML=bld185();W.classList.add("bv185");}
+		if(VIEW185==="ppl"){W.innerHTML=ppl185();const n=H.querySelector(".bn181"),c=Object.keys(HAVEP185).length;if(n)n.innerHTML=`<b>${num(c,0)}</b> people's pictures are in ${V185.dir}`;
+			const s=$("#scan181"),l=$("#list181");if(s)s.onclick=()=>scanP185();if(l){l.textContent="⬇ DESCRIPTIONS";l.onclick=()=>dl119("golden_globe_people.txt",text185());}
+			const o=n&&n.nextElementSibling;if(o&&!o.matches(".bs181"))o.outerHTML=ii(HELP185);}}catch(e){console.warn("v185 book",e);}return r;};}
+
+/* ---------- the opening story; first houses and the hold ---------- */
+STX181.open=["The first night","the opening of the story: Saturday night at the family pizzeria on Florence Avenue, South Los Angeles — the ovens glowing, a young man of twenty-two in a flour-dusted apron at the counter with his grandmother beside him, the neon sign in the wet window, the dark street outside"];
+const CONT185={na:"North America",sa:"South America",eu:"Europe",af:"Africa",as:"Asia",oc:"Oceania"};
+const CONTX185={na:"a pick-up and two men unloading crates behind a roadside diner on a desert highway, the lights of a far city on the horizon",sa:"a river port at dawn under green hills, a painted wooden boat, men carrying sacks up a jetty to a white warehouse",
+	eu:"a narrow old-town street of stone houses at dusk, a small café with one lit window, a dark saloon car parked half on the kerb",af:"a busy harbour city in the evening heat, a container yard and a low white office with a ceiling fan turning in the open door",
+	as:"a neon side street in the rain, steam from a food stall, a steel shutter half raised on a small trading office",oc:"a quiet marina in hard southern light, a white launch at the pontoon and a corrugated boat shed with its door ajar"};
+MOM181.push(["m_first_city","The first house in a city","the first house in a new city: a man in a dark coat turning a key in the door of a plain building at night, an unfamiliar skyline behind him, a car with its engine running"],
+	["m_first_state","The first house in a state","the first house in a new state: a road sign at a state line in the headlights of a car at night, a lit roadside building behind it, two men getting out"]);
+Object.keys(CONT185).forEach(k=>MOM181.push(["m_cont_"+k,"The first house in "+CONT185[k],"the first house in "+CONT185[k]+": "+CONTX185[k]]));
+[[25,"A quarter of a city","a city map on a wall by lamplight, a quarter of its districts marked in gold pins, two men in shirt sleeves looking at it"],[50,"Half of a city","a night skyline seen from a rooftop, half of the city lit in warm gold and half in cold blue, one man at the parapet with his back to us"],
+	[75,"Three quarters of a city","a long table in a back room, district bosses rising from their chairs as one man enters, a city map with nearly every district marked in gold"],
+	[100,"The whole city","the whole city at night from a hill, every light warm gold, a dark car on the overlook and one man standing by it with his hat in his hand"]].forEach(r=>MOM181.push(["m_hold_"+r[0],r[1],"the hold in a city reaches "+r[0]+" %: "+r[2]]));
+MOM181.forEach(m=>{if(/^m_(first|cont|hold)_/.test(m[0]))HOOK182.add(m[0]);});HOOK182.add("m_country");/* these have their card now */
+{const _c=cat181;cat181=function(){const C=_c.apply(this,arguments);try{const g=C.find(x=>x.g==="story");if(g&&!g.rows.some(r=>r.k==="story_open"))g.rows.unshift({k:"story_open",n:STX181.open[0],d:STX181.open[1]});}catch(e){}return C;};}
+{const _c=chain184;chain184=function(o,mood,kind){const c=_c.apply(this,arguments);try{if(o&&o.id==="open"){let i=0;while(i<c.length&&/^story_/.test(c[i]))i++;c.splice(i,0,"m_newgame");}}catch(e){}return c;};}
+/* a city's hold in per cent: the larger of Bone 17's and La Cattedrale's (v176: the ground and the market together) */
+function hold185(){const M=new Map();["b17","catt"].forEach(ov=>{let C;try{C=calc176(ov);}catch(e){return;}if(C&&C.forEach)C.forEach((r,city)=>{M.set(city,Math.max(M.get(city)||0,+(r&&r.v)||0));});});return M;}
+function v185Fix(){if(!G.v185||typeof G.v185!=="object")G.v185={pl:null,hd:null};return G.v185;}
+function watch185(day){if(MAPWIN||DRY112)return;const V=v185Fix(),first=!V.pl;if(first)V.pl={c:{},s:{},k:{},n:{}};let best=null;
+	(G.own||[]).forEach(o=>{const p=place90(o.dist);if(!p)return;[["n",p.cont,3],["k",p.ctry,2],["s",p.prov?p.ctry+"|"+p.prov:"",1],["c",p.city,0]].forEach(a=>{if(!a[1]||V.pl[a[0]][a[1]])return;V.pl[a[0]][a[1]]=1;if(!first&&(!best||a[2]>best.lv))best={lv:a[2],p};});});
+	if(best){const p=best.p,w=p.city+(p.prov&&p.prov!==p.city?", "+p.prov:"");
+		if(best.lv===3&&CONT185[p.cont])moment182("m_cont_"+p.cont,"🌍","A new continent: "+CONT185[p.cont],"Our first house in "+CONT185[p.cont]+" stands in "+w+" — "+p.ctry+".");
+		else if(best.lv>=2)moment182("m_country","🚩","A new country: "+p.ctry,"Our first house in "+p.ctry+" stands in "+w+".");
+		else if(best.lv===1)moment182("m_first_state","🛣️","The first house in "+p.prov,"We have crossed the line: "+p.city+" is our first address in "+p.prov+".");
+		else moment182("m_first_city","🔑","The first house in "+p.city,"A key, a door and a name on no bell: "+p.city+" has its first address of ours.");}
+	if(dateOf(day).d!==1&&V.hd)return;const init=!V.hd;if(init)V.hd={};const M=hold185();
+	let top=null;M.forEach((pct,city)=>{const st=V185.steps.filter(s=>pct>=s-1e-6).length,was=V.hd[city]||0;if(st<=was)return;V.hd[city]=st;if(!init&&(!top||st>top.st||(st===top.st&&pct>top.pct)))top={st,city,pct};});
+	if(top){const s=V185.steps[top.st-1];moment182("m_hold_"+s,"◐",(s>=100?"The whole of ":s>=75?"Three quarters of ":s>=50?"Half of ":"A quarter of ")+top.city,"Our hold on "+top.city+" has passed "+s+" % — the ground and the market together (the map: ◐ the hold).");}}
+{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);try{watch185(day);}catch(e){console.warn("v185 watch",e);}return r;};}
+/* ===================== end v185 ===================== */
+/* ===================== v186: the same people in every new game (Session 112) =====================
+   The owner: "the leadership trees of the gangs, the MCs and organised crime should have pictures, by who the people are in their profile".
+   Until now the people of the organisation trees, the street bosses and every person's look lines were dealt by the game's seed: a new game
+   had new leaders, so a portrait by name fitted one save only. A game started from v186 on draws these from one fixed seed (`V186.seed`):
+   the trees' names (`trees118b`), the street bosses (`genPeople`), the look and face streams (`rr119`, `pp109`) and the fallback age
+   (`age44`) — five changes in place, each `sd186()` for `G.seed`. A name the game's own townspeople already carry is still passed over,
+   so a few of the thousands can differ from game to game. A running save keeps its own people (golden rule 25): `G.v186.fix` is 0 for
+   every state that did not come fresh from `newState()` in this window, and is stored the first time it is asked. */
+const V186={seed:"GG-EVERY-GAME"};let NEW186=null;
+{const _n=newState;newState=function(){const o=_n.apply(this,arguments);NEW186=o;return o;};}
+function v186Fix(){if(!G.v186||typeof G.v186!=="object")G.v186={fix:G===NEW186?1:0};return G.v186;}
+function sd186(){try{if(G&&v186Fix().fix)return V186.seed;}catch(e){}return (G&&G.seed)||"";}
+/* a building's file too tall for the view (its later rows — orders, the blueprint — stand under a wide picture): the picture column steps narrower until the file fits */
+function slim186(){const P=$("#modal .pop.bf39b.w183");if(!P)return;for(const w of V183.narrow){const a=P.getBoundingClientRect();if(a.bottom<=innerHeight&&a.top>=0)break;P.style.setProperty("--c183",w+"px");try{fit114(P);}catch(e){}}}
+{const _b=bf39b;bf39b=function(id){const r=_b.apply(this,arguments);try{slim186();}catch(e){console.warn("v186 file",e);}return r;};}
+/* ===================== end v186 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -47416,6 +47633,51 @@ body.fs81b #mo182{visibility:hidden!important}
 .al182 .tl181 .no181{font-size:44px;opacity:1}
 @media (prefers-reduced-motion:reduce){#mo182{transition:none}}
 /* end v182 css */
+/* v183: the painted picture whole */
+#modal .pop.fl114.w183 > .g114{grid-template-columns:var(--c183,600px) minmax(0,1fr) 300px}
+#modal .pop.w183 .pi114.hp181 > .ps114{display:none}
+#modal .pop.w183 .pi114.hp181 > .pc181{position:static;display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+#modal .pop.w183 .pi114.hp181 > .rg114{position:static;background:linear-gradient(180deg,#1c120d,#120c0a);border-top:2px solid #c9a24a;padding:10px 8px 8px}
+#modal .pop.w183 .cp183{display:block;margin:0;padding:4px 4px 4px 16px;border:0;border-left:3px solid #c9a24a;border-radius:0;background:none}
+#modal .pop.w183 .cp183 > span{display:none}
+#modal .pop.w183 .cp183 p{margin:0;font:400 18px/1.55 Georgia,"Times New Roman",serif;color:#f0e2bd;text-shadow:0 1px 3px #000}
+#modal .pop.w183 .fa114{font-size:16px}
+#modal .pop.w183 .fa114 .idr39b{font-size:16px;grid-template-columns:170px 1fr;padding:7px 0}
+#modal .pop.w183 .fa114 .idr39b > span{font-size:13px}
+.hc183 p{margin:0;font-size:15px;line-height:1.5}
+/* the same picture behind the file: soft and dim, so its signs and faces never read through the text */
+#modal .pop.w183 > .bg181.ok{opacity:.2;filter:blur(16px) saturate(.85)}
+/* a panel over the middle (Inventory, Cells, History) starts where the wider column ends */
+#modal .pop.fl114.w183 .ov114{left:calc(var(--c183,600px) + 34px)}
+/* end v183 css */
+/* v184: a story's picture whole */
+#modal .pop.k112 > .art.w184 > .ar181{filter:blur(14px) brightness(.72) saturate(.95);transform:scale(1.12)}
+/* a poster that can be put off has its ✕ in the band's corner: the picture stands left of it, never under it */
+#modal .pop.k112 > .art.w184:has(> .x111){--xr184:46px}
+#modal .pop.k112 > .art.w184 > .wh184{position:absolute;right:calc(var(--pd184,12px) + var(--xr184,0px));top:var(--pd184,12px);height:calc(100% - 2*var(--pd184,12px));width:var(--pw184);max-width:50%;object-fit:cover;z-index:5;
+	border:2px solid #c9a24a;border-radius:6px;box-shadow:0 0 0 1px #000,0 8px 22px #000c;box-sizing:border-box}
+#modal .pop.k112 > .art.w184 h3{max-width:calc(100% - var(--pw184) - 44px - var(--xr184,0px))}
+#modal .pop.k112 > .art.w184 .when{right:calc(var(--pw184) + 30px + var(--xr184,0px))!important}
+/* end v184 css */
+/* v185: people's pictures, buildings by type */
+.bh181 .vw185{display:flex;gap:6px;margin-right:8px}
+.vb185{font:inherit;font-size:14px;letter-spacing:.05em;padding:7px 12px;border:1px solid #6a4a20;border-radius:6px;background:#1a110c;color:#e7d3a1;cursor:pointer}
+.vb185.on{background:#c9a24a;color:#1a110c;border-color:#c9a24a;font-weight:700}
+.tl181.fb185 img{opacity:.42;filter:grayscale(.7)}
+.tl181.fb185{cursor:zoom-in}
+.tl181.kd185{background:#241710}
+.ks185{min-width:0}
+.ks185 h4{margin-top:4px}
+.bv185 .bg-181{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.bg-181.pg185{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.tl181.pt185 img,.tl181.pt185 .no181{aspect-ratio:5/6}
+.tl181.pt185.y{cursor:default}
+.tl181 small.rl185{font-family:inherit;color:#d9c7a0}
+.pp185 image{pointer-events:none}
+/* end v185 css */
+/* v186: seven menu cards — the whispers line folds inside its card */
+#v-menu .wm108{flex-wrap:wrap;white-space:normal}
+/* end v186 css */
 
 
 

@@ -477,3 +477,8 @@ Things for the owner to judge in the game, newest first, and every [PROPOSED] nu
 ## Moved from HANDOVER.md in Session 109
 
 - [ ] **Governments (v162, Session 92):** open a country on the world map (the panel's ▼) or Who's Who › Officials › 🏛️ Governments, click a meter. **My calls [PROPOSED]:** the blocs and their members, the titles, the weights of the meter (`docs/DECISIONS.md`, Session 92).
+
+## Moved from `HANDOVER.md` in Session 112
+
+- [ ] **Governments bite (v163, Session 93):** open a government's popup (Officials › 🏛️ Governments) › ⚖️ What it does to you; the month's world line stands at the top of that box. **My calls [PROPOSED]:** every number of `V163` and the election years (`docs/DECISIONS.md`, Session 93) — the plan left them to the owner.
+- [ ] **Start here, the charge picker, the money check (v158–v160, Session 90):** open Missions (it opens on 🧭 Start here) and The Circle › The Council › BRING A CHARGE AGAINST…. **My calls [PROPOSED]:** fifteen cards; 24 names a rank before ＋ more; an associate stands under Bone 17. **Merged without the battery** (the owner's word): only the touched tests and `smoke` ran — run `BOTH=1 node run.js full` once before the next big merge.
