@@ -43691,13 +43691,13 @@ KEN140.nominee191=Object.assign({},KEN140.friend,{ic:"✍️",l:"director on pap
 function go191(sec){if(MAPWIN){post(window.opener,{gg:"cmd",c:"go191",a:[sec]});toast("Sent to the management screen.");return;}manage("fin",sec);}
 CMDS.go191=sec=>go191(sec);
 function prjIn191(d){if(!G||!G.v190)return [];return PRJ190.filter(P=>{const X=G.v190.prj[P[0]];return X&&X.dist===d;}).map(P=>({P,X:G.v190.prj[P[0]]}));}
-function pnl191(){if(!G||!G.ui)return;const P=$("#dpanel");if(!P)return;P.querySelectorAll(".pl191").forEach(e=>e.remove());const l=G.ui.level,id=l==="city"?G.ui.sel:l==="sd"?G.ui.sdDistrict:null;if(!id)return;const L=prjIn191(id);if(!L.length)return;
-	const d=document.createElement("div");d.className="pl191";d.innerHTML=`<b>🕊️ THE VIRELLI FOUNDATION</b>`+L.map(({P,X})=>`<button class="pf191" data-fp191="${P[0]}" data-tip="${esc(P[5]||"")} — the Foundation's building, with the family's name on a plaque. Click: its page.">${P[1]} ${esc(P[2])} · ${X.done?"open since "+fmtDate(X.done):"🏗️ ready "+fmtDate(X.d1)}</button>`).join("");
+function pnl191(){if(!G||!G.ui)return;const P=$("#dpanel");if(!P)return;P.querySelectorAll(".pl191").forEach(e=>e.remove());const l=G.ui.level,id=l==="city"?G.ui.sel:l==="sd"?G.ui.sdDistrict:null;if(!id)return;const L=prjIn191(id),NP=G.v192?G.v192.np.filter(N=>N.dist===id):[];/* v192 (in place): the non-profits of the district */if(!L.length&&!NP.length)return;
+	const d=document.createElement("div");d.className="pl191";d.innerHTML=`<b>🕊️ THE VIRELLI FOUNDATION</b>`+NP.map(N=>`<button class="pf191" data-go191="Non-Profits" data-tip="${esc(TIER192[N.t][0]+" non-profit · trust "+Math.round(N.tr)+". Click: its page.")}">${causeOf192(N)[1]} ${esc(N.nm)}</button>`).join("")+L.map(({P,X})=>`<button class="pf191" data-fp191="${P[0]}" data-tip="${esc(P[5]||"")} — the Foundation's building, with the family's name on a plaque. Click: its page.">${P[1]} ${esc(P[2])} · ${X.done?"open since "+fmtDate(X.done):"🏗️ ready "+fmtDate(X.d1)}</button>`).join("");
 	const db=P.querySelector(".db")||P,c=db.querySelector(".pl180")||db.querySelector(".dc106");if(c&&c.parentNode===db)db.insertBefore(d,c.nextSibling);else db.insertBefore(d,db.firstChild);}
 {const _r=renderPanel;renderPanel=function(){const r=_r.apply(this,arguments);try{pnl191();}catch(e){console.warn("v191 panel",e);}return r;};}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-fp191],[data-go191]");if(!t)return;e.preventDefault();go191(t.dataset.go191||"Banks Abroad");});
 /* --- The Books: the money that is in none of the three accounts --- */
-function away191(){const o={ab:0,way:0,ch:0,fn:0,inv:0};try{if(G.v190){o.ab=abroad190();G.v190.mv.forEach(m=>{o.way+=m.net;});G.v190.inv.forEach(z=>{o.inv+=z.amt;});}if(G.v189){G.v189.run.forEach(r=>{o.ch+=r.net;});o.fn=(G.v189.fn&&G.v189.fn.pot)||0;}}catch(e){}o.all=o.ab+o.way+o.ch+o.fn+o.inv;return o;}
+function away191(){const o={ab:0,way:0,ch:0,fn:0,inv:0};try{if(G.v190){o.ab=abroad190();G.v190.mv.forEach(m=>{o.way+=m.net;});G.v190.inv.forEach(z=>{o.inv+=z.amt;});}if(G.v189){G.v189.run.forEach(r=>{o.ch+=r.net;});o.fn=(G.v189.fn&&G.v189.fn.pot)||0;}if(G.v192)G.v192.np.forEach(N=>{o.fn+=N.pot||0;});/* v192 (in place): the daughters' gifts wait there too */}catch(e){}o.all=o.ab+o.way+o.ch+o.fn+o.inv;return o;}
 function line191(){const o=away191();if(!(o.all>0)&&!(G.v190&&Object.keys(G.v190.acc).length))return "";const c=(ic,l,v,sec,tip)=>`<button class="ic82 aw191" data-go191="${sec}" data-tip="${esc(tip)}">${ic} ${l} <b>${money(v)}</b></button>`;
 	return `<div class="ln191"><b>In none of the three accounts: ${money(o.all)}</b>${c("🌍","Abroad",o.ab,"Banks Abroad","In our accounts abroad: neither dirty nor clean until a loan brings it home.")}${c("⏳","On its way",o.way+o.inv,"Banks Abroad","Between a bank and us, or riding as an invoice on a route.")}${c("🏢","In the chain",o.ch,"Shells & Foundation","Moving from shell to shell: it lands clean on its day.")}${c("🕊️","At the Foundation",o.fn,"Shells & Foundation","Anonymous gifts that come back as grants on the 1st.")}</div>`;}
 {const _b=booksPage36;booksPage36=function(){let h=_b.apply(this,arguments);try{const l=line191();if(l){const i=h.indexOf('<div class="v9filt">');h=i>=0?h.slice(0,i)+l+h.slice(i):h+l;}}catch(e){console.warn("v191 books",e);}return h;};}
@@ -43720,6 +43720,185 @@ TUTOR["fin|Banks Abroad"]=HOW190();
 	add("fin|Shells & Foundation","🔗 Linked (v191): money sent through the chain stands on the fronts' books of the month, so the bank's teller counts it too. A money man holds one post — taking a money post leaves The Bench and the other way round. His post and his weakness, and a nominee's company, stand on their own pages.");
 	add("fin|The Books","🌍 Money abroad, on its way, in the shell chain or waiting at the Foundation is in none of the three accounts: the line above the filters counts it, and each chip opens its page.");})();
 /* ===================== end v191 ===================== */
+/* ===================== v192: the Foundation tree — part 1 of docs/NONPROFIT_PLAN.md =====================
+   Daughters under the Virelli Foundation: six ways to open one, five sizes, two money streams (real donors bring clean money;
+   what they bring decides how much dirty money the non-profit can explain), a board of three. [PROPOSED numbers in V192]
+   State G.v192 through v192Fix() {np [{id,nm,c cause,w way,dist,d0,t tier,td,tr trust,don,last,pot,in,sk skim,b board,skel,sc,off,f}], seq, used, beq, q, log, img}.
+   In place (v191): away191 (the daughters' pots), pnl191 (the district's non-profits). */
+const V192={max0:2,maxStep:15,maxAll:12,found:15000,take:60000,priest:5000,wife:25000,rival:120000,rivalRel:-15,priestImg:3,skel:.35,skelTr:25,
+	ratio:1,treas:.03,grow:.15,chair:.012,fall:.12,low:40,skim:[.1,.3,.6],skimTr:[3,0,-4],face:.3,overTr:30,warn:35,scan:25,scanGap:90,scanW:10,scanImg:6,
+	adm:.08,admTreas:.005,admMin:.03,img:50000,beqCh:.2,beqDays:60,beqMin:20000,beqMax:80000,wifeTr:10};
+/* key, icon, name, the name of one founded by us ({D} the district) */
+const CAUSE192=[["youth","⚽","Youth","The Virelli Youth League of {D}"],["hunger","🍲","Hunger","The Virelli Table of {D}"],["health","🩺","Health","The Virelli Health Fund of {D}"],["arts","🎭","Arts","The Virelli Arts Circle of {D}"],
+	["church","⛪","Parish","The Friends of the Parish of {D}"],["vets","🎖️","Veterans","The Virelli Veterans' Hall of {D}"],["housing","🏠","Housing","The Virelli Roof Fund of {D}"],["school","🎓","Education","The Virelli Scholars of {D}"]];
+/* names of charities that were somebody else's */
+const OLD192=["The Lantern Mission","Saint Brendan's Pantry","The Open Door Society","Harbor Light Relief","The Good Neighbor League","Second Mile Outreach","The Elm Street Settlement","Mothers of Mercy Circle","The Workingmen's Aid","Bright Morning Fund","The Samaritan Wheel","Old Mission Benevolent"];
+/* name, clean donors a month at most, dirty money explained with no donors at all, the cost of the step up, months at the size below, trust needed */
+const TIER192=[["Parish",4000,3000,0,0,0],["City",25000,15000,30000,2,50],["State",120000,60000,150000,4,60],["National",600000,250000,750000,8,70],["International",3000000,1000000,4000000,12,80]];
+/* key, icon, name, what it is, [trust, donors as a share of the size] */
+const WAY192=[["found","🖋️","Found it ourselves","Our name on the plate from the first day. Slow to fill, nothing in the cupboard.",[50,0]],
+	["take","🤝","Take over a dying charity","An old name with an empty till: its donors stay, and so does whatever its last treasurer left behind.",[40,.4]],
+	["priest","⛪","The parish priest asks","The Father needs a roof fund or a kitchen. Small, loved, and watched by nobody.",[65,.15]],
+	["wife","💐","A politician's wife wants one","The wife of a man on our payroll wants her name on something good. Her friends give.",[55,.25]],
+	["beq","🕯️","A widow's bequest","A will names the family as the hands for her money. It comes when it comes.",[75,.6]],
+	["rival","🗡️","Buy out a rival's charity","Their good name in the neighbourhood, bought with the brass plate still warm. They will not forget.",[30,.6]]];
+const BOARD192=[["chair192","🎩","Chair","cha","Signs the letters and shakes the hands: real donors come faster."],
+	["treas192","🧾","Treasurer","neg","Keeps the two columns apart: the non-profit explains more dirty money and its grants cost less."],
+	["face192","🌟","Public face","cha","The name people trust: trust grows every month."]];
+Object.assign(FIT98,{chair192:{cha:4,neg:1},treas192:{neg:4,hak:1},face192:{cha:5}});
+Object.assign(MATCH131,{chair192:["priest","politician","doctor","teacher"],treas192:["accountant","banker","notary"],face192:["priest","actor","singer","athlete","doctor"]});
+function v192Fix(){if(!G.v192||typeof G.v192!=="object")G.v192={};const V=G.v192;[["np",[]],["q",[]],["log",[]],["used",{}]].forEach(([k,d])=>{if(V[k]==null||typeof V[k]!=="object")V[k]=d;});["seq","img"].forEach(k=>{if(typeof V[k]!=="number")V[k]=0;});return V;}
+function log192(t){const V=v192Fix();V.log.unshift({d:Math.floor(G.t),t});if(V.log.length>30)V.log.length=30;}
+function mother192(){return !!(G&&G.v189&&G.v189.fn&&G.v189.fn.on!=null);}
+function np192(id){return G.v192?G.v192.np.find(N=>N.id===id)||null:null;}
+function causeOf192(N){return CAUSE192.find(c=>c[0]===N.c)||CAUSE192[0];}
+function maxNp192(){return Math.min(V192.maxAll,V192.max0+Math.floor(Math.max(0,(G.rep&&G.rep.respect)||0)/V192.maxStep));}
+function qk192(day){const D=dateOf(day==null?Math.floor(G.t):day);return D.y+"q"+Math.floor(D.m/3);}
+/* --- the board: three seats a non-profit, one board seat a person --- */
+function bd192(N,k){const n=N.b&&N.b[k];if(!n)return {n:null,sk:0,on:false};let st="idle",dead=false;try{st=crewStatus(n);dead=st==="dead"||!!(rg118(n)||{}).dead;}catch(e){}if(dead){delete N.b[k];return {n:null,sk:0,on:false};}
+	const P=BOARD192.find(p=>p[0]===k),sk=((sk32(n)||{})[P[3]])||1,on=st!=="hurt"&&!/prison|jail|arrest/i.test(st);return {n,sk,on};}
+function seatOf192(n){if(!G||!G.v192)return null;for(const N of G.v192.np)for(const k in (N.b||{}))if(N.b[k]===n)return {N,k};return null;}
+function setBoard192(id,k,n){const N=np192(id),P=BOARD192.find(p=>p[0]===k);if(!N||!P)return;N.b=N.b||{};if(n){const was=seatOf192(n);if(was)delete was.N.b[was.k];N.b[k]=n;log192(`${P[1]} ${n} joins the board of ${N.nm} as ${P[2].toLowerCase()}.`);}else{const o=N.b[k];delete N.b[k];if(o)log192(`${o} leaves the board of ${N.nm}.`);}save();}
+function seatBoard192(id,k){const N=np192(id),P=BOARD192.find(p=>p[0]===k);if(!N||!P)return;const back=()=>{manage("fin","Non-Profits");pop192(id);};seat98({id:"v192:"+id+":"+k,ic:P[1],title:P[2]+" — "+N.nm,sub:"The board of a non-profit — reads "+skn133(P[3]),role:k,put:n=>{setBoard192(id,k,n);},after:back,back});}
+{const _t=titles24;titles24=function(n){const out=_t.apply(this,arguments);try{if(Array.isArray(out)&&G.v192){const s=seatOf192(n);if(s){const P=BOARD192.find(p=>p[0]===s.k);out.push([P[1],P[2]+" of "+s.N.nm,0]);}}}catch(e){}return out;};}
+/* --- the two streams --- */
+function cap192(N){return TIER192[N.t][1];}
+/* dirty money this non-profit explains a month: its size's floor + what real donors gave last month, more with a treasurer */
+function line192(N){const T=bd192(N,"treas192");return Math.round((TIER192[N.t][2]+V192.ratio*(N.last||0))*(1+(T.on?V192.treas*T.sk:0)));}
+function adm192(N){const T=bd192(N,"treas192");return Math.max(V192.admMin,V192.adm-(T.on?V192.admTreas*T.sk:0));}
+function give192(id,amt){const N=np192(id);if(!N)return false;amt=Math.min(Math.round(+amt||0),Math.floor(G.dirty));if(!(amt>0)){toast("Nothing to give.");return false;}const line=line192(N),over=Math.max(0,N.in+amt-line)-Math.max(0,N.in-line);
+	G.dirty-=amt;N.pot+=amt;N.in+=amt;if(over>0){N.tr=Math.max(0,N.tr-over/Math.max(3000,line)*V192.overTr);log192(`${N.nm} took ${money(over)} more than it can explain: trust falls.`);}
+	log192(`An anonymous gift of ${money(amt)} to ${N.nm}.`);toast(`🕊️ ${money(amt)} given without a name. It comes back as grants on the 1st.`);try{renderAll();}catch(e){}return true;}
+/* --- six ways to open one --- */
+function offer192(w){const q=qk192(),r=(k)=>frac(G.seed,"np192",w,q,k);const c=CAUSE192[Math.floor(r("c")*CAUSE192.length)],o={c:c[0],nm:OLD192[Math.floor(r("n")*OLD192.length)]};
+	if(w==="rival"){let g=[];try{g=gangs139();}catch(e){}o.f=g.length?g[Math.floor(r("f")*g.length)]:"";}
+	if(w==="wife"){let B=[];try{B=payB97();}catch(e){}const used=new Set(v192Fix().np.map(N=>N.off).filter(Boolean));B=B.filter(b=>!used.has(b.id));o.b=B[0]||null;}return o;}
+function cost192(w){return w==="found"?V192.found:w==="take"?V192.take:w==="priest"?V192.priest:w==="wife"?V192.wife:w==="rival"?V192.rival:0;}
+/* "" when the way is open today, else what is missing */
+function need192(w,dist){const V=v192Fix();if(!mother192())return "Found the Virelli Foundation first (Shells & Foundation)";if(V.np.length>=maxNp192())return maxNp192()>=V192.maxAll?"Twelve is all a family can watch over":"More respect: "+maxNp192()+" non-profits at respect "+Math.round((G.rep&&G.rep.respect)||0)+", one more every "+V192.maxStep;
+	if((w==="take"||w==="rival")&&V.used[w]===qk192())return "The next one comes up next quarter";
+	if(w==="priest"){if(((G.rep&&G.rep.image)||0)<V192.priestImg)return "Image "+V192.priestImg+": the Father asks a family the parish respects";if(dist&&V.np.some(N=>N.w==="priest"&&N.dist===dist))return "The Father of this district already has his fund";}
+	if(w==="wife"&&!offer192("wife").b)return "A man on our payroll whose wife has no fund yet (Finances › Law)";
+	if(w==="beq"&&!(V.beq&&V.beq.until>=Math.floor(G.t)))return "No will names the family today";
+	if(w==="rival"&&!offer192("rival").f)return "No rival keeps a charity here";
+	const c=cost192(w);if(clean()<c)return "Clean money: "+money(c);return "";}
+function dists192(){try{return prjDists190();}catch(e){return [];}}
+function open192(w,cause,dist){const V=v192Fix(),W=WAY192.find(x=>x[0]===w);if(!W)return null;const D=dists192();if(!dist||!D.includes(dist))dist=D[0];if(!dist){toast("A non-profit stands in a district where we own a house.");return null;}
+	const why=need192(w,dist);if(why){toast("🔒 "+why);return null;}const day=Math.floor(G.t),O=offer192(w),c=cost192(w);
+	if(w==="priest"&&cause!=="church"&&cause!=="hunger")cause="church";if(w==="take"||w==="rival")cause=O.c;if(w==="beq")cause=V.beq.c;if(!CAUSE192.some(x=>x[0]===cause))cause=CAUSE192[0][0];
+	const C=CAUSE192.find(x=>x[0]===cause),dn=dn16(dist);let nm=w==="take"||w==="rival"?O.nm:w==="beq"?"The "+V.beq.sur+" Bequest":w==="wife"?"The "+String(O.b.n).split(" ").slice(-1)[0]+" Family Fund":C[3].replace("{D}",dn);
+	if(V.np.some(N=>N.nm===nm))nm+=" ("+dn+")";if(V.np.some(N=>N.nm===nm))nm+=" "+(V.seq+1);
+	if(c>0){payClean(c);try{book14("other",c);}catch(e){}}
+	const N={id:"np"+(++V.seq),nm,c:cause,w,dist,d0:day,t:0,td:day,tr:W[4][0],don:Math.round(TIER192[0][1]*W[4][1]),last:0,pot:0,in:0,sk:1,b:{},sc:-999};
+	if(w==="take"||w==="rival"){V.used[w]=qk192();if(frac(G.seed,"skel192",N.id)<V192.skel)N.skel=day+60+Math.floor(frac(G.seed,"skelD192",N.id)*90);}
+	if(w==="rival"){N.f=O.f;try{addRel(O.f,V192.rivalRel);}catch(e){}}if(w==="wife")N.off=O.b.id;if(w==="beq"){N.last=V.beq.amt;V.beq=null;}
+	V.np.push(N);log192(`${nm} opens in ${dn} (${W[2].toLowerCase()}).`);try{G.rep.image+=1;}catch(e){}
+	alert({ic:"🕊️",imp:1,cat:"money",title:nm+" opens",lines:[W[3],"A "+TIER192[0][0].toLowerCase()+" non-profit: up to "+money(TIER192[0][1])+" a month from real donors. Give it a board. Image +1."]});try{renderAll();}catch(e){}return N;}
+function close192(id){const V=v192Fix(),N=np192(id);if(!N)return;V.np=V.np.filter(x=>x!==N);log192(`${N.nm} is wound up${N.pot>0?": "+money(N.pot)+" in gifts is lost":""}.`);save();}
+/* --- the five sizes --- */
+function growNeed192(N){if(N.t>=TIER192.length-1)return "As large as a charity gets";const T=TIER192[N.t+1],day=Math.floor(G.t),mo=Math.floor((day-N.td)/30);if(mo<T[4])return T[4]+" months at this size ("+mo+" so far)";if(N.tr<T[5])return "Trust "+T[5]+" (now "+Math.round(N.tr)+")";
+	if(N.don<cap192(N)*.8)return "Real donors at 80% of this size ("+money(Math.round(cap192(N)*.8))+" a month)";
+	if(N.t+1>=2&&BOARD192.some(p=>!bd192(N,p[0]).n))return "A full board of three";if(N.t+1>=3&&v192Fix().np.length<3)return "Three non-profits under the Foundation";
+	if(N.t+1>=4&&!(G.v190&&Object.keys(G.v190.acc||{}).length))return "An account abroad (Banks Abroad)";if(clean()<T[3])return "Clean money: "+money(T[3]);return "";}
+function grow192(id){const N=np192(id);if(!N)return false;const why=growNeed192(N);if(why){toast("🔒 "+why);return false;}const T=TIER192[N.t+1];payClean(T[3]);try{book14("other",T[3]);}catch(e){}N.t++;N.td=Math.floor(G.t);try{G.rep.image+=N.t;}catch(e){}
+	log192(`${N.nm} is now a ${T[0].toLowerCase()} non-profit.`);alert({ic:"🕊️",imp:1,cat:"money",title:N.nm+": "+T[0],lines:["Up to "+money(T[1])+" a month from real donors now, and "+money(T[2])+" explained before the first of them gives. Image +"+N.t+"."]});try{renderAll();}catch(e){}return true;}
+/* --- the 1st of the month --- */
+function month192(day){const V=v192Fix();let raised=0,kept=0,grants=0,work=0;
+	V.np.forEach(N=>{const C=bd192(N,"chair192"),F=bd192(N,"face192"),cap=cap192(N);
+		/* real donors: the month's gifts, our cut, the rest is real work */
+		const r=Math.round(N.don),k=Math.round(r*V192.skim[N.sk]);raised+=r;kept+=k;work+=r-k;N.last=r;
+		if(N.pot>0){const net=Math.round(N.pot*(1-adm192(N)));grants+=net;G.launderedTotal=(G.launderedTotal||0)+N.pot;N.pot=0;}N.in=0;
+		N.tr=Math.max(0,Math.min(100,N.tr+V192.skimTr[N.sk]+(F.on?V192.face*F.sk:0)));
+		if(N.tr<V192.low)N.don=Math.max(0,N.don*(1-V192.fall));else N.don=Math.min(cap,N.don+(cap-N.don)*(V192.grow+(C.on?V192.chair*C.sk:0))*(N.tr/100)+cap*.01);
+		if(N.off){let on=false;try{on=onPay(N.off);}catch(e){}if(!on){N.tr=Math.max(0,N.tr-V192.wifeTr);log192(`${N.nm}: her husband is off our payroll, and her friends give less.`);N.off="";}}
+		if(N.skel&&N.skel<=day){N.skel=0;N.tr=Math.max(0,N.tr-V192.skelTr);V.q.push({k:"scan",id:N.id,why:"skel"});}
+		else if(N.tr<V192.scan&&day-(N.sc||-999)>=V192.scanGap)V.q.push({k:"scan",id:N.id,why:"books"});});
+	const inn=kept+grants;if(inn>0){G.bank+=inn;}V.img+=work;const up=Math.floor(V.img/V192.img);if(up>0){V.img-=up*V192.img;try{G.rep.image+=up;}catch(e){}}
+	if(V.np.length&&(inn>0||work>0))alert({ic:"🕊️",cat:"money",title:`The non-profits brought ${money(inn)}`,lines:[`Real donors gave ${money(raised)}: ${money(kept)} came to the Holdings as fees and rent, ${money(work)} did real work${up?" (image +"+up+")":""}.`,grants?`${money(grants)} of last month's anonymous gifts came back as grants.`:"No anonymous gifts were waiting."]});
+	/* a widow's will, now and then */
+	if(mother192()&&!(V.beq&&V.beq.until>=day)&&V.np.length<maxNp192()&&frac(G.seed,"beq192",day)<V192.beqCh){const sur=(()=>{try{const L=reg118().rows.filter(x=>x.src==="pre"&&!x.minor&&!x.dead);return String(L[Math.floor(frac(G.seed,"beqN192",day)*L.length)].n).split(" ").slice(-1)[0];}catch(e){return "Moretti";}})();
+		V.beq={day,until:day+V192.beqDays,amt:Math.round((V192.beqMin+frac(G.seed,"beqA192",day)*(V192.beqMax-V192.beqMin))/1000)*1000,c:CAUSE192[Math.floor(frac(G.seed,"beqC192",day)*CAUSE192.length)][0],sur};V.q.push({k:"beq"});}}
+function scanPop192(x){const V=v192Fix(),N=np192(x.id);if(!N)return;N.sc=Math.floor(G.t);const T=bd192(N,"treas192"),C=bd192(N,"chair192"),ch=Math.min(85,30+(T.on?T.sk*6:0));
+	popup({id:"scandal192",title:"A Question About a Charity",when:fmtDate(G.t)+" · "+N.nm,
+		text:[x.why==="skel"?`A clerk at the state's charity board has found what the last treasurer of ${N.nm} left behind: three years of receipts for a van nobody has ever seen. It was not ours then. It is ours now.`:`A reporter has set two columns side by side: what ${N.nm} takes in without a name, and what it spends on ${causeOf192(N)[2].toLowerCase()}. The second column is short.`,
+			"The donors are reading the same page. Whatever is done this week decides whether they stay."],
+		choices:[A_("Open its books",(T.on?T.n+" walks them through the ledgers":"We walk them through the ledgers ourselves")+": "+ch+"% that they hold. If they do: trust +15.",()=>{if(frac(G.seed,"scan192",N.id,Math.floor(G.t))*100<ch){N.tr=Math.min(100,N.tr+15);log192(`${N.nm}'s books held.`);}else{N.tr=Math.max(0,N.tr-10);try{G.rep.image-=V192.scanImg;}catch(e){}case189(`${N.nm}: anonymous gifts returned as grants to the family's own companies.`,V192.scanW);log192(`${N.nm}'s books did not hold.`);}}),
+			B_(C.n?"The chair resigns":"A director resigns",(C.n?short22(C.n)+" takes the blame and leaves the board":"A good man takes the blame")+". Trust +20, image −2.",()=>{if(C.n)delete N.b.chair192;N.tr=Math.min(100,N.tr+20);try{G.rep.image-=2;}catch(e){}log192(`A resignation at ${N.nm}.`);}),
+			C_("Wind it up quietly","The plate comes off the door. Its gifts are lost, image −3, and nobody opens a file on a charity that no longer exists.",()=>{try{G.rep.image-=3;}catch(e){}close192(N.id);}),
+			D_("Say nothing","The story runs. A thin money file, and the donors make up their own minds.",()=>{case189(`${N.nm}: a newspaper's table of gifts without a giver.`,Math.round(V192.scanW/2));N.don=Math.round(N.don*.7);log192(`${N.nm} said nothing.`);})]});}
+function beqPop192(){const V=v192Fix(),B=V.beq;if(!B)return;const C=CAUSE192.find(c=>c[0]===B.c);
+	popup({id:"bequest192",title:"A Widow's Will",when:fmtDate(G.t)+" · a lawyer's office on Broadway",
+		text:[`Mrs. ${B.sur} came to the nine o'clock Mass for forty years and sat in the same pew. Her will is two pages long. The second page leaves ${money(B.amt)} "to the Virelli family, who will know what to do with it for the ${C[2].toLowerCase()} of this parish".`,
+			"Her lawyer looks at you over his glasses. He has read the newspapers. He has also read the will."],
+		choices:[A_("In her name","Open the "+B.sur+" Bequest: a non-profit with her name, trust "+WAY192[4][4][0]+" from the first day. Choose its district within "+V192.beqDays+" days (Finances › Non-Profits).",()=>{log192(`Mrs. ${B.sur}'s will waits for a district.`);}),
+			B_("Into the Foundation","The money joins the mother's programmes: "+money(Math.round(B.amt/2))+" lands clean, image +1.",()=>{G.bank+=Math.round(B.amt/2);try{G.rep.image+=1;}catch(e){}V.beq=null;log192(`Mrs. ${B.sur}'s money joined the Foundation.`);}),
+			C_("Give it to the parish","Every dollar to the Father, in front of everybody. Image +3.",()=>{try{G.rep.image+=3;}catch(e){}V.beq=null;log192(`Mrs. ${B.sur}'s money went to the parish.`);})]});}
+function flush192(){if(MAPWIN||!G||!G.v192)return;const V=v192Fix();if(!V.q.length||$("#modal").classList.contains("on"))return;const x=V.q.shift();try{if(x.k==="scan")scanPop192(x);else if(x.k==="beq")beqPop192();}catch(e){console.warn("v192 pop",e);}}
+function daily192(day){if(!G.v192&&!mother192())return;const V=v192Fix();if(V.beq&&V.beq.until<day)V.beq=null;if(dateOf(day).d===1&&day>0)month192(day);flush192();}
+{const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);if(MAPWIN)return r;try{daily192(day);}catch(e){console.warn("v192",e);}return r;};}
+/* --- the page: Finances › The Books › Non-Profits --- */
+const HOW192=()=>`The Foundation is the mother; under it stand daughters, each with a cause, a district and a size.
+🚪 Six ways to open one: found it (${money(V192.found)}), take over a dying charity (${money(V192.take)}; donors stay, and perhaps a secret), the parish priest asks (${money(V192.priest)}, image ${V192.priestImg}), a politician's wife (${money(V192.wife)}, a man on our payroll), a widow's bequest (free, when a will names us), a rival's charity (${money(V192.rival)}; they will not forget). How many: ${V192.max0}, and one more every ${V192.maxStep} respect, ${V192.maxAll} at most.
+📈 Five sizes: ${TIER192.map(T=>T[0]+" "+money(T[1])).join(" → ")} a month from real donors. A step up costs clean money and needs months, trust, donors at 80%, later a full board, three non-profits and an account abroad.
+💵 Two streams. Real donors give clean money every month: OUR CUT (${V192.skim.map(x=>Math.round(x*100)+"%").join(" / ")}) comes to the Holdings, the rest does real work (image +1 every ${money(V192.img)}). 💰 Anonymous gifts are dirty money: a non-profit explains its size's floor plus what real donors gave last month, and gives it back as grants on the 1st (${Math.round(V192.adm*100)}% kept). More than that costs trust.
+🎩 A board of three: the chair brings donors faster, the treasurer explains more and keeps less, the public face raises trust every month. One board seat a person.
+⚠️ Trust under ${V192.low}: donors leave. Under ${V192.scan}: a question in the paper. [PROPOSED numbers]`;
+function card192(N){const C=causeOf192(N),line=line192(N),left=Math.max(0,line-N.in),nb=BOARD192.filter(p=>bd192(N,p[0]).n).length,g=growNeed192(N);
+	return `<div class="np192 ${N.tr<V192.warn?"lo":N.tr>=60?"on":""}" data-np192="${N.id}" data-tip="Open its file: the board, our cut, gifts, the step up."><div class="nh192"><i>${C[1]}</i><b>${esc(N.nm)}</b></div>
+		<small>${TIER192[N.t][0]} · ${esc(C[2])} · ${esc(dn16(N.dist))}</small><small>trust ${meter192(N.tr)} ${Math.round(N.tr)}</small>
+		<small>💵 <b>${money(Math.round(N.don))}</b> / ${money(cap192(N))} a month</small><small>💰 explains <b>${money(left)}</b> more this month</small>
+		<small>🎩 board ${nb} / 3${g?"":` · <span class="good">⬆ ready to grow</span>`}${N.pot>0?" · 🕊️ "+money(N.pot)+" waiting":""}</small></div>`;}
+function meter192(t){t=Math.round(Math.max(0,Math.min(100,t)));return `<span class="mt188 ${t<V192.warn?"b":t<60?"m":""}"><i style="width:${t}%"></i></span>`;}
+function page192(){const V=v192Fix(),M=mother192(),D=dists192(),mx=maxNp192(),don=V.np.reduce((t,N)=>t+N.don,0),left=V.np.reduce((t,N)=>t+Math.max(0,line192(N)-N.in),0),pot=V.np.reduce((t,N)=>t+N.pot,0),low=V.np.length?Math.min(...V.np.map(N=>N.tr)):null;
+	let h=head10("fin","Finances","Non-Profits: daughters of the Virelli Foundation — real donors bring clean money, and what they bring decides how much dirty money a non-profit can explain.");
+	h+=sum10([card10("💰","Dirty cash",money(G.dirty),"bad"),card10("🕊️","Non-profits",V.np.length+" / "+mx),card10("💵","Real donors a month",money(Math.round(don)),"ok"),card10("🧾","Explained (left this month)",money(left)),card10("⏳","Waiting as grants",money(pot)),card10("🤝","Lowest trust",low==null?"—":String(Math.round(low)),low!=null&&low<V192.warn?"bad":"")]);
+	h+=`<div class="rw188 rw192"><div class="card bx188"><b>🌳 The Foundation's tree ${ii(HOW192())}</b><div class="mo192" data-go191="Shells & Foundation" data-tip="The mother: its programmes and its own gifts stand on Shells & Foundation.">🕊️ <b>The Virelli Foundation</b> <span>${M?"the mother · since "+fmtDate(G.v189.fn.on):"not founded yet"}</span></div>`
+		+(V.np.length?`<div class="tg192">${V.np.map(card192).join("")}</div>`:`<div class="fr188"><span>${M?"No daughter yet. Open the first one on the right.":"Found the Virelli Foundation first: the daughters stand under it."}</span><span></span>${M?"":`<button class="btn gold" data-go191="Shells & Foundation">GO</button>`}</div>`)
+		+V.log.slice(0,3).map(l=>`<div class="fr188 lg188"><span>${fmtDate(l.d)}</span><span>${esc(l.t)}</span><span></span></div>`).join("")+`</div>`;
+	h+=`<div class="card bx188"><b>🚪 Open a non-profit ${ii("Choose the cause and the district, then the way in. A way that brings its own cause (an old charity, a will, the Father's fund) keeps it.")}</b>
+		<div class="fr188"><span>Cause</span><span><select id="nc192">${CAUSE192.map(c=>`<option value="${c[0]}">${c[1]} ${esc(c[2])}</option>`).join("")}</select></span><span></span></div>
+		<div class="fr188"><span>District</span><span>${D.length?`<select id="nd192">${D.map(d=>`<option value="${esc(d)}">${esc(dn16(d))}</option>`).join("")}</select>`:"a district where we own a house"}</span><span></span></div>`
+		+WAY192.map(W=>{const why=need192(W[0],D[0]),O=W[0]==="take"||W[0]==="rival"||W[0]==="wife"?offer192(W[0]):null,c=cost192(W[0]);let x="";
+			if(!why&&O){if(W[0]==="wife")x=" — the wife of "+esc(O.b.n);else x=" — "+esc(O.nm)+" ("+esc((CAUSE192.find(q=>q[0]===O.c)||[])[2]||"")+(O.f?", of "+esc((FAC[O.f]||{}).n||O.f):"")+")";}
+			if(!why&&W[0]==="beq"&&V.beq)x=" — Mrs. "+esc(V.beq.sur)+", "+money(V.beq.amt)+", until "+fmtDate(V.beq.until);
+			return `<div class="fr188 wy192"><span data-tip="${esc(W[3])}">${W[1]} <b>${esc(W[2])}</b>${x}</span><span>${why?`<span class="lk192">🔒 ${esc(why)}</span>`:"trust "+W[4][0]+" · donors "+Math.round(W[4][1]*100)+"%"}</span>${why?"<span></span>":`<button class="buy g" data-nw192="${W[0]}">${c?money(c):"ACCEPT"}</button>`}</div>`;}).join("")+`</div></div>`;
+	return h;}
+function pop192(id){const N=np192(id);if(!N)return;const C=causeOf192(N),line=line192(N),left=Math.max(0,line-N.in),g=growNeed192(N),T=TIER192[Math.min(TIER192.length-1,N.t+1)],W=WAY192.find(w=>w[0]===N.w);
+	const body=`<p class="pp192">${TIER192[N.t][0]} non-profit · ${esc(C[2])} · ${esc(dn16(N.dist))} <button class="lnk" data-pm192="${esc(N.dist)}" data-tip="Show it on the map">📍</button> · opened ${fmtDate(N.d0)} (${esc(W[2].toLowerCase())}) · trust ${meter192(N.tr)} <b>${Math.round(N.tr)}</b></p>
+		<div class="pb192">${BOARD192.map(([k,ic,nm,sk,what])=>{const X=bd192(N,k);return `<div class="bp134 ${X.n?(X.on?"on":"lo"):"vac"}"><div class="bh134"><i>${ic}</i><b>${esc(nm)}</b></div><div class="bw134">${X.n?`${picBox("person:"+X.n,"","pk125")}<span><b class="pn24" data-p24="${esc(X.n)}">${esc(short22(X.n))}</b><small>${skn133(sk)} <b>${X.sk}</b></small></span>`:`<span class="vc134">VACANT</span><small>reads ${skn133(sk)}</small>`}</div><div class="be134">${esc(what)}</div>
+			<div class="bb134"><button class="buy g" data-bs192="${k}">${X.n?"CHANGE":"🪑 SEAT SOMEONE"}</button>${X.n?`<button class="buy r" data-bx192="${k}">STAND DOWN</button>`:""}</div></div>`;}).join("")}</div>
+		<div class="pr192"><div><b>💵 Real donors</b><span>${money(Math.round(N.don))} a month of ${money(cap192(N))} · last month ${money(N.last||0)}</span>
+			<span>Our cut: ${V192.skim.map((x,i)=>`<button class="btn ${N.sk===i?"gold":"ghost"}" data-sk192="${i}" data-tip="${Math.round(x*100)}% comes to the Holdings as fees and rent; the rest does real work. Trust ${V192.skimTr[i]>=0?"+":""}${V192.skimTr[i]} a month.">${["Honest","Usual","Greedy"][i]} ${Math.round(x*100)}%</button>`).join(" ")}</span></div>
+		<div><b>💰 Anonymous gifts</b><span>explains ${money(line)} a month · ${money(left)} left · ${Math.round(adm192(N)*100)}% kept · ${money(N.pot)} waiting</span>
+			<span><input type="number" min="0" step="1000" id="ga192" value="${Math.min(Math.floor(G.dirty),left)}" style="width:130px"> <button class="btn gold" id="gg192">GIVE</button></span></div>
+		<div><b>⬆ The next size</b><span>${N.t>=TIER192.length-1?"International: as large as a charity gets.":T[0]+": up to "+money(T[1])+" a month from real donors"}</span>
+			<span>${g?`<span class="lk192">🔒 ${esc(g)}</span>`:`<button class="buy g" data-gw192="${N.id}">⬆ ${esc(T[0].toUpperCase())} ${money(T[3])}</button>`}</span></div></div>`;
+	pop62("np192:"+id,{ic:C[1],kick:"A NON-PROFIT OF THE FOUNDATION",title:esc(N.nm),body,foot:`<button class="buy r" data-cl192="1" data-tip="Wind it up. Gifts still waiting are lost.">✕ WIND IT UP</button>${btn62("CLOSE")}`,w:1240,cls:"po192"});
+	const M=s=>$$("#modal "+s),again=()=>{try{renderPage("fin");}catch(e){}pop192(id);};
+	M("[data-bs192]").forEach(b=>b.onclick=()=>seatBoard192(id,b.dataset.bs192));M("[data-bx192]").forEach(b=>b.onclick=()=>{setBoard192(id,b.dataset.bx192,null);again();});
+	M("[data-sk192]").forEach(b=>b.onclick=()=>{N.sk=+b.dataset.sk192;save();again();});const gg=$("#modal #gg192");if(gg)gg.onclick=()=>{give192(id,+($("#modal #ga192")||{}).value||0);again();};
+	M("[data-gw192]").forEach(b=>b.onclick=()=>{if(grow192(id))again();});M("[data-pm192]").forEach(b=>b.onclick=()=>{$("#modal").classList.remove("on");showOnMap(b.dataset.pm192);});
+	M("[data-cl192]").forEach(b=>b.onclick=()=>{close192(id);$("#modal").classList.remove("on");try{renderPage("fin");}catch(e){}});}
+function bind192(){try{v10Common("fin");}catch(e){}$$("#v-fin [data-np192]").forEach(b=>b.onclick=()=>pop192(b.dataset.np192));
+	$$("#v-fin [data-nw192]").forEach(b=>b.onclick=()=>{open192(b.dataset.nw192,($("#nc192")||{}).value,($("#nd192")||{}).value);try{renderPage("fin");}catch(e){}});}
+addSec26("fin","The Books","Non-Profits");
+extPage26("fin","Non-Profits",()=>page192(),bind192);ICON26["Non-Profits"]="🌳";
+TUTOR["fin|Non-Profits"]=HOW192();
+DEAL72.push(["#v-fin [data-nw192]",b=>{const W=WAY192.find(w=>w[0]===b.dataset.nw192),c=W?cost192(W[0]):0;if(!W||!c)return null;return {ic:W[1],kick:"A NON-PROFIT OF THE FOUNDATION",title:W[2],lines:[["The papers, the plate and the first month",c]],pay:c,tiles:[["Trust",String(W[4][0])],["Donors","start at "+Math.round(W[4][1]*100)+"%"],["Paid from","the clean money"]],ok:"OPEN IT"};}]);
+DEAL72.push(["#modal [data-gw192]",b=>{const N=np192(b.dataset.gw192);if(!N||N.t>=TIER192.length-1)return null;const T=TIER192[N.t+1];return {ic:"⬆",kick:"A LARGER CHARITY",title:N.nm+": "+T[0],lines:[["The registration and the larger office",T[3]]],pay:T[3],tiles:[["Real donors","up to "+money(T[1])+" a month"],["Explains",money(T[2])+" before donors"],["Image","+"+(N.t+1)]],ok:"GROW"};}]);
+/* Needs you: a non-profit the donors are leaving; the whisper: the mother has no daughter */
+KIND117.np192={sp:"fin",st:"TRUSTED",c:"i",v:["{L}, people have stopped trusting {a}. The donors are leaving.","{a} smells wrong to the neighbourhood, {L}. Less in, more real work — or a face people believe.","The paper will ask about {a} soon, {L}."]};
+function low192(){return G&&G.v192?G.v192.np.filter(N=>N.tr<V192.warn):[];}
+{const _na=needsAll64;needsAll64=function(){const out=_na.apply(this,arguments);try{const L=low192();if(L.length)out.push({id:"np192",ic:"🕊️",lv:"wat",u:20,t:L.length===1?L[0].nm+" is losing trust":L.length+" non-profits are losing trust",s:"Under "+V192.low+" the donors leave; under "+V192.scan+" the paper asks. An honest cut, a public face, fewer anonymous gifts.",go:["tab","fin","Non-Profits"]});}catch(e){}return out;};}
+{const _i=items117;items117=function(x){try{if(kOf117(x)==="np192")return low192().map(N=>it117("np192:"+N.id,causeOf192(N)[1],N.nm,"trust "+Math.round(N.tr),{go:{tab:"fin",sec:"Non-Profits",sel:[`.view.page.on [data-np192="${N.id}"]`],txt:"Open its file: the cut, the face, the gifts"}}));}catch(e){}return _i.apply(this,arguments);};}
+MIS108.push({id:"np192",ic:"🌳",not:"fin|Non-Profits",when:()=>{try{return mother192()&&!(G.v192&&G.v192.np.length)&&dists192().length>0;}catch(e){return false;}},t:()=>"The Foundation stands alone. A daughter under it — a youth league, a kitchen, the Father's roof fund — brings real donors, and real donors bring clean money every month.",
+	go:()=>{manage("fin","Non-Profits");setTimeout(()=>spot107(".view.page.on [data-nw192]","Open the first one"),350);}});
+/* each pop-up its own picture (v187) */
+const SX192={scandal192:["A Question About a Charity","a small charity office at night, a reporter's notebook open on a desk beside two columns of figures, a brass plate on the door, a treasurer standing in the doorway with his coat still on"],
+	bequest192:["A Widow's Will","a lawyer's office with tall windows on Broadway, a two-page will on a green blotter, an empty church pew remembered in a framed photograph, a lawyer looking over his glasses"]};
+{const _c=chain184;chain184=function(o,mood,kind){const c=_c.apply(this,arguments);try{const id=String(o&&o.id||"");if(SX192[id]&&!c.includes("story_"+id))c.unshift("story_"+id);}catch(e){}return c;};}
+{const _r=rows187;rows187=function(){return _r.apply(this,arguments).concat(Object.keys(SX192).map(k=>({k:"story_"+k,n:"Non-profits · "+SX192[k][0],d:SX192[k][1]})));};}
+/* ===================== end v192 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -48292,6 +48471,30 @@ body.fs81b #mo182{visibility:hidden!important}
 #v-fin .ln191>b{color:#e8cf8a;margin-right:4px}
 #v-fin .ln191 .aw191{cursor:pointer}
 /* end v191 css */
+/* v192: the Foundation tree */
+#v-fin .rw192{grid-template-columns:1.7fr 1fr}
+#v-fin .mo192{display:flex;gap:10px;align-items:baseline;justify-content:center;margin:4px auto 10px;padding:8px 18px;width:max-content;border:1px double #c9a24a;border-radius:10px;background:#1c120d;font-size:17px;color:#f3e3b4;cursor:pointer}
+#v-fin .mo192 span{font-size:13px;color:#d8c69a}
+#v-fin .tg192{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:8px}
+.np192{display:flex;flex-direction:column;gap:3px;padding:9px 11px;border:1px solid #6b5236;border-radius:9px;background:linear-gradient(#2a1c17,#1b120f);cursor:pointer;min-width:0}
+.np192:hover{border-color:#e8cf8a}
+.np192.on{border-color:#4f9a6a}
+.np192.lo{border-color:#b8402e}
+.np192 .nh192{display:flex;gap:8px;align-items:center;min-width:0}
+.np192 .nh192 i{font:normal 22px/1 serif}
+.np192 .nh192 b{font:700 15px Georgia,serif;color:#f3e3b4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np192 small{font-size:13px;color:#e9d9b4}
+.np192 .mt188{width:70px}
+#v-fin .wy192{grid-template-columns:1.6fr 1fr auto}
+.lk192{color:#ffd9a0;font-size:13px}
+.po192 .pp192{margin:0 0 10px}
+.po192 .pb192{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.po192 .pb192 .bp134{min-height:0}
+.po192 .pr192{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.po192 .pr192>div{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid #6b5236;border-radius:9px;background:#1c120d}
+.po192 .pr192>div>b{color:#e8d5a0;font-size:16px}
+.po192 .pr192>div>span{font-size:14px;color:#e9d9b4}
+/* end v192 css */
 
 
 
