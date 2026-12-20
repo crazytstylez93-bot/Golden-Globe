@@ -3337,5 +3337,5 @@ Every area of the map in view — continent, country, state / province, city (a 
 
 **My calls:** the pictures' one varying leader (Caio C. Ferreira) is fixed with this — the townsman whose name collided is now the same in every game; a person's clothes (`role75`) are fixed too, where v186 had left them.
 
-**Tests.** `v196.js` 9 checks at both heights (group `people`). RUN196
+**Tests.** `v196.js` 9 checks at both heights (group `people`). `same25.js` against the commit before: 0 names changed, 0 gone. `dup.js` 0 twice, `reach.js` only the three kept names. The full battery: 182 tests at 1440 and at 1294, all passed in the end. Four tests failed on the way: `v157` (it needs the people of its own seed: the test sets `G.v196={fix:0}`), `v144` (a real bug, fixed in `alert` in place: with thirty important alerts the newest was dropped, now the oldest goes), `v76` and `v109` (they test the drawn portraits and met the 217 painted pictures: both now empty the picture table first).
 
