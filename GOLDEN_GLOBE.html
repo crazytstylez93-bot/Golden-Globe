@@ -2066,7 +2066,7 @@ details.lb33.dd36>summary{grid-template-columns:44px minmax(150px,260px) 1fr min
 <script>
 /* ================= GOLDEN GLOBE — DATA ================= */
 "use strict";
-const BUILD_ID = "v203 (2026-12-21)";
+const BUILD_ID = "v204 (2026-12-21)";
 
 /* ---------- products (US DISTRIBUTION TAB / PRODUCTION INFO) ---------- */
 const PRODUCTS = [
@@ -9598,7 +9598,8 @@ function age22(p){return Math.floor((G.t-p.b)/365.25);}
 function adult22(p){return age22(p)>=18;}
 function first22(n){n=String(n||"");if(n===NONNA22)return "Nonna";const m=n.match(/“([^”]+)”/);return m?m[1]:n.replace(/^(Uncle|Aunt) /,"").split(" ")[0];}
 function short22(n){const m=String(n).match(/“([^”]+)”/);return m?m[1]+" "+String(n).split(" ").slice(-1)[0]:String(n).replace(/^(Uncle|Aunt) /,"");}
-function att22(a){return a>=2?["▮▮▮▮▮","Wants in","#ff5a46"]:a===1?["▮▮▮▮▯","Open to it","#e8a24a"]:a===0?["▮▮▮▯▯","Stays out","#bba77a"]:a===-1?["▮▮▯▯▯","Against it","#7aa2d6"]:["▮▯▯▯▯","Never","#4a7ad6"];}
+function att22(a){/* v204 (in place): the five bars are a drawn meter (pull204), in the house colours */const R=a>=2?[5,"Wants in","#e9c46a"]:a===1?[4,"Open to it","#d4af37"]:a===0?[3,"Stays out","#b9a06a"]:a===-1?[2,"Against it","#a4695a"]:[1,"Never","#9c2f3a"];return [pull204(R[0],R[1],R[2]),R[1],R[2]];}
+function pull204(n,w,c){let h="";for(let i=1;i<=5;i++)h+=`<span class="${i<=n?"on":""}" style="--i:${i}"></span>`;return `<span class="pl204 p${n}" style="--c:${c}" data-pl204="${n}" data-tip="${esc("The pull of the life: "+w+" ("+n+" of 5).")}">${h}</span>`;}
 function famLog22(x){const F=G.fam22;F.log.push({d:Math.floor(G.t),x});if(F.log.length>200)F.log.splice(0,F.log.length-200);}
 function trust22(n){return G.trust[n]!=null?G.trust[n]:80;}
 /* the roles a person holds */
@@ -9692,7 +9693,7 @@ function node22(p){const P=G.fam22.p,kids=Object.values(P).filter(c=>(c.par||[])
 function famPage22(){const F=G.fam22,P=Object.values(F.p),ppl=P.filter(p=>p.n!=="Luis Virelli"),ad=ppl.filter(adult22),FF=G.ui.ff22||"all";
 	let h=head10("crew","Family & Crew","The Virelli family, from Nonna down. Click a grown-up to give them a place — on paper, at a company or in the crew.");
 	h+=sum10([card10("🏠","Family",ppl.length),card10("🧑","Adults",ad.length),card10("🧒","Minors (family only)",ppl.length-ad.length),card10("🦴","In the business",ppl.filter(p=>inBiz22(p.n)).length),card10("⚖️","On paper (legal)",ppl.filter(p=>onPaper22(p.n)).length),card10("♥","Average trust",ppl.length?Math.round(ppl.reduce((s,p)=>s+trust22(p.n),0)/ppl.length):0),card10("👶","Born since 2025",ppl.filter(p=>p.from==="born").length),card10("🇮🇹","From Italy",ppl.filter(p=>["italy","friend"].includes(p.from)).length)]);
-	h+=`<div class="v12f">${[["all","☰ Everyone"],["adult","🧑 Adults"],["minor","🧒 Minors"],["biz","🦴 In the business"],["paper","⚖️ On paper"],["like","▮▮▮▮ Open to the life"],["dis","▮▮ Against it"],["italy","🇮🇹 From Italy"]].map(([k,l])=>`<button class="btn ${FF===k?"gold":"ghost"}" data-ff22="${k}">${l}</button>`).join("")}
+	h+=`<div class="v12f">${[["all","☰ Everyone"],["adult","🧑 Adults"],["minor","🧒 Minors"],["biz","🦴 In the business"],["paper","⚖️ On paper"],["like",att22(1)[0]+" Open to the life"],["dis",att22(-1)[0]+" Against it"],["italy","🇮🇹 From Italy"]].map(([k,l])=>`<button class="btn ${FF===k?"gold":"ghost"}" data-ff22="${k}">${l}</button>`).join("")}
 		<button class="buy g" id="imp22" style="margin-left:auto">🇮🇹 SEND FOR FAMILY FROM ITALY</button></div>`;
 	const roots=P.filter(p=>p.g===0&&!p.inl&&p.from==="orig"),ita=P.filter(p=>["italy","friend"].includes(p.from)&&!p.inl&&!(p.par||[]).length);
 	h+=`<div class="tw22"><ul class="tree22"><li><div class="fc22"><div class="rt22">🏠 The Virelli family</div></div><ul>${roots.map(node22).join("")}${ita.length?`<li><div class="fc22"><div class="rt22">🇮🇹 From the old country</div></div><ul>${ita.map(node22).join("")}</ul></li>`:""}</ul></li></ul></div>`;
@@ -34230,8 +34231,8 @@ function miss117(out){const V=G.v117,day=day117();
 	try{const mine=[...new Set((G.own||[]).map(o=>o.dist).concat(((G.sc24||{}).crews||[]).map(c=>c.dist)))].filter(d=>G.heat&&G.heat[d]>=V117.heat).sort((a,b)=>G.heat[b]-G.heat[a]);
 		need117(out,"heat117","🔥","hot",62,mine.length===1?"Heat in "+dN117(mine[0]):"Heat in "+mine.length+" districts",`Over ${V117.heat}: lines there earn 30% less and raids come sooner.`,mine.map(d=>it117("h:"+d,"🔥",dN117(d),`heat ${Math.round(G.heat[d])} · ${(G.own||[]).filter(o=>o.dist===d).length} of our buildings`,{go:{tab:"fin",sec:"Risk & Heat",txt:dN117(d)}})));}catch(e){}
 	try{const f=Math.round(G.heatFed||0);if(f>=V117.fed)need117(out,"fed117","🦅","hot",64,"Federal heat "+f,"The federals read our name. Higher ranks on the payroll cool it.",[it117("fed","🦅","Federal heat "+f,`Over ${V117.fed}: cases grow faster and the agencies share files`,{go:{tab:"fin",sec:"Risk & Heat",txt:"Federal heat"}})]);}catch(e){}
-	try{const low=G.crew.filter(n=>n!=="Luis Virelli"&&crewStatus(n)!=="dead"&&v10LoyOf(n)<V117.loy).sort((a,b)=>v10LoyOf(a)-v10LoyOf(b));
-		need117(out,"loy117","💔","wat",57,low.length===1?short22(low[0])+" is losing faith":low.length+" men are losing faith",`Loyalty under ${V117.loy}: they may quit, talk or change sides.`,low.slice(0,40).map(n=>it117("l:"+n,"💔",n,`loyalty ${Math.round(v10LoyOf(n))} — a gift, a talk, a step up`,{face:n,go:{pop:()=>prof24(n),sel:['#modal .so110','#modal [data-so110]'],txt:"Click: SOCIAL — win "+him53(n)+" back"}})));}catch(e){}
+	try{/* v204 (in place): who drifts, in which house, and why (low204) */const L=low204(),low=L.map(x=>x.n);
+		need117(out,"loy117","💔",L.some(x=>x.risk)?"hot":"wat",L.some(x=>x.risk)?66:57,low.length===1?short22(low[0])+" is losing faith":low.length+" of ours are losing faith",`Loyalty under ${V204.warn}: under ${V50.walk} a broken promise makes them walk, and a house under ${V50.leak} talks.`,L.slice(0,40).map(x=>it117("l:"+x.n,"💔",x.n,`${x.house} ${x.v} — ${x.why}`,{face:x.n,go:{pop:()=>prof24(x.n),sel:['#modal .so110','#modal [data-so110]'],txt:"Click: SOCIAL — win "+him53(x.n)+" back"}})));}catch(e){}
 	try{const D=dateOf(day);if(D.d>=V117.wageDay){const H=((G.v64||{}).hist||[]).slice(-1)[0],need=H?Math.round(H.out||0):0,have=Math.round(clean()+G.dirty);
 		if(need>0&&have<need)need117(out,"wage117","💵","hot",66,"Next month's bills are short",`Last month cost ${money(need)}; you hold ${money(have)}.`,[it117("w","💵",`${money(need-have)} short for the 1st`,`last month's bills ${money(need)} · you hold ${money(have)} — wages, payroll and rent are paid on the 1st`,{due:day+(dateOf(day).dim||30)-D.d+1,go:{tab:"fin",sec:"The Budget",txt:"Budget"}})]);}}catch(e){}
 	try{const E=Object.entries(V.es);need117(out,"seat117","🪑","wat",60,E.length===1?E[0][1].r+" is empty":E.length+" seats are empty",`Left empty by a death, an arrest or a man who left.`,E.map(([key,e])=>it117("s:"+key,"🪑",e.r,`${short22(e.was)} ${e.why} on ${fmtDate(e.d,1)} — the chair is empty`,{face:e.was,go:{tab:"crew",sec:key.startsWith("cp|")?"Capos":key.startsWith("cm|")?"Commanders":e.tab||"Organigram",sel:key.startsWith("cp|")?[`.view.page.on [data-cr122="${key.slice(3)}"]`,'.view.page.on [data-sw122^="state|"]','.view.page.on [data-cp122]']:key.startsWith("cm|")?[`.view.page.on [data-sw122="city|${key.slice(3)}"]`,'.view.page.on [data-sw122^="city|"]']:undefined,txt:key.startsWith("cp|")?"Click: seat the next capo":key.startsWith("cm|")?"Click: seat the next Set Commander":e.r.split(" · ")[0]}})));}catch(e){}
@@ -44252,6 +44253,130 @@ function sib203(g){try{const P=g&&g.fam22&&g.fam22.p;if(!P||!P["Luis Virelli"])r
 	const N=P[NONNA22];if(N&&/^Great aunt and guardian\./.test(N.who||""))N.who=N.who.replace(/^Great aunt and guardian\./,"Your grandmother, Sofia's mother.");}catch(e){}}
 {const _up=upgrade;upgrade=function(){const g=_up.apply(this,arguments);sib203(g);return g;};}
 /* ===================== end v203 ===================== */
+/* ===================== v204: a word behind you — introductions, where loyalty comes from, the oath, who drifts =====================
+   1. INTRODUCTIONS. A contact with an outfit knows people inside it (knows204) and can open doors (doors204): his own house at first hand,
+      the people above it and one old friend elsewhere at second hand (weaker odds). 🤝 VOUCH on a person's file opens the sheet (vouch204);
+      a sit-down that goes well (ask204) opens the outfit in the Deal Book and The Plug for V204.days — the word has an end date.
+      Burn the outfit or cancel its orders and the one who vouched pays in trust (burn204).
+   2. WHERE LOYALTY COMES FROM: why204(n,o) — shown on hover over a loyalty ring and on the person's file.
+   3. THE OATH: joining Bone 17 or taking the blood oath shows its own card once a person (oath204).
+   4. WHO DRIFTS: low204() names the person, the house, the number and the why (the Needs-you row, in place) and a monthly alert (warn204).
+   State: G.v204 through v204Fix() — never filled in newState. Numbers: V204 [PROPOSED]. */
+const V204={trust:70,cost:4,wait:30,base:40,perTrust:1,cha:3,resp:.3,rel:.25,second:20,min:10,max:92,gain:12,floor:5,failRel:3,days:360,offer:30,cut:.05,burnTrust:25,cancelTrust:8,warn:45,again:60,know:3,alerts:3};
+const X204={xita:["cosa","camorra","ndr"],xdom:["sinaloa"]};
+let CAUSE204="";
+function v204Fix(){if(!G.v204||typeof G.v204!=="object")G.v204={};const V=G.v204;["in","no","why","oath","warn"].forEach(k=>{if(!V[k]||typeof V[k]!=="object")V[k]={};});return V;}
+function in204(org){try{const V=G.v204,x=V&&V.in&&V.in[org];return !!(x&&x.st==="open"&&x.until>G.t);}catch(e){return false;}}
+function he204(n){return gender53(n)==="f"?"she":"he";}
+function oid204(n){let o="";if(!n||n==="Luis Virelli")return "";try{const W=who24(n);if(W&&W.riv)o=W.riv.fac;}catch(e){}
+	if(!o||!FAC[o]){try{o=orgOf32(n)||"";}catch(e){}}if(!o||!FAC[o]){try{const R=rg118(n);if(R&&R.org&&FAC[R.org])o=R.org;}catch(e){}}
+	return FAC[o]&&FAC[o].kind!=="own"&&FAC[o].kind!=="broker"?o:"";}
+/* the doors a person can open: [{org,hand:1|2,how}] */
+function doors204(n){const o=oid204(n),out=[],add=(org,hand,how)=>{if(org&&FAC[org]&&FAC[org].kind!=="own"&&FAC[org].kind!=="broker"&&!out.some(x=>x.org===org))out.push({org,hand,how});};
+	if(o){add(o,1,"own house");chain(o).slice(1).forEach(x=>add(x,2,"the people above "+FAC[o].n));
+		const L=Object.keys(FAC).filter(f=>(FAC[f].kind==="gang"||FAC[f].kind==="biker")&&f!==o);if(L.length)add(L[Math.floor(frac(G.seed,"door204",n)*L.length)],2,"an old friend there");}
+	else{let x="";try{x=orgOf32(n)||"";}catch(e){}const L=(X204[x]||[]).filter(f=>FAC[f]);if(L.length)add(L[Math.floor(frac(G.seed,"door204",n)*L.length)],2,x==="xita"?"family in the old country":"the people he buys from");}
+	return out;}
+/* who a person knows inside the own outfit: the people he works beside, and more of the house the more he trusts us */
+function knows204(n){const o=oid204(n),out=[],seen=new Set([n]),add=(x,how)=>{if(!x||x==="?"||seen.has(x))return;seen.add(x);out.push({n:x,how});};
+	if(!doors204(n).length)return out;
+	try{ties118(n).forEach(t=>{if(t.k==="work"&&/^w:c:/.test(t.ctx||""))add(t.x,"works beside "+him53(n));});}catch(e){}
+	if(o){try{const B=tree118bOf(o);if(B&&B.base>0){const want=out.length+V204.know+Math.floor(trustOf32(n)/25);
+		for(let i=0;i<want*4&&out.length<want;i++){const k=Math.floor(frac(G.seed,"kn204",n,i)*B.base),P=pers118b(B,k);if(!P||!P.n)continue;let how=B.n;try{const F=find118b(P.n);if(F&&F.B===B)how=seatTxt118b(F);}catch(e){}add(P.n,how);}}}catch(e){}}
+	return out;}
+function chance204(n,org,hand){let cha=5;try{cha=sk32("Luis Virelli").cha||0;}catch(e){}
+	return clamp(Math.round(V204.base+(trustOf32(n)-V204.trust)*V204.perTrust+cha*V204.cha+(G.rep.respect||0)*V204.resp+relOf(org)*V204.rel-(hand===2?V204.second:0)),V204.min,V204.max);}
+function lock204(n,org){const V=v204Fix(),x=V.in[org],t=Math.round(trustOf32(n));let b=0;try{b=dl24().burned[org];}catch(e){}
+	if(x&&x.st==="open"&&x.until>G.t)return `${short22(x.by)}'s word stands there until ${fmtDate(x.until,1)}.`;
+	if(b)return "They are burned: no word reopens that door.";
+	if(x&&x.st==="burned"&&x.until>G.t)return `A word was broken there. Nobody vouches for you with them before ${fmtDate(x.until,1)}.`;
+	if(!G.met[n])return "You have never met. 🤝 Meet first.";
+	if(t<V204.trust)return `Not willing yet: trust ${t} of ${V204.trust}. Talk, dinner and gifts raise trust.`;
+	const w=wait32(n,"vouch");if(w)return `One word a month: again in ${w} day${w>1?"s":""}.`;
+	return "";}
+ACT32.vouch=[V204.wait,0];
+function ask204(n,org){const V=v204Fix(),D=doors204(n).find(x=>x.org===org);if(!D)return null;const lk=lock204(n,org);if(lk){toast(lk);return null;}
+	const day=Math.floor(G.t),ch=chance204(n,org,D.hand),ok=rng(G.seed+"|vouch204|"+n+"|"+org+"|"+day)()*100<ch;ct32(n).vouch=G.t;addTrust32(n,-V204.cost);
+	if(ok){V.in[org]={by:n,d:day,until:day+V204.days,hand:D.hand,st:"open"};delete V.no[org];addRel(org,V204.gain);if(relOf(org)<V204.floor)G.rel[org]=V204.floor;
+		try{knows204(n).forEach(x=>{const F=find118b(x.n);if(F&&F.B.id===org)learnK118b(F.B,F.k);});}catch(e){}
+		let of=null;try{of=gen36(day,{org,side:"buy"});if(of&&of.org===org){of.v204=n;of.exp=day+V204.offer;G.v36.off.push(of);}else of=null;}catch(e){of=null;}
+		V.last={n,org,ok:1,of:of?1:0,d:day,ch};try{log("ops",`🤝 ${short22(n)} vouched for you with ${FAC[org].n}: the sit-down went well. The Plug and the Deal Book are open until ${fmtDate(day+V204.days,1)}.`);}catch(e){}}
+	else{V.no[org]=day;addRel(org,-V204.failRel);V.last={n,org,ok:0,d:day,ch};try{log("ops",`🤝 ${short22(n)} spoke for you with ${FAC[org].n}, but the sit-down went cold (relation −${V204.failRel}).`);}catch(e){}}
+	try{renderAll();}catch(e){}return V.last;}
+/* the one who vouched pays */
+function burn204(org,why){const V=v204Fix(),x=V.in[org];if(!x||x.st!=="open")return;const day=Math.floor(G.t);x.st="burned";x.until=day+V204.days;addTrust32(x.by,-V204.burnTrust);
+	try{log("ops",`🖤 ${short22(x.by)} vouched for you with ${FAC[org].n} — and pays for your broken word (trust −${V204.burnTrust}).`);}catch(e){}
+	alert({ic:"🖤",imp:1,cat:"ops",title:short22(x.by)+" pays for your broken word",lines:[`${short22(x.by)} put ${gender53(x.by)==="f"?"her":"his"} name behind you with ${FAC[org].n}. ${why}`,`Trust −${V204.burnTrust}. Nobody vouches for you there before ${fmtDate(x.until,1)}.`]});}
+function check204(day){const V=G.v204;if(!V||!V.in)return;Object.keys(V.in).forEach(org=>{const x=V.in[org];if(!x||x.st!=="open"||!FAC[org])return;let b=0;try{b=dl24().burned[org];}catch(e){}
+	if(b){burn204(org,"The deal went bad and they burned you.");return;}
+	if(day>=x.until){x.st="ended";try{log("ops",`🤝 ${short22(x.by)}'s word with ${FAC[org].n} has run out.`);}catch(e){}
+		alert({ic:"🤝",cat:"ops",title:`${short22(x.by)}'s word with ${FAC[org].n} has run out`,lines:[`It held ${V204.days} days. Ask for a new word to keep The Plug and the Deal Book open there.`]});}});}
+{const _a=access24;access24=function(syn){const r=_a.apply(this,arguments);return r||(in204(syn)?"direct":r);};}
+{const _b=buys25;buys25=function(k){let b=0;try{b=dl24().burned[k];}catch(e){}return (canSell25()&&in204(k)&&!b)||_b.apply(this,arguments);};}
+{const _o=offers24;offers24=function(){const O=_o.apply(this,arguments);try{const V=G.v204;if(V&&V.in){const mi=Math.floor(G.t/30),D=dl24();Object.keys(V.in).forEach(org=>{const F=FAC[org];
+		if(!in204(org)||!F||(F.kind!=="gang"&&F.kind!=="biker")||D.burned[org]||O.some(o=>o.sup===org&&o.side==="buy"))return;const id="o"+mi+"_v204"+org;if((D.taken||{})[id])return;
+		const r=rng(G.seed+"|of204|"+mi+"|"+org),L=((CR25[org]||{}).sells||SELLS25[org]||["coke","meth","heroin","crack"]).filter(k=>PRODUCTS.some(p=>p.id===k)),pid=pick(r,L.length?L:["coke"]),P=PRODUCTS.find(p=>p.id===pid);if(!P)return;
+		const pur=P.tiers.length>1?Math.min(P.tiers.length-1,Math.floor(r()*3)):0,cap=capKg24(org),kg=Math.max(1,Math.round(cap*(.2+r()*.6))),rec=r()<.3;
+		O.push({id,sup:org,via:"",side:"buy",prod:P.id,pur,kg,price:Math.round(P.tiers[pur][0]*priceMul24()*(1-V204.cut)/100)*100,rec,every:rec?pick(r,[14,30]):0,drops:rec?3+Math.floor(r()*3):1,taste:false,pushy:false,spot:pick(r,SPOTS25),dist:pick(r,LAD25()).id,v204:V.in[org].by});});}}catch(e){console.warn("v204 offers",e);}return O;};}
+{const _c=cancel36;cancel36=function(id){let o=null;try{o=G.v36.ord.find(x=>x.id===id);}catch(e){}const r=_c.apply(this,arguments);
+	try{const org=o&&(o.fac||o.org);if(org&&in204(org)){const x=v204Fix().in[org];x.strikes=(x.strikes||0)+1;if(x.strikes>=2)burn204(org,"Two orders cancelled under their word.");else{addTrust32(x.by,-V204.cancelTrust);toast(`${short22(x.by)} vouched for that order — trust −${V204.cancelTrust}.`);}}}catch(e){console.warn("v204 cancel",e);}return r;};}
+/* ---------- the sheet ---------- */
+const TXT204=`INTRODUCTIONS. A contact with an outfit knows people inside it — more of them the more they trust you. At trust ${V204.trust} they put their word behind you once a month (trust −${V204.cost}): a sit-down with their own house, or at second hand (odds −${V204.second}) with the people above it or an old friend elsewhere. The odds: ${V204.base}% + trust over ${V204.trust} + Luis's charisma ×${V204.cha} + Respect + the relation. If it goes well: relation +${V204.gain} (never under +${V204.floor}), an offer in the Deal Book, a monthly offer in The Plug ${Math.round(V204.cut*100)}% under the street (a cartel deals with you directly) and they buy from you — for ${V204.days} days, then the word must be asked again. If they burn you, or you cancel two of their orders, the one who vouched pays: trust −${V204.burnTrust} and no word there for ${V204.days} days.`;
+function draw204(n,noPush){const V=v204Fix(),o=oid204(n),K=knows204(n),D=doors204(n),he=he204(n),L=V.last&&V.last.n===n&&V.last.d===Math.floor(G.t)?V.last:null;
+	const kc=x=>{let f="",oc="";try{const F=find118b(x.n);if(F){f=face201(F.B,x.n);oc=` data-oc201="${esc(F.B.id)}"`;}else f=face75(x.n);}catch(e){}return `<div class="kc204"${oc}><span class="kf204">${f||"👤"}</span><span class="kt204"><b data-p24="${esc(x.n)}">${esc(x.n)}</b><span>${esc(x.how)}</span></span></div>`;};
+	const dr=d=>{const F=FAC[d.org],x=V.in[d.org],lk=lock204(n,d.org),open=in204(d.org),ch=chance204(n,d.org,d.hand),kd=F.kind==="syn"?"cartel or mafia":F.kind==="biker"?"motorcycle club":"street gang",rel=relOf(d.org);
+		const what=open?`✔ ${esc(short22(x.by))}'s word stands until ${fmtDate(x.until,1)} — The Plug and the Deal Book are open.`:x&&x.st==="burned"&&x.until>G.t?"🖤 A word was broken there.":`Opens: the Deal Book · ${F.kind==="syn"?"The Plug, directly":"a monthly offer in The Plug"}${F.kind==="syn"?"":" · they buy from you"}${V.no[d.org]!=null?" · the last sit-down went cold":""}`;
+		return `<div class="dr204 ${open?"open":lk?"lk":"go"}" data-dr204="${esc(d.org)}"><span class="de204">${F.em||"🔫"}</span><span class="dn204"><b>${esc(F.n)}</b><span class="dh204 h${d.hand}">${d.hand===1?"🏠 "+he.toUpperCase()+" IS ONE OF THEM":"🔗 SECOND HAND · "+esc(d.how)}</span><span>${kd} · relation ${rel>0?"+":""}${rel}</span></span>
+			<span class="do204" data-tip="${esc("The odds of the sit-down: "+ch+"%."+(d.hand===2?" Second hand: −"+V204.second+".":""))}">${ring62(ch,ch+"%","ODDS",open?"#7bd88f":ch>=60?"#d4af37":"#a4695a",84)}</span><span class="dw204">${what}</span>
+			${open?`<span class="ds204">✔ OPEN</span>`:lk?`<button class="buy lk204" data-lk204="1" data-tip="${esc(lk)}">🔒 NOT NOW</button>`:`<button class="buy g" data-ask204="${esc(d.org)}" data-tip="${esc("Trust −"+V204.cost+". One word a month.")}">🤝 ASK FOR THE SIT-DOWN</button>`}</div>`;};
+	const res=L?`<div class="rs204 ${L.ok?"ok":"no"}">${L.ok?`🤝 The sit-down with ${esc(FAC[L.org].n)} went well (${L.ch}%). ${esc(short22(n))}'s word stands behind you${L.of?" — their first offer lies in the Deal Book":""}.`:`✖ The sit-down with ${esc(FAC[L.org].n)} went cold (${L.ch}%). Relation −${V204.failRel}; ask again next month.`}</div>`:"";
+	const body=`<div class="vo204" data-vo204="${esc(n)}">${res}<div class="vk204"><h4>WHO ${he.toUpperCase()} KNOWS${o?" INSIDE "+esc(FAC[o].n).toUpperCase():""} <em>${K.length}</em></h4>${K.length?`<div class="kg204">${K.map(kc).join("")}</div>`:`<p class="ve204">${esc(short22(n))} stands in no outfit: nobody inside to name.</p>`}<p class="vf204">More trust, more names. Click a name for the file.</p></div>
+		<div class="vd204"><h4>THE DOORS ${he.toUpperCase()} CAN OPEN <em>${D.length}</em></h4>${D.length?D.map(dr).join(""):`<p class="ve204">No door: ${esc(short22(n))} is tied to no gang, cartel, mafia or motorcycle club.</p>`}<p class="vf204">Trust ${Math.round(trustOf32(n))} of ${V204.trust} · a word costs trust −${V204.cost} and holds ${V204.days} days · break the deal and ${esc(first22(n))} pays (trust −${V204.burnTrust}).</p></div></div>`;
+	const m=pop62("vouch204",{ic:"🤝",kick:"A WORD BEHIND YOU",title:esc(short22(n))+" "+ii(TXT204),w:1560,cls:"vp204",body},noPush);
+	m.querySelectorAll("[data-ask204]").forEach(b=>b.onclick=()=>{if(MAPWIN)return;const r=ask204(n,b.dataset.ask204);if(r){draw204(n,1);try{save();}catch(e){}}});
+	m.querySelectorAll("[data-lk204]").forEach(b=>b.onclick=()=>toast(b.dataset.tip));return m;}
+function vouch204(n){return draw204(n);}
+S40.vouch={ic:"🤝",l:"Vouch for me",st:(n,W)=>{if(W&&W.riv&&!W.con)return ["x","He owes you nothing.",""];const D=doors204(n);if(!D.length)return ["x","No outfit behind them — no door to open.",""];if(!G.met[n])return ["r","You have never met.","🤝 Meet first."];
+	return ["g",`Who ${he204(n)} knows, and the doors ${he204(n)} can open: ${D.map(d=>FAC[d.org].n).join(", ")}.`];},go:n=>{keep40(n);vouch204(n);}};
+["legal","gang","ours"].forEach(k=>{if(SET40[k]&&!SET40[k].includes("vouch")){const L=SET40[k].slice(),i=L.indexOf("favour");L.splice(i<0?L.length:i+1,0,"vouch");SET40[k]=L;}});
+try{if(typeof TUTOR["under|Connections"]==="string")TUTOR["under|Connections"]+=" "+TXT204+" Open it on a person's file: 🤝 Vouch for me.";}catch(e){}
+/* ---------- where loyalty comes from ---------- */
+{const _a=addLy50;addLy50=function(n,o,v){const r=_a.apply(this,arguments);try{if(v){const W=v204Fix().why,L=W[n]=W[n]||[];L.push({d:Math.floor(G.t),o,v:Math.round(v),t:CAUSE204||(v>0?"a step up":"a slight")});if(L.length>6)L.splice(0,L.length-6);}}catch(e){}return r;};}
+function cause204(fn,t){return function(){const was=CAUSE204;CAUSE204=t;try{return fn.apply(this,arguments);}finally{CAUSE204=was;}};}
+passed50=cause204(passed50,"passed over for a promotion");promMonthly50=cause204(promMonthly50,"a promise broken");keepAmb50=cause204(keepAmb50,"a promise kept");ACT50.promote=cause204(ACT50.promote,"a promotion");
+function why204(n,o){const rows=[];let base=50;try{base=Math.round(loy24(n,who24(n)));}catch(e){}rows.push(["trust in you",base]);
+	const r=rung50(n,o),d=Math.round(((G.v50.ly[n]||{})[o])||0),p=G.fam22&&G.fam22.p&&G.fam22.p[n];
+	if(p)rows.push([p.inl?"married into the family":"blood",p.inl?V203.inlaw:V203.blood]);
+	if(r>=0){rows.push(["a member, for life",V203.inn]);if(r>0)rows.push([r+" rung"+(r>1?"s":"")+" climbed",r*(3+V203.rung)]);}
+	if(o==="c"&&(G.made||{})[n])rows.push(["the blood oath",8]);
+	if(d)rows.push([d>0?"promotions and promises kept":"passed over, promises broken",d]);
+	const tot=loyO50(n,o),sum=rows.reduce((s,x)=>s+x[1],0);if(sum!==tot){if(tot===100&&sum>100)rows.push(["never over 100",tot-sum]);else if(tot===0&&sum<0)rows.push(["never under 0",tot-sum]);else rows[0][1]+=tot-sum;}
+	let hist=[];try{hist=((G.v204&&G.v204.why&&G.v204.why[n])||[]).filter(x=>x.o===o).slice(-3);}catch(e){}return {rows,tot,hist};}
+function whyTxt204(n,o){const W=why204(n,o);return `${short22(n)} — loyal to you through ${LAD50[o].n}: ${W.tot} of 100\n`+W.rows.map(x=>(x[1]>=0?"+":"−")+Math.abs(x[1])+"  "+x[0]).join("\n")+(W.hist.length?"\nLately: "+W.hist.map(x=>x.t+" ("+(x.v>0?"+":"")+x.v+")").join(", "):"");}
+document.addEventListener("mouseover",e=>{try{const el=e.target&&e.target.closest&&e.target.closest(".pr50[data-n50] .rg114 .rr114");if(!el)return;const pop=el.closest(".pr50[data-n50]"),n=pop.dataset.n50,R=[...pop.querySelectorAll(".rg114 .rr114")],t=(el.querySelector("small")||{}).textContent||"",o=/CATTEDRALE/.test(t)?"c":/BONE/.test(t)?"b":R.indexOf(el)===1?"c":"b";
+	if(n&&n!=="Luis Virelli")el.dataset.tip=whyTxt204(n,o);}catch(x){}},true);
+function ly204(n){const b=loyO50(n,"b"),c=loyO50(n,"c");return `<span class="ly204" data-ly204="${esc(n)}" data-tip="${esc(whyTxt204(n,"b")+"\n\n"+whyTxt204(n,"c"))}">♥ LOYAL · BONE 17 <b>${b}</b> · LA CATTEDRALE <b>${c}</b></span>`;}
+{const _p=pf40;pf40=function(n){const r=_p.apply(this,arguments);try{const tb=$("#modal .tb40");if(tb&&!tb.querySelector(".ly204")&&n!=="Luis Virelli"&&kind40(n,who24(n))==="ours"&&(G.crew.includes(n)||(G.made||{})[n]))tb.insertAdjacentHTML("beforeend",ly204(n));}catch(e){}return r;};}
+/* ---------- who drifts ---------- */
+function low204(){const seen={};try{["b","c"].forEach(o=>members50(o).forEach(n=>{if(n==="Luis Virelli")return;const d=((G.v50.ly[n]||{})[o])||0;if(v10LoyOf(n)+Math.min(0,d)>=V204.warn)return;const v=loyO50(n,o);if(v<V204.warn&&(!seen[n]||v<seen[n].v))seen[n]={n,o,v};}));}catch(e){}
+	return Object.values(seen).sort((a,b)=>a.v-b.v).map(x=>{const W=why204(x.n,x.o),h=W.hist.filter(q=>q.v<0).map(q=>q.t),neg=W.rows.filter(r=>r[1]<0).map(r=>r[0]);x.house=LAD50[x.o].n;x.risk=x.v<V50.walk?1:0;
+		x.cause=h.length?[...new Set(h)].slice(-2).join(", "):neg.length?neg.join(", "):"little trust in you from the start";x.why=x.cause+(x.risk?" — close to walking":"")+" · a gift, a dinner, a step up";return x;});}
+function warn204(day){const V=v204Fix();let k=0;low204().forEach(x=>{if(k>=V204.alerts||(V.warn[x.n]!=null&&day-V.warn[x.n]<V204.again))return;V.warn[x.n]=day;k++;
+	alert({ic:"🥀",imp:!!x.risk,cat:"ops",title:short22(x.n)+" is drifting",lines:[`${x.house}: loyalty ${x.v} of 100 — ${x.cause}.`,x.risk?`Under ${V50.walk}: one broken promise and ${he204(x.n)} walks.`:`A house whose loyalty falls under ${V50.leak} starts to talk.`,`The file › SOCIAL: a gift, a dinner, a bonus — or a promotion (+${V203.own}).`]});});}
+{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);if(!MAPWIN){try{check204(day);if(dateOf(day).d===1)warn204(day);}catch(e){console.warn("v204",e);}}return r;};}
+/* ---------- the oath ---------- */
+const OATH204={join:["No paper is signed. {N} shakes your hand in the back room of the pizzeria, and Nonna's oven is the only witness. From tonight {he} eats at our table — and answers when Bone 17 calls.","{N} takes the bone-white card with the 17 on it and puts it away without looking. Nobody has ever handed that card back.","Sal pours three glasses and says nothing. {N} drinks, and the room breathes out. Bone 17 is not a job, Luis — it is the rest of {his} life."],
+	blood:["A candle, a saint's picture, a drop of blood on the paper. {N} holds it while it burns and says the words. La Cattedrale has a new name on its wall; only death takes it down.","The old men stand in a half circle. {N} pricks a finger, the picture burns in {his} hand, and nobody looks away. As this saint burns, so burns the one who betrays the family.","{N} kneels in the back of the church after Mass, and stands up made. From this hour {his} word is your word, and {his} blood is the family's."]};
+function oath204(n,k){if(MAPWIN||!n||n==="Luis Virelli")return;try{if(typeof DRY112!=="undefined"&&DRY112)return;}catch(e){}const V=v204Fix(),O=V.oath[n]=V.oath[n]||{};if(O[k]!=null)return;O[k]=Math.floor(G.t);
+	const L=OATH204[k],f=gender53(n)==="f",txt=L[Math.floor(frac(G.seed,"oath204",n,k)*L.length)].replace(/\{N\}/g,short22(n)).replace(/\{he\}/g,f?"she":"he").replace(/\{his\}/g,f?"her":"his");let face="";try{face=face75(n)||"";}catch(e){}
+	const body=`<div class="oa204 k-${k}" data-oa204="${esc(n)}"><div class="of204">${face}<span class="os204">${k==="join"?"🦴":"🩸"}</span></div><div class="ox204"><p class="ot204">${esc(txt)}</p><div class="or204">${ring114(loyO50(n,"b"),loyO50(n,"b"),"LOYAL · BONE 17")}${ring114(loyO50(n,"c"),loyO50(n,"c"),"LOYAL · LA CATTEDRALE","#b5343c")}</div>
+		<p class="ol204">${k==="join"?`For life: a member stands +${V203.inn} closer to you, and +${3+V203.rung} more with every rung. A promotion gives +${V203.own} in its own house and +${V203.other} in the other.`:`Made: the oath binds ${f?"her":"him"} to La Cattedrale (+8) on top of everything Bone 17 gave. Only a made member takes its higher seats.`}</p><p class="ol204">${fmtDate(Math.floor(G.t))}</p></div></div>`;
+	pop62("oath204",{ic:k==="join"?"🦴":"🩸",kick:"FOR LIFE",title:esc(short22(n))+(k==="join"?" joins Bone 17":" takes the blood oath"),w:1100,cls:"op204",body});}
+function watch204(fn){return function(){let c0=null,m0=null;try{c0=new Set(G.crew);m0=Object.assign({},G.made||{});}catch(e){}const r=fn.apply(this,arguments);
+	try{if(c0&&!MAPWIN){const made=Object.keys(G.made||{}).find(n=>G.made[n]&&!m0[n]),inn=G.crew.find(n=>!c0.has(n));if(made)oath204(made,"blood");else if(inn)oath204(inn,"join");}}catch(e){console.warn("v204 oath",e);}return r;};}
+ACT50.accept=watch204(ACT50.accept);v10Oath=watch204(v10Oath);act32=watch204(act32);hire99=watch204(hire99);
+try{if(typeof TUTOR["crew|Made Men"]==="string")TUTOR["crew|Made Men"]+=` WHERE LOYALTY COMES FROM (v204): hover a loyalty ring (a promotion, a person's file) for the sum — trust in you, blood, a member for life, the rungs climbed, the blood oath, and what happened lately. WHO DRIFTS: under ${V204.warn} a person is named in Needs you and once in an alert, with the house, the number and the why; under ${V50.walk} a broken promise makes them walk. THE OATH: joining Bone 17 and the blood oath each show their card once — it is for life.`;}catch(e){}
+/* ===================== end v204 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -48936,6 +49061,46 @@ body.fs81b #mo182{visibility:hidden!important}
 .af203.k-gang{border-color:#e0703a;color:#ffc9a8}.af203.k-cartel,.af203.k-mafia{border-color:#c0392b;color:#ffb3a8}.af203.k-mc{border-color:#8fa3b8;color:#dbe6f0}.af203.k-ours{border-color:#e6c46c;color:#e6c46c}.af203.k-none{border-color:#8a8a8a88;color:#d8d0c0}
 .r62.pv203{box-shadow:0 0 0 3px #7bd88f,0 0 18px #7bd88f88}.r62.pv203 small{color:#7bd88f;font-size:12px;letter-spacing:0}
 /* end v203 css */
+/* v204: a word behind you, the pull meter, the oath */
+.pl204{display:inline-flex;align-items:flex-end;gap:3px;height:20px;padding:2px 5px 3px;vertical-align:middle;position:relative;overflow:hidden;border-radius:4px;background:linear-gradient(180deg,#0006,#0003);box-shadow:inset 0 0 0 1px #d4af3755}
+.pl204>span{display:block;width:5px;height:calc(4px + var(--i)*2.4px);border-radius:1.5px;background:#f3e6c81f;box-shadow:inset 0 0 0 1px #f3e6c82e}
+.pl204>span.on{background:linear-gradient(180deg,#fff6d6 0%,var(--c) 38%,color-mix(in srgb,var(--c) 62%,#2a1408) 100%);box-shadow:0 0 6px color-mix(in srgb,var(--c) 70%,transparent),inset 0 0 0 1px #fff3;transform-origin:50% 100%;animation:pl204up .45s cubic-bezier(.2,1.4,.4,1) backwards;animation-delay:calc(var(--i)*55ms)}
+.pl204::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,transparent,#fff7,transparent);transform:translateX(-130%);animation:pl204sh 3.6s ease-in-out infinite;pointer-events:none}
+.pl204.p5>span.on{animation:pl204up .45s cubic-bezier(.2,1.4,.4,1) backwards,pl204pu 2.4s ease-in-out infinite .6s}
+.pl204.p1::after,.pl204.p2::after{animation-duration:6s;opacity:.5}
+@keyframes pl204up{from{transform:scaleY(0);opacity:0}to{transform:scaleY(1);opacity:1}}
+@keyframes pl204sh{0%,55%{transform:translateX(-130%)}100%{transform:translateX(330%)}}
+@keyframes pl204pu{0%,100%{opacity:1}50%{opacity:.72}}
+@media (prefers-reduced-motion:reduce){.pl204>span.on,.pl204.p5>span.on,.pl204::after,.os204,.op204 .of204::after{animation:none!important}}
+.vo204{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start}
+.vo204 h4{margin:0 0 10px;font:700 15px/1.2 var(--type,monospace);letter-spacing:2px;color:#d4af37;border-bottom:1px solid #d4af3766;padding-bottom:6px}.vo204 h4 em{font-style:normal;color:#f3e6c8;background:#d4af3733;border-radius:10px;padding:1px 9px;margin-left:6px}
+.rs204{grid-column:1/-1;padding:10px 14px;border-radius:6px;font-size:16px;font-weight:700;border:1px solid #7bd88f;background:#7bd88f1f;color:#d7f5dd}.rs204.no{border-color:#b5343c;background:#b5343c26;color:#ffd0d0}
+.kg204{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.kc204{display:flex;gap:10px;align-items:center;padding:6px 8px;border:1px solid #d4af3744;border-radius:6px;background:linear-gradient(180deg,#2a1c12cc,#1a110bcc)}
+.kc204:hover{border-color:#d4af37;box-shadow:0 0 10px #d4af3744}
+.kf204{flex:0 0 48px;height:58px;border-radius:4px;overflow:hidden;border:1px solid #d4af3788;background:#0008;display:flex;align-items:center;justify-content:center;font-size:22px}.kf204 svg,.kf204 img{width:100%;height:100%;display:block;object-fit:cover}
+.kt204{display:flex;flex-direction:column;min-width:0}.kt204 b{font-size:15px;color:#f3e6c8;cursor:pointer}.kt204 span{font-size:13px;color:#cdbb95;line-height:1.25}
+.vf204,.ve204{margin:10px 0 0;font-size:14px;color:#cdbb95}.ve204{font-size:15px;color:#f3e6c8}
+.dr204{display:grid;grid-template-columns:44px minmax(0,1.15fr) 92px minmax(0,1.3fr) auto;gap:12px;align-items:center;padding:10px 12px;margin-bottom:8px;border:1px solid #d4af3755;border-radius:8px;background:linear-gradient(180deg,#2d1d12e6,#180f0ae6);position:relative;overflow:hidden}
+.dr204.go{border-color:#d4af37}.dr204.go::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 40%,#d4af3718 50%,transparent 60%);transform:translateX(-100%);animation:pl204sh 5s ease-in-out infinite;pointer-events:none}
+.dr204.open{border-color:#7bd88f;box-shadow:0 0 12px #7bd88f33}.dr204.lk{opacity:.86}
+.de204{font-size:30px;text-align:center}.dn204{display:flex;flex-direction:column;gap:2px;min-width:0}.dn204 b{font-size:18px;color:#f3e6c8}.dn204 span{font-size:13px;color:#cdbb95}
+.dh204{font:700 12px/1.2 var(--type,monospace);letter-spacing:1px}.dn204 .dh204.h1{color:#e9c46a}.dn204 .dh204.h2{color:#b9a8d8}
+.dw204{font-size:14px;line-height:1.3;color:#e9dcc0}.ds204{font:700 14px/1 var(--type,monospace);letter-spacing:1.5px;color:#7bd88f;padding:0 8px}
+.dr204 .buy{white-space:nowrap}.buy.lk204{background:#4a4038;border-color:#7a6c5c;color:#cfc4b2;cursor:help}
+.ly204{display:inline-block;margin:4px 0 0 8px;padding:3px 10px;border:1px solid #d4af3788;border-radius:12px;font:700 12px/1.3 var(--type,monospace);letter-spacing:1px;color:#f3e6c8;background:#0005;cursor:help}.ly204 b{color:#e9c46a;font-size:14px}
+.oa204{display:flex;gap:26px;align-items:stretch}
+.of204{flex:0 0 300px;height:360px;position:relative;border:2px solid #d4af37;border-radius:8px;overflow:hidden;background:#0009;box-shadow:0 0 26px #d4af3755}
+.of204 svg,.of204 img{width:100%;height:100%;display:block;object-fit:cover}
+.of204::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#fff3 50%,transparent 65%);transform:translateX(-130%);animation:pl204sh 4.2s ease-in-out infinite;pointer-events:none}
+.oa204.k-blood .of204{border-color:#b5343c;box-shadow:0 0 26px #b5343c77}
+.os204{position:absolute;right:10px;bottom:10px;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;background:radial-gradient(circle at 35% 30%,#f3d98a,#a67c1c 70%);box-shadow:0 2px 10px #000a,inset 0 0 0 2px #fff5;animation:os204 .7s cubic-bezier(.2,1.5,.4,1) backwards .25s}
+.oa204.k-blood .os204{background:radial-gradient(circle at 35% 30%,#e06a6a,#6d0f18 70%)}
+@keyframes os204{from{transform:scale(2.4) rotate(-18deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.ox204{flex:1;display:flex;flex-direction:column;gap:14px;justify-content:center;min-width:0}
+.ot204{margin:0;font:italic 21px/1.5 Georgia,serif;color:#f3e6c8}.ol204{margin:0;font-size:15px;line-height:1.4;color:#cdbb95}
+.or204{display:flex;gap:34px;justify-content:flex-start}
+/* end v204 css */
 
 
 

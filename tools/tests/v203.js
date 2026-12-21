@@ -49,9 +49,9 @@ T(!h.mark&&h.now.join()===r.was.join()&&h.plus===""&&h.txt===r.txt,"leaving puts
 await p.evaluate(()=>{document.querySelector('#modal').classList.remove('on');STK32.length=0;});
 // 5
 r=await p.evaluate(()=>{const A=[2,1,0,-1,-2].map(a=>att22(a));return {ic:A.map(x=>x[0]),tx:A.map(x=>x[1]),face:A.some(x=>/[😈🙂😐🙁😠]/u.test(x[0]))};});
-T(!r.face&&new Set(r.ic).size===5&&new Set(r.tx).size===5&&r.ic.every(x=>x.length===5),"the pull of the life: "+r.ic+" "+r.tx);
+T(!r.face&&new Set(r.ic).size===5&&new Set(r.tx).size===5&&r.ic.every(x=>/pl204/.test(x)),"the pull of the life: "+r.ic+" "+r.tx);
 await p.evaluate(()=>manage("crew"));await p.waitForTimeout(900);
-r=await p.evaluate(()=>{const pg=document.querySelector('#page')||document.body;const t=pg.innerText;return {face:/[😈🙁😠]/u.test(t),pull:/pull of the life/.test(t),bars:/▮▮▮/.test(t)};});
+r=await p.evaluate(()=>{const pg=document.querySelector('#page')||document.body;const t=pg.innerText;return {face:/[😈🙁😠]/u.test(t),pull:/pull of the life/.test(t),bars:pg.querySelectorAll('.pl204').length>=5};});
 T(!r.face&&r.pull&&r.bars,"the family page: "+JSON.stringify(r));
 // 6
 r=await p.evaluate(()=>{const T=trees118b();const pick=(id,f)=>{const B=T.o[id];if(!B)return "";const P=B.ppl.find(x=>{const R=rg118(x.n);return R&&(R.src==="tree"||R.src==="riv");});return P?P.n:"";};

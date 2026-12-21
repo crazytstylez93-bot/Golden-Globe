@@ -3512,3 +3512,16 @@ Every area of the map in view — continent, country, state / province, city (a 
 **Not built, proposed (v204):** more connections for people of an outfit and introductions — a contact vouches, a sit-down opens with his word behind us, the outfit becomes a trading partner in Trade Deals and The Plug.
 
 **Checked:** `v203.js` 38 checks at 1440 and 1294; the short set in `docs/BACKLOG.md`; `dup.js` 0 twice; `reach.js` the three kept names. Not run: the battery, `same25.js`.
+
+### v204 — a word behind you: introductions, where loyalty comes from, the oath, who drifts (the owner: "do v204 with all the idea's"; and "this needs to be nice looking and like dynamic and shiny" about the pull of the life)
+
+- **Introductions.** On a person's file › SOCIAL: 🤝 Vouch for me. The sheet shows who they know inside their outfit (the people they work beside plus people of the outfit's tree, 3 + one for every 25 trust — derived from the seed, never stored) and the doors they can open: their own house at first hand; the people above it (`chain`) and one old friend in another gang at second hand (odds −20). An Italian or Dominican friend opens one door at second hand (`X204`). A friend without outfit opens none.
+- **The sit-down.** Needs: met, trust 70, one word a month a contact; it costs trust −4. Odds = 40 + trust over 70 + Luis's charisma ×3 + Respect ×0.3 + relation ×0.25 (10–92), seeded on name, outfit and day. Well: relation +12 (never under +5), the outfit's people of the sheet become known, one offer in the Deal Book (30 days), and for 360 days — the word has an end date — a monthly offer in The Plug 5% under the street (a cartel: direct access), and they buy from us. Cold: relation −3.
+- **The one who vouched pays.** The outfit burns us (The Plug) → trust −25, the door shut for 360 days, an important alert. An order of theirs cancelled → trust −8; the second → burned.
+- **Where loyalty comes from.** Hover a loyalty ring of the promotion popup, or the new chip ♥ LOYAL on a member's file: trust in you, blood / married in, a member for life, rungs climbed, the blood oath, promotions and promises — the rows add up to the number — and what happened lately (from v204 on every loyalty change is kept with its cause, six a person).
+- **Who drifts.** The Needs-you row "is losing faith" now reads loyalty to the Don per house (under 45), names the house, the number and the why, and turns hot under 35 (a broken promise makes them walk). On the 1st an alert names up to three, once in 60 days a person.
+- **The oath.** Joining Bone 17 (accepting an ambitious offer, talking someone in, hiring) and the blood oath each show a card once a person: the painting, a seal, one of three texts, the two loyalty rings and what "for life" gives.
+- **The pull of the life** is a drawn meter: five rising bars, lit in gold down to bordeaux, with a shine passing over and the bars rising when drawn (transform / opacity only; still without motion when the system asks). `att22` keeps its words.
+- All numbers: `V204` [PROPOSED], explained in the ⓘ of the sheet and in Connections / Made Men.
+
+**Checked:** `v204.js` 51 checks at 1440 and 1294; the short set of related tests (listed in the report); `dup.js`; `reach.js`. Not run: the battery, `same25.js`.
