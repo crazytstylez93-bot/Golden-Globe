@@ -33,7 +33,8 @@ const BID=await p.evaluate(()=>{const b=W2.bribes.filter(x=>matW41(x)>0).sort((a
 /* 5. the blackmail popup: four choices with % */
 r=await p.evaluate(id=>{bmPop41(id);const m=$("#modal");return {on:m.classList.contains("on"),ch:m.querySelectorAll(".cc41").length,pct:[...m.querySelectorAll(".cc41 em")].map(e=>e.textContent),mf:m.querySelectorAll(".lv42 .lc42").length};},BID);
 console.log(JSON.stringify(r));ok(r.on&&r.ch===4&&r.mf>0,"blackmail popup: four choices and the material to pick (v42)");await p.evaluate(()=>{$$('.stamp').forEach(s=>s.style.display='none');});await p.waitForTimeout(600);await p.screenshot({path:'shots/v41_blackmail.png'});
-r=await p.evaluate(id=>{const b=bb41(id);let tries=0;while(!onPay(id)&&tries<8){G.v34.cd["b"+id]=0;G.v41.cd["n"+id]=0;if(!matW41(b)){(G.v41.mat[k41(b)]=G.v41.mat[k41(b)]||[]).push({w:6,s:"bug",q:4,txt:"test",t:G.t});}SEL42={n:b.n,ids:lev42(b.n).map(f=>f.id)};G.t+=1;bmGo41(id,"env");tries++;}
+/* Session 113: the chance of a blackmail is held — the check is what a landed envelope does */
+r=await p.evaluate(id=>{const b=bb41(id);let tries=0;const _cb=chB41;chB41=()=>95;try{while(!onPay(id)&&tries<8){G.v34.cd["b"+id]=0;G.v41.cd["n"+id]=0;if(!matW41(b)){(G.v41.mat[k41(b)]=G.v41.mat[k41(b)]||[]).push({w:6,s:"bug",q:4,txt:"test",t:G.t});}SEL42={n:b.n,ids:lev42(b.n).map(f=>f.id)};G.t+=1;bmGo41(id,"env");tries++;}}finally{chB41=_cb;}
 	$("#modal").classList.remove("on");return {pay:onPay(id),bm:!!G.v34.bm[id],tries,price:bprice(b),full:_bp34(b)};},BID);
 console.log(JSON.stringify(r));ok(r.pay&&r.bm&&r.price<r.full,"the envelope: on the payroll at a quarter ("+r.tries+" tries)");
 /* 6. frame popup */
@@ -68,7 +69,7 @@ await p.waitForTimeout(700);await p.screenshot({path:'shots/v41_prosecutor.png'}
 r=await p.evaluate(()=>{const L=W2.bribes.filter(x=>PROS41.includes(x.role));const b=L.find(x=>fam41(x).some(y=>y.minor)&&fam41(x).some(y=>!y.minor))||L[0];relPop41(b.id);const m=$("#modal");
 	const o={never:m.querySelectorAll(".pill.lock").length,take:m.querySelectorAll("[data-ab41]").length,minors:fam41(b).filter(y=>y.minor).length};const kid=fam41(b).find(y=>y.minor);
 	if(kid){const h0=JSON.stringify(G.v41.held);abd41(b.id,kid.i);o.kidSafe=JSON.stringify(G.v41.held)===h0;}else o.kidSafe=true;$("#modal").classList.remove("on");
-	let t=0;while(!G.v41.held[b.id]&&t<10){G.v41.cd["a"+b.id]=0;G.honest&&delete G.honest[b.id];const ad=fam41(b).find(y=>!y.minor);if(!ad)break;abd41(b.id,ad.i);t++;}
+	let t=0;/* Session 113: the chance is held, as for the threat */const _ab=abdCh41;abdCh41=()=>95;try{while(!G.v41.held[b.id]&&t<10){G.v41.cd["a"+b.id]=0;G.honest&&delete G.honest[b.id];const ad=fam41(b).find(y=>!y.minor);if(!ad)break;abd41(b.id,ad.i);t++;}}finally{abdCh41=_ab;}
 	o.held=!!G.v41.held[b.id];o.pay=onPay(b.id);o.price=bprice(b);for(let i=0;i<62;i++){G.t+=1;dayTick(Math.floor(G.t));}$("#modal").classList.remove("on");o.after=!!G.v41.held[b.id];return o;});
 console.log(JSON.stringify(r));ok(r.kidSafe&&(r.minors===0||r.never>=r.minors),"children can never be taken");ok(r.held&&r.pay&&r.price===0&&!r.after,"take an adult relative: works for free while held, home after 60 days");
 r=await p.evaluate(()=>{const b=W2.bribes.find(x=>x.role==="dda"&&!onPay(x.id));let t=0;/* Session 113: a threat works 5–90% of the time; the check is that a word that lands scares, so the chance is held */const _th=thrCh41;thrCh41=()=>100;try{while(!(G.v41.pr[b.id])&&t<12){G.v41.cd["t"+b.id]=0;G.honest&&delete G.honest[b.id];threat41(b.id);t++;}}finally{thrCh41=_th;}$("#modal").classList.remove("on");return {pr:(G.v41.pr[b.id]||{}).k,t};});
