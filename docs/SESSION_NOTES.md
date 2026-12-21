@@ -3362,5 +3362,9 @@ Every area of the map in view — continent, country, state / province, city (a 
 
 **The runner (`run.js`).** A first try that failed and passed when run again is no longer lost: its whole output is kept in `shots/log_<test>_<height>_first.txt`, and the line names its seed and its first failed check. A test that failed twice prints the line to play it again.
 
-**Checked.** RESULTS_HERE
+7. **`v191.js` — a money file of the seed's own.** On about one seed in twenty the days before the check had opened a money file; the check then compared two different detectives. It now starts with none (as `v190.js` does). And two more luck loops of `v41.js` were held the same way (the envelope, the abduction).
+
+**Checked (all on the final files).** On fresh seeds, three tests at once: `v190` 40 of 40 and then 30 of 30; `v174` 30, `v175` 30, `v125` 20, `v182` 30 (and 25 on a busy machine) — no miss; `v41` 30 of 30 and `v191` 30 of 30 after their last fixes. Every seed that had failed was played again and passes. `node run.js people money smoke` at 1440: 54 lines, all passed, none on a second try (`place` 0 gaps, `text119` 26,355 people, `rete` 17). The old-game comparison (`same25.js`, `SKIP=none`, against the last commit): 0 changed, 0 gone. `dup.js` 0 twice; `reach.js` the three kept names. **Not run:** the full battery and the 1294 height (no layout changed) — they run before the next merge, and that run is the real proof for the map-window cure across all 120 tests.
+
+**My calls.** Money moved ahead of the prosecutor is safe from that letter (the test already expected it; the game did the opposite). No new version number: three one-line repairs in place.
 
