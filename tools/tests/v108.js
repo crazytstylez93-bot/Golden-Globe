@@ -11,7 +11,7 @@ await p.waitForTimeout(5200);let r=await p.evaluate(()=>({modal:$("#modal").clas
 T(r.modal&&!r.on,"no whisper while the opening story is up");
 await p.click('#modal .ch').catch(()=>{});await p.waitForTimeout(300);
 await p.evaluate(()=>{pause();save=function(){};storyShow=function(){};showDinner33=function(){};showFeast35=function(){};if(typeof dec68==="function")dec68=function(){};const m=$("#modal");m.classList.remove("on");m.innerHTML="";STK32.length=0;});
-r=await p.evaluate(()=>BUILD_ID);T(/^v1(0[8-9]|[1-9]\d)/.test(r),"BUILD_ID "+r);
+r=await p.evaluate(()=>BUILD_ID);T(/^v1(0[8-9]|[1-9]\d)|^v[2-9]\d\d/.test(r),"BUILD_ID "+r);
 const reset=()=>p.evaluate(()=>{hide108();RT108.last=-1e9;RT108.hr=[];RT108.used=false;RT108.lk=null;if(SP107)SP107();});
 const tick=()=>p.evaluate(()=>{tick108();const e=$("#wh108");return {on:!!(e&&e.classList.contains("on")),g:e?e.className.replace(/\s*on\s*/,"").replace("g-",""):"",t:e?e.querySelector(".tx108 span").textContent:"",id:RT108.cur?RT108.cur.id:""};});
 const ago=(ms,page)=>p.evaluate(([ms,page])=>{RT108.in=Date.now()-ms;if(page)RT108.p0=Date.now()-page;},[ms,page]);

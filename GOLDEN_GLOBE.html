@@ -2066,7 +2066,7 @@ details.lb33.dd36>summary{grid-template-columns:44px minmax(150px,260px) 1fr min
 <script>
 /* ================= GOLDEN GLOBE — DATA ================= */
 "use strict";
-const BUILD_ID = "v199 (2026-12-21)";
+const BUILD_ID = "v200 (2026-12-21)";
 
 /* ---------- products (US DISTRIBUTION TAB / PRODUCTION INFO) ---------- */
 const PRODUCTS = [
@@ -10467,7 +10467,7 @@ function lgPanel23(){const sz=seizePct(),ships=(G.ships||[]).filter(s=>!s.done),
 	h+=`<div class="v12f" style="margin-top:8px">${[["Distribution","🧭 Distribution"],["Fleet","🚗 Fleet"],["Routes","🛣️ Routes"],["Cash Runs","💵 Cash runs"],["Contractors","🏍️ Contractors"]].map(([s,l])=>`<button class="btn gold" data-lgs23="${s}">${l}</button>`).join("")}</div>`;return h;}
 function lgPage23(){const k=G.ui.lgv23||"world";let h=head10("logistics","Logistics","The world map of everything that moves: farms and labs abroad, stock, ships on the water, routes home, the bikers on the I-5.");
 	h+=`<div class="v12f">${[["world","🌍 World"],["na","North America"],["sa","South America"],["eu","Europe"],["as","Asia"],["af","Africa"],["oc","Oceania"]].map(([v,l])=>`<button class="btn ${k===v?"gold":"ghost"}" data-lgv23="${v}">${l}</button>`).join("")}</div>`;
-	return h+`<div class="lgw23"><div class="lgm23">${lgMap23()}</div><div class="lgp23">${lgPanel23()}</div></div>`;}
+	return h+`<div class="lgw23"><div class="lgm23">${lgMap23()}</div><div class="lgp23">${lgPanel23()}</div>${typeof road200==="function"?road200():""}</div>`;}
 SUBS.logistics=SUBS.logistics.filter(x=>x!=="Map");SUBS.logistics.unshift("Map");
 const _pl23=PAGES.logistics; PAGES.logistics=function(s){return s==="Map"?lgPage23():_pl23(s);};
 const _plb23=PAGE_BIND.logistics; PAGE_BIND.logistics=function(s){if(_plb23)_plb23(s);if(s!=="Map")return;$$("[data-lgv23]").forEach(b=>b.onclick=()=>{G.ui.lgv23=b.dataset.lgv23;renderPage("logistics");});
@@ -12768,6 +12768,7 @@ function cqStory29(Q){const C=(G.cityOps||{})[Q.c];return C?C.step:null;}
 function cqPage29(cont){const L=CQ29.filter(q=>q.cont===cont),sel=L.find(q=>q.c===G.ui.cq26);let h=head10("missions","Missions",`Conquest — ${CQC29[cont]}: the cities to take, the gangs that hold them, the cartel behind them.`);
 	const st=L.map(q=>cqSteps29(q).filter(s=>s[2]).length),done=st.filter(n=>n===5).length;
 	h+=sum10([card10("🏴","Cities here",L.length),card10("✅","Taken",done,done?"ok":""),card10("🔜","Under way",st.filter(n=>n&&n<5).length),card10("🏛️","HQ city",(L.find(q=>q.hq)||{}).c||"—"),card10("🌍","All cities",CQ29.length)]);
+	h+=cq200(L,st);
 	h+=DEFS25+`<h3>🏴 ${esc(CQC29[cont])} ${ii("Every city has five steps: first contact, a plug (the cartel behind its gangs), a house of your own (an HQ in the HQ city), the payroll, a name. A city with all five is yours. Every city with a building of ours also tells its 7-step city story: one poster for every step of its Master Plan. [PROPOSED]")}</h3><div class="cqg26">${L.map((q,i)=>{const n=st[i],S=cqStory29(q);
 		return `<div class="cq26 ${sel===q?"on":""} ${n===5?"won":""}" data-cq29="${esc(q.c)}"><div class="cqh26"><b>${q.hq?"🏛️ ":""}${esc(q.c)}</b><span class="small">${esc(q.k==="United States of America"?q.st:q.k)}</span></div><div class="cqb26"><i style="transform:scaleX(${(n/5).toFixed(2)})"></i></div><span class="small">${n}/5 · ${esc(FAC[q.syn].n)}${S!=null?" · story "+S+"/"+CITY_STEPS.length:""}</span></div>`;}).join("")}</div>`;
 	if(sel){const S=cqSteps29(sel),nx=S.find(s=>!s[2]),story=cqStory29(sel);h+=`<div class="fad25"><h3>${sel.hq?"🏛️ ":""}🏴 ${esc(sel.c)} <button class="btn gold" data-cqm29="${esc(sel.c)}">🗺️ ON THE MAP</button></h3><p class="small">The streets: ${esc(sel.g)}. Behind them: the <b>${esc(FAC[sel.syn].n)}</b> (relation ${relOf(sel.syn)}).${sel.hq?" The HQ city of "+esc(CQC29[sel.cont])+": a La Cattedrale HQ belongs here.":""}</p>
@@ -25535,7 +25536,7 @@ function sort82(L,cat){const U=G.ui.rk82||{},s=U.s||"p";if(s==="p")return L;cons
 	return s==="n"?L.slice().sort((a,b)=>String(a.n||a.o.n).localeCompare(String(b.n||b.o.n))):L.slice().sort((a,b)=>key(b)-key(a)||a.rank-b.rank);}
 function deals82(o){const k=o.fac||o.id,D=dl24();return (D.deals||[]).filter(d=>d.sup===k&&d.st==="on").length+((G.v36||{}).ord||[]).filter(x=>x.org===o.id||(o.fac&&x.fac===o.fac)).length+(G.deals2||[]).filter(d=>d.f===k).length;}
 function card82(r,max,cat){
-	if(r.us){const go=cat==="cartel"?"crew|Organigram":"crew|Street Crews";return `<div class="rc82 us" style="--fc:#e2c271"><button class="rh82" data-go82="${go}"><span class="rk82">#${r.rank}</span><i class="em82">${r.em}</i><span class="tx82"><b>${esc(r.n)}</b><small>${esc(r.sub)}</small></span><u class="rl82 gold">OURS</u></button>
+	if(r.us){const go=cat==="cartel"?"crew|Organigram":"crew|Street Crews";return `<div class="rc82 us" style="--fc:#e2c271"><button class="rh82" data-go82="${go}"><span class="rk82">#${r.rank}${mv200(r,cat)}</span><i class="em82">${r.em}</i><span class="tx82"><b>${esc(r.n)}</b><small>${esc(r.sub)}</small></span><u class="rl82 gold">OURS</u></button>
 		<div class="pb82"><i style="width:${max?clamp(r.p/max*100,2,100):2}%"></i><u>${num(Math.round(r.p))}<span class="pw197"> power</span></u></div>
 		<div class="rr82 x1"><span>GROWS BY</span><b>${cat==="cartel"?"hubs, your Underworld name, affiliates, the family's power":"corner crews, flipped sets and gang crews"}</b></div>
 		<div class="rf82">${btn62(cat==="cartel"?"⛪ THE ORGANIGRAM":"🦴 OUR CREWS","gd62","",`data-go82="${go}"`)}</div></div>`;}
@@ -25544,7 +25545,7 @@ function card82(r,max,cat){
 	const la=o.fac?laDist34(o.fac):[],cities=(o.cities||[]).map(x=>x[0]),wars=o.fac?((G.ai16&&G.ai16.wars)||[]).filter(x=>!x.end&&(x.a===o.fac||x.b===o.fac)).length:0,dl=deals82(o);
 	const where=la.length?la.length+" LA district"+(la.length===1?"":"s")+(cities.length>1?" · "+cities.length+" cities":""):cities.length?cities.slice(0,3).join(", ")+(cities.length>3?" +"+(cities.length-3):""):F.regions||"—";
 	const open=o.cr?`data-cw82="${esc(o.id)}"`:`data-o34="${esc(o.id)}"`,tier=o.kind==="gang"||o.kind==="biker"?"⚡".repeat(clamp(o.tier||1,1,5)):"T"+(o.tier||"—"),B=o.kind==="biker"&&o.bi!=null?BK34[o.bi]:null;
-	return `<div class="rc82 k-${cat}${wars?" war":""}" style="--fc:${c}"><button class="rh82" ${open}><span class="rk82">#${r.rank}</span><i class="em82">${o.em||"🔫"}</i><span class="tx82"><b>${esc(o.n)}</b><small>${tier}${F.patron&&FAC[F.patron]?" · under "+esc(FAC[F.patron].n):o.kind==="syn"&&F.origin?" · "+esc(F.origin):B?" · "+esc(B[1])+" chapters":""}</small></span><u class="rl82 ${w[1]}">${w[0]}${rel==null?"":" "+(rel>0?"+":"")+Math.round(rel)}</u></button>
+	return `<div class="rc82 k-${cat}${wars?" war":""}" style="--fc:${c}"><button class="rh82" ${open}><span class="rk82">#${r.rank}${mv200(r,cat)}</span><i class="em82">${o.em||"🔫"}</i><span class="tx82"><b>${esc(o.n)}</b><small>${tier}${F.patron&&FAC[F.patron]?" · under "+esc(FAC[F.patron].n):o.kind==="syn"&&F.origin?" · "+esc(F.origin):B?" · "+esc(B[1])+" chapters":""}</small></span><u class="rl82 ${w[1]}">${w[0]}${rel==null?"":" "+(rel>0?"+":"")+Math.round(rel)}</u></button>
 		<div class="pb82"><i style="width:${max?clamp(r.p/max*100,2,100):2}%"></i><u>${num(Math.round(r.p))}<span class="pw197"> power</span>${wars?" · ⚔️ at war":""}</u></div>
 		<div class="rr82 x1"><span>MOVES</span><b>${sells.length?sells.map(p=>esc((PRODUCTS.find(x=>x.id===p)||{n:p}).n)).join(", "):B?esc(String(B[2]).split(",")[0]):"—"}</b></div>
 		<div class="rr82 x1"><span>TRADE</span><b>${dir}${dl?" · "+dl+" deal"+(dl===1?"":"s"):""}</b></div>
@@ -25562,6 +25563,7 @@ function rankPage82(cat){const R=RKT82[cat],sc=scope82(cat),U=G.ui.rk82,all=rows
 	h+=`<div class="sgs62 rf82b">${R.sc.length>1?`<span class="so72k">RANKED IN</span>${R.sc.map(([k,t])=>`<button class="sg62 ${sc===k?"on":""}" data-sc82="${cat}|${k}">${t}</button>`).join("")}`:`<span class="so72k">${R.sc[0][1].toUpperCase()} RANKING</span>`}
 		<span class="so72k">SHOW</span>${[["all","All",all.length],["warm","🤝 Warm",warm.length],["hos","🗡️ Hostile",hos.length],["war","⚔️ At war",atW.length],["deal","📒 Deals",them.filter(r=>deals82(r.o)>0).length]].map(([k,t,n])=>`<button class="sg62 ${F===k?"on":""}" data-rf82="${k}">${t} <i>${n}</i></button>`).join("")}
 		<span class="so72k">SORT</span>${[["p","⚡ Power"],["r","🤝 Relation"],["t","🎖️ Tier"],["n","🔤 Name"]].map(([k,t])=>`<button class="sg62 ${(U.s||"p")===k?"on":""}" data-rs82="${k}">${t}</button>`).join("")}</div>`;
+	h+=race200(all,cat);
 	h+=`<div class="rg82 fill79" data-fill79="rk82" data-n82="${L.length}">${L.length?L.map(r=>card82(r,max,cat)).join(""):`<p class="em82p">Nobody matches. Pick SHOW · All.</p>`}</div>`;return h;}
 function sitTip82(o){try{const k=o.kind==="syn"?"c":o.kind==="biker"?"m":"g",s=sitSt46(o,k);return s[0]==="g"?"Ask them to the table — "+money(V46.sitCost)+" for the room and the wine. A good evening warms the relation and shows you their people.":/Seat at least/.test(s[1])?"Ask them to the table — your best people take the chairs.":s[1];}catch(e){return "Ask them to the table.";}}
 /* a sit-down from anywhere: the chairs fill themselves with our best talkers when nobody was seated */
@@ -44129,6 +44131,59 @@ const RX199={room_inside:["A quiet room · Inside","an empty prison visiting roo
 	room_queen:["A quiet room · Queen's Night","one tall plant with dark red leaves and a pale glowing flower on a terraced hillside under a full moon, an old stone hut beside it"]};
 {const _c=cat181;cat181=function(){const C=_c.apply(this,arguments);try{const g=C.find(x=>x.g==="pop");if(g){const have=new Set(g.rows.map(r=>r.k));Object.keys(RX199).forEach(k=>{if(!have.has(k))g.rows.push({k,n:RX199[k][0],d:RX199[k][1]});});}}catch(e){console.warn("v199",e);}return C;};}
 /* ===================== end v199 ===================== */
+/* ===================== v200: things in motion (Session 114; the owner: "okay do all of the adjustments") =====================
+   1. Logistics › Network: ON THE ROAD NOW — every load that is under way as a card on the map (what, from → to, how far, when it lands, what it risks).
+      road200() reads the five books that hold a load with a start and an end: G.ships, G.v31.ship, G.v39.ship, G.v173.tr, G.v175.run. Nothing is stored.
+   2. Missions › Expansion › Conquest: the next city as one poster on top (cq200): the city furthest along, its five steps, the next step.
+   3. Underworld › Streets, the three rankings: each card shows its move since the 1st (mv200), and one line names who is ahead of us, who is
+      behind us and the climber of the month (race200).
+   State G.v200 through v200Fix() (lazy, never in newState): {d the day of the picture, rk {"cat|scope": {id: [rank, power]}}} — the ranking as it
+   stood before the month's first day ran. Numbers V200 [PROPOSED]. */
+const V200={show:6,near:.1,pw:.05};   /* cards in the strip before "+N more"; "closing in" = the one behind us is within 10 % of our power; a power move without a place shows from 5 % */
+function v200Fix(){if(!G.v200||typeof G.v200!=="object")G.v200={d:0,rk:{}};const V=G.v200;if(!V.rk||typeof V.rk!=="object")V.rk={};if(!V.d)snap200();return V;}
+function snap200(){const V=G.v200||(G.v200={d:0,rk:{}});V.d=Math.max(1,Math.floor(G.t));V.rk={};
+	try{Object.keys(RKT82).forEach(cat=>RKT82[cat].sc.forEach(sc=>{const o={};rows82(cat,sc[0]).forEach(r=>{o[r.us?"us":r.o.id]=[r.rank,Math.round(r.p)];});V.rk[cat+"|"+sc[0]]=o;}));}catch(e){console.warn("v200 snap",e);}}
+{const _d=dayTick;dayTick=function(day){if(!MAPWIN){try{if(dateOf(day).d===1){v200Fix();snap200();}}catch(e){console.warn("v200",e);}}return _d.apply(this,arguments);};}
+/* --- 3. the rankings --- */
+function was200(r,cat){try{const S=v200Fix().rk[cat+"|"+scope82(cat)];return S?S[r.us?"us":r.o.id]||null:null;}catch(e){return null;}}
+function mv200(r,cat){const o=was200(r,cat);if(!o)return "";const d=o[0]-r.rank,dp=Math.round(r.p)-o[1];if(!d&&Math.abs(dp)<Math.max(2,o[1]*V200.pw))return "";const up=d>0||(!d&&dp>0),since=fmtDate(G.v200.d,1);
+	const tip=(d?(up?"Up ":"Down ")+Math.abs(d)+" place"+(Math.abs(d)>1?"s":""):"Same place")+" since "+since+(dp?" · power "+(dp>0?"+":"−")+num(Math.abs(dp)):"");
+	return `<span class="mv200 ${up?"up":"dn"}" data-mv200="${d}" data-tip="${esc(tip)}">${d?(up?"▲":"▼")+Math.abs(d):(up?"▴":"▾")}</span>`;}
+function race200(all,cat){try{const me=all.find(r=>r.us),nm=r=>esc(r.us?r.n:r.o.n),em=r=>r.us?r.em:(r.o.em||"🔫"),C=[];
+	if(me){const up=all[me.rank-2],dn=all[me.rank];
+		if(up)C.push(`<span class="rc200x ah" data-race200="ahead">🎯 AHEAD <b>${em(up)} ${nm(up)}</b> #${up.rank} · ${num(Math.max(1,Math.ceil(up.p-me.p)))} more power takes the place</span>`);
+		else C.push(`<span class="rc200x ah" data-race200="top">👑 <b>Nobody stands above us.</b></span>`);
+		if(dn){const gap=Math.max(0,Math.floor(me.p-dn.p)),hot=gap<=Math.max(1,me.p*V200.near);C.push(`<span class="rc200x bh${hot?" hot":""}" data-race200="behind">👀 BEHIND US <b>${em(dn)} ${nm(dn)}</b> #${dn.rank} · ${num(gap)} power behind${hot?" — closing in":""}</span>`);}}
+	let best=null,bd=0;all.forEach(r=>{const o=was200(r,cat);if(o&&o[0]-r.rank>bd){bd=o[0]-r.rank;best=r;}});
+	if(best)C.push(`<span class="rc200x cl" data-race200="climber">📈 CLIMBER OF THE MONTH <b>${em(best)} ${nm(best)}</b> ▲${bd}</span>`);
+	return C.length?`<div class="rl200">${C.join("")}</div>`:"";}catch(e){console.warn("v200 race",e);return "";}}
+/* --- 1. on the road now --- */
+function road200(){const day=Math.floor(G.t),R=[],pr=(a,b)=>clamp((G.t-a)/Math.max(.1,b-a),0,1),cn=c=>{try{return GEO_WU.world.continents.find(x=>x.id===c).name;}catch(e){return "abroad";}};
+	try{(G.ships||[]).filter(x=>!x.done).forEach(x=>{const V=DELIVERY.find(v=>v.id===x.vid)||{ic:"🚢",risk:0};R.push({id:"s:"+x.id,ic:V.ic,w:num(x.kg)+" kg "+pn36(x.prod),a:cn(x.cont),b:"Los Angeles",p:pr(x.t0,x.t1),at:Math.ceil(x.t1),r:(V.risk||0)*(1-seizePct()/100)*(1+(G.heatFed||0)/100),go:"logistics|Distribution"});});}catch(e){}
+	try{((G.v31||{}).ship||[]).forEach(x=>{let r=0;try{r=(x.bk?chance80(x.bk,x.city):truck80(x.city)).p;}catch(e){}R.push({id:"h:"+x.id,ic:x.bk?"🏍️":"🚛",w:num(x.kg,1)+" kg "+pn36(x.prod),a:"Los Angeles",b:x.city,p:pr(x.day,x.at),at:x.at,r,go:"logistics|Distribution"});});}catch(e){}
+	try{((G.v39||{}).ship||[]).forEach(x=>{const W=where39(x.to)||where39("");R.push({id:"d:"+x.id,ic:"🚚",w:num(x.kg)+" "+un36(x.prod)+" "+pn36(x.prod),a:x.who+" · "+x.from,b:W.n.replace(/^\S+ /,"").replace(/ \(at once\)$/,""),p:pr(x.day,x.at),at:x.at,r:x.at-x.day>=V39.days.usa?V39.lose*100:0,go:"fin|Deal Book"});});}catch(e){}
+	try{((G.v173||{}).tr||[]).forEach(x=>{R.push({id:"t:"+x.id,ic:"🚛",w:num(x.kg,1)+" kg "+pn173(x.p),a:name173(own173(x.f))||"a building of ours",b:name173(own173(x.t))||"a building of ours",p:pr(x.d0,x.d1),at:x.d1,r:0,go:"logistics|Distribution"});});}catch(e){}
+	try{((G.v175||{}).run||[]).filter(x=>!x.done&&x.L&&x.L.length).forEach(x=>{const l=x.L[x.i]||x.L[0],K=V175.leg[l.t]||{ic:"🚢"},all=x.L.reduce((a,z)=>a+(z.days||1),0),gone=x.L.slice(0,x.i).reduce((a,z)=>a+(z.days||1),0)+Math.max(0,(l.days||1)-Math.max(0,x.t1-day)),last=x.L[x.L.length-1];
+		R.push({id:"r:"+x.id,ic:K.ic,w:num(x.kg,0)+" kg · leg "+(x.i+1)+" of "+x.L.length,a:name173(own173(x.L[0].a))||x.n||"abroad",b:last.b==="stash"?"Los Angeles":name173(own173(last.b))||"our landing",p:clamp(gone/Math.max(1,all),0,1),at:x.t1+x.L.slice(x.i+1).reduce((a,z)=>a+(z.days||1),0),r:odds175(x.L.slice(x.i)),go:"logistics|Sea & Air Routes"});});}catch(e){}
+	R.sort((a,b)=>a.at-b.at||String(a.id).localeCompare(String(b.id)));
+	const card=x=>{const left=Math.max(0,x.at-day),rk=Math.round(x.r*10)/10,c=rk>=10?"hi":rk>=3?"mid":"lo";
+		return `<button class="rc200" data-road200="${esc(x.id)}" data-rm198="${esc(x.go)}"><span class="ri200">${x.ic}</span><span class="rw200"><b>${esc(x.w)}</b><span>${esc(x.a)} → ${esc(x.b)}</span></span>
+			<span class="rb200"><i style="transform:scaleX(${x.p.toFixed(3)})"></i></span><span class="rf200"><span>${left?"lands "+fmtDate(x.at,1)+" · "+left+" d":"lands today"}</span><span class="rr200 ${c}">${rk>0?"⚠ "+rk+" % risk":"✔ a quiet road"}</span></span></button>`;};
+	return `<div class="rd200" data-n200="${R.length}"><span class="rh200">🚚 ON THE ROAD NOW <i>${R.length}</i></span>${R.length?R.slice(0,V200.show).map(card).join("")+(R.length>V200.show?`<button class="rm200" data-rm198="logistics|Distribution">+${R.length-V200.show} more ➜</button>`:"")
+		:`<span class="rn200">Nothing is on the road. A load shows here from the day it leaves until it lands.</span><button class="buy g" data-rm198="logistics|Distribution">PLAN A MOVE ➜</button>`}</div>`;}
+TUTOR["logistics|Map"]=(TUTOR["logistics|Map"]||"")+" 🚚 ON THE ROAD NOW at the foot of the map: every load under way — a shipment home, a truck to a city, a delivery of a deal, a truck abroad, a run of a sea or air route — with how far it is, the day it lands and what it risks. A click opens its page.";
+["under|Streets","under|Rankings"].forEach(k=>{if(TUTOR[k])TUTOR[k]+=" On a ranking card ▲ and ▼ beside the place show the places won or lost since the 1st (▴ ▾: the same place, but the power moved by "+Math.round(V200.pw*100)+"% or more); the line above the cards names who stands one place ahead of us and what it takes, who stands behind us (closing in within "+Math.round(V200.near*100)+"% of our power) and the climber of the month. [PROPOSED]";});
+["missions|Conquest","missions|Expansion"].forEach(k=>{if(TUTOR[k])TUTOR[k]+=" The poster on top is the next city: the one furthest along on this continent (where nothing is begun, the HQ city), its five steps and the next one.";});
+/* --- 2. the next city --- */
+function cq200(L,st){try{let i=-1;L.forEach((q,k)=>{if(st[k]>=5)return;if(i<0||st[k]>st[i]||(st[k]===st[i]&&q.hq&&!L[i].hq))i=k;});
+	const pic=["pop_conq","m_city","m_first_city"].find(x=>HAVE181[x]===1),art=pic?`<img class="ri198" alt="" draggable="false" data-k198="${pic}" src="${url181(pic)}">`:`<div class="rd198"><span>🏴</span></div>`;
+	if(i<0)return `<div class="rm198 cq200 won" data-cq200=""><div class="ra198">${art}</div><div class="rt198"><span class="rk198">🏴 ${esc(CQC29[L[0].cont]||"")}</span><b>Every city here is yours.</b></div></div>`;
+	const q=L[i],n=st[i],S=cqSteps29(q),nx=S.find(x=>!x[2]);
+	return `<div class="rm198 cq200" data-cq200="${esc(q.c)}"><div class="ra198">${art}</div><div class="rt198"><span class="rk198">🏴 ${n?"UNDER WAY":"THE NEXT CITY"} · ${n} OF 5</span><b>${q.hq?"🏛️ ":""}${esc(q.c)} <small>${esc(q.k==="United States of America"?q.st:q.k)}</small></b>
+		<span class="rl198">Behind its streets: the ${esc(FAC[q.syn].n)}.${nx?" ▶ Next: "+esc(nx[1].toLowerCase())+" — "+esc(nx[3])+".":""}</span>
+		<div class="cb200"><div class="cs200">${S.map(x=>`<span class="${x[2]?"ok":nx===x?"nx":""}">${x[2]?"✔":x[0]} ${esc(x[1])}</span>`).join("")}</div>
+		<div class="rg198"><button class="buy g" data-cq29="${esc(q.c)}">OPEN THE CITY ➜</button><button class="btn62 gd62" data-cqm29="${esc(q.c)}">🗺️ ON THE MAP</button></div></div></div></div>`;}catch(e){console.warn("v200 cq",e);return "";}}
+/* ===================== end v200 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -48767,6 +48822,39 @@ body.fs81b #mo182{visibility:hidden!important}
 /* v199: less text */
 .gl27 .glh27 .pill{font-size:12px}
 /* end v199 css */
+/* v200: things in motion */
+.lgw23.v60 .lgp23{max-height:calc(100% - 140px)}
+.rd200{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;display:flex;align-items:stretch;gap:8px;padding:8px 10px;border:1px solid #9a7744;border-left:4px solid #c9a24a;border-radius:8px;background:linear-gradient(#211613f2,#140d0bf2);box-shadow:0 6px 18px #000a}
+.rh200{flex:none;align-self:center;width:118px;font:700 12px/1.35 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.14em;color:#e2c271}
+.rh200 i{display:block;font:700 26px/1.1 Georgia,serif;font-style:normal;letter-spacing:0;color:#f3e3bd}
+.rc200{flex:1 1 0;min-width:0;max-width:330px;display:grid;grid-template-columns:38px 1fr;grid-template-rows:auto auto auto;gap:4px 8px;padding:8px 10px;border:1px solid #5a4226;border-radius:8px;background:linear-gradient(#2a1a12,#170e0a);color:#e6d3b2;text-align:left;cursor:pointer}
+.rc200:hover{border-color:#e2c271}
+.ri200{grid-row:1/3;font-size:28px;align-self:center;text-align:center}
+.rw200{min-width:0;display:flex;flex-direction:column;gap:2px}
+.rw200 b{font:700 14px/1.2 Georgia,serif;color:#f3e3bd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rw200 span{font:12px/1.2 Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rb200{grid-column:2;height:6px;border-radius:3px;background:#0c0706;overflow:hidden}
+.rb200 i{display:block;height:100%;background:linear-gradient(90deg,#8a6a2a,#e2c271);transform-origin:left}
+.rf200{grid-column:1/3;display:flex;justify-content:space-between;gap:8px;font:12px/1.2 Georgia,serif;white-space:nowrap}
+.rr200.lo{color:#9fd08a}.rr200.mid{color:#e8c36a}.rr200.hi{color:#ff8a70;font-weight:700}
+.rn200{align-self:center;flex:1;font:15px/1.3 Georgia,serif;color:#e6d3b2}
+.rd200 .buy{align-self:center}
+.rm200{flex:none;align-self:center;padding:8px 12px;border:1px solid #6a4a30;border-radius:99px;background:#1a1110;color:#e2c271;font:700 12px Georgia,serif;cursor:pointer}
+.rk82{white-space:nowrap}.mv200{margin-left:3px;font:700 12px/1 Georgia,serif}.mv200.up{color:#8fd47a}.mv200.dn{color:#ff8a70}
+.rl200{display:flex;flex-wrap:wrap;gap:6px 10px;margin:6px 0}
+.rc200x{padding:5px 12px;border:1px solid #5a4226;border-radius:99px;background:#1a1110;font:13px/1.2 Georgia,serif;color:#e6d3b2}
+.rc200x b{color:#f3e3bd}.rc200x.hot{border-color:#b5281f;color:#ffd0c4}.rc200x.cl{border-color:#4f7a3f}
+.rm198.cq200{height:160px;margin:4px 0 6px}
+.rm198.cq200 .ra198{width:284px}
+.rm198.cq200 .rt198{gap:7px;padding:10px 26px}
+.cb200{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}
+.rm198.cq200 .rt198>b{font-size:28px}.rm198.cq200 .rt198>b small{font:16px Georgia,serif;color:#cdb895;margin-left:8px}
+.rm198.cq200 .rl198{font-size:15px;max-width:none}
+.rm198.cq200 .rg198{margin-top:0}.rm198.cq200 .rg198 .buy{font-size:13px;padding:8px 14px}
+.cs200{display:flex;flex-wrap:wrap;gap:6px}
+.cs200 span{padding:4px 10px;border:1px solid #4a3a26;border-radius:99px;background:#1e150e;font:13px/1.2 Georgia,serif;color:#b9a888}
+.cs200 span.ok{border-color:#4f7a3f;color:#b6e0a4}.cs200 span.nx{border-color:#e2c271;color:#f3e3bd}
+/* end v200 css */
 
 
 

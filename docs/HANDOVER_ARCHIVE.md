@@ -2,6 +2,10 @@
 
 Everything that stood in `HANDOVER.md` before 2026-12-10 (Session 71) and is history: the state of every earlier session, the roads ahead (all built), the owner's lists (built). Moved here verbatim; nothing was deleted. Search it, never read it whole. The full notes of each version are in `docs/SESSION_NOTES.md`.
 
+## Earlier state (Session 114, v197–v199; moved here with v200)
+
+**v199 (Session 114, newest; on the work branch, not in `main`):** less text — Recruiting shows four tiles (Recruit · By Job · Muscle · Experts), the open tile's sections as chips; Goals folds the locked ladders of one branch into one card (28 cards → 10). **v198:** the quiet rooms — a page with nothing on it yet shows its place: a painted picture, one line and GO: Street War, Prison List, The List, Inside, Street Fame, Queen's Night, Bribe Ledger, Evidence Ledger, Dirty Cash, Trade Deals. **v197:** the tab check and its rule repairs — Drug Prices (the profit matrix beside the tiers, one drug open), Street Gang Rankings (no card cuts its power bar), Menu's ⓘ, `BUILD_ID` (**a version sets it**). **Next: the open point "The tab check".**
+
 ## Earlier state (Session 108 — v179; moved here in Session 110)
 
 **The game (Session 108, v179; in `main`):** **buildings show their state.** On a city map a pin is lit when it works (a lab smokes, a warehouse shows its truck), dark when nobody works there or its corners are dry, ringed while built, taped when shut after a hit; a mark to click stands on it only at a moment (🎀 opened, 📦 a batch, 🚧 shut). The switch is the first row of 🏭 Operations. Session notes "Session 108".

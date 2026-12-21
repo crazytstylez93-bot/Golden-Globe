@@ -8,7 +8,7 @@ p.on('pageerror',e=>errs.push(e.message+" @"+(e.stack||"").split("\n")[1]));
 await p.goto('file:///'+path.resolve(__dirname,'../../GOLDEN_GLOBE.html'));await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(900);
 for(let i=0;i<4;i++){const c=await p.$('#modal .ch');if(c)await c.click().catch(()=>{});await p.waitForTimeout(250);}
 await p.evaluate(()=>{pause();save=function(){};storyShow=function(){};const m=$("#modal");m.classList.remove("on");m.innerHTML="";});
-let r=await p.evaluate(()=>BUILD_ID);T(/^v1(1\d|[2-9]\d)/.test(r),"BUILD_ID "+r);
+let r=await p.evaluate(()=>BUILD_ID);T(/^v1(1\d|[2-9]\d)|^v[2-9]\d\d/.test(r),"BUILD_ID "+r);
 const shut=()=>p.evaluate(()=>{STK32.length=0;const m=$("#modal");m.classList.remove("on");m.innerHTML="";});
 /* 1. the person page */
 const fam=await p.evaluate(()=>Object.values(G.fam22.p).filter(x=>x.dd==null&&adult22(x)&&x.n!=="Luis Virelli").map(x=>x.n));
