@@ -2066,7 +2066,7 @@ details.lb33.dd36>summary{grid-template-columns:44px minmax(150px,260px) 1fr min
 <script>
 /* ================= GOLDEN GLOBE — DATA ================= */
 "use strict";
-const BUILD_ID = "v198 (2026-12-21)";
+const BUILD_ID = "v199 (2026-12-21)";
 
 /* ---------- products (US DISTRIBUTION TAB / PRODUCTION INFO) ---------- */
 const PRODUCTS = [
@@ -11835,7 +11835,7 @@ function brCos27(b){return legal22().filter(c=>br22(c.spec).id===b&&(!c.o||v10Re
 function brCEO27(b){return (G.hold22.owners||[]).some(s=>s.n&&seatBr22(s.id).has(b));}
 function brEarn27(b){return brCos27(b).reduce((s,c)=>{const S=SPECS.find(x=>x.id===c.spec);return s+(c.home?0:((S&&S.rev)||0));},0);}
 const GOAL27 = [];
-(typeof HB22!=="undefined"?HB22:[]).forEach(B=>{const req=()=>brCEO27(B.id),lock="a CEO who holds a "+B.n+" company (Operations › Empire › Holdings)",rwL=(t,base)=>[["legal",base*(t+1)],["contact",t>=2?"pol":"law",t>=3?"s":"c"],["money",25000*Math.pow(3,t)]];
+(typeof HB22!=="undefined"?HB22:[]).forEach(B=>{const req=()=>brCEO27(B.id),lock="a CEO who holds a "+B.n+" company (Operations › Business › Holdings)",rwL=(t,base)=>[["legal",base*(t+1)],["contact",t>=2?"pol":"law",t>=3?"s":"c"],["money",25000*Math.pow(3,t)]];
 	GOAL27.push({id:"b_"+B.id+"_d",cat:"fronts",ic:B.ic,n:`${B.n}: {x} companies in one district`,x:[2,3],m:()=>maxBy27(brCos27(B.id),c=>c.dist),req,lock,rw:t=>rwL(t,30)},
 		{id:"b_"+B.id+"_c",cat:"fronts",ic:B.ic,n:`${B.n}: {x} companies in one city`,x:[5,8],m:()=>maxBy27(brCos27(B.id),c=>geo27(c.dist).c),req,lock,rw:t=>rwL(t+1,40)},
 		{id:"b_"+B.id+"_s",cat:"fronts",ic:B.ic,n:`${B.n}: {x} companies in one state or country`,x:[10,20],m:()=>maxBy27(brCos27(B.id),c=>geo27(c.dist).s),req,lock,rw:t=>rwL(t+2,60)},
@@ -11897,14 +11897,14 @@ function gMonthly27(day){const V=G.v27;V.cnt.imp=(V.cnt.imp||0)+(V.m.imp||0);V.l
 const _dt27=dayTick; dayTick=function(day){_dt27(day);if(MAPWIN||!G.v27)return;if(dateOf(day).d===1&&day>0){try{gMonthly27(day);}catch(e){console.warn(e);}}};
 /* ---------- the page: Missions › Goals, one section per type ---------- */
 function goalBox27(g){const t=gDone27(g),done=t>=g.x.length&&!g.mon,lk=g.req&&!g.req(),v=gVal27(g),cur=Math.min(t,g.x.length-1),x=g.x[g.mon?Math.min((G.v27.gm[g.id]||{best:-1}).best+1,g.x.length-1):cur],ready=gReady27(g),S=G.v27.gm[g.id];
-	const pv=g.mon?[]:(g.rw(cur)||[]).map(r=>({money:"💵",drug:"📦",legal:"⚖️",under:"☠",trait:"✦",contact:"🏛️",hostage:"🔗",kill:"⚰️",intel:"🔎",recruit:"👥",car:"🚗",loyal:"♥",arm:"🔫",sci:"🔬",ci:"🌐"}[r[0]]||"•")).join(" ");
+	const pv=g.mon?"":(g.rw(cur)||[]).map(r=>({money:"💵",drug:"📦",legal:"⚖️",under:"☠",trait:"✦",contact:"🏛️",hostage:"🔗",kill:"⚰️",intel:"🔎",recruit:"👥",car:"🚗",loyal:"♥",arm:"🔫",sci:"🔬",ci:"🌐"}[r[0]]||"•")).join(" ");
 	return `<div class="gl27 ${done?"done":""} ${lk?"lk":""} ${ready?"rdy":""}"><div class="glh27"><span>${g.ic}</span><b>${esc(done?gTitle27(g,g.x.length-1):g.n.replace("{x}",gFmt27(g,x)))}</b>${g.mon?`<span class="pill">a month</span>`:`<span class="pill">${Math.min(t+1,g.x.length)}/${g.x.length}</span>`}</div>
 		${lk?`<span class="small">🔒 starts with ${esc(g.lock)}</span>`:`<div class="glb27"><i style="transform:scaleX(${Math.min(1,v/Math.max(1,x)).toFixed(3)})"></i></div><span class="small">${gFmt27(g,v)} / ${gFmt27(g,x)}${g.mon&&S&&S.streak?` · 🔥 ${S.streak} month${S.streak>1?"s":""} in a row`:""}${g.mon?" · pays every 1st you hold it":""}</span>`}
 		${done?`<span class="stp27">DONE</span>`:ready?`<button class="buy g" data-cl27="${g.id}">CLAIM ${pv}</button>`:pv?`<span class="small rw27">Reward: ${pv}</span>`:""}</div>`;}
 function goalPage27(cat){const L=GOAL27.filter(g=>g.cat===cat),G2=GC27[cat],ready=L.filter(gReady27).length,tiers=L.reduce((s,g)=>s+g.x.length,0),done=L.reduce((s,g)=>s+Math.min(gDone27(g),g.x.length),0);
 	let h=head10("missions","Missions",`Goals — ${G2[1]}: ladders that pay what fits the job.`);
 	h+=sum10([card10(G2[0],"Missions here",tiers),card10("✅","Done",done),card10("🎁","Ready to claim",ready,ready?"ok":""),card10("🏅","All missions",gTiers27())]);
-	h+=`<h3>${G2[0]} ${esc(G2[1])} ${ii("Every box is a ladder: reach the number, claim the reward, the next step opens. Rewards fit the mission — fronts bring legal name and political or law contacts, crews and raids bring street name, hostages and the killing of a rival's ranking men, labs and farms bring product and scientists. Goals marked 'a month' pay on every 1st you hold them. Front ladders start when a CEO holds a company of that branch. [PROPOSED]")}</h3><div class="glg27">${L.map(goalBox27).join("")}</div>`;
+	h+=`<h3>${G2[0]} ${esc(G2[1])} ${ii("Every box is a ladder: reach the number, claim the reward, the next step opens. Rewards fit the mission — fronts bring legal name and political or law contacts, crews and raids bring street name, hostages and the killing of a rival's ranking men, labs and farms bring product and scientists. Goals marked 'a month' pay on every 1st you hold them. Front ladders start when a CEO holds a company of that branch. [PROPOSED]")}</h3><div class="glg27">${fold199(L)}</div>`;
 	return h;}
 Object.assign(ICON26,{"Goals · Fronts":"🏪","Goals · Labs":"⚗️","Goals · Warehouses":"🏦","Goals · Farms":"🌾","Goals · Product":"💊","Goals · Crews":"👥","Goals · Scouts":"🔭","Goals · Raids":"🔫","Goals · People":"🩸"});
 (()=>{const M=MERGE26.missions;if(!M||M.some(m=>m[0]==="Goals"))return;const secs=Object.keys(GC27).map(k=>"Goals · "+(k==="crews"?"Crews":k==="scouts"?"Scouts":k==="raids"?"Raids":GC27[k][1]));
@@ -31285,8 +31285,8 @@ apply103();
 {const _r=resolve26;resolve26=function(t,s){const a=AL103[t+"|"+s];if(a)s=a;return _r.call(this,t,s);};}
 
 /* the section row: hidden members out, the head lit for its members, display names, group labels, the switch */
-function sw103(t,ms,cur){const k=t+"|"+ms,G3=(SW103[k]||[]).find(g=>g[1].includes(cur)&&(g[2]==="chips"||g[1].length>1));if(!G3)return "";const [head,mem,kind,lab,nm]=G3;
-	if(kind==="chips")return `<span class="sw103 ch103">${mem.filter(m=>m!==head).map(m=>`<button class="tl26 sc103 ${m===cur?"on":""}" data-sw103="${esc(k+"|"+m)}">${esc(lab[m]||m)}</button>`).join("")}</span>`;
+function sw103(t,ms,cur){const k=t+"|"+ms,G3=(SW103[k]||[]).find(g=>g[1].includes(cur)&&(g[2]==="chips"||g[1].length>1));if(!G3)return "";/* v199: kind "all" = chips, the head among them */const [head,mem,kind,lab,nm]=G3;
+	if(kind==="chips"||kind==="all")return `<span class="sw103 ch103${kind==="all"?" all199":""}">${mem.filter(m=>kind==="all"||m!==head).map(m=>`<button class="tl26 sc103 ${m===cur?"on":""}" data-sw103="${esc(k+"|"+m)}">${esc(lab[m]||m)}</button>`).join("")}</span>`;
 	return `<label class="sw103 sl103"><span>${esc(nm||"VIEW")}</span><select data-sw103s="${esc(k)}">${mem.map(m=>`<option value="${esc(m)}" ${m===cur?"selected":""}>${esc(lab[m]||m)}</option>`).join("")}</select></label>`;}
 function tilesHtml103(t,m,cur){/* the v26 tile markup, for pages that drew none (People, The Flow) */
 	return `<div class="tg26">${m[1].map(o=>{const x=tile26(t,o),nm=o.includes(":")?o.split(":")[1]:o;return `<button class="tl26 ${o===cur?"on":""} ${x.hot?"hot":""}" data-sec26="${esc(o)}" ${x.tip?`data-tip="${esc(x.tip)}"`:""}><span class="ti26">${ICON26[o]||"▪"}</span><b>${esc(nm)}</b><span class="tv26">${x.v}</span></button>`;}).join("")}</div>`;}
@@ -31297,7 +31297,7 @@ function tilesHtml103(t,m,cur){/* the v26 tile markup, for pages that drew none 
 	tg.querySelectorAll("button[data-sec26]").forEach(b=>{const s=b.dataset.sec26,n=NM103[t+"|"+s],g=(GRP103[k]||{})[s];if(n){const bb=b.querySelector("b");if(bb)bb.textContent=n;}if(g)b.insertAdjacentHTML("beforebegin",`<span class="gl103">${esc(g)}</span>`);});
 	tg.insertAdjacentHTML("beforeend",sw103(t,m[0],cur));return d.innerHTML;};}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-sw103]");if(!b||e.button)return;e.stopPropagation();e.preventDefault();const [t,ms,sec]=b.dataset.sw103.split("|");
-	G.ui.sec26=G.ui.sec26||{};const k=t+"|"+ms;G.ui.sec26[k]=G.ui.sec26[k]===sec&&(SW103[k]||[]).some(g=>g[2]==="chips")?(SW103[k].find(g=>g[1].includes(sec))||[sec])[0]:sec;renderPage(t);},true);
+	G.ui.sec26=G.ui.sec26||{};const k=t+"|"+ms;G.ui.sec26[k]=G.ui.sec26[k]===sec&&(SW103[k]||[]).some(g=>g[2]==="chips"&&g[1].includes(sec))?(SW103[k].find(g=>g[1].includes(sec))||[sec])[0]:sec;renderPage(t);},true);
 document.addEventListener("change",e=>{const s=e.target.closest&&e.target.closest("[data-sw103s]");if(!s)return;const [t,ms]=s.dataset.sw103s.split("|");G.ui.sec26=G.ui.sec26||{};G.ui.sec26[t+"|"+ms]=s.value;renderPage(t);},true);
 /* sub-tab display names */
 function subNames103(v){if(!v)return;const t=v.id.replace(/^v-/,"");v.querySelectorAll(".lc-header .sub > button[data-s]").forEach(b=>{const n=SUBNM103[t+"|"+b.dataset.s];if(n&&!b.dataset.n103){b.dataset.n103=1;const bd=b.querySelector("[data-bd26]");[...b.childNodes].forEach(c=>{if(c.nodeType===3&&c.textContent.trim())c.textContent=c.textContent.replace(b.dataset.s,n);});if(!b.textContent.includes(n))b.textContent=n;}});}
@@ -44107,6 +44107,21 @@ document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.targ
 	try{if(a.indexOf("click:")===0){const v=b.closest(".view")||document,x=v.querySelector(a.slice(6));if(x)x.click();return;}
 		const p=a.split("|");manage(p[0],p[1]);}catch(x){console.warn("v198",x);}});
 /* ===================== end v198 ===================== */
+/* ===================== v199: less text (Session 114, the tab check) =====================
+   Recruiting: eleven sections were eight tiles and two labels; now four tiles — 📥 Recruit · ⛲ By Job · 🤝 Muscle · ⚖️ Experts — and the
+   sections of the open tile stand as chips at the right of the row (the v103 tables HID103 / SW103 / NM103, kind "all").
+   Goals: locked ladders that wait for the same thing fold into one card (fold199); an open ladder keeps its own card.
+   Nothing is stored. No numbers. */
+HID103["crew|Recruiting"].push("Gang Crews","Specialists","Professionals","Poaching");
+SW103["crew|Recruiting"].push(["Affiliates",["Affiliates","Gang Crews"],"all",{Affiliates:"🤝 Affiliates","Gang Crews":"🔫 Gang Crews"}],
+	["Lawyers",["Lawyers","Specialists","Professionals","Poaching"],"all",{Lawyers:"⚖️ Lawyers",Specialists:"🎯 Specialists",Professionals:"💼 Professionals",Poaching:"🎣 Poaching"}]);
+NM103["crew|Affiliates"]="Muscle";NM103["crew|Lawyers"]="Experts";delete GRP103["crew|Recruiting"];
+TUTOR["crew|Recruiting"]="Four doors. 📥 Recruit (with 📝 The List and ⛓️ Prison List), ⛲ By Job, 🤝 Muscle (Affiliates · Gang Crews) and ⚖️ Experts (Lawyers · Specialists · Professionals · Poaching): the chips at the right of the row switch inside the open door. "+TUTOR["crew|Recruiting"];
+function fold199(L){const lk=g=>!!(g.req&&g.lock&&!g.req()),by=new Map(),seen=new Set();L.forEach(g=>{if(lk(g))by.set(g.lock,(by.get(g.lock)||[]).concat(g));});
+	return L.map(g=>{const a=lk(g)?by.get(g.lock):null;if(!a||a.length<2)return goalBox27(g);if(seen.has(g.lock))return "";seen.add(g.lock);
+		const nm=g.n.includes(":")?g.n.split(":")[0]:g.n.replace("{x}","…");
+		return `<div class="gl27 lk fd199" data-fd199="${a.length}"><div class="glh27"><span>${g.ic}</span><b>${esc(nm)}</b><span class="pill">${a.length} ladders</span></div><span class="small">🔒 starts with ${esc(g.lock)}</span></div>`;}).join("");}
+/* ===================== end v199 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -48742,6 +48757,9 @@ body.fs81b #mo182{visibility:hidden!important}
 .rg198 .buy{font-size:15px;padding:12px 18px;letter-spacing:.06em}
 .el92>.rm198{grid-column:1/-1;margin:0}
 /* end v198 css */
+/* v199: less text */
+.gl27 .glh27 .pill{font-size:12px}
+/* end v199 css */
 
 
 
