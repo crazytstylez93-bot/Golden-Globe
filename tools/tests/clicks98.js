@@ -48,7 +48,7 @@ T(!bad.length,"every tab, sub-tab and section clicks, no ghost layer, no spilled
 if(retried)console.log("     (a popup of the game opened under a click "+retried+"×: closed, clicked again)");
 if(miss.length)console.log("     (no button found, skipped: "+miss.slice(0,10).join(" · ")+")");
 /* the Menu */
-await closeM();const mp=await pos('#opt47')||await pos('#tabs button[data-tab="menu"]');if(mp){await hclick(...mp);T(await p.evaluate(()=>G.ui.tab==="menu"&&/v9[89]|v1\d\d/.test(document.querySelector('#v-menu').innerText)),"the Menu opens and shows v98");
+await closeM();const mp=await pos('#opt47')||await pos('#tabs button[data-tab="menu"]');if(mp){await hclick(...mp);T(await p.evaluate(()=>G.ui.tab==="menu"&&/v9[89]|v[1-9]\d\d/.test(document.querySelector('#v-menu').innerText)),"the Menu opens and shows v98");
  const nb=await pos('#mNew');if(nb){await hclick(...nb);T(await p.evaluate(()=>!!document.querySelector('#modal.on .ask98')),"New game asks first, in the game");await closeM();}else T(false,"New game is on the Menu");}
 /* the front page: a click on it closes it and reaches the sub-tab under it */
 await closeM();await p.evaluate(()=>{G.ui.sub.missions="The Path";showTab("missions");});await p.waitForTimeout(300);

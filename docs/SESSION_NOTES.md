@@ -3454,7 +3454,7 @@ Every area of the map in view — continent, country, state / province, city (a 
 
 **Numbers [PROPOSED]** (`V200`): 6 cards in the strip; closing in = within 10 % of our power; a power move without a place shows from 5 %. All three are explained in the pages' ⓘ.
 
-**Found on the way:** my first class name for the small mark (`pw`) met an older style of that name, which made it 100 px wide and pushed a card's name out — the name is gone, the test now counts cards without a name. The test first asked a page to fit within 1 px; the game's own rule is 2 (`over71`), and the grow pass uses it. Eight older tests (`v104`–`v111`) read the build number as "v1…" only and failed on v200; they now take v200 and later.
+**Found on the way:** my first class name for the small mark (`pw`) met an older style of that name, which made it 100 px wide and pushed a card's name out — the name is gone, the test now counts cards without a name. The test first asked a page to fit within 1 px; the game's own rule is 2 (`over71`), and the grow pass uses it. Eight older tests (`v104`–`v111`) read the build number as "v1…" only and failed on v200; they now take v200 and later. The same in `clicks98.js` and `v98.js` (the Menu's build line). The older tests for these pages then ran through: `look v82 v104 v173 v174 v175 v28 v29 v31 v39 v43c v80 v89 lag97 old tabs2 v65 v81` at 1440 and `look v82 v104 v175 v29 tabs2 v65 v81` at 1294 — all passed but these build-number checks, which pass since the repair.
 
 **Not done, on purpose:** Fleet Shop, Contractors and Sea & Air Routes stay tables (I named them as thin, but the addition I proposed and the owner ordered was the road strip).
 
