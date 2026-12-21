@@ -7,6 +7,8 @@
 //   BOTH=1 node run.js full              the whole battery, before a merge into main
 //
 // A test that fails is run once more alone before it is called a failure (some checks depend on the seed or the load).
+// Since Session 113 every test runs with steady.js: the seed of its game is printed, and SEED=GG-… plays a run again on the same seed.
+// A first try that failed is kept in shots/log_<test>_<height>_first.txt and its seed and first failed check stand on the line.
 const { spawnSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
@@ -38,23 +40,24 @@ fs.mkdirSync(path.join(DIR, "shots"), { recursive: true });
 
 function once(t, H) {
   const t0 = Date.now();
-  const r = spawnSync("node", [t + ".js"], { cwd: DIR, env: { ...process.env, H }, encoding: "utf8", timeout: 45 * 60 * 1000, maxBuffer: 1 << 28 });
+  const r = spawnSync("node", ["-r", path.join(DIR, "steady.js"), t + ".js"], { cwd: DIR, env: { ...process.env, H }, encoding: "utf8", timeout: 45 * 60 * 1000, maxBuffer: 1 << 28 });
   const out = (r.stdout || "") + (r.stderr || "");
   fs.writeFileSync(path.join(DIR, "shots", `log_${t}_${H}.txt`), out);
   const lines = out.split("\n").map(s => s.trimEnd()).filter(Boolean);
   const bad = lines.filter(s => /✘|✗|\bFAIL\b|^Error|page error|Uncaught/i.test(s) && !/^\s*(✔|OK\b|[{\[])/.test(s) && !/\b0 failed\b|\b0 FAIL\b|\b0 ✘|no page errors|0 page errors|^\s*errors 0\b/i.test(s));
   const sum = [...lines].reverse().find(s => /passed|failed|gaps|ok\b/i.test(s)) || lines[lines.length - 1] || "(no output)";
   const failed = r.status !== 0 || r.error || /\b[1-9]\d* failed\b/.test(sum) || bad.length > 0;
-  return { failed: !!failed, bad, sum: sum.trim(), s: Math.round((Date.now() - t0) / 1000), timeout: r.error && r.error.code === "ETIMEDOUT" };
+  const seeds = lines.filter(s => /^\[seed\] /.test(s)).map(s => s.slice(7));
+  return { out, seeds, failed: !!failed, bad, sum: sum.trim(), s: Math.round((Date.now() - t0) / 1000), timeout: r.error && r.error.code === "ETIMEDOUT" };
 }
 
 let fails = 0;
 for (const H of heights) for (const t of list) {
   if (!fs.existsSync(path.join(DIR, t + ".js"))) { console.log(`✘ ${t}: no such test`); fails++; continue; }
   let r = once(t, H), again = "";
-  if (r.failed && !r.timeout) { const r2 = once(t, H); again = r2.failed ? " (failed twice)" : " (passed when run again)"; r = r2; }
+  if (r.failed && !r.timeout) { const r1 = r, r2 = once(t, H); again = r2.failed ? " (failed twice)" : ` (passed when run again; the first try: seed ${r1.seeds[0] || "?"} — ${(r1.bad[0] || r1.sum).trim().slice(0, 140)})`; if (!r2.failed) fs.writeFileSync(path.join(DIR, "shots", `log_${t}_${H}_first.txt`), r1.out); r = r2; }
   console.log(`${r.failed ? "✘" : "✔"} ${t} @${H} · ${r.s}s · ${r.sum.slice(0, 160)}${again}`);
-  if (r.failed) { fails++; r.bad.slice(0, 12).forEach(b => console.log("    " + b.trim().slice(0, 300))); console.log(`    full output: tools/tests/shots/log_${t}_${H}.txt`); }
+  if (r.failed) { fails++; r.bad.slice(0, 12).forEach(b => console.log("    " + b.trim().slice(0, 300))); console.log(`    full output: tools/tests/shots/log_${t}_${H}.txt`); if (r.seeds.length) console.log(`    play it again: SEED=${r.seeds[0]} H=${H} node run.js ${t}`); }
 }
 console.log(fails ? `\n${fails} failed` : "\nall passed");
 process.exit(fails ? 1 : 0);

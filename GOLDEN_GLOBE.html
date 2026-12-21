@@ -36950,14 +36950,14 @@ function newcomer125(city,r,day,tag0){const V=v125Fix(),R=reg118(),C=city90(city
 	const c={id:"nc125_"+(++V.seq),n:o.n,g:o.g,e:o.e||"",a0:A-Math.floor(day/365.25),city,unit,street,tag,d:day,from,tie};V.nc.push(c);
 	if(V.nc.length>V125.ncCap){const met=v118Fix().met,i=V.nc.findIndex(x=>met[x.n]==null&&!G.crew.includes(x.n)&&!V.was[x.n]);if(i>=0)V.nc.splice(i,1);}
 	return c;}
-function leave125(r,day,cities){const V=v125Fix(),R=reg118(),met=v118Fix().met,out=[];if(!R)return out;const y=Math.floor(day/365.25),S=new Set(cities);
+function leave125(r,day,cities,free){const V=v125Fix(),R=reg118(),met=v118Fix().met,out=[];if(!R)return out;const y=Math.floor(day/365.25),S=new Set(cities);
 	const L=R.rows.filter(x=>S.has(x.city)&&(x.src==="wf"||x.src==="nc"||(x.src==="loc"&&x.ref&&x.ref.x118))&&R.ix.get(x.n)===x&&!x.out&&!x.minor&&!met118(x)&&met[x.n]==null&&!G.crew.includes(x.n));
 	for(let i=0;i<V125.outMo&&L.length;i++){const x=L.splice(Math.floor(r()*L.length),1)[0],a=(x.age||40)+y,T=TBY118[x.tag]||{},u=r();
-		const k=a>=62&&u<.5?"dead":(T.grp==="st"||u<.35)?"jail":"gone";V.mv[x.n]={k,d:day,until:k==="jail"?day+V125.jail[0]+Math.floor(r()*(V125.jail[1]-V125.jail[0])):0,c:x.city};out.push([x,k]);}
+		const k=a>=62&&u<.5?"dead":(T.grp==="st"||u<.35)?"jail":"gone";/* Session 113 (in place): someone who came out of jail this morning is not taken again the same day (the draws stay as they were for everyone else) */if(free&&free.has(x.n)){if(k==="jail")r();continue;}V.mv[x.n]={k,d:day,until:k==="jail"?day+V125.jail[0]+Math.floor(r()*(V125.jail[1]-V125.jail[0])):0,c:x.city};out.push([x,k]);}
 	return out;}
 function month125(day){if(MAPWIN)return;const V=v125Fix(),mk=mk125(day);if(V.mo===mk)return;const first=!V.mo;V.mo=mk;if(first&&day<28)return;const r=rng(G.seed+"|mo125|"+mk),hl=(c,t)=>{try{v91Fix().hl.push({d:day,c,t});}catch(e){}};
 	/* back from jail */
-	Object.keys(V.mv).forEach(n=>{const m=V.mv[n];if(m.k==="jail"&&day>=m.until){delete V.mv[n];log125("⛓️ "+n+" is out of jail and back in "+(m.c||"town"));}});
+	const free125=new Set();Object.keys(V.mv).forEach(n=>{const m=V.mv[n];if(m.k==="jail"&&day>=m.until){delete V.mv[n];free125.add(n);log125("⛓️ "+n+" is out of jail and back in "+(m.c||"town"));}});
 	/* who came to town */
 	const open=openCities125(),ours=ourCities125(),pool=["Los Angeles"].concat(ours.slice(1),open.filter(c=>!ours.includes(c)).sort((a,b)=>frac(G.seed,"nc125",a,mk)-frac(G.seed,"nc125",b,mk))).slice(0,V125.ncCities);
 	/* a job nobody in the world holds comes to Los Angeles first */
@@ -36965,7 +36965,7 @@ function month125(day){if(MAPWIN)return;const V=v125Fix(),mk=mk125(day);if(V.mo=
 	pool.forEach(city=>{const rg=city==="Los Angeles"?V125.ncLA:V125.ncCity,n=rg[0]+Math.floor(r()*(rg[1]-rg[0]+1)),got=[];for(let i=0;i<n;i++){const c=newcomer125(city,r,day,city==="Los Angeles"&&miss.length?miss.shift():null);if(c)got.push(c);}
 		if(got.length){try{if(RG118)RG118.k="";}catch(e){}hl(city,"🧳 "+city+": who came to town — "+got.map(c=>c.n+", "+(TBY118[c.tag]||{n:"a new face"}).n.toLowerCase()).join(" · "));got.forEach(c=>log125("🧳 "+c.n+" ("+(TBY118[c.tag]||{n:"?"}).n.toLowerCase()+") came to "+city+(c.tie?" — "+(c.tie[1]==="family"?"family of ":"a friend of ")+c.tie[0]:"")));}});
 	/* who left */
-	const gone=leave125(r,day,pool);gone.forEach(([x,k])=>log125((k==="jail"?"🚔 ":k==="dead"?"✝ ":"🚌 ")+x.n+" of "+x.city+(k==="jail"?" was arrested":k==="dead"?" died":" moved away")));
+	const gone=leave125(r,day,pool,free125);gone.forEach(([x,k])=>log125((k==="jail"?"🚔 ":k==="dead"?"✝ ":"🚌 ")+x.n+" of "+x.city+(k==="jail"?" was arrested":k==="dead"?" died":" moved away")));
 	if(gone.length){try{if(RG118)RG118.k="";}catch(e){}const by={};gone.forEach(([x])=>by[x.city]=(by[x.city]||0)+1);const c=Object.keys(by).sort((a,b)=>by[b]-by[a])[0],g=gone.filter(([x])=>x.city===c);
 		hl(c,"📰 "+c+": "+g.map(([x,k])=>x.n+(k==="jail"?" arrested":k==="dead"?" has died":" left town")).join(" · "));}
 	/* someone looking for work puts a name on The List */
@@ -37015,7 +37015,7 @@ function parish125(r,day){const V=v125Fix(),P=V.par,L=fams88(),met=(G.v88&&G.v88
 	const busy=JSON.stringify([(G.v44&&G.v44.dt)||0,(G.v44&&G.v44.wed)||0,(G.v44&&G.v44.su)||0]);
 	/* a child for a married couple */
 	L.forEach(F=>F.g3.forEach(p=>{if(ch||!p.mar||age88(p)<22||age88(p)>40||r()>=V125.birth)return;const kids=(P.born||[]).filter(b=>b.par===p.n).length;if(kids>=3)return;const g=r()<.5?"m":"f",sur=p.n.split(" ").slice(-1)[0];
-		let n="";for(let t=0;t<12;t++){n=pick(r,g==="m"?AMM88:AMF88)+" "+sur;if(!PB88.has(n)&&!G.fam22.p[n])break;n="";}if(!n)return;P.born.push({f:F.id,par:p.n,n,g,d:day});ch=1;
+		let n="";for(let t=0;t<12;t++){n=pick(r,g==="m"?AMM88:AMF88)+" "+sur;/* Session 113 (in place): a newborn never takes the full name of someone in the Registry */if(!PB88.has(n)&&!G.fam22.p[n]&&!used118b().has(n))break;n="";}if(!n)return;P.born.push({f:F.id,par:p.n,n,g,d:day});ch=1;
 		log125("👶 "+n+" was born to "+p.n+" of the "+F.sur+"s");hl("👶 The parish: "+n.split(" ")[0]+" was baptised — a "+(g==="m"?"son":"daughter")+" for "+p.n);}));
 	/* a single nobody of ours has met marries an outsider */
 	if(!ch){const S=[];L.forEach(F=>F.g3.forEach(p=>{if(!p.mar&&age88(p)>=22&&met[p.n]==null&&!G.fam22.p[p.n]&&!busy.includes(JSON.stringify(p.n)))S.push([p,F]);}));
@@ -43606,7 +43606,7 @@ function answer190(c,key){const V=v190Fix(),A=V.acc[c];if(!A||!(A.bal>0))return 
 function subTick190(day){const V=v190Fix();if(!(abroad190()>0))return;let c=null;try{c=C17().cases.find(x=>!x.closed&&x.kind==="money"&&x.stage>=V190.subStage&&!x.sub190);}catch(e){}if(!c)return;c.sub190=day;V.q.push({k:"sub",cid:c.id});}
 function subPop190(x){const V=v190Fix(),L=Object.keys(V.acc).filter(c=>V.acc[c].bal>0).sort((a,b)=>V.acc[b].bal-V.acc[a].bal);if(!L.length)return;const c=L[0],A=V.acc[c],B=bank190(c),key=x.cid||"x",an=ans190(c),rest=()=>L.slice(1).forEach(z=>answer190(z,key));
 	const to=Object.keys(V.acc).filter(z=>z!==c&&!frozen190(z)).sort((a,b)=>bank190(b).sec-bank190(a).sec)[0],pay=Math.max(V190.loseMin,Math.round(A.bal*V190.loseFee/1000)*1000),lch=Math.min(95,V190.loseCh+(B.sec>=70?10:0));
-	const ch=[];if(to)ch.push(A_("Move it to "+to,`Tonight, before the letter is answered: ${Math.round(V190.moveFee*100)}% is lost on the way. ${to} keeps its books ${bank190(to).sec>=B.sec?"closer":"no closer"} (secrecy ${bank190(to).sec}).`,()=>{const net=Math.round(A.bal*(1-V190.moveFee));V.acc[to].bal+=net;A.bal=0;log190(`${money(net)} moved from ${c} to ${to} ahead of the prosecutor.`);rest();}));
+	const ch=[];if(to)ch.push(A_("Move it to "+to,`Tonight, before the letter is answered: ${Math.round(V190.moveFee*100)}% is lost on the way. ${to} keeps its books ${bank190(to).sec>=B.sec?"closer":"no closer"} (secrecy ${bank190(to).sec}).`,()=>{const net=Math.round(A.bal*(1-V190.moveFee));/* Session 113 (in place): the other banks answer for what they held when the letter came — the money on its way is ahead of the prosecutor */rest();V.acc[to].bal+=net;A.bal=0;log190(`${money(net)} moved from ${c} to ${to} ahead of the prosecutor.`);}));
 	ch.push(B_("Close the account",`Everything comes home as a loan to the Holdings; ${Math.round(V190.closeLoss*100)}% is lost in the hurry. The bank has nothing left to show.`,()=>{const net=Math.round(A.bal*(1-V190.closeLoss));V.mv.push({home:1,c,net,amt:A.bal,arr:Math.floor(G.t)+B.days});delete V.acc[c];log190(`The account in ${c} is closed: ${money(net)} comes home.`);rest();}));
 	ch.push(C_("The banker loses the file",`${money(pay)}. ${lch}% that the request is never found — if not, the offer is in the answer.`,()=>{payAny(pay);try{book14("law",pay);}catch(e){}if(frac(G.seed,"lose190",c,key)*100<lch)log190(`The request to ${c} was lost in the bank's cellar.`);else{case189(`A banker in ${c} reported an offer to lose a prosecutor's request.`,V190.subW);A.frz=Math.floor(G.t)+V190.subFrz;log190(`The banker in ${c} reported our offer.`);alert({ic:"🧾",imp:1,cat:"money",title:`The banker in ${c} reported the offer`,lines:[`The account is frozen until ${fmtDate(A.frz)} and a money file carries his letter.`]});}rest();}));
 	ch.push(D_("Let the bank answer",`Nothing is done: ${an}% that ${c} opens its books (secrecy ${B.sec}, and how its government stands to us). If it does, half is forfeit and the rest frozen.`,()=>{answer190(c,key);rest();}));

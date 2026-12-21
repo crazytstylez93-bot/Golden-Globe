@@ -3339,3 +3339,28 @@ Every area of the map in view — continent, country, state / province, city (a 
 
 **Tests.** `v196.js` 9 checks at both heights (group `people`). `same25.js` against the commit before: 0 names changed, 0 gone. `dup.js` 0 twice, `reach.js` only the three kept names. The full battery: 182 tests at 1440 and at 1294, all passed in the end. Four tests failed on the way: `v157` (it needs the people of its own seed: the test sets `G.v196={fix:0}`), `v144` (a real bug, fixed in `alert` in place: with thirty important alerts the newest was dropped, now the oldest goes), `v76` and `v109` (they test the drawn portraits and met the 217 painted pictures: both now empty the picture table first).
 
+## Session 113 — the tests that passed only on the second try (no new version; the game stays v196)
+
+**The owner:** "Recommended: the flaky tests … Do this first."
+
+**How they were caught.** A test starts a new game, and a new game's seed is the clock. So a miss could never be played again. New: `tools/tests/steady.js`, loaded before every test by `run.js`. It prints the seed of every game a test starts (`[seed] GG-…`), and `SEED=GG-… node run.js vNN` plays the test again on that seed. It changes nothing in the game file. With it each of the six tests ran on 30 to 40 seeds, and then again on a deliberately busy machine.
+
+**What was found — three faults of the game (fixed in place), one fault many tests share, and five test flaws.**
+
+1. **The game, v190 — money moved ahead of the prosecutor was seized all the same.** In the letter's first answer (Move it to <the more secret bank>) the money was booked in the other bank first, and then every other bank answered the letter — the bank the money had just reached too. When it answered, half of everything moved was forfeit and the account frozen. Now the other banks answer for what they held when the letter came; the moved money is ahead of it. `v190.js` failed on 11 of 30 seeds; after the fix 0 of 40. The test's second letter also picked its answer by place (the second button), which is another answer when the Emirates are frozen: it now picks it by its words.
+2. **The game, v125 — out of jail and arrested again the same morning.** The month of the world first released whoever had served the time and then drew who leaves town; the draw could take the same person. Now someone released that morning is passed over (the draws stay the same for everyone else).
+3. **The game, v125 — a newborn with the full name of someone who exists.** A child born into a parish family could get the name of a person in the Registry (seen: a baby "Laura Murphy" beside the airport supervisor Laura Murphy of Philadelphia — her card then opened his). A newborn's name is now checked against the Registry (`used118b`). A save that already holds such a child keeps it.
+4. **Many tests — the map window read too early.** A test opens the second window and reads it after a fixed pause (often 1.5 seconds). The window gets its game from the main window a moment after it loads; on a busy machine that moment is later and the test reads `null` ("Cannot read properties of null"). This is the miss that came and went in the battery — seen here in `v41` and `v174`. About 120 tests open the map window in some thirty different ways, so the cure sits in one place: with `steady.js` the first read of an opened window waits until its game stands (60 seconds at most).
+5. **`v174.js`, `v175.js` — the port official was gone.** On the 1st the world's calendar can give a seat a new holder (`ev161` → `seat34` → `clear34`), who is not on our payroll; a route then waits for "a port official on the payroll". The tests now keep the official they seated through the days they run. (Traced on the seed: the dock worker of Los Angeles was replaced on day 30.)
+6. **`v41.js` — the checks that leaned on luck or on who holds a seat.** Nine misses on 60 seeds, seven causes:
+   - **The world's calendar.** On a 1st a seat can get a new holder (an election, a scandal, old age). The test works for months on the same officials; a new holder has no file, no family found and no ledger. That broke "a search … reveals the file" (the holder changed the day after the search ended), "the Bribe Ledger" and "a word about the family" ("Their family is unknown"). The test now switches `ev161` off for itself — v161 and v165 test it — and the ledger check reads the officer who served longest.
+   - **Luck.** "Findings stack": a search finds something 15–40 % of the time, so twelve in a row found nothing on about one seed in 25 (the random generator was measured: sound). "A staged scandal empties the seat": ten frames at 36 %. "A word about the family". For these three the chance is held: the check is what happens when it lands.
+   - **A count.** "Professionals" wanted ten HIRE buttons, but a forger has none by design — it now counts the known ones who can be hired.
+   - **The map window** (point 4).
+
+**`v182` and `v191`:** no miss in 30 seeds and 25 runs on a busy machine (v182) — nothing of their own was found. Both open the map window; point 4 is the likely cause. If one misses again, the runner now keeps the proof (below).
+
+**The runner (`run.js`).** A first try that failed and passed when run again is no longer lost: its whole output is kept in `shots/log_<test>_<height>_first.txt`, and the line names its seed and its first failed check. A test that failed twice prints the line to play it again.
+
+**Checked.** RESULTS_HERE
+

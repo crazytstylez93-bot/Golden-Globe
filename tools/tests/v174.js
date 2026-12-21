@@ -15,7 +15,7 @@ let ok=0,bad=0;const T=(c,m)=>{if(c){ok++;console.log("✔ "+m);}else{bad++;cons
 await p.goto(URL);await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(600);await p.addStyleTag({content:'#tip{display:none!important}'});
 await p.evaluate(()=>{const c=document.querySelector("#modal .ch");if(c)c.click();$("#modal").classList.remove("on");pause();save=function(){};G.dirty+=5e7;
 	window.shut174=()=>{const m=$("#modal");m.classList.remove("on");m.innerHTML="";try{STK32.length=0;}catch(e){}};
-	window.run174=n=>{for(let i=0;i<n;i++){G.t+=1;dayTick(Math.floor(G.t));shut174();}};
+	/* Session 113: on the 1st the world's calendar may give a seat a new holder (ev161 → seat34 → clear34), who is not on our payroll: an official the test seated stays through the days it runs */window.run174=n=>{for(let i=0;i<n;i++){const id=window.OFF174&&OFF174.id,had=id&&G.payroll&&G.payroll[id];G.t+=1;dayTick(Math.floor(G.t));shut174();if(had&&!G.payroll[id])G.payroll[id]=had;}};
 	window.first174=()=>{let d=Math.floor(G.t)+1;while(dateOf(d).d!==1)d++;run174(d-Math.floor(G.t));};
 	window.eq174=c=>{const V=G.v173,P=stockOf(c);return Object.keys(P).every(k=>{let h=0;bld173(c).forEach(o=>{h+=+((V.h[o.id]||{})[k])||0;});V.tr.forEach(x=>{if(x.c===c&&x.p===k)h+=x.kg;});h+=(loose173(c)[k])||0;return Math.abs(h-P[k])<.2;});};
 	window.SP174=id=>SPECS.find(s=>s.id===id);window.OFF174=(W2.bribes||[]).find(x=>x.scope==="y:Colombia"&&V174.PORT.includes(x.role));

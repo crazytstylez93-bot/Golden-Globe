@@ -39,7 +39,7 @@ Look a version or a name up: `python3 tools/codemap.py v121` / `… seat98` (`--
 
 - **Name first, read after.** One task a chat. Read what the table above names for it and nothing more.
 - **Search the game file narrowly.** `GOLDEN_GLOBE.html` is 9 MB with lines up to 550 KB: always `grep -o '.\{0,120\}name.\{0,200\}'` or `grep -n … | cut -c1-300`; never print a whole match, never read near the data block.
-- **Tests print one line each:** `node tools/tests/run.js …` (only failed checks shown; full output in `tools/tests/shots/log_*.txt`). Tiers: see Verification.
+- **Tests print one line each** (`run.js`; full output in `tools/tests/shots/log_*.txt`): see Verification.
 - **Check by measuring, not by looking.** A test reads sizes and texts in the page. Screenshots: only the changed screens, once at the end, each looked at once.
 - **Docs after a version** — always: the session note, `docs/BACKLOG.md`, the entry in `docs/CODE_MAP.md`, the top of `HANDOVER.md`. Only when it applies: `docs/DECISIONS.md` (the owner decided something, or a [PROPOSED] number was set), `docs/DESIGN.md` (a system's design changed), `docs/TABS_GUIDE.md` (a tab, sub-tab or section was added, moved or renamed), `GOLDEN_RULES.md` (a rule is new or changed), this file (a recipe, trap or working rule), reference pictures (a new look). Details: `HANDOVER.md` › After each version.
 - **Short reports**, a recommendation instead of options.
@@ -132,7 +132,7 @@ Look a version or a name up: `python3 tools/codemap.py v121` / `… seat98` (`--
 - Test the map window: `openMapWindow()` → the new page (`ctx.waitForEvent('page')`). Golden rule 13: a change to the map or its frame is checked in both windows (see `tools/tests/v75.js`).
 - Old saves: delete the newest version's fields from a saved `G`, put it in localStorage, reload.
 - `G` is a script-level `let`, not `window.G`: wait with `typeof G!=='undefined'`.
-- **Run tests through the quiet runner** (from `tools/tests/`): `node run.js v129 place` or a group — `people`, `city`, `look`, `jobs`, `money`, `smoke`, `full`, `slow`; `BOTH=1` adds the 1294 height. A failed test is run once more alone before it is called a bug — and then fixed, never left. What each test checks: `docs/TESTS.md` (search it).
+- **Run tests through the runner** (from `tools/tests/`): `node run.js v129 place` or a group — `people`, `city`, `look`, `jobs`, `money`, `smoke`, `full`, `slow`; `BOTH=1` adds height 1294. A failed test is run once more alone before it is called a bug — then fixed, never left. A failed line names its seed (`SEED=GG-… node run.js vNN` replays it); no check leans on luck. What each test checks: `docs/TESTS.md`.
 - **Two tiers.** While working: the version's own test (both heights when the layout changed) and the group its change touches. Before a merge into `main`: `BOTH=1 node run.js full`, plus `audit30` after a big change. A version that moves a page brings the older tests in line in the same version.
 
 ## Standing rules (details in docs/SESSION_NOTES.md and GOLDEN_RULES.md)

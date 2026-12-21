@@ -11,7 +11,11 @@ node run.js v129 place rete      # one line a test; only failed checks are print
 BOTH=1 node run.js v129          # at 2560×1440 and at 2560×1294
 node run.js people               # a group
 BOTH=1 node run.js full          # the whole battery — before a merge into main
+SEED=GG-abc123 node run.js v41   # play a test again on the seed a failed line named (Session 113)
 ```
+
+**Steady tests (Session 113).** `run.js` loads `steady.js` before every test (alone: `node -r ./steady.js vNN.js`). It prints `[seed] GG-…` for every game the test starts; `SEED=` starts the test's games on that seed. A window the test opens (the map window) is read only once its game stands. A first try that failed is kept in `shots/log_<test>_<height>_first.txt`, and its seed and first failed check stand on the test's line. A check that leans on luck holds the chance; a test that seats an official and runs days keeps him.
+
 
 The full output of each test is in `tools/tests/shots/log_<test>_<height>.txt`. A test that fails is run once more alone by the runner before it counts as failed. A single test still runs by hand: `H=1294 node v129.js`.
 
