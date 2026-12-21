@@ -44121,6 +44121,13 @@ function fold199(L){const lk=g=>!!(g.req&&g.lock&&!g.req()),by=new Map(),seen=ne
 	return L.map(g=>{const a=lk(g)?by.get(g.lock):null;if(!a||a.length<2)return goalBox27(g);if(seen.has(g.lock))return "";seen.add(g.lock);
 		const nm=g.n.includes(":")?g.n.split(":")[0]:g.n.replace("{x}","…");
 		return `<div class="gl27 lk fd199" data-fd199="${a.length}"><div class="glh27"><span>${g.ic}</span><b>${esc(nm)}</b><span class="pill">${a.length} ladders</span></div><span class="small">🔒 starts with ${esc(g.lock)}</span></div>`;}).join("");}
+/* the five rooms with a painting of their own (docs/PICTURE_PROMPTS_ROOMS.md) stand in the picture book, with the other files and popups */
+const RX199={room_inside:["A quiet room · Inside","an empty prison visiting room at night: a row of glass booths with wall telephones, one wooden chair pulled back, a corridor of bars behind"],
+	room_evid:["A quiet room · Evidence Ledger","a bare evidence shelf in a back room under one lamp: a folded coat, a wrapped revolver with a blank tag, a paper bag, the other shelves empty"],
+	room_list:["A quiet room · The List","a scout seen from behind in a parked car at dusk, an open blank notebook and a paper cup on the dashboard, a lit corner shop with three figures across the street"],
+	room_fame:["A quiet room · Street Fame","a back-room table set and waiting under a hanging lamp: an empty glass jar, an open empty tin and a small bottle on red cloth, a door ajar"],
+	room_queen:["A quiet room · Queen's Night","one tall plant with dark red leaves and a pale glowing flower on a terraced hillside under a full moon, an old stone hut beside it"]};
+{const _c=cat181;cat181=function(){const C=_c.apply(this,arguments);try{const g=C.find(x=>x.g==="pop");if(g){const have=new Set(g.rows.map(r=>r.k));Object.keys(RX199).forEach(k=>{if(!have.has(k))g.rows.push({k,n:RX199[k][0],d:RX199[k][1]});});}}catch(e){console.warn("v199",e);}return C;};}
 /* ===================== end v199 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
