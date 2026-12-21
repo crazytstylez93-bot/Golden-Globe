@@ -10092,7 +10092,7 @@ const QN22 = [
 SUBS.codex=SUBS.codex.filter(x=>x!=="Queen's Night");SUBS.codex.splice(SUBS.codex.indexOf("Products")+1,0,"Queen's Night");
 const _pcx22=PAGES.codex; PAGES.codex=function(s){if(s!=="Queen's Night")return _pcx22(s);
 	let h=head10("codex","Codex","The Queen's Night: the plant, the farms and the three products La Cattedrale makes from it.");
-	if(!productKnown56("qp"))return h+/* v198 (in place): the quiet room */room198("fame",{l:"The story discovers it with your first land deal abroad. Then the plant, the farms and the three products stand here.",how:"Locked until the story discovers the golden resin (your first land deal abroad)."});
+	if(!productKnown56("qp"))return h+/* v198 (in place): the quiet room */room198("fame",{own:"room_queen",l:"The story discovers it with your first land deal abroad. Then the plant, the farms and the three products stand here.",how:"Locked until the story discovers the golden resin (your first land deal abroad)."});
 	return h+`<div class="qn22">${QN22.map(([t,ps])=>`<div class="card"><h3>${t}</h3>${ps.map(p=>`<p>${esc(p)}</p>`).join("")}</div>`).join("")}</div>`;};
 
 /* ================= the day ================= */
@@ -44099,7 +44099,7 @@ const ROOM198={
 	deals:{pic:"pop_deal",ic:"📜",k:"TRADE DEALS",t:"No deal runs yet.",l:"Offers wait in the Deal Book (gangs and motor clubs) and in The Plug (cartels).",go:[["📒 DEAL BOOK","fin|Deal Book"],["🎴 THE PLUG","fin|The Plug"]]}
 };
 function room198(key,o){const R=ROOM198[key];o=o||{};if(!R)return "";let art;
-	try{art=HAVE181[R.pic]===1?`<img class="ri198" alt="" draggable="false" src="${url181(R.pic)}">`:"";}catch(e){art="";}
+	/* its own painting first (room_<key>, or the page's o.own), then the borrowed one */try{const k=[o.own||"room_"+key,R.pic].find(x=>HAVE181[x]===1);art=k?`<img class="ri198" alt="" draggable="false" data-k198="${k}" src="${url181(k)}">`:"";}catch(e){art="";}
 	if(!art)art=`<div class="rd198"><span>${R.ic}</span></div>`;
 	return `<div class="rm198 k-${key}" data-room198="${key}"><div class="ra198">${art}</div><div class="rt198"><span class="rk198">${R.ic} ${esc(R.k)}</span><b>${esc(R.t)}</b><span class="rl198">${esc(o.l||R.l)}</span>
 		<div class="rg198">${R.go.map(g=>`<button class="buy g" data-rm198="${esc(g[1])}">${esc(g[0])} ➜</button>`).join("")}${o.how?`<button class="btn62 gd62 hb107" data-how107="${esc(o.how)}">❓ HOW DO I GET THERE?</button>`:""}</div></div></div>`;}

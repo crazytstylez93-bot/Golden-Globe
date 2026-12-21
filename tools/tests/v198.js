@@ -40,6 +40,10 @@ T(r.n===0&&r.t,"with dirty money the room is gone "+JSON.stringify(r));
 // 5
 await shut();r=await p.evaluate(async()=>{const k=ROOM198.bribe.pic,was=HAVE181[k];HAVE181[k]=0;manage("fin","Bribe Ledger");await new Promise(z=>setTimeout(z,600));const e=document.querySelector("#v-fin .rm198");const d=e&&e.querySelector(".rd198");const o={img:!!(e&&e.querySelector(".ri198")),drawn:!!d,w:d?Math.round(d.getBoundingClientRect().width):0,ic:d?d.textContent:""};HAVE181[k]=was;return o;});
 T(!r.img&&r.drawn&&r.w>=400&&r.ic==="✉️","without the painting the room draws its scene "+JSON.stringify(r));
+r=await p.evaluate(async()=>{const o={};const see=async(tab,sub)=>{manage(tab,sub);await new Promise(z=>setTimeout(z,600));const i=document.querySelector("#v-"+tab+" .rm198 .ri198");return i?i.dataset.k198+"|"+/([a-z_0-9]+)\.webp/.exec(i.src)[1]:"";};
+ o.a=await see("crew","Inside");HAVE181.room_inside=1;showTab("map");o.b=await see("crew","Inside");delete HAVE181.room_inside;
+ HAVE181.room_queen=1;HAVE181.room_fame=1;showTab("map");o.c=await see("codex","Queen's Night");showTab("map");o.d=await see("ops","Street Fame");delete HAVE181.room_queen;delete HAVE181.room_fame;return o;});
+T(r.a==="m_arrest|m_arrest"&&r.b==="room_inside|room_inside"&&r.c==="room_queen|room_queen"&&r.d==="room_fame|room_fame","a room asks for its own painting first and borrows until it is there "+JSON.stringify(r));
 r=await p.evaluate(()=>({rows:Object.keys(ROOM198).length,ok:Object.values(ROOM198).every(x=>x.pic&&x.ic&&x.k&&x.t&&x.l&&x.go.length),none:room198("nope")}));
 T(r.rows===9&&r.ok&&r.none==="","nine rooms, each whole; an unknown key draws nothing "+JSON.stringify(r));
 T(!errs.length,"no page errors "+errs.slice(0,3).join(" | "));
