@@ -2066,7 +2066,7 @@ details.lb33.dd36>summary{grid-template-columns:44px minmax(150px,260px) 1fr min
 <script>
 /* ================= GOLDEN GLOBE — DATA ================= */
 "use strict";
-const BUILD_ID = "v200 (2026-12-21)";
+const BUILD_ID = "v201 (2026-12-21)";
 
 /* ---------- products (US DISTRIBUTION TAB / PRODUCTION INFO) ---------- */
 const PRODUCTS = [
@@ -35166,7 +35166,7 @@ function doer118b(by,B){if(by==="us")return B&&(B.kind==="syn"||B.kind==="broker
 function fallen118b(B,i){const O=os118b(B.id),day=Math.floor(G.t),E=Object.entries(O.g).filter(([k,g])=>g[2]===i&&(g[1]==="killed"||g[1]==="taken"||g[1]==="war"||g[1]==="dead"||g[1]==="held")&&day-g[0]<=V118BB.keep).sort((a,b)=>b[1][0]-a[1][0]);
 	if(!E.length)return "";const [k,g]=E[0],K=+k,n=name118b(B,K),kn=known118b(B,K,i)||g[3]==="us",tk=g[1]==="taken"||g[1]==="held",t=title118b(B,B.seats[i].r),who=g[3]?doer118b(g[3],B):"unknown gunmen",via=g[4]&&org34o(g[4])?" on orders from the "+org34o(g[4]).n:"";
 	const tip=`${tk?"⛓":"✝"} ${kn?n:"A "+t} — ${tk?"taken":"killed"} by ${who}${via}, ${fmtDate(g[0])}. ${g[3]?(g[3]==="us"?`The ${B.n} and their friends think less of us for it.`:`The ${B.n} will not forget: they and their friends think less of ${who}.`):"Nobody is saying who."}${E.length>1?" "+E.length+" have fallen from this seat in a year.":""}`;
-	return `<span class="fl118b${tk?" tk":""}"${kn?` data-p24="${esc(n)}"`:""} data-tip="${esc(tip)}"><span class="ff118b">${kn?face75(n):"<i>?</i>"}</span><i class="xx118b">${tk?"⛓":""}</i>${sign118b(g[3],B)}${E.length>1?`<sup>×${E.length}</sup>`:""}</span>`;}
+	return `<span class="fl118b${tk?" tk":""}"${kn?` data-p24="${esc(n)}" data-oc201="${esc(B.id)}"`:""} data-tip="${esc(tip)}"><span class="ff118b">${kn?face201(B,n):"<i>?</i>"}</span><i class="xx118b">${tk?"⛓":""}</i>${sign118b(g[3],B)}${E.length>1?`<sup>×${E.length}</sup>`:""}</span>`;}
 /* BLOOD · LAST YEAR in the tree's side column: who hit them, and how they stand with each */
 function blood118bBox(B){const O=os118b(B.id),day=Math.floor(G.t),M={};Object.values(O.g).forEach(g=>{if(!g[3]||day-g[0]>V118BB.keep)return;const m=M[g[3]]=M[g[3]]||{k:0,t:0};if(g[1]==="taken"||g[1]==="held")m.t++;else m.k++;});
 	const L=Object.entries(M).sort((a,b)=>(b[1].k+b[1].t)-(a[1].k+a[1].t)).slice(0,5);if(!L.length)return `<span class="lb118b">BLOOD · LAST YEAR</span><div class="bl118b"><div class="no">No blood on this tree yet.</div></div>`;
@@ -35184,7 +35184,7 @@ function card118b(B,i){const s=B.seats[i],k=holder118b(B,i),L=lad118b(B)[s.r],t=
 	if(k<0){const d=O.v[i]!=null?Math.max(0,O.v[i]-Math.floor(G.t)):0;return `${pl}<div class="sc118b vac" data-tip="${esc(t)}: ${esc(L[3])}. The seat is empty: ${disc118b(B)>=.7?"a disciplined outfit fills it fast":"a loose outfit takes its time"} — someone moves up in about ${d} day${d===1?"":"s"}."><div class="pt118b">🪑</div><b>VACANT</b><span class="rk118b">${L[1]} ${esc(t)}</span><span class="dy118b">~${d} d</span>${fallen118b(B,i)}</div>`;}
 	const kn=known118b(B,k,i);if(!kn)return `${pl}<div class="sc118b unk" data-fo118b="${esc(B.id)}|${i}" data-tip="${esc(t)}: ${esc(L[3])}. We do not know who sits here yet — click for the ways to learn the name."><div class="pt118b">??</div><b>??</b><span class="rk118b">${L[1]} ${esc(t)}</span>${fallen118b(B,i)}</div>`;
 	const n=name118b(B,k),P=pers118b(B,k),nw=k>=B.base&&P&&P.d!=null&&Math.floor(G.t)-P.d<60;
-	return `${pl}<div class="sc118b kn${nw?" nw":""}" data-p24="${esc(n)}" data-tip="${esc(n)} — ${esc(t)}: ${esc(L[3])}.${nw?" New in the seat.":""}"><div class="pt118b">${face75(n)}</div><b>${esc(n)}</b><span class="rk118b">${L[1]} ${esc(t)}</span>${fallen118b(B,i)}</div>`;}
+	return `${pl}<div class="sc118b kn${nw?" nw":""}" data-p24="${esc(n)}" data-oc201="${esc(B.id)}" data-tip="${esc(n)} — ${esc(t)}: ${esc(L[3])}.${nw?" New in the seat.":""}"><div class="pt118b">${face201(B,n)}</div><b>${esc(n)}</b><span class="rk118b">${L[1]} ${esc(t)}</span>${fallen118b(B,i)}</div>`;}
 function li118b(B,i,u){const K=B.seats.map((s,j)=>j).filter(j=>B.seats[j].p===i&&B.seats[j].u===u);return `<li>${card118b(B,i)}${K.length?`<ul>${K.map(j=>li118b(B,j,u)).join("")}</ul>`:""}</li>`;}
 function unm118b(U){return U?U.nm+(U.side?(/^(chapter|region|yard)/.test(U.side)?" "+U.side:" · "+U.side):""):"";}
 function unitTxt118b(B,u){const U=B.units[u],h=holder118b(B,U.root),idx=B.seats.map((s,j)=>j).filter(j=>B.seats[j].u===u);let kn=0,vac=0;idx.forEach(j=>{const k=holder118b(B,j);if(k<0)vac++;else if(known118b(B,k,j))kn++;});
@@ -44184,6 +44184,30 @@ function cq200(L,st){try{let i=-1;L.forEach((q,k)=>{if(st[k]>=5)return;if(i<0||s
 		<div class="cb200"><div class="cs200">${S.map(x=>`<span class="${x[2]?"ok":nx===x?"nx":""}">${x[2]?"✔":x[0]} ${esc(x[1])}</span>`).join("")}</div>
 		<div class="rg198"><button class="buy g" data-cq29="${esc(q.c)}">OPEN THE CITY ➜</button><button class="btn62 gd62" data-cqm29="${esc(q.c)}">🗺️ ON THE MAP</button></div></div></div></div>`;}catch(e){console.warn("v200 cq",e);return "";}}
 /* ===================== end v200 ===================== */
+/* ===================== v201: a seat's own portrait (Session 114; the owner: Group 13, the 142 priority portraits) =====================
+   A leader of an organisation can share a name with someone else of the world (an official, a parish man, a professional). A name has one
+   picture (v185: images/people/<slug>.webp), so such a leader gets a file of his seat instead: oc_<org>_p<nnn>_<slug>.webp — found by the
+   outfit and the name, never by the seat's number. Where the outfit is known the seat's picture is shown: on the tree (card118b, fallen118b)
+   and in the file opened from the tree when that file is the outfit's man (kind40 "gang"). Everywhere else the name keeps its own picture. No state, no numbers. */
+let OCM201=null,OCN201=-1,CTX201=null,PF201=null;
+function oc201(org,n){try{const ks=Object.keys(HAVEP185);if(!OCM201||OCN201!==ks.length){OCM201={};OCN201=ks.length;ks.forEach(k=>{if(HAVEP185[k]!==1)return;const m=/^oc_(.+?)_p\d{3}_(.+)$/.exec(k);if(m)OCM201[m[1]+"|"+m[2]]=k;});}
+	return OCM201[org+"|"+slug185(n)]||"";}catch(e){return "";}}
+function svg201(k){return `<svg class="fc75 d76 pp185" data-ink109="1" data-oc201k="${esc(k)}" viewBox="0 0 100 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="${esc(urlP185(k))}" x="0" y="0" width="100" height="120" preserveAspectRatio="xMidYMid slice"/></svg>`;}
+function face201(B,n){let k="";try{k=oc201(B&&B.id,n);}catch(e){}return k?svg201(k):face75(n);}
+/* the file opened from a tree card shows the same face as the card */
+document.addEventListener("click",e=>{const x=e.target&&e.target.closest&&e.target.closest("[data-p24]");if(!x)return;const c=x.closest("[data-oc201]");CTX201=c?{n:x.dataset.p24,org:c.dataset.oc201}:null;},true);
+{const _f=face75;face75=function(n){if(PF201&&PF201.n===n){let k="";try{k=oc201(PF201.org,n);}catch(e){}if(k)return svg201(k);}return _f.apply(this,arguments);};}
+/* …only when the file that opens is the outfit's man: a namesake's file (an official, a parish man) keeps the namesake's face */
+function ctx201(n){let ok=false;try{ok=!!(CTX201&&CTX201.n===n&&kind40(n)==="gang");}catch(e){}return ok?CTX201:null;}
+/* a leader whose name also belongs to someone else of the world (an official, one of ours): the tree card opens the SEAT, never the namesake's file.
+   A person of the world who holds a seat (pid) is that person: the file opens as before. */
+function other201(n){let F=null;try{if(!CTX201||CTX201.n!==n)return null;const K=kind40(n);if(K==="gang"||K==="dead")return null;F=find118b(n);if(!F||F.B.id!==CTX201.org)return null;const P=pers118b(F.B,F.k);if(!P||P.pid)return null;return {B:F.B,k:F.k,i:F.i,P};}catch(e){return null;}}
+function seat201(X,n){const B=X.B,P=X.P,g=P.g==="f"?"She":"He";let where="";try{where=seatTxt118b(X);}catch(e){where=B.n;}
+	const body=`<div class="st201" data-st201="${esc(B.id)}"><div class="sp201">${face201(B,n)}</div><div class="sx201"><p><span class="sn201">${esc(n)}</span></p><p>${esc(where)}</p><p>${P.age?"Age "+num(P.age)+" · ":""}${esc(P.city||"")}${P.ctry?" · "+esc(P.ctry):""}</p><p class="so201">${g==="She"?"A woman":"A man"} of ${esc(B.n)}. Someone else of the world carries the same name — that file is not ${g==="She"?"hers":"his"}.</p><p><button class="btn" data-p24="${esc(n)}" data-nm201="1">📂 THE NAMESAKE'S FILE</button></p></div></div>`;
+	pop62("seat201",{ic:B.em||"🔫",kick:esc(B.n).toUpperCase(),title:esc(n),w:760,cls:"p201",body});}
+{const _p=prof24;prof24=function(n){const X=other201(n);if(X){CTX201=null;return seat201(X,n);}const was=PF201;PF201=ctx201(n);try{return _p.apply(this,arguments);}finally{PF201=was;}};}
+{const _p=pf40;pf40=function(n){const was=PF201;if(!PF201)PF201=ctx201(n);try{return _p.apply(this,arguments);}finally{PF201=was;}};}
+/* ===================== end v201 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -48855,6 +48879,14 @@ body.fs81b #mo182{visibility:hidden!important}
 .cs200 span{padding:4px 10px;border:1px solid #4a3a26;border-radius:99px;background:#1e150e;font:13px/1.2 Georgia,serif;color:#b9a888}
 .cs200 span.ok{border-color:#4f7a3f;color:#b6e0a4}.cs200 span.nx{border-color:#e2c271;color:#f3e3bd}
 /* end v200 css */
+/* v201: a seat's own portrait */
+.st201{display:flex;gap:22px;align-items:flex-start}
+.st201 .sp201{flex:0 0 220px;height:264px;border:2px solid #d4af37;border-radius:6px;overflow:hidden;background:#0009}
+.st201 .sp201 svg{width:100%;height:100%;display:block}
+.st201 .sx201 p{margin:0 0 10px;font-size:15px;line-height:1.4}
+.st201 .sn201{font-size:20px;color:#e6c46c}
+.st201 .so201{color:#f3ead2}
+/* end v201 css */
 
 
 

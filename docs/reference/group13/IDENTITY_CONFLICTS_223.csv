@@ -1,0 +1,224 @@
+﻿person_id,organization,name,role,region_or_yard,plaza,age,gender,registry_source,registry_age,registry_gender,raw_profile_city,raw_profile_country,portrait_city,portrait_country,linked_contact_id,legacy_filename,planned_filename
+ndr:000,'Ndrangheta,Giuseppe Ferrari,Capo crimine,Central leadership,,50,m,off,26,m,Naples,Italy,Naples,Italy,ndr|8|0,giuseppe_ferrari.webp,oc_ndr_p000_giuseppe_ferrari.webp
+ndr:058,'Ndrangheta,Antonio Marino,Contabile,Central leadership,,64,m,pre,34,m,Naples,Italy,Naples,Italy,ndr|7|0,antonio_marino.webp,oc_ndr_p058_antonio_marino.webp
+ndr:059,'Ndrangheta,Antonio Peeters,Contabile,Central leadership,,56,m,pro,43,m,Naples,Italy,Naples,Italy,ndr|2|0,antonio_peeters.webp,oc_ndr_p059_antonio_peeters.webp
+ndr:061,'Ndrangheta,Pieter Romano,Contrasto (associate),Central leadership,,39,m,pro,31,m,Naples,Italy,Naples,Italy,ndr|1|0,pieter_romano.webp,oc_ndr_p061_pieter_romano.webp
+ndr:062,'Ndrangheta,Jan Janssen,Contrasto (associate),Central leadership,,65,m,pro,37,m,Naples,Italy,Naples,Italy,ndr|1|1,jan_janssen.webp,oc_ndr_p062_jan_janssen.webp
+ndr:063,'Ndrangheta,Jan Marino,Contrasto (associate),Central leadership,,42,m,off,44,m,Naples,Italy,Naples,Italy,ndr|2|1,jan_marino.webp,oc_ndr_p063_jan_marino.webp
+ndr:001,'Ndrangheta,Pieter Peeters,Capo mandamento,Naples,,57,m,off,39,m,Naples,Italy,Naples,Italy,ndr|6|0,pieter_peeters.webp,oc_ndr_p001_pieter_peeters.webp
+ndr:002,'Ndrangheta,Jan Greco,Capo locale,Naples,Plaza Naples · Centro,41,m,off,24,m,Naples,Italy,Naples,Italy,ndr|3|0,jan_greco.webp,oc_ndr_p002_jan_greco.webp
+ndr:003,'Ndrangheta,Antonio De Luca,Capodecina,Naples,Plaza Naples · Centro,31,m,loc,59,m,Naples,Italy,Naples,Italy,,antonio_de_luca.webp,oc_ndr_p003_antonio_de_luca.webp
+ndr:005,'Ndrangheta,Salvatore Ferrara,Soldato,Naples,Plaza Naples · Centro,36,m,loc,38,m,Naples,Italy,Naples,Italy,,salvatore_ferrara.webp,oc_ndr_p005_salvatore_ferrara.webp
+ndr:006,'Ndrangheta,Giuseppe Lombardo,Soldato,Naples,Plaza Naples · Centro,34,m,loc,71,m,Naples,Italy,Naples,Italy,,giuseppe_lombardo.webp,oc_ndr_p006_giuseppe_lombardo.webp
+ndr:007,'Ndrangheta,Carmine Romano,Palo (lookout),Naples,Plaza Naples · Centro,21,m,loc,66,m,Naples,Italy,Naples,Italy,,carmine_romano.webp,oc_ndr_p007_carmine_romano.webp
+ndr:009,'Ndrangheta,Luca Peeters,Corriere,Naples,Plaza Naples · Centro,52,m,pro,45,m,Naples,Italy,Naples,Italy,ndr|0|0,luca_peeters.webp,oc_ndr_p009_luca_peeters.webp
+ndr:010,'Ndrangheta,Pieter Marino,Corriere,Naples,Plaza Naples · Centro,39,m,off,28,m,Naples,Italy,Naples,Italy,ndr|0|1,pieter_marino.webp,oc_ndr_p010_pieter_marino.webp
+ndr:011,'Ndrangheta,Sofia De Vries,Capo locale,Naples,Plaza Sydney,64,f,off,23,f,Naples,Italy,Sydney,Australia,ndr|4|0,sofia_de_vries.webp,oc_ndr_p011_sofia_de_vries.webp
+ndr:012,'Ndrangheta,Pasquale Amato,Capodecina,Naples,Plaza Sydney,29,m,loc,47,m,Sydney,Italy,Sydney,Australia,,pasquale_amato.webp,oc_ndr_p012_pasquale_amato.webp
+ndr:013,'Ndrangheta,Ciro Greco,Soldato,Naples,Plaza Sydney,28,m,loc,58,m,Sydney,Italy,Sydney,Australia,,ciro_greco.webp,oc_ndr_p013_ciro_greco.webp
+ndr:014,'Ndrangheta,Carmine Russo,Soldato,Naples,Plaza Sydney,23,m,loc,35,m,Sydney,Italy,Sydney,Australia,,carmine_russo.webp,oc_ndr_p014_carmine_russo.webp
+ndr:016,'Ndrangheta,Vincenzo Amato,Palo (lookout),Naples,Plaza Sydney,21,m,loc,68,m,Sydney,Italy,Sydney,Australia,,vincenzo_amato.webp,oc_ndr_p016_vincenzo_amato.webp
+ndr:017,'Ndrangheta,Gennaro Esposito,Palo (lookout),Naples,Plaza Sydney,28,m,loc,63,m,Sydney,Italy,Sydney,Australia,,gennaro_esposito.webp,oc_ndr_p017_gennaro_esposito.webp
+ndr:020,'Ndrangheta,Vincenzo Russo,Capo mandamento,Amsterdam,,41,m,loc,35,m,Amsterdam,Italy,Amsterdam,Netherlands,,vincenzo_russo.webp,oc_ndr_p020_vincenzo_russo.webp
+ndr:021,'Ndrangheta,Giuseppe Ferrara,Capo locale,Amsterdam,Plaza Amsterdam · I Quartieri,51,m,loc,66,m,Amsterdam,Italy,Amsterdam,Netherlands,,giuseppe_ferrara.webp,oc_ndr_p021_giuseppe_ferrara.webp
+ndr:023,'Ndrangheta,Pasquale Russo,Soldato,Amsterdam,Plaza Amsterdam · I Quartieri,30,m,loc,46,m,Amsterdam,Italy,Amsterdam,Netherlands,,pasquale_russo.webp,oc_ndr_p023_pasquale_russo.webp
+ndr:026,'Ndrangheta,Salvatore Ricci,Palo (lookout),Amsterdam,Plaza Amsterdam · I Quartieri,20,m,loc,70,m,Amsterdam,Italy,Amsterdam,Netherlands,,salvatore_ricci.webp,oc_ndr_p026_salvatore_ricci.webp
+ndr:027,'Ndrangheta,Salvatore Messina,Palo (lookout),Amsterdam,Plaza Amsterdam · I Quartieri,23,m,loc,40,m,Amsterdam,Italy,Amsterdam,Netherlands,,salvatore_messina.webp,oc_ndr_p027_salvatore_messina.webp
+ndr:029,'Ndrangheta,Vincenzo Caruso,Corriere,Amsterdam,Plaza Amsterdam · I Quartieri,38,m,loc,69,m,Amsterdam,Italy,Amsterdam,Netherlands,,vincenzo_caruso.webp,oc_ndr_p029_vincenzo_caruso.webp
+ndr:030,'Ndrangheta,Gennaro Russo,Capo locale,Amsterdam,Plaza Toronto,45,m,loc,47,m,Toronto,Italy,Toronto,Canada,,gennaro_russo.webp,oc_ndr_p030_gennaro_russo.webp
+ndr:045,'Ndrangheta,Giovanna Greco,Palo (lookout),New York City,Plaza New York City · Borgo,24,f,loc,25,f,New York City,Italy,New York City,United States of America,,giovanna_greco.webp,oc_ndr_p045_giovanna_greco.webp
+sinaloa:000,Sinaloa Cartel,Isabel Paredes,Jefe,Central leadership,,40,f,pro,35,f,Tijuana,Mexico,Tijuana,Mexico,sinaloa|8|0,isabel_paredes.webp,oc_sinaloa_p000_isabel_paredes.webp
+sinaloa:058,Sinaloa Cartel,Alejandro Salazar,Contador / lavador,Central leadership,,48,m,off,32,m,Tijuana,Mexico,Tijuana,Mexico,sinaloa|7|0,alejandro_salazar.webp,oc_sinaloa_p058_alejandro_salazar.webp
+sinaloa:059,Sinaloa Cartel,Ramón Paredes,Contador / lavador,Central leadership,,41,m,off,45,m,Tijuana,Mexico,Tijuana,Mexico,sinaloa|2|0,ramon_paredes.webp,oc_sinaloa_p059_ramon_paredes.webp
+sinaloa:060,Sinaloa Cartel,Marisol Ortega,Afiliado,Central leadership,,53,f,off,36,f,Tijuana,Mexico,Tijuana,Mexico,sinaloa|5|0,marisol_ortega.webp,oc_sinaloa_p060_marisol_ortega.webp
+sinaloa:061,Sinaloa Cartel,Marisol Fuentes,Afiliado,Central leadership,,59,f,off,24,f,Tijuana,Mexico,Tijuana,Mexico,sinaloa|1|0,marisol_fuentes.webp,oc_sinaloa_p061_marisol_fuentes.webp
+sinaloa:062,Sinaloa Cartel,Diego Fuentes,Afiliado,Central leadership,,43,m,off,35,m,Tijuana,Mexico,Tijuana,Mexico,sinaloa|1|1,diego_fuentes.webp,oc_sinaloa_p062_diego_fuentes.webp
+sinaloa:063,Sinaloa Cartel,Javier Hernández,Afiliado,Central leadership,,60,m,off,43,m,Tijuana,Mexico,Tijuana,Mexico,sinaloa|2|1,javier_hernandez.webp,oc_sinaloa_p063_javier_hernandez.webp
+sinaloa:001,Sinaloa Cartel,Diego Morales,Lugarteniente,Tijuana,,55,m,pro,31,m,Tijuana,Mexico,Tijuana,Mexico,sinaloa|6|0,diego_morales.webp,oc_sinaloa_p001_diego_morales.webp
+sinaloa:011,Sinaloa Cartel,Marisol Peralta,Jefe de plaza,Tijuana,Plaza San Diego,50,f,pro,25,f,Tijuana,Mexico,San Diego,United States of America,sinaloa|4|0,marisol_peralta.webp,oc_sinaloa_p011_marisol_peralta.webp
+sinaloa:019,Sinaloa Cartel,Diego Navarro,Mula,Tijuana,Plaza San Diego,29,m,loc,44,m,San Diego,Mexico,San Diego,United States of America,,diego_navarro.webp,oc_sinaloa_p019_diego_navarro.webp
+sinaloa:002,Sinaloa Cartel,Diego Peralta,Jefe de plaza,Tijuana,Plaza Tijuana · Centro,51,m,off,42,m,Tijuana,Mexico,Tijuana,Mexico,sinaloa|3|0,diego_peralta.webp,oc_sinaloa_p002_diego_peralta.webp
+sinaloa:009,Sinaloa Cartel,Javier Peralta,Mula,Tijuana,Plaza Tijuana · Centro,46,m,off,22,m,Tijuana,Mexico,Tijuana,Mexico,sinaloa|0|0,javier_peralta.webp,oc_sinaloa_p009_javier_peralta.webp
+sinaloa:010,Sinaloa Cartel,Lucía Castillo,Mula,Tijuana,Plaza Tijuana · Centro,60,f,off,41,f,Tijuana,Mexico,Tijuana,Mexico,sinaloa|0|1,lucia_castillo.webp,oc_sinaloa_p010_lucia_castillo.webp
+sinaloa:031,Sinaloa Cartel,Alejandro Navarro,Comandante de célula,Mexico City,Plaza Fresno,35,m,loc,64,m,Fresno,Mexico,Fresno,United States of America,,alejandro_navarro.webp,oc_sinaloa_p031_alejandro_navarro.webp
+sinaloa:039,Sinaloa Cartel,Diego Ortega,Lugarteniente,Los Angeles,,53,m,loc,53,m,Los Angeles,Mexico,Los Angeles,United States of America,,diego_ortega.webp,oc_sinaloa_p039_diego_ortega.webp
+sinaloa:057,Sinaloa Cartel,Emilio Ramírez,Mula,Los Angeles,Plaza San Bernardino,34,m,loc,32,m,San Bernardino,Mexico,San Bernardino,United States of America,,emilio_ramirez.webp,oc_sinaloa_p057_emilio_ramirez.webp
+cjng:058,CJNG,Javier Paredes,Contador / lavador,Central leadership,,63,m,off,26,m,Guadalajara,Mexico,Guadalajara,Mexico,cjng|7|0,javier_paredes.webp,oc_cjng_p058_javier_paredes.webp
+cjng:059,CJNG,Isabel Hernández,Contador / lavador,Central leadership,,58,f,off,37,f,Guadalajara,Mexico,Guadalajara,Mexico,cjng|2|0,isabel_hernandez.webp,oc_cjng_p059_isabel_hernandez.webp
+cjng:060,CJNG,Marisol Paredes,Afiliado,Central leadership,,38,f,off,42,f,Guadalajara,Mexico,Guadalajara,Mexico,cjng|5|0,marisol_paredes.webp,oc_cjng_p060_marisol_paredes.webp
+cjng:062,CJNG,Marisol Castillo,Afiliado,Central leadership,,41,f,off,44,f,Guadalajara,Mexico,Guadalajara,Mexico,cjng|1|1,marisol_castillo.webp,oc_cjng_p062_marisol_castillo.webp
+cjng:063,CJNG,Esteban Ochoa,Afiliado,Central leadership,,40,m,off,37,m,Guadalajara,Mexico,Guadalajara,Mexico,cjng|2|1,esteban_ochoa.webp,oc_cjng_p063_esteban_ochoa.webp
+cjng:001,CJNG,Rodrigo Salazar,Lugarteniente,Guadalajara,,53,m,off,40,m,Guadalajara,Mexico,Guadalajara,Mexico,cjng|6|0,rodrigo_salazar.webp,oc_cjng_p001_rodrigo_salazar.webp
+cjng:009,CJNG,Rodrigo Cárdenas,Mula,Guadalajara,Plaza Guadalajara · Centro,44,m,off,43,m,Guadalajara,Mexico,Guadalajara,Mexico,cjng|0|0,rodrigo_cardenas.webp,oc_cjng_p009_rodrigo_cardenas.webp
+cjng:010,CJNG,Lucía Morales,Mula,Guadalajara,Plaza Guadalajara · Centro,58,f,off,32,f,Guadalajara,Mexico,Guadalajara,Mexico,cjng|0|1,lucia_morales.webp,oc_cjng_p010_lucia_morales.webp
+cjng:024,CJNG,Ernesto Ramírez,Sicario,Mexico City,Plaza Mexico City · Sur,22,m,loc,45,m,Mexico City,Mexico,Mexico City,Mexico,,ernesto_ramirez.webp,oc_cjng_p024_ernesto_ramirez.webp
+cjng:039,CJNG,Ernesto Ibarra,Lugarteniente,Dallas,,46,m,loc,26,m,Dallas,Mexico,Dallas,United States of America,,ernesto_ibarra.webp,oc_cjng_p039_ernesto_ibarra.webp
+bratva:000,Bratva (Russian Mafia),Matteo Romano,Pakhan,Central leadership,,45,m,off,34,m,Moscow,Russia,Moscow,Russia,bratva|8|0,matteo_romano.webp,oc_bratva_p000_matteo_romano.webp
+bratva:058,Bratva (Russian Mafia),Yuri Volkov,Obshchak keeper,Central leadership,,41,m,wf,65,m,Moscow,Russia,Moscow,Russia,bratva|7|0,yuri_volkov.webp,oc_bratva_p058_yuri_volkov.webp
+bratva:059,Bratva (Russian Mafia),Alexei Volkov,Obshchak keeper,Central leadership,,53,m,wf,41,m,Moscow,Russia,Moscow,Russia,bratva|2|0,alexei_volkov.webp,oc_bratva_p059_alexei_volkov.webp
+bratva:060,Bratva (Russian Mafia),Luca Ferrari,Sympathiser,Central leadership,,54,m,off,27,m,Moscow,Russia,Moscow,Russia,bratva|5|0,luca_ferrari.webp,oc_bratva_p060_luca_ferrari.webp
+bratva:061,Bratva (Russian Mafia),Pieter De Vries,Sympathiser,Central leadership,,55,m,off,22,m,Moscow,Russia,Moscow,Russia,bratva|1|0,pieter_de_vries.webp,oc_bratva_p061_pieter_de_vries.webp
+bratva:062,Bratva (Russian Mafia),Luca Marino,Sympathiser,Central leadership,,54,m,off,27,m,Moscow,Russia,Moscow,Russia,bratva|1|1,luca_marino.webp,oc_bratva_p062_luca_marino.webp
+bratva:063,Bratva (Russian Mafia),Antonio Romano,Sympathiser,Central leadership,,41,m,off,30,m,Moscow,Russia,Moscow,Russia,bratva|2|1,antonio_romano.webp,oc_bratva_p063_antonio_romano.webp
+bratva:001,Bratva (Russian Mafia),Matteo De Vries,Avtoritet,Moscow,,50,m,off,30,m,Moscow,Russia,Moscow,Russia,bratva|6|0,matteo_de_vries.webp,oc_bratva_p001_matteo_de_vries.webp
+bratva:011,Bratva (Russian Mafia),Sofia Romano,Brigadier,Moscow,Plaza Dubai,57,f,pro,29,f,Moscow,Russia,Dubai,United Arab Emirates,bratva|4|0,sofia_romano.webp,oc_bratva_p011_sofia_romano.webp
+bratva:012,Bratva (Russian Mafia),Igor Popov,Starshiy,Moscow,Plaza Dubai,41,m,loc,68,m,Dubai,Russia,Dubai,United Arab Emirates,,igor_popov.webp,oc_bratva_p012_igor_popov.webp
+bratva:013,Bratva (Russian Mafia),Yuri Orlov,Boyevik,Moscow,Plaza Dubai,23,m,loc,35,m,Dubai,Russia,Dubai,United Arab Emirates,,yuri_orlov.webp,oc_bratva_p013_yuri_orlov.webp
+bratva:015,Bratva (Russian Mafia),Viktor Orlov,Boyevik,Moscow,Plaza Dubai,38,m,loc,27,m,Dubai,Russia,Dubai,United Arab Emirates,,viktor_orlov.webp,oc_bratva_p015_viktor_orlov.webp
+bratva:016,Bratva (Russian Mafia),Alexei Sokolov,Shestyorka (lookout),Moscow,Plaza Dubai,23,m,loc,26,m,Dubai,Russia,Dubai,United Arab Emirates,,alexei_sokolov.webp,oc_bratva_p016_alexei_sokolov.webp
+bratva:017,Bratva (Russian Mafia),Yuri Lebedev,Shestyorka (lookout),Moscow,Plaza Dubai,24,m,loc,48,m,Dubai,Russia,Dubai,United Arab Emirates,,yuri_lebedev.webp,oc_bratva_p017_yuri_lebedev.webp
+bratva:019,Bratva (Russian Mafia),Alexei Novikov,Kurier,Moscow,Plaza Dubai,23,m,loc,57,m,Dubai,Russia,Dubai,United Arab Emirates,,alexei_novikov.webp,oc_bratva_p019_alexei_novikov.webp
+bratva:002,Bratva (Russian Mafia),Luca Romano,Brigadier,Moscow,Plaza Moscow · Downtown,62,m,off,35,m,Moscow,Russia,Moscow,Russia,bratva|3|0,luca_romano.webp,oc_bratva_p002_luca_romano.webp
+bratva:004,Bratva (Russian Mafia),Alexei Petrov,Boyevik,Moscow,Plaza Moscow · Downtown,38,m,loc,53,m,Moscow,Russia,Moscow,Russia,,alexei_petrov.webp,oc_bratva_p004_alexei_petrov.webp
+bratva:005,Bratva (Russian Mafia),Viktor Novikov,Boyevik,Moscow,Plaza Moscow · Downtown,23,m,loc,34,m,Moscow,Russia,Moscow,Russia,,viktor_novikov.webp,oc_bratva_p005_viktor_novikov.webp
+bratva:006,Bratva (Russian Mafia),Dmitri Morozov,Boyevik,Moscow,Plaza Moscow · Downtown,29,m,loc,30,m,Moscow,Russia,Moscow,Russia,,dmitri_morozov.webp,oc_bratva_p006_dmitri_morozov.webp
+bratva:009,Bratva (Russian Mafia),Giuseppe Peeters,Kurier,Moscow,Plaza Moscow · Downtown,61,m,off,30,m,Moscow,Russia,Moscow,Russia,bratva|0|0,giuseppe_peeters.webp,oc_bratva_p009_giuseppe_peeters.webp
+bratva:010,Bratva (Russian Mafia),Jan Romano,Kurier,Moscow,Plaza Moscow · Downtown,62,m,pro,22,m,Moscow,Russia,Moscow,Russia,bratva|0|1,jan_romano.webp,oc_bratva_p010_jan_romano.webp
+bratva:020,Bratva (Russian Mafia),Pavel Novikov,Avtoritet,London,,46,m,loc,41,m,London,Russia,London,United Kingdom,,pavel_novikov.webp,oc_bratva_p020_pavel_novikov.webp
+bratva:022,Bratva (Russian Mafia),Alexei Zaitsev,Starshiy,London,Plaza London · North Side,34,m,loc,30,m,London,Russia,London,United Kingdom,,alexei_zaitsev.webp,oc_bratva_p022_alexei_zaitsev.webp
+bratva:035,Bratva (Russian Mafia),Natalia Zaitsev,Shestyorka (lookout),London,Plaza Saint Petersburg,29,f,loc,46,f,Saint Petersburg,Russia,Saint Petersburg,Russia,,natalia_zaitsev.webp,oc_bratva_p035_natalia_zaitsev.webp
+triads:000,"Triads (14K, Sun Yee On)",Lei Wong,489 Dragon Head,Central leadership,,60,m,off,32,m,Hong Kong,China,Hong Kong,China,triads|8|0,lei_wong.webp,oc_triads_p000_lei_wong.webp
+triads:058,"Triads (14K, Sun Yee On)",Ahmad Rahman,415 White Paper Fan,Central leadership,,45,m,pro,29,m,Hong Kong,China,Hong Kong,China,triads|7|0,ahmad_rahman.webp,oc_triads_p058_ahmad_rahman.webp
+triads:059,"Triads (14K, Sun Yee On)",Marco Rahman,415 White Paper Fan,Central leadership,,55,m,off,24,m,Hong Kong,China,Hong Kong,China,triads|2|0,marco_rahman.webp,oc_triads_p059_marco_rahman.webp
+triads:060,"Triads (14K, Sun Yee On)",Chen Tan,Associate,Central leadership,,59,m,off,36,m,Hong Kong,China,Hong Kong,China,triads|5|0,chen_tan.webp,oc_triads_p060_chen_tan.webp
+triads:061,"Triads (14K, Sun Yee On)",Chen Santos,Associate,Central leadership,,52,m,pro,33,m,Hong Kong,China,Hong Kong,China,triads|1|0,chen_santos.webp,oc_triads_p061_chen_santos.webp
+triads:062,"Triads (14K, Sun Yee On)",Wei Santos,Associate,Central leadership,,62,m,off,22,m,Hong Kong,China,Hong Kong,China,triads|1|1,wei_santos.webp,oc_triads_p062_wei_santos.webp
+triads:063,"Triads (14K, Sun Yee On)",Wei Al-Farsi,Associate,Central leadership,,58,m,pro,38,m,Hong Kong,China,Hong Kong,China,triads|2|1,wei_al_farsi.webp,oc_triads_p063_wei_al_farsi.webp
+triads:012,"Triads (14K, Sun Yee On)",Wei Lau,432 Straw Sandal,Hong Kong,Plaza Bangkok,37,m,loc,59,m,Bangkok,China,Bangkok,Thailand,,wei_lau.webp,oc_triads_p012_wei_lau.webp
+triads:013,"Triads (14K, Sun Yee On)",Ming Kwok,49 Soldier,Hong Kong,Plaza Bangkok,32,m,loc,48,m,Bangkok,China,Bangkok,Thailand,,ming_kwok.webp,oc_triads_p013_ming_kwok.webp
+triads:014,"Triads (14K, Sun Yee On)",Chen Ho,49 Soldier,Hong Kong,Plaza Bangkok,28,m,loc,41,m,Bangkok,China,Bangkok,Thailand,,chen_ho.webp,oc_triads_p014_chen_ho.webp
+triads:015,"Triads (14K, Sun Yee On)",Lei Lam,49 Soldier,Hong Kong,Plaza Bangkok,31,m,loc,27,m,Bangkok,China,Bangkok,Thailand,,lei_lam.webp,oc_triads_p015_lei_lam.webp
+triads:018,"Triads (14K, Sun Yee On)",Hao Yip,Courier,Hong Kong,Plaza Bangkok,33,m,loc,71,m,Bangkok,China,Bangkok,Thailand,,hao_yip.webp,oc_triads_p018_hao_yip.webp
+triads:002,"Triads (14K, Sun Yee On)",Siti Wong,426 Red Pole,Hong Kong,Plaza Hong Kong · Downtown,57,f,pro,31,f,Hong Kong,China,Hong Kong,China,triads|3|0,siti_wong.webp,oc_triads_p002_siti_wong.webp
+triads:003,"Triads (14K, Sun Yee On)",Lei Leung,432 Straw Sandal,Hong Kong,Plaza Hong Kong · Downtown,41,m,loc,25,m,Hong Kong,China,Hong Kong,China,,lei_leung.webp,oc_triads_p003_lei_leung.webp
+triads:005,"Triads (14K, Sun Yee On)",Ming Tse,49 Soldier,Hong Kong,Plaza Hong Kong · Downtown,21,m,loc,71,m,Hong Kong,China,Hong Kong,China,,ming_tse.webp,oc_triads_p005_ming_tse.webp
+triads:006,"Triads (14K, Sun Yee On)",Bo Tse,49 Soldier,Hong Kong,Plaza Hong Kong · Downtown,29,m,loc,66,m,Hong Kong,China,Hong Kong,China,,bo_tse.webp,oc_triads_p006_bo_tse.webp
+triads:007,"Triads (14K, Sun Yee On)",Hao Leung,Blue Lantern (lookout),Hong Kong,Plaza Hong Kong · Downtown,18,m,loc,43,m,Hong Kong,China,Hong Kong,China,,hao_leung.webp,oc_triads_p007_hao_leung.webp
+triads:008,"Triads (14K, Sun Yee On)",Wei Leung,Blue Lantern (lookout),Hong Kong,Plaza Hong Kong · Downtown,18,m,loc,46,m,Hong Kong,China,Hong Kong,China,,wei_leung.webp,oc_triads_p008_wei_leung.webp
+triads:010,"Triads (14K, Sun Yee On)",Hiro Reyes,Courier,Hong Kong,Plaza Hong Kong · Downtown,40,m,off,28,m,Hong Kong,China,Hong Kong,China,triads|0|1,hiro_reyes.webp,oc_triads_p010_hiro_reyes.webp
+triads:020,"Triads (14K, Sun Yee On)",Wei Kwok,438 Vanguard,Guangzhou,,52,m,loc,66,m,Guangzhou,China,Guangzhou,China,,wei_kwok.webp,oc_triads_p020_wei_kwok.webp
+triads:021,"Triads (14K, Sun Yee On)",Tao Tse,426 Red Pole,Guangzhou,Plaza Guangzhou · North Side,47,m,loc,48,m,Guangzhou,China,Guangzhou,China,,tao_tse.webp,oc_triads_p021_tao_tse.webp
+triads:022,"Triads (14K, Sun Yee On)",Wei Lam,432 Straw Sandal,Guangzhou,Plaza Guangzhou · North Side,28,m,loc,27,m,Guangzhou,China,Guangzhou,China,,wei_lam.webp,oc_triads_p022_wei_lam.webp
+triads:023,"Triads (14K, Sun Yee On)",Kai Ho,49 Soldier,Guangzhou,Plaza Guangzhou · North Side,30,m,loc,42,m,Guangzhou,China,Guangzhou,China,,kai_ho.webp,oc_triads_p023_kai_ho.webp
+triads:024,"Triads (14K, Sun Yee On)",Hao Tse,49 Soldier,Guangzhou,Plaza Guangzhou · North Side,31,m,loc,40,m,Guangzhou,China,Guangzhou,China,,hao_tse.webp,oc_triads_p024_hao_tse.webp
+triads:025,"Triads (14K, Sun Yee On)",Bo Chan,49 Soldier,Guangzhou,Plaza Guangzhou · North Side,38,m,loc,47,m,Guangzhou,China,Guangzhou,China,,bo_chan.webp,oc_triads_p025_bo_chan.webp
+triads:029,"Triads (14K, Sun Yee On)",Bo Kwok,Courier,Guangzhou,Plaza Guangzhou · North Side,32,m,loc,35,m,Guangzhou,China,Guangzhou,China,,bo_kwok.webp,oc_triads_p029_bo_kwok.webp
+triads:035,"Triads (14K, Sun Yee On)",Lin Tse,Blue Lantern (lookout),Guangzhou,Plaza Vancouver,21,f,loc,43,f,Vancouver,China,Vancouver,Canada,,lin_tse.webp,oc_triads_p035_lin_tse.webp
+yakuza:000,Yakuza,Hiro Tan,Kumichō,Central leadership,,39,m,off,38,m,Tokyo,Japan,Tokyo,Japan,yakuza|8|0,hiro_tan.webp,oc_yakuza_p000_hiro_tan.webp
+yakuza:058,Yakuza,Hiroshi Kobayashi,Kaikei (accountant),Central leadership,,50,m,wf,35,m,Tokyo,Japan,Tokyo,Japan,yakuza|7|0,hiroshi_kobayashi.webp,oc_yakuza_p058_hiroshi_kobayashi.webp
+yakuza:059,Yakuza,Satoshi Nakamura,Kaikei (accountant),Central leadership,,62,m,wf,26,m,Tokyo,Japan,Tokyo,Japan,yakuza|2|0,satoshi_nakamura.webp,oc_yakuza_p059_satoshi_nakamura.webp
+yakuza:061,Yakuza,Hiro Santos,Kyōdai (associate),Central leadership,,51,m,off,31,m,Tokyo,Japan,Tokyo,Japan,yakuza|1|0,hiro_santos.webp,oc_yakuza_p061_hiro_santos.webp
+yakuza:062,Yakuza,Mai Watanabe,Kyōdai (associate),Central leadership,,48,m,pro,34,m,Tokyo,Japan,Tokyo,Japan,yakuza|1|1,mai_watanabe.webp,oc_yakuza_p062_mai_watanabe.webp
+yakuza:063,Yakuza,Chen Al-Farsi,Kyōdai (associate),Central leadership,,65,m,off,45,m,Tokyo,Japan,Tokyo,Japan,yakuza|2|1,chen_al_farsi.webp,oc_yakuza_p063_chen_al_farsi.webp
+yakuza:001,Yakuza,Chen Wong,Wakagashira,Tokyo,,61,m,pro,36,m,Tokyo,Japan,Tokyo,Japan,yakuza|6|0,chen_wong.webp,oc_yakuza_p001_chen_wong.webp
+yakuza:002,Yakuza,Arjun Reyes,Shatei-gashira,Tokyo,Plaza Tokyo · Downtown,38,m,off,33,m,Tokyo,Japan,Tokyo,Japan,yakuza|3|0,arjun_reyes.webp,oc_yakuza_p002_arjun_reyes.webp
+yakuza:003,Yakuza,Kazuo Nakamura,Kumi boss,Tokyo,Plaza Tokyo · Downtown,33,m,loc,30,m,Tokyo,Japan,Tokyo,Japan,,kazuo_nakamura.webp,oc_yakuza_p003_kazuo_nakamura.webp
+yakuza:004,Yakuza,Haruto Inoue,Kobun,Tokyo,Plaza Tokyo · Downtown,20,m,loc,64,m,Tokyo,Japan,Tokyo,Japan,,haruto_inoue.webp,oc_yakuza_p004_haruto_inoue.webp
+yakuza:006,Yakuza,Kenji Kimura,Kobun,Tokyo,Plaza Tokyo · Downtown,32,m,loc,66,m,Tokyo,Japan,Tokyo,Japan,,kenji_kimura.webp,oc_yakuza_p006_kenji_kimura.webp
+yakuza:007,Yakuza,Shinji Saito,Chinpira (lookout),Tokyo,Plaza Tokyo · Downtown,26,m,loc,25,m,Tokyo,Japan,Tokyo,Japan,,shinji_saito.webp,oc_yakuza_p007_shinji_saito.webp
+yakuza:010,Yakuza,Wei Reyes,Hakobi-ya (courier),Tokyo,Plaza Tokyo · Downtown,43,m,off,24,m,Tokyo,Japan,Tokyo,Japan,yakuza|0|1,wei_reyes.webp,oc_yakuza_p010_wei_reyes.webp
+yakuza:011,Yakuza,Marco Lim,Shatei-gashira,Tokyo,Plaza Tokyo · The Docks,57,m,off,38,m,Tokyo,Japan,Tokyo,Japan,yakuza|4|0,marco_lim.webp,oc_yakuza_p011_marco_lim.webp
+yakuza:012,Yakuza,Satoshi Kobayashi,Kumi boss,Tokyo,Plaza Tokyo · The Docks,34,m,loc,70,m,Tokyo,Japan,Tokyo,Japan,,satoshi_kobayashi.webp,oc_yakuza_p012_satoshi_kobayashi.webp
+yakuza:013,Yakuza,Kazuo Inoue,Kobun,Tokyo,Plaza Tokyo · The Docks,32,m,loc,30,m,Tokyo,Japan,Tokyo,Japan,,kazuo_inoue.webp,oc_yakuza_p013_kazuo_inoue.webp
+yakuza:014,Yakuza,Makoto Kobayashi,Kobun,Tokyo,Plaza Tokyo · The Docks,21,m,loc,67,m,Tokyo,Japan,Tokyo,Japan,,makoto_kobayashi.webp,oc_yakuza_p014_makoto_kobayashi.webp
+yakuza:016,Yakuza,Hiroshi Kimura,Chinpira (lookout),Tokyo,Plaza Tokyo · The Docks,30,m,loc,50,m,Tokyo,Japan,Tokyo,Japan,,hiroshi_kimura.webp,oc_yakuza_p016_hiroshi_kimura.webp
+yakuza:017,Yakuza,Kenji Watanabe,Chinpira (lookout),Tokyo,Plaza Tokyo · The Docks,30,m,loc,70,m,Tokyo,Japan,Tokyo,Japan,,kenji_watanabe.webp,oc_yakuza_p017_kenji_watanabe.webp
+yakuza:018,Yakuza,Shinji Ishikawa,Hakobi-ya (courier),Tokyo,Plaza Tokyo · The Docks,37,m,loc,29,m,Tokyo,Japan,Tokyo,Japan,,shinji_ishikawa.webp,oc_yakuza_p018_shinji_ishikawa.webp
+yakuza:021,Yakuza,Shinji Matsumoto,Shatei-gashira,Bangkok,Plaza Bangkok · North Side,47,m,loc,56,m,Bangkok,Japan,Bangkok,Thailand,,shinji_matsumoto.webp,oc_yakuza_p021_shinji_matsumoto.webp
+yakuza:023,Yakuza,Kazuo Matsumoto,Kobun,Bangkok,Plaza Bangkok · North Side,23,m,loc,48,m,Bangkok,Japan,Bangkok,Thailand,,kazuo_matsumoto.webp,oc_yakuza_p023_kazuo_matsumoto.webp
+yakuza:024,Yakuza,Shinji Nakamura,Kobun,Bangkok,Plaza Bangkok · North Side,30,m,loc,66,m,Bangkok,Japan,Bangkok,Thailand,,shinji_nakamura.webp,oc_yakuza_p024_shinji_nakamura.webp
+yakuza:028,Yakuza,Hiroshi Watanabe,Hakobi-ya (courier),Bangkok,Plaza Bangkok · North Side,25,m,loc,30,m,Bangkok,Japan,Bangkok,Thailand,,hiroshi_watanabe.webp,oc_yakuza_p028_hiroshi_watanabe.webp
+yakuza:036,Yakuza,Haruto Kimura,Chinpira (lookout),Bangkok,Plaza Bangkok · South Side,23,m,loc,59,m,Bangkok,Japan,Bangkok,Thailand,,haruto_kimura.webp,oc_yakuza_p036_haruto_kimura.webp
+camorra:000,Camorra,Matteo Greco,Capo crimine,Central leadership,,56,m,pro,44,m,Naples,Italy,Naples,Italy,camorra|8|0,matteo_greco.webp,oc_camorra_p000_matteo_greco.webp
+camorra:058,Camorra,Domenico Greco,Contabile,Central leadership,,65,m,pre,37,m,Naples,Italy,Naples,Italy,camorra|7|0,domenico_greco.webp,oc_camorra_p058_domenico_greco.webp
+camorra:059,Camorra,Pieter Greco,Contabile,Central leadership,,42,m,pro,37,m,Naples,Italy,Naples,Italy,camorra|2|0,pieter_greco.webp,oc_camorra_p059_pieter_greco.webp
+camorra:060,Camorra,Matteo Janssen,Contrasto (associate),Central leadership,,52,m,pro,23,m,Naples,Italy,Naples,Italy,camorra|5|0,matteo_janssen.webp,oc_camorra_p060_matteo_janssen.webp
+camorra:061,Camorra,Giuseppe Marino,Contrasto (associate),Central leadership,,51,m,off,29,m,Naples,Italy,Naples,Italy,camorra|1|0,giuseppe_marino.webp,oc_camorra_p061_giuseppe_marino.webp
+camorra:062,Camorra,Rosario Russo,Contrasto (associate),Central leadership,,63,m,loc,66,m,Naples,Italy,Naples,Italy,camorra|1|1,rosario_russo.webp,oc_camorra_p062_rosario_russo.webp
+camorra:063,Camorra,Domenico Messina,Contrasto (associate),Central leadership,,40,m,cous,33,m,Naples,Italy,Naples,Italy,camorra|2|1,domenico_messina.webp,oc_camorra_p063_domenico_messina.webp
+camorra:001,Camorra,Ciro Lombardo,Capo mandamento,Naples,,47,m,loc,40,m,Naples,Italy,Naples,Italy,camorra|6|0,ciro_lombardo.webp,oc_camorra_p001_ciro_lombardo.webp
+camorra:011,Camorra,Teresa Caruso,Capo locale,Naples,Plaza Barcelona,44,f,off,41,f,Naples,Italy,Barcelona,Spain,camorra|4|0,teresa_caruso.webp,oc_camorra_p011_teresa_caruso.webp
+camorra:002,Camorra,Rosario Lombardo,Capo locale,Naples,Plaza Naples · Centro,42,m,wf,57,m,Naples,Italy,Naples,Italy,camorra|3|0,rosario_lombardo.webp,oc_camorra_p002_rosario_lombardo.webp
+camorra:010,Camorra,Rosario Ricci,Corriere,Naples,Plaza Naples · Centro,47,m,wf,30,m,Naples,Italy,Naples,Italy,camorra|0|1,rosario_ricci.webp,oc_camorra_p010_rosario_ricci.webp
+albanian:059,Albanian Mafia,Jan Ferrari,Bookkeeper,Central leadership,,59,m,pro,28,m,London,Albania,London,United Kingdom,albanian|2|0,jan_ferrari.webp,oc_albanian_p059_jan_ferrari.webp
+albanian:060,Albanian Mafia,Antonio De Vries,Associate,Central leadership,,42,m,pro,25,m,London,Albania,London,United Kingdom,albanian|5|0,antonio_de_vries.webp,oc_albanian_p060_antonio_de_vries.webp
+albanian:062,Albanian Mafia,Antonio Ferrari,Associate,Central leadership,,55,m,off,45,m,London,Albania,London,United Kingdom,albanian|1|1,antonio_ferrari.webp,oc_albanian_p062_antonio_ferrari.webp
+albanian:063,Albanian Mafia,Giuseppe Janssen,Associate,Central leadership,,60,m,pro,22,m,London,Albania,London,United Kingdom,albanian|2|1,giuseppe_janssen.webp,oc_albanian_p063_giuseppe_janssen.webp
+albanian:002,Albanian Mafia,Antonio Greco,Kapo,London,Plaza London · Downtown,51,m,off,25,m,London,Albania,London,United Kingdom,albanian|3|0,antonio_greco.webp,oc_albanian_p002_antonio_greco.webp
+blo:000,Beltrán Leyva Org.,Isabel Peralta,Jefe,Central leadership,,47,f,pro,39,f,Mexico City,Mexico,Mexico City,Mexico,blo|8|0,isabel_peralta.webp,oc_blo_p000_isabel_peralta.webp
+blo:058,Beltrán Leyva Org.,Rodrigo Mendoza,Contador / lavador,Central leadership,,54,m,off,41,m,Mexico City,Mexico,Mexico City,Mexico,blo|7|0,rodrigo_mendoza.webp,oc_blo_p058_rodrigo_mendoza.webp
+blo:059,Beltrán Leyva Org.,Rafael Ramírez,Contador / lavador,Central leadership,,54,m,off,25,m,Mexico City,Mexico,Mexico City,Mexico,blo|2|0,rafael_ramirez.webp,oc_blo_p059_rafael_ramirez.webp
+blo:060,Beltrán Leyva Org.,Pablo Vargas,Afiliado,Central leadership,,65,m,off,45,m,Mexico City,Mexico,Mexico City,Mexico,blo|5|0,pablo_vargas.webp,oc_blo_p060_pablo_vargas.webp
+blo:061,Beltrán Leyva Org.,Rodrigo Ibarra,Afiliado,Central leadership,,40,m,off,42,m,Mexico City,Mexico,Mexico City,Mexico,blo|1|0,rodrigo_ibarra.webp,oc_blo_p061_rodrigo_ibarra.webp
+blo:062,Beltrán Leyva Org.,Marisol Morales,Afiliado,Central leadership,,59,f,off,35,f,Mexico City,Mexico,Mexico City,Mexico,blo|1|1,marisol_morales.webp,oc_blo_p062_marisol_morales.webp
+blo:063,Beltrán Leyva Org.,Javier Robles,Afiliado,Central leadership,,49,m,off,29,m,Mexico City,Mexico,Mexico City,Mexico,blo|2|1,javier_robles.webp,oc_blo_p063_javier_robles.webp
+blo:001,Beltrán Leyva Org.,Isabel Morales,Lugarteniente,Mexico City,,55,f,off,27,f,Mexico City,Mexico,Mexico City,Mexico,blo|6|0,isabel_morales.webp,oc_blo_p001_isabel_morales.webp
+blo:002,Beltrán Leyva Org.,Diego Mendoza,Jefe de plaza,Mexico City,Plaza Mexico City · Centro,53,m,off,34,m,Mexico City,Mexico,Mexico City,Mexico,blo|3|0,diego_mendoza.webp,oc_blo_p002_diego_mendoza.webp
+blo:009,Beltrán Leyva Org.,Lucía Vargas,Mula,Mexico City,Plaza Mexico City · Centro,51,f,off,45,f,Mexico City,Mexico,Mexico City,Mexico,blo|0|0,lucia_vargas.webp,oc_blo_p009_lucia_vargas.webp
+blo:010,Beltrán Leyva Org.,Alejandro Robles,Mula,Mexico City,Plaza Mexico City · Centro,61,m,off,31,m,Mexico City,Mexico,Mexico City,Mexico,blo|0|1,alejandro_robles.webp,oc_blo_p010_alejandro_robles.webp
+blo:011,Beltrán Leyva Org.,Lucía Hernández,Jefe de plaza,Mexico City,Plaza Mexico City · Norte,46,f,pro,38,f,Mexico City,Mexico,Mexico City,Mexico,blo|4|0,lucia_hernandez.webp,oc_blo_p011_lucia_hernandez.webp
+blo:019,Beltrán Leyva Org.,Fernando Castillo,Mula,Mexico City,Plaza Mexico City · Norte,40,m,loc,32,m,Mexico City,Mexico,Mexico City,Mexico,,fernando_castillo.webp,oc_blo_p019_fernando_castillo.webp
+blo:034,Beltrán Leyva Org.,Ernesto Mendoza,Sicario,Tijuana,Plaza Tijuana · El Puerto,38,m,loc,65,m,Tijuana,Mexico,Tijuana,Mexico,,ernesto_mendoza.webp,oc_blo_p034_ernesto_mendoza.webp
+blo:052,Beltrán Leyva Org.,Javier Cárdenas,Sicario,Mexico City,Plaza Mexico City · Las Colonias,34,m,loc,32,m,Mexico City,Mexico,Mexico City,Mexico,,javier_cardenas.webp,oc_blo_p052_javier_cardenas.webp
+pcc:000,PCC (Primeiro Comando da Capital),Gustavo Silva,Chefe (Sintonia Final),Central leadership,,44,m,off,36,m,São Paulo,Brazil,São Paulo,Brazil,pcc|8|0,gustavo_silva.webp,oc_pcc_p000_gustavo_silva.webp
+pcc:058,PCC (Primeiro Comando da Capital),Ricardo Ospina,Contador / lavador,Central leadership,,42,m,off,32,m,São Paulo,Brazil,São Paulo,Brazil,pcc|7|0,ricardo_ospina.webp,oc_pcc_p058_ricardo_ospina.webp
+pcc:059,PCC (Primeiro Comando da Capital),Andrés Gómez,Contador / lavador,Central leadership,,58,m,off,39,m,São Paulo,Brazil,São Paulo,Brazil,pcc|2|0,andres_gomez.webp,oc_pcc_p059_andres_gomez.webp
+pcc:060,PCC (Primeiro Comando da Capital),Felipe Ribeiro,Afiliado,Central leadership,,53,m,wf,30,m,São Paulo,Brazil,São Paulo,Brazil,pcc|5|0,felipe_ribeiro.webp,oc_pcc_p060_felipe_ribeiro.webp
+pcc:062,PCC (Primeiro Comando da Capital),Gustavo Oliveira,Afiliado,Central leadership,,62,m,off,29,m,São Paulo,Brazil,São Paulo,Brazil,pcc|1|1,gustavo_oliveira.webp,oc_pcc_p062_gustavo_oliveira.webp
+pcc:001,PCC (Primeiro Comando da Capital),Andrés Vargas,Tenente geral,São Paulo,,57,m,off,38,m,São Paulo,Brazil,São Paulo,Brazil,pcc|6|0,andres_vargas.webp,oc_pcc_p001_andres_vargas.webp
+pcc:002,PCC (Primeiro Comando da Capital),Ricardo Vargas,Chefe da quebrada,São Paulo,Plaza São Paulo · Centro,41,m,off,33,m,São Paulo,Brazil,São Paulo,Brazil,pcc|3|0,ricardo_vargas.webp,oc_pcc_p002_ricardo_vargas.webp
+pcc:003,PCC (Primeiro Comando da Capital),Felipe Barbosa,Comandante de célula,São Paulo,Plaza São Paulo · Centro,45,m,loc,25,m,São Paulo,Brazil,São Paulo,Brazil,,felipe_barbosa.webp,oc_pcc_p003_felipe_barbosa.webp
+pcc:005,PCC (Primeiro Comando da Capital),Bruno Oliveira,Matador,São Paulo,Plaza São Paulo · Centro,26,m,loc,25,m,São Paulo,Brazil,São Paulo,Brazil,,bruno_oliveira.webp,oc_pcc_p005_bruno_oliveira.webp
+pcc:006,PCC (Primeiro Comando da Capital),Rodrigo Barbosa,Matador,São Paulo,Plaza São Paulo · Centro,30,m,loc,50,m,São Paulo,Brazil,São Paulo,Brazil,,rodrigo_barbosa.webp,oc_pcc_p006_rodrigo_barbosa.webp
+pcc:008,PCC (Primeiro Comando da Capital),Paulo Moura,Olheiro,São Paulo,Plaza São Paulo · Centro,18,m,loc,31,m,São Paulo,Brazil,São Paulo,Brazil,,paulo_moura.webp,oc_pcc_p008_paulo_moura.webp
+pcc:009,PCC (Primeiro Comando da Capital),Valentina Oliveira,Mula,São Paulo,Plaza São Paulo · Centro,60,f,off,42,f,São Paulo,Brazil,São Paulo,Brazil,pcc|0|0,valentina_oliveira.webp,oc_pcc_p009_valentina_oliveira.webp
+pcc:010,PCC (Primeiro Comando da Capital),Valentina Restrepo,Mula,São Paulo,Plaza São Paulo · Centro,54,f,off,37,f,São Paulo,Brazil,São Paulo,Brazil,pcc|0|1,valentina_restrepo.webp,oc_pcc_p010_valentina_restrepo.webp
+pcc:013,PCC (Primeiro Comando da Capital),Caio Almeida,Matador,São Paulo,Plaza São Paulo · Zona Norte,37,m,loc,56,m,São Paulo,Brazil,São Paulo,Brazil,,caio_almeida.webp,oc_pcc_p013_caio_almeida.webp
+pcc:014,PCC (Primeiro Comando da Capital),Gustavo Almeida,Matador,São Paulo,Plaza São Paulo · Zona Norte,28,m,loc,27,m,São Paulo,Brazil,São Paulo,Brazil,,gustavo_almeida.webp,oc_pcc_p014_gustavo_almeida.webp
+pcc:015,PCC (Primeiro Comando da Capital),Thiago Moura,Matador,São Paulo,Plaza São Paulo · Zona Norte,26,m,loc,49,m,São Paulo,Brazil,São Paulo,Brazil,,thiago_moura.webp,oc_pcc_p015_thiago_moura.webp
+pcc:016,PCC (Primeiro Comando da Capital),Rodrigo Ribeiro,Olheiro,São Paulo,Plaza São Paulo · Zona Norte,19,m,loc,25,m,São Paulo,Brazil,São Paulo,Brazil,,rodrigo_ribeiro.webp,oc_pcc_p016_rodrigo_ribeiro.webp
+pcc:017,PCC (Primeiro Comando da Capital),Paulo Costa,Olheiro,São Paulo,Plaza São Paulo · Zona Norte,27,m,loc,70,m,São Paulo,Brazil,São Paulo,Brazil,,paulo_costa.webp,oc_pcc_p017_paulo_costa.webp
+pcc:018,PCC (Primeiro Comando da Capital),João Almeida,Mula,São Paulo,Plaza São Paulo · Zona Norte,26,m,loc,52,m,São Paulo,Brazil,São Paulo,Brazil,,joao_almeida.webp,oc_pcc_p018_joao_almeida.webp
+pcc:019,PCC (Primeiro Comando da Capital),Bruno Barbosa,Mula,São Paulo,Plaza São Paulo · Zona Norte,35,m,loc,27,m,São Paulo,Brazil,São Paulo,Brazil,,bruno_barbosa.webp,oc_pcc_p019_bruno_barbosa.webp
+pcc:020,PCC (Primeiro Comando da Capital),Paulo Pereira,Tenente geral,Rio de Janeiro,,38,m,loc,71,m,Rio de Janeiro,Brazil,Rio de Janeiro,Brazil,,paulo_pereira.webp,oc_pcc_p020_paulo_pereira.webp
+pcc:022,PCC (Primeiro Comando da Capital),Caio Silva,Comandante de célula,Rio de Janeiro,Plaza Rio de Janeiro · Zona Sul,45,m,loc,71,m,Rio de Janeiro,Brazil,Rio de Janeiro,Brazil,,caio_silva.webp,oc_pcc_p022_caio_silva.webp
+pcc:024,PCC (Primeiro Comando da Capital),Paulo Ferreira,Matador,Rio de Janeiro,Plaza Rio de Janeiro · Zona Sul,35,m,loc,66,m,Rio de Janeiro,Brazil,Rio de Janeiro,Brazil,,paulo_ferreira.webp,oc_pcc_p024_paulo_ferreira.webp
+pcc:028,PCC (Primeiro Comando da Capital),Bruno Souza,Mula,Rio de Janeiro,Plaza Rio de Janeiro · Zona Sul,32,m,loc,54,m,Rio de Janeiro,Brazil,Rio de Janeiro,Brazil,,bruno_souza.webp,oc_pcc_p028_bruno_souza.webp
+gulf:000,Gulf Cartel (CDG),Ernesto Navarro,Jefe,Central leadership,,42,m,off,27,m,Mexico City,Mexico,Mexico City,Mexico,gulf|8|0,ernesto_navarro.webp,oc_gulf_p000_ernesto_navarro.webp
+gulf:039,Gulf Cartel (CDG),Diego Paredes,Contador / lavador,Central leadership,,45,m,pro,38,m,Mexico City,Mexico,Mexico City,Mexico,gulf|7|0,diego_paredes.webp,oc_gulf_p039_diego_paredes.webp
+gulf:040,Gulf Cartel (CDG),Paloma Ramírez,Contador / lavador,Central leadership,,42,m,off,36,f,Mexico City,Mexico,Mexico City,Mexico,gulf|2|0,paloma_ramirez.webp,oc_gulf_p040_paloma_ramirez.webp
+gulf:041,Gulf Cartel (CDG),Javier Fuentes,Afiliado,Central leadership,,39,m,pro,41,m,Mexico City,Mexico,Mexico City,Mexico,gulf|5|0,javier_fuentes.webp,oc_gulf_p041_javier_fuentes.webp
+gulf:042,Gulf Cartel (CDG),Guadalupe Castillo,Afiliado,Central leadership,,62,m,off,25,m,Mexico City,Mexico,Mexico City,Mexico,gulf|1|0,guadalupe_castillo.webp,oc_gulf_p042_guadalupe_castillo.webp
+gulf:043,Gulf Cartel (CDG),Guadalupe Mendoza,Afiliado,Central leadership,,43,m,off,36,m,Mexico City,Mexico,Mexico City,Mexico,gulf|1|1,guadalupe_mendoza.webp,oc_gulf_p043_guadalupe_mendoza.webp
+gulf:044,Gulf Cartel (CDG),Ramón Fuentes,Afiliado,Central leadership,,47,m,off,26,m,Mexico City,Mexico,Mexico City,Mexico,gulf|2|1,ramon_fuentes.webp,oc_gulf_p044_ramon_fuentes.webp
+gulf:001,Gulf Cartel (CDG),Isabel Fuentes,Lugarteniente,Mexico City,,43,f,off,38,f,Mexico City,Mexico,Mexico City,Mexico,gulf|6|0,isabel_fuentes.webp,oc_gulf_p001_isabel_fuentes.webp
+gulf:002,Gulf Cartel (CDG),Fernando Ramírez,Jefe de plaza,Mexico City,Plaza Mexico City · Centro,54,m,off,27,m,Mexico City,Mexico,Mexico City,Mexico,gulf|3|0,fernando_ramirez.webp,oc_gulf_p002_fernando_ramirez.webp
+gulf:009,Gulf Cartel (CDG),Diego Ochoa,Mula,Mexico City,Plaza Mexico City · Centro,45,m,off,23,m,Mexico City,Mexico,Mexico City,Mexico,gulf|0|0,diego_ochoa.webp,oc_gulf_p009_diego_ochoa.webp
+gulf:010,Gulf Cartel (CDG),Isabel Salazar,Mula,Mexico City,Plaza Mexico City · Centro,61,f,off,33,f,Mexico City,Mexico,Mexico City,Mexico,gulf|0|1,isabel_salazar.webp,oc_gulf_p010_isabel_salazar.webp
+gulf:011,Gulf Cartel (CDG),Lucía Peralta,Jefe de plaza,Mexico City,Plaza Miami,57,f,pro,35,f,Mexico City,Mexico,Miami,United States of America,gulf|4|0,lucia_peralta.webp,oc_gulf_p011_lucia_peralta.webp
+gulf:036,Gulf Cartel (CDG),Javier Vargas,Halcón,El Paso,Plaza Houston,26,m,loc,65,m,Houston,Mexico,Houston,United States of America,,javier_vargas.webp,oc_gulf_p036_javier_vargas.webp
+serbian:000,Serbian Mafia,Matteo Marino,Šef (the boss),Central leadership,,53,m,pro,35,m,Amsterdam,Serbia,Amsterdam,Netherlands,serbian|8|0,matteo_marino.webp,oc_serbian_p000_matteo_marino.webp
+serbian:040,Serbian Mafia,Jan Peeters,Bookkeeper,Central leadership,,56,m,pro,37,m,Amsterdam,Serbia,Amsterdam,Netherlands,serbian|2|0,jan_peeters.webp,oc_serbian_p040_jan_peeters.webp
+serbian:044,Serbian Mafia,Sofia Peeters,Associate,Central leadership,,50,f,off,31,f,Amsterdam,Serbia,Amsterdam,Netherlands,serbian|2|1,sofia_peeters.webp,oc_serbian_p044_sofia_peeters.webp
+serbian:010,Serbian Mafia,Sofia Ferrari,Courier,Amsterdam,Plaza Amsterdam · Downtown,38,f,off,29,f,Amsterdam,Serbia,Amsterdam,Netherlands,serbian|0|1,sofia_ferrari.webp,oc_serbian_p010_sofia_ferrari.webp
+serbian:011,Serbian Mafia,Pieter Ferrari,Kapo,Amsterdam,Plaza Amsterdam · The Docks,54,m,pro,32,m,Amsterdam,Serbia,Amsterdam,Netherlands,serbian|4|0,pieter_ferrari.webp,oc_serbian_p011_pieter_ferrari.webp
+blackaxe:039,Black Axe,Chukwu Kamau,Chief treasurer,Central leadership,,45,m,off,26,m,Lagos,Nigeria,Lagos,Nigeria,blackaxe|7|0,chukwu_kamau.webp,oc_blackaxe_p039_chukwu_kamau.webp
+blackaxe:040,Black Axe,Amina Okeke,Chief treasurer,Central leadership,,52,f,off,35,f,Lagos,Nigeria,Lagos,Nigeria,blackaxe|2|0,amina_okeke.webp,oc_blackaxe_p040_amina_okeke.webp
+blackaxe:042,Black Axe,Chukwu Mensah,Aspirant,Central leadership,,60,m,pro,45,m,Lagos,Nigeria,Lagos,Nigeria,blackaxe|1|0,chukwu_mensah.webp,oc_blackaxe_p042_chukwu_mensah.webp
+blackaxe:043,Black Axe,Juma Ba,Aspirant,Central leadership,,41,m,off,27,m,Lagos,Nigeria,Lagos,Nigeria,blackaxe|1|1,juma_ba.webp,oc_blackaxe_p043_juma_ba.webp
+blackaxe:044,Black Axe,Ngozi Okeke,Aspirant,Central leadership,,38,f,off,28,f,Lagos,Nigeria,Lagos,Nigeria,blackaxe|2|1,ngozi_okeke.webp,oc_blackaxe_p044_ngozi_okeke.webp
+blackaxe:001,Black Axe,Fatou Kamau,Zonal head,Lagos,,63,f,off,36,f,Lagos,Nigeria,Lagos,Nigeria,blackaxe|6|0,fatou_kamau.webp,oc_blackaxe_p001_fatou_kamau.webp
+blackaxe:002,Black Axe,Fatou Nkosi,Chapter head,Lagos,Plaza Lagos · Downtown,43,f,pro,22,f,Lagos,Nigeria,Lagos,Nigeria,blackaxe|3|0,fatou_nkosi.webp,oc_blackaxe_p002_fatou_nkosi.webp
+blackaxe:009,Black Axe,Chukwu Adeyemi,Courier,Lagos,Plaza Lagos · Downtown,46,m,pro,34,m,Lagos,Nigeria,Lagos,Nigeria,blackaxe|0|0,chukwu_adeyemi.webp,oc_blackaxe_p009_chukwu_adeyemi.webp
+cosa:000,Cosa Nostra (Sicilian Mafia),Salvatore Lombardo,Capo crimine,Central leadership,,56,m,wf,62,m,Palermo,Italy,Palermo,Italy,cosa|8|0,salvatore_lombardo.webp,oc_cosa_p000_salvatore_lombardo.webp
+cosa:039,Cosa Nostra (Sicilian Mafia),Gennaro Marino,Contabile,Central leadership,,54,m,wf,47,m,Palermo,Italy,Palermo,Italy,cosa|7|0,gennaro_marino.webp,oc_cosa_p039_gennaro_marino.webp
+cosa:040,Cosa Nostra (Sicilian Mafia),Salvatore Marino,Contabile,Central leadership,,39,m,off,29,m,Palermo,Italy,Palermo,Italy,cosa|2|0,salvatore_marino.webp,oc_cosa_p040_salvatore_marino.webp
+cosa:041,Cosa Nostra (Sicilian Mafia),Vincenzo Marino,Contrasto (associate),Central leadership,,56,m,pre,36,m,Palermo,Italy,Palermo,Italy,cosa|5|0,vincenzo_marino.webp,oc_cosa_p041_vincenzo_marino.webp
+cosa:042,Cosa Nostra (Sicilian Mafia),Gennaro Caruso,Contrasto (associate),Central leadership,,48,m,wf,25,m,Palermo,Italy,Palermo,Italy,cosa|1|0,gennaro_caruso.webp,oc_cosa_p042_gennaro_caruso.webp
+cosa:043,Cosa Nostra (Sicilian Mafia),Giuseppe Romano,Contrasto (associate),Central leadership,,61,m,off,43,m,Palermo,Italy,Palermo,Italy,cosa|1|1,giuseppe_romano.webp,oc_cosa_p043_giuseppe_romano.webp
+cosa:044,Cosa Nostra (Sicilian Mafia),Gennaro Amato,Contrasto (associate),Central leadership,,45,m,wf,27,m,Palermo,Italy,Palermo,Italy,cosa|2|1,gennaro_amato.webp,oc_cosa_p044_gennaro_amato.webp
+cosa:001,Cosa Nostra (Sicilian Mafia),Antonio Amato,Capo mandamento,Palermo,,40,m,cous,21,m,Palermo,Italy,Palermo,Italy,cosa|6|0,antonio_amato.webp,oc_cosa_p001_antonio_amato.webp
+cosa:002,Cosa Nostra (Sicilian Mafia),Sofia Janssen,Capo locale,Palermo,Plaza Palermo · Centro,53,f,pro,33,f,Palermo,Italy,Palermo,Italy,cosa|3|0,sofia_janssen.webp,oc_cosa_p002_sofia_janssen.webp
+cosa:009,Cosa Nostra (Sicilian Mafia),Giuseppe Amato,Corriere,Palermo,Plaza Palermo · Centro,59,m,wf,56,m,Palermo,Italy,Palermo,Italy,cosa|0|0,giuseppe_amato.webp,oc_cosa_p009_giuseppe_amato.webp
+cosa:010,Cosa Nostra (Sicilian Mafia),Giovanna De Luca,Corriere,Palermo,Plaza Palermo · Centro,53,m,wf,32,f,Palermo,Italy,Palermo,Italy,cosa|0|1,giovanna_de_luca.webp,oc_cosa_p010_giovanna_de_luca.webp
+cosa:011,Cosa Nostra (Sicilian Mafia),Antonio Ferrara,Capo locale,Palermo,Plaza Philadelphia,62,m,wf,63,m,Palermo,Italy,Philadelphia,United States of America,cosa|4|0,antonio_ferrara.webp,oc_cosa_p011_antonio_ferrara.webp

@@ -157,7 +157,11 @@ Source prompt document: GROUP_12_FRIENDS_CONTACTS_AND_FIRST_RECRUITS.docx
 | 50 | 63 | Graveyard Mike | `graveyard_mike.webp` | Generated — visually/technically checked; awaiting owner review |
 | 51 | 64 | Dott. Belardi | `dott_belardi.webp` | Generated — visually/technically checked; awaiting owner review |
 
-### Group 13 — The leadership of organised crime (26/26)
+### Group 13 — The leadership of organised crime (142 of 847 painted — the new set, Session 114, v201)
+
+**The new set replaces the 26 below.** 847 leaders in 15 trees; 142 painted and in the game (the manifest: `docs/reference/group13/PORTRAIT_MANIFEST_001_142.csv`), 705 wait (their prompts: `docs/reference/group13/GROUP_13_TRACKER_AND_PROMPTS.zip`). A leader who shares a name with someone else gets `oc_<org>_p<nnn>_<slug>.webp` (89 so far). Of the 26 old files: 10 repainted under the same name, 16 retired until painted: `bojan_or_evic.webp`, `caio_c_ferreira.webp`, `diego_el_tigre_salazar.webp`, `giuseppe_k_greco.webp`, `haruto_b_watanabe.webp`, `ilir_krasniqi.webp`, `kenji_s_ishikawa.webp`, `miguel_el_chacal_vargas.webp`, `pablo_el_primo_mendoza.webp`, `pablo_el_toro_vargas.webp`, `pasquale_j_esposito.webp`, `pasquale_w_russo.webp`, `rafael_el_cuervo_navarro.webp`, `rafael_el_toro_herrera.webp`, `shkelzen_dervishi.webp`, `uche_nwosu.webp`.
+
+The old list (history):
 
 Source prompt document: GROUP_13_THE_LEADERSHIP_OF_ORGANISED_CRIME.docx
 
