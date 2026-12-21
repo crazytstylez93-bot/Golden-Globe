@@ -5,6 +5,7 @@
 // 4. The home popup: the plate, the facts, the tree under the roof.
 // 5. The gift popup: state, city and district of every city in the game; every kind of estate (PROP22) and its steps; a poor district sells no palace; twelve reasons and none; nothing is paid before a reason is picked.
 // 6. The gift: somebody who never asks; somebody who asks (the roll is replayed from the seed); no reason; the same story again; a grown child gets a household of their own; a head moves the whole house; a child, Luis and an empty purse are refused; the button goes through the deal sheet.
+// 6b. A grown child at home: the parents' home shows the button; who wants what (the rules, by hand); against a will it is BY MY WORD and costs loyalty; parents who agree gain; the family's loyalty starts from its own 80; the head of the family is whoever sits at the head of La Cattedrale.
 // 7. Moving out: nobody when the chance is nought; the first grown child by name when it is certain; one a month; with the one they are seeing; never Luis, never a child alone; the alert.
 // 8. An emptied household goes and its gifted home goes with the people.
 // 9. Nothing under 12 px; the popups fit; a saved game keeps the homes; an older save loads; no page errors.
@@ -84,6 +85,37 @@ T(r.belOk,"the story wears out, a dear house, a loyal ear: "+JSON.stringify(r.be
 T(Object.values(r.dep).every(Boolean),"a grown child gets a household of their own: "+JSON.stringify(r.dep));
 await p.evaluate(()=>homePop208(G.fam22.p[DEP].par.find(x=>hhOf44(x)===OLD)));await p.waitForTimeout(400);
 r=await p.evaluate(()=>{const m=document.querySelector('#modal .pop');return {out:(m.querySelector('.ho208')||{}).textContent||"",gone:![...m.querySelectorAll('.rc208 b')].some(b=>b.textContent===short22(DEP)),n:short22(DEP)};});T(r.out.includes(r.n)&&/your gift/.test(r.out)&&r.gone,"the old house: gone from the tree, listed as moved out: "+JSON.stringify(r));await shut();
+// 6b
+r=await p.evaluate(()=>{const o={},P=G.fam22.p,W=V208.will,keep={...W};G.cash=5e7;
+ const K=Object.values(P).filter(x=>x.dd==null&&adult22(x)&&x.n!=="Luis Virelli"&&dep208(x)&&!x.sp&&parents208(x.n).length&&hhOf44(x.n)!==hhOf44("Luis Virelli"));o.n=K.length;const A=K[0].n,PA=parents208(A),id=hhOf44(A);window.KA=A;window.KP=PA[0];
+ o.kids=kids208(PA[0]).includes(A)&&!kids208(A).length;o.card=est49(PA[0]).includes('data-gp208="'+A+'"');
+ /* roomy house, nobody dating: the rules alone */
+ G.v208.h["h:"+id]={u:"bev",st:"Test Drive",no:100,k:"villa",tr:5,g:null};Object.keys(G.v44.dt).forEach(k=>{if(G.v44.dt[k].a===A||G.v44.dt[k].b===A)delete G.v44.dt[k];});o.roomy=!crowd208(A);
+ const near=home208(PA[0]).u,far=cities90().get("San Francisco").units[0];
+ W.age=99;W.young=0;PA.forEach(x=>{G.trust[x]=10;});o.no=[wants208(A).ok,let208(A,near).ok];W.young=1;o.young=wants208(A).ok;W.young=0;
+ PA.forEach(x=>{G.trust[x]=70;});o.loy=let208(A,near).ok;o.far=let208(A,far).ok;PA.forEach(x=>{G.trust[x]=85;});o.farLoyal=let208(A,far).ok;W.age=18;PA.forEach(x=>{G.trust[x]=10;});o.old=[wants208(A).ok,let208(A,near).ok];
+ /* against both wills */
+ W.age=99;W.young=0;G.trust[A]=50;const f0=owes207(A).length,day=Math.floor(G.t),asks=clean208(A),pr=price208("apt",1),want=!asks||frac(G.seed,"gf208",A,"piz",day,near,"apt",1)<believe208(A,"piz",pr);
+ const g=gift208(A,near,"apt",1,"piz");o.word={w:g.word,ok:g.ok===want,kid:G.trust[A]-50,exp:want?-W.push.kid:-V208.gift.cold.loy,fav:owes207(A).length-f0,par:PA.map(x=>G.trust[x]-10).join(),own:hhOf44(A)!==id,by:home208(A).gift.by,al:G.alerts.some(a=>/by your word/i.test(a.title+a.lines.join(" ")))};
+ /* with both wills: the parents gain */
+ Object.assign(W,keep);const B=K.find(x=>x.n!==A&&hhOf44(x.n)!==id);if(B){const PB=parents208(B.n);W.age=18;PB.forEach(x=>{G.trust[x]=50;});G.trust[B.n]=50;const asks2=clean208(B.n),want2=!asks2||frac(G.seed,"gf208",B.n,"save",day,home208(PB[0]).u,"apt",1)<believe208(B.n,"save",pr);
+  const g2=gift208(B.n,home208(PB[0]).u,"apt",1,"save");o.yes={w:g2.word,ok:g2.ok===want2,par:PB.map(x=>G.trust[x]-50).join(),exp:PB.map(()=>want2?W.thanks:0).join()};}
+ Object.assign(W,keep);
+ /* the family's loyalty starts from its own 80 */
+ const F=Object.keys(P).find(x=>P[x].dd==null&&adult22(P[x])&&G.trust[x]==null&&!(G.recruits||{})[x]);if(F){o.l0=loy208(F);addLoy208(F,-4);o.l1=G.trust[F];}
+ /* the head of the family */
+ o.h0=head208();o.b0=by208();const C=CONTACTS.map(c=>c[0]).find(x=>okWho207(x)&&!P[x]);v130Fix().mig=1;if(!G.crew.includes(C))G.crew.push(C);const hc0={...G.hc};G.hc["Gino il Seduto (The Pope)"]=C;o.h1=head208()===C;o.b1=by208();o.self=!!giftSt208(C);
+ const D=CONTACTS.map(c=>c[0]).find(x=>okWho207(x)&&!P[x]&&x!==C&&!home208(x).gift);gift208(D,"watts","apt",1,"none");o.by=home208(D).gift.by===C;G.hc=hc0;o.h2=head208();return o;});
+T(r.n>=1&&r.kids&&r.card&&r.roomy,"the parents' home offers a home for the grown child: "+JSON.stringify([r.n,r.kids,r.card,r.roomy]));
+T(r.no.join()==="0,0"&&r.young===1&&r.loy===1&&r.far===0&&r.farLoyal===1&&r.old.join()==="1,1","who wants what: "+JSON.stringify([r.no,r.young,r.loy,r.far,r.farLoyal,r.old]));
+T(r.word.w===1&&r.word.ok&&r.word.kid===r.word.exp&&r.word.fav===0&&r.word.par.split(",").every(x=>+x===-3)&&r.word.own&&r.word.by==="Luis Virelli"&&r.word.al,"against a will: by my word, it costs: "+JSON.stringify(r.word));
+T(!r.yes||(r.yes.w===0&&r.yes.ok&&r.yes.par===r.yes.exp),"with every will: the parents gain: "+JSON.stringify(r.yes));
+T(r.l0===undefined||(r.l0===80&&r.l1===76),"the family's loyalty starts from 80: "+JSON.stringify([r.l0,r.l1]));
+T(r.h0==="Luis Virelli"&&r.b0==="you"&&r.h1&&/the Don/.test(r.b1)&&r.self&&r.by&&r.h2==="Luis Virelli","the head of the family buys: "+JSON.stringify([r.h0,r.b0,r.h1,r.b1,r.self,r.by,r.h2]));
+r=await p.evaluate(()=>{const P=G.fam22.p,W=V208.will;const K=Object.values(P).find(x=>x.dd==null&&adult22(x)&&x.n!=="Luis Virelli"&&dep208(x)&&!x.sp&&parents208(x.n).length);if(!K)return null;window.KW={...W};W.age=99;W.young=0;parents208(K.n).forEach(x=>{G.trust[x]=10;});G.v208.h["h:"+hhOf44(K.n)]={u:"bev",st:"Test Drive",no:100,k:"villa",tr:5,g:null};Object.keys(G.v44.dt).forEach(k=>{if(G.v44.dt[k].a===K.n||G.v44.dt[k].b===K.n)delete G.v44.dt[k];});homePop208(parents208(K.n)[0]);return K.n;});
+if(r){await p.waitForTimeout(400);await p.click('#modal .hl208 [data-gp208="'+r+'"]');await p.waitForTimeout(500);await p.click('#modal [data-gr208="piz"]');await p.waitForTimeout(300);
+ const q=await p.evaluate(()=>{const m=document.querySelector('#modal .pop'),o={};o.rows=m.querySelectorAll('.wl208 span.r').length;o.btn=m.querySelector('[data-gf208]').textContent;o.small=[...m.querySelectorAll('.wl208 *')].filter(e=>e.children.length===0&&e.textContent.trim()&&parseFloat(getComputedStyle(e).fontSize)<12).length;Object.assign(V208.will,KW);return o;});
+ T(q.rows===2&&/BY MY WORD/.test(q.btn)&&q.small===0,"the popup names both wills and words the button: "+JSON.stringify(q));await shut();}
 // 7
 r=await p.evaluate(()=>{const o={},P=G.fam22.p,M=V208.move,keep={...M},day=Math.floor(G.t);G.alerts.length=0;
  const C=()=>Object.values(P).filter(x=>x.dd==null&&x.n!=="Luis Virelli"&&age22(x)>=M.age&&dep208(x)).sort((a,b)=>a.n<b.n?-1:1);o.c=C().length;
@@ -100,7 +132,7 @@ r=await p.evaluate(()=>{const o={},P=G.fam22.p,A=DEP,id=hhOf44(A),rec=G.v208.h["
 T(Object.values(r).every(Boolean),"an emptied household goes, its home goes with the people: "+JSON.stringify(r));
 // 9
 await p.evaluate(()=>{G.t+=1;dayTick(Math.floor(G.t));window.SNAP=JSON.stringify(G.v208.h);save();});await p.reload();await start();
-r=await p.evaluate(()=>({h:Object.keys((G.v208||{}).h||{}).length,dep:home208(Object.keys(G.fam22.p).find(n=>(G.v208.h["h:"+hhOf44(n)]||{g:{}}).g.r==="piz")).gift.r}));T(r.h>=4&&r.dep==="piz","a saved game keeps the homes: "+JSON.stringify(r));
+r=await p.evaluate(()=>({h:Object.keys((G.v208||{}).h||{}).length,dep:home208(Object.keys(G.fam22.p).find(n=>((G.v208.h["h:"+hhOf44(n)]||{}).g||{}).r==="piz")).gift.r}));T(r.h>=4&&r.dep==="piz","a saved game keeps the homes: "+JSON.stringify(r));
 await p.evaluate(()=>{delete G.v208;save();});await p.reload();await start();
 r=await p.evaluate(()=>{const u=G.v208===undefined;G.t+=1;dayTick(Math.floor(G.t));const n=Object.keys(G.fam22.p).find(x=>x!=="Luis Virelli"&&G.fam22.p[x].dd==null);prof24(n);return {u,v:!!G.v208,chip:!!document.querySelector('#modal .hc208'),gift:!!home208(n).gift};});
 T(r.u&&r.v&&r.chip,"an older save: "+JSON.stringify(r));

@@ -3581,3 +3581,11 @@ Every area of the map in view — continent, country, state / province, city (a 
 
 **Checked:** `v208.js` 33 checks at 1440 and 1294 and on two fixed seeds; the short set of related tests (in the report); `dup.js`; `reach.js`. Not run (the owner's word): the full battery, `same25.js`.
 - **An older test made firm:** `v44.js` failed at seeds where every wedding candidate is already of the family (it then asked an in-law's marks of a blood relative; the same on the commit before) — it now asks them only of an outsider.
+
+### v208, the second word (the owner: a house for a grown child from the parents' side, "if they want to and if the parents want to"; the head of the family is the head of La Cattedrale; "Then merge")
+
+- **From the parents:** a parent's Estate card and home popup show 🎁 A HOME FOR <child> for every grown child (18+) under the roof.
+- **Who wants it** (the session's choice): the child wants to go when the house is too full, when seeing somebody, at 21 or older; of the younger ones half are ready. The parents let go when the house is too full, when the child is 21 or older, or when their loyalty is 60 or more; a home in another city they refuse for a child under 25 unless their loyalty is 80 or more. The popup names both wills and follows the place picked.
+- **Against a will** the button reads 👑 BY MY WORD (golden rule 26): a child who did not want to go gives no favour and loses 3 loyalty; parents who said no lose 3 each. Parents who agreed gain 2 each when the story holds.
+- **The buyer** is the head of the family: whoever sits at the head of La Cattedrale (`head208`), else Luis; the home names him.
+- **Found and repaired:** a loyalty change on a family member whose loyalty was never touched started from 50 instead of the family's 80 (`addLoy208`).

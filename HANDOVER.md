@@ -29,7 +29,7 @@
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
-- [ ] **v208:** the numbers in `V208` are [PROPOSED]. A home's place is free (any state, any city); only the homes the game makes by itself stay in California. A home of somebody outside the family shows spouse and children only when their family is known.
+- [ ] **v208:** the numbers in `V208` are [PROPOSED]. Who wants a home for a grown child (`V208.will`) is the session's choice. A home's place is free (any state, any city); only the homes the game makes by itself stay in California. A home of somebody outside the family shows spouse and children only when their family is known.
 - [ ] **v207:** the numbers in `V207` are [PROPOSED]. Not built from the plan: a loan of a place or a car, a favour for the hospital or a lawyer (only bail), an ear that brings new people from business (it thickens the books instead).
 - [ ] **v206:** the numbers in `V206` are [PROPOSED]; a clean face in an emptied seat is the ordinary seat picker (no button of its own).
 - [ ] **v204:** the numbers in `V204` are [PROPOSED]. The source backstory still has Luis from Sicily (v203).
