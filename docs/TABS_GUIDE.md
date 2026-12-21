@@ -41,6 +41,8 @@ New sections in v26: **Board** (everything you own as boxes by place), **Conques
 
 **v204 (Session 114) — every tab:** a person's file › SOCIAL has 🤝 Vouch for me (the sheet A WORD BEHIND YOU: who they know, the doors they open); a member's file shows the chip ♥ LOYAL (hover: where the number comes from); joining Bone 17 and the blood oath show a card FOR LIFE; Family › Family shows the pull of the life as a lit meter.
 
+**v205 (Session 114) — every tab:** a person's file, right side: SOCIAL · WHO THEY VOUCH FOR · the job tile (GIVE A JOB, or the job → the job card with PROMOTE, ANOTHER JOB and FIRE) · ESTATE. The tiles PROMOTE, HOLDINGS, BONE 17 and LA CATTEDRALE are gone from the rail.
+
 **v110 (Session 54) — every tab:** a person page shows a larger picture with the spouse under it and a gold 🗣️ SOCIAL button on the right for every social action; Close shuts every open card at once (◀ BACK in the banner steps one back; ◀ ▶ on the person page go through the people you opened). **Family & Crew › Family:** every box in the tree has the colour of the person's job and names it at the bottom (or says no job is listed yet).
 
 **v109 (Session 53) — every tab:** every face is drawn in ink and flat colour (style D) without the teal lining. **Family & Crew › Recruiting:** 📜 beside every name opens a full six-sentence background that fits the person (a lawyer's cases, a specialist's trade, a prisoner's charge).

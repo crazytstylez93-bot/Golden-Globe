@@ -33,6 +33,7 @@ Bone 17 and La Cattedrale are two separate organisations. The end goal is to com
    - No open crime talk in front of family who are not in the business.
    - **Minors are family background only, never part of crime.** Source text that puts children in crime is filtered out (`tools/extract_lore.py`).
    - *(2026-12-01)* Children of targets (witnesses, investigators) may be named only as an implied threat in text. They never appear and no action can target them.
+   - *(2026-12-21, v205)* Adults of the family can be fired, banished, abducted and killed like anyone of ours ("this is a cartel, even for family"). A child never — not hired, not fired, not a target.
    - **No explicit sexual content** in game text. Romance and parties are implied, never shown.
    - *(2026-12-01, Session 6)* Adults in the family can be brought in by choice. Legal roles (holding owner on paper, estate manager, company boss — Nonna too) cost no family trust. The crew or a Bone 17 rank splits the family and Nonna reacts. Minors become adults at 18.
 7. **The maps are our own.**

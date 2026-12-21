@@ -2066,7 +2066,7 @@ details.lb33.dd36>summary{grid-template-columns:44px minmax(150px,260px) 1fr min
 <script>
 /* ================= GOLDEN GLOBE — DATA ================= */
 "use strict";
-const BUILD_ID = "v204 (2026-12-21)";
+const BUILD_ID = "v205 (2026-12-21)";
 
 /* ---------- products (US DISTRIBUTION TAB / PRODUCTION INFO) ---------- */
 const PRODUCTS = [
@@ -44338,8 +44338,8 @@ function draw204(n,noPush){const V=v204Fix(),o=oid204(n),K=knows204(n),D=doors20
 function vouch204(n){return draw204(n);}
 S40.vouch={ic:"🤝",l:"Vouch for me",st:(n,W)=>{if(W&&W.riv&&!W.con)return ["x","He owes you nothing.",""];const D=doors204(n);if(!D.length)return ["x","No outfit behind them — no door to open.",""];if(!G.met[n])return ["r","You have never met.","🤝 Meet first."];
 	return ["g",`Who ${he204(n)} knows, and the doors ${he204(n)} can open: ${D.map(d=>FAC[d.org].n).join(", ")}.`];},go:n=>{keep40(n);vouch204(n);}};
-["legal","gang","ours"].forEach(k=>{if(SET40[k]&&!SET40[k].includes("vouch")){const L=SET40[k].slice(),i=L.indexOf("favour");L.splice(i<0?L.length:i+1,0,"vouch");SET40[k]=L;}});
-try{if(typeof TUTOR["under|Connections"]==="string")TUTOR["under|Connections"]+=" "+TXT204+" Open it on a person's file: 🤝 Vouch for me.";}catch(e){}
+/* v205 (in place): no longer a SOCIAL action — WHO THEY VOUCH FOR is a tile of its own under SOCIAL (post205) */
+try{if(typeof TUTOR["under|Connections"]==="string")TUTOR["under|Connections"]+=" "+TXT204+" Open it on a person's file: the tile WHO THEY VOUCH FOR, under SOCIAL.";}catch(e){}
 /* ---------- where loyalty comes from ---------- */
 {const _a=addLy50;addLy50=function(n,o,v){const r=_a.apply(this,arguments);try{if(v){const W=v204Fix().why,L=W[n]=W[n]||[];L.push({d:Math.floor(G.t),o,v:Math.round(v),t:CAUSE204||(v>0?"a step up":"a slight")});if(L.length>6)L.splice(0,L.length-6);}}catch(e){}return r;};}
 function cause204(fn,t){return function(){const was=CAUSE204;CAUSE204=t;try{return fn.apply(this,arguments);}finally{CAUSE204=was;}};}
@@ -44374,9 +44374,149 @@ function oath204(n,k){if(MAPWIN||!n||n==="Luis Virelli")return;try{if(typeof DRY
 	pop62("oath204",{ic:k==="join"?"🦴":"🩸",kick:"FOR LIFE",title:esc(short22(n))+(k==="join"?" joins Bone 17":" takes the blood oath"),w:1100,cls:"op204",body});}
 function watch204(fn){return function(){let c0=null,m0=null;try{c0=new Set(G.crew);m0=Object.assign({},G.made||{});}catch(e){}const r=fn.apply(this,arguments);
 	try{if(c0&&!MAPWIN){const made=Object.keys(G.made||{}).find(n=>G.made[n]&&!m0[n]),inn=G.crew.find(n=>!c0.has(n));if(made)oath204(made,"blood");else if(inn)oath204(inn,"join");}}catch(e){console.warn("v204 oath",e);}return r;};}
-ACT50.accept=watch204(ACT50.accept);v10Oath=watch204(v10Oath);act32=watch204(act32);hire99=watch204(hire99);
+ACT50.accept=watch204(ACT50.accept);v10Oath=watch204(v10Oath);act32=watch204(act32);{const _h204=hire99,_w204=watch204(_h204);hire99=function(c,o){return (o&&o.quiet?_h204:_w204).apply(this,arguments);};} /* v205 in place: a quiet hire shows no oath card */
 try{if(typeof TUTOR["crew|Made Men"]==="string")TUTOR["crew|Made Men"]+=` WHERE LOYALTY COMES FROM (v204): hover a loyalty ring (a promotion, a person's file) for the sum — trust in you, blood, a member for life, the rungs climbed, the blood oath, and what happened lately. WHO DRIFTS: under ${V204.warn} a person is named in Needs you and once in an alert, with the house, the number and the why; under ${V50.walk} a broken promise makes them walk. THE OATH: joining Bone 17 and the blood oath each show their card once — it is for life.`;}catch(e){}
 /* ===================== end v204 ===================== */
+/* ===================== v205: one job tile — give a job, the job card, promote, fire (the owner, Session 114) =====================
+   The person's file: SOCIAL, under it WHO THEY VOUCH FOR (v204's sheet), then ONE job tile instead of PROMOTE, HOLDINGS, BONE 17 and
+   LA CATTEDRALE (those tiles stay in the page, hidden: `.off205`; their panels still open from the job card), then ESTATE.
+   No job → GIVE A JOB (give205: the three houses → the promotion popup with that ladder lit). A job → the job card (job205): every job
+   of the person (a Commander of Bone 17 can be a made man of La Cattedrale), what they run, since when, PROMOTE, ANOTHER JOB, FIRE.
+   FIRE (fire205): let go · retire with honour · banish · abduct · kill — adults only, family too (the owner); a child is never a target.
+   State: G.v205 through v205Fix() — never filled in newState. Numbers: V205 [PROPOSED]. */
+const V205={go:{loy:6,op:2},retire:{cost:25000,loy:2,resp:1},ban:{loy:25,op:6,fear:1,kin:5,friend:3},mark:{loy:40,kin:8,friend:5,fear:1},kill:{kin:6,fear:2},back:{loy:10}};
+let ONLY205=null;
+function v205Fix(){if(!G.v205||typeof G.v205!=="object")G.v205={};const V=G.v205;["ban","out"].forEach(k=>{if(!V[k]||typeof V[k]!=="object")V[k]={};});if(!Array.isArray(V.log))V.log=[];return V;}
+function adult205(n){try{const W=who24(n),K=kind40(n,W);if(K==="minor"||K==="dead"||K==="luis")return false;if(W.fam&&!adult22(W.fam))return false;}catch(e){return false;}return n!=="Luis Virelli";}
+/* every job a person holds: [{o:"b|c|h|w",r,ic,t,what,house,lines,keep}] — the main one first */
+function jobs205(n){const out=[];if(!n||n==="Luis Virelli")return out;let P=[];try{P=pos40(n);}catch(e){}
+	["b","c","h"].forEach(o=>{let r=-1;try{r=rung50(n,o);}catch(e){}const L=P.filter(p=>p.o===o&&(o!=="c"||p.key!=="made"));
+		if(r>=(o==="b"?2:1)){const R=LAD50[o].r[r];out.push({o,r,ic:R[0],t:R[1],what:R[2],house:LAD50[o].n,lines:L.map(p=>p.ic+" "+p.t)});}
+		else if(L.length)out.push({o,r:Math.max(0,r),ic:L[0].ic,t:L[0].t.split(" — ")[0],what:"",house:LAD50[o].n,lines:L.map(p=>p.ic+" "+p.t)});});
+	out.forEach(j=>{if(j.o==="h"&&j.r<1&&j.lines.length&&j.lines.every(l=>/Holding owner|landlord/i.test(l)))j.keep=1;});
+	try{if(G.crew.includes(n))Object.keys(G.staff||{}).forEach(id=>{if(!(G.staff[id]||[]).includes(n))return;const o=(G.own||[]).find(x=>x.id===id);if(!o)return;let role="";try{role=v9RoleOf(id,n)||"";}catch(e){}
+		out.push({o:"w",r:0,ic:"🧰",t:role?role.charAt(0).toUpperCase()+role.slice(1):"Hand",what:"Works in one of our buildings.",house:nm29(o),lines:[],bld:id});});}catch(e){}
+	const w=j=>j.o==="w"?0:j.o==="c"?j.r*1.6:j.o==="h"?j.r-.5:j.r;return out.sort((a,b)=>w(b)-w(a));}
+/* a made man without a seat and the papers of a holding are a rank and a property, not a job to take away */
+function real205(J){return J.filter(j=>!j.keep&&!(j.o==="c"&&j.r===1));}
+/* what a job runs, in lines */
+function runs205(n,j){const L=[],sc=G.sc24||{},crews=sc.crews||[],em=C=>C.reduce((s,c)=>s+(c.earnM||0),0);try{
+	if(j.o==="b"){const mine=crews.filter(c=>c.hustler===n);mine.forEach(c=>L.push(`💊 Corner crew in ${dn37(c.dist)}: ${(c.dealers||[]).length} dealers${c.lookout?" and a lookout":""} · level ${c.lvl||1} · ${money(c.earnM||0)} this month`));
+		Object.entries((G.v37||{}).lt||{}).forEach(([oid,x])=>{if(x!==n)return;const o=(G.own||[]).find(y=>y.id===oid),C=crews.filter(c=>c.trap===oid);L.push(`🏚️ The set at ${o?nm29(o):"a house"}: ${C.length} corner crew${C.length===1?"":"s"} · ${money(em(C))} this month`);});
+		Object.entries(sc.lt||{}).forEach(([d,x])=>{if(x!==n)return;const C=crews.filter(c=>c.dist===d);L.push(`🎖️ ${dn37(d)}: ${C.length} corner crew${C.length===1?"":"s"} · ${money(em(C))} this month`);});
+		const X=G.v43c||{};["cmd","crown"].forEach(k=>Object.entries(X[k]||{}).forEach(([city,x])=>{if(x===n)L.push(`${k==="crown"?"👑 The crown of":"⭐ Commands"} ${city}: ${Object.keys((G.v37||{}).lt||{}).length} sets, ${crews.length} corner crews · ${money(em(crews))} this month`);}));
+		if((sc.cmd||{})[n])L.push(`⭐ Commands ${sc.cmd[n].length} districts`);}
+	if(j.o==="c"){Object.entries(G.hc||{}).forEach(([k,x])=>{if(x===n)L.push("⚖️ A chair in the High Command: "+k);});try{capos43c().forEach(s=>{if(s.n===n)L.push("🎩 Capo"+(s.c?" of "+s.c:""));});}catch(e){}if((G.made||{})[n])L.push("🩸 Made: sworn by the blood oath, for life");}
+	}catch(e){}return L;}
+function since205(n,o){try{const h=(G.v50.hist||[]).find(x=>x.n===n&&x.o===o);if(h)return h.d;}catch(e){}return null;}
+/* ---------- the tile on the file ---------- */
+function tile205(n,W,K){const V=v205Fix(),J=jobs205(n);
+	if(K==="luis")return {cls:"x",ic:"👑",b:"THE DON",s:"you give the jobs",tip:"Gino il Seduto gives the jobs; nobody gives him one."};
+	if(K==="dead")return {cls:"x",ic:"✝",b:"NO JOB",s:"rest in peace",tip:"✝"};
+	if(K==="minor"||(W.fam&&!adult22(W.fam)))return {cls:"x",ic:"🧒",b:"TOO YOUNG FOR A JOB",s:"family only until 18",tip:"Family Firewall: a child stays out of the business."};
+	if(V.out[n])return {cls:"r",ic:"🎯",b:"MARKED",s:"thrown out "+fmtDate(V.out[n].d,1)+" · the order stands",act:"out",tip:"Thrown out and marked. Click: plan it, or take the order back."};
+	if(V.ban[n])return {cls:"r",ic:"🚪",b:"BANISHED",s:"since "+fmtDate(V.ban[n].d,1),act:"out",tip:"Banished from the family. Click: call "+him53(n)+" back, or leave it."};
+	if(real205(J).length){const m=J[0],rest=J.slice(1);return {cls:"on",ic:m.ic,b:m.t.toUpperCase(),s:m.house+(rest.length?" · also "+rest.map(j=>j.t+" ("+j.house+")").join(", "):""),act:"job",n:J.length,tip:J.map(j=>j.ic+" "+j.t+" · "+j.house).join("\n")+"\nClick: the job, promote, fire."};}
+	if(K==="ours")return {cls:"g",ic:"🧰",b:"GIVE A JOB",s:J.length?J.map(j=>j.ic+" "+j.t).join(" · ")+" — no seat":"Bone 17 · La Cattedrale · a holding",act:"give",tip:first22(n)+" has no job yet. Click: choose the house, then the job."};
+	return {cls:"x",ic:"🧰",b:"GIVE A JOB",s:"our own people only",tip:"Only our own people take our jobs. SOCIAL › Talk them in first."};}
+function post205(n){const pop=$("#modal .pop.pf49");if(!pop||pop.dataset.v205)return;pop.dataset.v205=1;ONLY205=null;const b2=pop.querySelector(".b2-49");if(!b2)return;const W=who24(n),K=kind40(n,W);
+	b2.querySelectorAll('[data-pr49],[data-pan49="h"],[data-pan49="b"],[data-pan49="c"]').forEach(x=>x.classList.add("off205"));
+	const so=b2.querySelector(".so110");
+	if(K!=="luis"&&K!=="dead"&&K!=="minor"){let D=[],Kn=[];try{D=doors204(n);Kn=D.length?knows204(n):[];}catch(e){}const he=he204(n).toUpperCase(),open=D.filter(d=>in204(d.org)).length;
+		const h=`<button class="bt49 vo205 ${D.length?"g":"x"}" data-vo205="1" data-tip="${esc(D.length?"Who "+he204(n)+" knows and the doors "+he204(n)+" can open: "+D.map(d=>FAC[d.org].n).join(", ")+".":"No gang, cartel, mafia or motorcycle club behind "+him53(n)+" — nobody to vouch with.")}"><i>🤝</i><span><b>WHO ${he} VOUCHES FOR</b><small>${D.length?Kn.length+" name"+(Kn.length===1?"":"s")+" · "+D.length+" door"+(D.length===1?"":"s")+(open?" · "+open+" open":""):"no outfit behind "+him53(n)}</small></span></button>`;
+		if(so)so.insertAdjacentHTML("afterend",h);else b2.insertAdjacentHTML("afterbegin",h);
+		const vb=b2.querySelector(".vo205");vb.onclick=e=>{e.stopPropagation();if(!D.length){toast(vb.dataset.tip);return;}keep40(n);vouch204(n);};}
+	const T=tile205(n,W,K),es=b2.querySelector('[data-pan49="e"]'),jh=`<button class="bt49 jb205 ${T.cls}" data-jb205="${T.act||""}" data-tip="${esc(T.tip||"")}"><i>${T.ic}</i><span><b>${esc(T.b)}</b><small>${esc(T.s)}</small></span>${T.n>1?`<em>${T.n}</em>`:""}</button>`;
+	if(es)es.insertAdjacentHTML("beforebegin",jh);else b2.insertAdjacentHTML("beforeend",jh);
+	const jb=b2.querySelector(".jb205");jb.onclick=e=>{e.stopPropagation();if(MAPWIN){toast("Open this on the management screen.");return;}if(!T.act){toast(T.tip);return;}keep40(n);if(T.act==="job")job205(n);else if(T.act==="give")give205(n);else out205(n);};}
+{const _l=lay49;lay49=function(n){const r=_l.apply(this,arguments);try{if(!MAPWIN)post205(n);}catch(e){console.warn("v205",e);}return r;};}
+/* ---------- give a job: the three houses ---------- */
+const TXT205=`ONE JOB TILE. No job: GIVE A JOB — choose Bone 17, La Cattedrale or the Holdings, then the job on that ladder (your word comes first: 👑 BY MY WORD). With a job the tile shows it; a click opens the job card: what they run, since when, PROMOTE, ANOTHER JOB (one person can be a Commander of Bone 17 and a made man of La Cattedrale) and FIRE. FIRE: let go (loyalty −${V205.go.loy}, stays ours), retire with honour (${money(V205.retire.cost)}, loyalty +${V205.retire.loy}, Respect +${V205.retire.resp}), banish (out of the family, loyalty −${V205.ban.loy}, fear +${V205.ban.fear}; blood −${V205.ban.kin} and friends −${V205.ban.friend}), abduct or kill (thrown out and marked: the planner opens; blood −${V205.mark.kin}, friends −${V205.mark.friend}, and −${V205.kill.kin} more when it is done). Adults only — a child is never a target. A fired person keeps the papers of a holding they own. [PROPOSED numbers]`;
+function give205(n){const card=o=>{const L=LAD50[o],r=rung50(n,o),X=next50(n,o),ly=o!=="h"?loyO50(n,o):null;
+		return `<button class="gc205 o-${o}" data-gv205="${o}"><span class="gi205">${L.ic}</span><span class="gn205">${esc(L.n.toUpperCase())}</span><span class="gr205">${r>=0?"Now: "+L.r[r][0]+" "+esc(L.r[r][1]):"Not in yet"}${ly!=null?" · loyalty "+ly:""}</span>
+			<span class="gx205">${X?`<b>Next: ${X.ic} ${esc(X.t)}</b><span>${esc(X.what)}</span><span class="gq205">${X.need.map(x=>`<span class="${x[0]?"ok":"bad"}">${x[0]?"✓":"✗"} ${esc(x[1])}</span>`).join(" ")}</span>`:`<b>At the top of ${esc(L.n)}</b>`}</span><span class="gb205 ${X&&X.ok?"g":X?"w":"x"}">${X?(X.ok?"CHOOSE":"👑 BY MY WORD"):"—"}</span></button>`;};
+	const m=pop62("give205",{ic:"🧰",kick:"GIVE A JOB",title:esc(short22(n))+" · which house? "+ii(TXT205),w:1500,cls:"gp205",body:`<div class="gv205" data-gvn205="${esc(n)}">${card("b")}${card("c")}${card("h")}</div><p class="gf205">Choose the house; its ladder opens with every job on it. Your word comes first — a rung not yet earned is given 👑 BY MY WORD.</p>`});
+	m.querySelectorAll("[data-gv205]").forEach(b=>b.onclick=()=>open205(n,b.dataset.gv205));return m;}
+function only205(n){const P=$("#modal .pop.pr50");if(!P||!ONLY205||ONLY205.n!==n||P.dataset.n50!==n)return;P.classList.add("on205","o205-"+ONLY205.o);}
+function open205(n,o){promo50(n);ONLY205=o?{n,o}:null;only205(n);}
+{const _p=promoPop50;promoPop50=function(n){const r=_p.apply(this,arguments);try{only205(n);}catch(e){}return r;};}
+/* ---------- the job card ---------- */
+function job205(n){const J=jobs205(n);if(!real205(J).length)return give205(n);let face="";try{face=face75(n)||"";}catch(e){}
+	const row=j=>{const R=runs205(n,j),d=j.o==="w"?null:since205(n,j.o),seen=new Set(),L=j.lines.concat(R).filter(x=>{const k=x.replace(/^\S+\s/,"");if(seen.has(k))return false;seen.add(k);return true;});
+		return `<div class="jr205 o-${j.o}" data-jr205="${j.o}"><span class="ji205">${j.ic}</span><div class="jt205"><b>${esc(j.t)}</b><span class="jh205">${esc(j.house)}${d!=null?" · since "+fmtDate(d,1):""}${j.keep?" · the papers are theirs":""}</span>${j.what?`<span class="jw205">${esc(j.what)}</span>`:""}${L.length?`<ul>${L.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</div>
+			${j.o==="w"?`<button class="btn ghost" data-jo205="w|${esc(j.bld)}">📍 The building</button>`:`<button class="btn ghost" data-jo205="${j.o}">📂 ${esc(LAD50[j.o].n)}</button>`}</div>`;};
+	let rdy=0;try{rdy=["b","c","h"].map(o=>next50(n,o)).filter(x=>x&&x.ok).length;}catch(e){}const inn=G.crew.includes(n);
+	const body=`<div class="jc205" data-jc205="${esc(n)}"><div class="jf205">${face}</div><div class="jm205"><div class="jl205">${J.map(row).join("")}</div>
+		<div class="jg205">${inn||(G.made||{})[n]?`<div class="or204">${ring114(loyO50(n,"b"),loyO50(n,"b"),"LOYAL · BONE 17")}${ring114(loyO50(n,"c"),loyO50(n,"c"),"LOYAL · LA CATTEDRALE","#b5343c")}</div>`:""}
+		<div class="ja205"><button class="buy g" data-ja205="promote" data-tip="${esc("The three ladders: the next rung in a house, or a step into another one.")}">🎖️ PROMOTE${rdy?" · "+rdy+" ready":""}</button><button class="buy" data-ja205="give" data-tip="${esc("A second job in another house: a Commander of Bone 17 can be a made man of La Cattedrale.")}">🧰 ANOTHER JOB</button><button class="buy r" data-ja205="fire" data-tip="${esc("Take the job away: let go, retire with honour, banish, abduct or kill.")}">🚪 FIRE</button></div></div></div></div>`;
+	const m=pop62("job205",{ic:J[0].ic,kick:"THE JOB",title:esc(short22(n))+" · "+esc(J[0].t)+(J.length>1?" and "+(J.length-1)+" more":"")+" "+ii(TXT205),w:1500,cls:"jp205",body});
+	m.querySelectorAll("[data-ja205]").forEach(b=>b.onclick=()=>{const k=b.dataset.ja205;if(k==="promote")open205(n,"");else if(k==="give")give205(n);else fire205(n);});
+	m.querySelectorAll("[data-jo205]").forEach(b=>b.onclick=()=>{const k=b.dataset.jo205;if(k.startsWith("w|")){try{openLocation(k.slice(2));}catch(e){}return;}prof24(n);setTimeout(()=>{const p=$("#modal .pop.pf49");if(p&&p._open49)p._open49(k);},60);});
+	m.querySelectorAll(".jr205 .r62,.jg205 .rr114").forEach(()=>{});const R=m.querySelectorAll(".jg205 .rr114");if(R[0])R[0].dataset.tip=whyTxt204(n,"b");if(R[1])R[1].dataset.tip=whyTxt204(n,"c");return m;}
+/* ---------- firing ---------- */
+/* every seat off: the list of what was held comes back */
+function strip205(n){const was=real205(jobs205(n)).map(j=>({o:j.o,t:j.t,house:j.house}));try{unseat46(n);}catch(e){}
+	try{const R=G.b17r22;if(R){if(R.crown===n)R.crown="";if(Array.isArray(R.set))R.set=R.set.filter(x=>x!==n);if(Array.isArray(R.lt))R.lt=R.lt.filter(x=>x!==n);}}catch(e){}
+	try{const sc=G.sc24;if(sc){Object.keys(sc.lt||{}).forEach(k=>{if(sc.lt[k]===n)delete sc.lt[k];});if(sc.cmd)delete sc.cmd[n];
+		(sc.crews||[]).forEach(c=>{if(c.hustler!==n)return;const repl=(c.dealers||[]).shift();if(!repl)return;c.hustler=repl;try{c.dealers.push(hand24("dealer",c.dist));G.crewState[c.dealers[c.dealers.length-1]]={st:"on the corner",until:1e9};}catch(e){}
+			const L=(G.lines||[]).find(l=>l.id===c.line);if(L){L.crew=L.crew.filter(x=>x!==n);L.crew.push(c.dealers[c.dealers.length-1]);}c.xp=Math.floor((c.xp||0)*.7);});}}catch(e){console.warn("v205 strip crews",e);}
+	try{const B=G.v35;if(B){Object.values(B.br||{}).forEach(b=>{if(!b)return;if(b.head===n)b.head="";if(b.mgr===n)b.mgr="";});Object.values(B.hd||{}).forEach(d=>{if(d&&Array.isArray(d.f))d.f=d.f.filter(x=>x!==n);});}}catch(e){}
+	try{const Y=G.v37;if(Y){Object.keys(Y.drv||{}).forEach(k=>{if(Y.drv[k]&&Y.drv[k].n===n)delete Y.drv[k];});Object.keys(Y.cmd||{}).forEach(k=>{if(Y.cmd[k]===n)delete Y.cmd[k];});}}catch(e){}
+	try{if(G.est22&&Array.isArray(G.est22.mgr))G.est22.mgr=G.est22.mgr.filter(s=>s.n!==n);}catch(e){}
+	try{Object.keys(G.staff||{}).forEach(k=>{G.staff[k]=(G.staff[k]||[]).filter(x=>x!==n);});}catch(e){}
+	try{const P=(G.v134||{}).post;if(P)Object.keys(P).forEach(k=>{if(P[k]===n)delete P[k];});}catch(e){}
+	try{(G.own||[]).forEach(o=>{if(o.hq86&&o.hq86.head===n)o.hq86.head="";});}catch(e){}
+	try{const g=G.v50.gr[n];if(g){if(g.b>=1)g.b=0;}}catch(e){}
+	try{if(G.crewState[n]&&G.crewState[n].st!=="dead"&&G.crewState[n].until>=1e8)G.crewState[n]={st:"idle",until:0};}catch(e){}return was;}
+/* the others look on: blood and friends among our own lose trust */
+function kin205(n){const P=(G.fam22&&G.fam22.p)||{},p=P[n],out=new Set();if(p){Object.keys(P).forEach(x=>{const q=P[x];if(x===n||x==="Luis Virelli"||q.dd!=null||!adult22(q))return;
+		if(q.sp===n||p.sp===x||(q.par||[]).includes(n)||(p.par||[]).includes(x)||((p.par||[]).length&&(q.par||[]).some(y=>(p.par||[]).includes(y))))out.add(x);});}return [...out];}
+function friends205(n){const out=new Set();try{ties118(n).forEach(t=>{if(t.k==="friend"&&G.crew.includes(t.x)&&t.x!=="Luis Virelli")out.add(t.x);});}catch(e){}
+	try{(G.sc24.crews||[]).forEach(c=>{const M=[c.hustler,c.lookout].concat(c.dealers||[]);if(M.includes(n))M.forEach(x=>{if(x&&x!==n&&G.crew.includes(x))out.add(x);});});}catch(e){}return [...out];}
+function react205(n,kin,fr,why){const K=kin205(n),F=friends205(n).filter(x=>!K.includes(x)),hit=(x,v)=>{if(!v)return;addTrust32(x,-v);try{const W=v204Fix().why,L=W[x]=W[x]||[];["b","c"].forEach(o=>L.push({d:Math.floor(G.t),o,v:-v,t:why}));if(L.length>6)L.splice(0,L.length-6);}catch(e){}};
+	K.forEach(x=>hit(x,kin));F.forEach(x=>hit(x,fr));return {kin:K,fr:F};}
+function fireSt205(n,k){if(!adult205(n))return "A child is never a target, and Luis fires nobody but his own.";const V=v205Fix(),J=real205(jobs205(n)),inn=G.crew.includes(n)||!!(G.made||{})[n]||J.length>0;
+	if(V.ban[n]||V.out[n])return "Already thrown out.";
+	if((k==="go"||k==="retire")&&!J.length)return "No job to take away.";
+	if(k==="retire"&&clean()+G.dirty<V205.retire.cost)return money(V205.retire.cost)+" needed for the envelope.";
+	if(!inn&&!(G.fam22&&G.fam22.p[n]))return "Not one of ours.";return "";}
+function doFire205(n,k){const lk=fireSt205(n,k);if(lk){toast(lk);return null;}const V=v205Fix(),day=Math.floor(G.t),F=V205,sh=short22(n),was=strip205(n),res={n,k,d:day,was,kin:[],fr:[]};
+	const op=v=>{try{G.v40.rp[n]=(G.v40.rp[n]||0)-v;}catch(e){}},jobs=was.map(j=>j.t+" ("+j.house+")").join(", ")||"no seat";
+	if(k==="go"){addTrust32(n,-F.go.loy);op(F.go.op);res.txt=`${sh} is let go: ${jobs}. Loyalty −${F.go.loy}. ${he204(n)==="she"?"She":"He"} stays one of ours.`;}
+	else if(k==="retire"){payAny(F.retire.cost);addTrust32(n,F.retire.loy);G.rep.respect=(G.rep.respect||0)+F.retire.resp;res.txt=`${sh} retires with honour: an envelope of ${money(F.retire.cost)}, a dinner, a toast. Loyalty +${F.retire.loy}, Respect +${F.retire.resp}.`;}
+	else{const hard=k!=="ban";addTrust32(n,-(hard?F.mark.loy:F.ban.loy));op(F.ban.op);try{v9Leave(n,hard?"was thrown out":"was banished");}catch(e){}G.rep.fear=(G.rep.fear||0)+(hard?F.mark.fear:F.ban.fear);
+		const R=react205(n,hard?F.mark.kin:F.ban.kin,hard?F.mark.friend:F.ban.friend,sh+(hard?" was thrown out and marked":" was banished"));res.kin=R.kin;res.fr=R.fr;
+		if(hard){V.out[n]={d:day,k};res.txt=`${sh} is thrown out and marked (${k==="kill"?"death":"taken"}). Fear +${F.mark.fear}.`;}else{V.ban[n]={d:day};res.txt=`${sh} is banished from the family. Loyalty −${F.ban.loy}, fear +${F.ban.fear}.`;}
+		if(R.kin.length||R.fr.length)res.txt+=` ${R.kin.length?R.kin.length+" of "+(gender53(n)==="f"?"her":"his")+" blood":""}${R.kin.length&&R.fr.length?" and ":""}${R.fr.length?R.fr.length+" friend"+(R.fr.length>1?"s":""):""} among ours will remember it.`;}
+	V.log.unshift({d:day,n,k,was:jobs});V.log=V.log.slice(0,60);V.last=res;try{log50(`🚪 ${res.txt}`);}catch(e){}
+	if(was.length)alert({ic:"🪑",cat:"ops",title:`${sh}'s chair stands empty`,lines:[`Was: ${jobs}.`,"Family & Crew › Bone 17 / La Cattedrale, or Operations › Holdings: fill the seat."]});
+	try{renderAll();save();}catch(e){}return res;}
+const WAYS205=[["go","🤝","LET GO","No hard feelings. The seats are taken back; the person stays one of ours.",()=>`Loyalty −${V205.go.loy}`],
+	["retire","🕊️","RETIRE WITH HONOUR","An envelope, a dinner, a toast in front of everybody. Nobody loses face.",()=>`${money(V205.retire.cost)} · loyalty +${V205.retire.loy} · Respect +${V205.retire.resp}`],
+	["ban","🚪","BANISH","Out of the family and out of the crew. The door stays shut until you open it.",()=>`Loyalty −${V205.ban.loy} · fear +${V205.ban.fear} · blood −${V205.ban.kin}, friends −${V205.ban.friend}`],
+	["abduct","🚐","ABDUCT","Thrown out and taken. The planner opens: who, how, where.",()=>`Fear +${V205.mark.fear} · blood −${V205.mark.kin}, friends −${V205.mark.friend}`],
+	["kill","⚰️","KILL","Thrown out and marked for death. The planner opens: who, how, where.",()=>`Fear +${V205.mark.fear} · blood −${V205.mark.kin+V205.kill.kin}, friends −${V205.mark.friend}`]];
+function fire205(n,noPush){const V=v205Fix(),L=V.last&&V.last.n===n&&V.last.d===Math.floor(G.t)?V.last:null,J=real205(jobs205(n)),K=kin205(n),F=friends205(n).filter(x=>!K.includes(x));
+	const way=([k,ic,t,w,c])=>{const lk=fireSt205(n,k);return `<div class="fw205 k-${k} ${lk?"lk":""}"><span class="fi205">${ic}</span><b>${t}</b><span class="fd205">${esc(w)}</span><span class="fc205">${esc(c())}</span>${lk?`<button class="buy lk204" data-lk205="1" data-tip="${esc(lk)}">🔒 NOT NOW</button>`:`<button class="buy ${k==="go"||k==="retire"?"g":"r"}" data-fr205="${k}"${k==="retire"?' data-rt205="1"':""}>${t}</button>`}</div>`;};
+	const body=`<div class="fs205" data-fs205="${esc(n)}">${L?`<div class="rs204 ${L.k==="retire"||L.k==="go"?"ok":"no"}">${esc(L.txt)}${L.was.length?" The chair stands empty — fill it.":""}</div>`:""}
+		<p class="fh205">${J.length?`Holds: <b>${J.map(j=>esc(j.t)+" ("+esc(j.house)+")").join(", ")}</b>.`:"Holds no seat."} ${K.length||F.length?`Looking on: ${K.length} of ${gender53(n)==="f"?"her":"his"} blood and ${F.length} friend${F.length===1?"":"s"} among ours.`:"Nobody among ours is close to "+him53(n)+"."}</p>
+		<div class="fg205">${WAYS205.map(way).join("")}</div></div>`;
+	const m=pop62("fire205",{ic:"🚪",kick:"TAKE THE JOB AWAY",title:esc(short22(n))+" "+ii(TXT205),w:1640,cls:"fp205",body},noPush);
+	m.querySelectorAll("[data-fr205]").forEach(b=>b.onclick=()=>{if(MAPWIN)return;const k=b.dataset.fr205,r=doFire205(n,k);if(!r)return;if(k==="abduct"||k==="kill"){try{blood46(n,k);}catch(e){fire205(n,1);}}else fire205(n,1);});
+	m.querySelectorAll("[data-lk205]").forEach(b=>b.onclick=()=>toast(b.dataset.tip));return m;}
+DEAL72.push(["#modal .fs205 [data-rt205]",b=>{const n=(b.closest(".fs205")||{dataset:{}}).dataset.fs205;if(!n||fireSt205(n,"retire"))return null;const c=V205.retire.cost;
+	return {ic:"🕊️",kick:"RETIRE WITH HONOUR",title:n,who:real205(jobs205(n)).map(j=>j.t).join(", "),lines:[["The envelope",c]],pay:c,tiles:[["Loyalty","+"+V205.retire.loy],["Respect","+"+V205.retire.resp],["The seat","stands empty"]],ok:"RETIRE"};}]);
+/* thrown out: a marked or banished person */
+function back205(n){const V=v205Fix();if(!V.ban[n]&&!V.out[n])return;delete V.ban[n];delete V.out[n];try{if(!G.crew.includes(n)&&crewStatus(n)!=="dead")join50(n);}catch(e){}addTrust32(n,V205.back.loy);try{log50(`🕊️ ${short22(n)} is called back into the family (loyalty +${V205.back.loy}).`);}catch(e){}try{renderAll();save();}catch(e){}}
+function out205(n){const V=v205Fix(),x=V.out[n]||V.ban[n];if(!x){return give205(n);}const marked=!!V.out[n];
+	const m=pop62("out205",{ic:marked?"🎯":"🚪",kick:marked?"MARKED":"BANISHED",title:esc(short22(n))+" "+ii(TXT205),w:980,cls:"op205b",body:`<div class="ob205" data-ob205="${esc(n)}"><p>${marked?`Thrown out on ${fmtDate(x.d,1)} and marked. The order stands until it is done — or until you take it back.`:`Banished on ${fmtDate(x.d,1)}. ${he204(n)==="she"?"She":"He"} holds no seat and is not one of the crew.`}</p>
+		<div class="ja205">${marked?`<button class="buy r" data-ob205a="plan">🎯 PLAN IT</button>`:""}<button class="buy g" data-ob205a="back" data-tip="${esc("Back into the crew, without a seat. Loyalty +"+V205.back.loy+" — the rest stays lost.")}">🕊️ ${marked?"TAKE THE ORDER BACK":"CALL "+him53(n).toUpperCase()+" BACK"}</button></div></div>`});
+	m.querySelectorAll("[data-ob205a]").forEach(b=>b.onclick=()=>{if(b.dataset.ob205a==="plan"){try{blood46(n,V.out[n].k==="kill"?"kill":"abduct");}catch(e){}}else{back205(n);prof24(n);}});return m;}
+/* one of ours who was thrown out and marked is a target (the owner: family too; a child never — tg46 has said so before this point) */
+{const _t=tg46;tg46=function(n){const o=_t.apply(this,arguments);try{const V=G.v205;if(o&&!o.ok&&o.ours&&V&&V.out&&V.out[n]){o.ok=true;o.why="";o.fix="";o.lbl="Thrown out — once one of ours";}}catch(e){}return o;};}
+{const _d=dead46;dead46=function(n){const r=_d.apply(this,arguments);try{const V=G.v205;if(V&&V.out&&V.out[n]){delete V.out[n];react205(n,V205.kill.kin,0,short22(n)+" was killed on your word");G.rep.fear=(G.rep.fear||0)+V205.kill.fear;}}catch(e){}return r;};}
+try{if(typeof TUTOR["crew|Made Men"]==="string")TUTOR["crew|Made Men"]+=" "+TXT205;}catch(e){}
+/* ===================== end v205 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -49101,6 +49241,39 @@ body.fs81b #mo182{visibility:hidden!important}
 .ot204{margin:0;font:italic 21px/1.5 Georgia,serif;color:#f3e6c8}.ol204{margin:0;font-size:15px;line-height:1.4;color:#cdbb95}
 .or204{display:flex;gap:34px;justify-content:flex-start}
 /* end v204 css */
+/* v205: one job tile, the job card, firing */
+.pf49 .b2-49>.bt49.off205{display:none!important}
+.pf49 .b2-49>.bt49.jb205{flex:1.5 1 0;max-height:190px;border-width:2px}.pf49 .bt49.jb205 b{font-size:19px;letter-spacing:2px}.pf49 .bt49.jb205 small{font-size:13px}
+.pf49 .bt49.jb205.on{border-color:#e2c271;box-shadow:inset 0 0 0 1px #e2c27155,0 0 14px #d4af3733}.pf49 .bt49.jb205.on i{background:#7a1d22;border-color:#e2c271}
+.pf49 .bt49.jb205.g{border-color:#7bd88f}.pf49 .bt49.jb205.g i{background:#2f5d3a}.pf49 .bt49.jb205.r{border-color:#b5343c}.pf49 .bt49.jb205.r i{background:#6d0f18}
+.pf49.v110[data-v205] .b2-49>.bt49{max-height:none}.pf49.v110[data-v205] .b2-49>.bt49.so110{max-height:230px}
+.pf49 .bt49.vo205 b{font-size:15px}.pf49 .bt49.vo205.g i{background:#5a4a1c}
+.gv205{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.gc205{display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 18px 18px;min-height:340px;border:2px solid #b08d3c;border-radius:10px;background:linear-gradient(180deg,#2d1d12f2,#160d08f2);color:#f3e6c8;font:inherit;cursor:pointer;text-align:center;position:relative;overflow:hidden;transition:transform .15s}
+.gc205:hover{transform:translateY(-3px);border-color:#e9c46a;box-shadow:0 0 22px #d4af3766}
+.gc205::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,#fff2 50%,transparent 62%);transform:translateX(-130%);animation:pl204sh 5s ease-in-out infinite;pointer-events:none}
+.gc205.o-c{border-color:#b5343c}.gc205.o-h{border-color:#8fa3b8}
+.gi205{font-size:54px;line-height:1}.gn205{font:700 24px/1.1 Georgia,serif;letter-spacing:3px;color:#e9c46a}.gr205{font-size:15px;color:#cdbb95}
+.gx205{display:flex;flex-direction:column;gap:6px;flex:1;justify-content:center;font-size:15px;line-height:1.35}.gx205 b{font-size:18px;color:#f3e6c8}
+.gq205{font-size:13px}.gq205 .ok{color:#7bd88f}.gq205 .bad{color:#ff9a8a}
+.gb205{font:700 15px/1 var(--type,monospace);letter-spacing:2px;padding:10px 22px;border-radius:6px;border:1px solid #e2c271;background:linear-gradient(180deg,#e9c46a,#a67c1c);color:#2a1a08}.gb205.w{background:linear-gradient(180deg,#5a2a2e,#3a161a);color:#f6d98a}.gb205.x{background:#4a4038;color:#cfc4b2;border-color:#7a6c5c}
+.gf205{margin:14px 0 0;font-size:15px;color:#cdbb95;text-align:center}
+.pr50.on205 .ld50{opacity:.32;transition:opacity .2s}.pr50.on205 .ld50:hover{opacity:1}
+.pr50.on205.o205-b .ld50.o-b,.pr50.on205.o205-c .ld50.o-c,.pr50.on205.o205-h .ld50.o-h{opacity:1;box-shadow:0 0 0 2px #e9c46a,0 0 22px #d4af3777}
+.jc205{display:flex;gap:24px;align-items:stretch}.jf205{flex:0 0 280px;height:336px;border:2px solid #d4af37;border-radius:8px;overflow:hidden;background:#0009;box-shadow:0 0 22px #d4af3744}.jf205 svg,.jf205 img{width:100%;height:100%;display:block;object-fit:cover}
+.jm205{flex:1;display:flex;flex-direction:column;gap:14px;min-width:0}.jl205{display:flex;flex-direction:column;gap:10px}
+.jr205{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 14px;border:1px solid #d4af3766;border-radius:8px;background:linear-gradient(180deg,#2d1d12e6,#180f0ae6)}
+.jr205.o-c{border-color:#b5343c99}.jr205.o-h{border-color:#8fa3b899}
+.ji205{font-size:34px;text-align:center}.jt205{display:flex;flex-direction:column;gap:3px;min-width:0}.jt205 b{font:700 21px/1.15 Georgia,serif;color:#f3e6c8}
+.jh205{font:700 13px/1.2 var(--type,monospace);letter-spacing:1px;color:#e9c46a}.jw205{font-size:14px;color:#cdbb95}.jt205 ul{margin:4px 0 0;padding:0;list-style:none}.jt205 li{font-size:15px;line-height:1.4;color:#e9dcc0}
+.jg205{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:auto}.ja205{display:flex;gap:12px;flex-wrap:wrap}.ja205 .buy{font-size:15px;padding:12px 20px}
+.fh205{margin:0 0 14px;font-size:16px;color:#e9dcc0}.fg205{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.fw205{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:16px 12px;border:1px solid #d4af3766;border-radius:8px;background:linear-gradient(180deg,#2d1d12e6,#160d08e6);min-height:270px}
+.fw205.k-ban,.fw205.k-abduct,.fw205.k-kill{border-color:#b5343c99}.fw205.lk{opacity:.8}
+.fi205{font-size:40px;line-height:1}.fw205 b{font:700 17px/1.15 Georgia,serif;letter-spacing:1.5px;color:#e9c46a}.fd205{font-size:14px;line-height:1.35;color:#e9dcc0;flex:1}.fc205{font:700 12px/1.35 var(--type,monospace);color:#cdbb95}
+.fw205 .buy{white-space:nowrap}.ob205 p{font-size:17px;line-height:1.45;color:#f3e6c8;margin:0 0 16px}
+@media (prefers-reduced-motion:reduce){.gc205::after{animation:none!important}.gc205{transition:none}}
+/* end v205 css */
 
 
 

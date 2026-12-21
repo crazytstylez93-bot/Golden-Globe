@@ -3525,3 +3525,17 @@ Every area of the map in view — continent, country, state / province, city (a 
 - All numbers: `V204` [PROPOSED], explained in the ⓘ of the sheet and in Connections / Made Men.
 
 **Checked:** `v204.js` 51 checks at 1440 and 1294; the short set of related tests (listed in the report); `dup.js`; `reach.js`. Not run: the battery, `same25.js`.
+
+### v205 — one job: the job tile, the job card, firing (the owner: "the right is not good in terms of what it has to do with a person … Start with 205")
+
+- **The right side of a file** is now SOCIAL · WHO THEY VOUCH FOR (right under Social; green when they open a door, grey with the reason when not) · ONE job tile · ESTATE. PROMOTE, HOLDINGS, BONE 17 and LA CATTEDRALE left the rail (hidden, their panels still open from the job card).
+- **No job:** the tile says GIVE A JOB → three cards (Bone 17, La Cattedrale, Virelli Cultural Holdings) → the promotion popup with that house's ladder lit. Luis: THE DON. A child: TOO YOUNG. An outsider: grey, "only our own people".
+- **A job:** the tile names the main job and the house, and "also …" for the others (a Set Commander who is a made man and a manager shows all three). Click → the job card: the portrait, loyalty (with the why), each job with what it is and what they run (a hustler's crew, corner and month's take; a lieutenant's region and crews; a commander's city), since when, and PROMOTE · ANOTHER JOB · FIRE.
+- **Five ways to fire:** let go (seats off, loyalty −6, stays ours) · retire with honour ($25,000 through the deal sheet, loyalty +2, Respect +1) · banish (out of the crew, loyalty −25, fear +1, the blood −5, friends −3; can be called back, +10) · abduct · kill (thrown out and marked: the planner of v46 takes them as a target; the blood −8 now and −6 at death, fear +2). A hustler's crew gets its first dealer as the new hustler; an alert names the empty chair.
+- **Family too** (the owner's decision, `docs/DECISIONS.md` 2026-12-21). A child never: the locks, the reactions and `tg46` all leave minors out.
+- A made man without a seat is a rank, not a job: the tile goes back to GIVE A JOB and says "Made man" small.
+- The plans the owner agreed for v206 (favours, sparing a rat, informants who give locations and people, the Ears page) and v207 (homes with an address, gifting a house with twelve reasons, moving out): `docs/FAVOUR_PLAN.md`.
+
+- **A repair of v204 found on the way:** a quiet hire (many at once, `o.quiet`) popped the oath card and blocked the page behind it (`v134.js` caught it); it now shows none.
+
+**Checked:** `v205.js` 37 checks at 1440 and 1294; `v204.js`; the short set of related tests (in the report); `dup.js`; `reach.js`. Not run (the owner's word): the battery, `same25.js`.

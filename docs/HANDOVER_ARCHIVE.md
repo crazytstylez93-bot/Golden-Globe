@@ -756,3 +756,11 @@ Every version: no sideways scrolling at 2560 (Golden Rule, Session 18), old save
 ## Session 113 — the top of `HANDOVER.md` as it stood (moved in Session 114)
 
 **Session 113 (newest; no new version, on the work branch, not in `main`):** the tests that passed only on the second try. Three faults of the game fixed in place — money moved ahead of the prosecutor was seized by the bank it reached (v190), a person out of jail could be arrested again the same morning, a newborn could take an existing person's full name (v125). **`tools/tests/steady.js`** (loaded by `run.js`): every test prints its game's seed, `SEED=GG-… node run.js vNN` plays it again, and the map window is read only once its game stands (the miss many tests shared). `v41`, `v174`, `v175`, `v190` brought in line. The session note has every cause.
+
+## Session 114, v197–v200 in short (moved from the handover at v205)
+
+**v200:** things in motion — Logistics › Network shows every load under way as a card on the map (ON THE ROAD NOW); Conquest opens with the next city as a poster; the rankings show ▲ ▼ since the 1st and one line: who is ahead, who is behind us, the climber. **v199:** less text (Recruiting in four tiles, Goals folded) and the five room paintings. **v198:** the quiet rooms. **v197:** the rule repairs of the tab check (`BUILD_ID`: **a version sets it**).
+
+## v183–v186 in short (moved from the handover at v205)
+
+v183 / v184: a file and a story poster show their picture whole. v185: people's pictures (`images/people/`, 1000×1200, `<name>.webp`, and pools `pool_…_01.webp`), the picture book's views 🏠 BUILDINGS BY TYPE and 👤 PEOPLE, the opening story's row, cards for a first house (city / state / country / continent) and a city's hold passing 25 · 50 · 75 · 100 %. **v186: the same people in every new game** (the organisations' trees, the street bosses, height · skin · hair · age) so a leader's portrait by name stays right; a running save keeps its own people.

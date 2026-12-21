@@ -1,7 +1,7 @@
 // v204 (Session 114): a word behind you — introductions, where loyalty comes from, the oath, who drifts, the pull meter.
 // 1. Who a contact knows: a man of an outfit names people inside it (more with more trust); a friend without outfit names nobody and opens no door.
 // 2. The doors: his own house at first hand, others at second hand with weaker odds; no door to our own houses.
-// 3. The action 🤝 Vouch for me stands on the file; the sheet shows the names, the doors, the odds; nothing under 12 px.
+// 3. The tile WHO THEY VOUCH FOR stands under SOCIAL on the file (v205); the sheet shows the names, the doors, the odds; nothing under 12 px.
 // 4. Locks: never met, trust under 70, one word a month — each with its reason; nothing changes on a locked ask.
 // 5. A sit-down that goes well: relation up, the word has an end date, an offer in The Plug (a gang) or direct access (a cartel), they buy from us.
 // 6. A sit-down that goes cold: relation down, no door.
@@ -30,9 +30,9 @@ T(r.c1-r.c2===20||r.c2===10,"second hand is weaker: "+r.c1+" / "+r.c2);T(r.fk===
 T(!r.itd||(r.itd.length===1&&/:2$/.test(r.itd[0])),"an Italian friend: one door at second hand: "+r.itd);T(r.same,"the list changes between two looks");
 // 3
 await p.evaluate(()=>{G.met[window.N1]=1;G.trust[window.N1]=90;prof24(window.N1);});await p.waitForTimeout(500);
-r=await p.evaluate(()=>{const M=document.querySelector('#modal'),b=M.querySelector('[data-a40="vouch"]');return {b:!!b,cls:b&&b.className,f:!!M.querySelector('.pf40')};});
-T(r.b&&/\bg\b/.test(r.cls||""),"the action Vouch for me on the file: "+JSON.stringify(r));
-await p.evaluate(()=>document.querySelector('#modal [data-a40="vouch"]').click());await p.waitForTimeout(500);
+r=await p.evaluate(()=>{const M=document.querySelector('#modal'),b=M.querySelector('.b2-49 .vo205'),s=M.querySelector('.b2-49 .so110');return {b:!!b,cls:b&&b.className,f:!!M.querySelector('.pf40'),under:!!(s&&s.nextElementSibling===b),soc:!!M.querySelector('[data-a40="vouch"]')};});
+T(r.b&&/\bg\b/.test(r.cls||"")&&r.under&&!r.soc,"the tile WHO THEY VOUCH FOR under SOCIAL (v205): "+JSON.stringify(r));
+await p.evaluate(()=>document.querySelector('#modal .b2-49 .vo205').click());await p.waitForTimeout(500);
 r=await p.evaluate(()=>{const M=document.querySelector('#modal'),S=M.querySelector('.vo204');if(!S)return {no:1};const small=[...S.querySelectorAll('*')].filter(e=>e.children.length===0&&e.textContent.trim()&&parseFloat(getComputedStyle(e).fontSize)<12).length;
  const R=S.getBoundingClientRect();return {n:S.dataset.vo204===window.N1,k:S.querySelectorAll('.kc204').length,face:[...S.querySelectorAll('.kc204 .kf204')].filter(x=>x.querySelector('svg,img')).length,d:S.querySelectorAll('.dr204').length,ask:S.querySelectorAll('[data-ask204]').length,ring:S.querySelectorAll('.dr204 .r62').length,small,fit:R.bottom<=innerHeight+1&&R.right<=innerWidth+1,ii:!!M.querySelector('.hd62 .ii')};});
 T(!r.no&&r.n&&r.k>=4&&r.face===r.k&&r.d>=2&&r.ring===r.d&&r.ask===r.d,"the sheet: "+JSON.stringify(r));T(r.small===0,"text under 12 px on the sheet: "+r.small);T(r.fit,"the sheet runs out of the view");T(r.ii,"no ⓘ on the sheet");
