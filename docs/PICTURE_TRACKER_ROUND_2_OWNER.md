@@ -58,44 +58,46 @@ Source prompt document: GROUP_10_NEW_STORY_AND_MOMENT_PICTURES.docx
 | 12 | 46 | Three quarters of a city | `m_hold_75.webp` | Generated — visually/technically checked; awaiting owner review |
 | 13 | 46 | The whole city | `m_hold_100.webp` | Generated — visually/technically checked; awaiting owner review |
 
-### Group 11 — The Virelli family tree (32/32)
+### Group 11 — The Virelli family tree (32/32 — redone, Session 114)
+
+**Redone 32/32, not 32 more pictures:** the owner approved revised character profiles and asked for no tattoos; the 32 files were replaced under the same names (`images/people/`), checked against the painter's manifest (old and new SHA-256, 1000 × 1200 WebP).
 
 Source prompt document: GROUP_11_THE_VIRELLI_FAMILY_TREE.docx
 
 | # | Batch | Picture | Filename | Status |
 |---:|---:|---|---|---|
-| 1 | 47 | Luis Virelli | `luis_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
-| 2 | 47 | Nonna “Mamma Lupa” Virelli | `nonna_mamma_lupa_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
-| 3 | 47 | Aunt Lucia Virelli | `aunt_lucia_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
-| 4 | 47 | Uncle Paolo Virelli | `uncle_paolo_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
-| 5 | 47 | Elena Virelli | `elena_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
-| 6 | 48 | Aunt Sofia Virelli | `aunt_sofia_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
-| 7 | 48 | Alessandro Virelli | `alessandro_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
-| 8 | 48 | Aunt Carmela “Mel” Virelli | `aunt_carmela_mel_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
-| 9 | 48 | Vincent Virelli | `vincent_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
-| 10 | 48 | Marco Virelli | `marco_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
-| 11 | 49 | Serena Virelli | `serena_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
-| 12 | 49 | Angelo Virelli | `angelo_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
-| 13 | 49 | Rosetta “Rosie” Virelli | `rosetta_rosie_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
-| 14 | 49 | Lorenzo “Enzo” Virelli | `lorenzo_enzo_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
-| 15 | 49 | Armando “Mando” Virelli | `armando_mando_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
-| 16 | 50 | Francesco “Frankie” Virelli | `francesco_frankie_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
-| 17 | 50 | Gianna Virelli | `gianna_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
-| 18 | 50 | Daniel “Danny” Virelli | `daniel_danny_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
-| 19 | 50 | Nina Virelli | `nina_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
-| 20 | 50 | Mateo Virelli | `mateo_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
-| 21 | 51 | Noah Virelli | `noah_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
-| 22 | 51 | Lina Virelli | `lina_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
-| 23 | 51 | Antonio Virelli | `antonio_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
-| 24 | 51 | Uncle Rocco Virelli | `uncle_rocco_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
-| 25 | 51 | Silvana Virelli | `silvana_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
-| 26 | 52 | Toni Virelli | `toni_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
-| 27 | 52 | Leo Virelli | `leo_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
-| 28 | 52 | Uncle Gio Virelli | `uncle_gio_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
-| 29 | 52 | Carla Virelli | `carla_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
-| 30 | 52 | Nico Virelli | `nico_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
-| 31 | 53 | Stella Virelli | `stella_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
-| 32 | 53 | Chiara Virelli | `chiara_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
+| 1 | 47 | Luis Virelli | `luis_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
+| 2 | 47 | Nonna “Mamma Lupa” Virelli | `nonna_mamma_lupa_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
+| 3 | 47 | Aunt Lucia Virelli | `aunt_lucia_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
+| 4 | 47 | Uncle Paolo Virelli | `uncle_paolo_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
+| 5 | 47 | Elena Virelli | `elena_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
+| 6 | 48 | Aunt Sofia Virelli | `aunt_sofia_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
+| 7 | 48 | Alessandro Virelli | `alessandro_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
+| 8 | 48 | Aunt Carmela “Mel” Virelli | `aunt_carmela_mel_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
+| 9 | 48 | Vincent Virelli | `vincent_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
+| 10 | 48 | Marco Virelli | `marco_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
+| 11 | 49 | Serena Virelli | `serena_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
+| 12 | 49 | Angelo Virelli | `angelo_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
+| 13 | 49 | Rosetta “Rosie” Virelli | `rosetta_rosie_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
+| 14 | 49 | Lorenzo “Enzo” Virelli | `lorenzo_enzo_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
+| 15 | 49 | Armando “Mando” Virelli | `armando_mando_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
+| 16 | 50 | Francesco “Frankie” Virelli | `francesco_frankie_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
+| 17 | 50 | Gianna Virelli | `gianna_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
+| 18 | 50 | Daniel “Danny” Virelli | `daniel_danny_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
+| 19 | 50 | Nina Virelli | `nina_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
+| 20 | 50 | Mateo Virelli | `mateo_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
+| 21 | 51 | Noah Virelli | `noah_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
+| 22 | 51 | Lina Virelli | `lina_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
+| 23 | 51 | Antonio Virelli | `antonio_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
+| 24 | 51 | Uncle Rocco Virelli | `uncle_rocco_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
+| 25 | 51 | Silvana Virelli | `silvana_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
+| 26 | 52 | Toni Virelli | `toni_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
+| 27 | 52 | Leo Virelli | `leo_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
+| 28 | 52 | Uncle Gio Virelli | `uncle_gio_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
+| 29 | 52 | Carla Virelli | `carla_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
+| 30 | 52 | Nico Virelli | `nico_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
+| 31 | 53 | Stella Virelli | `stella_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
+| 32 | 53 | Chiara Virelli | `chiara_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
 
 ### Group 12 — Friends: contacts and first recruits (51/51)
 
