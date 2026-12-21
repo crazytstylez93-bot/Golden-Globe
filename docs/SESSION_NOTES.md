@@ -3493,3 +3493,22 @@ Every area of the map in view — continent, country, state / province, city (a 
 **What changes for the player:** the F13 lock that asked for "relation 10, or meet one of their people" now counts only El Mago and Flick; the 👤 buttons on the outfits' cards follow the new lists. A save needs nothing (nothing of this is stored).
 
 **Checked:** the Registry on one seed, old file against new: 26,355 rows, 0 different (name, source, job tag, outfit, city, unit) — nobody renamed, no job changed; `v32 v131 mapcmd v39 v105 v201 v118`; `dup.js` 0. Not run: the battery, `same25.js`.
+
+### v203 — loyalty to the Don, the outfit badge, the pull of the life, Luis's parents (the owner's list after a look at the promotion popup)
+
+**The owner asked:** people tied to an outfit should know more people; show at once whether someone belongs to a gang, a cartel or an MC; why is the family's loyalty low; loyalty is measured towards the reigning Gino il Seduto; Luis cannot be promoted; the picture in the promotion popup is bad; hovering a promotion should show the loyalty change on the left (much in its own house, a bit less in the other); once in Bone 17 or La Cattedrale loyalty is high, for life; replace the smiley faces. Then: Luis is Rosie and Enzo's brother — all three are Sofia and Alessandro's children.
+
+**Measured first:** in a new game the family's loyalty is 78–100 (average 90), the contacts' 54–97 (average 82): not lower, but blood counted for nothing. **The picture:** a real fault — the promotion popup's layout (`SPEC114.promote`) took the name from the opening before, so it drew another person's face or a sketched one; it now reads the name off the popup itself (in place).
+
+**Built (block v203, no state; numbers `V203` [PROPOSED]: own 15, other 6, inn 6, rung 3, blood 10, inlaw 5):**
+- `loyO50` wrapped: blood +10, married in +5; a member +6 and +3 more a rung (6 a rung with v50's 3). `ACT50.promote` wrapped: +15 in its own house (v50's 8 included), +6 in the other (Holdings: +6 in both).
+- `prev203(n,o)` foretells both loyalties; hovering a promotion button (`show203` / `hide203`, a `mouseover` listener) shows them on the two rings: the number, +n, a green ring; leaving puts them back.
+- Luis: `promoPop50` and the `promote49` wrapper refuse him (in place) — "Gino il Seduto sits at the top".
+- The outfit badge: `aff203(n)` → gang, mc, cartel, mafia, broker, crew, ours or none (from `who24().riv`, the Registry's `org`, `orgOf32`); `chip203(n)` on the person's file beside the title (a `pf40` wrapper), an icon in every picker row (`cell131` wrapper), and on hover over any bare name (`[data-p24]` without a hover text).
+- The pull of the life: `att22` in place — five bars and the words Wants in · Open to it · Stays out · Against it · Never instead of the faces; the legend and the SHOW filter reworded.
+- **The family (in place + `sib203` in an `upgrade` wrapper):** Luis's parents are Aunt Sofia and Alessandro (before: he hung under Nonna, "raised by Nonna"); Rosie and Enzo are his sister and brother; Nonna is his grandmother. The lines under the names and the stories of Luis, Sofia, Alessandro, Rosie and Enzo rewritten. An older save is brought in line by itself (nobody renamed, nobody added). **Open:** the owner's source backstory in the data block still says Luis came from Sicily at two and was raised by an uncle and aunt — left untouched (source data); and the key name "Aunt Sofia Virelli" cannot change (golden rule 25), so his mother is still listed as Aunt Sofia.
+- The four contacts' stories (`BIO32`) follow v202: Art 18th Street, Machete Sureño, Little Saint MS-13, Sía 18th Street.
+
+**Not built, proposed (v204):** more connections for people of an outfit and introductions — a contact vouches, a sit-down opens with his word behind us, the outfit becomes a trading partner in Trade Deals and The Plug.
+
+**Checked:** `v203.js` 38 checks at 1440 and 1294; the short set in `docs/BACKLOG.md`; `dup.js` 0 twice; `reach.js` the three kept names. Not run: the battery, `same25.js`.
