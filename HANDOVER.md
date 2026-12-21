@@ -1,10 +1,10 @@
-# Golden Globe — Handover (Session 114; the game is at v207; **`main` holds everything through v196**)
+# Golden Globe — Handover (Session 114; the game is at v208; **`main` holds everything through v196**)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**v207 (Session 114, newest; on the work branch, not in `main`):** favours — one ledger (`add207`, `led207`; Family & Crew › People › 🤝 Favours), favours that come by themselves, calling in (`WHAT207`, `call207`), the rat caught and spared (`catch207`, `ratDo207`), ears (`ear207`, `ask207`; Underworld › Meeting Rooms › 👂 Ears). **v206:** the bridge — one of ours who stands in a police file and holds a legal seat ties that seat to the file in four steps, by position (`seats206`, `scan206`, `step206`; Finances › Cases › a file › 🌉 THE BRIDGE; 🚪 OFF THE PAPER, ⚖️ A ROGUE EMPLOYEE; the mark 🌉 on the job card). **v205:** a file's right side is SOCIAL · WHO THEY VOUCH FOR · ONE job tile · ESTATE (`post205`); GIVE A JOB → a house (`give205`) → the job; the job card `job205` (what they run, promote, fire); five ways to fire (`fire205`: let go, retire with honour, banish, abduct, kill — family too, a child never). **Next: v208 homes — `docs/FAVOUR_PLAN.md`, on the owner's word.** **v204:** introductions (`vouch204`), where loyalty comes from (`why204`), the oath card, who drifts, the pull meter. **v202–v203:** loyalty to the Don, the outfit badge `chip203` (`docs/CODE_MAP.md`). **v201:** Group 13 — 142 of 847 leaders painted; a leader who shares a name has a file of his seat (`oc201`); the 705 prompts wait in `docs/reference/group13/`. **v197–v200:** the tab check's repairs, the quiet rooms, less text and the room paintings, things in motion (`BUILD_ID`: **a version sets it**). The longer text: `docs/HANDOVER_ARCHIVE.md` › "Session 114, v197–v199".
+**v208 (Session 114, newest; on the work branch, not in `main`):** homes — everyone has an address (`home208`, derived, never stored); a file's 🏠 chip and ESTATE open the home (`homePop208`: the plate, who lives under the roof); 🎁 BUY THEM A HOME (`giftPop208` → `gift208`: state › city › district, every estate of `PROP22`, twelve reasons or none — `WHY208`, `believe208`); grown children move out (`moveDay208`). **The favour plan (`docs/FAVOUR_PLAN.md`) is complete.** **v207:** favours — one ledger (`add207`, `led207`; Family & Crew › People › 🤝 Favours), favours that come by themselves, calling in (`WHAT207`, `call207`), the rat caught and spared (`catch207`, `ratDo207`), ears (`ear207`, `ask207`; Underworld › Meeting Rooms › 👂 Ears). **v206:** the bridge — one of ours who stands in a police file and holds a legal seat ties that seat to the file in four steps, by position (`seats206`, `scan206`, `step206`; Finances › Cases › a file › 🌉 THE BRIDGE; 🚪 OFF THE PAPER, ⚖️ A ROGUE EMPLOYEE; the mark 🌉 on the job card). **v197–v205:** `docs/HANDOVER_ARCHIVE.md` › "v197–v205".
 
 **Session 113 (no version; on the work branch):** the unsteady tests repaired, `tools/tests/steady.js` (`SEED=GG-… node run.js vNN` replays a seed) (`docs/HANDOVER_ARCHIVE.md`).
 
@@ -29,9 +29,9 @@
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
+- [ ] **v208:** the numbers in `V208` are [PROPOSED]. A home's place is free (any state, any city); only the homes the game makes by itself stay in California. A home of somebody outside the family shows spouse and children only when their family is known.
 - [ ] **v207:** the numbers in `V207` are [PROPOSED]. Not built from the plan: a loan of a place or a car, a favour for the hospital or a lawyer (only bail), an ear that brings new people from business (it thickens the books instead).
 - [ ] **v206:** the numbers in `V206` are [PROPOSED]; a clean face in an emptied seat is the ordinary seat picker (no button of its own).
-- [ ] **v205:** the numbers in `V205` are [PROPOSED]; the tiles PROMOTE / HOLDINGS / BONE 17 / LA CATTEDRALE are hidden, not removed (their panels still open from the job card).
 - [ ] **v204:** the numbers in `V204` are [PROPOSED]. The source backstory still has Luis from Sicily (v203).
 - [ ] **Group 12 revised (51 portraits in):** look at them in the game; Group 15's 120 portraits are not in the game yet.
 - [ ] **Group 13 (v201):** 705 leaders to paint; 136 leaders share one file with a namesake (a split would rename people, rule 25: the owner's call).
@@ -94,7 +94,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 > Start your first answer with the two reminders: "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" and "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?" (golden rule 27)
 >
-> Golden Globe (Session 115). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds everything through v196; Session 113's repairs and v197–v207 wait on the work branch. Work happens on the session's work branch; merge only on my word.
+> Golden Globe (Session 115). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds everything through v196; Session 113's repairs and v197–v208 wait on the work branch. Work happens on the session's work branch; merge only on my word.
 >
 > Read `GOLDEN_RULES.md` and `HANDOVER.md`, then nothing more until you know the task: `CLAUDE.md` says what to read for it.
 >

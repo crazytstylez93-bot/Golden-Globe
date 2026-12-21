@@ -21,7 +21,9 @@ Built as written below, except: a loan of a place or a car, a favour for the hos
 - **Informants (the owner, last word):** gangs, cartels and MCs give out **locations and people** of their own house — and Luis can **ask for a specific location or person**, so we find them and get hold of them. One page lists every ear: **Ears**.
 - **The owner liked all of these:** favours fade with time; Luis can owe; a favour passes on to a spouse or an heir; ingratitude (a favour refused costs); a called favour can be refused at a price.
 
-## v208 — homes (next; build only on the owner's word)
+## v208 — homes (BUILT, Session 114)
+
+Built as below. The owner, while it was built: "i want to chose from all the estate choises that we have and then a location by state, city and district" — the gift popup offers every kind of `PROP22` and its steps, and the place by state › city › district (every city of the game). Not built: a head of the family other than Luis buying (it is always Luis).
 
 - **Everyone has a home they own:** house number, street, district. The family mostly in Los Angeles (where they already stand), some in the other California hubs — California only.
 - **The Estate tile** opens the home: the address, its size, who lives there — the household's family tree under the estate.

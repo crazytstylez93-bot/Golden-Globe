@@ -2,6 +2,10 @@
 
 Everything that stood in `HANDOVER.md` before 2026-12-10 (Session 71) and is history: the state of every earlier session, the roads ahead (all built), the owner's lists (built). Moved here verbatim; nothing was deleted. Search it, never read it whole. The full notes of each version are in `docs/SESSION_NOTES.md`.
 
+## Earlier state (Session 114, v197–v205; moved here with v208)
+
+**v205:** a file's right side is SOCIAL · WHO THEY VOUCH FOR · ONE job tile · ESTATE (`post205`); GIVE A JOB → a house (`give205`) → the job; the job card `job205` (what they run, promote, fire); five ways to fire (`fire205`: let go, retire with honour, banish, abduct, kill — family too, a child never). **v204:** introductions (`vouch204`), where loyalty comes from (`why204`), the oath card, who drifts, the pull meter. **v202–v203:** loyalty to the Don, the outfit badge `chip203` (`docs/CODE_MAP.md`). **v201:** Group 13 — 142 of 847 leaders painted; a leader who shares a name has a file of his seat (`oc201`); the 705 prompts wait in `docs/reference/group13/`. **v197–v200:** the tab check's repairs, the quiet rooms, less text and the room paintings, things in motion (`BUILD_ID`: **a version sets it**). The longer text: `docs/HANDOVER_ARCHIVE.md` › "Session 114, v197–v199".
+
 ## Earlier state (Session 114, v197–v199; moved here with v200)
 
 **v199 (Session 114, newest; on the work branch, not in `main`):** less text — Recruiting shows four tiles (Recruit · By Job · Muscle · Experts), the open tile's sections as chips; Goals folds the locked ladders of one branch into one card (28 cards → 10). **v198:** the quiet rooms — a page with nothing on it yet shows its place: a painted picture, one line and GO: Street War, Prison List, The List, Inside, Street Fame, Queen's Night, Bribe Ledger, Evidence Ledger, Dirty Cash, Trade Deals. **v197:** the tab check and its rule repairs — Drug Prices (the profit matrix beside the tiers, one drug open), Street Gang Rankings (no card cuts its power bar), Menu's ⓘ, `BUILD_ID` (**a version sets it**). **Next: the open point "The tab check".**

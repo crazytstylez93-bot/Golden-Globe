@@ -3568,3 +3568,16 @@ Every area of the map in view — continent, country, state / province, city (a 
 - **Not built from the plan:** a loan of a place or a car; favours for a lawyer or the hospital (only bail); new people from a business ear.
 
 **Checked:** `v207.js` 39 checks at 1440 and 1294 (several seeds; one check leaned on luck and was made firm); the short set of related tests (in the report); `dup.js`; `reach.js`. Not run (the owner's word): the battery, `same25.js`.
+
+### v208 — homes (the owner: "okay do v208"; while it was built: "i want to chose from all the estate choises that we have and then a location by state, city and district")
+
+- **Everyone has an address:** a house number, a street, a district — worked out from the seed, never stored. The family by household (v44): Nonna on Florence, Luis's house in South Los Angeles, the others in Los Angeles districts, every fourth household in another California city. Everyone else where the Registry puts them (their own street when they have one).
+- **On a file:** the chip 🏠 <address> in the header and the home card on top of 🏠 ESTATE. **The home popup:** the plate, the house, room for how many, worth about, whose; UNDER THIS ROOF as a tree; MOVED OUT.
+- **🎁 BUY THEM A HOME:** 1 where (state › city › district — every city of the game), 2 what kind of estate (all ten of the estate table), 3 which one (a district sells up to one step above its wealth), 4 what you say about the money (twelve reasons, or none). Through the deal sheet. Somebody of Bone 17 or La Cattedrale never asks; half of the others want no drug or blood money: believed (the chance on each card) or not.
+- **Believed or never asked:** loyalty +5 / 8 / 11 / 15 by price, a favour (small, solid, solid, big), the spouse one a size smaller. **Not believed:** loyalty −4, Respect −1, no favour; the house is gone all the same.
+- **Whose house:** a head of a house moves the whole house; a grown child living with the parents gets a household of their own.
+- **Moving out** on the 20th: a grown child (20+) living with a parent, 3 in 100 a month, +9 in a crowded house, +6 when seeing somebody; one a month; with that person when there is one; told with an alert. A child never moves alone; Luis never.
+- **Not built:** another head of the family buying (it is always Luis).
+
+**Checked:** `v208.js` 33 checks at 1440 and 1294 and on two fixed seeds; the short set of related tests (in the report); `dup.js`; `reach.js`. Not run (the owner's word): the full battery, `same25.js`.
+- **An older test made firm:** `v44.js` failed at seeds where every wedding candidate is already of the family (it then asked an in-law's marks of a blood relative; the same on the commit before) — it now asks them only of an outsider.

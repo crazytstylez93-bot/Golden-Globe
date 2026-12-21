@@ -2066,7 +2066,7 @@ details.lb33.dd36>summary{grid-template-columns:44px minmax(150px,260px) 1fr min
 <script>
 /* ================= GOLDEN GLOBE — DATA ================= */
 "use strict";
-const BUILD_ID = "v207 (2026-12-21)";
+const BUILD_ID = "v208 (2026-12-21)";
 
 /* ---------- products (US DISTRIBUTION TAB / PRODUCTION INFO) ---------- */
 const PRODUCTS = [
@@ -44838,6 +44838,175 @@ DEAL72.push(["[data-fp207]",b=>{const f=v207Fix().fav.find(x=>x.id===b.dataset.f
 	const c=tb.querySelector("[data-fc207]");if(c)c.onclick=()=>callPop207(c.dataset.fc207);}}catch(e){}return r;};}
 try{["crew|Made Men"].forEach(k=>{if(TUTOR[k]&&TUTOR[k].indexOf("FAVOURS.")<0)TUTOR[k]+=" "+HOW207;});}catch(e){}
 /* ===================== end v207 ===================== */
+/* ===================== GOLDEN GLOBE — v208: HOMES — everyone lives somewhere (a house number, a street, a district); the family
+   mostly in Los Angeles, some households in the other California cities. The home is derived from the seed and never stored; only a
+   home Luis bought for somebody is stored (`G.v208.h`). 🏠 ESTATE on a file opens the home: the address, its size, who lives under the
+   roof as a tree, who moved out. 🎁 BUY THEM A HOME: where (state, city, district), which of the game's estates (every kind of `PROP22`), and what Luis says about the money (twelve reasons, or none) — a
+   gamble with people who want no drug or blood money. Gifted is gone; the person and their spouse owe a favour (v207's ledger).
+   Grown children move out by themselves (seeded, the 20th of a month), alone or with the one they are seeing; a crowded house pushes.
+   Family Firewall: a child is never given a house and never moves out alone. All numbers [PROPOSED] in V208. ===================== */
+const V208={
+	rooms:{row:[4,1],sfh:[5,1],dup:[6,1],apt:[2,1],floor:[6,2],cplx:[12,6],villa:[8,3],beach:[6,2],pent:[4,2],ranch:[8,3]},def:["apt","row","sfh","dup"],grade:[200000,600000,2000000],
+	away:4,
+	gift:{loy:[5,8,11,15],fav:[1,2,2,3],spLoy:.5,cold:{loy:4,resp:1},clean:.5,again:.12,loyal:70,loyalB:.1,min:.03,max:.95},
+	move:{day:20,age:20,ch:.03,crowd:.09,dating:.06,max:1},rows:40};
+const WHY208=[
+	["piz","🍕","The pizzerias","“The pizzerias had a good year. Nonna would have wanted this.”",.8,250000],
+	["bank","🏦","A bank loan","“The bank said yes. I co-signed — you just live in it.”",.75,700000],
+	["hold","⚖️","The holding","“Virelli Cultural Holdings bought it as an investment. You look after it for us.”",.7,2500000],
+	["inh","📜","An inheritance","“An old uncle in Calabria left more than anyone knew.”",.6,500000],
+	["vegas","🎰","A lucky night","“One night in Vegas. I walked out before it turned.”",.4,400000],
+	["friend","🤝","A friend's debt","“A man owed me. He paid with a deed instead of cash.”",.5,900000],
+	["auct","🔨","A foreclosure","“The bank took it from somebody. I got it at auction for a song.”",.65,450000],
+	["stock","📈","The market","“I bought shares when everybody else was selling.”",.6,1500000],
+	["ins","🧾","An insurance payout","“The insurance finally paid for the fire at the old shop.”",.55,300000],
+	["part","🕴️","A silent partner","“A partner believes in this family. Don't ask his name.”",.45,6000000],
+	["church","⛪","The parish fund","“Father helped. The parish fund is there for families like ours.”",.5,200000],
+	["save","💵","Savings","“I have been careful for years. This is what careful buys.”",.7,150000],
+	["none","🤐","No reason","“It's yours. Don't ask.”",0,0]];
+const HOW208="HOMES. Everyone lives somewhere: a house number, a street, a district. 🏠 ESTATE on a person's file opens the home — its size, who lives under the roof, who moved out. 🎁 BUY THEM A HOME: pick the place (state, city, district), the kind of estate (townhouse, single-family house, duplex, apartment, full floor, full complex, villa) and which one of that kind — a district sells homes up to one step above its wealth, the price is the middle of the estate table's range and what you say about the money: twelve reasons, or none. Somebody of Bone 17 or La Cattedrale never asks. Others may want no drug or blood money: a reason is believed or not (the chance stands on the card — it falls when the house costs more than the story can carry, and every time the same story is told again; a loyal person believes sooner). Believed, or never asked: loyalty +"+V208.gift.loy.join(" / ")+" by price (under "+money(V208.grade[0])+", under "+money(V208.grade[1])+", under "+money(V208.grade[2])+", above), and they owe you a favour (small, solid, solid, big); their spouse owes one a size smaller. Not believed: they keep the keys, loyalty −"+V208.gift.cold.loy+", Respect −"+V208.gift.cold.resp+", no favour. Gifted is gone. MOVING OUT: on the 20th a grown child ("+V208.move.age+"+) living with their parents may move out ("+Math.round(V208.move.ch*100)+" in 100 a month, +"+Math.round(V208.move.crowd*100)+" in a crowded house, +"+Math.round(V208.move.dating*100)+" when they are seeing somebody) — alone or with that person. A child never gets a house and never moves alone. [PROPOSED numbers]";
+function v208Fix(){const V=G.v208=G.v208||{};V.h=V.h||{};V.out=V.out||[];V.used=V.used||{};V.log=V.log||[];if(V.last===undefined)V.last=-1;return V;}
+function log208(t){const V=v208Fix();V.log.unshift({d:Math.floor(G.t),t});if(V.log.length>V208.rows)V.log.length=V208.rows;}
+/* ---------- places ---------- */
+function unitInfo208(u,city){const d=DISTRICTS.find(x=>x.id===u);if(d)return {n:d.n,w:d.w||2,city:"Los Angeles",prov:"California",ctry:USA23};let s=null,p=null;try{s=SD_BY55.get(u);}catch(e){}try{p=place90(u);}catch(e){}
+	const c=(p&&p.city)||(s&&s.city)||city||"Los Angeles";return {n:(s&&s.n)||(p&&p.n)||c,w:(s&&s.w)||0,city:c,prov:(p&&p.prov)||"",ctry:(p&&p.ctry)||""};}
+function sts208(u){let L=null;try{if(typeof ST120!=="undefined"&&ST120[u])L=ST120[u];}catch(e){}if(!L||!L.length){try{L=streets91(u);}catch(e){L=null;}}return L&&L.length?L:["Main Street"];}
+function ca208(){const out=[];try{cities90().forEach(c=>{if(c.prov==="California"&&c.ctry===USA23&&c.units&&c.units.length)out.push({n:c.n,units:c.units});});}catch(e){}return out;}
+/* the estates: every kind of PROP22 (v22's table); a district sells homes up to one step above its wealth (a place without a known wealth sells them all) */
+function kind208(k){return PROP22.find(x=>x.id===k)||PROP22[0];}
+function row208(k,tr){const P=kind208(k);return P.rows.find(x=>x[0]===tr)||P.rows[0];}
+function rows208(k,u,city){const P=kind208(k),w=unitInfo208(u,city).w,L=w?P.rows.filter(x=>x[0]<=w+1):P.rows;return L.length?L:[P.rows[0]];}
+function price208(k,tr){const r=row208(k,tr);return Math.round((r[2]+r[3])/2/1000)*1000;}
+function rooms208(k,tr){const R=V208.rooms[kind208(k).id]||[4,1];return R[0]+R[1]*(row208(k,tr)[0]-1);}
+function grade208(price){const Gd=V208.grade;return price<Gd[0]?0:price<Gd[1]?1:price<Gd[2]?2:3;}
+/* every city of the game by state (abroad: by country) */
+function geo208(){const by=new Map();try{cities90().forEach(c=>{if(!c.units||!c.units.length)return;const us=c.ctry===USA23,k=us?(c.prov||"—"):c.ctry;if(!by.has(k))by.set(k,{n:k,us,cities:[]});by.get(k).cities.push({n:c.n,units:c.units});});}catch(e){}
+	const L=[...by.values()];L.forEach(x=>x.cities.sort((a,b)=>a.n<b.n?-1:1));return L.sort((a,b)=>(a.n==="California"?-1:b.n==="California"?1:a.us!==b.us?(a.us?-1:1):a.n<b.n?-1:1));}
+function def208(key,u,city){const D=V208.def,k=D[Math.floor(frac(G.seed,"ht208",key)*D.length)],w=unitInfo208(u,city).w||2,P=kind208(k),ok=P.rows.filter(x=>x[0]<=w);return {k,tr:(ok.length?ok[ok.length-1]:P.rows[0])[0]};}
+function hhUnit208(id){const home=(DISTRICTS.find(d=>d.home)||DISTRICTS[0]).id;let luis=false;try{luis=hhOf44("Luis Virelli")===id;}catch(e){}if(id==="nonna"||luis)return home;
+	/* every fourth household lives in another California city — by its number, so no game is without one */
+	if((+String(id).replace(/\D/g,"")||0)%V208.away===V208.away-1){const C=ca208().filter(c=>c.n!=="Los Angeles");if(C.length){const c=C[Math.floor(frac(G.seed,"hc208",id)*C.length)];return c.units[Math.floor(frac(G.seed,"hd208",id)*c.units.length)];}}
+	const L=DISTRICTS.filter(d=>(d.w||2)<=3);return (L[Math.floor(frac(G.seed,"hl208",id)*L.length)]||DISTRICTS[0]).id;}
+function key208(n){try{if(G.fam22&&G.fam22.p[n]&&G.v44){hhInit44();return "h:"+hhOf44(n);}}catch(e){}return "p:"+n;}
+/* the home of a person: stored when it was a gift, else worked out from the seed */
+function home208(n){const V=v208Fix(),key=key208(n),S=V.h[key];let u="",st="",no=0,k="",tr=1,city="";
+	if(S){u=S.u;st=S.st;no=S.no;k=S.k;tr=S.tr;city=S.c||"";}
+	else{if(key[0]==="h")u=hhUnit208(key.slice(2));
+		else{let R=null;try{R=rg118(n);}catch(e){}u=(R&&R.unit)||"";city=(R&&R.city)||"";st=(R&&R.street)||"";
+			if(!u&&city){let C=null;try{C=cities90().get(city);}catch(e){}if(C&&C.units&&C.units.length)u=C.units[Math.floor(frac(G.seed,"pu208",n)*C.units.length)];}
+			if(!u&&!city){const Rc=(G.recruits||{})[n];u=(Rc&&Rc.home&&DISTRICTS.some(d=>d.id===Rc.home)?Rc.home:"")||DISTRICTS[Math.floor(frac(G.seed,"pl208",n)*DISTRICTS.length)].id;}}
+		if(!st){const L=sts208(u||("x208|"+city));st=(key==="h:nonna"&&L.find(x=>/Florence/.test(x)))||L[Math.floor(frac(G.seed,"hs208",key)*L.length)];}
+		no=100+Math.floor(frac(G.seed,"hn208",key)*9800);const D=def208(key,u,city);k=D.k;tr=D.tr;}
+	const I=unitInfo208(u,city),P=kind208(k),row=row208(k,tr);
+	return {key,u,un:I.n,city:I.city,w:I.w,st,no,k:P.id,tr:row[0],ic:P.ic,name:row[1],kind:P.n,rooms:rooms208(k,tr),val:price208(k,tr),gift:(S&&S.g)||null,addr:no+" "+st,line:no+" "+st+", "+I.n+(I.city&&I.city!==I.n?", "+I.city:"")};}
+/* who lives under the roof */
+function mates208(n){const key=key208(n),out=[];
+	if(key[0]==="h"){const id=key.slice(2);hhMembers44(id).filter(p=>p.dd==null).sort((a,b)=>a.b-b.b).forEach(p=>out.push({n:p.n,age:age22(p),p}));
+		try{const w=(G.v44.hh[id]||{}).w208;if(w&&!out.some(x=>x.n===w)&&out.some(x=>dating44(x.n)===w))out.push({n:w,ext:1,rel:"lives here too"});}catch(e){}return out;}
+	out.push({n});try{if(G.v41&&fk41(n))(famOf41(n)||[]).forEach(x=>{if(x.rel==="Spouse"||(/Child/.test(x.rel)&&x.minor))out.push({n:x.n,age:x.age,ext:1,rel:x.rel.toLowerCase()});});}catch(e){}
+	try{const s=G.v44&&G.v44.sp[n];if(s&&!out.some(x=>x.n===s))out.push({n:s,ext:1,rel:"spouse"});}catch(e){}return out;}
+function crowd208(n){const H=home208(n);return mates208(n).length>H.rooms;}
+/* a person, the spouse in the same house and their line in the same house */
+function group208(n){const P=G.fam22.p,id=hhOf44(n),S=new Set([n]);const sp=P[n]&&P[n].sp;if(sp&&P[sp]&&P[sp].dd==null&&hhOf44(sp)===id)S.add(sp);
+	for(let i=0;i<4;i++)hhMembers44(id).forEach(p=>{if(p.dd!=null||S.has(p.n))return;if((p.par||[]).some(x=>S.has(x))){S.add(p.n);if(p.sp&&P[p.sp]&&P[p.sp].dd==null&&hhOf44(p.sp)===id)S.add(p.sp);}});return [...S];}
+function dep208(p){const P=G.fam22.p,id=hhOf44(p.n);return (p.par||[]).some(x=>P[x]&&P[x].dd==null&&hhOf44(x)===id);}
+function newHh208(names,partner){const V4=G.v44,id="h_"+(++V4.seq),P=G.fam22.p,head=names.find(x=>P[x]&&!P[x].inl)||names[0];
+	V4.hh[id]={n:"The "+first22(head)+" household",ic:"🏡",o:{}};names.forEach(x=>{V4.hh[id].o[x]=hhOf44(x);V4.hm[x]=id;});if(partner)V4.hh[id].w208=partner;return id;}
+/* ---------- moving out ---------- */
+function moveOut208(n,day,why){const P=G.fam22.p,p=P[n];if(!p||p.dd!=null||!adult22(p)||n==="Luis Virelli")return "";const old=hhOf44(n),oldN=(G.v44.hh[old]||{}).n||"the house";
+	let names=group208(n),partner="";try{partner=dating44(n)||"";}catch(e){}
+	if(partner&&P[partner]){const q=P[partner];if(q.dd==null&&adult22(q)&&partner!=="Luis Virelli"&&!names.includes(partner)&&(dep208(q)||hhMembers44(hhOf44(partner)).filter(x=>x.dd==null).length===1))names=names.concat(group208(partner).filter(x=>!names.includes(x)));}
+	const id=newHh208(names,partner&&!P[partner]?partner:""),V=v208Fix();V.out.unshift({n,d:day,from:old,fromN:oldN,to:id,w:partner||"",why:why||""});if(V.out.length>V208.rows)V.out.length=V208.rows;return id;}
+function moveDay208(day){if(!G.v44||!G.fam22)return 0;try{hhInit44();}catch(e){}const P=G.fam22.p,M=V208.move,dt=dateOf(day),ym=dt.y*12+dt.m;let n=0;
+	Object.values(P).filter(p=>p.dd==null&&p.n!=="Luis Virelli"&&age22(p)>=M.age&&dep208(p)).sort((a,b)=>a.n<b.n?-1:1).forEach(p=>{if(n>=M.max)return;
+		let seeing="";try{seeing=dating44(p.n)||"";}catch(e){}const cr=crowd208(p.n),ch=M.ch+(cr?M.crowd:0)+(seeing?M.dating:0);if(frac(G.seed,"mv208",p.n,ym)>=ch)return;
+		const oldN=(G.v44.hh[hhOf44(p.n)]||{}).n||"the house",id=moveOut208(p.n,day,cr?"crowd":seeing?"love":"");if(!id)return;n++;const H=home208(p.n),sh=short22(p.n);
+		log208(`📦 ${sh} moved out of ${oldN}: ${H.line}${seeing?" — with "+short22(seeing):""}`);
+		try{alert({ic:"📦",cat:"crew",title:sh+" moved out",lines:[`${sh} (${age22(p)}) left ${oldN} and lives at ${H.line} now — ${seeing?"with "+short22(seeing):"alone"}. ${H.ic} ${H.name}.`,cr?"The old house was too full.":seeing?"Two people who want a door of their own.":"Time for a door of their own.","Their file › 🏠 ESTATE: a better home from you is remembered."]});}catch(e){}});return n;}
+/* a household nobody lives in any more: its gifted home goes with the people, the empty household goes */
+function tidy208(){if(!G.v44||!G.v44.hh)return;const V=v208Fix(),V4=G.v44;Object.keys(V4.hh).forEach(id=>{if(id==="nonna"||!V4.hh[id].o||hhMembers44(id).length)return;const k="h:"+id;
+	if(V.h[k]){const who=Object.keys(V4.hh[id].o).find(x=>G.fam22.p[x]&&G.fam22.p[x].dd==null),to=who?"h:"+hhOf44(who):"";if(to&&to!==k&&!V.h[to])V.h[to]=V.h[k];delete V.h[k];}
+	if(V4.hh[id].w208!==undefined||Object.keys(V4.hh[id].o).length)delete V4.hh[id];});}
+function tick208(day){const V=v208Fix();if(V.last===day)return;V.last=day;try{tidy208();}catch(e){}if(dateOf(day).d===V208.move.day)moveDay208(day);}
+{const _d=dayTick;dayTick=function(day){_d.apply(this,arguments);if(MAPWIN)return;try{tick208(day);}catch(e){console.warn("v208",e);}};}
+/* ---------- the gift ---------- */
+function clean208(n){try{if(street206(n))return false;}catch(e){}return frac(G.seed,"cl208",n)<V208.gift.clean;}
+function believe208(n,rid,price){if(!clean208(n))return 1;const W=WHY208.find(x=>x[0]===rid),Gf=V208.gift;if(!W||rid==="none")return 0;let p=W[4]*(price<=W[5]?1:W[5]/price);
+	try{if(trustOf32(n)>=Gf.loyal)p+=Gf.loyalB;}catch(e){}p-=Gf.again*((v208Fix().used[rid])||0);return clamp(p,Gf.min,Gf.max);}
+function giftSt208(n){if(n==="Luis Virelli")return "Your own home is Operations › Estate › Our Homes.";try{const P=G.fam22.p[n];if(P&&!adult22(P))return "A child lives with the family — no house of their own (Family Firewall).";}catch(e){}
+	if(!okWho207(n))return "Not somebody you can give a house to.";return "";}
+function gift208(n,u,k,tr,rid){const why=giftSt208(n);if(why){toast(why);return false;}const W=WHY208.find(x=>x[0]===rid)||WHY208[WHY208.length-1];rid=W[0];
+	const I=unitInfo208(u),Pk=kind208(k);k=Pk.id;if(!rows208(k,u).some(x=>x[0]===tr)){toast("No such home is sold in "+I.n+".");return false;}const row=row208(k,tr),price=price208(k,tr),g=grade208(price);if(clean()+G.dirty<price){toast("Not enough money: "+money(price));return false;}
+	const V=v208Fix(),day=Math.floor(G.t),p=believe208(n,rid,price),asks=clean208(n),ok=!asks||frac(G.seed,"gf208",n,rid,day,u,k,tr)<p,Gf=V208.gift,sh=short22(n);
+	payAny(price);try{book14("other",price);}catch(e){}
+	const L=sts208(u),st=L[Math.floor(frac(G.seed,"gs208",n,day,u)*L.length)],no=100+Math.floor(frac(G.seed,"gn208",n,day,u)*9800),rec={u,st,no,k,tr,g:{d:day,r:rid,ok:ok?1:0,price,to:n}};
+	const P=G.fam22&&G.fam22.p[n];let key="p:"+n,moved=0;
+	if(P&&G.v44){hhInit44();const id=hhOf44(n),grp=group208(n),live=hhMembers44(id).filter(x=>x.dd==null).length;
+		if(dep208(P)||grp.length<live){moveOut208(n,day,"gift");moved=1;}key="h:"+hhOf44(n);}
+	V.h[key]=rec;if(rid!=="none")V.used[rid]=(V.used[rid]||0)+1;
+	let sp="";try{sp=spouse44(n)||"";}catch(e){}const what=Pk.ic+" "+row[1],line=no+" "+st+", "+I.n+(I.city!==I.n?", "+I.city:"");
+	if(ok){addTrust32(n,Gf.loy[g]);add207(n,"in",Gf.fav[g],"you bought them a home on "+st,"hm208|"+n+"|"+day);
+		if(sp&&okWho207(sp)){addTrust32(sp,Math.round(Gf.loy[g]*Gf.spLoy));add207(sp,"in",Math.max(1,Gf.fav[g]-1),"you bought "+sh+" and them a home","hm208s|"+sp+"|"+day);}
+		log208(`🎁 ${sh}: ${what} at ${line} — ${money(price)}. ${asks?"The story held":"No questions"}.`);
+		try{alert({ic:"🎁",cat:"crew",title:"The keys for "+sh,lines:[`${what} · ${line} · ${money(price)}.`,asks?`${W[3]} — ${sh} believed it.`:`${sh} does not ask where money comes from.`,`Loyalty +${Gf.loy[g]}. ${sh} owes you a favour${sp&&okWho207(sp)?", and so does "+short22(sp):""} (Family & Crew › People › Favours).`,moved?sh+" has a household of their own now.":""].filter(Boolean)});}catch(e){}
+		toast(`🎁 ${sh} has the keys: loyalty +${Gf.loy[g]}, a favour owed.`);}
+	else{addTrust32(n,-Gf.cold.loy);G.rep.respect=Math.max(0,(G.rep.respect||0)-Gf.cold.resp);
+		log208(`🎁 ${sh}: ${what} at ${line} — ${money(price)}. ${rid==="none"?"No reason given":"The story did not hold"}.`);
+		try{alert({ic:"🥶",cat:"crew",imp:1,title:sh+" took the keys and looked away",lines:[`${what} · ${line} · ${money(price)}.`,rid==="none"?`You gave no reason. ${sh} knows what kind of money buys a house without one.`:`${W[3]} — ${sh} did not believe a word.`,`Loyalty −${Gf.cold.loy}, Respect −${Gf.cold.resp}. No favour: the house is theirs and it is gone.`,moved?sh+" has a household of their own now.":""].filter(Boolean)});}catch(e){}
+		toast(`🥶 ${sh} did not believe it: loyalty −${Gf.cold.loy}.`);}
+	try{renderAll();}catch(e){}return {ok,price,key};}
+/* ---------- the look ---------- */
+function plate208(H,n){const g=H.gift,W=g&&WHY208.find(x=>x[0]===g.r);return `<div class="pl208 w${H.w}"><span class="pn208">${H.no}</span><div class="pa208"><b>${esc(H.st)}</b><span>${esc(H.un)}${H.city&&H.city!==H.un?" · "+esc(H.city):""}</span></div><span class="pt208" data-tip="${esc(H.name+" ("+H.kind+"): room for "+H.rooms+". Worth about "+money(H.val)+".")}">${H.ic}</span>${g?`<span class="pg208 ${g.ok?"":"cold"}" data-tip="${esc("A gift from Luis, "+fmtDate(g.d,1)+" — "+money(g.price)+". "+(W?W[2]:"")+(g.ok?".":": not believed."))}">🎁</span>`:""}</div>`;}
+function chip208(x,n){let ini="";try{ini=short22(x.n).split(" ").map(w=>w[0]).slice(0,2).join("");}catch(e){}const P=x.p,kid=P&&!adult22(P);
+	return `<span class="rc208 ${x.ext?"ext":""} ${kid?"kid":""} ${x.n===n?"me":""}"><i>${esc(ini)}</i>${x.ext?`<b>${esc(x.n)}</b>`:`<b class="pn24" data-p24="${esc(x.n)}">${esc(short22(x.n))}</b>`}<small>${x.age!=null?x.age:""}${x.rel?(x.age!=null?" · ":"")+esc(x.rel):kid?" · child":""}</small></span>`;}
+function roof208(n){const M=mates208(n),key=key208(n);if(key[0]!=="h")return `<div class="rf208"><div class="rl208">${M.map(x=>chip208(x,n)).join("")}</div></div>`;
+	const P=G.fam22.p,S=new Set(M.filter(x=>x.p).map(x=>x.n)),seen=new Set();
+	const node=x=>{if(seen.has(x.n))return "";seen.add(x.n);const sp=x.p&&x.p.sp&&S.has(x.p.sp)&&!seen.has(x.p.sp)?M.find(y=>y.n===x.p.sp):null;if(sp)seen.add(sp.n);const two=[x.n,sp&&sp.n].filter(Boolean),kids=M.filter(c=>c.p&&!seen.has(c.n)&&(c.p.par||[]).some(q=>two.includes(q)));
+		return `<li><div class="rl208">${chip208(x,n)}${sp?`<em>💍</em>${chip208(sp,n)}`:""}</div>${kids.length?`<ul>${kids.map(node).join("")}</ul>`:""}</li>`;};
+	const roots=M.filter(x=>x.p&&!(x.p.par||[]).some(q=>S.has(q))&&!(x.p.inl&&x.p.sp&&S.has(x.p.sp)));let h=roots.map(node).join("");h+=M.filter(x=>x.p&&!seen.has(x.n)).map(node).join("");
+	const ext=M.filter(x=>x.ext);return `<div class="rf208"><ul class="rt208">${h}</ul>${ext.length?`<div class="rl208">${ext.map(x=>chip208(x,n)).join("")}</div>`:""}</div>`;}
+function card208(n){const H=home208(n),M=mates208(n),full=M.length>H.rooms,why=giftSt208(n);
+	return `<div class="hm208" data-hk208="${esc(H.key)}">${plate208(H,n)}<div class="hf208"><span class="${full?"bad":""}" data-tip="${esc(full?"More people than rooms: a grown child moves out sooner.":"Room enough.")}">👥 ${M.length} under the roof · room for ${H.rooms}${full?" · CROWDED":""}</span><span>${H.gift?"🎁 from you, "+fmtDate(H.gift.d,1):"their own"}</span></div><h4 class="hh208">UNDER THIS ROOF</h4>${roof208(n)}<div class="hb208"><button class="btn ghost" data-hm208="${esc(n)}">🏠 OPEN THE HOME</button>${why?"":`<button class="buy g" data-gp208="${esc(n)}">🎁 BUY THEM A HOME</button>`}</div></div>`;}
+function homePop208(n){const H=home208(n),M=mates208(n),full=M.length>H.rooms,V=v208Fix(),why=giftSt208(n),id=H.key[0]==="h"?H.key.slice(2):"";let hn="";try{hn=id?(G.v44.hh[id]||{}).n||"":"";}catch(e){}
+	const out=id?V.out.filter(o=>o.from===id):[],W=H.gift&&WHY208.find(x=>x[0]===H.gift.r);
+	const body=`<div class="hp208" data-hp208="${esc(n)}"><div class="hl208">${plate208(H,n)}
+		<div class="hx208"><div><span>THE HOUSE</span><b>${H.ic} ${esc(H.name)}</b></div><div><span>ROOM FOR</span><b class="${full?"bad":""}">${H.rooms}${full?" — "+M.length+" live here":""}</b></div><div><span>WORTH ABOUT</span><b>${money(H.val)}</b></div><div><span>WHOSE</span><b>${H.gift?"a gift from you":"their own"}</b></div></div>
+		${H.gift?`<p class="hg208 ${H.gift.ok?"":"cold"}">🎁 ${fmtDate(H.gift.d,1)} · ${money(H.gift.price)} · ${W?esc(W[3]):""} ${H.gift.ok?"":"— not believed."}</p>`:""}
+		${full?`<p class="hg208 cold">Too many people for this house. A grown child moves out sooner — or you buy them something bigger.</p>`:""}
+		${why?`<p class="hn208">${esc(why)}</p>`:`<button class="buy g" data-gp208="${esc(n)}">🎁 BUY ${esc(first22(n).toUpperCase())} A HOME</button>`}</div>
+		<div class="hr208"><h4>UNDER THIS ROOF${hn?" · "+esc(hn.toUpperCase()):""}</h4>${roof208(n)}
+		${out.length?`<h4>MOVED OUT</h4><div class="ho208">${out.map(o=>`<span><b class="pn24" data-p24="${esc(o.n)}">${esc(short22(o.n))}</b> · ${fmtDate(o.d,1)}${o.w?" · with "+esc(short22(o.w)):""}${o.why==="gift"?" · your gift":o.why==="crowd"?" · the house was full":""}</span>`).join("")}</div>`:""}</div></div>`;
+	return pop62("home208",{ic:"🏠",kick:"THE HOME",title:esc(H.addr)+" "+ii(HOW208),w:1500,cls:"hw208",body});}
+let GS208=null;
+function giftPop208(n){const why=giftSt208(n);if(why){toast(why);return null;}const H=home208(n),GEO=geo208();if(!GEO.length)return null;
+	let s0=GEO.find(x=>x.cities.some(c=>c.n===H.city))||GEO[0],c0=s0.cities.find(c=>c.n===H.city)||s0.cities[0];
+	GS208={n,st:s0.n,city:c0.n,u:c0.units.includes(H.u)?H.u:c0.units[0],k:H.k,tr:H.tr,r:""};const asks=clean208(n),sh=short22(n);let sp="";try{sp=spouse44(n)||"";}catch(e){}
+	const fit=()=>{const S=GS208,L=rows208(S.k,S.u);if(!L.some(x=>x[0]===S.tr))S.tr=L[L.length-1][0];};fit();
+	const m=pop62("gift208",{ic:"🎁",kick:"BUY THEM A HOME",title:esc(sh)+" "+ii(HOW208),w:1800,cls:"gw208",body:`<div class="gp208" data-gq208="${esc(n)}"></div>`}),box=m.querySelector(".gp208");
+	const draw=()=>{const S=GS208,St=GEO.find(x=>x.n===S.st)||GEO[0],C=St.cities.find(c=>c.n===S.city)||St.cities[0],price=price208(S.k,S.tr),I=unitInfo208(S.u),can=clean()+G.dirty>=price,L=rows208(S.k,S.u),row=row208(S.k,S.tr),Pk=kind208(S.k),g=grade208(price);
+		box.innerHTML=`<div class="gc208"><h4>1 · WHERE</h4><div class="gl208"><label><span>STATE</span><select data-gs208="st">${GEO.map(x=>`<option value="${esc(x.n)}" ${x.n===St.n?"selected":""}>${esc(x.n)} (${x.cities.length})</option>`).join("")}</select></label>
+			<label><span>CITY</span><select data-gs208="city">${St.cities.map(c=>`<option value="${esc(c.n)}" ${c.n===C.n?"selected":""}>${esc(c.n)}</option>`).join("")}</select></label>
+			<label><span>DISTRICT</span><select data-gs208="u">${C.units.map(u=>{const J=unitInfo208(u);return `<option value="${esc(u)}" ${u===S.u?"selected":""}>${esc(J.n)}${J.w?" · "+"$".repeat(J.w):""}</option>`;}).join("")}</select></label></div>
+			<h4>2 · WHAT KIND OF ESTATE</h4><div class="gk208">${PROP22.map(P=>`<button class="${P.id===Pk.id?"on":""}" data-gk208="${esc(P.id)}"><i>${P.ic}</i><b>${esc(P.n)}</b></button>`).join("")}</div>
+			<h4>3 · WHICH ONE${I.w?` <small>${esc(I.n)} sells up to step ${Math.min(5,I.w+1)}</small>`:""}</h4><div class="gt208">${Pk.rows.map(x=>{const ok=L.includes(x);return `<button class="${x[0]===S.tr?"on":""} ${ok?"":"no"}" data-gt208="${x[0]}" ${ok?"":`data-no208="1" data-tip="${esc("Not sold in "+I.n+": the district is not rich enough.")}"`}><b>${esc(x[1])}</b><small>room for ${rooms208(Pk.id,x[0])}</small><span>${money(price208(Pk.id,x[0]))}</span></button>`;}).join("")}</div></div>
+			<div class="gc208"><h4>4 · WHAT YOU SAY ABOUT THE MONEY</h4><p class="ga208 ${asks?"ask":""}">${asks?`⚠️ ${esc(sh)} wants no drug or blood money. Pick a story the price can carry.`:`${esc(sh)} does not ask where money comes from. Any word will do.`}</p>
+			<div class="gr208">${WHY208.map(W=>{const p=Math.round(believe208(n,W[0],price)*100);return `<button class="${W[0]===S.r?"on":""} ${asks?(p>=60?"g":p>=35?"m":"r"):"g"}" data-gr208="${W[0]}" data-tip="${esc(W[3]+(asks&&W[5]?"\nCarries a house up to "+money(W[5])+".":""))}"><i>${W[1]}</i><b>${esc(W[2])}</b><span>${asks?p+" in 100":"fine"}</span></button>`;}).join("")}</div>
+			<div class="gs208"><p>${S.r?esc((WHY208.find(x=>x[0]===S.r)||[])[3]||""):"Pick what you tell them — or 🤐 no reason."}</p><p><b>${esc(I.n)}${I.city!==I.n?", "+esc(I.city):""}</b> · ${Pk.ic} ${esc(row[1])} · room for ${rooms208(S.k,S.tr)} · <b>${money(price)}</b></p><p>Believed: loyalty +${V208.gift.loy[g]}, ${esc(SZ207[V208.gift.fav[g]][1].toLowerCase())}${sp&&okWho207(sp)?" (and one from "+esc(short22(sp))+")":""}.</p>
+			<button class="buy g" data-gf208="${esc(n)}" ${S.r&&can?"":"disabled"}>${!S.r?"PICK WHAT YOU SAY":can?"🎁 HAND OVER THE KEYS — "+money(price):"NOT ENOUGH MONEY"}</button></div></div>`;};
+	box.addEventListener("change",e=>{const x=e.target.closest("[data-gs208]");if(!x)return;const S=GS208,f=x.dataset.gs208;if(f==="st"){S.st=x.value;const St=GEO.find(y=>y.n===S.st)||GEO[0];S.city=St.cities[0].n;S.u=St.cities[0].units[0];}else if(f==="city"){S.city=x.value;const St=GEO.find(y=>y.n===S.st)||GEO[0];S.u=(St.cities.find(c=>c.n===S.city)||St.cities[0]).units[0];}else S.u=x.value;fit();draw();});
+	box.addEventListener("click",e=>{const b=e.target.closest("[data-gk208],[data-gt208],[data-gr208]");if(!b||b.dataset.no208)return;const D=b.dataset,S=GS208;if(D.gk208)S.k=D.gk208;else if(D.gt208!=null)S.tr=+D.gt208;else if(D.gr208)S.r=D.gr208;fit();draw();});
+	draw();return m;}
+/* ---------- on the file ---------- */
+{const _e=est49;est49=function(n){let h=_e.apply(this,arguments);try{if(MAPWIN)return h;h=h.replace(/<div class="es49"><b>[^<]*<\/b><small>lives here[\s\S]*?<\/small><\/div>/,"").replace('<p class="mu49">No home or property of their own on our books.</p>',"");h=card208(n)+h;}catch(e){console.warn("v208",e);}return h;};}
+{const _l=lay49;lay49=function(n){const r=_l.apply(this,arguments);try{const s=$('#modal .pop.pf49 .bt49[data-pan49="e"] small');if(s&&!MAPWIN){const H=home208(n);s.textContent=H.addr+" · "+H.un;}}catch(e){}return r;};}
+{const _p=pf40;pf40=function(n){const r=_p.apply(this,arguments);try{const tb=$("#modal .tb40");if(tb&&!MAPWIN&&!tb.querySelector(".hc208")){const H=home208(n);tb.insertAdjacentHTML("beforeend",`<span class="hc208" data-hm208="${esc(n)}" data-tip="${esc("Lives at "+H.line+".\n"+H.name+(H.gift?" — a gift from you.":".")+"\n\nClick to open the home.")}">🏠 ${esc(H.addr)}</span>`);}}catch(e){}return r;};}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-hm208],[data-gp208],[data-gf208]");if(!t||t.disabled)return;const D=t.dataset;
+	if(D.hm208){e.stopPropagation();homePop208(D.hm208);}else if(D.gp208){e.stopPropagation();giftPop208(D.gp208);}
+	else if(D.gf208&&GS208&&GS208.n===D.gf208&&GS208.r){const S=GS208,r=gift208(S.n,S.u,S.k,S.tr,S.r);if(r){GS208=null;$("#modal").classList.remove("on");try{prof24(S.n);}catch(x){}}}});
+DEAL72.push(["[data-gf208]",b=>{const S=GS208;if(!S||!S.r)return null;const price=price208(S.k,S.tr),I=unitInfo208(S.u),W=WHY208.find(x=>x[0]===S.r),asks=clean208(S.n),p=Math.round(believe208(S.n,S.r,price)*100),g=grade208(price);
+	return {ic:"🎁",kick:"A HOME",title:short22(S.n),who:row208(S.k,S.tr)[1]+" · "+I.n+(I.city!==I.n?", "+I.city:""),lines:[["The house",price]],pay:price,tiles:[["You say",W[2]],["Believed",asks?p+" in 100":"never asks"],["If believed","loyalty +"+V208.gift.loy[g]+", a favour"],["If not","loyalty −"+V208.gift.cold.loy+", Respect −"+V208.gift.cold.resp]],ok:"HAND OVER THE KEYS"};}]);
+try{["crew|Favours","crew|Family"].forEach(k=>{if(TUTOR[k]&&TUTOR[k].indexOf("HOMES.")<0)TUTOR[k]+="\n"+HOW208;});}catch(e){}
+/* ===================== end v208 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -49684,6 +49853,86 @@ body.fs81b #mo182{visibility:hidden!important}
 .fv207 .ii{font-size:13px!important}
 :is(#modal,body).v47 .view.page table.tb207 th{font-size:13px!important}
 /* end v207 css */
+
+/* v208: homes */
+.pl208{position:relative;display:flex;align-items:center;gap:16px;padding:12px 18px;border:2px solid #c9a24a;border-radius:10px;background:linear-gradient(135deg,#14202e,#0c141d 60%,#1a2a3a);box-shadow:inset 0 0 0 1px rgba(255,226,168,.18),0 3px 10px rgba(0,0,0,.45);overflow:hidden;color:#f3e6c8}
+.pl208::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,236,190,.22),transparent);transform:translateX(0);animation:sh208 5s ease-in-out infinite;pointer-events:none}
+@keyframes sh208{0%,60%{transform:translateX(0)}100%{transform:translateX(520%)}}
+@media (prefers-reduced-motion:reduce){.pl208::after{animation:none;opacity:0}}
+.pl208.w4,.pl208.w5{background:linear-gradient(135deg,#2a2110,#15100a 60%,#3a2c12)}
+.pn208{font:700 40px Georgia,serif;letter-spacing:2px;color:#ffe2a8;text-shadow:0 1px 0 #000,0 0 14px rgba(255,200,90,.35);line-height:1}
+.pa208{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.pa208 b{font:700 20px Georgia,serif;color:#fff3d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa208 span{font-size:14px;letter-spacing:1px;text-transform:uppercase;color:#d9c08a}
+.pt208{font-size:34px;line-height:1}
+.pg208{font-size:22px;padding:2px 8px;border:1px solid #c9a24a;border-radius:14px;background:rgba(90,58,18,.6)}
+.pg208.cold{border-color:#7fa6c9;background:rgba(30,50,70,.7)}
+.hm208{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.hf208{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--ink2)}
+.hf208 .bad{color:#b3261e;font-weight:bold}
+.hb208{display:flex;gap:10px;flex-wrap:wrap}
+.hh208{margin:6px 0 0;font-size:15px;letter-spacing:1px;color:var(--gold2)}
+.hc208{display:inline-block;margin-left:8px;padding:2px 10px;border:1px solid #6f8fb0;border-radius:11px;font-size:13px;letter-spacing:.5px;color:#d7e6f5;background:rgba(20,36,54,.6);cursor:pointer;white-space:nowrap}
+.hc208:hover{border-color:#ffe2a8;color:#fff}
+.hp208{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px;align-items:start}
+.hl208{display:flex;flex-direction:column;gap:12px}
+.hx208{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hx208 div{padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:rgba(40,26,18,.5);display:flex;flex-direction:column;gap:2px}
+.hx208 span{font-size:12px;letter-spacing:1px;color:var(--gold2)}
+.hx208 b{font-size:17px;color:var(--ink)}
+.hx208 b.bad{color:#ff9a8a}
+.hg208{margin:0;padding:8px 12px;border-left:3px solid var(--gold);background:rgba(90,58,18,.3);font-size:15px;color:var(--ink)}
+.hg208.cold{border-left-color:#ff9a8a;background:rgba(90,30,24,.3)}
+.hn208{margin:0;font-size:15px;color:var(--ink)}
+.hr208 h4{margin:0 0 8px;font-size:16px;letter-spacing:1px;color:var(--gold2)}
+.hr208 h4:not(:first-child){margin-top:16px}
+.rf208{display:flex;flex-direction:column;gap:8px}
+.rt208,.rt208 ul{list-style:none;margin:0;padding:0}
+.rt208 ul{margin:6px 0 0 26px;padding-left:16px;border-left:2px solid rgba(201,162,74,.5);display:flex;flex-direction:column;gap:6px}
+.rt208>li{margin-bottom:8px}
+.rl208{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rl208 em{font-style:normal;font-size:16px}
+.rc208{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border:1px solid var(--line);border-radius:22px;background:rgba(40,26,18,.6)}
+.rc208 i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--gold);background:#2a1a10;font:700 13px Georgia,serif;color:#ffe2a8}
+.rc208 b{font-size:15px;color:var(--ink)}
+.rc208 small{font-size:13px;color:var(--ink2)}
+.rc208.me{border-color:var(--gold);box-shadow:0 0 0 1px rgba(255,226,168,.35)}
+.rc208.kid i{border-color:#7bd88f}
+.rc208.ext{border-style:dashed}
+.ho208{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--ink)}
+.gp208{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
+.gc208 h4{margin:0 0 8px;font-size:16px;letter-spacing:1px;color:var(--gold2)}
+.gc208 h4:not(:first-child){margin-top:16px}
+.gt208,.gr208{display:flex;flex-wrap:wrap;gap:6px}
+.gl208{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gl208 label{display:flex;flex-direction:column;gap:3px}
+.gl208 span{font-size:12px;letter-spacing:1px;color:var(--gold2)}
+.gl208 select{font-size:15px;padding:7px 10px;background:#1a110d;color:var(--ink);border:1px solid var(--line);border-radius:8px;min-width:0}
+.gk208{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.gk208 button{display:flex;align-items:center;gap:8px;text-align:left}
+.gk208 i{font-style:normal;font-size:22px}
+.gk208 b{font-size:14px}
+.gc208 h4 small{font-size:13px;color:var(--ink2);letter-spacing:0;margin-left:8px;font-weight:normal}
+.gt208 button.no{opacity:.4;cursor:not-allowed}
+.gp208 button:not(.buy){cursor:pointer;border:1px solid var(--line);border-radius:8px;background:rgba(40,26,18,.6);color:var(--ink);font-size:14px;padding:6px 10px;transition:transform .12s}
+.gp208 button:not(.buy):hover{transform:translateY(-1px);border-color:var(--gold)}
+.gp208 button.on{border-color:#ffe2a8;background:rgba(120,82,24,.65);box-shadow:0 0 10px rgba(255,200,90,.3)}
+.gt208 button{flex:1;min-width:130px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 8px!important}
+.gt208 b{font-size:16px}
+.gt208 small{font-size:13px;color:var(--ink2)}
+.gt208 span{font-size:16px;color:#ffe2a8;font-weight:bold}
+.ga208{margin:0 0 8px;font-size:15px;color:var(--ink)}
+.ga208.ask{padding:6px 10px;border-left:3px solid #ff9a8a;background:rgba(90,30,24,.3)}
+.gr208{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.gr208 button{display:flex;align-items:center;gap:8px;text-align:left}
+.gr208 i{font-style:normal;font-size:22px}
+.gr208 b{flex:1;font-size:14px}
+.gr208 span{font-size:13px;font-weight:bold}
+.gr208 .g span{color:#7bd88f}.gr208 .m span{color:#ffd98a}.gr208 .r span{color:#ff9a8a}
+.gs208{margin-top:14px;padding:10px 12px;border:1px solid var(--gold);border-radius:8px;background:rgba(90,58,18,.25)}
+.gs208 p{margin:0 0 6px;font-size:15px;color:var(--ink)}
+.gs208 .buy{width:100%;font-size:16px}
+/* end v208 css */
 
 
 
