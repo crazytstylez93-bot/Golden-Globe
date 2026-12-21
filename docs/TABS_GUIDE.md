@@ -112,7 +112,7 @@ Operations is everything you own and produce. It lists your buildings, split bet
 | The Flow | (v37, replaces Street Lines) Filters All · Continent · Land/State · City · District (red TBA where nothing lies below). One row per set: warehouse or pickup → trap house (hidden kg per product, fixed by type) → bagging rooms (HIRE / FILL / ✕) → runner (＋ RUNNER buys a car and a driver) → ⭐ commander of the city + 🎖️ lieutenant of the set (red when a set of 3+ lacks them) → the crews, empty seats and ADD. A full house says "⚠ full — corners sell X%". |
 | Street Prices | Price index per drug and city; your sales, busts, the crackdown and shipments move LA's price. |
 | ~~Distribution~~ | (v36) The demand report — removed in v125 (the owner). |
-| Drug Prices | (v36) A fold per product: purity tiers (wholesale, street value, street price, multiplier, LA today), buy here / sell there between hub cities, the profit matrix of a crew line; the Crew Progression Tracker and the summary snapshot. |
+| Drug Prices | (v36; v197: one product open at a time, the profit matrix beside the tiers) A fold per product: purity tiers (wholesale, street value, street price, multiplier, LA today), buy here / sell there between hub cities, the profit matrix of a crew line; the Crew Progression Tracker and the summary snapshot. |
 | Production | The whole chain at a glance, with the bottleneck step in red. |
 | Stash & Inventory | What you hold in LA and abroad; sell to a fence (50%) or a wholesale buyer (80%), ship stock home. |
 | Expansion | Cities outside LA, one 10-step story chain each, adding monthly income and ⚡. |

@@ -2066,7 +2066,7 @@ details.lb33.dd36>summary{grid-template-columns:44px minmax(150px,260px) 1fr min
 <script>
 /* ================= GOLDEN GLOBE — DATA ================= */
 "use strict";
-const BUILD_ID = "v121b (2026-12-09)";
+const BUILD_ID = "v197 (2026-12-21)";
 
 /* ---------- products (US DISTRIBUTION TAB / PRODUCTION INFO) ---------- */
 const PRODUCTS = [
@@ -14789,12 +14789,13 @@ function pricePage36(){const O=G.ui.p36||(G.ui.p36={coke:1});let h=head10("ops",
 		if(g)b+=`<p class="as36">🔀 Buy here, sell there — cheapest now <b>${esc(g.lo[0])}</b> (×${g.lo[1].toFixed(2)}), dearest <b>${esc(g.hi[0])}</b> (×${g.hi[1].toFixed(2)}): ${money(Math.round((g.hi[1]-g.lo[1])*P.tiers[Math.min(1,P.tiers.length-1)][0]))} a kg at the ${P.tiers.length>1?PURITY[1]:"single"} tier before transport.</p>`;
 		if(CREW_LINES[P.id]){const rows=[];CREW_LINES[P.id].forEach((a,i)=>{const pur=P.id==="crack"?0:Math.floor(i/2),tr=P.id==="crack"?i:i%2,L=lineInfo(P.id,pur,tr),t=P.tiers[pur],gross=Math.round(L.out*(P.unit==="pill"?t[2]:t[1]));
 				rows.push([P.id==="crack"?"single":PURITY[pur],tr?"💊💊":"💊",money(L.startup),num(L.out)+(P.unit==="pill"?" pills":P.unit==="ml"?" L":" kg"),money(gross),`<span class="bad">${money(-(gross-L.net))}</span>`,`<span class="ok">${money(L.net)}</span>`]);});
-			b+=`<h4>💸 Profit matrix — a crew line a month ${ii("From the game's crew lines (the dossier's Drug Profit Matrix, reconciled): start-up, monthly output, the street value of that output at the purity, the crew's payout (street value − your net) and your net.")}</h4>`+T(["Purity","Tier","Start-up","Output","Street value","Crew payout","Your net"],rows);}
+			/* v197 (in place): the matrix stands beside the tiers, so an open drug is half as tall and keeps its text size */
+			b=`<div class="dg197"><div>${b}</div><div><h4>💸 Profit matrix — a crew line a month ${ii("From the game's crew lines (the dossier's Drug Profit Matrix, reconciled): start-up, monthly output, the street value of that output at the purity, the crew's payout (street value − your net) and your net.")}</h4>`+T(["Purity","Tier","Start-up","Output","Street value","Crew payout","Your net"],rows)+`</div></div>`;}
 		h+=`<details class="lb33 dp36" data-p36="${P.id}" ${O[P.id]?"open":""}><summary><span class="li33">💊</span><b>${esc(P.n)}</b><span>${P.tiers.length} tier${P.tiers.length>1?"s":""} · ${money(P.tiers[0][0])} – ${money(P.tiers[P.tiers.length-1][0])} ${P.unit==="pill"?"a lot":"/ kg"} wholesale</span><em>LA ×${ix.toFixed(2)}</em></summary><div class="dpb36">${b}</div></details>`;});
 	LC57_FICTION.forEach(k=>{const P=PRODUCTS.find(p=>p.id===k);if(!P)return;const b=T(["Purity tier","Name","Game wholesale value","Game street value","Game unit price","Multiplier"],P.tiers.map((t,i)=>[PURITY[i],esc(t[3]||"—"),money(t[0]),money(t[1]),money(t[2])+" / "+P.unit,k==="qp"?"×"+(i+1).toFixed(1):"—"]));h+=`<details class="lb33 dp36" data-p36="${k}" ${O[k]?"open":""}><summary><span class="li33">${k==="qp"?"👑":k==="gr"?"🟡":"🧴"}</span><b>${esc(P.n)}</b><span>4 fictional catalog tiers</span><em>${productKnown56(k)?"Discovered":"🔒 Not discovered"}</em></summary><div class="dpb36">${b}</div></details>`;});
 	 h+=`<h3>🧗 Crew Progression Tracker ${ii("Crew experience levels are separate from product purity and line tiers. These thresholds come from the existing crew progression system.")}</h3>`+T(["Level","Required XP","Status","Next level"],LVL24.map((xp,i)=>["⭐".repeat(i+1)+" Level "+(i+1),num(xp),i===0?"Starting level":i===LVL24.length-1?"Maximum level":"Promoted",i+1<LVL24.length?num(LVL24[i+1])+" XP":"—"]));
 	return h;}
-function priceBind36(){$$("[data-p36]").forEach(d=>d.addEventListener("toggle",()=>{G.ui.p36=G.ui.p36||{};G.ui.p36[d.dataset.p36]=d.open?1:0;}));}
+function priceBind36(){$$("[data-p36]").forEach(d=>d.addEventListener("toggle",()=>{G.ui.p36=G.ui.p36||{};G.ui.p36[d.dataset.p36]=d.open?1:0;/* v197 (in place): one drug open at a time */if(d.open)$$("[data-p36][open]").forEach(x=>{if(x!==d)x.open=false;});}));}
 
 /* =================================================================================================
    THE SECTIONS, the tiles, the tutorials, the day
@@ -25535,7 +25536,7 @@ function sort82(L,cat){const U=G.ui.rk82||{},s=U.s||"p";if(s==="p")return L;cons
 function deals82(o){const k=o.fac||o.id,D=dl24();return (D.deals||[]).filter(d=>d.sup===k&&d.st==="on").length+((G.v36||{}).ord||[]).filter(x=>x.org===o.id||(o.fac&&x.fac===o.fac)).length+(G.deals2||[]).filter(d=>d.f===k).length;}
 function card82(r,max,cat){
 	if(r.us){const go=cat==="cartel"?"crew|Organigram":"crew|Street Crews";return `<div class="rc82 us" style="--fc:#e2c271"><button class="rh82" data-go82="${go}"><span class="rk82">#${r.rank}</span><i class="em82">${r.em}</i><span class="tx82"><b>${esc(r.n)}</b><small>${esc(r.sub)}</small></span><u class="rl82 gold">OURS</u></button>
-		<div class="pb82"><i style="width:${max?clamp(r.p/max*100,2,100):2}%"></i><u>${num(Math.round(r.p))} power</u></div>
+		<div class="pb82"><i style="width:${max?clamp(r.p/max*100,2,100):2}%"></i><u>${num(Math.round(r.p))}<span class="pw197"> power</span></u></div>
 		<div class="rr82 x1"><span>GROWS BY</span><b>${cat==="cartel"?"hubs, your Underworld name, affiliates, the family's power":"corner crews, flipped sets and gang crews"}</b></div>
 		<div class="rf82">${btn62(cat==="cartel"?"⛪ THE ORGANIGRAM":"🦴 OUR CREWS","gd62","",`data-go82="${go}"`)}</div></div>`;}
 	const o=r.o,k=o.fac||(o.cr?o.id:null),F=k&&FAC[k]||{},c=F.c||(o.kind==="biker"?"#9aa0a8":o.kind==="syn"?"#c9a24a":"#b0483c"),rel=r.rel,w=rel==null?["NO DEALINGS","dim"]:relW62(rel);
@@ -25544,7 +25545,7 @@ function card82(r,max,cat){
 	const where=la.length?la.length+" LA district"+(la.length===1?"":"s")+(cities.length>1?" · "+cities.length+" cities":""):cities.length?cities.slice(0,3).join(", ")+(cities.length>3?" +"+(cities.length-3):""):F.regions||"—";
 	const open=o.cr?`data-cw82="${esc(o.id)}"`:`data-o34="${esc(o.id)}"`,tier=o.kind==="gang"||o.kind==="biker"?"⚡".repeat(clamp(o.tier||1,1,5)):"T"+(o.tier||"—"),B=o.kind==="biker"&&o.bi!=null?BK34[o.bi]:null;
 	return `<div class="rc82 k-${cat}${wars?" war":""}" style="--fc:${c}"><button class="rh82" ${open}><span class="rk82">#${r.rank}</span><i class="em82">${o.em||"🔫"}</i><span class="tx82"><b>${esc(o.n)}</b><small>${tier}${F.patron&&FAC[F.patron]?" · under "+esc(FAC[F.patron].n):o.kind==="syn"&&F.origin?" · "+esc(F.origin):B?" · "+esc(B[1])+" chapters":""}</small></span><u class="rl82 ${w[1]}">${w[0]}${rel==null?"":" "+(rel>0?"+":"")+Math.round(rel)}</u></button>
-		<div class="pb82"><i style="width:${max?clamp(r.p/max*100,2,100):2}%"></i><u>${num(Math.round(r.p))} power${wars?" · ⚔️ at war":""}</u></div>
+		<div class="pb82"><i style="width:${max?clamp(r.p/max*100,2,100):2}%"></i><u>${num(Math.round(r.p))}<span class="pw197"> power</span>${wars?" · ⚔️ at war":""}</u></div>
 		<div class="rr82 x1"><span>MOVES</span><b>${sells.length?sells.map(p=>esc((PRODUCTS.find(x=>x.id===p)||{n:p}).n)).join(", "):B?esc(String(B[2]).split(",")[0]):"—"}</b></div>
 		<div class="rr82 x1"><span>TRADE</span><b>${dir}${dl?" · "+dl+" deal"+(dl===1?"":"s"):""}</b></div>
 		<div class="rr82 x2"><span>BUYS FROM</span><b>${supTxt39(o)}</b></div>
@@ -44077,6 +44078,12 @@ function v196Fix(){if(!G.v196||typeof G.v196!=="object")G.v196={fix:G===NEW186?1
 function fix196(){try{return v196Fix().fix;}catch(e){return 0;}}
 function ps196(s){const g=G.seed;if(!g)return s;const i=s.indexOf(g);if(i<0)return s;const j=i+g.length;if(s.charCodeAt(j)!==124)return s;let e=s.indexOf("|",j+1);if(e<0)e=s.length;return PT196.has(s.slice(j+1,e))?s.slice(0,i)+V186.seed+s.slice(j):s;}
 /* ===================== end v196 ===================== */
+/* ===== v197: the rule repairs of the tab check (Session 114) — no state, no numbers.
+   Drug Prices: the profit matrix beside the tiers, one drug open at a time (in place: pricePage36, priceBind36);
+   Street Gang Rankings: the bar's text at 10 px (css); Menu: its tutorial ⓘ; About names the build (in place: BUILD_ID). ===== */
+TUTOR["menu|Menu"]="⚙️ Menu: the game itself, not the empire.\n💾 Save: the game saves itself every in-game week; Save now does it at once. Export save writes one file with your pictures in it, Import save reads it back.\n⏱️ Settings: how many seconds a day lasts at ×1, and the text size of every page (100 / 115 / 130 %).\n🤵 Comfort: how often the consigliere whispers, reduced motion, and the tutorials once more.\n🖼️ Pictures: the picture book and 🎞️ Moments, every moment card you have seen.\n🆕 New game starts over on 1 November 2025 — export first if you want to keep this one.\nAbout shows the build and this game's seed.";
+{const _p=PAGES.menu;PAGES.menu=function(){let h=_p.apply(this,arguments);try{if(typeof h==="string"&&!/<h2>[^<]*<span class="ii/.test(h))h=h.replace(/<h2>([^<]*)<\/h2>/,(m,t)=>"<h2>"+t+ii(TUTOR["menu|Menu"]).replace('class="ii','class="ii tut')+"</h2>");}catch(e){console.warn("v197",e);}return h;};}
+/* ===================== end v197 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -48685,6 +48692,18 @@ body.fs81b #mo182{visibility:hidden!important}
 /* v195: the board's fixed seats */
 .po192 .fx195{font:700 15px Georgia,serif;color:#e8d9a8;letter-spacing:.3px}
 /* end v195 css */
+/* v197: the rule repairs of the tab check */
+.dg197{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px;align-items:start}
+.dg197>div>h4:first-child{margin-top:0}
+.pb82 u{font-size:10px}
+/* the smallest card (100 outfits on one view): the power bar stands beside the standing, so nothing is cut; the head stays one button */
+.rg82.w2.nb .rc82{position:relative;padding:3px 8px;gap:2px}
+.rg82.w2.nb .rh82{row-gap:2px;grid-template-rows:26px auto}
+.rg82.w2.nb .em82{width:24px;height:24px;font-size:15px}
+.rg82.w2.nb .rl82{padding:2px 6px}
+.rg82.w2.nb .pb82{position:absolute;right:8px;top:33px;width:36px;height:14px}
+.rg82.w2.nb .pw197{display:none}
+/* end v197 css */
 
 
 

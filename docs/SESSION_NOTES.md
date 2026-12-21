@@ -3368,3 +3368,30 @@ Every area of the map in view — continent, country, state / province, city (a 
 
 **My calls.** Money moved ahead of the prosecutor is safe from that letter (the test already expected it; the game did the opposite). No new version number: three one-line repairs in place.
 
+## Session 114 — the tab check and v197, its rule repairs
+
+**The owner:** "check the whole file fully to see where we can improve according to godlen rules, do not make it more complicated but check each tab and tell me if solmething should stay as it is or it can use improvement to make it more impactfull or fun." Then: "okay lets start with v197".
+
+**The check.** Every page on the rail (148 with the merged old tabs) was opened in a fresh game (day 2) and a mid game (30 buildings, 120 days), measured (height used, words, smallest text, the ⓘ) and pictured: 0 page errors; every page has its ⓘ except Menu.
+
+**What the check got wrong (found while building v197).** It opened a page with `showTab(t);renderPage(t)` in one go. The second fit is then skipped (`MO116`), and four pages read 1 to 32 px too tall (Non-Profits, Goals, Organigram, Conquest). Opened the game's own way (`manage`, a click) they fit at both heights — no repair needed. The cards that lay over the pages in the pictures are the story's result card (it leaves after 11 s), the moment card (a click falls through it; the owner's open point of v182) and Sunday Mass in the bottom strip — all as designed.
+
+**v197 — what was real and is repaired.**
+- **Drug Prices** (Operations › The Flow › Prices): an open drug held two tables one under the other, and the fit shrank its text to 8 px. Now the profit matrix stands beside the tiers, and opening a drug closes the others. Text 13 px on the screen, the page fits.
+- **Street Gang Rankings:** with all 100 outfits on one view every card cut its power bar in half (the card is 71 px, its content 83; at 1294 it is 58). On the smallest card the bar now stands beside the standing and shows the number alone; the head stays one button. The bar's text is 10 px (12 on the screen; it was 9.5).
+- **Menu:** a tutorial ⓘ at the title (`TUTOR["menu|Menu"]`). About said "Golden Globe v121b": `BUILD_ID` had not been set since v121b; it now says v197.
+
+**The list by tab (for v198 and v199; nothing here adds a system).**
+- **Operations — stay:** The Flow, Cargo, the Research tree, Warehouses, Business. **Improve:** Street Fame (a lock line on an empty page: the three golden drugs as locked posters); Safe Houses, Farms, Labs (half empty when new: draw the empty slots large); Estate Market and Ports & Landings (walls of names: cards for the top listings, the rest on a click).
+- **Logistics — stay:** Cargo flow, Distribution, Voyages, Trips. **Improve:** Fleet shop, Contractors, Sea & Air Routes (plain tables: vehicles and contractors are things, so cards); the Logistics Map is half empty.
+- **Family & Crew — stay:** the Family tree, the Dinner table, Church Mass, Hearts, the Organigram, the Bone 17 Tree, the Calendar. **Improve:** Recruiting (11 sections under one sub-tab against "about five"); Who We Know (5,300 words: open on the continents only); Specialists, Poaching, By Job (walls of name boxes: three "best for you now" cards on top); Crew, Lieutenants, Our Estates (30–40 % used: larger cards).
+- **Underworld — stay:** The Table, Kingpins, Motor Clubs, the Connections Board, the ranking cards. **Improve:** Street War, Raids & Taps, Prison List, The List, Inside (a third used and quiet: each drawn as its place, one GO to the next step).
+- **Finances — stay:** The Books, the Budget, Monthly Overview, Risk & Heat, Laundering. **Improve:** The Books has 8 sections and the last run off the row; Stock Market (one line, 38 words: a ticker of movers); Bribe Ledger, Evidence Ledger, Dirty Cash, Trade Deals (about 30 % used); Cases, Officials, Arrangements, Loans, Lawyers (dense text: show little, click for more).
+- **Missions — stay:** Start here, The Path, Master Plans, Jobs, Quests. **Improve:** Goals (900 words: the next three large, the rest folded); Open Projects (888 words).
+- **Codex — stay:** the Guide, the Catalogue, the Press Room. **Improve (last):** the World tables; Story Paths, Journal, Epilogue, Queen's Night (24–40 % used: the story posters).
+- **The Circle:** stay. **Menu:** 22 % used — larger cards (its ⓘ is in).
+- **Recommended order:** v198 the quiet rooms (Street War, Prison List, The List, Inside, Street Fame, the ledgers), v199 less text (Recruiting's sections, Who We Know, Goals, Officials).
+
+**My calls.** One drug open at a time. The smallest ranking card shows the power as a number without the word. No state and no numbers in v197.
+
+**Checked.** `v197.js` 15 checks at 1440 and 1294. The group `look` with `v36`, `v72`, `v82`, `v104`, `tabs2`, `v65`, `v81` at 1440 and at 1294: 32 lines each, all passed, none on a second try; `old` passed. On the way `v79` failed once ("0 of 0 slow clicks arrive"): my first cure gave the card's head `display:contents`, and a button without a box cannot be found or focused — changed to the cure above, `v79` passes. `dup.js` 0 twice; `reach.js` the three kept names. Pictures: Drug Prices and the rankings, each looked at. **Not run:** the full battery (before the next merge); the old-game comparison (no person, name or place was touched).
