@@ -3553,3 +3553,18 @@ Every area of the map in view — continent, country, state / province, city (a 
 - Two bugs of my own caught by the test: a day 0 read as "no day" (a rogue line said twice, a thread that never ended).
 
 **Checked:** `v206.js` 29 checks at 1440 and 1294; the short set of related tests (in the report); `dup.js`; `reach.js`. Not run (the owner's word): the battery, `same25.js`.
+
+### v207 — favours, a spared rat, ears (the owner: "okay now start v207")
+
+- **One ledger** (Family & Crew › People › 🤝 Favours): who owes Luis, whom Luis owes, how big (small · solid · big · a life), why, since when, when it fades. The Circle's old loose favour (`G.v46.owe`) is read into it and spent where it stands.
+- **Favours by themselves:** a promotion (small; solid when it is the first job, the blood oath, or 👑 BY MY WORD), retire with honour (small), bail (solid), a promise kept (small), sparing a rat (a life; a married spouse owes a solid one). A vouch that goes well makes Luis owe a small one.
+- **Calling in.** One of ours: 🤐 swallow it (the next let-go or off-the-paper costs no loyalty), 🗣️ a word with someone close (+10 there), 🕰️ an alibi (solid; the hottest file −15), 🧱 silence (solid; says nothing in a file for 360 days — v206's "talks" goes quiet). An outsider: 🔎 one name now, 👂 become an ear (solid).
+- **Ingratitude:** 2 to 40 in 100 by loyalty (half for a big one, never for a life): the favour is gone, loyalty −5, the ledger counts the ungrateful.
+- **Fades and passes on:** small 360 days, solid 720, big 1,440, a life never; at a death it goes to the spouse or a grown child one size smaller.
+- **The rat.** On the 15th, if somebody of ours is under 35 loyalty, a seeded roll (5 in 100 a candidate, at most three) catches one talking to the police or to a house that dislikes us. The card: 🕊️ SPARE · A LIFE OWED (loyalty +25, the blood +3, made men and commanders −2, fear −1), 👂 SPARE AND TURN (the same, and an ear inside whoever they talked to), 🚪 BANISH, ⚰️ THE BLOOD RULE (v205's ways). Nothing decided in 14 days: Respect −1.
+- **Ears** (Underworld › Meeting Rooms › 👂 Ears): an outfit's ear names one person of the house every 30 days — title, name, where — and takes one question at a time: a seat, or a whole set / plaza (14 days; twice the danger). What an ear names is known on the organisation's tree like anything else we learned. The law's ear tells the next move on every file; an ear in business makes every step of the bridge ×0.8. Found out: 4 in 100 a month (+6 for a question), then loyalty −10, the house −3, deaf for 360 days.
+- **What Luis owes** is called in on the 8th (12 in 100 a month after 30 days): pay 5,000 · 20,000 · 60,000 through the deal sheet (loyalty +4) or refuse / let the day pass (loyalty −8, Respect −1).
+- A child is never in the ledger, never an ear, never the rat.
+- **Not built from the plan:** a loan of a place or a car; favours for a lawyer or the hospital (only bail); new people from a business ear.
+
+**Checked:** `v207.js` 39 checks at 1440 and 1294 (several seeds; one check leaned on luck and was made firm); the short set of related tests (in the report); `dup.js`; `reach.js`. Not run (the owner's word): the battery, `same25.js`.

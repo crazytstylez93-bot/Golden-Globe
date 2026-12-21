@@ -10,7 +10,9 @@ SOCIAL · WHO THEY VOUCH FOR (under Social) · one job tile · ESTATE. Give a jo
 
 A legal title in a police file ties its seat to the file, step by step and by position; one person cannot bring RICO. Code map: v206.
 
-## v207 — favours (next; build only on the owner's word)
+## v207 — favours (built; code map: v207)
+
+Built as written below, except: a loan of a place or a car, a favour for the hospital or a lawyer, and people brought by a business ear are not built.
 
 - **One ledger:** who owes Luis, whom Luis owes, how big, since when, why. Replaces the loose bits (`G.v46.owe`, the contact's "Ask a favour" at trust 70, `G.proj.favours`) by reading them, never by renaming.
 - **What gives a favour by itself:** a promotion up or sideways (a lieutenant or a commander who becomes a made man is a promotion), a promotion BY MY WORD (bigger), a first job, a gifted house (v208), bail / a lawyer / the hospital paid, retire with honour, a kept promise, a word given both ways (v204).
@@ -19,7 +21,7 @@ A legal title in a police file ties its seat to the file, step by step and by po
 - **Informants (the owner, last word):** gangs, cartels and MCs give out **locations and people** of their own house — and Luis can **ask for a specific location or person**, so we find them and get hold of them. One page lists every ear: **Ears**.
 - **The owner liked all of these:** favours fade with time; Luis can owe; a favour passes on to a spouse or an heir; ingratitude (a favour refused costs); a called favour can be refused at a price.
 
-## v208 — homes (after v207)
+## v208 — homes (next; build only on the owner's word)
 
 - **Everyone has a home they own:** house number, street, district. The family mostly in Los Angeles (where they already stand), some in the other California hubs — California only.
 - **The Estate tile** opens the home: the address, its size, who lives there — the household's family tree under the estate.

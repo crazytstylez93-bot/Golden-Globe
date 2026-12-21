@@ -2066,7 +2066,7 @@ details.lb33.dd36>summary{grid-template-columns:44px minmax(150px,260px) 1fr min
 <script>
 /* ================= GOLDEN GLOBE — DATA ================= */
 "use strict";
-const BUILD_ID = "v206 (2026-12-21)";
+const BUILD_ID = "v207 (2026-12-21)";
 
 /* ---------- products (US DISTRIBUTION TAB / PRODUCTION INFO) ---------- */
 const PRODUCTS = [
@@ -44639,6 +44639,205 @@ function warn206(n){const S=both206(n);if(!S.length)return "";const T=live206().
 		if(legal.length){put("b","holds a legal seat: a bridge if busted");put("c","holds a legal seat: a bridge if busted");}if(st)put("h","works the street: a title here is a bridge if busted");}}catch(e){}return m;};}
 try{["fin|Cases","ops|Paper Trail","crew|Made Men"].forEach(k=>{if(TUTOR[k]&&TUTOR[k].indexOf("THE BRIDGE")<0)TUTOR[k]+=" "+HOW206;});}catch(e){}
 /* ===================== end v206 ===================== */
+/* ===================== v207: favours, a spared rat, ears (Session 114) =====================
+   The owner: "i also want to see how we can get favors already and what should give automatic favors" · "Spare someone who
+   ratted to other gangs, cartels, cops should be a big one" · "when going outside the family it should expand into becoming
+   an informant for gangs, cartels or cops or whatever businesses" · "let them give out locations and people information and
+   maybe even looking for specific location or people info from their faction".
+   One ledger (who owes Luis, whom Luis owes, how big, since when, why); favours come by themselves from what Luis does;
+   a favour is called in for something real; outside the family it makes an EAR that names people and places of its house.
+   State G.v207 through v207Fix() (lazy; never filled by newState). Every number in V207 is [PROPOSED]. */
+const V207={fade:[0,360,720,1440,0],price:[0,5000,20000,60000,150000],
+	give:{promo:1,word:2,first:2,made:2,retire:1,bail:2,promise:1,vouch:1,spare:4,spouse:2},
+	call:{base:.45,per:200,min:.02,max:.4,big:.5,loy:5},
+	buy:{quiet:360,word:10,alibi:15,silence:360},
+	ear:{every:30,burn:.04,askBurn:.06,unitX:2,askDays:14,cool:360,rel:3,trust:10,biz:.8,rows:40},
+	rat:{day:15,ch:.05,max:3,loy:35,wait:14,prog:8,spareLoy:25,soft:2,kin:3,fear:1,slide:1},
+	owe:{day:8,ch:.12,after:30,wait:30,loy:4,no:8,resp:1},rows:60};
+const SZ207=[null,["🤝","A small favour"],["🤝","A solid favour"],["🤝","A big favour"],["🩸","A life owed"]];
+const HOW207="🤝 FAVOURS. One ledger: who owes you, whom you owe, how big (small · solid · big · a life), since when and why. "+
+	"They come by themselves: a promotion (small; solid when it is the first job, the blood oath, or given 👑 BY MY WORD), retire with honour (small), bail paid (solid), a promise kept (small), and — the big one — sparing a rat (a life owed; the spouse owes a solid one). When somebody vouches for you and the sit-down goes well, YOU owe a small one. "+
+	"A favour fades (small 360 days · solid 720 · big 1,440; a life never) and passes to the spouse or a grown child one size smaller when its owner dies. "+
+	"CALL IN: one of ours — 🤐 swallow it (the next let-go or off-the-paper costs no loyalty), 🗣️ a word with someone close (+10 loyalty there), 🕰️ an alibi (solid: the hottest file −15), 🧱 silence (solid: stands in a file and says nothing for 360 days). An outsider — 🔎 one name now, or 👂 become an ear (solid). "+
+	"Somebody low on loyalty may refuse (2 to 40 in 100; half for a big favour, never for a life): the favour is gone and so are 5 points of loyalty. What YOU owe is called in sooner or later: pay (5,000 · 20,000 · 60,000) or refuse (loyalty −8, Respect −1). [PROPOSED numbers]";
+const HOWE207="👂 EARS. An outsider who owes you a solid favour becomes an ear inside the house they belong to. A gang, cartel or MC ear names one person of that house every 30 days — title, name and where they sit — and takes a question: 🔎 a seat you choose (14 days) or 📍 a whole set or plaza (14 days, twice the danger). "+
+	"An ear with the law tells the next move on every file. An ear in business makes the books harder to read: every step of 🌉 THE BRIDGE ×0.8. "+
+	"Each month an ear can be found out (4 in 100; +6 for a question, twice for a whole set): the ear is gone, loyalty −10, that house −3, and they will not listen again for 360 days. A spared rat can be turned: an ear inside whoever they talked to. [PROPOSED numbers]";
+function v207Fix(){if(!G.v207)G.v207={fav:[],seq:0,once:{},ears:{},rat:null,spared:{},quiet:{},sil:{},cool:{},ungr:{},log:[],last:-1};const V=G.v207;
+	if(!Array.isArray(V.fav))V.fav=[];if(!Array.isArray(V.log))V.log=[];["once","ears","spared","quiet","sil","cool","ungr"].forEach(k=>{if(!V[k]||typeof V[k]!=="object")V[k]={};});V.seq=V.seq||0;return V;}
+function log207(t){const V=v207Fix();V.log.push({d:Math.floor(G.t),t});if(V.log.length>40)V.log.splice(0,V.log.length-40);}
+function okWho207(n){if(!n||n==="Luis Virelli")return false;try{const W=who24(n),K=kind40(n,W);if(K==="minor"||K==="dead"||K==="luis")return false;if(W.fam&&!adult22(W.fam))return false;}catch(e){}return true;}
+/* inside (ours, the grown family) or outside (an outfit, the law, business) */
+function kind207(n){try{if(G.crew.includes(n)||(G.made||{})[n])return "in";const P=G.fam22&&G.fam22.p&&G.fam22.p[n];if(P)return "in";}catch(e){}
+	let o="";try{o=oid204(n);}catch(e){}if(o)return "out";let j="";try{const R=rg118(n);j=(R?jobOf118(R):"")+" "+(R&&R.tag||"")+" "+(R&&R.src||"");}catch(e){}
+	return /police|detective|officer|sheriff|judge|prosecutor|attorney|marshal|agent|law\b|clerk|warden|guard/i.test(j)?"law":"biz";}
+/* ---------- the ledger ---------- */
+function add207(n,dir,sz,why,key){if(!okWho207(n))return null;const V=v207Fix();if(key){if(V.once[key]!=null)return null;V.once[key]=Math.floor(G.t);}
+	const f={id:"f"+(++V.seq),n,dir,sz:Math.max(1,Math.min(4,sz)),why,d:Math.floor(G.t)};V.fav.push(f);if(V.fav.length>V207.rows){const i=V.fav.findIndex(x=>x.sz<4&&!x.ask);V.fav.splice(i<0?0:i,1);}
+	log207(dir==="in"?`${SZ207[f.sz][0]} ${short22(n)} owes you ${SZ207[f.sz][1].toLowerCase()}: ${why}`:`🫴 You owe ${short22(n)} ${SZ207[f.sz][1].toLowerCase()}: ${why}`);
+	try{if(!MAPWIN)toast(dir==="in"?`${SZ207[f.sz][0]} ${short22(n)} owes you ${SZ207[f.sz][1].toLowerCase()}.`:`🫴 You owe ${short22(n)} ${SZ207[f.sz][1].toLowerCase()}.`);}catch(e){}return f;}
+/* the old loose favour of the Circle (G.v46.owe) is read, never moved */
+function led207(){const V=v207Fix(),L=V.fav.slice();try{Object.keys((G.v46&&G.v46.owe)||{}).forEach(n=>{if(G.v46.owe[n]&&okWho207(n))L.push({id:"o46|"+n,n,dir:"in",sz:1,why:"an old favour from the Circle",d:null,old:1});});}catch(e){}return L;}
+function fav207(id){return led207().find(f=>f.id===id)||null;}
+function owes207(n){return led207().filter(f=>f.n===n&&f.dir==="in").sort((a,b)=>b.sz-a.sz);}
+function use207(id){const V=v207Fix();if(/^o46\|/.test(id)){try{delete G.v46.owe[id.slice(4)];}catch(e){}return;}const i=V.fav.findIndex(f=>f.id===id);if(i>=0)V.fav.splice(i,1);}
+function until207(f){const d=V207.fade[f.sz];return f.d==null||!d?null:f.d+d;}
+function heir207(n){try{const P=G.fam22.p,p=P[n];if(!p)return "";const ok=x=>x&&x!=="Luis Virelli"&&P[x]&&P[x].dd==null&&adult22(P[x]);if(ok(p.sp))return p.sp;const sp=Object.keys(P).find(x=>P[x].sp===n&&ok(x));if(sp)return sp;
+	return Object.keys(P).find(x=>(P[x].par||[]).includes(n)&&ok(x))||"";}catch(e){return "";}}
+function pass207(n){const V=v207Fix(),h=heir207(n);V.fav=V.fav.filter(f=>{if(f.n!==n)return true;if(h&&f.sz>1){f.n=h;f.sz--;f.why+=" (passed on from "+short22(n)+")";delete f.ask;log207(`🕯️ ${short22(n)} is gone: the favour passes to ${short22(h)}`);return true;}return false;});delete V.ears[n];}
+function fade207(day){const V=v207Fix();let n=0;V.fav=V.fav.filter(f=>{const u=until207(f);if(u!=null&&day>u&&!f.ask){n++;log207(`⌛ Faded: ${short22(f.n)} — ${f.why}`);return false;}return true;});
+	[V.quiet,V.sil,V.cool].forEach(M=>Object.keys(M).forEach(k=>{if(M[k]<day)delete M[k];}));
+	if(n)alert({ic:"⌛",cat:"crew",title:`${n} favour${n===1?" has":"s have"} faded`,lines:["A favour does not keep for ever: small 360 days, solid 720, big 1,440. Family & Crew › People › Favours."]});}
+/* ---------- what a favour buys ---------- */
+function hot207(skip){let best=null;try{openCases().forEach(c=>{if(typeof on142==="function"&&!on142(c))return;if(skip&&inFile206(c).has(skip))return;if(!best||c.stage*100+c.prog>best.stage*100+best.prog)best=c;});}catch(e){}return best;}
+function mine207(n){try{return openCases().filter(c=>inFile206(c).has(n));}catch(e){return [];}}
+function close207(n){let best="",bv=999;try{ties118(n).forEach(t=>{const x=t.x;if(!x||x===n||!okWho207(x))return;if(!(G.crew.includes(x)||CONTACTS.some(c=>c[0]===x)||(G.fam22.p||{})[x]))return;const v=trustOf32(x);if(v<bv){bv=v;best=x;}});}catch(e){}return best;}
+/* an outfit's next unknown seat: the ear's own set first, then from the top down */
+function seats207(org,n){const B=tree118bOf(org);if(!B)return [];let u0=-2;try{const F=find118b(n);if(F&&F.B===B&&F.i>=0)u0=B.seats[F.i].u;}catch(e){}const out=[];
+	B.seats.forEach((s,i)=>{const k=holder118b(B,i);if(k<0)return;let kn=false;try{kn=known118b(B,k,i);}catch(e){}if(kn)return;let nm="";try{nm=name118b(B,k);}catch(e){}if(nm===n)return;out.push({i,u:s.u,r:s.r,own:s.u===u0?0:1});});
+	return out.sort((a,b)=>a.own-b.own||a.r-b.r||a.i-b.i);}
+function seatTxt207(B,i){const s=B.seats[i];let t="",u="";try{t=title118b(B,s.r);}catch(e){}try{u=s.u>=0&&B.units[s.u]?unm118b(B.units[s.u]):"the top of the house";}catch(e){}return {t,u};}
+function tell207(org,i,by,how){const B=tree118bOf(org);if(!B||!B.seats[i])return "";const k=holder118b(B,i);if(k<0)return "";learnSeat118b(B,i,how||"an ear");const X=seatTxt207(B,i);let nm="";try{nm=name118b(B,k);}catch(e){}
+	const t=`${X.t} of ${B.n}: ${nm} — ${X.u}`;log207(`👂 ${short22(by)}: ${t}`);return t;}
+const WHAT207={
+	quiet:{ic:"🤐",l:"Swallow it",need:1,side:"in",say:"The next time they are let go or taken off the paper it costs no loyalty (360 days).",st:n=>G.crew.includes(n)?"":"Not one of our crew.",
+		go:n=>{v207Fix().quiet[n]=Math.floor(G.t)+V207.buy.quiet;return "will swallow the next demotion without a word.";}},
+	word:{ic:"🗣️",l:"A word with someone close",need:1,side:"in",say:"They speak for you to the person close to them who trusts you least: loyalty +10 there.",st:n=>close207(n)?"":"Nobody close to them that we know.",
+		go:n=>{const x=close207(n);addTrust32(x,V207.buy.word);return `spoke to ${short22(x)}: loyalty +${V207.buy.word} there.`;}},
+	alibi:{ic:"🕰️",l:"An alibi",need:2,side:"in",say:"They swear we were somewhere else: the hottest file they do not stand in themselves falls by 15.",st:n=>hot207(n)?"":"No open file that has found us (or they stand in it themselves).",
+		go:n=>{const c=hot207(n);c.prog=Math.max(0,c.prog-V207.buy.alibi);clog17(c,`${n} swears to an alibi.`);return `swore to an alibi: ${c.title} −${V207.buy.alibi}.`;}},
+	silence:{ic:"🧱",l:"Silence",need:2,side:"in",say:"They stand in a police file and say nothing for 360 days — whatever the detective offers.",st:n=>mine207(n).length?"":"They stand in no open file.",
+		go:n=>{v207Fix().sil[n]=Math.floor(G.t)+V207.buy.silence;mine207(n).forEach(c=>{(c.ppl||[]).forEach(id=>{const p=per(id);if(p&&p.crew===n&&p.role==="rat"&&p.st==="free")p.st="scared";});clog17(c,`${n} has nothing to say.`);});return "says nothing for 360 days.";}},
+	name:{ic:"🔎",l:"One name, now",need:1,side:"out",say:"A gang, cartel or MC: one person of their house — title, name and where. The law: the next move on the hottest file. Business: nothing to name.",
+		st:n=>{const K=kind207(n);if(K==="out")return seats207(oid204(n),n).length?"":"We know everybody they could name.";if(K==="law"){const c=hot207();return c&&c.n142&&!c.n142.kn?"":"No planned move we do not know.";}return "Nobody to name in business.";},
+		go:n=>{if(kind207(n)==="out"){const o=oid204(n),S=seats207(o,n);return "named "+tell207(o,S[0].i,n,"a favour")+".";}const c=hot207();c.n142.kn=1;return `told the next move on ${c.title}.`;}},
+	ear:{ic:"👂",l:"Become an ear",need:2,side:"out",say:"From now on they tell: an outfit's people and places, the law's next moves, or a business's books.",st:n=>{const V=v207Fix();if(V.ears[n]&&V.ears[n].end==null)return "Already an ear.";if(V.cool[n]>Math.floor(G.t))return "Found out once: will not listen until "+fmtDate(V.cool[n],1)+".";return "";},
+		go:n=>{const e=ear207(n,kind207(n),oid204(n)||"");return "is an ear now"+(e.org&&FAC[e.org]?" inside "+FAC[e.org].n:e.kind==="law"?" with the law":" in business")+".";}}};
+function callSt207(f,k){const W=WHAT207[k];if(!f||f.dir!=="in")return "Not a favour owed to you.";const K=kind207(f.n),side=K==="in"?"in":"out";if(W.side!==side)return side==="in"?"Only an outsider can do this.":"Only one of ours can do this.";
+	const have=owes207(f.n).reduce((s,x)=>Math.max(s,x.sz),0);if(f.sz<W.need)return have>=W.need?"Call in the bigger favour for this.":"Needs "+SZ207[W.need][1].toLowerCase()+".";return W.st(f.n);}
+function refuse207(f){if(f.sz>=4)return 0;let t=50;try{t=trustOf32(f.n);}catch(e){}let p=Math.max(V207.call.min,Math.min(V207.call.max,V207.call.base-t/V207.call.per));if(f.sz>=3)p*=V207.call.big;return p;}
+function call207(id,k){const f=fav207(id),why=callSt207(f,k);if(why){toast(why);return null;}const V=v207Fix(),W=WHAT207[k],day=Math.floor(G.t),sh=short22(f.n);
+	if(frac(G.seed,"fv207",f.id,k,day)<refuse207(f)){use207(f.id);addTrust32(f.n,-V207.call.loy);V.ungr[f.n]=day;log207(`🙄 ${sh} forgot what you did: ${f.why}`);
+		alert({ic:"🙄",cat:"crew",title:`${sh} forgot what you did`,lines:[`You called in the favour (${f.why}) — "${W.l}" — and ${sh} looked away.`,`The favour is gone. Loyalty −${V207.call.loy}. The ledger remembers the ingratitude.`]});try{renderAll();}catch(e){}return {ok:0,n:f.n};}
+	const txt=W.go(f.n);use207(f.id);log207(`${W.ic} ${sh} ${txt}`);toast(`${W.ic} ${sh} ${txt}`);try{renderAll();}catch(e){}return {ok:1,n:f.n,txt};}
+/* ---------- ears ---------- */
+function ear207(n,kind,org){const V=v207Fix(),day=Math.floor(G.t);const e=V.ears[n]={n,kind,org:org||"",d:day,last:day,got:0,ask:null,asks:0};return e;}
+function ears207(kind){const V=G.v207;if(!V)return [];return Object.values(V.ears).filter(e=>e.end==null&&(!kind||e.kind===kind));}
+function askSt207(e){if(!e||e.end!=null)return "Not an ear any more.";if(e.kind!=="out")return "Only an ear inside an outfit takes a question.";if(e.ask)return "A question is out already (until "+fmtDate(e.ask.due,1)+").";return "";}
+function ask207(n,type,ref){const V=v207Fix(),e=V.ears[n],why=askSt207(e);if(why){toast(why);return false;}const day=Math.floor(G.t);e.ask={type,ref:+ref,d:day,due:day+V207.ear.askDays};e.asks++;
+	const B=tree118bOf(e.org);let t="";try{t=type==="unit"?unm118b(B.units[+ref]):seatTxt207(B,+ref).t+" — "+seatTxt207(B,+ref).u;}catch(e2){}log207(`❓ ${short22(n)} is asked: ${t}`);toast(`❓ ${short22(n)} will find out: ${t}. ${V207.ear.askDays} days.`);try{renderAll();}catch(e2){}return true;}
+function drop207(n){const V=v207Fix(),e=V.ears[n];if(!e||e.end!=null)return;e.end=Math.floor(G.t);e.why="let go";log207(`👂 ${short22(n)} is let go as an ear`);toast(`👂 ${short22(n)} is no ear of ours any more.`);try{renderAll();}catch(e2){}}
+function burn207(e,day){const V=v207Fix();e.end=day;e.why="found out";e.ask=null;V.cool[e.n]=day+V207.ear.cool;try{addTrust32(e.n,-V207.ear.trust);}catch(x){}try{if(e.org&&FAC[e.org])addRel(e.org,-V207.ear.rel);}catch(x){}
+	log207(`🔥 ${short22(e.n)} was found out as an ear`);alert({ic:"🔥",imp:1,cat:"under",title:`${short22(e.n)} was found out`,lines:[`Somebody noticed the questions. ${short22(e.n)} is no ear of ours any more.`,`Loyalty −${V207.ear.trust}${e.org&&FAC[e.org]?", "+FAC[e.org].n+" −"+V207.ear.rel:""}. Will not listen again for ${V207.ear.cool} days.`]});}
+function earDay207(e,day){const V=v207Fix(),sh=short22(e.n);let alive=true;try{alive=okWho207(e.n);}catch(x){}if(!alive){e.end=day;e.why="gone";return;}
+	if(e.ask&&day>=e.ask.due){const a=e.ask;e.ask=null;const B=tree118bOf(e.org);let lines=[];
+		if(B&&a.type==="unit"){const n0=B.seats.filter((s,i)=>s.u===a.ref&&holder118b(B,i)>=0).length;let n=0;try{n=learnUnit118b(B,a.ref,"an ear");}catch(x){}e.got+=n;lines=[`${unm118b(B.units[a.ref])}: ${n} new name${n===1?"":"s"} of ${n0} — every seat of the set stands on the tree now.`];}
+		else if(B){const t=tell207(e.org,a.ref,e.n,"a question");if(t){e.got++;lines=[t];}else lines=["Nobody sits there right now."];}
+		alert({ic:"👂",cat:"under",title:`${sh} has the answer`,lines:lines.concat(["Underworld › Meeting Rooms › Ears."])});
+		if(frac(G.seed,"earA207",e.n,day)<V207.ear.askBurn*(a.type==="unit"?V207.ear.unitX:1)){burn207(e,day);return;}}
+	if(day>e.last&&(day-e.d)%V207.ear.every===0){e.last=day;if(frac(G.seed,"earB207",e.n,day)<V207.ear.burn){burn207(e,day);return;}
+		if(e.kind==="out"){const S=seats207(e.org,e.n);if(S.length){const t=tell207(e.org,S[0].i,e.n,"an ear");if(t){e.got++;alert({ic:"👂",cat:"under",title:`${sh}: a name`,lines:[t,"Underworld › Meeting Rooms › Ears."]});}}}
+		else if(e.kind==="law"){let n=0;try{openCases().forEach(c=>{if(c.n142&&!c.n142.kn){c.n142.kn=1;n++;}});}catch(x){}if(n){e.got+=n;log207(`👂 ${sh}: the next move on ${n} file${n===1?"":"s"}`);}}}}
+/* the law's ear tells the next move; the ear in business thickens the books; silence holds */
+{const _s=srcs142;srcs142=function(c){const r=_s.apply(this,arguments);try{return r||ears207("law").length>0;}catch(e){return r;}};
+ const _c=ch206;ch206=function(t,c){const r=_c.apply(this,arguments);try{if(ears207("biz").length){r.rows.push(["an ear in business",V207.ear.biz]);r.p*=V207.ear.biz;}}catch(e){}return r;};
+ const _t=talks206;talks206=function(c,n){try{if(G.v207&&G.v207.sil[n]>Math.floor(G.t))return false;}catch(e){}return _t.apply(this,arguments);};}
+/* ---------- the rat ---------- */
+function ratCands207(){const V=v207Fix();return G.crew.filter(n=>okWho207(n)&&V.spared[n]==null&&!(V.rat&&V.rat.n===n)&&trustOf32(n)<V207.rat.loy&&crewStatus(n)==="idle");}
+function ratTo207(n,day){const L=Object.keys(FAC).filter(o=>FAC[o].kind!=="own"&&tree118bOf(o)).sort((a,b)=>relOf(a)-relOf(b)).slice(0,4);const r=frac(G.seed,"ratTo207",n,day);return r<.4||!L.length?"cops":L[Math.floor(frac(G.seed,"ratTo207b",n,day)*L.length)];}
+function catch207(n,to){const V=v207Fix(),day=Math.floor(G.t);if(!okWho207(n)||V.rat)return null;to=to||ratTo207(n,day);let what="what he saw";try{const S=seat140(n);what=kenSay140(S.kind)||what;}catch(e){}
+	V.rat={n,to,d:day,until:day+V207.rat.wait,what};const whom=to==="cops"?"the police":(FAC[to]||{n:"another house"}).n;
+	if(to==="cops"){const c=hot207();if(c){c.prog=Math.min(100,c.prog+V207.rat.prog);clog17(c,"Somebody from the inside has been talking.");}}else{try{addRel(to,-2);}catch(e){}}
+	log207(`🐀 ${short22(n)} has been talking to ${whom}`);alert({ic:"🐀",imp:1,cat:"crew",title:`${short22(n)} has been talking to ${whom}`,lines:[`Caught. ${what}`,`Yours to decide within ${V207.rat.wait} days: blood, the door — or mercy, and a life owed. Family & Crew › People › Favours.`]});
+	try{if(!MAPWIN)ratPop207();}catch(e){}return V.rat;}
+function ratDo207(k){const V=v207Fix(),R=V.rat;if(!R)return null;const n=R.n,sh=short22(n),day=Math.floor(G.t),whom=R.to==="cops"?"the police":(FAC[R.to]||{n:"another house"}).n;V.rat=null;
+	if(k==="kill"||k==="ban"){let r=null;try{r=doFire205(n,k);}catch(e){}if(!r){try{G.v205.out[n]={d:day,k:"kill"};}catch(e){}}log207(`🐀 ${sh}: ${k==="kill"?"marked":"banished"}`);try{renderAll();}catch(e){}return {k,n};}
+	if(k==="spare"||k==="turn"){V.spared[n]=day;add207(n,"in",V207.give.spare,"you spared a rat","spare|"+n);const sp=heir207(n);try{const P=G.fam22.p[n];if(P&&sp&&(P.sp===sp||G.fam22.p[sp].sp===n))add207(sp,"in",V207.give.spouse,"you spared "+sh,"spareSp|"+n);}catch(e){}
+		addTrust32(n,V207.rat.spareLoy);const K=kin205(n);K.forEach(x=>addTrust32(x,V207.rat.kin));let soft=0;G.crew.forEach(x=>{if(x===n||K.includes(x)||!okWho207(x))return;let top=false;try{top=(G.made||{})[x]||rung50(x,"b")>=3||rung50(x,"c")>=1;}catch(e){}if(top){addTrust32(x,-V207.rat.soft);soft++;}});
+		G.rep.fear=Math.max(0,(G.rep.fear||0)-V207.rat.fear);
+		if(k==="turn")ear207(n,R.to==="cops"?"law":"out",R.to==="cops"?"":R.to);
+		log207(`🕊️ ${sh} is spared${k==="turn"?" and turned":""}`);alert({ic:"🕊️",cat:"crew",title:`${sh} is spared`,lines:[`A life owed — it never fades. Loyalty +${V207.rat.spareLoy}; the blood +${V207.rat.kin}.`,`${soft} made men and commanders think the Don went soft: loyalty −${V207.rat.soft}. Fear −${V207.rat.fear}.`].concat(k==="turn"?[`Turned: ${sh} now tells us what ${whom} is doing.`]:[])});try{renderAll();}catch(e){}return {k,n,soft};}
+	/* slide: nothing was done */
+	G.rep.respect=Math.max(0,(G.rep.respect||0)-V207.rat.slide);if(R.to==="cops"){const c=hot207();if(c)c.prog=Math.min(100,c.prog+V207.rat.prog);}
+	log207(`🐀 ${sh}: nothing was done`);alert({ic:"🐀",cat:"crew",title:`Everybody knows ${sh} talked — and walked`,lines:[`Nothing was decided in ${V207.rat.wait} days. Respect −${V207.rat.slide}; ${sh} keeps talking to ${whom}.`]});return {k:"slide",n};}
+function ratCard207(){const R=v207Fix().rat;if(!R)return "";const n=R.n,whom=R.to==="cops"?"the police":(FAC[R.to]||{n:"another house"}).n;let face="";try{face=face75(n)||"";}catch(e){}
+	return `<div class="rt207" data-rt207="${esc(n)}"><div class="rf207">${face}</div><div class="rm207"><b class="rk207">🐀 CAUGHT TALKING</b><h4><span class="pn24" data-p24="${esc(n)}">${esc(short22(n))}</span> talked to ${esc(whom)}</h4><p>${esc(R.what)}</p><p class="rd207">Decide by ${fmtDate(R.until,1)}.</p>
+		<div class="rb207"><button class="buy g" data-rd207="spare" data-tip="${esc("A life owed: it never fades and is never refused. Loyalty +"+V207.rat.spareLoy+", the blood +"+V207.rat.kin+", a married spouse owes a solid favour. Made men and commanders −"+V207.rat.soft+" (the Don went soft), fear −"+V207.rat.fear+".")}">🕊️ SPARE · A LIFE OWED</button>
+		<button class="buy g" data-rd207="turn" data-tip="${esc("Spare — and turn: an ear inside "+whom+". The same price as mercy.")}">👂 SPARE AND TURN</button>
+		<button class="buy w" data-rd207="ban" data-tip="${esc("Banished like anyone else (the job card's rules).")}">🚪 BANISH</button><button class="buy r" data-rd207="kill" data-tip="${esc("The Blood Rule: thrown out and marked for the planner.")}">⚰️ THE BLOOD RULE</button></div></div></div>`;}
+function ratPop207(){const R=v207Fix().rat;if(!R)return null;return pop62("rat207",{ic:"🐀",kick:"THE RAT",title:esc(short22(R.n))+" · what does the Don decide? "+ii(HOW207),w:1300,cls:"rp207",body:ratCard207()});}
+/* ---------- what Luis owes ---------- */
+function oweAsk207(day){const V=v207Fix();V.fav.forEach(f=>{if(f.dir!=="out")return;if(f.ask){if(day>f.ask.until)oweNo207(f.id,1);return;}if(day-f.d<V207.owe.after)return;
+	if(frac(G.seed,"owe207",f.id,day)<V207.owe.ch){f.ask={d:day,until:day+V207.owe.wait,cost:V207.price[f.sz]};alert({ic:"🫴",imp:1,cat:"crew",title:`${short22(f.n)} calls in what you owe`,lines:[`${f.why}. ${short22(f.n)} asks for ${money(f.ask.cost)} — a cousin's debt, a lawyer, a roof.`,`Pay or refuse by ${fmtDate(f.ask.until,1)}: Family & Crew › People › Favours.`]});}});}
+function owePay207(id){const V=v207Fix(),f=V.fav.find(x=>x.id===id);if(!f||!f.ask)return false;if(!pay17(f.ask.cost))return false;addTrust32(f.n,V207.owe.loy);use207(id);log207(`🫴 Paid what you owed ${short22(f.n)}`);toast(`🫴 Paid. ${short22(f.n)}: loyalty +${V207.owe.loy}.`);try{renderAll();}catch(e){}return true;}
+function oweNo207(id,late){const V=v207Fix(),f=V.fav.find(x=>x.id===id);if(!f)return false;addTrust32(f.n,-V207.owe.no);G.rep.respect=Math.max(0,(G.rep.respect||0)-V207.owe.resp);use207(id);log207(`🫴 You did not pay what you owed ${short22(f.n)}`);
+	alert({ic:"🫴",cat:"crew",title:`${short22(f.n)} will remember`,lines:[`${late?"The day passed":"You refused"}: a man who does not pay what he owes. Loyalty −${V207.owe.no}, Respect −${V207.owe.resp}.`]});try{if(!late)renderAll();}catch(e){}return true;}
+/* ---------- the clock ---------- */
+function tick207(day){const V=v207Fix();if(V.last===day)return;V.last=day;const dt=dateOf(day);
+	Object.values(V.ears).forEach(e=>{if(e.end==null)earDay207(e,day);else if(day-e.end>V207.ear.cool)delete V.ears[e.n];});
+	if(V.rat&&day>V.rat.until)ratDo207("slide");
+	if(dt.d===1)fade207(day);if(dt.d===V207.owe.day)oweAsk207(day);
+	if(dt.d===V207.rat.day&&!V.rat){const C=ratCands207();if(C.length&&frac(G.seed,"rat207",day)<V207.rat.ch*Math.min(V207.rat.max,C.length))catch207(C[Math.floor(frac(G.seed,"rat207n",day)*C.length)]);}}
+{const _d=dayTick;dayTick=function(day){_d.apply(this,arguments);if(MAPWIN)return;try{tick207(day);}catch(e){console.warn("v207",e);}};}
+/* ---------- favours that come by themselves ---------- */
+{const _p=ACT50.promote;ACT50.promote=function(n,o){let r0=-9,ok=true,had=true;try{r0=rung50(n,o);const X=next50(n,o);ok=!X||!!X.ok;had=real205(jobs205(n)).length>0;}catch(e){}const res=_p.apply(this,arguments);
+	try{const r1=rung50(n,o);if(r1>r0&&okWho207(n)){const made=o==="c"&&r1===1,sz=made?V207.give.made:!ok?V207.give.word:!had?V207.give.first:V207.give.promo;
+		add207(n,"in",sz,(made?"the blood oath":!ok?"a promotion by your word":!had?"a first job":"a promotion")+" — "+LAD50[o].r[r1][1]+" ("+LAD50[o].n+")","pr|"+n+"|"+o+"|"+r1);}}catch(e){console.warn("v207",e);}return res;};
+ const _f=doFire205;doFire205=function(n,k){let t0=0,q=false;try{t0=trustOf32(n);q=k==="go"&&G.v207&&G.v207.quiet[n]>Math.floor(G.t);}catch(e){}const res=_f.apply(this,arguments);
+	try{if(res&&k==="retire")add207(n,"in",V207.give.retire,"you let them retire with honour","rt|"+n+"|"+Math.floor(G.t));if(res&&q){const d=t0-trustOf32(n);if(d>0)addTrust32(n,d);delete G.v207.quiet[n];toast(`🤐 ${short22(n)} swallows it: no loyalty lost.`);}}catch(e){}return res;};
+ const _l=leave206;leave206=function(id){let n="",t0=0,q=false;try{n=v206Fix().th[id].n;t0=trustOf32(n);q=G.v207&&G.v207.quiet[n]>Math.floor(G.t);}catch(e){}const res=_l.apply(this,arguments);
+	try{if(res&&q){const d=t0-trustOf32(n);if(d>0)addTrust32(n,d);delete G.v207.quiet[n];}}catch(e){}return res;};
+ const _b=bail144;bail144=function(cid){let who="",b0=1;try{const c=caseOf(cid);who=c.tr144.who;b0=c.tr144.bail;}catch(e){}const res=_b.apply(this,arguments);
+	try{const c=caseOf(cid);if(who&&!b0&&c.tr144&&c.tr144.bail)add207(who,"in",V207.give.bail,"you posted bail","bail|"+cid+"|"+who);}catch(e){}return res;};
+ const _pd=promDaily46;promDaily46=function(){let due=[];try{const P=G.v46.prom;due=Object.keys(P).filter(n=>G.t>=P[n].d).map(n=>[n,P[n].t0,P[n].ask]);}catch(e){}const res=_pd.apply(this,arguments);
+	try{due.forEach(([n,t0,ask])=>{if(G.crew.includes(n)&&titles24(n).length>t0)add207(n,"in",V207.give.promise,"a promise kept: "+ask,"prom|"+n+"|"+Math.floor(G.t));});}catch(e){}return res;};
+ const _a=ask204;ask204=function(n,org){const res=_a.apply(this,arguments);try{const L=v204Fix().last;if(L&&L.n===n&&L.org===org&&L.ok&&L.d===Math.floor(G.t))add207(n,"out",V207.give.vouch,"vouched for you with "+FAC[org].n,"vo|"+n+"|"+org+"|"+L.d);}catch(e){}return res;};
+ const _dd=dead46;dead46=function(n){const res=_dd.apply(this,arguments);try{if(G.v207){pass207(n);if(G.v207.rat&&G.v207.rat.n===n)G.v207.rat=null;}}catch(e){}return res;};}
+/* ---------- the popups ---------- */
+function callPop207(id){const f=fav207(id);if(!f)return null;const n=f.n,K=kind207(n),side=K==="in"?"in":"out",p=Math.round(refuse207(f)*100);let face="";try{face=face75(n)||"";}catch(e){}
+	const row=k=>{const W=WHAT207[k],lk=callSt207(f,k);return `<div class="cw207 ${lk?"x":""}"><span class="ci207">${W.ic}</span><div class="ct207"><b>${esc(W.l)}</b><span>${esc(W.say)}</span><small>needs ${esc(SZ207[W.need][1].toLowerCase())}</small></div>${lk?`<span class="cl207" data-lk207="${k}">${esc(lk)}</span>`:`<button class="buy g" data-cf207="${k}">CALL IT IN</button>`}</div>`;};
+	const m=pop62("call207",{ic:"🤝",kick:"CALL IN A FAVOUR",title:esc(short22(n))+" · "+esc(SZ207[f.sz][1].toLowerCase())+" "+ii(HOW207),w:1400,cls:"cp207",body:`<div class="cc207" data-cc207="${esc(id)}"><div class="cf207f">${face}</div><div class="cm207"><p class="ch207">${SZ207[f.sz][0]} <b>${esc(f.why)}</b>${f.d!=null?" · since "+fmtDate(f.d,1):""} · ${side==="in"?"one of ours":K==="out"?"inside "+esc((FAC[oid204(n)]||{n:"an outfit"}).n):K==="law"?"with the law":"in business"}</p>
+		${Object.keys(WHAT207).filter(k=>WHAT207[k].side===side).map(row).join("")}<p class="cr207 ${p>=20?"bad":""}">${f.sz>=4?"A life owed is never refused.":`${p} in 100 they look away — then the favour is gone, and ${V207.call.loy} points of loyalty with it.`}</p></div></div>`});
+	m.querySelectorAll("[data-cf207]").forEach(b=>b.onclick=()=>{const r=call207(id,b.dataset.cf207);if(r){try{back110();}catch(e){$("#modal").classList.remove("on");}}});return m;}
+function askPop207(n){const V=v207Fix(),e=V.ears[n],why=askSt207(e);if(why){toast(why);return null;}const B=tree118bOf(e.org);if(!B)return null;const S=seats207(e.org,n).slice(0,V207.ear.rows),U=[...new Set(S.map(s=>s.u))].filter(u=>u>=0);
+	const body=`<div class="aq207" data-aq207="${esc(n)}"><p class="ah207">What should ${esc(short22(n))} find out inside ${esc(B.n)}? One question at a time, ${V207.ear.askDays} days. A whole set is twice as dangerous.</p>
+		${U.length?`<h4>📍 A PLACE — every name of the set</h4><div class="au207">${U.map(u=>`<button class="ic82" data-au207="${u}">📍 ${esc(unm118b(B.units[u]))} · ${S.filter(s=>s.u===u).length} unknown</button>`).join("")}</div>`:""}
+		<h4>🔎 A PERSON — one seat</h4><div class="as207">${S.length?S.map(s=>{const X=seatTxt207(B,s.i);return `<button class="sb207" data-as207="${s.i}"><b>${esc(X.t)}</b><span>${esc(X.u)}</span></button>`;}).join(""):"<p>We know everybody "+esc(short22(n))+" could name.</p>"}</div></div>`;
+	const m=pop62("ask207",{ic:"❓",kick:"ASK THE EAR",title:esc(short22(n))+" · "+esc(B.n)+" "+ii(HOWE207),w:1500,cls:"ap207",body});
+	const go=(t,r)=>{if(ask207(n,t,r)){try{back110();}catch(x){$("#modal").classList.remove("on");}}};m.querySelectorAll("[data-as207]").forEach(b=>b.onclick=()=>go("seat",b.dataset.as207));m.querySelectorAll("[data-au207]").forEach(b=>b.onclick=()=>go("unit",b.dataset.au207));return m;}
+/* ---------- the pages ---------- */
+function nm207(n){return `<span class="pn24" data-p24="${esc(n)}">${esc(short22(n))}</span>`;}
+function favPage207(){const V=v207Fix(),L=led207(),IN=L.filter(f=>f.dir==="in").sort((a,b)=>b.sz-a.sz||(b.d||0)-(a.d||0)),OUT=L.filter(f=>f.dir==="out"),day=Math.floor(G.t);
+	let h=head10("crew","Family & Crew","Favours: who owes you, whom you owe — and what a favour buys when you call it in.");
+	h+=sum10([card10("🤝","Owed to you",IN.length,IN.length?"ok":""),card10("🩸","Lives owed",IN.filter(f=>f.sz>=4).length,""),card10("🫴","You owe",OUT.length,OUT.some(f=>f.ask)?"bad":""),card10("👂","Ears",ears207().length,""),card10("🙄","Ungrateful",Object.keys(V.ungr).length,"")]);
+	if(V.rat)h+=ratCard207();
+	h+=`<div class="card fv207 fp207"><h4>🤝 They owe you ${ii(HOW207)}</h4>${IN.length?`<table class="tb207"><thead><tr><th>WHO</th><th>HOW BIG</th><th>WHY</th><th>SINCE</th><th>FADES</th><th></th></tr></thead><tbody>${IN.map(f=>{const u=until207(f),K=kind207(f.n);
+		return `<tr data-fv207="${esc(f.id)}"><td>${nm207(f.n)} <small>${K==="in"?"ours":K==="out"?esc((FAC[oid204(f.n)]||{n:"an outfit"}).n):K==="law"?"the law":"business"}</small></td><td class="s${f.sz}">${SZ207[f.sz][0]} ${esc(SZ207[f.sz][1])}</td><td>${esc(f.why)}</td><td>${f.d!=null?fmtDate(f.d,1):"long ago"}</td><td>${u!=null?(u-day<=60?`<b class="bad">${fmtDate(u,1)}</b>`:fmtDate(u,1)):"never"}</td><td><button class="buy g" data-ci207="${esc(f.id)}">CALL IN</button></td></tr>`;}).join("")}</tbody></table>`
+		:`<p>Nobody owes you yet. Favours come by themselves: promote someone (more when it is their first job, the blood oath, or 👑 BY MY WORD), let someone retire with honour, post bail, keep a promise — or spare a rat.</p>`}</div>`;
+	h+=`<div class="card fv207"><h4>🫴 You owe</h4>${OUT.length?`<table class="tb207"><thead><tr><th>WHO</th><th>HOW BIG</th><th>WHY</th><th>SINCE</th><th>THE ASK</th><th></th></tr></thead><tbody>${OUT.map(f=>`<tr data-fo207="${esc(f.id)}"><td>${nm207(f.n)}</td><td class="s${f.sz}">${SZ207[f.sz][0]} ${esc(SZ207[f.sz][1])}</td><td>${esc(f.why)}</td><td>${fmtDate(f.d,1)}</td><td>${f.ask?`<b class="bad">${money(f.ask.cost)} by ${fmtDate(f.ask.until,1)}</b>`:"not called yet"}</td><td>${f.ask?`<button class="buy g" data-fp207="${esc(f.id)}">PAY · ${money(f.ask.cost)}</button> <button class="buy r" data-fn207="${esc(f.id)}">REFUSE</button>`:""}</td></tr>`).join("")}</tbody></table>`
+		:`<p>You owe nobody. When somebody vouches for you and the sit-down goes well, you owe them a small one.</p>`}</div>`;
+	h+=`<div class="card fv207 lg207"><h4>📒 The ledger's last lines</h4>${V.log.length?V.log.slice(-8).reverse().map(l=>`<p><span>${fmtDate(l.d,1)}</span> ${esc(l.t)}</p>`).join(""):"<p>Nothing written yet.</p>"}</div>`;return h;}
+function earsPage207(){const V=v207Fix(),E=Object.values(V.ears).sort((a,b)=>(a.end!=null)-(b.end!=null)||a.d-b.d),live=E.filter(e=>e.end==null);
+	let h=head10("under","Underworld","Ears: the people who tell you what happens inside another house.");
+	h+=sum10([card10("👂","Ears",live.length,live.length?"ok":""),card10("🦴","In outfits",live.filter(e=>e.kind==="out").length,""),card10("⚖️","With the law",live.filter(e=>e.kind==="law").length,""),card10("🏢","In business",live.filter(e=>e.kind==="biz").length,""),card10("🔎","Names given",E.reduce((s,e)=>s+(e.got||0),0),""),card10("❓","Questions out",live.filter(e=>e.ask).length,"")]);
+	h+=`<div class="card fv207"><h4>👂 Our ears ${ii(HOWE207)}</h4>${E.length?`<table class="tb207"><thead><tr><th>WHO</th><th>WHERE</th><th>SINCE</th><th>GIVEN</th><th>THE QUESTION</th><th></th></tr></thead><tbody>${E.map(e=>{const B=e.org?tree118bOf(e.org):null;let q="—";
+		if(e.ask&&B){try{q=(e.ask.type==="unit"?"📍 "+unm118b(B.units[e.ask.ref]):"🔎 "+seatTxt207(B,e.ask.ref).t)+" · "+fmtDate(e.ask.due,1);}catch(x){}}
+		return `<tr data-er207="${esc(e.n)}" class="${e.end!=null?"off":""}"><td>${nm207(e.n)}</td><td>${e.kind==="out"?"🦴 "+esc((FAC[e.org]||{n:e.org}).n):e.kind==="law"?"⚖️ the law":"🏢 business"}</td><td>${fmtDate(e.d,1)}</td><td>${e.got||0}</td><td>${e.end!=null?`<b class="bad">${esc(e.why||"ended")} ${fmtDate(e.end,1)}</b>`:esc(q)}</td>
+			<td>${e.end!=null?"":`${e.kind==="out"?`<button class="buy ${askSt207(e)?"x":"g"}" data-ea207="${esc(e.n)}" ${askSt207(e)?`disabled data-tip="${esc(askSt207(e))}"`:""}>❓ ASK</button> `:""}<button class="buy r" data-ed207="${esc(e.n)}">LET GO</button>`}</td></tr>`;}).join("")}</tbody></table>`
+		:`<p>No ears yet. An outsider who owes you a solid favour can become one: Family & Crew › People › Favours › CALL IN › 👂 Become an ear. A spared rat can be turned.</p>`}</div>`;return h;}
+addSec26("crew","People","Favours");extPage26("crew","Favours",favPage207);addSec26("under","Meeting Rooms","Ears");extPage26("under","Ears",earsPage207);Object.assign(ICON26,{Favours:"🤝",Ears:"👂"});
+TUTOR["crew|Favours"]=HOW207;TUTOR["under|Ears"]=HOWE207;
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-ci207],[data-fn207],[data-fp207],[data-ea207],[data-ed207],[data-rd207]");if(!t||t.disabled)return;const D=t.dataset;
+	if(D.ci207)callPop207(D.ci207);else if(D.fn207)oweNo207(D.fn207);else if(D.fp207)owePay207(D.fp207);else if(D.ea207)askPop207(D.ea207);else if(D.ed207)drop207(D.ed207);
+	else if(D.rd207){const inPop=!!t.closest("#modal");ratDo207(D.rd207);if(inPop){try{back110();}catch(x){$("#modal").classList.remove("on");}}}});
+DEAL72.push(["[data-fp207]",b=>{const f=v207Fix().fav.find(x=>x.id===b.dataset.fp207);if(!f||!f.ask)return null;return {ic:"🫴",kick:"WHAT YOU OWE",title:short22(f.n),who:f.why,lines:[["What they ask",f.ask.cost]],pay:f.ask.cost,tiles:[["Loyalty","+"+V207.owe.loy],["The debt","settled"],["Refuse","loyalty −"+V207.owe.no]],ok:"PAY"};}]);
+/* on a person's file: what they owe */
+{const _p=pf40;pf40=function(n){const r=_p.apply(this,arguments);try{const tb=$("#modal .tb40");if(tb&&!tb.querySelector(".fc207")&&G.v207){const O=owes207(n),E=G.v207.ears[n];
+	if(O.length)tb.insertAdjacentHTML("beforeend",`<span class="fc207" data-fc207="${esc(O[0].id)}" data-tip="${esc(O.map(f=>SZ207[f.sz][1]+": "+f.why).join("\n")+"\n\nClick to call it in.")}">${SZ207[O[0].sz][0]} OWES YOU${O.length>1?" ×"+O.length:""}</span>`);
+	if(E&&E.end==null)tb.insertAdjacentHTML("beforeend",`<span class="fc207 ear" data-tip="${esc("An ear of ours since "+fmtDate(E.d,1)+". Underworld › Meeting Rooms › Ears.")}">👂 AN EAR</span>`);
+	const c=tb.querySelector("[data-fc207]");if(c)c.onclick=()=>callPop207(c.dataset.fc207);}}catch(e){}return r;};}
+try{["crew|Made Men"].forEach(k=>{if(TUTOR[k]&&TUTOR[k].indexOf("FAVOURS.")<0)TUTOR[k]+=" "+HOW207;});}catch(e){}
+/* ===================== end v207 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -49430,6 +49629,61 @@ body.fs81b #mo182{visibility:hidden!important}
 .gw206{display:block;margin-top:4px;font-size:13px;color:#ffb38a}
 .bw206 .ii{font-size:13px}
 /* end v206 css */
+/* v207: favours, a spared rat, ears */
+.fv207{margin:10px 0}
+.fv207 h4{margin:0 0 8px;font-size:17px;letter-spacing:1px;color:var(--gold2)}
+.fv207 p{font-size:15px;color:var(--ink)}
+.tb207{width:100%;border-collapse:collapse;font-size:15px}
+.tb207 th{position:sticky;top:0;text-align:left;font-size:13px!important;letter-spacing:1px;color:var(--gold2);padding:6px 8px;border-bottom:1px solid var(--gold);background:#1a110d}
+.tb207 td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tb207 td small{font-size:13px;color:var(--ink2);margin-left:6px}
+.tb207 td.s3,.tb207 td.s4{color:#ffd98a;font-weight:bold}
+.tb207 td.s4{color:#ff9a8a}
+.tb207 tr.off td{opacity:.55}
+.tb207 b.bad{color:#ff9a8a}
+.tb207 .buy.x{opacity:.45;cursor:not-allowed}
+.lg207 p{margin:3px 0;font-size:14px}
+.lg207 p span{color:var(--gold2);margin-right:8px}
+.rt207{display:flex;gap:22px;align-items:stretch;margin:10px 0;padding:14px;border:1px solid #7a2c22;border-radius:10px;background:linear-gradient(180deg,rgba(70,16,14,.55),rgba(20,10,8,.5))}
+.rf207{flex:0 0 190px;border:2px solid var(--gold);border-radius:8px;overflow:hidden;min-height:220px}
+.rf207 svg,.rf207 img{width:100%;height:100%;object-fit:cover;display:block}
+.rm207{flex:1;display:flex;flex-direction:column;gap:6px}
+.rk207{letter-spacing:3px;font-size:14px;color:#ff9a8a}
+.rm207 h4{margin:0;font-size:24px;color:var(--ink)}
+.rm207 p{margin:0;font-size:15px;color:var(--ink)}
+.rm207 .rd207{color:var(--gold2)}
+.rb207{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px}
+.rb207 .buy.w{background:#5a3a12;border-color:var(--gold);color:#ffe2a8}
+.cc207{display:flex;gap:22px;align-items:stretch}
+.cf207f{flex:0 0 200px;border:2px solid var(--gold);border-radius:8px;overflow:hidden;min-height:240px}
+.cf207f svg,.cf207f img{width:100%;height:100%;object-fit:cover;display:block}
+.cm207{flex:1;display:flex;flex-direction:column;gap:8px}
+.ch207{margin:0;font-size:15px;color:var(--gold2)}
+.ch207 b{color:var(--ink)}
+.cw207{display:flex;align-items:center;gap:14px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:rgba(40,26,18,.5)}
+.cw207.x{opacity:.6}
+.ci207{font-size:28px;flex:0 0 40px;text-align:center}
+.ct207{flex:1;display:flex;flex-direction:column;gap:2px}
+.ct207 b{font-size:16px;color:var(--ink)}
+.ct207 span{font-size:14px;color:var(--ink)}
+.ct207 small{font-size:13px;color:var(--gold2)}
+.cl207{flex:0 0 320px;font-size:13px;color:#ffb38a;text-align:right}
+.cr207{margin:2px 0 0;font-size:14px;color:var(--ink2)}
+.cr207.bad{color:#ff9a8a}
+.aq207 h4{margin:12px 0 6px;font-size:15px;letter-spacing:1px;color:var(--gold2)}
+.ah207{margin:0;font-size:15px}
+.au207{display:flex;flex-wrap:wrap;gap:6px}
+.as207{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-height:46vh;overflow:auto}
+.sb207{display:flex;flex-direction:column;gap:2px;text-align:left;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:rgba(40,26,18,.6);color:var(--ink);cursor:pointer;font-family:inherit}
+.sb207:hover{border-color:var(--gold)}
+.sb207 b{font-size:14px}
+.sb207 span{font-size:13px;color:var(--ink2)}
+.fc207{display:inline-block;margin-left:8px;padding:2px 10px;border:1px solid var(--gold);border-radius:11px;font-size:13px;letter-spacing:1px;color:#ffe2a8;background:rgba(90,58,18,.5);cursor:pointer;white-space:nowrap}
+.fc207.ear{cursor:default;border-color:#2c6a3a;color:#7bd88f;background:rgba(20,50,28,.5)}
+#v-crew:has(.fp207) .pb65{display:none}
+.fv207 .ii{font-size:13px!important}
+:is(#modal,body).v47 .view.page table.tb207 th{font-size:13px!important}
+/* end v207 css */
 
 
 
