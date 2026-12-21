@@ -1,8 +1,12 @@
 # GOLDEN GLOBE — Round 2 Master Picture Checklist (Groups 10–19)
 
-**New round: 230/1693 (13.6%)** · **Entire project: 436/1899 (23.0%)**
+> **In the game (Session 114, the game at v201):** `images/people/` holds 333 portraits — Group 11 (32, redone), Group 12 (51, the revised set), Group 13 (142 of 847; 89 of them as seat files `oc_<org>_p<nnn>_<slug>.webp`; the 16 old ones without a new painting retired), Group 14 (108). Group 15's 120 painted portraits have not been sent to the game yet. The painter's papers: `docs/reference/group12/`, `docs/reference/group13/`. This file is the painter's master tracker as sent on the day Group 12 was revised; the line above is the game's side.
 
-Groups 1–9 remain completed: 206/206. This is a separate, live checklist for the next 1,693 pictures. Source: 00_START_HERE_TRACKER_AND_BRIEF.docx plus GROUP_10–GROUP_19 reference DOCX files supplied by the owner.
+**New round: 466/2514 (18.5%)** · **Entire project: 672/2720 (24.7%)**
+
+**Active planned scope excluding the 705 deferred Group 13 portraits: 672/2015 (33.3%).** Group 13 priority: 142/142 completed. Full Group 13: 142/847.
+
+Groups 1–9 remain completed: 206/206. Revised live checklist for Groups 10–19: 2,514 scheduled or deferred picture slots. Original source: 00_START_HERE_TRACKER_AND_BRIEF.docx plus GROUP_10–GROUP_19 reference DOCX files. Group 13 corrected through the 847-person baseline audit; its 26 legacy assets are not counted in the new totals. Other original group sizes remain unchanged. The five additional v198 quiet-room paintings are separately tracked below, outside this denominator.
 
 ## Rules for this round
 
@@ -10,8 +14,8 @@ Groups 1–9 remain completed: 206/206. This is a separate, live checklist for t
 - Group 10: 1920 × 1080 WebP (16:9), images/banners/. Groups 11–19: 1000 × 1200 WebP (5:6), head and shoulders, face in upper middle, images/people/.
 - Match 2026 Italian-American cinematic digital oil-painting look, dark espresso, burgundy, antique gold, natural environment colours. Follow original visual rules; no text in new artwork or real-world club or gang insignia. Where profile text calls for real lettering or insignia, the master art direction takes precedence; use generic non-letter decorative motifs.
 - Use exact fictional person profiles, prioritize facial features and body type; maintain existing character appearance where established. All five children are ordinary family portraits only. Pool faces must be distinctly different.
-- Generate one picture at a time, visually inspect, correct if needed, convert, decode and verify dimensions/filename; count corrected replacements only once. Update this checklist after each batch, show completed images and next five entries.
-- After each group, check all images, deliver the group ZIP with exact paths, updated tracker and Claude reference DOCX. Do not edit HTML unless requested. At final delivery verify all 1,899 unique expected filenames.
+- Prefer four separate portraits per 2×2 generation sheet for routine character production, then individually crop, convert, decode, check dimensions and filenames, and visually inspect identity and likeness. Use one-at-a-time higher-native-resolution generation when a portrait needs greater detail or a correction. Sheet tiles are resampled, not native 1000 × 1200 renders. Count corrected replacements only once. Exact allowance savings are unverified. Keep the master group table and the detailed Group 13 status table together in every progress update.
+- After each group, check all images, deliver the group ZIP with exact paths, updated tracker and Claude integration reference. Do not edit HTML unless requested. Reconcile all 2,720 currently tracked full-scope slots and exact identity-aware filenames; 2,015 slots are active if the 705 deferred Group 13 portraits are excluded. Verify actual cross-group collisions and older-save references in the game before claiming full integration.
 - Source brief says v186+ stable named leaders; prior saves use pools; 12 leaders may vary. Existing game refresh procedure per brief: python3 tools/pictures.py or Menu → Pictures → PEOPLE → LOOK AGAIN. Verify behavior during integration, not generation.
 
 - Group 14 motorcycle club portraits: distinct consistent fictional embroidered club emblems on practical leather cuts; preserve individual profile clothing, rank and seniority through natural, scaled patch arrangements. Founders carry fuller veteran patch layouts, chapter presidents have rank and service patches, older members generally more faded service patches. No real-world insignia or lettering; tattoos are fictional abstract ink. Distinguish individual facial anatomy, proportions, silhouette, body type, natural expressions, skin texture, posture and framing; preserve profile-specific skin, age, scars, hair and eyewear. Avoid generic model-like faces or repeating the same template. Owner requested a complete Group 14 redo after reviewing the first 20 initial renders; earlier renders are excluded from the final count and archive.
@@ -20,21 +24,25 @@ Groups 1–9 remain completed: 206/206. This is a separate, live checklist for t
 
 - Owner requested rebuilding the 70 unavailable earlier motorcycle club portraits and completing all remaining portraits; the five verified Batch 85 portraits are retained. Group 14 is complete: 108 verified images in the final archive (103 newly generated or regenerated, plus five retained Batch 85 portraits). The five Batch 91 portraits were regenerated after a workspace interruption and counted only once. Owner visual approval and in-game integration verification remain separate.
 
+- Group 15 first hundred: source order retained; use the in-game faction palette as restrained abstract clothing accents, no real gang identifiers, text, or real-person likenesses. Profile-specific facial anatomy, proportions, age, posture and weathering vary. Counts represent verified portraits in the saved package.
+
+- Group 15 second hundred: named portraits 101–200 in source order. Continue the game palette, original abstract emblem motifs, individual features, varying posture and lighting. Counts reflect verified files, pending entries remain pending; owner visual approval remains separate.
+
 ## Group overview
 
 | Group | Category | Generated | Total | Batch range | Folder |
 |---:|---|---:|---:|---|---|
 | 10 | New story and moment pictures | 13 | 13 | 44–46 | images/banners/ |
 | 11 | The Virelli family tree | 32 | 32 | 47–53 | images/people/ |
-| 12 | Friends: contacts and first recruits | 51 | 51 | 54–64 | images/people/ |
-| 13 | The leadership of organised crime | 26 | 26 | 65–70 | images/people/ |
+| 12 | Friends: contacts and first recruits — revised 51/51 | 51 | 51 | 54–64 | images/people/ |
+| 13 | Organised crime (15 trees; priority 142/142) | 142 | 847 | Revised scope; legacy 65–70 superseded | images/people/ |
 | 14 | The leadership of the motorcycle clubs | 108 | 108 | 71–92 | images/people/ |
-| 15 | The leadership of the gangs | 0 | 555 | 93–203 | images/people/ |
+| 15 | The leadership of the gangs | 120 | 555 | 93–203 | images/people/ |
 | 16 | The parish families | 0 | 716 | 204–347 | images/people/ |
 | 17 | Pool for everyone else — the gangs | 0 | 101 | 348–368 | images/people/ |
 | 18 | Pool for everyone else — the motorcycle clubs | 0 | 27 | 369–374 | images/people/ |
 | 19 | Pool for everyone else — organised crime | 0 | 64 | 375–387 | images/people/ |
-| **Total** | **Round 2** | **230** | **1693** | **44–387** | |
+| **Total** | **Round 2** | **466** | **2514** | Original batch ranges retained for reference | |
 
 ## Complete checklist
 
@@ -58,141 +66,1018 @@ Source prompt document: GROUP_10_NEW_STORY_AND_MOMENT_PICTURES.docx
 | 12 | 46 | Three quarters of a city | `m_hold_75.webp` | Generated — visually/technically checked; awaiting owner review |
 | 13 | 46 | The whole city | `m_hold_100.webp` | Generated — visually/technically checked; awaiting owner review |
 
-### Group 11 — The Virelli family tree (32/32 — redone, Session 114)
+### Group 11 — The Virelli family tree (32/32)
 
-**Redone 32/32, not 32 more pictures:** the owner approved revised character profiles and asked for no tattoos; the 32 files were replaced under the same names (`images/people/`), checked against the painter's manifest (old and new SHA-256, 1000 × 1200 WebP).
+All 32 replacement portraits have been delivered in the 32-image family archive; count unchanged. Preserve original backups and verify exact mapping.
 
 Source prompt document: GROUP_11_THE_VIRELLI_FAMILY_TREE.docx
 
 | # | Batch | Picture | Filename | Status |
 |---:|---:|---|---|---|
-| 1 | 47 | Luis Virelli | `luis_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
-| 2 | 47 | Nonna “Mamma Lupa” Virelli | `nonna_mamma_lupa_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
-| 3 | 47 | Aunt Lucia Virelli | `aunt_lucia_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
-| 4 | 47 | Uncle Paolo Virelli | `uncle_paolo_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
-| 5 | 47 | Elena Virelli | `elena_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
-| 6 | 48 | Aunt Sofia Virelli | `aunt_sofia_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
-| 7 | 48 | Alessandro Virelli | `alessandro_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
-| 8 | 48 | Aunt Carmela “Mel” Virelli | `aunt_carmela_mel_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
-| 9 | 48 | Vincent Virelli | `vincent_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
-| 10 | 48 | Marco Virelli | `marco_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
-| 11 | 49 | Serena Virelli | `serena_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
-| 12 | 49 | Angelo Virelli | `angelo_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
-| 13 | 49 | Rosetta “Rosie” Virelli | `rosetta_rosie_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
-| 14 | 49 | Lorenzo “Enzo” Virelli | `lorenzo_enzo_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
-| 15 | 49 | Armando “Mando” Virelli | `armando_mando_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
-| 16 | 50 | Francesco “Frankie” Virelli | `francesco_frankie_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
-| 17 | 50 | Gianna Virelli | `gianna_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
-| 18 | 50 | Daniel “Danny” Virelli | `daniel_danny_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
-| 19 | 50 | Nina Virelli | `nina_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
-| 20 | 50 | Mateo Virelli | `mateo_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
-| 21 | 51 | Noah Virelli | `noah_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
-| 22 | 51 | Lina Virelli | `lina_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
-| 23 | 51 | Antonio Virelli | `antonio_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
-| 24 | 51 | Uncle Rocco Virelli | `uncle_rocco_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
-| 25 | 51 | Silvana Virelli | `silvana_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
-| 26 | 52 | Toni Virelli | `toni_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
-| 27 | 52 | Leo Virelli | `leo_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
-| 28 | 52 | Uncle Gio Virelli | `uncle_gio_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
-| 29 | 52 | Carla Virelli | `carla_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
-| 30 | 52 | Nico Virelli | `nico_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
-| 31 | 53 | Stella Virelli | `stella_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
-| 32 | 53 | Chiara Virelli | `chiara_virelli.webp` | Redone (Session 114) — replaced in the game; visually/technically checked |
+| 1 | 47 | Luis Virelli | `luis_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
+| 2 | 47 | Nonna “Mamma Lupa” Virelli | `nonna_mamma_lupa_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
+| 3 | 47 | Aunt Lucia Virelli | `aunt_lucia_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
+| 4 | 47 | Uncle Paolo Virelli | `uncle_paolo_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
+| 5 | 47 | Elena Virelli | `elena_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
+| 6 | 48 | Aunt Sofia Virelli | `aunt_sofia_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
+| 7 | 48 | Alessandro Virelli | `alessandro_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
+| 8 | 48 | Aunt Carmela “Mel” Virelli | `aunt_carmela_mel_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
+| 9 | 48 | Vincent Virelli | `vincent_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
+| 10 | 48 | Marco Virelli | `marco_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
+| 11 | 49 | Serena Virelli | `serena_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
+| 12 | 49 | Angelo Virelli | `angelo_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
+| 13 | 49 | Rosetta “Rosie” Virelli | `rosetta_rosie_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
+| 14 | 49 | Lorenzo “Enzo” Virelli | `lorenzo_enzo_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
+| 15 | 49 | Armando “Mando” Virelli | `armando_mando_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
+| 16 | 50 | Francesco “Frankie” Virelli | `francesco_frankie_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
+| 17 | 50 | Gianna Virelli | `gianna_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
+| 18 | 50 | Daniel “Danny” Virelli | `daniel_danny_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
+| 19 | 50 | Nina Virelli | `nina_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
+| 20 | 50 | Mateo Virelli | `mateo_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
+| 21 | 51 | Noah Virelli | `noah_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
+| 22 | 51 | Lina Virelli | `lina_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
+| 23 | 51 | Antonio Virelli | `antonio_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
+| 24 | 51 | Uncle Rocco Virelli | `uncle_rocco_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
+| 25 | 51 | Silvana Virelli | `silvana_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
+| 26 | 52 | Toni Virelli | `toni_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
+| 27 | 52 | Leo Virelli | `leo_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
+| 28 | 52 | Uncle Gio Virelli | `uncle_gio_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
+| 29 | 52 | Carla Virelli | `carla_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
+| 30 | 52 | Nico Virelli | `nico_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
+| 31 | 53 | Stella Virelli | `stella_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
+| 32 | 53 | Chiara Virelli | `chiara_virelli.webp` | Generated — visually/technically checked; awaiting owner review |
 
-### Group 12 — Friends: contacts and first recruits (51/51)
+### Group 12 — Friends: contacts and first recruits (51/51 revised)
+
+All 51 replacement portraits delivered in the Group 12 revised portrait ZIP. User clarified that real faction affiliation and friendship with Luis can coexist; preserve both in the game. The Claude reference ZIP includes exact filenames, 51 updated profile/prompt records, checksums, source affiliation discrepancies and safe integration tests. Original files retained in original archives; replacements count once. Game integration and final user approval remain pending.
 
 Source prompt document: GROUP_12_FRIENDS_CONTACTS_AND_FIRST_RECRUITS.docx
 
 | # | Batch | Picture | Filename | Status |
 |---:|---:|---|---|---|
-| 1 | 54 | Salvatore “Sal” Bianchi | `salvatore_sal_bianchi.webp` | Generated — visually/technically checked; awaiting owner review |
-| 2 | 54 | Adriano “Adri” Romano | `adriano_adri_romano.webp` | Generated — visually/technically checked; awaiting owner review |
-| 3 | 54 | Vittorio “Vic” Bellini | `vittorio_vic_bellini.webp` | Generated — visually/technically checked; awaiting owner review |
-| 4 | 54 | Silvano “Silk” Grimaldi | `silvano_silk_grimaldi.webp` | Generated — visually/technically checked; awaiting owner review |
-| 5 | 54 | Alessio “Lex” Taviani | `alessio_lex_taviani.webp` | Generated — visually/technically checked; awaiting owner review |
-| 6 | 55 | Ennio “Red Jack” Vitale | `ennio_red_jack_vitale.webp` | Generated — visually/technically checked; awaiting owner review |
-| 7 | 55 | Dante “Bloodline” Costa | `dante_bloodline_costa.webp` | Generated — visually/technically checked; awaiting owner review |
-| 8 | 55 | Bruno “Ghost” Arpino | `bruno_ghost_arpino.webp` | Generated — visually/technically checked; awaiting owner review |
-| 9 | 55 | Donato “Doni” Mancini | `donato_doni_mancini.webp` | Generated — visually/technically checked; awaiting owner review |
-| 10 | 55 | Rocco “Knives” Mariani | `rocco_knives_mariani.webp` | Generated — visually/technically checked; awaiting owner review |
-| 11 | 56 | Luca “Bricks” Nardone | `luca_bricks_nardone.webp` | Generated — visually/technically checked; awaiting owner review |
-| 12 | 56 | Mateo “El Mago” Ramos | `mateo_el_mago_ramos.webp` | Generated — visually/technically checked; awaiting owner review |
-| 13 | 56 | Arturo “Art” Velásquez | `arturo_art_velasquez.webp` | Generated — visually/technically checked; awaiting owner review |
-| 14 | 56 | Felix “Flick” Mendoza | `felix_flick_mendoza.webp` | Generated — visually/technically checked; awaiting owner review |
-| 15 | 56 | Mateo “Machete” Garza | `mateo_machete_garza.webp` | Generated — visually/technically checked; awaiting owner review |
-| 16 | 57 | Lorenzo “Zo” Peña | `lorenzo_zo_pena.webp` | Generated — visually/technically checked; awaiting owner review |
-| 17 | 57 | Emilio Rivera | `emilio_rivera.webp` | Generated — visually/technically checked; awaiting owner review |
-| 18 | 57 | Isandro “Ice” Mena | `isandro_ice_mena.webp` | Generated — visually/technically checked; awaiting owner review |
-| 19 | 57 | Ruben “Rook” Hernández | `ruben_rook_hernandez.webp` | Generated — visually/technically checked; awaiting owner review |
-| 20 | 57 | Javier “Javi” Delgado | `javier_javi_delgado.webp` | Generated — visually/technically checked; awaiting owner review |
-| 21 | 58 | Giulia Marino | `giulia_marino.webp` | Generated — visually/technically checked; awaiting owner review |
-| 22 | 58 | Matteo “Teo” Rinaldi | `matteo_teo_rinaldi.webp` | Generated — visually/technically checked; awaiting owner review |
-| 23 | 58 | Carmine “Carma” DeSantis | `carmine_carma_desantis.webp` | Generated — visually/technically checked; awaiting owner review |
-| 24 | 58 | Daniel “Dru” Cabrera | `daniel_dru_cabrera.webp` | Generated — visually/technically checked; awaiting owner review |
-| 25 | 58 | Luca Ferraro | `luca_ferraro.webp` | Generated — visually/technically checked; awaiting owner review |
-| 26 | 59 | Diego “Little Saint” Morales | `diego_little_saint_morales.webp` | Generated — visually/technically checked; awaiting owner review |
-| 27 | 59 | Isaías “Sía” Torres | `isaias_sia_torres.webp` | Generated — visually/technically checked; awaiting owner review |
-| 28 | 59 | Renzo “Ren” Alvarez | `renzo_ren_alvarez.webp` | Generated — visually/technically checked; awaiting owner review |
-| 29 | 59 | Claudia Bellucci | `claudia_bellucci.webp` | Generated — visually/technically checked; awaiting owner review |
-| 30 | 59 | Rosaria “Zari” Vitti | `rosaria_zari_vitti.webp` | Generated — visually/technically checked; awaiting owner review |
-| 31 | 60 | Nina Russo | `nina_russo.webp` | Generated — visually/technically checked; awaiting owner review |
-| 32 | 60 | Talia Ortega | `talia_ortega.webp` | Generated — visually/technically checked; awaiting owner review |
-| 33 | 60 | Mason “Mase” Carter | `mason_mase_carter.webp` | Generated — visually/technically checked; awaiting owner review |
-| 34 | 60 | Tyrone “Trip” Watts | `tyrone_trip_watts.webp` | Generated — visually/technically checked; awaiting owner review |
-| 35 | 60 | Maurice “Mo Diggs” Harris | `maurice_mo_diggs_harris.webp` | Generated — visually/technically checked; awaiting owner review |
-| 36 | 61 | Donovan “D-Low” Price | `donovan_d_low_price.webp` | Generated — visually/technically checked; awaiting owner review |
-| 37 | 61 | Roland “Rowe” Banks | `roland_rowe_banks.webp` | Generated — visually/technically checked; awaiting owner review |
-| 38 | 61 | Keon “Keezy” Taylor | `keon_keezy_taylor.webp` | Generated — visually/technically checked; awaiting owner review |
-| 39 | 61 | Malik “Snipe” Johnson | `malik_snipe_johnson.webp` | Generated — visually/technically checked; awaiting owner review |
-| 40 | 61 | Jermaine “Jay Rock” Miller | `jermaine_jay_rock_miller.webp` | Generated — visually/technically checked; awaiting owner review |
-| 41 | 62 | Ramiro “Bones” Ortega | `ramiro_bones_ortega.webp` | Generated — visually/technically checked; awaiting owner review |
-| 42 | 62 | Elias “Cruzito” Serrano | `elias_cruzito_serrano.webp` | Generated — visually/technically checked; awaiting owner review |
-| 43 | 62 | Sergio “Syx” Rivas | `sergio_syx_rivas.webp` | Generated — visually/technically checked; awaiting owner review |
-| 44 | 62 | Zancudo | `zancudo.webp` | Generated — visually/technically checked; awaiting owner review |
-| 45 | 62 | Big Aram | `big_aram.webp` | Generated — visually/technically checked; awaiting owner review |
-| 46 | 63 | Lil Aram | `lil_aram.webp` | Generated — visually/technically checked; awaiting owner review |
-| 47 | 63 | SimBox | `simbox.webp` | Generated — visually/technically checked; awaiting owner review |
-| 48 | 63 | Nino Zero | `nino_zero.webp` | Generated — visually/technically checked; awaiting owner review |
-| 49 | 63 | Valentina “Tina” Coronado | `valentina_tina_coronado.webp` | Generated — visually/technically checked; awaiting owner review |
-| 50 | 63 | Graveyard Mike | `graveyard_mike.webp` | Generated — visually/technically checked; awaiting owner review |
-| 51 | 64 | Dott. Belardi | `dott_belardi.webp` | Generated — visually/technically checked; awaiting owner review |
+| 1 | 54 | Salvatore “Sal” Bianchi | `salvatore_sal_bianchi.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 2 | 54 | Adriano “Adri” Romano | `adriano_adri_romano.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 3 | 54 | Vittorio “Vic” Bellini | `vittorio_vic_bellini.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 4 | 54 | Silvano “Silk” Grimaldi | `silvano_silk_grimaldi.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 5 | 54 | Alessio “Lex” Taviani | `alessio_lex_taviani.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 6 | 55 | Ennio “Red Jack” Vitale | `ennio_red_jack_vitale.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 7 | 55 | Dante “Bloodline” Costa | `dante_bloodline_costa.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 8 | 55 | Bruno “Ghost” Arpino | `bruno_ghost_arpino.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 9 | 55 | Donato “Doni” Mancini | `donato_doni_mancini.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 10 | 55 | Rocco “Knives” Mariani | `rocco_knives_mariani.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 11 | 56 | Luca “Bricks” Nardone | `luca_bricks_nardone.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 12 | 56 | Mateo “El Mago” Ramos | `mateo_el_mago_ramos.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 13 | 56 | Arturo “Art” Velásquez | `arturo_art_velasquez.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 14 | 56 | Felix “Flick” Mendoza | `felix_flick_mendoza.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 15 | 56 | Mateo “Machete” Garza | `mateo_machete_garza.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 16 | 57 | Lorenzo “Zo” Peña | `lorenzo_zo_pena.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 17 | 57 | Emilio Rivera | `emilio_rivera.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 18 | 57 | Isandro “Ice” Mena | `isandro_ice_mena.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 19 | 57 | Ruben “Rook” Hernández | `ruben_rook_hernandez.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 20 | 57 | Javier “Javi” Delgado | `javier_javi_delgado.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 21 | 58 | Giulia Marino | `giulia_marino.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 22 | 58 | Matteo “Teo” Rinaldi | `matteo_teo_rinaldi.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 23 | 58 | Carmine “Carma” DeSantis | `carmine_carma_desantis.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 24 | 58 | Daniel “Dru” Cabrera | `daniel_dru_cabrera.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 25 | 58 | Luca Ferraro | `luca_ferraro.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 26 | 59 | Diego “Little Saint” Morales | `diego_little_saint_morales.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 27 | 59 | Isaías “Sía” Torres | `isaias_sia_torres.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 28 | 59 | Renzo “Ren” Alvarez | `renzo_ren_alvarez.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 29 | 59 | Claudia Bellucci | `claudia_bellucci.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 30 | 59 | Rosaria “Zari” Vitti | `rosaria_zari_vitti.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 31 | 60 | Nina Russo | `nina_russo.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 32 | 60 | Talia Ortega | `talia_ortega.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 33 | 60 | Mason “Mase” Carter | `mason_mase_carter.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 34 | 60 | Tyrone “Trip” Watts | `tyrone_trip_watts.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 35 | 60 | Maurice “Mo Diggs” Harris | `maurice_mo_diggs_harris.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 36 | 61 | Donovan “D-Low” Price | `donovan_d_low_price.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 37 | 61 | Roland “Rowe” Banks | `roland_rowe_banks.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 38 | 61 | Keon “Keezy” Taylor | `keon_keezy_taylor.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 39 | 61 | Malik “Snipe” Johnson | `malik_snipe_johnson.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 40 | 61 | Jermaine “Jay Rock” Miller | `jermaine_jay_rock_miller.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 41 | 62 | Ramiro “Bones” Ortega | `ramiro_bones_ortega.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 42 | 62 | Elias “Cruzito” Serrano | `elias_cruzito_serrano.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 43 | 62 | Sergio “Syx” Rivas | `sergio_syx_rivas.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 44 | 62 | Zancudo | `zancudo.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 45 | 62 | Big Aram | `big_aram.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 46 | 63 | Lil Aram | `lil_aram.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 47 | 63 | SimBox | `simbox.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 48 | 63 | Nino Zero | `nino_zero.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 49 | 63 | Valentina “Tina” Coronado | `valentina_tina_coronado.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 50 | 63 | Graveyard Mike | `graveyard_mike.webp` | Revised portrait generated — technically verified; pending owner review/integration |
+| 51 | 64 | Dott. Belardi | `dott_belardi.webp` | Revised portrait generated — technically verified; pending owner review/integration |
 
-### Group 13 — The leadership of organised crime (142 of 847 painted — the new set, Session 114, v201)
+### Group 13 — Organised crime (142/847; priority 142/142)
 
-**The new set replaces the 26 below.** 847 leaders in 15 trees; 142 painted and in the game (the manifest: `docs/reference/group13/PORTRAIT_MANIFEST_001_142.csv`), 705 wait (their prompts: `docs/reference/group13/GROUP_13_TRACKER_AND_PROMPTS.zip`). A leader who shares a name with someone else gets `oc_<org>_p<nnn>_<slug>.webp` (89 so far). Of the 26 old files: 10 repainted under the same name, 16 retired until painted: `bojan_or_evic.webp`, `caio_c_ferreira.webp`, `diego_el_tigre_salazar.webp`, `giuseppe_k_greco.webp`, `haruto_b_watanabe.webp`, `ilir_krasniqi.webp`, `kenji_s_ishikawa.webp`, `miguel_el_chacal_vargas.webp`, `pablo_el_primo_mendoza.webp`, `pablo_el_toro_vargas.webp`, `pasquale_j_esposito.webp`, `pasquale_w_russo.webp`, `rafael_el_cuervo_navarro.webp`, `rafael_el_toro_herrera.webp`, `shkelzen_dervishi.webp`, `uche_nwosu.webp`.
+Priority: 101 worldwide central leadership + 41 US-linked regional/plaza/cell/prison-yard leaders; 705 additional roster portraits are deferred, with all prompts retained. All 142 files are technically validated and pending integration/owner acceptance. The old 26 assets must be backed up; 10 have matching new priority portraits, 16 do not (2 are unmatched legacy files).
 
-The old list (history):
+| Organization | Completed | Full tree | Deferred |
+|---|---:|---:|---:|
+| La Eme (Mexican Mafia) | 7 | 27 | 20 |
+| 'Ndrangheta | 10 | 64 | 54 |
+| Sinaloa Cartel | 16 | 64 | 48 |
+| CJNG | 16 | 64 | 48 |
+| Bratva (Russian Mafia) | 12 | 64 | 52 |
+| Triads (14K, Sun Yee On) | 7 | 64 | 57 |
+| Yakuza | 7 | 64 | 57 |
+| Camorra | 7 | 64 | 57 |
+| Albanian Mafia | 7 | 64 | 57 |
+| Beltrán Leyva Org. | 7 | 64 | 57 |
+| PCC (Primeiro Comando da Capital) | 7 | 64 | 57 |
+| Gulf Cartel (CDG) | 14 | 45 | 31 |
+| Serbian Mafia | 7 | 45 | 38 |
+| Black Axe | 7 | 45 | 38 |
+| Cosa Nostra (Sicilian Mafia) | 11 | 45 | 34 |
+| **Total** | **142** | **847** | **705** |
+
+**Current archives:** [142 new portraits](https://chatgpt.com/library?file_id=libfile_2fd4ed1e635c81918e50cf158993baf8&account_id=personal); [Claude audit, full tracker, 847 prompts and mapping instructions](https://chatgpt.com/library?file_id=libfile_c955881483e48191b791929e9d616063&account_id=personal).
+
+**Claude verification:** 223 full-roster identity/registry conflicts (89 of the 142 priority files proposed with namespaced identities), 10 region/plaza city discrepancies. Verify against actual game code and saves, preserve linked contacts, exact stable person IDs and original source locations; discrepancies are audit findings to verify, not blanket corrections. See the integration ZIP for exact lists and the old-image retirement plan.
+
+#### All 847 individual roster entries
+
+| Person ID | Priority # | Name | Role | Portrait city | Planned filename | Status |
+|---|---:|---|---|---|---|---|
+| eme:000 | 1 | Victor “Termite” Robles | Carnal | California (institution unspecified) | `victor_termite_robles.webp` | Generated — technically validated; pending integration |
+| eme:001 | 2 | Edgar Cervantes | Carnal | California (institution unspecified) | `edgar_cervantes.webp` | Generated — technically validated; pending integration |
+| eme:002 | 3 | Manuel “Clever” Aguilar | Carnal | California (institution unspecified) | `manuel_clever_aguilar.webp` | Generated — technically validated; pending integration |
+| eme:003 | 4 | Pablo “Speedy” Campos | Shot caller inside | Pelican Bay | `pablo_speedy_campos.webp` | Generated — technically validated; pending integration |
+| eme:004 |  | Rafael Espinoza | Emissary | Los Angeles | `rafael_espinoza.webp` | Deferred — prompt retained |
+| eme:005 |  | Miguel “Wicked” Ramirez | Emissary | Los Angeles | `miguel_wicked_ramirez.webp` | Deferred — prompt retained |
+| eme:006 |  | Néstor Estrada | Tax collector | Los Angeles | `nestor_estrada.webp` | Deferred — prompt retained |
+| eme:007 |  | Alejandro “Smiley” Montoya | Tax collector | Los Angeles | `alejandro_smiley_montoya.webp` | Deferred — prompt retained |
+| eme:008 |  | Victor “Puppet” Garcia | Tax collector | Los Angeles | `victor_puppet_garcia.webp` | Deferred — prompt retained |
+| eme:009 | 5 | Raul Cárdenas | Shot caller inside | Corcoran | `raul_cardenas.webp` | Generated — technically validated; pending integration |
+| eme:010 |  | Gerardo “Lil Man” Maldonado | Emissary | Los Angeles | `gerardo_lil_man_maldonado.webp` | Deferred — prompt retained |
+| eme:011 |  | Jorge “Spooky” Velázquez | Emissary | Los Angeles | `jorge_spooky_velazquez.webp` | Deferred — prompt retained |
+| eme:012 |  | Ricardo “Bandit” Domínguez | Tax collector | Los Angeles | `ricardo_bandit_dominguez.webp` | Deferred — prompt retained |
+| eme:013 |  | Tomás Delgado | Tax collector | Los Angeles | `tomas_delgado.webp` | Deferred — prompt retained |
+| eme:014 |  | Rafael “Bandit” Montoya | Tax collector | Los Angeles | `rafael_bandit_montoya.webp` | Deferred — prompt retained |
+| eme:015 | 6 | Victor “Grumpy” Ramirez | Shot caller inside | Tehachapi | `victor_grumpy_ramirez.webp` | Generated — technically validated; pending integration |
+| eme:016 |  | Manuel “Smiley” Meza | Emissary | Los Angeles | `manuel_smiley_meza.webp` | Deferred — prompt retained |
+| eme:017 |  | Ismael “Huero” Castillo | Emissary | Los Angeles | `ismael_huero_castillo.webp` | Deferred — prompt retained |
+| eme:018 |  | Joaquin Campos | Tax collector | Los Angeles | `joaquin_campos.webp` | Deferred — prompt retained |
+| eme:019 |  | Rafael “Chato” Navarro | Tax collector | Los Angeles | `rafael_chato_navarro.webp` | Deferred — prompt retained |
+| eme:020 |  | Diego “Silent” Castillo | Tax collector | Los Angeles | `diego_silent_castillo.webp` | Deferred — prompt retained |
+| eme:021 | 7 | Edgar “Puppet” Aguilar | Shot caller inside | Folsom | `edgar_puppet_aguilar.webp` | Generated — technically validated; pending integration |
+| eme:022 |  | Diego “Cartoon” Domínguez | Emissary | Los Angeles | `diego_cartoon_dominguez.webp` | Deferred — prompt retained |
+| eme:023 |  | Néstor “Bandit” Diaz | Emissary | Los Angeles | `nestor_bandit_diaz.webp` | Deferred — prompt retained |
+| eme:024 |  | Ramiro “Lil Man” Torres | Tax collector | Los Angeles | `ramiro_lil_man_torres.webp` | Deferred — prompt retained |
+| eme:025 |  | Jorge “Grumpy” Montoya | Tax collector | Los Angeles | `jorge_grumpy_montoya.webp` | Deferred — prompt retained |
+| eme:026 |  | Guillermo “Toro” Aguilar | Tax collector | Los Angeles | `guillermo_toro_aguilar.webp` | Deferred — prompt retained |
+| ndr:000 | 8 | Giuseppe Ferrari | Capo crimine | Naples | `oc_ndr_p000_giuseppe_ferrari.webp` | Generated — technically validated; pending integration |
+| ndr:058 | 9 | Antonio Marino | Contabile | Naples | `oc_ndr_p058_antonio_marino.webp` | Generated — technically validated; pending integration |
+| ndr:059 | 10 | Antonio Peeters | Contabile | Naples | `oc_ndr_p059_antonio_peeters.webp` | Generated — technically validated; pending integration |
+| ndr:060 | 11 | Assunta Russo | Contrasto (associate) | Naples | `assunta_russo.webp` | Generated — technically validated; pending integration |
+| ndr:061 | 12 | Pieter Romano | Contrasto (associate) | Naples | `oc_ndr_p061_pieter_romano.webp` | Generated — technically validated; pending integration |
+| ndr:062 | 13 | Jan Janssen | Contrasto (associate) | Naples | `oc_ndr_p062_jan_janssen.webp` | Generated — technically validated; pending integration |
+| ndr:063 | 14 | Jan Marino | Contrasto (associate) | Naples | `oc_ndr_p063_jan_marino.webp` | Generated — technically validated; pending integration |
+| ndr:001 |  | Pieter Peeters | Capo mandamento | Naples | `oc_ndr_p001_pieter_peeters.webp` | Deferred — prompt retained |
+| ndr:002 |  | Jan Greco | Capo locale | Naples | `oc_ndr_p002_jan_greco.webp` | Deferred — prompt retained |
+| ndr:003 |  | Antonio De Luca | Capodecina | Naples | `oc_ndr_p003_antonio_de_luca.webp` | Deferred — prompt retained |
+| ndr:004 |  | Carmine De Luca | Soldato | Naples | `carmine_de_luca.webp` | Deferred — prompt retained |
+| ndr:005 |  | Salvatore Ferrara | Soldato | Naples | `oc_ndr_p005_salvatore_ferrara.webp` | Deferred — prompt retained |
+| ndr:006 |  | Giuseppe Lombardo | Soldato | Naples | `oc_ndr_p006_giuseppe_lombardo.webp` | Deferred — prompt retained |
+| ndr:007 |  | Carmine Romano | Palo (lookout) | Naples | `oc_ndr_p007_carmine_romano.webp` | Deferred — prompt retained |
+| ndr:008 |  | Pasquale Lombardo | Palo (lookout) | Naples | `pasquale_lombardo.webp` | Deferred — prompt retained |
+| ndr:009 |  | Luca Peeters | Corriere | Naples | `oc_ndr_p009_luca_peeters.webp` | Deferred — prompt retained |
+| ndr:010 |  | Pieter Marino | Corriere | Naples | `oc_ndr_p010_pieter_marino.webp` | Deferred — prompt retained |
+| ndr:011 |  | Sofia De Vries | Capo locale | Sydney | `oc_ndr_p011_sofia_de_vries.webp` | Deferred — prompt retained |
+| ndr:012 |  | Pasquale Amato | Capodecina | Sydney | `oc_ndr_p012_pasquale_amato.webp` | Deferred — prompt retained |
+| ndr:013 |  | Ciro Greco | Soldato | Sydney | `oc_ndr_p013_ciro_greco.webp` | Deferred — prompt retained |
+| ndr:014 |  | Carmine Russo | Soldato | Sydney | `oc_ndr_p014_carmine_russo.webp` | Deferred — prompt retained |
+| ndr:015 |  | Domenico F. Russo | Soldato | Sydney | `domenico_f_russo.webp` | Deferred — prompt retained |
+| ndr:016 |  | Vincenzo Amato | Palo (lookout) | Sydney | `oc_ndr_p016_vincenzo_amato.webp` | Deferred — prompt retained |
+| ndr:017 |  | Gennaro Esposito | Palo (lookout) | Sydney | `oc_ndr_p017_gennaro_esposito.webp` | Deferred — prompt retained |
+| ndr:018 |  | Antonio G. Messina | Corriere | Sydney | `antonio_g_messina.webp` | Deferred — prompt retained |
+| ndr:019 |  | Vincenzo Lombardo | Corriere | Sydney | `vincenzo_lombardo.webp` | Deferred — prompt retained |
+| ndr:020 |  | Vincenzo Russo | Capo mandamento | Amsterdam | `oc_ndr_p020_vincenzo_russo.webp` | Deferred — prompt retained |
+| ndr:021 |  | Giuseppe Ferrara | Capo locale | Amsterdam | `oc_ndr_p021_giuseppe_ferrara.webp` | Deferred — prompt retained |
+| ndr:022 |  | Domenico K. Caruso | Capodecina | Amsterdam | `domenico_k_caruso.webp` | Deferred — prompt retained |
+| ndr:023 |  | Pasquale Russo | Soldato | Amsterdam | `oc_ndr_p023_pasquale_russo.webp` | Deferred — prompt retained |
+| ndr:024 |  | Carmine R. Esposito | Soldato | Amsterdam | `carmine_r_esposito.webp` | Deferred — prompt retained |
+| ndr:025 |  | Vincenzo R. Amato | Soldato | Amsterdam | `vincenzo_r_amato.webp` | Deferred — prompt retained |
+| ndr:026 |  | Salvatore Ricci | Palo (lookout) | Amsterdam | `oc_ndr_p026_salvatore_ricci.webp` | Deferred — prompt retained |
+| ndr:027 |  | Salvatore Messina | Palo (lookout) | Amsterdam | `oc_ndr_p027_salvatore_messina.webp` | Deferred — prompt retained |
+| ndr:028 |  | Carmine C. Ferrara | Corriere | Amsterdam | `carmine_c_ferrara.webp` | Deferred — prompt retained |
+| ndr:029 |  | Vincenzo Caruso | Corriere | Amsterdam | `oc_ndr_p029_vincenzo_caruso.webp` | Deferred — prompt retained |
+| ndr:030 |  | Gennaro Russo | Capo locale | Toronto | `oc_ndr_p030_gennaro_russo.webp` | Deferred — prompt retained |
+| ndr:031 |  | Ciro E. Esposito | Capodecina | Toronto | `ciro_e_esposito.webp` | Deferred — prompt retained |
+| ndr:032 |  | Domenico N. Marino | Soldato | Toronto | `domenico_n_marino.webp` | Deferred — prompt retained |
+| ndr:033 |  | Domenico F. Caruso | Soldato | Toronto | `domenico_f_caruso.webp` | Deferred — prompt retained |
+| ndr:034 |  | Domenico C. Romano | Soldato | Toronto | `domenico_c_romano.webp` | Deferred — prompt retained |
+| ndr:035 |  | Antonio P. Amato | Palo (lookout) | Toronto | `antonio_p_amato.webp` | Deferred — prompt retained |
+| ndr:036 |  | Ciro H. De Luca | Palo (lookout) | Toronto | `ciro_h_de_luca.webp` | Deferred — prompt retained |
+| ndr:037 |  | Carmine C. Amato | Corriere | Toronto | `carmine_c_amato.webp` | Deferred — prompt retained |
+| ndr:038 |  | Domenico E. Russo | Corriere | Toronto | `domenico_e_russo.webp` | Deferred — prompt retained |
+| ndr:039 | 15 | Vincenzo R. De Luca | Capo mandamento | New York City | `vincenzo_r_de_luca.webp` | Generated — technically validated; pending integration |
+| ndr:049 |  | Vincenzo D. Greco | Capo locale | Buenos Aires | `vincenzo_d_greco.webp` | Deferred — prompt retained |
+| ndr:050 |  | Vincenzo B. Romano | Capodecina | Buenos Aires | `vincenzo_b_romano.webp` | Deferred — prompt retained |
+| ndr:051 |  | Vincenzo W. Russo | Soldato | Buenos Aires | `vincenzo_w_russo.webp` | Deferred — prompt retained |
+| ndr:052 |  | Rosario J. Ricci | Soldato | Buenos Aires | `rosario_j_ricci.webp` | Deferred — prompt retained |
+| ndr:053 |  | Gennaro J. Caruso | Soldato | Buenos Aires | `gennaro_j_caruso.webp` | Deferred — prompt retained |
+| ndr:054 |  | Ciro J. Esposito | Palo (lookout) | Buenos Aires | `ciro_j_esposito.webp` | Deferred — prompt retained |
+| ndr:055 |  | Ciro D. Esposito | Palo (lookout) | Buenos Aires | `ciro_d_esposito.webp` | Deferred — prompt retained |
+| ndr:056 |  | Pasquale T. Romano | Corriere | Buenos Aires | `pasquale_t_romano.webp` | Deferred — prompt retained |
+| ndr:057 |  | Salvatore D. Ferrara | Corriere | Buenos Aires | `salvatore_d_ferrara.webp` | Deferred — prompt retained |
+| ndr:040 | 16 | Rosario S. Amato | Capo locale | New York City | `rosario_s_amato.webp` | Generated — technically validated; pending integration |
+| ndr:041 | 17 | Antonio R. Greco | Capodecina | New York City | `antonio_r_greco.webp` | Generated — technically validated; pending integration |
+| ndr:042 |  | Antonio H. Romano | Soldato | New York City | `antonio_h_romano.webp` | Deferred — prompt retained |
+| ndr:043 |  | Salvatore A. Ricci | Soldato | New York City | `salvatore_a_ricci.webp` | Deferred — prompt retained |
+| ndr:044 |  | Ciro J. Caruso | Soldato | New York City | `ciro_j_caruso.webp` | Deferred — prompt retained |
+| ndr:045 |  | Giovanna Greco | Palo (lookout) | New York City | `oc_ndr_p045_giovanna_greco.webp` | Deferred — prompt retained |
+| ndr:046 |  | Pasquale L. Caruso | Palo (lookout) | New York City | `pasquale_l_caruso.webp` | Deferred — prompt retained |
+| ndr:047 |  | Antonio L. Esposito | Corriere | New York City | `antonio_l_esposito.webp` | Deferred — prompt retained |
+| ndr:048 |  | Gennaro E. Romano | Corriere | New York City | `gennaro_e_romano.webp` | Deferred — prompt retained |
+| sinaloa:000 | 18 | Isabel Paredes | Jefe | Tijuana | `oc_sinaloa_p000_isabel_paredes.webp` | Generated — technically validated; pending integration |
+| sinaloa:058 | 19 | Alejandro Salazar | Contador / lavador | Tijuana | `oc_sinaloa_p058_alejandro_salazar.webp` | Generated — technically validated; pending integration |
+| sinaloa:059 | 20 | Ramón Paredes | Contador / lavador | Tijuana | `oc_sinaloa_p059_ramon_paredes.webp` | Generated — technically validated; pending integration |
+| sinaloa:060 | 21 | Marisol Ortega | Afiliado | Tijuana | `oc_sinaloa_p060_marisol_ortega.webp` | Generated — technically validated; pending integration |
+| sinaloa:061 | 22 | Marisol Fuentes | Afiliado | Tijuana | `oc_sinaloa_p061_marisol_fuentes.webp` | Generated — technically validated; pending integration |
+| sinaloa:062 | 23 | Diego Fuentes | Afiliado | Tijuana | `oc_sinaloa_p062_diego_fuentes.webp` | Generated — technically validated; pending integration |
+| sinaloa:063 | 24 | Javier Hernández | Afiliado | Tijuana | `oc_sinaloa_p063_javier_hernandez.webp` | Generated — technically validated; pending integration |
+| sinaloa:001 |  | Diego Morales | Lugarteniente | Tijuana | `oc_sinaloa_p001_diego_morales.webp` | Deferred — prompt retained |
+| sinaloa:011 | 25 | Marisol Peralta | Jefe de plaza | San Diego | `oc_sinaloa_p011_marisol_peralta.webp` | Generated — technically validated; pending integration |
+| sinaloa:012 | 26 | Diego “El Toro” Mendoza | Comandante de célula | San Diego | `diego_el_toro_mendoza.webp` | Generated — technically validated; pending integration |
+| sinaloa:013 |  | Ernesto “El Lobo” Mendoza | Sicario | San Diego | `ernesto_el_lobo_mendoza.webp` | Deferred — prompt retained |
+| sinaloa:014 |  | Alejandro “El Pelón” Cárdenas | Sicario | San Diego | `alejandro_el_pelon_cardenas.webp` | Deferred — prompt retained |
+| sinaloa:015 |  | Pablo “El Lobo” Castillo | Sicario | San Diego | `pablo_el_lobo_castillo.webp` | Deferred — prompt retained |
+| sinaloa:016 |  | Miguel “El Chacal” Ramírez | Halcón | San Diego | `miguel_el_chacal_ramirez.webp` | Deferred — prompt retained |
+| sinaloa:017 |  | Miguel “El Gallo” Mendoza | Halcón | San Diego | `miguel_el_gallo_mendoza.webp` | Deferred — prompt retained |
+| sinaloa:018 |  | Pablo “El Primo” Vargas | Mula | San Diego | `pablo_el_primo_vargas.webp` | Deferred — prompt retained |
+| sinaloa:019 |  | Diego Navarro | Mula | San Diego | `oc_sinaloa_p019_diego_navarro.webp` | Deferred — prompt retained |
+| sinaloa:002 |  | Diego Peralta | Jefe de plaza | Tijuana | `oc_sinaloa_p002_diego_peralta.webp` | Deferred — prompt retained |
+| sinaloa:003 |  | Rafael “El Pelón” Robles | Comandante de célula | Tijuana | `rafael_el_pelon_robles.webp` | Deferred — prompt retained |
+| sinaloa:004 |  | Emilio “El Payaso” Herrera | Sicario | Tijuana | `emilio_el_payaso_herrera.webp` | Deferred — prompt retained |
+| sinaloa:005 |  | Rafael “El Primo” Herrera | Sicario | Tijuana | `rafael_el_primo_herrera.webp` | Deferred — prompt retained |
+| sinaloa:006 |  | Javier “El Cuervo” Castillo | Sicario | Tijuana | `javier_el_cuervo_castillo.webp` | Deferred — prompt retained |
+| sinaloa:007 |  | Miguel “El Primo” Navarro | Halcón | Tijuana | `miguel_el_primo_navarro.webp` | Deferred — prompt retained |
+| sinaloa:008 |  | Emilio “El Compa” Fuentes | Halcón | Tijuana | `emilio_el_compa_fuentes.webp` | Deferred — prompt retained |
+| sinaloa:009 |  | Javier Peralta | Mula | Tijuana | `oc_sinaloa_p009_javier_peralta.webp` | Deferred — prompt retained |
+| sinaloa:010 |  | Lucía Castillo | Mula | Tijuana | `oc_sinaloa_p010_lucia_castillo.webp` | Deferred — prompt retained |
+| sinaloa:020 |  | Pablo “El Primo” Mendoza | Lugarteniente | Mexico City | `pablo_el_primo_mendoza.webp` | Deferred — prompt retained |
+| sinaloa:030 | 27 | Fernando “El Chacal” Salazar | Jefe de plaza | Fresno | `fernando_el_chacal_salazar.webp` | Generated — technically validated; pending integration |
+| sinaloa:031 | 28 | Alejandro Navarro | Comandante de célula | Fresno | `oc_sinaloa_p031_alejandro_navarro.webp` | Generated — technically validated; pending integration |
+| sinaloa:032 |  | Rodrigo “El Brujo” Navarro | Sicario | Fresno | `rodrigo_el_brujo_navarro.webp` | Deferred — prompt retained |
+| sinaloa:033 |  | Alejandro “El Zurdo” Navarro | Sicario | Fresno | `alejandro_el_zurdo_navarro.webp` | Deferred — prompt retained |
+| sinaloa:034 |  | Fernando “El Diablo” Navarro | Sicario | Fresno | `fernando_el_diablo_navarro.webp` | Deferred — prompt retained |
+| sinaloa:035 |  | Miguel “La Sombra” Fuentes | Halcón | Fresno | `miguel_la_sombra_fuentes.webp` | Deferred — prompt retained |
+| sinaloa:036 |  | Pablo “El Cuervo” Cárdenas | Halcón | Fresno | `pablo_el_cuervo_cardenas.webp` | Deferred — prompt retained |
+| sinaloa:037 |  | Pablo “El Brujo” Fuentes | Mula | Fresno | `pablo_el_brujo_fuentes.webp` | Deferred — prompt retained |
+| sinaloa:038 |  | Rafael “El Fantasma” Ortega | Mula | Fresno | `rafael_el_fantasma_ortega.webp` | Deferred — prompt retained |
+| sinaloa:021 |  | Emilio “El Güero” Herrera | Jefe de plaza | Mexico City | `emilio_el_guero_herrera.webp` | Deferred — prompt retained |
+| sinaloa:022 |  | Ernesto “El Gordo” Ramírez | Comandante de célula | Mexico City | `ernesto_el_gordo_ramirez.webp` | Deferred — prompt retained |
+| sinaloa:023 |  | Miguel “El Güero” Navarro | Sicario | Mexico City | `miguel_el_guero_navarro.webp` | Deferred — prompt retained |
+| sinaloa:024 |  | Rodrigo “El Pelón” Ramírez | Sicario | Mexico City | `rodrigo_el_pelon_ramirez.webp` | Deferred — prompt retained |
+| sinaloa:025 |  | Fernando “El Toro” Mendoza | Sicario | Mexico City | `fernando_el_toro_mendoza.webp` | Deferred — prompt retained |
+| sinaloa:026 |  | Pablo “El Compa” Cárdenas | Halcón | Mexico City | `pablo_el_compa_cardenas.webp` | Deferred — prompt retained |
+| sinaloa:027 |  | Fernando “El Güero” Cárdenas | Halcón | Mexico City | `fernando_el_guero_cardenas.webp` | Deferred — prompt retained |
+| sinaloa:028 |  | Rafael “El Payaso” Ramírez | Mula | Mexico City | `rafael_el_payaso_ramirez.webp` | Deferred — prompt retained |
+| sinaloa:029 |  | Pablo “El Gallo” Ramírez | Mula | Mexico City | `pablo_el_gallo_ramirez.webp` | Deferred — prompt retained |
+| sinaloa:039 | 29 | Diego Ortega | Lugarteniente | Los Angeles | `oc_sinaloa_p039_diego_ortega.webp` | Generated — technically validated; pending integration |
+| sinaloa:040 | 30 | Rafael “La Sombra” Ortega | Jefe de plaza | Los Angeles | `rafael_la_sombra_ortega.webp` | Generated — technically validated; pending integration |
+| sinaloa:041 | 31 | Miguel “El Primo” Salazar | Comandante de célula | Los Angeles | `miguel_el_primo_salazar.webp` | Generated — technically validated; pending integration |
+| sinaloa:042 |  | Rafael “El Flaco” Robles | Sicario | Los Angeles | `rafael_el_flaco_robles.webp` | Deferred — prompt retained |
+| sinaloa:043 |  | Javier “El Pelón” Ramírez | Sicario | Los Angeles | `javier_el_pelon_ramirez.webp` | Deferred — prompt retained |
+| sinaloa:044 |  | Fernando “El Chino” Cárdenas | Sicario | Los Angeles | `fernando_el_chino_cardenas.webp` | Deferred — prompt retained |
+| sinaloa:045 |  | Pablo “El Compa” Castillo | Halcón | Los Angeles | `pablo_el_compa_castillo.webp` | Deferred — prompt retained |
+| sinaloa:046 |  | Rodrigo “El Chino” Ibarra | Halcón | Los Angeles | `rodrigo_el_chino_ibarra.webp` | Deferred — prompt retained |
+| sinaloa:047 |  | Alejandro “El Zurdo” Ibarra | Mula | Los Angeles | `alejandro_el_zurdo_ibarra.webp` | Deferred — prompt retained |
+| sinaloa:048 |  | Javier “El Cuervo” Ramírez | Mula | Los Angeles | `javier_el_cuervo_ramirez.webp` | Deferred — prompt retained |
+| sinaloa:049 | 32 | Ernesto “El Cuervo” Robles | Jefe de plaza | San Bernardino | `ernesto_el_cuervo_robles.webp` | Generated — technically validated; pending integration |
+| sinaloa:050 | 33 | Fernando “La Sombra” Mendoza | Comandante de célula | San Bernardino | `fernando_la_sombra_mendoza.webp` | Generated — technically validated; pending integration |
+| sinaloa:051 |  | Rafael “El Chato” Ramírez | Sicario | San Bernardino | `rafael_el_chato_ramirez.webp` | Deferred — prompt retained |
+| sinaloa:052 |  | Alejandro “El Güero” Ibarra | Sicario | San Bernardino | `alejandro_el_guero_ibarra.webp` | Deferred — prompt retained |
+| sinaloa:053 |  | Miguel “El Chino” Fuentes | Sicario | San Bernardino | `miguel_el_chino_fuentes.webp` | Deferred — prompt retained |
+| sinaloa:054 |  | Javier “El Tigre” Fuentes | Halcón | San Bernardino | `javier_el_tigre_fuentes.webp` | Deferred — prompt retained |
+| sinaloa:055 |  | Alejandro “La Sombra” Salazar | Halcón | San Bernardino | `alejandro_la_sombra_salazar.webp` | Deferred — prompt retained |
+| sinaloa:056 |  | Pablo “El Cuervo” Robles | Mula | San Bernardino | `pablo_el_cuervo_robles.webp` | Deferred — prompt retained |
+| sinaloa:057 |  | Emilio Ramírez | Mula | San Bernardino | `oc_sinaloa_p057_emilio_ramirez.webp` | Deferred — prompt retained |
+| cjng:000 | 34 | Javier Morales | Jefe | Guadalajara | `javier_morales.webp` | Generated — technically validated; pending integration |
+| cjng:058 | 35 | Javier Paredes | Contador / lavador | Guadalajara | `oc_cjng_p058_javier_paredes.webp` | Generated — technically validated; pending integration |
+| cjng:059 | 36 | Isabel Hernández | Contador / lavador | Guadalajara | `oc_cjng_p059_isabel_hernandez.webp` | Generated — technically validated; pending integration |
+| cjng:060 | 37 | Marisol Paredes | Afiliado | Guadalajara | `oc_cjng_p060_marisol_paredes.webp` | Generated — technically validated; pending integration |
+| cjng:061 | 38 | Esteban Peralta | Afiliado | Guadalajara | `esteban_peralta.webp` | Generated — technically validated; pending integration |
+| cjng:062 | 39 | Marisol Castillo | Afiliado | Guadalajara | `oc_cjng_p062_marisol_castillo.webp` | Generated — technically validated; pending integration |
+| cjng:063 | 40 | Esteban Ochoa | Afiliado | Guadalajara | `oc_cjng_p063_esteban_ochoa.webp` | Generated — technically validated; pending integration |
+| cjng:001 |  | Rodrigo Salazar | Lugarteniente | Guadalajara | `oc_cjng_p001_rodrigo_salazar.webp` | Deferred — prompt retained |
+| cjng:011 | 41 | Isabel Ochoa | Jefe de plaza | Austin | `isabel_ochoa.webp` | Generated — technically validated; pending integration |
+| cjng:012 | 42 | Fernando “El Gallo” Ramírez | Comandante de célula | Austin | `fernando_el_gallo_ramirez.webp` | Generated — technically validated; pending integration |
+| cjng:013 |  | Emilio “El Diablo” Mendoza | Sicario | Austin | `emilio_el_diablo_mendoza.webp` | Deferred — prompt retained |
+| cjng:014 |  | Alejandro “El Diablo” Mendoza | Sicario | Austin | `alejandro_el_diablo_mendoza.webp` | Deferred — prompt retained |
+| cjng:015 |  | Alejandro “El Brujo” Robles | Sicario | Austin | `alejandro_el_brujo_robles.webp` | Deferred — prompt retained |
+| cjng:016 |  | Emilio “El Chato” Robles | Halcón | Austin | `emilio_el_chato_robles.webp` | Deferred — prompt retained |
+| cjng:017 |  | Miguel “El Fantasma” Mendoza | Halcón | Austin | `miguel_el_fantasma_mendoza.webp` | Deferred — prompt retained |
+| cjng:018 |  | Rodrigo “El Compa” Ibarra | Mula | Austin | `rodrigo_el_compa_ibarra.webp` | Deferred — prompt retained |
+| cjng:019 |  | Miguel “El Cuervo” Ibarra | Mula | Austin | `miguel_el_cuervo_ibarra.webp` | Deferred — prompt retained |
+| cjng:002 |  | Ramón Castillo | Jefe de plaza | Guadalajara | `ramon_castillo.webp` | Deferred — prompt retained |
+| cjng:003 |  | Diego “El Chacal” Cárdenas | Comandante de célula | Guadalajara | `diego_el_chacal_cardenas.webp` | Deferred — prompt retained |
+| cjng:004 |  | Rafael “El Güero” Vargas | Sicario | Guadalajara | `rafael_el_guero_vargas.webp` | Deferred — prompt retained |
+| cjng:005 |  | Fernando “El Chacal” Ibarra | Sicario | Guadalajara | `fernando_el_chacal_ibarra.webp` | Deferred — prompt retained |
+| cjng:006 |  | Rafael “El Compa” Ortega | Sicario | Guadalajara | `rafael_el_compa_ortega.webp` | Deferred — prompt retained |
+| cjng:007 |  | Ernesto “El Fantasma” Ortega | Halcón | Guadalajara | `ernesto_el_fantasma_ortega.webp` | Deferred — prompt retained |
+| cjng:008 |  | Diego “El Fantasma” Robles | Halcón | Guadalajara | `diego_el_fantasma_robles.webp` | Deferred — prompt retained |
+| cjng:009 |  | Rodrigo Cárdenas | Mula | Guadalajara | `oc_cjng_p009_rodrigo_cardenas.webp` | Deferred — prompt retained |
+| cjng:010 |  | Lucía Morales | Mula | Guadalajara | `oc_cjng_p010_lucia_morales.webp` | Deferred — prompt retained |
+| cjng:020 |  | Miguel “El Chacal” Vargas | Lugarteniente | Mexico City | `miguel_el_chacal_vargas.webp` | Deferred — prompt retained |
+| cjng:030 | 43 | Miguel “El Diablo” Robles | Jefe de plaza | Atlanta | `miguel_el_diablo_robles.webp` | Generated — technically validated; pending integration |
+| cjng:031 | 44 | Rafael “El Gallo” Robles | Comandante de célula | Atlanta | `rafael_el_gallo_robles.webp` | Generated — technically validated; pending integration |
+| cjng:032 |  | Pablo “El Diablo” Mendoza | Sicario | Atlanta | `pablo_el_diablo_mendoza.webp` | Deferred — prompt retained |
+| cjng:033 |  | Javier “El Fantasma” Ortega | Sicario | Atlanta | `javier_el_fantasma_ortega.webp` | Deferred — prompt retained |
+| cjng:034 |  | Emilio “El Chino” Castillo | Sicario | Atlanta | `emilio_el_chino_castillo.webp` | Deferred — prompt retained |
+| cjng:035 |  | Lucía “La Compa” Fuentes | Halcón | Atlanta | `lucia_la_compa_fuentes.webp` | Deferred — prompt retained |
+| cjng:036 |  | Miguel “El Primo” Mendoza | Halcón | Atlanta | `miguel_el_primo_mendoza.webp` | Deferred — prompt retained |
+| cjng:037 |  | Diego “El Diablo” Herrera | Mula | Atlanta | `diego_el_diablo_herrera.webp` | Deferred — prompt retained |
+| cjng:038 |  | Diego “El Payaso” Mendoza | Mula | Atlanta | `diego_el_payaso_mendoza.webp` | Deferred — prompt retained |
+| cjng:021 |  | Alejandro “El Toro” Herrera | Jefe de plaza | Mexico City | `alejandro_el_toro_herrera.webp` | Deferred — prompt retained |
+| cjng:022 |  | Javier “El Gallo” Navarro | Comandante de célula | Mexico City | `javier_el_gallo_navarro.webp` | Deferred — prompt retained |
+| cjng:023 |  | Ernesto “El Brujo” Fuentes | Sicario | Mexico City | `ernesto_el_brujo_fuentes.webp` | Deferred — prompt retained |
+| cjng:024 |  | Ernesto Ramírez | Sicario | Mexico City | `oc_cjng_p024_ernesto_ramirez.webp` | Deferred — prompt retained |
+| cjng:025 |  | Miguel “El Tigre” Castillo | Sicario | Mexico City | `miguel_el_tigre_castillo.webp` | Deferred — prompt retained |
+| cjng:026 |  | Diego “El Chino” Ortega | Halcón | Mexico City | `diego_el_chino_ortega.webp` | Deferred — prompt retained |
+| cjng:027 |  | Javier “El Chino” Herrera | Halcón | Mexico City | `javier_el_chino_herrera.webp` | Deferred — prompt retained |
+| cjng:028 |  | Ernesto “El Payaso” Ramírez | Mula | Mexico City | `ernesto_el_payaso_ramirez.webp` | Deferred — prompt retained |
+| cjng:029 |  | Rodrigo “El Chacal” Robles | Mula | Mexico City | `rodrigo_el_chacal_robles.webp` | Deferred — prompt retained |
+| cjng:039 | 45 | Ernesto Ibarra | Lugarteniente | Dallas | `oc_cjng_p039_ernesto_ibarra.webp` | Generated — technically validated; pending integration |
+| cjng:049 | 46 | Rodrigo “El Flaco” Fuentes | Jefe de plaza | Charlotte | `rodrigo_el_flaco_fuentes.webp` | Generated — technically validated; pending integration |
+| cjng:050 | 47 | Diego “El Flaco” Ibarra | Comandante de célula | Charlotte | `diego_el_flaco_ibarra.webp` | Generated — technically validated; pending integration |
+| cjng:051 |  | Emilio “El Cuervo” Herrera | Sicario | Charlotte | `emilio_el_cuervo_herrera.webp` | Deferred — prompt retained |
+| cjng:052 |  | Emilio “El Pelón” Robles | Sicario | Charlotte | `emilio_el_pelon_robles.webp` | Deferred — prompt retained |
+| cjng:053 |  | Emilio “El Lobo” Castillo | Sicario | Charlotte | `emilio_el_lobo_castillo.webp` | Deferred — prompt retained |
+| cjng:054 |  | Javier “El Flaco” Fuentes | Halcón | Charlotte | `javier_el_flaco_fuentes.webp` | Deferred — prompt retained |
+| cjng:055 |  | Miguel “El Payaso” Navarro | Halcón | Charlotte | `miguel_el_payaso_navarro.webp` | Deferred — prompt retained |
+| cjng:056 |  | Diego “El Brujo” Castillo | Mula | Charlotte | `diego_el_brujo_castillo.webp` | Deferred — prompt retained |
+| cjng:057 |  | Javier “La Sombra” Ortega | Mula | Charlotte | `javier_la_sombra_ortega.webp` | Deferred — prompt retained |
+| cjng:040 | 48 | Pablo “El Diablo” Vargas | Jefe de plaza | Dallas | `pablo_el_diablo_vargas.webp` | Generated — technically validated; pending integration |
+| cjng:041 | 49 | Ernesto “El Diablo” Ibarra | Comandante de célula | Dallas | `ernesto_el_diablo_ibarra.webp` | Generated — technically validated; pending integration |
+| cjng:042 |  | Miguel “El Diablo” Ibarra | Sicario | Dallas | `miguel_el_diablo_ibarra.webp` | Deferred — prompt retained |
+| cjng:043 |  | Miguel “El Primo” Ortega | Sicario | Dallas | `miguel_el_primo_ortega.webp` | Deferred — prompt retained |
+| cjng:044 |  | Alejandro “El Pelón” Navarro | Sicario | Dallas | `alejandro_el_pelon_navarro.webp` | Deferred — prompt retained |
+| cjng:045 |  | Rodrigo “El Chacal” Herrera | Halcón | Dallas | `rodrigo_el_chacal_herrera.webp` | Deferred — prompt retained |
+| cjng:046 |  | Rafael “El Pelón” Navarro | Halcón | Dallas | `rafael_el_pelon_navarro.webp` | Deferred — prompt retained |
+| cjng:047 |  | Javier “El Primo” Herrera | Mula | Dallas | `javier_el_primo_herrera.webp` | Deferred — prompt retained |
+| cjng:048 |  | Ernesto “El Chino” Vargas | Mula | Dallas | `ernesto_el_chino_vargas.webp` | Deferred — prompt retained |
+| bratva:000 | 50 | Matteo Romano | Pakhan | Moscow | `oc_bratva_p000_matteo_romano.webp` | Generated — technically validated; pending integration |
+| bratva:058 | 51 | Yuri Volkov | Obshchak keeper | Moscow | `oc_bratva_p058_yuri_volkov.webp` | Generated — technically validated; pending integration |
+| bratva:059 | 52 | Alexei Volkov | Obshchak keeper | Moscow | `oc_bratva_p059_alexei_volkov.webp` | Generated — technically validated; pending integration |
+| bratva:060 | 53 | Luca Ferrari | Sympathiser | Moscow | `oc_bratva_p060_luca_ferrari.webp` | Generated — technically validated; pending integration |
+| bratva:061 | 54 | Pieter De Vries | Sympathiser | Moscow | `oc_bratva_p061_pieter_de_vries.webp` | Generated — technically validated; pending integration |
+| bratva:062 | 55 | Luca Marino | Sympathiser | Moscow | `oc_bratva_p062_luca_marino.webp` | Generated — technically validated; pending integration |
+| bratva:063 | 56 | Antonio Romano | Sympathiser | Moscow | `oc_bratva_p063_antonio_romano.webp` | Generated — technically validated; pending integration |
+| bratva:001 |  | Matteo De Vries | Avtoritet | Moscow | `oc_bratva_p001_matteo_de_vries.webp` | Deferred — prompt retained |
+| bratva:011 |  | Sofia Romano | Brigadier | Dubai | `oc_bratva_p011_sofia_romano.webp` | Deferred — prompt retained |
+| bratva:012 |  | Igor Popov | Starshiy | Dubai | `oc_bratva_p012_igor_popov.webp` | Deferred — prompt retained |
+| bratva:013 |  | Yuri Orlov | Boyevik | Dubai | `oc_bratva_p013_yuri_orlov.webp` | Deferred — prompt retained |
+| bratva:014 |  | Nikolai Popov | Boyevik | Dubai | `nikolai_popov.webp` | Deferred — prompt retained |
+| bratva:015 |  | Viktor Orlov | Boyevik | Dubai | `oc_bratva_p015_viktor_orlov.webp` | Deferred — prompt retained |
+| bratva:016 |  | Alexei Sokolov | Shestyorka (lookout) | Dubai | `oc_bratva_p016_alexei_sokolov.webp` | Deferred — prompt retained |
+| bratva:017 |  | Yuri Lebedev | Shestyorka (lookout) | Dubai | `oc_bratva_p017_yuri_lebedev.webp` | Deferred — prompt retained |
+| bratva:018 |  | Alexei Belov | Kurier | Dubai | `alexei_belov.webp` | Deferred — prompt retained |
+| bratva:019 |  | Alexei Novikov | Kurier | Dubai | `oc_bratva_p019_alexei_novikov.webp` | Deferred — prompt retained |
+| bratva:002 |  | Luca Romano | Brigadier | Moscow | `oc_bratva_p002_luca_romano.webp` | Deferred — prompt retained |
+| bratva:003 |  | Igor Volkov | Starshiy | Moscow | `igor_volkov.webp` | Deferred — prompt retained |
+| bratva:004 |  | Alexei Petrov | Boyevik | Moscow | `oc_bratva_p004_alexei_petrov.webp` | Deferred — prompt retained |
+| bratva:005 |  | Viktor Novikov | Boyevik | Moscow | `oc_bratva_p005_viktor_novikov.webp` | Deferred — prompt retained |
+| bratva:006 |  | Dmitri Morozov | Boyevik | Moscow | `oc_bratva_p006_dmitri_morozov.webp` | Deferred — prompt retained |
+| bratva:007 |  | Nikolai H. Lebedev | Shestyorka (lookout) | Moscow | `nikolai_h_lebedev.webp` | Deferred — prompt retained |
+| bratva:008 |  | Viktor Volkov | Shestyorka (lookout) | Moscow | `viktor_volkov.webp` | Deferred — prompt retained |
+| bratva:009 |  | Giuseppe Peeters | Kurier | Moscow | `oc_bratva_p009_giuseppe_peeters.webp` | Deferred — prompt retained |
+| bratva:010 |  | Jan Romano | Kurier | Moscow | `oc_bratva_p010_jan_romano.webp` | Deferred — prompt retained |
+| bratva:020 |  | Pavel Novikov | Avtoritet | London | `oc_bratva_p020_pavel_novikov.webp` | Deferred — prompt retained |
+| bratva:021 |  | Sergei Orlov | Brigadier | London | `sergei_orlov.webp` | Deferred — prompt retained |
+| bratva:022 |  | Alexei Zaitsev | Starshiy | London | `oc_bratva_p022_alexei_zaitsev.webp` | Deferred — prompt retained |
+| bratva:023 |  | Alexei T. Belov | Boyevik | London | `alexei_t_belov.webp` | Deferred — prompt retained |
+| bratva:024 |  | Alexei L. Petrov | Boyevik | London | `alexei_l_petrov.webp` | Deferred — prompt retained |
+| bratva:025 |  | Alexei M. Gromov | Boyevik | London | `alexei_m_gromov.webp` | Deferred — prompt retained |
+| bratva:026 |  | Nikolai L. Novikov | Shestyorka (lookout) | London | `nikolai_l_novikov.webp` | Deferred — prompt retained |
+| bratva:027 |  | Nikolai G. Orlov | Shestyorka (lookout) | London | `nikolai_g_orlov.webp` | Deferred — prompt retained |
+| bratva:028 |  | Pavel P. Lebedev | Kurier | London | `pavel_p_lebedev.webp` | Deferred — prompt retained |
+| bratva:029 |  | Dmitri Lebedev | Kurier | London | `dmitri_lebedev.webp` | Deferred — prompt retained |
+| bratva:030 |  | Alexei E. Petrov | Brigadier | Saint Petersburg | `alexei_e_petrov.webp` | Deferred — prompt retained |
+| bratva:031 |  | Viktor J. Volkov | Starshiy | Saint Petersburg | `viktor_j_volkov.webp` | Deferred — prompt retained |
+| bratva:032 |  | Alexei E. Novikov | Boyevik | Saint Petersburg | `alexei_e_novikov.webp` | Deferred — prompt retained |
+| bratva:033 |  | Alexei T. Zaitsev | Boyevik | Saint Petersburg | `alexei_t_zaitsev.webp` | Deferred — prompt retained |
+| bratva:034 |  | Igor N. Popov | Boyevik | Saint Petersburg | `igor_n_popov.webp` | Deferred — prompt retained |
+| bratva:035 |  | Natalia Zaitsev | Shestyorka (lookout) | Saint Petersburg | `oc_bratva_p035_natalia_zaitsev.webp` | Deferred — prompt retained |
+| bratva:036 |  | Viktor G. Gromov | Shestyorka (lookout) | Saint Petersburg | `viktor_g_gromov.webp` | Deferred — prompt retained |
+| bratva:037 |  | Alexei N. Volkov | Kurier | Saint Petersburg | `alexei_n_volkov.webp` | Deferred — prompt retained |
+| bratva:038 |  | Oleg M. Novikov | Kurier | Saint Petersburg | `oleg_m_novikov.webp` | Deferred — prompt retained |
+| bratva:039 | 57 | Pavel N. Zaitsev | Avtoritet | Detroit | `pavel_n_zaitsev.webp` | Generated — technically validated; pending integration |
+| bratva:040 | 58 | Oleg B. Novikov | Brigadier | Detroit | `oleg_b_novikov.webp` | Generated — technically validated; pending integration |
+| bratva:041 | 59 | Yuri K. Orlov | Starshiy | Detroit | `yuri_k_orlov.webp` | Generated — technically validated; pending integration |
+| bratva:042 |  | Andrei E. Morozov | Boyevik | Detroit | `andrei_e_morozov.webp` | Deferred — prompt retained |
+| bratva:043 |  | Dmitri H. Sokolov | Boyevik | Detroit | `dmitri_h_sokolov.webp` | Deferred — prompt retained |
+| bratva:044 |  | Yuri K. Petrov | Boyevik | Detroit | `yuri_k_petrov.webp` | Deferred — prompt retained |
+| bratva:045 |  | Oleg A. Orlov | Shestyorka (lookout) | Detroit | `oleg_a_orlov.webp` | Deferred — prompt retained |
+| bratva:046 |  | Alexei M. Orlov | Shestyorka (lookout) | Detroit | `alexei_m_orlov.webp` | Deferred — prompt retained |
+| bratva:047 |  | Sergei A. Gromov | Kurier | Detroit | `sergei_a_gromov.webp` | Deferred — prompt retained |
+| bratva:048 |  | Igor E. Volkov | Kurier | Detroit | `igor_e_volkov.webp` | Deferred — prompt retained |
+| bratva:049 | 60 | Oleg N. Petrov | Brigadier | Detroit | `oleg_n_petrov.webp` | Generated — technically validated; pending integration |
+| bratva:050 | 61 | Nikolai G. Zaitsev | Starshiy | Detroit | `nikolai_g_zaitsev.webp` | Generated — technically validated; pending integration |
+| bratva:051 |  | Pavel B. Morozov | Boyevik | Detroit | `pavel_b_morozov.webp` | Deferred — prompt retained |
+| bratva:052 |  | Andrei F. Zaitsev | Boyevik | Detroit | `andrei_f_zaitsev.webp` | Deferred — prompt retained |
+| bratva:053 |  | Igor R. Sokolov | Boyevik | Detroit | `igor_r_sokolov.webp` | Deferred — prompt retained |
+| bratva:054 |  | Sergei R. Petrov | Shestyorka (lookout) | Detroit | `sergei_r_petrov.webp` | Deferred — prompt retained |
+| bratva:055 |  | Nikolai A. Sokolov | Shestyorka (lookout) | Detroit | `nikolai_a_sokolov.webp` | Deferred — prompt retained |
+| bratva:056 |  | Sergei R. Morozov | Kurier | Detroit | `sergei_r_morozov.webp` | Deferred — prompt retained |
+| bratva:057 |  | Viktor F. Volkov | Kurier | Detroit | `viktor_f_volkov.webp` | Deferred — prompt retained |
+| triads:000 | 62 | Lei Wong | 489 Dragon Head | Hong Kong | `oc_triads_p000_lei_wong.webp` | Generated — technically validated; pending integration |
+| triads:058 | 63 | Ahmad Rahman | 415 White Paper Fan | Hong Kong | `oc_triads_p058_ahmad_rahman.webp` | Generated — technically validated; pending integration |
+| triads:059 | 64 | Marco Rahman | 415 White Paper Fan | Hong Kong | `oc_triads_p059_marco_rahman.webp` | Generated — technically validated; pending integration |
+| triads:060 | 65 | Chen Tan | Associate | Hong Kong | `oc_triads_p060_chen_tan.webp` | Generated — technically validated; pending integration |
+| triads:061 | 66 | Chen Santos | Associate | Hong Kong | `oc_triads_p061_chen_santos.webp` | Generated — technically validated; pending integration |
+| triads:062 | 67 | Wei Santos | Associate | Hong Kong | `oc_triads_p062_wei_santos.webp` | Generated — technically validated; pending integration |
+| triads:063 | 68 | Wei Al-Farsi | Associate | Hong Kong | `oc_triads_p063_wei_al_farsi.webp` | Generated — technically validated; pending integration |
+| triads:001 |  | Hiro Wong | 438 Vanguard | Hong Kong | `hiro_wong.webp` | Deferred — prompt retained |
+| triads:011 |  | Ahmad Tan | 426 Red Pole | Bangkok | `ahmad_tan.webp` | Deferred — prompt retained |
+| triads:012 |  | Wei Lau | 432 Straw Sandal | Bangkok | `oc_triads_p012_wei_lau.webp` | Deferred — prompt retained |
+| triads:013 |  | Ming Kwok | 49 Soldier | Bangkok | `oc_triads_p013_ming_kwok.webp` | Deferred — prompt retained |
+| triads:014 |  | Chen Ho | 49 Soldier | Bangkok | `oc_triads_p014_chen_ho.webp` | Deferred — prompt retained |
+| triads:015 |  | Lei Lam | 49 Soldier | Bangkok | `oc_triads_p015_lei_lam.webp` | Deferred — prompt retained |
+| triads:016 |  | Jian A. Leung | Blue Lantern (lookout) | Bangkok | `jian_a_leung.webp` | Deferred — prompt retained |
+| triads:017 |  | Chen N. Tang | Blue Lantern (lookout) | Bangkok | `chen_n_tang.webp` | Deferred — prompt retained |
+| triads:018 |  | Hao Yip | Courier | Bangkok | `oc_triads_p018_hao_yip.webp` | Deferred — prompt retained |
+| triads:019 |  | Hao Ng | Courier | Bangkok | `hao_ng.webp` | Deferred — prompt retained |
+| triads:002 |  | Siti Wong | 426 Red Pole | Hong Kong | `oc_triads_p002_siti_wong.webp` | Deferred — prompt retained |
+| triads:003 |  | Lei Leung | 432 Straw Sandal | Hong Kong | `oc_triads_p003_lei_leung.webp` | Deferred — prompt retained |
+| triads:004 |  | Kai Ng | 49 Soldier | Hong Kong | `kai_ng.webp` | Deferred — prompt retained |
+| triads:005 |  | Ming Tse | 49 Soldier | Hong Kong | `oc_triads_p005_ming_tse.webp` | Deferred — prompt retained |
+| triads:006 |  | Bo Tse | 49 Soldier | Hong Kong | `oc_triads_p006_bo_tse.webp` | Deferred — prompt retained |
+| triads:007 |  | Hao Leung | Blue Lantern (lookout) | Hong Kong | `oc_triads_p007_hao_leung.webp` | Deferred — prompt retained |
+| triads:008 |  | Wei Leung | Blue Lantern (lookout) | Hong Kong | `oc_triads_p008_wei_leung.webp` | Deferred — prompt retained |
+| triads:009 |  | Siti Lim | Courier | Hong Kong | `siti_lim.webp` | Deferred — prompt retained |
+| triads:010 |  | Hiro Reyes | Courier | Hong Kong | `oc_triads_p010_hiro_reyes.webp` | Deferred — prompt retained |
+| triads:020 |  | Wei Kwok | 438 Vanguard | Guangzhou | `oc_triads_p020_wei_kwok.webp` | Deferred — prompt retained |
+| triads:021 |  | Tao Tse | 426 Red Pole | Guangzhou | `oc_triads_p021_tao_tse.webp` | Deferred — prompt retained |
+| triads:022 |  | Wei Lam | 432 Straw Sandal | Guangzhou | `oc_triads_p022_wei_lam.webp` | Deferred — prompt retained |
+| triads:023 |  | Kai Ho | 49 Soldier | Guangzhou | `oc_triads_p023_kai_ho.webp` | Deferred — prompt retained |
+| triads:024 |  | Hao Tse | 49 Soldier | Guangzhou | `oc_triads_p024_hao_tse.webp` | Deferred — prompt retained |
+| triads:025 |  | Bo Chan | 49 Soldier | Guangzhou | `oc_triads_p025_bo_chan.webp` | Deferred — prompt retained |
+| triads:026 |  | Kai F. Tang | Blue Lantern (lookout) | Guangzhou | `kai_f_tang.webp` | Deferred — prompt retained |
+| triads:027 |  | Hao S. Chan | Blue Lantern (lookout) | Guangzhou | `hao_s_chan.webp` | Deferred — prompt retained |
+| triads:028 |  | Kai S. Wong | Courier | Guangzhou | `kai_s_wong.webp` | Deferred — prompt retained |
+| triads:029 |  | Bo Kwok | Courier | Guangzhou | `oc_triads_p029_bo_kwok.webp` | Deferred — prompt retained |
+| triads:030 |  | Ming A. Cheung | 426 Red Pole | Vancouver | `ming_a_cheung.webp` | Deferred — prompt retained |
+| triads:031 |  | Ming N. Chan | 432 Straw Sandal | Vancouver | `ming_n_chan.webp` | Deferred — prompt retained |
+| triads:032 |  | Hao P. Ho | 49 Soldier | Vancouver | `hao_p_ho.webp` | Deferred — prompt retained |
+| triads:033 |  | Jun C. Wong | 49 Soldier | Vancouver | `jun_c_wong.webp` | Deferred — prompt retained |
+| triads:034 |  | Jian T. Yip | 49 Soldier | Vancouver | `jian_t_yip.webp` | Deferred — prompt retained |
+| triads:035 |  | Lin Tse | Blue Lantern (lookout) | Vancouver | `oc_triads_p035_lin_tse.webp` | Deferred — prompt retained |
+| triads:036 |  | Chen B. Leung | Blue Lantern (lookout) | Vancouver | `chen_b_leung.webp` | Deferred — prompt retained |
+| triads:037 |  | Tao P. Chan | Courier | Vancouver | `tao_p_chan.webp` | Deferred — prompt retained |
+| triads:038 |  | Tao P. Lau | Courier | Vancouver | `tao_p_lau.webp` | Deferred — prompt retained |
+| triads:039 |  | Jun W. Yip | 438 Vanguard | Auckland | `jun_w_yip.webp` | Deferred — prompt retained |
+| triads:040 |  | Ming C. Lau | 426 Red Pole | Auckland | `ming_c_lau.webp` | Deferred — prompt retained |
+| triads:041 |  | Lei T. Cheung | 432 Straw Sandal | Auckland | `lei_t_cheung.webp` | Deferred — prompt retained |
+| triads:042 |  | Tao B. Cheung | 49 Soldier | Auckland | `tao_b_cheung.webp` | Deferred — prompt retained |
+| triads:043 |  | Jian P. Ng | 49 Soldier | Auckland | `jian_p_ng.webp` | Deferred — prompt retained |
+| triads:044 |  | Wei C. Ng | 49 Soldier | Auckland | `wei_c_ng.webp` | Deferred — prompt retained |
+| triads:045 |  | Ming T. Lam | Blue Lantern (lookout) | Auckland | `ming_t_lam.webp` | Deferred — prompt retained |
+| triads:046 |  | Hao C. Chan | Blue Lantern (lookout) | Auckland | `hao_c_chan.webp` | Deferred — prompt retained |
+| triads:047 |  | Hao M. Wong | Courier | Auckland | `hao_m_wong.webp` | Deferred — prompt retained |
+| triads:048 |  | Jian P. Kwok | Courier | Auckland | `jian_p_kwok.webp` | Deferred — prompt retained |
+| triads:049 |  | Tao C. Cheung | 426 Red Pole | Pattaya | `tao_c_cheung.webp` | Deferred — prompt retained |
+| triads:050 |  | Bo G. Cheung | 432 Straw Sandal | Pattaya | `bo_g_cheung.webp` | Deferred — prompt retained |
+| triads:051 |  | Tao A. Lau | 49 Soldier | Pattaya | `tao_a_lau.webp` | Deferred — prompt retained |
+| triads:052 |  | Kai D. Lam | 49 Soldier | Pattaya | `kai_d_lam.webp` | Deferred — prompt retained |
+| triads:053 |  | Hao A. Tang | 49 Soldier | Pattaya | `hao_a_tang.webp` | Deferred — prompt retained |
+| triads:054 |  | Wei D. Lam | Blue Lantern (lookout) | Pattaya | `wei_d_lam.webp` | Deferred — prompt retained |
+| triads:055 |  | Wei K. Tse | Blue Lantern (lookout) | Pattaya | `wei_k_tse.webp` | Deferred — prompt retained |
+| triads:056 |  | Bo L. Leung | Courier | Pattaya | `bo_l_leung.webp` | Deferred — prompt retained |
+| triads:057 |  | Hao N. Yip | Courier | Pattaya | `hao_n_yip.webp` | Deferred — prompt retained |
+| yakuza:000 | 69 | Hiro Tan | Kumichō | Tokyo | `oc_yakuza_p000_hiro_tan.webp` | Generated — technically validated; pending integration |
+| yakuza:058 | 70 | Hiroshi Kobayashi | Kaikei (accountant) | Tokyo | `oc_yakuza_p058_hiroshi_kobayashi.webp` | Generated — technically validated; pending integration |
+| yakuza:059 | 71 | Satoshi Nakamura | Kaikei (accountant) | Tokyo | `oc_yakuza_p059_satoshi_nakamura.webp` | Generated — technically validated; pending integration |
+| yakuza:060 | 72 | Chen Reyes | Kyōdai (associate) | Tokyo | `chen_reyes.webp` | Generated — technically validated; pending integration |
+| yakuza:061 | 73 | Hiro Santos | Kyōdai (associate) | Tokyo | `oc_yakuza_p061_hiro_santos.webp` | Generated — technically validated; pending integration |
+| yakuza:062 | 74 | Mai Watanabe | Kyōdai (associate) | Tokyo | `oc_yakuza_p062_mai_watanabe.webp` | Generated — technically validated; pending integration |
+| yakuza:063 | 75 | Chen Al-Farsi | Kyōdai (associate) | Tokyo | `oc_yakuza_p063_chen_al_farsi.webp` | Generated — technically validated; pending integration |
+| yakuza:001 |  | Chen Wong | Wakagashira | Tokyo | `oc_yakuza_p001_chen_wong.webp` | Deferred — prompt retained |
+| yakuza:002 |  | Arjun Reyes | Shatei-gashira | Tokyo | `oc_yakuza_p002_arjun_reyes.webp` | Deferred — prompt retained |
+| yakuza:003 |  | Kazuo Nakamura | Kumi boss | Tokyo | `oc_yakuza_p003_kazuo_nakamura.webp` | Deferred — prompt retained |
+| yakuza:004 |  | Haruto Inoue | Kobun | Tokyo | `oc_yakuza_p004_haruto_inoue.webp` | Deferred — prompt retained |
+| yakuza:005 |  | Ryo Ishikawa | Kobun | Tokyo | `ryo_ishikawa.webp` | Deferred — prompt retained |
+| yakuza:006 |  | Kenji Kimura | Kobun | Tokyo | `oc_yakuza_p006_kenji_kimura.webp` | Deferred — prompt retained |
+| yakuza:007 |  | Shinji Saito | Chinpira (lookout) | Tokyo | `oc_yakuza_p007_shinji_saito.webp` | Deferred — prompt retained |
+| yakuza:008 |  | Kazuo Ishikawa | Chinpira (lookout) | Tokyo | `kazuo_ishikawa.webp` | Deferred — prompt retained |
+| yakuza:009 |  | Kazuo Kato | Hakobi-ya (courier) | Tokyo | `kazuo_kato.webp` | Deferred — prompt retained |
+| yakuza:010 |  | Wei Reyes | Hakobi-ya (courier) | Tokyo | `oc_yakuza_p010_wei_reyes.webp` | Deferred — prompt retained |
+| yakuza:011 |  | Marco Lim | Shatei-gashira | Tokyo | `oc_yakuza_p011_marco_lim.webp` | Deferred — prompt retained |
+| yakuza:012 |  | Satoshi Kobayashi | Kumi boss | Tokyo | `oc_yakuza_p012_satoshi_kobayashi.webp` | Deferred — prompt retained |
+| yakuza:013 |  | Kazuo Inoue | Kobun | Tokyo | `oc_yakuza_p013_kazuo_inoue.webp` | Deferred — prompt retained |
+| yakuza:014 |  | Makoto Kobayashi | Kobun | Tokyo | `oc_yakuza_p014_makoto_kobayashi.webp` | Deferred — prompt retained |
+| yakuza:015 |  | Satoshi Mori | Kobun | Tokyo | `satoshi_mori.webp` | Deferred — prompt retained |
+| yakuza:016 |  | Hiroshi Kimura | Chinpira (lookout) | Tokyo | `oc_yakuza_p016_hiroshi_kimura.webp` | Deferred — prompt retained |
+| yakuza:017 |  | Kenji Watanabe | Chinpira (lookout) | Tokyo | `oc_yakuza_p017_kenji_watanabe.webp` | Deferred — prompt retained |
+| yakuza:018 |  | Shinji Ishikawa | Hakobi-ya (courier) | Tokyo | `oc_yakuza_p018_shinji_ishikawa.webp` | Deferred — prompt retained |
+| yakuza:019 |  | Haruto Matsumoto | Hakobi-ya (courier) | Tokyo | `haruto_matsumoto.webp` | Deferred — prompt retained |
+| yakuza:020 |  | Haruto B. Watanabe | Wakagashira | Bangkok | `haruto_b_watanabe.webp` | Deferred — prompt retained |
+| yakuza:021 |  | Shinji Matsumoto | Shatei-gashira | Bangkok | `oc_yakuza_p021_shinji_matsumoto.webp` | Deferred — prompt retained |
+| yakuza:022 |  | Hiroshi A. Kobayashi | Kumi boss | Bangkok | `hiroshi_a_kobayashi.webp` | Deferred — prompt retained |
+| yakuza:023 |  | Kazuo Matsumoto | Kobun | Bangkok | `oc_yakuza_p023_kazuo_matsumoto.webp` | Deferred — prompt retained |
+| yakuza:024 |  | Shinji Nakamura | Kobun | Bangkok | `oc_yakuza_p024_shinji_nakamura.webp` | Deferred — prompt retained |
+| yakuza:025 |  | Daisuke F. Yamamoto | Kobun | Bangkok | `daisuke_f_yamamoto.webp` | Deferred — prompt retained |
+| yakuza:026 |  | Makoto Kato | Chinpira (lookout) | Bangkok | `makoto_kato.webp` | Deferred — prompt retained |
+| yakuza:027 |  | Makoto C. Kobayashi | Chinpira (lookout) | Bangkok | `makoto_c_kobayashi.webp` | Deferred — prompt retained |
+| yakuza:028 |  | Hiroshi Watanabe | Hakobi-ya (courier) | Bangkok | `oc_yakuza_p028_hiroshi_watanabe.webp` | Deferred — prompt retained |
+| yakuza:029 |  | Hiroshi Matsumoto | Hakobi-ya (courier) | Bangkok | `hiroshi_matsumoto.webp` | Deferred — prompt retained |
+| yakuza:030 |  | Kenji P. Kato | Shatei-gashira | Bangkok | `kenji_p_kato.webp` | Deferred — prompt retained |
+| yakuza:031 |  | Satoshi J. Yamamoto | Kumi boss | Bangkok | `satoshi_j_yamamoto.webp` | Deferred — prompt retained |
+| yakuza:032 |  | Takeshi J. Matsumoto | Kobun | Bangkok | `takeshi_j_matsumoto.webp` | Deferred — prompt retained |
+| yakuza:033 |  | Ryo Tanaka | Kobun | Bangkok | `ryo_tanaka.webp` | Deferred — prompt retained |
+| yakuza:034 |  | Kazuo F. Nakamura | Kobun | Bangkok | `kazuo_f_nakamura.webp` | Deferred — prompt retained |
+| yakuza:035 |  | Haruto P. Tanaka | Chinpira (lookout) | Bangkok | `haruto_p_tanaka.webp` | Deferred — prompt retained |
+| yakuza:036 |  | Haruto Kimura | Chinpira (lookout) | Bangkok | `oc_yakuza_p036_haruto_kimura.webp` | Deferred — prompt retained |
+| yakuza:037 |  | Shinji R. Kobayashi | Hakobi-ya (courier) | Bangkok | `shinji_r_kobayashi.webp` | Deferred — prompt retained |
+| yakuza:038 |  | Kazuo M. Saito | Hakobi-ya (courier) | Bangkok | `kazuo_m_saito.webp` | Deferred — prompt retained |
+| yakuza:039 |  | Kenji S. Ishikawa | Wakagashira | Osaka | `kenji_s_ishikawa.webp` | Deferred — prompt retained |
+| yakuza:040 |  | Haruto H. Saito | Shatei-gashira | Osaka | `haruto_h_saito.webp` | Deferred — prompt retained |
+| yakuza:041 |  | Kazuo S. Kato | Kumi boss | Osaka | `kazuo_s_kato.webp` | Deferred — prompt retained |
+| yakuza:042 |  | Daisuke K. Mori | Kobun | Osaka | `daisuke_k_mori.webp` | Deferred — prompt retained |
+| yakuza:043 |  | Takeshi D. Kobayashi | Kobun | Osaka | `takeshi_d_kobayashi.webp` | Deferred — prompt retained |
+| yakuza:044 |  | Haruto E. Yamamoto | Kobun | Osaka | `haruto_e_yamamoto.webp` | Deferred — prompt retained |
+| yakuza:045 |  | Kazuo E. Nakamura | Chinpira (lookout) | Osaka | `kazuo_e_nakamura.webp` | Deferred — prompt retained |
+| yakuza:046 |  | Daisuke K. Saito | Chinpira (lookout) | Osaka | `daisuke_k_saito.webp` | Deferred — prompt retained |
+| yakuza:047 |  | Kazuo S. Ishikawa | Hakobi-ya (courier) | Osaka | `kazuo_s_ishikawa.webp` | Deferred — prompt retained |
+| yakuza:048 |  | Kenji N. Yamamoto | Hakobi-ya (courier) | Osaka | `kenji_n_yamamoto.webp` | Deferred — prompt retained |
+| yakuza:049 |  | Haruto T. Kato | Shatei-gashira | Osaka | `haruto_t_kato.webp` | Deferred — prompt retained |
+| yakuza:050 |  | Shinji E. Tanaka | Kumi boss | Osaka | `shinji_e_tanaka.webp` | Deferred — prompt retained |
+| yakuza:051 |  | Shinji E. Watanabe | Kobun | Osaka | `shinji_e_watanabe.webp` | Deferred — prompt retained |
+| yakuza:052 |  | Takeshi J. Tanaka | Kobun | Osaka | `takeshi_j_tanaka.webp` | Deferred — prompt retained |
+| yakuza:053 |  | Ryo A. Kimura | Kobun | Osaka | `ryo_a_kimura.webp` | Deferred — prompt retained |
+| yakuza:054 |  | Satoshi N. Saito | Chinpira (lookout) | Osaka | `satoshi_n_saito.webp` | Deferred — prompt retained |
+| yakuza:055 |  | Haruto M. Kobayashi | Chinpira (lookout) | Osaka | `haruto_m_kobayashi.webp` | Deferred — prompt retained |
+| yakuza:056 |  | Shinji F. Kimura | Hakobi-ya (courier) | Osaka | `shinji_f_kimura.webp` | Deferred — prompt retained |
+| yakuza:057 |  | Makoto H. Matsumoto | Hakobi-ya (courier) | Osaka | `makoto_h_matsumoto.webp` | Deferred — prompt retained |
+| camorra:000 | 76 | Matteo Greco | Capo crimine | Naples | `oc_camorra_p000_matteo_greco.webp` | Generated — technically validated; pending integration |
+| camorra:058 | 77 | Domenico Greco | Contabile | Naples | `oc_camorra_p058_domenico_greco.webp` | Generated — technically validated; pending integration |
+| camorra:059 | 78 | Pieter Greco | Contabile | Naples | `oc_camorra_p059_pieter_greco.webp` | Generated — technically validated; pending integration |
+| camorra:060 | 79 | Matteo Janssen | Contrasto (associate) | Naples | `oc_camorra_p060_matteo_janssen.webp` | Generated — technically validated; pending integration |
+| camorra:061 | 80 | Giuseppe Marino | Contrasto (associate) | Naples | `oc_camorra_p061_giuseppe_marino.webp` | Generated — technically validated; pending integration |
+| camorra:062 | 81 | Rosario Russo | Contrasto (associate) | Naples | `oc_camorra_p062_rosario_russo.webp` | Generated — technically validated; pending integration |
+| camorra:063 | 82 | Domenico Messina | Contrasto (associate) | Naples | `oc_camorra_p063_domenico_messina.webp` | Generated — technically validated; pending integration |
+| camorra:001 |  | Ciro Lombardo | Capo mandamento | Naples | `oc_camorra_p001_ciro_lombardo.webp` | Deferred — prompt retained |
+| camorra:011 |  | Teresa Caruso | Capo locale | Barcelona | `oc_camorra_p011_teresa_caruso.webp` | Deferred — prompt retained |
+| camorra:012 |  | Gennaro B. Caruso | Capodecina | Barcelona | `gennaro_b_caruso.webp` | Deferred — prompt retained |
+| camorra:013 |  | Ciro T. Greco | Soldato | Barcelona | `ciro_t_greco.webp` | Deferred — prompt retained |
+| camorra:014 |  | Rosario P. De Luca | Soldato | Barcelona | `rosario_p_de_luca.webp` | Deferred — prompt retained |
+| camorra:015 |  | Carmine J. Ferrara | Soldato | Barcelona | `carmine_j_ferrara.webp` | Deferred — prompt retained |
+| camorra:016 |  | Ciro J. Messina | Palo (lookout) | Barcelona | `ciro_j_messina.webp` | Deferred — prompt retained |
+| camorra:017 |  | Antonio K. Esposito | Palo (lookout) | Barcelona | `antonio_k_esposito.webp` | Deferred — prompt retained |
+| camorra:018 |  | Ciro G. Greco | Corriere | Barcelona | `ciro_g_greco.webp` | Deferred — prompt retained |
+| camorra:019 |  | Carmine G. Messina | Corriere | Barcelona | `carmine_g_messina.webp` | Deferred — prompt retained |
+| camorra:002 |  | Rosario Lombardo | Capo locale | Naples | `oc_camorra_p002_rosario_lombardo.webp` | Deferred — prompt retained |
+| camorra:003 |  | Gennaro D. Russo | Capodecina | Naples | `gennaro_d_russo.webp` | Deferred — prompt retained |
+| camorra:004 |  | Rosario T. Ricci | Soldato | Naples | `rosario_t_ricci.webp` | Deferred — prompt retained |
+| camorra:005 |  | Ciro R. Marino | Soldato | Naples | `ciro_r_marino.webp` | Deferred — prompt retained |
+| camorra:006 |  | Rosario H. Amato | Soldato | Naples | `rosario_h_amato.webp` | Deferred — prompt retained |
+| camorra:007 |  | Salvatore W. Caruso | Palo (lookout) | Naples | `salvatore_w_caruso.webp` | Deferred — prompt retained |
+| camorra:008 |  | Salvatore J. Russo | Palo (lookout) | Naples | `salvatore_j_russo.webp` | Deferred — prompt retained |
+| camorra:009 |  | Luca De Vries | Corriere | Naples | `luca_de_vries.webp` | Deferred — prompt retained |
+| camorra:010 |  | Rosario Ricci | Corriere | Naples | `oc_camorra_p010_rosario_ricci.webp` | Deferred — prompt retained |
+| camorra:020 |  | Pasquale W. Russo | Capo mandamento | Madrid | `pasquale_w_russo.webp` | Deferred — prompt retained |
+| camorra:021 |  | Salvatore K. Amato | Capo locale | Madrid | `salvatore_k_amato.webp` | Deferred — prompt retained |
+| camorra:022 |  | Rosario K. Ferrara | Capodecina | Madrid | `rosario_k_ferrara.webp` | Deferred — prompt retained |
+| camorra:023 |  | Carmine E. Amato | Soldato | Madrid | `carmine_e_amato.webp` | Deferred — prompt retained |
+| camorra:024 |  | Pasquale K. Messina | Soldato | Madrid | `pasquale_k_messina.webp` | Deferred — prompt retained |
+| camorra:025 |  | Salvatore P. Marino | Soldato | Madrid | `salvatore_p_marino.webp` | Deferred — prompt retained |
+| camorra:026 |  | Vincenzo E. Ricci | Palo (lookout) | Madrid | `vincenzo_e_ricci.webp` | Deferred — prompt retained |
+| camorra:027 |  | Salvatore S. De Luca | Palo (lookout) | Madrid | `salvatore_s_de_luca.webp` | Deferred — prompt retained |
+| camorra:028 |  | Salvatore M. Marino | Corriere | Madrid | `salvatore_m_marino.webp` | Deferred — prompt retained |
+| camorra:029 |  | Vincenzo G. Amato | Corriere | Madrid | `vincenzo_g_amato.webp` | Deferred — prompt retained |
+| camorra:030 |  | Salvatore D. Ricci | Capo locale | Madrid | `salvatore_d_ricci.webp` | Deferred — prompt retained |
+| camorra:031 |  | Ciro K. Ricci | Capodecina | Madrid | `ciro_k_ricci.webp` | Deferred — prompt retained |
+| camorra:032 |  | Salvatore K. Ricci | Soldato | Madrid | `salvatore_k_ricci.webp` | Deferred — prompt retained |
+| camorra:033 |  | Giuseppe C. Russo | Soldato | Madrid | `giuseppe_c_russo.webp` | Deferred — prompt retained |
+| camorra:034 |  | Vincenzo L. De Luca | Soldato | Madrid | `vincenzo_l_de_luca.webp` | Deferred — prompt retained |
+| camorra:035 |  | Domenico F. Marino | Palo (lookout) | Madrid | `domenico_f_marino.webp` | Deferred — prompt retained |
+| camorra:036 |  | Gennaro B. Messina | Palo (lookout) | Madrid | `gennaro_b_messina.webp` | Deferred — prompt retained |
+| camorra:037 |  | Vincenzo F. Marino | Corriere | Madrid | `vincenzo_f_marino.webp` | Deferred — prompt retained |
+| camorra:038 |  | Antonio F. Greco | Corriere | Madrid | `antonio_f_greco.webp` | Deferred — prompt retained |
+| camorra:039 |  | Pasquale J. Esposito | Capo mandamento | Casablanca | `pasquale_j_esposito.webp` | Deferred — prompt retained |
+| camorra:040 |  | Salvatore L. De Luca | Capo locale | Casablanca | `salvatore_l_de_luca.webp` | Deferred — prompt retained |
+| camorra:041 |  | Salvatore E. Lombardo | Capodecina | Casablanca | `salvatore_e_lombardo.webp` | Deferred — prompt retained |
+| camorra:042 |  | Vincenzo H. Caruso | Soldato | Casablanca | `vincenzo_h_caruso.webp` | Deferred — prompt retained |
+| camorra:043 |  | Vincenzo A. Esposito | Soldato | Casablanca | `vincenzo_a_esposito.webp` | Deferred — prompt retained |
+| camorra:044 |  | Giuseppe M. Caruso | Soldato | Casablanca | `giuseppe_m_caruso.webp` | Deferred — prompt retained |
+| camorra:045 |  | Ciro R. Greco | Palo (lookout) | Casablanca | `ciro_r_greco.webp` | Deferred — prompt retained |
+| camorra:046 |  | Rosario G. Messina | Palo (lookout) | Casablanca | `rosario_g_messina.webp` | Deferred — prompt retained |
+| camorra:047 |  | Ciro N. Romano | Corriere | Casablanca | `ciro_n_romano.webp` | Deferred — prompt retained |
+| camorra:048 |  | Salvatore M. Ricci | Corriere | Casablanca | `salvatore_m_ricci.webp` | Deferred — prompt retained |
+| camorra:049 |  | Ciro G. Marino | Capo locale | Casablanca | `ciro_g_marino.webp` | Deferred — prompt retained |
+| camorra:050 |  | Gennaro G. Amato | Capodecina | Casablanca | `gennaro_g_amato.webp` | Deferred — prompt retained |
+| camorra:051 |  | Vincenzo G. Esposito | Soldato | Casablanca | `vincenzo_g_esposito.webp` | Deferred — prompt retained |
+| camorra:052 |  | Salvatore F. Greco | Soldato | Casablanca | `salvatore_f_greco.webp` | Deferred — prompt retained |
+| camorra:053 |  | Domenico P. Russo | Soldato | Casablanca | `domenico_p_russo.webp` | Deferred — prompt retained |
+| camorra:054 |  | Rosario F. Greco | Palo (lookout) | Casablanca | `rosario_f_greco.webp` | Deferred — prompt retained |
+| camorra:055 |  | Anna Amato | Palo (lookout) | Casablanca | `anna_amato.webp` | Deferred — prompt retained |
+| camorra:056 |  | Carmine F. Ferrara | Corriere | Casablanca | `carmine_f_ferrara.webp` | Deferred — prompt retained |
+| camorra:057 |  | Carmine M. Amato | Corriere | Casablanca | `carmine_m_amato.webp` | Deferred — prompt retained |
+| albanian:000 | 83 | Ilir Hoxha | Krye (the boss) | London | `ilir_hoxha.webp` | Generated — technically validated; pending integration |
+| albanian:058 | 84 | Mergim Lika | Bookkeeper | London | `mergim_lika.webp` | Generated — technically validated; pending integration |
+| albanian:059 | 85 | Jan Ferrari | Bookkeeper | London | `oc_albanian_p059_jan_ferrari.webp` | Generated — technically validated; pending integration |
+| albanian:060 | 86 | Antonio De Vries | Associate | London | `oc_albanian_p060_antonio_de_vries.webp` | Generated — technically validated; pending integration |
+| albanian:061 | 87 | Shkëlzen Mehmeti | Associate | London | `shkelzen_mehmeti.webp` | Generated — technically validated; pending integration |
+| albanian:062 | 88 | Antonio Ferrari | Associate | London | `oc_albanian_p062_antonio_ferrari.webp` | Generated — technically validated; pending integration |
+| albanian:063 | 89 | Giuseppe Janssen | Associate | London | `oc_albanian_p063_giuseppe_janssen.webp` | Generated — technically validated; pending integration |
+| albanian:001 |  | Valon Shala | Clan elder | London | `valon_shala.webp` | Deferred — prompt retained |
+| albanian:002 |  | Antonio Greco | Kapo | London | `oc_albanian_p002_antonio_greco.webp` | Deferred — prompt retained |
+| albanian:003 |  | Ermal Shala | Crew chief | London | `ermal_shala.webp` | Deferred — prompt retained |
+| albanian:004 |  | Arben Dushku | Gunman | London | `arben_dushku.webp` | Deferred — prompt retained |
+| albanian:005 |  | Valon Gashi | Gunman | London | `valon_gashi.webp` | Deferred — prompt retained |
+| albanian:006 |  | Fatmir Dushku | Gunman | London | `fatmir_dushku.webp` | Deferred — prompt retained |
+| albanian:007 |  | Arben Bajrami | Lookout | London | `arben_bajrami.webp` | Deferred — prompt retained |
+| albanian:008 |  | Valon Berisha | Lookout | London | `valon_berisha.webp` | Deferred — prompt retained |
+| albanian:009 |  | Klodian Hoxha | Courier | London | `klodian_hoxha.webp` | Deferred — prompt retained |
+| albanian:010 |  | Arben Hoxha | Courier | London | `arben_hoxha.webp` | Deferred — prompt retained |
+| albanian:011 |  | Luan Shala | Kapo | Rotterdam | `luan_shala.webp` | Deferred — prompt retained |
+| albanian:012 |  | Mergim Mehmeti | Crew chief | Rotterdam | `mergim_mehmeti.webp` | Deferred — prompt retained |
+| albanian:013 |  | Driton Kelmendi | Gunman | Rotterdam | `driton_kelmendi.webp` | Deferred — prompt retained |
+| albanian:014 |  | Driton Gashi | Gunman | Rotterdam | `driton_gashi.webp` | Deferred — prompt retained |
+| albanian:015 |  | Luan Hoxha | Gunman | Rotterdam | `luan_hoxha.webp` | Deferred — prompt retained |
+| albanian:016 |  | Ermal Berisha | Lookout | Rotterdam | `ermal_berisha.webp` | Deferred — prompt retained |
+| albanian:017 |  | Drita Krasniqi | Lookout | Rotterdam | `drita_krasniqi.webp` | Deferred — prompt retained |
+| albanian:018 |  | Ermal Dushku | Courier | Rotterdam | `ermal_dushku.webp` | Deferred — prompt retained |
+| albanian:019 |  | Mergim Dushku | Courier | Rotterdam | `mergim_dushku.webp` | Deferred — prompt retained |
+| albanian:020 |  | Ilir Krasniqi | Clan elder | Amsterdam | `ilir_krasniqi.webp` | Deferred — prompt retained |
+| albanian:021 |  | Nderim Hoxha | Kapo | Amsterdam | `nderim_hoxha.webp` | Deferred — prompt retained |
+| albanian:022 |  | Gjergj Dervishi | Crew chief | Amsterdam | `gjergj_dervishi.webp` | Deferred — prompt retained |
+| albanian:023 |  | Luan Kelmendi | Gunman | Amsterdam | `luan_kelmendi.webp` | Deferred — prompt retained |
+| albanian:024 |  | Ermal Morina | Gunman | Amsterdam | `ermal_morina.webp` | Deferred — prompt retained |
+| albanian:025 |  | Ermal Lika | Gunman | Amsterdam | `ermal_lika.webp` | Deferred — prompt retained |
+| albanian:026 |  | Klodian Shala | Lookout | Amsterdam | `klodian_shala.webp` | Deferred — prompt retained |
+| albanian:027 |  | Nderim Dushku | Lookout | Amsterdam | `nderim_dushku.webp` | Deferred — prompt retained |
+| albanian:028 |  | Mergim Dervishi | Courier | Amsterdam | `mergim_dervishi.webp` | Deferred — prompt retained |
+| albanian:029 |  | Driton Morina | Courier | Amsterdam | `driton_morina.webp` | Deferred — prompt retained |
+| albanian:030 |  | Gjergj Kelmendi | Kapo | Tangier | `gjergj_kelmendi.webp` | Deferred — prompt retained |
+| albanian:031 |  | Ilir Mehmeti | Crew chief | Tangier | `ilir_mehmeti.webp` | Deferred — prompt retained |
+| albanian:032 |  | Gjergj Hoxha | Gunman | Tangier | `gjergj_hoxha.webp` | Deferred — prompt retained |
+| albanian:033 |  | Luan Mehmeti | Gunman | Tangier | `luan_mehmeti.webp` | Deferred — prompt retained |
+| albanian:034 |  | Besnik Kelmendi | Gunman | Tangier | `besnik_kelmendi.webp` | Deferred — prompt retained |
+| albanian:035 |  | Luan Morina | Lookout | Tangier | `luan_morina.webp` | Deferred — prompt retained |
+| albanian:036 |  | Arben Shala | Lookout | Tangier | `arben_shala.webp` | Deferred — prompt retained |
+| albanian:037 |  | Agron Mehmeti | Courier | Tangier | `agron_mehmeti.webp` | Deferred — prompt retained |
+| albanian:038 |  | Ilir Morina | Courier | Tangier | `ilir_morina.webp` | Deferred — prompt retained |
+| albanian:039 |  | Shkëlzen Dervishi | Clan elder | Liverpool | `shkelzen_dervishi.webp` | Deferred — prompt retained |
+| albanian:049 |  | Shkëlzen Hoxha | Kapo | Abu Dhabi | `shkelzen_hoxha.webp` | Deferred — prompt retained |
+| albanian:050 |  | Luan Dervishi | Crew chief | Abu Dhabi | `luan_dervishi.webp` | Deferred — prompt retained |
+| albanian:051 |  | Gjergj Lika | Gunman | Abu Dhabi | `gjergj_lika.webp` | Deferred — prompt retained |
+| albanian:052 |  | Mergim Hoxha | Gunman | Abu Dhabi | `mergim_hoxha.webp` | Deferred — prompt retained |
+| albanian:053 |  | Besnik Krasniqi | Gunman | Abu Dhabi | `besnik_krasniqi.webp` | Deferred — prompt retained |
+| albanian:054 |  | Drita Bajrami | Lookout | Abu Dhabi | `drita_bajrami.webp` | Deferred — prompt retained |
+| albanian:055 |  | Nderim Gashi | Lookout | Abu Dhabi | `nderim_gashi.webp` | Deferred — prompt retained |
+| albanian:056 |  | Shkëlzen Shala | Courier | Abu Dhabi | `shkelzen_shala.webp` | Deferred — prompt retained |
+| albanian:057 |  | Besnik Hoxha | Courier | Abu Dhabi | `besnik_hoxha.webp` | Deferred — prompt retained |
+| albanian:040 |  | Driton Dushku | Kapo | Liverpool | `driton_dushku.webp` | Deferred — prompt retained |
+| albanian:041 |  | Ermal Dervishi | Crew chief | Liverpool | `ermal_dervishi.webp` | Deferred — prompt retained |
+| albanian:042 |  | Agron Lika | Gunman | Liverpool | `agron_lika.webp` | Deferred — prompt retained |
+| albanian:043 |  | Gjergj Bajrami | Gunman | Liverpool | `gjergj_bajrami.webp` | Deferred — prompt retained |
+| albanian:044 |  | Mergim Kelmendi | Gunman | Liverpool | `mergim_kelmendi.webp` | Deferred — prompt retained |
+| albanian:045 |  | Lirije Dushku | Lookout | Liverpool | `lirije_dushku.webp` | Deferred — prompt retained |
+| albanian:046 |  | Klodian Gashi | Lookout | Liverpool | `klodian_gashi.webp` | Deferred — prompt retained |
+| albanian:047 |  | Agron Gashi | Courier | Liverpool | `agron_gashi.webp` | Deferred — prompt retained |
+| albanian:048 |  | Arben Kelmendi | Courier | Liverpool | `arben_kelmendi.webp` | Deferred — prompt retained |
+| blo:000 | 90 | Isabel Peralta | Jefe | Mexico City | `oc_blo_p000_isabel_peralta.webp` | Generated — technically validated; pending integration |
+| blo:058 | 91 | Rodrigo Mendoza | Contador / lavador | Mexico City | `oc_blo_p058_rodrigo_mendoza.webp` | Generated — technically validated; pending integration |
+| blo:059 | 92 | Rafael Ramírez | Contador / lavador | Mexico City | `oc_blo_p059_rafael_ramirez.webp` | Generated — technically validated; pending integration |
+| blo:060 | 93 | Pablo Vargas | Afiliado | Mexico City | `oc_blo_p060_pablo_vargas.webp` | Generated — technically validated; pending integration |
+| blo:061 | 94 | Rodrigo Ibarra | Afiliado | Mexico City | `oc_blo_p061_rodrigo_ibarra.webp` | Generated — technically validated; pending integration |
+| blo:062 | 95 | Marisol Morales | Afiliado | Mexico City | `oc_blo_p062_marisol_morales.webp` | Generated — technically validated; pending integration |
+| blo:063 | 96 | Javier Robles | Afiliado | Mexico City | `oc_blo_p063_javier_robles.webp` | Generated — technically validated; pending integration |
+| blo:001 |  | Isabel Morales | Lugarteniente | Mexico City | `oc_blo_p001_isabel_morales.webp` | Deferred — prompt retained |
+| blo:002 |  | Diego Mendoza | Jefe de plaza | Mexico City | `oc_blo_p002_diego_mendoza.webp` | Deferred — prompt retained |
+| blo:003 |  | Rodrigo “El Lobo” Vargas | Comandante de célula | Mexico City | `rodrigo_el_lobo_vargas.webp` | Deferred — prompt retained |
+| blo:004 |  | Ernesto “El Compa” Mendoza | Sicario | Mexico City | `ernesto_el_compa_mendoza.webp` | Deferred — prompt retained |
+| blo:005 |  | Pablo “El Tigre” Fuentes | Sicario | Mexico City | `pablo_el_tigre_fuentes.webp` | Deferred — prompt retained |
+| blo:006 |  | Miguel “El Tigre” Ibarra | Sicario | Mexico City | `miguel_el_tigre_ibarra.webp` | Deferred — prompt retained |
+| blo:007 |  | Pablo “El Brujo” Navarro | Halcón | Mexico City | `pablo_el_brujo_navarro.webp` | Deferred — prompt retained |
+| blo:008 |  | Fernando “El Gordo” Castillo | Halcón | Mexico City | `fernando_el_gordo_castillo.webp` | Deferred — prompt retained |
+| blo:009 |  | Lucía Vargas | Mula | Mexico City | `oc_blo_p009_lucia_vargas.webp` | Deferred — prompt retained |
+| blo:010 |  | Alejandro Robles | Mula | Mexico City | `oc_blo_p010_alejandro_robles.webp` | Deferred — prompt retained |
+| blo:011 |  | Lucía Hernández | Jefe de plaza | Mexico City | `oc_blo_p011_lucia_hernandez.webp` | Deferred — prompt retained |
+| blo:012 |  | Javier “El Pelón” Herrera | Comandante de célula | Mexico City | `javier_el_pelon_herrera.webp` | Deferred — prompt retained |
+| blo:013 |  | Alejandro “El Chacal” Navarro | Sicario | Mexico City | `alejandro_el_chacal_navarro.webp` | Deferred — prompt retained |
+| blo:014 |  | Alejandro “El Chino” Salazar | Sicario | Mexico City | `alejandro_el_chino_salazar.webp` | Deferred — prompt retained |
+| blo:015 |  | Miguel “El Compa” Robles | Sicario | Mexico City | `miguel_el_compa_robles.webp` | Deferred — prompt retained |
+| blo:016 |  | Ernesto “El Gordo” Navarro | Halcón | Mexico City | `ernesto_el_gordo_navarro.webp` | Deferred — prompt retained |
+| blo:017 |  | Emilio “El Chato” Herrera | Halcón | Mexico City | `emilio_el_chato_herrera.webp` | Deferred — prompt retained |
+| blo:018 |  | Rafael “El Compa” Salazar | Mula | Mexico City | `rafael_el_compa_salazar.webp` | Deferred — prompt retained |
+| blo:019 |  | Fernando Castillo | Mula | Mexico City | `oc_blo_p019_fernando_castillo.webp` | Deferred — prompt retained |
+| blo:020 |  | Pablo “El Toro” Vargas | Lugarteniente | Tijuana | `pablo_el_toro_vargas.webp` | Deferred — prompt retained |
+| blo:030 |  | Pablo “El Primo” Ramírez | Jefe de plaza | Tijuana | `pablo_el_primo_ramirez.webp` | Deferred — prompt retained |
+| blo:031 |  | Miguel “El Chino” Vargas | Comandante de célula | Tijuana | `miguel_el_chino_vargas.webp` | Deferred — prompt retained |
+| blo:032 |  | Ernesto “El Pelón” Navarro | Sicario | Tijuana | `ernesto_el_pelon_navarro.webp` | Deferred — prompt retained |
+| blo:033 |  | Fernando “El Cuervo” Castillo | Sicario | Tijuana | `fernando_el_cuervo_castillo.webp` | Deferred — prompt retained |
+| blo:034 |  | Ernesto Mendoza | Sicario | Tijuana | `oc_blo_p034_ernesto_mendoza.webp` | Deferred — prompt retained |
+| blo:035 |  | Fernando “El Payaso” Castillo | Halcón | Tijuana | `fernando_el_payaso_castillo.webp` | Deferred — prompt retained |
+| blo:036 |  | Pablo “El Chacal” Castillo | Halcón | Tijuana | `pablo_el_chacal_castillo.webp` | Deferred — prompt retained |
+| blo:037 |  | Pablo “El Zurdo” Ortega | Mula | Tijuana | `pablo_el_zurdo_ortega.webp` | Deferred — prompt retained |
+| blo:038 |  | Rodrigo “El Pelón” Cárdenas | Mula | Tijuana | `rodrigo_el_pelon_cardenas.webp` | Deferred — prompt retained |
+| blo:021 |  | Miguel “El Lobo” Ramírez | Jefe de plaza | Tijuana | `miguel_el_lobo_ramirez.webp` | Deferred — prompt retained |
+| blo:022 |  | Emilio “El Chino” Navarro | Comandante de célula | Tijuana | `emilio_el_chino_navarro.webp` | Deferred — prompt retained |
+| blo:023 |  | Rafael “El Primo” Fuentes | Sicario | Tijuana | `rafael_el_primo_fuentes.webp` | Deferred — prompt retained |
+| blo:024 |  | Emilio “El Zurdo” Ortega | Sicario | Tijuana | `emilio_el_zurdo_ortega.webp` | Deferred — prompt retained |
+| blo:025 |  | Fernando “El Güero” Robles | Sicario | Tijuana | `fernando_el_guero_robles.webp` | Deferred — prompt retained |
+| blo:026 |  | Javier “El Compa” Fuentes | Halcón | Tijuana | `javier_el_compa_fuentes.webp` | Deferred — prompt retained |
+| blo:027 |  | Fernando “El Brujo” Ibarra | Halcón | Tijuana | `fernando_el_brujo_ibarra.webp` | Deferred — prompt retained |
+| blo:028 |  | Fernando “El Brujo” Salazar | Mula | Tijuana | `fernando_el_brujo_salazar.webp` | Deferred — prompt retained |
+| blo:029 |  | Fernando “El Güero” Mendoza | Mula | Tijuana | `fernando_el_guero_mendoza.webp` | Deferred — prompt retained |
+| blo:039 |  | Rafael “El Toro” Herrera | Lugarteniente | Mexico City | `rafael_el_toro_herrera.webp` | Deferred — prompt retained |
+| blo:040 |  | Pablo “El Gordo” Navarro | Jefe de plaza | Mexico City | `pablo_el_gordo_navarro.webp` | Deferred — prompt retained |
+| blo:041 |  | Javier “El Brujo” Mendoza | Comandante de célula | Mexico City | `javier_el_brujo_mendoza.webp` | Deferred — prompt retained |
+| blo:042 |  | Alejandro “El Chino” Navarro | Sicario | Mexico City | `alejandro_el_chino_navarro.webp` | Deferred — prompt retained |
+| blo:043 |  | Diego “El Payaso” Ramírez | Sicario | Mexico City | `diego_el_payaso_ramirez.webp` | Deferred — prompt retained |
+| blo:044 |  | Ernesto “El Zurdo” Herrera | Sicario | Mexico City | `ernesto_el_zurdo_herrera.webp` | Deferred — prompt retained |
+| blo:045 |  | Pablo “El Gordo” Vargas | Halcón | Mexico City | `pablo_el_gordo_vargas.webp` | Deferred — prompt retained |
+| blo:046 |  | Fernando “El Chacal” Mendoza | Halcón | Mexico City | `fernando_el_chacal_mendoza.webp` | Deferred — prompt retained |
+| blo:047 |  | Rafael “El Chacal” Mendoza | Mula | Mexico City | `rafael_el_chacal_mendoza.webp` | Deferred — prompt retained |
+| blo:048 |  | Rafael “El Pelón” Castillo | Mula | Mexico City | `rafael_el_pelon_castillo.webp` | Deferred — prompt retained |
+| blo:049 |  | Rodrigo “El Payaso” Ibarra | Jefe de plaza | Mexico City | `rodrigo_el_payaso_ibarra.webp` | Deferred — prompt retained |
+| blo:050 |  | Rafael “El Brujo” Vargas | Comandante de célula | Mexico City | `rafael_el_brujo_vargas.webp` | Deferred — prompt retained |
+| blo:051 |  | Pablo “El Chato” Ortega | Sicario | Mexico City | `pablo_el_chato_ortega.webp` | Deferred — prompt retained |
+| blo:052 |  | Javier Cárdenas | Sicario | Mexico City | `oc_blo_p052_javier_cardenas.webp` | Deferred — prompt retained |
+| blo:053 |  | Diego “El Cuervo” Vargas | Sicario | Mexico City | `diego_el_cuervo_vargas.webp` | Deferred — prompt retained |
+| blo:054 |  | Ernesto “El Compa” Robles | Halcón | Mexico City | `ernesto_el_compa_robles.webp` | Deferred — prompt retained |
+| blo:055 |  | Emilio “El Chato” Castillo | Halcón | Mexico City | `emilio_el_chato_castillo.webp` | Deferred — prompt retained |
+| blo:056 |  | Fernando “El Gordo” Mendoza | Mula | Mexico City | `fernando_el_gordo_mendoza.webp` | Deferred — prompt retained |
+| blo:057 |  | Rafael “El Toro” Fuentes | Mula | Mexico City | `rafael_el_toro_fuentes.webp` | Deferred — prompt retained |
+| pcc:000 | 97 | Gustavo Silva | Chefe (Sintonia Final) | São Paulo | `oc_pcc_p000_gustavo_silva.webp` | Generated — technically validated; pending integration |
+| pcc:058 | 98 | Ricardo Ospina | Contador / lavador | São Paulo | `oc_pcc_p058_ricardo_ospina.webp` | Generated — technically validated; pending integration |
+| pcc:059 | 99 | Andrés Gómez | Contador / lavador | São Paulo | `oc_pcc_p059_andres_gomez.webp` | Generated — technically validated; pending integration |
+| pcc:060 | 100 | Felipe Ribeiro | Afiliado | São Paulo | `oc_pcc_p060_felipe_ribeiro.webp` | Generated — technically validated; pending integration |
+| pcc:061 | 101 | Mateus Vargas | Afiliado | São Paulo | `mateus_vargas.webp` | Generated — technically validated; pending integration |
+| pcc:062 | 102 | Gustavo Oliveira | Afiliado | São Paulo | `oc_pcc_p062_gustavo_oliveira.webp` | Generated — technically validated; pending integration |
+| pcc:063 | 103 | Ricardo Pereira | Afiliado | São Paulo | `ricardo_pereira.webp` | Generated — technically validated; pending integration |
+| pcc:001 |  | Andrés Vargas | Tenente geral | São Paulo | `oc_pcc_p001_andres_vargas.webp` | Deferred — prompt retained |
+| pcc:002 |  | Ricardo Vargas | Chefe da quebrada | São Paulo | `oc_pcc_p002_ricardo_vargas.webp` | Deferred — prompt retained |
+| pcc:003 |  | Felipe Barbosa | Comandante de célula | São Paulo | `oc_pcc_p003_felipe_barbosa.webp` | Deferred — prompt retained |
+| pcc:004 |  | Paulo P. Ribeiro | Matador | São Paulo | `paulo_p_ribeiro.webp` | Deferred — prompt retained |
+| pcc:005 |  | Bruno Oliveira | Matador | São Paulo | `oc_pcc_p005_bruno_oliveira.webp` | Deferred — prompt retained |
+| pcc:006 |  | Rodrigo Barbosa | Matador | São Paulo | `oc_pcc_p006_rodrigo_barbosa.webp` | Deferred — prompt retained |
+| pcc:007 |  | Mariana Costa | Olheiro | São Paulo | `mariana_costa.webp` | Deferred — prompt retained |
+| pcc:008 |  | Paulo Moura | Olheiro | São Paulo | `oc_pcc_p008_paulo_moura.webp` | Deferred — prompt retained |
+| pcc:009 |  | Valentina Oliveira | Mula | São Paulo | `oc_pcc_p009_valentina_oliveira.webp` | Deferred — prompt retained |
+| pcc:010 |  | Valentina Restrepo | Mula | São Paulo | `oc_pcc_p010_valentina_restrepo.webp` | Deferred — prompt retained |
+| pcc:011 |  | Joaquín Gómez | Chefe da quebrada | São Paulo | `joaquin_gomez.webp` | Deferred — prompt retained |
+| pcc:012 |  | Caio Pereira | Comandante de célula | São Paulo | `caio_pereira.webp` | Deferred — prompt retained |
+| pcc:013 |  | Caio Almeida | Matador | São Paulo | `oc_pcc_p013_caio_almeida.webp` | Deferred — prompt retained |
+| pcc:014 |  | Gustavo Almeida | Matador | São Paulo | `oc_pcc_p014_gustavo_almeida.webp` | Deferred — prompt retained |
+| pcc:015 |  | Thiago Moura | Matador | São Paulo | `oc_pcc_p015_thiago_moura.webp` | Deferred — prompt retained |
+| pcc:016 |  | Rodrigo Ribeiro | Olheiro | São Paulo | `oc_pcc_p016_rodrigo_ribeiro.webp` | Deferred — prompt retained |
+| pcc:017 |  | Paulo Costa | Olheiro | São Paulo | `oc_pcc_p017_paulo_costa.webp` | Deferred — prompt retained |
+| pcc:018 |  | João Almeida | Mula | São Paulo | `oc_pcc_p018_joao_almeida.webp` | Deferred — prompt retained |
+| pcc:019 |  | Bruno Barbosa | Mula | São Paulo | `oc_pcc_p019_bruno_barbosa.webp` | Deferred — prompt retained |
+| pcc:020 |  | Paulo Pereira | Tenente geral | Rio de Janeiro | `oc_pcc_p020_paulo_pereira.webp` | Deferred — prompt retained |
+| pcc:030 |  | Gustavo P. Oliveira | Chefe da quebrada | Rio de Janeiro | `gustavo_p_oliveira.webp` | Deferred — prompt retained |
+| pcc:031 |  | Felipe L. Carvalho | Comandante de célula | Rio de Janeiro | `felipe_l_carvalho.webp` | Deferred — prompt retained |
+| pcc:032 |  | João F. Carvalho | Matador | Rio de Janeiro | `joao_f_carvalho.webp` | Deferred — prompt retained |
+| pcc:033 |  | Rafael J. Pereira | Matador | Rio de Janeiro | `rafael_j_pereira.webp` | Deferred — prompt retained |
+| pcc:034 |  | Gustavo E. Souza | Matador | Rio de Janeiro | `gustavo_e_souza.webp` | Deferred — prompt retained |
+| pcc:035 |  | Rodrigo K. Ferreira | Olheiro | Rio de Janeiro | `rodrigo_k_ferreira.webp` | Deferred — prompt retained |
+| pcc:036 |  | Mateus K. Barbosa | Olheiro | Rio de Janeiro | `mateus_k_barbosa.webp` | Deferred — prompt retained |
+| pcc:037 |  | Rodrigo W. Barbosa | Mula | Rio de Janeiro | `rodrigo_w_barbosa.webp` | Deferred — prompt retained |
+| pcc:038 |  | Felipe B. Ribeiro | Mula | Rio de Janeiro | `felipe_b_ribeiro.webp` | Deferred — prompt retained |
+| pcc:021 |  | Rodrigo C. Souza | Chefe da quebrada | Rio de Janeiro | `rodrigo_c_souza.webp` | Deferred — prompt retained |
+| pcc:022 |  | Caio Silva | Comandante de célula | Rio de Janeiro | `oc_pcc_p022_caio_silva.webp` | Deferred — prompt retained |
+| pcc:023 |  | Rodrigo K. Souza | Matador | Rio de Janeiro | `rodrigo_k_souza.webp` | Deferred — prompt retained |
+| pcc:024 |  | Paulo Ferreira | Matador | Rio de Janeiro | `oc_pcc_p024_paulo_ferreira.webp` | Deferred — prompt retained |
+| pcc:025 |  | João K. Carvalho | Matador | Rio de Janeiro | `joao_k_carvalho.webp` | Deferred — prompt retained |
+| pcc:026 |  | Felipe M. Teixeira | Olheiro | Rio de Janeiro | `felipe_m_teixeira.webp` | Deferred — prompt retained |
+| pcc:027 |  | Gustavo E. Ferreira | Olheiro | Rio de Janeiro | `gustavo_e_ferreira.webp` | Deferred — prompt retained |
+| pcc:028 |  | Bruno Souza | Mula | Rio de Janeiro | `oc_pcc_p028_bruno_souza.webp` | Deferred — prompt retained |
+| pcc:029 |  | Bruno B. Ribeiro | Mula | Rio de Janeiro | `bruno_b_ribeiro.webp` | Deferred — prompt retained |
+| pcc:039 |  | Caio C. Ferreira | Tenente geral | São Paulo | `caio_c_ferreira.webp` | Deferred — prompt retained |
+| pcc:040 |  | Rafael C. Costa | Chefe da quebrada | São Paulo | `rafael_c_costa.webp` | Deferred — prompt retained |
+| pcc:041 |  | Bruno W. Souza | Comandante de célula | São Paulo | `bruno_w_souza.webp` | Deferred — prompt retained |
+| pcc:042 |  | Rafael S. Ribeiro | Matador | São Paulo | `rafael_s_ribeiro.webp` | Deferred — prompt retained |
+| pcc:043 |  | Caio F. Pereira | Matador | São Paulo | `caio_f_pereira.webp` | Deferred — prompt retained |
+| pcc:044 |  | Gustavo J. Teixeira | Matador | São Paulo | `gustavo_j_teixeira.webp` | Deferred — prompt retained |
+| pcc:045 |  | Paulo W. Almeida | Olheiro | São Paulo | `paulo_w_almeida.webp` | Deferred — prompt retained |
+| pcc:046 |  | Paulo A. Almeida | Olheiro | São Paulo | `paulo_a_almeida.webp` | Deferred — prompt retained |
+| pcc:047 |  | Mateus A. Costa | Mula | São Paulo | `mateus_a_costa.webp` | Deferred — prompt retained |
+| pcc:048 |  | Paulo E. Silva | Mula | São Paulo | `paulo_e_silva.webp` | Deferred — prompt retained |
+| pcc:049 |  | João E. Costa | Chefe da quebrada | São Paulo | `joao_e_costa.webp` | Deferred — prompt retained |
+| pcc:050 |  | Mateus D. Silva | Comandante de célula | São Paulo | `mateus_d_silva.webp` | Deferred — prompt retained |
+| pcc:051 |  | Rodrigo N. Almeida | Matador | São Paulo | `rodrigo_n_almeida.webp` | Deferred — prompt retained |
+| pcc:052 |  | Paulo N. Carvalho | Matador | São Paulo | `paulo_n_carvalho.webp` | Deferred — prompt retained |
+| pcc:053 |  | Thiago C. Silva | Matador | São Paulo | `thiago_c_silva.webp` | Deferred — prompt retained |
+| pcc:054 |  | Gustavo A. Pereira | Olheiro | São Paulo | `gustavo_a_pereira.webp` | Deferred — prompt retained |
+| pcc:055 |  | Larissa Moura | Olheiro | São Paulo | `larissa_moura.webp` | Deferred — prompt retained |
+| pcc:056 |  | Mateus C. Moura | Mula | São Paulo | `mateus_c_moura.webp` | Deferred — prompt retained |
+| pcc:057 |  | Paulo T. Moura | Mula | São Paulo | `paulo_t_moura.webp` | Deferred — prompt retained |
+| gulf:000 | 104 | Ernesto Navarro | Jefe | Mexico City | `oc_gulf_p000_ernesto_navarro.webp` | Generated — technically validated; pending integration |
+| gulf:039 | 105 | Diego Paredes | Contador / lavador | Mexico City | `oc_gulf_p039_diego_paredes.webp` | Generated — technically validated; pending integration |
+| gulf:040 | 106 | Paloma Ramírez | Contador / lavador | Mexico City | `oc_gulf_p040_paloma_ramirez.webp` | Generated — technically validated; pending integration |
+| gulf:041 | 107 | Javier Fuentes | Afiliado | Mexico City | `oc_gulf_p041_javier_fuentes.webp` | Generated — technically validated; pending integration |
+| gulf:042 | 108 | Guadalupe Castillo | Afiliado | Mexico City | `oc_gulf_p042_guadalupe_castillo.webp` | Generated — technically validated; pending integration |
+| gulf:043 | 109 | Guadalupe Mendoza | Afiliado | Mexico City | `oc_gulf_p043_guadalupe_mendoza.webp` | Generated — technically validated; pending integration |
+| gulf:044 | 110 | Ramón Fuentes | Afiliado | Mexico City | `oc_gulf_p044_ramon_fuentes.webp` | Generated — technically validated; pending integration |
+| gulf:001 |  | Isabel Fuentes | Lugarteniente | Mexico City | `oc_gulf_p001_isabel_fuentes.webp` | Deferred — prompt retained |
+| gulf:002 |  | Fernando Ramírez | Jefe de plaza | Mexico City | `oc_gulf_p002_fernando_ramirez.webp` | Deferred — prompt retained |
+| gulf:003 |  | Emilio “El Zurdo” Cárdenas | Comandante de célula | Mexico City | `emilio_el_zurdo_cardenas.webp` | Deferred — prompt retained |
+| gulf:004 |  | Rodrigo “El Primo” Ortega | Sicario | Mexico City | `rodrigo_el_primo_ortega.webp` | Deferred — prompt retained |
+| gulf:005 |  | Javier “El Cuervo” Mendoza | Sicario | Mexico City | `javier_el_cuervo_mendoza.webp` | Deferred — prompt retained |
+| gulf:006 |  | Javier “El Flaco” Cárdenas | Sicario | Mexico City | `javier_el_flaco_cardenas.webp` | Deferred — prompt retained |
+| gulf:007 |  | Pablo “El Gallo” Ibarra | Halcón | Mexico City | `pablo_el_gallo_ibarra.webp` | Deferred — prompt retained |
+| gulf:008 |  | Diego “El Brujo” Robles | Halcón | Mexico City | `diego_el_brujo_robles.webp` | Deferred — prompt retained |
+| gulf:009 |  | Diego Ochoa | Mula | Mexico City | `oc_gulf_p009_diego_ochoa.webp` | Deferred — prompt retained |
+| gulf:010 |  | Isabel Salazar | Mula | Mexico City | `oc_gulf_p010_isabel_salazar.webp` | Deferred — prompt retained |
+| gulf:011 | 111 | Lucía Peralta | Jefe de plaza | Miami | `oc_gulf_p011_lucia_peralta.webp` | Generated — technically validated; pending integration |
+| gulf:012 | 112 | Rafael “El Tigre” Navarro | Comandante de célula | Miami | `rafael_el_tigre_navarro.webp` | Generated — technically validated; pending integration |
+| gulf:013 |  | Diego “El Toro” Cárdenas | Sicario | Miami | `diego_el_toro_cardenas.webp` | Deferred — prompt retained |
+| gulf:014 |  | Miguel “El Gordo” Salazar | Sicario | Miami | `miguel_el_gordo_salazar.webp` | Deferred — prompt retained |
+| gulf:015 |  | Ernesto “El Chato” Vargas | Sicario | Miami | `ernesto_el_chato_vargas.webp` | Deferred — prompt retained |
+| gulf:016 |  | Javier “El Chacal” Robles | Halcón | Miami | `javier_el_chacal_robles.webp` | Deferred — prompt retained |
+| gulf:017 |  | Pablo “El Lobo” Ortega | Halcón | Miami | `pablo_el_lobo_ortega.webp` | Deferred — prompt retained |
+| gulf:018 |  | Javier “El Flaco” Ortega | Mula | Miami | `javier_el_flaco_ortega.webp` | Deferred — prompt retained |
+| gulf:019 |  | Fernando “El Diablo” Robles | Mula | Miami | `fernando_el_diablo_robles.webp` | Deferred — prompt retained |
+| gulf:020 | 113 | Emilio “El Lobo” Navarro | Lugarteniente | El Paso | `emilio_el_lobo_navarro.webp` | Generated — technically validated; pending integration |
+| gulf:021 | 114 | Fernando “El Fantasma” Mendoza | Jefe de plaza | El Paso | `fernando_el_fantasma_mendoza.webp` | Generated — technically validated; pending integration |
+| gulf:022 | 115 | Alejandro “El Chino” Robles | Comandante de célula | El Paso | `alejandro_el_chino_robles.webp` | Generated — technically validated; pending integration |
+| gulf:023 |  | Alejandro “El Flaco” Ramírez | Sicario | El Paso | `alejandro_el_flaco_ramirez.webp` | Deferred — prompt retained |
+| gulf:024 |  | Rafael “El Brujo” Navarro | Sicario | El Paso | `rafael_el_brujo_navarro.webp` | Deferred — prompt retained |
+| gulf:025 |  | Javier “La Sombra” Mendoza | Sicario | El Paso | `javier_la_sombra_mendoza.webp` | Deferred — prompt retained |
+| gulf:026 |  | Javier “El Zurdo” Vargas | Halcón | El Paso | `javier_el_zurdo_vargas.webp` | Deferred — prompt retained |
+| gulf:027 |  | Miguel “El Flaco” Salazar | Halcón | El Paso | `miguel_el_flaco_salazar.webp` | Deferred — prompt retained |
+| gulf:028 |  | Javier “El Brujo” Fuentes | Mula | El Paso | `javier_el_brujo_fuentes.webp` | Deferred — prompt retained |
+| gulf:029 |  | Rafael “El Chino” Herrera | Mula | El Paso | `rafael_el_chino_herrera.webp` | Deferred — prompt retained |
+| gulf:030 | 116 | Miguel “El Pelón” Castillo | Jefe de plaza | Houston | `miguel_el_pelon_castillo.webp` | Generated — technically validated; pending integration |
+| gulf:031 | 117 | Rodrigo “El Tigre” Ortega | Comandante de célula | Houston | `rodrigo_el_tigre_ortega.webp` | Generated — technically validated; pending integration |
+| gulf:032 |  | Pablo “El Cuervo” Ortega | Sicario | Houston | `pablo_el_cuervo_ortega.webp` | Deferred — prompt retained |
+| gulf:033 |  | Javier “El Cuervo” Robles | Sicario | Houston | `javier_el_cuervo_robles.webp` | Deferred — prompt retained |
+| gulf:034 |  | Rodrigo “El Diablo” Mendoza | Sicario | Houston | `rodrigo_el_diablo_mendoza.webp` | Deferred — prompt retained |
+| gulf:035 |  | Javier “El Tigre” Vargas | Halcón | Houston | `javier_el_tigre_vargas.webp` | Deferred — prompt retained |
+| gulf:036 |  | Javier Vargas | Halcón | Houston | `oc_gulf_p036_javier_vargas.webp` | Deferred — prompt retained |
+| gulf:037 |  | Emilio “El Primo” Vargas | Mula | Houston | `emilio_el_primo_vargas.webp` | Deferred — prompt retained |
+| gulf:038 |  | Alejandro “El Pelón” Vargas | Mula | Houston | `alejandro_el_pelon_vargas.webp` | Deferred — prompt retained |
+| serbian:000 | 118 | Matteo Marino | Šef (the boss) | Amsterdam | `oc_serbian_p000_matteo_marino.webp` | Generated — technically validated; pending integration |
+| serbian:039 | 119 | Darko Pavlović | Bookkeeper | Amsterdam | `darko_pavlovic.webp` | Generated — technically validated; pending integration |
+| serbian:040 | 120 | Jan Peeters | Bookkeeper | Amsterdam | `oc_serbian_p040_jan_peeters.webp` | Generated — technically validated; pending integration |
+| serbian:041 | 121 | Vuk Pavlović | Associate | Amsterdam | `vuk_pavlovic.webp` | Generated — technically validated; pending integration |
+| serbian:042 | 122 | Nenad Lukić | Associate | Amsterdam | `nenad_lukic.webp` | Generated — technically validated; pending integration |
+| serbian:043 | 123 | Milan Stojanović | Associate | Amsterdam | `milan_stojanovic.webp` | Generated — technically validated; pending integration |
+| serbian:044 | 124 | Sofia Peeters | Associate | Amsterdam | `oc_serbian_p044_sofia_peeters.webp` | Generated — technically validated; pending integration |
+| serbian:001 |  | Zoran Petrović | Clan elder | Amsterdam | `zoran_petrovic.webp` | Deferred — prompt retained |
+| serbian:002 |  | Vuk Marković | Kapo | Amsterdam | `vuk_markovic.webp` | Deferred — prompt retained |
+| serbian:003 |  | Dragan Radić | Crew chief | Amsterdam | `dragan_radic.webp` | Deferred — prompt retained |
+| serbian:004 |  | Goran Marković | Gunman | Amsterdam | `goran_markovic.webp` | Deferred — prompt retained |
+| serbian:005 |  | Bojan Lukić | Gunman | Amsterdam | `bojan_lukic.webp` | Deferred — prompt retained |
+| serbian:006 |  | Nenad Jovanović | Gunman | Amsterdam | `nenad_jovanovic.webp` | Deferred — prompt retained |
+| serbian:007 |  | Zoran Lukić | Lookout | Amsterdam | `zoran_lukic.webp` | Deferred — prompt retained |
+| serbian:008 |  | Dejan Lukić | Lookout | Amsterdam | `dejan_lukic.webp` | Deferred — prompt retained |
+| serbian:009 |  | Zoran Nikolić | Courier | Amsterdam | `zoran_nikolic.webp` | Deferred — prompt retained |
+| serbian:010 |  | Sofia Ferrari | Courier | Amsterdam | `oc_serbian_p010_sofia_ferrari.webp` | Deferred — prompt retained |
+| serbian:011 |  | Pieter Ferrari | Kapo | Amsterdam | `oc_serbian_p011_pieter_ferrari.webp` | Deferred — prompt retained |
+| serbian:012 |  | Zoran Đorđević | Crew chief | Amsterdam | `zoran_or_evic.webp` | Deferred — prompt retained |
+| serbian:013 |  | Nenad Petrović | Gunman | Amsterdam | `nenad_petrovic.webp` | Deferred — prompt retained |
+| serbian:014 |  | Darko Petrović | Gunman | Amsterdam | `darko_petrovic.webp` | Deferred — prompt retained |
+| serbian:015 |  | Milan Nikolić | Gunman | Amsterdam | `milan_nikolic.webp` | Deferred — prompt retained |
+| serbian:016 |  | Vuk Lukić | Lookout | Amsterdam | `vuk_lukic.webp` | Deferred — prompt retained |
+| serbian:017 |  | Zoran Marković | Lookout | Amsterdam | `zoran_markovic.webp` | Deferred — prompt retained |
+| serbian:018 |  | Miloš Lukić | Courier | Amsterdam | `milos_lukic.webp` | Deferred — prompt retained |
+| serbian:019 |  | Goran Đorđević | Courier | Amsterdam | `goran_or_evic.webp` | Deferred — prompt retained |
+| serbian:020 |  | Bojan Đorđević | Clan elder | Madrid | `bojan_or_evic.webp` | Deferred — prompt retained |
+| serbian:021 |  | Nikola Jovanović | Kapo | Madrid | `nikola_jovanovic.webp` | Deferred — prompt retained |
+| serbian:022 |  | Goran Radić | Crew chief | Madrid | `goran_radic.webp` | Deferred — prompt retained |
+| serbian:023 |  | Dragan Pavlović | Gunman | Madrid | `dragan_pavlovic.webp` | Deferred — prompt retained |
+| serbian:024 |  | Goran Lukić | Gunman | Madrid | `goran_lukic.webp` | Deferred — prompt retained |
+| serbian:025 |  | Stefan Nikolić | Gunman | Madrid | `stefan_nikolic.webp` | Deferred — prompt retained |
+| serbian:026 |  | Dragan Ilić | Lookout | Madrid | `dragan_ilic.webp` | Deferred — prompt retained |
+| serbian:027 |  | Miloš Jovanović | Lookout | Madrid | `milos_jovanovic.webp` | Deferred — prompt retained |
+| serbian:028 |  | Vuk Ilić | Courier | Madrid | `vuk_ilic.webp` | Deferred — prompt retained |
+| serbian:029 |  | Nikola Pavlović | Courier | Madrid | `nikola_pavlovic.webp` | Deferred — prompt retained |
+| serbian:030 |  | Vuk Petrović | Kapo | Madrid | `vuk_petrovic.webp` | Deferred — prompt retained |
+| serbian:031 |  | Miloš Pavlović | Crew chief | Madrid | `milos_pavlovic.webp` | Deferred — prompt retained |
+| serbian:032 |  | Vuk Radić | Gunman | Madrid | `vuk_radic.webp` | Deferred — prompt retained |
+| serbian:033 |  | Nikola Marković | Gunman | Madrid | `nikola_markovic.webp` | Deferred — prompt retained |
+| serbian:034 |  | Stefan Marković | Gunman | Madrid | `stefan_markovic.webp` | Deferred — prompt retained |
+| serbian:035 |  | Milan Pavlović | Lookout | Madrid | `milan_pavlovic.webp` | Deferred — prompt retained |
+| serbian:036 |  | Dejan Petrović | Lookout | Madrid | `dejan_petrovic.webp` | Deferred — prompt retained |
+| serbian:037 |  | Stefan Kovačević | Courier | Madrid | `stefan_kovacevic.webp` | Deferred — prompt retained |
+| serbian:038 |  | Goran Nikolić | Courier | Madrid | `goran_nikolic.webp` | Deferred — prompt retained |
+| blackaxe:000 | 125 | Chukwuemeka Uzoma | Capone (the head) | Lagos | `chukwuemeka_uzoma.webp` | Generated — technically validated; pending integration |
+| blackaxe:039 | 126 | Chukwu Kamau | Chief treasurer | Lagos | `oc_blackaxe_p039_chukwu_kamau.webp` | Generated — technically validated; pending integration |
+| blackaxe:040 | 127 | Amina Okeke | Chief treasurer | Lagos | `oc_blackaxe_p040_amina_okeke.webp` | Generated — technically validated; pending integration |
+| blackaxe:041 | 128 | Ngozi Diallo | Aspirant | Lagos | `ngozi_diallo.webp` | Generated — technically validated; pending integration |
+| blackaxe:042 | 129 | Chukwu Mensah | Aspirant | Lagos | `oc_blackaxe_p042_chukwu_mensah.webp` | Generated — technically validated; pending integration |
+| blackaxe:043 | 130 | Juma Ba | Aspirant | Lagos | `oc_blackaxe_p043_juma_ba.webp` | Generated — technically validated; pending integration |
+| blackaxe:044 | 131 | Ngozi Okeke | Aspirant | Lagos | `oc_blackaxe_p044_ngozi_okeke.webp` | Generated — technically validated; pending integration |
+| blackaxe:001 |  | Fatou Kamau | Zonal head | Lagos | `oc_blackaxe_p001_fatou_kamau.webp` | Deferred — prompt retained |
+| blackaxe:011 |  | Chukwu Okeke | Chapter head | Cape Town | `chukwu_okeke.webp` | Deferred — prompt retained |
+| blackaxe:012 |  | Obinna Ogunleye | Cell leader | Cape Town | `obinna_ogunleye.webp` | Deferred — prompt retained |
+| blackaxe:013 |  | Ifeanyi Balogun | Axeman | Cape Town | `ifeanyi_balogun.webp` | Deferred — prompt retained |
+| blackaxe:014 |  | Olumide Adebayo | Axeman | Cape Town | `olumide_adebayo.webp` | Deferred — prompt retained |
+| blackaxe:015 |  | Obinna Adebayo | Axeman | Cape Town | `obinna_adebayo.webp` | Deferred — prompt retained |
+| blackaxe:016 |  | Chukwuemeka Obi | Lookout | Cape Town | `chukwuemeka_obi.webp` | Deferred — prompt retained |
+| blackaxe:017 |  | Kelechi Nwosu | Lookout | Cape Town | `kelechi_nwosu.webp` | Deferred — prompt retained |
+| blackaxe:018 |  | Olumide Uzoma | Courier | Cape Town | `olumide_uzoma.webp` | Deferred — prompt retained |
+| blackaxe:019 |  | Emeka Balogun | Courier | Cape Town | `emeka_balogun.webp` | Deferred — prompt retained |
+| blackaxe:002 |  | Fatou Nkosi | Chapter head | Lagos | `oc_blackaxe_p002_fatou_nkosi.webp` | Deferred — prompt retained |
+| blackaxe:003 |  | Tunde Nwosu | Cell leader | Lagos | `tunde_nwosu.webp` | Deferred — prompt retained |
+| blackaxe:004 |  | Tunde Uzoma | Axeman | Lagos | `tunde_uzoma.webp` | Deferred — prompt retained |
+| blackaxe:005 |  | Emeka Nnamdi | Axeman | Lagos | `emeka_nnamdi.webp` | Deferred — prompt retained |
+| blackaxe:006 |  | Olumide Nnamdi | Axeman | Lagos | `olumide_nnamdi.webp` | Deferred — prompt retained |
+| blackaxe:007 |  | Uche Nnamdi | Lookout | Lagos | `uche_nnamdi.webp` | Deferred — prompt retained |
+| blackaxe:008 |  | Babatunde Nnamdi | Lookout | Lagos | `babatunde_nnamdi.webp` | Deferred — prompt retained |
+| blackaxe:009 |  | Chukwu Adeyemi | Courier | Lagos | `oc_blackaxe_p009_chukwu_adeyemi.webp` | Deferred — prompt retained |
+| blackaxe:010 |  | Ngozi Nkosi | Courier | Lagos | `ngozi_nkosi.webp` | Deferred — prompt retained |
+| blackaxe:020 |  | Uche Nwosu | Zonal head | Johannesburg | `uche_nwosu.webp` | Deferred — prompt retained |
+| blackaxe:021 |  | Ikenna Eze | Chapter head | Johannesburg | `ikenna_eze.webp` | Deferred — prompt retained |
+| blackaxe:022 |  | Tunde Ogunleye | Cell leader | Johannesburg | `tunde_ogunleye.webp` | Deferred — prompt retained |
+| blackaxe:023 |  | Kelechi Nnamdi | Axeman | Johannesburg | `kelechi_nnamdi.webp` | Deferred — prompt retained |
+| blackaxe:024 |  | Obinna Okonkwo | Axeman | Johannesburg | `obinna_okonkwo.webp` | Deferred — prompt retained |
+| blackaxe:025 |  | Obinna Uzoma | Axeman | Johannesburg | `obinna_uzoma.webp` | Deferred — prompt retained |
+| blackaxe:026 |  | Chinedu Nnamdi | Lookout | Johannesburg | `chinedu_nnamdi.webp` | Deferred — prompt retained |
+| blackaxe:027 |  | Segun Nnamdi | Lookout | Johannesburg | `segun_nnamdi.webp` | Deferred — prompt retained |
+| blackaxe:028 |  | Ifeanyi Nnamdi | Courier | Johannesburg | `ifeanyi_nnamdi.webp` | Deferred — prompt retained |
+| blackaxe:029 |  | Chinedu Okafor | Courier | Johannesburg | `chinedu_okafor.webp` | Deferred — prompt retained |
+| blackaxe:030 |  | Segun Okafor | Chapter head | Johannesburg | `segun_okafor.webp` | Deferred — prompt retained |
+| blackaxe:031 |  | Emeka Okafor | Cell leader | Johannesburg | `emeka_okafor.webp` | Deferred — prompt retained |
+| blackaxe:032 |  | Tunde Adebayo | Axeman | Johannesburg | `tunde_adebayo.webp` | Deferred — prompt retained |
+| blackaxe:033 |  | Obinna Balogun | Axeman | Johannesburg | `obinna_balogun.webp` | Deferred — prompt retained |
+| blackaxe:034 |  | Uche Adebayo | Axeman | Johannesburg | `uche_adebayo.webp` | Deferred — prompt retained |
+| blackaxe:035 |  | Babatunde Adeyemi | Lookout | Johannesburg | `babatunde_adeyemi.webp` | Deferred — prompt retained |
+| blackaxe:036 |  | Kelechi Okafor | Lookout | Johannesburg | `kelechi_okafor.webp` | Deferred — prompt retained |
+| blackaxe:037 |  | Ifeanyi Eze | Courier | Johannesburg | `ifeanyi_eze.webp` | Deferred — prompt retained |
+| blackaxe:038 |  | Kelechi Uzoma | Courier | Johannesburg | `kelechi_uzoma.webp` | Deferred — prompt retained |
+| cosa:000 | 132 | Salvatore Lombardo | Capo crimine | Palermo | `oc_cosa_p000_salvatore_lombardo.webp` | Generated — technically validated; pending integration |
+| cosa:039 | 133 | Gennaro Marino | Contabile | Palermo | `oc_cosa_p039_gennaro_marino.webp` | Generated — technically validated; pending integration |
+| cosa:040 | 134 | Salvatore Marino | Contabile | Palermo | `oc_cosa_p040_salvatore_marino.webp` | Generated — technically validated; pending integration |
+| cosa:041 | 135 | Vincenzo Marino | Contrasto (associate) | Palermo | `oc_cosa_p041_vincenzo_marino.webp` | Generated — technically validated; pending integration |
+| cosa:042 | 136 | Gennaro Caruso | Contrasto (associate) | Palermo | `oc_cosa_p042_gennaro_caruso.webp` | Generated — technically validated; pending integration |
+| cosa:043 | 137 | Giuseppe Romano | Contrasto (associate) | Palermo | `oc_cosa_p043_giuseppe_romano.webp` | Generated — technically validated; pending integration |
+| cosa:044 | 138 | Gennaro Amato | Contrasto (associate) | Palermo | `oc_cosa_p044_gennaro_amato.webp` | Generated — technically validated; pending integration |
+| cosa:001 |  | Antonio Amato | Capo mandamento | Palermo | `oc_cosa_p001_antonio_amato.webp` | Deferred — prompt retained |
+| cosa:002 |  | Sofia Janssen | Capo locale | Palermo | `oc_cosa_p002_sofia_janssen.webp` | Deferred — prompt retained |
+| cosa:003 |  | Antonio P. Romano | Capodecina | Palermo | `antonio_p_romano.webp` | Deferred — prompt retained |
+| cosa:004 |  | Domenico E. Amato | Soldato | Palermo | `domenico_e_amato.webp` | Deferred — prompt retained |
+| cosa:005 |  | Rosario M. Lombardo | Soldato | Palermo | `rosario_m_lombardo.webp` | Deferred — prompt retained |
+| cosa:006 |  | Rosario G. Ferrara | Soldato | Palermo | `rosario_g_ferrara.webp` | Deferred — prompt retained |
+| cosa:007 |  | Domenico J. Romano | Palo (lookout) | Palermo | `domenico_j_romano.webp` | Deferred — prompt retained |
+| cosa:008 |  | Gennaro P. Amato | Palo (lookout) | Palermo | `gennaro_p_amato.webp` | Deferred — prompt retained |
+| cosa:009 |  | Giuseppe Amato | Corriere | Palermo | `oc_cosa_p009_giuseppe_amato.webp` | Deferred — prompt retained |
+| cosa:010 |  | Giovanna De Luca | Corriere | Palermo | `oc_cosa_p010_giovanna_de_luca.webp` | Deferred — prompt retained |
+| cosa:011 | 139 | Antonio Ferrara | Capo locale | Philadelphia | `oc_cosa_p011_antonio_ferrara.webp` | Generated — technically validated; pending integration |
+| cosa:012 | 140 | Giuseppe K. Amato | Capodecina | Philadelphia | `giuseppe_k_amato.webp` | Generated — technically validated; pending integration |
+| cosa:013 |  | Salvatore G. Russo | Soldato | Philadelphia | `salvatore_g_russo.webp` | Deferred — prompt retained |
+| cosa:014 |  | Salvatore A. Lombardo | Soldato | Philadelphia | `salvatore_a_lombardo.webp` | Deferred — prompt retained |
+| cosa:015 |  | Giuseppe S. Romano | Soldato | Philadelphia | `giuseppe_s_romano.webp` | Deferred — prompt retained |
+| cosa:016 |  | Ciro J. Amato | Palo (lookout) | Philadelphia | `ciro_j_amato.webp` | Deferred — prompt retained |
+| cosa:017 |  | Rosaria Caruso | Palo (lookout) | Philadelphia | `rosaria_caruso.webp` | Deferred — prompt retained |
+| cosa:018 |  | Antonio A. Ricci | Corriere | Philadelphia | `antonio_a_ricci.webp` | Deferred — prompt retained |
+| cosa:019 |  | Salvatore M. Lombardo | Corriere | Philadelphia | `salvatore_m_lombardo.webp` | Deferred — prompt retained |
+| cosa:020 |  | Giuseppe K. Greco | Capo mandamento | Buenos Aires | `giuseppe_k_greco.webp` | Deferred — prompt retained |
+| cosa:021 |  | Giuseppe R. Ricci | Capo locale | Buenos Aires | `giuseppe_r_ricci.webp` | Deferred — prompt retained |
+| cosa:022 |  | Domenico S. Marino | Capodecina | Buenos Aires | `domenico_s_marino.webp` | Deferred — prompt retained |
+| cosa:023 |  | Ciro F. Ferrara | Soldato | Buenos Aires | `ciro_f_ferrara.webp` | Deferred — prompt retained |
+| cosa:024 |  | Carmine D. Amato | Soldato | Buenos Aires | `carmine_d_amato.webp` | Deferred — prompt retained |
+| cosa:025 |  | Carmine P. Esposito | Soldato | Buenos Aires | `carmine_p_esposito.webp` | Deferred — prompt retained |
+| cosa:026 |  | Gennaro S. Lombardo | Palo (lookout) | Buenos Aires | `gennaro_s_lombardo.webp` | Deferred — prompt retained |
+| cosa:027 |  | Pasquale D. Amato | Palo (lookout) | Buenos Aires | `pasquale_d_amato.webp` | Deferred — prompt retained |
+| cosa:028 |  | Giuseppe A. Marino | Corriere | Buenos Aires | `giuseppe_a_marino.webp` | Deferred — prompt retained |
+| cosa:029 |  | Giuseppe J. Esposito | Corriere | Buenos Aires | `giuseppe_j_esposito.webp` | Deferred — prompt retained |
+| cosa:030 | 141 | Pasquale J. Lombardo | Capo locale | Cleveland | `pasquale_j_lombardo.webp` | Generated — technically validated; pending integration |
+| cosa:031 | 142 | Rosario S. Marino | Capodecina | Cleveland | `rosario_s_marino.webp` | Generated — technically validated; pending integration |
+| cosa:032 |  | Domenico B. Caruso | Soldato | Cleveland | `domenico_b_caruso.webp` | Deferred — prompt retained |
+| cosa:033 |  | Rosario B. Ferrara | Soldato | Cleveland | `rosario_b_ferrara.webp` | Deferred — prompt retained |
+| cosa:034 |  | Giuseppe P. De Luca | Soldato | Cleveland | `giuseppe_p_de_luca.webp` | Deferred — prompt retained |
+| cosa:035 |  | Vincenzo S. Greco | Palo (lookout) | Cleveland | `vincenzo_s_greco.webp` | Deferred — prompt retained |
+| cosa:036 |  | Giuseppe F. Ricci | Palo (lookout) | Cleveland | `giuseppe_f_ricci.webp` | Deferred — prompt retained |
+| cosa:037 |  | Antonio J. Greco | Corriere | Cleveland | `antonio_j_greco.webp` | Deferred — prompt retained |
+| cosa:038 |  | Carmine E. De Luca | Corriere | Cleveland | `carmine_e_de_luca.webp` | Deferred — prompt retained |
+
+#### Historical 26-portrait checklist — superseded; retain as backup/reference only
 
 Source prompt document: GROUP_13_THE_LEADERSHIP_OF_ORGANISED_CRIME.docx
 
 | # | Batch | Picture | Filename | Status |
 |---:|---:|---|---|---|
-| 1 | 65 | Victor “Termite” Robles | `victor_termite_robles.webp` | Generated — visually/technically checked; awaiting owner review |
-| 2 | 65 | Edgar Cervantes | `edgar_cervantes.webp` | Generated — visually/technically checked; awaiting owner review |
-| 3 | 65 | Manuel “Clever” Aguilar | `manuel_clever_aguilar.webp` | Generated — visually/technically checked; awaiting owner review |
-| 4 | 65 | Pablo “Speedy” Campos | `pablo_speedy_campos.webp` | Generated — visually/technically checked; awaiting owner review |
-| 5 | 65 | Raul Cárdenas | `raul_cardenas.webp` | Generated — visually/technically checked; awaiting owner review |
-| 6 | 66 | Victor “Grumpy” Ramirez | `victor_grumpy_ramirez.webp` | Generated — visually/technically checked; awaiting owner review |
-| 7 | 66 | Edgar “Puppet” Aguilar | `edgar_puppet_aguilar.webp` | Generated — visually/technically checked; awaiting owner review |
-| 8 | 66 | Vincenzo R. De Luca | `vincenzo_r_de_luca.webp` | Generated — visually/technically checked; awaiting owner review |
-| 9 | 66 | Pablo “El Primo” Mendoza | `pablo_el_primo_mendoza.webp` | Generated — visually/technically checked; awaiting owner review |
-| 10 | 66 | Diego “El Tigre” Salazar | `diego_el_tigre_salazar.webp` | Generated — visually/technically checked; awaiting owner review |
-| 11 | 67 | Miguel “El Chacal” Vargas | `miguel_el_chacal_vargas.webp` | Generated — visually/technically checked; awaiting owner review |
-| 12 | 67 | Rafael “El Cuervo” Navarro | `rafael_el_cuervo_navarro.webp` | Generated — visually/technically checked; awaiting owner review |
-| 13 | 67 | Pavel N. Zaitsev | `pavel_n_zaitsev.webp` | Generated — visually/technically checked; awaiting owner review |
-| 14 | 67 | Haruto B. Watanabe | `haruto_b_watanabe.webp` | Generated — visually/technically checked; awaiting owner review |
-| 15 | 67 | Kenji S. Ishikawa | `kenji_s_ishikawa.webp` | Generated — visually/technically checked; awaiting owner review |
-| 16 | 68 | Pasquale W. Russo | `pasquale_w_russo.webp` | Generated — visually/technically checked; awaiting owner review |
-| 17 | 68 | Pasquale J. Esposito | `pasquale_j_esposito.webp` | Generated — visually/technically checked; awaiting owner review |
-| 18 | 68 | Ilir Krasniqi | `ilir_krasniqi.webp` | Generated — visually/technically checked; awaiting owner review |
-| 19 | 68 | Shkëlzen Dervishi | `shkelzen_dervishi.webp` | Generated — visually/technically checked; awaiting owner review |
-| 20 | 68 | Pablo “El Toro” Vargas | `pablo_el_toro_vargas.webp` | Generated — visually/technically checked; awaiting owner review |
-| 21 | 69 | Rafael “El Toro” Herrera | `rafael_el_toro_herrera.webp` | Generated — visually/technically checked; awaiting owner review |
-| 22 | 69 | Caio C. Ferreira | `caio_c_ferreira.webp` | Generated — visually/technically checked; awaiting owner review |
-| 23 | 69 | Emilio “El Lobo” Navarro | `emilio_el_lobo_navarro.webp` | Generated — visually/technically checked; awaiting owner review |
-| 24 | 69 | Bojan Đorđević | `bojan_or_evic.webp` | Generated — visually/technically checked; awaiting owner review |
-| 25 | 69 | Uche Nwosu | `uche_nwosu.webp` | Generated — visually/technically checked; awaiting owner review |
-| 26 | 70 | Giuseppe K. Greco | `giuseppe_k_greco.webp` | Generated — visually/technically checked; awaiting owner review |
+| 1 | 65 | Victor “Termite” Robles | `victor_termite_robles.webp` | Legacy — not counted in revised Group 13; see retirement plan |
+| 2 | 65 | Edgar Cervantes | `edgar_cervantes.webp` | Legacy — not counted in revised Group 13; see retirement plan |
+| 3 | 65 | Manuel “Clever” Aguilar | `manuel_clever_aguilar.webp` | Legacy — not counted in revised Group 13; see retirement plan |
+| 4 | 65 | Pablo “Speedy” Campos | `pablo_speedy_campos.webp` | Legacy — not counted in revised Group 13; see retirement plan |
+| 5 | 65 | Raul Cárdenas | `raul_cardenas.webp` | Legacy — not counted in revised Group 13; see retirement plan |
+| 6 | 66 | Victor “Grumpy” Ramirez | `victor_grumpy_ramirez.webp` | Legacy — not counted in revised Group 13; see retirement plan |
+| 7 | 66 | Edgar “Puppet” Aguilar | `edgar_puppet_aguilar.webp` | Legacy — not counted in revised Group 13; see retirement plan |
+| 8 | 66 | Vincenzo R. De Luca | `vincenzo_r_de_luca.webp` | Legacy — not counted in revised Group 13; see retirement plan |
+| 9 | 66 | Pablo “El Primo” Mendoza | `pablo_el_primo_mendoza.webp` | Legacy — not counted in revised Group 13; see retirement plan |
+| 10 | 66 | Diego “El Tigre” Salazar | `diego_el_tigre_salazar.webp` | Legacy — not counted in revised Group 13; see retirement plan |
+| 11 | 67 | Miguel “El Chacal” Vargas | `miguel_el_chacal_vargas.webp` | Legacy — not counted in revised Group 13; see retirement plan |
+| 12 | 67 | Rafael “El Cuervo” Navarro | `rafael_el_cuervo_navarro.webp` | Legacy — not counted in revised Group 13; see retirement plan |
+| 13 | 67 | Pavel N. Zaitsev | `pavel_n_zaitsev.webp` | Legacy — not counted in revised Group 13; see retirement plan |
+| 14 | 67 | Haruto B. Watanabe | `haruto_b_watanabe.webp` | Legacy — not counted in revised Group 13; see retirement plan |
+| 15 | 67 | Kenji S. Ishikawa | `kenji_s_ishikawa.webp` | Legacy — not counted in revised Group 13; see retirement plan |
+| 16 | 68 | Pasquale W. Russo | `pasquale_w_russo.webp` | Legacy — not counted in revised Group 13; see retirement plan |
+| 17 | 68 | Pasquale J. Esposito | `pasquale_j_esposito.webp` | Legacy — not counted in revised Group 13; see retirement plan |
+| 18 | 68 | Ilir Krasniqi | `ilir_krasniqi.webp` | Legacy — not counted in revised Group 13; see retirement plan |
+| 19 | 68 | Shkëlzen Dervishi | `shkelzen_dervishi.webp` | Legacy — not counted in revised Group 13; see retirement plan |
+| 20 | 68 | Pablo “El Toro” Vargas | `pablo_el_toro_vargas.webp` | Legacy — not counted in revised Group 13; see retirement plan |
+| 21 | 69 | Rafael “El Toro” Herrera | `rafael_el_toro_herrera.webp` | Legacy — not counted in revised Group 13; see retirement plan |
+| 22 | 69 | Caio C. Ferreira | `caio_c_ferreira.webp` | Legacy — not counted in revised Group 13; see retirement plan |
+| 23 | 69 | Emilio “El Lobo” Navarro | `emilio_el_lobo_navarro.webp` | Legacy — not counted in revised Group 13; see retirement plan |
+| 24 | 69 | Bojan Đorđević | `bojan_or_evic.webp` | Legacy — not counted in revised Group 13; see retirement plan |
+| 25 | 69 | Uche Nwosu | `uche_nwosu.webp` | Legacy — not counted in revised Group 13; see retirement plan |
+| 26 | 70 | Giuseppe K. Greco | `giuseppe_k_greco.webp` | Legacy — not counted in revised Group 13; see retirement plan |
 
 ### Group 14 — The leadership of the motorcycle clubs (108/108)
 
@@ -309,132 +1194,134 @@ Source prompt document: GROUP_14_THE_LEADERSHIP_OF_THE_MOTORCYCLE_CLUBS.docx
 | 107 | 92 | Liam “Grizz” Walsh | `liam_grizz_walsh.webp` | Generated — visually/technically checked; awaiting owner review |
 | 108 | 92 | Lonnie “Whiskey” Driscoll | `lonnie_whiskey_driscoll.webp` | Generated — visually/technically checked; awaiting owner review |
 
-### Group 15 — The leadership of the gangs (0/555)
+### Group 15 — The leadership of the gangs (120/555)
+
+**Availability:** 100 original first-hundred slots plus 20 second-hundred slots; 120 unique slots, 435 not yet generated. **Redesign progress:** first 100: 60/100 revised; second 100: 20/100 revised; tattoo revision checkpoint: 26/80 of these 80 revised portraits. The original 40 not yet remade still count as available old assets, not final approved replacements.
 
 Source prompt document: GROUP_15_THE_LEADERSHIP_OF_THE_GANGS.docx
 
 | # | Batch | Picture | Filename | Status |
 |---:|---:|---|---|---|
-| 1 | 93 | Julián “Taxas” Portíllo | `julian_taxas_portillo.webp` | Pending |
-| 2 | 93 | Eduardo “Eds” Morales | `eduardo_eds_morales.webp` | Pending |
-| 3 | 93 | Varo V | `varo_v.webp` | Pending |
-| 4 | 93 | Terrell “Stacks” Washington | `terrell_stacks_washington.webp` | Pending |
-| 5 | 93 | Ernesto “Sleepy” Diaz | `ernesto_sleepy_diaz.webp` | Pending |
-| 6 | 94 | Julio “Silent” Cruz | `julio_silent_cruz.webp` | Pending |
-| 7 | 94 | Esteban “Padro” Mazariegos | `esteban_padro_mazariegos.webp` | Pending |
-| 8 | 94 | Malik “Stacks” Coleman | `malik_stacks_coleman.webp` | Pending |
-| 9 | 94 | Hovo BitShift | `hovo_bitshift.webp` | Pending |
-| 10 | 94 | Azat the Quiet | `azat_the_quiet.webp` | Pending |
-| 11 | 95 | Israel “Smokey” Ortiz | `israel_smokey_ortiz.webp` | Pending |
-| 12 | 95 | Julio “Sombra” Lopez | `julio_sombra_lopez.webp` | Pending |
-| 13 | 95 | Mateo “Grillo” Calderón | `mateo_grillo_calderon.webp` | Pending |
-| 14 | 95 | Salvador “Salvito” Rivas | `salvador_salvito_rivas.webp` | Pending |
-| 15 | 95 | Julián “Taxos” Portillo | `julian_taxos_portillo.webp` | Pending |
-| 16 | 96 | Julio “Spider” Hernandez | `julio_spider_hernandez.webp` | Pending |
-| 17 | 96 | Yung Moosey | `yung_moosey.webp` | Pending |
-| 18 | 96 | Risueño | `risueno.webp` | Pending |
-| 19 | 96 | Red Carpet Dre | `red_carpet_dre.webp` | Pending |
-| 20 | 96 | Rey Daga | `rey_daga.webp` | Pending |
-| 21 | 97 | Arto the Wolf | `arto_the_wolf.webp` | Pending |
-| 22 | 97 | Jayson “Hood” Reyes | `jayson_hood_reyes.webp` | Pending |
-| 23 | 97 | Darnell “Bones” Brooks | `darnell_bones_brooks.webp` | Pending |
-| 24 | 97 | Levon Blacktie | `levon_blacktie.webp` | Pending |
-| 25 | 97 | Sonia “La Firma” Ruiz | `sonia_la_firma_ruiz.webp` | Pending |
-| 26 | 98 | Callejón | `callejon.webp` | Pending |
-| 27 | 98 | Rey Santo | `rey_santo.webp` | Pending |
-| 28 | 98 | Prophet Slobee | `prophet_slobee.webp` | Pending |
-| 29 | 98 | Kendrick “Chains” Vassell | `kendrick_chains_vassell.webp` | Pending |
-| 30 | 98 | Hector “Bravo” Vargas | `hector_bravo_vargas.webp` | Pending |
-| 31 | 99 | Cedric “Bones” Hayes | `cedric_bones_hayes.webp` | Pending |
-| 32 | 99 | Lamar “Loc” Johnson | `lamar_loc_johnson.webp` | Pending |
-| 33 | 99 | Sarkis Chrome | `sarkis_chrome.webp` | Pending |
-| 34 | 99 | Hector “Toker” Beltrán | `hector_toker_beltran.webp` | Pending |
-| 35 | 99 | Viejo Lince | `viejo_lince.webp` | Pending |
-| 36 | 100 | Ricardo “Grumpy” Torres | `ricardo_grumpy_torres.webp` | Pending |
-| 37 | 100 | Rey Sombra | `rey_sombra.webp` | Pending |
-| 38 | 100 | Kenny “Snake” Pham | `kenny_snake_pham.webp` | Pending |
-| 39 | 100 | Rico “Fang” Dizon | `rico_fang_dizon.webp` | Pending |
-| 40 | 100 | Ramiro “Speedy” Flores | `ramiro_speedy_flores.webp` | Pending |
-| 41 | 101 | Lamar “Bang” Robinson | `lamar_bang_robinson.webp` | Pending |
-| 42 | 101 | Israel “Huero” Torres | `israel_huero_torres.webp` | Pending |
-| 43 | 101 | Ernesto “Gato” Fuentes | `ernesto_gato_fuentes.webp` | Pending |
-| 44 | 101 | Ramiro “Grumpy” Diaz | `ramiro_grumpy_diaz.webp` | Pending |
-| 45 | 101 | Big Trigga G | `big_trigga_g.webp` | Pending |
-| 46 | 102 | Ruben “Silent” Navarro | `ruben_silent_navarro.webp` | Pending |
-| 47 | 102 | Rey León | `rey_leon.webp` | Pending |
-| 48 | 102 | Byron “Deuce” Johnson | `byron_deuce_johnson.webp` | Pending |
-| 49 | 102 | Osvaldo “Relic” Menjivar | `osvaldo_relic_menjivar.webp` | Pending |
-| 50 | 102 | Ramiro “Knyfehand” Casteñeda | `ramiro_knyfehand_casteneda.webp` | Pending |
-| 51 | 103 | Israel “Flaco” Garcia | `israel_flaco_garcia.webp` | Pending |
-| 52 | 103 | Manuel “Spook” Rivera | `manuel_spook_rivera.webp` | Pending |
-| 53 | 103 | Pelón 18 | `pelon_18.webp` | Pending |
-| 54 | 103 | Rey Sangre | `rey_sangre.webp` | Pending |
-| 55 | 103 | Lil Veneno | `lil_veneno.webp` | Pending |
-| 56 | 104 | Ernesto “Chino” Torres | `ernesto_chino_torres.webp` | Pending |
-| 57 | 104 | Jorge “Grumpy” Gomez | `jorge_grumpy_gomez.webp` | Pending |
-| 58 | 104 | Andres “Flaco” Castillo | `andres_flaco_castillo.webp` | Pending |
-| 59 | 104 | Jamal “Deuce” Jackson | `jamal_deuce_jackson.webp` | Pending |
-| 60 | 104 | Raul “Lil Loco” Flores | `raul_lil_loco_flores.webp` | Pending |
-| 61 | 105 | OG Tank Loc | `og_tank_loc.webp` | Pending |
-| 62 | 105 | Reggie “Deuce” Bell | `reggie_deuce_bell.webp` | Pending |
-| 63 | 105 | Reggie “T-Bone” Price | `reggie_t_bone_price.webp` | Pending |
-| 64 | 105 | Jamal “T-Bone” Hayes | `jamal_t_bone_hayes.webp` | Pending |
-| 65 | 105 | Carbón | `carbon.webp` | Pending |
-| 66 | 106 | Jesus “Toro” Zamora | `jesus_toro_zamora.webp` | Pending |
-| 67 | 106 | Israel “Oso” Castillo | `israel_oso_castillo.webp` | Pending |
-| 68 | 106 | Cedric “Spade” Price | `cedric_spade_price.webp` | Pending |
-| 69 | 106 | Jamal “Scrap” Carter | `jamal_scrap_carter.webp` | Pending |
-| 70 | 106 | Curtis “Deuce” Simmons | `curtis_deuce_simmons.webp` | Pending |
-| 71 | 107 | DeShawn “Loc” Bell | `deshawn_loc_bell.webp` | Pending |
-| 72 | 107 | Terrell “Bang” Bell | `terrell_bang_bell.webp` | Pending |
-| 73 | 107 | Vuthy “Cash” Vang | `vuthy_cash_vang.webp` | Pending |
-| 74 | 107 | Tommy “Tiny” Vang | `tommy_tiny_vang.webp` | Pending |
-| 75 | 107 | Quincy “Big Smoke” Hayes | `quincy_big_smoke_hayes.webp` | Pending |
-| 76 | 108 | Jamal “Bones” Robinson | `jamal_bones_robinson.webp` | Pending |
-| 77 | 108 | Rey Frío | `rey_frio.webp` | Pending |
-| 78 | 108 | Adan “Spider” Flores | `adan_spider_flores.webp` | Pending |
-| 79 | 108 | Emilio “Dreamer” Cárdenas | `emilio_dreamer_cardenas.webp` | Pending |
-| 80 | 108 | Carlos “Speedy” Ramírez | `carlos_speedy_ramirez.webp` | Pending |
-| 81 | 109 | Edgar “Toro” Cervantes | `edgar_toro_cervantes.webp` | Pending |
-| 82 | 109 | Jesus “Big Head” Ortiz | `jesus_big_head_ortiz.webp` | Pending |
-| 83 | 109 | Fernando “Danger” Lozano | `fernando_danger_lozano.webp` | Pending |
-| 84 | 109 | Cesar Pacheco | `cesar_pacheco.webp` | Pending |
-| 85 | 109 | Israel “Lurch” Campos | `israel_lurch_campos.webp` | Pending |
-| 86 | 110 | Carlos “Bandit” Soto | `carlos_bandit_soto.webp` | Pending |
-| 87 | 110 | Jaime “Pelón” Navarro | `jaime_pelon_navarro.webp` | Pending |
-| 88 | 110 | DeShawn “Mookie” Coleman | `deshawn_mookie_coleman.webp` | Pending |
-| 89 | 110 | Malik “Mookie” Ford | `malik_mookie_ford.webp` | Pending |
-| 90 | 110 | Reggie “Dub” Grant | `reggie_dub_grant.webp` | Pending |
-| 91 | 111 | Quincy “Spider” Watkins | `quincy_spider_watkins.webp` | Pending |
-| 92 | 111 | Jerome “Lil Man” Banks | `jerome_lil_man_banks.webp` | Pending |
-| 93 | 111 | Darnell “Bird” Mitchell | `darnell_bird_mitchell.webp` | Pending |
-| 94 | 111 | Jamal “Jinx” Webb | `jamal_jinx_webb.webp` | Pending |
-| 95 | 111 | Lamar “Cash” Moore | `lamar_cash_moore.webp` | Pending |
-| 96 | 112 | Reggie “Hustle” Lewis | `reggie_hustle_lewis.webp` | Pending |
-| 97 | 112 | Dwayne “Baby Boy” Washington | `dwayne_baby_boy_washington.webp` | Pending |
-| 98 | 112 | Jerome “Rico” Harris | `jerome_rico_harris.webp` | Pending |
-| 99 | 112 | Malik “Ice” Gibson | `malik_ice_gibson.webp` | Pending |
-| 100 | 112 | Marcus “Tank” Ellis | `marcus_tank_ellis.webp` | Pending |
-| 101 | 113 | Dwayne “Junebug” Washington | `dwayne_junebug_washington.webp` | Pending |
-| 102 | 113 | Tavon “Rico” Washington | `tavon_rico_washington.webp` | Pending |
-| 103 | 113 | Terrell “Jinx” Stokes | `terrell_jinx_stokes.webp` | Pending |
-| 104 | 113 | Jalen “Juice” Brooks | `jalen_juice_brooks.webp` | Pending |
-| 105 | 113 | Dwayne “Boo” Whitfield | `dwayne_boo_whitfield.webp` | Pending |
-| 106 | 114 | Byron “Peanut” Young | `byron_peanut_young.webp` | Pending |
-| 107 | 114 | Malik “Hustle” Simmons | `malik_hustle_simmons.webp` | Pending |
-| 108 | 114 | Tyrone “Tre” Gaines | `tyrone_tre_gaines.webp` | Pending |
-| 109 | 114 | Reggie “Cash” Hawkins | `reggie_cash_hawkins.webp` | Pending |
-| 110 | 114 | Jalen “Nitty” Ellis | `jalen_nitty_ellis.webp` | Pending |
-| 111 | 115 | Curtis “Peanut” Mack | `curtis_peanut_mack.webp` | Pending |
-| 112 | 115 | Lamar “Nitty” Simmons | `lamar_nitty_simmons.webp` | Pending |
-| 113 | 115 | Andre “Vee” Harris | `andre_vee_harris.webp` | Pending |
-| 114 | 115 | Andre “Baby Boy” Wilkins | `andre_baby_boy_wilkins.webp` | Pending |
-| 115 | 115 | Dante “Spider” Tate | `dante_spider_tate.webp` | Pending |
-| 116 | 116 | Trevon “Pistol” Stokes | `trevon_pistol_stokes.webp` | Pending |
-| 117 | 116 | Tyrone “Pooh” Hawkins | `tyrone_pooh_hawkins.webp` | Pending |
-| 118 | 116 | Darnell “Dooley” Moore | `darnell_dooley_moore.webp` | Pending |
-| 119 | 116 | Dante “Buck” Bell | `dante_buck_bell.webp` | Pending |
-| 120 | 116 | Andres “Puppet” Quintero | `andres_puppet_quintero.webp` | Pending |
+| 1 | 93 | Julián “Taxas” Portíllo | `julian_taxas_portillo.webp` | Tattoo-revised — technically verified checkpoint; awaiting owner review |
+| 2 | 93 | Eduardo “Eds” Morales | `eduardo_eds_morales.webp` | Tattoo-revised — technically verified checkpoint; awaiting owner review |
+| 3 | 93 | Varo V | `varo_v.webp` | Tattoo-revised — technically verified checkpoint; awaiting owner review |
+| 4 | 93 | Terrell “Stacks” Washington | `terrell_stacks_washington.webp` | Tattoo-revised — technically verified checkpoint; awaiting owner review |
+| 5 | 93 | Ernesto “Sleepy” Diaz | `ernesto_sleepy_diaz.webp` | Tattoo-revised — technically verified checkpoint; awaiting owner review |
+| 6 | 94 | Julio “Silent” Cruz | `julio_silent_cruz.webp` | Tattoo-revised — technically verified checkpoint; awaiting owner review |
+| 7 | 94 | Esteban “Padro” Mazariegos | `esteban_padro_mazariegos.webp` | Tattoo-revised — technically verified checkpoint; awaiting owner review |
+| 8 | 94 | Malik “Stacks” Coleman | `malik_stacks_coleman.webp` | Tattoo-revised — technically verified checkpoint; awaiting owner review |
+| 9 | 94 | Hovo BitShift | `hovo_bitshift.webp` | Tattoo-revised — technically verified checkpoint; awaiting owner review |
+| 10 | 94 | Azat the Quiet | `azat_the_quiet.webp` | Tattoo-revised — technically verified checkpoint; awaiting owner review |
+| 11 | 95 | Israel “Smokey” Ortiz | `israel_smokey_ortiz.webp` | Tattoo-revised — technically verified checkpoint; awaiting owner review |
+| 12 | 95 | Julio “Sombra” Lopez | `julio_sombra_lopez.webp` | Tattoo-revised — technically verified checkpoint; awaiting owner review |
+| 13 | 95 | Mateo “Grillo” Calderón | `mateo_grillo_calderon.webp` | Tattoo-revised — technically verified checkpoint; awaiting owner review |
+| 14 | 95 | Salvador “Salvito” Rivas | `salvador_salvito_rivas.webp` | Tattoo-revised — technically verified checkpoint; awaiting owner review |
+| 15 | 95 | Julián “Taxos” Portillo | `julian_taxos_portillo.webp` | Tattoo-revised — technically verified checkpoint; awaiting owner review |
+| 16 | 96 | Julio “Spider” Hernandez | `julio_spider_hernandez.webp` | Tattoo-revised — technically verified checkpoint; awaiting owner review |
+| 17 | 96 | Yung Moosey | `yung_moosey.webp` | Tattoo-revised — technically verified checkpoint; awaiting owner review |
+| 18 | 96 | Risueño | `risueno.webp` | Tattoo-revised — technically verified checkpoint; awaiting owner review |
+| 19 | 96 | Red Carpet Dre | `red_carpet_dre.webp` | Tattoo-revised — technically verified checkpoint; awaiting owner review |
+| 20 | 96 | Rey Daga | `rey_daga.webp` | Tattoo-revised — technically verified checkpoint; awaiting owner review |
+| 21 | 97 | Arto the Wolf | `arto_the_wolf.webp` | Tattoo-revised — technically verified checkpoint; awaiting owner review |
+| 22 | 97 | Jayson “Hood” Reyes | `jayson_hood_reyes.webp` | Tattoo-revised — technically verified checkpoint; awaiting owner review |
+| 23 | 97 | Darnell “Bones” Brooks | `darnell_bones_brooks.webp` | Tattoo-revised — technically verified checkpoint; awaiting owner review |
+| 24 | 97 | Levon Blacktie | `levon_blacktie.webp` | Tattoo-revised — technically verified checkpoint; awaiting owner review |
+| 25 | 97 | Sonia “La Firma” Ruiz | `sonia_la_firma_ruiz.webp` | Tattoo-revised — technically verified checkpoint; awaiting owner review |
+| 26 | 98 | Callejón | `callejon.webp` | Tattoo-revised — technically verified checkpoint; awaiting owner review |
+| 27 | 98 | Rey Santo | `rey_santo.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 28 | 98 | Prophet Slobee | `prophet_slobee.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 29 | 98 | Kendrick “Chains” Vassell | `kendrick_chains_vassell.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 30 | 98 | Hector “Bravo” Vargas | `hector_bravo_vargas.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 31 | 99 | Cedric “Bones” Hayes | `cedric_bones_hayes.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 32 | 99 | Lamar “Loc” Johnson | `lamar_loc_johnson.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 33 | 99 | Sarkis Chrome | `sarkis_chrome.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 34 | 99 | Hector “Toker” Beltrán | `hector_toker_beltran.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 35 | 99 | Viejo Lince | `viejo_lince.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 36 | 100 | Ricardo “Grumpy” Torres | `ricardo_grumpy_torres.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 37 | 100 | Rey Sombra | `rey_sombra.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 38 | 100 | Kenny “Snake” Pham | `kenny_snake_pham.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 39 | 100 | Rico “Fang” Dizon | `rico_fang_dizon.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 40 | 100 | Ramiro “Speedy” Flores | `ramiro_speedy_flores.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 41 | 101 | Lamar “Bang” Robinson | `lamar_bang_robinson.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 42 | 101 | Israel “Huero” Torres | `israel_huero_torres.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 43 | 101 | Ernesto “Gato” Fuentes | `ernesto_gato_fuentes.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 44 | 101 | Ramiro “Grumpy” Diaz | `ramiro_grumpy_diaz.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 45 | 101 | Big Trigga G | `big_trigga_g.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 46 | 102 | Ruben “Silent” Navarro | `ruben_silent_navarro.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 47 | 102 | Rey León | `rey_leon.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 48 | 102 | Byron “Deuce” Johnson | `byron_deuce_johnson.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 49 | 102 | Osvaldo “Relic” Menjivar | `osvaldo_relic_menjivar.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 50 | 102 | Ramiro “Knyfehand” Casteñeda | `ramiro_knyfehand_casteneda.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 51 | 103 | Israel “Flaco” Garcia | `israel_flaco_garcia.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 52 | 103 | Manuel “Spook” Rivera | `manuel_spook_rivera.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 53 | 103 | Pelón 18 | `pelon_18.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 54 | 103 | Rey Sangre | `rey_sangre.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 55 | 103 | Lil Veneno | `lil_veneno.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 56 | 104 | Ernesto “Chino” Torres | `ernesto_chino_torres.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 57 | 104 | Jorge “Grumpy” Gomez | `jorge_grumpy_gomez.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 58 | 104 | Andres “Flaco” Castillo | `andres_flaco_castillo.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 59 | 104 | Jamal “Deuce” Jackson | `jamal_deuce_jackson.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 60 | 104 | Raul “Lil Loco” Flores | `raul_lil_loco_flores.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 61 | 105 | OG Tank Loc | `og_tank_loc.webp` | Original generated — new-style redo pending |
+| 62 | 105 | Reggie “Deuce” Bell | `reggie_deuce_bell.webp` | Original generated — new-style redo pending |
+| 63 | 105 | Reggie “T-Bone” Price | `reggie_t_bone_price.webp` | Original generated — new-style redo pending |
+| 64 | 105 | Jamal “T-Bone” Hayes | `jamal_t_bone_hayes.webp` | Original generated — new-style redo pending |
+| 65 | 105 | Carbón | `carbon.webp` | Original generated — new-style redo pending |
+| 66 | 106 | Jesus “Toro” Zamora | `jesus_toro_zamora.webp` | Original generated — new-style redo pending |
+| 67 | 106 | Israel “Oso” Castillo | `israel_oso_castillo.webp` | Original generated — new-style redo pending |
+| 68 | 106 | Cedric “Spade” Price | `cedric_spade_price.webp` | Original generated — new-style redo pending |
+| 69 | 106 | Jamal “Scrap” Carter | `jamal_scrap_carter.webp` | Original generated — new-style redo pending |
+| 70 | 106 | Curtis “Deuce” Simmons | `curtis_deuce_simmons.webp` | Original generated — new-style redo pending |
+| 71 | 107 | DeShawn “Loc” Bell | `deshawn_loc_bell.webp` | Original generated — new-style redo pending |
+| 72 | 107 | Terrell “Bang” Bell | `terrell_bang_bell.webp` | Original generated — new-style redo pending |
+| 73 | 107 | Vuthy “Cash” Vang | `vuthy_cash_vang.webp` | Original generated — new-style redo pending |
+| 74 | 107 | Tommy “Tiny” Vang | `tommy_tiny_vang.webp` | Original generated — new-style redo pending |
+| 75 | 107 | Quincy “Big Smoke” Hayes | `quincy_big_smoke_hayes.webp` | Original generated — new-style redo pending |
+| 76 | 108 | Jamal “Bones” Robinson | `jamal_bones_robinson.webp` | Original generated — new-style redo pending |
+| 77 | 108 | Rey Frío | `rey_frio.webp` | Original generated — new-style redo pending |
+| 78 | 108 | Adan “Spider” Flores | `adan_spider_flores.webp` | Original generated — new-style redo pending |
+| 79 | 108 | Emilio “Dreamer” Cárdenas | `emilio_dreamer_cardenas.webp` | Original generated — new-style redo pending |
+| 80 | 108 | Carlos “Speedy” Ramírez | `carlos_speedy_ramirez.webp` | Original generated — new-style redo pending |
+| 81 | 109 | Edgar “Toro” Cervantes | `edgar_toro_cervantes.webp` | Original generated — new-style redo pending |
+| 82 | 109 | Jesus “Big Head” Ortiz | `jesus_big_head_ortiz.webp` | Original generated — new-style redo pending |
+| 83 | 109 | Fernando “Danger” Lozano | `fernando_danger_lozano.webp` | Original generated — new-style redo pending |
+| 84 | 109 | Cesar Pacheco | `cesar_pacheco.webp` | Original generated — new-style redo pending |
+| 85 | 109 | Israel “Lurch” Campos | `israel_lurch_campos.webp` | Original generated — new-style redo pending |
+| 86 | 110 | Carlos “Bandit” Soto | `carlos_bandit_soto.webp` | Original generated — new-style redo pending |
+| 87 | 110 | Jaime “Pelón” Navarro | `jaime_pelon_navarro.webp` | Original generated — new-style redo pending |
+| 88 | 110 | DeShawn “Mookie” Coleman | `deshawn_mookie_coleman.webp` | Original generated — new-style redo pending |
+| 89 | 110 | Malik “Mookie” Ford | `malik_mookie_ford.webp` | Original generated — new-style redo pending |
+| 90 | 110 | Reggie “Dub” Grant | `reggie_dub_grant.webp` | Original generated — new-style redo pending |
+| 91 | 111 | Quincy “Spider” Watkins | `quincy_spider_watkins.webp` | Original generated — new-style redo pending |
+| 92 | 111 | Jerome “Lil Man” Banks | `jerome_lil_man_banks.webp` | Original generated — new-style redo pending |
+| 93 | 111 | Darnell “Bird” Mitchell | `darnell_bird_mitchell.webp` | Original generated — new-style redo pending |
+| 94 | 111 | Jamal “Jinx” Webb | `jamal_jinx_webb.webp` | Original generated — new-style redo pending |
+| 95 | 111 | Lamar “Cash” Moore | `lamar_cash_moore.webp` | Original generated — new-style redo pending |
+| 96 | 112 | Reggie “Hustle” Lewis | `reggie_hustle_lewis.webp` | Original generated — new-style redo pending |
+| 97 | 112 | Dwayne “Baby Boy” Washington | `dwayne_baby_boy_washington.webp` | Original generated — new-style redo pending |
+| 98 | 112 | Jerome “Rico” Harris | `jerome_rico_harris.webp` | Original generated — new-style redo pending |
+| 99 | 112 | Malik “Ice” Gibson | `malik_ice_gibson.webp` | Original generated — new-style redo pending |
+| 100 | 112 | Marcus “Tank” Ellis | `marcus_tank_ellis.webp` | Original generated — new-style redo pending |
+| 101 | 113 | Dwayne “Junebug” Washington | `dwayne_junebug_washington.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 102 | 113 | Tavon “Rico” Washington | `tavon_rico_washington.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 103 | 113 | Terrell “Jinx” Stokes | `terrell_jinx_stokes.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 104 | 113 | Jalen “Juice” Brooks | `jalen_juice_brooks.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 105 | 113 | Dwayne “Boo” Whitfield | `dwayne_boo_whitfield.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 106 | 114 | Byron “Peanut” Young | `byron_peanut_young.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 107 | 114 | Malik “Hustle” Simmons | `malik_hustle_simmons.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 108 | 114 | Tyrone “Tre” Gaines | `tyrone_tre_gaines.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 109 | 114 | Reggie “Cash” Hawkins | `reggie_cash_hawkins.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 110 | 114 | Jalen “Nitty” Ellis | `jalen_nitty_ellis.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 111 | 115 | Curtis “Peanut” Mack | `curtis_peanut_mack.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 112 | 115 | Lamar “Nitty” Simmons | `lamar_nitty_simmons.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 113 | 115 | Andre “Vee” Harris | `andre_vee_harris.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 114 | 115 | Andre “Baby Boy” Wilkins | `andre_baby_boy_wilkins.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 115 | 115 | Dante “Spider” Tate | `dante_spider_tate.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 116 | 116 | Trevon “Pistol” Stokes | `trevon_pistol_stokes.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 117 | 116 | Tyrone “Pooh” Hawkins | `tyrone_pooh_hawkins.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 118 | 116 | Darnell “Dooley” Moore | `darnell_dooley_moore.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 119 | 116 | Dante “Buck” Bell | `dante_buck_bell.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
+| 120 | 116 | Andres “Puppet” Quintero | `andres_puppet_quintero.webp` | New-style redo — technically verified; awaiting tattoo revision/review |
 | 121 | 117 | Javier “Smiley” Estrada | `javier_smiley_estrada.webp` | Pending |
 | 122 | 117 | Ricardo “Silent” Ortiz | `ricardo_silent_ortiz.webp` | Pending |
 | 123 | 117 | Edgar “Big Head” Castillo | `edgar_big_head_castillo.webp` | Pending |
@@ -1807,16 +2694,22 @@ Source prompt document: GROUP_19_POOL_FOR_EVERYONE_ELSE_ORGANISED_CRIME.docx
 | 63 | 387 | Organised crime · Nigerian · woman · 50+ · 1 of 2 | `pool_syn_ng_f_o_01.webp` | Pending |
 | 64 | 387 | Organised crime · Nigerian · woman · 50+ · 2 of 2 | `pool_syn_ng_f_o_02.webp` | Pending |
 
-## Next batch — 93 (Group 15)
+## Next gang work
 
-| # | Picture | Filename |
-|---:|---|---|
-| 1 | Julián “Taxas” Portíllo | `julian_taxas_portillo.webp` |
-| 2 | Eduardo “Eds” Morales | `eduardo_eds_morales.webp` |
-| 3 | Varo V | `varo_v.webp` |
-| 4 | Terrell “Stacks” Washington | `terrell_stacks_washington.webp` |
-| 5 | Ernesto “Sleepy” Diaz | `ernesto_sleepy_diaz.webp` |
+Complete the first-hundred redesign and tattoo revisions before advancing the second hundred, per the owner's request. Next not-yet-generated gang slots are #121–125 (original Batch 117): Javier “Smiley” Estrada, Ricardo “Silent” Ortiz, Edgar “Big Head” Castillo, Oscar “Tiny” Ortiz, Andres “Boxer” Sandoval.
+
+## Additional v198 quiet-room paintings (5/5, separate from the 2,720-scope checklist)
+
+| Room | Filename | Status |
+|---|---|---|
+| Inside | room_inside.webp | Delivered |
+| Evidence ledger | room_evid.webp | Delivered |
+| The List | room_list.webp | Delivered |
+| Street Fame | room_fame.webp | Delivered |
+| Queen's Night | room_queen.webp | Delivered |
+
+All five new room assets are in the v198 quiet-room ZIP; game integration pending. They are additional to the master picture denominator above.
 
 ## Archive planning
 
-Actual original master archive: 84,113,137 bytes (84.11 MB / 80.22 MiB). Estimated final master archive: approximately 485 MB (462 MiB) based on original mean WebP size scaled by portrait pixel count, with a planning range of 340–595 MB for portraits at 150–300 KB each. Additional DOCX/tracker/checksum overhead is small; actual compression and image detail will determine final size. Original game HTML and other game assets are not included in this picture-archive estimate.
+Actual original master archive: 84,113,137 bytes (84.11 MB / 80.22 MiB). The earlier 485 MB final archive estimate and 340–595 MB planning range were for the original 1,899-slot scope; they are historical only. Re-estimate after the 847-seat Group 13 scope and deferred portraits are finalized. Additional DOCX/tracker/checksum overhead is small; actual compression and image detail will determine final size. Original game HTML and other game assets are not included in this picture-archive estimate.
