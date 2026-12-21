@@ -48,7 +48,7 @@ await p.evaluate(async()=>{org34(laPower()[1].f);});await p.waitForTimeout(200);
 r=await p.evaluate(async()=>{G.ui.rk82={gang:"la"};manage("under","Rankings");let v=$("#v-under");const R=rows82("gang","la");const o={ld:v.querySelectorAll(".rc82 .pb82").length,n:R.length,us:v.querySelectorAll(".rc82.us").length,so:v.querySelectorAll("[data-rs82]").length,fit:v.scrollHeight-v.clientHeight<=2};
 	const cards=()=>[...$("#v-under").querySelectorAll(".rc82:not(.us)")].map(e=>{const b=e.querySelector("[data-o34],[data-cw82]");return [b.dataset.o34||b.dataset.cw82,e.querySelector(".rk82").textContent];});const row=id=>R.find(x=>!x.us&&x.o.id===id),rel=id=>{const x=row(id);return x.rel==null?-999:x.rel;};
 	const a=cards();v.querySelector('[data-rs82="r"]').click();await new Promise(r=>setTimeout(r,80));const c=cards();o.sorted=c.length>=2&&c.every((f,i)=>!i||rel(c[i-1][0])>=rel(f[0]));o.changed=a.join()!==c.join();
-	o.rankKept=c.every(([id,t])=>t==="#"+row(id).rank);o.fit2=$("#v-under").scrollHeight-$("#v-under").clientHeight<=2;
+	o.rankKept=c.every(([id,t])=>(t.match(/^#\d+/)||[""])[0]==="#"+row(id).rank); /* v200: the card may add ▲ ▼ after the rank */o.fit2=$("#v-under").scrollHeight-$("#v-under").clientHeight<=2;
 	$("#v-under").querySelector('[data-rs82="p"]').click();return o;});
 ok(r.ld===r.n&&r.us===1,"Rankings: a card with its power bar for every gang and Bone 17 ("+r.ld+")");ok(r.so===4&&r.sorted&&r.changed,"sort chips: by relation puts the warmest first");ok(r.rankKept,"the # on a card stays its rank by power");ok(r.fit&&r.fit2,"the page still fits one view");
 await p.screenshot({path:'shots/v72_rankings.png'});

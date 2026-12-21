@@ -1,16 +1,16 @@
-# Golden Globe — Handover (Session 114; the game is at v205; **`main` holds everything through v196**)
+# Golden Globe — Handover (Session 114; the game is at v206; **`main` holds everything through v196**)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**v205 (Session 114, newest; on the work branch, not in `main`):** a file's right side is SOCIAL · WHO THEY VOUCH FOR · ONE job tile · ESTATE (`post205`); GIVE A JOB → a house (`give205`) → the job; the job card `job205` (what they run, promote, fire); five ways to fire (`fire205`: let go, retire with honour, banish, abduct, kill — family too, a child never). **Next: v206 favours and informants, then v207 homes — `docs/FAVOUR_PLAN.md`, on the owner's word.** **v204:** introductions (🤝 Vouch for me → the sheet `vouch204` → a sit-down; the word holds 360 days and opens the Deal Book and The Plug; the one who vouched pays for a broken deal), where loyalty comes from (`why204`, on the rings), the oath card, who drifts (`low204`), the pull meter `pull204`. **v203:** loyalty to the Don, the outfit badge `chip203`, Luis is Sofia and Alessandro's son. **v202:** four contacts follow the dossier. **v201:** Group 13 — 142 of 847 leaders painted; a leader who shares a name has a file of his seat (`oc201`); the 705 prompts wait in `docs/reference/group13/`. **v197–v200:** the tab check's repairs, the quiet rooms, less text and the room paintings, things in motion (`BUILD_ID`: **a version sets it**). The longer text: `docs/HANDOVER_ARCHIVE.md` › "Session 114, v197–v199".
+**v206 (Session 114, newest; on the work branch, not in `main`):** the bridge — one of ours who stands in a police file and holds a legal seat ties that seat to the file in four steps, by position (`seats206`, `scan206`, `step206`; Finances › Cases › a file › 🌉 THE BRIDGE; 🚪 OFF THE PAPER, ⚖️ A ROGUE EMPLOYEE; the mark 🌉 on the job card). **v205:** a file's right side is SOCIAL · WHO THEY VOUCH FOR · ONE job tile · ESTATE (`post205`); GIVE A JOB → a house (`give205`) → the job; the job card `job205` (what they run, promote, fire); five ways to fire (`fire205`: let go, retire with honour, banish, abduct, kill — family too, a child never). **Next: v207 favours and informants, then v208 homes — `docs/FAVOUR_PLAN.md`, on the owner's word.** **v204:** introductions (🤝 Vouch for me → the sheet `vouch204` → a sit-down; the word holds 360 days and opens the Deal Book and The Plug; the one who vouched pays for a broken deal), where loyalty comes from (`why204`, on the rings), the oath card, who drifts (`low204`), the pull meter `pull204`. **v203:** loyalty to the Don, the outfit badge `chip203`, Luis is Sofia and Alessandro's son. **v202:** four contacts follow the dossier. **v201:** Group 13 — 142 of 847 leaders painted; a leader who shares a name has a file of his seat (`oc201`); the 705 prompts wait in `docs/reference/group13/`. **v197–v200:** the tab check's repairs, the quiet rooms, less text and the room paintings, things in motion (`BUILD_ID`: **a version sets it**). The longer text: `docs/HANDOVER_ARCHIVE.md` › "Session 114, v197–v199".
 
 **Session 113 (no version; on the work branch):** the unsteady tests repaired, `tools/tests/steady.js` (`SEED=GG-… node run.js vNN` replays a seed) (`docs/HANDOVER_ARCHIVE.md`).
 
 **v196 (Session 112):** everyone is the same in every new game — a draw named in `PT196` reads the fixed seed; old saves keep theirs. **A new draw that makes people goes into `PT196`.** **v192–v195:** the non-profits under the Virelli Foundation (`docs/NONPROFIT_PLAN.md`, complete) and the board rule (the Don chairs, Il Notaio is treasurer, the public face is chosen). **v188–v191:** the money plan (`docs/MONEY_PLAN.md`, complete) and its linking pass. **v187:** every made pop-up asks for its own picture first. The longer text of this state: `docs/HANDOVER_ARCHIVE.md` › "Session 112".
 
-**The game (v183–v186; in `main`):** **all 206 pictures are in, and round 2's first 230** (group 10; 217 portraits, groups 11–14; 15–20 to paint: `docs/PICTURE_TRACKER_ROUND_2_OWNER.md`). v183–v186: pictures whole, people's pictures (`images/people/`), **the same people in every new game** (`docs/HANDOVER_ARCHIVE.md`). **What to paint next: `docs/PICTURE_TRACKER_2.md` (groups 10–19, 1,693 pictures, batches 44–387) with `docs/PICTURES_2.md`** — written by `node tools/people_prompts.js`. New files: into the folder → `python3 tools/pictures.py` → the zip. **The next version is v206** (the battery last passed on v196, both heights, Session 112).
+**The game (v183–v186; in `main`):** **all 206 pictures are in, and round 2's first 230** (group 10; 217 portraits, groups 11–14; 15–20 to paint: `docs/PICTURE_TRACKER_ROUND_2_OWNER.md`). v183–v186: pictures whole, people's pictures (`images/people/`), **the same people in every new game** (`docs/HANDOVER_ARCHIVE.md`). **What to paint next: `docs/PICTURE_TRACKER_2.md` (groups 10–19, 1,693 pictures, batches 44–387) with `docs/PICTURES_2.md`** — written by `node tools/people_prompts.js`. New files: into the folder → `python3 tools/pictures.py` → the zip. **The next version is v207** (the battery last passed on v196, both heights, Session 112).
 
 **Before that (v180, Session 109; in `main`):** blueprints and district policies — `docs/HANDOVER_ARCHIVE.md` › "Session 109".
 
@@ -29,6 +29,7 @@
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
+- [ ] **v206:** the numbers in `V206` are [PROPOSED]; a clean face in an emptied seat is the ordinary seat picker (no button of its own).
 - [ ] **v205:** the numbers in `V205` are [PROPOSED]; the tiles PROMOTE / HOLDINGS / BONE 17 / LA CATTEDRALE are hidden, not removed (their panels still open from the job card).
 - [ ] **v204:** the numbers in `V204` are [PROPOSED]. The source backstory still has Luis from Sicily (v203).
 - [ ] **Group 12 revised (51 portraits in):** look at them in the game; Group 15's 120 portraits are not in the game yet.
@@ -92,7 +93,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 > Start your first answer with the two reminders: "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" and "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?" (golden rule 27)
 >
-> Golden Globe (Session 115). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds everything through v196; Session 113's repairs and v197–v205 wait on the work branch. Work happens on the session's work branch; merge only on my word.
+> Golden Globe (Session 115). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds everything through v196; Session 113's repairs and v197–v206 wait on the work branch. Work happens on the session's work branch; merge only on my word.
 >
 > Read `GOLDEN_RULES.md` and `HANDOVER.md`, then nothing more until you know the task: `CLAUDE.md` says what to read for it.
 >

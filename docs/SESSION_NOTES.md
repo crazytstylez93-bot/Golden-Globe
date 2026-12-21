@@ -3539,3 +3539,17 @@ Every area of the map in view — continent, country, state / province, city (a 
 - **A repair of v204 found on the way:** a quiet hire (many at once, `o.quiet`) popped the oath card and blocked the page behind it (`v134.js` caught it); it now shows none.
 
 **Checked:** `v205.js` 37 checks at 1440 and 1294; `v204.js`; the short set of related tests (in the report); `dup.js`; `reach.js`. Not run (the owner's word): the battery, `same25.js`.
+
+### v206 — the bridge: a legal title in a police file (the owner: "someone who is in a legal holding or branch as title and gets busted … will automatically link that holding or branch (depending on position). Is this allready the case? because thats important")
+
+- **It was not the case.** A seat-holder who talked could give up what the seat knows (v140), and the holdings' piece of the Police Picture filled from money files (v170) — but an arrest itself did nothing to the holding or branch.
+- **The bridge.** One of ours who stands in a file that has found us (the team of the job, a suspect, an arrested man, the accused) and holds a legal seat gets a thread from the file to that seat. Four steps: 👁️ noticed → 📚 looked at (the seat's buildings wash half as much) → 🧷 tied (proof in the file on those buildings; the old freeze at the grand jury does the rest) → ⬆️ up one level (a branch → its holding, which washes a quarter less; a holding → its sisters).
+- **By position:** staff is only written down; a branch manager reaches one building and stops at TIED; a Head of Board the whole branch, then the holding; a co-founder the holding, then its sisters.
+- **Never by the title alone:** each step is a weekly chance (30 · 22 · 12 in 100); TIED needs proof in the file, UP the task force and a second kind of proof. Faster: La Cattedrale ×1.5, dirty money washed in that seat ×1.5, the person talks ×2. Slower: the Paper Trail, a lawyer ×0.7, bail ×0.8, off the paper in time ×0.4.
+- **No RICO from one name:** a person adds at most 4 (manager) · 10 (head) · 15 (co-founder) points to the holdings' piece, and less with a good Paper Trail; RICO's own conditions are untouched.
+- **Our answers:** 🚪 OFF THE PAPER (the seat is emptied; in time it is clean, late it helps less and 1 in 4 reads as a cover-up), ⚖️ A ROGUE EMPLOYEE ($40,000 through the deal sheet, once a seat, before it is tied: back to noticed and 90 days of rest). A clean face is the ordinary seat picker.
+- **Where it shows:** Finances › Cases › the file › 🌉 THE BRIDGE; an alert at every step; the job card says 🌉 SITS IN BOTH WORLDS and GIVE A JOB warns before a title makes a bridge.
+- `v72.js` brought in line: since v200 a ranking card shows ▲ ▼ after its rank and the test read the whole text (it failed on v205 already).
+- Two bugs of my own caught by the test: a day 0 read as "no day" (a rogue line said twice, a thread that never ended).
+
+**Checked:** `v206.js` 29 checks at 1440 and 1294; the short set of related tests (in the report); `dup.js`; `reach.js`. Not run (the owner's word): the battery, `same25.js`.
