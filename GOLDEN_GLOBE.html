@@ -2066,7 +2066,7 @@ details.lb33.dd36>summary{grid-template-columns:44px minmax(150px,260px) 1fr min
 <script>
 /* ================= GOLDEN GLOBE — DATA ================= */
 "use strict";
-const BUILD_ID = "v201 (2026-12-21)";
+const BUILD_ID = "v202 (2026-12-21)";
 
 /* ---------- products (US DISTRIBUTION TAB / PRODUCTION INFO) ---------- */
 const PRODUCTS = [
@@ -2349,9 +2349,9 @@ const CONTACTS = [
 	["Rocco “Knives” Mariani","Italian-American",90,"Dealer, Cosa Nostra tie","Italian crew"],
 	["Luca “Bricks” Nardone","Italian-American",90,"Debt collector, Camorra","Italian crew"],
 	["Mateo “El Mago” Ramos","Mexican-American",89,"Florencia 13 runner","F13 / street"],
-	["Arturo “Art” Velásquez","Mexican-American",91,"F13 courier, grew up with Luis","F13 / street"],
+	["Arturo “Art” Velásquez","Mexican-American",91,"18th Street courier, grew up with Luis","18th Street / street"],
 	["Felix “Flick” Mendoza","Mexican-American",80,"F13 tagger, marks stash sites","F13 / street"],
-	["Mateo “Machete” Garza","Mexican-American",87,"Ex-F13 enforcer, did time","F13 / street"],
+	["Mateo “Machete” Garza","Mexican-American",87,"Ex-Sureño enforcer, did time","Sureños / street"],
 	["Lorenzo “Zo” Peña","Mexican-American",84,"White Fence lookout, 4th Street","White Fence"],
 	["Emilio Rivera","Dominican-American",83,"Ex-18th Street, low-volume dealer","Dominican crew"],
 	["Isandro “Ice” Mena","Dominican-American",88,"Cleaner, cocaine cutter","Dominican crew"],
@@ -5147,7 +5147,7 @@ const STORY = [
 		"\"Florencia does not want me back,\" he says. \"Too old, too loud. You want a man who has done nine years without saying a name?\""],
 		choices:[A_("Give him money and a bus ticket","Respect his time, keep your distance.",()=>{payAny(3000);G.rep.honour+=1;}),
 			B_("Make him a trainer","He teaches the young ones how to keep their mouths shut.",()=>{G.met["Mateo “Machete” Garza"]=1;G.rep.respect+=2;}),
-			C_("Make him your enforcer","He wants work. You have work.",()=>{G.met["Mateo “Machete” Garza"]=1;G.rep.fear+=3;addRel("f13",-5);}),
+			C_("Make him your enforcer","He wants work. You have work.",()=>{G.met["Mateo “Machete” Garza"]=1;G.rep.fear+=3;addRel("sur",-5);}),
 			D_("Have him settle an old score","He knows who put him inside.",()=>{G.met["Mateo “Machete” Garza"]=1;G.rep.fear+=4;addRel("f13",-15);G.heatSelf+=5;})]},
 	{id:"destiny",pri:30,cond:()=>G.t>30&&G.rep.cred>=8,title:"Destiny's Invitation",text:["Destiny sends a photo of a velvet rope and an address in Hollywood. \"Real people tonight, Luis. Producers, a councilman's cousin, two guys from Miami who don't dance. Wear the good shirt.\""],
 		choices:[A_("Stay home","Some doors are better opened later.",()=>{G.heatSelf=Math.max(0,G.heatSelf-1);}),
@@ -10808,7 +10808,7 @@ const CR25 = {
 	xita:{n:"Adri's Italians",em:"🇮🇹",via:["Adriano “Adri” Romano","Vittorio “Vic” Bellini","Claudia Bellucci"],sells:["coke"],up:"cosa",src:"adri",price:6000},
 	xdom:{n:"The Dominican crew",em:"🇩🇴",via:["Emilio Rivera","Isandro “Ice” Mena","Ruben “Rook” Hernández"],sells:["coke","heroin"],up:"sinaloa",src:"dom",price:4000}};
 const KNOWN25 = {xita:28,xdom:22,f13:18,wf:10,e18:6};   /* where we know people the relation starts warm [PROPOSED] */
-const KVIA25 = {f13:["Diego “Little Saint” Morales","Mateo “El Mago” Ramos","Arturo “Art” Velásquez","Felix “Flick” Mendoza","Isaías “Sía” Torres"],e18:["Emilio Rivera"],wf:["Lorenzo “Zo” Peña"]};
+const KVIA25 = {f13:["Mateo “El Mago” Ramos","Felix “Flick” Mendoza"],e18:["Emilio Rivera","Arturo “Art” Velásquez","Isaías “Sía” Torres"],ms13:["Diego “Little Saint” Morales"],sur:["Mateo “Machete” Garza"],wf:["Lorenzo “Zo” Peña"]};
 const SELLS25 = {f13:["coke","meth"],e18:["meth","heroin"],wf:["meth","crack"]};
 function via25(k){return CR25[k]?CR25[k].via:KVIA25[k]||[];}
 function rel25Init(o){o.rel=o.rel||{};const V=o.v25,seed=o.seed||"";
@@ -10820,7 +10820,7 @@ const _ar25=addRel; addRel=function(f,n){if(CR25[f]){if(G&&G.v25)G.v25.cr[f]=cla
 const _sp25=sup24; sup24=function(s){return CR25[s]?CR25[s].n:_sp25(s);};
 function facName25(k){return CR25[k]?CR25[k].em+" "+CR25[k].n:FAC[k]?FAC[k].em+" "+FAC[k].n:k;}
 /* ---------- the extra contacts in the Character Tables (Session 7) ---------- */
-[["Diego “Little Saint” Morales","Mexican-American",82,"F13-affiliated ear; hand on Carmela's donation crates","F13 / street"],["Isaías “Sía” Torres","Mexican-American",72,"F13 prospect, proving himself to El Mago","F13 / street"],
+[["Diego “Little Saint” Morales","Mexican-American",82,"MS-13 ear; hand on Carmela's donation crates","MS-13 / street"],["Isaías “Sía” Torres","Mexican-American",72,"18th Street prospect, proving himself to El Mago","18th Street / street"],
  ["Renzo “Ren” Alvarez","Cuban-Dominican",78,"Club ear and social floater at Dru's club","Neutral"],["Claudia Bellucci","Sicilian-Italian",89,"Runner tied to Adri's crew","Italian crew"],["Rosaria “Zari” Vitti","Sicilian-Italian",91,"Hustler — flirts, fights, never folds","Neutral / friend"]]
 	.forEach(c=>{if(!CONTACTS.some(x=>x[0]===c[0]))CONTACTS.push(c);});
 Object.assign(CREWSTATS,{"Diego “Little Saint” Morales":[2,4,2,3,["Church ear: meetings −8% risk",["meet"],8]],"Isaías “Sía” Torres":[2,3,3,1,null],"Renzo “Ren” Alvarez":[1,3,2,4,["Hears everything: scouting −8% risk",["scout","area"],8]],
