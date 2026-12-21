@@ -484,3 +484,4 @@ Bartender: Charisma 6, Negotiation 4 → dealer, hustler, manager, front; a bar 
 
 **The four sessions of the plan are built** (v132, v133, v134, v135 + v136). More people later: one more row in `BATCH135` (golden rule 27: ask how many from each list, and where).
 
+**v208 (Session 114) — where people live:** every person has an address (`home208(n)`): the family by household (v44's `G.v44.hh`), everyone else by the Registry's `unit` / `street` (a seeded street and number when the row has none). Nobody is renamed, moved between sources or re-drawn by it; only a gifted home is stored.
