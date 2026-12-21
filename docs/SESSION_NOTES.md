@@ -3395,3 +3395,31 @@ Every area of the map in view — continent, country, state / province, city (a 
 **My calls.** One drug open at a time. The smallest ranking card shows the power as a number without the word. No state and no numbers in v197.
 
 **Checked.** `v197.js` 15 checks at 1440 and 1294. The group `look` with `v36`, `v72`, `v82`, `v104`, `tabs2`, `v65`, `v81` at 1440 and at 1294: 32 lines each, all passed, none on a second try; `old` passed. On the way `v79` failed once ("0 of 0 slow clicks arrive"): my first cure gave the card's head `display:contents`, and a button without a box cannot be found or focused — changed to the cure above, `v79` passes. `dup.js` 0 twice; `reach.js` the three kept names. Pictures: Drug Prices and the rankings, each looked at. **Not run:** the full battery (before the next merge); the old-game comparison (no person, name or place was touched).
+
+### v198 — the quiet rooms (same session)
+
+**The owner:** "v198".
+
+**What it is.** Ten pages showed one grey line when they had nothing yet, on a page two thirds empty. Each now shows its place: a large painted picture (one the game already has), a kicker, the page's own sentence in large type, and GO to where the next step is done. When the page has something to show, the room is gone by itself — it stands exactly where the empty line stood.
+
+| Page | Painting | GO |
+|---|---|---|
+| Underworld › Streets › Street War (their eye on us) | the two tables at peace (`m_peace`) | 🗺️ the map · 🔫 the gangs |
+| Recruiting › Prison List | the man who walks out (`m_release`) | ⚖️ presses ASK A LAWYER FOR A LIST |
+| Recruiting › The List | two men over a file (`story_loyal`) | 🔭 presses SEND A SCOUT |
+| People › Inside | the arrest (`m_arrest`) | 📁 Cases · ❓ HOW |
+| Farms & Labs › Street Fame, Codex › Queen's Night | the lab (`k_lab`) | 🧭 The Path · ❓ HOW |
+| Law › Ledgers › Bribe ledger | the envelope on the café table (`m_bribe`) | 💼 Bribes & Law |
+| Law › Ledgers › Evidence ledger | the detective at lunch (`story_detective`) | 💰 Heists |
+| The Books › Dirty Cash | the book and the stacks (`pop_ledger`) | 🌊 The Flow · 🗡️ Raids · ❓ HOW |
+| The Plug › Trade Deals | the handshake (`pop_deal`) | 📒 Deal Book · 🎴 The Plug |
+
+**How.** `ROOM198` (one row a room) and `room198(key,o)`; nine one-line changes in place where a page printed its empty line. No state, no numbers, no new picture to paint. Without the painting (a folder without `images/banners/`) the room draws a scene of its own. The pages that had a lock keep ❓ HOW DO I GET THERE.
+
+**Not done, and why.** Raids & Taps: its empty tables say that no raid is coming — good news, left as it is. The ledgers' and Street War's layout with content was not touched.
+
+**My calls.** Which painting stands in which room; each room's GO; the room is 430 px high and the page's grow pass sizes it.
+
+**Checked.** `v198.js` 53 checks at 1440 and 1294 (`v197.js` 15). At 1440: the group `look` with `tabs2`, `v65`, `v81`, `old`, `v99` — 31 lines, all passed, none on a second try; the groups `jobs` and `money` — 44 lines, all passed. At 1294: `look` with `tabs2`, `v65`, `v81`, `v99`, `v138`, `v92`, `v167`, `v41`, `v82` — 33 lines passed, three of them on a second try. `dup.js` 0 twice; `reach.js` the three kept names. Pictures of all ten rooms, each looked at. **Not run:** the full battery (before the next merge); the old-game comparison (no person, name or place was touched).
+
+**The three second tries (the seed was printed, so each could be played again).** All three also fail on the file before v198, so none is v198's. `v79` (seed GG-mxx7xtkq): "the silver plaque shows one rival spot" counted the known spots from before the day ran, and that day showed a spot of its own — now counted from the collect on. `v167` (seed GG-mxx8mtws): "heat at the lab" compared the district's heat before and after the month, and another monthly effect had lowered it by 5 first — now read where the heat is added. Both pass on their seed and at both heights. `v111` (seed GG-mxx82sv7, "a tutorial pop-up's kicker at 11 px") passes when its seed is played again alone: three runs shared the machine. It stays an open point.

@@ -33,9 +33,9 @@ r=await p.evaluate(()=>{const C=[...document.querySelectorAll("#v-under .rg82 .r
 T(r.n>=50&&r.cut===0&&r.out===0,"a hundred outfits on one view: no card cuts its standing or its power bar "+JSON.stringify(r));
 // 3
 await p.evaluate(()=>showTab("menu"));await p.waitForTimeout(500);
-r=await p.evaluate(()=>{const i=document.querySelector("#v-menu h2 .ii.tut");return {n:document.querySelectorAll("#v-menu h2 .ii").length,tip:i?i.dataset.tip.length:0,same:i&&i.dataset.tip===TUTOR["menu|Menu"],build:BUILD_ID,about:/Golden Globe v197/.test(document.querySelector("#v-menu").innerText),save:!!document.querySelector("#mSave")};});
+r=await p.evaluate(()=>{const i=document.querySelector("#v-menu h2 .ii.tut");return {n:document.querySelectorAll("#v-menu h2 .ii").length,tip:i?i.dataset.tip.length:0,same:i&&i.dataset.tip===TUTOR["menu|Menu"],build:BUILD_ID,about:/Golden Globe v(19[7-9]|[2-9]\d\d)/.test(document.querySelector("#v-menu").innerText),save:!!document.querySelector("#mSave")};});
 T(r.n===1&&r.tip>200&&r.same&&r.save,"Menu: one tutorial ⓘ at the title "+JSON.stringify(r));
-T(/^v197 /.test(r.build)&&r.about,"About names the build "+r.build);
+T(/^v(19[7-9]|[2-9]\d\d)/.test(r.build)&&r.about,"About names the build "+r.build);
 // 4
 for(const a of [["fin","Non-Profits"],["missions","Goals"],["crew","Organigram"],["missions","Conquest"]]){await p.evaluate(a=>manage(a[0],a[1]),a);await p.waitForTimeout(700);
  r=await p.evaluate(a=>{const v=document.querySelector("#v-"+a[0]);return {over:over71(v),on:v.classList.contains("on"),sub:G.ui.sub[a[0]]};},a);T(r.on&&r.over<=2,a[1]+" fits "+JSON.stringify(r));}

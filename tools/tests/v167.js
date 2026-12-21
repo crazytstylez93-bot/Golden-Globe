@@ -52,7 +52,7 @@ r=await p.evaluate(()=>{const o={},V=G.v167;V.f.lg={"Los Angeles":0};const day0=
 	v83Fix(G).q.gr=3;const kp=V167.od.p;V167.od.p=1;add139("Los Angeles","gr",5);const h0=JSON.stringify(G.heat);const n0=P167().length;month167();V167.od.p=kp;
 	o.od=P167().slice(n0).some(x=>x.pf==="block"&&/hospital/.test(x.h));o.heat=h0!==JSON.stringify(G.heat);o.odA=A167.some(a=>/overdose cluster/.test(a.title||""));
 	const L=G.own.find(x=>x.id===LAB2);G.v167.st[L.id]="crips";const kl=V167.stamp.rival.learn.slice();V167.stamp.rival.learn=[1,1,1,1,1];G.v167.f.lg={"Los Angeles":30};G.v167.b.lg.push({d:Math.floor(G.t),l:L.id,s:"crips"});
-	const hd=G.heat[L.dist];month167();V167.stamp.rival.learn=kl;o.lr=!!G.v167.lr.crips;o.lrA=A167.some(a=>/know we sell under their mark/.test(a.title||""));o.lh=(G.heat[L.dist]||0)>(hd||0)||hd>=100;return o;});
+	/* Session 114: the heat is read where it is added — on some seeds another monthly effect lowers the district first, and a before/after comparison missed it */const _ha=heatAdd46;let got=0;heatAdd46=function(d,v){if(d===L.dist&&v===V167.stamp.rival.heat)got++;return _ha.apply(this,arguments);};try{month167();}finally{heatAdd46=_ha;}V167.stamp.rival.learn=kl;o.lr=!!G.v167.lr.crips;o.lrA=A167.some(a=>/know we sell under their mark/.test(a.title||""));o.lh=got===1;return o;});
 T(r.od&&r.odA&&r.heat,"5 an overdose cluster on a pure batch: a Block Report post, an alert, heat");
 T(r.lr&&r.lrA&&r.lh,"  a rival learns that our drug carries its mark: an alert and heat at the lab");
 /* 6 */

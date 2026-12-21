@@ -2066,7 +2066,7 @@ details.lb33.dd36>summary{grid-template-columns:44px minmax(150px,260px) 1fr min
 <script>
 /* ================= GOLDEN GLOBE — DATA ================= */
 "use strict";
-const BUILD_ID = "v197 (2026-12-21)";
+const BUILD_ID = "v198 (2026-12-21)";
 
 /* ---------- products (US DISTRIBUTION TAB / PRODUCTION INFO) ---------- */
 const PRODUCTS = [
@@ -6146,7 +6146,7 @@ PAGES.fin=function(s){
 	if(s==="Dirty Cash"){
 		const src=[["💊 Street lines",ms.lines],["🏙️ Expansion cities",ms.cities],["💥 Raids (after crew cut)",ms.raids],["🧥 Fence sales",ms.fence],["🪢 Ransoms",ms.ransom]].filter(x=>x[1]);
 		return head+`<div class="v9sum">${card("💰","Dirty cash now",money(G.dirty),"bad")}${card("📥","Dirty in this month so far",money(src.reduce((s,x)=>s+x[1],0)))}${card("📈","Expected dirty a month",money(din))}${card("🧼","Can still be washed this month",money(M9.wash))}</div>`
-			+(src.length?T(["Source (this month)","Amount"],src.map(([a,b])=>[a,money(b)])):lockbox(G.dirty>0?"Nothing came in yet this month — the dirty cash above is from earlier months.":"No dirty money yet. Street lines, raids and deals produce it."))
+			+(src.length?T(["Source (this month)","Amount"],src.map(([a,b])=>[a,money(b)])):G.dirty>0?lockbox("Nothing came in yet this month — the dirty cash above is from earlier months."):/* v198 (in place): the quiet room */room198("dirty",{how:"No dirty money yet. Street lines, raids and deals produce it."}))
 			+`<p><button class="btn gold" data-go="fin|Laundering">🧼 Wash it — Laundering</button> ${ii("Dirty cash pays for street things (lines, bribes, wages) but raises heat when it buys buildings. Fronts wash up to their monthly revenue at a 10% fee (7% with a front manager).")}</p>`;
 	}
 	return head+`<div class="v9sum">${card("💵","Clean in / month",money(cin),"ok")}${card("💰","Dirty in / month",money(din),"ok")}${card("📤","Costs / month",money(-cost),"bad")}${card("⚖️","Net / month",money(net),net>=0?"ok":"bad")}${card("🏦","Cash now",money(G.cash)+" + bank "+money(G.bank))}${card("🧼","Dirty to wash",money(G.dirty))}</div>`
@@ -8779,7 +8779,7 @@ function insidePage(){const F=F18(),ins=F.deals.filter(d=>d.st==="inside"),offer
 	h+=ins.length?T(["Who","Prison","Sentence","Out","Loyalty","Family a month","On release","Visit","Envelope","Yard protection","Appeal"],ins.map(d=>{const P=prison18(d.prison),pc=Math.round((G.t-d.start)/Math.max(1,d.out-d.start)*100);
 		return [`<b>${esc(d.n)}</b>${d.kind==="ally"?` <span class="small">${FAC[d.gang].em} ${esc(fn16(d.gang))}</span>`:""}${d.believed?"":` <span class="pill lock">obstruction</span>`}`,`${esc(P.n)} <span class="small">sec ${P.sec}</span>`,`${d.years} y · ${esc(LAWYER18[d.law][0])}`,`<div class="bar g" style="width:110px"><i style="width:${clamp(pc,0,100)}%"></i></div> ${fmtDate(d.out,1)}`,
 			`<span class="${d.loy>=60?"good":d.loy<30?"bad":""}">${d.loy}</span>${d.missed?` <span class="bad small">${d.missed} missed</span>`:""}`,money(d.mo),money(d.po),`<button class="buy ${d.visit>G.t?"r":"g"}" data-in18="${d.id}|visit">$2,000</button>`,`<button class="buy g" data-in18="${d.id}|family">$5,000</button>`,
-			`<button class="buy ${d.prot?"g":"r"}" data-in18="${d.id}|prot">${d.prot?"ON":"OFF"} · ${money(1000*P.sec)}/mo</button>`,`<button class="buy g" data-in18="${d.id}|appeal">$100,000</button>`];})):lockbox("Nobody is inside for you. When a case gets too hot, someone can take the blame (Finances › Cases).");
+			`<button class="buy ${d.prot?"g":"r"}" data-in18="${d.id}|prot">${d.prot?"ON":"OFF"} · ${money(1000*P.sec)}/mo</button>`,`<button class="buy g" data-in18="${d.id}|appeal">$100,000</button>`];})):/* v198 (in place): the quiet room */room198("inside",{how:"Nobody is inside for you. When a case gets too hot, someone can take the blame (Finances › Cases)."});
 	const owed=F.deals.filter(d=>d.st==="out"&&d.owed);if(owed.length)h+=`<div class="card bad16">💸 You owe: ${owed.map(d=>`<b>${esc(d.n)}</b> ${money(d.owed)} <button class="buy g" data-in18="${d.id}|owed">PAY</button>`).join(" · ")}</div>`;
 	h+=`<h3 style="margin-top:14px">Men who get out soon ${ii("Introduced by your people inside. Prison recruits are tougher than street recruits — the harder the prison, the better. The offer stands for 30 days.")}</h3>`+(offers.length?T(["Name","Through","From","⚔️","🥷","🚗","🗣️","Roles","Loyalty","Wage","Expires",""],offers.map(o=>[`<b>${esc(o.n)}</b>`,esc(o.from),esc(o.prison),...o.st.slice(0,4),esc(o.roles.join(", ")),o.loy,money(o.wage)+"/mo",fmtDate(o.exp,1),`<button class="buy g" data-hire18="${o.id}">HIRE · ${money(o.fee)}</button>`])):`<p class="muted">No introductions yet.</p>`);
 	h+=`<h3 style="margin-top:14px">History</h3>`+(F.log.length?T(["Date","What happened"],F.log.slice().reverse().slice(0,40).map(x=>[fmtDate(x.d,1),esc(x.x)])):`<p class="muted">Nothing yet.</p>`);return h;}
@@ -10092,7 +10092,7 @@ const QN22 = [
 SUBS.codex=SUBS.codex.filter(x=>x!=="Queen's Night");SUBS.codex.splice(SUBS.codex.indexOf("Products")+1,0,"Queen's Night");
 const _pcx22=PAGES.codex; PAGES.codex=function(s){if(s!=="Queen's Night")return _pcx22(s);
 	let h=head10("codex","Codex","The Queen's Night: the plant, the farms and the three products La Cattedrale makes from it.");
-	if(!productKnown56("qp"))return h+lockbox("Locked until the story discovers the golden resin (your first land deal abroad).");
+	if(!productKnown56("qp"))return h+/* v198 (in place): the quiet room */room198("fame",{l:"The story discovers it with your first land deal abroad. Then the plant, the farms and the three products stand here.",how:"Locked until the story discovers the golden resin (your first land deal abroad)."});
 	return h+`<div class="qn22">${QN22.map(([t,ps])=>`<div class="card"><h3>${t}</h3>${ps.map(p=>`<p>${esc(p)}</p>`).join("")}</div>`).join("")}</div>`;};
 
 /* ================= the day ================= */
@@ -16352,7 +16352,7 @@ function ledPage41(){const V=G.v41,F=uiL41(),q=(F.q||"").toLowerCase(),now=ym41(
 	const nm=(n,id)=>{const b=bb41(id);return b&&b.n===n?who41(b):`${esc(n)} <span class="pill">gone</span>`;};
 	if(F.v==="p"){const R=L.filter(x=>!q||x.n.toLowerCase().includes(q)).filter(x=>!F.m||V.rec.some(e=>e.n===x.n&&ym41(e.d)===+F.m)).sort((a,b)=>b.tot-a.tot);
 		h+=`<h3>👥 Per person ${ii("Everyone you ever paid: since when, how many months and how much. From six months the ledger counts as material: one point per six months, at most four.")}</h3>`+(R.length?T(["Name","Seat","Where","First","Last","Months","Paid in total","📒 Material",""],R.map(x=>{const lw=Math.min(V41.ledMax,Math.floor(x.mo/V41.ledMo)),b=bb41(x.id);
-			return [nm(x.n,x.id),esc(x.role),esc(x.place),fmtDate(x.first,1),fmtDate(x.last,1),x.mo,money(x.tot),lw?`<b class="ok">+${lw}</b>`:"—",b&&b.n===x.n&&lw?`<button class="buy g" data-lb41="${b.id}">🗂️ OPEN</button>`:""];})):`<p class="small">The ledger is empty: nobody has taken an envelope yet.</p>`);}
+			return [nm(x.n,x.id),esc(x.role),esc(x.place),fmtDate(x.first,1),fmtDate(x.last,1),x.mo,money(x.tot),lw?`<b class="ok">+${lw}</b>`:"—",b&&b.n===x.n&&lw?`<button class="buy g" data-lb41="${b.id}">🗂️ OPEN</button>`:""];})):/* v198 (in place): the quiet room */room198("bribe"));}
 	else if(F.v==="m"){const mx=Math.max(1,...M.map(m=>V.mon[m].tot));h+=`<h3>📆 Per month</h3>`+(M.length?T(["Month","People paid","Paid",""],M.filter(m=>!F.m||m===+F.m).map(m=>[ymTxt41(m),V.mon[m].n,money(V.mon[m].tot),`<div class="lbar41"><i style="transform:scaleX(${(V.mon[m].tot/mx).toFixed(3)})"></i></div>`])):`<p class="small">No month written down yet.</p>`);}
 	else{const E=V.rec.filter(e=>(!q||e.n.toLowerCase().includes(q))&&(!F.m||ym41(e.d)===+F.m)).slice(0,300);h+=`<h3>🧾 Every envelope ${ii("The last 800 envelopes. Older months stay in the totals per person and per month.")}</h3>`+(E.length?T(["Day","Name","Envelope","Why"],E.map(e=>[fmtDate(e.d,1),nm(e.n,e.id),money(e.a),esc(e.k)])):`<p class="small">No envelope yet.</p>`);}
 	return h;}
@@ -28968,7 +28968,7 @@ function plantRaw92(eid,kind,sel){const V=v92Fix(),e=(V.ev||[]).find(x=>x.id===e
 const plant92=stack32((eid,k)=>plantRaw92(eid,k),eid=>"pl92:"+eid);
 function evPage92(){const V=v92Fix(),E=V.ev||[],L=(V.evlog||[]).slice().reverse();let h=head10("fin","Finances","The Evidence Ledger: what we kept from the heists, where it hides, and who it can be planted on.");
 	h+=`<div class="tb92 top71"><span>🧾 ${E.length} item${E.length===1?"":"s"} kept</span><span>⛓️ ${L.filter(x=>x.ok===1).length} framed</span><span>✖ ${L.filter(x=>x.ok===0).length} failed</span><span>🚔 ${L.filter(x=>x.ok===-1).length} found by the police</span></div>
-	<div class="ev92 fill79" data-fill79="ev92"><div class="el92">${E.map(e=>`<div class="ec92"><span>${e.ic}</span><b>${esc(e.n)}</b><i>${esc(e.x)}</i><em>from the ${esc(e.tn)} job · ${fmtDate(e.d,1)} · kept in ${esc(e.at)} · ${(e.mr*100).toFixed(1)}% a month to be found ${ii("Every 1st, hidden evidence can be found: heat +6 where it is kept, and three times in ten it points at the family (a case). A hidden cell halves the risk; a rented lock-up adds half. [PROPOSED]")}</em><div><button class="buy g" data-ep92="${e.id}">🧾 PLANT IT</button><button class="buy r" data-ex92="${e.id}">🔥 DESTROY</button></div></div>`).join("")||`<div class="em59a">Nothing kept yet. In a heist, choose what to keep in 🧾 After the job (hide the vehicles, the clothes, a gun, a tool, a piece of the haul) or take the evidence cards the scouts find.</div>`}</div>
+	<div class="ev92 fill79" data-fill79="ev92"><div class="el92">${E.map(e=>`<div class="ec92"><span>${e.ic}</span><b>${esc(e.n)}</b><i>${esc(e.x)}</i><em>from the ${esc(e.tn)} job · ${fmtDate(e.d,1)} · kept in ${esc(e.at)} · ${(e.mr*100).toFixed(1)}% a month to be found ${ii("Every 1st, hidden evidence can be found: heat +6 where it is kept, and three times in ten it points at the family (a case). A hidden cell halves the risk; a rented lock-up adds half. [PROPOSED]")}</em><div><button class="buy g" data-ep92="${e.id}">🧾 PLANT IT</button><button class="buy r" data-ex92="${e.id}">🔥 DESTROY</button></div></div>`).join("")||/* v198 (in place): the quiet room */room198("evid")}</div>
 	<div class="eh92"><h4>📜 WHAT HAPPENED</h4>${L.map(x=>`<div class="${x.ok===1?"ok":x.ok===0?"bad":"lo"}"><b>${x.ok===1?"⛓️":x.ok===0?"✖":"🚔"} ${esc(x.n)}</b><i>${x.ok===-1?"found by the police":(x.ok?"planted on ":"failed on ")+esc(x.who)} · the ${esc(x.tn)} job · ${fmtDate(x.d,1)}</i></div>`).join("")||"<p>Nothing yet.</p>"}</div></div>`;return h;}
 function evBind92(){$$("[data-ep92]").forEach(b=>b.onclick=()=>plant92(b.dataset.ep92));$$("[data-ex92]").forEach(b=>b.onclick=()=>{const V=v92Fix();V.ev=(V.ev||[]).filter(e=>e.id!==b.dataset.ex92);toast("🔥 Destroyed.");renderPage("fin");});}
 function jt92(n){return String(n||"").replace(/^The /,"");}
@@ -30909,7 +30909,7 @@ function listPage99(){const V=v99Fix(),out=V.sc.filter(s=>s.st==="out"),back=V.s
 	h+=sum10([card10("📝","On the list",V.ls.length+" / "+V99.list),card10("🔭","Scouts out",out.length),card10("📬","Names waiting",back.reduce((s,x)=>s+x.found.length,0)),card10("🧪","On the try-out month",tr.length)]);
 	h+=`<div class="v9filt top71"><button class="buy g" data-go99="sc">🔭 SEND A SCOUT</button>${back.map(s=>`<button class="btn gold" data-sf99="${s.id}">📬 ${esc(short22(s.who))}: ${s.found.length} names</button>`).join("")}</div>`;
 	h+=`<h3>📝 On the list</h3>`+(V.ls.length?T(["Name","Brought by","Looks for","Skills (a range)","❤️","Fee","Wage","Since",""],V.ls.map(c=>{const F=FOCBY99[c.f]||FOCBY99.any;return [`<b class="pn24" data-p24="${esc(c.n)}">${esc(c.n)}</b>`,esc(c.how||c.by||"—"),F[1]+" "+esc(F[2]),`<span class="ss99">${stRg99(c)}</span>`,c.loy,money(c.fee),money(c.wage),fmtDate(c.d,1),
-		`<button class="buy ${clean()+G.dirty>=c.fee?"g":"r"}" data-lr99="${c.id}">RECRUIT · ${money(c.fee)}</button> <button class="buy r" data-lx99="${c.id}" data-tip="Take him off the list">✕</button>`];}),"ls99"):`<p class="em98">Nobody on the list yet. A loyal man (loyalty ${V99.wmLoy}+) sometimes brings someone on the 1st; a scout brings ${V99.scout.found[0]}–${V99.scout.found[1]} names.</p>`);
+		`<button class="buy ${clean()+G.dirty>=c.fee?"g":"r"}" data-lr99="${c.id}">RECRUIT · ${money(c.fee)}</button> <button class="buy r" data-lx99="${c.id}" data-tip="Take him off the list">✕</button>`];}),"ls99"):/* v198 (in place): the quiet room */room198("list",{l:`A loyal man (loyalty ${V99.wmLoy}+) sometimes brings someone on the 1st; a scout brings ${V99.scout.found[0]}–${V99.scout.found[1]} names.`}));
 	if(out.length)h+=`<h3>🔭 Scouts out</h3>`+T(["Scout","Where","Looks for","Back on"],out.map(s=>[`<b class="pn24" data-p24="${esc(s.who)}">${esc(s.who)}</b>`,esc(dn16(s.dist)),(FOCBY99[s.f]||FOCBY99.any)[1]+" "+esc((FOCBY99[s.f]||FOCBY99.any)[2]),fmtDate(s.d1,1)]),"sco99");
 	if(tr.length)h+=`<h3>🧪 On the try-out month</h3>`+T(["Name","Joined","Skills known on"],tr.map(n=>[`<b class="pn24" data-p24="${esc(n)}">${esc(n)}</b>`,fmtDate(V.try[n],1),fmtDate(V.try[n]+V99.try,1)]),"tr99t");
 	return h;}
@@ -30925,7 +30925,7 @@ function pzPage99(){const V=v99Fix(),L=V.pz.filter(c=>c.st0==="in"),out=V.pl.fil
 		const a=c.act==="wait"?`<button class="btn gold" data-pw99="${c.id}" data-tip="Joins on the day he is released">⏳ WAITING ✔</button>`:`<button class="btn" data-pw99="${c.id}">⏳ WAIT</button>`;
 		return [`<b class="pn24" data-p24="${esc(c.n)}">${esc(c.n)}</b>`,esc(P.n),esc(c.crime),fmtDate(c.rel,1),F[1]+" "+esc(F[2]),`<span class="ss99">${stRg99(c)}</span>`,money(c.fee),c.bail?money(c.bail):`<span class="dim" data-tip="A judge sets no bail in a prison this hard, or a federal one">no bail</span>`,
 			a+(c.bail?` <button class="buy ${clean()+G.dirty>=c.bail+c.fee?"g":"r"}" data-pb99="${c.id}">⚖️ BAIL</button>`:"")+` <button class="buy ${c.act==="break"?"g":"r"}" data-pbk99="${c.id}">🗝️ BREAK OUT</button>`];}),"pz99")
-		:`<p class="em98">No list yet. Ask a lawyer: he reads the files for ${V99.law.min}–${V99.law.base} days.</p>`);
+		:/* v198 (in place): the quiet room */room198("prison",{l:`Ask a lawyer: he reads the files for ${V99.law.min}–${V99.law.base} days. Then wait for a release, pay the bail, or break a man out.`}));
 	if(own.length)h+=`<h3>🦴 Ours inside</h3>`+T(["Name","Out on",""],own.map(n=>[`<b class="pn24" data-p24="${esc(n)}">${esc(n)}</b>`,fmtDate(G.crewState[n].until,1),`<button class="buy r" data-po99="${esc(n)}">🗝️ BREAK OUT</button>`]),"own99");
 	if(out.length)h+=`<h3>⚖️ Reading the files</h3>`+T(["Lawyer","Looks for","Back on"],out.map(q=>[esc((law42(q.law)||{}).n||"—"),(FOCBY99[q.f]||FOCBY99.any)[1]+" "+esc((FOCBY99[q.f]||FOCBY99.any)[2]),fmtDate(q.d1,1)]),"plo99");
 	return h;}
@@ -36491,7 +36491,7 @@ function cutRun122(h){return String(h).replace(/<h3>🔁 Running[\s\S]*?(?=<h3>(
 function tradeBlock122(oldTable){const R=running122(),n=R.ords.length+R.led.length+R.old.length;
 	return `<h3>📜 Your trade deals <span class="small">(${n})</span> ${ii("Every deal that runs, in one list: the monthly deals with gangs, motor clubs and cartels (they run on the 1st until their end date, then their people come back to the table), the fronted loads you still owe on, and the old monthly contracts. OPEN shows a deal's sheet (the drop-off point is there); CANCEL ends it and costs the relation. New offers are in the Deal Book (gangs and clubs) and The Plug (cartels).")}</h3>`
 		+(R.ords.length?T(ORDH82,R.ords.map(ordRow82)):"")+(R.led.length?`<div class="lg25g">${R.led.map(ledgerCard25).join("")}</div>`:"")+(R.old.length?oldTable:"")
-		+(n?"":`<p class="em82p">No deal runs yet. Offers wait in the <a class="lnk" data-go82="fin|Deal Book">Deal Book</a> (gangs and motor clubs) and in <a class="lnk" data-go82="fin|The Plug">The Plug</a> (cartels).</p>`)+road82();}
+		+(n?"":/* v198 (in place): the quiet room */room198("deals"))+road82();}
 function tradePage122(h){h=String(h);const a=h.indexOf("<h3>📜 Your trade deals"),b=h.indexOf("<h3",a+10);if(a<0||b<0)return h;const seg=h.slice(a,b),t=seg.indexOf("</h3>"),oldTable=t>=0?seg.slice(t+5):"";
 	const R=running122(),n=R.ords.length+R.led.length+R.old.length,net=netMo122();
 	return (h.slice(0,a)+tradeBlock122(oldTable)+h.slice(b)).replace(/(<span class="muted small">📜 Trade deals<\/span><b class="[^"]*">)[^<]*/,"$1"+n).replace(/(<span class="muted small">💵 Deals a month \(net\)<\/span><b class="[^"]*">)[^<]*/,"$1"+money(Math.round(net)));}
@@ -38520,7 +38520,7 @@ function eye138(){const V=v138Fix(),day=Math.floor(G.t),rows=[];gangs139().forEa
 		x.fb.length||x.pk.length?`<span class="bad" data-tip="${esc("As far as we know: "+x.fb.map(gName87).concat(x.pk).join(" · "))}">${x.fb.length} building${x.fb.length===1?"":"s"}${x.pk.length?" · "+x.pk.length+" of ours":""}</span>`:`<span data-tip="Nothing that we know of.">—</span>`,
 		x.sc.length?x.sc.map(s=>`<button class="btn ghost" data-go138="s:${s.id}">👁️ ${esc(tName138(s))}</button>`).join(" "):"—",
 		x.m?`${KN138[x.m.k][0]} ${esc(KN138[x.m.k][1])} · ${fmtDate(x.m.due,1)}`:"—",x.m&&x.m.k!=="strike"?`<button class="buy g" data-go138="m:${x.m.id}">ANSWER</button>`:""]))
-		:`<div class="lockbox">🕊️ No gang has an eye on us. Take corners in a gang's district and it will.</div>`;
+		:/* v198 (in place): the quiet room */room198("war");
 	return `<h3>👁️ Their eye on us ${ii(HOW138)}</h3><div class="ey138">${body}</div>`+eye139();}
 {const _s=swPage;swPage=function(){const h=_s.apply(this,arguments);try{const i=h.indexOf("<h3>Wars");return i>=0?h.slice(0,i)+eye138()+h.slice(i):h+eye138();}catch(e){console.warn("v138 page",e);return h;}};}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-go138],[data-a138],[data-pay138],[data-low138],[data-arm138]");if(!b)return;
@@ -41487,7 +41487,7 @@ function card167(d){const V=v167Fix(),F=V.f[d]||{},b=best167(d),P=fp167(d),L=lin
 		<div class="dg167"><div>${rows.length?T(["City","Fame","Rung","Price","Demand","Bury"],rows):lockbox("Not sold anywhere yet. Fame comes with the first kilos sold (trade deals, drops, our sets, the trucks to the hubs).")}</div>${fpc}</div></div>`;}
 function fame167(){const V=v167Fix(),known=DR167.filter(d=>{try{return productKnown56(d);}catch(e){return false;}});
 	const head=`<h2>Operations</h2><p class="lead">👑 Street Fame — how far each of our drugs is known, what it earns, and what a hunter could read from it. ${ii(HOW167)}</p>`+subBar("ops");
-	if(!known.length)return head+lockbox("Locked until the story discovers the golden resin: Queens Powder, Gold Rocks and Liquid Gold are ours to make.");
+	if(!known.length)return head+/* v198 (in place): the quiet room */room198("fame",{how:"Locked until the story discovers the golden resin: Queens Powder, Gold Rocks and Liquid Gold are ours to make."});
 	const B=V.bur.slice(-6).reverse();return head+known.map(card167).join("")+(B.length?`<h4>🪦 Buried</h4>`+T(["When","Drug","Where","Paid"],B.map(x=>[fmtDate(x.d,1),esc(dn167(x.dr)),esc(x.sc==="k"?contN167(x.k):x.k),money(x.amt)])):"")+crownsBox167();}
 addSec26("ops","Farms & Labs","Street Fame");extPage26("ops","Street Fame",fame167);
 ICON26["Street Fame"]="👑";ICON26["ops:Street Fame"]="👑";TUTOR["ops|Street Fame"]=HOW167;
@@ -44084,6 +44084,29 @@ function ps196(s){const g=G.seed;if(!g)return s;const i=s.indexOf(g);if(i<0)retu
 TUTOR["menu|Menu"]="⚙️ Menu: the game itself, not the empire.\n💾 Save: the game saves itself every in-game week; Save now does it at once. Export save writes one file with your pictures in it, Import save reads it back.\n⏱️ Settings: how many seconds a day lasts at ×1, and the text size of every page (100 / 115 / 130 %).\n🤵 Comfort: how often the consigliere whispers, reduced motion, and the tutorials once more.\n🖼️ Pictures: the picture book and 🎞️ Moments, every moment card you have seen.\n🆕 New game starts over on 1 November 2025 — export first if you want to keep this one.\nAbout shows the build and this game's seed.";
 {const _p=PAGES.menu;PAGES.menu=function(){let h=_p.apply(this,arguments);try{if(typeof h==="string"&&!/<h2>[^<]*<span class="ii/.test(h))h=h.replace(/<h2>([^<]*)<\/h2>/,(m,t)=>"<h2>"+t+ii(TUTOR["menu|Menu"]).replace('class="ii','class="ii tut')+"</h2>");}catch(e){console.warn("v197",e);}return h;};}
 /* ===================== end v197 ===================== */
+/* ===== v198: the quiet rooms (Session 114) — a page with nothing on it yet shows its place: a painted picture (v181), what brings it to life, and GO.
+   No state, no numbers. In place: the nine empty lines of Street War, Prison List, The List, Inside, Street Fame, Queen's Night, the Bribe Ledger,
+   the Evidence Ledger, Dirty Cash and Trade Deals call room198(key). A new quiet room is one ROOM198 row + its call where the page is empty. ===== */
+const ROOM198={
+	war:{pic:"m_peace",ic:"🕊️",k:"THE STREETS ARE QUIET",t:"No gang has an eye on us.",l:"Take corners in a gang's district and it will.",go:[["🗺️ TAKE A CORNER","map"],["🔫 THE GANGS","under|Street Gang Rankings"]]},
+	prison:{pic:"m_release",ic:"🗝️",k:"THE MEN INSIDE",t:"No list yet.",l:"Ask a lawyer: he reads the files.",go:[["⚖️ ASK A LAWYER FOR A LIST","click:[data-go99=\"lw\"]"]]},
+	list:{pic:"story_loyal",ic:"📝",k:"THE LIST",t:"Nobody on the list yet.",l:"A loyal man sometimes brings someone on the 1st; a scout brings names.",go:[["🔭 SEND A SCOUT","click:[data-go99=\"sc\"]"]]},
+	inside:{pic:"m_arrest",ic:"⛓️",k:"INSIDE",t:"Nobody is inside for you.",l:"When a case gets too hot, someone can take the blame. He sits; you look after him and his family.",go:[["📁 THE CASES","fin|Cases"]]},
+	fame:{pic:"k_lab",ic:"👑",k:"THE GOLDEN RESIN",t:"It is not ours yet.",l:"The story discovers it. Then Queens Powder, Gold Rocks and Liquid Gold are ours to make.",go:[["🧭 THE PATH","missions|The Path"]]},
+	bribe:{pic:"m_bribe",ic:"✉️",k:"THE BRIBE LEDGER",t:"The ledger is empty.",l:"Nobody has taken an envelope yet. The first one is written down here: who, where and how much.",go:[["💼 BRIBES & LAW","fin|Bribes & Law"]]},
+	evid:{pic:"story_detective",ic:"🧾",k:"THE EVIDENCE LEDGER",t:"Nothing kept yet.",l:"In a heist, choose what to keep in 🧾 After the job (hide the vehicles, the clothes, a gun, a tool, a piece of the haul) or take the evidence cards the scouts find.",go:[["💰 THE HEISTS","missions|Heists"]]},
+	dirty:{pic:"pop_ledger",ic:"💰",k:"DIRTY CASH",t:"No dirty money yet.",l:"Street lines, raids and deals produce it.",go:[["🌊 THE FLOW","ops|The Flow"],["🗡️ THE RAIDS","missions|Raids"]]},
+	deals:{pic:"pop_deal",ic:"📜",k:"TRADE DEALS",t:"No deal runs yet.",l:"Offers wait in the Deal Book (gangs and motor clubs) and in The Plug (cartels).",go:[["📒 DEAL BOOK","fin|Deal Book"],["🎴 THE PLUG","fin|The Plug"]]}
+};
+function room198(key,o){const R=ROOM198[key];o=o||{};if(!R)return "";let art;
+	try{art=HAVE181[R.pic]===1?`<img class="ri198" alt="" draggable="false" src="${url181(R.pic)}">`:"";}catch(e){art="";}
+	if(!art)art=`<div class="rd198"><span>${R.ic}</span></div>`;
+	return `<div class="rm198 k-${key}" data-room198="${key}"><div class="ra198">${art}</div><div class="rt198"><span class="rk198">${R.ic} ${esc(R.k)}</span><b>${esc(R.t)}</b><span class="rl198">${esc(o.l||R.l)}</span>
+		<div class="rg198">${R.go.map(g=>`<button class="buy g" data-rm198="${esc(g[1])}">${esc(g[0])} ➜</button>`).join("")}${o.how?`<button class="btn62 gd62 hb107" data-how107="${esc(o.how)}">❓ HOW DO I GET THERE?</button>`:""}</div></div></div>`;}
+document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-rm198]");if(!b||!G)return;const a=b.dataset.rm198;
+	try{if(a.indexOf("click:")===0){const v=b.closest(".view")||document,x=v.querySelector(a.slice(6));if(x)x.click();return;}
+		const p=a.split("|");manage(p[0],p[1]);}catch(x){console.warn("v198",x);}});
+/* ===================== end v198 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -48704,6 +48727,21 @@ body.fs81b #mo182{visibility:hidden!important}
 .rg82.w2.nb .pb82{position:absolute;right:8px;top:33px;width:36px;height:14px}
 .rg82.w2.nb .pw197{display:none}
 /* end v197 css */
+/* v198: the quiet rooms */
+.rm198{display:flex;height:430px;margin:10px 0 6px;border:1px solid #6b4a2a;border-radius:10px;overflow:hidden;background:linear-gradient(90deg,#150c0a,#22120e);box-shadow:0 10px 30px #0008,inset 0 0 0 1px #0006;text-align:left}
+.ra198{position:relative;flex:none;width:764px;height:100%;overflow:hidden;background:#0d0706}
+.ri198{display:block;width:100%;height:100%;object-fit:cover}
+.ra198::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 72%,#190e0b);pointer-events:none}
+.rd198{width:100%;height:100%;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#5a2a22,#1a0d0b 70%)}
+.rd198 span{font-size:150px;filter:drop-shadow(0 8px 18px #000)}
+.rt198{flex:1 1 0;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:26px 40px;min-width:0}
+.rk198{font:700 13px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.22em;color:#c9a24a}
+.rt198>b{font:700 38px/1.1 Georgia,serif;color:#f3e3bd;text-shadow:0 2px 6px #000}
+.rl198{font:18px/1.45 Georgia,serif;color:#e6d3b2;max-width:62ch}
+.rg198{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;align-items:center}
+.rg198 .buy{font-size:15px;padding:12px 18px;letter-spacing:.06em}
+.el92>.rm198{grid-column:1/-1;margin:0}
+/* end v198 css */
 
 
 
