@@ -3841,4 +3841,4 @@ Then, the same day: "make sure we can do these per city and make the list of thi
 
 **Left as it is:** professionals, lawyers and specialists grow older but never stop: their names feed the later name lists, and renaming one could rename others (golden rule 25).
 
-**Checked:** `v230.js` at both heights; NEXTLINE
+**Checked:** `v230.js` 12 checks at both heights; `same25.js` 0 names changed; three years of days without an error (Los Angeles 3,352 → 3,848 living people; the save about 6 % larger than in v229 after 600 days; `tick230` 2–3 ms a day); `dup.js` 0, `reach.js` clean; the groups `people`, `look`, `jobs`, `money` at both heights: NEXTLINE
