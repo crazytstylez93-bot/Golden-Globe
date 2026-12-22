@@ -1,0 +1,267 @@
+# One line an organisation: name | the symbol | colours (only for the 25 that have no line in gangs_*.txt) | lettering (same)
+La Eme (Mexican Mafia) | a black iron cell door with one candle burning behind the bars, its smoke curling into the shape of a keyhole | black, prison grey, dark red | THE CANDLE BEHIND BARS
+'Ndrangheta | a twisted olive tree whose roots clutch a mountain, a dagger hanging in the branches like a fruit | dark green, blood red, old gold | THE MOUNTAIN TREE
+Sinaloa Cartel | a proud ranch rooster standing on a crossed scythe and rifle, poppy flowers under its claws | wine red, gold, black | THE GOLDEN TRIANGLE
+CJNG | a fighting rooster in armour, tail feathers made of blades, breaking through a ring of agave leaves | black, blood orange, steel | THE NEW BLADES
+Bratva (Russian Mafia) | a bear with a frost-covered crown, a church dome behind its head and a broken chain in its jaws | midnight blue, silver, dark red | THE THIEVES' WINTER
+Triads (14K, Sun Yee On) | a paper lantern with a dragon coiled round it, its fire lighting three linked mountains | lacquer red, gold, black | THE THREE LANTERNS
+Yakuza | a folded paper crane pierced by a short sword, a chrysanthemum of waves behind it | indigo, white, vermilion | THE FOLDED CRANE
+Camorra | a smoking volcano inside a cracked theatre mask, a playing card in the mask's mouth | black, lava red, gold | THE VOLCANO MASK
+Albanian Mafia | a stone tower house with one lit window, two eagle wings growing out of its walls | dark red, black, stone | THE STONE TOWER
+Beltrán Leyva Org. | four crossed branding irons glowing red round a bull skull with a black beard of smoke | iron grey, ember orange, black | THE FOUR IRONS
+PCC (Primeiro Comando da Capital) | a football split like an eggshell with prison keys spilling out, barbed wire round it | black, white, blood red | THE YARD
+Gulf Cartel (CDG) | a pelican skull over a storm wave, a ship's hook through the beak | sea blue, bone, black | THE STORM COAST
+Serbian Mafia | a black cat with diamond eyes stepping over a torn border stone, one ring of cut diamonds | black, ice white, rose | THE DIAMOND CAT
+Black Axe | an iron talking drum split open by lightning, cowrie shells round the edge | black, gold, deep green | THE SPLIT DRUM
+Cosa Nostra (Sicilian Mafia) | a burning paper saint held above a lemon with a dagger in it, the smoke forming an eye | black, lemon yellow, dark red | THE BURNING SAINT
+Hells Angels MC | a raven landing on a burning road lantern, wings half open, flames caught in its claws | crimson, white, black | THE RED RAVENS
+Bandidos MC | a coyote with a gold bandit scarf over its nose, a low red moon behind its ears | gold, red, black | THE COYOTE SCARF
+Outlaws MC | an iron bulldog whose lower jaw is an anvil, sparks flying from the teeth | black, white, steel | THE ANVIL JAW
+Mongols MC | a howling steppe wolf in a fur helmet, a curved sabre behind its neck | black, white, steel blue | THE STEPPE WOLF
+Pagans MC | a tall standing stone split by a burning crack, a chain wrapped round its foot | ember orange, black, blue | THE BURNING STONE
+Vagos MC | a green rattlesnake swallowing a spoked wheel, gold rattle raised | bright green, black, gold | THE WHEEL SNAKE
+Sons of Silence MC | an owl with a stitched beak spreading its wings over a mountain road | black, gold, rust red | THE STITCHED OWL
+Warlocks MC | a hooded sorcerer's empty robe, two eyes glowing in the dark, a chain wheel in its sleeves | purple, black, silver | THE EMPTY ROBE
+Highwaymen MC | a highway robber's tricorn hat and mask above two crossed exhaust pipes, a road running into the dark | black, silver, wine red | THE NIGHT ROAD
+Iron Horsemen MC | a riveted iron horse's head breathing steam, a wheel for a collar | rust, iron grey, black | THE IRON HORSE
+Sureños | a blue spider hanging on one thread, a sealed letter wrapped in its silk
+Florencia 13 | a black rose whose inner petals are brass bullets, a rosary as the stem
+MS-13 | a pale moth with a hollow skull pattern on the wings, its shadow twice as large behind it
+18th Street | a long corridor of open doors getting smaller, a skeleton key standing in the light at the end
+Latin Kings | a black lion in profile, its mane made of sun rays, a golden sceptre in its teeth
+Gangster Disciples | a winged oar standing upright in front of a compass rose, a round table as the ring
+Vice Lords | a round copper vault door standing half open, a burgundy glow and one raven feather inside
+Bloods | a red heart of barbed wire with a flat heartbeat line cutting through it
+Crips | a ghost face in blue smoke rising from an anchor
+Armenian Power | an empty grey glove holding a split pomegranate, a snowy double mountain behind it
+Asian Boyz | a tiger leaping through a neon ring, green eyes, white stripes
+Tiny Rascals | a small cobra wearing a giant paper crown, coiled on a temple step
+White Fence | a cemetery angel with folded wings sitting on a row of white pickets
+Vineland Boys | a single green vine curling into the shape of an eye, no face
+Wah Ching | a crane standing on one leg in front of a red moon, a jade ring in its beak
+Avenues | an owl in a grey fedora with a bullet hole, a stone bridge arch behind it
+Toonerville Rifa | a runaway trolley car seen head on, sparks from the wheels, a cracked bell on top
+Playboys | two masks sharing one pink bow tie, one laughing, one crying ink
+Dogtown | a chained old hound lying on a brass grave plate, one ear torn
+King Kobras | a purple cobra rising with a golden sunburst hood and two gold fangs
+Norteños | a red harvest moon with a heron flying over a short-handled hoe
+Nuestra Familia | an open parchment book with a dagger as its bookmark, red wax dripping off the page
+Fresno Bulldogs | a snarling bulldog head from the front, spiked collar, torn scars over the nose
+Barrio Azteca | a sun stone with a jaguar warrior's face in the middle, obsidian teeth round the rim
+Puro Tango Blast | a skull in an astronaut helmet, the visor reflecting an oil derrick
+Houstone Tangos | a chrome rocket with alligator jaws painted on the nose, slab wheels as moons
+Tango Orejones | a long-eared jackrabbit listening, a silver mission bell between its ears
+Texas Syndicate | a longhorn skull burned into leather, a rope looped round one horn
+Mexikanemi | an eagle landing on an open book, a quill and a rifle crossed under it
+Folk Nation | a broken blue shield held together by silver wire, a night heron standing on top
+People Nation | five black doors standing in a circle, one of them open with gold light falling out
+Black P. Stones | a desert rider made of black stone blocks, an emerald sunrise behind him
+Black Guerrilla Family | a prison watchtower burning down like a candle, a snapped chain round its foot
+Rollin’ 30s Harlem Crips | a gold trumpet blowing blue smoke that forms a brownstone street
+Hoover Criminals | an orange tornado with a broken crown spinning in it
+Grape Street Watts | a clenched fist whose skin is a bunch of purple grapes, a vine round the wrist
+Westside Piru | an old oak whose roots break through a red brick wall
+ATL Zone 3 Bloods | a magnolia flower with a red snake looking out of it, a peach stone in its mouth
+Charlotte Bloods set | a hornet's nest hanging from an upside-down crown, three red hornets
+Lincoln Park | a hilltop tree with a carved heart in the bark, a red banner tied to a branch
+West Coast Crips | a shark coming through a ship's steering wheel, blue spray
+Delmann Heights Bloods | a coyote on a rust-red boulder howling at a broken street lamp
+California Gardens Crips | a bird of paradise flower made of lawn-mower blades
+Dog Pound | a black dog's muzzle pushing between two railway signals, one lit
+Junior Black Mafia | a gold cufflink shaped like a cracked bell on black silk
+Philly Black Mafia | a silver ace card folded into a cracked church bell
+Cleveland Dawgz | a junkyard dog breathing snow, a steel mill chimney behind each ear
+Young Boys Inc. | a wax-stamped envelope with a small golden crown as the stamp
+Seven Mile Bloods | a burning wooden house in the snow, the flames shaped like a wolf's head
+Best Friends | four plain iron rings linked in a square, a bone-white handshake in the middle
+Detroit Highwaymen | a skeleton hand gripping a piston like a torch, an eight-lane road as its sleeve
+Black Spades | a turntable with a black spade blade as the needle arm, a tower block in the groove
+Five Percenters | a black chess knight drawn from perfect circles and straight gold lines
+Sex Money Murder | a red rose growing out of a money press, a small tombstone for a base
+John Doe Boys | a toe tag tied to a palm tree at night, a blank teal face on the tag
+Miami River Crips | a heron standing on a cargo hook, a rusted freighter bow behind it
+Logan Heights | a bridge pillar painted as a warrior's face, steel cables as his headdress
+Sherman | a wooden staircase climbing into a clock without hands, a dry rose on the step
+Shelltown | a crab in armour plates, one claw a naval crane hook, coral-red eyes
+Oriental Boy Soldiers | an origami soldier with a folded sword standing in a paper boat
+Sidro | a hummingbird breaking a wire fence, footprints under it
+Mongolian Boys Society | a silver snail spiral over a mountain, a crossbow drawn beneath it
+West Side Verdugo | a hooded hangman's head, an axe behind it, burning orange leaves around
+East Side Victoria | a winged victory statue without a head, aeroplane propeller in place of the head
+F-Troop | a skeleton cavalry trumpeter on a smoke horse, a flag with holes
+Santa Nita | a stone saint's face with a river running from both eyes, a candle under it
+Barrio Delhi | a sugar beet with a train wheel cut through it, chimney smoke above
+Lopers | a running wolf with a pair of worn shoes hanging from its jaws by the laces
+Logan Street | one old street lamp with a key for a post, moths round the light
+Natoma Boyz | a golden phoenix rising out of a coffee glass, jade tail feathers
+San Jose Grande | an empty red throne in an orchard, a black stallion standing guard
+El Hoyo Palmas | a palm tree growing out of a road hole, two eyes shining in the hole
+Varrio Horseshoe | an upside-down horseshoe pulled apart by two bent nails, a stallion skull in it
+Tami Lee Gangsters | a dead-end road curling into a target ring, one lonely lit house in the bullseye
+Sureños Por Vida | a night bus breaking through a web, the headlights making two bright eyes
+Zoe Pound | a red rooster standing on two crossed machetes, a stone citadel behind it
+The Corporation | a gold lottery ball with a cigar band round it, a parachute opening above
+International Posse | a paper aeroplane with a compass needle as its body, ten small waves under it
+Young Latin Organization | a panther driving a speedboat's bow out of the water, orange neon palms
+Chaldean Mafia | a winged bull with a braided beard, a gold coin on its forehead
+Latin Counts | a bat hanging in a gothic window, wine dripping from one wing
+Bagley Boys | a steel bridge cable tied in a knot round a frozen rose
+Latin Syndicate | a tomato vine strangling a farm lantern, a storm cloud above
+Imperial Gangsters | a pink stage curtain torn by claws, a wreath of black roses in the gap
+Krome Avenue Sureños | a spider guarding a wooden crate, palm leaves as its legs
+Trinitarios | three green mountains joined by one machete blade, a palm leaf crossing it
+Dominicans Don’t Play | a domino tile cracked by a baseball, sparks round it
+Netas | a white shield with two crossed keys, a fisherman's knot tied round them
+Bath Avenue Crew | an old car radio with a boxing glove hanging from the dial
+Pleasant Avenue Crew | two crossed cigars under a feast-day candle crown, a street corner in the smoke
+Ozone Park Boys | a stag with a crowbar caught in its antlers, a small plane passing the moon
+New Springville Boys | an open safe with a ferry sailing out of the dark inside
+Ghost Shadows | an opera mask made of mist, a red string running through both eyes
+Flying Dragons | a red dragon biting its tail round a golden coin, clouds on the rim
+Potato Bag Gang | a tough tomcat in a sailor cap sitting on a sack that leaks gold coins
+Rudaj Organization | six knives round a table edge pointing inward, a flintlock on the table
+The Westies | a harp with cut strings, a docker's hook hanging in it
+Hells Angels (Nevada) | a vulture wearing a pilot's cap, desert road and dice under its claws
+Iron Riders (Phoenix) | a copper scorpion whose tail ends in a motorcycle headlamp, a saguaro behind it
+Red Scorpions | a red scorpion seen from above, its claws closing the circle
+United Nations | a dragon holding a cracked globe, laurel on both sides
+Independent Soldiers | a lion with a dog tag between its teeth, five rivers flowing from the mane
+Wolfpack Alliance | three wolves' heads sharing one ice-blue eye
+Big Circle Boys | one brush-painted rust-red circle, not quite closed, a faded crane feather in the gap
+Jamaican Posse | a lion's head built out of speaker boxes, its roar a sound wave
+Los Chapitos | four gold lion cubs grown fierce, back to back, one shared crown
+La Mayiza | a straw ranch hat hanging on a horse's head, a branding iron behind it
+Los Ántrax | a skull in a black gas mask, green smoke curling into tiger stripes
+Los Ninis | a snapped pencil with a brass bullet as its tip, dice and a cartoon ghost behind it
+Los Dámaso | a broken violet wax seal over balance scales, one pan holding a skull
+Los Mazatlecos | a marlin leaping through a brass tuba, spray and sunset
+La Nueva Familia Michoacana | a preacher's hand held up, a fish hook through a bleeding lime in the palm
+Los Caballeros Templarios | an iron knight's helmet with a red slit, a sword splitting a small crown
+Los Viagras | seven knives fanned like a hand of cards, one wrapped in violet cloth
+Cárteles Unidos | five different hands holding one knotted green flag, an avocado leaf crown
+Los Blancos de Troya | a white wooden war horse with a drone's rotors on its back
+Los Correa | a circular saw blade with a pine tree standing in the hole, a butterfly on the teeth
+Cártel Independiente de Acapulco | a cliff diver falling into the open mouth of a fish skeleton, red sun
+Los Rusos | a skull in a thick fur hat holding an ice cube in its teeth
+La Barredora | a broom whose bristles turn into a storm, bones flying out of it
+Los Ardillos | an angry squirrel in a tiger dance mask, a poppy pod held like a grenade
+Los Tlacos | a gold nugget with an eagle's claw closed round it, a mine shaft behind
+Guerreros Unidos | a night bus seen from the front with an old warrior's mask as its grille
+Zetas Vieja Escuela | a burning beret on a skull, a torn parachute opening behind it
+Cártel del Noreste | a vulture in a soldier's helmet sitting on a bent highway post
+Columna Armada Pedro J. Méndez | an orange with a sabre through it, orange blossom round the blade
+Grupo Bravo | a bull breaking through a ticket window, a yellow taxi light between its horns
+Los Escorpiones | a scorpion sealed in a glass shield, storm sand around
+Los Mendoza | a jaguar lying on the wing of a small plane, a cattle brand on its shoulder
+Los Lorenzana | a melon with a dagger in it, a red rose growing from the cut
+Los Huistas | a mule with a woven blue blanket on a mountain edge, coffee sprigs under its hooves
+Solo Raperos | a microphone gripped by a laughing skeleton jaw, cassette tape flowing out like hair
+Little Psycho Criminal | a cracked clown mask with a key for a nose, scribbled lines all over it
+Los Lancheros de La Coloma | a boat propeller with three shark heads as its blades
+Los de Puerto Esperanza | a lighthouse wrapped in an empty net, one swallow escaping
+Los Vegueros | an ox head with tobacco leaves for ears, a cigar band as the yoke
+Amor y Paz | a white dove holding a small knife in its beak, a cracked heart in its claws
+Los 42 | a grinning mask split by lightning, an alley map as its skin
+Los Dorados | a golden winged wheel kicking up dust, red saint's flame in the hub
+Los Mercenarios | an army boot standing on a price tag, two crossed keys behind it
+Los Metálicos | a chrome skull with gears for eyes, green weld sparks
+Shower Posse | a lion under a rain of lightning bolts, garrison gates behind it
+Spanglers Posse | a market scale with a crown on one side and a pineapple with a knife on the other
+Clansman | a city bus breaking out of a cathedral window, shield-shaped
+One Order | one raised iron finger wrapped in a snapped chain, a scarred lion on its ring
+Fatherless Crew | an empty wooden chair with a black bird on the back, red thread tied to a leg
+La Cordillera | a scooter wheel turning into a mountain range, coffee branch round it
+Los Rastrojos | a scarecrow's head of burnt cane, a crow on the shoulder
+Los Flacos | a very thin hooded saint shaped like a long knife, a candle at the feet
+Los Rebeldes | a torn page burning at one corner, a wolf's eye looking through the tear
+Família do Norte | an anaconda coiled round a prison clock, pink dolphin in the green water
+Comando Vermelho do Amazonas | a red wolf breaking its handcuffs, hillside stairs behind it
+Cartel do Norte | a jungle fish frozen in a block of ice, two hooks in the ice
+Revolucionários do Amazonas | a young jaguar in a gas-can mask shaking a dripping spray can
+Clan Quispe Palomino | a condor carrying a faded lantern through violet mountain fog
+Los Mochileros de Pichari | a heavy backpack with condor wings, a mountain pass in its straps
+Los Arrieros de La Convención | a mule's head with a rope halter knotted as a cross
+Clan Lima Lobo | a white wolf with a ranch gate for a collar, small plane above
+Primer Cartel Uruguayo | a burning football wearing a false moustache and dark glasses, sun rays
+Los Chapareños | a stamping bare foot on a drum, green leaves flying up
+Clan Rotela | a ring of prison keys bent into a barbed heart, smoke inside it
+Clan Pavão | a peacock spreading its tail, a watching eye in every feather
+Clan Insfrán | a church pulpit with an aeroplane propeller in front of it, one dove above
+Clan Rafaat | a border stone wearing a gold crown with a bullet hole
+Clan del Golfo | a black hat resting on an abacus, a banana leaf and a wave behind
+Tren de Aragua | a black locomotive head on, a plum-coloured star of steam, clock as the lamp
+Los Satanás | a horned mask on a phone screen, one red eye open, cracks in the glass
+Los Sayayines | a warrior's head with wild flame-shaped hair, a ruined tower in the glow
+Los Boyacos | a raw emerald in a miner's lamp, a plough under it
+Los Pascuales | a white lamb with a steel meat scale round its neck, frost on the rim
+Cosca De Stefano | a compass and a key laid over a burnt holy card
+Cosca Condello | a golden sun seen through a trapdoor that is almost closed
+Cosca Libri | a trowel standing in wet cement, a violet flame on its handle
+Cosca Tegano | a dove with one red eye on a thorned olive branch, linked rings below
+Cosca Serraino | a ram's horns locked with a woodsman's axe, black pines behind
+Cosca Labate | a huge open swordfish jaw closing on a dinner fork
+Locale di Genova | a crate of oranges hanging from a harbour crane, a lantern inside it
+Locale di Lavagna | a closed umbrella like a dagger over a slate tile, an anchor scratched on it
+Cosca Raso-Gullace-Albanese | an excavator bucket shaped like a biting jaw, three small shields in its teeth
+Clan Fiandaca | a slot machine showing three black cherries, narrow stairs in the coin slot
+Clan Terracciano | a sewing needle stitching a torn mask, red thread, volcano smoke
+Clan Zhang | a truck with a dragon's head as its cab, a red seal behind
+Casalesi di Toscana | a buffalo skull in burning scaffolding, green flames
+Clan Ciarelli | a black stallion in full gallop through a gold horseshoe
+Clan Spinelli | a peacock standing on a wave, a wedding ring in its beak
+Clan Di Rocco | a spiral staircase seen from above that looks like an eye
+Clan Strisciuglio | a wolf curled asleep inside a crescent moon, railway sleepers under it
+Clan Capriati | a stone old-town arch with a processional lamp, a fish on the keystone
+Clan Parisi | an old silver microphone with a rose for a head, a laughing mask on the cable
+Clan Mercante-Diomede | balance scales held by a wild horse in chains
+Clan Di Cosola | an ancient olive tree growing through a round stone hut
+Clan Palermiti | a giant wasp with a scooter's headlight and handlebars
+Clan Cava | a mountain chapel split in two by a landslide, a black ribbon over it
+Clan Graziano | two doors facing each other, a thorned rose growing between them
+Nuovo Clan Partenio | an auction gavel coming down on a wolf's paw print, brass sparks
+Clan Genovese | a squirrel's skull holding a golden hazelnut, a crack through the rim
+Clan Pagnozzi | a Roman milestone with a lance and an eagle's wing, purple cloth
+Mandamento di Porta Nuova | a puppet knight with cut strings, a lemon hanging from his sword
+Mandamento di Brancaccio | a warehouse roller door with a broken rosary as the chain lock
+Mandamento di Pagliarelli | twelve chairs round a black table seen from above, one chair turned over
+Mandamento di San Lorenzo | a lemon tree bursting through concrete, a villa gate behind it
+Mandamento di Resuttana | a gold theatre mask wearing dark lace, stadium light behind
+Mandamento della Noce | a walnut opened like a treasure box, a small crown inside
+Eiye di Ballarò | a hawk with patterned feathers and white scar lines, a market lantern in its claws
+Wah Kee | a stone temple lion biting a bar of tin
+Sio Sam Ong | three crowned faces in one blue wave, a tiger's paw below
+Ang Bin Hoay | a red temple guardian's face in green incense smoke
+Sigue Sigue Sputnik | a crude iron comet with a question mark for a tail, hand-carved look
+Sigue Sigue Commando | a jeepney front with two daggers for a grille guard
+Bahala Na Gang | an eagle with its eyes closed standing on a rolling die
+Batang City Jail | a barred window with a yellow sun scratched into the brick
+True Brown Style | a golden mask on an island-shaped wave, a white flower behind the ear
+Kuratong Baleleng | a bank vault door hung as an amulet on a maroon cord
+OXO | a grid of crossed chains with one ship's porthole in the centre
+Batang Mindanao | a wavy dagger splitting a durian, eagle feather on the hilt
+Wa Army Brokers | a buffalo skull with a tin mountain between its horns
+Pa-O National Army | a toll gate barrier that turns into a dragon, orange turban cloth round it
+Shan State Army South | a tiger in a square of woven lines, two dancing swords above
+Kaungkha Militia | a hornbill perched on a chemist's flask that blooms like a flower
+Kinahan Cartel | a gold boxing glove with a harp for its laces, a swallow leaving
+Mocro Maffia | a harbour crane bent like a scorpion's tail, a purple container on the hook
+Buraimi Road Men | a camel's shadow on a dune, a small teal oasis star in its eye
+Rede Na Tchuto | a naval cap on an anchor of bone, small plane passing behind
+Rede Seidi Bá | a rice sack tied with a gold ring, one grain falling
+Os Homens dos Bijagós | a carved bull mask with a shark fin between the horns
+Rebels MC | a crocodile in a road helmet, burning cane behind it
+Comanchero MC | a condor with patterned wings gripping a locked padlock
+Odin’s Warriors MC | a one-eyed old god's face, his beard two ravens
+Black Uhlans MC | a lancer's plumed cap over two crossed lances, a chrome wheel behind
+Bomai | a bird of paradise with road stripes on its tail, dotted war paint round the eye
+585 | an eagle built from gun parts, a trigger for a beak
+Kaiwe Market Boys | a market umbrella with pig tusks hanging from the ribs
+Kompania Bello | an eagle's wing coming out of a champagne bottle, violet foil
+Banda e Shullazit | a tower crane with a cracked helmet swinging on its hook
+Banda e Durrësit | a concrete bunker with an anchor through its firing slit
+Klani Çapja | a tower without windows covered in tally marks, a wolf at the door
+Klani Çopja | an eagle with one wing on the back of an empty chair, one candle
+Banda e Lazaratit | a stone house with green leaves for a roof, a crosshair above it
+Réseau Bin Louidane | two rocky headlands with one gold wave squeezed between them
+Réseau El Nene | a stopwatch with a flying fish jumping out of the dial
+Réseau Erramach | a judge's signet ring stamped on a cream envelope, gold edge

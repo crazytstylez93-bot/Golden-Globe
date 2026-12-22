@@ -43,6 +43,7 @@
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
+- [ ] **The emblems (266):** the owner makes them with ChatGPT from `docs/emblem_prompts/` (`tools/emblem_prompts.py`; symbols `tools/gangs/emblems.txt`). When they come: cut the circles (sheets of four: places in `EMBLEM_TABLE.csv`), name them by the game id, show them in place of `o.em` in the file, the rankings, the city pages (the icon stays when there is none). In the same version: the five bolts of POWER TIER run over their ring on the owner's screen (a wider emoji font than in the tests).
 - [ ] **v235:** the leaders' own files still tell their old looks (hair, clothes); offered to the owner: put the look of the prompts there, so picture and file agree. A gang's character has no effect on play yet.
 - [ ] **v232, v233, v234:** every number of `V232`, `V233`, `V234` is [PROPOSED]: how often somebody steals, the risk of a dirty gift, the derby across the line.
 - [ ] **v231:** every number of `V231` is [PROPOSED] (divorce, a year of waiting, death at 72–95, 78 for officials and professionals).

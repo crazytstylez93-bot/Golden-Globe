@@ -3872,3 +3872,7 @@ Then, the same day: "make sure we can do these per city and make the list of thi
 **Checked.** 555 prompts, 555 different file names equal to the roster, no real gang name inside a prompt; `v235.js` at both heights (all 241 files opened and measured). `v65.js`, `v81.js` in line with the sub-tabs of v230 and v232.
 
 **The last round on v232–v234:** group `people` and eleven more tests at both heights: 74 green, only `v65` and `v81` red (their lists of sub-tabs were old).
+
+## Session 116 — the emblem prompts (no game change)
+
+**The ask (the owner).** The cartels, gangs and motorcycle clubs have only an icon, no symbol of their own: a prompt for each, so ChatGPT can make them and they can go into the game. **Made:** `docs/emblem_prompts/` — 266 hand-written symbols (241 gangs, 14 syndicates, La Eme, ten clubs), one by one or four on a sheet (67 prompts), a table with the game id. All invented: none is the real sign of a gang or club. **Next:** the pictures from the owner, then a version that shows them.
