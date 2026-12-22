@@ -47,6 +47,18 @@ New sections in v26: **Board** (everything you own as boxes by place), **Conques
 
 **v207 (Session 114) — two new sections:** Family & Crew › People › 🤝 Favours (the rat's card when one is caught; They owe you with CALL IN; You owe with PAY / REFUSE; the ledger's last lines) and Underworld › Meeting Rooms › 👂 Ears (our ears, what they gave, the question that is out, ❓ ASK and LET GO). A person's file shows the chips 🤝 OWES YOU and 👂 AN EAR.
 
+**v209 (Session 115) — no new section:** Family & Crew › La Cattedrale › Organigram: the button ⛪ THE SEAT under the Pope's frame opens the Papal seat (who sits, the line of succession, stepping down, 👑 GIVE THE SEAT BY MY WORD). The frame shows whoever leads today.
+
+**v210 (Session 115) — no new section, the same pages in a large game:** Bone 17 Tree (a city drop-down in the heading past 12 cities), Wall (empty seats of a kind as one row past 14), Recruit (dense cards with a whole name), Capos and Commanders (the places drawn small when they do not fit), The Flow (the open city whole, the others as chips; no "Show 40 more"), Stock Market (the chart left, the list right — no inner tabs), Menu (three columns).
+
+**v211 (Session 115) — no new section:** Bone 17 Tree (crew boxes lined in purple, the best earner in gold with 🏆), People › Wall (list of 20 | portraits of the same 20 | empty seats; PREVIOUS / NEXT under the list), Recruiting › Recruit · By Job · The List · Prison List · Poaching (🔎 WHAT THE ICONS MEAN).
+
+**v212 (Session 115):** Missions › Records › Hall of Fame gains the tab **🏆 Champions by year** (the gold and platinum crew of every city, a year to choose, ⬇ PICTURE PROMPTS). Bone 17 Tree: the medal borders and the button 🏆 THE LEAGUE (the city's table, a popup). Menu › Pictures › 👤 PEOPLE: ⬇ PROMPTS · OUR PEOPLE.
+
+**v213 (Session 115) — no new section:** 🏆 THE LEAGUE gains the column "By hand" (🎁 BONUS); a champion card of Hall of Fame › 🏆 Champions by year opens the crew's people (🏠 GIFT A HOME).
+
+**v215–v221 (Session 115) — no new section:** 🏆 THE LEAGUE (Family & Crew › Bone 17 Tree) is the city's one screen. Four tabs since v221: **the table** (above it: the leaders with their score and the Crown's monthly budget, v219; the derby and its measure, v220; who asks for a bonus, v216; open incidents with ⛪ HOLD THE SIT-DOWN, v217; a dealer who wants his own crew, v218; in the table: the name chip and 👥 the crew's page, v218; "The city" 😤 ⭐, v215; "By hand" 🎁 BONUS, v213) · **😤 grudges and idols** · **🎁 bonuses and money** · **📜 the record**. A person's file gains 🔷 the name (v218), 📜 the street remembers and 🎁 GIFT (v220). Hall of Fame › 🏆 Champions by year also shows 🏁 derby winners (v220). MAKE LIEUTENANT / MAKE COMMANDER show the crews' score as a reason (v219).
+
 **v208 (Session 114) — no new section:** a person's file carries the chip 🏠 <address> in its header and the home card on top of 🏠 ESTATE (🏠 OPEN THE HOME, 🎁 BUY THEM A HOME); both popups are `pop62` ("home208", "gift208"). The ⓘ text `HOW208` is appended to `TUTOR["crew|Favours"]` and `TUTOR["crew|Family"]`.
 
 **v110 (Session 54) — every tab:** a person page shows a larger picture with the spouse under it and a gold 🗣️ SOCIAL button on the right for every social action; Close shuts every open card at once (◀ BACK in the banner steps one back; ◀ ▶ on the person page go through the people you opened). **Family & Crew › Family:** every box in the tree has the colour of the person's job and names it at the bottom (or says no job is listed yet).

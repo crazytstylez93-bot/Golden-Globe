@@ -77,3 +77,4 @@ Work happens on the session's work branch; `main` is updated only when the owner
 | `docs/OPEN_POINTS.md` | Everything the owner still has to judge in the game, back to v35. | Move the handover's older points here; tick an answered one with a dated line. |
 | `docs/FILES.md` | This table. | A row for every new file. |
 
+| `docs/AUDIT_SESSION_115.md` | The full look-over of Session 115: every page and popup against the golden rules, what can be improved. | A list to choose from; tick a line with a dated note when it is built. |

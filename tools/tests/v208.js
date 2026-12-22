@@ -104,8 +104,8 @@ r=await p.evaluate(()=>{const o={},P=G.fam22.p,W=V208.will,keep={...W};G.cash=5e
  /* the family's loyalty starts from its own 80 */
  const F=Object.keys(P).find(x=>P[x].dd==null&&adult22(P[x])&&G.trust[x]==null&&!(G.recruits||{})[x]);if(F){o.l0=loy208(F);addLoy208(F,-4);o.l1=G.trust[F];}
  /* the head of the family */
- o.h0=head208();const C=CONTACTS.map(c=>c[0]).find(x=>okWho207(x)&&!P[x]);v130Fix().mig=1;if(!G.crew.includes(C))G.crew.push(C);const hc0={...G.hc};G.hc["Gino il Seduto (The Pope)"]=C;o.h1=head208()===C;o.self=!!giftSt208(C);
- const D=CONTACTS.map(c=>c[0]).find(x=>okWho207(x)&&!P[x]&&x!==C&&!home208(x).gift);gift208(D,"watts","apt",1,"none");o.by=home208(D).gift.by===C;G.hc=hc0;o.h2=head208();return o;});
+ o.h0=head208();const C=CONTACTS.map(c=>c[0]).find(x=>okWho207(x)&&!P[x]);v130Fix().mig=1;if(!G.crew.includes(C))G.crew.push(C);/* v209: the chair is G.v209.head */v209Fix().head=C;o.h1=head208()===C;o.self=!!giftSt208(C);
+ const D=CONTACTS.map(c=>c[0]).find(x=>okWho207(x)&&!P[x]&&x!==C&&!home208(x).gift);gift208(D,"watts","apt",1,"none");o.by=home208(D).gift.by===C;G.v209.head="";o.h2=head208();return o;});
 T(r.n>=1&&r.kids&&r.card&&r.roomy,"the parents' home offers a home for the grown child: "+JSON.stringify([r.n,r.kids,r.card,r.roomy]));
 T(r.no.join()==="0,0"&&r.young===1&&r.loy===1&&r.far===0&&r.farLoyal===1&&r.old.join()==="1,1","who wants what: "+JSON.stringify([r.no,r.young,r.loy,r.far,r.farLoyal,r.old]));
 T(r.word.w===1&&r.word.ok&&r.word.kid===r.word.exp&&r.word.fav===0&&r.word.par.split(",").every(x=>+x===-3)&&r.word.own&&r.word.by==="Luis Virelli"&&r.word.al,"against a will: by my word, it costs: "+JSON.stringify(r.word));

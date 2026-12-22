@@ -3601,3 +3601,168 @@ Every area of the map in view — continent, country, state / province, city (a 
 - **The docs check:** `docs/DESIGN.md`, `docs/POPUPS.md`, `docs/ALERTS.md`, `docs/PEOPLE.md` got their v205–v208 lines; `docs/FILES.md` names every doc (20 were missing); recipes for v207 and v208 in the code map; five reference pictures `docs/reference/v62/v208_*.jpg`.
 - **Merged into `main` on the owner's word.**
 
+
+## Session 115 — v209: the Papal seat (somebody else can sit at the head of La Cattedrale)
+
+**The owner:** "The succession is his oldest son or if he has no son then temporarily his consigliere and then the game randomly votes within a month a new successor amongst la cattedrale consigliere, underboss and the capos. One of these becomes the new head of the family. This is only when Luis dies, otherwise he can just retire at an old age that he chooses and give the position by his own word."
+
+**Found first:** Luis could already die of old age (the family's monthly roll from v23a has no exception for him; with the fixed seed it falls when he is 58) and the game then ran on with a dead Don and no successor. v209 is also that repair.
+
+**What changed.**
+- **One chair.** `head209()` is who leads today: the head, else the regent, else Luis. `don195()` (the Chair of the non-profits) and `head208()` (the buyer of a home) read it, as do the Pope's frame on the Organigram, the first chair of the old sit-down table (`chairs76`), the rank line (`rank25`) and the titles (`titles24`).
+- **A head who dies** (`succeed209`, noticed by `tick209` the day after, whatever killed him): his oldest grown son sits the same day (`sons209`: a son in the family book, 18 or older, alive; a son who will not join is passed over for the next). With no grown son the Consigliere holds the keys (`regent209`) and the council votes 7 to 28 days later (`elect209`): the Consigliere, the Underboss and every capo have the same chance, by a seeded draw (`frac(G.seed,"vote209",…)`).
+- **A head who lives:** an age to step down at (`setRet209`, 50 to 95, never younger than today); on that birthday the story "The Day You Chose" asks once — name who sits, one more year, five more years, or no age. And 👑 GIVE THE SEAT BY MY WORD at any time (`give209` through the ordinary seat picker, golden rules 20 and 26): only a child, a dead person, a person truly away and an empty chair before the vote stop the hand.
+- **Whoever takes the chair** is sworn in if he was not made (`word129`), leaves the seat he held (`unseat46`) and any post (`pull129`).
+- **The popup** ⛪ THE SEAT (under the Pope's frame, Family & Crew › La Cattedrale › Organigram): who sits and since when · the line if he dies (son, regent, the council with each name's chance) · stepping down · who sat before. Three stories with four choices each (`don209` The Empty Chair, `smoke209` White Smoke, `ret209` The Day You Chose), two needs (`vote209`, `ret209`; GO opens the popup and lights the button), a whisper and a tip.
+- **Luis afterwards:** stepped down, he stays in the family and the crew as he was, with the line "The founder — stepped down"; he can be given the chair back. Dead, his line reads "The founder of La Cattedrale".
+
+**My calls (to judge; the numbers are `V209`, [PROPOSED]):** the earliest age to step down is 50, the latest 95; the vote falls 7 to 28 days after the death; every council member has the same chance (the owner said "randomly"); with no Consigliere the Underboss holds the keys, then the longest-seated capo; with no council at all the best made man takes the chair (then the best of the crew, then the oldest of the blood), so the house is never left without a head; during the regency the chair cannot be given by hand (the owner's vote decides), afterwards it can again; the same rule holds when a later head dies, not only Luis; a son who is under 18 does not count and does not get the chair later when he comes of age; a man in prison can be voted in; the funeral and the first-day choices and their numbers.
+
+**Not built, said plainly:** the rest of the game still says "Luis" where it means the player (about 330 places: the page titles, Luis's own account, his house, texts of older stories, the first chair of the newer sit-down table `chairs107`, "the man at the top" in a police file). With Luis dead or stepped down those lines are not wrong for the house, but they do not yet name the new head. Loyalty is still one number, not re-set for a new head. A head who is not Luis cannot be sent on a job in Luis's place.
+
+**Tests.** `v209.js` (32 checks, both heights; in group `people`): every case above, each scenario in its own new game; the vote's draw is fixed in the test. `dup.js` 0 (twice), `reach.js` only the three kept names.
+
+
+## Session 115 — v210: the repair version (the eighteen breaks of the look-over)
+
+**The owner:** "Build repair v210" — after the full look-over (`docs/AUDIT_SESSION_115.md`).
+
+**How it was found.** A large game was made once (day 120, 144 hands, 121 buildings in 53 cities) and every break was measured in it before a line was written. Most breaks have one cause: a layout made for a few cities, seats or places meets a game with many.
+
+**What was built, by the audit's number.**
+1. **Bone 17 Tree:** past 12 cities the WHERE column (it became a 1,900 px grid of name boxes) is a drop-down in the heading, a region a group.
+2. **The Wall:** past 14 empty seats, seats of the same kind are one row ("Guard · 73 houses short"); the heading keeps the whole count; a drop on the row fills the first of them. The name-box grid no longer breaks the page's two columns. 240 seats → 11 rows, no scroll.
+3. **Recruit:** the two dense steps show a name and the skills at a readable size, a HIRE button of 26 px, and the whole card as a hover text.
+4. **Capos, Commanders:** when the boxes of the places do not fit they are drawn small, then smaller — 53 cities fit on one view at both heights.
+5. **Stock Market:** the chart stands beside the list (it was two tabs; the BUY buttons were on the second).
+6. **Your name by place:** past 24 places a sheet of four columns that fits the popup, with three sorts.
+7. **No raw number:** the three places that printed a trait unrounded (Fear 42.000000000000014).
+8, 9. **The house card:** the place line is whole (it had 5 px), the card is wider, the name drops the words every card shares.
+10. **Organigram:** the role stands beside the portrait clear of the badge, VACANT and a name are whole (two lines when long).
+11. **Family tree:** it opens with whole rows (the generation above Luis on the top edge); the add-partner tile is a ring. **Not changed:** the zoom of v104 (the owner's decision: Luis's generation at a readable size) — the whole tree on one view would undo it.
+12. **The Flow:** the open city whole, every other city a chip on one strip, the sets past the first forty as one chip a city (no "Show 40 more" — it did not answer); the chosen set is dark on gold.
+13. **Distribution:** no arrow to a card that is not drawn.  14. **Cases:** "3 · 2 not known yet" instead of "3 (2 ????)".
+15. **Menu:** New game is bordeaux, buttons stay on one line, larger cards in three columns. (The page has its ⓘ — the audit's "no ⓘ" was a wrong reading.)
+16. **Open Projects:** three texts sent to Operations › Estate; it stands under Business.
+17. **Popups:** an official's file shows the rows its popup holds — ours first — and says how many; the notice to quit closes when the lease is ended. **Checked and not a break:** the three "dead" buttons of the click audit (Vincent's answers C and D, the City Crown menu) work when played by hand. **Not built:** the two story popups with the plain frame.
+18. **Sit-downs:** a seat's name may take two lines.
+
+**Numbers** `V210` [PROPOSED]: 12 cities, 14 seats, 24 places, 6 folded cities.
+
+**Tests.** `v210.js` (26 checks, both heights, group `look`). `dup.js` 0 (twice), `reach.js` only the three kept names.
+
+**After the first run of the older tests (v210):** the Organigram's branch card was laid out again — the role on top over the whole card, clear of the badge — because the first layout made the cards wider and the whole chart smaller (`v101.js`); the v81 stretch of the parchment dropped everything for one rounding pixel and now takes it back a pixel at a time (in place); `v34.js` reads the count of seats from the file's own line; `v185.js` counts the three stories of v209 (336 pictures — it had failed since v209). `v108.js` failed under load and passes on its seed three times: it measures real seconds, and pictures were being taken beside it.
+
+## Session 115 — v211: the owner's three pictures
+
+**The owner (three pictures of the large game):** "Hustler on top the box needs to be outlined in purple (dynamic and opacity inside) and the hustler with the most 'best months' is golden lined. they get more xp also and so can promote faster. picture 2: left side a row with 20 names and then 'next 20' and this also changes the middle side portraits (should be the 20 and fill the empty space between the list and right side empty seats) picture 3. Lower left empty spot should have a skill legend so i know what those icons mean and do this on every recruitment tab."
+
+**1. The hustler's box.** Every crew box on the Bone 17 Tree has a purple line, a purple light inside and a glow that breathes (opacity only). "Best months" already existed: every month `bestMonth24` names the best earner (🏆, `G.sc24.best`). The box shows 🏆 and the count; the hustler with the most (who still leads a crew; a tie goes to the latest winner) is lined in gold. **My call [PROPOSED]:** his crew gains one week of experience more every week (`V211.xp`), so it reaches the next level sooner. One gold hustler in the whole street arm, not one a city.
+
+**2. The Wall.** Twenty people at a time (`V211.wall`): the list on the left, the same twenty as portraits in the middle — sized to fill the room between the list and the empty seats — and PREVIOUS / NEXT under the list. A click on a name opens the file; a portrait is dragged onto a seat as before. This is a pager by the owner's word on this page (golden rule since v78: no page numbers — superseded here, see `docs/DECISIONS.md`).
+
+**3. The legend.** Recruit: lower left, under the Recruit Well (⚔️ Combat, 🥷 Stealth, 🚗 Driving, 🗣️ Talk, ❤️ Loyalty, each with what it is used for); a short form when the column is low. By Job: under the jobs (the fit number, ×3 ×2 ×1, +25 for his trade, the two prices) — at height 1294 there is no room and it is left out. The List, Prison List, Poaching: one line under the table with their own icons (💪 🕶️ 🚗 🗣️ ❤️) whenever the page shows skill chips. **Not done:** Muscle and Experts — their pages show no skill icons (gang strength, prices, professions); a legend there would explain other things and wants the owner's word on what.
+
+**Tests.** `v211.js` (17 checks, both heights, group `look`); `dup.js` 0 (twice), `reach.js` only the three kept names.
+
+## Session 115 — v212: the league of the crews, the champions, the prompts
+
+**The owner (on v211's single gold hustler):** "Best Hustlers can be per city but because we can have many groups make a bronze, silver, gold and platinum border and so they earn x% more upon their cut (top hustler most of his crew) and they all earn more xp (depending on bronze to platinum position) also loyalty to both bone and la cattedrale goes way up when we have high performing crews, the positions get decided by the teams most output and it stacks each month for a year. Then it refreshes (end year they get a big bonus) and also the crew gets remembered in hall of fame when they have gold or platinum. And this repeats each year by year so i want in hall of fame a section of by year gold and platinum hustler and their crew. (This should ask for a picture also.) Then what i also want is when we add people to our roster of employment across all of our businesses bone, cattedrale or holdings and branches we should get like when saving a text file with prompts and reference to locations so i get the prompts for chat gpt and for claude to implement the pictures correctly (for those who do not have a pic yet), so same for these gold and platinum year by year so we have nice group pics." And on the first picture of the Hall: "This should be like a group picture for each group (implemented by us as picture)."
+
+**Built.** v211's one gold hustler is gone (in place). A city's crews are placed by their output of the year — every month's earnings are added on the 1st; the running month counts. 1st platinum, 2nd gold, 3rd silver, 4th bronze. **My calls [PROPOSED]:** a city needs two crews and its last crew never holds a medal (else every lone crew would be platinum); the premium on every cut is 25 / 15 / 10 / 5 %, the hustler twice that, paid from the street money each week; experience +1 / .75 / .5 / .25 week a week; each medal crew adds 2.5 / 1.5 / 1 / .5 to the loyalty to Bone 17 and to La Cattedrale, at most +15; the year bonus is 5 / 3 / 2 / 1 % of the crew's output of the year and the crew's own loyalty rises 10 / 6 / 4 / 2. On 1 January gold and platinum of every city go into Hall of Fame › 🏆 Champions by year (a year to choose, eight cards a page).
+
+**The group picture.** A champion card shows the painted group picture when its file is in `images/people/` (`crew_<year>_<city>_<p|g>.webp`, 1600×1000); until then the game draws the crew together — the hustler in front, his crew behind — and names the file.
+
+**The prompt file.** ⬇ PICTURE PROMPTS (on the Hall's champions tab and in Menu › Pictures › 👤 PEOPLE) saves `golden_globe_picture_prompts.txt`: how to use it (the painter: one prompt, one picture; Claude: the file into the folder under that name, `python3 tools/pictures.py`, commit), then for every adult in our employ (Bone 17, La Cattedrale, the Holdings, every corner crew) without a picture: FILE, WHO (role, place, house, age), PROMPT (the game's own description of the person in the approved painted look); then the champions' group pictures the same way. It is saved on demand, not by itself at every hire.
+
+**Tests.** `v212.js` (23 checks, both heights); `v211.js` brought in line (the gold checks moved); `dup.js` 0 (twice), `reach.js` only the three kept names.
+
+## Session 115 — v213: the bonus by hand, a home for a champion
+
+**The owner:** "also add the possibility to give to the ones who are monthly performing and currently bronze to platinum a bonus (you can do this each month) and depending on their current position the bonuses can be larger and chosen and also that gives loyalty to bone and la cattedrale and of course better opinion of the hustler crew towards the la cattedrale leadership positions from made men to luis as leader (or who sits on his position) also it gives from a small favor that each member owes by accepting to when larger numbers a medium favor. and the ones who have a yearly in the hall of fame luis can always go to the ranking and click on that group and see the people in their tree and chose one of them to gift them an estate of choice that works also like it does before, also we need to find a way to let lieutenants, commanders, made men and capos linked to the good performing groups (because they control the region) benefit also so give me ideas for that."
+
+**Built.** 🏆 THE LEAGUE (Bone 17 Tree) has a column "By hand": 🎁 BONUS for every crew that holds a medal now, once a month. Four sizes [PROPOSED]: small $12,000, medium $30,000, large $60,000, grand $120,000 — bronze may be given the small one, silver up to medium, gold up to large, platinum all four. Paid through the deal sheet. Every member: loyalty +2 / 4 / 6 / 9, to Bone 17 and to La Cattedrale (the game has one loyalty a person and house — it is what the made men, the capos and the head are judged by; there is no separate opinion of each leader), and a favour owed: small for the small and medium sizes, medium for the large and grand ones. In the Hall of Fame a click on a champion crew opens its people — the hustler on top — and 🏠 GIFT A HOME opens v208's gift for the chosen one, unchanged (the dead and those who left get none).
+
+**Not built — the owner asked for ideas:** how lieutenants, commanders, made men and capos of a region share in a good crew (see the report and `HANDOVER.md` › open points).
+
+**Tests.** `v213.js` (12 checks, both heights); `dup.js` 0 (twice), `reach.js` only the three kept names.
+
+## Session 115 — v214: the bonus is a meeting; the respect of a title
+
+**The owner (on v213's popup):** "And remove that shit like the whole city hears from it lol wtf, you crazy. This is a bonus within Bone 17 so all the other crews yes because we do this in a group meeting of all the city hustler teams and the commander, made men and capo give this to the team (so they get the reputation and most connection bonus with these crews) also the leadership titles get automatic respect and reputation from everyone under them in bone 17, la cattedrale passively because they are well known and respected amongst the branches, same for holding owners and branch owners amongst their personnel or other leadership positions."
+
+**Built.** The four flavour lines under the sizes are gone (in place). The bonus popup says where and by whom: at the meeting of the city's crews, handed over by the lieutenant of the district, the Set Commander, the City Crown, the capos and the made men who live in the city (nobody yet: "your own hand"). Each of them gains points with the crews (1 / 1 / 2 / 3 by size, at most 10) and a point of loyalty; every other crew of the city gains loyalty +1. **The respect of a title** is derived, never stored: the people under a title — a hustler's crew, a lieutenant's set, a commander's or crown's city, the lower rungs under a capo, the whole house and the street arm under the High Command, the lower rungs under an owner of the Holdings — add 2 for every doubling, at most 16 with the points for bonuses handed over. It adds to the holder's loyalty to that house and stands on the person's page (🎖️).
+
+**A lesson for the next session:** no invented flavour text on a pay button or a size — the owner reads it as a fact of his world.
+
+**Limit, said in the report:** the game has no separate "reputation of a person with a crew"; the respect is one number a person and house. Branch owners of the Holdings are read by their rung in the Holdings (`rung50(n,"h")`), not by a branch of their own.
+
+**Tests.** `v214.js` (10 checks, both heights); `dup.js` 0 (twice), `reach.js` only the three kept names.
+
+## Session 115 — v215: rivals and idols
+
+**The owner:** "also when we give bonuses the other crews not getting bonus see this and want to perform better and get also a bit loyalty but they get more grudge against those who get the bonus, this also goes automatic from people that are in the same city with the teams against those from bronze to platinum, they get a bit grudges against each other because of competition while some admire each other and create idols (you know what i mean?)"
+
+**Built.** A crew looks only upward, at the medal crews of its own city. The kind of each pair is its own and stays: about three in ten admire (an idol), the rest hold a grudge; its strength is the medal's (platinum 4 … bronze 1). A bonus seen adds 1 / 1 / 2 / 3 to the grudge of every crew that had none this month (never against an idol) and fades by 1 a month. A crew without a medal that has someone to look at learns faster (+0.25 week a week, as much again in a month it saw a bonus). Grudges of 8 or more sour a crew (loyalty −0.5 a week); an idol lifts it (+0.25). The league's table shows 😤 and ⭐ for every crew; a crew's hover names its rival and its idol. **Not built:** a grudge has no further consequence yet (no fight, no sabotage) — "a bit", as the owner said.
+
+## Session 115 — v216: the leaders over a good crew
+
+**The owner said yes to all six ideas, with his words:** "1. … ok  2. … ok and i forgot about the crown so its the crown also that deals the bonus out.  3. … ok  4. … ok  5. … ok  6. … ok should be the crown who gifts it and the commander and lieutenant are present also. they can also ask this to luis if he did not give a bonus yet to a good performing crew".
+
+**Built.** (1) A medal crew raises the weekly cut of its lieutenant and its Set Commander: +50 / 35 / 20 / 10 % on their rank cut, out of the street money. (2) At the year's end the lieutenant gets 15 % of the crew's bonus on top, the commander 10 %, the City Crown 10 %. (3) Every medal crew under a hustler, a lieutenant, a commander or a crown makes him surer of Bone 17 (+2, at most +10) — loyalty is what his promotion reads; under golden rule 26 a need never blocks the hand, it colours the card. (4) The capos (every medal crew) and the made men who live in the city are surer of La Cattedrale (+1 a medal, at most +6). (5) Their names hang on the champion's card and in its popup. (6) The City Crown gives the bonus by hand — without a crown the Set Commander, then the lieutenant, then Luis's own hand — and the others are present; the giver gains one point more with the crews. On the 15th the giver asks for a bonus when the best crew of his city has had none this month (one alert a city, the three largest); given, he thanks (+1); not given by the 1st, he remembers it (−1).
+
+**Said plainly:** the game has no wallet for a single person — what a leader earns through medal crews is paid out of the house's money and counted (`G.v216.e`), and it shows as loyalty.
+
+## Session 115 — v217: incidents, the sit-down, the table (step 1 of five)
+
+**The owner, on ten ideas (all confirmed):** "1. I like it and gives more reason for sitdowns on the La cattedrale table, this is with the crown, commander and luitenant and crews in question together with the boss, underboss and consiglere of la cattedrale and maybe other positions in the bone 17 or la cattdrale linked to the incident. Like maybe a trap house crew has been giving more stuff to a crew they have contact with so the secutiry and the estate owner of the trap house (we have a name for those, like the landlord we assign) can be included to.... Once it reaches the table of la cattedrale luis takes it hella serious and his word is final but he listens. 2. i guess this counts the same but implement your idea here. … 7. ok. make sure the crowns and commanders ask for bonuses sometimes to make this even …" — then: "Do step 1 - 3 and after that step 4 - 5".
+
+**Built (step 1).** On the 10th a crew whose grudge against its rival has grown to 6 (bonuses seen, favouritism, a wrong word) may bring an incident: a lured dealer, a wrong corner, a trap house that plays favourites, skimming. Each has a hidden truth. Both crews sour while it is open. Within 7 days the City Crown (else the commander, else the lieutenant) sits them down; his respect raises the chance. Failed, or nobody over them: La Cattedrale's table — underboss, consigliere, Crown, commander, lieutenants, both hustlers, and whoever it touches (the landlord and guards of the trap house, the dealer in question, a capo or made man of the city). Each speaks once; those close to it know the truth eight times in ten. Four rulings; Luis's word is final. Just: the grudge is buried, the wronged crew +4, the city +1, underboss and consigliere +1. The wrong man: his crew −5, the city −1, a new grudge +4. A table not held in 30 days is ruled by the underboss on the consigliere's advice. Favouritism: the third month running doubles the others' grudge and costs the giver a point.
+
+**Not built here:** rulings that move a corner, split a crew or replace the landlord (they need acts the game does not have yet) — the four rulings are who pays or nobody.
+
+## Session 115 — v218: a name of one's own (step 2 of five)
+
+**The owner:** "3. yes this should go automatic  4. noiiiice.... love it. when a hustler gets promoted the best crew member takes over his position automatically (unless replaced by hand by me) and then automatically a new guy or girl joins the crew)  5. Good, this is something that should build up so do this, but giving their own crew means hitting numbers."
+
+**Built (step 2).** A person's **name**: year-end medals (12 / 9 / 6 / 3; half for the crew behind the hustler), every bonus +1, a sit-down won +2 or lost −3, every month as another crew's idol +1 (up to 12), every crew that looks up to him now +1. Four steps (5 / 15 / 30 / 60). It is kept under the person: as a lieutenant or higher those under him respect it (+2 a step) and his sit-downs work more often (+5 points a step). **The heir:** on a promotion the best living dealer (skills first, then name and loyalty) takes over and a new hand joins; 👥 in the league's table opens the crew's page, where another is put in charge by hand (the old hustler −8). **Mentors:** a crew with an idol learns +0.25 week a week by itself. **Jealousy:** a dealer with more skill than his hustler gains 1 a week (2 in a medal crew), loses 1 at loyalty 75 or when he is not better; at 12 he asks for his own crew (one a crew, two alerts a week). The numbers: the crew at level 2 and a medal → 🆕 OWN CREW; else 👑 BY MY WORD (the old crew −2). Or pay him $8,000 (+6, quiet), or let him go. Unanswered for eight weeks he walks (the crew loses 15 % of its experience).
+
+**Said plainly:** his own crew is founded with the game's own dialog (a house, product, a free corner) — the promise frees him and opens that dialog with him chosen; the game does not found it by itself.
+
+## Session 115 — v219: leaders judged by their crews; the Crown hands out (step 3 of five)
+
+**The owner:** "7. ok. make sure the crowns and commanders ask for bonuses sometimes to make this even so i do not have to do this myself constantly because when we have an empire i cannot look at this." "9. love it, expand this a bit."
+
+**Built (step 3).** **The score** of a lieutenant (his district), a Set Commander and a City Crown (their city): medals under them (rank ×3), sit-downs settled +5, crews that had a bonus this year +1, the name +2 a step; an open incident −4, a crew with a heavy grudge −2, a sit-down that went up −3, favouritism −3. 12 or more strong, −6 or less failing. On MAKE LIEUTENANT / MAKE COMMANDER it is one more reason on the card: strong counts for, failing colours the card not ready — the hand still works (golden rule 26). On the 1st: a failing leader is warned; after three months his crews ask for another (then quiet for six months); a strong lieutenant in a city without a commander is proposed. **The budget:** in 🏆 THE LEAGUE a select — nothing / $30k / $60k / $120k / $250k a month — and FOR EVERY CITY (also cities still to come). On the 20th the Crown (else commander, else lieutenant) hands it out: the medal crew that waited longest first, the largest size its medal allows that fits, never the same crew three months running. With a budget he does not ask on the 15th; without one he asks for the medal crew that waited longest (it was the best crew).
+
+**Not a standing order of v122:** those run over buildings (`soWhere122`); a city's budget is its own small setting in the league.
+
+## Session 115 — v220: gifts, the wedding, the derby, the street remembers (step 4 of five)
+
+**The owner:** "6. okay good do this. wedding thing is automatic at the next family wedding they get invited." "8. ok" "10. ok".
+
+**Built (step 4).** **Gifts** (🎁 in a person's file and on the crew's page; one of each a year; through the deal sheet): a gold watch $15,000 (loyalty +4, name +1), a car $45,000 (+7, +2), a dinner at the family table $2,500 (+2, La Cattedrale +2, name +3). **The wedding** invites by itself at every family wedding: the hustlers of the gold and platinum crews, everyone with a name in the city, and whoever was put on the list by hand — at most 12; each gains Bone 17 +2, La Cattedrale +2, name +2. **The derby:** on 1 June the first and second crew of every city start a month against each other on the measure set in the league (money, experience gained, or the fewest hurt or locked up); on 1 July the winner gets $25,000, loyalty +3, experience +2, name +5 and a card in the Hall of Fame (Champions by year, 🏁) with its own group-picture file and prompt; the loser's grudge +2. **The street remembers:** medals (with the Crown of that year), sit-downs and the table, promotions, the heir, a crew of one's own, gifts, weddings and derbies are written under the person (the newest 14) — 📜 in the file.
+
+**Said plainly:** the car is a gift in name — it is no vehicle in the garage. The measure "kilos" was not built: a crew's kilos are not counted by themselves; "experience gained" stands in its place.
+
+## Session 115 — v221: the city's one screen, the money line, sister cities (step 5 of five)
+
+**The owner:** "How to improve what is already there: love these also."
+
+**Built (step 5).** 🏆 THE LEAGUE is the city's screen with four tabs: **the table** (as before, with the leaders, the budget, the derby, the asks and the open incidents above it); **😤 grudges and idols** (who looks at whom, how strongly, what comes of it, peace until when); **🎁 bonuses and money** (the money line of this year and the last — what the crews brought in, what the house kept at 55 %, what the league cost: bonuses by hand, the leaders' extra cut, derby prizes, the year's bonuses and shares — and for every crew how many of twelve months it had a bonus, its run, and the bonus button); **📜 the record** (the sit-downs and the table's words with whether they were just, the champions and derbies). A tab only shows and hides; nothing is rebuilt. **Sister cities:** when one Set Commander or one City Crown stands over two cities, the first crew of the one looks at the first of the other that earns more (strength 2 plus what bonuses and derbies add) — a grudge or an idol, and an incident can come of it.
+
+**Said plainly:** the league's costs are counted from the day this version loads — an older year shows only what was counted. The premium on a medal crew's own cut (v212) is part of the split and is not in the cost.
+
+**All five steps the owner ordered are built: v217 (1), v218 (2), v219 (3), v220 (4), v221 (5).**
+
+## Session 115 — v222: the derby in kilos; the look-over for double and missing code and size
+
+**The owner:** "Derby measure is only dealing in kilo's, some crews with more experience will push more always so how do we fix that?" — of five ideas: "1 and not 5" (each crew against its own average; no same-product rule). "then check the full file for double code or missing code and also check if we can make the file somehow a bit smaller without losing anything".
+
+**Built.** The derby counts kilos only: the kilos a week of the derby month over the crew's own average — the best 8 of its last 12 weeks, so a slow spring does not help. A crew with fewer than 4 weeks behind it is measured in plain kilos. The measure's select is gone.
+
+**The look-over (measured, 2026-12-22).** Double code: `dup.js` 0 superseded bodies; `reach.js` only the three kept names (818 bytes); of 8,052 functions of 160 bytes or more only 10 pairs have the same body (2.2 KB, small callbacks); no double keys, no double cases, no unreachable code; exact double CSS rules 5 KB. Missing code: one — `dmgAdd`, asked for by name in two places and never written (a rival charged with a job did not weaken his faction); written now. Size: 10.43 MB = about 7.6 MB code, 1.9 MB data (coordinates already rounded), 0.8 MB CSS. The only thing that can go without losing anything that runs: the comments — 524 KB in the scripts and 26 KB in the CSS (5 %). **Not done — the owner's call:** the comments carry the version markers the patches hang on and the "In place" notes.
+
+## Session 115 — the merge of v209–v222 into `main` (the owner's word, 2026-12-22)
+
+**The owner:** "first merge the file, adjust the md's and give me a handover text for a new chat". Merged without the full battery (his rule: the battery only on his word, overnight). Every version passed its own test and the tests it touches at both heights; `dup.js` 0, `reach.js` the three kept names, `undef.js` clean. Not run: `full`, `same25.js`, `audit30`. The ideas for real consequences and for the rest of the game stand in `docs/OPEN_POINTS.md`.

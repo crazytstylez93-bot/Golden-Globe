@@ -1,0 +1,22 @@
+// v222 (Session 115): the derby in kilos against a crew's own average; dmgAdd (missing code found by the look-over).
+const {chromium}=require('playwright');const path=require('path');
+const URL='file://'+path.resolve(__dirname,'../../GOLDEN_GLOBE.html');
+(async()=>{const H=+(process.env.H||1440);const b=await chromium.launch();let ok=0,bad=0;const T=(c,m)=>{if(c)ok++;else{bad++;console.log("FAIL "+m);}};
+const errs=[];const c=await b.newContext({viewport:{width:2560,height:H}});const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message.slice(0,160)));
+await p.goto(URL);await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(800);
+await p.evaluate(()=>{pause();const m=document.querySelector('#modal .ch');if(m)m.click();document.querySelector('#modal').classList.remove('on');storyShow=function(){};storyDaily=function(){};});
+console.log("seed "+await p.evaluate(()=>G.seed));let r;
+r=await p.evaluate(()=>{const o={};adopt24=function(){};v130Fix().mig=1;const dist=DISTRICTS[0].id,h=hand24("enforcer",dist),dl=[0,1].map(()=>hand24("dealer",dist));G.lines=G.lines||[];const L={id:"lx222",prod:"coke",pur:0,tier:0,dist,trap:"own_h24",crew:[h,...dl],day:0};G.lines.push(L);
+	const c={id:"t222",dist,trap:"own_h24",line:"lx222",prod:"coke",pur:0,tier:0,hustler:h,dealers:dl,lookout:"",xp:0,lvl:1,wk:0,earnM:0,earnW:0,fx:1,why:"",day:0};G.sc24.crews=[c];const I=lineInfo(L.prod,L.pur,L.tier);const d=Math.floor(G.t);crewWeek24(d);o.kg=kg222(c);o.exp=Math.round(c.earnW*I.out/I.net*100)/100;o.h=(c.kh222||[]).length;o.last=c.kh222[c.kh222.length-1];
+	for(let i=0;i<20;i++)crewWeek24(d);o.cap=c.kh222.length;o.noLine=kg222({line:"none",kw222:7});
+	o.b1=base222({kh222:[5,5,5]});o.b2=base222({kh222:[10,10,10,10,10,10,10,10,0,0,0,0]});o.b3=base222({kh222:[99,99,99,99,4,4,4,4,4,4,4,4,4,4,4,4]});
+	const D={k:"kg",va:60,vb:30,w:4,ba:10,bb:5};o.a=JSON.stringify(dkg222(D,"a"));o.b=JSON.stringify(dkg222(D,"b"));o.win=dval220(D,{}, "b")>dval220(D,{}, "a");o.show=dshow220(D,"b");return o;});
+T(r.kg>0&&r.kg===r.exp&&r.h===1&&r.last===r.kg&&r.cap===16&&r.noLine===7,"a crew's kilos a week follow from its line; the last 16 weeks are kept: "+JSON.stringify(r).slice(0,90));
+T(r.b1===0&&r.b2===10&&r.b3===4,"its own average: the best 8 of the last 12 weeks — slow weeks before the derby do not lower it; under 4 weeks there is none: "+r.b1+" "+r.b2+" "+r.b3);
+T(/"pct":50/.test(r.a)&&/"pct":50/.test(r.b)&&r.show==="30 kg (+50% on its own average)","60 kg on an average of 10 and 30 kg on an average of 5 are the same effort: "+r.show);
+r=await p.evaluate(()=>{const o={};const k="sla|"+Object.keys(FAC)[0];const v0=(G.dmg||{})[k]||0;dmgAdd("sla",Object.keys(FAC)[0],.25);o.d=Math.round((G.dmg[k]-v0)*100)/100;o.sel=!document.querySelector('[data-dm220]');
+	const s=JSON.parse(JSON.stringify(G));s.sc24.crews.forEach(c=>delete c.kh222);if(s.v220)s.v220.dm="cash";try{const U=upgrade(s);o.old=true;}catch(x){o.old="ERR "+x.message;}o.tut=/THE DERBY IN KILOS/.test(TUTOR["crew|Bone 17 Tree"]);return o;});
+T(r.d===.25,"dmgAdd exists: a rival charged with a job weakens his faction in the district: "+r.d);
+T(r.old===true&&r.tut,"an old save loads; the ⓘ explains it");
+T(errs.length===0,"page errors: "+errs.join(" | "));
+console.log(`v222 @${H}: ${ok} ok, ${bad} failed`);await b.close();process.exit(bad?1:0);})();

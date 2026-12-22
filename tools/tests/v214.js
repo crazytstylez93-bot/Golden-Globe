@@ -1,0 +1,34 @@
+// v214 (Session 115): the bonus is a meeting of the city's crews, handed over by the leadership; the respect of a title.
+// Crews, seats and loyalty are set by hand; nothing is left to luck.
+const {chromium}=require('playwright');const path=require('path');
+const URL='file://'+path.resolve(__dirname,'../../GOLDEN_GLOBE.html');
+(async()=>{const H=+(process.env.H||1440);const b=await chromium.launch();let ok=0,bad=0;const T=(c,m)=>{if(c)ok++;else{bad++;console.log("FAIL "+m);}};
+const errs=[];const c=await b.newContext({viewport:{width:2560,height:H}});const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message.slice(0,160)));
+await p.goto(URL);await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(800);
+await p.evaluate(()=>{pause();const m=document.querySelector('#modal .ch');if(m)m.click();document.querySelector('#modal').classList.remove('on');storyShow=function(){};storyDaily=function(){};adopt24=function(){};
+	v130Fix().mig=1;const D=DISTRICTS.filter(d=>city79(d.id)==="Los Angeles").slice(0,4).map(d=>d.id);
+	window.C214=D.map((dist,i)=>{const h=hand24("enforcer",dist),dl=[0,1].map(()=>hand24("dealer",dist)),lo=hand24("lookout",dist);const c={id:"t214_"+i,dist,trap:"own_h24",line:"none",prod:"coke",pur:1,tier:1,hustler:h,dealers:dl,lookout:lo,xp:0,lvl:1,wk:0,earnM:0,earnW:0,fx:1,why:"",day:0};G.sc24.crews.push(c);return c;});
+	[...C214].forEach(c=>[c.hustler,...c.dealers,c.lookout].forEach(n=>{G.recruits[n].loy=50;}));const V=v212Fix();C214.forEach((c,i)=>{V.out[c.id]=(4-i)*100000;});V.yr=dateOf(Math.floor(G.t)).y;STC212=null;G.cash=5e6;G.dirty=5e6;
+	window.LT214=hand24("enforcer",D[0]);G.recruits[LT214].loy=50;G.sc24.lt[D[0]]=LT214;});
+console.log("seed "+await p.evaluate(()=>G.seed));let r;
+r=await p.evaluate(()=>{const o={st:G.v214===undefined},c=C214[0];o.hands=hands214(c).map(x=>x.r+":"+(x.n===LT214)).join(",");o.self=hands214(c).some(x=>[c.hustler,...c.dealers,c.lookout].includes(x.n));
+	bonus213(c.id);const m=document.querySelector('#modal');o.by=(m.querySelector('.by214')||{innerText:""}).innerText;o.flav=/whole city hears|envelope|night out/.test(m.innerText);o.tiles=[...m.querySelectorAll('.bt213')].map(t=>t.children.length).join("");m.classList.remove('on');STK32.length=0;
+	bonus213(C214[1].id);o.by2=(m.querySelector('.by214')||{innerText:""}).innerText;m.classList.remove('on');STK32.length=0;return o;});
+T(r.st&&/^Lieutenant:true/.test(r.hands)&&!r.self,"the lieutenant of the district gives the bonus when no crown or commander stands over the crew (v216); nobody hands it to himself: "+r.hands);
+T(/At the meeting of the \d+ crews of Los Angeles: given by Lieutenant /.test(r.by)&&/other crews see it/.test(r.by)&&!r.flav,"the popup says who hands it over at the meeting of the city's crews; no flavour lines: "+r.by.slice(0,110));
+T(/your own hand/.test(r.by2),"a crew with nobody over it: by your own hand");
+r=await p.evaluate(()=>{const o={},c=C214[0],other=C214[2],on=other.dealers[0];const l0=G.recruits[on].loy,b0=(G.v50.ly[on]||{}).b||0,r0=resp214(LT214,"b").v,ly0=loyO50(LT214,"b");o.ok=give213(c.id,"x");
+	o.seen=G.recruits[on].loy-l0;o.seenB=((G.v50.ly[on]||{}).b||0)-b0;o.own=G.recruits[c.dealers[0]].loy;o.h=G.v214.h[LT214];o.r=resp214(LT214,"b").v-r0;o.ly=loyO50(LT214,"b")-ly0;
+	G.v213.b={};for(let i=0;i<6;i++){G.v213.b={};give213(c.id,"x");}o.cap=G.v214.h[LT214];return o;});
+T(r.ok&&r.seen===1&&r.seenB===1&&r.own===59,"the other crews of the city see it (loyalty +1); the crew itself gets the bonus's own: "+JSON.stringify(r));
+T(r.h===4&&r.r===4&&r.ly>=4&&r.cap===10,"the one who hands it over gains the name with the crews — up to a cap: "+JSON.stringify({h:r.h,r:r.r,ly:r.ly,cap:r.cap}));
+r=await p.evaluate(async()=>{const o={},c=C214[1];o.hu=resp214(c.hustler,"b");o.dealer=resp214(c.dealers[0],"b").v;o.lt=resp214(LT214,"b").u;o.luis=loyO50("Luis Virelli","b");
+	const n=c.hustler;RC214=null;const withR=loyO50(n,"b");const sv=V214.per;V214.per=0;RC214=null;const without=loyO50(n,"b");V214.per=sv;RC214=null;o.diff=withR-without;
+	const fam=members50("h");o.h=fam.map(x=>rung50(x,"h")+":"+resp214(x,"h").u).join(",");o.txt=respTxt214(n);pf40(n);await new Promise(r=>setTimeout(r,600));o.pf=(document.querySelector('#modal .rs214')||{innerText:""}).innerText;document.querySelector('#modal').classList.remove('on');STK32.length=0;
+	const s=JSON.parse(JSON.stringify(G));delete s.v214;try{const U=upgrade(s);o.old=!(U||s).v214;}catch(x){o.old="ERR "+x.message;}o.tut=/THE MEETING AND THE TITLE/.test(TUTOR["crew|Bone 17 Tree"]);return o;});
+T(r.hu.u===3&&r.hu.v===4&&r.dealer===0&&r.lt===4,"a title is respected by those under it: a hustler by his crew, a lieutenant by his set, a dealer by nobody: "+JSON.stringify([r.hu,r.dealer,r.lt]));
+T(r.diff===4,"the respect makes the holder surer of the house (+"+r.diff+")");
+T(/Bone 17: \+4 \(3 under/.test(r.txt)&&/Bone 17/.test(r.pf),"the person's page says it: "+r.pf);
+T(r.old===true&&r.tut,"an old save loads; the ⓘ explains it");
+T(errs.length===0,"page errors: "+errs.join(" | "));
+console.log(`v214 @${H}: ${ok} ok, ${bad} failed`);await b.close();process.exit(bad?1:0);})();

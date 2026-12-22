@@ -39,7 +39,7 @@ r=await p.evaluate(()=>{G.rel.eme=15;cut34();const d=DISTRICTS.find(x=>_rr34(x.i
 await p.screenshot({path:'shots/v34_eme.png'});
 /* 7. officials: new seats, the rank popup, approach */
 r=await p.evaluate(()=>{const roles=["plt","dchief","sdep","usher","appj","supj","fbiag","atf","deasac","atfsac","deaadm","fbidir","cia","ciadd","ciast","circ","scotus"];const miss=roles.filter(x=>!W2.bribes.some(b=>b.role===x));
-	offRole34("chief");const rows=$$("#modal table.t tr").length-1;const id=W2.bribes.find(b=>b.role==="sdep"&&!b.honest).id;approach(id);const cities=new Set(W2.bribes.filter(b=>b.role==="chief"&&b.scope.startsWith("c:")).map(b=>b.scope)).size;return {miss,rows,cities,pay:onPay(id)};});
+	offRole34("chief");/* v210: the file shows the rows its popup holds and says how many there are */const mo210=$("#modal .mo210"),rows=mo210?+mo210.textContent.replace(/,/g,"").match(/of (\d+)/)[1]:$$("#modal table.t tr").length-1;const id=W2.bribes.find(b=>b.role==="sdep"&&!b.honest).id;approach(id);const cities=new Set(W2.bribes.filter(b=>b.role==="chief"&&b.scope.startsWith("c:")).map(b=>b.scope)).size;return {miss,rows,cities,pay:onPay(id)};});
 console.log(JSON.stringify(r));ok(!r.miss.length,"17 new ranks in the payroll");/* v90: every city has its chief now (21 US hubs + the cities abroad + Santa Ana) */ok(r.rows===r.cities&&r.rows>=21,"chief of police: one per city ("+r.rows+")");ok(r.pay,"a sheriff's deputy takes the envelope");
 await p.screenshot({path:'shots/v34_off.png'});
 /* 8. blackmail */

@@ -2,6 +2,10 @@
 
 Things for the owner to judge in the game, newest first, and every [PROPOSED] number waiting for his word. Moved out of `HANDOVER.md` on 2026-12-10 (Session 71), verbatim. `HANDOVER.md` keeps only the points of the newest sessions; a point answered by the owner is ticked here with a dated line, never deleted. Search it by version (`grep -n "v122" docs/OPEN_POINTS.md`), never read it whole.
 
+<!-- moved from HANDOVER.md on 2026-12-22 (Session 115), verbatim -->
+- [ ] **v208:** someone who moves out alone can get a home that is too good (my proposal: the cheapest step) — not decided. The numbers in `V208` are [PROPOSED]. Who wants a home for a grown child (`V208.will`) is the session's choice. A home's place is free (any state, any city); only the homes the game makes by itself stay in California. A home of somebody outside the family shows spouse and children only when their family is known.
+- [ ] **v207:** the numbers in `V207` are [PROPOSED]. Not built from the plan: a loan of a place or a car, a favour for the hospital or a lawyer (only bail), an ear that brings new people from business (it thickens the books instead).
+- [ ] **v206:** the numbers in `V206` are [PROPOSED]; a clean face in an emptied seat is the ordinary seat picker (no button of its own).
 - [ ] **v205:** the numbers in `V205` are [PROPOSED]; the tiles PROMOTE / HOLDINGS / BONE 17 / LA CATTEDRALE are hidden, not removed (their panels still open from the job card).
 - [ ] **The farm towns (v145–v147):** click a town on the map (Tirana): the city page names 🎴 the cartels that fit and 🔪 its own outfits (a name opens the outfit). **The owner paints a map for each town next: `docs/FARM_TOWNS.md` (22 countries, 34 cities, 7 without a map since v156).** A painted town gets districts, real streets and a home district for each outfit (the row keeps its id; only `home` is filled). **My calls [PROPOSED]:** which cartels fit which town; each outfit's strength; the eight crews marked † carry a real place's name (no documented name found); the street names by language; a cartel that only *fits* a town has no people there yet; the lists rule (`far147`; with an empire in every farm town the Kingpins room would overflow: open). **Seen, not changed:** a town without a map takes its streets from its language's list (a Reggio Calabria set on a Naples street) until its map is painted. **If Los Angeles shows no painting on your computer:** keep the zip's `images` folder next to the game file.
 - [ ] **People live on (v165, Session 95):** hire a few men, run some months: a 🪑 ask to retire, a 🕯️ failing official, a 💍 wedding, a 🙏 ask — open the person's file (the box heads FAMILY). **Decide:** can people die of old age? (my default: yes — officials always with an alert first, strangers of 75+, never our own men). **My calls [PROPOSED]:** every number in `V165` (`docs/DECISIONS.md`).
@@ -495,3 +499,32 @@ Things for the owner to judge in the game, newest first, and every [PROPOSED] nu
 ## The colourings (v176) — moved from the handover at v205
 
 - [ ] **The colourings (v176, Session 106):** open the map, the panel's 🗺️ FILTERS › 👑 Empire or 💊 Street Crews › 🎨 Colour the map; zoom out and in. **My calls [PROPOSED]:** the tint 0.14 → 0.6; presence = half ground, half market, 0 % with nothing (the owner's rule; the halves are my call); Bone 17's ground = its control share, its market = its crews' kilos; La Cattedrale's ground = its buildings against the district's room, its market = every kilo of ours there, a large deal spread over the client's districts by the client's hold; upwards by people (an open city = 8 districts); kilos = the larger of last month and this month so far; markets outside the 22 hub cities are Los Angeles's by size (designer drugs at half); above a city only areas with something of ours carry a number. **Said plainly:** Bone 17's overlay is empty abroad until v177; a low share is a faint tint on the coloured Los Angeles poster (the number carries it); Bone 17's ground stays small against the gangs (three houses in South Los Angeles are about 3 %); on the United States map California's number stands behind the open panel. **Decide for v177:** when may a Bone 17 chapter open abroad? (my default: once La Cattedrale has a building in that city).
+
+## Real consequences; the rest of the game — ideas given at the end of Session 115 (2026-12-22), not built
+
+The owner asked how to make consequences real ("A feud never costs you a corner, a crew or a man") and how to move the rest of the game ("All of this sits on the street arm"). He takes the lists into a new chat; nothing is chosen yet.
+
+**Real consequences**
+- [ ] 1. A feud escalates in steps: a beating (a man hurt, off the corner), a shooting (a man can die), a crew war (both crews stop selling); each step raises the district's heat. *(recommended first)*
+- [ ] 2. The table's rulings take something: the corner goes to the other crew, the hustler is demoted, the crew is broken up, the landlord or guard is replaced, exile to another city. *(recommended first)*
+- [ ] 3. A wrong ruling has a victim: the man punished wrongly may talk to the police, walk to a rival with his customers, or come for his accuser.
+- [ ] 4. A jealous dealer who walks takes customers with him and may work for a rival in the district.
+- [ ] 5. Favouritism splits a city: the other crews stop cooperating; their lieutenant asks to be moved.
+- [ ] 6. A failing leader costs money: his crews sell less and skim more; ignored, the best crew leaves his district.
+- [ ] 7. Loyalty has a floor that breaks: below it a crew member skims, informs or deserts.
+
+**The rest of the game**
+- [ ] La Cattedrale 1. The table hears more: disputes between capos, a made man accused of skimming, a Holdings manager caught stealing. *(recommended)*
+- [ ] La Cattedrale 2. Underboss and consigliere gain a record: was their advice at the table right?
+- [ ] La Cattedrale 3. A name in Bone 17 makes a hustler a candidate for made man.
+- [ ] Holdings 4. A gold or platinum hustler can be given a front job in a branch. *(recommended)*
+- [ ] Holdings 5. A league for the branch managers, by profit.
+- [ ] Holdings 6. Gifts are bought through our own dealerships and jewellers.
+- [ ] Law 7. A beating, a shooting, a crew war and a man who turned leave a trail for the detectives (`trail140`). *(recommended)*
+- [ ] Law 8. Everyone who sat at a sit-down knows the ruling; arrested later, he can trade it.
+- [ ] Law 9. A district with no open incident draws less police attention.
+- [ ] Rivals 10. Rivals feed on our feuds: a better deal for the losing crew, a tip about the winning one, a move on a corner while two crews fight. *(recommended)*
+- [ ] Rivals 11. Rivals have their own league: a rival gang can have a star crew.
+- [ ] Rivals 12. A derby across the line in a contested district; the winner takes the corner.
+
+**Recommended order:** consequences 1 + 2 → law 7 + rivals 10 → La Cattedrale 1 + Holdings 4. Before the third: play a year; every number of `V212`–`V222` is [PROPOSED] and none was played.

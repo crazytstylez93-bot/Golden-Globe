@@ -2,6 +2,26 @@
 
 Everything that stood in `HANDOVER.md` before 2026-12-10 (Session 71) and is history: the state of every earlier session, the roads ahead (all built), the owner's lists (built). Moved here verbatim; nothing was deleted. Search it, never read it whole. The full notes of each version are in `docs/SESSION_NOTES.md`.
 
+## Earlier state (Session 115, v213–v216; moved here with v222)
+
+**v213 (Session 115; on the work branch, not in `main`):** a bonus by hand for a medal crew, once a month, four sizes by place (loyalty to both houses, a favour owed by every member: `give213`, `bonus213`), and a home for a champion of the Hall of Fame (`champ213` → v208's gift).
+
+**v214 (Session 115; on the work branch, not in `main`):** the bonus is a meeting of the city's crews, handed over by the leadership over the crew (`hands214`, `meet214`), and a title is respected by everyone under it (`under214`, `resp214`, a `loyO50` wrapper, 🎖️ on the person's page).
+
+**v215 (Session 115; on the work branch, not in `main`):** rivals and idols — every crew looks at the medal crews above it in its city (`feel215`, `looks215`, `week215`); a bonus seen sharpens the grudge (`bonus215`).
+
+**v216 (Session 115; on the work branch, not in `main`):** the leaders over a good crew — the weekly cut and the year's share (`week216`, a `close212` wrapper), the medals under a rank (`medals216`), the names on the champion's card (`ld216`), the City Crown gives the bonus and asks for one on the 15th (`giver216`, `ask216`).
+
+## Earlier state (Session 115, v209–v212; moved here with v218)
+
+**v212 (Session 115; on the work branch, not in `main`):** the league of the crews — a city's crews placed by their output of the year, platinum / gold / silver / bronze borders, more on the cut, faster learning, more loyalty to both houses; on 1 January the bonus and gold and platinum into Hall of Fame › 🏆 Champions by year (`stand212`, `week212`, `close212`, `hall212`); ⬇ PICTURE PROMPTS saves a prompt and a file name for everyone in our employ without a picture and for the champions' group pictures (`prompts212`).
+
+**v211 (Session 115; on the work branch, not in `main`):** the owner's three pictures — the Bone 17 Tree's crew boxes lined in purple, gold for the hustler with the most best months (his crew learns faster: `top211`, `V211.xp`); the Wall twenty people at a time, list left and portraits in the middle (`wall211`, `FILL79.wl211`); a legend of the skill icons on Recruit, By Job, The List, Prison List, Poaching (`legend211`).
+
+**v210 (Session 115; on the work branch, not in `main`):** the repair version — the eighteen breaks of the look-over (`docs/AUDIT_SESSION_115.md` › 1): a large game keeps every page on one view (the tree's city drop-down, the Wall's grouped seats, Capos and Commanders, The Flow's city chips, the name by place, an official's file), the Stock Market shows chart and list together, and the small ones (a raw number, cut names, "????", the Menu, a wrong path, a notice that stayed open).
+
+**v209 (Session 115; on the work branch, not in `main`):** the Papal seat — somebody else can sit at the head of La Cattedrale. `head209()` is who leads (the head, else the regent, else Luis); `don195()` and `head208()` read it. A head who dies: the oldest grown son the same day, else the Consigliere as regent and the council's vote 7–28 days later (`succeed209`, `elect209`). In life: an age to step down at (`setRet209`) and 👑 the seat by word (`give209` through `seat98`). ⛪ THE SEAT under the Pope's frame (`seatPop209`); stories `don209`, `smoke209`, `ret209`. Before it Luis could die of old age and leave no head.
+
 ## Earlier state (Session 114, v197–v205; moved here with v208)
 
 **v205:** a file's right side is SOCIAL · WHO THEY VOUCH FOR · ONE job tile · ESTATE (`post205`); GIVE A JOB → a house (`give205`) → the job; the job card `job205` (what they run, promote, fire); five ways to fire (`fire205`: let go, retire with honour, banish, abduct, kill — family too, a child never). **v204:** introductions (`vouch204`), where loyalty comes from (`why204`), the oath card, who drifts, the pull meter. **v202–v203:** loyalty to the Don, the outfit badge `chip203` (`docs/CODE_MAP.md`). **v201:** Group 13 — 142 of 847 leaders painted; a leader who shares a name has a file of his seat (`oc201`); the 705 prompts wait in `docs/reference/group13/`. **v197–v200:** the tab check's repairs, the quiet rooms, less text and the room paintings, things in motion (`BUILD_ID`: **a version sets it**). The longer text: `docs/HANDOVER_ARCHIVE.md` › "Session 114, v197–v199".
@@ -768,3 +788,7 @@ Every version: no sideways scrolling at 2560 (Golden Rule, Session 18), old save
 ## v183–v186 in short (moved from the handover at v205)
 
 v183 / v184: a file and a story poster show their picture whole. v185: people's pictures (`images/people/`, 1000×1200, `<name>.webp`, and pools `pool_…_01.webp`), the picture book's views 🏠 BUILDINGS BY TYPE and 👤 PEOPLE, the opening story's row, cards for a first house (city / state / country / continent) and a city's hold passing 25 · 50 · 75 · 100 %. **v186: the same people in every new game** (the organisations' trees, the street bosses, height · skin · hair · age) so a leader's portrait by name stays right; a running save keeps its own people.
+
+## v206–v208 (Session 114; moved here in Session 115)
+
+**v208 (Session 114, newest; in `main`):** homes — everyone has an address (`home208`, derived, never stored); a file's 🏠 chip and ESTATE open the home (`homePop208`: the plate, who lives under the roof); 🎁 BUY THEM A HOME (`giftPop208` → `gift208`: state › city › district, every estate of `PROP22`, twelve reasons or none — `WHY208`, `believe208`); grown children move out (`moveDay208`). **The favour plan (`docs/FAVOUR_PLAN.md`) is complete.** **v207:** favours — one ledger (`add207`, `led207`; Family & Crew › People › 🤝 Favours), favours that come by themselves, calling in (`WHAT207`, `call207`), the rat caught and spared (`catch207`, `ratDo207`), ears (`ear207`, `ask207`; Underworld › Meeting Rooms › 👂 Ears). **v206:** the bridge — one of ours who stands in a police file and holds a legal seat ties that seat to the file in four steps, by position (`seats206`, `scan206`, `step206`; Finances › Cases › a file › 🌉 THE BRIDGE; 🚪 OFF THE PAPER, ⚖️ A ROGUE EMPLOYEE; the mark 🌉 on the job card). **v197–v205:** `docs/HANDOVER_ARCHIVE.md` › "v197–v205".
