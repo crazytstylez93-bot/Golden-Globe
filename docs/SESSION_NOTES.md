@@ -3601,3 +3601,23 @@ Every area of the map in view — continent, country, state / province, city (a 
 - **The docs check:** `docs/DESIGN.md`, `docs/POPUPS.md`, `docs/ALERTS.md`, `docs/PEOPLE.md` got their v205–v208 lines; `docs/FILES.md` names every doc (20 were missing); recipes for v207 and v208 in the code map; five reference pictures `docs/reference/v62/v208_*.jpg`.
 - **Merged into `main` on the owner's word.**
 
+
+## Session 115 — v209: the Papal seat (somebody else can sit at the head of La Cattedrale)
+
+**The owner:** "The succession is his oldest son or if he has no son then temporarily his consigliere and then the game randomly votes within a month a new successor amongst la cattedrale consigliere, underboss and the capos. One of these becomes the new head of the family. This is only when Luis dies, otherwise he can just retire at an old age that he chooses and give the position by his own word."
+
+**Found first:** Luis could already die of old age (the family's monthly roll from v23a has no exception for him; with the fixed seed it falls when he is 58) and the game then ran on with a dead Don and no successor. v209 is also that repair.
+
+**What changed.**
+- **One chair.** `head209()` is who leads today: the head, else the regent, else Luis. `don195()` (the Chair of the non-profits) and `head208()` (the buyer of a home) read it, as do the Pope's frame on the Organigram, the first chair of the old sit-down table (`chairs76`), the rank line (`rank25`) and the titles (`titles24`).
+- **A head who dies** (`succeed209`, noticed by `tick209` the day after, whatever killed him): his oldest grown son sits the same day (`sons209`: a son in the family book, 18 or older, alive; a son who will not join is passed over for the next). With no grown son the Consigliere holds the keys (`regent209`) and the council votes 7 to 28 days later (`elect209`): the Consigliere, the Underboss and every capo have the same chance, by a seeded draw (`frac(G.seed,"vote209",…)`).
+- **A head who lives:** an age to step down at (`setRet209`, 50 to 95, never younger than today); on that birthday the story "The Day You Chose" asks once — name who sits, one more year, five more years, or no age. And 👑 GIVE THE SEAT BY MY WORD at any time (`give209` through the ordinary seat picker, golden rules 20 and 26): only a child, a dead person, a person truly away and an empty chair before the vote stop the hand.
+- **Whoever takes the chair** is sworn in if he was not made (`word129`), leaves the seat he held (`unseat46`) and any post (`pull129`).
+- **The popup** ⛪ THE SEAT (under the Pope's frame, Family & Crew › La Cattedrale › Organigram): who sits and since when · the line if he dies (son, regent, the council with each name's chance) · stepping down · who sat before. Three stories with four choices each (`don209` The Empty Chair, `smoke209` White Smoke, `ret209` The Day You Chose), two needs (`vote209`, `ret209`; GO opens the popup and lights the button), a whisper and a tip.
+- **Luis afterwards:** stepped down, he stays in the family and the crew as he was, with the line "The founder — stepped down"; he can be given the chair back. Dead, his line reads "The founder of La Cattedrale".
+
+**My calls (to judge; the numbers are `V209`, [PROPOSED]):** the earliest age to step down is 50, the latest 95; the vote falls 7 to 28 days after the death; every council member has the same chance (the owner said "randomly"); with no Consigliere the Underboss holds the keys, then the longest-seated capo; with no council at all the best made man takes the chair (then the best of the crew, then the oldest of the blood), so the house is never left without a head; during the regency the chair cannot be given by hand (the owner's vote decides), afterwards it can again; the same rule holds when a later head dies, not only Luis; a son who is under 18 does not count and does not get the chair later when he comes of age; a man in prison can be voted in; the funeral and the first-day choices and their numbers.
+
+**Not built, said plainly:** the rest of the game still says "Luis" where it means the player (about 330 places: the page titles, Luis's own account, his house, texts of older stories, the first chair of the newer sit-down table `chairs107`, "the man at the top" in a police file). With Luis dead or stepped down those lines are not wrong for the house, but they do not yet name the new head. Loyalty is still one number, not re-set for a new head. A head who is not Luis cannot be sent on a job in Luis's place.
+
+**Tests.** `v209.js` (32 checks, both heights; in group `people`): every case above, each scenario in its own new game; the vote's draw is fixed in the test. `dup.js` 0 (twice), `reach.js` only the three kept names.

@@ -17962,7 +17962,7 @@ cattTree26=function(){const made=G.crew.filter(n=>G.made[n]),post=t=>frame26(v10
 		<div class="cpr43c">${caps.join("")}<div class="hn26 add43c" data-cpadd43c="1"><div class="fr26 pl43c">＋</div><b>A new capo</b><span class="sb26">another seat at the table</span></div></div>`;
 	const crowns=cities43c().map(c=>frame26(crown43c(c),"City Crown "+cshort43c(c),c+" · the street arm",lzSel43c("data-cr43c",c,crown43c(c),"crew")));
 	const b17=li(`<div class="dv26"><span>🦴</span><b>Bone 17</b></div>`,[li(`<div class="cg43c">${crowns.join("")}</div>`)]);
-	return `<div class="pa26"><div class="ttl26">LA CATTEDRALE<small>THE HIERARCHY</small></div><div class="tw26"><ul class="tree26">`+li(frame26("Luis Virelli","Gino il Seduto","The Pope — founder","",true),[li(pair,[...divs,b17])])+`</ul></div>
+	return `<div class="pa26"><div class="ttl26">LA CATTEDRALE<small>THE HIERARCHY</small></div><div class="tw26"><ul class="tree26">`+li(frame26(don195(),"Gino il Seduto",don195()==="Luis Virelli"?"The Pope — founder":typeof seated209==="function"&&!seated209()?"Regent — the chair is empty":"The Pope",typeof seatPop209==="function"?`<button class="btn62 st209" data-st209="1">⛪ THE SEAT</button>`:"",true)/* v209 (in place) */,[li(pair,[...divs,b17])])+`</ul></div>
 		<div class="ops26"><div class="opl26">MADE MEN & SOLDIERS</div><div class="opr26">${soldiers.map(n=>frame26(n,"Made man","")).join("")}${G.crew.filter(n=>n!=="Luis Virelli"&&!G.made[n]&&crewStatus(n)!=="dead").slice(0,14).map(n=>`<div class="hn26 op" data-p24="${esc(n)}"><div class="fr26 sm">${sil26()}</div><span class="nm26">${esc(short22(n))}</span></div>`).join("")}</div></div></div>`;};
 const _pb43c=ORIG26.bind.crew; ORIG26.bind.crew=function(s){if(_pb43c)_pb43c(s);try{
 	if(s==="Organigram"){$$("[data-cp43c]").forEach(x=>x.onchange=()=>do43c("capo",+x.dataset.cp43c,x.value));$$("[data-cpc43c]").forEach(x=>x.onchange=()=>do43c("capoCity",+x.dataset.cpc43c,x.value));
@@ -23861,7 +23861,7 @@ const bgPop76=stack32(bgPop76raw,n=>"bg76:"+n);
 {const _c=card65;card65=function(r){let h=_c.apply(this,arguments);try{let rk="";try{const t=titles24(r.n)[0];if(t)rk=`<i class="rk76" title="${esc(t[1])}">${t[0]}</i>`;}catch(e){}
 	h=h.replace(/<span class="av62"[^>]*>[^<]*<\/span>/,`<span class="av62 fa76">${face75(r.n)}${rk}</span>`);}catch(e){}return h;};}
 /* the Council: twelve chairs round the table */
-function chairs76(){const seat=(s,i)=>{const a=(i/12)*Math.PI*2-Math.PI/2,x=50+44*Math.cos(a),y=50+38*Math.sin(a);let h="";try{h=i===0?"Luis Virelli":v10HC(s)||"";}catch(e){}
+function chairs76(){const seat=(s,i)=>{const a=(i/12)*Math.PI*2-Math.PI/2,x=50+44*Math.cos(a),y=50+38*Math.sin(a);let h="";try{h=i===0?don195():v10HC(s)||"";}catch(e){}
 	return `<button class="ch76${h?"":" vac"}${i===0?" pope":""}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%" ${h?`data-p24="${esc(h)}"`:`data-go71="crew|Organigram"`} data-tip="${esc(s+(h?" — "+h:" — empty: fill the seat on the Organigram"))}"><span class="cf76">${h?face75(h):"🕯️"}</span><b>${esc(s)}</b></button>`;};
 	let open=0;try{open=G.v46.ch.filter(c=>c.st==="open").length;}catch(e){}
 	return `<div class="cc76"><div class="tb76"><i>⚖️</i><b>${open}</b><small>waiting</small></div>${CHAIR46.map(seat).join("")}</div>`;}
@@ -44069,7 +44069,7 @@ const SX194={relief194:["After the Storm","a coastal town the morning after a hu
 {const _r=rows187;rows187=function(){return _r.apply(this,arguments).concat(Object.keys(SX194).map(k=>({k:"story_"+k,n:"Non-profits · "+SX194[k][0],d:SX194[k][1]})));};}
 /* ===================== end v194 ===================== */
 /* ===== v195: the board is the house's own — the Don chairs every non-profit, Il Notaio keeps their books, only the public face is chosen ===== */
-function don195(){return "Luis Virelli";}/* who leads La Cattedrale */
+function don195(){return typeof head209==="function"?head209():"Luis Virelli";/* v209 (in place): whoever leads today */}/* who leads La Cattedrale */
 function fixed195(k){return k==="chair192"?don195():k==="treas192"?(v10HC("Il Notaio")||null):undefined;}
 function seatLine195(k,X){return k==="chair192"?`<span class="fx195">👑 Always the head of La Cattedrale</span>`:X.n?`<span class="fx195">⛪ Il Notaio of La Cattedrale</span>`:`<button class="buy g" data-go195="1" data-tip="The treasurer of every non-profit is Il Notaio of the High Command. Seat one there.">🪑 SEAT IL NOTAIO</button>`;}
 {const _t=titles24;titles24=function(n){const out=_t.apply(this,arguments);try{const m=G.v192&&G.v192.np?G.v192.np.length:0;if(Array.isArray(out)&&m)BOARD192.forEach(P=>{if(fixed195(P[0])===n)out.push([P[1],P[2]+" of the Foundation's non-profits ("+m+")",0]);});}catch(e){}return out;};}
@@ -44934,7 +44934,7 @@ function tick208(day){const V=v208Fix();if(V.last===day)return;V.last=day;try{ti
 {const _d=dayTick;dayTick=function(day){_d.apply(this,arguments);if(MAPWIN)return;try{tick208(day);}catch(e){console.warn("v208",e);}};}
 /* ---------- the gift ---------- */
 /* the head of the family is the head of La Cattedrale: whoever sits in the Papal seat, else Luis */
-function head208(){try{const e=Object.entries(G.hc||{}).find(([k,v])=>/Seduto/i.test(k)&&v);if(e&&e[1]!=="Luis Virelli"&&(G.crew.includes(e[1])||(G.fam22.p[e[1]]&&G.fam22.p[e[1]].dd==null)))return e[1];}catch(e){}return "Luis Virelli";}
+function head208(){if(typeof head209==="function")return head209();/* v209 (in place) */try{const e=Object.entries(G.hc||{}).find(([k,v])=>/Seduto/i.test(k)&&v);if(e&&e[1]!=="Luis Virelli"&&(G.crew.includes(e[1])||(G.fam22.p[e[1]]&&G.fam22.p[e[1]].dd==null)))return e[1];}catch(e){}return "Luis Virelli";}
 /* loyalty: the family's unset loyalty reads 80 (trust22), everyone else's 50 */
 function loy208(n){try{const R=(G.recruits||{})[n];if(R&&G.crew.includes(n))return R.loy||50;if(G.trust[n]==null&&G.fam22.p[n])return trust22(n);}catch(e){}return trustOf32(n);}
 function addLoy208(n,d){try{const R=(G.recruits||{})[n];if(!(R&&G.crew.includes(n))&&G.trust[n]==null&&G.fam22.p[n])G.trust[n]=trust22(n);}catch(e){}addTrust32(n,d);}
@@ -45033,6 +45033,122 @@ DEAL72.push(["[data-gf208]",b=>{const S=GS208;if(!S||!S.r)return null;const pric
 	return {ic:"🎁",kick:"A HOME",title:short22(S.n),who:row208(S.k,S.tr)[1]+" · "+I.n+(I.city!==I.n?", "+I.city:""),lines:[["The house",price]],pay:price,tiles:[["You say",W[2]],["Believed",asks?p+" in 100":"never asks"],["If believed","loyalty +"+V208.gift.loy[g]+", a favour"],["If not","loyalty −"+V208.gift.cold.loy+", Respect −"+V208.gift.cold.resp]].concat((()=>{try{const P=G.fam22.p[S.n];if(!P||!G.v44||!dep208(P))return [];const a=wants208(S.n),q=let208(S.n,S.u);return a.ok&&q.ok?[]:[["👑 By my word",(a.ok?"":first22(S.n)+" does not want to go")+(a.ok||q.ok?"":" · ")+(q.ok?"":"the parents say no")]];}catch(e){return [];}})()),ok:"HAND OVER THE KEYS"};}]);
 try{["crew|Favours","crew|Family"].forEach(k=>{if(TUTOR[k]&&TUTOR[k].indexOf("HOMES.")<0)TUTOR[k]+="\n"+HOW208;});}catch(e){}
 /* ===================== end v208 ===================== */
+/* ===================== GOLDEN GLOBE — v209: THE PAPAL SEAT — somebody else can sit at the head of La Cattedrale =====================
+   Owner (Session 115): "The succession is his oldest son or if he has no son then temporarily his consigliere and then the game
+   randomly votes within a month a new successor amongst la cattedrale consigliere, underboss and the capos. One of these becomes
+   the new head of the family. This is only when Luis dies, otherwise he can just retire at an old age that he chooses and give
+   the position by his own word."
+   - `head209()` is who leads today (the head, else the regent, else Luis); `don195()` and `head208()` read it (in place).
+   - A head who dies: his oldest grown son sits at once; with no son the Consigliere holds the keys and the council (Consigliere,
+     Underboss, the capos) votes within a month — one of them, by a seeded draw.
+   - A head who lives: an age to retire at (asked on that birthday), and the seat given by word at any time (golden rule 26).
+   State `G.v209` through the lazy `v209Fix()`; old saves load by themselves (a Luis who already died is succeeded on the next day).
+   A child never sits (the Family Firewall, through `word129` and `adult22`). Numbers `V209` [PROPOSED]. */
+const V209={min:50,max:95,vote:[7,28],hist:24};
+const SEAT209="Gino il Seduto";
+const HOW209="THE PAPAL SEAT. One chair leads La Cattedrale. While its holder lives, he can name the age he steps down at (from "+V209.min+" up) — on that birthday the game asks who sits next — and 👑 GIVE THE SEAT BY MY WORD hands it to anyone at any time. When the holder dies, his oldest grown son sits down the same day. With no grown son the Consigliere holds the keys (the Underboss if there is none), and within "+V209.vote[0]+" to "+V209.vote[1]+" days the council votes: the Consigliere, the Underboss and every capo have the same chance. Whoever takes the chair leaves the seat he held. The Chair of the non-profits and the buyer of a home follow the chair.";
+function v209Fix(){G.v209=G.v209||{head:"",since:0,how:"",luis:"",reg:"",vote:null,ret:null,hist:[]};return G.v209;}
+function gone209(n){try{if(!n)return true;const f=G.fam22&&G.fam22.p&&G.fam22.p[n];if(f&&f.dd!=null)return true;if(G.crew.includes(n)&&crewStatus(n)==="dead")return true;return !!dead53(n);}catch(e){return false;}}
+/* who leads today: the head, else the regent, else Luis */
+function head209(){const v=G.v209;if(v){if(v.head&&!gone209(v.head))return v.head;if(v.reg&&!gone209(v.reg))return v.reg;}return "Luis Virelli";}
+/* who really sits in the chair ("" while it stands empty) */
+function seated209(){const v=G.v209;if(v&&v.head)return gone209(v.head)?"":v.head;if(v&&(v.luis||v.vote))return "";return gone209("Luis Virelli")?"":"Luis Virelli";}
+function sons209(h){try{return Object.values(G.fam22.p).filter(c=>(c.par||[]).includes(h)&&c.dd==null&&adult22(c)&&gender53(c.n)==="m").sort((a,b)=>a.b-b.b||(a.n<b.n?-1:1)).map(c=>c.n);}catch(e){return [];}}
+function council209(){const out=[],add=n=>{if(n&&!gone209(n)&&!out.includes(n))out.push(n);};try{add(v10HC("Consigliere"));add(v10HC("Underboss"));capos43c().forEach(s=>add(s.n));}catch(e){}return out;}
+function regent209(){try{const c=v10HC("Consigliere")||v10HC("Underboss");if(c&&!gone209(c))return c;const cp=capos43c().filter(s=>s.n&&!gone209(s.n)).sort((a,b)=>(a.d||0)-(b.d||0))[0];return cp?cp.n:"";}catch(e){return "";}}
+/* nobody on the council: the best made man, then the best of the crew, then the oldest of the blood */
+function last209(){try{const M=G.crew.filter(n=>n!=="Luis Virelli"&&!gone209(n)&&ours46(n)).sort((a,b)=>((G.made||{})[b]?1:0)-((G.made||{})[a]?1:0)||v10LoyOf(b)-v10LoyOf(a)||(a<b?-1:1));if(M.length)return M[0];
+	const F=Object.values(G.fam22.p).filter(p=>adult22(p)&&p.n!=="Luis Virelli"&&p.from==="orig"&&!p.inl).sort((a,b)=>a.b-b.b);return F.length?F[0].n:"";}catch(e){return "";}}
+function past209(n,from,to,how){const v=v209Fix();v.hist.push({n,from,to,how});if(v.hist.length>V209.hist)v.hist.shift();}
+function sit209(n,how,day){const v=v209Fix();if(!n||gone209(n))return false;let ok=false;try{ok=word129(n,"made")!==false;}catch(e){console.warn("v209",e);}if(!ok||!G.crew.includes(n))return false;
+	try{unseat46(n);}catch(e){}try{pull129(n);}catch(e){}
+	if(n==="Luis Virelli"){v.head="";v.luis="";}else v.head=n;v.since=day;v.how=how;v.reg="";v.vote=null;v.ret=null;
+	log("ops","⛪ "+n+" sits in the Papal seat of La Cattedrale.");return true;}
+function succeed209(dead,day){const v=v209Fix();past209(dead,v.since||0,day,"died");if(dead==="Luis Virelli")v.luis="dead";v.head="";v.ret=null;v.reg="";v.vote=null;
+	let heir="";for(const s of sons209(dead)){if(sit209(s,"blood",day)){heir=s;break;}}
+	if(!heir){v.since=day;v.reg=regent209();v.vote={from:day,d:day+V209.vote[0]+Math.floor(frac(G.seed,"vd209",day)*(V209.vote[1]-V209.vote[0]+1))};}
+	try{alert({ic:"⛪",imp:1,cat:"story",title:heir?short22(heir)+" sits in the Papal seat":"The Papal seat stands empty",lines:heir?[short22(dead)+" is dead. His oldest son takes the first chair of the crypt the same day — blood before votes.","Whatever seat "+first22(heir)+" held is free again."]:[short22(dead)+" is dead and leaves no grown son."+(v.reg?" "+v.reg+" holds the keys until the council has voted.":" Nobody holds the keys."),"The Consigliere, the Underboss and the capos vote by "+fmtDate(v.vote.d,1)+". One of them will be the new Gino il Seduto."]});}catch(e){console.warn("v209",e);}
+	storyQueue("don209",0,{n:dead,heir,reg:v.reg,d:v.vote?v.vote.d:0});}
+function elect209(day){const v=v209Fix(),C=council209(),L=C.slice(),from=v.vote?v.vote.from:day;let n="";
+	while(L.length&&!n){const c=L.splice(Math.floor(frac(G.seed,"vote209",from,L.length)*L.length),1)[0];if(sit209(c,"vote",day))n=c;}
+	if(!n){const f=last209();if(f&&sit209(f,"vote",day))n=f;}
+	if(!n){v.vote={from,d:day+V209.vote[1]};return "";}
+	try{alert({ic:"🗳️",imp:1,cat:"story",title:"White smoke: "+short22(n)+" is Gino il Seduto",lines:[C.length>1?"The council voted in the crypt — "+C.length+" names, one chair.":C.length?"One name stood, and it was enough.":"No council sat; the house chose its strongest hand.","Whatever seat "+first22(n)+" held is free again."]});}catch(e){console.warn("v209",e);}
+	storyQueue("smoke209",0,{n,c:C});return n;}
+/* the seat given by word (golden rule 26): only the world decides — a child never, a person truly away, an empty chair before the vote */
+function give209(n){const v=v209Fix(),day=Math.floor(G.t),old=seated209(),from=v.since||0;if(!n||n===old)return false;
+	if(!old){toast("The chair stands empty — the council votes first.");return false;}
+	try{const a=away129(n);if(a){toast(short22(n)+" is "+a+" — the seat waits.");return false;}}catch(e){}
+	if(!sit209(n,"word",day))return false;past209(old,from,day,"stepped down");if(old==="Luis Virelli")v.luis="ret";
+	try{celebrate("APPOINTED");}catch(e){}
+	try{alert({ic:"⛪",imp:1,cat:"story",title:short22(n)+" sits in the Papal seat",lines:[short22(old)+" stood up from the first chair and gave it by his own word.","Loyalty is owed to the one who sits. Whatever seat "+first22(n)+" held is free again."]});}catch(e){}
+	return true;}
+function setRet209(age){const v=v209Fix(),s=seated209();if(!s)return;if(age==null){v.ret=null;return;}v.ret={age:clamp(Math.round(age),Math.max(V209.min,age44(s)+1),V209.max)};}
+function tick209(day){const v0=G.v209,h=v0&&v0.head?v0.head:(v0&&(v0.luis==="dead"||v0.vote)?"":"Luis Virelli");
+	if(h&&gone209(h)){succeed209(h,day);return;}
+	const v=G.v209;if(!v)return;
+	if(v.vote&&day>=v.vote.d)elect209(day);
+	if(v.vote&&v.reg&&gone209(v.reg))v.reg=regent209();
+	if(v.ret&&!v.ret.asked){const s=seated209();if(s&&age44(s)>=v.ret.age){v.ret.asked=day;storyQueue("ret209",0,{n:s});}}}
+{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);try{tick209(day);}catch(e){console.warn("v209",e);}return r;};}
+
+/* ---------- the three stories ---------- */
+STORY.push({id:"don209",pri:95,once:false,cond:()=>false,title:"The Empty Chair",
+	text:a=>{a=a||{};const n=a.n||"Luis Virelli";return [`The bells of San Sepolcro ring for ${n}. Under the church, in the crypt, the first of the twelve chairs stands empty for the first time since it was carried in.`,
+		a.heir?`Before the candles are out, ${a.heir} walks down the steps and sits. Nobody votes. Blood does not lie, and nobody in that room says otherwise.`:`He leaves no grown son. ${a.reg?a.reg+" takes the keys of the crypt and keeps them":"Nobody takes the keys"} until the council has voted — by ${fmtDate(a.d||Math.floor(G.t),1)} one of them sits in that chair.`];},
+	choices:a=>[A_("A quiet Mass at San Sepolcro","The family buries its own. All family trust +3.",()=>bump(Object.values(G.fam22.p).filter(p=>adult22(p)).map(p=>p.n),3)),
+		B_("A funeral the city remembers","$250,000. Image +3, Respect +2.",()=>{payAny(250000);G.rep.image+=3;G.rep.respect+=2;}),
+		C_("Close every door for a week","Honour +3, own heat −10.",()=>{G.rep.honour+=3;G.heatSelf=Math.max(0,(G.heatSelf||0)-10);}),
+		D_("Bury him and answer whoever smiles","Fear +5, own heat +10.",()=>{G.rep.fear+=5;G.heatSelf=Math.min(100,(G.heatSelf||0)+10);})]});
+STORY.push({id:"smoke209",pri:94,once:false,cond:()=>false,title:"White Smoke",
+	text:a=>{a=a||{};const n=a.n||head209(),C=(a.c||[]).filter(x=>x!==n);return [`The door of the crypt opens after midnight. ${n} comes up the steps last, and the others wait for him to pass. That is how the house learns the result.`,
+		C.length?`${C.length===1?C[0]+" voted too, and kisses":C.slice(0,3).join(", ")+(C.length>3?" and the rest":"")+" voted too, and kiss"} the ring. From today every oath in La Cattedrale is owed to the new Gino il Seduto.`:`There was nobody to vote against him. From today every oath in La Cattedrale is owed to the new Gino il Seduto.`];},
+	choices:a=>{a=a||{};const n=a.n||head209(),lost=(a.c||[]).filter(x=>x!==n),made=()=>G.crew.filter(x=>(G.made||{})[x]&&!gone209(x)&&x!==n);return [
+		A_("Every man keeps his seat","Nothing changes hands. The made men's trust +2.",()=>bump(made(),2)),
+		B_("An envelope for every voter","$100,000. Those who lost the vote: trust +6.",()=>{payAny(100000);bump(lost,6);}),
+		C_("Swear the oath again, all of them","Respect +2, Honour +2.",()=>{G.rep.respect+=2;G.rep.honour+=2;}),
+		D_("Remember who wanted the chair","Fear +4. Those who lost the vote: trust −4.",()=>{G.rep.fear+=4;bump(lost,-4);})];}});
+STORY.push({id:"ret209",pri:93,once:false,cond:()=>false,title:"The Day You Chose",
+	text:a=>{a=a||{};const n=a.n||head209();let ag=0;try{ag=age44(n);}catch(e){}return [`${n} is ${ag} today — the age he named himself, years ago, for standing up from the first chair.`,`Nobody in the house has said a word about it. They are all waiting to hear one.`];},
+	choices:a=>[A_("Name who sits after me","Opens the Papal seat: give it by your own word.",()=>setTimeout(()=>{try{seatPop209();}catch(e){}},80)),
+		B_("One more year","The question comes back next birthday.",()=>{const s=seated209();if(s)v209Fix().ret={age:Math.min(V209.max,age44(s)+1)};}),
+		C_("Five more years","The question comes back in five years.",()=>{const s=seated209();if(s)v209Fix().ret={age:Math.min(V209.max,age44(s)+5)};}),
+		D_("I die in this chair","No age is set any more. The succession decides when the day comes.",()=>{v209Fix().ret=null;})]});
+
+/* ---------- the popup: who sits, the line, retirement, the hand ---------- */
+function nm209(n){return n?`<b class="pn24" data-p24="${esc(n)}">${esc(n)}</b>`:"";}
+function seatPop209(){const v=v209Fix(),s=seated209(),day=Math.floor(G.t),lead=head209(),h=s||lead,sons=s?sons209(s):[],C=council209(),reg=regent209();let ag=0;try{ag=age44(h);}catch(e){}
+	const pct=C.length?Math.round(100/C.length):0,min=s?Math.max(V209.min,ag+1):V209.min,cur=v.ret?v.ret.age:Math.min(V209.max,Math.max(min,65));
+	const who=s?`<div class="sw209"><span>SITS IN THE CHAIR</span>${nm209(s)}<small>${s==="Luis Virelli"&&!v.since?"the founder":(v.how==="blood"?"by blood":v.how==="vote"?"by the council's vote":"by word")+" · since "+fmtDate(v.since,1)} · ${ag} years old</small></div>`
+		:`<div class="sw209 vac"><span>THE CHAIR STANDS EMPTY</span>${reg||v.reg?nm209(v.reg||reg)+`<small>holds the keys as regent</small>`:`<b>nobody holds the keys</b>`}<small>the council votes by ${fmtDate(v.vote?v.vote.d:day,1)} — in ${Math.max(0,(v.vote?v.vote.d:day)-day)} days</small></div>`;
+	const line=`<div class="sl209"><h4>IF ${s?esc(first22(s).toUpperCase())+" DIES":"THE VOTE"} ${ii(HOW209)}</h4>
+		${s?`<div class="sr209 ${sons.length?"on":""}"><i>🩸</i><div><span>1 · THE OLDEST GROWN SON</span>${sons.length?nm209(sons[0])+`<small>sits the same day</small>`:`<b>no grown son</b><small>the council decides</small>`}</div></div>
+		<div class="sr209 ${!sons.length?"on":""}"><i>🗝️</i><div><span>2 · THE REGENT</span>${reg?nm209(reg)+`<small>holds the keys until the vote</small>`:`<b>nobody</b><small>seat a Consigliere</small>`}</div></div>`:""}
+		<div class="sr209 ${!s||!sons.length?"on":""}"><i>🗳️</i><div><span>${s?"3 · ":""}THE COUNCIL VOTES — ${V209.vote[0]} TO ${V209.vote[1]} DAYS</span><div class="sc209">${C.length?C.map(n=>`<em>${nm209(n)} <u>${pct}%</u></em>`).join(""):`<b>no Consigliere, no Underboss, no capo</b><small>the best made man would take it</small>`}</div></div></div></div>`;
+	const ret=s?`<div class="sl209"><h4>STEPPING DOWN ${ii("Name the age "+esc(first22(s))+" stands up at — from "+V209.min+" up, never younger than today. On that birthday the game asks who sits next; you can still say one more year. Nothing happens by itself: the chair is only ever given by your word or left by death.")}</h4>
+		<div class="sa209"><button class="btn62" data-ra209="-1">−</button><b id="ra209" data-v="${cur}">${cur}</b><button class="btn62" data-ra209="1">＋</button><small>years old${v.ret?" — set · "+Math.max(0,v.ret.age-ag)+" years from now":" — not set"}</small>
+		<button class="btn62 g" data-rs209="set">${v.ret?"CHANGE":"SET THE AGE"}</button>${v.ret?`<button class="btn62" data-rs209="off">NO AGE</button>`:""}</div></div>`:"";
+	const H=(v.hist||[]).slice(-4).reverse(),past=H.length?`<div class="sl209"><h4>WHO SAT BEFORE</h4>${H.map(x=>`<div class="sp209">${nm209(x.n)}<small>${x.from?fmtDate(x.from,1):"the founding"} → ${fmtDate(x.to,1)} · ${esc(x.how)}</small></div>`).join("")}</div>`:"";
+	pop62("seat209",{w:860,cls:"p209",ic:"⛪",kick:"LA CATTEDRALE · THE PAPAL SEAT",title:"Gino il Seduto",body:`<div class="sb209">${who}${line}${ret}${past}</div>`,
+		foot:(s?`<button class="btn62 go w129" data-gv209="1" title="Opens the seat picker. Whoever you choose sits at the head of La Cattedrale today; ${esc(first22(s))} steps down.">👑 GIVE THE SEAT BY MY WORD</button>`:`<button class="btn62" disabled title="The chair stands empty: the council votes first.">👑 THE COUNCIL VOTES FIRST</button>`)+btn62("Close","","sx209")});
+	const m=$("#modal");m.querySelector("#sx209").onclick=()=>m.classList.remove("on");
+	m.querySelectorAll("[data-ra209]").forEach(b=>b.onclick=()=>{const e=m.querySelector("#ra209"),x=clamp((+e.dataset.v)+(+b.dataset.ra209),min,V209.max);e.dataset.v=x;e.textContent=x;});
+	m.querySelectorAll("[data-rs209]").forEach(b=>b.onclick=()=>{if(b.dataset.rs209==="off")setRet209(null);else setRet209(+m.querySelector("#ra209").dataset.v);save&&save();seatPop209();});
+	const g=m.querySelector("[data-gv209]");if(g)g.onclick=()=>pick209();return m;}
+function pick209(){const s=seated209();if(!s)return;const back=()=>{try{manage("crew","Organigram");}catch(e){}seatPop209();};
+	seat98({id:"v209:seat",ic:"⛪",title:"The Papal seat — Gino il Seduto",sub:"The head of La Cattedrale — "+short22(s)+" steps down the moment you choose",role:"lead",put:n=>give209(n),after:back,back});}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-st209]");if(!t)return;e.stopPropagation();e.preventDefault();if(MAPWIN)return;seatPop209();},true);
+
+/* ---------- what follows the chair ---------- */
+{const _r=rank25;rank25=function(n,W_){try{const v=G.v209;if(v&&n){if(n==="Luis Virelli"&&v.luis==="ret")return ["🕯️","The founder — stepped down"];if(n==="Luis Virelli"&&v.luis==="dead")return ["✝️","The founder of La Cattedrale"];if(v.head===n&&!gone209(n))return ["⛪",SEAT209+" — the Pope"];if(!v.head&&v.vote&&v.reg===n)return ["🗝️","Regent of La Cattedrale"];}}catch(e){}return _r.apply(this,arguments);};}
+{const _t=titles24;titles24=function(n){const out=_t.apply(this,arguments);try{const v=G.v209;if(v&&Array.isArray(out)){if(v.head===n&&!gone209(n))out.unshift(["⛪",SEAT209+" — the head of La Cattedrale",0]);else if(!v.head&&v.vote&&v.reg===n)out.unshift(["🗝️","Regent of La Cattedrale until the vote",0]);}}catch(e){}return out;};}
+{const _na=needsAll64;needsAll64=function(){const out=_na.apply(this,arguments);try{const v=G.v209,day=Math.floor(G.t);if(v&&v.vote)out.push({id:"vote209",ic:"🗳️",lv:"wat",u:30,t:"The Papal seat stands empty — the vote in "+Math.max(0,v.vote.d-day)+" days",s:(v.reg?v.reg+" holds the keys.":"Nobody holds the keys.")+" The Consigliere, the Underboss and the capos vote; whoever sits on those seats that day can win.",go:["st209"]});
+	if(v&&v.ret&&v.ret.asked&&seated209())out.push({id:"ret209",ic:"🕯️",lv:"wat",u:25,t:short22(seated209())+" reached the age he named",s:"Name who sits after him, or set a later age — the Papal seat, on the Organigram.",go:["st209"]});}catch(e){}return out;};}
+{const _g=go64;go64=function(x){if(x&&x.go&&x.go[0]==="st209"){try{$("#modal").classList.remove("on");manage("crew","Organigram");seatPop209();setTimeout(()=>{try{spot107("[data-gv209]","The seat is given here");}catch(e){}},350);}catch(e){console.warn("v209",e);}return;}return _g.apply(this,arguments);};}
+try{TUTOR["crew|Organigram"]=(TUTOR["crew|Organigram"]||"")+"\n"+HOW209+" ⛪ THE SEAT under the Pope's frame opens it.";TUTOR["main|The Papal seat"]=HOW209;
+	MIS108.push({id:"seat209",ic:"⛪",not:"crew|Organigram",when:()=>{try{const s=seated209();return !!s&&!(G.v209&&G.v209.ret)&&age44(s)>=V209.min-5&&!sons209(s).length&&!v10HC("Consigliere");}catch(e){return false;}},t:()=>`${short22(seated209())} has no grown son and the house has no Consigliere. If he died tomorrow nobody would hold the keys — the Papal seat shows the line.`,go:()=>{manage("crew","Organigram");setTimeout(()=>{try{spot107("[data-st209]","The line of succession");}catch(e){}},350);}});
+	TRICK108.push({id:"tip209",t:"The Papal seat is a seat like any other: ⛪ THE SEAT under the Pope's frame on the Organigram shows who sits after him — the oldest grown son, else the council's vote — and gives the chair by your word."});}catch(e){}
+/* ===================== end v209 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -49963,6 +50079,28 @@ body.fs81b #mo182{visibility:hidden!important}
 .gs208 p{margin:0 0 6px;font-size:15px;color:var(--ink)}
 .gs208 .buy{width:100%;font-size:16px}
 /* end v208 css */
+/* v209: the Papal seat — who sits, the line of succession, stepping down */
+.st209{margin-top:6px;font-size:13px;padding:3px 10px}
+.sb209{display:grid;gap:12px}
+.sw209{display:grid;gap:2px;padding:12px 16px;border:1px solid var(--gold);border-radius:8px;background:rgba(90,58,18,.25)}
+.sw209.vac{border-color:#ff9a8a;background:rgba(90,30,24,.3)}
+.sw209 span,.sr209 span{font-family:"Courier New",monospace;font-size:12px;letter-spacing:.12em;color:var(--ink2)}
+.sw209 b{font-size:26px}
+.sw209 small,.sr209 small,.sp209 small,.sa209 small{font-size:14px;color:var(--ink2)}
+.sl209 h4{margin:0 0 6px;font-size:14px;letter-spacing:.1em;color:#ffe2a8}
+.sr209{display:flex;gap:12px;align-items:flex-start;padding:8px 12px;border-left:3px solid rgba(255,226,168,.25);opacity:.6}
+.sr209.on{border-left-color:var(--gold);opacity:1;background:rgba(90,58,18,.18)}
+.sr209 i{font-style:normal;font-size:24px}
+.sr209>div{display:grid;gap:2px}
+.sr209 b{font-size:17px}
+.sc209{display:flex;flex-wrap:wrap;gap:6px 10px}
+.sc209 em{font-style:normal;padding:3px 10px;border:1px solid rgba(255,226,168,.35);border-radius:14px;font-size:15px}
+.sc209 u{text-decoration:none;color:#ffd98a;font-weight:bold}
+.sa209{display:flex;align-items:center;gap:10px}
+.sa209 #ra209{font-size:30px;min-width:52px;text-align:center;color:#ffe2a8}
+.sp209{display:flex;gap:12px;align-items:baseline;padding:3px 0}
+.sp209 b{font-size:16px}
+/* end v209 css */
 
 
 
