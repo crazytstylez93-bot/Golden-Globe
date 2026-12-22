@@ -3853,7 +3853,7 @@ Then, the same day: "make sure we can do these per city and make the list of thi
 
 **Found on the way:** a marriage could stand in three places that did not know each other, so a married man showed as "Single" on his own page and could marry a second wife beside the first; the parish never buried anybody; a mother and a daughter could carry one name; "No job listed yet" stood under people with work.
 
-**Checked:** `v231.js` 9 checks at both heights; `v230.js` in line (who we know ages, a stranger does not); `same25.js` 0 names changed; `dup.js` 0, `reach.js` clean (both need the file as an argument when run on a copy). The 100-year run and the wide round: see the lines below.
+**Checked:** `v231.js` 9 checks at both heights; `v230.js` in line (who we know ages, a stranger does not); `same25.js` 0 names changed; `dup.js` 0, `reach.js` clean (both need the file as an argument when run on a copy). The 100-year run (1 November 2025 → September 2127, a played house of 76 people): no error; the save 4.1 MB, packed 1,064 KB (the browser takes about 5 million characters); saved, loaded in two seconds, everything the same; a day costs 0.1–0.2 s; nobody married twice at once; the third don is Antonio Virelli II. It found two bugs, both repaired in v234: suitors of the family who aged without end, and a parish that died out (206 living in 2071, 24 in 2127), because children born in the parish never had children of their own; simulated again: about 200 living people for 120 years.
 
 ## Session 116 — v232, v233, v234: run 2
 
