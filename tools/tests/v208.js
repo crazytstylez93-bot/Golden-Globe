@@ -72,7 +72,7 @@ r=await p.evaluate(()=>{const o={},P=G.fam22.p;G.cash=5e7;const L=CONTACTS.map(c
  /* no reason */
  const B=CL[1];G.rep.respect=5;t0=trustOf32(B);f0=owes207(B).length;g=gift208(B,"carson","apt",1,"none");o.none={ok:g.ok,loy:trustOf32(B)-t0,fav:owes207(B).length-f0,resp:G.rep.respect-5,home:!!home208(B).gift,p:believe208(B,"none",1)};
  /* the same story again; a price the story cannot carry; a loyal ear */
- const C=CL[2];G.trust[C]=10;G.v208.used={};const b0=believe208(C,"save",100000);G.v208.used.save=2;const b1=believe208(C,"save",100000);G.v208.used={};const b2=believe208(C,"save",600000);G.trust[C]=95;const b3=believe208(C,"save",100000);o.bel=[b0,b1,b2,b3].map(x=>+x.toFixed(3));o.belOk=Math.abs(b0-b1-2*V208.gift.again)<1e-9&&Math.abs(b2-b0*150000/600000)<1e-9&&b3>b0;
+ G.ui.d233=1;/* v233: a home paid clean is easier to explain; the plain chance is the dirty one */const C=CL[2];G.trust[C]=10;G.v208.used={};const b0=believe208(C,"save",100000);G.v208.used.save=2;const b1=believe208(C,"save",100000);G.v208.used={};const b2=believe208(C,"save",600000);G.trust[C]=95;const b3=believe208(C,"save",100000);G.ui.d233=0;o.bel=[b0,b1,b2,b3].map(x=>+x.toFixed(3));o.belOk=Math.abs(b0-b1-2*V208.gift.again)<1e-9&&Math.abs(b2-b0*150000/600000)<1e-9&&b3>b0;
  /* refused */
  const n0=Object.keys(G.v208.h).length;m0=clean()+G.dirty;o.kid=gift208(KID,"watts","apt",1,"piz");o.luis=gift208("Luis Virelli","watts","apt",1,"piz");o.nosale=gift208(C,"watts","villa",5,"piz");const c0=G.cash,k0=G.bank,d0=G.dirty;G.cash=10;G.bank=0;G.dirty=0;o.poor=gift208(C,"bev","villa",5,"piz");G.cash=c0;G.bank=k0;G.dirty=d0;o.none2=Object.keys(G.v208.h).length===n0&&clean()+G.dirty===m0;
  /* a grown child living with the parents */

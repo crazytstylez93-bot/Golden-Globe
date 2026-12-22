@@ -40,7 +40,7 @@ r=await p.evaluate(()=>{const W=well133(),e=W.by.pilot.filter(x=>x.in)[0];const 
 T(r.s===1&&/Pilot/.test(r.n)&&r.it===1&&r.k==="wl133"&&r.go==="tab>crew>By Job","when a job falls under its floor an alert names it and leads to By Job ("+r.n+")");
 
 console.log("3. a recruit is offered for what he fits best; every source has a signature");
-r=await p.evaluate(()=>{const P=v9Pool()||[],o={n:P.length,bad:[],sig:[],vis:[]};P.forEach(c=>{const R=RSRC.find(s=>s.id===c.src);if(!R||R.story)return;if(!c.r133||c.roles.length!==V133.top||c.roles.join()!==proles133(c).join())o.bad.push(c.n+":"+c.roles);
+r=await p.evaluate(()=>{(v9Pool()||[]).forEach(c=>delete c.r133);/* the pool drawn while the world was still being filled keeps its first labels: label it again */const P=v9Pool()||[],o={n:P.length,bad:[],sig:[],vis:[]};P.forEach(c=>{const R=RSRC.find(s=>s.id===c.src);if(!R||R.story)return;if(!c.r133||c.roles.length!==V133.top||c.roles.join()!==proles133(c).join())o.bad.push(c.n+":"+c.roles);
 		const s=sk32(c.n),S=SIG133[c.src]||{};Object.keys(S).forEach(k=>{if(k==="_or"){if(!(s[S._or[0]]>=S._or[2]-1||s[S._or[1]]>=S._or[2]-1))o.sig.push(c.n+" "+c.src+" or");}else if(!(s[k]>=S[k]-1))o.sig.push(c.n+" "+c.src+" "+k+" "+s[k]);});
 		const top=Object.keys(ROLES).map(q=>rf133(s,q)).sort((a,b)=>b-a)[0];if(rf133(s,c.roles[0])<top-V133.own)o.vis.push(c.n);});
 	o.all=Object.keys(SIG133).length;o.src=RSRC.every(S=>SIG133[S.id]);const used=new Set();["dealer","lookout","driver","scout"].forEach(q=>Object.values(SRCX133).forEach(L=>{if(L.includes(q))used.add(q);}));o.four=used.size;

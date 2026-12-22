@@ -69,7 +69,7 @@ r=await p.evaluate(()=>{const P=V165.fam.pWed,K=V165.fam.pKid;V165.fam.pWed=1;co
 	if(!o.wed.length)return {none:1,ns:ns.length};const [n,w]=o.wed[0];
 	G.t+=1;reg118();const tA=(ties118(n)||[]).some(t=>t.x===w&&t.ctx==="wed125"),tB=(ties118(w)||[]).some(t=>t.x===n&&t.ctx==="wed125");G.t-=1;
 	const al=A165.filter(x=>x.ic==="💍").length;const o2=fam165(day+31);
-	V165.fam.pKid=1;let k;try{k=fam165(day+V165.fam.kidAfter+31);}finally{V165.fam.pKid=K;}const kid=G.v165.kids[n]||[];
+	V165.fam.pKid=1;const M0=V231.mom,X0=V165.fam.kidMax,Q0=V231.kids;V231.mom=99;V165.fam.kidMax=99;V231.kids=9999;/* v231: her age, the number of children and the house's limit are not what is tested here */let k;try{for(let i=0;i<9&&!(G.v165.kids[n]||[]).length;i++)k=fam165(day+V165.fam.kidAfter+31*(i+1));/* one child a month in the whole house: another couple may come first */}finally{V165.fam.pKid=K;V231.mom=M0;V165.fam.kidMax=X0;V231.kids=Q0;}const kid=G.v165.kids[n]||[];
 	const R=reg118(),inReg=kid.filter(c=>{const x=R.ix.get(c.f+" "+sur165(n));return !!x;}).map(c=>{const x=R.ix.get(c.f+" "+sur165(n));return x.n+"/"+x.src+"/"+x.age+"/"+x.city+"/"+(x.minor?1:0);}).join()||false;const kal=A165.filter(x=>x.ic==="👶");
 	return {n,w,tA,tB,al,once:o2.wed.every(x=>x[0]!==n&&x[1]!==w),kid:kid.length,mo:kid[0]&&kid[0].mo===w,inReg,ff:kal.length&&/Family only/.test(kal[0].lines[0]),age:age44(n)};});
 T(!r.none&&r.al===1&&r.tA&&r.tB&&r.once,"6a our man marries a stranger of his city: an alert, the tie from both sides, only once "+JSON.stringify({n:r.n,w:r.w,tA:r.tA,tB:r.tB,once:r.once,none:r.none}));
@@ -105,7 +105,7 @@ const mk=async who=>p.evaluate(n=>{G.v165.ask[n]={st:"open",d:Math.floor(G.t),am
 	$("#modal").classList.remove("on");pf40(n);return !!document.querySelector("#modal .pop.pf49 .mm165 [data-ak165]");},who);
 const who=await p.evaluate(()=>ours165()[0]);
 let shown=await mk(who);
-r=await p.evaluate(()=>{const B=document.querySelector("#modal .mm165");const vis=x=>{const q=x.getBoundingClientRect(),e=document.elementFromPoint(q.x+q.width/2,q.y+q.height/2);return q.width>0&&!!e&&x.contains(e);};
+r=await p.evaluate(()=>{const B=(document.querySelector("#modal .mm165 [data-ak165]")||document.querySelector("#modal .mm165")).closest(".mm165");/* v230: 🌱 Generations may stand above it */const vis=x=>{const q=x.getBoundingClientRect(),e=document.elementFromPoint(q.x+q.width/2,q.y+q.height/2);return q.width>0&&!!e&&x.contains(e);};
 	return {b:!!B,in:!!(B&&B.closest(".fb49")),h4:B&&B.querySelector("h4").textContent,txt:B&&B.textContent.slice(0,300),vis:B&&[...B.querySelectorAll("button")].every(vis)};});
 T(shown&&r.b&&r.in&&r.vis&&/Lives on/.test(r.h4)&&/Remembers/.test(r.txt),"9a the file shows the box at the head of FAMILY, its buttons in sight: "+JSON.stringify((r.txt||"").slice(0,140)));
 await p.click('#modal .tb49 [data-t49="rel"]');await p.waitForTimeout(200);

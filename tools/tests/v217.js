@@ -10,7 +10,7 @@ await p.evaluate(()=>{pause();const m=document.querySelector('#modal .ch');if(m)
 	C217.forEach(c=>ppl214(c).forEach(n=>{G.recruits[n].loy=50;}));const V=v212Fix();C217.forEach((c,i)=>{V.out[c.id]=(3-i)*100000;});V.yr=dateOf(Math.floor(G.t)).y;STC212=null;G.cash=5e6;G.dirty=5e6;
 	window.CR=hand24("enforcer",D[0]);G.recruits[CR].loy=50;window.CROWN=CR;cmd43c=function(){return "";};crown43c=function(c){return c==="Los Angeles"?CROWN:"";};
 	v213Fix();v214Fix();v215Fix();G.hc.Underboss=hand24("enforcer",D[0]);G.hc.Consigliere=hand24("enforcer",D[0]);
-	/* the rolls by hand: every look is a grudge; the rest through window.F217 */window.F217={};const _f=frac;frac=function(){const a=arguments;if(a[1]==="feel215")return .99;if(a[1] in F217)return typeof F217[a[1]]==="function"?F217[a[1]].apply(null,a):F217[a[1]];return _f.apply(this,arguments);};});
+	/* the rolls by hand: every look is a grudge; the rest through window.F217 */window.F217={vic223:.99,watch223:.99,feed223:.99};const _f=frac;frac=function(){const a=arguments;if(a[1]==="feel215")return .99;if(a[1] in F217)return typeof F217[a[1]]==="function"?F217[a[1]].apply(null,a):F217[a[1]];return _f.apply(this,arguments);};});
 console.log("seed "+await p.evaluate(()=>G.seed));let r;
 /* favouritism */
 r=await p.evaluate(()=>{const o={st:G.v217===undefined},top=C217[0],last=C217[2],k="t217_2|t217_0";for(let i=0;i<3;i++){G.v213.b={};give213(top.id,"s");o["g"+i]=G.v215.g[k];o["s"+i]=streak217(top);if(i<2){const m=mon213();mon213=function(){return m+1;};}}
@@ -29,18 +29,18 @@ r=await p.evaluate(()=>{const o={},I=inc217(I1);F217.sit217=.99;const h0=(G.v214
 T(r.lvl==="table"&&r.st==="open"&&r.tries===1&&r.g===6,"the Crown's sit-down fails: it comes to La Cattedrale's table, the grudge stands: "+JSON.stringify(r));
 T(r.j==="done:city:true"&&r.jg===undefined&&r.peace&&r.h>=1,"a sit-down that works buries the grudge, keeps the peace and makes the Crown's name: "+r.j);
 /* the table */
-r=await p.evaluate(async()=>{const o={},I=inc217(I1);const S=seats217(I);o.roles=S.map(s=>s.r).join("|");F217.voice217=0;const V=S.map(s=>voice217(I,s).to).join("");o.v=V;
+r=await p.evaluate(async()=>{const o={},I=inc217(I1);I.tb=1;/* v223: my word takes a quarrel to the table; else it is a meeting */const S=seats217(I);o.roles=S.map(s=>s.r).join("|");F217.voice217=0;const V=S.map(s=>voice217(I,s).to).join("");o.v=V;
 	document.querySelector('#modal').classList.remove('on');STK32.length=0;league212("Los Angeles");await new Promise(r=>setTimeout(r,300));document.querySelector('[data-tb217]').click();await new Promise(r=>setTimeout(r,400));const m=document.querySelector('#modal');
 	o.rows=m.querySelectorAll('.tl217').length;o.btn=m.querySelectorAll('[data-rl217]').length;o.faces=m.querySelectorAll('.tl217 .tf217 svg').length>=o.rows;const R=m.firstElementChild.getBoundingClientRect();o.fit=R.bottom<=innerHeight+1&&R.right<=innerWidth+1;o.count=m.querySelector('.tc217').innerText;
 	const l0=G.recruits[C217[2].hustler].loy,l1=G.recruits[C217[1].hustler].loy;m.querySelector('[data-rl217$="|fine"]').click();await new Promise(r=>setTimeout(r,400));o.st=I.st+":"+I.rule+":"+I.just+":"+(I.by===don195());
 	o.won=G.recruits[C217[2].hustler].loy-l0;o.all=G.recruits[C217[1].hustler].loy-l1;o.g=G.v215.g["t217_2|t217_0"];o.back=/THE LEAGUE|LEAGUE/i.test(document.querySelector('#modal').innerText)&&!document.querySelector('[data-tb217]');document.querySelector('#modal').classList.remove('on');STK32.length=0;return o;});
-T(/^Underboss\|Consigliere\|City Crown\|Hustler — he accuses\|Hustler — the accused/.test(r.roles)&&r.v.slice(3,5)==="ba","the table: the underboss, the consigliere, the Crown, both hustlers and whoever it touches: "+r.roles);
-T(r.rows>=5&&r.btn===4&&r.faces&&r.fit&&/speak against the accused/.test(r.count),"everyone speaks once, four rulings, the popup fits: "+r.rows+" "+r.count);
-T(r.st==="done:fine:true:true"&&r.won===5&&r.all===1&&r.g===undefined&&r.back,"a just word: the wronged crew and the city gain, the grudge is buried, the city's table comes back: "+JSON.stringify(r).slice(-120));
+T(/^Underboss\|Consigliere\|City Crown\|Hustler — s?he accuses\|Hustler — the accused/.test(r.roles)&&r.v.slice(3,5)==="ba","the table: the underboss, the consigliere, the Crown, both hustlers and whoever it touches: "+r.roles);
+T(r.rows>=5&&r.btn===11&&r.faces&&r.fit&&/speak against the accused/.test(r.count),"everyone speaks once, every ruling (v223), the popup fits: "+r.rows+" "+r.count);
+T(r.st==="done:fine:true:true"&&r.won===6&&r.all===1&&r.g===undefined&&r.back,"a just word: the wronged crew and the city gain, the grudge is buried, the city's table comes back: "+JSON.stringify(r).slice(-120));
 /* the wrong man; a table nobody holds */
 r=await p.evaluate(()=>{const o={},d=Math.floor(G.t);const mk=(id,t)=>{const I={id,k:"skim",city:"Los Angeles",a:"t217_2",b:"t217_1",an:C217[2].hustler,bn:C217[1].hustler,d,lvl:"table",st:"open",t,tries:1,due:d+V217.rule,x:[]};G.v217.inc.push(I);return I;};
 	mk("iw",0);const l0=G.recruits[C217[1].hustler].loy;o.j=rule217("iw","fine");o.lost=G.recruits[C217[1].hustler].loy-l0;o.g=G.v215.g["t217_1|t217_2"];
-	const U=mk("iu",1);F217.voice217=0;G.t=U.due;tick217(U.due);o.auto=U.st+":"+U.rule+":"+(U.by===G.hc.Underboss)+":"+U.just;
+	v223Fix().auto=1;const U=mk("iu",1);F217.voice217=0;G.t=U.due;tick217(U.due);o.auto=U.st+":"+U.rule+":"+(U.by===G.hc.Underboss)+":"+U.just;
 	const s=JSON.parse(JSON.stringify(G));delete s.v217;try{const X=upgrade(s);o.old=!(X||s).v217;}catch(x){o.old="ERR "+x.message;}o.tut=/INCIDENTS AND THE TABLE/.test(TUTOR["crew|Bone 17 Tree"]);return o;});
 T(r.j===false&&r.lost===-6&&r.g===4,"a word against the wrong man: his crew loses heart and holds it against the other: "+JSON.stringify(r).slice(0,60));
 T(r.auto==="done:fine:true:true"&&r.old===true&&r.tut,"a table not held is ruled by the underboss on the consigliere's advice; an old save loads; the ⓘ explains it: "+r.auto);

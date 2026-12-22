@@ -2,6 +2,24 @@
 
 Everything that stood in `HANDOVER.md` before 2026-12-10 (Session 71) and is history: the state of every earlier session, the roads ahead (all built), the owner's lists (built). Moved here verbatim; nothing was deleted. Search it, never read it whole. The full notes of each version are in `docs/SESSION_NOTES.md`.
 
+## v227 (moved here with v235)
+
+**v227 (Session 116; work branch):** the don's word — a weight 5-100 (`wt227`, moved only by `chg227`), an order that may be broken (`obey227`), who breaks it answers for it (`ans227`), promises (`ow`), permissions (`ak`), lies, sworn man against sworn man (`I.hi`: run 2's "capos' disputes" are built with this).
+
+## v223–v226 (moved here with v234)
+
+**v226 (Session 116; work branch):** up the ladder — a crew against its commander or Crown; the street against a made man or a capo, who in his right asks for something serious (`ask226`, `own226`, the red band `ban226`), refused = he acts himself.
+
+**v225 (Session 116; work branch):** the demands — a deal of twenty demands with a bar a party (`deal225`, `bars225`, `seal225`); it can always be imposed at a price shown before (`after225`); lieutenants, commanders and Crowns quarrel too, three at once (`born225`, `KL225`).
+
+**v224 (Session 116; work branch):** bad leadership costs — the jealous dealer takes customers (`go218` wrapper), favouritism splits a city (`split224`), a failing leader loses sales and his best crew (`bad224`, `walk224`), a loyalty under 25 breaks (`week224`, `cd224`).
+
+**v223 (Session 116; work branch):** a feud climbs — beating, shooting, crew war (`step223`); 🤝 a meeting for the ordinary, ⛪ the table for the very important (`heavy223`, `who223`); twelve rulings that take something (`take223`); somebody who may turn (`start223`, `turn223`); the law and the rivals (`told223`, `quiet223`, `feed223`).
+
+## v222 (moved here with v229)
+
+**v222 (Session 115, in `main`):** the derby in kilos, each crew against its own average (`kg222`, `base222`); `dmgAdd` was missing code; the look-over tool `tools/tests/undef.js`.
+
 ## Earlier state (Session 115, v213–v216; moved here with v222)
 
 **v213 (Session 115; on the work branch, not in `main`):** a bonus by hand for a medal crew, once a month, four sizes by place (loyalty to both houses, a favour owed by every member: `give213`, `bonus213`), and a home for a champion of the Hall of Fame (`champ213` → v208's gift).
@@ -792,3 +810,29 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 ## v206–v208 (Session 114; moved here in Session 115)
 
 **v208 (Session 114, newest; in `main`):** homes — everyone has an address (`home208`, derived, never stored); a file's 🏠 chip and ESTATE open the home (`homePop208`: the plate, who lives under the roof); 🎁 BUY THEM A HOME (`giftPop208` → `gift208`: state › city › district, every estate of `PROP22`, twelve reasons or none — `WHY208`, `believe208`); grown children move out (`moveDay208`). **The favour plan (`docs/FAVOUR_PLAN.md`) is complete.** **v207:** favours — one ledger (`add207`, `led207`; Family & Crew › People › 🤝 Favours), favours that come by themselves, calling in (`WHAT207`, `call207`), the rat caught and spared (`catch207`, `ratDo207`), ears (`ear207`, `ask207`; Underworld › Meeting Rooms › 👂 Ears). **v206:** the bridge — one of ours who stands in a police file and holds a legal seat ties that seat to the file in four steps, by position (`seats206`, `scan206`, `step206`; Finances › Cases › a file › 🌉 THE BRIDGE; 🚪 OFF THE PAPER, ⚖️ A ROGUE EMPLOYEE; the mark 🌉 on the job card). **v197–v205:** `docs/HANDOVER_ARCHIVE.md` › "v197–v205".
+
+## Session 115 (moved in Session 116)
+
+**Merged into `main` at the end of Session 114 (the owner's word):** the full battery ran at both heights first, every failure repaired (`docs/SESSION_NOTES.md` › "The battery before the merge"); `same25.js` against the old `main`: nobody renamed.
+
+**v221 (Session 115; in `main`):** 🏆 THE LEAGUE is the city's one screen with four tabs (`tabs221`, `panels221`: the table · grudges and idols · bonuses and money · the record), the year's money line (`money221`, `cst221`), sister cities (`xfeel221`). **All five steps the owner ordered are built (v217–v221).**
+
+**v220 (Session 115; in `main`):** gifts (`gift220`), the wedding's guests (`wed220`), the city derby (`derbyStart220` / `derbyEnd220`; a Hall row with m "d"), the street remembers (`st220`, `story220`). Step 4 of five.
+
+**v219 (Session 115; in `main`):** the leaders' score (`score219`; a reason on the rank pages through a `cands129` wrapper; `judge219` on the 1st) and the Crown's monthly budget (`bud219`, `auto219` on the 20th; set in 🏆 THE LEAGUE). Step 3 of five.
+
+**v218 (Session 115; in `main`):** a name of one's own (`name218`), the heir (`heir218`, in `promote24`), mentors and jealousy (`week218`), the crew's page (`crew218`, 👥 in the league). Step 2 of five; v209–v216 stand in `docs/HANDOVER_ARCHIVE.md`.
+
+**v217 (Session 115; in `main`):** incidents from grown grudges, the Crown's sit-down in the city, La Cattedrale's table (`table217`, `rule217`), favouritism (`fav217`). Step 1 of five the owner ordered (2: the hustler's name, succession, mentors, jealousy; 3: the leaders' score and bonuses by the Crown; 4: gifts, the wedding, the derby, the story lines; 5: the city screen and the money line).
+
+**Session 113 (no version):** the unsteady tests repaired, `tools/tests/steady.js` (`SEED=GG-… node run.js vNN` replays a seed) (`docs/HANDOVER_ARCHIVE.md`).
+
+## Moved here in Session 116 (older lines of the top part)
+
+**v196 (Session 112):** everyone is the same in every new game — a draw named in `PT196` reads the fixed seed; old saves keep theirs. **A new draw that makes people goes into `PT196`.** **v192–v195:** the non-profits under the Virelli Foundation (`docs/NONPROFIT_PLAN.md`, complete) and the board rule (the Don chairs, Il Notaio is treasurer, the public face is chosen). **v188–v191:** the money plan (`docs/MONEY_PLAN.md`, complete) and its linking pass. **v187:** every made pop-up asks for its own picture first. The longer text of this state: `docs/HANDOVER_ARCHIVE.md` › "Session 112".
+
+**The game (v183–v186; in `main`):** **all 206 pictures are in, and round 2's first 230** (group 10; 217 portraits, groups 11–14; 15–20 to paint: `docs/PICTURE_TRACKER_ROUND_2_OWNER.md`). v183–v186: pictures whole, people's pictures (`images/people/`), **the same people in every new game** (`docs/HANDOVER_ARCHIVE.md`). **What to paint next: `docs/PICTURE_TRACKER_2.md` (groups 10–19, 1,693 pictures, batches 44–387) with `docs/PICTURES_2.md`** — written by `node tools/people_prompts.js`. New files: into the folder → `python3 tools/pictures.py` → the zip. The battery last passed on v208, both heights, Session 114.
+
+**Next:** the owner's four pieces of Session 74 are built (v133b the fixes · v134 depth · v135 Los Angeles 500 · v136 the California hubs 1,000). **v137 to v144 merged into `main` on the owner's word (Session 84):** every test passed at both heights first (the session note "Session 84" › Before the merge). **v145 to v151 merged the same way (Session 88, fifth part), v152 to v156 in Session 89 (sixth part: two repairs in place — a day's speed with 35 painted cities, the alert hold over the whole day).** **v157 in Session 90** (the battery at both heights first; three old test flaws found: `docs/OPEN_POINTS.md` › "Found in Session 90"). Before a merge: `BOTH=1 node run.js full`.
+
+**Also ready: whatever the owner names. Sessions A, B and C of the city plan (v126, v127, v128) and v129 are built and merged into `main`.** Ready by rows only: a new painted city (the owner's poster into `docs/reference/cities/` first), a new state (its page in `LATE127`; the engine fills it with about 400 people), the first new country (its page in `LATE127`; its language's page of names stands in `LATE129`, and the national offices are wide enough since v129). To judge after playing (v129: a seat given by word, the ready marks; v128: the links' numbers, the split of the 400; v125, v118b): `docs/OPEN_POINTS.md`.

@@ -36,7 +36,7 @@ r=await p.evaluate(async()=>{const o={},V=G.v212;C221.forEach((c,i)=>{V.out[c.id
 	await go("r");o.vr=vis();const pr=m.querySelector('[data-pn221="r"]');o.rec=/SIT-DOWNS AND THE TABLE/.test(pr.innerText)&&/your word/.test(pr.innerText)&&/just/.test(pr.innerText)&&/CHAMPIONS AND DERBIES/.test(pr.innerText);o.fr=fit();
 	await go("t");o.back=vis();o.wide=[...m.querySelectorAll('table')].every(t=>t.scrollWidth<=pop.clientWidth+1);m.classList.remove('on');STK32.length=0;
 	const s2=JSON.parse(JSON.stringify(G));delete s2.v221;try{const U=upgrade(s2);o.old=!(U||s2).v221;}catch(x){o.old="ERR "+x.message;}o.tut=/THE CITY'S SCREEN/.test(TUTOR["crew|Bone 17 Tree"]);return o;});
-T(r.tabs===4&&r.on==="t"&&r.v0==="t"&&r.table&&r.f0,"the league opens on its table, with four tabs: "+JSON.stringify(r).slice(0,70));
+T(r.tabs===5&&/* v234: The rivals */r.on==="t"&&r.v0==="t"&&r.table&&r.f0,"the league opens on its table, with five tabs: "+JSON.stringify(r).slice(0,70));
 T(r.vg==="g"&&r.grows>=3&&r.gtxt&&r.fg,"😤 who looks at whom — the sister city too: "+r.grows);
 T(r.vb==="b"&&r.mn>=1&&r.brow===3&&r.bbtn>=1&&r.fb,"🎁 the bonuses of every crew and the year's money line: "+r.mn+" "+r.brow);
 T(r.vr==="r"&&r.rec&&r.fr&&r.back==="t"&&r.wide,"📜 the record: the table's words, the champions and the derbies; back to the table");

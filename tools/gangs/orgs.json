@@ -1,0 +1,1332 @@
+[
+{
+"id": "sur",
+"n": "Sureños",
+"kind": "gang"
+},
+{
+"id": "bloods",
+"n": "Bloods",
+"kind": "gang"
+},
+{
+"id": "crips",
+"n": "Crips",
+"kind": "gang"
+},
+{
+"id": "f13",
+"n": "Florencia 13",
+"kind": "gang"
+},
+{
+"id": "ms13",
+"n": "MS-13",
+"kind": "gang"
+},
+{
+"id": "e18",
+"n": "18th Street",
+"kind": "gang"
+},
+{
+"id": "lk",
+"n": "Latin Kings",
+"kind": "gang"
+},
+{
+"id": "gd",
+"n": "Gangster Disciples",
+"kind": "gang"
+},
+{
+"id": "vl",
+"n": "Vice Lords",
+"kind": "gang"
+},
+{
+"id": "ap",
+"n": "Armenian Power",
+"kind": "gang"
+},
+{
+"id": "ab",
+"n": "Asian Boyz",
+"kind": "gang"
+},
+{
+"id": "trg",
+"n": "Tiny Rascals",
+"kind": "gang"
+},
+{
+"id": "wf",
+"n": "White Fence",
+"kind": "gang"
+},
+{
+"id": "vb",
+"n": "Vineland Boys",
+"kind": "gang"
+},
+{
+"id": "wc",
+"n": "Wah Ching",
+"kind": "gang"
+},
+{
+"id": "ave",
+"n": "Avenues",
+"kind": "gang"
+},
+{
+"id": "tvr",
+"n": "Toonerville Rifa",
+"kind": "gang"
+},
+{
+"id": "pb",
+"n": "Playboys",
+"kind": "gang"
+},
+{
+"id": "dt",
+"n": "Dogtown",
+"kind": "gang"
+},
+{
+"id": "kk",
+"n": "King Kobras",
+"kind": "gang"
+},
+{
+"id": "eme",
+"n": "La Eme (Mexican Mafia)",
+"kind": "broker"
+},
+{
+"id": "ndr",
+"n": "'Ndrangheta",
+"kind": "syn"
+},
+{
+"id": "sinaloa",
+"n": "Sinaloa Cartel",
+"kind": "syn"
+},
+{
+"id": "cjng",
+"n": "CJNG",
+"kind": "syn"
+},
+{
+"id": "bratva",
+"n": "Bratva (Russian Mafia)",
+"kind": "syn"
+},
+{
+"id": "triads",
+"n": "Triads (14K, Sun Yee On)",
+"kind": "syn"
+},
+{
+"id": "yakuza",
+"n": "Yakuza",
+"kind": "syn"
+},
+{
+"id": "camorra",
+"n": "Camorra",
+"kind": "syn"
+},
+{
+"id": "albanian",
+"n": "Albanian Mafia",
+"kind": "syn"
+},
+{
+"id": "blo",
+"n": "Beltrán Leyva Org.",
+"kind": "syn"
+},
+{
+"id": "pcc",
+"n": "PCC (Primeiro Comando da Capital)",
+"kind": "syn"
+},
+{
+"id": "gulf",
+"n": "Gulf Cartel (CDG)",
+"kind": "syn"
+},
+{
+"id": "serbian",
+"n": "Serbian Mafia",
+"kind": "syn"
+},
+{
+"id": "blackaxe",
+"n": "Black Axe",
+"kind": "syn"
+},
+{
+"id": "cosa",
+"n": "Cosa Nostra (Sicilian Mafia)",
+"kind": "syn"
+},
+{
+"id": "mc0",
+"n": "Hells Angels MC",
+"kind": "biker"
+},
+{
+"id": "mc1",
+"n": "Bandidos MC",
+"kind": "biker"
+},
+{
+"id": "mc2",
+"n": "Outlaws MC",
+"kind": "biker"
+},
+{
+"id": "mc3",
+"n": "Mongols MC",
+"kind": "biker"
+},
+{
+"id": "mc4",
+"n": "Pagans MC",
+"kind": "biker"
+},
+{
+"id": "mc5",
+"n": "Vagos MC",
+"kind": "biker"
+},
+{
+"id": "mc6",
+"n": "Sons of Silence MC",
+"kind": "biker"
+},
+{
+"id": "mc7",
+"n": "Warlocks MC",
+"kind": "biker"
+},
+{
+"id": "mc8",
+"n": "Highwaymen MC",
+"kind": "biker"
+},
+{
+"id": "mc9",
+"n": "Iron Horsemen MC",
+"kind": "biker"
+},
+{
+"id": "x_black_guerrilla_family",
+"n": "Black Guerrilla Family",
+"kind": "gang"
+},
+{
+"id": "x_norte_os",
+"n": "Norteños",
+"kind": "gang"
+},
+{
+"id": "x_black_p_stones",
+"n": "Black P. Stones",
+"kind": "gang"
+},
+{
+"id": "x_nuestra_familia",
+"n": "Nuestra Familia",
+"kind": "gang"
+},
+{
+"id": "x_fresno_bulldogs",
+"n": "Fresno Bulldogs",
+"kind": "gang"
+},
+{
+"id": "x_rollin_30s_harlem_crips",
+"n": "Rollin’ 30s Harlem Crips",
+"kind": "gang"
+},
+{
+"id": "x_hoover_criminals",
+"n": "Hoover Criminals",
+"kind": "gang"
+},
+{
+"id": "x_grape_street_watts",
+"n": "Grape Street Watts",
+"kind": "gang"
+},
+{
+"id": "x_westside_piru",
+"n": "Westside Piru",
+"kind": "gang"
+},
+{
+"id": "x_junior_black_mafia",
+"n": "Junior Black Mafia",
+"kind": "gang"
+},
+{
+"id": "x_jamaican_posse",
+"n": "Jamaican Posse",
+"kind": "gang"
+},
+{
+"id": "x_cleveland_dawgz",
+"n": "Cleveland Dawgz",
+"kind": "gang"
+},
+{
+"id": "x_miami_river_crips",
+"n": "Miami River Crips",
+"kind": "gang"
+},
+{
+"id": "x_texas_syndicate",
+"n": "Texas Syndicate",
+"kind": "gang"
+},
+{
+"id": "x_barrio_azteca",
+"n": "Barrio Azteca",
+"kind": "gang"
+},
+{
+"id": "x_puro_tango_blast",
+"n": "Puro Tango Blast",
+"kind": "gang"
+},
+{
+"id": "x_folk_nation",
+"n": "Folk Nation",
+"kind": "gang"
+},
+{
+"id": "x_houstone_tangos",
+"n": "Houstone Tangos",
+"kind": "gang"
+},
+{
+"id": "x_tango_orejones",
+"n": "Tango Orejones",
+"kind": "gang"
+},
+{
+"id": "x_mexikanemi",
+"n": "Mexikanemi",
+"kind": "gang"
+},
+{
+"id": "x_trinitarios",
+"n": "Trinitarios",
+"kind": "gang"
+},
+{
+"id": "x_netas",
+"n": "Netas",
+"kind": "gang"
+},
+{
+"id": "x_sex_money_murder",
+"n": "Sex Money Murder",
+"kind": "gang"
+},
+{
+"id": "x_five_percenters",
+"n": "Five Percenters",
+"kind": "gang"
+},
+{
+"id": "x_philly_black_mafia",
+"n": "Philly Black Mafia",
+"kind": "gang"
+},
+{
+"id": "x_people_nation",
+"n": "People Nation",
+"kind": "gang"
+},
+{
+"id": "x_hells_angels_nevada",
+"n": "Hells Angels (Nevada)",
+"kind": "gang"
+},
+{
+"id": "x_atl_zone_3_bloods",
+"n": "ATL Zone 3 Bloods",
+"kind": "gang"
+},
+{
+"id": "x_charlotte_bloods_set",
+"n": "Charlotte Bloods set",
+"kind": "gang"
+},
+{
+"id": "x_detroit_highwaymen",
+"n": "Detroit Highwaymen",
+"kind": "gang"
+},
+{
+"id": "x_iron_riders_phoenix",
+"n": "Iron Riders (Phoenix)",
+"kind": "gang"
+},
+{
+"id": "x121_logan",
+"n": "Logan Heights",
+"kind": "gang"
+},
+{
+"id": "x121_sherman",
+"n": "Sherman",
+"kind": "gang"
+},
+{
+"id": "x121_lincoln",
+"n": "Lincoln Park",
+"kind": "gang"
+},
+{
+"id": "x121_wcc",
+"n": "West Coast Crips",
+"kind": "gang"
+},
+{
+"id": "x121_shelltown",
+"n": "Shelltown",
+"kind": "gang"
+},
+{
+"id": "x121_obs",
+"n": "Oriental Boy Soldiers",
+"kind": "gang"
+},
+{
+"id": "x121_sidro",
+"n": "Sidro",
+"kind": "gang"
+},
+{
+"id": "x121_mbs",
+"n": "Mongolian Boys Society",
+"kind": "gang"
+},
+{
+"id": "x121_dogpound",
+"n": "Dog Pound",
+"kind": "gang"
+},
+{
+"id": "x121_wsv",
+"n": "West Side Verdugo",
+"kind": "gang"
+},
+{
+"id": "x121_delmann",
+"n": "Delmann Heights Bloods",
+"kind": "gang"
+},
+{
+"id": "x121_calgardens",
+"n": "California Gardens Crips",
+"kind": "gang"
+},
+{
+"id": "x121_esv",
+"n": "East Side Victoria",
+"kind": "gang"
+},
+{
+"id": "x121_ftroop",
+"n": "F-Troop",
+"kind": "gang"
+},
+{
+"id": "x121_santanita",
+"n": "Santa Nita",
+"kind": "gang"
+},
+{
+"id": "x121_bdelhi",
+"n": "Barrio Delhi",
+"kind": "gang"
+},
+{
+"id": "x121_lopers",
+"n": "Lopers",
+"kind": "gang"
+},
+{
+"id": "x121_logansa",
+"n": "Logan Street",
+"kind": "gang"
+},
+{
+"id": "x121_natoma",
+"n": "Natoma Boyz",
+"kind": "gang"
+},
+{
+"id": "x121_sjg",
+"n": "San Jose Grande",
+"kind": "gang"
+},
+{
+"id": "x121_ehp",
+"n": "El Hoyo Palmas",
+"kind": "gang"
+},
+{
+"id": "x121_vhs",
+"n": "Varrio Horseshoe",
+"kind": "gang"
+},
+{
+"id": "x121_vtg",
+"n": "Tami Lee Gangsters",
+"kind": "gang"
+},
+{
+"id": "x121_spv",
+"n": "Sureños Por Vida",
+"kind": "gang"
+},
+{
+"id": "x121_zoe",
+"n": "Zoe Pound",
+"kind": "gang"
+},
+{
+"id": "x121_corp",
+"n": "The Corporation",
+"kind": "gang"
+},
+{
+"id": "x121_johndoe",
+"n": "John Doe Boys",
+"kind": "gang"
+},
+{
+"id": "x121_inp",
+"n": "International Posse",
+"kind": "gang"
+},
+{
+"id": "x121_ylo",
+"n": "Young Latin Organization",
+"kind": "gang"
+},
+{
+"id": "x121_ybi",
+"n": "Young Boys Inc.",
+"kind": "gang"
+},
+{
+"id": "x121_chaldean",
+"n": "Chaldean Mafia",
+"kind": "gang"
+},
+{
+"id": "x121_seven",
+"n": "Seven Mile Bloods",
+"kind": "gang"
+},
+{
+"id": "x121_counts",
+"n": "Latin Counts",
+"kind": "gang"
+},
+{
+"id": "x121_bagley",
+"n": "Bagley Boys",
+"kind": "gang"
+},
+{
+"id": "x121_bestfriends",
+"n": "Best Friends",
+"kind": "gang"
+},
+{
+"id": "x121_bath",
+"n": "Bath Avenue Crew",
+"kind": "gang"
+},
+{
+"id": "x121_pleasant",
+"n": "Pleasant Avenue Crew",
+"kind": "gang"
+},
+{
+"id": "x121_ozone",
+"n": "Ozone Park Boys",
+"kind": "gang"
+},
+{
+"id": "x121_ddp",
+"n": "Dominicans Don't Play",
+"kind": "gang"
+},
+{
+"id": "x121_ghost",
+"n": "Ghost Shadows",
+"kind": "gang"
+},
+{
+"id": "x121_flying",
+"n": "Flying Dragons",
+"kind": "gang"
+},
+{
+"id": "x121_potato",
+"n": "Potato Bag Gang",
+"kind": "gang"
+},
+{
+"id": "x121_rudaj",
+"n": "Rudaj Organization",
+"kind": "gang"
+},
+{
+"id": "x121_westies",
+"n": "The Westies",
+"kind": "gang"
+},
+{
+"id": "x121_springville",
+"n": "New Springville Boys",
+"kind": "gang"
+},
+{
+"id": "x121_spades",
+"n": "Black Spades",
+"kind": "gang"
+},
+{
+"id": "x147_chapitos",
+"n": "Los Chapitos",
+"kind": "gang"
+},
+{
+"id": "x147_mayiza",
+"n": "La Mayiza",
+"kind": "gang"
+},
+{
+"id": "x147_antrax",
+"n": "Los Ántrax",
+"kind": "gang"
+},
+{
+"id": "x147_ninis",
+"n": "Los Ninis",
+"kind": "gang"
+},
+{
+"id": "x147_damaso",
+"n": "Los Dámaso",
+"kind": "gang"
+},
+{
+"id": "x147_mazatlecos",
+"n": "Los Mazatlecos",
+"kind": "gang"
+},
+{
+"id": "x147_nfm",
+"n": "La Nueva Familia Michoacana",
+"kind": "gang"
+},
+{
+"id": "x147_templarios",
+"n": "Los Caballeros Templarios",
+"kind": "gang"
+},
+{
+"id": "x147_viagras",
+"n": "Los Viagras",
+"kind": "gang"
+},
+{
+"id": "x147_cunidos",
+"n": "Cárteles Unidos",
+"kind": "gang"
+},
+{
+"id": "x147_troya",
+"n": "Los Blancos de Troya",
+"kind": "gang"
+},
+{
+"id": "x147_correa",
+"n": "Los Correa",
+"kind": "gang"
+},
+{
+"id": "x147_cida",
+"n": "Cártel Independiente de Acapulco",
+"kind": "gang"
+},
+{
+"id": "x147_rusos",
+"n": "Los Rusos",
+"kind": "gang"
+},
+{
+"id": "x147_barredora",
+"n": "La Barredora",
+"kind": "gang"
+},
+{
+"id": "x147_ardillos",
+"n": "Los Ardillos",
+"kind": "gang"
+},
+{
+"id": "x147_tlacos",
+"n": "Los Tlacos",
+"kind": "gang"
+},
+{
+"id": "x147_gunidos",
+"n": "Guerreros Unidos",
+"kind": "gang"
+},
+{
+"id": "x147_zve",
+"n": "Zetas Vieja Escuela",
+"kind": "gang"
+},
+{
+"id": "x147_cdn",
+"n": "Cártel del Noreste",
+"kind": "gang"
+},
+{
+"id": "x147_pjmendez",
+"n": "Columna Armada Pedro J. Méndez",
+"kind": "gang"
+},
+{
+"id": "x147_gbravo",
+"n": "Grupo Bravo",
+"kind": "gang"
+},
+{
+"id": "x147_escorpiones",
+"n": "Los Escorpiones",
+"kind": "gang"
+},
+{
+"id": "x147_mendoza",
+"n": "Los Mendoza",
+"kind": "gang"
+},
+{
+"id": "x147_lorenzana",
+"n": "Los Lorenzana",
+"kind": "gang"
+},
+{
+"id": "x147_huistas",
+"n": "Los Huistas",
+"kind": "gang"
+},
+{
+"id": "x147_raperos",
+"n": "Solo Raperos",
+"kind": "gang"
+},
+{
+"id": "x147_lpc",
+"n": "Little Psycho Criminal",
+"kind": "gang"
+},
+{
+"id": "x147_lsyndicate",
+"n": "Latin Syndicate",
+"kind": "gang"
+},
+{
+"id": "x147_igangsters",
+"n": "Imperial Gangsters",
+"kind": "gang"
+},
+{
+"id": "x147_kromesur",
+"n": "Krome Avenue Sureños",
+"kind": "gang"
+},
+{
+"id": "x147_lacoloma",
+"n": "Los Lancheros de La Coloma",
+"kind": "gang"
+},
+{
+"id": "x147_esperanza",
+"n": "Los de Puerto Esperanza",
+"kind": "gang"
+},
+{
+"id": "x147_vegueros",
+"n": "Los Vegueros",
+"kind": "gang"
+},
+{
+"id": "x147_amorypaz",
+"n": "Amor y Paz",
+"kind": "gang"
+},
+{
+"id": "x147_los42",
+"n": "Los 42",
+"kind": "gang"
+},
+{
+"id": "x147_dorados",
+"n": "Los Dorados",
+"kind": "gang"
+},
+{
+"id": "x147_mercenarios",
+"n": "Los Mercenarios",
+"kind": "gang"
+},
+{
+"id": "x147_metalicos",
+"n": "Los Metálicos",
+"kind": "gang"
+},
+{
+"id": "x147_shower",
+"n": "Shower Posse",
+"kind": "gang"
+},
+{
+"id": "x147_spanglers",
+"n": "Spanglers Posse",
+"kind": "gang"
+},
+{
+"id": "x147_clansman",
+"n": "Clansman",
+"kind": "gang"
+},
+{
+"id": "x147_oneorder",
+"n": "One Order",
+"kind": "gang"
+},
+{
+"id": "x147_fatherless",
+"n": "Fatherless Crew",
+"kind": "gang"
+},
+{
+"id": "x147_cordillera",
+"n": "La Cordillera",
+"kind": "gang"
+},
+{
+"id": "x147_rastrojos",
+"n": "Los Rastrojos",
+"kind": "gang"
+},
+{
+"id": "x147_flacos",
+"n": "Los Flacos",
+"kind": "gang"
+},
+{
+"id": "x147_rebeldes",
+"n": "Los Rebeldes",
+"kind": "gang"
+},
+{
+"id": "x147_fdn",
+"n": "Família do Norte",
+"kind": "gang"
+},
+{
+"id": "x147_cvam",
+"n": "Comando Vermelho do Amazonas",
+"kind": "gang"
+},
+{
+"id": "x147_cdnam",
+"n": "Cartel do Norte",
+"kind": "gang"
+},
+{
+"id": "x147_rda",
+"n": "Revolucionários do Amazonas",
+"kind": "gang"
+},
+{
+"id": "x147_quispe",
+"n": "Clan Quispe Palomino",
+"kind": "gang"
+},
+{
+"id": "x147_pichari",
+"n": "Los Mochileros de Pichari",
+"kind": "gang"
+},
+{
+"id": "x147_convencion",
+"n": "Los Arrieros de La Convención",
+"kind": "gang"
+},
+{
+"id": "x147_limalobo",
+"n": "Clan Lima Lobo",
+"kind": "gang"
+},
+{
+"id": "x147_pcu",
+"n": "Primer Cartel Uruguayo",
+"kind": "gang"
+},
+{
+"id": "x147_chaparenos",
+"n": "Los Chapareños",
+"kind": "gang"
+},
+{
+"id": "x147_rotela",
+"n": "Clan Rotela",
+"kind": "gang"
+},
+{
+"id": "x147_pavao",
+"n": "Clan Pavão",
+"kind": "gang"
+},
+{
+"id": "x147_insfran",
+"n": "Clan Insfrán",
+"kind": "gang"
+},
+{
+"id": "x147_rafaat",
+"n": "Clan Rafaat",
+"kind": "gang"
+},
+{
+"id": "x147_destefano",
+"n": "Cosca De Stefano",
+"kind": "gang"
+},
+{
+"id": "x147_condello",
+"n": "Cosca Condello",
+"kind": "gang"
+},
+{
+"id": "x147_libri",
+"n": "Cosca Libri",
+"kind": "gang"
+},
+{
+"id": "x147_tegano",
+"n": "Cosca Tegano",
+"kind": "gang"
+},
+{
+"id": "x147_serraino",
+"n": "Cosca Serraino",
+"kind": "gang"
+},
+{
+"id": "x147_labate",
+"n": "Cosca Labate",
+"kind": "gang"
+},
+{
+"id": "x147_locgenova",
+"n": "Locale di Genova",
+"kind": "gang"
+},
+{
+"id": "x147_lavagna",
+"n": "Locale di Lavagna",
+"kind": "gang"
+},
+{
+"id": "x147_gullace",
+"n": "Cosca Raso-Gullace-Albanese",
+"kind": "gang"
+},
+{
+"id": "x147_fiandaca",
+"n": "Clan Fiandaca",
+"kind": "gang"
+},
+{
+"id": "x147_terracciano",
+"n": "Clan Terracciano",
+"kind": "gang"
+},
+{
+"id": "x147_zhang",
+"n": "Clan Zhang",
+"kind": "gang"
+},
+{
+"id": "x147_casalesitos",
+"n": "Casalesi di Toscana",
+"kind": "gang"
+},
+{
+"id": "x147_ciarelli",
+"n": "Clan Ciarelli",
+"kind": "gang"
+},
+{
+"id": "x147_spinelli",
+"n": "Clan Spinelli",
+"kind": "gang"
+},
+{
+"id": "x147_dirocco",
+"n": "Clan Di Rocco",
+"kind": "gang"
+},
+{
+"id": "x147_strisciuglio",
+"n": "Clan Strisciuglio",
+"kind": "gang"
+},
+{
+"id": "x147_capriati",
+"n": "Clan Capriati",
+"kind": "gang"
+},
+{
+"id": "x147_parisi",
+"n": "Clan Parisi",
+"kind": "gang"
+},
+{
+"id": "x147_mercante",
+"n": "Clan Mercante-Diomede",
+"kind": "gang"
+},
+{
+"id": "x147_dicosola",
+"n": "Clan Di Cosola",
+"kind": "gang"
+},
+{
+"id": "x147_palermiti",
+"n": "Clan Palermiti",
+"kind": "gang"
+},
+{
+"id": "x147_cava",
+"n": "Clan Cava",
+"kind": "gang"
+},
+{
+"id": "x147_graziano",
+"n": "Clan Graziano",
+"kind": "gang"
+},
+{
+"id": "x147_partenio",
+"n": "Nuovo Clan Partenio",
+"kind": "gang"
+},
+{
+"id": "x147_genovese",
+"n": "Clan Genovese",
+"kind": "gang"
+},
+{
+"id": "x147_pagnozzi",
+"n": "Clan Pagnozzi",
+"kind": "gang"
+},
+{
+"id": "x147_portanuova",
+"n": "Mandamento di Porta Nuova",
+"kind": "gang"
+},
+{
+"id": "x147_brancaccio",
+"n": "Mandamento di Brancaccio",
+"kind": "gang"
+},
+{
+"id": "x147_pagliarelli",
+"n": "Mandamento di Pagliarelli",
+"kind": "gang"
+},
+{
+"id": "x147_sanlorenzo",
+"n": "Mandamento di San Lorenzo",
+"kind": "gang"
+},
+{
+"id": "x147_resuttana",
+"n": "Mandamento di Resuttana",
+"kind": "gang"
+},
+{
+"id": "x147_noce",
+"n": "Mandamento della Noce",
+"kind": "gang"
+},
+{
+"id": "x147_eiye",
+"n": "Eiye di Ballarò",
+"kind": "gang"
+},
+{
+"id": "x147_wahkee",
+"n": "Wah Kee",
+"kind": "gang"
+},
+{
+"id": "x147_siosamong",
+"n": "Sio Sam Ong",
+"kind": "gang"
+},
+{
+"id": "x147_angbinhoay",
+"n": "Ang Bin Hoay",
+"kind": "gang"
+},
+{
+"id": "x147_sputnik",
+"n": "Sigue Sigue Sputnik",
+"kind": "gang"
+},
+{
+"id": "x147_commando",
+"n": "Sigue Sigue Commando",
+"kind": "gang"
+},
+{
+"id": "x147_bahalana",
+"n": "Bahala Na Gang",
+"kind": "gang"
+},
+{
+"id": "x147_bcj",
+"n": "Batang City Jail",
+"kind": "gang"
+},
+{
+"id": "x147_tbs",
+"n": "True Brown Style",
+"kind": "gang"
+},
+{
+"id": "x147_kuratong",
+"n": "Kuratong Baleleng",
+"kind": "gang"
+},
+{
+"id": "x147_oxo",
+"n": "OXO",
+"kind": "gang"
+},
+{
+"id": "x147_batangmindanao",
+"n": "Batang Mindanao",
+"kind": "gang"
+},
+{
+"id": "x147_uwsa",
+"n": "Wa Army Brokers",
+"kind": "gang"
+},
+{
+"id": "x147_pna",
+"n": "Pa-O National Army",
+"kind": "gang"
+},
+{
+"id": "x147_rcss",
+"n": "Shan State Army South",
+"kind": "gang"
+},
+{
+"id": "x147_kaungkha",
+"n": "Kaungkha Militia",
+"kind": "gang"
+},
+{
+"id": "x147_kinahan",
+"n": "Kinahan Cartel",
+"kind": "gang"
+},
+{
+"id": "x147_mocro",
+"n": "Mocro Maffia",
+"kind": "gang"
+},
+{
+"id": "x147_buraimi",
+"n": "Buraimi Road Men",
+"kind": "gang"
+},
+{
+"id": "x147_natchuto",
+"n": "Rede Na Tchuto",
+"kind": "gang"
+},
+{
+"id": "x147_seidiba",
+"n": "Rede Seidi Bá",
+"kind": "gang"
+},
+{
+"id": "x147_bijagos",
+"n": "Os Homens dos Bijagós",
+"kind": "gang"
+},
+{
+"id": "x147_rebels",
+"n": "Rebels MC",
+"kind": "gang"
+},
+{
+"id": "x147_comanchero",
+"n": "Comanchero MC",
+"kind": "gang"
+},
+{
+"id": "x147_odins",
+"n": "Odin's Warriors MC",
+"kind": "gang"
+},
+{
+"id": "x147_uhlans",
+"n": "Black Uhlans MC",
+"kind": "gang"
+},
+{
+"id": "x147_bomai",
+"n": "Bomai",
+"kind": "gang"
+},
+{
+"id": "x147_g585",
+"n": "585",
+"kind": "gang"
+},
+{
+"id": "x147_kaiwe",
+"n": "Kaiwe Market Boys",
+"kind": "gang"
+},
+{
+"id": "x147_bello",
+"n": "Kompania Bello",
+"kind": "gang"
+},
+{
+"id": "x147_shullazi",
+"n": "Banda e Shullazit",
+"kind": "gang"
+},
+{
+"id": "x147_durresi",
+"n": "Banda e Durrësit",
+"kind": "gang"
+},
+{
+"id": "x147_capja",
+"n": "Klani Çapja",
+"kind": "gang"
+},
+{
+"id": "x147_copja",
+"n": "Klani Çopja",
+"kind": "gang"
+},
+{
+"id": "x147_lazarati",
+"n": "Banda e Lazaratit",
+"kind": "gang"
+},
+{
+"id": "x147_redscorpions",
+"n": "Red Scorpions",
+"kind": "gang"
+},
+{
+"id": "x147_ungang",
+"n": "United Nations",
+"kind": "gang"
+},
+{
+"id": "x147_isoldiers",
+"n": "Independent Soldiers",
+"kind": "gang"
+},
+{
+"id": "x147_wolfpack",
+"n": "Wolfpack Alliance",
+"kind": "gang"
+},
+{
+"id": "x147_bigcircle",
+"n": "Big Circle Boys",
+"kind": "gang"
+},
+{
+"id": "x147_clangolfo",
+"n": "Clan del Golfo",
+"kind": "gang"
+},
+{
+"id": "x147_trenaragua",
+"n": "Tren de Aragua",
+"kind": "gang"
+},
+{
+"id": "x147_satanas",
+"n": "Los Satanás",
+"kind": "gang"
+},
+{
+"id": "x147_sayayines",
+"n": "Los Sayayines",
+"kind": "gang"
+},
+{
+"id": "x147_boyacos",
+"n": "Los Boyacos",
+"kind": "gang"
+},
+{
+"id": "x147_pascuales",
+"n": "Los Pascuales",
+"kind": "gang"
+},
+{
+"id": "x147_binlouidane",
+"n": "Réseau Bin Louidane",
+"kind": "gang"
+},
+{
+"id": "x147_elnene",
+"n": "Réseau El Nene",
+"kind": "gang"
+},
+{
+"id": "x147_erramach",
+"n": "Réseau Erramach",
+"kind": "gang"
+}
+]

@@ -505,26 +505,61 @@ Things for the owner to judge in the game, newest first, and every [PROPOSED] nu
 The owner asked how to make consequences real ("A feud never costs you a corner, a crew or a man") and how to move the rest of the game ("All of this sits on the street arm"). He takes the lists into a new chat; nothing is chosen yet.
 
 **Real consequences**
-- [ ] 1. A feud escalates in steps: a beating (a man hurt, off the corner), a shooting (a man can die), a crew war (both crews stop selling); each step raises the district's heat. *(recommended first)*
-- [ ] 2. The table's rulings take something: the corner goes to the other crew, the hustler is demoted, the crew is broken up, the landlord or guard is replaced, exile to another city. *(recommended first)*
-- [ ] 3. A wrong ruling has a victim: the man punished wrongly may talk to the police, walk to a rival with his customers, or come for his accuser.
-- [ ] 4. A jealous dealer who walks takes customers with him and may work for a rival in the district.
-- [ ] 5. Favouritism splits a city: the other crews stop cooperating; their lieutenant asks to be moved.
-- [ ] 6. A failing leader costs money: his crews sell less and skim more; ignored, the best crew leaves his district.
-- [ ] 7. Loyalty has a floor that breaks: below it a crew member skims, informs or deserts.
+- [x] 1. A feud escalates in steps: a beating (a man hurt, off the corner), a shooting (a man can die), a crew war (both crews stop selling); each step raises the district's heat. *(recommended first)*
+- [x] 2. The table's rulings take something: the corner goes to the other crew, the hustler is demoted, the crew is broken up, the landlord or guard is replaced, exile to another city. *(recommended first)*
+- [x] 3. A wrong ruling has a victim: the man punished wrongly may talk to the police, walk to a rival with his customers, or come for his accuser.
+- [x] 4. A jealous dealer who walks takes customers with him and may work for a rival in the district.
+- [x] 5. Favouritism splits a city: the other crews stop cooperating; their lieutenant asks to be moved.
+- [x] 6. A failing leader costs money: his crews sell less and skim more; ignored, the best crew leaves his district.
+- [x] 7. Loyalty has a floor that breaks: below it a crew member skims, informs or deserts.
 
 **The rest of the game**
-- [ ] La Cattedrale 1. The table hears more: disputes between capos, a made man accused of skimming, a Holdings manager caught stealing. *(recommended)*
-- [ ] La Cattedrale 2. Underboss and consigliere gain a record: was their advice at the table right?
-- [ ] La Cattedrale 3. A name in Bone 17 makes a hustler a candidate for made man.
-- [ ] Holdings 4. A gold or platinum hustler can be given a front job in a branch. *(recommended)*
-- [ ] Holdings 5. A league for the branch managers, by profit.
-- [ ] Holdings 6. Gifts are bought through our own dealerships and jewellers.
-- [ ] Law 7. A beating, a shooting, a crew war and a man who turned leave a trail for the detectives (`trail140`). *(recommended)*
-- [ ] Law 8. Everyone who sat at a sit-down knows the ruling; arrested later, he can trade it.
-- [ ] Law 9. A district with no open incident draws less police attention.
-- [ ] Rivals 10. Rivals feed on our feuds: a better deal for the losing crew, a tip about the winning one, a move on a corner while two crews fight. *(recommended)*
-- [ ] Rivals 11. Rivals have their own league: a rival gang can have a star crew.
-- [ ] Rivals 12. A derby across the line in a contested district; the winner takes the corner.
+- [x] La Cattedrale 1. The table hears more: disputes between capos, a made man accused of skimming, a Holdings manager caught stealing. *(recommended)*
+- [x] La Cattedrale 2. Underboss and consigliere gain a record: was their advice at the table right?
+- [x] La Cattedrale 3. A name in Bone 17 makes a hustler a candidate for made man.
+- [x] ~~Holdings 4. A gold or platinum hustler can be given a front job in a branch.~~ **Dropped by the owner (Session 116):** it links Bone 17 to the Holdings for the police, and he earns too much to manage a branch.
+- [x] Holdings 5. A league for the branch managers, by profit.
+- [x] Holdings 6. ~~Gifts are bought through our own dealerships and jewellers.~~ **Changed by the owner (Session 116):** we have none — a gift is paid with dirty money (more risk with the police) or clean money (less risk).
+- [x] Law 7. A beating, a shooting, a crew war and a man who turned leave a trail for the detectives (`trail140`). *(recommended)*
+- [x] Law 8. Everyone who sat at a sit-down knows the ruling; arrested later, he can trade it.
+- [x] Law 9. A district with no open incident draws less police attention.
+- [x] Rivals 10. Rivals feed on our feuds: a better deal for the losing crew, a tip about the winning one, a move on a corner while two crews fight. *(recommended)*
+- [x] Rivals 11. Rivals have their own league: a rival gang can have a star crew.
+- [x] Rivals 12. A derby across the line in a contested district; the winner takes the corner.
 
-**Recommended order:** consequences 1 + 2 → law 7 + rivals 10 → La Cattedrale 1 + Holdings 4. Before the third: play a year; every number of `V212`–`V222` is [PROPOSED] and none was played.
+**Session 116:** the ticked ones are built (v223, v224); v225 added the demands and the leaders' quarrels (the owner's idea). Run 2 can use the same deal screen (`deal225`) for capos and branch managers. v227: capo against capo is built; run 2's La Cattedrale 1 keeps the made man who skims and the manager who steals (a `breach227` kind each). Run 2: La Cattedrale 1–3, Holdings 5–6, Rivals 11–12; La Cattedrale 1 goes to ⛪ the table (very important), never to a meeting.
+
+**Run 2 is built (Session 116): v232, v233, v234.** Open: every number of `V232`–`V234` is [PROPOSED] and none was played; in one seed in many a job-seeker abroad who was never met can change his name when a month has run and the game is loaded again (found by `v128.js`, seed GG-mxz6pvw9; the same on `main`).
+
+**Recommended order (Session 115):** consequences 1 + 2 → law 7 + rivals 10 → La Cattedrale 1 + Holdings 4. Before the third: play a year; every number of `V212`–`V222` is [PROPOSED] and none was played.
+
+## Respect points: the idea list (Session 116; ✅ all thirty built in v228, the departments in v229)
+
+**The owner:** "some kind of don's respect pint system that he gatherst automatically by being in command of the cartel/bone 17 but also points for disputes in the holdings and branches so both can be used to settle disputes (points can also be gathered other ways so i need you to make like an idea list".
+
+**Proposal:** two purses, 🎩 Respect (Bone 17, La Cattedrale) and ⚖️ Influence (the Holdings); the don's word (v227) stays the chance that they obey, the points are what he spends. `G.rep.respect` already exists as an old counter: do not reuse its name in code.
+**By command:** 1 every month in the chair · 2 per city and district held · 3 per capo, commander, Crown · 4 per branch in profit · 5 per board seat and co-founder · 6 bonus for a quiet month.
+**By deeds:** 7 a clean peace · 8 a kept promise · 9 a caught lie · 10 funerals, hospital bills, families of the jailed · 11 gifts, weddings, christenings · 12 a champion crew · 13 a won war · 14 the foundation · 15 a case that collapses · 16 a man who keeps silent in prison · 17 jobs for people of the block · 18 a birthday, an anniversary in service.
+**Lost:** 19 a broken promise, a wrong judgement, a snitch, a lost district, unpaid wages, months without a table.
+**Spent:** 20 lift one bar (+10) · 21 waive one demand · 22 raise the chance he obeys · 23 cancel a grudge · 24 buy time · 25 make a lie come out · 26 save a man from exile or death · 27 take a case off the table · 28 settle a Holdings quarrel (two managers, a budget, a board seat, a client) · 29 in the other world a point counts half · 30 a ceiling, and a tenth fades each year.
+
+## v209–v219 (moved from the handover with v229)
+
+- [ ] **v219:** every number of `V219` is [PROPOSED].
+- [ ] **v218:** every number of `V218` is [PROPOSED]; a promised own crew is founded by hand in the game's dialog.
+- [ ] **v217:** every number of `V217` is [PROPOSED].
+- [ ] **v216:** every number of `V216` is [PROPOSED]. A leader has no wallet of his own: what he earns through medal crews is paid by the house and shows as loyalty.
+- [ ] **v215:** every number of `V215` is [PROPOSED].
+- [ ] **v214:** every number of `V214` is [PROPOSED]. No invented flavour text on a size or a pay button (the owner's word).
+- [ ] **v213:** every number of `V213` is [PROPOSED]. The six ideas for the leaders were built as v216.
+- [ ] **v212:** every number of `V212` is [PROPOSED] (the premium 25/15/10/5 % with the hustler twice, the experience, the loyalty up to +15, the year bonus 5/3/2/1 %, two crews for a league). The champions' group pictures are to paint (the file names stand on the cards and in ⬇ PICTURE PROMPTS).
+- [ ] **v211:** `V211.wall` (20) is [PROPOSED]. **Not done:** a legend on Muscle and Experts (no skill icons there — what should it explain?); By Job's legend has no room at height 1294.
+- [ ] **v210 / the look-over (Session 115):** look at a large game — the Bone 17 Tree, the Wall, Recruit, Capos, Commanders, The Flow, the Stock Market. The numbers in `V210` are [PROPOSED]. **Not built:** the family tree on one view (it would undo v104's readable zoom — the owner's call), the plain frame of two story popups. **Still open from `docs/AUDIT_SESSION_115.md`:** section 2, the 17 things that repeat (my proposal: the four shared pieces as a version of their own) and the owner's calls listed there. **Not run:** the full battery at both heights (about three hours) — it comes before a merge.
+- [ ] **v209:** set an age on ⛪ THE SEAT (Family & Crew › Organigram), give the seat by word, and in a test game let Luis die with and without a grown son. The numbers in `V209` are [PROPOSED]. **My calls:** every council member has the same chance; the Underboss, then the longest capo, is regent without a Consigliere; with no council the best made man sits; no gift by hand during the regency; the same rule for every later head; a son under 18 does not count. **Left:** about 330 lines still say "Luis" for the player (page titles, his own account, `chairs107`, "the man at the top").
+
+## v176–v179 (moved from the handover with v229)
+
+- [ ] **Living buildings (v179, Session 108):** zoom into a district with a few buildings; switch them off in 🏭 Operations. **My calls [PROPOSED]:** the four states and their looks, 🎀 3 days, 📦 2 days; a moment's click opens the file and pays nothing. The marks are as small as the pins on the whole-city view.
+- [ ] **Need bubbles (v178, Session 107):** open the map with a few buildings; click a bubble; switch them off in ⚠️ Problems. **My calls [PROPOSED]:** on by default, 26 px, a list for more needs, a bundle lists and does not drill down. A bubble can stand up to 2.5 seconds after its need is met (the needs' cache). **`clicks98` solved (Session 109):** three causes, see the session note.
+- [ ] **Bone 17's chapters (v177, Session 106):** put a La Cattedrale building in a painted city abroad (Bogotá), then buy a trap house there and start a line on it. **My calls:** the gate (one La Cattedrale building in the city), no chapter in a city without districts, corners abroad sell from the continent's buildings at the line's own price. **The battery ran (Session 109):** `BOTH=1 node run.js full` passed at both heights for v173–v180 (the session note); v176–v180 merged into `main` on the owner's word (Session 109).
+- [ ] **The colourings (v176):** look at 🗺️ FILTERS › 🎨 Colour the map; the numbers are [PROPOSED] — the whole point: `docs/OPEN_POINTS.md` › "The colourings".

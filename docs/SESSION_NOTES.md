@@ -3766,3 +3766,113 @@ Every area of the map in view — continent, country, state / province, city (a 
 ## Session 115 — the merge of v209–v222 into `main` (the owner's word, 2026-12-22)
 
 **The owner:** "first merge the file, adjust the md's and give me a handover text for a new chat". Merged without the full battery (his rule: the battery only on his word, overnight). Every version passed its own test and the tests it touches at both heights; `dup.js` 0, `reach.js` the three kept names, `undef.js` clean. Not run: `full`, `same25.js`, `audit30`. The ideas for real consequences and for the rest of the game stand in `docs/OPEN_POINTS.md`.
+
+## Session 116 — v223 and v224: real consequences on the street (run 1 of two)
+
+**The owner:** asked for the two idea lists again, got a plan of six versions: "lol you crazy, we can do this in two runs". Run 1 = everything on the street (consequences 1–7, law 7–9, rivals 10); run 2 = La Cattedrale, the Holdings, the rivals' league. While run 1 was being built he added three things:
+- **The champions' front job (Holdings 4) is dropped:** "i dont think this is a good idea, this will link cops from bone to holdings easier plus those guys earn to much money to be a brach manager".
+- **Gifts (Holdings 6):** "We do not have dealerships or juwelers so this is not ok, but give ways to use dirty money (more riks for cops) or clean (less risk but takes clean money)" — run 2 builds that.
+- **The table:** "The table is a risk i think we should keep the table for very important things and meetings for less important things" — built into v223.
+
+**v223 — built.** A feud nobody settles climbs every 30 days: a beating, a shooting, a crew war (both crews sell nothing; every month another man). A warning seven days before. 🤝 A MEETING hears a quarrel or a beating (few people, nobody watches, no exile, no broken crew); ⛪ THE TABLE is for blood, a war, or when he takes it there (everyone sits, every ruling, and it can be watched and traded). The rulings take something: a week's money, a corner, the seat, the crew, the city — against the accused or the accuser — or the guard / landlord of the house. The wrong man punished may turn (a countdown; make it right, or send him away). Blood leaves a trail; who sat there can trade it; a quiet city cools; a rival offers, calls the police or comes for the corner.
+**v224 — built.** The jealous dealer who walks takes customers; favouritism splits a city; a failing leader costs sales, and ignored the best crew goes; a loyalty under 25 breaks with a countdown on the crew's page.
+
+**The session's own choice:** a feud left alone now waits for his word and climbs; the old way (the underboss rules after 30 days) is a select in 🏆 THE LEAGUE.
+
+**Found and repaired:** the guard of a trap house never sat at the table (v217 looked for him among the front jobs; he stands in the house's staff).
+
+**Checked:** `v223.js` 27 and `v224.js` 11 checks at both heights; the groups `look`, `jobs`, `money` at both heights: see the last note of this session; `dup.js` 0, `reach.js` the three kept names; five screens looked at. **Not run:** `full`, `same25.js` (no people or places were added), `audit30`.
+
+## Session 116 — v225: the demands, and the leaders' own quarrels (asked for during run 1)
+
+**The owner:** "disputes between luitenants and commanders and crowns can be the case and what we forgot is that there can be demands … a list of 20 demands some smaller some larger that we can stack up during a dispute to solve it and with a 100% bar low red to high green … sometimes both need to give in so left is one party and right is other party and even more than two can have disputes like three luitenants for an extra corner (crew)". Then: "a dispute can get solved anyways but the lower it is the less they like the winning one of the dispute and also the leadership (like luis) who uses their power to enforce the deal … it can always be solved but better to hit the correct deal".
+
+**Built.** The popup of a meeting or the table opens on 🤝 THE DEAL: a column a party, a bar a party (red to green), twenty demands (18 a party, 2 from him). What one gives lifts the others and costs the giver; each wants respect, money or ground most. Everybody at 70 %: they shake hands; all at 90 %: a clean peace. Lower: 👑 IMPOSE IT always works, and each column shows the price before the click (loyalty to him, to La Cattedrale, the grudge against the one who came out best). ⚖️ WHO IS RIGHT — MY WORD is the second tab (the voices and v223's rulings). Leaders quarrel on the 20th: an extra corner (two or three lieutenants), where one set ends, who gives the orders, who holds the count, the next shipment between two cities. A Crown's quarrel is one for the table. Nobody settles it: their crews sell 8 %, then 15 % less, then the least loyal lays down the post.
+
+**Tuned by measuring:** sixty made-up quarrels, each must be solvable without the table and without his money; the first numbers solved 16 of 60, the final ones all, with about five demands.
+
+**Checked:** `v225.js` 15 checks at both heights. the groups `look`, `jobs`, `money` at both heights: see the last note of this session
+
+## Session 116 — v226: up the ladder (asked for during run 1)
+
+**The owner:** "okay if these are hustlers with crew then the grudges and numbers are for the full crew peoples ok" (done in v225: `whole225`). Then: "also crews against commanders, luitenants against commanders, crews against crowns, crowns, commanders etc agais made men or capo's but once you start hitting made men and capo's hyrarchie it gets serious because these guys if they are in their right ask for serieus reprecussions (should be really important)".
+
+**Built.** A crew stands up against its commander or Crown (the cut, the bonuses): the hustler speaks for his crew, the commander for himself; unheard, the crew stops selling. A crew, a lieutenant, a commander or a Crown collides with a made man or a capo: always the table, 15 days, the reddest need. Who is in his right is plain, and he ASKS: the one who did it leaves the city or pays with his life, the seat, a month's money, a corner — a capo more than a made man. Without it his bar never passes 45 %. Impose it or say nothing and he takes it into his own hands: the one who did it is shot, every sworn man's loyalty to La Cattedrale falls; until then 🤝 MAKE IT RIGHT ($60,000 / $120,000) or 🚪 GIVE HIM UP. Give what is asked and every sworn man sees the rule holds. When the made man is wrong the street asks him; his pride makes it cost more. The family's own blood is never asked for; the underboss never rules on these.
+
+**Measured:** 144 made-up quarrels with a greedy solver that gives what is asked first: nearly all reach 70 on both sides with his money in, the rest end at 67-69.
+
+**The test runner:** `SHARD=1/3` — three runners side by side (four cores). **Checked:** `v226.js` 19 checks at both heights; the groups `look`, `jobs`, `money` at both heights: 156 of 192 runs passed and one failed (`v199` at 1294, repaired in v227) when the round was stopped for v227, which plays it whole again.
+
+## Session 116 — v227: the don's word
+
+**The owner:** "is this good? i find like the don's word should matter here but also like do we miss stuff here?" — the session named seven gaps — "do all of them. love it".
+
+**Built, all seven.** 1 The word has a weight, 5-100 (the chair, the sworn men's loyalty, the name in the underworld, how he judged and whether he kept his promises); it stands on every table and under the league, a click shows what moved it; a heavy word makes an imposed deal cheaper. 2 ✋ NOBODY TOUCHES HIM: the chance that he obeys stands on the button; it costs the word 4. 3 Who breaks it is the one in the wrong: the seat, $50,000 / $150,000, the city, his life — or let it pass (the word -12); 20 days, silence = let it pass. 4 🤝 I OWE HIM ONE pays the heaviest thing he asks with a promise; in two to six months he collects: money, a corner, a crew for a friend. Broken: the word -15, every sworn man hears it. 5 🙏 A sworn man asks before he settles something: no, only a beating, yes, wait; silence is a yes. 6 One story in four is a lie: the consigliere smells it (mostly right), 🎭 TEST HIM turns the table round — or insults a man who told the truth; a lie believed can come out later. 7 🎩 Two sworn men quarrel: nobody is plainly right; left alone the sworn men choose sides, then one goes for the other. A new don starts at -15.
+
+**Also repaired:** the Poaching page was 2 px too tall at 1294 (v211's legend row; `v199.js` found it) — thinner legend row. **Checked:** `v227.js` 24 checks at both heights; the groups `look`, `jobs`, `money` at both heights: 191 of 192 at the first look; `v105.js` at 1294 found a real fault (repaired in v229), and `v99`, `v168`, `v137` leaned on the seed (repaired).
+
+**Two older tests leaned on luck (replayed by seed, also failing on v222's file):** `v82.js` filled the stash with coke while the gang crew of that seed sells meth; `v178.js` clicked a bubble that a second house's bubble covered. Both tests repaired; the game was right.
+
+## Session 116 — v228: Respect and Influence
+
+**The owner:** "some kind of don's respect pint system that he gatherst automatically by being in command … but also points for disputes in the holdings and branches"; then: influence for every branch in profit and every single building, every board seat, co-founder, Head of Board and operational manager, projects, and the Virelli programmes with a focus on politics, police, hospital and firemen — "make a working sytem".
+
+**Built: all thirty ideas of the list and the owner's additions.** Two purses, 🎩 Respect (the street, La Cattedrale) and ⚖️ Influence (the Holdings), at most 150 each; the don's word (v227) stays the chance that they obey. On the 1st what he commands and owns pays by itself (`mon228`), deeds pay on the day (`add228`), wrong deeds take. Every new year a tenth fades. At a meeting or the table: MY NAME (a bar +10 or +20, the heaviest demand waived, +15% that he obeys; paid when it ends) and AT ONCE (the grudge, thirty days, the truth, no eyes, a case −15); a broken word can be spared. The other world's purse pays double. **The Holdings quarrel too** (`bornB228`, the 12th): four kinds, twelve demands; left alone it costs profit twice, then a seat; never ⛪ the table. Four new Foundation programmes and four non-profit causes: City Hall, police, hospital, firemen.
+
+**Found by checking the list line by line:** four ideas were thin in the first build and were finished — a family's bill paid (10), houses that give the block work (17), birthdays (18: a day from the seed, shown in the gift popup, a gift in that month counts double), a case that cools (27).
+
+## Session 116 — v229: City Friends
+
+**The owner:** "make sure we can do plenty of things for them each (by granting money of course and so helping or building things and so we gain trust, respect and also contacts within the departements)".
+
+Then, the same day: "make sure we can do these per city and make the list of things longer and more diverse also please."
+
+**Built.** Finances › The Books › **City Friends**, city by city: every city where we own a house or where our crews stand has its own four departments (City Hall, police, hospital, firemen), each a trust 0–100. A click on a department opens its **24 things in five kinds** (132 different ones written): 💵 money ($4,000–$100,000); 🧹 our people help (one to four free people of ours in that city, away one to four days, prouder, never asked about); 🍕 from our own houses (half the price and more trust where the branch is ours); 🏗️ six buildings ($80,000–$1,500,000, 30–180 days, for good); 🌆 only in this city (three of twelve, by the seed). ★ Every quarter each department asks for one thing: half as much trust again. Paid clean (no questions) or dirty (heat; 12 times in 100 somebody asks, at the police 24: trust −12, image −2, a money file). Trust at 25 / 50 / 75 helps by itself (grants, heat, healing, loss in a strike). At 20 / 45 / 70 / 90 a real person of that city becomes a friend inside (only 16 cities have firemen: elsewhere a volunteer with another job), with a favour every six months — two kinds a department, eight in all. A plaque at 80. Trust fades 1 a month, never under 6 a building; programmes and non-profits lift it.
+
+**Repaired on the way:** the opening story at 1294 could keep a too small text (the 12 px floor written in the first frame stayed): `floor105` now takes its own sizes back first; `v105.js` had found it. Tests that leaned on the seed: `v99` (a locked prison), `v168` (a capped chance), `v137` (a deal that breaks even; one telegram instead of two). **Checked:** `v228.js` 21 and `v229.js` 13 checks at both heights; `dup.js` 0, `reach.js` clean; the groups `look`, `jobs`, `money` at both heights: 196 of 198 passed on v228 + v229; the two were `v67` at both heights, which still counted 25 Finances sections (26 with City Friends) — the test is in line. `same25.js`: 0 names changed.
+
+## Session 116 — v230: Generations
+
+**The owner asked:** "so question, when poeple make children and people get older, do new people get generated or not?" The answer (read in the code, measured with a clock ten years ahead): yes for the family, the parish, the cities and the seats of officials — but the children of our crew were only names, most officials, professionals, lawyers and rivals never aged, and the cities stopped at 240 newcomers. "Build generations first" (before run 2, which moves to v231).
+
+**Built.** (1) One clock for every age. (2) The children of our people: name, birthday, parents, family only until 18; then our word — 🎓 college ($20,000, four years, a profession, influence every month), 🔧 an honest job (respect every month), 🩸 with us (about two thirds of the parent's skills), 🕊️ their own choice; each has a wish, each parent a hope; it waits in Needs you. (3) Old heads: from 66 the head of an outfit may die or step down; his son or the second man takes the chair; a passed-over man may walk; half of an old quarrel and a quarter of an old friendship are forgotten. (4) For everyone who dies or moves away in a city somebody younger with the same job comes the next month; nobody vanishes at the limit (now 600) any more. (5) The page Family & Crew › Family › **Next Generation**.
+
+**Repaired on the way:** a man's age jumped when he was hired (44 on the card, 26 in the crew); a man hired out of a city aged two years a year; a child in a file could be older than the parent allows; a new official was as old as the game.
+
+**Left as it is:** professionals, lawyers and specialists grow older but never stop: their names feed the later name lists, and renaming one could rename others (golden rule 25).
+
+**Checked:** `v230.js` 12 checks at both heights; `same25.js` 0 names changed; three years of days without an error (Los Angeles 3,352 → 3,848 living people; the save about 6 % larger than in v229 after 600 days; `tick230` 2–3 ms a day); `dup.js` 0, `reach.js` clean; the groups `people`, `look`, `jobs`, `money` at both heights: 137 tests were done when v231 replaced the file; the two that belonged to this version were `v82` (it did not know the new section) and `v230` (a mother and a daughter with one name), both repaired in v231. The round was run again whole on v231.
+
+## Session 116 — v231: Marriages, and a hundred years
+
+**The owner:** "and so do get new children get generated?" — then, on the plan that nobody marries twice: "people can marrie twice lol, remember to make the familie trees just correctly. but then after 100 years the save game will fail right? or do we keep people that we never met not aging?"
+
+**Measured first.** The clock 100 years ahead in v230: all of the about 26,000 people of the world were over 100. The save after ten years was 1.5 MB (officials 330 KB, levelling off; rivals' men 280 KB, never cleaned up).
+
+**Built.** (1) The owner's own idea: who we never met stays as he is; his clock starts the day we meet, and one day (72 to 95) he dies. Heads of outfits, the parish, our people and the Virellis always age. (2) One marriage at a time, as many as life brings: a marriage ends by death or, for the crew, by divorce; a year later they may marry again. A widow of the family may marry again; Virellis do not divorce. (3) Babies for those who were married when we hired them, and for grown children with a life of their own. (4) One family tree for everybody (`tree231`): both parents, half-brothers and half-sisters, every marriage with its own children. (5) Our own can die of old age. (6) Rivals' men gone for three years whom we never met are forgotten.
+
+**Found on the way:** a marriage could stand in three places that did not know each other, so a married man showed as "Single" on his own page and could marry a second wife beside the first; the parish never buried anybody; a mother and a daughter could carry one name; "No job listed yet" stood under people with work.
+
+**Checked:** `v231.js` 9 checks at both heights; `v230.js` in line (who we know ages, a stranger does not); `same25.js` 0 names changed; `dup.js` 0, `reach.js` clean (both need the file as an argument when run on a copy). The 100-year run (1 November 2025 → September 2127, a played house of 76 people): no error; the save 4.1 MB, packed 1,064 KB (the browser takes about 5 million characters); saved, loaded in two seconds, everything the same; a day costs 0.1–0.2 s; nobody married twice at once; the third don is Antonio Virelli II. It found two bugs, both repaired in v234: suitors of the family who aged without end, and a parish that died out (206 living in 2071, 24 in 2127), because children born in the parish never had children of their own; simulated again: about 200 living people for 120 years.
+
+## Session 116 — v232, v233, v234: run 2
+
+**The owner:** "can you start run 2?" — La Cattedrale 1–3, Holdings 5–6, Rivals 11–12, with his corrections: the table only for the very important; no dealerships or jewellers, a gift is paid dirty (more risk) or clean (less risk); no legal work for the champions of the street.
+
+**Built.** v232: money goes missing from a city's count or a branch's profit, a name is spoken (now and then the wrong one), everyone at the table speaks once, the books can be read first; the advisers have a record; a hustler with a name is brought for the oath. v233: the branch managers' league, and the switch 🏦 CLEAN / 💰 DIRTY on every gift and home. v234: the gangs' own league with a star crew, and a derby across the line for a corner.
+
+**Repaired on the way:** Sal stood as "Recruit" on the first poster (v231; the poster test found it); suitors of the family grew older without end (v231, the 100-year run found it); power promised by a gang war, a quest or a story (+1.5) had never counted since the old `b17Power` was replaced. Tests that leaned on luck: `v231` (a baby of last month), `v165` (the first box; a mother's age), `v125` (a text cut at 260 letters), `v128` (a list made before the month ran).
+
+## Session 116 — v235: who they are, and the 555 portrait prompts
+
+**The ask (the owner).** ChatGPT has trouble making diverse and correct pictures of the 555 gang leaders: a general for each gang (dress, origin of the leaders, colours, tattoos), the owner's portrait rules inside a prompt for each person, the higher the more extravagant, and the description and behaviour of each gang in the game.
+
+**Built.** 241 hand-written gang profiles (`tools/gangs/gangs_1..4.txt`); `tools/gang_prompts.py` writes `docs/gang_prompts/`: `00_START_HERE.md` (the start text, what to send when a picture is wrong), `01_GANG_BOOK.md`, 555 prompts in batches of four, `LOOK_TABLE.csv`. The same input always gives the same prompts. Each prompt keeps what the game knows (name, age, build, height, skin, eyes, beard, scars, character); hair, face shape, ink, clothes, jewellery, weapon, pose and place are dealt so that no batch of four repeats a face shape, eyes, nose, hair, expression, body, pose, light or outfit (seven batches share a place). In the game: v235, a card and a panel in every gang file.
+
+**Checked.** 555 prompts, 555 different file names equal to the roster, no real gang name inside a prompt; `v235.js` at both heights (all 241 files opened and measured). `v65.js`, `v81.js` in line with the sub-tabs of v230 and v232.
+
+**The last round on v232–v234:** group `people` and eleven more tests at both heights: 74 green, only `v65` and `v81` red (their lists of sub-tabs were old).
+
+## Session 116 — the emblem prompts (no game change)
+
+**The ask (the owner).** The cartels, gangs and motorcycle clubs have only an icon, no symbol of their own: a prompt for each, so ChatGPT can make them and they can go into the game. **Made:** `docs/emblem_prompts/` — 266 hand-written symbols (241 gangs, 14 syndicates, La Eme, ten clubs), one by one or four on a sheet (67 prompts), a table with the game id. All invented: none is the real sign of a gang or club. **Next:** the pictures from the owner, then a version that shows them.

@@ -1,0 +1,267 @@
+﻿No,Game id,Organisation,Kind,Name in the prompt,Symbol,Colours,File,Sheet,Place on the sheet,Status
+E001,eme,La Eme (Mexican Mafia),broker,THE CANDLE BEHIND BARS,"a black iron cell door with one candle burning behind the bars, its smoke curling into the shape of a keyhole","black, prison grey, dark red",E001_La_Eme_Mexican_Mafia.webp,S01,top left,to do
+E002,ndr,'Ndrangheta,syn,THE MOUNTAIN TREE,"a twisted olive tree whose roots clutch a mountain, a dagger hanging in the branches like a fruit","dark green, blood red, old gold",E002_Ndrangheta.webp,S01,top right,to do
+E003,sinaloa,Sinaloa Cartel,syn,THE GOLDEN TRIANGLE,"a proud ranch rooster standing on a crossed scythe and rifle, poppy flowers under its claws","wine red, gold, black",E003_Sinaloa_Cartel.webp,S01,bottom left,to do
+E004,cjng,CJNG,syn,THE NEW BLADES,"a fighting rooster in armour, tail feathers made of blades, breaking through a ring of agave leaves","black, blood orange, steel",E004_CJNG.webp,S01,bottom right,to do
+E005,bratva,Bratva (Russian Mafia),syn,THE THIEVES' WINTER,"a bear with a frost-covered crown, a church dome behind its head and a broken chain in its jaws","midnight blue, silver, dark red",E005_Bratva_Russian_Mafia.webp,S02,top left,to do
+E006,triads,"Triads (14K, Sun Yee On)",syn,THE THREE LANTERNS,"a paper lantern with a dragon coiled round it, its fire lighting three linked mountains","lacquer red, gold, black",E006_Triads_14K_Sun_Yee_On.webp,S02,top right,to do
+E007,yakuza,Yakuza,syn,THE FOLDED CRANE,"a folded paper crane pierced by a short sword, a chrysanthemum of waves behind it","indigo, white, vermilion",E007_Yakuza.webp,S02,bottom left,to do
+E008,camorra,Camorra,syn,THE VOLCANO MASK,"a smoking volcano inside a cracked theatre mask, a playing card in the mask's mouth","black, lava red, gold",E008_Camorra.webp,S02,bottom right,to do
+E009,albanian,Albanian Mafia,syn,THE STONE TOWER,"a stone tower house with one lit window, two eagle wings growing out of its walls","dark red, black, stone",E009_Albanian_Mafia.webp,S03,top left,to do
+E010,blo,Beltrán Leyva Org.,syn,THE FOUR IRONS,four crossed branding irons glowing red round a bull skull with a black beard of smoke,"iron grey, ember orange, black",E010_Beltran_Leyva_Org.webp,S03,top right,to do
+E011,pcc,PCC (Primeiro Comando da Capital),syn,THE YARD,"a football split like an eggshell with prison keys spilling out, barbed wire round it","black, white, blood red",E011_PCC_Primeiro_Comando_da_Capital.webp,S03,bottom left,to do
+E012,gulf,Gulf Cartel (CDG),syn,THE STORM COAST,"a pelican skull over a storm wave, a ship's hook through the beak","sea blue, bone, black",E012_Gulf_Cartel_CDG.webp,S03,bottom right,to do
+E013,serbian,Serbian Mafia,syn,THE DIAMOND CAT,"a black cat with diamond eyes stepping over a torn border stone, one ring of cut diamonds","black, ice white, rose",E013_Serbian_Mafia.webp,S04,top left,to do
+E014,blackaxe,Black Axe,syn,THE SPLIT DRUM,"an iron talking drum split open by lightning, cowrie shells round the edge","black, gold, deep green",E014_Black_Axe.webp,S04,top right,to do
+E015,cosa,Cosa Nostra (Sicilian Mafia),syn,THE BURNING SAINT,"a burning paper saint held above a lemon with a dagger in it, the smoke forming an eye","black, lemon yellow, dark red",E015_Cosa_Nostra_Sicilian_Mafia.webp,S04,bottom left,to do
+E016,mc0,Hells Angels MC,biker,THE RED RAVENS,"a raven landing on a burning road lantern, wings half open, flames caught in its claws","crimson, white, black",E016_Hells_Angels_MC.webp,S04,bottom right,to do
+E017,mc1,Bandidos MC,biker,THE COYOTE SCARF,"a coyote with a gold bandit scarf over its nose, a low red moon behind its ears","gold, red, black",E017_Bandidos_MC.webp,S05,top left,to do
+E018,mc2,Outlaws MC,biker,THE ANVIL JAW,"an iron bulldog whose lower jaw is an anvil, sparks flying from the teeth","black, white, steel",E018_Outlaws_MC.webp,S05,top right,to do
+E019,mc3,Mongols MC,biker,THE STEPPE WOLF,"a howling steppe wolf in a fur helmet, a curved sabre behind its neck","black, white, steel blue",E019_Mongols_MC.webp,S05,bottom left,to do
+E020,mc4,Pagans MC,biker,THE BURNING STONE,"a tall standing stone split by a burning crack, a chain wrapped round its foot","ember orange, black, blue",E020_Pagans_MC.webp,S05,bottom right,to do
+E021,mc5,Vagos MC,biker,THE WHEEL SNAKE,"a green rattlesnake swallowing a spoked wheel, gold rattle raised","bright green, black, gold",E021_Vagos_MC.webp,S06,top left,to do
+E022,mc6,Sons of Silence MC,biker,THE STITCHED OWL,an owl with a stitched beak spreading its wings over a mountain road,"black, gold, rust red",E022_Sons_of_Silence_MC.webp,S06,top right,to do
+E023,mc7,Warlocks MC,biker,THE EMPTY ROBE,"a hooded sorcerer's empty robe, two eyes glowing in the dark, a chain wheel in its sleeves","purple, black, silver",E023_Warlocks_MC.webp,S06,bottom left,to do
+E024,mc8,Highwaymen MC,biker,THE NIGHT ROAD,"a highway robber's tricorn hat and mask above two crossed exhaust pipes, a road running into the dark","black, silver, wine red",E024_Highwaymen_MC.webp,S06,bottom right,to do
+E025,mc9,Iron Horsemen MC,biker,THE IRON HORSE,"a riveted iron horse's head breathing steam, a wheel for a collar","rust, iron grey, black",E025_Iron_Horsemen_MC.webp,S07,top left,to do
+E026,sur,Sureños,gang,LA MALLA AZUL,"a blue spider hanging on one thread, a sealed letter wrapped in its silk","royal blue, navy, white",E026_Surenos.webp,S07,top right,to do
+E027,f13,Florencia 13,gang,LA JUNTA,"a black rose whose inner petals are brass bullets, a rosary as the stem","bottle green, black, bone white",E027_Florencia_13.webp,S07,bottom left,to do
+E028,ms13,MS-13,gang,LA SOMBRA,"a pale moth with a hollow skull pattern on the wings, its shadow twice as large behind it","sky blue, white, black",E028_MS_13.webp,S07,bottom right,to do
+E029,e18,18th Street,gang,EL PASILLO,"a long corridor of open doors getting smaller, a skeleton key standing in the light at the end","violet, black, silver grey",E029_18th_Street.webp,S08,top left,to do
+E030,lk,Latin Kings,gang,NACIÓN REYAL,"a black lion in profile, its mane made of sun rays, a golden sceptre in its teeth","black, gold",E030_Latin_Kings.webp,S08,top right,to do
+E031,gd,Gangster Disciples,gang,THE TABLE OF BLUE,"a winged oar standing upright in front of a compass rose, a round table as the ring","steel blue, black, silver",E031_Gangster_Disciples.webp,S08,bottom left,to do
+E032,vl,Vice Lords,gang,THE INNER VAULT,"a round copper vault door standing half open, a burgundy glow and one raven feather inside","copper, burgundy, black",E032_Vice_Lords.webp,S08,bottom right,to do
+E033,bloods,Bloods,gang,THE REDLINE,a red heart of barbed wire with a flat heartbeat line cutting through it,"deep red, black, cream",E033_Bloods.webp,S09,top left,to do
+E034,crips,Crips,gang,THE ASSEMBLY,a ghost face in blue smoke rising from an anchor,"royal blue, grey, black",E034_Crips.webp,S09,top right,to do
+E035,ap,Armenian Power,gang,THE INVISIBLE HAND,"an empty grey glove holding a split pomegranate, a snowy double mountain behind it","slate blue, black, apricot gold",E035_Armenian_Power.webp,S09,bottom left,to do
+E036,ab,Asian Boyz,gang,NIGHT TIGERS,"a tiger leaping through a neon ring, green eyes, white stripes","lime green, black, white",E036_Asian_Boyz.webp,S09,bottom right,to do
+E037,trg,Tiny Rascals,gang,LITTLE GIANTS,"a small cobra wearing a giant paper crown, coiled on a temple step","ochre, grey, black",E037_Tiny_Rascals.webp,S10,top left,to do
+E038,wf,White Fence,gang,THE WHITE WALL,a cemetery angel with folded wings sitting on a row of white pickets,"bone white, black, dove grey",E038_White_Fence.webp,S10,top right,to do
+E039,vb,Vineland Boys,gang,NO NAME CREW,"a single green vine curling into the shape of an eye, no face","faded green, denim, dust",E039_Vineland_Boys.webp,S10,bottom left,to do
+E040,wc,Wah Ching,gang,THE QUIET HOUSE,"a crane standing on one leg in front of a red moon, a jade ring in its beak","wine red, black, jade",E040_Wah_Ching.webp,S10,bottom right,to do
+E041,ave,Avenues,gang,THE OLD ROAD,"an owl in a grey fedora with a bullet hole, a stone bridge arch behind it","olive, black, cream",E041_Avenues.webp,S11,top left,to do
+E042,tvr,Toonerville Rifa,gang,LAST TROLLEY,"a runaway trolley car seen head on, sparks from the wheels, a cracked bell on top","plum, black, chrome",E042_Toonerville_Rifa.webp,S11,top right,to do
+E043,pb,Playboys,gang,SMILE LATER,"two masks sharing one pink bow tie, one laughing, one crying ink","hot pink, black, white",E043_Playboys.webp,S11,bottom left,to do
+E044,dt,Dogtown,gang,OLD PLAQUE,"a chained old hound lying on a brass grave plate, one ear torn","ash grey, rust, black",E044_Dogtown.webp,S11,bottom right,to do
+E045,kk,King Kobras,gang,GOLD FANGS,a purple cobra rising with a golden sunburst hood and two gold fangs,"magenta, purple, gold",E045_King_Kobras.webp,S12,top left,to do
+E046,x_norte_os,Norteños,gang,THE NORTH STAR,a red harvest moon with a heron flying over a short-handled hoe,"crimson, black, white",E046_Nortenos.webp,S12,top right,to do
+E047,x_nuestra_familia,Nuestra Familia,gang,THE CONSTITUTION,"an open parchment book with a dagger as its bookmark, red wax dripping off the page","oxblood, black, parchment",E047_Nuestra_Familia.webp,S12,bottom left,to do
+E048,x_fresno_bulldogs,Fresno Bulldogs,gang,NOBODY'S DOG,"a snarling bulldog head from the front, spiked collar, torn scars over the nose","bright red, black, white",E048_Fresno_Bulldogs.webp,S12,bottom right,to do
+E049,x_barrio_azteca,Barrio Azteca,gang,FIFTH SUN,"a sun stone with a jaguar warrior's face in the middle, obsidian teeth round the rim","turquoise, black, blood orange",E049_Barrio_Azteca.webp,S13,top left,to do
+E050,x_puro_tango_blast,Puro Tango Blast,gang,THE HOMETOWN,"a skull in an astronaut helmet, the visor reflecting an oil derrick","red, white, navy",E050_Puro_Tango_Blast.webp,S13,top right,to do
+E051,x_houstone_tangos,Houstone Tangos,gang,SPACE CITY,"a chrome rocket with alligator jaws painted on the nose, slab wheels as moons","navy, orange, chrome",E051_Houstone_Tangos.webp,S13,bottom left,to do
+E052,x_tango_orejones,Tango Orejones,gang,THE EARS,"a long-eared jackrabbit listening, a silver mission bell between its ears","silver, black, cactus green",E052_Tango_Orejones.webp,S13,bottom right,to do
+E053,x_texas_syndicate,Texas Syndicate,gang,THE IRON BRAND,"a longhorn skull burned into leather, a rope looped round one horn","brown leather, black, iron grey",E053_Texas_Syndicate.webp,S14,top left,to do
+E054,x_mexikanemi,Mexikanemi,gang,THE EAGLE AND THE BOOK,"an eagle landing on an open book, a quill and a rifle crossed under it","dark green, white, maroon",E054_Mexikanemi.webp,S14,top right,to do
+E055,x_folk_nation,Folk Nation,gang,SIX POINTS,"a broken blue shield held together by silver wire, a night heron standing on top","blue, black, silver",E055_Folk_Nation.webp,S14,bottom left,to do
+E056,x_people_nation,People Nation,gang,FIVE POINTS,"five black doors standing in a circle, one of them open with gold light falling out","red, black, gold",E056_People_Nation.webp,S14,bottom right,to do
+E057,x_black_p_stones,Black P. Stones,gang,THE PYRAMID,"a desert rider made of black stone blocks, an emerald sunrise behind him","crimson, emerald, black",E057_Black_P_Stones.webp,S15,top left,to do
+E058,x_black_guerrilla_family,Black Guerrilla Family,gang,THE DRAGON TOWER,"a prison watchtower burning down like a candle, a snapped chain round its foot","black, olive drab, dark red",E058_Black_Guerrilla_Family.webp,S15,top right,to do
+E059,x_rollin_30s_harlem_crips,Rollin’ 30s Harlem Crips,gang,HARLEM WEST,a gold trumpet blowing blue smoke that forms a brownstone street,"blue, gold, black",E059_Rollin_30s_Harlem_Crips.webp,S15,bottom left,to do
+E060,x_hoover_criminals,Hoover Criminals,gang,EVERYBODY'S PROBLEM,an orange tornado with a broken crown spinning in it,"burnt orange, black, royal blue",E060_Hoover_Criminals.webp,S15,bottom right,to do
+E061,x_grape_street_watts,Grape Street Watts,gang,PURPLE HARVEST,"a clenched fist whose skin is a bunch of purple grapes, a vine round the wrist","purple, black, vine green",E061_Grape_Street_Watts.webp,S16,top left,to do
+E062,x_westside_piru,Westside Piru,gang,FIRST FAMILY,an old oak whose roots break through a red brick wall,"red, white, brick",E062_Westside_Piru.webp,S16,top right,to do
+E063,x_atl_zone_3_bloods,ATL Zone 3 Bloods,gang,PEACHTREE RED,"a magnolia flower with a red snake looking out of it, a peach stone in its mouth","red, peach, black",E063_ATL_Zone_3_Bloods.webp,S16,bottom left,to do
+E064,x_charlotte_bloods_set,Charlotte Bloods set,gang,QUEEN CITY RED,"a hornet's nest hanging from an upside-down crown, three red hornets","red, black, tar brown",E064_Charlotte_Bloods_set.webp,S16,bottom right,to do
+E065,x121_lincoln,Lincoln Park,gang,THE HILLTOP,"a hilltop tree with a carved heart in the bark, a red banner tied to a branch","brick red, black, cream",E065_Lincoln_Park.webp,S17,top left,to do
+E066,x121_wcc,West Coast Crips,gang,THE BAYFRONT,"a shark coming through a ship's steering wheel, blue spray","ocean blue, white, navy",E066_West_Coast_Crips.webp,S17,top right,to do
+E067,x121_delmann,Delmann Heights Bloods,gang,THE HILLSIDE,a coyote on a rust-red boulder howling at a broken street lamp,"rust red, black, dust",E067_Delmann_Heights_Bloods.webp,S17,bottom left,to do
+E068,x121_calgardens,California Gardens Crips,gang,THE TRACT,a bird of paradise flower made of lawn-mower blades,"pale blue, grey, white",E068_California_Gardens_Crips.webp,S17,bottom right,to do
+E069,x121_dogpound,Dog Pound,gang,SOUTH OF THE TRACKS,"a black dog's muzzle pushing between two railway signals, one lit","charcoal, black, bone",E069_Dog_Pound.webp,S18,top left,to do
+E070,x_junior_black_mafia,Junior Black Mafia,gang,THE YOUNGER PARTNERS,a gold cufflink shaped like a cracked bell on black silk,"black, gold, grey",E070_Junior_Black_Mafia.webp,S18,top right,to do
+E071,x_philly_black_mafia,Philly Black Mafia,gang,THE OLD FIRM,a silver ace card folded into a cracked church bell,"black, burgundy, silver",E071_Philly_Black_Mafia.webp,S18,bottom left,to do
+E072,x_cleveland_dawgz,Cleveland Dawgz,gang,LAKE EFFECT,"a junkyard dog breathing snow, a steel mill chimney behind each ear","brown, orange, black",E072_Cleveland_Dawgz.webp,S18,bottom right,to do
+E073,x121_ybi,Young Boys Inc.,gang,THE BRAND,a wax-stamped envelope with a small golden crown as the stamp,"yellow gold, black, white",E073_Young_Boys_Inc.webp,S19,top left,to do
+E074,x121_seven,Seven Mile Bloods,gang,RED ZONE,"a burning wooden house in the snow, the flames shaped like a wolf's head","blood red, black, snow white",E074_Seven_Mile_Bloods.webp,S19,top right,to do
+E075,x121_bestfriends,Best Friends,gang,FOUR BROTHERS,"four plain iron rings linked in a square, a bone-white handshake in the middle","charcoal, black, bone",E075_Best_Friends.webp,S19,bottom left,to do
+E076,x_detroit_highwaymen,Detroit Highwaymen,gang,STEEL HIGHWAY,"a skeleton hand gripping a piston like a torch, an eight-lane road as its sleeve","black, silver, rust",E076_Detroit_Highwaymen.webp,S19,bottom right,to do
+E077,x121_spades,Black Spades,gang,FIRST OF THE BRONX,"a turntable with a black spade blade as the needle arm, a tower block in the groove","black, denim blue, silver",E077_Black_Spades.webp,S20,top left,to do
+E078,x_five_percenters,Five Percenters,gang,THE CIPHER,a black chess knight drawn from perfect circles and straight gold lines,"black, gold, white",E078_Five_Percenters.webp,S20,top right,to do
+E079,x_sex_money_murder,Sex Money Murder,gang,THE LEDGER BOYS,"a red rose growing out of a money press, a small tombstone for a base","red, black, dollar green",E079_Sex_Money_Murder.webp,S20,bottom left,to do
+E080,x121_johndoe,John Doe Boys,gang,NO WITNESS,"a toe tag tied to a palm tree at night, a blank teal face on the tag","purple, teal, black",E080_John_Doe_Boys.webp,S20,bottom right,to do
+E081,x_miami_river_crips,Miami River Crips,gang,FREIGHTER ROW,"a heron standing on a cargo hook, a rusted freighter bow behind it","sea blue, silver, black",E081_Miami_River_Crips.webp,S21,top left,to do
+E082,x121_logan,Logan Heights,gang,UNDER THE BRIDGE,"a bridge pillar painted as a warrior's face, steel cables as his headdress","steel blue, navy, sand",E082_Logan_Heights.webp,S21,top right,to do
+E083,x121_sherman,Sherman,gang,THE OLD HILL,"a wooden staircase climbing into a clock without hands, a dry rose on the step","sky blue, brown, cream",E083_Sherman.webp,S21,bottom left,to do
+E084,x121_shelltown,Shelltown,gang,HARD SHELL,"a crab in armour plates, one claw a naval crane hook, coral-red eyes","grey blue, coral, black",E084_Shelltown.webp,S21,bottom right,to do
+E085,x121_obs,Oriental Boy Soldiers,gang,PAPER SOLDIERS,an origami soldier with a folded sword standing in a paper boat,"amber, black, white",E085_Oriental_Boy_Soldiers.webp,S22,top left,to do
+E086,x121_sidro,Sidro,gang,FIRST LINE,"a hummingbird breaking a wire fence, footprints under it","sage green, black, white",E086_Sidro.webp,S22,top right,to do
+E087,x121_mbs,Mongolian Boys Society,gang,MOUNTAIN SONS,"a silver snail spiral over a mountain, a crossbow drawn beneath it","ochre, indigo, silver",E087_Mongolian_Boys_Society.webp,S22,bottom left,to do
+E088,x121_wsv,West Side Verdugo,gang,THE HANGMAN,"a hooded hangman's head, an axe behind it, burning orange leaves around","navy, black, iron",E088_West_Side_Verdugo.webp,S22,bottom right,to do
+E089,x121_esv,East Side Victoria,gang,THE AVENUE,"a winged victory statue without a head, aeroplane propeller in place of the head","pale blue, black, silver",E089_East_Side_Victoria.webp,S23,top left,to do
+E090,x121_ftroop,F-Troop,gang,LAST CAVALRY,"a skeleton cavalry trumpeter on a smoke horse, a flag with holes","cavalry blue, yellow, black",E090_F_Troop.webp,S23,top right,to do
+E091,x121_santanita,Santa Nita,gang,RIVER SAINT,"a stone saint's face with a river running from both eyes, a candle under it","light blue, white, stone",E091_Santa_Nita.webp,S23,bottom left,to do
+E092,x121_bdelhi,Barrio Delhi,gang,SUGAR CAMP,"a sugar beet with a train wheel cut through it, chimney smoke above","dusty teal, brown, white",E092_Barrio_Delhi.webp,S23,bottom right,to do
+E093,x121_lopers,Lopers,gang,LONG STRIDE,a running wolf with a pair of worn shoes hanging from its jaws by the laces,"denim blue, black, rust",E093_Lopers.webp,S24,top left,to do
+E094,x121_logansa,Logan Street,gang,FIRST STREET,"one old street lamp with a key for a post, moths round the light","faded blue, grey, cream",E094_Logan_Street.webp,S24,top right,to do
+E095,x121_natoma,Natoma Boyz,gang,LITTLE SAIGON NIGHTS,"a golden phoenix rising out of a coffee glass, jade tail feathers","gold, black, jade",E095_Natoma_Boyz.webp,S24,bottom left,to do
+E096,x121_sjg,San Jose Grande,gang,THE EAST SIDE THRONE,"an empty red throne in an orchard, a black stallion standing guard","deep red, black, gold",E096_San_Jose_Grande.webp,S24,bottom right,to do
+E097,x121_ehp,El Hoyo Palmas,gang,THE DIP,"a palm tree growing out of a road hole, two eyes shining in the hole","brick red, palm green, black",E097_El_Hoyo_Palmas.webp,S25,top left,to do
+E098,x121_vhs,Varrio Horseshoe,gang,ONE WAY IN,"an upside-down horseshoe pulled apart by two bent nails, a stallion skull in it","wine red, iron, black",E098_Varrio_Horseshoe.webp,S25,top right,to do
+E099,x121_vtg,Tami Lee Gangsters,gang,CUL-DE-SAC,"a dead-end road curling into a target ring, one lonely lit house in the bullseye","bright blue, white, black",E099_Tami_Lee_Gangsters.webp,S25,bottom left,to do
+E100,x121_spv,Sureños Por Vida,gang,THE NEW ARRIVALS,"a night bus breaking through a web, the headlights making two bright eyes","sky blue, grey, black",E100_Surenos_Por_Vida.webp,S25,bottom right,to do
+E101,x121_zoe,Zoe Pound,gang,BONE HARD,"a red rooster standing on two crossed machetes, a stone citadel behind it","royal blue, red, black",E101_Zoe_Pound.webp,S26,top left,to do
+E102,x121_corp,The Corporation,gang,THE NUMBER,"a gold lottery ball with a cigar band round it, a parachute opening above","tobacco brown, cream, gold",E102_The_Corporation.webp,S26,top right,to do
+E103,x121_inp,International Posse,gang,TEN NATIONS,"a paper aeroplane with a compass needle as its body, ten small waves under it","teal, orange, black",E103_International_Posse.webp,S26,bottom left,to do
+E104,x121_ylo,Young Latin Organization,gang,FAST MONEY,"a panther driving a speedboat's bow out of the water, orange neon palms","orange, white, black",E104_Young_Latin_Organization.webp,S26,bottom right,to do
+E105,x121_chaldean,Chaldean Mafia,gang,SEVEN MILE GROCERS,"a winged bull with a braided beard, a gold coin on its forehead","emerald, black, gold",E105_Chaldean_Mafia.webp,S27,top left,to do
+E106,x121_counts,Latin Counts,gang,THE OLD COURT,"a bat hanging in a gothic window, wine dripping from one wing","black, red, ivory",E106_Latin_Counts.webp,S27,top right,to do
+E107,x121_bagley,Bagley Boys,gang,BRIDGE BLUES,a steel bridge cable tied in a knot round a frozen rose,"blue, steel, white",E107_Bagley_Boys.webp,S27,bottom left,to do
+E108,x147_lsyndicate,Latin Syndicate,gang,FARM ROAD,"a tomato vine strangling a farm lantern, a storm cloud above","plum, black, green",E108_Latin_Syndicate.webp,S27,bottom right,to do
+E109,x147_igangsters,Imperial Gangsters,gang,THE PINK CROWN,"a pink stage curtain torn by claws, a wreath of black roses in the gap","pink, black, teal",E109_Imperial_Gangsters.webp,S28,top left,to do
+E110,x147_kromesur,Krome Avenue Sureños,gang,PACKING HOUSE,"a spider guarding a wooden crate, palm leaves as its legs","blue, dust, leaf green",E110_Krome_Avenue_Surenos.webp,S28,top right,to do
+E111,x_trinitarios,Trinitarios,gang,"GOD, COUNTRY, FREEDOM","three green mountains joined by one machete blade, a palm leaf crossing it","lime green, navy, white",E111_Trinitarios.webp,S28,bottom left,to do
+E112,x121_ddp,Dominicans Don't Play,gang,THE WARNING,"a domino tile cracked by a baseball, sparks round it","blue, red, white",E112_Dominicans_Don_t_Play.webp,S28,bottom right,to do
+E113,x_netas,Netas,gang,THE SHIELD,"a white shield with two crossed keys, a fisherman's knot tied round them","black, white, red",E113_Netas.webp,S29,top left,to do
+E114,x121_bath,Bath Avenue Crew,gang,THE BACK SEAT,an old car radio with a boxing glove hanging from the dial,"dark brown, black, cream",E114_Bath_Avenue_Crew.webp,S29,top right,to do
+E115,x121_pleasant,Pleasant Avenue Crew,gang,SIX BLOCKS,"two crossed cigars under a feast-day candle crown, a street corner in the smoke","mahogany, burgundy, cream",E115_Pleasant_Avenue_Crew.webp,S29,bottom left,to do
+E116,x121_ozone,Ozone Park Boys,gang,THE HUNT CLUB,"a stag with a crowbar caught in its antlers, a small plane passing the moon","slate blue, forest green, tan",E116_Ozone_Park_Boys.webp,S29,bottom right,to do
+E117,x121_springville,New Springville Boys,gang,NIGHT DEPOSIT,an open safe with a ferry sailing out of the dark inside,"moss green, black, gold",E117_New_Springville_Boys.webp,S30,top left,to do
+E118,x121_ghost,Ghost Shadows,gang,MOTT STREET GHOSTS,"an opera mask made of mist, a red string running through both eyes","grey, white, blood red",E118_Ghost_Shadows.webp,S30,top right,to do
+E119,x121_flying,Flying Dragons,gang,PELL STREET DRAGONS,"a red dragon biting its tail round a golden coin, clouds on the rim","crimson, gold, black",E119_Flying_Dragons.webp,S30,bottom left,to do
+E120,x121_potato,Potato Bag Gang,gang,ODESSA GOLD,a tough tomcat in a sailor cap sitting on a sack that leaks gold coins,"mustard, brown, black",E120_Potato_Bag_Gang.webp,S30,bottom right,to do
+E121,x121_rudaj,Rudaj Organization,gang,THE SIXTH TABLE,"six knives round a table edge pointing inward, a flintlock on the table","dark red, black, steel",E121_Rudaj_Organization.webp,S31,top left,to do
+E122,x121_westies,The Westies,gang,HELL'S KITCHEN,"a harp with cut strings, a docker's hook hanging in it","bottle green, black, tweed brown",E122_The_Westies.webp,S31,top right,to do
+E123,x_hells_angels_nevada,Hells Angels (Nevada),gang,DESERT WINGS,"a vulture wearing a pilot's cap, desert road and dice under its claws","white, blood red, black",E123_Hells_Angels_Nevada.webp,S31,bottom left,to do
+E124,x_iron_riders_phoenix,Iron Riders (Phoenix),gang,HOT IRON,"a copper scorpion whose tail ends in a motorcycle headlamp, a saguaro behind it","copper, black, sand",E124_Iron_Riders_Phoenix.webp,S31,bottom right,to do
+E125,x147_redscorpions,Red Scorpions,gang,THE STING,"a red scorpion seen from above, its claws closing the circle","red, black, grey",E125_Red_Scorpions.webp,S32,top left,to do
+E126,x147_ungang,United Nations,gang,EVERY FLAG,"a dragon holding a cracked globe, laurel on both sides","navy, white, gold",E126_United_Nations.webp,S32,top right,to do
+E127,x147_isoldiers,Independent Soldiers,gang,NO COMMANDER,"a lion with a dog tag between its teeth, five rivers flowing from the mane","maroon, black, brass",E127_Independent_Soldiers.webp,S32,bottom left,to do
+E128,x147_wolfpack,Wolfpack Alliance,gang,THE PACT,three wolves' heads sharing one ice-blue eye,"grey, ice blue, black",E128_Wolfpack_Alliance.webp,S32,bottom right,to do
+E129,x147_bigcircle,Big Circle Boys,gang,THE BIG CIRCLE,"one brush-painted rust-red circle, not quite closed, a faded crane feather in the gap","rust red, grey, black",E129_Big_Circle_Boys.webp,S33,top left,to do
+E130,x_jamaican_posse,Jamaican Posse,gang,SOUND SYSTEM,"a lion's head built out of speaker boxes, its roar a sound wave","green, yellow, black",E130_Jamaican_Posse.webp,S33,top right,to do
+E131,x147_chapitos,Los Chapitos,gang,THE FOUR SONS,"four gold lion cubs grown fierce, back to back, one shared crown","wine red, black, gold",E131_Los_Chapitos.webp,S33,bottom left,to do
+E132,x147_mayiza,La Mayiza,gang,THE OLD RANCH,"a straw ranch hat hanging on a horse's head, a branding iron behind it","navy, straw, leather",E132_La_Mayiza.webp,S33,bottom right,to do
+E133,x147_antrax,Los Ántrax,gang,BLACK TRUCKS,"a skull in a black gas mask, green smoke curling into tiger stripes","black, green, gold",E133_Los_Antrax.webp,S34,top left,to do
+E134,x147_ninis,Los Ninis,gang,NO SCHOOL NO JOB,"a snapped pencil with a brass bullet as its tip, dice and a cartoon ghost behind it","mustard, black, camouflage",E134_Los_Ninis.webp,S34,top right,to do
+E135,x147_damaso,Los Dámaso,gang,THE LICENTIATE'S MEN,"a broken violet wax seal over balance scales, one pan holding a skull","violet, black, grey",E135_Los_Damaso.webp,S34,bottom left,to do
+E136,x147_mazatlecos,Los Mazatlecos,gang,COAST ROAD,"a marlin leaping through a brass tuba, spray and sunset","sea green, sand, black",E136_Los_Mazatlecos.webp,S34,bottom right,to do
+E137,x147_nfm,La Nueva Familia Michoacana,gang,THE PREACHERS,"a preacher's hand held up, a fish hook through a bleeding lime in the palm","rust, white, black",E137_La_Nueva_Familia_Michoacana.webp,S35,top left,to do
+E138,x147_templarios,Los Caballeros Templarios,gang,THE BOOKLET,"an iron knight's helmet with a red slit, a sword splitting a small crown","white, dark red, iron",E138_Los_Caballeros_Templarios.webp,S35,top right,to do
+E139,x147_viagras,Los Viagras,gang,SEVEN BROTHERS,"seven knives fanned like a hand of cards, one wrapped in violet cloth","aubergine, black, khaki",E139_Los_Viagras.webp,S35,bottom left,to do
+E140,x147_cunidos,Cárteles Unidos,gang,ONE FLAG,"five different hands holding one knotted green flag, an avocado leaf crown","forest green, white, black",E140_Carteles_Unidos.webp,S35,bottom right,to do
+E141,x147_troya,Los Blancos de Troya,gang,WHITE TRUCKS,a white wooden war horse with a drone's rotors on its back,"dusty white, brown, black",E141_Los_Blancos_de_Troya.webp,S36,top left,to do
+E142,x147_correa,Los Correa,gang,THE LOGGERS,"a circular saw blade with a pine tree standing in the hole, a butterfly on the teeth","pine green, navy, bark",E142_Los_Correa.webp,S36,top right,to do
+E143,x147_cida,Cártel Independiente de Acapulco,gang,THE BAY,"a cliff diver falling into the open mouth of a fish skeleton, red sun","red, turquoise, black",E143_Cartel_Independiente_de_Acapulco.webp,S36,bottom left,to do
+E144,x147_rusos,Los Rusos,gang,NO RUSSIANS HERE,a skull in a thick fur hat holding an ice cube in its teeth,"blue, white, black",E144_Los_Rusos.webp,S36,bottom right,to do
+E145,x147_barredora,La Barredora,gang,THE SWEEPER,"a broom whose bristles turn into a storm, bones flying out of it","green, straw, black",E145_La_Barredora.webp,S37,top left,to do
+E146,x147_ardillos,Los Ardillos,gang,THE MOUNTAIN,"an angry squirrel in a tiger dance mask, a poppy pod held like a grenade","brown, poppy red, black",E146_Los_Ardillos.webp,S37,top right,to do
+E147,x147_tlacos,Los Tlacos,gang,THE HIGH ROAD,"a gold nugget with an eagle's claw closed round it, a mine shaft behind","purple, gold, stone",E147_Los_Tlacos.webp,S37,bottom left,to do
+E148,x147_gunidos,Guerreros Unidos,gang,THE NIGHT BUS,a night bus seen from the front with an old warrior's mask as its grille,"teal, black, orange",E148_Guerreros_Unidos.webp,S37,bottom right,to do
+E149,x147_zve,Zetas Vieja Escuela,gang,THE OLD SCHOOL,"a burning beret on a skull, a torn parachute opening behind it","black, olive, brass",E149_Zetas_Vieja_Escuela.webp,S38,top left,to do
+E150,x147_cdn,Cártel del Noreste,gang,HELL'S TROOP,a vulture in a soldier's helmet sitting on a bent highway post,"grey, black, desert tan",E150_Cartel_del_Noreste.webp,S38,top right,to do
+E151,x147_pjmendez,Columna Armada Pedro J. Méndez,gang,THE CITRUS GUARD,"an orange with a sabre through it, orange blossom round the blade","orange, green, denim",E151_Columna_Armada_Pedro_J_Mendez.webp,S38,bottom left,to do
+E152,x147_gbravo,Grupo Bravo,gang,THE BUS STATION,"a bull breaking through a ticket window, a yellow taxi light between its horns","dark green, black, yellow",E152_Grupo_Bravo.webp,S38,bottom right,to do
+E153,x147_escorpiones,Los Escorpiones,gang,THE BODYGUARD,"a scorpion sealed in a glass shield, storm sand around","sand, black, red",E153_Los_Escorpiones.webp,S39,top left,to do
+E154,x147_mendoza,Los Mendoza,gang,THE AIRSTRIP,"a jaguar lying on the wing of a small plane, a cattle brand on its shoulder","navy, cream, leather",E154_Los_Mendoza.webp,S39,top right,to do
+E155,x147_lorenzana,Los Lorenzana,gang,THE MELON GROWERS,"a melon with a dagger in it, a red rose growing from the cut","red, green, cream",E155_Los_Lorenzana.webp,S39,bottom left,to do
+E156,x147_huistas,Los Huistas,gang,THE MULE PATHS,"a mule with a woven blue blanket on a mountain edge, coffee sprigs under its hooves","blue, coffee, white",E156_Los_Huistas.webp,S39,bottom right,to do
+E157,x147_raperos,Solo Raperos,gang,CELL BLOCK RADIO,"a microphone gripped by a laughing skeleton jaw, cassette tape flowing out like hair","green, black, white",E157_Solo_Raperos.webp,S40,top left,to do
+E158,x147_lpc,Little Psycho Criminal,gang,FRIDAY RENT,"a cracked clown mask with a key for a nose, scribbled lines all over it","ochre, black, sky",E158_Little_Psycho_Criminal.webp,S40,top right,to do
+E159,x147_lacoloma,Los Lancheros de La Coloma,gang,FAST BOATS,a boat propeller with three shark heads as its blades,"grey, sea blue, orange",E159_Los_Lancheros_de_La_Coloma.webp,S40,bottom left,to do
+E160,x147_esperanza,Los de Puerto Esperanza,gang,THE NETLESS,"a lighthouse wrapped in an empty net, one swallow escaping","plum, white, salt",E160_Los_de_Puerto_Esperanza.webp,S40,bottom right,to do
+E161,x147_vegueros,Los Vegueros,gang,THE LEAF,"an ox head with tobacco leaves for ears, a cigar band as the yoke","tobacco green, brown, cream",E161_Los_Vegueros.webp,S41,top left,to do
+E162,x147_amorypaz,Amor y Paz,gang,LOVE AND PEACE,"a white dove holding a small knife in its beak, a cracked heart in its claws","white, pink, brown",E162_Amor_y_Paz.webp,S41,top right,to do
+E163,x147_los42,Los 42,gang,NATION FORTY-TWO,"a grinning mask split by lightning, an alley map as its skin","navy, black, lime",E163_Los_42.webp,S41,bottom left,to do
+E164,x147_dorados,Los Dorados,gang,THE GOLDEN ONES,"a golden winged wheel kicking up dust, red saint's flame in the hub","gold, red, black",E164_Los_Dorados.webp,S41,bottom right,to do
+E165,x147_mercenarios,Los Mercenarios,gang,FOR HIRE,"an army boot standing on a price tag, two crossed keys behind it","blue, khaki, black",E165_Los_Mercenarios.webp,S42,top left,to do
+E166,x147_metalicos,Los Metálicos,gang,SCRAP IRON,"a chrome skull with gears for eyes, green weld sparks","iron, green, rust",E166_Los_Metalicos.webp,S42,top right,to do
+E167,x147_shower,Shower Posse,gang,THE GARDENS,"a lion under a rain of lightning bolts, garrison gates behind it","green, gold, black",E167_Shower_Posse.webp,S42,bottom left,to do
+E168,x147_spanglers,Spanglers Posse,gang,MATTHEWS LANE,a market scale with a crown on one side and a pineapple with a knife on the other,"purple, orange, black",E168_Spanglers_Posse.webp,S42,bottom right,to do
+E169,x147_clansman,Clansman,gang,THE BUS PARK,"a city bus breaking out of a cathedral window, shield-shaped","teal, black, white",E169_Clansman.webp,S43,top left,to do
+E170,x147_oneorder,One Order,gang,THE OTHER SIDE,"one raised iron finger wrapped in a snapped chain, a scarred lion on its ring","copper, green, black",E170_One_Order.webp,S43,top right,to do
+E171,x147_fatherless,Fatherless Crew,gang,NO FATHERS,"an empty wooden chair with a black bird on the back, red thread tied to a leg","grey, red, black",E171_Fatherless_Crew.webp,S43,bottom left,to do
+E172,x147_cordillera,La Cordillera,gang,THE FRANCHISE,"a scooter wheel turning into a mountain range, coffee branch round it","maroon, coffee, cream",E172_La_Cordillera.webp,S43,bottom right,to do
+E173,x147_rastrojos,Los Rastrojos,gang,THE STUBBLE,"a scarecrow's head of burnt cane, a crow on the shoulder","field green, black, straw",E173_Los_Rastrojos.webp,S44,top left,to do
+E174,x147_flacos,Los Flacos,gang,THE THIN MEN,"a very thin hooded saint shaped like a long knife, a candle at the feet","brown, black, bone",E174_Los_Flacos.webp,S44,top right,to do
+E175,x147_rebeldes,Los Rebeldes,gang,THE CLIENT LIST,"a torn page burning at one corner, a wolf's eye looking through the tear","midnight blue, orange, black",E175_Los_Rebeldes.webp,S44,bottom left,to do
+E176,x147_fdn,Família do Norte,gang,THE RIVER FAMILY,"an anaconda coiled round a prison clock, pink dolphin in the green water","dark red, river green, black",E176_Familia_do_Norte.webp,S44,bottom right,to do
+E177,x147_cvam,Comando Vermelho do Amazonas,gang,RED COMMAND,"a red wolf breaking its handcuffs, hillside stairs behind it","red, black, white",E177_Comando_Vermelho_do_Amazonas.webp,S45,top left,to do
+E178,x147_cdnam,Cartel do Norte,gang,THE ICE HOUSE,"a jungle fish frozen in a block of ice, two hooks in the ice","green, ice white, black",E178_Cartel_do_Norte.webp,S45,top right,to do
+E179,x147_rda,Revolucionários do Amazonas,gang,NEW LETTERS,a young jaguar in a gas-can mask shaking a dripping spray can,"yellow, black, red",E179_Revolucionarios_do_Amazonas.webp,S45,bottom left,to do
+E180,x147_quispe,Clan Quispe Palomino,gang,THE LAST COLUMN,a condor carrying a faded lantern through violet mountain fog,"violet, red, olive",E180_Clan_Quispe_Palomino.webp,S45,bottom right,to do
+E181,x147_pichari,Los Mochileros de Pichari,gang,TWENTY KILOS,"a heavy backpack with condor wings, a mountain pass in its straps","teal, earth, black",E181_Los_Mochileros_de_Pichari.webp,S46,top left,to do
+E182,x147_convencion,Los Arrieros de La Convención,gang,THE MULE DRIVERS,a mule's head with a rope halter knotted as a cross,"brown, red, straw",E182_Los_Arrieros_de_La_Convencion.webp,S46,top right,to do
+E183,x147_limalobo,Clan Lima Lobo,gang,THE WOLF RANCH,"a white wolf with a ranch gate for a collar, small plane above","grey, white, leather",E183_Clan_Lima_Lobo.webp,S46,bottom left,to do
+E184,x147_pcu,Primer Cartel Uruguayo,gang,THE FUGITIVE'S CLUB,"a burning football wearing a false moustache and dark glasses, sun rays","sky blue, maroon, white",E184_Primer_Cartel_Uruguayo.webp,S46,bottom right,to do
+E185,x147_chaparenos,Los Chapareños,gang,THE LEAF VALLEY,"a stamping bare foot on a drum, green leaves flying up","green, purple, earth",E185_Los_Chaparenos.webp,S47,top left,to do
+E186,x147_rotela,Clan Rotela,gang,THE PRISON OFFICE,"a ring of prison keys bent into a barbed heart, smoke inside it","brown, red, black",E186_Clan_Rotela.webp,S47,top right,to do
+E187,x147_pavao,Clan Pavão,gang,THE PEACOCK,"a peacock spreading its tail, a watching eye in every feather","peacock blue, green, gold",E187_Clan_Pavao.webp,S47,bottom left,to do
+E188,x147_insfran,Clan Insfrán,gang,THE CONGREGATION,"a church pulpit with an aeroplane propeller in front of it, one dove above","dark red, white, sand",E188_Clan_Insfran.webp,S47,bottom right,to do
+E189,x147_rafaat,Clan Rafaat,gang,KING OF THE BORDER,a border stone wearing a gold crown with a bullet hole,"navy, gold, sand",E189_Clan_Rafaat.webp,S48,top left,to do
+E190,x147_clangolfo,Clan del Golfo,gang,THE ACCOUNTANTS,"a black hat resting on an abacus, a banana leaf and a wave behind","khaki, black, gold",E190_Clan_del_Golfo.webp,S48,top right,to do
+E191,x147_trenaragua,Tren de Aragua,gang,THE TRAIN,"a black locomotive head on, a plum-coloured star of steam, clock as the lamp","plum, black, silver",E191_Tren_de_Aragua.webp,S48,bottom left,to do
+E192,x147_satanas,Los Satanás,gang,THE VIDEO,"a horned mask on a phone screen, one red eye open, cracks in the glass","black, red, teal",E192_Los_Satanas.webp,S48,bottom right,to do
+E193,x147_sayayines,Los Sayayines,gang,THE GUARDS OF THE STREET,"a warrior's head with wild flame-shaped hair, a ruined tower in the glow","brown, orange, black",E193_Los_Sayayines.webp,S49,top left,to do
+E194,x147_boyacos,Los Boyacos,gang,GREEN STONES,"a raw emerald in a miner's lamp, a plough under it","emerald, black, wool grey",E194_Los_Boyacos.webp,S49,top right,to do
+E195,x147_pascuales,Los Pascuales,gang,THE COLD STORE,"a white lamb with a steel meat scale round its neck, frost on the rim","wine, white, grey",E195_Los_Pascuales.webp,S49,bottom left,to do
+E196,x147_destefano,Cosca De Stefano,gang,THE LODGE,a compass and a key laid over a burnt holy card,"dark green, black, gold",E196_Cosca_De_Stefano.webp,S49,bottom right,to do
+E197,x147_condello,Cosca Condello,gang,THE SUPREME,a golden sun seen through a trapdoor that is almost closed,"olive gold, black, stone",E197_Cosca_Condello.webp,S50,top left,to do
+E198,x147_libri,Cosca Libri,gang,POURED CONCRETE,"a trowel standing in wet cement, a violet flame on its handle","violet, cement, black",E198_Cosca_Libri.webp,S50,top right,to do
+E199,x147_tegano,Cosca Tegano,gang,THE QUIET HALF,"a dove with one red eye on a thorned olive branch, linked rings below","teal, black, ivory",E199_Cosca_Tegano.webp,S50,bottom left,to do
+E200,x147_serraino,Cosca Serraino,gang,THE ASPROMONTE,"a ram's horns locked with a woodsman's axe, black pines behind","bark brown, orange, black",E200_Cosca_Serraino.webp,S50,bottom right,to do
+E201,x147_labate,Cosca Labate,gang,I EAT YOU,a huge open swordfish jaw closing on a dinner fork,"graphite, blood orange, black",E201_Cosca_Labate.webp,S51,top left,to do
+E202,x147_locgenova,Locale di Genova,gang,THE GREENGROCER,"a crate of oranges hanging from a harbour crane, a lantern inside it","plum, green, sea grey",E202_Locale_di_Genova.webp,S51,top right,to do
+E203,x147_lavagna,Locale di Lavagna,gang,THE RIVIERA COUNCIL,"a closed umbrella like a dagger over a slate tile, an anchor scratched on it","dark green, white, slate",E203_Locale_di_Lavagna.webp,S51,bottom left,to do
+E204,x147_gullace,Cosca Raso-Gullace-Albanese,gang,EARTH MOVERS,"an excavator bucket shaped like a biting jaw, three small shields in its teeth","brown, yellow, black",E204_Cosca_Raso_Gullace_Albanese.webp,S51,bottom right,to do
+E205,x147_fiandaca,Clan Fiandaca,gang,THE ALLEYS,"a slot machine showing three black cherries, narrow stairs in the coin slot","midnight, red, brass",E205_Clan_Fiandaca.webp,S52,top left,to do
+E206,x147_terracciano,Clan Terracciano,gang,RAG MONEY,"a sewing needle stitching a torn mask, red thread, volcano smoke","wine, black, silver",E206_Clan_Terracciano.webp,S52,top right,to do
+E207,x147_zhang,Clan Zhang,gang,THE HAULIER,"a truck with a dragon's head as its cab, a red seal behind","navy, red, white",E207_Clan_Zhang.webp,S52,bottom left,to do
+E208,x147_casalesitos,Casalesi di Toscana,gang,CEMENT AND FIRE,"a buffalo skull in burning scaffolding, green flames","green, ash, black",E208_Casalesi_di_Toscana.webp,S52,bottom right,to do
+E209,x147_ciarelli,Clan Ciarelli,gang,HORSESHOE BLOCKS,a black stallion in full gallop through a gold horseshoe,"ochre, black, gold",E209_Clan_Ciarelli.webp,S53,top left,to do
+E210,x147_spinelli,Clan Spinelli,gang,ADRIATIC SUMMER,"a peacock standing on a wave, a wedding ring in its beak","violet, turquoise, gold",E210_Clan_Spinelli.webp,S53,top right,to do
+E211,x147_dirocco,Clan Di Rocco,gang,THE STAIRWELL,a spiral staircase seen from above that looks like an eye,"teal, brown, silver",E211_Clan_Di_Rocco.webp,S53,bottom left,to do
+E212,x147_strisciuglio,Clan Strisciuglio,gang,THE MOON,"a wolf curled asleep inside a crescent moon, railway sleepers under it","night blue, silver, orange",E212_Clan_Strisciuglio.webp,S53,bottom right,to do
+E213,x147_capriati,Clan Capriati,gang,OLD TOWN,"a stone old-town arch with a processional lamp, a fish on the keystone","granite, crimson, white",E213_Clan_Capriati.webp,S54,top left,to do
+E214,x147_parisi,Clan Parisi,gang,THE SINGER'S FATHER,"an old silver microphone with a rose for a head, a laughing mask on the cable","burgundy, pink, black",E214_Clan_Parisi.webp,S54,top right,to do
+E215,x147_mercante,Clan Mercante-Diomede,gang,THE COURTHOUSE,balance scales held by a wild horse in chains,"bottle green, black, parchment",E215_Clan_Mercante_Diomede.webp,S54,bottom left,to do
+E216,x147_dicosola,Clan Di Cosola,gang,OLIVE LAND,an ancient olive tree growing through a round stone hut,"olive, brown, black",E216_Clan_Di_Cosola.webp,S54,bottom right,to do
+E217,x147_palermiti,Clan Palermiti,gang,THE SCOOTERS,a giant wasp with a scooter's headlight and handlebars,"electric navy, white, black",E217_Clan_Palermiti.webp,S55,top left,to do
+E218,x147_cava,Clan Cava,gang,THE FIRST FAMILY,"a mountain chapel split in two by a landslide, a black ribbon over it","oxblood, black, grey",E218_Clan_Cava.webp,S55,top right,to do
+E219,x147_graziano,Clan Graziano,gang,THE OTHER FAMILY,"two doors facing each other, a thorned rose growing between them","royal blue, black, white",E219_Clan_Graziano.webp,S55,bottom left,to do
+E220,x147_partenio,Nuovo Clan Partenio,gang,THE AUCTION,"an auction gavel coming down on a wolf's paw print, brass sparks","forest green, black, brass",E220_Nuovo_Clan_Partenio.webp,S55,bottom right,to do
+E221,x147_genovese,Clan Genovese,gang,HAZELNUT VALLEY,"a squirrel's skull holding a golden hazelnut, a crack through the rim","hazel, black, gold",E221_Clan_Genovese.webp,S56,top left,to do
+E222,x147_pagnozzi,Clan Pagnozzi,gang,THE ROAD TO ROME,"a Roman milestone with a lance and an eagle's wing, purple cloth","purple, black, stone",E222_Clan_Pagnozzi.webp,S56,top right,to do
+E223,x147_portanuova,Mandamento di Porta Nuova,gang,THE MARKETS,"a puppet knight with cut strings, a lemon hanging from his sword","teal, lemon, black",E223_Mandamento_di_Porta_Nuova.webp,S56,bottom left,to do
+E224,x147_brancaccio,Mandamento di Brancaccio,gang,THE WAREHOUSES,a warehouse roller door with a broken rosary as the chain lock,"rust, black, steel",E224_Mandamento_di_Brancaccio.webp,S56,bottom right,to do
+E225,x147_pagliarelli,Mandamento di Pagliarelli,gang,THE COMMISSION,"twelve chairs round a black table seen from above, one chair turned over","slate, black, ivory",E225_Mandamento_di_Pagliarelli.webp,S57,top left,to do
+E226,x147_sanlorenzo,Mandamento di San Lorenzo,gang,LEMON GARDENS,"a lemon tree bursting through concrete, a villa gate behind it","plum, lemon, green",E226_Mandamento_di_San_Lorenzo.webp,S57,top right,to do
+E227,x147_resuttana,Mandamento di Resuttana,gang,VIA LIBERTÀ,"a gold theatre mask wearing dark lace, stadium light behind","dark green, cream, gold",E227_Mandamento_di_Resuttana.webp,S57,bottom left,to do
+E228,x147_noce,Mandamento della Noce,gang,THE FAVOURITE,"a walnut opened like a treasure box, a small crown inside","walnut, black, red",E228_Mandamento_della_Noce.webp,S57,bottom right,to do
+E229,x147_eiye,Eiye di Ballarò,gang,THE FOREST BIRDS,"a hawk with patterned feathers and white scar lines, a market lantern in its claws","blue, black, white",E229_Eiye_di_Ballaro.webp,S58,top left,to do
+E230,x147_wahkee,Wah Kee,gang,TIN TOWN,a stone temple lion biting a bar of tin,"red, black, brass",E230_Wah_Kee.webp,S58,top right,to do
+E231,x147_siosamong,Sio Sam Ong,gang,THREE LITTLE EMPERORS,"three crowned faces in one blue wave, a tiger's paw below","blue, gold, black",E231_Sio_Sam_Ong.webp,S58,bottom left,to do
+E232,x147_angbinhoay,Ang Bin Hoay,gang,THE RED PEOPLE,a red temple guardian's face in green incense smoke,"jade green, red, black",E232_Ang_Bin_Hoay.webp,S58,bottom right,to do
+E233,x147_sputnik,Sigue Sigue Sputnik,gang,FOR LIFE,"a crude iron comet with a question mark for a tail, hand-carved look","bronze, black, blue",E233_Sigue_Sigue_Sputnik.webp,S59,top left,to do
+E234,x147_commando,Sigue Sigue Commando,gang,THE OTHER BLOCK,a jeepney front with two daggers for a grille guard,"violet, army green, black",E234_Sigue_Sigue_Commando.webp,S59,top right,to do
+E235,x147_bahalana,Bahala Na Gang,gang,COME WHAT MAY,an eagle with its eyes closed standing on a rolling die,"teal, white, black",E235_Bahala_Na_Gang.webp,S59,bottom left,to do
+E236,x147_bcj,Batang City Jail,gang,JAIL BORN,a barred window with a yellow sun scratched into the brick,"brick, black, yellow",E236_Batang_City_Jail.webp,S59,bottom right,to do
+E237,x147_tbs,True Brown Style,gang,BROWN PRIDE,"a golden mask on an island-shaped wave, a white flower behind the ear","grey, brown, gold",E237_True_Brown_Style.webp,S60,top left,to do
+E238,x147_kuratong,Kuratong Baleleng,gang,THE MILITIA,a bank vault door hung as an amulet on a maroon cord,"maroon, olive, gold",E238_Kuratong_Baleleng.webp,S60,top right,to do
+E239,x147_oxo,OXO,gang,THE BROTHERHOOD,a grid of crossed chains with one ship's porthole in the centre,"green, white, black",E239_OXO.webp,S60,bottom left,to do
+E240,x147_batangmindanao,Batang Mindanao,gang,THE SOUTHERNERS,"a wavy dagger splitting a durian, eagle feather on the hilt","earth brown, red, yellow",E240_Batang_Mindanao.webp,S60,bottom right,to do
+E241,x147_uwsa,Wa Army Brokers,gang,THE BUYERS,a buffalo skull with a tin mountain between its horns,"navy, tin grey, red",E241_Wa_Army_Brokers.webp,S61,top left,to do
+E242,x147_pna,Pa-O National Army,gang,THE TOLL GATE,"a toll gate barrier that turns into a dragon, orange turban cloth round it","indigo, orange, red",E242_Pa_O_National_Army.webp,S61,top right,to do
+E243,x147_rcss,Shan State Army South,gang,THE NEW-YEAR PARADE,"a tiger in a square of woven lines, two dancing swords above","green, yellow, blue",E243_Shan_State_Army_South.webp,S61,bottom left,to do
+E244,x147_kaungkha,Kaungkha Militia,gang,THE LABORATORY,a hornbill perched on a chemist's flask that blooms like a flower,"green, white, black",E244_Kaungkha_Militia.webp,S61,bottom right,to do
+E245,x147_kinahan,Kinahan Cartel,gang,THE EXILES,"a gold boxing glove with a harp for its laces, a swallow leaving","charcoal, gold, green",E245_Kinahan_Cartel.webp,S62,top left,to do
+E246,x147_mocro,Mocro Maffia,gang,THE PORT CREW,"a harbour crane bent like a scorpion's tail, a purple container on the hook","purple, black, white",E246_Mocro_Maffia.webp,S62,top right,to do
+E247,x147_buraimi,Buraimi Road Men,gang,THE OASIS,"a camel's shadow on a dune, a small teal oasis star in its eye","teal, sand, white",E247_Buraimi_Road_Men.webp,S62,bottom left,to do
+E248,x147_natchuto,Rede Na Tchuto,gang,THE ADMIRAL,"a naval cap on an anchor of bone, small plane passing behind","navy, gold, brown",E248_Rede_Na_Tchuto.webp,S62,bottom right,to do
+E249,x147_seidiba,Rede Seidi Bá,gang,RICE SACKS,"a rice sack tied with a gold ring, one grain falling","slate, gold, white",E249_Rede_Seidi_Ba.webp,S63,top left,to do
+E250,x147_bijagos,Os Homens dos Bijagós,gang,EIGHTY-EIGHT ISLANDS,a carved bull mask with a shark fin between the horns,"raffia, sea blue, plum",E250_Os_Homens_dos_Bijagos.webp,S63,top right,to do
+E251,x147_rebels,Rebels MC,gang,CANE ROAD,"a crocodile in a road helmet, burning cane behind it","navy, red, white",E251_Rebels_MC.webp,S63,bottom left,to do
+E252,x147_comanchero,Comanchero MC,gang,THE ENCRYPTED,a condor with patterned wings gripping a locked padlock,"gold, black, brown",E252_Comanchero_MC.webp,S63,bottom right,to do
+E253,x147_odins,Odin's Warriors MC,gang,THE OLD GODS,"a one-eyed old god's face, his beard two ravens","ice blue, iron, brown",E253_Odin_s_Warriors_MC.webp,S64,top left,to do
+E254,x147_uhlans,Black Uhlans MC,gang,OLD MONEY,"a lancer's plumed cap over two crossed lances, a chrome wheel behind","black, crimson, chrome",E254_Black_Uhlans_MC.webp,S64,top right,to do
+E255,x147_bomai,Bomai,gang,THE HIGHWAY,"a bird of paradise with road stripes on its tail, dotted war paint round the eye","red, black, yellow",E255_Bomai.webp,S64,bottom left,to do
+E256,x147_g585,585,gang,THE CALIBRE,"an eagle built from gun parts, a trigger for a beak","blue, black, white",E256_585.webp,S64,bottom right,to do
+E257,x147_kaiwe,Kaiwe Market Boys,gang,THE BIG MARKET,a market umbrella with pig tusks hanging from the ribs,"green, yellow, brown",E257_Kaiwe_Market_Boys.webp,S65,top left,to do
+E258,x147_bello,Kompania Bello,gang,THE COMPANY,"an eagle's wing coming out of a champagne bottle, violet foil","black, violet, gold",E258_Kompania_Bello.webp,S65,top right,to do
+E259,x147_shullazi,Banda e Shullazit,gang,SITE STOPPED,a tower crane with a cracked helmet swinging on its hook,"teal, concrete, black",E259_Banda_e_Shullazit.webp,S65,bottom left,to do
+E260,x147_durresi,Banda e Durrësit,gang,THE HARBOUR WAR,a concrete bunker with an anchor through its firing slit,"sea brown, red, black",E260_Banda_e_Durresit.webp,S65,bottom right,to do
+E261,x147_capja,Klani Çapja,gang,TWENTY YEARS,"a tower without windows covered in tally marks, a wolf at the door","grey, black, blood red",E261_Klani_Capja.webp,S66,top left,to do
+E262,x147_copja,Klani Çopja,gang,THE LAST MEN,"an eagle with one wing on the back of an empty chair, one candle","magenta-wine, black, grey",E262_Klani_Copja.webp,S66,top right,to do
+E263,x147_lazarati,Banda e Lazaratit,gang,THE GREEN VILLAGE,"a stone house with green leaves for a roof, a crosshair above it","leaf green, stone, black",E263_Banda_e_Lazaratit.webp,S66,bottom left,to do
+E264,x147_binlouidane,Réseau Bin Louidane,gang,THE STRAIT,two rocky headlands with one gold wave squeezed between them,"forest green, sea blue, gold",E264_Reseau_Bin_Louidane.webp,S66,bottom right,to do
+E265,x147_elnene,Réseau El Nene,gang,EIGHT MINUTES,a stopwatch with a flying fish jumping out of the dial,"orange, brown, black",E265_Reseau_El_Nene.webp,S67,top left,to do
+E266,x147_erramach,Réseau Erramach,gang,THE PAYROLL,"a judge's signet ring stamped on a cream envelope, gold edge","navy, cream, gold",E266_Reseau_Erramach.webp,S67,top right,to do

@@ -40,8 +40,8 @@ await p.mouse.click(xy[0],xy[1]);await p.waitForTimeout(500);await p.click("#bl1
 r=await p.evaluate(()=>{const o={list:!!document.getElementById("bl178"),modal:$("#modal").classList.contains("on"),tab:G.ui.tab};cl178();showTab("map");setLevel("city");return o;});
 T(!r.list&&(r.modal||r.tab!=="map"),"3 GO in the list opens the fix ("+(r.modal?"the building's file":"the "+r.tab+" page")+")");
 r=await p.evaluate(()=>{// leave one building with one need only
-	draw178(1);const i=(draw178.G||[]).findIndex(g=>g.L.length===1);return {i,n:(draw178.G||[]).length,why:(draw178.G||[]).map(g=>g.L.length).join(",")};});
-if(r.i<0){r=await p.evaluate(()=>{const g=draw178.G[0];g.L.length=1;draw178.sig="";const keep=g;const _g=groups178;groups178=function(){const L=_g();L.forEach(x=>{if(x.k===keep.k)x.L.length=1;});return L;};draw178(1);const i=draw178.G.findIndex(x=>x.L.length===1);window.undo178=()=>{groups178=_g;};return {i};});}
+	draw178(1);/* one that no other bubble covers: two houses can stand side by side */window.free178=i=>{const q=at178(i),e=document.elementFromPoint(q[0],q[1]),x=e&&e.closest("[data-bb178]");return !!x&&+x.dataset.bb178===i;};const i=(draw178.G||[]).findIndex((g,j)=>g.L.length===1&&free178(j));return {i,n:(draw178.G||[]).length,why:(draw178.G||[]).map(g=>g.L.length).join(",")};});
+if(r.i<0){r=await p.evaluate(()=>{const g=draw178.G.find((x,j)=>free178(j))||draw178.G[0];g.L.length=1;draw178.sig="";const keep=g;const _g=groups178;groups178=function(){const L=_g();L.forEach(x=>{if(x.k===keep.k)x.L.length=1;});return L;};draw178(1);const i=draw178.G.findIndex(x=>x.k===keep.k);window.undo178=()=>{groups178=_g;};return {i};});}
 xy=await p.evaluate(i=>at178(i),r.i);await p.mouse.click(xy[0],xy[1]);await p.waitForTimeout(900);
 r=await p.evaluate(()=>{const o={list:!!document.getElementById("bl178"),modal:$("#modal").classList.contains("on"),tab:G.ui.tab};cl178();if(window.undo178)undo178();showTab("map");setLevel("city");draw178(1);return o;});
 T(!r.list&&(r.modal||r.tab!=="map"),"3 a click on a bubble with one need goes straight to the fix ("+(r.modal?"the building's file":"the "+r.tab+" page")+")");

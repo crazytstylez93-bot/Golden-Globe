@@ -4,6 +4,7 @@
 //   node run.js v129 place rete          these tests at 2560×1440
 //   BOTH=1 node run.js v129              at 1440 and at 1294
 //   node run.js people                   a group (see GROUPS below; docs/TESTS.md says which group a change needs)
+//   SHARD=1/3 node run.js look           a third of a group: start 1/3, 2/3 and 3/3 side by side
 //   BOTH=1 node run.js full              the whole battery, before a merge into main
 //
 // A test that fails is run once more alone before it is called a failure (some checks depend on the seed or the load).
@@ -15,11 +16,11 @@ const path = require("path");
 const DIR = __dirname;
 const GROUPS = {
   // a change to people, seats, names or places (golden rules 19, 23, 24, 25, 26)
-  people: ["v209","v196","v186","v172","v171","v169","v165","v162","v158","v157","v136","v135","v134","v133","v132", "v131", "v130", "v129", "v128", "v125", "v122", "v118", "v118b", "place", "rete", "text119"],
+  people: ["v232","v231","v230","v209","v196","v186","v172","v171","v169","v165","v162","v158","v157","v136","v135","v134","v133","v132", "v131", "v130", "v129", "v128", "v125", "v122", "v118", "v118b", "place", "rete", "text119"],
   // a painted city or anything on its map (golden rule 24)
   city: ["v177", "city", "place", "v120", "v121", "v123", "v126", "v127", "v128", "v145","v146","v147","v148","v149","v150","v151","v152","v153","v154","v155","v156"],
   // the frame, the pages and the popups (golden rules 9, 10, 13, 21)
-  look: ["v222","v221","v220","v219","v218","v217","v216","v215","v214","v213","v212","v211","v210","v208","v207","v205","v204","v203","v201","v200","v199","v198","v197","v187","v185","v184","v183","v182","v181","focus119","v180","v179","v178","v176","v166","v159","v133b", "v77", "v78", "v79", "v102", "v105", "v111", "v114", "v116", "clicks98", "how107"],
+  look: ["v234","v233","v232","v229", "v228", "v227", "v226", "v225","v224","v223","v222","v221","v220","v219","v218","v217","v216","v215","v214","v213","v212","v211","v210","v208","v207","v205","v204","v203","v201","v200","v199","v198","v197","v187","v185","v184","v183","v182","v181","focus119","v180","v179","v178","v176","v166","v159","v133b", "v77", "v78", "v79", "v102", "v105", "v111", "v114", "v116", "clicks98", "how107"],
   // jobs, heists, raids, contracts
   jobs: ["v170","v164", "v144", "v143", "v142", "v141", "v140", "v139", "v138", "v92", "v93", "v94", "v95", "v96", "v99", "v100"],
   // money, deals, the law
@@ -34,7 +35,9 @@ GROUPS.full = ["tabs2", "clickall", "link30", "old", "mw28", ...all, "place", "r
 
 const args = process.argv.slice(2);
 if (!args.length) { console.log("usage: [BOTH=1] node run.js <test|group> …   groups: " + Object.keys(GROUPS).join(", ")); process.exit(1); }
-const list = [...new Set(args.flatMap(a => GROUPS[a] || [a.replace(/\.js$/, "")]))];
+// SHARD=1/3 plays only the first third of the list: three runners side by side on a machine with four cores (Session 116).
+const [SH, OF] = (process.env.SHARD || "1/1").split("/").map(Number);
+const list = [...new Set(args.flatMap(a => GROUPS[a] || [a.replace(/\.js$/, "")]))].filter((t, i) => i % OF === SH - 1);
 const heights = process.env.BOTH ? ["1440", "1294"] : [process.env.H || "1440"];
 fs.mkdirSync(path.join(DIR, "shots"), { recursive: true });
 

@@ -20,7 +20,7 @@ const LIST=`(()=>{const own=k=>(G.own||[]).find(o=>o.k===k&&o.id&&o.id!=="own_h2
 	["manager",()=>leg.id&&lcManagerPop45(leg.id)],["choose location",()=>lcEstBuy("trap")],["market filter",()=>lcMarketFilter("type")],
 	["lab",()=>{const l=own("lab");l&&lc56LabPop(l.id);}],["bench",()=>lc56Bench()],["add lab",()=>lc56Buy("prod")],["farm atlas",()=>lc57FarmPop(Object.keys(W25.atlas||{})[0])],
 	["purity",()=>{const l=own("lab");l&&purPop83(l.id);}],["cash driver",()=>carPop37(ow("trap"),"drv")],["product source",()=>srcPop37(ow("trap"))],
-	["patrols",()=>patrol27(DISTRICTS[0].id)],["restock",()=>restock27()],["kind",()=>kindPop104("trap")],
+	["patrols",()=>patrol27(DISTRICTS[0].id)],["restock",()=>{/* a month without a telegram for the product rightly opens The Plug, no popup: every product gets one here */const _o=offers24;offers24=function(){const L=_o.apply(this,arguments),B=L.filter(x=>x.side==="buy"&&!x.rec)[0];return B?L.concat(PRODUCTS.map(P=>Object.assign({},B,{prod:P.id}))):L;};try{restock27();}finally{offers24=_o;}}],["kind",()=>kindPop104("trap")],
 	["trust",()=>trust35(H.id)],["holding",()=>holding35(H.id)],["buy business",()=>buy35((SPECS.find(s=>s.k==="front")||{}).id)],
 	["crew list",()=>listRaw81(CT81[0].k)],
 	
@@ -47,7 +47,7 @@ async function audit(p,opts={}){const only=(process.env.ONLY||"").split(",").fil
 	if(process.env.INS)await p.evaluate(()=>window.INS111=1);const names=await p.evaluate(([L,L2])=>{window.POPS111=eval(L).concat(eval(L2));return POPS111.map(x=>x[0]);},[LIST,require('./pops111b.js').LIST2]);const out=[];
 	for(let i=0;i<names.length;i++){if(only.length&&!only.includes(names[i]))continue;
 		await p.evaluate(()=>{try{STK32.length=0;}catch(e){}const m=$("#modal");m.classList.remove("on");m.innerHTML="";document.querySelectorAll("#paper.on").forEach(e=>e.classList.remove("on"));});
-		const err=await p.evaluate(i=>{try{POPS111[i][1]();return "";}catch(e){return String(e.message||e).slice(0,90);}},i);await p.waitForTimeout(opts.wait||260);
+		const err=await p.evaluate(i=>{try{POPS111[i][1]();return "";}catch(e){return String(e.message||e).slice(0,90);}},i);await p.waitForTimeout(opts.wait||260);await p.evaluate(()=>new Promise(q=>requestAnimationFrame(()=>requestAnimationFrame(q))));/* the dress of v111 is put on in a frame: on a busy machine it can come late */
 		const r=await p.evaluate(()=>{const m=$("#modal");const P=m&&m.classList.contains("on")&&m.querySelector(":scope > .pop");if(!P)return null;
 			const R=P.getBoundingClientRect(),kind=P.classList.contains("p62")?"62":P.matches(".pf49,.pf40,.bf39b,.lfile,.lf29,.doc35,.es52,.vb84,.rv43b,.pr25,.pr24")?"OWN":P.classList.contains("f69")?"AL":P.classList.contains("story69")?"ART":"OWN";
 			const x=[...P.querySelectorAll("button")].find(b=>b.offsetParent&&(b.matches(".x62,.x69,.x111")||/^[✕✖×]$/.test(b.textContent.trim())));
