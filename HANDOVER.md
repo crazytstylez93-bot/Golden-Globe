@@ -1,4 +1,4 @@
-# Golden Globe — Handover (Session 115; the game is at v209; **`main` holds everything through v208**, v209 waits on the work branch)
+# Golden Globe — Handover (Session 115; the game is at v210; **`main` holds everything through v208**, v209 and v210 wait on the work branch)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
@@ -6,7 +6,9 @@
 
 **Merged into `main` at the end of Session 114 (the owner's word):** the full battery ran at both heights first, every failure repaired (`docs/SESSION_NOTES.md` › "The battery before the merge"); `same25.js` against the old `main`: nobody renamed.
 
-**v209 (Session 115, newest; on the work branch, not in `main`):** the Papal seat — somebody else can sit at the head of La Cattedrale. `head209()` is who leads (the head, else the regent, else Luis); `don195()` and `head208()` read it. A head who dies: the oldest grown son the same day, else the Consigliere as regent and the council's vote 7–28 days later (`succeed209`, `elect209`). In life: an age to step down at (`setRet209`) and 👑 the seat by word (`give209` through `seat98`). ⛪ THE SEAT under the Pope's frame (`seatPop209`); stories `don209`, `smoke209`, `ret209`. Before it Luis could die of old age and leave no head.
+**v210 (Session 115, newest; on the work branch, not in `main`):** the repair version — the eighteen breaks of the look-over (`docs/AUDIT_SESSION_115.md` › 1): a large game keeps every page on one view (the tree's city drop-down, the Wall's grouped seats, Capos and Commanders, The Flow's city chips, the name by place, an official's file), the Stock Market shows chart and list together, and the small ones (a raw number, cut names, "????", the Menu, a wrong path, a notice that stayed open). The next version is **v211**.
+
+**v209 (Session 115; on the work branch, not in `main`):** the Papal seat — somebody else can sit at the head of La Cattedrale. `head209()` is who leads (the head, else the regent, else Luis); `don195()` and `head208()` read it. A head who dies: the oldest grown son the same day, else the Consigliere as regent and the council's vote 7–28 days later (`succeed209`, `elect209`). In life: an age to step down at (`setRet209`) and 👑 the seat by word (`give209` through `seat98`). ⛪ THE SEAT under the Pope's frame (`seatPop209`); stories `don209`, `smoke209`, `ret209`. Before it Luis could die of old age and leave no head.
 
 **v206–v208 (Session 114; in `main`):** the bridge, favours and homes — the favour plan (`docs/FAVOUR_PLAN.md`) is complete (`docs/HANDOVER_ARCHIVE.md` › "v206–v208"). **v197–v205:** `docs/HANDOVER_ARCHIVE.md` › "v197–v205".
 
@@ -33,7 +35,7 @@
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
-- [ ] **The full look-over (Session 115):** `docs/AUDIT_SESSION_115.md` — all 150 pages in a new and a large game and all 141 popups against the golden rules; 18 breaks (section 1), 17 things that repeat (section 2), nothing changed yet. The owner chooses what is built.
+- [ ] **v210 / the look-over (Session 115):** look at a large game — the Bone 17 Tree, the Wall, Recruit, Capos, Commanders, The Flow, the Stock Market. The numbers in `V210` are [PROPOSED]. **Not built:** the family tree on one view (it would undo v104's readable zoom — the owner's call), the plain frame of two story popups. **Still open from `docs/AUDIT_SESSION_115.md`:** section 2, the 17 things that repeat (my proposal: v211 = the four shared pieces) and the owner's calls listed there. **Not run:** the full battery at both heights (about three hours) — it comes before a merge.
 - [ ] **v209:** set an age on ⛪ THE SEAT (Family & Crew › Organigram), give the seat by word, and in a test game let Luis die with and without a grown son. The numbers in `V209` are [PROPOSED]. **My calls:** every council member has the same chance; the Underboss, then the longest capo, is regent without a Consigliere; with no council the best made man sits; no gift by hand during the regency; the same rule for every later head; a son under 18 does not count. **Left:** about 330 lines still say "Luis" for the player (page titles, his own account, `chairs107`, "the man at the top").
 - [ ] **v208:** someone who moves out alone can get a home that is too good (my proposal: the cheapest step) — not decided. The numbers in `V208` are [PROPOSED]. Who wants a home for a grown child (`V208.will`) is the session's choice. A home's place is free (any state, any city); only the homes the game makes by itself stay in California. A home of somebody outside the family shows spouse and children only when their family is known.
 - [ ] **v207:** the numbers in `V207` are [PROPOSED]. Not built from the plan: a loan of a place or a car, a favour for the hospital or a lawyer (only bail), an ear that brings new people from business (it thickens the books instead).
@@ -100,7 +102,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 > Start your first answer with the two reminders: "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" and "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?" (golden rule 27)
 >
-> Golden Globe (Session 116). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds everything through v208; v209 (the Papal seat) is on the work branch. Work happens on the session's work branch; merge only on my word.
+> Golden Globe (Session 116). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds everything through v208; v209 (the Papal seat) and v210 (the repair of the look-over's 18 breaks) are on the work branch — the full battery has not run on them yet. Work happens on the session's work branch; merge only on my word.
 >
 > Read `GOLDEN_RULES.md` and `HANDOVER.md`, then nothing more until you know the task: `CLAUDE.md` says what to read for it.
 >

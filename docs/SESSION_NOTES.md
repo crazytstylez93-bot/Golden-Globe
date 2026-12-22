@@ -3621,3 +3621,32 @@ Every area of the map in view — continent, country, state / province, city (a 
 **Not built, said plainly:** the rest of the game still says "Luis" where it means the player (about 330 places: the page titles, Luis's own account, his house, texts of older stories, the first chair of the newer sit-down table `chairs107`, "the man at the top" in a police file). With Luis dead or stepped down those lines are not wrong for the house, but they do not yet name the new head. Loyalty is still one number, not re-set for a new head. A head who is not Luis cannot be sent on a job in Luis's place.
 
 **Tests.** `v209.js` (32 checks, both heights; in group `people`): every case above, each scenario in its own new game; the vote's draw is fixed in the test. `dup.js` 0 (twice), `reach.js` only the three kept names.
+
+
+## Session 115 — v210: the repair version (the eighteen breaks of the look-over)
+
+**The owner:** "Build repair v210" — after the full look-over (`docs/AUDIT_SESSION_115.md`).
+
+**How it was found.** A large game was made once (day 120, 144 hands, 121 buildings in 53 cities) and every break was measured in it before a line was written. Most breaks have one cause: a layout made for a few cities, seats or places meets a game with many.
+
+**What was built, by the audit's number.**
+1. **Bone 17 Tree:** past 12 cities the WHERE column (it became a 1,900 px grid of name boxes) is a drop-down in the heading, a region a group.
+2. **The Wall:** past 14 empty seats, seats of the same kind are one row ("Guard · 73 houses short"); the heading keeps the whole count; a drop on the row fills the first of them. The name-box grid no longer breaks the page's two columns. 240 seats → 11 rows, no scroll.
+3. **Recruit:** the two dense steps show a name and the skills at a readable size, a HIRE button of 26 px, and the whole card as a hover text.
+4. **Capos, Commanders:** when the boxes of the places do not fit they are drawn small, then smaller — 53 cities fit on one view at both heights.
+5. **Stock Market:** the chart stands beside the list (it was two tabs; the BUY buttons were on the second).
+6. **Your name by place:** past 24 places a sheet of four columns that fits the popup, with three sorts.
+7. **No raw number:** the three places that printed a trait unrounded (Fear 42.000000000000014).
+8, 9. **The house card:** the place line is whole (it had 5 px), the card is wider, the name drops the words every card shares.
+10. **Organigram:** the role stands beside the portrait clear of the badge, VACANT and a name are whole (two lines when long).
+11. **Family tree:** it opens with whole rows (the generation above Luis on the top edge); the add-partner tile is a ring. **Not changed:** the zoom of v104 (the owner's decision: Luis's generation at a readable size) — the whole tree on one view would undo it.
+12. **The Flow:** the open city whole, every other city a chip on one strip, the sets past the first forty as one chip a city (no "Show 40 more" — it did not answer); the chosen set is dark on gold.
+13. **Distribution:** no arrow to a card that is not drawn.  14. **Cases:** "3 · 2 not known yet" instead of "3 (2 ????)".
+15. **Menu:** New game is bordeaux, buttons stay on one line, larger cards in three columns. (The page has its ⓘ — the audit's "no ⓘ" was a wrong reading.)
+16. **Open Projects:** three texts sent to Operations › Estate; it stands under Business.
+17. **Popups:** an official's file shows the rows its popup holds — ours first — and says how many; the notice to quit closes when the lease is ended. **Checked and not a break:** the three "dead" buttons of the click audit (Vincent's answers C and D, the City Crown menu) work when played by hand. **Not built:** the two story popups with the plain frame.
+18. **Sit-downs:** a seat's name may take two lines.
+
+**Numbers** `V210` [PROPOSED]: 12 cities, 14 seats, 24 places, 6 folded cities.
+
+**Tests.** `v210.js` (26 checks, both heights, group `look`). `dup.js` 0 (twice), `reach.js` only the three kept names.

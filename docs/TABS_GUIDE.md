@@ -49,6 +49,8 @@ New sections in v26: **Board** (everything you own as boxes by place), **Conques
 
 **v209 (Session 115) — no new section:** Family & Crew › La Cattedrale › Organigram: the button ⛪ THE SEAT under the Pope's frame opens the Papal seat (who sits, the line of succession, stepping down, 👑 GIVE THE SEAT BY MY WORD). The frame shows whoever leads today.
 
+**v210 (Session 115) — no new section, the same pages in a large game:** Bone 17 Tree (a city drop-down in the heading past 12 cities), Wall (empty seats of a kind as one row past 14), Recruit (dense cards with a whole name), Capos and Commanders (the places drawn small when they do not fit), The Flow (the open city whole, the others as chips; no "Show 40 more"), Stock Market (the chart left, the list right — no inner tabs), Menu (three columns).
+
 **v208 (Session 114) — no new section:** a person's file carries the chip 🏠 <address> in its header and the home card on top of 🏠 ESTATE (🏠 OPEN THE HOME, 🎁 BUY THEM A HOME); both popups are `pop62` ("home208", "gift208"). The ⓘ text `HOW208` is appended to `TUTOR["crew|Favours"]` and `TUTOR["crew|Family"]`.
 
 **v110 (Session 54) — every tab:** a person page shows a larger picture with the spouse under it and a gold 🗣️ SOCIAL button on the right for every social action; Close shuts every open card at once (◀ BACK in the banner steps one back; ◀ ▶ on the person page go through the people you opened). **Family & Crew › Family:** every box in the tree has the colour of the person's job and names it at the bottom (or says no job is listed yet).
