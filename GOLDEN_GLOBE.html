@@ -45223,7 +45223,7 @@ const V211={wall:20};
 function best211(n){return ((G.sc24&&G.sc24.best)||[]).reduce((s,b)=>s+(b.n===n?1:0),0);}
 function cls211(c){/* v212 (in place): the medal of the city's league */const m=medal212(c);return m?" md212 m-"+m:"";}
 function bm211(c){const k=best211(c.hustler);return (k?` <span class="bm211">🏆 ${k}</span>`:"")+chip212(c);}
-function tip211(c){const k=best211(c.hustler);return (k?" 🏆 "+k+" best month"+(k===1?"":"s")+".":"")+tip212(c);}
+function tip211(c){const k=best211(c.hustler);return (k?" 🏆 "+k+" best month"+(k===1?"":"s")+".":"")+tip212(c)+tip215(c);}
 {const _cw=crewWeek24;crewWeek24=function(day){const r=_cw.apply(this,arguments);/* v212 (in place): the medals pay and teach */try{week212();}catch(e){console.warn("v212 week",e);}return r;};}
 /* ---------- 2. the Wall ---------- */
 function wall211(L,F){const pg=V211.wall;if(G.ui.wk211!==F){G.ui.wk211=F;G.ui.wp211=0;}const pages=Math.max(1,Math.ceil(L.length/pg)),P=G.ui.wp211=Math.max(0,Math.min(G.ui.wp211||0,pages-1)),a=P*pg,L2=L.slice(a,a+pg);
@@ -45300,11 +45300,11 @@ function gives212(m){return `+${pct212(V212.pay[m])} on every cut (the hustler +
 function chip212(c){const m=medal212(c);return m?` <span class="mc212 m-${m}">${MED212[m][0]} ${MED212[m][1].toUpperCase()}</span>`:"";}
 function tip212(c){const x=stand212().get(c.id);if(!x)return "";return x.m?` ${MED212[x.m][0]} ${MED212[x.m][1]} in ${x.city} this year — place ${x.pos} of ${x.n} with ${bigMoney(x.out)}: ${gives212(x.m)}.`:x.n>=V212.min?` Place ${x.pos} of ${x.n} in ${x.city} this year (${bigMoney(x.out)}).`:"";}
 function league212(city){const V=v212Fix(),M=stand212(),L=crews79(city).map(c=>({c,x:M.get(c.id)})).filter(r=>r.x).sort((a,b)=>a.x.pos-b.x.pos),y=V.yr||dateOf(Math.floor(G.t)).y,rest=Math.max(0,L.length-V212.rows);
-	const rows=L.slice(0,V212.rows).map(({c,x})=>[x.pos,x.m?`<span class="mc212 m-${x.m}">${MED212[x.m][0]} ${MED212[x.m][1].toUpperCase()}</span>`:"—",`<u data-p24="${esc(c.hustler)}">${esc(short22(c.hustler))}</u>`,esc((findPlace(c.dist)||{}).n||""),money(Math.round(x.out)),x.m?gives212(x.m):"—",bcell213(c)]);
+	const rows=L.slice(0,V212.rows).map(({c,x})=>[x.pos,x.m?`<span class="mc212 m-${x.m}">${MED212[x.m][0]} ${MED212[x.m][1].toUpperCase()}</span>`:"—",`<u data-p24="${esc(c.hustler)}">${esc(short22(c.hustler))}</u>`,esc((findPlace(c.dist)||{}).n||""),money(Math.round(x.out)),x.m?gives212(x.m):"—",fcell215(c),bcell213(c)]);
 	pop62("lg212:"+city,{ic:"🏆",kick:"BONE 17 · THE LEAGUE OF THE CREWS · "+y,title:esc(city),
 		body:`<p class="ex78p">The crews of a city are placed by what they brought in this year — every month is added until 31 December. The best is platinum, then gold, silver and bronze; a city needs ${V212.min} crews, and its last crew never holds a medal. Every medal crew raises the loyalty to Bone 17 and to La Cattedrale (now +${loy212()}, at most +${V212.loyMax}). On 1 January the bonuses are paid, gold and platinum go into the Hall of Fame, and the year starts at zero. ${ii(TUTOR["crew|Bone 17 Tree"])}</p>`+
-			(rows.length?T(["#","Medal","Hustler","District","This year","What it brings","By hand"],rows):`<p class="ex78p">No crew in ${esc(city)} yet.</p>`)+(rest?`<p class="ex78p sm">… and ${rest} more crew${rest===1?"":"s"} without a medal.</p>`:""),
-		w:1480,cls:"lg212p",foot:btn62("🏛️ THE HALL OF FAME","gd62","lh212")+btn62("Close","","lx212")});
+			(rows.length?T(["#","Medal","Hustler","District","This year","What it brings","The city","By hand"],rows):`<p class="ex78p">No crew in ${esc(city)} yet.</p>`)+(rest?`<p class="ex78p sm">… and ${rest} more crew${rest===1?"":"s"} without a medal.</p>`:""),
+		w:1600,cls:"lg212p",foot:btn62("🏛️ THE HALL OF FAME","gd62","lh212")+btn62("Close","","lx212")});
 	const m=$("#modal"),b=$("#lx212"),g=$("#lh212");if(b)b.onclick=()=>m.classList.remove("on");if(g)g.onclick=()=>{m.classList.remove("on");G.ui.hf79="lg";manage("missions","Hall of Fame");};}
 /* ---------- the Hall of Fame: the champions year by year ---------- */
 HG79.lg=["🏆","Champions by year","The crews: gold and platinum of every city, year by year, with their group picture."];
@@ -45375,7 +45375,7 @@ function favTxt213(sz){return V213.fav[sz]>=2?"a medium favour":"a small favour"
 function give213(id,sz){const c=crew213(id),why=bonusSt213(c);if(why){toast(why);return false;}const m=medal212(c);if(!V213.amt[sz]||!V213.may[m].includes(sz)){toast("This size is for a better place.");return false;}
 	const a=V213.amt[sz];if(clean()+G.dirty<a){toast("Not enough money.");return false;}payAny(a);const V=v213Fix(),k=V213.loy[sz],P=[c.hustler,...(c.dealers||[]),c.lookout].filter(Boolean);V.b[c.id]=mon213();V.n++;V.sum+=a;
 	P.forEach(n=>{const R=(G.recruits||{})[n];if(R)R.loy=Math.min(100,R.loy+k);try{addLy50(n,"b",k);addLy50(n,"c",k);}catch(e){}try{add207(n,"in",V213.fav[sz],"the bonus of "+fmtDate(Math.floor(G.t),1),"bn213|"+c.id+"|"+mon213()+"|"+n);}catch(e){}});
-	let by=[];try{by=meet214(c,sz);}catch(e){console.warn("v214",e);}
+	let by=[];try{by=meet214(c,sz);}catch(e){console.warn("v214",e);}try{bonus215(c,sz);}catch(e){console.warn("v215",e);}
 	log("ops",`🎁 A ${SZ213[sz][0].toLowerCase()} bonus of ${money(a)} for ${c.hustler}'s crew at the meeting of the city's crews${by.length?", handed over by "+by.map(x=>x.n).join(", "):""}: loyalty +${k}, and each of the ${P.length} owes ${favTxt213(sz)}.`);return true;}
 function bcell213(c){const m=medal212(c);return !m?"—":paid213(c)?`<span class="bp213" data-tip="This crew had its bonus this month — the next on the 1st.">✔ paid this month</span>`:`<button class="buy g" data-bo213="${esc(c.id)}" data-tip="Give this crew a bonus by hand: once a month, the size is yours.">🎁 BONUS</button>`;}
 function bonus213(id){const c=crew213(id),why=bonusSt213(c);if(why){toast(why);return;}const m=medal212(c),x=stand212().get(c.id),P=[c.hustler,...(c.dealers||[]),c.lookout].filter(Boolean),have=clean()+G.dirty;
@@ -45431,6 +45431,31 @@ function respTxt214(n){const P=[["b","Bone 17"],["c","La Cattedrale"],["h","the 
 {const _p=pf40;pf40=function(n){const r=_p.apply(this,arguments);try{const t=respTxt214(n),m=$("#modal"),h=m&&m.classList.contains("on")&&m.querySelector(".hc208,.ph49,h2,h3");if(t&&h&&!m.querySelector(".rs214"))h.insertAdjacentHTML("afterend",`<span class="rs214" data-tip="${esc(t+". A title is respected by itself: the more people stand under it, the surer the one who holds it. Handing a crew its bonus adds to it.")}">🎖️ ${esc(t.replace(/^🎖️ The respect of the title — /,""))}</span>`);}catch(e){}return r;};}
 try{TUTOR["crew|Bone 17 Tree"]+="\n\n🎖️ THE MEETING AND THE TITLE: a bonus is handed over inside Bone 17, at a meeting of all the crews of the city, by the lieutenant of the district, the Set Commander, the City Crown, the capos and the made men who live in the city — each of them gains the name with these crews (up to +"+V214.handMax+"), and every other crew of the city sees it (loyalty +"+V214.seen+"). A title is respected by itself: everyone who stands under it — a hustler's crew, a lieutenant's set, a commander's city, the made men under a capo, the houses under the High Command, the personnel under an owner of the Holdings — makes the one who holds it surer of the house (up to +"+V214.max+"). [PROPOSED]";}catch(e){}
 /* ===================== end v214 ===================== */
+/* ===================== v215 (Session 115): rivals and idols among the crews of a city =====================
+   The owner: the crews that get no bonus see it, want to do better and gain a bit of loyalty, but hold a grudge against the crew
+   that got it; and by itself the crews of a city look at the medal crews above them — most with a grudge, because they compete,
+   some with admiration: an idol.
+   State G.v215 (lazy): g {"<crew>|<crew it looks at>": points from bonuses seen}. Every number of V215 is [PROPOSED]. */
+const V215={rank:{p:4,g:3,s:2,b:1},idol:.3,bon:{s:1,m:1,l:2,x:3},xp:.25,seenXp:.25,hot:8,sour:.5,glow:.25,fade:1};
+function v215Fix(){if(!G.v215)G.v215={g:{}};if(!G.v215.g)G.v215.g={};return G.v215;}
+/* how crew a looks at crew b of its city: only upward, at a medal crew; the kind is the pair's own, the same in every look */
+function feel215(a,b){if(!a||!b||a===b)return null;const M=stand212(),x=M.get(a.id),y=M.get(b.id);if(!x||!y||x.city!==y.city||!y.m||y.pos>=x.pos)return null;
+	const idol=frac(G.seed,"feel215",a.id,b.id)<V215.idol,st=idol?0:((G.v215&&G.v215.g[a.id+"|"+b.id])||0);return {k:idol?"idol":"grudge",v:V215.rank[y.m]+st,c:b};}
+function looks215(c){const L=[];crews79(city79(c.dist)).forEach(o=>{const f=feel215(c,o);if(f)L.push(f);});const G1=L.filter(f=>f.k==="grudge").sort((a,b)=>b.v-a.v),I=L.filter(f=>f.k==="idol").sort((a,b)=>b.v-a.v);
+	return {riv:G1[0]||null,idol:I[0]||null,g:G1.reduce((s,f)=>s+f.v,0),n:L.length};}
+function about215(c){let g=0,i=0;crews79(city79(c.dist)).forEach(o=>{const f=feel215(o,c);if(f){if(f.k==="idol")i++;else g++;}});return {g,i};}
+/* a bonus seen: the crews without it this month hold it against the crew that got it — and try harder */
+function bonus215(c,sz){const V=v215Fix();crews79(city79(c.dist)).forEach(o=>{if(o===c||paid213(o))return;o.dv215=mon213();const f=feel215(o,c);if(f&&f.k==="grudge"){const k=o.id+"|"+c.id;V.g[k]=(V.g[k]||0)+V215.bon[sz];}});}
+function week215(){const C=(G.sc24&&G.sc24.crews)||[];C.forEach(c=>{const S=looks215(c);if(!S.n)return;const P=ppl214(c);
+		if(!medal212(c)){c.xd215=(c.xd215||0)+V215.xp+(c.dv215===mon213()?V215.seenXp:0);const add=Math.floor(c.xd215+1e-9);if(add>0){c.xd215-=add;c.xp+=add;lvl212(c);}}
+		const d=(S.idol?V215.glow:0)-(S.g>=V215.hot?V215.sour:0);if(d)P.forEach(n=>{const R=(G.recruits||{})[n];if(R)R.loy=clamp(R.loy+d,0,100);});});}
+{const _cw=crewWeek24;crewWeek24=function(day){const r=_cw.apply(this,arguments);try{week215();}catch(e){console.warn("v215 week",e);}return r;};}
+{const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);try{if(!MAPWIN&&G.v215&&dateOf(day).d===1){const g=G.v215.g;Object.keys(g).forEach(k=>{g[k]-=V215.fade;if(g[k]<=0)delete g[k];});}}catch(e){}return r;};}
+function fcell215(c){const A=about215(c);return A.g||A.i?`<span data-tip="${esc("How the crews below it in the city look at this crew: "+A.g+" with a grudge (they compete), "+A.i+" with admiration (an idol).")}">${A.g?"😤 "+A.g:""}${A.g&&A.i?" · ":""}${A.i?"⭐ "+A.i:""}</span>`:"—";}
+function tip215(c){const S=looks215(c),A=about215(c),P=[];if(S.riv)P.push("Its rival: "+short22(S.riv.c.hustler)+"'s crew (grudge "+S.riv.v+(S.g>=V215.hot?" — the grudges sour the crew":"")+").");if(S.idol)P.push("Its idol: "+short22(S.idol.c.hustler)+"'s crew.");
+	if(S.n&&!medal212(c))P.push("It wants a medal: it learns faster.");if(A.g||A.i)P.push((A.g?A.g+" crew"+(A.g===1?"":"s")+" hold a grudge against it":"")+(A.g&&A.i?", ":"")+(A.i?A.i+" look up to it":"")+".");return P.length?" "+P.join(" "):"";}
+try{TUTOR["crew|Bone 17 Tree"]+="\n\n😤 RIVALS AND ⭐ IDOLS: every crew looks at the medal crews above it in its city — most with a grudge, because they compete, some ("+Math.round(V215.idol*100)+" in 100) with admiration. A crew without a medal that has someone to look at learns faster (+"+V215.xp+" week a week, and as much again in a month it saw a bonus). A bonus seen adds to the grudge against the crew that got it ("+["s","m","l","x"].map(k=>V215.bon[k]).join(" / ")+" by size; it fades by "+V215.fade+" a month). Grudges of "+V215.hot+" or more sour a crew (loyalty −"+V215.sour+" a week); an idol lifts it (+"+V215.glow+"). The city's table shows it: 😤 and ⭐. [PROPOSED]";}catch(e){}
+/* ===================== end v215 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */

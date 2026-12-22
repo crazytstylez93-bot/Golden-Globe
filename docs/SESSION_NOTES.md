@@ -3698,3 +3698,9 @@ Every area of the map in view — continent, country, state / province, city (a 
 **Limit, said in the report:** the game has no separate "reputation of a person with a crew"; the respect is one number a person and house. Branch owners of the Holdings are read by their rung in the Holdings (`rung50(n,"h")`), not by a branch of their own.
 
 **Tests.** `v214.js` (10 checks, both heights); `dup.js` 0 (twice), `reach.js` only the three kept names.
+
+## Session 115 — v215: rivals and idols
+
+**The owner:** "also when we give bonuses the other crews not getting bonus see this and want to perform better and get also a bit loyalty but they get more grudge against those who get the bonus, this also goes automatic from people that are in the same city with the teams against those from bronze to platinum, they get a bit grudges against each other because of competition while some admire each other and create idols (you know what i mean?)"
+
+**Built.** A crew looks only upward, at the medal crews of its own city. The kind of each pair is its own and stays: about three in ten admire (an idol), the rest hold a grudge; its strength is the medal's (platinum 4 … bronze 1). A bonus seen adds 1 / 1 / 2 / 3 to the grudge of every crew that had none this month (never against an idol) and fades by 1 a month. A crew without a medal that has someone to look at learns faster (+0.25 week a week, as much again in a month it saw a bonus). Grudges of 8 or more sour a crew (loyalty −0.5 a week); an idol lifts it (+0.25). The league's table shows 😤 and ⭐ for every crew; a crew's hover names its rival and its idol. **Not built:** a grudge has no further consequence yet (no fight, no sabotage) — "a bit", as the owner said.
