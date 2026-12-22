@@ -1,4 +1,4 @@
-# Golden Globe — Handover (Session 115; the game is at v212; **`main` holds everything through v208**, v209–v212 wait on the work branch)
+# Golden Globe — Handover (Session 115; the game is at v213; **`main` holds everything through v208**, v209–v213 wait on the work branch)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
@@ -6,7 +6,9 @@
 
 **Merged into `main` at the end of Session 114 (the owner's word):** the full battery ran at both heights first, every failure repaired (`docs/SESSION_NOTES.md` › "The battery before the merge"); `same25.js` against the old `main`: nobody renamed.
 
-**v212 (Session 115, newest; on the work branch, not in `main`):** the league of the crews — a city's crews placed by their output of the year, platinum / gold / silver / bronze borders, more on the cut, faster learning, more loyalty to both houses; on 1 January the bonus and gold and platinum into Hall of Fame › 🏆 Champions by year (`stand212`, `week212`, `close212`, `hall212`); ⬇ PICTURE PROMPTS saves a prompt and a file name for everyone in our employ without a picture and for the champions' group pictures (`prompts212`). The next version is **v213**.
+**v213 (Session 115, newest; on the work branch, not in `main`):** a bonus by hand for a medal crew, once a month, four sizes by place (loyalty to both houses, a favour owed by every member: `give213`, `bonus213`), and a home for a champion of the Hall of Fame (`champ213` → v208's gift). The next version is **v214**.
+
+**v212 (Session 115; on the work branch, not in `main`):** the league of the crews — a city's crews placed by their output of the year, platinum / gold / silver / bronze borders, more on the cut, faster learning, more loyalty to both houses; on 1 January the bonus and gold and platinum into Hall of Fame › 🏆 Champions by year (`stand212`, `week212`, `close212`, `hall212`); ⬇ PICTURE PROMPTS saves a prompt and a file name for everyone in our employ without a picture and for the champions' group pictures (`prompts212`).
 
 **v211 (Session 115; on the work branch, not in `main`):** the owner's three pictures — the Bone 17 Tree's crew boxes lined in purple, gold for the hustler with the most best months (his crew learns faster: `top211`, `V211.xp`); the Wall twenty people at a time, list left and portraits in the middle (`wall211`, `FILL79.wl211`); a legend of the skill icons on Recruit, By Job, The List, Prison List, Poaching (`legend211`).
 
@@ -39,6 +41,7 @@
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
+- [ ] **v213:** every number of `V213` is [PROPOSED]. **The owner asked for ideas, not yet chosen:** how the lieutenant, the commander, the crown, the made men and the capos of a region share in a good crew — proposed: (1) a medal crew raises the rank cut of its lieutenant and commander; (2) the year bonus has a share for them; (3) a medal counts as a need met for their own promotion; (4) the capo or made man over the district gains Respect and loyalty with every medal; (5) their names on the champion's card in the Hall; (6) the bonus by hand offers "and their lieutenant".
 - [ ] **v212:** every number of `V212` is [PROPOSED] (the premium 25/15/10/5 % with the hustler twice, the experience, the loyalty up to +15, the year bonus 5/3/2/1 %, two crews for a league). The champions' group pictures are to paint (the file names stand on the cards and in ⬇ PICTURE PROMPTS).
 - [ ] **v211:** `V211.wall` (20) is [PROPOSED]. **Not done:** a legend on Muscle and Experts (no skill icons there — what should it explain?); By Job's legend has no room at height 1294.
 - [ ] **v210 / the look-over (Session 115):** look at a large game — the Bone 17 Tree, the Wall, Recruit, Capos, Commanders, The Flow, the Stock Market. The numbers in `V210` are [PROPOSED]. **Not built:** the family tree on one view (it would undo v104's readable zoom — the owner's call), the plain frame of two story popups. **Still open from `docs/AUDIT_SESSION_115.md`:** section 2, the 17 things that repeat (my proposal: the four shared pieces as a version of their own) and the owner's calls listed there. **Not run:** the full battery at both heights (about three hours) — it comes before a merge.
@@ -105,7 +108,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 > Start your first answer with the two reminders: "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" and "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?" (golden rule 27)
 >
-> Golden Globe (Session 116). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds everything through v208; v209 (the Papal seat), v210 (the repair of the look-over's 18 breaks) v211 (the Wall by twenty, the skill legend) and v212 (the league of the crews, the champions, the picture prompts) are on the work branch — the full battery has not run on them yet. Work happens on the session's work branch; merge only on my word.
+> Golden Globe (Session 116). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds everything through v208; v209 (the Papal seat), v210 (the repair of the look-over's 18 breaks) v211 (the Wall by twenty, the skill legend) v212 (the league of the crews, the champions, the picture prompts) and v213 (the bonus by hand, a home for a champion) are on the work branch — the full battery has not run on them yet. Work happens on the session's work branch; merge only on my word.
 >
 > Read `GOLDEN_RULES.md` and `HANDOVER.md`, then nothing more until you know the task: `CLAUDE.md` says what to read for it.
 >

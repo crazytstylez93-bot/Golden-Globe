@@ -200,3 +200,5 @@ Not in `#modal` (hover cards and floating cards, listed for completeness): the O
 **v210 (Session 115) — no new popup:** an official's file (`offRole34`) shows only the rows its popup holds (`off210()`), the seats on our payroll first, with a line "Showing N of M seats"; the search finds the others. Your name › Places is a sheet of four columns past 24 places (`plGrid210`). A notice to quit (`.nq45`) closes when the lease is ended from it.
 
 **v212:** `league212(city)` — the league of a city's crews (`pop62`, id `lg212:<city>`, class `lg212p`): place, medal, hustler, district, output of the year, what the medal brings; foot 🏛️ THE HALL OF FAME · Close. Opened by 🏆 THE LEAGUE on the Bone 17 Tree.
+
+**v213:** `bonus213(crew id)` — a bonus by hand (`pop62`, id `bn213:<id>`, class `bn213p`): four size tiles, each a pay button through the deal sheet; opened by 🎁 BONUS in the league's table. `champ213(i)` — a champion crew of the Hall (`pop62`, id `ch213:<i>`, class `ch213p`): the hustler on top, the crew below, 🏠 GIFT A HOME on each (v208's `giftPop208`); opened by a click on a champion card.
