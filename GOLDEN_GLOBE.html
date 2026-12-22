@@ -18139,7 +18139,7 @@ sk32=function(n){const o=skBase40(n);if(!G||!G.v40)return o;const L=lv40(n);if(L
 function spouse44(n){const p=fp44(n);if(p&&p.sp&&alive44(p.sp))return p.sp;const s=G.v44.sp[n];if(s&&alive44(s))return s;if(!p&&G.crew.includes(n)===false){}return "";}
 function outsideWed44(n){if(fp44(n)||G.v44.sp[n])return false;try{const F=famOf41(n);return !!(F&&F.some(x=>x.rel==="Spouse"));}catch(e){return false;}}
 function adult44(n){const p=fp44(n);if(p)return adult22(p);const s=G.v44.su[n];if(s)return true;return true;}
-function age44(n){const p=fp44(n);if(p)return age22(p);const s=G.v44.su[n];if(s)return s.age+Math.floor((G.t-s.d)/365.25);const R=(G.recruits||{})[n];if(R&&R.age)return R.age;return 22+Math.floor(frac(sd186(),"age44",n)/* v186 (in place) */*24);}
+function age44(n){const p=fp44(n);if(p)return age22(p);const s=G.v44.su[n];if(s)return s.age+Math.floor((G.t-s.d)/365.25);const R=(G.recruits||{})[n];if(R&&R.age)return R.age;globalThis.AGB230=n;/* v230 (in place): this answer has no clock; the last wrapper adds it */return 22+Math.floor(frac(sd186(),"age44",n)/* v186 (in place) */*24);}
 function single44(n){return n!=="" && alive44(n)&&adult44(n)&&!spouse44(n)&&!outsideWed44(n);}
 function dating44(n){const D=G.v44.dt;for(const k in D){const x=D[k];if(x.a===n)return x.b;if(x.b===n)return x.a;}return "";}
 function anc44(n,depth){const out=new Set(),P=G.fam22.p;let cur=[n];for(let i=0;i<depth;i++){const nx=[];cur.forEach(c=>{const p=P[c];(p&&p.par||[]).forEach(x=>{if(!out.has(x)){out.add(x);nx.push(x);}});});cur=nx;}return out;}
@@ -35041,7 +35041,7 @@ function tieLoc118b(n){const M=tl118b();return M?M.fw.get(n)||null:null;}
 SRC118.add("tree");
 function rows118b(R){const T=trees118b();if(!T)return;const seen=new Set();Object.values(T.o).forEach(B=>{const n=B.base+os118b(B.id).nk;for(let k=0;k<n;k++){const P=pers118b(B,k);if(!P||P.pid||!P.n||seen.has(P.n))continue;seen.add(P.n);
 	if(R.ix.has(P.n)&&R.ix.get(P.n).src!=="tree")continue;const i=seatOf118b(B,k),s=B.seats[i>=0?i:(k<B.base?k:0)],g=os118b(B.id).g[k],key=lad118b(B)[s.r][0];
-	const row={n:P.n,src:"tree",tag:TAGR118B[key]||"gangster",city:P.city,unit:P.dist||"",org:B.id,g:P.g,e:P.e,age:P.age,id:"t118b:"+B.id+"#"+k,ref:{b:B.id,k},ctry:P.ctry,dead:!!(g&&/killed|war|dead/.test(g[1]))};
+	const row={n:P.n,src:"tree",tag:TAGR118B[key]||"gangster",city:P.city,unit:P.dist||"",org:B.id,g:P.g,e:P.e,age:P.age,id:"t118b:"+B.id+"#"+k,ref:{b:B.id,k},ctry:P.ctry,dead:!!(g&&/killed|war|dead|passed/.test(g[1]))};
 	R.rows.push(row);if(!R.ix.has(row.n))R.ix.set(row.n,row);let L=R.byTag.get(row.tag);if(!L)R.byTag.set(row.tag,L=[]);L.push(row);}});R.t118b=VER118B;}
 {const _r=reg118;reg118=function(){let R=_r.apply(this,arguments);try{if(R&&!BUILD118&&!trees118b.busy&&R.t118b!==VER118B){if(R.t118b!=null){RG118=null;R=_r.apply(this,arguments);}if(R&&R.t118b==null)rows118b(R);}}catch(e){console.warn("v118b registry",e);}return R;};}
 /* the draw never hands out a gang member unless asked */
@@ -36856,7 +36856,7 @@ try{const k="main|City links";TUTOR[k]=(TUTOR[k]||"")+" THE LADDER: the Links ta
 /* ===== v125: the living world (the owner, Session 66: "Start with 4") — Part 3 of the people plan (docs/PEOPLE.md §7; planned as v118c).
    The pools move each month, every city has people looking for work, strangers become contacts, the parish grows,
    the seat picker filters by job with HOW to meet, and the Rolodex lists everyone by job. Numbers [PROPOSED]. ===== */
-const V125={ncCap:240,ncLA:[1,3],ncCity:[0,2],ncCities:6,outMo:3,jail:[120,540],work:.5,recs:3,recAge:[18,45],intro:.35,introOp:5,meet:2000,meetHi:6000,askGap:30,askBase:.5,mass:.3,job:.6,ct:.25,birth:.1,wed:.04,famGap:8,famMax:2,pg:20,rolN:80,rolBig:18,locN:24,locLow:18};
+const V125={ncCap:600,ncLA:[1,3],ncCity:[0,2],ncCities:6,outMo:3,jail:[120,540],work:.5,recs:3,recAge:[18,45],intro:.35,introOp:5,meet:2000,meetHi:6000,askGap:30,askBase:.5,mass:.3,job:.6,ct:.25,birth:.1,wed:.04,famGap:8,famMax:2,pg:20,rolN:80,rolBig:18,locN:24,locLow:18};
 function v125Fix(g){g=g||G;if(!g)return {};const V=g.v125=g.v125||{};V.nc=V.nc||[];V.mv=V.mv||{};V.par=V.par||{};V.par.born=V.par.born||[];V.par.wed=V.par.wed||{};V.par.fam=V.par.fam||[];V.was=V.was||{};V.ask=V.ask||{};V.hd=V.hd||{};V.mo=V.mo||0;V.log=V.log||[];V.seq=V.seq||0;return V;}
 function log125(t){const V=v125Fix();V.log.unshift([Math.floor(G.t),t]);if(V.log.length>80)V.log.length=80;}
 function mk125(day){const d=dateOf(day);return d.y*12+d.m;}
@@ -36953,7 +36953,7 @@ function newcomer125(city,r,day,tag0){const V=v125Fix(),R=reg118(),C=city90(city
 	let from="out of town";try{const Rd=roads121(city);if(Rd.length)from=pick(r,Rd).to;}catch(e){}
 	let tie=null;{const L=R.rows.filter(x=>x.city===city&&(x.src==="loc"||x.src==="wf")&&!x.minor&&!x.out&&R.ix.get(x.n)===x);if(L.length)tie=[pick(r,L).n,r()<.4?"family":"friend"];}
 	const c={id:"nc125_"+(++V.seq),n:o.n,g:o.g,e:o.e||"",a0:A-Math.floor(day/365.25),city,unit,street,tag,d:day,from,tie};V.nc.push(c);
-	if(V.nc.length>V125.ncCap){const met=v118Fix().met,i=V.nc.findIndex(x=>met[x.n]==null&&!G.crew.includes(x.n)&&!V.was[x.n]);if(i>=0)V.nc.splice(i,1);}
+	if(V.nc.length>V125.ncCap&&!drop230(V)){V.nc.pop();return null;}/* v230 (in place): the dead and the gone make room; nobody else vanishes */
 	return c;}
 function leave125(r,day,cities,free){const V=v125Fix(),R=reg118(),met=v118Fix().met,out=[];if(!R)return out;const y=Math.floor(day/365.25),S=new Set(cities);
 	const L=R.rows.filter(x=>S.has(x.city)&&(x.src==="wf"||x.src==="nc"||(x.src==="loc"&&x.ref&&x.ref.x118))&&R.ix.get(x.n)===x&&!x.out&&!x.minor&&!met118(x)&&met[x.n]==null&&!G.crew.includes(x.n));
@@ -41097,7 +41097,7 @@ function ym165(d){const D=dateOf(d);return MN163[D.m].slice(0,3)+" "+D.y;}
 function he165(n){return gender53(n)==="f"?"she":"he";}
 function his165(n){return gender53(n)==="f"?"her":"his";}
 /* --- 1. our men grow old --- */
-{const _a=age44;age44=function(n){const a=_a.apply(this,arguments);try{const R=G&&(G.recruits||{})[n];if(R&&R.day!=null&&typeof a==="number"&&!(typeof fp44==="function"&&fp44(n)))return a+Math.max(0,Math.floor((G.t-R.day)/365.25));}catch(e){}return a;};}
+{const _a=age44;age44=function(n){globalThis.AGB230="";const a=_a.apply(this,arguments);try{const R=G&&(G.recruits||{})[n];if(R&&R.day!=null&&(globalThis.AGB230===n||a===R.age)/* v230 (in place): an age that has its own clock is not counted twice */&&typeof a==="number"&&!(typeof fp44==="function"&&fp44(n)))return a+Math.max(0,Math.floor((G.t-R.day)/365.25));}catch(e){}return a;};}
 function ours165(){return (G.crew||[]).filter(n=>n!=="Luis Virelli"&&(G.recruits||{})[n]&&crewStatus(n)!=="dead");}
 function retAsk165(day){const V=v165Fix(),mk=mk165(day);let n0=0;
 	ours165().forEach(n=>{if(n0>=V165.ret.max||V.rt[n]&&(V.rt[n].st==="ask"||day-V.rt[n].d<V165.ret.again))return;const a=age44(n);if(a<V165.ret.age)return;
@@ -46717,6 +46717,176 @@ MIS108.push({id:"cf229",ic:"🤝",not:"fin|City Friends",when:()=>{try{return cl
 const HOW229="🏛️ 🚓 🏥 🚒 CITY FRIENDS. Every city where we own a house or where our crews stand has its own City Hall, police, hospital and firemen, each with a trust from 0 to 100. Pick the city, click a department: twenty-four things to do in five kinds. 💵 MONEY. 🧹 OUR PEOPLE: free people of ours in that city go themselves; it costs little, brings respect, makes them proud and is never asked about. 🍕 FROM OUR OWN HOUSES: half the price and more trust when the branch is ours. 🌆 ONLY IN THIS CITY: three things with the city's name on them, other ones in other cities. 🏗️ BUILD: it stands for good. The larger ones need trust first. ★ Every quarter each department asks for one thing: half as much trust again. CLEAN MONEY is never asked about. DIRTY CASH spares the clean money, but brings heat, and "+Math.round(V229.catch*100)+" times in 100 somebody asks where it came from (at the police twice as often): trust "+V229.caught+", image −"+V229.img+" and a money file. Trust at 25, 50 and 75 helps by itself: better chances for grants, less heat, faster healing, less lost in a strike. At "+V229.at.join(", ")+" a real person of that city becomes our friend and does a favour every "+Math.round(V229.fav/30)+" months; each department has two kinds of favours. Trust fades by "+V229.decay+" a month, but never under "+V229.floor+" for each building; the Foundation's programmes and the non-profits of the same cause lift it every month. [PROPOSED]";
 TUTOR["fin|City Friends"]=HOW229;
 /* ===================== end v229 ===================== */
+/* ===================== v230 (Session 116): Generations — everybody grows older, and somebody younger comes after ==============
+   The owner: "when people make children and people get older, do new people get generated or not?" — "Build generations first".
+   1. AGE. One clock for everybody: officials, professionals, lawyers, rivals and the people of the trees grow older too; a man
+      keeps the age he had on his card when we hire him (ag) and never ages twice as fast.
+   2. CHILDREN OF OUR PEOPLE are real: a name, a birthday, a mother and a father (k). Family only until 18 (the Family Firewall:
+      no file, no job, no target). At 18 the father brings them to Luis, and our word decides: college, an honest job, with us, or
+      their own choice. Each has a wish, and each father a hope. It waits for us; nothing happens by itself.
+   3. OLD HEADS. From 66 the head of an outfit may die or step down. His son takes the chair, or the second man. A passed-over
+      second man may walk away; a new head forgets half of the old quarrel, and a quarter of the old friendship.
+   4. THE CITIES. For everyone who dies or moves away, somebody younger with the same job comes the next month.
+   State G.v230 (lazy): of {official: day}, k {name: {o, f, b, g, m, st, tag, d, gr}}, sn {father: 1}, ag {name: [age, day]}, hs {org#seat}, hd [], q [], log.
+   Page Family & Crew › Family › Next Generation. [PROPOSED] every number of V230. */
+const V230={fee:20000,col:4,gap:19,wish:{col:.34,job:.36},hope:.6,loy:{col:5,job:2,own:3,proud:4,against:-6},join:{base:62,wish:12,not:-15,cap:.65},m:{deg:.5,job:.25},
+	old:{from:66,p:.01,cap:.15,max:8,dead:.5,son:.55,walk:.3,foe:.5,friend:.25,age:[24,44]},str:{from:80,p:.03,cap:.3,max:4},nc:{max:8,age:[21,34]},show:30};
+const JOB230=["mechanic","nurse","builder","shop","trucker","electrician","plumber","paramedic","firefighter","barber","baker","chef","warehouse","busdriver","pharmacist"],
+	COL230=["doctor","accountant","banker","teacher","journalist","chemist","programmer","dentist","broker","agent","politician","pilot"];
+const CH230={col:["🎓","College","COLLEGE","The house pays four years. They come back with a profession, and influence comes with it every month."],
+	job:["🔧","An honest job","HONEST JOB","We make one phone call. A clean name on our side, and a little respect every month."],
+	crew:["🩸","With us","WITH US","They join Bone 17 now, with some of the parent's skills and a loyalty no stranger brings."],
+	own:["🕊️","Their own choice","THEY CHOOSE","They do what they wish for. The parent will not forget that we asked."]};
+const WS230={col:"for college",job:"for an honest job",crew:"to join us"};
+function v230Fix(){if(!G.v230)G.v230={};const V=G.v230;["k","sn","ag","hs","of"].forEach(x=>V[x]=V[x]||{});["hd","q","log"].forEach(x=>V[x]=V[x]||[]);return V;}
+function log230(t){const V=v230Fix();V.log.unshift({d:Math.floor(G.t),t});if(V.log.length>60)V.log.length=60;}
+/* ---------- 1. one clock for every age ---------- */
+function yrs230(from){return Math.max(0,Math.floor(((G.t||0)-(from||0))/365.25));}
+function kAge230(k){return Math.floor(((G.t||0)-k.b)/365.25);}
+function treeAge230(R){const B=R.ref&&tree118bOf(R.ref.b),P=B&&pers118b(B,R.ref.k);return (P&&P.age||R.age)+yrs230(P&&P.d);}
+{const _a=age44;age44=function(n){try{if(G&&!(G.fam22&&G.fam22.p&&G.fam22.p[n])){const V=G.v230;
+		if(V){const h=V.ag[n];if(h){const R=(G.recruits||{})[n];return h[0]+yrs230(R&&R.day!=null?R.day:h[1]);}const k=V.k[n];if(k)return kAge230(k);}
+		const W=(G.recruits||{})[n]&&G.v125&&G.v125.was&&G.v125.was[n];if(W&&W.a)return W.a+yrs230(0);
+		if(!BUILD118){const R=rg118(n);if(R&&R.src==="tree"&&R.age)return treeAge230(R);}}}catch(e){}
+	const a=_a.apply(this,arguments);
+	/* the last answer of the chain (AGB230) has no clock of its own: count from day 0, an official from the day the seat was filled */
+	try{if(globalThis.AGB230===n&&typeof a==="number"){const R=(G.recruits||{})[n];if(!(R&&R.day!=null)){return a+yrs230(offs230().get(n)||0);}}}catch(e){}
+	return a;};}
+/* an official appointed later is as old as his card says on the day he takes the seat; a promoted one keeps his own years (of) */
+let OFS230=null;
+function offs230(){const Q=G.v34;if(!Q||!Q.seat)return new Map();const k=G.seed+"|"+(Q.seq||0);if(OFS230&&OFS230.k===k&&OFS230.s===Q.seat)return OFS230.m;const of=(G.v230&&G.v230.of)||{},m=new Map();Object.values(Q.seat).forEach(e=>{const t=/^promoted/.test(e.from||"")?of[e.n]||0:e.t||0;if(t)m.set(e.n,t);});OFS230={k,s:Q.seat,m};return m;}
+{const _s=seat34;seat34=function(id,why){const M=offs230(),r=_s.apply(this,arguments);try{if(r&&/^promoted/.test(r.from||"")&&M.get(r.nn)){v230Fix().of[r.nn]=M.get(r.nn);OFS230=null;}}catch(e){}return r;};}
+/* the age on the card is the age he keeps */
+{const _h=hire99;hire99=function(c,o){let a=null;try{if(c&&c.n&&!MAPWIN&&!G.crew.includes(c.n)&&!G.fam22.p[c.n])a=c.age&&!rg118(c.n)?c.age:age44(c.n);}catch(e){}const r=_h.apply(this,arguments);
+	try{if(a&&r!==false&&G.crew.includes(c.n)){const V=v230Fix();V.ag[c.n]=[a,Math.floor(G.t)];const k=V.k[c.n];if(k&&k.st!=="crew"){k.st="crew";k.d=Math.floor(G.t);}note230();}}catch(e){console.warn("v230 hire",e);}return r;};}
+/* the seeded family of a person grows older with everybody else */
+function kidOf230(f,o){const V=G.v230;if(!V||!V.sn[f])return "";for(const n in V.k)if(V.k[n].f===f&&V.k[n].o===o)return n;return "";}
+{const _f=famOf41;famOf41=function(n){const F=_f.apply(this,arguments);try{if(!F||!G)return F;const y=yrs230(0);let ci=0,fa=0;F.forEach(x=>{if(!x.s230)x.s230=[x.n,x.age,x.rel,x.job];const [on,oa,or,oj]=x.s230,ch=/hild/.test(or);let a=oa+y;
+		if(ch){const q=kidOf230(n,x.i+":"+on),k=q&&G.v230.k[q];if(k){if(x.n!==q){x.n=q;REL41.set(q,{of:n,rel:or});}a=kAge230(k);}else{if(x.n!==on)x.n=on;/* no child is older than the parent allows */fa=fa||age44(n);a=Math.max(0,Math.min(a,fa-V230.gap-2*ci));}ci++;
+			x.rel=a>=18?"Adult child":"Child";x.job=a<6?"at home":a<18?"at school":k?doing230(k).toLowerCase():oa>=18?oj:JOB230[hstr(on+"|j230")%JOB230.length].replace(/^./,c=>c);if(a>=18&&!k&&oa<18)x.job=(TBY118[x.job]||{n:"clerk"}).n.toLowerCase();}
+		else a=Math.min(a,x.rel==="Parent"?97:94);
+		x.age=a;x.minor=a<18;});}catch(e){}return F;};}
+/* ---------- 2. the children of our people ---------- */
+function pa230(k){return gender53(k.f)==="f"?"mother":"father";}
+function kid230(k){return k.g==="f"?"daughter":"son";}
+function born230(k){return Math.ceil(k.b);}
+function d18_230(k){return Math.ceil(k.b+18*365.25);}
+function wish230(n){const u=frac(G.seed,"wish230",n);return u<V230.wish.col?"col":u<V230.wish.col+V230.wish.job?"job":"crew";}
+function hope230(k){return frac(G.seed,"hope230",k.f)<V230.hope?"out":"proud";}
+function free230(n){try{const R=reg118();return !(R&&R.ix.has(n))&&!G.fam22.p[n]&&!(G.v230&&G.v230.k[n])&&!nx118b().has(n)&&!G.crew.includes(n);}catch(e){return true;}}
+function doing230(k){const T=TBY118[k.tag];return k.st==="kid"?(kAge230(k)<6?"At home":"At school"):k.st==="ask"?"Waits for our word":k.st==="col"?"At college until "+ym165(k.gr):k.st==="crew"?"With Bone 17":T?T.n:"Works in the city";}
+/* the children are written down when their father is ours: from the family in his file, and those born since (v165) */
+function note230(){if(MAPWIN||!G||BUILD118)return;const V=v230Fix(),t=Math.floor(G.t);
+	ours165().forEach(f=>{if(fp44(f)||V.k[f]&&!V.sn[f]&&kAge230(V.k[f])<18)return;const w=wedOf165(f);
+		if(!V.sn[f]){V.sn[f]=1;const F=famOf41(f)||[],mo=(F.find(x=>x.rel==="Spouse")||{}).n||"",fa=age44(f);let i=0;
+			F.filter(x=>/hild/.test(x.rel)).forEach(x=>{const a=Math.max(0,Math.min(x.age,fa-V230.gap-2*i));if(a>=18)return;i++;const g=gender53(x.n),sn=x.n.split(" ").slice(1).join(" "),L=g==="f"?KIDF165:KIDM165;let n=x.n;
+				if(!free230(n)){n="";const s=Math.floor(frac(G.seed,"kn230",f,i)*L.length);for(let j=0;j<L.length&&!n;j++){const c=L[(s+j)%L.length]+" "+sn;if(free230(c))n=c;}}if(!n)return;
+				V.k[n]={o:x.i+":"+x.s230[0],f,b:Math.floor(t-a*365.25-frac(G.seed,"bd230",n)*365),g,m:mo,st:"kid"};});}
+		((G.v165&&G.v165.kids[f])||[]).forEach(c=>{const n=c.f+" "+sur165(f);if(!V.k[n]&&!G.crew.includes(n))V.k[n]={o:"",f,b:c.d,g:c.g,m:c.mo||(w&&w.to)||"",st:"kid"};});});
+	/* a father who walked away took his children with him; the children of the dead and the retired stay ours to look after */
+	Object.keys(V.k).forEach(n=>{const k=V.k[n];if(k.st==="kid"&&!G.crew.includes(k.f)&&!(G.v165&&G.v165.gone[k.f])&&crewStatus(k.f)!=="dead"){delete V.k[n];delete V.sn[k.f];}});}
+function grow230(day){const V=v230Fix();if(dateOf(day).m===0){const M=offs230();Object.keys(V.of).forEach(n=>{if(!M.has(n))delete V.of[n];});}
+	Object.keys(V.k).forEach(n=>{const k=V.k[n];
+	if(k.st==="kid"&&kAge230(k)>=18){k.st="ask";k.d=day;const h=hope230(k),w=wish230(n);log230(`${n} turned 18.`);
+		alert({ic:"🎂",imp:1,cat:"crew",title:`${short22(n)} is 18 — your word`,lines:[`${short22(k.f)} brings ${k.g==="f"?"his daughter":"his son"} to you.`.replace(/his (daughter|son)/,(gender53(k.f)==="f"?"her":"his")+" $1")+` ${n} wishes ${WS230[w]}${h==="out"?`; the ${pa230(k)} hopes for a life far from ours.`:`; the ${pa230(k)} would be proud to see the name with us.`}`,"Family & Crew › Family › Next Generation. It waits for you."]});}
+	if(k.st==="col"&&day>=k.gr){k.st="job";k.deg=1;k.tag=COL230[Math.floor(frac(G.seed,"deg230",n)*COL230.length)];k.d=day;try{if(RG118)RG118.k="";}catch(e){}v118Fix().met[n]=day;const T=TBY118[k.tag];log230(`${n} came back from college: ${T.n.toLowerCase()}.`);
+		alert({ic:"🎓",imp:0,cat:"crew",title:`${short22(n)} has a degree`,lines:[`${n}, ${kid230(k)} of ${k.f}, is ${/^[aeiou]/i.test(T.n)?"an":"a"} ${T.n.toLowerCase()} now, and knows who paid for it. Influence +${n228(V230.m.deg)} every month.`]});}});}
+function join230(n){const V=v230Fix(),k=V.k[n];if(!k||G.crew.includes(n)||kAge230(k)<18)return false;const R=(G.recruits||{})[k.f]||{},P=CREWSTATS[k.f]||R.st||[3,3,3,3],w=wish230(n)==="crew",J=V230.join,st=[0,1,2,3].map(i=>clamp(Math.round((P[i]||2)*J.cap+frac(G.seed,"sk230",n,i)*1.5),1,8)),sum=st.reduce((a,b)=>a+b,0);
+	const c={id:"g230_"+hstr(n),n,age:kAge230(k),st:[...st,null],loy:clamp(J.base+(w?J.wish:J.not),5,95),fee:0,wage:Math.round((1200+sum*180)/100)*100,roles:(R.roles||["corner"]).slice(0,2),home:R.home||"sla",src:"street"};
+	G.v125&&(v125Fix().was[n]={g:k.g,e:e230(k),a:0});const ok=hire99(c,{free:1,src:"street",ic:"🩸",how:`the ${kid230(k)} of ${k.f}`});if(ok===false||!G.crew.includes(n))return false;k.st="crew";k.d=Math.floor(G.t);try{if(RG118)RG118.k="";}catch(e){}return true;}
+function e230(k){try{const W=G.v125&&G.v125.was[k.f],R=rg118(k.f);return (W&&W.e)||(R&&R.e)||"";}catch(e){return "";}}
+function no230(n,c){const k=(G.v230||{k:{}}).k[n];if(!k)return "Nobody by that name.";if(k.st==="kid")return "Family only until 18.";if(k.st==="crew")return "Already with us.";if(k.st==="col")return "At college until "+ym165(k.gr)+".";
+	if(k.st==="job")return c==="crew"?"":"Has a life already.";if(c==="col"&&clean()+G.dirty<V230.fee)return "Four years cost "+money(V230.fee)+".";return "";}
+function word230(n,c){if(MAPWIN){toast("Do this in the main window.");return false;}const V=v230Fix(),k=V.k[n],no=no230(n,c);if(no){toast(no);return false;}const w=wish230(n),day=Math.floor(G.t),L=V230.loy,late=k.st==="job",alive=G.crew.includes(k.f)&&crewStatus(k.f)!=="dead";let what=c;
+	const lift=v=>{if(alive)addTrust32(k.f,v);};
+	if(c==="own"){what=w==="col"?"job":w;lift(L.own);}
+	if(c==="col"){payAny(V230.fee);book14("other",V230.fee);k.st="col";k.gr=day+Math.round(V230.col*365.25);lift(L.col);}
+	else if(what==="crew"){if(!join230(n))return false;if(c!=="own")lift(hope230(k)==="proud"?L.proud:L.against);}
+	else{k.st="job";k.tag=JOB230[Math.floor(frac(G.seed,"job230",n)*JOB230.length)];v118Fix().met[n]=day;if(c==="job")lift(L.job);try{if(RG118)RG118.k="";}catch(e){}}
+	k.d=day;k.w=c;const t=what==="crew"?"joined us":c==="col"?"goes to college":"is "+(/^[aeiou]/i.test(TBY118[k.tag].n)?"an ":"a ")+TBY118[k.tag].n.toLowerCase()+" now";log230(`${n} ${t}${c==="own"?", by their own choice":late?", after all":""}.`);toast(`${short22(n)} ${t}.`);return true;}
+/* grown children with a job stand in the Registry: a tag, a street, a face, and a tie with the parent seen from both sides */
+SRC118.add("gen");
+function regAdd230(R){R.k230=1;R.g230=new Map();const V=G.v230;if(!V)return;Object.keys(V.k).forEach(n=>{const k=V.k[n];if(k.st!=="job"&&k.st!=="crew")return;let L=R.g230.get(k.f);if(!L)R.g230.set(k.f,L=[]);L.push(n);if(k.st!=="job"||R.ix.has(n)||kAge230(k)<18)return;
+		const u=((G.recruits||{})[k.f]||{}).home||"sla";let street="";try{const S=streets91(u);street=S[hstr(n)%S.length]||"";}catch(e){}
+		const row={n,src:"gen",tag:k.tag||"clerk",city:"Los Angeles",unit:u,street,g:k.g,e:e230(k),age:Math.floor(-k.b/365.25)||1,id:"gen:"+n,ref:k,ctry:USA23};R.rows.push(row);R.ix.set(n,row);let T=R.byTag.get(row.tag);if(!T)R.byTag.set(row.tag,T=[]);T.push(row);});}
+{const _r=reg118;reg118=function(){const R=_r.apply(this,arguments);try{if(R&&!R.k230&&!BUILD118)regAdd230(R);}catch(e){console.warn("v230 registry",e);}return R;};}
+{const _p=pkey118;pkey118=function(x){return x&&x.src==="gen"?"":_p.apply(this,arguments);};const _w=wkey118;wkey118=function(x){return x&&x.src==="gen"?"":_w.apply(this,arguments);};}
+const EVN230=[["{A} and {B} keep the same seat free at every Sunday table.","the seat at the Sunday table"],["{A} and {B} rebuilt an old car together, one summer, badly.","the summer of the old car"],["{A} and {B} did not speak for a year, and then never missed a day.","the year they did not speak"],["{A} carried the coffin with {B} when the grandmother died.","the grandmother's funeral"]];
+{const _t=ties118;ties118=function(n){const L=_t.apply(this,arguments);try{const R=RG118,V=G.v230;if(!R||!V||!L||L.x230||BUILD118)return L;L.x230=1;const add=(x,k)=>{const r=R.ix.get(x);if(r&&!r.minor&&!L.some(t=>t.x===x))L.push(tie125(n,x,"family","gen230",k.b,EVN230));};
+	const k=V.k[n];if(k&&(k.st==="job"||k.st==="crew")&&R.ix.has(n))add(k.f,k);((R.g230&&R.g230.get(n))||[]).forEach(c=>add(c,V.k[c]));}catch(e){}return L;};}
+{const _h=how118;how118=function(n,t){try{if(t&&t.ctx==="gen230"){const V=G.v230.k,a=V[n]&&V[n].f===t.x?n:t.x,k=V[a];return `${short22(a)} is the ${kid230(k)} of ${short22(k.f)}.`;}}catch(e){}return _h.apply(this,arguments);};}
+{const _r=role75;role75=function(n){try{if(!BUILD118){const R=rg118(n);if(R&&R.src==="gen"){const T=TBY118[R.tag];if(T&&T.face)return T.face;}}}catch(e){}return _r.apply(this,arguments);};}
+function bg230(n){const V=G.v230,k=V&&V.k[n];if(!k||(k.st!=="job"&&k.st!=="crew"))return "";const fe=k.g==="f",He=fe?"She":"He",he=fe?"she":"he",his=fe?"her":"his",T=TBY118[k.tag],h=hope230(k),w=wish230(n),r=rng(G.seed+"|bg230|"+n);
+	return [`${n} is the ${kid230(k)} of ${k.f}${k.m?" and "+k.m:""}, born ${fmtDate(born230(k),1)}.`,
+		`${He} grew up behind closed doors: ${his} ${pa230(k)} never brought the work home, and nobody at the table ever named it.`,
+		`At eighteen ${he} stood in front of Luis Virelli and wished ${WS230[w]}; ${his} ${pa230(k)} hoped ${h==="out"?"for a life far from ours":"to see the name go on with us"}.`,
+		k.st==="crew"?`${He} joined Bone 17, and the older men still call ${fe?"her":"him"} by ${his} ${pa230(k)}'s name.`:k.deg?`The house paid for college, and ${he} came back as ${/^[aeiou]/i.test(T.n)?"an":"a"} ${T.n.toLowerCase()}.`:`One phone call later ${he} was ${/^[aeiou]/i.test(T.n)?"an":"a"} ${T.n.toLowerCase()}, with papers that hold.`,
+		pick(r,[`${He} keeps a photograph of the old street in ${his} wallet.`,`${He} calls ${his} ${pa230(k)} every Sunday after Mass.`,`${He} still has the watch ${he} was given that day.`]),
+		pick(r,[`${He} knows exactly who opened the door, and says so when it matters.`,`${He} owes the house one, and is the kind who pays.`,`${He} never asks where the money came from.`])].join(" ");}
+{const _b=bg76;bg76=function(n){try{if(!BUILD118){const s=bg230(n);if(s)return s;}}catch(e){}return _b.apply(this,arguments);};}
+/* every month: those with a degree bring influence, those in honest work respect (v228's two purses) */
+function done230(deg){const V=G.v230;return V?Object.keys(V.k).filter(n=>V.k[n].st==="job"&&!!V.k[n].deg===deg&&out125(n)!=="dead"):[];}
+{const _m=mon228;mon228=function(){const M=_m.apply(this,arguments);try{const a=done230(true).length,b=done230(false).length;if(a)M.i.push({ic:"🎓",t:"Children of our people with a degree",n:a,v:a*V230.m.deg});if(b)M.r.push({ic:"🔧",t:"Children of our people in honest work",n:b,v:b*V230.m.job});}catch(e){}return M;};}
+/* ---------- 3. the old heads ---------- */
+WHY118B.passed="died of old age";WHY118B.retired="too old, stepped down";
+function heads230(day){const T=trees118b();if(!T)return 0;const V=v230Fix(),O=V230.old,mk=mk125(day);let m=0;
+	const ids=Object.keys(T.o),s=Math.floor(frac(G.seed,"hd230",mk)*ids.length);
+	for(const id of ids.slice(s).concat(ids.slice(0,s))){const B=T.o[id];for(let i=0;i<B.seats.length;i++){const k=holder118b(B,i);if(k<0)continue;const P=pers118b(B,k);if(!P||P.cid||!P.n)continue;const a=P.pid?age44(P.n):P.age+yrs230(P.d);if(a<O.from||frac(G.seed,"old230",id+"#"+k,mk)>=Math.min(O.cap,O.p*(a-O.from+1)))continue;
+			const top=B.seats[i].r===0;if(!top&&m>=O.max)continue;m++;leave230(B,i,k,P,a,day);}}
+	return m;}
+function leave230(B,i,k,P,a,day){const V=v230Fix(),O=V230.old,top=B.seats[i].r===0,why=frac(G.seed,"why230",B.id+"#"+k)<O.dead?"passed":"retired",L=cands118b(B,i);vacate118b(B,i,why,day);if(P.pid)G.ppl[P.pid]=why;if(!top)return why;
+	V.hs[B.id+"#"+i]={o:P.n,a,w:why,d:day,g:P.g,s:frac(G.seed,"son230",B.id+"#"+k)<O.son?1:0,z:L.length?name118b(B,holder118b(B,L[0])):""};return why;}
+/* the chair is filled: the son (a new person with the old name), else the outfit's own way (v118b: the best man below) */
+function son230(B,i,h,day){const O=os118b(B.id,true),k=B.base+O.nk,s=B.seats[i],U=B.units[s.u]||{city:B.city,dist:""},sn=sur165(h.o),used=used118b(),nx=nx118b(),r=rng(G.seed+"|son230|"+B.id+"|"+k);let P=null;
+	for(let t=0;t<16&&!P;t++){const q=newP118b(B,s.r,r,{has:()=>false,add:()=>{},size:0},U.city,U.dist),n=String(q.n).split(" ")[0]+" "+sn;if(!used.has(n)&&!nx.has(n)&&!G.fam22.p[n])P=Object.assign(q,{n});}
+	if(!P)return -1;O.nk++;used.add(P.n);P.age=Math.max(20,Math.min(h.a-20,V230.old.age[0]+Math.floor(r()*(V230.old.age[1]-V230.old.age[0]+1))));P.sc=.7+.3*r();P.d=day;P.in=s.r;O.x[k]=pack118b(P);O.s[i]=k;delete O.v[i];bump118b();return k;}
+{const _f=fill118b;fill118b=function(B,i,day,depth){const V=G&&G.v230,key=B.id+"#"+i,h=!depth&&V&&V.hs[key];if(!h)return _f.apply(this,arguments);delete V.hs[key];let how="son",k=h.s?son230(B,i,h,day):-1;
+	if(k<0){_f.apply(this,arguments);k=holder118b(B,i);how=name118b(B,k)===h.z?"second":"new";}else log118b(`👑 ${B.n}: ${name118b(B,k)}, the ${pers118b(B,k).g==="f"?"daughter":"son"} of ${h.o}, takes the chair.`);
+	const n=name118b(B,k),x=[];if(how==="son"&&h.z&&frac(G.seed,"walk230",key,day)<V230.old.walk){const F=find118b(h.z);if(F&&F.i>=0&&F.B===B){vacate118b(B,F.i,"gone",day);x.push(`${h.z} was passed over, and walked away.`);}}
+	const f=fac118b(B.id),v=f?(G.rel[f]||0):0,c=v<0?Math.round(-v*V230.old.foe):-Math.round(v*V230.old.friend);if(c){addRel(f,c);x.push(c>0?`The new head forgets half of the old quarrel (${c>0?"+":""}${c}).`:`The friendship was with the old man: ${c}.`);}
+	V.hd.unshift({d:day,b:B.id,t:B.n,o:h.o,w:h.w,a:h.a,n,how,g:pers118b(B,k).g});if(V.hd.length>40)V.hd.length=40;
+	if(f||known118b(B,k,i)||(G.v34&&G.v34.xk&&G.v34.xk[B.id]))alert({ic:"👑",imp:0,cat:"story",title:`A new head: ${B.n}`,lines:[`${h.o}, ${h.a}, ${WHY118B[h.w]}. ${n}${how==="son"?`, ${h.o.split(" ")[0]}'s ${pers118b(B,k).g==="f"?"daughter":"son"},`:how==="second"?", the second man,":""} has the chair.`].concat(x)});};}
+/* ---------- 4. the cities: somebody younger takes the job ---------- */
+function drop230(V){const met=v118Fix().met,i=V.nc.findIndex(x=>V.mv[x.n]&&V.mv[x.n].k!=="jail"&&met[x.n]==null&&!G.crew.includes(x.n)&&!V.was[x.n]);if(i<0)return false;delete V.mv[V.nc[i].n];V.nc.splice(i,1);return true;}
+function city230(day){const V=v230Fix(),W=v125Fix(),r=rng(G.seed+"|city230|"+mk125(day)),q=V.q.splice(0,V230.nc.max),by={};
+	q.forEach(([city,tag,o])=>{const c=newcomer125(city,r,day,tag);if(!c)return;c.a0=V230.nc.age[0]+Math.floor(r()*(V230.nc.age[1]-V230.nc.age[0]+1))-yrs230(0);(by[city]=by[city]||[]).push(c);log125(`🌱 ${c.n} took over from ${o} in ${city}`);});
+	Object.keys(by).forEach(c=>{try{v91Fix().hl.push({d:day,c,t:"🌱 "+c+": a younger hand — "+by[c].map(x=>x.n+", "+(TBY118[x.tag]||{n:"a new face"}).n.toLowerCase()).join(" · ")});}catch(e){}});
+	/* the very old of the open cities (v165 looks after ours) */
+	const R=reg118(),S=V230.str,met=v118Fix().met,open=new Set(openCities125()),y=yrs230(0);let n=0;if(R)for(const x of R.rows){if(n>=S.max)break;if(!open.has(x.city)||!["wf","loc","stay","wk","nc"].includes(x.src)||x.out||x.minor||W.mv[x.n]||met[x.n]!=null||G.crew.includes(x.n)||R.ix.get(x.n)!==x)continue;const a=(x.age||40)+y;if(a<S.from||frac(G.seed,"str230",x.n,mk125(day))>=Math.min(S.cap,S.p*(a-S.from+1)))continue;W.mv[x.n]={k:"dead",d:day,until:0,c:x.city,why:"old age"};x.out="dead";n++;}
+	if(R)Object.keys(W.mv).forEach(m=>{const z=W.mv[m];if(z.d!==day||z.k==="jail")return;const x=R.ix.get(m);if(x&&x.tag&&x.tag!=="recruit"&&!V.q.some(q=>q[2]===m))V.q.push([z.c||x.city,x.tag,m]);});
+	if(V.q.length>40)V.q.length=40;try{if(RG118)RG118.k="";}catch(e){}return n;}
+function tick230(day){if(MAPWIN||!G||!W2||!W2.bribes)return;const V=G.v230;if(dateOf(day).d!==1){if(V&&Object.keys(V.k).length&&day%7===0)note230();return;}
+	[note230,()=>grow230(day),()=>heads230(day),()=>city230(day)].forEach(f=>{try{f();}catch(e){console.warn("v230",e);}});}
+{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);try{tick230(day);}catch(e){console.warn("v230",e);}return r;};}
+/* ---------- 5. Needs you ---------- */
+function asks230(){const V=G.v230;return V?Object.keys(V.k).filter(n=>V.k[n].st==="ask"):[];}
+KIND117.gn230={sp:"crew",st:"DECIDED",c:"i",v:["{a} is eighteen, {L}. The family waits for your word.","{L}, {a} stands at the door in a good suit. College, a job, or us?","A child of our own grew up, {L}. {a} would like to hear it from you."]};
+{const _na=needsAll64;needsAll64=function(){const out=_na.apply(this,arguments);try{const L=asks230();if(L.length)out.push({id:"gn230",ic:"🎂",lv:"wat",u:25,t:L.length===1?short22(L[0])+" is 18":L.length+" children of our people are 18",s:"College, an honest job, with us, or their own choice. It waits for your word.",go:["tab","crew","Next Generation"]});}catch(e){}return out;};}
+{const _i=items117;items117=function(x){try{if(kOf117(x)==="gn230")return asks230().map(n=>it117("gn230:"+n,"🎂",short22(n),`${kid230(G.v230.k[n])} of ${short22(G.v230.k[n].f)}`,{go:{tab:"crew",sec:"Next Generation",sel:[`.view.page.on [data-kn230="${n}"]`],txt:"Give your word"}}));}catch(e){}return _i.apply(this,arguments);};}
+/* ---------- 6. the page ---------- */
+function pic230(n,k){return kAge230(k)<18?`<span class="ph230">${kAge230(k)<3?"👶":k.g==="f"?"👧":"👦"}</span>`:`<span class="pic230" data-p24="${esc(n)}">${face75(n)}</span>`;}
+function page230(){note230();const V=v230Fix(),K=Object.keys(V.k),of=s=>K.filter(n=>V.k[n].st===s),ask=of("ask"),kid=of("kid").sort((a,b)=>V.k[a].b-V.k[b].b),now=K.filter(n=>["col","job","crew"].includes(V.k[n].st)).sort((a,b)=>(V.k[b].d||0)-(V.k[a].d||0)),T=trees118b();
+	const show=Math.max(9,V230.show-6*Math.min(4,ask.length)),heads=[];if(T)Object.values(T.o).forEach(B=>{const k=holder118b(B,0);if(k<0||!(fac118b(B.id)||known118b(B,k,0)))return;const P=pers118b(B,k);if(P&&P.n)heads.push({n:P.n,t:B.n,a:age44(P.n)});});heads.sort((a,b)=>b.a-a.a);
+	const box=(n,s)=>{const k=V.k[n];return `<div class="kb230" data-kn230="${esc(n)}" data-tip="${esc(`${n}, ${kid230(k)} of ${k.f}${k.m?" and "+k.m:""}. Born ${fmtDate(born230(k),1)}.`+(k.st==="kid"?" Family only until 18.":""))}">${pic230(n,k)}<span><b${kAge230(k)>=18&&k.st!=="ask"?` data-p24="${esc(n)}"`:""}>${esc(short22(n))}</b><small>${s}</small></span></div>`;};
+	let h=head10("crew","Family & Crew","The next generation: the children of our people. Family only until eighteen; then the father brings them to you, and your word decides.");
+	h+=sum10([card10("🌱","Growing up",String(kid.length)),card10("🎂","Wait for your word",String(ask.length),ask.length?"bad":""),card10("🎓","With a degree",String(done230(true).length),"ok"),card10("🔧","In honest work",String(done230(false).length),"ok"),card10("🩸","With us",String(of("crew").length)),card10("👑","New heads among the rivals",String(V.hd.length))]);
+	h+=`<div class="gn230"><div><h4 class="ph229">🎂 EIGHTEEN — YOUR WORD</h4>${ask.slice(0,4).map(n=>{const k=V.k[n],w=wish230(n),o=hope230(k);return `<div class="card ak230" data-kn230="${esc(n)}">${pic230(n,k)}<div><b class="nm230">${esc(n)}</b><small>${kid230(k)} of <span data-p24="${esc(k.f)}">${esc(k.f)}</span></small><p>${CH230[w][0]} Wishes ${WS230[w]}. ${o==="out"?`🚪 The ${pa230(k)} hopes for a life far from ours.`:`🎩 The ${pa230(k)} would be proud to see the name with us.`}</p></div>
+			<div class="bt230">${Object.keys(CH230).map(c=>{const no=no230(n,c),l=c==="col"?V230.loy.col:c==="job"?V230.loy.job:c==="own"?V230.loy.own:o==="proud"?V230.loy.proud:V230.loy.against;return `<button class="btn ${c===w?"gold":"ghost"}" data-g230="${esc(c+"|"+n)}"${no?" disabled":""} data-tip="${esc((no?no+" ":"")+CH230[c][3]+` The ${pa230(k)}: loyalty ${l>0?"+":""}${l}.`+(c==="crew"?` Starts at loyalty ${V230.join.base+(w==="crew"?V230.join.wish:V230.join.not)}.`:""))}">${CH230[c][0]} ${CH230[c][2]}${c==="col"?" · "+money(V230.fee):""}</button>`;}).join("")}</div></div>`;}).join("")||`<p class="em230">Nobody waits. ${kid.length?`The next is ${esc(short22(kid[0]))}, eighteen on ${fmtDate(d18_230(V.k[kid[0]]),1)}.`:"None of our people has a child at home yet. They marry and have children by themselves."}</p>`}${ask.length>4?`<p class="em230">+ ${ask.length-4} more wait behind them</p>`:""}
+			<h4 class="ph229">🌱 GROWING UP <small>${kid.length?"family only until eighteen":""}</small></h4><div class="kg230">${kid.slice(0,show).map(n=>box(n,`${kAge230(V.k[n])} · ${esc(short22(V.k[n].f))}`)).join("")}</div>${kid.length>show?`<p class="em230">+ ${kid.length-show} younger ones</p>`:""}</div>
+		<div><h4 class="ph229">🏠 WHERE THEY ARE NOW</h4>${now.slice(0,16).map(n=>{const k=V.k[n];return `<div class="nw230">${box(n,`${kAge230(k)} · ${esc(doing230(k))}`)}${k.st==="job"?`<button class="btn ghost" data-g230="${esc("crew|"+n)}" data-tip="${esc("Bring them in after all: they join Bone 17 now. The "+pa230(k)+": loyalty "+(hope230(k)==="proud"?"+"+V230.loy.proud:V230.loy.against)+".")}">🩸 WITH US</button>`:""}</div>`;}).join("")||`<p class="em230">Nobody yet. The first word is still to be given.</p>`}</div>
+		<div><h4 class="ph229">👑 THE OLD HEADS WE KNOW</h4>${heads.slice(0,8).map(x=>`<div class="hd230"><span class="pic230" data-p24="${esc(x.n)}">${face75(x.n)}</span><span><b data-p24="${esc(x.n)}">${esc(short22(x.n))}</b><small>${esc(x.t)}</small></span><b class="${x.a>=V230.old.from?"bad":""}">${x.a}</b></div>`).join("")||`<p class="em230">We know no head by name yet.</p>`}
+			<h4 class="ph229">🪑 WHO TOOK THE CHAIR</h4>${V.hd.slice(0,8).map(x=>`<p class="ln230">${fmtDate(x.d,1)} — <b>${esc(x.t)}</b>: ${esc(x.n)}${x.how==="son"?x.g==="f"?", daughter of":", son of":x.how==="second"?", second man of":" after"} ${esc(x.o)}</p>`).join("")||`<p class="em230">No chair has changed by age yet.</p>`}</div></div>`;return h;}
+function bind230(){try{v10Common("crew");}catch(e){}$$("#v-crew [data-g230]").forEach(b=>b.onclick=()=>{const q=b.dataset.g230,j=q.indexOf("|");word230(q.slice(j+1),q.slice(0,j));try{renderPage("crew");}catch(e){}});}
+addSec26("crew","Family","Next Generation");extPage26("crew","Next Generation",()=>page230(),bind230);ICON26["Next Generation"]="🌱";
+DEAL72.push(["#v-crew [data-g230^='col|']",b=>{const n=b.dataset.g230.slice(4),k=(G.v230||{k:{}}).k[n];if(!k||no230(n,"col"))return null;return {ic:"🎓",kick:"FOUR YEARS OF COLLEGE",title:n,who:n,lines:[["Four years of college",V230.fee]],pay:V230.fee,tiles:[["The "+pa230(k),"loyalty +"+V230.loy.col],["Back in",ym165(Math.floor(G.t+V230.col*365.25))],["Then every month","influence +"+n228(V230.m.deg)]],ok:"PAY FOR IT"};}]);
+/* the father's file: his children with their age; a grown child's file: the parents */
+{const _f=famTab49;famTab49=function(n){const r=_f.apply(this,arguments);try{if(MAPWIN||!G.v230)return r;const V=G.v230.k,K=Object.keys(V).filter(x=>V[x].f===n),me=V[n];if(!K.length&&!me)return r;const l=x=>kAge230(V[x])>=18&&V[x].st!=="ask"?`<b class="lnk" data-p24="${esc(x)}">${esc(short22(x))}</b>`:`<b>${esc(short22(x))}</b>`;
+	return `<div class="mm165"><h4>🌱 Generations</h4>${me?`<div>The ${kid230(me)} of <b class="lnk" data-p24="${esc(me.f)}">${esc(me.f)}</b>${me.m?" and <b>"+esc(me.m)+"</b>":""}</div>`:""}${K.length?`<div>${K.sort((a,b)=>V[a].b-V[b].b).map(x=>`${l(x)} (${kAge230(V[x])}) ${esc(doing230(V[x]).toLowerCase())}`).join(" · ")}</div>`:""}</div>`+r;}catch(e){}return r;};}
+const next17_230=()=>{const V=(G.v230||{}).k||{};return Object.keys(V).find(n=>V[n].st==="kid"&&kAge230(V[n])===17)||"";};
+MIS108.push({id:"gn230",ic:"🌱",not:"crew|Next Generation",when:()=>{try{return !asks230().length&&!!next17_230();}catch(e){return false;}},t:()=>{const V=G.v230.k,n=next17_230();return `${short22(n)}, the ${kid230(V[n])} of ${short22(V[n].f)}, is eighteen on ${fmtDate(d18_230(V[n]),1)}. The ${pa230(V[n])} will come to you.`;},go:()=>manage("crew","Next Generation")});
+const HOW230="🌱 GENERATIONS. Everybody in the game grows older, one year a year. 👶 The children of our own people have a name, a birthday and a home. Until eighteen they are family only: no file, no job, never a target. At eighteen the father (or the mother) brings them to you, and it waits for your word. 🎓 COLLEGE costs "+money(V230.fee)+" and takes "+V230.col+" years; they come back with a profession, and bring influence +"+n228(V230.m.deg)+" every month. 🔧 HONEST JOB: respect +"+n228(V230.m.job)+" every month. 🩸 WITH US: they join Bone 17 with about two thirds of the parent's skills; loyalty "+(V230.join.base+V230.join.wish)+" if they wished for it, "+(V230.join.base+V230.join.not)+" if not. 🕊️ THEY CHOOSE: they do what they wish for. The parent has a hope too: against it costs "+Math.abs(V230.loy.against)+" loyalty. 👑 A rival head of "+V230.old.from+" or more may die or step down: his son takes the chair, or the second man. A new head forgets half of an old quarrel and a quarter of an old friendship. 🏙️ In the cities somebody younger takes the job of everyone who dies or moves away. Professionals, lawyers and specialists work as long as they like. [PROPOSED numbers]";
+TUTOR["crew|Next Generation"]=HOW230;
+/* ===================== end v230 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -51942,6 +52112,13 @@ body.rm103 .cw107::before{animation:none!important;opacity:.6}
 #v-fin .cn229{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:44px;border-top:1px solid #c9a24a33}#v-fin .pic229{width:36px;height:36px;border-radius:50%;overflow:hidden;cursor:pointer}#v-fin .pic229 svg,#v-fin .pic229 img{width:36px;height:36px;display:block;object-fit:cover}#v-fin .cn229 b{font:700 15px Georgia,serif;color:#f3e3b4;cursor:pointer;display:block}#v-fin .cn229 small{font-size:14px;color:#d8c69a}#v-fin .cn229 .buy{padding:5px 8px;white-space:nowrap}
 #v-fin .lg229{display:grid;gap:3px;margin-top:8px;font:15px Georgia,serif;color:#d8c69a}
 /* end v229 css */
+/* v230: Generations */
+#v-crew .gn230{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:26px;margin-top:10px}#v-crew .gn230 .ph229{margin:10px 0 5px;font:700 15px Georgia,serif;letter-spacing:1px;color:#e0bd6a}#v-crew .gn230 .ph229:first-child{margin-top:0}#v-crew .gn230 .ph229 small{font:14px Georgia,serif;letter-spacing:0;color:#d8c69a}
+#v-crew .pic230,#v-crew .ph230{width:44px;height:44px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#2a1a0e;cursor:pointer}#v-crew .ph230{font-size:26px;cursor:default}#v-crew .pic230 svg,#v-crew .pic230 img{width:44px;height:44px;display:block;object-fit:cover}
+#v-crew .ak230{display:grid;grid-template-columns:48px minmax(0,1fr);gap:6px 12px;padding:10px 14px;margin:0 0 8px;align-items:center}#v-crew .ak230 .nm230{font:700 18px Georgia,serif;color:#f3e3b4;margin-right:8px}#v-crew .ak230 small{font:15px Georgia,serif;color:#d8c69a}#v-crew .ak230 small span{cursor:pointer;color:#f3e3b4}#v-crew .ak230 p{margin:3px 0 0;font:15px/1.3 Georgia,serif;color:#f0e2c2}#v-crew .bt230{grid-column:1/-1;display:grid;grid-template-columns:1.35fr 1fr 1fr 1.1fr;gap:8px}#v-crew .bt230 .btn{white-space:nowrap;padding:8px 6px;font-size:14px}
+#v-crew .kg230{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 14px}#v-crew .kb230{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;align-items:center;min-height:52px;border-top:1px solid #c9a24a33}#v-crew .kb230 b,#v-crew .hd230 b{display:block;font:700 16px Georgia,serif;color:#f3e3b4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#v-crew .kb230 b[data-p24],#v-crew .hd230 b[data-p24]{cursor:pointer}#v-crew .kb230 small,#v-crew .hd230 small{display:block;font:14px Georgia,serif;color:#d8c69a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v-crew .nw230{border-top:1px solid #c9a24a33;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}#v-crew .nw230 .kb230{border-top:0}#v-crew .nw230 .btn{font-size:13px;padding:6px 10px;white-space:nowrap}#v-crew .hd230{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:52px;border-top:1px solid #c9a24a33}#v-crew .hd230 b.bad{color:#ff9d84}#v-crew .em230,#v-crew .ln230{margin:4px 0;font:15px/1.35 Georgia,serif;color:#d8c69a}#v-crew .ln230 b{color:#f3e3b4}
+/* end v230 css */
 
 
 
