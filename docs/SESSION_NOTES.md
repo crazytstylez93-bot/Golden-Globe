@@ -3650,3 +3650,17 @@ Every area of the map in view — continent, country, state / province, city (a 
 **Numbers** `V210` [PROPOSED]: 12 cities, 14 seats, 24 places, 6 folded cities.
 
 **Tests.** `v210.js` (26 checks, both heights, group `look`). `dup.js` 0 (twice), `reach.js` only the three kept names.
+
+**After the first run of the older tests (v210):** the Organigram's branch card was laid out again — the role on top over the whole card, clear of the badge — because the first layout made the cards wider and the whole chart smaller (`v101.js`); the v81 stretch of the parchment dropped everything for one rounding pixel and now takes it back a pixel at a time (in place); `v34.js` reads the count of seats from the file's own line; `v185.js` counts the three stories of v209 (336 pictures — it had failed since v209). `v108.js` failed under load and passes on its seed three times: it measures real seconds, and pictures were being taken beside it.
+
+## Session 115 — v211: the owner's three pictures
+
+**The owner (three pictures of the large game):** "Hustler on top the box needs to be outlined in purple (dynamic and opacity inside) and the hustler with the most 'best months' is golden lined. they get more xp also and so can promote faster. picture 2: left side a row with 20 names and then 'next 20' and this also changes the middle side portraits (should be the 20 and fill the empty space between the list and right side empty seats) picture 3. Lower left empty spot should have a skill legend so i know what those icons mean and do this on every recruitment tab."
+
+**1. The hustler's box.** Every crew box on the Bone 17 Tree has a purple line, a purple light inside and a glow that breathes (opacity only). "Best months" already existed: every month `bestMonth24` names the best earner (🏆, `G.sc24.best`). The box shows 🏆 and the count; the hustler with the most (who still leads a crew; a tie goes to the latest winner) is lined in gold. **My call [PROPOSED]:** his crew gains one week of experience more every week (`V211.xp`), so it reaches the next level sooner. One gold hustler in the whole street arm, not one a city.
+
+**2. The Wall.** Twenty people at a time (`V211.wall`): the list on the left, the same twenty as portraits in the middle — sized to fill the room between the list and the empty seats — and PREVIOUS / NEXT under the list. A click on a name opens the file; a portrait is dragged onto a seat as before. This is a pager by the owner's word on this page (golden rule since v78: no page numbers — superseded here, see `docs/DECISIONS.md`).
+
+**3. The legend.** Recruit: lower left, under the Recruit Well (⚔️ Combat, 🥷 Stealth, 🚗 Driving, 🗣️ Talk, ❤️ Loyalty, each with what it is used for); a short form when the column is low. By Job: under the jobs (the fit number, ×3 ×2 ×1, +25 for his trade, the two prices) — at height 1294 there is no room and it is left out. The List, Prison List, Poaching: one line under the table with their own icons (💪 🕶️ 🚗 🗣️ ❤️) whenever the page shows skill chips. **Not done:** Muscle and Experts — their pages show no skill icons (gang strength, prices, professions); a legend there would explain other things and wants the owner's word on what.
+
+**Tests.** `v211.js` (17 checks, both heights, group `look`); `dup.js` 0 (twice), `reach.js` only the three kept names.

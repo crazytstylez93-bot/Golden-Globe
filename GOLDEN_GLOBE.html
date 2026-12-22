@@ -11593,7 +11593,7 @@ function seats26(){const out=[];(G.own||[]).filter(o=>CREWT[o.k]&&v10Ready(o)).f
 function wallPage26(){const F=G.ui.wf26||"free",ppl=G.crew.filter(n=>n!=="Luis Virelli"&&crewStatus(n)!=="dead"),fl={free:n=>crewStatus(n)==="idle",all:()=>true,made:n=>(G.made||{})[n],busy:n=>crewStatus(n)!=="idle"},L=ppl.filter(fl[F]||fl.free),S0=seats26(),S=grp210(S0);
 	let h=head10("crew","Family & Crew","The crew wall: every face you have. Drag a face onto a seat — a building crew, a corner crew or a title.");
 	h+=`<div class="v12f">${[["free","🟢 Free"],["made","🩸 Made men"],["busy","🎯 Busy"],["all","☰ Everyone"]].map(([k,l])=>`<button class="btn ${F===k?"gold":"ghost"}" data-wf26="${k}">${l} (${ppl.filter(fl[k]).length})</button>`).join("")}</div>`;
-	h+=`<div class="wl26"><div class="wf26">${L.map(n=>{const ini=String(n).replace(/[“”"].*?[“”"]/g,"").split(" ").filter(Boolean).map(w=>w[0]).slice(0,2).join(""),s=cs(n),free=crewStatus(n)==="idle";return `<div class="fc26 ${free?"":"busy"}" draggable="${free}" data-fc26="${esc(n)}" title="${esc(n)}">${picBox("person:"+n,`<span class="bi19">${esc(ini)}</span>`,"pw26")}<b>${esc(short22(n))}</b><span class="small">⚔️${s[0]} 🥷${s[1]} 🚗${s[2]} 🗣️${s[3]} · ❤️${Math.round(v10LoyOf(n))}</span>${free?"":`<span class="small muted">${esc(crewStatus(n))}</span>`}</div>`;}).join("")||`<p class="muted">Nobody here.</p>`}</div>
+	const W211=wall211(L,F);h+=`<div class="wl26 w211 fill79" data-fill79="wl211">${W211.left}<div class="wm211"><div class="wf26">${W211.L2.map(n=>{const ini=String(n).replace(/[“”"].*?[“”"]/g,"").split(" ").filter(Boolean).map(w=>w[0]).slice(0,2).join(""),s=cs(n),free=crewStatus(n)==="idle";return `<div class="fc26 ${free?"":"busy"}" draggable="${free}" data-fc26="${esc(n)}" title="${esc(n)}">${picBox("person:"+n,`<span class="bi19">${esc(ini)}</span>`,"pw26")}<b>${esc(short22(n))}</b><span class="small">⚔️${s[0]} 🥷${s[1]} 🚗${s[2]} 🗣️${s[3]} · ❤️${Math.round(v10LoyOf(n))}</span>${free?"":`<span class="small muted">${esc(crewStatus(n))}</span>`}</div>`;}).join("")||`<p class="muted">Nobody here.</p>`}</div></div>
 		<div class="ws26"><h3>🪑 Empty seats (${S0.length})</h3>${S.map(x=>`<div class="st26" data-st26="${x.k}|${esc(x.id)}"><b>${esc(x.l)}</b><span class="small">${esc(x.s)}</span></div>`).join("")||`<p class="muted">Every seat is taken.</p>`}</div></div>`;return h;}
 function drop26(n,key){const i=key.indexOf("|"),k=key.slice(0,i),id=key.slice(i+1);if(crewStatus(n)!=="idle"&&!(typeof pull129==="function"&&!pull129(n)&&(k!=="b"&&k!=="c"||crewStatus(n)==="idle"))){toast(short22(n)+" is busy.");return;}/* v129 (in place): he leaves the post he holds */
 	if(k==="b"){const j=id.lastIndexOf("|");v9Assign(id.slice(0,j),n,id.slice(j+1));}
@@ -31715,8 +31715,8 @@ function setsIn107(city){const cnt=setN37();return (G.own||[]).filter(o=>o.k==="
 function crewsOf107(o){return ((G.sc24&&G.sc24.crews)||[]).filter(c=>c.trap===o.id);}
 function city107(){const C=cities43c();let c=G.ui.b107;if(!C.includes(c))c=G.ui.b107=C.includes("Los Angeles")?"Los Angeles":C[0];return c;}
 function crewCard107(c){const D=(DISTRICTS.find(d=>d.id===c.dist)||{}).n||"",hu=c.hustler,ppl=[...(c.dealers||[]).map(n=>["🧍",n,"dealer"]),...(c.lookout?[["👁️",c.lookout,"lookout"]]:[])];
-	return `<div class="cw107" data-cw107="${esc(c.id)}" data-tip="${esc("The crew of "+short22(hu)+" in "+D+": a click opens it — its product, its week and its people.")}"><div class="ch107">${picBox("person:"+hu,`<span class="bi19">${esc(String(short22(hu)).charAt(0))}</span>`,"pt26")}<span><em>🧃 HUSTLER</em><b class="pn24" data-p24="${esc(hu)}">${esc(short22(hu))}</b><small>${esc(D)} ${"⭐".repeat(c.lvl||1)}</small></span></div>
-		<div class="cm107">${ppl.map(([i,n,r])=>`<span data-tip="${esc(short22(n)+" — "+r)}">${i} ${esc(String(short22(n)).split(" ")[0])}</span>`).join("")}</div><div class="cf107">${money(Math.round(c.earnW||0))} last week</div></div>`;}
+	return `<div class="cw107${cls211(c)}" data-cw107="${esc(c.id)}" data-tip="${esc("The crew of "+short22(hu)+" in "+D+": a click opens it — its product, its week and its people."+tip211(c))}"><div class="ch107">${picBox("person:"+hu,`<span class="bi19">${esc(String(short22(hu)).charAt(0))}</span>`,"pt26")}<span><em>🧃 HUSTLER</em><b class="pn24" data-p24="${esc(hu)}">${esc(short22(hu))}</b><small>${esc(D)} ${"⭐".repeat(c.lvl||1)}</small></span></div>
+		<div class="cm107">${ppl.map(([i,n,r])=>`<span data-tip="${esc(short22(n)+" — "+r)}">${i} ${esc(String(short22(n)).split(" ")[0])}</span>`).join("")}</div><div class="cf107">${money(Math.round(c.earnW||0))} last week${bm211(c)}</div></div>`;}
 function b17Page107(){const C=cities43c(),city=city107(),S=setsIn107(city),crown=crown43c(city),cmd=cmd43c(city),allCrews=((G.sc24&&G.sc24.crews)||[]),cityCrews=S.reduce((a,s)=>a+s.n,0);
 	let h=head10("crew","Family & Crew","Bone 17, the street arm: in every city a City Crown, his Set Commander, a lieutenant for every set (a trap house and its crews) and the crews themselves, the hustler on top.");
 	h+=sum10([card10("🏙️","Cities",C.length),card10("👑","Crowns",C.filter(c=>crown43c(c)).length+" / "+C.length),card10("🏅","Commanders",C.filter(c=>cmd43c(c)).length+" / "+C.length),card10("🥈","Lieutenants",ltHave43c().size),card10("💊","Crews",allCrews.length),card10("🏚️","Sets in "+cshort43c(city),S.length)]);
@@ -45210,6 +45210,52 @@ function off210(){return Math.max(16,2*(Math.floor((innerHeight-400)/V210.rowH)-
 	add210("crew|Capos","When the places do not all fit, their boxes are drawn small: the name, who sits, the seat button.");
 	add210("ops|The Flow","In a large game the open city is drawn whole and every other city is a chip: click a chip to open that city. With more than "+V210.fold+" cities folded they share one strip.");}
 /* ===================== end v210 ===================== */
+/* ===================== v211: the owner's three pictures (Session 115) =====================
+   1. Bone 17 Tree: every hustler's crew box has a living purple line and a purple light inside; the hustler with the most best months
+      (the 🏆 of every month, G.sc24.best) is lined in gold, and his crew learns faster (+V211.xp a week).
+   2. The Wall: a list of V211.wall names on the left with NEXT / PREVIOUS, the same people as portraits in the middle — they fill the room
+      between the list and the empty seats.
+   3. Recruiting: a legend of the skill icons on every page that shows them (Recruit, By Job, The List, Prison List, Poaching).
+   Numbers V211 [PROPOSED]. No state (the page of the Wall is G.ui.wp211).
+   In place (older code): crewCard107 (cls211, bm211, the hover), wallPage26 (the list, the page of faces). */
+const V211={wall:20,xp:1};
+/* ---------- 1. best months ---------- */
+function best211(n){return ((G.sc24&&G.sc24.best)||[]).reduce((s,b)=>s+(b.n===n?1:0),0);}
+function top211(){const S=G.sc24;if(!S||!S.best||!S.best.length)return "";const M=new Map();S.best.forEach((b,i)=>{const x=M.get(b.n)||{k:0,i:0};x.k++;x.i=i;M.set(b.n,x);});
+	let who="",bk=0,bi=-1;M.forEach((x,n)=>{if(!(S.crews||[]).some(c=>c.hustler===n))return;if(x.k>bk||(x.k===bk&&x.i>bi)){who=n;bk=x.k;bi=x.i;}});return who;}
+function cls211(c){return c.hustler&&c.hustler===top211()?" gd211":"";}
+function bm211(c){const k=best211(c.hustler);return k?` <span class="bm211">🏆 ${k}</span>`:"";}
+function tip211(c){const k=best211(c.hustler);return k?" 🏆 "+k+" best month"+(k===1?"":"s")+(c.hustler===top211()?" — the most of all: the gold line, and his crew learns faster (+"+V211.xp+" week of experience every week).":"."):"";}
+{const _cw=crewWeek24;crewWeek24=function(day){const r=_cw.apply(this,arguments);try{const n=top211(),c=n&&G.sc24.crews.find(x=>x.hustler===n);
+	if(c){c.xp+=V211.xp;const lv=c.xp>=LVL24[2]?3:c.xp>=LVL24[1]?2:1;if(lv>c.lvl){c.lvl=lv;log("ops",`⭐ ${c.hustler}'s crew reaches level ${lv} — the best earner learns faster.`);}}}catch(e){console.warn("v211",e);}return r;};}
+/* ---------- 2. the Wall ---------- */
+function wall211(L,F){const pg=V211.wall;if(G.ui.wk211!==F){G.ui.wk211=F;G.ui.wp211=0;}const pages=Math.max(1,Math.ceil(L.length/pg)),P=G.ui.wp211=Math.max(0,Math.min(G.ui.wp211||0,pages-1)),a=P*pg,L2=L.slice(a,a+pg);
+	const nav=L.length>pg?`<div class="wv211">${P?`<button class="btn ghost" data-wp211="-1">◀ PREVIOUS ${pg}</button>`:`<i class="wo211">◀ PREVIOUS ${pg}</i>`}<span>${a+1}–${a+L2.length} of ${L.length}</span>${P<pages-1?`<button class="btn gold" data-wp211="1">NEXT ${Math.min(pg,L.length-a-pg)} ▶</button>`:`<i class="wo211">NEXT ${pg} ▶</i>`}</div>`:"";
+	return {L2,left:`<div class="wn211"><div class="wr211" style="--n211:${Math.max(L2.length,1)}">${L2.map((n,i)=>`<button class="wb211 ${crewStatus(n)==="idle"?"":"busy"}" data-wn211="${esc(n)}" data-tip="${esc(n+" — "+crewStatus(n)+". Click: his file. His portrait stands in the middle: drag it onto a seat.")}"><span>${a+i+1}</span><b>${esc(short22(n))}</b></button>`).join("")||`<p class="muted">Nobody here.</p>`}</div>${nav}</div>`};}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-wp211],[data-wn211]");if(!t||!G)return;
+	if(t.dataset.wp211){G.ui.wp211=(G.ui.wp211||0)+(+t.dataset.wp211);renderPage("crew");}else{try{prof24(t.dataset.wn211);}catch(x){}}});
+FILL79.wl211=function(p){const f=p.querySelector(".wf26");if(!f)return;f.style.zoom="";f.style.width="";const C=[...f.querySelectorAll(".fc26")];if(!C.length)return;
+	const W=f.parentNode.clientWidth,H=p.clientHeight,r=C[0].getBoundingClientRect(),pz=(p.offsetWidth?p.getBoundingClientRect().width/p.offsetWidth:1)||1,w0=r.width/pz+8,h0=Math.max(...C.slice(0,6).map(c=>c.getBoundingClientRect().height))/pz+8,n=C.length;
+	let best=0,bc=1;for(let c=1;c<=n;c++){const rows=Math.ceil(n/c),z=Math.min(W/(c*w0),H/(rows*h0));if(z>best){best=z;bc=c;}}
+	best=Math.max(.6,Math.min(best,2.4));f.style.width=Math.ceil(bc*w0)+"px";f.style.zoom=best.toFixed(3);};
+/* ---------- 3. the legend of the skills ---------- */
+const LG211={
+	crew:[["⚔️","Combat","fights, raids, guard duty"],["🥷","Stealth","break-ins, tails, staying unseen"],["🚗","Driving","runs, pickups, getaways"],["🗣️","Talk","selling, deals, bribes"],["❤️","Loyalty","how surely he stays and keeps silent"]],
+	list:[["💪","Combat","fights, raids, guard duty"],["🕶️","Stealth","break-ins, tails, staying unseen"],["🚗","Driving","runs, pickups, getaways"],["🗣️","Talk","selling, deals, bribes"],["❤️","Loyalty","how surely he stays and keeps silent"]],
+	job:[["97","The fit","10–100: how well he fits this job"],["×3","The skills","the job's first skill counts three times, the second twice, the third once"],["+25","His trade","when the job he has today is this one"],["$","Two prices","to hire now · his pay a month"]]};
+const LGS211={"The List":"list","Prison List":"list","Poaching":"list"};
+function legend211(kind,form){const L=LG211[kind]||LG211.crew,note=kind==="list"?"A range (2–4): the real number shows after the try-out month.":kind==="job"?"Hover a card: why he fits.":"Higher is better. A seat reads the skills it needs.";
+	return `<div class="lg211 ${form||"col"}" data-tip="${esc("What the icons on this page mean.")}"><h4>🔎 WHAT THE ICONS MEAN</h4><div class="lr211">${L.map(x=>`<span><i>${x[0]}</i><b>${esc(x[1])}</b><u>${esc(x[2])}</u></span>`).join("")}</div><p>${esc(note)}</p></div>`;}
+function put211(box,kind){if(!box)return;let el=box.querySelector(":scope > .lg211");if(!el){const d=document.createElement("div");d.innerHTML=legend211(kind,"col");el=d.firstElementChild;box.appendChild(el);}
+	/* the whole legend when there is room, its short form when there is less, nothing when there is none — asked again at every fill */
+	el.hidden=false;el.classList.remove("sm");const out=()=>el.getBoundingClientRect().bottom>box.getBoundingClientRect().bottom-2;if(out()){el.classList.add("sm");if(out())el.hidden=true;}}
+{const _r=recFill77;recFill77=function(){const r=_r.apply(this,arguments);try{put211(document.querySelector("#v-crew .rc77 .rs77"),"crew");}catch(e){}return r;};}
+{const _f=FILL79.rol125;FILL79.rol125=function(p){const r=_f.apply(this,arguments);try{if(p.classList.contains("wl133"))put211(p.querySelector(".rg125.one132"),"job");}catch(e){}return r;};}
+{const _p=ORIG26.pages.crew;ORIG26.pages.crew=function(s){let h=_p.apply(this,arguments);try{if(LGS211[s]&&h.indexOf('class="sv99"')>=0)h+=legend211(LGS211[s],"row");}catch(e){}return h;};}
+{const add211=(k,t)=>{if(TUTOR[k])TUTOR[k]+=" "+t;};
+	add211("crew|Bone 17 Tree","Every crew box has a purple line. 🏆 counts the months its hustler was the best earner; the hustler with the most is lined in gold and his crew gains "+V211.xp+" week of experience more every week, so it levels sooner. [PROPOSED]");
+	add211("crew|People","The Wall shows "+V211.wall+" people at a time: the list on the left, their portraits in the middle; NEXT brings the next "+V211.wall+".");}
+/* ===================== end v211 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -50230,6 +50276,46 @@ body #v-ops .cy122 button.sc122.on,body #v-ops .cy122 button.sc122.on i{color:#2
 /* 18 Sit-downs: a seat's name whole, on two lines when it is long */
 .st46s b{max-width:118px;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;text-align:center}
 /* end v210 css */
+/* v211: the owner's three pictures — the hustler's box, the Wall by twenty, the legend of the skills */
+.cw107{position:relative;border:1.5px solid #9a5ad8;background:linear-gradient(180deg,rgba(154,90,216,.24),rgba(74,34,120,.16)),linear-gradient(180deg,#2c1d14,#1d130d)}
+.cw107::before{content:"";position:absolute;inset:-4px;border-radius:7px;border:2px solid #b98af5;box-shadow:0 0 14px #9a5ad8,inset 0 0 18px rgba(154,90,216,.45);opacity:.2;pointer-events:none;animation:cw211 2.8s ease-in-out infinite}
+@keyframes cw211{50%{opacity:.95}}
+.cw107:hover{border-color:#d2b0ff}
+.cw107.gd211{border:2px solid #f0d68a;background:linear-gradient(180deg,rgba(240,214,138,.26),rgba(150,110,30,.14)),linear-gradient(180deg,#2c1d14,#1d130d)}
+.cw107.gd211::before{border-color:#ffe08a;box-shadow:0 0 18px #e6c46c,inset 0 0 20px rgba(240,214,138,.45)}
+.cw107.gd211 .ch107 em{color:#f0d68a}
+.cw107 .bm211{margin-left:8px;padding:0 7px;border-radius:9px;background:#3a2a14;border:1px solid #b8924a;color:#f0d68a;font:700 13px Georgia,serif;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.cw107::before{animation:none!important;opacity:.6}}
+body.rm103 .cw107::before{animation:none!important;opacity:.6}
+/* the Wall: the list, the portraits, the seats */
+.wl26.w211{grid-template-columns:290px minmax(0,1fr) 360px;align-items:stretch;min-height:0}
+.wl26.w211>.wn211{grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:8px;min-height:0}
+.wl26.w211>.wm211{grid-column:2;grid-row:1;min-width:0;min-height:0;overflow:hidden;display:flex;justify-content:center;align-items:flex-start}
+.wl26.w211>.ws26{grid-column:3;grid-row:1;align-self:start}
+.wl26.w211 .wf26{flex:none;align-content:flex-start}
+.wn211 .wr211{flex:1 1 auto;min-height:0;display:grid;grid-template-rows:repeat(var(--n211),minmax(20px,36px));gap:3px}
+.wn211 .wb211{display:flex;align-items:center;gap:9px;min-width:0;min-height:0;padding:0 10px;border:1px solid #6b4a26;border-radius:5px;background:#1e150e;color:#eadcc0;cursor:pointer;text-align:left}
+.wn211 .wb211:hover{border-color:#e6c46c;background:#2a1d10}
+.wn211 .wb211 span{flex:none;width:26px;font:700 12px "Courier New",monospace;color:#b8924a;text-align:right}
+.wn211 .wb211 b{flex:1;min-width:0;font:600 15px Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wn211 .wb211.busy b{color:#c9b28a;font-style:italic}
+.wn211 .wv211{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:center}
+.wn211 .wv211 span{grid-column:1 / -1;grid-row:1;text-align:center;font:700 13px "Courier New",monospace;letter-spacing:1px;color:#e2c271}
+.wn211 .wv211 .btn{white-space:nowrap;font-size:13px;padding:6px 4px}.wn211 .wv211 .wo211{font:700 13px Georgia,serif;font-style:normal;text-align:center;padding:6px 4px;border:1px dashed #4a3a26;border-radius:6px;color:#8f7d5c;white-space:nowrap}
+/* the legend of the skills */
+.lg211{box-sizing:border-box;border:1px solid #5a3f32;border-radius:8px;background:#170f0d;padding:9px 12px;min-width:0}
+.lg211 h4{margin:0 0 6px;font:700 13px "Courier New",monospace;letter-spacing:2px;color:#b8924a}
+.lg211 .lr211{display:flex;flex-direction:column;gap:5px}
+.lg211 .lr211 span{display:grid;grid-template-columns:34px 92px minmax(0,1fr);align-items:baseline;gap:6px;font-size:14px;color:#d6c4a2}
+.lg211 .lr211 i{font-style:normal;text-align:center;font-weight:700;color:#f0d79a}.lg211 .lr211 b{color:#f0e2c0}.lg211 .lr211 u{text-decoration:none;color:#cdbf9e}
+.lg211 p{margin:7px 0 0;font-size:13px;color:#e2c271}
+.lg211.sm .lr211 u,.lg211.sm p{display:none}.lg211.sm .lr211{flex-direction:row;flex-wrap:wrap;gap:4px 14px}.lg211.sm .lr211 span{grid-template-columns:auto auto;gap:4px}
+.rs77>.lg211{grid-column:1 / -1;grid-row:span 5;margin-top:8px;align-self:start}.rs77>.lg211.sm{grid-row:span 2}
+.rg125.one132>.lg211{margin-top:12px}.rg125.one132>.lg211 .lr211 span{font-size:16px;grid-template-columns:40px 110px minmax(0,1fr)}.rg125.one132>.lg211 p,.rg125.one132>.lg211 h4{font-size:15px}
+.rs77:has(>.lg211)>.wl77{grid-row:span 2}
+.lg211.row{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;margin-top:10px;padding:7px 12px}
+.lg211.row h4{margin:0}.lg211.row .lr211{flex-direction:row;flex-wrap:wrap;gap:4px 20px}.lg211.row .lr211 span{display:inline-flex;gap:6px}.lg211.row p{margin:0}
+/* end v211 css */
 
 
 
