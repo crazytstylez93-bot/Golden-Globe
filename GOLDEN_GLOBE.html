@@ -25420,7 +25420,7 @@ function orgRow81(v){const ops=v.querySelector(".pa26 .ops26");if(!ops||ops.data
 {const _b=ORIG26.bind.crew;ORIG26.bind.crew=function(s){const r=_b?_b.apply(this,arguments):undefined;try{if(s==="Organigram"){const v=$("#v-crew");if(v)orgRow81(v);}}catch(e){console.warn("v81 org",e);}return r;};
 /* the parchment takes the height the page has left */
 const _f=fit71;fit71=function(t){const r=_f.apply(this,arguments);try{if(t==="crew"&&!MAPWIN){const v=$("#v-crew"),pa=v&&v.querySelector(":scope > .pa26.ry45b");if(pa&&pa.offsetParent){pa.style.minHeight="";const z=parseFloat(pa.style.zoom)||1,pz=(v.offsetHeight?v.getBoundingClientRect().height/v.offsetHeight:1)||1,pb=parseFloat(getComputedStyle(v).paddingBottom)||0,
-		free=(v.getBoundingClientRect().bottom-pa.getBoundingClientRect().bottom)/pz-pb-4;if(free>6&&v.scrollHeight<=v.clientHeight+1){pa.style.minHeight=Math.floor(pa.offsetHeight+free/z)+"px";if(v.scrollHeight>v.clientHeight+1)pa.style.minHeight="";}}}}catch(e){}return r;};}
+		free=(v.getBoundingClientRect().bottom-pa.getBoundingClientRect().bottom)/pz-pb-4;if(free>6&&v.scrollHeight<=v.clientHeight+1){let mh=Math.floor(pa.offsetHeight+free/z);pa.style.minHeight=mh+"px";/* v210 (in place): a rounding of a pixel or two no longer drops the whole stretch — it is taken back a pixel at a time */for(let k=0;k<8&&v.scrollHeight>v.clientHeight+1;k++){mh--;pa.style.minHeight=mh+"px";}if(v.scrollHeight>v.clientHeight+1)pa.style.minHeight="";}}}}catch(e){}return r;};}
 TUTOR["crew|La Cattedrale"]=(TUTOR["crew|La Cattedrale"]||"")+" THE ORGANIGRAM (v81): the bottom row is MADE MEN — the sworn men who hold no seat yet. ⬆ CAPO under a man seats him as a capo at once (the first empty capo seat, or a new one); give him his city on the Capos page. Only a sworn man can be a capo: the blood oath ($10,000, on his person page) comes first. The − left of MADE MEN closes the row, ＋ opens it. Men who are not sworn are not on the tree: they are on People, by rank.";
 
 /* ---------- 13. Quests and Asks & Tasks live in Missions › Quests; the 🎯 MISSIONS chip counts them and its popup lists them on top ---------- */
@@ -45155,7 +45155,7 @@ try{TUTOR["crew|Organigram"]=(TUTOR["crew|Organigram"]||"")+"\n"+HOW209+" ⛪ TH
    In place (older code): b17Page107 + b17Bind107 (the WHERE list becomes a drop-down past V210.where cities), wallPage26 (grp210),
    stockPage (chart beside the list, h4), pl53 (plGrid210), the three raw G.rep[k] prints, the house card's name (short210), flowPage37
    (the picked city first; the rest as REST210 instead of "Show 40 more"), cityBoxes122 (rest210), v9DrawEdges (no arrow to a hidden card),
-   the Cases table and the Evidence Board ("????"), the Menu's New game button, three texts that sent to Estate for Open Projects (it stands under Business),
+   the stretch of the Organigram's parchment in the v81 fit71 wrapper (a rounding pixel no longer drops it), the Cases table and the Evidence Board ("????"), the Menu's New game button, three texts that sent to Estate for Open Projects (it stands under Business),
    offRole34 (off210 rows, ours first). */
 const V210={where:12,seats:14,pl:24,fold:6,rowH:31};
 let REST210=[];
@@ -50201,8 +50201,9 @@ body.fs81b #mo182{visibility:hidden!important}
 #v-ops .lcestslot.filled .lcestcardwhere{flex:none;line-height:1.35;overflow:hidden;text-overflow:ellipsis}
 #v-ops .lcestslot.filled .lcestcardtop,#v-ops .lcestslot.filled .lcestcardmetrics{flex:none}
 /* 10 Organigram: the banner over the whole card, a name on two lines, nothing under the badge */
-#v-crew .pa26 .lr107 .bc107 .hn26:not(.op){grid-template-columns:50px minmax(0,1fr);column-gap:8px;row-gap:1px;align-items:start;align-content:start}
-#v-crew .pa26 .lr107 .bc107 .hn26:not(.op)>b:not(.fr26):not(.bd45b){grid-column:1 / -1;grid-row:1;margin:0 22px 3px 0!important;justify-self:start}
+#v-crew .pa26 .lr107 .bc107 .hn26:not(.op){grid-template-columns:50px minmax(0,1fr);column-gap:8px;row-gap:2px;align-items:start;align-content:start}
+#v-crew .pa26 .lr107 .bc107 .hn26:not(.op)>b:not(.fr26):not(.bd45b){grid-column:1 / -1;grid-row:1;margin:0 22px 4px 0!important;justify-self:start}
+#v-crew .pa26 .lr107 .k-made .hn26:not(.op) .nm26{white-space:normal!important;overflow:visible!important;line-height:1.1;font-size:17px!important;overflow-wrap:anywhere}
 #v-crew .pa26 .lr107 .bc107 .hn26:not(.op)>.fr26{grid-row:2 / span 5;width:50px!important;height:60px!important}
 #v-crew .pa26 .lr107 .bc107 .hn26:not(.op) .nm26{font-size:16px!important;white-space:normal!important;overflow:visible!important;line-height:1.1;overflow-wrap:anywhere}
 /* 11 the family tree: the add-partner tile says it with a ring */
