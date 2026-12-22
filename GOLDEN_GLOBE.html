@@ -45303,7 +45303,7 @@ function league212(city){const V=v212Fix(),M=stand212(),L=crews79(city).map(c=>(
 	const rows=L.slice(0,V212.rows).map(({c,x})=>[x.pos,x.m?`<span class="mc212 m-${x.m}">${MED212[x.m][0]} ${MED212[x.m][1].toUpperCase()}</span>`:"—",`<u data-p24="${esc(c.hustler)}">${esc(short22(c.hustler))}</u>`,esc((findPlace(c.dist)||{}).n||""),money(Math.round(x.out)),x.m?gives212(x.m):"—",fcell215(c),bcell213(c)]);
 	pop62("lg212:"+city,{ic:"🏆",kick:"BONE 17 · THE LEAGUE OF THE CREWS · "+y,title:esc(city),
 		body:`<p class="ex78p">The crews of a city are placed by what they brought in this year — every month is added until 31 December. The best is platinum, then gold, silver and bronze; a city needs ${V212.min} crews, and its last crew never holds a medal. Every medal crew raises the loyalty to Bone 17 and to La Cattedrale (now +${loy212()}, at most +${V212.loyMax}). On 1 January the bonuses are paid, gold and platinum go into the Hall of Fame, and the year starts at zero. ${ii(TUTOR["crew|Bone 17 Tree"])}</p>`+
-			askLine216(city)+(rows.length?T(["#","Medal","Hustler","District","This year","What it brings","The city","By hand"],rows):`<p class="ex78p">No crew in ${esc(city)} yet.</p>`)+(rest?`<p class="ex78p sm">… and ${rest} more crew${rest===1?"":"s"} without a medal.</p>`:""),
+			askLine216(city)+incLine217(city)+(rows.length?T(["#","Medal","Hustler","District","This year","What it brings","The city","By hand"],rows):`<p class="ex78p">No crew in ${esc(city)} yet.</p>`)+(rest?`<p class="ex78p sm">… and ${rest} more crew${rest===1?"":"s"} without a medal.</p>`:""),
 		w:1600,cls:"lg212p",foot:btn62("🏛️ THE HALL OF FAME","gd62","lh212")+btn62("Close","","lx212")});
 	const m=$("#modal"),b=$("#lx212"),g=$("#lh212");if(b)b.onclick=()=>m.classList.remove("on");if(g)g.onclick=()=>{m.classList.remove("on");G.ui.hf79="lg";manage("missions","Hall of Fame");};}
 /* ---------- the Hall of Fame: the champions year by year ---------- */
@@ -45375,14 +45375,14 @@ function favTxt213(sz){return V213.fav[sz]>=2?"a medium favour":"a small favour"
 function give213(id,sz){const c=crew213(id),why=bonusSt213(c);if(why){toast(why);return false;}const m=medal212(c);if(!V213.amt[sz]||!V213.may[m].includes(sz)){toast("This size is for a better place.");return false;}
 	const a=V213.amt[sz];if(clean()+G.dirty<a){toast("Not enough money.");return false;}payAny(a);const V=v213Fix(),k=V213.loy[sz],P=[c.hustler,...(c.dealers||[]),c.lookout].filter(Boolean);V.b[c.id]=mon213();V.n++;V.sum+=a;
 	P.forEach(n=>{const R=(G.recruits||{})[n];if(R)R.loy=Math.min(100,R.loy+k);try{addLy50(n,"b",k);addLy50(n,"c",k);}catch(e){}try{add207(n,"in",V213.fav[sz],"the bonus of "+fmtDate(Math.floor(G.t),1),"bn213|"+c.id+"|"+mon213()+"|"+n);}catch(e){}});
-	let by=[];try{by=meet214(c,sz);}catch(e){console.warn("v214",e);}try{bonus215(c,sz);}catch(e){console.warn("v215",e);}
+	let by=[];try{by=meet214(c,sz);}catch(e){console.warn("v214",e);}try{bonus215(c,sz);}catch(e){console.warn("v215",e);}try{fav217(c,sz);}catch(e){console.warn("v217",e);}
 	log("ops",`🎁 A ${SZ213[sz][0].toLowerCase()} bonus of ${money(a)} for ${c.hustler}'s crew at the meeting of the city's crews${by.length?", given by "+by[0].n+(by.length>1?" with "+by.slice(1).map(x=>x.n).join(", ")+" present":""):""}: loyalty +${k}, and each of the ${P.length} owes ${favTxt213(sz)}.`);return true;}
 function bcell213(c){const m=medal212(c);return !m?"—":paid213(c)?`<span class="bp213" data-tip="This crew had its bonus this month — the next on the 1st.">✔ paid this month</span>`:`<button class="buy g" data-bo213="${esc(c.id)}" data-tip="Give this crew a bonus by hand: once a month, the size is yours.">🎁 BONUS</button>`;}
 function bonus213(id){const c=crew213(id),why=bonusSt213(c);if(why){toast(why);return;}const m=medal212(c),x=stand212().get(c.id),P=[c.hustler,...(c.dealers||[]),c.lookout].filter(Boolean),have=clean()+G.dirty;
 	pop62("bn213:"+id,{ic:"🎁",kick:"A BONUS BY HAND · "+MED212[m][1].toUpperCase()+" IN "+String(x.city).toUpperCase(),title:esc(short22(c.hustler))+"'s crew",
 		body:`<p class="ex78p">Once a month a crew that holds a medal can be given a bonus — inside Bone 17, in front of the other crews of the city. The better its place, the larger the sizes on offer. Every one of the crew who takes it is more loyal — to Bone 17 and to La Cattedrale, from the made men up to the head — and owes a favour (Family & Crew › Favours). ${ii(TUTOR["crew|Bone 17 Tree"])}</p>
 			<div class="bg213">${["s","m","l","x"].map(sz=>{const ok=V213.may[m].includes(sz),a=V213.amt[sz],need=Object.keys(V213.may).reverse().find(k=>V213.may[k].includes(sz));
-				return `<div class="bt213${ok?"":" no"}"><b>${SZ213[sz][0]}</b><em>${money(a)}</em><small>loyalty +${V213.loy[sz]} each · each owes ${favTxt213(sz)}</small>${ok?(have>=a?`<button class="buy g" data-bn213="${esc(id+"|"+sz)}">🎁 PAY ${money(a)}</button>`:`<i>not enough money</i>`):`<i>from ${MED212[need][1].toLowerCase()}</i>`}</div>`;}).join("")}</div><p class="by214">${by214(c)}</p>`,
+				return `<div class="bt213${ok?"":" no"}"><b>${SZ213[sz][0]}</b><em>${money(a)}</em><small>loyalty +${V213.loy[sz]} each · each owes ${favTxt213(sz)}</small>${ok?(have>=a?`<button class="buy g" data-bn213="${esc(id+"|"+sz)}">🎁 PAY ${money(a)}</button>`:`<i>not enough money</i>`):`<i>from ${MED212[need][1].toLowerCase()}</i>`}</div>`;}).join("")}</div><p class="by214">${by214(c)}</p>${favLine217(c)}`,
 		w:1100,cls:"bn213p",foot:`<span></span>`+btn62("Close","","bx213")});const b=$("#bx213");if(b)b.onclick=()=>$("#modal").classList.remove("on");}
 DEAL72.push(["[data-bn213]",b=>{const q=String(b.dataset.bn213).split("|"),c=crew213(q[0]),sz=q[1];if(!c||!V213.amt[sz])return null;const n=[c.hustler,...(c.dealers||[]),c.lookout].filter(Boolean).length;
 	return {ic:"🎁",kick:"A BONUS BY HAND",title:short22(c.hustler)+"'s crew",who:SZ213[sz][0]+" · "+((findPlace(c.dist)||{}).n||""),lines:[["The bonus",V213.amt[sz]]],pay:V213.amt[sz],tiles:[["The crew",n+" people"],["Loyalty","+"+V213.loy[sz]+" each, to both houses"],["Each owes",favTxt213(sz)],["Given by",(()=>{try{const g=giver216(c);return g?g.r+" "+short22(g.n):"your own hand";}catch(e){return "—";}})()]],ok:"PAY THE BONUS"};}]);
@@ -45498,6 +45498,83 @@ function ask216(day){const V=v216Fix(),mo=mon213(),d=dateOf(day).d;
 {const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);try{if(!MAPWIN&&G.sc24&&G.sc24.crews&&G.sc24.crews.length)ask216(day);}catch(e){console.warn("v216 ask",e);}return r;};}
 try{TUTOR["crew|Bone 17 Tree"]+="\n\n👑 THE LEADERS OVER A GOOD CREW: a medal crew raises the weekly cut of its lieutenant and its Set Commander (platinum +"+Math.round(V216.cut.p*100)+"%, gold +"+Math.round(V216.cut.g*100)+"%, silver +"+Math.round(V216.cut.s*100)+"%, bronze +"+Math.round(V216.cut.b*100)+"%). At the year's end the lieutenant gets "+Math.round(V216.share.lt*100)+"% of the crew's bonus on top, the commander "+Math.round(V216.share.cmd*100)+"%, the City Crown "+Math.round(V216.share.crown*100)+"%, and their names hang on the champion's card. Every medal under a hustler, a lieutenant, a commander or a crown makes him surer of Bone 17 (+"+V216.prom+", at most +"+V216.promMax+") — what his own promotion reads; the capos, and the made men who live in the city, are surer of La Cattedrale (+"+V216.made+" a medal, at most +"+V216.madeMax+"). The bonus by hand is given by the City Crown, the commander and the lieutenant present; on the "+V216.askDay+"th they ask you for one when the best crew of the city has had none. [PROPOSED]";}catch(e){}
 /* ===================== end v216 ===================== */
+/* ===================== v217 (Session 115): incidents, the sit-down in the city, La Cattedrale's table; favouritism =====================
+   The owner: a grudge grows into an incident; the Crown or the commander sits the two crews down in the city; when that fails
+   (or nobody stands over them) it reaches La Cattedrale's table — Luis, the underboss, the consigliere, the Crown, the commander,
+   the lieutenant, both crews, and whoever the incident touches (the landlord and the guard of the trap house …). Everyone speaks
+   once; Luis listens, and his word is final. And: the same crew given the bonus month after month is favouritism.
+   State G.v217 (lazy): inc [{id,k,city,a,b,an,bn,d,lvl city|table,st open|done,t (1 = the accused did it),tries,due,x[],rule,by,just,dd}], seq, fav {crew: [months]}, peace {"a|b": until}.
+   Every number of V217 is [PROPOSED]. */
+const V217={day:10,hot:6,ch:.35,open:3,guilty:.7,wait:7,base:.45,resp:.02,again:14,rule:30,streak:3,sour:.5,just:{all:1,won:4,lead:1},unjust:{lost:5,g:4,all:1},peace:180,keep:60,true_:.8};
+const INC217={poach:["🪝","A dealer lured away","says the other crew lured one of its dealers with more money"],corner:["📍","Selling on the wrong corner","says the other crew sells on its corner"],
+	favour:["📦","The trap house plays favourites","says the trap house gives the other crew more product than its share"],skim:["💵","Skimming","says the other crew holds money back from the count"]};
+const RUL217={fine:["⚖️","The accused pays","b"],yield:["📍","The accused yields the corner and apologises","b"],false:["🗣️","The accuser lied: he pays","a"],forgive:["🤝","Nobody pays: shake hands","0"]};
+function v217Fix(){if(!G.v217)G.v217={inc:[],seq:0,fav:{},peace:{}};const V=G.v217;if(!V.inc)V.inc=[];if(!V.fav)V.fav={};if(!V.peace)V.peace={};return V;}
+function inc217(id){return (G.v217&&G.v217.inc||[]).find(i=>i.id===id);}
+function open217(city){return (G.v217&&G.v217.inc||[]).filter(i=>i.st==="open"&&(!city||i.city===city));}
+/* favouritism: the months a crew was given its bonus, one after the other */
+function streak217(c){const L=(G.v217&&G.v217.fav[c.id])||[],m=mon213();let k=0;while(L.includes(m-k))k++;return k;}
+function fav217(c,sz){const V=v217Fix(),L=V.fav[c.id]=(V.fav[c.id]||[]).filter(m=>m>mon213()-12);if(!L.includes(mon213()))L.push(mon213());const k=streak217(c);if(k<V217.streak)return 0;
+	const g=v215Fix().g;crews79(city79(c.dist)).forEach(o=>{if(o===c)return;const f=feel215(o,c);if(f&&f.k==="grudge"){const key=o.id+"|"+c.id;g[key]=(g[key]||0)+V215.bon[sz];}});
+	try{const gv=giver216(c);if(gv&&G.v214&&G.v214.h[gv.n])G.v214.h[gv.n]=Math.max(0,G.v214.h[gv.n]-1);}catch(e){}log("ops",`😤 ${c.hustler}'s crew was given the bonus ${k} months running: the other crews call it favouritism.`);return k;}
+function favLine217(c){const k=streak217(c)+(paid213(c)?0:1);return k>=V217.streak?`<p class="ex78p fv217">⚠ This would be month ${k} in a row for this crew: the other crews call it favouritism — their grudge counts double, and the one who gives it loses a point with them.</p>`:"";}
+/* ---------- an incident is born from a grudge ---------- */
+function touch217(I){const L=[],c=crew213(I.b)||crew213(I.a);if(!c)return L;const add=(n,r)=>{if(live216(n)&&!L.some(x=>x.n===n))L.push({n,r});};
+	if(I.k==="favour"){try{add(((G.est22||{}).mgr||[]).map(s=>s.n).find(Boolean),"Landlord of the house");}catch(e){}try{ours87(c.trap,"guard").forEach(j=>add(j.n,"Guard of the house"));}catch(e){}}
+	if(I.k==="poach"){const a=crew213(I.a);if(a&&a.dealers&&a.dealers[0])add(a.dealers[0],"The dealer in question");}
+	try{members50("c").filter(n=>rung50(n,"c")>=1&&rung50(n,"c")<=2&&city79(((G.recruits||{})[n]||{}).home||"")===I.city).slice(0,2).forEach(n=>add(n,rung50(n,"c")===2?"Capo of the city":"Made man of the city"));}catch(e){}return L;}
+function make217(a,b,k,day){const V=v217Fix(),I={id:"i"+(++V.seq),k,city:city79(a.dist),a:a.id,b:b.id,an:a.hustler,bn:b.hustler,d:day,lvl:"city",st:"open",t:frac(G.seed,"truth217",V.seq)<V217.guilty?1:0,tries:0,due:day+V217.wait,x:[]};
+	I.x=touch217(I);if(!giver216(a)&&!giver216(b)){I.lvl="table";I.due=day+V217.rule;}V.inc.push(I);
+	alert({ic:INC217[k][0],imp:I.lvl==="table"?1:0,cat:"ops",title:`${INC217[k][1]} — ${I.city}`,lines:[`${short22(a.hustler)}'s crew ${INC217[k][2]}: ${short22(b.hustler)}'s crew. ${I.lvl==="table"?"Nobody stands over them: it comes to La Cattedrale's table.":"The leader of the city sits them down within "+V217.wait+" days."} Family & Crew › Bone 17 Tree › 🏆 THE LEAGUE.`]});return I;}
+function born217(day){const V=v217Fix();if(open217().length>=V217.open)return;const C=(G.sc24&&G.sc24.crews)||[],mo=mon213();
+	for(const a of C){if(open217().length>=V217.open)break;const S=looks215(a);if(!S.riv||S.riv.v<V217.hot||open217(city79(a.dist)).length)continue;const pk=a.id+"|"+S.riv.c.id;if((V.peace[pk]||0)>day)continue;
+		if(frac(G.seed,"inc217",a.id,mo)>=V217.ch)continue;const K=Object.keys(INC217);make217(a,S.riv.c,K[Math.floor(frac(G.seed,"kind217",a.id,mo)*K.length)],day);}}
+/* ---------- the end of an incident: what a ruling does ---------- */
+function end217(I,rule,by,day){const a=crew213(I.a),b=crew213(I.b),V=v217Fix(),g=v215Fix().g;const just=rule==="forgive"?null:((RUL217[rule][2]==="b")===(I.t===1));
+	const loy=(c,d)=>{if(c)ppl214(c).forEach(n=>{const R=(G.recruits||{})[n];if(R)R.loy=clamp(R.loy+d,0,100);});};
+	if(just===true){const won=RUL217[rule][2]==="b"?a:b;loy(won,V217.just.won);crews79(I.city).forEach(c=>loy(c,V217.just.all));delete g[I.a+"|"+I.b];delete g[I.b+"|"+I.a];V.peace[I.a+"|"+I.b]=V.peace[I.b+"|"+I.a]=day+V217.peace;
+		["Underboss","Consigliere"].forEach(k=>{const n=(G.hc||{})[k];if(n)try{addLy50(n,"c",V217.just.lead);}catch(e){}});}
+	else if(just===false){const lost=RUL217[rule][2]==="b"?b:a,other=lost===a?b:a;loy(lost,-V217.unjust.lost);crews79(I.city).forEach(c=>loy(c,-V217.unjust.all));if(lost&&other){const k=lost.id+"|"+other.id;g[k]=(g[k]||0)+V217.unjust.g;}}
+	else{/* forgiven: the guilty one is glad, the wronged one is not */const w=I.t===1?a:b;loy(w,-2);V.peace[I.a+"|"+I.b]=V.peace[I.b+"|"+I.a]=day+Math.round(V217.peace/3);}
+	I.st="done";I.rule=rule;I.by=by;I.just=just;I.dd=day;return just;}
+/* the sit-down in the city: the Crown, else the commander, else the lieutenant */
+function sit217(I,day){const a=crew213(I.a),b=crew213(I.b);if(!a||!b){I.st="done";I.rule="gone";I.dd=day;return null;}const L=giver216(a)||giver216(b);if(!L){I.lvl="table";I.due=day+V217.rule;return false;}
+	I.tries++;const p=Math.min(.9,V217.base+resp214(L.n,"b").v*V217.resp),ok=frac(G.seed,"sit217",I.id,I.tries)<p;
+	if(ok){const g=v215Fix().g,V=v217Fix();delete g[I.a+"|"+I.b];delete g[I.b+"|"+I.a];V.peace[I.a+"|"+I.b]=V.peace[I.b+"|"+I.a]=day+V217.peace;I.st="done";I.rule="city";I.by=L.n;I.just=null;I.dd=day;
+		const H=v214Fix().h;H[L.n]=Math.min(V214.handMax,(H[L.n]||0)+1);log("ops",`🤝 ${L.r} ${L.n} sat ${I.an}'s and ${I.bn}'s crews down in ${I.city}: it is settled.`);return true;}
+	const H=v214Fix().h;if(H[L.n])H[L.n]=Math.max(0,H[L.n]-1);I.lvl="table";I.due=day+V217.rule;
+	alert({ic:"⛪",imp:1,cat:"ops",title:`It comes to the table — ${I.city}`,lines:[`${L.r} ${short22(L.n)} could not settle it between ${short22(I.an)}'s and ${short22(I.bn)}'s crews. La Cattedrale's table hears it: Family & Crew › Bone 17 Tree › 🏆 THE LEAGUE › ⛪ HOLD THE SIT-DOWN.`]});return false;}
+/* ---------- La Cattedrale's table ---------- */
+function seats217(I){const L=[],a=crew213(I.a)||{dist:""},add=(n,r,side)=>{if(live216(n)&&!L.some(x=>x.n===n))L.push({n,r,side});};
+	add((G.hc||{}).Underboss,"Underboss","hc");add((G.hc||{}).Consigliere,"Consigliere","hc");const K=crew213(I.a)?chain216(crew213(I.a)):{},K2=crew213(I.b)?chain216(crew213(I.b)):{};
+	add(K.crown||K2.crown,"City Crown","ld");add(K.cmd||K2.cmd,"Set Commander","ld");add(K.lt,"Lieutenant","ld");add(K2.lt,"Lieutenant","ld");add(I.an,"Hustler — he accuses","a");add(I.bn,"Hustler — the accused","b");(I.x||[]).forEach(x=>add(x.n,x.r,"x"));return L;}
+/* what each one says: the hustlers speak for themselves; the ones close to it mostly know the truth; the others go by their feeling */
+function voice217(I,s){if(s.side==="a")return {to:"b",t:"He did it. Ask anyone on my corner."};if(s.side==="b")return {to:"a",t:"A lie. He wants what my crew earned."};
+	const knows=s.side==="x"||s.r==="Lieutenant"||s.r==="Consigliere",r=frac(G.seed,"voice217",I.id,s.n),says=knows?(r<V217.true_?I.t:1-I.t):(r<.5?1:0),to=says?"b":"a";
+	const T=s.r==="Consigliere"?(says?"My advice: the accused pays. The story holds.":"My advice: the accusation does not hold. Be careful whom you punish."):s.r==="Underboss"?(says?"I would make an example of the accused.":"I would not punish a good earner on one man's word."):
+		s.side==="x"?(says?"I saw it. It is as he says.":"It did not happen that way. I was there."):(says?"From what I hear on the street, it is true.":"I know both crews: I do not believe it.");return {to,t:T};}
+function table217(id){const I=inc217(id);if(!I||I.st!=="open")return;const S=seats217(I),for_b=S.filter(s=>voice217(I,s).to==="b").length;
+	pop62("tb217:"+id,{ic:"⛪",kick:"LA CATTEDRALE'S TABLE · "+String(I.city).toUpperCase(),title:esc(INC217[I.k][1]),
+		body:`<p class="ex78p">${esc(short22(I.an))}'s crew ${INC217[I.k][2]}: ${esc(short22(I.bn))}'s crew. Everyone at the table speaks once. You listen — and your word is final. A just word binds the city to you; an unjust one is remembered. ${ii(TUTOR["crew|Bone 17 Tree"])}</p>
+			<div class="tv217">${S.map(s=>{const v=voice217(I,s);return `<div class="tl217 to-${v.to}"><span class="tf217" data-p24="${esc(s.n)}">${face75(s.n)}</span><span><b data-p24="${esc(s.n)}">${esc(short22(s.n))}</b><small>${esc(s.r)}</small></span><em>“${esc(v.t)}”</em><i>${v.to==="b"?"against the accused":"for the accused"}</i></div>`;}).join("")}</div>
+			<p class="ex78p tc217">${for_b} of ${S.length} speak against the accused.</p><div class="tr217">${Object.keys(RUL217).map(k=>`<button class="buy g" data-rl217="${esc(id+"|"+k)}">${RUL217[k][0]} ${esc(RUL217[k][1]).toUpperCase()}</button>`).join("")}</div>`,
+		w:1500,cls:"tb217p",foot:`<span></span>`+btn62("Not now","","tx217")});const b=$("#tx217");if(b)b.onclick=()=>$("#modal").classList.remove("on");}
+function rule217(id,rule){const I=inc217(id);if(!I||I.st!=="open"||!RUL217[rule])return null;const day=Math.floor(G.t),j=end217(I,rule,don195(),day);
+	alert({ic:"⛪",cat:"ops",title:`The word is spoken — ${I.city}`,lines:[`${RUL217[rule][1]}. ${j===true?"It was just: the crews of the city saw it, and the grudge is buried.":j===false?"It was the wrong man: his crew will not forget it, and the city saw that too.":"Nobody paid. The one who was wronged swallows it."}`]});return j;}
+/* the days: an incident is born on the 10th; the city's sit-down when it is due; a table nobody held is ruled by the underboss on the consigliere's advice */
+function tick217(day){const V=G.v217;if(dateOf(day).d===V217.day&&G.v215)born217(day);if(!V)return;V.inc.forEach(I=>{if(I.st!=="open"||day<I.due)return;
+		if(I.lvl==="city"){sit217(I,day);return;}const cs=seats217(I).find(s=>s.r==="Consigliere"),v=cs?voice217(I,cs).to:(frac(G.seed,"ub217",I.id)<.5?"b":"a"),rule=v==="b"?"fine":"false";end217(I,rule,(G.hc||{}).Underboss||"the table",day);
+		log("ops",`⛪ The table ruled in your name on ${I.an}'s and ${I.bn}'s crews (${I.city}): ${RUL217[rule][1].toLowerCase()}.`);});
+	V.inc=V.inc.filter(I=>I.st==="open"||day-(I.dd||day)<V217.keep*6).slice(-60);Object.keys(V.peace).forEach(k=>{if(V.peace[k]<=day)delete V.peace[k];});}
+{const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);try{if(!MAPWIN&&G.sc24&&G.sc24.crews&&G.sc24.crews.length)tick217(day);}catch(e){console.warn("v217",e);}return r;};}
+{const _cw=crewWeek24;crewWeek24=function(day){const r=_cw.apply(this,arguments);try{open217().forEach(I=>[crew213(I.a),crew213(I.b)].forEach(c=>{if(c)ppl214(c).forEach(n=>{const R=(G.recruits||{})[n];if(R)R.loy=clamp(R.loy-V217.sour,0,100);});}));}catch(e){}return r;};}
+function incLine217(city){const L=open217(city);return L.map(I=>`<div class="il217"><span>${INC217[I.k][0]} <b>${esc(INC217[I.k][1])}</b> — <u data-p24="${esc(I.an)}">${esc(short22(I.an))}</u>'s crew against <u data-p24="${esc(I.bn)}">${esc(short22(I.bn))}</u>'s · ${I.lvl==="table"?"at La Cattedrale's table (the underboss rules in your name on "+fmtDate(I.due,1)+")":"the city's sit-down on "+fmtDate(I.due,1)}</span>
+		<button class="buy g" data-tb217="${esc(I.id)}">⛪ ${I.lvl==="table"?"HOLD THE SIT-DOWN":"BRING IT TO THE TABLE NOW"}</button></div>`).join("");}
+document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-tb217],[data-rl217]");if(!t||t.disabled)return;
+	if(t.dataset.tb217){const I=inc217(t.dataset.tb217);if(I){if(I.lvl!=="table"){I.lvl="table";I.due=Math.floor(G.t)+V217.rule;}table217(I.id);}}
+	else{const q=t.dataset.rl217.split("|"),I=inc217(q[0]),city=I&&I.city;rule217(q[0],q[1]);$("#modal").classList.remove("on");STK32.length=0;if(city)league212(city);}});
+try{TUTOR["crew|Bone 17 Tree"]+="\n\n⚖️ INCIDENTS AND THE TABLE: on the "+V217.day+"th a crew whose grudge against its rival has grown to "+V217.hot+" or more (bonuses seen, favouritism, a wrong word at the table) may bring an incident against it (a lured dealer, a wrong corner, a trap house that plays favourites, skimming). While it is open both crews sour. Within "+V217.wait+" days the City Crown — else the Set Commander, else the lieutenant — sits them down; the more respected he is, the surer it works. When it fails, or nobody stands over them, it comes to La Cattedrale's table: the underboss, the consigliere, the leaders of the city, both hustlers and whoever it touches speak once; those close to it mostly know the truth. Your word is final: a just word buries the grudge and binds the city; a word against the wrong man is remembered. A table you do not hold within "+V217.rule+" days is ruled by the underboss on the consigliere's advice. ⚠ FAVOURITISM: the same crew given the bonus "+V217.streak+" months running doubles the others' grudge. [PROPOSED]";}catch(e){}
+/* ===================== end v217 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -50619,6 +50696,17 @@ body.rm103 .cw107::before{animation:none!important;opacity:.6}
 /* v216: the leaders over a good crew */
 .hc212 .ht212>.hl216{color:#ffe7a3}#modal .ak216{color:#ffe7a3}
 /* end v216 css */
+/* v217: incidents and La Cattedrale's table */
+#modal .il217{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:6px 0;padding:7px 10px;border:1px solid #8a4a3c;border-radius:7px;background:rgba(122,29,34,.22);font:15px Georgia,serif;color:#f1ddc6}
+#modal .il217 u,#modal .tl217 b{cursor:pointer}#modal .fv217{color:#f0b98c}
+#modal .tv217{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+#modal .tl217{display:grid;grid-template-columns:46px 170px minmax(0,1fr) auto;align-items:center;gap:10px;padding:6px 10px;border:1px solid #6b5332;border-left:4px solid #b9cf8e;border-radius:7px;background:linear-gradient(180deg,#2c1d14,#1d130d)}
+#modal .tl217.to-b{border-left-color:#d98476}
+#modal .tl217 .tf217{width:46px;height:55px;display:block;cursor:pointer}#modal .tl217 .tf217 svg{width:100%;height:100%;display:block}
+#modal .tl217 span>b{display:block;font:700 15px Georgia,serif;color:#f4e6c4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#modal .tl217 span>small{font:12px Georgia,serif;color:#cdbb95}
+#modal .tl217>em{font:15px Georgia,serif;color:#e8d9b8}#modal .tl217>i{font:12px Georgia,serif;font-style:normal;color:#b9cf8e;white-space:nowrap}#modal .tl217.to-b>i{color:#d98476}
+#modal .tc217{margin-top:10px;font-weight:700}#modal .tr217{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}#modal .tr217 .buy{white-space:normal;line-height:1.2;padding:9px 8px}
+/* end v217 css */
 
 
 

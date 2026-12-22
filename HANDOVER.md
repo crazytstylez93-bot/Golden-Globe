@@ -1,4 +1,4 @@
-# Golden Globe — Handover (Session 115; the game is at v216; **`main` holds everything through v208**, v209–v216 wait on the work branch)
+# Golden Globe — Handover (Session 115; the game is at v217; **`main` holds everything through v208**, v209–v217 wait on the work branch)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
@@ -6,7 +6,9 @@
 
 **Merged into `main` at the end of Session 114 (the owner's word):** the full battery ran at both heights first, every failure repaired (`docs/SESSION_NOTES.md` › "The battery before the merge"); `same25.js` against the old `main`: nobody renamed.
 
-**v216 (Session 115, newest; on the work branch, not in `main`):** the leaders over a good crew — the weekly cut and the year's share (`week216`, a `close212` wrapper), the medals under a rank (`medals216`), the names on the champion's card (`ld216`), the City Crown gives the bonus and asks for one on the 15th (`giver216`, `ask216`). The next version is **v217**.
+**v217 (Session 115, newest; on the work branch, not in `main`):** incidents from grown grudges, the Crown's sit-down in the city, La Cattedrale's table (`table217`, `rule217`), favouritism (`fav217`). Step 1 of five the owner ordered (2: the hustler's name, succession, mentors, jealousy; 3: the leaders' score and bonuses by the Crown; 4: gifts, the wedding, the derby, the story lines; 5: the city screen and the money line). The next version is **v218**.
+
+**v216 (Session 115; on the work branch, not in `main`):** the leaders over a good crew — the weekly cut and the year's share (`week216`, a `close212` wrapper), the medals under a rank (`medals216`), the names on the champion's card (`ld216`), the City Crown gives the bonus and asks for one on the 15th (`giver216`, `ask216`).
 
 **v215 (Session 115; on the work branch, not in `main`):** rivals and idols — every crew looks at the medal crews above it in its city (`feel215`, `looks215`, `week215`); a bonus seen sharpens the grudge (`bonus215`).
 
@@ -47,6 +49,7 @@
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
+- [ ] **v217:** every number of `V217` is [PROPOSED]; the rulings are who pays or nobody — moving a corner, splitting a crew, replacing the landlord are not built.
 - [ ] **v216:** every number of `V216` is [PROPOSED]. A leader has no wallet of his own: what he earns through medal crews is paid by the house and shows as loyalty.
 - [ ] **v215:** every number of `V215` is [PROPOSED]; a grudge has no consequence beyond a sour crew yet.
 - [ ] **v214:** every number of `V214` is [PROPOSED]. No invented flavour text on a size or a pay button (the owner's word).
