@@ -3801,4 +3801,12 @@ Every area of the map in view — continent, country, state / province, city (a 
 
 **Measured:** 144 made-up quarrels with a greedy solver that gives what is asked first: nearly all reach 70 on both sides with his money in, the rest end at 67-69.
 
-**The test runner:** `SHARD=1/3` — three runners side by side (four cores). **Checked:** `v226.js` 19 checks at both heights; the groups `look`, `jobs`, `money` at both heights: GROUPLINE
+**The test runner:** `SHARD=1/3` — three runners side by side (four cores). **Checked:** `v226.js` 19 checks at both heights; the groups `look`, `jobs`, `money` at both heights: 156 of 192 runs passed and one failed (`v199` at 1294, repaired in v227) when the round was stopped for v227, which plays it whole again.
+
+## Session 116 — v227: the don's word
+
+**The owner:** "is this good? i find like the don's word should matter here but also like do we miss stuff here?" — the session named seven gaps — "do all of them. love it".
+
+**Built, all seven.** 1 The word has a weight, 5-100 (the chair, the sworn men's loyalty, the name in the underworld, how he judged and whether he kept his promises); it stands on every table and under the league, a click shows what moved it; a heavy word makes an imposed deal cheaper. 2 ✋ NOBODY TOUCHES HIM: the chance that he obeys stands on the button; it costs the word 4. 3 Who breaks it is the one in the wrong: the seat, $50,000 / $150,000, the city, his life — or let it pass (the word -12); 20 days, silence = let it pass. 4 🤝 I OWE HIM ONE pays the heaviest thing he asks with a promise; in two to six months he collects: money, a corner, a crew for a friend. Broken: the word -15, every sworn man hears it. 5 🙏 A sworn man asks before he settles something: no, only a beating, yes, wait; silence is a yes. 6 One story in four is a lie: the consigliere smells it (mostly right), 🎭 TEST HIM turns the table round — or insults a man who told the truth; a lie believed can come out later. 7 🎩 Two sworn men quarrel: nobody is plainly right; left alone the sworn men choose sides, then one goes for the other. A new don starts at -15.
+
+**Also repaired:** the Poaching page was 2 px too tall at 1294 (v211's legend row; `v199.js` found it) — thinner legend row. **Checked:** `v227.js` 24 checks at both heights; the groups `look`, `jobs`, `money` at both heights: GROUPLINE

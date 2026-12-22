@@ -527,6 +527,6 @@ The owner asked how to make consequences real ("A feud never costs you a corner,
 - [ ] Rivals 11. Rivals have their own league: a rival gang can have a star crew.
 - [ ] Rivals 12. A derby across the line in a contested district; the winner takes the corner.
 
-**Session 116:** the ticked ones are built (v223, v224); v225 added the demands and the leaders' quarrels (the owner's idea). Run 2 can use the same deal screen (`deal225`) for capos and branch managers. Run 2: La Cattedrale 1–3, Holdings 5–6, Rivals 11–12; La Cattedrale 1 goes to ⛪ the table (very important), never to a meeting.
+**Session 116:** the ticked ones are built (v223, v224); v225 added the demands and the leaders' quarrels (the owner's idea). Run 2 can use the same deal screen (`deal225`) for capos and branch managers. v227: capo against capo is built; run 2's La Cattedrale 1 keeps the made man who skims and the manager who steals (a `breach227` kind each). Run 2: La Cattedrale 1–3, Holdings 5–6, Rivals 11–12; La Cattedrale 1 goes to ⛪ the table (very important), never to a meeting.
 
 **Recommended order (Session 115):** consequences 1 + 2 → law 7 + rivals 10 → La Cattedrale 1 + Holdings 4. Before the third: play a year; every number of `V212`–`V222` is [PROPOSED] and none was played.

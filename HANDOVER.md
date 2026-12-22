@@ -1,4 +1,4 @@
-# Golden Globe — Handover (Session 116; the game is at v226; **`main` holds everything through v222**; v223–v226 are on the work branch)
+# Golden Globe — Handover (Session 116; the game is at v227; **`main` holds everything through v222**; v223–v227 are on the work branch)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
@@ -6,9 +6,11 @@
 
 **Merged into `main` at the end of Session 115 (the owner's word, 2026-12-22): v209–v222.** The full battery did **not** run before this merge (the owner runs it overnight, on his word only); every version passed its own test and the tests it touches at both heights; `same25.js` was not run (no people or places were added). **The first thing owed:** `BOTH=1 node run.js full` on `main` when the owner says so, every failure repaired.
 
-**What is next: run 2 of the owner's idea lists** (`docs/OPEN_POINTS.md` › "Real consequences; the rest of the game"), next version **v227**: La Cattedrale 1 (the table hears capos' disputes, a made man who skims, a Holdings manager caught stealing — very important, so ⛪ the table), 2 (the advisers' record), 3 (a hustler with a name becomes a candidate for made man); Holdings 5 (the branch managers' league), 6 (**gifts paid dirty — more police risk — or clean — less risk**; no dealerships or jewellers); Rivals 11 (their own league), 12 (a derby across the line). **Holdings 4 is dropped by the owner.**
+**What is next: run 2 of the owner's idea lists** (`docs/OPEN_POINTS.md` › "Real consequences; the rest of the game"), next version **v228**: La Cattedrale 1 (the table hears capos' disputes, a made man who skims, a Holdings manager caught stealing — very important, so ⛪ the table), 2 (the advisers' record), 3 (a hustler with a name becomes a candidate for made man); Holdings 5 (the branch managers' league), 6 (**gifts paid dirty — more police risk — or clean — less risk**; no dealerships or jewellers); Rivals 11 (their own league), 12 (a derby across the line). **Holdings 4 is dropped by the owner.**
 
-**v226 (Session 116, newest; work branch):** up the ladder — a crew against its commander or Crown; the street against a made man or a capo, who in his right asks for something serious (`ask226`, `own226`, the red band `ban226`), refused = he acts himself.
+**v227 (Session 116, newest; work branch):** the don's word — a weight 5-100 (`wt227`, moved only by `chg227`), an order that may be broken (`obey227`), who breaks it answers for it (`ans227`), promises (`ow`), permissions (`ak`), lies, sworn man against sworn man (`I.hi`: run 2's "capos' disputes" are built with this).
+
+**v226 (Session 116; work branch):** up the ladder — a crew against its commander or Crown; the street against a made man or a capo, who in his right asks for something serious (`ask226`, `own226`, the red band `ban226`), refused = he acts himself.
 
 **v225 (Session 116; work branch):** the demands — a deal of twenty demands with a bar a party (`deal225`, `bars225`, `seal225`); it can always be imposed at a price shown before (`after225`); lieutenants, commanders and Crowns quarrel too, three at once (`born225`, `KL225`).
 
@@ -31,10 +33,11 @@
 0. **Open with the two reminders** (golden rules 18 and 27): "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" — then: "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?"
 1. Read `GOLDEN_RULES.md` and this file. `CLAUDE.md` is loaded by itself.
 2. **Wait for the owner to name the task; then read only what `CLAUDE.md` › "What to read for which task" names for it.** If he names none, tell him in short what the open points below are and what you recommend, then wait for his go.
-3. **The plans:** `docs/WORLD_PLAN.md` (v161–v165), `docs/FAME_PLAN.md` (v166–v170), overseas logistics (v173–v175) and `docs/LIVING_PLAN.md` (v176–v180) are done and in `main`; the pictures (v181–v186) too. **`docs/MONEY_PLAN.md` is complete** on the work branch: part 1 = v188, part 2 = v189, part 3 = v190 (all fifteen ideas). **`docs/NONPROFIT_PLAN.md` is complete** (v192–v194, all ten ideas). No plan is running. The next version is **v227**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 117** (or 116 when run 2 stays in this chat). The next merge into `main` waits for the owner's word (everything through v222 is in `main`; owed: `BOTH=1 node run.js full` on the owner's word). No poster waits; seven farm towns need a map.
+3. **The plans:** `docs/WORLD_PLAN.md` (v161–v165), `docs/FAME_PLAN.md` (v166–v170), overseas logistics (v173–v175) and `docs/LIVING_PLAN.md` (v176–v180) are done and in `main`; the pictures (v181–v186) too. **`docs/MONEY_PLAN.md` is complete** on the work branch: part 1 = v188, part 2 = v189, part 3 = v190 (all fifteen ideas). **`docs/NONPROFIT_PLAN.md` is complete** (v192–v194, all ten ideas). No plan is running. The next version is **v228**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 117** (or 116 when run 2 stays in this chat). The next merge into `main` waits for the owner's word (everything through v222 is in `main`; owed: `BOTH=1 node run.js full` on the owner's word). No poster waits; seven farm towns need a map.
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
+- [ ] **v227:** every number of `V227` is [PROPOSED] (a story is a lie 25 in 100, a broken promise -15, a let-go breach -12, fines $50,000 / $150,000, promises $40,000 / $90,000).
 - [ ] **v226:** every number of `V226` and every row of `ASK226` is [PROPOSED] (15 days, the bar stops at 45 %, $60,000 / $120,000, 15 in 100 a month and city).
 - [ ] **v225:** every number of `V225` and `DEM225` is [PROPOSED] (hands at 70 %, a clean peace at 90 %, a leaders' quarrel 30 in 100 a month and city). "An extra corner" is +15 % sales for good for the winner's best crew, not a new crew.
 - [ ] **v224:** every number of `V224` is [PROPOSED]; the crew that stops under a failing commander or Crown comes back after 60 days by itself.
