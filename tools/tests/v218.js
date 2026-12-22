@@ -47,5 +47,10 @@ r=await p.evaluate(()=>{const o={},c=C218[0],d=c.dealers[0],e=c.dealers[1],day=M
 T(r.pay===8000&&r.loy===6&&r.quiet,"paid to stay: the wish is quiet: "+r.pay);
 T(r.walk&&r.xp===17&&r.nu&&r.own&&r.out,"unanswered for eight weeks he walks; with the numbers he gets his own crew and a new hand takes his place: "+JSON.stringify(r).slice(40,140));
 T(r.old===true&&r.tut,"an old save loads; the ⓘ explains it");
+/* the pay button goes through the deal sheet (a real click) */
+await p.evaluate(()=>{const c=C218[0],d=c.dealers[2];G.v218.ask[d]={d:Math.floor(G.t),id:c.id};window.PD=d;window.PM=clean()+G.dirty;document.querySelector('#modal').classList.remove('on');STK32.length=0;crew218(c.id);});await p.waitForTimeout(350);
+await p.click('#modal [data-py218]');await p.waitForTimeout(350);const sh=await p.evaluate(()=>!!document.querySelector('#deal72 [data-d72="ok"]')&&!!G.v218.ask[PD]);
+await p.click("#deal72 [data-d72='ok']");await p.waitForTimeout(450);r=await p.evaluate(()=>({pay:Math.round(PM-clean()-G.dirty),quiet:!G.v218.ask[PD],page:!!document.querySelector('#modal.on .cr218')}));
+T(sh&&r.pay===8000&&r.quiet&&r.page,"PAY goes through the deal sheet and the crew's page comes back: "+JSON.stringify(r));
 T(errs.length===0,"page errors: "+errs.join(" | "));
 console.log(`v218 @${H}: ${ok} ok, ${bad} failed`);await b.close();process.exit(bad?1:0);})();
