@@ -14,7 +14,7 @@ console.log("seed "+await p.evaluate(()=>G.seed));let r;
 /* gifts */
 r=await p.evaluate(async()=>{const o={st:G.v220===undefined},n=C220[2].dealers[0];o.luis=giftSt220("Luis Virelli")!==""&&giftSt220("Nobody At All")!=="";o.can=giftSt220(n,"watch");
 	gift220(n);await new Promise(r=>setTimeout(r,350));const m=document.querySelector('#modal');o.rows=m.querySelectorAll('.gl220').length;o.btn=m.querySelectorAll('[data-gf220]').length;o.wd=m.querySelectorAll('[data-wd220]').length;const R=m.firstElementChild.getBoundingClientRect();o.fit=R.bottom<=innerHeight+1&&R.right<=innerWidth+1;window.N220=n;return o;});
-T(r.st&&r.luis&&r.can===""&&r.rows===4&&r.btn===3&&r.wd===1&&r.fit,"a gift for a person of ours: three gifts and the wedding's list: "+JSON.stringify(r));
+T(r.st&&r.luis&&r.can===""&&r.rows===5/* v228: the birthday */&&r.btn===3&&r.wd===1&&r.fit,"a gift for a person of ours: three gifts and the wedding's list: "+JSON.stringify(r));
 await p.evaluate(()=>{window.M0=clean()+G.dirty;window.L0=G.recruits[N220].loy;});
 await p.click('#modal [data-gf220$="|dinner"]');await p.waitForTimeout(350);
 r=await p.evaluate(()=>({sheet:!!document.querySelector('#deal72')&&getComputedStyle(document.querySelector('#deal72')).display!=="none",given:!!((G.v220.g[N220]||{}).dinner)}));
