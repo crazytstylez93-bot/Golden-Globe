@@ -154,4 +154,11 @@ const p2=await ctx.newPage();const e2=[];p2.on('pageerror',e=>e2.push(e.message)
 r=await p2.evaluate(()=>{$("#modal").classList.remove("on");STK32.length=0;const had=!!G.v125,n0=reg118().rows.length,f0=fams88().length;G.secPerDay=1e9;for(let i=0;i<40;i++){G.t=Math.floor(G.t)+1;dayTick(Math.floor(G.t));$("#modal").classList.remove("on");STK32.length=0;}
 	return {had,nc:(G.v125&&G.v125.nc.length)||0,f0,recs:cityRecs125("Los Angeles").length,crew:G.crew.length};});
 T(!r.had&&r.nc>=1&&r.f0===14&&r.recs>=1,"an old save starts with the seeded world and moves on its first month ("+r.nc+" newcomers)");T(!e2.length,"the old save loads without errors"+(e2.length?": "+e2[0]:""));
+console.log("a century of the parish (v234)");
+r=await p2.evaluate(()=>{const F0=fams88(),age=q=>age88(q),live=()=>fams88().reduce((a,F)=>a.concat(F.g3.filter(q=>!dead88(q))),[]),o={from:live().length,at:[]},t0=G.t;
+	for(let i=0;i<1200;i++){G.t+=30.44;const d=Math.floor(G.t);parish125(rng(G.seed+"|p|"+d),d);if(i%240===239)o.at.push(live().length);}
+	const L=live(),W=G.v125.par.wed,B=G.v125.par.born;o.young=L.filter(q=>age(q)<45).length;o.names=new Set(B.map(b=>b.n)).size===B.length;
+	o.both=Object.keys(W).every(n=>!W[W[n].to]||W[W[n].to].to===n);const by={};B.forEach(b=>by[b.n]=b);o.grand=B.filter(b=>by[b.par]).length;o.self=Object.keys(W).every(n=>W[n].to!==n);G.t=t0;return o;});
+T(r.at.every(n=>n>=60&&n<=420)&&r.young>=30,"after a hundred years the parish still lives, not empty and not full: "+JSON.stringify(r.at)+", under 45: "+r.young);
+T(r.grand>20&&r.names&&r.both&&r.self,"children born there have children of their own ("+r.grand+"), every newborn a name of its own, a couple is a couple from both sides: "+JSON.stringify([r.names,r.both,r.self]));
 console.log(`\n${ok} passed, ${bad} failed`);await b.close();process.exit(bad?1:0);})();
