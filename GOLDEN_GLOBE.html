@@ -9690,7 +9690,7 @@ function famFilt22(p){const F=G.ui.ff22||"all",n=p.n;return F==="all"||(F==="adu
 function pcard22(p){const ad=adult22(p),A=att22(p.att),rl=roles22(p.n),ini=short22(p.n).split(" ").map(w=>w[0]).slice(0,2).join("");
 	return `<div class="pc22 ${ad?"":"mn22"} ${famFilt22(p)?"":"dim22"} ${p.n==="Luis Virelli"?"me22":""}" data-fam22="${esc(p.n)}" title="${esc(p.n)}"><span class="ini22" style="border-color:${A[2]}">${esc(ini)}</span><b data-b19="1">${esc(short22(p.n))}</b><span class="ag22">${age22(p)}${ad?"":" · minor"}${p.from==="italy"?" · 🇮🇹":p.from==="friend"?" · 🤝 friend":p.from==="married"?" · 💍":p.from==="born"?" · 👶":""}</span><span class="rl22">${p.n==="Luis Virelli"?"👑 the head of the family":ad?(rl.map(r=>r[0]).join("")||A[0]):"🔒"}</span>${p.n==="Luis Virelli"?"":`<span class="tr22">♥ ${trust22(p.n)}</span>`}</div>`;}
 function node22(p){const P=G.fam22.p,kids=Object.values(P).filter(c=>(c.par||[])[0]===p.n).sort((a,b)=>a.b-b.b),sp=p.sp&&P[p.sp];
-	return `<li><div class="fc22">${pcard22(p)}${sp?`<span class="amp22">💍</span>${pcard22(sp)}`:""}</div>${kids.length?`<ul>${kids.map(node22).join("")}</ul>`:""}</li>`;}
+	return `<li><div class="fc22">${pcard22(p)}${sp?`<span class="amp22">💍</span>${pcard22(sp)}`:""}${was231(p)/* v231 (in place) */}</div>${kids.length?`<ul>${kids.map(node22).join("")}</ul>`:""}</li>`;}
 function famPage22(){const F=G.fam22,P=Object.values(F.p),ppl=P.filter(p=>p.n!=="Luis Virelli"),ad=ppl.filter(adult22),FF=G.ui.ff22||"all";
 	let h=head10("crew","Family & Crew","The Virelli family, from Nonna down. Click a grown-up to give them a place — on paper, at a company or in the crew.");
 	h+=sum10([card10("🏠","Family",ppl.length),card10("🧑","Adults",ad.length),card10("🧒","Minors (family only)",ppl.length-ad.length),card10("🦴","In the business",ppl.filter(p=>inBiz22(p.n)).length),card10("⚖️","On paper (legal)",ppl.filter(p=>onPaper22(p.n)).length),card10("♥","Average trust",ppl.length?Math.round(ppl.reduce((s,p)=>s+trust22(p.n),0)/ppl.length):0),card10("👶","Born since 2025",ppl.filter(p=>p.from==="born").length),card10("🇮🇹","From Italy",ppl.filter(p=>["italy","friend"].includes(p.from)).length)]);
@@ -16503,7 +16503,7 @@ function chT41(n,W){return clamp(35+(G.rep.fear||0)/2-5*rk41(n,W),5,90);}
 function chA41(n,W){return clamp(60-6*rk41(n,W)+(G.rep.fear||0)/4,10,85);}
 function chK41(n,W){return clamp(55-5*rk41(n,W)+(G.rep.fear||0)/5,10,85);}
 function fSt41(n,i,k){const V=G.v41,F=famOf41(n)||[],x=F.find(y=>y.i===+i),W=who24(n),rk=rk41(n,W);if(!x)return ["x","Nobody."];if(x.minor)return ["x","Never a child — the Family Firewall."];
-	if(V.dead[relKey41(n,i)])return ["x","✝ Dead."];if(k==="marry")return ["x","💍 Marriages come with v44 (Family & hearts)."];
+	if(V.dead[relKey41(n,i)]||x.late/* v231 (in place) */)return ["x","✝ Dead."];if(k==="marry")return ["x","💍 Marriages come with v44 (Family & hearts)."];
 	if(Object.values(V.held2).some(h=>h.n===n)||(W.off&&V.held[W.off.id]))return ["r","Someone of this family is already with your people."];
 	const cd=(V.cd["fx"+n]||0)>G.t?"on guard until "+fmtDate(V.cd["fx"+n],1):"";if(cd)return ["r","Not now: "+cd+"."];
 	const c={thr:V41B.thr,abd:V41B.abd*rk,kill:V41B.kill*rk}[k],ch={thr:chT41,abd:chA41,kill:chK41}[k](n,W);return clean()+G.dirty<c?["r",money(c)+" needed."]:["g",`${ch}% · ${money(c)}`,c,ch];}
@@ -16539,7 +16539,7 @@ function famBox41(n){const V=G.v41,F=famOf41(n),R=REL41.get(n);let W;try{W=who24
 	if(!F.length)return `<div class="fb41b"><h4>👪 FAMILY</h4><p>No living family anywhere.</p></div>`;
 	const btn=(i,k,ic,l)=>{const s=fSt41(n,i,k);return `<button class="buy ${s[0]==="g"?"g":s[0]==="r"?"r":"x"}" data-fx41="${esc(n)}|${i}|${k}" data-tip="${esc(l+": "+s[1])}" ${s[0]==="x"?"disabled":""}>${ic}</button>`;};
 	return `<div class="fb41b"><h4>👪 FAMILY ${ii("Found by "+(V.fk[n].by||"your people")+". Adults only: 😠 a threat through them, 🚐 take them, 🗡️ kill them; 💍 marrying them into the family comes with v44. Children are named only — never touched.")}</h4>
-		<div class="fr41b">${F.map(x=>{const dead=V.dead[relKey41(n,x.i)],held=V.held2[relKey41(n,x.i)];return `<div class="fx41 ${x.minor?"mi":""} ${dead?"dd":""}"><span>${x.minor?"🧸":x.rel==="Spouse"?"💍":x.rel==="Parent"?"👴":x.rel==="Sibling"?"🧑‍🤝‍🧑":"🧑"}</span>
+		<div class="fr41b">${F.map(x=>{const dead=V.dead[relKey41(n,x.i)]||x.late/* v231 (in place) */,held=V.held2[relKey41(n,x.i)];return `<div class="fx41 ${x.minor?"mi":""} ${dead?"dd":""}"><span>${x.minor?"🧸":x.rel==="Spouse"?"💍":x.rel==="Parent"?"👴":x.rel==="Sibling"?"🧑‍🤝‍🧑":"🧑"}</span>
 			<b class="pn24" data-p24="${esc(x.n)}">${esc(x.n)}</b><em>${esc(x.rel.toLowerCase())}, ${x.age} · ${esc(x.job)}</em><i>📍 ${esc(x.city)}, ${esc(x.ctry)}</i>
 			<span class="fa41">${dead?"✝":held?`🚐 <button class="btn ghost" data-rg41="${esc(relKey41(n,x.i))}">let go</button>`:x.minor?"🛡️":btn(x.i,"thr","😠","A threat through them")+btn(x.i,"abd","🚐","Take them")+btn(x.i,"kill","🗡️","Kill them")+btn(x.i,"marry","💍","Marry into the family")}</span></div>`;}).join("")}</div></div>`;}
 function fileBox41b(b){const k=kTxt41(b),l=G.v41.led[k41(b)],P=G.v41.pr[b.id];
@@ -23634,8 +23634,8 @@ function post75(n){const pop=$("#modal .pop.pf49");if(!pop||pop.dataset.v75)retu
 /* the personal family tree: the direct line up, brothers and sisters beside, everyone who comes after below */
 function ptree75raw(n){const P=G.fam22.p,me=P[n],card=(x,lab,big)=>{const p=P[x],dead=p&&p.dd!=null;return `<button class="pc75${big?" me":""}${dead?" dead":""}" data-p24="${esc(x)}"><span class="pi75">${face75(x)}</span><b>${esc(short22(x))}</b><small>${esc(lab||"")}${p?" · "+age22(p):""}${dead?" ✝":""}</small></button>`;},
 		ext=(x)=>`<div class="pc75 ext"><span class="pi75 ph">${esc(String(x.n).split(" ").map(w=>w[0]).slice(0,2).join(""))}</span><b>${esc(x.n.split(" ")[0])}</b><small>${esc(x.rel.toLowerCase())} · ${x.age}</small></div>`;
-	let body="";
-	if(me){const par=x=>((P[x]||{}).par||[]).filter(y=>P[y]),sp=x=>{const p=P[x];let s="";try{s=spouse44(x);}catch(e){s=p&&p.sp;}return s&&P[s]?s:(p&&p.sp&&P[p.sp]?p.sp:"");},kids=x=>Object.values(P).filter(c=>(c.par||[]).includes(x)).sort((a,b)=>a.b-b.b).map(c=>c.n);
+	let body="";const B231=tree231(n);/* v231 (in place): one tree for the family and for our people */
+	if(B231)body=B231;else if(me){const par=x=>((P[x]||{}).par||[]).filter(y=>P[y]),sp=x=>{const p=P[x];let s="";try{s=spouse44(x);}catch(e){s=p&&p.sp;}return s&&P[s]?s:(p&&p.sp&&P[p.sp]?p.sp:"");},kids=x=>Object.values(P).filter(c=>(c.par||[]).includes(x)).sort((a,b)=>a.b-b.b).map(c=>c.n);
 		const pa=par(n),gp=[...new Set(pa.flatMap(par))],ggp=[...new Set(gp.flatMap(par))],sib=Object.values(P).filter(c=>c.n!==n&&(c.par||[]).some(x=>pa.includes(x))).map(c=>c.n);
 		const node=(x,d,lab)=>{const s=sp(x),k=d<4?kids(x):[];return `<li><div class="cp75">${card(x,lab,x===n)}${s?`<span class="am75">💍</span>${card(s,"spouse")}`:""}</div>${k.length?`<ul>${k.map(c=>node(c,d+1,d===0?"child":d===1?"grandchild":"great-grandchild")).join("")}</ul>`:""}</li>`;};
 		const row=(L,lab)=>L.length?`<div class="rw75"><em>${lab}</em>${L.map(x=>card(x,relLbl44(n,x)||lab.toLowerCase())).join("")}</div>`:"";
@@ -27912,7 +27912,7 @@ function cous88(){const sd=G.seed;if(CC88&&CC88.s===sd)return CC88.L;const L=[],
 function pp88(n){fams88();cous88();return PB88.get(n)||null;}
 {const _a=age44;age44=function(n){const p=pp88(n);if(p&&!(G.fam22&&G.fam22.p&&G.fam22.p[n]))return age88(p);return _a.apply(this,arguments);};}
 {const _g=gender53;gender53=function(n){const p=pp88(n);if(p&&!(G.fam22&&G.fam22.p&&G.fam22.p[n]))return p.g;return _g.apply(this,arguments);};}
-function singles88(it){const out=[];fams88().forEach(F=>F.g3.forEach(p=>{if(!p.mar&&age88(p)>=18&&!(G.fam22&&G.fam22.p&&G.fam22.p[p.n]))out.push(p);}));if(it&&itOpen88())cous88().forEach(p=>{if(age88(p)>=18&&!(G.fam22&&G.fam22.p&&G.fam22.p[p.n]))out.push(p);});return out;}
+function singles88(it){const out=[];fams88().forEach(F=>F.g3.forEach(p=>{if(!p.mar&&!dead88(p)/* v231 (in place) */&&age88(p)>=18&&!(G.fam22&&G.fam22.p&&G.fam22.p[p.n]))out.push(p);}));if(it&&itOpen88())cous88().forEach(p=>{if(age88(p)>=18&&!(G.fam22&&G.fam22.p&&G.fam22.p[p.n]))out.push(p);});return out;}
 function nonna88(who){const g=gender53(who);let L=singles88(1).filter(p=>p.g!==g&&single44(p.n)&&Math.abs(age88(p)-age44(who))<=V44.ageGap+6);
 	try{L=L.filter(p=>!close51(who,p.n));}catch(e){}return L.map(p=>({p,f:fitP53(who,p.n)+(p.it?6:0)+(v88Fix(G).v88.met[p.n]?5:0)})).sort((a,b)=>b.f-a.f).slice(0,V88.nonna);}
 Object.assign(SRC53,{non:["👵","Nonna's list"],par:["🔔","Parish families"],ita:["🇮🇹","Cousins in Italy"]});
@@ -27941,7 +27941,7 @@ function evFams88(k,d){const F=fams88();if(k==="sg88"||k==="fe88")return pick88(
 {const _g=evGo81;evGo81=function(e){if(e&&e.go&&String(e.go).indexOf("m88:")===0){const [,k,d]=String(e.go).split(":");if(k==="iv88"){const m=meetDue88()[0];$("#modal").classList.remove("on");if(m)return meetPop88(m.id);return toast("The meetings come on 15 January.");}return evPop88(k,+d);}return _g.apply(this,arguments);};}
 function goers88(){const out=[];if(single44("Luis Virelli"))out.push("Luis Virelli");try{Object.values(G.fam22.p).forEach(p=>{if(p.dd==null&&p.n!=="Luis Virelli"&&fam22Is(p.n)&&single44(p.n)&&romance44(p.n))out.push(p.n);});}catch(e){}return out;}
 function meet88(eid,who){const V=v88Fix(G).v88,[k,ds]=eid.split(":"),d=+ds;if(V.done[eid])return null;if(!who||!alive44(who))return null;const cost=V88.evCost[k]||0;if(cost&&clean()+G.dirty<cost){toast("Not enough money.");return null;}
-	if(cost){payAny(cost);book14("wages",cost);}const F=evFams88(k,d),g=gender53(who),pool=[];F.forEach(f=>f.g3.forEach(p=>{if(!p.mar&&p.g!==g&&age88(p)>=18&&single44(p.n))pool.push(p);}));
+	if(cost){payAny(cost);book14("wages",cost);}const F=evFams88(k,d),g=gender53(who),pool=[];F.forEach(f=>f.g3.forEach(p=>{if(!p.mar&&p.g!==g&&!dead88(p)&&age88(p)>=18&&single44(p.n))pool.push(p);}));
 	const got=pick88(pool,eid+"|"+who,k==="sg88"||k==="fe88"?3:2);got.forEach(p=>{const key=key44(who,p.n);G.v44.rel[key]=clamp((G.v44.rel[key]||0)+V88.evRel,-100,100);V.met[p.n]=d;});F.forEach(f=>V.fr[f.id]=(V.fr[f.id]||0)+V88.famRel);
 	if(k==="wk88"&&G.rep)G.rep.respect=(G.rep.respect||0)+.5;if(k==="sg88"&&G.rep23)G.rep23.L+=1;V.done[eid]=who;
 	log88(`${EV88[k][0]} ${short22(who)} went to ${EV88[k][1].toLowerCase()}${got.length?" and met "+got.map(p=>short22(p.n)).join(", "):""}.`);
@@ -27950,7 +27950,7 @@ ACT88.ev=(eid,who)=>{const [k,ds]=eid.split(":"),d=+ds,t=Math.floor(G.t),V=v88Fi
 	if(d===t)return !!meet88(eid,who);V.go[eid]={who,d};log88(`📌 ${short22(who)} will go to ${EV88[k][1].toLowerCase()} on ${fmtDate(d,1)}.`);toast(`📌 ${short22(who)} will be there.`);renderAll();return true;};
 const EP88={};
 function evPop88(k,d){const E=EV88[k];if(!E)return;const t=Math.floor(G.t),eid=evId88(k,d),V=v88Fix(G).v88,F=evFams88(k,d),G0=goers88(),who=EP88.who&&G0.includes(EP88.who)?EP88.who:G0[0]||"",g=who?gender53(who):"",cost=V88.evCost[k]||0,done=V.done[eid],plan=V.go[eid];
-	const S=pick88(EVT88[k]||[],eid,5).map(esc).join(" "),singles=[];F.forEach(f=>f.g3.forEach(p=>{if(!p.mar&&age88(p)>=18)singles.push(p);}));
+	const S=pick88(EVT88[k]||[],eid,5).map(esc).join(" "),singles=[];F.forEach(f=>f.g3.forEach(p=>{if(!p.mar&&!dead88(p)&&age88(p)>=18)singles.push(p);}));
 	const fam=F.map(f=>`<div class="ef88"><b>${esc(f.sur)}</b><small>from ${esc(f.town)} · since ${f.came}</small><span>${f.g3.filter(p=>!p.mar&&age88(p)>=18).map(p=>`<i class="${p.g}" data-p24="${esc(p.n)}" data-tip="${esc(p.n+", "+age88(p)+" — "+p.job+". "+p.her+".")}">${p.g==="f"?"♀":"♂"} ${esc(p.n.split(" ")[0])} ${age88(p)}${V.met[p.n]?" ✔":""}</i>`).join("")||"<em>no one single</em>"}</span></div>`).join("");
 	const btn=done?`<span class="c62 calm">✔ ${esc(short22(done))} went</span>`:d<t?`<span class="c62 dim">It is over.</span>`:plan?`<span class="c62 gold">📌 ${esc(short22(plan.who))} will go</span>`:
 		`<button class="buy ${who?"g":"r"}" data-eg88="1" ${who?"":`data-tip="Nobody single in the family can go."`}>${d===t?"GO TONIGHT":"📌 WE'LL BE THERE"}${cost?" · "+money(cost):""}</button>`;
@@ -27984,9 +27984,9 @@ function parishPage88(){const V=v88Fix(G).v88,L=fams88(),t=Math.floor(G.t),G0=go
 	let h=head10("crew","Family & Crew","The families of the parish: Italian-born grandparents, children married to Italians or not, grandchildren of an age to marry. Meet them at the parish's events.");
 	h+=`<div class="fb59a pf88t"><span class="lb87">FOR</span><select id="pw88">${G0.map(x=>`<option value="${esc(x)}" ${x===who?"selected":""}>${esc(x)} · ${age44(x)}</option>`).join("")||`<option>Nobody single in the family</option>`}</select>
 		<span class="small">${singles88(0).length} singles in ${L.length} families · ${Object.keys(V.met).length} met</span><span class="sp59a"></span><button class="btn ghost" data-cal88="1">📅 THE CALENDAR</button></div>`;
-	const card=F=>{const S=F.g3.filter(p=>!p.mar&&age88(p)>=18),fr=V.fr[F.id]||0,mixed=F.g2.filter(x=>x.her!=="Italian").length;
+	const card=F=>{const al=L=>{const d=L.filter(dead88).length;return (L.length-d)+(d?" ✝"+d:"");}/* v231 (in place) */,S=F.g3.filter(p=>!p.mar&&!dead88(p)&&age88(p)>=18),fr=V.fr[F.id]||0,mixed=F.g2.filter(x=>x.her!=="Italian").length;
 		return `<div class="fc88"><div class="fh88"><b>${esc(F.sur)}</b><small>${esc(F.town)}, ${esc(F.reg)} · since ${F.came}</small>${fr?`<em data-tip="How much the family likes us: every event we come to counts.">♥ ${fr}</em>`:""}<span class="if84" data-tip="${esc(`The grandparents ${F.g1.map(x=>x.n.split(" ")[0]).join(" and ")} were born in ${F.town}. ${F.g2.length} children: ${F.g2.map(x=>x.p.n.split(" ")[0]+" ("+x.her+" marriage)").join(", ")}. ${F.g3.length} grandchildren${F.kids?", "+F.kids+" small great-grandchildren":""}. ${mixed?mixed+" of the children married outside the Italians.":"Everyone married Italian."}`)}">i</span></div>
-			<div class="fg88"><span title="Born in Italy">🇮🇹 ${F.g1.length}</span><span title="Their children">👪 ${F.g2.length}${mixed?` · ${mixed} mixed`:""}</span><span title="Grandchildren">🧒 ${F.g3.length}</span></div>
+			<div class="fg88"><span title="Born in Italy">🇮🇹 ${al(F.g1)}</span><span title="Their children">👪 ${al(F.g2.map(x=>x.p))}${mixed?` · ${mixed} mixed`:""}</span><span title="Grandchildren">🧒 ${al(F.g3)}</span></div>
 			<div class="fs88">${S.map(p=>`<button class="sc88 ${p.g}${V.met[p.n]?" met":""}" data-sg88="${esc(p.n)}"><b>${esc(p.n.split(" ")[0])}</b><small>${age88(p)}${V.met[p.n]?" ✔":""}</small></button>`).join("")||`<em>nobody single</em>`}</div></div>`;};
 	h+=`<div class="pg88 fill79" data-fill79="pg88"><div class="pl88g">${L.map(card).join("")}</div><div class="pr88c">
 		<div class="bx88">${ch62("👵 NONNA'S LIST","gold",N.length)}${N.map(x=>`<button class="nl88" data-sg88="${esc(x.p.n)}"><b>${esc(x.p.n)}</b><small>${age88(x.p)} · ${esc(x.p.it?"a cousin in Sicily":"the "+fam88(x.p.fam).sur+"s")} · ♥ ${Math.min(99,x.f)}</small></button>`).join("")||`<p class="small">Nonna has nobody in mind for ${esc(short22(who))} yet.</p>`}
@@ -31513,8 +31513,8 @@ function story105(pop,n){const b=pop.querySelector('.b1-49 [data-pan49="st"]');i
 		body=`<span class="gl105">${g?g.innerHTML:"A goal of their own"}<span class="pc105">${pc?esc(pc.textContent):""}</span></span><span class="gg105"><b style="${bar?esc(bar.getAttribute("style")||""):"transform:scaleX(0)"}"></b></span>${W.map(w=>`<span class="wn105">${w.innerHTML}</span>`).join("")}`;}
 	else{let t="";try{t=typeof bg8_119==="function"?bg8_119(n).join(" "):bg76(n);}catch(e){}const S=(t.match(/[^.!?]+[.!?]+/g)||[t]).slice(0,2).join(" ");body=`<span class="wn105 q105">“${esc(S)}”</span><span class="wn105 mu105">No storyline — only the family and Luis's inner circle carry one.</span>`;}
 	b.classList.add("pv105");b.innerHTML=`<span class="tt105"><i>📖</i><b>STORY</b><u>OPEN ›</u></span><span class="bd105">${body}</span>`;}
-function tree105(pop,n){const b=pop.querySelector(".b1-49 [data-ft49]");if(!b||b.dataset.v105)return;b.dataset.v105=1;const P=(G.fam22||{}).p||{},me=P[n];let body="",cnt="";
-	if(me){const par=((me.par)||[]).filter(y=>P[y]),kids=Object.values(P).filter(c=>(c.par||[]).includes(n)).sort((a,b)=>a.b-b.b).map(c=>c.n),sib=Object.values(P).filter(c=>c.n!==n&&(c.par||[]).some(x=>par.includes(x))).length;
+function tree105(pop,n){const b=pop.querySelector(".b1-49 [data-ft49]");if(!b||b.dataset.v105)return;b.dataset.v105=1;const P=(G.fam22||{}).p||{},me=P[n],T231=tile231(n);/* v231 (in place) */let body="",cnt="";
+	if(T231){body=T231.body;cnt=T231.cnt;}else if(me){const par=((me.par)||[]).filter(y=>P[y]),kids=Object.values(P).filter(c=>(c.par||[]).includes(n)).sort((a,b)=>a.b-b.b).map(c=>c.n),sib=Object.values(P).filter(c=>c.n!==n&&(c.par||[]).some(x=>par.includes(x))).length;
 		let sp="";try{sp=G.v44?spouse44(n):"";}catch(e){}if(!sp&&me.sp&&P[me.sp])sp=me.sp;
 		body=`${par.length?`<span class="rw105">${par.map(x=>mini105(x,"parent")).join("")}</span><span class="vl105"></span>`:""}<span class="rw105">${mini105(n,"",1)}${sp?`<span class="am105">💍</span>${mini105(sp,"spouse")}`:""}</span>${kids.length?`<span class="vl105"></span><span class="rw105">${kids.slice(0,V105.kids).map(x=>mini105(x,"child")).join("")}${kids.length>V105.kids?`<span class="mo105">+${kids.length-V105.kids}</span>`:""}</span>`:""}`;
 		cnt=[par.length?par.length+" parent"+(par.length>1?"s":""):"",sib?sib+" brother"+(sib>1?"s":"")+" & sister"+(sib>1?"s":""):"",kids.length?kids.length+" child"+(kids.length>1?"ren":""):""].filter(Boolean).join(" · ");}
@@ -36937,7 +36937,7 @@ function cand125(x,mk){const r=rng(G.seed+"|cd125|"+x.n+"|"+mk),F=FOCBY99[TAGF12
 	return {id:"c125_"+mk+"_"+hstr(x.n),n:x.n,st:[...st,null],loy,fee:Math.round((600+sum*sum*45)/100)*100,wage:Math.round((1200+sum*180)/100)*100,roles:[role].concat(role==="corner"?["runner"]:["corner"]),
 		home:x.unit||"sla",f:F[0],tx:F[4],w:2,src:"street",by:"",how:"from "+x.city+" — looking for work",d:Math.floor(G.t),city:x.city,tag:x.tag,w125:{g:x.g||gender53(x.n),e:x.e||"",a:x.age||0}};}
 function cityRecs125(city){const mk=mk125(G.t),key=G.seed+"|"+city+"|"+mk+"|"+G.crew.length;cityRecs125.c=cityRecs125.c||new Map();const h=cityRecs125.c.get(key);if(h)return h;const R=reg118(),V=G.v125||{},out=[];
-	if(R){const y=Math.floor(G.t/365.25),L=R.rows.filter(x=>x.city===city&&(x.src==="wf"||x.src==="loc"||x.src==="nc")&&R.ix.get(x.n)===x&&!x.out&&!x.minor&&WORK125.has(x.tag)&&(x.age||30)+y>=V125.recAge[0]&&(x.age||30)+y<=V125.recAge[1]&&!(x.src==="loc"&&x.ref&&x.ref.rk&&x.ref.rk!=="street"));
+	if(R){const y=Math.floor(G.t/365.25),L=R.rows.filter(x=>x.city===city&&(x.src==="wf"||x.src==="loc"||x.src==="nc")&&R.ix.get(x.n)===x&&!x.out&&!x.minor&&WORK125.has(x.tag)&&yr231(x,30)/* v231 (in place) */>=V125.recAge[0]&&yr231(x,30)<=V125.recAge[1]&&!(x.src==="loc"&&x.ref&&x.ref.rk&&x.ref.rk!=="street"));
 		L.sort((a,b)=>frac(G.seed,"cr125",a.n,mk)-frac(G.seed,"cr125",b.n,mk));for(const x of L){if(out.length>=V125.recs)break;const c=cand125(x,mk);if((V.hd||{})[c.id]||G.crew.includes(x.n))continue;out.push(c);}}
 	if(cityRecs125.c.size>80)cityRecs125.c.clear();cityRecs125.c.set(key,out);return out;}
 function findRec125(id){for(const c of ourCities125().concat(openCities125())){const x=cityRecs125(c).find(y=>y.id===id);if(x)return x;}return null;}
@@ -36957,7 +36957,7 @@ function newcomer125(city,r,day,tag0){const V=v125Fix(),R=reg118(),C=city90(city
 	return c;}
 function leave125(r,day,cities,free){const V=v125Fix(),R=reg118(),met=v118Fix().met,out=[];if(!R)return out;const y=Math.floor(day/365.25),S=new Set(cities);
 	const L=R.rows.filter(x=>S.has(x.city)&&(x.src==="wf"||x.src==="nc"||(x.src==="loc"&&x.ref&&x.ref.x118))&&R.ix.get(x.n)===x&&!x.out&&!x.minor&&!met118(x)&&met[x.n]==null&&!G.crew.includes(x.n));
-	for(let i=0;i<V125.outMo&&L.length;i++){const x=L.splice(Math.floor(r()*L.length),1)[0],a=(x.age||40)+y,T=TBY118[x.tag]||{},u=r();
+	for(let i=0;i<V125.outMo&&L.length;i++){const x=L.splice(Math.floor(r()*L.length),1)[0],a=yr231(x,40)/* v231 (in place) */,T=TBY118[x.tag]||{},u=r();
 		const k=a>=62&&u<.5?"dead":(T.grp==="st"||u<.35)?"jail":"gone";/* Session 113 (in place): someone who came out of jail this morning is not taken again the same day (the draws stay as they were for everyone else) */if(free&&free.has(x.n)){if(k==="jail")r();continue;}V.mv[x.n]={k,d:day,until:k==="jail"?day+V125.jail[0]+Math.floor(r()*(V125.jail[1]-V125.jail[0])):0,c:x.city};out.push([x,k]);}
 	return out;}
 function month125(day){if(MAPWIN)return;const V=v125Fix(),mk=mk125(day);if(V.mo===mk)return;const first=!V.mo;V.mo=mk;if(first&&day<28)return;const r=rng(G.seed+"|mo125|"+mk),hl=(c,t)=>{try{v91Fix().hl.push({d:day,c,t});}catch(e){}};
@@ -37023,8 +37023,8 @@ function parish125(r,day){const V=v125Fix(),P=V.par,L=fams88(),met=(G.v88&&G.v88
 		let n="";for(let t=0;t<12;t++){n=pick(r,g==="m"?AMM88:AMF88)+" "+sur;/* Session 113 (in place): a newborn never takes the full name of someone in the Registry */if(!PB88.has(n)&&!G.fam22.p[n]&&!used118b().has(n))break;n="";}if(!n)return;P.born.push({f:F.id,par:p.n,n,g,d:day});ch=1;
 		log125("👶 "+n+" was born to "+p.n+" of the "+F.sur+"s");hl("👶 The parish: "+n.split(" ")[0]+" was baptised — a "+(g==="m"?"son":"daughter")+" for "+p.n);}));
 	/* a single nobody of ours has met marries an outsider */
-	if(!ch){const S=[];L.forEach(F=>F.g3.forEach(p=>{if(!p.mar&&age88(p)>=22&&met[p.n]==null&&!G.fam22.p[p.n]&&!busy.includes(JSON.stringify(p.n)))S.push([p,F]);}));
-		if(S.length>8&&r()<V125.wed*S.length){const [p,F]=pick(r,S),R=reg118(),y=yr88(),C=R.rows.filter(x=>x.city==="Los Angeles"&&(x.src==="wf"||x.src==="loc"||x.src==="nc")&&R.ix.get(x.n)===x&&!x.out&&!x.minor&&x.g&&x.g!==p.g&&!met118(x)&&Math.abs((x.age||30)+y-age88(p))<=8&&!Object.values(P.wed).some(w=>w.to===x.n));
+	if(!ch){const S=[];L.forEach(F=>F.g3.forEach(p=>{if(!p.mar&&age88(p)>=22&&age88(p)<=60/* v231 (in place) */&&met[p.n]==null&&!G.fam22.p[p.n]&&!busy.includes(JSON.stringify(p.n)))S.push([p,F]);}));
+		if(S.length>8&&r()<V125.wed*S.length){const [p,F]=pick(r,S),R=reg118(),y=yr88(),C=R.rows.filter(x=>x.city==="Los Angeles"&&(x.src==="wf"||x.src==="loc"||x.src==="nc")&&R.ix.get(x.n)===x&&!x.out&&!x.minor&&x.g&&x.g!==p.g&&!met118(x)&&Math.abs(yr231(x,30)/* v231 (in place) */-age88(p))<=8&&!Object.values(P.wed).some(w=>w.to===x.n));
 			if(C.length){const x=pick(r,C);P.wed[p.n]={to:x.n,d:day};ch=1;log125("💒 "+p.n+" of the "+F.sur+"s married "+x.n);hl("💒 The parish: "+p.n+" married "+x.n+", "+(TBY118[x.tag]||{n:"a neighbour"}).n.toLowerCase());}}}
 	/* a new family moves in */
 	const last=P.fam.length?P.fam[P.fam.length-1].d:0;if(!ch&&P.fam.length<V125.famMax&&day-last>=V125.famGap*30&&day>=V125.famGap*30&&r()<.2){P.fam.push({i:P.fam.length,d:day});ch=1;const F=fams88().find(f=>f.id==="f125_"+(P.fam.length-1));
@@ -37912,7 +37912,7 @@ function wkey133(){return G.seed+"|"+mk125(G.t)+"|"+G.crew.length+"|"+Object.key
 function well133(){const k=wkey133();if(W133&&W133.k===k)return W133;const W={k,mem:new Map(),by:{},ok:false,ids:new Map(),cd:new Map(),rows:new Map(),city:new Map(),pl:new Set(),E:0};Object.keys(ROLES).forEach(r=>W.by[r]=[]);
 	if(BUILD118||well133.busy)return W;well133.busy=1;try{const R=reg118();if(!R){return W;}
 		const y=Math.floor(G.t/365.25),crew=new Set(G.crew),E=[],cnt={};Object.keys(ROLES).forEach(r=>cnt[r]=0);
-		R.rows.forEach(x=>{if(!ord133(x)||R.ix.get(x.n)!==x||x.out||x.dead||crew.has(x.n)||(G.recruits||{})[x.n])return;const a=(x.age||30)+y;if(a<V133.age[0]||a>V133.age[1])return;
+		R.rows.forEach(x=>{if(!ord133(x)||R.ix.get(x.n)!==x||x.out||x.dead||crew.has(x.n)||(G.recruits||{})[x.n])return;const a=yr231(x,30)/* v231 (in place) */;if(a<V133.age[0]||a>V133.age[1])return;
 			const A=roles133(x.n,x.tag);if(!A.length)return;E.push({x,A,L:A.slice(0,V133.top),w:frac(G.seed,"want133",x.n),in:0});});
 		E.forEach(e=>{if(e.x.src==="stay"||(e.x.ref&&e.x.ref.in135)/* v135 (in place): the people ordered for The Well want in */||e.w<V133.share){e.in=1;e.L.forEach(l=>cnt[l[0]]++);}});
 		/* the floor: the next most willing who have the seat among their best; then those who have it further down their list */
@@ -37963,7 +37963,7 @@ function stands133(W,n,role,city){const key="st|"+role+"|"+city;let s=W.rows.get
 function uiW133(){G.ui.w133=G.ui.w133||{r:"",c:"",p:0};return G.ui.w133;}
 function wellRows133(W,role,city){const key="pg|"+role+"|"+city;let L=W.rows.get(key);if(L)return L;L=(city?local133(W,role,city):(W.by[role]||[])).map(e=>({e,fit:fit98(e.x.n,role)})).sort((a,b)=>b.fit-a.fit||a.e.w-b.e.w);W.rows.set(key,L);return L;}
 function card133(W,r,role,ours){const e=r.e,x=e.x,c=cand133(W,e),T=TBY118[x.tag]||{ic:"",n:x.tag||""},w=why133(x.n,role,c)||{short:"",long:""},y=Math.floor(G.t/365.25),far=((city90(x.city)||{}).ctry||USA23)!==USA23;let et="";try{et=eth131(x.n)||"";}catch(e2){}
-	return `<div class="rx125 bg k2 wc133" data-tip="${esc(w.long)}">${picBox("person:"+x.n,"","pk125")}<span><b class="pn24" data-p24="${esc(x.n)}">${esc(short22(x.n))}</b><small>${T.ic} ${esc(T.n)} · ${(x.age||30)+y}${et?" · "+esc(et):""}</small><small>${far?"✈️":"📍"} ${esc(place118(x))}</small><em>${esc(w.short)}</em></span>
+	return `<div class="rx125 bg k2 wc133" data-tip="${esc(w.long)}">${picBox("person:"+x.n,"","pk125")}<span><b class="pn24" data-p24="${esc(x.n)}">${esc(short22(x.n))}</b><small>${T.ic} ${esc(T.n)} · ${yr231(x,30)}${et?" · "+esc(et):""}</small><small>${far?"✈️":"📍"} ${esc(place118(x))}</small><em>${esc(w.short)}</em></span>
 		<span class="wf133"><b data-tip="How well ${esc(short22(x.n))} fits this seat, 10–100">${r.fit}</b><small>${money(c.fee)} · ${money(c.wage)}/mo</small><button class="btn62 g" data-tip="${esc("Hire "+x.n+" for "+money(c.fee)+" now and "+money(c.wage)+" a month.")}" data-hr125="${esc(c.id)}">HIRE</button></span></div>`;}
 function wellPage133(){const U=uiW133(),W=well133(),RK=Object.keys(ROLES),ours=ourCities125(),city=U.c&&ours.includes(U.c)?U.c:"",pool=poolBy133(),C={};
 	RK.forEach(r=>{const L=city?local133(W,r,city):(W.by[r]||[]),p=!city||city==="Los Angeles"?(pool[r]||0):0;C[r]={w:L.length,p,n:L.length+p,far:city?(W.by[r]||[]).filter(e=>e.x.city!==city).length:0,fl:floor133(r)};});
@@ -41119,9 +41119,9 @@ function old165(day){const V=v165Fix(),mk=mk165(day),out={fr:[],dead:[],str:[]};
 		alert({ic:"🕯️",imp:onPay(b.id)?1:0,cat:"law",title:`${short22(b.n)} is failing`,lines:[`${b.n}, ${a}, ${String(b.t).toLowerCase()} (${b.place}), is in hospital. The doctors give ${his165(b.n)} until ${ym165(due)}.`,onPay(b.id)?"On our payroll: the seat will change hands. Who sits there next is not ours unless our own man is a rank below.":touch?"We know this official; the seat will change hands.":"The seat will change hands."]});}
 	const R=reg118();if(R){const cities=new Set(["Los Angeles"].concat(typeof ourCities125==="function"?ourCities125():[])),y=Math.floor(day/365.25),V125m=v125Fix().mv,met=v118Fix().met;let ns=0;
 		for(const x of R.rows){if(ns>=V165.old.maxStr)break;if(!cities.has(x.city)||R.ix.get(x.n)!==x||x.out||x.minor||V125m[x.n]||met[x.n]!=null||(G.crew||[]).includes(x.n)||(G.recruits||{})[x.n])continue;
-			if(!["wf","loc","stay","wk","nc"].includes(x.src))continue;const a=(x.age||40)+y;if(a<V165.old.str)continue;
+			if(!["wf","loc","stay","wk","nc"].includes(x.src))continue;const a=yr231(x,40)/* v231 (in place) */;if(a<V165.old.str)continue;
 			if(frac(G.seed,"str165",x.n,mk)>=Math.min(V165.old.capStr,V165.old.pStr*(a-V165.old.str+1)))continue;V125m[x.n]={k:"dead",d:day,until:0,c:x.city,why:"old age"};ns++;out.str.push(x);}
-		if(out.str.length){out.str.forEach(x=>{try{v91Fix().hl.push({d:day,c:x.city,t:"🕯️ "+x.city+": "+x.n+" died of old age, "+((x.age||40)+y)+"."});}catch(e){}});log165("🕯️ "+out.str.map(x=>x.n).join(", ")+" died of old age");}}
+		if(out.str.length){out.str.forEach(x=>{try{v91Fix().hl.push({d:day,c:x.city,t:"🕯️ "+x.city+": "+x.n+" died of old age, "+yr231(x,40)+"."});}catch(e){}});log165("🕯️ "+out.str.map(x=>x.n).join(", ")+" died of old age");}}
 	return out;}
 /* --- 3. our men marry and have children --- */
 const KIDF165=["Sofia","Isabella","Lucia","Gianna","Valentina","Camila","Elena","Mia","Daniela","Rosa","Ana","Chiara"],KIDM165=["Mateo","Luca","Gabriel","Nico","Daniel","Marco","Diego","Leo","Santiago","Adrian","Tomas","Rafael"];
@@ -41129,15 +41129,15 @@ function sur165(n){return String(n).replace(/[“"][^”"]*[”"]\s*/g,"").trim(
 function wedOf165(n){const W=((G.v125||{}).par||{}).wed||{};if(W[n])return W[n];for(const a in W)if(W[a].to===n)return {to:a,d:W[a].d};return null;}
 function fam165(day){const V=v165Fix(),mk=mk165(day),R=reg118(),P=v125Fix().par,y=Math.floor(day/365.25),out={wed:[],kid:[]};if(!R)return out;
 	const taken=new Set();Object.keys(P.wed).forEach(a=>{taken.add(a);taken.add(P.wed[a].to);});const met=v118Fix().met;
-	ours165().forEach(n=>{if(out.wed.length)return;if(taken.has(n)||(typeof fp44==="function"&&fp44(n)))return;const a=age44(n);if(a<V165.fam.wed[0]||a>V165.fam.wed[1])return;
+	fam231()/* v231 (in place) */.forEach(n=>{if(out.wed.length)return;if(taken.has(n)||!free231(n,day)||(typeof fp44==="function"&&fp44(n)))return;const a=age44(n);if(a<V165.fam.wed[0]||a>age231(n))return;
 		if(frac(G.seed,"wed165",n,mk)>=V165.fam.pWed)return;const me=R.ix.get(n),city=(me&&me.city)||"Los Angeles",g=gender53(n);
-		const C=R.rows.filter(x=>x.city===city&&R.ix.get(x.n)===x&&!x.out&&!x.minor&&["wf","loc","stay","wk"].includes(x.src)&&x.g&&x.g!==g&&!taken.has(x.n)&&met[x.n]==null&&!(G.crew||[]).includes(x.n)&&Math.abs((x.age||30)+y-a)<=V165.fam.gap);
+		const C=R.rows.filter(x=>x.city===city&&R.ix.get(x.n)===x&&!x.out&&!x.minor&&["wf","loc","stay","wk"].includes(x.src)&&x.g&&x.g!==g&&!taken.has(x.n)&&met[x.n]==null&&!(G.crew||[]).includes(x.n)&&x.tag!=="priest"&&Math.abs(yr231(x,30)-a)<=V165.fam.gap);
 		if(!C.length)return;const x=C[Math.floor(frac(G.seed,"wedw165",n,mk)*C.length)];P.wed[n]={to:x.n,d:day};taken.add(n);taken.add(x.n);out.wed.push([n,x.n]);
 		alert({ic:"💍",imp:0,cat:"crew",title:short22(n)+" married "+short22(x.n),lines:[`${n} married ${x.n} (${x.tag?TBY118[x.tag]?TBY118[x.tag].n.toLowerCase():x.tag:"of "+city}) at the parish. Bone 17 sent flowers.`]});log165("💍 "+n+" married "+x.n);});
-	ours165().forEach(n=>{if(out.kid.length)return;const W=wedOf165(n);if(!W||day-W.d<V165.fam.kidAfter)return;const K=V.kids[n]||[];if(K.length>=V165.fam.kidMax)return;const a=age44(n);if(a<V165.fam.kidAge[0]||a>V165.fam.kidAge[1])return;
+	fam231()/* v231 (in place) */.forEach(n=>{if(out.kid.length)return;const W=mate231(n);if(!W||day-W.d<V165.fam.kidAfter)return;const K=V.kids[n]||[];const a=age44(n);if(a<V165.fam.kidAge[0]||a>V165.fam.kidAge[1])return;
 		if(K.length&&day-K[K.length-1].d<V165.fam.kidAfter)return;if(frac(G.seed,"kid165",n,mk)>=V165.fam.pKid)return;const g=frac(G.seed,"kidg165",n,mk)<.5?"m":"f",L=g==="m"?KIDM165:KIDF165;
-		const i0=Math.floor(frac(G.seed,"kidn165",n,mk)*L.length),sn=sur165(n);let f=null;for(let i=0;i<L.length&&!f;i++){const c=L[(i0+i)%L.length];if(!K.some(k=>k.f===c)&&!R.ix.has(c+" "+sn))f=c;}if(!f)return;K.push({g,f,d:day,mo:W.to});V.kids[n]=K;out.kid.push([n,f,g]);
-		alert({ic:"👶",imp:0,cat:"crew",title:`${short22(n)} has a ${g==="m"?"son":"daughter"}`,lines:[`${f} ${sur165(n)}, born ${fmtDate(day)} to ${n} and ${W.to}. Family only: a child never comes near the business.`]});log165("👶 "+f+" "+sur165(n)+" born to "+n);});
+		const i0=Math.floor(frac(G.seed,"kidn165",n,mk)*L.length),sn=sur231(n,W.to);let f=null;for(let i=0;i<L.length&&!f;i++){const c=L[(i0+i)%L.length];if(!K.some(k=>k.f===c)&&!R.ix.has(c+" "+sn)&&free230(c+" "+sn))f=c;}if(!f)return;K.push(sn===sur165(n)?{g,f,d:day,mo:W.to}:{g,f,d:day,mo:W.to,sn});V.kids[n]=K;out.kid.push([n,f,g]);
+		alert({ic:"👶",imp:0,cat:"crew",title:`${short22(n)} has a ${g==="m"?"son":"daughter"}`,lines:[`${f} ${sn}, born ${fmtDate(day)} to ${n} and ${W.to}. Family only: a child never comes near the business.`]});log165("👶 "+f+" "+sn+" born to "+n);});
 	return out;}
 /* --- 4. memory --- */
 function mem165(n,k,amt,t){if(!n||!G)return;const V=v165Fix(),M=V.mem[n]=V.mem[n]||{f:0,s:0,ev:[]};M[k]=(M[k]||0)+amt;M.ev.push({d:Math.floor(G.t),k,t});if(M.ev.length>5)M.ev.splice(0,M.ev.length-5);}
@@ -41175,9 +41175,9 @@ function box165(n){const V=G.v165;if(!V)return "";const M=V.mem[n],R=V.rt[n],A=V
 	if(R&&R.st==="ask")h.push(`<div class="rt165">🪑 <b>Asks to retire</b> (${R.a}, since ${ym165(R.d)}) <button class="btn gold" data-rt165="go|${esc(n)}">🕊️ LET ${gender53(n)==="f"?"HER":"HIM"} GO</button> <button class="btn ghost" data-rt165="keep|${esc(n)}">🙏 ONE MORE YEAR</button></div>`);
 	if(A&&A.st==="open")h.push(`<div class="rt165">🙏 <b>Asks ${money(A.amt)}</b> ${esc(A.what)} <button class="btn gold" data-ak165="${esc(n)}">GRANT</button> <button class="btn ghost" data-an165="no|${esc(n)}">REFUSE</button></div>`);
 	if(F)h.push(`<div>🕯️ <b>Failing</b> — in hospital, the doctors give ${his165(n)} until ${ym165(F.due)}</div>`);
-	if(W||(K&&K.length))h.push(`<div>💍 ${W?"Married to <b>"+esc(W.to)+"</b> since "+ym165(W.d):""}${K&&K.length?(W?" · ":"")+"👶 "+K.map(k=>esc(k.f)+" ("+ym165(k.d)+")").join(", "):""}</div>`);
+	if(W||(K&&K.length))h.push(`<div>${W?"💍 Married to <b>"+esc(W.to)+"</b> since "+ym165(W.d):""}${K&&K.length?(W?" · ":"")+"👶 "+K.map(k=>esc(k.f)+" ("+ym165(k.d)+")").join(", "):""}</div>`);
 	if(M&&(M.f||M.s||M.ev.length))h.push(`<div>🧠 Remembers: <b class="ok">${M.f||0} favour${M.f===1?"":"s"}</b> · <b class="bad">${M.s||0} slight${M.s===1?"":"s"}</b> — ${M.ev.slice(-3).reverse().map(e=>esc(e.t)+" ("+ym165(e.d)+")").join("; ")}</div>`);
-	if(V.gone[n])h.push(`<div>🕊️ Retired ${ym165(V.gone[n].d)}</div>`);
+	if(V.gone[n])h.push(`<div>${V.gone[n].k==="died"?"🕯️ Died":"🕊️ Retired"} ${ym165(V.gone[n].d)}</div>`);
 	return h.length?`<div class="mm165"><h4>🧠 Lives on ${ii(HOW165)}</h4>${h.join("")}</div>`:"";}
 /* the box heads both tabs of the file's FAMILY · RELATIONS frame (famTab49 / relTab49 wrappers), so a tab switch keeps it */
 {const _f=famTab49;famTab49=function(n){const r=_f.apply(this,arguments);try{if(!MAPWIN)return box165(n)+r;}catch(e){console.warn("v165",e);}return r;};
@@ -46777,18 +46777,18 @@ function free230(n){try{const R=reg118();return !(R&&R.ix.has(n))&&!G.fam22.p[n]
 function doing230(k){const T=TBY118[k.tag];return k.st==="kid"?(kAge230(k)<6?"At home":"At school"):k.st==="ask"?"Waits for our word":k.st==="col"?"At college until "+ym165(k.gr):k.st==="crew"?"With Bone 17":T?T.n:"Works in the city";}
 /* the children are written down when their father is ours: from the family in his file, and those born since (v165) */
 function note230(){if(MAPWIN||!G||BUILD118)return;const V=v230Fix(),t=Math.floor(G.t);
-	ours165().forEach(f=>{if(fp44(f)||V.k[f]&&!V.sn[f]&&kAge230(V.k[f])<18)return;const w=wedOf165(f);
+	fam231()/* v231 (in place) */.forEach(f=>{if(fp44(f)||V.k[f]&&!V.sn[f]&&kAge230(V.k[f])<18)return;const w=wedOf165(f);
 		if(!V.sn[f]){V.sn[f]=1;const F=famOf41(f)||[],mo=(F.find(x=>x.rel==="Spouse")||{}).n||"",fa=age44(f);let i=0;
 			F.filter(x=>/hild/.test(x.rel)).forEach(x=>{const a=Math.max(0,Math.min(x.age,fa-V230.gap-2*i));if(a>=18)return;i++;const g=gender53(x.n),sn=x.n.split(" ").slice(1).join(" "),L=g==="f"?KIDF165:KIDM165;let n=x.n;
-				if(!free230(n)){n="";const s=Math.floor(frac(G.seed,"kn230",f,i)*L.length);for(let j=0;j<L.length&&!n;j++){const c=L[(s+j)%L.length]+" "+sn;if(free230(c))n=c;}}if(!n)return;
+				if(!free230(n)||F.some(y=>y!==x&&y.n===n)/* v231 (in place): a mother and a daughter never share a name */){n="";const s=Math.floor(frac(G.seed,"kn230",f,i)*L.length);for(let j=0;j<L.length&&!n;j++){const c=L[(s+j)%L.length]+" "+sn;if(free230(c))n=c;}}if(!n)return;
 				V.k[n]={o:x.i+":"+x.s230[0],f,b:Math.floor(t-a*365.25-frac(G.seed,"bd230",n)*365),g,m:mo,st:"kid"};});}
-		((G.v165&&G.v165.kids[f])||[]).forEach(c=>{const n=c.f+" "+sur165(f);if(!V.k[n]&&!G.crew.includes(n))V.k[n]={o:"",f,b:c.d,g:c.g,m:c.mo||(w&&w.to)||"",st:"kid"};});});
+		((G.v165&&G.v165.kids[f])||[]).forEach(c=>{const n=c.f+" "+(c.sn||sur165(f));if(!V.k[n]&&!G.crew.includes(n))V.k[n]={o:"",f,b:c.d,g:c.g,m:c.mo||(w&&w.to)||"",st:"kid"};});});
 	/* a father who walked away took his children with him; the children of the dead and the retired stay ours to look after */
-	Object.keys(V.k).forEach(n=>{const k=V.k[n];if(k.st==="kid"&&!G.crew.includes(k.f)&&!(G.v165&&G.v165.gone[k.f])&&crewStatus(k.f)!=="dead"){delete V.k[n];delete V.sn[k.f];}});}
+	Object.keys(V.k).forEach(n=>{const k=V.k[n];if(k.st==="kid"&&!G.crew.includes(k.f)&&!V.k[k.f]&&!G.crew.includes(k.m)&&!(G.v165&&G.v165.gone[k.f])&&crewStatus(k.f)!=="dead"){delete V.k[n];delete V.sn[k.f];}});}
 function grow230(day){const V=v230Fix();if(dateOf(day).m===0){const M=offs230();Object.keys(V.of).forEach(n=>{if(!M.has(n))delete V.of[n];});}
 	Object.keys(V.k).forEach(n=>{const k=V.k[n];
 	if(k.st==="kid"&&kAge230(k)>=18){k.st="ask";k.d=day;const h=hope230(k),w=wish230(n);log230(`${n} turned 18.`);
-		alert({ic:"🎂",imp:1,cat:"crew",title:`${short22(n)} is 18 — your word`,lines:[`${short22(k.f)} brings ${k.g==="f"?"his daughter":"his son"} to you.`.replace(/his (daughter|son)/,(gender53(k.f)==="f"?"her":"his")+" $1")+` ${n} wishes ${WS230[w]}${h==="out"?`; the ${pa230(k)} hopes for a life far from ours.`:`; the ${pa230(k)} would be proud to see the name with us.`}`,"Family & Crew › Family › Next Generation. It waits for you."]});}
+		alert({ic:"🎂",imp:1,cat:"crew",title:`${short22(n)} is 18 — your word`,lines:[dead231(k.f)?`The ${pa230(k)}, ${short22(k.f)}, is dead; the ${kid230(k)} comes to you alone.`+` ${n} wishes ${WS230[w]}.`:`${short22(k.f)} brings ${k.g==="f"?"his daughter":"his son"} to you.`.replace(/his (daughter|son)/,(gender53(k.f)==="f"?"her":"his")+" $1")+` ${n} wishes ${WS230[w]}${h==="out"?`; the ${pa230(k)} hopes for a life far from ours.`:`; the ${pa230(k)} would be proud to see the name with us.`}`,"Family & Crew › Family › Next Generation. It waits for you."]});}
 	if(k.st==="col"&&day>=k.gr){k.st="job";k.deg=1;k.tag=COL230[Math.floor(frac(G.seed,"deg230",n)*COL230.length)];k.d=day;try{if(RG118)RG118.k="";}catch(e){}v118Fix().met[n]=day;const T=TBY118[k.tag];log230(`${n} came back from college: ${T.n.toLowerCase()}.`);
 		alert({ic:"🎓",imp:0,cat:"crew",title:`${short22(n)} has a degree`,lines:[`${n}, ${kid230(k)} of ${k.f}, is ${/^[aeiou]/i.test(T.n)?"an":"a"} ${T.n.toLowerCase()} now, and knows who paid for it. Influence +${n228(V230.m.deg)} every month.`]});}});}
 function join230(n){const V=v230Fix(),k=V.k[n];if(!k||G.crew.includes(n)||kAge230(k)<18)return false;const R=(G.recruits||{})[k.f]||{},P=CREWSTATS[k.f]||R.st||[3,3,3,3],w=wish230(n)==="crew",J=V230.join,st=[0,1,2,3].map(i=>clamp(Math.round((P[i]||2)*J.cap+frac(G.seed,"sk230",n,i)*1.5),1,8)),sum=st.reduce((a,b)=>a+b,0);
@@ -46806,15 +46806,15 @@ function word230(n,c){if(MAPWIN){toast("Do this in the main window.");return fal
 	k.d=day;k.w=c;const t=what==="crew"?"joined us":c==="col"?"goes to college":"is "+(/^[aeiou]/i.test(TBY118[k.tag].n)?"an ":"a ")+TBY118[k.tag].n.toLowerCase()+" now";log230(`${n} ${t}${c==="own"?", by their own choice":late?", after all":""}.`);toast(`${short22(n)} ${t}.`);return true;}
 /* grown children with a job stand in the Registry: a tag, a street, a face, and a tie with the parent seen from both sides */
 SRC118.add("gen");
-function regAdd230(R){R.k230=1;R.g230=new Map();const V=G.v230;if(!V)return;Object.keys(V.k).forEach(n=>{const k=V.k[n];if(k.st!=="job"&&k.st!=="crew")return;let L=R.g230.get(k.f);if(!L)R.g230.set(k.f,L=[]);L.push(n);if(k.st!=="job"||R.ix.has(n)||kAge230(k)<18)return;
+function regAdd230(R){R.k230=1;R.g230=new Map();const V=G.v230;if(!V)return;Object.keys(V.k).forEach(n=>{const k=V.k[n];if(k.st!=="job"&&k.st!=="crew")return;[k.f,k.m].forEach(p=>{if(!p)return;let L=R.g230.get(p);if(!L)R.g230.set(p,L=[]);L.push(n);});/* v231 (in place): both parents */if(k.st!=="job"||R.ix.has(n)||kAge230(k)<18)return;
 		const u=((G.recruits||{})[k.f]||{}).home||"sla";let street="";try{const S=streets91(u);street=S[hstr(n)%S.length]||"";}catch(e){}
 		const row={n,src:"gen",tag:k.tag||"clerk",city:"Los Angeles",unit:u,street,g:k.g,e:e230(k),age:Math.floor(-k.b/365.25)||1,id:"gen:"+n,ref:k,ctry:USA23};R.rows.push(row);R.ix.set(n,row);let T=R.byTag.get(row.tag);if(!T)R.byTag.set(row.tag,T=[]);T.push(row);});}
 {const _r=reg118;reg118=function(){const R=_r.apply(this,arguments);try{if(R&&!R.k230&&!BUILD118)regAdd230(R);}catch(e){console.warn("v230 registry",e);}return R;};}
 {const _p=pkey118;pkey118=function(x){return x&&x.src==="gen"?"":_p.apply(this,arguments);};const _w=wkey118;wkey118=function(x){return x&&x.src==="gen"?"":_w.apply(this,arguments);};}
 const EVN230=[["{A} and {B} keep the same seat free at every Sunday table.","the seat at the Sunday table"],["{A} and {B} rebuilt an old car together, one summer, badly.","the summer of the old car"],["{A} and {B} did not speak for a year, and then never missed a day.","the year they did not speak"],["{A} carried the coffin with {B} when the grandmother died.","the grandmother's funeral"]];
 {const _t=ties118;ties118=function(n){const L=_t.apply(this,arguments);try{const R=RG118,V=G.v230;if(!R||!V||!L||L.x230||BUILD118)return L;L.x230=1;const add=(x,k)=>{const r=R.ix.get(x);if(r&&!r.minor&&!L.some(t=>t.x===x))L.push(tie125(n,x,"family","gen230",k.b,EVN230));};
-	const k=V.k[n];if(k&&(k.st==="job"||k.st==="crew")&&R.ix.has(n))add(k.f,k);((R.g230&&R.g230.get(n))||[]).forEach(c=>add(c,V.k[c]));}catch(e){}return L;};}
-{const _h=how118;how118=function(n,t){try{if(t&&t.ctx==="gen230"){const V=G.v230.k,a=V[n]&&V[n].f===t.x?n:t.x,k=V[a];return `${short22(a)} is the ${kid230(k)} of ${short22(k.f)}.`;}}catch(e){}return _h.apply(this,arguments);};}
+	const k=V.k[n];if(k&&(k.st==="job"||k.st==="crew")&&R.ix.has(n)){add(k.f,k);if(k.m)add(k.m,k);}((R.g230&&R.g230.get(n))||[]).forEach(c=>add(c,V.k[c]));}catch(e){}return L;};}
+{const _h=how118;how118=function(n,t){try{if(t&&t.ctx==="gen230"){const V=G.v230.k,a=V[n]&&(V[n].f===t.x||V[n].m===t.x)?n:t.x,k=V[a];return `${short22(a)} is the ${kid230(k)} of ${short22(a===n?t.x:n)}.`;}}catch(e){}return _h.apply(this,arguments);};}
 {const _r=role75;role75=function(n){try{if(!BUILD118){const R=rg118(n);if(R&&R.src==="gen"){const T=TBY118[R.tag];if(T&&T.face)return T.face;}}}catch(e){}return _r.apply(this,arguments);};}
 function bg230(n){const V=G.v230,k=V&&V.k[n];if(!k||(k.st!=="job"&&k.st!=="crew"))return "";const fe=k.g==="f",He=fe?"She":"He",he=fe?"she":"he",his=fe?"her":"his",T=TBY118[k.tag],h=hope230(k),w=wish230(n),r=rng(G.seed+"|bg230|"+n);
 	return [`${n} is the ${kid230(k)} of ${k.f}${k.m?" and "+k.m:""}, born ${fmtDate(born230(k),1)}.`,
@@ -46825,13 +46825,13 @@ function bg230(n){const V=G.v230,k=V&&V.k[n];if(!k||(k.st!=="job"&&k.st!=="crew"
 		pick(r,[`${He} knows exactly who opened the door, and says so when it matters.`,`${He} owes the house one, and is the kind who pays.`,`${He} never asks where the money came from.`])].join(" ");}
 {const _b=bg76;bg76=function(n){try{if(!BUILD118){const s=bg230(n);if(s)return s;}}catch(e){}return _b.apply(this,arguments);};}
 /* every month: those with a degree bring influence, those in honest work respect (v228's two purses) */
-function done230(deg){const V=G.v230;return V?Object.keys(V.k).filter(n=>V.k[n].st==="job"&&!!V.k[n].deg===deg&&out125(n)!=="dead"):[];}
+function done230(deg){const V=G.v230;return V?Object.keys(V.k).filter(n=>V.k[n].st==="job"&&!!V.k[n].deg===deg&&!dead231(n)):[];}
 {const _m=mon228;mon228=function(){const M=_m.apply(this,arguments);try{const a=done230(true).length,b=done230(false).length;if(a)M.i.push({ic:"🎓",t:"Children of our people with a degree",n:a,v:a*V230.m.deg});if(b)M.r.push({ic:"🔧",t:"Children of our people in honest work",n:b,v:b*V230.m.job});}catch(e){}return M;};}
 /* ---------- 3. the old heads ---------- */
 WHY118B.passed="died of old age";WHY118B.retired="too old, stepped down";
 function heads230(day){const T=trees118b();if(!T)return 0;const V=v230Fix(),O=V230.old,mk=mk125(day);let m=0;
 	const ids=Object.keys(T.o),s=Math.floor(frac(G.seed,"hd230",mk)*ids.length);
-	for(const id of ids.slice(s).concat(ids.slice(0,s))){const B=T.o[id];for(let i=0;i<B.seats.length;i++){const k=holder118b(B,i);if(k<0)continue;const P=pers118b(B,k);if(!P||P.cid||!P.n)continue;const a=P.pid?age44(P.n):P.age+yrs230(P.d);if(a<O.from||frac(G.seed,"old230",id+"#"+k,mk)>=Math.min(O.cap,O.p*(a-O.from+1)))continue;
+	for(const id of ids.slice(s).concat(ids.slice(0,s))){const B=T.o[id];for(let i=0;i<B.seats.length;i++){const k=holder118b(B,i);if(k<0)continue;const P=pers118b(B,k);if(!P||P.cid||!P.n)continue;const a=P.pid?age44(P.n):ageTree231(P,B.seats[i].r===0)/* v231 (in place) */;if(a<O.from||frac(G.seed,"old230",id+"#"+k,mk)>=Math.min(O.cap,O.p*(a-O.from+1)))continue;
 			const top=B.seats[i].r===0;if(!top&&m>=O.max)continue;m++;leave230(B,i,k,P,a,day);}}
 	return m;}
 function leave230(B,i,k,P,a,day){const V=v230Fix(),O=V230.old,top=B.seats[i].r===0,why=frac(G.seed,"why230",B.id+"#"+k)<O.dead?"passed":"retired",L=cands118b(B,i);vacate118b(B,i,why,day);if(P.pid)G.ppl[P.pid]=why;if(!top)return why;
@@ -46852,7 +46852,7 @@ function city230(day){const V=v230Fix(),W=v125Fix(),r=rng(G.seed+"|city230|"+mk1
 	q.forEach(([city,tag,o])=>{const c=newcomer125(city,r,day,tag);if(!c)return;c.a0=V230.nc.age[0]+Math.floor(r()*(V230.nc.age[1]-V230.nc.age[0]+1))-yrs230(0);(by[city]=by[city]||[]).push(c);log125(`🌱 ${c.n} took over from ${o} in ${city}`);});
 	Object.keys(by).forEach(c=>{try{v91Fix().hl.push({d:day,c,t:"🌱 "+c+": a younger hand — "+by[c].map(x=>x.n+", "+(TBY118[x.tag]||{n:"a new face"}).n.toLowerCase()).join(" · ")});}catch(e){}});
 	/* the very old of the open cities (v165 looks after ours) */
-	const R=reg118(),S=V230.str,met=v118Fix().met,open=new Set(openCities125()),y=yrs230(0);let n=0;if(R)for(const x of R.rows){if(n>=S.max)break;if(!open.has(x.city)||!["wf","loc","stay","wk","nc"].includes(x.src)||x.out||x.minor||W.mv[x.n]||met[x.n]!=null||G.crew.includes(x.n)||R.ix.get(x.n)!==x)continue;const a=(x.age||40)+y;if(a<S.from||frac(G.seed,"str230",x.n,mk125(day))>=Math.min(S.cap,S.p*(a-S.from+1)))continue;W.mv[x.n]={k:"dead",d:day,until:0,c:x.city,why:"old age"};x.out="dead";n++;}
+	const R=reg118(),S=V230.str,met=v118Fix().met,open=new Set(openCities125()),y=yrs230(0);let n=0;if(R)for(const x of R.rows){if(n>=S.max)break;if(!open.has(x.city)||!["wf","loc","stay","wk","nc"].includes(x.src)||x.out||x.minor||W.mv[x.n]||met[x.n]!=null||G.crew.includes(x.n)||R.ix.get(x.n)!==x)continue;const a=yr231(x,40)/* v231 (in place) */;if(a<S.from||frac(G.seed,"str230",x.n,mk125(day))>=Math.min(S.cap,S.p*(a-S.from+1)))continue;W.mv[x.n]={k:"dead",d:day,until:0,c:x.city,why:"old age"};x.out="dead";n++;}
 	if(R)Object.keys(W.mv).forEach(m=>{const z=W.mv[m];if(z.d!==day||z.k==="jail")return;const x=R.ix.get(m);if(x&&x.tag&&x.tag!=="recruit"&&!V.q.some(q=>q[2]===m))V.q.push([z.c||x.city,x.tag,m]);});
 	if(V.q.length>40)V.q.length=40;try{if(RG118)RG118.k="";}catch(e){}return n;}
 function tick230(day){if(MAPWIN||!G||!W2||!W2.bribes)return;const V=G.v230;if(dateOf(day).d!==1){if(V&&Object.keys(V.k).length&&day%7===0)note230();return;}
@@ -46865,7 +46865,7 @@ KIND117.gn230={sp:"crew",st:"DECIDED",c:"i",v:["{a} is eighteen, {L}. The family
 {const _i=items117;items117=function(x){try{if(kOf117(x)==="gn230")return asks230().map(n=>it117("gn230:"+n,"🎂",short22(n),`${kid230(G.v230.k[n])} of ${short22(G.v230.k[n].f)}`,{go:{tab:"crew",sec:"Next Generation",sel:[`.view.page.on [data-kn230="${n}"]`],txt:"Give your word"}}));}catch(e){}return _i.apply(this,arguments);};}
 /* ---------- 6. the page ---------- */
 function pic230(n,k){return kAge230(k)<18?`<span class="ph230">${kAge230(k)<3?"👶":k.g==="f"?"👧":"👦"}</span>`:`<span class="pic230" data-p24="${esc(n)}">${face75(n)}</span>`;}
-function page230(){note230();const V=v230Fix(),K=Object.keys(V.k),of=s=>K.filter(n=>V.k[n].st===s),ask=of("ask"),kid=of("kid").sort((a,b)=>V.k[a].b-V.k[b].b),now=K.filter(n=>["col","job","crew"].includes(V.k[n].st)).sort((a,b)=>(V.k[b].d||0)-(V.k[a].d||0)),T=trees118b();
+function page230(){note230();const V=v230Fix(),K=Object.keys(V.k),of=s=>K.filter(n=>V.k[n].st===s),ask=of("ask"),kid=of("kid").sort((a,b)=>V.k[a].b-V.k[b].b),now=K.filter(n=>["col","job","crew"].includes(V.k[n].st)&&!dead231(n)).sort((a,b)=>(V.k[b].d||0)-(V.k[a].d||0)),T=trees118b();
 	const show=Math.max(9,V230.show-6*Math.min(4,ask.length)),heads=[];if(T)Object.values(T.o).forEach(B=>{const k=holder118b(B,0);if(k<0||!(fac118b(B.id)||known118b(B,k,0)))return;const P=pers118b(B,k);if(P&&P.n)heads.push({n:P.n,t:B.n,a:age44(P.n)});});heads.sort((a,b)=>b.a-a.a);
 	const box=(n,s)=>{const k=V.k[n];return `<div class="kb230" data-kn230="${esc(n)}" data-tip="${esc(`${n}, ${kid230(k)} of ${k.f}${k.m?" and "+k.m:""}. Born ${fmtDate(born230(k),1)}.`+(k.st==="kid"?" Family only until 18.":""))}">${pic230(n,k)}<span><b${kAge230(k)>=18&&k.st!=="ask"?` data-p24="${esc(n)}"`:""}>${esc(short22(n))}</b><small>${s}</small></span></div>`;};
 	let h=head10("crew","Family & Crew","The next generation: the children of our people. Family only until eighteen; then the father brings them to you, and your word decides.");
@@ -46880,13 +46880,147 @@ function bind230(){try{v10Common("crew");}catch(e){}$$("#v-crew [data-g230]").fo
 addSec26("crew","Family","Next Generation");extPage26("crew","Next Generation",()=>page230(),bind230);ICON26["Next Generation"]="🌱";
 DEAL72.push(["#v-crew [data-g230^='col|']",b=>{const n=b.dataset.g230.slice(4),k=(G.v230||{k:{}}).k[n];if(!k||no230(n,"col"))return null;return {ic:"🎓",kick:"FOUR YEARS OF COLLEGE",title:n,who:n,lines:[["Four years of college",V230.fee]],pay:V230.fee,tiles:[["The "+pa230(k),"loyalty +"+V230.loy.col],["Back in",ym165(Math.floor(G.t+V230.col*365.25))],["Then every month","influence +"+n228(V230.m.deg)]],ok:"PAY FOR IT"};}]);
 /* the father's file: his children with their age; a grown child's file: the parents */
-{const _f=famTab49;famTab49=function(n){const r=_f.apply(this,arguments);try{if(MAPWIN||!G.v230)return r;const V=G.v230.k,K=Object.keys(V).filter(x=>V[x].f===n),me=V[n];if(!K.length&&!me)return r;const l=x=>kAge230(V[x])>=18&&V[x].st!=="ask"?`<b class="lnk" data-p24="${esc(x)}">${esc(short22(x))}</b>`:`<b>${esc(short22(x))}</b>`;
+{const _f=famTab49;famTab49=function(n){const r=_f.apply(this,arguments);try{if(MAPWIN||!G.v230)return r;const V=G.v230.k,K=Object.keys(V).filter(x=>V[x].f===n||V[x].m===n),me=V[n];if(!K.length&&!me)return r;const l=x=>kAge230(V[x])>=18&&V[x].st!=="ask"?`<b class="lnk" data-p24="${esc(x)}">${esc(short22(x))}</b>`:`<b>${esc(short22(x))}</b>`;
 	return `<div class="mm165"><h4>🌱 Generations</h4>${me?`<div>The ${kid230(me)} of <b class="lnk" data-p24="${esc(me.f)}">${esc(me.f)}</b>${me.m?" and <b>"+esc(me.m)+"</b>":""}</div>`:""}${K.length?`<div>${K.sort((a,b)=>V[a].b-V[b].b).map(x=>`${l(x)} (${kAge230(V[x])}) ${esc(doing230(V[x]).toLowerCase())}`).join(" · ")}</div>`:""}</div>`+r;}catch(e){}return r;};}
 const next17_230=()=>{const V=(G.v230||{}).k||{};return Object.keys(V).find(n=>V[n].st==="kid"&&kAge230(V[n])===17)||"";};
 MIS108.push({id:"gn230",ic:"🌱",not:"crew|Next Generation",when:()=>{try{return !asks230().length&&!!next17_230();}catch(e){return false;}},t:()=>{const V=G.v230.k,n=next17_230();return `${short22(n)}, the ${kid230(V[n])} of ${short22(V[n].f)}, is eighteen on ${fmtDate(d18_230(V[n]),1)}. The ${pa230(V[n])} will come to you.`;},go:()=>manage("crew","Next Generation")});
-const HOW230="🌱 GENERATIONS. Everybody in the game grows older, one year a year. 👶 The children of our own people have a name, a birthday and a home. Until eighteen they are family only: no file, no job, never a target. At eighteen the father (or the mother) brings them to you, and it waits for your word. 🎓 COLLEGE costs "+money(V230.fee)+" and takes "+V230.col+" years; they come back with a profession, and bring influence +"+n228(V230.m.deg)+" every month. 🔧 HONEST JOB: respect +"+n228(V230.m.job)+" every month. 🩸 WITH US: they join Bone 17 with about two thirds of the parent's skills; loyalty "+(V230.join.base+V230.join.wish)+" if they wished for it, "+(V230.join.base+V230.join.not)+" if not. 🕊️ THEY CHOOSE: they do what they wish for. The parent has a hope too: against it costs "+Math.abs(V230.loy.against)+" loyalty. 👑 A rival head of "+V230.old.from+" or more may die or step down: his son takes the chair, or the second man. A new head forgets half of an old quarrel and a quarter of an old friendship. 🏙️ In the cities somebody younger takes the job of everyone who dies or moves away. Professionals, lawyers and specialists work as long as they like. [PROPOSED numbers]";
+const HOW230="🌱 GENERATIONS. Everybody we know grows older, one year a year. 👶 The children of our own people have a name, a birthday and a home. Until eighteen they are family only: no file, no job, never a target. At eighteen the father (or the mother) brings them to you, and it waits for your word. 🎓 COLLEGE costs "+money(V230.fee)+" and takes "+V230.col+" years; they come back with a profession, and bring influence +"+n228(V230.m.deg)+" every month. 🔧 HONEST JOB: respect +"+n228(V230.m.job)+" every month. 🩸 WITH US: they join Bone 17 with about two thirds of the parent's skills; loyalty "+(V230.join.base+V230.join.wish)+" if they wished for it, "+(V230.join.base+V230.join.not)+" if not. 🕊️ THEY CHOOSE: they do what they wish for. The parent has a hope too: against it costs "+Math.abs(V230.loy.against)+" loyalty. 👑 A rival head of "+V230.old.from+" or more may die or step down: his son takes the chair, or the second man. A new head forgets half of an old quarrel and a quarter of an old friendship. 🏙️ In the cities somebody younger takes the job of everyone who dies or moves away. Professionals, lawyers and specialists work as long as they like. [PROPOSED numbers]";
 TUTOR["crew|Next Generation"]=HOW230;
 /* ===================== end v230 ===================== */
+/* ===================== v231 (Session 116): Marriages, and a hundred years ====================================================
+   The owner: "people can marry twice lol, remember to make the family trees just correctly. but then after 100 years the save
+   game will fail right? or do we keep people that we never met not aging?"
+   1. THE CLOCK STARTS WHEN WE MEET. Somebody we never met stays as he is; from the day we meet him he grows older, and one day
+      he dies (end231). Heads of outfits, the parish, our own people and the Virellis always grow older. Nothing is stored for a
+      stranger. Officials, professionals, lawyers and specialists never show more than V231.cap years.
+   2. ONE MARRIAGE AT A TIME, AS MANY AS LIFE BRINGS. The three places a marriage can stand (v44.sp, v125.par.wed, the family in
+      his file) answer as one (partner231). It ends by death or, for our crew, by divorce; a year later they may marry again.
+      Virellis do not divorce; a widow or widower of the family may marry again (v44).
+   3. BABIES: also for those who were married when we hired them, and for the grown children with a life of their own (mate231).
+   4. THE TREE of a person (tree231): both parents, brothers and sisters (half ones too), every marriage with its own children.
+   5. THE SAVE: rivals' men gone for three years and never met are forgotten (trim231).
+   State G.v231 (lazy): c {name: day his clock started}, ex [{a, b, d, e, w dead|div}], h0. [PROPOSED] every number of V231. */
+const V231={div:.0015,loy:-3,wait:365,re:62,kids:90,mom:45,end:[72,24],cap:78,keep:1095};
+const DIE231=new Set(["wf","loc","stay","wk","nc","pre","pool","kin"]);
+function v231Fix(){if(!G.v231)G.v231={};const V=G.v231;V.c=V.c||{};V.ex=V.ex||[];return V;}
+/* ---------- 1. the clock ---------- */
+function end231(n,b){return Math.max(V231.end[0]+Math.floor(V231.end[1]*frac(G.seed,"end231",n)),(b||0)+2);}
+function start231(n,x){const V=G.v231,c=V&&V.c[n];if(c!=null)return c;const m=G.v118&&G.v118.met&&G.v118.met[n];if(m!=null)return m;
+	if(x&&(x.src==="tree"||x.src==="riv")){const F=find118b(n);if(F&&F.i>=0&&F.B.seats[F.i].r===0){const P=pers118b(F.B,F.k);return P&&P.d||0;}}return null;}
+/* a row of the Registry: his age today (fast; the same clock as age44) */
+function yr231(x,d){if(x.src==="par"||x.src==="cous")return x.ref?age88(x.ref):d;if(x.src==="gen")return kAge230(x.ref);const s=start231(x.n,x);return (x.src==="nc"?x.age+Math.floor(((x.ref&&x.ref.d)||0)/365.25):x.age||d)+(s==null?0:yrs230(s));}
+/* a man of an outfit: the head grows older, the others from the day we met them */
+function ageTree231(P,top){const c=G.v231&&G.v231.c[P.n],m=G.v118&&G.v118.met&&G.v118.met[P.n],s=c!=null?c:m!=null?m:top?(P.d||0):null;return P.age+(s==null?0:yrs230(s));}
+/* what the older layers answer, less the years they counted: the age on the day the game (or his seat) began */
+function base231(n,x,a){if(x&&x.src==="nc")return a-(Math.floor((G.t||0)/365.25)-Math.floor(((x.ref&&x.ref.d)||0)/365.25));const t=offs230().get(n);if(t!=null)return a-yrs230(t);
+	if(x&&x.src==="tree"&&x.ref){const B=tree118bOf(x.ref.b),P=B&&pers118b(B,x.ref.k);return a-yrs230(P&&P.d);}return a-yrs230(0);}
+let DD231=new Map(),DDK231="";
+const AGEIN231=age44;
+age44=function(n){const a=AGEIN231.apply(this,arguments);try{if(typeof a!=="number"||!G||BUILD118||!G.fam22||G.fam22.p[n]||(G.v44&&G.v44.su&&G.v44.su[n])||pp88(n))return a;
+	const k=G.v230&&G.v230.k[n];if((G.crew||[]).includes(n))return a;if(k)return Math.min(a,end231(n));if((G.recruits||{})[n]||G.v230&&G.v230.ag[n])return Math.min(a,end231(n,((G.v230&&G.v230.ag[n])||[0])[0]));
+	const x=rg118(n),b=base231(n,x,a),s=start231(n,x),o=b+(s==null?0:yrs230(s));return Math.min(o,x&&DIE231.has(x.src)?end231(n,b):Math.max(b,V231.cap));}catch(e){}return a;};
+/* the day somebody of the cities whose clock runs dies of old age (Infinity: nobody we know) */
+function day231(n,x){const s=start231(n,x);if(s==null||!x||!DIE231.has(x.src))return Infinity;if(DDK231!==String(G.seed)){DDK231=String(G.seed);DD231=new Map();}const k=n+"|"+s;let d=DD231.get(k);if(d==null){const b=base231(n,x,AGEIN231(n));d=s+Math.round((end231(n,b)-b)*365.25);DD231.set(k,d);}return d;}
+{const _g=age88;age88=function(p){const a=_g.apply(this,arguments);if(!G||!p||!p.n)return a;if(p.it||p.fam==="it"){const s=start231(p.n,null);return p.a0+(s==null?0:yrs230(s));}return Math.min(a,end231(p.n,p.a0));};}
+function dead88(p){return !(p.it||p.fam==="it")&&p.a0+yr88()>=end231(p.n,p.a0);}
+/* the Registry: who died of old age steps out */
+function regDead231(R){R.k231=1;const t=G.t,out=x=>{if(x&&!x.out){x.out="dead";x.dead=true;}};[...new Set(Object.keys((G.v231&&G.v231.c)||{}).concat(Object.keys((G.v118&&G.v118.met)||{})))].forEach(n=>{const x=R.ix.get(n);if(x&&!x.out&&DIE231.has(x.src)&&day231(n,x)<=t)out(x);});
+	R.rows.forEach(x=>{if(x.src==="par"&&x.ref&&dead88(x.ref))out(x);else if(x.src==="gen"&&kAge230(x.ref)>=end231(x.n))out(x);});}
+{const _r=reg118;reg118=function(){const R=_r.apply(this,arguments);try{if(R&&!R.k231&&!BUILD118)regDead231(R);}catch(e){console.warn("v231 registry",e);}return R;};}
+function dead231(n){if(!n)return false;const p=fp44(n);if(p)return p.dd!=null;if(!alive165(n))return true;if((G.crew||[]).includes(n))return false;const g=G.v165&&G.v165.gone[n];if(g&&g.k==="died")return true;
+	const A=G.v230,k=A&&A.k[n];if(k)return kAge230(k)>=end231(n);if(g||A&&A.ag[n]||(G.recruits||{})[n])return age44(n)>=end231(n,((A&&A.ag[n])||[0])[0]);const x=rg118(n);return !!x&&(x.out==="dead"||x.dead===true);}
+/* every month: those we met since, the heads of the outfits, both sides of a marriage */
+function note231(day){const V=v231Fix(),R=reg118(),met=v118Fix().met;if(!R)return;const set=(n,d)=>{if(V.c[n]==null)V.c[n]=Math.floor(d);};
+	R.rows.forEach(x=>{if(V.c[x.n]!=null||met[x.n]!=null||["fam","crew","gen","par","sp"].includes(x.src)||R.ix.get(x.n)!==x||!met118(x))return;set(x.n,day);});
+	try{sp46().forEach(s=>{if(V.c[s.n]==null&&(spSt46(s.id)||{}).st==="here")set(s.n,day);});}catch(e){}
+	const T=trees118b();if(T)Object.values(T.o).forEach(B=>{const k=holder118b(B,0);if(k<0)return;const P=pers118b(B,k);if(P&&P.n)set(P.n,V.h0?day:P.d||0);});V.h0=1;
+	const W=v125Fix().par.wed;Object.keys(W).forEach(a=>{const b=W[a].to;[[a,b],[b,a]].forEach(([n,o])=>{const x=R.ix.get(n);if(!x||!DIE231.has(x.src))return;if(ours231(o)&&met[n]==null)met[n]=W[a].d;set(n,W[a].d);});});}
+/* ---------- 2. marriages ---------- */
+function ours231(n){return n!=="Luis Virelli"&&((G.crew||[]).includes(n)||!!(G.v230&&(G.v230.k[n]||G.v230.ag[n]))||!!(G.v165&&G.v165.gone[n]));}
+/* our crew, and the grown children with a life of their own */
+function fam231(){const V=G.v230;return ours165().concat(V?Object.keys(V.k).filter(n=>V.k[n].st==="job"&&!G.crew.includes(n)&&!dead231(n)):[]);}
+{const _s=spouse44;spouse44=function(n){const s=_s.apply(this,arguments);if(s&&!dead231(s))return s;if(BUILD118||!G||!G.v125)return "";const W=wedOf165(n);return W&&!dead231(W.to)?W.to:"";};}
+function ex231(n){return ((G.v231&&G.v231.ex)||[]).filter(u=>u.a===n||u.b===n);}
+/* the family in his file: the old die, a marriage that ended is a former one, and a second husband never stands beside the first */
+{const _f=famOf41;famOf41=function(n){const F=_f.apply(this,arguments);try{if(!F||!G)return F;if(G.v230&&G.v230.k[n])return [];const y=yrs230(0);let hide=null;const nm=new Set();F.forEach(x=>{const s=x.s230;if(!s||G.v230&&G.v230.k[x.n]){nm.add(x.n);return;}/* two people of one family never carry the same name */if(nm.has(x.n)&&/Parent|Sibling/.test(s[2])){const w=x.n.split(" ");x.n=[w[0],"ABCDEFGHJKLMNPRSTW"[hstr(n+x.i)%18]+"."].concat(w.slice(1)).join(" ");REL41.set(x.n,{of:n,rel:s[2]});}nm.add(x.n);const e=end231(x.n+"|"+n,s[1]);x.late=s[1]+y>=e;if(x.late)x.age=e;
+		if(s[2]==="Spouse"){const u=ex231(n).find(q=>q.b===x.n);x.rel=u&&u.w==="div"?"Former spouse":x.late||u?"Late spouse":"Spouse";if(x.rel==="Spouse"&&!famOf41.busy){famOf41.busy=1;try{if(spouse44(n))hide=x;}finally{famOf41.busy=0;}}}});
+	return hide?F.filter(x=>x!==hide):F;}catch(e){}return F;};}
+function out231(n){if(fp44(n))return null;try{return (famOf41(n)||[]).find(x=>x.rel==="Spouse")||null;}catch(e){return null;}}
+function partner231(n){const s=spouse44(n);if(s)return s;const o=out231(n);return o?o.n:"";}
+function free231(n,day){if(partner231(n)||(typeof dating44==="function"&&dating44(n)))return false;const L=ex231(n);return !L.length||day-Math.max(...L.map(u=>u.e))>=V231.wait;}
+function age231(n){return ex231(n).length?V231.re:V165.fam.wed[1];}
+/* a couple that may have a child this month: {to, d}; when both are ours only one of them is asked */
+function mate231(n){if(fp44(n))return null;const s=spouse44(n),o=s?null:out231(n),to=s||(o&&o.n);if(!to||fp44(to)||gender53(to)===gender53(n))return null;if(ours231(to)&&to<n)return null;
+	const W=wedOf165(n),V=v230Fix().k,ma=gender53(n)==="f"?age44(n):o?o.age:age44(to);if(ma>V231.mom||kids231(n).length>=V165.fam.kidMax+(ex231(n).length?1:0)||Object.keys(V).filter(x=>V[x].st==="kid").length>=V231.kids)return null;
+	return {to,d:W&&W.to===to?W.d:((G.recruits||{})[n]||{}).day||0};}
+/* the child carries the father's name */
+function sur231(n,to){return sur165(gender53(n)==="f"&&gender53(to)==="m"?to:n);}
+function part231(a,b,w,day){const V=v231Fix(),W=v125Fix().par.wed;let d=null;[[a,b],[b,a]].forEach(([x,y])=>{if(W[x]&&W[x].to===y){d=W[x].d;delete W[x];}if(G.v44&&G.v44.sp[x]===y)delete G.v44.sp[x];});if(!V.ex.some(u=>u.a===a&&u.b===b))V.ex.push({a,b,d,e:day,w});
+	if(V.ex.length>900){const i=V.ex.findIndex(u=>!ours231(u.a)&&!ours231(u.b));if(i>=0)V.ex.splice(i,1);}try{if(RG118)RG118.k="";FC88=null;}catch(e){}}
+function widow231(n){return gender53(n)==="f"?"a widow":"a widower";}
+function wed231(day){const W=v125Fix().par.wed,mk=mk165(day),say=(n,o)=>{if(!ours231(n)||dead231(n))return;log165("🕯️ "+o+" died; "+n+" is "+widow231(n));if(G.crew.includes(n))alert({ic:"🕯️",imp:0,cat:"crew",title:short22(n)+" is "+widow231(n),lines:[`${o} died. Bone 17 sent flowers and carried the coffin.`]});};
+	const over=(a,b)=>{const x=dead231(a),y=dead231(b);if(!x&&!y)return;part231(a,b,"dead",day);if(!x)say(a,b);if(!y)say(b,a);};
+	Object.keys(W).forEach(a=>{if(W[a])over(a,W[a].to);});if(G.v44)Object.keys(G.v44.sp).forEach(a=>{const b=G.v44.sp[a];if(b&&a<b&&!fp44(a)&&!fp44(b))over(a,b);});
+	fam231().forEach(n=>{if(fp44(n)||G.v230&&G.v230.k[n])return;const o=(famOf41(n)||[]).find(x=>x.late&&x.s230[2]==="Spouse");if(o&&!ex231(n).some(u=>u.b===o.n)){part231(n,o.n,"dead",day);say(n,o.n);}});
+	/* a marriage breaks */
+	let c=0;fam231().forEach(n=>{if(c||fp44(n))return;const to=partner231(n);if(!to||fp44(to)||ours231(to)&&to<n||frac(G.seed,"div231",n,mk)>=V231.div)return;c=1;part231(n,to,"div",day);[n,to].forEach(x=>{if(G.crew.includes(x))addTrust32(x,V231.loy);});log165("💔 "+n+" and "+to+" divorced");
+		alert({ic:"💔",imp:0,cat:"crew",title:short22(n)+" is divorced",lines:[`${n} and ${to} go their own ways. Loyalty ${V231.loy}: ${gender53(n)==="f"?"her":"his"} head is somewhere else for a while.`]});});return c;}
+/* ---------- old age reaches our own, and those we met ---------- */
+function die231(n,day){const a=age44(n);try{unseat46(n);}catch(e){}try{pull129(n);}catch(e){}v9Leave(n,"died of old age");G.crewState[n]={st:"dead",until:1e9};v165Fix().gone[n]={k:"died",d:day};log165("🕯️ "+n+" died of old age ("+a+")");
+	alert({ic:"🕯️",imp:1,cat:"crew",title:short22(n)+" died of old age",lines:[`${n}, ${a}, died in ${gender53(n)==="f"?"her":"his"} sleep, one of ours to the last day.`]});}
+function old231(day){ours165().filter(n=>!fp44(n)&&age44(n)>=end231(n,((G.v230&&G.v230.ag[n])||[0])[0])).forEach(n=>die231(n,day));
+	const R=reg118(),met=v118Fix().met,L=[],Q=v230Fix().q;if(!R)return;Object.keys(v231Fix().c).forEach(n=>{const x=R.ix.get(n),d=x?day231(n,x):Infinity;if(d>day||d<=day-31||x.out!=="dead"||(G.v125.mv||{})[n])return;if(x.tag&&x.tag!=="recruit"&&Q.length<40&&!Q.some(q=>q[2]===n))Q.push([x.city,x.tag,n]);if(met[n]!=null)L.push(x);});
+	if(L.length)alert({ic:"🕯️",imp:0,cat:"crew",title:L.length===1?short22(L[0].n)+" died of old age":L.length+" people we knew died of old age",lines:L.slice(0,6).map(x=>`${x.n}, ${age44(x.n)}, ${(TBY118[x.tag]||{n:"a face we knew"}).n.toLowerCase()} in ${x.city}.`)});}
+/* ---------- 5. the save stays small: rivals' men who left three years ago and whom we never met ---------- */
+function trim231(day){const T=trees118b();if(!T)return 0;const K=v118bFix().kn||{},met=v118Fix().met;let m=0;Object.values(T.o).forEach(B=>{const O=os118b(B.id);if(!O.g||O===NOO118B)return;const on=new Set(Object.values(O.s||{}));Object.keys(O.g).forEach(k=>{const g=O.g[k];if(+k<B.base||day-g[0]<V231.keep||on.has(+k)||K[B.id+"#"+k]!=null)return;const P=pers118b(B,+k);if(P&&(met[P.n]!=null||G.crew.includes(P.n)))return;delete O.x[k];delete O.g[k];m++;});});if(m)bump118b();return m;}
+function tick231(day){if(MAPWIN||!G||!W2||!W2.bribes||dateOf(day).d!==1)return;[()=>note231(day),()=>old231(day),()=>wed231(day),()=>{if(dateOf(day).m===0)trim231(day);}].forEach(f=>{try{f();}catch(e){console.warn("v231",e);}});}
+{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);try{tick231(day);}catch(e){console.warn("v231",e);}return r;};}
+/* ---------- the tie of those who were married once, seen from both sides ---------- */
+{const _t=ties118;ties118=function(n){const L=_t.apply(this,arguments);try{const R=RG118;if(!R||!G.v231||!L||L.x231||BUILD118)return L;L.x231=1;ex231(n).forEach(u=>{const o=u.a===n?u.b:u.a,r=R.ix.get(o);if(r&&!r.minor&&R.ix.has(n)&&!L.some(t=>t.x===o))L.push(tie125(n,o,"family","ex231",u.d||u.e));});}catch(e){}return L;};}
+{const _h=how118;how118=function(n,t){try{if(t&&t.ctx==="ex231"){const u=ex231(n).find(q=>q.a===t.x||q.b===t.x);return `${short22(n)} and ${short22(t.x)} were married${u?u.w==="div"?" until "+ym165(u.e):", until death took one of them in "+ym165(u.e):" once"}.`;}}catch(e){}return _h.apply(this,arguments);};}
+/* ---------- 4. the tree ---------- */
+function nm231(x){return typeof x==="string"?x:x.n;}
+/* the children of a person: of the family, of our people, and those in the file who were grown before we met */
+function kids231(n){const P=G.fam22.p,V=(G.v230&&G.v230.k)||{},out=[],seen=new Set(),add=(c,o,b)=>{const k=nm231(c);if(!seen.has(k)){seen.add(k);out.push({c,o,b});}};
+	if(P[n])Object.values(P).filter(c=>(c.par||[]).includes(n)).forEach(c=>add(c.n,(c.par||[]).find(x=>x!==n)||"",c.b));
+	Object.keys(V).forEach(x=>{const k=V[x];if(k.f===n||k.m===n)add(x,k.f===n?k.m:k.f,k.b);});
+	if(!P[n]&&!V[n]&&G.v41&&fk41(n)){const F=famOf41(n)||[],s=F.find(x=>x.s230&&x.s230[2]==="Spouse");F.filter(x=>/hild/.test(x.s230?x.s230[2]:x.rel)&&!V[x.n]).forEach(x=>add(x,s?s.n:"",G.t-x.age*365.25));}
+	return out.sort((a,b)=>a.b-b.b);}
+/* his marriages, the oldest first: {to, st now|div|dead|was, e} */
+function unions231(n){const P=G.fam22.p,out=[],add=(to,st,e)=>{if(to&&to!==n&&!out.some(u=>u.to===to))out.push({to,st,e});};ex231(n).slice().sort((a,b)=>a.e-b.e).forEach(u=>add(u.a===n?u.b:u.a,u.w,u.e));const now=partner231(n);
+	if(P[n])Object.values(P).filter(p=>p.sp===n&&p.n!==now).forEach(p=>add(p.n,p.dd!=null?"dead":"was"));kids231(n).forEach(k=>{if(k.o&&k.o!==now)add(k.o,dead231(k.o)?"dead":"was");});if(P[n]&&P[n].sp&&P[n].sp!==now)add(P[n].sp,dead231(P[n].sp)?"dead":"was");
+	out.forEach(u=>{if(u.to===now)u.st="now";});if(now)add(now,"now");return out;}
+function par231(n){const P=G.fam22.p,k=G.v230&&G.v230.k[n];return P[n]?(P[n].par||[]).filter(x=>P[x]):k?[k.f,k.m].filter(Boolean):[];}
+const SG231={now:["💍","married"],dead:["🕯️","widowed"],div:["💔","divorced"],was:["💔","an earlier marriage"]};
+function sp231(x,st){const g=gender53(x),w=g==="f"?"wife":"husband";return st==="now"?w:st==="dead"?"late "+w:"ex-"+w;}
+/* whose tree we may show: the family, our own people and who married them, and the families we found */
+function seen231(n){const V=(G.v230&&G.v230.k)||{},W=wedOf165(n);return !!G.fam22.p[n]||ours231(n)||!!(W&&ours231(W.to))||ex231(n).some(u=>ours231(u.a)||ours231(u.b))||Object.values(V).some(k=>k.m===n)||!!(G.v41&&fk41(n));}
+function kin231(n){const V=(G.v230&&G.v230.k)||{},P=G.fam22.p,F=!P[n]&&!V[n]&&G.v41&&fk41(n)?famOf41(n)||[]:[];return {F,pa:P[n]||V[n]?par231(n):F.filter(x=>/Parent/.test(x.rel)),hid:!P[n]&&!V[n]&&!(G.v41&&fk41(n))};}
+function tree231(n){const P=G.fam22.p,V=(G.v230&&G.v230.k)||{},KN=kin231(n);if(!seen231(n))return "";
+	const rowOf=(x,of)=>{try{return of&&!P[of]?(famOf41(of)||[]).find(y=>y.n===x):null;}catch(e){return null;}};
+	const card=(x,lab,of)=>{const s=nm231(x),e=typeof x==="object"?x:!P[s]&&!V[s]&&!rg118(s)&&!G.crew.includes(s)&&!(G.recruits||{})[s]?rowOf(s,of)||{n:s}:null,dead=e?!!e.late:dead231(s),a=e?e.age:V[s]?Math.min(kAge230(V[s]),end231(s)):age44(s),kid=V[s]&&kAge230(V[s])<18,t=[esc(lab||""),a!=null?a:""].filter(x=>x!=="").join(" · ")+(dead?" ✝":"");
+		if(e||kid)return `<div class="pc75 ext${dead?" dead":""}" data-t231="${esc(s)}" data-tip="${esc(s)}"><span class="pi75 ph">${kid?V[s].g==="f"?"👧":"👦":esc(s.split(" ").map(w=>w[0]).slice(0,2).join(""))}</span><b>${esc(short22(s))}</b><small>${t}</small></div>`;
+		return `<button class="pc75${s===n?" me":""}${dead?" dead":""}" data-p24="${esc(s)}" data-t231="${esc(s)}"><span class="pi75">${face75(s)}</span><b>${esc(short22(s))}</b><small>${t}</small></button>`;};
+	const gen=(x,l)=>{const g=gender53(nm231(x));return g==="f"?l[1]:g==="m"?l[0]:l[2];},LB=["child","grandchild","great-grandchild","great-great-grandchild"],node=(x,d,lab)=>{const s=nm231(x),ext=typeof x==="object",U=ext?[]:unions231(s),K=ext||d>4?[]:kids231(s),ul=L=>L.length?`<ul>${L.map(k=>node(k.c,d+1,d?LB[d]||"descendant":gen(k.c,["son","daughter","child"]))).join("")}</ul>`:"";
+		if(U.length<2){const u=U[0];return `<li><div class="cp75">${card(x,lab)}${u?`<span class="am75" data-tip="${esc(SG231[u.st][1])}">${SG231[u.st][0]}</span>${card(u.to,sp231(u.to,u.st),s)}`:""}</div>${ul(K)}</li>`;}
+		return `<li><div class="cp75">${card(x,lab)}</div><ul>${U.map(u=>`<li class="un231" data-u231="${esc(u.to)}"><div class="cp75"><span class="am75" data-tip="${esc(SG231[u.st][1])}">${SG231[u.st][0]}</span>${card(u.to,sp231(u.to,u.st),s)}</div>${ul(K.filter(k=>k.o===u.to))}</li>`).join("")}${K.filter(k=>!U.some(u=>u.to===k.o)).map(k=>node(k.c,d+1,d?LB[d]||"descendant":gen(k.c,["son","daughter","child"]))).join("")}</ul></li>`;};
+	const F=KN.F,pa=KN.pa,up=L=>[...new Set(L.flatMap(x=>typeof x==="string"?par231(x):[]))],gp=up(pa),ggp=up(gp),sibs=new Map();
+	if(P[n]||V[n])pa.forEach(p=>kids231(p).forEach(k=>{const s=nm231(k.c);if(s!==n)sibs.set(s,[k.c,(sibs.get(s)||[0,0])[1]+1]);}));else F.filter(x=>/Sibling/.test(x.rel)).forEach(x=>sibs.set(x.n,[x,2]));
+	const row=(L,t,l)=>L.length?`<div class="rw75"><em>${t}</em>${L.map(x=>card(x,gen(x,l),V[n]&&x===V[n].m?V[n].f:"")).join("")}</div>`:"";
+	const sL=[...sibs.values()].map(q=>[q[0],pa.length>1&&q[1]<2]);
+	return `<div class="up75">${row(ggp,"Great-grandparents",["great-grandfather","great-grandmother","great-grandparent"])}${row(gp,"Grandparents",["grandfather","grandmother","grandparent"])}${row(pa,"Parents",["father","mother","parent"])}</div>${pa.length?`<i class="vl75"></i>`:""}${sL.length?`<div class="rw75 sb75"><em>Brothers & sisters</em>${sL.map(([x,h])=>card(x,(h?"half-":"")+gen(x,["brother","sister","sibling"]))).join("")}</div>`:""}<div class="dn75"><ul class="tree22 tree75">${node(n,0,"")}</ul></div>${KN.hid?`<p class="no75">👪 Parents, brothers and sisters: not known yet — find them from 📜 BACKGROUND.</p>`:""}`;}
+/* the small tree on his file says the same */
+function tile231(n){if(G.fam22.p[n]||!seen231(n))return null;const K=kids231(n),pa=kin231(n).pa,s=partner231(n);if(!K.length&&!pa.length&&!s)return null;const one=(x,l)=>{const m=nm231(x),V=(G.v230&&G.v230.k)||{};return typeof x==="string"&&(rg118(m)||G.crew.includes(m)||V[m]&&kAge230(V[m])>=18)?mini105(m,l):`<span class="mf105"><span class="mi105 ph">${V[m]?V[m].g==="f"?"👧":"👦":esc(ini49(m))}</span><small>${esc(first22(m))}</small></span>`;};
+	return {body:`${pa.length?`<span class="rw105">${pa.slice(0,2).map(x=>one(x,"parent")).join("")}</span><span class="vl105"></span>`:""}<span class="rw105">${mini105(n,"",1)}${s?`<span class="am105">💍</span>${one(s,"spouse")}`:""}</span>${K.length?`<span class="vl105"></span><span class="rw105">${K.slice(0,V105.kids).map(k=>one(k.c,"child")).join("")}${K.length>V105.kids?`<span class="mo105">+${K.length-V105.kids}</span>`:""}</span>`:""}`,cnt:[pa.length?pa.length+" parent"+(pa.length>1?"s":""):"",K.length?K.length+" child"+(K.length>1?"ren":""):""].filter(Boolean).join(" · ")};}
+/* what a card says about his work when he holds no seat */
+{const _j=job110;job110=function(n){const J=_j.apply(this,arguments);try{if(J&&J.o==="n"&&!J.ic&&!G.fam22.p[n]){const k=G.v230&&G.v230.k[n],x=rg118(n),T=x&&TBY118[x.tag];if(G.crew.includes(n))J.t="With Bone 17";else if(k)J.t=doing230(k);else if(G.v165&&G.v165.gone[n])J.t="Retired";else if(T)J.t=T.n;}}catch(e){}return J;};}
+/* the big tree of the family: an earlier husband or wife keeps a place beside the couple */
+function was231(p){const P=G.fam22.p;return unions231(p.n).filter(u=>P[u.to]&&u.to!==p.sp).map(u=>`<span class="amp22" data-tip="${esc(SG231[u.st][1])}">${SG231[u.st][0]}</span>${pcard22(P[u.to])}`).join("");}
+/* his file: the marriages behind him */
+{const _f=famTab49;famTab49=function(n){const r=_f.apply(this,arguments);try{if(MAPWIN||!G.v231)return r;const L=ex231(n);if(!L.length)return r;return `<div class="mm165"><h4>💍 Married before</h4>${L.map(u=>{const o=u.a===n?u.b:u.a;return `<div>${u.w==="div"?"💔":"🕯️"} <b${rg118(o)?` class="lnk" data-p24="${esc(o)}"`:""}>${esc(o)}</b> ${u.w==="div"?"divorced":"died"} ${ym165(u.e)}</div>`;}).join("")}</div>`+r;}catch(e){}return r;};}
+const HOW231=" 💍 MARRIAGES. Our people marry by themselves, one marriage at a time. It can end: a husband or wife dies, or, for the crew, a divorce (loyalty "+V231.loy+"). A year later they may marry again. Children stay with both parents in the family tree, and half-brothers and half-sisters are named so. Virellis do not divorce. ⏳ A HUNDRED YEARS. Somebody we never met stays as he is; the day we meet him his clock starts, and one day, somewhere between "+V231.end[0]+" and "+(V231.end[0]+V231.end[1]-1)+", he dies. Officials, professionals, lawyers and specialists never look older than "+V231.cap+". [PROPOSED numbers]";
+TUTOR["crew|Next Generation"]=HOW230+HOW231;
+/* ===================== end v231 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -52119,6 +52253,10 @@ body.rm103 .cw107::before{animation:none!important;opacity:.6}
 #v-crew .kg230{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 14px}#v-crew .kb230{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;align-items:center;min-height:52px;border-top:1px solid #c9a24a33}#v-crew .kb230 b,#v-crew .hd230 b{display:block;font:700 16px Georgia,serif;color:#f3e3b4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#v-crew .kb230 b[data-p24],#v-crew .hd230 b[data-p24]{cursor:pointer}#v-crew .kb230 small,#v-crew .hd230 small{display:block;font:14px Georgia,serif;color:#d8c69a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #v-crew .nw230{border-top:1px solid #c9a24a33;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}#v-crew .nw230 .kb230{border-top:0}#v-crew .nw230 .btn{font-size:13px;padding:6px 10px;white-space:nowrap}#v-crew .hd230{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:52px;border-top:1px solid #c9a24a33}#v-crew .hd230 b.bad{color:#ff9d84}#v-crew .em230,#v-crew .ln230{margin:4px 0;font:15px/1.35 Georgia,serif;color:#d8c69a}#v-crew .ln230 b{color:#f3e3b4}
 /* end v230 css */
+/* v231: marriages in the tree */
+.pc75.ext.dead{opacity:.62}
+.un231>.cp75{border-top:0}
+/* end v231 css */
 
 
 
