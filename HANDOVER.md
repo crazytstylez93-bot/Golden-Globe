@@ -1,4 +1,4 @@
-# Golden Globe — Handover (Session 115; the game is at v220; **`main` holds everything through v208**, v209–v220 wait on the work branch)
+# Golden Globe — Handover (Session 115; the game is at v221; **`main` holds everything through v208**, v209–v221 wait on the work branch)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
@@ -6,7 +6,9 @@
 
 **Merged into `main` at the end of Session 114 (the owner's word):** the full battery ran at both heights first, every failure repaired (`docs/SESSION_NOTES.md` › "The battery before the merge"); `same25.js` against the old `main`: nobody renamed.
 
-**v220 (Session 115, newest; on the work branch, not in `main`):** gifts (`gift220`), the wedding's guests (`wed220`), the city derby (`derbyStart220` / `derbyEnd220`; a Hall row with m "d"), the street remembers (`st220`, `story220`). Step 4 of five — **still to build: step 5** (one screen a city for league, bonuses, grudges and idols; the yearly money line; grudges across cities that share a commander). The next version is **v221**.
+**v221 (Session 115, newest; on the work branch, not in `main`):** 🏆 THE LEAGUE is the city's one screen with four tabs (`tabs221`, `panels221`: the table · grudges and idols · bonuses and money · the record), the year's money line (`money221`, `cst221`), sister cities (`xfeel221`). **All five steps the owner ordered are built (v217–v221).** The next version is **v222**.
+
+**v220 (Session 115; on the work branch, not in `main`):** gifts (`gift220`), the wedding's guests (`wed220`), the city derby (`derbyStart220` / `derbyEnd220`; a Hall row with m "d"), the street remembers (`st220`, `story220`). Step 4 of five.
 
 **v219 (Session 115; on the work branch, not in `main`):** the leaders' score (`score219`; a reason on the rank pages through a `cands129` wrapper; `judge219` on the 1st) and the Crown's monthly budget (`bud219`, `auto219` on the 20th; set in 🏆 THE LEAGUE). Step 3 of five.
 
@@ -47,6 +49,7 @@
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
+- [ ] **v221:** every number of `V221` is [PROPOSED]; the league's costs are counted only from the day v221 loads.
 - [ ] **v220:** every number of `V220` is [PROPOSED]; the car is no vehicle in the garage; the derby's measure "kilos" is not built.
 - [ ] **v219:** every number of `V219` is [PROPOSED].
 - [ ] **v218:** every number of `V218` is [PROPOSED]; a promised own crew is founded by hand in the game's dialog.

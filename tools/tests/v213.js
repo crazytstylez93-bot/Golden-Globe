@@ -18,7 +18,7 @@ T(r.st&&r.may==="smlx,sml,sm,s,-,-","the better the place, the larger the sizes:
 T(r.yes===""&&/medal/.test(r.no)&&r.big===false&&r.none===false&&r.paid0===0,"no bonus without a medal, no size above the place; nothing paid: "+JSON.stringify(r));
 /* ---------- 2. the table, the popup, the deal sheet, the payment ---------- */
 r=await p.evaluate(async()=>{const o={};G.ui.b107="Los Angeles";await go213('crew','Bone 17 Tree');document.querySelector('#v-crew [data-lg212]').click();await new Promise(r=>setTimeout(r,500));const m=document.querySelector('#modal');
-	o.btn=m.querySelectorAll('[data-bo213]').length;m.querySelector('[data-bo213="t213_0"]').click();await new Promise(r=>setTimeout(r,500));o.tiles=m.querySelectorAll('.bt213').length;o.pay=m.querySelectorAll('[data-bn213]').length;o.fit=m.firstElementChild.getBoundingClientRect().bottom<=innerHeight;
+	o.btn=m.querySelectorAll('[data-pn221="t"] [data-bo213]').length;m.querySelector('[data-bo213="t213_0"]').click();await new Promise(r=>setTimeout(r,500));o.tiles=m.querySelectorAll('.bt213').length;o.pay=m.querySelectorAll('[data-bn213]').length;o.fit=m.firstElementChild.getBoundingClientRect().bottom<=innerHeight;
 	window.M213=clean()+G.dirty;window.L213=G.recruits[C213[0].hustler].loy;window.O213=loyO50(C213[0].dealers[0],"c");return o;});
 await p.click('#modal [data-bn213="t213_0|x"]');await p.waitForTimeout(500);
 Object.assign(r,await p.evaluate(()=>{const o={};
@@ -27,7 +27,7 @@ T(r.btn===4&&r.tiles===4&&r.pay===4&&r.fit,"🏆 THE LEAGUE: a 🎁 BONUS button
 T(r.sheet&&r.paid===0&&/A BONUS BY HAND/.test(r.txt)&&/120,000/.test(r.txt),"the deal sheet first, nothing paid yet: "+r.txt.slice(0,120));
 await p.click("#deal72 [data-d72='ok']");await p.waitForTimeout(900);
 r=await p.evaluate(()=>{const o={},c=C213[0],P=[c.hustler,...c.dealers,c.lookout],m=document.querySelector('#modal');o.paid=M213-(clean()+G.dirty);o.loy=G.recruits[c.hustler].loy-L213;o.ly=P.map(n=>{const L=G.v50.ly[n]||{};return (L.b||0)+"/"+(L.c||0);}).join(",");o.org=loyO50(c.dealers[0],"c")-O213;
-	o.fav=P.map(n=>G.v207.fav.filter(f=>f.n===n&&f.dir==="in"&&/bonus/.test(f.why)).map(f=>f.sz).join("")).join(",");o.back=m.classList.contains('on')&&!!m.querySelector('.bp213')&&m.querySelectorAll('[data-bo213]').length===3;
+	o.fav=P.map(n=>G.v207.fav.filter(f=>f.n===n&&f.dir==="in"&&/bonus/.test(f.why)).map(f=>f.sz).join("")).join(",");o.back=m.classList.contains('on')&&!!m.querySelector('.bp213')&&m.querySelectorAll('[data-pn221="t"] [data-bo213]').length===3;
 	o.again=bonusSt213(c);const m0=clean()+G.dirty;o.g2=give213("t213_0","s");o.p2=m0-(clean()+G.dirty);
 	give213("t213_3","s");const q=C213[3];o.small=G.v207.fav.filter(f=>f.n===q.hustler&&/bonus/.test(f.why)).map(f=>f.sz).join("");o.lyS=(G.v50.ly[q.hustler]||{}).c;return o;});
 T(r.paid===120000&&r.loy===Math.min(9,100-0)&&r.ly==="9/9,9/9,9/9,9/9","paid; every member is more loyal to Bone 17 and to La Cattedrale: "+JSON.stringify(r).slice(0,160));
