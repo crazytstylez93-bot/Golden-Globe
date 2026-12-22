@@ -1,4 +1,4 @@
-# Golden Globe — Handover (Session 115; the game is at v218; **`main` holds everything through v208**, v209–v218 wait on the work branch)
+# Golden Globe — Handover (Session 115; the game is at v219; **`main` holds everything through v208**, v209–v219 wait on the work branch)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
@@ -6,7 +6,9 @@
 
 **Merged into `main` at the end of Session 114 (the owner's word):** the full battery ran at both heights first, every failure repaired (`docs/SESSION_NOTES.md` › "The battery before the merge"); `same25.js` against the old `main`: nobody renamed.
 
-**v218 (Session 115, newest; on the work branch, not in `main`):** a name of one's own (`name218`), the heir (`heir218`, in `promote24`), mentors and jealousy (`week218`), the crew's page (`crew218`, 👥 in the league). Step 2 of five; v209–v212 stand in `docs/HANDOVER_ARCHIVE.md`. The next version is **v219**.
+**v219 (Session 115, newest; on the work branch, not in `main`):** the leaders' score (`score219`; a reason on the rank pages through a `cands129` wrapper; `judge219` on the 1st) and the Crown's monthly budget (`bud219`, `auto219` on the 20th; set in 🏆 THE LEAGUE). Step 3 of five — **still to build: step 4** (gifts beyond money and homes, the automatic wedding invitation, the city derby, the story lines in a file and the Hall) **and step 5** (one screen a city for league, bonuses, grudges and idols; the yearly money line; grudges across cities that share a commander). The next version is **v220**.
+
+**v218 (Session 115; on the work branch, not in `main`):** a name of one's own (`name218`), the heir (`heir218`, in `promote24`), mentors and jealousy (`week218`), the crew's page (`crew218`, 👥 in the league). Step 2 of five; v209–v212 stand in `docs/HANDOVER_ARCHIVE.md`.
 
 **v217 (Session 115; on the work branch, not in `main`):** incidents from grown grudges, the Crown's sit-down in the city, La Cattedrale's table (`table217`, `rule217`), favouritism (`fav217`). Step 1 of five the owner ordered (2: the hustler's name, succession, mentors, jealousy; 3: the leaders' score and bonuses by the Crown; 4: gifts, the wedding, the derby, the story lines; 5: the city screen and the money line).
 
@@ -43,6 +45,7 @@
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
+- [ ] **v219:** every number of `V219` is [PROPOSED].
 - [ ] **v218:** every number of `V218` is [PROPOSED]; a promised own crew is founded by hand in the game's dialog.
 - [ ] **v217:** every number of `V217` is [PROPOSED]; the rulings are who pays or nobody — moving a corner, splitting a crew, replacing the landlord are not built.
 - [ ] **v216:** every number of `V216` is [PROPOSED]. A leader has no wallet of his own: what he earns through medal crews is paid by the house and shows as loyalty.
