@@ -505,26 +505,28 @@ Things for the owner to judge in the game, newest first, and every [PROPOSED] nu
 The owner asked how to make consequences real ("A feud never costs you a corner, a crew or a man") and how to move the rest of the game ("All of this sits on the street arm"). He takes the lists into a new chat; nothing is chosen yet.
 
 **Real consequences**
-- [ ] 1. A feud escalates in steps: a beating (a man hurt, off the corner), a shooting (a man can die), a crew war (both crews stop selling); each step raises the district's heat. *(recommended first)*
-- [ ] 2. The table's rulings take something: the corner goes to the other crew, the hustler is demoted, the crew is broken up, the landlord or guard is replaced, exile to another city. *(recommended first)*
-- [ ] 3. A wrong ruling has a victim: the man punished wrongly may talk to the police, walk to a rival with his customers, or come for his accuser.
-- [ ] 4. A jealous dealer who walks takes customers with him and may work for a rival in the district.
-- [ ] 5. Favouritism splits a city: the other crews stop cooperating; their lieutenant asks to be moved.
-- [ ] 6. A failing leader costs money: his crews sell less and skim more; ignored, the best crew leaves his district.
-- [ ] 7. Loyalty has a floor that breaks: below it a crew member skims, informs or deserts.
+- [x] 1. A feud escalates in steps: a beating (a man hurt, off the corner), a shooting (a man can die), a crew war (both crews stop selling); each step raises the district's heat. *(recommended first)*
+- [x] 2. The table's rulings take something: the corner goes to the other crew, the hustler is demoted, the crew is broken up, the landlord or guard is replaced, exile to another city. *(recommended first)*
+- [x] 3. A wrong ruling has a victim: the man punished wrongly may talk to the police, walk to a rival with his customers, or come for his accuser.
+- [x] 4. A jealous dealer who walks takes customers with him and may work for a rival in the district.
+- [x] 5. Favouritism splits a city: the other crews stop cooperating; their lieutenant asks to be moved.
+- [x] 6. A failing leader costs money: his crews sell less and skim more; ignored, the best crew leaves his district.
+- [x] 7. Loyalty has a floor that breaks: below it a crew member skims, informs or deserts.
 
 **The rest of the game**
 - [ ] La Cattedrale 1. The table hears more: disputes between capos, a made man accused of skimming, a Holdings manager caught stealing. *(recommended)*
 - [ ] La Cattedrale 2. Underboss and consigliere gain a record: was their advice at the table right?
 - [ ] La Cattedrale 3. A name in Bone 17 makes a hustler a candidate for made man.
-- [ ] Holdings 4. A gold or platinum hustler can be given a front job in a branch. *(recommended)*
+- [x] ~~Holdings 4. A gold or platinum hustler can be given a front job in a branch.~~ **Dropped by the owner (Session 116):** it links Bone 17 to the Holdings for the police, and he earns too much to manage a branch.
 - [ ] Holdings 5. A league for the branch managers, by profit.
-- [ ] Holdings 6. Gifts are bought through our own dealerships and jewellers.
-- [ ] Law 7. A beating, a shooting, a crew war and a man who turned leave a trail for the detectives (`trail140`). *(recommended)*
-- [ ] Law 8. Everyone who sat at a sit-down knows the ruling; arrested later, he can trade it.
-- [ ] Law 9. A district with no open incident draws less police attention.
-- [ ] Rivals 10. Rivals feed on our feuds: a better deal for the losing crew, a tip about the winning one, a move on a corner while two crews fight. *(recommended)*
+- [ ] Holdings 6. ~~Gifts are bought through our own dealerships and jewellers.~~ **Changed by the owner (Session 116):** we have none — a gift is paid with dirty money (more risk with the police) or clean money (less risk).
+- [x] Law 7. A beating, a shooting, a crew war and a man who turned leave a trail for the detectives (`trail140`). *(recommended)*
+- [x] Law 8. Everyone who sat at a sit-down knows the ruling; arrested later, he can trade it.
+- [x] Law 9. A district with no open incident draws less police attention.
+- [x] Rivals 10. Rivals feed on our feuds: a better deal for the losing crew, a tip about the winning one, a move on a corner while two crews fight. *(recommended)*
 - [ ] Rivals 11. Rivals have their own league: a rival gang can have a star crew.
 - [ ] Rivals 12. A derby across the line in a contested district; the winner takes the corner.
 
-**Recommended order:** consequences 1 + 2 → law 7 + rivals 10 → La Cattedrale 1 + Holdings 4. Before the third: play a year; every number of `V212`–`V222` is [PROPOSED] and none was played.
+**Session 116:** the ticked ones are built (v223, v224); v225 added the demands and the leaders' quarrels (the owner's idea). Run 2 can use the same deal screen (`deal225`) for capos and branch managers. Run 2: La Cattedrale 1–3, Holdings 5–6, Rivals 11–12; La Cattedrale 1 goes to ⛪ the table (very important), never to a meeting.
+
+**Recommended order (Session 115):** consequences 1 + 2 → law 7 + rivals 10 → La Cattedrale 1 + Holdings 4. Before the third: play a year; every number of `V212`–`V222` is [PROPOSED] and none was played.

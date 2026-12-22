@@ -3766,3 +3766,29 @@ Every area of the map in view — continent, country, state / province, city (a 
 ## Session 115 — the merge of v209–v222 into `main` (the owner's word, 2026-12-22)
 
 **The owner:** "first merge the file, adjust the md's and give me a handover text for a new chat". Merged without the full battery (his rule: the battery only on his word, overnight). Every version passed its own test and the tests it touches at both heights; `dup.js` 0, `reach.js` the three kept names, `undef.js` clean. Not run: `full`, `same25.js`, `audit30`. The ideas for real consequences and for the rest of the game stand in `docs/OPEN_POINTS.md`.
+
+## Session 116 — v223 and v224: real consequences on the street (run 1 of two)
+
+**The owner:** asked for the two idea lists again, got a plan of six versions: "lol you crazy, we can do this in two runs". Run 1 = everything on the street (consequences 1–7, law 7–9, rivals 10); run 2 = La Cattedrale, the Holdings, the rivals' league. While run 1 was being built he added three things:
+- **The champions' front job (Holdings 4) is dropped:** "i dont think this is a good idea, this will link cops from bone to holdings easier plus those guys earn to much money to be a brach manager".
+- **Gifts (Holdings 6):** "We do not have dealerships or juwelers so this is not ok, but give ways to use dirty money (more riks for cops) or clean (less risk but takes clean money)" — run 2 builds that.
+- **The table:** "The table is a risk i think we should keep the table for very important things and meetings for less important things" — built into v223.
+
+**v223 — built.** A feud nobody settles climbs every 30 days: a beating, a shooting, a crew war (both crews sell nothing; every month another man). A warning seven days before. 🤝 A MEETING hears a quarrel or a beating (few people, nobody watches, no exile, no broken crew); ⛪ THE TABLE is for blood, a war, or when he takes it there (everyone sits, every ruling, and it can be watched and traded). The rulings take something: a week's money, a corner, the seat, the crew, the city — against the accused or the accuser — or the guard / landlord of the house. The wrong man punished may turn (a countdown; make it right, or send him away). Blood leaves a trail; who sat there can trade it; a quiet city cools; a rival offers, calls the police or comes for the corner.
+**v224 — built.** The jealous dealer who walks takes customers; favouritism splits a city; a failing leader costs sales, and ignored the best crew goes; a loyalty under 25 breaks with a countdown on the crew's page.
+
+**The session's own choice:** a feud left alone now waits for his word and climbs; the old way (the underboss rules after 30 days) is a select in 🏆 THE LEAGUE.
+
+**Found and repaired:** the guard of a trap house never sat at the table (v217 looked for him among the front jobs; he stands in the house's staff).
+
+**Checked:** `v223.js` 27 and `v224.js` 11 checks at both heights; the groups `look`, `jobs`, `money` at both heights: see the end of the note; `dup.js` 0, `reach.js` the three kept names; five screens looked at. **Not run:** `full`, `same25.js` (no people or places were added), `audit30`.
+
+## Session 116 — v225: the demands, and the leaders' own quarrels (asked for during run 1)
+
+**The owner:** "disputes between luitenants and commanders and crowns can be the case and what we forgot is that there can be demands … a list of 20 demands some smaller some larger that we can stack up during a dispute to solve it and with a 100% bar low red to high green … sometimes both need to give in so left is one party and right is other party and even more than two can have disputes like three luitenants for an extra corner (crew)". Then: "a dispute can get solved anyways but the lower it is the less they like the winning one of the dispute and also the leadership (like luis) who uses their power to enforce the deal … it can always be solved but better to hit the correct deal".
+
+**Built.** The popup of a meeting or the table opens on 🤝 THE DEAL: a column a party, a bar a party (red to green), twenty demands (18 a party, 2 from him). What one gives lifts the others and costs the giver; each wants respect, money or ground most. Everybody at 70 %: they shake hands; all at 90 %: a clean peace. Lower: 👑 IMPOSE IT always works, and each column shows the price before the click (loyalty to him, to La Cattedrale, the grudge against the one who came out best). ⚖️ WHO IS RIGHT — MY WORD is the second tab (the voices and v223's rulings). Leaders quarrel on the 20th: an extra corner (two or three lieutenants), where one set ends, who gives the orders, who holds the count, the next shipment between two cities. A Crown's quarrel is one for the table. Nobody settles it: their crews sell 8 %, then 15 % less, then the least loyal lays down the post.
+
+**Tuned by measuring:** sixty made-up quarrels, each must be solvable without the table and without his money; the first numbers solved 16 of 60, the final ones all, with about five demands.
+
+**Checked:** `v225.js` 15 checks at both heights. the groups `look`, `jobs`, `money` at both heights: see the end of the note

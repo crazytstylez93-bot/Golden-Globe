@@ -1,4 +1,4 @@
-# Golden Globe — Handover (Session 115; the game is at v222; **`main` holds everything through v222** — merged on the owner's word, the full battery NOT run first)
+# Golden Globe — Handover (Session 116; the game is at v225; **`main` holds everything through v222**; v223–v225 are on the work branch)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
@@ -6,29 +6,23 @@
 
 **Merged into `main` at the end of Session 115 (the owner's word, 2026-12-22): v209–v222.** The full battery did **not** run before this merge (the owner runs it overnight, on his word only); every version passed its own test and the tests it touches at both heights; `same25.js` was not run (no people or places were added). **The first thing owed:** `BOTH=1 node run.js full` on `main` when the owner says so, every failure repaired.
 
-**What is next (the owner takes it into a new chat):** the two lists of ideas in `docs/OPEN_POINTS.md` › "Real consequences; the rest of the game" — recommended order: (1) feuds escalate and the table's rulings take something, (2) feuds leave a trail for the law and rivals feed on them, (3) the table hears La Cattedrale and Holdings disputes and champions get legal work. Before (3): play a year.
+**What is next: run 2 of the owner's idea lists** (`docs/OPEN_POINTS.md` › "Real consequences; the rest of the game"), next version **v226**: La Cattedrale 1 (the table hears capos' disputes, a made man who skims, a Holdings manager caught stealing — very important, so ⛪ the table), 2 (the advisers' record), 3 (a hustler with a name becomes a candidate for made man); Holdings 5 (the branch managers' league), 6 (**gifts paid dirty — more police risk — or clean — less risk**; no dealerships or jewellers); Rivals 11 (their own league), 12 (a derby across the line). **Holdings 4 is dropped by the owner.**
 
-**Merged into `main` at the end of Session 114 (the owner's word):** the full battery ran at both heights first, every failure repaired (`docs/SESSION_NOTES.md` › "The battery before the merge"); `same25.js` against the old `main`: nobody renamed.
+**v225 (Session 116, newest; work branch):** the demands — a deal of twenty demands with a bar a party (`deal225`, `bars225`, `seal225`); it can always be imposed at a price shown before (`after225`); lieutenants, commanders and Crowns quarrel too, three at once (`born225`, `KL225`).
 
-**v222 (Session 115, newest; in `main`):** the derby in kilos, each crew against its own average (`kg222`, `base222`); `dmgAdd` was missing code; the look-over tool `tools/tests/undef.js`. The next version is **v223**.
+**v224 (Session 116; work branch):** bad leadership costs — the jealous dealer takes customers (`go218` wrapper), favouritism splits a city (`split224`), a failing leader loses sales and his best crew (`bad224`, `walk224`), a loyalty under 25 breaks (`week224`, `cd224`).
 
-**v221 (Session 115; in `main`):** 🏆 THE LEAGUE is the city's one screen with four tabs (`tabs221`, `panels221`: the table · grudges and idols · bonuses and money · the record), the year's money line (`money221`, `cst221`), sister cities (`xfeel221`). **All five steps the owner ordered are built (v217–v221).**
+**v223 (Session 116; work branch):** a feud climbs — beating, shooting, crew war (`step223`); 🤝 a meeting for the ordinary, ⛪ the table for the very important (`heavy223`, `who223`); twelve rulings that take something (`take223`); somebody who may turn (`start223`, `turn223`); the law and the rivals (`told223`, `quiet223`, `feed223`).
 
-**v220 (Session 115; in `main`):** gifts (`gift220`), the wedding's guests (`wed220`), the city derby (`derbyStart220` / `derbyEnd220`; a Hall row with m "d"), the street remembers (`st220`, `story220`). Step 4 of five.
+**v222 (Session 115, in `main`):** the derby in kilos, each crew against its own average (`kg222`, `base222`); `dmgAdd` was missing code; the look-over tool `tools/tests/undef.js`.
 
-**v219 (Session 115; in `main`):** the leaders' score (`score219`; a reason on the rank pages through a `cands129` wrapper; `judge219` on the 1st) and the Crown's monthly budget (`bud219`, `auto219` on the 20th; set in 🏆 THE LEAGUE). Step 3 of five.
-
-**v218 (Session 115; in `main`):** a name of one's own (`name218`), the heir (`heir218`, in `promote24`), mentors and jealousy (`week218`), the crew's page (`crew218`, 👥 in the league). Step 2 of five; v209–v216 stand in `docs/HANDOVER_ARCHIVE.md`.
-
-**v217 (Session 115; in `main`):** incidents from grown grudges, the Crown's sit-down in the city, La Cattedrale's table (`table217`, `rule217`), favouritism (`fav217`). Step 1 of five the owner ordered (2: the hustler's name, succession, mentors, jealousy; 3: the leaders' score and bonuses by the Crown; 4: gifts, the wedding, the derby, the story lines; 5: the city screen and the money line).
+**v209–v221 (Session 115):** the seat, the league, bonuses, incidents, names, the leaders' score, gifts, the city screen — `docs/HANDOVER_ARCHIVE.md` › "Session 115".
 
 **v206–v208 (Session 114; in `main`):** the bridge, favours and homes — the favour plan (`docs/FAVOUR_PLAN.md`) is complete (`docs/HANDOVER_ARCHIVE.md` › "v206–v208"). **v197–v205:** `docs/HANDOVER_ARCHIVE.md` › "v197–v205".
 
-**Session 113 (no version):** the unsteady tests repaired, `tools/tests/steady.js` (`SEED=GG-… node run.js vNN` replays a seed) (`docs/HANDOVER_ARCHIVE.md`).
-
 **v196 (Session 112):** everyone is the same in every new game — a draw named in `PT196` reads the fixed seed; old saves keep theirs. **A new draw that makes people goes into `PT196`.** **v192–v195:** the non-profits under the Virelli Foundation (`docs/NONPROFIT_PLAN.md`, complete) and the board rule (the Don chairs, Il Notaio is treasurer, the public face is chosen). **v188–v191:** the money plan (`docs/MONEY_PLAN.md`, complete) and its linking pass. **v187:** every made pop-up asks for its own picture first. The longer text of this state: `docs/HANDOVER_ARCHIVE.md` › "Session 112".
 
-**The game (v183–v186; in `main`):** **all 206 pictures are in, and round 2's first 230** (group 10; 217 portraits, groups 11–14; 15–20 to paint: `docs/PICTURE_TRACKER_ROUND_2_OWNER.md`). v183–v186: pictures whole, people's pictures (`images/people/`), **the same people in every new game** (`docs/HANDOVER_ARCHIVE.md`). **What to paint next: `docs/PICTURE_TRACKER_2.md` (groups 10–19, 1,693 pictures, batches 44–387) with `docs/PICTURES_2.md`** — written by `node tools/people_prompts.js`. New files: into the folder → `python3 tools/pictures.py` → the zip. **The next version is v210** (the battery last passed on v208, both heights, Session 114).
+**The game (v183–v186; in `main`):** **all 206 pictures are in, and round 2's first 230** (group 10; 217 portraits, groups 11–14; 15–20 to paint: `docs/PICTURE_TRACKER_ROUND_2_OWNER.md`). v183–v186: pictures whole, people's pictures (`images/people/`), **the same people in every new game** (`docs/HANDOVER_ARCHIVE.md`). **What to paint next: `docs/PICTURE_TRACKER_2.md` (groups 10–19, 1,693 pictures, batches 44–387) with `docs/PICTURES_2.md`** — written by `node tools/people_prompts.js`. New files: into the folder → `python3 tools/pictures.py` → the zip. The battery last passed on v208, both heights, Session 114.
 
 **Before that (v180, Session 109; in `main`):** blueprints and district policies — `docs/HANDOVER_ARCHIVE.md` › "Session 109".
 
@@ -43,18 +37,21 @@
 0. **Open with the two reminders** (golden rules 18 and 27): "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" — then: "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?"
 1. Read `GOLDEN_RULES.md` and this file. `CLAUDE.md` is loaded by itself.
 2. **Wait for the owner to name the task; then read only what `CLAUDE.md` › "What to read for which task" names for it.** If he names none, tell him in short what the open points below are and what you recommend, then wait for his go.
-3. **The plans:** `docs/WORLD_PLAN.md` (v161–v165), `docs/FAME_PLAN.md` (v166–v170), overseas logistics (v173–v175) and `docs/LIVING_PLAN.md` (v176–v180) are done and in `main`; the pictures (v181–v186) too. **`docs/MONEY_PLAN.md` is complete** on the work branch: part 1 = v188, part 2 = v189, part 3 = v190 (all fifteen ideas). **`docs/NONPROFIT_PLAN.md` is complete** (v192–v194, all ten ideas). No plan is running. The next version is **v210**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 116**. The next merge into `main` waits for the owner's word (everything through v222 is in `main`; owed: `BOTH=1 node run.js full` on the owner's word). No poster waits; seven farm towns need a map.
+3. **The plans:** `docs/WORLD_PLAN.md` (v161–v165), `docs/FAME_PLAN.md` (v166–v170), overseas logistics (v173–v175) and `docs/LIVING_PLAN.md` (v176–v180) are done and in `main`; the pictures (v181–v186) too. **`docs/MONEY_PLAN.md` is complete** on the work branch: part 1 = v188, part 2 = v189, part 3 = v190 (all fifteen ideas). **`docs/NONPROFIT_PLAN.md` is complete** (v192–v194, all ten ideas). No plan is running. The next version is **v226**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 117** (or 116 when run 2 stays in this chat). The next merge into `main` waits for the owner's word (everything through v222 is in `main`; owed: `BOTH=1 node run.js full` on the owner's word). No poster waits; seven farm towns need a map.
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
+- [ ] **v225:** every number of `V225` and `DEM225` is [PROPOSED] (hands at 70 %, a clean peace at 90 %, a leaders' quarrel 30 in 100 a month and city). "An extra corner" is +15 % sales for good for the winner's best crew, not a new crew.
+- [ ] **v224:** every number of `V224` is [PROPOSED]; the crew that stops under a failing commander or Crown comes back after 60 days by itself.
+- [ ] **v223:** every number of `V223` is [PROPOSED]. A feud left alone climbs by default; the underboss rules only when the select in 🏆 THE LEAGUE says so. What is "very important" (a shooting, a war, exile, a broken crew) is the session's line.
 - [ ] **v222:** every number of `V222` is [PROPOSED]. **The owner's call:** strip the comments from the game file (550 KB, 5 %) — keeping the version markers — or leave them.
 - [ ] **v221:** every number of `V221` is [PROPOSED]; the league's costs are counted only from the day v221 loads.
 - [ ] **v220:** every number of `V220` is [PROPOSED]; the car is no vehicle in the garage; the derby's measure "kilos" is not built.
 - [ ] **v219:** every number of `V219` is [PROPOSED].
 - [ ] **v218:** every number of `V218` is [PROPOSED]; a promised own crew is founded by hand in the game's dialog.
-- [ ] **v217:** every number of `V217` is [PROPOSED]; the rulings are who pays or nobody — moving a corner, splitting a crew, replacing the landlord are not built.
+- [ ] **v217:** every number of `V217` is [PROPOSED].
 - [ ] **v216:** every number of `V216` is [PROPOSED]. A leader has no wallet of his own: what he earns through medal crews is paid by the house and shows as loyalty.
-- [ ] **v215:** every number of `V215` is [PROPOSED]; a grudge has no consequence beyond a sour crew yet.
+- [ ] **v215:** every number of `V215` is [PROPOSED].
 - [ ] **v214:** every number of `V214` is [PROPOSED]. No invented flavour text on a size or a pay button (the owner's word).
 - [ ] **v213:** every number of `V213` is [PROPOSED]. The six ideas for the leaders were built as v216.
 - [ ] **v212:** every number of `V212` is [PROPOSED] (the premium 25/15/10/5 % with the hustler twice, the experience, the loyalty up to +15, the year bonus 5/3/2/1 %, two crews for a league). The champions' group pictures are to paint (the file names stand on the cards and in ⬇ PICTURE PROMPTS).

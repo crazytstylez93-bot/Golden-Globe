@@ -792,3 +792,19 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 ## v206–v208 (Session 114; moved here in Session 115)
 
 **v208 (Session 114, newest; in `main`):** homes — everyone has an address (`home208`, derived, never stored); a file's 🏠 chip and ESTATE open the home (`homePop208`: the plate, who lives under the roof); 🎁 BUY THEM A HOME (`giftPop208` → `gift208`: state › city › district, every estate of `PROP22`, twelve reasons or none — `WHY208`, `believe208`); grown children move out (`moveDay208`). **The favour plan (`docs/FAVOUR_PLAN.md`) is complete.** **v207:** favours — one ledger (`add207`, `led207`; Family & Crew › People › 🤝 Favours), favours that come by themselves, calling in (`WHAT207`, `call207`), the rat caught and spared (`catch207`, `ratDo207`), ears (`ear207`, `ask207`; Underworld › Meeting Rooms › 👂 Ears). **v206:** the bridge — one of ours who stands in a police file and holds a legal seat ties that seat to the file in four steps, by position (`seats206`, `scan206`, `step206`; Finances › Cases › a file › 🌉 THE BRIDGE; 🚪 OFF THE PAPER, ⚖️ A ROGUE EMPLOYEE; the mark 🌉 on the job card). **v197–v205:** `docs/HANDOVER_ARCHIVE.md` › "v197–v205".
+
+## Session 115 (moved in Session 116)
+
+**Merged into `main` at the end of Session 114 (the owner's word):** the full battery ran at both heights first, every failure repaired (`docs/SESSION_NOTES.md` › "The battery before the merge"); `same25.js` against the old `main`: nobody renamed.
+
+**v221 (Session 115; in `main`):** 🏆 THE LEAGUE is the city's one screen with four tabs (`tabs221`, `panels221`: the table · grudges and idols · bonuses and money · the record), the year's money line (`money221`, `cst221`), sister cities (`xfeel221`). **All five steps the owner ordered are built (v217–v221).**
+
+**v220 (Session 115; in `main`):** gifts (`gift220`), the wedding's guests (`wed220`), the city derby (`derbyStart220` / `derbyEnd220`; a Hall row with m "d"), the street remembers (`st220`, `story220`). Step 4 of five.
+
+**v219 (Session 115; in `main`):** the leaders' score (`score219`; a reason on the rank pages through a `cands129` wrapper; `judge219` on the 1st) and the Crown's monthly budget (`bud219`, `auto219` on the 20th; set in 🏆 THE LEAGUE). Step 3 of five.
+
+**v218 (Session 115; in `main`):** a name of one's own (`name218`), the heir (`heir218`, in `promote24`), mentors and jealousy (`week218`), the crew's page (`crew218`, 👥 in the league). Step 2 of five; v209–v216 stand in `docs/HANDOVER_ARCHIVE.md`.
+
+**v217 (Session 115; in `main`):** incidents from grown grudges, the Crown's sit-down in the city, La Cattedrale's table (`table217`, `rule217`), favouritism (`fav217`). Step 1 of five the owner ordered (2: the hustler's name, succession, mentors, jealousy; 3: the leaders' score and bonuses by the Crown; 4: gifts, the wedding, the derby, the story lines; 5: the city screen and the money line).
+
+**Session 113 (no version):** the unsteady tests repaired, `tools/tests/steady.js` (`SEED=GG-… node run.js vNN` replays a seed) (`docs/HANDOVER_ARCHIVE.md`).
