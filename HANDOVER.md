@@ -1,4 +1,4 @@
-# Golden Globe — Handover (Session 115; the game is at v217; **`main` holds everything through v208**, v209–v217 wait on the work branch)
+# Golden Globe — Handover (Session 115; the game is at v218; **`main` holds everything through v208**, v209–v218 wait on the work branch)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
@@ -6,7 +6,9 @@
 
 **Merged into `main` at the end of Session 114 (the owner's word):** the full battery ran at both heights first, every failure repaired (`docs/SESSION_NOTES.md` › "The battery before the merge"); `same25.js` against the old `main`: nobody renamed.
 
-**v217 (Session 115, newest; on the work branch, not in `main`):** incidents from grown grudges, the Crown's sit-down in the city, La Cattedrale's table (`table217`, `rule217`), favouritism (`fav217`). Step 1 of five the owner ordered (2: the hustler's name, succession, mentors, jealousy; 3: the leaders' score and bonuses by the Crown; 4: gifts, the wedding, the derby, the story lines; 5: the city screen and the money line). The next version is **v218**.
+**v218 (Session 115, newest; on the work branch, not in `main`):** a name of one's own (`name218`), the heir (`heir218`, in `promote24`), mentors and jealousy (`week218`), the crew's page (`crew218`, 👥 in the league). Step 2 of five; v209–v212 stand in `docs/HANDOVER_ARCHIVE.md`. The next version is **v219**.
+
+**v217 (Session 115; on the work branch, not in `main`):** incidents from grown grudges, the Crown's sit-down in the city, La Cattedrale's table (`table217`, `rule217`), favouritism (`fav217`). Step 1 of five the owner ordered (2: the hustler's name, succession, mentors, jealousy; 3: the leaders' score and bonuses by the Crown; 4: gifts, the wedding, the derby, the story lines; 5: the city screen and the money line).
 
 **v216 (Session 115; on the work branch, not in `main`):** the leaders over a good crew — the weekly cut and the year's share (`week216`, a `close212` wrapper), the medals under a rank (`medals216`), the names on the champion's card (`ld216`), the City Crown gives the bonus and asks for one on the 15th (`giver216`, `ask216`).
 
@@ -15,14 +17,6 @@
 **v214 (Session 115; on the work branch, not in `main`):** the bonus is a meeting of the city's crews, handed over by the leadership over the crew (`hands214`, `meet214`), and a title is respected by everyone under it (`under214`, `resp214`, a `loyO50` wrapper, 🎖️ on the person's page).
 
 **v213 (Session 115; on the work branch, not in `main`):** a bonus by hand for a medal crew, once a month, four sizes by place (loyalty to both houses, a favour owed by every member: `give213`, `bonus213`), and a home for a champion of the Hall of Fame (`champ213` → v208's gift).
-
-**v212 (Session 115; on the work branch, not in `main`):** the league of the crews — a city's crews placed by their output of the year, platinum / gold / silver / bronze borders, more on the cut, faster learning, more loyalty to both houses; on 1 January the bonus and gold and platinum into Hall of Fame › 🏆 Champions by year (`stand212`, `week212`, `close212`, `hall212`); ⬇ PICTURE PROMPTS saves a prompt and a file name for everyone in our employ without a picture and for the champions' group pictures (`prompts212`).
-
-**v211 (Session 115; on the work branch, not in `main`):** the owner's three pictures — the Bone 17 Tree's crew boxes lined in purple, gold for the hustler with the most best months (his crew learns faster: `top211`, `V211.xp`); the Wall twenty people at a time, list left and portraits in the middle (`wall211`, `FILL79.wl211`); a legend of the skill icons on Recruit, By Job, The List, Prison List, Poaching (`legend211`).
-
-**v210 (Session 115; on the work branch, not in `main`):** the repair version — the eighteen breaks of the look-over (`docs/AUDIT_SESSION_115.md` › 1): a large game keeps every page on one view (the tree's city drop-down, the Wall's grouped seats, Capos and Commanders, The Flow's city chips, the name by place, an official's file), the Stock Market shows chart and list together, and the small ones (a raw number, cut names, "????", the Menu, a wrong path, a notice that stayed open).
-
-**v209 (Session 115; on the work branch, not in `main`):** the Papal seat — somebody else can sit at the head of La Cattedrale. `head209()` is who leads (the head, else the regent, else Luis); `don195()` and `head208()` read it. A head who dies: the oldest grown son the same day, else the Consigliere as regent and the council's vote 7–28 days later (`succeed209`, `elect209`). In life: an age to step down at (`setRet209`) and 👑 the seat by word (`give209` through `seat98`). ⛪ THE SEAT under the Pope's frame (`seatPop209`); stories `don209`, `smoke209`, `ret209`. Before it Luis could die of old age and leave no head.
 
 **v206–v208 (Session 114; in `main`):** the bridge, favours and homes — the favour plan (`docs/FAVOUR_PLAN.md`) is complete (`docs/HANDOVER_ARCHIVE.md` › "v206–v208"). **v197–v205:** `docs/HANDOVER_ARCHIVE.md` › "v197–v205".
 
@@ -49,6 +43,7 @@
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
+- [ ] **v218:** every number of `V218` is [PROPOSED]; a promised own crew is founded by hand in the game's dialog.
 - [ ] **v217:** every number of `V217` is [PROPOSED]; the rulings are who pays or nobody — moving a corner, splitting a crew, replacing the landlord are not built.
 - [ ] **v216:** every number of `V216` is [PROPOSED]. A leader has no wallet of his own: what he earns through medal crews is paid by the house and shows as loyalty.
 - [ ] **v215:** every number of `V215` is [PROPOSED]; a grudge has no consequence beyond a sour crew yet.
