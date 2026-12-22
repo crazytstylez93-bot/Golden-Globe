@@ -1,4 +1,4 @@
-# Golden Globe — Handover (Session 116; the game is at v225; **`main` holds everything through v222**; v223–v225 are on the work branch)
+# Golden Globe — Handover (Session 116; the game is at v226; **`main` holds everything through v222**; v223–v226 are on the work branch)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
@@ -6,9 +6,11 @@
 
 **Merged into `main` at the end of Session 115 (the owner's word, 2026-12-22): v209–v222.** The full battery did **not** run before this merge (the owner runs it overnight, on his word only); every version passed its own test and the tests it touches at both heights; `same25.js` was not run (no people or places were added). **The first thing owed:** `BOTH=1 node run.js full` on `main` when the owner says so, every failure repaired.
 
-**What is next: run 2 of the owner's idea lists** (`docs/OPEN_POINTS.md` › "Real consequences; the rest of the game"), next version **v226**: La Cattedrale 1 (the table hears capos' disputes, a made man who skims, a Holdings manager caught stealing — very important, so ⛪ the table), 2 (the advisers' record), 3 (a hustler with a name becomes a candidate for made man); Holdings 5 (the branch managers' league), 6 (**gifts paid dirty — more police risk — or clean — less risk**; no dealerships or jewellers); Rivals 11 (their own league), 12 (a derby across the line). **Holdings 4 is dropped by the owner.**
+**What is next: run 2 of the owner's idea lists** (`docs/OPEN_POINTS.md` › "Real consequences; the rest of the game"), next version **v227**: La Cattedrale 1 (the table hears capos' disputes, a made man who skims, a Holdings manager caught stealing — very important, so ⛪ the table), 2 (the advisers' record), 3 (a hustler with a name becomes a candidate for made man); Holdings 5 (the branch managers' league), 6 (**gifts paid dirty — more police risk — or clean — less risk**; no dealerships or jewellers); Rivals 11 (their own league), 12 (a derby across the line). **Holdings 4 is dropped by the owner.**
 
-**v225 (Session 116, newest; work branch):** the demands — a deal of twenty demands with a bar a party (`deal225`, `bars225`, `seal225`); it can always be imposed at a price shown before (`after225`); lieutenants, commanders and Crowns quarrel too, three at once (`born225`, `KL225`).
+**v226 (Session 116, newest; work branch):** up the ladder — a crew against its commander or Crown; the street against a made man or a capo, who in his right asks for something serious (`ask226`, `own226`, the red band `ban226`), refused = he acts himself.
+
+**v225 (Session 116; work branch):** the demands — a deal of twenty demands with a bar a party (`deal225`, `bars225`, `seal225`); it can always be imposed at a price shown before (`after225`); lieutenants, commanders and Crowns quarrel too, three at once (`born225`, `KL225`).
 
 **v224 (Session 116; work branch):** bad leadership costs — the jealous dealer takes customers (`go218` wrapper), favouritism splits a city (`split224`), a failing leader loses sales and his best crew (`bad224`, `walk224`), a loyalty under 25 breaks (`week224`, `cd224`).
 
@@ -20,27 +22,20 @@
 
 **v206–v208 (Session 114; in `main`):** the bridge, favours and homes — the favour plan (`docs/FAVOUR_PLAN.md`) is complete (`docs/HANDOVER_ARCHIVE.md` › "v206–v208"). **v197–v205:** `docs/HANDOVER_ARCHIVE.md` › "v197–v205".
 
-**v196 (Session 112):** everyone is the same in every new game — a draw named in `PT196` reads the fixed seed; old saves keep theirs. **A new draw that makes people goes into `PT196`.** **v192–v195:** the non-profits under the Virelli Foundation (`docs/NONPROFIT_PLAN.md`, complete) and the board rule (the Don chairs, Il Notaio is treasurer, the public face is chosen). **v188–v191:** the money plan (`docs/MONEY_PLAN.md`, complete) and its linking pass. **v187:** every made pop-up asks for its own picture first. The longer text of this state: `docs/HANDOVER_ARCHIVE.md` › "Session 112".
-
-**The game (v183–v186; in `main`):** **all 206 pictures are in, and round 2's first 230** (group 10; 217 portraits, groups 11–14; 15–20 to paint: `docs/PICTURE_TRACKER_ROUND_2_OWNER.md`). v183–v186: pictures whole, people's pictures (`images/people/`), **the same people in every new game** (`docs/HANDOVER_ARCHIVE.md`). **What to paint next: `docs/PICTURE_TRACKER_2.md` (groups 10–19, 1,693 pictures, batches 44–387) with `docs/PICTURES_2.md`** — written by `node tools/people_prompts.js`. New files: into the folder → `python3 tools/pictures.py` → the zip. The battery last passed on v208, both heights, Session 114.
-
 **Before that (v180, Session 109; in `main`):** blueprints and district policies — `docs/HANDOVER_ARCHIVE.md` › "Session 109".
 
 **Older (v177: Bone 17 worldwide; v144 to v151):** `docs/HANDOVER_ARCHIVE.md` › "Sessions 84–86", "Session 87", "Session 88". **In a test: `trial(name)` makes a running trial, `force(100)` / `force(0)` the verdict.**
-
-**Next:** the owner's four pieces of Session 74 are built (v133b the fixes · v134 depth · v135 Los Angeles 500 · v136 the California hubs 1,000). **v137 to v144 merged into `main` on the owner's word (Session 84):** every test passed at both heights first (the session note "Session 84" › Before the merge). **v145 to v151 merged the same way (Session 88, fifth part), v152 to v156 in Session 89 (sixth part: two repairs in place — a day's speed with 35 painted cities, the alert hold over the whole day).** **v157 in Session 90** (the battery at both heights first; three old test flaws found: `docs/OPEN_POINTS.md` › "Found in Session 90"). Before a merge: `BOTH=1 node run.js full`.
-
-**Also ready: whatever the owner names. Sessions A, B and C of the city plan (v126, v127, v128) and v129 are built and merged into `main`.** Ready by rows only: a new painted city (the owner's poster into `docs/reference/cities/` first), a new state (its page in `LATE127`; the engine fills it with about 400 people), the first new country (its page in `LATE127`; its language's page of names stands in `LATE129`, and the national offices are wide enough since v129). To judge after playing (v129: a seat given by word, the ready marks; v128: the links' numbers, the split of the 400; v125, v118b): `docs/OPEN_POINTS.md`.
 
 ## Start here (new chat)
 
 0. **Open with the two reminders** (golden rules 18 and 27): "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" — then: "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?"
 1. Read `GOLDEN_RULES.md` and this file. `CLAUDE.md` is loaded by itself.
 2. **Wait for the owner to name the task; then read only what `CLAUDE.md` › "What to read for which task" names for it.** If he names none, tell him in short what the open points below are and what you recommend, then wait for his go.
-3. **The plans:** `docs/WORLD_PLAN.md` (v161–v165), `docs/FAME_PLAN.md` (v166–v170), overseas logistics (v173–v175) and `docs/LIVING_PLAN.md` (v176–v180) are done and in `main`; the pictures (v181–v186) too. **`docs/MONEY_PLAN.md` is complete** on the work branch: part 1 = v188, part 2 = v189, part 3 = v190 (all fifteen ideas). **`docs/NONPROFIT_PLAN.md` is complete** (v192–v194, all ten ideas). No plan is running. The next version is **v226**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 117** (or 116 when run 2 stays in this chat). The next merge into `main` waits for the owner's word (everything through v222 is in `main`; owed: `BOTH=1 node run.js full` on the owner's word). No poster waits; seven farm towns need a map.
+3. **The plans:** `docs/WORLD_PLAN.md` (v161–v165), `docs/FAME_PLAN.md` (v166–v170), overseas logistics (v173–v175) and `docs/LIVING_PLAN.md` (v176–v180) are done and in `main`; the pictures (v181–v186) too. **`docs/MONEY_PLAN.md` is complete** on the work branch: part 1 = v188, part 2 = v189, part 3 = v190 (all fifteen ideas). **`docs/NONPROFIT_PLAN.md` is complete** (v192–v194, all ten ideas). No plan is running. The next version is **v227**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 117** (or 116 when run 2 stays in this chat). The next merge into `main` waits for the owner's word (everything through v222 is in `main`; owed: `BOTH=1 node run.js full` on the owner's word). No poster waits; seven farm towns need a map.
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
+- [ ] **v226:** every number of `V226` and every row of `ASK226` is [PROPOSED] (15 days, the bar stops at 45 %, $60,000 / $120,000, 15 in 100 a month and city).
 - [ ] **v225:** every number of `V225` and `DEM225` is [PROPOSED] (hands at 70 %, a clean peace at 90 %, a leaders' quarrel 30 in 100 a month and city). "An extra corner" is +15 % sales for good for the winner's best crew, not a new crew.
 - [ ] **v224:** every number of `V224` is [PROPOSED]; the crew that stops under a failing commander or Crown comes back after 60 days by itself.
 - [ ] **v223:** every number of `V223` is [PROPOSED]. A feud left alone climbs by default; the underboss rules only when the select in 🏆 THE LEAGUE says so. What is "very important" (a shooting, a war, exile, a broken crew) is the session's line.

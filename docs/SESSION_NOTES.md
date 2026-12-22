@@ -3781,7 +3781,7 @@ Every area of the map in view — continent, country, state / province, city (a 
 
 **Found and repaired:** the guard of a trap house never sat at the table (v217 looked for him among the front jobs; he stands in the house's staff).
 
-**Checked:** `v223.js` 27 and `v224.js` 11 checks at both heights; the groups `look`, `jobs`, `money` at both heights: see the end of the note; `dup.js` 0, `reach.js` the three kept names; five screens looked at. **Not run:** `full`, `same25.js` (no people or places were added), `audit30`.
+**Checked:** `v223.js` 27 and `v224.js` 11 checks at both heights; the groups `look`, `jobs`, `money` at both heights: see the last note of this session; `dup.js` 0, `reach.js` the three kept names; five screens looked at. **Not run:** `full`, `same25.js` (no people or places were added), `audit30`.
 
 ## Session 116 — v225: the demands, and the leaders' own quarrels (asked for during run 1)
 
@@ -3791,4 +3791,14 @@ Every area of the map in view — continent, country, state / province, city (a 
 
 **Tuned by measuring:** sixty made-up quarrels, each must be solvable without the table and without his money; the first numbers solved 16 of 60, the final ones all, with about five demands.
 
-**Checked:** `v225.js` 15 checks at both heights. the groups `look`, `jobs`, `money` at both heights: see the end of the note
+**Checked:** `v225.js` 15 checks at both heights. the groups `look`, `jobs`, `money` at both heights: see the last note of this session
+
+## Session 116 — v226: up the ladder (asked for during run 1)
+
+**The owner:** "okay if these are hustlers with crew then the grudges and numbers are for the full crew peoples ok" (done in v225: `whole225`). Then: "also crews against commanders, luitenants against commanders, crews against crowns, crowns, commanders etc agais made men or capo's but once you start hitting made men and capo's hyrarchie it gets serious because these guys if they are in their right ask for serieus reprecussions (should be really important)".
+
+**Built.** A crew stands up against its commander or Crown (the cut, the bonuses): the hustler speaks for his crew, the commander for himself; unheard, the crew stops selling. A crew, a lieutenant, a commander or a Crown collides with a made man or a capo: always the table, 15 days, the reddest need. Who is in his right is plain, and he ASKS: the one who did it leaves the city or pays with his life, the seat, a month's money, a corner — a capo more than a made man. Without it his bar never passes 45 %. Impose it or say nothing and he takes it into his own hands: the one who did it is shot, every sworn man's loyalty to La Cattedrale falls; until then 🤝 MAKE IT RIGHT ($60,000 / $120,000) or 🚪 GIVE HIM UP. Give what is asked and every sworn man sees the rule holds. When the made man is wrong the street asks him; his pride makes it cost more. The family's own blood is never asked for; the underboss never rules on these.
+
+**Measured:** 144 made-up quarrels with a greedy solver that gives what is asked first: nearly all reach 70 on both sides with his money in, the rest end at 67-69.
+
+**The test runner:** `SHARD=1/3` — three runners side by side (four cores). **Checked:** `v226.js` 19 checks at both heights; the groups `look`, `jobs`, `money` at both heights: GROUPLINE

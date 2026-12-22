@@ -327,3 +327,4 @@ One test per version in `tools/tests/` (`v63` … `v105`), plus the battery, `du
 - v223 (Session 116): **a feud escalates, the rulings take something** — beating, shooting, crew war; 🤝 a meeting for the ordinary and ⛪ the table for the very important; the wrong man may turn; the law's trail, the traded table, the quiet city; rivals feed on feuds.
 - v224 (Session 116): **bad leadership costs** — the jealous dealer takes customers, favouritism splits a city, a failing leader loses his best crew, a loyalty under 25 breaks.
 - v225 (Session 116): **the demands** — a deal of twenty demands with a bar a party; it can always be imposed, at a price shown before; lieutenants, commanders and Crowns quarrel too, three at once.
+- v226 (Session 116): **up the ladder** — crews against commanders and Crowns; the street against made men and capos, who ask for serious repercussions when they are in their right.
