@@ -161,4 +161,5 @@ Writing a test: `G` is a script-level `let` (wait with `typeof G!=='undefined'`)
 - `v232.js` (Session 116, 13 checks, both heights, groups `people`, `look`): money goes missing and stands in The Books, the accusation, the table and its voices, the books by a real click, every ruling, the advisers' record, the candidate and the oath, the page, an old save.
 - `v233.js` (Session 116, 11 checks, both heights, group `look`): the table and its medals, the climber, neck and neck, sulking, January, the page, a watch paid clean and a car paid dirty by real clicks, a home, an old save and 100 days.
 - `v234.js` (Session 116, 9 checks, both heights, group `look`): the rivals' crews (Los Angeles and San Diego), the star, the tab, a tip quiet and found out, our derby and theirs, a star who changes sides, an old save and 120 days.
+- `v235.js` (Session 116, 12 checks, both heights): a full line for all 241 gangs, all 241 files opened and measured, the panel by real clicks for the longest lines, a club unchanged.
 - `v208.js` (changed in v209): the check "the head of the family buys" seats the head through `v209Fix().head` — the chair is no longer read from `G.hc`.

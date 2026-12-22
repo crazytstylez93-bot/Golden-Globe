@@ -3862,3 +3862,13 @@ Then, the same day: "make sure we can do these per city and make the list of thi
 **Built.** v232: money goes missing from a city's count or a branch's profit, a name is spoken (now and then the wrong one), everyone at the table speaks once, the books can be read first; the advisers have a record; a hustler with a name is brought for the oath. v233: the branch managers' league, and the switch 🏦 CLEAN / 💰 DIRTY on every gift and home. v234: the gangs' own league with a star crew, and a derby across the line for a corner.
 
 **Repaired on the way:** Sal stood as "Recruit" on the first poster (v231; the poster test found it); suitors of the family grew older without end (v231, the 100-year run found it); power promised by a gang war, a quest or a story (+1.5) had never counted since the old `b17Power` was replaced. Tests that leaned on luck: `v231` (a baby of last month), `v165` (the first box; a mother's age), `v125` (a text cut at 260 letters), `v128` (a list made before the month ran).
+
+## Session 116 — v235: who they are, and the 555 portrait prompts
+
+**The ask (the owner).** ChatGPT has trouble making diverse and correct pictures of the 555 gang leaders: a general for each gang (dress, origin of the leaders, colours, tattoos), the owner's portrait rules inside a prompt for each person, the higher the more extravagant, and the description and behaviour of each gang in the game.
+
+**Built.** 241 hand-written gang profiles (`tools/gangs/gangs_1..4.txt`); `tools/gang_prompts.py` writes `docs/gang_prompts/`: `00_START_HERE.md` (the start text, what to send when a picture is wrong), `01_GANG_BOOK.md`, 555 prompts in batches of four, `LOOK_TABLE.csv`. The same input always gives the same prompts. Each prompt keeps what the game knows (name, age, build, height, skin, eyes, beard, scars, character); hair, face shape, ink, clothes, jewellery, weapon, pose and place are dealt so that no batch of four repeats a face shape, eyes, nose, hair, expression, body, pose, light or outfit (seven batches share a place). In the game: v235, a card and a panel in every gang file.
+
+**Checked.** 555 prompts, 555 different file names equal to the roster, no real gang name inside a prompt; `v235.js` at both heights (all 241 files opened and measured). `v65.js`, `v81.js` in line with the sub-tabs of v230 and v232.
+
+**The last round on v232–v234:** group `people` and eleven more tests at both heights: 74 green, only `v65` and `v81` red (their lists of sub-tabs were old).

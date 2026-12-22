@@ -2,6 +2,10 @@
 
 Everything that stood in `HANDOVER.md` before 2026-12-10 (Session 71) and is history: the state of every earlier session, the roads ahead (all built), the owner's lists (built). Moved here verbatim; nothing was deleted. Search it, never read it whole. The full notes of each version are in `docs/SESSION_NOTES.md`.
 
+## v227 (moved here with v235)
+
+**v227 (Session 116; work branch):** the don's word — a weight 5-100 (`wt227`, moved only by `chg227`), an order that may be broken (`obey227`), who breaks it answers for it (`ans227`), promises (`ow`), permissions (`ak`), lies, sworn man against sworn man (`I.hi`: run 2's "capos' disputes" are built with this).
+
 ## v223–v226 (moved here with v234)
 
 **v226 (Session 116; work branch):** up the ladder — a crew against its commander or Crown; the street against a made man or a capo, who in his right asks for something serious (`ask226`, `own226`, the red band `ban226`), refused = he acts himself.

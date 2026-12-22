@@ -1,4 +1,4 @@
-# Golden Globe — Handover (Session 116; the game is at v234; **`main` holds everything through v222**; v223–v234 are on the work branch)
+# Golden Globe — Handover (Session 116; the game is at v235; **`main` holds everything through v222**; v223–v235 are on the work branch)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
@@ -6,9 +6,11 @@
 
 **Merged into `main` at the end of Session 115 (the owner's word, 2026-12-22): v209–v222.** The full battery did **not** run before this merge (the owner runs it overnight, on his word only); every version passed its own test and the tests it touches at both heights; `same25.js` was not run (no people or places were added). **The first thing owed:** `BOTH=1 node run.js full` on `main` when the owner says so, every failure repaired.
 
-**What is next: nothing is chosen.** Both runs of the owner's idea lists are built (`docs/OPEN_POINTS.md` › "Real consequences; the rest of the game"); next version **v235**. Owed: the full battery (his word), playing a year (every number of `V212`–`V234` is [PROPOSED]), two painted pictures (`docs/PICTURE_PROMPTS.md`: the meeting and the table).
+**What is next: nothing is chosen.** Both runs of the owner's idea lists are built (`docs/OPEN_POINTS.md` › "Real consequences; the rest of the game"); next version **v236**. Owed: the full battery (his word), playing a year (every number of `V212`–`V234` is [PROPOSED]), two painted pictures (`docs/PICTURE_PROMPTS.md`: the meeting and the table).
 
-**v234 (Session 116, newest; work branch):** the rivals' league (a tab of a city's league: `rcrews234`, the star `star234`, a tip, turning the captain) and the derby across the line (`run234`, `end234`; the winner takes a corner).
+**v235 (Session 116, newest; work branch):** who they are — every one of the 241 gangs has a story, behaviour, origin, colours, tattoos, dress, sign and weapons in its file (`LOOK235`, written by `tools/gangs/to_game.py` from `tools/gangs/gangs_*.txt`), and `docs/gang_prompts/` holds a ChatGPT prompt for each of the 555 leaders (`tools/gang_prompts.py`). When the portraits come: exact file names in `docs/gang_prompts/LOOK_TABLE.csv`.
+
+**v234 (Session 116; work branch):** the rivals' league (a tab of a city's league: `rcrews234`, the star `star234`, a tip, turning the captain) and the derby across the line (`run234`, `end234`; the winner takes a corner).
 
 **v233 (Session 116; work branch):** the branch league (Operations › Business: `close233`, `year233`) and a gift or a home paid clean or dirty (`pay233`, `sw233`).
 
@@ -22,9 +24,7 @@
 
 **v228 (Session 116; work branch):** 🎩 Respect and ⚖️ Influence — two purses (`mon228` by itself on the 1st, `add228` by deeds), spent at a meeting or the table (MY NAME, AT ONCE); the Holdings quarrel (`bornB228`); four programmes and four non-profit causes for the departments.
 
-**v227 (Session 116; work branch):** the don's word — a weight 5-100 (`wt227`, moved only by `chg227`), an order that may be broken (`obey227`), who breaks it answers for it (`ans227`), promises (`ow`), permissions (`ak`), lies, sworn man against sworn man (`I.hi`: run 2's "capos' disputes" are built with this).
-
-**v222–v226:** `docs/HANDOVER_ARCHIVE.md`.
+**v222–v227:** `docs/HANDOVER_ARCHIVE.md`.
 
 **v209–v221 (Session 115):** the seat, the league, bonuses, incidents, names, the leaders' score, gifts, the city screen — `docs/HANDOVER_ARCHIVE.md` › "Session 115".
 
@@ -39,10 +39,11 @@
 0. **Open with the two reminders** (golden rules 18 and 27): "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" — then: "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?"
 1. Read `GOLDEN_RULES.md` and this file. `CLAUDE.md` is loaded by itself.
 2. **Wait for the owner to name the task; then read only what `CLAUDE.md` › "What to read for which task" names for it.** If he names none, tell him in short what the open points below are and what you recommend, then wait for his go.
-3. **The plans:** `docs/WORLD_PLAN.md` (v161–v165), `docs/FAME_PLAN.md` (v166–v170), overseas logistics (v173–v175) and `docs/LIVING_PLAN.md` (v176–v180) are done and in `main`; the pictures (v181–v186) too. **`docs/MONEY_PLAN.md` is complete** on the work branch: part 1 = v188, part 2 = v189, part 3 = v190 (all fifteen ideas). **`docs/NONPROFIT_PLAN.md` is complete** (v192–v194, all ten ideas). No plan is running. The next version is **v232**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 117** (or 116 when run 2 stays in this chat). The next merge into `main` waits for the owner's word (everything through v222 is in `main`; owed: `BOTH=1 node run.js full` on the owner's word). No poster waits; seven farm towns need a map.
+3. **The plans:** `docs/WORLD_PLAN.md` (v161–v165), `docs/FAME_PLAN.md` (v166–v170), overseas logistics (v173–v175) and `docs/LIVING_PLAN.md` (v176–v180) are done and in `main`; the pictures (v181–v186) too. **`docs/MONEY_PLAN.md` is complete** on the work branch: part 1 = v188, part 2 = v189, part 3 = v190 (all fifteen ideas). **`docs/NONPROFIT_PLAN.md` is complete** (v192–v194, all ten ideas). No plan is running. The next version is **v236**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 117** (or 116 when run 2 stays in this chat). The next merge into `main` waits for the owner's word (everything through v222 is in `main`; owed: `BOTH=1 node run.js full` on the owner's word). No poster waits; seven farm towns need a map.
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
+- [ ] **v235:** the leaders' own files still tell their old looks (hair, clothes); offered to the owner: put the look of the prompts there, so picture and file agree. A gang's character has no effect on play yet.
 - [ ] **v232, v233, v234:** every number of `V232`, `V233`, `V234` is [PROPOSED]: how often somebody steals, the risk of a dirty gift, the derby across the line.
 - [ ] **v231:** every number of `V231` is [PROPOSED] (divorce, a year of waiting, death at 72–95, 78 for officials and professionals).
 - [ ] **v230:** every number of `V230` is [PROPOSED] (18 decides; $20,000 and four years; from 66 a head may go). Professionals, lawyers and specialists age but never stop (their names feed later name lists: rule 25).
@@ -117,7 +118,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 > Start your first answer with the two reminders: "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" and "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?" (golden rule 27)
 >
-> Golden Globe (Session 117). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. The game is at v234; `main` holds everything through v222, v223–v234 are on the work branch `claude/upbeat-faraday-hqc67h` (**the full battery has not run since v209** — only on my word, overnight). Session 116 built the consequences (v223–v224), the demands and the don's word (v225–v227), respect, influence and City Friends (v228–v229), generations and marriages (v230–v231), the cathedral's table (v232), the branch league and clean or dirty gifts (v233), the rivals' league (v234). Work happens on the session's work branch; merge only on my word. The next version is v235.
+> Golden Globe (Session 117). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. The game is at v234; `main` holds everything through v222, v223–v235 are on the work branch `claude/upbeat-faraday-hqc67h` (**the full battery has not run since v209** — only on my word, overnight). Session 116 built the consequences (v223–v224), the demands and the don's word (v225–v227), respect, influence and City Friends (v228–v229), generations and marriages (v230–v231), the cathedral's table (v232), the branch league and clean or dirty gifts (v233), the rivals' league (v234). Work happens on the session's work branch; merge only on my word. The next version is v235.
 >
 > Read `GOLDEN_RULES.md` and `HANDOVER.md`, then nothing more until you know the task: `CLAUDE.md` says what to read for it.
 >

@@ -20,12 +20,12 @@ ok(r.every(x=>x.sub===x.want&&x.sec===x.o&&x.len>800&&x.ii&&!x.wide),"all "+r.le
 /* Family (v81: Family · Dinner · Church Mass · Hearts, no Luis tile) */
 r=await p.evaluate(()=>{manage("crew","Family");const v=$("#v-crew");const t=[...v.querySelectorAll(".tl26 b")].map(x=>x.textContent);
 	return {t:t.join("|"),lu:!!v.querySelector("[data-lu65]"),m22:[...v.querySelectorAll(".v9sum")].filter(x=>x.offsetParent).length+v.querySelectorAll(".np77 .v9sum").length-1,tree:!!v.querySelector(".fy53")};});
-ok(r.t==="Family|Dinner|Church Mass|Hearts|Ambitious|Parish Families"/* v82: Ambitious stands behind Hearts; v88: Parish Families last */&&r.tree,"Family: the tree first, tiles "+r.t);ok(!r.lu,"no Luis tile any more (v81): he stands in the tree");ok(r.m22<=0,"Family has at most one card row (behind NUMBERS since v77)");
+ok(r.t==="Family|Dinner|Church Mass|Hearts|Ambitious|Parish Families|Next Generation"/* v82: Ambitious stands behind Hearts; v88: Parish Families; v230: Next Generation last */&&r.tree,"Family: the tree first, tiles "+r.t);ok(!r.lu,"no Luis tile any more (v81): he stands in the tree");ok(r.m22<=0,"Family has at most one card row (behind NUMBERS since v77)");
 
 /* The Organisation is two sub-tabs since v81 */
 r=await p.evaluate(()=>{const v=()=>$("#v-crew"),T=()=>[...v().querySelectorAll(".tl26 b")].map(x=>x.textContent).join("|");const o={};manage("crew","Organigram");o.sw=v().querySelectorAll("[data-o65]").length;o.cs=G.ui.sub.crew;o.catt=T();
 	manage("crew","Lieutenants");o.bs=G.ui.sub.crew;o.b17=T();manage("crew","Made Men");o.back=G.ui.sub.crew+"/"+sec65();o.hot=tile26("crew","Made Men").hot;return o;});
-ok(r.sw===0&&r.cs==="La Cattedrale"&&r.catt==="Organigram|Capos|Made Men","La Cattedrale: "+r.catt);
+ok(r.sw===0&&r.cs==="La Cattedrale"&&r.catt==="Organigram|Capos|Made Men|Cathedral Table","La Cattedrale: "+r.catt);
 ok(r.bs==="Bone 17"&&r.b17==="Bone 17 Tree|Commanders|Lieutenants|Street Crews|The Bench"/* v134: the Bench is Bone 17's fifth section */,"Bone 17: "+r.b17);
 ok(r.back==="La Cattedrale/Made Men","an old link picks the right organisation");ok(!r.hot,"the Made Men tile is not red for a plain count");
 

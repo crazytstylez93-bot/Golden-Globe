@@ -20,7 +20,7 @@ const LIST=`(()=>{const own=k=>(G.own||[]).find(o=>o.k===k&&o.id&&o.id!=="own_h2
 	["manager",()=>leg.id&&lcManagerPop45(leg.id)],["choose location",()=>lcEstBuy("trap")],["market filter",()=>lcMarketFilter("type")],
 	["lab",()=>{const l=own("lab");l&&lc56LabPop(l.id);}],["bench",()=>lc56Bench()],["add lab",()=>lc56Buy("prod")],["farm atlas",()=>lc57FarmPop(Object.keys(W25.atlas||{})[0])],
 	["purity",()=>{const l=own("lab");l&&purPop83(l.id);}],["cash driver",()=>carPop37(ow("trap"),"drv")],["product source",()=>srcPop37(ow("trap"))],
-	["patrols",()=>patrol27(DISTRICTS[0].id)],["restock",()=>restock27()],["kind",()=>kindPop104("trap")],
+	["patrols",()=>patrol27(DISTRICTS[0].id)],["restock",()=>{/* a month without a telegram for the product rightly opens The Plug, no popup: every product gets one here */const _o=offers24;offers24=function(){const L=_o.apply(this,arguments),B=L.filter(x=>x.side==="buy"&&!x.rec)[0];return B?L.concat(PRODUCTS.map(P=>Object.assign({},B,{prod:P.id}))):L;};try{restock27();}finally{offers24=_o;}}],["kind",()=>kindPop104("trap")],
 	["trust",()=>trust35(H.id)],["holding",()=>holding35(H.id)],["buy business",()=>buy35((SPECS.find(s=>s.k==="front")||{}).id)],
 	["crew list",()=>listRaw81(CT81[0].k)],
 	
