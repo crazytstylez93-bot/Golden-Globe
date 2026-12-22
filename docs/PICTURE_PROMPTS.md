@@ -1,5 +1,7 @@
 # Golden Globe — the picture prompts (v181, v182)
 
+**Elsewhere:** the 555 gang leaders stand in `docs/gang_prompts/`, the 266 emblems in `docs/emblem_prompts/` (Session 116).
+
 **206 pictures, in 9 main groups and 43 batches of 5.** Each prompt is six sentences and stands on its own: paste one prompt, get one picture. Sentences 1 to 3 say what to paint; sentences 4 to 6 are the same in every prompt on purpose, so all pictures look like one game.
 
 Save each picture as WebP, 1920×1080, under the file name above its prompt, into `images/banners/`. Written by `node tools/picture_prompts.js` from the game's own list.

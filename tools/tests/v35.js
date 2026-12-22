@@ -49,7 +49,7 @@ r=await p.evaluate(()=>{G.ui.sel="sla";const S=SPECS.find(x=>x.id==="cuts");cons
 	if(real){real.innerHTML='<button class="buy g" data-buy="cuts">BUY</button>';real.querySelector("[data-buy]").click();}const w=who32(),on=$("#modal").classList.contains("on");$("#modal").classList.remove("on");if(real&&keep!=null)real.innerHTML=keep;return {w,on};});
 ok(r.on&&r.w==="b35:cuts","the district panel's BUY opens the buy window");
 /* 7. a month: board pay 10 / 5 */
-r=await p.evaluate(()=>{const o=G.own.find(x=>x.spec==="linea");o.ready=0;const day=(()=>{let d=Math.floor(G.t)+1;while(dateOf(d).d!==1)d++;return d;})();const c0=clean()+G.dirty;monthly35(day);const P=G.v35.pl.br;return {lin:P.linea,piz:P.piz,pay:G.v35.pl.pay,paid:c0-(clean()+G.dirty)};});
+r=await p.evaluate(()=>{const o=G.own.find(x=>x.spec==="linea");o.ready=0;const day=(()=>{let d=Math.floor(G.t)+1;while(dateOf(d).d!==1)d++;return d;})();/* v233: the branch league pays its premium and its extra in the same step; it stands aside here (v233.js tests it) */const _c=close233;close233=function(){};const c0=clean()+G.dirty;monthly35(day);close233=_c;const P=G.v35.pl.br;return {lin:P.linea,piz:P.piz,pay:G.v35.pl.pay,paid:c0-(clean()+G.dirty)};});
 console.log(JSON.stringify(r));ok(r.piz&&r.piz.ph===Math.round(r.piz.net*.1)&&r.piz.pm===Math.round(r.piz.net*.05),"pizzerias: Paolo 10%, Marco 5% of "+(r.piz&&r.piz.net));ok(r.lin&&r.paid===r.pay,"board pay paid ("+r.pay+")");
 /* 8. the Board Feast a week before the dinner */
 r=await p.evaluate(()=>{let d=Math.floor(G.t)+1;while(!feastDay35(d))d++;const x=dateOf(d),y=dateOf(d+7);const t0=trust22("Serena Virelli");feast35(d);const F=G.v35.feast.cur;

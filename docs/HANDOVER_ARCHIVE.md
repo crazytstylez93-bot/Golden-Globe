@@ -2,6 +2,26 @@
 
 Everything that stood in `HANDOVER.md` before 2026-12-10 (Session 71) and is history: the state of every earlier session, the roads ahead (all built), the owner's lists (built). Moved here verbatim; nothing was deleted. Search it, never read it whole. The full notes of each version are in `docs/SESSION_NOTES.md`.
 
+## v228–v235, and the state before the merge of Session 116 (moved here with that merge)
+
+**Merged into `main` at the end of Session 115 (the owner's word, 2026-12-22): v209–v222.** The full battery did **not** run before this merge (the owner runs it overnight, on his word only); every version passed its own test and the tests it touches at both heights; `same25.js` was not run (no people or places were added). **The first thing owed:** `BOTH=1 node run.js full` on `main` when the owner says so, every failure repaired.
+
+**v235 (Session 116, newest; work branch):** who they are — every one of the 241 gangs has a story, behaviour, origin, colours, tattoos, dress, sign and weapons in its file (`LOOK235`, written by `tools/gangs/to_game.py` from `tools/gangs/gangs_*.txt`), and `docs/gang_prompts/` holds a ChatGPT prompt for each of the 555 leaders (`tools/gang_prompts.py`). When the portraits come: exact file names in `docs/gang_prompts/LOOK_TABLE.csv`.
+
+**v234 (Session 116; work branch):** the rivals' league (a tab of a city's league: `rcrews234`, the star `star234`, a tip, turning the captain) and the derby across the line (`run234`, `end234`; the winner takes a corner).
+
+**v233 (Session 116; work branch):** the branch league (Operations › Business: `close233`, `year233`) and a gift or a home paid clean or dirty (`pay233`, `sw233`).
+
+**v232 (Session 116; work branch):** the cathedral's table — a sworn man in the till, a manager who steals (`rule232`), the advisers' record (`rec232`), a candidate for the oath (`oath232`).
+
+**v231 (Session 116; work branch):** Marriages, and a hundred years — one answer for "who is he married to" (`partner231`), one tree for everybody (`tree231`), a stranger's clock starts the day we meet (`start231`; the age of a row = `yr231`), old age (`end231`, `dead231`), `trim231` keeps the save small.
+
+**v230 (Session 116; work branch):** Generations (Family & Crew › Family › Next Generation) — everybody ages by one clock (`age44` wrapper, `AGB230`), the children of our people (`G.v230.k`, `note230`) wait for our word at 18 (`word230`), old rival heads are followed by a son or the second man (`heads230`, `son230`), somebody younger takes a job left open in a city (`city230`).
+
+**v229 (Session 116; work branch):** City Friends (Finances › The Books) — city by city City Hall, the police, the hospital and the firemen: 24 things a department in five kinds (`AC229`, `it229`), trust (`lift229`), real people inside with favours (`meet229`, `fav229`), clean or dirty money.
+
+**v228 (Session 116; work branch):** 🎩 Respect and ⚖️ Influence — two purses (`mon228` by itself on the 1st, `add228` by deeds), spent at a meeting or the table (MY NAME, AT ONCE); the Holdings quarrel (`bornB228`); four programmes and four non-profit causes for the departments.
+
 ## v227 (moved here with v235)
 
 **v227 (Session 116; work branch):** the don's word — a weight 5-100 (`wt227`, moved only by `chg227`), an order that may be broken (`obey227`), who breaks it answers for it (`ans227`), promises (`ow`), permissions (`ak`), lies, sworn man against sworn man (`I.hi`: run 2's "capos' disputes" are built with this).

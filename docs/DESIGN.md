@@ -1521,3 +1521,15 @@ Nobody hits us for being there. **A gang answers what we take from it** — our 
 - **Life:** the holder names an age to step down at (50 to 95 [PROPOSED]); the game asks on that birthday and never acts by itself. The chair is given by the Don's word at any time (golden rule 26) through the ordinary seat picker.
 - **What follows the chair:** the Chair of every non-profit, the buyer of a home, the Pope's frame on the Organigram, the first chair of the sit-down table, the rank line and the titles. The rest of the game still speaks of Luis (see the session note).
 - **Never:** a child in the chair (the Family Firewall); a hand-given chair during a regency.
+
+## v223–v235 — disputes, the don's word, two purses, generations, the leagues, who they are (Session 116)  [DECIDED by the owner; every number PROPOSED]
+
+- **A dispute (v217, v223–v226).** Small things are settled at a meeting, very important ones at the cathedral's table (a risk: only for a shooting, a war, exile, a broken crew, a thief). Each party asks for things from a list; what is given fills a bar from red to green. Power can always end it, but the lower the bar, the less they like the winner and us. Crews, lieutenants, commanders and Crowns quarrel with each other and with those above them; against a made man or a capo it is serious.
+- **The don's word (v227).** A weight that moves by what he does: a kept promise lifts it, a broken one costs. An order against a low bar can be broken, and who breaks it answers for it.
+- **Two purses (v228).** Respect (Bone 17, La Cattedrale) and Influence (the Holdings) fill by command on the 1st and by deeds, and are spent to settle things.
+- **City Friends (v229).** Per city: City Hall, the police, the hospital, the firemen. Money, help and buildings give trust; trust gives people inside who do favours.
+- **Generations (v230) and marriages (v231).** Everybody we know ages by one clock, marries (again), has children and dies old; a stranger's clock starts the day we meet. At 18 a child waits for our word; before that he is family only (Family Firewall). Built to run a hundred years: the parish stays alive and the save stays small.
+- **The cathedral's table (v232).** A sworn man who skims and a manager who steals are cases with an accusation that can be false; the advisers have a record; a candidate for the oath is spoken for.
+- **The branch league (v233)** gives the legal branches their own months and medals; a gift or a home is paid clean (safe) or dirty (cheaper to us, a risk with the police). A champion of Bone 17 gets no legal work.
+- **The rivals' league (v234)** shows their captains by kilos; the star costs us sales; a derby across the line decides a corner.
+- **Who they are (v235).** Every gang has a story, a behaviour, an origin, colours, tattoos, dress, a sign and weapons. Words only: no effect on play.
