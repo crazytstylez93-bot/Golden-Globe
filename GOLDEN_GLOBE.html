@@ -44935,7 +44935,6 @@ function tick208(day){const V=v208Fix();if(V.last===day)return;V.last=day;try{ti
 /* ---------- the gift ---------- */
 /* the head of the family is the head of La Cattedrale: whoever sits in the Papal seat, else Luis */
 function head208(){try{const e=Object.entries(G.hc||{}).find(([k,v])=>/Seduto/i.test(k)&&v);if(e&&e[1]!=="Luis Virelli"&&(G.crew.includes(e[1])||(G.fam22.p[e[1]]&&G.fam22.p[e[1]].dd==null)))return e[1];}catch(e){}return "Luis Virelli";}
-function by208(){const h=head208();return h==="Luis Virelli"?"you":"the Don, "+short22(h);}
 /* loyalty: the family's unset loyalty reads 80 (trust22), everyone else's 50 */
 function loy208(n){try{const R=(G.recruits||{})[n];if(R&&G.crew.includes(n))return R.loy||50;if(G.trust[n]==null&&G.fam22.p[n])return trust22(n);}catch(e){}return trustOf32(n);}
 function addLoy208(n,d){try{const R=(G.recruits||{})[n];if(!(R&&G.crew.includes(n))&&G.trust[n]==null&&G.fam22.p[n])G.trust[n]=trust22(n);}catch(e){}addTrust32(n,d);}

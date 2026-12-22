@@ -45,10 +45,10 @@ console.log(JSON.stringify(r));ok(Array.isArray(r.pro)&&Array.isArray(r.riv)&&r.
 /* 7. using the family: threat, take, kill — never a child */
 r=await p.evaluate(()=>{G.known=G.known||{};const P=W.people.find(x=>x.rank==="cmd"&&(famOf41(x.name)||[]).filter(y=>!y.minor).length>=2);G.known[P.id]=1;const n=P.name;G.v41.fk[n]={t:G.t,by:"test"};const F=famOf41(n),ad=F.filter(x=>!x.minor);
 	const kid=F.find(x=>x.minor);const o={n,kid:kid?fSt41(n,kid.i,"abd")[0]:"x",marry:fSt41(n,ad[0].i,"marry")[0]};
-	let t=0;while(!G.v41.lv[n]&&t<12){G.v41.cd["fx"+n]=0;fAct41(n,ad[0].i,"thr");t++;}o.thr=!!G.v41.lv[n];o.cc=convinceChance32(n);
+	const rng0=rng;rng=()=>()=>0;/* the roll is fixed: the check is that each act works, not that the dice fall well (Session 114) */let t=0;while(!G.v41.lv[n]&&t<12){G.v41.cd["fx"+n]=0;fAct41(n,ad[0].i,"thr");t++;}o.thr=!!G.v41.lv[n];o.cc=convinceChance32(n);
 	t=0;while(!Object.keys(G.v41.held2).length&&t<12){G.v41.cd["fx"+n]=0;fAct41(n,ad[0].i,"abd");t++;}o.held=Object.keys(G.v41.held2).length;
 	const key=Object.keys(G.v41.held2)[0];if(key)relGo41(key);o.after=Object.keys(G.v41.held2).length;
-	t=0;const c0=openCases().length;while(!Object.keys(G.v41.dead).length&&t<12){G.v41.cd["fx"+n]=0;fAct41(n,ad[1].i,"kill");t++;}o.dead=Object.keys(G.v41.dead).length;o.cases=openCases().length>=c0;$("#modal").classList.remove("on");return o;});
+	t=0;const c0=openCases().length;while(!Object.keys(G.v41.dead).length&&t<12){G.v41.cd["fx"+n]=0;fAct41(n,ad[1].i,"kill");t++;}o.dead=Object.keys(G.v41.dead).length;o.cases=openCases().length>=c0;rng=rng0;$("#modal").classList.remove("on");return o;});
 console.log(JSON.stringify(r));ok(r.kid==="x"&&r.marry==="x","children never; marriage waits for v44");ok(r.thr&&r.held===1&&r.after===0&&r.dead===1,"threat, take and let go, kill: all work on adults");
 /* 8. map window: the family search goes through a command */
 const [mw]=await Promise.all([ctx.waitForEvent('page'),p.evaluate(()=>openMapWindow())]);await mw.waitForTimeout(1500);

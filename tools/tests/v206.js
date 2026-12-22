@@ -62,8 +62,8 @@ r=await p.evaluate(()=>{const o={},c=caseOf(window.CID),tA=G.v206.th[window.TA],
  const own=G.own.find(x=>x.id===window.O[0]);o.f0=frozen42(own);c.stage=3;o.f3=frozen42(own);c.stage=0;o.per=G.v206.per[tB.n]<=V206.cap.mg&&G.v206.per[tA.n]<=V206.cap.hb;o.self=proof206(c).includes("pap");return o;});
 T(r.eB&&r.pk&&r.eA&&r.prov,"TIED puts the seat's buildings into the file: "+JSON.stringify(r));T(r.f0===false&&r.f3==="frozen","frozen only at the grand jury: "+r.f0+" "+r.f3);T(Math.abs(r.dB-r.wantB)<.02&&r.per,"the holdings' piece: +"+r.dB+" (want "+r.wantB+")");
 // 7
-r=await p.evaluate(()=>{const o={},c=caseOf(window.CID),tA=G.v206.th[window.TA],tB=G.v206.th[window.TB];const ch=V206.ch;V206.ch=[1,1,1];c.stage=2;const d0=Math.floor(G.t);
- for(let i=1;i<=21;i++){G.v206.last=-1;tick206(tA.d0+i);}o.B=tB.st;o.A=tA.st;V206.ch=ch;const b1=G.own.find(x=>x.id===window.O[2]),S=SPECS.find(s=>s.id===b1.spec);o.up=launderCap(b1);o.full=S.rev;o.per=G.v206.per[tA.n];c.stage=0;G.v206.last=d0;return o;});
+r=await p.evaluate(()=>{const o={},c=caseOf(window.CID),tA=G.v206.th[window.TA],tB=G.v206.th[window.TB];const ch=V206.ch;V206.ch=[1,1,1];c.stage=2;const d0=Math.floor(G.t);const fr0=frac;frac=function(a,b){return b==="br206"?0:fr0.apply(this,arguments);};/* the weekly roll is fixed (Session 114) */
+ for(let i=1;i<=21;i++){G.v206.last=-1;tick206(tA.d0+i);}o.B=tB.st;o.A=tA.st;V206.ch=ch;frac=fr0;const b1=G.own.find(x=>x.id===window.O[2]),S=SPECS.find(s=>s.id===b1.spec);o.up=launderCap(b1);o.full=S.rev;o.per=G.v206.per[tA.n];c.stage=0;G.v206.last=d0;return o;});
 T(r.B===2&&r.A===3,"a manager stops at TIED, a head goes UP: "+r.B+" "+r.A);T(r.up===Math.round(r.full*.75)&&r.per<=10,"the whole holding washes a quarter less; the cap holds: "+JSON.stringify(r));
 // 8
 r=await p.evaluate(()=>{const o={},c=caseOf(window.CID),[A,B,C]=window.P,day=Math.floor(G.t);c.team.push(C);scan206(day);const t=Object.values(G.v206.th).find(x=>x.n===C);window.TC=t.id;
@@ -95,8 +95,8 @@ T(r.st===3&&r.per<=15&&r.per2<=15.0001&&r.rico===false,"one person never passes 
 r=await p.evaluate(()=>{const o={},c=caseOf(window.CID),tA=G.v206.th[window.TA],day=Math.floor(G.t);const a1=G.own.find(x=>x.id===window.O[1]),S=SPECS.find(s=>s.id===a1.spec);o.w0=launderCap(a1)<S.rev;
  c.closed=day;G.v206.last=-1;tick206(day+1);o.end=tA.end===day+1;o.w1=launderCap(a1)===S.rev;o.strip=strip206(c);G.v206.last=-1;tick206(day+1+V206.keep+1);o.gone=!G.v206.th[window.TA];o.left=Object.keys(G.v206.th).length;return o;});
 T(r.w0&&r.end&&r.w1&&r.strip===""&&r.gone,"a closed file ends the thread and the wash returns: "+JSON.stringify(r));
-r=await p.evaluate(()=>{const o={},[A,B,C,D]=window.P,day=Math.floor(G.t);G.v35.br.cuts.head=D;const c=case17Add("violent","A beating behind the barber shop",5,"sla");delete c.tr140;c.team=[D];const ch=V206.ch;V206.ch=[1,1,1];
- for(let i=0;i<8;i++){G.t+=1;dayTick(Math.floor(G.t));}V206.ch=ch;const t=Object.values(G.v206.th).find(x=>x.n===D&&x.c===c.id);o.t=t&&t.st;o.d=t&&t.d-t.d0;window.TD=t&&t.id;return o;});
+r=await p.evaluate(()=>{const o={},[A,B,C,D]=window.P,day=Math.floor(G.t);G.v35.br.cuts.head=D;const c=case17Add("violent","A beating behind the barber shop",5,"sla");delete c.tr140;c.team=[D];const ch=V206.ch;V206.ch=[99,99,99];const fr0=frac;frac=function(a,b){return b==="br206"?0:fr0.apply(this,arguments);};/* the weekly roll is fixed: the chance is capped at 90 % (Session 114) */
+ for(let i=0;i<8;i++){G.t+=1;dayTick(Math.floor(G.t));}V206.ch=ch;frac=fr0;const t=Object.values(G.v206.th).find(x=>x.n===D&&x.c===c.id);o.t=t&&t.st;o.d=t&&t.d-t.d0;window.TD=t&&t.id;return o;});
 T(r.t===1&&r.d===7,"the clock: a week after NOTICED the books are asked for: "+JSON.stringify(r));
 // 13
 await p.evaluate(()=>{save();});await p.reload();await start();

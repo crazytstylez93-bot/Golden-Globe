@@ -3589,3 +3589,15 @@ Every area of the map in view — continent, country, state / province, city (a 
 - **Against a will** the button reads 👑 BY MY WORD (golden rule 26): a child who did not want to go gives no favour and loses 3 loyalty; parents who said no lose 3 each. Parents who agreed gain 2 each when the story holds.
 - **The buyer** is the head of the family: whoever sits at the head of La Cattedrale (`head208`), else Luis; the home names him.
 - **Found and repaired:** a loyalty change on a family member whose loyalty was never touched started from 50 instead of the family's 80 (`addLoy208`).
+
+### The battery before the merge (Session 114; the owner: "do the full battery test … check all the md's")
+
+- **Run:** `node run.js full` at 1440 and at 1294 side by side, and `SKIP=none OLD=<main's file> node tools/tests/same25.js` (7 passed: nobody renamed, nobody gone, no older list grew). 187 tests passed at each height; 5 failed at 1440 and 6 at 1294; five more passed only on the second try at 1440. Each was run again alone, then repaired; none was left.
+- **Older tests that had fallen behind (the game was right):** `v75` (v205 hides the four old seat tiles — the check counts the tiles shown; the second click goes to a third person, never back to the first), `v82` (v207's Ears in the Meeting Rooms), `v101` (v204's oath card stays open after sixteen oaths), `v128` (v204's FOR LIFE card lies on the list after a hire — ◀ BACK first).
+- **Checks that leaned on luck (the roll is fixed now):** `v41b` (a 40 % threat in twelve tries: `rng` fixed for the three acts), `v59` (a contact at 95 % can say no), `v206` (the bridge's weekly chance is capped at 90 %: `frac` fixed for `br206`, twice).
+- **`v89` — a day's time:** the limit of 30 ms failed at 32–36 ms. Measured on `main`'s file too: 26–35 ms, the same; a profile gives v197–v208 together 0.5 ms a day. Not a slowdown of this session — the machine's noise. The check now reads the best of three rounds of sixty days (about 26 ms).
+- **Under load only (pass alone on their seed):** `v112` at 1294 (a choice read 14.5 px), `v108`, `v181`.
+- **Found by `reach.js`:** `by208` was never called — removed.
+- **The docs check:** `docs/DESIGN.md`, `docs/POPUPS.md`, `docs/ALERTS.md`, `docs/PEOPLE.md` got their v205–v208 lines; `docs/FILES.md` names every doc (20 were missing); recipes for v207 and v208 in the code map; five reference pictures `docs/reference/v62/v208_*.jpg`.
+- **Merged into `main` on the owner's word.**
+
