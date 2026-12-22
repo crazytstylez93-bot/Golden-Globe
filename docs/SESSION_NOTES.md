@@ -3754,3 +3754,11 @@ Every area of the map in view — continent, country, state / province, city (a 
 **Said plainly:** the league's costs are counted from the day this version loads — an older year shows only what was counted. The premium on a medal crew's own cut (v212) is part of the split and is not in the cost.
 
 **All five steps the owner ordered are built: v217 (1), v218 (2), v219 (3), v220 (4), v221 (5).**
+
+## Session 115 — v222: the derby in kilos; the look-over for double and missing code and size
+
+**The owner:** "Derby measure is only dealing in kilo's, some crews with more experience will push more always so how do we fix that?" — of five ideas: "1 and not 5" (each crew against its own average; no same-product rule). "then check the full file for double code or missing code and also check if we can make the file somehow a bit smaller without losing anything".
+
+**Built.** The derby counts kilos only: the kilos a week of the derby month over the crew's own average — the best 8 of its last 12 weeks, so a slow spring does not help. A crew with fewer than 4 weeks behind it is measured in plain kilos. The measure's select is gone.
+
+**The look-over (measured, 2026-12-22).** Double code: `dup.js` 0 superseded bodies; `reach.js` only the three kept names (818 bytes); of 8,052 functions of 160 bytes or more only 10 pairs have the same body (2.2 KB, small callbacks); no double keys, no double cases, no unreachable code; exact double CSS rules 5 KB. Missing code: one — `dmgAdd`, asked for by name in two places and never written (a rival charged with a job did not weaken his faction); written now. Size: 10.43 MB = about 7.6 MB code, 1.9 MB data (coordinates already rounded), 0.8 MB CSS. The only thing that can go without losing anything that runs: the comments — 524 KB in the scripts and 26 KB in the CSS (5 %). **Not done — the owner's call:** the comments carry the version markers the patches hang on and the "In place" notes.

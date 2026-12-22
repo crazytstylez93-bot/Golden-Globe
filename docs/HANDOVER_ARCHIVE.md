@@ -2,6 +2,16 @@
 
 Everything that stood in `HANDOVER.md` before 2026-12-10 (Session 71) and is history: the state of every earlier session, the roads ahead (all built), the owner's lists (built). Moved here verbatim; nothing was deleted. Search it, never read it whole. The full notes of each version are in `docs/SESSION_NOTES.md`.
 
+## Earlier state (Session 115, v213–v216; moved here with v222)
+
+**v213 (Session 115; on the work branch, not in `main`):** a bonus by hand for a medal crew, once a month, four sizes by place (loyalty to both houses, a favour owed by every member: `give213`, `bonus213`), and a home for a champion of the Hall of Fame (`champ213` → v208's gift).
+
+**v214 (Session 115; on the work branch, not in `main`):** the bonus is a meeting of the city's crews, handed over by the leadership over the crew (`hands214`, `meet214`), and a title is respected by everyone under it (`under214`, `resp214`, a `loyO50` wrapper, 🎖️ on the person's page).
+
+**v215 (Session 115; on the work branch, not in `main`):** rivals and idols — every crew looks at the medal crews above it in its city (`feel215`, `looks215`, `week215`); a bonus seen sharpens the grudge (`bonus215`).
+
+**v216 (Session 115; on the work branch, not in `main`):** the leaders over a good crew — the weekly cut and the year's share (`week216`, a `close212` wrapper), the medals under a rank (`medals216`), the names on the champion's card (`ld216`), the City Crown gives the bonus and asks for one on the 15th (`giver216`, `ask216`).
+
 ## Earlier state (Session 115, v209–v212; moved here with v218)
 
 **v212 (Session 115; on the work branch, not in `main`):** the league of the crews — a city's crews placed by their output of the year, platinum / gold / silver / bronze borders, more on the cut, faster learning, more loyalty to both houses; on 1 January the bonus and gold and platinum into Hall of Fame › 🏆 Champions by year (`stand212`, `week212`, `close212`, `hall212`); ⬇ PICTURE PROMPTS saves a prompt and a file name for everyone in our employ without a picture and for the champions' group pictures (`prompts212`).
