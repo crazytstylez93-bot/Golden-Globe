@@ -20,7 +20,7 @@ await p.evaluate(()=>{G.cash+=5e7;G.dirty+=5e6;G.rep.respect=20;window.alert0=al
 /* 1. the tabs and the old names */
 r=await p.evaluate(()=>({u:MERGE26.under.map(m=>m[0]+":"+m[1].join(",")).join(" / "),f:SUBS.fin.join("|"),pl:(MERGE26.fin.find(m=>m[0]==="The Plug")||[0,[]])[1].join(","),fam:MERGE26.crew.find(m=>m[0]==="Family")[1].join(","),rec:MERGE26.crew.find(m=>m[0]==="Recruiting")[1].join(","),
 	tut:["under|Streets","under|Meeting Rooms","fin|The Plug","crew|Recruiting","crew|People"].every(k=>!!TUTOR[k])}));
-ok(r.u==="Streets:Criminal Organisation Ranking,Street Gang Rankings,Motor Club Rankings,Street War,Connections Board / Meeting Rooms:The Table,Kingpins,Motor Clubs","Underworld = Streets (three rankings, Street War, Connections Board) · Meeting Rooms — "+r.u);
+ok(r.u==="Streets:Criminal Organisation Ranking,Street Gang Rankings,Motor Club Rankings,Street War,Connections Board / Meeting Rooms:The Table,Kingpins,Motor Clubs,Ears","Underworld = Streets (three rankings, Street War, Connections Board) · Meeting Rooms (v207: Ears) — "+r.u);
 ok(r.f.split("|")[1]==="The Plug"&&r.pl==="The Plug,Deal Book,Trade Deals","Finances › The Plug = The Plug · Deal Book · Trade Deals, right after The Books — "+r.f);
 ok(/Hearts,Ambitious(,Parish Families)?$/.test(r.fam),"Ambitious stands behind Hearts in Family (v88: Parish Families last) — "+r.fam);
 ok(/^Recruit,The List,Prison List,By Job,Recruit Well,Affiliates,Gang Crews,Lawyers,Specialists,Professionals,Poaching$/.test(r.rec),"Recruiting = Recruit (v103: The List · Prison List chips, the Well folded in) · By Job (v133) · Affiliates · Gang Crews · Lawyers · Specialists · Professionals — "+r.rec);ok(r.tut,"every moved page has its tutorial");

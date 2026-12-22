@@ -8,7 +8,7 @@ p.on('pageerror',e=>errs.push(e.message+" @"+(e.stack||"").split("\n")[1]));
 await p.goto('file:///'+path.resolve(__dirname,'../../GOLDEN_GLOBE.html'));await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.waitForTimeout(900);
 for(let i=0;i<4;i++){const c=await p.$('#modal .ch');if(c)await c.click().catch(()=>{});await p.waitForTimeout(250);}
 await p.evaluate(()=>{/* the drawn portraits are tested: empty the table of painted pictures (217 since Session 112) */Object.keys(HAVEP185).forEach(k=>delete HAVEP185[k]);Object.keys(POOL185).forEach(k=>delete POOL185[k]);POOLN185=0;pause();save=function(){};storyShow=function(){};const m=$("#modal");m.classList.remove("on");m.innerHTML="";});
-let r=await p.evaluate(()=>BUILD_ID);T(/^v1(09|[1-9]\d)/.test(r),"BUILD_ID "+r);
+let r=await p.evaluate(()=>BUILD_ID);T(/^v1(09|[1-9]\d)|^v[2-9]\d\d/.test(r),"BUILD_ID "+r);
 /* 1. the portraits */
 r=await p.evaluate(()=>{const names=["Luis Virelli"].concat(Object.keys(G.fam22.p).slice(0,12),lawyers42().slice(0,6).map(x=>x.n),sp46().slice(0,6).map(x=>x.n),allPros41().slice(0,6).map(x=>x.n),(W.people||[]).slice(0,10).map(x=>x.name));
 	const H=names.map(n=>face75(n));const t0=performance.now();for(let i=0;i<150;i++)face75("Nobody "+i);const ms=performance.now()-t0;

@@ -4,7 +4,7 @@
 const {boot,rich,audit}=require('./pops111.js');let ok=0,bad=0;const T=(c,m)=>{if(c){ok++;console.log("OK   "+m);}else{bad++;console.log("FAIL "+m);}};
 const H=+(process.env.H||1440);
 (async()=>{const {b,p,errs}=await boot(H);const ctx=p.context();
-let r=await p.evaluate(()=>BUILD_ID);T(/^v1(1[1-9]|[2-9]\d)/.test(r),"BUILD_ID "+r);
+let r=await p.evaluate(()=>BUILD_ID);T(/^v1(1[1-9]|[2-9]\d)|^v[2-9]\d\d/.test(r),"BUILD_ID "+r);
 await rich(p);
 /* 1. the audit over every popup */
 const A=await audit(p);const got=A.filter(a=>a.r),AL=got.filter(a=>a.r.kind==="AL");

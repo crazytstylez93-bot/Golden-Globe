@@ -29,7 +29,7 @@ r=await p.evaluate(async()=>{const w=()=>new Promise(r=>setTimeout(r,60));const 
 	o.chips=[...$$("#v-crew [data-sw103]")].map(x=>x.textContent.trim()).join("|");manage("crew","Roster");await w();o.pp=tx("crew");manage("fin","Bribes & Law");await w();o.law=tx("fin");
 	o.sel=[...$$("#v-fin select[data-sw103s]")].map(s=>[...s.options].map(x=>x.value).join(",")).join(" / ");manage("ops","Drug Prices");await w();o.ops=tx("ops");return o;});
 T(/Network/.test(r.lg)&&/\bCash\b/.test(r.lg)&&/Cargo/.test(r.lg)&&!/Cash Runs/.test(r.lg),"Logistics reads Network, and Runs shows Cash · Cargo · Contractors");
-T(/MUSCLE/.test(r.gl)&&/EXPERTS/.test(r.gl),"Recruiting groups Muscle and Experts ("+r.gl+")");T(/The List/.test(r.chips)&&/Prison List/.test(r.chips),"The List and Prison List are chips in the title row");
+T(/Muscle/.test(r.rc)&&/Experts/.test(r.rc),"Recruiting groups Muscle and Experts (tiles since v199: "+r.rc+")");T(/The List/.test(r.chips)&&/Prison List/.test(r.chips),"The List and Prison List are chips in the title row");
 T(!/Recruit Well/.test(r.rc),"the Recruit Well tile is folded into Recruit");T(/Roster/.test(r.pp)&&/Wall/.test(r.pp)&&!/Who We Know|Inside\b/.test(r.pp),"People = Roster + Wall ("+r.pp+")");
 T(!/Officials|Evidence Ledger|Dirty Ledger/.test(r.law)&&/Ledgers/.test(r.law),"Law shows one Ledgers tile, Officials under VIEW");T(/under:Officials/.test(r.sel),"the VIEW switch offers the officials");
 T(/Prices/.test(r.ops)&&!/Street Prices|Drug Prices/.test(r.ops),"Operations shows one Prices");

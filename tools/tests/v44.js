@@ -33,9 +33,11 @@ r=await p.evaluate(()=>{const el=[...$("#v-crew").querySelectorAll(".fc22 [data-
 console.log(JSON.stringify(r));ok(r.L>=3,"the partner popup lists who fits ("+r.L+")");ok(r.cal>=60,"a calendar of wedding days ("+r.cal+")");ok(r.w&&r.paid===25000,"BOOK THE WEDDING books the day and pays $25,000");
 await p.evaluate(()=>$("#modal").classList.remove("on"));
 const A=r.a,B=r.b;
+/* v208 (in place): at some seeds every candidate is already of the family (no outsider in the list); then the partner does not "join" — the check asks for the in-law marks only of an outsider */
+const OUT44=await p.evaluate(b=>!G.fam22.p[b],B);
 r=await p.evaluate(([a,b])=>{const w=G.v44.wed.find(x=>x.a===a||x.b===a);const nf=Object.keys(G.fam22.p).length;for(let d=Math.floor(G.t)+1;d<=w.day+1;d++){G.t=d;dayTick(d);}
 	const P=G.fam22.p;return {sp:P[a]&&P[a].sp,joined:!!P[b],inl:P[b]&&P[b].inl,from:P[b]&&P[b].from,hh:hhOf44(a)===hhOf44(b)&&hhOf44(a)!=="nonna",nf:Object.keys(P).length-nf,tr:!!G.v44.tr[b]};},[A,B]);
-console.log(JSON.stringify(r));ok(r.sp===B&&r.joined&&r.inl&&r.from==="married","on the day they marry and the partner joins the family");ok(r.hh,"the couple gets a household of their own");ok(r.tr,"the newcomer's traits are kept");
+console.log(JSON.stringify(r));ok(r.sp===B&&r.joined&&(!OUT44||(r.inl&&r.from==="married")),"on the day they marry and the partner joins the family");ok(r.hh,"the couple gets a household of their own");ok(r.tr,"the newcomer's traits are kept");
 /* 3. the bone dice */
 r=await p.evaluate(([a,b])=>{G.v44.pend=[];famAdd22({n:"Baby Test Virelli",b:Math.floor(G.t),par:[a,b],g:(G.fam22.p[a].g||2)+1,from:"born",job:"—"},80);const D=G.v44.dice[0];
 	const ok1=D&&D.n==="Baby Test Virelli"&&D.dA>=1&&D.dA<=6&&D.dB>=1&&D.dB<=6;const tr=Object.keys(G.v44.tr["Baby Test Virelli"]||{}).length;

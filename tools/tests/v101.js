@@ -37,7 +37,7 @@ const org=()=>p.evaluate(()=>{const pa=$("#v-crew .pa26"),lr=pa.querySelector(".
 await p.evaluate(()=>manage("crew","Organigram"));await p.waitForTimeout(700);r=await org();
 T(r.v&&r.fw>.93&&r.fh>.75,"a new game: the chart fills the panel ("+Math.round(r.fw*100)+"% wide, "+Math.round(r.fh*100)+"% high)");
 T(r.hw>=200&&r.hh>=85,"the branch seats are large ("+Math.round(r.hw)+"×"+Math.round(r.hh)+" px on screen)");T(r.c4>.38,"the branches take the widest column (v107: "+Math.round(r.c4*100)+"%)");T(r.clip===0,"no seat cuts its text");
-await p.evaluate(()=>{G.cash+=1e7;for(let i=0;i<16;i++){const n=hand24("enforcer","sla");G.crewState[n]={st:"idle",until:0};v10Oath(n);}manage("crew","Organigram");});await p.waitForTimeout(800);r=await org();
+await p.evaluate(()=>{G.cash+=1e7;for(let i=0;i<16;i++){const n=hand24("enforcer","sla");G.crewState[n]={st:"idle",until:0};v10Oath(n);}document.querySelector("#modal").classList.remove("on");/* v204: the oath card */manage("crew","Organigram");});await p.waitForTimeout(800);r=await org();
 T(r.z>.8&&r.fw>.93,"sixteen made men: the chart keeps its size (zoom "+r.z.toFixed(2)+")");T(r.mm<=4&&/\d/.test(r.more),"made men four at most, the rest ＋N (v107: "+r.mm+", "+r.more+", "+r.cols+" cols)");
 T(r.hw>=180,"the branch seats stay large ("+Math.round(r.hw)+" px)");
 await p.click("#v-crew [data-mo101]");await p.waitForTimeout(500);T(await p.evaluate(()=>G.ui.sec26["crew|La Cattedrale"]==="Made Men"),"＋N opens the Made Men page");

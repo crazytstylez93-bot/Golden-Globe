@@ -1,0 +1,11 @@
+﻿person_id,organization,name,role,region_or_yard,plaza,age,gender,registry_source,registry_age,registry_gender,raw_profile_city,raw_profile_country,portrait_city,portrait_country,linked_contact_id,legacy_filename,planned_filename
+ndr:011,'Ndrangheta,Sofia De Vries,Capo locale,Naples,Plaza Sydney,64,f,off,23,f,Naples,Italy,Sydney,Australia,ndr|4|0,sofia_de_vries.webp,oc_ndr_p011_sofia_de_vries.webp
+sinaloa:011,Sinaloa Cartel,Marisol Peralta,Jefe de plaza,Tijuana,Plaza San Diego,50,f,pro,25,f,Tijuana,Mexico,San Diego,United States of America,sinaloa|4|0,marisol_peralta.webp,oc_sinaloa_p011_marisol_peralta.webp
+cjng:011,CJNG,Isabel Ochoa,Jefe de plaza,Guadalajara,Plaza Austin,51,f,tree,51,f,Guadalajara,Mexico,Austin,United States of America,cjng|4|0,isabel_ochoa.webp,isabel_ochoa.webp
+bratva:011,Bratva (Russian Mafia),Sofia Romano,Brigadier,Moscow,Plaza Dubai,57,f,pro,29,f,Moscow,Russia,Dubai,United Arab Emirates,bratva|4|0,sofia_romano.webp,oc_bratva_p011_sofia_romano.webp
+triads:011,"Triads (14K, Sun Yee On)",Ahmad Tan,426 Red Pole,Hong Kong,Plaza Bangkok,44,m,tree,44,m,Hong Kong,China,Bangkok,Thailand,triads|4|0,ahmad_tan.webp,ahmad_tan.webp
+camorra:011,Camorra,Teresa Caruso,Capo locale,Naples,Plaza Barcelona,44,f,off,41,f,Naples,Italy,Barcelona,Spain,camorra|4|0,teresa_caruso.webp,oc_camorra_p011_teresa_caruso.webp
+albanian:011,Albanian Mafia,Luan Shala,Kapo,London,Plaza Rotterdam,52,m,tree,52,m,London,Albania,Rotterdam,Netherlands,albanian|4|0,luan_shala.webp,luan_shala.webp
+gulf:011,Gulf Cartel (CDG),Lucía Peralta,Jefe de plaza,Mexico City,Plaza Miami,57,f,pro,35,f,Mexico City,Mexico,Miami,United States of America,gulf|4|0,lucia_peralta.webp,oc_gulf_p011_lucia_peralta.webp
+blackaxe:011,Black Axe,Chukwu Okeke,Chapter head,Lagos,Plaza Cape Town,41,m,tree,41,m,Lagos,Nigeria,Cape Town,South Africa,blackaxe|4|0,chukwu_okeke.webp,chukwu_okeke.webp
+cosa:011,Cosa Nostra (Sicilian Mafia),Antonio Ferrara,Capo locale,Palermo,Plaza Philadelphia,62,m,wf,63,m,Palermo,Italy,Philadelphia,United States of America,cosa|4|0,antonio_ferrara.webp,oc_cosa_p011_antonio_ferrara.webp

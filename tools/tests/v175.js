@@ -16,7 +16,7 @@ await p.goto(URL);await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p
 await p.evaluate(()=>{const c=document.querySelector("#modal .ch");if(c)c.click();$("#modal").classList.remove("on");pause();save=function(){};G.dirty+=5e7;
 	window.A175=[];const _a=alert;alert=function(o){A175.push(o||{});return _a.apply(this,arguments);};
 	window.close175=()=>{const m=$("#modal");m.classList.remove("on");m.innerHTML="";try{STK32.length=0;}catch(e){}};
-	window.run175=n=>{for(let i=0;i<n;i++){G.t+=1;dayTick(Math.floor(G.t));close175();}};
+	/* Session 113: on the 1st the world's calendar may give a seat a new holder (ev161 → seat34 → clear34), who is not on our payroll: the test keeps its two port officials through the days it runs */window.run175=n=>{for(let i=0;i<n;i++){G.t+=1;dayTick(Math.floor(G.t));close175();[window.OFFC,window.OFFL].forEach(x=>{if(x&&!G.payroll[x.id])G.payroll[x.id]=Math.floor(G.t);});}};
 	window.put175=(o,p,kg)=>{const h=hOf173(o.id);h[p]=(+h[p]||0)+kg;const P=stockOf(cont173(o));P[p]=(+P[p]||0)+kg;};
 	window.safe175=()=>{v175Fix().run.forEach(x=>x.L.forEach(l=>l.risk=0));};
 	contState=()=>({open:1});G.payroll=G.payroll||{};

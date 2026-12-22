@@ -26,7 +26,7 @@ ok(r.blocked,"a Hothead can't take the Leader boost");ok(r.ease>=20,"every trait
 await p.click("#modal .nb40");r=await info();ok(r&&r.ov,"the name opens the social panel ("+(r&&r.ov)+")");
 await p.click("#modal #ox49");r=await info();ok(r&&!r.ov&&r.n===P0,"✕ closes only the panel");
 await p.click('#modal [data-pan49="st"]');await p.keyboard.press("Escape");r=await info();ok(r&&!r.ov&&r.n===P0,"Esc closes only the panel");
-for(const k of ["h","b","c","e"]){await p.click(`#modal [data-pan49="${k}"]`);r=await info();ok(r&&r.ov,"panel "+k+" opens ("+(r&&r.ov)+")");await p.click("#modal #ox49");}
+for(const k of ["h","b","c","e"]){await p.evaluate(k=>document.querySelector(`#modal [data-pan49="${k}"]`).click(),k); /* v205: h, b and c left the rail, their panels still open */r=await info();ok(r&&r.ov,"panel "+k+" opens ("+(r&&r.ov)+")");await p.click("#modal #ox49");}
 await p.click('#modal [data-t49="rel"]');r=await p.evaluate(()=>$("#modal .fm49").textContent.length>10);ok(r,"the Relations tab");
 /* 5. spouse stacks */
 r=await p.evaluate(()=>!!$("#modal button.sp49"));if(r){await p.click('#modal button.sp49');r=await info();ok(r&&r.n!==P0,"the spouse opens their own page");await p.click("#modal .bk32 .bb110");await p.waitForTimeout(100);r=await info();ok(r&&r.n===P0,"◀ BACK in the banner returns to "+P0+" (v110: Close shuts every card)");}

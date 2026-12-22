@@ -1,0 +1,131 @@
+﻿organization,organization_id,rank_key,role,seats
+La Eme (Mexican Mafia),eme,car,Carnal,3
+La Eme (Mexican Mafia),eme,sci,Shot caller inside,4
+La Eme (Mexican Mafia),eme,emi,Emissary,8
+La Eme (Mexican Mafia),eme,tax,Tax collector,12
+'Ndrangheta,ndr,jefe,Capo crimine,1
+'Ndrangheta,ndr,lug,Capo mandamento,3
+'Ndrangheta,ndr,plz,Capo locale,6
+'Ndrangheta,ndr,cel,Capodecina,6
+'Ndrangheta,ndr,sic,Soldato,18
+'Ndrangheta,ndr,hal,Palo (lookout),12
+'Ndrangheta,ndr,mul,Corriere,12
+'Ndrangheta,ndr,cnt,Contabile,2
+'Ndrangheta,ndr,afi,Contrasto (associate),4
+Sinaloa Cartel,sinaloa,jefe,Jefe,1
+Sinaloa Cartel,sinaloa,lug,Lugarteniente,3
+Sinaloa Cartel,sinaloa,plz,Jefe de plaza,6
+Sinaloa Cartel,sinaloa,cel,Comandante de célula,6
+Sinaloa Cartel,sinaloa,sic,Sicario,18
+Sinaloa Cartel,sinaloa,hal,Halcón,12
+Sinaloa Cartel,sinaloa,mul,Mula,12
+Sinaloa Cartel,sinaloa,cnt,Contador / lavador,2
+Sinaloa Cartel,sinaloa,afi,Afiliado,4
+CJNG,cjng,jefe,Jefe,1
+CJNG,cjng,lug,Lugarteniente,3
+CJNG,cjng,plz,Jefe de plaza,6
+CJNG,cjng,cel,Comandante de célula,6
+CJNG,cjng,sic,Sicario,18
+CJNG,cjng,hal,Halcón,12
+CJNG,cjng,mul,Mula,12
+CJNG,cjng,cnt,Contador / lavador,2
+CJNG,cjng,afi,Afiliado,4
+Bratva (Russian Mafia),bratva,jefe,Pakhan,1
+Bratva (Russian Mafia),bratva,lug,Avtoritet,3
+Bratva (Russian Mafia),bratva,plz,Brigadier,6
+Bratva (Russian Mafia),bratva,cel,Starshiy,6
+Bratva (Russian Mafia),bratva,sic,Boyevik,18
+Bratva (Russian Mafia),bratva,hal,Shestyorka (lookout),12
+Bratva (Russian Mafia),bratva,mul,Kurier,12
+Bratva (Russian Mafia),bratva,cnt,Obshchak keeper,2
+Bratva (Russian Mafia),bratva,afi,Sympathiser,4
+"Triads (14K, Sun Yee On)",triads,jefe,489 Dragon Head,1
+"Triads (14K, Sun Yee On)",triads,lug,438 Vanguard,3
+"Triads (14K, Sun Yee On)",triads,plz,426 Red Pole,6
+"Triads (14K, Sun Yee On)",triads,cel,432 Straw Sandal,6
+"Triads (14K, Sun Yee On)",triads,sic,49 Soldier,18
+"Triads (14K, Sun Yee On)",triads,hal,Blue Lantern (lookout),12
+"Triads (14K, Sun Yee On)",triads,mul,Courier,12
+"Triads (14K, Sun Yee On)",triads,cnt,415 White Paper Fan,2
+"Triads (14K, Sun Yee On)",triads,afi,Associate,4
+Yakuza,yakuza,jefe,Kumichō,1
+Yakuza,yakuza,lug,Wakagashira,3
+Yakuza,yakuza,plz,Shatei-gashira,6
+Yakuza,yakuza,cel,Kumi boss,6
+Yakuza,yakuza,sic,Kobun,18
+Yakuza,yakuza,hal,Chinpira (lookout),12
+Yakuza,yakuza,mul,Hakobi-ya (courier),12
+Yakuza,yakuza,cnt,Kaikei (accountant),2
+Yakuza,yakuza,afi,Kyōdai (associate),4
+Camorra,camorra,jefe,Capo crimine,1
+Camorra,camorra,lug,Capo mandamento,3
+Camorra,camorra,plz,Capo locale,6
+Camorra,camorra,cel,Capodecina,6
+Camorra,camorra,sic,Soldato,18
+Camorra,camorra,hal,Palo (lookout),12
+Camorra,camorra,mul,Corriere,12
+Camorra,camorra,cnt,Contabile,2
+Camorra,camorra,afi,Contrasto (associate),4
+Albanian Mafia,albanian,jefe,Krye (the boss),1
+Albanian Mafia,albanian,lug,Clan elder,3
+Albanian Mafia,albanian,plz,Kapo,6
+Albanian Mafia,albanian,cel,Crew chief,6
+Albanian Mafia,albanian,sic,Gunman,18
+Albanian Mafia,albanian,hal,Lookout,12
+Albanian Mafia,albanian,mul,Courier,12
+Albanian Mafia,albanian,cnt,Bookkeeper,2
+Albanian Mafia,albanian,afi,Associate,4
+Beltrán Leyva Org.,blo,jefe,Jefe,1
+Beltrán Leyva Org.,blo,lug,Lugarteniente,3
+Beltrán Leyva Org.,blo,plz,Jefe de plaza,6
+Beltrán Leyva Org.,blo,cel,Comandante de célula,6
+Beltrán Leyva Org.,blo,sic,Sicario,18
+Beltrán Leyva Org.,blo,hal,Halcón,12
+Beltrán Leyva Org.,blo,mul,Mula,12
+Beltrán Leyva Org.,blo,cnt,Contador / lavador,2
+Beltrán Leyva Org.,blo,afi,Afiliado,4
+PCC (Primeiro Comando da Capital),pcc,jefe,Chefe (Sintonia Final),1
+PCC (Primeiro Comando da Capital),pcc,lug,Tenente geral,3
+PCC (Primeiro Comando da Capital),pcc,plz,Chefe da quebrada,6
+PCC (Primeiro Comando da Capital),pcc,cel,Comandante de célula,6
+PCC (Primeiro Comando da Capital),pcc,sic,Matador,18
+PCC (Primeiro Comando da Capital),pcc,hal,Olheiro,12
+PCC (Primeiro Comando da Capital),pcc,mul,Mula,12
+PCC (Primeiro Comando da Capital),pcc,cnt,Contador / lavador,2
+PCC (Primeiro Comando da Capital),pcc,afi,Afiliado,4
+Gulf Cartel (CDG),gulf,jefe,Jefe,1
+Gulf Cartel (CDG),gulf,lug,Lugarteniente,2
+Gulf Cartel (CDG),gulf,plz,Jefe de plaza,4
+Gulf Cartel (CDG),gulf,cel,Comandante de célula,4
+Gulf Cartel (CDG),gulf,sic,Sicario,12
+Gulf Cartel (CDG),gulf,hal,Halcón,8
+Gulf Cartel (CDG),gulf,mul,Mula,8
+Gulf Cartel (CDG),gulf,cnt,Contador / lavador,2
+Gulf Cartel (CDG),gulf,afi,Afiliado,4
+Serbian Mafia,serbian,jefe,Šef (the boss),1
+Serbian Mafia,serbian,lug,Clan elder,2
+Serbian Mafia,serbian,plz,Kapo,4
+Serbian Mafia,serbian,cel,Crew chief,4
+Serbian Mafia,serbian,sic,Gunman,12
+Serbian Mafia,serbian,hal,Lookout,8
+Serbian Mafia,serbian,mul,Courier,8
+Serbian Mafia,serbian,cnt,Bookkeeper,2
+Serbian Mafia,serbian,afi,Associate,4
+Black Axe,blackaxe,jefe,Capone (the head),1
+Black Axe,blackaxe,lug,Zonal head,2
+Black Axe,blackaxe,plz,Chapter head,4
+Black Axe,blackaxe,cel,Cell leader,4
+Black Axe,blackaxe,sic,Axeman,12
+Black Axe,blackaxe,hal,Lookout,8
+Black Axe,blackaxe,mul,Courier,8
+Black Axe,blackaxe,cnt,Chief treasurer,2
+Black Axe,blackaxe,afi,Aspirant,4
+Cosa Nostra (Sicilian Mafia),cosa,jefe,Capo crimine,1
+Cosa Nostra (Sicilian Mafia),cosa,lug,Capo mandamento,2
+Cosa Nostra (Sicilian Mafia),cosa,plz,Capo locale,4
+Cosa Nostra (Sicilian Mafia),cosa,cel,Capodecina,4
+Cosa Nostra (Sicilian Mafia),cosa,sic,Soldato,12
+Cosa Nostra (Sicilian Mafia),cosa,hal,Palo (lookout),8
+Cosa Nostra (Sicilian Mafia),cosa,mul,Corriere,8
+Cosa Nostra (Sicilian Mafia),cosa,cnt,Contabile,2
+Cosa Nostra (Sicilian Mafia),cosa,afi,Contrasto (associate),4

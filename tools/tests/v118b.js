@@ -82,7 +82,7 @@ let bad=0;const ok=(c,m)=>{console.log((c?"OK   ":"FAIL ")+m);if(!c)bad++;};
 		await p.screenshot({path:`shots/v118b/tree_${id}_${H}.png`});}
 	await ev(()=>{STK32.length=0;$("#modal").classList.remove("on");tree118b("crips",0);});await W(500);
 	r=await ev(()=>{const a=$("#modal .fl118b"),u=$("#modal .sc118b.unk"),bl=$("#modal .bl118b");return {a:!!a,u:!!u,bl:bl?bl.innerText:""};});
-	ok(r.a&&/Bone 17|MS-13|Bloods/.test(r.bl),"the crossed-out fallen on the tree and BLOOD · LAST YEAR: "+r.bl.replace(/\s+/g," ").slice(0,120));
+	ok(r.a&&/✝\d/.test(r.bl),"the crossed-out fallen on the tree and BLOOD · LAST YEAR: "+r.bl.replace(/\s+/g," ").slice(0,120));
 	await p.click("#modal .sc118b.unk");await W(400);ok(await ev(()=>!!$("#modal .fo118b [data-fb118b]")),"a ?? seat opens the ways to learn the name with 🔎 FIND OUT");
 	await p.click("#modal .sc118b.kn");await W(900);r=await ev(()=>($("#modal .hd49")||$("#modal")).innerText.slice(0,160));ok(/Crips/.test(r),"a known face opens the person's page: "+r.replace(/\s+/g," ").slice(0,90));
 	r=await ev(()=>{const B=tree118bOf("sinaloa"),i=B.seats.findIndex(s=>s.r===4),n=name118b(B,holder118b(B,i)),w=who24(n),rk=rank25(n,w);return {n,rk:rk.join(" "),g:gender53(n),a:age44(n),bg:String(bg76(n)).replace(/<[^>]+>/g,""),org:orgOf32(n)};});
