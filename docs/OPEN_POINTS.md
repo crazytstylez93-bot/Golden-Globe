@@ -499,3 +499,32 @@ Things for the owner to judge in the game, newest first, and every [PROPOSED] nu
 ## The colourings (v176) — moved from the handover at v205
 
 - [ ] **The colourings (v176, Session 106):** open the map, the panel's 🗺️ FILTERS › 👑 Empire or 💊 Street Crews › 🎨 Colour the map; zoom out and in. **My calls [PROPOSED]:** the tint 0.14 → 0.6; presence = half ground, half market, 0 % with nothing (the owner's rule; the halves are my call); Bone 17's ground = its control share, its market = its crews' kilos; La Cattedrale's ground = its buildings against the district's room, its market = every kilo of ours there, a large deal spread over the client's districts by the client's hold; upwards by people (an open city = 8 districts); kilos = the larger of last month and this month so far; markets outside the 22 hub cities are Los Angeles's by size (designer drugs at half); above a city only areas with something of ours carry a number. **Said plainly:** Bone 17's overlay is empty abroad until v177; a low share is a faint tint on the coloured Los Angeles poster (the number carries it); Bone 17's ground stays small against the gangs (three houses in South Los Angeles are about 3 %); on the United States map California's number stands behind the open panel. **Decide for v177:** when may a Bone 17 chapter open abroad? (my default: once La Cattedrale has a building in that city).
+
+## Real consequences; the rest of the game — ideas given at the end of Session 115 (2026-12-22), not built
+
+The owner asked how to make consequences real ("A feud never costs you a corner, a crew or a man") and how to move the rest of the game ("All of this sits on the street arm"). He takes the lists into a new chat; nothing is chosen yet.
+
+**Real consequences**
+- [ ] 1. A feud escalates in steps: a beating (a man hurt, off the corner), a shooting (a man can die), a crew war (both crews stop selling); each step raises the district's heat. *(recommended first)*
+- [ ] 2. The table's rulings take something: the corner goes to the other crew, the hustler is demoted, the crew is broken up, the landlord or guard is replaced, exile to another city. *(recommended first)*
+- [ ] 3. A wrong ruling has a victim: the man punished wrongly may talk to the police, walk to a rival with his customers, or come for his accuser.
+- [ ] 4. A jealous dealer who walks takes customers with him and may work for a rival in the district.
+- [ ] 5. Favouritism splits a city: the other crews stop cooperating; their lieutenant asks to be moved.
+- [ ] 6. A failing leader costs money: his crews sell less and skim more; ignored, the best crew leaves his district.
+- [ ] 7. Loyalty has a floor that breaks: below it a crew member skims, informs or deserts.
+
+**The rest of the game**
+- [ ] La Cattedrale 1. The table hears more: disputes between capos, a made man accused of skimming, a Holdings manager caught stealing. *(recommended)*
+- [ ] La Cattedrale 2. Underboss and consigliere gain a record: was their advice at the table right?
+- [ ] La Cattedrale 3. A name in Bone 17 makes a hustler a candidate for made man.
+- [ ] Holdings 4. A gold or platinum hustler can be given a front job in a branch. *(recommended)*
+- [ ] Holdings 5. A league for the branch managers, by profit.
+- [ ] Holdings 6. Gifts are bought through our own dealerships and jewellers.
+- [ ] Law 7. A beating, a shooting, a crew war and a man who turned leave a trail for the detectives (`trail140`). *(recommended)*
+- [ ] Law 8. Everyone who sat at a sit-down knows the ruling; arrested later, he can trade it.
+- [ ] Law 9. A district with no open incident draws less police attention.
+- [ ] Rivals 10. Rivals feed on our feuds: a better deal for the losing crew, a tip about the winning one, a move on a corner while two crews fight. *(recommended)*
+- [ ] Rivals 11. Rivals have their own league: a rival gang can have a star crew.
+- [ ] Rivals 12. A derby across the line in a contested district; the winner takes the corner.
+
+**Recommended order:** consequences 1 + 2 → law 7 + rivals 10 → La Cattedrale 1 + Holdings 4. Before the third: play a year; every number of `V212`–`V222` is [PROPOSED] and none was played.

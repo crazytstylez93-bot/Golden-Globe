@@ -1,22 +1,26 @@
-# Golden Globe — Handover (Session 115; the game is at v222; **`main` holds everything through v208**, v209–v222 wait on the work branch)
+# Golden Globe — Handover (Session 115; the game is at v222; **`main` holds everything through v222** — merged on the owner's word, the full battery NOT run first)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
+**Merged into `main` at the end of Session 115 (the owner's word, 2026-12-22): v209–v222.** The full battery did **not** run before this merge (the owner runs it overnight, on his word only); every version passed its own test and the tests it touches at both heights; `same25.js` was not run (no people or places were added). **The first thing owed:** `BOTH=1 node run.js full` on `main` when the owner says so, every failure repaired.
+
+**What is next (the owner takes it into a new chat):** the two lists of ideas in `docs/OPEN_POINTS.md` › "Real consequences; the rest of the game" — recommended order: (1) feuds escalate and the table's rulings take something, (2) feuds leave a trail for the law and rivals feed on them, (3) the table hears La Cattedrale and Holdings disputes and champions get legal work. Before (3): play a year.
+
 **Merged into `main` at the end of Session 114 (the owner's word):** the full battery ran at both heights first, every failure repaired (`docs/SESSION_NOTES.md` › "The battery before the merge"); `same25.js` against the old `main`: nobody renamed.
 
-**v222 (Session 115, newest; on the work branch, not in `main`):** the derby in kilos, each crew against its own average (`kg222`, `base222`); `dmgAdd` was missing code; the look-over tool `tools/tests/undef.js`. The next version is **v223**.
+**v222 (Session 115, newest; in `main`):** the derby in kilos, each crew against its own average (`kg222`, `base222`); `dmgAdd` was missing code; the look-over tool `tools/tests/undef.js`. The next version is **v223**.
 
-**v221 (Session 115; on the work branch, not in `main`):** 🏆 THE LEAGUE is the city's one screen with four tabs (`tabs221`, `panels221`: the table · grudges and idols · bonuses and money · the record), the year's money line (`money221`, `cst221`), sister cities (`xfeel221`). **All five steps the owner ordered are built (v217–v221).**
+**v221 (Session 115; in `main`):** 🏆 THE LEAGUE is the city's one screen with four tabs (`tabs221`, `panels221`: the table · grudges and idols · bonuses and money · the record), the year's money line (`money221`, `cst221`), sister cities (`xfeel221`). **All five steps the owner ordered are built (v217–v221).**
 
-**v220 (Session 115; on the work branch, not in `main`):** gifts (`gift220`), the wedding's guests (`wed220`), the city derby (`derbyStart220` / `derbyEnd220`; a Hall row with m "d"), the street remembers (`st220`, `story220`). Step 4 of five.
+**v220 (Session 115; in `main`):** gifts (`gift220`), the wedding's guests (`wed220`), the city derby (`derbyStart220` / `derbyEnd220`; a Hall row with m "d"), the street remembers (`st220`, `story220`). Step 4 of five.
 
-**v219 (Session 115; on the work branch, not in `main`):** the leaders' score (`score219`; a reason on the rank pages through a `cands129` wrapper; `judge219` on the 1st) and the Crown's monthly budget (`bud219`, `auto219` on the 20th; set in 🏆 THE LEAGUE). Step 3 of five.
+**v219 (Session 115; in `main`):** the leaders' score (`score219`; a reason on the rank pages through a `cands129` wrapper; `judge219` on the 1st) and the Crown's monthly budget (`bud219`, `auto219` on the 20th; set in 🏆 THE LEAGUE). Step 3 of five.
 
-**v218 (Session 115; on the work branch, not in `main`):** a name of one's own (`name218`), the heir (`heir218`, in `promote24`), mentors and jealousy (`week218`), the crew's page (`crew218`, 👥 in the league). Step 2 of five; v209–v216 stand in `docs/HANDOVER_ARCHIVE.md`.
+**v218 (Session 115; in `main`):** a name of one's own (`name218`), the heir (`heir218`, in `promote24`), mentors and jealousy (`week218`), the crew's page (`crew218`, 👥 in the league). Step 2 of five; v209–v216 stand in `docs/HANDOVER_ARCHIVE.md`.
 
-**v217 (Session 115; on the work branch, not in `main`):** incidents from grown grudges, the Crown's sit-down in the city, La Cattedrale's table (`table217`, `rule217`), favouritism (`fav217`). Step 1 of five the owner ordered (2: the hustler's name, succession, mentors, jealousy; 3: the leaders' score and bonuses by the Crown; 4: gifts, the wedding, the derby, the story lines; 5: the city screen and the money line).
+**v217 (Session 115; in `main`):** incidents from grown grudges, the Crown's sit-down in the city, La Cattedrale's table (`table217`, `rule217`), favouritism (`fav217`). Step 1 of five the owner ordered (2: the hustler's name, succession, mentors, jealousy; 3: the leaders' score and bonuses by the Crown; 4: gifts, the wedding, the derby, the story lines; 5: the city screen and the money line).
 
 **v206–v208 (Session 114; in `main`):** the bridge, favours and homes — the favour plan (`docs/FAVOUR_PLAN.md`) is complete (`docs/HANDOVER_ARCHIVE.md` › "v206–v208"). **v197–v205:** `docs/HANDOVER_ARCHIVE.md` › "v197–v205".
 
@@ -39,7 +43,7 @@
 0. **Open with the two reminders** (golden rules 18 and 27): "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" — then: "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?"
 1. Read `GOLDEN_RULES.md` and this file. `CLAUDE.md` is loaded by itself.
 2. **Wait for the owner to name the task; then read only what `CLAUDE.md` › "What to read for which task" names for it.** If he names none, tell him in short what the open points below are and what you recommend, then wait for his go.
-3. **The plans:** `docs/WORLD_PLAN.md` (v161–v165), `docs/FAME_PLAN.md` (v166–v170), overseas logistics (v173–v175) and `docs/LIVING_PLAN.md` (v176–v180) are done and in `main`; the pictures (v181–v186) too. **`docs/MONEY_PLAN.md` is complete** on the work branch: part 1 = v188, part 2 = v189, part 3 = v190 (all fifteen ideas). **`docs/NONPROFIT_PLAN.md` is complete** (v192–v194, all ten ideas). No plan is running. The next version is **v210**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 116**. The next merge into `main` waits for the owner's word (v209 is not in `main`; before it: `BOTH=1 node run.js full`). No poster waits; seven farm towns need a map.
+3. **The plans:** `docs/WORLD_PLAN.md` (v161–v165), `docs/FAME_PLAN.md` (v166–v170), overseas logistics (v173–v175) and `docs/LIVING_PLAN.md` (v176–v180) are done and in `main`; the pictures (v181–v186) too. **`docs/MONEY_PLAN.md` is complete** on the work branch: part 1 = v188, part 2 = v189, part 3 = v190 (all fifteen ideas). **`docs/NONPROFIT_PLAN.md` is complete** (v192–v194, all ten ideas). No plan is running. The next version is **v210**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 116**. The next merge into `main` waits for the owner's word (everything through v222 is in `main`; owed: `BOTH=1 node run.js full` on the owner's word). No poster waits; seven farm towns need a map.
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
@@ -119,7 +123,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 > Start your first answer with the two reminders: "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" and "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?" (golden rule 27)
 >
-> Golden Globe (Session 116). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds everything through v208; v209 (the Papal seat), v210 (the repair of the look-over's 18 breaks) v211 (the Wall by twenty, the skill legend) v212 (the league of the crews, the champions, the picture prompts) v213 (the bonus by hand, a home for a champion) and v214 (the bonus as a meeting, the respect of a title) are on the work branch — the full battery has not run on them yet. Work happens on the session's work branch; merge only on my word.
+> Golden Globe (Session 116). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. The game is at v222 and `main` holds everything through v222 (v209–v222 were merged on my word; **the full battery has not run on them** — only on my word, overnight). Session 115 built the crews' world: the league and its medals (v212), bonuses (v213–v214, v219), rivals and idols (v215), the leaders over a crew (v216, v219), incidents and La Cattedrale's table (v217), a person's name, the heir and jealousy (v218), gifts, the wedding, the derby and the street's memory (v220), the city's one screen (v221), the derby in kilos (v222). Work happens on the session's work branch; merge only on my word. The next version is v223.
 >
 > Read `GOLDEN_RULES.md` and `HANDOVER.md`, then nothing more until you know the task: `CLAUDE.md` says what to read for it.
 >
