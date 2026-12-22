@@ -45365,7 +45365,7 @@ try{TUTOR["crew|Bone 17 Tree"]+="\n\n🏆 THE LEAGUE: the crews of a city are pl
    click on a champion crew shows its people, and any of them can be given a home (v208's gift, unchanged).
    State G.v213 (lazy): b {crew id: month paid}, n, sum. Every number of V213 is [PROPOSED]. */
 const V213={amt:{s:12000,m:30000,l:60000,x:120000},may:{b:["s"],s:["s","m"],g:["s","m","l"],p:["s","m","l","x"]},loy:{s:2,m:4,l:6,x:9},fav:{s:1,m:1,l:2,x:2}};
-const SZ213={s:["Small","a round and an envelope"],m:["Medium","a dinner and a thick envelope"],l:["Large","a night out and a bag"],x:["Grand","the whole city hears of it"]};
+const SZ213={s:["Small"],m:["Medium"],l:["Large"],x:["Grand"]};
 function v213Fix(){if(!G.v213)G.v213={b:{},n:0,sum:0};if(!G.v213.b)G.v213.b={};return G.v213;}
 function mon213(){const d=dateOf(Math.floor(G.t));return d.y*12+d.m;}
 function crew213(id){return ((G.sc24&&G.sc24.crews)||[]).find(c=>c.id===id);}
@@ -45375,16 +45375,17 @@ function favTxt213(sz){return V213.fav[sz]>=2?"a medium favour":"a small favour"
 function give213(id,sz){const c=crew213(id),why=bonusSt213(c);if(why){toast(why);return false;}const m=medal212(c);if(!V213.amt[sz]||!V213.may[m].includes(sz)){toast("This size is for a better place.");return false;}
 	const a=V213.amt[sz];if(clean()+G.dirty<a){toast("Not enough money.");return false;}payAny(a);const V=v213Fix(),k=V213.loy[sz],P=[c.hustler,...(c.dealers||[]),c.lookout].filter(Boolean);V.b[c.id]=mon213();V.n++;V.sum+=a;
 	P.forEach(n=>{const R=(G.recruits||{})[n];if(R)R.loy=Math.min(100,R.loy+k);try{addLy50(n,"b",k);addLy50(n,"c",k);}catch(e){}try{add207(n,"in",V213.fav[sz],"the bonus of "+fmtDate(Math.floor(G.t),1),"bn213|"+c.id+"|"+mon213()+"|"+n);}catch(e){}});
-	log("ops",`🎁 A ${SZ213[sz][0].toLowerCase()} bonus of ${money(a)} for ${c.hustler}'s crew: loyalty +${k}, and each of the ${P.length} owes ${favTxt213(sz)}.`);return true;}
+	let by=[];try{by=meet214(c,sz);}catch(e){console.warn("v214",e);}
+	log("ops",`🎁 A ${SZ213[sz][0].toLowerCase()} bonus of ${money(a)} for ${c.hustler}'s crew at the meeting of the city's crews${by.length?", handed over by "+by.map(x=>x.n).join(", "):""}: loyalty +${k}, and each of the ${P.length} owes ${favTxt213(sz)}.`);return true;}
 function bcell213(c){const m=medal212(c);return !m?"—":paid213(c)?`<span class="bp213" data-tip="This crew had its bonus this month — the next on the 1st.">✔ paid this month</span>`:`<button class="buy g" data-bo213="${esc(c.id)}" data-tip="Give this crew a bonus by hand: once a month, the size is yours.">🎁 BONUS</button>`;}
 function bonus213(id){const c=crew213(id),why=bonusSt213(c);if(why){toast(why);return;}const m=medal212(c),x=stand212().get(c.id),P=[c.hustler,...(c.dealers||[]),c.lookout].filter(Boolean),have=clean()+G.dirty;
 	pop62("bn213:"+id,{ic:"🎁",kick:"A BONUS BY HAND · "+MED212[m][1].toUpperCase()+" IN "+String(x.city).toUpperCase(),title:esc(short22(c.hustler))+"'s crew",
-		body:`<p class="ex78p">Once a month a crew that holds a medal can be given a bonus. The better its place, the larger the sizes on offer. Every one of the ${P.length} who takes it is more loyal — to Bone 17 and to La Cattedrale, from the made men up to the head — and owes a favour (Family & Crew › Favours). ${ii(TUTOR["crew|Bone 17 Tree"])}</p>
+		body:`<p class="ex78p">Once a month a crew that holds a medal can be given a bonus — inside Bone 17, in front of the other crews of the city. The better its place, the larger the sizes on offer. Every one of the crew who takes it is more loyal — to Bone 17 and to La Cattedrale, from the made men up to the head — and owes a favour (Family & Crew › Favours). ${ii(TUTOR["crew|Bone 17 Tree"])}</p>
 			<div class="bg213">${["s","m","l","x"].map(sz=>{const ok=V213.may[m].includes(sz),a=V213.amt[sz],need=Object.keys(V213.may).reverse().find(k=>V213.may[k].includes(sz));
-				return `<div class="bt213${ok?"":" no"}"><b>${SZ213[sz][0]}</b><span>${esc(SZ213[sz][1])}</span><em>${money(a)}</em><small>loyalty +${V213.loy[sz]} each · each owes ${favTxt213(sz)}</small>${ok?(have>=a?`<button class="buy g" data-bn213="${esc(id+"|"+sz)}">🎁 PAY ${money(a)}</button>`:`<i>not enough money</i>`):`<i>from ${MED212[need][1].toLowerCase()}</i>`}</div>`;}).join("")}</div>`,
+				return `<div class="bt213${ok?"":" no"}"><b>${SZ213[sz][0]}</b><em>${money(a)}</em><small>loyalty +${V213.loy[sz]} each · each owes ${favTxt213(sz)}</small>${ok?(have>=a?`<button class="buy g" data-bn213="${esc(id+"|"+sz)}">🎁 PAY ${money(a)}</button>`:`<i>not enough money</i>`):`<i>from ${MED212[need][1].toLowerCase()}</i>`}</div>`;}).join("")}</div><p class="by214">${by214(c)}</p>`,
 		w:1100,cls:"bn213p",foot:`<span></span>`+btn62("Close","","bx213")});const b=$("#bx213");if(b)b.onclick=()=>$("#modal").classList.remove("on");}
 DEAL72.push(["[data-bn213]",b=>{const q=String(b.dataset.bn213).split("|"),c=crew213(q[0]),sz=q[1];if(!c||!V213.amt[sz])return null;const n=[c.hustler,...(c.dealers||[]),c.lookout].filter(Boolean).length;
-	return {ic:"🎁",kick:"A BONUS BY HAND",title:short22(c.hustler)+"'s crew",who:SZ213[sz][0]+" · "+((findPlace(c.dist)||{}).n||""),lines:[["The bonus",V213.amt[sz]]],pay:V213.amt[sz],tiles:[["The crew",n+" people"],["Loyalty","+"+V213.loy[sz]+" each, to both houses"],["Each owes",favTxt213(sz)],["Again","next month"]],ok:"PAY THE BONUS"};}]);
+	return {ic:"🎁",kick:"A BONUS BY HAND",title:short22(c.hustler)+"'s crew",who:SZ213[sz][0]+" · "+((findPlace(c.dist)||{}).n||""),lines:[["The bonus",V213.amt[sz]]],pay:V213.amt[sz],tiles:[["The crew",n+" people"],["Loyalty","+"+V213.loy[sz]+" each, to both houses"],["Each owes",favTxt213(sz)],["Handed over by",(()=>{try{const L=hands214(c);return L.length?L.length+" of the leadership":"your own hand";}catch(e){return "—";}})()]],ok:"PAY THE BONUS"};}]);
 /* ---------- a champion crew of the Hall: its people, and a home for one of them ---------- */
 function champ213(i){const e=(v212Fix().hall||[])[i];if(!e)return;const ppl=[e.h,...(e.dl||[]),e.lo].filter(Boolean);
 	const tile=(n,r)=>{let st="";try{st=!G.crew.includes(n)?"no longer with us":crewStatus(n)==="dead"?"dead":"";}catch(x){}let no=st;if(!no){try{no=giftSt208(n);}catch(x){no="";}}
@@ -45400,6 +45401,36 @@ document.addEventListener("click",e=>{const T=e.target;if(!T||!T.closest)return;
 try{TUTOR["crew|Bone 17 Tree"]+="\n\n🎁 A BONUS BY HAND (🏆 THE LEAGUE): once a month a crew that holds a medal can be given a bonus — bronze "+money(V213.amt.s)+"; silver up to "+money(V213.amt.m)+"; gold up to "+money(V213.amt.l)+"; platinum up to "+money(V213.amt.x)+". Every member is more loyal to Bone 17 and La Cattedrale (+"+["s","m","l","x"].map(k=>V213.loy[k]).join(" / ")+") and owes a favour: small, and medium for the two large sizes. [PROPOSED]";
 	TUTOR["missions|Hall of Fame"]+=" A click on a champion crew shows its people; any of them can be given a home.";}catch(e){}
 /* ===================== end v213 ===================== */
+/* ===================== v214 (Session 115): the bonus is a meeting of the city's crews; the respect of a title =====================
+   The owner: the bonus is given inside Bone 17, at a meeting of all the hustler crews of the city; the commander, the made men
+   and the capo hand it over — so they gain the name and the tie with these crews — and the other crews see it. And a title is
+   respected by itself: by everyone under it in Bone 17, in La Cattedrale (known among the branches), and in the Holdings.
+   State G.v214 (lazy): h {name: points for bonuses handed over}. Every number of V214 is [PROPOSED]. */
+const V214={seen:1,hand:{s:1,m:1,l:2,x:3},handMax:10,handLoy:1,per:2,max:16,made:4};
+function v214Fix(){if(!G.v214)G.v214={h:{}};if(!G.v214.h)G.v214.h={};return G.v214;}
+function ppl214(c){return [c.hustler,...(c.dealers||[]),c.lookout].filter(n=>{try{return n&&crewStatus(n)!=="dead";}catch(e){return !!n;}});}
+/* who hands a crew its bonus: the lieutenant of its district, the commander and the crown of its city, the capos, and the made men who live in that city */
+function hands214(c){const S=G.sc24||{},city=city79(c.dist),L=[];const add=(n,r)=>{if(n&&n!=="Luis Virelli"&&!L.some(x=>x.n===n)&&!ppl214(c).includes(n)){try{if(crewStatus(n)==="dead")return;}catch(e){}L.push({n,r});}};
+	try{add((S.lt||{})[c.dist],"Lieutenant");}catch(e){}try{add(cmd43c(city),"Set Commander");}catch(e){}try{add(crown43c(city),"City Crown");}catch(e){}
+	try{members50("c").forEach(n=>{const r=rung50(n,"c");if(r===2)add(n,"Capo");});}catch(e){}
+	try{members50("c").filter(n=>rung50(n,"c")===1&&city79(((G.recruits||{})[n]||{}).home||"")===city).slice(0,V214.made).forEach(n=>add(n,"Made man"));}catch(e){}return L;}
+function by214(c){const L=hands214(c),n=crews79(city79(c.dist)).length;return `At the meeting of the ${n} crews of ${esc(city79(c.dist))}, handed over by ${L.length?L.map(x=>`${x.r} <u data-p24="${esc(x.n)}">${esc(short22(x.n))}</u>`).join(", "):"your own hand — no lieutenant, commander, capo or made man stands over this crew yet"}. ${L.length?"They gain the name with these crews; the":"The"} other crews see it (loyalty +${V214.seen}).`;}
+function meet214(c,sz){const V=v214Fix(),city=city79(c.dist),H=hands214(c);H.forEach(x=>{V.h[x.n]=Math.min(V214.handMax,(V.h[x.n]||0)+V214.hand[sz]);try{addLy50(x.n,"b",V214.handLoy);addLy50(x.n,"c",V214.handLoy);}catch(e){}});
+	crews79(city).forEach(o=>{if(o===c)return;ppl214(o).forEach(n=>{const R=(G.recruits||{})[n];if(R)R.loy=Math.min(100,R.loy+V214.seen);try{addLy50(n,"b",V214.seen);}catch(e){}});});RC214=null;return H;}
+/* ---------- the respect of a title: who stands under a person ---------- */
+let RC214=null;
+function under214(n,o){if(!n||n==="Luis Virelli")return 0;let r=-1;try{r=rung50(n,o);}catch(e){}if(r<1)return 0;const S=G.sc24||{},C=S.crews||[],cnt=L=>{const s=new Set();L.forEach(c=>ppl214(c).forEach(x=>x!==n&&s.add(x)));return s.size;};
+	if(o==="b"){if(r===2)return cnt(C.filter(c=>c.hustler===n));if(r===3)return cnt(C.filter(c=>(S.lt||{})[c.dist]===n));
+		if(r>=4){const cs=new Set();try{cities43c().forEach(ci=>{if(cmd43c(ci)===n||crown43c(ci)===n)cs.add(ci);});}catch(e){}return cnt(C.filter(c=>cs.has(city79(c.dist))));}return 0;}
+	let k=0;try{k=members50(o).filter(x=>x!==n&&rung50(x,o)<r).length;if(o==="c"&&r>=3){const inC=new Set(members50("c"));k+=members50("b").filter(x=>x!==n&&!inC.has(x)).length;}}catch(e){}return k;}
+function resp214(n,o){const day=Math.floor(G.t);if(!RC214||RC214.d!==day||RC214.c!==(G.crew||[]).length){RC214={d:day,c:(G.crew||[]).length,m:new Map()};}const key=n+"|"+o;if(RC214.m.has(key))return RC214.m.get(key);
+	let u=0;try{u=under214(n,o);}catch(e){}const h=(o==="b"||o==="c")?((G.v214&&G.v214.h&&G.v214.h[n])||0):0,v=Math.min(V214.max,(u>0?Math.ceil(Math.log2(1+u))*V214.per:0)+h),x={v,u,h};RC214.m.set(key,x);return x;}
+{const _l=loyO50;loyO50=function(n,o){const v=_l.apply(this,arguments);if(n==="Luis Virelli"||!G.crew)return v;let x=0;try{x=resp214(n,o).v;}catch(e){}return x?clamp(v+x,0,100):v;};}
+function respTxt214(n){const P=[["b","Bone 17"],["c","La Cattedrale"],["h","the Holdings"]].map(([o,t])=>{const x=resp214(n,o);return x.v?`${t}: +${x.v} (${x.u} under ${gender53(n)==="f"?"her":"him"}${x.h?", "+x.h+" for bonuses handed over":""})`:"";}).filter(Boolean);return P.length?"🎖️ The respect of the title — "+P.join(" · "):"";}
+/* the person's page says it */
+{const _p=pf40;pf40=function(n){const r=_p.apply(this,arguments);try{const t=respTxt214(n),m=$("#modal"),h=m&&m.classList.contains("on")&&m.querySelector(".hc208,.ph49,h2,h3");if(t&&h&&!m.querySelector(".rs214"))h.insertAdjacentHTML("afterend",`<span class="rs214" data-tip="${esc(t+". A title is respected by itself: the more people stand under it, the surer the one who holds it. Handing a crew its bonus adds to it.")}">🎖️ ${esc(t.replace(/^🎖️ The respect of the title — /,""))}</span>`);}catch(e){}return r;};}
+try{TUTOR["crew|Bone 17 Tree"]+="\n\n🎖️ THE MEETING AND THE TITLE: a bonus is handed over inside Bone 17, at a meeting of all the crews of the city, by the lieutenant of the district, the Set Commander, the City Crown, the capos and the made men who live in the city — each of them gains the name with these crews (up to +"+V214.handMax+"), and every other crew of the city sees it (loyalty +"+V214.seen+"). A title is respected by itself: everyone who stands under it — a hustler's crew, a lieutenant's set, a commander's city, the made men under a capo, the houses under the High Command, the personnel under an owner of the Holdings — makes the one who holds it surer of the house (up to +"+V214.max+"). [PROPOSED]";}catch(e){}
+/* ===================== end v214 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -50514,6 +50545,10 @@ body.rm103 .cw107::before{animation:none!important;opacity:.6}
 #modal .ct213>small{font:13px Georgia,serif;color:#cdbb95}#modal .ct213>i{font:13px Georgia,serif;font-style:normal;color:#b3a08a;padding:5px 0}
 .hc212[data-ch213]{cursor:pointer}.hc212[data-ch213]:hover{box-shadow:0 0 14px rgba(230,196,108,.55)}
 /* end v213 css */
+/* v214: the respect of a title */
+#modal .rs214{display:block;margin:4px 0;font:14px Georgia,serif;color:#ffe7a3}
+#modal .bn213p .by214{margin-top:10px;font:15px Georgia,serif;color:#e8d9b8}#modal .bn213p .by214 u{cursor:pointer;text-decoration:underline dotted}
+/* end v214 css */
 
 
 

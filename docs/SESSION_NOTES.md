@@ -3686,3 +3686,15 @@ Every area of the map in view — continent, country, state / province, city (a 
 **Not built — the owner asked for ideas:** how lieutenants, commanders, made men and capos of a region share in a good crew (see the report and `HANDOVER.md` › open points).
 
 **Tests.** `v213.js` (12 checks, both heights); `dup.js` 0 (twice), `reach.js` only the three kept names.
+
+## Session 115 — v214: the bonus is a meeting; the respect of a title
+
+**The owner (on v213's popup):** "And remove that shit like the whole city hears from it lol wtf, you crazy. This is a bonus within Bone 17 so all the other crews yes because we do this in a group meeting of all the city hustler teams and the commander, made men and capo give this to the team (so they get the reputation and most connection bonus with these crews) also the leadership titles get automatic respect and reputation from everyone under them in bone 17, la cattedrale passively because they are well known and respected amongst the branches, same for holding owners and branch owners amongst their personnel or other leadership positions."
+
+**Built.** The four flavour lines under the sizes are gone (in place). The bonus popup says where and by whom: at the meeting of the city's crews, handed over by the lieutenant of the district, the Set Commander, the City Crown, the capos and the made men who live in the city (nobody yet: "your own hand"). Each of them gains points with the crews (1 / 1 / 2 / 3 by size, at most 10) and a point of loyalty; every other crew of the city gains loyalty +1. **The respect of a title** is derived, never stored: the people under a title — a hustler's crew, a lieutenant's set, a commander's or crown's city, the lower rungs under a capo, the whole house and the street arm under the High Command, the lower rungs under an owner of the Holdings — add 2 for every doubling, at most 16 with the points for bonuses handed over. It adds to the holder's loyalty to that house and stands on the person's page (🎖️).
+
+**A lesson for the next session:** no invented flavour text on a pay button or a size — the owner reads it as a fact of his world.
+
+**Limit, said in the report:** the game has no separate "reputation of a person with a crew"; the respect is one number a person and house. Branch owners of the Holdings are read by their rung in the Holdings (`rung50(n,"h")`), not by a branch of their own.
+
+**Tests.** `v214.js` (10 checks, both heights); `dup.js` 0 (twice), `reach.js` only the three kept names.
