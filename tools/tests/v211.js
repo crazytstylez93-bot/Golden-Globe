@@ -1,6 +1,5 @@
 // v211 (Session 115): the owner's three pictures.
-// 1. Bone 17 Tree: every crew box is lined in purple (a living line), the hustler with the most best months in gold; 🏆 counts them;
-//    a tie goes to the latest winner; a hustler without a crew does not count; the gold crew gains V211.xp more a week and levels sooner.
+// 1. Bone 17 Tree: every crew box is lined in purple (a living line); 🏆 counts the hustler's best months. (The gold line: v212's league.)
 // 2. The Wall: 20 names on the left, the same 20 as portraits in the middle, NEXT / PREVIOUS, a new filter starts at the first page;
 //    the portraits stay inside their room, the page does not scroll, the seats and AUTO-FILL stand, a name opens the file.
 // 3. The legend of the skills: Recruit (left column, clear of the Well box), By Job, and every list that shows skill chips.
@@ -15,21 +14,15 @@ await p.evaluate(()=>{pause();const m=document.querySelector('#modal .ch');if(m)
 	window.over211=t=>{const V=document.querySelector('#v-'+t);return {y:V.scrollHeight-V.clientHeight,x:V.scrollWidth-V.clientWidth};};});
 console.log("seed "+await p.evaluate(()=>G.seed));
 let r;
-/* ---------- 1. the hustler's box ---------- */
-r=await p.evaluate(async()=>{const o={top0:top211(),st:G.v211===undefined};v130Fix().mig=1;window.H211=[0,1,2].map(()=>hand24("enforcer","sla"));
+/* ---------- 1. the hustler's box (since v212 the gold line is the city league's: v212.js) ---------- */
+r=await p.evaluate(async()=>{const o={};v130Fix().mig=1;window.H211=[0,1,2].map(()=>hand24("enforcer","sla"));
 	H211.forEach((n,i)=>G.sc24.crews.push({id:"t211_"+i,dist:"sla",trap:"own_h24",line:"none",prod:"coke",pur:1,tier:1,hustler:n,dealers:[],lookout:"",xp:0,lvl:1,wk:0,earnM:0,earnW:0,fx:1,why:"",day:0}));
-	const win=i=>G.sc24.best.push({d:Math.floor(G.t),id:"t211_"+i,n:H211[i],dist:"sla",e:1000,bonus:100});G.sc24.best=[];win(0);win(1);win(0);o.top=top211()===H211[0];
-	G.ui.b107="Los Angeles";await go211('crew','Bone 17 Tree');const C=[...document.querySelectorAll('#v-crew .cw107')];o.n=C.length;o.gold=C.filter(x=>x.classList.contains('gd211')).map(x=>x.dataset.cw107).join(",");
-	const pl=C.find(x=>!x.classList.contains('gd211'));o.purple=pl?getComputedStyle(pl).borderTopColor:"";o.goldC=getComputedStyle(C.find(x=>x.classList.contains('gd211'))).borderTopColor;o.anim=pl?getComputedStyle(pl,'::before').animationName:"";
-	o.bm=[...document.querySelectorAll('#v-crew .bm211')].map(e=>e.textContent.trim()).join("|");o.tip=/best month/.test(C[0].dataset.tip||"");o.ov=over211('crew');
-	win(1);o.tie=top211()===H211[1];G.sc24.crews=G.sc24.crews.filter(x=>x.id!=="t211_1");o.gone=top211()===H211[0];return o;});
-T(r.top0===""&&r.st,"a new game: nobody is the best yet, no state: "+JSON.stringify(r));
-T(r.top&&r.n>=3&&r.gold==="t211_0","the hustler with the most best months is the gold one, and only he: "+JSON.stringify(r));
-T(r.purple==="rgb(154, 90, 216)"&&r.goldC==="rgb(240, 214, 138)"&&r.anim==="cw211","every crew box has the living purple line, the best the gold one: "+JSON.stringify(r));
+	const win=i=>G.sc24.best.push({d:Math.floor(G.t),id:"t211_"+i,n:H211[i],dist:"sla",e:1000,bonus:100});G.sc24.best=[];win(0);win(1);win(0);
+	G.ui.b107="Los Angeles";await go211('crew','Bone 17 Tree');const C=[...document.querySelectorAll('#v-crew .cw107')];o.n=C.length;o.medal=C.filter(x=>x.classList.contains('md212')).length;
+	o.purple=getComputedStyle(C[0]).borderTopColor;o.anim=getComputedStyle(C[0],'::before').animationName;
+	o.bm=[...document.querySelectorAll('#v-crew .bm211')].map(e=>e.textContent.trim()).join("|");o.tip=/best month/.test(C[0].dataset.tip||"");o.ov=over211('crew');return o;});
+T(r.n>=3&&r.medal===0&&r.purple==="rgb(154, 90, 216)"&&r.anim==="cw211","every crew box has the living purple line (no output yet: no medal): "+JSON.stringify(r));
 T(/🏆 2/.test(r.bm)&&/🏆 1/.test(r.bm)&&r.tip&&r.ov.y<=2&&r.ov.x<=2,"🏆 counts the best months on the box and in its hover: "+JSON.stringify(r));
-T(r.tie&&r.gone,"a tie goes to the latest winner; a hustler without a crew does not count: "+JSON.stringify(r));
-r=await p.evaluate(()=>{/* the test's crews have no street line: the weekly clean-up must not drop them */adopt24=function(){};const a=G.sc24.crews.find(x=>x.id==="t211_0"),b=G.sc24.crews.find(x=>x.id==="t211_2"),o={a0:a.xp,b0:b.xp};crewWeek24(Math.floor(G.t));o.a1=a.xp;o.b1=b.xp;a.xp=LVL24[1]-1;crewWeek24(Math.floor(G.t));o.lvl=a.lvl;o.xp=V211.xp;return o;});
-T(r.a1-r.a0===r.xp&&r.b1===r.b0&&r.lvl===2,"the gold crew gains "+r.xp+" more a week and levels sooner; the others do not: "+JSON.stringify(r));
 /* ---------- 2. the Wall ---------- */
 r=await p.evaluate(async()=>{const o={};for(let i=0;i<45;i++){const n=hand24("enforcer","sla");G.crewState[n]={st:"idle",until:0};}G.ui.wf26="free";await go211('crew','Wall');
 	const V=document.querySelector('#v-crew'),P=V.querySelector('.wl26'),m=P.querySelector('.wm211').getBoundingClientRect();const names=()=>[...document.querySelectorAll('#v-crew .wb211')].map(e=>e.dataset.wn211),faces=()=>[...document.querySelectorAll('#v-crew .fc26')].map(e=>e.dataset.fc26);

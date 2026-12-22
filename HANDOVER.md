@@ -1,4 +1,4 @@
-# Golden Globe — Handover (Session 115; the game is at v211; **`main` holds everything through v208**, v209–v211 wait on the work branch)
+# Golden Globe — Handover (Session 115; the game is at v212; **`main` holds everything through v208**, v209–v212 wait on the work branch)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
@@ -6,7 +6,9 @@
 
 **Merged into `main` at the end of Session 114 (the owner's word):** the full battery ran at both heights first, every failure repaired (`docs/SESSION_NOTES.md` › "The battery before the merge"); `same25.js` against the old `main`: nobody renamed.
 
-**v211 (Session 115, newest; on the work branch, not in `main`):** the owner's three pictures — the Bone 17 Tree's crew boxes lined in purple, gold for the hustler with the most best months (his crew learns faster: `top211`, `V211.xp`); the Wall twenty people at a time, list left and portraits in the middle (`wall211`, `FILL79.wl211`); a legend of the skill icons on Recruit, By Job, The List, Prison List, Poaching (`legend211`). The next version is **v212**.
+**v212 (Session 115, newest; on the work branch, not in `main`):** the league of the crews — a city's crews placed by their output of the year, platinum / gold / silver / bronze borders, more on the cut, faster learning, more loyalty to both houses; on 1 January the bonus and gold and platinum into Hall of Fame › 🏆 Champions by year (`stand212`, `week212`, `close212`, `hall212`); ⬇ PICTURE PROMPTS saves a prompt and a file name for everyone in our employ without a picture and for the champions' group pictures (`prompts212`). The next version is **v213**.
+
+**v211 (Session 115; on the work branch, not in `main`):** the owner's three pictures — the Bone 17 Tree's crew boxes lined in purple, gold for the hustler with the most best months (his crew learns faster: `top211`, `V211.xp`); the Wall twenty people at a time, list left and portraits in the middle (`wall211`, `FILL79.wl211`); a legend of the skill icons on Recruit, By Job, The List, Prison List, Poaching (`legend211`).
 
 **v210 (Session 115; on the work branch, not in `main`):** the repair version — the eighteen breaks of the look-over (`docs/AUDIT_SESSION_115.md` › 1): a large game keeps every page on one view (the tree's city drop-down, the Wall's grouped seats, Capos and Commanders, The Flow's city chips, the name by place, an official's file), the Stock Market shows chart and list together, and the small ones (a raw number, cut names, "????", the Menu, a wrong path, a notice that stayed open).
 
@@ -37,7 +39,8 @@
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
-- [ ] **v211:** `V211` is [PROPOSED] (+1 week of experience a week for the gold crew; one gold hustler in the whole street arm). **Not done:** a legend on Muscle and Experts (no skill icons there — what should it explain?); By Job's legend has no room at height 1294.
+- [ ] **v212:** every number of `V212` is [PROPOSED] (the premium 25/15/10/5 % with the hustler twice, the experience, the loyalty up to +15, the year bonus 5/3/2/1 %, two crews for a league). The champions' group pictures are to paint (the file names stand on the cards and in ⬇ PICTURE PROMPTS).
+- [ ] **v211:** `V211.wall` (20) is [PROPOSED]. **Not done:** a legend on Muscle and Experts (no skill icons there — what should it explain?); By Job's legend has no room at height 1294.
 - [ ] **v210 / the look-over (Session 115):** look at a large game — the Bone 17 Tree, the Wall, Recruit, Capos, Commanders, The Flow, the Stock Market. The numbers in `V210` are [PROPOSED]. **Not built:** the family tree on one view (it would undo v104's readable zoom — the owner's call), the plain frame of two story popups. **Still open from `docs/AUDIT_SESSION_115.md`:** section 2, the 17 things that repeat (my proposal: the four shared pieces as a version of their own) and the owner's calls listed there. **Not run:** the full battery at both heights (about three hours) — it comes before a merge.
 - [ ] **v209:** set an age on ⛪ THE SEAT (Family & Crew › Organigram), give the seat by word, and in a test game let Luis die with and without a grown son. The numbers in `V209` are [PROPOSED]. **My calls:** every council member has the same chance; the Underboss, then the longest capo, is regent without a Consigliere; with no council the best made man sits; no gift by hand during the regency; the same rule for every later head; a son under 18 does not count. **Left:** about 330 lines still say "Luis" for the player (page titles, his own account, `chairs107`, "the man at the top").
 - [ ] **v204:** the numbers in `V204` are [PROPOSED]. The source backstory still has Luis from Sicily (v203).
@@ -102,7 +105,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 > Start your first answer with the two reminders: "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" and "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?" (golden rule 27)
 >
-> Golden Globe (Session 116). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds everything through v208; v209 (the Papal seat), v210 (the repair of the look-over's 18 breaks) and v211 (the hustler's box, the Wall by twenty, the skill legend) are on the work branch — the full battery has not run on them yet. Work happens on the session's work branch; merge only on my word.
+> Golden Globe (Session 116). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. `main` holds everything through v208; v209 (the Papal seat), v210 (the repair of the look-over's 18 breaks) v211 (the Wall by twenty, the skill legend) and v212 (the league of the crews, the champions, the picture prompts) are on the work branch — the full battery has not run on them yet. Work happens on the session's work branch; merge only on my word.
 >
 > Read `GOLDEN_RULES.md` and `HANDOVER.md`, then nothing more until you know the task: `CLAUDE.md` says what to read for it.
 >

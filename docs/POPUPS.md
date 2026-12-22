@@ -198,3 +198,5 @@ Not in `#modal` (hover cards and floating cards, listed for completeness): the O
 **v209 (Session 115):** one `pop62` popup, `seat209`, 860 wide (`seatPop209`): the kicker LA CATTEDRALE · THE PAPAL SEAT; who sits (gold card; bordeaux when the chair is empty); the line if he dies (three rows, the live one lit; the council as outline pills with each chance); stepping down (− age ＋, SET THE AGE, NO AGE); who sat before; foot: gold 👑 GIVE THE SEAT BY MY WORD (opens the ordinary seat picker), Close.
 
 **v210 (Session 115) — no new popup:** an official's file (`offRole34`) shows only the rows its popup holds (`off210()`), the seats on our payroll first, with a line "Showing N of M seats"; the search finds the others. Your name › Places is a sheet of four columns past 24 places (`plGrid210`). A notice to quit (`.nq45`) closes when the lease is ended from it.
+
+**v212:** `league212(city)` — the league of a city's crews (`pop62`, id `lg212:<city>`, class `lg212p`): place, medal, hustler, district, output of the year, what the medal brings; foot 🏛️ THE HALL OF FAME · Close. Opened by 🏆 THE LEAGUE on the Bone 17 Tree.

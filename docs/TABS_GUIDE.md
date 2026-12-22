@@ -53,6 +53,8 @@ New sections in v26: **Board** (everything you own as boxes by place), **Conques
 
 **v211 (Session 115) — no new section:** Bone 17 Tree (crew boxes lined in purple, the best earner in gold with 🏆), People › Wall (list of 20 | portraits of the same 20 | empty seats; PREVIOUS / NEXT under the list), Recruiting › Recruit · By Job · The List · Prison List · Poaching (🔎 WHAT THE ICONS MEAN).
 
+**v212 (Session 115):** Missions › Records › Hall of Fame gains the tab **🏆 Champions by year** (the gold and platinum crew of every city, a year to choose, ⬇ PICTURE PROMPTS). Bone 17 Tree: the medal borders and the button 🏆 THE LEAGUE (the city's table, a popup). Menu › Pictures › 👤 PEOPLE: ⬇ PROMPTS · OUR PEOPLE.
+
 **v208 (Session 114) — no new section:** a person's file carries the chip 🏠 <address> in its header and the home card on top of 🏠 ESTATE (🏠 OPEN THE HOME, 🎁 BUY THEM A HOME); both popups are `pop62` ("home208", "gift208"). The ⓘ text `HOW208` is appended to `TUTOR["crew|Favours"]` and `TUTOR["crew|Family"]`.
 
 **v110 (Session 54) — every tab:** a person page shows a larger picture with the spouse under it and a gold 🗣️ SOCIAL button on the right for every social action; Close shuts every open card at once (◀ BACK in the banner steps one back; ◀ ▶ on the person page go through the people you opened). **Family & Crew › Family:** every box in the tree has the colour of the person's job and names it at the bottom (or says no job is listed yet).

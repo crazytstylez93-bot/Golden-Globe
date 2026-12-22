@@ -46,6 +46,6 @@ r=await p.evaluate(async()=>{const o={};const see=async(tab,sub)=>{manage(tab,su
  HAVE181.room_queen=1;HAVE181.room_fame=1;showTab("map");o.c=await see("codex","Queen's Night");showTab("map");o.d=await see("ops","Street Fame");own.forEach((k,i)=>{if(was[i])HAVE181[k]=was[i];else delete HAVE181[k];});return o;});
 T(r.a==="m_arrest|m_arrest"&&r.b==="room_inside|room_inside"&&r.c==="room_queen|room_queen"&&r.d==="room_fame|room_fame","a room asks for its own painting first and borrows until it is there "+JSON.stringify(r));
 r=await p.evaluate(()=>({rows:Object.keys(ROOM198).length,ok:Object.values(ROOM198).every(x=>x.pic&&x.ic&&x.k&&x.t&&x.l&&x.go.length),none:room198("nope")}));
-T(r.rows===9&&r.ok&&r.none==="","nine rooms, each whole; an unknown key draws nothing "+JSON.stringify(r));
+T(r.rows===10&&r.ok&&r.none==="","ten rooms (v212: the champions), each whole; an unknown key draws nothing "+JSON.stringify(r));
 T(!errs.length,"no page errors "+errs.slice(0,3).join(" | "));
 console.log("v198: "+ok+" ok, "+bad+" failed");await b.close();process.exit(bad?1:0);})();
