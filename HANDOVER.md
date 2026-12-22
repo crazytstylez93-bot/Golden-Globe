@@ -1,4 +1,4 @@
-# Golden Globe — Handover (Session 116; the game is at v231; **`main` holds everything through v222**; v223–v231 are on the work branch)
+# Golden Globe — Handover (Session 116; the game is at v234; **`main` holds everything through v222**; v223–v234 are on the work branch)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
@@ -6,9 +6,15 @@
 
 **Merged into `main` at the end of Session 115 (the owner's word, 2026-12-22): v209–v222.** The full battery did **not** run before this merge (the owner runs it overnight, on his word only); every version passed its own test and the tests it touches at both heights; `same25.js` was not run (no people or places were added). **The first thing owed:** `BOTH=1 node run.js full` on `main` when the owner says so, every failure repaired.
 
-**What is next: run 2 of the owner's idea lists** (`docs/OPEN_POINTS.md` › "Real consequences; the rest of the game"), next version **v232**: La Cattedrale 1 (the table hears capos' disputes, a made man who skims, a Holdings manager caught stealing — very important, so ⛪ the table), 2 (the advisers' record), 3 (a hustler with a name becomes a candidate for made man); Holdings 5 (the branch managers' league), 6 (**gifts paid dirty — more police risk — or clean — less risk**; no dealerships or jewellers); Rivals 11 (their own league), 12 (a derby across the line). **Holdings 4 is dropped by the owner.**
+**What is next: nothing is chosen.** Both runs of the owner's idea lists are built (`docs/OPEN_POINTS.md` › "Real consequences; the rest of the game"); next version **v235**. Owed: the full battery (his word), playing a year (every number of `V212`–`V234` is [PROPOSED]), two painted pictures (`docs/PICTURE_PROMPTS.md`: the meeting and the table).
 
-**v231 (Session 116, newest; work branch):** Marriages, and a hundred years — one answer for "who is he married to" (`partner231`), one tree for everybody (`tree231`), a stranger's clock starts the day we meet (`start231`; the age of a row = `yr231`), old age (`end231`, `dead231`), `trim231` keeps the save small.
+**v234 (Session 116, newest; work branch):** the rivals' league (a tab of a city's league: `rcrews234`, the star `star234`, a tip, turning the captain) and the derby across the line (`run234`, `end234`; the winner takes a corner).
+
+**v233 (Session 116; work branch):** the branch league (Operations › Business: `close233`, `year233`) and a gift or a home paid clean or dirty (`pay233`, `sw233`).
+
+**v232 (Session 116; work branch):** the cathedral's table — a sworn man in the till, a manager who steals (`rule232`), the advisers' record (`rec232`), a candidate for the oath (`oath232`).
+
+**v231 (Session 116; work branch):** Marriages, and a hundred years — one answer for "who is he married to" (`partner231`), one tree for everybody (`tree231`), a stranger's clock starts the day we meet (`start231`; the age of a row = `yr231`), old age (`end231`, `dead231`), `trim231` keeps the save small.
 
 **v230 (Session 116; work branch):** Generations (Family & Crew › Family › Next Generation) — everybody ages by one clock (`age44` wrapper, `AGB230`), the children of our people (`G.v230.k`, `note230`) wait for our word at 18 (`word230`), old rival heads are followed by a son or the second man (`heads230`, `son230`), somebody younger takes a job left open in a city (`city230`).
 
@@ -18,15 +24,7 @@
 
 **v227 (Session 116; work branch):** the don's word — a weight 5-100 (`wt227`, moved only by `chg227`), an order that may be broken (`obey227`), who breaks it answers for it (`ans227`), promises (`ow`), permissions (`ak`), lies, sworn man against sworn man (`I.hi`: run 2's "capos' disputes" are built with this).
 
-**v226 (Session 116; work branch):** up the ladder — a crew against its commander or Crown; the street against a made man or a capo, who in his right asks for something serious (`ask226`, `own226`, the red band `ban226`), refused = he acts himself.
-
-**v225 (Session 116; work branch):** the demands — a deal of twenty demands with a bar a party (`deal225`, `bars225`, `seal225`); it can always be imposed at a price shown before (`after225`); lieutenants, commanders and Crowns quarrel too, three at once (`born225`, `KL225`).
-
-**v224 (Session 116; work branch):** bad leadership costs — the jealous dealer takes customers (`go218` wrapper), favouritism splits a city (`split224`), a failing leader loses sales and his best crew (`bad224`, `walk224`), a loyalty under 25 breaks (`week224`, `cd224`).
-
-**v223 (Session 116; work branch):** a feud climbs — beating, shooting, crew war (`step223`); 🤝 a meeting for the ordinary, ⛪ the table for the very important (`heavy223`, `who223`); twelve rulings that take something (`take223`); somebody who may turn (`start223`, `turn223`); the law and the rivals (`told223`, `quiet223`, `feed223`).
-
-**v222 (Session 115, in `main`):** the derby in kilos — `docs/HANDOVER_ARCHIVE.md` › "v222".
+**v222–v226:** `docs/HANDOVER_ARCHIVE.md`.
 
 **v209–v221 (Session 115):** the seat, the league, bonuses, incidents, names, the leaders' score, gifts, the city screen — `docs/HANDOVER_ARCHIVE.md` › "Session 115".
 
@@ -45,6 +43,7 @@
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
+- [ ] **v232, v233, v234:** every number of `V232`, `V233`, `V234` is [PROPOSED]: how often somebody steals, the risk of a dirty gift, the derby across the line.
 - [ ] **v231:** every number of `V231` is [PROPOSED] (divorce, a year of waiting, death at 72–95, 78 for officials and professionals).
 - [ ] **v230:** every number of `V230` is [PROPOSED] (18 decides; $20,000 and four years; from 66 a head may go). Professionals, lawyers and specialists age but never stop (their names feed later name lists: rule 25).
 - [ ] **v229:** every number of `V229` is [PROPOSED] (prices, gains, 12 in 100 found out, a favour every 180 days, trust fades 1 a month). Not played for a year: with many cities the influence may come in too fast (the purse stops at 150).
@@ -118,7 +117,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 > Start your first answer with the two reminders: "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" and "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?" (golden rule 27)
 >
-> Golden Globe (Session 116). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. The game is at v222 and `main` holds everything through v222 (v209–v222 were merged on my word; **the full battery has not run on them** — only on my word, overnight). Session 115 built the crews' world: the league and its medals (v212), bonuses (v213–v214, v219), rivals and idols (v215), the leaders over a crew (v216, v219), incidents and La Cattedrale's table (v217), a person's name, the heir and jealousy (v218), gifts, the wedding, the derby and the street's memory (v220), the city's one screen (v221), the derby in kilos (v222). Work happens on the session's work branch; merge only on my word. The next version is v223.
+> Golden Globe (Session 117). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. The game is at v234; `main` holds everything through v222, v223–v234 are on the work branch `claude/upbeat-faraday-hqc67h` (**the full battery has not run since v209** — only on my word, overnight). Session 116 built the consequences (v223–v224), the demands and the don's word (v225–v227), respect, influence and City Friends (v228–v229), generations and marriages (v230–v231), the cathedral's table (v232), the branch league and clean or dirty gifts (v233), the rivals' league (v234). Work happens on the session's work branch; merge only on my word. The next version is v235.
 >
 > Read `GOLDEN_RULES.md` and `HANDOVER.md`, then nothing more until you know the task: `CLAUDE.md` says what to read for it.
 >

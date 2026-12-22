@@ -3854,3 +3854,11 @@ Then, the same day: "make sure we can do these per city and make the list of thi
 **Found on the way:** a marriage could stand in three places that did not know each other, so a married man showed as "Single" on his own page and could marry a second wife beside the first; the parish never buried anybody; a mother and a daughter could carry one name; "No job listed yet" stood under people with work.
 
 **Checked:** `v231.js` 9 checks at both heights; `v230.js` in line (who we know ages, a stranger does not); `same25.js` 0 names changed; `dup.js` 0, `reach.js` clean (both need the file as an argument when run on a copy). The 100-year run and the wide round: see the lines below.
+
+## Session 116 — v232, v233, v234: run 2
+
+**The owner:** "can you start run 2?" — La Cattedrale 1–3, Holdings 5–6, Rivals 11–12, with his corrections: the table only for the very important; no dealerships or jewellers, a gift is paid dirty (more risk) or clean (less risk); no legal work for the champions of the street.
+
+**Built.** v232: money goes missing from a city's count or a branch's profit, a name is spoken (now and then the wrong one), everyone at the table speaks once, the books can be read first; the advisers have a record; a hustler with a name is brought for the oath. v233: the branch managers' league, and the switch 🏦 CLEAN / 💰 DIRTY on every gift and home. v234: the gangs' own league with a star crew, and a derby across the line for a corner.
+
+**Repaired on the way:** Sal stood as "Recruit" on the first poster (v231; the poster test found it); suitors of the family grew older without end (v231, the 100-year run found it); power promised by a gang war, a quest or a story (+1.5) had never counted since the old `b17Power` was replaced. Tests that leaned on luck: `v231` (a baby of last month), `v165` (the first box; a mother's age), `v125` (a text cut at 260 letters), `v128` (a list made before the month ran).

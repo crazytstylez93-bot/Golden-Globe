@@ -2,6 +2,16 @@
 
 Everything that stood in `HANDOVER.md` before 2026-12-10 (Session 71) and is history: the state of every earlier session, the roads ahead (all built), the owner's lists (built). Moved here verbatim; nothing was deleted. Search it, never read it whole. The full notes of each version are in `docs/SESSION_NOTES.md`.
 
+## v223–v226 (moved here with v234)
+
+**v226 (Session 116; work branch):** up the ladder — a crew against its commander or Crown; the street against a made man or a capo, who in his right asks for something serious (`ask226`, `own226`, the red band `ban226`), refused = he acts himself.
+
+**v225 (Session 116; work branch):** the demands — a deal of twenty demands with a bar a party (`deal225`, `bars225`, `seal225`); it can always be imposed at a price shown before (`after225`); lieutenants, commanders and Crowns quarrel too, three at once (`born225`, `KL225`).
+
+**v224 (Session 116; work branch):** bad leadership costs — the jealous dealer takes customers (`go218` wrapper), favouritism splits a city (`split224`), a failing leader loses sales and his best crew (`bad224`, `walk224`), a loyalty under 25 breaks (`week224`, `cd224`).
+
+**v223 (Session 116; work branch):** a feud climbs — beating, shooting, crew war (`step223`); 🤝 a meeting for the ordinary, ⛪ the table for the very important (`heavy223`, `who223`); twelve rulings that take something (`take223`); somebody who may turn (`start223`, `turn223`); the law and the rivals (`told223`, `quiet223`, `feed223`).
+
 ## v222 (moved here with v229)
 
 **v222 (Session 115, in `main`):** the derby in kilos, each crew against its own average (`kg222`, `base222`); `dmgAdd` was missing code; the look-over tool `tools/tests/undef.js`.

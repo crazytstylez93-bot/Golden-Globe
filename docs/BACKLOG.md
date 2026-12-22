@@ -333,3 +333,6 @@ One test per version in `tools/tests/` (`v63` … `v105`), plus the battery, `du
 - v229 (Session 116): **City Friends** — city by city City Hall, the police, the hospital, the firemen: 24 things a department in five kinds, trust, friends inside.
 - v230 (Session 116): **Generations** — everybody ages, the children of our people grow up and wait for our word at 18, old heads are followed by a son or the second man, the cities fill up again.
 - v231 (Session 116): **Marriages, and a hundred years** — one marriage at a time, babies for married crew, one family tree for everybody, the clock of a stranger starts the day we meet, old age reaches our own, a small save.
+- v232 (Session 116): **the cathedral's table** — a made man in the till, a manager who steals, false accusations, twelve rulings; the underboss and the consigliere have a record; a hustler with a name is brought for the oath. Family & Crew › La Cattedrale › Cathedral Table.
+- v233 (Session 116): **the branch league** (Operations › Business) — medals, premiums, sulking, the manager of the year; **a gift or a home is paid clean or dirty**, with its own risk.
+- v234 (Session 116): **the rivals' league** (a tab of the city's league) — their captains, the star crew, turn him, a word to the police; **the derby across the line**: a month, the winner takes a corner.

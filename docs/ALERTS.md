@@ -402,3 +402,9 @@ How it works today: **Needs you** squares (top left, conditions that stay until 
 **v230 (Session 116):** one need, `gn230` (a child of our people is 18 and waits for our word — GO opens Next Generation at the name). Alerts: "… is 18 — your word", "… has a degree", "A new head: …".
 
 **v231 (Session 116):** no new need. Alerts: "… is divorced", "… is a widow / a widower", "… died of old age" (one of ours: red; people we knew: one alert a month).
+
+**v232 (Session 116):** needs `tc232` (somebody stands accused: ⛪ the table) and `cn232` (a hustler asks for the oath). Alerts: money is missing, what came of a ruling.
+
+**v233 (Session 116):** no new need. Alerts: the manager of the year; "Somebody asks about a gift".
+
+**v234 (Session 116):** need `rv234` (a gang asks for a derby; opens the city's league on 🏴 THE RIVALS). Alerts: a new star of the rivals, a derby starts, a corner won or lost, a tip that came out.
