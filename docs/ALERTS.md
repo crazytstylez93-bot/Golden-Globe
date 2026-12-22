@@ -400,3 +400,5 @@ How it works today: **Needs you** squares (top left, conditions that stay until 
 **v228–v229 (Session 116):** one need, `bd228` (two of the Holdings quarrel — GO opens the meeting and lights the demands). Reports: the quarrel is born, what it cost, who laid down the seat; a building stands, a friend inside, a plaque, whose money was that. No need for a favour that waits: the button on City Friends turns green.
 
 **v230 (Session 116):** one need, `gn230` (a child of our people is 18 and waits for our word — GO opens Next Generation at the name). Alerts: "… is 18 — your word", "… has a degree", "A new head: …".
+
+**v231 (Session 116):** no new need. Alerts: "… is divorced", "… is a widow / a widower", "… died of old age" (one of ours: red; people we knew: one alert a month).

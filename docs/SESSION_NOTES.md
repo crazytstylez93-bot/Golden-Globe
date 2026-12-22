@@ -3841,4 +3841,16 @@ Then, the same day: "make sure we can do these per city and make the list of thi
 
 **Left as it is:** professionals, lawyers and specialists grow older but never stop: their names feed the later name lists, and renaming one could rename others (golden rule 25).
 
-**Checked:** `v230.js` 12 checks at both heights; `same25.js` 0 names changed; three years of days without an error (Los Angeles 3,352 → 3,848 living people; the save about 6 % larger than in v229 after 600 days; `tick230` 2–3 ms a day); `dup.js` 0, `reach.js` clean; the groups `people`, `look`, `jobs`, `money` at both heights: NEXTLINE
+**Checked:** `v230.js` 12 checks at both heights; `same25.js` 0 names changed; three years of days without an error (Los Angeles 3,352 → 3,848 living people; the save about 6 % larger than in v229 after 600 days; `tick230` 2–3 ms a day); `dup.js` 0, `reach.js` clean; the groups `people`, `look`, `jobs`, `money` at both heights: 137 tests were done when v231 replaced the file; the two that belonged to this version were `v82` (it did not know the new section) and `v230` (a mother and a daughter with one name), both repaired in v231. The round was run again whole on v231.
+
+## Session 116 — v231: Marriages, and a hundred years
+
+**The owner:** "and so do get new children get generated?" — then, on the plan that nobody marries twice: "people can marrie twice lol, remember to make the familie trees just correctly. but then after 100 years the save game will fail right? or do we keep people that we never met not aging?"
+
+**Measured first.** The clock 100 years ahead in v230: all of the about 26,000 people of the world were over 100. The save after ten years was 1.5 MB (officials 330 KB, levelling off; rivals' men 280 KB, never cleaned up).
+
+**Built.** (1) The owner's own idea: who we never met stays as he is; his clock starts the day we meet, and one day (72 to 95) he dies. Heads of outfits, the parish, our people and the Virellis always age. (2) One marriage at a time, as many as life brings: a marriage ends by death or, for the crew, by divorce; a year later they may marry again. A widow of the family may marry again; Virellis do not divorce. (3) Babies for those who were married when we hired them, and for grown children with a life of their own. (4) One family tree for everybody (`tree231`): both parents, half-brothers and half-sisters, every marriage with its own children. (5) Our own can die of old age. (6) Rivals' men gone for three years whom we never met are forgotten.
+
+**Found on the way:** a marriage could stand in three places that did not know each other, so a married man showed as "Single" on his own page and could marry a second wife beside the first; the parish never buried anybody; a mother and a daughter could carry one name; "No job listed yet" stood under people with work.
+
+**Checked:** `v231.js` 9 checks at both heights; `v230.js` in line (who we know ages, a stranger does not); `same25.js` 0 names changed; `dup.js` 0, `reach.js` clean (both need the file as an argument when run on a copy). The 100-year run and the wide round: see the lines below.
