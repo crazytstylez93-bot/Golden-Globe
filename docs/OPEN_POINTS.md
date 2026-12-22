@@ -530,3 +530,13 @@ The owner asked how to make consequences real ("A feud never costs you a corner,
 **Session 116:** the ticked ones are built (v223, v224); v225 added the demands and the leaders' quarrels (the owner's idea). Run 2 can use the same deal screen (`deal225`) for capos and branch managers. v227: capo against capo is built; run 2's La Cattedrale 1 keeps the made man who skims and the manager who steals (a `breach227` kind each). Run 2: La Cattedrale 1–3, Holdings 5–6, Rivals 11–12; La Cattedrale 1 goes to ⛪ the table (very important), never to a meeting.
 
 **Recommended order (Session 115):** consequences 1 + 2 → law 7 + rivals 10 → La Cattedrale 1 + Holdings 4. Before the third: play a year; every number of `V212`–`V222` is [PROPOSED] and none was played.
+
+## Respect points: the idea list (Session 116; the owner chooses, nothing is built)
+
+**The owner:** "some kind of don's respect pint system that he gatherst automatically by being in command of the cartel/bone 17 but also points for disputes in the holdings and branches so both can be used to settle disputes (points can also be gathered other ways so i need you to make like an idea list".
+
+**Proposal:** two purses, 🎩 Respect (Bone 17, La Cattedrale) and ⚖️ Influence (the Holdings); the don's word (v227) stays the chance that they obey, the points are what he spends. `G.rep.respect` already exists as an old counter: do not reuse its name in code.
+**By command:** 1 every month in the chair · 2 per city and district held · 3 per capo, commander, Crown · 4 per branch in profit · 5 per board seat and co-founder · 6 bonus for a quiet month.
+**By deeds:** 7 a clean peace · 8 a kept promise · 9 a caught lie · 10 funerals, hospital bills, families of the jailed · 11 gifts, weddings, christenings · 12 a champion crew · 13 a won war · 14 the foundation · 15 a case that collapses · 16 a man who keeps silent in prison · 17 jobs for people of the block · 18 a birthday, an anniversary in service.
+**Lost:** 19 a broken promise, a wrong judgement, a snitch, a lost district, unpaid wages, months without a table.
+**Spent:** 20 lift one bar (+10) · 21 waive one demand · 22 raise the chance he obeys · 23 cancel a grudge · 24 buy time · 25 make a lie come out · 26 save a man from exile or death · 27 take a case off the table · 28 settle a Holdings quarrel (two managers, a budget, a board seat, a client) · 29 in the other world a point counts half · 30 a ceiling, and a tenth fades each year.
