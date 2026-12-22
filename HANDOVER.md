@@ -1,4 +1,4 @@
-# Golden Globe — Handover (Session 115; the game is at v215; **`main` holds everything through v208**, v209–v215 wait on the work branch)
+# Golden Globe — Handover (Session 115; the game is at v216; **`main` holds everything through v208**, v209–v216 wait on the work branch)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
@@ -6,7 +6,9 @@
 
 **Merged into `main` at the end of Session 114 (the owner's word):** the full battery ran at both heights first, every failure repaired (`docs/SESSION_NOTES.md` › "The battery before the merge"); `same25.js` against the old `main`: nobody renamed.
 
-**v215 (Session 115, newest; on the work branch, not in `main`):** rivals and idols — every crew looks at the medal crews above it in its city (`feel215`, `looks215`, `week215`); a bonus seen sharpens the grudge (`bonus215`). The next version is **v216**.
+**v216 (Session 115, newest; on the work branch, not in `main`):** the leaders over a good crew — the weekly cut and the year's share (`week216`, a `close212` wrapper), the medals under a rank (`medals216`), the names on the champion's card (`ld216`), the City Crown gives the bonus and asks for one on the 15th (`giver216`, `ask216`). The next version is **v217**.
+
+**v215 (Session 115; on the work branch, not in `main`):** rivals and idols — every crew looks at the medal crews above it in its city (`feel215`, `looks215`, `week215`); a bonus seen sharpens the grudge (`bonus215`).
 
 **v214 (Session 115; on the work branch, not in `main`):** the bonus is a meeting of the city's crews, handed over by the leadership over the crew (`hands214`, `meet214`), and a title is respected by everyone under it (`under214`, `resp214`, a `loyO50` wrapper, 🎖️ on the person's page).
 
@@ -45,9 +47,10 @@
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
+- [ ] **v216:** every number of `V216` is [PROPOSED]. A leader has no wallet of his own: what he earns through medal crews is paid by the house and shows as loyalty.
 - [ ] **v215:** every number of `V215` is [PROPOSED]; a grudge has no consequence beyond a sour crew yet.
 - [ ] **v214:** every number of `V214` is [PROPOSED]. No invented flavour text on a size or a pay button (the owner's word).
-- [ ] **v213:** every number of `V213` is [PROPOSED]. **The owner asked for ideas, not yet chosen:** how the lieutenant, the commander, the crown, the made men and the capos of a region share in a good crew — proposed: (1) a medal crew raises the rank cut of its lieutenant and commander; (2) the year bonus has a share for them; (3) a medal counts as a need met for their own promotion; (4) the capo or made man over the district gains Respect and loyalty with every medal; (5) their names on the champion's card in the Hall; (6) the bonus by hand offers "and their lieutenant".
+- [ ] **v213:** every number of `V213` is [PROPOSED]. The six ideas for the leaders were built as v216.
 - [ ] **v212:** every number of `V212` is [PROPOSED] (the premium 25/15/10/5 % with the hustler twice, the experience, the loyalty up to +15, the year bonus 5/3/2/1 %, two crews for a league). The champions' group pictures are to paint (the file names stand on the cards and in ⬇ PICTURE PROMPTS).
 - [ ] **v211:** `V211.wall` (20) is [PROPOSED]. **Not done:** a legend on Muscle and Experts (no skill icons there — what should it explain?); By Job's legend has no room at height 1294.
 - [ ] **v210 / the look-over (Session 115):** look at a large game — the Bone 17 Tree, the Wall, Recruit, Capos, Commanders, The Flow, the Stock Market. The numbers in `V210` are [PROPOSED]. **Not built:** the family tree on one view (it would undo v104's readable zoom — the owner's call), the plain frame of two story popups. **Still open from `docs/AUDIT_SESSION_115.md`:** section 2, the 17 things that repeat (my proposal: the four shared pieces as a version of their own) and the owner's calls listed there. **Not run:** the full battery at both heights (about three hours) — it comes before a merge.

@@ -45303,7 +45303,7 @@ function league212(city){const V=v212Fix(),M=stand212(),L=crews79(city).map(c=>(
 	const rows=L.slice(0,V212.rows).map(({c,x})=>[x.pos,x.m?`<span class="mc212 m-${x.m}">${MED212[x.m][0]} ${MED212[x.m][1].toUpperCase()}</span>`:"—",`<u data-p24="${esc(c.hustler)}">${esc(short22(c.hustler))}</u>`,esc((findPlace(c.dist)||{}).n||""),money(Math.round(x.out)),x.m?gives212(x.m):"—",fcell215(c),bcell213(c)]);
 	pop62("lg212:"+city,{ic:"🏆",kick:"BONE 17 · THE LEAGUE OF THE CREWS · "+y,title:esc(city),
 		body:`<p class="ex78p">The crews of a city are placed by what they brought in this year — every month is added until 31 December. The best is platinum, then gold, silver and bronze; a city needs ${V212.min} crews, and its last crew never holds a medal. Every medal crew raises the loyalty to Bone 17 and to La Cattedrale (now +${loy212()}, at most +${V212.loyMax}). On 1 January the bonuses are paid, gold and platinum go into the Hall of Fame, and the year starts at zero. ${ii(TUTOR["crew|Bone 17 Tree"])}</p>`+
-			(rows.length?T(["#","Medal","Hustler","District","This year","What it brings","The city","By hand"],rows):`<p class="ex78p">No crew in ${esc(city)} yet.</p>`)+(rest?`<p class="ex78p sm">… and ${rest} more crew${rest===1?"":"s"} without a medal.</p>`:""),
+			askLine216(city)+(rows.length?T(["#","Medal","Hustler","District","This year","What it brings","The city","By hand"],rows):`<p class="ex78p">No crew in ${esc(city)} yet.</p>`)+(rest?`<p class="ex78p sm">… and ${rest} more crew${rest===1?"":"s"} without a medal.</p>`:""),
 		w:1600,cls:"lg212p",foot:btn62("🏛️ THE HALL OF FAME","gd62","lh212")+btn62("Close","","lx212")});
 	const m=$("#modal"),b=$("#lx212"),g=$("#lh212");if(b)b.onclick=()=>m.classList.remove("on");if(g)g.onclick=()=>{m.classList.remove("on");G.ui.hf79="lg";manage("missions","Hall of Fame");};}
 /* ---------- the Hall of Fame: the champions year by year ---------- */
@@ -45321,7 +45321,7 @@ function hall212(){const V=v212Fix(),H=V.hall,ys=[...new Set(H.map(e=>e.y))].sor
 	h+=`<div class="hg212 fill79" data-fill79="hl212">${L.slice(P*pg,P*pg+pg).map(e=>{const k=key212(e),has=HAVEP185[k]===1,ppl=[e.h,...(e.dl||[]),e.lo].filter(Boolean);
 		return `<div class="hc212 m-${e.m}" data-ch213="${H.indexOf(e)}" data-tip="A click: the people of this crew — and a home for one of them."><div class="hp212">${has?`<img alt="" draggable="false" src="${esc(urlP185(k))}">`:`<div class="hf212"><span class="hh212" data-p24="${esc(e.h)}">${face75(e.h)}</span><div class="hr212">${ppl.slice(1).map(n=>`<span data-p24="${esc(n)}">${face75(n)}</span>`).join("")}</div></div><i class="hw212" data-tip="${esc("No group picture yet. Its file: "+V185.dir+k+V185.ext+" — the prompt is in ⬇ PICTURE PROMPTS.")}">📷 ${esc(k+V185.ext)}</i>`}</div>
 			<div class="ht212"><b><span class="mc212 m-${e.m}">${MED212[e.m][0]} ${MED212[e.m][1].toUpperCase()}</span> ${esc(e.city)} · ${e.y}</b><span>🧃 <u data-p24="${esc(e.h)}">${esc(short22(e.h))}</u> · ${esc((findPlace(e.dist)||{}).n||"")}</span>
-			<small>${ppl.slice(1).map(n=>`<u data-p24="${esc(n)}">${esc(String(short22(n)).split(" ")[0])}</u>`).join(" · ")}</small><em>${money(Math.round(e.out))} in the year · bonus ${money(e.bonus)}</em></div></div>`;}).join("")}</div>`;
+			<small>${ppl.slice(1).map(n=>`<u data-p24="${esc(n)}">${esc(String(short22(n)).split(" ")[0])}</u>`).join(" · ")}</small>${ld216(e)}<em>${money(Math.round(e.out))} in the year · bonus ${money(e.bonus)}</em></div></div>`;}).join("")}</div>`;
 	if(pages>1){const a=P*pg;h+=`<div class="hv212">${P?`<button class="btn ghost" data-hp212="-1">◀ PREVIOUS ${pg}</button>`:`<i class="wo211">◀ PREVIOUS ${pg}</i>`}<b>${a+1}–${Math.min(L.length,a+pg)} of ${L.length}</b>${P<pages-1?`<button class="btn gold" data-hp212="1">NEXT ${Math.min(pg,L.length-a-pg)} ▶</button>`:`<i class="wo211">NEXT ${pg} ▶</i>`}</div>`;}
 	return h;}
 FILL79.hl212=function(p){/* the cards share the height left: two rows */const n=p.children.length;p.style.gridTemplateRows=`repeat(${n>V212.hall/2?2:1},minmax(0,1fr))`;};
@@ -45376,7 +45376,7 @@ function give213(id,sz){const c=crew213(id),why=bonusSt213(c);if(why){toast(why)
 	const a=V213.amt[sz];if(clean()+G.dirty<a){toast("Not enough money.");return false;}payAny(a);const V=v213Fix(),k=V213.loy[sz],P=[c.hustler,...(c.dealers||[]),c.lookout].filter(Boolean);V.b[c.id]=mon213();V.n++;V.sum+=a;
 	P.forEach(n=>{const R=(G.recruits||{})[n];if(R)R.loy=Math.min(100,R.loy+k);try{addLy50(n,"b",k);addLy50(n,"c",k);}catch(e){}try{add207(n,"in",V213.fav[sz],"the bonus of "+fmtDate(Math.floor(G.t),1),"bn213|"+c.id+"|"+mon213()+"|"+n);}catch(e){}});
 	let by=[];try{by=meet214(c,sz);}catch(e){console.warn("v214",e);}try{bonus215(c,sz);}catch(e){console.warn("v215",e);}
-	log("ops",`🎁 A ${SZ213[sz][0].toLowerCase()} bonus of ${money(a)} for ${c.hustler}'s crew at the meeting of the city's crews${by.length?", handed over by "+by.map(x=>x.n).join(", "):""}: loyalty +${k}, and each of the ${P.length} owes ${favTxt213(sz)}.`);return true;}
+	log("ops",`🎁 A ${SZ213[sz][0].toLowerCase()} bonus of ${money(a)} for ${c.hustler}'s crew at the meeting of the city's crews${by.length?", given by "+by[0].n+(by.length>1?" with "+by.slice(1).map(x=>x.n).join(", ")+" present":""):""}: loyalty +${k}, and each of the ${P.length} owes ${favTxt213(sz)}.`);return true;}
 function bcell213(c){const m=medal212(c);return !m?"—":paid213(c)?`<span class="bp213" data-tip="This crew had its bonus this month — the next on the 1st.">✔ paid this month</span>`:`<button class="buy g" data-bo213="${esc(c.id)}" data-tip="Give this crew a bonus by hand: once a month, the size is yours.">🎁 BONUS</button>`;}
 function bonus213(id){const c=crew213(id),why=bonusSt213(c);if(why){toast(why);return;}const m=medal212(c),x=stand212().get(c.id),P=[c.hustler,...(c.dealers||[]),c.lookout].filter(Boolean),have=clean()+G.dirty;
 	pop62("bn213:"+id,{ic:"🎁",kick:"A BONUS BY HAND · "+MED212[m][1].toUpperCase()+" IN "+String(x.city).toUpperCase(),title:esc(short22(c.hustler))+"'s crew",
@@ -45385,13 +45385,13 @@ function bonus213(id){const c=crew213(id),why=bonusSt213(c);if(why){toast(why);r
 				return `<div class="bt213${ok?"":" no"}"><b>${SZ213[sz][0]}</b><em>${money(a)}</em><small>loyalty +${V213.loy[sz]} each · each owes ${favTxt213(sz)}</small>${ok?(have>=a?`<button class="buy g" data-bn213="${esc(id+"|"+sz)}">🎁 PAY ${money(a)}</button>`:`<i>not enough money</i>`):`<i>from ${MED212[need][1].toLowerCase()}</i>`}</div>`;}).join("")}</div><p class="by214">${by214(c)}</p>`,
 		w:1100,cls:"bn213p",foot:`<span></span>`+btn62("Close","","bx213")});const b=$("#bx213");if(b)b.onclick=()=>$("#modal").classList.remove("on");}
 DEAL72.push(["[data-bn213]",b=>{const q=String(b.dataset.bn213).split("|"),c=crew213(q[0]),sz=q[1];if(!c||!V213.amt[sz])return null;const n=[c.hustler,...(c.dealers||[]),c.lookout].filter(Boolean).length;
-	return {ic:"🎁",kick:"A BONUS BY HAND",title:short22(c.hustler)+"'s crew",who:SZ213[sz][0]+" · "+((findPlace(c.dist)||{}).n||""),lines:[["The bonus",V213.amt[sz]]],pay:V213.amt[sz],tiles:[["The crew",n+" people"],["Loyalty","+"+V213.loy[sz]+" each, to both houses"],["Each owes",favTxt213(sz)],["Handed over by",(()=>{try{const L=hands214(c);return L.length?L.length+" of the leadership":"your own hand";}catch(e){return "—";}})()]],ok:"PAY THE BONUS"};}]);
+	return {ic:"🎁",kick:"A BONUS BY HAND",title:short22(c.hustler)+"'s crew",who:SZ213[sz][0]+" · "+((findPlace(c.dist)||{}).n||""),lines:[["The bonus",V213.amt[sz]]],pay:V213.amt[sz],tiles:[["The crew",n+" people"],["Loyalty","+"+V213.loy[sz]+" each, to both houses"],["Each owes",favTxt213(sz)],["Given by",(()=>{try{const g=giver216(c);return g?g.r+" "+short22(g.n):"your own hand";}catch(e){return "—";}})()]],ok:"PAY THE BONUS"};}]);
 /* ---------- a champion crew of the Hall: its people, and a home for one of them ---------- */
 function champ213(i){const e=(v212Fix().hall||[])[i];if(!e)return;const ppl=[e.h,...(e.dl||[]),e.lo].filter(Boolean);
 	const tile=(n,r)=>{let st="";try{st=!G.crew.includes(n)?"no longer with us":crewStatus(n)==="dead"?"dead":"";}catch(x){}let no=st;if(!no){try{no=giftSt208(n);}catch(x){no="";}}
 		return `<div class="ct213${r==="hustler"?" hu":""}"><span class="cf213" data-p24="${esc(n)}">${face75(n)}</span><b data-p24="${esc(n)}">${esc(short22(n))}</b><small>${r}${st?" · "+st:""}</small>${no?`<i data-tip="${esc(no)}">no home to give</i>`:`<button class="buy g" data-gp208="${esc(n)}" data-tip="Give ${esc(first22(n))} a home: the state, the city, the street and the estate are yours to choose.">🏠 GIFT A HOME</button>`}</div>`;};
 	pop62("ch213:"+i,{ic:MED212[e.m][0],kick:"HALL OF FAME · "+MED212[e.m][1].toUpperCase()+" CREW · "+e.y,title:esc(e.city),
-		body:`<p class="ex78p">${money(Math.round(e.out))} in ${e.y}, place ${e.m==="p"?1:2} of ${e.n} crews in ${esc(e.city)}; the year bonus was ${money(e.bonus)}. A name opens the file. Any of them can be given a home of your choice — it works as every gifted home does (Family & Crew › Favours).</p>
+		body:`<p class="ex78p">${money(Math.round(e.out))} in ${e.y}, place ${e.m==="p"?1:2} of ${e.n} crews in ${esc(e.city)}; the year bonus was ${money(e.bonus)}. A name opens the file. Any of them can be given a home of your choice — it works as every gifted home does (Family & Crew › Favours).</p>${ld216(e)?`<p class="ex78p">Over this crew that year: ${ld216(e)}</p>`:""}
 			<div class="cr213">${tile(e.h,"hustler")}</div><div class="cl213"></div><div class="cr213">${ppl.slice(1).map(n=>tile(n,n===e.lo?"lookout":"dealer")).join("")}</div>`,
 		w:1180,cls:"ch213p",foot:`<span></span>`+btn62("Close","","cx213")});const b=$("#cx213");if(b)b.onclick=()=>$("#modal").classList.remove("on");}
 document.addEventListener("click",e=>{const T=e.target;if(!T||!T.closest)return;const t=T.closest("[data-bo213],[data-bn213],[data-ch213]");if(!t||t.disabled)return;
@@ -45411,11 +45411,12 @@ function v214Fix(){if(!G.v214)G.v214={h:{}};if(!G.v214.h)G.v214.h={};return G.v2
 function ppl214(c){return [c.hustler,...(c.dealers||[]),c.lookout].filter(n=>{try{return n&&crewStatus(n)!=="dead";}catch(e){return !!n;}});}
 /* who hands a crew its bonus: the lieutenant of its district, the commander and the crown of its city, the capos, and the made men who live in that city */
 function hands214(c){const S=G.sc24||{},city=city79(c.dist),L=[];const add=(n,r)=>{if(n&&n!=="Luis Virelli"&&!L.some(x=>x.n===n)&&!ppl214(c).includes(n)){try{if(crewStatus(n)==="dead")return;}catch(e){}L.push({n,r});}};
-	try{add((S.lt||{})[c.dist],"Lieutenant");}catch(e){}try{add(cmd43c(city),"Set Commander");}catch(e){}try{add(crown43c(city),"City Crown");}catch(e){}
+	/* v216 (in place): the Crown first — he gives it */try{add(crown43c(city),"City Crown");}catch(e){}try{add(cmd43c(city),"Set Commander");}catch(e){}try{add((S.lt||{})[c.dist],"Lieutenant");}catch(e){}
 	try{members50("c").forEach(n=>{const r=rung50(n,"c");if(r===2)add(n,"Capo");});}catch(e){}
 	try{members50("c").filter(n=>rung50(n,"c")===1&&city79(((G.recruits||{})[n]||{}).home||"")===city).slice(0,V214.made).forEach(n=>add(n,"Made man"));}catch(e){}return L;}
-function by214(c){const L=hands214(c),n=crews79(city79(c.dist)).length;return `At the meeting of the ${n} crews of ${esc(city79(c.dist))}, handed over by ${L.length?L.map(x=>`${x.r} <u data-p24="${esc(x.n)}">${esc(short22(x.n))}</u>`).join(", "):"your own hand — no lieutenant, commander, capo or made man stands over this crew yet"}. ${L.length?"They gain the name with these crews; the":"The"} other crews see it (loyalty +${V214.seen}).`;}
-function meet214(c,sz){const V=v214Fix(),city=city79(c.dist),H=hands214(c);H.forEach(x=>{V.h[x.n]=Math.min(V214.handMax,(V.h[x.n]||0)+V214.hand[sz]);try{addLy50(x.n,"b",V214.handLoy);addLy50(x.n,"c",V214.handLoy);}catch(e){}});
+function by214(c){/* v216 (in place): one gives, the others are present */const L=hands214(c),n=crews79(city79(c.dist)).length,g=giver216(c),rest=L.filter(x=>!g||x.n!==g.n),nm=x=>`${x.r} <u data-p24="${esc(x.n)}">${esc(short22(x.n))}</u>`;
+	return `At the meeting of the ${n} crews of ${esc(city79(c.dist))}: ${g?`given by ${nm(g)}`:"given by your own hand — no City Crown, Set Commander or lieutenant stands over this crew yet"}${rest.length?`; present: ${rest.map(nm).join(", ")}`:""}. ${L.length?"They gain the name with these crews; the":"The"} other crews see it (loyalty +${V214.seen}).`;}
+function meet214(c,sz){const V=v214Fix(),city=city79(c.dist),H=hands214(c);const gv=giver216(c);H.forEach(x=>{V.h[x.n]=Math.min(V214.handMax,(V.h[x.n]||0)+V214.hand[sz]+(gv&&gv.n===x.n?V216.giver:0));try{addLy50(x.n,"b",V214.handLoy);addLy50(x.n,"c",V214.handLoy);}catch(e){}});
 	crews79(city).forEach(o=>{if(o===c)return;ppl214(o).forEach(n=>{const R=(G.recruits||{})[n];if(R)R.loy=Math.min(100,R.loy+V214.seen);try{addLy50(n,"b",V214.seen);}catch(e){}});});RC214=null;return H;}
 /* ---------- the respect of a title: who stands under a person ---------- */
 let RC214=null;
@@ -45456,6 +45457,47 @@ function tip215(c){const S=looks215(c),A=about215(c),P=[];if(S.riv)P.push("Its r
 	if(S.n&&!medal212(c))P.push("It wants a medal: it learns faster.");if(A.g||A.i)P.push((A.g?A.g+" crew"+(A.g===1?"":"s")+" hold a grudge against it":"")+(A.g&&A.i?", ":"")+(A.i?A.i+" look up to it":"")+".");return P.length?" "+P.join(" "):"";}
 try{TUTOR["crew|Bone 17 Tree"]+="\n\n😤 RIVALS AND ⭐ IDOLS: every crew looks at the medal crews above it in its city — most with a grudge, because they compete, some ("+Math.round(V215.idol*100)+" in 100) with admiration. A crew without a medal that has someone to look at learns faster (+"+V215.xp+" week a week, and as much again in a month it saw a bonus). A bonus seen adds to the grudge against the crew that got it ("+["s","m","l","x"].map(k=>V215.bon[k]).join(" / ")+" by size; it fades by "+V215.fade+" a month). Grudges of "+V215.hot+" or more sour a crew (loyalty −"+V215.sour+" a week); an idol lifts it (+"+V215.glow+"). The city's table shows it: 😤 and ⭐. [PROPOSED]";}catch(e){}
 /* ===================== end v215 ===================== */
+/* ===================== v216 (Session 115): the leaders over a good crew =====================
+   The owner said yes to six: (1) a medal crew raises the weekly cut of its lieutenant and commander; (2) the year bonus has a
+   share for the lieutenant, the commander and the crown; (3) a medal under you counts toward your own promotion; (4) the capo or
+   made man over the district gains respect and loyalty with every medal; (5) their names stand on the champion card; (6) the
+   Crown gives the bonus by hand, the commander and the lieutenant present — and they ask Luis for one when a good crew got none.
+   State G.v216 (lazy): e {name: money earned through medal crews}, ask {city: {m, n, id}}. Every number of V216 is [PROPOSED]. */
+const V216={cut:{p:.5,g:.35,s:.2,b:.1},cutLoy:.25,share:{lt:.15,cmd:.10,crown:.10},shareLoy:3,prom:2,promMax:10,made:1,madeMax:6,giver:1,askDay:15,askMax:3,snub:1,thanks:1};
+const ROLE216={crown:["👑","City Crown"],cmd:["🏅","Set Commander"],lt:["🥈","Lieutenant"]};
+let MC216=null;
+function v216Fix(){if(!G.v216)G.v216={e:{},ask:{}};const V=G.v216;if(!V.e)V.e={};if(!V.ask)V.ask={};return V;}
+function live216(n){if(!n||n==="Luis Virelli")return "";try{if(crewStatus(n)==="dead")return "";}catch(e){}return n;}
+function chain216(c){const S=G.sc24||{},city=city79(c.dist),o={lt:"",cmd:"",crown:""};try{o.lt=live216((S.lt||{})[c.dist]);}catch(e){}try{o.cmd=live216(cmd43c(city));}catch(e){}try{o.crown=live216(crown43c(city));}catch(e){}return o;}
+function earn216(n,v,loy){if(!n||!(v>0))return 0;const V=v216Fix();V.e[n]=(V.e[n]||0)+v;const R=(G.recruits||{})[n];if(R&&loy)R.loy=Math.min(100,R.loy+loy);return v;}
+/* (1) the week: a medal crew raises the cut of its lieutenant and its commander */
+function week216(){let cost=0;((G.sc24&&G.sc24.crews)||[]).forEach(c=>{const m=medal212(c);if(!m||!(c.earnW>0))return;const K=chain216(c);
+		cost+=earn216(K.lt,Math.round(c.earnW*RANKCUT24.lt*V216.cut[m]),V216.cutLoy)+earn216(K.cmd,Math.round(c.earnW*RANKCUT24.cmd*V216.cut[m]),V216.cutLoy);});
+	if(cost>0)G.dirty-=Math.min(cost,Math.max(0,G.dirty));}
+{const _cw=crewWeek24;crewWeek24=function(day){const r=_cw.apply(this,arguments);try{week216();}catch(e){console.warn("v216 week",e);}return r;};}
+/* (2) and (5) the year's end: a share of every medal crew's bonus for its lieutenant, commander and crown; their names into the Hall */
+{const _cl=close212;close212=function(y){let W=[],h0=0;try{STC212=null;const M=stand212();h0=v212Fix().hall.length;G.sc24.crews.forEach(c=>{const x=M.get(c.id);if(x&&x.m)W.push({id:c.id,K:chain216(c),bonus:Math.round(x.out*V212.bonus[x.m]/100)*100});});}catch(e){}
+	const r=_cl.apply(this,arguments);try{let tot=0;W.forEach(w=>["lt","cmd","crown"].forEach(k=>{tot+=earn216(w.K[k],Math.round(w.bonus*V216.share[k]/100)*100,V216.shareLoy);}));if(tot){payAny(tot);log("ops",`🏆 The year's shares for the lieutenants, commanders and crowns over the medal crews: ${money(tot)}.`);}
+		v212Fix().hall.slice(h0).forEach(e=>{const w=W.find(x=>x.id===e.id);if(w)e.ld={lt:w.K.lt,cmd:w.K.cmd,crown:w.K.crown};});MC216=null;}catch(e){console.warn("v216 year",e);}return r;};}
+function ld216(e){const L=e&&e.ld?["crown","cmd","lt"].filter(k=>e.ld[k]).map(k=>`${ROLE216[k][0]} <u data-p24="${esc(e.ld[k])}" data-tip="${esc(ROLE216[k][1]+" over this crew in "+e.y)}">${esc(short22(e.ld[k]))}</u>`):[];return L.length?`<small class="hl216">${L.join(" · ")}</small>`:"";}
+/* (3) and (4) a medal under you: surer of Bone 17 (what a promotion reads); the capos, and the made men of the city, surer of La Cattedrale */
+function medals216(n,o){if(!n||n==="Luis Virelli")return 0;const C=(G.sc24&&G.sc24.crews)||[],key=Math.floor(G.t)+"|"+C.length+"|"+((G.v212&&G.v212.st)||0);if(!MC216||MC216.k!==key)MC216={k:key,m:new Map()};const kk=n+"|"+o;if(MC216.m.has(kk))return MC216.m.get(kk);
+	let k=0;try{const med=C.filter(c=>medal212(c)),S=G.sc24||{};if(o==="b"){k=med.filter(c=>{if(c.hustler===n||(S.lt||{})[c.dist]===n)return true;const ci=city79(c.dist);return cmd43c(ci)===n||crown43c(ci)===n;}).length;k=Math.min(V216.promMax,k*V216.prom);}
+		else if(o==="c"){const r=rung50(n,"c");if(r===2)k=med.length;else if(r===1){const home=city79(((G.recruits||{})[n]||{}).home||"");k=home?med.filter(c=>city79(c.dist)===home).length:0;}k=Math.min(V216.madeMax,k*V216.made);}}catch(e){k=0;}
+	MC216.m.set(kk,k);return k;}
+{const _l=loyO50;loyO50=function(n,o){const v=_l.apply(this,arguments);if(n==="Luis Virelli"||(o!=="b"&&o!=="c")||!G.sc24)return v;let x=0;try{x=medals216(n,o);}catch(e){}return x?clamp(v+x,0,100):v;};}
+/* (6) who gives the bonus: the Crown; without one the Set Commander, then the lieutenant, then Luis's own hand */
+function giver216(c){const K=chain216(c);return K.crown?{n:K.crown,r:"City Crown"}:K.cmd?{n:K.cmd,r:"Set Commander"}:K.lt?{n:K.lt,r:"Lieutenant"}:null;}
+/* … and they ask: on the 15th, for the best crew of a city that had no bonus this month */
+function askLine216(city){const a=G.v216&&G.v216.ask&&G.v216.ask[city],c=a&&a.m===mon213()&&crew213(a.id);return c&&!paid213(c)?`<p class="ex78p ak216">🙋 <u data-p24="${esc(a.n)}">${esc(short22(a.n))}</u> asks a bonus for ${esc(short22(c.hustler))}'s crew this month.</p>`:"";}
+function ask216(day){const V=v216Fix(),mo=mon213(),d=dateOf(day).d;
+	if(d===1){Object.keys(V.ask).forEach(ci=>{const a=V.ask[ci];if(a.m<mo){try{addLy50(a.n,"b",(G.v213&&G.v213.b&&G.v213.b[a.id]===a.m)?V216.thanks:-V216.snub);}catch(e){}delete V.ask[ci];}});return;}
+	if(d!==V216.askDay)return;const M=stand212(),L=[];((G.sc24&&G.sc24.crews)||[]).forEach(c=>{const x=M.get(c.id);if(!x||x.pos!==1||!x.m||paid213(c))return;const g=giver216(c);if(g)L.push({c,x,g});});
+	L.sort((a,b)=>b.x.out-a.x.out).slice(0,V216.askMax).forEach(({c,x,g})=>{V.ask[x.city]={m:mo,n:g.n,id:c.id};
+		alert({ic:"🙋",cat:"ops",title:`${short22(g.n)} asks a bonus for ${short22(c.hustler)}'s crew`,lines:[`The ${g.r} of ${x.city}: the ${MED212[x.m][1].toLowerCase()} crew has had nothing this month. Family & Crew › Bone 17 Tree › 🏆 THE LEAGUE › 🎁 BONUS. Given, he thanks you (loyalty +${V216.thanks}); not given by the 1st, he remembers it (−${V216.snub}).`]});});}
+{const _dt=dayTick;dayTick=function(day){const r=_dt.apply(this,arguments);try{if(!MAPWIN&&G.sc24&&G.sc24.crews&&G.sc24.crews.length)ask216(day);}catch(e){console.warn("v216 ask",e);}return r;};}
+try{TUTOR["crew|Bone 17 Tree"]+="\n\n👑 THE LEADERS OVER A GOOD CREW: a medal crew raises the weekly cut of its lieutenant and its Set Commander (platinum +"+Math.round(V216.cut.p*100)+"%, gold +"+Math.round(V216.cut.g*100)+"%, silver +"+Math.round(V216.cut.s*100)+"%, bronze +"+Math.round(V216.cut.b*100)+"%). At the year's end the lieutenant gets "+Math.round(V216.share.lt*100)+"% of the crew's bonus on top, the commander "+Math.round(V216.share.cmd*100)+"%, the City Crown "+Math.round(V216.share.crown*100)+"%, and their names hang on the champion's card. Every medal under a hustler, a lieutenant, a commander or a crown makes him surer of Bone 17 (+"+V216.prom+", at most +"+V216.promMax+") — what his own promotion reads; the capos, and the made men who live in the city, are surer of La Cattedrale (+"+V216.made+" a medal, at most +"+V216.madeMax+"). The bonus by hand is given by the City Crown, the commander and the lieutenant present; on the "+V216.askDay+"th they ask you for one when the best crew of the city has had none. [PROPOSED]";}catch(e){}
+/* ===================== end v216 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -50574,6 +50616,9 @@ body.rm103 .cw107::before{animation:none!important;opacity:.6}
 #modal .rs214{display:block;margin:4px 0;font:14px Georgia,serif;color:#ffe7a3}
 #modal .bn213p .by214{margin-top:10px;font:15px Georgia,serif;color:#e8d9b8}#modal .bn213p .by214 u{cursor:pointer;text-decoration:underline dotted}
 /* end v214 css */
+/* v216: the leaders over a good crew */
+.hc212 .ht212>.hl216{color:#ffe7a3}#modal .ak216{color:#ffe7a3}
+/* end v216 css */
 
 
 
