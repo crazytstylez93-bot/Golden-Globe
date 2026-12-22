@@ -2,6 +2,10 @@
 
 Everything that stood in `HANDOVER.md` before 2026-12-10 (Session 71) and is history: the state of every earlier session, the roads ahead (all built), the owner's lists (built). Moved here verbatim; nothing was deleted. Search it, never read it whole. The full notes of each version are in `docs/SESSION_NOTES.md`.
 
+## v222 (moved here with v229)
+
+**v222 (Session 115, in `main`):** the derby in kilos, each crew against its own average (`kg222`, `base222`); `dmgAdd` was missing code; the look-over tool `tools/tests/undef.js`.
+
 ## Earlier state (Session 115, v213–v216; moved here with v222)
 
 **v213 (Session 115; on the work branch, not in `main`):** a bonus by hand for a medal crew, once a month, four sizes by place (loyalty to both houses, a favour owed by every member: `give213`, `bonus213`), and a home for a champion of the Hall of Fame (`champ213` → v208's gift).

@@ -329,3 +329,5 @@ One test per version in `tools/tests/` (`v63` … `v105`), plus the battery, `du
 - v225 (Session 116): **the demands** — a deal of twenty demands with a bar a party; it can always be imposed, at a price shown before; lieutenants, commanders and Crowns quarrel too, three at once.
 - v226 (Session 116): **up the ladder** — crews against commanders and Crowns; the street against made men and capos, who ask for serious repercussions when they are in their right.
 - v227 (Session 116): **the don's word** — its weight, the order, the broken word, the promise, the permission, the lie, sworn man against sworn man.
+- v228 (Session 116): **Respect and Influence** — two purses filled by command, houses and deeds, spent at a table; the Holdings quarrel.
+- v229 (Session 116): **City Friends** — city by city City Hall, the police, the hospital, the firemen: 24 things a department in five kinds, trust, friends inside.

@@ -531,7 +531,7 @@ The owner asked how to make consequences real ("A feud never costs you a corner,
 
 **Recommended order (Session 115):** consequences 1 + 2 → law 7 + rivals 10 → La Cattedrale 1 + Holdings 4. Before the third: play a year; every number of `V212`–`V222` is [PROPOSED] and none was played.
 
-## Respect points: the idea list (Session 116; the owner chooses, nothing is built)
+## Respect points: the idea list (Session 116; ✅ all thirty built in v228, the departments in v229)
 
 **The owner:** "some kind of don's respect pint system that he gatherst automatically by being in command of the cartel/bone 17 but also points for disputes in the holdings and branches so both can be used to settle disputes (points can also be gathered other ways so i need you to make like an idea list".
 
@@ -540,3 +540,24 @@ The owner asked how to make consequences real ("A feud never costs you a corner,
 **By deeds:** 7 a clean peace · 8 a kept promise · 9 a caught lie · 10 funerals, hospital bills, families of the jailed · 11 gifts, weddings, christenings · 12 a champion crew · 13 a won war · 14 the foundation · 15 a case that collapses · 16 a man who keeps silent in prison · 17 jobs for people of the block · 18 a birthday, an anniversary in service.
 **Lost:** 19 a broken promise, a wrong judgement, a snitch, a lost district, unpaid wages, months without a table.
 **Spent:** 20 lift one bar (+10) · 21 waive one demand · 22 raise the chance he obeys · 23 cancel a grudge · 24 buy time · 25 make a lie come out · 26 save a man from exile or death · 27 take a case off the table · 28 settle a Holdings quarrel (two managers, a budget, a board seat, a client) · 29 in the other world a point counts half · 30 a ceiling, and a tenth fades each year.
+
+## v209–v219 (moved from the handover with v229)
+
+- [ ] **v219:** every number of `V219` is [PROPOSED].
+- [ ] **v218:** every number of `V218` is [PROPOSED]; a promised own crew is founded by hand in the game's dialog.
+- [ ] **v217:** every number of `V217` is [PROPOSED].
+- [ ] **v216:** every number of `V216` is [PROPOSED]. A leader has no wallet of his own: what he earns through medal crews is paid by the house and shows as loyalty.
+- [ ] **v215:** every number of `V215` is [PROPOSED].
+- [ ] **v214:** every number of `V214` is [PROPOSED]. No invented flavour text on a size or a pay button (the owner's word).
+- [ ] **v213:** every number of `V213` is [PROPOSED]. The six ideas for the leaders were built as v216.
+- [ ] **v212:** every number of `V212` is [PROPOSED] (the premium 25/15/10/5 % with the hustler twice, the experience, the loyalty up to +15, the year bonus 5/3/2/1 %, two crews for a league). The champions' group pictures are to paint (the file names stand on the cards and in ⬇ PICTURE PROMPTS).
+- [ ] **v211:** `V211.wall` (20) is [PROPOSED]. **Not done:** a legend on Muscle and Experts (no skill icons there — what should it explain?); By Job's legend has no room at height 1294.
+- [ ] **v210 / the look-over (Session 115):** look at a large game — the Bone 17 Tree, the Wall, Recruit, Capos, Commanders, The Flow, the Stock Market. The numbers in `V210` are [PROPOSED]. **Not built:** the family tree on one view (it would undo v104's readable zoom — the owner's call), the plain frame of two story popups. **Still open from `docs/AUDIT_SESSION_115.md`:** section 2, the 17 things that repeat (my proposal: the four shared pieces as a version of their own) and the owner's calls listed there. **Not run:** the full battery at both heights (about three hours) — it comes before a merge.
+- [ ] **v209:** set an age on ⛪ THE SEAT (Family & Crew › Organigram), give the seat by word, and in a test game let Luis die with and without a grown son. The numbers in `V209` are [PROPOSED]. **My calls:** every council member has the same chance; the Underboss, then the longest capo, is regent without a Consigliere; with no council the best made man sits; no gift by hand during the regency; the same rule for every later head; a son under 18 does not count. **Left:** about 330 lines still say "Luis" for the player (page titles, his own account, `chairs107`, "the man at the top").
+
+## v176–v179 (moved from the handover with v229)
+
+- [ ] **Living buildings (v179, Session 108):** zoom into a district with a few buildings; switch them off in 🏭 Operations. **My calls [PROPOSED]:** the four states and their looks, 🎀 3 days, 📦 2 days; a moment's click opens the file and pays nothing. The marks are as small as the pins on the whole-city view.
+- [ ] **Need bubbles (v178, Session 107):** open the map with a few buildings; click a bubble; switch them off in ⚠️ Problems. **My calls [PROPOSED]:** on by default, 26 px, a list for more needs, a bundle lists and does not drill down. A bubble can stand up to 2.5 seconds after its need is met (the needs' cache). **`clicks98` solved (Session 109):** three causes, see the session note.
+- [ ] **Bone 17's chapters (v177, Session 106):** put a La Cattedrale building in a painted city abroad (Bogotá), then buy a trap house there and start a line on it. **My calls:** the gate (one La Cattedrale building in the city), no chapter in a city without districts, corners abroad sell from the continent's buildings at the line's own price. **The battery ran (Session 109):** `BOTH=1 node run.js full` passed at both heights for v173–v180 (the session note); v176–v180 merged into `main` on the owner's word (Session 109).
+- [ ] **The colourings (v176):** look at 🗺️ FILTERS › 🎨 Colour the map; the numbers are [PROPOSED] — the whole point: `docs/OPEN_POINTS.md` › "The colourings".
