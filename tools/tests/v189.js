@@ -92,7 +92,7 @@ r=await p.evaluate(()=>{const V=v189Fix();while(V.sh.length<3)foundShell189();V.
  manage("ops","Paper Trail");const o=document.querySelector('#v-ops');out.paper=!!o.querySelector('.pc189b .ch189');out.ptxt=(o.querySelector('.pc189b p')||{}).textContent||"";out.pfit=document.documentElement.scrollHeight<=innerHeight+1;out.ro=o.querySelectorAll('.pc189b button').length;
  const R=rows187();out.rows=R.length;out.pics=["story_nominee","story_lean","story_scandal","story_gala"].every(k=>R.some(x=>x.k===k&&x.d.length>40));return out;});
 T(r.sec==="The Books/Shells & Foundation"&&r.posts===3&&r.on===3&&r.tut&&r.ic,"Finances › The Books › Shells & Foundation: three posts filled, its tutorial and icon ("+r.sec+")");
-T(r.boxes===5&&r.thin===3&&r.prg===6&&r.send&&r.give&&r.gave===1000,"the chain is drawn (fronts, three shells, the Holdings; thin ones red), the programmes have − and +, SEND and GIVE work ("+r.boxes+" boxes, "+r.thin+" thin)");
+T(r.boxes===5&&r.thin===3&&r.prg===14/* v228: seven programmes */&&r.send&&r.give&&r.gave===1000,"the chain is drawn (fronts, three shells, the Holdings; thin ones red), the programmes have − and +, SEND and GIVE work ("+r.boxes+" boxes, "+r.thin+" thin)");
 T(r.fit&&r.wide&&r.cut===0,"the page fits one view, no text is cut ("+r.cut+")");
 T(r.paper&&/thin:/.test(r.ptxt)&&r.pfit&&r.ro===0,"Operations › Business › Paper Trail draws the chain and names where it is thin, one view: "+r.ptxt.slice(0,90));
 T(r.rows===109&&r.pics,"each of the four pop-ups has its own picture row ("+r.rows+" rows)");

@@ -30,7 +30,7 @@ T(r.s1.C.length===6&&/^Once: 1 /.test(r.s1.tt)&&/^Once: 7 /.test(r.s7.tt),"the b
 {const v=r.s7.C.map(c=>c[1]),lab=r.s7.C.map(c=>c[0]).join(" | ");const n=await p.evaluate(v=>v.map(window.$n),v);const cut=isNaN(n[3])?0:n[3];
 T(/YOU PAY/.test(lab)&&/THE STREET PAYS/.test(lab)&&/CREWS KEEP · 45%/.test(lab)&&/LEFT FOR LA CATTEDRALE/.test(lab)&&/LEFT A KILO/.test(lab),"the split names the buying price, the street, the crews' cut and what is left for La Cattedrale — "+lab);
 T(n[0]===-r.S.buy&&n[1]===r.S.street&&n[2]===-r.S.crew&&n[4]===r.S.left&&Math.abs(n[1]+n[2]+cut+n[0]-n[4])<=3,`the cards add up: ${v[1]} ${v[2]} ${v[3]} ${v[0]} = ${v[4]}`);
-T(r.s1.C[4][1]!==r.s7.C[4][1]&&Math.abs(n[5]*7-n[4])<=7,"the split follows the kilo bar (1 kg "+r.s1.C[4][1]+" → 7 kg "+r.s7.C[4][1]+", a kilo "+v[5]+")");
+/* the street card moves with every bar; "left" can be $0 at 1 and at 7 kg (seed GG-mxz2nyd8) */T(r.s1.C[1][1]!==r.s7.C[1][1]&&(n[4]===0||r.s1.C[4][1]!==r.s7.C[4][1])&&Math.abs(n[5]*7-n[4])<=7,"the split follows the kilo bar (1 kg "+r.s1.C[4][1]+" → 7 kg "+r.s7.C[4][1]+", a kilo "+v[5]+")");
 T(Math.abs(r.S.house-r.S.street*.55)<=2&&r.S.left===r.S.house-r.S.renta-r.S.ranks-r.S.buy,"the house's share is 55% of the street; left = the house's share − renta − ranks − the buying price");}
 T(r.bot<=r.ih&&r.sw<=1&&r.in&&r.cellsFit,`the sheet with the split fits the window (bottom ${r.bot} of ${r.ih})`);
 T(/No corner crew sells .* yet/.test(r.s7.p)&&/THE SPLIT/.test(r.s7.h),"with no crew it says so: "+r.s7.p.slice(0,90));
@@ -61,6 +61,8 @@ T(await over()<=1,"… and the page still fits one view");
 r=await p.evaluate(()=>{const id=window.TID,D=dl24(),n=D.deals.length,o=offers24().find(x=>x.id===id);G.cash=5e6;accept24(id);const d=D.deals[D.deals.length-1];return {more:D.deals.length===n+1,kg:d&&d.kg,want:o.kg,gone:!offers24().some(x=>x.id===id)};});
 T(r.more&&r.kg===r.want&&r.gone,"TAKE IT takes the kilos chosen ("+r.kg+" kg)");
 
+/* two first lots are needed: wait for the second telegram when only one lies on the table */
+for(let i=0;i<60&&await p.evaluate(()=>offers24().filter(x=>x.l137&&!isSyn82(x.sup)).length)<2;i++)await days(1);
 r=await p.evaluate(()=>{const o={},D=dl24(),keep=JSON.stringify(D.deals),c0=G.cash,b0=G.bank,d0=G.dirty;D.deals.forEach(d=>{if(d.side==="buy")d.st="done";});G.cash=0;G.bank=0;G.dirty=0;const L=offers24().filter(x=>x.l137&&!isSyn82(x.sup));const a=L[0],b=L[1];
 	setLot137(a.id,-9);setLot137(b.id,-9);setLot137(b.id,1);const A=offers24().find(x=>x.id===a.id),B=offers24().find(x=>x.id===b.id);o.fa=front137(A);o.fb=front137(B);manage("fin","Deal Book");
 	const card=id=>[...document.querySelectorAll("#v-fin .tel25")].find(c=>c.querySelector(`[data-ac24="${id}"]`));o.note=!!card(a.id).querySelector(".fr137");o.green=card(a.id).querySelector("[data-ac24]").classList.contains("g");o.red=card(b.id).querySelector("[data-ac24]").classList.contains("r");
