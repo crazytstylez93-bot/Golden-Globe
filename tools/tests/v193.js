@@ -39,7 +39,7 @@ r=await p.evaluate(()=>{const out={},N=G.v192.np[0],d=N.dist,V=G.v192,F=frac;N.p
  for(let i=2;i<9;i++)run193(N,Math.floor(G.t)+i);out.max=N.pat.length===patMax193(N)&&patMax193(N)===3&&new Set(N.pat.map(p=>p.n)).size===3;frac=F;
  N.don=1000;N.sk=1;N.tr=50;N.pat.forEach((p,i)=>{p.door=["trust","calm","press"][i];});const b0=G.bank,g=gifts193(N);N.pot=0;delete N.so;G.v192.np.slice(1).forEach(z=>{z.don=0;z.pat=[];});month192(Math.floor(G.t));out.bank=Math.round(G.bank-b0)===Math.round((1000+g)*.3);
  const h0=G.heat[d]=40,tr0=N.tr;let day=Math.floor(G.t);do{day++;}while(dateOf(day).d!==1);daily193(day);out.door=N.tr-tr0===1&&G.heat[d]<h0;
- const FR=friend130;const keep=N.pat[0].n;friend130=n=>n===keep||FR(n);lose193(N);friend130=FR;out.lost=N.pat.length===1&&N.pat[0].n===keep;return out;});
+ const FR=friend130;const keep=N.pat[0].n;friend130=n=>n===keep;lose193(N);friend130=FR;out.lost=N.pat.length===1&&N.pat[0].n===keep;return out;});
 T(r.none&&r.p&&r.p.m>=500&&r.p.m<=1500&&r.adult&&r.gift,"from knowledge 2 a benefit can win a patron: an adult of the city, not crew, a gift of 2–6% of the size ("+JSON.stringify(r.p)+")");
 T(/Patron of /.test(r.t)&&r.max,"a patron's page says so; a City non-profit holds three, each a different person");
 T(r.bank&&r.door,"patrons' gifts count as real donors; their doors work on the 1st");

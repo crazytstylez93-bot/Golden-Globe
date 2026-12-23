@@ -1,21 +1,19 @@
-# Golden Globe — Handover (Session 117; the game is at v243; `main` holds everything through v235, **v236 to v243 are on the work branch**)
+# Golden Globe — Handover (Session 117; the game is at v244; `main` holds everything through v235, **v236 to v244 are on the work branch**)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**v243 (Session 117, newest; work branch) — the jobs, session 2 of 3: the gangs and the table.** RESPECT TOWARDS US everywhere, low to hostile at the start; a connect opens a book; the grudge deed by deed; ☠️ BETWEEN US in every file (seen when somebody inside talks, who warns 1 to 10 days ahead); offers are telegrams in the colour of the product; deals run every month without an end; a contact behind his boss's back; the split by the trap house; shot-callers only at the table; THE TREE, BRANCHES and HISTORY as boxes in the file (`python3 tools/codemap.py v243`).
+**v244 (Session 117, newest; work branch) — the jobs, session 3 of 3: they come for us.** Anybody with a grudge who has watched a house long enough comes 30 days later; a rat or our people at the house warn us; one ⚠ and one red countdown left of the name in the Holdings, both as buttons in the building file; guards and security teams without a limit; they take what lies there; OUR GOODS on the raids page; MOVE THE GOODS, LAY BAIT, trackers, 🪤 BAIT RUN; Scientist Retrieval; false colours, sit-downs, our right to a payment or a war; rats tell by rank (`python3 tools/codemap.py v244`; how the bait is done: `docs/DESIGN.md` › v244).
 
-**v242 (Session 117; work branch) — the jobs, session 1 of 3: our raids and heists pay.** A place of theirs holds what the same place of ours holds, full by the power of the gang; 🔒 one to five locks; the honest profit; the plan board as he knows it with the crew as cars (a click opens the seats, ＋ another car) and a profit in the middle that moves with every click; the haul to click, FENCE or KEEP; fences, stamped kilos, the re-up day, the empty house, evidence rooms (`python3 tools/codemap.py v242`).
-
-**v237 (Session 117; work branch):** the owner's 266 emblems stand wherever an organisation's icon stood in front of its name, and large on the poster of its file; the POWER TIER bolts fit their ring (`python3 tools/codemap.py v237`). And 43 new prompts, 556–598, for every leader who had neither a picture nor a prompt: `docs/gang_prompts/PROMPTS_556-598.md` (**number 411 is left out**: that seat is Marcus Carter, 564).
+**v243 (Session 117; work branch) — the jobs, session 2 of 3: the gangs and the table.** RESPECT TOWARDS US everywhere, low to hostile at the start; a connect opens a book; the grudge deed by deed; ☠️ BETWEEN US in every file (seen when somebody inside talks, who warns 1 to 10 days ahead); offers are telegrams in the colour of the product; deals run every month without an end; a contact behind his boss's back; the split by the trap house; shot-callers only at the table; THE TREE, BRANCHES and HISTORY as boxes in the file (`python3 tools/codemap.py v243`).
 
 **v236 (Session 117; work branch):** the first 250 of the 555 gang leaders have their portrait (numbers 1–250 of `docs/gang_prompts/`; 583 portraits in the folder), and in a small frame every painted portrait shows the face (`python3 tools/codemap.py v236`). **The next batch:** the files into `images/people/`, `tools/faces.js`, `python3 tools/pictures.py`, `python3 tools/gang_prompts.py` (fills the column Status of both look tables), look once at a sheet of the cuts, `node run.js v236 v185 v201`.
 
 **`main`** holds v223–v235 with the repairs of the full battery (Session 116, 2026-12-23): `docs/HANDOVER_ARCHIVE.md` › "The battery of Session 116".
 
-**What is next:** the owner makes pictures with ChatGPT and sends them; next version **v244**.
-0. **The jobs in three sessions** (`docs/JOBS_PLAN.md`, from "The three sessions" on). v242 and v243 are built; **next, on his word: v244, they come for us** (raids on us out of grudge and what they know, the link warning, the 30-day countdown, stacked security, bait, tracker and fake runs through our rat, the kidnapped scientist, the false flag); after the bait is built, tell him how it is done. Ready for it: `grudge243`, `know243`, `rat243`, `warn243`.
+**What is next:** the owner makes pictures with ChatGPT and sends them; next version **v245**.
+0. **The jobs in three sessions are complete** (v242, v243, v244; `docs/JOBS_PLAN.md`). No plan is running.
 1. **The portraits still to come: 347** — 251–555 without 411 (`docs/gang_prompts/`, file names in `LOOK_TABLE.csv`) and 556–598 (`PROMPTS_556-598.md`, `LOOK_TABLE_556-598.csv`); 1000 × 1200 WebP.
 2. **A new or better emblem:** the file under its name in `EMBLEM_TABLE.csv` into a folder, `python3 tools/emblems.py <folder>`.
 3. **A leader whose prompt changes or is new:** `python3 tools/leader_looks.py` writes his look into the game (v240).
@@ -36,14 +34,13 @@
 0. **Open with the two reminders** (golden rules 18 and 27): "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" — then: "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?"
 1. Read `GOLDEN_RULES.md` and this file. `CLAUDE.md` is loaded by itself.
 2. **Wait for the owner to name the task; then read only what `CLAUDE.md` › "What to read for which task" names for it.** If he names none, tell him in short what the open points below are and what you recommend, then wait for his go.
-3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built. No plan is running. The next version is **v244**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 118**. No poster waits; seven farm towns need a map.
+3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built. No plan is running. The next version is **v245**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 118**. No poster waits; seven farm towns need a map.
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
+- [ ] **v244:** every number of `V244` is [PROPOSED] (how fast they come, how strong, what a team adds, the steps of the right, the chances at a sit-down): play half a year with two or three gangs that hate us, once with guards and once without. In my trial with six angry gangs and few guards they came about twenty times in the first year and two to eight times in the second (eight guards a house from the middle of the first year on, the grudges fading).
 - [ ] **v243:** every number of `V243` is [PROPOSED] (where respect starts, what a deed counts, how long it lasts, 60 as the line, the chances behind the boss's back): play a few months with two gangs, one raided and one paid. The Underworld name no longer opens a cartel.
-- [ ] **v242:** every number of `V242`, `FT242`, `FO242`, `FC242`, `MK242` is [PROPOSED] (how full a place is, the five locks, what a man, a lookout and a car count, the limits and mouths of the fences): play a few raids of every size. The bill of a very large plan is small beside its haul.
-- [ ] **v236, v238 to v241:** every number is [PROPOSED]: `docs/OPEN_POINTS.md` › "v236–v239" and "v240 and v241 (moved from the handover)".
-- [ ] **v237:** look at the emblems in the game (Underworld › Streets, all five sections; a gang's file). At 20 pixels in a chip the dark ones are hard to tell apart; the large ones are on the poster.
+- [ ] **v236, v238 to v241:** every number is [PROPOSED]: `docs/OPEN_POINTS.md` › "v236–v239", "v240 and v241" and "v237 and v242 (moved from the handover)".
 - [ ] **The 33 second-in-commands (566–598):** their houses' looks (`tools/gangs/syndicates.txt`), origins and one-line lives (`tools/gangs/seniors.txt`) are the session's own [PROPOSED]; what the game already said of a person was kept. They stand in the prompts only, not in the game.
 - [ ] **v223–v231:** every number is [PROPOSED]; the lines stand in `docs/OPEN_POINTS.md` › "Moved from the handover with the merge of Session 116".
 - [ ] **v235:** the leaders' own files still tell their old looks (hair, clothes); offered to the owner: put the look of the prompts there, so picture and file agree. A gang's character has no effect on play yet.
@@ -103,11 +100,11 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 > Start your first answer with the two reminders: "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" and "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?" (golden rule 27)
 >
-> Golden Globe (Session 118). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. The game is at v243; `main` holds everything through v235, v236 to v243 are on the work branch of Session 117 (`claude/wonderful-einstein-mt3v2a`). Session 117 put the first 250 portraits of the gang leaders in the game and made small frames show the face. It also put the 266 emblems in the game, and gave the branches their profit by place, campaigns, specialities, seasons, one window for every building, a city map and rival brands to take over. The prompts for the 347 leaders still to paint: `docs/gang_prompts/`. Work happens on the session's work branch; merge only on my word; the full battery runs only on my word. It built the first two of the three sessions of the jobs (v242, v243). The next version is v244.
+> Golden Globe (Session 118). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. The game is at v244; `main` holds everything through v235, v236 to v244 are on the work branch of Session 117 (`claude/wonderful-einstein-mt3v2a`). Session 117 put the first 250 portraits of the gang leaders in the game and made small frames show the face. It also put the 266 emblems in the game, and gave the branches their profit by place, campaigns, specialities, seasons, one window for every building, a city map and rival brands to take over. The prompts for the 347 leaders still to paint: `docs/gang_prompts/`. Work happens on the session's work branch; merge only on my word; the full battery runs only on my word. It built the jobs in three sessions (v242, v243, v244). The next version is v245.
 >
 > Read `GOLDEN_RULES.md` and `HANDOVER.md`, then nothing more until you know the task: `CLAUDE.md` says what to read for it.
 >
-> **This chat:** the third session in `docs/JOBS_PLAN.md`: v244, they come for us.
+> **This chat:** [name the task here].
 >
 > Working rules that cost time before: a test never leans on a dice roll (fix `rng` or `frac` in the test); a line "passed when run again" is replayed with its seed; never edit the game file while a test run is going; a patch or test script with long game code is written to a file and run, never typed as a shell heredoc; no invented flavour text on a pay button, and a pay button is tested with a real click through the deal sheet.
 >

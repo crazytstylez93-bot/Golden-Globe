@@ -30,7 +30,7 @@ Look a version or a name up: `python3 tools/codemap.py v121` / `… seat98` (`--
 | The **map** or its frame | 7, 8, 13 | — | v47, v53, v75, v104, v106, v176-v179 | both windows: `v75`, `mw28`, the version's test |
 | **Alerts**, Needs you | §3 an alert names the thing | `docs/ALERTS.md` | v64, v117 | `v117` |
 | **Story**, quests, the Path | §3 story pop-ups, no timers | — | v112, v113, v113b, v93 | `v112`, `v113`, `v93` |
-| **Jobs** (heists, raids, contracts), **rivals' moves** | 4 | — | v92, v94–v96, v99, v138–v144, v242, v243 | group `jobs` |
+| **Jobs** (heists, raids, contracts), **rivals' moves** | 4 | — | v92, v94–v96, v99, v138–v144, v242–v244 | group `jobs` |
 | **Money, deals, law** | §3 a deal runs on | — | v36, v72, v82, v137, v243, v41, v42, v140, v142–v144 (cases), v173–v175 (abroad) | groups `money`, `jobs` |
 | **The look** | 11, 21 | `docs/reference/v62/*.jpg`, `docs/reference/vespara/DESIGN_BRIEF.md` | v62, v102, v105 | group `look` |
 | **Bugs, lag, dead code** | §3 fast, nothing rebuilds a page | — | v89, v97b, v116, v157 | `lag97`, `audit30`, `dup.js`, `reach.js` |

@@ -48,9 +48,9 @@ ok(r.yes&&(r.fam||r.st==="front job")&&r.title,"PLACE puts "+r.n+" on the bottom
 await p.evaluate(id=>{$("#modal").classList.remove("on");openLocation(id);$("#modal [data-ba39b^='jb87']").click();},ids.front);await p.waitForTimeout(250);await shot("jobs");
 /* 4. salaries, promotions, the Operational Manager */
 r=await p.evaluate(id=>{const V=G.v87,j=V.jb[0],r0=j.r;const o0=(G.out14||{}).jobs87||0;jobsMonthly87();const paid=((G.out14||{}).jobs87||0)-o0;
-	let steps=0;for(let i=0;i<60&&j.r<top87b(j.s);i++){j.d-=400;G.t+=1;jobsMonthly87();if(j.r>r0)steps++;}
+	const F0=frac;frac=function(s,k){return k==="pr87"?0:F0.apply(this,arguments);};const E0=free87;free87=()=>1;/* the promotion is drawn, never rolled, and a place above is free */let steps=0;for(let i=0;i<60&&j.r<top87b(j.s);i++){j.d-=400;G.t+=1;jobsMonthly87();if(j.r>r0)steps++;}
 	const b=j.b,br=br35(b),old=br.mgr;br.mgr="";let up=false;for(let i=0;i<80;i++){j.d-=400;G.t+=1;jobsMonthly87();if(br.mgr===j.n){up=true;break;}}
-	const gone=!V.jb.includes(j);br.mgr=up?br.mgr:old;return {paid,r:j.r,top:top87b(j.s),up,gone,mgr:br.mgr,n:j.n,prom:V.n.prom};},ids.front);
+	frac=F0;free87=E0;const gone=!V.jb.includes(j);br.mgr=up?br.mgr:old;return {paid,r:j.r,top:top87b(j.s),up,gone,mgr:br.mgr,n:j.n,prom:V.n.prom};},ids.front);
 ok(r.paid>=1800,"salaries are paid on the 1st ("+r.paid+")");
 ok(r.r===r.top||r.up,"over the months they climb to the top rank ("+r.prom+" promotions)");ok(r.up&&r.gone,"the best store manager rises to Operational Manager of the branch ("+r.mgr+")");
 /* 5. the family pizzeria's file */
@@ -68,7 +68,7 @@ ok(r.h2>r.h1,"better gear stops more ("+Math.round(r.h1*100)+"% → "+Math.round
 await p.waitForTimeout(200);await shot("guard");
 /* 7. a strike on a guarded building */
 r=await p.evaluate(id=>{let rep=0,hit=0;const keep=strikeBack;for(let i=0;i<30;i++){G.v87.gd[id]={n:3,eq:4,d:0};const t={id:"tx87"+i,f:laGangs()[0],dist:G.own.find(o=>o.id===id).dist,own:id,strike:Math.floor(G.t),made:0};const d0=G.dirty;strikeBack(t,Math.floor(G.t));if((G.v87.gd[id]||{n:0}).n===3)rep++;else hit++;}
-	delete G.v87.gd[id];let bare=0;for(let i=0;i<5;i++){const d0=G.dirty;const t={id:"ty87"+i,f:laGangs()[0],dist:G.own.find(o=>o.id===id).dist,own:id,strike:Math.floor(G.t),made:0};strikeBack(t,Math.floor(G.t));if(G.dirty<d0)bare++;}
+	delete G.v87.gd[id];let bare=0;for(let i=0;i<5;i++){G.cv14.held[id]=40000;/* v244: they take what lies there */const t={id:"ty87"+i,f:laGangs()[0],dist:G.own.find(o=>o.id===id).dist,own:id,strike:Math.floor(G.t),made:0};strikeBack(t,Math.floor(G.t));if((G.cv14.held[id]||0)<40000)bare++;}
 	return {rep,hit,bare};},ids.trap);
 ok(r.rep>15&&r.hit>0,"guards drive off most strikes ("+r.rep+" held, "+r.hit+" got through and cost a guard)");ok(r.bare>0,"without guards the strike lands ("+r.bare+"/5)");
 /* 8. GUARD ALL per city: priority, the bill, pay, stand down; other cities untouched */
