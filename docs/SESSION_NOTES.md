@@ -3994,3 +3994,7 @@ Then, the same day: "make sure we can do these per city and make the list of thi
 **Set by the session, not asked:** how long they watch, how strong each power comes, what a security team adds at a house, the four steps of the right, what the demands ask, what each step of a rat's rank tells.
 
 **Checked.** `v244.js` 48 of 48 at both heights and with four more seeds; the groups `jobs`, `look`, `money`, `people` (145 tests), `v52`, `v86`, `v87`, `v117`, `v38`, `v98`, `v106`, both windows (`v75`, `mw28`), `tabs2`, `old`, `place` 0 gaps, `same25` 0 changed, `dup.js` 0, `reach.js` only the three kept names; an ordinary day costs about 16 ms (v243: 14). Brought in line with the new rules: `v79`, `v99` (a fourth page under Jobs), `v86` (no five slots), `v87` (they take what lies there), `v139` (a prisoner never gives away a front nobody ties to us), `v240` (its click). No longer on luck: `v87` (the promotion), `v118b` (cartel against cartel), `v193` (the patrons); `v118b` still looked for THE TREE where it stood before v243. The full battery did not run (only on his word).
+
+## Session 117 — the merge and the handover
+
+Merged v236 to v244 into `main` on the owner's word, without the full battery (his choice). The docs checked for the new chat: every version v236 to v244 has its code map, backlog and test line; put right: the needs of v244 in `docs/ALERTS.md`, the size of the game file (12 MB), the groups in `docs/TESTS.md` (now written from `run.js`), the guards and teams in `docs/TABS_GUIDE.md`, the new-chat text.

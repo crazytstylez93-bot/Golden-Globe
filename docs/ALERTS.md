@@ -408,3 +408,7 @@ How it works today: **Needs you** squares (top left, conditions that stay until 
 **v233 (Session 116):** no new need. Alerts: the manager of the year; "Somebody asks about a gift".
 
 **v234 (Session 116):** need `rv234` (a gang asks for a derby; opens the city's league on 🏴 THE RIVALS). Alerts: a new star of the rivals, a derby starts, a corner won or lost, a tip that came out.
+
+**v242 (Session 117):** one need, `ho242` (an empty house after a raid: burn it, leave it or keep it — GO opens the choice).
+
+**v244 (Session 117):** needs `tg244` (they come for one of our places: the red count; GO opens the window with every answer; the last 10 days it is hot; the place gets its map bubble), `cs244` (we were hit and are not certain who it was: GO opens who did it), `rg244` (they hit us first and owe us: GO opens our right). Alerts: a warning by a rat or by our people at the house, what a night took, a house they let go, what a bait run brought, what a tracker found, a scientist taken or home, a gang that cooks for itself, what a rat tells.

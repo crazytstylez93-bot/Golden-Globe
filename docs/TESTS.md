@@ -26,11 +26,11 @@ The full output of each test is in `tools/tests/shots/log_<test>_<height>.txt`. 
 
 | Group | Tests | Run it after a change to |
 |---|---|---|
-| `people` | v172, v171, v169, v165, v162, v158, v157, v136, v135, v134, v133, v132, v131, v130, v129, v128, v125, v122, v118, v118b, place, rete, text119 | people, names, seats, ranks, ties, the Registry (golden rules 19, 23, 25, 26) |
-| `city` | city, place, v120, v121, v123, v126, v127, v128 | a painted city, a place, the city page, the city links (golden rule 24) |
-| `look` | v185, v184, v183, v182, v181, focus119, v180, v179, v178, v176, v166, v159, v77, v78, v79, v102, v105, v111, v114, v116, clicks98, how107 | a page, the frame, a popup, the fit (golden rules 9, 10, 21) |
-| `jobs` | v170, v164, v144, v143, v142, v141, v140, v139, v138, v92, v93, v94, v95, v96, v99, v100 | heists, raids, contracts, quests, recruitment |
-| `money` | v175, v174, v173, v172, v171, v170, v169, v168, v167, v163, v161, v160, v36, v62, v67, v72, v73, v82, v41, v41b, v42 | the books, deals, payroll, cases |
+| `people` | v243, v244, v232, v231, v230, v209, v196, v186, v172, v171, v169, v165, v162, v158, v157, v136, v135, v134, v133, v132, v131, v130, v129, v128, v125, v122, v118, v118b, place, rete, text119 | people, names, seats, ranks, ties, the Registry (golden rules 19, 23, 25, 26) |
+| `city` | v177, city, place, v120, v121, v123, v126, v127, v128, v145, v146, v147, v148, v149, v150, v151, v152, v153, v154, v155, v156 | a painted city, a place, the city page, the city links (golden rule 24) |
+| `look` | v243, v244, v242, v241, v240, v239, v238, v236, v237, v235, v234, v233, v232, v229, v228, v227, v226, v225, v224, v223, v222, v221, v220, v219, v218, v217, v216, v215, v214, v213, v212, v211, v210, v208, v207, v205, v204, v203, v201, v200, v199, v198, v197, v187, v185, v184, v183, v182, v181, focus119, v180, v179, v178, v176, v166, v159, v133b, v77, v78, v79, v102, v105, v111, v114, v116, clicks98, how107 | a page, the frame, a popup, the fit (golden rules 9, 10, 21) |
+| `jobs` | v243, v244, v242, v170, v164, v144, v143, v142, v141, v140, v139, v138, v92, v93, v94, v95, v96, v99, v100 | heists, raids, contracts, quests, recruitment |
+| `money` | v243, v244, v242, v241, v240, v239, v238, v206, v194, v193, v192, v191, v190, v189, v188, v175, v174, v173, v172, v171, v170, v169, v168, v167, v163, v161, v160, v137, v36, v62, v67, v72, v73, v82, v41, v41b, v42 | the books, deals, payroll, cases |
 | `smoke` | tabs2, old, mw28 | anything: every page opens, an old save loads, the map window |
 | `full` | every `vNN.js` + tabs2, clickall, link30, old, mw28, place, rete, text119, city, clicks98, how107 | before a merge |
 | `slow` | audit30, sim30 | speed, balance |

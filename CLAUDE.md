@@ -38,7 +38,7 @@ Look a version or a name up: `python3 tools/codemap.py v121` / `… seat98` (`--
 ## Keep it cheap
 
 - **Name first, read after.** One task a chat. Read what the table above names for it and nothing more.
-- **Search the game file narrowly.** `GOLDEN_GLOBE.html` is 9 MB, lines up to 550 KB: always `grep -o '.\{0,120\}name.\{0,200\}'` or `grep -n … | cut -c1-300`; never print a whole match, never read near the data block.
+- **Search the game file narrowly.** `GOLDEN_GLOBE.html` is 12 MB, lines up to 550 KB: always `grep -o '.\{0,120\}name.\{0,200\}'` or `grep -n … | cut -c1-300`; never print a whole match, never read near the data block.
 - **Check by measuring, not by looking.** A test reads sizes and texts in the page. Screenshots: only the changed screens, once at the end, each looked at once.
 - **Docs after a version** — always: the session note, `docs/BACKLOG.md`, the entry in `docs/CODE_MAP.md`, the top of `HANDOVER.md`. Only when it applies: `docs/DECISIONS.md` (the owner decided something, or a [PROPOSED] number was set), `docs/DESIGN.md` (a system's design changed), `docs/TABS_GUIDE.md` (a tab, sub-tab or section was added, moved or renamed), `GOLDEN_RULES.md` (a rule is new or changed), this file (a recipe, trap or working rule), reference pictures (a new look).
 - **Short reports**, a recommendation instead of options.

@@ -99,4 +99,4 @@ And (seventh message): "more lookouts also give more chance of escape and faster
 
 **SESSION 2 = v243 IS BUILT (2026-12-23).** What was set for it: `docs/DESIGN.md` › v243. Next: session 3 = v244, they come for us, on his word; after building the bait, tell him how it is done. For it stand ready: `grudge243(id)` and `deeds243(id)` (what we did, by deed), `know243(id)` (which of our places and people they know), `rat243(id)` (who tells us, and how many days ahead), `warn243(day)` (the warning before a move of v138 / v139).
 
-**SESSION 3 = v244 IS BUILT (2026-12-23): the plan is complete.** What was set for it: `docs/DESIGN.md` › v244. How the bait is done, as told to him: `docs/DESIGN.md` › v244 › "How the bait is done".
+**SESSION 3 = v244 IS BUILT (2026-12-23): the plan is complete, all three are in `main`.** What was set for it: `docs/DESIGN.md` › v244. How the bait is done, as told to him: `docs/DESIGN.md` › v244 › "How the bait is done".
