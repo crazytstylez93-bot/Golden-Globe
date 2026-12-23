@@ -1,5 +1,7 @@
 # GOLDEN GLOBE — Round 2 Master Picture Checklist (Groups 10–19)
 
+> **In the game (Session 117, v236):** `images/people/` holds 583 portraits. Group 15's numbers 1–250 of 555 are in (the third set of paintings, from `docs/gang_prompts/`); 305 to go.
+>
 > **In the game (Session 114, the game at v201):** `images/people/` holds 333 portraits — Group 11 (32, redone), Group 12 (51, the revised set), Group 13 (142 of 847; 89 of them as seat files `oc_<org>_p<nnn>_<slug>.webp`; the 16 old ones without a new painting retired), Group 14 (108). Group 15's 120 painted portraits have not been sent to the game yet. The painter's papers: `docs/reference/group12/`, `docs/reference/group13/`. This file is the painter's master tracker as sent on the day Group 12 was revised; the line above is the game's side.
 
 **New round: 466/2514 (18.5%)** · **Entire project: 672/2720 (24.7%)**

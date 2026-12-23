@@ -338,3 +338,4 @@ One test per version in `tools/tests/` (`v63` … `v105`), plus the battery, `du
 - v234 (Session 116): **the rivals' league** (a tab of the city's league) — their captains, the star crew, turn him, a word to the police; **the derby across the line**: a month, the winner takes a corner.
 - v235 (Session 116): **who they are** — every one of the 241 gangs has its own story, behaviour, origin, colours, tattoos, dress, sign and weapons in its file (🎭 How they look); and 555 portrait prompts for ChatGPT (`docs/gang_prompts/`).
 - After the battery (Session 116): **the monthly briefing always comes on the 1st** — the bone dice of a birth wait a day.
+- v236 (Session 117): **the first 250 of the 555 gang leaders have their portrait** (numbers 1–250 of `docs/gang_prompts/`), and **in a small frame every painted portrait shows the face** instead of the whole man (trees, small tiles, hover cards); large frames keep the picture whole.

@@ -47327,6 +47327,17 @@ const ROW235=[["🌍","Where the leaders come from",1],["🎨","Colours",2],["�
 function pan235(L){return nd235(`<div class="lk235">${ROW235.map(([ic,t,i])=>`<div class="t235"><b>${ic} ${t}</b><p>${i===2?sw235(L)+" "+esc(L[2].map(c=>c[0]).join(", ")):esc(L[i][0].toUpperCase()+L[i].slice(1))}</p></div>`).join("")}</div>`);}
 {const _o=SPEC114.org;SPEC114.org=function(P,a){const S=_o.apply(this,arguments);try{((S||{}).rail||[]).forEach(r=>{if(r.b&&/tribute/i.test(r.b.textContent))r.b.classList.add("x235");});const L=look235(org34o((a||[])[0]));if(L&&S){S.facts=card235(L);S.panels=(S.panels||[]).concat([{k:"lk235",ic:"🎭",t:"How they look",s:"colours, ink, dress, sign, arms",n:pan235(L)}]);}}catch(e){console.warn("v235",e);}return S;};}
 /* ===================== end v235 ===================== */
+/* ===================== v236: the face in a small frame (Session 117; the owner: the first 250 portraits of the gang leaders) =====================
+   A painted portrait can show the whole man. In a frame narrower than 130 px (the @container rule in the v236 css) the picture is drawn larger, round the face; the person page, the
+   file and every other large frame keep the picture whole. Where a face is stands in window.FACES236 (images/people/people.js, written by
+   tools/pictures.py from tools/faces.json): file name → [middle across 0–100, middle down 0–120, width of the face]. No row: the picture as it was. No state. */
+const V236={wide:2.1,least:20,most:92};
+function crop236(k){const F=window.FACES236&&window.FACES236[k];if(!F)return "";const W=Math.max(V236.least,F[2]*V236.wide);if(W>V236.most)return "";
+	const x=Math.min(100-W,Math.max(0,F[0]-W/2)),y=Math.min(120-W*1.2,Math.max(0,F[1]-W*.6));return `scale(${(100/W).toFixed(3)}) translate(${(-x).toFixed(2)}px,${(-y).toFixed(2)}px)`;}
+function zoom236(h){if(typeof h!=="string"||h.indexOf('pp185"')<0)return h;const m=/images\/people\/([a-z0-9_]+)\.webp/.exec(h),c=m?crop236(m[1]):"";return c?h.replace('pp185"',`pp185 fz236" style="--z236:${c}"`):h;}
+{const _f=face75;face75=function(n){return zoom236(_f.apply(this,arguments));};}
+{const _s=svg201;svg201=function(k){return zoom236(_s.apply(this,arguments));};}
+/* ===================== end v236 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -52594,6 +52605,11 @@ body.rm103 .cw107::before{animation:none!important;opacity:.6}
 .lk235 .t235 b{color:#e2c271;font-size:15px}.lk235 .t235 p{margin:6px 0 0;font-size:16px;line-height:1.4;color:#efe4cf}.lk235 .t235:first-child{grid-column:1/-1}
 #modal .pop.fl114.k114-org .bt114.g114.x235,#modal .pop.fl114.k114-org .bt114.g114.x235::after{color:#ffe9d0!important;text-shadow:0 1px 2px #000}   /* the red TRIBUTE button had black words */
 /* end v235 css */
+/* v236: the face in a small frame */
+.fc75.fz236{container:f236/inline-size;aspect-ratio:5/6}
+.fz236 image{transform-origin:0 0}
+@container f236 (max-width:130px){.fz236 image{transform:var(--z236)}}
+/* end v236 css */
 
 
 

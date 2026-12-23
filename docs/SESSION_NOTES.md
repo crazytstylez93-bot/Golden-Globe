@@ -3888,3 +3888,15 @@ Then, the same day: "make sure we can do these per city and make the list of thi
 **Checked after the repair:** those tests on the failed seeds and at the other height; `v51`, `v53`, `v230`, `v231`, `tabs2`, `old`, `mw28`; `dup` 0, `reach` the three kept names, `same25` 7 passed, nobody renamed. The whole battery was not run a second time.
 
 **Merged into `main` (the owner's word, 2026-12-23):** the repairs and the docs.
+
+## Session 117 — v236: the first 250 portraits of the gang leaders, and the face in a small frame
+
+**The ask (the owner).** "I need the prompts for these" (the two paintings, the meeting and the table: given again in the chat, they stand at the end of `docs/PICTURE_PROMPTS.md`) and "I have these zip files though with the pictures for you to implement but I'm still making the rest."
+
+**What came.** Five zips, all called "emblem portraits", all portraits: 1–250 in one, 151–250 again three times over and once with the painter's papers. The doubles are the same files, byte for byte. Checked: 250 of 250 names in `LOOK_TABLE.csv`, 1000 × 1200, no picture twice, every file belongs to exactly one gang leader of the age it was painted for. All 250 were looked at on contact sheets. Files unchanged (91 MB; `images/` is 252 MB now).
+
+**What was built (v236).** These portraits often show the whole man; in a frame of 40 to 110 pixels no face was left. In a small frame a painted portrait now shows the face, in a large one the whole picture; all 583 were measured (`tools/faces.js`), 579 by the detector and four by eye (one doughnut sign, a beard, two not found), and all 583 cuts were looked at.
+
+**Found on the way.** Seven leaders of new games stand on no prompt list, and number 411 has another name in the game: `HANDOVER.md`, open points. The emblems (266) are painted according to the owner's own tracker, but were not in the zips.
+
+**Checked.** `v236.js` 13 of 13 at both heights; the group `look` and 23 more tests (79 in all) at 1440, all green; golden rule 25 (`same25.js`, old game against new): 7 of 7, nobody renamed; `dup.js` 0, `reach.js` clean. `v53.js` failed on some seeds: it read the map level only after every eighth turn of the wheel and could miss the state map; it now reads after every turn (the test, not the game).

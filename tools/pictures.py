@@ -21,4 +21,9 @@ people = sorted(f[:-5] for f in os.listdir(PDIR) if f.lower().endswith(".webp"))
 with open(os.path.join(PDIR, "people.js"), "w", encoding="utf-8") as f:
     f.write("/* The people's pictures that are in this folder (file names without .webp). tools/pictures.py writes this list. */\n")
     f.write("window.PPL185=" + json.dumps(people) + ";\n")
+    # v236: where the face is in each portrait (tools/faces.js measures it), for the small frames
+    J = json.load(open(os.path.join(ROOT, "tools", "faces.json"), encoding="utf-8"))
+    faces = {**J["faces"], **J["hand"]}
+    f.write("/* the face: middle across 0-100, middle down 0-120, width */\nwindow.FACES236=" + json.dumps({k: faces[k] for k in people if k in faces}, separators=(",", ":")) + ";\n")
+print("portraits without a measured face (run tools/faces.js):", ", ".join(k for k in people if k not in faces) or "none")
 print(len(people), "people's pictures listed in images/people/people.js")

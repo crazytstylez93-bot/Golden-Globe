@@ -50,4 +50,4 @@ def write(rows,G,OUT,D):
     with open(os.path.join(OUT,'LOOK_TABLE.csv'),'w',encoding='utf-8-sig',newline='') as f:
         c=csv.writer(f);c.writerow('ID,Batch,Name,File,Gang,City,Age,Origin,Level,Face,Eyes,Nose,Hair,Beard,Headwear,Body,Expression,Clothes,Jewellery,Teeth,Weapon,Pose,Place,Status'.split(','))
         for r in rows:
-            p=r['p'];c.writerow([p['id'],(p['id']-1)//4+1,p['n'],p['fn'],p['fac'],p['area']+('' if p['area']==p['city'] else ', '+p['city']),p['age'],r['o'],r['lv'],r['face'],r['eyes'],r['nose'],r['hair'],r['beard'],r['head'] or 'none',r['body'],r['ex'],r['wear'],'; '.join(r['jew']) or 'none',r['teeth'],r['arm'],r['stance'],r['place'],'to do'])
+            p=r['p'];c.writerow([p['id'],(p['id']-1)//4+1,p['n'],p['fn'],p['fac'],p['area']+('' if p['area']==p['city'] else ', '+p['city']),p['age'],r['o'],r['lv'],r['face'],r['eyes'],r['nose'],r['hair'],r['beard'],r['head'] or 'none',r['body'],r['ex'],r['wear'],'; '.join(r['jew']) or 'none',r['teeth'],r['arm'],r['stance'],r['place'],'in the game' if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','images','people',p['fn'])) else 'to do'])
