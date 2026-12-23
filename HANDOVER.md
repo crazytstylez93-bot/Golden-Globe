@@ -4,7 +4,7 @@
 
 ## Where we are
 
-**v239 (Session 117, newest; work branch):** 287 campaigns and 483 specialities over the 23 branches, more for a larger branch; six kinds of good deed with a bonus of their own; specialities are switches with a monthly cost. A click on any building opens one window: picture, ledger with the total profit, ACTIVITIES, SPECIALITIES, SELL / BUILD, CLOSE / CANCEL; the ledger never grows. Windows live (candles, neon, mist), with a switch in the Menu (`python3 tools/codemap.py v239`).
+**v239 (Session 117, newest; work branch):** 287 campaigns and 483 specialities over the 23 branches, more for a larger branch; six kinds of good deed with a bonus of their own; specialities are switches with a monthly cost. A click on any building opens one window: picture, ledger with the total profit, ACTIVITIES, SPECIALITIES, SELL / BUILD, CLOSE / CANCEL; the ledger never grows. The best specialities for an area have a gold border; every level of a branch lifts all its buildings. Windows live (candles, neon, mist), with a switch in the Menu (`python3 tools/codemap.py v239`).
 
 **v238 (Session 117; work branch):** a business earns by its place; every branch has a name that grows from the street to the world, campaigns, a speciality, a flagship and outside clients; Holdings shows the heads as plates and a round icon opens its branch; building goes in two steps with a ledger and a first year; a click on a building opens what that place can do (4 to 12 options and 2 to 6 switches by size); the two paintings are in (`python3 tools/codemap.py v238`).
 
