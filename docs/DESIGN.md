@@ -1533,3 +1533,76 @@ Nobody hits us for being there. **A gang answers what we take from it** — our 
 - **The branch league (v233)** gives the legal branches their own months and medals; a gift or a home is paid clean (safe) or dirty (cheaper to us, a risk with the police). A champion of Bone 17 gets no legal work.
 - **The rivals' league (v234)** shows their captains by kilos; the star costs us sales; a derby across the line decides a corner.
 - **Who they are (v235).** Every gang has a story, a behaviour, an origin, colours, tattoos, dress, a sign and weapons. Words only: no effect on play.
+
+## v238 — the branches: place, name, options (Session 117)  [DECIDED by the owner; every number PROPOSED]
+
+- **Sales of a building** = its normal sales × the place (people, wealth, kind of street, size of the city) × the name of the branch in the city × outside clients × own shops and branches that buy from each other; held between half and 1.85. Of every extra dollar 70 cents go to goods and people.
+- **The first year:** a shop opens curious (high, then a dip), steady or slow; the forecast shows the expected month and the range. Warehouses, labs and livestock fill their order book.
+- **The name** (0–100 a city) grows on the 1st with every open, winning building, a head and a manager. 50 = known in the city; then region, country, continent, world. A stage carries the name ahead to new cities. A robbery, a closure or a loss costs.
+- **Every 20 points a fictional client from outside signs**, so no branch lives on family money alone. A plantation works for other growers from its third month.
+- **The branch acts:** three campaigns each, one of two specialities, one flagship a city (sales +40 %).
+- **A place acts (by size 4/2, 8/4, 12/6):** short (weeks, then 90 days of rest), long (built once), by itself, and switches that cost a part of the sales. The same menu, the same look and the shared card add up with every other place that has them on (five at most).
+
+## v239 — campaigns, specialities, one window (Session 117)  [DECIDED by the owner; every number PROPOSED]
+
+- **Size decides the choice:** a small branch starts with 5 campaigns and 10 or more specialities, a middle one with 10 and 16, a large one with 20 and 30. More open as its name grows from city to world.
+- **A good deed** gives less name than a feast and leaves something else: police −10 / 20 / 30 % heat at once; firemen halve a loss of name for 180 days; hospital heals the wounded one day more a day for 90 days; government builds 20 % faster in that city for 180 days; a neighbourhood adds 1 to the name every month for 180 days; the street lifts the street name.
+- **A speciality** lifts the sales of its own product and costs money every month in every building of the branch. It is worth more where it fits (rich, poor, nightlife, tourists …) and can lose money in the wrong place. All together at most +32 %.
+- **Gold border:** the window reads the specialities for one area (all our buildings, one building, or a place to buy). Gold and ★ = the best there: one of the pick-one group and as many others as run together. Green = switched on. A switch still works in the whole branch, so with buildings in rich and poor quarters "all our buildings" is the honest view.
+- **The level of a branch** lifts the sales of every building in it: CITY +5, REGION +10, COUNTRY +16, CONTINENT +23, WORLD +32 % of normal sales, on top of the place and not cut by its ceiling.
+- **The ledger** has one size: the business's own lines, the guards, one line for everything added, and the total.
+
+## v240 — the best in one click, places, time, seasons (Session 117)  [DECIDED by the owner; every number PROPOSED]
+
+- **A speciality belongs to a place** (a branch and a district). The window's 📍 THE AREA chooses one building or all; a dashed card is on in a part of the buildings and says how many (1/3).
+- **★ USE THE BEST** switches exactly the gold cards on. For all buildings each one gets the best of its own place. The button says what it adds a month.
+- **Never a loss:** the wrong place gives almost half, the right place all of it, so the wrong one leaves a small profit and the right one at least three times as much.
+- **Time:** a little stronger every day, +50 % after a year, at the same cost; ▲ on the card. A switch that is off for more than 30 days starts again.
+- **Seasons:** Christmas (1 Dec to 6 Jan), Carnival (1 Feb to 10 Mar), spring and the marathon (Apr, May), the summer fair (15 Jun to 31 Aug), autumn (15 Sep to 15 Nov). Every branch has two things in each, once a year in every city, beside its campaigns: one SELLS (a stall as large as the building, always more back than it cost), one GIVES (the name, the legal name).
+- **Campaigns at a time:** small 1, middle 2, large 3.
+- **A leader's looks** are those of his portrait: build, face and hair, clothes and jewellery, ink.
+
+## v241 — the city map and the rival brands (Session 117)  [DECIDED by the owner; every number PROPOSED]
+- **The map:** 100 % = the best quarter of that city for one more building of ours; the sum is the one of the build window. Grey = the branch does not suit it.
+- **How many rivals** in a normal quarter: pizza 3.2, meat 2.4, clubs 1.8, lawyers 1.6 … funeral houses 0.45, churches 0.4; more people, more rivals.
+- **What they cost:** a usual number nothing; more or stronger up to −12 %, none up to +12 %; an empty city +6 % on top for every building there.
+- **The push, points a month:** (our name − theirs + 20) / 6, from −6 to 12, half as much again where we stand; PUSH HERE +8 for 4 % of normal sales, THE WHOLE CITY +4 for 10 %. At 100 they give up.
+- **They push back:** −0.3 of our name a month for every greater name in the city (at most 1.5); one time in five a move (−2 or −3).
+- **A takeover:** normal price × 1 / 1.3 / 1.7 by size × 150 % down to 70 % (as he weakens), 50 % once he gave up. Sales +0 / +20 / +45 %, the name +3 / +5 / +8.
+
+## v242 — our raids and heists pay (Session 117)  [DECIDED by the owner; every number PROPOSED]
+- **One table for both sides:** a place of theirs holds exactly what the same form of ours holds; only the POWER of the gang (1 to 5) decides how full: houses 15 / 25 / 35 / 50 / 65 %, warehouses 8 to 40 %, a lab half to one and a half months, a farm half to one and a half harvests. Three kinds of product at most; pills count about a third in kilos.
+- **Purity:** trap houses and clubs the 2nd or 3rd tier, count houses the 3rd, labs, depots and bosses the best.
+- **Locks 🔒 1 to 5** inside every size: raids −10 to +22 % risk by power, heists −8 to +10 % by what lies there.
+- **What we keep:** the buyer 12 to 21 % by fence, the crew 15 % of product and 25 % of the rest, allies, costs. The middle of the plan board also counts the chance: profit × chance − costs.
+- **The re-up day:** every 7 to 90 days by kind of place; two and a half times as much, at most 90 % full, +8 % risk; known after two intel steps.
+- **People:** the first few extra men count whole, the men past the first 15 % of risk help half. Each lookout: a better escape, the police in time less often. Every car above what the job asks: −4 % escape. 12 cars at most.
+- **Fences:** Los Angeles six (three street buyers, two brokers, one wholesaler), a hub four, another city three. Limit a week 12–40, 70–160, 400–1,200 kg; above it half the price and a looser mouth. The bar "he talks" 3 to 90 %: envelope −10, gift −5, threat −12, a hold over him −15, a go-between −8. If he talks: a case, heat, and he is gone for 90 days.
+- **Kept goods** carry their stamp: locked in the house until its bagging crew has repacked them, kilo by kilo, at the crew's own speed.
+- **The empty house** (trap and count houses in Los Angeles): burn it (twice as long out, more fear, more heat), leave it, keep it (landlord and papers; the corner crew may stay; opinion −15). No answer in three days leaves it.
+- **The market:** a big haul makes that drug up to 14 % dearer in its city, a big sale cheaper; it fades by 6 % a day.
+- **Evidence rooms:** ten new heists; what the police took from us lies there; a clean job thins the thickest file of our own cases.
+
+## v243 — the gangs and the table (Session 117)  [DECIDED by the owner; every number PROPOSED]
+- **Respect towards us** (−100 to 100) is the one word for how an organisation sees us. Start: a gang −12 to −38, a club −15 to −41, a cartel −20 to −46 by its power; the Los Angeles gangs as before.
+- **The connect:** somebody of theirs we met, a word put behind us (🤝 VOUCH, v204), a contact (v167), a leader we sat with; or respect 10. Without it nobody deals. The Underworld name sets the rung of a cartel, it opens no door.
+- **The grudge** (0–100): 6 of every 10 points of respect lost stay as a grudge, row by row, and fade over 360 days. Gifts and good talks take some off. At 60 every deal stops.
+- **What they know:** a found place counts whole, a known person half.
+- **The rat** tells both numbers and warns ahead: a District Crown 10 days, a set commander 8, a flipped set 6, a lieutenant or a contact 5, a prisoner or a man of a local house 3.
+- **A deal** has no end date. It runs on the last day of the month; it stops by our hand, at respect −60, at a grudge of 60, in a war, or after two missed months. Three clean months (two for a first deal) count as one deal done and bring an offer for more.
+- **Behind the boss's back:** 35 in 100 that the contact goes on after a stop, 12 in 100 a month that he offers by himself; 15 in 100 a month that the boss finds out: the contact is dead, the deal gone, respect −15, and nobody there tries it for a year.
+- **The split** reads the crews of the drop-off house: their average level, renta and ranks; what they can move a month; what stays in the stash. No crew there: all our crews. It is a guide, the week of a crew decides what it really sells.
+- **The table:** at most four across, shot-callers only; a guest 34 months in 100, only when there is a deal, an offer or a grudge.
+
+## v244 — they come for us (Session 117)  [DECIDED by the owner; every number PROPOSED]
+- **Who comes:** anybody with a grudge of 12 or more. Every week a chance of 30 to 95 in 100, by the grudge, that they look at us: they find a house, watch it on, or learn a face. A small house needs 2 weeks of watching, a middle one 3, a large one 4. Then they pick the best one with at least $15,000 in it and come 30 days later, with 4 to 18 men and 300 to 5,600 kilos of room by their power. No limit in time or number.
+- **The warning:** a rat 3 days ahead for every point of rank (rank 1: 3 days, rank 10: 30). Our own people at the house may see a car twice: they know the day and the colours, not the name. Nobody inside, nobody at the door: they come unseen.
+- **Security:** no limit in number. A guard as before; a team adds the attack and defence of its class; upgrades add up to 100. We hold with d² / (d² + s²): twice their strength is 80 in 100, three times 90. Above 88 in 100 they wait and watch on.
+- **The fronts:** a front is a target only for who can link it: a face they know that also has a seat there, or too many men at the door. The pizzerias also once Luis's own name is known (300), until their papers stand on another name.
+- **What they take:** the kilos and cash in that house, up to what they carry, best first; bait counts like goods for them. Our kilos stand on the raids page for 30 days; every day a little is sold, three quarters by the last day; what remains goes on the last night.
+- **They look for theirs too:** from a week after our raid the robbed gang may find its own stamped kilos with us.
+- **The scientist:** a farm and a lab hit within 180 days and they take one of our cooks. After 60 days they have a lab and a farm, and cook only what our lab made. We fetch him back as a job; the lab and the farm close.
+- **False colours:** 22 in 100. ASK OUR RAT, ASK AROUND ($4,000, five days) or a SIT-DOWN ($8,000): they admit it, deny it, know who it was or name who they think. We believe it or not.
+- **Our right:** 22 a dead man, 6 a hurt one, 14 a house, 1 for every $12,000; times 0.75 to 1.3 by our name and the respect. From 12: a man or a payment. From 35: a lot, and nobody blames a hard answer. From 70: the full right to war. A war without it costs respect with others; their allies stand in the window.
+- **What a rat tells** (a week 40 in 100 at rank 1, 85 at rank 10): from 1 places, from 4 people, from 6 goods on a day (half as much again lies there that day), from 8 who is after us.
+- **How the bait is done.** *In a house:* the building's file › 🪤 BAIT (or LAY BAIT in the red window, or 🪤 BAIT in the haul room, instead of fencing): product, kilos, AS IT IS or CUT WITH FLOUR (one kilo becomes two), with a TRACKER ($4,800) or without. They carry the bait off before the good goods; two days later the tracker opens their stash house on the raids page, fully scouted. *On the road:* Missions › Jobs › Raids › 🪤 BAIT RUN (or in a gang's file): the gang, OUR RAT LETS IT SLIP or TALK IN THE BARS, cars, vans or trucks and how many, the day, empty or with product and cash, trackers, armed men. Every vehicle they take opens one more place of theirs. A driver hurt or killed gives us a right.

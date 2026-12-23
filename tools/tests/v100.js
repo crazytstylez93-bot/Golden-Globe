@@ -22,13 +22,12 @@ await p.click('#modal [data-bx100="ally"]');await p.waitForTimeout(200);r=await 
 T(r&&await p.evaluate(()=>!$("#modal .ov100")&&!!$("#modal.on .pl94p")),"the Allies box opens the ally boxes; Esc closes only the panel");
 r=await p.evaluate(()=>{const T=HSBY92[__T],P=planOf92(__T),R=esc92(T,P).R.map(x=>x[0]);const on=R.includes("Switch cars")&&R.some(x=>/scanner/.test(x));P.ms.swap=false;const off=!esc92(T,P).R.some(x=>x[0]==="Switch cars");P.ms.swap=true;return {on,off};});
 T(r.on&&r.off,"owned getaway measures count in the escape by themselves and can be turned off");
-/* 2. the same roles side by side */
-r=await p.evaluate(()=>{const P=planOf92(__T);P.rl.push("muscle");P.crew.push("");rd92();const S=[...document.querySelectorAll("#modal .sl92")].map((e,i)=>({r:P.rl[i],x:parseFloat(e.style.left),y:parseFloat(e.style.top)}));
-	const ang=S.map(s=>Math.atan2(s.y-50,s.x-50)),ordr=S.map((s,i)=>i).sort((a,b)=>ang[a]-ang[b]).map(i=>S[i].r);let runs=0;ordr.forEach((x,i)=>{if(i===0||x!==ordr[i-1])runs++;});
-	return {o:ordr,runs,k:new Set(ordr).size,f:ord100(["a","b","a","c","b"]).join(",")};});
-T(r.runs===r.k,"places of the same role stand side by side ("+r.o.join(" · ")+")");T(r.f==="0,2,1,4,3","ord100 groups by first appearance");
+/* 2. the seats of the cars: the men the job needs first, the extras after them (v242: the round board became cars) */
+r=await p.evaluate(()=>{const P=planOf92(__T),n=base92(HSBY92[__T]).length;P.rl.push("muscle");P.crew.push("");const S=[],x=[];cars242(P).forEach(c=>{CAR242={t:__T,i:c.i};rd92();document.querySelectorAll("#modal [data-se242]").forEach(e=>{S.push(+e.dataset.se242);if(e.classList.contains("ex"))x.push(+e.dataset.se242);});});
+	return {o:S,ex:x.length&&x.every(i=>i>=n),up:S.every((v,i)=>v===i),f:ord100(["a","b","a","c","b"]).join(",")};});
+T(r.up&&r.ex,"every place has its seat, the extras after the men the job needs ("+r.o.join(" · ")+")");T(r.f==="0,2,1,4,3","ord100 groups by first appearance");
 /* 3. the seat picker from the plan: ON THE JOB, the % and no loop */
-r=await p.evaluate(()=>{const P=planOf92(__T);P.crew[0]=G.crew.find(n=>n!=="Luis Virelli"&&crewStatus(n)==="idle");rd92();$('#modal [data-pk99="cr"]:nth-of-type(1)');const b=[...document.querySelectorAll('#modal .sl92 [data-pk99]')][1];b.click();
+r=await p.evaluate(()=>{const P=planOf92(__T);P.crew[0]=G.crew.find(n=>n!=="Luis Virelli"&&crewStatus(n)==="idle");CAR242={t:__T,i:0};rd92();$('#modal [data-pk99="cr"]:nth-of-type(1)');const b=[...document.querySelectorAll('#modal .pn242 [data-pk99]')][1];b.click();
 	const m=$("#modal"),rows=[...m.querySelectorAll(".r98")],st=rows.filter(x=>x.querySelector(".sj100")||(x.querySelector(".jt106 b")||{}).textContent==="ON THE JOB"),idx=rows.indexOf(st[0]);return {pick:!!m.querySelector(".st98"),st:st.length,last:rows.slice(idx).every(x=>x.classList.contains("hj106")||x.querySelector(".sj100")),dl:m.querySelectorAll(".dl100").length,txt:(m.querySelector(".dl100")||{}).textContent,who:P.crew[0],stTxt:st.some(x=>x.textContent.includes(short22(P.crew[0])))};});
 T(r.pick&&r.st>=1&&r.stTxt,"the man already in the plan is stamped ON THE JOB in the picker");T(r.last,"the stamped rows sit last");T(r.dl>=3&&/risk [−+±]\d+%/.test(r.txt),"every free name shows what it does to the risk ("+r.txt+")");
 await p.evaluate(()=>$("#modal [data-pk98]").click());await p.waitForTimeout(300);r=await p.evaluate(()=>({plan:!!$("#modal.on .pl94p"),stk:STK32.length}));T(r.plan&&r.stk===0,"after a pick the plan comes back and nothing is left on the stack");

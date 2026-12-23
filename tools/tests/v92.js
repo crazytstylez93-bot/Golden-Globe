@@ -15,7 +15,7 @@ r=await p.evaluate(()=>{const o={n:HS92.length,sz:[0,1,2,3].map(s=>HS92.filter(T
 		if(T.txt.split(/(?<=[.!?"”])\s+/).length<2)o.bad.push("txt "+T.id);});
 	Object.entries(HT92).forEach(([k,t])=>{if(t.intel.length<5||t.jobs.length<6)o.bad.push("type "+k);});
 	const W=HS92.map(worth92);o.min=Math.min(...W);o.max=Math.max(...W);o.round=W.filter(w=>w%10000===0).length;o.names=new Set(HS92.map(T=>T.n)).size;return o;});
-ok(r.n>=150&&r.sz.every(x=>x>=30)&&r.ids===r.n&&r.names===r.n&&r.ab>=30&&!r.bad.length,"152 hand-written targets: "+r.sz.join(" / ")+" by size, "+r.ab+" abroad, every one with a place, a crew and two sentences "+r.bad.slice(0,4).join(" | "));
+ok(r.n>=150&&r.sz.every(x=>x>=30)&&r.ids===r.n&&r.names===r.n&&r.ab>=30&&!r.bad.length,"162 hand-written targets: "+r.sz.join(" / ")+" by size, "+r.ab+" abroad, every one with a place, a crew and two sentences "+r.bad.slice(0,4).join(" | "));
 ok(r.min>=12000&&r.min<25000&&r.max>240e6&&r.max<340e6&&r.round<=3,"payouts run from "+r.min+" to "+r.max+", almost never round ("+r.round+")");
 /* 2. the page */
 await p.evaluate(()=>manage("missions","Heists"));await p.waitForTimeout(400);
@@ -82,11 +82,11 @@ ok(r.tk&&r.sh&&r.days,"abroad: a ticket for every person, the gear that does not
 ok(r.jet&&r.air&&r.loc&&r.tab,"a charter jet seats eight; air freight is faster; gear bought there is a risk; the Travel tab shows it all");
 /* 10. the fence: click to pick, the cut, cooled goods, product to the stash */
 r=await p.evaluate(()=>{const V=G.v92;V.hold.push({id:"i92_t1",k:"j",v:100000,from:"test",d:Math.floor(G.t)},{id:"i92_t2",k:"j",v:100000,from:"test",d:Math.floor(G.t)-80},{id:"i92_t3",k:"d",prod:"coke",kg:12,v:288000,from:"test",d:Math.floor(G.t)});
-	fence92([]);$('#modal [data-fi92="i92_t1"]').click();const sel=$('#modal [data-fi92="i92_t1"]').classList.contains("on");const d0=G.dirty;$('#modal [data-fs92="fence"]').click();const a=Math.round(G.dirty-d0);
+	fence92([]);$('#modal [data-fi92="i92_t1"]').click();const sel=$('#modal [data-fi92="i92_t1"]').classList.contains("on");const d0=G.dirty,x1=sale242(V.hold.filter(i=>i.id==="i92_t1"),fence242(HU242.f)).get;$('#modal [data-fs92="fence"]').click();const a=Math.round(G.dirty-d0);
 	fence92(["i92_t2"]);const d1=G.dirty;$('#modal [data-fs92="fence"]').click();const c=Math.round(G.dirty-d1);
-	const s0=G.stash.coke||0;fence92(["i92_t3"]);$('#modal [data-fs92="stash"]').click();return {sel,a,c,st:(G.stash.coke||0)-s0,left:V.hold.some(i=>/i92_t/.test(i.id))};});
-ok(r.sel&&r.a===Math.round(100000*.45)-Math.round(Math.round(100000*.45)*.25),"a click picks an item; the stone fence takes 55%, the crew 25%: $"+r.a);
-ok(r.c>r.a&&r.st===12&&!r.left,"cooled goods fetch more ($"+r.c+"); product goes to the stash (+"+r.st+" kg)");
+	const s0=G.stash.coke||0;fence92(["i92_t3"]);$('#modal [data-fs92="stash"]').click();return {sel,a,x1,c,st:(G.stash.coke||0)-s0,lk:v242Fix().lk.reduce((s,l)=>s+l.left,0),left:V.hold.some(i=>/i92_t/.test(i.id))};});
+ok(r.sel&&r.a===r.x1&&r.a>27000&&r.a<42000,"a click picks an item; the stone fence takes about half (his own cut since v242), the crew 25%: $"+r.a);
+ok(r.c>r.a&&r.st===0&&r.lk===10&&!r.left,"cooled goods fetch more ($"+r.c+"); product kept lies stamped and locked in our house ("+r.lk+" of 12 kg, the crew took 15%; v242)");
 await p.evaluate(()=>$("#modal").classList.remove("on"));
 /* 11. the chase: run, fight or hide, and the moves */
 r=await p.evaluate(()=>{const T=HS92.find(t=>t.s===1&&!t.away&&!lock92(t).length&&!planOf92(t.id));plan92(T.id);const P=planOf92(T.id),idle=()=>G.crew.filter(n=>n!=="Luis Virelli"&&crewStatus(n)==="idle"&&!people92(P).includes(n));
@@ -158,6 +158,6 @@ await p.reload();await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.
 r=await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.remove("on");pause();manage("missions","Heists");return {v:!!G.v92&&Array.isArray(G.v92.pl),pg:!!document.querySelector("#v-missions .jp94")};});
 ok(r.v&&r.pg,"an old save without v92 gets it and opens the page");
 const [mw]=await Promise.all([ctx.waitForEvent('page'),p.evaluate(()=>openMapWindow())]);await mw.waitForFunction(()=>typeof G!=='undefined'&&G&&G.v92);await mw.waitForTimeout(800);
-r=await mw.evaluate(()=>({v:!!G.v92,n:HS92.length}));ok(r.v&&r.n===152,"the map window knows the heists");
+r=await mw.evaluate(()=>({v:!!G.v92,n:HS92.length}));ok(r.v&&r.n===162,"the map window knows the heists");
 ok(errs.length===0,"no page errors "+errs.slice(0,3).join(" | "));
 await b.close();})();

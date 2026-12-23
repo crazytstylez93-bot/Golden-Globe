@@ -22,18 +22,18 @@ T(r.sis[0]==="Los Angeles: San Diego"&&r.sis[2]==="Fresno: San Jose"&&/Santa Ana
 console.log("the real local outfits");
 r=await p.evaluate(()=>{const O=[...orgs34().values()],ids=O.map(o=>o.id),nw=O.filter(o=>o.loc121),T0=trees118b();
 	const pw=z=>findPlace(z).pw.map(x=>(FAC[x[0]]||{}).n+":"+x[1]);
-	addRel("x121_logan",12);const o=org34o("x121_logan");
+	const rb=relOf("x121_logan");/* v243: it starts low */addRel("x121_logan",12);const o=org34o("x121_logan");
 	return {want:OUT121.filter(O=>O.id).length,n:nw.length,last:ids.slice(-nw.length).every(id=>/^x1(21|47)_/.test(id))/* v147: the farm towns' outfits follow */,names:nw.map(o=>o.n),trees:Object.keys(T0.o).length,hid:Object.keys(FAC).some(k=>/^x121_|^x147_|^x_/.test(k)),facN:FAC.x121_logan.n,
 		sd:hubOf23("San Diego").gangs.slice(0,4).map(g=>g[0]+g[1]),fr:hubOf23("Fresno").gangs.slice(0,3).map(g=>g[0]+g[1]),old:hubOf23("San Diego").gangs0.length,
 		barrio:pw("sd_barrio"),ysidro:pw("sd_ysidro"),roose:pw("fr_roose"),west:pw("fr_west"),sw:pw("fr_sw"),ctl:control("sd_barrio").reduce((s,x)=>s+x.p,0),all:[...SD_BY55.values()].every(z=>z.pw.length===3&&z.pw.every(x=>FAC[x[0]]&&x[1]===5)),
 		logan:T0.o.x121_logan.units.map(unm118b),ld:T0.o.x121_logan.ppl[0].dist,bull:T0.o.x_fresno_bulldogs.units.map(unm118b).pop(),asn:T0.o.x121_obs.nk,
-		rel:[relOf("x121_logan"),rel82(o),G.rel.x121_logan],raid:reg94().filter(T=>/_x1(21|47)_/.test(T.id)).length,cityInfo:cityInfo({city:"San Diego",state:"California"}).gang,aff:hubGangs30("San Diego").slice(0,2).map(g=>g[0])};});
+		rb,rel:[relOf("x121_logan"),rel82(o),G.rel.x121_logan],raid:reg94().filter(T=>/_x1(21|47)_/.test(T.id)).length,cityInfo:cityInfo({city:"San Diego",state:"California"}).gang,aff:hubGangs30("San Diego").slice(0,2).map(g=>g[0])};});
 T(r.n===r.want&&r.n>=13&&r.last,r.n+" new organisations, at the end of the list: "+r.names.join(", "));T(r.trees===76+r.want,r.trees+" trees (76 + "+r.want+")");T(!r.hid&&r.facN==="Logan Heights","the outfits are hidden rows of FAC: no list or seeded pick changes");
 T(r.sd[0]==="Logan Heights5"&&r.fr[0]==="Fresno Bulldogs5"&&r.old===26,"the hub lists: "+r.sd.join(", ")+" · "+r.fr.join(", "));
 T(/Logan Heights/.test(r.barrio[0])&&r.ysidro.some(x=>/Sidro/.test(x))&&/Bulldogs/.test(r.roose[0])&&r.west.some(x=>/Norteños/.test(x))&&/Dog Pound/.test(r.sw[0]),"district powers by district: Barrio Logan "+r.barrio.join(", ")+" · West Fresno "+r.sw.join(", "));
 T(r.all&&Math.abs(r.ctl-7.5)<.01,"every painted district has three powers at 5 (control totals unchanged)");
 T(/Barrio Logan/.test(r.logan[0])&&r.ld==="sd_barrio"&&/Roosevelt/.test(r.bull),"sets live in their home district: "+r.logan[0]+" · "+r.bull);T(r.asn==="asn","the Oriental Boy Soldiers draw their names from the Asian pool");
-T(r.rel[0]===12&&r.rel[1]===12&&r.rel[2]==null,"a hidden outfit's relation lives in one place (v82)");T(r.raid===r.want,"every new outfit has a house to raid ("+r.raid+")");T(r.cityInfo==="Logan Heights"&&r.aff[0]==="Logan Heights","the city story and the affiliates name the real outfit");
+T(r.rel[0]===r.rel[1]&&r.rel[0]===r.rb+12&&r.rb<0&&r.rel[2]==null,"a hidden outfit's relation lives in one place (v82)");T(r.raid===r.want,"every new outfit has a house to raid ("+r.raid+")");T(r.cityInfo==="Logan Heights"&&r.aff[0]==="Logan Heights","the city story and the affiliates name the real outfit");
 await p.evaluate(()=>org34("x121_logan"));await p.waitForTimeout(500);
 r=await p.evaluate(()=>{const m=document.querySelector('#modal .pop');return {t:m?m.textContent.slice(0,400):"",tree:!!document.querySelector('#modal [data-t118b]')};});
 T(/Logan Heights/.test(r.t),"the organisation file opens for Logan Heights");

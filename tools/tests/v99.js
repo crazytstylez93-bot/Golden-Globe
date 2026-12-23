@@ -10,7 +10,7 @@ const run=n=>p.evaluate(n=>{for(let i=0;i<n;i++){G.t+=1;dayTick(Math.floor(G.t))
 /* 1. the tabs */
 const tb=await p.evaluate(()=>({r:merged26("crew","Recruiting")[1],j:merged26("missions","Jobs")[1]}));
 T(tb.r.slice(0,3).join(",")==="Recruit,The List,Prison List"&&tb.r[tb.r.length-1]==="Poaching","Recruiting: Recruit · The List · Prison List … Poaching (v103 order; "+tb.r.join(", ")+")");
-T(tb.j.join(",")==="Raids,Heists,Jail Breakout","Jobs: Raids · Heists · Jail Breakout");
+T(tb.j.join(",")==="Raids,Heists,Jail Breakout,Scientist Retrieval","Jobs: Raids · Heists · Jail Breakout · Scientist Retrieval (v244)");
 for(const s of ["The List","Prison List","Poaching"]){await p.evaluate(s=>manage("crew",s),s);await p.waitForTimeout(500);T(await p.evaluate(s=>G.ui.sec26["crew|Recruiting"]===s&&!!document.querySelector("#v-crew h2"),s),s+" opens");}
 /* 2. word of mouth on the 1st */
 const wm=await p.evaluate(()=>{const V=v99Fix();V.ls=[];G.crew.forEach(n=>{if(G.recruits&&G.recruits[n])G.recruits[n].loy=90;G.trust[n]=90;});const keep=V99.wm;V99.wm=1;const d=Math.floor(G.t)+1;let day=d;while(dateOf(day).d!==1)day++;wordMonth99(day);V99.wm=keep;
@@ -71,7 +71,7 @@ T(pk.Y.in&&pk.Y.st==="poached"&&pk.Y.src==="defect","a yes: he joins Bone 17 and
 await p.evaluate(()=>{manage("crew","Poaching");});await p.waitForTimeout(400);T(await p.evaluate(()=>document.querySelectorAll("#v-crew [data-pp99]").length>0),"the Poaching page lists men to ask");
 /* 9. v99b: the seat picker on the last positions */
 await p.evaluate(()=>{$('#modal').classList.remove('on');for(let i=0;i<3;i++){const n=hand24("enforcer","sla");G.crewState[n]={st:"idle",until:0};}});
-const h=await p.evaluate(()=>{const T=HS92.find(t=>t.s===0&&!planOf92(t.id));open94(T.id);const m=$("#modal"),n=m.querySelectorAll(".pk99").length,sel=m.querySelectorAll("select[data-cr92],select[data-jb92]").length;
+const h=await p.evaluate(()=>{const T=HS92.find(t=>t.s===0&&!planOf92(t.id));open94(T.id);CAR242={t:T.id,i:0};rd92();/* v242: the seats stand in the car's panel */const m=$("#modal"),n=m.querySelectorAll(".pk99").length,sel=m.querySelectorAll("select[data-cr92],select[data-jb92],select[data-vd92]").length;
 	m.querySelector("[data-pk99='cr']").click();const st=!!$("#modal .st98");const b=$("#modal [data-pk98]");const who=b.closest(".r98").querySelector("b").textContent;b.click();return {n,sel,st,who,crew:planOf92(T.id).crew[0],back:!!$("#modal.on .pl94p")};});
 T(h.n>=h.sel&&h.st,"the heist plan: a 🪑 beside every crew and job drop-down opens the picker");T(h.crew&&h.back,"a pick fills the place and the plan window comes back");
 await p.evaluate(()=>{$('#modal').classList.remove('on');manage("crew","Organigram");});await p.waitForTimeout(600);

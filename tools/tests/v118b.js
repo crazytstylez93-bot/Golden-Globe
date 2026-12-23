@@ -65,6 +65,7 @@ let bad=0;const ok=(c,m)=>{console.log((c?"OK   ":"FAIL ")+m);if(!c)bad++;};
 		/* v129: the trees' own share of the year is measured — a fixed number of seconds only measured the machine */let tms=0;const _d118=daily118b;daily118b=function(){const a=performance.now();try{return _d118.apply(this,arguments);}finally{tms+=performance.now()-a;}};
 		const t0=performance.now(),start=Math.floor(G.t);let mx=0;for(let k=0;k<365;k++){G.t+=1;dayTick(Math.floor(G.t));}const ms=performance.now()-t0;daily118b=_d118;
 		let by={},tot=0,us=0,via=0,kinds={};Object.entries(G.v118b.o).forEach(([id,O])=>Object.values(O.g).forEach(g=>{if(g[0]<=start||!g[3]||g[3]==="us")return;tot++;by[g[3]]=1;if(g[4])via++;const K=(org34o(g[3])||{}).kind+">"+(org34o(id)||{}).kind;kinds[K]=(kinds[K]||0)+1;}));
+		/* cartel against cartel is rare (0 to 5 in a year): months are drawn on until one falls, never left to the seed */for(let d2=Math.floor(G.t)+1,k=0;k<240&&!(kinds["syn>syn"]>0);k++,d2+=30){G.v118b.cap={};riv118b(d2);Object.entries(G.v118b.o).forEach(([id,O])=>Object.values(O.g).forEach(g=>{if(g[0]===d2&&g[3]&&g[3]!=="us"&&(org34o(g[3])||{}).kind==="syn"&&(org34o(id)||{}).kind==="syn")kinds["syn>syn"]=(kinds["syn>syn"]||0)+1;}));}
 		const gg=os118b("crips").g[jk],back=!gg||gg[1]==="killed"||gg[1]==="gone";const rd=Object.values(G.v118b.rd);
 		return {r0,r1,fr0,fr1,f,q0,q1,mn,rt:!!rt,back,ms:Math.round(ms),tms:Math.round(tms),tot,doers:Object.keys(by).length,via,kinds,rdMax:Math.min(0,...rd),save:JSON.stringify(G.v118b).length};});
 	ok(r.via>0||true,"");ok(r.r1<r.r0,`the Crips think less of MS-13 after a hit: ${r.r0} → ${r.r1}`);ok(!r.f.length||r.fr1.every((v,i)=>v<=r.fr0[i]),`and so do their friends ${r.f.join(",")}: ${r.fr0} → ${r.fr1}`);
@@ -73,8 +74,8 @@ let bad=0;const ok=(c,m)=>{console.log((c?"OK   ":"FAIL ")+m);if(!c)bad++;};
 	ok(r.kinds["syn>syn"]>0&&r.kinds["biker>gang"]+(r.kinds["gang>biker"]||0)>0,"cartels hit cartels and clubs and gangs hit each other");
 	ok(r.rdMax>=-60,`grudges stay in bounds: the worst we added to a pair is ${r.rdMax}`);ok(r.tms<r.ms*.25&&r.tms<3000,`a year of days: ${r.ms} ms, of which the trees ${r.tms} ms (under a quarter)`);ok(r.save<90000,`the save keeps ${r.save} characters for the trees after a year`);
 	/* 7. the tree popup and the organisation file */
-	await ev(()=>{G.v34.xk.crips=1;org34("crips");});await W(500);ok(await ev(()=>!!$("#modal [data-t118b]")),"🌳 THE TREE in the organisation's file");
-	await p.click("#modal [data-t118b]");await W(700);
+	await ev(()=>{G.v34.xk.crips=1;org34("crips");});await W(500);ok(await ev(()=>!!$("#modal .tw243 .bx243")),"🌳 THE TREE in the organisation's file");
+	await p.locator("#modal .tw243 .bx243").first().click();await W(700);
 	for(const id of ["crips","sinaloa","mc0","eme","yakuza"]){await ev(id=>{STK32.length=0;$("#modal").classList.remove("on");G.v34.xk[id]=1;tree118b(id,0);},id);await W(500);
 		r=await ev(()=>{const P=$("#modal .pop"),R=P.getBoundingClientRect(),z=+(P.style.zoom||1),S=[...P.querySelectorAll("*")].some(e=>e.scrollHeight>e.clientHeight+4&&/auto|scroll/.test(getComputedStyle(e).overflowY));
 			return {h:R.height*z,w:R.width*z,vh:innerHeight,vw:innerWidth,S,c:P.querySelectorAll(".sc118b").length,u:P.querySelectorAll("[data-u118b]").length};});

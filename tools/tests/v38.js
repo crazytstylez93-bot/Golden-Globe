@@ -42,10 +42,10 @@ r=await p.evaluate(()=>{const fit=(spec)=>DISTRICTS.find(d=>GEO.dist[d.id]&&spec
 	const f=G.own.find(o=>o.id===out.piz),w=G.own.find(o=>o.id===out.linea);if(!f||!w)return {miss:out};
 	const L0=launderCap(f),cap0=v10Cap(w).car,st0=cap29(w).space,sz0=seizePct(),f0=fx38(w).store||0;
 	f.up38={lv:{cashb:2,"piz.oven":3,"piz.delivery":1},job:[]};w.up38={lv:{fleet:2,racks:1,papers:2},job:[]};G.v38.seq++;
-	const L1=launderCap(f),cap1=v10Cap(w),st1=cap29(w).space,sz1=seizePct(),bo=bonus38(f),f1=fx38(w).store||0;
-	return {n:ups38(f).length,L0,L1,cap0,cap1,st0,st1,sz0,sz1,bo,fid:f.id,df:+(f1-f0).toFixed(3),want:Math.round(st0/(1+f0)*(1+f1))};});
+	const L1=launderCap(f),cap1=v10Cap(w),st1=cap29(w).space,sz1=seizePct(),bo=bonus38(f),bw=Math.round(specMonthly(SPECS.find(x=>x.id===f.spec),findPlace(f.dist)).rev*.24)/* v238: of the sales of its place */,f1=fx38(w).store||0;
+	return {n:ups38(f).length,L0,L1,cap0,cap1,st0,st1,sz0,sz1,bo,bw,fid:f.id,df:+(f1-f0).toFixed(3),want:Math.round(st0/(1+f0)*(1+f1))};});
 console.log(JSON.stringify(r));ok(r.n===16,"a pizzeria: 10 front upgrades + 6 Virelli Pizzerias upgrades");ok(r.L1===Math.round(r.L0*1.6),"Cash business ★★ + Cash delivery ★: washing +60%");
-ok(r.cap1&&r.cap1.car===r.cap0+2&&r.cap1.truck>=1,"Fleet bay ★★: +2 cars, +1 truck");ok(r.df===.25&&Math.abs(r.st1-r.want)<=1,"High racks: storage +25% of the base (on top of the district's focus, v119: "+r.st0+" → "+r.st1+")");ok(r.sz1===Math.min(90,r.sz0+1),"Customs papers ★★: seizure protection +1%");ok(r.bo===Math.round(55000*.24),"Wood-fired ovens ★★★: revenue +24% ("+r.bo+" a month)");
+ok(r.cap1&&r.cap1.car===r.cap0+2&&r.cap1.truck>=1,"Fleet bay ★★: +2 cars, +1 truck");ok(r.df===.25&&Math.abs(r.st1-r.want)<=1,"High racks: storage +25% of the base (on top of the district's focus, v119: "+r.st0+" → "+r.st1+")");ok(r.sz1===Math.min(90,r.sz0+1),"Customs papers ★★: seizure protection +1%");ok(r.bo===r.bw,"Wood-fired ovens ★★★: revenue +24% ("+r.bo+" a month)");
 /* 5. the window */
 r=await p.evaluate(fid=>{upg29(fid);const n=$$("#modal .uc38").length,h5=$$("#modal .h5_38").length,w=$("#modal .up38m").getBoundingClientRect().width;$$("#modal [data-gg38]").find(b=>b.dataset.gg38==="Money").click();const m=$$("#modal .uc38").length;
 	$$("#modal [data-gg38]").find(b=>b.dataset.gg38==="All").click();const c0=G.v38.spent;$$("#modal [data-ub38]").find(b=>b.dataset.ub38==="piz.sunday").click();return {n,h5,w,m,bought:G.v38.spent>c0,job:G.own.find(o=>o.id===fid).up38.job.map(j=>j.u).join()};},r.fid);

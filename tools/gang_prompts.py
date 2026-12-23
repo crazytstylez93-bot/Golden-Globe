@@ -16,6 +16,11 @@ for i in '1234':
             g=dict(zip(K,[x.strip() for x in l.rstrip('\n').split(' | ')]))
             if g['story']=='-':g['story']=X[g['n']]
             G[g['n']]=g
+GX={}
+for l in open(R+'/gangs/gangs_5.txt',encoding='utf-8'):
+    if l.strip() and l[0]!='#':
+        g=dict(zip(K,[x.strip() for x in l.rstrip('\n').split(' | ')]));GX[g['n']]=g
+N1=len(P);P=P+J('people2.json') # 556-565: the street leaders found later (v237); they come last, so 1-555 stay as they were
 PL={}
 for l in open(R+'/gangs/places.txt',encoding='utf-8'):
     if ':' in l:
@@ -51,7 +56,7 @@ def two(t):return bool(re.search(r'both|two |hands|forearms|forearm|palm|wrists|
 LONG=re.compile(r'rifle|shotgun|carbine|SMG|AK|gun prop|launcher|AR-style|lupara|machine|MAC|pump')
 rows=[]
 for p in P:
-    g=G[p['fac']];rnd=random.Random('golden|'+p['fn']);d=p['d'];fem=' She ' in ' '+d;he,his,him=('she','her','her') if fem else ('he','his','him');age=p['age'];c=g['cls'];wg=WG[c]
+    g=G.get(p['fac']) or GX[p['fac']];rnd=random.Random('golden|'+p['fn']);d=p['d'];fem=' She ' in ' '+d;he,his,him=('she','her','her') if fem else ('he','his','him');age=p['age'];c=g['cls'];wg=WG[c]
     cols=[x.strip() for x in g['col'].split(',')];a=cols[0] if rnd.random()<.68 or len(cols)<3 else cols[1];b=rnd.choice([x for x in cols if x!=a])
     # origin
     O=[x.strip() for x in g['origin'].split(';')];W=[1/(i+1.0) for i in range(len(O))]
@@ -62,7 +67,7 @@ for p in P:
             if k not in ok:W[i]*=.02
             elif ok[0]!=k:W[i]*=.35
             if eth=='latino' and k=='black' and not re.search('Latino|Dominic|Afro|Cuban',o):W[i]*=.02
-    o=rnd.choices(O,W)[0];
+    o=rnd.choices(O,W)[0];o=p.get('o',o)
     if c in('blk','blk_east','blk_south') and p['eth']=='latino' and grp(o)!='latin' and 'Latino' not in o:o='Mexican-American raised among the set'
     k=grp(o);hk={'latin':'latin','black':'black','png':'black','pacific':'latin','south':'euro','asia':'asia','med':'euro','white':'euro'}[k]
     # what the game already fixed
@@ -166,7 +171,7 @@ for p in P:
     who='woman' if fem else 'man';word=g['word']
     rise=D.RISE[lv].replace('man in the room','person in the room');rise=('powerful but understated on purpose: simple clothes, one costly detail, total calm' if quiet else rise)
     pr=[f'Create ONE portrait for a fictional crime-management game. Upright 5:6 (final size 1000 × 1200). Realistic cinematic digital game art with a subtle oil-paint finish, contemporary 2026, natural skin texture, no AI gloss. A fictional adult; the face must not copy any real person.',
-    f'WHO: {p["n"]}, {age}, {o}, {who}, {kind} (“shot caller / OG”) of the game faction “{word}” in {p["area"] if p["area"]==p["city"] else p["area"]+", "+p["city"]}. {cap1("; ".join(life[:3]))}.',
+    f'WHO: {p["n"]}, {age}, {o}, {who}, {kind} (“{p.get("t","shot caller / OG")}”) of the game faction “{word}” in {p["area"] if p["area"]==p["city"] else p["area"]+", "+p["city"]}. {cap1("; ".join(life[:3]))}.',
     f'HOW LOUD: level {lv} of 5 — {rise}.',
     f'FACE: {face}; {eyes}, {iris} iris; {brow}; {nose}; {mouth}; skin {tone}, {skin}'+(f'; {scar}' if scar else '')+(f'; {glass}' if glass else '')+f'. {cap1(he)} looks {looks}.',
     f'EXPRESSION: {ex[0]}. Teeth: {teeth}. No friendly smile.',
@@ -183,4 +188,4 @@ for p in P:
     rows.append(dict(p=p,g=g,lv=lv,quiet=quiet,fem=fem,o=o,face=face,eyes=eyes,nose=nose,hair=hair,beard=beard,head=head,ex=ex[0],body=body,cv=cv,wear=wear,jew=jew,teeth=teeth,arm=arm,mode=mode,stance=stance,hands=hands,place=place_,light=light_,prompt='\n'.join(pr)))
 json.dump([{k:v for k,v in r.items() if k not in('p','g')}|{'id':r['p']['id'],'n':r['p']['n'],'fac':r['p']['fac']} for r in rows],open('/tmp/gp_rows.json','w'),ensure_ascii=False) if os.environ.get('DUMP') else None
 if __name__=='__main__':
-    from gang_book import write;write(rows,G,OUT,D)
+    from gang_book import write;write(rows[:N1],G,OUT,D);import seniors;seniors.write(rows[N1:],OUT)

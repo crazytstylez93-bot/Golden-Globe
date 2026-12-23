@@ -87,6 +87,16 @@ About 188 popups open in `#modal` (two full-screen ones use their own layer: the
 | Patrols / restock | `patrol27` / `restock27` | AL |
 | Buy a kind of building | `kindPop104` | 62 `kd104` |
 | Trust document · holding · buy a business | `trust35` · `holding35` · `buy35` | AL `.doc35` · `.ho35` · `.by35` stk · FILE (v114) · trust: three columns (v114) |
+| Build: every building of a kind · one place of a branch (v238) | `kind238` · `loc238` | `pop62` `.kd238` · `.lp238` · the second redraws itself after a click; from the building file: 📣 ACTIVITIES (v239) |
+| The city map of a branch and its rivals (v241) | `map241(s,{c,u,pl})` | 62 `.m241` · three columns (choose · map · the quarter) · redraws itself after a click; from the build window, the first step, the page of a branch and a building's file; TAKE OVER goes through the deal sheet |
+| The haul room (v242; was the fence list) | `haul242(sel)` (`fence92` leads here) | 62 `.fh242` · left the list, right the fences and their bars · two tabs: the haul, the stamped kilos in our houses · redraws itself after a click |
+| The empty house after a raid (v242) | `house242(id,next)` | 62 `.ho242p` · burn, leave or keep; KEEP goes through the deal sheet |
+| 📐 What places hold (v242) | `holds242` | 62 · one table, 16 rows, theirs and ours |
+| The seats of a car (v242) | `panel242`, open = `CAR242` | a panel on the plan board, not a window: the middle stays in view; Escape or ✔ DONE closes it |
+| Between us (v243) | `enemy243(id)` | a block in every organisation's file (`org34`); THE TREE, BRANCHES and 📜 HISTORY open from the file: the tree as its own popup, the other two as panels |
+| They come for us (v244) | `POP244.tg(id)` | the raid: who, when, how many, what they carry, what lies there, our defence; SECURITY, MOVE THE GOODS, LAY BAIT, HIT THEM FIRST, SIT-DOWN. Also `POP244.lk(b)` who links a front, `.mv(b)`, `.bt(b,from)`, `.rn(f)` the bait run, `.cs(id)` who did it, `.rg(f)` what they owe us |
+| Campaigns of a branch · its specialities (v239) | `camp239` · `spec239` | 62 `.cp239` · `.ss239` · redraw themselves after a click; from the branch page and from every building's window; the specialities have 📍 THE AREA at the left, a gold border on the best there and ★ USE THE BEST (v240); the campaigns open with the season (v240) |
+| A building of a branch, ours or to buy (v239) | `file239` · `buy35` | FILE: picture · ledger with the total · 📣 ACTIVITIES, 🏷️ SPECIALITIES … SELL / BUILD, CLOSE / CANCEL low right; also Nonna's Cuts (`ncFile43`) and the family pizzerias |
 | Trucks to other cities | `hubRaw82` | 62 `hub82p` |
 | Affiliate set | `muscleRaw82` | 62 `ms82p` |
 | Contractors · a routes section · World Routes · one route | `pickPop80` · `secPop80` · `worldPop80` · `corrPop80` | 62 `bk80p` · `lg80p` · `wr80p` · `cr80p` |

@@ -20,7 +20,7 @@ r=await p.evaluate(()=>{G.ui.c35={q:"",f:"ok"};renderPage("ops");const n=$$("#v-
 ok(r.n>0&&r.n<32&&r.q.length===1&&r.q[0]==="fedele","filters: ready to buy ("+r.n+"), search");
 /* 3. the buy window of a warehouse: gated */
 r=await p.evaluate(()=>{$("#v-ops [data-cb35='linea']").click();const m=$("#modal");return {on:m.classList.contains("on"),w:who32(),no:!!m.querySelector(".rq35.no"),place:!!m.querySelector("#pl35"),red:m.querySelector("#bxG").classList.contains("r"),need:need35(SPECS.find(x=>x.id==="linea"))};});
-console.log(JSON.stringify(r));ok(r.on&&r.w==="b35:linea"&&r.no&&!r.place&&r.red,"Linea Bianca: blocked until Del Mare has a Head of Board");
+console.log(JSON.stringify(r));ok(r.on&&r.w==="b35:linea"&&r.no&&r.place&&r.red/* v238: the place can be chosen before the Head sits */,"Linea Bianca: blocked until Del Mare has a Head of Board");
 r=await p.evaluate(()=>{const n=(G.own||[]).length;buyNow35("linea","dtla",{});return (G.own||[]).length-n;});ok(r===0,"buyNow35 refuses without a Head");
 /* 4. the holding: co-founders, the trust, a Head of Board */
 r=await p.evaluate(()=>{$("#modal [data-ho35='dmi']").click();const w=who32(),st=STK32.length;const m=$("#modal");const sel=m.querySelectorAll("[data-fo35]").length,heads=m.querySelectorAll("[data-hb35$='|head']").length;return {w,st,sel,heads};});

@@ -5,7 +5,7 @@ Moved out of `HANDOVER.md` on 2026-12-10 (Session 71), verbatim. What every file
 
 | File | What it is | Edit rule |
 |---|---|---|
-| `GOLDEN_GLOBE.html` | THE game (single master, about 8.3 MB with its data). Name never changes. | Edit in place only (exact-string patches). Each version is a new block just before `boot();` at the end of the last game script. |
+| `GOLDEN_GLOBE.html` | THE game (single master, about 12 MB with its data). Name never changes. | Edit in place only (exact-string patches). Each version is a new block just before `boot();` at the end of the last game script. |
 | `GOLDEN_RULES.md` | The owner's most important rules and how he likes the file. | Read first. Adjust only when a rule is truly new or changed. |
 | `CLAUDE.md` | Short project rules: master file, architecture by name, invariants, verification, standing rules. | Keep short — it is re-read every step. |
 | `HANDOVER.md` | This file: where we are and what to do after each request. | Rewrite the header line, Open points and the text for the new chat. |

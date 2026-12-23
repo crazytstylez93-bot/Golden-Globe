@@ -30,15 +30,15 @@ r=await p.evaluate(()=>{const o=G.v52.own[0];G.ui.t52="sec";est52("o:"+o.id);con
 	ACT86.hire(o.id,"patrol");ACT86.hire(o.id,"strike");Object.values(hq86(o).tm).forEach(x=>x.d1=0);const after=st86(o);
 	ACT86.stance(o.id,"fort");const fort=st86(o);ACT86.stance(o.id,"war");const war=st86(o);ACT86.stance(o.id,"bal");
 	const n=G.crew.find(x=>crewStatus(x)!=="dead");ACT86.head(o.id,n);const hd=st86(o);
-	return {tab,our:/OUR HQ/.test(M.textContent),t1,b:before,a:after,fort,war,hd,head:hq86(o).head===n,slots:slots86(o),men:men86(o),wage:wage86(o)};});
+	return {tab,our:/OUR HQ/.test(M.textContent),t1,b:before,a:after,fort,war,hd,head:hq86(o).head===n,men:men86(o),wage:wage86(o)};});
 ok(r.tab&&r.our,"the HQ popup is the estate popup with a 🛡️ Security tab (kicker OUR HQ)");
 ok(r.t1.includes("door"),"HIRE in the popup stations a team");
 ok(r.a.d>r.b.d&&r.a.a>r.b.a,"teams on guard raise defence ("+r.b.d+" → "+r.a.d+") and attack ("+r.b.a+" → "+r.a.a+")");
 ok(r.fort.d>r.a.d&&r.fort.a<r.a.a&&r.war.a>r.a.a,"a Fortress stance trades attack for defence; a War base the other way");
 ok(r.head&&r.hd.d>=r.a.d,"a Head of Security is set ("+r.a.d+" → "+r.hd.d+")");ok(r.men>0&&r.wage>0,r.men+" men cost "+r.wage+" a month");
 await p.evaluate(()=>{G.ui.t52="sec";est52("o:"+G.v52.own[0].id);});await p.waitForTimeout(200);await shot("sec");
-r=await p.evaluate(()=>{const o=G.v52.own[3];const n=slots86(o);const ks=SEC86.filter(T=>o.L.tier>=T[10]).map(T=>T[0]);ks.forEach(k=>ACT86.hire(o.id,k));const got=teams86(o).length;ACT86.fire(o.id,teams86(o)[0]);return {n,got,after:teams86(o).length};});
-ok(r.got===r.n&&r.after===r.n-1,"an HQ holds as many teams as its class allows ("+r.n+"); SEND HOME frees a slot");
+r=await p.evaluate(()=>{const o=G.v52.own[3];const n=SEC86.length;SEC86.forEach(T=>ACT86.hire(o.id,T[0]));const got=teams86(o).length,k=teams86(o)[0];ACT86.hire(o.id,k);ACT86.hire(o.id,k);const c=()=>(hq86(o).tm[k]||{}).n||1,x=c();ACT86.fire(o.id,k);return {n,got,x,after:c()};});
+ok(r.got===r.n&&r.x===3&&r.after===2,"an HQ holds every class and several teams of one (v244: "+r.n+" classes, "+r.x+" of one); SEND HOME takes one");
 /* 4. the upgrades in groups */
 r=await p.evaluate(()=>{const o=G.v52.own[0];G.ui.t52="up";G.ui.ug86="def";est52("o:"+o.id);const M=$("#modal"),pn=M.querySelector(".pn52");
 	const g=UG86.map(x=>UP52.filter(U=>grp86(U[0])===x[0]).length);const fit=pn.scrollHeight<=pn.clientHeight+2;
@@ -70,7 +70,7 @@ r=await p.evaluate(()=>{const o=G.v52.own[0],w=wage86(o);let day=Math.floor(G.t)
 	return {w,paid:Math.round(c0-c1),n0,n1,out:OUT14.hq86};});
 ok(r.paid>=r.w&&r.out,"the wages are paid on the 1st ("+r.paid+" ≥ "+r.w+") under "+r.out);ok(r.n1<r.n0,"unpaid, a team leaves ("+r.n0+" → "+r.n1+")");
 /* 8. attack when needed: the quick reaction force and violent missions in LA */
-r=await p.evaluate(()=>{const o=G.v52.own[0];["strike","sicario","wheel"].forEach(k=>{if(!hq86(o).tm[k]&&teams86(o).length<slots86(o))ACT86.hire(o.id,k);});Object.values(hq86(o).tm).forEach(x=>{x.d1=0;x.off=0;});
+r=await p.evaluate(()=>{const o=G.v52.own[0];["strike","sicario","wheel"].forEach(k=>{if(!hq86(o).tm[k])ACT86.hire(o.id,k);});Object.values(hq86(o).tm).forEach(x=>{x.d1=0;x.off=0;});
 	const B=bestLA86(),V=v86Fix(G).v86,q0=V.n.qrf,own=(G.own||[])[0];let q=0;for(let i=0;i<20;i++){try{strikeBack({id:"zz"+i,own:own&&own.id,f:Object.keys(FAC).find(f=>FAC[f].kind==="gang"),k:"hit"},Math.floor(G.t));}catch(e){}}
 	const L=W.locs.find(x=>GEO.dist[x.dist]&&FAC[x.fac]);const R=riskOf("raid",{type:"loc",dist:L.dist,f:L.fac,id:L.id},[],"");const line=R.lines.some(x=>/Strike force/.test(x[0]));
 	return {a:B.a,q:V.n.qrf-q0,line,v:Math.min(V86.riskMax,Math.floor(B.a/V86.risk))};});

@@ -56,6 +56,8 @@ The roster gives all 555 the same rank (shot caller / OG), so no ranks were inve
 
 ## 5. The files
 
+- **Leave out number 411** (Andre “Cee” Watkins): in the game that seat is Marcus Carter, number 564.
+- `PROMPTS_556-598.md`: the 43 leaders found later: ten street leaders and the 33 second-in-commands of the syndicates (with their own start text).
 - `01_GANG_BOOK.md`: every gang with origin, colours, tattoos, dress, sign, weapons, behaviour and story.
 - `PROMPTS_…md`: the 555 prompts in batches of four.
 - `LOOK_TABLE.csv`: one line a person, to compare neighbours and to keep track.

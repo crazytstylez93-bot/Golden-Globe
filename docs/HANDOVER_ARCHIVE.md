@@ -856,3 +856,39 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 **Next:** the owner's four pieces of Session 74 are built (v133b the fixes · v134 depth · v135 Los Angeles 500 · v136 the California hubs 1,000). **v137 to v144 merged into `main` on the owner's word (Session 84):** every test passed at both heights first (the session note "Session 84" › Before the merge). **v145 to v151 merged the same way (Session 88, fifth part), v152 to v156 in Session 89 (sixth part: two repairs in place — a day's speed with 35 painted cities, the alert hold over the whole day).** **v157 in Session 90** (the battery at both heights first; three old test flaws found: `docs/OPEN_POINTS.md` › "Found in Session 90"). Before a merge: `BOTH=1 node run.js full`.
 
 **Also ready: whatever the owner names. Sessions A, B and C of the city plan (v126, v127, v128) and v129 are built and merged into `main`.** Ready by rows only: a new painted city (the owner's poster into `docs/reference/cities/` first), a new state (its page in `LATE127`; the engine fills it with about 400 people), the first new country (its page in `LATE127`; its language's page of names stands in `LATE129`, and the national offices are wide enough since v129). To judge after playing (v129: a seat given by word, the ready marks; v128: the links' numbers, the split of the 400; v125, v118b): `docs/OPEN_POINTS.md`.
+
+## The battery of Session 116 (moved here in Session 117)
+
+**Merged into `main` at the end of Session 116 (the owner's word, 2026-12-22): v223–v235.** **The full battery ran after it** (221 tests, both heights): two tests red at both heights (`v31`, `v35`: old checks) and four that passed only on the second try (`v44`, `v64`, `v66`, `v86`); all repaired and replayed on their seeds. One real bug came out: a birth on the 1st swallowed the monthly briefing. The repairs and the docs are in `main` too (the owner's word, 2026-12-23).
+
+**Session 116 in short** (each version: `python3 tools/codemap.py v228`; the longer lines: `docs/HANDOVER_ARCHIVE.md` › "v228–v235"):
+- **v223–v227:** disputes with consequences, demands and a bar, quarrels up the hierarchy, the don's word.
+- **v228–v229:** Respect and Influence (two purses); City Friends (City Hall, police, hospital, firemen, per city).
+- **v230–v231:** generations, second marriages, death of old age; tested for a hundred years.
+- **v232–v234:** the cathedral's table (thieves, advisers, the oath); the branch league, gifts clean or dirty; the rivals' league and the derby across the line.
+- **v235:** who they are — story, behaviour, origin, colours, tattoos, dress, sign and weapons in every gang's file (`LOOK235`; change a line in `tools/gangs/gangs_*.txt`, run `to_game.py`, never edit the data by hand).
+
+## The task of v241 (moved here in Session 117, built the same day)
+
+0. **v241, Part 2 of the owner's eight points (Session 117, answered 2026-12-23; start here).** His words, whole:
+   - *The map:* "Best area for a branch: the map shows in gold where a new building would earn most. I think we allready hit this when we build the upper part has the kind of where to build best. But i think we should on the left be able to select the Continent, country/State, city also next to that and when clicked on we get the map of said city with red to green opacity on a district and the % of the best locations and % of rivalry brands and nr. (make sure this is fully correct so we can take over spots."
+   - *Rival brands:* "I think there should be an automatic push from rivalry and as we make name we push them out, you can do this per district or per city (so we can take over their pands (small to large) and put our brand in it) we take over the personell and manager from them) i think this would be nice.... Depending on the type of branch you get more (like a funeral place has less competition then a pizza shop)."
+   - *How it is meant (the session's reading):* the build window gets a chooser at the left (continent → country or state → city) beside the list of best places; a click draws that city's map with every district from red to green, the % of the best place, and the number and share of rival buildings of that branch. The numbers must be the real ones: rivals are derived from the seed, only what we took over is stored. Per district or city our name pushes them out; a rival's building (small to large) can be taken over with its staff and manager and gets our sign. Fewer rivals for a funeral house than for a pizzeria. Read `pre238` / `best238` (what a place earns), `spec239` › 📍 THE AREA, `parts238` (a rival next door as a line of its own), and `python3 tools/codemap.py v238 v239 v240`.
+
+## v238 and v239 (moved here with v242, Session 117)
+
+**v239 (Session 117; work branch):** 287 campaigns and 483 specialities over the 23 branches, more for a larger branch; six kinds of good deed with a bonus of their own; specialities are switches with a monthly cost. A click on any building opens one window: picture, ledger with the total profit, ACTIVITIES, SPECIALITIES, SELL / BUILD, CLOSE / CANCEL; the ledger never grows. The best specialities for an area have a gold border; every level of a branch lifts all its buildings. Windows live (candles, neon, mist), with a switch in the Menu (`python3 tools/codemap.py v239`).
+
+**v238 (Session 117; work branch):** a business earns by its place; every branch has a name that grows from the street to the world, campaigns, a speciality, a flagship and outside clients; Holdings shows the heads as plates and a round icon opens its branch; building goes in two steps with a ledger and a first year; a click on a building opens what that place can do (4 to 12 options and 2 to 6 switches by size); the two paintings are in (`python3 tools/codemap.py v238`).
+
+## v240 and v241 (moved here with v243, Session 117)
+
+**v241 (Session 117; work branch) — Part 2 of the owner's eight points, all eight are built now:** 🗺️ THE CITY MAP (branch, continent, country or state, city; every quarter red to green with its % of the best place, the number and share of the rivals) and **99 rival brands**: about 10,800 buildings in 94 cities, fewer for a funeral house than for a pizzeria. Our name pushes them out by itself; PUSH HERE or IN THE WHOLE CITY helps for money; a building is taken over with its manager and staff and gets our sign (`python3 tools/codemap.py v241`).
+
+**v240 (Session 117; work branch) — Part 1 of the owner's eight points:** ★ USE THE BEST switches the gold specialities on, for one building or each building its own; a speciality belongs to a place now, never costs more than it brings and grows with time (+50 % after a year); two things a season for every branch (a stall that sells, a gift); one, two or three campaigns at a time by size; every gang leader's file tells the hair, clothes and ink of his portrait (`python3 tools/codemap.py v240`).
+
+## v237 and v242 (moved here with v244, Session 117)
+
+**v242 (Session 117; work branch) — the jobs, session 1 of 3: our raids and heists pay.** A place of theirs holds what the same place of ours holds, full by the power of the gang; 🔒 one to five locks; the honest profit; the plan board as he knows it with the crew as cars (a click opens the seats, ＋ another car) and a profit in the middle that moves with every click; the haul to click, FENCE or KEEP; fences, stamped kilos, the re-up day, the empty house, evidence rooms (`python3 tools/codemap.py v242`).
+
+**v237 (Session 117; work branch):** the owner's 266 emblems stand wherever an organisation's icon stood in front of its name, and large on the poster of its file; the POWER TIER bolts fit their ring (`python3 tools/codemap.py v237`). And 43 new prompts, 556–598, for every leader who had neither a picture nor a prompt: `docs/gang_prompts/PROMPTS_556-598.md` (**number 411 is left out**: that seat is Marcus Carter, 564).

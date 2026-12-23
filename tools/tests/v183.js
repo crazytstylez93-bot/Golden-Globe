@@ -14,8 +14,8 @@ const size=f=>{const b=fs.readFileSync(f);if(b.toString('ascii',0,4)!=='RIFF'||b
  if(t==='VP8X')return [1+b.readUIntLE(24,3),1+b.readUIntLE(27,3)];return null;};
 (async()=>{const H=+(process.env.H||1440);const b=await chromium.launch();let ok=0,bad=0;const T=(c,m)=>{if(c)ok++;else{bad++;console.log("FAIL "+m);}};
 const files=fs.readdirSync(DIR).filter(f=>/\.webp$/i.test(f)).map(f=>f.slice(0,-5)).sort();
-const wrong=files.filter(f=>{const z=size(path.join(DIR,f+'.webp'));return !z||z[0]!==1920||z[1]!==1080;});
-T(files.length>=74&&!wrong.length,"every picture is a 1920x1080 WebP ("+files.length+") "+wrong.join(","));
+const wrong=files.filter(f=>{const z=size(path.join(DIR,f+'.webp'));return !z||z[0]<1600||Math.abs(z[0]/z[1]-16/9)>.01/* v238: the two paintings of the owner came at 1672 x 941 */;});
+T(files.length>=74&&!wrong.length,"every picture is a 16:9 WebP, 1600 wide or more ("+files.length+") "+wrong.join(","));
 const js=fs.readFileSync(path.join(DIR,'pictures.js'),'utf8');const listed=JSON.parse(js.slice(js.indexOf('['),js.lastIndexOf(']')+1)).sort();
 T(JSON.stringify(listed)===JSON.stringify(files),"pictures.js lists exactly the folder (run python3 tools/pictures.py) "+files.length+" / "+listed.length);
 const ctx=await b.newContext({viewport:{width:2560,height:H}});const p=await ctx.newPage();const errs=[],failed=[],asked=[];
