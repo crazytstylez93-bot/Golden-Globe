@@ -81,12 +81,12 @@ r=await p.evaluate(()=>{const o={};const R=reg94().filter(T=>/_x147_/.test(T.id)
 	o.tip=(()=>{try{const h=linksTab121("Kingston");return /Home: \./.test(h)?"bad":/Shower Posse/.test(h)?"ok":"none";}catch(e){return e.message;}})();
 	save();return o;});
 T(r.raid===144&&r.raidC,"each of the 144 has a house that can be raided, in its town ("+r.raid+")");
-T(r.rel0===0&&r.rel1===7&&r.g===undefined,"its relation with us starts at 0 and is kept with the other small organisations ("+r.rel0+" → "+r.rel1+")");
+T(r.rel0<0&&r.rel1===r.rel0+7&&r.g===undefined,"its respect towards us starts low (v243) and is kept with the other small organisations ("+r.rel0+" → "+r.rel1+")");
 T(r.kp0===0&&r.kpN===97&&r.kp1==="x147_shower"&&r.kp2===7&&r.kp3==="x147_bello,x147_shower","the Kingpins room keeps its 97: an outfit of a farm town comes to the table when its relation has moved, when we have a building in its town, or when we ask it from its own page ("+r.kpN+" · "+r.kp1+" · Bari "+r.kp2+")");
 T(r.r0===0&&r.r1==="x147_shower"&&r.off0===0&&r.offN>50,"the rankings, the connections and the offers of a deal follow the same rule (offers from afar: "+r.off0+" of "+r.offN+")");
 T(r.tip==="ok","the city's links name its outfits, without an empty home line ("+r.tip+")");
 await p.reload();await boot();
 r=await p.evaluate(()=>{const c=document.querySelector("#modal .ch");if(c)c.click();document.querySelector("#modal").classList.remove("on");return {seed:G.seed,rel:relOf("x147_shower"),n:trees118b().o.x147_shower.ppl.length,v:typeof G.v147};});
-T(r.seed==="GG-t147"&&r.rel===7&&r.n===11&&r.v==="undefined","the save loads by itself: the relation is kept, the people are the same, and the version stores nothing ("+r.rel+")");
+T(r.seed==="GG-t147"&&r.rel<0&&r.n===11&&r.v==="undefined","the save loads by itself: the relation is kept, the people are the same, and the version stores nothing ("+r.rel+")");
 T(!errs.length,"no page error ("+errs.slice(0,2).join(" | ")+")");
 console.log("\nv147: "+ok+" passed, "+bad+" failed");await b.close();process.exit(bad?1:0);})();

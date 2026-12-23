@@ -89,8 +89,8 @@ await p.screenshot({path:path.resolve(__dirname,'shots/v167_panel_'+(process.env
 await p.evaluate(()=>{manage("ops","Street Fame");});await p.waitForTimeout(400);await p.screenshot({path:path.resolve(__dirname,'shots/v167_page_'+(process.env.H||1440)+'.png')});
 /* 10 */
 r=await p.evaluate(()=>{shut167();const o={},O=[...orgs34().values()],day=Math.floor(G.t),ko=open82;open82=()=>true;G.stash.gr=(G.stash.gr||0)+900;A167.length=0;
-	["gang","syn","biker"].forEach(k=>{const g=O.find(x=>okind167(x)===k&&heads167(x.id).length&&ok82(x,"sell"));const z={org:g&&g.id};if(g){const of=gen36(day,{org:g.id,side:"sell",prod:"gr"});
-		if(of){z.cr=of.cr167;z.t=of.crt167;z.row=/class="cr167"/.test(offRow82(of)[0])&&offRow82(of)[0].includes(CK167[k].ic);G.v36.off.push(of);z.acc=!!accept36(of.id,of.min);z.ct=(G.v167.ct||{})[g.id]===of.cr167;
+	["gang","syn","biker"].forEach(k=>{/* v243: a deal needs a connect */const g=O.find(x=>okind167(x)===k&&heads167(x.id).length);if(g){G.v204=G.v204||{};G.v204.in=G.v204.in||{};G.v204.in[g.id]={by:"Rafael Ortega",d:day,st:"open",until:day+900};cons243.c=null;}const z={org:g&&g.id};if(g){const of=gen36(day,{org:g.id,side:"sell",prod:"gr"});
+		if(of){z.cr=of.cr167;z.t=of.crt167;z.row=card243(of,0).includes(esc(short22(of.crn167)));G.v36.off.push(of);z.acc=!!accept36(of.id,of.min);z.ct=(G.v167.ct||{})[g.id]===of.cr167;
 			z.al=A167.some(a=>(a.title||"").includes("is our contact in the "+g.n));z.over=k!=="syn"||((G.v167.cr[of.cr167]||{}).over||[]).length>0;}}o[k]=z;});
 	const keep=V167.crown.p;V167.crown.p=1;const n0=G.v36.off.length,p0=P167().length;A167.length=0;tickCrown167(day+1);V167.crown.p=keep;open82=ko;
 	const N=G.v36.off.slice(n0);o.ref=N.length;o.via=N.every(x=>x.via167&&x.cr167&&!G.v167.cr[x.cr167]&&x.exp===day+1+V167.crown.exp);o.hush=P167().slice(p0).filter(x=>x.pf==="hush").length;o.al=A167.filter(a=>/wants in — through/.test(a.title||"")).length;

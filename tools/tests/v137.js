@@ -17,16 +17,16 @@ await p.evaluate(()=>{window.$n=t=>{const m=String(t).replace(/[,\s]/g,"").match
 
 console.log("1. a first deal with a gang or a club: one delivery of 1 to 10 kg");
 await days(12);
-r=await p.evaluate(()=>{const O=offers36().filter(o=>(org34o(o.org)||{}).kind!=="syn"),t=O.filter(o=>o.taste);return {n:O.length,t:t.length,rng:t.every(o=>o.min===1&&o.scale===10&&o.term===1),max:V82.tasteMax,id:(t.filter(o=>o.side==="buy").sort((a,b)=>a.ppk-b.ppk)[0]||{}).id};});
-T(r.t>=3&&r.rng&&r.max===10,`the first offers of gangs and clubs run from 1 to 10 kg, one delivery (${r.t} of ${r.n})`);
+r=await p.evaluate(()=>{for(let i=0;i<60&&offers36().filter(o=>o.taste&&(org34o(o.org)||{}).kind!=="syn").length<3;i++)fill36(Math.floor(G.t),1);/* no luck: three first deals wait */const O=offers36().filter(o=>(org34o(o.org)||{}).kind!=="syn"),t=O.filter(o=>o.taste);return {n:O.length,t:t.length,rng:t.every(o=>o.min===1&&o.scale===10&&!o.term&&!o.end),max:V82.tasteMax,id:(t.filter(o=>o.side==="buy").sort((a,b)=>a.ppk-b.ppk)[0]||{}).id};});
+T(r.t>=3&&r.rng&&r.max===10,`the first offers of gangs and clubs run from 1 to 10 kg a month (v243) (${r.t} of ${r.n})`);
 const OID=r.id;
 r=await p.evaluate(id=>{G.cash=5e6;sheet36(id);const m=document.querySelector("#modal"),k=m.querySelector("#kg36"),o=G.v36.off.find(x=>x.id===id);const a={min:+k.min,max:+k.max,dis:k.disabled,head:m.querySelector(".head p").textContent,lab:k.closest(".bar82").querySelector("label").textContent,pill:(m.querySelector(".tm82 .pill")||{}).textContent,taste:/\btaste\b/i.test(m.textContent)};
 	const read=()=>{const C=[...m.querySelectorAll("#sp137 .or82.sp137>div")].map(d=>[d.querySelector("span").textContent,d.querySelector("b").textContent]);return {C,tt:m.querySelector("#tt82").textContent,p:m.querySelector("#sp137 p").textContent,h:m.querySelector("#sp137 h4").textContent};};
-	a.s1=read();k.value=7;k.dispatchEvent(new Event("input",{bubbles:true}));a.s7=read();a.kg=o._kg;a.pp=o._pp;const S=split137(o.prod,o.tier,7,o._pp,far36(o)?SHIP36:0);a.S=S;const pop=m.querySelector(".pop").getBoundingClientRect();a.bot=Math.round(pop.bottom);a.ih=innerHeight;a.sw=m.querySelector(".pop").scrollHeight-m.querySelector(".pop").clientHeight;
+	a.s1=read();k.value=7;k.dispatchEvent(new Event("input",{bubbles:true}));a.s7=read();a.kg=o._kg;a.pp=o._pp;const S=split137(o.prod,o.tier,7,o._pp,far36(o)?SHIP36:0,drop243(o));a.S=S;const pop=m.querySelector(".pop").getBoundingClientRect();a.bot=Math.round(pop.bottom);a.ih=innerHeight;a.sw=m.querySelector(".pop").scrollHeight-m.querySelector(".pop").clientHeight;
 	const sp=m.querySelector("#sp137").getBoundingClientRect(),nb=m.querySelector(".nb82").getBoundingClientRect();a.in=sp.right<=nb.right+1&&sp.left>=nb.left-1;a.cellsFit=[...m.querySelectorAll("#sp137 .or82>div")].every(d=>d.scrollWidth<=d.clientWidth+1);return a;},OID);
 T(r.min===1&&r.max===10&&!r.dis,"the sheet's kilo bar runs from 1 to 10 — "+r.lab.replace(/\s+/g," ").trim());
-T(/first deal: one delivery of 1 to 10/.test(r.head)&&/first deal/.test(r.pill||"")&&!r.taste,"the sheet calls it a first deal, one delivery — the word 'taste' is gone");
-T(r.s1.C.length===6&&/^Once: 1 /.test(r.s1.tt)&&/^Once: 7 /.test(r.s7.tt),"the bar moves the sum: "+r.s7.tt.slice(0,60));
+T(/first deal: 1 to 10 kg a month/.test(r.head)&&/no end date/.test(r.pill||"")&&!r.taste,"the sheet calls it a first deal, every month (v243) — the word 'taste' is gone");
+T(r.s1.C.length===6&&/^Each month: 1 /.test(r.s1.tt)&&/^Each month: 7 /.test(r.s7.tt),"the bar moves the sum: "+r.s7.tt.slice(0,60));
 {const v=r.s7.C.map(c=>c[1]),lab=r.s7.C.map(c=>c[0]).join(" | ");const n=await p.evaluate(v=>v.map(window.$n),v);const cut=isNaN(n[3])?0:n[3];
 T(/YOU PAY/.test(lab)&&/THE STREET PAYS/.test(lab)&&/CREWS KEEP · 45%/.test(lab)&&/LEFT FOR LA CATTEDRALE/.test(lab)&&/LEFT A KILO/.test(lab),"the split names the buying price, the street, the crews' cut and what is left for La Cattedrale — "+lab);
 T(n[0]===-r.S.buy&&n[1]===r.S.street&&n[2]===-r.S.crew&&n[4]===r.S.left&&Math.abs(n[1]+n[2]+cut+n[0]-n[4])<=3,`the cards add up: ${v[1]} ${v[2]} ${v[3]} ${v[0]} = ${v[4]}`);
@@ -34,27 +34,27 @@ T(n[0]===-r.S.buy&&n[1]===r.S.street&&n[2]===-r.S.crew&&n[4]===r.S.left&&Math.ab
 T(Math.abs(r.S.house-r.S.street*.55)<=2&&r.S.left===r.S.house-r.S.renta-r.S.ranks-r.S.buy,"the house's share is 55% of the street; left = the house's share − renta − ranks − the buying price");}
 T(r.bot<=r.ih&&r.sw<=1&&r.in&&r.cellsFit,`the sheet with the split fits the window (bottom ${r.bot} of ${r.ih})`);
 T(/No corner crew sells .* yet/.test(r.s7.p)&&/THE SPLIT/.test(r.s7.h),"with no crew it says so: "+r.s7.p.slice(0,90));
-r=await p.evaluate(id=>{const n=G.v36.ord.length,o=G.v36.off.find(x=>x.id===id);o.ppk=o.p0;const d=accept36(id,7,o._tm);document.querySelector("#modal").classList.remove("on");return {more:G.v36.ord.length===n+1,kg:d&&d.kg,term:d&&d.term,note:(G.v36.log[0]||{}).t};},OID);
-T(r.more&&r.kg===7&&r.term===1&&/first deal: one delivery/.test(r.note||""),"7 kg taken: one delivery, then they come back — "+r.note);
+r=await p.evaluate(id=>{const n=G.v36.ord.length,o=G.v36.off.find(x=>x.id===id);o.ppk=o.p0;const d=accept36(id,7);document.querySelector("#modal").classList.remove("on");return {more:G.v36.ord.length===n+1,kg:d&&d.kg,term:d&&d.term,note:(G.v36.log[0]||{}).t};},OID);
+T(r.more&&r.kg===7&&!r.term&&/last day of every month, until we stop it/.test(r.note||""),"7 kg taken: every month until we stop it — "+r.note);
 await shut();
 
 console.log("2. the ask and the Deal Book page");
 r=await p.evaluate(()=>{const org=[...orgs34().values()].find(o=>o.kind==="gang"&&fresh82(o)&&ok82(o,"buy")&&!G.v36.off.some(x=>x.org===o.id&&x.want));if(!org)return null;askRaw82(org.id,{});const m=document.querySelector("#modal"),k=m.querySelector("#akk82"),a={min:+k.min,max:+k.max,lab:k.closest(".bar82").querySelector("label").textContent,tt:m.querySelector(".ak82 .tt36").textContent,sp:(m.querySelector(".ak137")||{}).textContent||"",bot:Math.round(m.querySelector(".pop,.p62").getBoundingClientRect().bottom),ih:innerHeight};
 	const of=do82("ask",org.id,"buy",m.querySelector("[data-ak82^='prod|'].on").dataset.ak82.split("|")[1],0,6);a.of=of&&{min:of.min,scale:of.scale,taste:of.taste};m.classList.remove("on");return a;});
-T(r&&r.min===1&&r.max===10&&/KILOS, ONCE/.test(r.lab)&&/one delivery: 1 to 10/.test(r.tt),"asking a gang we never dealt with: 1 to 10 kg, once");
+T(r&&r.min===1&&r.max===10&&/KILOS A MONTH/.test(r.lab)&&/is small: 1 to 10/.test(r.tt),"asking a gang we never dealt with: 1 to 10 kg a month");
 T(r&&/left for La Cattedrale/.test(r.sp)&&/the crews keep/.test(r.sp)&&r.bot<=r.ih,"the ask shows the split of a kilo at the list price: "+(r?r.sp.slice(0,110):""));
 T(r&&r.of&&r.of.min===1&&r.of.scale===6&&r.of.taste===1,"an ask for 6 kg puts a first deal of up to 6 kg on the table");
 await go("fin","Deal Book");
-r=await p.evaluate(()=>{const v=document.querySelector("#v-fin");return {taste:/\btastes?\b/i.test(v.textContent),first:/First deals waiting/.test(v.textContent)&&/🤝 first deal/.test(v.textContent),tel:v.querySelectorAll(".tel25").length,lot:v.querySelectorAll(".tel25 .lot137").length,sp:v.querySelectorAll(".tel25 .sp137t").length,tut:/Every buy shows its split/.test(TUTOR["fin|The Plug"])&&/1 to 10 kg/.test(TUTOR["fin|The Plug"])};});
+r=await p.evaluate(()=>{const v=document.querySelector("#v-fin");return {taste:/\btastes?\b/i.test(v.textContent),first:/First deals waiting/.test(v.textContent)&&/🤝 a first deal/.test(v.textContent),tel:v.querySelectorAll(".tel25").length,lot:v.querySelectorAll(".tel25 .lot137").length,sp:v.querySelectorAll(".tel25 .sp137t").length,tut:/Every buy shows its split/.test(TUTOR["fin|The Plug"])&&/1 to 10 kg/.test(TUTOR["fin|The Plug"])};});
 T(!r.taste&&r.first&&r.tut,"the Deal Book speaks of first deals, not tastes; the ⓘ text explains the split and the numbers");
 T(await over()<=1,"the Deal Book fits one view");
 
 console.log("3. a first lot by telegram: whole kilos, − and +, the split on the card");
 r=await p.evaluate(()=>{const O=offers24(),f=O.filter(o=>o.taste&&o.side==="buy");return {n:O.length,f:f.length,int:f.every(o=>Number.isInteger(o.kg)&&o.kg>=1&&o.kg<=10&&o.kg===lot137(o)),kgs:f.map(o=>o.kg).join(","),same:JSON.stringify(offers24().map(o=>o.kg))===JSON.stringify(O.map(o=>o.kg))};});
 T(r.f>=2&&r.int&&r.same,`a supplier who does not know us names a lot of whole kilos between 1 and 10 (${r.kgs})`);
-T((await p.evaluate(()=>{const v=document.querySelector("#v-fin");return v.querySelectorAll(".tel25").length&&v.querySelectorAll(".tel25 .lot137").length===offers24().filter(o=>o.l137&&!isSyn82(o.sup)).length&&v.querySelectorAll(".tel25 .sp137t").length>=1;})),"every first lot's card has − and + and the split");
-r=await p.evaluate(()=>{const o=offers24().filter(o=>o.l137&&!isSyn82(o.sup)&&o.kg>1&&o.kg<10)[0]||offers24().filter(o=>o.l137&&!isSyn82(o.sup))[0];window.TID=o.id;const card=()=>[...document.querySelectorAll("#v-fin .tel25")].find(c=>c.querySelector(`[data-ac24="${o.id}"]`));const rd=()=>{const c=card();return {kg:c.querySelector(".lot137 b").textContent,cost:window.$n(c.querySelector(".tc25:not(.tc137) b").textContent),rows:[...c.querySelectorAll(".tc137")].map(x=>[x.querySelector("span").textContent,window.$n(x.querySelector("b").textContent)]),fit:c.scrollWidth<=c.clientWidth+1};};
-	const a={k0:o.kg,price:o.price,c0:rd()};const up=o.kg<10?1:-1;card().querySelector(`[data-lot137="${o.id}|${up}"]`).click();a.up=up;a.c1=rd();a.k1=offers24().find(x=>x.id===o.id).kg;a.S=split137(o.prod,o.pur,a.k1,o.price,0);return a;});
+T((await p.evaluate(()=>{const v=document.querySelector("#v-fin");return v.querySelectorAll(".tel25").length&&v.querySelectorAll(".t243 .k243").length===v.querySelectorAll(".t243").length&&v.querySelectorAll(".t243 .c243").length>=1;})),"every first lot's card has − and + and the split");
+r=await p.evaluate(()=>{const o=offers24().filter(o=>o.l137&&!isSyn82(o.sup)&&o.kg>1&&o.kg<10)[0]||offers24().filter(o=>o.l137&&!isSyn82(o.sup))[0];window.TID=o.id;const card=()=>[...document.querySelectorAll("#v-fin .tel25")].find(c=>c.dataset.c243===o.id);const rd=()=>{const c=card();return {kg:c.querySelector(".k243 b").textContent,cost:window.$n(c.querySelector(".t243t b").textContent),rows:[...c.querySelectorAll(".r243")].map(x=>[x.querySelector("span").textContent,window.$n(x.querySelector("b").textContent)]),fit:c.scrollWidth<=c.clientWidth+1};};
+	const a={k0:o.kg,price:o.price,c0:rd()};const up=o.kg<10?1:-1;card().querySelector(`[data-kg243="${o.id}|${up}"]`).click();a.up=up;a.c1=rd();a.k1=offers24().find(x=>x.id===o.id).kg;a.S=split137(o.prod,o.pur,a.k1,o.price,0,tdrop243(o));return a;});
 T(r.k1===r.k0+r.up&&r.c1.kg===r.k1+" kg"&&r.c1.cost===r.k1*r.price,`a click on ${r.up>0?"+":"−"} makes it ${r.c1.kg} and the cost follows (${r.c0.cost} → ${r.c1.cost})`);
 {const R=Object.fromEntries(r.c1.rows);T(R["The street pays"]===r.S.street&&R["The crews keep"]===-r.S.crew&&R["Left for La Cattedrale"]===r.S.left&&r.c1.fit,"the card's split: the street pays "+R["The street pays"]+", the crews keep "+(-R["The crews keep"])+", left for La Cattedrale "+R["Left for La Cattedrale"]);}
 T(await over()<=1,"… and the page still fits one view");
@@ -65,7 +65,7 @@ T(r.more&&r.kg===r.want&&r.gone,"TAKE IT takes the kilos chosen ("+r.kg+" kg)");
 for(let i=0;i<60&&await p.evaluate(()=>offers24().filter(x=>x.l137&&!isSyn82(x.sup)).length)<2;i++)await days(1);
 r=await p.evaluate(()=>{const o={},D=dl24(),keep=JSON.stringify(D.deals),c0=G.cash,b0=G.bank,d0=G.dirty;D.deals.forEach(d=>{if(d.side==="buy")d.st="done";});G.cash=0;G.bank=0;G.dirty=0;const L=offers24().filter(x=>x.l137&&!isSyn82(x.sup));const a=L[0],b=L[1];
 	setLot137(a.id,-9);setLot137(b.id,-9);setLot137(b.id,1);const A=offers24().find(x=>x.id===a.id),B=offers24().find(x=>x.id===b.id);o.fa=front137(A);o.fb=front137(B);manage("fin","Deal Book");
-	const card=id=>[...document.querySelectorAll("#v-fin .tel25")].find(c=>c.querySelector(`[data-ac24="${id}"]`));o.note=!!card(a.id).querySelector(".fr137");o.green=card(a.id).querySelector("[data-ac24]").classList.contains("g");o.red=card(b.id).querySelector("[data-ac24]").classList.contains("r");
+	const card=id=>[...document.querySelectorAll("#v-fin .tel25")].find(c=>c.dataset.c243===id);o.note=!!card(a.id).querySelector(".fr137");o.green=card(a.id).querySelector("[data-tk243]").classList.contains("g");o.red=card(b.id).querySelector("[data-tk243]").classList.contains("r");
 	const n=D.deals.length;accept24(b.id);o.refused=D.deals.length===n;accept24(a.id);o.took=D.deals.length===n+1&&D.deals[D.deals.length-1].kg===1;const C=offers24().find(x=>x.l137&&x.id!==a.id&&x.id!==b.id);if(C){setLot137(C.id,-9);o.second=front137(offers24().find(x=>x.id===C.id));}else o.second=false;
 	D.deals.length=0;JSON.parse(keep).forEach(d=>D.deals.push(d));G.cash=c0;G.bank=b0;G.dirty=d0;return o;});
 T(r.fa&&!r.fb&&r.note&&r.green&&r.red,"with no money a first lot of 1 kg is handed over on trust (the card says so); 2 kg ask for the cash");
@@ -79,7 +79,7 @@ r=await p.evaluate(()=>{const o={};G.lines=G.lines||[];const d=LA_OWN()[0].dist;
 T(r.A.n===1&&r.A.pur===1&&r.A.cap===3&&r.A.street===3*140000,"the street pays for the cut our crews sell (one crew at the second purity: "+r.A.street+" for 3 kg)");
 T(r.A.renta===Math.round(r.A.house*r.rr)&&r.B.ranks===Math.round(r.B.house*.05)&&r.B.left===r.A.left-r.B.ranks,`renta ${Math.round(r.rr*100)}% of the house's share where La Eme holds the street; a lieutenant takes 5% (${r.B.ranks})`);
 T(r.L.lv===LV3&&r.L.street===Math.round(r.A.street*(1+LV3))&&r.L.left>r.A.left,"a crew at level 3 sells the same kilo for 30% more: the street pays "+r.L.street);
-T(/Your 1 Cocaine crew moves 3 kg a month: this lot lasts about 2 months/.test(r.txt)&&/Counted at/.test(r.txt),"a lot of 6 kg: "+r.txt.replace(/\s+/g," ").match(/Your 1 [^.]*\./)[0]);
+T(/Your 1 Cocaine crew moves 3 kg a month: 3 kg a month stay in the stash/.test(r.txt)&&/Counted at/.test(r.txt),"a lot of 6 kg: "+r.txt.replace(/\s+/g," ").match(/Your 1 [^.]*\./)[0]);
 T(/No corner crew stands in between/.test(r.sell)&&/200,000/.test(r.sell),"a sale says the whole sum is La Cattedrale's");
 T(r.pk.join()==="250000,500000,750000,1000000"&&Math.abs(r.need-120000/250000*7/30)<1e-9&&r.F.street===250000&&r.F.left>0,"a kilo of fentanyl is the price list's pills (250,000 at $1): a crew needs "+r.need.toFixed(3)+" kg a week and a kilo leaves "+r.F.left);
 

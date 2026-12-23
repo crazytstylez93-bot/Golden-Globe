@@ -33,9 +33,9 @@ r=await p.evaluate(()=>{const A=prjAll().map(x=>x.p).filter(p=>{const ph=prjPhas
 T(r.got>0&&r.got===r.shown,`an open project pays its ${r.y}% a year: ${r.got} a month, as shown (${r.shown})`);
 /* 4 */
 r=await p.evaluate(()=>{const o=offers24().find(x=>x.side==="buy"&&isSyn82(x.sup))||offers24().find(x=>x.side==="buy");if(!o)return null;const k0=G.stash[o.prod]||0;accept24(o.id);document.querySelector("#modal").classList.remove("on");
-	const D=dl24(),d=D.deals[D.deals.length-1];const M=document.querySelector("#modal");for(let i=0;i<20&&d.left===o.drops;i++){G.t+=1;dayTick(Math.floor(G.t));M.classList.remove("on");}
+	const D=dl24(),d=D.deals[D.deals.length-1];const M=document.querySelector("#modal");for(let i=0;i<20&&!(d.owed>0)&&!d.why;i++){G.t+=1;dayTick(Math.floor(G.t));M.classList.remove("on");}
 	return {kg:o.kg,price:o.price,drops:o.drops,left:d.left,got:(G.stash[o.prod]||0)-k0,owed:d.owed,why:d.why||""};});
-T(r&&r.left===r.drops-1&&(r.got===r.kg||/gone/.test(r.why))&&r.owed===r.kg*r.price,r?`the Plug: the first drop ${r.got===r.kg?"brings "+r.got+" kg":"was lost at the pickup (the debt stays, as the game says)"} and bills ${r.owed} (${r.kg} kg × ${r.price})`:"no Plug offer");
+T(r&&(r.owed>0||/gone/.test(r.why))&&(r.got===r.kg||/gone/.test(r.why))&&r.owed===r.kg*r.price,r?`the Plug: the first drop ${r.got===r.kg?"brings "+r.got+" kg":"was lost at the pickup (the debt stays, as the game says)"} and bills ${r.owed} (${r.kg} kg × ${r.price})`:"no Plug offer");
 /* 5 */
 r=await p.evaluate(()=>{const M=document.querySelector("#modal");const LA=DISTRICTS.filter(d=>GEO.dist[d.id]);
 	const S=SPECS.find(x=>x.k==="trap"&&x.grp==="b17")||SPECS.find(x=>x.k==="trap");let h=null;for(const d of LA){try{if(specFits(S,d)[0]&&freeSlots(d,"trap")){buyBuilding(S.id,d.id);h=G.own[G.own.length-1];h.ready=0;break;}}catch(e){}}

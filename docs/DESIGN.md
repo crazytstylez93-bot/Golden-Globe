@@ -1582,3 +1582,14 @@ Nobody hits us for being there. **A gang answers what we take from it** — our 
 - **The empty house** (trap and count houses in Los Angeles): burn it (twice as long out, more fear, more heat), leave it, keep it (landlord and papers; the corner crew may stay; opinion −15). No answer in three days leaves it.
 - **The market:** a big haul makes that drug up to 14 % dearer in its city, a big sale cheaper; it fades by 6 % a day.
 - **Evidence rooms:** ten new heists; what the police took from us lies there; a clean job thins the thickest file of our own cases.
+
+## v243 — the gangs and the table (Session 117)  [DECIDED by the owner; every number PROPOSED]
+- **Respect towards us** (−100 to 100) is the one word for how an organisation sees us. Start: a gang −12 to −38, a club −15 to −41, a cartel −20 to −46 by its power; the Los Angeles gangs as before.
+- **The connect:** somebody of theirs we met, a word put behind us (🤝 VOUCH, v204), a contact (v167), a leader we sat with; or respect 10. Without it nobody deals. The Underworld name sets the rung of a cartel, it opens no door.
+- **The grudge** (0–100): 6 of every 10 points of respect lost stay as a grudge, row by row, and fade over 360 days. Gifts and good talks take some off. At 60 every deal stops.
+- **What they know:** a found place counts whole, a known person half.
+- **The rat** tells both numbers and warns ahead: a District Crown 10 days, a set commander 8, a flipped set 6, a lieutenant or a contact 5, a prisoner or a man of a local house 3.
+- **A deal** has no end date. It runs on the last day of the month; it stops by our hand, at respect −60, at a grudge of 60, in a war, or after two missed months. Three clean months (two for a first deal) count as one deal done and bring an offer for more.
+- **Behind the boss's back:** 35 in 100 that the contact goes on after a stop, 12 in 100 a month that he offers by himself; 15 in 100 a month that the boss finds out: the contact is dead, the deal gone, respect −15, and nobody there tries it for a year.
+- **The split** reads the crews of the drop-off house: their average level, renta and ranks; what they can move a month; what stays in the stash. No crew there: all our crews. It is a guide, the week of a crew decides what it really sells.
+- **The table:** at most four across, shot-callers only; a guest 34 months in 100, only when there is a deal, an offer or a grudge.

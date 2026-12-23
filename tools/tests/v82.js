@@ -47,19 +47,19 @@ await go("under","Connections Board");r=await p.evaluate(()=>{const L=[...docume
 ok(r.n>=3&&r.left&&r.on0,"the Connections Board has the cartel list at the left ("+r.n+")");ok(r.ch&&r.on1,"a click on a cartel draws its own board");ok(await over()<=1,"… in one view");
 
 /* 4. the deals: tastes, end dates, the come-back, the bars */
-r=await p.evaluate(()=>{G.t=Math.floor(G.t);for(let i=0;i<12;i++){G.t+=1;dayTick(G.t);}$("#modal").classList.remove("on");STK32.length=0;const O=offers36(),org=o=>org34o(o.org)||{},cart=O.filter(o=>org(o).kind==="syn"),small=O.filter(o=>org(o).kind!=="syn");
-	return {n:O.length,cart:cart.length,taste:small.filter(o=>o.taste).length,tkg:small.filter(o=>o.taste).every(o=>o.min<=1.01&&o.scale>=1&&o.scale<=10.01),sell:O.filter(o=>o.side==="sell").length,des:designer82().length,term:O.every(o=>o.term>=1),un:Math.round(repUnder().earned)};});
-ok(r.n>=3&&r.taste>=3&&r.tkg,`the first offers of gangs and clubs are first deals of 1 to 10 kg, once (v137; ${r.taste} of ${r.n})`);ok(r.cart===0,"no cartel deals at the start (the Underworld name gates them) — "+r.cart);ok(r.sell===0&&r.des===0,"nobody buys from us before a designer drug is researched");ok(r.term,"every offer has a term");
-r=await p.evaluate(()=>{const o=offers36().filter(x=>x.side==="buy"&&x.taste).sort((a,b)=>a.ppk-b.ppk)[0];window.OID=o.org;const n=G.v36.ord.length;accept36(o.id,o.min);$("#modal").classList.remove("on");STK32.length=0;const d=G.v36.ord[G.v36.ord.length-1];return {more:G.v36.ord.length===n+1,end:d&&d.end,day:Math.floor(G.t),term:d&&d.term,org:o.org};});
-ok(r.more&&r.end>r.day,"an accepted taste becomes a running deal with a fixed end date (day "+r.end+")");
+r=await p.evaluate(()=>{G.t=Math.floor(G.t);for(let i=0;i<12;i++){G.t+=1;dayTick(G.t);}$("#modal").classList.remove("on");STK32.length=0;for(let i=0;i<60&&offers36().filter(o=>o.taste&&(org34o(o.org)||{}).kind!=="syn").length<3;i++)fill36(Math.floor(G.t),1);/* no luck: three first deals wait */const O=offers36(),org=o=>org34o(o.org)||{},cart=O.filter(o=>org(o).kind==="syn"),small=O.filter(o=>org(o).kind!=="syn");
+	return {n:O.length,cart:cart.length,taste:small.filter(o=>o.taste).length,tkg:small.filter(o=>o.taste).every(o=>o.min<=1.01&&o.scale>=1&&o.scale<=10.01),sell:O.filter(o=>o.side==="sell").length,des:designer82().length,term:O.every(o=>!o.term&&!o.end),un:Math.round(repUnder().earned)};});
+ok(r.n>=3&&r.taste>=3&&r.tkg,`the first offers of gangs and clubs are first deals of 1 to 10 kg (v137; ${r.taste} of ${r.n})`);ok(r.cart===0,"no cartel deals at the start (nobody of ours knows them, v243) — "+r.cart);ok(r.sell===0&&r.des===0,"nobody buys from us before a designer drug is researched");ok(r.term,"no offer has a term (v243)");
+r=await p.evaluate(()=>{const o=offers36().filter(x=>x.side==="buy"&&x.taste).sort((a,b)=>a.ppk-b.ppk)[0];window.OID=o.org;const n=G.v36.ord.length;accept36(o.id,o.min);$("#modal").classList.remove("on");STK32.length=0;const d=G.v36.ord[G.v36.ord.length-1];return {more:G.v36.ord.length===n+1,end:d&&d.end,nx:dateOf(next243(d)+1).d,org:o.org};});
+ok(r.more&&!r.end&&r.nx===1,"an accepted first deal runs without an end date, next on the last day of the month (v243)");
 await p.evaluate(()=>{window.TB=0;const _t=table82;table82=function(){window.TB++;return _t.apply(this,arguments);};});
-await days(r.end-r.day+3);
-r=await p.evaluate(()=>{const id=window.OID,A=asks82(),a=A.find(x=>x.org===id);return {done:(G.v82.done||{})[id]||0,run:G.v36.ord.some(o=>o.org===id),ask:a&&{kg:a.askKg||a.scale,min:a.min,term:a.term,id:a.id},need:needsAll64().some(n=>String(n.id).startsWith("tb82")),tb:window.TB};});
-ok(r.done===1&&!r.run,"the deal ends on its date and counts as one done");ok(r.ask&&r.ask.kg>1,"they come back to the table with a bigger ask — "+JSON.stringify(r.ask));ok(r.need||r.tb>0,"… as a popup and as a Needs card");
-if(r.ask){const id=r.ask.id;r=await p.evaluate(id=>{$("#modal").classList.remove("on");STK32.length=0;sheet36(id);const pop=$("#modal .pop"),R=[...document.querySelectorAll("#modal input[type=range]")];const o=G.v36.off.find(x=>x.id===id);const low=prop82(id,o.min,Math.round(o.p0*.3),o.term);
+await p.evaluate(()=>{addRel82(org34o(window.OID),25);});for(let i=0;i<60&&!(await p.evaluate(()=>(G.v82.done||{})[window.OID]||0));i++)await days(1);
+r=await p.evaluate(()=>{const id=window.OID,A=asks82(),a=A.find(x=>x.org===id);return {done:(G.v82.done||{})[id]||0,run:G.v36.ord.some(o=>o.org===id),ask:a&&{kg:a.askKg||a.scale,min:a.min,id:a.id},need:needsAll64().some(n=>String(n.id).startsWith("tb82")),tb:window.TB};});
+ok(r.done>=1&&r.run,"clean months count as a deal done, and it runs on");ok(r.ask&&r.ask.kg>1,"they offer a bigger deal — "+JSON.stringify(r.ask));ok(r.need||r.tb>0,"… as a popup and as a Needs card");
+if(r.ask){const id=r.ask.id;r=await p.evaluate(id=>{$("#modal").classList.remove("on");STK32.length=0;sheet36(id);const pop=$("#modal .pop"),R=[...document.querySelectorAll("#modal input[type=range]")];const o=G.v36.off.find(x=>x.id===id);const low=prop82(id,o.min,Math.round(o.p0*.3));
 	return {on:$("#modal").classList.contains("on"),bars:R.length,ch:!!document.querySelector("#modal .ch82"),low,left:(G.v36.off.find(x=>x.id===id)||{}).tr};},id);
-	ok(r.on&&r.bars>=2&&r.ch,"the deal sheet bargains with bars (price, kilos, the end date) and shows the chance — "+r.bars+" bars");ok(r.low==="no"||r.low==="gone","an insulting price is refused ("+r.low+")");
-	r=await p.evaluate(id=>{const o=G.v36.off.find(x=>x.id===id);if(!o)return {skip:1};const n=G.v36.ord.length;const res=prop82(id,o.min,Math.round(o.p0*1.15),o.term);return {res,more:G.v36.ord.length>n,gone:!G.v36.off.some(x=>x.id===id)};},id);
+	ok(r.on&&r.bars>=2&&r.ch,"the deal sheet bargains with bars (price, kilos) and shows the chance — "+r.bars+" bars");ok(r.low==="no"||r.low==="gone","an insulting price is refused ("+r.low+")");
+	r=await p.evaluate(id=>{const o=G.v36.off.find(x=>x.id===id);if(!o)return {skip:1};const n=G.v36.ord.length;const res=prop82(id,o.min,Math.round(o.p0*1.15));return {res,more:G.v36.ord.some(x=>x.org===o.org),gone:!G.v36.off.some(x=>x.id===id)};},id);
 	ok(r.skip||r.res==="ok"&&r.more||r.res==="no"||r.res==="gone","a generous price is taken or counted as a round ("+(r.res||"skipped")+")");}
 await closeAll();
 /* the two pages */
@@ -83,7 +83,7 @@ ok(r.dis||r.on&&r.ask,"ASK FOR A MONTHLY DEAL opens the ask (product, purity, ki
 await go("under","Kingpins");
 r=await p.evaluate(()=>{const v=$("#v-under"),id=window.RID,b=v.querySelector('.mv82[data-mv82^="threat|"]'),r0=rel34(org34o(id))||0;if(!b||b.disabled)return {dis:1};b.click();return {r0,r1:rel34(org34o(id))||0,log:(G.v82.log||[]).length};});
 ok(r.dis||r.r1<r.r0,"a threat cools it ("+r.r0+" → "+r.r1+")");
-r=await p.evaluate(()=>{const o=[...orgs34().values()].find(o=>o.kind==="gang"&&o.fac);const n0=G.v36.off.length;ACT82.ask(o.id,"buy",(goods82(o,"buy")||["coke"])[0]||"coke",0,3);$("#modal").classList.remove("on");STK32.length=0;const of=G.v36.off[G.v36.off.length-1];return {more:G.v36.off.length>n0,org:of&&of.org===o.id,ask:of&&of.ask};});
+r=await p.evaluate(()=>{const o=[...orgs34().values()].find(o=>o.kind==="gang"&&o.fac&&ok82(o,"buy"));const n0=G.v36.off.length;ACT82.ask(o.id,"buy",(goods82(o,"buy")||["coke"])[0]||"coke",0,3);$("#modal").classList.remove("on");STK32.length=0;const of=G.v36.off[G.v36.off.length-1];return {more:G.v36.off.length>n0,org:of&&of.org===o.id,ask:of&&of.ask};});
 ok(r.more&&r.org,"an ask at the table makes an offer in the Deal Book at once");
 
 /* 6. Affiliates: the smallest gangs first, the muscle */
@@ -147,9 +147,9 @@ for(const [t,s] of [["under","Street War"],["under","The Table"],["under","Motor
 await closeAll();await p.click('#tabs button[data-tab="map"]');await p.waitForTimeout(300);await p.click('#tabs button[data-tab="under"]');await p.waitForTimeout(500);r=await where();ok(r.startsWith("under|Streets|Criminal Organisation Ranking"),"the Underworld icon opens on the first ranking — "+r);
 
 /* 13. an old save, and the map window */
-r=await p.evaluate(()=>{const o=JSON.parse(JSON.stringify(G));delete o.v82;o.ui.sub.under="Who's Who";(o.v36.ord||[]).forEach(x=>{delete x.end;delete x.term;});(o.v36.off||[]).forEach(x=>{delete x.term;delete x.taste;});localStorage.setItem(SAVE_KEY,JSON.stringify(o));save=function(){};return (o.v36.ord||[]).length;});const nOrd=r;
-await open(p);r=await p.evaluate(()=>({v:!!G.v82,sub:G.ui.sub.under,ord:G.v36.ord.length,end:G.v36.ord.every(o=>o.end>0),crews:G.sc24.crews.length}));
-ok(r.v&&r.ord===nOrd&&r.end,"an old save loads by itself: v82 state made, running deals get an end date ("+r.ord+")");
+r=await p.evaluate(()=>{const o=JSON.parse(JSON.stringify(G));delete o.v82;o.ui.sub.under="Who's Who";(o.v36.ord||[]).forEach(x=>{x.end=Math.floor(o.t)+40;x.term=3;});(o.v36.off||[]).forEach(x=>{delete x.term;delete x.taste;});localStorage.setItem(SAVE_KEY,JSON.stringify(o));save=function(){};return (o.v36.ord||[]).length;});const nOrd=r;
+await open(p);r=await p.evaluate(()=>({v:!!G.v82,sub:G.ui.sub.under,ord:G.v36.ord.length,end:G.v36.ord.every(o=>!o.end&&!o.term),crews:G.sc24.crews.length}));
+ok(r.v&&r.ord===nOrd&&r.end,"an old save loads by itself: v82 state made, running deals lose their end date (v243) ("+r.ord+")");
 await p.evaluate(()=>showTab("under"));await p.waitForTimeout(400);r=await where();ok(r.startsWith("under|Streets"),"… and a save that stood on Who's Who opens on Streets — "+r);
 for(let i=0;i<3;i++)await days(10);ok(true,"30 more days run on the old save");
 const [mw]=await Promise.all([ctx.waitForEvent('page'),p.evaluate(()=>openMapWindow())]);mw.on('pageerror',e=>errs.push("MAPWIN "+e.message));await mw.waitForFunction(()=>typeof G!=='undefined'&&G&&document.querySelector("#tabs button"));await mw.waitForTimeout(1800);

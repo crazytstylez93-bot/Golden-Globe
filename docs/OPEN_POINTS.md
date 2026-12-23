@@ -589,3 +589,8 @@ The owner asked how to make consequences real ("A feud never costs you a corner,
 - [ ] **v239:** every number of `V239` and `GD239` is [PROPOSED] (what a speciality brings and costs, the bonus of a good deed); the 770 names and texts are the session's own. Play a year with a few switches on.
 - [ ] **v238:** every number is [PROPOSED] (profits, growth of the name, prices of options and switches): play a year with four or five branches and say what feels too fast or too slow. The names of campaigns, options and clients are the session's own.
 - [ ] **v236:** the numbers of `V236` (how close the face is cut) are [PROPOSED].
+
+## v240 and v241 (moved from the handover)
+
+- [ ] **v241:** every number of `V241` and `RV241` is [PROPOSED] (how many rivals, how fast they go, what a takeover costs, what a larger building sells): play a year with a push in one city. The 99 brand names are the session's own.
+- [ ] **v240:** every number of `V240` is [PROPOSED] (how a speciality grows, the least a place gives, what a stall costs and brings, how many campaigns at a time); the 230 season texts are the session's own. The feasts have the same dates everywhere, also in the southern half of the world.
