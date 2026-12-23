@@ -1,16 +1,18 @@
-# Golden Globe — Handover (Session 117; the game is at v236; `main` holds everything through v235, **v236 is on the work branch**)
+# Golden Globe — Handover (Session 117; the game is at v237; `main` holds everything through v235, **v236 and v237 are on the work branch**)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**v236 (Session 117, newest; work branch):** the first 250 of the 555 gang leaders have their portrait (numbers 1–250 of `docs/gang_prompts/`; 583 portraits in the folder), and in a small frame every painted portrait shows the face (`python3 tools/codemap.py v236`). **The next batch:** the files into `images/people/`, `tools/faces.js`, `python3 tools/pictures.py`, `LOOK_TABLE.csv` (column Status), look once at a sheet of the cuts, `node run.js v236 v185 v201`.
+**v237 (Session 117, newest; work branch):** the owner's 266 emblems stand wherever an organisation's icon stood in front of its name, and large on the poster of its file; the POWER TIER bolts fit their ring (`python3 tools/codemap.py v237`). And 43 new prompts, 556–598, for every leader who had neither a picture nor a prompt: `docs/gang_prompts/PROMPTS_556-598.md` (**number 411 is left out**: that seat is Marcus Carter, 564).
+
+**v236 (Session 117; work branch):** the first 250 of the 555 gang leaders have their portrait (numbers 1–250 of `docs/gang_prompts/`; 583 portraits in the folder), and in a small frame every painted portrait shows the face (`python3 tools/codemap.py v236`). **The next batch:** the files into `images/people/`, `tools/faces.js`, `python3 tools/pictures.py`, `python3 tools/gang_prompts.py` (fills the column Status of both look tables), look once at a sheet of the cuts, `node run.js v236 v185 v201`.
 
 **Merged into `main` at the end of Session 116 (the owner's word, 2026-12-22): v223–v235.** **The full battery ran after it** (221 tests, both heights): two tests red at both heights (`v31`, `v35`: old checks) and four that passed only on the second try (`v44`, `v64`, `v66`, `v86`); all repaired and replayed on their seeds. One real bug came out: a birth on the 1st swallowed the monthly briefing. The repairs and the docs are in `main` too (the owner's word, 2026-12-23).
 
-**What is next:** the owner makes pictures with ChatGPT and sends them; next version **v237**.
-1. **The emblems** (266: every syndicate, club and gang): `docs/emblem_prompts/`. The owner's tracker says all 266 are painted; the pictures have not been sent yet. When they come: cut the circles, show them in place of the icon. In the same version: the bolts of POWER TIER run over their ring on the owner's screen.
-2. **The 555 portraits:** 1–250 are in; 251–555 to come (`docs/gang_prompts/`, exact file names in `LOOK_TABLE.csv`; 1000 × 1200 WebP).
+**What is next:** the owner makes pictures with ChatGPT and sends them; next version **v238**.
+1. **The portraits still to come: 347** — 251–555 without 411 (`docs/gang_prompts/`, file names in `LOOK_TABLE.csv`) and 556–598 (`PROMPTS_556-598.md`, `LOOK_TABLE_556-598.csv`); 1000 × 1200 WebP.
+2. **A new or better emblem:** the file under its name in `EMBLEM_TABLE.csv` into a folder, `python3 tools/emblems.py <folder>`.
 3. **Asked, not answered:** shall each leader's own file tell the hair, clothes and ink of his prompt, so that picture and text agree?
 4. **Two paintings** (`docs/PICTURE_PROMPTS.md`): the meeting and the table.
 5. **Owed:** nobody has played a year with v212–v234; every number in them is [PROPOSED].
@@ -35,13 +37,13 @@
 0. **Open with the two reminders** (golden rules 18 and 27): "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" — then: "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?"
 1. Read `GOLDEN_RULES.md` and this file. `CLAUDE.md` is loaded by itself.
 2. **Wait for the owner to name the task; then read only what `CLAUDE.md` › "What to read for which task" names for it.** If he names none, tell him in short what the open points below are and what you recommend, then wait for his go.
-3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built. No plan is running. The next version is **v237**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 118**. No poster waits; seven farm towns need a map.
+3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built. No plan is running. The next version is **v238**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 118**. No poster waits; seven farm towns need a map.
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
-- [ ] **Seven gang leaders have no prompt** (found in Session 117; they stand in every new game but not among the 555): Javier Ramírez (Sureños, Koreatown, 33), Andre Brooks (Florencia 13, South LA, 25), Liam Bennett (Bloods, Watts, 34), Robert Bennett (Florencia 13, Carson / Harbor, 39), DeShawn Jackson (Sureños, Carson / Harbor, 42), Kendrick “Gutta” Ford (Bloods, El Paso, 37), Dante “Rico” Jefferson (Sex Money Murder, Miami, 33). And number 411 of the prompts, Andre “Cee” Watkins (Black Spades, New York City), is called Marcus Carter in the game, a name he shares with a local: his picture goes in as the seat file `oc_x121_spades_p000_marcus_carter.webp` (v201).
+- [ ] **v237:** look at the emblems in the game (Underworld › Streets, all five sections; a gang's file). At 20 pixels in a chip the dark ones are hard to tell apart; the large ones are on the poster.
+- [ ] **The 33 second-in-commands (566–598):** their houses' looks (`tools/gangs/syndicates.txt`), origins and one-line lives (`tools/gangs/seniors.txt`) are the session's own [PROPOSED]; what the game already said of a person was kept. They stand in the prompts only, not in the game.
 - [ ] **v236:** the numbers of `V236` (how close the face is cut) are [PROPOSED].
-- [ ] **The emblems (266):** how to place them: cut the circles (sheets of four: the place in `docs/emblem_prompts/EMBLEM_TABLE.csv`), name them by the game id, show them where `o.em` stands in the file, the rankings and the city pages; the icon stays when there is no picture yet.
 - [ ] **v223–v231:** every number is [PROPOSED]; the lines stand in `docs/OPEN_POINTS.md` › "Moved from the handover with the merge of Session 116".
 - [ ] **v235:** the leaders' own files still tell their old looks (hair, clothes); offered to the owner: put the look of the prompts there, so picture and file agree. A gang's character has no effect on play yet.
 - [ ] **v232, v233, v234:** every number of `V232`, `V233`, `V234` is [PROPOSED]: how often somebody steals, the risk of a dirty gift, the derby across the line.
@@ -101,11 +103,11 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 > Start your first answer with the two reminders: "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" and "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?" (golden rule 27)
 >
-> Golden Globe (Session 118). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. The game is at v236; `main` holds everything through v235, v236 is on the work branch of Session 117 (`claude/wonderful-einstein-mt3v2a`). Session 117 put the first 250 portraits of the gang leaders in the game and made small frames show the face. The prompts for the other 305 leaders: `docs/gang_prompts/`; the 266 emblems: `docs/emblem_prompts/`; the two paintings: the end of `docs/PICTURE_PROMPTS.md`. Work happens on the session's work branch; merge only on my word; the full battery runs only on my word. The next version is v237.
+> Golden Globe (Session 118). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. The game is at v237; `main` holds everything through v235, v236 and v237 are on the work branch of Session 117 (`claude/wonderful-einstein-mt3v2a`). Session 117 put the first 250 portraits of the gang leaders in the game and made small frames show the face. It also put the 266 emblems in the game. The prompts for the 347 leaders still to paint: `docs/gang_prompts/`; the two paintings: the end of `docs/PICTURE_PROMPTS.md`. Work happens on the session's work branch; merge only on my word; the full battery runs only on my word. The next version is v238.
 >
 > Read `GOLDEN_RULES.md` and `HANDOVER.md`, then nothing more until you know the task: `CLAUDE.md` says what to read for it.
 >
-> **This chat:** *<the task — one task; e.g. "here are the first emblems, put them in the game" (zip attached), "here are portraits 251 to 350", or new people>*.
+> **This chat:** *<the task — one task; e.g. "here are portraits 251 to 350, put them in the game" (zip attached), "here are the two paintings", or new people>*.
 >
 > Working rules that cost time before: a test never leans on a dice roll (fix `rng` or `frac` in the test); a line "passed when run again" is replayed with its seed; never edit the game file while a test run is going; a patch or test script with long game code is written to a file and run, never typed as a shell heredoc; no invented flavour text on a pay button, and a pay button is tested with a real click through the deal sheet.
 >

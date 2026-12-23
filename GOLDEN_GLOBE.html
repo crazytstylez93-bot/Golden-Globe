@@ -34008,7 +34008,7 @@ Object.assign(SPEC114,{
 	/* organisations */
 	org(P,[id]){let O=null;try{O=org34o(id);}catch(e){}const K=O&&KIND34[O.kind]||["🦾","Organisation"],rel=ringOf115(P,/relation/i,"RELATION",RG115.gr),tier=(P.textContent.match(/tier\s*(\d)/i)||[])[1];
 		if(rel){const v=lab115(P,/relation/i).v;rel[0]=(v+100)/2;rel[1]=(v>0?"+":"")+v;rel[3]=v>=0?RG115.gr:RG115.r;}
-		return gen115(P,{pic:svg114(ico115(P),ORGC115[O&&O.kind]||"#3a2a12",K[1]),rings:[rel,tier?[tier/5*100,"⚡".repeat(+tier),"POWER TIER",RG115.o]:null],gold:/sit-down|tribute/i,
+		return gen115(P,{pic:svg237(id,ico115(P),ORGC115[O&&O.kind]||"#3a2a12",K[1]),rings:[rel,tier?[tier/5*100,"⚡"+tier,"POWER TIER",RG115.o]:null],gold:/sit-down|tribute/i,
 			sub:b=>/sit-down/i.test(b.textContent)?"a table, a talk":/tribute/i.test(b.textContent)?"money buys a warmer word":/map/i.test(b.textContent)?"where they stand":/street war/i.test(b.textContent)?"the fight for the streets":/deal book/i.test(b.textContent)?"what we buy and sell":/crews/i.test(b.textContent)?"their crews on the street":/kingpins|motor clubs|the table/i.test(b.textContent)?"the meeting room":""});},
 	office(P){P.classList.add("cp115");const T=[...P.querySelectorAll("table")].sort((a,b)=>b.rows.length-a.rows.length)[0];if(T&&T.rows.length>16)split114(T,2);
 		qa114(P,"td .pill,td .small,td button").forEach(x=>{if(!x.dataset.tip&&x.textContent.trim().length>24)x.dataset.tip=x.textContent.trim();});
@@ -47338,6 +47338,54 @@ function zoom236(h){if(typeof h!=="string"||h.indexOf('pp185"')<0)return h;const
 {const _f=face75;face75=function(n){return zoom236(_f.apply(this,arguments));};}
 {const _s=svg201;svg201=function(k){return zoom236(_s.apply(this,arguments));};}
 /* ===================== end v236 ===================== */
+/* ===================== v237 (Session 117): the emblems of the 266 organisations =====================
+   The owner's painted emblems (images/emblems/<game id>.webp, 512 px, cut to a circle; images/emblems/s/ the same at 128 px for the small
+   places; the list emblems.js is written by tools/emblems.py). Wherever the icon of an organisation stands in front of its name — a page, a
+   popup, a card, a table — its emblem is laid over the icon: dress237 looks at the texts that were just written, finds the icon, and is only
+   sure when the organisation's own name stands right behind it (or the icon sits alone in the head, the card or the row of that organisation).
+   The icon itself stays in the text (see-through), so a search or a copied text reads as before; an organisation without a file keeps its icon.
+   Dressed before the page is fitted (fit71) and in popups as they open (pop62, one observer for the rest); never on a timer. No state, no numbers. */
+const V237={dir:"images/emblems/",ext:".webp"},HAVE237=Object.create(null);
+let EM237=null,EMO237=null;
+const RX237=/[0-9#*]\uFE0F?\u20E3|\p{Regional_Indicator}{2}|\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic}\uFE0F?|\p{Emoji_Modifier})*/gu,Q237=/[\u20E3\u2190-\u2BFF\u3000-\u33FF\uD83C-\uD83E]/;
+function key237(s){return String(s||"").replace(/\uFE0F/g,"");}
+function low237(s){return String(s||"").replace(/\s+/g," ").trim().toLowerCase();}
+function url237(id,big){return HAVE237[id]?V237.dir+(big?"":"s/")+id+V237.ext:"";}
+/* icon → the organisations that wear it, with every name they go by */
+function map237(){const O=orgs34();if(EM237&&EMO237===O)return EM237;const M=new Map();O.forEach(o=>{if(!HAVE237[o.id])return;const f=o.fac&&FAC[o.fac],N=[...new Set([o.n,f&&f.n,o.short].filter(Boolean).map(low237))];
+	[...new Set([o.em,f&&f.em].filter(Boolean).map(key237))].forEach(e=>{if(!M.has(e))M.set(e,[]);M.get(e).push({id:o.id,N});});});EMO237=O;return EM237=M;}
+function begins237(t,N){return N.some(n=>t.startsWith(n)&&!/[\p{L}\p{N}]/u.test(t.charAt(n.length))||(t.length>5&&/^[^…]{5,}…/.test(t)&&n.startsWith(t.slice(0,t.indexOf("…")).trim())));}
+/* the first written text inside a box (two boxes side by side read as one word otherwise) */
+function first237(n){if(n.nodeType===3)return n.nodeValue;const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode())if(t.nodeValue.trim())return t.nodeValue;return "";}
+/* whose icon is it? the text behind it decides; alone in its box: the text of the next box, then the box's own organisation */
+function who237(L,rest,node){const pick=t=>{const H=L.filter(x=>begins237(t,x.N));return H.length?H.sort((a,b)=>b.N[0].length-a.N[0].length)[0].id:"";};
+	let t=low237(rest);if(t)return pick(t);
+	let e=node;for(let i=0;i<4&&e&&e!==document.body;i++){let s=e.nextSibling;while(s&&!low237(s.textContent))s=s.nextSibling;if(s){t=low237(first237(s));break;}e=e.parentNode;}
+	const a=t?pick(t):"";if(a)return a;
+	const p=node.parentElement;if(!p)return "";const h=p.closest(".hd62,.head");if(h){const T=[...h.querySelectorAll("h3,.k62,small")].map(x=>low237(x.textContent));const x=L.find(y=>T.some(z=>begins237(z,y.N)));if(x)return x.id;}
+	const o=p.closest("[data-o34]");if(o&&low237(p.textContent)===low237(node.nodeValue)){const x=L.find(y=>y.id===o.dataset.o34);if(x)return x.id;}
+	return "";}
+function wrap237(node,at,len,id){const svg=node.parentElement&&node.parentElement.namespaceURI==="http://www.w3.org/2000/svg";
+	if(svg){const T=node.parentElement;if(T.tagName!=="text"||at>0)return null;const fs=parseFloat(T.getAttribute("font-size")),x=parseFloat(T.getAttribute("x")||0),y=parseFloat(T.getAttribute("y")||0),mid=T.getAttribute("text-anchor")==="middle";
+		if(!fs||(mid&&node.nodeValue.trim().length>len))return null;const w=fs*1.5,im=document.createElementNS("http://www.w3.org/2000/svg","image");
+		im.setAttribute("href",url237(id));im.setAttribute("x",mid?x-w/2:x-fs*.1);im.setAttribute("y",y-fs*.38-w/2);im.setAttribute("width",w);im.setAttribute("height",w);im.setAttribute("class","m237");
+		const r=node.splitText(len),s=document.createElementNS("http://www.w3.org/2000/svg","tspan");s.setAttribute("fill-opacity","0");T.insertBefore(s,node);s.appendChild(node);T.parentNode.insertBefore(im,T);return r;}
+	const m=at?node.splitText(at):node,r=m.splitText(len),s=document.createElement("span");s.className="e237";s.dataset.e237=id;s.style.backgroundImage=`url("${url237(id)}")`;m.parentNode.insertBefore(s,m);s.appendChild(m);
+	if(!r.nodeValue)r.remove();return r.parentNode?r:null;}
+function dress237(root){let n=0;try{if(!root||!G||!EM237&&!Object.keys(HAVE237).length)return 0;const M=map237();if(!M.size)return 0;
+	const el=root.nodeType===1?root:root.parentElement;if(!el||el.closest("#map2,#tip,.e237,script,style,textarea,select"))return 0;
+	const W237=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),L=[];let t=root.nodeType===3?root:W237.nextNode();while(t){if(Q237.test(t.nodeValue))L.push(t);if(root.nodeType===3)break;t=W237.nextNode();}
+	L.forEach(x=>{const p=x.parentElement;if(!p||p.tagName==="OPTION"||p.tagName==="STYLE"||p.tagName==="SCRIPT"||p.tagName==="TEXTAREA"||p.classList.contains("e237"))return;
+		let node=x;for(let i=0;i<12&&node;i++){RX237.lastIndex=0;let m,hit=null;while((m=RX237.exec(node.nodeValue))){const C=M.get(key237(m[0]));if(!C)continue;const id=who237(C,node.nodeValue.slice(m.index+m[0].length),node);if(id){hit=[m.index,m[0].length,id];break;}}
+			if(!hit)break;node=wrap237(node,...hit);n++;}});}catch(e){console.warn("v237",e);}return n;}
+function know237(L){(L||[]).forEach(k=>{HAVE237[k]=1;});EM237=null;try{if(G)dress237(document.body);}catch(e){}}
+/* the poster of an organisation's file: the emblem in place of the icon */
+function svg237(id,ic,col,lab){const s=svg114(ic,col,lab),u=url237(id,1);return u?s.replace(/<text x="250" y="262"[^>]*>[^<]*<\/text>/,`<image data-e237="${esc(id)}" href="${esc(u)}" x="112" y="117" width="276" height="276"/>`):s;}
+{const _f=fit71;fit71=function(t){if(!BUSY71&&!MAPWIN&&G)dress237($("#v-"+t));return _f.apply(this,arguments);};}
+{const _p=pop62;pop62=function(){const r=_p.apply(this,arguments);dress237($("#modal"));return r;};}
+try{new MutationObserver(R=>{const S=new Set();R.forEach(r=>r.addedNodes.forEach(n=>{if(n.isConnected&&(n.nodeType===3||n.nodeType===1&&!n.classList.contains("e237")))S.add(n);}));S.forEach(n=>{if(n.isConnected)dress237(n);});}).observe(document.body,{childList:true,subtree:true});}catch(e){}
+try{const sc=document.createElement("script");sc.src=V237.dir+"emblems.js";sc.onload=()=>know237(window.EMB237);sc.onerror=()=>{};document.head.appendChild(sc);}catch(e){}
+/* ===================== end v237 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -52610,6 +52658,12 @@ body.rm103 .cw107::before{animation:none!important;opacity:.6}
 .fz236 image{transform-origin:0 0}
 @container f236 (max-width:130px){.fz236 image{transform:var(--z236)}}
 /* end v236 css */
+/* v237: the emblems */
+.e237{display:inline-block;width:1.6em;height:1.6em;margin:-.38em -.06em -.38em -.1em;vertical-align:-.1em;border-radius:50%;background:center/100% 100% no-repeat;color:transparent!important;text-shadow:none!important;filter:none;overflow:hidden;line-height:1.6em;text-indent:-9em;white-space:nowrap}
+.em82>.e237,.em66>.e237,.ic62>.e237,.head>.ic>.e237{margin:0;vertical-align:middle}
+.em82>.e237,.em66>.e237{width:100%;height:100%}
+.ch34>.e237{width:1.35em;height:1.35em;margin:-.3em 0 -.3em -.2em;vertical-align:-.02em}
+/* end v237 css */
 
 
 

@@ -6,7 +6,7 @@ A single-file HTML management game: from a small-time hustler in South Los Angel
 
 ## First thing every request
 
-**The first message of every new chat** opens with the owner's reminder (golden rule 18): *"Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?"* — and then the people question (golden rule 27): *"Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?"* (the lists: `docs/PEOPLE.md` › 9).
+**The first message of every new chat** opens with the owner's reminder (golden rule 18): *"Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?"* — and then the people question (golden rule 27): *"Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?"*.
 
 0. Read **`GOLDEN_RULES.md`** — whole, once a chat (the owner's rules and how he likes the file; rules 22–27 are the newest).
 1. Read **`HANDOVER.md`** (short: the state, what is next, open points, the checklist).
@@ -39,9 +39,8 @@ Look a version or a name up: `python3 tools/codemap.py v121` / `… seat98` (`--
 
 - **Name first, read after.** One task a chat. Read what the table above names for it and nothing more.
 - **Search the game file narrowly.** `GOLDEN_GLOBE.html` is 9 MB with lines up to 550 KB: always `grep -o '.\{0,120\}name.\{0,200\}'` or `grep -n … | cut -c1-300`; never print a whole match, never read near the data block.
-- **Tests print one line each** (`run.js`; full output in `tools/tests/shots/log_*.txt`): see Verification.
 - **Check by measuring, not by looking.** A test reads sizes and texts in the page. Screenshots: only the changed screens, once at the end, each looked at once.
-- **Docs after a version** — always: the session note, `docs/BACKLOG.md`, the entry in `docs/CODE_MAP.md`, the top of `HANDOVER.md`. Only when it applies: `docs/DECISIONS.md` (the owner decided something, or a [PROPOSED] number was set), `docs/DESIGN.md` (a system's design changed), `docs/TABS_GUIDE.md` (a tab, sub-tab or section was added, moved or renamed), `GOLDEN_RULES.md` (a rule is new or changed), this file (a recipe, trap or working rule), reference pictures (a new look). Details: `HANDOVER.md` › After each version.
+- **Docs after a version** — always: the session note, `docs/BACKLOG.md`, the entry in `docs/CODE_MAP.md`, the top of `HANDOVER.md`. Only when it applies: `docs/DECISIONS.md` (the owner decided something, or a [PROPOSED] number was set), `docs/DESIGN.md` (a system's design changed), `docs/TABS_GUIDE.md` (a tab, sub-tab or section was added, moved or renamed), `GOLDEN_RULES.md` (a rule is new or changed), this file (a recipe, trap or working rule), reference pictures (a new look).
 - **Short reports**, a recommendation instead of options.
 
 ## Master file rule
@@ -50,11 +49,11 @@ Look a version or a name up: `python3 tools/codemap.py v121` / `… seat98` (`--
 
 - `docs/reference/vespara/VESPARA_GALAXY_DATA.html` is the owner's other project, kept as a **look reference only**. Never edit it, link it or count it as a second master; search it, never read it whole.
 - Every task modifies it **in place** with exact-string patches. Never create a new HTML file, renamed copy, backup or `_NEW` / `_FINAL` variant; history lives in Git. If a task truly needs another HTML file, stop and ask.
-- Works offline from `file://`. Pictures are never embedded: the map paintings live in `images/`; player pictures live in IndexedDB.
+- Works offline from `file://`. Pictures are never embedded: the map paintings live in `images/`; player pictures live in IndexedDB, never in `localStorage`.
 
 ## How the file is built
 
-- **A version is a new block** placed just before `boot();` at the end of the last game script (next: see `HANDOVER.md`). It **wraps** older functions (`const _x=fn;fn=function(){…_x.apply(this,arguments)…}`) instead of rewriting them; a page registered with `extPage26` must be registered again after wrapping. Its CSS goes at the end of the last game `<style>` as `/* vNN: … */` … `/* end vNN css */`.
+- **A version is a new block** placed just before `boot();` at the end of the last game script. It **wraps** older functions (`const _x=fn;fn=function(){…_x.apply(this,arguments)…}`) instead of rewriting them; a page registered with `extPage26` must be registered again after wrapping. Its CSS goes at the end of the last game `<style>` as `/* vNN: … */` … `/* end vNN css */`.
 - **A change inside older code** is documented as **"In place:"** in the version's code-map entry.
 - **State:** `G.vNN` through a lazy `vNNFix()` — made on first use, **never filled in `newState`** (`upgrade` fills a save's missing fields from it). Old saves must load by themselves. Derived things (projects, families, locals, trees) come from the seed and are never stored.
 - **Popups:** `pop62` (it pushes itself — call it directly); any other popup opened from a name goes through `stack32`. Money leaves through the deal sheet (one `DEAL72` row). Map-window actions go through `CMDS` (the main window calls `CMDS[c](...a)` — it spreads the arguments).
@@ -88,7 +87,7 @@ Look a version or a name up: `python3 tools/codemap.py v121` / `… seat98` (`--
 
 **People (golden rules 15, 19, 23)**
 - **A pool of people** = one source line in `reg118` (its names in `nb118`, its draw in `PT196`); they then get a face, an age, texts and ties by themselves. **A job** = one `TAG118` row (since v132: a `NEWJ132` row + its skills in `JOBSK132` + the seat it suits in `MATCH131` / `BLD131`; golden rule 27). **People with a normal job** = a `CITY132`-style count a city, written out (source `wk`, `fill132`, names from a page of surnames that stand nowhere else — `LATE132`, abroad `late129`). **A way to meet people** = one `draw118` + `meet118` call. **A source of recruits** = its `RSRC` row + its signature in `SIG133` (+ own seats `SRCX133`); a Well job's floor = `FLOOR133`; who may stand in The Well = `ES133` (v133). **A post of the house** = a `POST134` row + `ROLES`, `FIT98`, `MATCH131` + its case in `fx134`; **a past job** = one `PAST134` row; (v134). **More people in a city** = one appended row in `BATCH135` (a new key; all three lists: n normal jobs, well, pro, sp, law) — never a changed number in an older row; the comparison then runs `SKIP=none NEW="135<key>_"` (v135).
-- **A portrait** = `images/people/<slug185(name)>.webp` (1000 × 1200) → `tools/faces.js` (finds the face, for small frames) → `python3 tools/pictures.py` (v236).
+- **A portrait** = `images/people/<slug185(name)>.webp` (1000 × 1200) → `tools/faces.js` → `python3 tools/pictures.py` (v236). **An emblem** = `python3 tools/emblems.py <folder>`; the page only writes icon + name (v237).
 - Every person: a place (an existing location), a job, a gender, one age, a background, a tie seen from both sides. `text119.js`, `rete.js` and `place.js` must pass. An older fill at work must never see later experts (the hooks return the plain list while a fill is busy).
 - Later people ride on a **copy** of `allPros41` / `sp46` / `lawyers42` (never pushed into them); each name has its own stream; a new organisation goes at the END (the trees are one name stream).
 
@@ -104,7 +103,7 @@ Look a version or a name up: `python3 tools/codemap.py v121` / `… seat98` (`--
 ## Traps (each one cost a session)
 
 - Never make a job that changes the world a `scope89`; memoised readers hand out copies.
-- Nothing redraws or refits a page on a timer; read every height first, then change the page (v79, v116).
+- Nothing redraws or refits a page on a timer (a rebuild under the mouse loses the click); read every height first, then change the page (v79, v116).
 - The top frame and some pages are zoomed: divide a measured rectangle by the zoom before using it as style pixels; a fixed element has no `offsetParent` (use `getClientRects()`).
 - In a `.fill79` panel use `h4`, never `h3` (`fit71` turns `h3` blocks into tabs). An own pager is never `.pg71` (`fit71` deletes those). Inside a `.bt49` tile use spans, never `i` / `em`.
 - A fill must not depend on what was built first (the trees, the Registry, the world fill): guards `fill118.busy`, `BUILD118`, `trees118b.busy`, `RD128`, `RD132`. One name can stand in two sources: a test reads a row only when `R.ix.get(x.n)===x`.
@@ -123,26 +122,25 @@ Look a version or a name up: `python3 tools/codemap.py v121` / `… seat98` (`--
 - Only Bone 17 and La Cattedrale are drawn on the map (dots, lines, buildings); rivals live in the district panel.
 - Family Firewall: minors are family background only, never in crime (children of targets: threat words only, never acted on); no explicit sexual content in game text.
 - Projects are derived from the seed: never store a generated project list; store only the player's stakes (with a copy of their project in `stake.p`).
-- Pictures never go into `localStorage`.
 - Numbers not in the source files are marked [PROPOSED] in the docs and explained in an ⓘ in the game.
 
 ## Verification
 
 - Headless Chromium (Playwright is preinstalled), open `file:///…/GOLDEN_GLOBE.html` at 2560×1440, click the opening story away (`#modal .ch`), check for page errors on every tab and sub-tab, screenshot the changed screens.
 - Give a test game money and progress in the console: `G.cash`, `G.rep`, `buyBuilding(spec,dist)` (then `o.ready=0`), `startLine`, `v10Buy`, `prjJoin`, then run days with `G.t+=1; dayTick(Math.floor(G.t))`.
-- Test the map window: `openMapWindow()` → the new page (`ctx.waitForEvent('page')`). Golden rule 13: a change to the map or its frame is checked in both windows (see `tools/tests/v75.js`).
+- Test the map window: `openMapWindow()` → the new page (`ctx.waitForEvent('page')`). Golden rule 13: check both windows (`v75.js`).
 - Old saves: delete the newest version's fields from a saved `G`, put it in localStorage, reload.
-- `G` is a script-level `let`, not `window.G`: wait with `typeof G!=='undefined'`.
-- **Run tests through the runner** (from `tools/tests/`): `node run.js v129 place` or a group — `people`, `city`, `look`, `jobs`, `money`, `smoke`, `full`, `slow`; `BOTH=1` adds height 1294. A failed test is run once more alone before it is called a bug — then fixed, never left. A failed line names its seed (`SEED=GG-… node run.js vNN` replays it); no check leans on luck. What each test checks: `docs/TESTS.md`.
+- Wait with `typeof G!=='undefined'` (never `window.G`).
+- **Run tests through the runner** (from `tools/tests/`; full output in `shots/log_*.txt`): `node run.js v129 place` or a group — `people`, `city`, `look`, `jobs`, `money`, `smoke`, `full`, `slow`; `BOTH=1` adds height 1294. A failed test is run once more alone before it is called a bug — then fixed, never left. A failed line names its seed (`SEED=GG-… node run.js vNN` replays it); no check leans on luck. What each test checks: `docs/TESTS.md`.
 - **Two tiers.** While working: the version's own test (both heights when the layout changed) and the group its change touches. Before a merge into `main`: `BOTH=1 node run.js full`, plus `audit30` after a big change. A version that moves a page brings the older tests in line in the same version.
 
-## Standing rules (details in docs/SESSION_NOTES.md and GOLDEN_RULES.md)
+## Standing rules
 
 - **LA RETE** (golden rule 19, the code name): every new person goes into an existing location and is linked to its organisation, contacts, cargo, missions, deals and family tree; when the owner types LA RETE, run the LA RETE check.
 - **English only.** Commit and push to the work branch when a version is finished; merge into main only when the owner asks. If a tool fails twice, stop and say so.
 - The owner writes fast with typos ("hoover" = hover). Read for intent.
 - The 7 Word-file folders are the source of truth for data; read them with `pandoc -t gfm --wrap=none` into the scratchpad and grep. `STORY/` is tone only. `docs/reference/la_map_style_reference.png` is the approved map look — never trace it or use the real city seal.
-- Every page: the Bribes & Law pattern (filters, summary cards, sortable sticky tables, green/red buttons) and one tutorial ⓘ (`TUTOR`). No grey small print. Since v77 the filters and number cards of a page fold into one toolbar line. Since v78 no list has page numbers: a list too long for the view becomes a grid of name boxes on the same view. Since v79 nothing may redraw or refit a page on a timer (a rebuild under the mouse loses the click). Since v81 a main tab always opens on its first sub-tab (never store or restore where the player stood inside a tab). Since v82 lists of the same kind share one layout (kinds differ by look), every deal has an end date and comes back to a table, and a long bar under a list is a chip in the title row.
+- Every page: the Bribes & Law pattern (filters, summary cards, sortable sticky tables, green/red buttons) and one tutorial ⓘ (`TUTOR`). No grey small print. Since v77 the filters and number cards of a page fold into one toolbar line. Since v78 no list has page numbers: a list too long for the view becomes a grid of name boxes on the same view. Since v81 a main tab always opens on its first sub-tab (never store or restore where the player stood inside a tab). Since v82 lists of the same kind share one layout (kinds differ by look), every deal has an end date and comes back to a table, and a long bar under a list is a chip in the title row.
 - Everything owned has 📍 on the management screens; the map's panels and files link back with `manage()`.
 - Keep numbers as numbers; format money only with `money` / `bigMoney`. Animate only transform / opacity; respect `prefers-reduced-motion`. Wrap localStorage / IndexedDB in try/catch.
 - Target: two 2560×1440 monitors; no phone layout.

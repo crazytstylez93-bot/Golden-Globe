@@ -3900,3 +3900,13 @@ Then, the same day: "make sure we can do these per city and make the list of thi
 **Found on the way.** Seven leaders of new games stand on no prompt list, and number 411 has another name in the game: `HANDOVER.md`, open points. The emblems (266) are painted according to the owner's own tracker, but were not in the zips.
 
 **Checked.** `v236.js` 13 of 13 at both heights; the group `look` and 23 more tests (79 in all) at 1440, all green; golden rule 25 (`same25.js`, old game against new): 7 of 7, nobody renamed; `dup.js` 0, `reach.js` clean. `v53.js` failed on some seeds: it read the map level only after every eighth turn of the wheel and could miss the state map; it now reads after every turn (the test, not the game).
+
+### Session 117, second part — v237: the emblems, and the 43 leaders nobody had on the list
+
+**The ask (the owner).** "These are the emblems. Also check all the leaders across the game that's not on the 555 list and give them to me with each their own prompt like you made before."
+
+**The emblems.** 266 of 266 came, one for every organisation. `tools/emblems.py` cuts the circle out of the black (two sheets had a strip of the neighbour, and slightly oval ones become round) and writes two sizes. In the game nothing was rewritten place by place: `dress237` looks at what was just written, and lays the emblem over an icon only when the organisation's own name stands with it. The icon stays in the text, see-through. The test found two gaps the eye had missed: a flag and a keycap are no "pictographs" (Jamaican Posse, Sureños Por Vida, Seven Mile Bloods).
+
+**The leaders.** Asked of the game seat by seat, not of a list: 731 leaders (every head, and every second-in-command of a syndicate, club president, prison broker); 43 had neither picture nor prompt. Ten on the street (nine shot callers, the president of the Warlocks), 33 second-in-commands of the 14 syndicates. The list is the same in four games. Fifteen of the 33, and Darnell Price and Marcus Carter, share their name with somebody else: their files are seat files (`oc_…`, v201). Number 411 of the old list does not exist in the game (the seat is Marcus Carter's). The street leaders use the old generator, numbers 1–555 stayed as they were; the syndicates have their own (`tools/gangs/seniors.py`): tailored, quiet, one small emblem, and the suit, hair and eyes the game already tells of them.
+
+**Checked.** `v237.js` 20 of 20 at 1440 and 1294; the groups `look`, `jobs`, `smoke` and the people, popup, map and seat tests, 97 in all, green at 1440 at the first try, in three shards; `dup.js` 0, `reach.js` only the three known names. The full battery did not run (only on the owner's word).
