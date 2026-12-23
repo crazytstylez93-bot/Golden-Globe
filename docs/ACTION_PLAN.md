@@ -16,6 +16,8 @@ Asked and decided 2026-12-23 in a side chat, while v244 ("they come for us") was
 3. The working rules are in `CLAUDE.md` and `GOLDEN_RULES.md`: one game file, in place; English only; one popup frame; nothing rebuilds a page on a timer; old saves load by themselves; My rule first (26); the promise check (22).
 4. Work that is the owner's own idea is marked **[OWNER]**, what was added by the side chat **[IDEA]** (he read the short list; the rest waits for his word where section 5 says so).
 
+5. **The four files:** this one (what, why, where, in which order) · `docs/ACTION_SHOWS.md` (26 scenes second by second, 18 picture prompts) · `docs/ACTION_TALENTS.md` (all 190 cards) · `docs/ACTION_EVENTS.md` (all 250 events with their choices and effects). Read this one whole; of the others only the one your version needs.
+
 ## His words (shortened, both messages)
 
 **First message.** "when done i want them to be a fun thing that happens … a completed taken reward that flips and pops up with the reward and a successful heist or job or kill, or interrogation or hidden body or a made man being 'blooded' … a new drug agreement with gangs or cartels (of course they must be different) or a new important contact … maybe with pictures … look at how rpg's work" · "check for everything we do that can lead to cases (full leads) … spill info by evidence or telling our connections … randomly (neighbours, locals, random law enforcement or close connections to the target) or by our bribed contacts … a ledger with done criminal activities and evidence or not … link it to a person (by searching in the file) or on the person link evidence … if we leak it to a random and they keep it quiet we can still tip off our connects or someone else (… they will get blamed for being in the conspiracy unless they talk)" · "no extra tabs unless needed … as pop ups" · "when another gang, mc or cartel scouts our locations i want to know who scouted and has the info … track down the people who know … torture them to know who else they told … a ledger with known locations of ours and who knows about them … instead of killing we can use all other actions but this does not guarantee they keep quiet" · "around 250 small events distributed amongst many different location, quantity and profession".
@@ -94,7 +96,7 @@ Asked and decided 2026-12-23 in a side chat, while v244 ("they come for us") was
 
 Rules: a click always skips · the picture and the reward are always the truth of the game, never a second roll · a loss has its own show, darker and shorter · nothing on a pay button.
 
-**The shows, each different:**
+**The shows, each different** (every scene second by second: `docs/ACTION_SHOWS.md`):
 
 | Moment | The show | The end |
 |---|---|---|
@@ -129,7 +131,7 @@ Rules: a click always skips · the picture and the reward are always the truth o
 
 **Technique (keeps the rules):** movement and opacity only; smoke, sparks, gold dust and light on ONE canvas that exists only while a show plays and is removed after it. A real shader (WebGL) may draw candle light, smoke and wax on that canvas, with the drawn version when the computer has none. It never touches a page, so it cannot bring the lag back. The switches of v182 and v239 and reduced motion turn it off. Built on: `card182`, `art182`, `.rci26` (a card that turns), `celebrate`, `fx68`, `cut46`.
 
-**Pictures to make** (1600 × 900, no letters; until they come, the show is drawn): kill · abduction · interrogation · body in the ground · body in the water · body in concrete or fire · the oath table with the burning saint · first kill (blooded) · deal with a gang · deal with a motor club · deal with a cartel · a contact's visiting card on the table · high official · evidence planted · an enemy arrested · the last man who knew. **Sixteen.**
+**Pictures to make:** eighteen, with their prompts, in `docs/ACTION_SHOWS.md`. Until they come, the show is drawn.
 
 ### A2. THE MARKS OF A JOB [OWNER]
 
@@ -222,31 +224,7 @@ The most dangerous version of every way is a **cartel's** mark: believed at once
 | Officials on our payroll | 8 | rank |
 | **Total** | **250** | |
 
-About 45 % a nuisance, 25 % gives something away (police or rivals), 15 % bruises, 10 % threats, 5 % luck.
-
-**Samples:**
-
-1. *Chauffeur, 3 kg:* a tail light is out and a patrol car sits behind him. — Pull over calmly · turn into the car wash · call our man at the station.
-2. *Chauffeur, 18 kg:* a woman he likes asked for a lift; she sits beside the bag. — Drop her at once · drive on · ask who sent her.
-3. *Chauffeur, 60 kg:* the same grey car three turns long. — Lose them · drive to the false address · stop and look them in the eye.
-4. *Chauffeur, 140 kg:* a roadblock 800 metres ahead that was not there this morning. — Turn round · pay · leave the van and walk.
-5. *Corner crew, cocaine:* a man in a good suit wants ten times the usual and pays with new notes. — Sell · half · send him away and follow him.
-6. *Corner crew, heroin:* a regular lies in the stairwell and does not wake. — Call an ambulance and vanish · carry him to the clinic · leave.
-7. *Corner crew, meth:* a buyer has not slept for four days and holds a knife. — Talk · hit · give it to him.
-8. *Corner crew, Gold Rocks:* somebody sells yellow stones under our name. — Find his source · break his hands · hire him.
-9. *Trap house:* the neighbour counts cars and writes in a notebook. — A basket of fruit · a visit · buy her a camera that films the wrong side.
-10. *Trap house, over 40 kg:* a water pipe bursts and a plumber stands in the bagging room. — Pay him double · tell him who we are · move everything tonight.
-11. *Guard:* he slept, and the back door stood open. — Send him home · a fine · make him sweat.
-12. *Trucker:* the scale at the state line says 90 kg too much. — Pay the clerk · blame the olives · back road.
-13. *Trucker:* a hitchhiker of a motor club saw the seal broken. — Money · a job · a long walk.
-14. *Pilot:* fog, half a tank and a second strip that belongs to somebody else. — Land there · turn back · go low.
-15. *Captain:* a sailor found a bale and wants a share. — Pay · make him one of us · the sea is large.
-16. *Scientist:* a batch came out blue and stronger than ever. — Sell it · test it · pour it away.
-17. *Farm:* the foreman's cousin photographs the drying barn. — Buy the phone · hire the cousin · frighten both.
-18. *Manager, Silk Lounge:* a known actor breaks a mirror and a nose. — Pay the nose · call the press · ask him for a favour later.
-19. *Manager, funeral home:* two families come for one coffin. — Apologise · blame the hospital · look inside.
-20. *Head of board:* a shareholder asks why the olive oil earns more than the harvest allows. — Show him the good books · a seat for his son · let him go on asking.
-21. *Official on the payroll:* his wife found the envelope. — A story · a holiday for two · a larger envelope.
+**All 250 are written out, with their choices and what each does: `docs/ACTION_EVENTS.md`** (118 nuisance, 53 information, 34 threats, 24 bruises, 21 luck; weight 1 to 4: 79, 128, 38, 5). Each still needs its second wording and its `VNN` numbers.
 
 The Family Firewall holds: no children in crime, none hurt or threatened in an event.
 
@@ -377,19 +355,7 @@ So speed counts: catch the scout early and the house never learns it.
 
 **Which three.** One from his strongest skill, one from what he lived (a run through a roadblock, a year in prison, a peace he made), one wild. Never two with the same effect. A gold card (one in twenty) can only come from something he lived.
 
-**Examples:**
-
-- *Runner → Soldier:* **Knows Every Fence** (escape +10 in his home quarter) · **Never Seen Him** (first arrest opens no file) · **Two Phones** (a wiretap on him brings half).
-- *Hustler → Lieutenant:* **The Block Eats First** (heat of the set −10 %) · **Counts Twice** (no money missing in his houses) · **Raises Dogs** (a raid on his trap house costs them a man more).
-- *Lieutenant → Set Commander:* **One Voice** (crews of his sets never feud) · **The Map in His Head** (moving the goods of a set takes one day) · **They Come to Him** (one free recruit a year).
-- *Made man → Capo:* **The Second Chair** (a sit-down with him: +10) · **Old Blood** (those under him never fall under loyalty 40) · **A Quiet Funeral** (bodies in his city: chance to be found halved).
-- *Capo → High Command:* **The Long Table** (one quarrel a year ends by his word) · **Reads the Room** (says who lies at a sit-down).
-- *Wheelman:* **The Third Mirror** (sees a tail a day earlier) · **Sunday Driver** (under 5 kg he is never stopped) · **Washes the Car** (no traces in the car).
-- *Road Captain, over 100 kg:* **Two Cars Ahead** (a roadblock is seen before it stops him) · **The Load Sleeps** (one night's rest costs no time).
-- *Pilot:* **Below the Radar** · *Captain:* **The Harbour Master's Friend** · *Trucker:* **Every Scale from Here to Maine**.
-- *Chief of Security:* **He Checks the Checkers** (a bribed guard is found out within a month).
-- *Lead Cook:* **The Same Again** (purity never falls below the last batch).
-- *Head of Board:* **Remembers Birthdays** (officials under him ask 10 % less).
+**All 190 are written out: `docs/ACTION_TALENTS.md`**, with the work each new rank asks.
 
 **So that it never nags.** For ranks from Lieutenant, Capo, Head of Board, Road Captain and Chief of Security up, Luis chooses. Below them they choose themselves by character, unless he is one we marked (⭐). A chip **🃏 1 card waits** on the file and one line in Needs you for all together; never a popup by itself except at a ceremony Luis is at. With BY MY WORD he gets the seat at once and the card when he has done what was missing.
 
@@ -423,7 +389,7 @@ With the false scenes, the talker's table and 190 talents it has grown from two 
 5. A dark, shorter version for a loss.
 6. The three marks, PERFECT, CLEAN GETAWAY, the bonus at two; their chances on the plan board.
 7. The canvas with light, smoke and gold dust; WebGL when there is one, drawn when not; gone after the show.
-8. The album keeps them; sixteen picture prompts for ChatGPT.
+8. The album keeps them; the eighteen picture prompts go to him for ChatGPT.
 - *Test:* every show once with a real click; nothing left on the page afterwards; fifty results in a row do not pile up; a month is not slower; each combination of marks gives what the table says (PERFECT = 0 new cases in 200 seeded jobs).
 
 **Version 2: loud on purpose (A3)**
