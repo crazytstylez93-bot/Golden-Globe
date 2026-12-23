@@ -40,3 +40,17 @@
 7. **Fair:** nothing in the first 90 days, never the two family pizzerias, one raid a month at most, never more than a quarter of all we hold.
 
 **The order:** v242 the prices, purity, difficulty and the six ideas; v243 what can be raided from us.
+
+# His corrections (2026-12-23, third message; these win over what stands above)
+
+**His words:** "i think anyone can try anything against us as long as we created the grudge and they gathered enogh intell to try it, then of course if we have rats we get notified and we can always but especially then add security (we should be able to add as much security of each class as we want and it will stack up against them together with the building upgrades themself) Meanwhile also moving good or even leaving some as bait. Or send out empty trucks as bait.... never the two family pizzerias This is not plausible, gangs dont care for this, they will hit the pizzaria's but only if they link bone 17 or la cattedrale to the holdings, wich they should not of course unless there is a reason (like someone tehy have seen from bone 17 (commander or luitenant or any position, or la cattedrale who has a position as holding or branch then they can link it) Also i asked you to give the table of what everything holds because it should be exactly the same when we raid somewhere.... and so the gains will go way up and wbe worth the risk, also we can chose to keep the product to sell it ourself (and so appoint it to a trap house) or fence it. it whould be a clickable list that then gives the total profit we have of whats being fenced, also different products and different purities can be combined in a raid, depends on the gang activity. tell me you understand and give me a few idea's to dfinish this off, then we can do this."
+
+**Decided by him:**
+- No fixed roles and none of the fair-play limits (90 days, one a month, a quarter): anyone may try anything once there is a grudge AND enough intel.
+- A rat of ours warns us; without one there is no warning. Security can be added at any time, any number of each class, and stacks with the building's upgrades (today: 2 or 3 guards a building, `V87.gSlot`; the twelve teams `SEC86` only at an HQ).
+- Move the goods, leave some as bait, send empty trucks as bait.
+- Fronts, the pizzerias too, are hit only when they are linked to Bone 17 or La Cattedrale: somebody seen with a seat there who also holds a post in the holding or branch.
+- **One table for both sides:** a place of theirs holds exactly what the same place of ours holds.
+- The haul is a clickable list, a row for each product and purity: FENCE (with the running total) or KEEP for a trap house we choose. One raid can hold several products and purities, by what that gang does.
+
+**Offered to finish it [PROPOSED], waits for his yes:** what lies in a street house by the gang's activity 15 / 35 / 60 % and 90 % on the re-up day, warehouses 10 / 20 / 40 %, a lab one month's cooking, a farm one harvest; our vehicles decide what we carry (car 100 kg, SUV 300, van 800, truck 2,800: `VEH92`); a buyer takes only so many kilos a week; a tracker in a bait truck; stamps on the bags; a hit under a false flag; many guards draw eyes; Luis himself links the pizzerias only once his name is known.
