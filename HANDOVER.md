@@ -19,7 +19,7 @@
 **`main`** holds v223–v235 with the repairs of the full battery (Session 116, 2026-12-23): `docs/HANDOVER_ARCHIVE.md` › "The battery of Session 116".
 
 **What is next:** the owner makes pictures with ChatGPT and sends them; next version **v242**.
-0. **The jobs (raids and heists): prices, difficulty, links — asked 2026-12-23, NOT built, waits for the owner's answer.** His words, everything measured and the proposal: `docs/JOBS_PLAN.md`. The reading: v92, v94, v138 in the code map.
+0. **The jobs in three sessions, NOT built, waits for the owner's go** (`docs/JOBS_PLAN.md`, its last part "The three sessions" wins over the rest): v242 our raids and heists pay · v243 the gangs and the table (file, respect, Offers, sit-downs) · v244 they come for us. The reading: v92, v94, v99, v138 in the code map.
 1. **The portraits still to come: 347** — 251–555 without 411 (`docs/gang_prompts/`, file names in `LOOK_TABLE.csv`) and 556–598 (`PROMPTS_556-598.md`, `LOOK_TABLE_556-598.csv`); 1000 × 1200 WebP.
 2. **A new or better emblem:** the file under its name in `EMBLEM_TABLE.csv` into a folder, `python3 tools/emblems.py <folder>`.
 3. **A leader whose prompt changes or is new:** `python3 tools/leader_looks.py` writes his look into the game (v240).
@@ -113,7 +113,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 >
 > Read `GOLDEN_RULES.md` and `HANDOVER.md`, then nothing more until you know the task: `CLAUDE.md` says what to read for it.
 >
-> **This chat:** the jobs, v242 (`docs/JOBS_PLAN.md`), with my answers.
+> **This chat:** the first of the three sessions in `docs/JOBS_PLAN.md` that is not built yet (v242, v243, v244).
 >
 > Working rules that cost time before: a test never leans on a dice roll (fix `rng` or `frac` in the test); a line "passed when run again" is replayed with its seed; never edit the game file while a test run is going; a patch or test script with long game code is written to a file and run, never typed as a shell heredoc; no invented flavour text on a pay button, and a pay button is tested with a real click through the deal sheet.
 >

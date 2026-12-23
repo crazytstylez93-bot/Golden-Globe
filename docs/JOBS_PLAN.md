@@ -54,3 +54,32 @@
 - The haul is a clickable list, a row for each product and purity: FENCE (with the running total) or KEEP for a trap house we choose. One raid can hold several products and purities, by what that gang does.
 
 **Offered to finish it [PROPOSED], waits for his yes:** what lies in a street house by the gang's activity 15 / 35 / 60 % and 90 % on the re-up day, warehouses 10 / 20 / 40 %, a lab one month's cooking, a farm one harvest; our vehicles decide what we carry (car 100 kg, SUV 300, van 800, truck 2,800: `VEH92`); a buyer takes only so many kilos a week; a tracker in a bait truck; stamps on the bags; a hit under a false flag; many guards draw eyes; Luis himself links the pizzerias only once his name is known.
+
+# The three sessions (2026-12-23, fourth message; approved ideas, NOT BUILT, waits for his go)
+
+He agreed to the six finishing ideas with the changes below. What stands here wins over everything above.
+
+**His changes to what was proposed**
+- "There are no first raids, these gangs have been operating for a long time, its only the power of the gang": how full a place is follows the gang's POWER only. The same for cartels: more power = more and larger warehouses, labs and farms, fuller, with more security and more risk.
+- Their farms and labs make other drugs than ours. When they hit a farm AND a lab of ours they can take a SCIENTIST: he cooks for them with the pure goods they took, only the recipe he knows (a rocks lab = rocks), and from then on that cartel can build its own farms and sell its own product. We can fetch him back: a new job type, SCIENTIST RETRIEVAL, like a prison break.
+- Fences: a number per city; each has a risk % that he talks; several options (bribe, threaten, more) lower that risk bar.
+- Bait: a tracker truck, also cars and vans sent on purpose where other gangs hit loads, to scout them; low-quality product can be laid in as bait instead of fencing it. After building it: TELL HIM HOW IT IS DONE.
+- Stamped kilos in a trap house are LOCKED; a click starts the repacking; they come free kilo by kilo, as fast as the bagging crew works; the rest stays in stock.
+- False flag: needs ways to find out; leads to sit-downs with the gang whose colours were seen: it admits, denies, says who it thinks it was, or knows.
+- Link warning: ONE ⚠ left, behind the name of the building (picture 5) and of the branch (picture 6), until solved. Being a target: ONE red warning with a 30-day countdown, on the branch and, after OPEN, on the front; its file holds the actions. Both flash slowly.
+
+**The screens he drew**
+- The organisation's file (picture 2, everywhere): THE TREE and BRANCHES become two upright click boxes side by side under the story box, together as wide as that box; HISTORY a small click box top right, under STREET GANG.
+- The enemy file is a part of that faction file: the grudge bar, what they know, and a list of what we did (raid, killing, abduction, corner, stash and so on), each with its number, added up. A higher grudge makes them target us and lowers their respect.
+- "Warmest to us" is called RESPECT TOWARDS US everywhere. A gang, cartel or MC always starts low to hostile (measured: the gangs outside the LA list start at 0).
+- A connect in a gang, once used in The Plug's Deal Book, opens small deals with it.
+- Offers (picture 1): no TERM (always monthly), PLACE becomes DROP-OFF POINT. The Telegrams tab goes; everything stands in Offers as the telegram cards (picture 4): border and stamp in the drug's colour (cocaine white, meth blue, heroin brown ...). Card, top to bottom: the main gang · their person (shot-caller, commander or lieutenant) · our connect · kilos / purity / price · the total · the day it comes back (last day of each month) · drop-off point + city, chosen as now · the calculation. "of course the calculation does not hold how crews actually work and distribute and sell".
+- Sit-downs (picture 3): only shot-callers, only those in the deal, now and then others linked to the reason of the sit-down.
+
+**Session 1 = v242, our raids and heists pay.** One table of what a place holds; full by power; better purity; several products and purities; the five difficulties; the honest card; the clickable haul (FENCE with a running total, KEEP for a chosen trap house); fences per city with the risk bar; a buyer's weekly limit and the price that falls; stamps, the lock and the repacking; evidence rooms; the re-up day; the house after the raid. Every raid is written down from here on, so that session 2 can show it.
+
+**Session 2 = v243, the gangs and the table.** Respect towards us and its low start; the grudge ledger in the faction file; the file's new layout; the connect; the Offers cards; the sit-downs.
+
+**Session 3 = v244, they come for us.** Grudge + intel; the link and the ⚠; the red 30-day countdown; security without a limit, stacked with the upgrades; moving goods; every bait and the tracker; what they really take; the scientist and his retrieval; the false flag and its sit-down; they want it back.
+
+**Assumed, tell him:** a monthly deal keeps an end date (his rule of v82); a warning appears only when a rat or a lookout told us; the calculation will count with our real crews and how long they need to sell.
