@@ -1,4 +1,4 @@
-# The jobs: prices, difficulty, links (asked 2026-12-23, Session 117 — NOT BUILT, waits for the owner's answer)
+# The jobs: prices, difficulty, links (asked 2026-12-23, Session 117 — NOT BUILT; the ideas are approved, the second half waits for his answer)
 
 **His words:** "look at picture 1 jobs but also heists because i think the numbers are way to low, like i undrsatnd a corner shop current payouts and these seem good but as soon as we implement drug and trap houses and evidence rooms and anything drug related then the price of those drug seem off like how can a trap house bring in 70k if cocaine is allready approx 35-50k per kg?? the prices really need to go up to make it worth it. And some trap locations should be more easuy tehn others and the more difficult the higher teh reward. Check how this is, check fully how these jobs and heists work and what we can do better, idea's and also prices.... How it is linked with everything and what we miss here"
 
@@ -18,3 +18,25 @@
 5. **Evidence rooms** (new, 8 to 12 targets from a precinct locker to a federal vault): product, cash, guns, and the files of our own cases; what the police seized from us lies in a room with a name and can be fetched back.
 6. **Links:** the re-up day (the loot fills up and is highest before the money run; scouting tells the day) · the house after the raid: burn it, leave it, or keep it as ours with its corner crew · the city's price rises for some weeks after a large product raid · the robbed gang looks for its kilos (v138) · a kilo of theirs sold on their own corner may be recognised.
 7. **The card tells the truth:** worth, what the buyer and the crew take, the costs so far, WHAT WE KEEP.
+
+# His answer, and the second half: what can be raided from us (2026-12-23)
+
+**His words:** "New ideas love them all but also if you look at what our own fronts, labs, warehouses can hold for each size then give me the idea of what can be raided from us? And take better purity here"
+
+**Decided:** all six new ideas (evidence rooms, the re-up day, the house after the raid, the market reacts, they want it back, the honest card). Better purity than proposed: trap houses the 2nd and 3rd purity ($36,000 to $52,000 a kilo of coke), count houses the 3rd ($52,000), labs, depots and evidence rooms the best ($78,000).
+
+## Measured in v241: what ours hold
+- Street houses (kg, `HOLD37`, before upgrades): apartment 30, row house 50, duplex 80, whole block 200; safe houses 60 % of it (18 / 30 / 48). Warehouses 500 / 2,000 / 10,000 (`WHCAP`). Labs store 1,500 / 6,000 / 20,000 (`V87B.lab`), cook 72 / 270 / 630 a month (`LABCAP`). Farms 80 / 270 / 630 a harvest. Fronts and headquarters hold no product; dirty cash waits per trap house in `G.cv14.held[id]`.
+- What a front washes a month: Pizzerias 65,725 · Cuts 69,540 · Saints 43,360 · Pace 143,160 · Silk 190,500 · Club 273,900 · Hotel 536,025; headquarters 84,510 / 151,380 / 364,225 / 627,750.
+- **Today a strike does not look at the house:** `strikeBack` takes $5,000 to $30,000 and a FIFTH OF THE WHOLE LA STASH, also when it hits a pizzeria. A police raid (`raidGo42`) takes all of a street house, but 15 % of the whole stash for a warehouse and 10 % for a lab. A search of an HQ (`res86`) takes a tenth of the stash and 8 % of the dirty cash.
+
+## Proposed (every number [PROPOSED])
+1. **They take what lies in that house, and no more than they can carry.** Two men with a car 20 kg, a crew with a van 150 kg, a cartel with trucks 1,000 kg.
+2. **At most, of a full house:** apartment 15 kg, row house 25, duplex 40, block 60; safe houses 12 / 20 / 32; warehouses 50 / 200 / 1,000; labs 75 / 300 / 1,000 and 10 to 30 days still; farms a third of a harvest; a front one week of its washing in cash; a headquarters one week and papers on us. Plus all the cash that waits in a trap house.
+3. **Who comes for what:** stick-up crews: fronts and corners; gangs: trap and safe houses; motor clubs: warehouses and trucks; cartels: labs, large warehouses, farms.
+4. **How they find it:** only what v138 / v139 let them find; one of ours who talks gives the re-up day away.
+5. **What we do:** guards and upgrades (already there), split the goods, move them on a warning, a false stash that they take instead, a trap for them.
+6. **After it:** who did it (sure, a guess, nobody knows); OUR GOODS stand as a marked target on the raids page with exactly our kilos, for 30 days, until they are sold.
+7. **Fair:** nothing in the first 90 days, never the two family pizzerias, one raid a month at most, never more than a quarter of all we hold.
+
+**The order:** v242 the prices, purity, difficulty and the six ideas; v243 what can be raided from us.
