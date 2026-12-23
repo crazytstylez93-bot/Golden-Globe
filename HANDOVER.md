@@ -19,7 +19,7 @@
 **Portraits (v236):** the next batch goes into `images/people/`, then `tools/faces.js`, `python3 tools/pictures.py`, `python3 tools/gang_prompts.py`, `node run.js v236 v185 v201`.
 
 **What is next:** the owner makes pictures with ChatGPT and sends them; next version **v247**.
-0. **The jobs in three sessions are complete** (v242, v243, v244; `docs/JOBS_PLAN.md`). **The action plan is running** (`docs/ACTION_PLAN.md`, `ACTION_SHOWS.md`, `ACTION_TALENTS.md`, `ACTION_EVENTS.md`): session 1 = v245 and v246 (**both built**); session 2 = v247 (who knows us) and v248 (the crime book, who talks); session 3 = v249 (talents, trophies, the one who comes back) and v250 (250 small events).
+0. **The jobs in three sessions are complete** (v242, v243, v244; `docs/JOBS_PLAN.md`). **The action plan is running** (`docs/ACTION_PLAN.md`, `ACTION_SHOWS.md`, `ACTION_TALENTS.md`, `ACTION_EVENTS.md`): session 1 = v245 and v246 (**both built**); session 2 = v247 (who knows us) and v248 (the crime book, who talks); session 3 = v249 (talents, trophies, the one who comes back) and v250 (250 small events). **A second plan waits for his yes:** `docs/CRIME_SYSTEMS_PLAN.md` (his document on murder, framing and cleaning money, two sessions; it also has why the family shops do not wash); if he agrees, talents and events move to v253 and v254.
 1. **The portraits still to come: 347** — 251–555 without 411 (`docs/gang_prompts/`, file names in `LOOK_TABLE.csv`) and 556–598 (`PROMPTS_556-598.md`, `LOOK_TABLE_556-598.csv`); 1000 × 1200 WebP.
 2. **A new or better emblem:** the file under its name in `EMBLEM_TABLE.csv` into a folder, `python3 tools/emblems.py <folder>`.
 3. **A leader whose prompt changes or is new:** `python3 tools/leader_looks.py` writes his look into the game (v240).
