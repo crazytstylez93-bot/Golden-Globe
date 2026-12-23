@@ -6,9 +6,14 @@
 // 2. THE MAP WINDOW. A window a test opens (openMapWindow) gets its game from the main window a moment after it loads.
 //    Many tests read it after a fixed pause — too early on a busy machine ("Cannot read properties of null").
 //    Here the first evaluate / waitForTimeout on such a window waits until its game stands (60 s at most).
+// 3. THE BIG SHOWS (v245) are off, so no full stage lies over a page an older test clicks on. A test that wants them sets localStorage "gg-sh245" to "1".
+// 4. A RELOAD (Session 118). On a busy machine the browser can lose what was written just before page.reload(): the new page then starts
+//    a new game and an old-save check fails. Here the store is read before the reload (with the plain save the game writes when it closes)
+//    and the new page lays it down itself, before the game starts.
 const pw = require("playwright");
 const SEED = process.env.SEED || "";
 const init = (seed) => {
+  try { if (localStorage.getItem("gg-sh245") === null) localStorage.setItem("gg-sh245", "0"); } catch (e) {}
   let n = 0, seen = "";
   const real = Date.now.bind(Date);
   const want = seed ? parseInt(seed.replace(/^GG-/, ""), 36) : 0;
@@ -31,7 +36,18 @@ const dress = async (ctx) => {
   if (ctx.__seed113) return; ctx.__seed113 = 1;
   await ctx.exposeBinding("__seed113", (src, s) => { if (!said.has(s)) { said.add(s); console.log("[seed] " + s); } });
   await ctx.addInitScript(init, SEED);
+  let nr = 0;
   ctx.on("page", (pg) => {
+    const rl = pg.reload.bind(pg);
+    pg.reload = async (...x) => {
+      const id = "rl113_" + (++nr);
+      const all = await pg.evaluate(async () => {
+        try { if (typeof G === "undefined" || !G || (typeof MAPWIN !== "undefined" && MAPWIN)) return null; try { await SQ31; } catch (e) {} try { UNLOAD31 = 1; save(true); } catch (e) {}
+          const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); o[k] = localStorage.getItem(k); } return o; } catch (e) { return null; }
+      }).catch(() => null);
+      if (all) await pg.addInitScript(([id, o]) => { try { if (sessionStorage.getItem(id)) return; sessionStorage.setItem(id, "1"); localStorage.clear(); Object.keys(o).forEach((k) => localStorage.setItem(k, o[k])); } catch (e) {} }, [id, all]);
+      return rl(...x);
+    };
     if (!pg.opener) return;
     let ready = null;
     const wait = () => ready || (ready = pg.opener().then((o) => o ? pg.waitForFunction(() => { try { return !!G; } catch (e) { return false; } }, null, { timeout: 60000 }) : null).catch(() => {}));
