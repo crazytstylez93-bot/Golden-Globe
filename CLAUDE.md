@@ -11,7 +11,7 @@ A single-file HTML management game: from a small-time hustler in South Los Angel
 0. Read **`GOLDEN_RULES.md`** — whole, once a chat (the owner's rules and how he likes the file; rules 22–27 are the newest).
 1. Read **`HANDOVER.md`** (short: the state, what is next, open points, the checklist).
 2. **Wait for the owner to name the task, then read only what that task needs** — the table below says what. Never read ahead, and never read whole: `docs/CODE_MAP.md`, `docs/SESSION_NOTES.md`, `docs/DECISIONS.md`, `docs/DESIGN.md`, `docs/TABS_GUIDE.md`, `docs/OPEN_POINTS.md`, `docs/HANDOVER_ARCHIVE.md` (search them by version, name or session).
-3. After the request: the checklist in `HANDOVER.md`. Never silently delete a decided rule; supersede it with a dated line.
+3. After the request: the checklist in `HANDOVER.md`. Never silently delete a decided rule: supersede it, dated.
 4. **Golden rule 22:** before the report, check every promise made in the session line by line — done and how it was checked, or not done and why. The report opens with that list; nothing is quietly dropped or counted differently.
 
 ## What to read for which task
@@ -47,9 +47,9 @@ Look a version or a name up: `python3 tools/codemap.py v121` / `… seat98` (`--
 
 `GOLDEN_GLOBE.html` is the single game file. **The name never changes.**
 
-- `docs/reference/vespara/VESPARA_GALAXY_DATA.html` is the owner's other project, kept as a **look reference only**. Never edit it, link it or count it as a second master; search it, never read it whole.
-- Every task modifies it **in place** with exact-string patches. Never create a new HTML file, renamed copy, backup or `_NEW` / `_FINAL` variant; history lives in Git. If a task truly needs another HTML file, stop and ask.
-- Works offline from `file://`. Pictures are never embedded: the map paintings live in `images/`; player pictures live in IndexedDB, never in `localStorage`.
+- `docs/reference/vespara/VESPARA_GALAXY_DATA.html` is the owner's other project, a **look reference only**: never edit or link it; search it, never read it whole.
+- Every task modifies it **in place** with exact-string patches. Never a new HTML file, copy or backup; history lives in Git. If a task truly needs another HTML file, stop and ask.
+- Works offline from `file://`. Pictures are never embedded: they live in `images/`; player pictures in IndexedDB, never `localStorage`.
 
 ## How the file is built
 
@@ -97,6 +97,7 @@ Look a version or a name up: `python3 tools/codemap.py v121` / `… seat98` (`--
 **Screens**
 - **A page** needs nothing to fit (`fit71`); a panel that takes the height left = `.fill79[data-fill79]` + `FILL79[name]`; a drawing class → `DRAW71`; a row class that folds into the toolbar → `ZONE77` (+ `NUM77`); a card never boxed → `LEAF78`; a tree of nested `ul` → `TREES75`.
 - **A popup file** = one `SPEC114` row + its opener (or a `KIND114` selector). **A pay button** = one `DEAL72` row. **A place where a buy starts** shows its split (`sp137`; numbers `split137`, v137). **A list of organisations** uses `card82`; a long bar under a list is an `.ic82` chip.
+- **A branch** = a `SPECS` row + `BR238`, `TASTE238` / `FEED238`, `CLN238`, `LO238`, `MG97`; what we earn = `mon238` / `brMoney35`, never `specMonthly` (v238).
 - **A map colouring** = a chip in `row176` + a `calc176` case (level: `areas176`).
 - **A rival's move** = a `KN138` kind + its case in `mkMove138` / `resolve138`; hits only what `found138` knows; **a building form** = a `V138.form` row (v138). **A demand in a dispute** = a `DEM225` row + its case in `do225`; a ruling = a `RUL217` row + `take223` (v223, v225); the don's word moves only by `chg227(v,why)` (v227). **A cartel's move** = a kind in `mkMove139` + its case in `resolve139` (`K139`); kilos bought: `buy139`, sold: `add139`; no city or cartel by name (`synC139`, `D139()`, `gangs139()`) (v139). **A street-house form** = a `SPECS` row at the END + its `estate` key in `ESTATE_BY`, `HOLD37`, `ROOM37`, `TCAP29`, `V138.form`; a held district: `band141(dist)` (v141). **A kind of person linked to us** = one `KEN140` row; **an act the police see** = `trail140(ev,o)` (v140). **A detective's move** = an `ACT142` + `ANS142` row; **a kind of proof** = `PK142` + `pk142`; a test's own case: `delete c.tr140` (v142). **A cover-story piece, a way to a safe house, a reason to talk** = a `STORY143` / `FIND143` / `WHY143` row (v143). **A board mark** = `links144` / `stamp144` / `cross144`; **a leak** = a `LEAK144` row (v144). **An alert** = a `KIND117` row (+ `items117`; `bld` → a map bubble). **A lock** needs nothing if its text names its need; a new kind of need = one `NEED107` row + one line in `parse107`. **A hint** = one `MIS108` / `TRICK108` row. **An empty page** = a `ROOM198` row + `room198(key)`. **A hover text for an element that says nothing** = one `TIPS133B` row (a text cut with "…" needs nothing: `cut133b`). **A story with its own flair** = one `STX113B` row.
 
@@ -127,7 +128,7 @@ Look a version or a name up: `python3 tools/codemap.py v121` / `… seat98` (`--
 ## Verification
 
 - Headless Chromium (Playwright is preinstalled), open `file:///…/GOLDEN_GLOBE.html` at 2560×1440, click the opening story away (`#modal .ch`), check for page errors on every tab and sub-tab, screenshot the changed screens.
-- Give a test game money and progress in the console: `G.cash`, `G.rep`, `buyBuilding(spec,dist)` (then `o.ready=0`), `startLine`, `v10Buy`, `prjJoin`, then run days with `G.t+=1; dayTick(Math.floor(G.t))`.
+- A test game: `G.cash`, `G.rep`, `buyBuilding(spec,dist)` (then `o.ready=0`), `startLine`, `v10Buy`, `prjJoin`, then days with `G.t+=1; dayTick(Math.floor(G.t))`.
 - Test the map window: `openMapWindow()` → the new page (`ctx.waitForEvent('page')`). Golden rule 13: check both windows (`v75.js`).
 - Old saves: delete the newest version's fields from a saved `G`, put it in localStorage, reload.
 - Wait with `typeof G!=='undefined'` (never `window.G`).

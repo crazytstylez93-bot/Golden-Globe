@@ -10,7 +10,7 @@ const ok=(c,m)=>console.log((c?"OK   ":"FAIL ")+m);let r;
 /* 0. state, the page */
 await p.evaluate(()=>{G.ui.h45="vch";manage("ops","Holdings");});await p.waitForTimeout(400);
 r=await p.evaluate(()=>{const v=$("#v-ops");return {v:!!G.v45,pil:v.querySelectorAll("[data-h45]").length,vac:v.querySelectorAll(".plt45.vac").length,act:v.querySelectorAll("[data-act45h]").length,tabs:v.querySelectorAll("[data-b45]").length,add:!!v.querySelector("[data-add45]"),
-	piz:/Virelli Pizzeria/.test(v.innerText),cards:v.querySelectorAll(".card").length,wide:document.documentElement.scrollWidth>window.innerWidth,tut:/brass pillars/.test(TUTOR["ops|Holdings"])};});
+	piz:/Virelli Pizzeria/.test(v.innerText),cards:v.querySelectorAll(".card").length,wide:document.documentElement.scrollWidth>window.innerWidth,tut:/Click a round icon/.test(TUTOR["ops|Holdings"])};});
 console.log(JSON.stringify(r));ok(r.v&&r.pil===5,"five holdings as pillars");ok(r.vac>=1&&r.act>=2,"VACANT plates with ACTIVATE");ok(r.tabs>=5&&r.add,"a tab per branch and a ＋ box");ok(r.piz,"the family pizzerias sit in their branch before anything is bought");ok(!r.wide&&r.tut,"no sideways scroll; the tutorial");
 await p.screenshot({path:'shots/v45_holdings.png'});
 r=await p.evaluate(()=>{$("#v-ops").querySelector("[data-act45h]").click();const pop=!!$("#modal .pop");$("#modal").classList.remove("on");return {pop};});ok(r.pop,"ACTIVATE opens the holding");
@@ -38,7 +38,7 @@ console.log(JSON.stringify(r));ok(r.gone&&r.back===Math.round(r.dep*.5),"END LEA
 /* 4. a live sale: a bought trap house */
 r=await p.evaluate(()=>{const S=SPECS.find(s=>s.k==="trap"&&s.estate);const pl=places35(S)[0];const o=buyNow35(S.id,pl.id,{});o.ready=0;G.own.forEach(x=>{if(x.id===o.id)x.ready=0;});return {id:o.id,cost:o.cost};});
 const SID=r.id;
-r=await p.evaluate(id=>{sellPop45(id);const pop=!!$("#modal .sl45");$("#sl45").click();const S=G.v45.sale[id];const b0=S.bids.length;manage("ops","Holdings");G.ui.b45={vcn:"estate"};G.ui.h45="vcn";renderPage("ops");
+r=await p.evaluate(id=>{sellPop45(id);const pop=!!$("#modal .sl45");$("#sl45").click();const S=G.v45.sale[id];const b0=S.bids.length;manage("ops","Holdings");G.ui.b45={vcn:"estate"};G.ui.h45="vcn";G.ui.bo238=1;/* v238: a branch opens on its own */renderPage("ops");
 	const stamp=/FOR SALE/.test($("#v-ops").textContent)/* v71: it may stand on another page of the list */,mk=!!$("#v-ops").querySelector("[data-acc45]");G.t+=1;dayTick(Math.floor(G.t));const b1=S.bids.length;const up=S.bids[S.bids.length-1].a>S.bids[0].a;
 	return {pop,b0,b1,up,stamp,mk,base:S.base};},SID);
 console.log(JSON.stringify(r));ok(r.pop&&r.b0===1&&r.b1>=2&&r.up,"a live sale: bids every day, the price ticks up");ok(r.stamp&&r.mk,"FOR SALE stamp, ACCEPT / WITHDRAW on the market");

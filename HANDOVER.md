@@ -1,20 +1,22 @@
-# Golden Globe — Handover (Session 117; the game is at v237; `main` holds everything through v235, **v236 and v237 are on the work branch**)
+# Golden Globe — Handover (Session 117; the game is at v238; `main` holds everything through v235, **v236 to v238 are on the work branch**)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**v237 (Session 117, newest; work branch):** the owner's 266 emblems stand wherever an organisation's icon stood in front of its name, and large on the poster of its file; the POWER TIER bolts fit their ring (`python3 tools/codemap.py v237`). And 43 new prompts, 556–598, for every leader who had neither a picture nor a prompt: `docs/gang_prompts/PROMPTS_556-598.md` (**number 411 is left out**: that seat is Marcus Carter, 564).
+**v238 (Session 117, newest; work branch):** a business earns by its place; every branch has a name that grows from the street to the world, campaigns, a speciality, a flagship and outside clients; Holdings shows the heads as plates and a round icon opens its branch; building goes in two steps with a ledger and a first year; a click on a building opens what that place can do (4 to 12 options and 2 to 6 switches by size); the two paintings are in (`python3 tools/codemap.py v238`).
+
+**v237 (Session 117; work branch):** the owner's 266 emblems stand wherever an organisation's icon stood in front of its name, and large on the poster of its file; the POWER TIER bolts fit their ring (`python3 tools/codemap.py v237`). And 43 new prompts, 556–598, for every leader who had neither a picture nor a prompt: `docs/gang_prompts/PROMPTS_556-598.md` (**number 411 is left out**: that seat is Marcus Carter, 564).
 
 **v236 (Session 117; work branch):** the first 250 of the 555 gang leaders have their portrait (numbers 1–250 of `docs/gang_prompts/`; 583 portraits in the folder), and in a small frame every painted portrait shows the face (`python3 tools/codemap.py v236`). **The next batch:** the files into `images/people/`, `tools/faces.js`, `python3 tools/pictures.py`, `python3 tools/gang_prompts.py` (fills the column Status of both look tables), look once at a sheet of the cuts, `node run.js v236 v185 v201`.
 
 **Merged into `main` at the end of Session 116 (the owner's word, 2026-12-22): v223–v235.** **The full battery ran after it** (221 tests, both heights): two tests red at both heights (`v31`, `v35`: old checks) and four that passed only on the second try (`v44`, `v64`, `v66`, `v86`); all repaired and replayed on their seeds. One real bug came out: a birth on the 1st swallowed the monthly briefing. The repairs and the docs are in `main` too (the owner's word, 2026-12-23).
 
-**What is next:** the owner makes pictures with ChatGPT and sends them; next version **v238**.
+**What is next:** the owner makes pictures with ChatGPT and sends them; next version **v239**.
 1. **The portraits still to come: 347** — 251–555 without 411 (`docs/gang_prompts/`, file names in `LOOK_TABLE.csv`) and 556–598 (`PROMPTS_556-598.md`, `LOOK_TABLE_556-598.csv`); 1000 × 1200 WebP.
 2. **A new or better emblem:** the file under its name in `EMBLEM_TABLE.csv` into a folder, `python3 tools/emblems.py <folder>`.
 3. **Asked, not answered:** shall each leader's own file tell the hair, clothes and ink of his prompt, so that picture and text agree?
-4. **Two paintings** (`docs/PICTURE_PROMPTS.md`): the meeting and the table.
+4. **Rival brands** (the sixth idea of v238, for a later session): other families' branches that fight ours for the name of a city.
 5. **Owed:** nobody has played a year with v212–v234; every number in them is [PROPOSED].
 
 **Session 116 in short** (each version: `python3 tools/codemap.py v228`; the longer lines: `docs/HANDOVER_ARCHIVE.md` › "v228–v235"):
@@ -37,17 +39,17 @@
 0. **Open with the two reminders** (golden rules 18 and 27): "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" — then: "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?"
 1. Read `GOLDEN_RULES.md` and this file. `CLAUDE.md` is loaded by itself.
 2. **Wait for the owner to name the task; then read only what `CLAUDE.md` › "What to read for which task" names for it.** If he names none, tell him in short what the open points below are and what you recommend, then wait for his go.
-3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built. No plan is running. The next version is **v238**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 118**. No poster waits; seven farm towns need a map.
+3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built. No plan is running. The next version is **v239**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 118**. No poster waits; seven farm towns need a map.
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
+- [ ] **v238:** every number is [PROPOSED] (profits, growth of the name, prices of options and switches): play a year with four or five branches and say what feels too fast or too slow. The names of campaigns, options and clients are the session's own.
 - [ ] **v237:** look at the emblems in the game (Underworld › Streets, all five sections; a gang's file). At 20 pixels in a chip the dark ones are hard to tell apart; the large ones are on the poster.
 - [ ] **The 33 second-in-commands (566–598):** their houses' looks (`tools/gangs/syndicates.txt`), origins and one-line lives (`tools/gangs/seniors.txt`) are the session's own [PROPOSED]; what the game already said of a person was kept. They stand in the prompts only, not in the game.
 - [ ] **v236:** the numbers of `V236` (how close the face is cut) are [PROPOSED].
 - [ ] **v223–v231:** every number is [PROPOSED]; the lines stand in `docs/OPEN_POINTS.md` › "Moved from the handover with the merge of Session 116".
 - [ ] **v235:** the leaders' own files still tell their old looks (hair, clothes); offered to the owner: put the look of the prompts there, so picture and file agree. A gang's character has no effect on play yet.
 - [ ] **v232, v233, v234:** every number of `V232`, `V233`, `V234` is [PROPOSED]: how often somebody steals, the risk of a dirty gift, the derby across the line.
-- [ ] **The two pictures** for the meeting and the table (`docs/PICTURE_PROMPTS.md`): placed when the owner delivers them.
 - [ ] **v222:** every number of `V222` is [PROPOSED]. **The owner's call:** strip the comments from the game file (550 KB, 5 %) — keeping the version markers — or leave them.
 - [ ] **v221:** every number of `V221` is [PROPOSED]; the league's costs are counted only from the day v221 loads.
 - [ ] **v209–v219:** the numbers are [PROPOSED]; the lines stand in `docs/OPEN_POINTS.md` › "v209–v219 (moved from the handover)".

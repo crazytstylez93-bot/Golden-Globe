@@ -1533,3 +1533,12 @@ Nobody hits us for being there. **A gang answers what we take from it** — our 
 - **The branch league (v233)** gives the legal branches their own months and medals; a gift or a home is paid clean (safe) or dirty (cheaper to us, a risk with the police). A champion of Bone 17 gets no legal work.
 - **The rivals' league (v234)** shows their captains by kilos; the star costs us sales; a derby across the line decides a corner.
 - **Who they are (v235).** Every gang has a story, a behaviour, an origin, colours, tattoos, dress, a sign and weapons. Words only: no effect on play.
+
+## v238 — the branches: place, name, options (Session 117)  [DECIDED by the owner; every number PROPOSED]
+
+- **Sales of a building** = its normal sales × the place (people, wealth, kind of street, size of the city) × the name of the branch in the city × outside clients × own shops and branches that buy from each other; held between half and 1.85. Of every extra dollar 70 cents go to goods and people.
+- **The first year:** a shop opens curious (high, then a dip), steady or slow; the forecast shows the expected month and the range. Warehouses, labs and livestock fill their order book.
+- **The name** (0–100 a city) grows on the 1st with every open, winning building, a head and a manager. 50 = known in the city; then region, country, continent, world. A stage carries the name ahead to new cities. A robbery, a closure or a loss costs.
+- **Every 20 points a fictional client from outside signs**, so no branch lives on family money alone. A plantation works for other growers from its third month.
+- **The branch acts:** three campaigns each, one of two specialities, one flagship a city (sales +40 %).
+- **A place acts (by size 4/2, 8/4, 12/6):** short (weeks, then 90 days of rest), long (built once), by itself, and switches that cost a part of the sales. The same menu, the same look and the shared card add up with every other place that has them on (five at most).

@@ -18,8 +18,8 @@ let r=await p.evaluate(()=>{const M=document.querySelector("#modal");let n=0;
 	SPECS.filter(S=>!S.estate&&S.grp!=="home"&&(S.rev||0)>0).forEach(S=>{const d=DISTRICTS.find(d=>{try{return specFits(S,d)[0]&&specCost(S,d)!=null&&freeSlots(d,S.k)>0;}catch(e){return false;}});if(!d)return;
 		const k=(G.own||[]).length;try{buyBuilding(S.id,d.id);}catch(e){return;}if(G.own.length>k){G.own[G.own.length-1].ready=0;n++;}});M.classList.remove("on");
 	const prom=(G.own||[]).filter(o=>!o.rented).reduce((s,o)=>s+specMonthly(SPECS.find(x=>x.id===o.spec),findPlace(o.dist)).rev,0)+familyCos22().reduce((s,[, , ,sp="piz"])=>s+((SPECS.find(y=>y.id===sp)||{}).rev||0),0);
-	const _mb=monthlyBuildings;let cap=null;monthlyBuildings=function(){const b0=G.v36.cur.inc.bld||0;const r=_mb.apply(this,arguments);cap={rev:r[0],bld:(G.v36.cur.inc.bld||0)-b0};return r;};
-	for(let i=0;i<40&&!cap;i++){G.t+=1;dayTick(Math.floor(G.t));M.classList.remove("on");}monthlyBuildings=_mb;return {n,prom,cap};});
+	let prm=prom;/* v238: the place, the routes and the name count too: what the page of each branch shows */const _mb=monthlyBuildings;let cap=null;monthlyBuildings=function(){prm=ix238().l.filter(x=>x.ok).reduce((s,x)=>s+mon238(x).rev,0)+G.own.reduce((s,o)=>s+fsv238(o).v,0);const b0=G.v36.cur.inc.bld||0;const r=_mb.apply(this,arguments);cap={rev:r[0],bld:(G.v36.cur.inc.bld||0)-b0};return r;};
+	for(let i=0;i<40&&!cap;i++){G.t+=1;dayTick(Math.floor(G.t));M.classList.remove("on");}monthlyBuildings=_mb;return {n,prom:prm,cap};});
 T(r.n>=15&&r.cap&&r.cap.rev===r.prom&&r.cap.bld===r.prom,`${r.n} buildings: the month pays ${r.cap&&r.cap.rev} — promised ${r.prom}; the books show the same`);
 /* 2 */
 r=await p.evaluate(()=>{const S=SPECS.find(x=>x.k==="trap"&&x.grp==="b17")||SPECS.find(x=>x.k==="trap"),d=DISTRICTS.find(d=>{try{return rentOf45(S,d);}catch(e){return false;}});const o=rent45(S.id,d.id);
