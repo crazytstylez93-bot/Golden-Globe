@@ -48,7 +48,7 @@ ok(/^Recruit\b/.test(r.tiles)&&r.box&&/Recruit Well/.test(r.txt),"Recruiting ope
 ok(r.sec==="Recruit Well"&&r.on==="Recruit"&&r.len>3000&&r.back==="Recruit"&&r.link==="Recruit Well"&&r.hot,"the box opens the Well, Back returns, old links still work, the Recruit tile carries the low-well warning");
 
 /* the district card on the map */
-r=await p.evaluate(()=>{showTab("map");setLevel("city");renderLayers();const svg=M.svg,g=svg.querySelector('.dist[data-id="sla"]'),path=g.querySelector("path")||g,bb=path.getBoundingClientRect();return {x:bb.left+bb.width/2,y:bb.top+bb.height/2,btn:!!$("#bOff66")};});
+r=await p.evaluate(()=>{showTab("map");setLevel("city");renderLayers();const svg=M.svg,g=svg.querySelector('.dist[data-id="sla"]'),path=g.querySelector("path")||g,bb=path.getBoundingClientRect();/* a free spot of the district: a need bubble or a dot (v178) has a hover of its own */let x=bb.left+bb.width/2,y=bb.top+bb.height/2;const free=(x,y)=>{const e=document.elementFromPoint(x,y);return !!e&&g.contains(e)&&!e.closest("[data-tip],.bi178");};if(!free(x,y)||!free(x+3,y+3))o:for(let i=1;i<20;i++)for(let j=1;j<20;j++){const X=bb.left+bb.width*i/20,Y=bb.top+bb.height*j/20;if(free(X,Y)&&free(X+3,Y+3)){x=X;y=Y;break o;}}return {x,y,btn:!!$("#bOff66")};});
 await p.mouse.move(r.x+3,r.y+3);await p.mouse.move(r.x,r.y);await p.waitForTimeout(450);
 let c=await p.evaluate(()=>{const c=$("#dc66");const R=c.getBoundingClientRect(),B=$("#mapbox").getBoundingClientRect();return {on:c.classList.contains("on"),pin:c.classList.contains("pin"),tx:c.innerText,in:R.left>=B.left&&R.right<=B.right+1&&R.top>=B.top&&R.bottom<=B.bottom+1,pe:getComputedStyle(c).pointerEvents};});
 ok(r.btn&&c.on&&!c.pin&&c.in&&c.pe==="none","hovering a district shows its card inside the map");

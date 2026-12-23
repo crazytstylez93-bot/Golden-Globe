@@ -78,3 +78,13 @@ Work happens on the session's work branch; `main` is updated only when the owner
 | `docs/FILES.md` | This table. | A row for every new file. |
 
 | `docs/AUDIT_SESSION_115.md` | The full look-over of Session 115: every page and popup against the golden rules, what can be improved. | A list to choose from; tick a line with a dated note when it is built. |
+
+## Added in Session 116 (the gangs and their pictures)
+
+| File | What it is | Rule |
+|---|---|---|
+| `tools/gangs/gangs_1.txt` … `gangs_4.txt` | One hand-written line a gang (241): lettering, class, origin, colours, tattoos, dress, sign, weapons, behaviour, story. | The only place to change a gang's profile; then run `to_game.py` and `gang_prompts.py`. |
+| `tools/gangs/to_game.py` | Writes `LOOK235` into the game from those lines. | After every change of a line. |
+| `tools/gangs/decks.py`, `places.txt`, `people.json`, `lines.json` | The building blocks of the portraits, the backgrounds by city, the 555 leaders as the game knows them. | Read by `gang_prompts.py`. |
+| `tools/gang_prompts.py` → `docs/gang_prompts/` | The 555 portrait prompts, the gang book, `LOOK_TABLE.csv` with the exact file names. | Never edit the output by hand. |
+| `tools/gangs/emblems.txt`, `orgs.json`, `tools/emblem_prompts.py` → `docs/emblem_prompts/` | The 266 emblem prompts (one by one, or four on a sheet) and `EMBLEM_TABLE.csv` with the game id and the place on the sheet. | Never edit the output by hand. |

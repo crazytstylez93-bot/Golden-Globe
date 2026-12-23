@@ -1,30 +1,24 @@
-# Golden Globe — Handover (Session 116; the game is at v235; **`main` holds everything through v222**; v223–v235 are on the work branch)
+# Golden Globe — Handover (Session 116 closed; the game is at v235; **`main` holds everything through v235**)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**Merged into `main` at the end of Session 115 (the owner's word, 2026-12-22): v209–v222.** The full battery did **not** run before this merge (the owner runs it overnight, on his word only); every version passed its own test and the tests it touches at both heights; `same25.js` was not run (no people or places were added). **The first thing owed:** `BOTH=1 node run.js full` on `main` when the owner says so, every failure repaired.
+**Merged into `main` at the end of Session 116 (the owner's word, 2026-12-22): v223–v235.** **The full battery ran after it** (221 tests, both heights): two tests red at both heights (`v31`, `v35`: old checks) and four that passed only on the second try (`v44`, `v64`, `v66`, `v86`); all repaired and replayed on their seeds. One real bug came out: a birth on the 1st swallowed the monthly briefing. The repairs and the docs are in `main` too (the owner's word, 2026-12-23).
 
-**What is next: nothing is chosen.** Both runs of the owner's idea lists are built (`docs/OPEN_POINTS.md` › "Real consequences; the rest of the game"); next version **v236**. Owed: the full battery (his word), playing a year (every number of `V212`–`V234` is [PROPOSED]), two painted pictures (`docs/PICTURE_PROMPTS.md`: the meeting and the table).
+**What is next:** the owner makes pictures with ChatGPT and sends them; next version **v236**.
+1. **The emblems** (266: every syndicate, club and gang): `docs/emblem_prompts/`. When they come: cut the circles, show them in place of the icon. In the same version: the bolts of POWER TIER run over their ring on the owner's screen.
+2. **The 555 portraits:** `docs/gang_prompts/` (exact file names in `LOOK_TABLE.csv`; 1000 × 1200 WebP).
+3. **Asked, not answered:** shall each leader's own file tell the hair, clothes and ink of his prompt, so that picture and text agree?
+4. **Two paintings** (`docs/PICTURE_PROMPTS.md`): the meeting and the table.
+5. **Owed:** nobody has played a year with v212–v234; every number in them is [PROPOSED].
 
-**v235 (Session 116, newest; work branch):** who they are — every one of the 241 gangs has a story, behaviour, origin, colours, tattoos, dress, sign and weapons in its file (`LOOK235`, written by `tools/gangs/to_game.py` from `tools/gangs/gangs_*.txt`), and `docs/gang_prompts/` holds a ChatGPT prompt for each of the 555 leaders (`tools/gang_prompts.py`). When the portraits come: exact file names in `docs/gang_prompts/LOOK_TABLE.csv`.
-
-**v234 (Session 116; work branch):** the rivals' league (a tab of a city's league: `rcrews234`, the star `star234`, a tip, turning the captain) and the derby across the line (`run234`, `end234`; the winner takes a corner).
-
-**v233 (Session 116; work branch):** the branch league (Operations › Business: `close233`, `year233`) and a gift or a home paid clean or dirty (`pay233`, `sw233`).
-
-**v232 (Session 116; work branch):** the cathedral's table — a sworn man in the till, a manager who steals (`rule232`), the advisers' record (`rec232`), a candidate for the oath (`oath232`).
-
-**v231 (Session 116; work branch):** Marriages, and a hundred years — one answer for "who is he married to" (`partner231`), one tree for everybody (`tree231`), a stranger's clock starts the day we meet (`start231`; the age of a row = `yr231`), old age (`end231`, `dead231`), `trim231` keeps the save small.
-
-**v230 (Session 116; work branch):** Generations (Family & Crew › Family › Next Generation) — everybody ages by one clock (`age44` wrapper, `AGB230`), the children of our people (`G.v230.k`, `note230`) wait for our word at 18 (`word230`), old rival heads are followed by a son or the second man (`heads230`, `son230`), somebody younger takes a job left open in a city (`city230`).
-
-**v229 (Session 116; work branch):** City Friends (Finances › The Books) — city by city City Hall, the police, the hospital and the firemen: 24 things a department in five kinds (`AC229`, `it229`), trust (`lift229`), real people inside with favours (`meet229`, `fav229`), clean or dirty money.
-
-**v228 (Session 116; work branch):** 🎩 Respect and ⚖️ Influence — two purses (`mon228` by itself on the 1st, `add228` by deeds), spent at a meeting or the table (MY NAME, AT ONCE); the Holdings quarrel (`bornB228`); four programmes and four non-profit causes for the departments.
-
-**v222–v227:** `docs/HANDOVER_ARCHIVE.md`.
+**Session 116 in short** (each version: `python3 tools/codemap.py v228`; the longer lines: `docs/HANDOVER_ARCHIVE.md` › "v228–v235"):
+- **v223–v227:** disputes with consequences, demands and a bar, quarrels up the hierarchy, the don's word.
+- **v228–v229:** Respect and Influence (two purses); City Friends (City Hall, police, hospital, firemen, per city).
+- **v230–v231:** generations, second marriages, death of old age; tested for a hundred years.
+- **v232–v234:** the cathedral's table (thieves, advisers, the oath); the branch league, gifts clean or dirty; the rivals' league and the derby across the line.
+- **v235:** who they are — story, behaviour, origin, colours, tattoos, dress, sign and weapons in every gang's file (`LOOK235`; change a line in `tools/gangs/gangs_*.txt`, run `to_game.py`, never edit the data by hand).
 
 **v209–v221 (Session 115):** the seat, the league, bonuses, incidents, names, the leaders' score, gifts, the city screen — `docs/HANDOVER_ARCHIVE.md` › "Session 115".
 
@@ -39,23 +33,15 @@
 0. **Open with the two reminders** (golden rules 18 and 27): "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" — then: "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?"
 1. Read `GOLDEN_RULES.md` and this file. `CLAUDE.md` is loaded by itself.
 2. **Wait for the owner to name the task; then read only what `CLAUDE.md` › "What to read for which task" names for it.** If he names none, tell him in short what the open points below are and what you recommend, then wait for his go.
-3. **The plans:** `docs/WORLD_PLAN.md` (v161–v165), `docs/FAME_PLAN.md` (v166–v170), overseas logistics (v173–v175) and `docs/LIVING_PLAN.md` (v176–v180) are done and in `main`; the pictures (v181–v186) too. **`docs/MONEY_PLAN.md` is complete** on the work branch: part 1 = v188, part 2 = v189, part 3 = v190 (all fifteen ideas). **`docs/NONPROFIT_PLAN.md` is complete** (v192–v194, all ten ideas). No plan is running. The next version is **v236**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 117** (or 116 when run 2 stays in this chat). The next merge into `main` waits for the owner's word (everything through v222 is in `main`; owed: `BOTH=1 node run.js full` on the owner's word). No poster waits; seven farm towns need a map.
+3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built. No plan is running. The next version is **v236**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 117**. No poster waits; seven farm towns need a map.
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
-- [ ] **The emblems (266):** the owner makes them with ChatGPT from `docs/emblem_prompts/` (`tools/emblem_prompts.py`; symbols `tools/gangs/emblems.txt`). When they come: cut the circles (sheets of four: places in `EMBLEM_TABLE.csv`), name them by the game id, show them in place of `o.em` in the file, the rankings, the city pages (the icon stays when there is none). In the same version: the five bolts of POWER TIER run over their ring on the owner's screen (a wider emoji font than in the tests).
+- [ ] **The emblems (266):** how to place them: cut the circles (sheets of four: the place in `docs/emblem_prompts/EMBLEM_TABLE.csv`), name them by the game id, show them where `o.em` stands in the file, the rankings and the city pages; the icon stays when there is no picture yet.
+- [ ] **v223–v231:** every number is [PROPOSED]; the lines stand in `docs/OPEN_POINTS.md` › "Moved from the handover with the merge of Session 116".
 - [ ] **v235:** the leaders' own files still tell their old looks (hair, clothes); offered to the owner: put the look of the prompts there, so picture and file agree. A gang's character has no effect on play yet.
 - [ ] **v232, v233, v234:** every number of `V232`, `V233`, `V234` is [PROPOSED]: how often somebody steals, the risk of a dirty gift, the derby across the line.
-- [ ] **v231:** every number of `V231` is [PROPOSED] (divorce, a year of waiting, death at 72–95, 78 for officials and professionals).
-- [ ] **v230:** every number of `V230` is [PROPOSED] (18 decides; $20,000 and four years; from 66 a head may go). Professionals, lawyers and specialists age but never stop (their names feed later name lists: rule 25).
-- [ ] **v229:** every number of `V229` is [PROPOSED] (prices, gains, 12 in 100 found out, a favour every 180 days, trust fades 1 a month). Not played for a year: with many cities the influence may come in too fast (the purse stops at 150).
-- [ ] **v228:** every number of `V228` is [PROPOSED] (150 a purse, a tenth a year, 6 a bar, 8 obeys, 18 to spare a man; a Holdings quarrel 25 in 100 a month).
 - [ ] **The two pictures** for the meeting and the table (`docs/PICTURE_PROMPTS.md`): placed when the owner delivers them.
-- [ ] **v227:** every number of `V227` is [PROPOSED] (a story is a lie 25 in 100, a broken promise -15, a let-go breach -12, fines $50,000 / $150,000, promises $40,000 / $90,000).
-- [ ] **v226:** every number of `V226` and every row of `ASK226` is [PROPOSED] (15 days, the bar stops at 45 %, $60,000 / $120,000, 15 in 100 a month and city).
-- [ ] **v225:** every number of `V225` and `DEM225` is [PROPOSED] (hands at 70 %, a clean peace at 90 %, a leaders' quarrel 30 in 100 a month and city). "An extra corner" is +15 % sales for good for the winner's best crew, not a new crew.
-- [ ] **v224:** every number of `V224` is [PROPOSED]; the crew that stops under a failing commander or Crown comes back after 60 days by itself.
-- [ ] **v223:** every number of `V223` is [PROPOSED]. A feud left alone climbs by default; the underboss rules only when the select in 🏆 THE LEAGUE says so. What is "very important" (a shooting, a war, exile, a broken crew) is the session's line.
 - [ ] **v222:** every number of `V222` is [PROPOSED]. **The owner's call:** strip the comments from the game file (550 KB, 5 %) — keeping the version markers — or leave them.
 - [ ] **v221:** every number of `V221` is [PROPOSED]; the league's costs are counted only from the day v221 loads.
 - [ ] **v209–v219:** the numbers are [PROPOSED]; the lines stand in `docs/OPEN_POINTS.md` › "v209–v219 (moved from the handover)".
@@ -63,16 +49,8 @@
 - [ ] **v220:** every number of `V220` is [PROPOSED]; the car is no vehicle in the garage; the derby's measure "kilos" is not built.
 - [ ] **v204:** the numbers in `V204` are [PROPOSED]. The source backstory still has Luis from Sicily (v203).
 - [ ] **Group 12 revised (51 portraits in):** look at them in the game; Group 15's 120 portraits are not in the game yet.
-- [ ] **Group 13 (v201):** 705 leaders to paint; 136 leaders share one file with a namesake (a split would rename people, rule 25: the owner's call).
 - [ ] **The tab check (v197–v200, Session 114):** open Operations › The Flow › Prices, Underworld › Streets › Street Gang Rankings (all 100), and in a new game Street War, Prison List, The List, Inside, Street Fame, the ledgers, Dirty Cash, Trade Deals. Also Family & Crew › Recruiting (four tiles, chips) and Missions › Records › Goals. v200: Logistics › Network with a load under way, Missions › Expansion, a ranking after a month. The promised list is done (by tab: the session note "Session 114"); Who We Know and Officials stayed as they are — measured the game's own way they hold about 200 words. **My calls:** one drug open at a time; the smallest ranking card shows the power as a number only; which existing painting stands in which room; each room's GO; Raids & Taps keeps its tables; the tile names Muscle and Experts; a folded goal card shows the branch and "4 ladders". **The five room paintings are in** (`room_inside`, `room_evid`, `room_list`, `room_fame`, `room_queen`; 224 pictures; rows of the picture book through `RX199`).
 - [ ] **The unsteady tests:** Session 114's battery: `v41b`, `v59`, `v206` leaned on a roll (fixed); `v112` (1294), `v108`, `v181` missed under load only; `v89` reads the best of three rounds. A line "passed when run again" is replayed with its seed. **My call:** money moved ahead of the prosecutor is safe from the letter (v190).
-- [ ] **Moment cards (v182, Session 111):** run a month and watch the top of the screen; Menu › 🎞️ MOMENTS. **My calls [PROPOSED]:** which moments get a card, 60 kept, a click goes through the card.
-- [ ] **The world (v194):** lobby a city grant, let trust fall and watch the watchdog, open a chapter where you hold an account, answer a relief appeal. **My calls [PROPOSED]:** `V194`, `GRANT194`; a chapter is a line, not a house.
-- [ ] **The benefit calendar (v193):** set a soup night, run a month, build a rung, watch knowledge grow a benefit. **My calls [PROPOSED]:** `V193`, `BEN193`, `PRJ193`; reports instead of pop-ups; a patron has no written tie.
-- [ ] **Non-Profits (v192):** found the Foundation, open a daughter each way, seat a board, give over the line, grow one. **My calls [PROPOSED]:** `V192`, `TIER192`, `WAY192`; daughters only at home; one board seat a person; the widow is a surname, not a person.
-- [ ] **The linking pass (v191):** send money abroad with and without a shell; lend more home than the month's room; open a money man's and a nominee's page; choose a district with a Foundation building on the map; read the line on The Books. **My calls [PROPOSED]:** `V191`; one post a person; no dot on the map; the top bar unchanged. **Left:** the nominee picker is its own pop-up; a weakness comes from the seed; `HOW189` has typed numbers.
-- [ ] **Banks Abroad (v190):** reach a country, open an account, carry money there, lend it home, build a project from it. **My calls [PROPOSED]:** every number of `V190` and `BANK190`; no account in the United States; projects only in our districts at home.
-- [ ] **Shells & Foundation (v189):** seat the three money men, found a shell and give it a name, send money through, found the Foundation and raise a programme. **My calls [PROPOSED]:** every number of `V189`; the posts on the money page (not The Bench); nominees picked from twelve cards; the gala on 17 October.
 - [ ] **Cases (v142, v143, v144 — the three parts agreed in Session 82 are built):** open Finances › Cases › a file: ⚖️ THE COURT, THE PRESS, THE RIVALS · ⚖️ THE PROOF · 🕳️ THE GONE, THE GUARDED, THE TALK, and 🧷 the board with its marks. **My calls [PROPOSED]:** v142 — what each step needs, the budgets, the moves and answers, the five natures; v143 — "they see our hand", the clean-up, protection, the 32 reasons; v144 — when a file is ripe (task force, the court's proof, 60), the 28 days, the chances of the verdict, the three kinds of juror and their prices, bail, the deal, what guilty and not guilty do to the file, the three leaks, the tip and what the street does. **Said plainly (v144):** the click that opens the other file is the ↗ chip on the card; the judge is bought in Bribes & Law, the trial reads the ledger; a juror is not picked by hand; a tip does not hurt the rival, it only turns our file. **Not built:** an appeal, a trial of a gang soldier, the rival charged after a tip. The owner's words: `docs/DECISIONS.md`, Session 82.
 - [ ] **The light docs (Session 71):** if a later chat misses something it used to know from `CLAUDE.md`, say so — the line goes back in (a recipe or a trap is one line).
 
@@ -119,11 +97,13 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 > Start your first answer with the two reminders: "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" and "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?" (golden rule 27)
 >
-> Golden Globe (Session 117). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. The game is at v234; `main` holds everything through v222, v223–v235 are on the work branch `claude/upbeat-faraday-hqc67h` (**the full battery has not run since v209** — only on my word, overnight). Session 116 built the consequences (v223–v224), the demands and the don's word (v225–v227), respect, influence and City Friends (v228–v229), generations and marriages (v230–v231), the cathedral's table (v232), the branch league and clean or dirty gifts (v233), the rivals' league (v234). Work happens on the session's work branch; merge only on my word. The next version is v235.
+> Golden Globe (Session 117). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. The game is at v235 and **`main` holds everything through v235** (the full battery ran on it, both heights, and everything it found is repaired and in `main`). Session 116 built the disputes with demands and the don's word (v223–v227), respect, influence and City Friends (v228–v229), generations and marriages (v230–v231), the cathedral's table (v232), the branch league (v233), the rivals' league (v234) and a story and a look for all 241 gangs (v235), and wrote the ChatGPT prompts for 555 gang leaders (`docs/gang_prompts/`) and 266 emblems (`docs/emblem_prompts/`). Work happens on the session's work branch; merge only on my word; the full battery runs only on my word. The next version is v236.
 >
 > Read `GOLDEN_RULES.md` and `HANDOVER.md`, then nothing more until you know the task: `CLAUDE.md` says what to read for it.
 >
-> **This chat:** *<the task — one task; e.g. the next groups of pictures (the zips attached), the next poster into `docs/reference/cities/`, or new people>*.
+> **This chat:** *<the task — one task; e.g. "here are the first emblems, put them in the game" (zip attached), "here are portraits 1 to 100", or new people>*.
+>
+> Working rules that cost time before: a test never leans on a dice roll (fix `rng` or `frac` in the test); a line "passed when run again" is replayed with its seed; never edit the game file while a test run is going; a patch or test script with long game code is written to a file and run, never typed as a shell heredoc; no invented flavour text on a pay button, and a pay button is tested with a real click through the deal sheet.
 >
 > When the version is done: the short checklist in `HANDOVER.md`, screenshots of the changed screens, the zip, commit and push to the work branch. A short report that opens with the promise check.
 

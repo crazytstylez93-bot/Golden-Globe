@@ -60,8 +60,8 @@ ok(r.s>=7&&r.tried===10,"⚔️ STRIKE FIRST calls the move off when attack is h
 /* 6. police searches: cover and the warning */
 r=await p.evaluate(()=>{const o=G.v52.own[1],day=Math.floor(G.t);let a=0,b2=0;G.heatFed=0;
 	const c=st86(o).c;let cw=0,cn=0;
-	for(let i=0;i<60;i++){const t=mk86(o,day+i,"police");t.str=c-10;t.warned=1;t.done=0;cw=chance86(t);res86(t,day);if(t.res==="clean")a++;}
-	for(let i=0;i<60;i++){const t=mk86(o,day+80+i,"police");t.str=c-10;t.warned=0;t.done=0;cn=chance86(t);G.dirty+=1e5;res86(t,day);if(t.res==="clean")b2++;}
+	for(let i=0;i<60;i++){const t=mk86(o,day+i,"police");t.str=c-10;t.id="roll"+i;/* the same sixty rolls for both */t.warned=1;t.done=0;cw=chance86(t);res86(t,day);if(t.res==="clean")a++;}
+	for(let i=0;i<60;i++){const t=mk86(o,day+80+i,"police");t.str=c-10;t.id="roll"+i;t.warned=0;t.done=0;cn=chance86(t);G.dirty+=1e5;res86(t,day);if(t.res==="clean")b2++;}
 	G.heatFed=0;return {a,b2,c,cw,cn};});
 ok(Math.abs(r.cw-r.cn-.2)<.01&&r.a>r.b2,"a warning gives the house time: "+Math.round(r.cn*100)+"% → "+Math.round(r.cw*100)+"%; "+r.a+"/60 clean with it, "+r.b2+"/60 without");
 /* 7. wages on the 1st, and a team quits when there is no money */

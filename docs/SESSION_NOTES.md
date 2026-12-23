@@ -3876,3 +3876,15 @@ Then, the same day: "make sure we can do these per city and make the list of thi
 ## Session 116 — the emblem prompts (no game change)
 
 **The ask (the owner).** The cartels, gangs and motorcycle clubs have only an icon, no symbol of their own: a prompt for each, so ChatGPT can make them and they can go into the game. **Made:** `docs/emblem_prompts/` — 266 hand-written symbols (241 gangs, 14 syndicates, La Eme, ten clubs), one by one or four on a sheet (67 prompts), a table with the game id. All invented: none is the real sign of a gang or club. **Next:** the pictures from the owner, then a version that shows them.
+
+## Session 116 — the merge, the full battery, the handover
+
+**The ask (the owner).** "First merge what we already did in this file and then do a full battery. Also do the md's and a handover for a new chat." v223–v235 went into `main` (bd31cc6); then `BOTH=1` full: 220 tests at both heights in three runners, `v235` by itself at both heights (it was not in a group yet; now in `look`).
+
+**Red at both heights, both old checks:** `v31` looked for "Show 150 more" on the Wall, which turns pages since v211; `v35` counted the board's pay while the branch league (v233) pays its premium in the same step.
+
+**Passed only on the second try, replayed on their seeds:** `v64` — **a real bug:** a child born on the 1st opened the bone dice, and the monthly briefing never came; the dice now wait a day (one condition in the v44 `dayTick` wrapper), and the test puts such a birth on that day (the old game fails it). `v66` hovered on a need bubble (v178) that stood on the middle of the district: it now looks for a free spot. `v44` waited for a couple by luck: everybody who fits says yes in the test. `v86` compared two sets of rolls: now the same sixty.
+
+**Checked after the repair:** those tests on the failed seeds and at the other height; `v51`, `v53`, `v230`, `v231`, `tabs2`, `old`, `mw28`; `dup` 0, `reach` the three kept names, `same25` 7 passed, nobody renamed. The whole battery was not run a second time.
+
+**Merged into `main` (the owner's word, 2026-12-23):** the repairs and the docs.
