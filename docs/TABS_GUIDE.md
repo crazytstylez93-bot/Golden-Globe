@@ -49,6 +49,8 @@ New sections in v26: **Board** (everything you own as boxes by place), **Conques
 
 **v209 (Session 115) — no new section:** Family & Crew › La Cattedrale › Organigram: the button ⛪ THE SEAT under the Pope's frame opens the Papal seat (who sits, the line of succession, stepping down, 👑 GIVE THE SEAT BY MY WORD). The frame shows whoever leads today.
 
+**v246 (Session 118) — no new section:** the button 🎭 SCENES on Finances › Cases (first in the row above the table) and on Missions › Jobs › Raids (OUR JOBS). On every plan board of a raid, heist, kill, abduction, fire or drive-by, under the marks: 🤫 QUIET / 🔊 LOUD, WITH A STORY.
+
 **v245 (Session 118) — no new section:** Menu gains the card **Big shows** (on or off, in this browser). Under the risk of every raid, heist, breakout, kill, abduction and mission stands a strip with the three marks and their chances; reports end with them.
 
 **v210 (Session 115) — no new section, the same pages in a large game:** Bone 17 Tree (a city drop-down in the heading past 12 cities), Wall (empty seats of a kind as one row past 14), Recruit (dense cards with a whole name), Capos and Commanders (the places drawn small when they do not fit), The Flow (the open city whole, the others as chips; no "Show 40 more"), Stock Market (the chart left, the list right — no inner tabs), Menu (three columns).

@@ -4009,3 +4009,14 @@ Merged v236 to v244 into `main` on the owner's word, without the full battery (h
 **Not built.** The small effects at the button for a sale, a delivery or a finished building (`docs/ACTION_SHOWS.md`, last line of the scenes): the older small effects stay as they are. Scenes 13 and 21 to 26 belong to later versions.
 
 **Checked.** `v245.js` 26 of 26 at both heights; the groups `jobs`, `look`, `money`, `smoke` at 1440 (119 files; the four that failed there passed after the fixes), nine of them at 1294 too; `dup.js` 0, `reach.js` only the three kept names. **The test helper:** on a busy machine the browser lost what was written just before a reload, and an old-save check started a new game (v244 without v245 did the same); `steady.js` now carries the store over a reload itself, and turns the big shows off for older tests.
+## Session 118 (part 2) — v246, loud on purpose (the action plan, session 1 of 3, part 2)
+
+**Asked.** Point 3, "very important to me": the false scene (`docs/ACTION_PLAN.md` › A3).
+
+**Built.** On the plan board of every raid and heist, on the board of a kill or an abduction and in the old mission planner stands one choice: 🤫 QUIET or 🔊 LOUD, WITH A STORY. The popup WHAT WILL THEY FIND? has the twelve ways, who did it, who lies there, what lies there, who says so afterwards, and the belief of the police and of the houses, line by line, before anything is paid. The story is told when the job succeeds; a job that goes wrong tells nothing and the dead and the guns stay ours. Two rolls: the police (theirs · nobody's · ours and one step heavier) and the houses (they blame each other and forget us · they wonder · a grudge at both and a sit-down). Every man of theirs killed by our order or in our raids fits for three days, in a cold store of a warehouse thirty. A story can crack once a month at most; 21 days to mend it with one more dead man, a witness or a confession, once. After a year it holds for good. 🎭 SCENES on the Cases page and the raids page lists it all. Two at one table runs through the 🪤 BAIT RUN of v244 with a rat in both houses. Show 21, police tape and blue light.
+
+**My calls [PROPOSED].** Every number of `V246`. A believed file is raided at their door after two to five weeks and somebody of theirs is charged after 150 days. Same trick again inside 180 days: −15 each time; the ghost crew is the exception, it gains with every job.
+
+**Not built as written.** "Who did it" names a house or nobody, not one man by name: putting a crime on a person is the Crime Book (v248). The status *held · cracking · broken* stands in 🎭 SCENES until the Crime Book is there.
+
+**Checked.** `v246.js` 44 of 44 at both heights; the groups `jobs`, `look`, `money`, `smoke`; `dup.js` 0, `reach.js` only the three kept names.

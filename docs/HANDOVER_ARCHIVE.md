@@ -892,3 +892,15 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 **v242 (Session 117; work branch) — the jobs, session 1 of 3: our raids and heists pay.** A place of theirs holds what the same place of ours holds, full by the power of the gang; 🔒 one to five locks; the honest profit; the plan board as he knows it with the crew as cars (a click opens the seats, ＋ another car) and a profit in the middle that moves with every click; the haul to click, FENCE or KEEP; fences, stamped kilos, the re-up day, the empty house, evidence rooms (`python3 tools/codemap.py v242`).
 
 **v237 (Session 117; work branch):** the owner's 266 emblems stand wherever an organisation's icon stood in front of its name, and large on the poster of its file; the POWER TIER bolts fit their ring (`python3 tools/codemap.py v237`). And 43 new prompts, 556–598, for every leader who had neither a picture nor a prompt: `docs/gang_prompts/PROMPTS_556-598.md` (**number 411 is left out**: that seat is Marcus Carter, 564).
+
+## Moved from the handover with v246 (Session 118)
+
+**v236 (Session 117; in `main`):** the first 250 of the 555 gang leaders have their portrait (numbers 1–250 of `docs/gang_prompts/`; 583 portraits in the folder), and in a small frame every painted portrait shows the face (`python3 tools/codemap.py v236`). **The next batch:** the files into `images/people/`, `tools/faces.js`, `python3 tools/pictures.py`, `python3 tools/gang_prompts.py` (fills the column Status of both look tables), look once at a sheet of the cuts, `node run.js v236 v185 v201`.
+
+**v209–v221 (Session 115):** the seat, the league, bonuses, incidents, names, the leaders' score, gifts, the city screen — `docs/HANDOVER_ARCHIVE.md` › "Session 115".
+
+**v206–v208 (Session 114; in `main`):** the bridge, favours and homes — the favour plan (`docs/FAVOUR_PLAN.md`) is complete (`docs/HANDOVER_ARCHIVE.md` › "v206–v208"). **v197–v205:** `docs/HANDOVER_ARCHIVE.md` › "v197–v205".
+
+**Before that (v180, Session 109; in `main`):** blueprints and district policies — `docs/HANDOVER_ARCHIVE.md` › "Session 109".
+
+**Older (v177: Bone 17 worldwide; v144 to v151):** `docs/HANDOVER_ARCHIVE.md` › "Sessions 84–86", "Session 87", "Session 88". **In a test: `trial(name)` makes a running trial, `force(100)` / `force(0)` the verdict.**

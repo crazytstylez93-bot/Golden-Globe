@@ -381,7 +381,7 @@ With the false scenes, the talker's table and 190 talents it has grown from two 
 
 ### Session 1 — it moves, and it lies
 
-**Version 1: the moments and the marks (A, A2)**
+**Version 1 (BUILT as v245, Session 118): the moments and the marks (A, A2)**
 1. The stage engine: three sizes, queue, skip, off switch, reduced motion, main window only; the pace in minutes of play; one card for several results.
 2. The turning reward card on every CLAIM (goals, the Path, Master Plans, quests, plaques), counting up and flying to the bar.
 3. The shows: heist, raid, kill, abduction, interrogation, hidden body (four ways), BLOODED, MADE, Bone 17 rank, city taken, verdict.
@@ -392,7 +392,7 @@ With the false scenes, the talker's table and 190 talents it has grown from two 
 8. The album keeps them; the eighteen picture prompts go to him for ChatGPT.
 - *Test:* every show once with a real click; nothing left on the page afterwards; fifty results in a row do not pile up; a month is not slower; each combination of marks gives what the table says (PERFECT = 0 new cases in 200 seeded jobs).
 
-**Version 2: loud on purpose (A3)**
+**Version 2: loud on purpose (A3) — BUILT as v246, Session 118** (not built: naming one man as the culprit, that comes with the Crime Book)
 1. A body of every man killed by us, kept, cooled, used; from raids and orders too.
 2. QUIET / LOUD on the plan board, the popup *WHAT WILL THEY FIND?*, the belief line by line.
 3. The twelve ways as rows of one table.
