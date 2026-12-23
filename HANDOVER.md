@@ -1,16 +1,14 @@
-# Golden Globe — Handover (Session 117; the game is at v241; `main` holds everything through v235, **v236 to v241 are on the work branch**)
+# Golden Globe — Handover (Session 117; the game is at v242; `main` holds everything through v235, **v236 to v242 are on the work branch**)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**v241 (Session 117, newest; work branch) — Part 2 of the owner's eight points, all eight are built now:** 🗺️ THE CITY MAP (branch, continent, country or state, city; every quarter red to green with its % of the best place, the number and share of the rivals) and **99 rival brands**: about 10,800 buildings in 94 cities, fewer for a funeral house than for a pizzeria. Our name pushes them out by itself; PUSH HERE or IN THE WHOLE CITY helps for money; a building is taken over with its manager and staff and gets our sign (`python3 tools/codemap.py v241`).
+**v242 (Session 117, newest; work branch) — the jobs, session 1 of 3: our raids and heists pay.** A place of theirs holds what the same place of ours holds, full by the power of the gang; 🔒 one to five locks; the honest profit; the plan board as he knows it with the crew as cars (a click opens the seats, ＋ another car) and a profit in the middle that moves with every click; the haul to click, FENCE or KEEP; fences, stamped kilos, the re-up day, the empty house, evidence rooms (`python3 tools/codemap.py v242`).
+
+**v241 (Session 117; work branch) — Part 2 of the owner's eight points, all eight are built now:** 🗺️ THE CITY MAP (branch, continent, country or state, city; every quarter red to green with its % of the best place, the number and share of the rivals) and **99 rival brands**: about 10,800 buildings in 94 cities, fewer for a funeral house than for a pizzeria. Our name pushes them out by itself; PUSH HERE or IN THE WHOLE CITY helps for money; a building is taken over with its manager and staff and gets our sign (`python3 tools/codemap.py v241`).
 
 **v240 (Session 117; work branch) — Part 1 of the owner's eight points:** ★ USE THE BEST switches the gold specialities on, for one building or each building its own; a speciality belongs to a place now, never costs more than it brings and grows with time (+50 % after a year); two things a season for every branch (a stall that sells, a gift); one, two or three campaigns at a time by size; every gang leader's file tells the hair, clothes and ink of his portrait (`python3 tools/codemap.py v240`).
-
-**v239 (Session 117; work branch):** 287 campaigns and 483 specialities over the 23 branches, more for a larger branch; six kinds of good deed with a bonus of their own; specialities are switches with a monthly cost. A click on any building opens one window: picture, ledger with the total profit, ACTIVITIES, SPECIALITIES, SELL / BUILD, CLOSE / CANCEL; the ledger never grows. The best specialities for an area have a gold border; every level of a branch lifts all its buildings. Windows live (candles, neon, mist), with a switch in the Menu (`python3 tools/codemap.py v239`).
-
-**v238 (Session 117; work branch):** a business earns by its place; every branch has a name that grows from the street to the world, campaigns, a speciality, a flagship and outside clients; Holdings shows the heads as plates and a round icon opens its branch; building goes in two steps with a ledger and a first year; a click on a building opens what that place can do (4 to 12 options and 2 to 6 switches by size); the two paintings are in (`python3 tools/codemap.py v238`).
 
 **v237 (Session 117; work branch):** the owner's 266 emblems stand wherever an organisation's icon stood in front of its name, and large on the poster of its file; the POWER TIER bolts fit their ring (`python3 tools/codemap.py v237`). And 43 new prompts, 556–598, for every leader who had neither a picture nor a prompt: `docs/gang_prompts/PROMPTS_556-598.md` (**number 411 is left out**: that seat is Marcus Carter, 564).
 
@@ -18,8 +16,8 @@
 
 **`main`** holds v223–v235 with the repairs of the full battery (Session 116, 2026-12-23): `docs/HANDOVER_ARCHIVE.md` › "The battery of Session 116".
 
-**What is next:** the owner makes pictures with ChatGPT and sends them; next version **v242**.
-0. **The jobs in three sessions, NOT built, waits for the owner's go** (`docs/JOBS_PLAN.md`, its last part "The three sessions" wins over the rest): v242 our raids and heists pay · v243 the gangs and the table (file, respect, Offers, sit-downs) · v244 they come for us. The reading: v92, v94, v99, v138 in the code map.
+**What is next:** the owner makes pictures with ChatGPT and sends them; next version **v243**.
+0. **The jobs in three sessions** (`docs/JOBS_PLAN.md`, from "The three sessions" on). v242 is built; **next, on his word: v243, the gangs and the table** (the file and its grudge ledger, respect towards us, the connect, Offers as cards, sit-downs, deals with no end date) · then v244, they come for us. Ready for v243: `G.v242.rd` holds every raid, `pw242(T)` the power 1 to 5.
 1. **The portraits still to come: 347** — 251–555 without 411 (`docs/gang_prompts/`, file names in `LOOK_TABLE.csv`) and 556–598 (`PROMPTS_556-598.md`, `LOOK_TABLE_556-598.csv`); 1000 × 1200 WebP.
 2. **A new or better emblem:** the file under its name in `EMBLEM_TABLE.csv` into a folder, `python3 tools/emblems.py <folder>`.
 3. **A leader whose prompt changes or is new:** `python3 tools/leader_looks.py` writes his look into the game (v240).
@@ -40,17 +38,16 @@
 0. **Open with the two reminders** (golden rules 18 and 27): "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" — then: "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?"
 1. Read `GOLDEN_RULES.md` and this file. `CLAUDE.md` is loaded by itself.
 2. **Wait for the owner to name the task; then read only what `CLAUDE.md` › "What to read for which task" names for it.** If he names none, tell him in short what the open points below are and what you recommend, then wait for his go.
-3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built. No plan is running. The next version is **v242**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 118**. No poster waits; seven farm towns need a map.
+3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built. No plan is running. The next version is **v243**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 118**. No poster waits; seven farm towns need a map.
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
+- [ ] **v242:** every number of `V242`, `FT242`, `FO242`, `FC242`, `MK242` is [PROPOSED] (how full a place is, the five locks, what a man, a lookout and a car count, the limits and mouths of the fences): play a few raids of every size. The bill of a very large plan is small beside its haul.
 - [ ] **v241:** every number of `V241` and `RV241` is [PROPOSED] (how many rivals, how fast they go, what a takeover costs, what a larger building sells): play a year with a push in one city. The 99 brand names are the session's own.
 - [ ] **v240:** every number of `V240` is [PROPOSED] (how a speciality grows, the least a place gives, what a stall costs and brings, how many campaigns at a time); the 230 season texts are the session's own. The feasts have the same dates everywhere, also in the southern half of the world.
-- [ ] **v239:** every number of `V239` and `GD239` is [PROPOSED] (what a speciality brings and costs, the bonus of a good deed); the 770 names and texts are the session's own. Play a year with a few switches on.
-- [ ] **v238:** every number is [PROPOSED] (profits, growth of the name, prices of options and switches): play a year with four or five branches and say what feels too fast or too slow. The names of campaigns, options and clients are the session's own.
+- [ ] **v236, v238, v239:** every number is [PROPOSED]: `docs/OPEN_POINTS.md` › "v236–v239 (moved from the handover)".
 - [ ] **v237:** look at the emblems in the game (Underworld › Streets, all five sections; a gang's file). At 20 pixels in a chip the dark ones are hard to tell apart; the large ones are on the poster.
 - [ ] **The 33 second-in-commands (566–598):** their houses' looks (`tools/gangs/syndicates.txt`), origins and one-line lives (`tools/gangs/seniors.txt`) are the session's own [PROPOSED]; what the game already said of a person was kept. They stand in the prompts only, not in the game.
-- [ ] **v236:** the numbers of `V236` (how close the face is cut) are [PROPOSED].
 - [ ] **v223–v231:** every number is [PROPOSED]; the lines stand in `docs/OPEN_POINTS.md` › "Moved from the handover with the merge of Session 116".
 - [ ] **v235:** the leaders' own files still tell their old looks (hair, clothes); offered to the owner: put the look of the prompts there, so picture and file agree. A gang's character has no effect on play yet.
 - [ ] **v232, v233, v234:** every number of `V232`, `V233`, `V234` is [PROPOSED]: how often somebody steals, the risk of a dirty gift, the derby across the line.

@@ -15,7 +15,7 @@ await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click(
 r=await p.evaluate(()=>{const L=reg94(),o={n:L.length,hs:HS92.length,k:{},w:{},ty:{},bad:[],loc:0,mask:0};L.forEach(T=>{const K=org94(T).kind;o.k[K]=(o.k[K]||0)+1;o.w[scope94(T)]=(o.w[scope94(T)]||0)+1;o.ty[T.type]=1;
 		if(!T.raid||!T.org||!HSBY92[T.id]||!T.loot.length||!T.txt||T.txt.split(/(?<=[.!?])\s+/).length<2)o.bad.push(T.id);if(T.loc){o.loc++;if(!G.known[T.loc]&&/^\?\?\?\?/.test(T.n))o.mask++;}});
 	Object.keys(o.ty).forEach(t=>{const H=HT92[t];if(!H||H.intel.length<10||H.jobs.length<6||(CARD92[t]||[]).length<10)o.bad.push("type "+t);});o.inHS=HS92.some(T=>T.raid);return o;});
-ok(r.n>=300&&r.hs===152&&!r.inHS&&r.k.gang&&r.k.biker&&r.k.syn&&r.w.la&&r.w.usa&&r.w.away&&Object.keys(r.ty).length===8&&!r.bad.length,"raid targets: "+r.n+" ("+JSON.stringify(r.k)+", "+JSON.stringify(r.w)+"), 8 types with their intel, jobs and cards; the heists stay "+r.hs+" "+r.bad.slice(0,4).join(" | "));
+ok(r.n>=300&&r.hs===162&&!r.inHS&&r.k.gang&&r.k.biker&&r.k.syn&&r.w.la&&r.w.usa&&r.w.away&&Object.keys(r.ty).length===9&&!r.bad.length,"raid targets: "+r.n+" ("+JSON.stringify(r.k)+", "+JSON.stringify(r.w)+"), 9 types with their intel, jobs and cards; the heists stay "+r.hs+" "+r.bad.slice(0,4).join(" | "));
 ok(r.loc>=150&&r.mask>=r.loc*0.8,"LA spots ("+r.loc+") keep their names hidden until scouted ("+r.mask+" as ????)");
 /* 2. the start from what we know */
 r=await p.evaluate(()=>{const T=reg94().find(T=>T.loc&&T.dist&&!lock92(T).length&&org94(T).kind==="gang");const n0=T.n;G.known[T.loc]=1;const n1=T.n;const S=start94(T);plan92(T.id);const P=planOf92(T.id);
@@ -90,7 +90,7 @@ await p.reload();await p.waitForFunction(()=>typeof G!=='undefined'&&G);await p.
 r=await p.evaluate(()=>{const c=document.querySelector('#modal .ch');if(c)c.click();$("#modal").classList.toggle("on",false);pause();["r","h","j"].forEach(k=>{try{ui94(k).cn104=0;}catch(e){}});manage("missions","Raids");for(let i=0;i<3;i++){G.t+=1;dayTick(Math.floor(G.t));}return {v:!!G.v94&&!!G.v94.hit,pg:!!document.querySelector("#v-missions .jp94")};});
 ok(r.v&&r.pg,"an old save without v94 gets it and opens the Raids page");
 const [mw]=await Promise.all([ctx.waitForEvent('page'),p.evaluate(()=>openMapWindow())]);await mw.waitForFunction(()=>typeof G!=='undefined'&&G);await mw.waitForTimeout(800);
-r=await mw.evaluate(()=>({n:reg94().length,h:HS92.length}));ok(r.n>=300&&r.h===152,"the map window knows the raid targets ("+r.n+")");
+r=await mw.evaluate(()=>({n:reg94().length,h:HS92.length}));ok(r.n>=300&&r.h===162,"the map window knows the raid targets ("+r.n+")");
 await p.screenshot({path:'shots/v94_raids.png'});
 ok(errs.length===0,"no page errors "+errs.slice(0,3).join(" | "));
 await b.close();})();

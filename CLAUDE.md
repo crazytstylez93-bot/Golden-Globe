@@ -30,7 +30,7 @@ Look a version or a name up: `python3 tools/codemap.py v121` / `… seat98` (`--
 | The **map** or its frame | 7, 8, 13 | — | v47, v53, v75, v104, v106, v176-v179 | both windows: `v75`, `mw28`, the version's test |
 | **Alerts**, Needs you | §3 an alert names the thing | `docs/ALERTS.md` | v64, v117 | `v117` |
 | **Story**, quests, the Path | §3 story pop-ups, no timers | — | v112, v113, v113b, v93 | `v112`, `v113`, `v93` |
-| **Jobs** (heists, raids, contracts), **rivals' moves** | 4 | — | v92, v94, v95, v96, v99, v138–v144 | group `jobs` |
+| **Jobs** (heists, raids, contracts), **rivals' moves** | 4 | — | v92, v94–v96, v99, v138–v144, v242 | group `jobs` |
 | **Money, deals, law** | §3 a deal has an end date | — | v36, v72, v82, v137, v41, v42, v140, v142–v144 (cases), v173–v175 (abroad) | groups `money`, `jobs` |
 | **The look** | 11, 21 | `docs/reference/v62/*.jpg`, `docs/reference/vespara/DESIGN_BRIEF.md` | v62, v102, v105 | group `look` |
 | **Bugs, lag, dead code** | §3 fast, nothing rebuilds a page | — | v89, v97b, v116, v157 | `lag97`, `audit30`, `dup.js`, `reach.js` |
@@ -38,7 +38,7 @@ Look a version or a name up: `python3 tools/codemap.py v121` / `… seat98` (`--
 ## Keep it cheap
 
 - **Name first, read after.** One task a chat. Read what the table above names for it and nothing more.
-- **Search the game file narrowly.** `GOLDEN_GLOBE.html` is 9 MB with lines up to 550 KB: always `grep -o '.\{0,120\}name.\{0,200\}'` or `grep -n … | cut -c1-300`; never print a whole match, never read near the data block.
+- **Search the game file narrowly.** `GOLDEN_GLOBE.html` is 9 MB, lines up to 550 KB: always `grep -o '.\{0,120\}name.\{0,200\}'` or `grep -n … | cut -c1-300`; never print a whole match, never read near the data block.
 - **Check by measuring, not by looking.** A test reads sizes and texts in the page. Screenshots: only the changed screens, once at the end, each looked at once.
 - **Docs after a version** — always: the session note, `docs/BACKLOG.md`, the entry in `docs/CODE_MAP.md`, the top of `HANDOVER.md`. Only when it applies: `docs/DECISIONS.md` (the owner decided something, or a [PROPOSED] number was set), `docs/DESIGN.md` (a system's design changed), `docs/TABS_GUIDE.md` (a tab, sub-tab or section was added, moved or renamed), `GOLDEN_RULES.md` (a rule is new or changed), this file (a recipe, trap or working rule), reference pictures (a new look).
 - **Short reports**, a recommendation instead of options.

@@ -18,7 +18,7 @@ ok(!r.a&&r.b&&r.b.k==="fill"&&r.crew==="ok","no button before a plan; an empty c
 ok(r.c&&r.c.k==="scout"&&r.st==="intel"&&r.d&&(r.d.dis||/scouts are out/i.test(r.d.t)),"then "+(r.c&&r.c.t)+" sends the scouts; while they are out the button waits ("+(r.d&&r.d.t)+")");
 ok(r.e&&(r.e.k==="go"||r.e.k==="open"),"all scouted: "+(r.e&&r.e.t));
 /* 2. the change before you click */
-r=await p.evaluate(()=>{const T=HSBY92[__T],P=planOf92(T.id);P.crew[0]="";rd92();open94(T.id);const m=$("#modal.on .pl94p");if(!m)return {none:1};const o={};
+r=await p.evaluate(()=>{const T=HSBY92[__T],P=planOf92(T.id);P.crew[0]="";rd92();open94(T.id);CAR242={t:T.id,i:0};rd92();/* v242: the seats stand in the car's panel */const m=$("#modal.on .pl94p");if(!m)return {none:1};const o={};
 	const s=m.querySelector("select[data-cr92]");if(!s)return {nosel:1};s.dispatchEvent(new MouseEvent("mousedown",{bubbles:true}));o.cr=[...s.options].filter(x=>/ · risk [+−]\d+%/.test(x.textContent)).length;o.ex=([...s.options].find(x=>/risk/.test(x.textContent))||{}).textContent;
 	o.same=P.crew[0]==="";const tb=m.querySelector('[data-tk92="rides"]');if(tb)tb.click();const m2=$("#modal.on .pl94p")||m;const v=m2.querySelector("select[data-vd92]");if(v){v.dispatchEvent(new MouseEvent("mousedown",{bubbles:true}));o.vd=[...v.options].filter(x=>/escape [+−]\d+%/.test(x.textContent)).length;o.vx=([...v.options].find(x=>/escape/.test(x.textContent))||{}).textContent;}
 	return o;});

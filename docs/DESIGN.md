@@ -1569,3 +1569,16 @@ Nobody hits us for being there. **A gang answers what we take from it** — our 
 - **The push, points a month:** (our name − theirs + 20) / 6, from −6 to 12, half as much again where we stand; PUSH HERE +8 for 4 % of normal sales, THE WHOLE CITY +4 for 10 %. At 100 they give up.
 - **They push back:** −0.3 of our name a month for every greater name in the city (at most 1.5); one time in five a move (−2 or −3).
 - **A takeover:** normal price × 1 / 1.3 / 1.7 by size × 150 % down to 70 % (as he weakens), 50 % once he gave up. Sales +0 / +20 / +45 %, the name +3 / +5 / +8.
+
+## v242 — our raids and heists pay (Session 117)  [DECIDED by the owner; every number PROPOSED]
+- **One table for both sides:** a place of theirs holds exactly what the same form of ours holds; only the POWER of the gang (1 to 5) decides how full: houses 15 / 25 / 35 / 50 / 65 %, warehouses 8 to 40 %, a lab half to one and a half months, a farm half to one and a half harvests. Three kinds of product at most; pills count about a third in kilos.
+- **Purity:** trap houses and clubs the 2nd or 3rd tier, count houses the 3rd, labs, depots and bosses the best.
+- **Locks 🔒 1 to 5** inside every size: raids −10 to +22 % risk by power, heists −8 to +10 % by what lies there.
+- **What we keep:** the buyer 12 to 21 % by fence, the crew 15 % of product and 25 % of the rest, allies, costs. The middle of the plan board also counts the chance: profit × chance − costs.
+- **The re-up day:** every 7 to 90 days by kind of place; two and a half times as much, at most 90 % full, +8 % risk; known after two intel steps.
+- **People:** the first few extra men count whole, the men past the first 15 % of risk help half. Each lookout: a better escape, the police in time less often. Every car above what the job asks: −4 % escape. 12 cars at most.
+- **Fences:** Los Angeles six (three street buyers, two brokers, one wholesaler), a hub four, another city three. Limit a week 12–40, 70–160, 400–1,200 kg; above it half the price and a looser mouth. The bar "he talks" 3 to 90 %: envelope −10, gift −5, threat −12, a hold over him −15, a go-between −8. If he talks: a case, heat, and he is gone for 90 days.
+- **Kept goods** carry their stamp: locked in the house until its bagging crew has repacked them, kilo by kilo, at the crew's own speed.
+- **The empty house** (trap and count houses in Los Angeles): burn it (twice as long out, more fear, more heat), leave it, keep it (landlord and papers; the corner crew may stay; opinion −15). No answer in three days leaves it.
+- **The market:** a big haul makes that drug up to 14 % dearer in its city, a big sale cheaper; it fades by 6 % a day.
+- **Evidence rooms:** ten new heists; what the police took from us lies there; a clean job thins the thickest file of our own cases.

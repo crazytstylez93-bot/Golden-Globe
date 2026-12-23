@@ -71,7 +71,7 @@ T(pk.Y.in&&pk.Y.st==="poached"&&pk.Y.src==="defect","a yes: he joins Bone 17 and
 await p.evaluate(()=>{manage("crew","Poaching");});await p.waitForTimeout(400);T(await p.evaluate(()=>document.querySelectorAll("#v-crew [data-pp99]").length>0),"the Poaching page lists men to ask");
 /* 9. v99b: the seat picker on the last positions */
 await p.evaluate(()=>{$('#modal').classList.remove('on');for(let i=0;i<3;i++){const n=hand24("enforcer","sla");G.crewState[n]={st:"idle",until:0};}});
-const h=await p.evaluate(()=>{const T=HS92.find(t=>t.s===0&&!planOf92(t.id));open94(T.id);const m=$("#modal"),n=m.querySelectorAll(".pk99").length,sel=m.querySelectorAll("select[data-cr92],select[data-jb92]").length;
+const h=await p.evaluate(()=>{const T=HS92.find(t=>t.s===0&&!planOf92(t.id));open94(T.id);CAR242={t:T.id,i:0};rd92();/* v242: the seats stand in the car's panel */const m=$("#modal"),n=m.querySelectorAll(".pk99").length,sel=m.querySelectorAll("select[data-cr92],select[data-jb92],select[data-vd92]").length;
 	m.querySelector("[data-pk99='cr']").click();const st=!!$("#modal .st98");const b=$("#modal [data-pk98]");const who=b.closest(".r98").querySelector("b").textContent;b.click();return {n,sel,st,who,crew:planOf92(T.id).crew[0],back:!!$("#modal.on .pl94p")};});
 T(h.n>=h.sel&&h.st,"the heist plan: a 🪑 beside every crew and job drop-down opens the picker");T(h.crew&&h.back,"a pick fills the place and the plan window comes back");
 await p.evaluate(()=>{$('#modal').classList.remove('on');manage("crew","Organigram");});await p.waitForTimeout(600);
