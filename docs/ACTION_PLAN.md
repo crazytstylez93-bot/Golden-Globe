@@ -1,11 +1,18 @@
 # The action plan — handover for a new chat (after v244)
 
-Asked and decided 2026-12-23 in a side chat, while v244 ("they come for us") was being finished in the main chat. **NOT BUILT. Every number is [PROPOSED].** Checked against the code of v243 (`c0957ef`). v244 was not pushed then: **read v244's code-map entry first** and use what it has (false flag and its sit-down, bait and fake runs, rats that really tell us things, raids on us, the scientist).
+Asked and decided 2026-12-23 in a side chat, while v244 ("they come for us") was being finished in the main chat. **NOT BUILT. Every number is [PROPOSED].** The code was checked at v243 (`c0957ef`); v244 (`dd152f0`) was pushed at the end: its design text (`docs/DESIGN.md` › v244) was read and its functions listed, not measured.
+
+**What v244 already gives, and where this plan joins it:**
+- *They watch a house 2 to 4 weeks, choose one, come 30 days later* (`eye244`, `pick244`, `mk244`, `foes244`). **D** hangs the named scout and the chain on exactly these: `eye244` creates the scout, `pick244` / `mk244` ask whether a lieutenant or higher knows. A house is also learned by the raid itself and by the stamps on our kilos (`stamp244`, mark `i:9`): then several men know at once.
+- *Fronts are linked by a face that also has a seat there* (`links244`, `tied244`, `front244`, `hid244`): WHO KNOWS US shows faces and fronts too, not only street houses.
+- *False colours are used against US* (22 in 100; `askGo244`, `sit244`, `believe244`, `truth244`). **A3** is the other direction: we do it to them. Use the same sit-down.
+- *Bait and bait runs, OUR RAT LETS IT SLIP* (`bait244`, `sendRun244`, `runCh244`): way 10 of A3 ("two invited to one table") is a bait run told to two houses. A run whose load is false is also what the false informant sells to the police.
+- *Our right* (`rgOf244`, `demand244`): a scene that comes out gives THEM such a right against us.
 
 ## 0. How to start
 
-1. The base is the newest finished version: `main` when v244 is merged, else the branch `claude/wonderful-einstein-mt3v2a`. This file lies on the branch `claude/busy-davinci-ze13aa` (docs only; take the file, not the branch: its game file is v235).
-2. Build ONE session of section 4 a chat, in the order given. The next version is the one after the last built.
+1. The base is the newest finished version: `main` when v244 is merged into it, else the branch `claude/wonderful-einstein-mt3v2a` (v244, `dd152f0` or later). This file lies on the branch `claude/busy-davinci-ze13aa` (docs only; take the file, not the branch: its game file is v235).
+2. Build ONE session of section 4 a chat, in the order given. The next version is the one after the last built (v245 at the time of writing).
 3. The working rules are in `CLAUDE.md` and `GOLDEN_RULES.md`: one game file, in place; English only; one popup frame; nothing rebuilds a page on a timer; old saves load by themselves; My rule first (26); the promise check (22).
 4. Work that is the owner's own idea is marked **[OWNER]**, what was added by the side chat **[IDEA]** (he read the short list; the rest waits for his word where section 5 says so).
 
@@ -282,7 +289,7 @@ The Family Firewall holds: no children in crime, none hurt or threatened in an e
 
 ### C2. WHO TALKS — first the table, then the sentence [OWNER]
 
-Whoever is caught talking to the police or to another house **always gets a sit-down first**, before anything is known outside. In place of today's four buttons (`ratCard207`) opens the table of v244: he sits there with Luis, the consigliere and his own chief (the seats as in the sit-downs; empty seats stay empty). He says why (fear, money, a charge, a grudge, love), true or not by his character, and what he gave away (lines in the Crime Book and in WHO KNOWS US are marked: *he told them this*).
+Whoever is caught talking to the police or to another house **always gets a sit-down first**, before anything is known outside. In place of today's four buttons (`ratCard207`) opens a table in the look of v244's sit-down (`sit244`): he sits there with Luis, the consigliere and his own chief (the seats as in the sit-downs; empty seats stay empty). He says why (fear, money, a charge, a grudge, love), true or not by his character, and what he gave away (lines in the Crime Book and in WHO KNOWS US are marked: *he told them this*).
 
 **Then Luis decides:**
 
@@ -424,7 +431,7 @@ With the false scenes, the talker's table and 190 talents it has grown from two 
 2. QUIET / LOUD on the plan board, the popup *WHAT WILL THEY FIND?*, the belief line by line.
 3. The twelve ways as rows of one table.
 4. The two readers: the file against that house, the feud between houses; held, cracking, broken; the repair.
-5. The false flag of v244 and this share ONE belief and ONE sit-down.
+5. The false colours of v244 (against us) and this (by us) share ONE sit-down (`sit244`).
 - *Test:* each way to believed, half believed, not believed; the file is really theirs; an old save with bodies.
 
 ### Session 2 — who talks, who knows
@@ -433,7 +440,7 @@ With the false scenes, the talker's table and 190 talents it has grown from two 
 1. The scout as a man, the chain, the spread by days, old saves.
 2. The ledger popup with the first lead; the tree of who told whom.
 3. "Who did you tell?" on the interrogation board; what each action gives; breaking the seal, with its show.
-4. Strikes and v244's raids ask the chain.
+4. The strikes of v138 / v139 and the raids of v244 (`pick244`, `mk244`) ask the chain; `v244.js` stays right.
 - *Test:* catch the scout early = no strike; catch nobody = as today; clear the chain = the mark is gone.
 
 **Version 4: the Crime Book, the whisper, the talker's table (C, C2)**
