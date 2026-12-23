@@ -1551,3 +1551,13 @@ Nobody hits us for being there. **A gang answers what we take from it** — our 
 - **Gold border:** the window reads the specialities for one area (all our buildings, one building, or a place to buy). Gold and ★ = the best there: one of the pick-one group and as many others as run together. Green = switched on. A switch still works in the whole branch, so with buildings in rich and poor quarters "all our buildings" is the honest view.
 - **The level of a branch** lifts the sales of every building in it: CITY +5, REGION +10, COUNTRY +16, CONTINENT +23, WORLD +32 % of normal sales, on top of the place and not cut by its ceiling.
 - **The ledger** has one size: the business's own lines, the guards, one line for everything added, and the total.
+
+## v240 — the best in one click, places, time, seasons (Session 117)  [DECIDED by the owner; every number PROPOSED]
+
+- **A speciality belongs to a place** (a branch and a district). The window's 📍 THE AREA chooses one building or all; a dashed card is on in a part of the buildings and says how many (1/3).
+- **★ USE THE BEST** switches exactly the gold cards on. For all buildings each one gets the best of its own place. The button says what it adds a month.
+- **Never a loss:** the wrong place gives almost half, the right place all of it, so the wrong one leaves a small profit and the right one at least three times as much.
+- **Time:** a little stronger every day, +50 % after a year, at the same cost; ▲ on the card. A switch that is off for more than 30 days starts again.
+- **Seasons:** Christmas (1 Dec to 6 Jan), Carnival (1 Feb to 10 Mar), spring and the marathon (Apr, May), the summer fair (15 Jun to 31 Aug), autumn (15 Sep to 15 Nov). Every branch has two things in each, once a year in every city, beside its campaigns: one SELLS (a stall as large as the building, always more back than it cost), one GIVES (the name, the legal name).
+- **Campaigns at a time:** small 1, middle 2, large 3.
+- **A leader's looks** are those of his portrait: build, face and hair, clothes and jewellery, ink.

@@ -856,3 +856,14 @@ v183 / v184: a file and a story poster show their picture whole. v185: people's 
 **Next:** the owner's four pieces of Session 74 are built (v133b the fixes · v134 depth · v135 Los Angeles 500 · v136 the California hubs 1,000). **v137 to v144 merged into `main` on the owner's word (Session 84):** every test passed at both heights first (the session note "Session 84" › Before the merge). **v145 to v151 merged the same way (Session 88, fifth part), v152 to v156 in Session 89 (sixth part: two repairs in place — a day's speed with 35 painted cities, the alert hold over the whole day).** **v157 in Session 90** (the battery at both heights first; three old test flaws found: `docs/OPEN_POINTS.md` › "Found in Session 90"). Before a merge: `BOTH=1 node run.js full`.
 
 **Also ready: whatever the owner names. Sessions A, B and C of the city plan (v126, v127, v128) and v129 are built and merged into `main`.** Ready by rows only: a new painted city (the owner's poster into `docs/reference/cities/` first), a new state (its page in `LATE127`; the engine fills it with about 400 people), the first new country (its page in `LATE127`; its language's page of names stands in `LATE129`, and the national offices are wide enough since v129). To judge after playing (v129: a seat given by word, the ready marks; v128: the links' numbers, the split of the 400; v125, v118b): `docs/OPEN_POINTS.md`.
+
+## The battery of Session 116 (moved here in Session 117)
+
+**Merged into `main` at the end of Session 116 (the owner's word, 2026-12-22): v223–v235.** **The full battery ran after it** (221 tests, both heights): two tests red at both heights (`v31`, `v35`: old checks) and four that passed only on the second try (`v44`, `v64`, `v66`, `v86`); all repaired and replayed on their seeds. One real bug came out: a birth on the 1st swallowed the monthly briefing. The repairs and the docs are in `main` too (the owner's word, 2026-12-23).
+
+**Session 116 in short** (each version: `python3 tools/codemap.py v228`; the longer lines: `docs/HANDOVER_ARCHIVE.md` › "v228–v235"):
+- **v223–v227:** disputes with consequences, demands and a bar, quarrels up the hierarchy, the don's word.
+- **v228–v229:** Respect and Influence (two purses); City Friends (City Hall, police, hospital, firemen, per city).
+- **v230–v231:** generations, second marriages, death of old age; tested for a hundred years.
+- **v232–v234:** the cathedral's table (thieves, advisers, the oath); the branch league, gifts clean or dirty; the rivals' league and the derby across the line.
+- **v235:** who they are — story, behaviour, origin, colours, tattoos, dress, sign and weapons in every gang's file (`LOOK235`; change a line in `tools/gangs/gangs_*.txt`, run `to_game.py`, never edit the data by hand).
