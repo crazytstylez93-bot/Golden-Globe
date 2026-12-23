@@ -11,7 +11,7 @@ Asked and decided 2026-12-23 in a side chat, while v244 ("they come for us") was
 
 ## 0. How to start
 
-1. The base is the newest finished version: `main` when v244 is merged into it, else the branch `claude/wonderful-einstein-mt3v2a` (v244, `dd152f0` or later). This file lies on the branch `claude/busy-davinci-ze13aa` (docs only; take the file, not the branch: its game file is v235).
+1. The base is `main` (v244 was merged into it on 2026-12-23, `3844f67`). The four action files lie on the branch `claude/busy-davinci-ze13aa` (docs only; take the files, not the branch: its game file is v235).
 2. Build ONE session of section 4 a chat, in the order given. The next version is the one after the last built (v245 at the time of writing).
 3. The working rules are in `CLAUDE.md` and `GOLDEN_RULES.md`: one game file, in place; English only; one popup frame; nothing rebuilds a page on a timer; old saves load by themselves; My rule first (26); the promise check (22).
 4. Work that is the owner's own idea is marked **[OWNER]**, what was added by the side chat **[IDEA]** (he read the short list; the rest waits for his word where section 5 says so).
