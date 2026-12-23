@@ -1,10 +1,12 @@
-# Golden Globe — Handover (Session 117; the game is at v238; `main` holds everything through v235, **v236 to v238 are on the work branch**)
+# Golden Globe — Handover (Session 117; the game is at v239; `main` holds everything through v235, **v236 to v239 are on the work branch**)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**v238 (Session 117, newest; work branch):** a business earns by its place; every branch has a name that grows from the street to the world, campaigns, a speciality, a flagship and outside clients; Holdings shows the heads as plates and a round icon opens its branch; building goes in two steps with a ledger and a first year; a click on a building opens what that place can do (4 to 12 options and 2 to 6 switches by size); the two paintings are in (`python3 tools/codemap.py v238`).
+**v239 (Session 117, newest; work branch):** 287 campaigns and 483 specialities over the 23 branches, more for a larger branch; six kinds of good deed with a bonus of their own; specialities are switches with a monthly cost. A click on any building opens one window: picture, ledger with the total profit, ACTIVITIES, SPECIALITIES, SELL / BUILD, CLOSE / CANCEL; the ledger never grows. Windows live (candles, neon, mist), with a switch in the Menu (`python3 tools/codemap.py v239`).
+
+**v238 (Session 117; work branch):** a business earns by its place; every branch has a name that grows from the street to the world, campaigns, a speciality, a flagship and outside clients; Holdings shows the heads as plates and a round icon opens its branch; building goes in two steps with a ledger and a first year; a click on a building opens what that place can do (4 to 12 options and 2 to 6 switches by size); the two paintings are in (`python3 tools/codemap.py v238`).
 
 **v237 (Session 117; work branch):** the owner's 266 emblems stand wherever an organisation's icon stood in front of its name, and large on the poster of its file; the POWER TIER bolts fit their ring (`python3 tools/codemap.py v237`). And 43 new prompts, 556–598, for every leader who had neither a picture nor a prompt: `docs/gang_prompts/PROMPTS_556-598.md` (**number 411 is left out**: that seat is Marcus Carter, 564).
 
@@ -12,7 +14,7 @@
 
 **Merged into `main` at the end of Session 116 (the owner's word, 2026-12-22): v223–v235.** **The full battery ran after it** (221 tests, both heights): two tests red at both heights (`v31`, `v35`: old checks) and four that passed only on the second try (`v44`, `v64`, `v66`, `v86`); all repaired and replayed on their seeds. One real bug came out: a birth on the 1st swallowed the monthly briefing. The repairs and the docs are in `main` too (the owner's word, 2026-12-23).
 
-**What is next:** the owner makes pictures with ChatGPT and sends them; next version **v239**.
+**What is next:** the owner makes pictures with ChatGPT and sends them; next version **v240**.
 1. **The portraits still to come: 347** — 251–555 without 411 (`docs/gang_prompts/`, file names in `LOOK_TABLE.csv`) and 556–598 (`PROMPTS_556-598.md`, `LOOK_TABLE_556-598.csv`); 1000 × 1200 WebP.
 2. **A new or better emblem:** the file under its name in `EMBLEM_TABLE.csv` into a folder, `python3 tools/emblems.py <folder>`.
 3. **Asked, not answered:** shall each leader's own file tell the hair, clothes and ink of his prompt, so that picture and text agree?
@@ -39,10 +41,11 @@
 0. **Open with the two reminders** (golden rules 18 and 27): "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" — then: "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?"
 1. Read `GOLDEN_RULES.md` and this file. `CLAUDE.md` is loaded by itself.
 2. **Wait for the owner to name the task; then read only what `CLAUDE.md` › "What to read for which task" names for it.** If he names none, tell him in short what the open points below are and what you recommend, then wait for his go.
-3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built. No plan is running. The next version is **v239**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 118**. No poster waits; seven farm towns need a map.
+3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built. No plan is running. The next version is **v240**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 118**. No poster waits; seven farm towns need a map.
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
+- [ ] **v239:** every number of `V239` and `GD239` is [PROPOSED] (what a speciality brings and costs, the bonus of a good deed); the 770 names and texts are the session's own. Play a year with a few switches on.
 - [ ] **v238:** every number is [PROPOSED] (profits, growth of the name, prices of options and switches): play a year with four or five branches and say what feels too fast or too slow. The names of campaigns, options and clients are the session's own.
 - [ ] **v237:** look at the emblems in the game (Underworld › Streets, all five sections; a gang's file). At 20 pixels in a chip the dark ones are hard to tell apart; the large ones are on the poster.
 - [ ] **The 33 second-in-commands (566–598):** their houses' looks (`tools/gangs/syndicates.txt`), origins and one-line lives (`tools/gangs/seniors.txt`) are the session's own [PROPOSED]; what the game already said of a person was kept. They stand in the prompts only, not in the game.
@@ -105,11 +108,11 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 > Start your first answer with the two reminders: "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" and "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?" (golden rule 27)
 >
-> Golden Globe (Session 118). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. The game is at v237; `main` holds everything through v235, v236 and v237 are on the work branch of Session 117 (`claude/wonderful-einstein-mt3v2a`). Session 117 put the first 250 portraits of the gang leaders in the game and made small frames show the face. It also put the 266 emblems in the game. The prompts for the 347 leaders still to paint: `docs/gang_prompts/`; the two paintings: the end of `docs/PICTURE_PROMPTS.md`. Work happens on the session's work branch; merge only on my word; the full battery runs only on my word. The next version is v238.
+> Golden Globe (Session 118). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. The game is at v239; `main` holds everything through v235, v236 to v239 are on the work branch of Session 117 (`claude/wonderful-einstein-mt3v2a`). Session 117 put the first 250 portraits of the gang leaders in the game and made small frames show the face. It also put the 266 emblems in the game, and gave the branches their profit by place, campaigns, specialities and one window for every building. The prompts for the 347 leaders still to paint: `docs/gang_prompts/`. Work happens on the session's work branch; merge only on my word; the full battery runs only on my word. The next version is v240.
 >
 > Read `GOLDEN_RULES.md` and `HANDOVER.md`, then nothing more until you know the task: `CLAUDE.md` says what to read for it.
 >
-> **This chat:** *<the task — one task; e.g. "here are portraits 251 to 350, put them in the game" (zip attached), "here are the two paintings", or new people>*.
+> **This chat:** *<the task — one task; e.g. "here are portraits 251 to 350, put them in the game" (zip attached), rival brands, or new people>*.
 >
 > Working rules that cost time before: a test never leans on a dice roll (fix `rng` or `frac` in the test); a line "passed when run again" is replayed with its seed; never edit the game file while a test run is going; a patch or test script with long game code is written to a file and run, never typed as a shell heredoc; no invented flavour text on a pay button, and a pay button is tested with a real click through the deal sheet.
 >

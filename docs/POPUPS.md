@@ -87,7 +87,9 @@ About 188 popups open in `#modal` (two full-screen ones use their own layer: the
 | Patrols / restock | `patrol27` / `restock27` | AL |
 | Buy a kind of building | `kindPop104` | 62 `kd104` |
 | Trust document · holding · buy a business | `trust35` · `holding35` · `buy35` | AL `.doc35` · `.ho35` · `.by35` stk · FILE (v114) · trust: three columns (v114) |
-| Build: every building of a kind · one place of a branch (v238) | `kind238` · `loc238` | `pop62` `.kd238` · `.lp238` · the second redraws itself after a click; from the building file: 📈 Make it earn more |
+| Build: every building of a kind · one place of a branch (v238) | `kind238` · `loc238` | `pop62` `.kd238` · `.lp238` · the second redraws itself after a click; from the building file: 📣 ACTIVITIES (v239) |
+| Campaigns of a branch · its specialities (v239) | `camp239` · `spec239` | 62 `.cp239` · `.ss239` · redraw themselves after a click; from the branch page and from every building's window |
+| A building of a branch, ours or to buy (v239) | `file239` · `buy35` | FILE: picture · ledger with the total · 📣 ACTIVITIES, 🏷️ SPECIALITIES … SELL / BUILD, CLOSE / CANCEL low right; also Nonna's Cuts (`ncFile43`) and the family pizzerias |
 | Trucks to other cities | `hubRaw82` | 62 `hub82p` |
 | Affiliate set | `muscleRaw82` | 62 `ms82p` |
 | Contractors · a routes section · World Routes · one route | `pickPop80` · `secPop80` · `worldPop80` · `corrPop80` | 62 `bk80p` · `lg80p` · `wr80p` · `cr80p` |

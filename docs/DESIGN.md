@@ -1542,3 +1542,10 @@ Nobody hits us for being there. **A gang answers what we take from it** — our 
 - **Every 20 points a fictional client from outside signs**, so no branch lives on family money alone. A plantation works for other growers from its third month.
 - **The branch acts:** three campaigns each, one of two specialities, one flagship a city (sales +40 %).
 - **A place acts (by size 4/2, 8/4, 12/6):** short (weeks, then 90 days of rest), long (built once), by itself, and switches that cost a part of the sales. The same menu, the same look and the shared card add up with every other place that has them on (five at most).
+
+## v239 — campaigns, specialities, one window (Session 117)  [DECIDED by the owner; every number PROPOSED]
+
+- **Size decides the choice:** a small branch starts with 5 campaigns and 10 or more specialities, a middle one with 10 and 16, a large one with 20 and 30. More open as its name grows from city to world.
+- **A good deed** gives less name than a feast and leaves something else: police −10 / 20 / 30 % heat at once; firemen halve a loss of name for 180 days; hospital heals the wounded one day more a day for 90 days; government builds 20 % faster in that city for 180 days; a neighbourhood adds 1 to the name every month for 180 days; the street lifts the street name.
+- **A speciality** lifts the sales of its own product and costs money every month in every building of the branch. It is worth more where it fits (rich, poor, nightlife, tourists …) and can lose money in the wrong place. All together at most +32 %.
+- **The ledger** has one size: the business's own lines, the guards, one line for everything added, and the total.

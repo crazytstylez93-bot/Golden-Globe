@@ -17287,8 +17287,8 @@ function ncFile43(){const m=$("#modal"),C=CATALOGUE.find(x=>/Nonna's Cuts/.test(
 		<div class="ppl43">${P.map(([n,ic,r,t])=>`<div class="pc43 ${alive43(n)?"":"dead"}" data-p24="${esc(n)}"><i>${ic}</i><b>${esc(short22(n))}${alive43(n)?"":" †"}</b><span>${r}</span><em>${esc(t)}</em></div>`).join("")}</div>
 		<table><tr><td>Property</td><td><b>${money(C.prop)}</b></td></tr><tr><td>Revenue a month</td><td><b>${money(C.rev)}</b></td></tr><tr><td>Overhead a month</td><td><b>${money(C.oh)}</b></td></tr><tr><td>Whose money</td><td><b>${(familyCos22().some(c=>c[3]==="cuts")||G.own.some(o=>o.id==="own_nc45"))?"Included in Holdings accounts":"Sold — no current income"}</b></td></tr></table>
 		<p>🛡️ Family Firewall: no product, no cash and no business ever goes through the shop or its cold room.</p></div>
-		<div class="foot"><span>📍 Florence Ave, two doors from the pizzeria</span><span class="bt43"><button class="buy r" id="bo43">💼 BUY THE OWNERS OUT</button><button class="btn" id="alClose">Close</button></span></div></div>`;
-	m.classList.add("on");$("#alClose").onclick=()=>m.classList.remove("on");$("#bo43").onclick=()=>toast("A holding buys the owners out — that comes with v45 (Holdings & assets).");if(typeof prof24Scan==="function")prof24Scan(m);}
+		<div class="foot"><span>📍 Florence Ave, two doors from the pizzeria</span><span class="bt43"><button class="buy g" id="bo43">🏛️ HOLDINGS</button><button class="btn" id="alClose">Close</button></span></div></div>`;
+	m.classList.add("on");$("#alClose").onclick=()=>m.classList.remove("on");if(typeof prof24Scan==="function")prof24Scan(m);}
 ncFile43=stack32(ncFile43,()=>"nc43");
 
 /* =====================================================================
@@ -42851,7 +42851,7 @@ function text181(){const C=cat181();let n=0;C.forEach(g=>n+=g.rows.length);
 function bChain181(o){if(!o)return [];const S=SPECS.find(x=>x.id===o.spec)||{};return ["b_"+String(o.spec).toLowerCase(),S.s?"k_"+o.k+"_"+S.s.toLowerCase():"","k_"+o.k].filter(Boolean);}
 function back181(P,key){if(!P||!key||P.querySelector(":scope > .bg181"))return;const im=mk181(key,"bg181"),ks=P.children;if(ks.length>1)P.insertBefore(im,ks[ks.length-1]);else P.appendChild(im);P.classList.add("bk181");}
 function dress181(P){try{if(!P||P.dataset.d181)return;const k=P.dataset.f114;if(!k)return;P.dataset.d181="1";let ch=[],box=0;
-		if(k==="bf"||k==="piz"||k==="lab"){const id=(P.dataset.who32||"").replace(/^b39b:/,"")||String((P._a114||ARG114[k]||[])[0]||"");ch=bChain181(own38(id));box=1;}
+		if(k==="bf"||k==="piz"||k==="cuts"||k==="lab"){const id=(P.dataset.who32||"").replace(/^(b39b|ff87):/,"")||String((P._a114||ARG114[k]||[])[0]||"");ch=bChain181(own38(id)||home239(id));box=1;}
 		else if(k==="buy"){const sp=(P.dataset.who32||"").replace(/^b35:/,"");ch=bChain181({spec:sp,k:(SPECS.find(x=>x.id===sp)||{}).k});box=1;}/* v238 (in place) */
 		else if(k==="holding"){const id=String((P._a114||ARG114[k]||[])[0]||"");ch=[(typeof H35!=="undefined"&&H35.some(h=>h.id===id))?"h_"+id:"","pop_holding"];box=1;}
 		else ch=["pop_"+k];
@@ -42994,7 +42994,7 @@ const HCAP183={
 	vcn:"Virelli Construction builds the estate and the legal projects, with scale models in the lobby and a crane on the wall. Every permit is in order, and every contract is won."};
 /* the text of its own: a building's two sentences replace the line of its kind; a holding gains its two sentences above its papers */
 function cap183(P){const k=P.dataset.f114;
-	if(k==="bf"||k==="piz"){const id=(P.dataset.who32||"").replace(/^b39b:/,"")||String((P._a114||ARG114[k]||[])[0]||""),o=own38(id),t=CAP183[o&&o.spec]||(k==="piz"?CAP183.piz:""),p=P.querySelector(".bfd39b p");if(t&&p)p.textContent=t;}
+	if(k==="bf"||k==="piz"||k==="cuts"){const id=(P.dataset.who32||"").replace(/^(b39b|ff87):/,"")||String((P._a114||ARG114[k]||[])[0]||""),o=own38(id)||home239(id),t=CAP183[o&&o.spec]||(k==="piz"?CAP183.piz:""),p=P.querySelector(".bfd39b p");if(t&&p)p.textContent=t;}
 	else if(k==="holding"){const id=String((P._a114||ARG114[k]||[])[0]||""),t=HCAP183[id],fa=P.querySelector(".fa114");if(t&&fa&&!fa.querySelector(".hc183")){const d=document.createElement("div");d.className="bfd39b hc183";const p=document.createElement("p");p.textContent=t;d.appendChild(p);fa.prepend(d);}}}
 /* the picture whole: only where a painted picture stands in the picture box */
 function wide183(P){try{if(!P||!P.dataset||!P.dataset.f114||P.dataset.w183)return;P.dataset.w183="1";cap183(P);
@@ -47402,7 +47402,7 @@ try{const sc=document.createElement("script");sc.src=V237.dir+"emblems.js";sc.on
    rest {"spec|i": day}, sp {spec: 0|1}, cl {"spec|city": n}, id {building: [spec, city]}, fz {building: 1}, h {spec: [[month, net, name]]}, nw {spec: [[day, sign, text]]}}; numbers V238 [PROPOSED]. */
 const V238={flow:.7,f:[.5,1.85],crowd:.10,crowdMax:.4,name:.32,nameAt:25,size:.1,sizeAt:1.5,sizeMax:.08,known:50,home:{piz:40,cuts:25},
 	g:{base:2,more:1,max:5,mgr:1.15,head:1.1,win:1.1,loss:.55,full:130,frozen:-3,fade:-1,flag:1},carry:{3:20,4:35,5:35,6:40},
-	need:{s:2,c:4,ci:6,co:2,wi:10,wo:3},legal:2,rest:180,spCost:.12,flow0:-.15,shop:.02,shopMax:.24,link:.04,linkMax:.16,feed:.04,feedMax:.12,cl:{at:20,shop:.02,flow:.08},hist:13,
+	need:{s:2,c:4,ci:6,co:2,wi:10,wo:3},legal:2,rest:180,flow0:-.15,shop:.02,shopMax:.24,link:.04,linkMax:.16,feed:.04,feedMax:.12,cl:{at:20,shop:.02,flow:.08},hist:13,
 	fl:{at:60,cost:.6,days:60,rev:.4,k:8},hit:{rob:[5,1],froz:[8,3],lost:[12,4]},boMax:.25};
 /* the first twelve months of a shop, as a part of its settled sales */
 const CV238={cur:[1.32,1.24,1.1,.95,.87,.86,.89,.93,.96,.98,1,1],ste:[.9,.94,.97,.98,.99,1,1,1,1,1,1,1],slo:[.68,.73,.78,.83,.87,.9,.92,.94,.96,.98,.99,1]};
@@ -47423,83 +47423,37 @@ const TASTE238={
 	merid:{p:.04,w:[-.08,0,.05,.1,.12],t:{commercial:.1}},
 	church:{p:.1,w:[.08,.05,0,-.03,-.06],t:{"urban-poor":.05}},
 	monarch:{p:.03,w:[-.2,-.1,0,.12,.2],t:{coast:.1,commercial:.1,"urban-rich":.05}}};
-/* the ledger (parts of a hundred), the three campaigns [kind, sign, name, what we do, it worked, it fell flat] and the two specialities [sign, name, what it is, what it changes] */
+/* the ledger (parts of a hundred); the campaigns and the specialities stand in CA239 and SA239 (v239) */
 const BR238={
-	piz:{i:[["Tables, lunch and dinner",45],["Takeaway and delivery",35],["Catering for feasts and weddings",20]],o:[["Flour, cheese, tomatoes, meat",36],["Cooks, waiters, drivers",36],["Rent, ovens, gas",19],["Boxes, scooters, phone",9]],
-		c:[["fest","🍕","The longest pizza","One pizza down the whole block, a slice for anyone who stops.","They ran out of street before they ran out of dough.","It rained on forty metres of dough."],["ads","🛵","Free delivery month","Red scooters all over the city, no charge at the door.","Every fridge in the city has our number on it.","The scooters got lost and the pizza got cold."],["good","🏫","Friday in the schools","The ovens on a truck, lunch for the kids of the poorest school.","The mothers now eat where the kids ate.","The school board sent the truck home."]],
-		s:[["🔥","The old wood oven","Slow dough, thirty seats, a queue outside.",{w:[0,.02,.08,.12,.12]}],["🛵","A slice on every corner","Small counters, late hours, scooters.",{p:.04,t:{nightlife:.06}}]]},
-	cuts:{i:[["The counter",48],["Restaurants we deliver to",32],["Sausage and cured meat",20]],o:[["Meat from the farms",52],["Butchers and the boy at the till",26],["Cold rooms, power, knives",22]],
-		c:[["fest","🔥","Fire in the yard","Two whole pigs over the coals behind the shop.","The smoke did the advertising, for ten blocks.","The fire brigade ate first, and closed the yard."],["card","📒","Nonna's little book","Regulars pay at the end of the month and get the good cut.","Nobody in the book buys meat anywhere else.","Half the book moved house."],["star","🔪","The butcher on television","A cooking show films a whole week in the shop.","The host cried over the ragù. The city saw it.","They cut everything but his argument with a customer."]],
-		s:[["🥩","Aged forty days","Glass cabinets, dark meat, dark prices.",{w:[-.04,0,.1,.14,.16]}],["🌭","Sausage by the metre","Cheap, good and gone by noon.",{p:.05,t:{"urban-poor":.05}}]]},
-	saints:{i:[["Statues and medals",40],["Candles and prayer cards",30],["Orders from parishes",30]],o:[["Plaster, wood, wax, gold leaf",38],["The carvers and the painter",38],["The shop and the window",24]],
-		c:[["fest","🎺","The saint in the street","A procession with our statue on forty shoulders.","Old women threw roses. Young men bought medals.","The band and the saint took different streets."],["good","⛪","A saint for the poor parish","We restore a broken altar and ask for nothing.","The priest says our name from the pulpit.","The bishop's office asked who paid."],["ads","🕯️","A candle for your dead","A window full of names all through November.","The queue went round the corner, very quietly.","Somebody opened the door and the wind did the rest."]],
-		s:[["🪵","The master carver","One saint a month, for people who can wait.",{w:[-.02,0,.08,.14,.16]}],["🕯️","The candle trade","Every parish, every week, by the box.",{p:.05,t:{"urban-poor":.04,border:.04}}]]},
-	pace:{i:[["Funerals",62],["Coffins and stones",24],["Plans paid ahead",14]],o:[["Coffins, flowers, cars",40],["Undertakers, drivers, the chapel man",36],["The chapel, the cold room, permits",24]],
-		c:[["card","📜","Paid while you live","A small sum every month, and nobody in the family worries.","Whole streets have their plot now.","People did not like the salesman's smile."],["good","🌹","Nobody buried alone","We bury the city's forgotten with a priest and a flower.","The mayor came to one and took off his hat.","The paper asked why the undertaker is so generous."],["ads","🚘","Four white horses","The old carriage through the main street, every Sunday.","Everybody wants to leave like that.","One horse stopped for an hour before the town hall."]],
-		s:[["🐎","The grand farewell","Marble, a choir, a carriage.",{w:[-.04,0,.08,.14,.18]}],["🤝","A price for everyone","Plain, decent and within reach.",{p:.05,t:{"urban-poor":.05}}]]},
-	silk:{i:[["The boutique",46],["Private fittings",30],["Orders by mail",24]],o:[["Silk, lace, thread",34],["Fitters and saleswomen",36],["The address, lights, mirrors",30]],
-		c:[["fest","💃","A night of silk","A runway in the shop, champagne, no cameras.","The cameras stood outside. That was better.","The lights went out in the second minute."],["star","🎬","The actress wears ours","One dress, one premiere, one very good photograph.","The dress was named. So was the shop.","She wore a coat all evening."],["card","🗝️","The key to the back room","A small gold key for a hundred good customers.","People ask each other to see the key.","Two hundred keys turned up."]],
-		s:[["🪡","Made for one","Every piece by hand, by appointment.",{w:[-.04,0,.08,.14,.2]}],["🌙","Open till three","The boutique that sleeps when the clubs do.",{t:{nightlife:.12,commercial:.03}}]]},
-	club:{i:[["The bar",52],["The door",23],["Tables and bottles",25]],o:[["Drinks",30],["Musicians, bar, doormen",42],["Sound, lights, the licence",28]],
-		c:[["star","🎤","One night only","A name from the radio plays one set and leaves.","They queued from the afternoon.","The name had a sore throat."],["fest","🎭","The black mask","Everyone in a mask, nobody at the door asks.","Nobody knows who was there. Everybody says they were.","A fight in masks is hard to explain."],["ads","📻","Live on the radio","Thursday's band, on the air, from our stage.","The whole city hears the room laugh.","The microphone heard the kitchen."]],
-		s:[["🎷","The jazz room","Small tables, a good piano, quiet money.",{w:[-.02,.02,.08,.12,.14]}],["🪩","The dance floor","Loud, late and full.",{p:.04,t:{nightlife:.08}}]]},
-	hotel:{i:[["Rooms",60],["The restaurant and the bar",25],["Weddings and conferences",15]],o:[["Staff, day and night",44],["Linen, food, wine",22],["Power, repairs, the pool",20],["Taxes and the stars on the door",14]],
-		c:[["ads","✈️","The travel page","Three journalists, three nights, one honest bill.","'The best sleep on the coast.' In print.","One of them wrote only about the lift."],["star","🎬","The film crew upstairs","A whole floor for six weeks of filming.","Guests now ask for the room from the film.","They blew up the fountain. It was in the script."],["card","🛎️","The silver card","The tenth night free, and your name at the desk.","The same faces, every month.","The desk forgot the names."]],
-		s:[["🌅","The suites","Fewer rooms, twice the price.",{w:[0,0,.06,.12,.18],t:{coast:.04}}],["💼","The conference house","Doctors on Monday, lawyers on Thursday.",{t:{commercial:.1,airport:.1}}]]},
-	atel:{i:[["Suits to measure",58],["Repairs and pressing",14],["Shirts, ties, gloves",28]],o:[["Cloth from Biella",38],["The tailors and the cutter",44],["The salon and the lamps",18]],
-		c:[["star","🤵","The groom of the year","The senator's son gets married in our cloth.","Eleven guests came for the same jacket.","He put on weight in the last week."],["card","📏","Your measure, kept","A drawer with your name and your shoulders in it.","Men phone from the other coast to order.","Giacomo and his son mixed up the drawers."],["good","🎓","A suit for the first job","Fifty boys, fifty jackets, no bill.","Forty of them got the job. They remember.","Someone sold his the same day."]],
-		s:[["🧵","Only by name","Nobody walks in. Somebody brings you.",{w:[-.05,-.02,.06,.14,.2],g:1.1}],["👔","Ready on Friday","Good suits off the rail for the office.",{p:.05,t:{commercial:.08}}]]},
-	merid:{i:[["Contracts and companies",48],["Court work",32],["Notary and stamps",20]],o:[["The lawyers",58],["Clerks and the archive",22],["The offices",20]],
-		c:[["good","⚖️","The free Tuesday","A line of neighbours, a lawyer, no invoice.","The neighbourhood knows which door to knock on.","The bar association counted the line."],["ads","🖋️","A column in the paper","'Your rights, by Meridiana', every Sunday.","Judges quote it, and think it is their own idea.","Page thirty-one."],["star","🏛️","The case on every screen","We defend the man the whole country hates.","He walked out free. The phones have not stopped.","He fired us on the steps."]],
-		s:[["🏢","Company law","Mergers, trusts, quiet signatures.",{w:[0,.02,.08,.12,.14],t:{commercial:.04}}],["👥","The people's lawyers","Rents, accidents, papers.",{p:.06,t:{"urban-poor":.05}}]]},
-	church:{i:[["The plate and the candles",44],["Weddings, baptisms, funerals",30],["Bequests",26]],o:[["The roof, the bells, the stone",44],["The priest, the sexton, the choir",32],["The poor box and the kitchen",24]],
-		c:[["fest","🎆","The feast of the patron","Three days of lights, bread and brass bands.","Four parishes came to ours.","The lights blew the fuse on the first night."],["good","🍲","A table for two hundred","Hot food in the crypt, every evening of the winter.","The bishop sent a letter. The poor sent their children.","The inspector sent a form."],["card","🔔","A name on the bell","Every family that gives has its name in bronze.","There is a waiting list for the second bell.","They argued about the order of the names."]],
-		s:[["🎼","The choir","Sung mass, and people who drive an hour for it.",{w:[.02,.02,.06,.1,.12],g:1.1}],["🍞","The bread line","The church of everyone who has nowhere else.",{p:.05,t:{"urban-poor":.06}}]]},
-	monarch:{i:[["Rooms and suites",56],["The dining room",24],["The ballroom",20]],o:[["Staff in white gloves",46],["Kitchen and cellar",21],["The building and its lifts",21],["Taxes",12]],
-		c:[["fest","👑","The winter ball","Two orchestras, one staircase, a list nobody can see.","People left the country because they were not on it.","The wrong ambassador came."],["star","🤴","A king on the third floor","A crowned head, a closed corridor, a very open secret.","The third floor is booked for two years.","He left without paying and nobody can say so."],["ads","📖","The hundred best","A chapter in the book every rich man owns.","Page one.","They printed the picture of the hotel opposite."]],
-		s:[["🥂","The members' floor","A lift with one button and a hundred keys.",{w:[0,0,.06,.14,.2]}],["🎻","The ballroom","Every wedding and every campaign dinner.",{p:.04,t:{commercial:.06,"urban-rich":.04}}]]},
-	linea:{i:[["Cold rooms by the month",58],["Night deliveries",26],["Ice",16]],o:[["Power",42],["Night shift",36],["Repairs and gas",22]],
-		c:[["card","📑","The five-year rate","A price that does not move, for everyone who signs.","The rooms are full till spring.","The power bill did not sign."],["ads","🚚","White trucks, blue line","Thirty clean trucks through the whole city.","People now think cold comes from us.","One of them broke down on the bridge."],["good","💉","The clinic's vaccine","We keep it cold and send no invoice.","The hospital gives us everything else as well.","A form was missing, for a month."]],
-		s:[["🐟","Fish and flowers","Everything that dies by noon.",{port:.06,air:.06}],["🧊","Long storage","In for a year, no questions about the weight.",{link:.02}]]},
-	truffo:{i:[["Restaurants",50],["Delicatessens",32],["Christmas boxes",18]],o:[["Truffles and oil from Italy",56],["Packers and the taster",24],["Customs and cold",20]],
-		c:[["star","🍄","The white truffle, sold live","One truffle, one hammer, forty chefs.","A record. The chef framed the receipt.","It smelled of nothing."],["fest","🍝","Ten chefs, one truffle","Ten kitchens cook it the same night.","Every menu in the city prints our name.","Nine chefs, and a quarrel."],["card","🎁","The Christmas box","Every good client gets one, tied with black ribbon.","They order it for their own clients now.","The customs men got them first."]],
-		s:[["🏅","Only the first pick","A small list for the best tables.",{shop:.01,k:.1}],["📦","The deli range","Jars and oil in every good shop.",{link:.01,shop:.005}]]},
-	suite:{i:[["Hotel linen",46],["Uniforms",30],["Soap and paper",24]],o:[["Cotton and soap",44],["The laundry and the drivers",38],["Machines and water",18]],
-		c:[["card","🛏️","Linen for the season","One contract, fresh sheets every morning.","Three hotels threw out their own laundry.","Somebody counted the towels."],["ads","👕","The city in our uniform","Every bellboy, every nurse, one small label.","You cannot walk ten minutes without seeing it.","The label scratches."],["good","🏥","Beds for the shelter","Two hundred beds made up before the cold.","The paper printed the beds, not the bill.","The truck went to the wrong shelter."]],
-		s:[["🏨","Hotels only","Heavy cotton, monograms, long contracts.",{shop:.012}],["🏥","Hospitals and schools","Small margins that never stop.",{link:.02}]]},
-	oliva:{i:[["Freight by the pallet",55],["Customs work",25],["Oil under our own label",20]],o:[["Diesel, tyres, trucks",40],["Drivers and dispatch",40],["The yard and the scale house",20]],
-		c:[["fest","🚛","The yard is open","A Sunday with grills, trucks and every shipper in town.","Four of them signed on the bonnet of a truck.","A child drove one. Slowly."],["card","📜","A lane of our own","Fixed days, fixed price, for whoever ships with us.","The lane is full both ways.","The bridge closed for a month."],["star","🫒","The first pressing","Our oil on the table of the best restaurant in the country.","They sell it by the spoon.","He used it for frying."]],
-		s:[["🛣️","The long road","Coast to coast, every day.",{link:.03}],["⚓","The customs men","Paper that clears in an hour.",{port:.08,air:.04}]]},
-	formag:{i:[["Wheels to wholesalers",56],["Restaurants",28],["Other people's cheese, aged by us",16]],o:[["Milk and cheese",50],["The men who turn the wheels",28],["Cold, humidity, wax",22]],
-		c:[["star","🏆","The gold medal","One wheel, thirty months old, before a jury.","Gold. The other makers clapped, slowly.","The jury had a cold."],["fest","🧀","Rolling the wheel","Grown men chase a cheese down the main street.","The cheese won. So did we.","A broken window and two broken arms."],["ads","🗞️","The cellar in pictures","A photographer among ten thousand wheels.","It hangs in half the restaurants of the city.","All you see is wax."]],
-		s:[["⏳","Thirty months","Time does the work and the price.",{shop:.01,k:.12}],["🍽️","The kitchen's cheese","Grated, sliced, by the ton.",{shop:.006,link:.015}]]},
-	notte:{i:[["Bars and clubs",58],["Liquor shops",28],["Private parties",14]],o:[["Bottles",58],["Drivers and the night desk",26],["Licences and taxes",16]],
-		c:[["ads","🌃","The moon on every bar","A glass moon behind two hundred counters.","People order the moon, not the brand.","They break."],["fest","🥂","The white night","Every bar we serve stays open till dawn.","The city did not sleep, and drank ours.","Neither did the police."],["card","🍾","The second case","Every fifth case free for a year.","No bar wants another man on the phone.","They saved them and resold them."]],
-		s:[["🍸","The best bars only","Rare bottles, small boxes.",{shop:.012,k:.08}],["🚚","Before ten tonight","Whatever runs out, in an hour.",{link:.02}]]},
-	fedele:{i:[["Restaurants and hotels",48],["Wine shops",30],["The cellar club",22]],o:[["Grapes and barrels",46],["The cellar master and his men",30],["Glass, corks, labels",14],["Taxes",10]],
-		c:[["star","🍷","The blind tasting","Ours against three famous French ones, eyes covered.","They took off the cloth and nobody spoke.","Third."],["fest","🍇","The harvest feast","Bare feet, a long table, a thousand guests.","They took the wine home by the case.","The guests fell in the vat."],["card","🗄️","A shelf with your name","Your bottles wait here until you call.","The richest men in the city keep their keys with us.","One of them counted."]],
-		s:[["🏰","The old vintages","Bottles that are older than their buyer.",{shop:.012,k:.14}],["🍝","The house wine","In every carafe of every trattoria.",{shop:.01,link:.01}]]},
-	anatra:{i:[["Ducks to restaurants",54],["Eggs",20],["Down and feathers",26]],o:[["Grain",44],["Hands at the ponds",34],["Water, nets, the vet",22]],
-		c:[["ads","🦆","The duck on the menu","Twelve kitchens, twelve ducks, one month.","'Anatra Lago' stands on the menu now, by name.","Chicken had a better month."],["fest","🎣","A Sunday at the ponds","Boats, a grill and children who want one.","The families come back every spring.","One duck bites."],["good","🌿","The clean water","We pay to clean the river above the ponds.","The ministry sends visitors to look at us.","The visitors want to see the sheds."]],
-		s:[["🍽️","The chef's duck","Slow-grown, by the piece.",{food:.012,k:.08}],["🪶","Down for the hotels","Pillows for every bed we have.",{food:.006,rural:.05}]]},
-	gallina:{i:[["Chickens",56],["Eggs",34],["Feed for other farms",10]],o:[["Feed",50],["Hands and cleaners",28],["Heat, light, the vet",22]],
-		c:[["card","🥚","Eggs at the back door","Every restaurant, every morning, before six.","Nobody cooks breakfast without us.","The driver sleeps till eight."],["ads","🐓","The loudest rooster","A rooster on the radio, at seven, every day.","The whole city can do his voice.","The whole city hates him."],["good","🏫","An egg a day","Every child in the district gets one.","The minister had his picture taken with the hens.","Someone had to count them."]],
-		s:[["🌾","Out in the field","Fewer birds, better birds.",{rural:.08,k:.08}],["🏭","Forty thousand a week","Cheap, clean and never late.",{food:.01}]]},
-	capra:{i:[["Goat cheese",44],["Meat",36],["Hides",20]],o:[["Feed and pasture",40],["Herders and cheese makers",38],["Fences, trucks, the vet",22]],
-		c:[["star","🐐","The black goat's cheese","One small cheese, one very hard jury.","The jury asked for the goat's name.","A goat ate the certificate."],["fest","🎪","The herd comes to town","Three hundred goats through the main square.","The traffic stopped, and then the city laughed.","The mayor's garden."],["card","🧾","The Friday order","Halal, kosher, Easter: we know every calendar.","No feast in the city without us.","Two feasts on one day."]],
-		s:[["🏔️","The mountain herd","Slow milk, dark hides, high prices.",{rural:.1}],["🕌","The feast trade","For every table that does not eat pork.",{food:.012}]]},
-	porco:{i:[["Pigs to the butchers",58],["Hams",28],["Fat and leather",14]],o:[["Feed",54],["Hands and trucks",26],["Sheds, water, the vet",20]],
-		c:[["fest","🍖","The night of the pig","Nothing is thrown away, and everybody eats.","They sang till the last rib.","The neighbours smelled it for a week."],["card","🥓","A ham in the cellar","Buy the ham today, eat it in two years.","A thousand hams with a thousand names.","The cellar was warm."],["ads","🥩","'Porco Vero' on the glass","Our pig on the window of every butcher.","People ask for it before they ask the price.","He looks too much like one of the butchers."]],
-		s:[["🍂","Acorns only","A year in the oak woods.",{rural:.09,k:.08}],["🚛","A truck a day","Whoever orders tonight cuts tomorrow.",{food:.01,link:.01}]]},
-	terra:{i:[["Cattle",62],["Steaks to hotels and restaurants",26],["Hides",12]],o:[["Feed, pasture, water",52],["Riders and drivers",26],["Trucks, fences, the vet",22]],
-		c:[["star","🏆","The champion bull","Twelve hundred kilos at the national show.","He won. He is on the money of the fair now.","He sat down."],["fest","🤠","Three days of rodeo","Dust, brass and beef for ten thousand people.","The hotels were full for thirty miles.","The bull won there too."],["card","📜","A year of beef","One price for the whole year, for every kitchen.","The kitchens signed before the ink was dry.","The price of feed did not sign."]],
-		s:[["🥩","The marbled herd","Few heads, a waiting list.",{rural:.06,k:.12}],["🚂","By the trainload","The largest kitchens in the country.",{food:.01,link:.015}]]}
+	piz:{i:[["Tables, lunch and dinner",45],["Takeaway and delivery",35],["Catering for feasts and weddings",20]],o:[["Flour, cheese, tomatoes, meat",36],["Cooks, waiters, drivers",36],["Rent, ovens, gas",19],["Boxes, scooters, phone",9]]},
+	cuts:{i:[["The counter",48],["Restaurants we deliver to",32],["Sausage and cured meat",20]],o:[["Meat from the farms",52],["Butchers and the boy at the till",26],["Cold rooms, power, knives",22]]},
+	saints:{i:[["Statues and medals",40],["Candles and prayer cards",30],["Orders from parishes",30]],o:[["Plaster, wood, wax, gold leaf",38],["The carvers and the painter",38],["The shop and the window",24]]},
+	pace:{i:[["Funerals",62],["Coffins and stones",24],["Plans paid ahead",14]],o:[["Coffins, flowers, cars",40],["Undertakers, drivers, the chapel man",36],["The chapel, the cold room, permits",24]]},
+	silk:{i:[["The lounge and the bottles",46],["Private rooms",32],["Bookings for good company",22]],o:[["Champagne, liquor, ice",30],["Hostesses, bar and doormen",44],["The address, velvet, lights",26]]},
+	club:{i:[["The bar",52],["The door",23],["Tables and bottles",25]],o:[["Drinks",30],["Musicians, bar, doormen",42],["Sound, lights, the licence",28]]},
+	hotel:{i:[["Rooms",60],["The restaurant and the bar",25],["Weddings and conferences",15]],o:[["Staff, day and night",44],["Linen, food, wine",22],["Power, repairs, the pool",20],["Taxes and the stars on the door",14]]},
+	atel:{i:[["Suits to measure",58],["Repairs and pressing",14],["Shirts, ties, gloves",28]],o:[["Cloth from Biella",38],["The tailors and the cutter",44],["The salon and the lamps",18]]},
+	merid:{i:[["Contracts and companies",48],["Court work",32],["Notary and stamps",20]],o:[["The lawyers",58],["Clerks and the archive",22],["The offices",20]]},
+	church:{i:[["The plate and the candles",44],["Weddings, baptisms, funerals",30],["Bequests",26]],o:[["The roof, the bells, the stone",44],["The priest, the sexton, the choir",32],["The poor box and the kitchen",24]]},
+	monarch:{i:[["Rooms and suites",56],["The dining room",24],["The ballroom",20]],o:[["Staff in white gloves",46],["Kitchen and cellar",21],["The building and its lifts",21],["Taxes",12]]},
+	linea:{i:[["Cold rooms by the month",58],["Night deliveries",26],["Ice",16]],o:[["Power",42],["Night shift",36],["Repairs and gas",22]]},
+	truffo:{i:[["Restaurants",50],["Delicatessens",32],["Christmas boxes",18]],o:[["Truffles and oil from Italy",56],["Packers and the taster",24],["Customs and cold",20]]},
+	suite:{i:[["Hotel linen",46],["Uniforms",30],["Soap and paper",24]],o:[["Cotton and soap",44],["The laundry and the drivers",38],["Machines and water",18]]},
+	oliva:{i:[["Freight by the pallet",55],["Customs work",25],["Oil under our own label",20]],o:[["Diesel, tyres, trucks",40],["Drivers and dispatch",40],["The yard and the scale house",20]]},
+	formag:{i:[["Wheels to wholesalers",56],["Restaurants",28],["Other people's cheese, aged by us",16]],o:[["Milk and cheese",50],["The men who turn the wheels",28],["Cold, humidity, wax",22]]},
+	notte:{i:[["Bars and clubs",58],["Liquor shops",28],["Private parties",14]],o:[["Bottles",58],["Drivers and the night desk",26],["Licences and taxes",16]]},
+	fedele:{i:[["Restaurants and hotels",48],["Wine shops",30],["The cellar club",22]],o:[["Grapes and barrels",46],["The cellar master and his men",30],["Glass, corks, labels",14],["Taxes",10]]},
+	anatra:{i:[["Ducks to restaurants",54],["Eggs",20],["Down and feathers",26]],o:[["Grain",44],["Hands at the ponds",34],["Water, nets, the vet",22]]},
+	gallina:{i:[["Chickens",56],["Eggs",34],["Feed for other farms",10]],o:[["Feed",50],["Hands and cleaners",28],["Heat, light, the vet",22]]},
+	capra:{i:[["Goat cheese",44],["Meat",36],["Hides",20]],o:[["Feed and pasture",40],["Herders and cheese makers",38],["Fences, trucks, the vet",22]]},
+	porco:{i:[["Pigs to the butchers",58],["Hams",28],["Fat and leather",14]],o:[["Feed",54],["Hands and trucks",26],["Sheds, water, the vet",20]]},
+	terra:{i:[["Cattle",62],["Steaks to hotels and restaurants",26],["Hides",12]],o:[["Feed, pasture, water",52],["Riders and drivers",26],["Trucks, fences, the vet",22]]}
 };
 /* the buildings without a till: what they cost, and what they give instead */
 const LG238={farm:{o:[["Hands and the overseer",46],["Seed, water, fuel",30],["The road, the strip, the neighbours",24]]},trap:{o:[["Taxes and repairs",50],["Power, water, windows",30],["The neighbours look away",20]]},safe:{o:[["Taxes and repairs",55],["Beds, food, water",30],["The neighbours look away",15]]}};
 LG238._=LG238.trap;
 /* outside clients: fictional houses, in the order in which they sign */
-const CLN238={"piz":["Paloma Bakeries","Harbor Light Cinemas","Calle Real School Meals","Redwing Couriers","Saint Brigid Hospital kitchen"],"cuts":["Trattoria Il Pozzo","The Copper Pan","Marisol Catering","Fairlane Steakhouses","Oakhurst Country Club"],"saints":["Parish of the Holy Lamp","Convent of Santa Zita","Three Bells Gift Shops","Pilgrim Road Tours","The Mission at Agua Clara"],"pace":["Evergreen Retirement Homes","The Longshore Veterans","Saint Osric Hospital","Silver Birch Insurance","The city morgue"],"silk":["Bellavance Department Stores","The Orchid Theatre","Maison Corvel Bridal","Halloway Cruise Lines","Lucerna Film Wardrobe"],"club":["Nightjar Records","Castellane Cognac","Bluebird Radio","Rossmore Film Parties","The Harlequin Agency"],"hotel":["Northstar Airways crews","Pan-Ocean Travel","The Heart Surgeons' Congress","Lindqvist Shipping","Halcyon Tour Company"],"atel":["Ferrand & Sons, bankers","The Opera House","Westmark Law","The Chamber of Deputies","Aldine Private Bank"],"merid":["Costa Brava Fishing","Hollis Property Trust","Union of Taxi Drivers","Marchetti Glass Works","Orsay Shipping Agents"],"church":["The Lace Makers' Guild","Order of the Good Road","The bishop's office","Santa Lucia Orphanage","The Pilgrims' Society"],"monarch":["The Diplomatic Club","Bergstrom Auctions","The Winter Season Committee","Ravensworth Racing","Aurelia Jewellers"],"linea":["Polar Star Fisheries","Vandermeer Flowers","Green Cross Pharmacies","Coldbrook Dairies","Santoro Ice Cream"],"truffo":["The Copper Pan","Maison Duval","Lindgren Delicatessens","Hotel Belriguardo","Prescott Food Halls"],"suite":["Hotel Belriguardo","Saint Osric Hospital","Halcyon Tour Company","Tidewater Motels","The Railway Sleeping Cars"],"oliva":["Kessler Machine Parts","Paloma Bakeries","Tidewater Lumber","Nakamura Trading","Fairlane Supermarkets"],"formag":["Fairlane Supermarkets","Trattoria Il Pozzo","Alpenhof Restaurants","Lindgren Delicatessens","The Merchant Navy mess"],"notte":["The Velvet Rope Bars","Corner Star Liquors","Sundial Beach Clubs","The Jockey Lounge","Halloway Cruise Lines"],"fedele":["Maison Duval","Hotel Belriguardo","Prescott Food Halls","The Sommeliers' Circle","Northstar Airways first class"],"anatra":["The Jade Pavilion","Maison Duval","Alpenhof Restaurants","Eiderhouse Bedding","Prescott Food Halls"],"gallina":["Paloma Bakeries","Fairlane Supermarkets","Sunny Side Diners","Saint Osric Hospital","The Army mess"],"capra":["Al-Nur Butchers","The Olive Branch Kitchens","Lindgren Delicatessens","Corvino Leather","Bazaar Street Markets"],"porco":["Marisol Catering","Fairlane Supermarkets","Königsberg Sausages","The Copper Pan","Sunny Side Diners"],"terra":["Fairlane Steakhouses","Rancho Bravo Burgers","Halloway Cruise Lines","Corvino Leather","The Army mess"]};
+const CLN238={"piz":["Paloma Bakeries","Harbor Light Cinemas","Calle Real School Meals","Redwing Couriers","Saint Brigid Hospital kitchen"],"cuts":["Trattoria Il Pozzo","The Copper Pan","Marisol Catering","Fairlane Steakhouses","Oakhurst Country Club"],"saints":["Parish of the Holy Lamp","Convent of Santa Zita","Three Bells Gift Shops","Pilgrim Road Tours","The Mission at Agua Clara"],"pace":["Evergreen Retirement Homes","The Longshore Veterans","Saint Osric Hospital","Silver Birch Insurance","The city morgue"],"silk":["The Bankers' Dining Club","The Orchid Theatre","Bellavance Champagne","Halloway Cruise Lines","Lucerna Film Premieres"],"club":["Nightjar Records","Castellane Cognac","Bluebird Radio","Rossmore Film Parties","The Harlequin Agency"],"hotel":["Northstar Airways crews","Pan-Ocean Travel","The Heart Surgeons' Congress","Lindqvist Shipping","Halcyon Tour Company"],"atel":["Ferrand & Sons, bankers","The Opera House","Westmark Law","The Chamber of Deputies","Aldine Private Bank"],"merid":["Costa Brava Fishing","Hollis Property Trust","Union of Taxi Drivers","Marchetti Glass Works","Orsay Shipping Agents"],"church":["The Lace Makers' Guild","Order of the Good Road","The bishop's office","Santa Lucia Orphanage","The Pilgrims' Society"],"monarch":["The Diplomatic Club","Bergstrom Auctions","The Winter Season Committee","Ravensworth Racing","Aurelia Jewellers"],"linea":["Polar Star Fisheries","Vandermeer Flowers","Green Cross Pharmacies","Coldbrook Dairies","Santoro Ice Cream"],"truffo":["The Copper Pan","Maison Duval","Lindgren Delicatessens","Hotel Belriguardo","Prescott Food Halls"],"suite":["Hotel Belriguardo","Saint Osric Hospital","Halcyon Tour Company","Tidewater Motels","The Railway Sleeping Cars"],"oliva":["Kessler Machine Parts","Paloma Bakeries","Tidewater Lumber","Nakamura Trading","Fairlane Supermarkets"],"formag":["Fairlane Supermarkets","Trattoria Il Pozzo","Alpenhof Restaurants","Lindgren Delicatessens","The Merchant Navy mess"],"notte":["The Velvet Rope Bars","Corner Star Liquors","Sundial Beach Clubs","The Jockey Lounge","Halloway Cruise Lines"],"fedele":["Maison Duval","Hotel Belriguardo","Prescott Food Halls","The Sommeliers' Circle","Northstar Airways first class"],"anatra":["The Jade Pavilion","Maison Duval","Alpenhof Restaurants","Eiderhouse Bedding","Prescott Food Halls"],"gallina":["Paloma Bakeries","Fairlane Supermarkets","Sunny Side Diners","Saint Osric Hospital","The Army mess"],"capra":["Al-Nur Butchers","The Olive Branch Kitchens","Lindgren Delicatessens","Corvino Leather","Bazaar Street Markets"],"porco":["Marisol Catering","Fairlane Supermarkets","Königsberg Sausages","The Copper Pan","Sunny Side Diners"],"terra":["Fairlane Steakhouses","Rancho Bravo Burgers","Halloway Cruise Lines","Corvino Leather","The Army mess"]};
 /* who supplies whom among our own branches: supplier → its customers */
 const FEED238={oliva:["piz"],formag:["piz"],gallina:["piz"],porco:["cuts","piz"],terra:["cuts","monarch"],capra:["cuts"],linea:["cuts","piz","hotel"],truffo:["hotel","monarch"],suite:["hotel","monarch"],fedele:["hotel","club","monarch"],notte:["club","hotel"],anatra:["hotel","monarch"],
 	saints:["church","pace"],church:["pace"],cuts:["hotel"],atel:["silk","pace"],merid:["hotel","monarch"]};
@@ -47541,10 +47495,10 @@ function reach238(s){const V=G.v238,K=Object.entries((V&&V.k[s])||{}),N=V238.nee
 function cl238(s,city){if(!shops238(s).some(x=>x.ok&&x.city===city))return [];const n=Math.min(5,Math.floor(k238(s,city)/V238.cl.at)),L=CLN238[s]||[],o=Math.floor(frac(G.seed,"cl238",s,city)*L.length);return L.map((x,i)=>L[(i+o)%L.length]).slice(0,n);}
 /* ---------- what the place gives: every part in the open ---------- */
 const fc238=t=>Math.max(V238.f[0],Math.min(V238.f[1],t));
-function parts238(S,id,o){o=o||{};const d=findPlace(id);if(!S||!d||!has238(S.id))return [];const V=v238Fix(),X=ix238(),city=city238(id),u=unit28(id)||{},sp=V.sp[S.id]!=null?BR238[S.id].s[V.sp[S.id]][3]:{},P=[],add=(ic,t,v)=>{v=Math.round(v*1000)/1000;if(v)P.push({ic,t,v});},pn=n=>(BRN46B[n]||["",n])[1],T=TASTE238[S.id];
+function parts238(S,id,o){o=o||{};const d=findPlace(id);if(!S||!d||!has238(S.id))return [];const V=v238Fix(),X=ix238(),city=city238(id),u=unit28(id)||{},P=[],add=(ic,t,v)=>{v=Math.round(v*1000)/1000;if(v)P.push({ic,t,v});},pn=n=>(BRN46B[n]||["",n])[1],T=TASTE238[S.id];
 	const here=(X.s[S.id]||[]).some(x=>x.ok&&x.city===city),k=o.k!=null?o.k:k238(S.id,city),nc=(here||o.nw)?Math.min(5,Math.floor(k/V238.cl.at)):0;
-	if(T){const w=sp.w||T.w,t=Object.assign({},T.t);Object.entries(sp.t||{}).forEach(([x,v])=>{t[x]=(t[x]||0)+v;});
-		add("👥",["","Hardly anyone lives here","Few people","People enough","Many people","Packed with people"][d.pop]||"People",(T.p+(sp.p||0))*(d.pop-3.5));
+	if(T){const w=T.w,t=T.t;
+		add("👥",["","Hardly anyone lives here","Few people","People enough","Many people","Packed with people"][d.pop]||"People",T.p*(d.pop-3.5));
 		add("💰",(WEALTH[d.w]||"")+" wealth",w[d.w-1]||0);(d.t||[]).forEach(x=>{if(t[x]&&TG238[x])add(TG238[x][0],TG238[x][1],t[x]);});
 		const H=HUBS.find(h=>h.city===city);if(H)add("🌆",`${city}: ${H.pop} people`,Math.max(-V238.sizeMax,Math.min(V238.sizeMax,Math.log10(v10Pop(H.pop)/V238.sizeAt)*V238.size)));
 		const n=(X.at[S.id+"|"+id]||0)-(o.nw?0:1);if(n>0)add("🏘️",`${n} of our own next door`,-Math.min(V238.crowdMax,n*V238.crowd));
@@ -47552,21 +47506,22 @@ function parts238(S,id,o){o=o||{};const d=findPlace(id);if(!S||!d||!has238(S.id)
 		let fd=0,fn=[];Object.entries(FEED238).forEach(([a,L])=>{if(L.includes(S.id)&&X.ct[a+"|"+u.ctry]){fd+=V238.feed;fn.push(pn(a));}});if(fd)add("🔗","Supplied by "+fn.slice(0,2).join(", ")+(fn.length>2?` and ${fn.length-2} more`:""),Math.min(V238.feedMax,fd));
 		add("🤝",`${nc} outside client${nc===1?"":"s"}`,nc*V238.cl.shop);}
 	else{add("📓","A new order book",V238.flow0);
-		const own=(FEED238[S.id]||[]).reduce((t,a)=>t+(X.ct[a+"|"+u.ctry]||0),0),r=V238.shop+(sp.shop||0)+(sp.food||0);if(own)add("🔗",`${own} of our own shops to supply`,Math.min(V238.shopMax+(sp.shop||sp.food?.06:0),own*r));
-		const G2={port:.06+(sp.port||0),airport:.05+(sp.air||0),border:.03,"rural-agri":S.k==="lab"?.04+(sp.rural||0):0};(d.t||[]).forEach(x=>{if(G2[x])add(TG238[x][0],TG238[x][1],G2[x]);});
-		add("🤝",`${nc} outside client${nc===1?"":"s"}`,nc*(V238.cl.flow+(sp.k||0)*.15));}
+		const own=(FEED238[S.id]||[]).reduce((t,a)=>t+(X.ct[a+"|"+u.ctry]||0),0);if(own)add("🔗",`${own} of our own shops to supply`,Math.min(V238.shopMax,own*V238.shop));
+		const G2={port:.06,airport:.05,border:.03,"rural-agri":S.k==="lab"?.04:0};(d.t||[]).forEach(x=>{if(G2[x])add(TG238[x][0],TG238[x][1],G2[x]);});
+		add("🤝",`${nc} outside client${nc===1?"":"s"}`,nc*V238.cl.flow);}
+	const kn=wp239(S,id,nc);if(kn.n)add("🏷️",`Known for ${kn.n} thing${kn.n===1?"":"s"}`,kn.v);/* v239 (in place) */
 	const b=V.bo.filter(x=>x.s===S.id&&x.c===city&&x.d>G.t).reduce((t,x)=>t+x.v,0);if(b)add("📣","A campaign people talk about",Math.min(V238.boMax,b));
 	return P;}
 const f238=(S,id,o)=>fc238(1+parts238(S,id,o).reduce((t,p)=>t+p.v,0));
 /* the numbers of the place: every page, the wash and the books read them here */
-{const _s=specMonthly;specMonthly=function(S,d){const m=_s.apply(this,arguments);try{if(!S||!S.rev||!d||!d.id||typeof G==="undefined"||!G||!G.v35||!has238(S.id))return m;const x=Math.round(S.rev*(f238(S,d.id)-1));return {rev:m.rev+x,cost:m.cost+Math.round(x*V238.flow),sec:m.sec};}catch(e){return m;}};}
+{const _s=specMonthly;specMonthly=function(S,d){const m=_s.apply(this,arguments);try{if(!S||!S.rev||!d||!d.id||typeof G==="undefined"||!G||!G.v35||!has238(S.id))return m;const x=Math.round(S.rev*(f238(S,d.id)-1));return {rev:m.rev+x,cost:m.cost+Math.round(x*V238.flow)+spcm239(S),sec:m.sec};}catch(e){return m;}};}
 /* one building: the place, times its first year and its flagship, plus its routes */
 function month238(o){if(!o||!o.ready)return 99;return Math.max(0,Math.floor((G.t-o.ready)/30));}
 function curve238(x){const V=v238Fix();if(!x.o||!V.op[x.id])return 1;const m=month238(x.o);return m<12?CV238[V.op[x.id]][m]:1;}
 const flag238=id=>{const F=v238Fix().fl[id];return !!(F&&F.ok);};
 function link238(x){if(!x.o||!flow238(x.spec)||x.o.k==="lab"&&!x.o.to)return 0;const id=x.id,o=x.o,n=(o.to?1:0)+(G.own||[]).filter(y=>y.to===id).length;return n;}
-function mon238(x){const S=spec238(x.spec),b=specMonthly(S,findPlace(x.dist)||{}),z={rev:0,cost:0,net:0,b,cu:1,fl:false,l:0};if(!x.ok)return z;const fl=flag238(x.id),cu=curve238(x),sp=v238Fix().sp[x.spec]!=null?BR238[x.spec].s[v238Fix().sp[x.spec]][3]:{},l=Math.min(V238.linkMax,link238(x)*(V238.link+(sp.link||0)));
-	const lc=lc238(x),r0=Math.round((b.rev+S.rev*l)*cu*(1+(fl?V238.fl.rev:0))),rev=Math.round(r0*(1+lc.v)),c0=x.home?S.oh+Math.round((b.rev-S.rev)*V238.flow):b.cost,fz=!!(x.o&&typeof frozen42==="function"&&frozen42(x.o)),cost=c0+Math.round((rev-b.rev)*V238.flow)+Math.round(r0*(lc.m-lc.c));
+function mon238(x){const S=spec238(x.spec),b=specMonthly(S,findPlace(x.dist)||{}),z={rev:0,cost:0,net:0,b,cu:1,fl:false,l:0};if(!x.ok)return z;const fl=flag238(x.id),cu=curve238(x),l=Math.min(V238.linkMax,link238(x)*V238.link);
+	const lc=lc238(x),r0=Math.round((b.rev+S.rev*l)*cu*(1+(fl?V238.fl.rev:0))),rev=Math.round(r0*(1+lc.v)),c0=x.home?S.oh+Math.round((b.rev-S.rev)*V238.flow)+spcm239(S):b.cost,fz=!!(x.o&&typeof frozen42==="function"&&frozen42(x.o)),cost=c0+Math.round((rev-b.rev)*V238.flow)+Math.round(r0*(lc.m-lc.c));
 	return {rev:fz?0:rev,cost:fz?c0:cost,net:(fz?0:rev)-(fz?c0:cost),b,cu,fl,l,fz,r0,lc};}
 /* what a page shows: with what the upgrades of the building bring (they are paid on their own, v38) */
 function see238(x){const m=mon238(x),u=x.o&&!m.fz?bonus38(x.o):0;return u?Object.assign({},m,{rev:m.rev+u,net:m.net+u}):m;}
@@ -47576,16 +47531,16 @@ function dl238(spec){let a=0,b=0;(spec?shops238(spec):ix238().l).forEach(x=>{if(
 		if(G.v36&&G.v36.cur&&G.v36.cur.inc)G.v36.cur.inc.bld=Math.max(0,(G.v36.cur.inc.bld||0)+a);if(G.out14)G.out14.upkeep=Math.max(0,(G.out14.upkeep||0)+b);}catch(e){console.warn("v238",e);}return r;};}
 {const _b=brMoney35;brMoney35=function(spec){const r=_b.apply(this,arguments);try{if(has238(spec)){const [a,b]=dl238(spec);r.rev+=a;r.cost+=b;r.net=r.rev-r.cost;}}catch(e){}return r;};}
 {const _l=launderCap;launderCap=function(o){const v=_l.apply(this,arguments);try{if(!v||!o||!has238(o.spec))return v;const S=spec238(o.spec),x=shops238(o.spec).find(y=>y.id===o.id);if(!x||!S.rev)return v;const m=mon238(x);return m.rev>0?Math.round(v*m.rev/S.rev):v;}catch(e){return v;}};}
-{const _m=month39b;month39b=function(o){const r=_m.apply(this,arguments);try{const x=o&&has238(o.spec)&&shops238(o.spec).find(y=>y.id===o.id);if(!x||!x.ok)return r;const m=mon238(x),n=(m.rev-m.b.rev)-(m.cost-m.b.cost);if(n&&!m.fz){r.rows.push([[m.cu!==1?OP238[v238Fix().op[x.id]][0]+" The first year":"",m.fl?"👑 The flagship":"",m.l?"🔗 Its routes":"",m.lc.n?"📈 What this place does":""].filter(Boolean).join(" · "),n,1]);r.net+=n;}}catch(e){}return r;};}
+{const _m=month39b;month39b=function(o){const r=_m.apply(this,arguments);try{const x=o&&has238(o.spec)&&shops238(o.spec).find(y=>y.id===o.id);if(!x||!x.ok)return r;const m=mon238(x),n=(m.rev-m.b.rev)-(m.cost-m.b.cost),up=m.fz?0:bonus38(o);if(up){r.rows.push(["⬆ What the upgrades bring",up,1]);r.net+=up;}if(n&&!m.fz){r.rows.push([[m.cu!==1?OP238[v238Fix().op[x.id]][0]+" The first year":"",m.fl?"👑 The flagship":"",m.l?"🔗 Its routes":"",m.lc.n?"📈 What this place does":""].filter(Boolean).join(" · "),n,1]);r.net+=n;}}catch(e){}return r;};}
 /* ---------- the first year, before a dollar is spent ---------- */
 function chance238(S,city){const k=k238(S.id,city)/100,first=!shops238(S.id).some(x=>x.city===city);if(flow238(S.id))return {cur:0,ste:0,slo:1};const c=first?.45+.3*k:.12,l=(first?.3:.15)*(1-k);return {cur:c,slo:l,ste:1-c-l};}
 function pre238(S,id){const d=findPlace(id);if(!d)return null;if(!has238(S.id)){const m=specMonthly(S,d);return {rev:m.rev,cost:m.cost,sec:m.sec,net:m.rev-m.cost,f:1,P:[],k:0};}
-	const city=city238(id),k0=k238(S.id,city),P=parts238(S,id,{nw:1}),t0=1+P.reduce((t,p)=>t+p.v,0),f=fc238(t0),C=chance238(S,city),br=br35(S.id),g=V238.g,b0=S.oh+(SECI[S.sec]>=0?SECURITY[SECI[S.sec]].staff+SECURITY[SECI[S.sec]].oh:0),sec=b0-S.oh,at=(rv)=>b0+Math.round((rv-S.rev)*V238.flow);
+	const city=city238(id),k0=k238(S.id,city),P=parts238(S,id,{nw:1}),t0=1+P.reduce((t,p)=>t+p.v,0),f=fc238(t0),C=chance238(S,city),br=br35(S.id),g=V238.g,b0=S.oh+(SECI[S.sec]>=0?SECURITY[SECI[S.sec]].staff+SECURITY[SECI[S.sec]].oh:0),sec=b0-S.oh,k9=spcm239(S),at=(rv)=>b0+k9+Math.round((rv-S.rev)*V238.flow);
 	const n0=shops238(S.id).filter(x=>x.city===city).length,Y={cur:[],ste:[],slo:[]};let k=k0;const cv=T=>Math.floor(T/V238.cl.at)*(flow238(S.id)?V238.cl.flow:V238.cl.shop)+(flow238(S.id)?0:T/100*V238.name);
 	for(let m=0;m<12;m++){const fm=fc238(t0+cv(Math.min(100,k))-cv(k0));Object.keys(Y).forEach(c=>{const r=Math.round(S.rev*fm*CV238[c][m]);Y[c].push([r,r-at(r)]);});k+=(g.base+g.more*Math.min(g.max,n0))*(br.mgr?g.mgr:1)*(br.head?g.head:1)*(1-k/g.full);}
 	const mix=i=>Array.from({length:12},(_,m)=>Math.round(Object.keys(Y).reduce((t,c)=>t+C[c]*Y[c][m][i],0))),live=Object.keys(Y).filter(c=>C[c]>.001),ex=mix(0),nt=mix(1),lo=ex.map((_,m)=>Math.min(...live.map(c=>Y[c][m][0]))),hi=ex.map((_,m)=>Math.max(...live.map(c=>Y[c][m][0])));
 	const rev=Math.round(S.rev*f),cost=at(rev),year=nt.reduce((a,b)=>a+b,0),pr=price238(S);let c=0,mo=0;while(c<pr&&mo<1200){c+=mo<12?nt[mo]:nt[11];mo++;if(mo>=12&&nt[11]<=0){mo=0;break;}}
-	return {rev,cost,sec,net:rev-cost,f,P,k:k0,city,C,ex,nt,lo,hi,year,yrev:ex.reduce((a,b)=>a+b,0),back:mo,fd:br.head&&br.mgr?.15:br.head?.1:br.mgr?.05:0};}
+	return {rev,cost,sec,k9,net:rev-cost,f,P,k:k0,city,C,ex,nt,lo,hi,year,yrev:ex.reduce((a,b)=>a+b,0),back:mo,fd:br.head&&br.mgr?.15:br.head?.1:br.mgr?.05:0};}
 /* the places of a branch, the best first */
 function best238(S,P){return P.map(x=>({x,m:pre238(S,x.id)})).filter(y=>y.m).sort((a,b)=>b.m.net-a.m.net||a.x.c-b.x.c);}
 /* ---------- marketing ---------- */
@@ -47594,23 +47549,18 @@ const bn238=s=>spn35(s),can238=v=>clean()+G.dirty>=v;
 function up238(s,city,v){const V=v238Fix(),K=V.k[s]=V.k[s]||{};K[city]=Math.max(0,Math.min(100,Math.round((k238(s,city)+v)*10)/10));}
 function pay238(v){payAny(v);book14("cg238",v);}
 function cgCity238(s){const C=[...new Set(shops238(s).filter(x=>x.ok).map(x=>x.city))],u=(G.ui.ct238||{})[s];return C.includes(u)?u:C.sort((a,b)=>k238(s,a)-k238(s,b))[0]||"";}
-function cgCost238(s,i){return Math.max(500,Math.round(price238(spec238(s))*CT238[BR238[s].c[i][0]].c/500)*500);}
-function cgNo238(s,i){const V=v238Fix(),r=V.cg.find(x=>x.s===s),d=V.rest[s+"|"+i]||0;if(!cgCity238(s))return "Open a building of this branch first.";if(r)return r.i===i?"Running until "+fmtDate(r.d1,1)+".":"One campaign at a time.";if(d>G.t)return "People still remember the last one: again from "+fmtDate(d,1)+".";if(!can238(cgCost238(s,i)))return "You are "+money(cgCost238(s,i)-clean()-G.dirty)+" short.";return "";}
-function cgGo238(s,i){if(cgNo238(s,i))return false;const V=v238Fix(),B=BR238[s].c[i],C=CT238[B[0]],city=cgCity238(s),v=cgCost238(s,i),day=Math.floor(G.t);pay238(v);V.cg.push({s,i,c:city,d0:day,d1:day+C.d,v});V.rest[s+"|"+i]=day+C.d+V238.rest;news238(s,B[1],`${B[2]} begins in ${city}.`);log("money",`📣 ${bn238(s)}: “${B[2]}” begins in ${city} (${money(v)}).`);renderAll();return true;}
-function cgEnd238(r,day){const V=v238Fix(),B=BR238[r.s].c[r.i],C=CT238[B[0]],q=frac(G.seed,"cg238",r.s,r.i,r.d0),bad=C.bad*(br35(r.s).mgr?.75:1),ok=q>=bad,top=q>.85,k=ok?Math.round(C.k*(top?1.5:1)):1;up238(r.s,r.c,k);
-	if(ok){V.bo.push({s:r.s,c:r.c,v:C.rev*(top?1.5:1),d:day+C.mo*30});if(C.L)try{repAdd33("L",C.L);}catch(e){}}const t=ok?B[4]:B[5];news238(r.s,ok?B[1]:"🌧️",`${B[2]}, ${r.c}: ${t}`);
-	alert({ic:ok?B[1]:"🌧️",cat:"money",title:`${bn238(r.s)}: ${B[2]}`,lines:[t,ok?`${top?"Better than anyone hoped. ":""}The name in ${r.c} +${k}, sales +${Math.round(C.rev*(top?1.5:1)*100)}% for ${C.mo} months.`:`The name in ${r.c} +${k}. The money is spent.`]});}
-const spCost238=s=>Math.round(price238(spec238(s))*V238.spCost*Math.max(1,shops238(s).length)*(v238Fix().sp[s]!=null?2:1)/500)*500;
-function spNo238(s,i){const V=v238Fix();if(V.sp[s]===i)return "This is what we are known for.";if(reach238(s).st<2)return `First known in one city (${V238.known}).`;if(!can238(spCost238(s)))return "You are "+money(spCost238(s)-clean()-G.dirty)+" short.";return "";}
-function spGo238(s,i){if(spNo238(s,i))return false;const V=v238Fix(),v=spCost238(s),B=BR238[s].s[i];pay238(v);V.sp[s]=i;news238(s,B[0],`${B[1]}: this is what we are known for now.`);log("money",`🏷️ ${bn238(s)} specialises: ${B[1]} (${money(v)}).`);try{celebrate(B[1].toUpperCase());}catch(e){}renderAll();return true;}
-/* what a speciality would do with the shops of today */
-function spGain238(s,i){const V=v238Fix(),was=V.sp[s],sum=()=>shops238(s).reduce((t,x)=>t+mon238(x).net,0),a=sum();V.sp[s]=i;let b=a;try{b=sum();}finally{if(was==null)delete V.sp[s];else V.sp[s]=was;}return b-a;}
+function cgCost238(s,i){return Math.max(500,Math.round(price238(spec238(s))*cg239(s)[i].c/500)*500);}
+function cgNo238(s,i){const V=v238Fix(),r=V.cg.find(x=>x.s===s),d=V.rest[s+"|"+i]||0;if(!cgCity238(s))return "Open a building of this branch first.";if(!open239(s,cg239(s)[i]))return "Opens "+LB239[cg239(s)[i].st]+".";if(r)return r.i===i?"Running until "+fmtDate(r.d1,1)+".":"One campaign at a time.";if(d>G.t)return "People still remember the last one: again from "+fmtDate(d,1)+".";if(!can238(cgCost238(s,i)))return "You are "+money(cgCost238(s,i)-clean()-G.dirty)+" short.";return "";}
+function cgGo238(s,i){if(cgNo238(s,i))return false;const V=v238Fix(),C=cg239(s)[i],city=cgCity238(s),v=cgCost238(s,i),day=Math.floor(G.t);pay238(v);V.cg.push({s,i,c:city,d0:day,d1:day+C.d,v});V.rest[s+"|"+i]=day+C.d+V238.rest;news238(s,C.ic,`${C.n} begins in ${city}.`);log("money",`📣 ${bn238(s)}: “${C.n}” begins in ${city} (${money(v)}).`);renderAll();return true;}
+function cgEnd238(r,day){const V=v238Fix(),C=cg239(r.s)[r.i];if(!C)return;const q=frac(G.seed,"cg238",r.s,r.i,r.d0),ok=q>=C.bad*(br35(r.s).mgr?.75:1),top=q>.85,k=ok?Math.round(C.K*(top?1.5:1)):1;up238(r.s,r.c,k);
+	if(ok){V.bo.push({s:r.s,c:r.c,v:C.rev*(top?1.5:1),d:day+C.mo*30});if(C.L)try{repAdd33("L",C.L);}catch(e){}}const W=WL239[C.k][ok?0:1],t=(ok?C.w:C.l)||W[Math.floor(frac(G.seed,"wl239",r.s,r.i,r.d0)*W.length)],gd=ok&&C.g?deed239(r.s,C,r.c,day):"";news238(r.s,ok?C.ic:"🌧️",`${C.n}, ${r.c}: ${t}`);
+	alert({ic:ok?C.ic:"🌧️",cat:"money",title:`${bn238(r.s)}: ${C.n}`,lines:[t,ok?`${top?"Better than anyone hoped. ":""}The name in ${r.c} +${k}, sales +${Math.round(C.rev*(top?1.5:1)*100)}% for ${C.mo} months.`:`The name in ${r.c} +${k}. The money is spent.`,gd].filter(Boolean)});}
 /* the flagship: one a city */
 function flCand238(s){const V=v238Fix(),has=new Set(shops238(s).filter(x=>V.fl[x.id]).map(x=>x.city));return shops238(s).filter(x=>x.ok&&!has.has(x.city)&&k238(s,x.city)>=V238.fl.at&&!(x.o&&frozen42(x.o))).sort((a,b)=>mon238(b).net-mon238(a).net);}
 const flCost238=s=>Math.round(price238(spec238(s))*V238.fl.cost/1000)*1000;
 function flGo238(id){const x=ix238().l.find(y=>y.id===id);if(!x||!flCand238(x.spec).some(y=>y.id===id)||!can238(flCost238(x.spec)))return false;const V=v238Fix(),day=Math.floor(G.t),v=flCost238(x.spec);pay238(v);V.fl[id]={d0:day,d1:day+V238.fl.days,v};news238(x.spec,"🏗️",`The flagship in ${x.city} is being built.`);log("money",`👑 ${x.n.split(" — ")[0]} becomes the flagship of ${bn238(x.spec)} in ${x.city} (${money(v)}, ready ${fmtDate(day+V238.fl.days,1)}).`);renderAll();return true;}
 /* ---------- the name falls: a robbery, a seizure, a loss ---------- */
-function hit238(s,city,kind,name){const V=v238Fix(),[a,b]=V238.hit[kind],K=V.k[s];if(!K)return;Object.keys(K).forEach(c=>{K[c]=Math.max(0,K[c]-(c===city?a:b));});
+function hit238(s,city,kind,name){const V=v238Fix(),K=V.k[s];let [a,b]=V238.hit[kind];if(!K)return;if(gd239("gf",city)){a=Math.ceil(a/2);b=Math.ceil(b/2);}/* v239 (in place) */Object.keys(K).forEach(c=>{K[c]=Math.max(0,K[c]-(c===city?a:b));});
 	const t={rob:`${name} was robbed`,froz:`${name} was closed by the law`,lost:`${name} was taken from us`}[kind];news238(s,"💥",`${t}. The name in ${city} −${a}, everywhere else −${b}.`);if(kind!=="rob")alert({ic:"💥",cat:"money",title:`${bn238(s)}: the name suffers`,lines:[`${t}, and it stands in the paper.`,`The name in ${city} −${a}, in every other city −${b}.`]});}
 {const _s=strikeBack;strikeBack=function(t){const x=t&&ix238().l.find(y=>y.id===t.own),v0=x?G.dirty+Object.values(G.stash||{}).reduce((a,b)=>a+(+b||0),0):0,n0=(G.own||[]).length;const r=_s.apply(this,arguments);try{if(x&&(G.own||[]).length===n0&&G.dirty+Object.values(G.stash||{}).reduce((a,b)=>a+(+b||0),0)<v0-.01)hit238(x.spec,x.city,"rob",x.n.split(" — ")[0]);}catch(e){console.warn("v238",e);}return r;};}
 /* ---------- the days ---------- */
@@ -47628,16 +47578,16 @@ function day238(day){const V=v238Fix(),L=ix238().l,ids={};
 	if(dateOf(day).d===1)grow238(day);}
 function grow238(day){const V=v238Fix(),g=V238.g;Object.keys(BR238).forEach(s=>{const L=shops238(s),K=V.k[s];if(!L.length&&!K)return;const k=V.k[s]=K||{},b=br35(s),C=new Set(Object.keys(k).concat(L.filter(x=>x.ok).map(x=>x.city)));let net=0;
 		C.forEach(c=>{const M=L.filter(x=>x.ok&&x.city===c),k0=k238(s,c);if(!M.length){const fl=carry238(s,c);if((k[c]||0)>fl)k[c]=Math.max(fl,k[c]+g.fade);return;}geo238(c,M[0].dist);const n=M.reduce((t,x)=>t+mon238(x).net,0);net+=n;
-			const fz=M.some(x=>V.fz[x.id]),v=fz?g.frozen:(g.base+g.more*Math.min(g.max,M.length-1))*(b.mgr?g.mgr:1)*(b.head?g.head:1)*(n>0?g.win:g.loss)*Math.max(0,1-k0/g.full)+(M.some(x=>flag238(x.id))?g.flag:0)+(fz?0:M.reduce((t,x)=>t+lc238(x).g,0)*Math.max(0,1-k0/g.full));k[c]=Math.max(0,Math.min(100,Math.round((k0+v)*10)/10));
+			const fz=M.some(x=>V.fz[x.id]),v=fz?g.frozen:(g.base+g.more*Math.min(g.max,M.length-1))*(b.mgr?g.mgr:1)*(b.head?g.head:1)*(n>0?g.win:g.loss)*Math.max(0,1-k0/g.full)+(M.some(x=>flag238(x.id))?g.flag:0)+(gd239("gn",c,s)?1:0)+(fz?0:M.reduce((t,x)=>t+lc238(x).g,0)*Math.max(0,1-k0/g.full));k[c]=Math.max(0,Math.min(100,Math.round((k0+v)*10)/10));
 			const key=s+"|"+c,now=cl238(s,c),was=V.cl[key]||0;if(now.length!==was){if(now.length>was){news238(s,"🤝",`${now.slice(was).join(" and ")} signed with us in ${c}.`);log("money",`🤝 ${bn238(s)}, ${c}: ${now.slice(was).join(" and ")} — new client${now.length-was>1?"s":""} from outside.`);}else news238(s,"📉",`${was-now.length} client${was-now.length>1?"s":""} left us in ${c}.`);V.cl[key]=now.length;}});
 		const R=reach238(s),st0=V.st[s]||0;if(R.st!==st0){V.st[s]=R.st;if(R.st>st0&&R.st>=2){news238(s,STG238[R.st][0],`A name in the ${STG238[R.st][1].toLowerCase()} now.`);try{repAdd33("L",V238.legal*(R.st-1));}catch(e){}
-				alert({ic:STG238[R.st][0],imp:R.st>=4?1:0,cat:"money",title:`${bn238(s)}: ${["","","a name in the city","a name in the region","a name in the whole country","a name on the continent","a name in the world"][R.st]}`,lines:[R.nx,(R.st===2?"It can choose a speciality now. ":"In new cities people have heard of it before the door opens. ")+`The legal name +${V238.legal*(R.st-1)}.`]});}}
+				alert({ic:STG238[R.st][0],imp:R.st>=4?1:0,cat:"money",title:`${bn238(s)}: ${["","","a name in the city","a name in the region","a name in the whole country","a name on the continent","a name in the world"][R.st]}`,lines:[R.nx,(R.st===2?"":"In new cities people have heard of it before the door opens. ")+(z=>z[0]+z[1]?`New for this branch: ${z[0]} campaign${z[0]===1?"":"s"} and ${z[1]} specialit${z[1]===1?"y":"ies"}. `:"")([cg239(s),sp239(s).L].map(L=>L.filter(x=>x.st>st0&&x.st<=R.st).length))+`The legal name +${V238.legal*(R.st-1)}.`]});}}
 		const H=V.h[s]=V.h[s]||[];H.push([day,net,R.pct]);if(H.length>V238.hist)H.shift();});}
 {const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);if(MAPWIN||!G)return r;try{day238(day);}catch(e){console.warn("v238",e);}return r;};}
-try{OUT14.cg238="📣 Branch campaigns, specialities, flagships";OUTACC36.cg238="hold";const p=OUTP62.find(x=>x[0]==="bld");if(p&&!p[4].includes("cg238"))p[4].push("cg238");}catch(e){}
+try{OUT14.cg238="📣 Branch campaigns and flagships";OUTACC36.cg238="hold";const p=OUTP62.find(x=>x[0]==="bld");if(p&&!p[4].includes("cg238"))p[4].push("cg238");}catch(e){}
 /* ---------- the pages ---------- */
 const pct238=v=>(v>0?"+":"−")+Math.abs(Math.round(v*100))+"%";
-const HOW238="HOW A BUSINESS EARNS\nThe price list gives every type its normal sales and costs. The place changes the sales: how many people live there, how rich they are, what kind of streets it has, how large the city is, and how many of our own shops stand next door (−10% each, at most −40%). Of every extra dollar 70 cents go to goods and hands; a missing dollar saves 70 cents.\nWarehouses and labs do not live from the street. They start 15% under the normal sales and earn by our own shops they supply in the same country (+2% each), the buildings on their routes (+4% each), a port or an airport, and their outside clients (+8% each).\n\nTHE FIRST YEAR\nA first shop in a city often opens curious (up to +32% sales, then a dip of 14% around the sixth month), sometimes slow (it starts at 68%), otherwise steady. A warehouse or a lab fills its order book slowly. After a year the place and the name decide.\n\nTHE NAME (0–100 in every city)\nIt grows every month by itself: 2 points for a shop, 1 for every further one, more with a manager, a Head of Board and a profit; slower near the top. A city without a shop forgets. A robbery costs 5 points, a closure by the law 8, a building taken from us 12, and the other cities hear of it. At 0 a shop sells 8% less, at 100 it sells 24% more.\nA city knows us from 50 points. Two such cities in one country make a REGION, four a COUNTRY, six in two countries a CONTINENT, ten on three continents the WORLD. Every stage raises the legal name, and from REGION on new cities have heard of us before the door opens.\n\nOUTSIDE CLIENTS\nOther companies sign with us by themselves: one for every 20 points of the name in a city, at most five.\n\nOUR BRANCHES FEED EACH OTHER\nA shop that is supplied by one of our own branches in the same country sells 4% more for each of them (at most 12%).\n\nAll these numbers are [PROPOSED].";
+const HOW238="HOW A BUSINESS EARNS\nThe price list gives every type its normal sales and costs. The place changes the sales: how many people live there, how rich they are, what kind of streets it has, how large the city is, and how many of our own shops stand next door (−10% each, at most −40%). Of every extra dollar 70 cents go to goods and hands; a missing dollar saves 70 cents.\nWarehouses and labs do not live from the street. They start 15% under the normal sales and earn by our own shops they supply in the same country (+2% each), the buildings on their routes (+4% each), a port or an airport, and their outside clients (+8% each).\n\nTHE FIRST YEAR\nA first shop in a city often opens curious (up to +32% sales, then a dip of 14% around the sixth month), sometimes slow (it starts at 68%), otherwise steady. A warehouse or a lab fills its order book slowly. After a year the place and the name decide.\n\nTHE NAME (0–100 in every city)\nIt grows every month by itself: 2 points for a shop, 1 for every further one, more with a manager, a Head of Board and a profit; slower near the top. A city without a shop forgets. A robbery costs 5 points, a closure by the law 8, a building taken from us 12, and the other cities hear of it. At 0 a shop sells 8% less, at 100 it sells 24% more.\nA city knows us from 50 points. Two such cities in one country make a REGION, four a COUNTRY, six in two countries a CONTINENT, ten on three continents the WORLD. Every stage raises the legal name, and from REGION on new cities have heard of us before the door opens.\n\nOUTSIDE CLIENTS\nOther companies sign with us by themselves: one for every 20 points of the name in a city, at most five.\n\nCAMPAIGNS AND SPECIALITIES\nA campaign is paid once and ends; a speciality stays on and is paid every month. Every branch has its own list, the larger the longer, and more opens as the name grows.\n\nOUR BRANCHES FEED EACH OTHER\nA shop that is supplied by one of our own branches in the same country sells 4% more for each of them (at most 12%).\n\nAll these numbers are [PROPOSED].";
 function meter238(s,o){o=o||{};const R=reach238(s),st=STG238[R.st];return `<div class="mt238${o.sm?" sm":""}" data-tip="${esc(`${st[1]==="NOT OPEN"?"Not open yet":"Known: "+st[1].toLowerCase()}. ${R.nx}`)}">${o.sm?"":`<div class="mh238"><b>${st[0]} ${["NOT OPEN YET","KNOWN ON ITS OWN STREET","A NAME IN THE CITY","A NAME IN THE REGION","A NAME IN THE COUNTRY","A NAME ON THE CONTINENT","A NAME IN THE WORLD"][R.st]}</b>${o.ii?ii(HOW238):""}<span>${esc(R.nx)}</span></div>`}
 		<div class="mb238"><i style="transform:scaleX(${(R.pct/100).toFixed(3)})"></i>${STG238.slice(1).map((x,i)=>`<u class="${R.st>i?"on":""}${R.st===i+1?" now":""}" style="left:${i*20}%">${o.sm?"":x[0]}</u>`).join("")}</div>${o.sm?`<em>${st[0]} ${st[1]}</em>`:`<div class="ml238">${STG238.slice(1).map((x,i)=>`<span class="${R.st>i?"on":""}">${x[1]}</span>`).join("")}</div>`}</div>`;}
 /* all heads of a holding, as plates like the co-founders */
@@ -47651,31 +47601,29 @@ function act238(s){const H=hOf35(s);if(!H)return;if(!signed35(H.id)){toast("Firs
 function table238(H,hid){const row=s=>{const L=brRows45(s),b=br35(s);if(s==="estate"){const p=plOf35(s);return [`<a class="lnk" data-b45="${hid}|${s}">${spi35(s)} <b>${esc(spn35(s))}</b></a>`,"—",String(L.length),"—",p?`<span class="${p.net<0?"bad":"ok"}">${money(p.net)}</span>`:"—",G.est22.mgr.filter(x=>x.n).length+" Padroni",`<button class="btn ghost sm35" data-b45="${hid}|${s}">OPEN ›</button>`];}
 		const m=brMoney35(s);return [`<a class="lnk" data-b45="${hid}|${s}">${spi35(s)} <b>${esc(bn238(s))}</b></a>`,meter238(s,{sm:1}),String(L.length),L.length?money(m.rev):"—",L.length?`<span class="${m.net<0?"bad":"ok"}">${money(m.net)}</span>`:"—",b.mgr&&alive35(b.mgr)?`<span class="pn24" data-p24="${esc(b.mgr)}">${esc(short22(b.mgr))}</span>`:`<span class="bad">nobody</span>`,`<button class="btn ghost sm35" data-b45="${hid}|${s}">OPEN ›</button> <button class="buy ${need35(spec238(s))?"r":"g"}" data-add45="${s}">＋ BUILD</button>`];};
 	return `<div class="tw238">`+T(["Branch","How far its name goes","Buildings","Sales a month","Left a month","Operational Manager",""],H.specs.filter(s=>s!=="proj").map(row))+(H.specs.includes("proj")?`<button class="btn ghost" data-go45="projects">🏗️ Projects ↗</button>`:"")+`</div>`;}
-/* one branch: campaigns, speciality, flagship, clients, news */
-function side238(s){const V=v238Fix(),B=BR238[s];if(!B)return "";const R=reach238(s),C=[...new Set(shops238(s).filter(x=>x.ok).map(x=>x.city))],city=cgCity238(s),run=V.cg.find(r=>r.s===s),F=shops238(s).filter(x=>V.fl[x.id]),fc=flCand238(s)[0],pc=v=>Math.round(v*100);
-	const cg=B.c.map((c,i)=>{const T0=CT238[c[0]],no=cgNo238(s,i),on=run&&run.i===i;return `<div class="cg238${on?" on":""}"><i>${c[1]}</i><div data-tip="${esc(c[3])}"><b>${esc(c[2])}</b><p>${esc(c[3])}</p><em>${T0.d} days · the name +${T0.k} · sales +${pc(T0.rev)}% for ${T0.mo} months${T0.L?" · the legal name +"+T0.L:""} · ${pc(T0.bad*(br35(s).mgr?.75:1))}% chance it falls flat</em></div>${on?`<span class="st238">RUNNING · until ${fmtDate(run.d1,1)}</span>`:`<button class="buy ${no?"r":"g"}" data-cg238="${s}|${i}"${no?` data-tip="${esc(no)}"`:""}>START ${money(cgCost238(s,i))}</button>`}</div>`;}).join("");
-	const sp=B.s.map((c,i)=>{const no=spNo238(s,i),on=V.sp[s]===i,g=on?0:spGain238(s,i);return `<div class="cg238${on?" on":""}"><i>${c[0]}</i><div data-tip="${esc(c[2])}"><b>${esc(c[1])}</b><p>${esc(c[2])}</p>${on||!shops238(s).length?"":`<em>With the buildings of today: ${g>=0?"+":"−"}${money(Math.abs(g))} a month</em>`}</div>${on?`<span class="st238">THIS IS US</span>`:`<button class="buy ${no?"r":"g"}" data-sp238="${s}|${i}"${no?` data-tip="${esc(no)}"`:""}>CHOOSE ${money(spCost238(s))}</button>`}</div>`;}).join("");
+/* one branch: campaigns, what we are known for, flagship, clients, news (v239, in place: three to start here, all of them in the two windows) */
+function side238(s){const V=v238Fix();if(!CA239[s])return "";const C=[...new Set(shops238(s).filter(x=>x.ok).map(x=>x.city))],city=cgCity238(s),run=V.cg.find(r=>r.s===s),F=shops238(s).filter(x=>V.fl[x.id]),fc=flCand238(s)[0],pc=v=>Math.round(v*100),A=cg239(s),Z=sp239(s),O=on239(s),B=base239(s),st=reach238(s).st,nA=A.filter(x=>open239(s,x,st)).length,nZ=Z.L.filter(x=>open239(s,x,st)).length;
+	const cg=(run?[A[run.i]]:[]).concat(pick239(s)).filter(Boolean).map(x=>{const no=cgNo238(s,x.i),on=run&&run.i===x.i;return `<div class="cg238${on?" on":""}"><i>${x.ic}</i><div data-tip="${esc(x.t)}"><b>${esc(x.n)}</b><p>${esc(x.t)}</p><em>${eff239(s,x)}</em></div>${on?`<span class="st238">RUNNING · until ${fmtDate(run.d1,1)}</span>`:`<button class="buy ${no?"r":"g"}" data-cg238="${s}|${x.i}"${no?` data-tip="${esc(no)}"`:""}>START ${money(cgCost238(s,x.i))}</button>`}</div>`;}).join("")+`<button class="bt239" data-ca239="${s}">📣 ALL ${A.length} CAMPAIGNS ›<u>${nA} open${nA<A.length?`, ${A.length-nA} more with the name`:""}</u></button>`;
+	const T=O.reduce((t,x)=>{const g=gain239(s,x,B);return [t[0]+g[0],t[1]+g[1],t[2]+g[2]];},[0,0,0]),fr=free239(s),lf=T[2]+(fr?T[1]:0),sp=`<div class="kn239">${O.map(x=>`<span>${x.ic} ${esc(x.n)}</span>`).join("")||`<p class="nx239">Nothing yet. People come because we are near.</p>`}</div>${O.length?`<p class="sm239">Sales ${mo239(T[0])}, costs ${fr?"nothing until "+fmtDate(v239Fix().fr[s],1):money(T[1])}, <b class="${lf<0?"dn":""}">${mo239(lf)} a month</b></p>`:""}<button class="bt239" data-sa239="${s}">🏷️ CHOOSE FROM ${Z.L.length} SPECIALITIES ›<u>${nZ} open${nZ<Z.L.length?`, ${Z.L.length-nZ} more with the name`:""}</u></button>`;
 	const fl=`<div class="cg238${F.length?" on":""}"><i>👑</i><div><b>${F.length?F.map(x=>`${esc(x.n.split(" — ")[0])}, ${esc(x.city)}${flag238(x.id)?"":" (ready "+fmtDate(V.fl[x.id].d1,1)+")"}`).join(" · "):"No flagship yet"}</b><p>One building becomes the largest in its city.</p><em>${V238.fl.days} days · sales +${pc(V238.fl.rev)}% for good · the name +${V238.fl.k}, then +${V238.g.flag} a month · one a city</em></div>${fc?`<button class="buy ${can238(flCost238(s))?"g":"r"}" data-fl238="${esc(fc.id)}"${can238(flCost238(s))?"":` data-tip="${esc("You are "+money(flCost238(s)-clean()-G.dirty)+" short.")}"`}>${esc(fc.city)} ${money(flCost238(s))}</button>`:`<span class="st238">${F.length&&!C.some(c=>!F.some(x=>x.city===c))?"BUILT":`FROM A NAME OF ${V238.fl.at}`}</span>`}</div>`;
 	const cl=C.slice().sort((a,b)=>k238(s,b)-k238(s,a)).slice(0,2).map(c=>{const L=cl238(s,c),k=k238(s,c);return `<p class="cl238"><b>${esc(c)} · ${Math.round(k)}</b> ${L.map(x=>`<span>🤝 ${esc(x)}</span>`).join("")||"<span>nobody yet</span>"}${L.length<5?`<u>the next at ${(L.length+1)*V238.cl.at}</u>`:""}</p>`;}).join("")+(C.length>2?`<p class="cl238">and clients in ${C.length-2} more ${C.length>3?"cities":"city"}</p>`:"");
 	return `<div class="sd238"><h4>📣 MAKE IT KNOWN${C.length>1?` <select data-ct238="${s}">${C.sort((a,b)=>k238(s,a)-k238(s,b)).map(c=>`<option value="${esc(c)}" ${c===city?"selected":""}>${esc(c)} · ${Math.round(k238(s,c))}</option>`).join("")}</select>`:C.length?` · ${esc(C[0].toUpperCase())}`:""}</h4>${cg}${cl?`<h4>🤝 OUTSIDE CLIENTS</h4>${cl}`:""}</div>
-		<div class="sd238"><h4>🏷️ WHAT WE ARE KNOWN FOR${R.st<2?` · from a name in the city`:""}</h4>${sp}<h4>👑 THE FLAGSHIP</h4>${fl}
-		${(V.nw[s]||[]).length?`<h4>🗞️ WHAT HAPPENED</h4>${V.nw[s].slice(0,2).map(x=>`<p class="nw238">${fmtDate(x[0],1)} · ${x[1]} ${esc(x[2])}</p>`).join("")}`:""}</div>`;}
+		<div class="sd238"><h4>🏷️ WHAT WE ARE KNOWN FOR</h4>${sp}<h4>👑 THE FLAGSHIP</h4>${fl}
+		${(V.nw[s]||[]).length?`<h4>🗞️ WHAT HAPPENED</h4>${V.nw[s].slice(0,3).map(x=>`<p class="nw238">${fmtDate(x[0],1)} · ${x[1]} ${esc(x[2])}</p>`).join("")}`:""}</div>`;}
 /* the stamps of a building: its first year, the flagship */
 function stamp238(id){const x=ix238().l.find(y=>y.id===id),V=v238Fix();if(!x)return "";const F=V.fl[id],m=x.o&&V.op[id]?month238(x.o):99;return (F?`<span class="st45 fam">${F.ok?"👑 FLAGSHIP":"🏗️ FLAGSHIP "+fmtDate(F.d1,1)}</span>`:"")+(m<12?`<span class="st45 lease" data-tip="${esc(OP238[V.op[id]][1]+": "+Math.round(curve238(x)*100)+"% of what this place gives, this month.")}">${OP238[V.op[id]][0]} MONTH ${m+1}</span>`:"");}
 /* the name of a building in a branch: a click opens what the place can do */
-function lnk238(id,n,old){const x=ix238().l.find(y=>y.id===id);return x&&x.ok?`<a class="lnk" data-lc238="${esc(id)}" data-tip="Click: what this place can do to earn more">${esc(n)}</a>${lcn238(x)}`:`<a class="lnk" ${old}>${esc(n)}</a>`;}
-function lcn238(x){const n=lc238(x).n,[a,b]=ln238(x);return ` <span class="cn238" data-tip="${n} of ${a+b} things are running here">📈 ${n}/${a+b}</span>`;}
+function lnk238(id,n,old){const x=ix238().l.find(y=>y.id===id);return x&&x.ok?`<a class="lnk" data-lc238="${esc(id)}" data-tip="Click: the building, its ledger and what is left">${esc(n)}</a>${lcn238(x)}`:`<a class="lnk" ${old}>${esc(n)}</a>`;}
+function lcn238(x){const n=lc238(x).n,[a,b]=ln238(x);return ` <a class="cn238 lnk" data-la239="${esc(x.id)}" data-tip="${n} of ${a+b} things are running here. Click: all of them">📈 ${n}/${a+b}</a>`;}
 /* a click on a branch icon, wherever it stands on the page */
 function open238(key){const [h,s]=key.split("|");G.ui.h45=h;G.ui.b45=G.ui.b45||{};G.ui.b45[h]=s;G.ui.bo238=1;BP238=0;renderPage("ops");}
 document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest(".br105 [data-b45],.bp238 [data-b45]");if(!t||MAPWIN)return;e.stopPropagation();e.preventDefault();open238(t.dataset.b45);},true);
-document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-cg238],[data-sp238],[data-fl238],[data-hd238],[data-ep238],[data-bk238]");if(!t||typeof G==="undefined"||!G)return;const d=t.dataset;
+document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-cg238],[data-fl238],[data-hd238],[data-ep238],[data-bk238]");if(!t||typeof G==="undefined"||!G)return;const d=t.dataset;
 	if(d.bk238){G.ui.bo238=0;renderPage("ops");return;}if(d.ep238){manage("ops","Estate");return;}if(d.hd238){act238(d.hd238);return;}
-	if(d.cg238){const [s,i]=d.cg238.split("|"),no=cgNo238(s,+i);if(no)toast(no);else cgGo238(s,+i);return;}
-	if(d.sp238){const [s,i]=d.sp238.split("|"),no=spNo238(s,+i);if(no)toast(no);else spGo238(s,+i);return;}
+	if(d.cg238){const [s,i]=d.cg238.split("|"),no=cgNo238(s,+i);if(no)toast(no);else if(cgGo238(s,+i))re239();return;}
 	if(d.fl238&&!flGo238(d.fl238))toast("You are short of money.");});
-document.addEventListener("change",e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.ct238)return;G.ui.ct238=G.ui.ct238||{};G.ui.ct238[t.dataset.ct238]=t.value;renderPage("ops");});
-DEAL72.push(["[data-cg238]",b=>{const [s,i]=b.dataset.cg238.split("|"),B=BR238[s]&&BR238[s].c[+i];if(!B||cgNo238(s,+i))return null;const C=CT238[B[0]],v=cgCost238(s,+i);return {ic:B[1],kick:"A CAMPAIGN",title:B[2],who:bn238(s)+" in "+cgCity238(s),lines:[["The campaign",v]],pay:v,tiles:[["Ready in",C.d+" days"],["The name","+"+C.k],["Sales","+"+Math.round(C.rev*100)+"%, "+C.mo+" months"]],ok:"START"};}],
-	["[data-sp238]",b=>{const [s,i]=b.dataset.sp238.split("|"),B=BR238[s]&&BR238[s].s[+i];if(!B||spNo238(s,+i))return null;const v=spCost238(s);return {ic:B[0],kick:"WHAT WE ARE KNOWN FOR",title:B[1],who:bn238(s),lines:[["The change in every building",v]],pay:v,tiles:[["For","all buildings, the next ones too"],["To change it later","twice the price"]],ok:"CHOOSE"};}],
+document.addEventListener("change",e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.ct238)return;G.ui.ct238=G.ui.ct238||{};G.ui.ct238[t.dataset.ct238]=t.value;renderPage("ops");re239();});
+DEAL72.push(["[data-cg238]",b=>{const [s,i]=b.dataset.cg238.split("|"),C=cg239(s)[+i];if(!C||cgNo238(s,+i))return null;const v=cgCost238(s,+i),D=GD239[C.k];return {ic:C.ic,kick:D?"A GOOD DEED":"A CAMPAIGN",title:C.n,who:bn238(s)+" in "+cgCity238(s),lines:[["The campaign",v]],pay:v,tiles:[["Ready in",C.d+" days"],["The name","+"+C.K],D?[D[1],C.k==="gp"?`the heat −${C.z*10}%`:C.k==="gs"?`the street name +${C.z}`:D[3]]:["Sales","+"+Math.round(C.rev*100)+"%, "+C.mo+" months"]],ok:"START"};}],
 	["[data-fl238]",b=>{const x=ix238().l.find(y=>y.id===b.dataset.fl238);if(!x||!can238(flCost238(x.spec)))return null;const v=flCost238(x.spec);return {ic:"👑",kick:"THE FLAGSHIP",title:x.n.split(" — ")[0],who:bn238(x.spec)+" in "+x.city,lines:[["The rebuilding",v]],pay:v,tiles:[["Build time",V238.fl.days+" days"],["Sales","+"+Math.round(V238.fl.rev*100)+"% for good"],["The name","+"+V238.fl.k]],ok:"BUILD"};}]);
 /* ---------- 🏆 every branch, the best first: a button beside NUMBERS ---------- */
 let BP238=0,BS238="net";
@@ -47690,14 +47638,15 @@ document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest||MAPWIN
 	if(BP238&&!t.closest(".bp238,#modal,#tip,#hc53"))show238(0);},true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&BP238&&!$("#modal").classList.contains("on"))show238(0);});
 /* ---------- the buying window ---------- */
-const days238=S=>v10Days(S);
+const days238=(S,c)=>{const n=v10Days(S);return c&&S.k!=="farm"&&gd239("gg",c)?Math.ceil(n*.8):n;};
 const pic238=(key,cls)=>key&&HAVE181[key]===1?`<img class="${cls||""}" alt="" draggable="false" src="${url181(key)}">`:"";
 function yrs238(m){return !m?"never, as it stands":m<12?m+" months":`${Math.floor(m/12)} year${m<24?"":"s"}${m%12?" "+m%12+" mo":""}`;}
-/* the ledger of a branch: what it brings in and what it needs, in its own words */
-function ledger238(S,m,x35){const L=BR238[S.id],C=L||LG238[S.k]||LG238._,sec=(m.sec||0)+(x35||0),run=m.cost-(m.sec||0),part=(A,t)=>{let r=t;return A.map((a,i)=>{const v=i===A.length-1?r:Math.round(t*a[1]/100);r-=v;return [a[0],v];});},row=(a,v)=>`<div><span>${esc(a)}</span><b>${typeof v==="number"?money(v):v}</b></div>`;
-	const inn=L?part(L.i,m.rev).map(x=>row(x[0],x[1])).join(""):S.yld?row("The harvest, to the labs and warehouses",S.yld+" kg")+row("Land, drying and trucks for other growers","from month "+FV238.at+", up to "+money(S.oh*FV238.part*FV238.max)):row(S.k==="safe"?"No till: a place to sleep and to hide the stash":"No till: the corner crews of this house bring the money","—");
-	const lab=S.k==="lab"?row("And from the back room","product, by the kilo"):S.k==="wh"?row("And behind the cold rooms","space for our own cargo"):"";
-	return `<div class="lg238"><div class="in"><h4>📥 BRINGS IN EVERY MONTH</h4>${inn}${lab}<div class="sm"><span>${S.yld?"HARVEST":"SALES"}</span><b>${m.rev?money(m.rev):S.yld?S.yld+" kg":"—"}</b></div></div><div class="out"><h4>📤 NEEDS EVERY MONTH</h4>${part(C.o,run).map(x=>row(x[0],x[1])).join("")}${sec?row("🛡️ The guards",sec):""}<div class="sm"><span>COSTS</span><b>${money(m.cost+(x35||0))}</b></div></div></div>`;}
+/* the ledger of a branch: what it brings in and what it needs, in its own words; everything we add (activities, specialities, a campaign, upgrades, wages) is ONE line a side with the list on hover, so the ledger never grows (v239, in place) */
+function ledger238(S,m,x35){const L=BR238[S.id],C=L||LG238[S.k]||LG238._,k9=m.k9||0,sec=(m.sec||0)+(x35||0),X=xl239(S,m),run=m.cost-(m.sec||0)-k9-X.out.reduce((t,x)=>t+x[1],0),bas=m.rev-X.inn.reduce((t,x)=>t+x[1],0),part=(A,t)=>{let r=t;return A.map((a,i)=>{const v=i===A.length-1?r:Math.round(t*a[1]/100);r-=v;return [a[0],v];});},row=(a,v,x)=>`<div${x?' class="x239"':""}><span>${esc(a)}</span><b>${typeof v==="number"?mn239(v):v}</b></div>`;
+	const inn=L?part(L.i,bas).map(x=>row(x[0],x[1])).join("")+add239(X.inn,row,"➕ Added on top"):S.yld?row("The harvest, to the labs and warehouses",S.yld+" kg")+row("Land, drying and trucks for other growers","from month "+FV238.at+", up to "+money(S.oh*FV238.part*FV238.max)):row(S.k==="safe"?"No till: a place to sleep and to hide the stash":"No till: the corner crews of this house bring the money","—");
+	const lab=S.k==="lab"?row("And from the back room","product, by the kilo"):S.k==="wh"?row("And behind the cold rooms","space for our own cargo"):"",cost=m.cost+(x35||0),net=m.rev-cost;
+	return `<div class="lg238"><div class="in"><h4>📥 BRINGS IN EVERY MONTH</h4>${inn}${lab}<div class="sm"><span>${S.yld?"HARVEST":"SALES"}</span><b>${m.rev?money(m.rev):S.yld?S.yld+" kg":"—"}</b></div></div><div class="out"><h4>📤 NEEDS EVERY MONTH</h4>${part(C.o,run).map(x=>row(x[0],x[1])).join("")}${sec?row("🛡️ The guards",sec):""}${L?add239(X.out.concat(k9?[["🏷️ The specialities",k9]]:[]),row,"➕ Costs added on top"):""}<div class="sm"><span>COSTS</span><b>${money(cost)}</b></div></div>
+		<div class="tl239 ${net<0?"dn":"up"}"><span>${m.rev?net<0?"TOTAL LOSS A MONTH":"TOTAL PROFIT A MONTH":"COSTS A MONTH"}${L?`<small>activities ${mo239(X.act)}, specialities ${mo239(X.sp)}: all counted</small>`:""}</span><b>${money(Math.abs(net))}</b></div></div>`;}
 /* the first year, month by month: the expected sales, the best and the worst that can happen */
 function year238(S,m){if(!m||!m.ex)return "";const mx=Math.max(...m.hi),H=190,y=v=>Math.round(v/mx*H),lo=m.ex.indexOf(Math.min(...m.ex)),nm=i=>["1st","2nd","3rd"][i]||(i+1)+"th",C=[["cur","🎉"],["ste","🏪"],["slo","🌫️"]].filter(c=>m.C[c[0]]>.005);
 	return `<div class="yr238"><h4>📈 SALES IN THE FIRST YEAR · ABOUT ${money(m.yrev)}</h4><div class="yb238" style="height:${H+40}px">${m.ex.map((v,i)=>`<div data-tip="${esc(`${nm(i)} month: about ${money(v)} in sales, ${m.nt[i]<0?"−":""}${money(Math.abs(m.nt[i]))} ${m.nt[i]<0?"lost":"left"}.`+(m.hi[i]-m.lo[i]>1?` Between ${money(m.lo[i])} and ${money(m.hi[i])}.`:""))}">${i===0||i===lo||i===11?`<b style="bottom:${Math.max(y(m.hi[i]),y(v))+22}px">${money(v)}</b>`:""}<i style="height:${y(v)}px"></i>${m.hi[i]-m.lo[i]>1?`<u style="bottom:${y(m.lo[i])+18}px;height:${Math.max(2,y(m.hi[i])-y(m.lo[i]))}px"></u>`:""}<em>${i+1}</em></div>`).join("")}</div>
@@ -47706,10 +47655,10 @@ function why238(m){return m&&m.P&&m.P.length?`<div class="wy238">${m.P.slice().s
 /* the best places, one click each */
 function best4_238(BEST,pl){return BEST.length>1?`<div class="bs238"><b>📍 BEST PLACES</b>${BEST.slice(0,4).map(b=>`<button data-bl238="${esc(b.x.id)}" class="${pl&&pl.id===b.x.id?"on":""}">${esc(b.x.n)}<small>${esc(b.x.city&&b.x.city!==b.x.n?b.x.city:"")}</small><em class="${b.m.net<0?"bad":"ok"}">${money(b.m.net)}</em></button>`).join("")}</div>`:"";}
 /* low right: the total, then BUILD or CANCEL */
-function total238(S,m,cost,x35){const d=days238(S),net=m.net-(x35||0),R=(a,b,c)=>`<div class="${c||""}"><span>${a}</span><b>${b}</b></div>`;return `<div class="tt238"><div class="pr"><span>TOTAL</span><b>${cost==null?"no place yet":money(cost)}</b></div>${R("⏳ Build time",d+" days")}${cost==null?"":R("Opens",fmtDate(Math.floor(G.t)+d,1))}
-		${S.rev?R("Sales a month",money(m.rev))+R("Costs a month","−"+money(m.cost+(x35||0)))+R(net<0?"LOST A MONTH":"LEFT A MONTH",money(Math.abs(net)),"big "+(net<0?"dn":"up"))+(m.year!=null?R("First year",(m.year-(x35||0)*12<0?"−":"")+money(Math.abs(m.year-(x35||0)*12)))+R("Paid back in",yrs238(m.back)):"")+(m.fd&&net>0?R("Of it to the board",money(Math.round(net*m.fd))):""):R("Costs a month","−"+money(m.cost+(x35||0)),"big")}</div>`;}
+function total238(S,m,cost,x35){const d=days238(S,m&&m.city),net=m.net-(x35||0),R=(a,b,c)=>`<div class="${c||""}"><span>${a}</span><b>${b}</b></div>`;return `<div class="tt238"><div class="pr"><span>TOTAL</span><b>${cost==null?"no place yet":money(cost)}</b></div>${R("⏳ Build time",d+" days")}${cost==null?"":R("Opens",fmtDate(Math.floor(G.t)+d,1))}
+		${S.rev?R(net<0?"LOST A MONTH":"LEFT A MONTH",money(Math.abs(net)),"big "+(net<0?"dn":"up"))+(m.year!=null?R("First year",(m.year-(x35||0)*12<0?"−":"")+money(Math.abs(m.year-(x35||0)*12)))+R("Paid back in",yrs238(m.back)):"")+(m.fd&&net>0?R("Of it to the board",money(Math.round(net*m.fd))):""):R("Costs a month","−"+money(m.cost+(x35||0)),"big")}</div>`;}
 /* the rail of the file: the way back, the papers, the total, BUILD, CANCEL */
-{const _a=apply114;apply114=function(P){const r=_a.apply(this,arguments);try{if(P&&P.dataset&&P.dataset.f114==="buy"&&!P.dataset.d238){P.dataset.d238="1";const rl=P.querySelector(".rl114"),tt=P.querySelector(".tt238"),g=P.querySelector("#bxG"),c=P.querySelector("#bxC"),f=P.querySelector(":scope > .foot");if(rl&&tt&&g){rl.classList.add("rl238");rl.appendChild(tt);const rn=P.querySelector("#rn45");if(rn)rl.appendChild(rn);rl.appendChild(g);if(c){c.classList.add("bt114");rl.appendChild(c);}if(f)f.style.display="none";try{fit114(P);}catch(e){}}}}catch(e){console.warn("v238",e);}return r;};}
+{const _a=apply114;apply114=function(P){const r=_a.apply(this,arguments);try{if(P&&P.dataset&&P.dataset.f114==="buy"&&!P.dataset.d238){P.dataset.d238="1";const rl=P.querySelector(".rl114"),tt=P.querySelector(".tt238"),g=P.querySelector("#bxG"),c=P.querySelector("#bxC"),f=P.querySelector(":scope > .foot");if(rl&&tt&&g){rl.classList.add("rl238");rl.appendChild(tt);rail239(rl,(P.dataset.who32||"").replace(/^b35:/,""),"");const rn=P.querySelector("#rn45");if(rn)rl.appendChild(rn);rl.appendChild(g);if(c){c.classList.add("bt114");rl.appendChild(c);}if(f)f.style.display="none";try{fit114(P);}catch(e){}}}}catch(e){console.warn("v238",e);}return r;};}
 document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-kb238]");if(t)kindPop104(t.dataset.kb238);});
 /* step one: every building of a kind for one place, from small to large */
 function kind238(k,pl0){const K=KORD35.find(x=>x[0]===k);if(!K)return;const o={S:0,M:1,L:2},L=SPECS.filter(S=>S.k===k).sort((a,b)=>(o[a.s]||0)-(o[b.s]||0)||cost104(a)-cost104(b)),PS={},all=new Map();L.forEach(S=>{PS[S.id]=places35(S);PS[S.id].forEach(x=>{if(!all.has(x.id))all.set(x.id,{id:x.id,n:x.n,city:x.city});});});
@@ -47746,7 +47695,7 @@ const LO238={
 	cuts:["📬 The week's cuts in every letterbox","🌭 Free sausage at the counter","🪟 A new window with marble","📒 The regulars' book","🔥 A Sunday over the coals","🧊 A better cold room","🚲 Meat to your door every Friday","🏷️ The freezer goes at half price","📖 The same cuts, the same names","🟥 The same tiles and aprons","🌙 Open after work","💵 Cheap cuts every day"],
 	saints:["📬 A card for every parish","🕯️ A candle with every statue","🪟 A saint in the window, lit at night","⛪ The parish list","🎺 The street procession stops here","🔨 A workshop behind the shop","🎁 The baptism register","🏷️ Last year's saints at half price","📖 The same catalogue","🟦 The same blue and gold","🌙 Open after evening mass","💵 Small medals for small money"],
 	pace:["📬 A quiet card at the hospitals","🕊️ A free talk on the last wishes","🪦 A new front with a garden","📋 Pay in small parts, for later","🎼 An evening of remembrance","🚗 Two newer cars","💐 Our own flower girl","🏷️ A plain farewell at half price","🕯️ A chapel for a hundred people","🎖️ The farewell of a famous man","🌳 The memorial garden","🏥 The contract with the hospital","📖 The same service, word for word","⬛ The same black cars","🌙 Someone answers all night","💵 The simple funeral","📇 One family file for all houses","🌹 Only fresh flowers"],
-	silk:["📬 An invitation in cream paper","🎀 Gift wrapping for free","🪞 New lights and mirrors","📒 The private client list","👠 An evening for invited guests","✂️ A better sewing room","💌 A parcel every season","🏷️ The end of the collection","🛋️ A second fitting room","📸 A star wears it on a magazine cover","🏛️ The corner window","🎁 The contract with the wedding house","📖 The same collection everywhere","🟥 The same red box","🌙 Late opening on Thursday","💵 A small line for small money","💳 One client card for all boutiques","🧵 Only silk from Como"],
+	silk:["📬 An invitation in cream paper","🍾 A glass on the house","🪞 New lights and mirrors","📒 The private guest list","🎷 An evening for invited guests","🛋️ Deeper sofas, thicker curtains","💌 A card on every birthday","🏷️ The quiet Monday at half price","🚪 A second private room","📸 A star is seen leaving at three","🏛️ The entrance on the boulevard","🎁 The bachelors' evenings","📖 The same list of bottles everywhere","🟥 The same red door","🌙 Open until five","💵 A small bottle for small money","💳 One guest card for all houses","🥃 Only bottles older than twelve"],
 	club:["📬 Names on the list","🍸 The first drink is ours","💡 New lights over the floor","🎟️ The members' key","🎧 A night with a known DJ","🧊 A better bar","🛋️ Fixed tables for fixed guests","🏷️ Free entry before midnight","🕺 A second floor","🎤 A star sings one night","🗼 The roof with the red letters","🏢 The contract with the record house","📖 The same list of drinks","⬛ The same door, the same suits","🌙 Open until six","💵 Cheap nights in the week","💳 One members' card for all clubs","🥃 Only the good bottles"],
 	hotel:["📬 A letter to the travel offices","🥂 A bottle in the room","🚪 A new front with a canopy","🗝️ The guest book remembers","🎷 A Sunday with jazz in the lobby","🧺 Our own laundry","🛎️ A house car for regular guests","🏷️ Three nights for two","🍽️ A restaurant on the ground floor","🎬 A film crew stays a month","🏊 The roof with the pool","✈️ The contract with the airline","📖 The same breakfast everywhere","🟫 The same rooms, the same scent","🌙 The kitchen never closes","💵 Rooms for small money","💳 One guest card for all hotels","🛏️ Only the best linen"],
 	atel:["📬 A cloth sample by post","🧥 A free fitting","🪟 A wooden front with gold letters","📏 Your measures, kept for life","🍷 An evening among the cloth","🧵 A better cutting table","🤵 A new suit every season","🏷️ Last season's cloth","📖 The same cut everywhere","🟫 The same label in every suit","🌙 Fittings after dinner","💵 The plain suit"],
@@ -47798,7 +47747,7 @@ const pc238=v=>(v<0?"−":"+")+(Math.round(Math.abs(v)*1000)/10)+"%",g1238=v=>(v
 /* what a part of the sales is worth here in a month */
 const wo238=(x,v,c,m)=>{const S=spec238(x.spec),b=mon238(x),r=b.r0||S.rev;return Math.round(r*v*(1-V238.flow)+r*(c||0)-r*(m||0));};
 function lt238(x,i){const k=LK238[i],a=[];if(k.v)a.push(`sales ${pc238(k.v)}${k.t==="s"||k.t==="e"?` for ${k.d} days`:""}`);if(k.after)a.push(`then ${pc238(k.after)} for ${k.d} days`);if(k.c)a.push(`costs −${Math.round(k.c*100)}% of the sales`);if(k.k)a.push(`the name +${k.k}`);if(k.g)a.push(`the name +${k.g} a month`);if(k.t==="l")a.push(`${k.d} days to build`);if(k.t==="e")a.push(`in ${LX238.prep} days, ${Math.round(k.bad*(br35(x.spec).mgr?.75:1)*100)}% chance it falls flat`);return a.join(" · ");}
-function loc238(id,back){const x=ix238().l.find(y=>y.id===id);if(!x)return;if(!x.ok){openLocation(id);return;}const S=spec238(x.spec),m=see238(x),L=loR238(id)||{on:{},l:{},p:{},b:[],e:[],r:{}},[no,ns]=ln238(x),z=sz238(x),q=lc238(x),k=k238(x.spec,x.city),key=pick181(bChain181({spec:S.id,k:S.k}));
+function loc238(id,back){const x=ix238().l.find(y=>y.id===id);if(!x)return;if(!x.ok){file239(id);return;}const S=spec238(x.spec),m=see238(x),L=loR238(id)||{on:{},l:{},p:{},b:[],e:[],r:{}},[no,ns]=ln238(x),z=sz238(x),q=lc238(x),k=k238(x.spec,x.city),key=pick181(bChain181({spec:S.id,k:S.k}));
 	const card=i=>{const K=LK238[i],[ic,n]=lw238(x.spec,i),why=loNo238(x,i),e=L.e.find(y=>y.i===i),b=L.b.find(y=>y.i===i&&y.v>0&&y.z>G.t),up=K.t==="p"&&L.p[i]||K.t==="l"&&L.l[i]&&L.l[i]<=G.t,on=e||b||up||K.t==="l"&&L.l[i],w=wo238(x,K.v||0,K.c||0);
 		return `<div class="cg238${on?" on":""}"><i>${ic}</i><div><b>${esc(n)}</b><em>${lt238(x,i)}${w?` · ${w<0?"−":"+"}${money(Math.abs(w))} a month`:""}</em></div>${on?`<span class="st238">${up?(K.t==="p"?"RUNS BY ITSELF":"IT STANDS"):e?"ON "+fmtDate(e.d,1):b?"UNTIL "+fmtDate(b.z,1):"READY "+fmtDate(L.l[i],1)}</span>`:`<button class="buy ${why?"r":"g"}" data-lo238="${esc(id)}|${i}"${why?` data-tip="${esc(why)}"`:""}>START ${money(loC238(x,i))}</button>`}</div>`;};
 	const col=(t,ic,n,ks)=>{const I=LK238.map((K,i)=>i).filter(i=>i<no&&ks.includes(LK238[i].t));return `<div><h4>${ic} ${t} · ${I.length}</h4>${I.map(card).join("")}</div>`;};
@@ -47806,13 +47755,13 @@ function loc238(id,back){const x=ix238().l.find(y=>y.id===id);if(!x)return;if(!x
 		return `<div class="cg238 sw238${on?" on":""}"><button class="tg238" role="switch" aria-checked="${on}" data-sw238="${esc(id)}|${i}" data-tip="${on?"Click: off":"Click: on"}"><i></i><u>${on?"ON":"OFF"}</u></button><div><b>${ic} ${esc(n)}</b><em>${W.v?`sales ${pc238(W.v)} · `:""}costs ${money(Math.round((m.r0||S.rev)*W.m))} a month · the name ${g1238(W.g)} a month · ${g<0?"−":"+"}${money(Math.abs(g))} a month in all</em>${w.o||w.og?`<em class="sh238">🔗 ${W.n?`On in ${W.n} other place${W.n>1?"s":""}: it counts here too`:"Stronger with every other place that has it on"}</em>`:""}</div>${peers&&(w.o||w.og)?`<button class="btn62" data-sw238="${esc(id)}|${i}|all">ON EVERYWHERE</button>`:""}</div>`;}).join("");
 	const more=z<2?LN238[z+1]:null,tile=(a,b,c)=>`<div class="tl238"><small>${a}</small><b class="${c||""}">${b}</b></div>`;
 	const body=`<div class="pc238"><div class="ph238">${pic238(key)||`<i>${S.ic}</i>`}</div><div class="tls238">${tile("SALES A MONTH",money(m.rev))}${tile("COSTS A MONTH","−"+money(m.cost))}${tile(m.net<0?"LOST A MONTH":"LEFT A MONTH",money(Math.abs(m.net)),m.net<0?"dn":"up")}${tile("THE NAME IN "+esc(x.city.toUpperCase()),Math.round(k))}${tile("THIS PLACE ADDS TO SALES",pc238(q.v),q.v<0?"dn":"up")}${tile("TO THE NAME, A MONTH",g1238(q.g),q.g<0?"dn":"up")}</div>
-			${more?`<p class="gr238">👑 As the flagship of ${esc(x.city)} it opens ${more[0]-no} more options and ${more[1]-ns} more switches.</p>`:""}<div class="bt238">${btn62("🏢 The building file","","",`data-lf238="${esc(id)}"`)}${btn62("📍 On the map","","",`data-lm238="${esc(x.dist)}"`)}${btn62("‹ "+esc(bn238(x.spec)),"","",`data-lb238="${hOf35(x.spec).id}|${x.spec}"`)}</div></div>
+			${more?`<p class="gr238">👑 As the flagship of ${esc(x.city)} it opens ${more[0]-no} more options and ${more[1]-ns} more switches.</p>`:""}<div class="bt238">${btn62("📍 On the map","","",`data-lm238="${esc(x.dist)}"`)}${btn62("‹ "+esc(bn238(x.spec)),"","",`data-lb238="${hOf35(x.spec).id}|${x.spec}"`)}</div></div>
 		<div class="op238"><div class="c3-238">${col("SHORT TERM","⏱️",no,["s","e"])}${col("LONG TERM","🏗️",no,["l"])}${col("RUNS BY ITSELF","🔁",no,["p"])}</div><h4>🔘 ON AND OFF · ${ns}</h4><div class="sg238">${sws}</div></div>`;
-	pop62("loc238:"+id,{ic:S.ic,kick:`${LS238[z]} · ${no} OPTIONS · ${ns} SWITCHES`,title:`${esc(x.n)} · ${esc((findPlace(x.dist)||{}).n||x.city)}`,body,w:1880,cls:"lp238",right:ii(HOWL238)},!!back);}
+	pop62("loc238:"+id,{ic:S.ic,kick:`${LS238[z]} · ${no} OPTIONS · ${ns} SWITCHES`,title:`${esc(x.n)} · ${esc((findPlace(x.dist)||{}).n||x.city)}`,body,w:1880,cls:"lp238",right:tabs239(id,"loc")+ii(HOWL238)},!!back);}
 const HOWL238="WHAT ONE PLACE CAN DO\nThe number of options grows with the building: small 4 and 2 switches, medium 8 and 4, large 12 and 6. The flagship of a city counts as one size larger.\nShort term: paid once, works some weeks, then the street needs 90 days of rest. A small building runs one at a time, a medium two, a large three. An evening with a date can fall flat (a manager makes that less likely).\nLong term: built once, one work at a time, and it stays for good. Runs by itself: paid once, it works every month without you.\nOn and off: no price to start, a part of the sales every month. The same menu, the same look and the shared card get stronger with every other place of the branch that has them on (five at most): people who know one place know them all.";
 const re238=id=>{const p=$("#modal > .lp238");if(p)loc238(id,1);};
-document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-lo238],[data-sw238],[data-lf238],[data-lm238],[data-lb238],[data-lc238]");if(!t||typeof G==="undefined"||!G)return;const d=t.dataset;
-	if(d.lc238){e.preventDefault();loc238(d.lc238);return;}if(d.lf238){openLocation(d.lf238);return;}if(d.lm238){$("#modal").classList.remove("on");showOnMap(d.lm238);return;}if(d.lb238){$("#modal").classList.remove("on");manage("ops","Holdings");open238(d.lb238);return;}
+document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-lo238],[data-sw238],[data-lm238],[data-lb238],[data-lc238]");if(!t||typeof G==="undefined"||!G)return;const d=t.dataset;
+	if(d.lc238){e.preventDefault();file239(d.lc238);return;}if(d.lm238){$("#modal").classList.remove("on");showOnMap(d.lm238);return;}if(d.lb238){$("#modal").classList.remove("on");manage("ops","Holdings");open238(d.lb238);return;}
 	const [id,i,all]=(d.lo238||d.sw238).split("|");if(d.sw238){swGo238(id,+i,all);re238(id);return;}
 	const no=loNo238(ix238().l.find(y=>y.id===id),+i);if(no)toast(no);else if(loGo238(id,+i))re238(id);});
 DEAL72.push(["[data-lo238]",b=>{const [id,i]=b.dataset.lo238.split("|"),x=ix238().l.find(y=>y.id===id);if(!x||loNo238(x,+i))return null;const K=LK238[i],[ic,n]=lw238(x.spec,+i),v=loC238(x,+i),w=wo238(x,K.v||0,K.c||0);return {ic,kick:{s:"SHORT TERM",e:"SHORT TERM",l:"LONG TERM",p:"RUNS BY ITSELF"}[K.t],title:n,who:x.n+", "+x.city,lines:[["The price",v]],pay:v,tiles:[["A month more",(w<0?"−":"+")+money(Math.abs(w))],["The name",K.k?"+"+K.k:K.g?"+"+K.g+" a month":"—"],["How long",K.t==="l"?K.d+" days to build":K.t==="p"?"for good":K.d+" days"]],ok:"START"};}]);
@@ -47824,8 +47773,578 @@ function fsv238(o){if(!o||o.k!=="farm"||!v10Ready(o)||!o.ready&&o.ready!==0||(ty
 {const _m=monthlyBuildings;monthlyBuildings=function(){const r=_m.apply(this,arguments);try{if(!Array.isArray(r))return r;const v=(G.own||[]).reduce((t,o)=>t+fsv238(o).v,0);if(v){G.cash+=v;r[0]+=v;if(G.v36&&G.v36.cur&&G.v36.cur.inc)G.v36.cur.inc.bld=(G.v36.cur.inc.bld||0)+v;}}catch(e){console.warn("v238",e);}return r;};}
 {const _m=month39b;month39b=function(o){const r=_m.apply(this,arguments);try{const f=fsv238(o);if(f.n){r.rows.push(["🤝 Works for "+f.who.join(", "),f.v,1]);r.net+=f.v;}}catch(e){}return r;};}
 /* the building file leads here, on both windows */
-["bf","piz"].forEach(k=>{const _s=SPEC114[k];SPEC114[k]=function(P,a){const S=_s.apply(this,arguments);try{const id=String((a||[])[0]||""),x=S&&ix238().l.find(y=>y.id===id||y.id==="home:"+id);if(x&&x.ok){const [n,s]=ln238(x);S.extra=(S.extra||[]).concat({ic:"📈",t:"Make it earn more",s:`${n} options, ${s} switches for this place`,fn:()=>{if(MAPWIN){post(window.opener,{gg:"cmd",c:"loc238",a:[x.id]});toast("Opened on the management screen.");}else loc238(x.id);}});}}catch(e){console.warn("v238",e);}return S;};});
+SPEC114.cuts=function(P){return cuts239(P);};KIND114.push(["cuts",".nc43"]);
+["bf","piz","cuts"].forEach(k=>{const _s=SPEC114[k];SPEC114[k]=function(P,a){const S=_s.apply(this,arguments);try{const id=k==="cuts"?"nc43":String((a||[])[0]||""),x=S&&ix238().l.find(y=>y.id===id||y.id==="home:"+id);const bo=S&&!(x&&x.ok)&&own38(id);if(x&&x.ok||bo){const lb=document.createElement("div");lb.className="lb239";lb.innerHTML=bo?plain239(bo):ledger238(spec238(x.spec),own239(x));S.main=[lb].concat(S.main||[]);P._b239=bo?bo.id:x.id;}}catch(e){console.warn("v238",e);}return S;};});
 /* ===================== end v238 ===================== */
+/* ===================== v239 (Session 117): the campaigns and the specialities =====================
+   The owner: "the larger the more options … for small at least 5 possible campaigns and for large at least 20 then specialities for small at least 10 (can be clicked on to stay on and so
+   the cost recurs every month) and for large at least 30", "add also a good deed but for response units like police, firefight, hospital … (at least 10 total, 5 feasts and the rest spreaded)",
+   "poultry stops out specializing on pork … it just gives the profits from that a boost", "here you can click x amount together", "for silk vice focus on low, medium, high en escorting
+   and maybe different kinds of liquor or girl etniciy from continents also" (answered with the nights of the world: a night is sorted by its music, its drinks and its show, never a person),
+   "in the pop ups of the pages do some special dynamic things that look awesome and kind of flicker or fade".
+   1. CA239 = the campaigns: "kind + size (1 small … 3 large) + * (opens later)|sign|name|what we do|it worked|it fell flat". The first three of a branch are those of v238 (a save knows them by number).
+      Kinds: fest, ads, card, star, and six good deeds: gp police, gf fire brigade, gh hospital, gg the government, gn the neighbourhood, gs the street (GD239: each leaves its own bonus).
+   2. SA239 = the specialities: "# GROUP|one" (one stops the others) or "# GROUP" (several together, MIX239 by size), then "sign name:where it pays"; * = opens later.
+      A speciality is a switch for the whole branch: it costs a part of the normal sales every month in every open building and raises what that product sells, by the place (tag239).
+   3. What opens later comes with the name: a fifth of the rest at every stage from CITY to WORLD (open239).
+   State G.v239 {on {spec: {i: day}}, fr {spec: free until}, gd [{k, s, c, d}]}; numbers V239 [PROPOSED]. The old speciality of v238 becomes a switch that is on, three months free. */
+const V239={mix:{v:.03,m:.003},one:{v:.08,m:.008},max:.32,mixN:{S:3,M:5,L:8},free:90,sz:[0,.5,1,2],szk:[0,.65,1,1.5],szr:[0,.7,1,1.4],szd:[0,.6,1,1.6]};
+const CA239={
+piz:`fest2|🍕|The longest pizza|One pizza down the whole block, a slice for anyone who stops.|They ran out of street before they ran out of dough.|It rained on forty metres of dough.
+ads2|🛵|Free delivery month|Red scooters all over the city, no charge at the door.|Every fridge in the city has our number on it.|The scooters got lost and the pizza got cold.
+gn2|🏫|Friday in the schools|The ovens on a truck, lunch for the kids of the poorest school.|The mothers now eat where the kids ate.|The school board sent the truck home.
+gf1|🚒|Pizza for the night shift|Every fire station gets twenty hot boxes at midnight.
+card1|🧾|The tenth one is on us|A paper card with ten little ovens to stamp.
+gs2*|🍲|A slice for whoever is hungry|After ten nobody at the back door pays.
+star2*|⚽|The champion's own pizza|The striker makes one, burns it and signs the box.`,
+cuts:`fest2|🔥|Fire in the yard|Two whole pigs over the coals behind the shop.|The smoke did the advertising, for ten blocks.|The fire brigade ate first, and closed the yard.
+card2|📒|Nonna's little book|Regulars pay at the end of the month and get the good cut.|Nobody in the book buys meat anywhere else.|Half the book moved house.
+star2|🔪|The butcher on television|A cooking show films a whole week in the shop.|The host cried over the ragù. The city saw it.|They cut everything but his argument with a customer.
+gs2|🥘|The Sunday pot|A pot of ragù on the corner, a bowl for anyone.
+gh1|🏥|Broth for the ward|Good bones and slow broth for the hospital kitchen.
+gp2*|🚓|The precinct barbecue|Ribs for the day shift, sausages for the night shift.`,
+saints:`fest2|🎺|The saint in the street|A procession with our statue on forty shoulders.|Old women threw roses. Young men bought medals.|The band and the saint took different streets.
+gn2|⛪|A saint for the poor parish|We restore a broken altar and ask for nothing.|The priest says our name from the pulpit.|The bishop's office asked who paid.
+ads1|🕯️|A candle for your dead|A window full of names all through November.|The queue went round the corner, very quietly.|Somebody opened the door and the wind did the rest.
+gf1|🚒|Saint Florian for every station|The patron of the fire brigade, carved, over every garage door.
+card2|📿|A saint for every name|Your saint, your birthday, a card with the date.
+star3*|🎨|The blessed statue|Our Mary goes to Rome and comes back with a blessing.`,
+pace:`card2|📜|Paid while you live|A small sum every month, and nobody in the family worries.|Whole streets have their plot now.|People did not like the salesman's smile.
+gs2|🌹|Nobody buried alone|We bury the city's forgotten with a priest and a flower.|The mayor came to one and took off his hat.|The paper asked why the undertaker is so generous.
+ads2|🚘|Four white horses|The old carriage through the main street, every Sunday.|Everybody wants to leave like that.|One horse stopped for an hour before the town hall.
+fest2|🕯️|The night of all souls|A thousand candles between the graves, and soup at the gate.
+fest1|🎻|A concert for the dead|A string quartet in the chapel, free for the families.
+fest3|💐|The day of flowers|Every grave in the city gets a flower, on us.
+gp2|🚓|Fallen in the line of duty|We bury every officer with honours and send no bill.
+gh1|🏥|The quiet room|A room in the hospital where a family can sit down and cry.
+gg2|🏛️|The old cemetery wall|The city's oldest wall, rebuilt stone by stone.
+gn1|🌳|A bench under the cypress|Forty benches for widows with tired feet.
+gf2*|🚒|The widows' fund|Money for the families of firemen who did not come home.
+star3*|🎖️|The general's farewell|A state funeral, live on every channel, by us.`,
+silk:`fest2|💃|A night of silk|Velvet, champagne, a small orchestra, no cameras.|The cameras stood outside. That was better.|The lights went out in the second minute.
+star3|🎬|The actress at the corner table|One premiere, one table, one very good photograph.|The table was named after her. So was the drink.|She wore a hat all evening.
+card2|🗝️|The key to the back room|A small gold key for a hundred good customers.|People ask each other to see the key.|Two hundred keys turned up.
+fest3|🎭|The masked anniversary|Everyone in a mask, one waltz at midnight, no names.
+fest1|🍾|The hour of bubbles|Every bottle at half price between nine and ten.
+gp2|🚓|The policemen's ball|We pay the band, the hall and the taxis home.
+gh2|🎗️|The ladies' gala|A dinner for the new women's ward. Everybody signs a cheque.
+gg1|🎄|Lights on the boulevard|The city's Christmas lights, paid by an unnamed friend.
+gn1|💡|A lamp in every alley|Forty street lamps, so nobody walks home in the dark.
+gs2|🏠|The safe house for women|Twelve beds, a good lock, no questions and no rent.
+ads1*|📞|A number on a black card|No name, no address, a telephone number in gold.
+gf1*|🚒|New hoses, no speech|The station round the corner gets what it asked for in vain.
+star2*|🎷|The singer who never sings|She sings here, once, for eighty people.
+ads2*|🌹|A rose at the opera|A rose on every seat of the opera, with our little key on the stem.`,
+club:`star3|🎤|One night only|A name from the radio plays one set and leaves.|They queued from the afternoon.|The name had a sore throat.
+fest2|🎭|The black mask|Everyone in a mask, nobody at the door asks.|Nobody knows who was there. Everybody says they were.|A fight in masks is hard to explain.
+ads2|📻|Live on the radio|Thursday's band, on the air, from our stage.|The whole city hears the room laugh.|The microphone heard the kitchen.
+fest3|🎆|New Year on the roof|Fireworks over the bar and a countdown the whole city hears.
+fest2|🌺|Carnival week|Feathers, drums and seven nights without a clock.
+fest1|🎂|Everybody's birthday|One cake of three metres, and nobody pays the first drink.
+fest2|🕺|The dance marathon|Thirty hours on the floor, a ring for the last couple.
+gp2|🚓|The precinct's night out|Food, a band and taxis for every officer of the district.
+gp1|🎖️|The officers' children|A Christmas show for the children of the police.
+gf2|🚒|The engine we paid for|A new fire engine. The number on the door is ours.
+gf1|🧯|Smoke detectors for the block|Two hundred old flats, two hundred little boxes on the ceiling.
+gh2|🏥|A night for the children's ward|The door money of one Saturday goes to the hospital.
+gh1|🚑|The ambulance on Friday|We pay a second ambulance for the busiest night.
+gg2|🏛️|The town hall steps|A free concert on the steps, with the mayor in the first row.
+gg1|🎄|The city's Christmas tree|Twenty metres of tree, and one very modest sign.
+gn2|🎸|Instruments for the school|Sixty guitars, and a teacher who can stand it.
+gs2|🍲|Breakfast after closing|At six the kitchen opens for whoever slept outside.
+ads1|🎟️|Two for one on Wednesday|The quietest night becomes the loudest.
+card2|🎫|The member's card|Black, no name, no queue.
+star2|🎧|The guest at the turntables|A name from Berlin plays until the sun comes up.
+gn1*|🧹|The street is clean by eight|Our men sweep the whole block after every night.
+ads3*|🎥|The film of the club|A camera follows one night from the first lamp to the last taxi.
+star3*|🎹|The secret concert|No poster, no name, four hundred phone calls.
+card1*|🍸|Your glass on the shelf|A regular's glass, with his name, behind the bar.`,
+hotel:`ads2|✈️|The travel page|Three journalists, three nights, one honest bill.|'The best sleep on the coast.' In print.|One of them wrote only about the lift.
+star3|🎬|The film crew upstairs|A whole floor for six weeks of filming.|Guests now ask for the room from the film.|They blew up the fountain. It was in the script.
+card2|🛎️|The silver card|The tenth night free, and your name at the desk.|The same faces, every month.|The desk forgot the names.
+fest2|🎆|Midnight on the terrace|Fireworks, oysters and a string band.
+fest2|💍|The open wedding day|A hundred couples try the cake, the hall and the band.
+fest1|🍳|The long breakfast|A Sunday table from seven to three, the whole street invited.
+fest3|🎷|A summer of concerts|Six Fridays in the garden, a chair for anyone.
+fest2|🎅|Father Christmas at the desk|Every child in the city gets a present from the porter.
+gp2|🚓|Rooms for the search party|When the police search for days, they sleep here.
+gp1|☕|Coffee for the night patrol|The kitchen door is open for a uniform at any hour.
+gf2|🚒|A floor for the fire practice|The brigade trains in our tower, and we buy the ladders.
+gh2|🏥|A bed near the ward|Rooms for parents whose child is in the hospital.
+gh1|🚑|Doctors sleep for free|One night, one steak, for every nurse and doctor.
+gg2|🏛️|The delegation's dinner|The city has guests. We cook, the mayor gets the thanks.
+gg3|🌊|After the flood|Two hundred beds, three weeks, no invoice to the state.
+gn1|🌷|Flowers for the square|Our gardener does the square as well.
+gn2|🏊|Swimming lessons|Our pool on Monday morning, for every school in the city.
+gs2|🛏️|The coldest nights|Under zero the conference hall is full of beds.
+ads1|🌅|The poster at the station|One window, one sea, no text.
+star2|🎾|The champion's suite|She won, slept here and said so.
+card1*|🔑|Your room, always|The same room, the same pillow, every time.
+ads3*|🗺️|Ten cities, one poster|The same window hangs in ten foreign stations.`,
+atel:`star2|🤵|The groom of the year|The senator's son gets married in our cloth.|Eleven guests came for the same jacket.|He put on weight in the last week.
+card1|📏|Your measure, kept|A drawer with your name and your shoulders in it.|Men phone from the other coast to order.|Giacomo and his son mixed up the drawers.
+gs2|🎓|A suit for the first job|Fifty boys, fifty jackets, no bill.|Forty of them got the job. They remember.|Someone sold his the same day.
+fest2|🥂|The evening of the scissors|Prosecco, cloth on the tables, and Giacomo cuts a jacket in an hour.
+gp1|🎖️|The dress uniform|Every officer who is promoted gets his uniform fitted by us.
+ads2*|📰|One man, one page|A photograph of a back and a shoulder. No price.`,
+merid:`gn2|⚖️|The free Tuesday|A line of neighbours, a lawyer, no invoice.|The neighbourhood knows which door to knock on.|The bar association counted the line.
+ads2|🖋️|A column in the paper|'Your rights, by Meridiana', every Sunday.|Judges quote it, and think it is their own idea.|Page thirty-one.
+star3|🏛️|The case on every screen|We defend the man the whole country hates.|He walked out free. The phones have not stopped.|He fired us on the steps.
+fest2|🥂|The judges' dinner|One long table, old wine, and nobody talks about work.
+fest1|📚|The night of the open files|Famous cases, read aloud by actors, with a glass of wine.
+fest2|⛵|The regatta of the bar|Forty boats full of lawyers. Everybody hopes for wind.
+gp2|🚓|Law school for sergeants|Free evening lessons on what stands up in court.
+gf1|🚒|The firemen's pensions|We take their case against the city, and win it for them.
+gg2|🏛️|The archive that was drowning|We pay for a dry roof over a hundred years of paper.
+gs1|📄|Papers for the street|A desk at the shelter: birth papers, a name, a start.
+card1*|🗄️|A lawyer on the calendar|A small sum a month, and somebody always picks up.
+gh2*|🏥|The hospital's own lawyer|We answer their letters for a year and send no bill.`,
+church:`fest3|🎆|The feast of the patron|Three days of lights, bread and brass bands.|Four parishes came to ours.|The lights blew the fuse on the first night.
+gs2|🍲|A table for two hundred|Hot food in the crypt, every evening of the winter.|The bishop sent a letter. The poor sent their children.|The inspector sent a form.
+card2|🔔|A name on the bell|Every family that gives has its name in bronze.|There is a waiting list for the second bell.|They argued about the order of the names.
+fest2|🕯️|The night of candles|The whole nave without one electric lamp.
+fest2|🐟|The feast of seven fishes|Christmas Eve, one long table through the aisle.
+fest1|🌿|Palm Sunday in the street|An olive branch for every door of the quarter.
+fest2|🎼|The Easter concert|Eighty voices, two hundred years of dust shaken off the organ.
+gp2|🚓|The blessing of the patrol|Every car gets holy water, every officer gets lunch.
+gp1|🎖️|A mass for the fallen|Their names are read out, one by one, every spring.
+gf2|🚒|The bell for the brigade|Our bell calls them out, and the parish pays the boots.
+gf1|🧯|Saint Barbara's day|A dinner for the firemen and a saint for the garage.
+gh2|🏥|The sisters of the ward|Six nuns who stay the night with whoever has nobody.
+gh1|🩸|Blood after mass|A blood bank in the sacristy, one Sunday a month.
+gg2|🏛️|The roof of the town hall|Our masons did the church. Now they do the mayor.
+gg3|🌊|The parish and the flood|Boats, blankets and bread, before the state arrives.
+gn2|🛝|A playground by the bell tower|Swings, a slide, and a priest who referees.
+gn1|💡|Lamps on the church steps|The darkest square of the quarter is light now.
+gs1|🧥|The coat rack|Take one if you are cold. Bring one if you are not.
+ads1|📯|The bells on the radio|Sunday at nine the whole city hears ours.
+star2|🎙️|The cardinal's visit|He stays an hour and blesses the bakery too.
+card1*|💒|Married here|Every couple gets a letter on the day, each year.
+star3*|🎻|The tenor in the nave|He sings for the souls, and the souls bought tickets.`,
+monarch:`fest3|👑|The winter ball|Two orchestras, one staircase, a list nobody can see.|People left the country because they were not on it.|The wrong ambassador came.
+star3|🤴|A king on the third floor|A crowned head, a closed corridor, a very open secret.|The third floor is booked for two years.|He left without paying and nobody can say so.
+ads2|📖|The hundred best|A chapter in the book every rich man owns.|Page one.|They printed the picture of the hotel opposite.
+fest2|🎂|The hotel's birthday|A cake with a room for every candle.
+fest2|🍸|The bartenders' night|Twelve of the best in the world, one bar, one night.
+fest1|🫖|Tea with the violinist|Small cakes, a violin and an hour without a telephone.
+fest2|🎨|Paintings in the corridor|Forty borrowed paintings, one glass, very quiet guards.
+gp2|🚓|The commissioner's gala|A dinner for the police orphans' fund. The commissioner speaks.
+gp1|🐕|A dog for the squad|We pay for two dogs, and the city names them after the lift boys.
+gf2|🚒|The ladder of forty metres|The brigade can reach our top floor now, and everyone else's.
+gf1|🧯|Dinner for the station|Silver plates, five courses, boots under the table.
+gh2|🏥|The gala for the heart ward|One evening of diamonds pays for a year of nurses.
+gh1|💐|Our flowers go to the ward|Every morning, yesterday's flowers for the hospital.
+gg2|🏛️|The republic's guests|A state visit sleeps here and the state gets no bill.
+gg3|🗽|The statue in the park|We restore it, and the minister pulls the cloth.
+gn1|🎄|The tree on the corner|A tree for the street, not only for the lobby.
+gn2|🎻|A violin for every school|The orchestra teaches on Monday.
+gs2|🧥|The cloakroom of the poor|Every coat a guest forgets for a year goes to the shelter.
+card2|🗝️|The heavy key|Brass, a number, a list that is closed.
+ads1|📷|One photograph a year|One guest, one staircase, one page.
+star2*|🎾|The champions' dinner|The final is on Sunday. The table is on Monday.
+card1*|🥃|Your bottle behind the bar|It waits there, with your name, until you come back.`,
+linea:`card2|📑|The five-year rate|A price that does not move, for everyone who signs.|The rooms are full till spring.|The power bill did not sign.
+ads2|🚚|White trucks, blue line|Thirty clean trucks through the whole city.|People now think cold comes from us.|One of them broke down on the bridge.
+gh2|💉|The clinic's vaccine|We keep it cold and send no invoice.|The hospital gives us everything else as well.|A form was missing, for a month.
+fest2|🍦|Ice for everybody|The hottest Sunday, a truck of ice cream, no price list.
+gg1|🧊|Cold rooms for the relief|After a storm our rooms hold the state's food.
+gf2*|🚒|Ice for the brigade|Vests, water and ice at every big fire.`,
+truffo:`star2|🍄|The white truffle, sold live|One truffle, one hammer, forty chefs.|A record. The chef framed the receipt.|It smelled of nothing.
+fest2|🍝|Ten chefs, one truffle|Ten kitchens cook it the same night.|Every menu in the city prints our name.|Nine chefs, and a quarrel.
+card1|🎁|The Christmas box|Every good client gets one, tied with black ribbon.|They order it for their own clients now.|The customs men got them first.
+gn1|🌳|A thousand oaks|We plant the wood behind the village school.
+gs2|🥣|Soup from the best kitchen|Our chefs cook at the shelter on the last Friday.
+gg2*|🏛️|The minister's hamper|The state's guests take home a basket, and our card.`,
+suite:`card2|🛏️|Linen for the season|One contract, fresh sheets every morning.|Three hotels threw out their own laundry.|Somebody counted the towels.
+ads2|👕|The city in our uniform|Every bellboy, every nurse, one small label.|You cannot walk ten minutes without seeing it.|The label scratches.
+gs2|🏥|Beds for the shelter|Two hundred beds made up before the cold.|The paper printed the beds, not the bill.|The truck went to the wrong shelter.
+fest1|🧺|The open laundry|Coffee, steam and a prize for the straightest fold.
+gh2|🩺|White coats for the ward|A year of clean coats for every nurse in the city.
+gp1*|🚓|Shirts for the precinct|Washed, ironed and back before the shift.`,
+oliva:`fest2|🚛|The yard is open|A Sunday with grills, trucks and every shipper in town.|Four of them signed on the bonnet of a truck.|A child drove one. Slowly.
+card2|📜|A lane of our own|Fixed days, fixed price, for whoever ships with us.|The lane is full both ways.|The bridge closed for a month.
+star2|🫒|The first pressing|Our oil on the table of the best restaurant in the country.|They sell it by the spoon.|He used it for frying.
+fest1|🍞|Bread and new oil|A barrel, a grill, and the whole harbour with a slice in its hand.
+fest3|🏁|The truckers' race|Forty trucks, two miles, one very proud winner.
+gp1|🚓|A yard for the driving school|The police learn to skid on our asphalt.
+gf2|🚒|Water by the tanker|In the dry month our trucks carry water for the brigade.
+gg3|🌊|The first trucks in|After the flood our convoy is there before the army.
+gn1|📦|Moving day for free|Old people move house with our men and our truck.
+gs2|🥫|The food bank's truck|One truck, one driver, every day of the winter.
+ads2*|🛣️|The olive on every truck|Two hundred trucks, one green olive, every motorway.
+gh1*|🚑|The hospital's night run|Blood and medicine across the country, at cost.`,
+formag:`star2|🏆|The gold medal|One wheel, thirty months old, before a jury.|Gold. The other makers clapped, slowly.|The jury had a cold.
+fest2|🧀|Rolling the wheel|Grown men chase a cheese down the main street.|The cheese won. So did we.|A broken window and two broken arms.
+ads2|🗞️|The cellar in pictures|A photographer among ten thousand wheels.|It hangs in half the restaurants of the city.|All you see is wax.
+fest1|🍷|Cheese and one glass|Every Thursday in the cellar, twenty chairs.
+fest3|🐄|The cows come down|Bells, flowers on the horns, a whole village on the road.
+gp1|🚓|A wheel for the precinct|One wheel, one knife, every shift.
+gh2|🏥|Milk for the ward|Fresh milk for the children's floor, every morning.
+gg2|🏛️|The old dairy|We rebuild the city's ruined dairy as a museum.
+gn1|🏫|The school in the cellar|Every class makes one cheese and eats it a year later.
+gs1|🥪|Toast in the cold|A cart, a grill, hot cheese on bread, no till.
+card2*|🧾|A wheel in your name|It ages here, and you come and look at it.
+gf1*|🚒|The brigade's breakfast|Bread, cheese and coffee for whoever comes off the night.`,
+notte:`ads2|🌃|The moon on every bar|A glass moon behind two hundred counters.|People order the moon, not the brand.|They break.
+fest3|🥂|The white night|Every bar we serve stays open till dawn.|The city did not sleep, and drank ours.|Neither did the police.
+card2|🍾|The second case|Every fifth case free for a year.|No bar wants another man on the phone.|They saved them and resold them.
+fest2|🍸|The bartenders' cup|One shaker, sixty seconds, forty bartenders.
+fest1|🧊|The rooftop tasting|Twelve bottles, twelve small glasses, one good view.
+gp2|🚕|The taxi home|We pay the taxi of anyone who had too much. The police are glad.
+gf1|🧯|The bars are safe|We pay for the fire doors of every bar we serve.
+gh2|🏥|The clinic on Monday|Money for the ward where people stop drinking.
+gn1|🧹|No glass in the park|Our crew cleans the parks on Sunday morning.
+gs2|☕|Coffee at five|A van with coffee and bread where the bars close.
+star2*|🎞️|The hero drinks ours|One film, one bar, one bottle in the light.
+gg1*|🏛️|A toast for the city's birthday|The mayor lifts the glass. It has our moon on it.`,
+fedele:`star3|🍷|The blind tasting|Ours against three famous French ones, eyes covered.|They took off the cloth and nobody spoke.|Third.
+fest3|🍇|The harvest feast|Bare feet, a long table, a thousand guests.|They took the wine home by the case.|The guests fell in the vat.
+card2|🗄️|A shelf with your name|Your bottles wait here until you call.|The richest men in the city keep their keys with us.|One of them counted.
+fest2|🎻|A quartet between the barrels|Four strings, no microphone, a hundred candles.
+fest2|🌙|Picking by moonlight|Lanterns, scissors and soup at three in the morning.
+fest1|🧀|Wine and one good cheese|A Thursday table that nobody leaves on time.
+fest2|🚲|The ride through the vines|Eighty bicycles, eight stops, very few arrive.
+gp2|🚓|The commissioner's cask|One cask a year is sold for the police orphans.
+gp1|🚕|Nobody drives home|Our cars take every guest to the door.
+gf2|🚒|The ponds against the fire|We open our water for the brigade the whole summer.
+gf1|🧯|A dinner after the fire|A long table for the men who saved the hill.
+gh2|🏥|The auction for the hospital|Forty old bottles pay for one new ward.
+gh1|🩺|The pickers' doctor|A doctor on the hill all through the harvest.
+gg2|🏛️|The state banquet|Our red on the president's table, and no invoice.
+gg3|🌉|The old bridge|We rebuild the stone bridge the whole valley uses.
+gn1|🌳|Shade for the square|Forty plane trees, planted by the whole cellar.
+gn2|🎓|A year of study|Ten sons and daughters of pickers go to university.
+gs2|🥖|Bread for the pickers|Bread and a bed for whoever comes to work the season.
+ads2|📖|A page in the great guide|Five glasses out of five, and one sentence.
+ads1|🖼️|The label by a painter|A new painting on the bottle every year.
+star2*|👨‍🍳|The chef's cellar|A man with three stars buys only here, and says so.
+card3*|🏰|The society of the old cellar|Two hundred members, one dinner, one vote on the blend.`,
+anatra:`ads2|🦆|The duck on the menu|Twelve kitchens, twelve ducks, one month.|'Anatra Lago' stands on the menu now, by name.|Chicken had a better month.
+fest1|🎣|A Sunday at the ponds|Boats, a grill and children who want one.|The families come back every spring.|One duck bites.
+gg2|🌿|The clean water|We pay to clean the river above the ponds.|The ministry sends visitors to look at us.|The visitors want to see the sheds.
+gn1|🐣|Ducklings for the school|Every class raises six and lets them go in spring.
+card1|🍽️|The chef's standing order|The same ducks, the same day, for whoever signs.
+gs2*|🪶|A warm winter|Two hundred down blankets for people without a roof.`,
+gallina:`card2|🥚|Eggs at the back door|Every restaurant, every morning, before six.|Nobody cooks breakfast without us.|The driver sleeps till eight.
+ads1|🐓|The loudest rooster|A rooster on the radio, at seven, every day.|The whole city can do his voice.|The whole city hates him.
+gn2|🏫|An egg a day|Every child in the district gets one.|The minister had his picture taken with the hens.|Someone had to count them.
+fest2|🍳|The largest omelette|Ten thousand eggs, one pan, a crane to turn it.
+gf1|🚒|Breakfast for the brigade|Forty eggs and bread at every station, on Sunday.
+gh2*|🍲|Chicken soup for the ward|Every sick child in the hospital, every evening.`,
+capra:`star2|🐐|The black goat's cheese|One small cheese, one very hard jury.|The jury asked for the goat's name.|A goat ate the certificate.
+fest2|🎪|The herd comes to town|Three hundred goats through the main square.|The traffic stopped, and then the city laughed.|The mayor's garden.
+card2|🧾|The Friday order|Halal, kosher, Easter: we know every calendar.|No feast in the city without us.|Two feasts on one day.
+fest1|🧶|Shearing day|Music, scissors and a prize for the fastest hands.
+fest3|🌙|The great feast|A table for three faiths on the same square.
+gf2|🚒|Goats against the fire|The herd eats the dry grass on the hills before the summer does.
+gp1|🚓|The mounted squad's stable|Straw and hay for the police horses, for a year.
+gh1|🥛|Milk for the little ones|Goat's milk for babies who can take no other.
+gn2|🐑|The farm for city children|One day with a kid in your arms, and the bus is free.
+gs2|🧥|Wool against the cold|Three hundred blankets for the shelters.
+ads1*|📯|The bell on the hill|A bell and a voice on the radio, nothing else.
+gg2*|⛰️|The old shepherds' road|We clear it, the ministry puts it on the map.`,
+porco:`fest2|🍖|The night of the pig|Nothing is thrown away, and everybody eats.|They sang till the last rib.|The neighbours smelled it for a week.
+card2|🥓|A ham in the cellar|Buy the ham today, eat it in two years.|A thousand hams with a thousand names.|The cellar was warm.
+ads2|🥩|'Porco Vero' on the glass|Our pig on the window of every butcher.|People ask for it before they ask the price.|He looks too much like one of the butchers.
+fest1|🌭|The sausage contest|Forty grandmothers, forty recipes, one judge in danger.
+fest3|🎡|The autumn fair|A wheel, a brass band and a pig that tells the weather.
+gp2|🚓|The policemen's roast|One pig, one field, the whole department.
+gf1|🚒|The station's freezer|We fill it on the first of every month.
+gh2|🏥|Insulin and thanks|We pay a year of the poorest patients' medicine.
+gg1|🌾|The village road|We tar the road the whole village uses.
+gs2|🍲|Beans and bacon|A field kitchen under the bridge, every Saturday.
+star2*|👨‍🍳|The chef and the whole pig|Nose to tail, on television, in one hour.
+gn2*|⚽|The pitch behind the farm|Grass, goals and showers for the village team.`,
+terra:`star3|🏆|The champion bull|Twelve hundred kilos at the national show.|He won. He is on the money of the fair now.|He sat down.
+fest3|🤠|Three days of rodeo|Dust, brass and beef for ten thousand people.|The hotels were full for thirty miles.|The bull won there too.
+card2|📜|A year of beef|One price for the whole year, for every kitchen.|The kitchens signed before the ink was dry.|The price of feed did not sign.
+fest2|🔥|The ox on the spit|One ox, one night, a county with greasy fingers.
+fest2|🎶|The barn dance|A fiddle, a wooden floor and boots.
+fest1|🥩|The steak Sunday|The gate is open and the grill is a field long.
+fest2|🐎|The long drive|Four hundred head through three towns, as it used to be.
+gp2|🐎|Horses for the mounted police|Twelve good horses and a year of hay.
+gp1|🚓|The sheriff's barbecue|Beef for every deputy, and the judge carves.
+gf2|🚒|The water tower|We build it, the brigade holds the tap.
+gf1|🧯|Our men on the fire line|Forty hands and six tractors when the hills burn.
+gh2|🚁|The rescue helicopter|A year of fuel for the helicopter of the valley.
+gh1|🏥|Steak for the night nurses|Iron for people who need it.
+gg2|🏛️|The county road|Ten miles of new road, and the governor cuts the ribbon.
+gg3|🌊|Hay after the flood|A thousand bales for farmers who lost everything.
+gn2|🏫|The school bus|A new bus for the furthest school of the county.
+gn1|⚾|The baseball field|Lights, a fence and a bench for the parents.
+gs2|🍔|Ten thousand burgers|One day, every shelter of the state.
+ads2|📺|The rider on the hill|A horse, a sunset and four words.
+ads1|🥾|The boots on the radio|One song about our cattle, and nobody can forget it.
+card3*|🐂|Your brand on one steer|Buy him young, eat him in two years.
+star2*|🎬|The western|They film it on our land, and our name is on the gate.`};
+/* when it worked, when it fell flat: for the campaigns that have no line of their own (a seeded pick) */
+const WL239={fest:[["The street was full until the band went home.","They ate, they danced, they asked when the next one is.","The mayor's wife danced. It is in the paper.","People came for an hour and stayed for the night."],["It rained from the first minute to the last.","The big match was on the same evening.","The band came to the wrong town."]],
+	ads:[["People say it out loud when they see our door.","The telephone did not stop for a week.","Children sing it in the bus."],["Nobody can remember what it was for.","It hung upside down for four days.","The page beside it was funnier."]],
+	card:[["The same faces, every week, with a friend.","People take it out of the wallet just to show it.","They count on us now, and we count on them."],["Most of them are lying in a kitchen drawer.","Somebody printed his own.","They signed, and never came back."]],
+	star:[["Everybody saw it, and everybody wants the same.","One picture, and three weeks of telephone calls.","The whole city says it was there."],["The star was tired and it showed.","Another scandal had the front page.","He praised the competition. Live."]],
+	gp:[["The captain came to shake hands, in uniform.","A patrol drives past more slowly now, and waves."],["The commissioner sent it back with a polite letter.","A reporter asked what we want for it."]],
+	gf:[["They gave us a helmet. It hangs over the door.","The whole station came by, in the big engine."],["There was a fire that evening. Nobody came.","The union asked why the city does not pay for it."]],
+	gh:[["The head nurse cried. The doctors come by now.","A small brass plate in the corridor has our name."],["The paperwork took longer than the illness.","The director wanted no names on the wall."]],
+	gg:[["The mayor said our name twice.","They gave us a key of the city. It opens nothing, and everything."],["The opposition asked where the money comes from.","The ribbon was cut by somebody else."]],
+	gn:[["The neighbours say hello first now.","An old man brought us tomatoes."],["Somebody broke it in the first week.","The neighbours could not agree on the colour."]],
+	gs:[["Nobody thanked us aloud. Everybody knows.","The street talks, and for once it is good."],["Fewer came than we had cooked for.","The police sent the queue home."]]};
+const SA239={
+piz:`# THE DOUGH|one
+🌋 Naples: soft and burnt:rich+tour ; 🏛️ Rome: thin and crisp:mid ; 🍳 Sicilian: thick, by the square:poor ; 🗽 New York: folded in two:busy+shop
+# TOPPINGS AND MORE
+🧀 Buffalo mozzarella:rich ; 🌶️ Hot salami:poor ; 🍄 Mushrooms and truffle oil:rich+mid ; 🐟 Anchovies and capers:coast ; 🔥 The old wood oven:mid+rich ; 🛵 A slice on every corner:busy+poor ; 🌙 Hot after midnight:night ; 🍮 Nonna's tiramisu*:mid+shop ; 🍋 Lemon ice*:coast+tour ; 📦 Lunch for the offices*:shop`,
+cuts:`# THE MEAT|one
+🐄 Beef first:rich+mid ; 🐖 Pork first:poor+mid ; 🐓 Poultry first:poor
+# THE COUNTER
+🥩 Aged forty days:rich ; 🌭 Sausage by the metre:poor ; 🧂 Salami with fennel:mid ; 🍖 Ham on the bone:mid ; 🥓 Smoked bacon:busy ; 🍔 Ground fresh at noon:poor+busy ; 🥘 Cuts for the Sunday stew:poor ; 🍢 Skewers for the grill*:coast ; 🍽️ The restaurants' cuts*:night+shop ; 🐇 Rabbit and game*:rich ; 🧄 Ready for the pan*:mid+shop`,
+saints:`# WHAT THEY ARE MADE OF|one
+🏺 Painted plaster:poor ; 🪵 The master carver:mid+rich ; 🏛️ White marble:rich
+# THE SAINTS AND THE REST
+👶 Saint Anthony:poor+mid ; 🌹 The Virgin Mary:any ; 🆘 Saint Jude:poor ; ⚔️ Saint Michael:mid ; 🐦 Saint Francis:rich+mid ; 🌵 Our Lady of Guadalupe:poor+bord ; ⚓ Saint Nicholas for sailors:port+coast ; 🕯️ The candle trade:poor ; 📿 Rosaries of olive wood:any ; 🥇 Medals in gold*:rich ; 🧒 Baptism gifts*:mid ; 🎄 The Naples crib*:mid+shop ; 🚗 Saint Christopher for drivers*:air+ind`,
+pace:`# THE LAST WISH|one
+⚰️ Burial in the family ground:poor+mid ; 🔥 Cremation and an urn:busy+mid ; 🏛️ The family crypt:rich
+# WHAT WE DO BEST
+🐎 The grand farewell:rich ; 🤝 A price for everyone:poor ; 🪵 Caskets of walnut:rich+mid ; 📦 A plain pine box:poor ; 🌺 A sea of flowers:mid ; 🎼 A choir of twelve:rich ; 🎺 A brass band to the gate:poor+busy ; 🚘 Six black cars:mid+rich ; ✡️ The Jewish rite:busy ; ☪️ The Muslim rite:busy+poor ; ☦️ The Orthodox rite:mid+busy ; 🪦 Stones and angels:mid ; ✈️ Home to the old country:air ; 🌊 Ashes to the sea*:coast ; 🍲 The meal afterwards*:poor+mid ; 🐕 A grave for the dog*:rich ; 📜 The will, read by us*:rich+mid`,
+silk:`# THE COMPANY|one
+🚪 Low end: the open door:poor+night ; 🥂 Medium: the regular's table:mid+busy ; 🗝️ High end: by introduction only:rich
+# LIQUORS
+🍾 Champagne by the magnum:rich ; 🥃 The old whisky shelf:mid+rich ; 🍹 Rum and lime:poor+coast ; ❄️ Vodka on ice:night ; 🌵 Tequila at midnight:poor+night ; 🚬 Cognac and cigars:rich ; 🍸 The house cocktail:mid ; 🟢 The absinthe hour*:night+rich
+# THE ROOMS
+🛋️ An evening for one:rich ; 🌙 Open till three:night ; 🪞 The room of mirrors:mid+night ; 🎹 The piano corner:mid ; 🌇 The roof in summer*:coast+tour
+# NIGHTS OF THE WORLD
+🇫🇷 Paris: feathers and champagne:rich+tour ; 🇨🇺 Havana: rum, brass and cigars:poor+night ; 🇧🇷 Rio: samba and a parade:busy+coast ; 🇯🇵 Tokyo: whisky and quiet:rich+shop ; 🇲🇦 Marrakesh: lanterns and mint*:mid+tour ; 🇳🇬 Lagos: drums and gold*:busy+night ; 🇦🇷 Buenos Aires: the last tango*:mid+rich ; 🇷🇺 Saint Petersburg: snow and violins*:rich`,
+club:`# THE MUSIC|one
+🎷 Jazz:rich+mid ; 💃 Latin:poor+busy ; 🎤 Hip-hop:poor+night ; 🎛️ House:night+tour
+# THE BAR
+🍾 Champagne with a sparkler:rich+night ; 🥃 Single malts:rich ; 🍹 Rum punch:poor+coast ; ❄️ Frozen vodka:night ; 🌵 Mezcal and salt:mid+night ; 🍺 Cold beer, fast:poor+busy ; 🫧 A bar without alcohol:busy ; 🍸 The signature cocktail:mid
+# THE ROOM
+🛋️ Tables with a view:rich ; 🎹 The jazz room:rich+mid ; 🪩 The dance floor:night+busy ; 🥇 The gold balcony:rich ; 🌇 The roof bar:coast+tour ; 🚬 The cigar lounge:rich+shop ; 🍔 The kitchen after midnight:busy+poor
+# THE SHOW
+💃 Dancers in feathers:tour ; 🔥 Fire on the bar:night ; 🎧 Guests at the turntables:night+busy ; 🎺 A live band every night:mid ; 🎩 A magician at the tables:mid+rich ; 💡 A wall of light:busy+night
+# THEMED NIGHTS
+👑 The night of kings:rich+night ; 📼 The nineties:mid+busy ; 🌴 The beach night:coast ; 🎓 The students' Tuesday:poor ; 💼 The office Thursday:shop ; 🌈 The parade night*:busy+tour ; 🎭 The masquerade*:rich+tour ; 🌅 The breakfast rave*:night ; ✈️ The airline crews' night*:air`,
+hotel:`# WHO SLEEPS HERE|one
+💼 Business travellers:shop+air ; 🏖️ Holiday guests:coast+tour ; 💎 Luxury guests:rich
+# THE ROOMS
+🌅 The suites:rich ; 🛏️ The good mattress:any ; 👨‍👩‍👧 Family rooms:mid ; 🌊 Rooms with a view:coast ; 🔇 The silent floor:busy ; 🔑 Long stays:ind+mid ; 🐕 Dogs are welcome:mid+rich
+# TABLE AND BAR
+🍽️ The restaurant:rich+mid ; 🍳 The endless breakfast:mid+busy ; 🍷 The wine cellar:rich ; 🍸 The lobby bar:night ; 🫖 Tea at four:rich ; 🌙 Room service all night:air+night ; 🦞 The seafood terrace:coast
+# WATER AND QUIET
+🧖 The spa:rich+coast ; 🏊 The pool on the roof:tour ; 🏋️ The gym at six:shop ; 💆 Massage by appointment:rich ; ⛳ Golf next door:rich+coast
+# FEASTS AND MEETINGS
+💍 Weddings:mid ; 🎤 The conference house:shop+air ; 🎂 Big birthdays:poor+mid ; 🎬 Film crews:tour ; ⚽ Teams on tour:busy ; 🎓 The spring balls:mid ; 🕍 Kosher and halal kitchen:busy
+# THE EXTRA MILE
+🚐 The car from the airport:air ; 🎟️ A porter with every ticket:tour+shop ; 👶 The children's club*:mid+coast ; ⛵ A boat for the day*:coast+rich`,
+atel:`# THE CUT|one
+🌋 The Naples cut: a soft shoulder:coast+rich ; ☂️ The London cut: straight and strict:shop+rich ; 🏙️ The Milan cut: close and dark:rich
+# THE WORK
+🧵 Only by name:rich ; 👔 Ready on Friday:shop+mid ; 🐑 Cloth from Biella:rich ; 👕 Shirts to measure:mid+shop ; 👞 Shoes on your own last:rich ; 🎀 Silk ties:shop ; 🤵 Black tie:night+rich ; 🧤 Gloves and hats*:mid ; 👰 The bride's father*:mid+poor`,
+merid:`# THE LAW WE LIVE FROM|one
+🛡️ Defence: the prisoner's side:poor+night ; 🏢 Company law:shop+rich ; 👪 Family law:mid
+# WHAT ELSE WE TAKE
+🚗 Accidents:busy+poor ; 🧾 Taxes:rich+shop ; 🏠 Property:mid+rich ; 👥 The people's lawyers:poor ; 🛂 Papers and visas:bord+air ; 📜 Wills:rich ; 👷 Workers' claims:ind+poor ; 🏥 Doctors' mistakes:mid ; ⚓ Ships and cargo:port ; 🎬 Actors and singers:tour+rich ; 📰 Your name in the paper:rich ; 🏗️ Building permits:shop ; 🍸 Bars and licences:night ; 💡 Inventions*:shop+mid ; 🌾 Land and water*:rural+mid ; ⚽ Players and transfers*:busy ; 🕊️ The quiet settlement*:rich+mid`,
+church:`# WHAT WE ARE LOVED FOR|one
+🎼 The choir:mid+rich ; 🍞 The bread line:poor ; 🚶 The pilgrims:tour+bord
+# FEASTS
+🎄 The Christmas crib:any ; 🐣 Easter week:poor+mid ; 🎺 The street procession:poor+busy ; 🎃 All souls:poor ; 🌹 The month of Mary:mid ; 🐑 The blessing of the animals:mid+rich ; 🎆 The patron's fireworks:busy
+# RELICS AND HOLY THINGS
+🦴 The finger of the saint:poor+tour ; 💧 The healing water:poor ; 🕯️ Candles for every wish:any ; 🖼️ The dark Madonna:tour ; 📿 The rosary shop:tour+poor ; 📖 The old manuscripts:rich ; 🔔 The great bell:busy
+# THE PARISH AT WORK
+🏫 The parish school:mid ; 👶 The kindergarten:poor+mid ; ⚽ The football team:poor ; 🎹 Music lessons:mid+rich ; 💼 Work for the jobless:poor+ind ; 🧓 Coffee for the old:any ; 🌍 Lessons for newcomers:bord+poor ; 🍷 The sober evenings:night
+# LIFE'S GREAT DAYS
+💍 Weddings:rich+mid ; 👶 Baptisms:poor+mid ; 🕊️ Funerals:any ; 🎓 First communion:mid ; 💞 Forty years married:mid ; ⚓ The fishermen's mass*:coast+port ; ✈️ The airport chapel*:air ; 🎻 Evening concerts*:rich ; 🧘 Silent weekends*:rich+calm`,
+monarch:`# WHOSE HOUSE IT IS|one
+🏛️ Politics:shop ; 👑 Old royalty:rich ; 🎬 Film people:tour+night
+# SUITES AND FLOORS
+🥂 The members' floor:rich ; 🛁 The marble bath:rich ; 🌇 The tower suite:rich+coast ; 🚪 The private entrance:rich+night ; 🧳 Rooms for the staff of guests:rich+air ; 🕰️ The room of 1911:tour ; 🐎 Rooms by the season:rich+coast
+# THE BALLROOM
+🎻 The ballroom:rich+shop ; 💍 Weddings of two families:mid+rich ; 🗳️ Campaign dinners:shop ; 🎗️ Charity galas:rich ; 🎓 The debutantes:rich+mid ; 🏆 Prize evenings:tour+shop
+# THE CELLAR AND THE BAR
+🍷 The cellar of forty thousand:rich ; 🚬 Cigars from one island:rich ; 🥃 The long bar:night+shop ; 🍾 Champagne at any hour:night+rich ; 🍸 The barman of forty years:shop+mid ; 🫖 The palm court tea:tour+mid
+# THE TABLE
+👨‍🍳 Three stars:rich ; 🦪 The oyster counter:coast+rich ; 🥩 The grill room:shop+rich ; 🍰 The pastry window:busy+mid
+# THE HOUSE AT WORK
+🚗 The six old limousines:air+rich ; 💐 The florist:rich+mid ; 💈 The barber downstairs:shop ; 🖼️ The auction room:rich ; 🎰 The card room*:night+rich ; 🛥️ The hotel's yacht*:coast`,
+linea:`# WHAT THE COLD IS FOR|one
+🐟 Fish:port+coast ; 🥩 Meat:own+cli ; 💊 Medicine:air+cli
+# ALSO IN THE ROOMS
+🌹 Flowers before noon:air ; 🧊 Long storage:any ; 🍓 Fruit out of season:port ; 🍦 Ice cream:city ; 🥛 Milk and butter:farm+own ; 🧀 Cheese that ripens:own ; 🥦 Frozen greens:ind ; 🩸 Blood and samples*:city+cli ; 🍱 Ready meals*:city+own`,
+truffo:`# THE TRUFFLE|one
+🤍 The white truffle:cli+city ; 🖤 The black truffle:own+city
+# ON THE SHELF
+🏅 Only the first pick:cli ; 📦 The deli range:city ; 🍄 Dried porcini:own ; 🫒 Oils and essences:own+city ; 🐟 Caviar:air+cli ; 🧂 Truffle salt:port ; 🍝 Fresh pasta:own ; 🍯 Honey with truffle:farm ; 🧈 Truffle butter*:own+cli ; 🐕 Our own dogs*:farm`,
+suite:`# WHO WE WASH FOR|one
+🏨 Hotels only:own+city ; 🏥 Hospitals and schools:city+cli ; 🍽️ Restaurants:own
+# WHAT WE DELIVER
+🛏️ Heavy cotton sheets:own+cli ; 🧖 Towels by the ton:city ; 🩺 White coats:cli ; 👔 Uniforms with a name:cli+city ; ⚓ Ships' linen:port ; ✈️ Blankets for airlines:air ; 👰 Table linen for weddings:city ; 🧵 Monograms*:cli ; 🏭 Work clothes*:ind`,
+oliva:`# HOW IT TRAVELS|one
+🛣️ The long road:ind+own ; ⚓ By sea:port ; ✈️ By air:air
+# WHAT IT CARRIES
+🫒 Olive oil in tins:own ; 🍷 Wine in crates:own+cli ; 📦 Parcels by tonight:city ; 🧊 Cold loads:own+port ; 🛂 The customs men:bord+port ; 🏗️ Steel and stone:ind ; 🚗 Cars on trailers:ind+port ; 🎪 Fairs and concerts:city ; 🌾 Grain and flour:farm ; 🛋️ Furniture:city+cli ; 🧪 Dangerous goods:ind+cli ; 🌙 The night run:any ; 🎨 Paintings and pianos:cli ; 🐎 Live animals*:farm ; 💊 Medicine with a seal*:air+cli`,
+formag:`# THE MILK|one
+🐄 Cow:own ; 🐑 Sheep:cli ; 🐐 Goat:farm+cli ; 🐃 Buffalo:own+city
+# THE CHEESE
+🧀 Parmesan:own+cli ; 🐑 Pecorino:cli ; 🤍 Mozzarella this morning:own ; 🔵 Blue from the cave:cli+city ; 🧈 Butter:own ; 🍶 Ricotta still warm:own+farm ; 🔥 Smoked scamorza:own ; ⏳ Thirty months:cli ; 🍽️ The kitchen's cheese:own+ind ; 🧂 In brine:port ; 🍕 Grated for pizza:own ; 🎁 The cheese board:city ; 🍮 Mascarpone*:own+city ; 🌶️ With pepper and chilli*:bord ; 🧒 Cheese for schools*:city+cli ; ✈️ Vacuum for export*:air+port`,
+notte:`# WHO POURS IT|one
+🍸 Bars:city+cli ; 🪩 Clubs:own ; 🏨 Hotels:own+cli
+# WHAT IS IN THE TRUCK
+🥃 Whisky:cli ; 🍹 Rum:port ; ❄️ Vodka:own ; 🌵 Tequila:bord ; 🍾 Champagne:own+cli ; 🌿 Gin:city ; 🍊 Bitters and aperitifs:own ; 🍺 Beer by the barrel:ind+city ; 🍷 Wine by the glass:own ; 🫧 Tonic and mixers:any ; 🏆 The best bars only:cli ; 🚚 Before ten tonight:city+own ; 🧊 Ice:own+port ; 🌵 Mezcal*:bord+cli ; 🍶 Sake*:air ; 🛒 Miniatures*:air+city ; 🥤 Bottled cocktails*:city ; 🛳️ Ships and duty free*:port+air ; 🚬 Cigars with the case*:cli`,
+fedele:`# THE COLOUR|one
+🍷 Red:own+cli ; 🥂 White:coast+own ; 🌸 Rosé:coast+city ; 🍾 Sparkling:cli+city
+# GRAPES
+🍇 Sangiovese:own ; 🖤 Nero d'Avola:own+port ; 🏰 Cabernet:cli ; 🍒 Merlot:city ; 🌹 Pinot Noir:cli+city ; ☀️ Zinfandel:bord ; 🍋 Vermentino:coast ; 🥂 Chardonnay:city+cli ; 🌿 Sauvignon Blanc:own+coast ; 🍑 Moscato:city
+# REGIONS
+🏛️ Sicily:own+port ; 🌻 Tuscany:cli+own ; 🏔️ Piedmont:cli ; 🌴 Napa:city ; 🗼 Bordeaux:cli+air ; 🏖️ Baja:bord+coast ; 🐂 Rioja:own+city
+# YEARS AND CASKS
+🏰 The old vintages:cli ; 🌱 The young wine:own ; 🛢️ American oak:own+cli ; ⏳ Ten years in the dark:cli+city ; 🍯 Sweet and late:own ; 🏺 Clay jars:cli
+# HOW IT IS SOLD
+🍝 The house wine:own ; 🥫 In small bottles:air ; 📦 A case every month:city ; 🚢 Export:port+air ; 🍇 Tables among the vines:farm ; ⛪ Altar wine*:own ; 🎁 Boxes for companies*:cli+city ; 🌿 Without sulphites*:city ; 🥃 Grappa*:own+cli ; 🏷️ Labels for restaurants*:own+cli`,
+anatra:`# THE DUCK|one
+🥢 Peking:city+cli ; 🇧🇷 Muscovy:own+farm ; 🇫🇷 Barbary:cli ; 🌾 Mallard:farm
+# THE PARTS
+🍽️ The chef's duck:cli ; 🥩 Breast:own+cli ; 🍗 Legs in their fat:own ; 🧈 Liver:cli ; 🥚 Eggs:city ; 🪶 Down for the hotels:own ; 🥣 Bones for broth*:own+city ; 🧴 Duck fat in jars*:city+cli`,
+gallina:`# THE BIRD|one
+🐓 Chicken:own+city ; 🦃 Turkey:city+cli ; 🐦 Guinea fowl:cli
+# THE PARTS
+🌾 Out in the field:cli ; 🏭 Forty thousand a week:ind+city ; 🍗 Breast:own ; 🔥 Wings:city ; 🥚 Brown eggs:own ; 🥣 Soup hens:cli+city ; 🧊 Frozen for ships:port ; 🧒 Nuggets*:city+own ; 🫀 Livers and hearts*:own+farm`,
+capra:`# THE HERD|one
+🐐 Boer goats:cli ; 🥛 Saanen goats:own ; 🏔️ Alpine goats:farm+own ; 🌙 Nubian goats:cli+bord ; 🐑 Merino sheep:ind+cli ; 🍖 Dorper lambs:own+cli
+# WHAT WE SELL
+🥛 Milk:own ; 🧀 Milk for soft cheese:own+cli ; 🍖 Chops:cli ; 🍲 Meat for the slow pot:city ; 🐐 The mountain herd:cli+farm ; 🕌 The feast trade:city+cli ; 🧥 Hides:ind ; 🧶 Wool:ind+city ; 🐣 Easter lamb:own+city ; 🧼 Goat milk soap:city ; 🌶️ Dried and spiced*:bord ; 🧊 Frozen for export*:port ; 🥾 Leather for boots*:ind+bord ; 🌾 Goats that clear land*:farm`,
+porco:`# THE BREED|one
+🐖 Duroc:own ; 🖤 Berkshire:cli ; 🌰 Black Iberian:cli+city ; 🐑 Mangalica:cli+farm ; ⚪ Yorkshire:ind+city ; 🎀 Cinta from Siena:own+cli
+# WHAT WE SELL
+🍖 Ham:own+cli ; 🥓 Belly:own ; 🍖 Ribs:city ; 🌭 Sausage:own+city ; 🍂 Acorns only:cli ; 🚛 A truck a day:ind+own ; 🥩 Loin:cli+city ; 🧈 Lard:own ; 🐷 Cheeks for pasta:own ; 🔥 Smoked shoulder:bord+city ; 🍼 Suckling pig*:cli ; 🧊 Frozen for ships*:port ; 🍜 Bones for noodle bars*:city ; 👞 Leather*:ind`,
+terra:`# THE BREED|one
+🖤 Angus:own+cli ; 🤎 Hereford:own ; 🤍 Chianina:cli ; ☀️ Brahman:bord+farm ; 🥛 Charolais:cli+city ; ⭐ Wagyu:cli+air ; 🐂 Longhorn:bord
+# STEAKS
+🥩 The marbled herd:cli ; 🍖 Ribeye:own+cli ; 🥇 Tenderloin:cli+city ; 🔪 T-bone:own ; ⏳ Aged beef:cli ; 🔥 Skirt and flank:bord+city
+# RIBS AND THE REST
+🍖 Short ribs:own+city ; 🍔 Ground beef:city ; 🥘 Brisket:bord ; 🍲 Shanks:own ; 🐄 Tongue and cheeks:bord+own ; 🥣 Bones for broth:own ; 🫀 Liver:farm+own ; 🥓 Dried beef:air
+# NOT FOR THE TABLE
+🧥 Leather:ind ; 🥾 Saddles and boots:bord+ind ; 🛋️ Hides for furniture:ind+city ; 🕯️ Tallow:ind ; 🌱 Manure for the vines:farm+own ; 🎽 Horns and buttons:city
+# HOW IT IS SOLD
+🚂 By the trainload:ind+city ; 🚢 By ship:port ; ✈️ By air, overnight:air ; 🕌 Halal cuts:cli+city ; 🐮 Breeding bulls*:farm+cli ; 🌿 Grass and nothing else*:cli+city`};
+/* the old speciality of v238 by its new name; the six good deeds: sign, name, whose, what it leaves, short; the kinds of a campaign */
+const OLD239={piz:["The old wood oven","A slice on every corner"],cuts:["Aged forty days","Sausage by the metre"],saints:["The master carver","The candle trade"],pace:["The grand farewell","A price for everyone"],silk:["An evening for one","Open till three"],club:["The jazz room","The dance floor"],hotel:["The suites","The conference house"],atel:["Only by name","Ready on Friday"],merid:["Company law","The people's lawyers"],church:["The choir","The bread line"],monarch:["The members' floor","The ballroom"],linea:["Flowers before noon","Long storage"],truffo:["Only the first pick","The deli range"],suite:["Hotels only","Hospitals and schools"],oliva:["The long road","The customs men"],formag:["Thirty months","The kitchen's cheese"],notte:["The best bars only","Before ten tonight"],fedele:["The old vintages","The house wine"],anatra:["The chef's duck","Down for the hotels"],gallina:["Out in the field","Forty thousand a week"],capra:["The mountain herd","The feast trade"],porco:["Acorns only","A truck a day"],terra:["The marbled herd","By the trainload"]};
+const GD239={gp:["🚓","Police","The heat in that city falls at once: a tenth, a fifth or three tenths, by the size of the deed.","the heat falls"],gf:["🚒","Fire brigade","For 6 months a robbery, a closure or a loss there costs only half of the name.","half the harm, 6 months"],gh:["🏥","Hospital","For 3 months our wounded heal twice as fast, wherever they lie.","the wounded heal faster"],gg:["🏛️","Government","For 6 months everything we build in that city is ready a fifth faster.","building −20% time"],gn:["🏘️","Neighbourhood","For 6 months the name there grows 1 point more every month.","the name +1 a month"],gs:["🧥","The street","The street name rises at once, by 1 to 3 points.","the street name rises"]};
+const GDD239={gf:180,gh:90,gg:180,gn:180},KN239={fest:["🎉","FEASTS"],ads:["📣","ADVERTS"],card:["🎫","REGULARS"],star:["⭐","STARS"]};
+const LB239=["","","with a name in the city","with a name in the region","with a name in the country","with a name on the continent","with a name in the world"];
+/* what a tag means: the words, and 0–1 (below 0: the wrong place) for a district */
+const TG239={rich:"rich quarters",mid:"middle-class streets",poor:"working streets",any:"everywhere, a little",busy:"crowded districts",calm:"quiet districts",tour:"where tourists walk",shop:"shopping streets",night:"nightlife",port:"ports",air:"airports",coast:"the coast",ind:"industrial areas",bord:"the border",farm:"farm land",rural:"farm land",own:"with our own shops to supply",cli:"with outside clients",city:"big cities"};
+const TW239={rich:[-.6,-.2,.3,.8,1],mid:[-.2,.6,1,.6,-.1],poor:[1,.7,.2,-.3,-.6]},TP239={busy:[-.5,-.2,.2,.7,1],calm:[1,.7,.2,-.2,-.4]},TS239={shop:["commercial"],night:["nightlife"],port:["port"],air:["airport"],coast:["coast"],ind:["industrial"],bord:["border"],farm:["rural-agri"],rural:["rural-agri"],tour:["coast","airport","nightlife"]};
+function tag239(t,d,C){if(TW239[t])return TW239[t][clamp((d.w||1)-1,0,4)];if(TP239[t])return TP239[t][clamp((d.pop||3)-1,0,4)];if(TS239[t])return (d.t||[]).some(x=>TS239[t].includes(x))?1:0;return t==="any"?.45:t==="own"?Math.min(1,C.own/5):t==="cli"?Math.min(1,C.nc/3):t==="city"?(C.pop>=1.5?1:C.pop>=.5?.6:.15):0;}
+function v239Fix(){if(!G.v239){const V=G.v239={on:{},fr:{},gd:[]},day=Math.floor(G.t),sp=(G.v238||{}).sp||{};Object.keys(sp).forEach(s=>{const n=(OLD239[s]||[])[sp[s]];if(n&&sp239(s).L.some(x=>x.n===n)){V.on[s]={[n]:day};V.fr[s]=day+V239.free;}});if(G.v238)G.v238.sp={};}return G.v239;}
+/* what opens with the name: the late ones, a fifth at every stage from CITY to WORLD */
+function late239(L){const Q=L.filter(x=>x.late);Q.forEach((x,j)=>{x.st=6;for(let t=2;t<=6;t++)if(Math.ceil(Q.length*(t-1)/5)>j){x.st=t;break;}});return L;}
+const CG239={},SP239={};
+function cg239(s){return CG239[s]||(CG239[s]=late239((CA239[s]||"").split("\n").filter(Boolean).map((l,i)=>{const a=l.split("|"),m=a[0].match(/^([a-z]+)(\d)(\*?)/),k=m[1],z=+m[2],g=!!GD239[k],T=CT238[g?"good":k];
+	return {i,k,z,g,late:!!m[3],st:0,ic:a[1],n:a[2],t:a[3],w:a[4]||"",l:a[5]||"",K:Math.round(T.k*V239.szk[z]),rev:Math.round(T.rev*V239.szr[z]*100)/100,mo:T.mo,c:T.c*V239.sz[z],d:Math.round(T.d*V239.szd[z]),bad:T.bad*(.7+.15*z),L:g?z:0};})));}
+function sp239(s){if(SP239[s])return SP239[s];const L=[],Q=[];(SA239[s]||"").split("\n").filter(Boolean).forEach(l=>{if(l[0]==="#"){const [t,o]=l.slice(2).split("|");Q.push({t,one:o==="one",o:[]});return;}const g=Q[Q.length-1];l.split(" ; ").forEach(x=>{const m=x.trim().match(/^(\S+) (.+?)(\*?):([a-z+]+)$/),y={i:L.length,ic:m[1],n:m[2],late:!!m[3],st:0,one:g.one,tg:m[4].split("+")};L.push(y);g.o.push(y);});});late239(L);return SP239[s]={L,Q};}
+const open239=(s,x,st)=>!x.st||(st==null?reach238(s).st:st)>=x.st;
+const on239=s=>{const O=v239Fix().on[s]||{};return sp239(s).L.filter(x=>O[x.n]!=null);};
+const mixN239=s=>V239.mixN[(spec238(s)||{}).s]||3;
+/* what it is worth in one place, and what the whole branch pays: parts of the normal sales */
+function ctx239(s,id,nc){const X=ix238(),u=unit28(id)||{},H=HUBS.find(h=>h.city===city238(id));return {own:(FEED238[s]||[]).reduce((t,a)=>t+(X.ct[a+"|"+u.ctry]||0),0),nc:nc||0,pop:H?v10Pop(H.pop):.2};}
+const val239=(x,d,C)=>x.tg.reduce((t,g)=>t+tag239(g,d,C),0)/x.tg.length*(x.one?V239.one.v:V239.mix.v);
+function wp239(S,id,nc){const O=on239(S.id);if(!O.length)return {v:0,n:0};const d=findPlace(id)||{},C=ctx239(S.id,id,nc);return {v:Math.min(V239.max,O.reduce((t,x)=>t+val239(x,d,C),0)),n:O.length};}
+function free239(s){return (v239Fix().fr[s]||0)>G.t;}
+function spcm239(S){if(!S||!S.rev||free239(S.id))return 0;return on239(S.id).reduce((t,x)=>t+Math.round(S.rev*(x.one?V239.one.m:V239.mix.m)),0);}
+/* with the buildings of today: [sales more, cost, left] a month */
+function base239(s){const S=spec238(s);return shops238(s).filter(x=>x.ok&&!(x.o&&frozen42(x.o))).map(x=>{const lc=lc238(x);return {d:findPlace(x.dist)||{},C:ctx239(s,x.dist,cl238(s,x.city).length),q:S.rev*curve238(x)*(1+(flag238(x.id)?V238.fl.rev:0))*(1+lc.v)};});}
+function gain239(s,x,B){const S=spec238(s),v=Math.round(B.reduce((t,b)=>t+b.q*val239(x,b.d,b.C),0)),c=B.length*Math.round(S.rev*(x.one?V239.one.m:V239.mix.m));return [v,c,Math.round(v*(1-V238.flow))-c];}
+function no239(s,i){const x=sp239(s).L[i];if(!x)return "Not on the list.";const O=on239(s);if(O.includes(x))return "";if(!open239(s,x))return "Opens "+LB239[x.st]+".";if(!x.one&&O.filter(y=>!y.one).length>=mixN239(s))return `${mixN239(s)} at the same time for this size: switch one off first.`;return "";}
+function go239(s,i){if(no239(s,i))return false;const V=v239Fix(),x=sp239(s).L[i],O=V.on[s]=V.on[s]||{},was=O[x.n]!=null;if(was)delete O[x.n];else{if(x.one)sp239(s).L.forEach(y=>{if(y.one)delete O[y.n];});O[x.n]=Math.floor(G.t);news238(s,x.ic,`${x.n}: we are known for it from today.`);}if(!Object.keys(O).length)delete V.on[s];renderAll();return true;}
+/* ---------- the good deeds: what each leaves behind ---------- */
+const gd239=(k,c,s)=>!!(G.v239&&G.v239.gd.some(x=>x.k===k&&x.d>G.t&&(k==="gh"||x.c===c)&&(k!=="gn"||x.s===s)));
+function deed239(s,x,city,day){const V=v239Fix(),D=GD239[x.k];if(x.k==="gp"){let n=0;Object.keys(G.heat||{}).forEach(d=>{if(city238(d)===city){G.heat[d]=clamp(G.heat[d]*(1-x.z*.1),0,100);n++;}});return `${D[0]} The heat in ${city} falls by ${x.z*10}%.`;}
+	if(x.k==="gs"){try{repAdd33("U",x.z);}catch(e){}return `${D[0]} The street name +${x.z}.`;}
+	V.gd=V.gd.filter(y=>!(y.k===x.k&&y.c===city&&y.s===s));V.gd.push({k:x.k,s,c:city,d:day+GDD239[x.k]});return `${D[0]} ${{gf:`Until ${fmtDate(day+GDD239.gf,1)} a blow in ${city} costs half of the name.`,gh:`Until ${fmtDate(day+GDD239.gh,1)} our wounded heal twice as fast.`,gg:`Until ${fmtDate(day+GDD239.gg,1)} we build a fifth faster in ${city}.`,gn:`Until ${fmtDate(day+GDD239.gn,1)} the name in ${city} grows 1 point more a month.`}[x.k]}`;}
+function heal239(){if(!gd239("gh"))return 0;let n=0;Object.values(G.crewState||{}).forEach(s=>{if(s&&s.st==="hurt"&&s.until>G.t+1){s.until-=1;n++;}});return n;}
+{const _d=dayTick;dayTick=function(day){const r=_d.apply(this,arguments);if(MAPWIN||!G)return r;try{const V=v239Fix();if(V.gd.length){heal239();V.gd=V.gd.filter(x=>x.d>day);}Object.keys(V.fr).forEach(s=>{if(V.fr[s]<=day)delete V.fr[s];});}catch(e){console.warn("v239",e);}return r;};}
+/* the government's thanks: a building that is ordered in that city is ready sooner */
+let BD239="";
+{const _v=v10Days;v10Days=function(S){const n=_v.apply(this,arguments);return BD239&&S&&S.k!=="farm"&&gd239("gg",BD239)?Math.ceil(n*.8):n;};}
+{const _b=buyBuilding;buyBuilding=function(sp,pl){const w=BD239;BD239=city238(pl);try{return _b.apply(this,arguments);}finally{BD239=w;}};}
+/* three campaigns for the page: the feast, the good deed and the other one that fit the purse */
+function pick239(s){const m=clean()+G.dirty,run=(v238Fix().cg.find(r=>r.s===s)||{}).i,L=cg239(s).filter(x=>x.i!==run&&open239(s,x)&&!((v238Fix().rest[s+"|"+x.i]||0)>G.t)),b=f=>{const Q=L.filter(f),P=Q.filter(x=>cgCost238(s,x.i)<=m*.1).sort((a,b)=>b.K-a.K||a.c-b.c);return P[0]||Q.sort((a,b)=>a.c-b.c)[0];};
+	return [b(x=>x.k==="fest"),b(x=>x.g),b(x=>!x.g&&x.k!=="fest")].filter(Boolean).slice(0,run==null?3:2);}
+/* ---------- one building, one window (the owner: "left picture, middle ledger with down the total profit (summed up by everything, also recurring activities and specialities)
+   right side button activities (pop up), specialities (pop up), buy or cancel button") ---------- */
+const mn239=v=>(v<0?"−":"")+money(Math.abs(v));
+/* the lines the ledger shows apart: what the specialities, a campaign and the activities add, and what they leave of the profit */
+function xl239(S,m){const P=m.P||[],q=r=>P.filter(p=>r.test(p.t)).reduce((t,p)=>t+p.v,0),sp=Math.round(S.rev*q(/^Known for /)),bo=Math.round(S.rev*q(/^A campaign /)),A=m.x9||{inn:[],out:[],act:0},f=1-V238.flow;
+	return {inn:(m.x9?A.inn:[]).concat(bo?[["📣 The campaign",bo]]:[],sp?[["🏷️ The specialities",sp]]:[]),out:A.out,act:Math.round(bo*f)+A.act,sp:Math.round(sp*f)-(m.k9||0)};}
+/* one line a side for everything added, the list on hover: the ledger keeps one size however much runs */
+const add239=(A,row,t)=>row(t,A.reduce((n,x)=>n+x[1],0),1).replace("<div",`<div data-tip="${esc(A.length?A.map(x=>x[0]+" "+mo239(x[1])).join(" · "):"Nothing yet. Activities, specialities, a campaign, upgrades and wages are counted here.")}"`);
+/* a building of ours, in the form the ledger reads: the first year, the flagship, the routes, the activities, the upgrades and the wages are lines of their own */
+function own239(x){const S=spec238(x.spec),m=mon238(x),up=x.o&&!m.fz?bonus38(x.o):0,wg=x.o?v9Staff(x.o.id).reduce((t,n)=>t+(((G.recruits||{})[n]||{}).wage||0),0):0,lc=m.lc||{v:0,m:0,c:0},r0=m.r0||0;if(m.fz)return {rev:up,cost:m.cost+wg,sec:0,k9:0,P:[],x9:{inn:up?[["⬆ The upgrades",up]]:[],out:wg?[["👥 Wages of the crew",wg]]:[],act:0}};
+	const a=r0-m.b.rev,l=m.rev-r0,sw=Math.round(r0*lc.m);return {rev:m.rev+up,cost:m.cost+wg,sec:x.o?m.b.sec||0:0,k9:spcm239(S),P:parts238(S,x.dist),x9:{inn:[a?[[m.cu!==1?"🎉 The first year":"",m.fl?"👑 the flagship":"",m.l?"🔗 its routes":""].filter(Boolean).join(", ")||"The place",a]:0,l?["📈 The activities here",l]:0,up?["⬆ The upgrades",up]:0].filter(Boolean),out:[sw?["📈 The activities here",sw]:0,wg?["👥 Wages of the crew",wg]:0].filter(Boolean),act:Math.round(l*(1-V238.flow))-sw+Math.round(r0*lc.c)}};}
+/* a family house has the picture and the words of its branch */
+const home239=id=>{const x=ix238().l.find(y=>y.id==="home:"+id);return x?{spec:x.spec,k:(spec238(x.spec)||{}).k}:null;};
+/* a building outside the branches (a trap house, a safe house, an HQ), or one still being built: its month in the same two columns with the same total */
+function plain239(o){const M=month39b(o),rd=v10Ready(o),R=M.rows,num2=r=>r[2]&&typeof r[1]==="number"&&r[1],row=r=>`<div><span>${esc(r[0])}</span><b>${typeof r[1]==="number"?money(Math.abs(r[1])):esc(r[1]==null?"✔":r[1])}</b></div>`,i=R.filter(r=>num2(r)>0),c=R.filter(r=>num2(r)<0),q=R.filter(r=>!r[2]),sm=A=>A.reduce((t,r)=>t+Math.abs(r[1]),0),net=M.net;
+	return `<div class="lg238"><div class="in"><h4>📥 BRINGS IN EVERY MONTH</h4>${i.concat(q).map(row).join("")||row(["No till of its own","—"])}<div class="sm"><span>SALES</span><b>${sm(i)?money(sm(i)):"—"}</b></div></div><div class="out"><h4>📤 NEEDS EVERY MONTH</h4>${c.map(row).join("")||row(["Nothing","—"])}<div class="sm"><span>COSTS</span><b>${money(sm(c))}</b></div></div>
+		<div class="tl239 ${net<0?"dn":"up"}"><span>${net<0?i.length?"TOTAL LOSS A MONTH":"COSTS A MONTH":"TOTAL PROFIT A MONTH"}${rd?"":`<small>from ${fmtDate(o.ready,1)} on, when it opens</small>`}</span><b>${money(Math.abs(net))}</b></div></div>`;}
+const file239=id=>id==="home:nc43"?ncFile43():openLocation(String(id).replace(/^home:/,""));
+/* Nonna's Cuts, the family butcher: the same window as every other building */
+function cuts239(P){const d=document.createElement("div");d.innerHTML='<div class="bfd39b"><p></p></div>';const q=P.querySelector(".qt43"),pp=P.querySelector(".ppl43"),w=[...P.querySelectorAll(".lines > p")].filter(x=>x!==q),tb=P.querySelector(".lines > table"),bo=P.querySelector("#bo43");if(tb&&ix238().l.some(y=>y.id==="home:nc43"))tb.remove();return {pic:svg114("🥩","#6b1a14","Family front"),rings:[],facts:[d.firstChild,q],main:[pp,...w],rail:bo?[{b:bo,s:"the branch and its shops"}]:[]};}
+/* the rail: activities and specialities; without a building yet the activities are the campaigns of the branch */
+const cmd239=(c,a)=>{if(MAPWIN){post(window.opener,{gg:"cmd",c,a});toast("Opened on the management screen.");}else CMDS[c](...a);};
+function act239(s,id){const x=id&&ix238().l.find(y=>y.id===id);if(x&&x.ok)loc238(id);else camp239(s);}
+function rail239(rl,s,id){if(!CA239[s]||rl.querySelector(".ac239"))return;const x=id&&ix238().l.find(y=>y.id===id),O=on239(s),run=v238Fix().cg.find(r=>r.s===s),mk=(ic,t,sub,c,a)=>{const b=document.createElement("button");b.type="button";b.className="bt114 ac239";b.innerHTML=`${ic} ${t}`;b.dataset.s114=sub;b.onclick=e=>{e.stopPropagation();const p=$("#modal .pop");if(p&&!MAPWIN){if(id)p._r35=()=>file239(id);p._r35s=-1;}cmd239(c,a);};return b;};   /* BACK brings this window again with its new numbers */
+	const A=mk("📣","ACTIVITIES",x?`${lc238(x).n} running here${run?", a campaign in "+run.c:""}`:`${cg239(s).length} campaigns for the branch`,"act239",[s,id]),B=mk("🏷️","SPECIALITIES",O.length?`${O.length} on, ${free239(s)?"free for now":x||shops238(s).length?money(spcm239(spec238(s)))+" a month each building":"from the first building on"}`:`${sp239(s).L.length} to choose from`,"spec239",[s]);
+	if(id)rl.prepend(A,B);else{const f=rl.firstElementChild;f?f.after(A,B):rl.append(A,B);}}
+/* the building file: sell and close stand low right, where BUILD and CANCEL stand before it is ours */
+{const _a=apply114;apply114=function(P){const r=_a.apply(this,arguments);try{if(P&&P._b239&&P.dataset.f114&&!P.dataset.d239){P.dataset.d239="1";const id=P._b239,x=ix238().l.find(y=>y.id===id),rl=P.querySelector(".rl114"),c=P.querySelector(":scope > .foot #alClose"),o=o45(id);if(rl){if(x)rail239(rl,x.spec,id);if(o&&!o.rented){const w=why45(o),sl=G.v45.sale[id],b=document.createElement("button");b.type="button";b.className="bt114 sl45239";b.innerHTML=sl?"🏷️ FOR SALE":"💵 SELL";b.dataset.s114=sl?"bids are coming in":w||"about "+money(val45(o));if(w&&!sl)b.classList.add("no239");b.onclick=e=>{e.stopPropagation();cmd239("sell239",[id]);};rl.appendChild(b);}
+	if(c){c.classList.add("bt114");rl.appendChild(c);const ft=P.querySelector(":scope > .foot");if(ft&&!ft.querySelector("button"))ft.style.display="none";}try{fit114(P);}catch(e){}}}}catch(e){console.warn("v239",e);}return r;};}
+CMDS.act239=(s,id)=>act239(s,id);CMDS.spec239=s=>spec239(s);CMDS.sell239=id=>sellPop45(id);
+/* the activities of a building have two sides: this place, and the whole city */
+const tabs239=(id,on)=>id?`<div class="tb239">${[["loc","📍 THIS PLACE"],["camp","🌆 THE WHOLE CITY"]].map(([k,n])=>`<button class="btn62${k===on?" on":""}" data-at239="${k}|${esc(id)}">${n}</button>`).join("")}</div>`:"";
+document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-at239],[data-la239]");if(!t||typeof G==="undefined"||!G)return;e.preventDefault();if(t.dataset.la239){loc238(t.dataset.la239);return;}const [k,id]=t.dataset.at239.split("|"),x=ix238().l.find(y=>y.id===id);if(!x)return;if(k==="loc")loc238(id,1);else{G.ui.ct238=G.ui.ct238||{};G.ui.ct238[x.spec]=x.city;camp239(x.spec,1,id);}});
+/* ---------- the two windows: all campaigns, all specialities ---------- */
+const mo239=v=>(v<0?"−":"+")+money(Math.abs(v)),pic239=s=>`<div class="ph239">${pic238(pick181(["b_"+s]))||`<i>${spi35(s)}</i>`}</div>`;
+const HOWC239="CAMPAIGNS\nPaid once. One runs at a time, then the same one rests for 180 days. Small, middle and large ones exist of every kind: a large one costs more, takes longer and makes more of a name.\nA feast makes the city talk, an advert sells quickly, a card for regulars sells for nine months, a star is the greatest name and the greatest risk.\nA good deed costs little, lifts the legal name and leaves something behind: the police cool the city down, the fire brigade halves the next blow, the hospital heals our wounded faster, the government lets us build faster, the neighbourhood spreads the name, the street remembers.\nEvery campaign can fall flat; an Operational Manager makes that a quarter less likely.\n\nMORE OF THEM\nA small branch starts with 5 campaigns, a middle one with 10, a large one with 20. The rest opens step by step as the name grows from the city to the world.\n\nAll these numbers are [PROPOSED].";
+const HOWS239="WHAT WE ARE KNOWN FOR\nEach of these is a switch for the whole branch. It stays on, and every open building pays for it every month until you switch it off. The menu stays the same everywhere: only what that one product earns goes up.\nThe first group is one of a kind: choosing one switches the other off (up to +8% sales, 0.8% of the normal sales a month). From the other groups several run together: 3 in a small branch, 5 in a middle one, 8 in a large one (up to +3% each, 0.3% a month).\nWHERE it pays is written on every one. The best place gives all of it, another place a part, and the wrong place takes a little away. Green is what is left a month with the buildings of today, after the cost.\nA warehouse or a farm looks at other things: our own shops it supplies, its outside clients, a port, an airport, a big city.\n\nThe rest opens step by step as the name grows from the city to the world.\n\nAll these numbers are [PROPOSED].";
+function eff239(s,x){return `${x.d} days · the name +${x.K} · sales +${Math.round(x.rev*100)}% for ${x.mo} months${x.L?` · the legal name +${x.L}`:""} · ${Math.round(x.bad*(br35(s).mgr?.75:1)*100)}% chance it falls flat`;}
+function camp239(s,back,id){const V=v238Fix(),L=cg239(s),R=reach238(s),city=cgCity238(s),run=V.cg.find(r=>r.s===s),C=[...new Set(shops238(s).filter(x=>x.ok).map(x=>x.city))].sort((a,b)=>k238(s,a)-k238(s,b)),day=Math.floor(G.t),gd=v239Fix().gd,nO=L.filter(x=>open239(s,x,R.st)).length;
+	const card=x=>{const op=open239(s,x,R.st),on=run&&run.i===x.i,no=cgNo238(s,x.i),rs=(V.rest[s+"|"+x.i]||0)>G.t&&!on,g=GD239[x.k];return `<div class="cc239${on?" on":""}${op?"":" lk"}"><i>${op?x.ic:"🔒"}</i><b>${esc(x.n)}</b><p>${esc(x.t)}</p><em>${x.d} days · the name +${x.K} · sales +${Math.round(x.rev*100)}%, ${x.mo} mo${g?`<u>${g[0]} ${x.k==="gp"?`the heat −${x.z*10}%`:x.k==="gs"?`the street name +${x.z}`:g[3]}</u>`:""}</em>${on?`<span>RUNNING · until ${fmtDate(run.d1,1)}</span>`:!op?`<span>OPENS ${LB239[x.st].toUpperCase()}</span>`:rs?`<span>AGAIN FROM ${fmtDate(V.rest[s+"|"+x.i],1)}</span>`:`<button class="buy ${no?"r":"g"}" data-cg238="${s}|${x.i}" data-tip="${esc(no||eff239(s,x))}">START ${money(cgCost238(s,x.i))}</button>`}</div>`;};
+	const grp=(t,f)=>{const Q=L.filter(f).sort((a,b)=>a.st-b.st||a.c-b.c);return `<h4>${t} · ${Q.length}</h4><div class="cw239">${Q.map(card).join("")}</div>`;};
+	const act=k=>gd.filter(x=>x.k===k&&x.d>G.t&&(k!=="gn"||x.s===s)),lg=Object.entries(GD239).map(([k,g])=>{const A=act(k);return `<p class="${A.length?"on":""}" data-tip="${esc(g[2])}">${g[0]} <b>${g[1]}</b> ${A.length?`${k==="gh"?"":esc(A[0].c)+", "}until ${fmtDate(A[0].d,1)}`:g[3]}</p>`;}).join("");
+	const x=run&&L[run.i],body=`<div class="sl239">${pic239(s)}${meter238(s,{sm:1})}<h4>📍 THE CITY</h4>${C.length?`<select data-ct238="${s}">${C.map(c=>`<option value="${esc(c)}" ${c===city?"selected":""}>${esc(c)} · the name ${Math.round(k238(s,c))}</option>`).join("")}</select>`:`<p class="nx239">Open a building of this branch first.</p>`}
+		<h4>📣 RUNNING NOW</h4>${x?`<div class="rn239"><b>${x.ic} ${esc(x.n)}</b><p>${esc(run.c)}, until ${fmtDate(run.d1,1)}</p><div><i style="transform:scaleX(${clamp((day-run.d0)/Math.max(1,run.d1-run.d0),.03,1).toFixed(3)})"></i></div></div>`:`<p class="nx239">Nothing. The city talks about somebody else.</p>`}
+		<h4>🎁 WHAT A GOOD DEED LEAVES</h4><div class="lg239">${lg}</div>${(V.nw[s]||[]).length&&spec238(s).s!=="S"?`<h4>🗞️ WHAT HAPPENED</h4>${V.nw[s].slice(0,4).map(q=>`<p class="nw238">${fmtDate(q[0],1)} · ${q[1]} ${esc(q[2])}</p>`).join("")}`:""}</div>
+		<div class="sr239" data-ok107="1">${grp("🎉 FEASTS",y=>y.k==="fest")}${grp("🤲 GOOD DEEDS",y=>y.g)}${grp("📣 ADVERTS, REGULARS AND STARS",y=>!y.g&&y.k!=="fest")}</div>`;
+	pop62("camp239:"+s,{ic:spi35(s),kick:`${L.length} CAMPAIGNS · ${nO} OPEN${nO<L.length?` · ${L.length-nO} OPEN WITH THE NAME`:""}`,title:`${esc(bn238(s))}: make it known`,body,w:1880,cls:"w239 cp239",right:tabs239(id,"camp")+ii(HOWC239)},!!back);}
+function spec239(s,back){const Z=sp239(s),R=reach238(s),B=base239(s),O=on239(s),mix=O.filter(x=>!x.one).length,N=mixN239(s),T=O.reduce((t,x)=>{const g=gain239(s,x,B);return [t[0]+g[0],t[1]+g[1],t[2]+g[2]];},[0,0,0]),fr=free239(s),nO=Z.L.filter(x=>open239(s,x,R.st)).length;
+	const tile=x=>{const on=O.includes(x),op=on||open239(s,x,R.st),g=gain239(s,x,B),no=no239(s,x.i);return `<button class="sp239${on?" on":""}${op?"":" lk"}${op&&no?" dm":""}" role="switch" aria-checked="${on}" data-sw239="${s}|${x.i}" data-tip="${esc(!op?no:`${B.length?`With the buildings of today: ${mo239(g[0])} sales, ${money(g[1])} cost, ${mo239(g[2])} left a month.`:"It works from the first building on."}${no?" "+no:on?" Click: off.":" Click: on."}`)}"><i>${op?x.ic:"🔒"}</i><b>${esc(x.n)}</b><small>${op?x.tg.map(t=>TG239[t]).filter((t,i,A)=>A.indexOf(t)===i).join(", "):"opens "+LB239[x.st]}</small>${op&&B.length?`<em class="${g[2]<0?"dn":"up"}">${mo239(g[2])}</em>`:""}</button>`;};
+	const body=`<div class="sl239">${pic239(s)}${meter238(s,{sm:1})}<h4>🏷️ KNOWN FOR</h4><div class="kn239">${O.map(x=>`<span>${x.ic} ${esc(x.n)}</span>`).join("")||`<p class="nx239">Nothing yet. People come because we are near.</p>`}</div>
+		<h4>🔘 AT THE SAME TIME</h4><div class="pp239">${Array.from({length:N},(_,i)=>`<i class="${i<mix?"on":""}"></i>`).join("")}<b>${mix} of ${N}</b></div>
+		<div class="tls238"><div class="tl238"><small>MORE SALES A MONTH</small><b class="${T[0]<0?"dn":"up"}">${mo239(T[0])}</b></div><div class="tl238"><small>COSTS A MONTH</small><b>${fr?"free":money(T[1])}</b></div><div class="tl238" style="grid-column:span 2"><small>${T[2]+(fr?T[1]:0)<0?"LOST":"LEFT"} A MONTH, WITH THE BUILDINGS OF TODAY</small><b class="${T[2]+(fr?T[1]:0)<0?"dn":"up"}">${money(Math.abs(T[2]+(fr?T[1]:0)))}</b></div></div>
+		${fr?`<p class="nx239">🎁 The first months are free, until ${fmtDate(v239Fix().fr[s],1)}.</p>`:""}</div>
+		<div class="sr239" data-ok107="1">${Z.Q.map(g=>`<h4>${esc(g.t)}<u>${g.one?"one stops the others":`several together, ${N} in all`}</u></h4><div class="sg239${g.one?" one":""}"${g.one?` style="grid-template-columns:repeat(${g.o.length},minmax(0,1fr))"`:""}>${g.o.slice().sort((a,b)=>a.st-b.st).map(tile).join("")}</div>`).join("")}</div>`;
+	pop62("spec239:"+s,{ic:spi35(s),kick:`${Z.L.length} SPECIALITIES · ${nO} OPEN${nO<Z.L.length?` · ${Z.L.length-nO} OPEN WITH THE NAME`:""}`,title:`${esc(bn238(s))}: what we are known for`,body,w:1880,cls:"w239 ss239",right:ii(HOWS239)},!!back);}
+/* a window that is open is drawn again in its place */
+function re239(){const c=$("#modal.on > .cp239 [data-cg238],#modal.on > .cp239 [data-ct238]"),k=$("#modal.on > .ss239 [data-sw239]");if(c){const t=$("#modal.on > .cp239 [data-at239]");camp239((c.dataset.cg238||c.dataset.ct238).split("|")[0],1,t?t.dataset.at239.split("|")[1]:"");}else if(k)spec239(k.dataset.sw239.split("|")[0],1);}
+document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-ca239],[data-sa239],[data-sw239]");if(!t||typeof G==="undefined"||!G)return;const d=t.dataset;if(d.ca239){camp239(d.ca239);return;}if(d.sa239){spec239(d.sa239);return;}
+	const [s,i]=d.sw239.split("|"),no=no239(s,+i);if(no)toast(no);else if(go239(s,+i))re239();});
+/* ---------- living windows: light, smoke and weather in the popups ----------
+   Only opacity and transform move, nothing is measured, nothing is redrawn; off with "reduce motion" and with the switch in the Menu. */
+const AIRS239={candle:[["cn"],"",0],embers:[["cn"],"em",28],smoke:[["cn","ms","ms b"],"",0],neon:[["n1","n2"],"",0],siren:[["s1","s2"],"",0],mist:[["ms","ms b"],"",0],steam:[["ms","ms b"],"st",5],snow:[["ms"],"sn",22],rain:[["ms"],"rn",24],bubbles:[["cn"],"bu",22],gold:[["cn"],"go",26],dust:[["cn"],"du",26],feather:[["cn"],"fe",9]};
+const AIRB239={b_piz:"embers",b_cuts:"candle",b_saints:"smoke",b_pace:"smoke",b_silk:"neon",b_club:"neon",b_hotel:"gold",b_atel:"dust",b_merid:"dust",b_church:"smoke",b_monarch:"gold",b_linea:"snow",b_truffo:"mist",b_suite:"steam",b_oliva:"dust",b_formag:"dust",b_notte:"bubbles",b_fedele:"gold",b_anatra:"feather",b_gallina:"feather",b_capra:"dust",b_porco:"dust",b_terra:"dust"};
+const AIRR239=[[/arrest|bust|cops|trial_l|detect|evid|feds|seized|bribe/,"siren"],[/war|raid|heist|_hit|fire|machete|gang|payback|conq|trouble/,"embers"],[/church|mass|funeral|blood|crypt|table|council|wax|body|fall|cattedrale/,"smoke"],[/sea|bert|dock|cove|drop|landed|fleet/,"mist"],[/rain/,"rain"],[/night|tempt|strip/,"neon"],[/farm|cont_|country/,"dust"],[/wedding|feast|birth|win|hold|state|city|won|release|newgame|open|peace|fame/,"gold"]];
+function airK239(k){k=String(k||"");return AIRB239[k]||(AIRR239.find(r=>r[0].test(k))||[0,"candle"])[1];}
+function air239(k,cls,m){const [L,p,n]=AIRS239[k]||AIRS239.candle;let h=L.map(x=>`<u class="${x}"></u>`).join("");for(let i=0;i<Math.round(n*(m||1));i++){const r=q=>frac("air239",k,i,q);h+=`<i class="${p}" style="left:${(r("x")*100).toFixed(1)}%;--x:${Math.round((r("w")-.5)*110)}px;--s:${(.6+r("s")).toFixed(2)};animation-duration:${((p==="rn"?1.1:p==="fe"?13:7)+r("d")*(p==="rn"?.7:8)).toFixed(1)}s;animation-delay:-${(r("e")*15).toFixed(1)}s"></i>`;}return `<div class="air239 ${cls||""}" data-air239="${k}" aria-hidden="true">${h}</div>`;}
+function fx239(){try{return localStorage.getItem("gg-fx239")!=="0";}catch(e){return true;}}
+const still239=()=>!fx239()||(typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion:reduce)").matches);
+let LAST239="";
+function dress239(P){if(!P||still239())return;const id=P.dataset.who32||(P.querySelector("h3,h2")||{}).textContent||"pop";if(id!==LAST239){LAST239=id;P.classList.add("in239");}
+	P.querySelectorAll(".pi114.hp181 > .pc181,.art.ha181 > .ar181,.pb238 > img,.ph238 > img,.ph239 > img").forEach(im=>{const nx=im.nextElementSibling;if(nx&&nx.classList.contains("air239"))return;const k=(im.getAttribute("src")||"").replace(/^.*\/|\.[a-z]+$/g,"");im.insertAdjacentHTML("afterend",air239(airK239(k)));});
+	const bg=P.querySelector(":scope > .bg181");if(bg&&!P.querySelector(":scope > .air239"))bg.insertAdjacentHTML("afterend",air239(airK239((bg.getAttribute("src")||"").replace(/^.*\/|\.[a-z]+$/g,"")),"bk",1.4));}
+(()=>{const m=$("#modal");document.body.classList.toggle("still239",!fx239());if(!m||typeof MutationObserver==="undefined")return;new MutationObserver(()=>{try{if(!m.classList.contains("on")){LAST239="";return;}dress239(m.querySelector(":scope > .pop"));}catch(e){console.warn("v239",e);}}).observe(m,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});})();
+{const _p=PAGES.menu;PAGES.menu=function(){const h=_p.apply(this,arguments),on=fx239();return h.replace(/(<div class="card"><h3>New game<\/h3>)/,`<div class="card fx239c"><h3>Living windows</h3><p>${[["1","ON"],["0","OFF"]].map(([k,n])=>`<button class="btn ${(k==="1")===on?"gold":"ghost"}" data-fx239="${k}">${n}</button>`).join(" ")} ${ii("Candle light, embers, smoke, neon, snow and gold dust in the popups. Off makes every window stand still. Your computer's own setting for less motion is always followed. Kept on this computer for every save.")}</p></div>$1`);};}
+document.addEventListener("click",e=>{const t=e.target&&e.target.closest&&e.target.closest("[data-fx239]");if(!t)return;try{localStorage.setItem("gg-fx239",t.dataset.fx239);}catch(x){}document.body.classList.toggle("still239",!fx239());renderPage("menu");});
+/* ===================== end v239 ===================== */
 boot();</script>
 <style id="lc-universal-theme">
 /* One Underworld palette for management pages, nested navigation and every dialog. */
@@ -53156,6 +53675,56 @@ body.rm103 .cw107::before{animation:none!important;opacity:.6}
 .sd238 .cg238 em{display:block}
 .ds238{margin-top:12px;border:1px solid #6b4a26;border-radius:8px;padding:12px 18px;background:linear-gradient(180deg,#26190fd9,#1a110ad9)}.ds238 h4{margin:10px 0 4px;font:700 13px Georgia,serif;letter-spacing:.08em;color:#e6c46c}.ds238 h4:first-child{margin-top:0}.ds238 p{margin:0;font:16px/1.45 Georgia,serif;color:#eadbbb}
 /* end v238 css */
+/* v239: all campaigns and specialities in two windows, and the living windows */
+.w239 .bd62{display:grid;grid-template-columns:400px minmax(0,1fr);gap:20px;padding:12px 18px 14px}.w239 h4{margin:10px 0 5px;font:700 13px Georgia,serif;letter-spacing:.08em;color:#e6c46c}.sr239>h4:first-child{margin-top:0}.sr239 h4 u{margin-left:12px;text-decoration:none;font:14px Georgia,serif;letter-spacing:0;color:#eadbbb}
+.sl239{display:flex;flex-direction:column}.sl239 .mt238.sm{margin-top:12px}.sl239 .mt238.sm em{min-width:0}.sl239 select{width:100%;font:15px Georgia,serif;padding:6px 8px}.nx239{margin:2px 0;font:15px/1.35 Georgia,serif;color:#e8d6a8}
+.ph239{position:relative;height:225px;flex:0 1 auto;border:2px solid #c9a24a;border-radius:9px;overflow:hidden;display:grid;place-items:center;font-size:80px;background:#120c0a}.ph239 img{width:100%;height:100%;object-fit:cover;display:block}
+.cw239{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cc239{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;gap:1px 9px;padding:7px 11px 8px;border:1px solid #6b4a26;border-radius:8px;background:linear-gradient(180deg,#281a10,#1a110a);color:#e8d6a8}
+.cc239>i{grid-row:1/3;font-style:normal;font-size:24px;text-align:center}.cc239 b{grid-column:2/4;font:700 15.5px/1.2 Georgia,serif;color:#ffe7a8}.cc239 p{grid-column:2/4;margin:0;font:14px/1.25 Georgia,serif;color:#eadbbb}
+.cc239 em{grid-column:1/3;align-self:end;font:13px/1.3 Georgia,serif;font-style:normal;color:#dcc07e}.cc239 em u{display:block;text-decoration:none;color:#b4dc9a}.cc239>.buy,.cc239>span{grid-column:3;align-self:end;white-space:nowrap}.cc239>.buy{padding:4px 11px}.cc239>span{font:700 12px/1.25 Georgia,serif;letter-spacing:.04em;color:#ffe7a8;text-align:right;white-space:normal;max-width:130px}
+.cc239.on{border-color:#e6c46c;background:linear-gradient(180deg,#45300f,#261a09)}.cc239.lk{background:#150e09;border-style:dashed}.cc239.lk b{color:#d8c08a}.cc239.lk p{color:#cbb78f}.cc239.lk em{color:#bfa56c}.cc239.lk em u{color:#9cbd87}
+.lg239 p{margin:0;padding:3px 0;font:14px/1.3 Georgia,serif;color:#dcc898;border-bottom:1px dotted #6b4a2688}.lg239 p b{color:#f3deaa}.lg239 p.on,.lg239 p.on b{color:#b9e6a4}
+.rn239{padding:8px 12px;border:1px solid #e6c46c;border-radius:8px;background:linear-gradient(180deg,#45300f,#261a09)}.rn239 b{font:700 16px Georgia,serif;color:#ffe7a8}.rn239 p{margin:1px 0 6px;font:14px Georgia,serif;color:#eadbbb}.rn239>div{height:8px;border-radius:4px;background:#0d0805;overflow:hidden}.rn239>div i{display:block;height:100%;background:linear-gradient(90deg,#8a6a2a,#ffe08a);transform-origin:0 50%}
+.sg239{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.sp239{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:0 8px;align-items:center;min-height:52px;padding:6px 10px;border:1px solid #6b4a26;border-radius:8px;background:linear-gradient(180deg,#281a10,#1a110a);color:#e8d6a8;cursor:pointer}
+.sp239:hover,.sp239:focus-visible{border-color:#e6c46c}.sp239 i{grid-row:1/3;font-style:normal;font-size:23px;text-align:center}.sp239 b{font:700 15px/1.2 Georgia,serif;color:#ffe7a8;grid-column:2/4}.sp239 small{font:13px/1.25 Georgia,serif;color:#dcc898}.sp239 em{align-self:end;font:700 13.5px Georgia,serif;font-style:normal;white-space:nowrap}.sp239 em.up{color:#b4dc9a}.sp239 em.dn{color:#ff9d84}
+.sp239.on{border-color:#ffe08a;background:linear-gradient(180deg,#5a4114,#2d1f0a);box-shadow:0 0 0 1px #ffe08a88}.sp239.on::before{content:"ON";position:absolute;right:8px;top:6px;padding:0 6px;border-radius:7px;background:#ffe08a;color:#1a1008;font:700 11px/16px Georgia,serif}.sp239.on b{padding-right:36px}.sp239.lk{background:#150e09;border-style:dashed;cursor:help}.sp239.lk b{color:#d8c08a}.sp239.dm b{color:#e6d2a0}.sp239.dm{background:#1a120b}
+.sg239.one .sp239{min-height:62px;border-width:2px}.sg239.one .sp239 b{font-size:16.5px}.sg239.one .sp239 i{font-size:27px}
+.kn239{display:flex;flex-wrap:wrap;gap:5px}.kn239 span{padding:3px 10px;border:1px solid #e6c46c;border-radius:12px;background:#3d2c14;font:14px Georgia,serif;color:#ffe7a8}.pp239{display:flex;align-items:center;gap:7px;font:15px Georgia,serif;color:#ffe7a8}.pp239 i{width:16px;height:16px;border-radius:50%;border:1px solid #c9a24a;background:#17100a}.pp239 i.on{background:radial-gradient(circle at 35% 30%,#fff2c0,#e2b23f)}.pp239 b{margin-left:6px}
+.bt239{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;margin:2px 0 6px;padding:8px 14px;border:1px solid #e6c46c;border-radius:8px;background:linear-gradient(180deg,#4a3512,#291b0a);color:#ffe7a8;font:700 15px Georgia,serif;letter-spacing:.03em;cursor:pointer}.bt239:hover,.bt239:focus-visible{background:linear-gradient(180deg,#634818,#38260e)}.bt239 u{margin-left:auto;text-decoration:none;font:14px Georgia,serif;color:#eadbbb}
+.sd238 .kn239{margin-bottom:5px}.sd238 .sm239{margin:2px 0 6px;font:14.5px Georgia,serif;color:#e8d6a8}.sd238 .sm239 b{color:#b4dc9a}.sd238 .sm239 b.dn{color:#ff9d84}
+@media (max-height:1400px){.w239 .bd62{padding-top:8px}.w239 h4{margin:6px 0 4px}.cc239{padding:5px 10px 6px}.cc239 p{font-size:13.5px;line-height:1.18}.cw239{gap:6px}.sg239{gap:6px}.sp239{min-height:48px;padding:4px 10px}.ph239{height:200px}}
+.lg238>.tl239{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;padding:9px 16px;border:2px solid #c9a24a;background:linear-gradient(90deg,#3d2c14,#241809)}.lg238>.tl239>span,.lg238>.tl239>b{border:0}.tl239>span{font:700 16px Georgia,serif;letter-spacing:.1em;color:#ffe7a8}.tl239 small{display:block;margin-top:2px;font:14px Georgia,serif;letter-spacing:0;color:#eadbbb}.tl239>b{font:700 27px Georgia,serif;color:#b9e6a4}.tl239.dn>b{color:#ff9d84}.lg238>div>.x239{cursor:help}.lg238>div>.x239 span{color:#ffe7a8}.lb239 .lg238{margin:0;gap:10px}.lb239 .lg238>div:not(.tl239){padding:6px 14px}.lb239 .lg238>div>div{padding:2px 0}.bf39b .bfr39b.m87{grid-auto-flow:dense}
+.ac239{border-color:#e6c46c!important}#modal .pop.fl114 .rl114 .sl45239{order:8;margin-top:auto!important}#modal .pop.fl114 .rl114 .sl45239 ~ #alClose{order:9}.fl114 .no239{opacity:.92}.tb239{display:flex;gap:6px;margin:0 10px 0 auto}.tb239 .btn62.on{background:#c9a24a!important;color:#1a1008!important}a.cn238{cursor:pointer;text-decoration:none}
+/* living windows: opacity and transform only */
+.air239{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit;container-type:size;contain:strict}.air239.bk{z-index:-1}
+.air239 u{position:absolute;inset:0;text-decoration:none}.air239 i{position:absolute;display:block;opacity:0;font-size:0}
+.air239 .cn{background:radial-gradient(ellipse at 50% 108%,#ffb04a80,#ff8a2a30 38%,transparent 66%);animation:cn239 5.3s ease-in-out infinite}@keyframes cn239{0%,100%{opacity:.5}9%{opacity:.85}16%{opacity:.6}31%{opacity:1}44%{opacity:.7}52%{opacity:.95}69%{opacity:.55}83%{opacity:.9}}
+.air239 .ms{inset:-10% -40%;background:radial-gradient(ellipse at 30% 78%,#f3ead66b,transparent 42%),radial-gradient(ellipse at 72% 60%,#f3ead64f,transparent 46%);animation:ms239 23s ease-in-out infinite alternate}.air239 .ms.b{animation-duration:31s;animation-direction:alternate-reverse}@keyframes ms239{from{transform:translate3d(-14%,3%,0) scale(1);opacity:.35}50%{opacity:1}to{transform:translate3d(14%,-6%,0) scale(1.18);opacity:.45}}
+.air239 .n1{background:radial-gradient(ellipse at 12% 20%,#ff3d8a59,transparent 52%);animation:n1239 7.1s linear infinite}.air239 .n2{background:radial-gradient(ellipse at 88% 26%,#4aa8ff4d,transparent 52%);animation:n2239 9.7s linear infinite}
+@keyframes n1239{0%,38%{opacity:1}40%{opacity:.35}43%{opacity:.9}46%{opacity:.5}50%,78%{opacity:1}84%{opacity:.7}100%{opacity:1}}@keyframes n2239{0%,55%{opacity:.85}58%{opacity:.25}63%{opacity:1}69%{opacity:.6}76%,100%{opacity:.85}}
+.air239 .s1{background:radial-gradient(ellipse at 0 45%,#e8332c66,transparent 56%);animation:s1239 3.4s ease-in-out infinite}.air239 .s2{background:radial-gradient(ellipse at 100% 45%,#2c62e866,transparent 56%);animation:s1239 3.4s ease-in-out -1.7s infinite}@keyframes s1239{0%,100%{opacity:.08}50%{opacity:1}}
+.air239 .em{bottom:-8px;width:5px;height:5px;border-radius:50%;background:#ffc46a;box-shadow:0 0 7px 2px #ff7a1faa;animation:up239 linear infinite}.air239 .bu{bottom:-14px;width:11px;height:11px;border-radius:50%;border:1px solid #ffe9b0cc;background:radial-gradient(circle at 32% 30%,#fff8,transparent 60%);animation:up239 linear infinite}.air239 .st{bottom:-30px;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle,#ffffff38,transparent 66%);animation:up239 linear infinite}
+@keyframes up239{0%{transform:translate3d(0,0,0) scale(var(--s));opacity:0}12%{opacity:.95}55%{opacity:.7}100%{transform:translate3d(var(--x),-104cqh,0) scale(calc(var(--s)*.6));opacity:0}}
+.air239 .sn{top:-10px;width:6px;height:6px;border-radius:50%;background:#f4fbff;box-shadow:0 0 5px #cfeaff;animation:dn239 linear infinite}.air239 .rn{top:-40px;width:1px;height:38px;background:linear-gradient(transparent,#cfe0ffb3);animation:rn239 linear infinite}.air239 .fe{top:-14px;width:17px;height:7px;border-radius:80% 12% 80% 12%;background:linear-gradient(90deg,#fffdf3,#d9cfb6);animation:fe239 ease-in-out infinite}
+@keyframes dn239{0%{transform:translate3d(0,0,0) scale(var(--s));opacity:0}10%{opacity:.95}80%{opacity:.8}100%{transform:translate3d(var(--x),106cqh,0) scale(var(--s));opacity:0}}@keyframes rn239{0%{transform:translate3d(0,0,0);opacity:0}15%{opacity:.8}100%{transform:translate3d(-26px,112cqh,0);opacity:.2}}
+@keyframes fe239{0%{transform:translate3d(0,0,0) rotate(-30deg);opacity:0}10%{opacity:.95}35%{transform:translate3d(60px,34cqh,0) rotate(38deg)}65%{transform:translate3d(-40px,68cqh,0) rotate(-34deg);opacity:.9}100%{transform:translate3d(var(--x),106cqh,0) rotate(20deg);opacity:0}}
+.air239 .du,.air239 .go{top:100%;width:4px;height:4px;border-radius:50%;background:#ffe9b8;box-shadow:0 0 6px #ffd98099;animation:du239 ease-in-out infinite}.air239 .go{background:#ffe08a;box-shadow:0 0 9px 1px #ffcf5acc}@keyframes du239{0%{transform:translate3d(0,-10cqh,0) scale(var(--s));opacity:0}25%{opacity:.9}40%{opacity:.35}60%{opacity:1}100%{transform:translate3d(var(--x),-92cqh,0) scale(calc(var(--s)*.7));opacity:0}}
+/* the window arrives piece by piece, its corners glint, the picture breathes */
+.in239>.bd62>*,.in239 .c1-114>*,.in239 .c2-114>*,.in239 .cw239>*,.in239 .sg239>*{animation:in239 .5s ease-out backwards}@keyframes in239{from{opacity:0}to{opacity:1}}
+.in239>.bd62>:nth-child(2),.in239 .c1-114>:nth-child(2),.in239 .c2-114>:nth-child(2){animation-delay:.1s}.in239>.bd62>:nth-child(3),.in239 .c1-114>:nth-child(3),.in239 .c2-114>:nth-child(3){animation-delay:.18s}.in239>.bd62>:nth-child(n+4),.in239 .c1-114>:nth-child(n+4),.in239 .c2-114>:nth-child(n+4){animation-delay:.26s}
+.in239 .cw239>:nth-child(4n+2),.in239 .sg239>:nth-child(5n+2){animation-delay:.1s}.in239 .cw239>:nth-child(4n+3),.in239 .sg239>:nth-child(5n+3){animation-delay:.18s}.in239 .cw239>:nth-child(4n),.in239 .sg239>:nth-child(5n+4){animation-delay:.26s}.in239 .sg239>:nth-child(5n){animation-delay:.34s}
+#modal .cr62,#deal72 .cr62{animation:cr239 6.4s ease-in-out infinite}#modal .cr62.tr,#deal72 .cr62.tr{animation-delay:-1.6s}#modal .cr62.br,#deal72 .cr62.br{animation-delay:-3.2s}#modal .cr62.bl,#deal72 .cr62.bl{animation-delay:-4.8s}@keyframes cr239{0%,100%{opacity:.55}50%{opacity:1}}
+#modal .hd62::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 6% 50%,#ffb04a2e,transparent 32%),radial-gradient(ellipse at 94% 50%,#ffb04a1c,transparent 26%);animation:cn239 6.1s ease-in-out infinite}
+#modal .bg181{animation:bg239 17s ease-in-out infinite alternate}@keyframes bg239{from{opacity:1}to{opacity:.78}}
+.pi114.hp181>.pc181,.pb238>img,.ph238>img,.ph239>img{animation:kb239 28s ease-in-out infinite alternate}@keyframes kb239{from{transform:scale(1)}to{transform:scale(1.07)}}
+.cc239.on::after,.rn239::after,.sp239.on::after,.br238 .cg238.on::after,.lp238 .cg238.on::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;box-shadow:0 0 14px 1px #ffcf5a88,inset 0 0 16px #ffcf5a2e;animation:gl239 3.6s ease-in-out infinite}.rn239,.br238 .cg238.on,.lp238 .cg238.on{position:relative}.sp239.on:nth-child(even)::after{animation-delay:-1.8s}@keyframes gl239{0%,100%{opacity:.25}50%{opacity:1}}
+#deal72 .ds72::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse at 50% 104%,#ffb04a30,transparent 58%);animation:cn239 5.3s ease-in-out infinite}
+.pp239 i.on{animation:gl239 3.6s ease-in-out infinite;animation-name:pp239}@keyframes pp239{0%,100%{opacity:.75}50%{opacity:1}}
+.still239 .air239,.still239 #modal .hd62::after,.still239 #deal72 .ds72::after{display:none}.still239 #modal *,.still239 #modal ::after,.still239 #deal72 *,.still239 .br238 .cg238.on::after{animation:none!important}
+@media (prefers-reduced-motion:reduce){.air239{display:none}#modal .cr62,#deal72 .cr62,#modal .hd62::after,#modal .bg181,#deal72 .ds72::after,.pi114.hp181>.pc181,.pb238>img,.ph238>img,.ph239>img,.cc239.on::after,.rn239::after,.sp239.on::after,.cg238.on::after,.pp239 i.on,.in239>.bd62>*,.in239 .c1-114>*,.in239 .c2-114>*,.in239 .cw239>*,.in239 .sg239>*{animation:none!important}}
+/* end v239 css */
 
 
 
