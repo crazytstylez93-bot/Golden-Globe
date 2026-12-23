@@ -3886,3 +3886,5 @@ Then, the same day: "make sure we can do these per city and make the list of thi
 **Passed only on the second try, replayed on their seeds:** `v64` — **a real bug:** a child born on the 1st opened the bone dice, and the monthly briefing never came; the dice now wait a day (one condition in the v44 `dayTick` wrapper), and the test puts such a birth on that day (the old game fails it). `v66` hovered on a need bubble (v178) that stood on the middle of the district: it now looks for a free spot. `v44` waited for a couple by luck: everybody who fits says yes in the test. `v86` compared two sets of rolls: now the same sixty.
 
 **Checked after the repair:** those tests on the failed seeds and at the other height; `v51`, `v53`, `v230`, `v231`, `tabs2`, `old`, `mw28`; `dup` 0, `reach` the three kept names, `same25` 7 passed, nobody renamed. The whole battery was not run a second time.
+
+**Merged into `main` (the owner's word, 2026-12-23):** the repairs and the docs.
