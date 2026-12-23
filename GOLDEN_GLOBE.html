@@ -18274,7 +18274,7 @@ function hearts44(day){const V=G.v44,C=circle44(),r=rng(G.seed+"|h44|"+day);if(C
 		if(best){if(best.meta)keepSu44(best.meta);V.mm={a:best.a,b:best.b,fit:best.fit,by,day,st:"open"};}}}
 function wedDaily44(day){const V=G.v44;V.wed.filter(w=>w.day<=day).forEach(w=>{V.wed=V.wed.filter(x=>x!==w);if(alive44(w.a)&&alive44(w.b)&&!spouse44(w.a)&&!spouse44(w.b))marry44(w.a,w.b,w.own?"their own wedding":"");});}
 const _dt44=dayTick; dayTick=function(day){const r=_dt44.apply(this,arguments);if(MAPWIN||!G||!G.v44||!G.fam22)return r;try{const V=G.v44;if(!V.hhInit)hhInit44();hhSync44();wedDaily44(day);
-	if(dateOf(day).d===1){hearts44(day);affairs44(day);}const n=V.pend[0];if(n&&!$("#modal").classList.contains("on")){V.pend.shift();if(fp44(n))dicePop44(n);}}catch(e){console.warn("v44",e);}return r;};
+	if(dateOf(day).d===1){hearts44(day);affairs44(day);}const n=V.pend[0];/* the 1st belongs to the monthly briefing (v64): the dice wait a day */if(n&&dateOf(day).d!==1&&!$("#modal").classList.contains("on")){V.pend.shift();if(fp44(n))dicePop44(n);}}catch(e){console.warn("v44",e);}return r;};
 
 /* ---------- the family page: household tabs, Nonna's card, partner boxes, affair children ---------- */
 const _pc44=pcard22; pcard22=function(p){let h=_pc44(p);try{if(!G.v44)return h;if(p.aff)h=h.replace('class="pc22','class="pc22 af44"');const d=dating44(p.n),w=G.v44.wed.find(x=>x.a===p.n||x.b===p.n);

@@ -4,7 +4,7 @@
 
 ## Where we are
 
-**Merged into `main` at the end of Session 116 (the owner's word, 2026-12-22): v223–v235.** The full battery was started right after the merge, at both heights; its result stands here and in `docs/SESSION_NOTES.md` when it is done.
+**Merged into `main` at the end of Session 116 (the owner's word, 2026-12-22): v223–v235.** **The full battery ran after it** (221 tests, both heights): two tests red at both heights (`v31`, `v35`: old checks) and four that passed only on the second try (`v44`, `v64`, `v66`, `v86`); all repaired and replayed on their seeds. One real bug came out: a birth on the 1st swallowed the monthly briefing. **These repairs and the docs are on the work branch; the owner still has to say whether they go into `main`.**
 
 **What is next:** the owner makes pictures with ChatGPT and sends them; next version **v236**.
 1. **The emblems** (266: every syndicate, club and gang): `docs/emblem_prompts/`. When they come: cut the circles, show them in place of the icon. In the same version: the bolts of POWER TIER run over their ring on the owner's screen.
@@ -97,7 +97,7 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 > Start your first answer with the two reminders: "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" and "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?" (golden rule 27)
 >
-> Golden Globe (Session 117). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. The game is at v235 and **`main` holds everything through v235** (the full battery was started after the merge: see `HANDOVER.md`). Session 116 built the disputes with demands and the don's word (v223–v227), respect, influence and City Friends (v228–v229), generations and marriages (v230–v231), the cathedral's table (v232), the branch league (v233), the rivals' league (v234) and a story and a look for all 241 gangs (v235), and wrote the ChatGPT prompts for 555 gang leaders (`docs/gang_prompts/`) and 266 emblems (`docs/emblem_prompts/`). Work happens on the session's work branch; merge only on my word; the full battery runs only on my word. The next version is v236.
+> Golden Globe (Session 117). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. The game is at v235 and **`main` holds everything through v235** (the full battery ran after the merge; its repairs and the docs are on the work branch `claude/upbeat-faraday-hqc67h` until I say merge). Session 116 built the disputes with demands and the don's word (v223–v227), respect, influence and City Friends (v228–v229), generations and marriages (v230–v231), the cathedral's table (v232), the branch league (v233), the rivals' league (v234) and a story and a look for all 241 gangs (v235), and wrote the ChatGPT prompts for 555 gang leaders (`docs/gang_prompts/`) and 266 emblems (`docs/emblem_prompts/`). Work happens on the session's work branch; merge only on my word; the full battery runs only on my word. The next version is v236.
 >
 > Read `GOLDEN_RULES.md` and `HANDOVER.md`, then nothing more until you know the task: `CLAUDE.md` says what to read for it.
 >

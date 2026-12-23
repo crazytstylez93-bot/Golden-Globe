@@ -163,3 +163,4 @@ Writing a test: `G` is a script-level `let` (wait with `typeof G!=='undefined'`)
 - `v234.js` (Session 116, 9 checks, both heights, group `look`): the rivals' crews (Los Angeles and San Diego), the star, the tab, a tip quiet and found out, our derby and theirs, a star who changes sides, an old save and 120 days.
 - `v235.js` (Session 116, 12 checks, both heights): a full line for all 241 gangs, all 241 files opened and measured, the panel by real clicks for the longest lines, a club unchanged.
 - `v208.js` (changed in v209): the check "the head of the family buys" seats the head through `v209Fix().head` — the chair is no longer read from `G.hc`.
+- **Changed after the full battery of Session 116:** `v31.js` (the Wall turns pages), `v35.js` (the branch league stands aside), `v44.js` (no luck in the couples), `v64.js` (a birth waiting on the 1st), `v66.js` (hovers a free spot of the district), `v86.js` (the same sixty rolls with and without a warning).

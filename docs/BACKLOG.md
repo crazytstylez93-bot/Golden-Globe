@@ -337,3 +337,4 @@ One test per version in `tools/tests/` (`v63` … `v105`), plus the battery, `du
 - v233 (Session 116): **the branch league** (Operations › Business) — medals, premiums, sulking, the manager of the year; **a gift or a home is paid clean or dirty**, with its own risk.
 - v234 (Session 116): **the rivals' league** (a tab of the city's league) — their captains, the star crew, turn him, a word to the police; **the derby across the line**: a month, the winner takes a corner.
 - v235 (Session 116): **who they are** — every one of the 241 gangs has its own story, behaviour, origin, colours, tattoos, dress, sign and weapons in its file (🎭 How they look); and 555 portrait prompts for ChatGPT (`docs/gang_prompts/`).
+- After the battery (Session 116): **the monthly briefing always comes on the 1st** — the bone dice of a birth wait a day.

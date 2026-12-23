@@ -41,7 +41,7 @@ console.log(JSON.stringify(r));ok(r.sp===B&&r.joined&&(!OUT44||(r.inl&&r.from===
 /* 3. the bone dice */
 r=await p.evaluate(([a,b])=>{G.v44.pend=[];famAdd22({n:"Baby Test Virelli",b:Math.floor(G.t),par:[a,b],g:(G.fam22.p[a].g||2)+1,from:"born",job:"—"},80);const D=G.v44.dice[0];
 	const ok1=D&&D.n==="Baby Test Virelli"&&D.dA>=1&&D.dA<=6&&D.dB>=1&&D.dB<=6;const tr=Object.keys(G.v44.tr["Baby Test Virelli"]||{}).length;
-	$("#modal").classList.remove("on");G.t+=1;dayTick(Math.floor(G.t));const pop=$("#modal").classList.contains("on")&&!!$("#modal .dc44");const rows=$("#modal").querySelectorAll(".t44 tbody tr").length;
+	$("#modal").classList.remove("on");/* never on the 1st: that day is the briefing's */if(dateOf(Math.floor(G.t)+1).d===1)G.t+=1;G.t+=1;dayTick(Math.floor(G.t));const pop=$("#modal").classList.contains("on")&&!!$("#modal .dc44");const rows=$("#modal").querySelectorAll(".t44 tbody tr").length;
 	return {ok1,tr,pop,rows,pend:G.v44.pend.length};},[A,B]);
 console.log(JSON.stringify(r));ok(r.ok1&&r.tr>=1&&r.tr<=6,"a birth rolls two dice and the child gets traits ("+r.tr+")");ok(r.pop&&r.rows===r.tr,"the dice popup shows each trait, its level, where it came from and the chance");
 await p.waitForTimeout(1100);await p.screenshot({path:'shots/v44_dice.png'});await p.evaluate(()=>$("#modal").classList.remove("on"));
@@ -51,7 +51,7 @@ r=await p.evaluate(()=>{let both=0,one=0,N=300;G.v44.tr["Pa T"]={brave:2,loyal:1
 	delete G.fam22.p["Pa T"];delete G.fam22.p["Ma T"];G.v44.pend=[];G.v44.dice=G.v44.dice.filter(d=>!/^Kid T/.test(d.n));return {both:both/N,one:one/N};});
 console.log(JSON.stringify(r));ok(r.both>.7&&r.one>.25&&r.one<.6,"a trait both parents share passes ~80%, one parent's ~40% ("+r.both.toFixed(2)+" / "+r.one.toFixed(2)+")");
 /* 4. hearts: a year of months */
-r=await p.evaluate(()=>{const V=G.v44;const k0=Object.keys(V.rel).length;for(let i=0;i<14;i++){let d=Math.floor(G.t)+1;while(dateOf(d).d!==1)d++;for(let x=Math.floor(G.t)+1;x<=d;x++){G.t=x;dayTick(x);}$("#modal").classList.remove("on");}
+r=await p.evaluate(()=>{const V=G.v44;const k0=Object.keys(V.rel).length;/* no luck: everybody who fits says yes */const _d=V44.dateP,_m=V44.meetP;V44.dateP=V44.meetP=1;for(let i=0;i<14;i++){let d=Math.floor(G.t)+1;while(dateOf(d).d!==1)d++;for(let x=Math.floor(G.t)+1;x<=d;x++){G.t=x;dayTick(x);}$("#modal").classList.remove("on");}V44.dateP=_d;V44.meetP=_m;
 	return {rel:Object.keys(V.rel).length-k0,dt:V.log.filter(x=>/💞/.test(x.t)).length,log:V.log.length,mm:V.mm&&V.mm.st,mmBy:V.mmBy};});
 console.log(JSON.stringify(r));ok(r.rel>50,"people meet and like or dislike each other ("+r.rel+" pairs)");ok(!!r.mmBy&&r.dt>=1,"couples form by themselves ("+r.dt+" seeing each other); matchmaker: "+r.mmBy);
 /* close blood relatives never marry */
