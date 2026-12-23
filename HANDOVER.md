@@ -1,10 +1,12 @@
-# Golden Globe — Handover (Session 117; the game is at v240; `main` holds everything through v235, **v236 to v240 are on the work branch**)
+# Golden Globe — Handover (Session 117; the game is at v241; `main` holds everything through v235, **v236 to v241 are on the work branch**)
 
 **Keep this file short** (under 20 KB; `tools/pack.py` warns): the newest state, what is next, the newest open points, the checklist. An older state moves to `docs/HANDOVER_ARCHIVE.md`, an older open point to `docs/OPEN_POINTS.md` — moved, never deleted.
 
 ## Where we are
 
-**v240 (Session 117, newest; work branch) — Part 1 of the owner's eight points:** ★ USE THE BEST switches the gold specialities on, for one building or each building its own; a speciality belongs to a place now, never costs more than it brings and grows with time (+50 % after a year); two things a season for every branch (a stall that sells, a gift); one, two or three campaigns at a time by size; every gang leader's file tells the hair, clothes and ink of his portrait (`python3 tools/codemap.py v240`). **Part 2 is next: v241.**
+**v241 (Session 117, newest; work branch) — Part 2 of the owner's eight points, all eight are built now:** 🗺️ THE CITY MAP (branch, continent, country or state, city; every quarter red to green with its % of the best place, the number and share of the rivals) and **99 rival brands**: about 10,800 buildings in 94 cities, fewer for a funeral house than for a pizzeria. Our name pushes them out by itself; PUSH HERE or IN THE WHOLE CITY helps for money; a building is taken over with its manager and staff and gets our sign (`python3 tools/codemap.py v241`).
+
+**v240 (Session 117; work branch) — Part 1 of the owner's eight points:** ★ USE THE BEST switches the gold specialities on, for one building or each building its own; a speciality belongs to a place now, never costs more than it brings and grows with time (+50 % after a year); two things a season for every branch (a stall that sells, a gift); one, two or three campaigns at a time by size; every gang leader's file tells the hair, clothes and ink of his portrait (`python3 tools/codemap.py v240`).
 
 **v239 (Session 117; work branch):** 287 campaigns and 483 specialities over the 23 branches, more for a larger branch; six kinds of good deed with a bonus of their own; specialities are switches with a monthly cost. A click on any building opens one window: picture, ledger with the total profit, ACTIVITIES, SPECIALITIES, SELL / BUILD, CLOSE / CANCEL; the ledger never grows. The best specialities for an area have a gold border; every level of a branch lifts all its buildings. Windows live (candles, neon, mist), with a switch in the Menu (`python3 tools/codemap.py v239`).
 
@@ -16,11 +18,8 @@
 
 **`main`** holds v223–v235 with the repairs of the full battery (Session 116, 2026-12-23): `docs/HANDOVER_ARCHIVE.md` › "The battery of Session 116".
 
-**What is next:** the owner makes pictures with ChatGPT and sends them; next version **v241**.
-0. **v241, Part 2 of the owner's eight points (Session 117, answered 2026-12-23; start here).** His words, whole:
-   - *The map:* "Best area for a branch: the map shows in gold where a new building would earn most. I think we allready hit this when we build the upper part has the kind of where to build best. But i think we should on the left be able to select the Continent, country/State, city also next to that and when clicked on we get the map of said city with red to green opacity on a district and the % of the best locations and % of rivalry brands and nr. (make sure this is fully correct so we can take over spots."
-   - *Rival brands:* "I think there should be an automatic push from rivalry and as we make name we push them out, you can do this per district or per city (so we can take over their pands (small to large) and put our brand in it) we take over the personell and manager from them) i think this would be nice.... Depending on the type of branch you get more (like a funeral place has less competition then a pizza shop)."
-   - *How it is meant (the session's reading):* the build window gets a chooser at the left (continent → country or state → city) beside the list of best places; a click draws that city's map with every district from red to green, the % of the best place, and the number and share of rival buildings of that branch. The numbers must be the real ones: rivals are derived from the seed, only what we took over is stored. Per district or city our name pushes them out; a rival's building (small to large) can be taken over with its staff and manager and gets our sign. Fewer rivals for a funeral house than for a pizzeria. Read `pre238` / `best238` (what a place earns), `spec239` › 📍 THE AREA, `parts238` (a rival next door as a line of its own), and `python3 tools/codemap.py v238 v239 v240`.
+**What is next:** the owner makes pictures with ChatGPT and sends them; next version **v242**.
+0. **The jobs (raids and heists): prices, difficulty, links — asked 2026-12-23, NOT built, waits for the owner's answer.** His words, everything measured and the proposal: `docs/JOBS_PLAN.md`. The reading: v92, v94, v138 in the code map.
 1. **The portraits still to come: 347** — 251–555 without 411 (`docs/gang_prompts/`, file names in `LOOK_TABLE.csv`) and 556–598 (`PROMPTS_556-598.md`, `LOOK_TABLE_556-598.csv`); 1000 × 1200 WebP.
 2. **A new or better emblem:** the file under its name in `EMBLEM_TABLE.csv` into a folder, `python3 tools/emblems.py <folder>`.
 3. **A leader whose prompt changes or is new:** `python3 tools/leader_looks.py` writes his look into the game (v240).
@@ -41,10 +40,11 @@
 0. **Open with the two reminders** (golden rules 18 and 27): "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" — then: "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?"
 1. Read `GOLDEN_RULES.md` and this file. `CLAUDE.md` is loaded by itself.
 2. **Wait for the owner to name the task; then read only what `CLAUDE.md` › "What to read for which task" names for it.** If he names none, tell him in short what the open points below are and what you recommend, then wait for his go.
-3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built. No plan is running. The next version is **v241**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 118**. No poster waits; seven farm towns need a map.
+3. **The plans** (`docs/WORLD_PLAN.md`, `FAME_PLAN.md`, `LIVING_PLAN.md`, `MONEY_PLAN.md`, `NONPROFIT_PLAN.md`, `FAVOUR_PLAN.md`) are all built. No plan is running. The next version is **v242**: a new block just before `boot();` at the end of the last game script. The next session note is **Session 118**. No poster waits; seven farm towns need a map.
 
 ## Open points — the newest (all of them, back to v35: `docs/OPEN_POINTS.md`)
 
+- [ ] **v241:** every number of `V241` and `RV241` is [PROPOSED] (how many rivals, how fast they go, what a takeover costs, what a larger building sells): play a year with a push in one city. The 99 brand names are the session's own.
 - [ ] **v240:** every number of `V240` is [PROPOSED] (how a speciality grows, the least a place gives, what a stall costs and brings, how many campaigns at a time); the 230 season texts are the session's own. The feasts have the same dates everywhere, also in the southern half of the world.
 - [ ] **v239:** every number of `V239` and `GD239` is [PROPOSED] (what a speciality brings and costs, the bonus of a good deed); the 770 names and texts are the session's own. Play a year with a few switches on.
 - [ ] **v238:** every number is [PROPOSED] (profits, growth of the name, prices of options and switches): play a year with four or five branches and say what feels too fast or too slow. The names of campaigns, options and clients are the session's own.
@@ -109,11 +109,11 @@ Work happens on the session's work branch; `main` is updated only when the owner
 
 > Start your first answer with the two reminders: "Shall we open a new place? We use the opening template (golden rule 18). For a city: with districts or without districts?" and "Shall we add new people? From List 1 (The Well's jobs), List 2 (normal jobs) or List 3 (the experts)? How many, and where?" (golden rule 27)
 >
-> Golden Globe (Session 118). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. The game is at v240; `main` holds everything through v235, v236 to v240 are on the work branch of Session 117 (`claude/wonderful-einstein-mt3v2a`). Session 117 put the first 250 portraits of the gang leaders in the game and made small frames show the face. It also put the 266 emblems in the game, and gave the branches their profit by place, campaigns, specialities, seasons and one window for every building. The prompts for the 347 leaders still to paint: `docs/gang_prompts/`. Work happens on the session's work branch; merge only on my word; the full battery runs only on my word. The next version is v241.
+> Golden Globe (Session 118). Repo `crazytstylez93-bot/Golden-Globe`, one game file `GOLDEN_GLOBE.html`. The game is at v241; `main` holds everything through v235, v236 to v241 are on the work branch of Session 117 (`claude/wonderful-einstein-mt3v2a`). Session 117 put the first 250 portraits of the gang leaders in the game and made small frames show the face. It also put the 266 emblems in the game, and gave the branches their profit by place, campaigns, specialities, seasons, one window for every building, a city map and rival brands to take over. The prompts for the 347 leaders still to paint: `docs/gang_prompts/`. Work happens on the session's work branch; merge only on my word; the full battery runs only on my word. The next version is v242.
 >
 > Read `GOLDEN_RULES.md` and `HANDOVER.md`, then nothing more until you know the task: `CLAUDE.md` says what to read for it.
 >
-> **This chat:** Part 2 of my eight points, v241: the map in the build window and the rival brands. It stands whole in `HANDOVER.md` › "What is next", point 0..
+> **This chat:** the jobs, v242 (`docs/JOBS_PLAN.md`), with my answers.
 >
 > Working rules that cost time before: a test never leans on a dice roll (fix `rng` or `frac` in the test); a line "passed when run again" is replayed with its seed; never edit the game file while a test run is going; a patch or test script with long game code is written to a file and run, never typed as a shell heredoc; no invented flavour text on a pay button, and a pay button is tested with a real click through the deal sheet.
 >

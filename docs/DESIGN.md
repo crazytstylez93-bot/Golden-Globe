@@ -1561,3 +1561,11 @@ Nobody hits us for being there. **A gang answers what we take from it** — our 
 - **Seasons:** Christmas (1 Dec to 6 Jan), Carnival (1 Feb to 10 Mar), spring and the marathon (Apr, May), the summer fair (15 Jun to 31 Aug), autumn (15 Sep to 15 Nov). Every branch has two things in each, once a year in every city, beside its campaigns: one SELLS (a stall as large as the building, always more back than it cost), one GIVES (the name, the legal name).
 - **Campaigns at a time:** small 1, middle 2, large 3.
 - **A leader's looks** are those of his portrait: build, face and hair, clothes and jewellery, ink.
+
+## v241 — the city map and the rival brands (Session 117)  [DECIDED by the owner; every number PROPOSED]
+- **The map:** 100 % = the best quarter of that city for one more building of ours; the sum is the one of the build window. Grey = the branch does not suit it.
+- **How many rivals** in a normal quarter: pizza 3.2, meat 2.4, clubs 1.8, lawyers 1.6 … funeral houses 0.45, churches 0.4; more people, more rivals.
+- **What they cost:** a usual number nothing; more or stronger up to −12 %, none up to +12 %; an empty city +6 % on top for every building there.
+- **The push, points a month:** (our name − theirs + 20) / 6, from −6 to 12, half as much again where we stand; PUSH HERE +8 for 4 % of normal sales, THE WHOLE CITY +4 for 10 %. At 100 they give up.
+- **They push back:** −0.3 of our name a month for every greater name in the city (at most 1.5); one time in five a move (−2 or −3).
+- **A takeover:** normal price × 1 / 1.3 / 1.7 by size × 150 % down to 70 % (as he weakens), 50 % once he gave up. Sales +0 / +20 / +45 %, the name +3 / +5 / +8.
